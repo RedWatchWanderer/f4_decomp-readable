@@ -178,11 +178,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra
 
@@ -198,10 +198,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_bool_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_bool_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 1);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 1);
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetAllocSize

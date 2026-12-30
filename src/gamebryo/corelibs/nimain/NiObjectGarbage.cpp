@@ -36,7 +36,7 @@ struct Slot {
     NiRefObject* object;
 };
 
-bool NiObjectGarbage_Add(SourceHolder* holder)
+bool NiObjectGarbage_Add(SourceHolder* apObject)
 {
     bool added = false;
     uint32_t threadId = imp_GetCurrentThreadId();
@@ -58,13 +58,13 @@ bool NiObjectGarbage_Add(SourceHolder* holder)
     }
 
     if (NiObjectGarbage_bClearing == 0) {
-        NiRefObject* checked = holder->object;
+        NiRefObject* checked = apObject->object;
         if (checked != 0 && checked->m_uiRefCount <= 2) {
             added = true;
             Slot* slot = (Slot*)BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve(&NiObjectGarbage_ObjectGarbageA);
             if (slot != 0) {
-                slot->object = holder->object;
-                NiRefObject* tracked = holder->object;
+                slot->object = apObject->object;
+                NiRefObject* tracked = apObject->object;
                 if (tracked != 0)
                     _InterlockedIncrement((long*)&tracked->m_uiRefCount);
                 slot->object = tracked;
@@ -320,8 +320,8 @@ inline bool tryLock(BSSpinLock &lock) {
   return acquired;
 }
 
-void NiObjectGarbage_ClearAll(bool tryOnly) {
-  if (tryOnly) {
+void NiObjectGarbage_ClearAll(bool abTryLock) {
+  if (abTryLock) {
     if (!tryLock(NiObjectGarbage_CritSec))
       return;
   } else {
@@ -652,23 +652,23 @@ inline void PagedQueue_141ba6040::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue_141ba6040(PagedQueue_141ba6040* q, bool freeAll) {
+void ClearPagedQueue_141ba6040(PagedQueue_141ba6040* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem_141ba6040();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage_141ba6040* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -748,7 +748,7 @@ struct PagedPointerQueue2048141ba6220 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048141ba6220* queue, QueuePage2048141ba6220* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048_141ba6220(PagedPointerQueue2048141ba6220* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048_141ba6220(PagedPointerQueue2048141ba6220* queue, bool abFreeMemory)
 {
     QueuePage2048141ba6220* page = queue->first;
     QueuePage2048141ba6220* next = page->next;
@@ -761,7 +761,7 @@ void DiscardFrontQueuePage2048_141ba6220(PagedPointerQueue2048141ba6220* queue, 
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {

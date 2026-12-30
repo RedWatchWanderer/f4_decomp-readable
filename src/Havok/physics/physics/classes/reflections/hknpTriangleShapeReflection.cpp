@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpTriangleShape(Object* apArg1)
+void cleanupLoadedObjecthknpTriangleShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpTriangleShape
 

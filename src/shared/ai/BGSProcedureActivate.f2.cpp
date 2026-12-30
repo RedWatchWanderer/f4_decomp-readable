@@ -8,10 +8,10 @@ extern float TWOPI_BGSProcedureActivate; // 2 pi
 
 // The turn from angle a to angle b as a distance and a direction: returns distance * direction,
 // where the distance is taken the short way round.
-float GetAngleDelta(float a, float b)
+float GetAngleDelta(float afStartAngle, float afTargetAngle)
 {
     float direction = 0.0f;
-    float diff = b - a;
+    float diff = afTargetAngle - afStartAngle;
     if (diff != 0.0f)
     {
         direction = 1.0f;
@@ -53,22 +53,22 @@ struct BSPathingSpline
 };
 
 // src: reasoned name — evaluates the curve at t and writes the point plus offset.
-void BSPathingSpline::Interpolate(float t, float* out) const
+void BSPathingSpline::Interpolate(float afParameter, float* arOutPoint) const
 {
-    float x = ((c3.x * t + c2.x) * t + c1.x) * t;
-    float y = ((c3.y * t + c2.y) * t + c1.y) * t;
-    float z = ((c3.z * t + c2.z) * t + c1.z) * t;
+    float x = ((c3.x * afParameter + c2.x) * afParameter + c1.x) * afParameter;
+    float y = ((c3.y * afParameter + c2.y) * afParameter + c1.y) * afParameter;
+    float z = ((c3.z * afParameter + c2.z) * afParameter + c1.z) * afParameter;
 
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
+    arOutPoint[0] = x;
+    arOutPoint[1] = y;
+    arOutPoint[2] = z;
 
     if (fOneOverDeltaSqrXYLength != FLT_MAX)
-        out[2] = (y * SplineDelta_y + x * SplineDelta_x) * SplineDelta_z * fOneOverDeltaSqrXYLength;
+        arOutPoint[2] = (y * SplineDelta_y + x * SplineDelta_x) * SplineDelta_z * fOneOverDeltaSqrXYLength;
 
-    out[0] = x + c0.x;
-    out[1] = y + c0.y;
-    out[2] = c0.z + out[2];
+    arOutPoint[0] = x + c0.x;
+    arOutPoint[1] = y + c0.y;
+    arOutPoint[2] = c0.z + arOutPoint[2];
 }
 
 // @f4 0x1406c8120
@@ -85,17 +85,17 @@ struct BSPathingRequest
     void SetGoalAngleToFace(float value, float secondary);
 };
 
-void BSPathingRequest::SetGoalAngleToFace(float value, float secondary)
+void BSPathingRequest::SetGoalAngleToFace(float afTargetAngle, float afTolerance)
 {
     Goal_Location_uiClientData &= ~8;
     Goal_Location_uiClientData |= 4;
-    if (secondary != real_00800000)
+    if (afTolerance != real_00800000)
     {
-        Goal_TargetPoint_x = value;
-        Goal_fTargetAngleTolerance = secondary;
+        Goal_TargetPoint_x = afTargetAngle;
+        Goal_fTargetAngleTolerance = afTolerance;
     }
     else
     {
-        Goal_TargetPoint_x = value;
+        Goal_TargetPoint_x = afTargetAngle;
     }
 }

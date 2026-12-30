@@ -159,20 +159,20 @@ public:
 
 void NiPSysModifier_CopyMembers(NiPSysColorModifier* self, NiPSysColorModifier* clone);
 
-void NiPSysColorModifier::CopyMembers(NiPSysColorModifier* clone)
+void NiPSysColorModifier::CopyMembers(NiPSysColorModifier* pkDest)
 {
-    NiPSysModifier_CopyMembers(this, clone);
-    clone->colorData = colorData.p;
-    clone->firstKey = 0;
-    clone->lastKey = 0;
-    NiColorData* c = clone->colorData.p;
+    NiPSysModifier_CopyMembers(this, pkDest);
+    pkDest->colorData = colorData.p;
+    pkDest->firstKey = 0;
+    pkDest->lastKey = 0;
+    NiColorData* c = pkDest->colorData.p;
     if (c) {
         uint32_t count = c->keyCount;
         uint8_t stride = c->keyStride;
         uint8_t* keys = c->keys;
         if (count) {
-            clone->firstKey = *(uint32_t*)keys;
-            clone->lastKey = *(uint32_t*)(keys + (count - 1) * stride);
+            pkDest->firstKey = *(uint32_t*)keys;
+            pkDest->lastKey = *(uint32_t*)(keys + (count - 1) * stride);
         }
     }
 }
@@ -306,12 +306,12 @@ struct NiPSysColorModifier
 bool NiPSysModifier_RegisterStreamables(NiPSysColorModifier* modifier, NiStream& stream);
 
 // Registers the modifier and its colour data with the stream.
-bool NiPSysColorModifier::NiPSysColorModifier_RegisterStreamables(NiStream& stream)
+bool NiPSysColorModifier::NiPSysColorModifier_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiPSysModifier_RegisterStreamables(this, stream))
+    if (!NiPSysModifier_RegisterStreamables(this, kStream))
         return false;
     if (colorData)
-        colorData->RegisterStreamables(stream);
+        colorData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiPSysColorModifier_RegisterStreamables
@@ -373,10 +373,10 @@ public:
     NiColorData* data;
 };
 
-void NiPSysColorModifier::NiPSysColorModifier_SaveBinary(NiStream& stream)
+void NiPSysColorModifier::NiPSysColorModifier_SaveBinary(NiStream& kStream)
 {
-    NiPSysModifier::NiPSysModifier_SaveBinary(stream);
-    stream.SaveLinkID(data);
+    NiPSysModifier::NiPSysModifier_SaveBinary(kStream);
+    kStream.SaveLinkID(data);
 }
 }   // namespace ns_NiPSysColorModifier_SaveBinary
 
@@ -394,11 +394,11 @@ struct NiPSysColorModifier
 
 bool NiPSysModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier* other);
 
-bool NiPSysColorModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier* other)
+bool NiPSysColorModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier* pkObject)
 {
-	if (!NiPSysModifier_IsEqual(self, other))
+	if (!NiPSysModifier_IsEqual(self, pkObject))
 		return false;
-	if (!self->colorData->IsEqual(other->colorData))
+	if (!self->colorData->IsEqual(pkObject->colorData))
 		return false;
 	return true;
 }
@@ -465,12 +465,12 @@ public:
     uint32_t lastKey;
 };
 
-NiPSysColorModifier::NiPSysColorModifier(const char* name, NiColorData* data) throw()
-    : NiPSysModifier_ctor_BSFixedString_(BSFixedString(name), 0xbb8)
+NiPSysColorModifier::NiPSysColorModifier(const char* pcName, NiColorData* pkColorData) throw()
+    : NiPSysModifier_ctor_BSFixedString_(BSFixedString(pcName), 0xbb8)
 {
     firstKey = 0;
     lastKey = 0;
-    colorData = data;
+    colorData = pkColorData;
     firstKey = 0;
     lastKey = 0;
     NiColorData* c = colorData.p;

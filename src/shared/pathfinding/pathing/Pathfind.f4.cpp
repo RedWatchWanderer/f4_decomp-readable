@@ -159,20 +159,20 @@ struct Pathing {
 };
 
 // Finds a point on the path between start and end.
-bool Pathing::Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* end, void* start, void* filter, NiPoint3* point) {
+bool Pathing::Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* aspCell, void* arLocation, void* arFilter, NiPoint3* arRetPt) {
     bool found = false;
-    BSPathingLocation query;
-    BSPathingLocation_ctor_BSTSmartPointer(&query, start, end);
-    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&query, filter)) {
-        uint32_t extra;
-        NiPointer<NiRefObject> result;
-        result.object = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&query, &result.object, &extra)) {
-            *point = query.Location;
+    BSPathingLocation loc;
+    BSPathingLocation_ctor_BSTSmartPointer(&loc, arLocation, aspCell);
+    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&loc, arFilter)) {
+        uint32_t ustriangle;
+        NiPointer<NiRefObject> testMesh;
+        testMesh.object = 0;
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&loc, &testMesh.object, &ustriangle)) {
+            *arRetPt = loc.Location;
             found = true;
         }
     }
-    BSPathingLocation_dtor(&query);
+    BSPathingLocation_dtor(&loc);
     return found;
 }
 }   // namespace ns_Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter
@@ -553,17 +553,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x14076ab60
-bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& start, const BSPathingLocation& goal, TeleportPath* path,
-                                    BSPathing::TELEPORT_DOOR_PATH_RESTRICTION restriction, float maxDistance,
-                                    BSPathingLockData* locks, BSPathing::DOOR_LOCK_DISPOSITION lockDisposition) {
+bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& aOrigin, const BSPathingLocation& aDestination, TeleportPath* apRetPath,
+                                    BSPathing::TELEPORT_DOOR_PATH_RESTRICTION aRestrictions, float afMaxDist,
+                                    BSPathingLockData* apActorLockData, BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisp) {
     AutoMemContext context(kPathingContext);
     TeleportDoorSearch search;
-    path->Clear();
-    path->departures.SetAllocSize(10);
-    path->arrivals.SetAllocSize(10);
-    if (search.BuildNodePath(start, goal, path, restriction, maxDistance, locks, lockDisposition)) {
-        path->start = start.position;
-        path->goal = goal.position;
+    apRetPath->Clear();
+    apRetPath->departures.SetAllocSize(10);
+    apRetPath->arrivals.SetAllocSize(10);
+    if (search.BuildNodePath(aOrigin, aDestination, apRetPath, aRestrictions, afMaxDist, apActorLockData, aeDoorLockDisp)) {
+        apRetPath->start = aOrigin.position;
+        apRetPath->goal = aDestination.position;
         return true;
     }
     return false;
@@ -1156,12 +1156,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x14076c9e0
-bool Pathing::GetPathingDoorRefrAngle(const BSTSmartPointer<BSPathingDoor>& door, NiPoint3A& angle)
+bool Pathing::GetPathingDoorRefrAngle(const BSTSmartPointer<BSPathingDoor>& aspDoor, NiPoint3A& aAngle)
 {
     bool found = false;
-    NiPointer<TESObjectREFR> reference = static_cast<PathingDoor*>(door.get())->QDoor().get();
-    if (reference.get()) {
-        angle = reference->data.angle;
+    NiPointer<TESObjectREFR> spRef = static_cast<PathingDoor*>(aspDoor.get())->QDoor().get();
+    if (spRef.get()) {
+        aAngle = spRef->data.angle;
         found = true;
     }
     return found;
@@ -3562,10 +3562,10 @@ struct NavmeshCollector
     NavmeshArena*& arena;
 };
 
-int NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena(NavmeshCollector& collector, NavMesh* const& navmesh)
+int NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena(NavmeshCollector& collector, NavMesh* const& aspNavmesh)
 {
-    if (!navmesh->IsDeleted()) {
-        collector.arena->Add(BSTSmartPointer<BSNavmesh>(navmesh));
+    if (!aspNavmesh->IsDeleted()) {
+        collector.arena->Add(BSTSmartPointer<BSNavmesh>(aspNavmesh));
     }
     return 1;
 }

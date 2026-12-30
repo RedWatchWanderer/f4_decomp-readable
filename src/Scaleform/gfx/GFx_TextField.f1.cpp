@@ -329,19 +329,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x142294380
-void TextField::GetPosition(Value::DisplayInfo* info)
+void TextField::GetPosition(Value::DisplayInfo* pinfo)
 {
-    GeomDataType geom;
-    UpdateAndGetGeomData(&geom, false);
-    const double x = geom.X * 0.05;
-    const double y = geom.Y * 0.05;
-    const double rotation = geom.Rotation;
-    const double xScale = geom.XScale;
-    const double yScale = geom.YScale;
+    GeomDataType geomData;
+    UpdateAndGetGeomData(&geomData, false);
+    const double x = geomData.X * 0.05;
+    const double y = geomData.Y * 0.05;
+    const double rotation = geomData.Rotation;
+    const double xScale = geomData.XScale;
+    const double yScale = geomData.YScale;
     const double alpha = GetCxform().M[0][3] * 100.0f;
-    info->SetVisible(GetVisible());
-    info->SetPosition(x, y, rotation, xScale, yScale, alpha, geom.Z,
-                      geom.XRotation, geom.YRotation, geom.ZScale);
+    pinfo->SetVisible(GetVisible());
+    pinfo->SetPosition(x, y, rotation, xScale, yScale, alpha, geomData.Z,
+                      geomData.XRotation, geomData.YRotation, geomData.ZScale);
 }
 }
 }

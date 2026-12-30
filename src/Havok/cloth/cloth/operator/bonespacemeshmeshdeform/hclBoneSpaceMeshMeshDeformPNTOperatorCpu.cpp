@@ -125,17 +125,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent
@@ -262,17 +262,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent
@@ -399,17 +399,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh
@@ -536,17 +536,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh_2(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh_2(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh_2
@@ -673,17 +673,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent
@@ -810,17 +810,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent
@@ -947,17 +947,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu
@@ -1084,17 +1084,17 @@ struct LocalArray {
 void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(hclBoneSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
     uint32_t count = owner->count;
     if (count == 0) {
-        count = source->count;
+        count = inputMesh->count;
     }
-    if (source->count != 0) {
-        LocalArray array(count);
-        array.size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, source, &target->field_c0, &array);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(&owner->field_40, first, array.data, target);
+    if (inputMesh->count != 0) {
+        LocalArray triangleTransforms(count);
+        triangleTransforms.size = count;
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(&owner->field_40, currentBlendValues, triangleTransforms.data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2

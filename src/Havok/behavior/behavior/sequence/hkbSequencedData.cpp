@@ -120,18 +120,18 @@ private:
 // src: PC_PDB_2019 0x141a78c30
 void hkbEventSequencedData::update(hkbSequence* sequence, const hkbContext&, float time,
                                    hkbEventQueue& eventQueue, hkbSymbolIdMap*,
-                                   hkbSymbolIdMap* eventIdMap, int& nextEvent)
+                                   hkbSymbolIdMap* eventIdMap, int& nextSampleInOut)
 {
     const int eventCount = m_events.getSize();
     if (!eventCount)
         return;
 
-    while (nextEvent < eventCount && time >= m_events[nextEvent].m_time) {
-        hkbEvent event(m_events[nextEvent].m_event.getId(), 0, sequence);
+    while (nextSampleInOut < eventCount && time >= m_events[nextSampleInOut].m_time) {
+        hkbEvent event(m_events[nextSampleInOut].m_event.getId(), 0, sequence);
         if (eventIdMap)
             event.setId(eventIdMap->getExternal(event.getId()));
         eventQueue.enqueue(event);
-        ++nextEvent;
+        ++nextSampleInOut;
     }
 }
 }   // namespace ns_hkbEventSequencedData_update
@@ -220,25 +220,25 @@ private:
 
 // src: PC_PDB_2019 0x141a78e80
 void hkbRealVariableSequencedData::update(hkbSequence*, const hkbContext& context, float time, hkbEventQueue&,
-    hkbSymbolIdMap* variableIdMap, hkbSymbolIdMap*, int& nextSample)
+    hkbSymbolIdMap* variableIdMap, hkbSymbolIdMap*, int& nextSampleInOut)
 {
     const int sampleCount = m_samples.getSize();
     if (sampleCount == 0) {
         return;
     }
 
-    while (nextSample < sampleCount && time >= m_samples[nextSample].m_time) {
-        ++nextSample;
+    while (nextSampleInOut < sampleCount && time >= m_samples[nextSampleInOut].m_time) {
+        ++nextSampleInOut;
     }
 
     float value;
-    if (nextSample == 0) {
+    if (nextSampleInOut == 0) {
         value = m_samples[0].m_value;
-    } else if (nextSample == sampleCount) {
+    } else if (nextSampleInOut == sampleCount) {
         value = m_samples[sampleCount - 1].m_value;
     } else {
-        const Sample& before = m_samples[nextSample - 1];
-        const Sample& after = m_samples[nextSample];
+        const Sample& before = m_samples[nextSampleInOut - 1];
+        const Sample& after = m_samples[nextSampleInOut];
         const float fraction = (time - before.m_time) / (after.m_time - before.m_time);
         value = (1.0f - fraction) * before.m_value + fraction * after.m_value;
     }
@@ -686,15 +686,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -723,15 +723,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -760,15 +760,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -869,9 +869,9 @@ struct hkArrayBase
 
 typedef hkArrayBase<Sample> SampleArray;
 
-SampleArray& hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray(SampleArray* self, hkMemoryAllocator& allocator, const SampleArray& other)
+SampleArray& hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray(SampleArray* self, hkMemoryAllocator& alloc, const SampleArray& a)
 {
-    const int otherSize = other.m_size;
+    const int otherSize = a.m_size;
     int numToCopy = otherSize;
     if (numToCopy > self->m_size)
     {
@@ -886,11 +886,11 @@ SampleArray& hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray(Sampl
         {
             newCapacity = capacity * 2;
         }
-        hkArrayUtil::_reserve(allocator, self, newCapacity, sizeof(Sample));
+        hkArrayUtil::_reserve(alloc, self, newCapacity, sizeof(Sample));
     }
 
-    hkArrayUtil::_copy(self->m_data, other.m_data, numToCopy);
-    hkArrayUtil::_constructCopy(self->m_data + numToCopy, other.m_data + numToCopy, otherSize - numToCopy);
+    hkArrayUtil::_copy(self->m_data, a.m_data, numToCopy);
+    hkArrayUtil::_constructCopy(self->m_data + numToCopy, a.m_data + numToCopy, otherSize - numToCopy);
 
     self->m_size = otherSize;
     return *self;
@@ -1061,22 +1061,22 @@ public:
 template <>
 hkArrayBase<hkbEventSequencedData::SequencedEvent>&
 hkArrayBase<hkbEventSequencedData::SequencedEvent>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkbEventSequencedData::SequencedEvent>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkbEventSequencedData::SequencedEvent>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbEventSequencedData::SequencedEvent));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbEventSequencedData::SequencedEvent));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

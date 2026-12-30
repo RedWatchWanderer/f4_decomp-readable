@@ -2209,17 +2209,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x1421d7580
-void ShapeMeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2F* matrix, unsigned layer,
-                                      unsigned fill, unsigned)
+void ShapeMeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2F* matrix, unsigned drawLayer,
+                                      unsigned fillIndex, unsigned)
 {
-    unsigned style = 0;
-    const ComplexFill* complexFill = getComplexFill(layer, fill, &style);
+    unsigned imgFillStyle = 0;
+    const ComplexFill* complexFill = getComplexFill(drawLayer, fillIndex, &imgFillStyle);
     if (complexFill) {
         *matrix = complexFill->Matrix;
         if (pMorphData) {
             const float morphRatio = mesh->GetMorphRatio();
             if (morphRatio != 0.0f) {
-                const Matrix2F morphInverse = getMorphMatrix(layer, fill).GetInverse();
+                const Matrix2F morphInverse = getMorphMatrix(drawLayer, fillIndex).GetInverse();
                 matrix->SetLerp(complexFill->Matrix.GetInverse(), morphInverse, morphRatio);
                 matrix->Invert();
             }
@@ -2230,14 +2230,14 @@ void ShapeMeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2F* matrix, unsigned
             scale9Grid = mesh->GetScale9Grid();
         if (scale9Grid) {
             Matrix2F adjustment;
-            computeImgAdjustMatrix(scale9Grid, layer, style, &adjustment);
+            computeImgAdjustMatrix(scale9Grid, drawLayer, imgFillStyle, &adjustment);
             matrix->Prepend(adjustment.GetInverse());
         }
         if (complexFill->pImage) {
-            Matrix2F uvMatrix(Matrix2F::NoInit);
+            Matrix2F uvGenMatrix(Matrix2F::NoInit);
             TextureManager* textureManager = mesh->GetRenderer()->GetHAL()->GetTextureManager();
-            complexFill->pImage->GetUVGenMatrix(&uvMatrix, textureManager);
-            matrix->Append(uvMatrix);
+            complexFill->pImage->GetUVGenMatrix(&uvGenMatrix, textureManager);
+            matrix->Append(uvGenMatrix);
         }
     } else {
         *matrix = Matrix2F();
@@ -2300,22 +2300,22 @@ private:
 };
 
 // src: PC_PDB_2019 0x1421d9280
-PathEdgeType MorphInterpolator::ReadEdge(ShapePosInfo* position, float* coordinates) const {
+PathEdgeType MorphInterpolator::ReadEdge(ShapePosInfo* pos1, float* coord1) const {
     if (!pMorphData)
-        return pShapeData->ReadEdge(position, coordinates);
+        return pShapeData->ReadEdge(pos1, coord1);
 
-    float target[6];
-    PathEdgeType edge = pMorphData->Shape1.ReadEdge(position, coordinates);
-    pMorphData->Shape2.ReadEdge(&Pos2, target);
+    float coord2[6];
+    PathEdgeType edge = pMorphData->Shape1.ReadEdge(pos1, coord1);
+    pMorphData->Shape2.ReadEdge(&Pos2, coord2);
     if (edge != Edge_EndPath) {
-        coordinates[0] += (target[0] - coordinates[0]) * MorphRatio;
-        coordinates[1] += (target[1] - coordinates[1]) * MorphRatio;
+        coord1[0] += (coord2[0] - coord1[0]) * MorphRatio;
+        coord1[1] += (coord2[1] - coord1[1]) * MorphRatio;
         if (edge == Edge_QuadTo || edge == Edge_CubicTo) {
-            coordinates[2] += (target[2] - coordinates[2]) * MorphRatio;
-            coordinates[3] += (target[3] - coordinates[3]) * MorphRatio;
+            coord1[2] += (coord2[2] - coord1[2]) * MorphRatio;
+            coord1[3] += (coord2[3] - coord1[3]) * MorphRatio;
             if (edge == Edge_CubicTo) {
-                coordinates[4] += (target[4] - coordinates[4]) * MorphRatio;
-                coordinates[5] += (target[5] - coordinates[5]) * MorphRatio;
+                coord1[4] += (coord2[4] - coord1[4]) * MorphRatio;
+                coord1[5] += (coord2[5] - coord1[5]) * MorphRatio;
             }
         }
     }
@@ -2448,9 +2448,9 @@ public:
     Matrix2x4& SetParlToParl(const T* src, const T* dst)
     {
         SetMatrix(src[2] - src[0], src[4] - src[0], src[0], src[3] - src[1], src[5] - src[1], src[1]);
-        Matrix2x4 m(dst[2] - dst[0], dst[4] - dst[0], dst[0], dst[3] - dst[1], dst[5] - dst[1], dst[1]);
+        Matrix2x4 d(dst[2] - dst[0], dst[4] - dst[0], dst[0], dst[3] - dst[1], dst[5] - dst[1], dst[1]);
         Invert();
-        Append(m);
+        Append(d);
         return *this;
     }
 

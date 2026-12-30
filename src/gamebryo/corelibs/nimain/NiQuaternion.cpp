@@ -117,8 +117,8 @@ void NiQuaternion_FromAngleAxis(NiQuaternion* out, float angle, const NiPoint3* 
 namespace ns_NiQuaternion_UnitInverse {
 struct NiQuaternion { float w,x,y,z; };
 // Preserves the scalar component and negates the vector part.
-NiQuaternion NiQuaternion_UnitInverse(const NiQuaternion& value) {
- NiQuaternion result; result.w=value.w; result.x=-value.x; result.y=-value.y; result.z=-value.z; return result;
+NiQuaternion NiQuaternion_UnitInverse(const NiQuaternion& p) {
+ NiQuaternion result; result.w=p.w; result.x=-p.x; result.y=-p.y; result.z=-p.z; return result;
 }
 }   // namespace ns_NiQuaternion_UnitInverse
 
@@ -136,7 +136,7 @@ void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, 
 
 // @f4 0x141ba9370
 namespace ns_NiQuaternion_FromEulerAnglesXYZ {
-struct NiQuaternion{float x,y,z,w;void NiQuaternion_FromEulerAnglesXYZ(float,float,float);};void NiQuaternion::NiQuaternion_FromEulerAnglesXYZ(float a,float b,float c){a=a*-0.5f;float cx=cosf(a);b=b*0.5f;float cy=cosf(b);c=c*-0.5f;float cz=cosf(c);float sx=sinf(a);float sy=sinf(b);float sz=sinf(c);float cycz=cy*cz;float sysz=sy*sz;x=cx*cycz+sx*sysz;y=sx*cycz-cx*sysz;z=cx*sy*cz+sx*cy*sz;w=cx*cy*sz-sx*sy*cz;}
+struct NiQuaternion{float x,y,z,w;void NiQuaternion_FromEulerAnglesXYZ(float,float,float);};void NiQuaternion::NiQuaternion_FromEulerAnglesXYZ(float afXAngle,float afYAngle,float afZAngle){afXAngle=afXAngle*-0.5f;float cx=cosf(afXAngle);afYAngle=afYAngle*0.5f;float cy=cosf(afYAngle);afZAngle=afZAngle*-0.5f;float cz=cosf(afZAngle);float sx=sinf(afXAngle);float sy=sinf(afYAngle);float sz=sinf(afZAngle);float cycz=cy*cz;float sysz=sy*sz;x=cx*cycz+sx*sysz;y=sx*cycz-cx*sysz;z=cx*sy*cz+sx*cy*sz;w=cx*cy*sz-sx*sy*cz;}
 }   // namespace ns_NiQuaternion_FromEulerAnglesXYZ
 
 // @f4 0x141ba9660

@@ -13,15 +13,15 @@ struct CurrentState {
     uint32_t unk04;
 };
 
-extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, void* obj)
+extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, void* arStream)
 {
-    void** vtable = *reinterpret_cast<void***>(obj);
+    void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Func)(void*, uint32_t);
     Func f = reinterpret_cast<Func>(vtable[4]);
-    f(obj, self->unk00);
-    void** vtable2 = *reinterpret_cast<void***>(obj);
+    f(arStream, self->unk00);
+    void** vtable2 = *reinterpret_cast<void***>(arStream);
     Func f2 = reinterpret_cast<Func>(vtable2[4]);
-    f2(obj, self->unk04);
+    f2(arStream, self->unk04);
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_SaveGame
 
@@ -39,12 +39,12 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathingStreamRead& obj)
+extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    obj.vtable->func20(&obj, &value);
+    arStream.vtable->func20(&arStream, &value);
     out[0] = value;
-    obj.vtable->func20(&obj, &value);
+    arStream.vtable->func20(&arStream, &value);
     out[1] = value;
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
@@ -70,15 +70,15 @@ struct DesiredState {
     uint32_t unk04;
 };
 
-extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, void* obj)
+extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, void* arStream)
 {
-    void** vtable = *reinterpret_cast<void***>(obj);
+    void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Func)(void*, uint32_t);
     Func f = reinterpret_cast<Func>(vtable[4]);
-    f(obj, self->unk00);
-    void** vtable2 = *reinterpret_cast<void***>(obj);
+    f(arStream, self->unk00);
+    void** vtable2 = *reinterpret_cast<void***>(arStream);
     Func f2 = reinterpret_cast<Func>(vtable2[4]);
-    f2(obj, self->unk04);
+    f2(arStream, self->unk04);
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_SaveGame
 
@@ -96,12 +96,12 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathingStreamRead& obj)
+extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    obj.vtable->func20(&obj, &value);
+    arStream.vtable->func20(&arStream, &value);
     out[0] = value;
-    obj.vtable->func20(&obj, &value);
+    arStream.vtable->func20(&arStream, &value);
     out[1] = value;
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame
@@ -416,11 +416,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION
@@ -438,11 +438,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED

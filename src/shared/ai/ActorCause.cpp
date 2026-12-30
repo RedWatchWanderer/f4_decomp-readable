@@ -23,9 +23,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActorCause_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool ActorCause_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -47,8 +47,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool ActorCause_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ActorCause_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -231,17 +231,17 @@ extern float NiPoint3_ZERO_z;
 
 uint32_t* Actor_GetActorHandle(Actor* source, uint32_t* out);
 
-ActorCause* ActorCause_ctor_Actor(ActorCause* output, Actor* source)
+ActorCause* ActorCause_ctor_Actor(ActorCause* output, Actor* apActor)
 {
     uint32_t zero = 0;
     output->hActor = zero;
     uint32_t scratch;
 
-    if (source != 0) {
-        output->first.integer = source->first;
-        output->second.integer = source->second;
-        output->third.integer = source->third;
-        output->hActor = *Actor_GetActorHandle(source, &scratch);
+    if (apActor != 0) {
+        output->first.integer = apActor->first;
+        output->second.integer = apActor->second;
+        output->third.integer = apActor->third;
+        output->hActor = *Actor_GetActorHandle(apActor, &scratch);
     } else {
         output->first.number = NiPoint3_ZERO;
         output->second.number = NiPoint3_ZERO_y;
@@ -681,11 +681,11 @@ class BGSLoadGameBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t a, uint32_t b);
 extern "C" void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, void* src);
 
-extern "C" void ActorCause_LoadGame(ActorCause* self, BGSLoadGameBuffer* src)
+extern "C" void ActorCause_LoadGame(ActorCause* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(src, reinterpret_cast<uint8_t*>(self) + 4, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(src, reinterpret_cast<uint8_t*>(self) + 0x10, 4, 4);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(src, self);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 4, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 0x10, 4, 4);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self);
 }
 }   // namespace ns_ActorCause_LoadGame
 
@@ -979,21 +979,21 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void ActorCause_dtor(Arg1*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, Arg1* apArg1, Arg2* apArg2)
+unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, Arg1* apCause, Arg2* arbShouldDelete)
 {
-	if ((int)apArg1->u14 <= 0)
+	if ((int)apCause->u14 <= 0)
 	{
-	apArg1->u10 = 0xffffffff;
-	ActorCause_dtor(apArg1);
+	apCause->u10 = 0xffffffff;
+	ActorCause_dtor(apCause);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(apArg1, false);
-	apArg2->u0 = 1;
+	MemoryManager_Instance_cbuffer.Deallocate(apCause, false);
+	arbShouldDelete->u0 = 1;
 	return 1;
 	}
-	apArg2->u0 = 0;
+	arbShouldDelete->u0 = 0;
 	return 1;
 }
 }   // namespace ns_ActorCause_lambda_f3fb1d81_operator_call
@@ -1016,9 +1016,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActorCause_lambda_d476b42e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool ActorCause_lambda_d476b42e_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1029,9 +1029,9 @@ namespace ns_ActorCause_lambda_3136a55a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ActorCause_lambda_3136a55a_operator_call(void*, void* entry)
+bool ActorCause_lambda_3136a55a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorCause_lambda_3136a55a_operator_call
@@ -1043,9 +1043,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool ActorCause_lambda_3136a55a_helper_func_cdecl(void* const& item)
+bool ActorCause_lambda_3136a55a_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorCause_lambda_3136a55a_helper_func_cdecl
@@ -1066,8 +1066,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool ActorCause_lambda_e748ae03_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ActorCause_lambda_e748ae03_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1156,8 +1156,8 @@ struct EndIter {
 
 // Iterates actor causes and destroys and removes unreferenced entries.
 // src: PC_PDB_2019 0x14069a740
-void Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    (void)ctx;
+void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    (void)aFunctor;
     ActorCause** it;
     if (size == 0) {
         it = 0;
@@ -1175,7 +1175,7 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -1211,11 +1211,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_ActorCause_BSTArrayHeapAllocator_ActorCause(PointerArray* array, void* const& item)
+int32_t Find_ActorCause_BSTArrayHeapAllocator_ActorCause(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1297,14 +1297,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_ActorCause_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_ActorCause_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1339,10 +1339,10 @@ struct ActorCausePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ActorCausePtrArray::Clear(bool freeMemory)
+void ActorCausePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1386,9 +1386,9 @@ struct ActorCausePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void ActorCausePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void ActorCausePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(ActorCause*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(ActorCause*));
 }
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems
 
@@ -1448,9 +1448,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -1479,9 +1479,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {

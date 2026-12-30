@@ -15,20 +15,20 @@ struct hkGeometryData : public hkReferencedObject {
     hkArray<hkGeometryTriangle> m_triangles;
 };
 
-void splitSharedVertices(hkGeometryData* geom) {
-    hkArray<hkVector4f> newVerts;
-    newVerts.reserve(geom->m_triangles.getSize() * 3);
-    for (int i = 0; i < geom->m_triangles.getSize(); ++i) {
-        hkGeometryTriangle& tri = geom->m_triangles[i];
-        int base = newVerts.getSize();
-        hkVector4f* v = newVerts.expandBy(3);
-        v[0] = geom->m_vertices[tri.m_a];
+void splitSharedVertices(hkGeometryData* geometry) {
+    hkArray<hkVector4f> vertices;
+    vertices.reserve(geometry->m_triangles.getSize() * 3);
+    for (int i = 0; i < geometry->m_triangles.getSize(); ++i) {
+        hkGeometryTriangle& tri = geometry->m_triangles[i];
+        int base = vertices.getSize();
+        hkVector4f* v = vertices.expandBy(3);
+        v[0] = geometry->m_vertices[tri.m_a];
         tri.m_a = base;
-        v[1] = geom->m_vertices[tri.m_b];
+        v[1] = geometry->m_vertices[tri.m_b];
         tri.m_b = base + 1;
-        v[2] = geom->m_vertices[tri.m_c];
+        v[2] = geometry->m_vertices[tri.m_c];
         tri.m_c = base + 2;
     }
-    geom->m_vertices.clearAndDeallocate();
-    geom->m_vertices.append(newVerts);
+    geometry->m_vertices.clearAndDeallocate();
+    geometry->m_vertices.append(vertices);
 }

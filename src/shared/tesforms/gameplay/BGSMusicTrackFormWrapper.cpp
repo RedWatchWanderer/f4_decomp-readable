@@ -306,62 +306,62 @@ public:
 };
 
 // src: RTTI (BGSMusicTrackFormWrapper vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSMusicTrackFormWrapper::Load(TESFile* file)
+bool BGSMusicTrackFormWrapper::Load(TESFile* apFile)
 {
     bool result = true;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_CNAM: {
-            uint32_t type = 0;
-            file->GetChunkData(&type, 4);
+            uint32_t uitempint = 0;
+            apFile->GetChunkData(&uitempint, 4);
             BSIMusicTrack* track = 0;
-            MusicTrackCreatorEntry* entry = MusicTrackFactory::BSTSingletonImplicit_QInstance_BSIMusicTrack()->Find(type);
+            MusicTrackCreatorEntry* entry = MusicTrackFactory::BSTSingletonImplicit_QInstance_BSIMusicTrack()->Find(uitempint);
             if (entry && entry->value)
                 track = entry->value->Create();
             m_track = track;
             if (track)
-                track->Load(file);
+                track->Load(apFile);
             else
                 result = false;
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return result;
 }
@@ -1044,15 +1044,15 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy {
 extern "C" void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 extern "C" void* BSTFactoryManager_GetFactory_BSIMusicTrack(void* self, void* key);
 
-extern "C" void BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy(void* self, void* arg)
+extern "C" void BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy(void* arIdentifier, void* apCreatedObject)
 {
     void* ctx = BSTSingletonImplicit_QInstance_BSIMusicTrack();
-    void* obj = BSTFactoryManager_GetFactory_BSIMusicTrack(ctx, self);
+    void* obj = BSTFactoryManager_GetFactory_BSIMusicTrack(ctx, arIdentifier);
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, void*);
         Func func = reinterpret_cast<Func>(vtable[2]);
-        func(obj, arg);
+        func(obj, apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy
@@ -1081,19 +1081,19 @@ struct HashTable
 
 // Looks up a node by key in the bucket selected by the hash, stopping at the
 // table's end sentinel.  Returns the matching node, or null.
-HashNode* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(HashNode* buckets, uint32_t hash, uint32_t* key)
+HashNode* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(HashNode* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
     HashNode* found = nullptr;
-    if (!buckets)
+    if (!apTable)
         goto done;
 
-    HashNode* node = &buckets[(this->count - 1) & hash];
+    HashNode* node = &apTable[(this->count - 1) & aHashValue];
     if (!node)
         goto done;
     if (!node->next)
         goto done;
 
-    uint32_t wanted = *key;
+    uint32_t wanted = *aKey;
     do
     {
         if (node->key == wanted)
@@ -1158,10 +1158,10 @@ struct HashTable
     bool BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& key, void*& value) const;
 };
 
-bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& key, void*& value) const
+bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& aKey, void*& aValue) const
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
     HashEntry* found = 0;
     if (entries)
     {
@@ -1170,7 +1170,7 @@ bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& key,
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     found = entry;
                     break;
@@ -1181,7 +1181,7 @@ bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& key,
     }
     bool ok = found != 0;
     if (ok)
-        value = found->value;
+        aValue = found->value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSIMusicTrack
@@ -1224,10 +1224,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint32_t& key)
+void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;

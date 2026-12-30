@@ -51,22 +51,22 @@ struct BGSPerk {
 enum { GetBaseAV = 277, GetPermanentAV = 494 };
 
 // src: PC_PDB_2019 0x140571290
-void BGSPerk::BuildDescriptionString(BSString &out) const {
+void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
   static const FixedString gray("<font color='#888888'>");
   static const FixedString close("</font>");
   TESConditionItem *condition = conditions;
-  char level[64] = "";
-  char requirement[64] = "";
-  out.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
+  char strLevelTemp[64] = "";
+  char strReqsTemp[64] = "";
+  arOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
   signed char needed = requiredLevel;
   if (needed > 0) {
     if (needed <= pPlayer_2->Actor_GetLevel())
-      BSsprintf_char_uint64(level, sizeof(level), "%s %d", sLevelAbbrev_uValue_str,
+      BSsprintf_char_uint64(strLevelTemp, sizeof(strLevelTemp), "%s %d", sLevelAbbrev_uValue_str,
                     requiredLevel);
     else {
       const char *suffix = close.BSFixedString_QString();
       signed char displayLevel = requiredLevel;
-      BSsprintf_char_uint64(level, sizeof(level), "%s%s %d%s", gray.BSFixedString_QString(),
+      BSsprintf_char_uint64(strLevelTemp, sizeof(strLevelTemp), "%s%s %d%s", gray.BSFixedString_QString(),
                     sLevelAbbrev_uValue_str, displayLevel, suffix);
     }
   }
@@ -91,26 +91,26 @@ void BGSPerk::BuildDescriptionString(BSString &out) const {
                     condition->TESConditionItem_GetComparisonValue());
     int amount = static_cast<int>(condition->TESConditionItem_GetComparisonValue());
     if (met)
-      BSsprintf_char_uint64(requirement, sizeof(requirement), "%s %d", name, amount);
+      BSsprintf_char_uint64(strReqsTemp, sizeof(strReqsTemp), "%s %d", name, amount);
     else
-      BSsprintf_char_uint64(requirement, sizeof(requirement), "%s%s %d%s",
+      BSsprintf_char_uint64(strReqsTemp, sizeof(strReqsTemp), "%s%s %d%s",
                     gray.BSFixedString_QString(), name, amount, close.BSFixedString_QString());
   }
-  if (level[0] || requirement[0]) {
-    out.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(sRequirementsText_uValue_str);
-    if (level[0]) {
-      out.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(level);
-      if (requirement[0])
-        out.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(", ");
+  if (strLevelTemp[0] || strReqsTemp[0]) {
+    arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(sRequirementsText_uValue_str);
+    if (strLevelTemp[0]) {
+      arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(strLevelTemp);
+      if (strReqsTemp[0])
+        arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(", ");
     }
-    if (requirement[0])
-      out.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(requirement);
-    out.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign("\n");
+    if (strReqsTemp[0])
+      arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(strReqsTemp);
+    arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign("\n");
   }
-  BSString body;
-  description.TESDescription_GetDescription(body, 0);
-  out.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(body.text ? body.text : "");
-  char *allocation = body.text;
+  BSString tempDesc;
+  description.TESDescription_GetDescription(tempDesc, 0);
+  arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(tempDesc.text ? tempDesc.text : "");
+  char *allocation = tempDesc.text;
   if (allocation) {
     MemoryManager::Instance().Deallocate(allocation, false);
   }

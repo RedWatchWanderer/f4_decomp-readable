@@ -225,7 +225,7 @@ const __m128* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* instanc
 
 // Advances every particle of a cloth instance by one Verlet step: applies the
 // registered actions to a scratch force array, then integrates positions.
-void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClothInstance* context, hclSimClothInstance* instance, float timeStep)
+void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClothInstance* clothInstance, hclSimClothInstance* simClothInstance, float timeStep)
 {
     if (!HK_flyingcolors_cloth_hclIntegrateTaskCpu) {
         hclCheckKeycode();
@@ -236,11 +236,11 @@ void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClo
 
     static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->Mark("TtIntegrate");
 
-    hclSimClothData* cloth = instance->m_simClothData;
+    hclSimClothData* cloth = simClothInstance->m_simClothData;
     const __m128 timeStepSquared = _mm_set1_ps(timeStep * timeStep);
-    const __m128* gravity = hclSimClothInstance_getSimulationInfo(instance);
-    int particleCount = instance->positions.count;
-    const __m128 velocityScale = _mm_set1_ps(instance->m_effectiveGlobalDampingInv);
+    const __m128* gravity = hclSimClothInstance_getSimulationInfo(simClothInstance);
+    int particleCount = simClothInstance->positions.count;
+    const __m128 velocityScale = _mm_set1_ps(simClothInstance->m_effectiveGlobalDampingInv);
 
     // Per-particle external forces, taken from the thread's stack allocator.
     __m128* forces;
@@ -258,16 +258,16 @@ void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClo
         *fill++ = zero;
 
     static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->Mark("TtActions");
-    for (int i = 0; i < instance->actions.count; ++i) {
-        ClothAction* action = instance->actions.data[i];
+    for (int i = 0; i < simClothInstance->actions.count; ++i) {
+        ClothAction* action = simClothInstance->actions.data[i];
         if (action)
-            action->Apply(instance, timeStep, forces);
+            action->Apply(simClothInstance, timeStep, forces);
     }
     static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->Mark("Et");
 
     const ParticleData* particle = cloth->particles.data;
-    __m128* position = instance->positions.data;
-    __m128* previous = instance->previousPositions.data;
+    __m128* position = simClothInstance->positions.data;
+    __m128* previous = simClothInstance->previousPositions.data;
 
     // Verlet step, four particles at a time.
     int blockCount = particleCount / 4;

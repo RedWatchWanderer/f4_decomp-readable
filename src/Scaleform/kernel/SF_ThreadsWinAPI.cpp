@@ -148,18 +148,18 @@ struct Hash {
     Table* tab;
 };
 
-void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
+void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
     Table* t = self->tab;
     if (!t) {
-        Scaleform_HashSetBase_setRawCapacity_Thread(self, out, 8);
+        Scaleform_HashSetBase_setRawCapacity_Thread(self, pmemAddr, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
-        Scaleform_HashSetBase_setRawCapacity_Thread(self, out, t->mask * 2 + 2);
+        Scaleform_HashSetBase_setRawCapacity_Thread(self, pmemAddr, t->mask * 2 + 2);
     }
     t = self->tab;
-    hash &= t->mask;
+    hashValue &= t->mask;
     self->tab->count++;
     t = self->tab;
-    Bucket* b = &t->buckets[hash];
+    Bucket* b = &t->buckets[hashValue];
     unsigned long long next = b->next;
     unsigned long long v;
     if (next == (unsigned long long)-2) {
@@ -167,12 +167,12 @@ void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long 
         v = *val;
     } else {
         unsigned long long mask = t->mask;
-        unsigned long long idx = hash;
+        unsigned long long idx = hashValue;
         do {
             idx = (idx + 1) & mask;
         } while (t->buckets[idx].next != (unsigned long long)-2);
         Bucket* freeB = &t->buckets[idx];
-        if (b->key == hash) {
+        if (b->key == hashValue) {
             if (freeB) {
                 freeB->next = next;
                 freeB->key = b->key;
@@ -183,7 +183,7 @@ void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long 
         } else {
             unsigned long long prev = b->key;
             Bucket* p = &t->buckets[prev];
-            while (p->next != hash) {
+            while (p->next != hashValue) {
                 prev = p->next;
                 p = &t->buckets[prev];
             }
@@ -197,7 +197,7 @@ void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long 
             b->next = (unsigned long long)-1;
         }
     }
-    b->key = hash;
+    b->key = hashValue;
     b->val = v;
 }
 }   // namespace ns_Scaleform_HashSetBase_add_Thread
@@ -377,7 +377,7 @@ struct CreateParams
 
 extern "C" void Scaleform_Waitable_ctor(Thread* object, bool flag);
 
-Thread* Scaleform_Thread_ctor_CreateParams(Thread* object, const CreateParams* source)
+Thread* Scaleform_Thread_ctor_CreateParams(Thread* object, const CreateParams* params)
 {
     Scaleform_Waitable_ctor(object, true);
     object->vptr = Scaleform_Thread_vftable_Waitable;
@@ -391,12 +391,12 @@ Thread* Scaleform_Thread_ctor_CreateParams(Thread* object, const CreateParams* s
     object->unk50 = 0;
     object->unk58 = 0;
     object->unk34 = 0;
-    object->unk38 = source->stackSize;
-    object->unk40 = source->processor;
-    object->unk44 = source->priority;
-    object->unk20 = source->threadFunction;
-    object->unk28 = source->userHandle;
-    uint32_t flags = source->initialState;
+    object->unk38 = params->stackSize;
+    object->unk40 = params->processor;
+    object->unk44 = params->priority;
+    object->unk20 = params->threadFunction;
+    object->unk28 = params->userHandle;
+    uint32_t flags = params->initialState;
     if (flags)
     {
         Callback callback = *(Callback*)(object->vptr + 0x28);
@@ -431,9 +431,9 @@ struct Thread
     uint32_t unk58;
 };
 
-Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* source, int kind)
+Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* stackSize, int processor)
 {
-    Scaleform_Waitable_ctor(object, true, kind);
+    Scaleform_Waitable_ctor(object, true, processor);
     object->vtable = Scaleform_Thread_vftable_Waitable;
     object->secondaryVtable = Scaleform_Thread_vftable_AcquireInterface;
     object->flags;
@@ -447,8 +447,8 @@ Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* source, int kind)
     object->suspendCount = 0;
     object->unk20 = 0;
     object->unk28 = 0;
-    object->source = source;
-    object->kind = kind;
+    object->source = stackSize;
+    object->kind = processor;
     object->priority = 3;
     return object;
 }
@@ -1133,19 +1133,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_Thread(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_Thread(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_Thread(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_Thread(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_Thread(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_Thread(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_Thread(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_Thread
 
@@ -1286,12 +1286,12 @@ void Scaleform_Thread_FinishAndRelease(Thread*);
 void Scaleform_ThreadList_removeThread(void*, Thread*);
 void endthreadex(int);
 
-void Scaleform_Thread_Exit(Thread* apArg1, int apArg2)
+void Scaleform_Thread_Exit(Thread* apArg1, int exitCode)
 {
-    apArg1->vf4(apArg2);
+    apArg1->vf4(exitCode);
     Scaleform_Thread_FinishAndRelease(apArg1);
     Scaleform_ThreadList_removeThread(Scaleform_ThreadList_pRunningThreads, apArg1);
-    endthreadex(apArg2);
+    endthreadex(exitCode);
 }
 }   // namespace ns_Scaleform_Thread_Exit
 
@@ -1547,9 +1547,9 @@ public:
 // src: PC_PDB_2019 0x14203f8a0
 int Thread::GetCPUCount()
 {
-    SYSTEM_INFO info;
-    GetSystemInfo(&info);
-    return static_cast<int>(info.dwNumberOfProcessors);
+    SYSTEM_INFO sysInfo;
+    GetSystemInfo(&sysInfo);
+    return static_cast<int>(sysInfo.dwNumberOfProcessors);
 }
 
 }
@@ -1865,9 +1865,9 @@ bool MSleep(unsigned int milliseconds);
 
 }
 
-bool Scaleform_Thread_MSleep(unsigned int milliseconds)
+bool Scaleform_Thread_MSleep(unsigned int msecs)
 {
-    Sleep(milliseconds);
+    Sleep(msecs);
     return true;
 }
 }   // namespace ns_Scaleform_Thread_MSleep

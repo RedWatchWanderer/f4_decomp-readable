@@ -120,12 +120,12 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase(
     const hknpShape* targetShape,
     const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& targetToQuery,
+    const hkTransformf& queryToTarget,
     bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    hkTransformf queryToTarget;
-    queryToTarget.setInverse(targetToQuery);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(queryToTarget);
 
     hknpClosestPointsQuery flippedQuery(query);
     flippedQuery.m_shape = targetShape;
@@ -146,7 +146,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase(
         query.m_shape,
         query.m_filterData,
         queryShapeInfo,
-        queryToTarget,
+        targetToQuery,
         !queryAndTargetSwapped,
         &flippedCollector);
 
@@ -246,10 +246,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_KeyCenter2(int count)
+void* hkAllocateStack_KeyCenter2(int n)
 {
-    hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 16);
+    hkLifoAllocator* mem = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    return mem->fastBlockAlloc(n * 16);
 }
 }   // namespace ns_hkAllocateStack_KeyCenter2
 
@@ -263,15 +263,15 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkRadixSort_SortData32(int n, const char*) {
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    StackAlloc* mem = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    char* p = s->cur;
+    char* p = mem->cur;
     char* next = p + sz;
-    if (sz <= s->maxSize && next <= s->end) {
-        s->cur = next;
+    if (sz <= mem->maxSize && next <= mem->end) {
+        mem->cur = next;
         return p;
     }
-    return hkLifoAllocator_allocateFromNewSlab(s, sz);
+    return hkLifoAllocator_allocateFromNewSlab(mem, sz);
 }
 }   // namespace ns_hkAllocateStack_hkRadixSort_SortData32
 
@@ -285,15 +285,15 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_TreeSortData(int n, const char*) {
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    StackAlloc* mem = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    char* p = s->cur;
+    char* p = mem->cur;
     char* next = p + sz;
-    if (sz <= s->maxSize && next <= s->end) {
-        s->cur = next;
+    if (sz <= mem->maxSize && next <= mem->end) {
+        mem->cur = next;
         return p;
     }
-    return hkLifoAllocator_allocateFromNewSlab(s, sz);
+    return hkLifoAllocator_allocateFromNewSlab(mem, sz);
 }
 }   // namespace ns_hkAllocateStack_TreeSortData
 
@@ -323,10 +323,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hkAabb16(int count)
+void* hkAllocateStack_hkAabb16(int n)
 {
-    hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 16);
+    hkLifoAllocator* mem = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    return mem->fastBlockAlloc(n * 16);
 }
 }   // namespace ns_hkAllocateStack_hkAabb16
 
@@ -553,14 +553,14 @@ namespace hkAlgorithm
     {
         for (int i = 0; i < size; i++)
         {
-            const T temp = pArr[i];
+            const T key = pArr[i];
             int j = i;
-            while (j > 0 && cmpLess(temp, pArr[j - 1]))
+            while (j > 0 && cmpLess(key, pArr[j - 1]))
             {
                 pArr[j] = pArr[j - 1];
                 j--;
             }
-            pArr[j] = temp;
+            pArr[j] = key;
         }
     }
 

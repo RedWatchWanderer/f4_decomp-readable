@@ -55,10 +55,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSPackIn_lambda_b27cb0d3_operator_call(const uint32_t& key, void* const& item)
+bool BGSPackIn_lambda_b27cb0d3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -71,10 +71,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSPackIn_lambda_bae68704_operator_call(const uint32_t& key, void* const& item)
+bool BGSPackIn_lambda_bae68704_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -87,10 +87,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPackIn_lambda_95130e03_operator_call(void* context, ManagedObject* const& object)
+bool BGSPackIn_lambda_95130e03_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -107,10 +107,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPackIn_lambda_95130e03_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPackIn_lambda_95130e03_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -125,9 +125,9 @@ namespace ns_BGSPackIn_lambda_f831c2dc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSPackIn_lambda_f831c2dc_operator_call(void*, void* entry)
+bool BGSPackIn_lambda_f831c2dc_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPackIn_lambda_f831c2dc_operator_call

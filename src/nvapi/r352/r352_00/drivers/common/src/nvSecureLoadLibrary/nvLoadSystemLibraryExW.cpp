@@ -12,26 +12,26 @@ int ContainsPathSeparator(const wchar_t* pszPath);
 wchar_t* CreateSystemFilePath(const wchar_t* pszModuleName);
 
 // src: PC_PDB_2019 0x14296b600 (loads a module by bare name from the system directory only)
-extern "C" HINSTANCE* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags)
+extern "C" HINSTANCE* __cdecl nvLoadSystemLibraryExW(const wchar_t* fileName, unsigned long dwFlags)
 {
     HINSTANCE* hResult = 0;
-    wchar_t* pszWideFileName;
+    wchar_t* systemFilePath;
 
     SetLastError(0);
 
-    if (ContainsPathSeparator(pszFileName))
+    if (ContainsPathSeparator(fileName))
     {
         SetLastError(0xa0);
     }
     else
     {
-        pszWideFileName = CreateSystemFilePath(pszFileName);
-        if (!pszFileName || pszWideFileName)
+        systemFilePath = CreateSystemFilePath(fileName);
+        if (!fileName || systemFilePath)
         {
-            hResult = LoadLibraryExW(pszWideFileName, 0, dwFlags & 0xffffe0f7);
+            hResult = LoadLibraryExW(systemFilePath, 0, dwFlags & 0xffffe0f7);
         }
 
-        LocalFree(pszWideFileName);
+        LocalFree(systemFilePath);
     }
 
     return hResult;

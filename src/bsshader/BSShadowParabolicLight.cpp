@@ -214,10 +214,10 @@ void BSShadowLight_RenderShadowMap(BSShadowParabolicLight* light, ShadowMapData*
 
 // src: RTTI (slot 10 of BSShadowParabolicLight's vtable) and a reasoned name. Renders the shadow maps selected in mask,
 // the second facing backwards, with the light's range published for the shaders while each is drawn.
-void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t mask)
+void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t auiIndexFlags)
 {
     for (uint32_t i = 0; i < light->mapCount; ++i) {
-        if (mask & (1 << i)) {
+        if (auiIndexFlags & (1 << i)) {
             BSShadowParabolicLight_fCurrentDir = -1.0f;
             if (i != 1) {
                 BSShadowParabolicLight_fCurrentDir = 1.0f;
@@ -235,10 +235,10 @@ namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call
@@ -259,9 +259,9 @@ namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl(void* apArg)
+bool BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl

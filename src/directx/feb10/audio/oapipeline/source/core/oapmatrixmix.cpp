@@ -28,89 +28,89 @@ struct SMatrixMixParameters {
 #pragma pack(pop)
 
 
-void MatrixMixFromInt16DiagonalSafe(const SMatrixMixParameters* __restrict parameters)
+void MatrixMixFromInt16DiagonalSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
 {
-    const short* src = static_cast<const short*>(parameters->pvSrc);
-    float* dst = parameters->pfl32Dst;
-    const unsigned __int64 samples = parameters->uSrcSampleCount;
-    unsigned __int64 channels = parameters->uSrcChannelCount;
-    if (parameters->fScalarMatrix) channels = 1;
-    float gain[8];
-    float step[8];
+    const short* src = static_cast<const short*>(pMatrixMixParameters->pvSrc);
+    float* dst = pMatrixMixParameters->pfl32Dst;
+    const unsigned __int64 samples = pMatrixMixParameters->uSrcSampleCount;
+    unsigned __int64 channels = pMatrixMixParameters->uSrcChannelCount;
+    if (pMatrixMixParameters->fScalarMatrix) channels = 1;
+    float fl32MatrixDiagonal[8];
+    float fl32RampDiagonal[8];
 
     switch (channels) {
     case 1:
-        gain[0] = parameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
         }
         break;
     case 2:
-        gain[0] = parameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
-        gain[1] = parameters->pfl32MatrixCoefficients[3] * (1.0f / 32768.0f);
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
-            step[1] = parameters->pfl32RampCoefficients[3] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[3] * (1.0f / 32768.0f);
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[3] * (1.0f / 32768.0f);
         }
         break;
     case 3:
-        gain[0] = parameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
-        gain[1] = parameters->pfl32MatrixCoefficients[4] * (1.0f / 32768.0f);
-        gain[2] = parameters->pfl32MatrixCoefficients[8] * (1.0f / 32768.0f);
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
-            step[1] = parameters->pfl32RampCoefficients[4] * (1.0f / 32768.0f);
-            step[2] = parameters->pfl32RampCoefficients[8] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[4] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[8] * (1.0f / 32768.0f);
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[4] * (1.0f / 32768.0f);
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[8] * (1.0f / 32768.0f);
         }
         break;
     case 4:
-        gain[0] = parameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
-        gain[1] = parameters->pfl32MatrixCoefficients[5] * (1.0f / 32768.0f);
-        gain[2] = parameters->pfl32MatrixCoefficients[10] * (1.0f / 32768.0f);
-        gain[3] = parameters->pfl32MatrixCoefficients[15] * (1.0f / 32768.0f);
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
-            step[1] = parameters->pfl32RampCoefficients[5] * (1.0f / 32768.0f);
-            step[2] = parameters->pfl32RampCoefficients[10] * (1.0f / 32768.0f);
-            step[3] = parameters->pfl32RampCoefficients[15] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[5] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[10] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[3] = pMatrixMixParameters->pfl32MatrixCoefficients[15] * (1.0f / 32768.0f);
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[5] * (1.0f / 32768.0f);
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[10] * (1.0f / 32768.0f);
+            fl32RampDiagonal[3] = pMatrixMixParameters->pfl32RampCoefficients[15] * (1.0f / 32768.0f);
         }
         break;
     case 5:
-        gain[0] = parameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
-        gain[1] = parameters->pfl32MatrixCoefficients[6] * (1.0f / 32768.0f);
-        gain[2] = parameters->pfl32MatrixCoefficients[12] * (1.0f / 32768.0f);
-        gain[3] = parameters->pfl32MatrixCoefficients[18] * (1.0f / 32768.0f);
-        gain[4] = parameters->pfl32MatrixCoefficients[24] * (1.0f / 32768.0f);
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
-            step[1] = parameters->pfl32RampCoefficients[6] * (1.0f / 32768.0f);
-            step[2] = parameters->pfl32RampCoefficients[12] * (1.0f / 32768.0f);
-            step[3] = parameters->pfl32RampCoefficients[18] * (1.0f / 32768.0f);
-            step[4] = parameters->pfl32RampCoefficients[24] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[6] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[12] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[3] = pMatrixMixParameters->pfl32MatrixCoefficients[18] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[4] = pMatrixMixParameters->pfl32MatrixCoefficients[24] * (1.0f / 32768.0f);
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[6] * (1.0f / 32768.0f);
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[12] * (1.0f / 32768.0f);
+            fl32RampDiagonal[3] = pMatrixMixParameters->pfl32RampCoefficients[18] * (1.0f / 32768.0f);
+            fl32RampDiagonal[4] = pMatrixMixParameters->pfl32RampCoefficients[24] * (1.0f / 32768.0f);
         }
         break;
     case 6:
-        gain[0] = parameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
-        gain[1] = parameters->pfl32MatrixCoefficients[7] * (1.0f / 32768.0f);
-        gain[2] = parameters->pfl32MatrixCoefficients[14] * (1.0f / 32768.0f);
-        gain[3] = parameters->pfl32MatrixCoefficients[21] * (1.0f / 32768.0f);
-        gain[4] = parameters->pfl32MatrixCoefficients[28] * (1.0f / 32768.0f);
-        gain[5] = parameters->pfl32MatrixCoefficients[35] * (1.0f / 32768.0f);
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
-            step[1] = parameters->pfl32RampCoefficients[7] * (1.0f / 32768.0f);
-            step[2] = parameters->pfl32RampCoefficients[14] * (1.0f / 32768.0f);
-            step[3] = parameters->pfl32RampCoefficients[21] * (1.0f / 32768.0f);
-            step[4] = parameters->pfl32RampCoefficients[28] * (1.0f / 32768.0f);
-            step[5] = parameters->pfl32RampCoefficients[35] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[7] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[14] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[3] = pMatrixMixParameters->pfl32MatrixCoefficients[21] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[4] = pMatrixMixParameters->pfl32MatrixCoefficients[28] * (1.0f / 32768.0f);
+        fl32MatrixDiagonal[5] = pMatrixMixParameters->pfl32MatrixCoefficients[35] * (1.0f / 32768.0f);
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0] * (1.0f / 32768.0f);
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[7] * (1.0f / 32768.0f);
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[14] * (1.0f / 32768.0f);
+            fl32RampDiagonal[3] = pMatrixMixParameters->pfl32RampCoefficients[21] * (1.0f / 32768.0f);
+            fl32RampDiagonal[4] = pMatrixMixParameters->pfl32RampCoefficients[28] * (1.0f / 32768.0f);
+            fl32RampDiagonal[5] = pMatrixMixParameters->pfl32RampCoefficients[35] * (1.0f / 32768.0f);
         }
         break;
     }
-    const __int64 mix = parameters->fMixWithDestination;
+    const __int64 mix = pMatrixMixParameters->fMixWithDestination;
     unsigned __int64 channel = 0;
-    if (!parameters->pfl32RampCoefficients) {
+    if (!pMatrixMixParameters->pfl32RampCoefficients) {
         for (unsigned __int64 sample = 0; sample < samples; ++sample) {
-            const float factor = gain[channel];
+            const float factor = fl32MatrixDiagonal[channel];
             const float value = factor * src[sample];
             if (mix)
                 dst[sample] += value;
@@ -121,9 +121,9 @@ void MatrixMixFromInt16DiagonalSafe(const SMatrixMixParameters* __restrict param
         }
     } else {
         for (unsigned __int64 sample = 0; sample < samples; ++sample) {
-            const float factor = gain[channel];
+            const float factor = fl32MatrixDiagonal[channel];
             const float value = factor * src[sample];
-            gain[channel] += step[channel];
+            fl32MatrixDiagonal[channel] += fl32RampDiagonal[channel];
             if (mix)
                 dst[sample] += value;
             else
@@ -164,13 +164,13 @@ struct SMatrixMixParameters {
 
 
 // src: PC_PDB_2019 0x141b05f90
-void MatrixMixFromInt16QuadTo5Point1Safe(const SMatrixMixParameters* __restrict parameters)
+void MatrixMixFromInt16QuadTo5Point1Safe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
 {
-    const short* src = static_cast<const short*>(parameters->pvSrc);
-    float* dst = parameters->pfl32Dst;
-    const float* matrix = parameters->pfl32MatrixCoefficients;
-    const unsigned __int64 samples = parameters->uSrcSampleCount;
-    const __int64 mix = parameters->fMixWithDestination;
+    const short* src = static_cast<const short*>(pMatrixMixParameters->pvSrc);
+    float* dst = pMatrixMixParameters->pfl32Dst;
+    const float* matrix = pMatrixMixParameters->pfl32MatrixCoefficients;
+    const unsigned __int64 samples = pMatrixMixParameters->uSrcSampleCount;
+    const __int64 mix = pMatrixMixParameters->fMixWithDestination;
     const float scale = 1.0f / 32768.0f;
     float frontLeftToFrontLeft = matrix[0] * scale;
     float frontRightToFrontLeft = matrix[1] * scale;
@@ -197,7 +197,7 @@ void MatrixMixFromInt16QuadTo5Point1Safe(const SMatrixMixParameters* __restrict 
     float rearLeftToRearRight = matrix[22] * scale;
     float rearRightToRearRight = matrix[23] * scale;
 
-    if (!parameters->pfl32RampCoefficients) {
+    if (!pMatrixMixParameters->pfl32RampCoefficients) {
         for (unsigned __int64 sample = 0; sample < samples; sample += 4) {
             const float FrontLeft = static_cast<float>(*src++);
             const float FrontRight = static_cast<float>(*src++);
@@ -220,7 +220,7 @@ void MatrixMixFromInt16QuadTo5Point1Safe(const SMatrixMixParameters* __restrict 
             }
         }
     } else {
-        const float* ramp = parameters->pfl32RampCoefficients;
+        const float* ramp = pMatrixMixParameters->pfl32RampCoefficients;
         const float frontLeftToFrontLeftStep = ramp[0] * scale;
         const float frontRightToFrontLeftStep = ramp[1] * scale;
         const float rearLeftToFrontLeftStep = ramp[2] * scale;
@@ -321,13 +321,13 @@ struct SMatrixMixParameters {
 
 
 // src: PC_PDB_2019 0x141b069f0
-void MatrixMixFromInt165Point1ToStereoSafe(const SMatrixMixParameters* __restrict parameters)
+void MatrixMixFromInt165Point1ToStereoSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
 {
-    const short* src = static_cast<const short*>(parameters->pvSrc);
-    float* dst = parameters->pfl32Dst;
-    const float* matrix = parameters->pfl32MatrixCoefficients;
-    const unsigned __int64 samples = parameters->uSrcSampleCount;
-    const __int64 mix = parameters->fMixWithDestination;
+    const short* src = static_cast<const short*>(pMatrixMixParameters->pvSrc);
+    float* dst = pMatrixMixParameters->pfl32Dst;
+    const float* matrix = pMatrixMixParameters->pfl32MatrixCoefficients;
+    const unsigned __int64 samples = pMatrixMixParameters->uSrcSampleCount;
+    const __int64 mix = pMatrixMixParameters->fMixWithDestination;
     const float scale = 1.0f / 32768.0f;
     float w0 = matrix[0] * scale;
     float w1 = matrix[1] * scale;
@@ -341,7 +341,7 @@ void MatrixMixFromInt165Point1ToStereoSafe(const SMatrixMixParameters* __restric
     float w9 = matrix[9] * scale;
     float w10 = matrix[10] * scale;
     float w11 = matrix[11] * scale;
-    if (!parameters->pfl32RampCoefficients) {
+    if (!pMatrixMixParameters->pfl32RampCoefficients) {
         for (unsigned __int64 i = 0; i < samples; i += 6) {
             float frontLeft = static_cast<float>(*src++);
             float frontRight = static_cast<float>(*src++);
@@ -358,7 +358,7 @@ void MatrixMixFromInt165Point1ToStereoSafe(const SMatrixMixParameters* __restric
             }
         }
     } else {
-        const float* ramp = parameters->pfl32RampCoefficients;
+        const float* ramp = pMatrixMixParameters->pfl32RampCoefficients;
         float step0 = ramp[0] * scale;
         float step1 = ramp[1] * scale;
         float step2 = ramp[2] * scale;
@@ -613,16 +613,16 @@ namespace OAPIPELINE
 #pragma pack(pop)
 
     // src: reasoned name (one input channel to two output channels, next to MatrixMixFromInt16MonoTo5Point1Safe)
-    void MatrixMixFromInt16MonoToStereoSafe(const SMatrixMixParameters* __restrict params)
+    void MatrixMixFromInt16MonoToStereoSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
     {
         const float kInt16Scale = 3.0517578125e-05f;
-        const short* input = static_cast<const short*>(params->input);
-        float* output = params->output;
-        size_t framesLeft = params->frameCount;
-        const ptrdiff_t accumulate = params->accumulate;
-        float left = params->coefficients[0] * kInt16Scale;
-        float right = params->coefficients[1] * kInt16Scale;
-        if (params->coefficientDeltas == 0)
+        const short* input = static_cast<const short*>(pMatrixMixParameters->input);
+        float* output = pMatrixMixParameters->output;
+        size_t framesLeft = pMatrixMixParameters->frameCount;
+        const ptrdiff_t accumulate = pMatrixMixParameters->accumulate;
+        float left = pMatrixMixParameters->coefficients[0] * kInt16Scale;
+        float right = pMatrixMixParameters->coefficients[1] * kInt16Scale;
+        if (pMatrixMixParameters->coefficientDeltas == 0)
         {
             while (framesLeft != 0)
             {
@@ -643,8 +643,8 @@ namespace OAPIPELINE
         }
         else
         {
-            const float leftDelta = params->coefficientDeltas[0] * kInt16Scale;
-            const float rightDelta = params->coefficientDeltas[1] * kInt16Scale;
+            const float leftDelta = pMatrixMixParameters->coefficientDeltas[0] * kInt16Scale;
+            const float rightDelta = pMatrixMixParameters->coefficientDeltas[1] * kInt16Scale;
             while (framesLeft != 0)
             {
                 const float sample = static_cast<float>(*input);
@@ -693,89 +693,89 @@ struct SMatrixMixParameters {
 #pragma pack(pop)
 
 
-void MatrixMixFromFl32DiagonalSafe(const SMatrixMixParameters* __restrict parameters)
+void MatrixMixFromFl32DiagonalSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
 {
-    const float* src = static_cast<const float*>(parameters->pvSrc);
-    float* dst = parameters->pfl32Dst;
-    const unsigned __int64 samples = parameters->uSrcSampleCount;
-    unsigned __int64 channels = parameters->uSrcChannelCount;
-    if (parameters->fScalarMatrix) channels = 1;
-    float gain[8];
-    float step[8];
+    const float* src = static_cast<const float*>(pMatrixMixParameters->pvSrc);
+    float* dst = pMatrixMixParameters->pfl32Dst;
+    const unsigned __int64 samples = pMatrixMixParameters->uSrcSampleCount;
+    unsigned __int64 channels = pMatrixMixParameters->uSrcChannelCount;
+    if (pMatrixMixParameters->fScalarMatrix) channels = 1;
+    float fl32MatrixDiagonal[8];
+    float fl32RampDiagonal[8];
 
     switch (channels) {
     case 1:
-        gain[0] = parameters->pfl32MatrixCoefficients[0];
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0];
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0];
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0];
         }
         break;
     case 2:
-        gain[0] = parameters->pfl32MatrixCoefficients[0];
-        gain[1] = parameters->pfl32MatrixCoefficients[3];
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0];
-            step[1] = parameters->pfl32RampCoefficients[3];
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0];
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[3];
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0];
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[3];
         }
         break;
     case 3:
-        gain[0] = parameters->pfl32MatrixCoefficients[0];
-        gain[1] = parameters->pfl32MatrixCoefficients[4];
-        gain[2] = parameters->pfl32MatrixCoefficients[8];
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0];
-            step[1] = parameters->pfl32RampCoefficients[4];
-            step[2] = parameters->pfl32RampCoefficients[8];
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0];
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[4];
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[8];
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0];
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[4];
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[8];
         }
         break;
     case 4:
-        gain[0] = parameters->pfl32MatrixCoefficients[0];
-        gain[1] = parameters->pfl32MatrixCoefficients[5];
-        gain[2] = parameters->pfl32MatrixCoefficients[10];
-        gain[3] = parameters->pfl32MatrixCoefficients[15];
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0];
-            step[1] = parameters->pfl32RampCoefficients[5];
-            step[2] = parameters->pfl32RampCoefficients[10];
-            step[3] = parameters->pfl32RampCoefficients[15];
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0];
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[5];
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[10];
+        fl32MatrixDiagonal[3] = pMatrixMixParameters->pfl32MatrixCoefficients[15];
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0];
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[5];
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[10];
+            fl32RampDiagonal[3] = pMatrixMixParameters->pfl32RampCoefficients[15];
         }
         break;
     case 5:
-        gain[0] = parameters->pfl32MatrixCoefficients[0];
-        gain[1] = parameters->pfl32MatrixCoefficients[6];
-        gain[2] = parameters->pfl32MatrixCoefficients[12];
-        gain[3] = parameters->pfl32MatrixCoefficients[18];
-        gain[4] = parameters->pfl32MatrixCoefficients[24];
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0];
-            step[1] = parameters->pfl32RampCoefficients[6];
-            step[2] = parameters->pfl32RampCoefficients[12];
-            step[3] = parameters->pfl32RampCoefficients[18];
-            step[4] = parameters->pfl32RampCoefficients[24];
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0];
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[6];
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[12];
+        fl32MatrixDiagonal[3] = pMatrixMixParameters->pfl32MatrixCoefficients[18];
+        fl32MatrixDiagonal[4] = pMatrixMixParameters->pfl32MatrixCoefficients[24];
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0];
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[6];
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[12];
+            fl32RampDiagonal[3] = pMatrixMixParameters->pfl32RampCoefficients[18];
+            fl32RampDiagonal[4] = pMatrixMixParameters->pfl32RampCoefficients[24];
         }
         break;
     case 6:
-        gain[0] = parameters->pfl32MatrixCoefficients[0];
-        gain[1] = parameters->pfl32MatrixCoefficients[7];
-        gain[2] = parameters->pfl32MatrixCoefficients[14];
-        gain[3] = parameters->pfl32MatrixCoefficients[21];
-        gain[4] = parameters->pfl32MatrixCoefficients[28];
-        gain[5] = parameters->pfl32MatrixCoefficients[35];
-        if (parameters->pfl32RampCoefficients) {
-            step[0] = parameters->pfl32RampCoefficients[0];
-            step[1] = parameters->pfl32RampCoefficients[7];
-            step[2] = parameters->pfl32RampCoefficients[14];
-            step[3] = parameters->pfl32RampCoefficients[21];
-            step[4] = parameters->pfl32RampCoefficients[28];
-            step[5] = parameters->pfl32RampCoefficients[35];
+        fl32MatrixDiagonal[0] = pMatrixMixParameters->pfl32MatrixCoefficients[0];
+        fl32MatrixDiagonal[1] = pMatrixMixParameters->pfl32MatrixCoefficients[7];
+        fl32MatrixDiagonal[2] = pMatrixMixParameters->pfl32MatrixCoefficients[14];
+        fl32MatrixDiagonal[3] = pMatrixMixParameters->pfl32MatrixCoefficients[21];
+        fl32MatrixDiagonal[4] = pMatrixMixParameters->pfl32MatrixCoefficients[28];
+        fl32MatrixDiagonal[5] = pMatrixMixParameters->pfl32MatrixCoefficients[35];
+        if (pMatrixMixParameters->pfl32RampCoefficients) {
+            fl32RampDiagonal[0] = pMatrixMixParameters->pfl32RampCoefficients[0];
+            fl32RampDiagonal[1] = pMatrixMixParameters->pfl32RampCoefficients[7];
+            fl32RampDiagonal[2] = pMatrixMixParameters->pfl32RampCoefficients[14];
+            fl32RampDiagonal[3] = pMatrixMixParameters->pfl32RampCoefficients[21];
+            fl32RampDiagonal[4] = pMatrixMixParameters->pfl32RampCoefficients[28];
+            fl32RampDiagonal[5] = pMatrixMixParameters->pfl32RampCoefficients[35];
         }
         break;
     }
-    const __int64 mix = parameters->fMixWithDestination;
+    const __int64 mix = pMatrixMixParameters->fMixWithDestination;
     unsigned __int64 channel = 0;
-    if (!parameters->pfl32RampCoefficients) {
+    if (!pMatrixMixParameters->pfl32RampCoefficients) {
         for (unsigned __int64 sample = 0; sample < samples; ++sample) {
-            const float factor = gain[channel];
+            const float factor = fl32MatrixDiagonal[channel];
             const float value = factor * src[sample];
             if (mix)
                 dst[sample] += value;
@@ -786,9 +786,9 @@ void MatrixMixFromFl32DiagonalSafe(const SMatrixMixParameters* __restrict parame
         }
     } else {
         for (unsigned __int64 sample = 0; sample < samples; ++sample) {
-            const float factor = gain[channel];
+            const float factor = fl32MatrixDiagonal[channel];
             const float value = factor * src[sample];
-            gain[channel] += step[channel];
+            fl32MatrixDiagonal[channel] += fl32RampDiagonal[channel];
             if (mix)
                 dst[sample] += value;
             else
@@ -827,13 +827,13 @@ struct SMatrixMixParameters {
 
 
 // src: PC_PDB_2019 0x141b07f60
-void MatrixMixFromFl32QuadTo5Point1Safe(const SMatrixMixParameters* __restrict parameters)
+void MatrixMixFromFl32QuadTo5Point1Safe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
 {
-    const float* src = static_cast<const float*>(parameters->pvSrc);
-    float* __restrict dst = parameters->pfl32Dst;
-    const float* matrix = parameters->pfl32MatrixCoefficients;
-    const unsigned __int64 samples = parameters->uSrcSampleCount;
-    const __int64 mix = parameters->fMixWithDestination;
+    const float* src = static_cast<const float*>(pMatrixMixParameters->pvSrc);
+    float* __restrict dst = pMatrixMixParameters->pfl32Dst;
+    const float* matrix = pMatrixMixParameters->pfl32MatrixCoefficients;
+    const unsigned __int64 samples = pMatrixMixParameters->uSrcSampleCount;
+    const __int64 mix = pMatrixMixParameters->fMixWithDestination;
     float frontLeftToFrontLeft = matrix[0];
     float frontRightToFrontLeft = matrix[1];
     float rearLeftToFrontLeft = matrix[2];
@@ -859,7 +859,7 @@ void MatrixMixFromFl32QuadTo5Point1Safe(const SMatrixMixParameters* __restrict p
     float rearLeftToRearRight = matrix[22];
     float rearRightToRearRight = matrix[23];
 
-    if (!parameters->pfl32RampCoefficients) {
+    if (!pMatrixMixParameters->pfl32RampCoefficients) {
         for (unsigned __int64 sample = 0; sample < samples; sample += 4) {
             const float FrontLeft = *src++;
             const float FrontRight = *src++;
@@ -882,7 +882,7 @@ void MatrixMixFromFl32QuadTo5Point1Safe(const SMatrixMixParameters* __restrict p
             }
         }
     } else {
-        const float* ramp = parameters->pfl32RampCoefficients;
+        const float* ramp = pMatrixMixParameters->pfl32RampCoefficients;
         const float frontLeftToFrontLeftStep = ramp[0];
         const float frontRightToFrontLeftStep = ramp[1];
         const float rearLeftToFrontLeftStep = ramp[2];
@@ -1218,15 +1218,15 @@ struct SMatrixMixParameters {
 };
 #pragma pack(pop)
 
-void MatrixMixFromFl32MonoTo5Point1Safe(const SMatrixMixParameters* __restrict p)
+void MatrixMixFromFl32MonoTo5Point1Safe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
 {
-    const float* src = p->pSrc;
-    float* dst = p->pDst;
-    size_t frames = p->cSamples;
-    size_t acc = p->bAccumulate;
-    const float* m = p->pMatrix;
+    const float* src = pMatrixMixParameters->pSrc;
+    float* dst = pMatrixMixParameters->pDst;
+    size_t frames = pMatrixMixParameters->cSamples;
+    size_t acc = pMatrixMixParameters->bAccumulate;
+    const float* m = pMatrixMixParameters->pMatrix;
     float m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5];
-    const float* d = p->pDelta;   // Q14: read after the coefficients, as the original loads it
+    const float* d = pMatrixMixParameters->pDelta;   // Q14: read after the coefficients, as the original loads it
     if (d == 0) {
         while (frames) {
             float s = *src++;
@@ -1296,15 +1296,15 @@ namespace OAPIPELINE
 #pragma pack(pop)
 
     // src: reasoned name (one input channel to two output channels, next to MatrixMixFromFl32MonoTo5Point1Safe)
-    void MatrixMixFromFl32MonoToStereoSafe(const SMatrixMixParameters* __restrict params)
+    void MatrixMixFromFl32MonoToStereoSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
     {
-        const float* input = static_cast<const float*>(params->input);
-        float* output = params->output;
-        size_t framesLeft = params->frameCount;
-        float left = params->coefficients[0];
-        float right = params->coefficients[1];
-        const ptrdiff_t accumulate = params->accumulate;
-        if (params->coefficientDeltas == 0)
+        const float* input = static_cast<const float*>(pMatrixMixParameters->input);
+        float* output = pMatrixMixParameters->output;
+        size_t framesLeft = pMatrixMixParameters->frameCount;
+        float left = pMatrixMixParameters->coefficients[0];
+        float right = pMatrixMixParameters->coefficients[1];
+        const ptrdiff_t accumulate = pMatrixMixParameters->accumulate;
+        if (pMatrixMixParameters->coefficientDeltas == 0)
         {
             while (framesLeft != 0)
             {
@@ -1325,8 +1325,8 @@ namespace OAPIPELINE
         }
         else
         {
-            const float leftDelta = params->coefficientDeltas[0];
-            const float rightDelta = params->coefficientDeltas[1];
+            const float leftDelta = pMatrixMixParameters->coefficientDeltas[0];
+            const float rightDelta = pMatrixMixParameters->coefficientDeltas[1];
             while (framesLeft != 0)
             {
                 const float sample = *input;
@@ -1389,22 +1389,22 @@ namespace OAPIPELINE
 
     typedef float (*PFNCONVERT)(const BYTE* pSample);
 
-    void MatrixMixFromIntGeneralSafe(const SMatrixMixParameters* __restrict pParams)
+    void MatrixMixFromIntGeneralSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
     {
-        const BYTE* pInput = (const BYTE*)pParams->pInput;
-        float* pOutput = pParams->pOutput;
-        const UINT64 sampleCount = pParams->uInputSampleCount;
-        UINT64 inChannels = pParams->uInputChannelCount;
-        UINT64 outChannels = pParams->uOutputChannelCount;
+        const BYTE* pInput = (const BYTE*)pMatrixMixParameters->pInput;
+        float* pOutput = pMatrixMixParameters->pOutput;
+        const UINT64 sampleCount = pMatrixMixParameters->uInputSampleCount;
+        UINT64 inChannels = pMatrixMixParameters->uInputChannelCount;
+        UINT64 outChannels = pMatrixMixParameters->uOutputChannelCount;
         UINT64 sampleSize = 1;
         PFNCONVERT pfnConvert;
-        if (pParams->bSingleChannel)
+        if (pMatrixMixParameters->bSingleChannel)
         {
             outChannels = 1;
             inChannels = 1;
         }
 
-        const int format = (int)pParams->uInputFormat;
+        const int format = (int)pMatrixMixParameters->uInputFormat;
         switch (format)
         {
         case 0:
@@ -1438,13 +1438,13 @@ namespace OAPIPELINE
             __assume(0);
         }
 
-        const BOOL bAccumulate = pParams->bAccumulate;
+        const BOOL bAccumulate = pMatrixMixParameters->bAccumulate;
 
-        if (pParams->pDeltaMatrix == 0)
+        if (pMatrixMixParameters->pDeltaMatrix == 0)
         {
             for (UINT64 frame = 0; frame < sampleCount / inChannels; frame++)
             {
-                const float* pLevel = pParams->pLevelMatrix;
+                const float* pLevel = pMatrixMixParameters->pLevelMatrix;
                 for (UINT64 out = 0; out < outChannels; out++)
                 {
                     float sum = 0.0f;
@@ -1495,8 +1495,8 @@ namespace OAPIPELINE
         {
             for (UINT64 frame = 0; frame < sampleCount / inChannels; frame++)
             {
-                const float* pLevel = pParams->pLevelMatrix;
-                const float* pStep = pParams->pDeltaMatrix;
+                const float* pLevel = pMatrixMixParameters->pLevelMatrix;
+                const float* pStep = pMatrixMixParameters->pDeltaMatrix;
                 for (UINT64 out = 0; out < outChannels; out++)
                 {
                     float sum = pfnConvert(pInput) * (*pLevel++ + (float)frame * *pStep++);

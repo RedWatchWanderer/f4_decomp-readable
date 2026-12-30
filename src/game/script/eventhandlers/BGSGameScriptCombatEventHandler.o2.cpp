@@ -733,16 +733,16 @@ struct HitRegistrationList {
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_HitRegistrationList(HitRegistrationList* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_HitRegistrationList(HitRegistrationList* apPtr)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
+    if (apPtr != NULL && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
     {
-        BSTScatterTableBase_KillTable_HitFilterSet(shared->contents, BSTScatterTableKernel_NoOpFunctor_HitFilterSet_address, true);
+        BSTScatterTableBase_KillTable_HitFilterSet(apPtr->contents, BSTScatterTableKernel_NoOpFunctor_HitFilterSet_address, true);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, shared, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_HitRegistrationList
@@ -768,16 +768,16 @@ struct MagicEffectApplyRegistrationList {
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_MagicEffectApplyRegistrationList(MagicEffectApplyRegistrationList* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_MagicEffectApplyRegistrationList(MagicEffectApplyRegistrationList* apPtr)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
+    if (apPtr != NULL && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
     {
-        BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(shared->contents, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet_address, true);
+        BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(apPtr->contents, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet_address, true);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, shared, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MagicEffectApplyRegistrationList
@@ -800,14 +800,14 @@ struct RadiationDamageRegistrationList
 };
 
 // Drops a reference; the last one clears the table with BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy and frees the object.
-void BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList(RadiationDamageRegistrationList* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList(RadiationDamageRegistrationList* apPtr)
 {
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0)
+    if (apPtr && _InterlockedDecrement(&apPtr->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(shared->table, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(apPtr->table, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList
@@ -840,9 +840,9 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Removes count items starting at index.
-void Array::BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void Array::BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size)
+    if (aiHowMany == size)
     {
         if (data)
         {
@@ -851,8 +851,8 @@ void Array::BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Rem
     }
     else
     {
-        MoveItems(data, index, index + count, size - index - count, 0x10);
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, 0x10);
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Remove
@@ -892,9 +892,9 @@ inline bool ScatterTable::Remove(const uint64_t& key)
     return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(this, entries, hash, key, &removedValue);
 }
 
-bool BSTHashMapBase_Remove_HitFilterSet(Registry* registry, const uint64_t& key)
+bool BSTHashMapBase_Remove_HitFilterSet(Registry* registry, const uint64_t& aKey)
 {
-    return registry->table.Remove(key);
+    return registry->table.Remove(aKey);
 }
 }   // namespace ns_BSTHashMapBase_Remove_HitFilterSet
 
@@ -918,13 +918,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_MagicEffectApplyFilterSet(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_MagicEffectApplyFilterSet(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_MagicEffectApplyFilterSet
 
@@ -948,13 +948,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_HitRegistrationList(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_HitRegistrationList(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_HitRegistrationList
 
@@ -978,13 +978,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_MagicEffectApplyRegistrationList(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_MagicEffectApplyRegistrationList(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_MagicEffectApplyRegistrationList
 
@@ -1008,13 +1008,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_RadiationDamageRegistrationList(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_RadiationDamageRegistrationList(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_RadiationDamageRegistrationList
 
@@ -1022,10 +1022,10 @@ void BSTHashMapBase_Remove_RadiationDamageRegistrationList(UnkOwner* owner, uint
 namespace ns_BSTScatterTableKernel_Remove_BSScript_Object {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSScript_Object(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSScript_Object(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSScript_Object
 
@@ -1033,10 +1033,10 @@ uintptr_t BSTScatterTableKernel_Remove_BSScript_Object(void* self, void* a, void
 namespace ns_BSTScatterTableKernel_Remove_HitFilterSet {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_HitFilterSet(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_HitFilterSet(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_HitFilterSet
 
@@ -1044,10 +1044,10 @@ uintptr_t BSTScatterTableKernel_Remove_HitFilterSet(void* self, void* a, void* b
 namespace ns_BSTScatterTableKernel_Remove_MagicEffectApplyFilterSet {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_MagicEffectApplyFilterSet(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_MagicEffectApplyFilterSet(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_MagicEffectApplyFilterSet
 
@@ -1055,10 +1055,10 @@ uintptr_t BSTScatterTableKernel_Remove_MagicEffectApplyFilterSet(void* self, voi
 namespace ns_BSTScatterTableKernel_Remove_HitRegistrationList {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_HitRegistrationList(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_HitRegistrationList(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_HitRegistrationList
 
@@ -1066,10 +1066,10 @@ uintptr_t BSTScatterTableKernel_Remove_HitRegistrationList(void* self, void* a, 
 namespace ns_BSTScatterTableKernel_Remove_MagicEffectApplyRegistrationList {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_MagicEffectApplyRegistrationList(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_MagicEffectApplyRegistrationList(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_MagicEffectApplyRegistrationList
 
@@ -1077,10 +1077,10 @@ uintptr_t BSTScatterTableKernel_Remove_MagicEffectApplyRegistrationList(void* se
 namespace ns_BSTScatterTableKernel_Remove_RadiationDamageRegistrationList {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_RadiationDamageRegistrationList(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_RadiationDamageRegistrationList(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_RadiationDamageRegistrationList
 
@@ -1114,13 +1114,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(Table* table, TableE
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool HitRegistrationList::RemoveAllRegistrations(const uint64_t* key)
+bool HitRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(table, table->entries, hash, key, &removed);
+    BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_RemoveAllRegistrations
 
@@ -1154,13 +1154,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(Table* 
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool MagicEffectApplyRegistrationList::RemoveAllRegistrations(const uint64_t* key)
+bool MagicEffectApplyRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(table, table->entries, hash, key, &removed);
+    BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_RemoveAllRegistrations
 
@@ -1194,13 +1194,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool RadiationDamageRegistrationList::RemoveAllRegistrations(const uint64_t* key)
+bool RadiationDamageRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, key, &removed);
+    BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_RemoveAllRegistrations
 
@@ -1231,9 +1231,9 @@ struct FXIterator
 
 // BSTArray<BreakableFXManager::ActiveFX,BSTArrayHeapAllocator>::RemoveAt.  src: PDB 1.10.155
 // Removes the element at the iterator and returns an iterator to the element that took its place.
-FXIterator* BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveAt(FXArray* array, FXIterator* result, volatile ActiveFX* where)
+FXIterator* BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveAt(FXArray* array, FXIterator* result, volatile ActiveFX* aWhere)
 {
-    __int64 index = ((const char*)where->pBreakableParticles - array->data) / 40;
+    __int64 index = ((const char*)aWhere->pBreakableParticles - array->data) / 40;
     uint32_t iSize = array->size;
     if (iSize == 1)
     {
@@ -1302,9 +1302,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x1413044a0
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -1345,9 +1345,9 @@ struct Table {
 
 // Erases an occupied entry from the scatter table and returns the next valid iterator.
 // src: PC_PDB_2019 0x141304540
-Iter Table::RemoveAtImpl(Iter pos)
+Iter Table::RemoveAtImpl(Iter aWhere)
 {
-    Entry* cur = pos.cur;
+    Entry* cur = aWhere.cur;
     if (cur) {
         Entry* next = cur->next;
         if (next) {
@@ -1378,7 +1378,7 @@ Iter Table::RemoveAtImpl(Iter pos)
             ++freeCount;
         }
         bool go = true;
-        Entry* end = pos.end;
+        Entry* end = aWhere.end;
         while (go) {
             if (cur >= end || cur->next) {
                 go = false;
@@ -1389,7 +1389,7 @@ Iter Table::RemoveAtImpl(Iter pos)
     }
     Iter ret;
     ret.cur = cur;
-    ret.end = pos.end;
+    ret.end = aWhere.end;
     return ret;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_HitFilterSet
@@ -1427,9 +1427,9 @@ struct Table {
 
 // Erases an occupied entry from the scatter table and returns the next valid iterator.
 // src: PC_PDB_2019 0x141304630
-Iter Table::RemoveAtImpl(Iter pos)
+Iter Table::RemoveAtImpl(Iter aWhere)
 {
-    Entry* cur = pos.cur;
+    Entry* cur = aWhere.cur;
     if (cur) {
         Entry* next = cur->next;
         if (next) {
@@ -1460,7 +1460,7 @@ Iter Table::RemoveAtImpl(Iter pos)
             ++freeCount;
         }
         bool go = true;
-        Entry* end = pos.end;
+        Entry* end = aWhere.end;
         while (go) {
             if (cur >= end || cur->next) {
                 go = false;
@@ -1471,7 +1471,7 @@ Iter Table::RemoveAtImpl(Iter pos)
     }
     Iter ret;
     ret.cur = cur;
-    ret.end = pos.end;
+    ret.end = aWhere.end;
     return ret;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_MagicEffectApplyFilterSet
@@ -1517,9 +1517,9 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end)
 }
 
 // Removes the entry an iterator refers to and returns an iterator at the next occupied entry.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_HitRegistrationList(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_HitRegistrationList(HashTable* table, HashIterator* result, HashIterator* aWhere)
 {
-    HashEntry* entry = position->current;
+    HashEntry* entry = aWhere->current;
     if (entry) {
         HashEntry* next = entry->next;
         if (next) {
@@ -1547,10 +1547,10 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_HitRegistrationList(HashTable* ta
             BSTScatterTableEntry_dtor_HitRegistrationList(removed);
             ++table->freeCount;
         }
-        while (IsEmpty(entry, position->end))
+        while (IsEmpty(entry, aWhere->end))
             ++entry;
     }
-    HashEntry* last = position->end;
+    HashEntry* last = aWhere->end;
     result->current = entry;
     result->end = last;
     return result;
@@ -1598,9 +1598,9 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end)
 }
 
 // Removes the entry an iterator refers to and returns an iterator at the next occupied entry.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_MagicEffectApplyRegistrationList(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_MagicEffectApplyRegistrationList(HashTable* table, HashIterator* result, HashIterator* aWhere)
 {
-    HashEntry* entry = position->current;
+    HashEntry* entry = aWhere->current;
     if (entry) {
         HashEntry* next = entry->next;
         if (next) {
@@ -1628,10 +1628,10 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_MagicEffectApplyRegistrationList(
             BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(removed);
             ++table->freeCount;
         }
-        while (IsEmpty(entry, position->end))
+        while (IsEmpty(entry, aWhere->end))
             ++entry;
     }
-    HashEntry* last = position->end;
+    HashEntry* last = aWhere->end;
     result->current = entry;
     result->end = last;
     return result;
@@ -1679,9 +1679,9 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end)
 }
 
 // Removes the entry an iterator refers to and returns an iterator at the next occupied entry.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_RadiationDamageRegistrationList(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_RadiationDamageRegistrationList(HashTable* table, HashIterator* result, HashIterator* aWhere)
 {
-    HashEntry* entry = position->current;
+    HashEntry* entry = aWhere->current;
     if (entry) {
         HashEntry* next = entry->next;
         if (next) {
@@ -1709,10 +1709,10 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_RadiationDamageRegistrationList(H
             BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(removed);
             ++table->freeCount;
         }
-        while (IsEmpty(entry, position->end))
+        while (IsEmpty(entry, aWhere->end))
             ++entry;
     }
-    HashEntry* last = position->end;
+    HashEntry* last = aWhere->end;
     result->current = entry;
     result->end = last;
     return result;
@@ -1739,13 +1739,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTSetBase_RemoveElement_BSScript(UnkOwner* owner, uint64_t* key)
+void BSTSetBase_RemoveElement_BSScript(UnkOwner* owner, uint64_t* arElem)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->unk20, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_BSScript
 
@@ -1873,12 +1873,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_BSScript_Object {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSScript_Object(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BSScript_Object(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSScript_Object
 
@@ -1900,13 +1900,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(ScatterTable* table, HashEntry* entries, uint32_t hash,
                    const uint64_t& key, bool* removedValue);
 
-bool BSTScatterTableBase_RemoveImpl_HitFilterSet(ScatterTable* table, const uint64_t& key)
+bool BSTScatterTableBase_RemoveImpl_HitFilterSet(ScatterTable* table, const uint64_t& aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
 
     bool removedValue;
-    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(table, table->entries, hash, key, &removedValue);
+    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(table, table->entries, hash, aKey, &removedValue);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_HitFilterSet
 
@@ -1915,12 +1915,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_MagicEffectApplyFilterSet {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_MagicEffectApplyFilterSet(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_MagicEffectApplyFilterSet(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_MagicEffectApplyFilterSet
 
@@ -1929,12 +1929,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_HitRegistrationList {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_HitRegistrationList(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_HitRegistrationList(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_HitRegistrationList
 
@@ -1943,12 +1943,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_MagicEffectApplyRegistrationList {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_MagicEffectApplyRegistrationList(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_MagicEffectApplyRegistrationList(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_MagicEffectApplyRegistrationList
 
@@ -1957,12 +1957,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_RadiationDamageRegistrationList {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_RadiationDamageRegistrationList(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_RadiationDamageRegistrationList(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_RadiationDamageRegistrationList
 
@@ -1990,15 +1990,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_HitFilterSet(SlotTable* table, uint32_t count)
+void BSTScatterTableBase_ReserveImpl_HitFilterSet(SlotTable* table, uint32_t auiSize)
 {
-    if (count == 0)
+    if (auiSize == 0)
         return;
     if (table->slots != 0 || table->capacity != 0)
         return;
     uint32_t size = 1;
     uint32_t steps = 31;
-    while (size < count) {
+    while (size < auiSize) {
         if (steps-- == 0)
             break;
         size += size;
@@ -2043,15 +2043,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_MagicEffectApplyFilterSet(SlotTable* table, uint32_t count)
+void BSTScatterTableBase_ReserveImpl_MagicEffectApplyFilterSet(SlotTable* table, uint32_t auiSize)
 {
-    if (count == 0)
+    if (auiSize == 0)
         return;
     if (table->slots != 0 || table->capacity != 0)
         return;
     uint32_t size = 1;
     uint32_t steps = 31;
-    while (size < count) {
+    while (size < auiSize) {
         if (steps-- == 0)
             break;
         size += size;
@@ -2096,15 +2096,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_HitRegistrationList(SlotTable* table, uint32_t count)
+void BSTScatterTableBase_ReserveImpl_HitRegistrationList(SlotTable* table, uint32_t auiSize)
 {
-    if (count == 0)
+    if (auiSize == 0)
         return;
     if (table->slots != 0 || table->capacity != 0)
         return;
     uint32_t size = 1;
     uint32_t steps = 31;
-    while (size < count) {
+    while (size < auiSize) {
         if (steps-- == 0)
             break;
         size += size;
@@ -2149,15 +2149,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_MagicEffectApplyRegistrationList(SlotTable* table, uint32_t count)
+void BSTScatterTableBase_ReserveImpl_MagicEffectApplyRegistrationList(SlotTable* table, uint32_t auiSize)
 {
-    if (count == 0)
+    if (auiSize == 0)
         return;
     if (table->slots != 0 || table->capacity != 0)
         return;
     uint32_t size = 1;
     uint32_t steps = 31;
-    while (size < count) {
+    while (size < auiSize) {
         if (steps-- == 0)
             break;
         size += size;
@@ -2202,15 +2202,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_RadiationDamageRegistrationList(SlotTable* table, uint32_t count)
+void BSTScatterTableBase_ReserveImpl_RadiationDamageRegistrationList(SlotTable* table, uint32_t auiSize)
 {
-    if (count == 0)
+    if (auiSize == 0)
         return;
     if (table->slots != 0 || table->capacity != 0)
         return;
     uint32_t size = 1;
     uint32_t steps = 31;
-    while (size < count) {
+    while (size < auiSize) {
         if (steps-- == 0)
             break;
         size += size;
@@ -2242,11 +2242,11 @@ struct BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScr
     long* refCount;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler(BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* self, BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* other)
+extern "C" void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler(BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* self, BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* aRhs)
 {
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(self);
 
-    long* newRef = other->refCount;
+    long* newRef = aRhs->refCount;
     long* oldRef = self->refCount;
 
     if (newRef != oldRef)
@@ -2283,11 +2283,11 @@ struct RefCountHolder {
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* a, void* b, void* c, void* d);
 extern "C" void GameScript_HitFilterSet_scalar_deleting_dtor(void* object, int reason);
 
-void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2(RefCountHolder* holder, void* aKey, HitFilterSet** newSlot, void* arg4)
+void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2(RefCountHolder* holder, void* aKey, HitFilterSet** aValue, void* arg4)
 {
-    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(holder, aKey, newSlot, arg4);
+    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(holder, aKey, aValue, arg4);
 
-    HitFilterSet* newObject = *newSlot;
+    HitFilterSet* newObject = *aValue;
     HitFilterSet* oldObject = holder->tracked;
     if (newObject != oldObject) {
         if (newObject)
@@ -2312,11 +2312,11 @@ struct BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScr
     long* refCount;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_Set_MagicEffectApplyFilterSet(BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* self, BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* other)
+extern "C" void BSTScatterTableDefaultKVStorage_Set_MagicEffectApplyFilterSet(BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* self, BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* aRhs)
 {
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(self);
 
-    long* newRef = other->refCount;
+    long* newRef = aRhs->refCount;
     long* oldRef = self->refCount;
 
     if (newRef != oldRef)
@@ -2359,11 +2359,11 @@ extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallba
 extern "C" void GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(RefObject* object, int flags);
 
 // Copies both referenced pointers, keeping the reference counts balanced.  src: reasoned name
-void RefHolder_Copy(RefHolder* self, RefPtr* first, RefPtr* second)
+void RefHolder_Copy(RefHolder* self, RefPtr* aKey, RefPtr* aValue)
 {
-    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(self, first);
+    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(self, aKey);
 
-    RefObject* object = second->object;
+    RefObject* object = aValue->object;
     RefObject* old = self->second.object;
     if (object != old) {
         if (object != NULL)
@@ -2411,12 +2411,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -2426,7 +2426,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -2435,7 +2435,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -2459,13 +2459,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_HitFilterSet(ScatterTable
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2475,7 +2475,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2484,7 +2484,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2509,13 +2509,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2525,7 +2525,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2534,7 +2534,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2559,13 +2559,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_HitRegistrationList(Scatt
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2575,7 +2575,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2584,7 +2584,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2609,13 +2609,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrat
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2625,7 +2625,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2634,7 +2634,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2659,13 +2659,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrati
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2675,7 +2675,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2684,7 +2684,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2700,13 +2700,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4
@@ -2732,13 +2732,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6
@@ -2749,13 +2749,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_HitRegistrationList(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_HitRegistrationList(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4
@@ -2766,13 +2766,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_MagicEffectApplyRegistrationList(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_MagicEffectApplyRegistrationList(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5
@@ -2783,13 +2783,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6
@@ -2836,9 +2836,9 @@ struct FuncImpl {
 
 // Virtual slot 0: clone this callable into _Where, or into a fresh block taken
 // from this thread's scrap heap when _Where is null.  src: RTTI (slot 0).
-void* std_Func_impl_Copy_lambda_39ffcfa6(FuncImpl* self, void* where)
+void* std_Func_impl_Copy_lambda_39ffcfa6(FuncImpl* self, void* _Where)
 {
-    void* result = where;
+    void* result = _Where;
     if (!result) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2947,12 +2947,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_HitRegistrationList), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_BSTSmartPointer(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_BSTSmartPointer(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_HitRegistrationList
 
@@ -3106,12 +3106,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_lambda_c09462a9), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_lambda_c09462a9(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_lambda_c09462a9(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_c09462a9
 
@@ -3156,11 +3156,11 @@ struct Lambda39ffcfa6FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda39ffcfa6FuncImpl::_Delete_this(bool deallocate)
+void Lambda39ffcfa6FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_39ffcfa6
@@ -3206,11 +3206,11 @@ struct Lambda6ceeec5bFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda6ceeec5bFuncImpl::_Delete_this(bool deallocate)
+void Lambda6ceeec5bFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_MagicEffectApplyRegistrationList
@@ -3256,11 +3256,11 @@ struct Lambda7afa60faFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda7afa60faFuncImpl::_Delete_this(bool deallocate)
+void Lambda7afa60faFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_HitRegistrationList
@@ -3306,11 +3306,11 @@ struct Lambda898abd29FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda898abd29FuncImpl::_Delete_this(bool deallocate)
+void Lambda898abd29FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_RadiationDamageRegistrationList
@@ -3356,11 +3356,11 @@ struct Lambdab3fc61b5FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdab3fc61b5FuncImpl::_Delete_this(bool deallocate)
+void Lambdab3fc61b5FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_b3fc61b5
@@ -3406,11 +3406,11 @@ struct Lambdac09462a9FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdac09462a9FuncImpl::_Delete_this(bool deallocate)
+void Lambdac09462a9FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c09462a9
@@ -3860,12 +3860,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_HitRegistrationList), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_BSTSmartPointer(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_BSTSmartPointer(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_HitRegistrationList
 
@@ -4019,12 +4019,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_lambda_c09462a9), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_lambda_c09462a9(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_lambda_c09462a9(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_c09462a9
 
@@ -4224,9 +4224,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_b3fc61b5(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_b3fc61b5(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 48;
+    const size_t bytes = aiCount * 48;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -4249,9 +4249,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_c09462a9(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_c09462a9(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 96;
+    const size_t bytes = aiCount * 96;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -4274,9 +4274,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_RadiationDamageRegistrationList(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_RadiationDamageRegistrationList(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 40;
+    const size_t bytes = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -4299,9 +4299,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_MagicEffectApplyRegistrationList(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_MagicEffectApplyRegistrationList(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 48;
+    const size_t bytes = aiCount * 48;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -4324,9 +4324,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_HitRegistrationList(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_HitRegistrationList(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 96;
+    const size_t bytes = aiCount * 96;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -4349,13 +4349,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_39ffcfa6(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_39ffcfa6(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_39ffcfa6
 
@@ -4373,13 +4373,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_c09462a9(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_c09462a9(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c09462a9
 
@@ -4419,13 +4419,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_MagicEffectApplyRegistrationList(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_MagicEffectApplyRegistrationList(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_MagicEffectApplyRegistrationList
 
@@ -4443,13 +4443,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_HitRegistrationList(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_HitRegistrationList(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_HitRegistrationList
 
@@ -4467,13 +4467,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_RadiationDamageRegistrationList(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_RadiationDamageRegistrationList(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_RadiationDamageRegistrationList
 

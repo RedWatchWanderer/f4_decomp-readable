@@ -16,7 +16,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_GPU_GetPstateClientLimits(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned long outputId, _NV_GPU_CONNECTOR_INFO_V1* pConnectorInfo)
+_NvAPI_Status NvAPI_GPU_GetPstateClientLimits(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned long limitId, _NV_GPU_CONNECTOR_INFO_V1* PstateLimit)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -39,7 +39,7 @@ _NvAPI_Status NvAPI_GPU_GetPstateClientLimits(NvPhysicalGpuHandle__* hPhysicalGp
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x88C82104, &callStart);
-    retCode = cast(hPhysicalGpu, outputId, pConnectorInfo);
+    retCode = cast(hPhysicalGpu, limitId, PstateLimit);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x88C82104, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

@@ -90,7 +90,7 @@ struct BSUtilityShader {
 
 void BSShader_EndTechnique(BSUtilityShader* shader);
 
-void BSUtilityShader::RestoreTechnique(uint32_t technique)
+void BSUtilityShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
@@ -101,7 +101,7 @@ void BSUtilityShader::RestoreTechnique(uint32_t technique)
         }
     }
     StateOf(BSGraphics_pCurContext).SetDepthMode(1);
-    if ((technique & 0x2000) || (technique & 0x4000)) {
+    if ((auiCurrentPass & 0x2000) || (auiCurrentPass & 0x4000)) {
         {
             RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
             if (state.ModeC0() != 0) {
@@ -487,7 +487,7 @@ static inline void MapSlot(ConstantGroup* slot)
     }
 }
 
-void BSUtilityShader::SetupMaterial(BSShaderMaterial* material)
+void BSUtilityShader::SetupMaterial(BSShaderMaterial* apMaterial)
 {
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
@@ -501,24 +501,24 @@ void BSUtilityShader::SetupMaterial(BSShaderMaterial* material)
     uint32_t flags = GetFlags();
     if ((flags & 2) && (flags & 0x2040280)) {
         float* texCoords = vertex->GetParameter(BSShader_pCurrentVertexShader->GetParameterIndex(0x11), BSGraphics_Renderer_GetShaderConstantPointer_tmp);
-        texCoords[0] = material->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-        texCoords[1] = material->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
-        texCoords[2] = material->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-        texCoords[3] = material->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+        texCoords[0] = apMaterial->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+        texCoords[1] = apMaterial->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+        texCoords[2] = apMaterial->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+        texCoords[3] = apMaterial->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
         if (GetFlags() & 0x2040080) {
-            BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 0, BindingOf(material->GetTexture(0x48)));
-            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, material->GetAddressMode(), 3);
+            BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 0, BindingOf(apMaterial->GetTexture(0x48)));
+            BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, apMaterial->GetAddressMode(), 3);
         }
         if (GetFlags() & 0x200) {
             float* alpha = pixel->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(1), BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
-            if (material->GetFeature() == 1) {
-                BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(material->GetTexture(0x58)));
-                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, material->GetFeatureAddressMode(), 3);
-                *alpha = material->GetFeatureAlpha();
+            if (apMaterial->GetFeature() == 1) {
+                BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x58)));
+                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, apMaterial->GetFeatureAddressMode(), 3);
+                *alpha = apMaterial->GetFeatureAlpha();
             } else {
-                BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(material->GetTexture(0x48)));
-                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, material->GetAddressMode(), 3);
-                *alpha = material->GetAlpha();
+                BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x48)));
+                BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, apMaterial->GetAddressMode(), 3);
+                *alpha = apMaterial->GetAlpha();
             }
         }
     }
@@ -607,9 +607,9 @@ struct BSRenderPass
     Item** ppSceneLights;
 };
 
-void BSUtilityShader_GeometrySetupShadowMapTexture(BSRenderPass* self, unsigned int index)
+void BSUtilityShader_GeometrySetupShadowMapTexture(BSRenderPass* apPass, unsigned int auiLightIndex)
 {
-    BSGraphics_gRenderTargetManager.SetTextureRenderTarget(3, self->ppSceneLights[index]->inner->target, false);
+    BSGraphics_gRenderTargetManager.SetTextureRenderTarget(3, apPass->ppSceneLights[auiLightIndex]->inner->target, false);
     Context* ctx = BSGraphics_pCurContext;
     StateBlock* s = ctx ? &ctx->state : &BSGraphics_pDefaultContext->state;
     if (s->a != 0)
@@ -841,10 +841,10 @@ struct BSUtilityShader {
 
 
 
-void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* pass)
+void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* apCurrentPass)
 {
     bool special = (property->uiCurrentTechniqueID & (1u << 9)) && (property->uiCurrentTechniqueID & (1u << 12));
-    if (pass->pShaderProperty && (pass->pShaderProperty->ulFlags & (1ULL << 36)) > 0) {
+    if (apCurrentPass->pShaderProperty && (apCurrentPass->pShaderProperty->ulFlags & (1ULL << 36)) > 0) {
         RenderPassState& state = CurrentPassState();
         if (state.cullMode != 1) {
             state.dirty |= 8;
@@ -882,7 +882,7 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* pa
             blend.writeMode = 1;
         }
     }
-    if (!special && pass->eAccumulationHint == 10) {
+    if (!special && apCurrentPass->eAccumulationHint == 10) {
         RenderPassState& state = CurrentPassState();
         if (state.stencilMode != 0 || state.stencilReference != 255) {
             state.dirty |= 4;
@@ -984,10 +984,10 @@ namespace ns_BSUtilityShader_lambda_5147d0be_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSUtilityShader_lambda_5147d0be_operator_call(unsigned int* apValue, void** appObject)
+bool BSUtilityShader_lambda_5147d0be_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSUtilityShader_lambda_5147d0be_operator_call
@@ -1008,9 +1008,9 @@ namespace ns_BSUtilityShader_lambda_25792863_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSUtilityShader_lambda_25792863_helper_func_cdecl(void* apArg)
+bool BSUtilityShader_lambda_25792863_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSUtilityShader_lambda_25792863_helper_func_cdecl

@@ -211,9 +211,9 @@ struct hkpPointToPlaneConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpPointToPlaneConstraintData_getConstraintInfo(hkpPointToPlaneConstraintData* apArg1, void* apArg2)
+void hkpPointToPlaneConstraintData_getConstraintInfo(hkpPointToPlaneConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, infoOut);
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_getConstraintInfo
 

@@ -165,13 +165,13 @@ namespace hkbInternal
 // Sets this[key] = value.
 // src: PC_PDB_2019 0x141a44be0
 template<typename KeyT, typename ValueT, int N>
-void hkbInternal::LuaPlus::LuaObject::SetByType(KeyT key, ValueT value)
+void hkbInternal::LuaPlus::LuaObject::SetByType(KeyT key, ValueT val)
 {
     lua_State* L = GetCState();
     hks_checkstack(L, 3);
     hks_pushobject(L, m_object);
     LPCD::Push(L, key);
-    LPCD::Push(L, value);
+    LPCD::Push(L, val);
     hks_obj_settable(L, L->m_apistack.top - 3, L->m_apistack.top - 2, L->m_apistack.top - 1);
     L->m_apistack.top -= 3;
 }

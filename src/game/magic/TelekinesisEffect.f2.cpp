@@ -21,20 +21,20 @@ struct TelekinesisEffect
     void TelekinesisEffect_AdjustMoveVelocity(float dt);
 };
 
-void TelekinesisEffect::TelekinesisEffect_AdjustMoveVelocity(float dt)
+void TelekinesisEffect::TelekinesisEffect_AdjustMoveVelocity(float afSecondsElapsed)
 {
     switch (state) {
     case 0:
         if (value < fMagicTelekinesisMoveBase_uValue_str)
             value = fMagicTelekinesisMoveBase_uValue_str;
-        value = fMagicTelekinesisMoveAccelerate_uValue_str * dt + value;
+        value = fMagicTelekinesisMoveAccelerate_uValue_str * afSecondsElapsed + value;
         if (value > fMagicTelekinesisMoveMax_uValue_str)
             value = fMagicTelekinesisMoveMax_uValue_str;
         break;
     case 1: {
         value = 0.0f;
         if (fThrowVelocity < fMagicTelekinesisThrowMax_uValue_str) {
-            fThrowVelocity = fMagicTelekinesisThrowAccelerate_uValue_str * dt + fThrowVelocity;
+            fThrowVelocity = fMagicTelekinesisThrowAccelerate_uValue_str * afSecondsElapsed + fThrowVelocity;
             if (!bThrow)
                 bThrow = fThrowVelocity > 0.0f;
         }
@@ -55,16 +55,16 @@ struct Cls {
     float unk40;
 };
 
-extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* self, uint32_t a2, uint32_t a3, int* out)
+extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, uint32_t a3, int* auiReason)
 {
-    if (self == nullptr) {
+    if (apCaster == nullptr) {
         return false;
     }
-    if (self->unk40 != 0.0f) {
+    if (apCaster->unk40 != 0.0f) {
         return true;
     }
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* rax = reinterpret_cast<void*(*)(Cls*)>(vtbl[0xd])(self);
+    void** vtbl = *reinterpret_cast<void***>(apCaster);
+    void* rax = reinterpret_cast<void*(*)(Cls*)>(vtbl[0xd])(apCaster);
     if (rax == nullptr) {
         return false;
     }
@@ -79,7 +79,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* self, uint32_t a2, uint
         eax = MagicSystem_RegisterNoCastReason(&TelekinesisEffect_GetNoRecastString);
         uiTelekinesisNoRecastReason = eax;
     }
-    *out = eax;
+    *auiReason = eax;
     return false;
 }
 

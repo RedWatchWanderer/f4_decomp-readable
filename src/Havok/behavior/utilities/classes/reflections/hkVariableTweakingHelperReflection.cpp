@@ -58,10 +58,10 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_staticClass()
 namespace ns_finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo(void* object)
+void finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo
 
@@ -100,10 +100,10 @@ void cleanupLoadedObjecthkVariableTweakingHelperIntVariableInfo(void)
 namespace ns_finishLoadedObjecthkVariableTweakingHelperRealVariableInfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkVariableTweakingHelperRealVariableInfo(void* object)
+void finishLoadedObjecthkVariableTweakingHelperRealVariableInfo(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkVariableTweakingHelperRealVariableInfo
 
@@ -296,13 +296,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkVariableTweakingHelper_Vector4VariableInfo_operator_delete(int64_t argument1)
+void hkVariableTweakingHelper_Vector4VariableInfo_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -325,14 +325,14 @@ struct TaskDispatcher
     virtual void unk10(void* task, uint32_t size);
 };
 
-void hkVariableTweakingHelper_operator_delete(void* task)
+void hkVariableTweakingHelper_operator_delete(void* p)
 {
-    if (task == 0)
+    if (p == 0)
         return;
 
     TaskData* data = (TaskData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     TaskDispatcher* dispatcher = (TaskDispatcher*)data->dispatcher;
-    dispatcher->unk10(task, 0x88);
+    dispatcher->unk10(p, 0x88);
 }
 }   // namespace ns_hkVariableTweakingHelper_operator_delete
 

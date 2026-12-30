@@ -111,16 +111,16 @@ class HUDQuickContainerDataModel {
 };
 
 // src: PC_PDB_2019 0x140a91080
-bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* event)
+bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* apEvent)
 {
     return quickContainerState.QHasValue() && !GetPipboyActive() &&
            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(UserEvents::kActivate) &&
            !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsMenuMode() &&
-           (event->QUserEvent() == UserEvents::QQCTakeItem() ||
-            event->QUserEvent() == UserEvents::QQCOpenTransferMenu() ||
-            (quickContainerState.value.items.size != 0 && event->QUserEvent() == UserEvents::QQuickContainerUp()) ||
-            (quickContainerState.value.items.size != 0 && event->QUserEvent() == UserEvents::QQuickContainerDown()) ||
-            event->QUserEvent() == UserEvents::QQuickContainerPerk());
+           (apEvent->QUserEvent() == UserEvents::QQCTakeItem() ||
+            apEvent->QUserEvent() == UserEvents::QQCOpenTransferMenu() ||
+            (quickContainerState.value.items.size != 0 && apEvent->QUserEvent() == UserEvents::QQuickContainerUp()) ||
+            (quickContainerState.value.items.size != 0 && apEvent->QUserEvent() == UserEvents::QQuickContainerDown()) ||
+            apEvent->QUserEvent() == UserEvents::QQuickContainerPerk());
 }
 }   // namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent
 
@@ -517,40 +517,40 @@ class HUDQuickContainerDataModel {
 bool HUDQuickContainerDataModel::ShouldOpenQuickContainer(ObjectRefHandle ahPickRef) {
     const ResolvePickedRef resolvePickedRef = {&ahPickRef};
     PickedRef sppickRef(resolvePickedRef);
-    BSTOptional<bool> useCommandModeInstead;
+    BSTOptional<bool> playerIsGrabbing;
 
     const DataModelQuery modelQuery = {this};
-    ModelTest excludingMenuGoingToShow(modelQuery);
+    ModelTest canBeVisible(modelQuery);
     const PickedRefQuery pickedRefQuery = {&sppickRef};
     RefTest hasContainer(pickedRefQuery);
-    BSTOptional<bool> usePerkButton;
-    RefTest isDestroyed(pickedRefQuery);
-    RefTest isActivateParentOnly(pickedRefQuery);
-    ModelTest canBeVisible(modelQuery);
+    BSTOptional<bool> inIronSights;
+    RefTest useCommandModeInstead(pickedRefQuery);
+    RefTest isBusyPowerArmor(pickedRefQuery);
+    ModelTest rolloverSuppressed(modelQuery);
     RefTest isFurniture(pickedRefQuery);
     PickedRefQuery getIsPowerArmorWorkBench = {&sppickRef};
     const PowerArmorWorkbenchTest workbenchTest = {&isFurniture, &getIsPowerArmorWorkBench};
     PowerArmorWorkbench isPowerArmorWorkbench(workbenchTest);
     const BusyPowerArmorTest busyTest = {&sppickRef, &isPowerArmorWorkbench};
-    BusyPowerArmor isBusyPowerArmor(busyTest);
-    RefTest isActivationBlocked(pickedRefQuery);
-    RefTest passesContainerFilter(pickedRefQuery);
-    ModelTest multiActivateMenuActive(modelQuery);
-    ModelTest rolloverSuppressed(modelQuery);
-    BSTOptional<bool> playerIsGrabbing;
-    BSTOptional<bool> inIronSights;
+    BusyPowerArmor isActivationBlocked(busyTest);
+    RefTest isDestroyed(pickedRefQuery);
+    RefTest isActivateParentOnly(pickedRefQuery);
+    ModelTest pipboyActive(modelQuery);
+    ModelTest excludingMenuGoingToShow(modelQuery);
+    BSTOptional<bool> multiActivateMenuActive;
+    BSTOptional<bool> usePerkButton;
 
     SuppressionTest suppressQuickContainer(BindSuppressQuickContainerTest(
-        usePerkButton, useCommandModeInstead, isDestroyed, isActivateParentOnly,
-        canBeVisible, isBusyPowerArmor, isActivationBlocked, passesContainerFilter,
-        multiActivateMenuActive, rolloverSuppressed));
+        inIronSights, playerIsGrabbing, useCommandModeInstead, isBusyPowerArmor,
+        rolloverSuppressed, isActivationBlocked, isDestroyed, isActivateParentOnly,
+        pipboyActive, excludingMenuGoingToShow));
     PickedFormType etype(pickedRefQuery);
     FormTypeTest getPassesFormTypeTest = {&etype, &sppickRef};
     const PassesFormTypeTest formTypeTest = {&getPassesFormTypeTest};
     FormTest passesFormTypeTest(formTypeTest);
 
-    ContainerVisibility showQuickContainer(BindShowQuickContainerTest(sppickRef, excludingMenuGoingToShow, hasContainer,
-                                            suppressQuickContainer, playerIsGrabbing, inIronSights,
+    ContainerVisibility showQuickContainer(BindShowQuickContainerTest(sppickRef, canBeVisible, hasContainer,
+                                            suppressQuickContainer, multiActivateMenuActive, usePerkButton,
                                             passesFormTypeTest));
     return showQuickContainer.Get();
 }
@@ -637,15 +637,15 @@ class HUDQuickContainerDataModel {
 };
 
 // src: PC_PDB_2019 0x140a91cd0
-QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR& reference) const {
+QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR& arContainer) const {
     QuickContainerMode mode = kContainer;
-    const Actor* actor = GetAsActor_TESForm_2(&reference);
-    if (Workshop::IsWorkshopActi(reference)) {
+    const Actor* actor = GetAsActor_TESForm_2(&arContainer);
+    if (Workshop::IsWorkshopActi(arContainer)) {
         mode = kWorkshop;
-    } else if (reference.IsFurniture()) {
-        const TESFurniture* furniture = static_cast<const TESFurniture*>(reference.data.objectReference);
+    } else if (arContainer.IsFurniture()) {
+        const TESFurniture* furniture = static_cast<const TESFurniture*>(arContainer.data.objectReference);
         if (furniture->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
-            const bool owns = reference.IsAnOwner(pPlayer_2, true, false);
+            const bool owns = arContainer.IsAnOwner(pPlayer_2, true, false);
             mode = !owns ? kStealFurniture : kOwnedFurnitureContainer;
         } else {
             mode = (furniture->IsWorkbench(nullptr) || furniture->workbenchType == TESFurniture::kPowerArmor)
@@ -654,7 +654,7 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
     } else if (actor) {
         if (actor->IsPlayerTeammate())
             mode = kTeammate;
-    } else if (!reference.IsAnOwner(pPlayer_2, true, false) && !reference.extraList->GetOwnedNoCrime()) {
+    } else if (!arContainer.IsAnOwner(pPlayer_2, true, false) && !arContainer.extraList->GetOwnedNoCrime()) {
         mode = kSteal;
     }
     return mode;

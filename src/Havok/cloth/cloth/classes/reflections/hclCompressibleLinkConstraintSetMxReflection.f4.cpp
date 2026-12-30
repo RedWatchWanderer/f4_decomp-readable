@@ -15,7 +15,7 @@ public:
     virtual ~hclCompressibleLinkConstraintSetMx();
 };
 
-void finishLoadedObjecthclCompressibleLinkConstraintSetMx(void* a_object, int a_flag)
+void finishLoadedObjecthclCompressibleLinkConstraintSetMx(void* p, int finishing)
 {
-    ::new (a_object) hclCompressibleLinkConstraintSetMx(a_flag);
+    ::new (p) hclCompressibleLinkConstraintSetMx(finishing);
 }

@@ -37,27 +37,27 @@ struct NiPSysMeshEmitter
 
 bool NiPSysEmitter_IsEqual(NiPSysMeshEmitter* self, NiPSysMeshEmitter* other);
 
-bool NiPSysMeshEmitter_IsEqual(NiPSysMeshEmitter* self, NiPSysMeshEmitter* other)
+bool NiPSysMeshEmitter_IsEqual(NiPSysMeshEmitter* self, NiPSysMeshEmitter* pkObject)
 {
-	if (!NiPSysEmitter_IsEqual(self, other))
+	if (!NiPSysEmitter_IsEqual(self, pkObject))
 		return false;
 	unsigned int count = self->meshCount;
-	if (count != other->meshCount)
+	if (count != pkObject->meshCount)
 		return false;
 	for (unsigned int i = 0; i < count; ++i) {
 		NiObject* mine = self->meshes[i];
-		NiObject* theirs = other->meshes[i];
+		NiObject* theirs = pkObject->meshes[i];
 		if (mine) {
 			if (!theirs || !mine->IsEqual(theirs))
 				return false;
 		} else if (theirs)
 			return false;
 	}
-	if (self->velocityType != other->velocityType)
+	if (self->velocityType != pkObject->velocityType)
 		return false;
-	if (self->emissionType != other->emissionType)
+	if (self->emissionType != pkObject->emissionType)
 		return false;
-	if (self->axisX != other->axisX || self->axisY != other->axisY || self->axisZ != other->axisZ)
+	if (self->axisX != pkObject->axisX || self->axisY != pkObject->axisY || self->axisZ != pkObject->axisZ)
 		return false;
 	return true;
 }
@@ -366,32 +366,32 @@ struct Geometry {
   void GetSkinnedVertex(unsigned, Point &, Point &);
 };
 
-void Geometry::GetSkinnedVertex(unsigned vertex, Point &position, Point &normal) {
+void Geometry::GetSkinnedVertex(unsigned auiIndex, Point &aVertex, Point &aNormal) {
   Skin *instance = skin;
   GeometryData *data = NiObjectNET_GetExtraData(&BSPositionData_TagS);
   if (data && instance) {
     unsigned short *positions = data->vectors;
     unsigned short *normals = positions + 3u * vertexCount;
-    unsigned offset = vertex * 3;
-    readPoint(position, positions + offset);
-    readPoint(normal, normals + offset);
+    unsigned offset = auiIndex * 3;
+    readPoint(aVertex, positions + offset);
+    readPoint(aNormal, normals + offset);
     float weights[4];
     unsigned char indices[4];
     unsigned char *stream = data->weights;
-    unsigned base = vertex * 12;
+    unsigned base = auiIndex * 12;
     weights[0] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (vertex * 12)));
+        *reinterpret_cast<const unsigned short *>(stream + (auiIndex * 12)));
     weights[1] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (vertex * 12 + 2)));
+        *reinterpret_cast<const unsigned short *>(stream + (auiIndex * 12 + 2)));
     weights[2] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (vertex * 12 + 4)));
+        *reinterpret_cast<const unsigned short *>(stream + (auiIndex * 12 + 4)));
 
     indices[0] = stream[base + 8];
     indices[1] = stream[base + 9];
     indices[2] = stream[base + 10];
     indices[3] = stream[base + 11];
     weights[3] = 1.0f - (weights[0] + weights[1] + weights[2]);
-    Point result = {NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z};
+    Point outvert = {NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z};
 
     for (unsigned i = 0; i < 4; ++i) {
       float weight = weights[i];
@@ -400,14 +400,14 @@ void Geometry::GetSkinnedVertex(unsigned vertex, Point &position, Point &normal)
       unsigned index = indices[i];
       Transform *bone = instance->boneTransforms[index];
       if (bone) {
-        Transform transform =
+        Transform boneMatrix =
             bone->NiTransform_operator_mul_BGSInteractionUtils(instance->bind->bones[index].transform);
         __m128 weighted =
-            _mm_mul_ps(transform.apply(position.vector()), _mm_set1_ps(weight));
-        result += weighted;
+            _mm_mul_ps(boneMatrix.apply(aVertex.vector()), _mm_set1_ps(weight));
+        outvert += weighted;
       }
     }
-    position.set(result.vector());
+    aVertex.set(outvert.vector());
   }
 }
 }   // namespace ns_GetSkinnedVertex

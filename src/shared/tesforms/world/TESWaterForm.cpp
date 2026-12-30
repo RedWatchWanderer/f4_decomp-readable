@@ -821,33 +821,33 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool TESWaterForm::TESWaterForm_Load(TESFile* file)
+bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 87)
+    if (TESFile_GetTESForm(apFile) != 87)
         return false;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     typedef void (*ReadComponent)(TESWaterForm*, TESFile*);
     typedef void (*SetEditorID)(TESWaterForm*, const char*);
     typedef void* (*GetObjectTemplate)(TESWaterForm*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case kOBND:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, apFile);
             break;
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
-            char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->chunkSize);
+            ScratchChunk buffer;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+            char* name = static_cast<char*>(buffer.data);
+            TESFile_GetChunkData_uint(apFile, name, apFile->chunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
-            MemoryManager_AutoScrapBuffer_dtor(&text);
+            MemoryManager_AutoScrapBuffer_dtor(&buffer);
             context.Leave();
             break;
         }
@@ -856,102 +856,102 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* file)
         case kOBML: {
             void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
             if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, file);
+                BGSMod_Template_Items_Load(objectTemplate, apFile);
             break;
         }
         case kSTCP:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case kPTRN:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, apFile);
             break;
 
         case kFULL:
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case kDATA:
         case kDNAM:
-            if (file->chunkSize > 2)
-                TESFile_GetChunkDataStructStream_WaterShaderData(file, &Data);
+            if (apFile->chunkSize > 2)
+                TESFile_GetChunkDataStructStream_WaterShaderData(apFile, &Data);
             break;
         case kNNAM:
-            TESTexture_LoadTextureChunk(&noiseTextures[0], file);
-            TESTexture_LoadTextureChunk(&noiseTextures[1], file);
-            TESTexture_LoadTextureChunk(&noiseTextures[2], file);
+            TESTexture_LoadTextureChunk(&noiseTextures[0], apFile);
+            TESTexture_LoadTextureChunk(&noiseTextures[1], apFile);
+            TESTexture_LoadTextureChunk(&noiseTextures[2], apFile);
             break;
         case kNAM2:
-            TESTexture_LoadTextureChunk(&noiseTextures[0], file);
+            TESTexture_LoadTextureChunk(&noiseTextures[0], apFile);
             break;
         case kNAM3:
-            TESTexture_LoadTextureChunk(&noiseTextures[1], file);
+            TESTexture_LoadTextureChunk(&noiseTextures[1], apFile);
             break;
         case kNAM4:
-            TESTexture_LoadTextureChunk(&noiseTextures[2], file);
+            TESTexture_LoadTextureChunk(&noiseTextures[2], apFile);
             break;
         case kNAM0: {
-            NiPoint3 velocity;
-            TESFile_GetChunkData_uint(file, &velocity, sizeof(velocity));
-            linearVelocity.x = velocity.x;
-            linearVelocity.y = velocity.y;
-            linearVelocity.z = velocity.z;
+            NiPoint3 fread;
+            TESFile_GetChunkData_uint(apFile, &fread, sizeof(fread));
+            linearVelocity.x = fread.x;
+            linearVelocity.y = fread.y;
+            linearVelocity.z = fread.z;
             break;
         }
         case kNAM1: {
-            NiPoint3 velocity;
-            TESFile_GetChunkData_uint(file, &velocity, sizeof(velocity));
-            angularVelocity.x = velocity.x;
-            angularVelocity.y = velocity.y;
-            angularVelocity.z = velocity.z;
+            NiPoint3 fread;
+            TESFile_GetChunkData_uint(apFile, &fread, sizeof(fread));
+            angularVelocity.x = fread.x;
+            angularVelocity.y = fread.y;
+            angularVelocity.z = fread.z;
             break;
         }
         case kANAM:
-            TESFile_GetChunkData_uint(file, &opacity, sizeof(opacity));
+            TESFile_GetChunkData_uint(apFile, &opacity, sizeof(opacity));
             break;
         case kFNAM:
-            TESFile_GetChunkData_uint(file, &flags, sizeof(flags));
+            TESFile_GetChunkData_uint(apFile, &flags, sizeof(flags));
             break;
         case kTNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
             pMaterialType = formID;
             break;
         }
         case kSNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
             pWaterSound = formID;
             break;
         }
         case kINAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
             pImageSpace = formID;
             break;
         }
         case kXNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
             pConsumeSpell = formID;
             break;
         }
         case kYNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
             pContactSpell = formID;
             break;
         }
         case kGNAM: {
-            uint32_t formIDs[3];
-            TESFile_GetChunkData_uint(file, formIDs, sizeof(formIDs));
-            variations[0] = formIDs[0];
-            variations[1] = formIDs[1];
-            variations[2] = formIDs[2];
+            uint32_t uiidArrayA[3];
+            TESFile_GetChunkData_uint(apFile, uiidArrayA, sizeof(uiidArrayA));
+            variations[0] = uiidArrayA[0];
+            variations[1] = uiidArrayA[1];
+            variations[2] = uiidArrayA[2];
             break;
         }
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
 
     return true;
@@ -970,9 +970,9 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
 {
-    uint32_t outputValue1;
+    uint32_t uitempInt;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apSpell);
-    outputValue1 = value1;
+    uitempInt = value1;
     if (value1 == 0) {
         return;
     }
@@ -980,8 +980,8 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
         return;
     }
     const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(apSpell) | 0xffffffffu));
-    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
-    const uint32_t value5 = outputValue1;
+    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&uitempInt), callResult1);
+    const uint32_t value5 = uitempInt;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
@@ -1115,15 +1115,15 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
     if (linkStatus & 1u)
         return;
 
-    uint32_t formId = ambientSound.id;
-    if (formId)
+    uint32_t uitempInt = ambientSound.id;
+    if (uitempInt)
     {
-        TESForm_AddCompileIndex(&formId, TESForm_GetFile(this, -1));
-        ambientSound.form = BGSAudio_GetSoundDescriptor_uint(formId);
+        TESForm_AddCompileIndex(&uitempInt, TESForm_GetFile(this, -1));
+        ambientSound.form = BGSAudio_GetSoundDescriptor_uint(uitempInt);
     }
     consumeSpell.Resolve(this);
     contactSpell.Resolve(this);
-    imageSpace.Resolve(this, formId);
+    imageSpace.Resolve(this, uitempInt);
     if (!imageSpace.form)
     {
         TESForm* fallback = TESForm_GetFormByNumericID(0x167);
@@ -1133,9 +1133,9 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
 
     FormLink<TESWaterForm>* variation = variations;
     for (size_t remaining = 3; remaining; --remaining, ++variation)
-        variation->Resolve(this, formId);
+        variation->Resolve(this, uitempInt);
 
-    material.Resolve(this, formId);
+    material.Resolve(this, uitempInt);
     TESForm_SetInitialized(this, true);
 }
 }   // namespace ns_TESWaterForm_InitItemImpl
@@ -1465,34 +1465,34 @@ private:
 };
 
 // src: PC_PDB_2019 0x14048aad0
-void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* material) const
+void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* apMaterial) const
 {
-    material->shallowColor = NiColorA::FromPacked(shader.shallowColor, shader.shallowColorScale).Linearize();
-    material->deepColor = NiColorA::FromPacked(shader.deepColor, shader.deepColorScale).Linearize();
-    material->specularColor = NiColorA::FromPacked(shader.specularColor, 0.0f).Linearize();
-    material->reflectionColor = NiColorA::FromPacked(shader.reflectionColor, 0.0f).Linearize();
-    material->underwaterColor =
+    apMaterial->shallowColor = NiColorA::FromPacked(shader.shallowColor, shader.shallowColorScale).Linearize();
+    apMaterial->deepColor = NiColorA::FromPacked(shader.deepColor, shader.deepColorScale).Linearize();
+    apMaterial->specularColor = NiColorA::FromPacked(shader.specularColor, 0.0f).Linearize();
+    apMaterial->reflectionColor = NiColorA::FromPacked(shader.reflectionColor, 0.0f).Linearize();
+    apMaterial->underwaterColor =
         NiColorA::FromPacked(shader.underwaterColor, shader.underwaterColorScale).Linearize();
-    material->underwaterFogColor = NiColorA::FromPacked(shader.underwaterFogColor, 0.0f).Linearize();
+    apMaterial->underwaterFogColor = NiColorA::FromPacked(shader.underwaterFogColor, 0.0f).Linearize();
 
-    material->surfaceParams = NiColorA(shader.specularAmount, shader.depthOffset, opacity * 0.01f, 250.0f);
+    apMaterial->surfaceParams = NiColorA(shader.specularAmount, shader.depthOffset, opacity * 0.01f, 250.0f);
 
     const float specularPower = AtLeast(shader.specularPower, 1.0f);
     const float surfaceSpecularStrength = shader.surfaceSpecularStrength;
     const float sparklePower = Clamp(shader.sparklePower, 1.0f, 8191.0f);
-    material->specularParams = NiColorA(sparklePower, 0.5f, surfaceSpecularStrength, specularPower);
+    apMaterial->specularParams = NiColorA(sparklePower, 0.5f, surfaceSpecularStrength, specularPower);
 
-    material->displacementParams = NiColorA(shader.noiseScale, shader.displacementVelocity,
+    apMaterial->displacementParams = NiColorA(shader.noiseScale, shader.displacementVelocity,
                                                shader.displacementFalloff, shader.fresnelAmount);
-    material->reflectionParams = NiColorA(shader.surfaceRefraction, shader.reflectionStrength,
+    apMaterial->reflectionParams = NiColorA(shader.surfaceRefraction, shader.reflectionStrength,
                                              shader.reflectionFalloff, shader.surfaceFalloff);
-    material->surfaceNoiseParams = NiColorA(shader.depthBlendShallow, shader.depthBlendDeep,
+    apMaterial->surfaceNoiseParams = NiColorA(shader.depthBlendShallow, shader.depthBlendDeep,
                                                shader.noiseFalloff, shader.fogNearDistance);
-    material->noiseLayerScale =
+    apMaterial->noiseLayerScale =
         NiColorA(shader.noiseUVScale[0], shader.noiseUVScale[1], shader.noiseUVScale[2], shader.noiseAmplitude);
-    material->noiseLayerAmplitude =
+    apMaterial->noiseLayerAmplitude =
         NiColorA(shader.noiseLayerAmplitude[0], shader.noiseLayerAmplitude[1], shader.noiseLayerAmplitude[2], 0.0f);
-    material->waterMode = shader.waterMode;
+    apMaterial->waterMode = shader.waterMode;
 }
 }   // namespace ns_TESWaterForm_UpdateWaterMaterial
 
@@ -1702,10 +1702,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESWaterForm_lambda_b9636a3d_operator_call(const uint32_t& key, void* const& item)
+bool TESWaterForm_lambda_b9636a3d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1718,10 +1718,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESWaterForm_lambda_9794e00d_operator_call(const uint32_t& key, void* const& item)
+bool TESWaterForm_lambda_9794e00d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1734,10 +1734,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESWaterForm_lambda_f7abc91d_operator_call(const uint32_t& key, void* const& item)
+bool TESWaterForm_lambda_f7abc91d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1759,8 +1759,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESWaterForm_lambda_65b077ff_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESWaterForm_lambda_65b077ff_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1794,9 +1794,9 @@ namespace ns_TESWaterForm_lambda_d88537a3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESWaterForm_lambda_d88537a3_operator_call(void*, void* entry)
+bool TESWaterForm_lambda_d88537a3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESWaterForm_lambda_d88537a3_operator_call
@@ -1808,9 +1808,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESWaterForm_lambda_d88537a3_helper_func_cdecl(void* const& item)
+bool TESWaterForm_lambda_d88537a3_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESWaterForm_lambda_d88537a3_helper_func_cdecl
@@ -1831,8 +1831,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESWaterForm_lambda_42b07610_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESWaterForm_lambda_42b07610_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1850,10 +1850,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESWaterForm_lambda_42b07610_helper_func_cdecl(ManagedObject* const& object)
+bool TESWaterForm_lambda_42b07610_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1885,15 +1885,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSMaterialType(FormReference<BGSMaterialType>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSMaterialType(FormReference<BGSMaterialType>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSMaterialType*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSMaterialType*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1923,15 +1923,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESImageSpace(FormReference<TESImageSpace>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESImageSpace(FormReference<TESImageSpace>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESImageSpace*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESImageSpace*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1996,9 +1996,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSMaterialType.
-BGSMaterialType* TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call(Context* context, const uint32_t* formID)
+BGSMaterialType* TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call
 
@@ -2009,9 +2009,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESImageSpace.
-TESImageSpace* TESForm_DefaultFormIDResolver_TESImageSpace_operator_call(Context* context, const uint32_t* formID)
+TESImageSpace* TESForm_DefaultFormIDResolver_TESImageSpace_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESImageSpace*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESImageSpace*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESImageSpace_operator_call
 

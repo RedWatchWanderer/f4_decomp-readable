@@ -36,9 +36,9 @@ struct RefObject {
     volatile int32_t refs;
 };
 
-__int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+__int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 stream, __int64 world)
 {
-    struct { __int64 q[2]; } lframe;
+    struct { __int64 q[2]; } obj;
     __int64 v1002;
     __int64 v1003;
     __int64 v1004;
@@ -53,21 +53,21 @@ __int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
     unsigned int v1040;
     __int64 v1054;
     __int64 v1068;
-    __int64 v_l328[39];
+    __int64 reader[39];
 
-    v1002 = a2;
+    v1002 = stream;
     v1003 = a1;
-    v1004 = (__int64)v_l328;
+    v1004 = (__int64)reader;
     v1005 = v1002;
-    v1006 = a3;
+    v1006 = world;
     Reader_ctor_hkXmlTagfileReader(v1004, v1005, v1006);
-    v1020 = (__int64)(&lframe);
-    v1021 = (__int64)((char*)&lframe + 8);
-    v1022 = (__int64)v_l328;
-    *(__int64*)((char*)&lframe) = 0;
+    v1020 = (__int64)(&obj);
+    v1021 = (__int64)((char*)&obj + 8);
+    v1022 = (__int64)reader;
+    *(__int64*)((char*)&obj) = 0;
     Reader_parseRoot(v1022, v1021, v1020);
-    v1036 = *(__int64*)((char*)&lframe);
-    if (*(int*)((char*)&lframe + 8) != 0) {
+    v1036 = *(__int64*)((char*)&obj);
+    if (*(int*)((char*)&obj + 8) != 0) {
         *(__int64*)(v1003) = 0;
         if (v1036 == 0) goto L;
         v1037 = 65535;
@@ -84,7 +84,7 @@ __int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
     v1040 = 1;
     ((RefObject*)(v1036))->s0((int)v1040);
 L:
-    v1054 = (__int64)v_l328;
+    v1054 = (__int64)reader;
     Reader_dtor_hkXmlTagfileReader(v1054);
     v1068 = v1003;
     return v1068;
@@ -1207,21 +1207,21 @@ void hkXmlStreamParser_getLexeme(void*,uint64_t*);
 void hkXmlStreamParser_parseInt(int* status, TempValue* tmp, void** value);
 void hkXmlStreamParser_advance(void*);
 
-int* Reader_parseIntArray(Context* self, int* result, void* tag, Target** target)
+int* Reader_parseIntArray(Context* self, int* result, void* blockName, Target** target)
 {
     int count = (*target)->unk28();
     int status;
-    int status2;
+    int res;
     void* out;
     void* out2;
-    TempValue tmp;
+    TempValue lexeme;
 
     for (int index = 0; index < count; ++index)
     {
         Reader_skipWhiteSpace(self);
         if (self->mode == 1)
         {
-            Reader_parseInt(self, &status, tag, &out);
+            Reader_parseInt(self, &status, blockName, &out);
             if (status != 0)
             {
                 *result = status;
@@ -1231,11 +1231,11 @@ int* Reader_parseIntArray(Context* self, int* result, void* tag, Target** target
         }
         else if (self->mode == 4)
         {
-            hkXmlStreamParser_getLexeme(self, (uint64_t*)&tmp);
-            hkXmlStreamParser_parseInt(&status2, &tmp, &out2);
-            if (status2 != 0)
+            hkXmlStreamParser_getLexeme(self, (uint64_t*)&lexeme);
+            hkXmlStreamParser_parseInt(&res, &lexeme, &out2);
+            if (res != 0)
             {
-                *result = status2;
+                *result = res;
                 return result;
             }
             (*target)->unka0(index, out2);
@@ -1291,17 +1291,17 @@ hkResult Reader::_parseRealArray(const char* blockName, hkDataArray& arr) {
     for (int i = 0; i < count; ++i) {
         _skipWhiteSpace();
         if (m_token == TOKEN_REAL) {
-            float value;
-            hkResult res = _parseReal(blockName, value);
+            float v;
+            hkResult res = _parseReal(blockName, v);
             if (res.m_enum != hkResult::HK_SUCCESS)
                 return res;
-            arr.m_impl->setReal(i, value);
+            arr.m_impl->setReal(i, v);
         } else if (m_token == TOKEN_STRING) {
-            float value;
-            hkResult res = hkXmlStreamParser::parseReal(getLexeme(), value);
+            float v;
+            hkResult res = hkXmlStreamParser::parseReal(getLexeme(), v);
             if (res.m_enum != hkResult::HK_SUCCESS)
                 return res;
-            arr.m_impl->setReal(i, value);
+            arr.m_impl->setReal(i, v);
             advance();
         } else {
             return hkResult(hkResult::HK_FAILURE);
@@ -1336,15 +1336,15 @@ struct Object3
 
 Object* Reader_requireReferenceInfo(void*, void*, void*, void*);
 
-void* Reader_setReferencedObject(void* apArg1, Object2* apArg2, void* apArg3, Object3* apArg4)
+void* Reader_setReferencedObject(void* apArg1, Object2* apArg2, void* id, Object3* obj)
 {
-    Object* result = Reader_requireReferenceInfo(apArg1, apArg3, apArg3, apArg4);
+    Object* result = Reader_requireReferenceInfo(apArg1, id, id, obj);
     if (result->m0 != 0)
     {
         apArg2->m0 = 1;
         return apArg2;
     }
-    void* value2 = apArg4->m0;
+    void* value2 = obj->m0;
     apArg2->m0 = 0;
     result->m0 = value2;
     return apArg2;
@@ -1672,12 +1672,12 @@ struct RefCounted
     int32_t refCount;
 };
 
-void hkArrayUtil_destruct_hkDataObject(RefCounted** items, uint32_t count)
+void hkArrayUtil_destruct_hkDataObject(RefCounted** t, uint32_t n)
 {
-    int64_t index = (int64_t)((int32_t)count - 1);
+    int64_t index = (int64_t)((int32_t)n - 1);
     if (index >= 0) {
         for (;;) {
-            RefCounted* item = items[index];
+            RefCounted* item = t[index];
             if (item != 0) {
                 item->counter = (uint16_t)(item->counter - 1);
                 int32_t remaining = item->refCount - 1;
@@ -1703,32 +1703,32 @@ public:
     hkResult getIntListAttribute(const char* name, hkArray<hkUint16>& out) const;
 };
 
-hkResult hkXmlStreamParser::getIntListAttribute(const char* name, hkArray<hkUint16>& out) const {
-    hkSubString sub;
-    sub.m_start = 0;
-    sub.m_end = 0;
-    if (getValue(name, sub) != HK_SUCCESS) {
+hkResult hkXmlStreamParser::getIntListAttribute(const char* key, hkArray<hkUint16>& out) const {
+    hkSubString subString;
+    subString.m_start = 0;
+    subString.m_end = 0;
+    if (getValue(key, subString) != HK_SUCCESS) {
         return HK_FAILURE;
     }
-    if (*sub.m_start != '"' || *(sub.m_end - 1) != '"') {
+    if (*subString.m_start != '"' || *(subString.m_end - 1) != '"') {
         return HK_FAILURE;
     }
-    sub.m_start++;
-    sub.m_end--;
-    const char* cur = sub.m_start;
-    while (cur < sub.m_end) {
+    subString.m_start++;
+    subString.m_end--;
+    const char* cur = subString.m_start;
+    while (cur < subString.m_end) {
         const char* end = cur;
-        while (end != sub.m_end && *end != ',') {
+        while (end != subString.m_end && *end != ',') {
             ++end;
         }
-        hkSubString tok;
-        tok.m_start = cur;
-        tok.m_end = end;
-        hkInt64 val;
-        if (parseInt(tok, val) == HK_FAILURE) {
+        hkSubString substr;
+        substr.m_start = cur;
+        substr.m_end = end;
+        hkInt64 valueOut;
+        if (parseInt(substr, valueOut) == HK_FAILURE) {
             return HK_FAILURE;
         }
-        out.pushBack((hkUint16)val);
+        out.pushBack((hkUint16)valueOut);
         cur = end + 1;
     }
     return HK_SUCCESS;
@@ -1783,11 +1783,11 @@ struct hkSubString {
 
 int hkString_strLen(const uint8_t* data);
 
-hkSubString* hkSubString_ctor(hkSubString* range, const uint8_t* data)
+hkSubString* hkSubString_ctor(hkSubString* range, const uint8_t* cur)
 {
-    range->m_start = data;
-    int length = hkString_strLen(data);
-    range->m_end = data + length;
+    range->m_start = cur;
+    int length = hkString_strLen(cur);
+    range->m_end = cur + length;
     return range;
 }
 }   // namespace ns_hkSubString_ctor
@@ -2205,13 +2205,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void ReferenceInfo_operator_delete(void* object)
+void ReferenceInfo_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_ReferenceInfo_operator_delete
@@ -2231,9 +2231,9 @@ struct Handle
     RefCounted* ptr;
 };
 
-void hkDataObject_operator_assign(Handle* dest, Handle* source)
+void hkDataObject_operator_assign(Handle* dest, Handle* o)
 {
-    RefCounted* incoming = source->ptr;
+    RefCounted* incoming = o->ptr;
     if (incoming != 0)
     {
         ++incoming->weakCount;
@@ -2248,7 +2248,7 @@ void hkDataObject_operator_assign(Handle* dest, Handle* source)
             previous->unk00(1);
     }
 
-    dest->ptr = source->ptr;
+    dest->ptr = o->ptr;
 }
 }   // namespace ns_hkDataObject_operator_assign
 
@@ -2342,14 +2342,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2550,15 +2550,15 @@ struct PtrArray {
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hkDataObject_pushBack(PtrArray* array, void* lock, RefCounted** source)
+void hkArrayBase_hkDataObject_pushBack(PtrArray* array, void* alloc, RefCounted** t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (QwordArray*)array, 8);
+        hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 8);
 
     RefCounted** slot = &array->items[array->size];
     if (slot != 0)
     {
-        RefCounted* value = *source;
+        RefCounted* value = *t;
         *slot = value;
         if (value != 0)
         {
@@ -2971,7 +2971,7 @@ struct RefArray {
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_hkDataObject_hkContainerHeapAllocator_pushBack(RefArray* array, RefCounted** source)
+void hkArray_hkDataObject_hkContainerHeapAllocator_pushBack(RefArray* array, RefCounted** e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
@@ -2979,7 +2979,7 @@ void hkArray_hkDataObject_hkContainerHeapAllocator_pushBack(RefArray* array, Ref
     RefCounted** slot = &array->items[array->size];
     if (slot != 0)
     {
-        RefCounted* object = *source;
+        RefCounted* object = *e;
         *slot = object;
         if (object != 0)
         {
@@ -3019,7 +3019,7 @@ struct ReferenceInfo
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void ReferenceInfo::remember(const hkDataArray_Value* entry)
+void ReferenceInfo::remember(const hkDataArray_Value* value)
 {
     PairArray* array = &m_arrayRefs;
 
@@ -3028,7 +3028,7 @@ void ReferenceInfo::remember(const hkDataArray_Value* entry)
 
     hkDataArray_Value* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *value;
 
     array->size++;
 }
@@ -3063,7 +3063,7 @@ struct ReferenceInfo
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void ReferenceInfo::remember(const hkDataObject_Value* entry)
+void ReferenceInfo::remember(const hkDataObject_Value* value)
 {
     PairArray* array = &m_objectRefs;
 
@@ -3072,7 +3072,7 @@ void ReferenceInfo::remember(const hkDataObject_Value* entry)
 
     hkDataObject_Value* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *value;
 
     array->size++;
 }
@@ -3099,13 +3099,13 @@ public:
 
 // src: PC_PDB_2019 0x1417f0b40
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_setSize_hkXmlTagfileReader

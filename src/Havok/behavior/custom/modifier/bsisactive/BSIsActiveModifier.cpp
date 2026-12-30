@@ -78,12 +78,12 @@ struct BSIsActiveModifier : HavokModifierBase
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-BSIsActiveModifier* BSIsActiveModifier::BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
+BSIsActiveModifier* BSIsActiveModifier::BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
-	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
+	hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
 	m_flags |= 2;
 	m_vtable = &BSIsActiveModifier_vftable;
-	if (a_flag.m_finishing)
+	if (flag.m_finishing)
 		m_type = 0x71;
 	return this;
 }
@@ -222,22 +222,22 @@ extern void* hkbModifier_vftable[];
 extern void* BSIsActiveModifier_vftable[];
 void hkbNode_ctor();
 
-BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* apArg1)
+BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* arToCopy)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)arToCopy->u50;
 	apThis->pVtable = BSIsActiveModifier_vftable;
-	apThis->m_bIsActive0 = (unsigned char)apArg1->u58;
-	apThis->m_bInvertActive0 = (unsigned char)apArg1->u59;
-	apThis->m_bIsActive1 = (unsigned char)apArg1->u5a;
-	apThis->m_bInvertActive1 = (unsigned char)apArg1->u5b;
-	apThis->m_bIsActive2 = (unsigned char)apArg1->u5c;
-	apThis->m_bInvertActive2 = (unsigned char)apArg1->u5d;
-	apThis->m_bIsActive3 = (unsigned char)apArg1->u5e;
-	apThis->m_bInvertActive3 = (unsigned char)apArg1->u5f;
-	apThis->m_bIsActive4 = (unsigned char)apArg1->u60;
-	unsigned char u612 = apArg1->u61;
+	apThis->m_bIsActive0 = (unsigned char)arToCopy->u58;
+	apThis->m_bInvertActive0 = (unsigned char)arToCopy->u59;
+	apThis->m_bIsActive1 = (unsigned char)arToCopy->u5a;
+	apThis->m_bInvertActive1 = (unsigned char)arToCopy->u5b;
+	apThis->m_bIsActive2 = (unsigned char)arToCopy->u5c;
+	apThis->m_bInvertActive2 = (unsigned char)arToCopy->u5d;
+	apThis->m_bIsActive3 = (unsigned char)arToCopy->u5e;
+	apThis->m_bInvertActive3 = (unsigned char)arToCopy->u5f;
+	apThis->m_bIsActive4 = (unsigned char)arToCopy->u60;
+	unsigned char u612 = arToCopy->u61;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_bInvertActive4 = (unsigned char)u612;
 	return apThis;

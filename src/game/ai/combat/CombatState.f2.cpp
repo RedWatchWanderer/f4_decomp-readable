@@ -44,12 +44,12 @@ inline void PointHistory::RemoveUnordered(uint32_t index)
     --count;
 }
 
-bool CombatState::IsLocationUnreachable(const BGSWorldLocation& position, float radius)
+bool CombatState::IsLocationUnreachable(const BGSWorldLocation& arWorldLocation, float afRadius)
 {
-    if (radius == -1.0f)
-        radius = 16384.0f;
+    if (afRadius == -1.0f)
+        afRadius = 16384.0f;
     else
-        radius *= radius;
+        afRadius *= afRadius;
 
     for (uint32_t index = 0; index < History().count; ++index)
     {
@@ -59,7 +59,7 @@ bool CombatState::IsLocationUnreachable(const BGSWorldLocation& position, float 
             History().RemoveUnordered(index);
             --index;
         }
-        else if (!(BGSWorldLocation_GetDistanceSquared(&point.position, &position) >= radius))
+        else if (!(BGSWorldLocation_GetDistanceSquared(&point.position, &arWorldLocation) >= afRadius))
             return true;
     }
     return false;

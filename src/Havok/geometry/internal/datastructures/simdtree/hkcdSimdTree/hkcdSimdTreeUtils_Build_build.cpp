@@ -405,60 +405,60 @@ void hkcdSimdTreeUtils::Build::build(hkcdSimdTree::BuildContext& context, hkcdSi
 	{
 		const int maxBranches = 64;
 		const int numTopNodes = (int)hkMath::pow(4.0f, (hkReal)context.m_numLevelToUnfold);
-		hkcdSimdTree::Node* nextNode = tree.m_nodes.expandBy(numTopNodes);
-		hkcdSimdTree::Node* firstTopNode = nextNode;
-		Range rangeBuffers[2][maxBranches];
-		Range* curRanges = rangeBuffers[0];
-		Range* nextRanges = rangeBuffers[1];
-		int numCurRanges = 1;
-		int numNextRanges = 0;
-		curRanges[0] = Range(0, numLeaves, 1);
+		hkcdSimdTree::Node* nodes = tree.m_nodes.expandBy(numTopNodes);
+		hkcdSimdTree::Node* firstTopNode = nodes;
+		Range rangeStacksBuffers[2][maxBranches];
+		Range* level0 = rangeStacksBuffers[0];
+		Range* level1 = rangeStacksBuffers[1];
+		int level0_size = 1;
+		int level1_size = 0;
+		level0[0] = Range(0, numLeaves, 1);
 		for (int level = 0; level < context.m_numLevelToUnfold; ++level)
 		{
-			for (int i = 0; i < numCurRanges; ++i)
+			for (int i = 0; i < level0_size; ++i)
 			{
-				Range children[4];
-				const int numChildren = splitRangeInFour(context, curRanges[i], children, 4, false);
-				createInternals(children, numChildren, tree.m_nodes.begin(), &tree.m_nodes[curRanges[i].m_root], nextNode, nextRanges, numNextRanges);
+				Range subRanges[4];
+				const int numChildren = splitRangeInFour(context, level0[i], subRanges, 4, false);
+				createInternals(subRanges, numChildren, tree.m_nodes.begin(), &tree.m_nodes[level0[i].m_root], nodes, level1, level1_size);
 			}
-			hkMath::swap(curRanges, nextRanges);
-			numCurRanges = numNextRanges;
-			numNextRanges = 0;
+			hkMath::swap(level0, level1);
+			level0_size = level1_size;
+			level1_size = 0;
 		}
-		const int numUnfoldedNodes = (int)(nextNode - firstTopNode) + 1;
-		int maxBranchLeaves = 0;
-		for (int i = 0; i < numCurRanges; ++i)
+		const int numNodesToRefit = (int)(nodes - firstTopNode) + 1;
+		int maxBranchSize = 0;
+		for (int i = 0; i < level0_size; ++i)
 		{
-			maxBranchLeaves = hkMath::max2(maxBranchLeaves, curRanges[i].m_size);
+			maxBranchSize = hkMath::max2(maxBranchSize, level0[i].m_size);
 		}
-		const int nodeCapPerBranch = (maxBranchLeaves + 0x43) & ~3;
-		hkcdSimdTree::Node* branchBase = tree.m_nodes.expandBy(nodeCapPerBranch * numCurRanges);
-		unsigned int nextBranchIdx = 0;
+		const int capacityPerBranch = (maxBranchSize + 0x43) & ~3;
+		hkcdSimdTree::Node* branchNodes = tree.m_nodes.expandBy(capacityPerBranch * level0_size);
+		unsigned int nextBranchIndex = 0;
 		Task task;
 		task.m_refit = refit;
 		task.m_context = &context;
 		task.m_treeNodes = tree.m_nodes.begin();
-		task.m_branchNodesBase = branchBase;
-		task.m_ranges = curRanges;
-		task.m_nodeCapacityPerBranch = nodeCapPerBranch;
-		task.m_nextBranchIndex = &nextBranchIdx;
-		context.onBuildHierarchy(true, numCurRanges, tree.m_nodes.getSize());
-		context.m_parallel->buildBranches(&task, numCurRanges);
+		task.m_branchNodesBase = branchNodes;
+		task.m_ranges = level0;
+		task.m_nodeCapacityPerBranch = capacityPerBranch;
+		task.m_nextBranchIndex = &nextBranchIndex;
+		context.onBuildHierarchy(true, level0_size, tree.m_nodes.getSize());
+		context.m_parallel->buildBranches(&task, level0_size);
 		context.m_parallel->waitForCompletion();
-		refit->refitBranch(context.m_points.begin(), context.m_log2ClusterSize, tree.m_nodes.begin(), 1, numUnfoldedNodes);
+		refit->refitBranch(context.m_points.begin(), context.m_log2ClusterSize, tree.m_nodes.begin(), 1, numNodesToRefit);
 	}
 	else
 	{
 		const int capacity = ((numLeaves / 2) + 0x43) & ~3;
-		hkcdSimdTree::Node* nextNode = tree.m_nodes.expandBy(capacity);
+		hkcdSimdTree::Node* nodes = tree.m_nodes.expandBy(capacity);
 		context.onBuildHierarchy(false, 1, tree.m_nodes.getSize());
-		buildHierarchy(context, Range(0, numLeaves, 1), tree.m_nodes.begin(), nextNode);
-		tree.m_nodes.setSize((int)(nextNode - tree.m_nodes.begin()));
+		buildHierarchy(context, Range(0, numLeaves, 1), tree.m_nodes.begin(), nodes);
+		tree.m_nodes.setSize((int)(nodes - tree.m_nodes.begin()));
 		refit->refitBranch(context.m_points.begin(), context.m_log2ClusterSize, tree.m_nodes.begin(), 1, tree.m_nodes.getSize() - 1);
 		if (context.m_parallel != 0)
 		{
-			EmptyRunnable empty;
-			context.m_parallel->buildBranches(&empty, 1);
+			EmptyRunnable emptyTask;
+			context.m_parallel->buildBranches(&emptyTask, 1);
 			context.m_parallel->branchCompleted(0, 1, 0, numLeaves);
 			context.m_parallel->waitForCompletion();
 		}

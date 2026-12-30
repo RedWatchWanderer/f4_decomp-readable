@@ -72,9 +72,9 @@ struct hkgpTriangulatorType<ALLOCATOR, VERTEX, TRIANGLE, EDGE_DATA, EDGE_DATA_PO
     int ip1mod3() const { return ( 9 >> ( m_index + m_index ) ) & 3; }
 };
 
-Triangulator::Edge Triangulator::locateExistingEdge( Edge const& root, Vertex const* v0, Vertex const* v1 ) const
+Triangulator::Edge Triangulator::locateExistingEdge( Edge const& rootArg, Vertex const* v0, Vertex const* v1 ) const
 {
-    Edge edge = root;
+    Edge edge = rootArg;
     edge = locateExistingVertex( edge, v0 );
 
     if ( edge.triangle()->m_vertices[edge.ip1mod3()] == v1 )

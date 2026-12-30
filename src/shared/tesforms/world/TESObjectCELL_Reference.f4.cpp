@@ -240,24 +240,24 @@ struct Scope
     ~Scope() throw() { etMemContextS = saved; }
 };
 
-void TESObjectCELL_QueueAttachChild(TESObjectREFR* obj, NiNode* parent, bool flag)
+void TESObjectCELL_QueueAttachChild(TESObjectREFR* apRef, NiNode* apParent, bool aMultiboundTest)
 {
     Scope scope(0x67);
-    if (obj)
+    if (apRef)
     {
-        NiNode* data = (NiNode*)obj->GetData();
+        NiNode* data = (NiNode*)apRef->GetData();
         if (data)
         {
-            if (data->m_pkParent == parent)
+            if (data->m_pkParent == apParent)
             {
-                QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, obj);
+                QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, apRef);
             }
             else
             {
-                NiNode* ref = parent;
+                NiNode* ref = apParent;
                 if (ref)
                     _InterlockedIncrement(&ref->m_uiRefCount);
-                QueuedCellAttachManager_QueueAttach(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, &ref, obj, flag);
+                QueuedCellAttachManager_QueueAttach(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, &ref, apRef, aMultiboundTest);
                 NiNode* p = ref;
                 if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
                     p->Destroy();
@@ -432,11 +432,11 @@ struct Scope
     Scope(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
     ~Scope() throw() { etMemContextS = saved; }
 };
-void TESObjectCELL_UnqueueAttachChild(TESObjectREFR* obj)
+void TESObjectCELL_UnqueueAttachChild(TESObjectREFR* apRef)
 {
     Scope scope(0x67);
-    if (obj && obj->GetData())
-        QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, obj);
+    if (apRef && apRef->GetData())
+        QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, apRef);
 }
 }   // namespace ns_TESObjectCELL_UnqueueAttachChild
 
@@ -760,9 +760,9 @@ public:
 void TESObjectCELL::AddFlickeringLight(ObjectRefHandle ahRef)
 {
     ScopedMemoryContext context(103);
-    TESObjectREFR* pLookup = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, pLookup);
-    NiPointer<TESObjectREFR> spRef(pLookup, NiPointer<TESObjectREFR>::Adopt());
+    TESObjectREFR* spref = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
+    NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
     if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsLight()) {
         BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLights), ahRef);
     }
@@ -1065,15 +1065,15 @@ public:
 void TESObjectCELL::RemoveEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef)
 {
     ScopedThreadContext kContext(0x67);
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spRef);
-    if (pLoadedData && spRef)
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
+    if (pLoadedData && spref)
     {
-        if (spRef->IsSkyStaticRef())
+        if (spref->IsSkyStaticRef())
             Sky::GetInstance()->RemoveSkyStaticReference(ahRef);
-        else if (spRef->pObjectReference->cFormType == 0x22)
+        else if (spref->pObjectReference->cFormType == 0x22)
             pLoadedData->EmittanceLightRefMap.Remove(ahRef);
-        else if (spRef->GetEmittanceSource())
+        else if (spref->GetEmittanceSource())
             pLoadedData->EmittanceSourceRefMap.Remove(ahRef);
     }
 }
@@ -1831,15 +1831,15 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
     int64_t v6;
     bool v7;
     char refPersists;
-    uint32_t home_10;
-    int64_t home_18;
+    uint32_t href;
+    int64_t spref;
 
     MemoryContextScope ctx0(0x67);
     if (!((apRef == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apRef)->m_uiRefCount & 0x3ff) != 0))) {
-        home_10 = BSUntypedPointerHandle_21_5_hNull;
+        href = BSUntypedPointerHandle_21_5_hNull;
     }
     else {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&home_10,apRef);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
     if ((apRef != (uint8_t *)0x0) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
         v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
@@ -1847,10 +1847,10 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
-            home_18 = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&home_10, (uint8_t *)&home_18);
-            v6 = home_18;
-            ((ExtraDataList *)(*(uint8_t **)(home_18 + 0x100)))->SetPersistentCell((TESObjectCELL *)(self));
+            spref = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&href, (uint8_t *)&spref);
+            v6 = spref;
+            ((ExtraDataList *)(*(uint8_t **)(spref + 0x100)))->SetPersistentCell((TESObjectCELL *)(self));
             if (TESDataHandler_bSaveLoad == '\0') {
                 (*(void (**)(uint8_t *, bool))(*(int64_t *)self + 0x148))(self,true);
             }
@@ -2667,8 +2667,8 @@ void QueuedCellAttachManager_QueueAttachImpl(QueuedCellAttachManager* apThis, co
 void QueuedCellAttachManager::QueueAttach(const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest)
 {
 	BSAutoLock<BSNonReentrantSpinLock> kLocker(Lock);
-	NiPointer<QueuedCellAttach> spExisting;
-	QueuedCellAttachManager_UnqueueAttachImpl(this, aChildRef, spExisting);
+	NiPointer<QueuedCellAttach> spprevParentDummy;
+	QueuedCellAttachManager_UnqueueAttachImpl(this, aChildRef, spprevParentDummy);
 	QueuedCellAttachManager_QueueAttachImpl(this, apParentNode, aChildRef, aRunMultiboundTest);
 }
 }   // namespace ns_QueuedCellAttachManager_QueueAttach
@@ -2702,7 +2702,7 @@ public:
 
 void QueuedCellAttachManager_UnqueueAttachImpl(void* apManager, void* apChildRef, SmartPtr* apOut);
 
-void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManager, void* apChildRef)
+void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManager, void* aChildRef)
 {
     SmartPtr spoldParentDummy;
     long* pLock = (long*)((uint8_t*)apManager + 0x50);
@@ -2724,7 +2724,7 @@ void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManag
         while (_InterlockedCompareExchange(pLock, 1, 0) != 0);
     }
     _mm_mfence();
-    QueuedCellAttachManager_UnqueueAttachImpl(apManager, apChildRef, &spoldParentDummy);
+    QueuedCellAttachManager_UnqueueAttachImpl(apManager, aChildRef, &spoldParentDummy);
     if (pLock != 0)
     {
         _mm_mfence();
@@ -2924,18 +2924,18 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtr
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* list);
 void* TESObjectCELL_Reference_lambda_0655501c_operator_call(void* data);
 
-void* NiExtraDataContainer::GetOrCreate(void* key, void* data)
+void* NiExtraDataContainer::GetOrCreate(void* arKey, void* arFunc)
 {
     BSAutoWriteLock guard(&lock);
     void* entry;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0)
     {
         entry = ExtraA_pBuffer[(uint32_t)index];
     }
     else
     {
-        entry = TESObjectCELL_Reference_lambda_0655501c_operator_call(data);
+        entry = TESObjectCELL_Reference_lambda_0655501c_operator_call(arFunc);
         if (entry)
         {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, entry);

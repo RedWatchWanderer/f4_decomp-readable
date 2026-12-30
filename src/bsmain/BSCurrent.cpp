@@ -618,10 +618,10 @@ struct ActionArray {
     uint32_t unk0c;
 };
 
-extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t count)
+extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t auiSize)
 {
     self->data = nullptr;
-    uint32_t total = BSCurrent_Action_Size + count;
+    uint32_t total = BSCurrent_Action_Size + auiSize;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0xc) = 0;
     self->unk08 = total;
     uint32_t size = total << 4;

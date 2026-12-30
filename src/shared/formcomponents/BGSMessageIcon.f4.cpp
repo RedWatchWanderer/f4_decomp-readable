@@ -29,8 +29,8 @@ public:
 };
 
 // Forwards to the bSFixedString in memory context 98.  src: modding community (Buffout 4 PDB)
-void BGSMessageIcon::SetMessageIconTextureName(char* value)
+void BGSMessageIcon::SetMessageIconTextureName(char* apTexture)
 {
     MemoryContextScope context(98);
-    bSFixedString.BSFixedString_operator_shl(value);
+    bSFixedString.BSFixedString_operator_shl(apTexture);
 }

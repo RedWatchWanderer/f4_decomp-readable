@@ -329,10 +329,10 @@ inline int32_t GetSlotType(int32_t slot)
 
 // True when this palette entry still holds the template's defaults: same entry
 // type, same value (percent of the default), same colour and colour index.
-bool BGSCharacterTint::PaletteEntry::GetMatchesTemplateDefault(const Template::Entry* templ)
+bool BGSCharacterTint::PaletteEntry::GetMatchesTemplateDefault(const Template::Entry* arTemplate)
 {
-    if (GetType() == GetSlotType(templ->slot) && value == templ->GetDefaultValue() * 100.0f &&
-        color == templ->GetColor() && colorID == templ->GetTemplateIndex())
+    if (GetType() == GetSlotType(arTemplate->slot) && value == arTemplate->GetDefaultValue() * 100.0f &&
+        color == arTemplate->GetColor() && colorID == arTemplate->GetTemplateIndex())
         return true;
     return false;
 }

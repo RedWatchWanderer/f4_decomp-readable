@@ -41,10 +41,10 @@ public:
 
 #include <poppack.h>
 
-void BGSSaveFormBuffer::SetHeader(unsigned int formID, BGSChangeFlags changeFlags, ENUM_FORM_ID formType, uint8_t version)
+void BGSSaveFormBuffer::SetHeader(unsigned int aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion)
 {
-    Header.NumericIDIndex.SetNumericID(formID);
-    Header.ChangeFlags = changeFlags;
-    Header.FormInfo.SetFormType(formType);
-    Header.Version = version;
+    Header.NumericIDIndex.SetNumericID(aiFormID);
+    Header.ChangeFlags = aiChangeFlags;
+    Header.FormInfo.SetFormType(aeFormType);
+    Header.Version = acVersion;
 }

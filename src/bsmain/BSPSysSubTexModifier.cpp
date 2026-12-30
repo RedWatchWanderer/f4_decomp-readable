@@ -227,21 +227,21 @@ struct BSPSysSubTexModifier {
     float fFrameCountFudge;
 };
 
-extern "C" BSPSysSubTexModifier* BSPSysSubTexModifier_ctor_char(BSPSysSubTexModifier* self, const char* name, float a, float b,
-                                        float c, float d, float e, float f, float g)
+extern "C" BSPSysSubTexModifier* BSPSysSubTexModifier_ctor_char(BSPSysSubTexModifier* self, const char* pcName, float afStartFrame, float afStartFrameFudge,
+                                        float afEndFrame, float afLoopStartFrame, float afLoopStartFrameFudge, float afFrameCount, float afFrameCountFudge)
 {
     uint8_t buf[8];
-    void* str = BSFixedString_ctor_char(buf, name);
+    void* str = BSFixedString_ctor_char(buf, pcName);
     NiPSysModifier_ctor_BSFixedString(self, str, 0xbb8);
     BSFixedString_dtor(buf);
     self->vftable = BSPSysSubTexModifier_vftable;
-    self->fStartFrame = a;
-    self->fStartFrameFudge = b;
-    self->fEndFrame = c;
-    self->fLoopStartFrame = d;
-    self->fLoopStartFrameFudge = e;
-    self->fFrameCount = f;
-    self->fFrameCountFudge = g;
+    self->fStartFrame = afStartFrame;
+    self->fStartFrameFudge = afStartFrameFudge;
+    self->fEndFrame = afEndFrame;
+    self->fLoopStartFrame = afLoopStartFrame;
+    self->fLoopStartFrameFudge = afLoopStartFrameFudge;
+    self->fFrameCount = afFrameCount;
+    self->fFrameCountFudge = afFrameCountFudge;
     return self;
 }
 }   // namespace ns_BSPSysSubTexModifier_ctor_char

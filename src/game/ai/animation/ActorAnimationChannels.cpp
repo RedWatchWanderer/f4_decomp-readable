@@ -34,10 +34,10 @@ namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorAnimationChannels_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ActorAnimationChannels_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call
@@ -49,10 +49,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorAnimationChannels_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ActorAnimationChannels_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -176,9 +176,9 @@ extern float RAD_TO_DEG_ActorAnimationChannels;                          // the 
 float Actor_GetPitch(ScaledValueSource* source);      // the value scaled
 
 // src: the function's name is not known. Writes the fourth argument's value (Actor_GetPitch) times RAD_TO_DEG_ActorAnimationChannels to the fifth.
-void ActorPitchChannel_Actor_float_operator_call(void* a, void* b, void* c, ScaledValueSource* source, float* result)
+void ActorPitchChannel_Actor_float_operator_call(void* a, void* b, void* c, ScaledValueSource* arActorC, float* arfVal)
 {
-    *result = Actor_GetPitch(source) * RAD_TO_DEG_ActorAnimationChannels;
+    *arfVal = Actor_GetPitch(arActorC) * RAD_TO_DEG_ActorAnimationChannels;
 }
 }   // namespace ns_ActorPitchChannel_Actor_float_operator_call
 
@@ -189,9 +189,9 @@ extern float RAD_TO_DEG_ActorAnimationChannels;                          // the 
 float Actor_GetRoll(ScaledValueSource* source);      // the value scaled
 
 // src: the function's name is not known. Writes the fourth argument's value (Actor_GetRoll) times RAD_TO_DEG_ActorAnimationChannels to the fifth.
-void ActorRollChannel_Actor_float_operator_call(void* a, void* b, void* c, ScaledValueSource* source, float* result)
+void ActorRollChannel_Actor_float_operator_call(void* a, void* b, void* c, ScaledValueSource* arActorC, float* arfVal)
 {
-    *result = Actor_GetRoll(source) * RAD_TO_DEG_ActorAnimationChannels;
+    *arfVal = Actor_GetRoll(arActorC) * RAD_TO_DEG_ActorAnimationChannels;
 }
 }   // namespace ns_ActorRollChannel_Actor_float_operator_call
 
@@ -242,9 +242,9 @@ struct Actor
 
 extern unsigned char FixedStrings_strTurnDelta[];
 
-void ActorTurnDeltaChannel_Actor_float_Reset(void* context, Actor* object)
+void ActorTurnDeltaChannel_Actor_float_Reset(void* context, Actor* arActorC)
 {
-    object->callback.unknown098((const char*)FixedStrings_strTurnDelta, context);
+    arActorC->callback.unknown098((const char*)FixedStrings_strTurnDelta, context);
 }
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_Reset
 
@@ -255,9 +255,9 @@ extern float RAD_TO_DEG_ActorAnimationChannels;                          // the 
 float Actor_GetPitchSpeed(ScaledValueSource* source);      // the value scaled
 
 // src: the function's name is not known. Writes the fourth argument's value (Actor_GetPitchSpeed) times RAD_TO_DEG_ActorAnimationChannels to the fifth.
-void ActorPitchDeltaChannel_Actor_float_operator_call(void* a, void* b, void* c, ScaledValueSource* source, float* result)
+void ActorPitchDeltaChannel_Actor_float_operator_call(void* a, void* b, void* c, ScaledValueSource* arActorC, float* arfVal)
 {
-    *result = Actor_GetPitchSpeed(source) * RAD_TO_DEG_ActorAnimationChannels;
+    *arfVal = Actor_GetPitchSpeed(arActorC) * RAD_TO_DEG_ActorAnimationChannels;
 }
 }   // namespace ns_ActorPitchDeltaChannel_Actor_float_operator_call
 
@@ -430,10 +430,10 @@ struct Actor
     Object object;
 };
 
-void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* container)
+void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
-    container->object.unknown098(FixedStrings_strDirection, target);
-    container->object.unknown088(2, target + 1);
+    arActorC->object.unknown098(FixedStrings_strDirection, target);
+    arActorC->object.unknown088(2, target + 1);
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_Reset
 
@@ -592,10 +592,10 @@ struct Actor
     Object object;
 };
 
-void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* container)
+void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
-    container->object.unknown098(FixedStrings_strDirection, target);
-    container->object.unknown088(2, target + 1);
+    arActorC->object.unknown098(FixedStrings_strDirection, target);
+    arActorC->object.unknown088(2, target + 1);
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset
 
@@ -673,12 +673,12 @@ public:
     void ActorWeaponSpeedChannel_Actor_float_operator_call(const void* animationName, bool flag, const Actor& actor, float& speed);
 };
 
-void Channel::ActorWeaponSpeedChannel_Actor_float_operator_call(const void* animationName, bool flag, const Actor& actor, float& speed)
+void Channel::ActorWeaponSpeedChannel_Actor_float_operator_call(const void* animationName, bool flag, const Actor& arActorC, float& arfVal)
 {
     EquipIndex slot = { 0 };
     WeaponInstance weapon;
-    Actor_GetCurrentWeapon(&actor, &weapon, slot);
-    speed = CombatFormulas_CalcWeaponAnimationSpeed(&actor, &weapon, slot);
+    Actor_GetCurrentWeapon(&arActorC, &weapon, slot);
+    arfVal = CombatFormulas_CalcWeaponAnimationSpeed(&arActorC, &weapon, slot);
 }
 }   // namespace ns_ActorWeaponSpeedChannel_Actor_float_operator_call
 
@@ -698,10 +698,10 @@ struct Arg4
 	unsigned int u0;
 };
 
-Arg4* ActorWantBlockChannel_Actor_int_operator_call(void*, void*, void*, Arg3* apArg3, Arg4* apArg4)
+Arg4* ActorWantBlockChannel_Actor_int_operator_call(void*, void*, void*, Arg3* arActorC, Arg4* ariVal)
 {
-	apArg4->u0 = (apArg3->u134 >> 4) & 1;
-	return apArg4;
+	ariVal->u0 = (arActorC->u134 >> 4) & 1;
+	return ariVal;
 }
 }   // namespace ns_ActorWantBlockChannel_Actor_int_operator_call
 
@@ -814,9 +814,9 @@ struct Object
     Slot48 unknown048;
 };
 
-void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* second, void* third, Object* object, void* fourth)
+void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* arChannelName, void* third, Object* arActorC, void* ariVariableToSet)
 {
-    object->unknown048.unknown0a0(second, fourth);
+    arActorC->unknown048.unknown0a0(arChannelName, ariVariableToSet);
 }
 }   // namespace ns_ActorCopyGraphVariableChannel_Actor_int_operator_call
 
@@ -867,19 +867,19 @@ struct Transform
     __declspec(align(16)) float components[4];
 };
 
-void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unused2, void* unused3, void* object, float* result)
+void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unused2, void* unused3, void* arActorC, float* arfUpDotNorm)
 {
-    Transform* transform = (Transform*)Actor_GetCharController(object);
+    Transform* transform = (Transform*)Actor_GetCharController(arActorC);
     if (transform)
     {
         __m128 scaled = _mm_mul_ps(*(__m128*)transform->components, *(__m128*)bhkCharacterController_UpVecSC);
         __m128 sumYX = _mm_add_ps(_mm_shuffle_ps(scaled, scaled, 0x55), _mm_shuffle_ps(scaled, scaled, 0));
         __m128 total = _mm_add_ps(sumYX, _mm_shuffle_ps(scaled, scaled, 0xaa));
-        _mm_store_ss(result, total);
+        _mm_store_ss(arfUpDotNorm, total);
     }
     else
     {
-        *result = real_3f800000;
+        *arfUpDotNorm = real_3f800000;
     }
 }
 }   // namespace ns_ActorCCNormDotUpChannel_Actor_float_operator_call
@@ -904,15 +904,15 @@ struct Obj
     void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arg, float* out);
 };
 
-void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arg, float* out)
+void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arActorC, float* arfVariableToSet)
 {
-    float target = Compute(arg);
+    float target = Compute(arActorC);
     float result = RotationSpeedQuadraticSmoother(value, target, &f0c, &f10, f14, f18, f1c);
-    *out = result;
+    *arfVariableToSet = result;
     float a = result < 0.0f ? -result : result;
     if (!(a >= real_3f800000))
-        *out = 0.0f;
-    value = *out;
+        *arfVariableToSet = 0.0f;
+    value = *arfVariableToSet;
 }
 }   // namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_operator_call
 
@@ -1005,9 +1005,9 @@ class ScaledResultSource;
 float Actor_GetDesiredSpeed(ScaledResultSource* source);   // the value scaled
 
 // src: the function's name is not known. Returns Actor_GetDesiredSpeed(second argument) times the owner's +0x20 scale.
-float ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResultOwner* owner, ScaledResultSource* source)
+float ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResultOwner* owner, ScaledResultSource* arActorC)
 {
-    return Actor_GetDesiredSpeed(source) * owner->scale;
+    return Actor_GetDesiredSpeed(arActorC) * owner->scale;
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
@@ -1098,9 +1098,9 @@ class ScaledResultSource;
 float Actor_GetDesiredSpeed(ScaledResultSource* source);   // the value scaled
 
 // src: the function's name is not known. Returns Actor_GetDesiredSpeed(second argument) times the owner's +0x20 scale.
-float PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResultOwner* owner, ScaledResultSource* source)
+float PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResultOwner* owner, ScaledResultSource* arActorC)
 {
-    return Actor_GetDesiredSpeed(source) * owner->scale;
+    return Actor_GetDesiredSpeed(arActorC) * owner->scale;
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
@@ -1174,12 +1174,12 @@ struct Actor
 
 extern float RAD_TO_DEG_ActorAnimationChannels;
 
-float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* context, Actor* object)
+float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* context, Actor* arActorC)
 {
-    Result result;
-    Result* resultPointer = &result;
-    object->subObject.unknown040(resultPointer);
-    return -(RAD_TO_DEG_ActorAnimationChannels * result.value);
+    Result currentRotationSpeed;
+    Result* resultPointer = &currentRotationSpeed;
+    arActorC->subObject.unknown040(resultPointer);
+    return -(RAD_TO_DEG_ActorAnimationChannels * currentRotationSpeed.value);
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
@@ -1259,9 +1259,9 @@ struct Object
 
 unsigned __int64 Actor_GetDirection(unsigned __int64);
 
-void PlayerDirectionSmoothedChannel_Actor_float_Reset(Object* apThis, unsigned __int64 auiArg1)
+void PlayerDirectionSmoothedChannel_Actor_float_Reset(Object* apThis, unsigned __int64 arActorC)
 {
-	unsigned __int64 direction = Actor_GetDirection(auiArg1);
+	unsigned __int64 direction = Actor_GetDirection(arActorC);
 	unsigned __int64 v0 = direction;
 	float v1 = apThis->f0 / 6.2831855f;
 	apThis->f0 = v1;
@@ -1522,11 +1522,11 @@ struct Arg4
 
 extern Type* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
-Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*, void*, Arg4* apArg4)
+Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*, void*, Arg4* arfVariableToSet)
 {
 	float v0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
-	apArg4->f0 = v0;
-	return apArg4;
+	arfVariableToSet->f0 = v0;
+	return arfVariableToSet;
 }
 }   // namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call
 
@@ -1580,10 +1580,10 @@ namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorAnimationChannels_lambda_d2ad92b6_operator_call(unsigned int* apValue, void** appObject)
+bool ActorAnimationChannels_lambda_d2ad92b6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call
@@ -1593,10 +1593,10 @@ namespace ns_ActorAnimationChannels_lambda_73380843_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorAnimationChannels_lambda_73380843_operator_call(unsigned int* apValue, void** appObject)
+bool ActorAnimationChannels_lambda_73380843_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_73380843_operator_call
@@ -1608,10 +1608,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorAnimationChannels_lambda_d682d955_operator_call(void* context, ManagedObject* const& object)
+bool ActorAnimationChannels_lambda_d682d955_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1628,10 +1628,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorAnimationChannels_lambda_d682d955_helper_func_cdecl(ManagedObject* const& object)
+bool ActorAnimationChannels_lambda_d682d955_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1647,9 +1647,9 @@ namespace ns_ActorAnimationChannels_lambda_9cc2ae15_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorAnimationChannels_lambda_9cc2ae15_operator_call(void*, void** handle)
+bool ActorAnimationChannels_lambda_9cc2ae15_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_9cc2ae15_operator_call
@@ -1659,9 +1659,9 @@ namespace ns_ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl(void* apArg)
+bool ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl
@@ -1687,11 +1687,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t ActorAnimationChannels_lambda_779f9797_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t ActorAnimationChannels_lambda_779f9797_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -1727,9 +1727,9 @@ struct Functor
     }
 };
 
-uint32_t ActorAnimationChannels_lambda_4b2399ff_operator_call(Functor* self, Form** form)
+uint32_t ActorAnimationChannels_lambda_4b2399ff_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ActorAnimationChannels_lambda_4b2399ff_operator_call
 

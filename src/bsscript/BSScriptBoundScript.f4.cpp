@@ -308,9 +308,9 @@ void BSScript::BoundScript::SimpleValue::FromArray(const BSScrapArray<SimpleValu
             }
             case 2:
             {
-                BSFixedString str;
-                akValue[i].AsString(str);
-                reinterpret_cast<BSFixedString*>(data[1])[i] = str;
+                BSFixedString svalue;
+                akValue[i].AsString(svalue);
+                reinterpret_cast<BSFixedString*>(data[1])[i] = svalue;
                 break;
             }
             case 7:
@@ -703,7 +703,7 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 struct BoundScript {long count;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
 struct Owner {BoundScript* ref;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
-void Owner::BSScript_BoundScript_Create(void* arg,unsigned value,unsigned n,void* entries){Context scope(0x16);BoundScript* result=new(n) BoundScript(arg,value,n,entries);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+void Owner::BSScript_BoundScript_Create(void* asType,unsigned aeDiffType,unsigned auiPropCount,void* apValues){Context scope(0x16);BoundScript* result=new(auiPropCount) BoundScript(asType,aeDiffType,auiPropCount,apValues);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Create_uint
 
 // @f4 0x1426fe820
@@ -866,7 +866,7 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 struct BoundScript {long count;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
 struct Owner {BoundScript* ref;void BSScript_BoundScript_Copy(Source*);};
-void Owner::BSScript_BoundScript_Copy(Source* source){Context scope(0x16);unsigned n=source->packed>>3;BoundScript* result=new(n) BoundScript(&source->fields[8],(int)(source->packed<<29)>>29,n,n?&source->entries:0);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+void Owner::BSScript_BoundScript_Copy(Source* arCopyFrom){Context scope(0x16);unsigned n=arCopyFrom->packed>>3;BoundScript* result=new(n) BoundScript(&arCopyFrom->fields[8],(int)(arCopyFrom->packed<<29)>>29,n,n?&arCopyFrom->entries:0);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Copy
 
 // @f4 0x1426fee70
@@ -1268,23 +1268,23 @@ private:
 // src: PC_PDB_2019 0x142700560
 template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Flags>
 template <class Functor>
-bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& root, const Key& key, const Value& value, Functor& functor, bool replace)
+bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& arpNode, const Key& arKey, const Value& arValue, Functor& arPreviousValue, bool abRequireUnique)
 {
     EntryAccum accum;
-    unsigned int promoted = 0;
-    Node* oldRoot = root;
-    PreviousValueInvokedDetect<Functor> detect(functor);
-    bool result = InsertEntry(oldRoot, promoted, accum, key, value, detect, replace);
-    if (promoted)
+    unsigned int uiheightModified = 0;
+    Node* oldRoot = arpNode;
+    PreviousValueInvokedDetect<Functor> pvhid(arPreviousValue);
+    bool result = InsertEntry(oldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    if (uiheightModified)
     {
         Node* newRoot = NewNode();
         newRoot->count = 1;
         newRoot->children[0] = oldRoot;
         new (&newRoot->entries[0]) Entry(accum.entry);
         newRoot->children[1] = accum.right;
-        root = newRoot;
+        arpNode = newRoot;
     }
-    size += detect.added;
+    size += pvhid.added;
     return result;
 }
 

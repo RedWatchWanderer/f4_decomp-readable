@@ -76,10 +76,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x141458a60
-uint32_t BasicEventHandler::ProcessEvent(const BGSLocationLoadedEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const BGSLocationLoadedEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.pLocation;
+    Form* obj = arEvt.pLocation;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -136,10 +136,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x141458b90
-uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerCompanionDismiss& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerCompanionDismiss& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hRef;
+    Form* obj = arEvt.hRef;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -221,14 +221,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x141458e40
-uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
     Form* obj = static_cast<Form*>(pPlayer_2);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, ev, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerEnterVertibirdEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -307,14 +307,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x1414592b0
-uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
     Form* obj = static_cast<Form*>(pPlayer_2);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleArg arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, ev, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerHealTeammateEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -455,14 +455,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x141459860
-uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
     Form* obj = static_cast<Form*>(pPlayer_2);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, ev, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerUseWorkBenchEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -541,14 +541,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x1414599d0
-uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
     Form* obj = static_cast<Form*>(pPlayer_2);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, ev, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnSpeechChallengeAvailableC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -694,13 +694,13 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(const PipboyTransmitterDetectionEvent& event)
+int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(const PipboyTransmitterDetectionEvent& arEvt)
 {
     ScopedMemoryContext memoryContext(0x12);
     {
-        void* object = policy->GetObject(event.rTransmitter->GetFormType(), event.rTransmitter);
+        void* object = policy->GetObject(arEvt.rTransmitter->GetFormType(), arEvt.rTransmitter);
         ScriptArgumentFunction callback;
-        GameScript::SingleSimpleArgument<bool> argument(event.Detected, context);
+        GameScript::SingleSimpleArgument<bool> argument(arEvt.Detected, context);
         ScriptArgumentFunction args(argument, BSTThreadScrapSTLAllocator<void>());
         ResultPtr result;
         GameVM_SendEventToObjectAndRelated(vm, object, &sOnPipboyRadioDetectionEventC, args, callback, &result);
@@ -785,14 +785,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x141459e50
-uint32_t BasicEventHandler::ProcessEvent(const TESActivateEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESActivateEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hObjectActivated;
+    Form* obj = arEvt.hObjectActivated;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.hActionRef, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnActivateEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -934,20 +934,20 @@ enum BSEventNotifyControl { Continue, Stop };
 
 // src: RTTI GameScript::BasicEventHandler, event string "OnRead".
 BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent(BookReadEventSink *sink,
-                                   const TESBookReadEvent &event,
+                                   const TESBookReadEvent &arEvt,
                                    BSTEventSource<TESBookReadEvent> *) {
   MemoryContext context(18);
-  bool hasInstance = event.uniqueID != 0;
+  bool hasInstance = arEvt.uniqueID != 0;
   if (hasInstance) {
-    uint64_t instanceHandle = GameScript_HandlePolicy_GetHandleForInventoryID(event.uniqueID, event.ownerID);
+    uint64_t instanceHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.uniqueID, arEvt.ownerID);
     EventFilter filter;
     ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
     sink->vm->methods->sendEvent(sink->vm, instanceHandle, sOnReadEventC,
                                  arguments, filter, CallbackPtr());
   }
-  if (event.reference) {
+  if (arEvt.reference) {
     uint64_t handle = sink->handles->methods->getHandle(
-        sink->handles, event.reference->formType, event.reference);
+        sink->handles, arEvt.reference->formType, arEvt.reference);
     if (hasInstance) {
       EventFilter filter;
       ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
@@ -1083,10 +1083,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145a910
-uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeEnterEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeEnterEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments_address);
@@ -1143,10 +1143,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145aa40
-uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeExitEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeExitEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments_address);
@@ -1232,14 +1232,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x14145b020
-uint32_t BasicEventHandler::ProcessEvent(const TESDeferredKillEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESDeferredKillEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hActorDying;
+    Form* obj = arEvt.hActorDying;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleArg arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, &ev.hActorKiller, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, &arEvt.hActorKiller, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnDeferredKill, &argFunc, &filterFunc, &callback);
     return 0;
@@ -1293,10 +1293,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145b310
-uint32_t BasicEventHandler::ProcessEvent(const TESEnterBleedoutEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESEnterBleedoutEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -1353,10 +1353,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145b440
-uint32_t BasicEventHandler::ProcessEvent(const TESEnterSneakingEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESEnterSneakingEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -1413,10 +1413,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145b570
-uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStartEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStartEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -1473,10 +1473,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145b6a0
-uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStopEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStopEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -1562,14 +1562,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x14145b7d0
-uint32_t BasicEventHandler::ProcessEvent(const TESExitFurnitureEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESExitFurnitureEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.spFurnitureExited;
+    Form* obj = arEvt.spFurnitureExited;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.spActionRef, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.spActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnExitFurnitureEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -1654,20 +1654,20 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a single object handle argument.
 // src: reasoned name
-uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
     {
-        Form* obj = ev.hActor;
+        Form* obj = arEvt.hActor;
         uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
         ScrapFunc filterFunc;
         SingleObjectRefrHandleArgument arg;
-        ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.hTargetFurniture, ivm));
+        ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hTargetFurniture, ivm));
         SmartPtr callback;
-        const uint64_t* evName = (ev.eType == 0) ? &sOnSitEventC : &sOnGetUpEventC;
+        const uint64_t* evName = (arEvt.eType == 0) ? &sOnSitEventC : &sOnGetUpEventC;
         GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
     }
-    if (ev.eType == 1) {
+    if (arEvt.eType == 1) {
         GameScript_HandlePolicy_UpdatePersistence(handlePolicy);
     }
     return 0;
@@ -1723,12 +1723,12 @@ struct BasicEventHandler {
 
 // Dispatches a conditional Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145bad0
-uint32_t BasicEventHandler::ProcessEvent(const TESGrabReleaseEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESGrabReleaseEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.pRef;
+    Form* obj = arEvt.pRef;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
-    const void* evName = ev.bGrabbed ? &sOnGrabEventC : &sOnReleaseEventC;
+    const void* evName = arEvt.bGrabbed ? &sOnGrabEventC : &sOnReleaseEventC;
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
@@ -2104,10 +2104,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145c1c0
-uint32_t BasicEventHandler::ProcessEvent(const TESLockChangedEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESLockChangedEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hLockedObject;
+    Form* obj = arEvt.hLockedObject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -2164,10 +2164,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145c750
-uint32_t BasicEventHandler::ProcessEvent(const TESOnPCDialogueTargetEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESOnPCDialogueTargetEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hRef;
+    Form* obj = arEvt.hRef;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -2254,16 +2254,16 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a single object handle argument.
 // src: reasoned name
-uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.pRef;
+    Form* obj = arEvt.pRef;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.pActiveRef, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.pActiveRef, ivm));
     SmartPtr callback;
-    const uint64_t* evName = ev.bOpened ? &sOnOpenEventC : &sOnCloseEventC;
+    const uint64_t* evName = arEvt.bOpened ? &sOnOpenEventC : &sOnCloseEventC;
     GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
     return 0;
 }
@@ -2316,10 +2316,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145ca00
-uint32_t BasicEventHandler::ProcessEvent(const TESPickpocketFailedEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESPickpocketFailedEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.spVictimRef;
+    Form* obj = arEvt.spVictimRef;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -2582,14 +2582,14 @@ public:
     uint32_t GameScript_BasicEventHandler_ProcessEvent_TESSellEvent(TESSellEvent* arg);
 };
 
-uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESSellEvent(TESSellEvent* arg)
+uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESSellEvent(TESSellEvent* arEvt)
 {
     Unknown_ContextScope context(0x12);
-    Unknown_Type* type = GameScript_HandlePolicy_GetHandleForInventoryID(arg->usUniqueID, arg->uiBuyerID);
+    Unknown_Type* type = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt->usUniqueID, arEvt->uiBuyerID);
     Unknown_EmptyFunction callback;
     Unknown_ObjectPtr object;
     Unknown_Function function;
-    BSCore_CreateThreadScrapFunction_SingleActorArgument(&function, GameScript_SingleActorArgument_ctor_NiPointer(&object, arg, unkA0));
+    BSCore_CreateThreadScrapFunction_SingleActorArgument(&function, GameScript_SingleActorArgument_ctor_NiPointer(&object, arEvt, unkA0));
     Unknown_ResultPtr result;
     GameVM_SendEventToObjectAndRelated(unk80, type, &sOnSellEventC, &function, &callback, &result);
     return 0;
@@ -2643,10 +2643,10 @@ struct BasicEventHandler {
 
 // Dispatches a Papyrus basic event with a zero-argument functor.
 // src: PC_PDB_2019 0x14145d2a0
-uint32_t BasicEventHandler::ProcessEvent(const TESSwitchRaceCompleteEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESSwitchRaceCompleteEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hSubject;
+    Form* obj = arEvt.hSubject;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -2731,14 +2731,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x14145d660
-uint32_t BasicEventHandler::ProcessEvent(const TESTriggerEnterEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESTriggerEnterEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hTrigger;
+    Form* obj = arEvt.hTrigger;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.hActionRef, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnTriggerEnterEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -2820,14 +2820,14 @@ struct BasicEventHandler {
 };
 
 // src: PC_PDB_2019 0x14145d7c0
-uint32_t BasicEventHandler::ProcessEvent(const TESTriggerLeaveEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hTrigger;
+    Form* obj = arEvt.hTrigger;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
-    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.hActionRef, ivm));
+    ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hActionRef, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnTriggerLeaveEventC, &argFunc, &filterFunc, &callback);
     return 0;
@@ -4630,18 +4630,18 @@ struct ContextScope
     int32_t previous;
 };
 
-bool BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call(Functor* functor, ResultBuffer* results)
+bool BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call(Functor* functor, ResultBuffer* arArgs)
 {
     ContextScope scope(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(results, 2);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 2);
 
     LocalVariable bound;
     BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->sources->firstObject, functor->owner->vm);
-    bound.Swap(results->slots->first);
+    bound.Swap(arArgs->slots->first);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->sources->secondObject, functor->owner->vm);
-    bound.Swap(results->slots->second);
+    bound.Swap(arArgs->slots->second);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     return true;
@@ -4949,18 +4949,18 @@ struct ContextScope
     int32_t previous;
 };
 
-bool BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call(Functor* functor, ResultBuffer* results)
+bool BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call(Functor* functor, ResultBuffer* arArgs)
 {
     ContextScope scope(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(results, 2);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 2);
 
     LocalVariable bound;
     BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->sources->firstObject, functor->owner->vm);
-    bound.Swap(results->slots->first);
+    bound.Swap(arArgs->slots->first);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     BindScriptObject(&bound, functor->sources->secondObject, functor->owner->vm);
-    bound.Swap(results->slots->second);
+    bound.Swap(arArgs->slots->second);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     return true;
@@ -5068,7 +5068,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5078,7 +5078,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5089,11 +5089,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -5207,7 +5207,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5217,7 +5217,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x40, &tp.ptr)) {
+            if (arVM->ResolveType(0x40, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5228,11 +5228,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x40, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x40, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -5346,7 +5346,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x62 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5356,7 +5356,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x62, &tp.ptr)) {
+            if (arVM->ResolveType(0x62, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5367,11 +5367,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x62, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x62, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -5485,7 +5485,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x4 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5495,7 +5495,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x4, &tp.ptr)) {
+            if (arVM->ResolveType(0x4, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5506,11 +5506,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x4, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x4, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

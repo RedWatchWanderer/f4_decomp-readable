@@ -173,74 +173,74 @@ void BSLightingShaderMaterialSkinTint_dtor(MaterialStorage* material);
 void BSLightingShaderMaterialMultiLayerParallax_ctor(MaterialStorage* material);
 void BSLightingShaderMaterialMultiLayerParallax_dtor(MaterialStorage* material);
 
-void BSShaderData::SetupDataLightingShader(BSLightingShaderProperty* property)
+void BSShaderData::SetupDataLightingShader(BSLightingShaderProperty* apLightingShaderProp)
 {
-    BSFixedString_operator_assign(property->namec0, name);
+    BSFixedString_operator_assign(apLightingShaderProp->namec0, name);
     float fadeValue = 0.0f;
-    uint64_t f = property->ulFlags;
+    uint64_t f = apLightingShaderProp->ulFlags;
     if ((f & 0x20000) > 0)
     {
-        MaterialStorage material;
-        BSLightingShaderMaterialEye_ctor(&material);
-        material.parameter = parameter;
-        BSShaderProperty_SetMaterial(property, &material, true);
-        BSLightingShaderMaterialEye_dtor(&material);
+        MaterialStorage mat;
+        BSLightingShaderMaterialEye_ctor(&mat);
+        mat.parameter = parameter;
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
+        BSLightingShaderMaterialEye_dtor(&mat);
     }
     else if ((f & 0x80) > 0)
     {
-        MaterialStorage material;
-        BSLightingShaderMaterialEnvmap_ctor(&material);
-        material.scale = parameter;
-        BSShaderProperty_SetMaterial(property, &material, true);
-        BSLightingShaderMaterialEnvmap_dtor(&material);
+        MaterialStorage mat;
+        BSLightingShaderMaterialEnvmap_ctor(&mat);
+        mat.scale = parameter;
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
+        BSLightingShaderMaterialEnvmap_dtor(&mat);
     }
     else if ((f & 0x4000000000) > 0)
     {
-        MaterialStorage material;
-        BSLightingShaderMaterialGlowmap_ctor(&material);
-        BSShaderProperty_SetMaterial(property, &material, true);
-        BSLightingShaderMaterialGlowmap_dtor(&material);
+        MaterialStorage mat;
+        BSLightingShaderMaterialGlowmap_ctor(&mat);
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
+        BSLightingShaderMaterialGlowmap_dtor(&mat);
     }
     else if ((f & 0x400) > 0)
     {
-        MaterialStorage material;
-        BSLightingShaderMaterialFace_ctor(&material);
-        BSShaderProperty_SetMaterial(property, &material, true);
-        BSLightingShaderMaterialFace_dtor(&material);
+        MaterialStorage mat;
+        BSLightingShaderMaterialFace_ctor(&mat);
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
+        BSLightingShaderMaterialFace_dtor(&mat);
     }
     else if ((f & 0x200000) > 0)
     {
-        MaterialStorage material;
-        BSLightingShaderMaterialSkinTint_ctor(&material);
-        material.colorAlpha = 0.0f;
-        material.color.r = NiColor_BLACK;
-        material.color.g = NiColor_BLACK_g;
-        material.color.b = NiColor_BLACK_b;
-        BSShaderProperty_SetMaterial(property, &material, true);
-        BSLightingShaderMaterialSkinTint_dtor(&material);
+        MaterialStorage mat;
+        BSLightingShaderMaterialSkinTint_ctor(&mat);
+        mat.colorAlpha = 0.0f;
+        mat.color.r = NiColor_BLACK;
+        mat.color.g = NiColor_BLACK_g;
+        mat.color.b = NiColor_BLACK_b;
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
+        BSLightingShaderMaterialSkinTint_dtor(&mat);
     }
     else if ((f & 0x40000) > 0)
     {
-        BSLightingShaderMaterialTint_BSLightingShaderMaterialHairTint_ctor material;
-        material.tint = tintColor;
-        BSShaderProperty_SetMaterial(property, &material, true);
+        BSLightingShaderMaterialTint_BSLightingShaderMaterialHairTint_ctor mat;
+        mat.tint = tintColor;
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
     }
     else if ((f & 0x100000000000000) > 0)
     {
-        MaterialStorage material;
-        BSLightingShaderMaterialMultiLayerParallax_ctor(&material);
-        material.layer[0] = layer[0];
-        material.layer[1] = layer[1];
-        material.layer[2] = layer[2];
-        material.layer[3] = layer[3];
-        material.parameter = parameter;
-        BSShaderProperty_SetMaterial(property, &material, true);
-        BSLightingShaderMaterialMultiLayerParallax_dtor(&material);
+        MaterialStorage mat;
+        BSLightingShaderMaterialMultiLayerParallax_ctor(&mat);
+        mat.layer[0] = layer[0];
+        mat.layer[1] = layer[1];
+        mat.layer[2] = layer[2];
+        mat.layer[3] = layer[3];
+        mat.parameter = parameter;
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
+        BSLightingShaderMaterialMultiLayerParallax_dtor(&mat);
     }
     else
     {
-        BSLightingShaderMaterial material;
-        BSShaderProperty_SetMaterial(property, &material, true);
+        BSLightingShaderMaterial mat;
+        BSShaderProperty_SetMaterial(apLightingShaderProp, &mat, true);
     }
 
     float a = fRefractionPower;
@@ -248,52 +248,52 @@ void BSShaderData::SetupDataLightingShader(BSLightingShaderProperty* property)
         a = 0.0f;
     else if (!(a < 1.0f))
         a = 1.0f;
-    property->material->alpha = a;
+    apLightingShaderProp->material->alpha = a;
 
     for (uint32_t i = 0; i < listenersA.size; ++i)
-        NotifyListener(listenersA.Get(i), property);
+        NotifyListener(listenersA.Get(i), apLightingShaderProp);
     for (uint32_t i = 0; i < listenersB.size; ++i)
-        NotifyListener(listenersB.Get(i), property);
+        NotifyListener(listenersB.Get(i), apLightingShaderProp);
     for (uint32_t i = 0; i < listenersC.size; ++i)
-        NotifyListener(listenersC.Get(i), property);
+        NotifyListener(listenersC.Get(i), apLightingShaderProp);
 
     if (bSubSurfaceLighting)
         fadeValue = fSubSurfaceRolloff;
-    property->material->fade = fadeValue;
-    property->material->valueb0 = valueb0;
-    property->material->valueb4 = valueb4;
-    *property->pEmitColor = emitColor;
-    property->fEmitColorScale = fEmittanceMult;
-    property->material->value88 = fSmoothness;
-    property->material->value90 = fFresnelPower_ShaderDataEntry;
+    apLightingShaderProp->material->fade = fadeValue;
+    apLightingShaderProp->material->valueb0 = valueb0;
+    apLightingShaderProp->material->valueb4 = valueb4;
+    *apLightingShaderProp->pEmitColor = emitColor;
+    apLightingShaderProp->fEmitColorScale = fEmittanceMult;
+    apLightingShaderProp->material->value88 = fSmoothness;
+    apLightingShaderProp->material->value90 = fFresnelPower_ShaderDataEntry;
     if (optional[0] != -1.0f)
-        property->material->optional[0] = optional[0];
+        apLightingShaderProp->material->optional[0] = optional[0];
     if (optional[1] != -1.0f)
-        property->material->optional[1] = optional[1];
+        apLightingShaderProp->material->optional[1] = optional[1];
     if (optional[2] != -1.0f)
-        property->material->optional[2] = optional[2];
+        apLightingShaderProp->material->optional[2] = optional[2];
     if (optional[3] != -1.0f)
-        property->material->optional[3] = optional[3];
+        apLightingShaderProp->material->optional[3] = optional[3];
     if (optional[4] != -1.0f)
-        property->material->optional[4] = optional[4];
+        apLightingShaderProp->material->optional[4] = optional[4];
     if (optional[5] != -1.0f)
-        property->material->optional[5] = optional[5];
+        apLightingShaderProp->material->optional[5] = optional[5];
     if (bWetnessControl_ScreenSpaceReflections == 1)
-        property->material->flagd5 = 1;
-    property->material->specularColor = specularColor;
-    property->material->value8c = fSpecularMult;
-    property->SetFloat50(fAlpha);
+        apLightingShaderProp->material->flagd5 = 1;
+    apLightingShaderProp->material->specularColor = specularColor;
+    apLightingShaderProp->material->value8c = fSpecularMult;
+    apLightingShaderProp->SetFloat50(fAlpha);
 
-    LightingMaterialData* m = property->material;
+    LightingMaterialData* m = apLightingShaderProp->material;
     if (NiPoint2_ZERO == m->texCoordOffset[0].x && NiPoint2_ZERO_y == m->texCoordOffset[0].y
         && NiPoint2_ZERO == m->texCoordOffset[1].x && NiPoint2_ZERO_y == m->texCoordOffset[1].y
         && !(NiPoint2_ZERO == texCoordOffset.x && NiPoint2_ZERO_y == texCoordOffset.y))
-        property->iLastRenderPassState = 0x7fffffff;
-    property->material->texCoordOffset[0] = texCoordOffset;
-    property->material->texCoordOffset[1] = texCoordOffset;
-    property->material->texCoordScale[0] = texCoordScale;
-    property->material->texCoordScale[1] = texCoordScale;
-    property->material->valueb8 = fLookupScale;
+        apLightingShaderProp->iLastRenderPassState = 0x7fffffff;
+    apLightingShaderProp->material->texCoordOffset[0] = texCoordOffset;
+    apLightingShaderProp->material->texCoordOffset[1] = texCoordOffset;
+    apLightingShaderProp->material->texCoordScale[0] = texCoordScale;
+    apLightingShaderProp->material->texCoordScale[1] = texCoordScale;
+    apLightingShaderProp->material->valueb8 = fLookupScale;
 }
 }   // namespace ns_BSShaderData_SetupDataLightingShader
 
@@ -377,14 +377,14 @@ struct BSShaderData {
   unsigned char clampMode;
     void SetupEffectShaderProperty(BSEffectShaderProperty *property);
 };
-void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *property) {
+void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp) {
   if (spTextureSet) {
     {
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           spTextureSet->methods->texturePath(spTextureSet, 0));
-      BSFixedString_operator_assign(&property->material->diffuse, text);
+      BSFixedString_operator_assign(&pShaderProp->material->diffuse, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -392,7 +392,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *property) {
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           spTextureSet->methods->texturePath(spTextureSet, 1));
-      BSFixedString_operator_assign(&property->material->grayscale, text);
+      BSFixedString_operator_assign(&pShaderProp->material->grayscale, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -400,7 +400,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *property) {
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           spTextureSet->methods->texturePath(spTextureSet, 2));
-      BSFixedString_operator_assign(&property->material->environment, text);
+      BSFixedString_operator_assign(&pShaderProp->material->environment, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -408,7 +408,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *property) {
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           spTextureSet->methods->texturePath(spTextureSet, 3));
-      BSFixedString_operator_assign(&property->material->normal, text);
+      BSFixedString_operator_assign(&pShaderProp->material->normal, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -416,39 +416,39 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *property) {
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           spTextureSet->methods->texturePath(spTextureSet, 4));
-      BSFixedString_operator_assign(&property->material->environmentMask, text);
+      BSFixedString_operator_assign(&pShaderProp->material->environmentMask, text);
       BSFixedString_dtor(&path);
     }
-    property->material->clampMode = clampMode;
+    pShaderProp->material->clampMode = clampMode;
   }
-  property->material->falloff = falloff;
-  property->material->baseColor = NiColorA(red, green,
+  pShaderProp->material->falloff = falloff;
+  pShaderProp->material->baseColor = NiColorA(red, green,
                                               blue, fAlpha);
-  property->material->colorScale = colorScale;
-  property->material->alphaReference =
+  pShaderProp->material->colorScale = colorScale;
+  pShaderProp->material->alphaReference =
       static_cast<unsigned char>(alphaReference * 255.0f);
-  property->material->alphaMode = alphaMode;
-  property->material->lightingInfluence = lightingInfluence;
-  property->material->environmentScale = bRefraction
+  pShaderProp->material->alphaMode = alphaMode;
+  pShaderProp->material->lightingInfluence = lightingInfluence;
+  pShaderProp->material->environmentScale = bRefraction
                                              ? fRefractionPower
                                              : fEnvironmentMappingMaskScale;
   for (unsigned int i = 0; i < materialModifiers.size; ++i) {
     EffectModifier *modifier = materialModifiers[i];
-    modifier->methods->apply(modifier, property);
+    modifier->methods->apply(modifier, pShaderProp);
   }
   for (unsigned int i = 0; i < propertyModifiers.size; ++i) {
     EffectModifier *modifier = propertyModifiers[i];
-    modifier->methods->apply(modifier, property);
+    modifier->methods->apply(modifier, pShaderProp);
   }
-  EffectMaterial *material = property->material;
+  EffectMaterial *material = pShaderProp->material;
   const NiPoint2 &offset = this->offset;
   if (material->offset[0] == NiPoint2_ZERO &&
       material->offset[1] == NiPoint2_ZERO && offset != NiPoint2_ZERO)
-    property->iLastRenderPassState = 0x7fffffff;
-  property->material->offset[0] = offset;
-  property->material->offset[1] = offset;
-  property->material->scale[0] = scale;
-  property->material->scale[1] = scale;
+    pShaderProp->iLastRenderPassState = 0x7fffffff;
+  pShaderProp->material->offset[0] = offset;
+  pShaderProp->material->offset[1] = offset;
+  pShaderProp->material->scale[0] = scale;
+  pShaderProp->material->scale[1] = scale;
 }
 }   // namespace ns_BSShaderData_SetupEffectShaderProperty
 
@@ -490,42 +490,42 @@ struct Type2_58
 	unsigned char ud5;
 };
 
-void BSShaderData::ApplyWetnessMaterialData(BSLightingShaderProperty* apArg1)
+void BSShaderData::ApplyWetnessMaterialData(BSLightingShaderProperty* apLightingShaderProp)
 {
 	float f3c2 = fWetnessControl_SpecScale_ShaderDataEntry;
 	if (f3c2 != -1.0f)
 	{
-	apArg1->pMaterial->f94 = f3c2;
+	apLightingShaderProp->pMaterial->f94 = f3c2;
 	}
 	float f402 = fWetnessControl_SpecPowerScale_ShaderDataEntry;
 	if (f402 != -1.0f)
 	{
-	apArg1->pMaterial->f98 = f402;
+	apLightingShaderProp->pMaterial->f98 = f402;
 	}
 	float f442 = fWetnessControl_SpecMin_ShaderDataEntry;
 	if (f442 != -1.0f)
 	{
-	apArg1->pMaterial->f9c = f442;
+	apLightingShaderProp->pMaterial->f9c = f442;
 	}
 	float f482 = fWetnessControl_EnvMapScale_ShaderDataEntry;
 	if (f482 != -1.0f)
 	{
-	apArg1->pMaterial->fa0 = f482;
+	apLightingShaderProp->pMaterial->fa0 = f482;
 	}
 	float f4c2 = fWetnessControl_FresnelPower_ShaderDataEntry;
 	if (f4c2 != -1.0f)
 	{
-	apArg1->pMaterial->fa4 = f4c2;
+	apLightingShaderProp->pMaterial->fa4 = f4c2;
 	}
 	float f502 = fWetnessControl_Metalness_ShaderDataEntry;
 	if (f502 != -1.0f)
 	{
-	apArg1->pMaterial->fa8 = f502;
+	apLightingShaderProp->pMaterial->fa8 = f502;
 	}
 	if (bWetnessControl_ScreenSpaceReflections == 1)
 	{
-	Type2_58* p582 = apArg1->pMaterial;
-	apArg1->pMaterial->ud5 = 1;
+	Type2_58* p582 = apLightingShaderProp->pMaterial;
+	apLightingShaderProp->pMaterial->ud5 = 1;
 	}
 }
 }   // namespace ns_BSShaderData_ApplyWetnessMaterialData
@@ -575,11 +575,11 @@ struct BSLightingShaderProperty {
 
 // Stores the value in the sink unless it still holds the ignored value.
 // src: reasoned name
-void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float value)
+void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float afWetnessControl_EnvMapScale)
 {
-    if (value == real_bf800000)
+    if (afWetnessControl_EnvMapScale == real_bf800000)
         return;
-    pMaterial->value = value;
+    pMaterial->value = afWetnessControl_EnvMapScale;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_EnvMapScale
 
@@ -597,10 +597,10 @@ struct BSLightingShaderProperty {
 };
 
 // Stores the value at +0xa4 of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty::SetWetnessControl_FresnelPower(float value)
+void BSLightingShaderProperty::SetWetnessControl_FresnelPower(float afWetnessControl_FresnelPower)
 {
-    if (value != real_bf800000) {
-        pMaterial->value = value;
+    if (afWetnessControl_FresnelPower != real_bf800000) {
+        pMaterial->value = afWetnessControl_FresnelPower;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_FresnelPower
@@ -620,10 +620,10 @@ struct BSLightingShaderProperty {
 
 extern float real_bf800000;
 
-void BSLightingShaderProperty::SetWetnessControl_Metalness(float v)
+void BSLightingShaderProperty::SetWetnessControl_Metalness(float afWetnessControl_Metalness)
 {
-    if (v != real_bf800000)
-        pMaterial->value = v;
+    if (afWetnessControl_Metalness != real_bf800000)
+        pMaterial->value = afWetnessControl_Metalness;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_Metalness
 
@@ -641,10 +641,10 @@ struct BSLightingShaderProperty {
 };
 
 // Stores the value at +0x9c of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty::SetWetnessControl_SpecMin(float value)
+void BSLightingShaderProperty::SetWetnessControl_SpecMin(float afWetnessControl_SpecMin)
 {
-    if (value != real_bf800000) {
-        pMaterial->value = value;
+    if (afWetnessControl_SpecMin != real_bf800000) {
+        pMaterial->value = afWetnessControl_SpecMin;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecMin
@@ -663,10 +663,10 @@ struct BSLightingShaderProperty {
 };
 
 // Stores the value at +0x98 of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty::SetWetnessControl_SpecPowerScale(float value)
+void BSLightingShaderProperty::SetWetnessControl_SpecPowerScale(float afWetnessControl_SpecPowerScale)
 {
-    if (value != real_bf800000) {
-        pMaterial->value = value;
+    if (afWetnessControl_SpecPowerScale != real_bf800000) {
+        pMaterial->value = afWetnessControl_SpecPowerScale;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecPowerScale
@@ -685,10 +685,10 @@ struct BSLightingShaderProperty {
 };
 
 // Stores the value at +0x94 of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty::SetWetnessControl_SpecScale(float value)
+void BSLightingShaderProperty::SetWetnessControl_SpecScale(float afWetnessControl_SpecScale)
 {
-    if (value != real_bf800000) {
-        pMaterial->value = value;
+    if (afWetnessControl_SpecScale != real_bf800000) {
+        pMaterial->value = afWetnessControl_SpecScale;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecScale

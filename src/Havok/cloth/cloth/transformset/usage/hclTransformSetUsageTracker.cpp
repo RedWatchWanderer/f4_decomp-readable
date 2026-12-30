@@ -75,9 +75,9 @@ struct hclTransformSetUsageTracker
     ComponentTransformTrackers* cells;  // 0x08
 };
 
-void hclTransformSetUsageTracker::hclTransformSetUsageTracker_flagAllTransformsWritten(int a, int b)
+void hclTransformSetUsageTracker::hclTransformSetUsageTracker_flagAllTransformsWritten(int transformSetIndex, int component)
 {
-    ComponentTransformTrackers* cell = &cells[(int64_t)b + (int64_t)a * 2];
+    ComponentTransformTrackers* cell = &cells[(int64_t)component + (int64_t)transformSetIndex * 2];
     uint32_t* p = cell->data;
     int n = cell->count;
     while (--n >= 0)
@@ -274,8 +274,8 @@ struct hclTransformSetUsageTracker {
 };
 
 // src: reasoned from disassembly
-bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isReadBeforeWrite(bool* out, int row, int col) {
-    ComponentTransformTrackers* s = &m_transformSetTransformUsage_m_data[(int64_t)row * 2 + (int64_t)col];
+bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isReadBeforeWrite(bool* out, int transformSetIndex, int component) {
+    ComponentTransformTrackers* s = &m_transformSetTransformUsage_m_data[(int64_t)transformSetIndex * 2 + (int64_t)component];
     int32_t n = s->bitCount;
     for (int32_t i = 0; i < n; ++i) {
         if ((s->bits[i >> 5] >> (i & 0x1f)) & 1) {
@@ -306,8 +306,8 @@ struct hclTransformSetUsageTracker {
 };
 
 // src: reasoned from disassembly
-bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isWritten(bool* out, int row, int col) {
-    ComponentTransformTrackers* s = &m_transformSetTransformUsage_m_data[(int64_t)row * 2 + (int64_t)col];
+bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isWritten(bool* out, int transformSetIndex, int component) {
+    ComponentTransformTrackers* s = &m_transformSetTransformUsage_m_data[(int64_t)transformSetIndex * 2 + (int64_t)component];
     int32_t n = s->bitCount;
     for (int32_t i = 0; i < n; ++i) {
         if ((s->bits[i >> 5] >> (i & 0x1f)) & 1) {
@@ -342,9 +342,9 @@ struct hclTransformSetUsageTracker {
     Result hclTransformSetUsageTracker_isFullyWritten(int a, int b);
 };
 
-Result hclTransformSetUsageTracker::hclTransformSetUsageTracker_isFullyWritten(int a, int b)
+Result hclTransformSetUsageTracker::hclTransformSetUsageTracker_isFullyWritten(int transformSetIndex, int component)
 {
-    ComponentTransformTrackers* cell = &m_transformSetTransformUsage_m_data[(int64_t)b + (int64_t)a * 2];
+    ComponentTransformTrackers* cell = &m_transformSetTransformUsage_m_data[(int64_t)component + (int64_t)transformSetIndex * 2];
     for (int i = 0; i < cell->count; ++i) {
         if (!((cell->bits[i >> 5] >> (i & 31)) & 1))
             return Result(false);
@@ -594,13 +594,13 @@ public:
 
 // Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_reserve(hkMemoryAllocator& allocator, int n)
+hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = getCapacity();
     if (capacity < n) {
         int doubled = capacity * 2;
         int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::_reserve(allocator, this, newCapacity, sizeof(hclTransformSetUsageTracker::ComponentTransformTrackers));
+        return hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(hclTransformSetUsageTracker::ComponentTransformTrackers));
     }
     return HK_SUCCESS;
 }

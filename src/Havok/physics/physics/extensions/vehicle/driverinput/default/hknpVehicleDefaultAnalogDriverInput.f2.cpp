@@ -24,13 +24,13 @@ struct ValueHolder
 };
 
 
-float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* unused, hknpVehicleInstance* b, ValueHolder* c)
+float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* deltaTime, hknpVehicleInstance* vehicle, ValueHolder* deviceStatus)
 {
     float result;
-    if (b->m_isReversing != 0 && a->flag1C != 0)
-        result = -c->value14;
+    if (vehicle->m_isReversing != 0 && a->flag1C != 0)
+        result = -deviceStatus->value14;
     else
-        result = c->value14;
+        result = deviceStatus->value14;
 
     if (result < 0.0f)
         result = 0.0f;
@@ -69,7 +69,7 @@ struct hknpVehicleDefaultAnalogDriverInput
 
 float hknpVehicleDefaultAnalogDriverInput::calcSteeringInput(float deltaTime, const hknpVehicleInstance* vehicle,
                                                              const hknpVehicleDriverInputAnalogStatus* deviceStatus,
-                                                             FilteredDriverInputOutput& filteredOut) const
+                                                             FilteredDriverInputOutput& FilteredDriverInputOutputOut) const
 {
     float position = deviceStatus->m_positionX;
     float result = 0.0f;

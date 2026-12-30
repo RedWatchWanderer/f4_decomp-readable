@@ -569,9 +569,9 @@ struct GFxObjectOwner {
 };
 
 // src: reasoned name (appends a referenced object to the owner's array)
-void GFxObjectOwner::AddObject(GFxRefCounted* object)
+void GFxObjectOwner::AddObject(GFxRefCounted* act)
 {
-    GFxRefPtr ref(object);
+    GFxRefPtr ref(act);
     objects.PushBack(ref);
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_AddButtonAction
@@ -585,14 +585,14 @@ struct ReferenceHolder
     void* unknown000;
 };
 
-void Scaleform_ConstructorMov_Construct_ButtonActionBase(ReferenceHolder* object, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_ButtonActionBase(ReferenceHolder* p, ReferenceHolder* source)
 {
-    if (object == NULL)
+    if (p == NULL)
         return;
     void* value = source->unknown000;
     if (value != NULL)
         Scaleform_RefCountImpl_AddRef(value);
-    object->unknown000 = source->unknown000;
+    p->unknown000 = source->unknown000;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_ButtonActionBase
 
@@ -624,14 +624,14 @@ struct EntryReference
     Resource* resource;
 };
 
-void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray(ResourceEntry* entries, size_t count)
+void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray(ResourceEntry* p, size_t count)
 {
     const size_t entrySize = 0x60;
     const size_t referenceOffset = 0x40;
 
     if (count != 0)
     {
-        uintptr_t address = reinterpret_cast<uintptr_t>(entries) -
+        uintptr_t address = reinterpret_cast<uintptr_t>(p) -
                             (entrySize - referenceOffset) + count * entrySize;
         size_t remaining = count;
         do
@@ -714,10 +714,10 @@ struct RefPtrArray
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(RefPtrArray* array, RefPtrArray* allocator, uint64_t newSize);
 
 // Appends a copy of the reference to the end of the array.
-void Scaleform_ArrayBase_PushBack_ButtonActionBase(RefPtrArray* array, const RefPtr& value)
+void Scaleform_ArrayBase_PushBack_ButtonActionBase(RefPtrArray* array, const RefPtr& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(array, array, array->size + 1);
-    new (&array->data[array->size - 1]) RefPtr(value);
+    new (&array->data[array->size - 1]) RefPtr(val);
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ButtonActionBase
 
@@ -732,15 +732,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_ButtonActionBase(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_ButtonActionBase(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_RefCountImpl_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_RefCountImpl_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ButtonActionBase
@@ -987,12 +987,12 @@ struct DisplayEntryArray
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(DisplayEntryArray* array, const void* heapAddress, size_t newCount);
 void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(ButtonRecord* first, size_t count);
 
-void DisplayEntryArray::Scaleform_ArrayData_Resize_ButtonRecord(size_t newCount)
+void DisplayEntryArray::Scaleform_ArrayData_Resize_ButtonRecord(size_t newSize)
 {
     const size_t oldCount = count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(this, this, newCount);
-    if (newCount > oldCount)
-        Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(entries + oldCount, newCount - oldCount);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(this, this, newSize);
+    if (newSize > oldCount)
+        Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(entries + oldCount, newSize - oldCount);
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_ButtonRecord
 
@@ -1026,15 +1026,15 @@ static void DestructArray(PointerItem* p, size_t count) {
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(PointerArray* arr, void* allocator, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(PointerArray* arr, void* pheapAddr, size_t newSize) {
     size_t oldSize = arr->size;
     if (newSize < oldSize) {
         DestructArray(arr->data + newSize, oldSize - newSize);
         if (newSize < (arr->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ButtonActionBase(arr, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_ButtonActionBase(arr, pheapAddr, newSize);
         }
     } else if (newSize > arr->capacity) {
-        Scaleform_ArrayDataBase_Reserve_ButtonActionBase(arr, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ButtonActionBase(arr, pheapAddr, newSize + (newSize >> 2));
     }
     arr->size = newSize;
 }
@@ -1060,7 +1060,7 @@ struct Table {
 };
 
 // Resizes the table, tearing down the slots above the new size.  src: reasoned name
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Table* self, void* arg, size_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Table* self, void* pheapAddr, size_t newSize)
 {
     size_t oldSize = self->size;
     if (newSize < oldSize) {
@@ -1073,10 +1073,10 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Table* self, void* a
         }
 
         if (newSize < self->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_ButtonRecord(self, arg, newSize);
+            Scaleform_ArrayDataBase_Reserve_ButtonRecord(self, pheapAddr, newSize);
         self->size = newSize;
     } else if (newSize > self->capacity) {
-        Scaleform_ArrayDataBase_Reserve_ButtonRecord(self, arg, newSize + newSize / 4);
+        Scaleform_ArrayDataBase_Reserve_ButtonRecord(self, pheapAddr, newSize + newSize / 4);
         self->size = newSize;
     } else {
         self->size = newSize;

@@ -50,18 +50,18 @@ struct ItemArray {
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_hknpBodyId_hkContainerTempAllocator_ctor(ItemArray* array, int count)
+ItemArray* hkArray_hknpBodyId_hkContainerTempAllocator_ctor(ItemArray* array, int n)
 {
     array->data = 0;
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), count)
+    int size = n;
+    uint32_t* block = n != 0
+        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray::kNotOwned);
+    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor
@@ -456,7 +456,7 @@ struct PointQueryVisitor
 };
 
 void hknpInplaceTriangleShape_ctor(void*, float) throw();
-PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, void* apArg2, void* apArg3, void* apArg4, void* __restrict apArg5)
+PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, void* query, void* bodies, void* intSpaceUtil, void* __restrict collector)
 {
     hknpInplaceTriangleShape_ctor(&apArg1->m10, 0.0f);
     hknpInplaceTriangleShape_ctor(&apArg1->m100, 0.0f);
@@ -465,10 +465,10 @@ PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, 
     (&apArg1->m_queryContext_m_externallyAllocatedTriangles)[0] = 1;
     apArg1->m_queryContext_m_dispatcher = 0;
     (&apArg1->m_queryContext_m_shapeTagCodec)[0] = 0;
-    (&apArg1->m_query)[0] = apArg2;
-    (&apArg1->m_bodies)[0] = apArg3;
-    apArg1->m_collector = apArg5;
-    apArg1->m_intSpaceUtil = apArg4;
+    (&apArg1->m_query)[0] = query;
+    (&apArg1->m_bodies)[0] = bodies;
+    apArg1->m_collector = collector;
+    apArg1->m_intSpaceUtil = intSpaceUtil;
     return apArg1;
 }
 }   // namespace ns_PointQueryVisitor_ctor
@@ -560,7 +560,7 @@ static inline int32_t ExpandedCapacity(int32_t capacity, int32_t requested)
     return requested < doubled ? doubled : requested;
 }
 
-UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t byteCount, int32_t itemCount, ItemList* list)
+UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t numLeaves, int32_t freeListSize, ItemList* leaves)
 {
     object->m_idxMap.flags = 0x80000080;
     Array8* bytes = &object->m_leafOpened;
@@ -576,25 +576,25 @@ UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t byteCount, int32_t
 
     char context;
     int32_t capacity = (int32_t)(object->m_idxMap.flags & 0x3fffffff);
-    if (capacity < itemCount)
-        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)object, ExpandedCapacity(capacity, itemCount), 4);
-    object->m_idxMap.count = itemCount;
+    if (capacity < freeListSize)
+        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)object, ExpandedCapacity(capacity, freeListSize), 4);
+    object->m_idxMap.count = freeListSize;
 
     capacity = (int32_t)(entries->flags & 0x3fffffff);
-    if (capacity < byteCount)
-        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerHeapAllocator_s_alloc, (HashTable*)entries, ExpandedCapacity(capacity, byteCount), 0x10);
-    entries->count = byteCount;
+    if (capacity < numLeaves)
+        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerHeapAllocator_s_alloc, (HashTable*)entries, ExpandedCapacity(capacity, numLeaves), 0x10);
+    entries->count = numLeaves;
 
     capacity = (int32_t)(bytes->flags & 0x3fffffff);
-    if (capacity < byteCount)
-        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)bytes, ExpandedCapacity(capacity, byteCount), 1);
-    bytes->count = byteCount;
+    if (capacity < numLeaves)
+        hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)bytes, ExpandedCapacity(capacity, numLeaves), 1);
+    bytes->count = numLeaves;
 
-    for (int32_t i = 0; i < list->count; ++i)
-        object->m_idxMap.data[list->items[i]->index] = i;
+    for (int32_t currentIdx = 0; currentIdx < leaves->count; ++currentIdx)
+        object->m_idxMap.data[leaves->items[currentIdx]->index] = currentIdx;
 
-    for (int64_t i = 0; i < byteCount; ++i)
-        bytes->data[i] = 0;
+    for (int64_t currentIdx = 0; currentIdx < numLeaves; ++currentIdx)
+        bytes->data[currentIdx] = 0;
 
     return object;
 }

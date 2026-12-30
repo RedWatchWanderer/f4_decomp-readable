@@ -48,12 +48,12 @@ struct bhkNPCollisionObject {
     void* unk20;
 };
 
-extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPCollisionObject* self)
+extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPCollisionObject* arColObj)
 {
-    void* p = self->unk20;
+    void* p = arColObj->unk20;
     if (p != nullptr && *(void**)((uint8_t*)p + 0x18) != nullptr) {
-        if (bhkNPCollisionObject_GetBody(self) != nullptr) {
-            Inner* r = static_cast<Inner*>(bhkNPCollisionObject_AccessBody(self));
+        if (bhkNPCollisionObject_GetBody(arColObj) != nullptr) {
+            Inner* r = static_cast<Inner*>(bhkNPCollisionObject_AccessBody(arColObj));
             r->unk88 = 0;
         }
     }
@@ -66,10 +66,10 @@ namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked {
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
 // Returns the CRC32 of a pointer key, starting from seed.
-uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked(const void* const& key, uint32_t seed)
+uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked(const void* const& aData, uint32_t aInitialValue)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_uint64(crc, key, seed);
+    BSCRC32_GenerateCRC_uint64(crc, aData, aInitialValue);
     return crc;
 }
 }   // namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked
@@ -78,11 +78,11 @@ uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked(const void* const& k
 namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType
 
@@ -129,14 +129,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141d820e0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const NiPtr* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key.ptr == key->ptr) {
+                if (cur->key.ptr == arKey->ptr) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -298,7 +298,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
-void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, void* apArg2, unsigned char apArg3)
+void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
     Object2* pTable = (Object2*)apArg1->m20;
     void* zero = nullptr;
@@ -312,7 +312,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, 
                 --count;
                 if (pTable->m8 != zero)
                 {
-                    ((void (*)(void*, void*))apArg2)(pTable, pTable);
+                    ((void (*)(void*, void*))aFunctor)(pTable, pTable);
                     Object3* value = pTable->m0;
                     pTable->m8 = zero;
                     if (value != nullptr)
@@ -327,7 +327,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, 
                 pTable = (Object2*)((uint8_t*)pTable + 0x10);
             } while (count != 0);
         }
-        if (apArg3 != 0)
+        if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->m20;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -362,9 +362,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
@@ -441,10 +441,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
@@ -471,10 +471,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
@@ -517,18 +517,18 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141d82560
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const NiPtr* aKey) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, sentinel);
+            new (entry) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.ptr == key->ptr) {
+                if (cur->key.ptr == aKey->ptr) {
                     result = true;
                     break;
                 }
@@ -541,7 +541,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key)
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.ptr, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -549,7 +549,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key)
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, sentinel);
+                        new (entry) ScatterEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -567,12 +567,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(table);
     }
 }
@@ -643,23 +643,23 @@ public:
 struct VisitContext;
 
 // Marks every collision object with a body in the subtree (flag 0x40); stops when a visit returns 1.
-int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* object, VisitContext* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject, VisitContext* visitor)
 {
     uint32_t i = 0;
     int result = 0;
-    if (object)
+    if (apAVObject)
     {
-        CollisionObject* collision = object->collisionObject;
+        CollisionObject* collision = apAVObject->collisionObject;
         if (collision && collision->GetBody())
             collision->flags |= 0x40;
-        NiNode* node = object->AsNode();
+        NiNode* node = apAVObject->AsNode();
         if (node)
         {
             uint32_t count = node->childCount;
             for (; i < count && result != 1; ++i)
             {
                 NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, context);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
             }
         }
     }

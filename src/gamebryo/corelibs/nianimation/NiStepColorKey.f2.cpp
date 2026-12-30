@@ -17,10 +17,10 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiStepColorKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+void NiStepColorKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const NiAnimationKey* pkKey1, void* pvResult)
 {
-    if (fraction < 1.0f)
-        *static_cast<NiColorA*>(result) = static_cast<const NiStepColorKey*>(startKey)->color;
+    if (fTime < 1.0f)
+        *static_cast<NiColorA*>(pvResult) = static_cast<const NiStepColorKey*>(pkKey0)->color;
     else
-        *static_cast<NiColorA*>(result) = static_cast<const NiStepColorKey*>(endKey)->color;
+        *static_cast<NiColorA*>(pvResult) = static_cast<const NiStepColorKey*>(pkKey1)->color;
 }

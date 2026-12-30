@@ -323,13 +323,13 @@ public:
 // Shows the tutorial pop-up: the message's name as the title and its description as the text (line breaks become
 // spaces), then the button art.
 // src: PC_PDB_2019 0x1412b5300
-UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& message)
+UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result = kMessageResult_Handled;
-    switch (message.type) {
+    switch (arMessage.type) {
     case kMessage_Show:
-        if (message.QData() && menuObj.IsDisplayObject()) {
-            BGSMessage* tutorial = static_cast<TutorialMessageData*>(message.QData())->message;
+        if (arMessage.QData() && menuObj.IsDisplayObject()) {
+            BGSMessage* tutorial = static_cast<TutorialMessageData*>(arMessage.QData())->message;
             Scaleform::GFx::Value titleText;
             Scaleform::GFx::Value helpText;
             if (menuObj.GetMember("HelpTitle", &titleText) && menuObj.GetMember("HelpText", &helpText)) {
@@ -352,7 +352,7 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& message)
         }
         break;
     default:
-        result = IMenu::ProcessMessage(message);
+        result = IMenu::ProcessMessage(arMessage);
         break;
     }
     return result;

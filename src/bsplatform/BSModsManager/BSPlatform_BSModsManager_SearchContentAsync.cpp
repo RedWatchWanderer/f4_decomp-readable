@@ -286,18 +286,18 @@ struct SearchCallback : CallbackBase {
 extern Operation bnet_Ugc_Browse(void *, const bnet::BrowseParams &,
                                const SearchCallback &);
 
-uint64_t BSModsManager::SearchContentAsync(const BSSearchParams &params,
-                                           Completion callback) {
+uint64_t BSModsManager::SearchContentAsync(const BSSearchParams &arSearchParams,
+                                           Completion aCallback) {
   uint64_t id = uint64_t(-1);
   if (pParent && pParent->initialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
-    int limit = params.limit, offset = params.offset,
-        searchOrder = params.searchOrder;
+    int limit = arSearchParams.limit, offset = arSearchParams.offset,
+        searchOrder = arSearchParams.searchOrder;
     int order = BSPlatform_GetBDKSortOrder(searchOrder);
     int sort = BSPlatform_GetBDKSortType(searchOrder);
-    bnet::BrowseParams browse(sort, order, offset, limit);
-    bnet::_detail::UgcFilterInfo &info = browse;
-    const auto &search = params;
+    bnet::BrowseParams browseInfo(sort, order, offset, limit);
+    bnet::_detail::UgcFilterInfo &info = browseInfo;
+    const auto &search = arSearchParams;
     const auto &authorString = search.authorName;
     const char *text = search.searchText.text;
     if (text && *text) {
@@ -307,15 +307,15 @@ uint64_t BSModsManager::SearchContentAsync(const BSSearchParams &params,
 
     const char *author = authorString.text;
     if (author && *author) {
-      browse.author.clear();
-      bnet_impl_detail_FixedString_Append_char_64(&browse.author, author);
+      browseInfo.author.clear();
+      bnet_impl_detail_FixedString_Append_char_64(&browseInfo.author, author);
     }
     Categories categories;
-    BSPlatform_BSSearchParams_GetCategories(&params, &categories);
+    BSPlatform_BSSearchParams_GetCategories(&arSearchParams, &categories);
     {
-      CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
-      if (first.current != categories.BSTArray_end_MainMenu_ModManager().current) {
-        CreationString *cursor = first.current;
+      CategoryIterator it = categories.BSTArray_begin_MainMenu_ModManager();
+      if (it.current != categories.BSTArray_end_MainMenu_ModManager().current) {
+        CreationString *cursor = it.current;
         do {
           info.AddCategory(cursor->c_str());
           ++cursor;
@@ -331,12 +331,12 @@ uint64_t BSModsManager::SearchContentAsync(const BSSearchParams &params,
       currency = BSPlatform_GetProductName();
       assignProduct(info.product, currency);
     }
-    Operation op = bnet_Ugc_Browse(pAccountManager->GetService(), browse,
+    Operation asyncProxy = bnet_Ugc_Browse(pAccountManager->GetService(), browseInfo,
                                  SearchCallback(this));
-    id = op.id;
+    id = asyncProxy.id;
     if (id != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
-      Request *request = new Request(op, std::move(callback));
+      Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
       BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, "bnet::Ugc::Browse");
     }

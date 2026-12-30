@@ -631,7 +631,7 @@ namespace NpJacobianBuilder
             hkSkipSolverResults(out);
             return;
         }
-        hkpConstraintMotor* motor = atom->motor;
+        hkpConstraintMotor* motorImage = atom->motor;
 
         hkUint8* runtime = out.runtime.val();
         hkBool* initialized = reinterpret_cast<hkBool*>(hkAddByteOffset(runtime, atom->initializedOffset));
@@ -658,7 +658,7 @@ namespace NpJacobianBuilder
             *previousTargetPosition - pivotDiff.dot<3>(baseB.getColumn(atom->axis)).getReal();
 
         MotorOutput motorOut;
-        hkCalcMotorData(motor, &motorIn, &motorOut);
+        hkCalcMotorData(motorImage, &motorIn, &motorOut);
         hk1dLinearVelocityMotorCommitJacobian(motorOut, in, jac, out);
 
         if (atom->targetPosition != *previousTargetPosition || !*initialized)

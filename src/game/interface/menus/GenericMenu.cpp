@@ -13,9 +13,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GenericMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool GenericMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -34,10 +34,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool GenericMenu_lambda_4b841932_operator_call(void* context, Entry** item)
+bool GenericMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -288,9 +288,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GenericMenu_lambda_57425a1d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool GenericMenu_lambda_57425a1d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -357,10 +357,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** item)
+bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {

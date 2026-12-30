@@ -63,9 +63,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpLodShape(Object* apArg1)
+void cleanupLoadedObjecthknpLodShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpLodShape
 
@@ -126,8 +126,8 @@ public:
 void* getVtablehknpLodShape()
 {
     const hkFinishLoadedObjectFlag flag = hkFinishLoadedObjectFlag();
-    hknpLodShape local(flag);
-    return local.m_unknown00;
+    hknpLodShape u(flag);
+    return u.m_unknown00;
 }
 }   // namespace ns_getVtablehknpLodShape
 

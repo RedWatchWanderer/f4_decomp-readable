@@ -21,10 +21,10 @@ namespace ns_FlameProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool FlameProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool FlameProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FlameProjectile_lambda_3917b636_operator_call
@@ -36,10 +36,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FlameProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool FlameProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -257,9 +257,9 @@ bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectile* projectile)
     bool result = false;
     FlameProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_VATS;
     if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
-        FlameShooterPointer shooter;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(FlameRefHandle(projectile->shooter), shooter);
-        result = shooter.object && shooter.object == TESObjectREFR_pPlayerRefr;
+        FlameShooterPointer spshooter;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(FlameRefHandle(projectile->shooter), spshooter);
+        result = spshooter.object && spshooter.object == TESObjectREFR_pPlayerRefr;
     }
     return result;
 }
@@ -338,11 +338,11 @@ public:
     float coneAngle;
 };
 
-void FlameProjectile::LoadGame(BGSLoadFormBuffer* buffer)
+void FlameProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::LoadGame(buffer);
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&expirationTimer, sizeof(expirationTimer), sizeof(expirationTimer));
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&coneAngle, sizeof(coneAngle), sizeof(coneAngle));
+    Projectile::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&expirationTimer, sizeof(expirationTimer), sizeof(expirationTimer));
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&coneAngle, sizeof(coneAngle), sizeof(coneAngle));
 }
 }   // namespace ns_FlameProjectile_LoadGame
 
@@ -392,9 +392,9 @@ public:
     float coneAngle;
 };
 
-void FlameProjectile::Revert(BGSLoadFormBuffer* buffer)
+void FlameProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::Revert(buffer);
+    Projectile::Revert(apLoadGameBuffer);
     expirationTimer = 0.0f;
     coneAngle = 0.0f;
 }
@@ -405,10 +405,10 @@ namespace ns_FlameProjectile_lambda_6516ef64_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool FlameProjectile_lambda_6516ef64_operator_call(unsigned int* apValue, void** appObject)
+bool FlameProjectile_lambda_6516ef64_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FlameProjectile_lambda_6516ef64_operator_call
@@ -418,10 +418,10 @@ namespace ns_FlameProjectile_lambda_05606a4b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool FlameProjectile_lambda_05606a4b_operator_call(unsigned int* apValue, void** appObject)
+bool FlameProjectile_lambda_05606a4b_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FlameProjectile_lambda_05606a4b_operator_call
@@ -433,10 +433,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FlameProjectile_lambda_7da2b396_operator_call(void* context, ManagedObject* const& object)
+bool FlameProjectile_lambda_7da2b396_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -453,10 +453,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FlameProjectile_lambda_7da2b396_helper_func_cdecl(ManagedObject* const& object)
+bool FlameProjectile_lambda_7da2b396_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -472,9 +472,9 @@ namespace ns_FlameProjectile_lambda_74c48a2e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool FlameProjectile_lambda_74c48a2e_operator_call(void*, void** handle)
+bool FlameProjectile_lambda_74c48a2e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FlameProjectile_lambda_74c48a2e_operator_call
@@ -484,9 +484,9 @@ namespace ns_FlameProjectile_lambda_74c48a2e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool FlameProjectile_lambda_74c48a2e_helper_func_cdecl(void* entry)
+bool FlameProjectile_lambda_74c48a2e_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FlameProjectile_lambda_74c48a2e_helper_func_cdecl

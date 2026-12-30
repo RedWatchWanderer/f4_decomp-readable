@@ -253,24 +253,24 @@ ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObje
 PrimitiveValue<uint32_t>* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* object, FixedText* name);
 PrimitiveValue<TextCopy_BSFixedStringCS_ctor_2>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, FixedText* name);
 
-int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObject* object)
+int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObject* arPerkChain)
 {
-    bool shown = FindMember<bool>(object, PipboyPerksData_PerkChainListVisibilityKeySC)->value;
-    uint32_t rank = FindMember<uint32_t>(object, PipboyPerksData_PerkChainRankKeySC)->value;
+    bool shown = FindMember<bool>(arPerkChain, PipboyPerksData_PerkChainListVisibilityKeySC)->value;
+    uint32_t rank = FindMember<uint32_t>(arPerkChain, PipboyPerksData_PerkChainRankKeySC)->value;
     if (shown && rank) {
-        GFxValue entry;
-        Scaleform_GFx_Movie_CreateObject(ctx->movie->object, &entry, 0, 0, 0);
-        ObjectWithValue28* descriptions = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(object, &PipboyPerksData_PerkChainPerksKeySC);
-        uint32_t maxRank = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(object, &PipboyPerksData_PerkChainMaxRankKeySC)->value;
-        entry.SetMember("clipName", PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(object, &PipboyPerksData_PerkChainClipKeySC)->value);
-        entry.SetMember("SWFFile", TextRef_BSFixedStringCS_ctor_3(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(object, &PipboyPerksData_PerkChainSWFFileKeySC)->GetValue()).c_str());
-        entry.SetMember("rank", rank);
-        entry.SetMember("maxRank", maxRank);
-        entry.SetMember("text", TextRef_BSFixedStringCS_ctor_3(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(object, &PipboyPerksData_PerkChainNameKeySC)->GetValue()).c_str());
-        entry.SetMember("available", rank < maxRank);
-        GFxValue list;
-        GFxValue description;
-        Scaleform_GFx_Movie_CreateArray(ctx->movie->object, &list);
+        GFxValue PerkChainObj;
+        Scaleform_GFx_Movie_CreateObject(ctx->movie->object, &PerkChainObj, 0, 0, 0);
+        ObjectWithValue28* descriptions = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(arPerkChain, &PipboyPerksData_PerkChainPerksKeySC);
+        uint32_t maxRank = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(arPerkChain, &PipboyPerksData_PerkChainMaxRankKeySC)->value;
+        PerkChainObj.SetMember("clipName", PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(arPerkChain, &PipboyPerksData_PerkChainClipKeySC)->value);
+        PerkChainObj.SetMember("SWFFile", TextRef_BSFixedStringCS_ctor_3(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(arPerkChain, &PipboyPerksData_PerkChainSWFFileKeySC)->GetValue()).c_str());
+        PerkChainObj.SetMember("rank", rank);
+        PerkChainObj.SetMember("maxRank", maxRank);
+        PerkChainObj.SetMember("text", TextRef_BSFixedStringCS_ctor_3(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(arPerkChain, &PipboyPerksData_PerkChainNameKeySC)->GetValue()).c_str());
+        PerkChainObj.SetMember("available", rank < maxRank);
+        GFxValue descArray;
+        GFxValue tempStr;
+        Scaleform_GFx_Movie_CreateArray(ctx->movie->object, &descArray);
         for (uint32_t i = 0; i < maxRank; ++i) {
             PipboyObject* sub = descriptions->items[i];
             {
@@ -278,13 +278,13 @@ int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObjec
                 buffer.Copy(FindMember<TextBuffer>(sub, PipboyPerksData_PerkDescriptionKeySC)->value);
                 MoviePtr movie = *ctx->movie;
                 OwnedText text(buffer);
-                movie->UIUtils_CreateManagedString(&description, text.c_str());
+                movie->UIUtils_CreateManagedString(&tempStr, text.c_str());
             }
-            list.PushBack(description);
-            description.SetUndefined();
+            descArray.PushBack(tempStr);
+            tempStr.SetUndefined();
         }
-        entry.SetMember("descriptions", list);
-        ctx->list->PushBack(entry);
+        PerkChainObj.SetMember("descriptions", descArray);
+        ctx->list->PushBack(PerkChainObj);
     }
     return 1;
 }

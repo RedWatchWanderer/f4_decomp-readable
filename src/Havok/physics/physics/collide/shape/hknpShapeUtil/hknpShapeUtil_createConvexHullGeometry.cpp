@@ -128,29 +128,29 @@ __forceinline hkGeometry::Triangle& hkArrayBase<hkGeometry::Triangle>::_expandOn
 
 // src: Havok symbol map
 hkResult hknpShapeUtil::createConvexHullGeometry(const hknpShape& shape, hknpShape::ConvexRadiusDisplayMode radiusMode,
-                                                hkGeometry* geometry, int material)
+                                                hkGeometry* geometryInOut, int material)
 {
     const int numFaces = shape.getNumberOfFaces();
     if (numFaces && (0.0f == shape.getConvexRadius() || radiusMode == hknpShape::CONVEX_RADIUS_DISPLAY_NONE))
     {
         for (int face = 0; face < numFaces; ++face)
         {
-            hkVector4f plane;
+            hkVector4f dummyPlane;
             enum { MAX_FACE_VERTICES = 16 };
-            hkcdVertex faceVertices[MAX_FACE_VERTICES];
-            const int numFaceVertices = shape.getFaceVertices(face, plane, faceVertices);
-            const int baseVertex = geometry->m_vertices.getSize();
-            geometry->m_vertices.append(faceVertices, numFaceVertices);
+            hkcdVertex buffer[MAX_FACE_VERTICES];
+            const int numFaceVertices = shape.getFaceVertices(face, dummyPlane, buffer);
+            const int baseVertex = geometryInOut->m_vertices.getSize();
+            geometryInOut->m_vertices.append(buffer, numFaceVertices);
             for (int vertex = 2; vertex < numFaceVertices; ++vertex)
             {
                 const int index = baseVertex + vertex;
-                hkGeometry::Triangle& triangle = geometry->m_triangles.expandOne();
+                hkGeometry::Triangle& triangle = geometryInOut->m_triangles.expandOne();
                 triangle.m_c = index;
                 triangle.m_a = baseVertex;
                 triangle.m_material = material;
                 triangle.m_b = index - 1;
             }
-            hkGeometryUtils::weldVertices(*geometry, 0.001f);
+            hkGeometryUtils::weldVertices(*geometryInOut, 0.001f);
         }
         return HK_SUCCESS;
     }
@@ -160,10 +160,10 @@ hkResult hknpShapeUtil::createConvexHullGeometry(const hknpShape& shape, hknpSha
         hkArray<hkVector4f, GeometryTempAllocator> planes(numFaces);
         for (int face = 0; face < numFaces; ++face)
         {
-            hkVector4f& plane = planes[face];
+            hkVector4f& dummyPlane = planes[face];
             int minHalfAngle;
-            shape.getFaceInfo(face, plane, minHalfAngle);
-            plane(3) -= shape.getConvexRadius();
+            shape.getFaceInfo(face, dummyPlane, minHalfAngle);
+            dummyPlane(3) -= shape.getConvexRadius();
         }
 
         hkgpConvexHull hull;
@@ -171,7 +171,7 @@ hkResult hknpShapeUtil::createConvexHullGeometry(const hknpShape& shape, hknpSha
         config.m_allowLowerDimensions = true;
         if (hull.buildFromPlanes(planes.begin(), numFaces) != -1)
         {
-            hull.generateGeometry(hkgpConvexHull::SOURCE, *geometry, material, true);
+            hull.generateGeometry(hkgpConvexHull::SOURCE, *geometryInOut, material, true);
             return HK_SUCCESS;
         }
     }
@@ -182,7 +182,7 @@ hkResult hknpShapeUtil::createConvexHullGeometry(const hknpShape& shape, hknpSha
         hkArray<hkcdVertex, GeometryTempAllocator> supportVertices;
         supportVertices.setSize(numVertices);
         const hkcdVertex* vertices = shape.getSupportVertices(supportVertices.begin(), numVertices);
-        return createConvexHullGeometry(vertices, numVertices, shape.getConvexRadius(), radiusMode, geometry, material);
+        return createConvexHullGeometry(vertices, numVertices, shape.getConvexRadius(), radiusMode, geometryInOut, material);
     }
     return HK_FAILURE;
 }

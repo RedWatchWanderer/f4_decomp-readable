@@ -179,11 +179,11 @@ struct BSMultiBoundSphere
 void BSMultiBoundShape_SaveBinary(BSMultiBoundSphere* this_, NiStream* stream);
 void NiPoint3_SaveBinary(NiPoint3* this_, NiStream* stream);
 
-void BSMultiBoundSphere_SaveBinary(BSMultiBoundSphere* this_, NiStream& stream)
+void BSMultiBoundSphere_SaveBinary(BSMultiBoundSphere* this_, NiStream& arStream)
 {
-    BSMultiBoundShape_SaveBinary(this_, &stream);
-    NiPoint3_SaveBinary(&this_->Center, &stream);
-    NiBinaryStream* output = stream.m_pkOstr;
+    BSMultiBoundShape_SaveBinary(this_, &arStream);
+    NiPoint3_SaveBinary(&this_->Center, &arStream);
+    NiBinaryStream* output = arStream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->vtbl->DoWrite(output, &this_->Radius, 4u);
 }
 }   // namespace ns_BSMultiBoundSphere_SaveBinary

@@ -27,13 +27,13 @@ extern "C" Vector3* BSAudio_GetListenerPosition(BSAudio* aHolder);
 
 // Returns the distance between the point and the holder's position.
 // src: reasoned name
-float BSAudioManager_GetListenerDistance(void* self, const Vector3* aPoint)
+float BSAudioManager_GetListenerDistance(void* self, const Vector3* arEmitterPosition)
 {
     Vector3* origin = BSAudio_GetListenerPosition(tPlatformInstanceS);
 
-    float dx = aPoint->m_fX - origin->m_fX;
-    float dy = aPoint->m_fY - origin->m_fY;
-    float dz = aPoint->m_fZ - origin->m_fZ;
+    float dx = arEmitterPosition->m_fX - origin->m_fX;
+    float dy = arEmitterPosition->m_fY - origin->m_fY;
+    float dz = arEmitterPosition->m_fZ - origin->m_fZ;
 
     float distanceSquared = dx * dx;
     distanceSquared += dy * dy;
@@ -255,7 +255,7 @@ struct AudioUpdate {
   void *output;
 };
 int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned index, AudioFade *&fade,
-                  bool &finished) {
+                  bool &arbDescRemove) {
   bool immediate = index <= 2;
   AudioFade *active = fade;
   bool startVolume =
@@ -286,7 +286,7 @@ int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned i
   FadeVisit visit = {update->voice, &immediate, &startVolume, update->output,
                      &endVolume};
   BSTScatterTableBase_ForEachImpl_lambda_71e87d4c(&(*update->manager)->voices, &visit);
-  finished = fade->elapsed >= fade->duration;
+  arbDescRemove = fade->elapsed >= fade->duration;
   if (fade)
     fade->release();
   return 1;
@@ -329,7 +329,7 @@ struct FadeMessageInterface {
     int64_t FadeMessageInterface_GetAttenuationAt(uint64_t time);
 };
 
-int64_t FadeMessageInterface::FadeMessageInterface_GetAttenuationAt(uint64_t time)
+int64_t FadeMessageInterface::FadeMessageInterface_GetAttenuationAt(uint64_t auiCurrentTime)
 {
     Segment* s = rMsg;
     float start = (float)s->start;
@@ -337,7 +337,7 @@ int64_t FadeMessageInterface::FadeMessageInterface_GetAttenuationAt(uint64_t tim
     if (end == start)
         return s->high;
     float low = (float)s->low;
-    float t = ((float)time - start) / (end - start);
+    float t = ((float)auiCurrentTime - start) / (end - start);
     return (int64_t)(t * ((float)s->high - low) + low);
 }
 
@@ -355,10 +355,10 @@ struct Obj {
     bool IsBit7() const { return (flags >> 7) & 1; }
     void BSGameSound_SetFrequency(float x);
 };
-void Obj::BSGameSound_SetFrequency(float x)
+void Obj::BSGameSound_SetFrequency(float afNewFrequency)
 {
     float scale = real_42c80000;
-    float v = x > real_40000000 ? real_40000000 : (x < real_3dcccccd ? real_3dcccccd : x);
+    float v = afNewFrequency > real_40000000 ? real_40000000 : (afNewFrequency < real_3dcccccd ? real_3dcccccd : afNewFrequency);
     value = (uint8_t)(int64_t)(v * scale);
     if (IsBit7()) {
         BSGameSound_CalcInitialFrequency(this);

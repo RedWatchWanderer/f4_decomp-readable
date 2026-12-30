@@ -359,49 +359,49 @@ public:
 };
 
 // src: symbol map (BGSShaderParticleGeometryData::Load)
-bool BGSShaderParticleGeometryData::Load(TESFile* file)
+bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
 {
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_DATA: {
-            const uint32_t count = file->m_chunkSize / sizeof(SETTING_VALUE);
+            const uint32_t count = apFile->m_chunkSize / sizeof(SETTING_VALUE);
             if (m_settings.m_size < count)
                 m_settings.BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(count);
-            file->GetChunkData(m_settings.m_data, count * sizeof(SETTING_VALUE));
+            apFile->GetChunkData(m_settings.m_data, count * sizeof(SETTING_VALUE));
             break;
         }
         case CHUNK_ICON: {
-            TextureTemp texture;
-            texture.TESTexture_ctor();
-            texture.TESTexture_LoadTextureChunk(file);
-            texture.TESTexture_dtor();
+            TextureTemp dummy;
+            dummy.TESTexture_ctor();
+            dummy.TESTexture_LoadTextureChunk(apFile);
+            dummy.TESTexture_dtor();
             break;
         }
         case CHUNK_MNAM:
-            if (file->m_chunkSize) {
+            if (apFile->m_chunkSize) {
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
                 char* name = buffer.m_data;
-                file->GetChunkData(name);
+                apFile->GetChunkData(name);
                 const size_t length = strlen(name);
                 if (length && name[0] == '\\') {
                     for (size_t i = 0; i < length; ++i)
@@ -416,19 +416,19 @@ bool BGSShaderParticleGeometryData::Load(TESFile* file)
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     if (m_settings.m_data[7].u <= 0)
         m_settings.m_data[7].u = 1;
@@ -718,8 +718,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x14038fee0
-BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE eType)
-    : pProperty(0), usType(static_cast<uint16_t>(eType)), uiParticleCount(0), fAlpha(1.0f), fGenerateRemainder(0.5f), fMaxParticleRatio(1.0f), pTextureAnims(0) {}
+BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE aeType)
+    : pProperty(0), usType(static_cast<uint16_t>(aeType)), uiParticleCount(0), fAlpha(1.0f), fGenerateRemainder(0.5f), fMaxParticleRatio(1.0f), pTextureAnims(0) {}
 }   // namespace ns_BSParticleShaderEmitter_ctor
 
 // @f4 0x14038ff60
@@ -1282,10 +1282,10 @@ struct BSEffectShaderPropertyColorControllerPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSEffectShaderPropertyColorControllerPtrArray::Clear(bool freeMemory)
+void BSEffectShaderPropertyColorControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1303,10 +1303,10 @@ struct BSEffectShaderPropertyFloatControllerPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSEffectShaderPropertyFloatControllerPtrArray::Clear(bool freeMemory)
+void BSEffectShaderPropertyFloatControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1324,10 +1324,10 @@ struct BSLightingShaderPropertyColorControllerPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightingShaderPropertyColorControllerPtrArray::Clear(bool freeMemory)
+void BSLightingShaderPropertyColorControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1345,10 +1345,10 @@ struct BSLightingShaderPropertyFloatControllerPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightingShaderPropertyFloatControllerPtrArray::Clear(bool freeMemory)
+void BSLightingShaderPropertyFloatControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1366,10 +1366,10 @@ struct BSLightingShaderPropertyUShortControllerPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightingShaderPropertyUShortControllerPtrArray::Clear(bool freeMemory)
+void BSLightingShaderPropertyUShortControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1387,10 +1387,10 @@ struct SETTING_VALUEArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void SETTING_VALUEArray::Clear(bool freeMemory)
+void SETTING_VALUEArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1596,8 +1596,8 @@ float BGSShaderParticleGeometryData_QDataF_Table::BGSShaderParticleGeometryData_
 // @f4 0x140390970
 namespace ns_BGSShaderParticleGeometryData_QDataU {
 // src: REASONED reads the indexed field from the referenced array.
-uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint32_t index) {
-    return fields[4][static_cast<size_t>(index) * 2];
+uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint32_t aeID) {
+    return fields[4][static_cast<size_t>(aeID) * 2];
 }
 }   // namespace ns_BGSShaderParticleGeometryData_QDataU
 
@@ -1701,10 +1701,10 @@ struct Entry {
   uint32_t unk04;
 };
 
-void BGSShaderParticleGeometryData_SetData_uint(void *object, uint32_t index, uint32_t value) {
+void BGSShaderParticleGeometryData_SetData_uint(void *object, uint32_t aeID, uint32_t auiVal) {
   char *bytes = static_cast<char *>(object);
   Entry *entries = *reinterpret_cast<Entry **>(bytes + 0x20);
-  entries[index].value = value;
+  entries[aeID].value = auiVal;
 }
 }   // namespace ns_BGSShaderParticleGeometryData_SetData_uint
 
@@ -1745,10 +1745,10 @@ void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float value)
 // @f4 0x140390aa0
 namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector {
 // src: REASONED copies the observed fields in order.
-void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* src) {
-    dest[973] = src[0];
-    dest[974] = src[1];
-    dest[975] = src[2];
+void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
+    dest[973] = aVect[0];
+    dest[974] = aVect[1];
+    dest[975] = aVect[2];
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector
 
@@ -1777,9 +1777,9 @@ struct BSParticleShaderCubeEmitter {
 };
 
 // Stores the value in the slot.
-void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3& value)
+void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t aiIndex, const NiPoint3& aOffset)
 {
-    slots[index] = value;
+    slots[aiIndex] = aOffset;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset
 
@@ -1815,24 +1815,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

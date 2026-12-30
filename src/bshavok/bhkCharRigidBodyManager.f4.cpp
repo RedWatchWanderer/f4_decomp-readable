@@ -148,18 +148,18 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141dd4ce0
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value) {
+int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
     int result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = 1;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *aKey) {
                     result = -1;
                     break;
                 }
@@ -172,7 +172,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -180,7 +180,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = 1;
                 }

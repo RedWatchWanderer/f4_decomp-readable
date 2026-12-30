@@ -104,18 +104,18 @@ void BSFixedString_ctor(void** a_string);
 void BSFixedString_dtor(void** a_string);
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void ProfileSource::GameScript_mem_Alias_StartObjectProfiling(unsigned int a_stack, void* a_name)
+void ProfileSource::GameScript_mem_Alias_StartObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
 	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (entry) {
-		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA0, a_name));
+		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA0, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
 		message.m_vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 		message.m_message = "Script profiling is disabled - profiling request ignored";
 		BSFixedString_ctor(&message.m_converted);
-		TraceError(message, a_stack, 1);
+		TraceError(message, auiStackID, 1);
 		BSFixedString_dtor(&message.m_converted);
 		BSScript_ICachedErrorMessage_dtor(&message);
 	}
@@ -172,18 +172,18 @@ void BSFixedString_ctor(void** a_string);
 void BSFixedString_dtor(void** a_string);
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void ProfileSource::GameScript_mem_Alias_StopObjectProfiling(unsigned int a_stack, void* a_name)
+void ProfileSource::GameScript_mem_Alias_StopObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
 	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (entry) {
-		GameScript_Profiler_UnregisterObjectForProfile(entry, GetTarget()->Query(0xA0, a_name));
+		GameScript_Profiler_UnregisterObjectForProfile(entry, GetTarget()->Query(0xA0, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
 		message.m_vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 		message.m_message = "Script profiling is disabled - profiling request ignored";
 		BSFixedString_ctor(&message.m_converted);
-		TraceError(message, a_stack, 1);
+		TraceError(message, auiStackID, 1);
 		BSFixedString_dtor(&message.m_converted);
 		BSScript_ICachedErrorMessage_dtor(&message);
 	}
@@ -342,7 +342,7 @@ public:
 };
 }
 
-void GameScript_BindBGSBaseAliasToScript(PapyrusVM** machine)
+void GameScript_BindBGSBaseAliasToScript(PapyrusVM** apVM)
 {
     typedef BSScript::NativeFunction0<BGSBaseAlias, TESQuest*> QuestGetter;
     typedef BSScript::NativeFunction0<BGSBaseAlias, void> Command;
@@ -353,17 +353,17 @@ void GameScript_BindBGSBaseAliasToScript(PapyrusVM** machine)
     if (storage) {
         getter = ::new (storage) QuestGetter("GetOwningQuest", object, GameScript_BindBGSBaseAliasToScript_mem_Alias_GetOwningQuest_Alias_GetOwningQuest, BSScript_NativeFunction0_BGSBaseAlias_TESQuest_vftable);
         MemoryContext context(ScriptTypes);
-        getter->result = ScriptType<TESQuest*>::get(*machine);
+        getter->result = ScriptType<TESQuest*>::get(*apVM);
         context.restore();
     } else {
         getter = 0;
     }
-    (*machine)->methods->bindNativeMethod(*machine, getter);
-    (*machine)->methods->setCallableFromTasklets(*machine, object, "GetOwningQuest", true);
-    (*machine)->methods->bindNativeMethod(*machine, new Command("StartObjectProfiling", object, GameScript_mem_Alias_StartObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, machine));
-    (*machine)->methods->setCallableFromTasklets(*machine, object, "StartObjectProfiling", true);
-    (*machine)->methods->bindNativeMethod(*machine, new Command("StopObjectProfiling", object, GameScript_mem_Alias_StopObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, machine));
-    (*machine)->methods->setCallableFromTasklets(*machine, object, "StopObjectProfiling", true);
+    (*apVM)->methods->bindNativeMethod(*apVM, getter);
+    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetOwningQuest", true);
+    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_Alias_StartObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
+    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
+    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_Alias_StopObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
+    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
     registration.restore();
 }
 }   // namespace ns_GameScript_BindBGSBaseAliasToScript
@@ -385,9 +385,9 @@ public:
 namespace GameScript {
 
 // src: STRING "GetOwningQuest" (native function of the script class Alias)
-TESQuest* GetOwningQuest(BSScript::IVirtualMachine*, unsigned int, BGSBaseAlias* apAlias)
+TESQuest* GetOwningQuest(BSScript::IVirtualMachine*, unsigned int, BGSBaseAlias* apSelf)
 {
-    return apAlias->pOwningQuest;
+    return apSelf->pOwningQuest;
 }
 
 }
@@ -575,7 +575,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(ObjectPointe
 
 // Builds the script variable for a game object of form type 0x50: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -588,7 +588,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(c
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x50, typeInfo))
+            if (arVM->GetScriptObjectType(0x50, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -601,17 +601,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(c
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x50, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x50, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -622,9 +622,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(c
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -693,11 +693,11 @@ struct NativeAliasFunction
     NativeAliasFunction* BSScript_NativeFunction0_BGSBaseAlias_void_ctor(const char* name, const char* scriptClass, AliasCallback callback);
 };
 
-NativeAliasFunction* NativeAliasFunction::BSScript_NativeFunction0_BGSBaseAlias_void_ctor(const char* name, const char* scriptClass,
-                                                          AliasCallback callback)
+NativeAliasFunction* NativeAliasFunction::BSScript_NativeFunction0_BGSBaseAlias_void_ctor(const char* asName, const char* asObjName,
+                                                          AliasCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, false, 0);
-    this->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
+    this->callback = apStub;
     dispatch = &BSScript_NativeFunction0_BGSBaseAlias_void_vftable;
 
     AllocationContextScope scope;
@@ -767,12 +767,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 
 // src: reasoned name (unpacks one argument, calls the static native function pointer, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(stack, vm);
+    void* argument = BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(arSelf, apVM);
     if (argument)
-        function(vm, stackID, argument);
+        apStub(apVM, auiStackID, argument);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -784,12 +784,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -981,11 +981,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSBaseAlias, TESQuest*>::MarshallAndDispatch(
@@ -1048,11 +1048,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_0(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_0(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSBaseAlias, void>::MarshallAndDispatch(
@@ -1134,11 +1134,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0xa0, BSScript_Object_GetHandle(sub))) {
             return true;
         }

@@ -668,10 +668,10 @@ bool TESNPC::SwitchRace(TESRace* apRace)
             BSScrapArray<BGSHeadPart*> flattenedHeadPartsA(0x20);
             GenerateFlattenedHeadPartArray(flattenedHeadPartsA);
             BGSHeadPart** ptempHeadPartsA = nullptr;
-            unsigned int uiusedFlags = 0;
+            unsigned int uisize = 0;
             if (flattenedHeadPartsA.size)
-                CopyHeadPartsFrom(static_cast<BGSHeadPart**>(flattenedHeadPartsA.QBuffer()), flattenedHeadPartsA.size, ptempHeadPartsA, uiusedFlags);
-            SetAlternateHeadPartList(this, ptempHeadPartsA, uiusedFlags);
+                CopyHeadPartsFrom(static_cast<BGSHeadPart**>(flattenedHeadPartsA.QBuffer()), flattenedHeadPartsA.size, ptempHeadPartsA, uisize);
+            SetAlternateHeadPartList(this, ptempHeadPartsA, uisize);
         }
         AddChange(0x800);
         if (!pOriginalRace)
@@ -682,10 +682,10 @@ bool TESNPC::SwitchRace(TESRace* apRace)
     else
     {
         BSScrapArray<BGSHeadPart*> flattenedHeadPartsA(0x20);
-        unsigned int uisize = 0;
+        unsigned int uiusedFlags = 0;
         // Q14: inner scope so the functor shares its stack slot
         {
-            TESNPCHelper::MergeHeadPartsFunctor functor(flattenedHeadPartsA, uisize);
+            TESNPCHelper::MergeHeadPartsFunctor functor(flattenedHeadPartsA, uiusedFlags);
             TESRace::FaceRelatedData* pFaceData = apRace->pFaceRelatedData[GetSex()];
             if (pFaceData && pFaceData->pHeadPartsA)
             {
@@ -711,12 +711,12 @@ bool TESNPC::SwitchRace(TESRace* apRace)
         // Q14: inner scope so the out-parameters reuse the home slots
         {
             BGSHeadPart** ptempHeadPartsA = nullptr;
-            unsigned int uiusedFlags = 0;
+            unsigned int uisize = 0;
             if (flattenedHeadPartsA.size)
-                CopyHeadPartsFrom(static_cast<BGSHeadPart**>(flattenedHeadPartsA.QBuffer()), flattenedHeadPartsA.size, ptempHeadPartsA, uiusedFlags);
+                CopyHeadPartsFrom(static_cast<BGSHeadPart**>(flattenedHeadPartsA.QBuffer()), flattenedHeadPartsA.size, ptempHeadPartsA, uisize);
             // Q14: a clean copy of the out-parameter keeps it in a saved register
             BGSHeadPart** pParts = ptempHeadPartsA;
-            SetAlternateHeadPartList(this, pParts, uiusedFlags);
+            SetAlternateHeadPartList(this, pParts, uisize);
             if (pParts)
                 MemoryManager::Instance().Deallocate(pParts, false);
         }

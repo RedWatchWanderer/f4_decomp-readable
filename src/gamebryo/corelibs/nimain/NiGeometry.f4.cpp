@@ -54,7 +54,7 @@ struct NiGeometry : NiAVObject_ctor_
     NiGeometry(RefObject* data);
 };
 
-NiGeometry::NiGeometry(RefObject* data) : spData(data), m_spSkinInstance_m_pObject(0), pRendererData(0)
+NiGeometry::NiGeometry(RefObject* pkModelData) : spData(pkModelData), m_spSkinInstance_m_pObject(0), pRendererData(0)
 {
     spB.Reset();
     spA.Reset();

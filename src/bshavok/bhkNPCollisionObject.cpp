@@ -367,12 +367,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141d80740
-bool bhkNPCollisionObject::SetCollisionFilterInfo(CFilter filter)
+bool bhkNPCollisionObject::SetCollisionFilterInfo(CFilter auiFilterInfo)
 {
     const hknpBodyId bodyId = GetBodyId();
     if (!bodyId.isValid() || !system->getWorld())
         return false;
-    system->accessWorld()->setBodyCollisionFilterInfo(bodyId, filter.uiFilter, hknpWorld::REBUILD_COLLISION_CACHES);
+    system->accessWorld()->setBodyCollisionFilterInfo(bodyId, auiFilterInfo.uiFilter, hknpWorld::REBUILD_COLLISION_CACHES);
     return true;
 }
 }   // namespace ns_bhkNPCollisionObject_SetCollisionFilterInfo
@@ -1521,12 +1521,12 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(Entry* apStart, Entry* apEnd)
 {
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
+    while (IsEmpty(apStart, apEnd)) {
+        ++apStart;
     }
-    return a_begin;
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked
 
@@ -1617,11 +1617,11 @@ struct EntryHolder {
     KeyedEntry first;
 };
 // Clears the key of each of the owner's count entries in the holder's array.
-void BSTScatterTableKernel_InitializeTable_NiPointer(EntryCountOwner* owner, EntryHolder* holder) {
-    if (holder != 0) {
+void BSTScatterTableKernel_InitializeTable_NiPointer(EntryCountOwner* owner, EntryHolder* apTable) {
+    if (apTable != 0) {
         uint32_t count = owner->count;
         if (count != 0) {
-            for (KeyedEntry* entry = &holder->first; count != 0; ++entry) {
+            for (KeyedEntry* entry = &apTable->first; count != 0; ++entry) {
                 entry->key = 0;
                 --count;
             }
@@ -1877,13 +1877,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTSetBase_RemoveElement_NiPointer(UnkOwner* owner, uint64_t* key)
+void BSTSetBase_RemoveElement_NiPointer(UnkOwner* owner, uint64_t* arElem)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(table, table->unk20, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_NiPointer
 
@@ -1911,12 +1911,12 @@ public:
 };
 
 // Looks the key up (removing it) via BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked.
-void ScatterTable::BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* key)
+void ScatterTable::BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, *aKey, 0);
     bool removed;
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(entries, hash, key, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(entries, hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked
 
@@ -1956,12 +1956,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -1971,7 +1971,7 @@ bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntr
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -1980,7 +1980,7 @@ bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntr
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;

@@ -50,7 +50,7 @@ struct ScatterEntry
     }
 };
 
-void BSTScatterTableKernel_ConstructEntry_Variable(ScatterEntry* entry, ScatterEntry* next, const BSFixedString& key, const BSScript::Variable& value)
+void BSTScatterTableKernel_ConstructEntry_Variable(ScatterEntry* apEntry, ScatterEntry* apNext, const BSFixedString& aKey, const BSScript::Variable& aValue)
 {
-    new (entry) ScatterEntry(key, value, next);
+    new (apEntry) ScatterEntry(aKey, aValue, apNext);
 }

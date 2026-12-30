@@ -93,21 +93,21 @@ protected:
 // src: PC_PDB_2019 0x141b4f050
 bool FileFinder::BuildFileArray(const char* apSearchFilename, BSTArray<BSFixedString, BSTArrayHeapAllocator>& arFiles)
 {
-    BSStaticStringT<260> directory;
-    BSStaticStringT<260> fileName;
-    FilePathUtilities::SplitPath(apSearchFilename, directory, fileName);
-    FilePathUtilities::Join(directory.c_str(), "", directory);
+    BSStaticStringT<260> ssearchPath;
+    BSStaticStringT<260> stemp;
+    FilePathUtilities::SplitPath(apSearchFilename, ssearchPath, stemp);
+    FilePathUtilities::Join(ssearchPath.c_str(), "", ssearchPath);
     BSSimpleList<const char*>* memory = new (MemoryManager_Instance_cbuffer) BSSimpleList<const char*>;
-    BSSimpleList<const char*>* list;
+    BSSimpleList<const char*>* ptemplist;
     if (memory) {
         memory->m_item = nullptr;
         memory->m_pkNext = nullptr;
-        list = memory;
+        ptemplist = memory;
     } else {
-        list = nullptr;
+        ptemplist = nullptr;
     }
-    BSSimpleList<const char*>* node = list;
-    unsigned int count = PlatformBuildFileList(apSearchFilename, directory.c_str(), list);
+    BSSimpleList<const char*>* node = ptemplist;
+    unsigned int count = PlatformBuildFileList(apSearchFilename, ssearchPath.c_str(), ptemplist);
     bool result = count != 0;
     if (result) {
         arFiles.Reserve(arFiles.size + count);
@@ -115,6 +115,6 @@ bool FileFinder::BuildFileArray(const char* apSearchFilename, BSTArray<BSFixedSt
             arFiles.Add(node->m_item);
         }
     }
-    DeleteFileNameList(list);
+    DeleteFileNameList(ptemplist);
     return result;
 }

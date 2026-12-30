@@ -184,16 +184,16 @@ private:
     unsigned char m_byteA0;
 };
 
-BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTargetTriggerModifier& other)
-    : hkbModifier(other)
+BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTargetTriggerModifier& mod)
+    : hkbModifier(mod)
 {
-    m_vec60 = other.m_vec60;
-    m_dword70 = other.m_dword70;
-    m_vec80 = other.m_vec80;
-    m_dword90 = other.m_dword90;
+    m_vec60 = mod.m_vec60;
+    m_dword70 = mod.m_dword70;
+    m_vec80 = mod.m_vec80;
+    m_dword90 = mod.m_dword90;
     m_ptr98.m_ptr = 0;
 
-    RefCountedObject* src = other.m_ptr98.m_ptr;
+    RefCountedObject* src = mod.m_ptr98.m_ptr;
     if (src && src->m_flags != 0) {
         for (;;) {
             uint32_t oldVal = *(vlong*)&src->m_count;
@@ -216,7 +216,7 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
     }
     m_ptr98.m_ptr = src;
 
-    m_byteA0 = other.m_byteA0;
+    m_byteA0 = mod.m_byteA0;
     m_nodeFlags |= 1;
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor_2

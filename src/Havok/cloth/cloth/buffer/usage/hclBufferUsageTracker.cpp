@@ -71,31 +71,31 @@ void hclBufferUsageTracker_ctor(hclBufferUsageTracker* context, hclClothData* ro
 void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* context, int32_t id, void* data);
 void hclBufferUsageTracker_BufferTracker_dtor(BufferTracker* element);
 
-void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* root)
+void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* clothData)
 {
-    for (int32_t index = 0; index < root->m_clothStateDatas_m_size; ++index)
+    for (int32_t index = 0; index < clothData->m_clothStateDatas_m_size; ++index)
     {
-        hclClothState* item = root->m_clothStateDatas_m_data[index];
-        hclBufferUsageTracker context;
-        hclBufferUsageTracker_ctor(&context, root);
+        hclClothState* item = clothData->m_clothStateDatas_m_data[index];
+        hclBufferUsageTracker tracker;
+        hclBufferUsageTracker_ctor(&tracker, clothData);
 
         for (int32_t i = 0; i < item->m_operators_m_size; ++i)
         {
             int32_t objectIndex = item->m_operators_m_data[i];
-            hclOperator* object = root->m_operators_m_data[objectIndex];
-            object->getBufferUsage(&context);
+            hclOperator* object = clothData->m_operators_m_data[objectIndex];
+            object->getBufferUsage(&tracker);
         }
 
         for (int32_t i = 0; i < item->m_usedBuffers_m_size; ++i)
         {
             BufferAccess* record = &item->m_usedBuffers_m_data[i];
-            hclBufferUsageTracker_getBufferUsageResult(&context, record->m_bufferIndex, &record->unk04);
+            hclBufferUsageTracker_getBufferUsageResult(&tracker, record->m_bufferIndex, &record->unk04);
         }
 
-        int32_t remaining = context.count - 1;
+        int32_t remaining = tracker.count - 1;
         if (remaining >= 0)
         {
-            BufferTracker* element = &context.elements[remaining];
+            BufferTracker* element = &tracker.elements[remaining];
             do
             {
                 hclBufferUsageTracker_BufferTracker_dtor(element);
@@ -104,10 +104,10 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* root)
             } while (remaining >= 0);
         }
 
-        int32_t selection = context.selection;
-        context.count = 0;
+        int32_t selection = tracker.selection;
+        tracker.count = 0;
         if (selection >= 0)
-            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, context.elements, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
+            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, tracker.elements, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
 }
 }   // namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage
@@ -247,9 +247,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x141fb0600
-void hclBufferUsageTracker::flagAllVerticesWritten(unsigned int bufferIndex, hclBufferUsage::Component component)
+void hclBufferUsageTracker::flagAllVerticesWritten(unsigned int buffer, hclBufferUsage::Component component)
 {
-    m_bufferTrackers[bufferIndex].m_verticesWritten[component].assignAll(1);
+    m_bufferTrackers[buffer].m_verticesWritten[component].assignAll(1);
 }
 }   // namespace ns_hclBufferUsageTracker_flagAllVerticesWritten
 
@@ -489,12 +489,12 @@ struct hclBufferUsageTracker
     BufferTracker* entries;
 };
 
-hkBool hclBufferUsageTracker::hclBufferUsageTracker_isReadBeforeWrite(int a_index, int a_subIndex) const
+hkBool hclBufferUsageTracker::hclBufferUsageTracker_isReadBeforeWrite(int buffer, int component) const
 {
-    const BufferTracker* entry = &entries[a_index];
-    int numBits = entry->subEntries[a_subIndex].m_storage.numBits;
+    const BufferTracker* entry = &entries[buffer];
+    int numBits = entry->subEntries[component].m_storage.numBits;
     for (int i = 0; i < numBits; ++i) {
-        if ((entry->subEntries[a_subIndex].m_storage.words[i >> 5] >> (i & 0x1f)) & 1) {
+        if ((entry->subEntries[component].m_storage.words[i >> 5] >> (i & 0x1f)) & 1) {
             return true;
         }
     }
@@ -525,14 +525,14 @@ struct BitArrayCollection
 };
 
 bool* hclBufferUsageTracker_isWritten(const BitArrayCollection* collection, bool* result,
-                   int32_t groupIndex, int32_t maskIndex)
+                   int32_t buffer, int32_t component)
 {
-    const BitArrayGroup& group = collection->groups[groupIndex];
-    int32_t count = group.masks[maskIndex].bitCount;
+    const BitArrayGroup& group = collection->groups[buffer];
+    int32_t count = group.masks[component].bitCount;
     int32_t index = 0;
     if (count > 0)
     {
-        const uint32_t* words = group.masks[maskIndex].words;
+        const uint32_t* words = group.masks[component].words;
         do
         {
             bool isSet = (words[static_cast<int64_t>(index) >> 5] >> (index & 31)) & 1;
@@ -555,11 +555,11 @@ struct Cls {
     uint8_t* base;
 };
 
-extern "C" uint8_t* hclBufferUsageTracker_isFullyWritten(Cls* self, uint8_t* out, int32_t a3, int32_t a4)
+extern "C" uint8_t* hclBufferUsageTracker_isFullyWritten(Cls* self, uint8_t* out, int32_t buffer, int32_t component)
 {
-    int64_t r11 = static_cast<int64_t>(a3) * 0x128;
+    int64_t r11 = static_cast<int64_t>(buffer) * 0x128;
     r11 += reinterpret_cast<int64_t>(self->base);
-    int64_t rcx = static_cast<int64_t>(a4);
+    int64_t rcx = static_cast<int64_t>(component);
     int64_t rax = rcx + rcx * 2;
     int32_t r9d = *reinterpret_cast<int32_t*>(r11 + rax * 8 + 0xd0);
     int32_t eax = 0;
@@ -605,9 +605,9 @@ struct hclBufferUsageTracker {
 };
 
 // Returns, as a one-byte boolean by value, the dirty flag of item `index` of the 0x128-byte item table.
-Bool hclBufferUsageTracker::hclBufferUsageTracker_areTrianglesRead(int index) const
+Bool hclBufferUsageTracker::hclBufferUsageTracker_areTrianglesRead(int buffer) const
 {
-    return Bool(items[index].dirty);
+    return Bool(items[buffer].dirty);
 }
 }   // namespace ns_hclBufferUsageTracker_areTrianglesRead
 
@@ -882,14 +882,14 @@ struct BigElementArray {
 };
 
 // Destroys every element (last first), frees the storage and resets the array.
-void BigElementArray::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void BigElementArray::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& alloc) {
     BufferTracker* elements = data;
     for (int32_t i = size - 1; i >= 0; --i) {
         elements[i].~BufferTracker();
     }
     size = 0;
     if (capacityAndFlags >= 0) {
-        allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
+        alloc.bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
     data = 0;
     capacityAndFlags = 0x80000000;
@@ -930,13 +930,13 @@ public:
 
 // Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArrayBase<hclBufferUsageTracker::BufferTracker>::_reserve(hkMemoryAllocator& allocator, int n)
+hkResult hkArrayBase<hclBufferUsageTracker::BufferTracker>::_reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = getCapacity();
     if (capacity < n) {
         int doubled = capacity * 2;
         int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::_reserve(allocator, this, newCapacity, sizeof(hclBufferUsageTracker::BufferTracker));
+        return hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(hclBufferUsageTracker::BufferTracker));
     }
     return HK_SUCCESS;
 }

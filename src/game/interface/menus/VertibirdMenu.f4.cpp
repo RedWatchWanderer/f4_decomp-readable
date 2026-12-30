@@ -322,12 +322,12 @@ public:
 
 // Allocates and constructs a VertibirdMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<VertibirdMenu, &g_pVertibirdMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<VertibirdMenu, &g_pVertibirdMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE0);  // sizeof(VertibirdMenu)
     if (memory) {
-        return static_cast<VertibirdMenu*>(memory)->VertibirdMenu_ctor(message);
+        return static_cast<VertibirdMenu*>(memory)->VertibirdMenu_ctor(arMessage);
     }
     return 0;
 }

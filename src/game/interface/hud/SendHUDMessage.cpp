@@ -35,10 +35,10 @@ const HUDModeType* HUDMode_QInvalid();  // the empty handle
 void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, HUDModeType* handle);  // queues the request
 
 // src: reasoned name (one instance of a template). Queues an add request for the handle unless it is empty.
-void SendHUDMessage_PushHudMode(HUDModeType* handle)
+void SendHUDMessage_PushHudMode(HUDModeType* arHUDMode)
 {
-    if (handle->ModeString != HUDMode_QInvalid()->ModeString) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, true, handle);
+    if (arHUDMode->ModeString != HUDMode_QInvalid()->ModeString) {
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, true, arHUDMode);
     }
 }
 }   // namespace ns_SendHUDMessage_PushHudMode
@@ -58,10 +58,10 @@ const HUDModeType* HUDMode_QInvalid();  // the empty handle
 void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, HUDModeType* handle);  // queues the request
 
 // src: reasoned name (one instance of a template). Queues a remove request for the handle unless it is empty.
-void SendHUDMessage_PopHudMode(HUDModeType* handle)
+void SendHUDMessage_PopHudMode(HUDModeType* arHUDMode)
 {
-    if (handle->ModeString != HUDMode_QInvalid()->ModeString) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, false, handle);
+    if (arHUDMode->ModeString != HUDMode_QInvalid()->ModeString) {
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, false, arHUDMode);
     }
 }
 }   // namespace ns_SendHUDMessage_PopHudMode
@@ -72,12 +72,12 @@ extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
 extern "C" char HUDCRC32_HDT_SET_MODE;
 
-extern "C" void SendHUDMessage_SetHUDMode(void* self, bool flag)
+extern "C" void SendHUDMessage_SetHUDMode(void* arHUDMode, bool aPush)
 {
     void* p = HUDMode_QInvalid();
     void* v = *reinterpret_cast<void**>(p);
-    if (*reinterpret_cast<void**>(self) != v) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, self);
+    if (*reinterpret_cast<void**>(arHUDMode) != v) {
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aPush, arHUDMode);
     }
 }
 }   // namespace ns_SendHUDMessage_SetHUDMode
@@ -182,12 +182,12 @@ void** HUDMode_QInvalid(); // previous
 void   GenerateHUDMessage_SendHUDMessage(void* manager, bool flag, void** current);
 
 // Notifies the manager when the current value changed.
-void SendHUDMessage_AutoVanityMode(bool flag)
+void SendHUDMessage_AutoVanityMode(bool abStart)
 {
     void** current = HUDMode_QAutoVanity();
     if (*current != *HUDMode_QInvalid())
     {
-        GenerateHUDMessage_SendHUDMessage(HUDCRC32_HDT_SET_MODE, flag, current);
+        GenerateHUDMessage_SendHUDMessage(HUDCRC32_HDT_SET_MODE, abStart, current);
     }
 }
 }   // namespace ns_SendHUDMessage_AutoVanityMode
@@ -207,9 +207,9 @@ struct ActorValueInfo {
 void GenerateHUDMessage_uint(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
 
 // src: reasoned name (a forwarder). Queues an add request for the holder's id.
-void SendHUDMessage_SendFlashMeterMessage(const ActorValueInfo& holder)
+void SendHUDMessage_SendFlashMeterMessage(const ActorValueInfo& arActorValue)
 {
-    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, holder.iFormID);
+    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, arActorValue.iFormID);
 }
 }   // namespace ns_SendHUDMessage_SendFlashMeterMessage
 
@@ -278,10 +278,10 @@ extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 
-extern "C" void SendHUDMessage_DisplayQuestFailed(void* a)
+extern "C" void SendHUDMessage_DisplayQuestFailed(void* arQuest)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, a);
+    void* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, arQuest);
     if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
@@ -336,10 +336,10 @@ extern "C" char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 
 // Builds the event record and queues it on the global source unless the record
 // says it is not ready.  src: reasoned name
-void QueueEvent(void* a, const void* b)
+void QueueEvent(void* arQuest, const void* arXPChangeData)
 {
     TempEvent event;
-    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_TESQuest_XPChangeData(&event, a, b);
+    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_TESQuest_XPChangeData(&event, arQuest, arXPChangeData);
 
     if (!ev->m_ready) {
         void* source = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
@@ -396,10 +396,10 @@ extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 
-extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* a)
+extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* arObjective)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, a);
+    void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, arObjective);
     if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
@@ -462,10 +462,10 @@ extern "C" char HUDCRC32_HDT_OBJECTIVE_COMPLETED[];
 
 // Builds the event record and queues it on the global source unless the record
 // says it is not ready.  src: reasoned name
-void SendHUDMessage_DisplayObjectiveComplete(void* self)
+void SendHUDMessage_DisplayObjectiveComplete(void* arObjective)
 {
     TempEvent event;
-    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_BGSQuestObjective(&event, HUDCRC32_HDT_OBJECTIVE_COMPLETED, self);
+    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_BGSQuestObjective(&event, HUDCRC32_HDT_OBJECTIVE_COMPLETED, arObjective);
 
     if (!ev->m_ready) {
         EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
@@ -552,27 +552,27 @@ extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, bool b, void* c);
 extern "C" void* pPlayer_2;
 extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
 
-extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int index)
+extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int aCharGenMode)
 {
     uint8_t* base = static_cast<uint8_t*>(pPlayer_2);
-    *reinterpret_cast<int*>(base + 0xdf8) = index;
+    *reinterpret_cast<int*>(base + 0xdf8) = aCharGenMode;
 
     void* p1 = nsHUDModes_GetCharGenHUDMode(1);
     void* q1 = HUDMode_QInvalid();
     if (*reinterpret_cast<void**>(p1) != *reinterpret_cast<void**>(q1)) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 1, p1);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aCharGenMode == 1, p1);
     }
 
     void* p2 = nsHUDModes_GetCharGenHUDMode(2);
     void* q2 = HUDMode_QInvalid();
     if (*reinterpret_cast<void**>(p2) != *reinterpret_cast<void**>(q2)) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 2, p2);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aCharGenMode == 2, p2);
     }
 
     void* p3 = nsHUDModes_GetCharGenHUDMode(3);
     void* q3 = HUDMode_QInvalid();
     if (*reinterpret_cast<void**>(p3) != *reinterpret_cast<void**>(q3)) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 3, p3);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aCharGenMode == 3, p3);
     }
 }
 }   // namespace ns_SendHUDMessage_SetCharGenHUDMode
@@ -778,9 +778,9 @@ extern BSFixedString HUDCRC32_HDT_QUEST_ADDED;
 extern BSFixedString HUDCRC32_HDT_QUEST_COMPLETED;
 extern BSFixedString HUDCRC32_HDT_QUEST_FAILED;
 
-bool nsHUDNotifications_IsQuestNotification(const BSFixedString& name)
+bool nsHUDNotifications_IsQuestNotification(const BSFixedString& arType)
 {
-    const char* text = name.pData;
+    const char* text = arType.pData;
     return text == HUDCRC32_HDT_QUEST_ADDED.pData ||
            text == HUDCRC32_HDT_QUEST_COMPLETED.pData ||
            text == HUDCRC32_HDT_QUEST_FAILED.pData;
@@ -794,9 +794,9 @@ extern void* HUDCRC32_HDT_OBJECTIVE_COMPLETED;  // a wanted kind
 extern void* HUDCRC32_HDT_OBJECTIVE_FAILED;  // a wanted kind
 
 // src: reasoned name. Whether the held kind is one of the three wanted kinds.
-bool nsHUDNotifications_IsObjectiveNotification(void* const* kind)
+bool nsHUDNotifications_IsObjectiveNotification(void* const* arType)
 {
-    void* value = *kind;
+    void* value = *arType;
     if (value == HUDCRC32_HDT_OBJECTIVE_ADDED || value == HUDCRC32_HDT_OBJECTIVE_COMPLETED || value == HUDCRC32_HDT_OBJECTIVE_FAILED) {
         return true;
     }
@@ -808,8 +808,8 @@ bool nsHUDNotifications_IsObjectiveNotification(void* const* kind)
 namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification {
 extern void *HUDCRC32_HDT_LOCATION_DISCOVERED;
 
-bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *object) {
-  return *reinterpret_cast<void *const *>(object) == HUDCRC32_HDT_LOCATION_DISCOVERED;
+bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *arType) {
+  return *reinterpret_cast<void *const *>(arType) == HUDCRC32_HDT_LOCATION_DISCOVERED;
 }
 }   // namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification
 
@@ -838,9 +838,9 @@ namespace ns_SendHUDMessage_SetForceShowMeter {
 extern unsigned char HUDCRC32_HDT_SET_FORCE_SHOW_METER[];
 void GenerateHUDMessage_uint(void*, void*, int, int);
 
-void SendHUDMessage_SetForceShowMeter(int apArg1, void* apArg2)
+void SendHUDMessage_SetForceShowMeter(int aeMeter, void* abShow)
 {
-    GenerateHUDMessage_uint(HUDCRC32_HDT_SET_FORCE_SHOW_METER, apArg2, 0, apArg1);
+    GenerateHUDMessage_uint(HUDCRC32_HDT_SET_FORCE_SHOW_METER, abShow, 0, aeMeter);
 }
 }   // namespace ns_SendHUDMessage_SetForceShowMeter
 
@@ -849,9 +849,9 @@ namespace ns_SendHUDMessage_ShowStealthMeter {
 extern char HUDCRC32_HDT_SHOW_STEALTH_METER[];
 void GenerateHUDMessage_float(void*, unsigned int, unsigned __int64, float);
 
-void SendHUDMessage_ShowStealthMeter(unsigned __int64 auiArg0, float afArg1, bool auiArg2)
+void SendHUDMessage_ShowStealthMeter(unsigned __int64 apText, float afPercent, bool abWarning)
 {
-	GenerateHUDMessage_float(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)auiArg2, auiArg0, afArg1);
+	GenerateHUDMessage_float(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)abWarning, apText, afPercent);
 }
 }   // namespace ns_SendHUDMessage_ShowStealthMeter
 
@@ -875,10 +875,10 @@ extern MessageQueue HUDCRC32_HDT_SHOW_LOCATION;  // the queue
 void GenerateHUDMessage_uint(MessageQueue* queue, bool flag, const char* text, void* extra);  // posts one message
 
 // src: reasoned name. Posts a non-empty text to the queue.
-void SendHUDMessage_ShowLocationName(const char* text)
+void SendHUDMessage_ShowLocationName(const char* apLocationName)
 {
-    if (text && *text) {
-        GenerateHUDMessage_uint(&HUDCRC32_HDT_SHOW_LOCATION, true, text, 0);
+    if (apLocationName && *apLocationName) {
+        GenerateHUDMessage_uint(&HUDCRC32_HDT_SHOW_LOCATION, true, apLocationName, 0);
     }
 }
 }   // namespace ns_SendHUDMessage_ShowLocationName
@@ -893,10 +893,10 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;
 
-extern "C" void SendHUDMessage_ShowRadioMessage(void* self)
+extern "C" void SendHUDMessage_ShowRadioMessage(void* apMessage)
 {
     uint8_t buf[0x20];
-    void* rbx = ShowHUDMessageEvent_ctor_char(buf, self, 0, 1, 0, 1);
+    void* rbx = ShowHUDMessageEvent_ctor_char(buf, apMessage, 0, 1, 0, 1);
     void* rax = BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
     if (rax == nullptr) {
         rax = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -1029,10 +1029,10 @@ namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1057,15 +1057,15 @@ extern Context BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 Context* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(Context* object, void* context);
 void BSTEventSource_HUDNotificationEvent_Notify(void* state, Request* request);
 
-void SendNotificationEvent(Request* request)
+void SendNotificationEvent(Request* arEvent)
 {
-    if (!request->disabled) {
+    if (!arEvent->disabled) {
         Context* context = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (!context) {
             context = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
             BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = context;
         }
-        BSTEventSource_HUDNotificationEvent_Notify(&context->data, request);
+        BSTEventSource_HUDNotificationEvent_Notify(&context->data, arEvent);
     }
 }
 }   // namespace ns_SendNotificationEvent
@@ -1088,9 +1088,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool SendHUDMessage_lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool SendHUDMessage_lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1103,10 +1103,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SendHUDMessage_lambda_960bdbf7_operator_call(void* context, ManagedObject* const& object)
+bool SendHUDMessage_lambda_960bdbf7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1123,10 +1123,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SendHUDMessage_lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& object)
+bool SendHUDMessage_lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1153,8 +1153,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool SendHUDMessage_lambda_ce000c75_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool SendHUDMessage_lambda_ce000c75_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SendHUDMessage_lambda_ce000c75_helper_func_cdecl
@@ -1209,11 +1209,11 @@ Owner* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(Pool* pool, Part* p
 void BSTEventSource_ClearHUDMessagesEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_ClearHUDMessagesEvent(Item* item)
+void BSTGlobalEvent_Notify_ClearHUDMessagesEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent)
         BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_ClearHUDMessagesEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent->part, item);
+    BSTEventSource_ClearHUDMessagesEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ClearHUDMessagesEvent
 
@@ -1237,7 +1237,7 @@ Manager* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* storage, voi
 void BSTEventSource_HUDNotificationEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_HUDNotificationEvent(void* item)
+void BSTGlobalEvent_Notify_HUDNotificationEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
     if (manager == NULL)
@@ -1245,7 +1245,7 @@ void BSTGlobalEvent_Notify_HUDNotificationEvent(void* item)
         manager = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = manager;
     }
-    BSTEventSource_HUDNotificationEvent_Notify(manager->items, item);
+    BSTEventSource_HUDNotificationEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDNotificationEvent
 
@@ -1267,11 +1267,11 @@ Owner* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(Pool* pool, Part* par
 void BSTEventSource_HUDPerkVaultBoyData_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_HUDPerkVaultBoyData(Item* item)
+void BSTGlobalEvent_Notify_HUDPerkVaultBoyData(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData)
         BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_HUDPerkVaultBoyData_Notify(&BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->part, item);
+    BSTEventSource_HUDPerkVaultBoyData_Notify(&BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyData
 
@@ -1293,11 +1293,11 @@ Owner* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(Pool* pool, Part* par
 void BSTEventSource_ShowHUDMessageEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_ShowHUDMessageEvent(Item* item)
+void BSTGlobalEvent_Notify_ShowHUDMessageEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent)
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_ShowHUDMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent->part, item);
+    BSTEventSource_ShowHUDMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowHUDMessageEvent
 
@@ -1321,7 +1321,7 @@ Manager* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* storag
 void BSTEventSource_DisplayFatigueWarningEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_DisplayFatigueWarningEvent(void* item)
+void BSTGlobalEvent_Notify_DisplayFatigueWarningEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
     if (manager == NULL)
@@ -1329,7 +1329,7 @@ void BSTGlobalEvent_Notify_DisplayFatigueWarningEvent(void* item)
         manager = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = manager;
     }
-    BSTEventSource_DisplayFatigueWarningEvent_Notify(manager->items, item);
+    BSTEventSource_DisplayFatigueWarningEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_DisplayFatigueWarningEvent
 
@@ -1351,11 +1351,11 @@ Owner* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(Pool* pool, Par
 void BSTEventSource_PlayerSetWeaponStateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent(Item* item)
+void BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_PlayerSetWeaponStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->part, item);
+    BSTEventSource_PlayerSetWeaponStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent
 
@@ -1379,7 +1379,7 @@ Manager* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(void* storage, 
 void BSTEventSource_PlayerWeaponReloadEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* item)
+void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (manager == NULL)
@@ -1387,7 +1387,7 @@ void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* item)
         manager = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = manager;
     }
-    BSTEventSource_PlayerWeaponReloadEvent_Notify(manager->items, item);
+    BSTEventSource_PlayerWeaponReloadEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerWeaponReloadEvent
 
@@ -1697,7 +1697,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1711,7 +1711,7 @@ void Unknown::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1839,7 +1839,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1853,7 +1853,7 @@ void Unknown::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1981,7 +1981,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1995,7 +1995,7 @@ void Unknown::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2123,7 +2123,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2137,7 +2137,7 @@ void Unknown::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2265,7 +2265,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2279,7 +2279,7 @@ void Unknown::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2407,7 +2407,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2421,7 +2421,7 @@ void Unknown::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2549,7 +2549,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2563,7 +2563,7 @@ void Unknown::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

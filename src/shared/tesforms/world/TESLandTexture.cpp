@@ -27,10 +27,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLandTexture_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESLandTexture_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -52,8 +52,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESLandTexture_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESLandTexture_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -468,74 +468,74 @@ public:
 };
 
 // src: symbol map (TESLandTexture::Load)
-bool TESLandTexture::Load(TESFile* file)
+bool TESLandTexture::Load(TESFile* apFile)
 {
     FormTypeScope scope(0x62);
-    if (file->GetTESForm() != 0x17) {
+    if (apFile->GetTESForm() != 0x17) {
         scope.Restore();
         return false;
     }
-    LoadForm(file);
+    LoadForm(apFile);
     do {
-        switch (file->GetTESChunk()) {
+        switch (apFile->GetTESChunk()) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope editorScope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             editorScope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_TNAM: {
-            uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
-            m_textureSet = (BGSTextureSet*)(uintptr_t)formID;
+            uint32_t uitempint = 0;
+            apFile->GetChunkData(&uitempint, sizeof(uitempint));
+            m_textureSet = (BGSTextureSet*)(uintptr_t)uitempint;
             break;
         }
         case CHUNK_HNAM:
-            file->GetChunkData(m_havokData, sizeof(m_havokData));
+            apFile->GetChunkData(m_havokData, sizeof(m_havokData));
             break;
         case CHUNK_MNAM: {
-            uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
-            m_materialType = (BGSMaterialType*)(uintptr_t)formID;
+            uint32_t uitempint = 0;
+            apFile->GetChunkData(&uitempint, sizeof(uitempint));
+            m_materialType = (BGSMaterialType*)(uintptr_t)uitempint;
             break;
         }
         case CHUNK_SNAM:
-            file->GetChunkData(&m_specularExponent, sizeof(m_specularExponent));
+            apFile->GetChunkData(&m_specularExponent, sizeof(m_specularExponent));
             break;
         case CHUNK_GNAM: {
-            uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
-            if (formID)
-                m_grasses.PushBack((TESGrass*)(uintptr_t)formID);
+            uint32_t uitempint = 0;
+            apFile->GetChunkData(&uitempint, sizeof(uitempint));
+            if (uitempint)
+                m_grasses.PushBack((TESGrass*)(uintptr_t)uitempint);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-    } while (file->NextChunk());
+    } while (apFile->NextChunk());
     TESForm_SetInitialized(false);
     scope.Restore();
     return true;
@@ -617,15 +617,15 @@ struct TESLandTexture
     void TESLandTexture_AddGrass(TESGrass* item);
 };
 
-void TESLandTexture::TESLandTexture_AddGrass(TESGrass* item)
+void TESLandTexture::TESLandTexture_AddGrass(TESGrass* apGrass)
 {
     ScopedMemoryContext scope(0x62);
-    if (item)
+    if (apGrass)
     {
         BSSimpleList<void*>* head = &list;
         for (BSSimpleList<void*>* it = head; it; it = it->m_pkNext)
         {
-            if (it->m_item == item)
+            if (it->m_item == apGrass)
                 return;
         }
         if (head->m_item)
@@ -637,7 +637,7 @@ void TESLandTexture::TESLandTexture_AddGrass(TESGrass* item)
             node->m_pkNext = head->m_pkNext;
             head->m_pkNext = node;
         }
-        head->m_item = item;
+        head->m_item = apGrass;
     }
 }
 }   // namespace ns_TESLandTexture_AddGrass
@@ -674,11 +674,11 @@ struct Owner
     Part part;   // 40
 };
 
-void Owner::Run(Key* key)
+void Owner::Run(Key* apGrass)
 {
     MemoryContextScope scope(0x62);
-    if (key)
-        part.BSSimpleList_TESGrass_Remove(key, 0, 0);
+    if (apGrass)
+        part.BSSimpleList_TESGrass_Remove(apGrass, 0, 0);
 }
 }   // namespace ns_TESLandTexture_RemoveGrass
 
@@ -695,19 +695,19 @@ struct TESLandTexture
 
 void TESLandTexture::GetBaseImage(int64_t** aspTexture)
 {
-    int64_t* h10 = 0;
+    int64_t* sptex = 0;
     int64_t* tex = pTextureSet;
     if (tex)
     {
-        (**(code_t**)(*(int64_t*)((uint8_t*)tex + 0x68) + 0x158))((uint8_t*)tex + 0x68, 0, &h10, 0);
+        (**(code_t**)(*(int64_t*)((uint8_t*)tex + 0x68) + 0x158))((uint8_t*)tex + 0x68, 0, &sptex, 0);
     }
     int64_t* old = *aspTexture;
-    if (old != h10)
+    if (old != sptex)
     {
-        int64_t* pNew = h10;
-        if (h10)
+        int64_t* pNew = sptex;
+        if (sptex)
         {
-            _InterlockedIncrement((long*)(h10 + 1));
+            _InterlockedIncrement((long*)(sptex + 1));
         }
         *aspTexture = pNew;
         if (old)
@@ -719,9 +719,9 @@ void TESLandTexture::GetBaseImage(int64_t** aspTexture)
             }
         }
     }
-    if (h10)
+    if (sptex)
     {
-        int64_t* q = h10;
+        int64_t* q = sptex;
         long n = _InterlockedDecrement((long*)(q + 1));
         if (n == 0)
         {
@@ -827,7 +827,7 @@ struct TESLandTexture {
 };
 
 // Stores the incoming value into the object's field.
-void TESLandTexture::SetSpecularExponent(bool value) { cSpecularExponent = value; }
+void TESLandTexture::SetSpecularExponent(bool acVal) { cSpecularExponent = acVal; }
 }   // namespace ns_TESLandTexture_SetSpecularExponent
 
 // @f4 0x1403ab730
@@ -845,10 +845,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLandTexture_lambda_34f346f2_operator_call(const uint32_t& key, void* const& item)
+bool TESLandTexture_lambda_34f346f2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -870,8 +870,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESLandTexture_lambda_f9728c43_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESLandTexture_lambda_f9728c43_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1144,7 +1144,7 @@ inline void* AllocateListEntry()
 
 typedef ListEntry* (*CreateEntry)(void* item, void* context);
 
-void BSSimpleList_TESGrass_AddHead(ListEntry* head, void* const& item, CreateEntry create, void* context)
+void BSSimpleList_TESGrass_AddHead(ListEntry* head, void* const& item, CreateEntry apAllocateFn, void* apArg)
 {
     void* value = item;
     if (value)
@@ -1152,8 +1152,8 @@ void BSSimpleList_TESGrass_AddHead(ListEntry* head, void* const& item, CreateEnt
         if (head->item)
         {
             ListEntry* previous;
-            if (create)
-                previous = create(head->item, context);
+            if (apAllocateFn)
+                previous = apAllocateFn(head->item, apArg);
             else
                 previous = new (AllocateListEntry()) ListEntry(head->item);
             previous->next = head->next;
@@ -1185,7 +1185,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 
 typedef ListNode* (*CreateListNode)(ListItem* item, void* context);
 
-void BSSimpleList_TESGrass_AddTail(ListNode* head, ListItem* const& item, CreateListNode createNode, void* context)
+void BSSimpleList_TESGrass_AddTail(ListNode* head, ListItem* const& item, CreateListNode apAllocateFn, void* apArg)
 {
     if (item)
     {
@@ -1196,9 +1196,9 @@ void BSSimpleList_TESGrass_AddTail(ListNode* head, ListItem* const& item, Create
         }
         if (tail->item)
         {
-            if (createNode)
+            if (apAllocateFn)
             {
-                tail->next = createNode(item, context);
+                tail->next = apAllocateFn(item, apArg);
                 return;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1368,9 +1368,9 @@ struct ListNode
     ListNode* next;
 };
 
-bool BSSimpleList_TESGrass_IsInList(ListNode* node, const uint64_t& value)
+bool BSSimpleList_TESGrass_IsInList(ListNode* node, const uint64_t& item)
 {
-    while (node != NULL && node->value != value)
+    while (node != NULL && node->value != item)
         node = node->next;
     return node != NULL;
 }
@@ -1396,7 +1396,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_TESGrass_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -1419,8 +1419,8 @@ void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_TESGrass_RemoveAll(second, 0);
@@ -1434,8 +1434,8 @@ void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_TESGrass_RemoveAll(node, 0);
@@ -1463,15 +1463,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESGrass_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_TESGrass_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
         void* next;
         do {
             void** node = static_cast<void**>(self[1]);
             next = node[1];
             node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self[1], apArg);
             } else {
                 void* p = self[1];
                 if (p != nullptr) {
@@ -1512,7 +1512,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -1521,9 +1521,9 @@ void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback callback, voi
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

@@ -165,14 +165,14 @@ public:
 
     // Resizes to n unless the reserve fails; returns the reserve result.
     // src: PC_PDB_2019 0x141578020
-    hkResult trySetSize(int n)
+    hkResult trySetSize(int size)
     {
-        hkResult res = this->_reserve(Allocator::get(this), n);
+        hkResult res = this->_reserve(Allocator::get(this), size);
         if (res.m_enum != HK_SUCCESS)
             return res;
-        hkArrayBase<T>::destruct(this->m_data + n, this->m_size - n);
-        hkArrayBase<T>::construct(this->m_data + this->m_size, n - this->m_size);
-        this->m_size = n;
+        hkArrayBase<T>::destruct(this->m_data + size, this->m_size - size);
+        hkArrayBase<T>::construct(this->m_data + this->m_size, size - this->m_size);
+        this->m_size = size;
         return res;
     }
 };

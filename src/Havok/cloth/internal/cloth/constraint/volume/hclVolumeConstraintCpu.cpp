@@ -234,18 +234,18 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141f90e10
-void hclVolumeConstraint::apply(hclSimClothInstance* simCloth, const hclClothInstance*, int constraintIndex,
-    float timestep, bool) const
+void hclVolumeConstraint::apply(hclSimClothInstance* simClothInstance, const hclClothInstance*, int index,
+    float constraintStiffness, bool) const
 {
-    if (timestep > 0.0f) {
+    if (constraintStiffness > 0.0f) {
         hclVolumeConstraintInstanceData* data = static_cast<hclVolumeConstraintInstanceData*>(
-            simCloth->getConstraintInstanceData(constraintIndex));
+            simClothInstance->getConstraintInstanceData(index));
         hkMonitorStream* monitor = hkMonitorStream::getInstancePtr();
         monitor->addTimer("TtVolume Constraints");
 
-        _calculateFramePosition(data->m_frame, simCloth->getParticlePositions());
-        _calculateFrameRotation(data->m_frame, data->m_previousRotation, simCloth->getParticlePositions());
-        _applyForcesCpu(data->m_frame, simCloth->getParticlePositions(), hkSimdFloat32::convert(_mm_set1_ps(timestep)));
+        _calculateFramePosition(data->m_frame, simClothInstance->getParticlePositions());
+        _calculateFrameRotation(data->m_frame, data->m_previousRotation, simClothInstance->getParticlePositions());
+        _applyForcesCpu(data->m_frame, simClothInstance->getParticlePositions(), hkSimdFloat32::convert(_mm_set1_ps(constraintStiffness)));
 
         monitor->addTimer(str_Et);
     }

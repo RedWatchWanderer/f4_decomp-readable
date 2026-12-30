@@ -114,12 +114,12 @@ struct BGSNativeTerminalForm : BaseFormComponent {
     void BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* source);
 };
 
-void BGSNativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* source)
+void BGSNativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* apCopyFC)
 {
-    if (source) {
-        const uint32_t sourceType = source->GetComponentType();
+    if (apCopyFC) {
+        const uint32_t sourceType = apCopyFC->GetComponentType();
         if (sourceType == GetComponentType())
-            pTerminal = static_cast<const BGSNativeTerminalForm*>(source)->pTerminal;
+            pTerminal = static_cast<const BGSNativeTerminalForm*>(apCopyFC)->pTerminal;
     }
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm
@@ -131,10 +131,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSNativeTerminalForm_lambda_af47a19a_operator_call(const uint32_t& key, void* const& item)
+bool BGSNativeTerminalForm_lambda_af47a19a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -147,10 +147,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSNativeTerminalForm_lambda_d640e40f_operator_call(const uint32_t& key, void* const& item)
+bool BGSNativeTerminalForm_lambda_d640e40f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -163,10 +163,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSNativeTerminalForm_lambda_9cc23f7b_operator_call(void* context, ManagedObject* const& object)
+bool BGSNativeTerminalForm_lambda_9cc23f7b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -183,10 +183,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl(ManagedObject* const& object)
+bool BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -201,9 +201,9 @@ namespace ns_BGSNativeTerminalForm_lambda_351b1729_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSNativeTerminalForm_lambda_351b1729_operator_call(void*, void* entry)
+bool BGSNativeTerminalForm_lambda_351b1729_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_351b1729_operator_call
@@ -214,9 +214,9 @@ namespace ns_BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl(void** handle)
+bool BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl
@@ -244,15 +244,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal(FormReference<BGSTerminal>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal(FormReference<BGSTerminal>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSTerminal*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSTerminal*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -269,9 +269,9 @@ class BGSTerminal : public TESForm
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks up the form by ID and returns it when it is a terminal.
-BGSTerminal* TESForm_DefaultFormIDResolver_BGSTerminal_operator_call(void* self, const uint32_t* formID)
+BGSTerminal* TESForm_DefaultFormIDResolver_BGSTerminal_operator_call(void* self, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSTerminal*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSTerminal*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSTerminal_operator_call
 

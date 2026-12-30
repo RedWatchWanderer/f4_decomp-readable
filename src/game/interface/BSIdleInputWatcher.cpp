@@ -267,11 +267,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -287,11 +287,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_IdleInputEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_IdleInputEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -306,11 +306,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -325,11 +325,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_IdleInputEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_IdleInputEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -526,14 +526,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -566,10 +566,10 @@ struct BSTEventSinkIdleInputEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkIdleInputEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkIdleInputEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -585,9 +585,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -701,7 +701,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -715,7 +715,7 @@ void Unknown::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

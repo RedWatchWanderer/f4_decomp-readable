@@ -261,7 +261,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void BSCompoundFrustum_dtor(void* block);
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern "C" void (__stdcall* imp_Sleep)(uint32_t milliseconds);
-extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* block)
+extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
 {
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(&CacheLock, 1, 0) != 0)
@@ -278,18 +278,18 @@ extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* block)
     }
     _mm_mfence();
 
-    uintptr_t difference = (uintptr_t)block - (uintptr_t)BSCompoundFrustum_CompoundFrustumCache;
+    uintptr_t difference = (uintptr_t)apFrustum - (uintptr_t)BSCompoundFrustum_CompoundFrustumCache;
     uintptr_t index = difference / sizeof(BSCompoundFrustum);
     if (index < 0x20)
     {
         BSCompoundFrustum_uiCompoundFrustumCacheFreeFlags |= 1u << index;
     }
-    else if (block != 0)
+    else if (apFrustum != 0)
     {
-        BSCompoundFrustum_dtor(block);
+        BSCompoundFrustum_dtor(apFrustum);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager_Instance_cbuffer.Deallocate(apFrustum, false);
     }
 
     _mm_mfence();
@@ -342,22 +342,22 @@ struct BSCompoundFrustum {
 extern void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(FrustumOpArray*, unsigned);
 extern void BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(FrustumPlaneArray*, unsigned);
 
-void BSCompoundFrustum::CopyMembers(BSCompoundFrustum* dest) const {
-    dest->freeOp = freeOp;
-    dest->freePlane = freePlane;
-    dest->initialOp = initialOp;
-    dest->kViewPosition = kViewPosition;
-    dest->kViewFrustum = kViewFrustum;
-    dest->prethreaded = prethreaded;
-    BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&dest->kFunctionOperators, kFunctionOperators.size);
+void BSCompoundFrustum::CopyMembers(BSCompoundFrustum* apDest) const {
+    apDest->freeOp = freeOp;
+    apDest->freePlane = freePlane;
+    apDest->initialOp = initialOp;
+    apDest->kViewPosition = kViewPosition;
+    apDest->kViewFrustum = kViewFrustum;
+    apDest->prethreaded = prethreaded;
+    BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&apDest->kFunctionOperators, kFunctionOperators.size);
     for (unsigned i = 0; i < kFunctionOperators.size; ++i) {
-        dest->kFunctionOperators.entries[i].operation = kFunctionOperators.entries[i].operation;
-        dest->kFunctionOperators.entries[i].onPass = kFunctionOperators.entries[i].onPass;
-        dest->kFunctionOperators.entries[i].onFail = kFunctionOperators.entries[i].onFail;
+        apDest->kFunctionOperators.entries[i].operation = kFunctionOperators.entries[i].operation;
+        apDest->kFunctionOperators.entries[i].onPass = kFunctionOperators.entries[i].onPass;
+        apDest->kFunctionOperators.entries[i].onFail = kFunctionOperators.entries[i].onFail;
     }
-    BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(&dest->kPlanes, kPlanes.size);
+    BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(&apDest->kPlanes, kPlanes.size);
     for (unsigned i = 0; i < kPlanes.size; ++i)
-        dest->kPlanes.entries[i] = kPlanes.entries[i];
+        apDest->kPlanes.entries[i] = kPlanes.entries[i];
 }
 }   // namespace ns_BSCompoundFrustum_CopyMembers
 
@@ -417,10 +417,10 @@ struct NiAVObject {
 };
 
 // src: reasoned; BSCompoundFrustum_Process_NiBound on the +0xb0 part when the count is set, else false. Name unknown.
-bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum* a, NiAVObject* object)
+bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum* a, NiAVObject* apObject)
 {
-    if (object->m_kWorldBound_m_fRadius) {
-        return BSCompoundFrustum_Process_NiBound(a, object->part);
+    if (apObject->m_kWorldBound_m_fRadius) {
+        return BSCompoundFrustum_Process_NiBound(a, apObject->part);
     }
     return false;
 }
@@ -572,7 +572,7 @@ extern const char NiPoint3_ZERO[];
 class BSOcclusionPlane{public:bool WithinFrustum(Frustum*,int,const char*);bool CompletelyWithinFrustum(Frustum*);};
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{};class BSCompoundFrustum{public:Array planes;Array nodes;Frustum view;Point pos;void* camera;void* features;int freePlane,count,root;bool skip,prethreaded;bool ProcessPlane(BSOcclusionPlane*);};
 // src: PC_PDB_2019 0x141cf1040
-bool BSCompoundFrustum::ProcessPlane(BSOcclusionPlane* query){Frustum* result=0;bool success=true;if(count>0){unsigned index=root;while(static_cast<Node*>(nodes.data)[index].type!=2&&static_cast<Node*>(nodes.data)[index].type!=3){bool passed=false;switch(static_cast<Node*>(nodes.data)[index].type){case 7:result=&static_cast<Frustum*>(planes.data)[static_cast<Node*>(nodes.data)[index+1].type];passed=query->WithinFrustum(result,0,NiPoint3_ZERO);break;case 8:result=&static_cast<Frustum*>(planes.data)[static_cast<Node*>(nodes.data)[index+1].type];passed=!query->CompletelyWithinFrustum(result);break;}index=passed?static_cast<Node*>(nodes.data)[index].yes:static_cast<Node*>(nodes.data)[index].no;}success=static_cast<Node*>(nodes.data)[index].type==2;}return success;}
+bool BSCompoundFrustum::ProcessPlane(BSOcclusionPlane* apPlane){Frustum* result=0;bool success=true;if(count>0){unsigned index=root;while(static_cast<Node*>(nodes.data)[index].type!=2&&static_cast<Node*>(nodes.data)[index].type!=3){bool passed=false;switch(static_cast<Node*>(nodes.data)[index].type){case 7:result=&static_cast<Frustum*>(planes.data)[static_cast<Node*>(nodes.data)[index+1].type];passed=apPlane->WithinFrustum(result,0,NiPoint3_ZERO);break;case 8:result=&static_cast<Frustum*>(planes.data)[static_cast<Node*>(nodes.data)[index+1].type];passed=!apPlane->CompletelyWithinFrustum(result);break;}index=passed?static_cast<Node*>(nodes.data)[index].yes:static_cast<Node*>(nodes.data)[index].no;}success=static_cast<Node*>(nodes.data)[index].type==2;}return success;}
 }   // namespace ns_BSCompoundFrustum_ProcessPlane
 
 // @f4 0x141cf1150
@@ -760,17 +760,17 @@ struct BSCompoundFrustum
 
 void NiFrustumPlanes_Set_NiFrustum(void*, void*, void*);
 
-void BSCompoundFrustum::SetCamera(NiCamera* apArg1)
+void BSCompoundFrustum::SetCamera(NiCamera* apCamera)
 {
-	if (apArg1)
+	if (apCamera)
 	{
-	NiFrustumPlanes_Set_NiFrustum(&kViewFrustum, &apArg1->m_kViewFrustum, &apArg1->m_kWorld);
-	ua0 = apArg1->ua0;
-	ua4 = apArg1->ua4;
-	unsigned int ua82 = apArg1->m_kWorld_m_Translate_z;
+	NiFrustumPlanes_Set_NiFrustum(&kViewFrustum, &apCamera->m_kViewFrustum, &apCamera->m_kWorld);
+	ua0 = apCamera->ua0;
+	ua4 = apCamera->ua4;
+	unsigned int ua82 = apCamera->m_kWorld_m_Translate_z;
 	kViewPosition_z = ua82;
 	}
-	pCamera = apArg1;
+	pCamera = apCamera;
 	uc0 = 0;
 	ucc = 0;
 	iFirstOp = 0;
@@ -952,23 +952,23 @@ struct Manager
 
 // Handles an object: a ready, accepted object that passes the filter is processed; otherwise it is prepared and
 // its state set to accepted (1) or rejected (2).
-void Manager::BSCompoundFrustum_AddOcclusionShapeIfVisible(Object* object, BSCompoundFrustum* filter)
+void Manager::BSCompoundFrustum_AddOcclusionShapeIfVisible(Object* apShape, BSCompoundFrustum* apCompoundFrustum)
 {
-    if (object->IsReady())
+    if (apShape->IsReady())
     {
-        if (object->state == 1 && (!filter || filter->BSCompoundFrustum_ProcessPlane(object)))
+        if (apShape->state == 1 && (!apCompoundFrustum || apCompoundFrustum->BSCompoundFrustum_ProcessPlane(apShape)))
         {
-            BSCompoundFrustum_AddOcclusionPlane(object);
+            BSCompoundFrustum_AddOcclusionPlane(apShape);
         }
         return;
     }
     bool accepted = false;
-    BSOcclusionBox_UpdateVertices(object);
-    if (!filter || filter->BSCompoundFrustum_ProcessMultiBound(object->owner))
+    BSOcclusionBox_UpdateVertices(apShape);
+    if (!apCompoundFrustum || apCompoundFrustum->BSCompoundFrustum_ProcessMultiBound(apShape->owner))
     {
-        accepted = BSCompoundFrustum_AddOcclusionBox(object);
+        accepted = BSCompoundFrustum_AddOcclusionBox(apShape);
     }
-    object->state = accepted ? 1 : 2;
+    apShape->state = accepted ? 1 : 2;
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionShapeIfVisible
 
@@ -1024,32 +1024,32 @@ private:
 };
 
 // src: PC_PDB_2019 0x141cf1660
-void BSCompoundFrustum::AddOcclusionShapeIfBaseVisible(BSOcclusionShape* shape, const NiFrustumPlanes& baseFrustum, bool& startGroup)
+void BSCompoundFrustum::AddOcclusionShapeIfBaseVisible(BSOcclusionShape* apShape, const NiFrustumPlanes& aViewPlanes, bool& abAddIntersection)
 {
-    if (shape->IsPlane()) {
-        BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(shape);
+    if (apShape->IsPlane()) {
+        BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(apShape);
         if (plane->visibility == BSOcclusionShape::Visible ||
-            (plane->visibility == BSOcclusionShape::Untested && plane->WithinFrustumDistFirst(baseFrustum, camera->worldTranslation))) {
-            if (startGroup) {
+            (plane->visibility == BSOcclusionShape::Untested && plane->WithinFrustumDistFirst(aViewPlanes, camera->worldTranslation))) {
+            if (abAddIntersection) {
                 StartGroupIntersection();
-                startGroup = false;
+                abAddIntersection = false;
             }
             AddOcclusionPlane(plane);
         }
     } else {
-        BSOcclusionBox* box = static_cast<BSOcclusionBox*>(shape);
+        BSOcclusionBox* box = static_cast<BSOcclusionBox*>(apShape);
         bool visible = false;
         if (box->visibility == BSOcclusionShape::Visible ||
-            (box->visibility == BSOcclusionShape::Untested && box->WithinFrustum(*camera, baseFrustum))) {
-            if (startGroup)
+            (box->visibility == BSOcclusionShape::Untested && box->WithinFrustum(*camera, aViewPlanes))) {
+            if (abAddIntersection)
                 StartGroupIntersection();
             const unsigned int operationsBeforeBox = operationCount;
             visible = AddOcclusionBox(box);
-            if (startGroup) {
+            if (abAddIntersection) {
                 if (operationsBeforeBox == operationCount)
                     --operationCount;
                 else
-                    startGroup = false;
+                    abAddIntersection = false;
             }
         }
         box->visibility = visible ? BSOcclusionShape::Visible : BSOcclusionShape::Hidden;
@@ -1108,13 +1108,13 @@ struct ScopedMemTag {
     }
 };
 
-bool BSCompoundFrustum::BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* box) {
+bool BSCompoundFrustum::BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* apBox) {
     ScopedMemTag memTag(0x18);
 
     if ((int)numPlanes + 2 >= planesCapacity) {
         BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(this, planesCapacity + 4);
     }
-    bool ok = BSOcclusionBox_GetFrustumPlanes(box, pCamera, &planes[numPlanes], &planes[numPlanes + 1]);
+    bool ok = BSOcclusionBox_GetFrustumPlanes(apBox, pCamera, &planes[numPlanes], &planes[numPlanes + 1]);
     if (ok) {
         if ((int)numOps + 6 >= ops.capacity) {
             BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&ops, ops.capacity + 10);
@@ -1188,23 +1188,23 @@ struct MemoryContext {
     void restore() { etMemContextS = previous; }
 };
 // src: reasoned from the compound frustum plane and operator arrays
-void BSCompoundFrustum::Append(const BSCompoundFrustum* src) {
+void BSCompoundFrustum::Append(const BSCompoundFrustum* apFrustum) {
     MemoryContext context(24);
-    if (freeOp + src->freeOp + 1 >= static_cast<int>(ops.size)) {
-        int needed = src->freeOp + 1;
+    if (freeOp + apFrustum->freeOp + 1 >= static_cast<int>(ops.size)) {
+        int needed = apFrustum->freeOp + 1;
         BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&ops, ops.size + (needed > 10 ? needed : 10));
     }
-    if (freePlane + src->freePlane + 1 >= static_cast<int>(planeSets.size)) {
-        int needed = src->freePlane + 1;
+    if (freePlane + apFrustum->freePlane + 1 >= static_cast<int>(planeSets.size)) {
+        int needed = apFrustum->freePlane + 1;
         BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(&planeSets, planeSets.size + (needed > 4 ? needed : 4));
     }
     prethreaded = false;
-    for (int i = 0; i < src->freeOp; ++i)
-        ops[static_cast<unsigned>(freeOp + i)].operation = src->ops[static_cast<unsigned>(i)].operation;
-    for (int i = 0; i < src->freePlane; ++i)
-        planeSets[static_cast<unsigned>(freePlane + i)] = src->planeSets[static_cast<unsigned>(i)];
+    for (int i = 0; i < apFrustum->freeOp; ++i)
+        ops[static_cast<unsigned>(freeOp + i)].operation = apFrustum->ops[static_cast<unsigned>(i)].operation;
+    for (int i = 0; i < apFrustum->freePlane; ++i)
+        planeSets[static_cast<unsigned>(freePlane + i)] = apFrustum->planeSets[static_cast<unsigned>(i)];
     if (freePlane) {
-        for (int i = freeOp; i < freeOp + src->freeOp; ++i) {
+        for (int i = freeOp; i < freeOp + apFrustum->freeOp; ++i) {
             int op = ops[static_cast<unsigned>(i)].operation;
             if (op == Portal || op == Occlusion) {
                 ops[static_cast<unsigned>(i + 1)].operation += freePlane;
@@ -1212,8 +1212,8 @@ void BSCompoundFrustum::Append(const BSCompoundFrustum* src) {
             }
         }
     }
-    freeOp += src->freeOp;
-    freePlane += src->freePlane;
+    freeOp += apFrustum->freeOp;
+    freePlane += apFrustum->freePlane;
     context.restore();
 }
 }   // namespace ns_BSCompoundFrustum_AddCompoundFrustum
@@ -1490,37 +1490,37 @@ struct BSCompoundFrustum {
   // src: FNV twin BSCompoundFrustum::BuildForPortal.
   void BuildForPortal(const BSCompoundFrustum &source, BSPortal *portal);
 };
-void BSCompoundFrustum::BuildForPortal(const BSCompoundFrustum &source,
-                                       BSPortal *portal) {
+void BSCompoundFrustum::BuildForPortal(const BSCompoundFrustum &apExistingFrustum,
+                                       BSPortal *apPortal) {
   int opOffset = 0, frustumOffset = 0;
-  int count = source.numOps;
+  int count = apExistingFrustum.numOps;
   ops.BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(count);
-  BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(source.numFrusta);
+  BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(apExistingFrustum.numFrusta);
   for (int i = 0; i < count; ++i) {
-    switch (source.ops.data[unsigned(i)].value) {
+    switch (apExistingFrustum.ops.data[unsigned(i)].value) {
     case 7:
     case 8: {
-      bool intersect = portal->BSOcclusionPlane_WithinFrustumFullTest(
-          source.planes[source.ops.data[unsigned(i + 1)].value]);
+      bool intersect = apPortal->BSOcclusionPlane_WithinFrustumFullTest(
+          apExistingFrustum.planes[apExistingFrustum.ops.data[unsigned(i + 1)].value]);
       ops.data[unsigned(i - opOffset)].value =
-          source.ops.data[unsigned(i)].value;
+          apExistingFrustum.ops.data[unsigned(i)].value;
       ++numOps;
       ops.data[unsigned(i - opOffset + 1)].value = numFrusta;
       ++numOps;
       const Frustum &original =
-          source.planes[source.ops.data[unsigned(i + 1)].value];
-      planes[unsigned(source.ops.data[unsigned(i + 1)].value - frustumOffset)] =
+          apExistingFrustum.planes[apExistingFrustum.ops.data[unsigned(i + 1)].value];
+      planes[unsigned(apExistingFrustum.ops.data[unsigned(i + 1)].value - frustumOffset)] =
           original;
       ++numFrusta;
-      if (intersect && portal->openEdges() == 15)
-        planes[unsigned(source.ops.data[unsigned(i + 1)].value - frustumOffset)]
+      if (intersect && apPortal->openEdges() == 15)
+        planes[unsigned(apExistingFrustum.ops.data[unsigned(i + 1)].value - frustumOffset)]
             .active = 0;
       ++i;
       break;
     }
     default:
       ops.data[unsigned(i - opOffset)].value =
-          source.ops.data[unsigned(i)].value;
+          apExistingFrustum.ops.data[unsigned(i)].value;
       ++numOps;
       break;
     }
@@ -1551,24 +1551,24 @@ struct BSCompoundFrustum
     void GetActivePlaneState(uint32_t* __restrict values);
 };
 
-void BSCompoundFrustum::GetActivePlaneState(uint32_t* __restrict values)
+void BSCompoundFrustum::GetActivePlaneState(uint32_t* __restrict apPlaneState)
 {
     uint32_t limit = iFreePlane;
-    values[0] = kViewFrustum_m_uiActivePlanes;
+    apPlaneState[0] = kViewFrustum_m_uiActivePlanes;
     if (kPlanes_iSize < limit)
         limit = kPlanes_iSize;
 
     BoneEntry* bone = kPlanes_pBuffer;
-    uint32_t* end = values + limit;
-    if (values != end)
+    uint32_t* end = apPlaneState + limit;
+    if (apPlaneState != end)
     {
         do
         {
             uint32_t boneValue = bone->value;
-            ++values;
+            ++apPlaneState;
             ++bone;
-            *values = boneValue;
-        } while (values != end);
+            *apPlaneState = boneValue;
+        } while (apPlaneState != end);
     }
 }
 }   // namespace ns_BSCompoundFrustum_GetActivePlaneState
@@ -1594,23 +1594,23 @@ struct BSCompoundFrustum
     void SetActivePlaneState(uint32_t* values);
 };
 
-void BSCompoundFrustum::SetActivePlaneState(uint32_t* values)
+void BSCompoundFrustum::SetActivePlaneState(uint32_t* apPlaneState)
 {
     uint32_t limit = iFreePlane;
-    kViewFrustum_m_uiActivePlanes = values[0];
+    kViewFrustum_m_uiActivePlanes = apPlaneState[0];
     if (kPlanes_iSize < limit)
         limit = kPlanes_iSize;
 
     BoneEntry* bone = kPlanes_pBuffer;
-    uint32_t* end = values + limit;
-    if (values != end)
+    uint32_t* end = apPlaneState + limit;
+    if (apPlaneState != end)
     {
         do
         {
-            ++values;
-            bone->value = *values;
+            ++apPlaneState;
+            bone->value = *apPlaneState;
             ++bone;
-        } while (values != end);
+        } while (apPlaneState != end);
     }
 }
 }   // namespace ns_BSCompoundFrustum_SetActivePlaneState
@@ -1882,10 +1882,10 @@ struct BSCompoundFrustum_FunctionOpArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSCompoundFrustum_FunctionOpArray::Clear(bool freeMemory)
+void BSCompoundFrustum_FunctionOpArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1903,10 +1903,10 @@ struct NiFrustumPlanesArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiFrustumPlanesArray::Clear(bool freeMemory)
+void NiFrustumPlanesArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1990,9 +1990,9 @@ struct BSOcclusionPlane
 };
 
 // Returns the item at the index.
-void* BSOcclusionPlane::BSOcclusionPlane_GetLinkedPlane(int32_t index) const
+void* BSOcclusionPlane::BSOcclusionPlane_GetLinkedPlane(int32_t akConnection) const
 {
-    return items[index];
+    return items[akConnection];
 }
 }   // namespace ns_BSOcclusionPlane_GetLinkedPlane
 
@@ -2070,24 +2070,24 @@ struct BSCompoundFrustum_FunctionOpArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSCompoundFrustum_FunctionOpArray::SetSize(uint32_t newSize)
+bool BSCompoundFrustum_FunctionOpArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 12  /* sizeof(BSCompoundFrustum::FunctionOp) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BSCompoundFrustum::FunctionOp) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(BSCompoundFrustum::FunctionOp) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BSCompoundFrustum::FunctionOp) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -2110,29 +2110,29 @@ struct NiFrustumPlanesArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool NiFrustumPlanesArray::SetSize(uint32_t newSize)
+bool NiFrustumPlanesArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 112  /* sizeof(NiFrustumPlanes) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 112  /* sizeof(NiFrustumPlanes) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 112  /* sizeof(NiFrustumPlanes) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 112  /* sizeof(NiFrustumPlanes) */);
         }
         if (result) {
-            BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+            BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

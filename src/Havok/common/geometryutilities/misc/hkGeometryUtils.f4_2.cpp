@@ -47,7 +47,7 @@ public:
                           int material);
 };
 
-void hkGeometryUtils::createBox(const hkVector4f& center, const hkVector4f& halfExtents, hkGeometry* geometryOut,
+void hkGeometryUtils::createBox(const hkVector4f& center, const hkVector4f& halfExtents, hkGeometry* geomOut,
                                 int material)
 {
     hkAabb aabb;
@@ -61,7 +61,7 @@ void hkGeometryUtils::createBox(const hkVector4f& center, const hkVector4f& half
 
     hkgpConvexHull hull;
     hull.build(vertices, 8);
-    hull.generateGeometry(hkgpConvexHull::SOURCE_VERTICES, *geometryOut, material, true);
+    hull.generateGeometry(hkgpConvexHull::SOURCE_VERTICES, *geomOut, material, true);
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

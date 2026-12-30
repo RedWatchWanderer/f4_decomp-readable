@@ -102,11 +102,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x14251ade0
-bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>& triangles) {
+bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>& arRetTriangles) {
     const unsigned extra = GetNodeMap().count;
-    const unsigned previous = triangles.size;
-    if (previous + extra > triangles.capacity) triangles.SetAllocSize(previous + extra);
-    SearchedTriangleVisitor visitor = { triangles };
+    const unsigned previous = arRetTriangles.size;
+    if (previous + extra > arRetTriangles.capacity) arRetTriangles.SetAllocSize(previous + extra);
+    SearchedTriangleVisitor visitor = { arRetTriangles };
     GetNodeMap().ForEach(visitor);
     return true;
 }
@@ -155,12 +155,12 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, Object2* apArg3)
+uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, Object2* apNode)
 {
     StackObj20 tmp;
     Object3* value = apArg1->m0;
-    void* value2 = apArg3->m8;
-    unsigned short value3 = apArg3->m10;
+    void* value2 = apNode->m8;
+    unsigned short value3 = apNode->m10;
     uint32_t value4 = value->m10;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = value;
@@ -216,7 +216,7 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* apArg2)
+int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* aP0)
 {
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -224,8 +224,8 @@ int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* apArg2)
     unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, apArg1->m10, 0x10);
     if (result != -1)
     {
-        void* __restrict value = apArg2->m0;
-        unsigned short value2 = apArg2->m8;
+        void* __restrict value = aP0->m0;
+        unsigned short value2 = aP0->m8;
         Object3* dst = (Object3*)((uint8_t*)apArg1->m8 + (((uint64_t)result) << 4));
         if (dst != 0)
         {
@@ -245,13 +245,13 @@ struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 void BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Makes room for `extra` more 16-byte items in a scrap-heap array (BSTArrayBase_SetAllocSize) when its capacity is too small.
-void AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator(Array* array, uint32_t extra)
+void AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator(Array* arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array->size + extra;
-    uint32_t capacity = array->capacity;
+    uint32_t needed = arArray->size + auiNumToAdd;
+    uint32_t capacity = arArray->capacity;
     if (needed > capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-        BSTArrayBase_SetAllocSize(array, functor, capacity, needed, 0x10);
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(arArray);
+        BSTArrayBase_SetAllocSize(arArray, functor, capacity, needed, 0x10);
     }
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator
@@ -448,11 +448,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize
 

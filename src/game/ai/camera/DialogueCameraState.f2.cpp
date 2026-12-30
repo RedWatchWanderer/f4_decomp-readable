@@ -509,11 +509,11 @@ void DialogueCameraState::GetRotation(NiQuaternion& arRotation) const
     kDirection.UnitizeGetLength();
     NiPoint3 kRight = UnitCross(kUp, kDirection);
     NiPoint3 kNormal = UnitCross(kDirection, kRight);
-    NiMatrix3 dialogueCameraRot(kRight, -kDirection, kNormal);
-    NiMatrix3 resultRot;
-    resultRot.FromEulerAnglesZXY(CamRotation.z + FreeRotation.x, CamRotation.x + FreeRotation.y, CamRotation.y);
-    dialogueCameraRot = dialogueCameraRot * resultRot;
-    arRotation.FromRotation(dialogueCameraRot);
+    NiMatrix3 resultRot(kRight, -kDirection, kNormal);
+    NiMatrix3 dialogueCameraRot;
+    dialogueCameraRot.FromEulerAnglesZXY(CamRotation.z + FreeRotation.x, CamRotation.x + FreeRotation.y, CamRotation.y);
+    resultRot = resultRot * dialogueCameraRot;
+    arRotation.FromRotation(resultRot);
 }
 }   // namespace ns_DialogueCameraState_GetRotation
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

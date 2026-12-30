@@ -579,44 +579,44 @@ private:
 void hkbSenseHandleModifier::senseInRigidBodies(const hkVector4f &sensorPosWS, float minDistance, float maxDistance, const hkbContext &context) {
   hkbPhysicsInterface *physicsInterface = context.getPhysicsInterface();
   if (physicsInterface) {
-    hkArray<hkReferencedObject *> rigidBodies;
+    hkArray<hkReferencedObject *> rigidBodiesArray;
     switch (m_sensingMode) {
     case 3:
       if (context.m_character) {
         const hkbRagdollInterface *ragdoll = context.m_character->m_ragdollInterface;
         if (ragdoll)
-          hkbRagdollUtils::getRigidBodiesInRagdoll(physicsInterface, ragdoll, m_collisionFilterInfo, rigidBodies, true);
+          hkbRagdollUtils::getRigidBodiesInRagdoll(physicsInterface, ragdoll, m_collisionFilterInfo, rigidBodiesArray, true);
       }
       break;
     case 4:
       if (m_handleIn && m_handleIn->m_character) {
         const hkbRagdollInterface *ragdoll = m_handleIn->m_character->m_ragdollInterface;
         if (ragdoll)
-          hkbRagdollUtils::getRigidBodiesInRagdoll(physicsInterface, ragdoll, m_collisionFilterInfo, rigidBodies, true);
+          hkbRagdollUtils::getRigidBodiesInRagdoll(physicsInterface, ragdoll, m_collisionFilterInfo, rigidBodiesArray, true);
       }
       break;
     case 5:
       if (m_handleIn) {
         hkReferencedObject *rb = m_handleIn->m_rigidBody;
         if (rb)
-          rigidBodies.pushBack(rb);
+          rigidBodiesArray.pushBack(rb);
       }
       break;
     default:
-      context.m_character->getNearbyBodies(sensorPosWS, maxDistance, physicsInterface, rigidBodies, m_collisionFilterInfo, m_sensingMode == 1, m_sensingMode == 2);
+      context.m_character->getNearbyBodies(sensorPosWS, maxDistance, physicsInterface, rigidBodiesArray, m_collisionFilterInfo, m_sensingMode == 1, m_sensingMode == 2);
       break;
     }
     if (name() && hkString_strLen(name()) > 0) {
       hkbClosestLocalFrameCollector collector(name());
       collector.setMinimumDistance(minDistance);
-      for (int i = 0; i < rigidBodies.getSize(); i++) {
-        hkReferencedObject *rb = rigidBodies[i];
+      for (int i = 0; i < rigidBodiesArray.getSize(); i++) {
+        hkReferencedObject *rb = rigidBodiesArray[i];
         if (rb) {
-          hkQsTransformf transform;
-          physicsInterface->getTransform(rb, transform);
+          hkQsTransformf rigidBodyTransform;
+          physicsInterface->getTransform(rb, rigidBodyTransform);
           const hkLocalFrame *localFrame = physicsInterface->getFrame(rb);
           hkVector4f localPos;
-          localPos.setTransformedInversePos(transform, sensorPosWS);
+          localPos.setTransformedInversePos(rigidBodyTransform, sensorPosWS);
           if (localFrame) {
             collector.setRigidBody(rb);
             localFrame->getNearby(localPos, maxDistance, collector);
@@ -630,12 +630,12 @@ void hkbSenseHandleModifier::senseInRigidBodies(const hkVector4f &sensorPosWS, f
     } else {
       float best = 3.40282e38f;
       hkReferencedObject *nearest = 0;
-      for (int i = 0; i < rigidBodies.getSize(); i++) {
-        hkReferencedObject *rb = rigidBodies[i];
+      for (int i = 0; i < rigidBodiesArray.getSize(); i++) {
+        hkReferencedObject *rb = rigidBodiesArray[i];
         if (rb) {
-          hkQsTransformf transform;
-          physicsInterface->getTransform(rb, transform);
-          float distance = sensorPosWS.distanceTo(transform.m_translation).getReal();
+          hkQsTransformf rigidBodyTransform;
+          physicsInterface->getTransform(rb, rigidBodyTransform);
+          float distance = sensorPosWS.distanceTo(rigidBodyTransform.m_translation).getReal();
           if (distance >= maxDistance || distance >= best)
             continue;
           best = distance;
@@ -649,10 +649,10 @@ void hkbSenseHandleModifier::senseInRigidBodies(const hkVector4f &sensorPosWS, f
     }
     if (m_handle.m_rigidBody) {
       physicsInterface->m_lock.lockSafe();
-      hkbCharacter *character;
-      physicsInterface->getCharacter(character, m_handle.m_rigidBody, 0x1400);
+      hkbCharacter *pv;
+      physicsInterface->getCharacter(pv, m_handle.m_rigidBody, 0x1400);
       physicsInterface->m_lock.unlockSafe();
-      m_handle.m_character = character;
+      m_handle.m_character = pv;
     }
   }
 }
@@ -740,16 +740,16 @@ private:
 };
 extern int hkString_strLen(const char *);
 
-void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, const hkVector4f &sensor,
+void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, const hkVector4f &sensorPosWS,
                    float minDistance, float maxDistance,
-                   const hkbContext &ctx) {
+                   const hkbContext &context) {
   hkArray<hkbCharacter *> characters;
   switch (modifier->m_sensingMode) {
   case 6:
-    ctx.m_character->getNearbyCharacters(maxDistance, characters);
+    context.m_character->getNearbyCharacters(maxDistance, characters);
     break;
   case 7: {
-    hkbCharacter *character = ctx.m_character;
+    hkbCharacter *character = context.m_character;
     characters.pushBack(character);
     break;
   }
@@ -762,7 +762,7 @@ void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, c
     hkbClosestLocalFrameCollector collector(modifier->name());
     collector.setMinimumDistance(minDistance);
     for (int i = 0; i < characters.getSize(); ++i)
-      modifier->senseInSkeleton(sensor, maxDistance, *characters[i], collector);
+      modifier->senseInSkeleton(sensorPosWS, maxDistance, *characters[i], collector);
     if (collector.m_handle.m_frame) {
       hkbHandle &out = modifier->m_handle;
       const hkbHandle &src = collector.m_handle;
@@ -778,7 +778,7 @@ void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, c
     for (int i = 0; i < characters.getSize(); ++i) {
       hkbCharacter *c = characters[i];
       float distance =
-          sensor.distanceTo(c->output->tracks->position()).getReal();
+          sensorPosWS.distanceTo(c->output->tracks->position()).getReal();
       if (distance >= best)
         continue;
       best = distance;
@@ -1327,22 +1327,22 @@ public:
 template <>
 hkArrayBase<hkbSenseHandleModifier::Range>&
 hkArrayBase<hkbSenseHandleModifier::Range>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkbSenseHandleModifier::Range>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkbSenseHandleModifier::Range>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbSenseHandleModifier::Range));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbSenseHandleModifier::Range));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

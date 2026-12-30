@@ -303,9 +303,9 @@ struct Object2
 
 extern "C" __declspec(dllimport) int __stdcall WSAAsyncSelect(void*, void*, int, int);
 
-void* hkBsdSocket_asyncSelect(Object* apArg1, Object2* apArg2, void* apArg3, int apArg4, int apArg5)
+void* hkBsdSocket_asyncSelect(Object* apArg1, Object2* apArg2, void* notificationHandle, int message, int events)
 {
-    if ((WSAAsyncSelect(apArg1->m40, apArg3, apArg4, ((apArg5 & 0xc) * 4) | (apArg5 & 3))) != 0)
+    if ((WSAAsyncSelect(apArg1->m40, notificationHandle, message, ((events & 0xc) * 4) | (events & 3))) != 0)
     {
         apArg2->m0 = 1;
         return apArg2;
@@ -343,16 +343,16 @@ extern void* imp_getsockname;
 extern void* imp_ntohs;
 
 
-void hkBsdSocket_getAddress(const hkBsdSocket* info, void* arg, uint32_t* outPort)
+void hkBsdSocket_getAddress(const hkBsdSocket* info, void* hostOut, uint32_t* portOut)
 {
-    ((void (*)(void*))hkSocket_s_platformGetAddressString)(arg);
+    ((void (*)(void*))hkSocket_s_platformGetAddressString)(hostOut);
 
-    struct sockaddr_in addr;
+    struct sockaddr_in sa;
     int addrLen = 16;
-    if (((int (*)(uint64_t, struct sockaddr*, int*))imp_getsockname)(info->m_socket, (struct sockaddr*)&addr, &addrLen) != -1)
+    if (((int (*)(uint64_t, struct sockaddr*, int*))imp_getsockname)(info->m_socket, (struct sockaddr*)&sa, &addrLen) != -1)
     {
-        uint16_t port = ((uint16_t (*)(uint16_t))imp_ntohs)(*(uint16_t*)((char*)&addr + 2));
-        *outPort = port;
+        uint16_t port = ((uint16_t (*)(uint16_t))imp_ntohs)(*(uint16_t*)((char*)&sa + 2));
+        *portOut = port;
     }
 }
 }   // namespace ns_hkBsdSocket_getAddress
@@ -415,19 +415,19 @@ void hkErrStream_dtor(void* stream);
 
 void hkBsdNetworkInit()  // src: PC_PDB_2019 0x141a60e20
 {
-    unsigned char stream[32];
-    char assertBuffer[512];
-    unsigned char startupData[408];
+    unsigned char ostr[32];
+    char assertBuf[512];
+    unsigned char wsaData[408];
 
     if (g_defaultPlatformInitOnce == 0)
     {
-        if (WSAStartup(0x202, startupData) == -1)
+        if (WSAStartup(0x202, wsaData) == -1)
         {
-            hkErrStream_ctor(stream, assertBuffer, 512);
-            hkOstream_operator_shl_char_2(stream, str_Windows_WSAStartup_failed_with_error);
-            if (hkError_messageError(0x321825f8, assertBuffer, str_System_Io_Platform_Bsd_hkBsdSocket_cpp, 0x53) != 0)
+            hkErrStream_ctor(ostr, assertBuf, 512);
+            hkOstream_operator_shl_char_2(ostr, str_Windows_WSAStartup_failed_with_error);
+            if (hkError_messageError(0x321825f8, assertBuf, str_System_Io_Platform_Bsd_hkBsdSocket_cpp, 0x53) != 0)
                 __debugbreak();
-            hkErrStream_dtor(stream);
+            hkErrStream_dtor(ostr);
         }
         g_defaultPlatformInitOnce = 1;
     }
@@ -460,9 +460,9 @@ struct CharClass {
     bool isDigit;
 };
 
-CharClass* hkIsDigit(CharClass* self, uint32_t ch)
+CharClass* hkIsDigit(CharClass* self, uint32_t c)
 {
-    self->isDigit = (uint32_t)(ch - 0x30) <= 9;
+    self->isDigit = (uint32_t)(c - 0x30) <= 9;
     return self;
 }
 }   // namespace ns_hkIsDigit

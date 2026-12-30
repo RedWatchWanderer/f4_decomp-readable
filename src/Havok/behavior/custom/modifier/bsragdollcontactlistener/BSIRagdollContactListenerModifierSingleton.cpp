@@ -17,11 +17,11 @@ public:
 extern Listener* BSIRagdollContactListenerModifierSingleton_pInstanceS;
 
 // src: reasoned; forwards to slot 1 of the global listener when there is one. Name unknown.
-void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void* a, void* b, bool flag)
+void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void* arContext, void* arListener, bool abAttach)
 {
     Listener* listener = BSIRagdollContactListenerModifierSingleton_pInstanceS;
     if (listener) {
-        listener->Slot01(a, b, flag);
+        listener->Slot01(arContext, arListener, abAttach);
     }
 }
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment
@@ -37,10 +37,10 @@ struct Interface
 
 extern Interface* BSIRagdollContactListenerModifierSingleton_pInstanceS;
 
-bool BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide(uint32_t first, uint32_t second)
+bool BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide(uint32_t uiCollisionFilerInfoA, uint32_t uiCollisionFilerInfoB)
 {
     Interface* object = BSIRagdollContactListenerModifierSingleton_pInstanceS;
-    return object == NULL || object->unknown010(first, second);
+    return object == NULL || object->unknown010(uiCollisionFilerInfoA, uiCollisionFilerInfoB);
 }
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide
 

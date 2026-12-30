@@ -68,10 +68,10 @@ class TESFile;
 bool TESFile_GetChunkData_uint(TESFile* file, void* destination, uint32_t maxSize);
 
 // src: BGSImpactData and BGSTextureSet load their DecalData from a 36-byte chunk.
-bool LoadDecalData(DecalData& decal, TESFile* file)
+bool LoadDecalData(DecalData& decal, TESFile* apFile)
 {
     const uint32_t decalDataSize = 36;
-    return TESFile_GetChunkData_uint(file, &decal, decalDataSize);
+    return TESFile_GetChunkData_uint(apFile, &decal, decalDataSize);
 }
 
 // @f4 0x1429d0be0

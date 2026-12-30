@@ -3181,17 +3181,17 @@ class TextMeshProvider {
 };
 
 // src: PC_PDB_2019 0x14246ffc0
-bool TextMeshProvider::generateNullVectorMesh(VertexOutput* output)
+bool TextMeshProvider::generateNullVectorMesh(VertexOutput* verOut)
 {
-    VectorVertex vertex = {0, 0, 0, 0};
-    uint16_t indices[3];
-    indices[0] = indices[1] = indices[2] = 0;
-    VertexOutput::Fill fill = {1, 3, &Scaleform_Render_VertexXY16iCF32_Format, nullptr, nullptr};
-    if (!output->BeginOutput(&fill, 1, Scaleform_Render_Matrix2x4_float_Identity))
+    VectorVertex ver = {0, 0, 0, 0};
+    uint16_t tri[3];
+    tri[0] = tri[1] = tri[2] = 0;
+    VertexOutput::Fill vfill = {1, 3, &Scaleform_Render_VertexXY16iCF32_Format, nullptr, nullptr};
+    if (!verOut->BeginOutput(&vfill, 1, Scaleform_Render_Matrix2x4_float_Identity))
         return false;
-    output->SetVertices(0, 0, &vertex, 1);
-    output->SetIndices(0, 0, indices, 3);
-    output->EndOutput();
+    verOut->SetVertices(0, 0, &ver, 1);
+    verOut->SetIndices(0, 0, tri, 3);
+    verOut->EndOutput();
     return true;
 }
 
@@ -3242,17 +3242,17 @@ class TextMeshProvider {
 };
 
 // src: PC_PDB_2019 0x1424700a0
-bool TextMeshProvider::generateNullVectorMesh(VertexOutput* output)
+bool TextMeshProvider::generateNullVectorMesh(VertexOutput* verOut)
 {
-    VectorVertex vertex = {0, 0, 0, 0};
-    uint16_t indices[3];
-    indices[0] = indices[1] = indices[2] = 0;
-    VertexOutput::Fill fill = {1, 3, &Scaleform_Render_VertexXY16iCF32_Format, nullptr, nullptr};
-    if (!output->BeginOutput(&fill, 1, Scaleform_Render_Matrix2x4_float_Identity))
+    VectorVertex ver = {0, 0, 0, 0};
+    uint16_t tri[3];
+    tri[0] = tri[1] = tri[2] = 0;
+    VertexOutput::Fill vfill = {1, 3, &Scaleform_Render_VertexXY16iCF32_Format, nullptr, nullptr};
+    if (!verOut->BeginOutput(&vfill, 1, Scaleform_Render_Matrix2x4_float_Identity))
         return false;
-    output->SetVertices(0, 0, &vertex, 1);
-    output->SetIndices(0, 0, indices, 3);
-    output->EndOutput();
+    verOut->SetVertices(0, 0, &ver, 1);
+    verOut->SetIndices(0, 0, tri, 3);
+    verOut->EndOutput();
     return true;
 }
 
@@ -5457,16 +5457,16 @@ public:
 void TextMeshProvider::setMeshData(TessBase *tess, VertexOutput *verOut,
                                    const unsigned long *colors,
                                    VertexCountType &verCount) {
-  TessMesh mesh;
-  TessVertex vertices[64];
-  MeshVertex output[64];
-  unsigned short indices[64 * 3];
-  tess->GetMesh(0, &mesh);
+  TessMesh tessMesh;
+  TessVertex tessVer[64];
+  MeshVertex vertices[64];
+  unsigned short tri[64 * 3];
+  tess->GetMesh(0, &tessMesh);
   unsigned count;
-  while ((count = tess->GetVertices(&mesh, vertices, 64)) != 0) {
+  while ((count = tess->GetVertices(&tessMesh, tessVer, 64)) != 0) {
     for (unsigned i = 0; i < count; ++i) {
-      const TessVertex &v = vertices[i];
-      MeshVertex &out = output[i];
+      const TessVertex &v = tessVer[i];
+      MeshVertex &out = vertices[i];
       out.x = (short)floorf(v.x < 0 ? v.x - 0.5f : v.x + 0.5f);
       out.y = (short)floorf(v.y < 0 ? v.y - 0.5f : v.y + 0.5f);
       if (v.flags & 16)
@@ -5477,7 +5477,7 @@ void TextMeshProvider::setMeshData(TessBase *tess, VertexOutput *verOut,
       out.factor = Scaleform_Render_Factors[v.flags & 3];
       out.weight = Scaleform_Render_Factors[(v.flags >> 2) & 3];
     }
-    verOut->SetVertices(0, verCount.vertices, output, count);
+    verOut->SetVertices(0, verCount.vertices, vertices, count);
     verCount.vertices += count;
   }
   unsigned i = 0;
@@ -5488,8 +5488,8 @@ void TextMeshProvider::setMeshData(TessBase *tess, VertexOutput *verOut,
       n = total - i;
     if (!n)
       break;
-    tess->GetTrianglesI16(0, indices, i, n);
-    verOut->SetIndices(0, verCount.triangles * 3, indices, n * 3);
+    tess->GetTrianglesI16(0, tri, i, n);
+    verOut->SetIndices(0, verCount.triangles * 3, tri, n * 3);
     verCount.triangles += n;
     i += n;
   }

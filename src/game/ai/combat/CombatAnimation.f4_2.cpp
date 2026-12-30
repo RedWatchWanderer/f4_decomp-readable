@@ -321,11 +321,11 @@ public:
 bool CombatAnimation::LoadClipData()
 {
     if (eState == STATE_NONE) {
-        AnimationSystemUtils::UtilsClipData clipData;
+        AnimationSystemUtils::UtilsClipData utilClipData;
         const TESObjectREFR& ref = *ActionData.spRef;
-        eState = AnimationSystemUtils::GetClipInfoFromEvent(ref, ActionData.AnimEvent, clipData) ? STATE_LOADED : STATE_FAILED;
+        eState = AnimationSystemUtils::GetClipInfoFromEvent(ref, ActionData.AnimEvent, utilClipData) ? STATE_LOADED : STATE_FAILED;
         if (eState == STATE_LOADED) {
-            ClipData.Add(clipData);
+            ClipData.Add(utilClipData);
         }
     }
     return eState != STATE_FAILED;

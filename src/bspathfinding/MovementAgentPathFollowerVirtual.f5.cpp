@@ -227,10 +227,10 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
                     const BSPathingGoal &rGoal = spRequest->Goal;
                     eulerAngles.z = rGoal.GetZAngle(rGoal.Location.Location, currentActorOrientation.z);
                   }
-                  ScopedPathingLocation warpLoc(spPath->GetVirtualNode(uiNodeIndex).Location);
+                  ScopedPathingLocation pathingLoc(spPath->GetVirtualNode(uiNodeIndex).Location);
                   if (spRequest && (spRequest->ActorAttributes.ucTraversalFlags & 8))
-                    warpLoc.Location.z += spRequest->ActorAttributes.fFloatHeight;
-                  pInterface->WarpToLocation(warpLoc, eulerAngles);
+                    pathingLoc.Location.z += spRequest->ActorAttributes.fFloatHeight;
+                  pInterface->WarpToLocation(pathingLoc, eulerAngles);
                   BSTSmartPointer<MovementMessage> spactionAtNode;
                   if (spPath->GetVirtualNode(uiNodeIndex).GetActionAtNode(spactionAtNode))
                     pInterface->PostMessage(spactionAtNode);
@@ -241,20 +241,20 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
             } else {
               float fInvLength = 1.0f / fLength;
               fNodeParameter += fInvLength * fDistance;
-              ScopedPathingLocation pathingLoc;
+              ScopedPathingLocation warpLoc;
               float fNode = (float)uiNodeIndex;
-              bool bValid = spPath->ComputeApproxLocationForParameter(fNode + fNodeParameter, pathingLoc);
+              bool bValid = spPath->ComputeApproxLocationForParameter(fNode + fNodeParameter, warpLoc);
               if (bReachesGoal && !((spRequest->Goal.Location.uiFlags & 2u) > 0)) {
                 float fStep = fInvLength * real_41200000;
                 bool bAtNodeEnd = false;
                 while (!bAtNodeEnd && bValid &&
-                       !BSPathingLocation_IsCloseTo(&pathingLoc, spRequest->Goal.Location, spRequest->Goal.fGoalRadius)) {
+                       !BSPathingLocation_IsCloseTo(&warpLoc, spRequest->Goal.Location, spRequest->Goal.fGoalRadius)) {
                   fNodeParameter += fStep;
                   if (fNodeParameter >= 1.0f) {
                     fNodeParameter = 1.0f;
                     bAtNodeEnd = true;
                   }
-                  bValid = spPath->ComputeApproxLocationForParameter(fNode + fNodeParameter, pathingLoc);
+                  bValid = spPath->ComputeApproxLocationForParameter(fNode + fNodeParameter, warpLoc);
                 }
               }
               if (bValid) {
@@ -270,11 +270,11 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
                   eulerAngles.x = 0.0f;
                 }
                 if (spRequest && (spRequest->ActorAttributes.ucTraversalFlags & 8))
-                  pathingLoc.Location.z += spRequest->ActorAttributes.fFloatHeight;
+                  warpLoc.Location.z += spRequest->ActorAttributes.fFloatHeight;
                 if (pRegisterInterface) {
                   IMovementMessageInterface *pInterface = pRegisterInterface->QueryInterface<IMovementMessageInterface>();
                   if (pInterface)
-                    pInterface->WarpToLocation(pathingLoc, eulerAngles);
+                    pInterface->WarpToLocation(warpLoc, eulerAngles);
                 }
               }
               fDistance = 0.0f;

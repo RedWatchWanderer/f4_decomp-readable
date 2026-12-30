@@ -42,10 +42,10 @@ struct NiExtraData
 };
 
 // Copies this entry's pointer into another entry.  src: reasoned name
-void* NiExtraData::CopyMembers(NiExtraData* dest, void* container)
+void* NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
 {
-    NiObject_CopyMembers(this, dest, container);
-    return BSFixedString_operator_assign(&dest->m_kName, &m_kName);
+    NiObject_CopyMembers(this, pDest, kCloning);
+    return BSFixedString_operator_assign(&pDest->m_kName, &m_kName);
 }
 }   // namespace ns_NiExtraData_CopyMembers
 
@@ -67,10 +67,10 @@ public:
 };
 
 // Reads the object, then the extra data's name.  src: modding community (F4SE 0.6.23, Internal_LoadBinary)
-void NiExtraData::LoadBinary(NiStream& stream)
+void NiExtraData::LoadBinary(NiStream& kStream)
 {
-    NiObject_LoadBinary(this, stream);
-    NiStream_LoadFixedString(&stream, &name);
+    NiObject_LoadBinary(this, kStream);
+    NiStream_LoadFixedString(&kStream, &name);
 }
 }   // namespace ns_NiExtraData_LoadBinary
 
@@ -185,11 +185,11 @@ public:
     BSFixedString name;
 };
 
-bool NiExtraData::NiExtraData_RegisterStreamables(NiStream& stream)
+bool NiExtraData::NiExtraData_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiObject::NiObject_RegisterStreamables(stream))
+    if (!NiObject::NiObject_RegisterStreamables(kStream))
         return false;
-    return stream.RegisterFixedString(name) != 0;
+    return kStream.RegisterFixedString(name) != 0;
 }
 }   // namespace ns_NiExtraData_RegisterStreamables
 
@@ -211,10 +211,10 @@ public:
 };
 
 // Writes the object, then the extra data's name.  src: modding community (F4SE 0.6.23, Internal_SaveBinary)
-void NiExtraData::SaveBinary(NiStream& stream)
+void NiExtraData::SaveBinary(NiStream& kStream)
 {
-    NiObject_SaveBinary(this, stream);
-    NiStream_SaveFixedString(&stream, &name);
+    NiObject_SaveBinary(this, kStream);
+    NiStream_SaveFixedString(&kStream, &name);
 }
 }   // namespace ns_NiExtraData_SaveBinary
 
@@ -308,11 +308,11 @@ public:
     BSFixedString name;
 };
 
-bool NiExtraData::NiExtraData_IsEqual(NiObject* object)
+bool NiExtraData::NiExtraData_IsEqual(NiObject* pObject)
 {
-    if (!NiObject::NiObject_IsEqual(object))
+    if (!NiObject::NiObject_IsEqual(pObject))
         return false;
-    if (name != static_cast<NiExtraData*>(object)->name)
+    if (name != static_cast<NiExtraData*>(pObject)->name)
         return false;
     return true;
 }
@@ -360,12 +360,12 @@ void NiObject_ctor();
 void BSFixedString_ctor(void*);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-NiExtraData* NiExtraData_ctor_BSFixedString(NiExtraData* apThis, unsigned __int64 auiArg1)
+NiExtraData* NiExtraData_ctor_BSFixedString(NiExtraData* apThis, unsigned __int64 kName)
 {
 	NiObject_ctor();
 	apThis->pVtable = NiExtraData_vftable;
 	BSFixedString_ctor(&apThis->k10);
-	BSFixedString_operator_assign(&apThis->k10, auiArg1);
+	BSFixedString_operator_assign(&apThis->k10, kName);
 	return apThis;
 }
 }   // namespace ns_NiExtraData_ctor_BSFixedString
@@ -557,12 +557,12 @@ public:
     BSReadWriteLock Lock;   // 0x18
 };
 
-bool NiExtraDataContainer::NiExtraDataContainer_Remove(uint32_t count)
+bool NiExtraDataContainer::NiExtraDataContainer_Remove(uint32_t auiIndex)
 {
     BSAutoWriteLock_141b96980 guard(&Lock);
-    bool result = count < ExtraA_iSize;
+    bool result = auiIndex < ExtraA_iSize;
     if (result)
-        BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(count, 1);
+        BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(auiIndex, 1);
     return result;
 }
 }   // namespace ns_NiExtraDataContainer_Remove
@@ -602,10 +602,10 @@ public:
     BSReadWriteLock lock;   // 18
 };
 
-bool LockedCollection141b96aa0::Remove(LockedItem* item)
+bool LockedCollection141b96aa0::Remove(LockedItem* arKey)
 {
     BSAutoWriteLock guard(&lock);
-    int index = NiExtraDataContainer_FindIndex(item);
+    int index = NiExtraDataContainer_FindIndex(arKey);
     bool found = index >= 0;
     if (found)
         BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(index, 1);
@@ -712,12 +712,12 @@ struct NiExtraDataContainer {
 };
 
 // Passes the message to every active listener under the write lock.
-void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* message) {
+void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* arStream) {
     WriteLockScope scope = {&Lock};
     scope.lock->BSReadWriteLock_LockForRead();
     for (MessageListener*& listener : listeners) {
         if (listener && listener->IsActive())
-            listener->Apply(message);
+            listener->Apply(arStream);
     }
     scope.Unlock();
 
@@ -783,13 +783,13 @@ struct NiExtraDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiExtraDataNiPtrArray::Add(const NiPointer<NiExtraData>& item)
+uint32_t NiExtraDataNiPtrArray::Add(const NiPointer<NiExtraData>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiExtraData>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiExtraData>*>(data)[index]) NiPointer<NiExtraData>(item);
+        new (&static_cast<NiPointer<NiExtraData>*>(data)[index]) NiPointer<NiExtraData>(aValue);
     }
     return index;
 }
@@ -805,9 +805,9 @@ struct NiPointerNiExtraDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerNiExtraDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerNiExtraDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<NiExtraData>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<NiExtraData>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_MoveItems
 
@@ -835,15 +835,15 @@ struct PointerArray_141b971e0 : public BSTArrayHeapAllocator, public BSTArrayBas
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray_141b971e0::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(uint32_t a_index, uint32_t a_count)
+void PointerArray_141b971e0::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast
 
@@ -858,11 +858,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize
 

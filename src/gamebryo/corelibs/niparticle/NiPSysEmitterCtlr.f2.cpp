@@ -87,24 +87,24 @@ public:
     void NiPSysModifierCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);
 };
 
-void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg)
+void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* pkDest, void* kCloning)
 {
-    NiPSysModifierCtlr_CopyMembers(dst, arg);
+    NiPSysModifierCtlr_CopyMembers(pkDest, kCloning);
     if (source)
     {
-        NiInterpolator* newRef = source->Get(arg);
-        NiInterpolator* old = dst->m_spEmitterActiveInterpolator;
+        NiInterpolator* newRef = source->Get(kCloning);
+        NiInterpolator* old = pkDest->m_spEmitterActiveInterpolator;
         if (old != newRef)
         {
             if (newRef)
                 _InterlockedIncrement(&newRef->refCount);
-            dst->m_spEmitterActiveInterpolator = newRef;
+            pkDest->m_spEmitterActiveInterpolator = newRef;
             if (old && AtomicDecrement(&old->refCount) == 0)
                 old->Destroy();
         }
     }
-    if (!(dst->flags & 6) && 0.0f == dst->m_fPhase)
-        dst->m_fPhase = (float)imp_rand() * real_38000100 * real_42c80000;
+    if (!(pkDest->flags & 6) && 0.0f == pkDest->m_fPhase)
+        pkDest->m_fPhase = (float)imp_rand() * real_38000100 * real_42c80000;
 }
 }   // namespace ns_NiPSysEmitterCtlr_CopyMembers
 

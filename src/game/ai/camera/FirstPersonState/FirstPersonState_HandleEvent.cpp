@@ -124,9 +124,9 @@ __forceinline static void NotifyThirdPerson(BSFixedString const& name)
 }
 
 // src: PC_PDB_2019 0x141243ea0
-void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
+void FirstPersonState::HandleEvent(ButtonEvent const* apEvent) throw()
 {
-    if (0.0f != event->fValue && 0.0f == event->fHeldDownSecs)
+    if (0.0f != apEvent->fValue && 0.0f == apEvent->fHeldDownSecs)
     {
         if (!(UserEvents_QZoomOut_local_static_guard & 1))
         {
@@ -134,7 +134,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
             new (&UserEvents_QZoomOut_ZoomOutStr) BSFixedString(str_ZoomOut);
             atexit(&atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
-        if (event->getName()->pData == UserEvents_QZoomOut_ZoomOutStr.pData)
+        if (apEvent->getName()->pData == UserEvents_QZoomOut_ZoomOutStr.pData)
         {
             camera->Force3rdPerson();
             Set3rdPersonSittingValues();
@@ -149,13 +149,13 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
         new (&UserEvents_QTogglePOV_TogglePOVStr) BSFixedString(str_TogglePOV);
         atexit(&atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
-    if (event->getName()->pData != UserEvents_QTogglePOV_TogglePOVStr.pData)
+    if (apEvent->getName()->pData != UserEvents_QTogglePOV_TogglePOVStr.pData)
         goto done;
 
     if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_bVanityModeEnabled)
         goto done;
 
-    if ((0.0f != event->fValue && 0.0f == event->fHeldDownSecs) || !povFlag)
+    if ((0.0f != apEvent->fValue && 0.0f == apEvent->fHeldDownSecs) || !povFlag)
         povFlag = true;
     if (!povFlag)
         goto checkFlag;
@@ -167,12 +167,12 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     if (BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason != 0)
         goto checkFlag;
 
-    if (0.0f == event->fValue && fTogglePOVDelay_uValue_str <= event->fHeldDownSecs)
+    if (0.0f == apEvent->fValue && fTogglePOVDelay_uValue_str <= apEvent->fHeldDownSecs)
     {
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetDialogueCameraAllow1stP(true);
         camera->Set3rdPerson();
     }
-    else if (0.0f != event->fValue && f1st3rdSwitchDelay_G_uValue_str <= event->fHeldDownSecs)
+    else if (0.0f != apEvent->fValue && f1st3rdSwitchDelay_G_uValue_str <= apEvent->fHeldDownSecs)
     {
         camera->Force3rdPerson();
     }
@@ -185,9 +185,9 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     NotifyThirdPerson(BSFixedString(str_ThirdPersonEntered));
 
 checkFlag:
-    if (0.0f == event->fValue && 0.0f <= event->fHeldDownSecs)
+    if (0.0f == apEvent->fValue && 0.0f <= apEvent->fHeldDownSecs)
         povFlag = false;
 
 done:
-    event->result = 2;
+    apEvent->result = 2;
 }

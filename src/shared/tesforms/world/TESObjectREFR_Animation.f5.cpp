@@ -332,23 +332,23 @@ namespace
 
 // Plays the sounds named by a sequence's text keys whose times were crossed
 // since the last scaled time, and reports whether the sequence has finished.
-bool PlaySequenceSounds(NiControllerSequence* apSequence, TESObjectREFR* apRef)
+bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
 {
     bool bDone = false;
     bool bReverse = false;
 
-    if (apSequence != nullptr && apSequence->m_eState == NiControllerSequence::ACTIVE)
+    if (apSeq != nullptr && apSeq->m_eState == NiControllerSequence::ACTIVE)
     {
         NiAVObject* pkObject = apRef != nullptr ? apRef->Get3D() : nullptr;
-        float fStartTime = apSequence->m_fStartTime;
+        float fStartTime = apSeq->m_fStartTime;
         float fInvalidTime = real_ff7fffff;
-        float fLastScaledTime = apSequence->m_fLastScaledTime;
+        float fLastScaledTime = apSeq->m_fLastScaledTime;
 
         if (fStartTime != fInvalidTime && fLastScaledTime != fInvalidTime && fStartTime != fLastScaledTime && pkObject != nullptr)
         {
             bReverse = fStartTime > fLastScaledTime;
 
-            NiTextKeyExtraData* pkTextKeys = apSequence->m_spTextKeys;
+            NiTextKeyExtraData* pkTextKeys = apSeq->m_spTextKeys;
             unsigned int uiNumKeys = 0;
             NiTextKey* pkKeys;
             if (pkTextKeys != nullptr)
@@ -382,16 +382,16 @@ bool PlaySequenceSounds(NiControllerSequence* apSequence, TESObjectREFR* apRef)
                     continue;
 
                 uint64_t uiBufferSize = kText.QLength() + 1 - PlaySoundNoteLen;
-                MemoryManager::AutoScrapBuffer kBuffer(uiBufferSize, 8);
-                char* pcBuffer = static_cast<char*>(kBuffer.pPtr);
+                MemoryManager::AutoScrapBuffer tempBuf(uiBufferSize, 8);
+                char* pcBuffer = static_cast<char*>(tempBuf.pPtr);
                 const char* pcText = kText.QString();
                 strcpy_s(pcBuffer, uiBufferSize, pcText + PlaySoundNoteLen);
 
-                char* pcContext = nullptr;
-                char* pcSoundName = strtok_s(pcBuffer, " \t\r\n", &pcContext);
+                char* ptokContext = nullptr;
+                char* pcSoundName = strtok_s(pcBuffer, " \t\r\n", &ptokContext);
                 char* pcNodeName;
                 if (pcSoundName != nullptr)
-                    pcNodeName = strtok_s(nullptr, " \t\r\n", &pcContext);
+                    pcNodeName = strtok_s(nullptr, " \t\r\n", &ptokContext);
                 else
                     pcNodeName = nullptr;
 
@@ -409,22 +409,22 @@ bool PlaySequenceSounds(NiControllerSequence* apSequence, TESObjectREFR* apRef)
                         if (pkFoundObject != pkObject)
                             pkObject->m_uFlags |= 0x2000000000000ULL;
 
-                        BSSoundHandle kSoundHandle;
+                        BSSoundHandle soundHand;
                         float fDistance = BSAudioManager_QInstance()->GetListenerDistance(pkFoundObject->kWorldPosition);
-                        BSAudioManager_QInstance()->GetSoundHandle(kSoundHandle, *pkDescriptor, fDistance, 0x10, nullptr);
-                        kSoundHandle.SetObjectToFollow(pkFoundObject);
-                        kSoundHandle.Play();
+                        BSAudioManager_QInstance()->GetSoundHandle(soundHand, *pkDescriptor, fDistance, 0x10, nullptr);
+                        soundHand.SetObjectToFollow(pkFoundObject);
+                        soundHand.Play();
                     }
                 }
             }
         }
 
-        if (apSequence->m_eCycleType != NiTimeController::CYCLE_NONE)
+        if (apSeq->m_eCycleType != NiTimeController::CYCLE_NONE)
         {
             bDone = true;
-            if (fInvalidTime == apSequence->m_fOffset)
+            if (fInvalidTime == apSeq->m_fOffset)
                 bDone = false;
-            else if (apSequence->m_fLastScaledTime < apSequence->m_fEndKeyTime)
+            else if (apSeq->m_fLastScaledTime < apSeq->m_fEndKeyTime)
                 bDone = false;
         }
     }

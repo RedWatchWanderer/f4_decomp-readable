@@ -22,9 +22,9 @@ Owner* BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(Object* ob
 void BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MemoryManagement_RegisterSink(Object* object)
+void MemoryManagement_RegisterSink(Object* apSink)
 {
-    BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(object), object);
+    BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(apSink), apSink);
 }
 }   // namespace ns_MemoryManagement_RegisterSink
 
@@ -36,9 +36,9 @@ Owner* BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(Object* ob
 void BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MemoryManagement_UnregisterSink(Object* object)
+void MemoryManagement_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(object), object);
+    BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(apSink), apSink);
 }
 }   // namespace ns_MemoryManagement_UnregisterSink
 
@@ -273,21 +273,21 @@ struct MemoryManager
     bool MemoryManager_AllocateCompactable(void* target, uint64_t offset, uint64_t size, void* context, bool retry, bool force);
 };
 
-bool MemoryManager::MemoryManager_AllocateCompactable(void* target, uint64_t offset, uint64_t size, void* context, bool retry, bool force)
+bool MemoryManager::MemoryManager_AllocateCompactable(void* arResult, uint64_t auiSize, uint64_t auiAlignment, void* apCallback, bool abMustSucceed, bool abCompactBeforeExtend)
 {
     bool ok = false;
     if (unk438)
     {
         int32_t result = 0;
-        bool handled = false;
+        bool ballowSystemAlloc = false;
         bool reopened = false;
-        while (!(ok = CompactingStore_Store_AllocateAlign(unk438, 0, 0, target, (uint32_t)offset, (uint32_t)size, context, retry, force)) && retry)
+        while (!(ok = CompactingStore_Store_AllocateAlign(unk438, 0, 0, arResult, (uint32_t)auiSize, (uint32_t)auiAlignment, apCallback, abMustSucceed, abCompactBeforeExtend)) && abMustSucceed)
         {
             if (reopened)
             {
                 ThreadLocalSettings_bAllowCleanCompactingStoreST = false;
                 CompactingStore_Store_FlushBatchDeallocates(unk438);
-                result = MemoryManager_ProcessMemoryProblem(unk028, result, &handled, offset);
+                result = MemoryManager_ProcessMemoryProblem(unk028, result, &ballowSystemAlloc, auiSize);
                 ThreadLocalSettings_bAllowCleanCompactingStoreST = true;
             }
             else
@@ -295,9 +295,9 @@ bool MemoryManager::MemoryManager_AllocateCompactable(void* target, uint64_t off
                 if (unk430)
                     BSSmallBlockAllocator_RequestDecommit(unk430);
                 CompactingStore_Store_FlushBatchDeallocates(unk438);
-                CompactingStore_Store_RequestCompactForSize(unk438, offset + size);
-                reopened = force;
-                force = true;
+                CompactingStore_Store_RequestCompactForSize(unk438, auiSize + auiAlignment);
+                reopened = abCompactBeforeExtend;
+                abCompactBeforeExtend = true;
             }
         }
     }
@@ -317,11 +317,11 @@ struct MemoryManager {
 void CompactingStore_Store_BeginBatchDeallocate(void* handler, void* a, void* b, void* value);
 
 // src: reasoned; CompactingStore_Store_BeginBatchDeallocate on the handler (two null arguments, then the value) when there is one. Name unknown.
-void MemoryManager::BeginBatchDeallocateCompactable(void* value) const
+void MemoryManager::BeginBatchDeallocateCompactable(void* arBatch) const
 {
     void* handler = this->handler;
     if (handler) {
-        CompactingStore_Store_BeginBatchDeallocate(handler, 0, 0, value);
+        CompactingStore_Store_BeginBatchDeallocate(handler, 0, 0, arBatch);
     }
 }
 }   // namespace ns_MemoryManager_BeginBatchDeallocateCompactable
@@ -376,7 +376,7 @@ struct MemoryManager {
     void SetExternalHavokAllocator(IMemoryHeap* v);
 };
 
-void MemoryManager::SetExternalHavokAllocator(IMemoryHeap* v) { m_value = v; }
+void MemoryManager::SetExternalHavokAllocator(IMemoryHeap* apAllocator) { m_value = apAllocator; }
 }   // namespace ns_MemoryManager_SetExternalHavokAllocator
 
 // @f4 0x141b0e300
@@ -396,14 +396,14 @@ struct MemoryManager {
 };
 
 // src: reasoned; asks the provider (slot 2) for *result, or stores null without one. Name unknown.
-void MemoryManager::GetExternalHavokAllocatorStats(void** result) const
+void MemoryManager::GetExternalHavokAllocatorStats(void** apStats) const
 {
     IMemoryHeap* provider = this->provider;
     if (provider) {
-        provider->GetMemoryStats(result);
+        provider->GetMemoryStats(apStats);
         return;
     }
-    *result = 0;
+    *apStats = 0;
 }
 }   // namespace ns_MemoryManager_GetExternalHavokAllocatorStats
 
@@ -459,12 +459,12 @@ struct MemoryManager
 	Store* impl;  // 438
 };
 
-void MemoryManager::MemoryManager_CleanCompactingStore(bool a_flag)
+void MemoryManager::MemoryManager_CleanCompactingStore(bool abAlwaysCompact)
 {
 	if (impl) {
 		impl->CompactingStore_Store_FlushBatchDeallocates();
 		if (ThreadLocalSettings_bAllowCleanCompactingStoreST)
-			impl->CompactingStore_Store_RequestDecommit(a_flag);
+			impl->CompactingStore_Store_RequestDecommit(abAlwaysCompact);
 	}
 }
 }   // namespace ns_MemoryManager_CleanCompactingStore
@@ -591,9 +591,9 @@ struct MemoryManager {
 };
 
 // Dispatches data to the handler at index.
-bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, HeapStats* data) {
+bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t auiPhysicalHeapIndex, void* abFullBlockInfo, HeapStats* apStats) {
     uint32_t base = localCount;
-    uint32_t slot = base + index;
+    uint32_t slot = base + auiPhysicalHeapIndex;
     IMemoryHeap* handler;
     if (slot < base) {
         handler = local[slot];
@@ -605,7 +605,7 @@ bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t index, void* ext
         handler = global[slot];
     }
     if (handler) {
-        handler->Handle(data, extra);
+        handler->Handle(apStats, abFullBlockInfo);
         return true;
     }
     return false;
@@ -671,12 +671,12 @@ struct MemoryManager {
 };
 
 // src: reasoned; CompactingStore_Store_GetHeapStats on the session with the value and flag; true when there is a session. Name unknown.
-bool MemoryManager::GetCompactingStoreHeapStats(bool flag, HeapStats* value) const
+bool MemoryManager::GetCompactingStoreHeapStats(bool abFullBlockInfo, HeapStats* apStats) const
 {
     void* session = pCompactingStore;
     bool ok = session != 0;
     if (ok) {
-        CompactingStore_Store_GetHeapStats(session, value, flag);
+        CompactingStore_Store_GetHeapStats(session, apStats, abFullBlockInfo);
     }
     return ok;
 }
@@ -698,14 +698,14 @@ struct MemoryManager {
 };
 
 // src: reasoned; asks the session (slot 2) for *result, or stores null; true when there is a session. Name unknown.
-bool MemoryManager::GetCompactingStoreMemoryStats(void** result) const
+bool MemoryManager::GetCompactingStoreMemoryStats(void** apStats) const
 {
     Store* session = this->session;
     bool ok = session != 0;
     if (ok) {
-        session->Slot02(result);
+        session->Slot02(apStats);
     } else {
-        *result = 0;
+        *apStats = 0;
     }
     return ok;
 }
@@ -737,9 +737,9 @@ class MemoryManager;
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
 // src: reasoned; clears the 0x1fc-byte block and returns false. Name unknown.
-bool MemoryManager_GetPoolContextInfo(const MemoryManager* unused0, void* unused1, void* block)
+bool MemoryManager_GetPoolContextInfo(const MemoryManager* unused0, void* auiPoolIndex, void* apInfoDest)
 {
-    memset(block, 0, 0x1fc);
+    memset(apInfoDest, 0, 0x1fc);
     return false;
 }
 }   // namespace ns_MemoryManager_GetPoolContextInfo
@@ -874,14 +874,14 @@ struct MemoryManager {
 };
 
 // src: reasoned; item i from the first list, then from the second, or null past both. Name unknown.
-void* MemoryManager::GetHeapByIndex(unsigned int i) const
+void* MemoryManager::GetHeapByIndex(unsigned int aiIndex) const
 {
-    if (i < local) {
-        return localItems[i];
+    if (aiIndex < local) {
+        return localItems[aiIndex];
     }
-    i -= local;
-    if (i < remote) {
-        return remoteItems[i];
+    aiIndex -= local;
+    if (aiIndex < remote) {
+        return remoteItems[aiIndex];
     }
     return 0;
 }
@@ -960,14 +960,14 @@ struct MemoryManager
     IMemoryHeap* GetHeapForPhysicalPointer(void* key) const;
 };
 
-IMemoryHeap*MemoryManager::GetHeapForPhysicalPointer(void* key) const
+IMemoryHeap*MemoryManager::GetHeapForPhysicalPointer(void* apMem) const
 {
     IMemoryHeap* result = 0;
     for (uint16_t i = 0; i < count; ++i)
     {
         if (result)
             break;
-        if (items[i]->Matches(key))
+        if (items[i]->Matches(apMem))
             result = items[i];
     }
     return result;
@@ -1078,9 +1078,9 @@ struct MemoryManager {
 };
 
 // src: reasoned; creates the session through the global manager (CompactingStore_Store_ctor with the two widened values). Name unknown.
-void MemoryManager::CreateCompactingStore(unsigned int a, unsigned int b)
+void MemoryManager::CreateCompactingStore(unsigned int auiSize, unsigned int auiInitialCommit)
 {
-    session = CompactingStore_Store_ctor(&ccompactingStoreBuffer, a, b);
+    session = CompactingStore_Store_ctor(&ccompactingStoreBuffer, auiSize, auiInitialCommit);
 }
 }   // namespace ns_MemoryManager_CreateCompactingStore
 
@@ -1125,17 +1125,17 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141b0f230
-void* MemoryManager::Reallocate(void* memory, size_t size, uint32_t alignment, bool aligned)
+void* MemoryManager::Reallocate(void* apOldMem, size_t auiNewSize, uint32_t auiAlignment, bool abAlignmentRequired)
 {
     void* newMemory = 0;
-    if (size) {
-        newMemory = Allocate(size, alignment, aligned);
-        if (memory) {
+    if (auiNewSize) {
+        newMemory = Allocate(auiNewSize, auiAlignment, abAlignmentRequired);
+        if (apOldMem) {
             if (newMemory) {
-                size_t oldSize = Size(memory);
-                memcpy_s(newMemory, size, memory, oldSize < size ? oldSize : size);
+                size_t oldSize = Size(apOldMem);
+                memcpy_s(newMemory, auiNewSize, apOldMem, oldSize < auiNewSize ? oldSize : auiNewSize);
             }
-            Deallocate(memory, aligned);
+            Deallocate(apOldMem, abAlignmentRequired);
         }
     }
     return newMemory;
@@ -1242,22 +1242,22 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 void MemoryManager_ctor(void* object);
 
 // One-time initialization guarded by state (0 = not started, 1 = running, 2 = done).
-void MemoryManager_UpdateInitState(void* object, volatile long* state)
+void MemoryManager_UpdateInitState(void* apInstanceBuffer, volatile long* apuiInitFence)
 {
     if (uiisInitingThread == 0)
     {
-        if (_InterlockedCompareExchange(state, 1, 0) == 0)
+        if (_InterlockedCompareExchange(apuiInitFence, 1, 0) == 0)
         {
             uiisInitingThread = 1;
-            if (object)
-                MemoryManager_ctor(object);
+            if (apInstanceBuffer)
+                MemoryManager_ctor(apInstanceBuffer);
             _mm_mfence();
-            *state = 2;
+            *apuiInitFence = 2;
         }
         else
         {
             uint32_t spin = 0;
-            while (*state == 1)
+            while (*apuiInitFence == 1)
             {
                 if (spin < 10000)
                 {
@@ -1334,9 +1334,9 @@ namespace ns_IsZeroAlloc {
 extern void* pZeroAddress;
 
 // src: reasoned; 1 when the pointer is the global block or its bit-4 twin. Name unknown.
-int IsZeroAlloc(void* block)
+int IsZeroAlloc(void* apMem)
 {
-    return (block == (void*)((unsigned long long)pZeroAddress ^ 0x10)) | (block == pZeroAddress);
+    return (apMem == (void*)((unsigned long long)pZeroAddress ^ 0x10)) | (apMem == pZeroAddress);
 }
 }   // namespace ns_IsZeroAlloc
 
@@ -1358,15 +1358,15 @@ int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType(volati
 namespace ns_BSTArray_ConstructItems_MemoryManagement {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_MemoryManagement(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_MemoryManagement(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
 {
-    void** slot = static_cast<void**>(block->data) + index;
-    if (count != 0)
+    void** slot = static_cast<void**>(block->data) + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
-            new (slot) void*(*value);
+            new (slot) void*(*aP0);
             ++slot;
         } while (--remaining != 0);
     }
@@ -1397,11 +1397,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_MemoryManagement_PMPEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_MemoryManagement_PMPEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1424,11 +1424,11 @@ struct BSTEventSinkMemoryManagement_PMPEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkMemoryManagement_PMPEventPtrArray& array, BSTEventSinkMemoryManagement_PMPEvent*& key, BSTEventSinkMemoryManagement_PMPEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkMemoryManagement_PMPEventPtrArray& arArray, BSTEventSinkMemoryManagement_PMPEvent*& arValue, BSTEventSinkMemoryManagement_PMPEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1452,7 +1452,7 @@ struct PointerArray
     bool IsInArray_MemoryManagement(void* const& value) const;
 };
 
-bool PointerArray::IsInArray_MemoryManagement(void* const& value) const
+bool PointerArray::IsInArray_MemoryManagement(void* const& arValue) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -1464,7 +1464,7 @@ bool PointerArray::IsInArray_MemoryManagement(void* const& value) const
             if (foundIndex != -1)
                 break;
             const uint8_t* data = reinterpret_cast<const uint8_t*>(storage.entries);
-            if (*reinterpret_cast<void* const*>(data + byteOffset) == value)
+            if (*reinterpret_cast<void* const*>(data + byteOffset) == arValue)
                 foundIndex = index;
             ++index;
             byteOffset += sizeof(void*);
@@ -1708,12 +1708,12 @@ struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::Add(BSTEventSinkMemoryManagement_PMPEvent* const& item)
+uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::Add(BSTEventSinkMemoryManagement_PMPEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(data)[index]) BSTEventSinkMemoryManagement_PMPEvent*(item);
+        new (&static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(data)[index]) BSTEventSinkMemoryManagement_PMPEvent*(aValue);
     }
     return index;
 }
@@ -1747,10 +1747,10 @@ struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMemoryManagement_PMPEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkMemoryManagement_PMPEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1786,9 +1786,9 @@ struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMemoryManagement_PMPEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkMemoryManagement_PMPEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_MemoryManagement
 
@@ -1902,7 +1902,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1916,7 +1916,7 @@ void Unknown::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2085,16 +2085,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -2103,18 +2103,18 @@ void BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(RegistrationLists* li
 
 // @f4 0x141b101f0
 namespace ns_BSTArray_RemoveFast_MemoryManagement {
-void BSTArray_RemoveFast_MemoryManagement(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_MemoryManagement(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_MemoryManagement
 
@@ -2158,15 +2158,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_MemoryManagement(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2174,18 +2174,18 @@ void BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_MemoryManagement(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

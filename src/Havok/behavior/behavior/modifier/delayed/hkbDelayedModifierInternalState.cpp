@@ -75,10 +75,10 @@ struct Dest
     uint8_t flag;
 };
 
-void hkbDelayedModifier_getInternalState(const hkbDelayedModifier* source, Dest* dest)
+void hkbDelayedModifier_getInternalState(const hkbDelayedModifier* source, Dest* internalStateOut)
 {
-    dest->value = source->value;
-    dest->flag = source->flag;
+    internalStateOut->value = source->value;
+    internalStateOut->flag = source->flag;
 }
 }   // namespace ns_hkbDelayedModifier_getInternalState
 
@@ -98,10 +98,10 @@ struct hkbDelayedModifier
     uint8_t m_isActive;
 };
 
-void hkbDelayedModifier_setInternalState(hkbDelayedModifier* dest, const Source* source)
+void hkbDelayedModifier_setInternalState(hkbDelayedModifier* dest, const Source* internalStateIn)
 {
-    dest->m_secondsElapsed = source->value;
-    dest->m_isActive = source->flag;
+    dest->m_secondsElapsed = internalStateIn->value;
+    dest->m_isActive = internalStateIn->flag;
 }
 }   // namespace ns_hkbDelayedModifier_setInternalState
 
@@ -146,9 +146,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbDelayedModifierInternalState_operator_new(unsigned long long value)
+void hkbDelayedModifierInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbDelayedModifierInternalState_operator_new

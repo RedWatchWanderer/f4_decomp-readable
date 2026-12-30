@@ -175,13 +175,13 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocato
 
 // src: reasoned name (one instance of a BSTArray template). Makes sure there is room for count more 0x28-byte
 // items, asking 0x141b10f40 for the larger capacity only when needed.
-void AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator(HeapArrayForResize* array, uint32_t count)
+void AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator(HeapArrayForResize* arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array->size + count;
-    uint32_t capacity = array->capacity;
+    uint32_t needed = arArray->size + auiNumToAdd;
+    uint32_t capacity = arArray->capacity;
     if (needed > capacity) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, needed, 0x28);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(arArray);
+        BSTArrayBase_SetAllocSize(&(*arArray), allocator, capacity, needed, 0x28);
     }
 }
 }   // namespace ns_AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator
@@ -198,14 +198,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 0xc-byte items.
-ScrapArrayC* BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor(ScrapArrayC* array, uint32_t count)
+ScrapArrayC* BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor(ScrapArrayC* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 0xc);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 0xc);
     return array;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor
@@ -222,14 +222,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 0x40-byte items.
-ScrapArray40* BSScrapArray_ctor_CombatNavmeshSearchNode(ScrapArray40* array, uint32_t count)
+ScrapArray40* BSScrapArray_ctor_CombatNavmeshSearchNode(ScrapArray40* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 0x40);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 0x40);
     return array;
 }
 }   // namespace ns_BSScrapArray_ctor_CombatNavmeshSearchNode
@@ -246,14 +246,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 0xc-byte items.
-ScrapArrayC* BSTArray_ctor_bool(ScrapArrayC* array, uint32_t count)
+ScrapArrayC* BSTArray_ctor_bool(ScrapArrayC* array, uint32_t aiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 0xc);
+    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 0xc);
     return array;
 }
 }   // namespace ns_BSTArray_ctor_bool
@@ -270,14 +270,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 0x40-byte items.
-ScrapArray40* BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ScrapArray40* array, uint32_t count)
+ScrapArray40* BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ScrapArray40* array, uint32_t aiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 0x40);
+    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 0x40);
     return array;
 }
 }   // namespace ns_BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle

@@ -751,18 +751,18 @@ void hknpHBPFinishUpdateTask_process(hknpHBPFinishUpdateTask *task) {
     monitor->timer("TtCollide");
   }
   monitor->timer("TtBroadPhase");
-  Thread &thread = task->m_context->m_simulationContext->workers[id];
+  Thread &threadContext = task->m_context->m_simulationContext->workers[id];
   int count = task->m_context->m_broadPhase->m_collideTreePairs_m_size / 2;
   for (int i = 0; i < count; ++i) {
     hknpHBPTreeVsTreeTask *pair = task->m_context->pairTasks[i];
-    hkBlockStreamBase_Stream_append(task->m_context->m_newPairsStream, thread.allocator, &pair->m_bodyPairsStream);
-    hkBlockStreamBase_Stream_clear(&pair->m_bodyPairsStream, thread.allocator);
+    hkBlockStreamBase_Stream_append(task->m_context->m_newPairsStream, threadContext.allocator, &pair->m_bodyPairsStream);
+    hkBlockStreamBase_Stream_clear(&pair->m_bodyPairsStream, threadContext.allocator);
   }
   monitor->timer("TtUpdatePreviousAabbs");
   hknpBodyManager_updatePreviousAabbsOfActiveBodies(task->m_context->m_bodyManager);
-  char *cursor = monitor->end;
+  char *h = monitor->end;
   char *cap = monitor->limit;
-  monitor->timerAt(str_Et, cursor, cap);
+  monitor->timerAt(str_Et, h, cap);
   monitor->timerAt(str_Et, monitor->end, cap);
   if (id > 0) {
     monitor->timerAt(str_Et, monitor->end, cap);
@@ -783,10 +783,10 @@ struct BSSortLess
 void hkAlgorithm_quickSortRecursive_TreePairState(void* apData, int start, int end, BSSortLess less);
 
 // src: PC_PDB_2019 0x14191bd00
-void hkAlgorithm_quickSort_TreePairState_hkAlgorithm_less_TreePairState(void* apData, int count, BSSortLess less)
+void hkAlgorithm_quickSort_TreePairState_hkAlgorithm_less_TreePairState(void* pArr, int iSize, BSSortLess cmpLess)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_TreePairState(apData, 0, count - 1, less);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_TreePairState(pArr, 0, iSize - 1, cmpLess);
 }
 }   // namespace ns_hkAlgorithm_quickSort_TreePairState_hkAlgorithm_less_TreePairState
 
@@ -802,10 +802,10 @@ struct BSSortLess
 void hkAlgorithm_quickSortRecursive_TreeState_hkAlgorithm_less_TreeState(void* apData, int start, int end, BSSortLess less);
 
 // src: PC_PDB_2019 0x14191bd40
-void hkAlgorithm_quickSort_TreeState_hkAlgorithm_less_TreeState(void* apData, int count, BSSortLess less)
+void hkAlgorithm_quickSort_TreeState_hkAlgorithm_less_TreeState(void* pArr, int iSize, BSSortLess cmpLess)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_TreeState_hkAlgorithm_less_TreeState(apData, 0, count - 1, less);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_TreeState_hkAlgorithm_less_TreeState(pArr, 0, iSize - 1, cmpLess);
 }
 }   // namespace ns_hkAlgorithm_quickSort_TreeState_hkAlgorithm_less_TreeState
 
@@ -1274,14 +1274,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1310,10 +1310,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1337,14 +1337,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1376,9 +1376,9 @@ public:
 // src: PC_PDB_2019 0x14191c7b0
 template <>
 hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
+    int capacity = m_capacityAndFlags & 0x3fffffff;
+    if (capacity < n) {
+        int cap2 = 2 * capacity;
         int newCap = (n < cap2) ? cap2 : n;
         return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
     }
@@ -1648,9 +1648,9 @@ namespace ns_hknpHBPUpdateTreeTask_getName {
 
 void hkStringBuf_printf(void*, const char*, int);
 
-void hknpHBPUpdateTreeTask_getName(hknpHBPUpdateTreeTask* apArg1, void* apArg2)
+void hknpHBPUpdateTreeTask_getName(hknpHBPUpdateTreeTask* apArg1, void* nameOut)
 {
-    hkStringBuf_printf(apArg2, "Broad phase: Update layer %i", apArg1->m_treeIndex);
+    hkStringBuf_printf(nameOut, "Broad phase: Update layer %i", apArg1->m_treeIndex);
 }
 }   // namespace ns_hknpHBPUpdateTreeTask_getName
 
@@ -1711,11 +1711,11 @@ public:
 
 // src: PC_PDB_2019 0x14191cb20
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1738,15 +1738,15 @@ struct HashTable
 extern void* hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_TreeState_hkContainerTempAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_TreeState_hkContainerTempAllocator_reserve(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerTempAllocator_s_alloc, (LocalHashTable*)table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerTempAllocator_s_alloc, (LocalHashTable*)table, size, 8);
     }
     else
     {

@@ -25,10 +25,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool NVFlex_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool NVFlex_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -41,10 +41,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NVFlex_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool NVFlex_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -121,8 +121,8 @@ void NVFlex_ProcessCreatureEvents();
 
 void NVFlex_EndFrame() {
     if (bNVFlexEnable_uValue_str && !NVFlex_disabled) {
-        Scope_NVFlex_EndFrame scope;
-        NVFlex_Timer_NVFlex_timer_CPU_ctor(&scope, "NVFlex::EndFrame");
+        Scope_NVFlex_EndFrame t;
+        NVFlex_Timer_NVFlex_timer_CPU_ctor(&t, "NVFlex::EndFrame");
         if (NVFlex_flexThread->busy) {
             WaitForSingleObject(NVFlex_flexThread->handle, 0xffffffff);
             NVFlex_flexThread->busy = 0;
@@ -135,7 +135,7 @@ void NVFlex_EndFrame() {
             LeaveCriticalSection(&NVFlex_spawnCritSec);
             LeaveCriticalSection(&NVFlex_critSec);
         }
-        NVFlex_Timer_NVFlex_timer_CPU_dtor(&scope);
+        NVFlex_Timer_NVFlex_timer_CPU_dtor(&t);
     }
 }
 }   // namespace ns_NVFlex_EndFrame
@@ -288,33 +288,33 @@ namespace NVFlex
     DebrisType CalculateBaseDebrisType(const char* modelPath, const BSFixedString& materialName, const char* extraName);
 
     // src: PC_PDB_2019 0x140268b90
-    void TestScreenShot(const char* modelPath, const BSFixedString& materialName, const char* extraName, bool takeScreenShot)
+    void TestScreenShot(const char* nifName, const BSFixedString& matName, const char* collildeeName, bool takeShot)
     {
-        if (_strnicmp("Effects\\ImpactBallistic", modelPath, 23) != 0)
+        if (_strnicmp("Effects\\ImpactBallistic", nifName, 23) != 0)
             return;
 
-        size_t pathLength = strlen(modelPath);
+        size_t pathLength = strlen(nifName);
         unsigned long stamp = (unsigned long)_time64(0) % 1000000;
         char fileName[260];
-        FormatTextBuffer(fileName, 260, "FlexScreenShot\\%.*s_%s_%s_%6lu.png", pathLength - 27, modelPath + 23,
-                         materialName.QString(), extraName, stamp);
+        FormatTextBuffer(fileName, 260, "FlexScreenShot\\%.*s_%s_%s_%6lu.png", pathLength - 27, nifName + 23,
+                         matName.QString(), collildeeName, stamp);
 
-        if (takeScreenShot)
+        if (takeShot)
             ScreenShot::TakeScreenShot(fileName, 3, 1);
-        else if (CalculateBaseDebrisType(modelPath, materialName, extraName) != DEBRIS_TYPE_UNKNOWN)
+        else if (CalculateBaseDebrisType(nifName, matName, collildeeName) != DEBRIS_TYPE_UNKNOWN)
             return;
 
-        printf("%.*s: %s: %s\n", pathLength - 27, modelPath + 23, materialName.QString(), extraName);
+        printf("%.*s: %s: %s\n", pathLength - 27, nifName + 23, matName.QString(), collildeeName);
 
         char message[260];
-        if (takeScreenShot)
+        if (takeShot)
         {
             FormatTextBuffer(message, 260, "ScreenShot: File '%s' created.", fileName);
             SendHUDMessage::ShowHUDMessage(message, 0, true, true);
         }
         else
         {
-            FormatTextBuffer(message, 260, "unknown FLEX nif %s : %s : %s\n", modelPath, materialName.QString(), extraName);
+            FormatTextBuffer(message, 260, "unknown FLEX nif %s : %s : %s\n", nifName, matName.QString(), collildeeName);
         }
     }
 }
@@ -429,10 +429,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool NVFlex_lambda_e900c8bb_operator_call(const uint32_t& key, void* const& item)
+bool NVFlex_lambda_e900c8bb_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -445,10 +445,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool NVFlex_lambda_987ced20_operator_call(const uint32_t& key, void* const& item)
+bool NVFlex_lambda_987ced20_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -461,10 +461,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NVFlex_lambda_f8156feb_operator_call(void* context, ManagedObject* const& object)
+bool NVFlex_lambda_f8156feb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -481,10 +481,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NVFlex_lambda_f8156feb_helper_func_cdecl(ManagedObject* const& object)
+bool NVFlex_lambda_f8156feb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -499,9 +499,9 @@ namespace ns_NVFlex_lambda_e9da738e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool NVFlex_lambda_e9da738e_operator_call(void*, void* entry)
+bool NVFlex_lambda_e9da738e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NVFlex_lambda_e9da738e_operator_call
@@ -512,9 +512,9 @@ namespace ns_NVFlex_lambda_e9da738e_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool NVFlex_lambda_e9da738e_helper_func_cdecl(void** handle)
+bool NVFlex_lambda_e9da738e_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NVFlex_lambda_e9da738e_helper_func_cdecl
@@ -1282,10 +1282,10 @@ struct NVFlex_SimulationPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_SimulationPtrArray::Clear(bool freeMemory)
+void NVFlex_SimulationPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1303,10 +1303,10 @@ struct NVFlex_SpawnCreatureEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_SpawnCreatureEventArray::Clear(bool freeMemory)
+void NVFlex_SpawnCreatureEventArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1337,12 +1337,12 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Destroys all array elements via BSFixedString_dtor and optionally frees the buffer.
 // src: reasoned name
-void ElementArray::ClearElements(bool dealloc) {
+void ElementArray::ClearElements(bool abFreeMemory) {
     if (data) {
         if (size) {
             DestroyItems((Elem*)data, size);
         }
-        if (dealloc) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1360,10 +1360,10 @@ struct NVFlex_SpawnExplosionEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_SpawnExplosionEventArray::Clear(bool freeMemory)
+void NVFlex_SpawnExplosionEventArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1448,10 +1448,10 @@ struct Elem
     char m_b[0x20];       // 0x20
 };
 
-void BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_DestructItems(Self* self, unsigned int index, unsigned int count)
+void BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_DestructItems(Self* self, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    Elem* e = (Elem*)self->m_p0 + index;
-    for (unsigned int i = 0; i < count; ++i)
+    Elem* e = (Elem*)self->m_p0 + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i)
     {
         e->m_str.~BSFixedString();
         ++e;

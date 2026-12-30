@@ -422,20 +422,20 @@ BSEventNotifyControl GameScript::FragmentEventHandler::ProcessEvent(const TESTop
     const TESQuest* pQuest = 0;
     if (aEvt.usStage != TESQuestStage_usInvalidStageIndexC && pTopicInfo)
         pQuest = pTopicInfo->GetOwnerQuest();
-    BSFixedString sObjectName;
-    BSFixedString sFunctionName;
-    BSFixedString sEventName;
+    BSFixedString objectName;
+    BSFixedString funcName;
+    BSFixedString eventName;
     if (aEvt.eType == TESTopicInfoEvent::kBegin)
     {
-        sEventName = OnBeginEventC;
-        rFragmentSystem.GetTopicInfoBeginFragment(aEvt.uiTopicInfoFormID, sObjectName, sFunctionName);
+        eventName = OnBeginEventC;
+        rFragmentSystem.GetTopicInfoBeginFragment(aEvt.uiTopicInfoFormID, objectName, funcName);
     }
     else
     {
-        sEventName = OnEndEventC;
-        rFragmentSystem.GetTopicInfoEndFragment(aEvt.uiTopicInfoFormID, sObjectName, sFunctionName);
+        eventName = OnEndEventC;
+        rFragmentSystem.GetTopicInfoEndFragment(aEvt.uiTopicInfoFormID, objectName, funcName);
     }
-    rGameVM.DispatchFragment(aEvt.uiTopicInfoFormID, sObjectName, sFunctionName, SingleObjectRefrHandleArgument(aEvt.hSpeakerRef, *spVM.pObject), sEventName,
+    rGameVM.DispatchFragment(aEvt.uiTopicInfoFormID, objectName, funcName, SingleObjectRefrHandleArgument(aEvt.hSpeakerRef, *spVM.pObject), eventName,
                              TopicInfoEventArguments(aEvt.hSpeakerRef, bFlag, *spVM.pObject), pQuest, aEvt.usStage, aEvt.pCallback, TopicInfoNameLambda(aEvt));
     return BSEventNotifyControl_kContinue;
 }

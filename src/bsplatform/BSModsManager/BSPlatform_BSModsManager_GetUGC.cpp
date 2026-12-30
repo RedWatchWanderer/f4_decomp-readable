@@ -75,13 +75,13 @@ public:
 
 // Dispatches GetUGC synchronously via GetUGCAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257def0
-BNetResult BSModsManager::GetUGC(const char* apId, BSUserContent& arOut) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSModsManager::GetUGC(const char* apContentId, BSUserContent& arContent) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arContent.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetUGCAsync(apId, std::bind(&BSModsManager::GetUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        uint64_t reqId = GetUGCAsync(apContentId, std::bind(&BSModsManager::GetUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContent));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

@@ -11,9 +11,9 @@ class hkTrackerPadSpuLayoutHandler;
 void hkTrackerLayoutCalculator_getReferencesRecursive(void* apCalc, void* apBlock, const void* apData, const hkTrackerTypeTreeNode* apType, void* apArray);
 
 // src: PC_PDB_2019 0x141ac5eb0
-void hkTrackerPadSpuLayoutHandler_getReferences(hkTrackerPadSpuLayoutHandler* apThis, hkTrackerLayoutBlock* apBlock, const void* apData, const hkTrackerTypeTreeNode* apType, hkTrackerLayoutCalculator* apCalc, void* apArray)
+void hkTrackerPadSpuLayoutHandler_getReferences(hkTrackerPadSpuLayoutHandler* apThis, hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, void* newBlocks)
 {
-    hkTrackerLayoutCalculator_getReferencesRecursive(apCalc, apBlock, apData, apType->m_contains, apArray);
+    hkTrackerLayoutCalculator_getReferencesRecursive(layoutCalc, curBlock, curData, curType->m_contains, newBlocks);
 }
 
 // @f4 0x141ac5ed0

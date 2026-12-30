@@ -86,11 +86,11 @@ public:
     NiPoint3 dimensions;
 };
 
-void BSBound::LoadBinary(NiStream& stream)
+void BSBound::LoadBinary(NiStream& arStream)
 {
-    NiExtraData::LoadBinary(stream);
-    center.LoadBinary(stream);
-    dimensions.LoadBinary(stream);
+    NiExtraData::LoadBinary(arStream);
+    center.LoadBinary(arStream);
+    dimensions.LoadBinary(arStream);
 }
 }   // namespace ns_BSBound_LoadBinary
 
@@ -214,12 +214,12 @@ inline BSBound* DynamicCast(BSBound* owner)
     return HasEntry(owner) ? owner : 0;
 }
 
-BSBound* BSBound_Find(NiObjectNET* object)
+BSBound* BSBound_Find(NiObjectNET* apObject)
 {
     BSBound* result = 0;
 
-    if (object)
-        result = DynamicCast(NiObjectNET_GetExtraData(object, &BSBound_TagS));
+    if (apObject)
+        result = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSBound_TagS));
 
     return result;
 }

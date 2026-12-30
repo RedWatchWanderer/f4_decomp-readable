@@ -128,16 +128,16 @@ extern "C" void NiExtraData_ctor(void* self);
 
 // Builds the colour extra data from the source colour.
 // src: reasoned name
-NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiColor* source)
+NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiColor* kColorA)
 {
     NiExtraData_ctor(self);
     self->vtable = NiColorExtraData_vftable;
 
     memset(&self->color, 0, sizeof(self->color));
-    self->color.red = source->red;
-    self->color.green = source->green;
-    self->color.blue = source->blue;
-    self->color.alpha = source->alpha;
+    self->color.red = kColorA->red;
+    self->color.green = kColorA->green;
+    self->color.blue = kColorA->blue;
+    self->color.alpha = kColorA->alpha;
 
     return self;
 }

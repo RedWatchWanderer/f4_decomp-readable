@@ -415,14 +415,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_TESObjectREFR;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x40);
 	stateScope.Restore();
 	return this;
 }
@@ -546,14 +546,14 @@ struct ScriptNativeFunction1_A : ScriptNativeFunctionBase_A
 	ScriptNativeFunction1_A* BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_A** a_vm);
 };
 
-ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_A** a_vm)
+ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_A** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_bool;
 	ScriptStateScope_A stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x40);
 	stateScope.Restore();
 	return this;
 }

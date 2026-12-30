@@ -356,7 +356,7 @@ void* hkOArchive_writeFloat32(void*, float);
 Object2* hkOArchive_isOk(void*, void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
-void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object3* apArg2, float apArg3, void* apArg4, int apArg5)
+void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object3* apArg2, float alpha, void* id, int tag)
 {
     StackObj40 tmp;
     void* result;
@@ -372,9 +372,9 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object
     {
         result2 = hkOArchive_write32u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, 0x11);
         result3 = hkOArchive_write8u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, 0x1f);
-        result4 = hkOArchive_writeFloat32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, apArg3);
-        result5 = hkOArchive_write64u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, apArg4);
-        result6 = hkOArchive_write32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, apArg5);
+        result4 = hkOArchive_writeFloat32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, alpha);
+        result5 = hkOArchive_write64u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, id);
+        result6 = hkOArchive_write32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, tag);
     }
     unsigned char value8;
     if ((((Object*)((uint8_t*)apArg1 - 0x18))->m0) != 0)
@@ -1033,7 +1033,7 @@ static __forceinline void Help_1(StackObj20& tmp, __m128& value2, __m128& value3
 
 void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Object3* c, Object4* color, int id, int tag, int apArg8)
 {
-    StackObj20 tmp;
+    StackObj20 p;
     StackObj90 tmp2;
     EnterCriticalSection(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m_inStream);
     void* value6 = c;
@@ -1043,12 +1043,12 @@ void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Objec
         __m128 value = c->m0;
         __m128 value2;
         value2 = color->m0;
-        tmp.m0 = b->m0;
+        p.m0 = b->m0;
         __m128 value3 = b->m0;
-        tmp.m10 = value;
-        Help_1(tmp, value2, value3);
+        p.m10 = value;
+        Help_1(p, value2, value3);
 
-        void* cur2 = &tmp;
+        void* cur2 = &p;
         __int64 cur = 3;
         do
         {
@@ -1182,7 +1182,7 @@ public:
     hkResult display3dText(const char* text, const hkVector4f& pos, uint32_t color, int32_t arg1, uint32_t arg2);
 };
 
-hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVector4f& pos, uint32_t color, int32_t arg1, uint32_t arg2)
+hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVector4f& pos, uint32_t color, int32_t id, uint32_t tag)
 {
     StackObj40 tmp;
 
@@ -1200,8 +1200,8 @@ hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVe
         hkOArchive_write16u(((Object*)(this - 0x18))->m0, (uint16_t)length);
         hkOArchive_writeRaw(((Object*)(this - 0x18))->m0, text, length);
         hkOArchive_write32(((Object*)(this - 0x18))->m0, color);
-        hkOArchive_write64u(((Object*)(this - 0x18))->m0, (int64_t)arg1);
-        hkOArchive_write32(((Object*)(this - 0x18))->m0, arg2);
+        hkOArchive_write64u(((Object*)(this - 0x18))->m0, (int64_t)id);
+        hkOArchive_write32(((Object*)(this - 0x18))->m0, tag);
         hkOArchive_writeFloat32(((Object*)(this - 0x18))->m0, pos.x);
         hkOArchive_writeFloat32(((Object*)(this - 0x18))->m0, pos.y);
         hkOArchive_writeFloat32(((Object*)(this - 0x18))->m0, pos.z);
@@ -1556,10 +1556,10 @@ struct Object2
 
 extern unsigned char serverDebugDisplayHandler_cmds[];
 
-void* hkServerDebugDisplayHandler_getConsumableCommands(hkServerDebugDisplayHandler* apArg1, Object* apArg2, Object2* apArg3)
+void* hkServerDebugDisplayHandler_getConsumableCommands(hkServerDebugDisplayHandler* apArg1, Object* commands, Object2* numCommands)
 {
-    apArg2->m0 = serverDebugDisplayHandler_cmds;
-    apArg3->m0 = 3;
+    commands->m0 = serverDebugDisplayHandler_cmds;
+    numCommands->m0 = 3;
     return serverDebugDisplayHandler_cmds;
 }
 }   // namespace ns_hkServerDebugDisplayHandler_getConsumableCommands
@@ -2083,11 +2083,11 @@ struct EntryList {
 
 int hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry(void* entry);
 
-int getGeometryByteSize(EntryList* list)
+int getGeometryByteSize(EntryList* geometries)
 {
     int total = 4;
-    for (int i = 0; i < list->count; ++i) {
-        void** entries = list->entries;
+    for (int i = 0; i < geometries->count; ++i) {
+        void** entries = geometries->entries;
         void* entry = entries[i];
         total += hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry(entry);
     }
@@ -2492,8 +2492,8 @@ struct Dummy
     uint64_t* entries;
 };
 
-void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue(Dummy* object, int index, int value)
+void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue(Dummy* object, int i, int val)
 {
-    object->entries[index * 2 + 1] = value;
+    object->entries[i * 2 + 1] = val;
 }
 }   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue

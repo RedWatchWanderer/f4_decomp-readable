@@ -100,7 +100,7 @@ struct QuestPathingRequest {
     void SetStraightLinePath(bool v);
 };
 
-void QuestPathingRequest::SetStraightLinePath(bool v) { bRequiresPathStartIdle = v; }
+void QuestPathingRequest::SetStraightLinePath(bool aStraightLine) { bRequiresPathStartIdle = aStraightLine; }
 }   // namespace ns_QuestPathingRequest_SetStraightLinePath
 
 // @f4 0x140288a40
@@ -390,19 +390,19 @@ struct Owner {
     Entry* entries;
 };
 
-void BSTScatterTableBase_KillTable_BSPathingRequest_64(Owner* self, void (*destroy)(void*, void*), bool releaseStorage) {
+void BSTScatterTableBase_KillTable_BSPathingRequest_64(Owner* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     Entry* entries = self->entries;
     if (entries != nullptr) {
         uint32_t remaining = self->count;
         while (remaining != 0) {
             --remaining;
             if (entries->handle != nullptr) {
-                destroy(entries, &entries->payload);
+                aFunctor(entries, &entries->payload);
                 entries->handle = nullptr;
             }
             ++entries;
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             self->count = 0;
             self->entries = nullptr;
         }
@@ -484,19 +484,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_QuestPathingRequest(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64(table, entries);
@@ -505,7 +505,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(HashTable* table, HashEntry
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -513,7 +513,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(HashTable* table, HashEntry
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -565,19 +565,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IPathBuilderFactoryBase(table, entries);
@@ -586,7 +586,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(HashTable* table, HashEnt
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -594,7 +594,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(HashTable* table, HashEnt
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -638,10 +638,10 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest(const uint32_t& key, const TableValue& value, bool& flag)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest(const uint32_t& aKey, const TableValue& aValue, bool& arPreviousValue)
 {
-    uint32_t hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(entries, hash, key, value, flag))
+    uint32_t hash = HashKey(aKey);
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSPathingRequest_64();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest
@@ -654,12 +654,12 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_QuestPathingRequest(char* map, unsigned int* key, void* value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_QuestPathingRequest(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_2(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(map, *(void**)(map + 0x618), hash, key, value, inserted))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(map);
     }
@@ -679,11 +679,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestP
 // src: RTTI AutoRegisterCreator<QuestPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the BSPathingRequest
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_QuestPathingRequest(const void** creator, const unsigned int& key)
+const void** AutoRegisterCreator_QuestPathingRequest(const void** creator, const unsigned int& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_QuestPathingRequest;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSPathingRequest()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSPathingRequest()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_QuestPathingRequest;
     return creator;
 }
@@ -699,11 +699,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestP
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // (constructor): registers the creator under its key with the BSPathingRequest factory manager.
-const void** AutoRegisterFactory_QuestPathingRequest(const void** creator, const unsigned int& key)
+const void** AutoRegisterFactory_QuestPathingRequest(const void** creator, const unsigned int& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_QuestPathingRequest;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSPathingRequest()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSPathingRequest()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_QuestPathingRequest
@@ -769,19 +769,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_QuestPathingRequest;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_QuestPathingRequest;
@@ -1278,7 +1278,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     int v4;
     bool v5;
     int v6;
-    uint64_t *home_10;
+    uint64_t *spreq;
 
     v2 = (int64_t *)*aspRequest;
     if (v2 != (int64_t *)0x0) {
@@ -1289,11 +1289,11 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
         v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
-            home_10 = v3;
+            spreq = v3;
             if (v3 != (uint64_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            v5 = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&home_10,aspRetSolution);
+            v5 = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
             if (v3 != (uint64_t *)0x0) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -1376,9 +1376,9 @@ public:
     void BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy(QuestPathingRequest* item);
 };
 
-void QuestPathingRequestCreator::BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy(QuestPathingRequest* item)
+void QuestPathingRequestCreator::BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy(QuestPathingRequest* apCreatedObject)
 {
-    delete item;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy
 
@@ -1465,15 +1465,15 @@ struct UintIBSTCreatorBSPathingRequestEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorBSPathingRequestEntry* UintIBSTCreatorBSPathingRequestEntryKernel::BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64(UintIBSTCreatorBSPathingRequestEntry* entries)
+UintIBSTCreatorBSPathingRequestEntry* UintIBSTCreatorBSPathingRequestEntryKernel::BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64(UintIBSTCreatorBSPathingRequestEntry* apTable)
 {
     UintIBSTCreatorBSPathingRequestEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1503,15 +1503,15 @@ struct UintIPathBuilderFactoryBaseEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIPathBuilderFactoryBaseEntry* UintIPathBuilderFactoryBaseEntryKernel::BSTScatterTableKernel_GetNewEntry_IPathBuilderFactoryBase(UintIPathBuilderFactoryBaseEntry* entries)
+UintIPathBuilderFactoryBaseEntry* UintIPathBuilderFactoryBaseEntryKernel::BSTScatterTableKernel_GetNewEntry_IPathBuilderFactoryBase(UintIPathBuilderFactoryBaseEntry* apTable)
 {
     UintIPathBuilderFactoryBaseEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1724,9 +1724,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BSPathingRequest(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSPathingRequest(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingRequest
@@ -1750,9 +1750,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase
@@ -1876,13 +1876,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64(Scatt
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_QuestPathingRequest_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest_3(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1892,7 +1892,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_3(ScatterTable* table, Scat
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1901,7 +1901,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_3(ScatterTable* table, Scat
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -1927,13 +1927,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IPathBuilderFactoryBase(S
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_QuestPathingRequest_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest_4(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1943,7 +1943,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_4(ScatterTable* table, Scat
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1952,7 +1952,7 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_4(ScatterTable* table, Scat
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -1970,13 +1970,13 @@ void BSTScatterTableBase_Rehash_BSPathingRequest_64(char* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(char* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingRequest_64(a_map);
 	}
 }
@@ -1990,13 +1990,13 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(char* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(a_map);
 	}
 }

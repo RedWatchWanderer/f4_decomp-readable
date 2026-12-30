@@ -35,11 +35,11 @@ namespace Scaleform
     };
 
     template<int N>
-    void* AllocatorBaseLH<N>::Alloc(void const* ptr, unsigned long long size, char const* file,
+    void* AllocatorBaseLH<N>::Alloc(void const* pheapAddr, unsigned long long size, char const* file,
         unsigned int line)
     {
         unsigned int alignment = N;
-        return Scaleform_Memory_pGlobalHeap->Allocate(ptr, size, &alignment);
+        return Scaleform_Memory_pGlobalHeap->Allocate(pheapAddr, size, &alignment);
     }
 
     template class AllocatorBaseLH<264>;

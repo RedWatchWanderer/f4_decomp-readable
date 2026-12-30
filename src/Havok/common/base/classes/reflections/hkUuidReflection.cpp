@@ -5,10 +5,10 @@
 // @f4 0x141de8f20
 void hkUuid_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkUuid(void* object)
+void finishLoadedObjecthkUuid(void* p)
 {
-    if (object != 0)
-        hkUuid_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkUuid_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de8f40

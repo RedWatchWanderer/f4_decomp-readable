@@ -74,15 +74,15 @@ extern Handler NiAnimationKey_ms_fillderived[][6];
 extern Handler NiAnimationKey_ms_interpd2s[][6];
 extern Handler NiAnimationKey_ms_inserts[][6];
 
-void NiStepRotKey_RegisterSupportedFunctions(int a_row, int a_column)
+void NiStepRotKey_RegisterSupportedFunctions(int eContent, int eType)
 {
-	NiAnimationKey_ms_interps[a_row][a_column] = NiStepRotKey_Interpolate;
-	NiAnimationKey_ms_curves[a_row][a_column] = 0;
-	NiAnimationKey_ms_equals[a_row][a_column] = NiStepRotKey_Equal;
-	NiAnimationKey_ms_interpd1s[a_row][a_column] = 0;
-	NiAnimationKey_ms_fillderived[a_row][a_column] = NiStepRotKey_FillDerivedVals;
-	NiAnimationKey_ms_interpd2s[a_row][a_column] = 0;
-	NiAnimationKey_ms_inserts[a_row][a_column] = NiStepRotKey_Insert;
+	NiAnimationKey_ms_interps[eContent][eType] = NiStepRotKey_Interpolate;
+	NiAnimationKey_ms_curves[eContent][eType] = 0;
+	NiAnimationKey_ms_equals[eContent][eType] = NiStepRotKey_Equal;
+	NiAnimationKey_ms_interpd1s[eContent][eType] = 0;
+	NiAnimationKey_ms_fillderived[eContent][eType] = NiStepRotKey_FillDerivedVals;
+	NiAnimationKey_ms_interpd2s[eContent][eType] = 0;
+	NiAnimationKey_ms_inserts[eContent][eType] = NiStepRotKey_Insert;
 }
 }   // namespace ns_NiStepRotKey_RegisterSupportedFunctions
 
@@ -112,11 +112,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiStepRotKey_DeleteArray(NiAnimationKey* apArg1)
+void NiStepRotKey_DeleteArray(NiAnimationKey* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

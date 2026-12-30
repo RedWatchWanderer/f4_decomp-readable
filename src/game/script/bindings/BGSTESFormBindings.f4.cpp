@@ -497,10 +497,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint
 
@@ -817,14 +817,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESForm_bool_BGSListForm_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x5e);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x5e);
 	stateScope.Restore();
 	return this;
 }

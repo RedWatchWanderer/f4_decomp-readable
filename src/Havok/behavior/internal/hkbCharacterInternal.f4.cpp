@@ -264,16 +264,16 @@ void hkbCharacter::initScriptFiles()
             hkbCharacterStringData* stringData = m_setup->m_data->m_stringData;
             for (int i = 0; i < stringData->m_luaFiles.getSize(); ++i)
             {
-                hkStringBuf fullPath;
-                hkbProjectAssetManager_getFullNormalizedPath(options.m_rootPath, stringData->m_luaFiles[i].cString(), fullPath);
-                Dummy* it = entries.findKey(reinterpret_cast<hkUlong>(fullPath.m_string_m_data));
+                hkStringBuf filePath;
+                hkbProjectAssetManager_getFullNormalizedPath(options.m_rootPath, stringData->m_luaFiles[i].cString(), filePath);
+                Dummy* it = entries.findKey(reinterpret_cast<hkUlong>(filePath.m_string_m_data));
                 hkBool valid = entries.isValid(it);
                 if (valid)
                 {
-                    ScriptEntry* entry = reinterpret_cast<ScriptEntry*>(entries.getWithDefault(reinterpret_cast<hkUlong>(fullPath.m_string_m_data), 0));
+                    ScriptEntry* entry = reinterpret_cast<ScriptEntry*>(entries.getWithDefault(reinterpret_cast<hkUlong>(filePath.m_string_m_data), 0));
                     if (loader->m_precompileScripts && !entry->m_precompiled)
                     {
-                        entry->m_precompiled = hkbLuaBase_precompileFileContents(m_characterLuaState, &entry->m_content, fullPath, &entry->m_content);
+                        entry->m_precompiled = hkbLuaBase_precompileFileContents(m_characterLuaState, &entry->m_content, filePath, &entry->m_content);
                     }
                     hkbLuaBase_loadFileContents(m_characterLuaState, &options, &entry->m_content, stringData->m_luaFiles[i].cString());
                 }

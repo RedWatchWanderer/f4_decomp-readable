@@ -91,10 +91,10 @@ struct DelayFunctor
 };
 
 // Writes the object's type byte and id, then its own data.
-bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage& buffer)
+bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage& arStorage)
 {
     uint8_t type = GetType();
-    if (type < 0x1F && !buffer.Write(type) && !buffer.Write(id) && SaveData(&buffer))
+    if (type < 0x1F && !arStorage.Write(type) && !arStorage.Write(id) && SaveData(&arStorage))
     {
         return true;
     }
@@ -223,13 +223,13 @@ public:
     uint32_t value;     // 0x0c
 };
 
-bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t arg, void* extra)
+bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t aScriptSaveVersion, void* arDataValid)
 {
     uint32_t v;
     if (stream->Read(4, &v) == 0)
     {
         value = v;
-        if (Load(stream, arg, extra))
+        if (Load(stream, aScriptSaveVersion, arDataValid))
             return true;
     }
     return false;
@@ -259,14 +259,14 @@ extern "C" void* memset_2(void* dest, int value, size_t size);
 extern "C" char GameScript_bDelayFunctorFactoriesInitialized;
 extern "C" void* GameScript_pDelayFunctorFactoriesA;
 
-extern "C" void* GameScript_DelayFunctorFactory_GetFactory(int index)
+extern "C" void* GameScript_DelayFunctorFactory_GetFactory(int aeType)
 {
     if (GameScript_bDelayFunctorFactoriesInitialized == 0) {
         memset_2(&GameScript_pDelayFunctorFactoriesA, 0, 0xF8);
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }
-    if (index < 0x1F) {
-        return (&GameScript_pDelayFunctorFactoriesA)[index];
+    if (aeType < 0x1F) {
+        return (&GameScript_pDelayFunctorFactoriesA)[aeType];
     }
     return nullptr;
 }
@@ -278,14 +278,14 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" char GameScript_bDelayFunctorFactoriesInitialized;
 extern "C" char GameScript_pDelayFunctorFactoriesA;
 
-extern "C" void GameScript_DelayFunctorFactory_RegisterFactory(int index, void* value)
+extern "C" void GameScript_DelayFunctorFactory_RegisterFactory(int aeType, void* apFactory)
 {
     if (GameScript_bDelayFunctorFactoriesInitialized == 0) {
         memset_2(&GameScript_pDelayFunctorFactoriesA, 0, 0xF8);
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }
-    if (index < 0x1F) {
-        reinterpret_cast<void**>(&GameScript_pDelayFunctorFactoriesA)[index] = value;
+    if (aeType < 0x1F) {
+        reinterpret_cast<void**>(&GameScript_pDelayFunctorFactoriesA)[aeType] = apFactory;
     }
 }
 }   // namespace ns_GameScript_DelayFunctorFactory_RegisterFactory

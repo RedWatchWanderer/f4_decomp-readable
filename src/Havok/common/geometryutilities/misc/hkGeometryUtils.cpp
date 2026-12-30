@@ -222,69 +222,69 @@ public:
 };
 
 // src: PC_PDB_2019
-void hkGeometryUtils::createCylinderGeometry(const hkVector4f& end, const hkVector4f& start, float radius,
-                                             int radialSegments, int heightSegments, hkGeometry& geometry)
+void hkGeometryUtils::createCylinderGeometry(const hkVector4f& top, const hkVector4f& bottom, float radius,
+                                             int numSides, int numHeightSegments, hkGeometry& geometryOut)
 {
     {
         hkVector4f step;
-        step.setSub(end, start);
-        step.mul(hkSimdFloat32::fromFloat(1.0f / float(heightSegments)));
+        step.setSub(top, bottom);
+        step.mul(hkSimdFloat32::fromFloat(1.0f / float(numHeightSegments)));
 
-        hkQuaternionf radialRotation;
-        hkVector4f radialOffset;
-        hkVector4f offset;
-        hkQuaternionf radialStep;
+        hkQuaternionf currQuat;
+        hkVector4f radiusVec;
+        hkVector4f modRadius;
+        hkQuaternionf stepQuat;
         {
-            hkVector4f axis = step;
-            axis.normalize<3>();
+            hkVector4f unitAxis = step;
+            unitAxis.normalize<3>();
             hkVector4f basis;
-            if (hkMath::fabs(axis(0)) > 0.5f) {
+            if (hkMath::fabs(unitAxis(0)) > 0.5f) {
                 basis.setConstant<HK_QUADREAL_0100>();
-            } else if (hkMath::fabs(axis(1)) > 0.5f) {
+            } else if (hkMath::fabs(unitAxis(1)) > 0.5f) {
                 basis.setConstant<HK_QUADREAL_0010>();
             } else {
                 basis.setConstant<HK_QUADREAL_1000>();
             }
 
-            radialOffset.setCross(axis, basis);
-            radialOffset.normalize<3>();
-            radialOffset.mul(hkSimdFloat32::fromFloat(radius));
+            radiusVec.setCross(unitAxis, basis);
+            radiusVec.normalize<3>();
+            radiusVec.mul(hkSimdFloat32::fromFloat(radius));
 
-            radialStep.setAxisAngle(axis, 6.28318530717958647692f / float(radialSegments));
-            radialRotation.setAxisAngle(axis, 0.0f);
+            stepQuat.setAxisAngle(unitAxis, 6.28318530717958647692f / float(numSides));
+            currQuat.setAxisAngle(unitAxis, 0.0f);
         }
 
-        *geometry.m_vertices.expandBy(1) = start;
+        *geometryOut.m_vertices.expandBy(1) = bottom;
         hkVector4f endCenter;
-        endCenter.setAddMul(start, step, hkSimdFloat32::fromFloat(float(heightSegments)));
-        *geometry.m_vertices.expandBy(1) = endCenter;
+        endCenter.setAddMul(bottom, step, hkSimdFloat32::fromFloat(float(numHeightSegments)));
+        *geometryOut.m_vertices.expandBy(1) = endCenter;
 
-        for (int radial = 0; radial < radialSegments; ++radial) {
-            offset.setRotatedDir(radialRotation, radialOffset);
+        for (int radial = 0; radial < numSides; ++radial) {
+            modRadius.setRotatedDir(currQuat, radiusVec);
             hkVector4f vertex;
-            vertex.setAdd(offset, start);
-            for (int height = 0; height < heightSegments; ++height) {
-                *geometry.m_vertices.expandBy(1) = vertex;
+            vertex.setAdd(modRadius, bottom);
+            for (int height = 0; height < numHeightSegments; ++height) {
+                *geometryOut.m_vertices.expandBy(1) = vertex;
                 vertex.add(step);
             }
-            *geometry.m_vertices.expandBy(1) = vertex;
+            *geometryOut.m_vertices.expandBy(1) = vertex;
             hkQuaternionf turned;
-            turned.setMul(radialRotation, radialStep);
-            radialRotation = turned;
+            turned.setMul(currQuat, stepQuat);
+            currQuat = turned;
         }
     }
 
-    const int stride = heightSegments + 1;
+    const int stride = numHeightSegments + 1;
     const int firstRim = 2;
-    const int rimEnd = firstRim + stride * radialSegments;
+    const int rimEnd = firstRim + stride * numSides;
     int a = firstRim;
     int b = firstRim + stride;
     int c = firstRim + 1;
     int d = firstRim + stride + 1;
-    for (int radial = 0; radial < radialSegments; ++radial) {
-        for (int height = 0; height < heightSegments; ++height) {
-            geometry.m_triangles.expandBy(1)->set(a, b, c);
-            geometry.m_triangles.expandBy(1)->set(c, b, d);
+    for (int radial = 0; radial < numSides; ++radial) {
+        for (int height = 0; height < numHeightSegments; ++height) {
+            geometryOut.m_triangles.expandBy(1)->set(a, b, c);
+            geometryOut.m_triangles.expandBy(1)->set(c, b, d);
             ++a;
             ++b;
             ++c;
@@ -301,16 +301,16 @@ void hkGeometryUtils::createCylinderGeometry(const hkVector4f& end, const hkVect
     }
 
     for (int cap = 0; cap < 2; ++cap) {
-        int rim = firstRim + (cap ? heightSegments : 0);
-        for (int radial = 0; radial < radialSegments; ++radial) {
+        int rim = firstRim + (cap ? numHeightSegments : 0);
+        for (int radial = 0; radial < numSides; ++radial) {
             int next = rim + stride;
             if (next >= rimEnd) {
                 next += firstRim - rimEnd;
             }
             if (cap) {
-                geometry.m_triangles.expandBy(1)->set(cap, rim, next);
+                geometryOut.m_triangles.expandBy(1)->set(cap, rim, next);
             } else {
-                geometry.m_triangles.expandBy(1)->set(cap, next, rim);
+                geometryOut.m_triangles.expandBy(1)->set(cap, next, rim);
             }
             rim = next;
         }
@@ -342,31 +342,31 @@ struct hkGeometry : public hkReferencedObject {
     hkArray<Triangle> m_triangles;
 };
 
-void createPlaneGeometry(const hkVector4f& normal, const hkVector4f& dir, const hkVector4f& center, const hkVector4f& halfExtents, hkGeometry& geomOut) {
-    geomOut.m_vertices.setSize(5);
-    geomOut.m_triangles.setSize(4);
+void createPlaneGeometry(const hkVector4f& normal, const hkVector4f& perpToNormal, const hkVector4f& center, const hkVector4f& extents, hkGeometry& geometryOut) {
+    geometryOut.m_vertices.setSize(5);
+    geometryOut.m_triangles.setSize(4);
 
     hkVector4f side;
-    side.setCross(normal, dir);
-    side.mul(halfExtents);
+    side.setCross(normal, perpToNormal);
+    side.mul(extents);
 
     hkVector4f fwd;
-    fwd.setMul(halfExtents, dir);
+    fwd.setMul(extents, perpToNormal);
 
-    geomOut.m_vertices[0].setAdd(center, side);
-    geomOut.m_vertices[0].add(fwd);
-    geomOut.m_vertices[1].setAdd(center, side);
-    geomOut.m_vertices[1].sub(fwd);
-    geomOut.m_vertices[2].setSub(center, side);
-    geomOut.m_vertices[2].setAdd(geomOut.m_vertices[2], fwd);
-    geomOut.m_vertices[3].setSub(center, side);
-    geomOut.m_vertices[3].sub(fwd);
-    geomOut.m_vertices[4] = center;
+    geometryOut.m_vertices[0].setAdd(center, side);
+    geometryOut.m_vertices[0].add(fwd);
+    geometryOut.m_vertices[1].setAdd(center, side);
+    geometryOut.m_vertices[1].sub(fwd);
+    geometryOut.m_vertices[2].setSub(center, side);
+    geometryOut.m_vertices[2].setAdd(geometryOut.m_vertices[2], fwd);
+    geometryOut.m_vertices[3].setSub(center, side);
+    geometryOut.m_vertices[3].sub(fwd);
+    geometryOut.m_vertices[4] = center;
 
-    geomOut.m_triangles[0].set(2, 4, 3);
-    geomOut.m_triangles[1].set(0, 4, 2);
-    geomOut.m_triangles[2].set(1, 4, 0);
-    geomOut.m_triangles[3].set(3, 4, 1);
+    geometryOut.m_triangles[0].set(2, 4, 3);
+    geometryOut.m_triangles[1].set(0, 4, 2);
+    geometryOut.m_triangles[2].set(1, 4, 0);
+    geometryOut.m_triangles[3].set(3, 4, 1);
 }
 }   // namespace ns_hkGeometryUtils_createPlaneGeometry
 
@@ -440,22 +440,22 @@ public:
 
 void hkGeometryUtils_getGeometryInsideAabb_hkArray(void* obj, void* arg2, void* arg3, void* arg4, ValueBuffer* buffer, uint32_t value);
 
-void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* arg2, void* arg3, void* arg4, uint32_t value)
+void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* geometryIn, void* geometryOut, void* aabb, uint32_t mode)
 {
-    ValueBuffer buffer;
-    buffer.data = 0;
-    buffer.unk08 = 0;
-    buffer.count = static_cast<int32_t>(0x80000000u);
+    ValueBuffer vertexRemap;
+    vertexRemap.data = 0;
+    vertexRemap.unk08 = 0;
+    vertexRemap.count = static_cast<int32_t>(0x80000000u);
 
-    hkGeometryUtils_getGeometryInsideAabb_hkArray(obj, arg2, arg3, arg4, &buffer, value);
+    hkGeometryUtils_getGeometryInsideAabb_hkArray(obj, geometryIn, geometryOut, aabb, &vertexRemap, mode);
 
-    int32_t count = buffer.count;
-    buffer.unk08 = 0;
+    int32_t count = vertexRemap.count;
+    vertexRemap.unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(buffer.data, bytes);
+        allocator->unk20(vertexRemap.data, bytes);
     }
     return obj;
 }
@@ -979,7 +979,7 @@ struct Node {
     Edge* findEdge(unsigned int key);
 };
 
-Edge* Node::findEdge(unsigned int key)
+Edge* Node::findEdge(unsigned int endpointIndex)
 {
     int64_t count = this->count;
     int32_t index = 0;
@@ -987,7 +987,7 @@ Edge* Node::findEdge(unsigned int key)
     if (count > 0) {
         Edge* item = items;
         do {
-            if (item->key == key)
+            if (item->key == endpointIndex)
                 return &items[index];
             ++i;
             ++index;
@@ -1188,30 +1188,30 @@ struct Object {
     uint32_t c;
 };
 
-bool sameTriangleConsideringWinding(const Object* lhs, const Object* rhs)
+bool sameTriangleConsideringWinding(const Object* triA, const Object* triB)
 {
-    uint32_t lhsA = lhs->a;
-    uint32_t rhsA = rhs->a;
+    uint32_t lhsA = triA->a;
+    uint32_t rhsA = triB->a;
     bool result;
 
     if (lhsA == rhsA
-        && lhs->b == rhs->b
-        && lhs->c == rhs->c)
+        && triA->b == triB->b
+        && triA->c == triB->c)
     {
         result = true;
     }
     else
     {
-        uint32_t rhsB = rhs->b;
+        uint32_t rhsB = triB->b;
         if (lhsA == rhsB
-            && lhs->b == rhs->c
-            && lhs->c == rhsA)
+            && triA->b == triB->c
+            && triA->c == rhsA)
         {
             result = true;
         }
-        else if (lhsA == rhs->c
-            && lhs->b == rhsA
-            && lhs->c == rhsB)
+        else if (lhsA == triB->c
+            && triA->b == rhsA
+            && triA->c == rhsB)
         {
             result = true;
         }
@@ -1249,15 +1249,15 @@ struct Object
     __m128 v;
 };
 
-__m128* determinant3x3(__m128* output, const Object* factor, const Object* a, const Object* b)
+__m128* determinant3x3(__m128* output, const Object* col0, const Object* col1, const Object* col2)
 {
     __m128* result = output;
-    __m128 x = a->v;
-    __m128 y = b->v;
+    __m128 x = col1->v;
+    __m128 y = col2->v;
     __m128 s = _mm_mul_ps(_mm_shuffle_ps(x, x, 0xc9), y);
     y = _mm_mul_ps(_mm_shuffle_ps(y, y, 0xc9), x);
     __m128 d = _mm_shuffle_ps(_mm_sub_ps(y, s), _mm_sub_ps(y, s), 0xc9);
-    d = _mm_mul_ps(d, factor->v);
+    d = _mm_mul_ps(d, col0->v);
     __m128 r = _mm_shuffle_ps(d, d, 0x55);
     r = _mm_add_ps(r, _mm_shuffle_ps(d, d, 0));
     r = _mm_add_ps(r, _mm_shuffle_ps(d, d, 0xaa));
@@ -1275,11 +1275,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(hkMemoryAllocator* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(hkMemoryAllocator* object, uint32_t& reqNumInOut)
 {
-    int scaled = value << 5;
+    int scaled = reqNumInOut << 5;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 32;
+    reqNumInOut = scaled / 32;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt
@@ -1293,11 +1293,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32
@@ -1311,11 +1311,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef(hkMemoryAllocator* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef(hkMemoryAllocator* object, uint32_t& reqNumInOut)
 {
-    int scaled = value << 5;
+    int scaled = reqNumInOut << 5;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 32;
+    reqNumInOut = scaled / 32;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef
@@ -1343,11 +1343,11 @@ public:
 
 // Allocates room for count spheres and corrects count to the number of
 // spheres the allocator actually granted.
-hkSphere* hkMemoryAllocator_bufAlloc_triInfo(hkMemoryAllocator& alloc, int& count)
+hkSphere* hkMemoryAllocator_bufAlloc_triInfo(hkMemoryAllocator& alloc, int& reqNumInOut)
 {
-    int bytes = count * static_cast<int>(sizeof(hkSphere));
+    int bytes = reqNumInOut * static_cast<int>(sizeof(hkSphere));
     void* pBuffer = alloc.Alloc(&bytes);
-    count = bytes / static_cast<int>(sizeof(hkSphere));
+    reqNumInOut = bytes / static_cast<int>(sizeof(hkSphere));
     return static_cast<hkSphere*>(pBuffer);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_triInfo
@@ -1361,12 +1361,12 @@ struct Edge
     uint8_t unk00[0x38];
 };
 
-void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge(Edge* items, int count, void* arg)
+void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge(Edge* t, int n, void* tcopy)
 {
-    Edge* item = items;
-    for (int i = 0; i < count; ++i) {
+    Edge* item = t;
+    for (int i = 0; i < n; ++i) {
         if (item != 0) {
-            hkGeometryUtils_Node_Edge_ctor(item, arg);
+            hkGeometryUtils_Node_Edge_ctor(item, tcopy);
         }
         ++item;
     }
@@ -1480,10 +1480,10 @@ public:
 
 // src: PC_PDB_2019 0x1418359a0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -1501,11 +1501,11 @@ struct Node {
     Object entries[1];
 };
 
-void hkArrayUtil_destruct_hkGeometryUtils_Node(Node* table, int count)
+void hkArrayUtil_destruct_hkGeometryUtils_Node(Node* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkGeometryUtils_Node_dtor(&table->entries[index]);
+        hkGeometryUtils_Node_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkGeometryUtils_Node
@@ -2325,13 +2325,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkGeometryUtils_Node_Edge_operator_delete(int64_t argument1)
+void hkGeometryUtils_Node_Edge_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x38));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x38));
   }
   return;
 }
@@ -2538,10 +2538,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2655,10 +2655,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2741,15 +2741,15 @@ struct ItemArray
 void hkArrayUtil_reserveMore(void*,LocalItemArray*,int);
 void hkGeometryUtils_Node_Edge_ctor(void*,void*);
 
-void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* owner, const Edge* source)
+void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* alloc, const Edge* t)
 {
     uint32_t capacity = array->capacityBits & 0x3fffffff;
     if (array->size == (int32_t)capacity)
-        hkArrayUtil_reserveMore(owner, (LocalItemArray*)array, 0x38);
+        hkArrayUtil_reserveMore(alloc, (LocalItemArray*)array, 0x38);
 
     Edge* slot = array->data + array->size;
     if (slot != 0)
-        hkGeometryUtils_Node_Edge_ctor(slot, (void*)source);
+        hkGeometryUtils_Node_Edge_ctor(slot, (void*)t);
 
     array->size++;
 }
@@ -2769,15 +2769,15 @@ struct Object
 void* hkArrayUtil_reserveMore(void*, Object*, int);
 void* hkGeometryUtils_Node_ctor(void*, void*);
 
-void hkArrayBase_hkGeometryUtils_Node_pushBack(Object* apArg1, void* apArg2, void* apArg3)
+void hkArrayBase_hkGeometryUtils_Node_pushBack(Object* apArg1, void* alloc, void* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x18);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
-        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24, apArg3);
+        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24, t);
     }
     ++apArg1->m8;
 }
@@ -2818,21 +2818,21 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* apArg2, Triangle* apArg3)
+void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* alloc, Triangle* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x18);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
-        sub->m0 = apArg3->m0;
-        sub->m4 = apArg3->m4;
-        sub->m8 = apArg3->m8;
-        sub->mc = apArg3->mc;
-        sub->m10 = apArg3->m10;
-        sub->m14 = apArg3->m14;
+        sub->m0 = t->m0;
+        sub->m4 = t->m4;
+        sub->m8 = t->m8;
+        sub->mc = t->mc;
+        sub->m10 = t->m10;
+        sub->m14 = t->m14;
     }
     ++apArg1->m8;
 }
@@ -2899,15 +2899,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x38);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x38);
     }
     else
     {
@@ -2931,15 +2931,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkGeometryUtils_Node_Triangle_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkGeometryUtils_Node_Triangle_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
     }
     else
     {
@@ -3332,22 +3332,22 @@ struct hkGeometryUtils {
 template <>
 hkArrayBase<hkGeometryUtils::Node::Triangle>&
 hkArrayBase<hkGeometryUtils::Node::Triangle>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkGeometryUtils::Node::Triangle>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkGeometryUtils::Node::Triangle>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkGeometryUtils::Node::Triangle));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkGeometryUtils::Node::Triangle));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }
@@ -3368,7 +3368,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 void hkGeometryUtils_Node_Edge_ctor(void*, void*);
 
-void hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack(Object* apArg1, void* apArg2)
+void hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack(Object* apArg1, void* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -3376,7 +3376,7 @@ void hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack(Object*
     }
     if (((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x38)) != 0)
     {
-        hkGeometryUtils_Node_Edge_ctor((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x38), apArg2);
+        hkGeometryUtils_Node_Edge_ctor((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x38), e);
     }
     ++apArg1->m8;
 }
@@ -3397,7 +3397,7 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 void hkGeometryUtils_Node_ctor(void*, void*);
 
-void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack(Object* apArg1, void* apArg2)
+void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack(Object* apArg1, void* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -3405,7 +3405,7 @@ void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack(Object* apAr
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
-        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24, apArg2);
+        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24, e);
     }
     ++apArg1->m8;
 }
@@ -3483,16 +3483,16 @@ struct ItemArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, ItemArray*, int);
 
-void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* array, const Triangle* item)
+void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* array, const Triangle* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 
     Triangle* slot = array->data + array->size;
-    slot->m_a = item->m_a;
-    slot->m_b = item->m_b;
-    slot->m_c = item->m_c;
-    slot->m_material = item->m_material;
+    slot->m_a = e->m_a;
+    slot->m_b = e->m_b;
+    slot->m_c = e->m_c;
+    slot->m_material = e->m_material;
 
     ++array->size;
 }

@@ -33,18 +33,18 @@ bool NiKeyBasedInterpolator_IsEqual(NiQuaternionInterpolator* interpolator, NiQu
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiQuaternionInterpolator) and RTTI. Equal when the
 // base is equal, the constant rotation matches and both hold equal key data or neither holds any.
-bool IsEqual(NiQuaternionInterpolator* interpolator, NiQuaternionInterpolator* other)
+bool IsEqual(NiQuaternionInterpolator* interpolator, NiQuaternionInterpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other) || interpolator->w != other->w ||
-        interpolator->x != other->x ||
-        interpolator->y != other->y ||
-        interpolator->z != other->z) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->w != pkObject->w ||
+        interpolator->x != pkObject->x ||
+        interpolator->y != pkObject->y ||
+        interpolator->z != pkObject->z) {
         return false;
     }
-    if ((interpolator->keyData && !other->keyData) || (!interpolator->keyData && other->keyData)) {
+    if ((interpolator->keyData && !pkObject->keyData) || (!interpolator->keyData && pkObject->keyData)) {
         return false;
     }
-    if (interpolator->keyData && !interpolator->keyData->IsEqual(other->keyData)) {
+    if (interpolator->keyData && !interpolator->keyData->IsEqual(pkObject->keyData)) {
         return false;
     }
     return true;

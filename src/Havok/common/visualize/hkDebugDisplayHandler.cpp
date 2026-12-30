@@ -242,23 +242,23 @@ public:
 // src: PC_PDB_2019 0x1419cf930
 void hkDebugDisplayHandler::displayFrame(const hkQsTransformf& worldFromLocal, float size, int id, int tag)
 {
-    hkVector4f v;
-    v.setZero();
-    hkVector4f pt0; pt0.setTransformedPos(worldFromLocal, v);
-    v.set(size, 0, 0, 0);
-    hkVector4f pt1; pt1.setTransformedPos(worldFromLocal, v);
-    v.set(0, size, 0, 0);
-    hkVector4f pt2; pt2.setTransformedPos(worldFromLocal, v);
-    v.set(0, 0, size, 0);
-    hkVector4f pt3; pt3.setTransformedPos(worldFromLocal, v);
+    hkVector4f vec;
+    vec.setZero();
+    hkVector4f ZERO; ZERO.setTransformedPos(worldFromLocal, vec);
+    vec.set(size, 0, 0, 0);
+    hkVector4f X; X.setTransformedPos(worldFromLocal, vec);
+    vec.set(0, size, 0, 0);
+    hkVector4f Y; Y.setTransformedPos(worldFromLocal, vec);
+    vec.set(0, 0, size, 0);
+    hkVector4f Z; Z.setTransformedPos(worldFromLocal, vec);
 
-    hkVector4f dir1; dir1.setSub(pt1, pt0);
-    hkVector4f dir2; dir2.setSub(pt2, pt0);
-    hkVector4f dir3; dir3.setSub(pt3, pt0);
+    hkVector4f dirX; dirX.setSub(X, ZERO);
+    hkVector4f dirY; dirY.setSub(Y, ZERO);
+    hkVector4f dirZ; dirZ.setSub(Z, ZERO);
 
-    displayArrow(pt0, dir1, hkColor_RED, id, tag);
-    displayArrow(pt0, dir2, hkColor_GREEN, id, tag);
-    displayArrow(pt0, dir3, hkColor_BLUE, id, tag);
+    displayArrow(ZERO, dirX, hkColor_RED, id, tag);
+    displayArrow(ZERO, dirY, hkColor_GREEN, id, tag);
+    displayArrow(ZERO, dirZ, hkColor_BLUE, id, tag);
 }
 }   // namespace ns_hkDebugDisplayHandler_displayFrame_hkQsTransformf
 
@@ -620,10 +620,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hkMatrix4f(int count)
+void* hkAllocateStack_hkMatrix4f(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 64);
+    return stack->fastBlockAlloc(n * 64);
 }
 }   // namespace ns_hkAllocateStack_hkMatrix4f
 

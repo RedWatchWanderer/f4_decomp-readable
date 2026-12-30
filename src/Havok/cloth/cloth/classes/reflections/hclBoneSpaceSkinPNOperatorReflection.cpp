@@ -15,9 +15,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceSkinPNOperator(Object* apArg1)
+void cleanupLoadedObjecthclBoneSpaceSkinPNOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNOperator
 
@@ -152,13 +152,13 @@ struct ThreadContext
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hclBoneSpaceSkinPNOperator_operator_delete(WorkItem* item, uint64_t defaultQueueIndex)
+void hclBoneSpaceSkinPNOperator_operator_delete(WorkItem* p, uint64_t nbytes)
 {
-    const uint16_t index = item->queueIndex;
+    const uint16_t index = p->queueIndex;
     if (index != UINT16_MAX)
-        defaultQueueIndex = index;
+        nbytes = index;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->service->Submit(item, static_cast<uint32_t>(defaultQueueIndex));
+    context->service->Submit(p, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hclBoneSpaceSkinPNOperator_operator_delete
 

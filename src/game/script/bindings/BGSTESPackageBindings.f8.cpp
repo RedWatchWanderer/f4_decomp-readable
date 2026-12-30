@@ -151,14 +151,14 @@ namespace GameScript {
     void BindTESPackageToScript(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM);
 }
 
-void GameScript::BindTESPackageToScript(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM) {
+void GameScript::BindTESPackageToScript(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& apVM) {
     MemoryContextScope kScope(0x17);
-    arVM->BindNativeMethod(
+    apVM->BindNativeMethod(
         reinterpret_cast<BSScript::IFunction*>(
             new BSScript::NativeFunction0<TESPackage, TESQuest*>(
-                "GetOwningQuest", "Package", &GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Package_GetOwningQuest, arVM)));
-    arVM->BindNativeMethod(
+                "GetOwningQuest", "Package", &GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Package_GetOwningQuest, apVM)));
+    apVM->BindNativeMethod(
         reinterpret_cast<BSScript::IFunction*>(
             new BSScript::NativeFunction0<TESPackage, const TESPackage*>(
-                "GetTemplate", "Package", &GameScript_mem_Package_GetTemplate, arVM)));
+                "GetTemplate", "Package", &GameScript_mem_Package_GetTemplate, apVM)));
 }

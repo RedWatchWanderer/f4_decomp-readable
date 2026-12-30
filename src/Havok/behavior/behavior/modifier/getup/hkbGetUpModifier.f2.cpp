@@ -25,14 +25,14 @@ struct hkbGetUpModifier {
     int16_t m_anotherBoneIndex;
 };
 
-extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const hkbCharacter* character, void* errorOut) {
+extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const hkbCharacter* character, void* errorString) {
     const void* bs = self->m_variableBindingSet;
     bool hasRoot = (self->m_rootBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "rootBoneIndex") != 0);
     bool hasOther = (self->m_otherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "otherBoneIndex") != 0);
     bool hasAnother = (self->m_anotherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "anotherBoneIndex") != 0);
 
     if ((int)hasAnother + (int)hasOther + (int)hasRoot < 3) {
-        hkStringPtr_operator_assign_char(errorOut, "You must specify all three bone indices.");
+        hkStringPtr_operator_assign_char(errorString, "You must specify all three bone indices.");
         return false;
     }
 
@@ -40,7 +40,7 @@ extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const hkb
         if (self->m_rootBoneIndex == self->m_otherBoneIndex ||
             self->m_rootBoneIndex == self->m_anotherBoneIndex ||
             self->m_otherBoneIndex == self->m_anotherBoneIndex) {
-            hkStringPtr_operator_assign_char(errorOut, "You must specify unique bone indices for the pose matching bones.");
+            hkStringPtr_operator_assign_char(errorString, "You must specify unique bone indices for the pose matching bones.");
             return false;
         }
     }
@@ -53,7 +53,7 @@ extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const hkb
     bool hasNormal = !isZero || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "groundNormal") != 0);
 
     if (hasDur && !hasNormal) {
-        hkStringPtr_operator_assign_char(errorOut, "If m_alignWithGroundDuration is non-zero you should set m_groundNormal.");
+        hkStringPtr_operator_assign_char(errorString, "If m_alignWithGroundDuration is non-zero you should set m_groundNormal.");
         return false;
     }
     return true;

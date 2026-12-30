@@ -232,14 +232,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_ctor

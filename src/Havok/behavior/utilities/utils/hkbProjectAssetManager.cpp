@@ -61,7 +61,7 @@ struct hkbProjectAssetManager
     void* m_scriptLoader;
 };
 
-void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, hkbAssetLoader* apArg2, hkbPhysicsInterface* apArg3, int apArg4)
+void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, hkbAssetLoader* assetLoader, hkbPhysicsInterface* physicsInterface, int assetManagementMode)
 {
     apArg1->m0 = hkbProjectAssetManager_vftable;
     apArg1->m_memSizeAndRefCount = 0xffff0001;
@@ -78,7 +78,7 @@ void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, hkbAssetLoader
     apArg1->m_animationAssetsToLoadCountMap_m_map_m_hashMod = 0xffffffff;
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m90, hkStringMapOperations());
     apArg1->m_scriptLoader = 0;
-    hkbProjectAssetManager_init(apArg1, apArg2, apArg3, apArg4);
+    hkbProjectAssetManager_init(apArg1, assetLoader, physicsInterface, assetManagementMode);
     return apArg1;
 }
 }   // namespace ns_hkbProjectAssetManager_ctor
@@ -127,17 +127,17 @@ void hkbBehaviorLinkingUtils_linkBehavior(hkbBehaviorGraph* obj, void* rdx, void
 void hkbBehaviorGraph_computeUniqueNodeIds(hkbBehaviorGraph* obj, int* out);
 void hkbBehaviorGraph_initializeGlobalTransitionData(hkbBehaviorGraph* obj);
 
-void hkbProjectAssetManager_linkBehavior(hkbProjectAssetManager* a, void* b, hkbWorld* source)
+void hkbProjectAssetManager_linkBehavior(hkbProjectAssetManager* a, void* behaviorName, hkbWorld* world)
 {
-    void* result = hkbProjectAssetManager_findBehavior(a, b);
+    void* result = hkbProjectAssetManager_findBehavior(a, behaviorName);
     hkbBehaviorGraph* obj = (hkbBehaviorGraph*)result;
     hkbProjectAssetManager_unlinkBehavior(a, result);
 
     if (obj->m_isLinked == 0)
     {
-        hkbBehaviorLinkingUtils_linkBehavior(obj, &source->field90, &source->field68, &source->field40, &source->fieldb8);
-        int local = 0;
-        hkbBehaviorGraph_computeUniqueNodeIds(obj, &local);
+        hkbBehaviorLinkingUtils_linkBehavior(obj, &world->field90, &world->field68, &world->field40, &world->fieldb8);
+        int nextId = 0;
+        hkbBehaviorGraph_computeUniqueNodeIds(obj, &nextId);
     }
 
     hkbBehaviorGraph_initializeGlobalTransitionData(obj);
@@ -466,9 +466,9 @@ struct hkbProjectAssetManager
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkbProjectAssetManager::findBehavior(void* apArg2)
+void hkbProjectAssetManager::findBehavior(void* behaviorName)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m28, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m28, behaviorName, 0);
 }
 }   // namespace ns_hkbProjectAssetManager_findBehavior
 
@@ -488,23 +488,23 @@ void hkStringBuf_pathNormalize(hkStringBuf* b);
 hkStrArr* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* map, const char* key, hkStrArr* def);
 void hkStringPtr_ctor_2(hkStringPtr* dst, const hkStringPtr* src);
 void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);
-void hkbProjectAssetManager_getDependentResources(char* self, const char* projectPath, hkStrArr* out)
+void hkbProjectAssetManager_getDependentResources(char* self, const char* projectPath, hkStrArr* dependentResourceFileNames)
 {
-  hkStringBuf path;
-  hkStringBuf_ctor_char(&path, projectPath);
-  hkStringBuf_pathNormalize(&path);
-  hkStrArr* deps = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(self + 0x90, path.data, 0);
+  hkStringBuf normalizedPath;
+  hkStringBuf_ctor_char(&normalizedPath, projectPath);
+  hkStringBuf_pathNormalize(&normalizedPath);
+  hkStrArr* deps = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(self + 0x90, normalizedPath.data, 0);
   if (deps) {
     for (int i = 0; i < deps->size; i++) {
       hkStringPtr* src = &deps->data[i];
-      if (out->size == (out->capAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, out, 8);
-      hkStringPtr* dst = out->data + out->size;
+      if (dependentResourceFileNames->size == (dependentResourceFileNames->capAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dependentResourceFileNames, 8);
+      hkStringPtr* dst = dependentResourceFileNames->data + dependentResourceFileNames->size;
       if (dst) hkStringPtr_ctor_2(dst, src);
-      out->size++;
+      dependentResourceFileNames->size++;
     }
   }
-  path.size = 0;
-  if (path.capAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFreeAlt(&hkContainerTempAllocator_s_alloc, path.data, path.capAndFlags & 0x3fffffff);
+  normalizedPath.size = 0;
+  if (normalizedPath.capAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFreeAlt(&hkContainerTempAllocator_s_alloc, normalizedPath.data, normalizedPath.capAndFlags & 0x3fffffff);
 }
 }   // namespace ns_hkbProjectAssetManager_getDependentResources
 
@@ -1206,10 +1206,10 @@ void hkbProjectAssetManager::unloadCharacterInstanceInternal(hkbCharacter *chara
         hkbProjectData *projectData =
             (hkbProjectData *)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(m_projectDatas, (hkUlong)info->m_characterInfo->m_projectName.cString(), 0);
         hkbProjectStringData *stringData = projectData->m_stringData;
-        PathBuf path(stringData->m_rootPath.cString());
-        path.append(stringData->m_animationPath.cString());
+        PathBuf animationPath(stringData->m_rootPath.cString());
+        animationPath.append(stringData->m_animationPath.cString());
         hkbBehaviorLoadingUtils::unloadAnimations(setup->m_data->m_stringData, abs, *m_behaviorAssetLoader,
-                                                  path.cString(), 0, &m_animationAssetsToLoadCountMap, 0);
+                                                  animationPath.cString(), 0, &m_animationAssetsToLoadCountMap, 0);
       }
       if (abs != setup->m_animationBindingSet) {
         m_animationBindingSetInfos.remove(abs);
@@ -1236,9 +1236,9 @@ struct hkbProjectAssetManager
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkbProjectAssetManager::getAnimationBindingSetInfo(hkbAnimationBindingSet* apArg2)
+void hkbProjectAssetManager::getAnimationBindingSetInfo(hkbAnimationBindingSet* animationBindingSet)
 {
-    hkMapBase_getWithDefault_uint64(&m58, apArg2, 0);
+    hkMapBase_getWithDefault_uint64(&m58, animationBindingSet, 0);
 }
 }   // namespace ns_hkbProjectAssetManager_getAnimationBindingSetInfo
 
@@ -1868,10 +1868,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCharacter_operator_new(unsigned long long value)
+void hkbCharacter_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbCharacter_operator_new
 
@@ -1898,10 +1898,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbScriptAssetLoader_operator_new(unsigned long long value)
+void hkbScriptAssetLoader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbScriptAssetLoader_operator_new
 

@@ -70,9 +70,9 @@ struct SysAllocStatic {
     void* unk160;
 };
 
-SysAllocStatic* Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2(SysAllocStatic* self, void* arg)
+SysAllocStatic* Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2(SysAllocStatic* self, void* minSize)
 {
-    self->unk08 = arg;
+    self->unk08 = minSize;
     self->vftable = &Scaleform_SysAllocStatic_vftable;
     void* result = 0;
     uintptr_t child = (uintptr_t)self;
@@ -200,10 +200,10 @@ struct SysAllocStatic
 
 void Scaleform_HeapPT_AllocLite_Alloc(void*, void*, void*, void*);
 
-void Scaleform_SysAllocStatic_Alloc(SysAllocStatic* apArg1, void* apArg2, void* apArg3)
+void Scaleform_SysAllocStatic_Alloc(SysAllocStatic* apArg1, void* size, void* alignment)
 {
     __int64 tmp;
-    Scaleform_HeapPT_AllocLite_Alloc(apArg1->pAllocator, apArg2, apArg3, &tmp);
+    Scaleform_HeapPT_AllocLite_Alloc(apArg1->pAllocator, size, alignment, &tmp);
 }
 }   // namespace ns_Scaleform_SysAllocStatic_Alloc
 
@@ -444,13 +444,13 @@ struct Info
 };
 
 
-int Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* apArg2)
+int Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* i)
 {
     void* value = apArg1->m18->m8;
-    apArg2->HasRealloc = 1;
-    apArg2->MaxAlign = 0;
-    apArg2->Granularity = 0;
-    apArg2->MinAlign = value;
+    i->HasRealloc = 1;
+    i->MaxAlign = 0;
+    i->Granularity = 0;
+    i->MinAlign = value;
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetInfo
@@ -705,9 +705,9 @@ struct SysAllocStatic
 
 void Scaleform_HeapPT_AllocLite_VisitMem(void*, void*, int);
 
-void Scaleform_SysAllocStatic_VisitMem(SysAllocStatic* apArg1, void* apArg2)
+void Scaleform_SysAllocStatic_VisitMem(SysAllocStatic* apArg1, void* visitor)
 {
-    Scaleform_HeapPT_AllocLite_VisitMem(apArg1->pAllocator, apArg2, 1);
+    Scaleform_HeapPT_AllocLite_VisitMem(apArg1->pAllocator, visitor, 1);
 }
 }   // namespace ns_Scaleform_SysAllocStatic_VisitMem
 

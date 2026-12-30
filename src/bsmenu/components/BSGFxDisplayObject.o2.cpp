@@ -65,12 +65,12 @@ struct Display
     void BSGFxDisplayObject_RemoveChild(const BSGFxDisplayObject& child);
 };
 
-void Display::BSGFxDisplayObject_RemoveChild(const BSGFxDisplayObject& child)
+void Display::BSGFxDisplayObject_RemoveChild(const BSGFxDisplayObject& arChildDisplayObject)
 {
-    Scaleform::GFx::Value result;
-    Scaleform::GFx::Value arg;
-    Scaleform_GFx_Value_operator_assign(&arg, child.inner);
-    root.Invoke("removeChild", &result, &arg, 1);
+    Scaleform::GFx::Value gfxResult;
+    Scaleform::GFx::Value gfxArgs;
+    Scaleform_GFx_Value_operator_assign(&gfxArgs, arChildDisplayObject.inner);
+    root.Invoke("removeChild", &gfxResult, &gfxArgs, 1);
 }
 }   // namespace ns_BSGFxDisplayObject_RemoveChild
 

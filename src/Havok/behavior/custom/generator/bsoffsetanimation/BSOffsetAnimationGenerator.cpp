@@ -150,9 +150,9 @@ struct BSOffsetAnimationGenerator
     BSOffsetAnimationGenerator* BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
 };
 
-BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
+BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag aFlag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(this, aFlag);
     vtable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&unk50);
     vtable = BSOffsetAnimationGenerator_vftable;
@@ -164,7 +164,7 @@ BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::BSOffsetAnimationGenerat
     m_bOffsetValid = false;
     void** slot = &m_userData;
     *slot = 0;
-    if (flag.finishing)
+    if (aFlag.finishing)
         m_type = 0x12;
     return this;
 }
@@ -239,14 +239,14 @@ public:
 };
 extern int GetNumberOfChildren(BSOffsetAnimationGenerator &arOffsetGen, int aFlags);
 // src: PC_PDB_2019 0x141f6ff70
-void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, int flags, ChildrenInfo &childrenInfo) {
-  int numChildren = GetNumberOfChildren(*self, flags);
-  childrenInfo.m_childInfos.setSize(numChildren);
-  childrenInfo.m_childInfos[0].m_node = self->m_generator;
-  childrenInfo.m_childInfos[0].m_syncToParent = true;
+void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, int aFlags, ChildrenInfo &arChildrenInfo) {
+  int numChildren = GetNumberOfChildren(*self, aFlags);
+  arChildrenInfo.m_childInfos.setSize(numChildren);
+  arChildrenInfo.m_childInfos[0].m_node = self->m_generator;
+  arChildrenInfo.m_childInfos[0].m_syncToParent = true;
   if (numChildren > 1) {
-    childrenInfo.m_childInfos[1].m_node = self->m_offsetGenerator;
-    childrenInfo.m_childInfos[1].m_syncToParent = false;
+    arChildrenInfo.m_childInfos[1].m_node = self->m_offsetGenerator;
+    arChildrenInfo.m_childInfos[1].m_syncToParent = false;
   }
 }
 }   // namespace ns_BSOffsetAnimationGenerator_getChildren
@@ -331,7 +331,7 @@ struct ProfilerContext {
 
 void BSOffsetAnimationGenerator_SetupOffset(void* self, void* arg);
 
-void BSOffsetAnimationGenerator_update(void* self, void* arg)
+void BSOffsetAnimationGenerator_update(void* self, void* arContext)
 {
     ProfilerContext* ctx = (ProfilerContext*)TlsGetValue(hkMonitorStream_m_instance);
     ProfilerEntry* entry = ctx->cursor;
@@ -343,7 +343,7 @@ void BSOffsetAnimationGenerator_update(void* self, void* arg)
         ctx->cursor = entry + 1;
     }
 
-    BSOffsetAnimationGenerator_SetupOffset(self, arg);
+    BSOffsetAnimationGenerator_SetupOffset(self, arContext);
 
     ctx = (ProfilerContext*)TlsGetValue(hkMonitorStream_m_instance);
     entry = ctx->cursor;
@@ -399,7 +399,7 @@ void* hkbGeneratorOutputUtils_copyGeneratorOutput(void*, void*, Object*);
 void* BSOffsetAnimationGeneratorUtils_generateInternal(void*, void*, void*, void*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, void* apArg2, Object3* apArg3, void* apArg4)
+void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, void* apArg2, Object3* apActiveChildrenOutput, void* arOutput)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -409,11 +409,11 @@ void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, voi
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    if (apArg4 != apArg3->m0 && apArg3->m0 != 0)
+    if (arOutput != apActiveChildrenOutput->m0 && apActiveChildrenOutput->m0 != 0)
     {
-        hkbGeneratorOutputUtils_copyGeneratorOutput(apArg3->m0, apArg4, result);
+        hkbGeneratorOutputUtils_copyGeneratorOutput(apActiveChildrenOutput->m0, arOutput, result);
     }
-    BSOffsetAnimationGeneratorUtils_generateInternal(apArg1, &apArg1->mb8, &apArg1->mc8, apArg3, apArg4);
+    BSOffsetAnimationGeneratorUtils_generateInternal(apArg1, &apArg1->mb8, &apArg1->mc8, apActiveChildrenOutput, arOutput);
     Object* result4 = TlsGetValue(hkMonitorStream_m_instance);
     if (result4->m8 < result4->m18)
     {
@@ -522,20 +522,20 @@ class BSOffsetAnimationGenerator
 };
 
 // src: PC_PDB_2019 0x141f70930
-hkBool BSOffsetAnimationGenerator::SampleOffsetData(const hkaAnimationBinding& binding,
-                                                    const hkaAnimation& animation, float time)
+hkBool BSOffsetAnimationGenerator::SampleOffsetData(const hkaAnimationBinding& arBinding,
+                                                    const hkaAnimation& arAnimation, float afSampleTime)
 {
-    animation.samplePartialTracks(time, m_offsetTransforms.getSize(), m_offsetTransforms.begin(), 0, 0);
+    arAnimation.samplePartialTracks(afSampleTime, m_offsetTransforms.getSize(), m_offsetTransforms.begin(), 0, 0);
 
     hkBool hasOffset(false);
-    const hkBool useTrackIndices = binding.m_transformTrackToBoneIndices.isEmpty();
+    const hkBool useTrackIndices = arBinding.m_transformTrackToBoneIndices.isEmpty();
     for (int track = 0; track < m_offsetBoneIndices.getSize(); ++track) {
         if (m_offsetTransforms[track].isApproximatelyEqual(hkQsTransformf(hkQsTransformf::IDENTITY))) {
             m_offsetBoneIndices[track] = -1;
         } else {
             hasOffset = true;
             m_offsetBoneIndices[track] = useTrackIndices ? static_cast<short>(track)
-                                                       : binding.m_transformTrackToBoneIndices[track];
+                                                       : arBinding.m_transformTrackToBoneIndices[track];
         }
     }
     return hasOffset;
@@ -736,12 +736,12 @@ struct CountedHeader
 };
 
 // Returns a counted object's block to the thread's heap, using the recorded size when there is one.
-void BSOffsetAnimationGenerator_operator_delete(void* memory, size_t size)
+void BSOffsetAnimationGenerator_operator_delete(void* p, size_t nbytes)
 {
-    CountedHeader* header = static_cast<CountedHeader*>(memory);
-    int blockSize = static_cast<int>(header->memSize == 0xFFFF ? size : header->memSize);
+    CountedHeader* header = static_cast<CountedHeader*>(p);
+    int blockSize = static_cast<int>(header->memSize == 0xFFFF ? nbytes : header->memSize);
     ThreadState* state = static_cast<ThreadState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    state->heap->Free(memory, blockSize);
+    state->heap->Free(p, blockSize);
 }
 }   // namespace ns_BSOffsetAnimationGenerator_operator_delete
 

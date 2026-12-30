@@ -128,11 +128,11 @@ struct bhkPhysicsSystem
 unsigned __int64 hknpPhysicsSystemData_staticClass();
 void bhkStream_SaveBinary_hkClass(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void bhkPhysicsSystem_SaveBinary(bhkPhysicsSystem* apThis, unsigned __int64 auiArg1)
+void bhkPhysicsSystem_SaveBinary(bhkPhysicsSystem* apThis, unsigned __int64 arStream)
 {
 	unsigned __int64 u102 = apThis->spSystemData;
 	unsigned __int64 staticClass = hknpPhysicsSystemData_staticClass();
-	bhkStream_SaveBinary_hkClass(auiArg1, u102, staticClass);
+	bhkStream_SaveBinary_hkClass(arStream, u102, staticClass);
 }
 }   // namespace ns_bhkPhysicsSystem_SaveBinary
 
@@ -180,15 +180,15 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(bhkPhysicsSystem* apArg1, void* apArg2)
+void* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(bhkPhysicsSystem* apArg1, void* arSystemData)
 {
-    NiObject_ctor(apArg1, apArg2);
+    NiObject_ctor(apArg1, arSystemData);
     apArg1->m0 = bhkPhysicsSystem_vftable;
-    if (apArg2 != 0)
+    if (arSystemData != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(arSystemData);
     }
-    apArg1->spSystemData = apArg2;
+    apArg1->spSystemData = arSystemData;
     apArg1->spSystemInstance = 0;
     apArg1->ActivateOnAdd = 0;
     return apArg1;
@@ -350,11 +350,11 @@ struct bhkPhysicsSystem {
 };
 
 // Returns value `index` of the owner's table (+0x20) as a 32-bit value by value, or 0x7FFFFFFF without an owner.
-Int bhkPhysicsSystem::bhkPhysicsSystem_GetBodyId(int index) const
+Int bhkPhysicsSystem::bhkPhysicsSystem_GetBodyId(int auiBodyIdx) const
 {
     Int result(0x7FFFFFFF);
     if (spSystemInstance) {
-        result.value = spSystemInstance->values[index];
+        result.value = spSystemInstance->values[auiBodyIdx];
     }
     return result;
 }
@@ -393,11 +393,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d83d40
-bool bhkPhysicsSystem::ContainsBodyId(hknpBodyId id) const
+bool bhkPhysicsSystem::ContainsBodyId(hknpBodyId aBodyId) const
 {
     bool contains = false;
     if (instance)
-        contains = instance->bodyIds.indexOf(id) != -1;
+        contains = instance->bodyIds.indexOf(aBodyId) != -1;
     return contains;
 }
 }   // namespace ns_bhkPhysicsSystem_ContainsBodyId
@@ -660,9 +660,9 @@ struct bhkPhysicsSystem
     hknpMaterial* bhkPhysicsSystem_GetMaterialCinfo(int index);
 };
 
-hknpMaterial* bhkPhysicsSystem::bhkPhysicsSystem_GetMaterialCinfo(int index)
+hknpMaterial* bhkPhysicsSystem::bhkPhysicsSystem_GetMaterialCinfo(int auiMaterialIdx)
 {
-    return &spSystemData->elements[index];
+    return &spSystemData->elements[auiMaterialIdx];
 }
 }   // namespace ns_bhkPhysicsSystem_GetMaterialCinfo
 
@@ -725,7 +725,7 @@ struct bhkPhysicsSystem {
 };
 
 extern "C" void bhkWorld_CreatePhysicsSystemInstance(unsigned __int64, void*);
-void bhkPhysicsSystem_CreateInstanceImpl(bhkPhysicsSystem* self, unsigned __int64 a) { bhkWorld_CreatePhysicsSystemInstance(a, self->spSystemData); }
+void bhkPhysicsSystem_CreateInstanceImpl(bhkPhysicsSystem* self, unsigned __int64 arWorld) { bhkWorld_CreatePhysicsSystemInstance(arWorld, self->spSystemData); }
 }   // namespace ns_bhkPhysicsSystem_CreateInstanceImpl
 
 // @f4 0x141d84f20
@@ -791,11 +791,11 @@ struct bhkRagdollSystem
 unsigned __int64 hknpRagdollData_staticClass();
 void bhkStream_SaveBinary_hkClass(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void bhkRagdollSystem_SaveBinary(bhkRagdollSystem* apThis, unsigned __int64 auiArg1)
+void bhkRagdollSystem_SaveBinary(bhkRagdollSystem* apThis, unsigned __int64 arStream)
 {
 	unsigned __int64 u102 = apThis->spSystemData;
 	unsigned __int64 staticClass = hknpRagdollData_staticClass();
-	bhkStream_SaveBinary_hkClass(auiArg1, u102, staticClass);
+	bhkStream_SaveBinary_hkClass(arStream, u102, staticClass);
 }
 }   // namespace ns_bhkRagdollSystem_SaveBinary
 
@@ -977,7 +977,7 @@ struct bhkRagdollSystem {
 };
 
 extern "C" void bhkWorld_CreateRagdollInstance(unsigned __int64, void*);
-void bhkRagdollSystem_CreateInstanceImpl(bhkRagdollSystem* self, unsigned __int64 a) { bhkWorld_CreateRagdollInstance(a, self->spSystemData); }
+void bhkRagdollSystem_CreateInstanceImpl(bhkRagdollSystem* self, unsigned __int64 arWorld) { bhkWorld_CreateRagdollInstance(arWorld, self->spSystemData); }
 }   // namespace ns_bhkRagdollSystem_CreateInstanceImpl
 
 // @f4 0x141d87260
@@ -1010,17 +1010,17 @@ struct Find_hknpMaterialId_Struct {
     uint32_t size;
 };
 
-extern "C" uint32_t Find_hknpMaterialId(Find_hknpMaterialId_Struct* self, const uint16_t* value, uint32_t start)
+extern "C" uint32_t Find_hknpMaterialId(Find_hknpMaterialId_Struct* arArray, const uint16_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = self->size;
+    uint32_t count = arArray->size;
     uint32_t index = 0xFFFFFFFF;
-    uint32_t i = start;
-    if (start < count) {
+    uint32_t i = aiStartIndex;
+    if (aiStartIndex < count) {
         do {
             if (index != 0xFFFFFFFF) {
                 break;
             }
-            if (self->data[i] == *value) {
+            if (arArray->data[i] == *arValue) {
                 index = i;
             }
             ++i;
@@ -1056,11 +1056,11 @@ struct Prefix {
 
 struct Arr : Prefix, BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_hknpMotionId(const Arr* self, const uint32_t* key, uint32_t start)
+int Find_hknpMotionId(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < self->size && index == -1; ++i) {
-        if (((const uint32_t*)self->data)[i] == *key)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (((const uint32_t*)arArray->data)[i] == *arValue)
             index = i;
     }
     return index;
@@ -1091,17 +1091,17 @@ struct Find_hknpMaterialId_Struct {
     uint32_t size;
 };
 
-extern "C" uint32_t Find_hknpMotionPropertiesId(Find_hknpMaterialId_Struct* self, const uint16_t* value, uint32_t start)
+extern "C" uint32_t Find_hknpMotionPropertiesId(Find_hknpMaterialId_Struct* arArray, const uint16_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = self->size;
+    uint32_t count = arArray->size;
     uint32_t index = 0xFFFFFFFF;
-    uint32_t i = start;
-    if (start < count) {
+    uint32_t i = aiStartIndex;
+    if (aiStartIndex < count) {
         do {
             if (index != 0xFFFFFFFF) {
                 break;
             }
-            if (self->data[i] == *value) {
+            if (arArray->data[i] == *arValue) {
                 index = i;
             }
             ++i;
@@ -1184,9 +1184,9 @@ struct hkMemoryRouter {
 
 struct ShapePair { uint64_t d[2]; };
 
-ShapePair* hkAllocateStack_hknpShapeScalingUtil_ShapePair(int numElems) {
+ShapePair* hkAllocateStack_hknpShapeScalingUtil_ShapePair(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(ShapePair)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(ShapePair)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1222,15 +1222,15 @@ struct ShapePair {
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hknpShapeScalingUtil_ShapePair(ShapePair* block, int count)
+void hkDeallocateStack_hknpShapeScalingUtil_ShapePair(ShapePair* ptr, int n)
 {
-    int size = (count * (int)sizeof(ShapePair) + 0x7f) & ~0x7f;
+    int size = (n * (int)sizeof(ShapePair) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
-    if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
-        heap->top = (char*)block;
+    if (size <= heap->limit && (char*)ptr + aligned == heap->top && heap->base != (char*)ptr)
+        heap->top = (char*)ptr;
     else
-        hkLifoAllocator_slowBlockFree(heap, block, aligned);
+        hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hknpShapeScalingUtil_ShapePair
 
@@ -1251,14 +1251,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HknpMaterialIdScrapArray* HknpMaterialIdScrapArray::BSScrapArray(uint32_t count)
+HknpMaterialIdScrapArray* HknpMaterialIdScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 2  /* sizeof(hknpMaterialId) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 2  /* sizeof(hknpMaterialId) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_hknpMaterialId_ctor
@@ -1278,14 +1278,14 @@ class UintScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 };
 
 // Builds an empty array with room for count items and returns it.
-UintScrapBSTArray* BSScrapArray_hknpMotionId_ctor(UintScrapBSTArray* array, uint32_t count)
+UintScrapBSTArray* BSScrapArray_hknpMotionId_ctor(UintScrapBSTArray* array, uint32_t auiReserveSize)
 {
     array->heap = nullptr;
     array->data = nullptr;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(array, &functor, count, sizeof(uint32_t));
+    BSTArrayBase_InitialReserve(array, &functor, auiReserveSize, sizeof(uint32_t));
     return array;
 }
 }   // namespace ns_BSScrapArray_hknpMotionId_ctor
@@ -1307,14 +1307,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HknpMotionPropertiesIdScrapArray* HknpMotionPropertiesIdScrapArray::BSScrapArray(uint32_t count)
+HknpMotionPropertiesIdScrapArray* HknpMotionPropertiesIdScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 2  /* sizeof(hknpMotionPropertiesId) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 2  /* sizeof(hknpMotionPropertiesId) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_hknpMotionPropertiesId_ctor
@@ -1336,14 +1336,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HknpMaterialIdScrapBSTArray* HknpMaterialIdScrapBSTArray::BSTArray(uint32_t count)
+HknpMaterialIdScrapBSTArray* HknpMaterialIdScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 2  /* sizeof(hknpMaterialId) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 2  /* sizeof(hknpMaterialId) */);
     return this;
 }
 }   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_ctor
@@ -1365,14 +1365,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HknpMotionIdScrapBSTArray* HknpMotionIdScrapBSTArray::BSTArray(uint32_t count)
+HknpMotionIdScrapBSTArray* HknpMotionIdScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 4  /* sizeof(hknpMotionId) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 4  /* sizeof(hknpMotionId) */);
     return this;
 }
 }   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_ctor
@@ -1394,14 +1394,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HknpMotionPropertiesIdScrapBSTArray* HknpMotionPropertiesIdScrapBSTArray::BSTArray(uint32_t count)
+HknpMotionPropertiesIdScrapBSTArray* HknpMotionPropertiesIdScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 2  /* sizeof(hknpMotionPropertiesId) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 2  /* sizeof(hknpMotionPropertiesId) */);
     return this;
 }
 }   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_ctor
@@ -2014,9 +2014,9 @@ struct RefPtr {
     RefCountedObject* object;
 };
 
-void hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem(RefPtr* self, RefPtr* other)
+void hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem(RefPtr* self, RefPtr* rp)
 {
-    RefCountedObject* incoming = other->object;
+    RefCountedObject* incoming = rp->object;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
@@ -2026,7 +2026,7 @@ void hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem(RefPtr* sel
             old->DeleteThis();
         }
     }
-    self->object = other->object;
+    self->object = rp->object;
 }
 }   // namespace ns_hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem
 
@@ -2111,12 +2111,12 @@ public:
     uint32_t BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add(const uint16_t& value);
 };
 
-uint32_t BSScrapArrayAllocator::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add(const uint16_t& value) {
+uint32_t BSScrapArrayAllocator::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add(const uint16_t& aValue) {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(uint16_t));
     if (idx != static_cast<uint32_t>(-1)) {
         uint16_t* p = data + idx;
-        if (p) *p = value;
+        if (p) *p = aValue;
     }
     return idx;
 }
@@ -2133,13 +2133,13 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrap
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArray_hknpMotionId_BSScrapArrayAllocator_Add(const hknpMotionId& item)
+uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArray_hknpMotionId_BSScrapArrayAllocator_Add(const hknpMotionId& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionId));
     if (index != (uint32_t)-1) {
-        new (&static_cast<hknpMotionId*>(data)[index]) hknpMotionId(item);
+        new (&static_cast<hknpMotionId*>(data)[index]) hknpMotionId(aValue);
     }
     return index;
 }
@@ -2154,13 +2154,13 @@ struct HknpMotionPropertiesIdArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t HknpMotionPropertiesIdArrayScrap::Add(const hknpMotionPropertiesId& item)
+uint32_t HknpMotionPropertiesIdArrayScrap::Add(const hknpMotionPropertiesId& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionPropertiesId));
     if (index != (uint32_t)-1) {
-        new (&static_cast<hknpMotionPropertiesId*>(data)[index]) hknpMotionPropertiesId(item);
+        new (&static_cast<hknpMotionPropertiesId*>(data)[index]) hknpMotionPropertiesId(aValue);
     }
     return index;
 }
@@ -2237,10 +2237,10 @@ public:
     void BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2263,10 +2263,10 @@ public:
     void BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2289,10 +2289,10 @@ public:
     void BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2352,10 +2352,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 2);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
 }
 }   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve
 
@@ -2373,10 +2373,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve
 
@@ -2394,10 +2394,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 2);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
 }
 }   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve
 
@@ -2904,10 +2904,10 @@ public:
     };
 };
 
-void hkRefPtr_hknpPhysicsSystem_setAndDontIncrementRefCount(hknpPhysicsSystem** slot, hknpPhysicsSystem* object)
+void hkRefPtr_hknpPhysicsSystem_setAndDontIncrementRefCount(hknpPhysicsSystem** slot, hknpPhysicsSystem* e)
 {
     hknpPhysicsSystem* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -2919,7 +2919,7 @@ void hkRefPtr_hknpPhysicsSystem_setAndDontIncrementRefCount(hknpPhysicsSystem** 
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hknpPhysicsSystem_setAndDontIncrementRefCount
 

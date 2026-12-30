@@ -35,10 +35,10 @@ static inline void Help_1()
 void BSPrecomputedVisibility_BSVisDB_InitSDM()
 {
     Scope scope(9);
-    void* root = 0;
+    void* proot = 0;
     Help_1();
-    BSResource_GetLocationRoot(&root, false);
-    BSTSingletonSDMBase_pinstanceS_BSVisDB->root = root;
+    BSResource_GetLocationRoot(&proot, false);
+    BSTSingletonSDMBase_pinstanceS_BSVisDB->root = proot;
     BSResource_RegisterDBForExtension(BSPrecomputedVisibility_BSVisDB_VisID_uiExt, BSTSingletonSDMBase_pinstanceS_BSVisDB);
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM
@@ -245,8 +245,8 @@ public:
 template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs ArgsT;
-    ArgsT args;
-    while (EntryT* entry = streamer.PopBestRequest(args)) {
+    ArgsT cargs;
+    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
         if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
             loadQueue.Push(entry);
         }
@@ -559,18 +559,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1427b9b50
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -597,16 +597,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pdead);
     return pResult;
 }
 
@@ -710,18 +710,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1427b9de0
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -748,16 +748,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pdead);
     return pResult;
 }
 

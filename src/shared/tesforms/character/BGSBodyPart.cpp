@@ -76,9 +76,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPart_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSBodyPart_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -100,8 +100,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSBodyPart_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSBodyPart_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -241,23 +241,23 @@ struct PART_DATA {
 };
 
 void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
-    uint32_t headerID = 0;
-    uint32_t secondHeaderID = 0;
-    uint32_t typeID = 0;
-    uint32_t secondTypeID = 0;
-    uint32_t relatedID = 0;
-    uint32_t secondRelatedID = 0;
-    uint32_t primaryID = 0;
-    uint32_t secondaryID = 0;
+    uint32_t uiexplosionGenericDebris = 0;
+    uint32_t uiexplosion = 0;
+    uint32_t uidismemberGenericDebris = 0;
+    uint32_t uidismemberExplosion = 0;
+    uint32_t uidismemberImpactDataSet = 0;
+    uint32_t uiexplosionImpactDataSet = 0;
+    uint32_t uiactorValue = 0;
+    uint32_t uiartObject = 0;
     uint32_t extraID = 0;
-    uint32_t secondExtraID = 0;
-    uint32_t additionalID = 0;
+    uint32_t uionCrippleExplosion = 0;
+    uint32_t uionCrippleImpactDataSet = 0;
     reader->ReadBytes(&fDamageMult, 4);
-    reader->ReadBytes(&headerID, 4);
-    reader->ReadBytes(&secondHeaderID, 4);
+    reader->ReadBytes(&uiexplosionGenericDebris, 4);
+    reader->ReadBytes(&uiexplosion, 4);
     reader->ReadBytes(&fExplosionGenericDebrisScale, 4);
-    reader->ReadBytes(&typeID, 4);
-    reader->ReadBytes(&secondTypeID, 4);
+    reader->ReadBytes(&uidismemberGenericDebris, 4);
+    reader->ReadBytes(&uidismemberExplosion, 4);
     reader->ReadBytes(&fDismemberGenericDebrisScale, 4);
     reader->ReadBytes(&attributes[0], 4);
     reader->ReadBytes(&attributes[1], 4);
@@ -265,13 +265,13 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
     reader->ReadBytes(&attributes[3], 4);
     reader->ReadBytes(&attributes[4], 4);
     reader->ReadBytes(&attributes[5], 4);
-    reader->ReadBytes(&relatedID, 4);
-    reader->ReadBytes(&secondRelatedID, 4);
+    reader->ReadBytes(&uidismemberImpactDataSet, 4);
+    reader->ReadBytes(&uiexplosionImpactDataSet, 4);
     reader->ReadBytes(&fExplosionSpecialDebrisScale, 4);
     reader->ReadBytes(&flags[0], 1);
     reader->ReadBytes(&flags[1], 1);
     reader->ReadBytes(&flags[2], 1);
-    reader->ReadBytes(&primaryID, 4);
+    reader->ReadBytes(&uiactorValue, 4);
     reader->ReadBytes(&flags[3], 1);
     reader->ReadBytes(&flags[4], 1);
     if (reader->usVersion >= 100)
@@ -282,25 +282,25 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
     reader->ReadBytes(&flags[11], 1);
     reader->ReadBytes(&flags[12], 1);
     if (reader->usVersion >= 95) {
-        reader->ReadBytes(&secondaryID, 4);
+        reader->ReadBytes(&uiartObject, 4);
         reader->ReadBytes(&extraID, 4);
-        reader->ReadBytes(&secondExtraID, 4);
-        reader->ReadBytes(&additionalID, 4);
+        reader->ReadBytes(&uionCrippleExplosion, 4);
+        reader->ReadBytes(&uionCrippleImpactDataSet, 4);
         reader->ReadBytes(&fOnCrippleGenericDebrisScale, 4);
         reader->ReadBytes(&flags[7], 1);
         reader->ReadBytes(&flags[10], 1);
     }
-    headerForms[0] = headerID;
-    headerForms[1] = secondHeaderID;
-    typeForms[0] = typeID;
-    typeForms[1] = secondTypeID;
-    relatedForms[0] = relatedID;
-    relatedForms[1] = secondRelatedID;
-    primaryForm = primaryID;
-    secondaryForm = secondaryID;
+    headerForms[0] = uiexplosionGenericDebris;
+    headerForms[1] = uiexplosion;
+    typeForms[0] = uidismemberGenericDebris;
+    typeForms[1] = uidismemberExplosion;
+    relatedForms[0] = uidismemberImpactDataSet;
+    relatedForms[1] = uiexplosionImpactDataSet;
+    primaryForm = uiactorValue;
+    secondaryForm = uiartObject;
     extraForms[0] = extraID;
-    extraForms[1] = secondExtraID;
-    additionalForm = additionalID;
+    extraForms[1] = uionCrippleExplosion;
+    additionalForm = uionCrippleImpactDataSet;
 }
 }   // namespace ns_PART_DATA_LoadFrom
 
@@ -616,11 +616,11 @@ struct NiAVObject { char pad[8]; };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* self, void** args);
 
-void BGSBodyPart_HideShowMeatcap(NiAVObject* self, uint32_t a, uint32_t b, bool c, uint64_t d)
+void BGSBodyPart_HideShowMeatcap(NiAVObject* apObj, uint32_t aiShowIndex, uint32_t aiShowSubindex, bool abDisableOthers, uint64_t abRecurse)
 {
-    if (self) {
-        void* args[4] = { &a, &b, &c, &d };
-        BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(self, args);
+    if (apObj) {
+        void* args[4] = { &aiShowIndex, &aiShowSubindex, &abDisableOthers, &abRecurse };
+        BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(apObj, args);
     }
 }
 }   // namespace ns_BGSBodyPart_HideShowMeatcap
@@ -1004,9 +1004,9 @@ struct WideVtableObj {
     virtual void slot58() = 0;
     virtual void* getList() = 0;
 };
-int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, WideVtableObj* source)
+int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, WideVtableObj* apGeometry)
 {
-    void* list = source->getList();
+    void* list = apGeometry->getList();
     if (list) {
         unsigned int i = 0;
         if (BSGeometrySegmentData_GetNumSegments(list) == 0) return 2;
@@ -1100,9 +1100,9 @@ struct Context {
     uint8_t* unk18;
 };
 
-int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, SourceObject* source)
+int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, SourceObject* apGeometry)
 {
-    WorkList* list = source->getWorkList();
+    WorkList* list = apGeometry->getWorkList();
     if (list != 0) {
         for (uint32_t index = 0; index < BSGeometrySegmentData_GetNumSegments(list); ++index) {
             uint32_t count = BSGeometrySegmentData_GetSubSegmentCount(list, index);
@@ -1141,10 +1141,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSBodyPart_lambda_2d950ffb_operator_call(const uint32_t& key, void* const& item)
+bool BGSBodyPart_lambda_2d950ffb_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1156,9 +1156,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1181,9 +1181,9 @@ namespace ns_BGSBodyPart_lambda_b1354c4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSBodyPart_lambda_b1354c4f_operator_call(void*, void* entry)
+bool BGSBodyPart_lambda_b1354c4f_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBodyPart_lambda_b1354c4f_operator_call
@@ -1195,9 +1195,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSBodyPart_lambda_b1354c4f_helper_func_cdecl(void* const& item)
+bool BGSBodyPart_lambda_b1354c4f_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBodyPart_lambda_b1354c4f_helper_func_cdecl
@@ -1218,8 +1218,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSBodyPart_lambda_52601282_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSBodyPart_lambda_52601282_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1237,10 +1237,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBodyPart_lambda_52601282_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBodyPart_lambda_52601282_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1266,8 +1266,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSBodyPart_lambda_adb759bc_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSBodyPart_lambda_adb759bc_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1285,10 +1285,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBodyPart_lambda_adb759bc_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBodyPart_lambda_adb759bc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1379,13 +1379,13 @@ struct Node {
 int BGSBodyPart_lambda_472c18a3_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSBodyPart_lambda_472c18a3_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1429,13 +1429,13 @@ struct Node {
 int BGSBodyPart_lambda_692286e6_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSBodyPart_lambda_692286e6_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1479,13 +1479,13 @@ struct Node {
 int BGSBodyPart_lambda_74dd28ad_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSBodyPart_lambda_74dd28ad_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1529,13 +1529,13 @@ struct Node {
 int BGSBodyPart_lambda_85893f47_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSBodyPart_lambda_85893f47_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1979,7 +1979,7 @@ struct BSTList
 };
 
 // BSTList<ModelReferenceEffect *,BSTListScrapAllocator>::CreateNode // src: PDB 1.10.155
-BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTList* self, ModelReferenceEffect** apData)
+BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTList* self, ModelReferenceEffect** aP0)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1989,7 +1989,7 @@ BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTLi
     {
         ModelReferenceEffect** ppData = &node->pData;
         if (ppData)
-            *ppData = *apData;
+            *ppData = *aP0;
     }
     return node;
 }
@@ -2087,42 +2087,42 @@ struct OLD_PART_DATA {
     void OLD_PART_DATA_LoadFrom(ScrapStreamer* reader);
 };
 
-void OLD_PART_DATA::OLD_PART_DATA_LoadFrom(ScrapStreamer* reader) {
-    uint32_t headerID = 0, secondHeaderID = 0, typeID = 0, secondTypeID = 0;
-    uint32_t relatedID = 0, secondRelatedID = 0;
-    reader->ReadBytes(&fDamageMult, 4);
-    reader->ReadBytes(&headerID, 4);
-    reader->ReadBytes(&secondHeaderID, 4);
-    reader->ReadBytes(&fExplosionGenericDebrisScale, 4);
-    reader->ReadBytes(&typeID, 4);
-    reader->ReadBytes(&secondTypeID, 4);
-    reader->ReadBytes(&attributes[0], 4);
-    reader->ReadBytes(&attributes[1], 4);
-    reader->ReadBytes(&attributes[2], 4);
-    reader->ReadBytes(&attributes[3], 4);
-    reader->ReadBytes(&attributes[4], 4);
-    reader->ReadBytes(&attributes[5], 4);
-    reader->ReadBytes(&attributes[6], 4);
-    reader->ReadBytes(&relatedID, 4);
-    reader->ReadBytes(&secondRelatedID, 4);
-    reader->ReadBytes(&fExplosionSpecialDebrisScale, 4);
-    reader->ReadBytes(&flags[0], 1);
-    reader->ReadBytes(&flags[1], 1);
-    reader->ReadBytes(&flags[2], 1);
-    reader->ReadBytes(&flags[3], 1);
-    reader->ReadBytes(&flags[4], 1);
-    reader->ReadBytes(&flags[5], 1);
-    reader->ReadBytes(&flags[6], 1);
-    reader->ReadBytes(&flags[7], 1);
-    reader->ReadBytes(&flags[8], 1);
-    reader->ReadBytes(&flags[9], 1);
-    reader->ReadBytes(&flags[10], 1);
-    headerForms[0] = headerID;
-    headerForms[1] = secondHeaderID;
-    typeForms[0] = typeID;
-    typeForms[1] = secondTypeID;
-    relatedForms[0] = relatedID;
-    relatedForms[1] = secondRelatedID;
+void OLD_PART_DATA::OLD_PART_DATA_LoadFrom(ScrapStreamer* arStreamer) {
+    uint32_t uiexplosionGenericDebris = 0, uiexplosion = 0, uidismemberGenericDebris = 0, uidismemberExplosion = 0;
+    uint32_t uidismemberImpactDataSet = 0, uiexplosionImpactDataSet = 0;
+    arStreamer->ReadBytes(&fDamageMult, 4);
+    arStreamer->ReadBytes(&uiexplosionGenericDebris, 4);
+    arStreamer->ReadBytes(&uiexplosion, 4);
+    arStreamer->ReadBytes(&fExplosionGenericDebrisScale, 4);
+    arStreamer->ReadBytes(&uidismemberGenericDebris, 4);
+    arStreamer->ReadBytes(&uidismemberExplosion, 4);
+    arStreamer->ReadBytes(&attributes[0], 4);
+    arStreamer->ReadBytes(&attributes[1], 4);
+    arStreamer->ReadBytes(&attributes[2], 4);
+    arStreamer->ReadBytes(&attributes[3], 4);
+    arStreamer->ReadBytes(&attributes[4], 4);
+    arStreamer->ReadBytes(&attributes[5], 4);
+    arStreamer->ReadBytes(&attributes[6], 4);
+    arStreamer->ReadBytes(&uidismemberImpactDataSet, 4);
+    arStreamer->ReadBytes(&uiexplosionImpactDataSet, 4);
+    arStreamer->ReadBytes(&fExplosionSpecialDebrisScale, 4);
+    arStreamer->ReadBytes(&flags[0], 1);
+    arStreamer->ReadBytes(&flags[1], 1);
+    arStreamer->ReadBytes(&flags[2], 1);
+    arStreamer->ReadBytes(&flags[3], 1);
+    arStreamer->ReadBytes(&flags[4], 1);
+    arStreamer->ReadBytes(&flags[5], 1);
+    arStreamer->ReadBytes(&flags[6], 1);
+    arStreamer->ReadBytes(&flags[7], 1);
+    arStreamer->ReadBytes(&flags[8], 1);
+    arStreamer->ReadBytes(&flags[9], 1);
+    arStreamer->ReadBytes(&flags[10], 1);
+    headerForms[0] = uiexplosionGenericDebris;
+    headerForms[1] = uiexplosion;
+    typeForms[0] = uidismemberGenericDebris;
+    typeForms[1] = uidismemberExplosion;
+    relatedForms[0] = uidismemberImpactDataSet;
+    relatedForms[1] = uiexplosionImpactDataSet;
 }
 }   // namespace ns_OLD_PART_DATA_LoadFrom
 

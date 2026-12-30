@@ -29,16 +29,16 @@ struct BSGFxEventBuffer
 };
 
 // Appends an entry; null when the table is full.
-KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t id, uint32_t first, uint8_t flag, unsigned long second, uint8_t mode)
+KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t aeEventType, uint32_t aeCode, uint8_t aubyAsciiCode, unsigned long auiWCharCode, uint8_t auiKeyboardIndex)
 {
     KeyEvent* result = 0;
     if (uiTopKeyEventIndex < 32)
     {
-        entries[uiTopKeyEventIndex].id = id;
-        entries[uiTopKeyEventIndex].first = first;
-        entries[uiTopKeyEventIndex].flag = flag;
-        entries[uiTopKeyEventIndex].second = second;
-        entries[uiTopKeyEventIndex].mode = mode;
+        entries[uiTopKeyEventIndex].id = aeEventType;
+        entries[uiTopKeyEventIndex].first = aeCode;
+        entries[uiTopKeyEventIndex].flag = aubyAsciiCode;
+        entries[uiTopKeyEventIndex].second = auiWCharCode;
+        entries[uiTopKeyEventIndex].mode = auiKeyboardIndex;
         result = &entries[uiTopKeyEventIndex++];
     }
     return result;
@@ -67,12 +67,12 @@ struct BSGFxEventBuffer
     CharEvent* BSGFxEventBuffer_GetCharEvent(unsigned long value, uint8_t flag);
 };
 
-CharEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetCharEvent(unsigned long value, uint8_t flag)
+CharEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetCharEvent(unsigned long auiWCharCode, uint8_t auiKeyboardIndex)
 {
     CharEvent* result = 0;
     if (uiTopCharEventIndex < 32) {
-        entries[uiTopCharEventIndex].value = value;
-        entries[uiTopCharEventIndex].flag = flag;
+        entries[uiTopCharEventIndex].value = auiWCharCode;
+        entries[uiTopCharEventIndex].flag = auiKeyboardIndex;
         result = &entries[uiTopCharEventIndex++];
     }
     return result;
@@ -104,16 +104,16 @@ struct BSGFxEventBuffer
     MouseEvent* BSGFxEventBuffer_GetMouseEvent(int32_t a1, uint32_t a2, int32_t a3, int32_t a4, float a5, uint32_t a6);
 };
 
-MouseEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetMouseEvent(int32_t self, uint32_t aeEventType, int32_t auiButton, int32_t aiXPos, float aiYPos, uint32_t afScrollVal)
+MouseEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetMouseEvent(int32_t aeEventType, uint32_t auiButton, int32_t aiXPos, int32_t aiYPos, float afScrollVal, uint32_t auiMouseIdx)
 {
     MouseEvent* result = 0;
     if (count < 16) {
-        entries[count].a = self;
-        entries[count].b = aeEventType;
-        entries[count].x = (float)auiButton;
-        entries[count].y = (float)aiXPos;
-        entries[count].z = aiYPos;
-        entries[count].c = afScrollVal;
+        entries[count].a = aeEventType;
+        entries[count].b = auiButton;
+        entries[count].x = (float)aiXPos;
+        entries[count].y = (float)aiYPos;
+        entries[count].z = afScrollVal;
+        entries[count].c = auiMouseIdx;
         result = &entries[count++];
     }
     return result;
@@ -144,13 +144,13 @@ struct BSGFxEventBuffer
     GamePadAnalogEvent* BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t a1, float a2, float a3);
 };
 
-GamePadAnalogEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t self, float aeCode, float afXValue)
+GamePadAnalogEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t aeCode, float afXValue, float afYValue)
 {
     GamePadAnalogEvent* result = 0;
     if (uiTopGamePadAnalogEventIndex < 4) {
-        entries[uiTopGamePadAnalogEventIndex].a = self;
-        entries[uiTopGamePadAnalogEventIndex].x = aeCode;
-        entries[uiTopGamePadAnalogEventIndex].y = afXValue;
+        entries[uiTopGamePadAnalogEventIndex].a = aeCode;
+        entries[uiTopGamePadAnalogEventIndex].x = afXValue;
+        entries[uiTopGamePadAnalogEventIndex].y = afYValue;
         result = &entries[uiTopGamePadAnalogEventIndex++];
     }
     return result;

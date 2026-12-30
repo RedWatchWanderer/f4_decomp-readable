@@ -238,23 +238,23 @@ void hkStringPtr_ctor(LookupResult* result);
 void hkStringPtr_dtor(LookupResult* result);
 int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, LookupResult* result);
 
-int hkbCharacter::getLineNumberFromFunction(uint64_t* keyPtr)
+int hkbCharacter::getLineNumberFromFunction(uint64_t* functionName)
 {
     if (container == 0)
         return -1;
 
-    LookupResult result;
-    hkStringPtr_ctor(&result);
+    LookupResult nativeResultFileInfo;
+    hkStringPtr_ctor(&nativeResultFileInfo);
 
-    uint64_t key = *keyPtr & 0xfffffffffffffffe;
-    if (hkbLuaBase_getFileInfoFromFunction(container, key, &result))
+    uint64_t key = *functionName & 0xfffffffffffffffe;
+    if (hkbLuaBase_getFileInfoFromFunction(container, key, &nativeResultFileInfo))
     {
-        uint32_t value = result.value08;
-        hkStringPtr_dtor(&result);
+        uint32_t value = nativeResultFileInfo.value08;
+        hkStringPtr_dtor(&nativeResultFileInfo);
         return (int)value;
     }
 
-    hkStringPtr_dtor(&result);
+    hkStringPtr_dtor(&nativeResultFileInfo);
     return -1;
 }
 }   // namespace ns_hkbCharacter_getLineNumberFromFunction
@@ -322,29 +322,29 @@ uint64_t* hkbCharacter_getName(hkbCharacter* source, Scratch* scratch);
 void hkStringPtr_dtor(LookupResult*);
 void hkbLuaBase_callLua(EventData* data, uint32_t first, uint32_t second);
 
-void hkbCharacter::activateInternal(void* argument)
+void hkbCharacter::activateInternal(void* context)
 {
-    hkbCharacter_initializeLua(this, argument);
+    hkbCharacter_initializeLua(this, context);
     if (active == 0)
         return;
 
-    EventData data;
-    hkbLuaBase_LuaOptions_ctor(&data, argument);
+    EventData options;
+    hkbLuaBase_LuaOptions_ctor(&options, context);
 
     uint64_t first = ((ChainC*)((ChainB*)((ChainA*)linkA)->next)->next)->taggedValue;
-    data.first = first & ~1ULL;
+    options.first = first & ~1ULL;
 
     ChainE* chain = (ChainE*)((ChainD*)linkB)->next;
     Scratch scratch;
     uint64_t second = chain->taggedValue;
-    data.code = 0x7344ee80;
-    data.second = second & ~1ULL;
+    options.code = 0x7344ee80;
+    options.second = second & ~1ULL;
 
     uint64_t* result = hkbCharacter_getName(this, &scratch);
-    data.third = *result & ~1ULL;
+    options.third = *result & ~1ULL;
 
     hkStringPtr_dtor((LookupResult*)&scratch);
-    hkbLuaBase_callLua(&data, 0, 0);
+    hkbLuaBase_callLua(&options, 0, 0);
 }
 }   // namespace ns_hkbCharacter_activateInternal
 

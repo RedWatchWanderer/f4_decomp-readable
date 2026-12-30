@@ -89,13 +89,13 @@ public:
     hkbEventProperty event;          // +0x58
 };
 
-BSEventOnDeactivateModifier::BSEventOnDeactivateModifier(const BSEventOnDeactivateModifier& o)
-    : hkbModifier(o)
+BSEventOnDeactivateModifier::BSEventOnDeactivateModifier(const BSEventOnDeactivateModifier& arToCopy)
+    : hkbModifier(arToCopy)
 {
-    event.id = o.event.id;
+    event.id = arToCopy.event.id;
     event.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.event.payload.pntr;
+        hkReferencedObject* e = arToCopy.event.payload.pntr;
         if (e)
             AddReference(e);
         if (event.payload.pntr)

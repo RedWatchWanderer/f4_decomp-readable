@@ -21,14 +21,14 @@ struct BGSWorldLocation {
 };
 
 // Returns the distance between two points that share a parent.  src: reasoned name
-float BGSWorldLocation::GetDistance(BGSWorldLocation* b)
+float BGSWorldLocation::GetDistance(BGSWorldLocation* arWorldLocation)
 {
-    if (pSpace != b->pSpace)
+    if (pSpace != arWorldLocation->pSpace)
         return real_7f7fffff;
 
-    float dx = b->Point_x - Point_x;
-    float dy = b->Point_y - Point_y;
-    float dz = b->Point_z - Point_z;
+    float dx = arWorldLocation->Point_x - Point_x;
+    float dy = arWorldLocation->Point_y - Point_y;
+    float dz = arWorldLocation->Point_z - Point_z;
     return sqrtf(dx*dx + dy*dy + dz*dz);
 }
 }   // namespace ns_BGSWorldLocation_GetDistance

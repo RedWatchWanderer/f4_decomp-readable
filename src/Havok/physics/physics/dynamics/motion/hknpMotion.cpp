@@ -95,7 +95,7 @@ struct hknpMotion
 
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
-void hknpMotion::getAngularVelocity(hkVector4f& result) const
+void hknpMotion::getAngularVelocity(hkVector4f& angularVelWorldOut) const
 {
     __m128 angular = this->angular.value;
     __m128 inertia = angular2.value;
@@ -139,7 +139,7 @@ void hknpMotion::getAngularVelocity(hkVector4f& result) const
     sum = _mm_add_ps(sum, inertiaCross);
     sum = _mm_add_ps(sum, sum);
 
-    result.value = sum;
+    angularVelWorldOut.value = sum;
 }
 }   // namespace ns_hknpMotion_getAngularVelocity
 
@@ -179,8 +179,8 @@ class hknpMotion { public:
 };
 
 // src: PC_PDB_2019 0x14174f180
-void hknpMotion::setAngularVelocity(hkVector4f const& angVelocity){
- m_angularVelocity._setRotatedInverseDir(m_orientation,angVelocity);
+void hknpMotion::setAngularVelocity(hkVector4f const& angVelocityWorld){
+ m_angularVelocity._setRotatedInverseDir(m_orientation,angVelocityWorld);
 }
 }   // namespace ns_hknpMotion_setAngularVelocity
 #pragma pop_macro("g_vectorfConstants")
@@ -370,7 +370,7 @@ private:
 };
 
 // src: PC_PDB_2019
-void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energyToRemove)
+void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energy)
 {
     hkVector4f inverseInertiaAndMass, inertiaAndMass, angularMomentum;
     inverseInertiaAndMass.load<4>(m_inverseInertiaAndMass);
@@ -380,7 +380,7 @@ void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energyToRemove)
     const hkSimdFloat32 twiceEnergy =
         m_linearVelocity.lengthSquared<3>() * inertiaAndMass.getComponent<3>() +
         angularMomentum.dot<3>(m_angularVelocity);
-    const hkSimdFloat32 twiceEnergyToRemove = energyToRemove + energyToRemove;
+    const hkSimdFloat32 twiceEnergyToRemove = energy + energy;
     if (!twiceEnergyToRemove.isGreaterEqual(twiceEnergy)) {
         hkSimdFloat32 removedFraction;
         removedFraction.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(twiceEnergyToRemove, twiceEnergy);

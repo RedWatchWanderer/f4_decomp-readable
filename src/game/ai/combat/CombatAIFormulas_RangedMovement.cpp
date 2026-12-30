@@ -15,10 +15,10 @@ namespace ns_CombatAIFormulas_RangedMovement_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_RangedMovement_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_RangedMovement_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_RangedMovement_lambda_3917b636_operator_call
@@ -74,11 +74,11 @@ extern "C" float fCombatStrafeMinDistanceRadiusMult_uValue_str;
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float Actor_GetRadius(void* self);
 
-extern "C" float CombatAIFormulas_CalcStrafeDistance(Actor* self)
+extern "C" float CombatAIFormulas_CalcStrafeDistance(Actor* apActor)
 {
     float xmm7 = BSRandom_Float(fCombatStrafeDistanceMin_uValue_str, fCombatStrafeDistanceMax_uValue_str);
     float xmm6 = fCombatStrafeMinDistanceRadiusMult_uValue_str;
-    float xmm0 = Actor_GetRadius(self);
+    float xmm0 = Actor_GetRadius(apActor);
     xmm0 = xmm0 * xmm6;
     if (xmm7 > xmm0) {
         xmm0 = xmm7;
@@ -127,15 +127,15 @@ bool Actor_GetMaximumAimHeadingAngles(Actor* owner, float* a, float* b) throw();
 Stats* Actor_GetCombatStyle(Actor* owner) throw();
 bool Actor_IsPointInAimCone(Target* target, void* position, float radius) throw();
 
-float Actor::CombatAIFormulas_CalcStrafeChance(Target* target)
+float Actor::CombatAIFormulas_CalcStrafeChance(Target* apTarget)
 {
     float a = 0.0f;
-    float b = 0.0f;
+    float fmaxAimHeadingRight = 0.0f;
     float result = 0.0f;
-    if (IMovementState_CanStrafe(&field128) || (Actor_GetMaximumAimHeadingAngles(this, &a, &b) && a >= DEG_90_CombatAIFormulas_RangedMovement && b >= DEG_90_CombatAIFormulas_RangedMovement))
+    if (IMovementState_CanStrafe(&field128) || (Actor_GetMaximumAimHeadingAngles(this, &a, &fmaxAimHeadingRight) && a >= DEG_90_CombatAIFormulas_RangedMovement && fmaxAimHeadingRight >= DEG_90_CombatAIFormulas_RangedMovement))
     {
         result = LerpByFactor(Actor_GetCombatStyle(this)->value, fCombatStrafeChanceMin_uValue_str, fCombatStrafeChanceMax_uValue_str);
-        if (Actor_IsPointInAimCone(target, position, DEG_1_CombatAIFormulas_RangedMovement * fCombatStrafeChanceTargetAimCone_uValue_str))
+        if (Actor_IsPointInAimCone(apTarget, position, DEG_1_CombatAIFormulas_RangedMovement * fCombatStrafeChanceTargetAimCone_uValue_str))
             result += fCombatStrafeChanceTargetAimBonus_uValue_str;
     }
     return result;
@@ -199,12 +199,12 @@ struct Actor {
     uint32_t flags;
 };
 
-extern "C" float CombatAIFormulas_CalcCrouchChance(Actor* self)
+extern "C" float CombatAIFormulas_CalcCrouchChance(Actor* apActor)
 {
-    void* rax = Actor_GetCombatStyle(self);
+    void* rax = Actor_GetCombatStyle(apActor);
     float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rax) + 0xb0);
     float lerped = CombatAIFormulas_Interpolate(f, fCombatCrouchChanceMin_uValue_str, fCombatCrouchChanceMax_uValue_str);
-    if ((self->flags & 0x3800U) == 0x800U) {
+    if ((apActor->flags & 0x3800U) == 0x800U) {
         return fCombatCrouchSneakBonus_uValue_str * lerped;
     }
     return real_3f800000 * lerped;
@@ -278,10 +278,10 @@ namespace ns_CombatAIFormulas_RangedMovement_lambda_d4dae276_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_RangedMovement_lambda_d4dae276_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_RangedMovement_lambda_d4dae276_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_RangedMovement_lambda_d4dae276_operator_call
@@ -302,9 +302,9 @@ namespace ns_CombatAIFormulas_RangedMovement_lambda_81ede71d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatAIFormulas_RangedMovement_lambda_81ede71d_helper_func_cdecl(void* entry)
+bool CombatAIFormulas_RangedMovement_lambda_81ede71d_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAIFormulas_RangedMovement_lambda_81ede71d_helper_func_cdecl
@@ -322,10 +322,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAIFormulas_RangedMovement_lambda_3de0ea8d_operator_call(void* context, Entry** item)
+bool CombatAIFormulas_RangedMovement_lambda_3de0ea8d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {

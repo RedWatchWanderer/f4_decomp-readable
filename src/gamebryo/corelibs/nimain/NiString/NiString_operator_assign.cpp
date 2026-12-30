@@ -11,7 +11,7 @@ protected:
     static char * AllocateAndCopy(char const *);
 };
 
-uint8_t * NiString_operator_assign_BSFixedString(uint8_t *self,uint8_t *a1)
+uint8_t * NiString_operator_assign_BSFixedString(uint8_t *self,uint8_t *kString)
 {
     char *v1;
     int64_t v2;
@@ -25,7 +25,7 @@ uint8_t * NiString_operator_assign_BSFixedString(uint8_t *self,uint8_t *a1)
         }
         *(uint64_t *)self = 0;
     }
-    v1 = ((char *)(((::BSFixedString *)(a1))->QString()));
+    v1 = ((char *)(((::BSFixedString *)(kString))->QString()));
     v1 = ::NiString::AllocateAndCopy((char const *)(v1));
     *(char **)self = v1;
     if (v1 != (char *)0x0) {

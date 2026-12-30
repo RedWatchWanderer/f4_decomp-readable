@@ -510,13 +510,13 @@ protected:
 };
 
 // src: PC_PDB_2019 0x14165ca40
-void hknpDynamicCompoundShape::updateInstances(const hknpShapeInstanceId* ids, int numInstances,
+void hknpDynamicCompoundShape::updateInstances(const hknpShapeInstanceId* instanceIds, int numInstances,
     const hknpShapeInstance* instances)
 {
     for (int index = 0; index < numInstances; ++index)
-        m_instances[ids[index]] = instances[index];
+        m_instances[instanceIds[index]] = instances[index];
 
-    updateInstancesInBoundingVolume(ids, numInstances);
+    updateInstancesInBoundingVolume(instanceIds, numInstances);
 
     enum MutationFlags { AABB_CHANGED = 1, INSTANCES_UPDATED = 4 };
     hkUint8 flags = INSTANCES_UPDATED;
@@ -668,10 +668,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x14165cbd0
-void hknpDynamicCompoundShape::setInstanceTransforms(const hknpShapeInstanceId* ids, int numIds, const hkTransformf* transforms, const hkVector4f* scales)
+void hknpDynamicCompoundShape::setInstanceTransforms(const hknpShapeInstanceId* instanceIds, int numInstances, const hkTransformf* transforms, const hkVector4f* scales)
 {
-    for (int i = 0; i < numIds; i++) {
-        hknpShapeInstance& instance = m_instances[ids[i].m_value];
+    for (int i = 0; i < numInstances; i++) {
+        hknpShapeInstance& instance = m_instances[instanceIds[i].m_value];
         if (transforms) {
             instance.setTransform(transforms[i]);
         }
@@ -680,7 +680,7 @@ void hknpDynamicCompoundShape::setInstanceTransforms(const hknpShapeInstanceId* 
         }
     }
 
-    updateInstancesInBoundingVolume(ids, numIds);
+    updateInstancesInBoundingVolume(instanceIds, numInstances);
 
     uint8_t mutationFlags = hknpShape::MUTATION_DISCARD_CACHED_DISTANCES;
     if (updateAabb()) {

@@ -64,10 +64,10 @@ struct Arg1
 void NiSingleInterpController_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiExtraDataController::CopyMembers(Arg1* apArg1)
+void NiExtraDataController::CopyMembers(Arg1* pkDest)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k50, &k50);
+	BSFixedString_operator_assign(&pkDest->k50, &k50);
 }
 }   // namespace ns_NiExtraDataController_CopyMembers
 
@@ -142,11 +142,11 @@ public:
     BSFixedString extraDataName;
 };
 
-bool NiExtraDataController::RegisterStreamables(NiStream& stream)
+bool NiExtraDataController::RegisterStreamables(NiStream& kStream)
 {
-    if (!NiSingleInterpController::RegisterStreamables(stream))
+    if (!NiSingleInterpController::RegisterStreamables(kStream))
         return false;
-    stream.RegisterFixedString(extraDataName);
+    kStream.RegisterFixedString(extraDataName);
     return true;
 }
 }   // namespace ns_NiExtraDataController_RegisterStreamables
@@ -165,10 +165,10 @@ struct NiExtraDataController
 void NiSingleInterpController_SaveBinary();
 void NiStream_SaveFixedString(unsigned __int64, void*);
 
-void NiExtraDataController_SaveBinary(NiExtraDataController* apThis, unsigned __int64 auiArg1)
+void NiExtraDataController_SaveBinary(NiExtraDataController* apThis, unsigned __int64 kStream)
 {
 	NiSingleInterpController_SaveBinary();
-	NiStream_SaveFixedString(auiArg1, &apThis->m_kExtraDataName);
+	NiStream_SaveFixedString(kStream, &apThis->m_kExtraDataName);
 }
 }   // namespace ns_NiExtraDataController_SaveBinary
 
@@ -198,18 +198,18 @@ bool NiSingleInterpController_IsEqual(NiExtraDataController* controller, NiExtra
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiExtraDataController) and RTTI. Equal when the
 // base is equal, both or neither hold extra data (and held data is equal), and both name the same extra data.
-bool IsEqual(NiExtraDataController* controller, NiExtraDataController* other)
+bool IsEqual(NiExtraDataController* controller, NiExtraDataController* pkObject)
 {
-    if (!NiSingleInterpController_IsEqual(controller, other)) {
+    if (!NiSingleInterpController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if ((controller->extraData && !other->extraData) || (!controller->extraData && other->extraData)) {
+    if ((controller->extraData && !pkObject->extraData) || (!controller->extraData && pkObject->extraData)) {
         return false;
     }
-    if (controller->extraData && other->extraData && !controller->extraData->IsEqual(other->extraData)) {
+    if (controller->extraData && pkObject->extraData && !controller->extraData->IsEqual(pkObject->extraData)) {
         return false;
     }
-    if (other->extraDataName != controller->extraDataName) {
+    if (pkObject->extraDataName != controller->extraDataName) {
         return false;
     }
     return true;
@@ -384,17 +384,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c551a0
-void NiExtraDataController::ProcessClone(NiCloningProcess& cloning)
+void NiExtraDataController::ProcessClone(NiCloningProcess& kCloning)
 {
-    NiSingleInterpController::ProcessClone(cloning);
+    NiSingleInterpController::ProcessClone(kCloning);
 
     NiObject* clonedObject;
-    cloning.m_kCloneMap.GetAt(this, clonedObject);
+    kCloning.m_kCloneMap.GetAt(this, clonedObject);
     NiExtraDataController* clone = static_cast<NiExtraDataController*>(clonedObject);
 
     if (m_target && clone->m_target) {
         NiObject* clonedExtraData;
-        cloning.m_kCloneMap.GetAt(m_extraData, clonedExtraData);
+        kCloning.m_kCloneMap.GetAt(m_extraData, clonedExtraData);
         clone->m_extraData = static_cast<NiExtraData*>(clonedExtraData);
     }
 }
@@ -441,9 +441,9 @@ struct NiFloatExtraDataController : NiTimeController
 void NiObject_PostLinkObject(NiTimeController* controller, NiObjectNET* object);
 NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* object, const BSFixedString* name);
 
-void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNET* object)
+void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNET* kStream)
 {
-    NiObject_PostLinkObject(this, object);
+    NiObject_PostLinkObject(this, kStream);
     if (target)
     {
         NiExtraData* replacement = NiObjectNET_GetExtraData(target, &extraDataName);
@@ -503,13 +503,13 @@ struct NiExtraDataController
 };
 
 // NiExtraDataController::NiExtraDataController  // src: PDB 1.10.155
-NiExtraDataController* NiExtraDataController_ctor_BSFixedString(NiExtraDataController* self, const BSFixedString* name)
+NiExtraDataController* NiExtraDataController_ctor_BSFixedString(NiExtraDataController* self, const BSFixedString* kExtraDataName)
 {
     NiSingleInterpController_ctor(self);
     self->vftable = NiExtraDataController_vftable;
     BSFixedString_ctor(&self->m_kExtraDataName);
     self->m_spExtraData = nullptr;
-    BSFixedString_operator_assign(&self->m_kExtraDataName, name);
+    BSFixedString_operator_assign(&self->m_kExtraDataName, kExtraDataName);
     return self;
 }
 }   // namespace ns_NiExtraDataController_ctor_BSFixedString

@@ -162,15 +162,15 @@ void hkSimdInt_512_setAdd(void* dst, void* src, Matrix* matrix);
 
 void hkSimdInt_512_subMul(void* dst)
 {
-    Matrix source;
-    hkSimdInt_512_setMul(&source);
+    Matrix tmp;
+    hkSimdInt_512_setMul(&tmp);
 
     const __m128i mask = xmm_ffffffffffffffffffffffffffffffff;
     Matrix inverted;
-    inverted.row0 = _mm_andnot_si128(source.row0, mask);
-    inverted.row1 = _mm_andnot_si128(source.row1, mask);
-    inverted.row2 = _mm_andnot_si128(source.row2, mask);
-    inverted.row3 = _mm_andnot_si128(source.row3, mask);
+    inverted.row0 = _mm_andnot_si128(tmp.row0, mask);
+    inverted.row1 = _mm_andnot_si128(tmp.row1, mask);
+    inverted.row2 = _mm_andnot_si128(tmp.row2, mask);
+    inverted.row3 = _mm_andnot_si128(tmp.row3, mask);
 
     hkSimdInt_512_increment(&inverted);
     hkSimdInt_512_setAdd(dst, dst, &inverted);

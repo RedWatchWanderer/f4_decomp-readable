@@ -658,10 +658,10 @@ int BGSGameBindings_lambda_94d793a7_operator_call(void* apUnused, TESWorldSpace*
     (void)apUnused;
     TESWorldSpace* pWorldSpace = apWorldSpace;
     apWorldSpace = 0; // Q14: release parameter home slot [rsp+0x78] for handle
-    BSScrapArray<ObjectRefHandle> markers;
-    pWorldSpace->BuildMapMarkerList(markers, false);
-    ObjectRefHandle* it = markers.begin();
-    ObjectRefHandle* end = markers.end();
+    BSScrapArray<ObjectRefHandle> MarkersA;
+    pWorldSpace->BuildMapMarkerList(MarkersA, false);
+    ObjectRefHandle* it = MarkersA.begin();
+    ObjectRefHandle* end = MarkersA.end();
     auto step = [&]() { // Q14: keep iterator address-taken so MSVC spills it to [rsp+0x80]
         ObjectRefHandle handle = *it;
         NiPointer<TESObjectREFR> spRef;
@@ -867,7 +867,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -877,7 +877,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -888,11 +888,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESForm_BGSGameBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESForm_BGSGameBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -1006,7 +1006,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x62 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -1016,7 +1016,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x62, &tp.ptr)) {
+            if (arVM->ResolveType(0x62, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -1027,11 +1027,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x62, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x62, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_ActorValueInfo_BGSGameBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_ActorValueInfo_BGSGameBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -1146,10 +1146,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_6
 
@@ -1255,10 +1255,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_66
 
@@ -1364,10 +1364,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_72
 
@@ -1473,10 +1473,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_5d7495b6
 
@@ -4809,10 +4809,10 @@ template <>
 template <>
 bool NativeFunction1<StaticFunctionTag, unsigned int, unsigned int>::StubHandler<
     unsigned int, unsigned int, 1, NativeFunction1<StaticFunctionTag, unsigned int, unsigned int>::DummyStruct>::
-    CallStub(Variable& aBaseValue, unsigned int (*apFunc)(IVirtualMachine*, unsigned int, void*, unsigned int),
+    CallStub(Variable& aBaseValue, unsigned int (*apStub)(IVirtualMachine*, unsigned int, void*, unsigned int),
              unsigned int p1, Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable& arRetValue)
 {
-    unsigned int result = apFunc(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, 0, p1);
+    unsigned int result = apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, 0, p1);
     Variable var((TypeInfo(TypeInfo::kInt)));
     PackValue(var, result);
     arRetValue.Swap(var);
@@ -5852,8 +5852,8 @@ private:
 typedef bool (*NativeBoolFunction)(BSScript::IVirtualMachine*, uint32_t, void*, const BSFixedString&, bool, bool, bool, bool, bool);
 
 // Calls a static Papyrus native taking a string and five bools and packs its bool result into the return variable.
-bool BSScript_NativeFunction6_StubHandler_CallStub_StaticFunctionTag(BSScript::Variable&, NativeBoolFunction apFunction, const BSFixedString& p1, bool p2, bool p3, bool p4, bool p5, bool p6, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable& arRetValue) {
-    bool bResult = apFunction(apVM, auiStackID, 0, p1, p2, p3, p4, p5, p6);
+bool BSScript_NativeFunction6_StubHandler_CallStub_StaticFunctionTag(BSScript::Variable&, NativeBoolFunction apStub, const BSFixedString& p1, bool p2, bool p3, bool p4, bool p5, bool p6, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable& arRetValue) {
+    bool bResult = apStub(apVM, auiStackID, 0, p1, p2, p3, p4, p5, p6);
     BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
     kResult.SetBool(bResult);
     arRetValue = static_cast<BSScript::Variable&&>(kResult);

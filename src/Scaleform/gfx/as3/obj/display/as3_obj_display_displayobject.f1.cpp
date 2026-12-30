@@ -421,13 +421,13 @@ namespace AS3 {
 namespace Instances {
 namespace fl_display {
 // src: PC_PDB_2019 0x142257a80
-void BitmapData::colorTransform(const Value&, fl_geom::Rectangle* rect, fl_geom::ColorTransform* transform) {
+void BitmapData::colorTransform(const Value&, fl_geom::Rectangle* rect, fl_geom::ColorTransform* cTransform) {
     if (!rect) {
         VM& vm = *pTraits->pVM;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(&vm, VM::Error(VM::MissingColorTransformArgument, vm));
         return;
     }
-    if (!transform) {
+    if (!cTransform) {
         VM& vm = *pTraits->pVM;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(&vm, VM::Error(VM::MissingColorTransformArgument, vm));
         return;
@@ -438,7 +438,7 @@ void BitmapData::colorTransform(const Value&, fl_geom::Rectangle* rect, fl_geom:
         VM& vm = *pTraits->pVM;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(&vm, VM::Error(VM::InvalidBitmapData, vm));
     } else {
-        const Render::Cxform cxform = ClassTraits::fl_geom::ColorTransform::GetCxformFromColorTransform(transform);
+        const Render::Cxform cxform = ClassTraits::fl_geom::ColorTransform::GetCxformFromColorTransform(cTransform);
         const Render::Rect<long> area(static_cast<long>(rect->x), static_cast<long>(rect->y),
                                       static_cast<long>(rect->x + rect->width),
                                       static_cast<long>(rect->y + rect->height));
@@ -1058,26 +1058,26 @@ namespace fl_display
     {
         Render::Matrix2F m;
         result = false;
-        Render::RectF bounds1 = pDispObj->GetBounds(m);
-        if (bounds1.IsEmpty())
+        Render::RectF spriteLocalBounds = pDispObj->GetBounds(m);
+        if (spriteLocalBounds.IsEmpty())
             return;
         if (!obj)
             return;
         GFx::DisplayObject* pOtherDispObj = obj->pDispObj.GetPtr();
         m.SetIdentity();
-        Render::RectF bounds2 = pOtherDispObj->GetBounds(m);
-        if (bounds2.IsEmpty())
+        Render::RectF targetLocalRect = pOtherDispObj->GetBounds(m);
+        if (targetLocalRect.IsEmpty())
             return;
 
-        Render::RectF r1;
+        Render::RectF spriteWorldRect;
         m.SetIdentity();
         pDispObj->GetWorldMatrix(&m);
-        m.EncloseTransform(&r1, bounds1);
-        Render::RectF r2;
+        m.EncloseTransform(&spriteWorldRect, spriteLocalBounds);
+        Render::RectF targetWorldRect;
         m.SetIdentity();
         obj->pDispObj->GetWorldMatrix(&m);
-        m.EncloseTransform(&r2, bounds2);
-        result = r1.Intersects(r2);
+        m.EncloseTransform(&targetWorldRect, targetLocalRect);
+        result = spriteWorldRect.Intersects(targetWorldRect);
     }
 }
 }
@@ -2407,21 +2407,21 @@ void BitmapData::paletteMap(Value &result, unsigned argc,
     vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
     return;
   }
-  unsigned long table[4][256];
+  unsigned long channelStorage[4][256];
   unsigned long *channels[4];
-  fl::Array *arrays[4];
+  fl::Array *colorArray[4];
   for (unsigned i = 0; i < 4; ++i) {
     if (i >= argc - 3) {
       channels[i] = 0;
       continue;
     }
-    arrays[i] = static_cast<fl::Array *>(argv[i + 3].object);
-    fl::Array *array = arrays[i];
+    colorArray[i] = static_cast<fl::Array *>(argv[i + 3].object);
+    fl::Array *array = colorArray[i];
     if (!array) {
       channels[i] = 0;
       continue;
     }
-    channels[i] = table[i];
+    channels[i] = channelStorage[i];
     for (unsigned j = 0; j < 256; ++j) {
       const Value &v = array->data.At(j);
       v.Convert2UInt32(channels[i][j]);
@@ -2804,23 +2804,23 @@ private:
 };
 
 // src: PC_PDB_2019 0x1422647a0
-void DisplayObject::transformSet(const Value&, fl_geom::Transform* transform)
+void DisplayObject::transformSet(const Value&, fl_geom::Transform* value)
 {
     DisplayObjectBase* destination = pDispObj;
-    destination->SetCxform(transform->pDispObj->GetCxform());
+    destination->SetCxform(value->pDispObj->GetCxform());
     destination = pDispObj;
     if (destination->Is3D())
-        destination->SetMatrix3D(transform->pDispObj->GetMatrix3D());
+        destination->SetMatrix3D(value->pDispObj->GetMatrix3D());
     else
-        destination->SetMatrix(transform->pDispObj->GetMatrix());
+        destination->SetMatrix(value->pDispObj->GetMatrix());
 
     Render::Matrix3x4<float> view;
-    if (transform->pDispObj->GetViewMatrix3D(&view, false))
+    if (value->pDispObj->GetViewMatrix3D(&view, false))
         pDispObj->SetViewMatrix3D(view);
 
-    Render::Matrix4x4<float> projection;
-    if (transform->pDispObj->GetProjectionMatrix3D(&projection, false))
-        pDispObj->SetProjectionMatrix3D(projection);
+    Render::Matrix4x4<float> proj;
+    if (value->pDispObj->GetProjectionMatrix3D(&proj, false))
+        pDispObj->SetProjectionMatrix3D(proj);
 }
 }
 }

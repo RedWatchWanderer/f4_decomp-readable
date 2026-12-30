@@ -20,10 +20,10 @@ void cleanupLoadedObjecthkbClipGeneratorEcho()
 namespace ns_finishLoadedObjecthkbClipGenerator {
 void hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkbClipGenerator(void* object)
+void finishLoadedObjecthkbClipGenerator(void* p)
 {
-    if (object != 0)
-        hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbClipGenerator
 
@@ -37,9 +37,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbClipGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbClipGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipGenerator
 
@@ -49,9 +49,9 @@ void hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbClipGenerator()
 {
-    char object[0x160];
-    hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(object, 0);
-    return *(void**)object;
+    char u[0x160];
+    hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbClipGenerator
 
@@ -103,9 +103,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbClipTriggerArray(Object* apArg1)
+void cleanupLoadedObjecthkbClipTriggerArray(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipTriggerArray
 

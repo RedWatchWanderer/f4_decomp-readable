@@ -235,12 +235,12 @@ struct Cls {
     uint8_t unk08[8];
 };
 
-extern "C" bool OpLessThan_Apply(Cls* self, float* value)
+extern "C" bool OpLessThan_Apply(Cls* arValue1, float* arValue2)
 {
-    void* a = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(reinterpret_cast<uint8_t*>(self) + 9);
-    void* b = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(&self->unk08[0]);
-    float result = reinterpret_cast<float (*)(void*, void*)>(self->vtable)(b, a);
-    return result < *value;
+    void* a = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(reinterpret_cast<uint8_t*>(arValue1) + 9);
+    void* b = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(&arValue1->unk08[0]);
+    float result = reinterpret_cast<float (*)(void*, void*)>(arValue1->vtable)(b, a);
+    return result < *arValue2;
 }
 }   // namespace ns_OpLessThan_Apply_uint
 
@@ -263,13 +263,13 @@ void* CombatBehaviorController_GetCurrentCombatState(Filter* self);
 void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* p);
 void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(void* p);
 
-bool Filter::OpAnd_Apply(Item* item)
+bool Filter::OpAnd_Apply(Item* arValue2)
 {
     if (!reject(CombatBehaviorController_GetCurrentCombatState(this)))
     {
-        void* b = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(&item->data[1]);
-        void* a = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(&item->data[0]);
-        if (item->score(a, b) < item->threshold)
+        void* b = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(&arValue2->data[1]);
+        void* a = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(&arValue2->data[0]);
+        if (arValue2->score(a, b) < arValue2->threshold)
             return true;
     }
     return false;

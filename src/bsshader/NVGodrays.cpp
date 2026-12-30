@@ -535,10 +535,10 @@ namespace ns_NVGodrays_lambda_5b7e26c9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, void** appObject)
+bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_NVGodrays_lambda_5b7e26c9_operator_call
@@ -559,9 +559,9 @@ namespace ns_NVGodrays_lambda_5e0ff5a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool NVGodrays_lambda_5e0ff5a4_helper_func_cdecl(void* apArg)
+bool NVGodrays_lambda_5e0ff5a4_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_NVGodrays_lambda_5e0ff5a4_helper_func_cdecl

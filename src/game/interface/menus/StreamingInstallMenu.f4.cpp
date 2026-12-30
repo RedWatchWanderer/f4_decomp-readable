@@ -382,13 +382,13 @@ public:
 void StreamingInstallMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 {
     if (static_cast<int>(reinterpret_cast<intptr_t>(params.pUserData)) == 0 && !ReadyToStartGame) {
-        Scaleform::GFx::Value progressValue;
+        Scaleform::GFx::Value Progress;
         float progress = BSGameStreamUtility::QInstance().VirtualSlot04();
         if (progress >= 1.0f) {
             progress = 1.0f;
         }
-        progressValue.SetNumber(progress);
-        menuObj.Invoke("SetInstallProgress", 0, &progressValue, 1);
+        Progress.SetNumber(progress);
+        menuObj.Invoke("SetInstallProgress", 0, &Progress, 1);
     }
 }
 }   // namespace ns_StreamingInstallMenu_Call
@@ -592,12 +592,12 @@ public:
 
 // Allocates and constructs a StreamingInstallMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<StreamingInstallMenu, &g_pStreamingInstallMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<StreamingInstallMenu, &g_pStreamingInstallMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x140);  // sizeof(StreamingInstallMenu)
     if (memory) {
-        return static_cast<StreamingInstallMenu*>(memory)->StreamingInstallMenu_ctor(message);
+        return static_cast<StreamingInstallMenu*>(memory)->StreamingInstallMenu_ctor(arMessage);
     }
     return 0;
 }

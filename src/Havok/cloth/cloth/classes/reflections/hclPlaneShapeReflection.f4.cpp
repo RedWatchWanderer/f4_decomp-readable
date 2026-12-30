@@ -26,13 +26,13 @@ struct Obj {
     hclPlaneShape* hclPlaneShape_createTransformedShape(const hkTransformf& t, void* mem) const;
 };
 
-hclPlaneShape* Obj::hclPlaneShape_createTransformedShape(const hkTransformf& t, void* mem) const {
-    hkVector4f transformedPlane;
-    transformedPlane._setRotatedDir(t.getRotation(), m_planeEquation);
-    hkSimdFloat32 d = m_planeEquation.getComponent(3) - transformedPlane.dot<3>(t.getTranslation());
-    transformedPlane(3) = d.getReal();
-    if (mem) {
-        return new (mem) hclPlaneShape(transformedPlane);
+hclPlaneShape* Obj::hclPlaneShape_createTransformedShape(const hkTransformf& transform, void* buffer) const {
+    hkVector4f planeEquation;
+    planeEquation._setRotatedDir(transform.getRotation(), m_planeEquation);
+    hkSimdFloat32 d = m_planeEquation.getComponent(3) - planeEquation.dot<3>(transform.getTranslation());
+    planeEquation(3) = d.getReal();
+    if (buffer) {
+        return new (buffer) hclPlaneShape(planeEquation);
     }
     return 0;
 }
@@ -60,13 +60,13 @@ struct Obj {
     hclPlaneShape* hclPlaneShape_createTransformedShape(const hkTransformf& t, void* mem) const;
 };
 
-hclPlaneShape* Obj::hclPlaneShape_createTransformedShape(const hkTransformf& t, void* mem) const {
+hclPlaneShape* Obj::hclPlaneShape_createTransformedShape(const hkTransformf& transform, void* buffer) const {
     hkVector4f transformedPlane;
-    transformedPlane._setRotatedDir(t.getRotation(), m_planeEquation);
-    hkSimdFloat32 d = m_planeEquation.getComponent(3) - transformedPlane.dot<3>(t.getTranslation());
+    transformedPlane._setRotatedDir(transform.getRotation(), m_planeEquation);
+    hkSimdFloat32 d = m_planeEquation.getComponent(3) - transformedPlane.dot<3>(transform.getTranslation());
     transformedPlane(3) = d.getReal();
-    if (mem) {
-        return new (mem) hclPlaneShape(transformedPlane);
+    if (buffer) {
+        return new (buffer) hclPlaneShape(transformedPlane);
     }
     return 0;
 }

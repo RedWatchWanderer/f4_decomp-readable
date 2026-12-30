@@ -42,12 +42,12 @@ struct BSSegmentedTriShape {
     VTable* vtable;
 };
 
-extern "C" void BSSegmentedTriShape_LoadBinary(BSSegmentedTriShape* self, void* arg)
+extern "C" void BSSegmentedTriShape_LoadBinary(BSSegmentedTriShape* self, void* kStream)
 {
     NiTriShape_LoadBinary(self);
     VTable* vt = self->vtable;
     void* fn = vt->slot_d8;
-    reinterpret_cast<void (*)(void*, void*)>(fn)(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
+    reinterpret_cast<void (*)(void*, void*)>(fn)(reinterpret_cast<uint8_t*>(self) + 0x150, kStream);
 }
 }   // namespace ns_BSSegmentedTriShape_LoadBinary
 

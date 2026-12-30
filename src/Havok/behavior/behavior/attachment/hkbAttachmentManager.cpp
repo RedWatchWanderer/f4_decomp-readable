@@ -553,11 +553,11 @@ void hkbAttachmentManager::updateKeyframeRigidBody(float timestep, hkbAttachment
         }
 
         hkVector4f nextPos;
-        hkQuaternionf nextRot;
+        hkQuaternionf rot;
         if (!(setup->m_blendInTime >= attachment->m_timeAttached))
         {
             nextPos = pos;
-            nextRot = goalRot;
+            rot = goalRot;
         }
         else
         {
@@ -566,9 +566,9 @@ void hkbAttachmentManager::updateKeyframeRigidBody(float timestep, hkbAttachment
             const float t = hkMath::min2(1.0f, timestep / (setup->m_blendInTime - attachment->m_timeAttached));
             nextPos.setMul(hkSimdFloat32(1.0f - t), transform.m_translation);
             nextPos.addMul(hkSimdFloat32(t), pos);
-            nextRot.setSlerp(transform.m_rotation, goalRot, hkSimdFloat32(t));
+            rot.setSlerp(transform.m_rotation, goalRot, hkSimdFloat32(t));
         }
-        hkbPhysicsUtils::applyHardKeyFrame(m_physicsInterface.val(), nextPos, nextRot, 1.0f / timestep, attacheeBody);
+        hkbPhysicsUtils::applyHardKeyFrame(m_physicsInterface.val(), nextPos, rot, 1.0f / timestep, attacheeBody);
     }
 }
 }   // namespace ns_hkbAttachmentManager_updateKeyframeRigidBody
@@ -1006,13 +1006,13 @@ struct WorkerInterface
     virtual void unk10(void* object, uint32_t size) = 0;
 };
 
-void hkbAttachmentInstance_operator_delete(void* object)
+void hkbAttachmentInstance_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadLocalBlock* block = (ThreadLocalBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         WorkerInterface* worker = (WorkerInterface*)block->unk58;
-        worker->unk10(object, 0x78);
+        worker->unk10(p, 0x78);
     }
 }
 }   // namespace ns_hkbAttachmentInstance_operator_delete
@@ -1327,11 +1327,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

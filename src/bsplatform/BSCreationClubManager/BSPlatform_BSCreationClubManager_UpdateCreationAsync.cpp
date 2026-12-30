@@ -209,23 +209,23 @@ extern Operation bnet_Ugc_EditContent(void *, const char *, const bnet::UgcEditI
                                const UpdateCallback &);
 
 // src: symbol map for the creation club manager
-uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &creation,
-                                                    Completion callback) {
+uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &arCreation,
+                                                    Completion aCallback) {
   uint64_t id = uint64_t(-1);
   if (pParent && pParent->initialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
-    bnet::UgcEditInfo edit;
-    const char *text = creation.title.c_str();
-    edit.title.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&edit.title, text);
-    edit.hasTitle = true;
-    text = creation.description.c_str();
-    edit.description.clear();
-    bnet_impl_detail_FixedString_Append_char_512_1_0(&edit.description, text);
-    edit.hasDescription = true;
+    bnet::UgcEditInfo ugcEditInfo;
+    const char *text = arCreation.title.c_str();
+    ugcEditInfo.title.clear();
+    bnet_impl_detail_FixedString_Append_char_128(&ugcEditInfo.title, text);
+    ugcEditInfo.hasTitle = true;
+    text = arCreation.description.c_str();
+    ugcEditInfo.description.clear();
+    bnet_impl_detail_FixedString_Append_char_512_1_0(&ugcEditInfo.description, text);
+    ugcEditInfo.hasDescription = true;
     {
-      int platform = BSPlatform_GetBDKPlatform(creation.platform);
-      bnet::Platforms &p = edit.platforms;
+      int platform = BSPlatform_GetBDKPlatform(arCreation.platform);
+      bnet::Platforms &p = ugcEditInfo.platforms;
       if (p.first != p.last) {
         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(&p, &platform);
         p.count = p.last - p.first;
@@ -241,24 +241,24 @@ uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &creation,
         }
       }
     }
-    edit.hasPlatforms = true;
+    ugcEditInfo.hasPlatforms = true;
     Categories categories;
-    BSPlatform_BSCreation_GetCategories(&creation, &categories);
+    BSPlatform_BSCreation_GetCategories(&arCreation, &categories);
     {
       CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
       CategoryIterator last = categories.BSTArray_end_MainMenu_ModManager();
       CreationString *s = first.current;
       CreationString *end = last.current;
       for (; s != end; ++s)
-        edit.AddCategory(s->c_str());
+        ugcEditInfo.AddCategory(s->c_str());
     }
-    Operation op =
-        bnet_Ugc_EditContent(pAccountManager->GetService(), creation.contentID.c_str(),
-                      edit, UpdateCallback(this));
-    id = op.id;
+    Operation asyncProxy =
+        bnet_Ugc_EditContent(pAccountManager->GetService(), arCreation.contentID.c_str(),
+                      ugcEditInfo, UpdateCallback(this));
+    id = asyncProxy.id;
     if (id != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
-      Request *request = new Request(op, std::move(callback));
+      Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
       BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_EditContent);
     }

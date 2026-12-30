@@ -151,11 +151,11 @@ void VATSCameraState::GetRotation(NiQuaternion& arRotation) const
     kDirection.UnitizeGetLength();
     NiPoint3 kRight = UnitCross(kUp, kDirection);
     NiPoint3 kNormal = UnitCross(kDirection, kRight);
-    NiMatrix3 vatsCameraRot(kRight, -kDirection, kNormal);
-    NiMatrix3 resultRot;
-    resultRot.FromEulerAnglesZXY(VATSRotation.z, VATSRotation.x, VATSRotation.y);
-    vatsCameraRot = vatsCameraRot * resultRot;
-    arRotation.FromRotation(vatsCameraRot);
+    NiMatrix3 resultRot(kRight, -kDirection, kNormal);
+    NiMatrix3 vatsCameraRot;
+    vatsCameraRot.FromEulerAnglesZXY(VATSRotation.z, VATSRotation.x, VATSRotation.y);
+    resultRot = resultRot * vatsCameraRot;
+    arRotation.FromRotation(resultRot);
 }
 }   // namespace ns_VATSCameraState_GetRotation
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

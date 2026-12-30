@@ -889,8 +889,8 @@ bool TESNPC::Load(TESFile* apFile)
         }
         case 'MANF':
             if (apFile->chunkSize >= 2) {
-                unsigned short itempint;
-                apFile->GetChunkData(&itempint, sizeof(itempint));
+                unsigned short sdeprecated;
+                apFile->GetChunkData(&sdeprecated, sizeof(sdeprecated));
             }
             break;
         case 'MRTN':

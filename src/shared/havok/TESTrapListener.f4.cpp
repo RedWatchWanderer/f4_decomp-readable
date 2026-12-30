@@ -103,11 +103,11 @@ void TrapTargetEntry::DataSetupFinished(ZoneEntry* apZone, bool abIsNewlyAdded)
         NiPointer<TESObjectREFR> spref = GetRef(hRef);
         if (spref)
         {
-            hkVector4f trapLoc; trapLoc.setZero();
             hkVector4f trapVel; trapVel.setZero();
+            hkVector4f trapLoc; trapLoc.setZero();
             const bool bFlagCopy = bFlag;
             const unsigned int uiMaterialCopy = uiMaterial;
-            TESObjectREFR_Events::SendTrapHit(TESTrapHitEvent::kHit, GetRef(apZone->hRef), spref, trapLoc, trapVel, uiMaterialCopy, bFlagCopy, hknpMotionPropertiesId::kInvalid);
+            TESObjectREFR_Events::SendTrapHit(TESTrapHitEvent::kHit, GetRef(apZone->hRef), spref, trapVel, trapLoc, uiMaterialCopy, bFlagCopy, hknpMotionPropertiesId::kInvalid);
         }
     }
 }
@@ -1833,22 +1833,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }

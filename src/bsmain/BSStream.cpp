@@ -334,9 +334,9 @@ namespace ns_BSStream_Load_char {
 class BSStream;
 void BSStream_Load_char_NiBinaryStream(void*, void*, int);
 
-void BSStream_Load_char(BSStream* apArg1, void* apArg2)
+void BSStream_Load_char(BSStream* apArg1, void* apFileName)
 {
-    BSStream_Load_char_NiBinaryStream(apArg1, apArg2, 0);
+    BSStream_Load_char_NiBinaryStream(apArg1, apFileName, 0);
 }
 }   // namespace ns_BSStream_Load_char
 
@@ -373,9 +373,9 @@ public:
 };
 
 // Opens the named source and reads from it; the source is closed on the way out.
-bool BSStream::Save(const char* name) throw()
+bool BSStream::Save(const char* apFileName) throw()
 {
-    SourceHolder holder(NiFile_GetFile(name, 1, 0x2800));
+    SourceHolder holder(NiFile_GetFile(apFileName, 1, 0x2800));
     if (holder.source) {
         return NiStream_Save_NiBinaryStream(holder.source);
     }
@@ -455,37 +455,37 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 int NiStream_RegisterLoader(const char* name, LoaderFactory factory);
 
-void BSStream_RegisterLoadersINI(const char* filename)
+void BSStream_RegisterLoadersINI(const char* apINIFilePath)
 {
-    char path[0x104];
-    char parserName[0x80];
-    char sectionNames[0x1000];
+    char pini[0x104];
+    char ptoName[0x80];
+    char pbuffer[0x1000];
 
-    strcpy_s(path, 0x104, filename);
-    size_t pathLength = strlen(path);
-    if (pathLength < 4 || path[pathLength - 4] != '.')
+    strcpy_s(pini, 0x104, apINIFilePath);
+    size_t pathLength = strlen(pini);
+    if (pathLength < 4 || pini[pathLength - 4] != '.')
     {
-        if (path[pathLength - 1] != '\\')
-            strcat_s(path, 0x104, str_empty_3);
-        strcat_s(path, 0x104, "Loaders.ini");
+        if (pini[pathLength - 1] != '\\')
+            strcat_s(pini, 0x104, str_empty_3);
+        strcat_s(pini, 0x104, "Loaders.ini");
     }
 
-    if (GetPrivateProfileStringA("Loaders", 0, str_empty_11, sectionNames, 0x400, path) == 0)
+    if (GetPrivateProfileStringA("Loaders", 0, str_empty_11, pbuffer, 0x400, pini) == 0)
         return;
 
-    const char* section = sectionNames;
-    if (sectionNames[0] == 0)
+    const char* section = pbuffer;
+    if (pbuffer[0] == 0)
         return;
 
     do
     {
-        if (GetPrivateProfileStringA("Loaders", section, str_empty, parserName, 0x80, path) != 0)
+        if (GetPrivateProfileStringA("Loaders", section, str_empty, ptoName, 0x80, pini) != 0)
         {
             LoaderRegistry* registry = (*reinterpret_cast<LoaderRegistry**>(&NiStream_ms_pkLoaders));
-            uint32_t index = registry->unk08(parserName);
+            uint32_t index = registry->unk08(ptoName);
             for (LoaderNode* node = registry->nodes[index]; node; node = node->next)
             {
-                if (registry->unk10(parserName, node->unk08))
+                if (registry->unk10(ptoName, node->unk08))
                 {
                     LoaderFactory factory = node->loader;
                     if (factory)
@@ -790,15 +790,15 @@ extern Source* scpSuffixes[];     // null-terminated
 void BSStream_GetModifiedTextureFilename(Request* request, void* context, Source* source) throw();
 void BSTextureDB_Demand(Request* request, Counted** result, bool a, uint64_t b, uint32_t c, bool d, bool e, bool f) throw();
 
-void BSStream_LoadShaderTextures(void* unused, void* context, void* unused2)
+void BSStream_LoadShaderTextures(void* unused, void* apcName, void* unused2)
 {
     for (Source** it = scpSuffixes; *it; ++it)
     {
-        Request request;
-        BSStream_GetModifiedTextureFilename(&request, context, *it);
-        Counted* result = 0;
-        BSTextureDB_Demand(&request, &result, true, 0, 0, false, false, true);
-        Counted* object = result;
+        Request cDestName;
+        BSStream_GetModifiedTextureFilename(&cDestName, apcName, *it);
+        Counted* sptexture = 0;
+        BSTextureDB_Demand(&cDestName, &sptexture, true, 0, 0, false, false, true);
+        Counted* object = sptexture;
         if (object && _InterlockedDecrement(&object->count) == 0)
             object->DeleteThis();
     }
@@ -815,33 +815,33 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141ce0b60
-void BSStream::GetModifiedTextureFilename(char* out, const char* path, const char* suffix)
+void BSStream::GetModifiedTextureFilename(char* apDstFileName, const char* apSrcFileName, const char* apPostfix)
 {
-    char filename[0x104];
-    strcpy_s(filename, 0x104, path);
-    out[0] = 0;
+    char psrcfilename[0x104];
+    strcpy_s(psrcfilename, 0x104, apSrcFileName);
+    apDstFileName[0] = 0;
 
-    char* dot = strrchr(filename, '.');
-    char* slash = strrchr(filename, '\\');
-    char* underscore = strrchr(filename, '_');
+    char* dot = strrchr(psrcfilename, '.');
+    char* slash = strrchr(psrcfilename, '\\');
+    char* underscore = strrchr(psrcfilename, '_');
     if (slash && underscore && underscore < slash)
         underscore = 0;
 
     if (dot) {
-        char extension[0xa];
-        strcpy_s(extension, 0xa, dot);
+        char pext[0xa];
+        strcpy_s(pext, 0xa, dot);
         if (underscore)
             *underscore = 0;
         *dot = 0;
 
-        if (filename[0] == '\\' || filename[1] == ':' || _strnicmp(filename, "data", 4) == 0) {
-            strcpy_s(out, 0x104, filename);
+        if (psrcfilename[0] == '\\' || psrcfilename[1] == ':' || _strnicmp(psrcfilename, "data", 4) == 0) {
+            strcpy_s(apDstFileName, 0x104, psrcfilename);
         } else {
-            strcpy_s(out, 0x104, "DATA\\");
-            strcat_s(out, 0x104, filename);
+            strcpy_s(apDstFileName, 0x104, "DATA\\");
+            strcat_s(apDstFileName, 0x104, psrcfilename);
         }
-        strcat_s(out, 0x104, suffix);
-        strcat_s(out, 0x104, extension);
+        strcat_s(apDstFileName, 0x104, apPostfix);
+        strcat_s(apDstFileName, 0x104, pext);
     }
 }
 }   // namespace ns_BSStream_GetModifiedTextureFilename
@@ -870,9 +870,9 @@ struct SetResourcePriority
     bool BSStream_lambda_a599df83_operator_call(Resource* const& entry) const;
 };
 
-bool SetResourcePriority::BSStream_lambda_a599df83_operator_call(Resource* const& entry) const
+bool SetResourcePriority::BSStream_lambda_a599df83_operator_call(Resource* const& aHandle) const
 {
-    Resource* resource = entry;
+    Resource* resource = aHandle;
     if (resource)
         BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->GetPriorityQueue(), resource, priority);
     return false;
@@ -885,9 +885,9 @@ namespace ns_BSStream_lambda_e53af82e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSStream_lambda_e53af82e_operator_call(void*, void** handle)
+bool BSStream_lambda_e53af82e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSStream_lambda_e53af82e_operator_call
@@ -901,9 +901,9 @@ struct Manager {
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 // Hands the item to the manager; always returns true.
-bool BSStream_lambda_e53af82e_helper_func_cdecl(void* item)
+bool BSStream_lambda_e53af82e_helper_func_cdecl(void* aHandle)
 {
-    BSTSingletonSDMBase_pinstanceS_BSTextureDB->BSResource_EntryDB_BSTextureDB_DBTraits_Force(item);
+    BSTSingletonSDMBase_pinstanceS_BSTextureDB->BSResource_EntryDB_BSTextureDB_DBTraits_Force(aHandle);
     return true;
 }
 }   // namespace ns_BSStream_lambda_e53af82e_helper_func_cdecl
@@ -921,17 +921,17 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key, uint64_t** value)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
-                    **value = entry->value;
+                    **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -974,13 +974,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = *aKey;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -992,7 +992,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->value;
+        *aValue = found->value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream
@@ -1173,15 +1173,15 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, void* source, uint32_
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(Owner* owner, void* unk20, uint32_t count, void* source, void* arg1, void* arg2);
 void BSTScatterTableBase_Rehash_NiObjectNET(Owner* owner);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream(Owner* owner, void* source, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream(Owner* owner, void* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t count;
     uint32_t* out = &count;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(out, *(void**)source, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(out, *(void**)aKey, 0, 0);
 
     const uint32_t total = count;
     void* unk = owner->unk20;
-    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, unk, total, source, aValue, arPreviousValue);
+    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, unk, total, aKey, aValue, arPreviousValue);
 
     for (;;)
     {
@@ -1189,7 +1189,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
             return;
 
         BSTScatterTableBase_Rehash_NiObjectNET(owner);
-        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->unk20, total, source, aValue, arPreviousValue);
+        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->unk20, total, aKey, aValue, arPreviousValue);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream
@@ -1213,11 +1213,11 @@ struct Entry
     void*             owner;  // 0x10
 };
 
-Entry* Entry::BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor(void* o, void* unused, NiObjectNET* s)
+Entry* Entry::BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor(void* apNext, void* aKey, NiObjectNET* aValue)
 {
-    name = BSFixedString_QString(s->name);
-    source = s;
-    owner = o;
+    name = BSFixedString_QString(aValue->name);
+    source = aValue;
+    owner = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor
@@ -1270,15 +1270,15 @@ extern const void* const NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftab
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<NiAVObject*, NiTMallocInterface<NiAVObject*>>(maxSize, growBy)
-NiTArray_NiAVObject* ConstructNiTArray_NiAVObject(NiTArray_NiAVObject* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_NiAVObject* ConstructNiTArray_NiAVObject(NiTArray_NiAVObject* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftable;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -1306,15 +1306,15 @@ extern const void* const NiTPrimitiveArray_NiAVObject_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<NiAVObject*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_NiAVObject* ConstructNiTPrimitiveArray_NiAVObject(NiTPrimitiveArray_NiAVObject* array, uint16_t maxSize, uint16_t growBy)
+NiTPrimitiveArray_NiAVObject* ConstructNiTPrimitiveArray_NiAVObject(NiTPrimitiveArray_NiAVObject* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftable;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -1385,12 +1385,12 @@ extern void* BSReference_vftable[];
 void NiObject_ctor();
 void BSReference_SetName(BSReference*, unsigned __int64);
 
-BSReference* BSReference_ctor_char(BSReference* apThis, unsigned __int64 auiArg1)
+BSReference* BSReference_ctor_char(BSReference* apThis, unsigned __int64 apName)
 {
 	NiObject_ctor();
 	apThis->pVtable = BSReference_vftable;
 	apThis->pName = 0;
-	BSReference_SetName(apThis, auiArg1);
+	BSReference_SetName(apThis, apName);
 	return apThis;
 }
 }   // namespace ns_BSReference_ctor_char
@@ -1490,18 +1490,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSNodeReferences_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSNodeReferences_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1527,18 +1527,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSReference_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSReference_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1672,13 +1672,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_NiObjectNET(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_NiObjectNET(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET
 
@@ -1693,15 +1693,15 @@ struct PairHolder
     void* unk10;
 };
 
-void BSTScatterTableKernel_ConstructEntry_NiObjectNET(PairHolder* holder, void* first, void* unused, void** source)
+void BSTScatterTableKernel_ConstructEntry_NiObjectNET(PairHolder* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (holder == 0)
+    if (apEntry == 0)
         return;
-    void* object = *source;
+    void* object = *aValue;
     void* result = BSFixedString_QString((char*)object + 0x10);
-    holder->unk08 = object;
-    holder->unk10 = first;
-    holder->unk00 = result;
+    apEntry->unk08 = object;
+    apEntry->unk10 = apNext;
+    apEntry->unk00 = result;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiObjectNET
 
@@ -1716,12 +1716,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -1760,10 +1760,10 @@ struct HashTable
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, uint64_t key, uint32_t seed, uint32_t flags);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, *key, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, *aKey, 0, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1773,7 +1773,7 @@ bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t*
         {
             do
             {
-                if (bucket->key == *key)
+                if (bucket->key == *aKey)
                 {
                     found = bucket;
                     break;
@@ -1785,7 +1785,7 @@ bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t*
 
     bool any = found != nullptr;
     if (any)
-        *out = found->value;
+        *aValue = found->value;
     return any;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiObjectNET
@@ -1806,15 +1806,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_NiObjectNET(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_NiObjectNET(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1876,15 +1876,15 @@ static Entry* Find(Table* table, uint32_t hash, const char* key)
     return result;
 }
 
-void* BSStream::BSStream_GetObjectReference(const char* key)
+void* BSStream::BSStream_GetObjectReference(const char* apString)
 {
     void* result = 0;
     Table* t = pObjectRefMap;
-    if (t && key)
+    if (t && apString)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, key, 0, 0);
-        Entry* found = Find(t, hash, key);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, apString, 0, 0);
+        Entry* found = Find(t, hash, apString);
         if (found)
             result = found->value;
     }
@@ -2068,11 +2068,11 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_char(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_char(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_char(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_char(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_char(a, apTable, auiHashValue, aKey, &value);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_char
 
@@ -2118,12 +2118,12 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[hash & (capacity - 1)];
+        ScatterEntry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+            memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -2132,7 +2132,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
             BSCRC32_GenerateCRC_char_ForceCaseMode(&existingHash, bucket->key, 0, 0);
             ScatterEntry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                memcpy_s(freeSlot, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -2141,7 +2141,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
                 }
                 memcpy_s(freeSlot, sizeof(ScatterEntry), bucket, sizeof(ScatterEntry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
                 bucket->next = sentinel;
             }
         }
@@ -2171,18 +2171,18 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, void*, int, int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(void*, void*, int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_NiObjectNET(void*);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(Object2* apArg1, Object* apArg2, void* apArg3)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(Object2* apArg1, Object* apArg2, void* aValue)
 {
     int tmp;
     char tmp2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, apArg2->m0, 0, 0);
     int value = tmp;
-    if ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->m20, tmp, apArg2, apArg3, &tmp2)) == 0)
+    if ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->m20, tmp, apArg2, aValue, &tmp2)) == 0)
     {
         do
         {
             BSTScatterTableBase_Rehash_NiObjectNET(apArg1);
-        } while ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->m20, value, apArg2, apArg3, &tmp2)) == 0);
+        } while ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->m20, value, apArg2, aValue, &tmp2)) == 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2

@@ -490,10 +490,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -517,14 +517,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -552,16 +552,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const IntersectionPoint* entry)
+void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const IntersectionPoint* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     IntersectionPoint* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -589,16 +589,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const VisitedEdge* entry)
+void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const VisitedEdge* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     VisitedEdge* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -615,14 +615,14 @@ struct PtrArray {
 
 void hkArrayUtil_reserveMore(void* lock, PtrArray* array, int32_t itemSize);
 
-void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(PtrArray* array, void* lock, void** value)
+void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(PtrArray* array, void* alloc, void** t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 8);
+        hkArrayUtil_reserveMore(alloc, array, 8);
 
     void** slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *t;
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack
@@ -721,21 +721,21 @@ struct hkArrayBase
     int32_t capacity;
 };
 
-int hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf(const hkArrayBase* object, const VisitedEdge& edge, int startIndex, int searchFrom)
+int hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf(const hkArrayBase* object, const VisitedEdge& t, int startIdx, int endIdx)
 {
-    if (searchFrom < 0)
-        searchFrom = object->size;
-    int64_t limit = searchFrom;
-    int index = startIndex;
-    int64_t position = startIndex;
+    if (endIdx < 0)
+        endIdx = object->size;
+    int64_t limit = endIdx;
+    int index = startIdx;
+    int64_t position = startIdx;
     if (index >= limit)
         return -1;
-    uint32_t first = edge.first;
+    uint32_t first = t.first;
     const VisitedEdge* element = object->data + index;
     while (position < limit)
     {
-        if ((element->first == first && element->second == edge.second) ||
-            (element->second == first && element->first == edge.second))
+        if ((element->first == first && element->second == t.second) ||
+            (element->second == first && element->first == t.second))
             return index;
         ++position;
         ++index;
@@ -766,7 +766,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_IntersectionPoint(EntryArray* array, const IntersectionPoint* entry)
+void hkArray_pushBack_IntersectionPoint(EntryArray* array, const IntersectionPoint* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -774,8 +774,8 @@ void hkArray_pushBack_IntersectionPoint(EntryArray* array, const IntersectionPoi
     IntersectionPoint* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;
@@ -803,7 +803,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_VisitedEdge(EntryArray* array, const VisitedEdge* entry)
+void hkArray_pushBack_VisitedEdge(EntryArray* array, const VisitedEdge* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -811,8 +811,8 @@ void hkArray_pushBack_VisitedEdge(EntryArray* array, const VisitedEdge* entry)
     VisitedEdge* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;
@@ -836,11 +836,11 @@ struct hkArray8 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_pushBack_hkpPlaneEqnIndexPair(hkArray8* array, const uint64_t* value)
+void hkArray_pushBack_hkpPlaneEqnIndexPair(hkArray8* array, const uint64_t* e)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-    new (array->m_data + array->m_size) uint64_t(*value);
+    new (array->m_data + array->m_size) uint64_t(*e);
     array->m_size++;
 }
 }   // namespace ns_hkArray_pushBack_hkpPlaneEqnIndexPair

@@ -107,14 +107,14 @@ struct BSRetargetBodyBlend {
 };
 
 // Constructs the retarget body blend; the mode byte is set for non-zero flags.  src: reasoned name
-BSRetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(BSRetargetBodyBlend* self, hkFinishLoadedObjectFlag flags)
+BSRetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(BSRetargetBodyBlend* self, hkFinishLoadedObjectFlag aFlag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self);
     self->vtable = (void**)hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(self->generator50);
     self->m_userData |= 1;
     self->vtable = (void**)BSRetargetBodyBlend_vftable;
-    if (flags.m_finishing)
+    if (aFlag.m_finishing)
         self->m_type = 0x17;
     return self;
 }
@@ -185,10 +185,10 @@ struct BSRetargetBodyBlend {
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 void* AddChildInfo(ChildrenInfo* container, void* value);
 
-void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* unused, ChildrenInfo* container)
+void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* aFlags, ChildrenInfo* arChildrenInfo)
 {
     int capacity = state->getMaxNumChildren();
-    HashTable* table = container->m_childInfos;
+    HashTable* table = arChildrenInfo->m_childInfos;
     int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
     {
@@ -197,8 +197,8 @@ void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* unused, 
         HashSlot slot;
         hkArrayUtil_reserve(&slot, &hkContainerHeapAllocator_s_alloc, table, adjusted, 24);
     }
-    AddChildInfo(container, state->m_pDefaultGenerator);
-    return AddChildInfo(container, state->m_pTargetGenerator);
+    AddChildInfo(arChildrenInfo, state->m_pDefaultGenerator);
+    return AddChildInfo(arChildrenInfo, state->m_pTargetGenerator);
 }
 }   // namespace ns_BSRetargetBodyBlend_getChildren
 
@@ -297,15 +297,15 @@ extern void* BSRetargetBodyBlend_vftable[];
 void hkbNode_ctor();
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, Arg1* apArg1)
+BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, Arg1* arToCopy)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;
 	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
 	apThis->pVtable = BSRetargetBodyBlend_vftable;
 	apThis->m_syncInfo = 0;
-	apThis->m_pDefaultGenerator = apArg1->u90;
-	unsigned __int64 ua02 = apArg1->ua0;
+	apThis->m_pDefaultGenerator = arToCopy->u90;
+	unsigned __int64 ua02 = arToCopy->ua0;
 	apThis->m_userData = apThis->m_userData | 1;
 	apThis->m_pTargetGenerator = ua02;
 	return apThis;
@@ -382,10 +382,10 @@ struct ThreadMemoryRouter
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-void* BSRetargetBodyBlend_operator_new(size_t size)
+void* BSRetargetBodyBlend_operator_new(size_t nbytes)
 {
     ThreadMemoryRouter* router = static_cast<ThreadMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->activeAllocator->Allocate(static_cast<int32_t>(size));
+    return router->activeAllocator->Allocate(static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_BSRetargetBodyBlend_operator_new
 
@@ -444,11 +444,11 @@ namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x18);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x18);
         return res;
     }
     *res = 0;

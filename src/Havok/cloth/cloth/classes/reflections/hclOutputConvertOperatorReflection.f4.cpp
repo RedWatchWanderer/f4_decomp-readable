@@ -16,9 +16,9 @@ public:
     virtual ~hclOutputConvertOperator();
 };
 
-void finishLoadedObjecthclOutputConvertOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclOutputConvertOperator(void* p, int finishing)
 {
-    ::new (a_object) hclOutputConvertOperator(a_flag);
+    ::new (p) hclOutputConvertOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclOutputConvertOperator
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclOutputConvertOperator()
 {
-    uint64_t buffer[12];
-    hclOutputConvertOperator* object = ::new (buffer) hclOutputConvertOperator(0);
+    uint64_t u[12];
+    hclOutputConvertOperator* object = ::new (u) hclOutputConvertOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclOutputConvertOperator

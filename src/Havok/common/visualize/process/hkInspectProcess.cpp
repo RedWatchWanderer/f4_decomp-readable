@@ -64,10 +64,10 @@ struct Object2
 
 extern unsigned char inspectProcess_cmds[];
 
-void* hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* apArg2, Object2* apArg3)
+void* hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* commands, Object2* numCommands)
 {
-    apArg2->m0 = inspectProcess_cmds;
-    apArg3->m0 = 5;
+    commands->m0 = inspectProcess_cmds;
+    numCommands->m0 = 5;
     return inspectProcess_cmds;
 }
 }   // namespace ns_hkInspectProcess_getConsumableCommands
@@ -112,16 +112,16 @@ void hkInspectProcess_writeObject(hkInspectProcess* owner, uint64_t first, uint6
 
 void hkInspectProcess_step(Source* source)
 {
-    Builder builder = { 0, 0, 0xffffffff };
+    Builder writtenObjects = { 0, 0, 0xffffffff };
 
     for (int32_t i = 0; i < (int32_t)source->count; ++i) {
-        hkMapBase_clear_uint64(&builder);
+        hkMapBase_clear_uint64(&writtenObjects);
         const Object& entry = source->entries[i];
-        hkInspectProcess_writeObject((hkInspectProcess*)((char*)source - 0x10), entry.unk00, entry.unk08, 0, &builder);
+        hkInspectProcess_writeObject((hkInspectProcess*)((char*)source - 0x10), entry.unk00, entry.unk08, 0, &writtenObjects);
     }
 
-    hkMapBase_clearAndDeallocate_uint64(&builder, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&builder);
+    hkMapBase_clearAndDeallocate_uint64(&writtenObjects, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&writtenObjects);
 }
 }   // namespace ns_hkInspectProcess_step
 
@@ -540,10 +540,10 @@ public:
     int removeTopLevelObject(void* obj);
 };
 
-int myTrackedObjectCallback(void* obj, const hkClass& klass, hkBool add, unsigned __int64 tag, hkInspectProcess* process) {
-    if (add)
-        return process->addTopLevelObject(obj, klass, tag);
-    return process->removeTopLevelObject(obj);
+int myTrackedObjectCallback(void* ptr, const hkClass& klass, hkBool wasAdded, unsigned __int64 tagId, hkInspectProcess* userCallbackHandle) {
+    if (wasAdded)
+        return userCallbackHandle->addTopLevelObject(ptr, klass, tagId);
+    return userCallbackHandle->removeTopLevelObject(ptr);
 }
 }   // namespace ns_myTrackedObjectCallback
 
@@ -675,10 +675,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkInspectProcess_operator_new(unsigned long long value)
+void hkInspectProcess_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkInspectProcess_operator_new
 
@@ -775,10 +775,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -804,10 +804,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_hkInspectProcess_ObjectPair_expandOne(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_hkInspectProcess_ObjectPair_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }

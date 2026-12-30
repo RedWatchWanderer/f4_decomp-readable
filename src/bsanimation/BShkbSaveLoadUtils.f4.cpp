@@ -1273,15 +1273,15 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
         SavedMatrix saved;
         if (tables->matrices->map.GetMatrix(name, saved)) {
             MatrixItem* it = static_cast<MatrixItem*>(item);
-            Block48 first;
-            memcpy_s(&first, sizeof(first), saved.block00, sizeof(first));
+            Block48 currentTransform;
+            memcpy_s(&currentTransform, sizeof(currentTransform), saved.block00, sizeof(currentTransform));
             Block48 second;
             memcpy_s(&second, sizeof(second), saved.block30, sizeof(second));
             Tracks* header = context->owner->blocks->header;
             Block48* dst = (Block48*)(header->blockOffset + (uint8_t*)header);
-            dst->rows[0] = first.rows[0];
-            dst->rows[1] = first.rows[1];
-            dst->rows[2] = first.rows[2];
+            dst->rows[0] = currentTransform.rows[0];
+            dst->rows[1] = currentTransform.rows[1];
+            dst->rows[2] = currentTransform.rows[2];
             it->block90.rows[0] = second.rows[0];
             it->block90.rows[1] = second.rows[1];
             it->block90.rows[2] = second.rows[2];

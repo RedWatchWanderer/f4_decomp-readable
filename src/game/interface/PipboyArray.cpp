@@ -39,17 +39,17 @@ struct PipboyArray {
     uint32_t Elements_iSize;
 };
 
-extern "C" void PipboyArray_RemoveElement(PipboyArray* self, uint32_t index)
+extern "C" void PipboyArray_RemoveElement(PipboyArray* self, uint32_t aiIndex)
 {
-    void* item = self->Elements_pBuffer[index];
+    void* item = self->Elements_pBuffer[aiIndex];
     if (self->Elements_iSize == 1) {
         if (self->Elements_pBuffer != nullptr) {
             self->Elements_iSize = 0;
         }
     } else {
-        uint32_t count = self->Elements_iSize - index - 1;
+        uint32_t count = self->Elements_iSize - aiIndex - 1;
         BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(&self->Elements_iSize);
-        base->MoveItems(self->Elements_pBuffer, index, index + 1, count, 8);
+        base->MoveItems(self->Elements_pBuffer, aiIndex, aiIndex + 1, count, 8);
         --self->Elements_iSize;
     }
     uint32_t r = PipboyValue_GetId(item);
@@ -274,18 +274,18 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c04470
-void PipboyArray::SerializeChanges(BSBinarySerializer& serializer, bool full)
+void PipboyArray::SerializeChanges(BSBinarySerializer& arSerializer, bool abFullSerialize)
 {
     for (uint32_t i = 0; i < children.size(); ++i) {
-        if (full || children[i]->IsDirtyToPipboy())
-            children[i]->SerializeChanges(serializer, full);
+        if (abFullSerialize || children[i]->IsDirtyToPipboy())
+            children[i]->SerializeChanges(arSerializer, abFullSerialize);
     }
 
-    if (!addedIds.Empty() || removedIds.size() || full || orderChanged) {
-        PipboyValue::SerializeChanges(serializer, full);
-        serializer.Write(static_cast<uint16_t>(children.size()));
+    if (!addedIds.Empty() || removedIds.size() || abFullSerialize || orderChanged) {
+        PipboyValue::SerializeChanges(arSerializer, abFullSerialize);
+        arSerializer.Write(static_cast<uint16_t>(children.size()));
         for (uint32_t i = 0; i < children.size(); ++i)
-            serializer.Write(children[i]->GetId());
+            arSerializer.Write(children[i]->GetId());
         addedIds.Clear();
         removedIds.ClearAndRelease();
         orderChanged = false;
@@ -403,11 +403,11 @@ class PipboyArray : public PipboyValue {
 };
 
 // src: shared symbol map
-void PipboyArray::AddElement(PipboyValue* value) {
-    elements.PushBack(value);
+void PipboyArray::AddElement(PipboyValue* apElement) {
+    elements.PushBack(apElement);
     typedef BSTSet<uint32_t>::Entry Entry;
 
-    const uint32_t key = value->GetId();
+    const uint32_t key = apElement->GetId();
     const size_t hash = BSTScatterTableDefaultHashPolicy<uint32_t>::Hash(key);
     BSTSet<uint32_t>& ids = addedElements;
     for (;;) {
@@ -864,21 +864,21 @@ class PipboyArray : public PipboyValue {
 };
 
 // src: PC_PDB_2019 0x140c04b40
-void PipboyArray::RecordRemovedElement(unsigned id)
+void PipboyArray::RecordRemovedElement(unsigned auiRemovedElementId)
 {
     {
         BSTSet<unsigned>& addedIds = AddedElementsIds;
         unsigned crc;
-        BSCRC32::GenerateCRC(crc, id, 0);
+        BSCRC32::GenerateCRC(crc, auiRemovedElementId, 0);
         BSTSet<unsigned>::Entry* entry;
-        if (addedIds.entries && addedIds.Contains(entry = addedIds.GetBucket(crc), id)) {
-            BSCRC32::GenerateCRC(crc, id, 0);
+        if (addedIds.entries && addedIds.Contains(entry = addedIds.GetBucket(crc), auiRemovedElementId)) {
+            BSCRC32::GenerateCRC(crc, auiRemovedElementId, 0);
             if (addedIds.entries) {
                 entry = addedIds.GetBucket(crc);
                 if (entry->next) {
                     decltype(entry) previous = nullptr;
                     do {
-                        if (entry->id == id) {
+                        if (entry->id == auiRemovedElementId) {
                             auto next = entry->next;
                             if (next == addedIds.sentinel) {
                                 if (previous)
@@ -900,7 +900,7 @@ void PipboyArray::RecordRemovedElement(unsigned id)
                 }
             }
         } else {
-            RemovedElementIds.PushBack(id);
+            RemovedElementIds.PushBack(auiRemovedElementId);
         }
     }
 
@@ -1030,10 +1030,10 @@ struct PipboyValuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PipboyValuePtrArray::Clear(bool freeMemory)
+void PipboyValuePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1075,14 +1075,14 @@ struct ItemArray {
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t index, void* const* value)
+bool BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, sizeof(void*));
+    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
     if (grown) {
-        void** element = static_cast<void**>(array->allocator.data) + index;
+        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
-            *element = *value;
+            *element = *aValue;
         }
     }
     return grown;
@@ -1100,12 +1100,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_PipboyValue_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_PipboyValue_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -1119,9 +1119,9 @@ struct PipboyValuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void PipboyValuePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void PipboyValuePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(PipboyValue*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(PipboyValue*));
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_MoveItems
 

@@ -320,16 +320,16 @@ struct Node {
 
 Matrix* NiTransform_operator_mul_BGSInteractionUtils(Matrix* self, Matrix* result, const Matrix* other);
 
-bool ScenegraphUtils_AccumulateTransformToChildRec(Node* end, Node* node, Matrix* out)
+bool ScenegraphUtils_AccumulateTransformToChildRec(Node* apParentObject, Node* apChildObject, Matrix* arTransf)
 {
-    while (node != end) {
-        if (!node)
+    while (apChildObject != apParentObject) {
+        if (!apChildObject)
             break;
         Matrix temp;
-        *out = *NiTransform_operator_mul_BGSInteractionUtils(out, &temp, &node->local);
-        node = node->parent;
+        *arTransf = *NiTransform_operator_mul_BGSInteractionUtils(arTransf, &temp, &apChildObject->local);
+        apChildObject = apChildObject->parent;
     }
-    return node != 0;
+    return apChildObject != 0;
 }
 }   // namespace ns_ScenegraphUtils_AccumulateTransformToChildRec
 

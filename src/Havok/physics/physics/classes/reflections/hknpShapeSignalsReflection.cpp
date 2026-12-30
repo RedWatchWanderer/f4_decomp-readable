@@ -30,10 +30,10 @@ struct Object
 
 void hkSignal_destroy(void*);
 
-void cleanupLoadedObjecthknpShapeSignals(Object* apArg1)
+void cleanupLoadedObjecthknpShapeSignals(Object* p)
 {
-    hkSignal_destroy(&apArg1->m8);
-    hkSignal_destroy(apArg1);
+    hkSignal_destroy(&p->m8);
+    hkSignal_destroy(p);
 }
 }   // namespace ns_cleanupLoadedObjecthknpShapeSignals
 

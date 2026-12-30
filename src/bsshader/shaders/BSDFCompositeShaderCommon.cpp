@@ -107,148 +107,148 @@ extern bool BSShaderManager_St_bDeferredRGBEmit;   // emissive output goes to it
 extern bool BSShaderManager_St_bDeferredRGBSpec;   // specular output goes to its own render target
 
 // Fills the define list for a deferred lighting shader technique from its flag bits and the output settings, and returns the list.
-ShaderMacro* BSDFCompositeShaderMacros_Get(uint32_t technique, ShaderMacro* defines)
+ShaderMacro* BSDFCompositeShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* apMacros)
 {
     uint32_t count = 0;
 
-    if (technique & 0x1)
+    if (auiTechniqueID & 0x1)
     {
         count = 1;
-        defines[0].Name = "TEXTURE";
-        defines[0].Definition = "";
+        apMacros[0].Name = "TEXTURE";
+        apMacros[0].Definition = "";
     }
-    if (technique & 0x8)
+    if (auiTechniqueID & 0x8)
     {
-        defines[count].Name = "BASE";
-        defines[count].Definition = "";
+        apMacros[count].Name = "BASE";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x10)
+    if (auiTechniqueID & 0x10)
     {
-        defines[count].Name = "GEOMETRY";
-        defines[count].Definition = "";
+        apMacros[count].Name = "GEOMETRY";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x20)
+    if (auiTechniqueID & 0x20)
     {
-        defines[count].Name = "ENVMAP";
-        defines[count].Definition = "";
+        apMacros[count].Name = "ENVMAP";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x40)
+    if (auiTechniqueID & 0x40)
     {
-        defines[count].Name = "FOG";
-        defines[count].Definition = "";
+        apMacros[count].Name = "FOG";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x800)
+    if (auiTechniqueID & 0x800)
     {
-        defines[count].Name = "SSLR";
-        defines[count].Definition = "";
+        apMacros[count].Name = "SSLR";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x80)
+    if (auiTechniqueID & 0x80)
     {
-        defines[count].Name = "SSSSS_FIRST_PASS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "SSSSS_FIRST_PASS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x100)
+    if (auiTechniqueID & 0x100)
     {
-        defines[count].Name = "SSSSS_SECOND_PASS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "SSSSS_SECOND_PASS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x10000)
+    if (auiTechniqueID & 0x10000)
     {
-        defines[count].Name = "TILED_LIGHTS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "TILED_LIGHTS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x1000)
+    if (auiTechniqueID & 0x1000)
     {
-        defines[count].Name = "DECAL";
-        defines[count].Definition = "";
+        apMacros[count].Name = "DECAL";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x2000)
+    if (auiTechniqueID & 0x2000)
     {
-        defines[count].Name = "DECALPROJ_NORMAL";
-        defines[count].Definition = "";
+        apMacros[count].Name = "DECALPROJ_NORMAL";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x4000)
+    if (auiTechniqueID & 0x4000)
     {
-        defines[count].Name = "DEBUG_SIMPLELIGHTING";
-        defines[count].Definition = "";
+        apMacros[count].Name = "DEBUG_SIMPLELIGHTING";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x20000)
+    if (auiTechniqueID & 0x20000)
     {
-        defines[count].Name = "WETNESS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "WETNESS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x40000)
+    if (auiTechniqueID & 0x40000)
     {
-        defines[count].Name = "PARALLAX_OCCLUSION_MAPPING";
-        defines[count].Definition = "";
+        apMacros[count].Name = "PARALLAX_OCCLUSION_MAPPING";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x80000)
+    if (auiTechniqueID & 0x80000)
     {
-        defines[count].Name = "PARALLAX_OCCLUSION_MAPPING_SHADOWS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "PARALLAX_OCCLUSION_MAPPING_SHADOWS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x100000)
+    if (auiTechniqueID & 0x100000)
     {
-        defines[count].Name = "WRITE_ALPHA_MASK";
-        defines[count].Definition = "";
+        apMacros[count].Name = "WRITE_ALPHA_MASK";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x8000)
+    if (auiTechniqueID & 0x8000)
     {
-        defines[count].Name = "UNDERWATER";
-        defines[count].Definition = "";
+        apMacros[count].Name = "UNDERWATER";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x200)
+    if (auiTechniqueID & 0x200)
     {
-        defines[count].Name = "APPLY_AO";
-        defines[count].Definition = "";
+        apMacros[count].Name = "APPLY_AO";
+        apMacros[count].Definition = "";
         ++count;
     }
     if (BSShaderManager_St_bDeferredRGBEmit)
     {
-        defines[count].Name = "RGBEMIT";
-        defines[count].Definition = "";
+        apMacros[count].Name = "RGBEMIT";
+        apMacros[count].Definition = "";
         ++count;
     }
     if (BSShaderManager_St_bDeferredRGBSpec)
     {
-        defines[count].Name = "RGBSPEC";
-        defines[count].Definition = "";
+        apMacros[count].Name = "RGBSPEC";
+        apMacros[count].Definition = "";
         ++count;
     }
-    defines[count].Name = NULL;
-    defines[count].Definition = NULL;
-    return defines;
+    apMacros[count].Name = NULL;
+    apMacros[count].Definition = NULL;
+    return apMacros;
 }
 
 // @f4 0x1428deb50
-uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t value)
+uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
-    return value & 0xffe07011;
+    return auiID & 0xffe07011;
 }
 
 // @f4 0x1428deb60
 bool DrawWorld_QTiledLighting(uint32_t flags);
 
-uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t flags)
+uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
-    uint32_t result = flags & 0xfffffbe9;
-    if (DrawWorld_QTiledLighting(flags))
+    uint32_t result = auiID & 0xfffffbe9;
+    if (DrawWorld_QTiledLighting(auiID))
         result |= 0x10000;
     else
         result &= ~0x10000;

@@ -198,7 +198,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140f5d2b0
-ActorKnowledge::ActorKnowledge(Actor* apActor, Actor* apTarget) :
+ActorKnowledge::ActorKnowledge(Actor* apOwner, Actor* apTarget) :
     uiUnk18(4),
     fUnk1C(-FLT_MAX),
     fUnk20(-FLT_MAX),
@@ -206,7 +206,7 @@ ActorKnowledge::ActorKnowledge(Actor* apActor, Actor* apTarget) :
     uiUnk48(0),
     fUnk4C(-FLT_MAX)
 {
-    hActor = MakeActorHandle(apActor);
+    hActor = MakeActorHandle(apOwner);
     hTarget = MakeActorHandle(apTarget);
 }
 }   // namespace ns_ActorKnowledge_ctor_Actor
@@ -636,10 +636,10 @@ struct ActorKnowledge
     void ActorKnowledge_ForceAddDetectionListener(RefObject* object);
 };
 
-void ActorKnowledge::ActorKnowledge_ForceAddDetectionListener(RefObject* object)
+void ActorKnowledge::ActorKnowledge_ForceAddDetectionListener(RefObject* apListener)
 {
     AutoLock guard(&lock);
-    items.push_back(object);
+    items.push_back(apListener);
 }
 }   // namespace ns_ActorKnowledge_ForceAddDetectionListener
 
@@ -1186,22 +1186,22 @@ public:
     template <class F>
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }

@@ -197,10 +197,10 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
     hkVector4f center, delta;
     space.m_aabb.getCenter(center);
     delta.setSub(center, requestedCenter);
-    int shift[3];
+    int intShift[3];
     for (int axis = 0; axis < 3; ++axis) {
-        shift[axis] = int(delta(axis) * space.m_bitScale(axis));
-        effectiveCenter(axis) = center(axis) - float(shift[axis]) * space.m_bitScaleInv(axis);
+        intShift[axis] = int(delta(axis) * space.m_bitScale(axis));
+        effectiveCenter(axis) = center(axis) - float(intShift[axis]) * space.m_bitScaleInv(axis);
     }
     effectiveCenter(3) = 0;
     {
@@ -220,7 +220,7 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
         __declspec(align(16)) hkAabb16 bounds;
         copyBounds(bounds, body.m_aabb);
         if (!touchesBorder(bounds)) {
-            shiftBounds(bounds, shift);
+            shiftBounds(bounds, intShift);
         } else if (body.m_flags.get() & hknpBody::DYNAMIC) {
             const hknpBodyQualityLibrary *quality;
             {
@@ -238,14 +238,14 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
                                               world->m_collisionTolerance, world->m_solverInfo, space);
             copyBounds(bounds, body.m_aabb);
         } else {
-            hkAabb floatBox;
-            body.m_shape->calcAabb(body.m_transform, floatBox);
+            hkAabb aabbF;
+            body.m_shape->calcAabb(body.m_transform, aabbF);
             hkSimdFloat32 tolerance =
                 world->m_collisionTolerance * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
-            floatBox.setExpandBy(floatBox, tolerance);
+            aabbF.setExpandBy(aabbF, tolerance);
             hkVector4f low, high;
-            low.setAdd(space.m_bitOffsetLow, floatBox.m_min);
-            high.setAdd(space.m_bitOffsetHigh, floatBox.m_max);
+            low.setAdd(space.m_bitOffsetLow, aabbF.m_min);
+            high.setAdd(space.m_bitOffsetHigh, aabbF.m_max);
             low.mul(space.m_bitScale);
             high.mul(space.m_bitScale);
             hkVector4f zero, limit;
@@ -267,7 +267,7 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
             previous.m_max[2] > previous.m_min[2]) {
             if ((body.m_flags.get() & hknpBody::STATIC) && touchesBorder(previous))
                 manager.schedule(body.m_id).m_scheduledBodyFlags |= 0x20;
-            shiftBounds(previous, shift);
+            shiftBounds(previous, intShift);
         }
         if (bodiesOutsideTheBroadPhase) {
             for (int i = 0; i < 3; ++i) {
@@ -611,7 +611,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(uint64_t* head, void* p0, void* p1)
 {
     uint64_t* link = head;
     *head &= ~(uint64_t)2;
@@ -623,7 +623,7 @@ void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(uint64_t* head, void
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;
@@ -655,7 +655,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(uint64_t* head, void* p0, void* p1)
 {
     uint64_t* link = head;
     *head &= ~(uint64_t)2;
@@ -667,7 +667,7 @@ void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(uint64_t* head, vo
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;

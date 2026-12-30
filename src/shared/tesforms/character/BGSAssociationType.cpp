@@ -327,87 +327,87 @@ public:
 };
 
 // src: RTTI (BGSAssociationType vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSAssociationType::Load(TESFile* file)
+bool BGSAssociationType::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    if (file->GetTESForm() != 0x7f) {
+    if (apFile->GetTESForm() != 0x7f) {
         outer.Restore();
         return false;
     }
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MPRT: {
-            char title[0x104];
-            file->GetChunkData(title, sizeof(title));
+            char ptext[0x104];
+            apFile->GetChunkData(ptext, sizeof(ptext));
             BSFixedString string;
-            m_maleParentTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
+            m_maleParentTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(ptext));
             string.BSFixedStringCS_dtor();
             break;
         }
         case CHUNK_FPRT: {
-            char title[0x104];
-            file->GetChunkData(title, sizeof(title));
+            char ptext[0x104];
+            apFile->GetChunkData(ptext, sizeof(ptext));
             BSFixedString string;
-            m_femaleParentTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
+            m_femaleParentTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(ptext));
             string.BSFixedStringCS_dtor();
             break;
         }
         case CHUNK_MCHT: {
-            char title[0x104];
-            file->GetChunkData(title, sizeof(title));
+            char ptext[0x104];
+            apFile->GetChunkData(ptext, sizeof(ptext));
             BSFixedString string;
-            m_maleChildTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
+            m_maleChildTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(ptext));
             string.BSFixedStringCS_dtor();
             break;
         }
         case CHUNK_FCHT: {
-            char title[0x104];
-            file->GetChunkData(title, sizeof(title));
+            char ptext[0x104];
+            apFile->GetChunkData(ptext, sizeof(ptext));
             BSFixedString string;
-            m_femaleChildTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
+            m_femaleChildTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(ptext));
             string.BSFixedStringCS_dtor();
             break;
         }
         case CHUNK_DATA:
-            file->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&m_flags, 4);
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     SetInitialized(true);
     outer.Restore();

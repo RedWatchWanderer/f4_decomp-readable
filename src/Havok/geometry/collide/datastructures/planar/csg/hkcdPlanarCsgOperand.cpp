@@ -65,14 +65,14 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkcdPlanarCsgOperand_GeomSource_ctor_int(GeomSource* apArg1, const hkcdPlanarCsgOperand& apArg2, int apArg3)
+void* hkcdPlanarCsgOperand_GeomSource_ctor_int(GeomSource* apArg1, const hkcdPlanarCsgOperand& operand, int nbMatIds)
 {
-    if (apArg2.m10 != 0)
+    if (operand.m10 != 0)
     {
-        HkAddReference(apArg2.m10);
+        HkAddReference(operand.m10);
     }
-    apArg1->m0 = apArg2.m10;
-    (&apArg1->mc)[0] = apArg3;
+    apArg1->m0 = operand.m10;
+    (&apArg1->mc)[0] = nbMatIds;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
@@ -249,23 +249,23 @@ struct hkcdConvexCellsTree3D
 void hkcdPlanarGeometry_setPlanesCollection(void*, void*, void*);
 void hkcdPlanarSolid_setPlanesCollection(void*, void*, void*, int);
 
-void hkcdPlanarCsgOperand::setPlanesCollection(void* apArg2, void* apArg3)
+void hkcdPlanarCsgOperand::setPlanesCollection(void* newPlanes, void* planeRemapTable)
 {
     if (m_geometry != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(m_geometry, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(m_geometry, newPlanes, planeRemapTable);
     }
     if (m_danglingGeometry != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(m_danglingGeometry, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(m_danglingGeometry, newPlanes, planeRemapTable);
     }
     if (m_solid != 0)
     {
-        hkcdPlanarSolid_setPlanesCollection(m_solid, apArg2, apArg3, 0);
+        hkcdPlanarSolid_setPlanesCollection(m_solid, newPlanes, planeRemapTable, 0);
     }
     if (m_regions != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(m_regions->m_mesh, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(m_regions->m_mesh, newPlanes, planeRemapTable);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_setPlanesCollection
@@ -296,23 +296,23 @@ struct hkcdConvexCellsTree3D
 void hkcdPlanarGeometry_shiftPlaneIds(void*, int);
 void hkcdPlanarSolid_shiftPlaneIds(void*, int);
 
-void hkcdPlanarCsgOperand::shiftPlaneIds(int apArg2)
+void hkcdPlanarCsgOperand::shiftPlaneIds(int offsetValue)
 {
     if (m10 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(m10, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(m10, offsetValue);
     }
     if (m18 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(m18, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(m18, offsetValue);
     }
     if (m20 != 0)
     {
-        hkcdPlanarSolid_shiftPlaneIds(m20, apArg2);
+        hkcdPlanarSolid_shiftPlaneIds(m20, offsetValue);
     }
     if (m38 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(m38->m_mesh, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(m38->m_mesh, offsetValue);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_shiftPlaneIds
@@ -377,13 +377,13 @@ void* hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(void*, v
 
 void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hkcdPlanarGeometry* geomRes, unsigned int maxPlaneIdValue, void* polyIds, Object4* remapTable)
 {
-    StackObj40 tmp;
-    tmp.m0 = 0;
-    tmp.m8 = 0;
+    StackObj40 srcPolyIds;
+    srcPolyIds.m0 = 0;
+    srcPolyIds.m8 = 0;
     void* value = this->m_geomSources_m_data;
-    tmp.mc = 2147483648;
+    srcPolyIds.mc = 2147483648;
     Object2* sub = (Object2*)((uint8_t*)value + (__int64)geomSourceId * 24);
-    hkcdPlanarGeometry_getAllPolygons(sub->m0, &tmp, geomRes);
+    hkcdPlanarGeometry_getAllPolygons(sub->m0, &srcPolyIds, geomRes);
     void* value4 = sub->m0;
     void* value5;
     value5 = sub->m0->m18;
@@ -391,17 +391,17 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     {
         void* result3 = hkcdPlanarCsgOperand_getPlanesCollection(this);
         hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(value5, result3, remapTable);
-        hkcdPlanarGeometry_appendGeometryPolygons(geomRes, sub->m0, remapTable->m0, maxPlaneIdValue, &tmp, polyIds, (sub->m10 != 0), sub->m8);
+        hkcdPlanarGeometry_appendGeometryPolygons(geomRes, sub->m0, remapTable->m0, maxPlaneIdValue, &srcPolyIds, polyIds, (sub->m10 != 0), sub->m8);
     }
     else
     {
-        hkcdPlanarGeometry_appendGeometryPolygons_2(geomRes, value4, &tmp, (sub->m10 != 0), polyIds, (sub->m8));
+        hkcdPlanarGeometry_appendGeometryPolygons_2(geomRes, value4, &srcPolyIds, (sub->m10 != 0), polyIds, (sub->m8));
     }
-    tmp.m8 = 0;
-    if ((int)tmp.mc >= 0)
+    srcPolyIds.m8 = 0;
+    if ((int)srcPolyIds.mc >= 0)
     {
         Object5* obj = (Object5*)&hkContainerHeapAllocator_s_alloc;
-        obj->vf4(tmp.m0, (tmp.mc & 0x3fffffff) * 4);
+        obj->vf4(srcPolyIds.m0, (srcPolyIds.mc & 0x3fffffff) * 4);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_createGeometryFromGeometrySource
@@ -432,23 +432,23 @@ struct hkcdConvexCellsTree3D
 void hkcdPlanarGeometry_collectUsedPlaneIds(void*, void*);
 void hkcdPlanarSolid_collectUsedPlaneIds(void*, void*);
 
-void hkcdPlanarCsgOperand::collectUsedPlaneIds(void* apArg2)
+void hkcdPlanarCsgOperand::collectUsedPlaneIds(void* usedPlaneIdsOut)
 {
     if (m10 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(m10, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(m10, usedPlaneIdsOut);
     }
     if (m18 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(m18, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(m18, usedPlaneIdsOut);
     }
     if (m20 != 0)
     {
-        hkcdPlanarSolid_collectUsedPlaneIds(m20, apArg2);
+        hkcdPlanarSolid_collectUsedPlaneIds(m20, usedPlaneIdsOut);
     }
     if (m38 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(m38->m_mesh, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(m38->m_mesh, usedPlaneIdsOut);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_collectUsedPlaneIds
@@ -597,11 +597,11 @@ struct GeomSource {
     Entry entries[1];
 };
 
-void hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource(GeomSource* table, int count)
+void hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource(GeomSource* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkcdPlanarCsgOperand_GeomSource_dtor(&table->entries[index]);
+        hkcdPlanarCsgOperand_GeomSource_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource
@@ -634,10 +634,10 @@ public:
 
 // src: PC_PDB_2019 0x141f005d0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<CellLike>(CellLike* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -1601,10 +1601,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdConvexCellsCollection_operator_new(unsigned long long value)
+void hkcdConvexCellsCollection_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdConvexCellsCollection_operator_new
 
@@ -1631,10 +1631,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdConvexCellsTree3D_operator_new(unsigned long long value)
+void hkcdConvexCellsTree3D_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdConvexCellsTree3D_operator_new
 
@@ -1661,10 +1661,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdPlanarCsgOperand_operator_new(unsigned long long value)
+void hkcdPlanarCsgOperand_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdPlanarCsgOperand_operator_new
 
@@ -1691,10 +1691,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdPlanarGeometry_operator_new(unsigned long long value)
+void hkcdPlanarGeometry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdPlanarGeometry_operator_new
 
@@ -1742,10 +1742,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdPlanarGeometryPolygonCollection_operator_new(unsigned long long value)
+void hkcdPlanarGeometryPolygonCollection_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_operator_new
 
@@ -1772,10 +1772,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdPlanarSolid_operator_new(unsigned long long value)
+void hkcdPlanarSolid_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdPlanarSolid_operator_new
 
@@ -2393,14 +2393,14 @@ public:
 };
 
 template <>
-void hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::append(hkMemoryAllocator& alloc, const hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>* t, int numtoinsert) {
+void hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::append(hkMemoryAllocator& alloc, const hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>* a, int numtoinsert) {
     int newSize = m_size + numtoinsert;
     if (newSize > getCapacity()) {
         _reserve(alloc, newSize);
     }
     hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>* dst = m_data + m_size;
     for (int i = 0; i < numtoinsert; ++i) {
-        dst[i] = t[i];
+        dst[i] = a[i];
     }
     m_size = newSize;
 }
@@ -2558,14 +2558,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkcdPlanarSolid(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkcdPlanarSolid(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2594,10 +2594,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2629,10 +2629,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2728,10 +2728,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2809,14 +2809,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2945,10 +2945,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkRefPtr_hkcdPlanarSolid_ArrayMgr_expandOne(Array* array, void* allocator)
+Entry* hkArrayBase_hkRefPtr_hkcdPlanarSolid_ArrayMgr_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
     Entry* entry = array->entries + array->count;
     if (entry != nullptr)
         entry->value = 0;
@@ -2972,10 +2972,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkRefPtr_hkcdConvexCellsCollection_expandOne(Array* array, void* allocator)
+Entry* hkArrayBase_hkRefPtr_hkcdConvexCellsCollection_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
     Entry* entry = array->entries + array->count;
     if (entry != nullptr)
         entry->value = 0;
@@ -2999,10 +2999,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkRefPtr_hkcdPlanarGeometryPolygonCollection_expandOne(Array* array, void* allocator)
+Entry* hkArrayBase_hkRefPtr_hkcdPlanarGeometryPolygonCollection_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
     Entry* entry = array->entries + array->count;
     if (entry != nullptr)
         entry->value = 0;
@@ -3274,15 +3274,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_reserve_PolygonIdDiscriminant(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_reserve_PolygonIdDiscriminant(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 4);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 4);
     }
     else
     {
@@ -3306,15 +3306,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_reserve_hkcdPlanarGeometryPrimitives(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_reserve_hkcdPlanarGeometryPrimitives(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 4);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 4);
     }
     else
     {
@@ -3338,15 +3338,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
     }
     else
     {
@@ -3375,15 +3375,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdOperandImpl_SrcPoly_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkcdOperandImpl_SrcPoly_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -3446,15 +3446,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkRefPtr_hkcdPlanarSolid_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkRefPtr_hkcdPlanarSolid_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -4807,7 +4807,7 @@ namespace hkcdPlanarGeometryPrimitives
 // src: PC_PDB_2019 0x141f04b10
 template <>
 void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection(
-    hkRefPtr<hkcdPlanarGeometryPolygonCollection>& collectionOut)
+    hkRefPtr<hkcdPlanarGeometryPolygonCollection>& collection)
 {
     typedef hkcdPlanarGeometryPolygonCollection PolygonCollection;
 
@@ -4826,7 +4826,7 @@ void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection
 
     if (m_nextCollection < 0 || m_collections[m_nextCollection]->getReferenceCount() > 1) {
         if (m_collections.getSize() > m_maxCollections) {
-            collectionOut.setAndDontIncrementRefCount(createPolygonCollection());
+            collection.setAndDontIncrementRefCount(createPolygonCollection());
             LeaveCriticalSection(&m_lock);
             return;
         }
@@ -4836,9 +4836,9 @@ void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection
         m_collections[m_nextCollection].setAndDontIncrementRefCount(createPolygonCollection());
     }
 
-    collectionOut = m_collections[m_nextCollection];
+    collection = m_collections[m_nextCollection];
     LeaveCriticalSection(&m_lock);
-    collectionOut->clear();
+    collection->clear();
 }
 } // namespace hkcdPlanarGeometryPrimitives
 }   // namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdPlanarGeometryPolygonCollection
@@ -4849,9 +4849,9 @@ void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection
 namespace ns_hkcdOperandImpl_SrcPoly_less {
 struct SrcPoly { unsigned char unknown[4]; unsigned key; };
 
-bool hkcdOperandImpl_SrcPoly_less(const SrcPoly* left, const SrcPoly* right)
+bool hkcdOperandImpl_SrcPoly_less(const SrcPoly* pa, const SrcPoly* pb)
 {
-    return left->key < right->key;
+    return pa->key < pb->key;
 }
 }   // namespace ns_hkcdOperandImpl_SrcPoly_less
 
@@ -4877,12 +4877,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template<>
-void hkArray<hkHandle<unsigned int, 0u, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 0u, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>& item)
+void hkArray<hkHandle<unsigned int, 0u, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 0u, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 0u, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&e, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection
@@ -5249,14 +5249,14 @@ public:
 
 // src: PC_PDB_2019 0x141f05610
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkHandle_uint_0_hkcdPlanarCsgOperand
 
@@ -5281,14 +5281,14 @@ public:
 
 // src: PC_PDB_2019 0x141f05670
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_PlaneIdDiscriminant
 
@@ -5313,14 +5313,14 @@ public:
 
 // src: PC_PDB_2019 0x141f056d0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkcdOperandImpl_SrcPoly_hkContainerHeapAllocator_setSize
 

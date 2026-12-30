@@ -168,10 +168,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESLevSpell_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_TESLevSpell_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_TESLevSpell_void_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -300,16 +300,16 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
 Item* BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item);
+        apStub(apVM, auiStackID, item);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell
@@ -387,17 +387,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(ItemSource* source, ItemCallback callback, void* extra, uint32_t secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(ItemSource* arSelf, ItemCallback apStub, void* p1, uint32_t p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra, secondExtra);
+        apStub(apVM, auiStackID, item, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell
@@ -414,11 +414,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x55)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x55u, BSScript_Object_GetHandle(obj));
         } else {
@@ -426,7 +426,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -535,11 +535,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESLevSpell, void>::MarshallAndDispatch(
@@ -614,16 +614,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESLevSpell, void, TESForm*, unsigned int>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESForm* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    uint32_t arg2 = 1 < frame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0u;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESForm* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    uint32_t arg2 = 1 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0u;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevSpell
 
@@ -644,11 +644,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x55, BSScript_Object_GetHandle(sub))) {
             return true;
         }

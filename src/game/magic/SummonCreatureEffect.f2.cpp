@@ -70,18 +70,18 @@ struct Actor {
     float heading, pitch;
     NiPoint3 data_Location;
 };
-float SummonCreatureEffect_computeDesirability(Actor* source, const NiPoint3& sample) {
-    NiPoint3 delta = {sample.x - source->data_Location.x, sample.y - source->data_Location.y,
-                      sample.z - source->data_Location.z};
+float SummonCreatureEffect_computeDesirability(Actor* summoner, const NiPoint3& aLocation) {
+    NiPoint3 delta = {aLocation.x - summoner->data_Location.x, aLocation.y - summoner->data_Location.y,
+                      aLocation.z - summoner->data_Location.z};
     float distance = delta.length();
     float weight;
     if (distance < 250.0f) weight = distance * 0.004f;
     else if (distance < 500.0f) weight = (500.0f - distance) * 0.004f;
     else weight = 0.0f;
-    NiMatrix3 rotation = NiMatrix3_IDENTITY;
-    rotation.set(Rotation4::aroundZ(-source->heading));
-    rotation.inverse();
-    NiPoint3 direction = rotation.transposeMultiply(delta);
+    NiMatrix3 worldToCasterBody = NiMatrix3_IDENTITY;
+    worldToCasterBody.set(Rotation4::aroundZ(-summoner->heading));
+    worldToCasterBody.inverse();
+    NiPoint3 direction = worldToCasterBody.transposeMultiply(delta);
     direction.normalize();
     float center = 1.0f - fabsf(direction.x);
     return center * center * weight * ((direction.y + 1.0f) * 0.5f);

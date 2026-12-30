@@ -50,11 +50,11 @@ struct hkgpMesh
 // Picks the triangle corner farthest along the direction; its index goes into w.
 void hkgpMesh::TriangleShape::getSupportingVertex(const hkVector4f& direction, hkVector4f& out) const
 {
-	const hkVector4f vertices[3] = { m_triangle->vertex(0)->m_position, m_triangle->vertex(1)->m_position, m_triangle->vertex(2)->m_position };
+	const hkVector4f vtx[3] = { m_triangle->vertex(0)->m_position, m_triangle->vertex(1)->m_position, m_triangle->vertex(2)->m_position };
 	hkVector4f dots;
-	hkVector4UtilImpl<hkFloat32>::dot3_1vs3(direction, vertices[0], vertices[1], vertices[2], dots);
+	hkVector4UtilImpl<hkFloat32>::dot3_1vs3(direction, vtx[0], vtx[1], vtx[2], dots);
 	const int index = dots.getIndexOfMaxComponent<3>();
-	out = vertices[index];
+	out = vtx[index];
 	out.setInt24W(index);
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

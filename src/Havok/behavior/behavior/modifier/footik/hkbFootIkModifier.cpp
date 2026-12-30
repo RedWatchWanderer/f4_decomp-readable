@@ -803,22 +803,22 @@ void hkbFootIkModifier::alignWorldFromModelUpWithGroundNormal(const hkbContext &
 {
   if (alignWorldFromModelGain > 0.0f) {
     const hkQsTransformf &worldFromModel = inOut.getWorldFromModel();
-    hkVector4f groundNormal = hkVector4f::getConstant<HK_QUADREAL_0>();
-    computeGroundNormal(context, worldFromModel, raycastUp, groundNormal);
+    hkVector4f desiredUp = hkVector4f::getConstant<HK_QUADREAL_0>();
+    computeGroundNormal(context, worldFromModel, raycastUp, desiredUp);
 
-    hkVector4f modelUp;
-    modelUp.setRotatedDir(worldFromModel.m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
-    modelUp.normalize<3>();
+    hkVector4f currentUp;
+    currentUp.setRotatedDir(worldFromModel.m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
+    currentUp.normalize<3>();
 
     hkSimdFloat32 eps(0.001f);
-    if (!groundNormal.allEqual<3>(modelUp, eps)) {
-      hkQuaternionf rot;
-      hkQuaternionUtil::_computeShortestRotation(modelUp, groundNormal, rot);
-      if (rot.getAngleSr().getReal() > 0.0f) {
-        hkVector4f axis;
-        rot.getAxis(axis);
-        rot.setAxisAngle(axis, rot.getAngleSr().getReal() * alignWorldFromModelGain);
-        inOut.accessWorldFromModel().m_rotation.setMul(rot, inOut.getWorldFromModel().m_rotation);
+    if (!desiredUp.allEqual<3>(currentUp, eps)) {
+      hkQuaternionf rotation;
+      hkQuaternionUtil::_computeShortestRotation(currentUp, desiredUp, rotation);
+      if (rotation.getAngleSr().getReal() > 0.0f) {
+        hkVector4f rotationAxisInWS;
+        rotation.getAxis(rotationAxisInWS);
+        rotation.setAxisAngle(rotationAxisInWS, rotation.getAngleSr().getReal() * alignWorldFromModelGain);
+        inOut.accessWorldFromModel().m_rotation.setMul(rotation, inOut.getWorldFromModel().m_rotation);
       }
     }
   }
@@ -903,10 +903,10 @@ public:
 
 // src: PC_PDB_2019 0x141edc950
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 class RefHolder
@@ -1174,10 +1174,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbFootIkModifier_operator_new(unsigned long long value)
+void hkbFootIkModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbFootIkModifier_operator_new
 
@@ -1366,10 +1366,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1506,15 +1506,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
     }
     else
     {
@@ -1543,15 +1543,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkbFootIkModifier_Leg_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbFootIkModifier_Leg_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x90);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x90);
     }
     else
     {
@@ -1945,9 +1945,9 @@ namespace hkbFootIkModifier
     };
 }
 
-void hkArrayBase_hkbFootIkModifier_Leg_copy(hkbFootIkModifier::Leg* dst, const hkbFootIkModifier::Leg* src, int count)
+void hkArrayBase_hkbFootIkModifier_Leg_copy(hkbFootIkModifier::Leg* dst, const hkbFootIkModifier::Leg* src, int n)
 {
-    for (int i = 0; i < count; ++i)
+    for (int i = 0; i < n; ++i)
         dst[i] = src[i];
 }
 }   // namespace ns_hkArrayBase_hkbFootIkModifier_Leg_copy

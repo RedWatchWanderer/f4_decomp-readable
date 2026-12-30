@@ -43,17 +43,17 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysBombModifier::CopyMembers(Arg1* apArg1)
+void NiPSysBombModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u40 = u40;
-	apArg1->u44 = u44;
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u40 = u40;
+	pkDest->u44 = u44;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
 	unsigned int u502 = m_eSymmType;
-	apArg1->u50 = u502;
+	pkDest->u50 = u502;
 }
 }   // namespace ns_NiPSysBombModifier_CopyMembers
 
@@ -101,15 +101,15 @@ struct NiPSysBombModifier
 
 void NiPSysModifier_LoadBinary(NiPSysBombModifier* self, NiStream* stream);
 
-void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream& stream)
+void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	NiStream_ReadLinkID(&stream);
-	NiPoint3_LoadBinary(&self->bombAxis, &stream);
-	StreamRead(&stream, &self->decay, 4);
-	StreamRead(&stream, &self->deltaV, 4);
-	StreamRead(&stream, &self->decayType, 4);
-	StreamRead(&stream, &self->symmetryType, 4);
+	NiPSysModifier_LoadBinary(self, &kStream);
+	NiStream_ReadLinkID(&kStream);
+	NiPoint3_LoadBinary(&self->bombAxis, &kStream);
+	StreamRead(&kStream, &self->decay, 4);
+	StreamRead(&kStream, &self->deltaV, 4);
+	StreamRead(&kStream, &self->decayType, 4);
+	StreamRead(&kStream, &self->symmetryType, 4);
 }
 }   // namespace ns_NiPSysBombModifier_LoadBinary
 
@@ -126,11 +126,11 @@ struct NiPSysBombModifier
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysBombModifier_LinkObject(NiPSysBombModifier* apThis, unsigned __int64 auiArg1)
+void NiPSysBombModifier_LinkObject(NiPSysBombModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
-	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
+	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
 	unsigned __int64 v1 = objectFromLinkID;
 	apThis->m_pkBombObj = v1;
 }
@@ -424,9 +424,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType
 
@@ -444,9 +444,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType
 
@@ -460,10 +460,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_DecayType
 
@@ -477,10 +477,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_SymmType
 
@@ -544,9 +544,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysBombModifier_DecayType(NiStream* object, void* context)
+void NiStreamSaveEnum_NiPSysBombModifier_DecayType(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -560,9 +560,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysBombModifier_SymmType(NiStream* object, void* context)
+void NiStreamSaveEnum_NiPSysBombModifier_SymmType(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

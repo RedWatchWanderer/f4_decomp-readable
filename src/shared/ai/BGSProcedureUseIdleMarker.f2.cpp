@@ -172,9 +172,9 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
     NiPointer<TESObjectREFR> target;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(targetHandle, target);
     if (process && target.m_pObject) {
-        PathingRequest* current = 0;
-        Actor_GetCurrentPathingRequest(actor, &current);
-        if (request != current && request) {
+        PathingRequest* spactorCurrentRequest = 0;
+        Actor_GetCurrentPathingRequest(actor, &spactorCurrentRequest);
+        if (request != spactorCurrentRequest && request) {
             PathingRequest* old = request;
             request = 0;
             old->Release();
@@ -215,7 +215,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
             if (queued) queued->Release();
             scope.Leave();
         }
-        if (current) current->Release();
+        if (spactorCurrentRequest) spactorCurrentRequest->Release();
     }
     currentIdle = 0;
     target.Release();

@@ -145,9 +145,9 @@ public:
     NiPoint3 unknown170;   // 170
 };
 
-void NiDirectionalLight::UpdateWorldData(NiUpdateData* data)
+void NiDirectionalLight::UpdateWorldData(NiUpdateData* apData)
 {
-    NiAVObject::UpdateWorldData(data);
+    NiAVObject::UpdateWorldData(apData);
     unknown170.x = world.rotate.entry[0][0];
     unknown170.y = world.rotate.entry[0][1];
     unknown170.z = world.rotate.entry[0][2];

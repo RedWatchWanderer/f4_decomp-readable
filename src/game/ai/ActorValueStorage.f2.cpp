@@ -4,11 +4,11 @@
 #include "BSTArray.h"
 
 // @f4 0x140e25840
-bool Modifiers_operator_eq(const float* first, const float* second)
+bool Modifiers_operator_eq(const float* first, const float* arThat)
 {
     bool equal = true;
     for (uint32_t index = 0; index < 3 && equal; ++index)
-        equal = (first[index] == second[index]);
+        equal = (first[index] == arThat[index]);
     return equal;
 }
 

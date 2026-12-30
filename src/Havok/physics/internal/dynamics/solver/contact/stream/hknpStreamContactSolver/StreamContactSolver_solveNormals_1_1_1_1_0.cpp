@@ -179,11 +179,11 @@ namespace StreamContactSolver
 	template <int SINGLE, int B, int C, int CLIP, int CONVERGE>
 	void solveNormals(hknpCsUint8Reader& reader, const hknpStreamContactJacobian* header, VelocityAccumulator& accum, ImpulseClipper& clipper, SolveStateHdr* state, ConvergeState& converge, Stats& stats)
 	{
-		const JacAngular* angularJacobian = reinterpret_cast<const JacAngular*>(header + 1);
-		for (int pointIndex = 0; pointIndex < header->m_numPoints; pointIndex++)
+		const JacAngular* aj = reinterpret_cast<const JacAngular*>(header + 1);
+		for (int pi = 0; pi < header->m_numPoints; pi++)
 		{
-			solveNormal<SINGLE, B, CLIP, CONVERGE>(header, angularJacobian, pointIndex, accum, clipper, state, converge, stats);
-			angularJacobian++;
+			solveNormal<SINGLE, B, CLIP, CONVERGE>(header, aj, pi, accum, clipper, state, converge, stats);
+			aj++;
 		}
 	}
 }

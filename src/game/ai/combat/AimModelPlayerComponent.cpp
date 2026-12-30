@@ -38,9 +38,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AimModelPlayerComponent_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModelPlayerComponent_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -61,10 +61,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry** item)
+bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -153,10 +153,10 @@ struct AimModelPlayerComponent
     float SnapAimAdjustRad_y;
 };
 
-void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* point)
+void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* arRecoilEulerRad)
 {
-    point->x = point->x + state->SnapAimAdjustRad_x;
-    point->y = state->SnapAimAdjustRad_y + point->y;
+    arRecoilEulerRad->x = arRecoilEulerRad->x + state->SnapAimAdjustRad_x;
+    arRecoilEulerRad->y = state->SnapAimAdjustRad_y + arRecoilEulerRad->y;
     *(uint64_t*)&state->SnapAimAdjustRad_x = NiPoint2_ZERO;
 }
 }   // namespace ns_AimModelPlayerComponent_ApplyAimAdjust
@@ -317,9 +317,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AimModelPlayerComponent_lambda_e5abba99_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModelPlayerComponent_lambda_e5abba99_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -337,9 +337,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AimModelPlayerComponent_lambda_eb5dec8d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModelPlayerComponent_lambda_eb5dec8d_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -352,9 +352,9 @@ namespace ns_AimModelPlayerComponent_lambda_391b65b3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AimModelPlayerComponent_lambda_391b65b3_operator_call(void*, void* entry)
+bool AimModelPlayerComponent_lambda_391b65b3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_391b65b3_operator_call
@@ -378,10 +378,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AimModelPlayerComponent_lambda_71fb27bf_operator_call(void* context, ManagedObject* const& object)
+bool AimModelPlayerComponent_lambda_71fb27bf_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -398,10 +398,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl(ManagedObject* const& object)
+bool AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -424,10 +424,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int AimModelPlayerComponent_lambda_2791e64a_operator_call(TypeMatcher* matcher, Form** slot)
+int AimModelPlayerComponent_lambda_2791e64a_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call
@@ -480,10 +480,10 @@ struct WeaponFilterCapture {
 };
 
 // EquippedItem::FilterWeaponsByType::__l::operator()  // src: reasoned
-int AimModelPlayerComponent_lambda_b2197b2a_operator_call(const WeaponFilterCapture* apCapture, const EquippedWeapon* apWeapon)
+int AimModelPlayerComponent_lambda_b2197b2a_operator_call(const WeaponFilterCapture* apCapture, const EquippedWeapon* arEquippedItem)
 {
-    if (apWeapon->pObject->cFormType == apCapture->pFormType->cFormType) {
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apCapture->pInstance->pHolder->pWeapons, apWeapon);
+    if (arEquippedItem->pObject->cFormType == apCapture->pFormType->cFormType) {
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apCapture->pInstance->pHolder->pWeapons, arEquippedItem);
     }
     return 1;
 }
@@ -682,11 +682,11 @@ typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
 extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
 extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_AimModelPlayerComponent(SortedArray* entries, const ArrayEntry& entry, EntryCompare compare)
+int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_AimModelPlayerComponent(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_AimModelPlayerComponent(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_Insert_AimModelPlayerComponent(entries, index, entry);
+        BSTArray_Insert_AimModelPlayerComponent(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_AimModelPlayerComponent
@@ -704,7 +704,7 @@ struct BSTArray_ctor_AimModelPlayerComponent_Struct {
     BSTArrayBase array;
 };
 
-extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTArray_ctor_AimModelPlayerComponent(BSTArray_ctor_AimModelPlayerComponent_Struct* self, uint32_t count)
+extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTArray_ctor_AimModelPlayerComponent(BSTArray_ctor_AimModelPlayerComponent_Struct* self, uint32_t aiReserveSize)
 {
     self->unk00 = 0x80000000U;
     BSTArrayBase_ctor(&self->array);
@@ -714,7 +714,7 @@ extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTArray_ctor_AimModelP
     } functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(&self->array, &functor, count, 0x18);
+    BSTArrayBase_InitialReserve(&self->array, &functor, aiReserveSize, 0x18);
     return self;
 }
 }   // namespace ns_BSTArray_ctor_AimModelPlayerComponent
@@ -732,7 +732,7 @@ struct BSTArray_ctor_AimModelPlayerComponent_Struct {
     BSTArrayBase array;
 };
 
-extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTSmallArray_AimModelPlayerComponent_ActorTarget_4_ctor(BSTArray_ctor_AimModelPlayerComponent_Struct* self, uint32_t count)
+extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTSmallArray_AimModelPlayerComponent_ActorTarget_4_ctor(BSTArray_ctor_AimModelPlayerComponent_Struct* self, uint32_t auiReserveSize)
 {
     self->unk00 = 0x80000000U;
     BSTArrayBase_ctor(&self->array);
@@ -742,7 +742,7 @@ extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTSmallArray_AimModelP
     } functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(&self->array, &functor, count, 0x18);
+    BSTArrayBase_InitialReserve(&self->array, &functor, auiReserveSize, 0x18);
     return self;
 }
 }   // namespace ns_BSTSmallArray_AimModelPlayerComponent_ActorTarget_4_ctor
@@ -1005,16 +1005,16 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 96); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 96); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate
 
 // @f4 0x140845ab0
 namespace ns_BSTSmallArrayHeapAllocator_96_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
-void BSTSmallArrayHeapAllocator_96_Allocate(void* apArg1, void* apArg2, void* apArg3)
+void BSTSmallArrayHeapAllocator_96_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x60);
+    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x60);
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Allocate
 
@@ -1030,7 +1030,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t flag)
+extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t abFreeMemory)
 {
     uint32_t eax = self->flags >> 0x1f;
     void** rbx = &self->data;
@@ -1064,7 +1064,7 @@ extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t flag)
             --rdi;
         } while (rdi != 0);
     }
-    if (flag != 0) {
+    if (abFreeMemory != 0) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
     }
     self->count = 0;
@@ -1165,9 +1165,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTSmallArray<T>::reserve, one instance of the template). Makes room for count items of 0x18
 // bytes through the small-array allocator's functor.
-void BSTArray_InitialReserve_AimModelPlayerComponent(SmallArrayParts60* array, uint32_t count)
+void BSTArray_InitialReserve_AimModelPlayerComponent(SmallArrayParts60* array, uint32_t aiReserveSize)
 {
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60>>(&array->allocator), count, 0x18);
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60>>(&array->allocator), aiReserveSize, 0x18);
 }
 }   // namespace ns_BSTArray_InitialReserve_AimModelPlayerComponent
 
@@ -1226,17 +1226,17 @@ struct ElementArray : public BSTSmallArrayHeapAllocator<0x60>
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const ActorTarget* element)
+bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t aiIndex, const ActorTarget* aValue)
 {
     uint32_t capacity = GetCapacity();
     void* data = GetData();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60> > functor(this);
-    bool ok = BSTArrayBase_InsertUninitialized(&base, &functor, data, capacity, index, sizeof(ActorTarget));
+    bool ok = BSTArrayBase_InsertUninitialized(&base, &functor, data, capacity, aiIndex, sizeof(ActorTarget));
     if (ok)
     {
-        ActorTarget* slot = &((ActorTarget*)GetData())[index];
+        ActorTarget* slot = &((ActorTarget*)GetData())[aiIndex];
         if (slot)
-            new (slot) ActorTarget(*element);
+            new (slot) ActorTarget(*aValue);
     }
     return ok;
 }
@@ -1267,13 +1267,13 @@ void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IA
 
 // src: reasoned name (BSTSmallArray<T>::resize, one instance of the template). Sets the count to the given number of
 // 0x18-byte items, passing the current items (inline or on the heap) and capacity with the allocator functor.
-void BSTArray_InsertUninitialized_AimModelPlayerComponent(SmallArray60* array, uint32_t count)
+void BSTArray_InsertUninitialized_AimModelPlayerComponent(SmallArray60* array, uint32_t aiIndex)
 {
     uint32_t flags = array->capacityAndFlag;
     uint32_t capacity = flags & 0x7fffffff;
     void* data = (flags & 0x80000000) ? array->inlineData : array->heapData;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60> > allocator(array);
-    BSTArrayBase_InsertUninitialized(array, allocator, data, capacity, count, 0x18);
+    BSTArrayBase_InsertUninitialized(array, allocator, data, capacity, aiIndex, 0x18);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_AimModelPlayerComponent
 
@@ -1292,9 +1292,9 @@ struct BlockStoreOwner {
 };
 
 // src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x60-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate(BlockStoreOwner* owner, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate(BlockStoreOwner* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->store, first, second, third, fourth, fifth, 0x60);
+    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x60);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate
 
@@ -1307,9 +1307,9 @@ void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, v
                    uint32_t elementSize);
 
 // src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x60-byte elements.
-void BSTSmallArrayHeapAllocator_96_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth)
+void BSTSmallArrayHeapAllocator_96_Reallocate(BlockStore* store, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(store, first, second, third, fourth, fifth, 0x60);
+    BSTSmallArrayHeapAllocatorCore_Reallocate(store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x60);
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Reallocate
 

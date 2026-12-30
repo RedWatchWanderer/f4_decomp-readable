@@ -88,9 +88,9 @@ void nsButtonBarMenu_SetButtonHintData(ButtonHintBar* updater);   // the alterna
 void nsButtonBarMenu_HideButtons(ButtonHintBar* updater);   // the normal step
 
 // src: reasoned name. Updates the part with the event's value, then runs the alternate or the normal step.
-void ButtonHintBar::Redirect_SetButtonHintData(const Params* event)
+void ButtonHintBar::Redirect_SetButtonHintData(const Params* arParams)
 {
-    Scaleform_GFx_Value_operator_assign(part, event->pArgs);
+    Scaleform_GFx_Value_operator_assign(part, arParams->pArgs);
     if (bIsTopButtonBar) {
         nsButtonBarMenu_SetButtonHintData(this);
     } else {
@@ -109,9 +109,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool ButtonHintBar_lambda_bb21bc51_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ButtonHintBar_lambda_bb21bc51_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -129,9 +129,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool ButtonHintBar_lambda_ef3cb788_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ButtonHintBar_lambda_ef3cb788_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -152,10 +152,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ButtonHintBar_lambda_288d2e18_operator_call(void* context, Entry** item)
+bool ButtonHintBar_lambda_288d2e18_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -173,10 +173,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ButtonHintBar_lambda_288d2e18_helper_func_cdecl(ManagedObject* const& object)
+bool ButtonHintBar_lambda_288d2e18_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -203,8 +203,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool ButtonHintBar_lambda_14eecfb3_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool ButtonHintBar_lambda_14eecfb3_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ButtonHintBar_lambda_14eecfb3_helper_func_cdecl
@@ -219,13 +219,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ButtonHintBar(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ButtonHintBar(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ButtonHintBar
@@ -267,12 +267,12 @@ struct ButtonHintBarFunction
 
 // Constructor of BSTFunction<ButtonHintBar>: builds the BSGFxFunctionBase part, then stores the bound
 // member function and its object.
-ButtonHintBarFunction* BSTFunction_ButtonHintBar(ButtonHintBarFunction* self, ButtonHintBar* bar, const ButtonHintBarCallback& method, const char* functionName, void* target)  // src: RTTI
+ButtonHintBarFunction* BSTFunction_ButtonHintBar(ButtonHintBarFunction* self, ButtonHintBar* arParentObject, const ButtonHintBarCallback& apMemberFunc, const char* arFuncName, void* arFlashTarget)  // src: RTTI
 {
-    BSGFxFunctionBase_ctor(self, bar, functionName, target);
+    BSGFxFunctionBase_ctor(self, arParentObject, arFuncName, arFlashTarget);
     self->vtable = BSTFunction_ButtonHintBar_vftable;
-    self->callback = method;
-    self->object = bar;
+    self->callback = apMemberFunc;
+    self->object = arParentObject;
     return self;
 }
 }   // namespace ns_BSTFunction_ButtonHintBar_ctor

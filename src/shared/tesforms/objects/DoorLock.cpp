@@ -73,10 +73,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool DoorLock_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool DoorLock_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -89,10 +89,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DoorLock_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DoorLock_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -523,10 +523,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool DoorLock_lambda_14e3f424_operator_call(const uint32_t& key, void* const& item)
+bool DoorLock_lambda_14e3f424_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -539,10 +539,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool DoorLock_lambda_54bd2da8_operator_call(const uint32_t& key, void* const& item)
+bool DoorLock_lambda_54bd2da8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -555,10 +555,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DoorLock_lambda_05e82cbb_operator_call(void* context, ManagedObject* const& object)
+bool DoorLock_lambda_05e82cbb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -591,9 +591,9 @@ namespace ns_DoorLock_lambda_12bbc860_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool DoorLock_lambda_12bbc860_operator_call(void*, void* entry)
+bool DoorLock_lambda_12bbc860_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DoorLock_lambda_12bbc860_operator_call
@@ -604,9 +604,9 @@ namespace ns_DoorLock_lambda_12bbc860_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DoorLock_lambda_12bbc860_helper_func_cdecl(void** handle)
+bool DoorLock_lambda_12bbc860_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DoorLock_lambda_12bbc860_helper_func_cdecl
@@ -930,14 +930,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESKey_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESKey_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSScrapArray_TESKey_ctor
@@ -969,14 +969,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESKey_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESKey_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_ctor
@@ -1116,9 +1116,9 @@ struct Obj {
 
 uint32_t BSTArrayBase_AddUninitialized(void* arr, Functor* f, uint32_t cap, uint32_t itemSize);
 
-uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** pp)
+uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** arItem)
 {
-    Form* item = *pp;
+    Form* item = *arItem;
     if (item != nullptr)
     {
         if (item == self->target)
@@ -1160,12 +1160,12 @@ struct ScrapPointerArray : BSScrapArrayAllocator
 };
 
 // Appends a pointer and hands back its index.
-uint32_t BSTArray_TESKey_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_TESKey_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(value));
-    new (array->elements + index) void*(value);
+    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + index) void*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add
@@ -1204,10 +1204,10 @@ public:
     void BSTArray_TESKey_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_TESKey_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_TESKey_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1229,10 +1229,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve
 

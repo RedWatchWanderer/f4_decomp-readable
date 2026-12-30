@@ -7,10 +7,10 @@ namespace ns_finishLoadedObjecthkbnpPhysicsInterface {
 
 void hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbnpPhysicsInterface(void* apThis)
+void finishLoadedObjecthkbnpPhysicsInterface(void* p)
 {
-	if (apThis)
-		hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbnpPhysicsInterface
 
@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbnpPhysicsInterface(Object* apArg1)
+void cleanupLoadedObjecthkbnpPhysicsInterface(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbnpPhysicsInterface
 
@@ -44,9 +44,9 @@ void hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(Result* result, int fla
 // Builds the result with no flags and returns its value.
 void* getVtablehkbnpPhysicsInterface()
 {
-    Result result;
-    hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehkbnpPhysicsInterface
 

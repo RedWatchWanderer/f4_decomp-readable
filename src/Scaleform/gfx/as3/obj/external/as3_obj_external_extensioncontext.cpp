@@ -60,13 +60,13 @@ void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(SubObject* primary, 
 void Scaleform_GFx_AS3_Class_ctor(SubObject* object, SubObject* primary);
 
 // Builds the primary object and attaches two helper objects to it, all from the caller's allocator.
-ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits(VM* params)
+ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* allocator = params->allocator;
+    MemoryHeap* allocator = vm->allocator;
 
     SubObject* primary = allocator->Allocate(0xd0, 0);
     if (primary) {
-        Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(primary, params, &Scaleform_GFx_AS3_fl_external_ExtensionContextCI);
+        Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(primary, vm, &Scaleform_GFx_AS3_fl_external_ExtensionContextCI);
         primary->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_vftable;
     }
     else
@@ -75,7 +75,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClas
 
     SubObject* secondary = allocator->Allocate(0xf0, 0);
     if (secondary) {
-        Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(secondary, params, &Scaleform_GFx_AS3_fl_external_ExtensionContextCI);
+        Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(secondary, vm, &Scaleform_GFx_AS3_fl_external_ExtensionContextCI);
         secondary->vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_vftable;
     }
     else
@@ -188,9 +188,9 @@ struct Value
     uint64_t unknown010;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_ExtensionContext(uint64_t first, uint64_t second, Value* object, uint64_t third, uint32_t fourth, uint64_t fifth)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_ExtensionContext(uint64_t first, uint64_t second, Value* obj, uint64_t result, uint32_t argc, uint64_t argv)
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2(Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2_at_8 + object->unknown010, third, fourth, fifth);
+    Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2(Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2_at_8 + obj->unknown010, result, argc, argv);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_2
 
@@ -430,13 +430,13 @@ bool Scaleform_GFx_AS3_Value_Convert2Boolean(Unknown* arg);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface)(char* destination, char* text, bool flag);
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface(void* unused, VM* source, Value* entry, char* text, unsigned int count, Unknown* arg) {
-    char* data = entry->data;
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface(void* unused, VM* vm, Value* obj, char* result, unsigned int argc, Unknown* argv) {
+    char* data = obj->data;
     bool flag = false;
-    if (count > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(arg);
-    if (!source->locked)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface(data + Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8, text, flag);
+    if (argc > 0)
+        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
+    if (!vm->locked)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface(data + Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8, result, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface
 
@@ -481,17 +481,17 @@ struct Frame {
     ASStringNode* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3(void* owner, VM* object, AnimationContext* context, void* target) {
-    char* anchor = context->anchor;
-    Frame frame;
-    frame.object = object;
-    frame.target = target;
-    frame.ref = &frame.object->node->attachment->object;
-    ++frame.ref->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3_at_8, &frame.ref);
-    if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
-    frame.ref->Release();
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3(void* owner, VM* vm, AnimationContext* obj, void* result) {
+    char* anchor = obj->anchor;
+    Frame args;
+    args.object = vm;
+    args.target = result;
+    args.ref = &args.object->node->attachment->object;
+    ++args.ref->RefCount;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3_at_8, &args.ref);
+    if (!args.object->visible)
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.target, &args.ref);
+    args.ref->Release();
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3
 
@@ -506,9 +506,9 @@ struct Object
     uint64_t unknown010;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_ExternalInterface(uint64_t first, uint64_t second, Object* object, uint64_t third, uint32_t fourth, uint64_t fifth)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_ExternalInterface(uint64_t first, uint64_t second, Object* obj, uint64_t result, uint32_t argc, uint64_t argv)
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5(Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5_at_8 + object->unknown010, third, fourth, fifth);
+    Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5(Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5_at_8 + obj->unknown010, result, argc, argv);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_5
 
@@ -523,8 +523,8 @@ struct RefCountedPtr {
     void set(void* src);
 };
 
-RefCountedPtr* Scaleform_GFx_AS3_Value_operator_assign_fl_external(RefCountedPtr* self, void* src) {
-    Scaleform_GFx_AS3_Value_Pick_Object(self, src);
+RefCountedPtr* Scaleform_GFx_AS3_Value_operator_assign_fl_external(RefCountedPtr* self, void* v) {
+    Scaleform_GFx_AS3_Value_Pick_Object(self, v);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_external
@@ -712,9 +712,9 @@ struct HandleSink
     HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external(void* target, TaggedHandle handle);
 };
 
-HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external(void* target, TaggedHandle handle)
+HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external(void* to, TaggedHandle from)
 {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, handle.entry);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, from.entry);
     return this;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external
@@ -778,16 +778,16 @@ struct StringConverter
 };
 
 // src: reasoned name; keeps a string that is optionally converted from a value
-StringConverter::StringConverter(void* a, void* b, int convert, const Value& value, const ASString& init)
-    : unk00(a), unk08(b), unk10(0), str(init)
+StringConverter::StringConverter(void* vm, void* result, int argc, const Value& argv, const ASString& da)
+    : unk00(vm), unk08(result), unk10(0), str(da)
 {
-    if (convert)
+    if (argc)
     {
-        uint32_t kind = value.flags & 0x1f;
-        if (((kind >= 12 && kind <= 15) || kind == 10) && value.object == 0)
+        uint32_t kind = argv.flags & 0x1f;
+        if (((kind >= 12 && kind <= 15) || kind == 10) && argv.object == 0)
             str.SetEmpty();
         else
-            value.Convert2String(str);
+            argv.Convert2String(str);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_external
@@ -1807,9 +1807,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_AddInvokeAlias(void*, void*, void*);
 
-void ExternalInterface::addCallback(void* apArg2, void* apArg3, void* apArg4)
+void ExternalInterface::addCallback(void* result, void* functionName, void* closure)
 {
-    Scaleform_GFx_AS3_MovieRoot_AddInvokeAlias(m28->m80->m2d0, apArg3, apArg4);
+    Scaleform_GFx_AS3_MovieRoot_AddInvokeAlias(m28->m80->m2d0, functionName, closure);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback
 
@@ -2002,10 +2002,10 @@ Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
 
-void ExternalInterface::marshallExceptionsGet(Arg1* apArg1)
+void ExternalInterface::marshallExceptionsGet(Arg1* result)
 {
 	Local8 kLocal8;
-	apArg1->u0 = 0;
+	result->u0 = 0;
 	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&pTraits->pVM->p2d0->p10->k10, &kLocal8);
 	unsigned __int64 v0 = kLocal8.u0;
 	Type8_0* v1 = logState->p0;

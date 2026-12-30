@@ -839,13 +839,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f97f70
-void hknpVehicleInstance::applyForcesFromStep(StepResults& stepResults)
+void hknpVehicleInstance::applyForcesFromStep(StepResults& vehicleResults)
 {
     hkMonitorStream::getInstance().addTimerCommand(str_TtApplyVehicleForces);
     const hknpBody& chassisBody = m_world->getBody(m_chassisBodyId);
     hknpMotion& chassisMotion = m_world->accessMotion(chassisBody.m_motionId);
-    chassisMotion.setAngularVelocity(stepResults.m_chassisAngularVel);
-    chassisMotion.m_linearVelocity = stepResults.m_chassisLinearVel;
+    chassisMotion.setAngularVelocity(vehicleResults.m_chassisAngularVel);
+    chassisMotion.m_linearVelocity = vehicleResults.m_chassisLinearVel;
     hkMonitorStream::getInstance().addTimerCommand(str_Et);
 }
 }   // namespace ns_hknpVehicleInstance_applyForcesFromStep
@@ -1764,20 +1764,20 @@ protected:
                      hknpVehicleBrake::WheelBreakingOutput& brakingOutput);
 };
 
-void hknpVehicleInstance::updateBrake(float dt, const hknpVehicleDriverInput::FilteredDriverInputOutput& filteredInfo,
-                                      hknpVehicleBrake::WheelBreakingOutput& brakingOutput) {
+void hknpVehicleInstance::updateBrake(float deltaTime, const hknpVehicleDriverInput::FilteredDriverInputOutput& filteredDriverInputInfo,
+                                      hknpVehicleBrake::WheelBreakingOutput& wheelBreakingInfo) {
     int n = m_wheelsTimeSinceMaxPedalInput.m_size;
-    brakingOutput.m_isWheelLocked.setSize(n);
-    brakingOutput.m_brakingTorque.setSize(n);
+    wheelBreakingInfo.m_isWheelLocked.setSize(n);
+    wheelBreakingInfo.m_brakingTorque.setSize(n);
     for (int i = 0; i < n; ++i) {
-        brakingOutput.m_isWheelLocked.m_data[i] = m_wheelsTimeSinceMaxPedalInput.m_data[i];
+        wheelBreakingInfo.m_isWheelLocked.m_data[i] = m_wheelsTimeSinceMaxPedalInput.m_data[i];
     }
-    brakingOutput.m_handbrakeTime = m_handbrakeTime;
-    m_brake->calcBreakingInfo(dt, this, filteredInfo, brakingOutput);
+    wheelBreakingInfo.m_handbrakeTime = m_handbrakeTime;
+    m_brake->calcBreakingInfo(deltaTime, this, filteredDriverInputInfo, wheelBreakingInfo);
     for (int i = 0; i < n; ++i) {
-        m_wheelsTimeSinceMaxPedalInput.m_data[i] = brakingOutput.m_isWheelLocked.m_data[i];
+        m_wheelsTimeSinceMaxPedalInput.m_data[i] = wheelBreakingInfo.m_isWheelLocked.m_data[i];
     }
-    m_handbrakeTime = brakingOutput.m_handbrakeTime;
+    m_handbrakeTime = wheelBreakingInfo.m_handbrakeTime;
 }
 }   // namespace ns_hknpVehicleInstance_updateBrake
 
@@ -1793,9 +1793,9 @@ struct Handler {
 
 // Passes the call on to the handler at +0x58 (its fifth virtual function) with the time, the object, the context and
 // the value the holder points to.
-void hknpVehicleInstance_updateSuspension(char* object, float time, void* context, void* const* holder)
+void hknpVehicleInstance_updateSuspension(char* object, float deltaTime, void* cdInfo, void* const* suspensionForces)
 {
-    (*reinterpret_cast<Handler**>(object + 0x58))->Handle(time, object, context, *holder);
+    (*reinterpret_cast<Handler**>(object + 0x58))->Handle(deltaTime, object, cdInfo, *suspensionForces);
 }
 }   // namespace ns_hknpVehicleInstance_updateSuspension
 
@@ -1810,9 +1810,9 @@ struct Handler {
 };
 
 // Passes the call on to the handler at +0x60 (its fifth virtual function) with the time, the object and the context.
-void hknpVehicleInstance_updateAerodynamics(char* object, float time, void* context)
+void hknpVehicleInstance_updateAerodynamics(char* object, float deltaTime, void* aerodynamicsDragInfo)
 {
-    (*reinterpret_cast<Handler**>(object + 0x60))->Handle(time, object, context);
+    (*reinterpret_cast<Handler**>(object + 0x60))->Handle(deltaTime, object, aerodynamicsDragInfo);
 }
 }   // namespace ns_hknpVehicleInstance_updateAerodynamics
 
@@ -3093,11 +3093,11 @@ void hknpVehicleInstance::prepareAxleParams(
                 groundAccum[i].m_invMasses.mul((chassisInv / groundInv) * ratio);
             }
             hkVector4f linear = motion.m_linearVelocity;
-            hkVector4f angular;
-            motion.getAngularVelocity(angular);
+            hkVector4f angVel;
+            motion.getAngularVelocity(angVel);
             groundAccumAtIntegration[i] = groundAccum[i];
             axle.m_groundObjectAtLastIntegration = &groundAccumAtIntegration[i];
-            groundAccumAtIntegration[i].m_angularVel._setRotatedDir(groundAccum[i].getCoreFromWorldMatrix(), angular);
+            groundAccumAtIntegration[i].m_angularVel._setRotatedDir(groundAccum[i].getCoreFromWorldMatrix(), angVel);
             groundAccumAtIntegration[i].m_linearVel = linear;
         }
     }
@@ -4859,13 +4859,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f9aa20
-void hknpVehicleInstance::calcChassisVelocities(hkpVelocityAccumulator& chassisAccum, StepResults& stepResults)
+void hknpVehicleInstance::calcChassisVelocities(hkpVelocityAccumulator& accumulatorForChassis, StepResults& vehicleResults)
 {
     const hknpBody& chassisBody = m_world->getBody(m_chassisBodyId);
     const hknpMotion& chassisMotion = m_world->getMotion(chassisBody.m_motionId);
     const hkQuaternionf chassisOrientation = chassisMotion.m_orientation;
-    stepResults.m_chassisLinearVel = chassisAccum.m_linearVel;
-    stepResults.m_chassisAngularVel._setRotatedDir(chassisOrientation, chassisAccum.m_angularVel);
+    vehicleResults.m_chassisLinearVel = accumulatorForChassis.m_linearVel;
+    vehicleResults.m_chassisAngularVel._setRotatedDir(chassisOrientation, accumulatorForChassis.m_angularVel);
 }
 }   // namespace ns_hknpVehicleInstance_calcChassisVelocities
 #pragma pop_macro("g_vectorfConstants")
@@ -5095,7 +5095,7 @@ static __forceinline float dot3(const __m128& direction, const hkVector4f& veloc
 // src: PC_PDB_2019 0x141f9ae20
 void hknpVehicleInstance::applyResultsToWheelInfo(float deltaTime, hknpBodyId* const groundBodyIds, const hkpVehicleFrictionSolverParams& frictionParams)
 {
-    hkVector4f rotated;
+    hkVector4f forward_ws;
     for (int w_it = 0; w_it < m_data->m_numWheels; ++w_it)
     {
         WheelInfo& wheelInfo = m_wheelsInfo[w_it];
@@ -5120,10 +5120,10 @@ void hknpVehicleInstance::applyResultsToWheelInfo(float deltaTime, hknpBodyId* c
         wheelInfo.m_sideSlipVelocity = axisStatus.m_side_slip_velocity;
         wheelInfo.m_forwardSlipVelocity = axisStatus.m_forward_slip_velocity;
 
-        rotated.setRotatedDir(m_world->getBody(m_bodyId).m_transform.getRotation(),
+        forward_ws.setRotatedDir(m_world->getBody(m_bodyId).m_transform.getRotation(),
                               m_data->m_chassisOrientation.getColumn<1>());
         // L0434: use the aligned load for the rotated direction shared by both projections.
-        __m128 direction = _mm_load_ps(reinterpret_cast<const float*>(&rotated));
+        __m128 direction = _mm_load_ps(reinterpret_cast<const float*>(&forward_ws));
         hkReal chassisVel = dot3(direction, frictionParams.m_chassis.m_linearVel);
 
         if (!m_isFixed[w_it])
@@ -5315,10 +5315,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(int count)
+void* hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 64);
+    return stack->fastBlockAlloc(n * 64);
 }
 }   // namespace ns_hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput
 
@@ -5655,10 +5655,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -5816,13 +5816,13 @@ public:
 
 // src: PC_PDB_2019 0x141f9bc30
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_setSize

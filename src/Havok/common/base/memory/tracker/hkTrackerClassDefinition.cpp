@@ -24,10 +24,10 @@ struct hkMemoryTracker {
 };
 
 // Call `visitor` for every item of the global list.
-void hkTrackerTypeInit_registerTypes(hkMemoryTracker* visitor)
+void hkTrackerTypeInit_registerTypes(hkMemoryTracker* tracker)
 {
     for (ListNode* node = hkTrackerTypeInit_s_initLinkedList; node != NULL; node = node->next)
     {
-        visitor->Visit(node->item);
+        tracker->Visit(node->item);
     }
 }

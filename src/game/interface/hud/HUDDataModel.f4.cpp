@@ -2784,9 +2784,9 @@ struct OptionalPair {
 };
 
 // Copy-construct the pair into the optional's storage and mark it set.
-void BSTOptional_SaveLoadMessageStringData_Create(OptionalPair* optional, const SaveLoadMessageStringData* source)
+void BSTOptional_SaveLoadMessageStringData_Create(OptionalPair* optional, const SaveLoadMessageStringData* arValue)
 {
-    new (&optional->value) SaveLoadMessageStringData(*source);
+    new (&optional->value) SaveLoadMessageStringData(*arValue);
     optional->set = true;
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_Create
@@ -2936,10 +2936,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>& event, BSTEventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDEnemyHealthDisplayEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<HUDEnemyHealthDisplayEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(optionalValue.GetValue()), 0);
     } else {
@@ -3110,10 +3110,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<SaveLoadMessageStringEvent>::ProcessEvent(const BSTValueRequestEvent<SaveLoadMessageStringEvent>& event, BSTEventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<SaveLoadMessageStringEvent>::ProcessEvent(const BSTValueRequestEvent<SaveLoadMessageStringEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<SaveLoadMessageStringEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<SaveLoadMessageStringEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(optionalValue.GetValue()), 0);
     } else {
@@ -3261,10 +3261,10 @@ public:
 
 // Stores the value and sends it.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTValueEventSource<SaveLoadMessageStringEvent>::SetValue(ValueType& value)
+void BSTValueEventSource<SaveLoadMessageStringEvent>::SetValue(ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    optionalValue = value;
+    optionalValue = arValue;
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_SetValue

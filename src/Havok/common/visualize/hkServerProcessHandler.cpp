@@ -95,10 +95,10 @@ struct Object2
 
 extern unsigned char cmds[];
 
-void* hkServerProcessHandler_getConsumableCommands(hkServerProcessHandler* apArg1, Object* apArg2, Object2* apArg3)
+void* hkServerProcessHandler_getConsumableCommands(hkServerProcessHandler* apArg1, Object* commands, Object2* numCommands)
 {
-    apArg2->m0 = cmds;
-    apArg3->m0 = 2;
+    commands->m0 = cmds;
+    numCommands->m0 = 2;
     return cmds;
 }
 }   // namespace ns_hkServerProcessHandler_getConsumableCommands
@@ -676,7 +676,7 @@ struct hkServerProcessHandler {
     int findProcessByTag(int id);
 };
 
-int hkServerProcessHandler::findProcessByTag(int id)
+int hkServerProcessHandler::findProcessByTag(int tag)
 {
     int64_t count = this->count;
     int32_t index = 0;
@@ -684,7 +684,7 @@ int hkServerProcessHandler::findProcessByTag(int id)
     if (count > 0) {
         do {
             hkProcess* item = items[i];
-            if (item->getProcessTag() == id)
+            if (item->getProcessTag() == tag)
                 return index;
             ++i;
             ++index;
@@ -807,10 +807,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplaySerializeOStream_operator_new(unsigned long long value)
+void hkDisplaySerializeOStream_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplaySerializeOStream_operator_new
 
@@ -837,10 +837,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkServerDebugDisplayHandler_operator_new(unsigned long long value)
+void hkServerDebugDisplayHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkServerDebugDisplayHandler_operator_new
 
@@ -1071,21 +1071,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
@@ -1177,11 +1177,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

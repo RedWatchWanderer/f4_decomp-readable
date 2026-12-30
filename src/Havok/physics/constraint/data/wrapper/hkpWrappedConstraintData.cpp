@@ -41,16 +41,16 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, hkpConstraintData* apArg2)
+void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, hkpConstraintData* wrappedConstraintData)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m10 = 0;
     apArg1->m0 = hkpWrappedConstraintData_vftable;
-    if (apArg2 != 0)
+    if (wrappedConstraintData != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(wrappedConstraintData);
     }
-    apArg1->m18 = apArg2;
+    apArg1->m18 = wrappedConstraintData;
     return apArg1;
 }
 }   // namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData

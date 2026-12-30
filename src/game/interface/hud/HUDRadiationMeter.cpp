@@ -82,9 +82,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationMeter_lambda_2377c59e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HUDRadiationMeter_lambda_2377c59e_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -96,9 +96,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationMeter_lambda_996ec5d6_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDRadiationMeter_lambda_996ec5d6_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -111,10 +111,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDRadiationMeter_lambda_4ab58f07_operator_call(void* context, ManagedObject* const& object)
+bool HUDRadiationMeter_lambda_4ab58f07_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -148,9 +148,9 @@ namespace ns_HUDRadiationMeter_lambda_c3b96594_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDRadiationMeter_lambda_c3b96594_operator_call(void*, void** handle)
+bool HUDRadiationMeter_lambda_c3b96594_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDRadiationMeter_lambda_c3b96594_operator_call
@@ -161,8 +161,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDRadiationMeter_lambda_c3b96594_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDRadiationMeter_lambda_c3b96594_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDRadiationMeter_lambda_c3b96594_helper_func_cdecl
@@ -174,10 +174,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -193,11 +193,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -212,10 +212,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -231,11 +231,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -249,11 +249,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Curren
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 void* BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude
@@ -277,11 +277,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Curren
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 void* BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude
@@ -293,10 +293,10 @@ extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Curren
 
 void* BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(void* storage, void* arg);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* arg)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude == nullptr) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, arg);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
@@ -316,11 +316,11 @@ struct BSTEventSinkCurrentRadsDisplayMagnitudeEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& array, BSTEventSinkCurrentRadsDisplayMagnitude*& key, BSTEventSinkCurrentRadsDisplayMagnitudeEqualFunctor& equal)
+bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& arArray, BSTEventSinkCurrentRadsDisplayMagnitude*& arValue, BSTEventSinkCurrentRadsDisplayMagnitudeEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkCurrentRadsDisplayMagnitude**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkCurrentRadsDisplayMagnitude**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -338,11 +338,11 @@ struct BSTEventSinkCurrentRadsDisplayMagnitudePtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& array, BSTEventSinkCurrentRadsDisplayMagnitude*& key)
+bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& arArray, BSTEventSinkCurrentRadsDisplayMagnitude*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkCurrentRadsDisplayMagnitude**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkCurrentRadsDisplayMagnitude**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -361,15 +361,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_CurrentRadsDisplayMagnitude(PointerArray* self, void* const* candidate)
+bool IsInArray_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -388,11 +388,11 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray : BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray& array, BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray& arArray, BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -420,7 +420,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(void* stora
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
     if (manager == NULL)
@@ -428,7 +428,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void
         manager = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
@@ -452,7 +452,7 @@ Manager* BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(void* stora
 void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude(void* item)
+void BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (manager == NULL)
@@ -460,7 +460,7 @@ void BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude(void* item)
         manager = BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = manager;
     }
-    BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(manager->items, item);
+    BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude
 
@@ -1025,9 +1025,9 @@ struct TextSource940 {
 
 // src: reasoned name (a constructor, written out). Sets the object up from the source's text (or the empty text)
 // and returns it.
-void* BSStaticStringT_16_operator_assign(void* object, const TextSource940* source)
+void* BSStaticStringT_16_operator_assign(void* object, const TextSource940* arString)
 {
-    const char* text = source->text;
+    const char* text = arString->text;
     const char* used = str_empty;
     if (text) {
         used = text;
@@ -1258,14 +1258,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1281,14 +1281,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1341,10 +1341,10 @@ struct BSTEventSinkCurrentRadsDisplayMagnitudePtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::Clear(bool freeMemory)
+void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1362,10 +1362,10 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray : BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1486,9 +1486,9 @@ struct BSTEventSinkCurrentRadsDisplayMagnitudePtrArray : BSTArrayHeapAllocator, 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkCurrentRadsDisplayMagnitude*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkCurrentRadsDisplayMagnitude*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadsDisplayMagnitude
 
@@ -1502,9 +1502,9 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray : BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
@@ -1618,7 +1618,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1632,7 +1632,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_No
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1694,10 +1694,10 @@ struct CurrentRadsDisplayMagnitude {
 
 // src: reasoned name (BSTValueEventSink<CurrentRadsDisplayMagnitude>, called from its ProcessEvent at 0x140aa9480). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived(ValueEventSinkFields<CurrentRadsDisplayMagnitude>* sink, const OptionalEventValue<CurrentRadsDisplayMagnitude>* value)
+void BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived(ValueEventSinkFields<CurrentRadsDisplayMagnitude>* sink, const OptionalEventValue<CurrentRadsDisplayMagnitude>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived
@@ -1723,8 +1723,8 @@ extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_EventSource_Curre
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent(void* source, void*, void* target) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
+int BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent(void* source, void*, void* apEventSource) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(apEventSource, source);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = nullptr;
@@ -1772,10 +1772,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnit
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
+    apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = nullptr;
@@ -1838,16 +1838,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -1866,18 +1866,18 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(RegistrationLists* 
 
 // @f4 0x140aa97c0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude {
-void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude
 
@@ -1902,11 +1902,11 @@ void BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(void* target, con
 
 // src: reasoned name (one instance of a variadic forwarder). Collects the arguments after the format and hands
 // them to 0x140aa9c90.
-void BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list arguments;
-    va_start(arguments, format);
-    BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(target, format, arguments);
+    va_start(arguments, apFormat);
+    BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, arguments);
 }
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF
 
@@ -2006,15 +2006,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2022,18 +2022,18 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -2064,13 +2064,13 @@ struct FixedString {
 
 // Formats a va_list string into a 4KB stack buffer and assigns it to the fixed-capacity string.
 // src: reasoned name
-int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char* fmt, va_list args) {
-    char buf[4096];
-    if (strlen(fmt) > 4096) {
-        fmt[4095] = '\0';
+int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
+    char pstring[4096];
+    if (strlen(apFormat) > 4096) {
+        apFormat[4095] = '\0';
     }
-    int res = vsprintf_s(buf, sizeof(buf), fmt, args);
-    size_t len = strlen(buf);
+    int res = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
+    size_t len = strlen(pstring);
     size_t needed = len + 1;
     size_t curCap = capacity;
     if (needed > curCap) {
@@ -2088,10 +2088,10 @@ int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char*
         if (cap16 >= 1) {
             size_t capSz = cap16;
             size_t copyLen = (capSz < len) ? capSz : len;
-            if (buf + len > data && data + copyLen > buf) {
-                memmove_s(data, copyLen, buf, len);
+            if (pstring + len > data && data + copyLen > pstring) {
+                memmove_s(data, copyLen, pstring, len);
             } else {
-                memcpy_s(data, copyLen, buf, len);
+                memcpy_s(data, copyLen, pstring, len);
             }
             data[len] = '\0';
             size = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);

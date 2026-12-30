@@ -692,9 +692,9 @@ void BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(void* state, uint
 void BSGraphics_Renderer_RunComputeShader(void* renderer, void* target, uint32_t width, uint32_t height, int mode);
 void BSBatchRenderer_EndPass();
 
-void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* view, void* unused, uint32_t mode, EffectDesc* holder)
+void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, void* aUseAsyncPipe, uint32_t aEffect, EffectDesc* apEffectDesc)
 {
-	pCurrentParam = view ? view : &BSImagespaceShader_DefaultParam;
+	pCurrentParam = apParam ? apParam : &BSImagespaceShader_DefaultParam;
 	int target = ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[0]);
 	bool clear = pCurrentParam->clearTarget;
 	if (target == 0 && BSGraphics_gState_bLetterbox)
@@ -716,14 +716,14 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* view, voi
 
 	RenderOwner* owner = (RenderOwner*)((char*)self - 0x118);
 	owner->vtbl->Begin(owner);
-	ImageSpaceEffect* pass = holder ? holder->pParentEffect : 0;
+	ImageSpaceEffect* pass = apEffectDesc ? apEffectDesc->pParentEffect : 0;
 	owner->vtbl->SetDefaultPass(owner, pass == 0);
 	if (!BSShader_pCurrentComputeShader)
 		return;
 	for (uint32_t i = 0; i < self->targetCount; ++i)
 		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[i]));
 	if (pass)
-		pass->vtbl->Apply(pass, mode);
+		pass->vtbl->Apply(pass, aEffect);
 	BSGraphics_Renderer_RunComputeShader(&BSGraphics_gRenderer, BSShader_pCurrentComputeShader, pCurrentParam->width, pCurrentParam->height, 1);
 	owner->vtbl->End(owner);
 	for (uint32_t i = 0; i < self->targetCount; ++i)
@@ -779,9 +779,9 @@ struct ComputeShader {
 };
 
 // True when the slot byte at +0x68+index is not 0xff.
-bool BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader(void* context, ComputeShader* object, uint32_t index)
+bool BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader(void* context, ComputeShader* apShader, uint32_t auiConstantIndex)
 {
-    return object->slots[index] != 0xFF;
+    return apShader->slots[auiConstantIndex] != 0xFF;
 }
 }   // namespace ns_BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader
 
@@ -924,10 +924,10 @@ extern __declspec(thread) Renderer* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread(void* object, void* item);
 
 // Prepares the item (BSGraphics_CheckCurrentThread), then draws it once on this thread's renderer (slot 71).
-void BSGraphics_Renderer_ApplyConstantGroupCS(void* object, void* item, uint32_t pass)
+void BSGraphics_Renderer_ApplyConstantGroupCS(void* object, void* apConstantGroup, uint32_t aeLevel)
 {
-    BSGraphics_CheckCurrentThread(object, item);
-    BSGraphics_pContext->Draw(pass, 1, item);
+    BSGraphics_CheckCurrentThread(object, apConstantGroup);
+    BSGraphics_pContext->Draw(aeLevel, 1, apConstantGroup);
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupCS
 
@@ -975,16 +975,16 @@ extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 ConstantGroup* BSGraphics_Context_GetConstantBuffer_ComputeShader(unsigned __int64, unsigned __int64, unsigned int);
 
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, unsigned __int64 apShader, unsigned int aeLevel)
 {
-	Localm18 kLocalm18;
+	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* computeShader = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	ConstantGroup* computeShader = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
 	unsigned __int64 v0 = computeShader->pBuffer;
 	if (v0)
 	{
-	BSGraphics_pContext->V14(v0, 0, 4, 0, &kLocalm18);
-	computeShader->pData = kLocalm18.u0;
+	BSGraphics_pContext->V14(v0, 0, 4, 0, &mappedData);
+	computeShader->pData = mappedData.u0;
 	}
 	return computeShader;
 }

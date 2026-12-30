@@ -241,10 +241,10 @@ struct Obj {
     Obj(hkStreamReader* sr, void* p);
 };
 
-Obj::Obj(hkStreamReader* sr, void* p)
+Obj::Obj(hkStreamReader* sr, void* cont)
     : m_0(-1)
     , m_archive(sr, false)
-    , m_28(p)
+    , m_28(cont)
     , m_30(0)
     , m_58(0)
 {
@@ -1779,26 +1779,26 @@ hkDataObject Reader::readObjectTopLevel(hkBinaryTagfile::TagType objectTag,
         break;
     }
     default: {
-        char message[512];
-        hkErrStream error(message, sizeof(message));
-        error << str_corrupt_file;
-        if (hkError::messageError(0x484994d5, message, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 716))
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof(assertBuf));
+        ostr << str_corrupt_file;
+        if (hkError::messageError(0x484994d5, assertBuf, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 716))
             __debugbreak();
         break;
     }
     }
 
-    hkLocalArray<hkUint8> present(128);
-    readBitfield(numMembers, present);
-    hkLocalArray<hkDataClass_MemberInfo> members(numMembers);
-    members.setSizeUnchecked(numMembers);
-    klass.m_impl->getAllMemberInfo(members);
-    hkLocalArray<MemberHandle> handles(numMembers);
-    handles.setSizeUnchecked(numMembers);
-    object.m_impl->getAllMemberHandles(handles);
+    hkLocalArray<hkUint8> membersPresent(128);
+    readBitfield(numMembers, membersPresent);
+    hkLocalArray<hkDataClass_MemberInfo> minfos(numMembers);
+    minfos.setSizeUnchecked(numMembers);
+    klass.m_impl->getAllMemberInfo(minfos);
+    hkLocalArray<MemberHandle> memHandles(numMembers);
+    memHandles.setSizeUnchecked(numMembers);
+    object.m_impl->getAllMemberHandles(memHandles);
     for (int i = 0; i < numMembers; ++i) {
-        if (present[i])
-            readBinaryValue(hkDataObject_Value(object.m_impl, handles[i]), members[i]);
+        if (membersPresent[i])
+            readBinaryValue(hkDataObject_Value(object.m_impl, memHandles[i]), minfos[i]);
     }
     return object;
 }

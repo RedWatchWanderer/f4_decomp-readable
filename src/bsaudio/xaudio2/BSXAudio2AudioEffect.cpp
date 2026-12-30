@@ -226,17 +226,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -247,7 +247,7 @@ bool BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect(TableHeader* table, TableE
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect
@@ -319,20 +319,20 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value, uint64_t* outOld);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value, uint64_t* outOld) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    *outOld = cur->value;
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    *arPreviousValueHandler = cur->value;
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -346,7 +346,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -354,7 +354,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -381,12 +381,12 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(Object* object, void* firs
 void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSCXAPOWrapper(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper
@@ -517,18 +517,18 @@ unsigned char BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(void*, void*, int
 void BSTScatterTableBase_Rehash_BSCXAPOWrapper(void*);
 void BSCRC32_GenerateCRC_2(void*, int, int);
 
-void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int apArg2, void* apArg3)
+void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int auiID, void* apCreatorFcn)
 {
     int tmp;
-    unsigned char tmp2[16];
-    BSCRC32_GenerateCRC_2(&tmp, apArg2, 0);
+    unsigned char oldVal[16];
+    BSCRC32_GenerateCRC_2(&tmp, auiID, 0);
     int value = tmp;
-    if ((BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, tmp, &apArg2, &apArg3, tmp2)) == 0)
+    if ((BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, tmp, &auiID, &apCreatorFcn, oldVal)) == 0)
     {
         do
         {
             BSTScatterTableBase_Rehash_BSCXAPOWrapper(BSCXAPOFactory_at_8);
-        } while ((BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, value, &apArg2, &apArg3, tmp2)) == 0);
+        } while ((BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, value, &auiID, &apCreatorFcn, oldVal)) == 0);
     }
     return apArg1;
 }
@@ -947,13 +947,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper
 
@@ -967,12 +967,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper
 
@@ -1057,12 +1057,12 @@ struct BSStateVariableFilter_XAPO
     void DoApplyParams(Arg1* apArg1);
 };
 
-void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* apArg1)
+void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* arParams)
 {
-	u70 = apArg1->u8;
-	float v0 = 1.0f / apArg1->fc;
+	u70 = arParams->u8;
+	float v0 = 1.0f / arParams->fc;
 	f78 = v0;
-	unsigned int u102 = apArg1->u10;
+	unsigned int u102 = arParams->u10;
 	u80 = u102;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_DoApplyParams
@@ -1103,12 +1103,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -1148,10 +1148,10 @@ struct HashTable
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1161,7 +1161,7 @@ bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32
         {
             do
             {
-                if (bucket->key == *key)
+                if (bucket->key == *aKey)
                 {
                     found = bucket;
                     break;
@@ -1173,7 +1173,7 @@ bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32
 
     bool any = found != nullptr;
     if (any)
-        *out = found->value;
+        *aValue = found->value;
     return any;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper
@@ -1316,10 +1316,10 @@ struct AudioInfo
 
 void CXAPOBase_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t arg2, AudioInfo** info, uint32_t arg4, uint32_t arg5);
 
-void BSDelayEffect_XAPO_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t auiInputParamCount, AudioInfo** info, uint32_t auiOutputParamCount, uint32_t apOutputParams)
+void BSDelayEffect_XAPO_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t auiInputParamCount, AudioInfo** apInputParams, uint32_t auiOutputParamCount, uint32_t apOutputParams)
 {
     AudioInfo* audio;
-    if (auiInputParamCount != 0 && info != 0 && (audio = *info) != 0 &&
+    if (auiInputParamCount != 0 && apInputParams != 0 && (audio = *apInputParams) != 0 &&
         audio->channels <= 2 && audio->sampleRate <= 48000 && holder->DelayMS != 0)
     {
         size_t pos = audio->channels * holder->DelayMS * audio->sampleRate / 1000;
@@ -1331,7 +1331,7 @@ void BSDelayEffect_XAPO_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t auiI
         holder->ChannelCount = 0;
         holder->pBufEnd = &holder->buffer[12];
     }
-    CXAPOBase_LockForProcess(holder, auiInputParamCount, info, auiOutputParamCount, apOutputParams);
+    CXAPOBase_LockForProcess(holder, auiInputParamCount, apInputParams, auiOutputParamCount, apOutputParams);
 }
 }   // namespace ns_BSDelayEffect_XAPO_LockForProcess
 
@@ -1878,13 +1878,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(ScatterTab
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1894,7 +1894,7 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, Sca
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1903,7 +1903,7 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, Sca
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;

@@ -922,10 +922,10 @@ public:
 
 // src: PC_PDB_2019 0x14175fe50
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<CellLike>(CellLike* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -937,11 +937,11 @@ extern int hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* threadData, int shiftedIndex, int value);
 
-void hkAlignedAllocate_hknpMotion(int value, int index)
+void hkAlignedAllocate_hknpMotion(int alignment, int numberOfObjects)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int shiftedIndex = index << 7;
-    return hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), shiftedIndex, value);
+    int shiftedIndex = numberOfObjects << 7;
+    return hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), shiftedIndex, alignment);
 }
 }   // namespace ns_hkAlignedAllocate_hknpMotion
 
@@ -1500,10 +1500,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1835,15 +1835,15 @@ struct HashTable
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 4);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
     }
     else
     {

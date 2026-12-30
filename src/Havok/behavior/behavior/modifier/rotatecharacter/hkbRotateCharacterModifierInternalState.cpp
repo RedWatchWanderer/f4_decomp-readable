@@ -35,8 +35,8 @@ struct RotateCharacterState {
     uint32_t field_10;
 };
 
-void hkbRotateCharacterModifier_getInternalState(const hkbRotateCharacterModifier* self, RotateCharacterState* out) {
-    out->field_10 = self->m_angle;
+void hkbRotateCharacterModifier_getInternalState(const hkbRotateCharacterModifier* self, RotateCharacterState* internalStateOut) {
+    internalStateOut->field_10 = self->m_angle;
 }
 }   // namespace ns_hkbRotateCharacterModifier_getInternalState
 
@@ -103,9 +103,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbRotateCharacterModifierInternalState_operator_new(unsigned long long value)
+void hkbRotateCharacterModifierInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbRotateCharacterModifierInternalState_operator_new

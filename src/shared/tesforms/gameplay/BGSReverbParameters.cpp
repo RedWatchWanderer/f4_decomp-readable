@@ -284,41 +284,41 @@ public:
 };
 
 // src: RTTI (BGSReverbParameters vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSReverbParameters::Load(TESFile* file)
+bool BGSReverbParameters::Load(TESFile* apFile)
 {
     bool result = false;
-    if (file->GetTESForm() == 0x8a) {
-        LoadForm(file);
-        ChunkID chunk = file->GetTESChunk();
+    if (apFile->GetTESForm() == 0x8a) {
+        LoadForm(apFile);
+        ChunkID chunk = apFile->GetTESChunk();
         while (chunk) {
             switch (chunk) {
             case CHUNK_OBND:
-                LoadBoundData(file);
+                LoadBoundData(apFile);
                 break;
             case CHUNK_EDID: {
                 FormTypeScope scope(0x62);
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
                 char* editorID = buffer.m_data;
-                file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+                apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
                 SetFormEditorID(editorID);
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
                 scope.Restore();
                 break;
             }
             case CHUNK_VMAD:
-                LoadVMData(file);
+                LoadVMData(apFile);
                 break;
             case CHUNK_OBTE:
             case CHUNK_OBLT:
             case CHUNK_OBML: {
                 BGSObjectTemplate* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    objectTemplate->BGSMod_Template_Items_Load(file);
+                    objectTemplate->BGSMod_Template_Items_Load(apFile);
                 break;
             }
             case CHUNK_DATA:
-                result = file->TESFile_GetChunkData_uint(&m_data, sizeof(m_data));
+                result = apFile->TESFile_GetChunkData_uint(&m_data, sizeof(m_data));
                 if (m_data.m_decayTime > 20000)
                     m_data.m_decayTime = 20000;
                 else if (m_data.m_decayTime < 100)
@@ -329,18 +329,18 @@ bool BGSReverbParameters::Load(TESFile* file)
                     m_data.m_hfReference = 20;
                 break;
             case CHUNK_ANAM:
-                file->TESFile_GetChunkData_uint(&m_reverbClass, sizeof(m_reverbClass));
+                apFile->TESFile_GetChunkData_uint(&m_reverbClass, sizeof(m_reverbClass));
                 break;
             case CHUNK_STCP:
-                LoadSoundTagComponent(file);
+                LoadSoundTagComponent(apFile);
                 break;
             case CHUNK_PTRN:
-                LoadPreviewTransform(file);
+                LoadPreviewTransform(apFile);
                 break;
             }
-            if (!file->NextChunk())
+            if (!apFile->NextChunk())
                 break;
-            chunk = file->GetTESChunk();
+            chunk = apFile->GetTESChunk();
         }
     }
     return result;
@@ -732,9 +732,9 @@ float BGSReverbParameters::DoGetHFReference() const
 namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
-void TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams(void* apArg1, void* apArg2)
+void TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams(void* apArg1, void* aStruct)
 {
-    TESFile_GetChunkData_uint(apArg1, apArg2, 0xe);
+    TESFile_GetChunkData_uint(apArg1, aStruct, 0xe);
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams
 

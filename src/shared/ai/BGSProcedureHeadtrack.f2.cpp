@@ -7,22 +7,22 @@
 extern float real_c0490fdb;
 extern float TWOPI_BGSProcedureHeadtrack;
 extern float real_40490fdb;
-float GetAngleDelta_BGSProcedureHeadtrack(float a, float b, float* sign) {
-    float x = b - a;
-    *sign = 0.0f;
+float GetAngleDelta_BGSProcedureHeadtrack(float afStartAngle, float afTargetAngle, float* afOutDir) {
+    float x = afTargetAngle - afStartAngle;
+    *afOutDir = 0.0f;
     if (x == 0.0f)
         return x;
-    *sign = 1.0f;
+    *afOutDir = 1.0f;
     if (x < 0.0f) {
         if (x > real_c0490fdb) {
-            *sign = -1.0f;
+            *afOutDir = -1.0f;
             return -x;
         }
         return x + 6.2831854820251465f;
     }
     if (x > real_40490fdb) {
         float r = TWOPI_BGSProcedureHeadtrack - x;
-        *sign = -1.0f;
+        *afOutDir = -1.0f;
         return r;
     }
     return x;
@@ -30,7 +30,7 @@ float GetAngleDelta_BGSProcedureHeadtrack(float a, float b, float* sign) {
 
 // @f4 0x140012970
 // Absolute value of a float.
-float abs_float(float value)
+float abs_float(float _X)
 {
-    return fabsf(value);
+    return fabsf(_X);
 }

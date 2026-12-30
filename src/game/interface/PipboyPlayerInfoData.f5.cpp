@@ -651,12 +651,12 @@ void PipboyPlayerInfoData::UpdateCarryWeightData()
         BGSObjectInstance kInstance(0, 0);
         pPlayer_2->UpdateEquippedWeight(kInstance);
     }
-    float fCurrent;
-    float fMax;
-    pPlayer_2->GetInventoryEncumbrance(fCurrent, fMax);
+    float fcurrenc;
+    float fmaxenc;
+    pPlayer_2->GetInventoryEncumbrance(fcurrenc, fmaxenc);
     LockDataGroup();
-    *pPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_InventoryEncumbranceKeySC) = fCurrent;
-    *pPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_MaxInventoryEncumbranceKeySC) = fMax;
+    *pPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_InventoryEncumbranceKeySC) = fcurrenc;
+    *pPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_MaxInventoryEncumbranceKeySC) = fmaxenc;
     UnlockDataGroup();
 }
 }   // namespace ns_PipboyPlayerInfoData_UpdateCarryWeightData

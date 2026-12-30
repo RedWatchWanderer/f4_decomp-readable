@@ -732,21 +732,21 @@ hkcdGsk::GetClosestPointStatus hkcdConvexPenetrationUtil::calculatePenetrationDe
         we.addTetrahedron();
         we.m_numFreeTriangle = 0;
         Face* nearest;
-        hkcdGsk::GetClosestPointStatus failureReason;
+        hkcdGsk::GetClosestPointStatus gjkStatus;
         do {
             nearest = we.findTriangleOnNearestPlane();
             WVertex& point = *we.allocateVertex();
             _getPointForSimplex(nearest->m_normal, &point);
 
-            if (tryToExpandPolytope(we, nearest, &point, failureReason) != HK_SUCCESS) {
+            if (tryToExpandPolytope(we, nearest, &point, gjkStatus) != HK_SUCCESS) {
                 goto done_expand;
             }
         } while (we.hasFreeVertex());
-        failureReason = hkcdGsk::STATUS_PD_OUT_OF_MEMORY;
+        gjkStatus = hkcdGsk::STATUS_PD_OUT_OF_MEMORY;
     done_expand:
-        if ((failureReason & failureReason) != hkcdGsk::STATUS_PD_UNSOLVABLE) {
+        if ((gjkStatus & gjkStatus) != hkcdGsk::STATUS_PD_UNSOLVABLE) {
             convertResultToFeature(we, nearest, &output);
-            return failureReason;
+            return gjkStatus;
         }
     }
     retry:

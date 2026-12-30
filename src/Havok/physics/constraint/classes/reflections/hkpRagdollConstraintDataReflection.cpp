@@ -7,10 +7,10 @@
 namespace ns_finishLoadedObjecthkpRagdollConstraintDataAtoms {
 void hkpRagdollConstraintData_Atoms_ctor(void* object);
 
-void finishLoadedObjecthkpRagdollConstraintDataAtoms(void* object)
+void finishLoadedObjecthkpRagdollConstraintDataAtoms(void* p)
 {
-    if (object != 0)
-        hkpRagdollConstraintData_Atoms_ctor(object);
+    if (p != 0)
+        hkpRagdollConstraintData_Atoms_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkpRagdollConstraintDataAtoms
 
@@ -51,9 +51,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpRagdollConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpRagdollConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpRagdollConstraintData
 

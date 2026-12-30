@@ -17,9 +17,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclOutputConvertOperator(Object* apArg1)
+void cleanupLoadedObjecthclOutputConvertOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclOutputConvertOperator
 

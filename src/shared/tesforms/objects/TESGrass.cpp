@@ -110,11 +110,11 @@ public:
     GRASS_DATA data;
 };
 
-bool TESGrass::SetDensity(uint8_t density)
+bool TESGrass::SetDensity(uint8_t acDensity)
 {
-    if (density <= 100)
+    if (acDensity <= 100)
     {
-        data.density = density;
+        data.density = acDensity;
         return true;
     }
     return false;
@@ -155,11 +155,11 @@ public:
     GRASS_DATA data;
 };
 
-bool TESGrass::SetMinSlopeDegrees(uint8_t degrees)
+bool TESGrass::SetMinSlopeDegrees(uint8_t acMinSlopeDegrees)
 {
-    if (degrees > 90 || degrees > data.maxSlopeDegrees)
+    if (acMinSlopeDegrees > 90 || acMinSlopeDegrees > data.maxSlopeDegrees)
         return false;
-    data.minSlopeDegrees = degrees;
+    data.minSlopeDegrees = acMinSlopeDegrees;
     return true;
 }
 }   // namespace ns_TESGrass_SetMinSlopeDegrees
@@ -198,11 +198,11 @@ public:
     GRASS_DATA data;
 };
 
-bool TESGrass::SetMaxSlopeDegrees(uint8_t degrees)
+bool TESGrass::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 {
-    if (degrees > 90 || degrees < data.minSlopeDegrees)
+    if (acMaxSlopeDegrees > 90 || acMaxSlopeDegrees < data.minSlopeDegrees)
         return false;
-    data.maxSlopeDegrees = degrees;
+    data.maxSlopeDegrees = acMaxSlopeDegrees;
     return true;
 }
 }   // namespace ns_TESGrass_SetMaxSlopeDegrees
@@ -227,11 +227,11 @@ public:
     float colorRange;
 };
 
-bool TESGrass::SetPositionRange(float range)
+bool TESGrass::SetPositionRange(float afRange)
 {
-    if (!(range >= 0.0f) || range > 512.0f)
+    if (!(afRange >= 0.0f) || afRange > 512.0f)
         return false;
-    positionRange = range;
+    positionRange = afRange;
     return true;
 }
 }   // namespace ns_TESGrass_SetPositionRange
@@ -256,11 +256,11 @@ public:
     float colorRange;
 };
 
-bool TESGrass::SetHeightRange(float range)
+bool TESGrass::SetHeightRange(float afRange)
 {
-    if (!(range >= 0.0f) || range > 1.0f)
+    if (!(afRange >= 0.0f) || afRange > 1.0f)
         return false;
-    heightRange = range;
+    heightRange = afRange;
     return true;
 }
 }   // namespace ns_TESGrass_SetHeightRange
@@ -285,11 +285,11 @@ public:
     float colorRange;
 };
 
-bool TESGrass::SetColorRange(float range)
+bool TESGrass::SetColorRange(float afRange)
 {
-    if (!(range >= 0.0f) || range > 1.0f)
+    if (!(afRange >= 0.0f) || afRange > 1.0f)
         return false;
-    colorRange = range;
+    colorRange = afRange;
     return true;
 }
 }   // namespace ns_TESGrass_SetColorRange
@@ -328,11 +328,11 @@ public:
     GRASS_DATA data;
 };
 
-bool TESGrass::SetWavePeriod(float period)
+bool TESGrass::SetWavePeriod(float afPeriod)
 {
-    if (period > 0.0f)
+    if (afPeriod > 0.0f)
     {
-        data.wavePeriod = period;
+        data.wavePeriod = afPeriod;
         return true;
     }
     return false;
@@ -543,58 +543,58 @@ public:
 };
 
 // src: RTTI (TESGrass vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool TESGrass::Load(TESFile* file)
+bool TESGrass::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x27)
+    if (apFile->GetTESForm() != 0x27)
         return false;
     memset(&m_data, 0, sizeof(m_data));
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_DATA:
-            LoadData(file, &m_data, sizeof(m_data));
+            LoadData(apFile, &m_data, sizeof(m_data));
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
         case CHUNK_MODT:
-            static_cast<TESModel*>(this)->LoadModelChunk(file);
+            static_cast<TESModel*>(this)->LoadModelChunk(apFile);
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -1128,7 +1128,7 @@ struct TESGrass {
     int Data_eUnderwater;
 };
 
-void TESGrass_SetUnderwaterState(TESGrass* self, int v) { self->Data_eUnderwater = v; }
+void TESGrass_SetUnderwaterState(TESGrass* self, int aeUnderwater) { self->Data_eUnderwater = aeUnderwater; }
 }   // namespace ns_TESGrass_SetUnderwaterState
 
 // @f4 0x14031b160

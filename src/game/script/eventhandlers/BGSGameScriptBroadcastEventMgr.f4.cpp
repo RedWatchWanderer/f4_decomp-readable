@@ -547,12 +547,12 @@ struct List
     int BSTArray_ForEach_lambda_0f4e478a(Context* ctx);
 };
 
-int List::BSTArray_ForEach_lambda_0f4e478a(Context* ctx)
+int List::BSTArray_ForEach_lambda_0f4e478a(Context* functor)
 {
     for (Element* it = begin(), *last = end(); it != last; ++it)
     {
         ScopedMemoryContext scope(0x12);
-        ctx->handler->Process(it, ctx->a, ctx->b, ctx->c);
+        functor->handler->Process(it, functor->a, functor->b, functor->c);
     }
     return 1;
 }

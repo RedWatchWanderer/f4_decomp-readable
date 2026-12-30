@@ -328,9 +328,9 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
 {
     ActiveEffect* effect = this;
     BSPointerHandle casterHandle = effect->hCaster;
-    NiPointer<Actor> caster;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&casterHandle, &caster);
-    Actor* casterActor = caster.m_pObject;
+    NiPointer<Actor> spcaster;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&casterHandle, &spcaster);
+    Actor* casterActor = spcaster.m_pObject;
     if (casterActor && effect->GetFlag(13) &&
         (!Actor_IsCasting(casterActor, effect->pSpell) || !ActiveEffect_InRange(effect, casterActor)))
     {

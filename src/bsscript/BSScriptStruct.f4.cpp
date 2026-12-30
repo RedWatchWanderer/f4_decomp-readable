@@ -334,7 +334,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14271bb70
-bool Struct::SaveStruct(BSStorage& storage, const IVMSaveLoadInterface& saveLoad, const IVirtualMachine& vm) const
+bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveLoadInterface, const IVirtualMachine& aVM) const
 {
     uint8_t flags = 0;
     if (constructed) {
@@ -343,23 +343,23 @@ bool Struct::SaveStruct(BSStorage& storage, const IVMSaveLoadInterface& saveLoad
     if (valid) {
         flags |= 2;
     }
-    bool success = storage.Write(flags) == BSStorageDefs::kSuccess;
+    bool success = arStorage.Write(flags) == BSStorageDefs::kSuccess;
     if (constructed) {
         uint32_t count = type->variablesSize;
-        success = success && storage.Write(count) == BSStorageDefs::kSuccess;
+        success = success && arStorage.Write(count) == BSStorageDefs::kSuccess;
         for (uint32_t i = 0; success && i < count; ++i) {
-            success = success && variables[i].WriteVariable(storage, saveLoad);
+            success = success && variables[i].WriteVariable(arStorage, aSaveLoadInterface);
             if (!success) {
-                BSFixedString name("<unknown variable>");
-                type->GetNameForVariable(name, i);
-                char message[1024];
-                FormatTextBuffer(message, sizeof(message), "Failed to write variable %s on struct %s to save game",
-                                 name.QString(), type->name.QString());
-                vm.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(message), ErrorLogger::kError);
+                BSFixedString svarName("<unknown variable>");
+                type->GetNameForVariable(svarName, i);
+                char serrorText[1024];
+                FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write variable %s on struct %s to save game",
+                                 svarName.QString(), type->name.QString());
+                aVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::kError);
             }
         }
     } else {
-        success = success && storage.Write(0) == BSStorageDefs::kSuccess;
+        success = success && arStorage.Write(0) == BSStorageDefs::kSuccess;
     }
     return success;
 }
@@ -405,15 +405,15 @@ public:
     Variable children[1];    // 0x20
 };
 
-uint32_t Node::BSScript_Struct_CountRefsToRef(void* a, void* b, uint32_t depth)
+uint32_t Node::BSScript_Struct_CountRefsToRef(void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
     uint32_t total = 0;
-    if (depth != 0)
+    if (auiRecursionLeft != 0)
     {
         BSAutoLock guard(&lock);
         uint32_t n = header->count;
         for (uint32_t i = 0; i < n; ++i)
-            total += BSScript_Variable_CountRefsToRef(&children[i], a, b, depth - 1);
+            total += BSScript_Variable_CountRefsToRef(&children[i], auiRef, arCountedRefs, auiRecursionLeft - 1);
     }
     return total;
 }

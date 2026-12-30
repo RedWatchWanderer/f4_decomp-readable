@@ -292,11 +292,11 @@ public:
 };
 
 // Virtual slot 9: writes the technique's name ("BloodSplatter", plus "Flare" for technique 1).
-void BSBloodSplatterShader::GetTechniqueName(uint32_t technique, char* buffer, uint32_t bufferSize)
+void BSBloodSplatterShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBuffer, uint32_t auiBufferSize)
 {
-    FormatTextBuffer(buffer, bufferSize, "BloodSplatter");
-    if (technique == 1)
-        strcat_s(buffer, bufferSize, "Flare");
+    FormatTextBuffer(apBuffer, auiBufferSize, "BloodSplatter");
+    if (auiTechniqueID == 1)
+        strcat_s(apBuffer, auiBufferSize, "Flare");
 }
 }   // namespace ns_BSBloodSplatterShader_GetTechniqueName
 
@@ -305,10 +305,10 @@ namespace ns_BSBloodSplatterShader_lambda_fcd1d6f3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSBloodSplatterShader_lambda_fcd1d6f3_operator_call(unsigned int* apValue, void** appObject)
+bool BSBloodSplatterShader_lambda_fcd1d6f3_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSBloodSplatterShader_lambda_fcd1d6f3_operator_call
@@ -329,9 +329,9 @@ namespace ns_BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl(void* apArg)
+bool BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl

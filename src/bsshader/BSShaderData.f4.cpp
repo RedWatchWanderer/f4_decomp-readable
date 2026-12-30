@@ -307,7 +307,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1427bdcc0
-void BSShaderData::AddAlphaProperty(NiAVObject* object)
+void BSShaderData::AddAlphaProperty(NiAVObject* apTarget)
 {
     AllocatorContext context(0x1C);
     if ((alphaBlending || alphaTesting) && !bRefraction) {
@@ -325,7 +325,7 @@ void BSShaderData::AddAlphaProperty(NiAVObject* object)
         if (pAlphaRefTestController) {
             pAlphaRefTestController->SetAlphaProperty(alpha);
         }
-        object->AttachProperty(alpha);
+        apTarget->AttachProperty(alpha);
     }
 }
 }   // namespace ns_BSShaderData_AddAlphaProperty

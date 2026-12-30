@@ -212,18 +212,18 @@ struct TESNPC
     const char* GetMorphNameForSlider(unsigned int sliderID, float value);
 };
 
-const char* TESNPC::GetMorphNameForSlider(unsigned int sliderID, float value)
+const char* TESNPC::GetMorphNameForSlider(unsigned int auiSliderID, float afVal)
 {
     if (m_morphSliderTable)
     {
-        MorphSlider* slider = static_cast<MorphSlider*>(ScatterTableFindValue(m_morphSliderTable, sliderID));
+        MorphSlider* slider = static_cast<MorphSlider*>(ScatterTableFindValue(m_morphSliderTable, auiSliderID));
         if (slider)
         {
-            const char*name = !(value < 0.0f) ? slider->positiveName.QString() : slider->negativeName.QString();
+            const char*name = !(afVal < 0.0f) ? slider->positiveName.QString() : slider->negativeName.QString();
             if (name && name[0])
                 return name;
 
-            if (value < 0.0f)
+            if (afVal < 0.0f)
                 return slider->positiveName.QString();
             else
                 return slider->negativeName.QString();
@@ -481,23 +481,23 @@ public:
 
 // src: reasoned name. The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
 // scaled by the race's height for the NPC's sex (the player's base NPC, form 7, keeps the default scale).
-float TESNPC::GetHeight(const TESObjectREFR& ref, const TESRace* useRace)
+float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRace)
 {
     float height = minHeight;
     float range = maxHeight - minHeight;
     if (range != 0.0f)
-        height += BSRandom_Float0To1Seed(ref.formID) * range;
+        height += BSRandom_Float0To1Seed(arRef.formID) * range;
 
     float scale = real_3f800000;
     if (formID != 7)
     {
-        if (!useRace)
-            useRace = race;
-        if (useRace)
+        if (!apOverrideRace)
+            apOverrideRace = race;
+        if (apOverrideRace)
         {
             SEX sex = GetSex();
             if ((uint32_t)sex <= SEX_FEMALE)
-                scale = useRace->height[sex];
+                scale = apOverrideRace->height[sex];
             else
                 scale = 0.0f;
         }
@@ -778,11 +778,11 @@ inline bool C9F0Became(const BGSLoadFormBuffer* changes, int bit)
 // Applies the base changes, then for each newly set flag: bit 25 swaps in the pending model, bit 11 drops the cache
 // and rebuilds two parts, bit 24 updates the +0x68 part. Zero scales become one. What changed is reported, and flags
 // 11, 14 or 24 in the old set send event 0x2D.
-void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* changes)
+void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESActorBase_Revert(object, changes);
+    TESActorBase_Revert(object, apLoadGameBuffer);
     uint8_t changed = 0;
-    if (C9F0Became(changes, 25) && object->pOriginalRace) {
+    if (C9F0Became(apLoadGameBuffer, 25) && object->pOriginalRace) {
         object->pFormRace = object->pOriginalRace;
         object->pOriginalRace = NULL;
         TESNPC_SetAlternateHeadPartList(object, NULL, NULL);
@@ -795,7 +795,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* changes)
     if (0.0f == object->fHeightMax) {
         object->fHeightMax = 1.0f;
     }
-    if (C9F0Became(changes, 11)) {
+    if (C9F0Became(apLoadGameBuffer, 11)) {
         void* cache = object->pHeadRelatedData;
         if (cache) {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -808,14 +808,14 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* changes)
         TESNPC_ResetMorphSliderValues(object);
         TESNPC_ClearHeadParts(object);
     }
-    if (C9F0Became(changes, 24)) {
+    if (C9F0Became(apLoadGameBuffer, 24)) {
         TESActorBaseData_SetFlagBit(object->part68, 1, (~object->unk70) & 1, true);
         changed |= 0x3B;
     }
     if (changed) {
         TESActorBase_Reset3DForLoadedActors(object, changed);
     }
-    if (changes->iChangeFlags & 0x1004800) {
+    if (apLoadGameBuffer->iChangeFlags & 0x1004800) {
         TESNPC* sent = object;
         TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x2D, &sent);
     }
@@ -1125,16 +1125,16 @@ unsigned TESActorBase_GetSex(ShapeContext*);
 const PointAdjustment* TESRace_GetBodyMorphBoneModifiers(ShapeIndex*, unsigned, Shape*);
 float TESNPC_GetBodyMorphRegionValue_BSFixedString(ShapeContext*, Shape*);
 
-void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* shape, const Point3* vertices) {
-    Point3 center = (vertices[0] + vertices[1] + vertices[2]) * (1.0f / 3.0f);
+void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* arBoneName, const Point3* arBoneBaseScales) {
+    Point3 center = (arBoneBaseScales[0] + arBoneBaseScales[1] + arBoneBaseScales[2]) * (1.0f / 3.0f);
     center = center - NiPoint3_UNIT_ALL;
     const Point3& weights = **blend.weights;
-    Point3 point = vertices[0] * weights.x + vertices[1] * weights.y + vertices[2] * weights.z;
+    Point3 point = arBoneBaseScales[0] * weights.x + arBoneBaseScales[1] * weights.y + arBoneBaseScales[2] * weights.z;
     ShapeContext* context = blend.context;
     *blend.output = point - center * *blend.scale;
-    const PointAdjustment* adj = TESRace_GetBodyMorphBoneModifiers(*blend.index, TESActorBase_GetSex(context), shape);
+    const PointAdjustment* adj = TESRace_GetBodyMorphBoneModifiers(*blend.index, TESActorBase_GetSex(context), arBoneName);
     if (adj) {
-        float value = TESNPC_GetBodyMorphRegionValue_BSFixedString(blend.context, shape);
+        float value = TESNPC_GetBodyMorphRegionValue_BSFixedString(blend.context, arBoneName);
         float dy = value < 0.0f ? fabsf(value) * adj->negativeY : fabsf(value) * adj->positiveY;
         float dz = value < 0.0f ? fabsf(value) * adj->negativeZ : fabsf(value) * adj->positiveZ;
         blend.output->y += dy;

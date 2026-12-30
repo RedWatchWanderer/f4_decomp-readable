@@ -126,7 +126,7 @@ struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 struct BufferTracker {char data[0x128];BufferTracker();void hclBufferUsageTracker_BufferTracker_dtor();~BufferTracker(){hclBufferUsageTracker_BufferTracker_dtor();}};
 struct Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize;void hkArrayUtil_reserve(int*,Allocator*,Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize*,int,int);
 struct Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize {BufferTracker* data;int count,capacity;void hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator*,int);};
-void Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize::hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator* allocator,int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,allocator,this,next,296);}int removed=count-n;BufferTracker* end=data+n;while(--removed>=0)end[removed].~BufferTracker();int added=n-count;BufferTracker* first=data+count;for(int i=0;i<added;++i)new(first+i)BufferTracker;count=n;}
+void Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize::hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator* alloc,int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,alloc,this,next,296);}int removed=count-n;BufferTracker* end=data+n;while(--removed>=0)end[removed].~BufferTracker();int added=n-count;BufferTracker* first=data+count;for(int i=0;i<added;++i)new(first+i)BufferTracker;count=n;}
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize
 
 // @f4 0x141fb12e0

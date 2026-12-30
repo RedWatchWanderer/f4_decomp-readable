@@ -328,22 +328,22 @@ struct PathingCallbackMgr {
     bool AddLatent(unsigned int uniqueID, IVirtualMachine* vm, unsigned int stackID);
 };
 
-bool PathingCallbackMgr::AddLatent(unsigned int uniqueID, IVirtualMachine* vm, unsigned int stackID)
+bool PathingCallbackMgr::AddLatent(unsigned int auiUniqueID, IVirtualMachine* vm, unsigned int auiStackID)
 {
     LockGuard guard(&lock);
     bool ok = false;
     if (vm) {
         ContextScope scope;
-        LatentCallback value(stackID, vm);
+        LatentCallback value(auiStackID, vm);
         ScatterTable* t = &table;
         unsigned int hash;
-        BSCRC32_GenerateCRC_2(&hash, uniqueID, 0);
+        BSCRC32_GenerateCRC_2(&hash, auiUniqueID, 0);
         const unsigned int h = hash;
         NoOpFunctor fn;
-        ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &uniqueID, &value, &fn);
+        ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &auiUniqueID, &value, &fn);
         while (!ok) {
             BSTScatterTableBase_Rehash_LatentPathingCallback(t);
-            ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &uniqueID, &value, &fn);
+            ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &auiUniqueID, &value, &fn);
         }
     }
     return ok;
@@ -1064,14 +1064,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141340740
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {

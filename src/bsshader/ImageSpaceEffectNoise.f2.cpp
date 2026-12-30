@@ -6,22 +6,22 @@
 
 // @f4 0x1428d6360
 // src: reasoned name — evaluates the transfer curve.
-float ImageSpaceEffectNoise::Gain(float x, float value)
+float ImageSpaceEffectNoise::Gain(float a, float b)
 {
-    if (x < 0.001f)
+    if (a < 0.001f)
         return 0.0f;
 
-    if (x > 0.999f)
+    if (a > 0.999f)
         return 1.0f;
 
-    float exponent = logf(1.0f - value) * -1.442695f;
+    float exponent = logf(1.0f - b) * -1.442695f;
 
-    if (x < 0.5f)
+    if (a < 0.5f)
     {
-        x *= 2.0f;
-        return powf(x, exponent) * 0.5f;
+        a *= 2.0f;
+        return powf(a, exponent) * 0.5f;
     }
 
-    float base = (1.0f - x) * 2.0f;
+    float base = (1.0f - a) * 2.0f;
     return 1.0f - powf(base, exponent) * 0.5f;
 }

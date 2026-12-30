@@ -189,19 +189,19 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
             if (!bResult)
                 break;
             if (eType != EDGE_EXTRA_INFO_TYPE_NONE) {
-                NiPoint3 edgeVert1;
                 NiPoint3 edgeVert0;
-                bResult = hmatchingEdge.pNavmesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdge, &edgeVert1, &edgeVert0);
+                NiPoint3 edgeVert1;
+                bResult = hmatchingEdge.pNavmesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdge, &edgeVert0, &edgeVert1);
                 if (!bResult)
                     break;
                 float fsegmentParameter = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert1, edgeVert0, rayStart, rayEnd, fsegmentParameter);
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
                 if (fsegmentParameter > 1.0f)
                     fsegmentParameter = 1.0f;
                 else if (fsegmentParameter < 0.0f)
                     fsegmentParameter = 0.0f;
-                const NiPoint3 kEdge = edgeVert0 - edgeVert1;
-                rayStart = edgeVert1 + kEdge * fsegmentParameter;
+                const NiPoint3 kEdge = edgeVert1 - edgeVert0;
+                rayStart = edgeVert0 + kEdge * fsegmentParameter;
                 NiPoint3 kCenter;
                 hmatchingEdge.pNavmesh->GetTriangleCenter(hmatchingEdge.usTriangle, kCenter);
                 rayStart = rayStart + (kCenter - rayStart) * BSNavmeshRaycast_fEpsilonSC;

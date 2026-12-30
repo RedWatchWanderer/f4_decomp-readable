@@ -69,11 +69,11 @@ public:
     uint16_t flags;     // 0x140
 };
 
-NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& cloning)
+NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext_141bb78a0 context(0x3b);
     NiBillboardNode* clone = new NiBillboardNode;
-    NiNode_CopyMembers(clone, cloning);
+    NiNode_CopyMembers(clone, kCloning);
     clone->flags = flags;
     return clone;
 }
@@ -99,11 +99,11 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void NiBillboardNode::CopyMembers(Arg1* apArg1)
+void NiBillboardNode::CopyMembers(Arg1* pkDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u1402 = m_uFlags;
-	apArg1->u140 = (unsigned short)u1402;
+	pkDest->u140 = (unsigned short)u1402;
 }
 }   // namespace ns_NiBillboardNode_CopyMembers
 
@@ -159,10 +159,10 @@ public:
     uint16_t billboardMode;
 };
 
-void NiBillboardNode::NiBillboardNode_LoadBinary(NiStream& stream)
+void NiBillboardNode::NiBillboardNode_LoadBinary(NiStream& kStream)
 {
-    NiNode::NiNode_LoadBinary(stream);
-    stream.istr->Read(&billboardMode, sizeof(billboardMode));
+    NiNode::NiNode_LoadBinary(kStream);
+    kStream.istr->Read(&billboardMode, sizeof(billboardMode));
 }
 }   // namespace ns_NiBillboardNode_LoadBinary
 
@@ -236,10 +236,10 @@ public:
     uint16_t billboardMode;
 };
 
-void NiBillboardNode::NiBillboardNode_SaveBinary(NiStream& stream)
+void NiBillboardNode::NiBillboardNode_SaveBinary(NiStream& kStream)
 {
-    NiNode::NiNode_SaveBinary(stream);
-    stream.ostr->Write(&billboardMode, sizeof(billboardMode));
+    NiNode::NiNode_SaveBinary(kStream);
+    kStream.ostr->Write(&billboardMode, sizeof(billboardMode));
 }
 }   // namespace ns_NiBillboardNode_SaveBinary
 
@@ -272,11 +272,11 @@ public:
     uint16_t m_uFlags_Flags;
 };
 
-bool NiBillboardNode::NiBillboardNode_IsEqual(NiObject* object)
+bool NiBillboardNode::NiBillboardNode_IsEqual(NiObject* pkObject)
 {
-    if (!NiNode::NiNode_IsEqual(object))
+    if (!NiNode::NiNode_IsEqual(pkObject))
         return false;
-    NiBillboardNode* other = static_cast<NiBillboardNode*>(object);
+    NiBillboardNode* other = static_cast<NiBillboardNode*>(pkObject);
     if ((m_uFlags_Flags & 7) != (other->m_uFlags_Flags & 7))
         return false;
     return true;
@@ -558,9 +558,9 @@ struct NiStream
     NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* object, uint64_t value)
+void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* kStream, uint64_t value)
 {
-    NiBinaryStream* subObject = object->m_pkIstr;
+    NiBinaryStream* subObject = kStream->m_pkIstr;
     uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
@@ -574,9 +574,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* object, void* context)
+void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }

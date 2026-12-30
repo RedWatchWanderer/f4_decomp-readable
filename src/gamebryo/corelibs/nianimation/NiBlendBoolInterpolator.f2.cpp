@@ -112,23 +112,23 @@ extern "C" float NiBlendInterpolator_INVALID_TIME;
 extern "C" uint8_t NiInterpolator_INVALID_BOOL;
 
 // Checks the state's flag and object, then records the result.
-extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(NiBlendBoolInterpolator* self, float value, NiObjectNET* unused, uint8_t* out)
+extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(NiBlendBoolInterpolator* self, float fTime, NiObjectNET* pkInterpTarget, uint8_t* bValue)
 {
     if ((self->m_uFlags & 1) != 0)
-        value = self->m_fSingleTime;
+        fTime = self->m_fSingleTime;
 
-    if (value == NiBlendInterpolator_INVALID_TIME)
+    if (fTime == NiBlendInterpolator_INVALID_TIME)
         return false;
 
     void** vtable = *(void***)self->m_pkSingleInterpolator;
     typedef bool (*Check)(void* object);
     if (reinterpret_cast<Check>(vtable[0x168 / 8])(self->m_pkSingleInterpolator))
     {
-        self->m_bBoolValue = *out;
+        self->m_bBoolValue = *bValue;
         return true;
     }
 
-    *out = 0;
+    *bValue = 0;
     self->m_bBoolValue = NiInterpolator_INVALID_BOOL;
     return false;
 }

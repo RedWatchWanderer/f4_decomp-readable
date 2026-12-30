@@ -34,9 +34,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageLocation_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool PackageLocation_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -55,10 +55,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PackageLocation_lambda_4b841932_operator_call(void* context, Entry** item)
+bool PackageLocation_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -271,11 +271,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x140726620
-void PackageLocation::SetLocType(PACK_LOC_TYPE aeType)
+void PackageLocation::SetLocType(PACK_LOC_TYPE aeLoctype)
 {
-    if (aeType == eLocType)
+    if (aeLoctype == eLocType)
         return;
-    eLocType = (char)aeType;
+    eLocType = (char)aeLoctype;
     uiRefCollectionIndex = 0;
     switch (eLocType) {
     case 0:
@@ -319,11 +319,11 @@ struct PackageLocation {
     void SetRadius(uint32_t val);
 };
 
-void PackageLocation::SetRadius(uint32_t val)
+void PackageLocation::SetRadius(uint32_t aiRad)
 {
     int8_t t = eLocType;
     if (t != -1 && t != 1 && t != 13) {
-        iRad = val;
+        iRad = aiRad;
     }
 }
 }   // namespace ns_PackageLocation_SetRadius
@@ -495,10 +495,10 @@ struct Record
 };
 
 // src: reasoned - enables the record and assigns its object pointer.
-void EnableRecordWithObject(Record* record, void* object)
+void EnableRecordWithObject(Record* record, void* apCell)
 {
     record->enabled = true;
-    record->object = object;
+    record->object = apCell;
 }
 }   // namespace ns_PackageLocation_SetLocCell
 
@@ -516,10 +516,10 @@ struct Record
 };
 
 // src: reasoned - assigns the record's kind tag and object pointer.
-void SetRecordKindFour(Record* record, void* object)
+void SetRecordKindFour(Record* record, void* apObj)
 {
     record->kind = 4;
-    record->object = object;
+    record->object = apObj;
 }
 }   // namespace ns_PackageLocation_SetLocObject
 
@@ -563,10 +563,10 @@ struct PackageLocation
 static_assert(offsetof(PackageLocation, eLocType) == 0x08, "");
 static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
-void PackageLocation::PackageLocation_SetRefAlias(unsigned int value)
+void PackageLocation::PackageLocation_SetRefAlias(unsigned int auiAliasID)
 {
     eLocType = 8;
-    eObjType = value;
+    eObjType = auiAliasID;
 }
 }   // namespace ns_PackageLocation_SetRefAlias
 
@@ -585,11 +585,11 @@ struct PackageLocation
     void SetRefCollectionAlias(unsigned int auiArg1, unsigned int auiArg2);
 };
 
-void PackageLocation::SetRefCollectionAlias(unsigned int auiArg1, unsigned int auiArg2)
+void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned int auiRefCollectionIndex)
 {
 	eLocType = 0xe;
-	eObjType = (unsigned int)auiArg1;
-	uiRefCollectionIndex = (unsigned int)auiArg2;
+	eObjType = (unsigned int)auiAliasID;
+	uiRefCollectionIndex = (unsigned int)auiRefCollectionIndex;
 }
 }   // namespace ns_PackageLocation_SetRefCollectionAlias
 
@@ -612,9 +612,9 @@ struct PackageLocation {
 static_assert(offsetof(PackageLocation, eLocType) == 0x08, "");
 static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
-void PackageLocation::SetLocAlias(unsigned int v) {
+void PackageLocation::SetLocAlias(unsigned int auiAliasID) {
     eLocType = 9;
-    eObjType = v;
+    eObjType = auiAliasID;
 }
 }   // namespace ns_PackageLocation_SetLocAlias
 
@@ -1147,7 +1147,7 @@ void TESPackage_QInterruptOverrideType(TESForm* owner);
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name from resolving serialized location form IDs
-void PackageLocation::ResolveLocationForms(TESForm* owner)
+void PackageLocation::ResolveLocationForms(TESForm* apOwner)
 {
     const uint8_t locationType = static_cast<uint8_t>(type);
     if (locationType == kObjectType || locationType == kReferenceAlias ||
@@ -1155,14 +1155,14 @@ void PackageLocation::ResolveLocationForms(TESForm* owner)
         locationType == 13 || locationType == 14)
         return;
 
-    uint32_t formID = location.formID;
-    TESForm::AddCompileIndex(formID, owner->GetFile(-1));
+    uint32_t tempint = location.formID;
+    TESForm::AddCompileIndex(tempint, apOwner->GetFile(-1));
 
     switch (type)
     {
         case kNearReference:
         {
-            TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
+            TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempint));
             if (reference)
             {
                 ObjectRefHandle handle;
@@ -1172,7 +1172,7 @@ void PackageLocation::ResolveLocationForms(TESForm* owner)
             }
             else
             {
-                owner->ReportUnresolvedReference();
+                apOwner->ReportUnresolvedReference();
                 const ObjectRefHandle invalidReference = BSUntypedPointerHandle_21_5_hNull;
                 type = kNearReference;
                 location.reference = invalidReference;
@@ -1181,7 +1181,7 @@ void PackageLocation::ResolveLocationForms(TESForm* owner)
         }
         case kInCell:
         {
-            TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(formID));
+            TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(tempint));
             if (cell)
             {
                 type = kInCell;
@@ -1189,7 +1189,7 @@ void PackageLocation::ResolveLocationForms(TESForm* owner)
             }
             else
             {
-                owner->ReportUnresolvedReference();
+                apOwner->ReportUnresolvedReference();
                 type = kInCell;
                 location.form = nullptr;
             }
@@ -1197,7 +1197,7 @@ void PackageLocation::ResolveLocationForms(TESForm* owner)
         }
         case kObjectID:
         {
-            TESForm* form = TESForm_GetFormByNumericID(formID);
+            TESForm* form = TESForm_GetFormByNumericID(tempint);
             if (form)
             {
                 type = kObjectID;
@@ -1205,26 +1205,26 @@ void PackageLocation::ResolveLocationForms(TESForm* owner)
             }
             else
             {
-                owner->ReportUnresolvedReference();
+                apOwner->ReportUnresolvedReference();
                 type = kObjectID;
                 location.form = nullptr;
             }
             return;
         }
         case kLinkedReference:
-            if (formID)
+            if (tempint)
             {
-                formID = location.formID;
-                if (formID && owner)
+                tempint = location.formID;
+                if (tempint && apOwner)
                 {
-                    TESForm::AddCompileIndex(formID, owner->GetFile(-1));
-                    location.form = TESForm_GetFormByNumericID(formID);
+                    TESForm::AddCompileIndex(tempint, apOwner->GetFile(-1));
+                    location.form = TESForm_GetFormByNumericID(tempint);
                 }
             }
             return;
         case kPackageData:
-            if (owner->formType == TESForm::kPackage)
-                TESPackage_QInterruptOverrideType(owner);
+            if (apOwner->formType == TESForm::kPackage)
+                TESPackage_QInterruptOverrideType(apOwner);
             return;
     }
 }
@@ -1479,7 +1479,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x1407270d0
-TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& actor) const {
+TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& arActor) const {
     TESObjectCELL* result = 0;
     switch (locationType) {
     case kInCell:
@@ -1488,7 +1488,7 @@ TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& actor) const {
         }
         break;
     case kEditorLocation:
-        return actor.GetEditorLocationInteriorCell();
+        return arActor.GetEditorLocationInteriorCell();
     }
     return result;
 }
@@ -1770,9 +1770,9 @@ struct PackageLocation {
 };
 
 // Evaluates the relation between the resolved actor and other.
-bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* arg, TESObjectREFR* other, bool* result) {
+bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, TESObjectREFR* apRef, bool* result) {
     *result = false;
-    Actor* actor = PackageLocation_GetRunningPackageLocReference(arg);
+    Actor* actor = PackageLocation_GetRunningPackageLocReference(apPackOwner);
     if (!actor) {
         return false;
     }
@@ -1782,7 +1782,7 @@ bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* arg, TESObject
     if (TESTrapListener_GetListener(actor)) {
         uint32_t actorHandle;
         uint32_t otherHandle;
-        *result = ActiveTriggers_IsRefInTrigger(TESObjectREFR_GetHandle(other, &otherHandle), TESObjectREFR_GetHandle(actor, &actorHandle));
+        *result = ActiveTriggers_IsRefInTrigger(TESObjectREFR_GetHandle(apRef, &otherHandle), TESObjectREFR_GetHandle(actor, &actorHandle));
     }
     return true;
 }
@@ -1956,14 +1956,14 @@ BF40Form* TESForm_GetFormByNumericID(uint32_t formID);                          
 // src: reasoned name (loads a typed value; the real name is not known yet).
 // Reads the value's type and header, then its payload as the type asks: a reference handle, a form (by id), a
 // number, two numbers or a byte.
-void PackageLocation::LoadGame(L8860Loader* loader)
+void PackageLocation::LoadGame(L8860Loader* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(loader, &eLocType, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(loader, &iRad, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eLocType, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iRad, 4, 4);
     switch (eLocType) {
     case 0: {
         uint32_t handle = 0;
-        BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(loader, &handle);
+        BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &handle);
         this->handle = handle;
         break;
     }
@@ -1973,7 +1973,7 @@ void PackageLocation::LoadGame(L8860Loader* loader)
     case 4:
     case 13: {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(loader, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         pObject = TESForm_GetFormByNumericID(formID);
         break;
     }
@@ -1981,14 +1981,14 @@ void PackageLocation::LoadGame(L8860Loader* loader)
     case 8:
     case 9:
     case 10:
-        BGSLoadGameBuffer_LoadDataEndian(loader, &eObjType, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eObjType, 4, 4);
         break;
     case 14:
-        BGSLoadGameBuffer_LoadDataEndian(loader, &eObjType, 4, 4);
-        BGSLoadGameBuffer_LoadDataEndian(loader, &uiRefCollectionIndex, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eObjType, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiRefCollectionIndex, 4, 4);
         break;
     case 11:
-        BGSLoadGameBuffer_LoadDataEndian(loader, &uiPackDataUID, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiPackDataUID, 1, 1);
         break;
     }
 }
@@ -2094,9 +2094,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2108,9 +2108,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageLocation_lambda_b3fac105_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PackageLocation_lambda_b3fac105_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2122,9 +2122,9 @@ namespace ns_PackageLocation_lambda_3335e704_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PackageLocation_lambda_3335e704_operator_call(void*, void** handle)
+bool PackageLocation_lambda_3335e704_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageLocation_lambda_3335e704_operator_call
@@ -2136,9 +2136,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PackageLocation_lambda_3335e704_helper_func_cdecl(void* const& item)
+bool PackageLocation_lambda_3335e704_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageLocation_lambda_3335e704_helper_func_cdecl
@@ -2156,10 +2156,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PackageLocation_lambda_33c21ba5_operator_call(void* context, Entry** item)
+bool PackageLocation_lambda_33c21ba5_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2177,10 +2177,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageLocation_lambda_33c21ba5_helper_func_cdecl(ManagedObject* const& object)
+bool PackageLocation_lambda_33c21ba5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2203,10 +2203,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageLocation_lambda_fc19cf8f_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageLocation_lambda_fc19cf8f_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageLocation_lambda_fc19cf8f_operator_call
@@ -2236,10 +2236,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageLocation_lambda_5be484ed_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageLocation_lambda_5be484ed_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageLocation_lambda_5be484ed_operator_call

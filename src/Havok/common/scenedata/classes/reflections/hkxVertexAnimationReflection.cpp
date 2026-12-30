@@ -27,9 +27,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxVertexAnimation(Object* apArg1)
+void cleanupLoadedObjecthkxVertexAnimation(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxVertexAnimation
 
@@ -48,10 +48,10 @@ struct hkObj
 // src: PC_PDB_2019 0x141a989b0
 void* getVtablehkxVertexAnimation()
 {
-    hkObj obj;
-    obj.m_vtable = &hkxVertexAnimation_vftable;
-    hkxVertexBuffer_ctor((char*)&obj + 0x18, 0);
-    return obj.m_vtable;
+    hkObj u;
+    u.m_vtable = &hkxVertexAnimation_vftable;
+    hkxVertexBuffer_ctor((char*)&u + 0x18, 0);
+    return u.m_vtable;
 }
 }   // namespace ns_getVtablehkxVertexAnimation
 
@@ -102,10 +102,10 @@ struct hkxVertexAnimation
     uint8_t m_vertData[0x88];
 };
 
-void* hkxVertexAnimation_ctor(hkxVertexAnimation* self, hkFinishLoadedObjectFlag flag)
+void* hkxVertexAnimation_ctor(hkxVertexAnimation* self, hkFinishLoadedObjectFlag f)
 {
     self->m_vtable = hkxVertexAnimation_vftable;
-    hkxVertexBuffer_ctor(&self->m_vertData, flag);
+    hkxVertexBuffer_ctor(&self->m_vertData, f);
     return self;
 }
 }   // namespace ns_hkxVertexAnimation_ctor
@@ -364,14 +364,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkxVertexAnimation_operator_delete(GameObject* object, uint64_t index)
+void hkxVertexAnimation_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkxVertexAnimation_operator_delete
 
@@ -508,10 +508,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;

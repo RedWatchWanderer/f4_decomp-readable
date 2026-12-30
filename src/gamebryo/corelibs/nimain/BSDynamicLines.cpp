@@ -189,10 +189,10 @@ struct BSDynamicLines
 void BSGeometry_SaveBinary(BSDynamicLines* object, NiStream* stream);
 
 // Saves the base geometry, then the line count.
-void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream& stream)
+void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream& kStream)
 {
-    BSGeometry_SaveBinary(this, &stream);
-    stream.m_pkOstr->Write(&lineCount, 4);
+    BSGeometry_SaveBinary(this, &kStream);
+    kStream.m_pkOstr->Write(&lineCount, 4);
 }
 }   // namespace ns_BSDynamicLines_SaveBinary
 
@@ -346,19 +346,19 @@ void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiFree_NiMemoryDefines(void*);  // NiFree (src: f4decomp symbol map)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void BSDynamicLines::SetDynamicDataSize(uint32_t dynamicDataSize)
+void BSDynamicLines::SetDynamicDataSize(uint32_t auiDynamicDataSize)
 {
     void* object;
 
-    if (dynamicDataSize != this->uiDynamicDataSize)
+    if (auiDynamicDataSize != this->uiDynamicDataSize)
     {
         NiFree_NiMemoryDefines(this->pDynamicData);
-        object = NiMalloc_uint64((uint64_t)dynamicDataSize);
-        this->uiDynamicDataSize = dynamicDataSize;
+        object = NiMalloc_uint64((uint64_t)auiDynamicDataSize);
+        this->uiDynamicDataSize = auiDynamicDataSize;
         this->pDynamicData = object;
         return;
     }
-    this->uiDynamicDataSize = dynamicDataSize;
+    this->uiDynamicDataSize = auiDynamicDataSize;
 }
 }   // namespace ns_BSDynamicLines_SetDynamicDataSize
 

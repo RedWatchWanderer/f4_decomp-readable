@@ -32,9 +32,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpPhysicsSystemData(Object* apArg1)
+void cleanupLoadedObjecthknpPhysicsSystemData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpPhysicsSystemData
 
@@ -64,8 +64,8 @@ void* getVtablehknpPhysicsSystemData()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hknpPhysicsSystemData obj(flag);
-	return *(void**)(&obj);
+	hknpPhysicsSystemData u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehknpPhysicsSystemData
 

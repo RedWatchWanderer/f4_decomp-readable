@@ -330,7 +330,7 @@ public:
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, Handle_BGSObjectInstance_ctor_TESForm* handle, float* value) throw();
 
-float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* source)
+float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
 {
     float value = 0.0f;
     switch (kind)
@@ -346,8 +346,8 @@ float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* source)
         value = fAVDCharismaXPHard_uValue_str;
         break;
     }
-    Handle_BGSObjectInstance_ctor_TESForm handle(source, 0);
-    BGSEntryPoint_HandleEntryPoint(0x79, pPlayer_2, &handle, &value);
+    Handle_BGSObjectInstance_ctor_TESForm instance(apRefTarget, 0);
+    BGSEntryPoint_HandleEntryPoint(0x79, pPlayer_2, &instance, &value);
     return value;
 }
 }   // namespace ns_AiFormulas_GetSpeechChallangeXP
@@ -431,10 +431,10 @@ float AiFormulas::GetFollowRadiusStartMoving(float value)
 namespace ns_AiFormulas_GetFollowRadiusMatchSpeed {
 extern "C" float fFollowMatchSpeedZoneWidth_uValue_str;
 
-float AiFormulas_GetFollowRadiusMatchSpeed(float scalar)
+float AiFormulas_GetFollowRadiusMatchSpeed(float afbasePackRadius)
 {
     float val = fFollowMatchSpeedZoneWidth_uValue_str;
-    return val + scalar;
+    return val + afbasePackRadius;
 }
 }   // namespace ns_AiFormulas_GetFollowRadiusMatchSpeed
 
@@ -488,22 +488,22 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, BGSObjectInsta
                    BGSObjectInstance* second, float* result);
 
 // src: PC_PDB_2019 0x14065d360
-int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t index, float fourth,
-                  Actor* context, Actor* source1, TESForm* source2, bool flag)
+int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32_t auiValueStolen, float afWeightStolen,
+                  Actor* apThief, Actor* apTarget, TESForm* apItemPickpocketing, bool aPlacingItem)
 {
-    BGSObjectInstance ref2;
-    BGSObjectInstance ref1;
+    BGSObjectInstance targetInstance;
+    BGSObjectInstance itemInstance;
 
     float value = fPickPocketActorSkillMult_uValue_str * first + fPickPocketActorSkillBase_uValue_str;
-    value = value + (fPickPocketTargetSkillMult_uValue_str * second + fPickPocketTargetSkillBase_uValue_str);
-    value = value + (static_cast<float>(index) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
-    value = value + (fPickPocketWeightMult_uValue_str * fourth + fPickPocketWeightBase_uValue_str);
+    value = value + (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
+    value = value + (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
+    value = value + (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
 
-    BGSObjectInstance_ctor_TESForm(&ref2, source1, false);
-    BGSObjectInstance_ctor_TESForm(&ref1, source2, false);
-    BGSEntryPoint_HandleEntryPoint(0x38, context, &ref2, &ref1, &value);
+    BGSObjectInstance_ctor_TESForm(&targetInstance, apTarget, false);
+    BGSObjectInstance_ctor_TESForm(&itemInstance, apItemPickpocketing, false);
+    BGSEntryPoint_HandleEntryPoint(0x38, apThief, &targetInstance, &itemInstance, &value);
 
-    if (flag)
+    if (aPlacingItem)
         value *= fPickPocketPlaceChanceMult_uValue_str;
 
     value = value > fPickPocketMaxChance_uValue_str ? fPickPocketMaxChance_uValue_str
@@ -513,8 +513,8 @@ int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t inde
     int adjusted = truncated + (value - static_cast<float>(truncated) >= real_3f000000 ? 1 : 0);
     float rounded = static_cast<float>(adjusted);
     int result = static_cast<int>(rounded);
-    if (ref1.spInstanceData) ref1.spInstanceData->DecRef();
-    if (ref2.spInstanceData) ref2.spInstanceData->DecRef();
+    if (itemInstance.spInstanceData) itemInstance.spInstanceData->DecRef();
+    if (targetInstance.spInstanceData) targetInstance.spInstanceData->DecRef();
     return result;
 }
 }   // namespace ns_AiFormulas_ComputePickpocketSuccess
@@ -527,9 +527,9 @@ extern "C" float fAIEnergyLevelBase_uValue_str;
 extern "C" float real_3f000000;
 extern "C" float BSRandom_Float(float a, float b);
 
-float AiFormulas_ComputeTimeTillNextWander(int x)
+float AiFormulas_ComputeTimeTillNextWander(int aiEngergyLevel)
 {
-    float xf = (float)x;
+    float xf = (float)aiEngergyLevel;
     float v = fAIMaxWanderTime_uValue_str - (xf * fAIEnergyLevelMult_uValue_str + fAIEnergyLevelBase_uValue_str);
     v *= real_3f000000;
     return BSRandom_Float(0.0f, v);
@@ -596,9 +596,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x14065d660
-float AiFormulas::ComputeRandomSandboxSubProcessDuration(float energy, int type)
+float AiFormulas::ComputeRandomSandboxSubProcessDuration(float afEngergyLevel, int aiProcIndex)
 {
-    float duration = (fSandboxEnergyMult.uValue.f * fSandboxEnergyMultProc[type]->uValue.f * energy + 1.0f) * (fSandboxDurationBase.uValue.f * fSandboxDurationMultProc[type]->uValue.f);
+    float duration = (fSandboxEnergyMult.uValue.f * fSandboxEnergyMultProc[aiProcIndex]->uValue.f * afEngergyLevel + 1.0f) * (fSandboxDurationBase.uValue.f * fSandboxDurationMultProc[aiProcIndex]->uValue.f);
     float minDuration = (1.0f - fSandboxDurationRangeMult.uValue.f) * duration;
     float maxDuration = (fSandboxDurationRangeMult.uValue.f + 1.0f) * duration;
     return BSRandom::Float(minDuration, maxDuration);
@@ -620,11 +620,11 @@ struct Obj {
     Vtbl* vtbl;
 };
 
-extern "C" float AiFormulas_AVDeriveUnarmedDamage(void* self)
+extern "C" float AiFormulas_AVDeriveUnarmedDamage(void* apActor)
 {
     Obj* obj;
-    if (self != nullptr) {
-        obj = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(self) - 0x58);
+    if (apActor != nullptr) {
+        obj = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(apActor) - 0x58);
     } else {
         obj = nullptr;
     }
@@ -652,11 +652,11 @@ struct Obj {
     Vtbl* vtbl;
 };
 
-extern "C" float AiFormulas_AVDeriveMeleeDamage(void* self)
+extern "C" float AiFormulas_AVDeriveMeleeDamage(void* apActor)
 {
     Obj* obj;
-    if (self != nullptr) {
-        obj = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(self) - 0x58);
+    if (apActor != nullptr) {
+        obj = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(apActor) - 0x58);
     } else {
         obj = nullptr;
     }
@@ -718,13 +718,13 @@ extern "C" float ActorValueOwner_GetClampedActorValue(void* self, void* param);
 extern "C" float fAVDActionPointsMult_uValue_str;
 extern "C" float fAVDActionPointsBase_uValue_str;
 
-extern "C" float AiFormulas_AVDeriveActionPoints(void* self)
+extern "C" float AiFormulas_AVDeriveActionPoints(void* apOwner)
 {
-    void* p = BSTSingletonImplicit_ActorValue_QInstance(self);
+    void* p = BSTSingletonImplicit_ActorValue_QInstance(apOwner);
     void* param = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x18);
     float c6 = fAVDActionPointsMult_uValue_str;
     float c7 = fAVDActionPointsBase_uValue_str;
-    float v = ActorValueOwner_GetClampedActorValue(self, param);
+    float v = ActorValueOwner_GetClampedActorValue(apOwner, param);
     return v * c6 + c7;
 }
 }   // namespace ns_AiFormulas_AVDeriveActionPoints
@@ -736,13 +736,13 @@ extern "C" float ActorValueOwner_GetClampedActorValue(void* self, void* param);
 extern "C" float fAVDCarryWeightMult_uValue_str;
 extern "C" float fAVDCarryWeightBase_uValue_str;
 
-extern "C" float AiFormulas_AVDeriveCarryWeight(void* self)
+extern "C" float AiFormulas_AVDeriveCarryWeight(void* apOwner)
 {
-    void* p = BSTSingletonImplicit_ActorValue_QInstance(self);
+    void* p = BSTSingletonImplicit_ActorValue_QInstance(apOwner);
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x248);
     float k6 = fAVDCarryWeightMult_uValue_str;
     float k7 = fAVDCarryWeightBase_uValue_str;
-    float v = ActorValueOwner_GetClampedActorValue(self, arg);
+    float v = ActorValueOwner_GetClampedActorValue(apOwner, arg);
     return v * k6 + k7;
 }
 }   // namespace ns_AiFormulas_AVDeriveCarryWeight
@@ -878,15 +878,15 @@ extern const float fXPModMult_uValue_str;
 extern const float real_3f800000;
 extern const float fXPModBase_uValue_str;
 
-void AiFormulas_ModEarnedExperience(float value, float* target)
+void AiFormulas_ModEarnedExperience(float afXPModifier, float* arfXPOut)
 {
-    float result = (fXPModMult_uValue_str * value + fXPModBase_uValue_str) * *target;
+    float result = (fXPModMult_uValue_str * afXPModifier + fXPModBase_uValue_str) * *arfXPOut;
     float one = real_3f800000;
-    *target = result;
+    *arfXPOut = result;
     if (result > one)
-        *target = result;
+        *arfXPOut = result;
     else
-        *target = one;
+        *arfXPOut = one;
 }
 }   // namespace ns_AiFormulas_ModEarnedExperience
 
@@ -936,9 +936,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool AiFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool AiFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -960,8 +960,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool AiFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool AiFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1106,10 +1106,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool AiFormulas_lambda_3f39df3e_operator_call(const uint32_t& key, void* const& item)
+bool AiFormulas_lambda_3f39df3e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1121,9 +1121,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1146,9 +1146,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool AiFormulas_lambda_87fd7ffc_helper_func_cdecl(void* const& item)
+bool AiFormulas_lambda_87fd7ffc_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AiFormulas_lambda_87fd7ffc_helper_func_cdecl
@@ -1169,8 +1169,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool AiFormulas_lambda_7acc6c16_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool AiFormulas_lambda_7acc6c16_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1188,10 +1188,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AiFormulas_lambda_7acc6c16_helper_func_cdecl(ManagedObject* const& object)
+bool AiFormulas_lambda_7acc6c16_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1206,17 +1206,17 @@ namespace ns_ArrayQuickSortRecursive_FollowerDist {
 uint32_t ArrayPartitionRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_FollowerDist(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivot != 0)
-                ArrayQuickSortRecursive_FollowerDist(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+                ArrayQuickSortRecursive_FollowerDist(arArray, arFunctor, aiLowIndex, pivot - 1);
+            if (pivot >= arArray->count - 1)
                 break;
-            low = pivot + 1;
-        } while (low < high);
+            aiLowIndex = pivot + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_FollowerDist
@@ -1326,19 +1326,19 @@ uint32_t ArrayPartitionRecursive_FollowerDist(SortList* list, void* context, uin
 void ArrayQuickSortRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_FollowerDist(SortList* list, void* context)
+void QuickSort_FollowerDist(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_FollowerDist(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_FollowerDist(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_FollowerDist(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_FollowerDist(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -1412,17 +1412,17 @@ public:
     Owner* BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3);
 };
 
-Owner* Owner::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t self, uint32_t aiReserveSize)
+Owner* Owner::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     f00 = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&base);
-    uint32_t cap = self > aiReserveSize ? self : aiReserveSize;
+    uint32_t cap = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     bool ok = BSTArrayBase_InitialReserve(&base, functor, cap, 0x18);
-    if (ok && aiReserveSize != 0) { base.size = aiReserveSize; }
+    if (ok && aiInitialSize != 0) { base.size = aiInitialSize; }
     return this;
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor
@@ -1492,10 +1492,10 @@ public:
     void BSTArray_FollowerDist_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_FollowerDist_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_FollowerDist_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1517,10 +1517,10 @@ public:
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
 // Reserves room for count 24-byte items.
-void ScrapArray::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve(uint32_t count)
+void ScrapArray::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&base, functor, count, 0x18);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 0x18);
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve
 
@@ -1552,16 +1552,16 @@ struct FunctorF {
 
 extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
 
-void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t self, uint32_t aiReserveSize)
+void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     FunctorF functor;
     functor.owner = this;
     f18.size = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = self > aiReserveSize ? self : aiReserveSize;
+    uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (ok && aiReserveSize != 0) {
-        f18.size = aiReserveSize;
+    if (ok && aiInitialSize != 0) {
+        f18.size = aiInitialSize;
     }
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup
@@ -1880,24 +1880,24 @@ struct FollowerDistArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool FollowerDistArrayScrap::SetSize(uint32_t newSize)
+bool FollowerDistArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, 24  /* sizeof(FollowerDist) */);
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 24  /* sizeof(FollowerDist) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(FollowerDist) */);
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(FollowerDist) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -1918,10 +1918,10 @@ struct Container
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_FollowerDist_BSScrapArrayAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_FollowerDist_BSScrapArrayAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Swap
 
@@ -1929,10 +1929,10 @@ void BSTArray_FollowerDist_BSScrapArrayAllocator_Swap(Container* object, uint32_
 namespace ns_BSTArrayInternal_SwapItems_FollowerDist_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
-void BSTArrayInternal_SwapItems_FollowerDist_24_Swap(void* apA, void* apB)
+void BSTArrayInternal_SwapItems_FollowerDist_24_Swap(void* apItem1, void* apItem2)
 {
-	char acBuffer[24];
-	BSTArrayInternal_SwapElements(apA, apB, acBuffer, 24);
+	char tempBuffer[24];
+	BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 24);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_FollowerDist_24_Swap
 

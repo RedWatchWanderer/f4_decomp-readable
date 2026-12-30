@@ -68,15 +68,15 @@ extern HandlerTable NiAnimationKey_ms_inserts;
 void NiColorKey_Interpolate();
 void NiColorKey_Equal();
 
-void NiColorKey_RegisterSupportedFunctions(int32_t row, int32_t column)
+void NiColorKey_RegisterSupportedFunctions(int32_t eContent, int32_t eType)
 {
-    NiAnimationKey_ms_interps[row][column] = NiColorKey_Interpolate;
-    NiAnimationKey_ms_curves[row][column] = nullptr;
-    NiAnimationKey_ms_interpd1s[row][column] = nullptr;
-    NiAnimationKey_ms_interpd2s[row][column] = nullptr;
-    NiAnimationKey_ms_fillderived[row][column] = nullptr;
-    NiAnimationKey_ms_equals[row][column] = NiColorKey_Equal;
-    NiAnimationKey_ms_inserts[row][column] = nullptr;
+    NiAnimationKey_ms_interps[eContent][eType] = NiColorKey_Interpolate;
+    NiAnimationKey_ms_curves[eContent][eType] = nullptr;
+    NiAnimationKey_ms_interpd1s[eContent][eType] = nullptr;
+    NiAnimationKey_ms_interpd2s[eContent][eType] = nullptr;
+    NiAnimationKey_ms_fillderived[eContent][eType] = nullptr;
+    NiAnimationKey_ms_equals[eContent][eType] = NiColorKey_Equal;
+    NiAnimationKey_ms_inserts[eContent][eType] = nullptr;
 }
 }   // namespace ns_NiColorKey_RegisterSupportedFunctions
 
@@ -183,9 +183,9 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiColorKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+void NiColorKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    *static_cast<NiColorA*>(result) = NiColorA_BLACK;
+    *static_cast<NiColorA*>(pResult) = NiColorA_BLACK;
 }
 }   // namespace ns_NiColorKey_Interpolate
 

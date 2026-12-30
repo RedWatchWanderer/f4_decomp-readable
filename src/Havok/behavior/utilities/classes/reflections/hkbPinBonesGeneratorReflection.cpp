@@ -12,10 +12,10 @@ namespace ns_finishLoadedObjecthkbPinBonesGenerator {
 
 void hkbPinBonesGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbPinBonesGenerator(void* apThis)
+void finishLoadedObjecthkbPinBonesGenerator(void* p)
 {
-	if (apThis)
-		hkbPinBonesGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbPinBonesGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbPinBonesGenerator
 
@@ -30,9 +30,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbPinBonesGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbPinBonesGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbPinBonesGenerator
 

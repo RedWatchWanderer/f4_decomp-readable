@@ -233,42 +233,42 @@ struct Samples : BSTArrayHeapAllocator, BSTArrayBase {
 };
 extern bool BSTArray_CopyTo_NiPoint3_BSScrapArrayAllocator(void *, CurvePoints *);
 extern float BSBezierCurve_GetBernsteinValue(const CurvePoints *, unsigned, unsigned, float);
-void GenerateCurveHelper_BSScrapArrayAllocator(void *source, unsigned count, const CurvePoints &controls,
-                   Samples &samples, CurvePoints &ends) {
-  BSTArray_CopyTo_NiPoint3_BSScrapArrayAllocator(source, &ends);
+void GenerateCurveHelper_BSScrapArrayAllocator(void *arSourcePointsA, unsigned auiNumSamples, const CurvePoints &arCurve,
+                   Samples &arSamplesA, CurvePoints &arPointsA) {
+  BSTArray_CopyTo_NiPoint3_BSScrapArrayAllocator(arSourcePointsA, &arPointsA);
   bool resized = true;
-  if (count == 0) {
-    if (samples.data)
-      samples.size = 0;
-  } else if (count != samples.size) {
-    if (count > samples.capacity) {
-      if (samples.capacity == 0)
-        resized = BSTArrayHeapAllocator_Allocate(&samples, count, sizeof(CurveSample));
+  if (auiNumSamples == 0) {
+    if (arSamplesA.data)
+      arSamplesA.size = 0;
+  } else if (auiNumSamples != arSamplesA.size) {
+    if (auiNumSamples > arSamplesA.capacity) {
+      if (arSamplesA.capacity == 0)
+        resized = BSTArrayHeapAllocator_Allocate(&arSamplesA, auiNumSamples, sizeof(CurveSample));
       else
-        resized = BSTArrayHeapAllocator_Reallocate(&samples, count, samples.size, 0, 0,
+        resized = BSTArrayHeapAllocator_Reallocate(&arSamplesA, auiNumSamples, arSamplesA.size, 0, 0,
                                 sizeof(CurveSample));
       if (resized)
-        samples.BSTArray_ConstructDefaultItems_BSBezierCurve(samples.size, count - samples.size);
-    } else if (count >= samples.size) {
-      samples.BSTArray_ConstructDefaultItems_BSBezierCurve(samples.size, count - samples.size);
+        arSamplesA.BSTArray_ConstructDefaultItems_BSBezierCurve(arSamplesA.size, auiNumSamples - arSamplesA.size);
+    } else if (auiNumSamples >= arSamplesA.size) {
+      arSamplesA.BSTArray_ConstructDefaultItems_BSBezierCurve(arSamplesA.size, auiNumSamples - arSamplesA.size);
     }
   }
   if (resized)
-    samples.size = count;
-  if (samples.size == 1) {
-    samples[0].position.assign(ends[ends.size - 1]);
-    samples[0].length = samples[0].position.distance(ends[0]);
+    arSamplesA.size = auiNumSamples;
+  if (arSamplesA.size == 1) {
+    arSamplesA[0].position.assign(arPointsA[arPointsA.size - 1]);
+    arSamplesA[0].length = arSamplesA[0].position.distance(arPointsA[0]);
     return;
   }
-  for (unsigned i = 0; i < samples.size; ++i) {
-    unsigned n = controls.size;
-    unsigned sampleCount = samples.size;
+  for (unsigned i = 0; i < arSamplesA.size; ++i) {
+    unsigned n = arCurve.size;
+    unsigned sampleCount = arSamplesA.size;
     unsigned j = 0;
     CurvePoint p = {NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z};
     if (n) {
-      const CurvePoint *point = static_cast<CurvePoint *>(controls.data);
+      const CurvePoint *point = static_cast<CurvePoint *>(arCurve.data);
       do {
-        float w = BSBezierCurve_GetBernsteinValue(&controls, n - 1, j,
+        float w = BSBezierCurve_GetBernsteinValue(&arCurve, n - 1, j,
                                 float(i) / float(sampleCount - 1));
         CurvePoint weighted = {point->x * w, point->y * w, point->z * w};
         p.x += weighted.x;
@@ -278,10 +278,10 @@ void GenerateCurveHelper_BSScrapArrayAllocator(void *source, unsigned count, con
         ++point;
       } while (j < n);
     }
-    samples[i].position.assign(p);
+    arSamplesA[i].position.assign(p);
     if (i)
-      samples[i].length = samples[i - 1].length +
-                          samples[i].position.distance(samples[i - 1].position);
+      arSamplesA[i].length = arSamplesA[i - 1].length +
+                          arSamplesA[i].position.distance(arSamplesA[i - 1].position);
   }
 }
 }   // namespace ns_GenerateCurveHelper_BSScrapArrayAllocator
@@ -321,42 +321,42 @@ struct Samples : BSTArrayHeapAllocator, BSTArrayBase {
 };
 extern bool BSTArray_CopyTo_NiPoint3(void *, CurvePoints *);
 extern float BSBezierCurve_GetBernsteinValue(const CurvePoints *, unsigned, unsigned, float);
-void GenerateCurveHelper_BSTArrayHeapAllocator(void *source, unsigned count, const CurvePoints &controls,
-                   Samples &samples, CurvePoints &ends) {
-  BSTArray_CopyTo_NiPoint3(source, &ends);
+void GenerateCurveHelper_BSTArrayHeapAllocator(void *arSourcePointsA, unsigned auiNumSamples, const CurvePoints &arCurve,
+                   Samples &arSamplesA, CurvePoints &arPointsA) {
+  BSTArray_CopyTo_NiPoint3(arSourcePointsA, &arPointsA);
   bool resized = true;
-  if (count == 0) {
-    if (samples.data)
-      samples.size = 0;
-  } else if (count != samples.size) {
-    if (count > samples.capacity) {
-      if (samples.capacity == 0)
-        resized = BSTArrayHeapAllocator_Allocate(&samples, count, sizeof(CurveSample));
+  if (auiNumSamples == 0) {
+    if (arSamplesA.data)
+      arSamplesA.size = 0;
+  } else if (auiNumSamples != arSamplesA.size) {
+    if (auiNumSamples > arSamplesA.capacity) {
+      if (arSamplesA.capacity == 0)
+        resized = BSTArrayHeapAllocator_Allocate(&arSamplesA, auiNumSamples, sizeof(CurveSample));
       else
-        resized = BSTArrayHeapAllocator_Reallocate(&samples, count, samples.size, 0, 0,
+        resized = BSTArrayHeapAllocator_Reallocate(&arSamplesA, auiNumSamples, arSamplesA.size, 0, 0,
                                 sizeof(CurveSample));
       if (resized)
-        samples.BSTArray_ConstructDefaultItems_BSBezierCurve(samples.size, count - samples.size);
-    } else if (count >= samples.size) {
-      samples.BSTArray_ConstructDefaultItems_BSBezierCurve(samples.size, count - samples.size);
+        arSamplesA.BSTArray_ConstructDefaultItems_BSBezierCurve(arSamplesA.size, auiNumSamples - arSamplesA.size);
+    } else if (auiNumSamples >= arSamplesA.size) {
+      arSamplesA.BSTArray_ConstructDefaultItems_BSBezierCurve(arSamplesA.size, auiNumSamples - arSamplesA.size);
     }
   }
   if (resized)
-    samples.size = count;
-  if (samples.size == 1) {
-    samples[0].position.assign(ends[ends.size - 1]);
-    samples[0].length = samples[0].position.distance(ends[0]);
+    arSamplesA.size = auiNumSamples;
+  if (arSamplesA.size == 1) {
+    arSamplesA[0].position.assign(arPointsA[arPointsA.size - 1]);
+    arSamplesA[0].length = arSamplesA[0].position.distance(arPointsA[0]);
     return;
   }
-  for (unsigned i = 0; i < samples.size; ++i) {
-    unsigned n = controls.size;
-    unsigned sampleCount = samples.size;
+  for (unsigned i = 0; i < arSamplesA.size; ++i) {
+    unsigned n = arCurve.size;
+    unsigned sampleCount = arSamplesA.size;
     unsigned j = 0;
     CurvePoint p = {NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z};
     if (n) {
-      const CurvePoint *point = static_cast<CurvePoint *>(controls.data);
+      const CurvePoint *point = static_cast<CurvePoint *>(arCurve.data);
       do {
-        float w = BSBezierCurve_GetBernsteinValue(&controls, n - 1, j,
+        float w = BSBezierCurve_GetBernsteinValue(&arCurve, n - 1, j,
                                 float(i) / float(sampleCount - 1));
         CurvePoint weighted = {point->x * w, point->y * w, point->z * w};
         p.x += weighted.x;
@@ -366,10 +366,10 @@ void GenerateCurveHelper_BSTArrayHeapAllocator(void *source, unsigned count, con
         ++point;
       } while (j < n);
     }
-    samples[i].position.assign(p);
+    arSamplesA[i].position.assign(p);
     if (i)
-      samples[i].length = samples[i - 1].length +
-                          samples[i].position.distance(samples[i - 1].position);
+      arSamplesA[i].length = arSamplesA[i - 1].length +
+                          arSamplesA[i].position.distance(arSamplesA[i - 1].position);
   }
 }
 }   // namespace ns_GenerateCurveHelper_BSTArrayHeapAllocator

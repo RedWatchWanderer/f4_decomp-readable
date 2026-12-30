@@ -73,10 +73,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProjectile_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSProjectile_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -89,10 +89,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -191,52 +191,52 @@ struct BGSProjectileData {
 
 void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* reader) {
     uint32_t headerFormID1 = 0;
-    uint32_t headerFormID2 = 0;
-    uint32_t typeFormID1 = 0;
-    uint32_t typeFormID2 = 0;
-    uint32_t attributeFormID1 = 0;
-    uint32_t attributeFormID2 = 0;
-    uint32_t attributeFormID3 = 0;
-    uint32_t stateFormID1 = 0;
-    uint32_t stateFormID2 = 0;
-    uint32_t stateFormID3 = 0;
+    uint32_t uimuzzleFlashLight = 0;
+    uint32_t uiexplosionType = 0;
+    uint32_t uiactiveSoundLoop = 0;
+    uint32_t uicountdownSound = 0;
+    uint32_t uideactivateSound = 0;
+    uint32_t uidefaultWeaponSource = 0;
+    uint32_t uidecalData = 0;
+    uint32_t uicollisionLayer = 0;
+    uint32_t uivatsProjectile = 0;
 
     reader->ReadBytes(&headerWords[0], 4);
     reader->ReadBytes(&headerWords[1], 4);
     reader->ReadBytes(&headerWords[2], 4);
     reader->ReadBytes(&headerWords[3], 4);
     reader->ReadBytes(&headerFormID1, 4);
-    reader->ReadBytes(&headerFormID2, 4);
+    reader->ReadBytes(&uimuzzleFlashLight, 4);
     reader->ReadBytes(&typeWords[0], 4);
     reader->ReadBytes(&typeWords[1], 4);
-    reader->ReadBytes(&typeFormID1, 4);
-    reader->ReadBytes(&typeFormID2, 4);
+    reader->ReadBytes(&uiexplosionType, 4);
+    reader->ReadBytes(&uiactiveSoundLoop, 4);
     reader->ReadBytes(&attributeWords[0], 4);
     reader->ReadBytes(&attributeWords[1], 4);
     reader->ReadBytes(&attributeWords[2], 4);
-    reader->ReadBytes(&attributeFormID1, 4);
-    reader->ReadBytes(&attributeFormID2, 4);
-    reader->ReadBytes(&attributeFormID3, 4);
+    reader->ReadBytes(&uicountdownSound, 4);
+    reader->ReadBytes(&uideactivateSound, 4);
+    reader->ReadBytes(&uidefaultWeaponSource, 4);
     reader->ReadBytes(&stateWords[0], 4);
     reader->ReadBytes(&stateWords[1], 4);
     reader->ReadBytes(&stateWords[2], 4);
     reader->ReadBytes(&stateWords[3], 4);
-    reader->ReadBytes(&stateFormID1, 4);
-    reader->ReadBytes(&stateFormID2, 4);
+    reader->ReadBytes(&uidecalData, 4);
+    reader->ReadBytes(&uicollisionLayer, 4);
     reader->ReadBytes(&ucTracerFrequency, 1);
     if (reader->usVersion >= 64)
-        reader->ReadBytes(&stateFormID3, 4);
+        reader->ReadBytes(&uivatsProjectile, 4);
 
     headerForms[0] = headerFormID1;
-    headerForms[1] = headerFormID2;
-    typeForms[0] = typeFormID1;
-    typeForms[1] = typeFormID2;
-    attributeForms[0] = attributeFormID1;
-    attributeForms[1] = attributeFormID2;
-    attributeForms[2] = attributeFormID3;
-    stateForms[0] = stateFormID1;
-    stateForms[1] = stateFormID2;
-    stateForms[2] = stateFormID3;
+    headerForms[1] = uimuzzleFlashLight;
+    typeForms[0] = uiexplosionType;
+    typeForms[1] = uiactiveSoundLoop;
+    attributeForms[0] = uicountdownSound;
+    attributeForms[1] = uideactivateSound;
+    attributeForms[2] = uidefaultWeaponSource;
+    stateForms[0] = uidecalData;
+    stateForms[1] = uicollisionLayer;
+    stateForms[2] = uivatsProjectile;
 }
 }   // namespace ns_BGSProjectileData_LoadFrom
 
@@ -503,84 +503,84 @@ void    BSStreamer_ScrapAllocator_Allocate(ChunkStream* stream);
 void    BSStreamer_ScrapAllocator_Free(ChunkStream* stream);
 void    BGSProjectileData_LoadFrom(BGSProjectileData* data, ChunkStream* stream);
 
-bool BGSProjectile::Load(TESFile* file)
+bool BGSProjectile::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x33)
+    if (TESFile_GetTESForm(apFile) != 0x33)
         return false;
     InitDefaults();
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         {
             switch (chunk) {
             case 'ATAD':
-                if (file->version < 0x2f) {
-                    ProjectileDataOld old;
-                    TESForm_LoadData(this, file, &old, 0x88);
-                    data.iFlags = old.flags;
-                    data.fGravity = old.f04;
-                    data.fSpeed = old.f08;
-                    data.fRange = old.f0c;
-                    data.pLight = old.q10;
-                    data.pMuzzleFlashLight = old.q18;
-                    data.fExplosionProximity = old.f24;
-                    data.fExplosionTimer = old.f28;
-                    data.pExplosionType = old.q30;
-                    data.pActiveSoundLoop = old.q38;
-                    data.fMuzzleFlashDuration = old.f40;
-                    data.fFadeOutTime = old.f44;
-                    data.fForce = old.f48;
-                    data.pCountdownSound = old.q50;
-                    data.pDeactivateSound = old.q58;
-                    data.pDefaultWeaponSource = old.q60;
-                    data.fConeSpread = old.f68;
-                    data.fCollisionRadius = old.f6c;
-                    data.fLifetime = old.f70;
-                    data.fRelaunchInterval = old.f74;
-                    data.pDecalData = old.q78;
-                    data.pCollisionLayer = old.q80;
-                    data.ucTracerFrequency = old.rate > 0.0f ? (uint8_t)(1.0f / old.rate) : 0;
-                } else if (file->version < 0x3e) {
-                    TESForm_LoadData(this, file, &data, 0x90);
+                if (apFile->version < 0x2f) {
+                    ProjectileDataOld oldData;
+                    TESForm_LoadData(this, apFile, &oldData, 0x88);
+                    data.iFlags = oldData.flags;
+                    data.fGravity = oldData.f04;
+                    data.fSpeed = oldData.f08;
+                    data.fRange = oldData.f0c;
+                    data.pLight = oldData.q10;
+                    data.pMuzzleFlashLight = oldData.q18;
+                    data.fExplosionProximity = oldData.f24;
+                    data.fExplosionTimer = oldData.f28;
+                    data.pExplosionType = oldData.q30;
+                    data.pActiveSoundLoop = oldData.q38;
+                    data.fMuzzleFlashDuration = oldData.f40;
+                    data.fFadeOutTime = oldData.f44;
+                    data.fForce = oldData.f48;
+                    data.pCountdownSound = oldData.q50;
+                    data.pDeactivateSound = oldData.q58;
+                    data.pDefaultWeaponSource = oldData.q60;
+                    data.fConeSpread = oldData.f68;
+                    data.fCollisionRadius = oldData.f6c;
+                    data.fLifetime = oldData.f70;
+                    data.fRelaunchInterval = oldData.f74;
+                    data.pDecalData = oldData.q78;
+                    data.pCollisionLayer = oldData.q80;
+                    data.ucTracerFrequency = oldData.rate > 0.0f ? (uint8_t)(1.0f / oldData.rate) : 0;
+                } else if (apFile->version < 0x3e) {
+                    TESForm_LoadData(this, apFile, &data, 0x90);
                 } else {
-                    TESForm_LoadData(this, file, 0, 0);
+                    TESForm_LoadData(this, apFile, 0, 0);
                 }
                 break;
             case '2MAN':
-                if (file->chunkSize)
-                    TESModel_LoadModelChildDataChunk(&muzzleFlash, file);
+                if (apFile->chunkSize)
+                    TESModel_LoadModelChildDataChunk(&muzzleFlash, apFile);
                 break;
             case '1MAN':
                 {
-                    uint32_t size = file->chunkSize;
+                    uint32_t size = apFile->chunkSize;
                     if (size) {
                         AutoScrapBuffer buffer;
                         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
                         char* text = buffer.pPtr;
-                        TESFile_GetChunkData_char(file, text);
+                        TESFile_GetChunkData_char(apFile, text);
                         muzzleFlash.SetModel(text);
                         MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     }
                 }
                 break;
             case 'DAMV':
-                TESForm_LoadVMData(this, file);
+                TESForm_LoadVMData(this, apFile);
                 break;
             case 'DIDE':
                 {
                     ContextSave context(0x62);
                     AutoScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                     char* text = buffer.pPtr;
-                    TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                    TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
                 }
                 break;
             case 'DNBO':
-                LoadBounds(file);
+                LoadBounds(apFile);
                 break;
             case 'ETBO':
             case 'LMBO':
@@ -588,51 +588,51 @@ bool BGSProjectile::Load(TESFile* file)
                 {
                     void* objectTemplate = GetObjectTemplate();
                     if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, file);
+                        BGSMod_Template_Items_Load(objectTemplate, apFile);
                 }
                 break;
             case 'MANV':
                 {
-                    uint32_t value;
-                    TESFile_GetChunkData_uint(file, &value, 4);
-                    soundLevel = value > 5 ? 1 : value;
+                    uint32_t itemp;
+                    TESFile_GetChunkData_uint(apFile, &itemp, 4);
+                    soundLevel = itemp > 5 ? 1 : itemp;
                 }
                 break;
             case 'MAND':
                 {
                     ChunkStream stream;
-                    stream.size = file->chunkSize;
+                    stream.size = apFile->chunkSize;
                     BSStreamer_ScrapAllocator_Allocate(&stream);
                     stream.cursor = stream.data;
-                    stream.version = file->version;
-                    if (TESFile_GetChunkData_uint(file, stream.data, stream.size))
+                    stream.version = apFile->version;
+                    if (TESFile_GetChunkData_uint(apFile, stream.data, stream.size))
                         BGSProjectileData_LoadFrom(&data, &stream);
                     BSStreamer_ScrapAllocator_Free(&stream);
                 }
                 break;
             case 'LLUF':
-                TESFullName_LoadFullNameChunk(fullName, file);
+                TESFullName_LoadFullNameChunk(fullName, apFile);
                 break;
             case 'NRTP':
-                LoadPattern(file);
+                LoadPattern(apFile);
                 break;
             case 'TSED':
             case 'DTSD':
             case 'CMAD':
-                BGSDestructibleObjectForm_LoadChunk(destructible, file);
+                BGSDestructibleObjectForm_LoadChunk(destructible, apFile);
                 break;
             case 'LDOM':
             case 'TDOM':
-                TESModel_LoadModelChunk(model, file);
+                TESModel_LoadModelChunk(model, apFile);
                 break;
             case 'PCTS':
-                TESForm_LoadSoundTagComponent(this, file);
+                TESForm_LoadSoundTagComponent(this, apFile);
                 break;
             }
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -1182,10 +1182,10 @@ struct BGSProjectile
 };
 
 // Reasoned: the object's value, or the default without an object.
-float BGSProjectile_GetRelaunchInterval(const BGSProjectile* object)
+float BGSProjectile_GetRelaunchInterval(const BGSProjectile* apProjectile)
 {
-    if (object)
-        return object->Data_fRelaunchInterval;
+    if (apProjectile)
+        return apProjectile->Data_fRelaunchInterval;
     return fDefaultRelaunchInterval_uValue_str;
 }
 }   // namespace ns_BGSProjectile_GetRelaunchInterval
@@ -1675,10 +1675,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProjectile_lambda_733ac7e1_operator_call(const uint32_t& key, void* const& item)
+bool BGSProjectile_lambda_733ac7e1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1691,10 +1691,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProjectile_lambda_57ee0ef9_operator_call(const uint32_t& key, void* const& item)
+bool BGSProjectile_lambda_57ee0ef9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1707,10 +1707,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProjectile_lambda_a9e1024e_operator_call(void* context, ManagedObject* const& object)
+bool BGSProjectile_lambda_a9e1024e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1727,10 +1727,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProjectile_lambda_a9e1024e_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProjectile_lambda_a9e1024e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1745,9 +1745,9 @@ namespace ns_BGSProjectile_lambda_2a3b83db_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSProjectile_lambda_2a3b83db_operator_call(void*, void* entry)
+bool BGSProjectile_lambda_2a3b83db_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProjectile_lambda_2a3b83db_operator_call
@@ -1758,9 +1758,9 @@ namespace ns_BGSProjectile_lambda_2a3b83db_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProjectile_lambda_2a3b83db_helper_func_cdecl(void** handle)
+bool BGSProjectile_lambda_2a3b83db_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProjectile_lambda_2a3b83db_helper_func_cdecl
@@ -1787,15 +1787,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSCollisionLayer(FormReference<BGSCollisionLayer>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSCollisionLayer(FormReference<BGSCollisionLayer>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSCollisionLayer*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSCollisionLayer*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1825,15 +1825,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectWEAP(FormReference<TESObjectWEAP>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectWEAP(FormReference<TESObjectWEAP>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESObjectWEAP*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESObjectWEAP*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1898,10 +1898,10 @@ namespace ns_TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call {
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-BGSCollisionLayer* TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call(void* context, const uint32_t* formID)
+BGSCollisionLayer* TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSCollisionLayer*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSCollisionLayer*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call
 
@@ -1912,10 +1912,10 @@ namespace ns_TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call {
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-TESObjectWEAP* TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call(void* context, const uint32_t* formID)
+TESObjectWEAP* TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call
 
@@ -2342,11 +2342,11 @@ struct Type3_230
 
 extern unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
 
-unsigned int TESObjectWEAP::GetNumProjectiles(InstanceData* apArg1)
+unsigned int TESObjectWEAP::GetNumProjectiles(InstanceData* apData)
 {
-	if (apArg1)
+	if (apData)
 	{
-	RangedData* p982 = apArg1->pRangedData;
+	RangedData* p982 = apData->pRangedData;
 	if (p982)
 	{
 	return p982->cNumProjectiles;
@@ -2516,7 +2516,7 @@ struct Projectile {
     void SetClonePoolKey(NiAVObject* v);
 };
 
-void Projectile::SetClonePoolKey(NiAVObject* v) { pClonePoolKey = v; }
+void Projectile::SetClonePoolKey(NiAVObject* apKey) { pClonePoolKey = apKey; }
 }   // namespace ns_Projectile_SetClonePoolKey
 
 // @f4 0x1402fbc40
@@ -2528,7 +2528,7 @@ struct BGSProjectile {
     void SetExplosion(BGSExplosion* v);
 };
 
-void BGSProjectile::SetExplosion(BGSExplosion* v) { Data_pExplosionType = v; }
+void BGSProjectile::SetExplosion(BGSExplosion* apObject) { Data_pExplosionType = apObject; }
 }   // namespace ns_BGSProjectile_SetExplosion
 
 // @f4 0x1429c22e0

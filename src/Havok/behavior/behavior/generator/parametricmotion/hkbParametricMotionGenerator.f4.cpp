@@ -205,13 +205,13 @@ public:
 // src: PC_PDB_2019 0x1419b1520
 void hkbParametricMotionGenerator::precompute(const hkbContext &context) {
   basePrecompute(context);
-  LocalErrString errorString;
-  if (m_animationSpace != 0 || !isValidNT(0, errorString))
+  LocalErrString errorStr;
+  if (m_animationSpace != 0 || !isValidNT(0, errorStr))
     return;
   const int numGenerators = m_generators.getSize();
   m_clipDurations.expandBy(numGenerators);
-  hkArray<hkVector4f> points;
-  hkVector4f motion;
+  hkArray<hkVector4f> samplePoints;
+  hkVector4f motionParam;
   for (int i = 0; i < numGenerators; i++) {
     hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(m_generators[i].val());
     if (clip->m_type == 4) {
@@ -224,22 +224,22 @@ void hkbParametricMotionGenerator::precompute(const hkbContext &context) {
       m_clipDurations[i].setFromFloat(animation->m_duration);
       hkaAnimatedReferenceFrame *frame = animation->m_extractedMotion;
       if (frame && frame->m_frameType == 2) {
-        frame->getMotionNT(motion);
-        hkVector4f &point = points.expandOne();
+        frame->getMotionNT(motionParam);
+        hkVector4f &point = samplePoints.expandOne();
         point.setZero();
-        paramToAnimationSpace(motion, point);
+        paramToAnimationSpace(motionParam, point);
         point.setInt24W(i);
       }
       if (activated)
         clip->deactivateNT(context);
     }
   }
-  if (points.getSize() < 3)
+  if (samplePoints.getSize() < 3)
     return;
   m_animationSpace = newGeometry();
-  hkArray<int> hullIndices;
-  hkbParametricMotionTriangulator::triangulate(points.begin(), points.getSize(), *m_animationSpace,
-                                               m_paramsDomain, hullIndices);
+  hkArray<int> convexHullPoints;
+  hkbParametricMotionTriangulator::triangulate(samplePoints.begin(), samplePoints.getSize(), *m_animationSpace,
+                                               m_paramsDomain, convexHullPoints);
 }
 }   // namespace ns_hkbParametricMotionGenerator_precompute
 

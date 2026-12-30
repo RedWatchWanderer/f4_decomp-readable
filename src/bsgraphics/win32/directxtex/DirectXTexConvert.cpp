@@ -811,37 +811,37 @@ struct Src {
     void* unk28;
 };
 
-extern "C" int DirectX_ConvertToR32G32B32A32(Image* self, void* arg)
+extern "C" int DirectX_ConvertToR32G32B32A32(Image* srcImage, void* image)
 {
-    if (self->unk28 == nullptr) {
+    if (srcImage->unk28 == nullptr) {
         return static_cast<int>(0x80004003);
     }
-    int r = DirectX_ScratchImage_Initialize2D(arg, 2, self->unk00, reinterpret_cast<void*>(self->unk08), 1, 1);
+    int r = DirectX_ScratchImage_Initialize2D(image, 2, srcImage->unk00, reinterpret_cast<void*>(srcImage->unk08), 1, 1);
     if (r < 0) {
         return r;
     }
-    Src* src = static_cast<Src*>(DirectX_ScratchImage_GetImage(arg, 0, 0, 0));
+    Src* src = static_cast<Src*>(DirectX_ScratchImage_GetImage(image, 0, 0, 0));
     if (src == nullptr) {
-        DirectX_ScratchImage_Release(arg);
+        DirectX_ScratchImage_Release(image);
         return static_cast<int>(0x80004003);
     }
     void* rsi = src->unk28;
     if (rsi == nullptr) {
-        DirectX_ScratchImage_Release(arg);
+        DirectX_ScratchImage_Release(image);
         return static_cast<int>(0x80004003);
     }
-    uint8_t* rbp = static_cast<uint8_t*>(self->unk28);
+    uint8_t* rbp = static_cast<uint8_t*>(srcImage->unk28);
     uint64_t i = 0;
-    if (self->unk08 > i) {
+    if (srcImage->unk08 > i) {
         do {
-            if (!DirectX_LoadScanline(rsi, self->unk00, rbp, reinterpret_cast<void*>(self->unk18), self->unk10)) {
-                DirectX_ScratchImage_Release(arg);
+            if (!DirectX_LoadScanline(rsi, srcImage->unk00, rbp, reinterpret_cast<void*>(srcImage->unk18), srcImage->unk10)) {
+                DirectX_ScratchImage_Release(image);
                 return static_cast<int>(0x80004005);
             }
-            rbp += self->unk18;
+            rbp += srcImage->unk18;
             rsi = static_cast<uint8_t*>(rsi) + src->unk18;
             ++i;
-        } while (i < self->unk08);
+        } while (i < srcImage->unk08);
     }
     return 0;
 }
@@ -1628,13 +1628,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_Deallocate(void*, void*, bool);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void aligned_deleter_operator_call(void*, void* object)
+void aligned_deleter_operator_call(void*, void* p)
 {
-    if (object != 0) {
+    if (p != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, true);
     }
 }
 }   // namespace ns_aligned_deleter_operator_call
@@ -1806,14 +1806,14 @@ struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 };
 
-__m128 DirectX_PackedVector_XMLoadByte2(const int8_t* p)
+__m128 DirectX_PackedVector_XMLoadByte2(const int8_t* pSource)
 {
-    Vec4 v;
-    v.z = 0.0f;
-    v.w = 0.0f;
-    v.x = (float)p[0];
-    v.y = (float)p[1];
-    return _mm_load_ps(&v.x);
+    Vec4 vResult;
+    vResult.z = 0.0f;
+    vResult.w = 0.0f;
+    vResult.x = (float)pSource[0];
+    vResult.y = (float)pSource[1];
+    return _mm_load_ps(&vResult.x);
 }
 }   // namespace ns_DirectX_PackedVector_XMLoadByte2
 

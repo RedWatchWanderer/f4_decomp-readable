@@ -708,7 +708,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14047d9f0
-bool TESObjectREFR::SetReceiverFrequency(float afFrequency)
+bool TESObjectREFR::SetReceiverFrequency(float afFreq)
 {
     TESObjectACTIDefs::RadioReceiverData baseReceiverData;
     bool bHasBaseData = false;
@@ -729,12 +729,12 @@ bool TESObjectREFR::SetReceiverFrequency(float afFrequency)
     {
         bResult = true;
         float fCurrent = pReceiver ? pReceiver->kData.fFrequency : baseReceiverData.fFrequency;
-        if (fCurrent != afFrequency)
+        if (fCurrent != afFreq)
         {
-            RadioManager::SetReceiverFrequency(GetHandle(), afFrequency);
+            RadioManager::SetReceiverFrequency(GetHandle(), afFreq);
             if (pReceiver)
             {
-                pReceiver->kData.fFrequency = afFrequency;
+                pReceiver->kData.fFrequency = afFreq;
                 if (bHasBaseData && pReceiver->kData == baseReceiverData)
                     spExtraList->RemoveExtra(0xc0);
             }
@@ -742,7 +742,7 @@ bool TESObjectREFR::SetReceiverFrequency(float afFrequency)
             {
                 pReceiver = new ExtraRadioReceiver(baseReceiverData);
                 spExtraList->AddExtra(pReceiver);
-                pReceiver->kData.fFrequency = afFrequency;
+                pReceiver->kData.fFrequency = afFreq;
                 AddChange(0x80000000);
             }
         }
@@ -1263,11 +1263,11 @@ void TESObjectREFR::DetachFromParentRef3D()
     if (bUseAttachRefController_uValue_str) {
         RemoveAttachedRefController(*this);
     } else {
-        NiPointer<TESObjectREFR> spAttachRef;
-        pExtraList->GetAttachRef(spAttachRef);
+        NiPointer<TESObjectREFR> spattach;
+        pExtraList->GetAttachRef(spattach);
         NiPointer<NiAVObject> sp3D = Get3D();
-        if (spAttachRef && spAttachRef->Get3D() && sp3D) {
-            NiPointer<BSFadeNode> spFadeNode = BSFadeNode::FindParentFadeNode(spAttachRef->Get3D());
+        if (spattach && spattach->Get3D() && sp3D) {
+            NiPointer<BSFadeNode> spFadeNode = BSFadeNode::FindParentFadeNode(spattach->Get3D());
             while (spFadeNode) {
                 spFadeNode->m_uFlags &= ~0x40000000ull;
                 spFadeNode = BSFadeNode::FindParentFadeNode(spFadeNode->m_pkParent);
@@ -1276,9 +1276,9 @@ void TESObjectREFR::DetachFromParentRef3D()
             if (spParent) {
                 spParent->DetachChild(sp3D);
             }
-            NiMatrix3 kRot;
-            GetOrientation(kRot);
-            sp3D->m_kLocal.m_Rotate = kRot;
+            NiMatrix3 rot;
+            GetOrientation(rot);
+            sp3D->m_kLocal.m_Rotate = rot;
             sp3D->m_kLocal.m_Translate = kLocation;
             sp3D->m_kLocal.m_fScale = fabsf(GetScale());
             if (pParentCell && tes_2->IsCellLoaded(pParentCell, false)) {

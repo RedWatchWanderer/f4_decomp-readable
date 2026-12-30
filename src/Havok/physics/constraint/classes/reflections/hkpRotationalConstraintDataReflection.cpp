@@ -40,9 +40,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpRotationalConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpRotationalConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpRotationalConstraintData
 
@@ -68,8 +68,8 @@ public:
 void* getVtablehkpRotationalConstraintData()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkpRotationalConstraintData temp(flag);
-    return *(void**)&temp;
+    hkpRotationalConstraintData u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkpRotationalConstraintData
 

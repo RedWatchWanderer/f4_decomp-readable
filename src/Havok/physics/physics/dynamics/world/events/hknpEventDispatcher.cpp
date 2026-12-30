@@ -2092,11 +2092,11 @@ struct Entry {
     hknpEventSignal entries[1];
 };
 
-void hkArrayUtil_destruct_hknpEventDispatcher_Entry(Entry* table, int count)
+void hkArrayUtil_destruct_hknpEventDispatcher_Entry(Entry* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkSignal_destroy(&table->entries[index]);
+        hkSignal_destroy(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpEventDispatcher_Entry
@@ -2470,7 +2470,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t* head, void* p0, void* p1)
 {
     uint64_t* link = head;
     *head &= ~(uint64_t)2;
@@ -2482,7 +2482,7 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;
@@ -2708,18 +2708,18 @@ struct hknpEventDispatcher {
 };
 
 void hknpEventDispatcher::exec(const hkCommand& command) {
-    hknpEventHandlerInput input;
-    input.m_world = m_world;
-    input.m_solverData = m_solverData;
-    input.m_commandWriter = m_commandWriter;
-    input.m_simulationThreadContext = m_simulationThreadContext;
-    input.m_bodyIndex = 0;
+    hknpEventHandlerInput handleInput;
+    handleInput.m_world = m_world;
+    handleInput.m_solverData = m_solverData;
+    handleInput.m_commandWriter = m_commandWriter;
+    handleInput.m_simulationThreadContext = m_simulationThreadContext;
+    handleInput.m_bodyIndex = 0;
 
     unsigned short idx = m_bodyHeads[0];
     while (idx != 0xffff) {
         Entry& e = m_entries[idx];
         if (command.m_type == e.m_eventType) {
-            e.m_signal.fire(input, command);
+            e.m_signal.fire(handleInput, command);
         }
         idx = m_entries[idx].m_next;
     }
@@ -2729,12 +2729,12 @@ void hknpEventDispatcher::exec(const hkCommand& command) {
         for (int i = 0; i < 2; ++i) {
             int bodyId = static_cast<int>(command.m_bodyIds[i]);
             if (static_cast<unsigned int>(bodyId) < m_bodyHeadsSize) {
-                input.m_bodyIndex = i;
+                handleInput.m_bodyIndex = i;
                 unsigned short bidx = m_bodyHeads[bodyId];
                 while (bidx != 0xffff) {
                     Entry& e = m_entries[bidx];
                     if (command.m_type == e.m_eventType) {
-                        e.m_signal.fire(input, command);
+                        e.m_signal.fire(handleInput, command);
                     }
                     bidx = m_entries[bidx].m_next;
                 }
@@ -2743,12 +2743,12 @@ void hknpEventDispatcher::exec(const hkCommand& command) {
     } else if ((unsigned short)(type - 11) <= 8) {
         int bodyId = static_cast<int>(command.m_bodyIds[0]);
         if (static_cast<unsigned int>(bodyId) < m_bodyHeadsSize) {
-            input.m_bodyIndex = 0;
+            handleInput.m_bodyIndex = 0;
             unsigned short bidx = m_bodyHeads[bodyId];
             while (bidx != 0xffff) {
                 Entry& e = m_entries[bidx];
                 if (command.m_type == e.m_eventType) {
-                    e.m_signal.fire(input, command);
+                    e.m_signal.fire(handleInput, command);
                 }
                 bidx = m_entries[bidx].m_next;
             }
@@ -2840,7 +2840,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(uint64_t* head, void* p0, void* p1)
 {
     uint64_t* link = head;
     *head &= ~(uint64_t)2;
@@ -2852,7 +2852,7 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(uint64
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;
@@ -2981,11 +2981,11 @@ public:
 
 // src: PC_PDB_2019 0x141774550
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

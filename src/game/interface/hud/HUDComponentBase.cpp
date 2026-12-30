@@ -33,9 +33,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDComponentBase_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDComponentBase_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -67,9 +67,9 @@ struct Visitor
 };
 
 // Queues items in state 1 or 2; always asks to continue.
-bool Visitor::HUDComponentBase_lambda_4b841932_operator_call(Item* const& item)
+bool Visitor::HUDComponentBase_lambda_4b841932_operator_call(Item* const& aHandle)
 {
-    Item* current = item;
+    Item* current = aHandle;
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = current->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -197,11 +197,11 @@ struct HUDComponentBase {
 };
 
 // src: reasoned name. Starts the timer for the duration from now.
-void HUDComponentBase::EnableWidgetDisplayMS(uint32_t duration)
+void HUDComponentBase::EnableWidgetDisplayMS(uint32_t arMilliSecondsToDelayUntilFadeOut)
 {
     bWidgetDisplayEnabled = false;
     FadeOutTimer_StartTime = appTimer_uiLastTime;
-    FadeOutTimer_EndTime = appTimer_uiLastTime + duration;
+    FadeOutTimer_EndTime = appTimer_uiLastTime + arMilliSecondsToDelayUntilFadeOut;
     FadeOutTimer_IsActive = true;
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplayMS
@@ -399,9 +399,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDComponentBase_lambda_0c82993f_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDComponentBase_lambda_0c82993f_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -419,9 +419,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDComponentBase_lambda_3961cbb6_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDComponentBase_lambda_3961cbb6_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -435,9 +435,9 @@ namespace ns_HUDComponentBase_lambda_59c1e923_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDComponentBase_lambda_59c1e923_operator_call(void*, void** handle)
+bool HUDComponentBase_lambda_59c1e923_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDComponentBase_lambda_59c1e923_operator_call
@@ -450,9 +450,9 @@ struct ResourceHandle;
 extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 bool BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(ResourceRegistry* registry, const ResourceHandle& handle);
 
-bool HUDComponentBase_lambda_59c1e923_helper_func_cdecl(const ResourceHandle& handle)
+bool HUDComponentBase_lambda_59c1e923_helper_func_cdecl(const ResourceHandle& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDComponentBase_lambda_59c1e923_helper_func_cdecl
@@ -464,10 +464,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDComponentBase_lambda_6622243a_operator_call(void* context, ManagedObject* const& object)
+bool HUDComponentBase_lambda_6622243a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

@@ -239,51 +239,51 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSGodRays::Load)
-bool BGSGodRays::Load(TESFile* file)
+bool BGSGodRays::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() == 0x9d) {
-        LoadForm(file);
-        ChunkID chunk = file->GetTESChunk();
+    if (apFile->GetTESForm() == 0x9d) {
+        LoadForm(apFile);
+        ChunkID chunk = apFile->GetTESChunk();
         while (chunk) {
             switch (chunk) {
             case CHUNK_OBND:
-                LoadBoundData(file);
+                LoadBoundData(apFile);
                 break;
             case CHUNK_EDID: {
                 FormTypeScope scope(0x62);
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
                 char* editorID = buffer.m_data;
-                file->GetChunkData(editorID, file->m_chunkSize);
+                apFile->GetChunkData(editorID, apFile->m_chunkSize);
                 SetFormEditorID(editorID);
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
                 scope.Restore();
                 break;
             }
             case CHUNK_VMAD:
-                LoadVMData(file);
+                LoadVMData(apFile);
                 break;
             case CHUNK_DATA:
-                file->GetChunkDataStructStream(Data);
+                apFile->GetChunkDataStructStream(Data);
                 break;
             case CHUNK_OBTE:
             case CHUNK_OBLT:
             case CHUNK_OBML: {
                 BGSObjectTemplate* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    objectTemplate->BGSMod_Template_Items_Load(file);
+                    objectTemplate->BGSMod_Template_Items_Load(apFile);
                 break;
             }
             case CHUNK_STCP:
-                LoadSoundTagComponent(file);
+                LoadSoundTagComponent(apFile);
                 break;
             case CHUNK_PTRN:
-                LoadPreviewTransform(file);
+                LoadPreviewTransform(apFile);
                 break;
             }
-            if (!file->NextChunk())
+            if (!apFile->NextChunk())
                 break;
-            chunk = file->GetTESChunk();
+            chunk = apFile->GetTESChunk();
         }
         return true;
     }
@@ -336,26 +336,26 @@ struct FormDataReader {
 };
 
 // src: RTTI BGSGodRays and the DATA subrecord layout
-void ReadGodRaysData(GodRaysData* data, FormDataReader* reader)
+void ReadGodRaysData(GodRaysData* data, FormDataReader* arStreamer)
 {
-    reader->Read(data->colorBack.red);
-    reader->Read(data->colorBack.green);
-    reader->Read(data->colorBack.blue);
-    reader->Read(data->colorFwd.red);
-    reader->Read(data->colorFwd.green);
-    reader->Read(data->colorFwd.blue);
-    reader->Read(data->intensity);
-    reader->Read(data->scatterAir);
-    reader->Read(data->scatterBack);
-    reader->Read(data->scatterFwd);
-    reader->Read(data->phaseBack);
-    if (reader->size >= 56) {
-        reader->Read(data->colorAir.red);
-        reader->Read(data->colorAir.green);
-        reader->Read(data->colorAir.blue);
+    arStreamer->Read(data->colorBack.red);
+    arStreamer->Read(data->colorBack.green);
+    arStreamer->Read(data->colorBack.blue);
+    arStreamer->Read(data->colorFwd.red);
+    arStreamer->Read(data->colorFwd.green);
+    arStreamer->Read(data->colorFwd.blue);
+    arStreamer->Read(data->intensity);
+    arStreamer->Read(data->scatterAir);
+    arStreamer->Read(data->scatterBack);
+    arStreamer->Read(data->scatterFwd);
+    arStreamer->Read(data->phaseBack);
+    if (arStreamer->size >= 56) {
+        arStreamer->Read(data->colorAir.red);
+        arStreamer->Read(data->colorAir.green);
+        arStreamer->Read(data->colorAir.blue);
     }
-    if (reader->size >= 60)
-        reader->Read(data->phaseFwd);
+    if (arStreamer->size >= 60)
+        arStreamer->Read(data->phaseFwd);
 }
 }   // namespace ns_BGSGodRays_GodRaysData_LoadFrom
 

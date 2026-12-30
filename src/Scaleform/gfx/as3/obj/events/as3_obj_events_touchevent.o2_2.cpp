@@ -402,9 +402,9 @@ struct Value { unsigned char unknown[0x10]; uint64_t value; };
     void verticalAccuracySet(const Value* source);
 };
 
-void GeolocationEvent::verticalAccuracySet(const Value* source)
+void GeolocationEvent::verticalAccuracySet(const Value* result)
 {
-    value = source->value;
+    value = result->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet
 

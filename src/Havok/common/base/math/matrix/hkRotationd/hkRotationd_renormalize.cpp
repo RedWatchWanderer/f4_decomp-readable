@@ -8,7 +8,7 @@
 // src: Havok SDK declaration
 void hkRotationd::renormalize()
 {
-    hkQuaterniond rotation;
-    rotation.setAndNormalize(*this);
-    set(rotation);
+    hkQuaterniond q;
+    q.setAndNormalize(*this);
+    set(q);
 }

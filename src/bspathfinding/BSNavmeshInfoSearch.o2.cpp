@@ -17,13 +17,13 @@ struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 void BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Makes room for `extra` more 8-byte items in a scrap-heap array (BSTArrayBase_SetAllocSize) when its capacity is too small.
-void AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator(Array* array, uint32_t extra)
+void AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator(Array* arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array->size + extra;
-    uint32_t capacity = array->capacity;
+    uint32_t needed = arArray->size + auiNumToAdd;
+    uint32_t capacity = arArray->capacity;
     if (needed > capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-        BSTArrayBase_SetAllocSize(array, functor, capacity, needed, 8);
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(arArray);
+        BSTArrayBase_SetAllocSize(arArray, functor, capacity, needed, 8);
     }
 }
 }   // namespace ns_AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator
@@ -56,7 +56,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSPathingDoor_176(SmallPointerArray* array, void* const& entry)
+uint32_t BSTArray_Add_BSPathingDoor_176(SmallPointerArray* array, void* const& aValue)
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
@@ -64,7 +64,7 @@ uint32_t BSTArray_Add_BSPathingDoor_176(SmallPointerArray* array, void* const& e
     if (index != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
+        new (entries + index) void*(aValue);
     }
     return index;
 }

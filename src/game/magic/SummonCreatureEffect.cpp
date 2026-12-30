@@ -42,10 +42,10 @@ namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SummonCreatureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call
@@ -57,10 +57,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SummonCreatureEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -189,13 +189,13 @@ struct Created;
 Created* SummonCreatureEffect_ctor(void* memory, Owner* owner, Source* source, Settings* settings) throw();
 
 // Creates the object in allocation context 0x5c.
-Created* SummonCreatureEffect_Instantiate(Owner* owner, Source* source, Settings* settings)
+Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, Settings* apEffect)
 {
     AllocationContextScope scope(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xc8, 0, false);
-    return memory ? SummonCreatureEffect_ctor(memory, owner, source, settings) : 0;
+    return memory ? SummonCreatureEffect_ctor(memory, apCaster, apSpell, apEffect) : 0;
 }
 }   // namespace ns_SummonCreatureEffect_Instantiate
 
@@ -314,15 +314,15 @@ void SummonCreatureEffect_Finish(__int64 self)
     v1020 = (unsigned int)(*(int*)((char*)(v1004) + 176));
     {
         int v_lh0;
-        __int64 v_lh1;
+        __int64 spsummonedCreature;
         __int64 v1021;
         __int64 v1022;
-        v1021 = (__int64)((__int64)&v_lh1);
+        v1021 = (__int64)((__int64)&spsummonedCreature);
         v1022 = (__int64)((__int64)&v_lh0);
         v_lh0 = (int)(v1020);
-        v_lh1 = (__int64)((__int64)0);
+        spsummonedCreature = (__int64)((__int64)0);
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((__int64)(v1022), (__int64)(v1021));
-        v1036 = (__int64)(v_lh1);
+        v1036 = (__int64)(spsummonedCreature);
     }
     if (v1036 != (__int64)0) {
         if (v1019 != (__int64)0) {
@@ -708,7 +708,7 @@ void* ProcessLists_AddTempEffect(void*, void*);
 
 void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Object3* tmp;
+    Object3* spsummonedCreature;
     int tmp2;
     int tmp3;
     Object6* value18;
@@ -739,8 +739,8 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     }
     tmp2 = apThis->hSummonedCreature_iBits;
     value5 = apThis->hSummonedCreature_iBits;
-    tmp = 0;
-    result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
+    spsummonedCreature = 0;
+    result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
     void* value17;
     if (apThis->spSummonVisual_m_pObject != 0)
     {
@@ -750,24 +750,24 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
         {
             apThis->bSummonVisualPlaced = 0;
         }
-        if (tmp == 0)
+        if (spsummonedCreature == 0)
         {
             return;
         }
-        if (tmp->m300 == 0)
+        if (spsummonedCreature->m300 == 0)
         {
-            value18 = (Object6*)tmp;
+            value18 = (Object6*)spsummonedCreature;
             goto L_ed;
         }
         Object5* value12;
         if (value4 != 0 && (value4->m28 & 0x3ff) == 0)
         {
             tmp3 = BSUntypedPointerHandle_21_5_hNull;
-            value12 = (Object5*)tmp;
+            value12 = (Object5*)spsummonedCreature;
         }
         else
         {
-            value9 = tmp;
+            value9 = spsummonedCreature;
             result6 = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, value4);
             value12 = (Object5*)value9;
         }
@@ -776,12 +776,12 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     }
     else
     {
-        if (tmp == 0)
+        if (spsummonedCreature == 0)
         {
             return;
         }
-        value14 = tmp;
-        result8 = Actor_InitCommandedActor(tmp, value4, apThis);
+        value14 = spsummonedCreature;
+        result8 = Actor_InitCommandedActor(spsummonedCreature, value4, apThis);
         value17 = value14;
     }
     value18 = (Object6*)value17;
@@ -823,9 +823,9 @@ public:
     void DoSummon();   // summons
 };
 
-void SummonCreatureEffect::HandleEvent(const BSFixedString& event)
+void SummonCreatureEffect::HandleEvent(const BSFixedString& arEvent)
 {
-    if (event == PlaceActorTagC)
+    if (arEvent == PlaceActorTagC)
         DoSummon();
 }
 }   // namespace ns_SummonCreatureEffect_HandleEvent
@@ -938,10 +938,10 @@ struct SummonPlacementEffect
     SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point, ActiveEffectReferenceEffectController& controller);
 };
 
-SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point,
-                                                          ActiveEffectReferenceEffectController& controller)
+SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& arLocation,
+                                                          ActiveEffectReferenceEffectController& arController)
 {
-    this->SummonPlacementEffect::SummonPlacementEffect(point, &controller);
+    this->SummonPlacementEffect::SummonPlacementEffect(arLocation, &arController);
     return this;
 }
 }   // namespace ns_SummonPlacementEffect_ctor_NiPoint3
@@ -1987,11 +1987,11 @@ inline NiAVObject* GetNode(NodeOwner* owner) {
 }
 
 // Updates owner's node, then hands it with target to the manager.
-void AttachPlacementVisual(NodeOwner* owner, void* target) {
-    if (owner && target) {
-        NiUpdateData data;
-        NiAVObject_Update(GetNode(owner), data);
-        TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, GetNode(owner), target, true, false);
+void AttachPlacementVisual(NodeOwner* apVisual, void* apParentNode) {
+    if (apVisual && apParentNode) {
+        NiUpdateData updateData;
+        NiAVObject_Update(GetNode(apVisual), updateData);
+        TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, GetNode(apVisual), apParentNode, true, false);
     }
 }
 }   // namespace ns_AttachPlacementVisual
@@ -2001,10 +2001,10 @@ namespace ns_SummonCreatureEffect_lambda_b22b85ad_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SummonCreatureEffect_lambda_b22b85ad_operator_call(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_b22b85ad_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_b22b85ad_operator_call
@@ -2014,10 +2014,10 @@ namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool SummonCreatureEffect_lambda_edbebc45_operator_call(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_edbebc45_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call
@@ -2040,10 +2040,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SummonCreatureEffect_lambda_754e3c5e_operator_call(void* context, ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_754e3c5e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2060,10 +2060,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl(ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2079,9 +2079,9 @@ namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SummonCreatureEffect_lambda_f69d6173_operator_call(void*, void** handle)
+bool SummonCreatureEffect_lambda_f69d6173_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call
@@ -2103,10 +2103,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SummonCreatureEffect_lambda_71689667_operator_call(void* context, ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_71689667_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2123,10 +2123,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SummonCreatureEffect_lambda_71689667_helper_func_cdecl(ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_71689667_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2199,9 +2199,9 @@ struct Functor
     }
 };
 
-uint32_t SummonCreatureEffect_lambda_2a6320d0_operator_call(Functor* self, Form** form)
+uint32_t SummonCreatureEffect_lambda_2a6320d0_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call
 
@@ -2690,10 +2690,10 @@ struct Object {
     void NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* a_object);
 };
 
-void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* a_object)
+void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_SummonPlacementEffect_Release

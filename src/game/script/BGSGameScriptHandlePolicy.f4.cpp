@@ -416,18 +416,18 @@ namespace GameScript {
 }
 
 // src: PC_PDB_2019 0x1412e27a0
-uint64_t GameScript::HandlePolicy::GetSaveRemappedHandle(uint64_t handle) const
+uint64_t GameScript::HandlePolicy::GetSaveRemappedHandle(uint64_t aSaveHandle) const
 {
     uint64_t remappedHandle = EmptyHandle();
-    if (static_cast<uint32_t>(handle >> 48) == 0) {
+    if (static_cast<uint32_t>(aSaveHandle >> 48) == 0) {
         unsigned int remappedFormID = 0;
         bool found;
         {
             BSAutoLock<BSSpinLock> guard(saveRemapLock);
-            found = saveRemap.GetAt(static_cast<unsigned int>(handle), remappedFormID);
+            found = saveRemap.GetAt(static_cast<unsigned int>(aSaveHandle), remappedFormID);
         }
         if (found)
-            remappedHandle = (static_cast<uint64_t>(static_cast<uint16_t>(handle >> 32)) << 32) | remappedFormID;
+            remappedHandle = (static_cast<uint64_t>(static_cast<uint16_t>(aSaveHandle >> 32)) << 32) | remappedFormID;
     }
     return remappedHandle;
 }
@@ -1476,17 +1476,17 @@ namespace GameScript
                 arpInWorldREFR = static_cast<TESObjectREFR*>(GetObjectForHandle(0x40, ahCObj));
                 if (arpInWorldREFR)
                 {
-                    NiPointer<TESObjectREFR> spContainer(GetSmartPointer(arpInWorldREFR->pExtraList->GetContainerReferenceHandle()));
-                    if (spContainer)
+                    NiPointer<TESObjectREFR> spcontainer(GetSmartPointer(arpInWorldREFR->pExtraList->GetContainerReferenceHandle()));
+                    if (spcontainer)
                     {
-                        const BGSInventoryItem* pItem = spContainer->GetInventoryItem(arpInWorldREFR->GetObjectReference());
+                        const BGSInventoryItem* pItem = spcontainer->GetInventoryItem(arpInWorldREFR->GetObjectReference());
                         if (pItem)
                         {
-                            FindUniqueIDVisitor kVisitor = { arpInWorldREFR, BSContainer::Continue, 0 };
-                            pItem->ForEachExtraList(kVisitor);
-                            arusUniqueID = kVisitor.usUniqueID;
+                            FindUniqueIDVisitor findFunctor = { arpInWorldREFR, BSContainer::Continue, 0 };
+                            pItem->ForEachExtraList(findFunctor);
+                            arusUniqueID = findFunctor.usUniqueID;
                             if (arusUniqueID)
-                                arpContainer = spContainer;
+                                arpContainer = spcontainer;
                         }
                     }
                 }
@@ -3050,17 +3050,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_FindBaseObjVisitor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_FindBaseObjVisitor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_2cbcd039(manager, &pair);
         }
     }
@@ -3108,17 +3108,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_FindRefrObjVisitor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_FindRefrObjVisitor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_3c69f32d(manager, &pair);
         }
     }
@@ -3283,12 +3283,12 @@ struct Stack {
     ExtraDataList* spExtra;
 };
 
-extern "C" bool GameScript_AddUniqueIDVisitor_CompareData(AddUniqueIDVisitor* self, Stack* arg) {
+extern "C" bool GameScript_AddUniqueIDVisitor_CompareData(AddUniqueIDVisitor* self, Stack* akStack) {
     bool result = false;
     if (self->bSuccess == 0) {
-        SmartPtr ref = arg->spExtra->GetOriginalReferenceHandle().get();
-        if (ref.ptr) {
-            if (ref.ptr->formID == self->pRefr->formID) {
+        SmartPtr sprefInWorld = akStack->spExtra->GetOriginalReferenceHandle().get();
+        if (sprefInWorld.ptr) {
+            if (sprefInWorld.ptr->formID == self->pRefr->formID) {
                 result = true;
             }
         }

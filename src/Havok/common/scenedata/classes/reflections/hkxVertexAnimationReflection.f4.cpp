@@ -28,9 +28,9 @@ public:
     hkxVertexBuffer vertexBuffer;
 };
 
-void finishLoadedObjecthkxVertexAnimation(void* object, int finishing)
+void finishLoadedObjecthkxVertexAnimation(void* p, int finishing)
 {
-    if (object == nullptr)
+    if (p == nullptr)
         return;
-    new (object) hkxVertexAnimation(hkFinishLoadedObjectFlag(finishing));
+    new (p) hkxVertexAnimation(hkFinishLoadedObjectFlag(finishing));
 }

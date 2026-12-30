@@ -575,13 +575,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x1414b1680
-void hknpMaterialLibrary::updateEntry(hknpMaterialId id, const hknpMaterial& material)
+void hknpMaterialLibrary::updateEntry(hknpMaterialId id, const hknpMaterial& inMaterial)
 {
-    hknpMaterial newMaterial(material);
-    newMaterial.synchronizeFlags();
+    hknpMaterial material(inMaterial);
+    material.synchronizeFlags();
 
     hknpMaterial& entry = m_entries[id.m_value];
-    const char* newName = newMaterial.m_name.cString();
+    const char* newName = material.m_name.cString();
     const char* oldName = entry.m_name.cString();
     int nameDiff;
     if (oldName != 0)
@@ -593,9 +593,9 @@ void hknpMaterialLibrary::updateEntry(hknpMaterialId id, const hknpMaterial& mat
         nameDiff = (newName != 0) ? -1 : 0;
     }
 
-    if (nameDiff != 0 || hkString_memCmp(&entry.unk08, &newMaterial.unk08, 0x40) != 0)
+    if (nameDiff != 0 || hkString_memCmp(&entry.unk08, &material.unk08, 0x40) != 0)
     {
-        m_entries[id.m_value] = newMaterial;
+        m_entries[id.m_value] = material;
         m_entryModifiedSignal.fire(id);
     }
 }

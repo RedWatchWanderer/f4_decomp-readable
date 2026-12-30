@@ -140,23 +140,23 @@ private:
 void hkbEvaluateHandleModifier::modify(const hkbContext &context, hkbGeneratorOutput &inOut) {
   hkbHandle *handle = m_handle;
   if (handle && (handle->m_rigidBody || handle->m_character)) {
-    hkTransformf worldFromHandle;
+    hkTransformf worldFromFrame;
     if (m_handle->m_rigidBody && m_extrapolationTimeStep > 0.0f) {
-      handle->getExtrapolatedWorldFromHandle(context.getPhysicsInterface(), worldFromHandle,
+      handle->getExtrapolatedWorldFromHandle(context.getPhysicsInterface(), worldFromFrame,
                                              m_extrapolationTimeStep);
     } else if (handle->m_character == context.m_character && inOut.m_tracks->m_numTracks > 2 &&
                !(inOut.m_tracks->m_trackHeaders[2].m_flags & 0x10)) {
       hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> characterOutputs;
       characterOutputs.insert(handle->m_character, &inOut);
-      m_handle->getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromHandle, &characterOutputs);
+      m_handle->getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromFrame, &characterOutputs);
     } else {
-      handle->getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromHandle, 0);
+      handle->getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromFrame, 0);
     }
     if (m_handleChangeMode == 0) {
       m_smoothlyChangingHandles = false;
       clearOldHandle();
-      m_handlePositionOut = worldFromHandle.getTranslation();
-      m_handleRotationOut.set(worldFromHandle.getRotation());
+      m_handlePositionOut = worldFromFrame.getTranslation();
+      m_handleRotationOut.set(worldFromFrame.getRotation());
     } else {
       hkbHandle *oldHandle = &m_oldHandle;
       if (!oldHandle->m_rigidBody && !oldHandle->m_character) {
@@ -164,26 +164,26 @@ void hkbEvaluateHandleModifier::modify(const hkbContext &context, hkbGeneratorOu
       }
       bool same = hkbHandle::areHandlesSame(*oldHandle, *m_handle);
       if (same && !m_smoothlyChangingHandles) {
-        m_handlePositionOut = worldFromHandle.getTranslation();
-        m_handleRotationOut.set(worldFromHandle.getRotation());
+        m_handlePositionOut = worldFromFrame.getTranslation();
+        m_handleRotationOut.set(worldFromFrame.getRotation());
       } else {
         hkVector4f diff;
-        diff.setSub(worldFromHandle.getTranslation(), m_oldHandlePosition);
+        diff.setSub(worldFromFrame.getTranslation(), m_oldHandlePosition);
         float len = diff.length<3>().getReal();
         float maxStep = m_timeSinceLastModify * m_handleChangeSpeed;
         float step = hkMath::min2(maxStep, len);
         if (hkMath::equal(len, step, 1e-3f)) {
-          m_handlePositionOut = worldFromHandle.getTranslation();
-          m_handleRotationOut.set(worldFromHandle.getRotation());
+          m_handlePositionOut = worldFromFrame.getTranslation();
+          m_handleRotationOut.set(worldFromFrame.getRotation());
           m_smoothlyChangingHandles = false;
         } else {
           hkVector4f dir = diff;
           dir.normalize<3>();
           m_handlePositionOut.setAddMul(m_oldHandlePosition, dir, hkSimdFloat32(step));
-          hkQuaternionf target;
-          target.set(worldFromHandle.getRotation());
+          hkQuaternionf newHandleRotation;
+          newHandleRotation.set(worldFromFrame.getRotation());
           hkSimdFloat32 t = hkSimdFloat32(step / len);
-          m_handleRotationOut.setSlerp(m_oldHandleRotation, target, t);
+          m_handleRotationOut.setSlerp(m_oldHandleRotation, newHandleRotation, t);
           m_smoothlyChangingHandles = true;
         }
         if (!same) {

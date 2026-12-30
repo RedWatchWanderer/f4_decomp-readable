@@ -21,14 +21,14 @@ struct Object
 
 extern unsigned char hknpMaterialLibrary_vftable[];
 
-void finishLoadedObjecthknpMaterialLibrary(Object* apArg1)
+void finishLoadedObjecthknpMaterialLibrary(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = hknpMaterialLibrary_vftable;
-        apArg1->m10 = 0;
-        apArg1->m18 = 0;
-        apArg1->m20 = 0;
+        p->m0 = hknpMaterialLibrary_vftable;
+        p->m10 = 0;
+        p->m18 = 0;
+        p->m20 = 0;
     }
 }
 }   // namespace ns_finishLoadedObjecthknpMaterialLibrary
@@ -44,9 +44,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaterialLibrary(Object* apArg1)
+void cleanupLoadedObjecthknpMaterialLibrary(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaterialLibrary
 

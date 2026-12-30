@@ -341,16 +341,16 @@ public:
 extern UnknownCopy* pPlayer_2;
 
 // Collects what the key's entry holds into a small array and hands it to the object at pPlayer_2.
-void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsigned int value)
+void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsigned int auiDropAmount)
 {
     InventoryUserUIInterfaceEntry* key = this;
     int32_t first;
     int32_t second;
     BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
     if (entry) {
-        Unknown_Array array;
+        Unknown_Array stackDataA;
         Unknown_Collector collector;
-        collector.array = &array;
+        collector.array = &stackDataA;
         BGSInventoryItem* found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
         if (found) {
             first = 0;
@@ -365,7 +365,7 @@ void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsig
         BGSObjectInstance built;
         BGSObjectInstance_ctor_TESForm(&built, entry->pObject, 0);
         uint32_t result;
-        pPlayer_2->Unk758(&result, &built, &array, value, nullptr, nullptr);
+        pPlayer_2->Unk758(&result, &built, &stackDataA, auiDropAmount, nullptr, nullptr);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_DropItem
@@ -597,10 +597,10 @@ ForEachResult Unknown::InventoryUserUIInterface_lambda_35531029_operator_call(co
     if (!found) {
         const BGSInventoryItem& rItem = item;
         if (IsValidStack(rItem, index)) {
-            Unknown_Entry newEntry;
-            newEntry.first = &arStack;
-            newEntry.second.Add(index);
-            entries.Add(newEntry);
+            Unknown_Entry newEntryInfo;
+            newEntryInfo.first = &arStack;
+            newEntryInfo.second.Add(index);
+            entries.Add(newEntryInfo);
         }
     }    ++index;
     return FOR_EACH_CONTINUE;

@@ -136,8 +136,8 @@ void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         if (local && 0.0f != local->fValue) {
             if (IsReferenceVariable(local->uiID)) {
                 const uint32_t formID = *(uint32_t*)&local->fValue;
-                const uint32_t id = local->uiID | 0x80000000;
-                apSaveGameBuffer->Write(id);
+                const uint32_t ivarID = local->uiID | 0x80000000;
+                apSaveGameBuffer->Write(ivarID);
                 apSaveGameBuffer->SaveFormID(formID, 0);
             } else {
                 apSaveGameBuffer->Write(local->uiID);
@@ -147,10 +147,10 @@ void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         }
     }
     apSaveGameBuffer->SaveVariableSizedValue(count, position);
-    const bool hasEffectData = m_pScriptEffectData != 0;
-    apSaveGameBuffer->Write(hasEffectData);
-    if (hasEffectData)
+    const bool bhasScriptEffectData = m_pScriptEffectData != 0;
+    apSaveGameBuffer->Write(bhasScriptEffectData);
+    if (bhasScriptEffectData)
         apSaveGameBuffer->SaveDataEndian(m_pScriptEffectData, sizeof(SCRIPT_EFFECT_DATA), 1, 0);
-    const bool actionFlag = GetActionFlag(0, 0x1000);
-    apSaveGameBuffer->Write(actionFlag);
+    const bool bonLoadFlagSet = GetActionFlag(0, 0x1000);
+    apSaveGameBuffer->Write(bonLoadFlagSet);
 }

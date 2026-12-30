@@ -29,7 +29,7 @@ struct NiIntersector
 
 extern unsigned char NiIntersector_vftable[];
 
-NiIntersector* NiIntersector_ctor(NiIntersector* apArg1, float apArg2, float apArg3, float apArg4, int apArg5)
+NiIntersector* NiIntersector_ctor(NiIntersector* apArg1, float fMaxTime, float fDerivativeTimeStep, float fPseudodistanceThreshold, int iMaxIterations)
 {
     apArg1->m0 = NiIntersector_vftable;
     (&apArg1->m_kContactPoint_x)[0] = 0x7f7fffff;
@@ -38,13 +38,13 @@ NiIntersector* NiIntersector_ctor(NiIntersector* apArg1, float apArg2, float apA
     apArg1->m_kContactNormal_x = 0x7f7fffff;
     apArg1->m_kContactNormal_y = 0x7f7fffff;
     apArg1->m_kContactNormal_z = 0x7f7fffff;
-    (&apArg1->m_iMaxIterations)[0] = apArg5;
-    apArg1->m_fInvDerivativeTimeStep = 1.0f / apArg3;
-    apArg1->m_fMaxTime = apArg2;
-    apArg1->m_fDerivativeTimeStep = apArg3;
+    (&apArg1->m_iMaxIterations)[0] = iMaxIterations;
+    apArg1->m_fInvDerivativeTimeStep = 1.0f / fDerivativeTimeStep;
+    apArg1->m_fMaxTime = fMaxTime;
+    apArg1->m_fDerivativeTimeStep = fDerivativeTimeStep;
     apArg1->m_eIntersectionType = 0;
     apArg1->m_fContactTime = 0x7f7fffff;
-    apArg1->m_fPseudodistanceThreshold = apArg4;
+    apArg1->m_fPseudodistanceThreshold = fPseudodistanceThreshold;
     return apArg1;
 }
 }   // namespace ns_NiIntersector_ctor

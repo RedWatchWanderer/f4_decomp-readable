@@ -24,10 +24,10 @@ extern __m128 coeff0_hkbUtils;
 
 // Four-lane arcsine: polynomial on |x| <= 0.5, half-angle identity above it.
 // src: Havok 2014.1.0 SDK (hkSseMathFuncs.inl, quadAsin)
-__m128 hkMath_quadAsin_hkbUtils(const __m128* input) {
-    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
+__m128 hkMath_quadAsin_hkbUtils(const __m128* xx) {
+    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *xx);
     a = _mm_min_ps(hkMath_hkSse_floatOne, a);
-    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *input);
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *xx);
 
     __m128 lessLimit = _mm_cmplt_ps(a, linearLimit_hkbUtils);
 
@@ -171,13 +171,13 @@ uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, ui
         uint32_t value2;
         uint32_t value3;
     };
-    LocalHelperState1 localState1;
-    localState1.value3 = 0xffffffffu;
-    localState1.value1 = static_cast<uint64_t>(0);
-    localState1.value2 = 0;
-    hkbUtils_collectNodesLeafFirstInternal(rootNode, behavior, flags, nodeInfo, reinterpret_cast<uintptr_t>(&localState1));
-    hkMapBase_clearAndDeallocate_uint64(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc));
-    const uint64_t callResult3 = hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&localState1));
+    LocalHelperState1 nodeToIndexMap;
+    nodeToIndexMap.value3 = 0xffffffffu;
+    nodeToIndexMap.value1 = static_cast<uint64_t>(0);
+    nodeToIndexMap.value2 = 0;
+    hkbUtils_collectNodesLeafFirstInternal(rootNode, behavior, flags, nodeInfo, reinterpret_cast<uintptr_t>(&nodeToIndexMap));
+    hkMapBase_clearAndDeallocate_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc));
+    const uint64_t callResult3 = hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap));
     return callResult3;
 }
 }   // namespace ns_hkbUtils_collectNodesLeafFirst
@@ -560,9 +560,9 @@ struct hkMemoryRouter {
 };
 
 
-hkbEvent* hkAllocateStack_hkbEvent(int numElems) {
+hkbEvent* hkAllocateStack_hkbEvent(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(hkbEvent)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(hkbEvent)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -597,16 +597,16 @@ void hkLifoAllocator_slowBlockFree(ScrapHeap883770* a_heap, void* a_block, int a
 
 // Frees a scrap block of a_count 24-byte elements: when it is the newest block on the thread's scrap stack, the top
 // just moves back down to it; otherwise the heap's general free takes it.
-void hkDeallocateStack_hkbEvent(void* a_block, int a_count)
+void hkDeallocateStack_hkbEvent(void* ptr, int n)
 {
-	int size = (a_count * 24 + 0x7f) & ~0x7f;
+	int size = (n * 24 + 0x7f) & ~0x7f;
 	ScrapHeap883770* heap = static_cast<ScrapHeap883770*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 	int aligned = (size + 0xf) & ~0xf;
-	if (size <= heap->m_limit && static_cast<char*>(a_block) + aligned == heap->m_top && heap->m_floor != a_block) {
-		heap->m_top = static_cast<char*>(a_block);
+	if (size <= heap->m_limit && static_cast<char*>(ptr) + aligned == heap->m_top && heap->m_floor != ptr) {
+		heap->m_top = static_cast<char*>(ptr);
 		return;
 	}
-	hkLifoAllocator_slowBlockFree(heap, a_block, aligned);
+	hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hkbEvent
 
@@ -657,11 +657,11 @@ struct LocalBuffer
     LocalBuffer* hkLocalBuffer_hkbEvent_ctor(int count);
 };
 
-LocalBuffer* LocalBuffer::hkLocalBuffer_hkbEvent_ctor(int count)
+LocalBuffer* LocalBuffer::hkLocalBuffer_hkbEvent_ctor(int capacity)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data = static_cast<hkbEvent*>(router->stack.BlockAlloc(count * static_cast<int>(sizeof(hkbEvent))));
-    size = count;
+    data = static_cast<hkbEvent*>(router->stack.BlockAlloc(capacity * static_cast<int>(sizeof(hkbEvent))));
+    size = capacity;
     return this;
 }
 }   // namespace ns_hkLocalBuffer_hkbEvent_ctor
@@ -697,9 +697,9 @@ struct hkMapUser : public hkMap64
     hkMapUser* hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numElements);
 };
 
-hkMapUser* hkMapUser::hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numElements)
+hkMapUser* hkMapUser::hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numKeys)
 {
-    int size = getSizeInBytesFor(numElements);
+    int size = getSizeInBytesFor(numKeys);
     sizeInBytes = size;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = (size + 127) & ~127;
@@ -888,11 +888,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -918,15 +918,15 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack(Array* array, const NodeBehaviorPair* source)
+void hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack(Array* array, const NodeBehaviorPair* e)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, array, sizeof(NodeBehaviorPair));
     NodeBehaviorPair* entry = array->entries + array->count;
     if (entry != nullptr)
     {
-        entry->m_nodeTemplate = source->m_nodeTemplate;
-        entry->m_behavior = source->m_behavior;
+        entry->m_nodeTemplate = e->m_nodeTemplate;
+        entry->m_behavior = e->m_behavior;
     }
     array->count++;
 }
@@ -967,10 +967,10 @@ public:
 
 // Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArray<short, hkContainerHeapAllocator>::reserveExactly(int n)
+hkResult hkArray<short, hkContainerHeapAllocator>::reserveExactly(int size)
 {
-    if (getCapacity() < n) {
-        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(short));
+    if (getCapacity() < size) {
+        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, size, sizeof(short));
     }
     return HK_SUCCESS;
 }

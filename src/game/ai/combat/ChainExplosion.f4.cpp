@@ -388,10 +388,10 @@ ChainExplosion::ProcessEvent(const BeamProjectileImpactEvent &arEvt,
   apSrc->UnregisterSink(this);
 
   BSPointerHandle<Actor> hTarget = hCurrentTarget;
-  NiPointer<Actor> spTarget;
+  NiPointer<Actor> sptarget;
   BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-      hTarget, spTarget);
-  if (spTarget) {
+      hTarget, sptarget);
+  if (sptarget) {
     ChainToNextTarget();
   }
   return BSEventNotifyControl_Continue;

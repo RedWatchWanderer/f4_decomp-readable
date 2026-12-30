@@ -122,11 +122,11 @@ void* hknpHybridBroadPhaseTaskContext_ctor(void*);
 void hknpHybridBroadPhaseTaskContext_buildTaskGraph(void*, void*, void*, void*, void*, void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int, void*, void*, void*);
 
-void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
+void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* world, void* simulationContext, void* newPairsStream, void* taskGraphOut)
 {
     if (apArg1->m98 == 0)
     {
-        Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, apArg3, apArg4));
+        Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, world, simulationContext));
         void* result2 = result->m58->vf1(0x100);
         void* value4 = result2;
         if (result2 != 0)
@@ -136,7 +136,7 @@ void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* ap
         }
         apArg1->m98 = value4;
     }
-    hknpHybridBroadPhaseTaskContext_buildTaskGraph(apArg1->m98, apArg2, apArg3, apArg4, apArg5, apArg6);
+    hknpHybridBroadPhaseTaskContext_buildTaskGraph(apArg1->m98, apArg2, world, simulationContext, newPairsStream, taskGraphOut);
     return apArg2;
 }
 }   // namespace ns_hknpHybridBroadPhase_buildTaskGraph

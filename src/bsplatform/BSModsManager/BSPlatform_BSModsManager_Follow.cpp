@@ -75,12 +75,12 @@ public:
 
 // Dispatches Follow synchronously via FollowAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257f880
-BNetResult BSModsManager::Follow(const char* apId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::Follow(const char* apContentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = FollowAsync(apId, std::bind(&BSModsManager::FollowSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = FollowAsync(apContentId, std::bind(&BSModsManager::FollowSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

@@ -178,14 +178,14 @@ public:
     void scaleToMass(const hkSimdFloat32& scale);
 };
 
-void hkMassProperties::scaleToMass(const hkSimdFloat32& scale)
+void hkMassProperties::scaleToMass(const hkSimdFloat32& newMass)
 {
     __m128 mass = _mm_load_ss(&this->mass);
-    __m128 normalized = _mm_div_ps(scale.value, _mm_shuffle_ps(mass, mass, 0));
-    this->mass = _mm_cvtss_f32(scale.value);
-    hkSimdFloat32 factor;
-    factor.value = normalized;
-    inertia.mul(factor);
+    __m128 normalized = _mm_div_ps(newMass.value, _mm_shuffle_ps(mass, mass, 0));
+    this->mass = _mm_cvtss_f32(newMass.value);
+    hkSimdFloat32 f;
+    f.value = normalized;
+    inertia.mul(f);
 }
 }   // namespace ns_hkMassProperties_scaleToMass
 
@@ -291,10 +291,10 @@ hkResult hkInertiaTensorComputer::computeBoxVolumeMassProperties(const hkVector4
 {
     result.m_mass = mass;
     result.m_centerOfMass.setZero();
-    hkVector4f diagInertia;
-    diagInertia.setZero();
-    hkResult res = computeBoxVolumeMassPropertiesDiagonalized(halfExtents, mass, diagInertia, result.m_volume);
-    result.m_inertiaTensor.setDiagonal(diagInertia);
+    hkVector4f diag;
+    diag.setZero();
+    hkResult res = computeBoxVolumeMassPropertiesDiagonalized(halfExtents, mass, diag, result.m_volume);
+    result.m_inertiaTensor.setDiagonal(diag);
     return res;
 }
 }   // namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassProperties
@@ -551,8 +551,8 @@ hkResult hkInertiaTensorComputer::computeBoxSurfaceMassProperties(
     const hkVector4f& halfExtents, float mass, float surfaceThickness, hkMassProperties& result)
 {
     const __m128 zero = _mm_setzero_ps();
-    __m128 massSimd = _mm_set1_ps(mass);
-    if (!_mm_ucomigt_ss(massSimd, zero))
+    __m128 m = _mm_set1_ps(mass);
+    if (!_mm_ucomigt_ss(m, zero))
         return hkResult(HK_FAILURE);
 
     const __m128 thicknessSimd = _mm_set1_ps(surfaceThickness);
@@ -562,16 +562,9 @@ hkResult hkInertiaTensorComputer::computeBoxSurfaceMassProperties(
     if (_mm_movemask_ps(_mm_cmple_ps(thicknessSimd, zero)) != 0)
         return hkResult(HK_FAILURE);
 
-    hkMassProperties resultSmall;
     hkMassProperties resultBig;
+    hkMassProperties resultSmall;
     hkVector4f halfExtentsSmall;
-
-    resultSmall.m_volume = 0.0f;
-    resultSmall.m_mass = 0.0f;
-    resultSmall.m_centerOfMass.m_quad = zero;
-    resultSmall.m_inertiaTensor.m_col0.m_quad = zero;
-    resultSmall.m_inertiaTensor.m_col1.m_quad = zero;
-    resultSmall.m_inertiaTensor.m_col2.m_quad = zero;
 
     resultBig.m_volume = 0.0f;
     resultBig.m_mass = 0.0f;
@@ -579,6 +572,13 @@ hkResult hkInertiaTensorComputer::computeBoxSurfaceMassProperties(
     resultBig.m_inertiaTensor.m_col0.m_quad = zero;
     resultBig.m_inertiaTensor.m_col1.m_quad = zero;
     resultBig.m_inertiaTensor.m_col2.m_quad = zero;
+
+    resultSmall.m_volume = 0.0f;
+    resultSmall.m_mass = 0.0f;
+    resultSmall.m_centerOfMass.m_quad = zero;
+    resultSmall.m_inertiaTensor.m_col0.m_quad = zero;
+    resultSmall.m_inertiaTensor.m_col1.m_quad = zero;
+    resultSmall.m_inertiaTensor.m_col2.m_quad = zero;
 
     const __m128 heX = _mm_shuffle_ps(he, he, 0);
     const __m128 heY = _mm_shuffle_ps(he, he, 0x55);
@@ -592,26 +592,26 @@ hkResult hkInertiaTensorComputer::computeBoxSurfaceMassProperties(
     const __m128 bigVolume = _mm_mul_ps(_mm_mul_ps(_mm_mul_ps(heX, heY), heZ), g_vectorfConstants_10_m128_f32_0);
     const __m128 smallVolume = _mm_mul_ps(_mm_mul_ps(_mm_mul_ps(smallX, smallY), smallZ), g_vectorfConstants_10_m128_f32_0);
 
-    if (computeBoxVolumeMassProperties(halfExtents, _mm_cvtss_f32(bigVolume), resultSmall).m_enum == HK_FAILURE)
+    if (computeBoxVolumeMassProperties(halfExtents, _mm_cvtss_f32(bigVolume), resultBig).m_enum == HK_FAILURE)
         return hkResult(HK_FAILURE);
 
-    if (computeBoxVolumeMassProperties(halfExtentsSmall, _mm_cvtss_f32(smallVolume), resultBig).m_enum == HK_FAILURE)
+    if (computeBoxVolumeMassProperties(halfExtentsSmall, _mm_cvtss_f32(smallVolume), resultSmall).m_enum == HK_FAILURE)
         return hkResult(HK_FAILURE);
 
     _mm_store_ps(reinterpret_cast<float*>(&result.m_centerOfMass), zero);
-    result.m_inertiaTensor.m_col0.m_quad = resultSmall.m_inertiaTensor.m_col0.m_quad;
-    result.m_inertiaTensor.m_col1.m_quad = resultSmall.m_inertiaTensor.m_col1.m_quad;
-    result.m_inertiaTensor.m_col2.m_quad = resultSmall.m_inertiaTensor.m_col2.m_quad;
-    hkMatrix3f_sub(&result.m_inertiaTensor, &resultBig.m_inertiaTensor);
+    result.m_inertiaTensor.m_col0.m_quad = resultBig.m_inertiaTensor.m_col0.m_quad;
+    result.m_inertiaTensor.m_col1.m_quad = resultBig.m_inertiaTensor.m_col1.m_quad;
+    result.m_inertiaTensor.m_col2.m_quad = resultBig.m_inertiaTensor.m_col2.m_quad;
+    hkMatrix3f_sub(&result.m_inertiaTensor, &resultSmall.m_inertiaTensor);
 
-    result.m_mass = resultSmall.m_mass - resultBig.m_mass;
-    result.m_volume = resultSmall.m_volume - resultBig.m_volume;
+    result.m_mass = resultBig.m_mass - resultSmall.m_mass;
+    result.m_volume = resultBig.m_volume - resultSmall.m_volume;
 
     const __m128 massDelta = _mm_sub_ps(bigVolume, smallVolume);
-    massSimd = _mm_div_ps(massSimd, massDelta);
+    m = _mm_div_ps(m, massDelta);
     const __m128 storedMass = _mm_load_ss(&result.m_mass);
-    const __m128 scaledMass = _mm_mul_ps(_mm_shuffle_ps(storedMass, storedMass, 0), massSimd);
-    result.m_inertiaTensor.mul(reinterpret_cast<const hkSimdFloat32&>(massSimd));
+    const __m128 scaledMass = _mm_mul_ps(_mm_shuffle_ps(storedMass, storedMass, 0), m);
+    result.m_inertiaTensor.mul(reinterpret_cast<const hkSimdFloat32&>(m));
     result.m_mass = _mm_cvtss_f32(scaledMass);
 
     return hkResult(HK_SUCCESS);
@@ -716,27 +716,27 @@ struct Frame
 };
 
 // src: PC_PDB_2019 0x141766e60
-hkResult& hkInertiaTensorComputer_computeVertexHullVolumeMassProperties(hkResult& result, const float* vertices, int stride, int count, float density, hkMassProperties& mass)
+hkResult& hkInertiaTensorComputer_computeVertexHullVolumeMassProperties(hkResult& result, const float* vertexIn, int striding, int numVertices, float density, hkMassProperties& mass)
 {
-    Frame frame;
-    frame.packed.m_value = _mm_shuffle_ps(_mm_load_ss(&density), _mm_load_ss(&density), 0);
+    Frame success;
+    success.packed.m_value = _mm_shuffle_ps(_mm_load_ss(&density), _mm_load_ss(&density), 0);
     __m128 zero = _mm_setzero_ps();
-    if (!_mm_ucomigt_ss(frame.packed.m_value, zero))
+    if (!_mm_ucomigt_ss(success.packed.m_value, zero))
     {
         result.m_value = 1;
         return result;
     }
-    if (count < 1)
+    if (numVertices < 1)
     {
         result.m_value = 1;
         return result;
     }
-    frame.vertices = vertices;
-    frame.count = count;
-    frame.stride = stride;
-    hkInertiaTensorComputer_computeConvexHullMassProperties(&frame.local, &frame.vertices, 0.0f, &mass);
-    hkMassProperties_scaleToMass(&mass, frame.packed);
-    result.m_value = frame.local.m_value;
+    success.vertices = vertexIn;
+    success.count = numVertices;
+    success.stride = striding;
+    hkInertiaTensorComputer_computeConvexHullMassProperties(&success.local, &success.vertices, 0.0f, &mass);
+    hkMassProperties_scaleToMass(&mass, success.packed);
+    result.m_value = success.local.m_value;
     return result;
 }
 }   // namespace ns_hkInertiaTensorComputer_computeVertexHullVolumeMassProperties
@@ -867,12 +867,12 @@ struct hkMassProperties {
 
 void hkMatrix3f_mul_hkSimdFloat32(void* target, hkSimdFloat32* source);
 
-void scaleMassProperties(hkSimdFloat32* source, hkMassProperties* target)
+void scaleMassProperties(hkSimdFloat32* scale, hkMassProperties* massProperties)
 {
-    __m128 factor = _mm_set1_ps(target->m_mass);
-    __m128 product = _mm_mul_ps(factor, source->values);
-    hkMatrix3f_mul_hkSimdFloat32(&target->unk20, source);
-    _mm_store_ss(&target->m_mass, product);
+    __m128 factor = _mm_set1_ps(massProperties->m_mass);
+    __m128 product = _mm_mul_ps(factor, scale->values);
+    hkMatrix3f_mul_hkSimdFloat32(&massProperties->unk20, scale);
+    _mm_store_ss(&massProperties->m_mass, product);
 }
 }   // namespace ns_scaleMassProperties
 
@@ -1370,11 +1370,11 @@ struct hkVector4f
 
 extern const __m128 hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer;
 
-void hkVector4f::setSelect(const hkVector4f& a, const hkVector4f& b)
+void hkVector4f::setSelect(const hkVector4f& trueValue, const hkVector4f& falseValue)
 {
     __m128 selector = hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer;
-    __m128 first = _mm_load_ps(&a.x);
-    __m128 fromSecond = _mm_andnot_ps(selector, _mm_load_ps(&b.x));
+    __m128 first = _mm_load_ps(&trueValue.x);
+    __m128 fromSecond = _mm_andnot_ps(selector, _mm_load_ps(&falseValue.x));
     __m128 fromFirst = _mm_and_ps(first, hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer);
     __m128 combined = _mm_or_ps(fromSecond, fromFirst);
     _mm_store_ps(&x, combined);
@@ -1999,7 +1999,7 @@ struct Object
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_hkMassElement_hkContainerHeapAllocator_pushBack(Object* apArg1, void* apArg2)
+void hkArray_hkMassElement_hkContainerHeapAllocator_pushBack(Object* apArg1, void* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -2011,7 +2011,7 @@ void hkArray_hkMassElement_hkContainerHeapAllocator_pushBack(Object* apArg1, voi
 
     if (target != 0)
     {
-        const __m128* src = (const __m128*)apArg2;
+        const __m128* src = (const __m128*)e;
         _mm_store_ps((float*)target, src[0]);
         _mm_store_ps((float*)((uint8_t*)target + 0x10), src[1]);
         _mm_store_ps((float*)((uint8_t*)target + 0x20), src[2]);
@@ -2048,14 +2048,14 @@ public:
 
 // src: PC_PDB_2019 0x141769610
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_setSize
 
@@ -2080,13 +2080,13 @@ public:
 
 // src: PC_PDB_2019 0x141769670
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_setSize

@@ -241,14 +241,14 @@ struct BGSTopicSubtypeUnion
     int BGSTopicSubtypeUnion_GetDescription(BSString* out);
 };
 
-int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* out)
+int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
 {
     if (eMode == 0) {
         Named* object = TESForm_GetFormByNumericID(index);
         const char* name = object ? object->GetName() : "NONE";
-        return FormatBSString(out, str_s, name);
+        return FormatBSString(arBuf, str_s, name);
     }
-    return FormatBSString(out, "(%s)", pTopicSubtypeData[index].name);
+    return FormatBSString(arBuf, "(%s)", pTopicSubtypeData[index].name);
 }
 }   // namespace ns_BGSTopicSubtypeUnion_GetDescription
 
@@ -319,12 +319,12 @@ struct LookupResult
 
 extern LookupResult* TESForm_GetFormByNumericID(uint32_t value);
 
-void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* input)
+void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* apOther)
 {
-    uint32_t kind = input->eMode;
+    uint32_t kind = apOther->eMode;
     if (kind == 0)
     {
-        LookupResult* found = TESForm_GetFormByNumericID(input->eGeneralTopicSubtype);
+        LookupResult* found = TESForm_GetFormByNumericID(apOther->eGeneralTopicSubtype);
         output->status = 0;
         uint32_t resultValue = 0;
         if (found)
@@ -334,7 +334,7 @@ void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* i
     }
     uint32_t resultValue;
     if (kind == 1)
-        resultValue = input->eGeneralTopicSubtype;
+        resultValue = apOther->eGeneralTopicSubtype;
     else
         resultValue = 0x7d;
     output->status = 1;

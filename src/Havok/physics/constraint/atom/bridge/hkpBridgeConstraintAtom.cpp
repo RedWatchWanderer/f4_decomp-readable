@@ -57,7 +57,7 @@ struct Object
 };
 
 
-void hkBridgeConstraintAtom_callData_hkpConstraintData_hkpConstraintQueryIn(Object* apArg1)
+void hkBridgeConstraintAtom_callData_hkpConstraintData_hkpConstraintQueryIn(Object* m_constraintData)
 {
-    apArg1->vf21();
+    m_constraintData->vf21();
 }

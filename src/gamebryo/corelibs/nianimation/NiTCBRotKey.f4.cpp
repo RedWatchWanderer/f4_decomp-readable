@@ -221,30 +221,30 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c545e0
-bool NiTCBRotKey::Insert(float time, NiAnimationKey*& keys, unsigned int& count) {
+bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNumKeys) {
     NiTCBRotKey* oldKeys = static_cast<NiTCBRotKey*>(keys);
     const unsigned char keySize = sizeof(NiTCBRotKey);
     unsigned int index;
-    if (OkayToInsert(time, oldKeys, count, index, keySize)) {
-        NiTCBRotKey* newKeys = new NiTCBRotKey[count + 1];
-        memcpy_s(newKeys, (count + 1) * keySize, oldKeys, index * sizeof(NiTCBRotKey));
-        if (count > index) {
-            const unsigned int suffixBytes = (count - index) * keySize;
+    if (OkayToInsert(fTime, oldKeys, uiNumKeys, index, keySize)) {
+        NiTCBRotKey* newKeys = new NiTCBRotKey[uiNumKeys + 1];
+        memcpy_s(newKeys, (uiNumKeys + 1) * keySize, oldKeys, index * sizeof(NiTCBRotKey));
+        if (uiNumKeys > index) {
+            const unsigned int suffixBytes = (uiNumKeys - index) * keySize;
             memcpy_s(newKeys + (index + 1), suffixBytes, oldKeys + index, suffixBytes);
         }
 
-        NiQuaternion rotation = GenInterpDefault(time, oldKeys, TCBKEY, count, keySize);
+        NiQuaternion kQ = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, keySize);
         NiTCBRotKey& insertedKey = newKeys[index];
-        insertedKey.m_time = time;
-        insertedKey.m_rotation = rotation;
+        insertedKey.m_time = fTime;
+        insertedKey.m_rotation = kQ;
         insertedKey.m_tension = 0.0f;
         insertedKey.m_continuity = 0.0f;
         insertedKey.m_bias = 0.0f;
 
-        ++count;
+        ++uiNumKeys;
         delete[] oldKeys;
         keys = newKeys;
-        FillDerivedVals(newKeys, count, keySize);
+        FillDerivedVals(newKeys, uiNumKeys, keySize);
         return true;
     }
     return false;

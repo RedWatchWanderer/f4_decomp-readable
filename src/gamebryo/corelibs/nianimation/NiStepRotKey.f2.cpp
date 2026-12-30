@@ -19,12 +19,12 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiStepRotKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+void NiStepRotKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const NiAnimationKey* pkKey1, void* pvResult)
 {
-    if (fraction < 1.0f)
-        *static_cast<NiQuaternion*>(result) = static_cast<const NiStepRotKey*>(startKey)->rotation;
+    if (fTime < 1.0f)
+        *static_cast<NiQuaternion*>(pvResult) = static_cast<const NiStepRotKey*>(pkKey0)->rotation;
     else
-        *static_cast<NiQuaternion*>(result) = static_cast<const NiStepRotKey*>(endKey)->rotation;
+        *static_cast<NiQuaternion*>(pvResult) = static_cast<const NiStepRotKey*>(pkKey1)->rotation;
 }
 
 // @f4 0x142af21b0

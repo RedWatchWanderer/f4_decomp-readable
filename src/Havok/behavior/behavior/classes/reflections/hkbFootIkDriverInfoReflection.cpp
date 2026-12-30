@@ -65,9 +65,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbFootIkDriverInfo(Object* apArg1)
+void cleanupLoadedObjecthkbFootIkDriverInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkDriverInfo
 

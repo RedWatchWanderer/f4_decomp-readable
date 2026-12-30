@@ -562,15 +562,15 @@ __forceinline void hknpFullManifoldUtil::faceFaceIntersect_2D(hknpManifoldUtilVe
 }
 
 // src: PC_PDB_2019 0x141911190
-void hknpCollision2DFastProcessUtil_faceFaceIntersect(hknpManifoldUtilVertices* __restrict verts, int numVerticesA, int numVerticesB, __int64 unusedArg4)
+void hknpCollision2DFastProcessUtil_faceFaceIntersect(hknpManifoldUtilVertices* __restrict manifoldVerticesInMemory, int numVerticesA4, int numVerticesB4, __int64 unusedArg4)
 {
-    if (numVerticesA + numVerticesB == 8)
+    if (numVerticesA4 + numVerticesB4 == 8)
     {
-        hknpFullManifoldUtil::faceFaceIntersect_2D_4(verts);
+        hknpFullManifoldUtil::faceFaceIntersect_2D_4(manifoldVerticesInMemory);
     }
     else
     {
-        hknpFullManifoldUtil::faceFaceIntersect_2D(verts, numVerticesA, numVerticesB);
+        hknpFullManifoldUtil::faceFaceIntersect_2D(manifoldVerticesInMemory, numVerticesA4, numVerticesB4);
     }
 }
 }   // namespace ns_hknpCollision2DFastProcessUtil_faceFaceIntersect
@@ -1514,8 +1514,8 @@ void hkVector4UtilImpl<float>::setXAtVectorMax(const hkVector4f& check, hkIntVec
     const hkVector4fComparison cmpZW = checkZW.greater(check);
     hkVector4f maxXY; maxXY.setMax(checkZW, check);
 
-    hkIntVector iZW; iZW.setPermutationZWZW(iVinOut);
-    hkIntVector iXY; iXY.setSelect(cmpZW, iZW, iVinOut);
+    hkIntVector ivZW; ivZW.setPermutationZWZW(iVinOut);
+    hkIntVector ivXY; ivXY.setSelect(cmpZW, ivZW, iVinOut);
     hkVector4f v0ZW; v0ZW.setPermutationZWZW(v0InOut);
     hkVector4f v0XY; v0XY.setSelect(cmpZW, v0ZW, v0InOut);
     hkVector4f v1ZW; v1ZW.setPermutationZWZW(v1InOut);
@@ -1525,8 +1525,8 @@ void hkVector4UtilImpl<float>::setXAtVectorMax(const hkVector4f& check, hkIntVec
     hkVector4f maxY; maxY.setBroadcast<1>(maxXY);
     const hkVector4fComparison cmpY = maxY.greater(maxXY);
 
-    hkIntVector iY; iY.setBroadcast<1>(iXY);
-    iVinOut.setSelect(cmpY, iY, iXY);
+    hkIntVector ivY; ivY.setBroadcast<1>(ivXY);
+    iVinOut.setSelect(cmpY, ivY, ivXY);
     hkVector4f v0Y; v0Y.setBroadcast<1>(v0XY);
     v0InOut.setSelect(cmpY, v0Y, v0XY);
     hkVector4f v1Y; v1Y.setBroadcast<1>(v1XY);

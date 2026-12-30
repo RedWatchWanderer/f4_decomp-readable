@@ -749,20 +749,20 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
         else
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
-            char stext[1024];
-            BSsprintf(stext, 1024, str_Stack_u_is_waiting_but_was_requested_to, auiStackID);
             char serrorText[1024];
-            FormatError(kstack, stext, ErrorLogger::ERR_ERROR, serrorText, 1024);
-            rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
+            BSsprintf(serrorText, 1024, str_Stack_u_is_waiting_but_was_requested_to, auiStackID);
+            char stext[1024];
+            FormatError(kstack, serrorText, ErrorLogger::ERR_ERROR, stext, 1024);
+            rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
         }
     }
     else
     {
         AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
-        char stext[1024];
-        BSsprintf(stext, 1024, str_Stack_u_is_not_running_but_was_requested, auiStackID);
         char serrorText[1024];
-        FormatError(0, stext, ErrorLogger::ERR_ERROR, serrorText, 1024);
-        rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
+        BSsprintf(serrorText, 1024, str_Stack_u_is_not_running_but_was_requested, auiStackID);
+        char stext[1024];
+        FormatError(0, serrorText, ErrorLogger::ERR_ERROR, stext, 1024);
+        rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
     }
 }

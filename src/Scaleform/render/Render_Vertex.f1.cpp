@@ -144,7 +144,7 @@ namespace Scaleform
 
         // src: PC_PDB_2019 0x14233eb00 (function name, parameter names)
         void ConvertVertices_Buffered(const VertexFormat& sourceFormat, void* psource, const VertexFormat& destFormat,
-                                      void* pdest, unsigned count, void** pargs)
+                                      void* pdest, unsigned count, void** pargumentData)
         {
             union
             {
@@ -163,7 +163,7 @@ namespace Scaleform
                 {
                     copyVertices = count;
                 }
-                ConvertVertices(sourceFormat, ps, destFormat, TempBuffer, copyVertices, pargs);
+                ConvertVertices(sourceFormat, ps, destFormat, TempBuffer, copyVertices, pargumentData);
                 memcpy(pd, TempBuffer, copyVertices * destVertexSize);
                 ps += copyVertices * sourceFormat.Size;
                 pd += copyVertices * destVertexSize;

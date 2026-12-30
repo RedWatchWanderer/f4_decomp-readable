@@ -89,28 +89,28 @@ struct BSSystemUtility {
 };
 
 // src: PC_PDB_2019 0x14292c4d0
-void BSSystemUtility::Initialize(const char* title, const char* defaultTitleID,
-    unsigned int defaultParentalLevel, bool allowDiscEjectChange, bool clearCacheDrive,
-    const void* titleNetworkId, const void* titleNetworkSignature)
+void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTitleID,
+    unsigned int auiDefaultParentalLevel, bool abAllowDiscEjectChange, bool abClearCacheDrive,
+    const void* apTitleNetworkId, const void* apTitleNetworkSignature)
 {
     Destroy();
-    if (title) {
-        size_t length = strlen(title);
+    if (apcTitle) {
+        size_t length = strlen(apcTitle);
         const size_t maxLength = sizeof(titleName) - 1;
         length = length > maxLength ? maxLength : length;
-        strncpy_s(titleName, length + 1, title, length);
+        strncpy_s(titleName, length + 1, apcTitle, length);
     }
 
-    networkId = titleNetworkId;
-    networkSignature = titleNetworkSignature;
+    networkId = apTitleNetworkId;
+    networkSignature = apTitleNetworkSignature;
     BSSysInfoSystemUtility_Initialize(&BSSysInfoSystemUtility_QInstance());
     BSGameDataSystemUtility_Initialize(&BSGameDataSystemUtility_QInstance());
-    BSDiscBootSystemUtility_QInstance().Initialize(defaultTitleID, defaultParentalLevel, allowDiscEjectChange);
+    BSDiscBootSystemUtility_QInstance().Initialize(apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange);
     BSSaveDataSystemUtility_QInstance().Initialize();
     BSSystemUtilitiesStrings_QInstance().Initialize();
-    BSCacheDriveSystemUtility_Initialize(&BSCacheDriveSystemUtility_QInstance(), clearCacheDrive);
-    InitializePlatform(title, defaultTitleID, defaultParentalLevel, allowDiscEjectChange,
-        clearCacheDrive);
+    BSCacheDriveSystemUtility_Initialize(&BSCacheDriveSystemUtility_QInstance(), abClearCacheDrive);
+    InitializePlatform(apcTitle, apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange,
+        abClearCacheDrive);
 }
 }   // namespace ns_BSSystemUtility_Initialize
 
@@ -747,9 +747,9 @@ public:
 };
 
 // Adds or removes a user and reports whether any are left (slot 19).
-void BSSystemUtility::RequireMinimumProcessorResources(bool add)
+void BSSystemUtility::RequireMinimumProcessorResources(bool aRequire)
 {
-    iRequireMinimumProcessor += add ? 1 : -1;
+    iRequireMinimumProcessor += aRequire ? 1 : -1;
     SetActive(iRequireMinimumProcessor > 0);
 }
 }   // namespace ns_BSSystemUtility_RequireMinimumProcessorResources

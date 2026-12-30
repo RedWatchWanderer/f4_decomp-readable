@@ -14,12 +14,12 @@
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider
@@ -110,17 +110,17 @@ struct Object2
 void Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(void*, void*, ShapeDataInterface*);
 void Scaleform_Render_ExpandBoundsToStrokesSimplified(void*, void*, void*);
 
-void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Object2* apArg2, void* apArg3)
+void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Object2* shape, void* trans)
 {
     apArg1->m0 = 0x7149f2ca;
     apArg1->m4 = 0x7149f2ca;
     apArg1->m8 = 0xf149f2ca;
     apArg1->mc = 0xf149f2ca;
-    Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(apArg2, apArg3, apArg1);
-    if (apArg2->vf3() != 0)
+    Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(shape, trans, apArg1);
+    if (shape->vf3() != 0)
     {
-        apArg2->vf7();
-        Scaleform_Render_ExpandBoundsToStrokesSimplified(apArg2, apArg3, apArg1);
+        shape->vf7();
+        Scaleform_Render_ExpandBoundsToStrokesSimplified(shape, trans, apArg1);
     }
     return apArg1;
 }
@@ -774,14 +774,14 @@ struct ShapeDataInterface
 bool Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(ShapeDataInterface* object);
 bool Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(ShapeDataInterface* object, void* arg, float a, float b, uint64_t p1, uint64_t p2);
 
-bool Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase(ShapeDataInterface* object, void* arg, float a, float b, uint64_t gen, uint64_t tol)
+bool Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase(ShapeDataInterface* shape, void* trans, float x, float y, uint64_t gen, uint64_t tol)
 {
-    if (Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(object))
+    if (Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(shape))
         return true;
 
-    if (object->unk18() != 0) {
-        object->unk38();
-        return Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(object, arg, a, b, gen, tol);
+    if (shape->unk18() != 0) {
+        shape->unk38();
+        return Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(shape, trans, x, y, gen, tol);
     }
 
     return false;
@@ -898,11 +898,11 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destinatio
 namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor
@@ -923,11 +923,11 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeM
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3
@@ -997,50 +997,50 @@ extern void* Scaleform_RefCountImplCore_vftable;
 extern void* Scaleform_Render_MorphInterpolator_vftable;
 void Scaleform_RefCountImpl_AddRef(void*);
 
-MorphInterpolator* Scaleform_Render_MorphInterpolator_ctor(MorphInterpolator* apArg1, void* apArg2, void* apArg3, float apArg4, ShapePosInfo* apArg5)
+MorphInterpolator* Scaleform_Render_MorphInterpolator_ctor(MorphInterpolator* apArg1, void* shape, void* morph, float ratio, ShapePosInfo* pos2)
 {
     apArg1->m0 = &Scaleform_RefCountImplCore_vftable;
     (&apArg1->m0)[0] = &Scaleform_Render_MorphInterpolator_vftable;
     (&apArg1->m8)[0] = 1;
-    if (apArg2 != 0)
+    if (shape != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2);
+        Scaleform_RefCountImpl_AddRef(shape);
     }
-    apArg1->pShapeData = apArg2;
-    if (apArg3 != 0)
+    apArg1->pShapeData = shape;
+    if (morph != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg3);
+        Scaleform_RefCountImpl_AddRef(morph);
     }
-    apArg1->pMorphData = apArg3;
-    (&apArg1->m20)[0] = apArg4;
-    apArg1->m24 = apArg5->m0;
-    apArg1->m28 = apArg5->m4;
-    apArg1->m2c = apArg5->m8;
-    apArg1->m30 = apArg5->mc;
-    apArg1->m34 = apArg5->m10;
-    apArg1->m38 = apArg5->m14;
-    apArg1->m3c = apArg5->m18;
-    apArg1->m40 = apArg5->m1c;
-    apArg1->m44 = apArg5->m20;
-    apArg1->m48 = apArg5->m24;
-    apArg1->m4c = apArg5->m28;
-    apArg1->m50 = apArg5->m2c;
-    apArg1->m54 = apArg5->m30;
-    apArg1->m58 = apArg5->m34;
-    apArg1->m5c = apArg5->m0;
-    apArg1->m60 = apArg5->m4;
-    apArg1->m64 = apArg5->m8;
-    apArg1->m68 = apArg5->mc;
-    apArg1->m6c = apArg5->m10;
-    apArg1->m70 = apArg5->m14;
-    apArg1->m74 = apArg5->m18;
-    apArg1->m78 = apArg5->m1c;
-    apArg1->m7c = apArg5->m20;
-    apArg1->m80 = apArg5->m24;
-    apArg1->m84 = apArg5->m28;
-    apArg1->m88 = apArg5->m2c;
-    apArg1->m8c = apArg5->m30;
-    apArg1->m90 = apArg5->m34;
+    apArg1->pMorphData = morph;
+    (&apArg1->m20)[0] = ratio;
+    apArg1->m24 = pos2->m0;
+    apArg1->m28 = pos2->m4;
+    apArg1->m2c = pos2->m8;
+    apArg1->m30 = pos2->mc;
+    apArg1->m34 = pos2->m10;
+    apArg1->m38 = pos2->m14;
+    apArg1->m3c = pos2->m18;
+    apArg1->m40 = pos2->m1c;
+    apArg1->m44 = pos2->m20;
+    apArg1->m48 = pos2->m24;
+    apArg1->m4c = pos2->m28;
+    apArg1->m50 = pos2->m2c;
+    apArg1->m54 = pos2->m30;
+    apArg1->m58 = pos2->m34;
+    apArg1->m5c = pos2->m0;
+    apArg1->m60 = pos2->m4;
+    apArg1->m64 = pos2->m8;
+    apArg1->m68 = pos2->mc;
+    apArg1->m6c = pos2->m10;
+    apArg1->m70 = pos2->m14;
+    apArg1->m74 = pos2->m18;
+    apArg1->m78 = pos2->m1c;
+    apArg1->m7c = pos2->m20;
+    apArg1->m80 = pos2->m24;
+    apArg1->m84 = pos2->m28;
+    apArg1->m88 = pos2->m2c;
+    apArg1->m8c = pos2->m30;
+    apArg1->m90 = pos2->m34;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_ctor
@@ -1552,17 +1552,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_operator_assign
@@ -2180,28 +2180,28 @@ void* Scaleform_Render_MorphShapeData_ctor(void*, void*);
 void Scaleform_Render_ShapeMeshProvider_acquireShapeData(void*);
 void* Scaleform_Render_ShapeMeshProvider_createMorphData(void*);
 
-void ShapeMeshProvider::AttachShape(void* apArg2, void* apArg3)
+void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
 {
-    if (apArg2 != 0)
+    if (shape != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2, apArg3);
+        Scaleform_RefCountImpl_AddRef(shape, shape, shapeMorph);
     }
     if (pShapeData != 0)
     {
         Scaleform_RefCountImpl_Release(pShapeData);
     }
-    pShapeData = apArg2;
-    void* value9 = apArg2;
+    pShapeData = shape;
+    void* value9 = shape;
     {
         int tmp;
-        if (apArg3 != 0)
+        if (shapeMorph != 0)
         {
             tmp = 0x47;
             void* result3 = Scaleform_Memory_pGlobalHeap->vf14(this, 0x118, &tmp);
             void* value6;
             if (result3 != 0)
             {
-                void* result4 = Scaleform_Render_MorphShapeData_ctor(result3, apArg3);
+                void* result4 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
                 value6 = result4;
             }
             else
@@ -2699,13 +2699,13 @@ struct BitSet {
 };
 void Scaleform_Render_BitSet_resize(LocalBitSet*,uint32_t);
 
-void BitSet::Clr(uint32_t index)
+void BitSet::Clr(uint32_t bit)
 {
-    if (index >= size)
-        Scaleform_Render_BitSet_resize((LocalBitSet*)this, index + 1);
+    if (bit >= size)
+        Scaleform_Render_BitSet_resize((LocalBitSet*)this, bit + 1);
 
-    uint32_t* word = &bits[index >> 5];
-    *word &= ~(1u << (index & 0x1f));
+    uint32_t* word = &bits[bit >> 5];
+    *word &= ~(1u << (bit & 0x1f));
 }
 }   // namespace ns_Scaleform_Render_BitSet_Clr
 
@@ -3057,9 +3057,9 @@ struct ShapeMeshProvider {
     MeshKeyManager* entries;
 };
 
-uint32_t Scaleform_Render_ShapeMeshProvider_GetFillCount(ShapeMeshProvider* container, uint32_t index)
+uint32_t Scaleform_Render_ShapeMeshProvider_GetFillCount(ShapeMeshProvider* container, uint32_t drawLayer)
 {
-    return container->entries[index].RefCount;
+    return container->entries[drawLayer].RefCount;
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillCount
 
@@ -3188,26 +3188,26 @@ public:
 };
 
 // src: PC_PDB_2019 0x1421d7400
-void ShapeMeshProvider::GetFillData(FillData* data, unsigned layer, unsigned fill, unsigned flags)
+void ShapeMeshProvider::GetFillData(FillData* pdata, unsigned drawLayer, unsigned fillIndex, unsigned meshGenFlags)
 {
-    if (flags & MeshGen_Mask) {
-        *data = FillData(Fill_Mask);
-        data->pFormat = &Scaleform_Render_VertexXY16iCF32_Format;
+    if (meshGenFlags & MeshGen_Mask) {
+        *pdata = FillData(Fill_Mask);
+        pdata->pFormat = &Scaleform_Render_VertexXY16iCF32_Format;
     } else {
-        ComplexFill* complex = getComplexFill(layer, fill, nullptr);
+        ComplexFill* complex = getComplexFill(drawLayer, fillIndex, nullptr);
         if (complex) {
             if (complex->pGradient) {
-                *data = FillData(complex->pGradient);
+                *pdata = FillData(complex->pGradient);
             } else {
                 ImageBase* image = complex->pImage;
-                *data = FillData(image->GetAsImage(), complex->FillMode);
-                if (DrawLayers[layer].Image9GridType && (flags & MeshGen_Scale9)) {
-                    data->PrimFill = PrimFill_UVTexture;
-                    data->pFormat = &Scaleform_Render_Image9GridVertex_Format;
+                *pdata = FillData(image->GetAsImage(), complex->FillMode);
+                if (DrawLayers[drawLayer].Image9GridType && (meshGenFlags & MeshGen_Scale9)) {
+                    pdata->PrimFill = PrimFill_UVTexture;
+                    pdata->pFormat = &Scaleform_Render_Image9GridVertex_Format;
                 }
             }
         } else {
-            *data = FillData(Fill_VColor);
+            *pdata = FillData(Fill_VColor);
         }
     }
 }
@@ -3240,15 +3240,15 @@ struct ShapeData
     FillStyleType* fills;
 };
 
-void Scaleform_Render_ShapeDataFloatTempl_GetFillStyle_ArrayLH_POD(const ShapeData* object, uint32_t index, FillStyleType* style)
+void Scaleform_Render_ShapeDataFloatTempl_GetFillStyle_ArrayLH_POD(const ShapeData* object, uint32_t idx, FillStyleType* p)
 {
-    FillStyleType* source = &object->fills[index - 1];
-    style->unknown000 = source->unknown000;
+    FillStyleType* source = &object->fills[idx - 1];
+    p->unknown000 = source->unknown000;
     if (source->unknown008)
         Scaleform_RefCountImpl_AddRef(source->unknown008);
-    if (style->unknown008)
-        Scaleform_RefCountImpl_Release(style->unknown008);
-    style->unknown008 = source->unknown008;
+    if (p->unknown008)
+        Scaleform_RefCountImpl_Release(p->unknown008);
+    p->unknown008 = source->unknown008;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetFillStyle_ArrayLH_POD
 
@@ -3306,24 +3306,24 @@ struct InputValue
 extern uint32_t* Scaleform_Render_Color_Blend(uint32_t* out, uint32_t* in, uint32_t* state, float value);
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
-void Scaleform_Render_MorphInterpolator_GetFillStyle(MorphInterpolator* context, uint32_t arg, FillStyleType* result)
+void Scaleform_Render_MorphInterpolator_GetFillStyle(MorphInterpolator* context, uint32_t idx, FillStyleType* f1)
 {
-    context->unk10->unk20(arg, result);
+    context->unk10->unk20(idx, f1);
 
     if (context->unk18 != 0 && context->unk20 != 0.0f)
     {
         WorkState state;
         state.unk10 = 0;
 
-        context->unk18->unk10->unk20(arg, &state.unk08);
+        context->unk18->unk10->unk20(idx, &state.unk08);
 
-        if (result->unk08 == 0)
+        if (f1->unk08 == 0)
         {
             QueryValue queriedValue;
             queriedValue.unk00 = state.unk08;
             InputValue inputValue;
-            inputValue.unk00 = result->unk00;
-            result->unk00 = *Scaleform_Render_Color_Blend(reinterpret_cast<uint32_t*>(&state), reinterpret_cast<uint32_t*>(&inputValue), reinterpret_cast<uint32_t*>(&queriedValue), context->unk20);
+            inputValue.unk00 = f1->unk00;
+            f1->unk00 = *Scaleform_Render_Color_Blend(reinterpret_cast<uint32_t*>(&state), reinterpret_cast<uint32_t*>(&inputValue), reinterpret_cast<uint32_t*>(&queriedValue), context->unk20);
         }
 
         if (state.unk10 != 0)
@@ -3381,23 +3381,23 @@ struct ShapeMeshProvider {
 extern uint32_t* Scaleform_Render_Color_Blend(uint32_t* out, uint32_t* in, uint32_t* state, float value);
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
-void ShapeMeshProvider::GetFillStyle(unsigned int index, FillStyleType* target, float value)
+void ShapeMeshProvider::GetFillStyle(unsigned int idx, FillStyleType* f1, float morphRatio)
 {
-    primary->apply(index, target, value);
+    primary->apply(idx, f1, morphRatio);
 
-    if (middle != 0 && value != 0.0f) {
-        ResultState state;
-        middle->inner->query(index, &state);
+    if (middle != 0 && morphRatio != 0.0f) {
+        ResultState f2;
+        middle->inner->query(idx, &f2);
 
-        if (target->field08 == 0) {
-            uint32_t stateValue = state.value;
-            uint32_t in = target->value;
+        if (f1->field08 == 0) {
+            uint32_t stateValue = f2.value;
+            uint32_t in = f1->value;
             uint32_t out;
-            target->value = *Scaleform_Render_Color_Blend(&out, &in, &stateValue, value);
+            f1->value = *Scaleform_Render_Color_Blend(&out, &in, &stateValue, morphRatio);
         }
 
-        if (state.cleanup != 0)
-            Scaleform_RefCountImpl_Release(state.cleanup);
+        if (f2.cleanup != 0)
+            Scaleform_RefCountImpl_Release(f2.cleanup);
     }
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillStyle
@@ -3643,9 +3643,9 @@ public:
 }
 }
 
-unsigned int Scaleform::Render::ShapeMeshProvider::GetLayerStroke(unsigned int layer) const
+unsigned int Scaleform::Render::ShapeMeshProvider::GetLayerStroke(unsigned int drawLayer) const
 {
-    uint64_t index = (uint64_t)layer * 5;
+    uint64_t index = (uint64_t)drawLayer * 5;
     return strokes[index + 3];
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetLayerStroke
@@ -4347,13 +4347,13 @@ private:
 
 // src: PC_PDB_2019 0x1421d80f0
 const StrokeSorter::VertexType& StrokeSorter::GetVertex(unsigned int pathIdx,
-                                                       unsigned int vertexIdx) const
+                                                       unsigned int verIdx) const
 {
     const PathType& path = OutPaths[pathIdx];
     const unsigned int count = path.GetCount();
-    if (vertexIdx >= count)
-        vertexIdx -= count;
-    return OutVertices[path.Start + vertexIdx];
+    if (verIdx >= count)
+        verIdx -= count;
+    return OutVertices[path.Start + verIdx];
 }
 }
 }
@@ -4647,43 +4647,43 @@ void Scaleform_RefCountImplCore_dtor(void* object);
 
 // src: PC_PDB_2019 0x1421d8240
 // Scaleform::Render::ShapeMeshProvider::HitTestShape (class modeled as Provider)
-bool ShapeMeshProvider::HitTestShape(void* matrix, float x, float y,
+bool ShapeMeshProvider::HitTestShape(void* m, float x, float y,
                    float morphRatio, void* gen, const void* tol, void* s9g) const
 {
     ShapeMeshProvider* self = const_cast<ShapeMeshProvider*>(this);
-    uint32_t position = self->shapeData->readPos(matrix);
+    uint32_t position = self->shapeData->readPos(m);
 
     MorphHolder holder;
     holder.tolerance = real_3f800000;
     MorphInterpolator* transformer =
         reinterpret_cast<MorphInterpolator*>(holder.transformerStorage);
 
-    ShapePosInfo pos;
-    pos.value = position;
-    pos.unk04 = 0;
-    pos.unk08 = 0;
-    pos.unk0c = 0;
-    pos.unk10 = 0;
-    pos.unk14 = 0;
-    pos.unk18 = 0;
-    pos.unk1c = 0;
-    pos.unk20 = 0;
-    pos.unk24 = 0;
-    pos.unk28 = 0;
-    pos.unk2c = 0;
+    ShapePosInfo pos2;
+    pos2.value = position;
+    pos2.unk04 = 0;
+    pos2.unk08 = 0;
+    pos2.unk0c = 0;
+    pos2.unk10 = 0;
+    pos2.unk14 = 0;
+    pos2.unk18 = 0;
+    pos2.unk1c = 0;
+    pos2.unk20 = 0;
+    pos2.unk24 = 0;
+    pos2.unk28 = 0;
+    pos2.unk2c = 0;
     holder.flag = 0;
 
-    Scaleform_Render_MorphInterpolator_ctor(transformer, self->shapeData, self->morphData, morphRatio, &pos);
+    Scaleform_Render_MorphInterpolator_ctor(transformer, self->shapeData, self->morphData, morphRatio, &pos2);
 
-    ShapeProxy regular = { (uint64_t)&Scaleform_Render_TransformerWrapper_vftable_Matrix2x4, 0 };
-    ShapeProxy morphed = { (uint64_t)&Scaleform_Render_TransformerWrapper_vftable_Scale9GridInfo, 0 };
+    ShapeProxy trAffine = { (uint64_t)&Scaleform_Render_TransformerWrapper_vftable_Matrix2x4, 0 };
+    ShapeProxy trScale9 = { (uint64_t)&Scaleform_Render_TransformerWrapper_vftable_Scale9GridInfo, 0 };
     ShapeProxy* chosen;
     if (s9g) {
-        morphed.data = s9g;
-        chosen = &morphed;
+        trScale9.data = s9g;
+        chosen = &trScale9;
     } else {
-        regular.data = matrix;
-        chosen = &regular;
+        trAffine.data = m;
+        chosen = &trAffine;
     }
 
     bool result;
@@ -4697,11 +4697,11 @@ bool ShapeMeshProvider::HitTestShape(void* matrix, float x, float y,
             result = false;
         }
     } else {
-        result = Scaleform_Render_HitTestFill_Scaleform_Render_Matrix2x4_float(transformer, matrix, x, y);
+        result = Scaleform_Render_HitTestFill_Scaleform_Render_Matrix2x4_float(transformer, m, x, y);
     }
 
-    morphed.tag = (uint64_t)&Scaleform_Render_TransformerBase_vftable;
-    regular.tag = (uint64_t)&Scaleform_Render_TransformerBase_vftable;
+    trScale9.tag = (uint64_t)&Scaleform_Render_TransformerBase_vftable;
+    trAffine.tag = (uint64_t)&Scaleform_Render_TransformerBase_vftable;
     if (transformer->secondRef)
         Scaleform_RefCountImpl_Release(transformer->secondRef);
     if (transformer->firstRef)
@@ -7001,14 +7001,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_FillStyleType(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Render_FillStyleType(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_Render_FillStyleType(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_FillStyleType(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_FillStyleType(object, object, newSize);
+    if (newSize > oldCount)
     {
         FillStyleType* element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -7036,14 +7036,14 @@ struct ElementArray
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(ElementArray* array, ElementArray* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Render_StrokeStyleType(ElementArray* array, uint64_t count)
+void Scaleform_ArrayData_Resize_Render_StrokeStyleType(ElementArray* array, uint64_t newSize)
 {
     uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(array, array, count);
-    if (count <= oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(array, array, newSize);
+    if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->elements + oldCount;
-    uint64_t remaining = count - oldCount;
+    uint64_t remaining = newSize - oldCount;
     while (remaining != 0)
     {
         if (element)
@@ -7061,13 +7061,13 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(ElementArray* array, uint
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH_POD {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -7091,13 +7091,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeMeshProvider {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -7171,13 +7171,13 @@ struct BitSet {
 
 void Scaleform_Render_BitSet_resize(BitSet* set, uint32_t newSize);
 
-void BitSet::Set(uint32_t index)
+void BitSet::Set(uint32_t bit)
 {
-    if (index >= size)
-        Scaleform_Render_BitSet_resize(this, index + 1);
+    if (bit >= size)
+        Scaleform_Render_BitSet_resize(this, bit + 1);
 
-    uint32_t* word = &bits[index >> 5];
-    *word |= 1u << (index & 0x1f);
+    uint32_t* word = &bits[bit >> 5];
+    *word |= 1u << (bit & 0x1f);
 }
 }   // namespace ns_Scaleform_Render_BitSet_Set
 
@@ -7960,9 +7960,9 @@ struct ShapeDataInterface
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* object, unsigned int flag)
+bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* shape, unsigned int style)
 {
-    if (flag != 0)
+    if (style != 0)
     {
         struct Holder
         {
@@ -7970,11 +7970,11 @@ bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* object, unsigned in
             void* ptr;
         };
 
-        Holder holder;
-        holder.ptr = 0;
-        object->unk20(flag, &holder);
+        Holder f;
+        f.ptr = 0;
+        shape->unk20(style, &f);
 
-        void* ptr = holder.ptr;
+        void* ptr = f.ptr;
         bool result = ptr != 0;
         if (ptr != 0)
             Scaleform_RefCountImpl_Release(ptr);

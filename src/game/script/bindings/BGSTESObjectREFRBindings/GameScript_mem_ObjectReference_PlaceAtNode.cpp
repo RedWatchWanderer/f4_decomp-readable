@@ -84,17 +84,17 @@ struct SceneMethods {
 namespace GameScript {
 // src: PC_PDB_2019 0x14140b720
 TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
-                                               TESObjectREFR *apSelf, const BSFixedString &nodeName,
-                                               TESForm *object, unsigned count, bool forcePersist,
-                                               bool initiallyDisable, bool transient,
-                                               bool attachParent) throw() {
+                                               TESObjectREFR *apSelf, const BSFixedString &arg1,
+                                               TESForm *arg2, unsigned arg3, bool arg4,
+                                               bool arg5, bool arg6,
+                                               bool arg7) throw() {
   TESObjectREFR *result = 0;
-  if (!object) {
+  if (!arg2) {
     apVM->PostError("Cannot place a None object", auiStackID);
   } else {
     NiAVObject *root = SceneMethods::get3D(apSelf);
     if (root) {
-      NiAVObject *ptemp = BSUtilities_GetObjectByName(root, nodeName, true, true);
+      NiAVObject *ptemp = BSUtilities_GetObjectByName(root, arg1, true, true);
       if (ptemp) {
         NiPoint3 placepos, placerot;
         NiTransform trans(ptemp->m_world);
@@ -102,15 +102,15 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
         placepos.y = trans.m_Translate.y;
         placepos.z = trans.m_Translate.z;
         NiMatrix3_ToEulerAnglesXYZ(&trans.m_Rotate, placerot.x, placerot.y, placerot.z);
-        if (count) {
+        if (arg3) {
           TESObjectCELL *cell = apSelf->pParentCell;
-          result = GameScript_PlaceAtMeHelper(placepos, placerot, cell, TESObjectREFR_GetWorldSpace(apSelf), *object, count,
-                                 TESObjectREFR_GetCalcLevel(apSelf), forcePersist, initiallyDisable, transient,
-                                 attachParent ? apSelf : 0);
+          result = GameScript_PlaceAtMeHelper(placepos, placerot, cell, TESObjectREFR_GetWorldSpace(apSelf), *arg2, arg3,
+                                 TESObjectREFR_GetCalcLevel(apSelf), arg4, arg5, arg6,
+                                 arg7 ? apSelf : 0);
         }
       } else {
         char message[260];
-        const char *name = BSFixedString_QString(&nodeName);
+        const char *name = BSFixedString_QString(&arg1);
         BSsprintf_char_uint64(message, sizeof(message), "does not have a node named '%s'",
                       name ? name : "<UNKNOWN>");
         GameScript_LogFormError_TESForm(apSelf, message, apVM, auiStackID, 2);

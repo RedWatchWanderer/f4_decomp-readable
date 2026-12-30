@@ -107,16 +107,16 @@ extern const unsigned char PathingRequestFly_vftable[];
 extern void PathingRequest_ctor_2(PathingRequestFly* dest, const PathingRequestFly* source);
 
 // PathingRequestFly copy constructor  // src: PDB 1.10.155
-PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const PathingRequestFly& source)
+PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const PathingRequestFly& aRequest)
 {
-    PathingRequest_ctor_2(dest, &source);
+    PathingRequest_ctor_2(dest, &aRequest);
     dest->vftable = PathingRequestFly_vftable;
-    dest->hRef = source.hRef;
-    dest->pIdle = source.pIdle;
-    dest->fIdleTargetSpeed = source.fIdleTargetSpeed;
-    dest->fHeightOffsetMin = source.fHeightOffsetMin;
-    dest->fHeightOffsetMax = source.fHeightOffsetMax;
-    dest->bUseHeightOffset = source.bUseHeightOffset;
+    dest->hRef = aRequest.hRef;
+    dest->pIdle = aRequest.pIdle;
+    dest->fIdleTargetSpeed = aRequest.fIdleTargetSpeed;
+    dest->fHeightOffsetMin = aRequest.fHeightOffsetMin;
+    dest->fHeightOffsetMax = aRequest.fHeightOffsetMax;
+    dest->bUseHeightOffset = aRequest.bUseHeightOffset;
     return dest;
 }
 }   // namespace ns_PathingRequestFly_ctor_2
@@ -166,14 +166,14 @@ struct Arg1
 
 void BSPathingRequest_CopyTo();
 
-void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apArg1)
+void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 {
-	apArg1->u140 = apThis->u140;
-	apArg1->u148 = apThis->u148;
-	apArg1->u150 = apThis->u150;
-	apArg1->u15c = (unsigned char)apThis->u15c;
-	apArg1->u154 = apThis->u154;
-	apArg1->u158 = apThis->u158;
+	apDest->u140 = apThis->u140;
+	apDest->u148 = apThis->u148;
+	apDest->u150 = apThis->u150;
+	apDest->u15c = (unsigned char)apThis->u15c;
+	apDest->u154 = apThis->u154;
+	apDest->u158 = apThis->u158;
 	BSPathingRequest_CopyTo();
 }
 }   // namespace ns_PathingRequestFly_CopyTo
@@ -296,9 +296,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -323,10 +323,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingRequestFly_lambda_68625a15_operator_call(void* context, ManagedObject* const& object)
+bool PathingRequestFly_lambda_68625a15_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -343,10 +343,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingRequestFly_lambda_68625a15_helper_func_cdecl(ManagedObject* const& object)
+bool PathingRequestFly_lambda_68625a15_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -362,9 +362,9 @@ namespace ns_PathingRequestFly_lambda_5d3de27a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PathingRequestFly_lambda_5d3de27a_operator_call(void*, void** handle)
+bool PathingRequestFly_lambda_5d3de27a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingRequestFly_lambda_5d3de27a_operator_call
@@ -376,9 +376,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PathingRequestFly_lambda_5d3de27a_helper_func_cdecl(void* const& item)
+bool PathingRequestFly_lambda_5d3de27a_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingRequestFly_lambda_5d3de27a_helper_func_cdecl
@@ -478,11 +478,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_PathingRequestFly(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_PathingRequestFly(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PathingRequestFly;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFly
@@ -509,19 +509,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFly;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFly;
@@ -801,9 +801,9 @@ struct BSPathingRequest {
     void BSPathingRequest_SetProcessSynchronously(bool a_set);
 };
 
-void BSPathingRequest::BSPathingRequest_SetProcessSynchronously(bool a_set)
+void BSPathingRequest::BSPathingRequest_SetProcessSynchronously(bool aRH)
 {
-    if (a_set) {
+    if (aRH) {
         SearchParameters_uiFlags |= 0x200;
     } else {
         SearchParameters_uiFlags &= ~0x200;

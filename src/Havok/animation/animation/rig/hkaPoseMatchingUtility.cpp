@@ -49,25 +49,25 @@ public:
     void computeAlignment(const hkQsTransformf* poseA, const hkQsTransformf* poseB, hkQsTransformf& alignAxisOut, hkQsTransformf& alignFullOut) const;
 };
 
-void hkaPoseMatchingUtility::computeAlignment(const hkQsTransformf* poseA, const hkQsTransformf* poseB, hkQsTransformf& alignAxisOut, hkQsTransformf& alignFullOut) const {
-    hkQuaternionf qA;
-    hkQuaternionf qB;
-    computeOrientation(poseA, qA);
-    computeOrientation(poseB, qB);
-    alignFullOut.setIdentity();
-    const hkQsTransformf& rootB = poseB[m_rootBone];
-    const hkQsTransformf& rootA = poseA[m_rootBone];
-    alignFullOut.m_translation = rootB.m_translation;
-    alignFullOut.m_rotation.setMulInverse(qB, qA);
+void hkaPoseMatchingUtility::computeAlignment(const hkQsTransformf* animPoseModelSpace, const hkQsTransformf* ragdollPoseWorldSpace, hkQsTransformf& animWorldFromModel, hkQsTransformf& ragdollWorldFromModel) const {
+    hkQuaternionf refFrame;
+    hkQuaternionf ragdollFrame;
+    computeOrientation(animPoseModelSpace, refFrame);
+    computeOrientation(ragdollPoseWorldSpace, ragdollFrame);
+    ragdollWorldFromModel.setIdentity();
+    const hkQsTransformf& rootB = ragdollPoseWorldSpace[m_rootBone];
+    const hkQsTransformf& rootA = animPoseModelSpace[m_rootBone];
+    ragdollWorldFromModel.m_translation = rootB.m_translation;
+    ragdollWorldFromModel.m_rotation.setMulInverse(ragdollFrame, refFrame);
     hkVector4f rotatedA;
-    rotatedA._setRotatedDir(alignFullOut.m_rotation, rootA.m_translation);
-    alignFullOut.m_translation.sub(rotatedA);
-    alignAxisOut.setIdentity();
-    alignAxisOut = alignFullOut;
-    hkQuaternionf rest;
-    hkSimdFloat32 angle;
-    alignAxisOut.m_rotation.decomposeRestAxis(m_upAxis, rest, angle);
-    alignAxisOut.m_rotation.setAxisAngle(m_upAxis, angle);
+    rotatedA._setRotatedDir(ragdollWorldFromModel.m_rotation, rootA.m_translation);
+    ragdollWorldFromModel.m_translation.sub(rotatedA);
+    animWorldFromModel.setIdentity();
+    animWorldFromModel = ragdollWorldFromModel;
+    hkQuaternionf qOut;
+    hkSimdFloat32 angOut;
+    animWorldFromModel.m_rotation.decomposeRestAxis(m_upAxis, qOut, angOut);
+    animWorldFromModel.m_rotation.setAxisAngle(m_upAxis, angOut);
 }
 }   // namespace ns_hkaPoseMatchingUtility_computeReferenceFrame
 
@@ -130,16 +130,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const CandidatePoseInfo* entry)
+void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const CandidatePoseInfo* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     CandidatePoseInfo* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -167,7 +167,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_hkaPoseMatchingUtility(EntryArray* array, const CandidatePoseInfo* entry)
+void hkArray_pushBack_hkaPoseMatchingUtility(EntryArray* array, const CandidatePoseInfo* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -175,8 +175,8 @@ void hkArray_pushBack_hkaPoseMatchingUtility(EntryArray* array, const CandidateP
     CandidatePoseInfo* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;

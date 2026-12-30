@@ -80,10 +80,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureRange_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureRange_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_BGSProcedureRange_lambda_3763db3e_ctor
@@ -103,7 +103,7 @@ struct Holder
     Entry** slot;
 };
 
-bool BGSProcedureRange_lambda_3763db3e_operator_call(Holder* self, Entry* other)
+bool BGSProcedureRange_lambda_3763db3e_operator_call(Holder* self, Entry* arEntry)
 {
     void (*currentHelper)() = BSTSmartPointerPrivate_IfHelperDummy;
     if (self->current->refCount == 0)
@@ -111,13 +111,13 @@ bool BGSProcedureRange_lambda_3763db3e_operator_call(Holder* self, Entry* other)
         currentHelper = nullptr;
     }
     void (*otherHelper)() = BSTSmartPointerPrivate_IfHelperDummy;
-    if (other->refCount == 0)
+    if (arEntry->refCount == 0)
     {
         otherHelper = nullptr;
     }
     if (otherHelper == currentHelper)
     {
-        *self->slot = other;
+        *self->slot = arEntry;
     }
     return *self->slot == nullptr;
 }
@@ -147,9 +147,9 @@ struct Value {
 };
 
 // Copies the value from another wrapper and returns this one.
-Value& Value::BGSProcedureRange_lambda_3917b636_ctor(const Value& other)
+Value& Value::BGSProcedureRange_lambda_3917b636_ctor(const Value& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 }   // namespace ns_BGSProcedureRange_lambda_3917b636_ctor
@@ -161,10 +161,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureRange_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureRange_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -177,10 +177,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureRange_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureRange_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -218,10 +218,10 @@ public:
     Checker* checker;
 };
 
-uint32_t AllCheck::BGSProcedureRange_lambda_b4f61d57_operator_call(uint32_t index, Item* item)
+uint32_t AllCheck::BGSProcedureRange_lambda_b4f61d57_operator_call(uint32_t index, Item* apSetting)
 {
-    if (item)
-        *allPassed &= checker->Check(item);
+    if (apSetting)
+        *allPassed &= checker->Check(apSetting);
     return 1;
 }
 }   // namespace ns_BGSProcedureRange_lambda_b4f61d57_operator_call
@@ -394,13 +394,13 @@ void BGSProcedureRange_UpdateStartIdlingCooldown(FormProcessor* processor, FormC
 bool BGSProcedureRange_DoGuidedRanging(FormProcessor* processor, FormContext* context);
 void BGSProcedureRange_DoDynamicRanging(FormProcessor* processor, FormContext* context);
 
-void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* context)
+void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* arContext)
 {
-    BGSProcedureRange_UpdateLeader(processor, context);
-    BGSProcedureRange_UpdateStartIdlingCooldown(processor, context);
-    if (!BGSProcedureRange_DoGuidedRanging(processor, context))
+    BGSProcedureRange_UpdateLeader(processor, arContext);
+    BGSProcedureRange_UpdateStartIdlingCooldown(processor, arContext);
+    if (!BGSProcedureRange_DoGuidedRanging(processor, arContext))
     {
-        BGSProcedureRange_DoDynamicRanging(processor, context);
+        BGSProcedureRange_DoDynamicRanging(processor, arContext);
     }
 }
 }   // namespace ns_BGSProcedureRange_ProcessHigh
@@ -616,12 +616,12 @@ Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
 void AIProcess_StartRangeWaypointIdleTimer(void* state);
 }
 
-void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const Arguments* args)
+void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const Arguments* arContext)
 {
-    Actor* form = args->target->baseForm;
+    Actor* form = arContext->target->baseForm;
     Actor* target = form->cFormType == 0x41 ? form : 0;
     if (target) {
-        Actor* source = *args->source;
+        Actor* source = *arContext->source;
         if (source->pCurrentProcess) {
             if (target->subobject.Slot5() > real_40a00000 ||
                 source->vtable[0xFE](source) ||
@@ -1758,14 +1758,14 @@ struct MovementMessageUpdateRequestImmediate {
     BSPathingSolution* spPath;
 };
 
-extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecState* self, MovementMessageUpdateRequestImmediate* holder)
+extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecState* self, MovementMessageUpdateRequestImmediate* arEvent)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->unk94, &result);
     void* ptr = result;
     if (ptr != nullptr) {
         if (self->unk_b8 == 4U) {
-            float len = BSPathingSolution_ComputeDistanceBetweenNodes(holder->spPath, 0, 0xFFFFFFFFU);
+            float len = BSPathingSolution_ComputeDistanceBetweenNodes(arEvent->spPath, 0, 0xFFFFFFFFU);
             if (len > real_34000000) {
                 SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(ptr, len);
             }
@@ -1848,18 +1848,18 @@ public:
 	TESObjectREFR*    target;      // F8
 };
 
-bool BGSProcedureRangeExecState::BGSProcedureRangeExecState_SelectBestWaypointForActor(void* a_context, BSNavmeshWaypoint* a_best)
+bool BGSProcedureRangeExecState::BGSProcedureRangeExecState_SelectBestWaypointForActor(void* apActor, BSNavmeshWaypoint* arOutWaypoint)
 {
 	bool found = false;
 	fLastWaypointEvalTime = static_cast<float>(appTimer_uiLastTime) * real_3a83126f;
-	BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor(a_context, target->position, fRangingSearchDistanceSC_uValue_str, fRangingearchHeightSC_uValue_str);
+	BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor(apActor, target->position, fRangingSearchDistanceSC_uValue_str, fRangingearchHeightSC_uValue_str);
 	if (candidates.size != 0) {
 		float best = 0.0f;
 		for (Candidate* it = candidates.begin(), *end = candidates.end(); it != end; ++it) {
 			if (it->score > best) {
 				found = true;
 				best = it->score;
-				*a_best = it->info;
+				*arOutWaypoint = it->info;
 			}
 		}
 	}
@@ -1889,38 +1889,38 @@ void AITimeStamp_SaveGame(const Payload* self, BGSSaveGameBuffer* buffer);
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 }
 
-void FUN_ADDRESS(const Payload* self, BGSSaveGameBuffer* buffer)
+void FUN_ADDRESS(const Payload* self, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    AITimeStamp_SaveGame(self, buffer);
+    AITimeStamp_SaveGame(self, apSaveGameBuffer);
 
-    uint32_t end = buffer->iBufferPosition;
+    uint32_t end = apSaveGameBuffer->iBufferPosition;
     const uint32_t value = self->value;
     end += 4;
-    if (end > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
-    buffer->iBufferPosition = end;
+    if (end > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = value;
+    apSaveGameBuffer->iBufferPosition = end;
 
     end += 4;
     const float x = self->x;
-    if (end > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = x;
-    buffer->iBufferPosition = end;
+    if (end > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = x;
+    apSaveGameBuffer->iBufferPosition = end;
 
     end += 4;
     const float y = self->y;
-    if (end > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = y;
-    buffer->iBufferPosition = end;
+    if (end > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = y;
+    apSaveGameBuffer->iBufferPosition = end;
 
     end += 4;
     const float z = self->z;
-    if (end > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = z;
-    buffer->iBufferPosition = end;
+    if (end > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = z;
+    apSaveGameBuffer->iBufferPosition = end;
 }
 }   // namespace ns_RangeFollowerInfo_SaveGame
 
@@ -2370,19 +2370,19 @@ struct Owner300 {
     void* sink;
 };
 
-void SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(Owner300* self, float value)
+void SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(Owner300* arActor, float afCurrentDistanceC)
 {
     uint32_t flags = 0x41;
-    if (value > fMinDistToRunC_uValue_str)
+    if (afCurrentDistanceC > fMinDistToRunC_uValue_str)
         flags = 0x81;
-    else if (value > fMinDistToJogC_uValue_str)
+    else if (afCurrentDistanceC > fMinDistToJogC_uValue_str)
         flags = 0x1001;
-    else if (value > fMinDistToWalkFastC_uValue_str)
+    else if (afCurrentDistanceC > fMinDistToWalkFastC_uValue_str)
         flags = 0x2001;
 
-    void* sink = self->sink;
+    void* sink = arActor->sink;
     if (sink)
-        AIProcess_SetActorsAnimation(sink, self, flags, 0);
+        AIProcess_SetActorsAnimation(sink, arActor, flags, 0);
 }
 }   // namespace ns_SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange
 
@@ -2416,11 +2416,11 @@ struct Vec3 {
     void FixPathingLocationZ(float target, bool flag);
 };
 
-void Vec3::FixPathingLocationZ(float target, bool flag)
+void Vec3::FixPathingLocationZ(float aRefZ, bool isSwimming)
 {
     Vec3 v = *this;
-    if (BSPathingLocation_IsWaterLocation(this, true) || flag)
-        v.z = target;
+    if (BSPathingLocation_IsWaterLocation(this, true) || isSwimming)
+        v.z = aRefZ;
     else {
         float out;
         if (BSPathingLocation_GetNavMeshZRange(this, &out))
@@ -2436,12 +2436,12 @@ struct R { char pad[4]; uint32_t d; };
 extern "C" R* BGSRangeFormationsSingleton_QFollowerInfo(void*, int*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
-int BGSProcedureRange_lambda_544a6126_operator_call(void* self, int* a, int* b)
+int BGSProcedureRange_lambda_544a6126_operator_call(void* self, int* a, int* ahActorRight)
 {
     int v;
     v = *a;
     R* followerInfo = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
-    v = *b;
+    v = *ahActorRight;
     R* followerInfo2 = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     uint32_t d1 = followerInfo ? followerInfo->d : 0xffffffffu;
     uint32_t d2 = followerInfo2 ? followerInfo2->d : 0xffffffffu;
@@ -2474,10 +2474,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureRange_lambda_295e0008_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureRange_lambda_295e0008_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2490,10 +2490,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureRange_lambda_07d5c107_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureRange_lambda_07d5c107_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2506,10 +2506,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureRange_lambda_4ff0e854_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureRange_lambda_4ff0e854_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2597,9 +2597,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureRange_lambda_7036b973_helper_func_cdecl(void* const& item)
+bool BGSProcedureRange_lambda_7036b973_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureRange_lambda_7036b973_helper_func_cdecl
@@ -2609,12 +2609,12 @@ namespace ns_BGSProcedureRange_lambda_4f851cc7_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -2651,9 +2651,9 @@ struct Functor
     }
 };
 
-uint32_t BGSProcedureRange_lambda_fecbe090_operator_call(Functor* self, Form** form)
+uint32_t BGSProcedureRange_lambda_fecbe090_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_BGSProcedureRange_lambda_fecbe090_operator_call
 
@@ -2753,15 +2753,15 @@ public:
     BSTArrayBase items;
 };
 
-void SortedArray::ArrayQuickSortRecursive_lambda_544a6126(Comparison& compare, uint32_t first, uint32_t last)
+void SortedArray::ArrayQuickSortRecursive_lambda_544a6126(Comparison& arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (first < last)
+    if (aiLowIndex < aiHighIndex)
     {
-        uint32_t pivot = ArrayPartitionRecursive_lambda_544a6126(compare, first, last);
+        uint32_t pivot = ArrayPartitionRecursive_lambda_544a6126(arFunctor, aiLowIndex, aiHighIndex);
         if (pivot != 0)
-            ArrayQuickSortRecursive_lambda_544a6126(compare, first, pivot - 1);
+            ArrayQuickSortRecursive_lambda_544a6126(arFunctor, aiLowIndex, pivot - 1);
         if (pivot < items.size - 1)
-            ArrayQuickSortRecursive_lambda_544a6126(compare, pivot + 1, last);
+            ArrayQuickSortRecursive_lambda_544a6126(arFunctor, pivot + 1, aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_544a6126
@@ -2770,10 +2770,10 @@ void SortedArray::ArrayQuickSortRecursive_lambda_544a6126(Comparison& compare, u
 namespace ns_BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BGSProcedureRange {
 extern "C" void BSCRC32_GenerateCRC_2(int*, int, int);
 
-int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BGSProcedureRange(int* self, int a)
+int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BGSProcedureRange(int* aData, int aInitialValue)
 {
     int result;
-    BSCRC32_GenerateCRC_2(&result, *self, a);
+    BSCRC32_GenerateCRC_2(&result, *aData, aInitialValue);
     return result;
 }
 }   // namespace ns_BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BGSProcedureRange
@@ -2782,11 +2782,11 @@ int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BGSProcedureRa
 namespace ns_BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType {
 extern "C" void BSCRC32_GenerateCRC_2(int*, int, int);
 
-int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType(int* self, int a, int unused)
+int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType(int* aData, int aInitialValue, int unused)
 {
-    int result;
-    BSCRC32_GenerateCRC_2(&result, *self, a);
-    return result;
+    int uiCRC;
+    BSCRC32_GenerateCRC_2(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType
 
@@ -2929,76 +2929,76 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 // Walks the ray from triangle to triangle until it reaches the end point, a closed edge, or the step limit; result
 // gets the last edge reached (or the end point, with its height on the navmesh, when the walk succeeds).
 template <class MatchEdgeFunctor, class TraversalFunctor>
-bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTraverse, BSFastNavmeshEdgeLocation& result)
+bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
     bool success = start->navmesh != NULL;
     if (success) {
-        NiPoint3 position = start->location;
-        NiPoint3 target = *end;
-        BSFastNavmeshEdgeLocation current = *start;
+        NiPoint3 rayStart = start->location;
+        NiPoint3 rayEnd = *end;
+        BSFastNavmeshEdgeLocation hcurrentEdge = *start;
         uint32_t steps = 0;
         do {
-            current.edge = current.navmesh->FindExitEdge(current.triangle, position, target, current.location);
-            if (current.edge == -1) {
+            hcurrentEdge.edge = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
+            if (hcurrentEdge.edge == -1) {
                 break;
             }
             success = ++steps < 1000;
             if (!success) {
                 break;
             }
-            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(current);
-            BSFastNavmeshEdgeHandle next;
-            if (!matchEdge(current, next)) {
+            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
+            BSFastNavmeshEdgeHandle hmatchingEdge;
+            if (!arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge)) {
                 success = false;
                 break;
             }
-            success = canTraverse(current, next, edgeType);
+            success = arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
             if (!success) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
-                NiPoint3 edgeStart;
-                NiPoint3 edgeEnd;
-                success = next.navmesh->GetEdgeVertices(next.triangle, next.edge, &edgeStart, &edgeEnd);
+                NiPoint3 edgeVert0;
+                NiPoint3 edgeVert1;
+                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
                 if (!success) {
                     break;
                 }
                 float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeStart, edgeEnd, position, target, t);
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
                 if (t > 1.0f) {
                     t = 1.0f;
                 } else if (!(t >= 0.0f)) {
                     t = 0.0f;
                 }
-                position = edgeStart + (edgeEnd - edgeStart) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
 
                 // Step slightly into the new triangle, toward its centre.
-                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(next.navmesh->triangles.data)[next.triangle];
-                NiPoint3* vertices = static_cast<NiPoint3*>(next.navmesh->vertices.data);
+                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->triangles.data)[hmatchingEdge.triangle];
+                NiPoint3* vertices = static_cast<NiPoint3*>(hmatchingEdge.navmesh->vertices.data);
                 NiPoint3 centre = vertices[triangle.vertices[0]];
                 centre += vertices[triangle.vertices[1]];
                 centre += vertices[triangle.vertices[2]];
                 centre *= 0.333333f;
-                position += (centre - position) * BSNavmeshRaycast_fEpsilonSC;
+                rayStart += (centre - rayStart) * BSNavmeshRaycast_fEpsilonSC;
 
                 // When the end point is behind the edge, the walk ends here.
-                NiPoint3 edgeDirection = edgeEnd - edgeStart;
-                NiPoint3 toTarget = target - position;
+                NiPoint3 edgeDirection = edgeVert1 - edgeVert0;
+                NiPoint3 toTarget = rayEnd - rayStart;
                 if (!(toTarget.y * edgeDirection.x - toTarget.x * edgeDirection.y > 0.0f)) {
-                    target = position;
+                    rayEnd = rayStart;
                 }
             }
-            static_cast<BSFastNavmeshEdgeHandle&>(current) = next;
-        } while (current.edge != -1);
+            static_cast<BSFastNavmeshEdgeHandle&>(hcurrentEdge) = hmatchingEdge;
+        } while (hcurrentEdge.edge != -1);
 
-        result = current;
+        arOutLocation = hcurrentEdge;
         if (success) {
-            result.edge = -1;
-            float z = target.z;
-            current.navmesh->ComputeTriangleZForLocation(current.triangle, target, z);
-            result.location.x = target.x;
-            result.location.y = target.y;
-            result.location.z = z;
+            arOutLocation.edge = -1;
+            float z = rayEnd.z;
+            hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
+            arOutLocation.location.x = rayEnd.x;
+            arOutLocation.location.y = rayEnd.y;
+            arOutLocation.location.z = z;
         }
     }
     return success;
@@ -3016,10 +3016,10 @@ extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void*, void*);
 struct Node { char pad[0x40]; Node* next; };
 struct S { uint32_t f0; char pad4[0xc]; Node* list; };
 
-void BSTBTreePolicy_ClearEachImpl_Setting(S* self, void* a, bool flag)
+void BSTBTreePolicy_ClearEachImpl_Setting(S* self, void* arFunctor, bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_Setting(self, (char*)self + 8, a, flag);
-    if (flag && self->list) {
+    BSTBTreePolicy_ClearNode_Setting(self, (char*)self + 8, arFunctor, abFreeMemory);
+    if (abFreeMemory && self->list) {
         Node* p = self->list;
         do {
             Node* old = p;
@@ -3048,23 +3048,23 @@ struct M {
     P* list;
 };
 
-void BSTBTreePolicy_ClearNode_Setting(M* self, P** slot, void* arFunctor, bool flag)
+void BSTBTreePolicy_ClearNode_Setting(M* self, P** appNode, void* arFunctor, bool abFreeMemory)
 {
-    P* p = *slot;
+    P* p = *appNode;
     if (p) {
         uint32_t n = p->count;
         if (n) {
             P** a = (P**)((char*)p + 0x40);
             char* q = (char*)p;
             do {
-                BSTBTreePolicy_ClearNode_Setting(self, a, arFunctor, flag);
+                BSTBTreePolicy_ClearNode_Setting(self, a, arFunctor, abFreeMemory);
                 BSFixedString_dtor(q);
                 q += 0x10;
                 a++;
             } while (--n);
-            BSTBTreePolicy_ClearNode_Setting(self, a, arFunctor, flag);
+            BSTBTreePolicy_ClearNode_Setting(self, a, arFunctor, abFreeMemory);
         }
-        if (flag) {
+        if (abFreeMemory) {
             BSTObjectArenaHeapAlloc_Deallocate(self, p);
             self->f4 -= 4;
         } else {
@@ -3073,7 +3073,7 @@ void BSTBTreePolicy_ClearNode_Setting(M* self, P** slot, void* arFunctor, bool f
             self->list = p;
         }
     }
-    *slot = 0;
+    *appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_Setting
 
@@ -3125,8 +3125,8 @@ struct UInt32EndIter {
 
 // Iterates array items with a callback and erases items flagged for removal.
 // src: PC_PDB_2019 0x14001c8a0
-void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    bool removeItem = false;
+void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    bool bshouldDelete = false;
     uint32_t* it;
     if (size == 0) {
         it = 0;
@@ -3135,11 +3135,11 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
     }
     int result = 1;
     while (it != UInt32EndIter(this).ptr && result == 1) {
-        removeItem = false;
-        result = BGSProcedureRange_lambda_53988c36_operator_call(ctx, it, &removeItem);
-        if (removeItem) {
+        bshouldDelete = false;
+        result = BGSProcedureRange_lambda_53988c36_operator_call(aFunctor, it, &bshouldDelete);
+        if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -3170,15 +3170,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -3286,11 +3286,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_MovementMessageUpdateRequestImmediate_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, uint32_t start, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+uint32_t Find_MovementMessageUpdateRequestImmediate_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue, uint32_t aiStartIndex, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3308,11 +3308,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+uint32_t Find_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3357,12 +3357,12 @@ struct LocationEqual {
 
 struct LocationArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_BGSProcedureRangeExecState(const LocationArray* locations, const WaypointRecord& target,
-                  unsigned start, const LocationEqual& equal) {
+int Find_BGSProcedureRangeExecState(const LocationArray* arArray, const WaypointRecord& arValue,
+                  unsigned aiStartIndex, const LocationEqual& arFunctor) {
     int result = -1;
-    for (unsigned i = start; i < locations->size && result == -1; ++i) {
-        const WaypointRecord& entry = static_cast<const WaypointRecord*>(locations->data)[i];
-        if (equal(entry.Waypoint, target.Waypoint))
+    for (unsigned i = aiStartIndex; i < arArray->size && result == -1; ++i) {
+        const WaypointRecord& entry = static_cast<const WaypointRecord*>(arArray->data)[i];
+        if (arFunctor(entry.Waypoint, arValue.Waypoint))
             result = i;
     }
     return result;
@@ -3385,12 +3385,12 @@ struct IdArray
 };
 
 // Index of the first element equal to value at or after start, or -1.
-int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const IdArray* array, const uint32_t* value, uint32_t start)
+int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const IdArray* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i)
     {
-        if (array->allocator.data[i] == *value)
+        if (arArray->allocator.data[i] == *arValue)
             index = i;
     }
     return index;
@@ -3415,17 +3415,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -3436,7 +3436,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
@@ -3459,17 +3459,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -3480,7 +3480,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2
@@ -3498,14 +3498,14 @@ extern Result* BGSProcedureBase_ParameterArray_GetParam_2(void*, uint32_t, void*
 };
 struct Obj { char pad[0x10]; char b; };
 
-uint32_t BGSProcedureBase::GetParam(void** pp, uint32_t auiParamIndex, uint32_t def)
+uint32_t BGSProcedureBase::GetParam(void** arContext, uint32_t auiParamIndex, uint32_t aDefault)
 {
-    Obj* obj = (Obj*)*pp;
+    Obj* obj = (Obj*)*arContext;
     void* x = *(void**)((char*)obj + 0x10);
-    Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)this + 8, auiParamIndex, x, def);
+    Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)this + 8, auiParamIndex, x, aDefault);
     if (r)
         return r->val;
-    return def;
+    return aDefault;
 }
 }   // namespace ns_BGSProcedureBase_GetParam_BGSPackageDataInt_int
 
@@ -3526,7 +3526,7 @@ struct S {
 extern Chunk* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
 extern void BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(S*, Chunk**, void*, void*, void*, bool);
 
-void BSTBTreePolicy_InsertEntryAtRoot_Setting(S* self, void* a, void* b, void* c, bool d)
+void BSTBTreePolicy_InsertEntryAtRoot_Setting(S* self, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (self->cur == nullptr) {
         Chunk* chunk;
@@ -3541,7 +3541,7 @@ void BSTBTreePolicy_InsertEntryAtRoot_Setting(S* self, void* a, void* b, void* c
         self->cur = chunk;
         chunk->next = nullptr;
     }
-    BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(self, &self->cur, a, b, c, d);
+    BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(self, &self->cur, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_Setting
 
@@ -3560,11 +3560,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_MovementMessageUpdateRequestImmediate_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_MovementMessageUpdateRequestImmediate_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3582,11 +3582,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+bool IsInArray_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3627,9 +3627,9 @@ struct Arr {
     uint32_t size;
 };
 
-bool IsInArray_BGSProcedureRange(Arr* self, int* value)
+bool IsInArray_BGSProcedureRange(Arr* arArray, int* arValue)
 {
-    int n = (int)self->size;
+    int n = (int)arArray->size;
     int found = -1;
     uint32_t i = 0;
     uint64_t idx = 0;
@@ -3638,7 +3638,7 @@ bool IsInArray_BGSProcedureRange(Arr* self, int* value)
     do {
         if (found != -1)
             break;
-        if (self->data[idx] == *value)
+        if (arArray->data[idx] == *arValue)
             found = (int)i;
         ++i;
         ++idx;
@@ -3759,7 +3759,7 @@ struct TreeNode {
 };
 
 // Visits every key of the subtree in order.  Returns 1 when the walk ran to the end, else the value that stopped it.
-uint32_t TreeNode::BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeysPass& visitor)
+uint32_t TreeNode::BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeysPass& arFunctor)
 {
     uint32_t remaining = count;
     if (remaining != 0) {
@@ -3767,18 +3767,18 @@ uint32_t TreeNode::BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeysPass& visit
         TreeEntry* entry = entries;
         do {
             if (*child) {
-                uint32_t result = (*child)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(visitor);
+                uint32_t result = (*child)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor);
                 if (result != 1) {
                     return result;
                 }
             }
             if (entry->key) {
-                visitor(entry->key);
+                arFunctor(entry->key);
             }
             ++entry;
             ++child;
         } while (--remaining != 0);
-        return *child ? (*child)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(visitor) : 1;
+        return *child ? (*child)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor) : 1;
     }
     return 1;
 }
@@ -3812,7 +3812,7 @@ static void log_release(void* p)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
 }
 
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Self* self, void* unused, bool releaseList)
+void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Self* self, void* aFunctor, bool abFreeMemory)
 {
     Elem* e = self->list;
     if (e) {
@@ -3827,7 +3827,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_B
                 ++e;
             } while (n);
         }
-        if (releaseList) {
+        if (abFreeMemory) {
             log_release(self->list);
             self->count = 0;
             self->list = nullptr;
@@ -3910,7 +3910,7 @@ struct EntryArray
 uint32_t ArrayPartitionRecursive_lambda_544a6126(EntryArray* array, const SortOrder& order, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_544a6126(EntryArray* array, const SortOrder& order, uint32_t first, uint32_t last);
 
-void EntryArray::QuickSort_lambda_544a6126(const SortOrder& order)
+void EntryArray::QuickSort_lambda_544a6126(const SortOrder& arFunctor)
 {
     if (size <= 1)
         return;
@@ -3919,11 +3919,11 @@ void EntryArray::QuickSort_lambda_544a6126(const SortOrder& order)
     if (last == 0)
         return;
 
-    const uint32_t pivot = ArrayPartitionRecursive_lambda_544a6126(this, order, 0, last);
+    const uint32_t pivot = ArrayPartitionRecursive_lambda_544a6126(this, arFunctor, 0, last);
     if (pivot != 0)
-        ArrayQuickSortRecursive_lambda_544a6126(this, order, 0, pivot - 1);
+        ArrayQuickSortRecursive_lambda_544a6126(this, arFunctor, 0, pivot - 1);
     if (pivot < size - 1)
-        ArrayQuickSortRecursive_lambda_544a6126(this, order, pivot + 1, last);
+        ArrayQuickSortRecursive_lambda_544a6126(this, arFunctor, pivot + 1, last);
 }
 }   // namespace ns_QuickSort_lambda_544a6126
 
@@ -3942,11 +3942,11 @@ extern "C" bool BSTBTreePolicy_RemoveEntry_Setting(void* self, void* node, uint3
                              void* key, void* context);
 
 // src: target disassembly
-bool RemoveEntry(void* self, void** link, void* key, void* context)
+bool RemoveEntry(void* self, void** arpNode, void* arKey, void* arFunctor)
 {
-    void* node = *link;
+    void* node = *arpNode;
     uint32_t changed = 0;
-    bool removed = BSTBTreePolicy_RemoveEntry_Setting(self, node, &changed, key, context);
+    bool removed = BSTBTreePolicy_RemoveEntry_Setting(self, node, &changed, arKey, arFunctor);
 
     if (changed != 0) {
         uint8_t* nodeBytes = static_cast<uint8_t*>(node);
@@ -3954,7 +3954,7 @@ bool RemoveEntry(void* self, void** link, void* key, void* context)
         if (count == 0) {
             void*& next = *reinterpret_cast<void**>(nodeBytes + 0x40);
             if (next) {
-                *link = next;
+                *arpNode = next;
                 void*& freeHead =
                     *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x10);
                 next = freeHead;
@@ -3993,48 +3993,48 @@ void BSTBTreePolicy_ShiftLeft_Setting(NameNode* node, uint32_t index, uint32_t n
 void BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(NameTree* tree, NameNode* node, NameNode* child, uint32_t* needsRebalance, uint32_t index);
 void BSTBTreePolicy_HandleUnderflow_Setting(NameTree* tree, NameNode* node, NameNode* child, uint32_t* needsRebalance, uint32_t index);
 
-bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, NameNode* node, uint32_t* needsRebalance,
-                  const BSFixedString* name, void* removalContext)
+bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, NameNode* apNode, uint32_t* aruiHeightModified,
+                  const BSFixedString* arKey, void* arFunctor)
 {
-    uint32_t count = node->count;
+    uint32_t count = apNode->count;
     uint32_t lower = 0;
     uint32_t upper = count;
     // Find the first record whose interned text address is at or above the target.
     while (lower < upper)
     {
         uint32_t midpoint = (upper + lower) / 2;
-        const char* target = BSFixedString_QString(name);
-        if (target <= BSFixedString_QString(&node->records[midpoint].name))
+        const char* target = BSFixedString_QString(arKey);
+        if (target <= BSFixedString_QString(&apNode->records[midpoint].name))
             upper = midpoint;
         else
             lower = midpoint + 1;
     }
 
-    NameNode* child = node->children[upper];
-    if (upper < count && node->records[upper].name.pData == name->pData)
+    NameNode* child = apNode->children[upper];
+    if (upper < count && apNode->records[upper].name.pData == arKey->pData)
     {
-        BSFixedString_dtor(&node->records[upper].name);
+        BSFixedString_dtor(&apNode->records[upper].name);
         if (!child)
         {
             --count;
-            BSTBTreePolicy_ShiftLeft_Setting(node, upper, count);
-            node->count = count;
-            *needsRebalance = count < 2;
+            BSTBTreePolicy_ShiftLeft_Setting(apNode, upper, count);
+            apNode->count = count;
+            *aruiHeightModified = count < 2;
         }
         else
         {
-            BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(tree, node, child, needsRebalance, upper);
-            if (*needsRebalance)
-                BSTBTreePolicy_HandleUnderflow_Setting(tree, node, child, needsRebalance, upper);
+            BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(tree, apNode, child, aruiHeightModified, upper);
+            if (*aruiHeightModified)
+                BSTBTreePolicy_HandleUnderflow_Setting(tree, apNode, child, aruiHeightModified, upper);
         }
         return true;
     }
 
     if (child)
     {
-        bool removed = BSTBTreePolicy_RemoveEntry_Setting(tree, child, needsRebalance, name, removalContext);
-        if (*needsRebalance)
-            BSTBTreePolicy_HandleUnderflow_Setting(tree, node, child, needsRebalance, upper);
+        bool removed = BSTBTreePolicy_RemoveEntry_Setting(tree, child, aruiHeightModified, arKey, arFunctor);
+        if (*aruiHeightModified)
+            BSTBTreePolicy_HandleUnderflow_Setting(tree, apNode, child, aruiHeightModified, upper);
         return removed;
     }
     return false;
@@ -4062,14 +4062,14 @@ struct LocalBGSSaveGameBuffer;
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, LocalHazard** smartPointer) throw();
 void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
-    LocalHazard* hazard = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, &hazard);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, hazard, flags);
-    if (hazard)
+    LocalHazard* spForm = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahHandle, &spForm);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, spForm, aiUnusuedMetaDataArg);
+    if (spForm)
     {
-        LocalBSHandleRefObject* ref = &hazard->handleRefObject;
+        LocalBSHandleRefObject* ref = &spForm->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -4091,12 +4091,12 @@ struct BGSSaveGameBuffer {
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void BGSSaveGameBuffer::SaveSimpleData(uint32_t value)
+void BGSSaveGameBuffer::SaveSimpleData(uint32_t aData)
 {
     uint32_t newPosition = iBufferPosition + 4;
     if (newPosition > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, newPosition);
-    *reinterpret_cast<uint32_t*>(Buffer + iBufferPosition) = value;
+    *reinterpret_cast<uint32_t*>(Buffer + iBufferPosition) = aData;
     iBufferPosition = newPosition;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_int
@@ -4127,7 +4127,7 @@ struct MapNode
 	bool BSTBTreePolicy_Search_Setting(const BSFixedString& a_key, void**& a_result);
 };
 
-bool MapNode::BSTBTreePolicy_Search_Setting(const BSFixedString& a_key, void**& a_result)
+bool MapNode::BSTBTreePolicy_Search_Setting(const BSFixedString& arKey, void**& arFunctor)
 {
 	MapNode* node = this;
 	do
@@ -4138,15 +4138,15 @@ bool MapNode::BSTBTreePolicy_Search_Setting(const BSFixedString& a_key, void**& 
 		while (low < high)
 		{
 			unsigned int mid = (high + low) >> 1;
-			unsigned long long key = a_key.BSFixedString_QString();
+			unsigned long long key = arKey.BSFixedString_QString();
 			if (key <= node->m_entries[mid].m_key.BSFixedString_QString())
 				high = mid;
 			else
 				low = mid + 1;
 		}
-		if (high < count && node->m_entries[high].m_key.m_handle == a_key.m_handle)
+		if (high < count && node->m_entries[high].m_key.m_handle == arKey.m_handle)
 		{
-			*a_result = node->m_entries[high].m_value;
+			*arFunctor = node->m_entries[high].m_value;
 			return true;
 		}
 		node = node->m_children[high];
@@ -4181,19 +4181,19 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -4207,7 +4207,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4215,7 +4215,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4252,19 +4252,19 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -4278,7 +4278,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4286,7 +4286,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4301,9 +4301,9 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
 namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor {
 extern "C" void BSTBTreePolicy_InsertEntryAtRoot_Setting(void*, void*, void*, void*, bool);
 
-void BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(void* a, void* b, void* c, void* d)
+void BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(void* a, void* arKey, void* arValue, void* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_Setting(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_Setting(a, arKey, arValue, arPreviousValue, false);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor
 
@@ -4323,12 +4323,12 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 void BSTScatterTableBase_Rehash_RangeFollowerInfo(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RangeFollowerInfo(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
@@ -4349,12 +4349,12 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 void BSTScatterTableBase_Rehash_RangeLeaderInfo(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RangeLeaderInfo(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2
@@ -4363,9 +4363,9 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_B
 namespace ns_BSPathingStreamWrite_Write_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void*, void*);
 
-bool BSPathingStreamWrite_Write_BSPathingLocation(void* a, void* b)
+bool BSPathingStreamWrite_Write_BSPathingLocation(void* a, void* arVal)
 {
-    BSPathingLocation_Write(b, a);
+    BSPathingLocation_Write(arVal, a);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSPathingLocation
@@ -4385,11 +4385,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSProcedureRange, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedure
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureRange(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureRange(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureRange;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureRange;
     return creator;
 }
@@ -4407,11 +4407,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // (constructor): registers the creator under its key with the IProcedure factory manager.
-const void** AutoRegisterFactory_BGSProcedureRange(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSProcedureRange(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureRange;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureRange
@@ -4424,10 +4424,10 @@ struct S990 {
     void* ptr;
 };
 
-S990* BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor(S990* self, void* p)
+S990* BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor(S990* self, void* arLock)
 {
-    self->ptr = p;
-    BSReadWriteLock_LockForRead(p);
+    self->ptr = arLock;
+    BSReadWriteLock_LockForRead(arLock);
     return self;
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_BGSProcedureRange
@@ -4440,10 +4440,10 @@ struct S9b0 {
     void* ptr;
 };
 
-S9b0* BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSProcedureRange(S9b0* self, void* p)
+S9b0* BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSProcedureRange(S9b0* self, void* arLock)
 {
-    self->ptr = p;
-    BSSpinLock_Lock(p, 0);
+    self->ptr = arLock;
+    BSSpinLock_Lock(arLock, 0);
     return self;
 }
 }   // namespace ns_BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSProcedureRange
@@ -4456,10 +4456,10 @@ struct Sea30 {
     void* ptr;
 };
 
-Sea30* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange(Sea30* self, void* p)
+Sea30* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange(Sea30* self, void* ahHandle)
 {
     self->ptr = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(p, self);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahHandle, self);
     return self;
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange
@@ -4472,10 +4472,10 @@ struct Sea60 {
     void* ptr;
 };
 
-Sea60* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange_2(Sea60* self, void* p)
+Sea60* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange_2(Sea60* self, void* ahHandle)
 {
     self->ptr = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(p, self);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(ahHandle, self);
     return self;
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange_2
@@ -4493,12 +4493,12 @@ struct OuterEac0 {
     char array[0x30];
 };
 
-OuterEac0* BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint(OuterEac0* self, uint32_t arg)
+OuterEac0* BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint(OuterEac0* self, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(self->array);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self->array, &functor, arg, 0x1c);
+    BSTArrayBase_InitialReserve(self->array, &functor, aiReserveSize, 0x1c);
     return self;
 }
 }   // namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint
@@ -4806,10 +4806,10 @@ extern Global* SettingT_GameSettingCollection_pCollection;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 struct S { char pad[0x10]; };
 
-S* SettingT_GameSettingCollection_ctor(S* self, void* arg, float val)
+S* SettingT_GameSettingCollection_ctor(S* self, void* apID, float afValue)
 {
-    *(void**)((char*)self + 0x10) = arg;
-    *(float*)((char*)self + 8) = val;
+    *(void**)((char*)self + 0x10) = apID;
+    *(float*)((char*)self + 8) = afValue;
     void* vt = SettingT_GameSettingCollection_vftable;
     *(void**)self = vt;
     uint32_t saved = etMemContextS;
@@ -4833,10 +4833,10 @@ extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 struct S { char pad[0x10]; };
 
-S* SettingT_INISettingCollection_ctor_float(S* self, void* arg, float val)
+S* SettingT_INISettingCollection_ctor_float(S* self, void* apID, float afValue)
 {
-    *(void**)((char*)self + 0x10) = arg;
-    *(float*)((char*)self + 8) = val;
+    *(void**)((char*)self + 0x10) = apID;
+    *(float*)((char*)self + 8) = afValue;
     void* vt = SettingT_INISettingCollection_vftable;
     *(void**)self = vt;
     uint32_t saved = etMemContextS;
@@ -4860,11 +4860,11 @@ extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 struct S { char pad[0x10]; };
 
-S* SettingT_INISettingCollection_ctor_bool(S* self, void* arg, uint8_t val)
+S* SettingT_INISettingCollection_ctor_bool(S* self, void* apID, uint8_t abValue)
 {
-    *(void**)((char*)self + 0x10) = arg;
+    *(void**)((char*)self + 0x10) = apID;
     *(uint32_t*)((char*)self + 8) = 0;
-    *(uint8_t*)((char*)self + 8) = val;
+    *(uint8_t*)((char*)self + 8) = abValue;
     void* vt = SettingT_INISettingCollection_vftable;
     *(void**)self = vt;
     uint32_t saved = etMemContextS;
@@ -4910,10 +4910,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo(PairB220* self, void* first, void* second)
+PairB220* BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo(PairB220* self, void* apCurr, void* apEnd)
 {
-    self->first = first;
-    self->second = second;
+    self->first = apCurr;
+    self->second = apEnd;
     return self;
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo
@@ -4927,10 +4927,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BSTScatterTableBase_ConstIterator_ctor_RangeLeaderInfo(PairB220* self, void* first, void* second)
+PairB220* BSTScatterTableBase_ConstIterator_ctor_RangeLeaderInfo(PairB220* self, void* apCurr, void* apEnd)
 {
-    self->first = first;
-    self->second = second;
+    self->first = apCurr;
+    self->second = apEnd;
     return self;
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeLeaderInfo
@@ -4951,10 +4951,10 @@ struct Source
 
 void BSFixedString_ctor_2(Object* object, Source* source);
 
-Object* SettingCollectionMap_Entry_ctor_BGSProcedureRange(Object* object, Source* source)
+Object* SettingCollectionMap_Entry_ctor_BGSProcedureRange(Object* object, Source* arRhs)
 {
-    BSFixedString_ctor_2(object, source);
-    object->unknown008 = source->unknown008;
+    BSFixedString_ctor_2(object, arRhs);
+    object->unknown008 = arRhs->unknown008;
     return object;
 }
 }   // namespace ns_SettingCollectionMap_Entry_ctor_BGSProcedureRange
@@ -5212,9 +5212,9 @@ struct Value {
 };
 
 // Copies the value from another wrapper and returns this one.
-Value& Value::hknpBodyId_ctor_hkHandle(const Value& other)
+Value& Value::hknpBodyId_ctor_hkHandle(const Value& b)
 {
-    value = other.value;
+    value = b.value;
     return *this;
 }
 }   // namespace ns_hknpBodyId_ctor_hkHandle
@@ -5390,9 +5390,9 @@ hknpCollisionResult* hknpCollisionResult_ctor(hknpCollisionResult* state)
 // @f4 0x14001fa10
 namespace ns_hknpMaterialId_ctor_hkHandle {
 // src: reasoned - copies a 16-bit value and returns the destination address.
-unsigned short* CopyWordValue(unsigned short* destination, const unsigned short* source)
+unsigned short* CopyWordValue(unsigned short* destination, const unsigned short* b)
 {
-    *destination = *source;
+    *destination = *b;
     return destination;
 }
 }   // namespace ns_hknpMaterialId_ctor_hkHandle
@@ -6250,13 +6250,13 @@ extern "C" {
 
 struct Obj { void* vtbl; };
 
-void hknpClosestHitCollector_operator_delete(Obj* self)
+void hknpClosestHitCollector_operator_delete(Obj* p)
 {
-    if (!self) return;
+    if (!p) return;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** mgr = *(void***)((char*)tls + 0x58);
     void** vt = (void**)*mgr;
-    ((void(*)(void*, Obj*, uint32_t))vt[2])(mgr, self, 0x90);
+    ((void(*)(void*, Obj*, uint32_t))vt[2])(mgr, p, 0x90);
 }
 }   // namespace ns_hknpClosestHitCollector_operator_delete
 
@@ -6269,13 +6269,13 @@ extern "C" {
 
 struct Obj { void* vtbl; };
 
-void hknpCollisionQueryCollector_operator_delete(Obj* self)
+void hknpCollisionQueryCollector_operator_delete(Obj* p)
 {
-    if (!self) return;
+    if (!p) return;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** mgr = *(void***)((char*)tls + 0x58);
     void** vt = (void**)*mgr;
-    ((void(*)(void*, Obj*, uint32_t))vt[2])(mgr, self, 0x20);
+    ((void(*)(void*, Obj*, uint32_t))vt[2])(mgr, p, 0x20);
 }
 }   // namespace ns_hknpCollisionQueryCollector_operator_delete
 
@@ -6290,12 +6290,12 @@ void MemoryManager_Deallocate(void* a, void* b, int c);
 struct Ref { long refs; };
 struct Holder { Ref* ptr; };
 
-Holder* BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(Holder* self, Ref* p)
+Holder* BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(Holder* self, Ref* apRhs)
 {
     Ref* old = self->ptr;
-    if (p == old) return self;
-    if (p) _InterlockedIncrement(&p->refs);
-    self->ptr = p;
+    if (apRhs == old) return self;
+    if (apRhs) _InterlockedIncrement(&apRhs->refs);
+    self->ptr = apRhs;
     if (!old) return self;
     if (_InterlockedDecrement(&old->refs) != 0) return self;
     BSPathingSolution_dtor(old);
@@ -6312,9 +6312,9 @@ struct Ref { void** vtbl; long refs; };
 struct Holder { Ref* ptr; };
 struct Src { Ref* p; };
 
-Holder* BSTSmartPointer_operator_assign_IMovementParameters_BGSProcedureRange(Holder* self, Src* src)
+Holder* BSTSmartPointer_operator_assign_IMovementParameters_BGSProcedureRange(Holder* self, Src* aRhs)
 {
-    Ref* p = src->p;
+    Ref* p = aRhs->p;
     Ref* old = self->ptr;
     if (p == old) return self;
     if (p) _InterlockedIncrement(&p->refs);
@@ -6335,12 +6335,12 @@ namespace ns_BSTSmartPointer_operator_assign_MovementParameters {
 struct Ref { void** vtbl; long refs; };
 struct Holder { Ref* ptr; };
 
-Holder* BSTSmartPointer_operator_assign_MovementParameters(Holder* self, Ref* p)
+Holder* BSTSmartPointer_operator_assign_MovementParameters(Holder* self, Ref* apRhs)
 {
     Ref* old = self->ptr;
-    if (p == old) return self;
-    if (p) _InterlockedIncrement(&p->refs);
-    self->ptr = p;
+    if (apRhs == old) return self;
+    if (apRhs) _InterlockedIncrement(&apRhs->refs);
+    self->ptr = apRhs;
     if (old) {
         long r = _InterlockedDecrement(&old->refs);
         if (r == 0) {
@@ -6384,14 +6384,14 @@ struct PtrHolder {
     PtrHolder* NiPointer_Actor_operator_assign_BGSProcedureRange(RefObject* rhs);
 };
 
-PtrHolder* PtrHolder::NiPointer_Actor_operator_assign_BGSProcedureRange(RefObject* rhs)
+PtrHolder* PtrHolder::NiPointer_Actor_operator_assign_BGSProcedureRange(RefObject* apObject)
 {
     RefObject* prev = this->ptr;
-    if (prev != rhs) {
-        if (rhs != 0) {
-            _InterlockedIncrement(&rhs->refCount);
+    if (prev != apObject) {
+        if (apObject != 0) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        this->ptr = rhs;
+        this->ptr = apObject;
         if (prev != 0) {
             prev->ReleaseReference();
         }
@@ -6420,9 +6420,9 @@ struct RefPtr
     RefObject* object;
 };
 
-RefPtr& NiPointer_TESObjectREFR_operator_assign_BGSProcedureRange(RefPtr* self, RefPtr* source)
+RefPtr& NiPointer_TESObjectREFR_operator_assign_BGSProcedureRange(RefPtr* self, RefPtr* arPtr)
 {
-    RefObject* next = source->object;
+    RefObject* next = arPtr->object;
     RefObject* previous = self->object;
     if (previous != next)
     {
@@ -6447,10 +6447,10 @@ void BSFixedString_operator_assign(void*, void*);
 
 struct Obj { char pad[8]; void* field8; };
 
-Obj* SettingCollectionMap_Entry_operator_assign(Obj* self, Obj* src)
+Obj* SettingCollectionMap_Entry_operator_assign(Obj* self, Obj* arRhs)
 {
-    BSFixedString_operator_assign(self, src);
-    self->field8 = src->field8;
+    BSFixedString_operator_assign(self, arRhs);
+    self->field8 = arRhs->field8;
     return self;
 }
 }   // namespace ns_SettingCollectionMap_Entry_operator_assign
@@ -6461,11 +6461,11 @@ void BSFixedString_operator_assign(void*, void*);
 
 struct Obj { char pad[8]; void* field8; void* field10; };
 
-Obj* BSTBTreePolicy_EntryAccum_operator_assign_Setting(Obj* self, Obj* src)
+Obj* BSTBTreePolicy_EntryAccum_operator_assign_Setting(Obj* self, Obj* arRhs)
 {
-    BSFixedString_operator_assign(self, src);
-    self->field8 = src->field8;
-    self->field10 = src->field10;
+    BSFixedString_operator_assign(self, arRhs);
+    self->field8 = arRhs->field8;
+    self->field10 = arRhs->field10;
     return self;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_Setting
@@ -6479,11 +6479,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializat
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: deallocation of the third argument followed by a constant integer result.
-int ReleaseHeapEntry(void*, void*, void* entry)
+int ReleaseHeapEntry(void*, void*, void* apItem)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     return 1;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeFollowerInfo
@@ -7444,12 +7444,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void operator_delete_array(void* block)
+void operator_delete_array(void* apPtr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
 }
 }   // namespace ns_operator_delete_array
 
@@ -7462,10 +7462,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_Setting_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_Setting_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -7474,8 +7474,8 @@ void BSSimpleList_Setting_AddHead(ValueChainNode* head, void** source, ValueChai
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7485,7 +7485,7 @@ void BSSimpleList_Setting_AddHead(ValueChainNode* head, void** source, ValueChai
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_Setting_AddHead
 
@@ -7496,12 +7496,12 @@ extern "C" {
     __declspec(dllimport) int memcpy_s(void* dest, uint64_t destSize, const void* src, uint64_t count);
 }
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(char* dst, char* src, uint32_t count)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(char* dst, char* apNode, uint32_t auiIndex)
 {
     BSFixedString_dtor();
-    memcpy_s(dst, 0x10, src + (uint64_t)count * 16, 0x10);
-    uint32_t idx = count + 1;
-    *(uint64_t*)(dst + 0x10) = *(uint64_t*)(src + (uint64_t)idx * 8 + 0x40);
+    memcpy_s(dst, 0x10, apNode + (uint64_t)auiIndex * 16, 0x10);
+    uint32_t idx = auiIndex + 1;
+    *(uint64_t*)(dst + 0x10) = *(uint64_t*)(apNode + (uint64_t)idx * 8 + 0x40);
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting
 
@@ -7562,9 +7562,9 @@ struct BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryAlloca
 };
 
 // Allocates the entry block for count entries.
-void* BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo(uint32_t count)
+void* BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo
 
@@ -7604,9 +7604,9 @@ struct BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocato
 };
 
 // Allocates the entry block for count entries.
-void* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo(uint32_t count)
+void* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo
 
@@ -7653,10 +7653,10 @@ struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureRangeExecState_WaypointRecordArray::Clear(bool freeMemory)
+void BGSProcedureRangeExecState_WaypointRecordArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7674,10 +7674,10 @@ struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
+void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7791,7 +7791,7 @@ struct S {
     uint32_t count;
 };
 
-void BSTObjectArena_ClearFront_BSNavmesh(S* self, uint8_t b)
+void BSTObjectArena_ClearFront_BSNavmesh(S* self, uint8_t abFreeMemory)
 {
     void* p = *(void**)self->cur;
     if (p) {
@@ -7802,7 +7802,7 @@ void BSTObjectArena_ClearFront_BSNavmesh(S* self, uint8_t b)
     }
     uint64_t limit = self->base + 0x100;
     self->cur += 8;
-    if (self->cur >= limit) BSTObjectArena_RemoveHeadPage_BSNavmesh(self, b);
+    if (self->cur >= limit) BSTObjectArena_RemoveHeadPage_BSNavmesh(self, abFreeMemory);
     self->count--;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSNavmesh
@@ -7863,11 +7863,11 @@ void BSTArray_ConstructDefaultItems_BGSProcedureRangeExecState()
 // @f4 0x1400228b0
 namespace ns_BSTArray_ConstructDefaultItems_Actor {
 // src: Fallout 4 1.10.163 disassembly
-void InitializeArrayItems(BSTArrayHeapAllocator* allocator, uint32_t index, uint32_t count)
+void InitializeArrayItems(BSTArrayHeapAllocator* allocator, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint32_t* item = static_cast<uint32_t*>(allocator->data) + index;
-    if (count != 0) {
-        uint64_t remaining = count;
+    uint32_t* item = static_cast<uint32_t*>(allocator->data) + aiStartIndex;
+    if (aiCount != 0) {
+        uint64_t remaining = aiCount;
         do {
             if (item)
                 *item = 0;
@@ -7979,14 +7979,14 @@ __forceinline BSPointerHandle GetHandle(Actor* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x1400229c0
-BSPointerHandle __fastcall CreateHandle(Actor* apObject) {
+BSPointerHandle __fastcall CreateHandle(Actor* apPtr) {
     BSPointerHandle outHandle;
-    if (apObject) {
-        outHandle = GetHandle(apObject);
+    if (apPtr) {
+        outHandle = GetHandle(apPtr);
         if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
             BSReadWriteLock_LockForWrite(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 
-            outHandle = GetHandle(apObject);
+            outHandle = GetHandle(apPtr);
             if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
                 if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v == 0xFFFFFFFFu) {
                     outHandle.uiHandle = 0;
@@ -7995,8 +7995,8 @@ BSPointerHandle __fastcall CreateHandle(Actor* apObject) {
                     entry.SetInUse();
                     uint32_t age = entry.GetAge();
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
-                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apObject->kRefObj);
-                    apObject->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
+                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
+                    apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
                     uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
                     if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
@@ -8041,12 +8041,12 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 
-void BSTScatterTableHeapAllocator_Deallocate_RangeFollowerInfo(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_RangeFollowerInfo(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeFollowerInfo
 
@@ -8061,12 +8061,12 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 
-void BSTScatterTableHeapAllocator_Deallocate_RangeLeaderInfo(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_RangeLeaderInfo(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeLeaderInfo
 
@@ -8085,16 +8085,16 @@ struct Node {
     int f68;
 };
 
-void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* other, bool flag)
+void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* apNode, bool abFreeMemory)
 {
-    if (flag) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(self);
         self->count -= 4;
     } else {
         Node* old = self->head;
-        other->f68 = 0;
-        other->f40 = old;
-        self->head = other;
+        apNode->f68 = 0;
+        apNode->f40 = old;
+        self->head = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_Setting
@@ -8107,9 +8107,9 @@ public:
     void BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy(BGSProcedureRange* procedure);
 };
 
-void BGSProcedureRangeCreator::BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy(BGSProcedureRange* procedure)
+void BGSProcedureRangeCreator::BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy(BGSProcedureRange* apCreatedObject)
 {
-    delete procedure;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy
 
@@ -8121,9 +8121,9 @@ void BSTScatterTableKernel_DestructEntry_RangeFollowerInfo(void* rcx)
 
 // @f4 0x140022ce0
 namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo {
-void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(void* rcx)
+void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo
 
@@ -8157,9 +8157,9 @@ struct NiPoint3
     float DotR(const NiPoint3& o) const { return o.y * y + o.x * x + o.z * z; }
 };
 
-float NiPoint3::NiPoint3_Dot(const NiPoint3& o) const
+float NiPoint3::NiPoint3_Dot(const NiPoint3& pt) const
 {
-    return Dot(o);
+    return Dot(pt);
 }
 }   // namespace ns_NiPoint3_Dot
 
@@ -8174,9 +8174,9 @@ struct NiPoint3A
     float NiPoint3A_Dot(const NiPoint3A& b);
 };
 
-float NiPoint3A::NiPoint3A_Dot(const NiPoint3A& b)
+float NiPoint3A::NiPoint3A_Dot(const NiPoint3A& pt)
 {
-    __m128 t = _mm_mul_ps(_mm_load_ps((float*)this), _mm_load_ps((float*)&b));
+    __m128 t = _mm_mul_ps(_mm_load_ps((float*)this), _mm_load_ps((float*)&pt));
     __m128 u = _mm_shuffle_ps(t, t, 0x99);
     t = _mm_add_ss(t, u);
     u = _mm_shuffle_ps(u, u, 0x55);
@@ -8383,10 +8383,10 @@ struct BSFastNavmeshEdgeLocation {
     char pad2[8];
 };
 
-bool BSNavmeshRaycast_FindExitEdge(BSNavmeshRaycast* unused, BSFastNavmeshEdgeLocation& s, void* arRayStart, void* arRayEnd)
+bool BSNavmeshRaycast_FindExitEdge(BSNavmeshRaycast* unused, BSFastNavmeshEdgeLocation& arINOUTCurrentEdge, void* arRayStart, void* arRayEnd)
 {
-    int r = BSNavmesh_FindExitEdge(s.pNavMesh, s.usTriangle, arRayStart, arRayEnd, (char*)&s + 0x18);
-    s.iEdgeIndex = r;
+    int r = BSNavmesh_FindExitEdge(arINOUTCurrentEdge.pNavMesh, arINOUTCurrentEdge.usTriangle, arRayStart, arRayEnd, (char*)&arINOUTCurrentEdge + 0x18);
+    arINOUTCurrentEdge.iEdgeIndex = r;
     return r != -1;
 }
 }   // namespace ns_BSNavmeshRaycast_FindExitEdge
@@ -8428,13 +8428,13 @@ struct Node
     uint64_t next;
 };
 
-void BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator(void* object, Node** node, uint32_t* valueOut, uint64_t* nextOut)
+void BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator(void* object, Node** aWhere, uint32_t* aKey, uint64_t* aValue)
 {
-    if (*node != nullptr)
+    if (*aWhere != nullptr)
     {
-        *valueOut = (*node)->value;
-        uint64_t next = (*node)->next;
-        *nextOut = next;
+        *aKey = (*aWhere)->value;
+        uint64_t next = (*aWhere)->next;
+        *aValue = next;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator
@@ -8464,12 +8464,12 @@ struct KeyValueNode {
     void* value;
 };
 // src: reasoned — copies the current optional node's key and value.
-void ReadOptionalKeyValue(void* context, KeyValueNode** node, uint32_t* key, void** value)
+void ReadOptionalKeyValue(void* context, KeyValueNode** aWhere, uint32_t* aKey, void** aValue)
 {
     (void)context;
-    if (*node) {
-        *key = (*node)->key;
-        *value = (*node)->value;
+    if (*aWhere) {
+        *aKey = (*aWhere)->key;
+        *aValue = (*aWhere)->value;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_Actor_RangeLeaderInfo_BSTScatterTableHeapAllocator
@@ -8522,18 +8522,18 @@ struct HashMap
     HashMapEntry* endMarker;
 };
 
-HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(HashMap* map, HashMapEntry* buckets, uint32_t hash, uint32_t* key)
+HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(HashMap* map, HashMapEntry* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
     HashMapEntry* result = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
         uint32_t mask = map->count - 1;
-        HashMapEntry* entry = &buckets[mask & hash];
+        HashMapEntry* entry = &apTable[mask & aHashValue];
         if (entry != NULL && entry->next != NULL)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     result = entry;
                     break;
@@ -8564,15 +8564,15 @@ struct FormTable {
     FormEntry* endOfChain;
 };
 
-FormEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(const FormTable* table, FormEntry* entries, uint32_t hash,
-                        const uint32_t& formId)
+FormEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(const FormTable* table, FormEntry* apTable, uint32_t aHashValue,
+                        const uint32_t& aKey)
 {
     FormEntry* result = nullptr;
-    if (entries) {
-        const size_t bucket = static_cast<size_t>(table->capacity - 1) & hash;
-        FormEntry* entry = entries + bucket;
+    if (apTable) {
+        const size_t bucket = static_cast<size_t>(table->capacity - 1) & aHashValue;
+        FormEntry* entry = apTable + bucket;
         if (entry && entry->next) {
-            const uint32_t wantedId = formId;
+            const uint32_t wantedId = aKey;
             do {
                 if (entry->formId == wantedId) {
                     result = entry;
@@ -8643,9 +8643,9 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(const uint32_t& key, uint64_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(const uint32_t& aKey, uint64_t& aValue) const
 {
-    uint32_t hash = HashKey(key);
+    uint32_t hash = HashKey(aKey);
     Entry* result = 0;
     if (entries)
     {
@@ -8654,7 +8654,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(const uint32_
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -8666,7 +8666,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(const uint32_
 
     bool found = result != 0;
     if (found)
-        value = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_RangeFollowerInfo
@@ -8722,13 +8722,13 @@ __forceinline bool LookupTable::Find(const uint32_t& key, const LookupEntry*& re
     return result != 0;
 }
 
-bool BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(const LookupTable* table, const uint32_t& key, void*& value)
+bool BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(const LookupTable* table, const uint32_t& aKey, void*& aValue)
 {
     const LookupEntry* entry;
-    bool found = table->Find(key, entry);
+    bool found = table->Find(aKey, entry);
     if (found)
     {
-        value = entry->value;
+        aValue = entry->value;
     }
     return found;
 }
@@ -8799,12 +8799,12 @@ uint32_t MovementParameters::GetClassType()
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle {
 extern "C" uint32_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[][4];
 
-uint32_t* FUN_Unknown(uint32_t* out, const void* object)
+uint32_t* FUN_Unknown(uint32_t* out, const void* apPtr)
 {
     *out = 0;
-    if (object) {
+    if (apPtr) {
         uint32_t flags = *reinterpret_cast<const uint32_t*>(
-            static_cast<const uint8_t*>(object) + 0x28);
+            static_cast<const uint8_t*>(apPtr) + 0x28);
         const uint8_t shifted = static_cast<uint8_t>(flags >> 10);
         if (shifted & 1) {
             const uint32_t index = flags >> 11;
@@ -8978,9 +8978,9 @@ struct Arg {
     int flags;
 };
 
-int* BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle(int* out, Arg* arg)
+int* BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle(int* out, Arg* apPtr)
 {
-    if (arg && (arg->flags & 0x3ff) == 0) {
+    if (apPtr && (apPtr->flags & 0x3ff) == 0) {
         *out = BSUntypedPointerHandle_21_5_hNull;
         return out;
     }
@@ -9051,15 +9051,15 @@ struct BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryKernel
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* entries)
+BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* apTable)
 {
     BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -9089,15 +9089,15 @@ struct BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* entries)
+BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* apTable)
 {
     BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -9123,9 +9123,9 @@ struct TableOwner {
 };
 
 // Returns the flag of a table entry.
-uint8_t TableOwner::BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes(uint32_t index)
+uint8_t TableOwner::BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes(uint32_t iparamIndex)
 {
-    return kProcedureRangeParamTypes_0_bRequired[index].flag;
+    return kProcedureRangeParamTypes_0_bRequired[iparamIndex].flag;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes
 
@@ -9181,9 +9181,9 @@ struct PointerField
     void* unk00;
 };
 
-void* GetPtr_IMovementParameters(PointerField* self)
+void* GetPtr_IMovementParameters(PointerField* aPtr)
 {
-    return self->unk00;
+    return aPtr->unk00;
 }
 }   // namespace ns_GetPtr_IMovementParameters
 
@@ -9200,9 +9200,9 @@ struct MovementParameters
     NiPoint3 MaxRotationSpeedMult;
 };
 
-void MovementParameters_GetRotationSpeedMult(const MovementParameters* source, NiPoint3* destination)
+void MovementParameters_GetRotationSpeedMult(const MovementParameters* source, NiPoint3* arRotationSpeedMult)
 {
-    *destination = source->MaxRotationSpeedMult;
+    *arRotationSpeedMult = source->MaxRotationSpeedMult;
 }
 }   // namespace ns_MovementParameters_GetRotationSpeedMult
 
@@ -9405,23 +9405,23 @@ struct ObjectRefHandle {
     bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(NiPointer<TESObjectREFR>& outRef) const;
 };
 
-bool ObjectRefHandle::BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(NiPointer<TESObjectREFR>& outRef) const {
+bool ObjectRefHandle::BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(NiPointer<TESObjectREFR>& spSmartPointerOut) const {
     uint32_t raw = value;
     if (raw != 0) {
         uint32_t index = raw & 0x1FFFFFu;
         uint32_t age = raw & 0x03E00000u;
         const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        outRef = static_cast<TESObjectREFR*>(entry.object);
+        spSmartPointerOut = static_cast<TESObjectREFR*>(entry.object);
 
         uint32_t flags = entry.flags;
         if ((flags & (1u << 26)) == 0 || (flags & 0x03E00000u) != age ||
-            outRef.ptr->GetHandleEntryIndex() != index) {
-            outRef.Reset();
+            spSmartPointerOut.ptr->GetHandleEntryIndex() != index) {
+            spSmartPointerOut.Reset();
         }
     } else {
-        outRef = nullptr;
+        spSmartPointerOut = nullptr;
     }
-    return outRef.ptr != nullptr;
+    return spSmartPointerOut.ptr != nullptr;
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2
 
@@ -9473,9 +9473,9 @@ struct BSNavmesh {
 };
 
 // Addresses the record at the given index.
-int* BSNavmesh::GetVertex(unsigned short index)
+int* BSNavmesh::GetVertex(unsigned short asVertexIndex)
 {
-    return &records[index][0];
+    return &records[asVertexIndex][0];
 }
 }   // namespace ns_BSNavmesh_GetVertex
 
@@ -9533,24 +9533,24 @@ struct SettingTree {
     void RestoreUnderflow(SettingTreeNode *parent, SettingTreeNode *node, unsigned &underflow, unsigned index);
 };
 
-void SettingTree::RestoreUnderflow(SettingTreeNode *parent, SettingTreeNode *node,
-                                  unsigned &underflow, unsigned index) {
-    if (index < parent->count) {
-        SettingTreeNode *right = parent->branches[index + 1];
+void SettingTree::RestoreUnderflow(SettingTreeNode *apParent, SettingTreeNode *apUnderflow,
+                                  unsigned &aruiHeightModified, unsigned auiIndex) {
+    if (auiIndex < apParent->count) {
+        SettingTreeNode *right = apParent->branches[auiIndex + 1];
         unsigned transfer = (right->count - 1) / 2;
-        node->copy(1, parent, index, 1);
-        node->branches[2] = right->branches[0];
+        apUnderflow->copy(1, apParent, auiIndex, 1);
+        apUnderflow->branches[2] = right->branches[0];
         if (transfer) {
             unsigned remain = right->count - transfer;
             if (transfer - 1) {
-                memcpy_s(node->entries + 2, (transfer - 1) * sizeof(SettingTreeEntry),
+                memcpy_s(apUnderflow->entries + 2, (transfer - 1) * sizeof(SettingTreeEntry),
                          right->entries, (transfer - 1) * sizeof(SettingTreeEntry));
-                memcpy_s(node->branches + 3, (transfer - 1) * sizeof(SettingTreeNode *),
+                memcpy_s(apUnderflow->branches + 3, (transfer - 1) * sizeof(SettingTreeNode *),
                          right->branches + 1, (transfer - 1) * sizeof(SettingTreeNode *));
             }
-            parent->copy(index, right, transfer - 1, 1);
-            right->branches[0] = parent->branches[index + 1];
-            parent->branches[index + 1] = right;
+            apParent->copy(auiIndex, right, transfer - 1, 1);
+            right->branches[0] = apParent->branches[auiIndex + 1];
+            apParent->branches[auiIndex + 1] = right;
             if (remain) {
                 memmove_s(right->entries, remain * sizeof(SettingTreeEntry),
                          right->entries + transfer, remain * sizeof(SettingTreeEntry));
@@ -9558,58 +9558,58 @@ void SettingTree::RestoreUnderflow(SettingTreeNode *parent, SettingTreeNode *nod
                          right->branches + 1 + transfer, remain * sizeof(SettingTreeNode *));
             }
             right->count = remain;
-            node->count = transfer + 1;
-            underflow = 0;
+            apUnderflow->count = transfer + 1;
+            aruiHeightModified = 0;
         } else {
-            unsigned count = parent->count - 1;
-            node->copy(2, right, 0, 2);
+            unsigned count = apParent->count - 1;
+            apUnderflow->copy(2, right, 0, 2);
             right->branches[0] = freeNodes;
             right->count = 0;
             freeNodes = right;
-            if (count - index) {
-                memmove_s(parent->entries + index, (count - index) * sizeof(SettingTreeEntry),
-                         parent->entries + index + 1, (count - index) * sizeof(SettingTreeEntry));
-                memmove_s(parent->branches + 1 + index, (count - index) * sizeof(SettingTreeNode *),
-                         parent->branches + 2 + index, (count - index) * sizeof(SettingTreeNode *));
+            if (count - auiIndex) {
+                memmove_s(apParent->entries + auiIndex, (count - auiIndex) * sizeof(SettingTreeEntry),
+                         apParent->entries + auiIndex + 1, (count - auiIndex) * sizeof(SettingTreeEntry));
+                memmove_s(apParent->branches + 1 + auiIndex, (count - auiIndex) * sizeof(SettingTreeNode *),
+                         apParent->branches + 2 + auiIndex, (count - auiIndex) * sizeof(SettingTreeNode *));
             }
-            parent->count = count;
-            node->count = 4;
-            underflow = count < 2;
+            apParent->count = count;
+            apUnderflow->count = 4;
+            aruiHeightModified = count < 2;
         }
     } else {
-        --index;
-        SettingTreeNode *left = parent->branches[index];
+        --auiIndex;
+        SettingTreeNode *left = apParent->branches[auiIndex];
         unsigned count = left->count;
         unsigned transfer = (count - 1) / 2;
         if (transfer) {
             unsigned remain = count - transfer;
-            node->move(transfer, 0, 1);
-            node->copy(transfer - 1, parent, index, 1);
-            node->branches[transfer] = node->branches[0];
+            apUnderflow->move(transfer, 0, 1);
+            apUnderflow->copy(transfer - 1, apParent, auiIndex, 1);
+            apUnderflow->branches[transfer] = apUnderflow->branches[0];
             unsigned firstMoved = remain + 1;
             if (transfer - 1) {
-                memcpy_s(node->entries, (transfer - 1) * sizeof(SettingTreeEntry),
+                memcpy_s(apUnderflow->entries, (transfer - 1) * sizeof(SettingTreeEntry),
                          left->entries + firstMoved, (transfer - 1) * sizeof(SettingTreeEntry));
-                memcpy_s(node->branches + 1, (transfer - 1) * sizeof(SettingTreeNode *),
+                memcpy_s(apUnderflow->branches + 1, (transfer - 1) * sizeof(SettingTreeNode *),
                          left->branches + 1 + firstMoved, (transfer - 1) * sizeof(SettingTreeNode *));
             }
-            parent->copy(index, left, remain, 1);
-            node->branches[0] = parent->branches[index + 1];
-            parent->branches[index + 1] = node;
-            node->count = transfer + 1;
+            apParent->copy(auiIndex, left, remain, 1);
+            apUnderflow->branches[0] = apParent->branches[auiIndex + 1];
+            apParent->branches[auiIndex + 1] = apUnderflow;
+            apUnderflow->count = transfer + 1;
             left->count = remain;
-            underflow = 0;
+            aruiHeightModified = 0;
         } else {
-            parent->branches[index + 1] = node->branches[0];
-            left->copy(2, parent, index, 1);
-            left->copy(3, node, 0, 1);
-            node->branches[0] = freeNodes;
-            node->count = 0;
-            freeNodes = node;
+            apParent->branches[auiIndex + 1] = apUnderflow->branches[0];
+            left->copy(2, apParent, auiIndex, 1);
+            left->copy(3, apUnderflow, 0, 1);
+            apUnderflow->branches[0] = freeNodes;
+            apUnderflow->count = 0;
+            freeNodes = apUnderflow;
             left->count = 4;
-            unsigned parentCount = parent->count - 1;
-            parent->count = parentCount;
-            underflow = parentCount < 2;
+            unsigned parentCount = apParent->count - 1;
+            apParent->count = parentCount;
+            aruiHeightModified = parentCount < 2;
         }
     }
 }
@@ -9619,10 +9619,10 @@ void SettingTree::RestoreUnderflow(SettingTreeNode *parent, SettingTreeNode *nod
 namespace ns_BSTScatterTableDefaultHashPolicy_Hash_Actor {
 extern "C" int BSCRC32_GenerateCRC_2(int* out, int val, void* arg);
 
-int BSTScatterTableDefaultHashPolicy_Hash_Actor(void* a, int* p)
+int BSTScatterTableDefaultHashPolicy_Hash_Actor(void* a, int* aKey)
 {
     int result;
-    BSCRC32_GenerateCRC_2(&result, *p, nullptr);
+    BSCRC32_GenerateCRC_2(&result, *aKey, nullptr);
     return result;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_Actor
@@ -9711,14 +9711,14 @@ extern "C" uint32_t BSTArrayBase_InsertUninitialized(
     uint32_t itemSize);
 
 // src: BSTArrayHeapAllocator insertion wrapper
-uint32_t InsertUninitialized72(BSTArrayHeapAllocator* allocator, uint32_t index)
+uint32_t InsertUninitialized72(BSTArrayHeapAllocator* allocator, uint32_t aiIndex)
 {
     const uint32_t capacity = allocator->capacity;
     void* const items = allocator->data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
     return BSTArrayBase_InsertUninitialized(
         reinterpret_cast<BSTArrayBase*>(allocator + 1),
-        functor, items, capacity, index, 0x48);
+        functor, items, capacity, aiIndex, 0x48);
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -9868,9 +9868,9 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkMovementMessageUpdateRequestImmediate*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMovementMessageUpdateRequestImmediate*));
 }
 }   // namespace ns_BSTArray_MoveItems_MovementMessageUpdateRequestImmediate
 
@@ -9884,9 +9884,9 @@ struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPointerHandleActorBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_Actor
 
@@ -9894,16 +9894,16 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::MoveItems(uint32_t dest
 namespace ns_BSTBTreePolicy_MoveToNode_Setting {
 extern "C" __declspec(dllimport) int memcpy_s(void*, size_t, const void*, size_t);
 
-void BSTBTreePolicy_MoveToNode_Setting(void* base, uint32_t dest, void* src, uint32_t srcIdx, uint32_t count)
+void BSTBTreePolicy_MoveToNode_Setting(void* apDestNode, uint32_t auiDestIndex, void* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count == 0)
+    if (auiCount == 0)
         return;
-    uint64_t n1 = (uint64_t)count * 16;
-    memcpy_s((char*)base + (uint64_t)dest * 16, n1,
-             (char*)src + (uint64_t)srcIdx * 16, n1);
-    uint64_t n2 = (uint64_t)count * 8;
-    memcpy_s((char*)base + (uint64_t)dest * 8 + 0x48, n2,
-             (char*)src + (uint64_t)srcIdx * 8 + 0x48, n2);
+    uint64_t n1 = (uint64_t)auiCount * 16;
+    memcpy_s((char*)apDestNode + (uint64_t)auiDestIndex * 16, n1,
+             (char*)apSourceNode + (uint64_t)auiSourceIndex * 16, n1);
+    uint64_t n2 = (uint64_t)auiCount * 8;
+    memcpy_s((char*)apDestNode + (uint64_t)auiDestIndex * 8 + 0x48, n2,
+             (char*)apSourceNode + (uint64_t)auiSourceIndex * 8 + 0x48, n2);
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_Setting
 
@@ -10077,9 +10077,9 @@ extern const BGSProcedureParamInfo kProcedureRangeParamTypes_2[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes(const void* object, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureRangeParamTypes_2[index].name;
+    return kProcedureRangeParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes
 
@@ -10087,9 +10087,9 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes(const
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes {
 extern void* kProcedureRangeParamTypes_0_pTypeCheck[1];
 
-void* BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes(void* self, uint32_t idx)
+void* BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes(void* self, uint32_t iparamIndex)
 {
-    return kProcedureRangeParamTypes_0_pTypeCheck[(uint64_t)idx * 3];
+    return kProcedureRangeParamTypes_0_pTypeCheck[(uint64_t)iparamIndex * 3];
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes
 
@@ -10115,9 +10115,9 @@ struct RangeProcedure
     const void* BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes(uint32_t parameterIndex) const;
 };
 
-const void* RangeProcedure::BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes(uint32_t parameterIndex) const
+const void* RangeProcedure::BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes(uint32_t iparamIndex) const
 {
-    return kProcedureRangeParamTypes_0_pTypeCheck[parameterIndex].type->GetTypeInfo();
+    return kProcedureRangeParamTypes_0_pTypeCheck[iparamIndex].type->GetTypeInfo();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes
 
@@ -10492,9 +10492,9 @@ void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 namespace ns_BSPathingStream_Trait_BSPathingLocation_Read {
 void BSPathingLocation_Read(void*, void*);
 
-bool BSPathingStream_Trait_BSPathingLocation_Read(void* a, void* b)
+bool BSPathingStream_Trait_BSPathingLocation_Read(void* arStream, void* arVal)
 {
-    BSPathingLocation_Read(b, a);
+    BSPathingLocation_Read(arVal, arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLocation_Read
@@ -10546,14 +10546,14 @@ public:
 bool Collection::SettingCollectionMap_Setting_ReadSettings()
 {
     ScopedMemoryContext scope(0x63);
-    bool result = items != 0;
-    if (result)
+    bool bres = items != 0;
+    if (bres)
     {
-        Closure closure = { &result, this };
+        Closure closure = { &bres, this };
         if (root)
             BSTBTreePolicy_IterateNode_lambda_8070c6ed(root, &closure);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_SettingCollectionMap_Setting_ReadSettings
 
@@ -10767,7 +10767,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_Setting_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_Setting_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_Setting_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -10790,8 +10790,8 @@ void BSSimpleList_Setting_Remove(ListNode* list, void* const* item, NodeDeleter 
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_Setting_RemoveAll(second, 0);
@@ -10805,8 +10805,8 @@ void BSSimpleList_Setting_Remove(ListNode* list, void* const* item, NodeDeleter 
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_Setting_RemoveAll(node, 0);
@@ -10848,12 +10848,12 @@ struct Uint32Array {  // src: reasoned
     void BSTArray_Remove_Actor(uint32_t index, uint32_t count);  // src: reasoned
 };
 
-void Uint32Array::BSTArray_Remove_Actor(uint32_t index, uint32_t count) {
-    if (count == base.size) {
+void Uint32Array::BSTArray_Remove_Actor(uint32_t aiIndex, uint32_t aiHowMany) {
+    if (aiHowMany == base.size) {
         Clear();
     } else {
-        BSTArrayBase_MoveItems(&base, alloc.data, index, index + count, base.size - index - count, sizeof(uint32_t));
-        base.size -= count;
+        BSTArrayBase_MoveItems(&base, alloc.data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(uint32_t));
+        base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_Remove_Actor
@@ -10903,9 +10903,9 @@ public:
     ScatterTable table;
 };
 
-bool TableOwner::BSTHashMapBase_Remove_RangeFollowerInfo(const uint32_t& key)
+bool TableOwner::BSTHashMapBase_Remove_RangeFollowerInfo(const uint32_t& aKey)
 {
-    return table.Remove(key);
+    return table.Remove(aKey);
 }
 }   // namespace ns_BSTHashMapBase_Remove_RangeFollowerInfo
 
@@ -10938,19 +10938,19 @@ public:
     bool BSTScatterTableKernel_Remove_RangeFollowerInfo(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_RangeFollowerInfo(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_RangeFollowerInfo(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
 {
-    Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(table, hash, key, removed);
+    Pair functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_RangeFollowerInfo
 
 // @f4 0x1400256f0
 namespace ns_SettingCollectionList_Setting_Remove {
 extern "C" void BSSimpleList_Setting_Remove(void*, void*, void*, void*);
-void SettingCollectionList_Setting_Remove(void* self, void* arg)
+void SettingCollectionList_Setting_Remove(void* self, void* apSetting)
 {
-    BSSimpleList_Setting_Remove((char*)self + 0x118, &arg, 0, 0);
+    BSSimpleList_Setting_Remove((char*)self + 0x118, &apSetting, 0, 0);
 }
 }   // namespace ns_SettingCollectionList_Setting_Remove
 
@@ -11035,14 +11035,14 @@ struct SimpleList
     SimpleList* next;
 };
 
-void SimpleList::BSSimpleList_Setting_RemoveAll(NodeCallback callback, void* argument)
+void SimpleList::BSSimpleList_Setting_RemoveAll(NodeCallback apDeallocateFn, void* apArg)
 {
     while (next)
     {
         SimpleList* rest = next->next;
         next->next = 0;
-        if (callback)
-            callback(next, argument);
+        if (apDeallocateFn)
+            apDeallocateFn(next, apArg);
         else
             delete next;
         next = rest;
@@ -11108,9 +11108,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x140025830
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -11169,9 +11169,9 @@ struct HashTable
 
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-HashIterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(HashTable* table, HashIterator* result, const HashIterator& position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(HashTable* table, HashIterator* result, const HashIterator& aWhere)
 {
-    HashEntry* entry = position.entry;
+    HashEntry* entry = aWhere.entry;
     if (entry)
     {
         HashEntry* removed = entry->next;
@@ -11205,7 +11205,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(HashTable* table,
             ++table->freeCount;
         }
 
-        HashEntry* limit = position.limit;
+        HashEntry* limit = aWhere.limit;
         bool occupied = false;
         while (!occupied && entry < limit)
         {
@@ -11215,7 +11215,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(HashTable* table,
                 ++entry;
         }
     }
-    result->Set(entry, position.limit);
+    result->Set(entry, aWhere.limit);
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo
@@ -11248,40 +11248,40 @@ public:
 // Replaces entry a_index of a_target by the last entry of the rightmost leaf under a_node (the in-order predecessor),
 // with the child pointer that follows it, and reports whether that leaf fell below two entries; on the way back up
 // each level repairs an underflow through RestoreUnderflow.
-void SettingTree::BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(SettingTreeNode* a_target, SettingTreeNode* a_node, unsigned int& a_underflow, unsigned int a_index)
+void SettingTree::BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(SettingTreeNode* apNode, SettingTreeNode* apNextNode, unsigned int& aruiHeightModified, unsigned int auiRight)
 {
-	unsigned int last = a_node->m_count - 1;
-	SettingTreeNode* child = a_node->m_children[last + 1];
+	unsigned int last = apNextNode->m_count - 1;
+	SettingTreeNode* child = apNextNode->m_children[last + 1];
 	if (child)
 	{
-		BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(a_target, child, a_underflow, a_index);
-		if (a_underflow)
-			RestoreUnderflow(a_node, child, a_underflow, a_node->m_count);
+		BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(apNode, child, aruiHeightModified, auiRight);
+		if (aruiHeightModified)
+			RestoreUnderflow(apNextNode, child, aruiHeightModified, apNextNode->m_count);
 		return;
 	}
 
-	a_node->m_children[last + 1] = a_target->m_children[a_index + 1];
-	memcpy_s(&a_target->m_entries[a_index], sizeof(SettingTreeEntry), &a_node->m_entries[last], sizeof(SettingTreeEntry));
-	memcpy_s(a_target->m_children + 1 + a_index, sizeof(SettingTreeNode*), a_node->m_children + 1 + last, sizeof(SettingTreeNode*));
-	a_node->m_count = last;
-	a_underflow = last < 2;
+	apNextNode->m_children[last + 1] = apNode->m_children[auiRight + 1];
+	memcpy_s(&apNode->m_entries[auiRight], sizeof(SettingTreeEntry), &apNextNode->m_entries[last], sizeof(SettingTreeEntry));
+	memcpy_s(apNode->m_children + 1 + auiRight, sizeof(SettingTreeNode*), apNextNode->m_children + 1 + last, sizeof(SettingTreeNode*));
+	apNextNode->m_count = last;
+	aruiHeightModified = last < 2;
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting
 
 // @f4 0x140025af0
 namespace ns_BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate {
-void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate
 
@@ -11338,12 +11338,12 @@ struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocato
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_RemoveFast_Actor(uint32_t index, uint32_t count)
+void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_RemoveFast_Actor(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_uint
 
@@ -11352,7 +11352,7 @@ namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -11367,7 +11367,7 @@ void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool release)
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -11519,12 +11519,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSTS
 void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -11533,7 +11533,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointe
             BSCRC32_GenerateCRC_2(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -11542,7 +11542,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointe
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -11559,13 +11559,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_A
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -11574,7 +11574,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -11582,7 +11582,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -11609,7 +11609,7 @@ struct S {
 extern Chunk* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
 extern void BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(S*, Chunk**, void*, void*, void*, bool);
 
-void BSTBTreePolicy_SetAtImpl_BGSProcedureRange(S* self, void* a, void* b)
+void BSTBTreePolicy_SetAtImpl_BGSProcedureRange(S* self, void* arKey, void* arValue)
 {
     if (self->cur == nullptr) {
         Chunk* chunk;
@@ -11625,7 +11625,7 @@ void BSTBTreePolicy_SetAtImpl_BGSProcedureRange(S* self, void* a, void* b)
         chunk->next = nullptr;
     }
     void* tmp;
-    BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(self, &self->cur, a, b, &tmp, false);
+    BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor(self, &self->cur, arKey, arValue, &tmp, false);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BGSProcedureRange
 
@@ -11662,11 +11662,11 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(const uint32_t& key, const TableValue& value)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(const uint32_t& aKey, const TableValue& aValue)
 {
-    uint32_t hash = HashKey(key);
-    bool flag;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(entries, hash, key, value, flag))
+    uint32_t hash = HashKey(aKey);
+    bool functor;
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(entries, hash, aKey, aValue, functor))
         BSTScatterTableBase_Rehash_RangeFollowerInfo();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3
@@ -11684,11 +11684,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_RangeLeaderInfo(map);
     }
@@ -11710,24 +11710,24 @@ struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, B
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BGSProcedureRangeExecState_WaypointRecordArray::SetSize(uint32_t newSize)
+bool BGSProcedureRangeExecState_WaypointRecordArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -11761,26 +11761,26 @@ static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t a_newSize) {
+bool __fastcall Array::Resize(uint32_t aiNewSize) {
     bool ok = true;
-    if (a_newSize == 0) {
+    if (aiNewSize == 0) {
         clear();
-    } else if (a_newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (a_newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint32_t));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint32_t));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
         }
         if (ok) {
-            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
         }
-    } else if (a_newSize >= size) {
-        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+    } else if (aiNewSize >= size) {
+        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
     }
     if (ok) {
-        size = a_newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -11821,11 +11821,11 @@ public:
 // src: PC_PDB_2019 0x1400266c0
 void bhkPickData::SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
 {
-    hkVector4f to;
-    to.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arEnd.x;
-    to.m_quad.m128_f32[1] = fBS2HkScaleSC_BGSProcedureRange * arEnd.y;
-    to.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arEnd.z;
-    to.m_quad.m128_f32[3] = 0.0f;
+    hkVector4f end;
+    end.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arEnd.x;
+    end.m_quad.m128_f32[1] = fBS2HkScaleSC_BGSProcedureRange * arEnd.y;
+    end.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arEnd.z;
+    end.m_quad.m128_f32[3] = 0.0f;
 
     hkVector4f from;
     from.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arStart.x;
@@ -11837,7 +11837,7 @@ void bhkPickData::SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
     zero.setZero();
 
     hkVector4f dir;
-    dir.setSub(to, from);
+    dir.setSub(end, from);
     dir.m_quad = _mm_shuffle_ps(dir.m_quad, _mm_unpackhi_ps(dir.m_quad, *(const __m128*)g_vectorfConstants_3_m128_f32_0), 0xc4);
     dir.m_quad = _mm_andnot_ps(_mm_cmpeq_ps(zero.m_quad, dir.m_quad), dir.m_quad);
 
@@ -11870,11 +11870,11 @@ struct SlotTable {
 };
 
 // Removes the entries from index up to last by shifting both arrays down.
-void SlotTable::BSTBTreePolicy_ShiftLeft_Setting(uint32_t index, uint32_t last) {
-    uint32_t count = last - index;
+void SlotTable::BSTBTreePolicy_ShiftLeft_Setting(uint32_t auiEnd, uint32_t auiStart) {
+    uint32_t count = auiStart - auiEnd;
     if (count) {
-        memmove_s(wide + index, count * sizeof(WideSlot), wide + index + 1, count * sizeof(WideSlot));
-        memmove_s(narrow + index, count * sizeof(uint64_t), narrow + index + 1, count * sizeof(uint64_t));
+        memmove_s(wide + auiEnd, count * sizeof(WideSlot), wide + auiEnd + 1, count * sizeof(WideSlot));
+        memmove_s(narrow + auiEnd, count * sizeof(uint64_t), narrow + auiEnd + 1, count * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_ShiftLeft_Setting
@@ -11923,16 +11923,16 @@ void NiPoint3A_Unitize(NiPoint3A* p)
 
 // @f4 0x140026a70
 namespace ns_BSAutoLockDefaultPolicy_BSSpinLock_Unlock {
-void BSAutoLockDefaultPolicy_BSSpinLock_Unlock(BSSpinLock* lock)
+void BSAutoLockDefaultPolicy_BSSpinLock_Unlock(BSSpinLock* aLock)
 {
-    uint32_t c = lock->lockCount;
+    uint32_t c = aLock->lockCount;
     uint32_t next = c - 1;
     if (next == 0) {
-        lock->owningThread = next;
+        aLock->owningThread = next;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)c);
+        _InterlockedCompareExchange((long*)&aLock->lockCount, (long)next, (long)c);
     } else {
-        _InterlockedDecrement((long*)&lock->lockCount);
+        _InterlockedDecrement((long*)&aLock->lockCount);
     }
 }
 }   // namespace ns_BSAutoLockDefaultPolicy_BSSpinLock_Unlock
@@ -11941,7 +11941,7 @@ void BSAutoLockDefaultPolicy_BSSpinLock_Unlock(BSSpinLock* lock)
 namespace ns_BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock {
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 // src: PC_PDB_2019 0x140026a90
-void BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock(void* self) { BSReadWriteLock_UnlockRead(self); }
+void BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock(void* aLock) { BSReadWriteLock_UnlockRead(aLock); }
 }   // namespace ns_BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock
 
 // @f4 0x140026aa0
@@ -11980,15 +11980,15 @@ public:
     virtual void set(float v) {}
 };
 
-void MovementParameters_Write(const MovementParameters* self, BSPathingStreamWrite& sink)
+void MovementParameters_Write(const MovementParameters* self, BSPathingStreamWrite& arStream)
 {
-    sink.set(self->f1c);
-    sink.set(self->f20);
-    sink.set(self->f24);
-    sink.set(self->f10);
-    sink.set(self->f14);
-    sink.set(self->f18);
-    sink.set(self->f28);
+    arStream.set(self->f1c);
+    arStream.set(self->f20);
+    arStream.set(self->f24);
+    arStream.set(self->f10);
+    arStream.set(self->f14);
+    arStream.set(self->f18);
+    arStream.set(self->f28);
 }
 }   // namespace ns_MovementParameters_Write
 
@@ -12078,11 +12078,11 @@ void hkBaseObject::__first_virtual_table_function__()
 
 // @f4 0x140026ee0
 namespace ns_hkAtomic_CasImpl_32_apply {
-bool hkAtomic_CasImpl_32_apply(long* target, long* expected, long* desired)
+bool hkAtomic_CasImpl_32_apply(long* address, long* oldValue, long* newValue)
 {
-    long expectedValue = *expected;
-    long desiredValue = *desired;
-    return _InterlockedCompareExchange(target, desiredValue, expectedValue) == expectedValue;
+    long expectedValue = *oldValue;
+    long desiredValue = *newValue;
+    return _InterlockedCompareExchange(address, desiredValue, expectedValue) == expectedValue;
 }
 }   // namespace ns_hkAtomic_CasImpl_32_apply
 

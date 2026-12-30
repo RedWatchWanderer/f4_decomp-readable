@@ -111,9 +111,9 @@ struct Object2
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*, int, void*);
 
-void hkContainerDebugAllocator_Allocator_bufRealloc(void* apArg1, void* apArg2, int apArg3, void* apArg4)
+void hkContainerDebugAllocator_Allocator_bufRealloc(void* apArg1, void* pold, int oldNumBytes, void* reqNumBytesInOut)
 {
-    ((TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, apArg3, apArg4))->m60)->vf5(apArg2, apArg3, apArg4);
+    ((TlsGetValue(hkMemoryRouter_s_memoryRouter, pold, oldNumBytes, reqNumBytesInOut))->m60)->vf5(pold, oldNumBytes, reqNumBytesInOut);
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufRealloc
 
@@ -155,13 +155,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_operator_delete(int64_t argument1)
+void hkContainerDebugAllocator_Allocator_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -173,13 +173,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerHeapAllocator_Allocator_operator_delete(int64_t argument1)
+void hkContainerHeapAllocator_Allocator_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -191,13 +191,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerTempAllocator_Allocator_operator_delete(int64_t argument1)
+void hkContainerTempAllocator_Allocator_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }

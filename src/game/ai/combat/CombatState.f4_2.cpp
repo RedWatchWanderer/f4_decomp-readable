@@ -130,7 +130,7 @@ struct CombatEventSource {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource::NotifyInternal(void* argument)
+bool CombatEventSource::NotifyInternal(void* arEvent)
 {
     bool called = false;
     if ((uiRegisteredEvents & (1 << CombatEventT_CombatNewThreatEvent_uiEventID)) > 0) {
@@ -144,13 +144,13 @@ bool CombatEventSource::NotifyInternal(void* argument)
         TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
-            CallbackArray callbacks;
-            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
+            CallbackArray arrayCopy;
+            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
-            for (uint32_t i = 0; i < callbacks.base.size; ++i) {
-                Callback* callback = &callbacks.data()[i];
+            for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
+                Callback* callback = &arrayCopy.data()[i];
                 if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatNewThreatEvent(this, callback)) {
-                    callback->function(callback, argument);
+                    callback->function(callback, arEvent);
                     called = true;
                 }
             }
@@ -286,7 +286,7 @@ struct CombatEventSource {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource::NotifyInternal(void* argument)
+bool CombatEventSource::NotifyInternal(void* arEvent)
 {
     bool called = false;
     if ((uiRegisteredEvents & (1 << CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID)) > 0) {
@@ -300,13 +300,13 @@ bool CombatEventSource::NotifyInternal(void* argument)
         TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
-            CallbackArray callbacks;
-            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
+            CallbackArray arrayCopy;
+            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
-            for (uint32_t i = 0; i < callbacks.base.size; ++i) {
-                Callback* callback = &callbacks.data()[i];
+            for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
+                Callback* callback = &arrayCopy.data()[i];
                 if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent(this, callback)) {
-                    callback->function(callback, argument);
+                    callback->function(callback, arEvent);
                     called = true;
                 }
             }

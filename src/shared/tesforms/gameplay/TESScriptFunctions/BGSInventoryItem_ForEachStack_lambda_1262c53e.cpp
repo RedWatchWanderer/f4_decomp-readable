@@ -121,11 +121,11 @@ struct WornText
     }
 };
 
-BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_1262c53e(const BGSInventoryItem& item, const WornText& func)
+BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_1262c53e(const BGSInventoryItem& item, const WornText& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BGSInventoryItem::Stack* stack = item.stackData; result == BSContainer::kContinue && stack; stack = stack->nextStack)
-        result = func(*stack);
+        result = arFunctor(*stack);
     return result;
 }
 

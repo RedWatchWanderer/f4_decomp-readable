@@ -17,9 +17,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclGatherAllVerticesOperator(Object* apArg1)
+void cleanupLoadedObjecthclGatherAllVerticesOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclGatherAllVerticesOperator
 
@@ -42,9 +42,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclGatherAllVerticesOperator()
 {
-    ConstraintSet object;
-    object.vftable = hclOperator_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclOperator_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclGatherAllVerticesOperator_vftable;
 }
 }   // namespace ns_getVtablehclGatherAllVerticesOperator

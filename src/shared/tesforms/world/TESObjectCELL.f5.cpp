@@ -493,11 +493,11 @@ extern TESWorldSpace *pextworld;
 extern float fextdoordist;
 
 bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
-    TESObjectCELL *cell, const NiPoint3 &origin, float originRadius,
-    const NiPoint3 &destination, float destinationRadius,
-    ReferenceVisitor visit, __int64 userData) {
-  if (cell)
-    cell->CellRefLockEnter();
+    TESObjectCELL *apStartInt, const NiPoint3 &aPoint1, float afRadius1,
+    const NiPoint3 &aPoint2, float afRadius2,
+    ReferenceVisitor apfnEnumFunc, __int64 aiEnumData) {
+  if (apStartInt)
+    apStartInt->CellRefLockEnter();
   if (!(S22_TESObjectCELL & 1)) {
     S22_TESObjectCELL |= 1;
     new (&checkedcells) VisitedCells;
@@ -513,38 +513,38 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
     fextdoordist = FLT_MAX;
     extcoord = NiPoint3::ZERO;
   }
-  if (cell && visit) {
+  if (apStartInt && apfnEnumFunc) {
     ++icallsdeep;
-    checkedcells.append(cell);
-    TeleportDoors doors;
-    BuildTeleportDoorsA build = {
-        origin,        destination,   originRadius,  destinationRadius,
-        fextdoordist, pextworld, extcoord, visit,
-        userData,      false,         doors,         checkedcells};
-    TESObjectCELL_ForEachReference_BuildTeleportDoorsA(cell, build);
-    stopped = build.stopped;
-    pextworld = build.bestWorld;
-    for (unsigned i = 0; i < doors.size && !stopped; ++i) {
-      TESObjectREFR *door = static_cast<TESObjectREFR **>(doors.data)[i];
+    checkedcells.append(apStartInt);
+    TeleportDoors TeleportDoorsA;
+    BuildTeleportDoorsA func = {
+        aPoint1,        aPoint2,   afRadius1,  afRadius2,
+        fextdoordist, pextworld, extcoord, apfnEnumFunc,
+        aiEnumData,      false,         TeleportDoorsA,         checkedcells};
+    TESObjectCELL_ForEachReference_BuildTeleportDoorsA(apStartInt, func);
+    stopped = func.stopped;
+    pextworld = func.bestWorld;
+    for (unsigned i = 0; i < TeleportDoorsA.size && !stopped; ++i) {
+      TESObjectREFR *door = static_cast<TESObjectREFR **>(TeleportDoorsA.data)[i];
       if (!door)
         continue;
       door->IncRefCount();
       float remaining = FLT_MAX;
-      if (originRadius != FLT_MAX) {
-        float distance = originRadius - TESObjectREFR_GetDistanceFromPoint(door, origin);
+      if (afRadius1 != FLT_MAX) {
+        float distance = afRadius1 - TESObjectREFR_GetDistanceFromPoint(door, aPoint1);
         if (distance < remaining)
           remaining = distance;
       }
-      if (destinationRadius != FLT_MAX && destinationRadius != originRadius) {
-        float distance = destinationRadius - TESObjectREFR_GetDistanceFromPoint(door, destination);
+      if (afRadius2 != FLT_MAX && afRadius2 != afRadius1) {
+        float distance = afRadius2 - TESObjectREFR_GetDistanceFromPoint(door, aPoint2);
         if (distance < remaining)
           remaining = distance;
       }
       DoorTeleportData *teleport = TESObjectREFR_GetTeleport(door);
       const NiPoint3 &arrival = teleport->GetTeleportPosition();
       if (!EnumReferencesCloseToPointFromInterior(
-              teleport->GetTeleportCell(), arrival, remaining, destination,
-              FLT_MAX, visit, userData))
+              teleport->GetTeleportCell(), arrival, remaining, aPoint2,
+              FLT_MAX, apfnEnumFunc, aiEnumData))
         stopped = true;
       door->DecRefCount();
     }
@@ -554,12 +554,12 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
     checkedcells.clear();
     if (!stopped && pextworld) {
       pextworld->EnumReferencesCloseToPoint(
-          extcoord, fextdoordist, destination, FLT_MAX, visit, userData);
+          extcoord, fextdoordist, aPoint2, FLT_MAX, apfnEnumFunc, aiEnumData);
       stopped = true;
     }
   }
-  if (cell)
-    cell->kSpinLock.Unlock();
+  if (apStartInt)
+    apStartInt->kSpinLock.Unlock();
   return !stopped;
 }
 }   // namespace ns_TESObjectCELL_EnumReferencesCloseToPointFromInterior

@@ -83,18 +83,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* apArg2, unsigned char apArg3)
+hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char bs)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkOArchive_vftable;
     (&apArg1->m10)[0] = 0;
-    apArg1->m18 = apArg3;
-    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, apArg3));
+    apArg1->m18 = bs;
+    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs));
     void* result2 = result->m58->vf1(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(result2, apArg2, 0 + 1);
+        void* result3 = hkArrayStreamWriter_ctor(result2, arr, 0 + 1);
         value4 = result3;
     }
     if (apArg1->m10 != 0 && apArg1->m10 != value4)
@@ -116,8 +116,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417c5920
-void hkOArchive::write8u(signed char u) {
-    m_writer->write(&u, 1);
+void hkOArchive::write8u(signed char c) {
+    m_writer->write(&c, 1);
 }
 }   // namespace ns_hkOArchive_write8
 
@@ -143,9 +143,9 @@ public:
     void write16(short value);
 };
 
-void hkOArchive::write16(short value)
+void hkOArchive::write16(short i)
 {
-    writeArrayGeneric(&value, 2, 1);
+    writeArrayGeneric(&i, 2, 1);
 }
 }   // namespace ns_hkOArchive_write16
 
@@ -161,9 +161,9 @@ public:
     void write16u(uint16_t value);
 };
 
-void hkOArchive::write16u(uint16_t value)
+void hkOArchive::write16u(uint16_t u)
 {
-    writeArrayGeneric(&value, 2, 1);
+    writeArrayGeneric(&u, 2, 1);
 }
 }   // namespace ns_hkOArchive_write16u
 
@@ -179,9 +179,9 @@ public:
     void write32(int value);
 };
 
-void hkOArchive::write32(int value)
+void hkOArchive::write32(int i)
 {
-    writeArrayGeneric(&value, 4, 1);
+    writeArrayGeneric(&i, 4, 1);
 }
 }   // namespace ns_hkOArchive_write32
 
@@ -197,9 +197,9 @@ public:
     void write32u(unsigned int value);
 };
 
-void hkOArchive::write32u(unsigned int value)
+void hkOArchive::write32u(unsigned int u)
 {
-    writeArrayGeneric(&value, 4, 1);
+    writeArrayGeneric(&u, 4, 1);
 }
 }   // namespace ns_hkOArchive_write32u
 
@@ -215,9 +215,9 @@ public:
     void write64(void const* value);
 };
 
-void hkOArchive::write64(void const* value)
+void hkOArchive::write64(void const* i)
 {
-    (this)->writeArrayGeneric(&value, 8, 1);
+    (this)->writeArrayGeneric(&i, 8, 1);
 }
 }   // namespace ns_hkOArchive_write64
 
@@ -233,9 +233,9 @@ public:
     void write64u(void const* value);
 };
 
-void hkOArchive::write64u(void const* value)
+void hkOArchive::write64u(void const* u)
 {
-    (this)->writeArrayGeneric(&value, 8, 1);
+    (this)->writeArrayGeneric(&u, 8, 1);
 }
 }   // namespace ns_hkOArchive_write64u
 

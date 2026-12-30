@@ -632,74 +632,74 @@ public:
 };
 
 // src: RTTI (BGSMusicType vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSMusicType::Load(TESFile* file)
+bool BGSMusicType::Load(TESFile* apFile)
 {
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FNAM:
-            file->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&m_flags, 4);
             break;
         case CHUNK_PNAM: {
-            uint32_t value = 0;
-            file->GetChunkData(&value, 4);
-            m_priority = (uint8_t)value;
-            m_duckingDecibels = (uint16_t)(value >> 16);
+            uint32_t uitmp = 0;
+            apFile->GetChunkData(&uitmp, 4);
+            m_priority = (uint8_t)uitmp;
+            m_duckingDecibels = (uint16_t)(uitmp >> 16);
             break;
         }
         case CHUNK_WNAM:
-            file->GetChunkData(&m_fadeDuration, 4);
+            apFile->GetChunkData(&m_fadeDuration, 4);
             break;
         case CHUNK_TNAM: {
-            const uint32_t size = file->m_chunkSize;
+            const uint32_t size = apFile->m_chunkSize;
             const uint32_t count = size >> 2;
             m_tracks.BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(count);
             ScrapBuffer buffer;
             buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(size, 8);
             uint32_t* formIDs = (uint32_t*)buffer.m_data;
-            file->GetChunkData(formIDs, size);
+            apFile->GetChunkData(formIDs, size);
             for (uint32_t i = 0; i < count; ++i)
                 m_tracks.data_()[i] = (BSIMusicTrack*)(uintptr_t)formIDs[i];
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -782,7 +782,7 @@ private:
 // src: PC_PDB_2019 0x1404bbc70
 void BGSMusicType::InitItemImpl() {
     if (!IsInitialized()) {
-        uint32_t trackID = 0;
+        uint32_t tmpID = 0;
         uint32_t retained = 0;
         uint32_t discarded = 0;
         MusicTrackEntry* entry = nullptr;
@@ -796,8 +796,8 @@ void BGSMusicType::InitItemImpl() {
 
         for (; entry != end; ++entry) {
             BGSMusicTrackFormWrapper* track = entry->unresolvedTrack;
-            trackID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(track));
-            if ((!trackID || (track = ResolveTrack(trackID))) &&
+            tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(track));
+            if ((!tmpID || (track = ResolveTrack(tmpID))) &&
                 track->GetFormType() == kMusicTrackForm) {
                 tracks[retained].track = track;
                 ++retained;
@@ -888,13 +888,13 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_uint_BSScrapArrayAllocator(SearchArray* array, SearchValue* target)
+bool IsInArray_uint_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arValue)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -916,13 +916,13 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int(SearchArray* array, SearchValue* target)
+bool IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int(SearchArray* arArray, SearchValue* arValue)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -1077,9 +1077,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSMusicTrackFormWrapper.
-BGSMusicTrackFormWrapper* TESForm_DefaultFormIDResolver_BGSMusicTrackFormWrapper_operator_call(Context* context, const uint32_t* formID)
+BGSMusicTrackFormWrapper* TESForm_DefaultFormIDResolver_BGSMusicTrackFormWrapper_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSMusicTrackFormWrapper*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSMusicTrackFormWrapper*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMusicTrackFormWrapper_operator_call
 
@@ -1233,9 +1233,9 @@ struct BSIMusicType
     unsigned int uiFlags;
     bool GetFlag(unsigned int mask) const;
 };
-bool BSIMusicType::GetFlag(unsigned int mask) const
+bool BSIMusicType::GetFlag(unsigned int auiFlag) const
 {
-    return (uiFlags & mask) != 0;
+    return (uiFlags & auiFlag) != 0;
 }
 }   // namespace ns_BSIMusicType_GetFlag
 
@@ -1409,24 +1409,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

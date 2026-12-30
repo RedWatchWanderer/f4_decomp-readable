@@ -29,12 +29,12 @@ struct Thread {
 void* BSThread_Initialize(void* thread, unsigned int stackSize, const char* name);
 
 // src: reasoned; stores the thread function and context, then starts it with a 16 KB stack. Name unknown.
-void* BSCompanionThread_Start(void* thread, void* function, void* context, const char* name)
+void* BSCompanionThread_Start(void* thread, void* apThreadFuncCb, void* apThreadFuncArg, const char* apName)
 {
     Thread* t = static_cast<Thread*>(thread);
-    t->function = function;
-    t->context = context;
-    return BSThread_Initialize(thread, 0x4000, name);
+    t->function = apThreadFuncCb;
+    t->context = apThreadFuncArg;
+    return BSThread_Initialize(thread, 0x4000, apName);
 }
 
 // @f4 0x141b09ca0

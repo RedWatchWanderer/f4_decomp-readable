@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendStiffnessConstraintSetMx(Object* apArg1)
+void cleanupLoadedObjecthclBendStiffnessConstraintSetMx(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMx
 
@@ -206,11 +206,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBendStiffnessConstraintSetMx::Batch)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBendStiffnessConstraintSetMx::Batch)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;

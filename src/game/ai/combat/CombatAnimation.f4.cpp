@@ -241,9 +241,9 @@ public:
     CombatAnimation(Actor*,TESObjectREFR*,ANIM,ActionInput::Data);
 };
 // src: PC_PDB_2019 0x140ff9750
-CombatAnimation::CombatAnimation(Actor* actor,TESObjectREFR* target,ANIM anim,ActionInput::Data data)
-    :ActionData(static_cast<ActionInput::ACTIONPRIORITY>(2),actor,0,target,data),eState(static_cast<STATE>(0)) {
-    int index=pCombatAnimationActionArray[anim];
+CombatAnimation::CombatAnimation(Actor* apActor,TESObjectREFR* apTarget,ANIM aeAnim,ActionInput::Data aActionData)
+    :ActionData(static_cast<ActionInput::ACTIONPRIORITY>(2),apActor,0,apTarget,aActionData),eState(static_cast<STATE>(0)) {
+    int index=pCombatAnimationActionArray[aeAnim];
     BGSDefaultObjectManager& manager=BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
     ActionData.pAction=static_cast<BGSAction*>(manager.pObjectArray[index]);
 }

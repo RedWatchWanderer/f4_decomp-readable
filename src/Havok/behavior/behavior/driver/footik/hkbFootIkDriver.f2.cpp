@@ -93,31 +93,31 @@ void hkbFootIkDriver::adjustHipOrientation(const hkbContext &context, hkbGenerat
   if (gains.m_hipOrientationGain > 0.0f) {
     hkVector4f epsilon;
     epsilon.setAll(1e-3f);
-    hkVector4f modelUp;
-    modelUp.setRotatedDir(inOut.getWorldFromModel().m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
-    modelUp.normalize<3>();
+    hkVector4f currentUp;
+    currentUp.setRotatedDir(inOut.getWorldFromModel().m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
+    currentUp.normalize<3>();
     hkVector4f diff;
-    diff.setSub(modelUp, upVector);
+    diff.setSub(currentUp, upVector);
     diff.setAbs(diff);
 
     if (!diff.lessEqual(epsilon).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
-      hkQuaternionf rot;
-      hkQuaternionUtilImpl<float>::_computeShortestRotation(modelUp, upVector, rot);
+      hkQuaternionf rotation;
+      hkQuaternionUtilImpl<float>::_computeShortestRotation(currentUp, upVector, rotation);
       for (int i = 0; i < numLegs; i++) {
         int hip = info->m_legs[i].m_hipIndex;
         const hkQsTransformf &hipModel = pose.getBoneModelSpace(hip);
         const hkQsTransformf &worldFromModel = inOut.getWorldFromModel();
-        hkQuaternionf worldFromHip;
-        worldFromHip.setMul(worldFromModel.m_rotation, hipModel.m_rotation);
-        if (rot.hasValidAxis()) {
-          hkVector4f axis;
-          rot.getAxis(axis);
-          hkVector4f localAxis;
-          localAxis.setRotatedInverseDir(worldFromHip, axis);
-          hkQuaternionf adjust;
-          adjust.setAxisAngle(localAxis, rot.getAngleSr().getReal() * gains.m_hipOrientationGain);
+        hkQuaternionf worldFromBone;
+        worldFromBone.setMul(worldFromModel.m_rotation, hipModel.m_rotation);
+        if (rotation.hasValidAxis()) {
+          hkVector4f rotationAxisInWS;
+          rotation.getAxis(rotationAxisInWS);
+          hkVector4f rotationAxisInLS;
+          rotationAxisInLS.setRotatedInverseDir(worldFromBone, rotationAxisInWS);
+          hkQuaternionf rotationInLS;
+          rotationInLS.setAxisAngle(rotationAxisInLS, rotation.getAngleSr().getReal() * gains.m_hipOrientationGain);
           hkQsTransformf &local = pose.accessBoneLocalSpace(hip);
-          local.m_rotation.setMul(local.m_rotation, adjust);
+          local.m_rotation.setMul(local.m_rotation, rotationInLS);
         }
       }
     }
@@ -218,23 +218,23 @@ void hkbFootIkDriver::alignWorldFromModelUpWithGroundNormal(const hkbContext &co
                                                             hkbGeneratorOutput &inOut, hkbFootIkGains &gains) {
   if (gains.m_alignWorldFromModelGain > 0.0f) {
     const hkQsTransformf &worldFromModel = inOut.getWorldFromModel();
-    hkVector4f groundNormal = hkVector4f::getZero();
-    computeGroundNormal(context, worldFromModel, raycastUp, groundNormal);
-    hkVector4f modelUp;
-    modelUp.setRotatedDir(worldFromModel.m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
-    modelUp.normalize<3>();
+    hkVector4f desiredUp = hkVector4f::getZero();
+    computeGroundNormal(context, worldFromModel, raycastUp, desiredUp);
+    hkVector4f currentUp;
+    currentUp.setRotatedDir(worldFromModel.m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
+    currentUp.normalize<3>();
     hkVector4f diff;
-    diff.setSub(groundNormal, modelUp);
+    diff.setSub(desiredUp, currentUp);
     diff.setAbs(diff);
     hkVector4f epsilon;
     epsilon.setAll(1e-3f);
     if (!diff.lessEqual(epsilon).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
-      hkQuaternionf rot;
-      hkQuaternionUtilImpl<float>::_computeShortestRotation(modelUp, groundNormal, rot);
-      if (rot.getAngleSr().getReal() > 0.0f) {
-        hkVector4f axis;
-        rot.getAxis(axis);
-        m_alignRotation.setAxisAngle(axis, rot.getAngleSr().getReal() * gains.m_alignWorldFromModelGain);
+      hkQuaternionf rotation;
+      hkQuaternionUtilImpl<float>::_computeShortestRotation(currentUp, desiredUp, rotation);
+      if (rotation.getAngleSr().getReal() > 0.0f) {
+        hkVector4f rotationAxisInWS;
+        rotation.getAxis(rotationAxisInWS);
+        m_alignRotation.setAxisAngle(rotationAxisInWS, rotation.getAngleSr().getReal() * gains.m_alignWorldFromModelGain);
         {
           inOut.accessWorldFromModel().m_rotation.setMul(m_alignRotation, inOut.getWorldFromModel().m_rotation);
         }

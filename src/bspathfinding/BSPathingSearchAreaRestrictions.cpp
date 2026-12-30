@@ -20,16 +20,16 @@ struct Vtbl {
     void (__fastcall* fn08)(void* self, float value);
 };
 
-extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaRestrictions* self, void* obj)
+extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaRestrictions* self, void* arStream)
 {
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->Center_x);
-    vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->Center_y);
-    vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->Center_z);
-    vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->fRadius);
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arStream);
+    vtbl->fn08(arStream, self->Center_x);
+    vtbl = *reinterpret_cast<Vtbl**>(arStream);
+    vtbl->fn08(arStream, self->Center_y);
+    vtbl = *reinterpret_cast<Vtbl**>(arStream);
+    vtbl->fn08(arStream, self->Center_z);
+    vtbl = *reinterpret_cast<Vtbl**>(arStream);
+    vtbl->fn08(arStream, self->fRadius);
 }
 
 // @f4 0x14256bcc0

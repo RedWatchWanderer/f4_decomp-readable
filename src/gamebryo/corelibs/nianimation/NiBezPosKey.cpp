@@ -79,15 +79,15 @@ void NiBezPosKey_Equal();
 void NiBezPosKey_FillDerivedVals();
 void NiBezPosKey_Insert();
 
-void NiBezPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiBezPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_ComputeMaxCurvature;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_Equal;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_FillDerivedVals;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiBezPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_ComputeMaxCurvature;
+	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_Equal;
+	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_FillDerivedVals;
+	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiBezPosKey_Insert;
 }
 }   // namespace ns_NiBezPosKey_RegisterSupportedFunctions
 
@@ -137,12 +137,12 @@ void NiPosKey_SaveBinary(NiStream* stream, StreamedRecord* record);
 void NiPoint3_SaveBinary(NiPoint3* point, NiStream* stream);
 
 // src: reasoned name (streams each record's header and two points through the NiStream)
-void StreamRecordArray(NiStream* stream, StreamedRecord* records, uint32_t count)
+void StreamRecordArray(NiStream* stream, StreamedRecord* pkKeys, uint32_t uiNumKeys)
 {
-    for (uint32_t i = 0; i < count; ++i) {
-        NiPosKey_SaveBinary(stream, &records[i]);
-        NiPoint3_SaveBinary(&records[i].first, stream);
-        NiPoint3_SaveBinary(&records[i].second, stream);
+    for (uint32_t i = 0; i < uiNumKeys; ++i) {
+        NiPosKey_SaveBinary(stream, &pkKeys[i]);
+        NiPoint3_SaveBinary(&pkKeys[i].first, stream);
+        NiPoint3_SaveBinary(&pkKeys[i].second, stream);
     }
 }
 }   // namespace ns_NiBezPosKey_SaveToStream
@@ -171,11 +171,11 @@ struct Arg1
 void NiPosKey_SaveBinary();
 void NiPoint3_SaveBinary(void*, unsigned __int64);
 
-void NiBezPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiBezPosKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 {
 	NiPosKey_SaveBinary();
-	NiPoint3_SaveBinary(&apArg1->k10, auiArg0);
-	NiPoint3_SaveBinary(&apArg1->k1c, auiArg0);
+	NiPoint3_SaveBinary(&pkKey->k10, stream);
+	NiPoint3_SaveBinary(&pkKey->k1c, stream);
 }
 }   // namespace ns_NiBezPosKey_SaveBinary
 
@@ -272,10 +272,10 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiBezPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* /*endKey*/, void* result)
+void NiBezPosKey::Interpolate(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    const NiBezPosKey& start = *static_cast<const NiBezPosKey*>(startKey);
-    *static_cast<NiPoint3*>(result) = ((start.thirdCoefficient * fraction + start.secondCoefficient) * fraction + start.firstCoefficient) * fraction + start.position;
+    const NiBezPosKey& start = *static_cast<const NiBezPosKey*>(pKey0);
+    *static_cast<NiPoint3*>(pResult) = ((start.thirdCoefficient * fTime + start.secondCoefficient) * fTime + start.firstCoefficient) * fTime + start.position;
 }
 }   // namespace ns_NiBezPosKey_Interpolate
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

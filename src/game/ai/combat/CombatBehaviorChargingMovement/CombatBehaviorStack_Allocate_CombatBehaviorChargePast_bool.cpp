@@ -50,7 +50,7 @@ struct CombatBehaviorStack {
 };
 
 // Appends a node and returns its handle.
-BufferHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorChargePast_bool(const uint8_t& kind) {
+BufferHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorChargePast_bool(const uint8_t& arData1) {
     uint32_t newSize = uiSize + sizeof(TreeNode);
     CombatBehaviorStack_CheckBuffer(newSize);
     BufferHandle handle;
@@ -60,7 +60,7 @@ BufferHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorCha
     uiSize = newSize;
     void* where = pBuffer + offset;
     if (where) {
-        new (where) TreeNode(kind);
+        new (where) TreeNode(arData1);
     }
     return handle;
 }

@@ -59,18 +59,18 @@ public:
     float duration;
 };
 
-void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* file)
+void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
 {
-    uint32_t type = file->TESFile_GetTESChunk();
+    uint32_t type = apFile->TESFile_GetTESChunk();
     while (type)
     {
         if (BGSMusicTrack_IsConditionChunk(type))
-            BGSMusicTrack_LoadConditions(file);
+            BGSMusicTrack_LoadConditions(apFile);
         else if (type == 0x56544C46)     // 'FLTV'
-            file->TESFile_GetChunkData_uint(&duration, sizeof(duration));
-        if (!file->TESFile_NextChunk())
+            apFile->TESFile_GetChunkData_uint(&duration, sizeof(duration));
+        if (!apFile->TESFile_NextChunk())
             break;
-        type = file->TESFile_GetTESChunk();
+        type = apFile->TESFile_GetTESChunk();
     }
 }
 }   // namespace ns_BGSMusicSilenceTrack_Load

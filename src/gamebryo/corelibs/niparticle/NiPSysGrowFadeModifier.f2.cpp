@@ -22,9 +22,9 @@ struct NiPSysGrowFadeModifier
 
 bool NiPSysModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* other);
 
-bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* other)
+bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && self->growTime == other->growTime && self->growGeneration == other->growGeneration && self->fadeTime == other->fadeTime && self->baseScale == other->baseScale && self->fadeGeneration == other->fadeGeneration;
+	return NiPSysModifier_IsEqual(self, pkObject) && self->growTime == pkObject->growTime && self->growGeneration == pkObject->growGeneration && self->fadeTime == pkObject->fadeTime && self->baseScale == pkObject->baseScale && self->fadeGeneration == pkObject->fadeGeneration;
 }
 
 // @f4 0x141c73d90
@@ -82,17 +82,17 @@ unsigned int field24;
 unsigned int field28;
 unsigned int field2c;
 float m_fGrowthTime;unsigned short m_usGrowGenerationLimit,field36;float m_fFadeDuration;unsigned short m_usFadeGenerationLimit,field3e;float m_fInitialScale;bool NiPSysGrowFadeModifier_Update(unsigned int,NiPSysData*);};
-bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* data)
+bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* pkData)
 
 {
 
     float scaleRange = 1.0f - m_fInitialScale;
 
-    for (unsigned short i = 0; i < data->activeCount; ++i)
+    for (unsigned short i = 0; i < pkData->activeCount; ++i)
 
     {
 
-        const NiParticleInfo& particle = data->m_pkParticleInfo[i];
+        const NiParticleInfo& particle = pkData->m_pkParticleInfo[i];
 
         float fade = 1.0f;
 
@@ -128,7 +128,7 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* data)
 
         }
 
-        data->m_pfSizes[i] = scale;
+        pkData->m_pfSizes[i] = scale;
 
     }
 

@@ -60,20 +60,20 @@ struct NiAllocator {
 
 // src: RTTI - BSNiAllocator, virtual function slot 1 (Allocate): zeroed memory from the game heap, aligned for
 // aligned-allocation events (7).
-void* NiAllocator::BSNiAllocator_Allocate(size_t& size, uint32_t& alignment, uint32_t eventType)
+void* NiAllocator::BSNiAllocator_Allocate(size_t& stSizeInBytes, uint32_t& stAlignment, uint32_t eEventType)
 {
     void* memory;
-    if (eventType == 7)
+    if (eEventType == 7)
     {
         EnsureHeap();
-        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, alignment, true);
+        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, stSizeInBytes, stAlignment, true);
     }
     else
     {
         EnsureHeap();
-        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, stSizeInBytes, 0, false);
     }
-    memset_2(memory, 0, size);
+    memset_2(memory, 0, stSizeInBytes);
     return memory;
 }
 }   // namespace ns_BSNiAllocator_Allocate

@@ -29,12 +29,12 @@ struct WeightArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends one element built from the arguments; returns its index.
-uint32_t WeightArray::BSTArray_Add_BSBoneLODSetting(float weight, uint16_t index, uint8_t flag)
+uint32_t WeightArray::BSTArray_Add_BSBoneLODSetting(float aP0, uint16_t aP1, uint8_t aP2)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t slot = AddUninitialized(functor, capacity, sizeof(WeightEntry));
     if (slot != 0xFFFFFFFF)
-        new (static_cast<WeightEntry*>(data) + slot) WeightEntry(weight, index, flag);
+        new (static_cast<WeightEntry*>(data) + slot) WeightEntry(aP0, aP1, aP2);
     return slot;
 }
 }   // namespace ns_BSTArray_Add_BSBoneLODSetting
@@ -109,13 +109,13 @@ bool BSTArrayBase_SetAllocSize(uint32_t* count, BSTArrayAllocatorFunctor<BSTArra
                   uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
 // Grows the array so that additionalCount more pointers fit, if they do not already.
-void AllocateSufficient_BSResource(PointerArray* array, uint32_t additionalCount)
+void AllocateSufficient_BSResource(PointerArray* arArray, uint32_t auiNumToAdd)
 {
-    uint32_t requested = array->size + additionalCount;
-    if (requested > array->capacity)
+    uint32_t requested = arArray->size + auiNumToAdd;
+    if (requested > arArray->capacity)
     {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(void*));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(arArray);
+        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, sizeof(void*));
     }
 }
 }   // namespace ns_AllocateSufficient_BSResource
@@ -186,25 +186,25 @@ void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* arRoot, 
 {
     uint32_t uscount = ((LoadedBehaviors*)arLoadedSubBehaviorA)->count;
 
-    LinkedBehaviorA linked;
-    linked.allocator.unk00 = 0;
-    linked.allocator.data = 0;
-    linked.allocator.capacity = 0;
+    LinkedBehaviorA linkedBehaviorA;
+    linkedBehaviorA.allocator.unk00 = 0;
+    linkedBehaviorA.allocator.data = 0;
+    linkedBehaviorA.allocator.capacity = 0;
 
-    BSTArrayBase_ctor(&linked.base);
+    BSTArrayBase_ctor(&linkedBehaviorA.base);
 
     AllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = &linked.allocator;
-    BSTArrayBase_InitialReserve(&linked.base, &functor, uscount, 8);
+    functor.allocator = &linkedBehaviorA.allocator;
+    BSTArrayBase_InitialReserve(&linkedBehaviorA.base, &functor, uscount, 8);
 
     uint16_t nodeId = 0;
-    LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(arRoot, (LoadedBehaviors*)arLoadedSubBehaviorA,abSetIDs, ucNodeIDPrefix, &linked.allocator, &nodeId, abAssignClipGeneratorsAsQuerySingletonC);
+    LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(arRoot, (LoadedBehaviors*)arLoadedSubBehaviorA,abSetIDs, ucNodeIDPrefix, &linkedBehaviorA.allocator, &nodeId, abAssignClipGeneratorsAsQuerySingletonC);
 
-    RefObject** elements = (RefObject**)linked.allocator.data;
+    RefObject** elements = (RefObject**)linkedBehaviorA.allocator.data;
     if (elements != 0)
     {
-        uint32_t count = linked.base.size;
+        uint32_t count = linkedBehaviorA.base.size;
         for (uint32_t i = 0; i < count; ++i)
         {
             RefObject* object = elements[i];
@@ -215,10 +215,10 @@ void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* arRoot, 
             }
             elements[i] = 0;
         }
-        BSScrapArrayAllocator_Deallocate(&linked.allocator);
-        linked.base.size = 0;
+        BSScrapArrayAllocator_Deallocate(&linkedBehaviorA.allocator);
+        linkedBehaviorA.base.size = 0;
     }
-    BSTArrayBase_dtor(&linked.base);
+    BSTArrayBase_dtor(&linkedBehaviorA.base);
 }
 }   // namespace ns_LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8
 
@@ -292,10 +292,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve
 
@@ -310,11 +310,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize
 
@@ -330,11 +330,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BShkbUtils(uint32_t count)
+void Array::BSTArray_SetAllocSize_BShkbUtils(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 24);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
 }
 }   // namespace ns_BSTArray_SetAllocSize_StateRecursionData
 
@@ -349,10 +349,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSResource(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSResource(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSResource

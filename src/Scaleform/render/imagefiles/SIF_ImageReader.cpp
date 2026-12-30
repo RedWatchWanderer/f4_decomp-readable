@@ -35,9 +35,9 @@ extern "C" void Scaleform_Render_FileImageSource_ctor(GFxBase* self, void* sourc
 extern "C" char Scaleform_Render_SIF_SIFFileImageSource_vftable;
 
 // Scaleform_Render_SIF_SIFFileImageSource_ctor: constructs a GFxArray, chaining to its base constructor.
-SIFFileImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(SIFFileImageSource* self, void* source, uint32_t handleId)
+SIFFileImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(SIFFileImageSource* self, void* file, uint32_t format)
 {
-    Scaleform_Render_FileImageSource_ctor(self, source, handleId, 0);
+    Scaleform_Render_FileImageSource_ctor(self, file, format, 0);
     uint32_t* capacity = &self->capacity;
     self->vtable = &Scaleform_Render_SIF_SIFFileImageSource_vftable;
     self->occupied = 0;
@@ -562,13 +562,13 @@ extern Allocator* Scaleform_Memory_pGlobalHeap;
 ImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(void* memory, File* source, uint32_t value);
 bool Scaleform_Render_SIF_SIFFileImageSource_ReadHeader(ImageSource* object);
 
-ImageSource* Scaleform_Render_SIF_FileReader_ReadImageSource(void* unused, File* source, ImageCreateArgs* params)
+ImageSource* Scaleform_Render_SIF_FileReader_ReadImageSource(void* unused, File* file, ImageCreateArgs* args)
 {
-    if (source && source->IsValid()) {
+    if (file && file->IsValid()) {
         void* memory = Scaleform_Memory_pGlobalHeap->Allocate(0x90, 0);
         ImageSource* object;
         if (memory)
-            object = Scaleform_Render_SIF_SIFFileImageSource_ctor(memory, source, params->Format);
+            object = Scaleform_Render_SIF_SIFFileImageSource_ctor(memory, file, args->Format);
         else
             object = 0;
         if (object && !Scaleform_Render_SIF_SIFFileImageSource_ReadHeader(object)) {

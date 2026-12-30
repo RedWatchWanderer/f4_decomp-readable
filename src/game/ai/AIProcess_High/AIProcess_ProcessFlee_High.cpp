@@ -1659,11 +1659,11 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
     TESObjectCELL* pparentCell = apActor->GetParentCell();
     apActor->GetWorldspace();
     float ffleeTimer = pfleePackage->fFleeTimer;
-    RefrSmartPointer spavoidRef(pfleePackage->GetClosestAvoidedRef(CreateRefHandle(apActor)));
+    RefrSmartPointer pavoidRef(pfleePackage->GetClosestAvoidedRef(CreateRefHandle(apActor)));
     RefrSmartPointer spfleeToRef(pfleePackage->GetRefFleeTo());
     bool bFB = pfleePackage->bFB;
-    if (!bnoTarget && !spavoidRef)
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CreateRefHandle(sppackageTarget), spavoidRef);
+    if (!bnoTarget && !pavoidRef)
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CreateRefHandle(sppackageTarget), pavoidRef);
 
     float ffleeDistance = (pparentCell && pparentCell->IsInterior()) ? fFleeDistanceInterior_uValue_str : fFleeDistanceExterior_uValue_str;
     float fsafeDistance = (pparentCell && pparentCell->IsInterior()) ? fFleeDoneDistanceInterior_uValue_str : fFleeDoneDistanceExterior_uValue_str;
@@ -1671,7 +1671,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         fsafeDistance = (float)pfleePackage->pPackTarg->GetTargValue();
 
     bool bsafe = true;
-    if ((spfleeToRef || !spavoidRef) && (pfleePackage->GetPackFlag(2) || pfleePackage->GetPackFlag(1)))
+    if ((spfleeToRef || !pavoidRef) && (pfleePackage->GetPackFlag(2) || pfleePackage->GetPackFlag(1)))
     {
         float fradius = (float)pfleePackage->GetLocationRadius(apActor);
         if (spfleeToRef && apActor->GetDistanceSqFromReference(spfleeToRef, false, false, true) >= fradius * fradius)
@@ -1777,8 +1777,8 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         if (pparentCell)
         {
             float favoidDistanceSq = fdefaultRadius;
-            if (spavoidRef && !spavoidRef->unknown600(false) && !GetFormFlag(spavoidRef, 11))
-                favoidDistanceSq = apActor->GetDistanceSqFromReference(spavoidRef, false, false, true);
+            if (pavoidRef && !pavoidRef->unknown600(false) && !GetFormFlag(pavoidRef, 11))
+                favoidDistanceSq = apActor->GetDistanceSqFromReference(pavoidRef, false, false, true);
             if (spfleeToRef)
             {
                 Actor* pfleeToActor = AsActor(spfleeToRef);
@@ -1808,7 +1808,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     else if (!spfleeTo)
                     {
                         if (bsearchDoor)
-                            pfleePackage->FindTeleportDoor(apActor, spavoidRef);
+                            pfleePackage->FindTeleportDoor(apActor, pavoidRef);
                         else
                             pfleePackage->SetTeleportDoor(0);
                     }

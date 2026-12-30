@@ -119,11 +119,11 @@ public:
 void hkcdConvexCellsTree3D::extractBoundaryPolygonsFromCellIds(
     const hkArray<CellId> &cellIdsIn, hkcdPlanarGeometry &geomOut,
     hkArray<PolygonId> &boundaryPolygonIdsOut) {
-  hkArray<PolygonId> polygons;
-  getUniquePolygonIdsFromCellIds(cellIdsIn, polygons);
-  boundaryPolygonIdsOut.reserve(polygons.getSize() / 2);
-  for (int i = polygons.getSize() - 1; i >= 0; --i) {
-    PolygonId id = polygons[i];
+  hkArray<PolygonId> polyToCheckIds;
+  getUniquePolygonIdsFromCellIds(cellIdsIn, polyToCheckIds);
+  boundaryPolygonIdsOut.reserve(polyToCheckIds.getSize() / 2);
+  for (int i = polyToCheckIds.getSize() - 1; i >= 0; --i) {
+    PolygonId id = polyToCheckIds[i];
     Polygons *source = m_mesh->m_polys;
     const Polygons::Polygon &p = source->getPolygon(id);
     CellId pos(p.getPosCellId()), neg(p.getNegCellId());

@@ -550,18 +550,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiColorInterpolator_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiColorInterpolator_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -587,18 +587,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFloatInterpolator_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiFloatInterpolator_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1117,9 +1117,9 @@ public:
     BSStringT<char> formEditorID;
 };
 
-bool TESImageSpaceModifier::TESImageSpaceModifier_SetFormEditorID(const char* editorID)
+bool TESImageSpaceModifier::TESImageSpaceModifier_SetFormEditorID(const char* apEditorID)
 {
-    formEditorID.BSStringT_char_1_DynamicMemoryManagementPol_Set(editorID, 0);
+    formEditorID.BSStringT_char_1_DynamicMemoryManagementPol_Set(apEditorID, 0);
     return true;
 }
 }   // namespace ns_TESImageSpaceModifier_SetFormEditorID

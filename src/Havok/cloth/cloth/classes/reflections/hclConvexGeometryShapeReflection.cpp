@@ -22,12 +22,12 @@ struct Object
 
 extern unsigned char hclConvexGeometryShape_vftable[];
 
-void finishLoadedObjecthclConvexGeometryShape(Object* apArg1)
+void finishLoadedObjecthclConvexGeometryShape(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 9;
-        apArg1->m0 = hclConvexGeometryShape_vftable;
+        p->m10 = 9;
+        p->m0 = hclConvexGeometryShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclConvexGeometryShape
@@ -43,9 +43,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclConvexGeometryShape(Object* apArg1)
+void cleanupLoadedObjecthclConvexGeometryShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclConvexGeometryShape
 
@@ -178,21 +178,21 @@ void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* context, con
                    const __m128* first, const __m128* second, __m128* output);
 
 // Runs the helper once per lane of a four-wide vector and gathers the first component of each output.
-void hclConvexGeometryShape_getClosestPoint4Virtual(hclConvexGeometryShape* context, const __m128* input, const __m128* values, const uint16_t* indices,
-                   const __m128* first, const __m128* second, __m128* result)
+void hclConvexGeometryShape_getClosestPoint4Virtual(hclConvexGeometryShape* context, const __m128* localPos, const __m128* particleRadii, const uint16_t* particleIndices,
+                   const __m128* pointOnSurface, const __m128* normal, __m128* signedDistance)
 {
     __m128 lane;
     __m128 output[4];
 
-    lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(0, 0, 0, 0));
-    hclConvexGeometryShape_getClosestPoint(context, input, &lane, indices[0], first, second, &output[0]);
-    lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(1, 1, 1, 1));
-    hclConvexGeometryShape_getClosestPoint(context, input + 1, &lane, indices[1], first + 1, second + 1, &output[1]);
-    lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(2, 2, 2, 2));
-    hclConvexGeometryShape_getClosestPoint(context, input + 2, &lane, indices[2], first + 2, second + 2, &output[2]);
-    lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(3, 3, 3, 3));
-    hclConvexGeometryShape_getClosestPoint(context, input + 3, &lane, indices[3], first + 3, second + 3, &output[3]);
-    *result = _mm_movelh_ps(_mm_unpacklo_ps(output[0], output[1]), _mm_unpacklo_ps(output[2], output[3]));
+    lane = _mm_shuffle_ps(*particleRadii, *particleRadii, _MM_SHUFFLE(0, 0, 0, 0));
+    hclConvexGeometryShape_getClosestPoint(context, localPos, &lane, particleIndices[0], pointOnSurface, normal, &output[0]);
+    lane = _mm_shuffle_ps(*particleRadii, *particleRadii, _MM_SHUFFLE(1, 1, 1, 1));
+    hclConvexGeometryShape_getClosestPoint(context, localPos + 1, &lane, particleIndices[1], pointOnSurface + 1, normal + 1, &output[1]);
+    lane = _mm_shuffle_ps(*particleRadii, *particleRadii, _MM_SHUFFLE(2, 2, 2, 2));
+    hclConvexGeometryShape_getClosestPoint(context, localPos + 2, &lane, particleIndices[2], pointOnSurface + 2, normal + 2, &output[2]);
+    lane = _mm_shuffle_ps(*particleRadii, *particleRadii, _MM_SHUFFLE(3, 3, 3, 3));
+    hclConvexGeometryShape_getClosestPoint(context, localPos + 3, &lane, particleIndices[3], pointOnSurface + 3, normal + 3, &output[3]);
+    *signedDistance = _mm_movelh_ps(_mm_unpacklo_ps(output[0], output[1]), _mm_unpacklo_ps(output[2], output[3]));
 }
 }   // namespace ns_hclConvexGeometryShape_getClosestPoint4Virtual
 

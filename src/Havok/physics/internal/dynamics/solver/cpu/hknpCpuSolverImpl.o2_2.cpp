@@ -70,31 +70,31 @@ public:
 // src: PC_PDB_2019 0x141a7c2b0
 void hknpAddActiveBodyPairsProcess(hknpSolverData const* solverData, hknpDeactivationStepInfo* deactivationStepInfo, hknpGrid<hknpIdxRange>* cellIdxToGlobalSolverId)
 {
-    ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
-    if (log->m_current < log->m_end) {
-        ProfileEvent* event = log->m_current;
-        event->m_name = "TtAddActiveBodyPairs";
-        event->m_ticks = (unsigned int)__rdtsc();
-        log->m_current = event + 1;
+    ProfileLog* monitorStream = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m_current < monitorStream->m_end) {
+        ProfileEvent* h = monitorStream->m_current;
+        h->m_name = "TtAddActiveBodyPairs";
+        h->m_ticks = (unsigned int)__rdtsc();
+        monitorStream->m_current = h + 1;
     }
 
     deactivationStepInfo->addActiveBodyPairsBegin();
 
     for (int i = 0; i < solverData->m_threadData.m_size; ++i) {
-        hknpCdPairStream const& stream = solverData->m_threadData.m_data[i];
-        if (stream.m_count != 0) {
-            deactivationStepInfo->addActiveBodyPairs(stream, *cellIdxToGlobalSolverId);
+        hknpCdPairStream const& td = solverData->m_threadData.m_data[i];
+        if (td.m_count != 0) {
+            deactivationStepInfo->addActiveBodyPairs(td, *cellIdxToGlobalSolverId);
         }
     }
 
     deactivationStepInfo->addActiveBodyPairsEnd();
     deactivationStepInfo->m_unionFind->collapseTree();
 
-    if (log->m_current < log->m_end) {
-        ProfileEvent* event = log->m_current;
-        event->m_name = str_Et;
-        event->m_ticks = (unsigned int)__rdtsc();
-        log->m_current = event + 1;
+    if (monitorStream->m_current < monitorStream->m_end) {
+        ProfileEvent* h = monitorStream->m_current;
+        h->m_name = str_Et;
+        h->m_ticks = (unsigned int)__rdtsc();
+        monitorStream->m_current = h + 1;
     }
 }
 }   // namespace ns_hknpAddActiveBodyPairsProcess

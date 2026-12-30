@@ -101,11 +101,11 @@ struct FurniturePtr {
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle*,Furniture**);
 void* PowerArmor_GetFurnitureKeyword();
 namespace PowerArmor {
-bool OccupiedFurnitureIsPowerArmor(Actor& actor) {
-    Handle current(actor.process ? Handle(actor.process->AIProcess_GetOccupiedFurniture()) : Handle());
-    Furniture* raw = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&current,&raw);
-    FurniturePtr furniture = {raw};
+bool OccupiedFurnitureIsPowerArmor(Actor& arActor) {
+    Handle curFur(arActor.process ? Handle(arActor.process->AIProcess_GetOccupiedFurniture()) : Handle());
+    Furniture* spfurptr = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&curFur,&spfurptr);
+    FurniturePtr furniture = {spfurptr};
     if (furniture.value) {
         void* keyword = PowerArmor_GetFurnitureKeyword();
         if (furniture.value->keywords.HasKeyword(keyword,0)) return true;
@@ -5908,9 +5908,9 @@ BSContainer::ForEachResult PowerArmor_lambda_9e61a92d_operator_call(EquipStackVi
     if (bVisit) {
         BSExtraData* pInstanceExtra = arStack.pExtra->GetByType(EXTRA_OBJECT_INSTANCE);
         if (pInstanceExtra) {
-            TBO_InstanceData* pInstanceData = arStack.pExtra->GetInstanceData();
+            TBO_InstanceData* parmorinstdata = arStack.pExtra->GetInstanceData();
             bool bFound = false;
-            ModVisitInner inner = { arSelf.rModList, pInstanceData, arSelf.rResult };
+            ModVisitInner inner = { arSelf.rModList, parmorinstdata, arSelf.rResult };
             ModVisitOuter outer = { bFound, inner };
             ModVisitor visitor = { outer };
             BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(pInstanceExtra, visitor);
@@ -6103,14 +6103,14 @@ struct DetachFunctor
 	}
 };
 
-BSContainer::ForEachResult BSTArray_NiAVObject_BSScrapArrayAllocator_ForEach_lambda_e17eb040(BSTArray<NiAVObject*, BSScrapArrayAllocator>& arArray, DetachFunctor& arFunctor)
+BSContainer::ForEachResult BSTArray_NiAVObject_BSScrapArrayAllocator_ForEach_lambda_e17eb040(BSTArray<NiAVObject*, BSScrapArrayAllocator>& arArray, DetachFunctor& functor)
 {
 	BSContainer::ForEachResult eResult = BSContainer::kContinue;
 	BSTArray<NiAVObject*, BSScrapArrayAllocator>::iterator itBegin = arArray.begin();
 	BSTArray<NiAVObject*, BSScrapArrayAllocator>::iterator& it = itBegin;
 	for (BSTArray<NiAVObject*, BSScrapArrayAllocator>::iterator itEnd = arArray.end(); it != itEnd; ++it)
 	{
-		eResult = arFunctor(*it);
+		eResult = functor(*it);
 		if (eResult != BSContainer::kContinue)
 			break;
 	}
@@ -6275,17 +6275,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_bbf2af62(manager, &pair);
         }
     }
@@ -6334,17 +6334,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_4ddb5175(manager, &pair);
         }
     }
@@ -6393,17 +6393,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_35866f85(manager, &pair);
         }
     }
@@ -6452,17 +6452,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_50683bdc(manager, &pair);
         }
     }
@@ -6511,17 +6511,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_c3f739a5(manager, &pair);
         }
     }
@@ -6570,17 +6570,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_329ee52b(manager, &pair);
         }
     }
@@ -6629,17 +6629,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_126c710e(manager, &pair);
         }
     }
@@ -6688,17 +6688,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_4115239c(manager, &pair);
         }
     }
@@ -6747,17 +6747,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_99958991(manager, &pair);
         }
     }
@@ -6806,17 +6806,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_79eb443c(manager, &pair);
         }
     }

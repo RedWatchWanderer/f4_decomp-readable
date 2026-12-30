@@ -406,13 +406,13 @@ void hkcdConvexCellsTree3D::buildFromSolid(hkcdPlanarSolid* solid)
 		if ( node.m_typeAndFlags == hkcdPlanarSolid::NODE_TYPE_INTERNAL )
 		{
 			CellId splitInside		= CellId::invalid();
-			CellId splitOutside		= CellId::invalid();
+			CellId outCell		= CellId::invalid();
 			if ( cellId.isValid() )
 			{
-				splitCell(solid, cellId, node.m_planeId, splitInside, splitOutside);
+				splitCell(solid, cellId, node.m_planeId, splitInside, outCell);
 			}
 			const CellId insideCellId	= splitInside;
-			const CellId outsideCellId	= splitOutside;
+			const CellId outsideCellId	= outCell;
 
 			solid->accessNode(node.m_left).m_data = insideCellId.valueUnchecked();
 			if ( insideCellId.isValid() )

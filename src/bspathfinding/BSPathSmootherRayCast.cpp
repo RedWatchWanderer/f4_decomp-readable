@@ -82,10 +82,10 @@ struct PathSmootherRayCastUsePreferredTris
     }
 };
 
-PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(PathSmootherRayCastUsePreferredTris* object, const BSPathSmootherRayCastParams& source)
+PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(PathSmootherRayCastUsePreferredTris* object, const BSPathSmootherRayCastParams& arParams)
 {
     __assume(object != nullptr);
-    return new (object) PathSmootherRayCastUsePreferredTris(&source);
+    return new (object) PathSmootherRayCastUsePreferredTris(&arParams);
 }
 }   // namespace ns_PathSmootherRayCastUsePreferredTris_ctor
 
@@ -126,10 +126,10 @@ bool CheckSegmentAgainstNavMesh_FlaggedPreferredTrianglesArePreferredFunctor(voi
 
 // src: RTTI (slot 1 of PathSmootherRayCastUsePreferredTris's vtable); the function's name is not known. Casts the ray
 // with CheckSegmentAgainstNavMesh_FlaggedPreferredTrianglesArePreferredFunctor against the preferred triangles at +0x8, into a scratch hit value.
-bool PathSmootherRayCastUsePreferredTris_CheckSegmentAgainstNavMesh(PathSmootherRayCastUsePreferredTris* object, void* start, void* end, void* path, void* options)
+bool PathSmootherRayCastUsePreferredTris_CheckSegmentAgainstNavMesh(PathSmootherRayCastUsePreferredTris* object, void* arStartLocation, void* arEndLocation, void* arReturnLocation, void* arfRetCost)
 {
     uint32_t hit;
-    return CheckSegmentAgainstNavMesh_FlaggedPreferredTrianglesArePreferredFunctor(start, end, path, reinterpret_cast<char*>(object) + 8, &hit, options);
+    return CheckSegmentAgainstNavMesh_FlaggedPreferredTrianglesArePreferredFunctor(arStartLocation, arEndLocation, arReturnLocation, reinterpret_cast<char*>(object) + 8, &hit, arfRetCost);
 }
 }   // namespace ns_PathSmootherRayCastUsePreferredTris_CheckSegmentAgainstNavMesh
 
@@ -233,8 +233,8 @@ public:
 };
 // src: RTTI PathSmootherRayCastUseTrianglePath and its triangle index.
 PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
-    TrianglePath *source, const BSPathSmootherRayCastParams &settings)
-    : path(source), table(source->count * 2), options(settings) {
+    TrianglePath *source, const BSPathSmootherRayCastParams &arParams)
+    : path(source), table(source->count * 2), options(arParams) {
   for (unsigned value = 0; value < path->count; ++value) {
     NavTriangle *key =
         path->steps[value].mesh->triangles + path->steps[value].index;
@@ -342,15 +342,15 @@ extern "C" void CheckSegmentAgainstNavMesh_PathTriangleArePreferredFunctor(void*
                               ElementRecord* record, void* last);
 
 // Adds an element built from the owner's two values.  src: reasoned name
-void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(PathSmootherRayCastUseTrianglePath* self, void* first, void* second, void* third,
-                   void* last)
+void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(PathSmootherRayCastUseTrianglePath* self, void* arStartLocation, void* arEndLocation, void* arReturnLocation,
+                   void* arfRetCost)
 {
-    ElementRecord record;
-    record.first = &self->first;
-    record.second = self->second;
-    record.index = 0xFFFFFFFF;
+    ElementRecord pathTriFunctor;
+    pathTriFunctor.first = &self->first;
+    pathTriFunctor.second = self->second;
+    pathTriFunctor.index = 0xFFFFFFFF;
 
-    CheckSegmentAgainstNavMesh_PathTriangleArePreferredFunctor(first, second, third, &self->array, &record, last);
+    CheckSegmentAgainstNavMesh_PathTriangleArePreferredFunctor(arStartLocation, arEndLocation, arReturnLocation, &self->array, &pathTriFunctor, arfRetCost);
 }
 }   // namespace ns_PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh
 
@@ -421,12 +421,12 @@ public:
 bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, SharedObjectFlags* shared) throw();
 
 // src: reasoned name
-bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second)
+bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation)
 {
-    SearchRange range = {first, second};
-    SharedObjectFlags copy(shared.object, shared.flagA, shared.flagB);
-    void* result;
-    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&range, &result, &copy);
+    SearchRange rayCast = {arStartLocation, arEndLocation};
+    SharedObjectFlags edgeFunctor(shared.object, shared.flagA, shared.flagB);
+    void* findMatchingEdgeFunctor;
+    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&rayCast, &findMatchingEdgeFunctor, &edgeFunctor);
 }
 }   // namespace ns_PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh
 
@@ -438,9 +438,9 @@ int BSPathSmootherRayCast_SimpleStraightLineRayCast(void* context, void* element
 int CheckArcAgainstNavMesh(ElementCallback callback, void* first, void* second, void* third, void* fourth);
 
 // Runs the walk with the default element callback.
-int BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* first, void* second, void* third, void* fourth)
+int BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* arEntryLocation, void* arSphere, void* arArc, void* arReturnLocation)
 {
-    return CheckArcAgainstNavMesh(BSPathSmootherRayCast_SimpleStraightLineRayCast, first, second, third, fourth);
+    return CheckArcAgainstNavMesh(BSPathSmootherRayCast_SimpleStraightLineRayCast, arEntryLocation, arSphere, arArc, arReturnLocation);
 }
 }   // namespace ns_BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh
 
@@ -459,11 +459,11 @@ struct Pack {
 void BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(Pack* pack, Scratch* first, Scratch* second, Extra* extra);
 
 // Runs the worker on the pair with one scratch slot.
-void BSPathSmootherRayCast_SimpleStraightLineRayCast(Object* object, Arg* arg, Extra* extra)
+void BSPathSmootherRayCast_SimpleStraightLineRayCast(Object* object, Arg* arEndLocation, Extra* arReturnLocation)
 {
-    Pack pack = { object, arg };
+    Pack raycast = { object, arEndLocation };
     Scratch scratch;
-    BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(&pack, &scratch, &scratch, extra);
+    BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(&raycast, &scratch, &scratch, arReturnLocation);
 }
 }   // namespace ns_BSPathSmootherRayCast_SimpleStraightLineRayCast
 
@@ -484,11 +484,11 @@ uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast(uint64_t* value, ui
 namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSIntToType
 
@@ -601,72 +601,72 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 // Walks the ray from triangle to triangle until it reaches the end point, a closed edge, or the step limit; result
 // gets the last edge reached (or the end point, with its height on the navmesh, when the walk succeeds).
 template <class MatchEdgeFunctor, class TraversalFunctor>
-bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTraverse, BSFastNavmeshEdgeLocation& result)
+bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
     bool success = start->navmesh != NULL;
     if (success) {
-        NiPoint3 position = start->location;
-        NiPoint3 target = *end;
-        BSFastNavmeshEdgeLocation current = *start;
+        NiPoint3 rayStart = start->location;
+        NiPoint3 rayEnd = *end;
+        BSFastNavmeshEdgeLocation hcurrentEdge = *start;
         uint32_t steps = 0;
         do {
-            current.edge = current.navmesh->FindExitEdge(current.triangle, position, target, current.location);
-            if (current.edge == -1) {
+            hcurrentEdge.edge = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
+            if (hcurrentEdge.edge == -1) {
                 break;
             }
             success = ++steps < 1000;
             if (!success) {
                 break;
             }
-            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(current);
-            BSFastNavmeshEdgeHandle next;
-            success = matchEdge(current, next) && canTraverse(current, next, edgeType);
+            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
+            BSFastNavmeshEdgeHandle hmatchingEdge;
+            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
             if (!success) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
-                NiPoint3 edgeStart;
-                NiPoint3 edgeEnd;
-                success = next.navmesh->GetEdgeVertices(next.triangle, next.edge, &edgeStart, &edgeEnd);
+                NiPoint3 edgeVert0;
+                NiPoint3 edgeVert1;
+                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
                 if (!success) {
                     break;
                 }
                 float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeStart, edgeEnd, position, target, t);
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
                 if (t > 1.0f) {
                     t = 1.0f;
                 } else if (!(t >= 0.0f)) {
                     t = 0.0f;
                 }
-                position = edgeStart + (edgeEnd - edgeStart) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
 
                 // Step slightly into the new triangle, toward its centre.
-                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(next.navmesh->triangles.data)[next.triangle];
-                NiPoint3* vertices = static_cast<NiPoint3*>(next.navmesh->vertices.data);
+                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->triangles.data)[hmatchingEdge.triangle];
+                NiPoint3* vertices = static_cast<NiPoint3*>(hmatchingEdge.navmesh->vertices.data);
                 NiPoint3 centre = vertices[triangle.vertices[0]];
                 centre += vertices[triangle.vertices[1]];
                 centre += vertices[triangle.vertices[2]];
                 centre *= 0.333333f;
-                position += (centre - position) * BSNavmeshRaycast_fEpsilonSC;
+                rayStart += (centre - rayStart) * BSNavmeshRaycast_fEpsilonSC;
 
                 // When the end point is behind the edge, the walk ends here.
-                NiPoint3 edgeDirection = edgeEnd - edgeStart;
-                NiPoint3 toTarget = target - position;
+                NiPoint3 edgeDirection = edgeVert1 - edgeVert0;
+                NiPoint3 toTarget = rayEnd - rayStart;
                 if (!(toTarget.y * edgeDirection.x - toTarget.x * edgeDirection.y > 0.0f)) {
-                    target = position;
+                    rayEnd = rayStart;
                 }
             }
-            static_cast<BSFastNavmeshEdgeHandle&>(current) = next;
-        } while (current.edge != -1);
+            static_cast<BSFastNavmeshEdgeHandle&>(hcurrentEdge) = hmatchingEdge;
+        } while (hcurrentEdge.edge != -1);
 
-        result = current;
+        arOutLocation = hcurrentEdge;
         if (success) {
-            result.edge = -1;
-            float z = target.z;
-            current.navmesh->ComputeTriangleZForLocation(current.triangle, target, z);
-            result.location.x = target.x;
-            result.location.y = target.y;
-            result.location.z = z;
+            arOutLocation.edge = -1;
+            float z = rayEnd.z;
+            hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
+            arOutLocation.location.x = rayEnd.x;
+            arOutLocation.location.y = rayEnd.y;
+            arOutLocation.location.z = z;
         }
     }
     return success;
@@ -778,22 +778,22 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
     BSFastNavmeshEdgeLocation currentStartLocation;
     currentStartLocation = arEntryLocation;
     currentStartLocation.edge.edge = -1;
-    BSFastNavmeshEdgeLocation lastGoalLoc;
+    BSFastNavmeshEdgeLocation currentEndLocation;
     unsigned steps = 0;
     float toleranceSquared = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
     while (arArc.WithinRange(currentGoalAngle) && steps < uiArccastAngleCountC) {
         currentStartLocation.edge.edge = -1;
-        if (!arRayCheckFunctor(currentStartLocation, currentGoalLoc, lastGoalLoc)) {
-            arReturnLocation = lastGoalLoc;
+        if (!arRayCheckFunctor(currentStartLocation, currentGoalLoc, currentEndLocation)) {
+            arReturnLocation = currentEndLocation;
             steps = uiArccastAngleCountC;
         } else {
-            NiPoint3 err = currentGoalLoc - lastGoalLoc.pos;
+            NiPoint3 err = currentGoalLoc - currentEndLocation.pos;
             if (err.SqrXYLength() > toleranceSquared) {
                 center.x += err.x;
                 center.y += err.y;
                 center.z += err.z;
             }
-            currentStartLocation = lastGoalLoc;
+            currentStartLocation = currentEndLocation;
             currentGoalLoc.z = center.z;
             float nc = currentGoalAngle.cosVal * cosine - currentGoalAngle.sinVal * sine;
             float ns = currentGoalAngle.cosVal * sine + currentGoalAngle.sinVal * cosine;
@@ -807,12 +807,12 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
     bool result;
     if (steps == uiArccastAngleCountC) {
         result = false;
-        arReturnLocation = lastGoalLoc;
+        arReturnLocation = currentEndLocation;
     } else {
-        NiPoint3 currentEndLocation = PointOnCircle(center, radius, arArc.end);
+        NiPoint3 lastGoalLoc = PointOnCircle(center, radius, arArc.end);
         currentStartLocation.edge.edge = -1;
-        result = arRayCheckFunctor(currentStartLocation, currentEndLocation, lastGoalLoc);
-        arReturnLocation = lastGoalLoc;
+        result = arRayCheckFunctor(currentStartLocation, lastGoalLoc, currentEndLocation);
+        arReturnLocation = currentEndLocation;
     }
     return result;
 }
@@ -891,7 +891,7 @@ struct HashMap
 };
 
 // Destroys every used slot; optionally frees the table, then resets the free counters.
-void HashMap::BSTScatterTableBase_KillTable_BSNavmeshTriangle(EntryDestructor destroy, bool release)
+void HashMap::BSTScatterTableBase_KillTable_BSNavmeshTriangle(EntryDestructor aFunctor, bool abFreeMemory)
 {
     if (entries)
     {
@@ -902,12 +902,12 @@ void HashMap::BSTScatterTableBase_KillTable_BSNavmeshTriangle(EntryDestructor de
             --remaining;
             if (entry->next)
             {
-                destroy(&entry->key, &entry->value);
+                aFunctor(&entry->key, &entry->value);
                 entry->next = 0;
             }
             ++entry;
         }
-        if (release)
+        if (abFreeMemory)
         {
             GameHeapFree(entries);
             capacity = 0;
@@ -964,19 +964,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Construct(bucket, key, value, table->chainEnd);
+            Construct(bucket, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle(table, entries);
@@ -985,7 +985,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(Hash
                     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Construct(freeEntry, key, value, bucket->next);
+                        Construct(freeEntry, aKey, aValue, bucket->next);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -993,7 +993,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(Hash
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Construct(bucket, key, value, table->chainEnd);
+                        Construct(bucket, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -1011,12 +1011,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSNavmeshTriangle(table);
     }
 }
@@ -1053,8 +1053,8 @@ struct SpatialHashOwner {
     SpatialHashOwner* BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor(uint32_t capacity);
 };
 
-SpatialHashOwner* SpatialHashOwner::BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor(uint32_t capacity) {
-    BSTScatterTableBase_ctor_BSNavmeshTriangle(&table, capacity);
+SpatialHashOwner* SpatialHashOwner::BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor(uint32_t auiBaseSize) {
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(&table, auiBaseSize);
     return this;
 }
 }   // namespace ns_BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor
@@ -1107,13 +1107,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void* MemoryManager_Allocate(void* heap, size_t bytes, uint32_t alignment, bool aligned);
 
-BSTScatterTable::BSTScatterTable(uint32_t count)
+BSTScatterTable::BSTScatterTable(uint32_t auiSize)
 {
     uint32_t capacity;
-    if (count != 0) {
+    if (auiSize != 0) {
         capacity = 1;
         uint32_t shifts = 31;
-        while (capacity < count) {
+        while (capacity < auiSize) {
             if (shifts-- == 0)
                 break;
             capacity *= 2;
@@ -1128,7 +1128,7 @@ BSTScatterTable::BSTScatterTable(uint32_t count)
     this->sentinel = BSTScatterTableKernel_deadbeef_BSNavmeshTriangle;
 
     ScatterTableEntry* entries;
-    if (count != 0) {
+    if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         entries = (ScatterTableEntry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer,
@@ -1138,7 +1138,7 @@ BSTScatterTable::BSTScatterTable(uint32_t count)
     }
     this->entries = entries;
 
-    if (count != 0 && entries != 0) {
+    if (auiSize != 0 && entries != 0) {
         uint32_t remaining = this->capacity;
         ScatterTableEntry* slot = entries;
         while (remaining--) {
@@ -1479,13 +1479,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshTriangle(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshTriangle(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshTriangle
 
@@ -1499,12 +1499,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshTriangle(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshTriangle(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshTriangle
 
@@ -1527,16 +1527,16 @@ struct LookupTable
     Entry* BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2(Entry* buckets, uint32_t hash, const void* const& key) const;
 };
 
-Entry* LookupTable::BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2(Entry* buckets, uint32_t hash, const void* const& key) const
+Entry* LookupTable::BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2(Entry* apTable, uint32_t aHashValue, const void* const& aKey) const
 {
     Entry* found = 0;
-    if (buckets)
+    if (apTable)
     {
-        const size_t index = size_t(capacity - 1) & size_t(hash);
-        Entry* entry = buckets + index;
+        const size_t index = size_t(capacity - 1) & size_t(aHashValue);
+        Entry* entry = apTable + index;
         if (entry && entry->next)
         {
-            const void* searchKey = key;
+            const void* searchKey = aKey;
             do
             {
                 if (entry->key == searchKey)
@@ -1623,10 +1623,10 @@ BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavm
 namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash
@@ -1874,13 +1874,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle(Scatter
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1890,7 +1890,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1899,7 +1899,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -1915,13 +1915,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSNavmeshTriangle(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSNavmeshTriangle(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator

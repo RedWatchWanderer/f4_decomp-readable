@@ -80,13 +80,13 @@ public:
 
 // Dispatches CreateUGC synchronously via CreateUGCAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257cce0
-BNetResult BSModsManager::CreateUGC(const BSUserContent& arContent, BSStringT<char, -1, DynamicMemoryManagementPol>& arOutId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOutId.Clear();
+BNetResult BSModsManager::CreateUGC(const BSUserContent& arContent, BSStringT<char, -1, DynamicMemoryManagementPol>& arContentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arContentId.Clear();
     if (IsReady()) {
-        uint64_t reqId = CreateUGCAsync(arContent, std::bind(&BSModsManager::CreateUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOutId));
+        uint64_t reqId = CreateUGCAsync(arContent, std::bind(&BSModsManager::CreateUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentId));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

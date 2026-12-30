@@ -50,35 +50,35 @@ void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Movie_Release(void*);
 void* Scaleform_RefCountImpl_AddRef(void*);
 
-void SWFToCodeFunctionHandler::RegisterCodeObject(void* apArg2, Value* apArg3)
+void SWFToCodeFunctionHandler::RegisterCodeObject(void* arMovie, Value* arMenuObj)
 {
-    if ((apArg3->Type & 0x8f) != 0)
+    if ((arMenuObj->Type & 0x8f) != 0)
     {
         void* result = BSFixedString_QString(strCodeObjName);
-        unsigned char isDisplayObject = ((apArg3->Type & 0x8f) == 0xa) ? 1 : 0;
-        unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_GetMember(apArg3->pObjectInterface, apArg3->mValue, result, &nsSWFFunctionHandler_CodeObj, isDisplayObject);
+        unsigned char isDisplayObject = ((arMenuObj->Type & 0x8f) == 0xa) ? 1 : 0;
+        unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_GetMember(arMenuObj->pObjectInterface, arMenuObj->mValue, result, &nsSWFFunctionHandler_CodeObj, isDisplayObject);
         if (result2 != 0)
         {
             if ((nsSWFFunctionHandler_CodeObj_Type & 0x8f) != 1)
             {
-                if (apArg2 != 0)
+                if (arMovie != 0)
                 {
-                    Scaleform_RefCountImpl_AddRef(apArg2);
+                    Scaleform_RefCountImpl_AddRef(arMovie);
                 }
                 if (nsSWFFunctionHandler_spMovie != 0)
                 {
                     Scaleform_GFx_Movie_Release(nsSWFFunctionHandler_spMovie);
                 }
-                nsSWFFunctionHandler_spMovie = apArg2;
+                nsSWFFunctionHandler_spMovie = arMovie;
                 MapCodeObjectFunctions();
                 void* result6 = BSFixedString_QString(strCreateFuncName);
-                unsigned char isDisplayObject2 = ((apArg3->Type & 0x8f) == 0xa) ? 1 : 0;
-                unsigned char result7 = Scaleform_GFx_Value_ObjectInterface_HasMember(apArg3->pObjectInterface, apArg3->mValue, result6, isDisplayObject2);
+                unsigned char isDisplayObject2 = ((arMenuObj->Type & 0x8f) == 0xa) ? 1 : 0;
+                unsigned char result7 = Scaleform_GFx_Value_ObjectInterface_HasMember(arMenuObj->pObjectInterface, arMenuObj->mValue, result6, isDisplayObject2);
                 if (result7 != 0)
                 {
                     void* result8 = BSFixedString_QString(strCreateFuncName);
-                    unsigned char isDisplayObject3 = ((apArg3->Type & 0x8f) == 0xa) ? 1 : 0;
-                    Scaleform_GFx_Value_ObjectInterface_Invoke(apArg3->pObjectInterface, apArg3->mValue, 0, result8, 0, 0, isDisplayObject3);
+                    unsigned char isDisplayObject3 = ((arMenuObj->Type & 0x8f) == 0xa) ? 1 : 0;
+                    Scaleform_GFx_Value_ObjectInterface_Invoke(arMenuObj->pObjectInterface, arMenuObj->mValue, 0, result8, 0, 0, isDisplayObject3);
                 }
                 if (nsSWFFunctionHandler_spMovie != 0)
                 {
@@ -123,22 +123,22 @@ void* Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, int, void*, __int
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Value_ObjectInterface_SetMember(void*, void*, void*, void*, unsigned char);
 
-void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apArg1, Value* apArg2)
+void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apArg1, Value* arMenuObj)
 {
-    if ((apArg2->m8 & 0x8f) != 0)
+    if ((arMenuObj->m8 & 0x8f) != 0)
     {
         void* result = BSFixedString_QString(strCodeObjName);
-        unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_GetMember(apArg2->pObjectInterface, apArg2->mValue, result, &nsSWFFunctionHandler_CodeObj, (((*(int*)&apArg2->m8) & 0x8f) == 0xa));
+        unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_GetMember(arMenuObj->pObjectInterface, arMenuObj->mValue, result, &nsSWFFunctionHandler_CodeObj, (((*(int*)&arMenuObj->m8) & 0x8f) == 0xa));
         if (result2 != 0)
         {
             if ((nsSWFFunctionHandler_CodeObj_Type & 0x8f) != 1)
             {
                 void* result3 = BSFixedString_QString(strCleanupFuncName);
-                unsigned char result4 = Scaleform_GFx_Value_ObjectInterface_HasMember(apArg2->pObjectInterface, apArg2->mValue, result3, (((*(int*)&apArg2->m8) & 0x8f) == 0xa));
+                unsigned char result4 = Scaleform_GFx_Value_ObjectInterface_HasMember(arMenuObj->pObjectInterface, arMenuObj->mValue, result3, (((*(int*)&arMenuObj->m8) & 0x8f) == 0xa));
                 if (result4 != 0)
                 {
                     void* result5 = BSFixedString_QString(strCleanupFuncName);
-                    Scaleform_GFx_Value_ObjectInterface_Invoke(apArg2->pObjectInterface, apArg2->mValue, 0, result5, 0, 0, (((*(int*)&apArg2->m8) & 0x8f) == 0xa));
+                    Scaleform_GFx_Value_ObjectInterface_Invoke(arMenuObj->pObjectInterface, arMenuObj->mValue, 0, result5, 0, 0, (((*(int*)&arMenuObj->m8) & 0x8f) == 0xa));
                 }
                 if ((((uint8_t)(nsSWFFunctionHandler_CodeObj_Type >> 6) & 1)) != 0)
                 {
@@ -147,7 +147,7 @@ void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apA
                 }
                 nsSWFFunctionHandler_CodeObj_Type = 0;
                 void* result8 = BSFixedString_QString(strCodeObjName);
-                Scaleform_GFx_Value_ObjectInterface_SetMember(apArg2->pObjectInterface, apArg2->mValue, result8, &nsSWFFunctionHandler_CodeObj, (((*(int*)&apArg2->m8) & 0x8f) == 0xa));
+                Scaleform_GFx_Value_ObjectInterface_SetMember(arMenuObj->pObjectInterface, arMenuObj->mValue, result8, &nsSWFFunctionHandler_CodeObj, (((*(int*)&arMenuObj->m8) & 0x8f) == 0xa));
             }
         }
     }
@@ -203,14 +203,14 @@ void Scaleform_GFx_Movie_CreateFunction(void* context, Value* buffer, void* sour
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* target, void* extra, void* destination, Value* buffer, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, Value* buffer, void* owner);
 
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(SWFToCodeFunctionHandler* source, void* destination, int length)
+void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(SWFToCodeFunctionHandler* source, void* astrFuncName, int aiFuncID)
 {
     if (nsSWFFunctionHandler_spMovie && (nsSWFFunctionHandler_CodeObj_Type & 0x8f) != 1) {
-        Value buffer;
-        Scaleform_GFx_Movie_CreateFunction(nsSWFFunctionHandler_spMovie, &buffer, source, length);
-        Scaleform_GFx_Value_ObjectInterface_SetMember(nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue, destination, &buffer, (nsSWFFunctionHandler_CodeObj_Type & 0x8f) == 10);
-        if (buffer.IsHeapAllocated())
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(buffer.data, &buffer, buffer.owner);
+        Value tempFuncVal;
+        Scaleform_GFx_Movie_CreateFunction(nsSWFFunctionHandler_spMovie, &tempFuncVal, source, aiFuncID);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue, astrFuncName, &tempFuncVal, (nsSWFFunctionHandler_CodeObj_Type & 0x8f) == 10);
+        if (tempFuncVal.IsHeapAllocated())
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempFuncVal.data, &tempFuncVal, tempFuncVal.owner);
     }
 }
 }   // namespace ns_SWFToCodeFunctionHandler_MapCodeMethodToASFunction

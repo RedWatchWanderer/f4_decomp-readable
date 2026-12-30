@@ -29,7 +29,7 @@ void GameScript_st_Utility_SetINIBool(int64_t *apVM,uint32_t auiStackID,uint64_t
     char *v4;
     struct { uint8_t **f0; char *f1; } m_s428;
     uint8_t s418[16];
-    char s408 [1024];
+    char sbuffer [1024];
 
     v2 = ((char *)(((::BSFixedString *)(arg1))->QString()));
     SettingT_INISettingCollection_InitCollection();
@@ -53,10 +53,10 @@ void GameScript_st_Utility_SetINIBool(int64_t *apVM,uint32_t auiStackID,uint64_t
     v2 = ((char *)(((::BSFixedString *)(arg1))->QString()));
     v4 = "INI setting \"%s\" is not a boolean";
 LAB:
-    ::BSsprintf(s408, 0x400, (char const *)(v4), v2);
+    ::BSsprintf(sbuffer, 0x400, (char const *)(v4), v2);
     BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s428.f0);
     m_s428.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable_2);
-    m_s428.f1 = s408;
+    m_s428.f1 = sbuffer;
     BSFixedString_ctor(s418);
     (*(vfunc_t *)(*(vfunc_t **)(*apVM + 0x1e0)))(apVM,&m_s428.f0,auiStackID,2);
     BSFixedString_dtor(s418);

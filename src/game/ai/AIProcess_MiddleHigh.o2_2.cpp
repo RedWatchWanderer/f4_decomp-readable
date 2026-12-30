@@ -165,46 +165,46 @@ void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
         return;
     }
 
-    const unsigned char state = static_cast<unsigned char>(controller->context.getState());
-    saveBuffer->SaveData(&state);
+    const unsigned char cstate = static_cast<unsigned char>(controller->context.getState());
+    saveBuffer->SaveData(&cstate);
     const unsigned char pendingState = static_cast<unsigned char>(controller->pendingState);
     saveBuffer->SaveData(&pendingState);
-    const unsigned flags = controller->flags;
-    saveBuffer->SaveData(&flags);
+    const unsigned iflags = controller->flags;
+    saveBuffer->SaveData(&iflags);
 
-    if (flags & bhkCharacterController::kSavePosition) {
-        NiPoint3 position;
-        controller->GetPosition(position);
-        saveBuffer->SaveData(&position);
+    if (iflags & bhkCharacterController::kSavePosition) {
+        NiPoint3 pos;
+        controller->GetPosition(pos);
+        saveBuffer->SaveData(&pos);
     }
     saveBuffer->SaveDataEndian(&controller->desiredVelocity, sizeof(hkVector4f), sizeof(float), 0);
     saveBuffer->SaveDataEndian(&controller->velocityModifier, sizeof(hkVector4f), sizeof(float), 0);
     saveBuffer->SaveData(&controller->movementVelocity);
 
-    NiPoint3 velocity;
-    controller->GetLinearVelocity(velocity);
-    saveBuffer->SaveData(&velocity);
+    NiPoint3 linearVelocity;
+    controller->GetLinearVelocity(linearVelocity);
+    saveBuffer->SaveData(&linearVelocity);
 
-    float value;
+    float ftemp;
     if (actor) {
-        value = controller->fallStartTime;
-        saveBuffer->SaveData(&value);
-        value = controller->fallStartHeight;
-        saveBuffer->SaveData(&value);
+        ftemp = controller->fallStartTime;
+        saveBuffer->SaveData(&ftemp);
+        ftemp = controller->fallStartHeight;
+        saveBuffer->SaveData(&ftemp);
     } else {
-        value = controller->gravity;
-        saveBuffer->SaveData(&value);
+        ftemp = controller->gravity;
+        saveBuffer->SaveData(&ftemp);
     }
 
-    value = controller->fallTime;
-    saveBuffer->SaveData(&value);
-    value = controller->pitch;
-    saveBuffer->SaveData(&value);
-    value = controller->pitchRollBlend;
-    saveBuffer->SaveData(&value);
-    value = controller->roll;
-    saveBuffer->SaveData(&value);
-    const unsigned char movementState = controller->movementState;
-    saveBuffer->SaveData(&movementState);
+    ftemp = controller->fallTime;
+    saveBuffer->SaveData(&ftemp);
+    ftemp = controller->pitch;
+    saveBuffer->SaveData(&ftemp);
+    ftemp = controller->pitchRollBlend;
+    saveBuffer->SaveData(&ftemp);
+    ftemp = controller->roll;
+    saveBuffer->SaveData(&ftemp);
+    const unsigned char btemp = controller->movementState;
+    saveBuffer->SaveData(&btemp);
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -186,10 +186,10 @@ struct hkpRagdollConstraintData
     void setConeLimitStabilization(bool flag);
 };
 
-void hkpRagdollConstraintData::setConeLimitStabilization(bool flag)
+void hkpRagdollConstraintData::setConeLimitStabilization(bool enable)
 {
     uint8_t value = 0x38;
-    uint8_t nonzero = flag != 0;
+    uint8_t nonzero = enable != 0;
     m_atoms_m_coneLimit_m_memOffsetToAngleOffset = (uint8_t)(value * nonzero);
 }
 }   // namespace ns_hkpRagdollConstraintData_setConeLimitStabilization
@@ -333,9 +333,9 @@ void hkpRagdollConstraintData::setAsymmetricConeAngle(float cone_min, float cone
     hkVector4f& twistAxisInB = m_atoms.m_transforms.m_transformB.m_rotation.m_col0;
     hkVector4f& planeAxisInB = m_atoms.m_transforms.m_transformB.m_rotation.m_col1;
     hkVector4f& coneAxisInB = m_atoms.m_transforms.m_transformB.m_rotation.m_col2;
-    hkQuaternionf rotation;
-    rotation.setAxisAngle(planeAxisInB, -center_cone);
-    twistAxisInB.setRotatedDir(rotation, twistAxisInB);
+    hkQuaternionf baseModificationB;
+    baseModificationB.setAxisAngle(planeAxisInB, -center_cone);
+    twistAxisInB.setRotatedDir(baseModificationB, twistAxisInB);
     coneAxisInB.setCross(twistAxisInB, planeAxisInB);
 
     m_atoms.m_coneLimit.m_maxAngle = diff_cone;
@@ -389,18 +389,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpRagdollConstraintData_setMotor(hkpRagdollConstraintData* apArg1, int apArg2, hkpConstraintMotor* apArg3)
+void hkpRagdollConstraintData_setMotor(hkpRagdollConstraintData* apArg1, int index, hkpConstraintMotor* newMotor)
 {
-    if (apArg3 != 0)
+    if (newMotor != 0)
     {
-        HkAddReference(apArg3);
+        HkAddReference(newMotor);
     }
-    Object* sub = (Object*)((uint8_t*)apArg1 + (__int64)apArg2 * 8);
+    Object* sub = (Object*)((uint8_t*)apArg1 + (__int64)index * 8);
     if (sub->m100 != 0)
     {
         HkRemoveReference(sub->m100);
     }
-    sub->m100 = apArg3;
+    sub->m100 = newMotor;
 }
 }   // namespace ns_hkpRagdollConstraintData_setMotor
 
@@ -511,27 +511,27 @@ struct Object
     uint64_t slot58;
 };
 
-void hkpRagdollConstraintData_setMotorsEnabled(hkpRagdollConstraintData* owner, Object* buffer, uint8_t value)
+void hkpRagdollConstraintData_setMotorsEnabled(hkpRagdollConstraintData* owner, Object* runtimeIn, uint8_t areEnabled)
 {
-    bool isZero = (value == 0);
-    owner->m_atoms_m_ragdollMotors_m_isEnabled = value;
+    bool isZero = (areEnabled == 0);
+    owner->m_atoms_m_ragdollMotors_m_isEnabled = areEnabled;
     owner->m_atoms_m_angFriction_m_isEnabled = isZero;
 
-    if (buffer != 0)
+    if (runtimeIn != 0)
     {
         uint64_t zero = 0;
-        buffer->slot30 = zero;
-        buffer->slot38 = zero;
-        buffer->slot40 = zero;
-        buffer->slot48 = zero;
-        buffer->slot50 = zero;
-        buffer->slot58 = zero;
-        buffer->slot00 = zero;
-        buffer->slot08 = zero;
-        buffer->slot10 = zero;
-        buffer->slot18 = zero;
-        buffer->slot20 = zero;
-        buffer->slot28 = zero;
+        runtimeIn->slot30 = zero;
+        runtimeIn->slot38 = zero;
+        runtimeIn->slot40 = zero;
+        runtimeIn->slot48 = zero;
+        runtimeIn->slot50 = zero;
+        runtimeIn->slot58 = zero;
+        runtimeIn->slot00 = zero;
+        runtimeIn->slot08 = zero;
+        runtimeIn->slot10 = zero;
+        runtimeIn->slot18 = zero;
+        runtimeIn->slot20 = zero;
+        runtimeIn->slot28 = zero;
     }
 }
 }   // namespace ns_hkpRagdollConstraintData_setMotorsEnabled
@@ -551,9 +551,9 @@ struct hkpRagdollConstraintData
 
 void hkMatrix3f_setMul(void*, void*, void*);
 
-void hkpRagdollConstraintData::setTarget(void* apArg2)
+void hkpRagdollConstraintData::setTarget(void* target_cbRca)
 {
-    hkMatrix3f_setMul(&md0, &m70, apArg2);
+    hkMatrix3f_setMul(&md0, &m70, target_cbRca);
 }
 }   // namespace ns_hkpRagdollConstraintData_setTarget
 
@@ -572,9 +572,9 @@ struct hkpRagdollConstraintData
 
 void hkMatrix3f_setMul(void*, void*, void*);
 
-void hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(void* apArg2)
+void hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(void* target_bRa)
 {
-    hkMatrix3f_setMul(&md0, apArg2, &m30);
+    hkMatrix3f_setMul(&md0, target_bRa, &m30);
 }
 }   // namespace ns_hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies
 
@@ -593,9 +593,9 @@ struct hkpRagdollConstraintData
 
 void hkMatrix3f_setMulInverseMul(void*, void*, void*);
 
-void hkpRagdollConstraintData::getTarget(void* apArg2)
+void hkpRagdollConstraintData::getTarget(void* target_cbRca)
 {
-    hkMatrix3f_setMulInverseMul(apArg2, &m70, &md0);
+    hkMatrix3f_setMulInverseMul(target_cbRca, &m70, &md0);
 }
 }   // namespace ns_hkpRagdollConstraintData_getTarget
 
@@ -622,9 +622,9 @@ struct hkpRagdollConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRagdollConstraintData_getConstraintInfo(hkpRagdollConstraintData* apArg1, void* apArg2)
+void hkpRagdollConstraintData_getConstraintInfo(hkpRagdollConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x180, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x180, infoOut);
 }
 }   // namespace ns_hkpRagdollConstraintData_getConstraintInfo
 
@@ -640,9 +640,9 @@ public:
 
 // src: RTTI (the vtable slot the constraint data overrides; the store lands on
 // the breach-impulse field the base class keeps for it)
-void hkpRagdollConstraintData::setBreachImpulse(float value)
+void hkpRagdollConstraintData::setBreachImpulse(float breachImpulse)
 {
-    *(float*)((char*)this + 0x198) = value;
+    *(float*)((char*)this + 0x198) = breachImpulse;
 }
 }   // namespace ns_hkpRagdollConstraintData_setBreachImpulse
 
@@ -725,10 +725,10 @@ public:
     uint8_t bodyToNotify;
 };
 
-void hkpRagdollConstraintData_setBodyToNotify(hkpRagdollConstraintData* object, int bodyIndex)
+void hkpRagdollConstraintData_setBodyToNotify(hkpRagdollConstraintData* object, int bodyIdx)
 {
     uint8_t flag = 1;
-    flag <<= bodyIndex;
+    flag <<= bodyIdx;
     object->bodyToNotify = flag;
 }
 }   // namespace ns_hkpRagdollConstraintData_setBodyToNotify
@@ -813,11 +813,11 @@ struct Object3
 };
 
 
-Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* apArg3)
+Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
 {
     int value = apArg1->m19c;
     apArg2->m0 = 0;
-    apArg3->m0 = value;
+    inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
 }   // namespace ns_hkpRagdollConstraintData_getInertiaStabilizationFactor
@@ -863,10 +863,10 @@ struct RuntimeInfo
 };
 
 
-void hkpRagdollConstraintData_getRuntimeInfo(const hkpRagdollConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpRagdollConstraintData_getRuntimeInfo(const hkpRagdollConstraintData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 0x12;
-    apArg3->m_sizeOfExternalRuntime = 0xb0;
+    infoOut->m_numSolverResults = 0x12;
+    infoOut->m_sizeOfExternalRuntime = 0xb0;
 }
 }   // namespace ns_hkpRagdollConstraintData_getRuntimeInfo
 

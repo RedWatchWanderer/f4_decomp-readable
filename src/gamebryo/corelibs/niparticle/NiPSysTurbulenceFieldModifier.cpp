@@ -56,7 +56,7 @@ struct NiPSysTurbulenceFieldModifier
 	uint32_t pad5C;
 };
 
-NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysTurbulenceFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -72,7 +72,7 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 		clone->frequencyTimer = 10000.0f;
 	} else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
 	float frequency = self->frequency;
 	if (!(frequency >= real_38d1b717)) {
 		clone->frequency = frequency;
@@ -126,10 +126,10 @@ inline void StreamRead(NiStream* stream, float* value)
     s->absolutePos += s->DoRead(value, 4);
 }
 
-void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream& stream)
+void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream& kStream)
 {
-    NiPSysFieldModifier_LoadBinary(self, &stream);
-    StreamRead(&stream, &self->frequency);
+    NiPSysFieldModifier_LoadBinary(self, &kStream);
+    StreamRead(&kStream, &self->frequency);
     float frequency = self->frequency;
     if (!(frequency >= real_38d1b717))
         self->frequencyTimer = 10000.0f;
@@ -195,10 +195,10 @@ struct NiPSysTurbulenceFieldModifier
 
 void NiPSysFieldModifier_SaveBinary(NiPSysTurbulenceFieldModifier* modifier, NiStream* stream);
 
-void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& stream)
+void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& kStream)
 {
-    NiPSysFieldModifier_SaveBinary(this, &stream);
-    BinaryStream* output = stream.Output();
+    NiPSysFieldModifier_SaveBinary(this, &kStream);
+    BinaryStream* output = kStream.Output();
     output->bytesTransferred += output->Write(&Frequency(), sizeof(float));
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary
@@ -335,15 +335,15 @@ struct NiPSysTurbulenceFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& cloning)
+void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysTurbulenceFieldModifier* dest = (NiPSysTurbulenceFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }
@@ -639,17 +639,17 @@ struct NiPSysData {
 extern float BSRandom_Float(float minimum, float maximum);
 // src: RTTI identifies the turbulence field modifier that calls this routine.
 void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
-                                 float time, NiPSysData &data,
-                                 const NiPoint3 *positions) {
+                                 float time, NiPSysData &pkData,
+                                 const NiPoint3 *apVerts) {
   NiTransform field = modifier.field->world;
   const NiTransform &target = modifier.target->world;
   NiTransform inverse;
   inverse = target.inverse();
   NiTransform relative;
   relative = inverse * field;
-  for (unsigned short i = 0; i < data.activeCount; ++i) {
-    NiParticleInfo &particle = data.particles[i];
-    if (relative.translation.displacementTo(positions[i]).lengthSquared() >
+  for (unsigned short i = 0; i < pkData.activeCount; ++i) {
+    NiParticleInfo &particle = pkData.particles[i];
+    if (relative.translation.displacementTo(apVerts[i]).lengthSquared() >
         modifier.maximumDistanceSquared)
       continue;
     NiPoint3 direction;

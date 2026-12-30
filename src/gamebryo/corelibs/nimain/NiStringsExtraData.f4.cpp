@@ -35,7 +35,7 @@ struct AllocationScope {
     AllocationScope() : previous(etMemContextS) { etMemContextS = 0x3c; }
     ~AllocationScope() { etMemContextS = previous; }
 };
-NiStringsExtraData* NiStringsExtraData::CreateClone(void* cloneContext)
+NiStringsExtraData* NiStringsExtraData::CreateClone(void* kCloning)
 {
     AllocationScope scope;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -50,6 +50,6 @@ NiStringsExtraData* NiStringsExtraData::CreateClone(void* cloneContext)
     } else {
         clone = 0;
     }
-    NiStringsExtraData_CopyMembers(this, clone, cloneContext);
+    NiStringsExtraData_CopyMembers(this, clone, kCloning);
     return clone;
 }

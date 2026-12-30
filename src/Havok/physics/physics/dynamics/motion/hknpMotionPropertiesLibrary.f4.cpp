@@ -291,15 +291,15 @@ private:
 // src: named symbol in the release index
 void hknpMotionPropertiesLibrary::removeUnusedEntries(const hknpWorld* worlds, int numWorlds)
 {
-    hkBitFieldStorage<hkLocalArray<hkUint32> > usedEntries(m_entries.getCapacity());
+    hkBitFieldStorage<hkLocalArray<hkUint32> > isInUse(m_entries.getCapacity());
     for (int worldIndex = 0; worldIndex < numWorlds; ++worldIndex) {
         hknpMotionManager::MotionIterator it(worlds[worldIndex].getMotionManager());
         for (; it.isValid(); it.next()) {
-            usedEntries.set(it.getMotion().m_motionPropertiesId);
+            isInUse.set(it.getMotion().m_motionPropertiesId);
         }
     }
     for (int i = hknpMotionPropertiesId::NUM_PRESETS; i < m_entries.getCapacity(); ++i) {
-        if (!usedEntries.get(i)) {
+        if (!isInUse.get(i)) {
             hknpMotionPropertiesId id(i);
             if (m_entries.isAllocated(id)) {
                 m_entries.release(id);

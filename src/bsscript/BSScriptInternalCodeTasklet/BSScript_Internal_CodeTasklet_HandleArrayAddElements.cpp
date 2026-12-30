@@ -354,10 +354,10 @@ void BSScript::Internal::CodeTasklet::HandleArrayAddElements(BSBitReader& arArgS
         }
         else
         {
-            bool bisState;
             bool bisSelf;
+            bool bisState;
             Variable* parrayVar = 0;
-            if (GetVarForArgument(arrayArg, bisState, bisSelf, parrayVar))
+            if (GetVarForArgument(arrayArg, bisSelf, bisState, parrayVar))
             {
                 if (parrayVar && parrayVar->GetType().IsArray())
                 {

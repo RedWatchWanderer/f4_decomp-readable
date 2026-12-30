@@ -142,13 +142,13 @@ template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
 public:
-	bool InitialReserve(unsigned int reserveSize)
+	bool InitialReserve(unsigned int aiReserveSize)
 	{
 		BSTArrayAllocatorFunctor<A> functor(this);
 		try
 		{
 			return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
-													 + sizeof(BSScrapArrayAllocator)), functor, reserveSize, sizeof(T));
+													 + sizeof(BSScrapArrayAllocator)), functor, aiReserveSize, sizeof(T));
 		}
 		catch (...)
 		{

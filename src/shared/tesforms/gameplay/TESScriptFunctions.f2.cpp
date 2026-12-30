@@ -76,23 +76,23 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: SetValue)
-bool Cmd_SetValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_SetValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    ActorValueInfo* info = 0;
-    float value = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &info, &value))
+    ActorValueInfo* pinfo = 0;
+    float fvalue = 0;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pinfo, &fvalue))
         return false;
 
-    if (thisObj && info) {
-        if (info->IsEnumeration() && (value != (float)(int)value || value >= (float)info->m_numEnumValues)) {
+    if (apRefObject && pinfo) {
+        if (pinfo->IsEnumeration() && (fvalue != (float)(int)fvalue || fvalue >= (float)pinfo->m_numEnumValues)) {
             if (Script_m_bSystemOutput) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->PrintLine("%s - attempt made to set illegal value (%.2f).", info->GetFormEditorID(), value);
+                log->PrintLine("%s - attempt made to set illegal value (%.2f).", pinfo->GetFormEditorID(), fvalue);
             }
             return true;
         }
-        thisObj->m_actorValueOwner.SetActorValue(*info, value);
+        apRefObject->m_actorValueOwner.SetActorValue(*pinfo, fvalue);
     }
     return true;
 }
@@ -126,20 +126,20 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: ModScale)
-bool Cmd_ModScale_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_ModScale_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    float scale = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &scale))
+    float fScale = 0;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fScale))
         return false;
-    if (thisObj) {
-        scale += thisObj->GetScale();
-        if (scale > 2.0f)
-            scale = 2.0f;
-        else if (scale < 0.5f)
-            scale = 0.5f;
-        thisObj->SetScale(scale);
-        thisObj->SetAltered(true);
+    if (apRefObject) {
+        fScale += apRefObject->GetScale();
+        if (fScale > 2.0f)
+            fScale = 2.0f;
+        else if (fScale < 0.5f)
+            fScale = 0.5f;
+        apRefObject->SetScale(fScale);
+        apRefObject->SetAltered(true);
     }
     return true;
 }
@@ -177,20 +177,20 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: FadeSFX)
-bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    float fadeTime = 1.0f;
-    if (Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &fadeTime)) {
+    float fseconds = 1.0f;
+    if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fseconds)) {
         SFXCategoryOwner* sfx = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->m_sfx;
         if (sfx) {
-            if (fadeTime > 60.0f)
-                fadeTime = 60.0f;
-            else if (fadeTime < 0.0f)
-                fadeTime = 0.0f;
-            SoundCategoryFader fader;
-            fader.BSSoundCategoryHandle_ctor(&sfx->m_category);
-            fader.BSSoundCategoryHandle_Pause(0, (int64_t)(fadeTime * 1000.0f));
+            if (fseconds > 60.0f)
+                fseconds = 60.0f;
+            else if (fseconds < 0.0f)
+                fseconds = 0.0f;
+            SoundCategoryFader pcatHandle;
+            pcatHandle.BSSoundCategoryHandle_ctor(&sfx->m_category);
+            pcatHandle.BSSoundCategoryHandle_Pause(0, (int64_t)(fseconds * 1000.0f));
         }
     }
     return true;
@@ -278,25 +278,25 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: AddFlames)
-bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    if (thisObj && thisObj->GetCurrent3D()) {
-        NiAVObject* obj = thisObj->GetCurrent3D();
+    if (apRefObject && apRefObject->GetCurrent3D()) {
+        NiAVObject* obj = apRefObject->GetCurrent3D();
         NiNode* node = 0;
         if (obj)
             node = obj->IsNode();
-        result = TESObjectREFR_AddAddonNodes(node);
-        if (node && result != 0.0f) {
-            NiUpdateData data;
-            data.m_time = 0;
-            data.m_camera = 0;
-            data.m_flags = 1;
-            data.m_renderObjects = 0;
-            node->NiAVObject_Update(data);
+        afReturnValue = TESObjectREFR_AddAddonNodes(node);
+        if (node && afReturnValue != 0.0f) {
+            NiUpdateData UpdateData;
+            UpdateData.m_time = 0;
+            UpdateData.m_camera = 0;
+            UpdateData.m_flags = 1;
+            UpdateData.m_renderObjects = 0;
+            node->NiAVObject_Update(UpdateData);
         }
         if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AddFlames >> %0.2f", result);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AddFlames >> %0.2f", afReturnValue);
     }
     return true;
 }
@@ -321,14 +321,14 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetIgnoreFriendlyHits)
-bool Cmd_GetIgnoreFriendlyHits_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_GetIgnoreFriendlyHits_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    ConditionCheckParams params;
-    params.ConditionCheckParams_ctor_TESObjectREFR(thisObj);
-    const bool ok = Script_GetIgnoreFriendlyHitsConditionFunction(params, 0, 0, result);
+    ConditionCheckParams kdata;
+    kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
+    const bool ok = Script_GetIgnoreFriendlyHitsConditionFunction(kdata, 0, 0, afReturnValue);
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", result != 0.0f ? "Actor ignores friendly hits" : "Actor counts friendly hits");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", afReturnValue != 0.0f ? "Actor ignores friendly hits" : "Actor counts friendly hits");
     return ok;
 }
 }   // namespace ns_Script_GetIgnoreFriendlyHitsFunction
@@ -648,19 +648,19 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: SetActorRefraction)
-bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    float refraction = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &refraction))
+    float famount = 0;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &famount))
         return false;
-    if (!thisObj)
-        thisObj = pPlayer_2;
-    const float capped = refraction < 10.0f ? refraction : 10.0f;
-    refraction = capped > 0.0f ? capped : 0.0f;
-    Actor* actor = dynamic_cast<Actor*>(thisObj);
+    if (!apRefObject)
+        apRefObject = pPlayer_2;
+    const float capped = famount < 10.0f ? famount : 10.0f;
+    famount = capped > 0.0f ? capped : 0.0f;
+    Actor* actor = dynamic_cast<Actor*>(apRefObject);
     if (actor && actor->m_currentProcess) {
-        actor->m_currentProcess->SetScriptRefractionPower(refraction);
+        actor->m_currentProcess->SetScriptRefractionPower(famount);
         ActorValueInfo* value = BSTSingletonImplicit_ActorValue_QInstance()->m_chameleon;
         float chameleon = actor->m_actorValueOwner.GetActorValue(value);
         const float floored = chameleon < 0.0f ? 0.0f : chameleon;
@@ -670,15 +670,15 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* paramInfo, const cha
             const float high = MagicSystem_GetInvisibilityMaxRefraction();
             const float low = MagicSystem_GetInvisibilityMinRefraction();
             actor->vf740(true, (1.0f - chameleon * 0.01f) * (high - low) + low);
-        } else if (refraction > 0.0f) {
-            actor->vf740(true, refraction);
+        } else if (famount > 0.0f) {
+            actor->vf740(true, famount);
         } else {
             actor->vf740(false, 0.0f);
             actor->vf7d8();
         }
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s refraction has been set to %f", thisObj->GetBaseFullName(), refraction);
+            log->PrintLine("%s refraction has been set to %f", apRefObject->GetBaseFullName(), famount);
         }
     }
     return true;
@@ -710,16 +710,16 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: GetLeveledEncounterValue)
-bool Cmd_GetLeveledEncounterValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_GetLeveledEncounterValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
 {
     result = 0;
     uint32_t difficulty = 4;
     bool parsed = false;
-    if (Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &difficulty)) {
+    if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &difficulty)) {
         parsed = true;
-        if (thisObj) {
-            result = thisObj->GetCalcLevel(false);
+        if (apRefObject) {
+            result = apRefObject->GetCalcLevel(false);
             result = floorf(ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER(difficulty) * result);
             if (result < 1.0f)
                 result = 1.0f;
@@ -923,16 +923,16 @@ bool Script_IsSmallBumpConditionFunction(ConditionCheckParams& params, void* par
 // src: STRING "IsSmallBump", opcode 0x1112; this is the command's execute function, named the way the modding community
 // names command handlers (Cmd_<command>_Execute).
 // Evaluates the condition on the calling reference, prints True/False when console echo is on, and returns its status.
-bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                             TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                             uint32_t& offset)
+bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+                             TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& arReturnValue,
+                             uint32_t& arOffset)
 {
-    ConditionCheckParams params;
-    params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
-    bool evaluated = Script_IsSmallBumpConditionFunction(params, NULL, NULL, result);
+    ConditionCheckParams kdata;
+    kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
+    bool evaluated = Script_IsSmallBumpConditionFunction(kdata, NULL, NULL, arReturnValue);
     if (Script_m_bSystemOutput) {
         const char* answer = "True";
-        if (result == 0.0f) {
+        if (arReturnValue == 0.0f) {
             answer = "False";
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Small Bump is: %s", answer);
@@ -960,16 +960,16 @@ bool Script_IsRotatingConditionFunction(ConditionCheckParams& params, void* para
 // src: STRING "IsRotating", opcode 0x1051; this is the command's execute function, named the way the modding community
 // names command handlers (Cmd_<command>_Execute).
 // Evaluates the condition on the calling reference, prints True/False when console echo is on, and returns its status.
-bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                            TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                            uint32_t& offset)
+bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+                            TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& arReturnValue,
+                            uint32_t& arOffset)
 {
-    ConditionCheckParams params;
-    params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
-    bool evaluated = Script_IsRotatingConditionFunction(params, NULL, NULL, result);
+    ConditionCheckParams kdata;
+    kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
+    bool evaluated = Script_IsRotatingConditionFunction(kdata, NULL, NULL, arReturnValue);
     if (Script_m_bSystemOutput) {
         const char* answer = "True";
-        if (result == 0.0f) {
+        if (arReturnValue == 0.0f) {
             answer = "False";
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The actor is rotating: %s", answer);
@@ -996,15 +996,15 @@ bool Script_IsInWaterConditionFunction(ConditionCheckParams& params, void* param
 // src: STRING "IsInWater" (help "Returns if an actor is in water or not."), opcode 0x1321; this is the command's execute function, named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
 // Evaluates the condition on the calling reference, prints the answer and returns the condition's status.
-bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                           TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
+bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* apRefObject,
+                           TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& afReturnValue,
                            uint32_t& offset)
 {
-    ConditionCheckParams params;
-    params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
-    bool evaluated = Script_IsInWaterConditionFunction(params, NULL, NULL, result);
+    ConditionCheckParams kdata;
+    kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
+    bool evaluated = Script_IsInWaterConditionFunction(kdata, NULL, NULL, afReturnValue);
     const char* answer = "false";
-    if (result != 0.0f) {
+    if (afReturnValue != 0.0f) {
         answer = "true";
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsInWater: %s", answer);
@@ -1031,14 +1031,14 @@ bool Script_IsUnderWaterConditionFunction(ConditionCheckParams& params, void* pa
 // the modding community names command handlers (Cmd_<command>_Execute).
 // Evaluates the condition on the calling reference, prints the answer and returns the condition's status.
 bool Cmd_IsUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                              TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                              ScriptLocals* scriptLocals, float& result, uint32_t& offset)
+                              TESObjectREFR* apRefObject, TESObjectREFR* container, Script* script,
+                              ScriptLocals* scriptLocals, float& afReturnValue, uint32_t& offset)
 {
-    ConditionCheckParams params;
-    params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
-    bool evaluated = Script_IsUnderWaterConditionFunction(params, NULL, NULL, result);
+    ConditionCheckParams kdata;
+    kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
+    bool evaluated = Script_IsUnderWaterConditionFunction(kdata, NULL, NULL, afReturnValue);
     const char* answer = "false";
-    if (result != 0.0f) {
+    if (afReturnValue != 0.0f) {
         answer = "true";
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsUnderWater: %s", answer);
@@ -1332,9 +1332,9 @@ public:
 
 // Sets the result to 1.0 when the query holds the form (forms failing the slot 0x2e test are passed as null),
 // else 0.0; stops the walk once something was found.
-uint32_t FindQueriedFormVisitor::CheckFlagFunctor_operator_call(TESForm* form)
+uint32_t FindQueriedFormVisitor::CheckFlagFunctor_operator_call(TESForm* apForm)
 {
-    TESForm* candidate = form->PassesCollectTest() ? form : 0;
+    TESForm* candidate = apForm->PassesCollectTest() ? apForm : 0;
     FormQuery* target = query;
     void* active = enabled;
     float* out = result;

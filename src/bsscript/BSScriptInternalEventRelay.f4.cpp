@@ -967,60 +967,60 @@ public:
     virtual void PostError(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
-bool BSScript_Internal_EventRelay_Load(BSStorage* stream, IVMSaveLoadInterface* context, IVirtualMachine* log, bool* outOk, TypeMapPtr* outMap)
+bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* arkVM, bool* arbDataValid, TypeMapPtr* arkNewRelay)
 {
     uint32_t count = 0;
-    bool ok = ReadValue(stream, count);
-    TypeMap map(count);
+    bool ok = ReadValue(akStorage, count);
+    TypeMap kevents(count);
     for (uint32_t i = 0; i < count; ++i) {
         if (!ok)
             break;
-        CachedString_BSFixedString_ctor name;
+        CachedString_BSFixedString_ctor seventName;
         uint32_t typeCount = 0;
-        ok = BSScript_Internal_ReadableStringTable_ReadString(context->GetStrings(), stream, &name) && ReadValue(stream, typeCount);
-        TypeSet set(typeCount);
+        ok = BSScript_Internal_ReadableStringTable_ReadString(akSaveLoadInterface->GetStrings(), akStorage, &seventName) && ReadValue(akStorage, typeCount);
+        TypeSet ktargetSet(typeCount);
         uint32_t j = 0; uint32_t* apJ[1] = { &j }; for (; *apJ[0] < typeCount; ++(*apJ[0])) {
             if (!ok)
                 break;
             uint64_t typeID = 0;
-            ok = ReadValue(stream, typeID);
+            ok = ReadValue(akStorage, typeID);
             if (ok) {
-                TypePtr type;
-                if (context->GetTypeInfo(typeID, &type)) {
+                TypePtr ptarget;
+                if (akSaveLoadInterface->GetTypeInfo(typeID, &ptarget)) {
                     uint32_t hash;
-                    BSCRC32_GenerateCRC_uint64(&hash, type.ptr, 0);
+                    BSCRC32_GenerateCRC_uint64(&hash, ptarget.ptr, 0);
                     for (;;) {
-                        TypeEntry* entries = set.base.entries;
+                        TypeEntry* entries = ktargetSet.base.entries;
                         if (entries) {
-                            uint32_t mask = set.base.capacity - 1;
+                            uint32_t mask = ktargetSet.base.capacity - 1;
                             TypeEntry* e = &entries[hash & mask];
                             if (!e->next) {
-                                new (&e->key) TypePtr(type);
-                                e->next = set.base.sentinel;
-                                --set.base.free;
+                                new (&e->key) TypePtr(ptarget);
+                                e->next = ktargetSet.base.sentinel;
+                                --ktargetSet.base.free;
                                 break;
                             }
                             TypeEntry* p = e;
                             do {
-                                if (p->key.ptr == type.ptr)
+                                if (p->key.ptr == ptarget.ptr)
                                     goto found;
                                 p = p->next;
-                            } while (p != set.base.sentinel);
+                            } while (p != ktargetSet.base.sentinel);
                             TypeEntry* slot = 0;
-                            if (set.base.free) {
+                            if (ktargetSet.base.free) {
                                 do {
-                                    set.base.good = (set.base.good - 1) & mask;
-                                    TypeEntry* c = &entries[set.base.good];
+                                    ktargetSet.base.good = (ktargetSet.base.good - 1) & mask;
+                                    TypeEntry* c = &entries[ktargetSet.base.good];
                                     if (!c->next)
                                         slot = c;
                                 } while (!slot);
-                                --set.base.free;
+                                --ktargetSet.base.free;
                                 uint32_t homeHash;
                                 BSCRC32_GenerateCRC_uint64(&homeHash, e->key.ptr, 0);
-                                TypeEntry* home = &entries[homeHash & (set.base.capacity - 1)];
+                                TypeEntry* home = &entries[homeHash & (ktargetSet.base.capacity - 1)];
                                 if (e == home) {
                                     TypeEntry* next = e->next;
-                                    new (&slot->key) TypePtr(type);
+                                    new (&slot->key) TypePtr(ptarget);
                                     slot->next = next;
                                     e->next = slot;
                                 } else {
@@ -1029,44 +1029,44 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* stream, IVMSaveLoadInterface* 
                                         prev = prev->next;
                                     memcpy_s(slot, sizeof(TypeEntry), e, sizeof(TypeEntry));
                                     prev->next = slot;
-                                    new (&e->key) TypePtr(type);
-                                    e->next = set.base.sentinel;
+                                    new (&e->key) TypePtr(ptarget);
+                                    e->next = ktargetSet.base.sentinel;
                                 }
                                 break;
                             }
                         }
-                        BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(&set.base);
+                        BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(&ktargetSet.base);
                     }
                 found:;
                 } else {
-                    char buffer[0x400];
-                    BSsprintf_char_uint64(buffer, 0x400, str_Object_save_handle_0x_016I64X_doesn_t_ex_2, typeID);
-                    log->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 2);
-                    *outOk = false;
+                    char sbuffer[0x400];
+                    BSsprintf_char_uint64(sbuffer, 0x400, str_Object_save_handle_0x_016I64X_doesn_t_ex_2, typeID);
+                    arkVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 2);
+                    *arbDataValid = false;
                 }
             }
         }
         if (ok) {
-            if (set.base.capacity != set.base.free) {
+            if (ktargetSet.base.capacity != ktargetSet.base.free) {
                 void* memory = HeapAllocate(sizeof(TypeSetHolder));
                 TypeSetHolder* holder = memory ? new (memory) TypeSetHolder : 0;
-                TypeSetPtr value(holder);
-                set.base.Swap(value->set.base);
+                TypeSetPtr knewTargetList(holder);
+                ktargetSet.base.Swap(knewTargetList->set.base);
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, name.str.data, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, seventName.str.data, 0);
                 bool inserted;
-                while (!BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(&map.base, map.base.entries, hash, &name, &value, &inserted))
-                    BSTScatterTableBase_Rehash_TargetList(&map.base);
+                while (!BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(&kevents.base, kevents.base.entries, hash, &seventName, &knewTargetList, &inserted))
+                    BSTScatterTableBase_Rehash_TargetList(&kevents.base);
             }
         } else {
-            log->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
+            arkVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
         }
     }
-    if (ok && (map.base.capacity - map.base.free) != 0) {
+    if (ok && (kevents.base.capacity - kevents.base.free) != 0) {
         void* memory = HeapAllocate(sizeof(EventRelay));
         EventRelay* holder = memory ? new (memory) EventRelay : 0;
-        outMap->Assign(holder);
-        map.base.Swap(outMap->ptr->kEvents.base);
+        arkNewRelay->Assign(holder);
+        kevents.base.Swap(arkNewRelay->ptr->kEvents.base);
     }
     return ok;
 }

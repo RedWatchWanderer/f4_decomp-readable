@@ -98,10 +98,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScript_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESScript_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -123,8 +123,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESScript_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESScript_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -299,7 +299,7 @@ struct ScriptLocals {
 };
 
 // src: reasoned name from the duplicate-key check and insertion at the list head.
-void ScriptLocals::AddActionObject(TESForm* object)
+void ScriptLocals::AddActionObject(TESForm* apActionForm)
 {
     ScopedAllocationContext context(20);
 
@@ -312,7 +312,7 @@ void ScriptLocals::AddActionObject(TESForm* object)
     }
 
     for (RegistrationNode* node = m_pActionList; node && node->registration; node = node->next) {
-        if (node->registration->pForm == object) {
+        if (node->registration->pForm == apActionForm) {
             return;
         }
     }
@@ -322,7 +322,7 @@ void ScriptLocals::AddActionObject(TESForm* object)
     }
     ACTION_OBJECT* registration = static_cast<ACTION_OBJECT*>(
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ACTION_OBJECT), 0, false));
-    registration->pForm = object;
+    registration->pForm = apActionForm;
     registration->iFlags = 0;
 
     RegistrationNode* head = m_pActionList;
@@ -553,14 +553,14 @@ struct ScriptLocals {
 };
 
 // Initialises the object and stores the resolved argument.  src: reasoned name
-void ScriptLocals::InitializeData(Script* pArg)
+void ScriptLocals::InitializeData(Script* apScript)
 {
     ScriptLocals_ClearActionList(this);
     ScriptLocals_ClearVariableList(this);
 
-    m_pMasterScript = pArg;
-    if (pArg)
-        m_pLocalList = Script_CreateLocalList(pArg);
+    m_pMasterScript = apScript;
+    if (apScript)
+        m_pLocalList = Script_CreateLocalList(apScript);
 }
 }   // namespace ns_ScriptLocals_InitializeData
 
@@ -610,7 +610,7 @@ inline void InvalidateValueCache(ScriptLocals* store, uint32_t id)
     }
 }
 
-void ScriptLocals::SetVariable(uint32_t id, float value)
+void ScriptLocals::SetVariable(uint32_t auiID, float value)
 {
     ValueLink* link = m_pLocalList;
     while (link)
@@ -621,10 +621,10 @@ void ScriptLocals::SetVariable(uint32_t id, float value)
             return;
         }
         link = link->next;
-        if (entry->uiID == id)
+        if (entry->uiID == auiID)
         {
             entry->fValue = value;
-            InvalidateValueCache(this, id);
+            InvalidateValueCache(this, auiID);
             return;
         }
     }
@@ -714,7 +714,7 @@ struct ScriptLocals
     bool IsReferenceVariable(uint32_t value);
 };
 
-bool ScriptLocals::IsReferenceVariable(uint32_t value)
+bool ScriptLocals::IsReferenceVariable(uint32_t auiID)
 {
     Script* node = m_pMasterScript;
     if (node == nullptr)
@@ -725,7 +725,7 @@ bool ScriptLocals::IsReferenceVariable(uint32_t value)
         SCRIPT_REFERENCED_OBJECT* data = current->unknown000;
         if (data == nullptr)
             return false;
-        if (data->uiVariableID == value)
+        if (data->uiVariableID == auiID)
             return true;
         current = current->unknown008;
     }
@@ -829,27 +829,27 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     const uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
     for (uint32_t i = 0; i < count; ++i) {
-        float value = 0.0f;
-        uint32_t id = 0;
-        apLoadGameBuffer->LoadDataEndian(&id, 4, 4);
-        if (id & 0x80000000) {
-            id &= ~0x80000000;
-            uint32_t formID = 0;
-            apLoadGameBuffer->LoadFormID(formID);
-            value = *(float*)&formID;
+        float fvalue = 0.0f;
+        uint32_t ivarID = 0;
+        apLoadGameBuffer->LoadDataEndian(&ivarID, 4, 4);
+        if (ivarID & 0x80000000) {
+            ivarID &= ~0x80000000;
+            uint32_t irefID = 0;
+            apLoadGameBuffer->LoadFormID(irefID);
+            fvalue = *(float*)&irefID;
         } else {
-            apLoadGameBuffer->LoadDataEndian(&value, 4, 4);
+            apLoadGameBuffer->LoadDataEndian(&fvalue, 4, 4);
         }
-        SetVariable(id, value);
+        SetVariable(ivarID, fvalue);
     }
-    bool hasEffectData = false;
-    apLoadGameBuffer->LoadDataEndian(&hasEffectData, 1, 1);
-    if (hasEffectData) {
+    bool bhasScriptEffectData = false;
+    apLoadGameBuffer->LoadDataEndian(&bhasScriptEffectData, 1, 1);
+    if (bhasScriptEffectData) {
         m_pScriptEffectData = (SCRIPT_EFFECT_DATA*)GetMemoryManager().Allocate(sizeof(SCRIPT_EFFECT_DATA), 0, false);
         apLoadGameBuffer->LoadDataEndian(m_pScriptEffectData, sizeof(SCRIPT_EFFECT_DATA), 1);
     }
-    bool actionFlag = false;
-    apLoadGameBuffer->LoadDataEndian(&actionFlag, 1, 1);
+    bool bonLoadFlagSet = false;
+    apLoadGameBuffer->LoadDataEndian(&bonLoadFlagSet, 1, 1);
     if (!m_pActionList) {
         TESObjectREFR* ref = apLoadGameBuffer->GetReference();
         ScriptRunManager::Instance()->InitActionList(m_pMasterScript, ref, this);
@@ -862,7 +862,7 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             action->uiFlags = 0;
         }
     }
-    if (actionFlag)
+    if (bonLoadFlagSet)
         SetActionFlag(0, 0x1000);
 }
 }   // namespace ns_ScriptLocals_LoadGame
@@ -1271,24 +1271,24 @@ public:
 };
 
 // Returns true when the description differs from the record.
-bool Script::NeedsUpdate(ScriptCompileData* description)
+bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
 {
-    if (HasName() && description->cScriptName.GetLength()) {
-        const char* name = description->cScriptName.c_str();
+    if (HasName() && apCompileData->cScriptName.GetLength()) {
+        const char* name = apCompileData->cScriptName.c_str();
         if (_stricmp(GetName(), name) != 0)
             return true;
     }
-    if (byteCount != description->byteCount)
+    if (byteCount != apCompileData->byteCount)
         return true;
-    if (m_header_refObjectCount != description->header_refObjectCount)
+    if (m_header_refObjectCount != apCompileData->header_refObjectCount)
         return true;
-    const uint8_t* theirBytes = description->pOutput;
+    const uint8_t* theirBytes = apCompileData->pOutput;
     for (uint32_t i = 0; i < byteCount; ++i, ++theirBytes) {
         if (m_data[i] != *theirBytes)
             return true;
     }
 
-    const SimpleList<Condition>* theirConditions = &description->conditions;
+    const SimpleList<Condition>* theirConditions = &apCompileData->conditions;
     const SimpleList<Condition>* ourConditions = &conditions;
     if (theirConditions->ItemCount() != ourConditions->ItemCount())
         return true;
@@ -1299,7 +1299,7 @@ bool Script::NeedsUpdate(ScriptCompileData* description)
             return true;
     }
 
-    const SimpleList<Keyword>* theirKeywords = &description->keywords;
+    const SimpleList<Keyword>* theirKeywords = &apCompileData->keywords;
     const SimpleList<Keyword>* ourKeywords = &keywords;
     if (theirKeywords->ItemCount() != ourKeywords->ItemCount())
         return true;
@@ -1373,18 +1373,18 @@ void Script_SetText(Script* settings, void* extra);
 void TESForm_SetInitialized(Script* settings, bool shared);
 
 // Copies the settings from source, rebuilding the lists that belong to this object.
-void Script::Script_CopyResultScript(Script* source)
+void Script::Script_CopyResultScript(Script* apScriptToCopy)
 {
-    if (source) {
-        counters = source->counters;
+    if (apScriptToCopy) {
+        counters = apScriptToCopy->counters;
         counters.usage.first = 0;
-        Script_SetCompileData(this, counters.limits.first, source->items);
+        Script_SetCompileData(this, counters.limits.first, apScriptToCopy->items);
         Script_ClearAllReferenceObjects(this);
-        Script_CopyReferencedObjectList(source->firstList, firstList, this);
+        Script_CopyReferencedObjectList(apScriptToCopy->firstList, firstList, this);
         Script_ClearVariableList(this);
-        Script_CopyVariableList(source->secondList, secondList, this);
-        if (source->m_text) {
-            Script_SetText(this, source->m_text);
+        Script_CopyVariableList(apScriptToCopy->secondList, secondList, this);
+        if (apScriptToCopy->m_text) {
+            Script_SetText(this, apScriptToCopy->m_text);
         } else {
             void* block = m_text;
             if (block) {
@@ -1392,7 +1392,7 @@ void Script::Script_CopyResultScript(Script* source)
             }
             m_text = 0;
         }
-        TESForm_SetInitialized(this, source->GetShared());
+        TESForm_SetInitialized(this, apScriptToCopy->GetShared());
     }
 }
 }   // namespace ns_Script_CopyResultScript
@@ -1415,23 +1415,23 @@ struct Script {
     void SetCompileData(uint32_t n, const void* src);
 };
 
-void Script::SetCompileData(uint32_t n, const void* src)
+void Script::SetCompileData(uint32_t auiDataSize, const void* apCompileData)
 {
     auto old = m_data;
     if (MemoryManager_Instance_uiinitFence.owningThread != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
     m_data = nullptr;
-    m_header_dataSize = n;
-    if (n == 0)
+    m_header_dataSize = auiDataSize;
+    if (auiDataSize == 0)
         return;
-    size_t size = n;
+    size_t size = auiDataSize;
     if (MemoryManager_Instance_uiinitFence.owningThread != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
     memset(block, 0, size);
     m_data = block;
-    memcpy(block, src, m_header_dataSize);
+    memcpy(block, apCompileData, m_header_dataSize);
 }
 }   // namespace ns_Script_SetCompileData
 
@@ -1531,42 +1531,42 @@ ScriptVariable* ScriptVariable_ctor_TESScriptVariable(ScriptVariable* local);
 void    ScriptVariable_Load(ScriptVariable* local, TESFile* file);
 void    BSStringT_char_1_DynamicMemoryManagementPol_Set(void* name, const char* text, uint32_t length);
 
-bool Script::Load(TESFile* file)
+bool Script::Load(TESFile* pFile)
 {
     ScriptVariable* local = 0;
-    if (TESFile_GetTESForm(file) != 0x16)
+    if (TESFile_GetTESForm(pFile) != 0x16)
         return false;
-    TESForm_LoadForm(this, file);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    TESForm_LoadForm(this, pFile);
+    int32_t chunk = TESFile_GetTESChunk(pFile);
     while (chunk) {
         {
             switch (chunk) {
             case 'DNBO':
-                LoadBounds(file);
+                LoadBounds(pFile);
                 break;
             case 'DIDE':
                 {
                     ContextSave context(0x62);
                     AutoScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, pFile->chunkSize, 8);
                     char* text = buffer.pPtr;
-                    TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                    TESFile_GetChunkData_uint(pFile, text, pFile->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
                 }
                 break;
             case 'DAMV':
-                TESForm_LoadVMData(this, file);
+                TESForm_LoadVMData(this, pFile);
                 break;
             case 'ADCS':
                 {
-                    int64_t size = (int32_t)file->chunkSize;
+                    int64_t size = (int32_t)pFile->chunkSize;
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     data = (char*)MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
                     memset(data, 0, size);
-                    TESFile_GetChunkData_char(file, data);
+                    TESFile_GetChunkData_char(pFile, data);
                 }
                 break;
             case 'DSLS':
@@ -1578,7 +1578,7 @@ bool Script::Load(TESFile* file)
                         local = ScriptVariable_ctor_TESScriptVariable(mem);
                     else
                         local = 0;
-                    ScriptVariable_Load(local, file);
+                    ScriptVariable_Load(local, pFile);
                     if (local) {
                     ListNode* node = &locals;
                     while (node->next)
@@ -1606,24 +1606,24 @@ bool Script::Load(TESFile* file)
                 {
                     void* objectTemplate = GetObjectTemplate();
                     if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, file);
+                        BGSMod_Template_Items_Load(objectTemplate, pFile);
                 }
                 break;
             case 'MANQ':
                 {
                     uint32_t value = 0;
-                    TESFile_GetChunkData_uint(file, &value, 4);
+                    TESFile_GetChunkData_uint(pFile, &value, 4);
                     lastID = value;
                 }
                 break;
             case 'MANR':
                 {
                     uint32_t value;
-                    TESFile_GetChunkData_uint(file, &value, 4);
+                    TESFile_GetChunkData_uint(pFile, &value, 4);
                 }
                 break;
             case 'NRTP':
-                LoadPattern(file);
+                LoadPattern(pFile);
                 break;
             case 'ORCS':
             case 'VRCS':
@@ -1640,7 +1640,7 @@ bool Script::Load(TESFile* file)
                         ref = 0;
                     }
                     uint32_t value;
-                    TESFile_GetChunkData_uint(file, &value, 4);
+                    TESFile_GetChunkData_uint(pFile, &value, 4);
                     if (chunk == 'ORCS')
                         ref->form = value;
                     else
@@ -1665,26 +1665,26 @@ bool Script::Load(TESFile* file)
                 }
                 break;
             case 'PCTS':
-                TESForm_LoadSoundTagComponent(this, file);
+                TESForm_LoadSoundTagComponent(this, pFile);
                 break;
             case 'RHCS':
-                TESFile_GetChunkData_uint(file, header, 0x14);
+                TESFile_GetChunkData_uint(pFile, header, 0x14);
                 break;
             case 'RVCS':
                 if (local) {
                     AutoScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, pFile->chunkSize, 8);
                     char* text = buffer.pPtr;
-                    TESFile_GetChunkData_uint(file, text, 0x200);
+                    TESFile_GetChunkData_uint(pFile, text, 0x200);
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(local->name, text, 0);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 }
                 break;
             }
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(pFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(pFile);
     }
     return true;
 }
@@ -1973,9 +1973,9 @@ extern ScriptExecutor *ScriptRunManager_Instance();
 extern bool ScriptRunManager_Run(ScriptExecutor *, Script *, TESObjectREFR *,
                           ScriptLocals *, TESObjectREFR *, bool, bool, bool,
                           float);
-bool Script_Run(Script *script, TESObjectREFR *subject, ScriptLocals *locals,
-                   TESObjectREFR *target, bool force) {
-  if (!force && script->dataSize <= 4)
+bool Script_Run(Script *script, TESObjectREFR *ownerObject, ScriptLocals *ownerVars,
+                   TESObjectREFR *ownerContainer, bool abIsPartialScript) {
+  if (!abIsPartialScript && script->dataSize <= 4)
     return false;
   if (script->isQuestScript && script->questScriptDelay > 0.0f) {
     script->questScriptDelay -= appTimer_fDelta;
@@ -1990,15 +1990,15 @@ bool Script_Run(Script *script, TESObjectREFR *subject, ScriptLocals *locals,
   void *savedContext = Script_pScopeEvent;
   Script_pScopeEvent = context;
   TESObjectREFR *actor =
-      subject ? (subject->cFormType == 0x41 ? subject : 0) : 0;
+      ownerObject ? (ownerObject->cFormType == 0x41 ? ownerObject : 0) : 0;
   TESObjectREFR *savedActor = Script_pScopeActor;
   Script_pScopeActor = actor;
   TESObjectREFR *savedReference = Script_pScopeRef;
-  Script_pScopeRef = subject;
+  Script_pScopeRef = ownerObject;
   void *savedResult = Script_pScopePackageDataList;
   Script_pScopePackageDataList = 0;
-  bool result = ScriptRunManager_Run(ScriptRunManager_Instance(), script, subject, locals, target,
-                              force, false, false, 0.0f);
+  bool result = ScriptRunManager_Run(ScriptRunManager_Instance(), script, ownerObject, ownerVars, ownerContainer,
+                              abIsPartialScript, false, false, 0.0f);
   Script_pScopeQuest = savedOwner;
   Script_pScopeEvent = savedContext;
   Script_pScopeActor = savedActor;
@@ -2036,10 +2036,10 @@ extern "C" void* ScriptRunManager_Instance(void* a, void* b, void* c);
 extern "C" void* ScriptRunManager_Run(void* result, void* a, void* b, void* c,
                                void* d, bool e, bool f, bool g, float h);
 
-void Script_RunScriptEffectStart(Script* a, TESObjectREFR* b, ScriptLocals* c)
+void Script_RunScriptEffectStart(Script* a, TESObjectREFR* apTargetRef, ScriptLocals* apEffectLocals)
 {
-    void* result = ScriptRunManager_Instance(a, b, c);
-    ScriptRunManager_Run(result, a, b, c, nullptr, false, true, false, 0.0f);
+    void* result = ScriptRunManager_Instance(a, apTargetRef, apEffectLocals);
+    ScriptRunManager_Run(result, a, apTargetRef, apEffectLocals, nullptr, false, true, false, 0.0f);
 }
 }   // namespace ns_Script_RunScriptEffectStart
 
@@ -2051,9 +2051,9 @@ class TESObjectREFR;
 void* ScriptRunManager_Instance(void*);
 void ScriptRunManager_Run(void*, void*, void*, void*, int64_t, uint8_t, uint8_t, bool, float);
 
-void Script_RunScriptEffectFinish(Script* object, TESObjectREFR* object2, ScriptLocals* object3)
+void Script_RunScriptEffectFinish(Script* object, TESObjectREFR* apTargetRef, ScriptLocals* apEffectLocals)
 {
-    ScriptRunManager_Run(ScriptRunManager_Instance(object), object, object2, object3, 0, 0, 0, true, 0.0f);
+    ScriptRunManager_Run(ScriptRunManager_Instance(object), object, apTargetRef, apEffectLocals, 0, 0, 0, true, 0.0f);
 }
 }   // namespace ns_Script_RunScriptEffectFinish
 
@@ -2073,9 +2073,9 @@ public:
     void Script_RunScriptEffectUpdate(TESObjectREFR* a, ScriptLocals* b, float g);
 };
 
-void Script::Script_RunScriptEffectUpdate(TESObjectREFR* a, ScriptLocals* b, float g)
+void Script::Script_RunScriptEffectUpdate(TESObjectREFR* apTargetRef, ScriptLocals* apEffectLocals, float afSecondsElapsed)
 {
-    ScriptRunManager_Run(ScriptRunManager_Instance(this), this, a, b, 0, false, false, false, g);
+    ScriptRunManager_Run(ScriptRunManager_Instance(this), this, apTargetRef, apEffectLocals, 0, false, false, false, afSecondsElapsed);
 }
 }   // namespace ns_Script_RunScriptEffectUpdate
 
@@ -2262,15 +2262,15 @@ public:
     };
 };
 
-bool Script::Script_CheckParentQuest(TESForm* other)
+bool Script::Script_CheckParentQuest(TESForm* apOwner)
 {
     bool result = true;
-    if (pParentQuest && pParentQuest != other) {
+    if (pParentQuest && pParentQuest != apOwner) {
         result = false;
         if (!IsDeleted()) {
-            uint32_t id = refId;
-            AddCompileIndex(id, GetFile(-1));
-            if (id == other->formID)
+            uint32_t uitempint = refId;
+            AddCompileIndex(uitempint, GetFile(-1));
+            if (uitempint == apOwner->formID)
                 result = true;
         }
     }
@@ -3500,16 +3500,16 @@ struct Node
 extern CRITICAL_SECTION Script_ScriptRefListCrit;
 extern Node Script_ReferencesToEnable;
 
-bool Script_IsPendingEnabledReference(TESObjectREFR* object)
+bool Script_IsPendingEnabledReference(TESObjectREFR* apRef)
 {
     bool found = false;
     EnterCriticalSection(&Script_ScriptRefListCrit);
-    if (object != NULL)
+    if (apRef != NULL)
     {
         Node* node = &Script_ReferencesToEnable;
         while (node != NULL)
         {
-            if (node->value == object)
+            if (node->value == apRef)
             {
                 found = true;
                 break;
@@ -3539,14 +3539,14 @@ struct RegistryLink
 
 extern RegistryLink Script_ReferencesToDisable;
 
-bool Script_IsPendingDisabledReference(RegistryObject* object)
+bool Script_IsPendingDisabledReference(RegistryObject* apRef)
 {
     bool found = false;
     EnterCriticalSection(&Script_ScriptRefListCrit);
-    if (object) {
+    if (apRef) {
         RegistryLink* link = &Script_ReferencesToDisable;
         do {
-            if (link->object == object) {
+            if (link->object == apRef) {
                 found = true;
                 break;
             }
@@ -3570,16 +3570,16 @@ struct Node
 extern CRITICAL_SECTION Script_ScriptRefListCrit;
 extern Node Script_ReferencesToFadeDisable;
 
-bool Script_IsPendingFadeDisabledReference(TESObjectREFR* object)
+bool Script_IsPendingFadeDisabledReference(TESObjectREFR* apRef)
 {
     bool found = false;
     EnterCriticalSection(&Script_ScriptRefListCrit);
-    if (object != NULL)
+    if (apRef != NULL)
     {
         Node* node = &Script_ReferencesToFadeDisable;
         while (node != NULL)
         {
-            if (node->value == object)
+            if (node->value == apRef)
             {
                 found = true;
                 break;
@@ -3620,8 +3620,8 @@ struct ObjectList {
 };
 extern ObjectList Script_ReferencesToEnable, Script_ReferencesToDisable, Script_ReferencesToFadeDisable, Script_ReferencesToDelete;
 
-void Script_RemoveDelayedScriptActionReference(TESObjectREFR* object) {
-  if (object) {
+void Script_RemoveDelayedScriptActionReference(TESObjectREFR* apRef) {
+  if (apRef) {
     EnterCriticalSection(&Script_ScriptRefListCrit);
     {
       ObjectList &head = Script_ReferencesToEnable;
@@ -3629,7 +3629,7 @@ void Script_RemoveDelayedScriptActionReference(TESObjectREFR* object) {
         ObjectList *current = &head;
         ObjectList *previous = &head;
         do {
-          if (current->object == object) {
+          if (current->object == apRef) {
             if (current == &head) {
               ObjectList *second = head.next;
               if (second) {
@@ -3657,7 +3657,7 @@ void Script_RemoveDelayedScriptActionReference(TESObjectREFR* object) {
         ObjectList *current = &head;
         ObjectList *previous = &head;
         do {
-          if (current->object == object) {
+          if (current->object == apRef) {
             if (current == &head) {
               ObjectList *second = head.next;
               if (second) {
@@ -3685,7 +3685,7 @@ void Script_RemoveDelayedScriptActionReference(TESObjectREFR* object) {
         ObjectList *current = &head;
         ObjectList *previous = &head;
         do {
-          if (current->object == object) {
+          if (current->object == apRef) {
             if (current == &head) {
               ObjectList *second = head.next;
               if (second) {
@@ -3713,7 +3713,7 @@ void Script_RemoveDelayedScriptActionReference(TESObjectREFR* object) {
         ObjectList *current = &head;
         ObjectList *previous = &head;
         do {
-          if (current->object == object) {
+          if (current->object == apRef) {
             if (current == &head) {
               ObjectList *second = head.next;
               if (second) {
@@ -3874,9 +3874,9 @@ void Script::RunDelayedScriptActionsOnReferences() {
 // @f4 0x1404e5100
 namespace ns_Script_SetProcessScripts {
 extern unsigned char bProcessScripts;
-void Script_SetProcessScripts(bool value)
+void Script_SetProcessScripts(bool abProcessScripts)
 {
-    bProcessScripts = value;
+    bProcessScripts = abProcessScripts;
 }
 }   // namespace ns_Script_SetProcessScripts
 
@@ -4156,9 +4156,9 @@ struct Object
 };
 
 
-int ClearProfilerTimersFunctor(Object* apThis)
+int ClearProfilerTimersFunctor(Object* apForm)
 {
-	apThis->u48 = 0;
+	apForm->u48 = 0;
 	return 1;
 }
 }   // namespace ns_ClearProfilerTimersFunctor
@@ -4178,10 +4178,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScript_lambda_7d0d8eff_operator_call(const uint32_t& key, void* const& item)
+bool TESScript_lambda_7d0d8eff_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -4194,10 +4194,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScript_lambda_2ada5622_operator_call(const uint32_t& key, void* const& item)
+bool TESScript_lambda_2ada5622_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -4210,10 +4210,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScript_lambda_747b1c41_operator_call(const uint32_t& key, void* const& item)
+bool TESScript_lambda_747b1c41_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -4224,9 +4224,9 @@ namespace ns_TESScript_lambda_c5996049_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESScript_lambda_c5996049_operator_call(void*, void* entry)
+bool TESScript_lambda_c5996049_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESScript_lambda_c5996049_operator_call
@@ -4238,9 +4238,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESScript_lambda_c5996049_helper_func_cdecl(void* const& item)
+bool TESScript_lambda_c5996049_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESScript_lambda_c5996049_helper_func_cdecl
@@ -4261,8 +4261,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESScript_lambda_569fe8d0_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESScript_lambda_569fe8d0_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -4280,10 +4280,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESScript_lambda_569fe8d0_helper_func_cdecl(ManagedObject* const& object)
+bool TESScript_lambda_569fe8d0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -4309,8 +4309,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESScript_lambda_18903b99_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESScript_lambda_18903b99_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -4328,10 +4328,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESScript_lambda_18903b99_helper_func_cdecl(ManagedObject* const& object)
+bool TESScript_lambda_18903b99_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -4487,14 +4487,14 @@ struct SCRIPT_REFERENCED_OBJECT {
 };
 
 // Copies another entry: an empty name set to the other's text, then the remaining fields.
-SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT_ctor(const SCRIPT_REFERENCED_OBJECT& other)
+SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT_ctor(const SCRIPT_REFERENCED_OBJECT& apCopy)
 {
     name.data = 0;
     name.length = 0;
     name.capacity = 0;
-    name.BSStringT_char_1_DynamicMemoryManagementPol_Set(other.name.c_str(), 0);
-    pForm = other.pForm;
-    uiVariableID = other.uiVariableID;
+    name.BSStringT_char_1_DynamicMemoryManagementPol_Set(apCopy.name.c_str(), 0);
+    pForm = apCopy.pForm;
+    uiVariableID = apCopy.uiVariableID;
     return this;
 }
 }   // namespace ns_SCRIPT_REFERENCED_OBJECT_ctor
@@ -5015,10 +5015,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -5027,8 +5027,8 @@ void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** source, Val
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5038,7 +5038,7 @@ void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** source, Val
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_AddHead
 
@@ -5066,7 +5066,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -5079,9 +5079,9 @@ void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* 
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5120,7 +5120,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -5133,9 +5133,9 @@ void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5174,7 +5174,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -5187,9 +5187,9 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value,
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5228,7 +5228,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -5241,9 +5241,9 @@ void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode*
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5813,7 +5813,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -5836,8 +5836,8 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(ListNode* list, void* const* i
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(second, 0);
@@ -5851,8 +5851,8 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(ListNode* list, void* const* i
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(node, 0);
@@ -5878,14 +5878,14 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_ACTION_OBJECT_RemoveAll(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_ACTION_OBJECT_RemoveAll(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     while (list->head != NULL)
     {
         ListNode* next = list->head->next;
         list->head->next = NULL;
-        if (callback != NULL)
-            callback(list->head, context);
+        if (apDeallocateFn != NULL)
+            apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor(list->head, 1);
         list->head = next;
@@ -5908,14 +5908,14 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_SCRIPT_LOCAL_RemoveAll(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_SCRIPT_LOCAL_RemoveAll(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     while (list->head != NULL)
     {
         ListNode* next = list->head->next;
         list->head->next = NULL;
-        if (callback != NULL)
-            callback(list->head, context);
+        if (apDeallocateFn != NULL)
+            apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor(list->head, 1);
         list->head = next;
@@ -5938,14 +5938,14 @@ struct ListNode
     void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context);
 };
 
-void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context)
+void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void (*apDeallocateFn)(ListNode*, void*), void* apArg)
 {
     while (next) {
         ListNode* node = next;
         ListNode* following = node->next;
         node->next = 0;
-        if (a_func) {
-            a_func(next, a_context);
+        if (apDeallocateFn) {
+            apDeallocateFn(next, apArg);
         } else if (ListNode* doomed = next) {
             doomed->BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(0, 0);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5973,14 +5973,14 @@ struct ListNode
     void BSSimpleList_ScriptVariable_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context);
 };
 
-void ListNode::BSSimpleList_ScriptVariable_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context)
+void ListNode::BSSimpleList_ScriptVariable_RemoveAll(void (*apDeallocateFn)(ListNode*, void*), void* apArg)
 {
     while (next) {
         ListNode* node = next;
         ListNode* following = node->next;
         node->next = 0;
-        if (a_func) {
-            a_func(next, a_context);
+        if (apDeallocateFn) {
+            apDeallocateFn(next, apArg);
         } else if (ListNode* doomed = next) {
             doomed->BSSimpleList_ScriptVariable_RemoveAll(0, 0);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -6029,7 +6029,7 @@ struct SimpleList
     ListNode head;
 };
 
-void SimpleList::BSSimpleList_ACTION_OBJECT_RemoveHead(NodeDeleter deleter, void* context)
+void SimpleList::BSSimpleList_ACTION_OBJECT_RemoveHead(NodeDeleter apDeallocateFn, void* apArg)
 {
     ListNode* second = head.next;
     if (second)
@@ -6037,9 +6037,9 @@ void SimpleList::BSSimpleList_ACTION_OBJECT_RemoveHead(NodeDeleter deleter, void
         head.next = second->next;
         head.item = second->item;
         second->next = 0;
-        if (deleter)
+        if (apDeallocateFn)
         {
-            deleter(second, context);
+            apDeallocateFn(second, apArg);
         }
         else
         {
@@ -6070,7 +6070,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 typedef void (*ReleaseNode)(ListNode* node, void* context);
 
-void BSSimpleList_SCRIPT_LOCAL_RemoveHead(ListNode* head, ReleaseNode release, void* context)
+void BSSimpleList_SCRIPT_LOCAL_RemoveHead(ListNode* head, ReleaseNode apDeallocateFn, void* apArg)
 {
     ListNode* next = head->next;
     if (next)
@@ -6078,9 +6078,9 @@ void BSSimpleList_SCRIPT_LOCAL_RemoveHead(ListNode* head, ReleaseNode release, v
         head->next = next->next;
         head->item = next->item;
         next->next = 0;
-        if (release)
+        if (apDeallocateFn)
         {
-            return release(next, context);
+            return apDeallocateFn(next, apArg);
         }
         BSSimpleList_SCRIPT_LOCAL_dtor(next);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6119,7 +6119,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -6128,9 +6128,9 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallba
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {
@@ -6173,7 +6173,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -6182,9 +6182,9 @@ void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback callbac
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

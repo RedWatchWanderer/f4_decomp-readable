@@ -123,63 +123,63 @@ struct Pathing {
 };
 extern Pathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& request, Solution* const& solution) {
+bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& request, Solution* const& aspSolution) {
     bool result = false;
     Filter filter;
     FindTriangleForLocationTraversableFilter_ctor(&filter, request->traversal, 0.0f, 64.0f);
     if (request->start.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
-        MeshPointer startMesh;
-        unsigned short startTriangle = 0xffff;
-        if (request->start.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(startMesh, startTriangle)) {
-            TriLocation start;
-            start.mesh = startMesh.mesh;
-            start.triangle = startTriangle;
-            NiPoint3 startPosition(request->start.position);
+        MeshPointer spstartNavMesh;
+        unsigned short istartTri = 0xffff;
+        if (request->start.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spstartNavMesh, istartTri)) {
+            TriLocation startNode;
+            startNode.mesh = spstartNavMesh.mesh;
+            startNode.triangle = istartTri;
+            NiPoint3 startLocation(request->start.position);
             if (request->goal.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
-                MeshPointer goalMesh;
-                unsigned short goalTriangle = 0xffff;
-                if (request->goal.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(goalMesh, goalTriangle)) {
-                    TriLocation goal;
-                    goal.mesh = goalMesh.mesh;
-                    goal.triangle = goalTriangle;
+                MeshPointer spgoalNavMesh;
+                unsigned short sgoalTri = 0xffff;
+                if (request->goal.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spgoalNavMesh, sgoalTri)) {
+                    TriLocation goalNode;
+                    goalNode.mesh = spgoalNavMesh.mesh;
+                    goalNode.triangle = sgoalTri;
                     Lock lock;
                     ExpiredNavmeshesAutoReadLock_ctor(&lock);
                     {
-                        ScrapArray loaded;
-                        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetLoadedMeshes(loaded);
-                        ScrapArray ignored;
-                        Search search;
-                        NavMeshSearchSLPoint_ctor(&search, *request, loaded, ignored);
+                        ScrapArray loadedMeshes;
+                        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetLoadedMeshes(loadedMeshes);
+                        ScrapArray ignoreBadNodes;
+                        Search straightLinePointSearch;
+                        NavMeshSearchSLPoint_ctor(&straightLinePointSearch, *request, loadedMeshes, ignoreBadNodes);
                         {
                             ScrapArray nodes;
                             nodes.Reserve(sizeof(TriLocation));
                             ScrapArray links;
                             links.Reserve(24);
-                            if (NavMeshSearchSLPoint_BuildPathToSafeStraightLine(&search, start, goal, nodes, links)) {
-                                TriLocation end = static_cast<TriLocation*>(nodes.data)[nodes.size - 1];
-                                const Triangle& tri = end.mesh->triangles[end.triangle];
-                                NiPoint3 endPosition(end.mesh->vertices[tri.vertex[0]]);
-                                endPosition += end.mesh->vertices[tri.vertex[1]];
-                                endPosition += end.mesh->vertices[tri.vertex[2]];
-                                endPosition *= 0.333333f;
-                                solution->AddNode(startPosition, start.mesh);
-                                solution->AddNode(endPosition, end.mesh);
-                                solution->BSPathingSolution_SetLoadedVirtualNodeIndices(0, 1);
-                                result = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BSPathing_PiecewiseSmoothPath_BSPathfind(*request, *solution, startPosition, endPosition, nodes, links);
+                            if (NavMeshSearchSLPoint_BuildPathToSafeStraightLine(&straightLinePointSearch, startNode, goalNode, nodes, links)) {
+                                TriLocation endNode = static_cast<TriLocation*>(nodes.data)[nodes.size - 1];
+                                const Triangle& tri = endNode.mesh->triangles[endNode.triangle];
+                                NiPoint3 endLocation(endNode.mesh->vertices[tri.vertex[0]]);
+                                endLocation += endNode.mesh->vertices[tri.vertex[1]];
+                                endLocation += endNode.mesh->vertices[tri.vertex[2]];
+                                endLocation *= 0.333333f;
+                                aspSolution->AddNode(startLocation, startNode.mesh);
+                                aspSolution->AddNode(endLocation, endNode.mesh);
+                                aspSolution->BSPathingSolution_SetLoadedVirtualNodeIndices(0, 1);
+                                result = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BSPathing_PiecewiseSmoothPath_BSPathfind(*request, *aspSolution, startLocation, endLocation, nodes, links);
                             }
                             links.Clear();
                             nodes.Clear();
                         }
-                        NavMeshSearchSLPoint_dtor(&search);
-                        ignored.Clear();
-                        loaded.Clear();
+                        NavMeshSearchSLPoint_dtor(&straightLinePointSearch);
+                        ignoreBadNodes.Clear();
+                        loadedMeshes.Clear();
                     }
                     ExpiredNavmeshesAutoReadLock_dtor(&lock);
                 }
-                goalMesh.Release();
+                spgoalNavMesh.Release();
             }
         }
-        startMesh.Release();
+        spstartNavMesh.Release();
     }
     return result;
 }

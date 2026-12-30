@@ -33,9 +33,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESQuestTarget_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESQuestTarget_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -57,8 +57,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESQuestTarget_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESQuestTarget_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -149,20 +149,20 @@ extern "C" void TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(Reader* r
 
 // Parses a QSTA record into the caller's record structure.
 // src: reasoned name (QSTA record parser; 0x41545351 is "QSTA")
-void TESQuestTarget::Load(Reader* reader)
+void TESQuestTarget::Load(Reader* apFile)
 {
-    if (!reader)
+    if (!apFile)
         return;
 
-    if (TESFile_GetTESChunk(reader) != 0x41545351)
+    if (TESFile_GetTESChunk(apFile) != 0x41545351)
         return;
 
-    ParsedRecord parsed = {};
-    TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(reader, &parsed);
+    ParsedRecord data = {};
+    TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(apFile, &data);
 
-    cFlags = parsed.flag;
-    uiTargetAlias = parsed.value;
-    pKeyword = parsed.signature;
+    cFlags = data.flag;
+    uiTargetAlias = data.value;
+    pKeyword = data.signature;
 }
 }   // namespace ns_TESQuestTarget_Load
 
@@ -228,10 +228,10 @@ void TESQuestTarget::SetConditions(TESCondition* apCond)
     }
     else
     {
-        Tmp tmp;
-        TESCondition_ctor(&tmp);
-        TESCondition_Copy((char*)this + 8, &tmp, 0);
-        TESCondition_dtor(&tmp);
+        Tmp temp;
+        TESCondition_ctor(&temp);
+        TESCondition_Copy((char*)this + 8, &temp, 0);
+        TESCondition_dtor(&temp);
     }
 }
 }   // namespace ns_TESQuestTarget_SetConditions
@@ -643,21 +643,21 @@ struct ObjectState
     uint8_t unk60;
 };
 
-void ProcessActiveTargetHelper(ObjectState* object, uint8_t flag, uint8_t first, uint8_t second)
+void ProcessActiveTargetHelper(ObjectState* apRefData, uint8_t aForceRebuild, uint8_t aIgnorelocks, uint8_t aStraightLinePath)
 {
-    if (!object)
+    if (!apRefData)
         return;
 
-    CheckForDeferredBuildResults(object, flag, first, second);
+    CheckForDeferredBuildResults(apRefData, aForceRebuild, aIgnorelocks, aStraightLinePath);
 
-    if (!flag && object->unk60 == flag)
+    if (!aForceRebuild && apRefData->unk60 == aForceRebuild)
         return;
 
-    if (object->unk58 != 0)
+    if (apRefData->unk58 != 0)
         return;
 
-    object->unk60 = 0;
-    DeferredBuildPathToTarget(object, first, second);
+    apRefData->unk60 = 0;
+    DeferredBuildPathToTarget(apRefData, aIgnorelocks, aStraightLinePath);
 }
 }   // namespace ns_ProcessActiveTargetHelper
 
@@ -862,9 +862,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESQuestTarget_lambda_9b048329_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESQuestTarget_lambda_9b048329_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -877,10 +877,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESQuestTarget_lambda_4dbb7d2d_operator_call(const uint32_t& key, void* const& item)
+bool TESQuestTarget_lambda_4dbb7d2d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -902,8 +902,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESQuestTarget_lambda_f0c59f94_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESQuestTarget_lambda_f0c59f94_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -921,10 +921,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESQuestTarget_lambda_f0c59f94_helper_func_cdecl(ManagedObject* const& object)
+bool TESQuestTarget_lambda_f0c59f94_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -939,9 +939,9 @@ namespace ns_TESQuestTarget_lambda_ed9cf08c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESQuestTarget_lambda_ed9cf08c_operator_call(void*, void* entry)
+bool TESQuestTarget_lambda_ed9cf08c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESQuestTarget_lambda_ed9cf08c_operator_call
@@ -953,9 +953,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESQuestTarget_lambda_ed9cf08c_helper_func_cdecl(void* const& item)
+bool TESQuestTarget_lambda_ed9cf08c_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESQuestTarget_lambda_ed9cf08c_helper_func_cdecl
@@ -1080,12 +1080,12 @@ struct SmallIdArray
     BSTArrayBase base;
 };
 
-uint32_t SmallIdArray::BSTArray_ForEach_lambda_23e71211(IdVisitor& visitor)
+uint32_t SmallIdArray::BSTArray_ForEach_lambda_23e71211(IdVisitor& functor)
 {
     uint32_t result = 1;
     for (uint32_t id : *this)
     {
-        result = TESQuestTarget_lambda_23e71211_operator_call(visitor, id);
+        result = TESQuestTarget_lambda_23e71211_operator_call(functor, id);
         if (result != 1)
             break;
     }
@@ -1246,28 +1246,28 @@ struct TESFile {
 bool TESFile_GetChunkData_uint(TESFile* form, const uint8_t* data, uint32_t size);
 
 // Loads the colour record; files before version 0x52 have no first colour.
-bool TESFile::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGET_FILEDATA* record) {
-    RecordReader reader;
-    reader.size = m_actualChunkSize;
-    BSStreamer_ScrapAllocator_Allocate(&reader);
-    reader.cursor = reader.data;
-    reader.version = version;
-    bool loaded = TESFile_GetChunkData_uint(this, reader.data, reader.size);
+bool TESFile::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGET_FILEDATA* aStruct) {
+    RecordReader buffer;
+    buffer.size = m_actualChunkSize;
+    BSStreamer_ScrapAllocator_Allocate(&buffer);
+    buffer.cursor = buffer.data;
+    buffer.version = version;
+    bool loaded = TESFile_GetChunkData_uint(this, buffer.data, buffer.size);
     if (loaded) {
-        record->second[0] = reader.ReadByte();
-        record->second[1] = reader.ReadByte();
-        record->second[2] = reader.ReadByte();
-        record->second[3] = reader.ReadByte();
-        record->cFlags = *reader.cursor;
-        reader.cursor += 4;
-        if (reader.version >= 0x52) {
-            record->first[0] = reader.ReadByte();
-            record->first[1] = reader.ReadByte();
-            record->first[2] = reader.ReadByte();
-            record->first[3] = reader.ReadByte();
+        aStruct->second[0] = buffer.ReadByte();
+        aStruct->second[1] = buffer.ReadByte();
+        aStruct->second[2] = buffer.ReadByte();
+        aStruct->second[3] = buffer.ReadByte();
+        aStruct->cFlags = *buffer.cursor;
+        buffer.cursor += 4;
+        if (buffer.version >= 0x52) {
+            aStruct->first[0] = buffer.ReadByte();
+            aStruct->first[1] = buffer.ReadByte();
+            aStruct->first[2] = buffer.ReadByte();
+            aStruct->first[3] = buffer.ReadByte();
         }
     }
-    BSStreamer_ScrapAllocator_Free(&reader);
+    BSStreamer_ScrapAllocator_Free(&buffer);
     return loaded;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA
@@ -1399,11 +1399,11 @@ void BSActorPathingMessageQueue_scalar_deleting_dtor(Type1_58*, unsigned int);
 void TeleportPath_dtor(Arg1*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_call(void*, Arg1* apArg1)
+unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_call(void*, Arg1* apThing)
 {
-	if (apArg1)
+	if (apThing)
 	{
-	Type1_58* p582 = apArg1->p58;
+	Type1_58* p582 = apThing->p58;
 	if (p582)
 	{
 	if (!_InterlockedDecrement(&p582->u0))
@@ -1411,12 +1411,12 @@ unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_ca
 	BSActorPathingMessageQueue_scalar_deleting_dtor(p582, 1);
 	}
 	}
-	TeleportPath_dtor(apArg1);
+	TeleportPath_dtor(apThing);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(apArg1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
 	}
 	return 1;
 }
@@ -1479,10 +1479,10 @@ struct TESQuestTarget_REF_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestTarget_REF_DATAPtrArray::Clear(bool freeMemory)
+void TESQuestTarget_REF_DATAPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1500,9 +1500,9 @@ struct TESQuestTarget_REF_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void TESQuestTarget_REF_DATAPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void TESQuestTarget_REF_DATAPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(TESQuestTarget_REF_DATA*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESQuestTarget_REF_DATA*));
 }
 }   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems
 
@@ -1562,9 +1562,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -1593,9 +1593,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {

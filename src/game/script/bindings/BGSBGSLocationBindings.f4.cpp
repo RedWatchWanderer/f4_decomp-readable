@@ -1284,19 +1284,19 @@ struct BGSLocation {
 
 // Script function: whether the location is one of the other location's parents; reports an error for a missing one.
 // src: STRING "Cannot check location against a None location" (reasoned name)
-bool GameScript_mem_Location_IsChild(VirtualMachine* machine, uint32_t stackId, BGSLocation* location, BGSLocation* other)
+bool GameScript_mem_Location_IsChild(VirtualMachine* apVM, uint32_t auiStackID, BGSLocation* apSelf, BGSLocation* arg1)
 {
     bool result = false;
-    if (other) {
+    if (arg1) {
         do {
-            other = other->parent;
-            if (other == location) {
+            arg1 = arg1->parent;
+            if (arg1 == apSelf) {
                 result = true;
             }
-        } while (other && !result);
+        } while (arg1 && !result);
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Cannot_check_location_against_a_None_loc);
-        machine->TraceStack(message, stackId, 2);
+        apVM->TraceStack(message, auiStackID, 2);
     }
     return result;
 }
@@ -1491,10 +1491,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint
 
@@ -1600,10 +1600,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_46_uint
 
@@ -1894,17 +1894,17 @@ public:
     static TypeInfo QTypeInfo(IVirtualMachine& arVM);
 
     template <class Allocator>
-    void ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& arVM)
+    void ReplaceArray(const BSTArray<T, Allocator>& arsNewArray, IVirtualMachine& arVM)
     {
         kArrayVar = Variable(QTypeInfo(arVM));
-        uint32_t uiCount = arArray.size;
+        uint32_t uiCount = arsNewArray.size;
         if (uiCount != 0) {
-            BSTSmartPointer<Array> spArray;
-            if (arVM.CreateArray(QTypeInfo(arVM), uiCount, spArray) && spArray.get()) {
-                for (uint32_t i = 0; i < arArray.size; ++i) {
-                    spArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arArray[i], arVM);
+            BSTSmartPointer<Array> pnewArray;
+            if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
+                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
+                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
                 }
-                kArrayVar.FromArray(spArray);
+                kArrayVar.FromArray(pnewArray);
             }
         }
     }
@@ -1956,14 +1956,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_ctor_BGSLocationRefType(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSLocationRefType(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSLocationRefType(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_vftable_BGSLocation;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x5);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x5);
 	stateScope.Restore();
 	return this;
 }
@@ -2010,14 +2010,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(4, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x4);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x4);
 	stateScope.Restore();
 	return this;
 }
@@ -2335,14 +2335,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x6b);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x6b);
 	stateScope.Restore();
 	return this;
 }
@@ -2389,14 +2389,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x5);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x5);
 	stateScope.Restore();
 	return this;
 }

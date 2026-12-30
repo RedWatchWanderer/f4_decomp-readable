@@ -274,31 +274,31 @@ void MenuTopicManager::UpdateSpeaker() {
       spspeaker->GetCurrentScene()->IsPlayerDialogue()) {
     BGSScene *pscene = spspeaker->GetCurrentScene();
     const ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_ViewCaster->GetViewCasterData();
-    RefPtr spcurrentpickref(currentVCData.hDialoguePickRef);
-    RefPtr sppickRef(currentVCData.hActivatePickRef);
+    RefPtr spdialoguepickref(currentVCData.hDialoguePickRef);
+    RefPtr spcurrentpickref(currentVCData.hActivatePickRef);
     if (fButtonShowTimer > 0.0f)
       fButtonShowTimer -= appTimer_fDelta;
     else
       fButtonShowTimer = 0.0f;
     fMenuStart += appTimer_fDelta;
-    if (sppickRef) {
-      if (sppickRef->GetCurrentScene() && sppickRef->GetCurrentScene()->IsPlayerDialogue() &&
-          !sppickRef->IsInScene(spspeaker->GetCurrentScene())) {
-        if ((!PlayerCharacter::GetSingleton()->GetCurrentScene() && spcurrentpickref) ||
+    if (spcurrentpickref) {
+      if (spcurrentpickref->GetCurrentScene() && spcurrentpickref->GetCurrentScene()->IsPlayerDialogue() &&
+          !spcurrentpickref->IsInScene(spspeaker->GetCurrentScene())) {
+        if ((!PlayerCharacter::GetSingleton()->GetCurrentScene() && spdialoguepickref) ||
             bUpdate ||
-            (!spcurrentpickref && sppickRef != spspeaker && sppickRef->GetCurrentScene() &&
-             (!sppickRef->IsInScene(spspeaker->GetCurrentScene()) ||
+            (!spdialoguepickref && spcurrentpickref != spspeaker && spcurrentpickref->GetCurrentScene() &&
+             (!spcurrentpickref->IsInScene(spspeaker->GetCurrentScene()) ||
               !PlayerCharacter::GetSingleton()->IsInScene(spspeaker->GetCurrentScene())))) {
-          if (!sppickRef->IsTalking()) {
-            Actor *ppickactor = sppickRef->AsActor();
+          if (!spcurrentpickref->IsTalking()) {
+            Actor *ppickactor = spcurrentpickref->AsActor();
             if (ppickactor && ppickactor->pCurrentProcess)
               AIProcess_SetTalkingtoPC(ppickactor->pCurrentProcess, true);
-            SetSpeaker(sppickRef);
-            spspeaker = sppickRef;
+            SetSpeaker(spcurrentpickref);
+            spspeaker = spcurrentpickref;
             PlayerCharacter_SetLastDialogueInput(pPlayer_2, 4);
-            if (sppickRef->GetCurrentScene() &&
-                PlayerCharacter::GetSingleton()->GetCurrentScene() != sppickRef->GetCurrentScene())
-              PlayerCharacter::GetSingleton()->SetCurrentScene(sppickRef->GetCurrentScene());
+            if (spcurrentpickref->GetCurrentScene() &&
+                PlayerCharacter::GetSingleton()->GetCurrentScene() != spcurrentpickref->GetCurrentScene())
+              PlayerCharacter::GetSingleton()->SetCurrentScene(spcurrentpickref->GetCurrentScene());
             bool waiting = PlayerCharacter::GetSingleton()->GetCurrentScene() &&
                            !BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->GetCurrentScene());
             bUpdate = waiting;
@@ -309,10 +309,10 @@ void MenuTopicManager::UpdateSpeaker() {
             bUpdate = false;
           }
         }
-      } else if (sppickRef->GetCurrentScene() &&
+      } else if (spcurrentpickref->GetCurrentScene() &&
                  PlayerCharacter::GetSingleton()->GetCurrentScene() !=
-                     sppickRef->GetCurrentScene()) {
-        PlayerCharacter::GetSingleton()->SetCurrentScene(sppickRef->GetCurrentScene());
+                     spcurrentpickref->GetCurrentScene()) {
+        PlayerCharacter::GetSingleton()->SetCurrentScene(spcurrentpickref->GetCurrentScene());
       }
     }
     if (spspeaker &&
@@ -321,7 +321,7 @@ void MenuTopicManager::UpdateSpeaker() {
           spspeaker->AsActor())) {
       bool boveractor = false;
       bool bknockedout = false;
-      RefPtr spdialoguepickref(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
+      RefPtr sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
       if (bNeedEnterDialogueAction && pactor) {
         bknockedout = bDialogueUseFrustrumCheckNotPick_uValue_str && (pactor->nVisFlags & 1);
         DialogueItem *pgreeting = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
@@ -334,7 +334,7 @@ void MenuTopicManager::UpdateSpeaker() {
         bNeedEnterDialogueAction = false;
       }
       spspeaker->UpdateInDialogue(nullptr, false);
-      if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || spcurrentpickref || bknockedout)
+      if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || spdialoguepickref || bknockedout)
         if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsCraftingMenuOpen())
           boveractor = true;
       if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f &&

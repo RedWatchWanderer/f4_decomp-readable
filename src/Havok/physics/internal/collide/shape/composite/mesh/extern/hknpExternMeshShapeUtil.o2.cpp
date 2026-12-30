@@ -431,45 +431,45 @@ void hknpCastShapeFuncs_castShapeConvex_hknpExternMeshShapeUtil(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
-    hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    hkTransformf curBToA = queryToTarget;
+    hkSimdFloat32 distance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
-    int numTargetVerts = targetShape->m_numVertices;
-    hkSimdFloat32 frac; frac.setZero();
+    int numTargetShapeVertices = targetShape->m_numVertices;
+    hkSimdFloat32 castFraction; castFraction.setZero();
     hkSimdFloat32 maxPen = byvalFromFloat(query.m_maxExtraPenetration);
-    hkFloat32 targetRadius = targetShape->m_convexRadius;
-    int numQueryVerts = queryShape->m_numVertices;
-    hkVector4f hitNormal; hitNormal.setZero();
+    hkFloat32 targetShapeConvexRadius = targetShape->m_convexRadius;
+    int numQueryShapeVertices = queryShape->m_numVertices;
+    hkVector4f normal; normal.setZero();
     hkSimdFloat32 zero; zero.setZero();
-    hkFloat32 queryRadius = queryShape->m_convexRadius;
-    hkVector4f hitPos; hitPos.setZero();
+    hkFloat32 queryShapeConvexRadius = queryShape->m_convexRadius;
+    hkVector4f point; point.setZero();
     const hkcdVertex* targetVerts = targetShape->getVertices();
-    hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
+    hkSimdFloat32 startTolerance = byvalFromFloat(query.m_startFraction);
     if (queryShapeInfo.m_isScaled) {
-        queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
-        queryRadius = queryShapeInfo.m_scaledRadius;
+        queryVerts = scaleVerticesPtr(queryVerts, numQueryShapeVertices, queryShapeInfo);
+        queryShapeConvexRadius = queryShapeInfo.m_scaledRadius;
     }
     if (targetShapeInfo.m_isScaled) {
-        targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
-        targetRadius = targetShapeInfo.m_scaledRadius;
+        targetVerts = scaleVerticesPtr(targetVerts, numTargetShapeVertices, targetShapeInfo);
+        targetShapeConvexRadius = targetShapeInfo.m_scaledRadius;
     }
 
-    int iter = 0;
+    int iterations = 0;
     hkSimdFloat32 radB, combinedRadius;
-    loadBothRadiiSwapOrder(targetRadius, queryRadius, combinedRadius, radB);
+    loadBothRadiiSwapOrder(targetShapeConvexRadius, queryShapeConvexRadius, combinedRadius, radB);
 
     do {
-        if (numQueryVerts == 1 && numTargetVerts == 3) {
-            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, bestFrac, hitPos, hitNormal)) {
+        if (numQueryShapeVertices == 1 && numTargetShapeVertices == 3) {
+            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, distance, point, normal)) {
                 break;
             }
         } else {
@@ -483,30 +483,30 @@ void hknpCastShapeFuncs_castShapeConvex_hknpExternMeshShapeUtil(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
-                targetVerts, numTargetVerts,
-                queryVerts, numQueryVerts,
-                input, &cache, output);
+                targetVerts, numTargetShapeVertices,
+                queryVerts, numQueryShapeVertices,
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
-            if (st > 4 || dist >= bestFrac) {
+            dist.setSub(result.m_distance, combinedRadius);
+            if (st > 4 || dist >= distance) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
-            bestFrac = dist;
+            point.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            normal.setNeg<4>(result.m_normalInA);
+            distance = dist;
         }
 
         hkSimdFloat32 accuracy = byvalFromFloat(query.m_accuracy);
         hkSimdFloat32 distWithAcc;
-        distWithAcc.setAdd(bestFrac, accuracy);
+        distWithAcc.setAdd(distance, accuracy);
 
-        if (iter == 0 && startCollector != 0 && bestFrac <= startThresh) {
+        if (iterations == 0 && startCollector != 0 && distance <= startTolerance) {
             hknpCollisionResult hit;
             fillCollisionResult(
-                hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                hit, point, normal, distance,
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -515,31 +515,31 @@ void hknpCastShapeFuncs_castShapeConvex_hknpExternMeshShapeUtil(
             break;
         }
         curBToA.getTranslation() = query.m_ray;
-        hkSimdFloat32 proj = curBToA.getTranslation().dot<3>(hitNormal);
-        if (proj >= zero) {
+        hkSimdFloat32 projCastDir = curBToA.getTranslation().dot<3>(normal);
+        if (projCastDir >= zero) {
             break;
         }
         hkSimdFloat32 step;
-        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, proj);
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, projCastDir);
         hkSimdFloat32 nextFrac;
-        nextFrac.setSub(frac, step);
+        nextFrac.setSub(castFraction, step);
         if (nextFrac > collector->m_earlyOutThreshold) {
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
-        frac = nextFrac;
-        ++iter;
-    } while (iter < 0x100);
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
+        castFraction = nextFrac;
+        ++iterations;
+    } while (iterations < 0x100);
 
-    freeScaledVertices(targetVerts, numTargetVerts, targetShapeInfo);
-    freeScaledVertices(queryVerts, numQueryVerts, queryShapeInfo);
+    freeScaledVertices(targetVerts, numTargetShapeVertices, targetShapeInfo);
+    freeScaledVertices(queryVerts, numQueryShapeVertices, queryShapeInfo);
 
     if (hitFound) {
         hknpCollisionResult hit;
         fillCollisionResult(
-            hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            hit, point, normal, castFraction,
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }

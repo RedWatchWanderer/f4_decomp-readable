@@ -247,10 +247,10 @@ struct BSPCGamepadDeviceHandler {
 };
 
 // Forwards the argument to the part, if there is one.
-void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetVibration(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetVibration(Arg* afBigMotor)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(afBigMotor);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetVibration
 
@@ -278,10 +278,10 @@ struct BSPCGamepadDeviceHandler {
 };
 
 // Forwards the argument to the part, if there is one.
-void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDirectionRepeatRates(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDirectionRepeatRates(Arg* afRepeatShort)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(afRepeatShort);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDirectionRepeatRates
 
@@ -310,10 +310,10 @@ struct BSPCGamepadDeviceHandler {
 };
 
 // Forwards the argument to the part, if there is one.
-void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* abLeft)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(abLeft);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates
 
@@ -343,10 +343,10 @@ struct BSPCGamepadDeviceHandler {
 };
 
 // Forwards the argument to the part, if there is one.
-void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* aiColorA)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(aiColorA);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight
 
@@ -671,7 +671,7 @@ struct BSPCGamepadDeviceDelegate {
     void SetConnectedState(bool v);
 };
 
-void BSPCGamepadDeviceDelegate::SetConnectedState(bool v) { bConnected = v; }
+void BSPCGamepadDeviceDelegate::SetConnectedState(bool abConnected) { bConnected = abConnected; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState
 
 // @f4 0x141b32320
@@ -684,9 +684,9 @@ struct BSPCGamepadDeviceDelegate
 };
 
 // Sets the 32-bit field at offset 0xC.
-void BSPCGamepadDeviceDelegate::SetDeviceID(uint32_t value)
+void BSPCGamepadDeviceDelegate::SetDeviceID(uint32_t auiDeviceId)
 {
-    _DeviceID = value;
+    _DeviceID = auiDeviceId;
 }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetDeviceID
 
@@ -699,7 +699,7 @@ struct BSPCGamepadDeviceDelegate {
     void SetGamepadDeviceHandler(BSPCGamepadDeviceHandler* v);
 };
 
-void BSPCGamepadDeviceDelegate::SetGamepadDeviceHandler(BSPCGamepadDeviceHandler* v) { pGamepadDeviceHandler = v; }
+void BSPCGamepadDeviceDelegate::SetGamepadDeviceHandler(BSPCGamepadDeviceHandler* apDeviceHandler) { pGamepadDeviceHandler = apDeviceHandler; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler
 
 // @f4 0x141b32340

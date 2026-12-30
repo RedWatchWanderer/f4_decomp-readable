@@ -749,13 +749,13 @@ struct TESQuest
 };
 
 // Returns the id of the first entry that resolves to the form, or 0.
-uint16_t TESQuest::TESQuest_GetStageIndexForStageItem(TESQuestStageItem* form)
+uint16_t TESQuest::TESQuest_GetStageIndexForStageItem(TESQuestStageItem* apStageItem)
 {
     bool found = false;
     uint16_t result = 0;
     for (ItemEntryArray::iterator it = entries.begin(); it != entries.end() && !found; ++it)
     {
-        if (*it && form == (*it)->TESQuestStage_GetStageItem(form->ucIndex))
+        if (*it && apStageItem == (*it)->TESQuestStage_GetStageItem(apStageItem->ucIndex))
         {
             found = true;
             result = (*it)->id;
@@ -2670,22 +2670,22 @@ struct TESQuest {
 };
 
 // Re-registers the actor's package when its slot accepts the package ID.
-void TESQuest::TESQuest_AddRefToCollectionAlias(Actor* actor, Package* package) {
-    GlobalLock global;
+void TESQuest::TESQuest_AddRefToCollectionAlias(Actor* arAlias, Package* arRef) {
+    GlobalLock promotelocker;
     {
         BSAutoWriteLock locker(&lock);
-        int32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(actor);
+        int32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(arAlias);
         if (index != -1) {
-            uint32_t id;
-            TESObjectREFR_GetHandle(package, &id);
-            uint32_t key = id;
+            uint32_t href;
+            TESObjectREFR_GetHandle(arRef, &href);
+            uint32_t key = href;
             if (TESQuest_AddUniqueAliasedRefAt(index, &key)) {
-                TESQuest_AddAliasToRef(actor, package);
+                TESQuest_AddAliasToRef(arAlias, arRef);
             }
         }
-        BGSBaseAlias_UpdateLinkedAliases(actor);
+        BGSBaseAlias_UpdateLinkedAliases(arAlias);
     }
-    BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&global);
+    BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&promotelocker);
 }
 }   // namespace ns_TESQuest_AddRefToCollectionAlias
 
@@ -6129,9 +6129,9 @@ struct PrintCollectionFunctor {
 };
 
 // Prints one member: its name and form id, or NONE when the handle no longer refers to anything.
-uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const ObjectRefHandle& handle)
+uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const ObjectRefHandle& ahRef)
 {
-    ResolvedReference resolved(Resolve(handle));
+    ResolvedReference resolved(Resolve(ahRef));
     TESObjectREFR* reference = resolved.reference;
     if (reference) {
         uint32_t formID = reference->formID;
@@ -7767,13 +7767,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = CheckRefAgainstConditionsFunc_operator_call_TESQuest(context, item);
+        result = CheckRefAgainstConditionsFunc_operator_call_TESQuest(aFunc, item);
     }
     return result;
 }

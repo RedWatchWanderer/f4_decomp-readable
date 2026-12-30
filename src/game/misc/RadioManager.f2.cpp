@@ -119,13 +119,13 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(LoadStream* stream);
 void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* buffer, uint32_t size, uint32_t count);
 
 // Reads a count and that many floats from the stream into the global float set.
-void RadioManager_LoadGame(LoadStream* stream)
+void RadioManager_LoadGame(LoadStream* apLoadGameBuffer)
 {
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     for (uint32_t i = 0; i < count; ++i) {
-        float value;
-        BGSLoadGameBuffer_LoadDataEndian(stream, &value, 4, 4);
-        DiscoveredFreqs_at_8.Insert(value);
+        float ffreq;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ffreq, 4, 4);
+        DiscoveredFreqs_at_8.Insert(ffreq);
     }
 }
 }   // namespace ns_RadioManager_LoadGame
@@ -147,13 +147,13 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
 // Under the lock: true when the active tracker holds a non-zero value within 0.01 of the given one.
-bool RadioManager_IsPlayerListening(float value)
+bool RadioManager_IsPlayerListening(float afFreq)
 {
     bool result = false;
     BSReadWriteLock_LockForRead(&RadioStateLock);
     Tracker* tracker = pPipboyReceiver;
     if (tracker && tracker->active && tracker->value != 0.0f)
-        result = fabsf(tracker->value - value) <= 0.01f;
+        result = fabsf(tracker->value - afFreq) <= 0.01f;
     BSReadWriteLock_UnlockRead(&RadioStateLock);
     return result;
 }
@@ -1377,12 +1377,12 @@ static inline void ForEachTransmitter(const BestTransmitterClosure &arClosure) {
   }
 }
 
-void BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(const ReceiverMap::Storage *apReceivers, const FrequencyVisitor &arVisitor) {
+void BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(const ReceiverMap::Storage *apReceivers, const FrequencyVisitor &aFunctor) {
   ReceiverMap::Iterator it = apReceivers->begin();
   ReceiverMap::Iterator itEnd = apReceivers->end();
   for (; it != itEnd; ++it) {
     ReceiverData *preceiver = it.pCurrent->value;
-    if (preceiver->bEnabled && preceiver->fTunedFreq == arVisitor.frequency) {
+    if (preceiver->bEnabled && preceiver->fTunedFreq == aFunctor.frequency) {
       float fbestFreq = 0.0f;
       float fbestDiff = 3.402823466e+38f;
       BestTransmitterClosure closure = {preceiver, fbestDiff, fbestFreq};
@@ -1422,18 +1422,18 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140ccc440
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float* key, const float* unusedVal) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const float* aKey, const float* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, sentinel);
+            new (entry) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *aKey) {
                     result = true;
                     break;
                 }
@@ -1446,7 +1446,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float* key,
                     BSCRC32_GenerateCRC_2(&existingHash, entry->keyBits, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1454,7 +1454,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float* key,
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, sentinel);
+                        new (entry) ScatterEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -1494,18 +1494,18 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140ccccf0
-int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const float* key, const float* unusedVal) {
+int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const float* aKey, const float* aValue) {
     int32_t result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, sentinel);
+            new (entry) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = 1;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *aKey) {
                     result = -1;
                     break;
                 }
@@ -1518,7 +1518,7 @@ int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, co
                     BSCRC32_GenerateCRC_2(&existingHash, entry->keyBits, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1526,7 +1526,7 @@ int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, co
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, sentinel);
+                        new (entry) ScatterEntry(*aKey, sentinel);
                     }
                     result = 1;
                 }

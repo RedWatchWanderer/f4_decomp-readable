@@ -1663,14 +1663,14 @@ void CombatBehaviorTreeNode_AddChild(Node* node, void* context);
 void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 
 // Creates a named node, labels it and registers it.
-void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1(void* result, void* name, void* owner, void* context)
+void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(owner, true);
-    char buffer[260];
-    FormatTextBuffer(buffer, 260, "ConditionalNode - %s", name);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(buffer));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, true);
+    char pname[260];
+    FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
+    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1
@@ -1766,11 +1766,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(const char* a_name, const GrenadeConstChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(const char* apName, const GrenadeConstChanceExpression* arChance, TreeBuilder* apNode)
 {
 	GrenadeConstRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1788,11 +1788,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(con
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade
 

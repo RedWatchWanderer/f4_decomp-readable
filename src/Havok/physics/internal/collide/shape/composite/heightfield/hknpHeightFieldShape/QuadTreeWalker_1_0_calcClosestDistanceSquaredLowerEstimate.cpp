@@ -216,52 +216,52 @@ bool QuadTreeWalker<1, 0>::calcClosestDistanceSquaredLowerEstimate(const hkVecto
                                                                    const hkVector4f &queryHalfExtent,
                                                                    const hkSimdFloat32 &maxSquaredDist,
                                                                    hkSimdFloat32 *__restrict distSquaredOut) {
-  hkSimdFloat32 best = maxSquaredDist;
-  bool found = false;
+  hkSimdFloat32 maxCurrentSquaredDist = maxSquaredDist;
+  bool res = false;
   while (m_stackSize) {
     const int count = m_stackSize;
     const QuadTreeWalkerStackElement &node = (m_stack + count)[-1];
     enum NodeType { Outside, Internal, Leaf };
-    NodeType type;
+    NodeType nodeEval;
     if (node.m_level == 0) {
       if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
         m_collector.get(node.m_x, node.m_z);
         m_quad.m_heights = m_collector.quad.m_heights;
         m_quad.m_shapeTag = m_collector.quad.m_shapeTag;
         m_quad.m_flip = m_collector.quad.m_flip;
-        type = Leaf;
+        nodeEval = Leaf;
       } else {
-        type = Outside;
+        nodeEval = Outside;
       }
     } else {
-      type = Internal;
+      nodeEval = Internal;
     }
-    if (type == Leaf || node.m_level <= lowLevel) {
-      hkAabb box = m_stack[m_stackSize - 1].m_aabb;
-      if (type == Leaf) {
-        box.m_min.setComponent<1>(m_quad.m_heights.horizontalMin<4>());
-        box.m_max.setComponent<1>(m_quad.m_heights.horizontalMax<4>());
+    if (nodeEval == Leaf || node.m_level <= lowLevel) {
+      hkAabb scaledAabb = m_stack[m_stackSize - 1].m_aabb;
+      if (nodeEval == Leaf) {
+        scaledAabb.m_min.setComponent<1>(m_quad.m_heights.horizontalMin<4>());
+        scaledAabb.m_max.setComponent<1>(m_quad.m_heights.horizontalMax<4>());
       }
-      box.m_min.mul(intToFloatScale);
-      box.m_max.mul(intToFloatScale);
-      hkAabb worldAabb;
-      hkAabbUtil::calcAabb(heightfieldToWorld, box, worldAabb);
-      worldAabb.m_min.sub(queryHalfExtent);
+      scaledAabb.m_min.mul(intToFloatScale);
+      scaledAabb.m_max.mul(intToFloatScale);
+      hkAabb scaledAabbWs;
+      hkAabbUtil::calcAabb(heightfieldToWorld, scaledAabb, scaledAabbWs);
+      scaledAabbWs.m_min.sub(queryHalfExtent);
       hkVector4f upper;
-      upper.setAdd(queryHalfExtent, worldAabb.m_max);
+      upper.setAdd(queryHalfExtent, scaledAabbWs.m_max);
       hkVector4f nearest;
       nearest.setMin(upper, queryCenter);
-      nearest.setMax(worldAabb.m_min, nearest);
+      nearest.setMax(scaledAabbWs.m_min, nearest);
       nearest.sub(queryCenter);
-      hkSimdFloat32 distance = nearest.lengthSquared<3>();
-      if (distance < best) {
-        best = distance;
-        found = true;
-        if (distance.isLessEqualZero())
+      hkSimdFloat32 dist = nearest.lengthSquared<3>();
+      if (dist < maxCurrentSquaredDist) {
+        maxCurrentSquaredDist = dist;
+        res = true;
+        if (dist.isLessEqualZero())
           break;
       }
       --m_stackSize;
-    } else if (type == Outside) {
+    } else if (nodeEval == Outside) {
       --m_stackSize;
     } else {
       hkVector4f maxY, minY;
@@ -270,9 +270,9 @@ bool QuadTreeWalker<1, 0>::calcClosestDistanceSquaredLowerEstimate(const hkVecto
       const int nextLevel = parent.m_level - 1;
       hknpHeightFieldShapeUtils::descendQuadTreeWithClosestPoint<1>(
           m_stack, m_stackSize, m_stack[m_stackSize - 1].m_aabb, minY, maxY, parent.m_x, parent.m_z, nextLevel,
-          best, queryHalfExtent, queryCenter, intToFloatScale, heightfieldToWorld);
+          maxCurrentSquaredDist, queryHalfExtent, queryCenter, intToFloatScale, heightfieldToWorld);
     }
   }
-  *distSquaredOut = best;
-  return found;
+  *distSquaredOut = maxCurrentSquaredDist;
+  return res;
 }

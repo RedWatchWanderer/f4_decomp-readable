@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_254;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_DISP_GetTimingInfo(unsigned long moduleId, void* argument, void* userData)
+int NvAPI_DISP_GetTimingInfo(unsigned long displayID, void* timingInfoCount, void* timingInfo)
 {
     struct __declspec(align(16)) CallFrame
     {
@@ -48,7 +48,7 @@ int NvAPI_DISP_GetTimingInfo(unsigned long moduleId, void* argument, void* userD
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xab3b7419, &frame.callStart);
 
-    frame.retCode = frame.cast(moduleId, argument, userData);
+    frame.retCode = frame.cast(displayID, timingInfoCount, timingInfo);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0xab3b7419, frame.callStart, frame.retCode);
 

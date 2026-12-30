@@ -1588,9 +1588,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x141a82110
-    void setSize(int n)
+    void setSize(int size)
     {
-        this->_setSize(Allocator::get(this), n);
+        this->_setSize(Allocator::get(this), size);
     }
 
     hkArray()

@@ -30,12 +30,12 @@ bool NiPSysModifier_IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleB
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSPSysRecycleBoundModifier) and RTTI. Equal when
 // the modifier base is equal and the bound offset and extent match.
-bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* other)
+bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* apObject)
 {
-    bool equal = NiPSysModifier_IsEqual(modifier, other);
+    bool equal = NiPSysModifier_IsEqual(modifier, apObject);
     if (equal) {
-        equal &= SamePoint(other->boundOffset, modifier->boundOffset);
-        equal &= SamePoint(other->boundExtent, modifier->boundExtent);
+        equal &= SamePoint(apObject->boundOffset, modifier->boundOffset);
+        equal &= SamePoint(apObject->boundExtent, modifier->boundExtent);
     }
     return equal;
 }

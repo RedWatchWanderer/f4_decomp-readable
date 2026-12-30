@@ -36,11 +36,11 @@ public:
     char formatStorage[0x3e8];
 };
 // src: PC_PDB_2019 0x1420516c0
-template<class T> String AsString(const T& value) {
+template<class T> String AsString(const T& v) {
     String result;
     MsgFormat format(result);
     format.Parse(str_0_3);
-    format.FormatD1(value);
+    format.FormatD1(v);
     format.FinishFormatD();
     return result;
 }
@@ -158,13 +158,13 @@ struct MsgFormat
 };
 
 // Formats one integer argument into the sink and returns the length of the text produced.
-uint64_t Scaleform_Format_int(const Sink& sink, const char* format, const int& value)
+uint64_t Scaleform_Format_int(const Sink& result, const char* fmt, const int& v1)
 {
-    MsgFormat formatter(sink);
-    Scaleform_MsgFormat_Parse(&formatter, format);
-    Scaleform_MsgFormat_FormatD1_int(&formatter, value);
-    Scaleform_MsgFormat_FinishFormatD(&formatter);
-    return formatter.length;
+    MsgFormat parsed_format(result);
+    Scaleform_MsgFormat_Parse(&parsed_format, fmt);
+    Scaleform_MsgFormat_FormatD1_int(&parsed_format, v1);
+    Scaleform_MsgFormat_FinishFormatD(&parsed_format);
+    return parsed_format.length;
 }
 }   // namespace ns_Scaleform_Format_int
 
@@ -308,17 +308,17 @@ public:
 
 } // namespace Scaleform
 
-void* Scaleform_operator_shl_int(Scaleform::StringBuffer* buffer, int value)
+void* Scaleform_operator_shl_int(Scaleform::StringBuffer* sb, int v)
 {
-    Scaleform::LongFormatter formatter(value);
-    formatter.Convert();
+    Scaleform::LongFormatter fmt(v);
+    fmt.Convert();
 
-    Scaleform::String result;
-    formatter.GetResult(&result);
+    Scaleform::String r;
+    fmt.GetResult(&r);
 
-    buffer->AppendString(result.pData, result.length);
-    formatter.vtable = &Scaleform::Scaleform_String_InitStruct_vftable;
-    return buffer;
+    sb->AppendString(r.pData, r.length);
+    fmt.vtable = &Scaleform::Scaleform_String_InitStruct_vftable;
+    return sb;
 }
 }   // namespace ns_Scaleform_operator_shl_int
 

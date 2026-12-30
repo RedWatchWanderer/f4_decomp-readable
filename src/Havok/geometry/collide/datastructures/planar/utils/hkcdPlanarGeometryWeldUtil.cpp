@@ -27,23 +27,23 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil(__m
 namespace ns_hkAlgorithm_binarySearch {
 typedef int (*CompareFunc)(void* element, void* context);
 
-int hkAlgorithm_binarySearch(void* context, void* base, int count, CompareFunc compare)
+int hkAlgorithm_binarySearch(void* key, void* items, int numItems, CompareFunc cmpLess)
 {
     int lo = 0;
-    int hi = count - 1;
+    int hi = numItems - 1;
 
     while (hi > lo) {
         int mid = (lo + hi) >> 1;
-        void* element = (char*)base + ((int64_t)mid << 4);
-        if (compare(element, context))
+        void* element = (char*)items + ((int64_t)mid << 4);
+        if (cmpLess(element, key))
             lo = mid + 1;
         else
             hi = mid;
     }
 
     if (lo == hi) {
-        void* element = (char*)base + ((int64_t)lo << 4);
-        if (!compare(element, context) && !compare(context, element))
+        void* element = (char*)items + ((int64_t)lo << 4);
+        if (!cmpLess(element, key) && !cmpLess(key, element))
             return lo;
     }
 

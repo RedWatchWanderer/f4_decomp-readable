@@ -75,12 +75,12 @@ public:
 
 // Dispatches FlagContent synchronously via FlagContentAsync and flushes the platform request.
 // src: PC_PDB_2019 0x142580240
-BNetResult BSModsManager::FlagContent(const char* apId, BSUserContent::AbuseType aeType, const char* apReason) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::FlagContent(const char* apContentId, BSUserContent::AbuseType aeAbuseType, const char* apMessage) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = FlagContentAsync(apId, aeType, apReason, std::bind(&BSModsManager::FlagContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = FlagContentAsync(apContentId, aeAbuseType, apMessage, std::bind(&BSModsManager::FlagContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

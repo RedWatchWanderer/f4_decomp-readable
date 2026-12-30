@@ -68,12 +68,12 @@ public:
 
 // Allocates and constructs a ScopeMenu.  src: reasoned (the TMenuFactory shape; it constructs a ScopeMenu)
 template <>
-IMenu* TMenuFactory<ScopeMenu, &g_pScopeMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<ScopeMenu, &g_pScopeMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x100);  // sizeof(ScopeMenu)
     if (memory) {
-        return static_cast<ScopeMenu*>(memory)->ScopeMenu_ctor(message);
+        return static_cast<ScopeMenu*>(memory)->ScopeMenu_ctor(arMessage);
     }
     return 0;
 }

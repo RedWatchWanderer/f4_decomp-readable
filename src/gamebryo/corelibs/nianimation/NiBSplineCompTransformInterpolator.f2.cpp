@@ -58,11 +58,11 @@ public:
     float compressionScalars[6];
 };
 
-bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEqual(NiObject* object)
+bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEqual(NiObject* pkObject)
 {
-    if (!NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_IsEqual(object))
+    if (!NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_IsEqual(pkObject))
         return false;
-    NiBSplineCompTransformInterpolator* other = static_cast<NiBSplineCompTransformInterpolator*>(object);
+    NiBSplineCompTransformInterpolator* other = static_cast<NiBSplineCompTransformInterpolator*>(pkObject);
     for (uint32_t i = 0; i < 6; ++i)
     {
         if (compressionScalars[i] != other->compressionScalars[i])
@@ -78,13 +78,13 @@ struct Quaternion {float w,x,y,z;Quaternion(float a,float b,float c,float d):w(a
 struct Transform {Vector translation;Quaternion rotation;float scale;void SetRotation(const Quaternion& q){rotation.w=q.w;rotation.x=q.x;rotation.y=q.y;rotation.z=q.z;}bool Valid() const {return scale!=-3.4028234663852886e+38f||rotation.x!=-3.4028234663852886e+38f||translation.x!=-3.4028234663852886e+38f;}};
 struct Spline {void NiBSplineData_GetCompactedValueDegree3(float,float*,unsigned int,void*,unsigned int,float,float);};
 struct Interpolator {virtual void slot0();void* field08;float lastTime;int field14;float startTime,endTime;Spline* data;void* basis;Transform transform;unsigned int translationHandle,rotationHandle,scaleHandle;int field5c;float translationBias,translationMultiplier,rotationBias,rotationMultiplier,scaleBias,scaleMultiplier;bool NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float,void*,Transform&);};
-bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float time,void*,Transform& output){
- if(lastTime==time){output=transform;if(!transform.Valid())return false;return true;}
- float ratio=(time-startTime)/(endTime-startTime);float values[4];
- if(translationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,values,3,basis,translationHandle,translationBias,translationMultiplier);transform.translation.x=values[0];transform.translation.y=values[1];transform.translation.z=values[2];}
- if(rotationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,values,4,basis,rotationHandle,rotationBias,rotationMultiplier);transform.SetRotation(Quaternion(values[0],values[1],values[2],values[3]));transform.rotation.NiQuaternion_FastNormalize();}
- if(scaleHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,values,1,basis,scaleHandle,scaleBias,scaleMultiplier);transform.scale=values[0];}
- output=transform;if(!transform.Valid())return false;lastTime=time;return true;
+bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float fTime,void*,Transform& kValue){
+ if(lastTime==fTime){kValue=transform;if(!transform.Valid())return false;return true;}
+ float ratio=(fTime-startTime)/(endTime-startTime);float afValues[4];
+ if(translationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,3,basis,translationHandle,translationBias,translationMultiplier);transform.translation.x=afValues[0];transform.translation.y=afValues[1];transform.translation.z=afValues[2];}
+ if(rotationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,4,basis,rotationHandle,rotationBias,rotationMultiplier);transform.SetRotation(Quaternion(afValues[0],afValues[1],afValues[2],afValues[3]));transform.rotation.NiQuaternion_FastNormalize();}
+ if(scaleHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,1,basis,scaleHandle,scaleBias,scaleMultiplier);transform.scale=afValues[0];}
+ kValue=transform;if(!transform.Valid())return false;lastTime=fTime;return true;
 }
 
 // @f4 0x142af16b0

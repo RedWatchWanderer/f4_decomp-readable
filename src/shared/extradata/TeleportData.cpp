@@ -240,9 +240,9 @@ struct DoorTeleportData {
 extern "C" void* DoorTeleportData_GetTeleportCell(DoorTeleportData* self)
 {
     uint32_t key = self->hLinkedDoor;
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&key, &result);
-    void* ptr = result;
+    void* spdoor = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&key, &spdoor);
+    void* ptr = spdoor;
     if (ptr != nullptr) {
         void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -656,9 +656,9 @@ struct DoorTeleportData
 TESForm* DoorTeleportData::GetTeleportSpace()
 {
     ObjectRefHandle hDoor(linkedDoor);
-    SmartPtr spDoor;
-    ResolveHandle(hDoor.GetBits(), spDoor);
-    NiPointer<TESObjectREFR> spRef(spDoor.pObject, NiPointer<TESObjectREFR>::Adopt());
+    SmartPtr spdoor;
+    ResolveHandle(hDoor.GetBits(), spdoor);
+    NiPointer<TESObjectREFR> spRef(spdoor.pObject, NiPointer<TESObjectREFR>::Adopt());
     if (spRef)
         return spRef->GetSpace();
     return 0;
@@ -675,9 +675,9 @@ struct DoorTeleportData {
     void DoorTeleportData_SetTeleportPosition(const Point3& a_point);
 };
 
-void DoorTeleportData::DoorTeleportData_SetTeleportPosition(const Point3& a_point)
+void DoorTeleportData::DoorTeleportData_SetTeleportPosition(const Point3& aTeleportPos)
 {
-    point = a_point;
+    point = aTeleportPos;
 }
 }   // namespace ns_DoorTeleportData_SetTeleportPosition
 
@@ -692,9 +692,9 @@ struct DoorTeleportData {
     void DoorTeleportData_SetTeleportRotation(const Point3& a_point);
 };
 
-void DoorTeleportData::DoorTeleportData_SetTeleportRotation(const Point3& a_point)
+void DoorTeleportData::DoorTeleportData_SetTeleportRotation(const Point3& aTeleportRot)
 {
-    point = a_point;
+    point = aTeleportRot;
 }
 }   // namespace ns_DoorTeleportData_SetTeleportRotation
 
@@ -920,11 +920,11 @@ public:
 // src: PC_PDB_2019 0x1400e03d0
 bool DoorTeleportData::InitItem(TESForm* apOwner)
 {
-    unsigned int uitempint = hLinkedDoor.handle.value;
+    unsigned int tempID = hLinkedDoor.handle.value;
     hLinkedDoor.handle.value = BSUntypedPointerHandle_21_5_hNull;
 
-    TESForm_AddCompileIndex(uitempint, TESForm_GetFile(apOwner, -1));
-    TESObjectREFR* linkedDoor = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uitempint));
+    TESForm_AddCompileIndex(tempID, TESForm_GetFile(apOwner, -1));
+    TESObjectREFR* linkedDoor = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempID));
     if (!linkedDoor || !linkedDoor->baseObject)
         return false;
 
@@ -934,11 +934,11 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
     {
         // Before initialization, the transition cell slot holds the saved form ID.
         const unsigned int savedCellID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pTransitionCell));
-        unsigned int tempID = savedCellID;
+        unsigned int uitempint = savedCellID;
         if (savedCellID && apOwner)
         {
-            TESForm_AddCompileIndex(tempID, TESForm_GetFile(apOwner, -1));
-            TESObjectCELL* resolvedCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(tempID));
+            TESForm_AddCompileIndex(uitempint, TESForm_GetFile(apOwner, -1));
+            TESObjectCELL* resolvedCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(uitempint));
             pTransitionCell = resolvedCell;
             // Q14: Check the cast result before testing the cell member.
             if (!resolvedCell)
@@ -1009,17 +1009,17 @@ struct DoorTeleportData
     void Copy(Arg1* apArg1);
 };
 
-void DoorTeleportData::Copy(Arg1* apArg1)
+void DoorTeleportData::Copy(Arg1* apCopy)
 {
-	hLinkedDoor = apArg1->u8;
-	pTransitionCell = apArg1->u0;
-	position_x = apArg1->uc;
-	position_y = apArg1->u10;
-	position_z = apArg1->u14;
-	rotation_x = apArg1->u18;
-	rotation_y = apArg1->u1c;
-	rotation_z = apArg1->u20;
-	unsigned char u242 = apArg1->u24;
+	hLinkedDoor = apCopy->u8;
+	pTransitionCell = apCopy->u0;
+	position_x = apCopy->uc;
+	position_y = apCopy->u10;
+	position_z = apCopy->u14;
+	rotation_x = apCopy->u18;
+	rotation_y = apCopy->u1c;
+	rotation_z = apCopy->u20;
+	unsigned char u242 = apCopy->u24;
 	cFlags = (unsigned char)u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
@@ -1199,10 +1199,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TeleportData_lambda_a911ac0a_operator_call(const uint32_t& key, void* const& item)
+bool TeleportData_lambda_a911ac0a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1215,10 +1215,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TeleportData_lambda_6736db25_operator_call(const uint32_t& key, void* const& item)
+bool TeleportData_lambda_6736db25_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1231,10 +1231,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TeleportData_lambda_a96b4eef_operator_call(void* context, ManagedObject* const& object)
+bool TeleportData_lambda_a96b4eef_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1267,9 +1267,9 @@ namespace ns_TeleportData_lambda_71303cf9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TeleportData_lambda_71303cf9_operator_call(void*, void* entry)
+bool TeleportData_lambda_71303cf9_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TeleportData_lambda_71303cf9_operator_call
@@ -1280,9 +1280,9 @@ namespace ns_TeleportData_lambda_71303cf9_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TeleportData_lambda_71303cf9_helper_func_cdecl(void** handle)
+bool TeleportData_lambda_71303cf9_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TeleportData_lambda_71303cf9_helper_func_cdecl
@@ -1309,15 +1309,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectCELL(FormReference<TESObjectCELL>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectCELL(FormReference<TESObjectCELL>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESObjectCELL*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESObjectCELL*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1335,8 +1335,8 @@ struct FormRequest {
 TESForm* TESForm_GetFormByNumericID(int formID);
 
 // TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call: resolve a form by id and cast it to a cell.
-TESObjectCELL* TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call(void* unused, FormRequest* request) {
-    TESForm* form = TESForm_GetFormByNumericID(request->formID);
+TESObjectCELL* TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call(void* unused, FormRequest* auiID) {
+    TESForm* form = TESForm_GetFormByNumericID(auiID->formID);
     return dynamic_cast<TESObjectCELL*>(form);
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call

@@ -289,26 +289,26 @@ public:
 bool CombatPathBuilder::CheckNavmeshPath(BSPathingLocation &arStartLocation,
                                          BSPathingLocation &arEndLocation) {
   bool bResult = false;
-  BSPathingLocation endLocation;
-  BSFastNavmeshTriLocation endPathingLocation;
+  BSPathingLocation endPathingLocation;
+  BSFastNavmeshTriLocation endLocation;
   CheckNavmeshPathFilter filter;
   filter.policy.Setup(reinterpret_cast<CombatPathingRequest *>(spRequest));
   const bool bAllowExtraRaycasts = filter.policy.bAllowExtraRaycasts;
   const float fRadius = spRequest->fRadius;
   if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(
-          arStartLocation, arEndLocation, fRadius, endLocation,
+          arStartLocation, arEndLocation, fRadius, endPathingLocation,
           &filter, 0, bAllowExtraRaycasts)) {
-    if (endLocation.GetFastNavMeshTriLocation(endPathingLocation)) {
-      if (endPathingLocation.pNavMesh->pTriangles[endPathingLocation.usTriangle]
+    if (endPathingLocation.GetFastNavMeshTriLocation(endLocation)) {
+      if (endLocation.pNavMesh->pTriangles[endLocation.usTriangle]
               .uiFlags & 4) {
         float fHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetHeight(arEndLocation);
         float fMin = arEndLocation.Location.z;
         if (fMin >= fHeight)
           fMin = fHeight;
-        if (endPathingLocation.Location.z <= fMin)
-          endPathingLocation.Location.z = fMin;
+        if (endLocation.Location.z <= fMin)
+          endLocation.Location.z = fMin;
       }
-      float fDiff = arEndLocation.Location.z - endPathingLocation.Location.z;
+      float fDiff = arEndLocation.Location.z - endLocation.Location.z;
       if (fabsf(fDiff) < 180.0f)
         bResult = true;
     }

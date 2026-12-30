@@ -42,8 +42,8 @@ namespace BGSMessageBox {
 int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const char* apCaption, ...)
 {
     int iResult = 1;
-    va_list args;
-    va_start(args, apCaption);
+    va_list varArgs;
+    va_start(varArgs, apCaption);
     appTimer.Disable();
     char cType = uiType & 0xf;
     if (bonlyOnce_BGSMessageBox && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
@@ -69,6 +69,6 @@ int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const 
         iResult = MessageBoxA(0, apText, apCaption, uiType);
     }
     appTimer.Enable();
-    va_end(args);
+    va_end(varArgs);
     return iResult;
 }

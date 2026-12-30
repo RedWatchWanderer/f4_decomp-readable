@@ -43,9 +43,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPrismaticConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpPrismaticConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData
 
@@ -64,11 +64,11 @@ struct LocalState
 
 void* getVtablehkpPrismaticConstraintData()
 {
-    LocalState state;
-    hkpConstraintData_ctor(&state, 0);
-    state.vtable = &hkpPrismaticConstraintData_vftable;
-    hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag((uint8_t*)&state + 0x20, 0);
-    return state.vtable;
+    LocalState u;
+    hkpConstraintData_ctor(&u, 0);
+    u.vtable = &hkpPrismaticConstraintData_vftable;
+    hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag((uint8_t*)&u + 0x20, 0);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkpPrismaticConstraintData
 
@@ -89,11 +89,11 @@ struct hkpPrismaticConstraintData {
     char atoms[1];
 };
 
-hkpPrismaticConstraintData* hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag(hkpPrismaticConstraintData* self, hkFinishLoadedObjectFlag flag)
+hkpPrismaticConstraintData* hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag(hkpPrismaticConstraintData* self, hkFinishLoadedObjectFlag f)
 {
-    hkpConstraintData_ctor(self, flag);
+    hkpConstraintData_ctor(self, f);
     *(void**)self = hkpPrismaticConstraintData_vftable;
-    hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(self->atoms, flag);
+    hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(self->atoms, f);
     return self;
 }
 }   // namespace ns_hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag

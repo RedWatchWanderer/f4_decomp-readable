@@ -266,17 +266,17 @@ protected:
 // Fills the first audio option from the master volume, then marks the settings shown.  src: PC_PDB_2019 0x140bc3700
 void StartMenuBase::SendAudioOptions(Scaleform::GFx::Value& arOptionArray)
 {
-    Scaleform::GFx::Value option;
-    if (arOptionArray.GetElement(0, &option)) {
+    Scaleform::GFx::Value masterVolObj;
+    if (arOptionArray.GetElement(0, &masterVolObj)) {
         float volume = BSAudioUtil::AudioVolumeToSlider(BSAudioManager_QInstance()->masterVolume);
-        option.SetMember("ID", Scaleform::GFx::Value(27u));
-        option.SetMember("value", Scaleform::GFx::Value(volume));
-        option.SetMember("defaultVal", Scaleform::GFx::Value(1.0));
+        masterVolObj.SetMember("ID", Scaleform::GFx::Value(27u));
+        masterVolObj.SetMember("value", Scaleform::GFx::Value(volume));
+        masterVolObj.SetMember("defaultVal", Scaleform::GFx::Value(1.0));
     }
     TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     if (dataHandler) {
-        nsStartMenu_Settings::MarkAsShownFunctor functor(uiMovie, arOptionArray);
-        dataHandler->ForEachFormOfType(ENUM_FORM_ID(134), functor);
+        nsStartMenu_Settings::MarkAsShownFunctor func(uiMovie, arOptionArray);
+        dataHandler->ForEachFormOfType(ENUM_FORM_ID(134), func);
     }
 }
 }   // namespace ns_StartMenuBase_SendAudioOptions

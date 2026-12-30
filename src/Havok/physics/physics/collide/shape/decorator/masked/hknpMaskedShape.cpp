@@ -541,13 +541,13 @@ void hknpMaskedShape::queryAabbImpl(
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    hkArray<unsigned int, hkContainerHeapAllocator>* out,
+    hkArray<unsigned int, hkContainerHeapAllocator>* hits,
     hkAabb* nmpInOut) const
 {
     hknpShapeQueryInfo maskedTargetShapeInfo = targetShapeInfo;
     maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
     m_childShape->queryAabbImpl(
-        queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, out, nmpInOut);
+        queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, hits, nmpInOut);
 }
 }   // namespace ns_hknpMaskedShape_queryAabbImpl_hkArray
 
@@ -707,13 +707,13 @@ void hknpMaskedShape::queryAabbImpl(
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    hknpCollisionQueryCollector* out,
+    hknpCollisionQueryCollector* collector,
     hkAabb* nmpInOut) const
 {
     hknpShapeQueryInfo maskedTargetShapeInfo = targetShapeInfo;
     maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
     m_childShape->queryAabbImpl(
-        queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, out, nmpInOut);
+        queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, collector, nmpInOut);
 }
 }   // namespace ns_hknpMaskedShape_queryAabbImpl_hknpCollisionQueryCollector
 
@@ -875,10 +875,10 @@ struct hknpMaskedShape {
 
 hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, const BuildSurfaceGeometryConfig& config, hkGeometry* geometry)
 {
-    hkGeometry localGeometry = *geometry;
+    hkGeometry childConfig = *geometry;
     hkResult result = { &config };
-    localGeometry.unknown008 = object->m_mask;
-    object->m_coreShape->buildSurfaceGeometry(config, &localGeometry);
+    childConfig.unknown008 = object->m_mask;
+    object->m_coreShape->buildSurfaceGeometry(config, &childConfig);
     return result;
 }
 }   // namespace ns_hknpMaskedShape_buildSurfaceGeometry

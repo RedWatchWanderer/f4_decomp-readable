@@ -154,13 +154,13 @@ struct hkaPredictiveCompressedAnimation
 
 void hkaPredictiveCompressedAnimation_getCompressedDataOffset(void*, void*, void*, void*);
 
-int hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimation* apArg1, void* apArg2, void* apArg3, Object* apArg4)
+int hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimation* apArg1, void* frame, void* delta, Object* apArg4)
 {
     int tmp;
     int tmp2;
     apArg4->m0 = apArg1;
     apArg4->m8 = 0xc0;
-    hkaPredictiveCompressedAnimation_getCompressedDataOffset(apArg1, apArg2, &tmp2, &tmp);
+    hkaPredictiveCompressedAnimation_getCompressedDataOffset(apArg1, frame, &tmp2, &tmp);
     apArg4->m10 = ((uint8_t*)apArg1->m_compressedData_m_data + ((unsigned __int64)(unsigned int)tmp2));
     apArg4->m18 = tmp - tmp2;
     void* value = 0;
@@ -307,9 +307,9 @@ struct hkaPredictiveCompressedAnimation
 };
 
 
-void hkaPredictiveCompressedAnimation_setSkeleton(hkaPredictiveCompressedAnimation* apArg1, void* apArg2)
+void hkaPredictiveCompressedAnimation_setSkeleton(hkaPredictiveCompressedAnimation* apArg1, void* skeleton)
 {
-    apArg1->m_skeleton = apArg2;
+    apArg1->m_skeleton = skeleton;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_setSkeleton
 
@@ -398,11 +398,11 @@ class hkaPredictiveCompressedAnimation : public hkaAnimation
 };
 
 // src: PC_PDB_2019 0x142016b40
-void hkaPredictiveCompressedAnimation::recoverChunkData(const DataChunk* chunks, int numChunks)
+void hkaPredictiveCompressedAnimation::recoverChunkData(const DataChunk* ch, int numChunks)
 {
-	chunks[1].getArray(m_compressedData);
-	chunks[2].getArray(m_intData);
-	chunks[3].getArray(m_floatData);
+	ch[1].getArray(m_compressedData);
+	ch[2].getArray(m_intData);
+	ch[3].getArray(m_floatData);
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_recoverChunkData
 
@@ -942,23 +942,23 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void* apArg2, TrackCompressionParams* apArg3)
+void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void* alloc, TrackCompressionParams* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x20);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x20);
     }
     if (((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x20)) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x20));
-        sub->m0 = apArg3->m0;
-        sub->m4 = apArg3->m4;
-        sub->m8 = apArg3->m8;
-        sub->mc = apArg3->mc;
-        sub->m10 = apArg3->m10;
-        sub->m14 = apArg3->m14;
-        sub->m18 = apArg3->m18;
-        sub->m1c = apArg3->m1c;
+        sub->m0 = t->m0;
+        sub->m4 = t->m4;
+        sub->m8 = t->m8;
+        sub->mc = t->mc;
+        sub->m10 = t->m10;
+        sub->m14 = t->m14;
+        sub->m18 = t->m18;
+        sub->m1c = t->m1c;
     }
     ++apArg1->m8;
 }
@@ -1004,7 +1004,7 @@ struct Object3
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, TrackCompressionParams* apArg2)
+void hkArray_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, TrackCompressionParams* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1013,14 +1013,14 @@ void hkArray_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, TrackComp
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 32) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 32);
-        sub->m0 = apArg2->m0;
-        sub->m4 = apArg2->m4;
-        sub->m8 = apArg2->m8;
-        sub->mc = apArg2->mc;
-        sub->m10 = apArg2->m10;
-        sub->m14 = apArg2->m14;
-        sub->m18 = apArg2->m18;
-        sub->m1c = apArg2->m1c;
+        sub->m0 = e->m0;
+        sub->m4 = e->m4;
+        sub->m8 = e->m8;
+        sub->mc = e->mc;
+        sub->m10 = e->m10;
+        sub->m14 = e->m14;
+        sub->m18 = e->m18;
+        sub->m1c = e->m1c;
     }
     ++apArg1->m8;
 }

@@ -233,24 +233,24 @@ public:
 };
 
 // src: PC_PDB_2019 0x1416dbfe0
-hkSimdFloat32 hknpContactSolverEvent::calculateToi(hknpWorld* world, const hkSimdFloat32& targetDistance) const
+hkSimdFloat32 hknpContactSolverEvent::calculateToi(hknpWorld* world, const hkSimdFloat32& maxExtraPenetration) const
 {
     hkcdManifold4 manifold;
     calculateContactPointPositions(world, &manifold);
-    hkVector4f predictedDistances;
-    predictCurrentContactPointDistances(world, manifold, &predictedDistances);
+    hkVector4f currentDist;
+    predictCurrentContactPointDistances(world, manifold, &currentDist);
 
     const int numPoints = hkMath::min2(manifold.m_numPoints, 4);
     const hkVector4f& startDistances = manifold.m_distances[0];
     hkVector4f numerator;
-    numerator.setSub(startDistances, targetDistance);
+    numerator.setSub(startDistances, maxExtraPenetration);
     hkVector4f zero;
     zero.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_0>());
     numerator.setMin(numerator, zero);
     numerator.setSub(startDistances, numerator);
 
     hkVector4f denominator;
-    denominator.setSub(startDistances, predictedDistances);
+    denominator.setSub(startDistances, currentDist);
     denominator.setMax(denominator, hkVector4f::getConstant<HK_QUADREAL_EPS>());
     hkVector4f impactTimes;
     impactTimes.setDiv(numerator, denominator);

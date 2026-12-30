@@ -73,10 +73,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTerminal_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSTerminal_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -89,10 +89,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTerminal_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSTerminal_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -162,11 +162,11 @@ void TESCondition_ctor(void* slot);
 void TESCondition_Copy(void* dst, void* src, int flag);
 
 // Initializes the object's slot from the source object's slot and returns the object.
-BodyTextItem* BGSTerminal_BodyTextItem_ctor(BodyTextItem* a, BodyTextItem* b)
+BodyTextItem* BGSTerminal_BodyTextItem_ctor(BodyTextItem* a, BodyTextItem* arSourceItem)
 {
     BSFixedStringCS_ctor_2(a);
     TESCondition_ctor(&a->p8);
-    TESCondition_Copy(&a->p8, &b->p8, 0);
+    TESCondition_Copy(&a->p8, &arSourceItem->p8, 0);
     return a;
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_ctor
@@ -313,11 +313,11 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult {
 extern void BGSTerminal_MenuItem_ClearExistingResult(void *storage);
 // src: reasoned — replaces the stored pointer and selects value kind one.
-uint8_t SetStoredPointerKindOne(void *storage, void *value) {
+uint8_t SetStoredPointerKindOne(void *storage, void *apTerminal) {
   BGSTerminal_MenuItem_ClearExistingResult(storage);
   uint8_t *data = static_cast<uint8_t *>(storage);
   uint8_t flags = data[0x22];
-  *reinterpret_cast<void **>(data + 0x10) = value;
+  *reinterpret_cast<void **>(data + 0x10) = apTerminal;
   flags = (flags & 0xC3) | 4;
   data[0x22] = flags;
   return flags;
@@ -328,11 +328,11 @@ uint8_t SetStoredPointerKindOne(void *storage, void *value) {
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_BGSNote {
 extern void BGSTerminal_MenuItem_ClearExistingResult(void *storage);
 // src: reasoned — replaces the stored pointer and selects value kind eight.
-uint8_t SetStoredPointerKindEight(void *storage, void *value) {
+uint8_t SetStoredPointerKindEight(void *storage, void *apHolotape) {
   BGSTerminal_MenuItem_ClearExistingResult(storage);
   uint8_t *data = static_cast<uint8_t *>(storage);
   uint8_t flags = data[0x22];
-  *reinterpret_cast<void **>(data + 0x10) = value;
+  *reinterpret_cast<void **>(data + 0x10) = apHolotape;
   flags = (flags & 0xC3) | 0x20;
   data[0x22] = flags;
   return flags;
@@ -378,11 +378,11 @@ struct MenuItem
     uint8_t mode : 2;
 };
 
-void MenuItem::BGSTerminal_MenuItem_LoadDisplayResultString(void* source)
+void MenuItem::BGSTerminal_MenuItem_LoadDisplayResultString(void* arFile)
 {
     void* block = BGSTerminal::operator new(sizeof(BGSTerminal));
     helper = block ? BGSLocalizedString_ctor((BGSTerminal*)block) : 0;
-    helper->BGSLocalizedString_LoadChunk(source);
+    helper->BGSLocalizedString_LoadChunk(arFile);
     flag2 = 0;
     hasHelper = 1;
     mode = 0;
@@ -653,9 +653,9 @@ void BGSTerminal::BGSTerminal_InitItemImpl()
     Entry* last = end();
     for (; it != last; ++it)
         TESCondition_InitItem(it->condition, this);
-    char local58[8];
-    int local50 = 0;
-    Functor functor = { this, local58, &local50 };
+    char itempint[8];
+    int iindex = 0;
+    Functor functor = { this, itempint, &iindex };
     BSTArray_ForEach_lambda_9ea1470d(table, &functor);
     SetDwordBitAt17CMask40000000((uint32_t*)this, true);
     SetDwordBitAt10Mask8((uint32_t*)this, true);
@@ -922,18 +922,18 @@ public:
     bool Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* activator, TESBoundObject* object, int count);
 };
 
-bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* activator, TESBoundObject* object, int count)
+bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Activate* apActionRef, TESBoundObject* apObjectToGet, int aiCount)
 {
-    if (!activator)
+    if (!apActionRef)
         return false;
 
     bool result = true;
-    REFR_LOCK* entry = TESObjectREFR_GetLock(target);
-    ExtraLock* holder = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(target);
-    uint32_t unused = 0;
-    bool isPlayer = activator == TESObjectREFR_pPlayerRefr;
+    REFR_LOCK* entry = TESObjectREFR_GetLock(apItemActivated);
+    ExtraLock* holder = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
+    uint32_t eUseItem = 0;
+    bool isPlayer = apActionRef == TESObjectREFR_pPlayerRefr;
 
-    if (activator->flags134 & 0xc0000)
+    if (apActionRef->flags134 & 0xc0000)
     {
         if (isPlayer)
         {
@@ -941,18 +941,18 @@ bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* ac
             SitWaitMenu_OnExitFurniture();
             ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer_2->lists;
             ObjectRefHandle handle(lists ? ObjectRefHandle(lists->GetHandle_AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
-            TESObjectREFR* refOut = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, refOut);
-            TESObjectREFR* ref = refOut;
+            TESObjectREFR* spoccupiedFurniture = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spoccupiedFurniture);
+            TESObjectREFR* ref = spoccupiedFurniture;
             if (ref)
             {
                 PlayerCamera_StartFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ref);
                 ref->handleRef.DecRef();
             }
         }
-        activator->Notify();
+        apActionRef->Notify();
     }
-    else if (BGSTerminal_IsTerminalRefInUse(target))
+    else if (BGSTerminal_IsTerminalRefInUse(apItemActivated))
     {
         if (isPlayer)
             SendHUDMessage_ShowHUDMessage(sObjectInUse_uValue_str, 0, true, true);
@@ -961,26 +961,26 @@ bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* ac
     else
     {
         if (isPlayer)
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(activator->process, activator, 7, 0x78, target, 0, false, false, false, false);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActionRef->process, apActionRef, 7, 0x78, apItemActivated, 0, false, false, false, false);
 
-        if (entry && (entry->cFlags & 1) && (isPlayer || !TESObjectREFR_IsAnOwner(target, activator, true, 0)))
+        if (entry && (entry->cFlags & 1) && (isPlayer || !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0)))
         {
-            int state = BGSTerminal_GetHackDifficultyLockLevel(this, target);
+            int state = BGSTerminal_GetHackDifficultyLockLevel(this, apItemActivated);
             bool known;
             uint32_t tmp;
             PlayerData_BGSTerminal_Activate* data;
-            if (isPlayer && (data = pPlayer_2)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(target, &tmp)))
+            if (isPlayer && (data = pPlayer_2)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(apItemActivated, &tmp)))
                 known = true;
             else
                 known = false;
             bool blocked = (unsigned)(state - 4) <= 1 || known;
 
-            if (state != 5 && entry->pKey && Actor_HasObjects(activator, entry->pKey, 0, 1, 0, &unused))
+            if (state != 5 && entry->pKey && Actor_HasObjects(apActionRef, entry->pKey, 0, 1, 0, &eUseItem))
             {
                 if (holder)
                 {
                     REFR_LOCK_SetLocked(holder->pLock, 0);
-                    TESObjectREFR_AddLockChange(target);
+                    TESObjectREFR_AddLockChange(apItemActivated);
                 }
             }
             else if (blocked)
@@ -989,17 +989,17 @@ bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* ac
                 {
                     if (state != 5)
                     {
-                        FixedStringBuffer260 text;
+                        FixedStringBuffer260 message;
                         if (known)
-                            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&text, sTerminalLockout_uValue_str, 0);
+                            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalLockout_uValue_str, 0);
                         else if (entry->pKey)
                         {
                             const char* format = sHackingKeyOnly_uValue_str;
-                            FormatFixedString260(&text, format, entry->pKey->name.GetName());
+                            FormatFixedString260(&message, format, entry->pKey->name.GetName());
                         }
                         else if (state == 4)
-                            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&text, sTerminalPasswordRequired_uValue_str, 0);
-                        SendHUDMessage_ShowHUDMessage(text.c_str(), 0, true, true);
+                            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalPasswordRequired_uValue_str, 0);
+                        SendHUDMessage_ShowHUDMessage(message.c_str(), 0, true, true);
                     }
                     result = false;
                 }
@@ -1011,15 +1011,15 @@ bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* ac
             }
         }
 
-        uint32_t mode = 1;
-        if (isPlayer && target && TESObjectREFR_GetHasOwner(target) && !TESObjectREFR_IsAnOwner(target, activator, true, 0) &&
-            ProcessLists_RequestHighestDetectionLevelAgainstActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, &mode) > 0)
+        uint32_t uiLOSCount = 1;
+        if (isPlayer && apItemActivated && TESObjectREFR_GetHasOwner(apItemActivated) && !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0) &&
+            ProcessLists_RequestHighestDetectionLevelAgainstActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, &uiLOSCount) > 0)
         {
-            Actor_TrespassAlarm(activator, target, TESObjectREFR_GetOwner(target), -1);
+            Actor_TrespassAlarm(apActionRef, apItemActivated, TESObjectREFR_GetOwner(apItemActivated), -1);
         }
 
         if (result)
-            TESFurniture_Activate(this, target, activator, object, count);
+            TESFurniture_Activate(this, apItemActivated, apActionRef, apObjectToGet, aiCount);
     }
     return result;
 }
@@ -1034,12 +1034,12 @@ Object* TESObjectREFR_GetLinkedRef(Object* reference, Object2* keyword);
 bool TESObjectREFR_IsFurniture(Object* reference);
 bool TESObjectREFR_HasFreeMarker(Object* reference, bool flag);
 
-bool BGSTerminal_IsTerminalRefInUse(Object* reference)
+bool BGSTerminal_IsTerminalRefInUse(Object* apRef)
 {
     bool result = false;
-    if (reference != 0)
+    if (apRef != 0)
     {
-        Object* linked = TESObjectREFR_GetLinkedRef(reference, 0);
+        Object* linked = TESObjectREFR_GetLinkedRef(apRef, 0);
         if (linked != 0 && TESObjectREFR_IsFurniture(linked))
         {
             bool keep = TESObjectREFR_HasFreeMarker(linked, true);
@@ -1117,11 +1117,11 @@ struct Object
 
 int TESForm_GetFormComponentFromForm(Object*, int, int);
 
-int GetComponentsTERM(Object* apArg1, int apArg2)
+int GetComponentsTERM(Object* apForm, int auiType)
 {
-    if ((apArg1 != 0 && apArg1->m1a == 0x37) && apArg2 != 0x43534443)
+    if ((apForm != 0 && apForm->m1a == 0x37) && auiType != 0x43534443)
     {
-        return TESForm_GetFormComponentFromForm(apArg1, 0x2a, apArg2);
+        return TESForm_GetFormComponentFromForm(apForm, 0x2a, auiType);
     }
     return 0;
 }
@@ -1145,9 +1145,9 @@ struct Holder {
 void TESCondition_InitItem(Member* member, Item* item);
 
 // Hands the captured item to the holder's member; always continues.
-int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, Holder* holder)
+int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, Holder* arItem)
 {
-    TESCondition_InitItem(&holder->member, *item);
+    TESCondition_InitItem(&arItem->member, *item);
     return 1;
 }
 }   // namespace ns_BGSTerminal_lambda_e5e91d2c_operator_call
@@ -1184,10 +1184,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTerminal_lambda_48f3c31a_operator_call(const uint32_t& key, void* const& item)
+bool BGSTerminal_lambda_48f3c31a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1200,10 +1200,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTerminal_lambda_22ab5b39_operator_call(const uint32_t& key, void* const& item)
+bool BGSTerminal_lambda_22ab5b39_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1216,10 +1216,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTerminal_lambda_b93449dd_operator_call(void* context, ManagedObject* const& object)
+bool BGSTerminal_lambda_b93449dd_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1236,10 +1236,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTerminal_lambda_b93449dd_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTerminal_lambda_b93449dd_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1254,9 +1254,9 @@ namespace ns_BGSTerminal_lambda_b1b2bf98_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSTerminal_lambda_b1b2bf98_operator_call(void*, void* entry)
+bool BGSTerminal_lambda_b1b2bf98_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTerminal_lambda_b1b2bf98_operator_call
@@ -1267,9 +1267,9 @@ namespace ns_BGSTerminal_lambda_b1b2bf98_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTerminal_lambda_b1b2bf98_helper_func_cdecl(void** handle)
+bool BGSTerminal_lambda_b1b2bf98_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTerminal_lambda_b1b2bf98_helper_func_cdecl
@@ -1279,12 +1279,12 @@ namespace ns_BGSTerminal_lambda_328fe0ad_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -1315,10 +1315,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSTerminal_lambda_9849c5b5_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSTerminal_lambda_9849c5b5_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSTerminal_lambda_9849c5b5_operator_call
@@ -1427,18 +1427,18 @@ struct BGSTerminal_MenuItemArray
 };
 
 // Resolves the submenu or note form ID of every menu item, then the item's conditions, counting the items.
-uint32_t BSTArray_ForEach_lambda_9ea1470d(BGSTerminal_MenuItemArray& aItems, MenuItemInitContext& aContext)
+uint32_t BSTArray_ForEach_lambda_9ea1470d(BGSTerminal_MenuItemArray& aItems, MenuItemInitContext& functor)
 {
     BGSTerminal::MenuItem* item = aItems.begin();
     BGSTerminal::MenuItem* last = aItems.end();
     for (; item != last; ++item) {
-        if (!(item->flags & 4) || TESForm::InitItemT(item->submenu, *aContext.formID, aContext.owner)) {
+        if (!(item->flags & 4) || TESForm::InitItemT(item->submenu, *functor.formID, functor.owner)) {
             if (item->flags & 0x20) {
-                TESForm::InitItemT(item->note, *aContext.formID, aContext.owner);
+                TESForm::InitItemT(item->note, *functor.formID, functor.owner);
             }
         }
-        item->conditions.InitItem(aContext.owner);
-        ++*aContext.count;
+        item->conditions.InitItem(functor.owner);
+        ++*functor.count;
     }
     return 1;
 }
@@ -1461,7 +1461,7 @@ struct ElementArray
 
 void TESCondition_InitItem(void* field, void* value);
 
-uint32_t BSTArray_ForEach_lambda_e5e91d2c(ElementArray* array, void* const* source)
+uint32_t BSTArray_ForEach_lambda_e5e91d2c(ElementArray* array, void* const* functor)
 {
     uint32_t count = array->count;
     Element* last = 0;
@@ -1472,7 +1472,7 @@ uint32_t BSTArray_ForEach_lambda_e5e91d2c(ElementArray* array, void* const* sour
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)
-        TESCondition_InitItem(element->unknown008, *source);
+        TESCondition_InitItem(element->unknown008, *functor);
     return 1;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e5e91d2c
@@ -1500,15 +1500,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(FormReference<BGSNote>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(FormReference<BGSNote>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSNote*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSNote*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1767,9 +1767,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSNote.
-BGSNote* TESForm_DefaultFormIDResolver_BGSNote_operator_call(Context* context, const uint32_t* formID)
+BGSNote* TESForm_DefaultFormIDResolver_BGSNote_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSNote*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSNote*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSNote_operator_call
 
@@ -2248,11 +2248,11 @@ static inline void InitSlot(Slot* e)
     e->kind = 4;
     e->handle = 0;
 }
-void BSTArray_ConstructDefaultItems_BGSTerminal(SlotTable* self, uint32_t first, uint32_t count)
+void BSTArray_ConstructDefaultItems_BGSTerminal(SlotTable* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* e = self->slots + first;
-    if (count) {
-        size_t n = count;
+    Slot* e = self->slots + aiStartIndex;
+    if (aiCount) {
+        size_t n = aiCount;
         do {
             if (e)
                 InitSlot(e);
@@ -2307,7 +2307,7 @@ namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_DestructIte
 struct KeyValuePair { void* key; void* value; };
 void TESCondition_dtor(void* value); void BSFixedStringCS_dtor(void* key);
 struct KeyValuePairArray { KeyValuePair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void KeyValuePairArray::DestroyRange(uint32_t index, uint32_t count) { KeyValuePair* p = data + index; for (uint32_t i = 0; i < count; i++) { TESCondition_dtor(&p[i].value); BSFixedStringCS_dtor(&p[i].key); } }
+void KeyValuePairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { KeyValuePair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { TESCondition_dtor(&p[i].value); BSFixedStringCS_dtor(&p[i].key); } }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1403097d0
@@ -2330,10 +2330,10 @@ struct ElementTable
     Element40* items;
 };
 
-void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t index, uint32_t count)
+void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element40* item = &table->items[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element40* item = &table->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BGSTerminal_MenuItem_ClearExistingResult(item);
         TESCondition_dtor(&item->unk18);
@@ -2642,11 +2642,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize
 
@@ -2661,11 +2661,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize
 

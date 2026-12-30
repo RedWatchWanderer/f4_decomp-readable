@@ -52,13 +52,13 @@ struct Temp
 	uint64_t unk28;  // 28
 };
 
-void hclConvexGeometryShape_createConvexGeometry_hkArray(void* a_source, void* a_arg, void* a_target, bool a_flag)
+void hclConvexGeometryShape_createConvexGeometry_hkArray(void* stridedVertsIn, void* convexGeometryOut, void* planeEquationsOut, bool offlineProcess)
 {
-	Temp temp;
-	temp.hkgpConvexHull_ctor();
-	temp.createConvexGeometry(a_source, a_arg, a_flag);
-	temp.hkgpConvexHull_fetchPlanes(a_target);
-	temp.hkgpConvexHull_dtor();
+	Temp hull;
+	hull.hkgpConvexHull_ctor();
+	hull.createConvexGeometry(stridedVertsIn, convexGeometryOut, offlineProcess);
+	hull.hkgpConvexHull_fetchPlanes(planeEquationsOut);
+	hull.hkgpConvexHull_dtor();
 }
 }   // namespace ns_hclConvexGeometryShape_createConvexGeometry_hkArray
 
@@ -80,12 +80,12 @@ struct hclShapeBufferStorage
 void hkString_memCpy(hclShapeBufferStorage* out, void* src, uint32_t size) throw();
 void hkTransformf_setInverse(void* dst, const hkTransformf* m) throw();
 
-hclShapeBufferStorage* hclConvexGeometryShape_createTransformedShape(void* src, const hkTransformf* m, hclShapeBufferStorage* out)
+hclShapeBufferStorage* hclConvexGeometryShape_createTransformedShape(void* src, const hkTransformf* transform, hclShapeBufferStorage* buffer)
 {
-    hkString_memCpy(out, src, 0x120);
-    out->m = *m;
-    hkTransformf_setInverse(out->sub, m);
-    return out;
+    hkString_memCpy(buffer, src, 0x120);
+    buffer->m = *transform;
+    hkTransformf_setInverse(buffer->sub, transform);
+    return buffer;
 }
 }   // namespace ns_hclConvexGeometryShape_createTransformedShape
 

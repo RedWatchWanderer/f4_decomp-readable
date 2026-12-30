@@ -41,19 +41,19 @@ void s_convertFileNameToNative(Data* data);
 void* hkStdioStreamReader_open(void* ptr);
 Object* hkFileSystem_handleFlags(Context* context, void* allocated, uint32_t flags);
 
-Container* hkWin32FileSystem_openReader(Context* context, Container* container, void* source, uint32_t flags)
+Container* hkWin32FileSystem_openReader(Context* context, Container* container, void* name, uint32_t flags)
 {
-    Data data;
-    hkStringBuf_ctor_char(&data, source);
-    s_convertFileNameToNative(&data);
-    Object* object = hkFileSystem_handleFlags(context, hkStdioStreamReader_open(data.payload), flags & 0xFFFFFFFEu);
-    int32_t code = data.code;
-    data.unk08 = 0;
+    Data sb;
+    hkStringBuf_ctor_char(&sb, name);
+    s_convertFileNameToNative(&sb);
+    Object* object = hkFileSystem_handleFlags(context, hkStdioStreamReader_open(sb.payload), flags & 0xFFFFFFFEu);
+    int32_t code = sb.code;
+    sb.unk08 = 0;
     container->object = object;
     if (code >= 0)
     {
         Manager* manager = &hkContainerTempAllocator_s_alloc;
-        manager->unk20(data.payload, static_cast<uint32_t>(code) & 0x3fffffffu);
+        manager->unk20(sb.payload, static_cast<uint32_t>(code) & 0x3fffffffu);
     }
     return container;
 }
@@ -166,11 +166,11 @@ Object* hkUtf8_WideFromUtf8_ctor(void*, void*);
 
 int hkWin32FileSystem_mkdir()
 {
-    StackObj30 tmp;
+    StackObj30 sb;
     StackObj20 tmp2;
-    hkStringBuf_ctor_char(&tmp);
-    s_convertFileNameToNative(&tmp);
-    Object* result3 = hkUtf8_WideFromUtf8_ctor(&tmp2, tmp.m0);
+    hkStringBuf_ctor_char(&sb);
+    s_convertFileNameToNative(&sb);
+    Object* result3 = hkUtf8_WideFromUtf8_ctor(&tmp2, sb.m0);
     int result4 = CreateDirectoryW(result3->m0, 0) == 0;
     tmp2.m8 = 0;
     if (tmp2.mc >= 0)
@@ -179,10 +179,10 @@ int hkWin32FileSystem_mkdir()
     }
     tmp2.m0 = 0;
     tmp2.mc = 0x80000000;
-    tmp.m8 = 0;
-    if (tmp.mc >= 0)
+    sb.m8 = 0;
+    if (sb.mc >= 0)
     {
-        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(tmp.m0, tmp.mc & 0x3fffffff);
+        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(sb.m0, sb.mc & 0x3fffffff);
     }
     return result4;
 }
@@ -220,7 +220,7 @@ struct Win32Impl {
 
 void hkStringPtr_ctor_char(void* dest, const void* source);
 
-void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void* source1, const void* source2)
+void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void* top, const void* wildcard)
 {
     ThreadContext* context = (ThreadContext*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)context->allocator;
@@ -231,8 +231,8 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
         impl->status = 0xffff0001;
         impl->vtable = (void*)&Win32Impl_vftable;
         impl->owner = owner;
-        hkStringPtr_ctor_char(&impl->unk18, source1);
-        hkStringPtr_ctor_char(&impl->unk20, source2);
+        hkStringPtr_ctor_char(&impl->unk18, top);
+        hkStringPtr_ctor_char(&impl->unk20, wildcard);
         impl->unk28 = 0;
         *out = impl;
     }
@@ -468,10 +468,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkFileSystem_Iterator_Impl_operator_new(unsigned long long value)
+void hkFileSystem_Iterator_Impl_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkFileSystem_Iterator_Impl_operator_new
 
@@ -546,11 +546,11 @@ struct Array
     void hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* allocator)
+void Array::hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator->ReturnMemory(data, (capacity & 0x3fffffff) * 2);
+        alloc->ReturnMemory(data, (capacity & 0x3fffffff) * 2);
     data = 0;
     capacity = 0x80000000;
 }

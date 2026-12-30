@@ -21,12 +21,12 @@ struct Object
 
 extern unsigned char hclPlaneShape_vftable[];
 
-void finishLoadedObjecthclPlaneShape(Object* apArg1)
+void finishLoadedObjecthclPlaneShape(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 1;
-        apArg1->m0 = hclPlaneShape_vftable;
+        p->m10 = 1;
+        p->m0 = hclPlaneShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclPlaneShape
@@ -42,9 +42,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclPlaneShape(Object* apArg1)
+void cleanupLoadedObjecthclPlaneShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclPlaneShape
 
@@ -168,23 +168,23 @@ struct hclPlaneShape
     __m128 unknown020;
 };
 
-void hclPlaneShape_getClosestPointVirtual(const hclPlaneShape* object, const __m128* point, void* contextA, void* contextB, float* projected, float* normal, float* distance)
+void hclPlaneShape_getClosestPointVirtual(const hclPlaneShape* object, const __m128* localPos, void* particleRadius, void* particleIndex, float* pointOnSurface, float* normal, float* signedDistance)
 {
-    __m128 product = _mm_mul_ps(*point, object->unknown020);
+    __m128 product = _mm_mul_ps(*localPos, object->unknown020);
     __m128 unpacked = _mm_unpackhi_ps(product, object->unknown020);
     __m128 partial = _mm_shuffle_ps(product, unpacked, 0xc4);
     __m128 swapped = _mm_shuffle_ps(partial, partial, 0x4e);
     __m128 pairSum = _mm_add_ps(swapped, partial);
     __m128 pairs = _mm_shuffle_ps(pairSum, pairSum, 0xb1);
     __m128 dot = _mm_add_ps(pairs, pairSum);
-    _mm_store_ps(distance, dot);
+    _mm_store_ps(signedDistance, dot);
     __m128 plane = object->unknown020;
     __m128 zero = _mm_setzero_ps();
     _mm_store_ps(normal, plane);
-    __m128 negated = _mm_sub_ps(zero, _mm_load_ps(distance));
+    __m128 negated = _mm_sub_ps(zero, _mm_load_ps(signedDistance));
     __m128 scaled = _mm_mul_ps(negated, plane);
-    __m128 result = _mm_add_ps(scaled, *point);
-    _mm_store_ps(projected, result);
+    __m128 result = _mm_add_ps(scaled, *localPos);
+    _mm_store_ps(pointOnSurface, result);
 }
 }   // namespace ns_hclPlaneShape_getClosestPointVirtual
 

@@ -137,10 +137,10 @@ struct BSFlattenedBoneTree {
     void BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* delta);
 };
 
-void BSFlattenedBoneTree::BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* delta) {
+void BSFlattenedBoneTree::BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* arTrans) {
     for (int i = 0; i < iBoneCount; ++i) {
         FlattenedBone* e = &pBoneA[i];
-        e->World_m_Translate.Add(delta);
+        e->World_m_Translate.Add(arTrans);
     }
 }
 }   // namespace ns_BSFlattenedBoneTree_AdjustBonesWorldTranslate
@@ -344,10 +344,10 @@ struct BSTEventSinkActorEquipManagerEvent_EventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkActorEquipManagerEvent_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkActorEquipManagerEvent_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -365,10 +365,10 @@ struct BSTEventSinkMainStatus_StageEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMainStatus_StageEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkMainStatus_StageEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -386,10 +386,10 @@ struct BSTEventSinkInputEnableLayerDestroyedEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkInputEnableLayerDestroyedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkInputEnableLayerDestroyedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -407,10 +407,10 @@ struct BSTEventSinkOtherEventEnabledEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkOtherEventEnabledEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkOtherEventEnabledEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -428,10 +428,10 @@ struct BSTEventSinkUserEventEnabledEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkUserEventEnabledEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkUserEventEnabledEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -449,10 +449,10 @@ struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array : BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
+void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -493,7 +493,7 @@ struct SmallArray : public SmallAllocator, public BSTArrayBase
 };
 
 template <class T>
-void SmallArray<T>::BSTArray_Clear_MovementControllerActiveSetDescription_Description(bool freeStorage)
+void SmallArray<T>::BSTArray_Clear_MovementControllerActiveSetDescription_Description(bool abFreeMemory)
 {
 	if (data())
 	{
@@ -501,7 +501,7 @@ void SmallArray<T>::BSTArray_Clear_MovementControllerActiveSetDescription_Descri
 		T* items = data();
 		for (uint32_t i = 0; i < count; ++i)
 			items[i].~T();
-		if (freeStorage)
+		if (abFreeMemory)
 			BSTSmallArrayHeapAllocatorCore_Deallocate(this);
 		size = 0;
 	}
@@ -533,12 +533,12 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Destroys all array elements via BSFixedStringCS_dtor and optionally frees the buffer.
 // src: reasoned name
-void ElementArray::ClearElements(bool dealloc) {
+void ElementArray::ClearElements(bool abFreeMemory) {
     if (data) {
         if (size) {
             DestroyItems((Elem*)data, size);
         }
-        if (dealloc) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -556,10 +556,10 @@ struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Explosion_Manager_TransientRefDataArray::Clear(bool freeMemory)
+void Explosion_Manager_TransientRefDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -577,10 +577,10 @@ struct BSPointerHandleExplosionBSUntypedPointerHandle215Array : BSTArrayHeapAllo
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleExplosionBSUntypedPointerHandle215Array::Clear(bool freeMemory)
+void BSPointerHandleExplosionBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -603,10 +603,10 @@ public:
     void BSTArray_Clear_BSTPoint2(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTPoint2(bool enable)
+void NiCamera::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -693,14 +693,14 @@ struct SmallArr {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void SmallArr::ClearElements(bool freeMem) {
+void SmallArr::ClearElements(bool abFreeMemory) {
     if (Data()) {
         uint32_t n = size;
         Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         }
         size = 0;
@@ -722,7 +722,7 @@ struct SmallArray
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool freeMemory) throw();
 };
 
-void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool freeMemory) throw()
+void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool abFreeMemory) throw()
 {
     uint32_t local = flags >> 31;
     BSFixedString_dtor_* first = local ? (BSFixedString_dtor_*)&storage : storage;
@@ -732,7 +732,7 @@ void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool
         BSFixedString_dtor_* it = local ? (BSFixedString_dtor_*)&storage : storage;
         for (uint32_t i = 0; i < count; ++i)
             it[i].~BSFixedString_dtor_();
-        if (freeMemory)
+        if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate();
         size = 0;
     }
@@ -781,10 +781,10 @@ struct BSInputEnableManager_EnableLayerArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSInputEnableManager_EnableLayerArray::Clear(bool freeMemory)
+void BSInputEnableManager_EnableLayerArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -914,27 +914,27 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_Clear_float_TESObjectREFR(BlockList* list, bool release)
+void BSTObjectArena_Clear_float_TESObjectREFR(BlockList* list, bool abFreeMemory)
 {
     if (list->count != 0) {
         do {
             Block* block = list->head;
             list->cursor += 1;
             if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
+                DiscardBlock(list, block, block->next, abFreeMemory);
             --list->count;
         } while (list->count != 0);
     }
     if (list->head != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, release);
+            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
         } while (list->head != 0);
     }
     list->current = 0;
     list->field_28 = 0;
     list->cursor = 0;
     list->headSlot = &list->head;
-    if (release) {
+    if (abFreeMemory) {
         while (list->freeList != 0) {
             Block* next = list->freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
@@ -989,26 +989,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSPointerHandle_Actor(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_BSPointerHandle_Actor(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 32) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -1113,7 +1113,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BSTTuple_float(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_BSTTuple_float(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -1130,7 +1130,7 @@ void SlotPool::BSTObjectArena_ClearFront_BSTTuple_float(bool releaseBlock)
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -1166,7 +1166,7 @@ struct ChunkQueue {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 // src: reasoned name
-void ChunkQueue_PopFrontItem(ChunkQueue* q, bool freePages)
+void ChunkQueue_PopFrontItem(ChunkQueue* q, bool abFreeMemory)
 {
     q->curItem += 1;
     Page* cur = q->head;
@@ -1180,7 +1180,7 @@ void ChunkQueue_PopFrontItem(ChunkQueue* q, bool freePages)
         } else {
             q->curItem = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(q, cur);
         } else {
             cur->next = q->freeList;
@@ -1438,10 +1438,10 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 }
 
-extern "C" void BSTSingletonSDMOpStaticBuffer_ActorEquipManager_Destroy(void* self)
+extern "C" void BSTSingletonSDMOpStaticBuffer_ActorEquipManager_Destroy(void* apPtr)
 {
 
-    BSTEventSource_ActorEquipManagerEvent_Event_dtor((uint8_t*)self + 8);
+    BSTEventSource_ActorEquipManagerEvent_Event_dtor((uint8_t*)apPtr + 8);
     BSTSingletonSDMBase_pinstanceS_ActorEquipManager = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_ActorEquipManager_Destroy
@@ -1477,8 +1477,8 @@ struct BGSSceneFillerSingleton {
     SubObj SceneFillers;                      // 0x08
 };
 
-void BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy(BGSSceneFillerSingleton* pool) {
-    SubObj* s = &pool->SceneFillers;
+void BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy(BGSSceneFillerSingleton* apPtr) {
+    SubObj* s = &apPtr->SceneFillers;
     if (s->alloc.data != nullptr) {
         s->alloc.Deallocate();
         s->lock = 0;
@@ -1497,10 +1497,10 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
 }
 
-extern "C" void BSTSingletonSDMOpStaticBuffer_LooksMenuEventHelper_Destroy(void* self)
+extern "C" void BSTSingletonSDMOpStaticBuffer_LooksMenuEventHelper_Destroy(void* apPtr)
 {
 
-    BSTEventSource_LooksMenuEvent_dtor((uint8_t*)self + 8);
+    BSTEventSource_LooksMenuEvent_dtor((uint8_t*)apPtr + 8);
     BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_LooksMenuEventHelper_Destroy
@@ -1530,9 +1530,9 @@ struct Manager {
 };
 
 // Releases the object's array and clears the global.  src: reasoned name
-void BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy(Manager* self)
+void BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy(Manager* apPtr)
 {
-    PointerArray* array = &self->listData;
+    PointerArray* array = &apPtr->listData;
     if (array->allocator.data) {
         array->allocator.Deallocate();
         array->size = 0;
@@ -1578,9 +1578,9 @@ struct Manager
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
-void BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy(Manager* registry)
+void BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy(Manager* apPtr)
 {
-    registry->~Manager();
+    apPtr->~Manager();
     BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy
@@ -1614,10 +1614,10 @@ extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 void BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(SubtitleDisplayEventSource* events);
 void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(SubtitleArray* subtitles);
 
-void BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy(SubtitleManager* manager)
+void BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy(SubtitleManager* apPtr)
 {
-    BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&manager->displayEvents);
-    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&manager->subtitles);
+    BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&apPtr->displayEvents);
+    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apPtr->subtitles);
     BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy
@@ -1758,10 +1758,10 @@ struct EntryArray
 };
 
 // Destroys the names of count entries from the start index.
-void EntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems(uint32_t start, uint32_t count)
+void EntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &data[start];
-    for (uint32_t i = 0; i < count; ++i, ++entry)
+    Entry* entry = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++entry)
     {
         BSFixedStringCS_dtor(entry->name);
     }
@@ -1828,17 +1828,17 @@ public:
     void* heapBlock;
 };
 
-void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems(uint32_t first, uint32_t count)
+void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
     BSFixedString* base = (capacity & 0x80000000u) != 0
         ? (BSFixedString*)((char*)this + 8)
         : (BSFixedString*)heapBlock;
 
-    uint64_t index = first;
+    uint64_t index = aiStartIndex;
     BSFixedString* item = &base[index];
-    if (count != 0)
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             BSFixedString_dtor(item);
@@ -1861,17 +1861,17 @@ public:
     void* heapBlock;
 };
 
-void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems(uint32_t first, uint32_t count)
+void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
     BSFixedString* base = (capacity & 0x80000000u) != 0
         ? (BSFixedString*)((char*)this + 8)
         : (BSFixedString*)heapBlock;
 
-    uint64_t index = first;
+    uint64_t index = aiStartIndex;
     BSFixedString* item = &base[index];
-    if (count != 0)
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             BSFixedString_dtor(item);
@@ -1978,11 +1978,11 @@ public:
 // src: RTTI (vtable slot 6 of BSTCommonScrapHeapMessageQueue<BSPackedTask>); DoTryPop is a reasoned name, the
 // non-locking pop that TryPop forwards to.
 template <>
-bool BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop(BSPackedTask& message)
+bool BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop(BSPackedTask& aMessage)
 {
     BSPackedTaskNode* node = head;
     if (node) {
-        message = node->value;
+        aMessage = node->value;
         head = node->next;
         scrapHeap->Deallocate(node);
         return true;
@@ -2021,14 +2021,14 @@ struct Node {
     uint8_t data[0x80];
 };
 
-extern "C" bool BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush(Cls* self, const void* src)
+extern "C" bool BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush(Cls* self, const void* aMessage)
 {
     Node* node = static_cast<Node*>(ScrapHeap_Allocate(self->unk10, 0x88, 8));
     if (node != nullptr) {
         node->next = nullptr;
         memset_2(node->data, 0, 0x80);
     }
-    memcpy(node->data, src, 0x80);
+    memcpy(node->data, aMessage, 0x80);
     if (self->unk18 == nullptr) {
         self->unk20 = &self->unk18;
     }
@@ -4441,9 +4441,9 @@ public:
 // Steps the enumerator to its end, discarding every item.
 void BSPackedTaskQueue::BSPackedTaskQueue_Kill()
 {
-    char item[0x80];
-    memset(item, 0, sizeof(item));
-    while (Next(item)) {
+    char task[0x80];
+    memset(task, 0, sizeof(task));
+    while (Next(task)) {
     }
 }
 }   // namespace ns_BSPackedTaskQueue_Kill
@@ -7168,9 +7168,9 @@ struct BSTEventSinkBGSFootstepEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSFootstepEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSFootstepEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSFootstepEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSFootstepEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -7184,9 +7184,9 @@ struct BSTEventSinkMainStatus_StageEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMainStatus_StageEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkMainStatus_StageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkMainStatus_StageEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMainStatus_StageEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_MainStatus
 
@@ -7316,7 +7316,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7330,7 +7330,7 @@ void Unknown::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const Unknow
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7458,7 +7458,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7472,7 +7472,7 @@ void Unknown::BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7600,7 +7600,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7614,7 +7614,7 @@ void Unknown::BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7742,7 +7742,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7756,7 +7756,7 @@ void Unknown::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7779,7 +7779,7 @@ namespace ns_BSTCommonMessageQueue_BSPackedTask_Pop {
 struct LockedCaller;
 typedef bool (*LocalFn)(LockedCaller* self, void* arg);
 struct LockedCaller { LocalFn* vtable; volatile long lock; bool CallLocked(void* arg); };
-bool LockedCaller::CallLocked(void* arg) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool r = vtable[6](this, arg); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return r; }
+bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool r = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return r; }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_Pop
 
 // @f4 0x140d516d0
@@ -7871,10 +7871,10 @@ public:
     virtual uint32_t ProcessEvent(const PositionPlayerEvent* event);
 };
 
-uint32_t MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* event)
+uint32_t MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* arEvent)
 {
     ScopedMemoryContext scope(0x47);
-    if (event->eType == 3)
+    if (arEvent->eType == 3)
         MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, 1);
     return 0;
 }
@@ -8428,10 +8428,10 @@ public:
 };
 
 template <class T>
-bool BSTCommonMessageQueue<T>::Push(const T& message)
+bool BSTCommonMessageQueue<T>::Push(const T& aMessage)
 {
     LockWord(queueLock);
-    bool pushed = DoTryPush(message);
+    bool pushed = DoTryPush(aMessage);
     UnlockWord(queueLock);
     return pushed;
 }
@@ -8576,15 +8576,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSFootstepEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSFootstepEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -8592,14 +8592,14 @@ void BSTEventSource_BGSFootstepEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -8607,11 +8607,11 @@ void BSTEventSource_BGSFootstepEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -8656,15 +8656,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_MainStatus_StageEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_MainStatus_StageEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -8672,14 +8672,14 @@ void BSTEventSource_MainStatus_StageEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -8687,11 +8687,11 @@ void BSTEventSource_MainStatus_StageEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -8736,15 +8736,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -8752,14 +8752,14 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(Ev
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -8767,11 +8767,11 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(Ev
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -8780,35 +8780,35 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(Ev
 
 // @f4 0x140d52cf0
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140d52d50
 namespace ns_BSTArray_RemoveFast_MainStatus {
-void BSTArray_RemoveFast_MainStatus(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_MainStatus(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_MainStatus
 
@@ -8817,7 +8817,7 @@ namespace ns_BSTObjectArena_RemoveHeadPage_float_BSPointerHandle {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_float_BSPointerHandle(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_float_BSPointerHandle(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -8832,7 +8832,7 @@ void BSTObjectArena_RemoveHeadPage_float_BSPointerHandle(NodeQueue* queue, bool 
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -8868,7 +8868,7 @@ struct Object
 
 void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_BSPointerHandle_Actor(Object* object, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_BSPointerHandle_Actor(Object* object, bool abFreeMemory)
 {
     Node** headLink = &object->head;
     Node* head = *headLink;
@@ -8884,7 +8884,7 @@ void BSTObjectArena_RemoveHeadPage_BSPointerHandle_Actor(Object* object, bool re
     {
         object->unknown030 = parent;
     }
-    if (removeNow)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, head);
         *headLink = parent;
@@ -9114,12 +9114,12 @@ public:
 void PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet()
 {
     IdArray* array = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor functor;
+    PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor switchToLoadedSet;
     bool keepGoing = true;
     for (uint32_t i = 0; i < array->size && keepGoing; ++i)
     {
         uint32_t id = array->data[i];
-        keepGoing = functor(&id);
+        keepGoing = switchToLoadedSet(&id);
     }
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet
@@ -9284,14 +9284,14 @@ struct MessageQueue
     bool BSTCommonMessageQueue_BSPackedTask_TryPush(BSPackedTask& task);
 };
 
-bool MessageQueue::BSTCommonMessageQueue_BSPackedTask_TryPush(BSPackedTask& task)
+bool MessageQueue::BSTCommonMessageQueue_BSPackedTask_TryPush(BSPackedTask& aMessage)
 {
     bool result = false;
     bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     if (locked)
     {
         _mm_mfence();
-        result = DoTryPop(task);
+        result = DoTryPop(aMessage);
         _mm_mfence();
         _InterlockedCompareExchange(&lock, 0, 1);
     }
@@ -9374,25 +9374,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -9476,25 +9476,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_MainStatus(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -9578,25 +9578,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_HUDSubtitleDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -9678,12 +9678,12 @@ bool InitGameDataThread_WaitFinished()
     if (InitGameDataThread_pInstance) {
         while (InitGameDataThread_pInstance && WaitForSingleObject(InitGameDataThread_pInstance->doneEvent, 0) != 0) {
             Sleep(0);
-            tagMSG message;
-            memset(&message, 0, sizeof(message));
+            tagMSG msg;
+            memset(&msg, 0, sizeof(msg));
             RecordRawInputFlag = false;
-            while (PeekMessageA(&message, 0, 0, 0, 1)) {
-                TranslateMessage(&message);
-                DispatchMessageA(&message);
+            while (PeekMessageA(&msg, 0, 0, 0, 1)) {
+                TranslateMessage(&msg);
+                DispatchMessageA(&msg);
             }
             RecordRawInputFlag = true;
         }

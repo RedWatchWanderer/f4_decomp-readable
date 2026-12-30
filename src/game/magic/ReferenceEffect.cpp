@@ -26,10 +26,10 @@ namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffect_lambda_3917b636_operator_call
@@ -57,9 +57,9 @@ struct AssetManager
 extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool ReferenceEffect_lambda_4b841932_operator_call(const void*, Asset* const& entry)
+bool ReferenceEffect_lambda_4b841932_operator_call(const void*, Asset* const& aHandle)
 {
-    Asset* asset = entry;
+    Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kindMask = 0x70000000u;
     const uint32_t kindStep = 0x10000000u;
@@ -175,19 +175,19 @@ struct ReferenceEffect {
     uint8_t bOwnController;
 };
 
-extern "C" void ReferenceEffect_InitializeTransientHitEffect(ReferenceEffect* self, float value, bool flag)
+extern "C" void ReferenceEffect_InitializeTransientHitEffect(ReferenceEffect* apEffect, float afTime, bool abInterfaceEffect)
 {
-    void** vtbl = self->vtable;
-    self->fLifetime = value;
-    self->bOwnController = 1;
-    reinterpret_cast<void(__fastcall*)(ReferenceEffect*, uint8_t)>(vtbl[0x34])(self, flag);
-    vtbl = self->vtable;
-    if (reinterpret_cast<bool(__fastcall*)(ReferenceEffect*)>(vtbl[0x3a])(self)) {
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
+    void** vtbl = apEffect->vtable;
+    apEffect->fLifetime = afTime;
+    apEffect->bOwnController = 1;
+    reinterpret_cast<void(__fastcall*)(ReferenceEffect*, uint8_t)>(vtbl[0x34])(apEffect, abInterfaceEffect);
+    vtbl = apEffect->vtable;
+    if (reinterpret_cast<bool(__fastcall*)(ReferenceEffect*)>(vtbl[0x3a])(apEffect)) {
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apEffect);
         return;
     }
-    vtbl = self->vtable;
-    reinterpret_cast<void(__fastcall*)(ReferenceEffect*, int)>(vtbl[0])(self, 1);
+    vtbl = apEffect->vtable;
+    reinterpret_cast<void(__fastcall*)(ReferenceEffect*, int)>(vtbl[0])(apEffect, 1);
 }
 }   // namespace ns_ReferenceEffect_InitializeTransientHitEffect
 
@@ -1091,10 +1091,10 @@ namespace ns_ReferenceEffect_lambda_e572e500_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffect_lambda_e572e500_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffect_lambda_e572e500_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffect_lambda_e572e500_operator_call
@@ -1106,10 +1106,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReferenceEffect_lambda_96173b6d_operator_call(void* context, ManagedObject* const& object)
+bool ReferenceEffect_lambda_96173b6d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1126,10 +1126,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReferenceEffect_lambda_96173b6d_helper_func_cdecl(ManagedObject* const& object)
+bool ReferenceEffect_lambda_96173b6d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1145,9 +1145,9 @@ namespace ns_ReferenceEffect_lambda_c47f962d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ReferenceEffect_lambda_c47f962d_operator_call(void*, void** handle)
+bool ReferenceEffect_lambda_c47f962d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ReferenceEffect_lambda_c47f962d_operator_call
@@ -1161,9 +1161,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool ReferenceEffect_lambda_c47f962d_helper_func_cdecl(EventSink* sink)
+bool ReferenceEffect_lambda_c47f962d_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ReferenceEffect_lambda_c47f962d_helper_func_cdecl

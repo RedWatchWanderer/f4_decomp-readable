@@ -83,9 +83,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureHover_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureHover_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -108,9 +108,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureHover_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureHover_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -149,9 +149,9 @@ struct BGSProcessContext {
     void* rExecState;
 };
 
-extern "C" void BGSProcedureHover_InitExecState(void* self, BGSProcessContext* obj)
+extern "C" void BGSProcedureHover_InitExecState(void* self, BGSProcessContext* arContext)
 {
-    void* rdi = obj->rExecState;
+    void* rdi = arContext->rExecState;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -159,7 +159,7 @@ extern "C" void BGSProcedureHover_InitExecState(void* self, BGSProcessContext* o
             return;
         }
     }
-    BGSProcedureBase_AllocateLocation(self, obj, 0, reinterpret_cast<uint8_t*>(rdi) + 8);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, reinterpret_cast<uint8_t*>(rdi) + 8);
     rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -167,7 +167,7 @@ extern "C" void BGSProcedureHover_InitExecState(void* self, BGSProcessContext* o
             return;
         }
     }
-    BGSProcessContext_SetNodeFailed(obj);
+    BGSProcessContext_SetNodeFailed(arContext);
 }
 }   // namespace ns_BGSProcedureHover_InitExecState
 
@@ -442,19 +442,19 @@ extern "C" void BGSProcedureHover_ProcessHigh(BGSProcedureHover* self, BGSProces
 extern "C" void BGSProcedureHover_ProcessLow(BGSProcedureHover* self, BGSProcessContext* param);
 
 // Runs the hover procedure for the current state.
-extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessContext* param)
+extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessContext* arContext)
 {
-    Actor* object = *param->rParams;
-    Holder* holder = param->rExecState;
+    Actor* object = *arContext->rParams;
+    Holder* holder = arContext->rExecState;
     void* state = object->pCurrentProcess;
     Helper* helper = holder->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
-        ((SelfSlot)self->vtable[9])(self, param);
+        ((SelfSlot)self->vtable[9])(self, arContext);
 
     helper = holder->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
     {
-        BGSProcessContext_SetNodeFailed(param);
+        BGSProcessContext_SetNodeFailed(arContext);
         return;
     }
 
@@ -467,11 +467,11 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
     if (value > 1)
     {
         if (value <= 3)
-            BGSProcedureHover_ProcessLow(self, param);
+            BGSProcedureHover_ProcessLow(self, arContext);
     }
     else
     {
-        BGSProcedureHover_ProcessHigh(self, param);
+        BGSProcedureHover_ProcessHigh(self, arContext);
     }
 }
 }   // namespace ns_BGSProcedureHover_Process
@@ -1047,9 +1047,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureHover_lambda_4942424a_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureHover_lambda_4942424a_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1061,9 +1061,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureHover_lambda_fb6d0ce5_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureHover_lambda_fb6d0ce5_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1075,9 +1075,9 @@ namespace ns_BGSProcedureHover_lambda_4d3dcacd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureHover_lambda_4d3dcacd_operator_call(void*, void** handle)
+bool BGSProcedureHover_lambda_4d3dcacd_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureHover_lambda_4d3dcacd_operator_call
@@ -1089,9 +1089,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureHover_lambda_4d3dcacd_helper_func_cdecl(void* const& item)
+bool BGSProcedureHover_lambda_4d3dcacd_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureHover_lambda_4d3dcacd_helper_func_cdecl
@@ -1103,10 +1103,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureHover_lambda_01623603_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureHover_lambda_01623603_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1123,10 +1123,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureHover_lambda_01623603_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureHover_lambda_01623603_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1149,10 +1149,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureHover_lambda_98ec8053_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureHover_lambda_98ec8053_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureHover_lambda_98ec8053_operator_call
@@ -1182,10 +1182,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureHover_lambda_69c2e783_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureHover_lambda_69c2e783_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureHover_lambda_69c2e783_operator_call
@@ -1198,9 +1198,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyHover(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyHover(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* pOld = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->iRefCount);
@@ -1291,11 +1291,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureHover;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHover(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHover(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureHover;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHover
@@ -1670,9 +1670,9 @@ void BSTDerivedCreator_BGSProcedureHover_IProcedure_Destroy(void*, IProcedure* p
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes {
 extern const BGSProcedureParamInfo kProcedureHoverParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureHoverParamTypes_2[index].type;
+    return kProcedureHoverParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes
 
@@ -1729,9 +1729,9 @@ void IMovementState::IsHovering()
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes {
 extern const BGSProcedureParamInfo kProcedureHoverParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureHoverParamTypes_2[index].name;
+    return kProcedureHoverParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes
 
@@ -1769,9 +1769,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes(uint32_t iparamIndex)
 {
-    kProcedureHoverParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureHoverParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes
 
@@ -1842,10 +1842,10 @@ struct PathingRequestFlyHover
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release(PathingRequestFlyHover* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release(PathingRequestFlyHover* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release
 

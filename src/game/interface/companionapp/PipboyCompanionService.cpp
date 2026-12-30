@@ -27,9 +27,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PipboyCompanionService_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PipboyCompanionService_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -50,10 +50,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PipboyCompanionService_lambda_4b841932_operator_call(void* context, Entry** item)
+bool PipboyCompanionService_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -360,7 +360,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
 {
     uint64_t l88[5];
     uint64_t l60[6];
-    uint64_t l30[5];
+    uint64_t settingsObject[5];
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* string;
@@ -377,20 +377,20 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t t11;
     uint64_t t12;
     uint64_t t13;
-    Json_Value_ctor_ValueType(((uint8_t*)l30), 0);
+    Json_Value_ctor_ValueType(((uint8_t*)settingsObject), 0);
     string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
     versionNumber = BGSVersion_GetVersionNumber();
     jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
-    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)l30), string);
+    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
     Json_Value_operator_assign(jsoncpp2, jsoncpp);
     t4 = sLanguage_uValue_str;
     string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
     jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
-    jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)l30), string2);
+    jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
     Json_Value_operator_assign(jsoncpp4, jsoncpp3);
     r8 = Json_FastWriter_ctor(((uint8_t*)l60));
     t9 = *(uint64_t*)(r8);
-    r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)l30));
+    r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
     if ((*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10)) {
         t11 = *(uint64_t*)(l88);
@@ -421,7 +421,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     *(uint64_t*)((uint8_t*)l60 + 0x18) = (uint64_t)0;
     *(uint8_t*)((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
     Json_Writer_dtor(((uint8_t*)l60));
-    Json_Value_dtor(((uint8_t*)l30));
+    Json_Value_dtor(((uint8_t*)settingsObject));
 }
 }   // namespace ns_PipboyCompanionService_InitializeSettings
 
@@ -546,9 +546,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PipboyCompanionService_lambda_1e69911c_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PipboyCompanionService_lambda_1e69911c_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -566,9 +566,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PipboyCompanionService_lambda_502408bc_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PipboyCompanionService_lambda_502408bc_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -582,9 +582,9 @@ namespace ns_PipboyCompanionService_lambda_c90f005a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyCompanionService_lambda_c90f005a_operator_call(void*, void** handle)
+bool PipboyCompanionService_lambda_c90f005a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyCompanionService_lambda_c90f005a_operator_call
@@ -595,8 +595,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool PipboyCompanionService_lambda_c90f005a_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool PipboyCompanionService_lambda_c90f005a_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyCompanionService_lambda_c90f005a_helper_func_cdecl
@@ -608,10 +608,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyCompanionService_lambda_a3556f6c_operator_call(void* context, ManagedObject* const& object)
+bool PipboyCompanionService_lambda_a3556f6c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -628,10 +628,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyCompanionService_lambda_a3556f6c_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyCompanionService_lambda_a3556f6c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -836,9 +836,9 @@ struct StringData
     uint64_t capacity;
 };
 
-StringData* std_basic_string_operator_assign_PipboyCompanionService(StringData* object, void* source)
+StringData* std_basic_string_operator_assign_PipboyCompanionService(StringData* object, void* _Right)
 {
-    if (object != source)
+    if (object != _Right)
     {
         if (object->capacity >= 0x10)
         {
@@ -851,7 +851,7 @@ StringData* std_basic_string_operator_assign_PipboyCompanionService(StringData* 
         object->capacity = 0xf;
         object->unk10 = 0;
         object->inlineData[0] = 0;
-        std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv(object, source);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv(object, _Right);
     }
 
     return object;
@@ -1474,15 +1474,15 @@ struct WorkerState
     void* semaphore;
 };
 
-int BSCompanionService_PipboyCompanionService_ReceiveThreadFunc(WorkerState* state)
+int BSCompanionService_PipboyCompanionService_ReceiveThreadFunc(WorkerState* apArg)
 {
-    while (state->running != 0)
+    while (apArg->running != 0)
     {
-        imp_WaitForSingleObject(state->waitHandle, INFINITE);
-        if (state->running == 0)
+        imp_WaitForSingleObject(apArg->waitHandle, INFINITE);
+        if (apArg->running == 0)
             break;
-        BSCompanionConnection_ReceiveRoutine(state->workItem);
-        imp_ReleaseSemaphore(state->semaphore, 1, NULL);
+        BSCompanionConnection_ReceiveRoutine(apArg->workItem);
+        imp_ReleaseSemaphore(apArg->semaphore, 1, NULL);
     }
     return 0;
 }
@@ -1504,17 +1504,17 @@ struct Cls {
     void* unk188;
 };
 
-extern "C" uint32_t BSCompanionService_PipboyCompanionService_SendThreadFunc(Cls* self)
+extern "C" uint32_t BSCompanionService_PipboyCompanionService_SendThreadFunc(Cls* apArg)
 {
-    if (self->unk_a8 != 0) {
+    if (apArg->unk_a8 != 0) {
         do {
-            reinterpret_cast<uint32_t(__stdcall*)(void*, uint32_t)>(imp_WaitForSingleObject)(self->unk180, 0xFFFFFFFFU);
-            if (self->unk_a8 == 0) {
+            reinterpret_cast<uint32_t(__stdcall*)(void*, uint32_t)>(imp_WaitForSingleObject)(apArg->unk180, 0xFFFFFFFFU);
+            if (apArg->unk_a8 == 0) {
                 break;
             }
-            BSCompanionConnection_SendRoutine(self->unk18);
-            reinterpret_cast<int(__stdcall*)(void*, int, int)>(imp_ReleaseSemaphore)(self->unk188, 1, 0);
-        } while (self->unk_a8 != 0);
+            BSCompanionConnection_SendRoutine(apArg->unk18);
+            reinterpret_cast<int(__stdcall*)(void*, int, int)>(imp_ReleaseSemaphore)(apArg->unk188, 1, 0);
+        } while (apArg->unk_a8 != 0);
     }
     return 0;
 }

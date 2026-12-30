@@ -435,9 +435,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestFlyAction_lambda_ec1ee69e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PathingRequestFlyAction_lambda_ec1ee69e_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -456,10 +456,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PathingRequestFlyAction_lambda_64845043_operator_call(void* context, Entry** item)
+bool PathingRequestFlyAction_lambda_64845043_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -477,10 +477,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingRequestFlyAction_lambda_64845043_helper_func_cdecl(ManagedObject* const& object)
+bool PathingRequestFlyAction_lambda_64845043_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -496,9 +496,9 @@ namespace ns_PathingRequestFlyAction_lambda_40a06804_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PathingRequestFlyAction_lambda_40a06804_operator_call(void*, void** handle)
+bool PathingRequestFlyAction_lambda_40a06804_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingRequestFlyAction_lambda_40a06804_operator_call
@@ -658,19 +658,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyAction;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyAction;

@@ -37,7 +37,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* CreateGuardedProperty(void* self, void* kCloning) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -49,7 +49,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     } else {
         obj = 0;
     }
-    NiExtraDataController_CopyMembers(self, obj, arg);
+    NiExtraDataController_CopyMembers(self, obj, kCloning);
     return obj;
 }
 }   // namespace ns_NiFloatExtraDataController_CreateClone
@@ -262,11 +262,11 @@ bool NiTimeController_DontDoUpdate(NiFloatExtraDataController* controller, float
 
 // src: RTTI (slot 42 of NiFloatExtraDataController's vtable) and Gamebryo (Update): updates the extra data's float
 // from the interpolator at the controller's time.
-void Update(NiFloatExtraDataController* controller, const float& time)
+void Update(NiFloatExtraDataController* controller, const float& UpdateData)
 {
     if (controller->TestFlag(5)) {
         controller->m_fScaledTime = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(controller, time)) {
+    } else if (NiTimeController_DontDoUpdate(controller, UpdateData)) {
         if (!controller->m_spInterpolator || !controller->m_spInterpolator->AlwaysUpdate()) {
             return;
         }
@@ -365,8 +365,8 @@ struct NiFloatExtraDataController {
 };
 
 // Applies the controller's value to the target's float extra data.
-void NiFloatExtraDataController::NiFloatExtraDataController_SynchronizePoseInterpolator(NiObject* target) {
-    NiFloatInterpolator_SetPoseValue(DynamicCast(target), data->value);
+void NiFloatExtraDataController::NiFloatExtraDataController_SynchronizePoseInterpolator(NiObject* pkInterp) {
+    NiFloatInterpolator_SetPoseValue(DynamicCast(pkInterp), data->value);
 }
 }   // namespace ns_NiFloatExtraDataController_SynchronizePoseInterpolator
 
@@ -474,9 +474,9 @@ struct NiFloatExtraDataController {
     void NiFloatExtraDataController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiFloatExtraDataController::NiFloatExtraDataController_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void NiFloatExtraDataController::NiFloatExtraDataController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    a_object->IsFloatValueSupported();
+    pkInterpolator->IsFloatValueSupported();
 }
 }   // namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType
 

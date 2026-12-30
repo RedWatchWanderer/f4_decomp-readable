@@ -36,7 +36,7 @@ struct NiPSysGravityStrengthCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityStrengthCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -49,7 +49,7 @@ NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self,
 		clone->vtbl = &NiPSysGravityStrengthCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

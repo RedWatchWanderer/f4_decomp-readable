@@ -1159,9 +1159,9 @@ void Explosion::Initialize() {
         data.initializeScripts = true;
         data.initiallyDisabled = false;
         hCreatedRef = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(data);
-        TESObjectREFR *retained = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hCreatedRef, &retained);
-        struct { TESObjectREFR *p; } h = { retained };
+        TESObjectREFR *spref = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hCreatedRef, &spref);
+        struct { TESObjectREFR *p; } h = { spref };
         if (h.p) {
             h.p->flags |= 0x8000000;
             if (spActorCause)
@@ -1517,40 +1517,40 @@ struct Explosion
 
 void TESObjectREFR_LoadGame(Explosion* self, BGSLoadGameBuffer* buffer);
 
-void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* buffer)
+void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     ContextScope context(0x5d);
-    TESObjectREFR_LoadGame(self, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fAge, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->f3dLifetime, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fInnerRadius, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fOuterRadius, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fImageSpaceRadius, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->uiFlags, 4, 4);
+    TESObjectREFR_LoadGame(self, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fAge, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->f3dLifetime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fInnerRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fOuterRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fImageSpaceRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->uiFlags, 4, 4);
     self->uiFlags &= ~0x40u;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->iFrameCount, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fBuildTime, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fDamageMult, 4, 4);
-    BGSLoadGameBuffer_LoadData_NiPoint3A(buffer, &self->ClosestPoint, 0x10);
-    BGSLoadGameBuffer_LoadData_NiPoint3A(buffer, &self->ClosestPointNormal, 0x10);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fCalculatedDamage, 4, 4);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->hOwner);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->hExplodedRef);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->hCreatedRef);
-    self->WeaponSource.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fScale, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iFrameCount, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fBuildTime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fDamageMult, 4, 4);
+    BGSLoadGameBuffer_LoadData_NiPoint3A(apLoadGameBuffer, &self->ClosestPoint, 0x10);
+    BGSLoadGameBuffer_LoadData_NiPoint3A(apLoadGameBuffer, &self->ClosestPointNormal, 0x10);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fCalculatedDamage, 4, 4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->hOwner);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->hExplodedRef);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->hCreatedRef);
+    self->WeaponSource.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fScale, 4, 4);
 
-    uint32_t id = 0xFFFFFFFF;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &id, 4, 4);
-    self->spActorCause = ActorCause_GetActorCauseByID(id);
+    uint32_t iactorCauseID = 0xFFFFFFFF;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iactorCauseID, 4, 4);
+    self->spActorCause = ActorCause_GetActorCauseByID(iactorCauseID);
 
     bool hasCaster = true;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &hasCaster, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasCaster, 1, 1);
     if (hasCaster) {
         if (!self->pCaster) {
             self->pCaster = new NonActorMagicCaster((TESObjectREFR*)self);
         }
-        self->pCaster->LoadGame(buffer);
+        self->pCaster->LoadGame(apLoadGameBuffer);
     }
 
     if (self->iFrameCount > 0) {
@@ -1942,16 +1942,16 @@ inline BSSimpleList<Explosion::ExplosionTarget*>* InitNode(void* apMemory, Explo
 
 // Returns the target entry for the reference, adding one when the explosion has none yet.
 // src: PC_PDB_2019 0x140fad790
-Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apRef, bool abFlag1, bool abFlag2, float afDistance) {
+Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, bool abWeakPoint, bool abMobile, float afHitFromExplosionSqrLen) {
     ScopedMemoryContext kContext(0x5d);
     BSSimpleList<ExplosionTarget*>* pList = &kTargets;
     BSSimpleList<ExplosionTarget*>* pNode = pList;
     BSPointerHandle<TESObjectREFR> hRef;
-    if (apRef && apRef->QRefCount() == 0) {
+    if (apTargetRef && apTargetRef->QRefCount() == 0) {
         hRef.kHandle.uiHandle = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        BSPointerHandle<TESObjectREFR> hNew = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
-        hRef = hNew;
+        BSPointerHandle<TESObjectREFR> ahTargetRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apTargetRef);
+        hRef = ahTargetRef;
     }
     for (; pNode; pNode = pNode->m_pkNext) {
         if (!pNode->m_pkNext && !pNode->m_item) {
@@ -1959,23 +1959,23 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apRef, bool abFl
         }
         ExplosionTarget* pTarget = pNode->m_item;
         if (pTarget && pTarget->hRef.kHandle.uiHandle == hRef.kHandle.uiHandle) {
-            if (abFlag1 && !pTarget->GetFlag1()) {
+            if (abWeakPoint && !pTarget->GetFlag1()) {
                 pTarget->SetFlag1(true);
             }
-            if (abFlag2 && !pTarget->GetFlag2()) {
+            if (abMobile && !pTarget->GetFlag2()) {
                 pTarget->SetFlag2(true);
             }
-            if (!(afDistance >= pTarget->fDistance)) {
-                pTarget->fDistance = afDistance;
+            if (!(afHitFromExplosionSqrLen >= pTarget->fDistance)) {
+                pTarget->fDistance = afHitFromExplosionSqrLen;
             }
             return pTarget;
         }
     }
     ExplosionTarget* pTarget = new ExplosionTarget;
     pTarget->hRef = hRef;
-    pTarget->SetFlag1(abFlag1);
-    pTarget->SetFlag2(abFlag2);
-    pTarget->fDistance = afDistance;
+    pTarget->SetFlag1(abWeakPoint);
+    pTarget->SetFlag2(abMobile);
+    pTarget->fDistance = afHitFromExplosionSqrLen;
     if (pList->m_item) {
         BSSimpleList<ExplosionTarget*>* pNewNode = new ExplosionTargetNode(pList->m_item);
         pNewNode->m_pkNext = pList->m_pkNext;

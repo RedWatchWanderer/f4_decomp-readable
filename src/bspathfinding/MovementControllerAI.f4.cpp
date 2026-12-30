@@ -272,21 +272,21 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424ec5a0
-void MovementControllerAI::UpdateSmallDelta(float deltaTime, MovementHandlerOutputDataSmallDelta& handlerOutput,
-                                            MovementTweenerOutputData& tweenerOutput)
+void MovementControllerAI::UpdateSmallDelta(float afDeltaTime, MovementHandlerOutputDataSmallDelta& arRetData,
+                                            MovementTweenerOutputData& arOutTweenerData)
 {
     BeginUpdate();
-    MovementUpdateDataSmallDelta update(deltaTime);
+    MovementUpdateDataSmallDelta updateData(afDeltaTime);
     for (uint32_t index = 0; index < arbiters.GetSize(); ++index) {
         MovementArbiter* arbiter = arbiters[index].Get();
         if (arbiters[index].IsActive())
-            arbiter->UpdateSmallDelta(update);
+            arbiter->UpdateSmallDelta(updateData);
     }
     if (postUpdateArbiter)
-        postUpdateArbiter->UpdateSmallDelta(update);
+        postUpdateArbiter->UpdateSmallDelta(updateData);
 
-    handlerOutput = update.handlerOutput;
-    tweenerOutput = update.tweenerOutput;
+    arRetData = updateData.handlerOutput;
+    arOutTweenerData = updateData.tweenerOutput;
     EndUpdate();
 }
 }   // namespace ns_MovementControllerAI_UpdateSmallDelta
@@ -318,10 +318,10 @@ struct MovementControllerAI {
     char unk108[0x08];
 };
 
-bool MovementControllerAI_RegisterInterface(MovementControllerAI* self, void* key, void* value)
+bool MovementControllerAI_RegisterInterface(MovementControllerAI* self, void* arInterfaceType, void* arInterface)
 {
     LockGuard guard(&self->unk108);
-    BSTArray_Add_IMovementInterface(&self->table, key, value);
+    BSTArray_Add_IMovementInterface(&self->table, arInterfaceType, arInterface);
     return true;
 }
 }   // namespace ns_MovementControllerAI_RegisterInterface

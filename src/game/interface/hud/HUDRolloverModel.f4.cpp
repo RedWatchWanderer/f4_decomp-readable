@@ -725,168 +725,168 @@ inline bool QTagged(void* ref, TForm& form) {
 void HUDRolloverModel::DoUpdateActivatePrompt() {
     HUDRolloverModel* const owner = this;
     ContextScope context(66);
-    Lazy<State, In1<State > > q1((In1<State >(owner)));
-    Lazy<Flag3, F1> q2((F1(owner)));
-    LB1 q3((B1(&q2)));
-    LB0 q4;
-    Lazy<Record, In1<Record > > q5((In1<Record >(&q1)));
-    LU1 q6((U1(&q5)));
-    LU1 q7((U1(&q5)));
-    LU1 q8((U1(&q5)));
-    LB0 q9;
-    Lazy<uint32_t, In0<uint32_t > > q10;
-    LRA1 q11((RA1(&q6)));
-    LRA1 q12((RA1(&q7)));
-    LRA1 q13((RA1(&q8)));
-    LRA1 q14((RA1(&q10)));
-    LB2 q15((B2(&q1, &q11)));
-    LB2 q16((B2(&q1, &q12)));
-    LB2 q17((B2(&q1, &q13)));
-    LB1 q18((B1(&q14)));
-    Chooser pick(&q15, &q6, &q16, &q7, &q17, &q8);
-    Lazy<Handle, Via<Handle, Chooser> > q19((Via<Handle, Chooser>(&pick)));
-    LRA1 q20((RA1(&q19)));
-    Lazy<RefB, In1<RefB > > q21((In1<RefB >(&q20)));
-    LB0 q22;
-    LB4 q23((B4(&q16, &q19, &q7, &q22)));
-    LB3 q24((B3(&q17, &q19, &q8)));
-    LB4 q25((B4(&q9, &q18, &q19, &q10)));
-    LB2 q26((B2(&q23, &q24)));
-    LP1 q27((P1(&q20)));
-    LB1 q28((B1(&q27)));
-    LB0 q29;
-    LB2 q30((B2(&q28, &q27)));
-    LB0 q31;
-    LB0 q32;
-    LB0 q33;
-    LB1 q34((B1(&q20)));
-    LB0 q35;
-    LB1 q36((B1(&q27)));
-    LB1 q37((B1(&q27)));
-    LB1 q38((B1(&q27)));
-    LB1 q39((B1(&q27)));
-    LB1 q40((B1(&q27)));
-    LB1 q41((B1(owner)));
-    LB1 q42((B1(&q20)));
-    LP0 q43;
-    LB3 q44((B3(&q28, &q27, &q43)));
-    LB2 q45((B2(&q28, &q27)));
-    LB1 q46((B1(&q43)));
-    LB1 q47((B1(&q43)));
-    LB3 q48((B3(&q43, &q46, &q47)));
-    LP1 q49((P1(&q43)));
-    LB2 q50((B2(&q34, &q48)));
-    LB1 q51((B1(&q1)));
-    LB1 q52((B1(&q20)));
-    LP0 q53;
-    LB2 q54((B2(&q53, &q20)));
-    LB2 q55((B2(&q20, &q54)));
-    LB2 q56((B2(&q28, &q27)));
-    LB2 q57((B2(&q28, &q27)));
-    LB2 q58((B2(&q28, &q27)));
-    LU1 q59((U1(&q21)));
-    LB1 q60((B1(&q59)));
-    LB0 q61;
-    LS1 q62((S1(&q21)));
-    LB2 q63((B2(&q61, &q62)));
-    LS1 q64((S1(&q20)));
-    LB1 q65((B1(&q64)));
-    LB2 q66((B2(&q44, &q27)));
-    LB5 q67((B5(&q45, &q51, &q58, &q66, &q48)));
-    LU1 q68((U1(owner)));
-    Lazy<void*, P2> q69((P2(&q68, &q20)));
-    LB1 q70((B1(&q68)));
-    B2 both(&q28, &q27);
-    LB1 q71((B1(&both)));
-    LB0 q72;
-    LB3 q73((B3(&q70, &q71, &q72)));
-    LB1 q74((B1(&q20)));
-    LB3 q75((B3(&q48, &q44, &q74)));
-    Lazy<Target, In1<Target > > q76((In1<Target >(owner)));
+    Lazy<State, In1<State > > viewCasterEvent((In1<State >(owner)));
+    Lazy<Flag3, F1> copyrolloverSuppressed((F1(owner)));
+    LB1 rolloverSuppressed((B1(&copyrolloverSuppressed)));
+    LB0 pipboyActive;
+    Lazy<Record, In1<Record > > currentVCData((In1<Record >(&viewCasterEvent)));
+    LU1 hplayerActivatePickRef((U1(&currentVCData)));
+    LU1 htelekinesisPickRef((U1(&currentVCData)));
+    LU1 hdialoguePickRef((U1(&currentVCData)));
+    LB0 buildABotEnabled;
+    Lazy<uint32_t, In0<uint32_t > > hbuildABotPickRef;
+    LRA1 spplayerActivatePickRef((RA1(&hplayerActivatePickRef)));
+    LRA1 sptelekinesisPickRef((RA1(&htelekinesisPickRef)));
+    LRA1 spdialoguePickRef((RA1(&hdialoguePickRef)));
+    LRA1 spbuildABotPickRef((RA1(&hbuildABotPickRef)));
+    LB2 hasPlayerActivatePickRef((B2(&viewCasterEvent, &spplayerActivatePickRef)));
+    LB2 hasTelekinesisPickRef((B2(&viewCasterEvent, &sptelekinesisPickRef)));
+    LB2 hasDialoguePickRef((B2(&viewCasterEvent, &spdialoguePickRef)));
+    LB1 hasBuildABotPickRef((B1(&spbuildABotPickRef)));
+    Chooser getNextPickRef(&hasPlayerActivatePickRef, &hplayerActivatePickRef, &hasTelekinesisPickRef, &htelekinesisPickRef, &hasDialoguePickRef, &hdialoguePickRef);
+    Lazy<Handle, Via<Handle, Chooser> > activatePickRefHandle((Via<Handle, Chooser>(&getNextPickRef)));
+    LRA1 spPickRef((RA1(&activatePickRefHandle)));
+    Lazy<RefB, In1<RefB > > pickRefInstance((In1<RefB >(&spPickRef)));
+    LB0 playerDoingTelekinesis;
+    LB4 telekinesisUsed((B4(&hasTelekinesisPickRef, &activatePickRefHandle, &htelekinesisPickRef, &playerDoingTelekinesis)));
+    LB3 dialogueRefUsed((B3(&hasDialoguePickRef, &activatePickRefHandle, &hdialoguePickRef)));
+    LB4 buildabotRefUsed((B4(&buildABotEnabled, &hasBuildABotPickRef, &activatePickRefHandle, &hbuildABotPickRef)));
+    LB2 activateLabelOnly((B2(&telekinesisUsed, &dialogueRefUsed)));
+    LP1 pickRefActor((P1(&spPickRef)));
+    LB1 pickRefIsActor((B1(&pickRefActor)));
+    LB0 playerInIronSights;
+    LB2 pickRefActorInCombatWithPlayer((B2(&pickRefIsActor, &pickRefActor)));
+    LB0 playerIsOnMount;
+    LB0 playerIsGrabbing;
+    LB0 playerInPowerArmor;
+    LB1 pickRefIsWater((B1(&spPickRef)));
+    LB0 activationEventEnabled;
+    LB1 pickRefIsMount((B1(&pickRefActor)));
+    LB1 pickRefIsNPCNoActivation((B1(&pickRefActor)));
+    LB1 pickRefActorHasAIProcess((B1(&pickRefActor)));
+    LB1 pickRefActorRestrained((B1(&pickRefActor)));
+    LB1 pickRefActorAlive((B1(&pickRefActor)));
+    LB1 pickRefIsQuickContainer((B1(owner)));
+    LB1 playerCanActivatePickRefAtDistance((B1(&spPickRef)));
+    LP0 pactorDoingPlayerCommand;
+    LB3 pickRefIsActorDoingPlayerCommand((B3(&pickRefIsActor, &pickRefActor, &pactorDoingPlayerCommand)));
+    LB2 targetActorCanDoFavor((B2(&pickRefIsActor, &pickRefActor)));
+    LB1 commandedActorIsEssentialDown((B1(&pactorDoingPlayerCommand)));
+    LB1 commandedActorCanEssentialDownSpeak((B1(&pactorDoingPlayerCommand)));
+    LB3 hasActorDoingPlayerCommand((B3(&pactorDoingPlayerCommand, &commandedActorIsEssentialDown, &commandedActorCanEssentialDownSpeak)));
+    LP1 commandedActorDisplayName((P1(&pactorDoingPlayerCommand)));
+    LB2 showDrinkText((B2(&pickRefIsWater, &hasActorDoingPlayerCommand)));
+    LB1 playerShouldActivate((B1(&viewCasterEvent)));
+    LB1 pickRefDestroyed((B1(&spPickRef)));
+    LP0 pkeyword;
+    LB2 keywordCheck((B2(&pkeyword, &spPickRef)));
+    LB2 pickRefBlocksActivateText((B2(&spPickRef, &keywordCheck)));
+    LB2 pickRefActorIsEssentialDown((B2(&pickRefIsActor, &pickRefActor)));
+    LB2 pickRefActorCanEssentialDownSpeak((B2(&pickRefIsActor, &pickRefActor)));
+    LB2 targetActorNeedsStimpak((B2(&pickRefIsActor, &pickRefActor)));
+    LU1 entryPointFilterResult((U1(&pickRefInstance)));
+    LB1 passedEntryPointFilter((B1(&entryPointFilterResult)));
+    LB0 testPerkActivateEntryPoint;
+    LS1 perkActivateText((S1(&pickRefInstance)));
+    LB2 usePerkActivateText((B2(&testPerkActivateEntryPoint, &perkActivateText)));
+    LS1 activateText((S1(&spPickRef)));
+    LB1 hasActivateText((B1(&activateText)));
+    LB2 inRoboticsExpertCommandMode((B2(&pickRefIsActorDoingPlayerCommand, &pickRefActor)));
+    LB5 useCommandText((B5(&targetActorCanDoFavor, &playerShouldActivate, &targetActorNeedsStimpak, &inRoboticsExpertCommandMode, &hasActorDoingPlayerCommand)));
+    LU1 currentCommandType((U1(owner)));
+    Lazy<void*, P2> commandModeText((P2(&currentCommandType, &spPickRef)));
+    LB1 isValidCommandType((B1(&currentCommandType)));
+    B2 getStartingConversation(&pickRefIsActor, &pickRefActor);
+    LB1 isStartingConversation((B1(&getStartingConversation)));
+    LB0 menuTopicManagerHasDialogueMenuOpen;
+    LB3 suppressCommandText((B3(&isValidCommandType, &isStartingConversation, &menuTopicManagerHasDialogueMenuOpen)));
+    LB1 targetIsCloseEnoughToPlayerToActivate((B1(&spPickRef)));
+    LB3 suppressMultiActivate((B3(&hasActorDoingPlayerCommand, &pickRefIsActorDoingPlayerCommand, &targetIsCloseEnoughToPlayerToActivate)));
+    Lazy<Target, In1<Target > > multiActivateEventData((In1<Target >(owner)));
     typedef In3<bool, HUDRolloverModel_lambda_34357358_operator_call > NeedList;
-    Lazy<bool, NeedList> q77((NeedList(&q32, &q75, &q76)));
-    Snapshot snapshot;
-    if (q77.Get()) MultiActivateManager_CopyOutButtonDataArray(BSTSingletonSDMBase_pinstanceS_MultiActivateManager, &snapshot);
-    Lazy<ItemList, I1> q78((I1(&snapshot)));
-    Lazy<ItemList, I1> q79((I1(&snapshot)));
-    LU1 q80((U1(&q76)));
-    Lazy<bool, ReadSetting> q81;
+    Lazy<bool, NeedList> useMultiActivateButtons((NeedList(&playerIsGrabbing, &suppressMultiActivate, &multiActivateEventData)));
+    Snapshot CachedMultiActivateButtons;
+    if (useMultiActivateButtons.Get()) MultiActivateManager_CopyOutButtonDataArray(BSTSingletonSDMBase_pinstanceS_MultiActivateManager, &CachedMultiActivateButtons);
+    Lazy<ItemList, I1> firstMultiActivateButton((I1(&CachedMultiActivateButtons)));
+    Lazy<ItemList, I1> secondMultiActivatebutton((I1(&CachedMultiActivateButtons)));
+    LU1 multiActivateMode((U1(&multiActivateEventData)));
+    Lazy<bool, ReadSetting> userEventActivationEnabled;
     typedef In4<bool, HUDRolloverModel_lambda_ea3ec669_operator_call > Test1;
-    Direct<bool, Test1> x1((Test1(&q81, &q77, &q80, &q79)));
-    LB2 q82((B2(&q77, &q80)));
-    Lazy<bool, B11> q83((B11(&q32, &q25, &q67, &q77, &q29, &q82, &q30, &q31, &q33, &q34, &q35)));
-    Lazy<bool, B9> q84((B9(&q28, &q36, &q37, &q38, &q39, &q40, &q42, &q56, &q57)));
-    Lazy<bool, B8> q85((B8(&q20, &q83, &q84, &q60, &q52, &q28, &q55, &q65)));
-    B1 self(owner);
-    Lazy<Opt<WideText>, In1<Opt<WideText> > > q86((In1<Opt<WideText> >(&self)));
-    LB1 q87((B1(&q86)));
-    Lazy<Flag3, F1> q88((F1(owner)));
-    LB1 q89((B1(&q88)));
+    Direct<bool, Test1> nextSecondaryButtonEnabled((Test1(&userEventActivationEnabled, &useMultiActivateButtons, &multiActivateMode, &secondMultiActivatebutton)));
+    LB2 supportsIronSightsActivate((B2(&useMultiActivateButtons, &multiActivateMode)));
+    Lazy<bool, B11> suppressActivatePrompt((B11(&playerIsGrabbing, &buildabotRefUsed, &useCommandText, &useMultiActivateButtons, &playerInIronSights, &supportsIronSightsActivate, &pickRefActorInCombatWithPlayer, &playerIsOnMount, &playerInPowerArmor, &pickRefIsWater, &activationEventEnabled)));
+    Lazy<bool, B9> canActivatePickRef((B9(&pickRefIsActor, &pickRefIsMount, &pickRefIsNPCNoActivation, &pickRefActorHasAIProcess, &pickRefActorRestrained, &pickRefActorAlive, &playerCanActivatePickRefAtDistance, &pickRefActorIsEssentialDown, &pickRefActorCanEssentialDownSpeak)));
+    Lazy<bool, B8> useActivateText((B8(&spPickRef, &suppressActivatePrompt, &canActivatePickRef, &passedEntryPointFilter, &pickRefDestroyed, &pickRefIsActor, &pickRefBlocksActivateText, &hasActivateText)));
+    B1 getValidatedAutoLoadDoorName(owner);
+    Lazy<Opt<WideText>, In1<Opt<WideText> > > autoLoadDoorText((In1<Opt<WideText> >(&getValidatedAutoLoadDoorName)));
+    LB1 useAutoLoadDoorText((B1(&autoLoadDoorText)));
+    Lazy<Flag3, F1> companionMenuEvent((F1(owner)));
+    LB1 showingCompanionMenu((B1(&companionMenuEvent)));
     typedef In10<bool, HUDRolloverModel_lambda_f9cf8c49_operator_call > Shown;
-    Lazy<bool, Shown> q90((Shown(&q4, &q3, &q41, &q89, &q24, &q77, &q67, &q73, &q85, &q87)));
-    LS1 q91((S1(&q78)));
-    LB1 q92((B1(&q91)));
-    In7<bool > parts(&q50, &q26, &q20, &q63, &q62, &q65, &q64);
-    B8 kindInputs(&q77, &q92, &q20, &q67, &q68, &q43, &q85, &q87);
-    LU1 q93((U1(&kindInputs)));
-    In6<bool > nameInputs(&q93, &q78, &q20, &q49, &parts, &q86);
-    LS1 q94((S1(&nameInputs)));
-    B11 actionInputs(&q77, &q92, &q78, &q91, &q67, &q20, &q44, &q68, &q69, &q85, &parts);
-    LS1 q95((S1(&actionInputs)));
-    B3 extraInputs(&q77, &q80, &q79);
-    LS1 q96((S1(&extraInputs)));
-    LP1 q97((P1(&q20)));
-    LU1 q98((U1(&q97)));
-    LB2 q99((B2(&q20, &q98)));
+    Lazy<bool, Shown> showRollover((Shown(&pipboyActive, &rolloverSuppressed, &pickRefIsQuickContainer, &showingCompanionMenu, &dialogueRefUsed, &useMultiActivateButtons, &useCommandText, &suppressCommandText, &useActivateText, &useAutoLoadDoorText)));
+    LS1 firstMultiString((S1(&firstMultiActivateButton)));
+    LB1 firstMultiStringHasToken((B1(&firstMultiString)));
+    In7<bool > getActivateButtonText(&showDrinkText, &activateLabelOnly, &spPickRef, &usePerkActivateText, &perkActivateText, &hasActivateText, &activateText);
+    B8 getRolloverNounState(&useMultiActivateButtons, &firstMultiStringHasToken, &spPickRef, &useCommandText, &currentCommandType, &pactorDoingPlayerCommand, &useActivateText, &useAutoLoadDoorText);
+    LU1 nextRolloverNounState((U1(&getRolloverNounState)));
+    In6<bool > getRolloverNoun(&nextRolloverNounState, &firstMultiActivateButton, &spPickRef, &commandedActorDisplayName, &getActivateButtonText, &autoLoadDoorText);
+    LS1 nextRolloverNoun((S1(&getRolloverNoun)));
+    B11 getRolloverVerb(&useMultiActivateButtons, &firstMultiStringHasToken, &firstMultiActivateButton, &firstMultiString, &useCommandText, &spPickRef, &pickRefIsActorDoingPlayerCommand, &currentCommandType, &commandModeText, &useActivateText, &getActivateButtonText);
+    LS1 nextRolloverVerb((S1(&getRolloverVerb)));
+    B3 getRolloverVerbSecondary(&useMultiActivateButtons, &multiActivateMode, &secondMultiActivatebutton);
+    LS1 nextRolloverVerbSecondary((S1(&getRolloverVerbSecondary)));
+    LP1 objectReference((P1(&spPickRef)));
+    LU1 objectRefFormType((U1(&objectReference)));
+    LB2 pickRefIsHolotape((B2(&spPickRef, &objectRefFormType)));
     typedef In2<bool, HUDRolloverModel_lambda_bda0d8e5_operator_call > Test2;
-    Direct<bool, Test2> x2((Test2(&q99, &q67)));
-    LB1 q100((B1(&q20)));
+    Direct<bool, Test2> nextHolotape((Test2(&pickRefIsHolotape, &useCommandText)));
+    LB1 legendary((B1(&spPickRef)));
     typedef In2<bool, HUDRolloverModel_lambda_5a1c4b39_operator_call > Test3;
-    Direct<bool, Test3> x3((Test3(&q100, &q93)));
-    LB1 q101((B1(&q98)));
-    LP1 q102((P1(&q97)));
+    Direct<bool, Test3> nextLegendary((Test3(&legendary, &nextRolloverNounState)));
+    LB1 isFlora((B1(&objectRefFormType)));
+    LP1 pFlora((P1(&objectReference)));
     typedef In3<void*, HUDRolloverModel_lambda_3ca64c34_operator_call > FormPick;
-    Lazy<void*, FormPick> q103((FormPick(&q101, &q102, &q97)));
-    LB2 q104((B2(&q20, &q95)));
-    LB1 q105((B1(&q95)));
-    KindPick kindPick(&q77, &q80);
+    Lazy<void*, FormPick> componentSearchItem((FormPick(&isFlora, &pFlora, &objectReference)));
+    LB2 isDisarmingProjectile((B2(&spPickRef, &nextRolloverVerb)));
+    LB1 isPickpocket((B1(&nextRolloverVerb)));
+    KindPick getNextSpecialInputMode(&useMultiActivateButtons, &multiActivateMode);
     typedef In3<bool, HUDRolloverModel_lambda_ea7887a4_operator_call > Test4;
-    Direct<bool, Test4> x4((Test4(&q105, &q20, &q104)));
-    Lazy<uint32_t, Via<uint32_t, KindPick> > q106((Via<uint32_t, KindPick>(&kindPick)));
+    Direct<bool, Test4> isCrime((Test4(&isPickpocket, &spPickRef, &isDisarmingProjectile)));
+    Lazy<uint32_t, Via<uint32_t, KindPick> > nextInputContextOverride((Via<uint32_t, KindPick>(&getNextSpecialInputMode)));
     typedef In1<uint32_t, HUDRolloverModel_lambda_d183f9fc_operator_call > OwnContext;
-    Lazy<uint32_t, OwnContext> q107((OwnContext(owner)));
-    if (q90.Get()) {
-        ShowRolloverParameters info;
-        info.RolloverNoun = BSTCachedCalculation_lambda_c1fd63a3_operator_call(&q94)->c_str();
-        info.ActivateButtonText = BSTCachedCalculation_lambda_de86d76b_operator_call(&q95)->c_str();
-        info.ActivateButtonTextSecondary = BSTCachedCalculation_lambda_ec15795b_operator_call(&q96)->c_str();
-        info.ActivateButtonEnabled = q81.Get();
-        info.SecondaryButtonEnabled = x1.fn();
-        info.Holotape = x2.fn();
-        info.Legendary = x3.fn();
-        info.TaggedForSearch = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&q20)->p, q103);
-        info.InputContextOverride = q106.Get();
+    Lazy<uint32_t, OwnContext> currentInputContextOverride((OwnContext(owner)));
+    if (showRollover.Get()) {
+        ShowRolloverParameters nextParams;
+        nextParams.RolloverNoun = BSTCachedCalculation_lambda_c1fd63a3_operator_call(&nextRolloverNoun)->c_str();
+        nextParams.ActivateButtonText = BSTCachedCalculation_lambda_de86d76b_operator_call(&nextRolloverVerb)->c_str();
+        nextParams.ActivateButtonTextSecondary = BSTCachedCalculation_lambda_ec15795b_operator_call(&nextRolloverVerbSecondary)->c_str();
+        nextParams.ActivateButtonEnabled = userEventActivationEnabled.Get();
+        nextParams.SecondaryButtonEnabled = nextSecondaryButtonEnabled.fn();
+        nextParams.Holotape = nextHolotape.fn();
+        nextParams.Legendary = nextLegendary.fn();
+        nextParams.TaggedForSearch = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&spPickRef)->p, componentSearchItem);
+        nextParams.InputContextOverride = nextInputContextOverride.Get();
         typedef In2<bool, HUDRolloverModel_lambda_bb72c6e1_operator_call > Test5;
-        Direct<bool, Test5> x5((Test5(&q107, &q106)));
-        bool swap = x5.fn();
+        Direct<bool, Test5> inputContextChanged((Test5(&currentInputContextOverride, &nextInputContextOverride)));
+        bool swap = inputContextChanged.fn();
         if (swap) {
-            if (q107.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, q107.Get());
-            if (q106.Get() != 0x22) ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, q106.Get());
+            if (currentInputContextOverride.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, currentInputContextOverride.Get());
+            if (nextInputContextOverride.Get() != 0x22) ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, nextInputContextOverride.Get());
         }
-        owner->rolloverState.SetValue(info);
-        BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(owner->flagSlot, &x4.Force());
-        bool moved = BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(owner->handleSlot, &q19.Get());
+        owner->rolloverState.SetValue(nextParams);
+        BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(owner->flagSlot, &isCrime.Force());
+        bool moved = BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(owner->handleSlot, &activatePickRefHandle.Get());
         if (swap || moved) owner->title.Reset();
     } else {
-        if (q107.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, q107.Get());
+        if (currentInputContextOverride.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, currentInputContextOverride.Get());
         owner->title.Reset();
         BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(&owner->rolloverState);
         BSTValueEventSource_HUDRolloverIsCrime_ClearValueIfHasValue(owner->flagSlot);
         BSTValueEventSource_PlayerActivatePickRefEvent_ClearValueIfHasValue(owner->handleSlot);
     }
-    StatePick statePick(&q41, &q90, &q67, &q48, &q51, &q66);
-    Once<uint32_t, Via<uint32_t, StatePick> > state((Via<uint32_t, StatePick>(&statePick)));
-    BSTValueEventSource_PlayerCrosshairModeEvent_SetValueIfDifferent(owner->kindSlot, &state.Force());
+    StatePick getCrosshairMode(&pickRefIsQuickContainer, &showRollover, &useCommandText, &hasActorDoingPlayerCommand, &playerShouldActivate, &inRoboticsExpertCommandMode);
+    Once<uint32_t, Via<uint32_t, StatePick> > nextCrosshairMode((Via<uint32_t, StatePick>(&getCrosshairMode)));
+    BSTValueEventSource_PlayerCrosshairModeEvent_SetValueIfDifferent(owner->kindSlot, &nextCrosshairMode.Force());
 }
 }   // namespace ns_HUDRolloverModel_DoUpdateActivatePrompt
 
@@ -1095,7 +1095,7 @@ int BSFixedStringCS_operator_assign(__int64, __int64);
 
 __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
 {
-    struct { __int64 q[6]; } lframe;
+    struct { __int64 q[6]; } autoDoorHandle;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
@@ -1142,27 +1142,27 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
         {
             MyLock* lp2 = (MyLock*)v1027;
         Guard g2(*lp2);
-        *(unsigned char*)((char*)((__int64)&lframe) + 32) = (unsigned char)((unsigned char)0);
+        *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) = (unsigned char)((unsigned char)0);
     if ((unsigned char)*(unsigned char*)((char*)(v1025) + 1056) != (unsigned char)0) {
         v1042 = (unsigned int)(*(int*)((char*)(v1025) + 1040));
         v1043 = (__int64)(v1025 + (__int64)1048);
-        v1044 = (__int64)((__int64)&lframe + (__int64)24);
-        *(int*)((char*)((__int64)&lframe) + 16) = (int)(v1042);
+        v1044 = (__int64)((__int64)&autoDoorHandle + (__int64)24);
+        *(int*)((char*)((__int64)&autoDoorHandle) + 16) = (int)(v1042);
         BSFixedStringCS_ctor_2((__int64)(v1044), (__int64)(v1043));
-        *(unsigned char*)((char*)((__int64)&lframe) + 32) = (unsigned char)((unsigned char)1);
+        *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) = (unsigned char)((unsigned char)1);
     }
     v1058 = (unsigned int)(*(unsigned char*)((char*)(v1025) + 1064));
     v1059 = (unsigned int)((unsigned int)0);
-    *(unsigned char*)((char*)((__int64)&lframe) + 40) = (unsigned char)((unsigned char)(v1058));
+    *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 40) = (unsigned char)((unsigned char)(v1058));
     }
-    if ((unsigned char)*(unsigned char*)((char*)((__int64)&lframe) + 32) != (unsigned char)(v1059)) {
-        v1062 = (__int64)((__int64)&lframe + (__int64)16);
+    if ((unsigned char)*(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) != (unsigned char)(v1059)) {
+        v1062 = (__int64)((__int64)&autoDoorHandle + (__int64)16);
         v1063 = (__int64)((__int64)&v_lh0);
-        v1064 = (__int64)((__int64)&lframe);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1062);
-        v1065 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 16));
-        *(unsigned char*)((char*)((__int64)&lframe) + 4) = (unsigned char)((unsigned char)1);
-        *(int*)((char*)((__int64)&lframe)) = (int)(v1065);
+        v1064 = (__int64)((__int64)&autoDoorHandle);
+        *(__int64*)((char*)((__int64)&autoDoorHandle) + 8) = (__int64)(v1062);
+        v1065 = (unsigned int)(*(int*)((char*)((__int64)&autoDoorHandle) + 16));
+        *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 4) = (unsigned char)((unsigned char)1);
+        *(int*)((char*)((__int64)&autoDoorHandle)) = (int)(v1065);
         v_lh0 = (__int64)(v1059);
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((__int64)(v1064), (__int64)(v1063));
         v1079 = (__int64)(v_lh0);
@@ -1171,7 +1171,7 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
             v1081 = (__int64)(v1079);
             v1086 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1080) + 1120)))((__int64)(v1081));
             if (v1086 != (__int64)0) {
-                v1095 = (__int64)((__int64)&lframe + (__int64)24);
+                v1095 = (__int64)((__int64)&autoDoorHandle + (__int64)24);
                 v1096 = (__int64)(v1007);
                 if ((unsigned char)*(unsigned char*)((char*)(v1007) + 8) != (unsigned char)(v1059)) {
                     v1101 = (int)BSFixedStringCS_operator_assign((__int64)(v1096), (__int64)(v1095));
@@ -1197,10 +1197,10 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
                 ((vc0*)(v1136))->s1();
             }
         }
-        if ((unsigned char)*(unsigned char*)((char*)((__int64)&lframe) + 32) != (unsigned char)(v1059)) {
-            v1154 = (__int64)((__int64)&lframe + (__int64)24);
+        if ((unsigned char)*(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) != (unsigned char)(v1059)) {
+            v1154 = (__int64)((__int64)&autoDoorHandle + (__int64)24);
             BSFixedStringCS_dtor((__int64)(v1154));
-            *(unsigned char*)((char*)((__int64)&lframe) + 32) = (unsigned char)((unsigned char)(v1059));
+            *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) = (unsigned char)((unsigned char)(v1059));
         }
     }
     }
@@ -4056,10 +4056,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<PlayerActivatePickRefEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerActivatePickRefEvent>& event, BSTEventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<PlayerActivatePickRefEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerActivatePickRefEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<PlayerActivatePickRefEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<PlayerActivatePickRefEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<PlayerActivatePickRefEvent>(optionalValue.value), 0);
     } else {
@@ -4176,10 +4176,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<PlayerCrosshairModeEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerCrosshairModeEvent>& event, BSTEventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<PlayerCrosshairModeEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerCrosshairModeEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<PlayerCrosshairModeEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<PlayerCrosshairModeEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<PlayerCrosshairModeEvent>(optionalValue.value), 0);
     } else {
@@ -4225,13 +4225,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_HUDRolloverIsCrime_BroadcastEvent(object);
@@ -4307,12 +4307,12 @@ public:
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTValueEventSource<PlayerActivatePickRefEvent>::SetValueIfDifferent(const ValueType& value)
+bool BSTValueEventSource<PlayerActivatePickRefEvent>::SetValueIfDifferent(const ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == value);
+    bool changed = !(optionalValue == arValue);
     if (changed) {
-        optionalValue = value;
+        optionalValue = arValue;
         BroadcastEvent();
     }
     return changed;
@@ -4389,12 +4389,12 @@ public:
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTValueEventSource<PlayerCrosshairModeEvent>::SetValueIfDifferent(const ValueType& value)
+bool BSTValueEventSource<PlayerCrosshairModeEvent>::SetValueIfDifferent(const ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == value);
+    bool changed = !(optionalValue == arValue);
     if (changed) {
-        optionalValue = value;
+        optionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

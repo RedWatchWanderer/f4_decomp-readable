@@ -12,11 +12,11 @@ struct Obj
 
 bool NiAnimationKey_Equal(const Obj* a, const Obj* b);
 
-bool Obj::NiFloatKey_Equal(const Obj* other) const
+bool Obj::NiFloatKey_Equal(const Obj* key1) const
 {
-    if (!NiAnimationKey_Equal(this, other))
+    if (!NiAnimationKey_Equal(this, key1))
         return false;
-    return value == other->value;
+    return value == key1->value;
 }
 
 // @f4 0x141c2d1d0
@@ -76,15 +76,15 @@ float NiFloatKey::GenInterp(float fTime, NiFloatKey* pkKeys, NiAnimationKey::Key
 		++uiLast;
 	}
 
-	float fResult;
+	float fReturn;
 	if (uiNext < uiNumKeys) {
 		float fNormTime = (fTime - fTime0) / (fTime1 - fTime0);
-		NiAnimationKey_ms_interps[eType](fNormTime, pkKeys->GetKeyAt(uiLast, ucSize), pkKeys->GetKeyAt(uiNext, ucSize), &fResult);
+		NiAnimationKey_ms_interps[eType](fNormTime, pkKeys->GetKeyAt(uiLast, ucSize), pkKeys->GetKeyAt(uiNext, ucSize), &fReturn);
 	} else {
-		fResult = pkKeys->GetKeyAt(uiLast, ucSize)->m_fValue;
+		fReturn = pkKeys->GetKeyAt(uiLast, ucSize)->m_fValue;
 	}
 	uiLastIdx = uiLast;
-	return fResult;
+	return fReturn;
 }
 
 // @f4 0x141c2d3a0
@@ -92,18 +92,18 @@ struct KeyF { float time; float value; };
 float NiFloatKey_GenInterp(unsigned lo, const char* table, int a, unsigned count, unsigned* tmp, uint8_t stride);
 extern float NiFloatKey_ms_fDefault;
 
-float NiFloatKey_GenInterpDefault(float t, const char* table, int a, unsigned count, uint8_t stride)
+float NiFloatKey_GenInterpDefault(float fTime, const char* pkKeys, int eType, unsigned count, uint8_t ucSize)
 {
     if (count != 0) {
-        const KeyF* first = (const KeyF*)table;
-        if (t < first->time)
+        const KeyF* first = (const KeyF*)pkKeys;
+        if (fTime < first->time)
             return first->value;
-        unsigned last = (count - 1) * stride;
-        const KeyF* end = (const KeyF*)(table + last);
-        if (t > end->time)
+        unsigned last = (count - 1) * ucSize;
+        const KeyF* end = (const KeyF*)(pkKeys + last);
+        if (fTime > end->time)
             return end->value;
         unsigned tmp = 0;
-        return NiFloatKey_GenInterp(last, table, a, count, &tmp, stride);
+        return NiFloatKey_GenInterp(last, pkKeys, eType, count, &tmp, ucSize);
     }
     return NiFloatKey_ms_fDefault;
 }

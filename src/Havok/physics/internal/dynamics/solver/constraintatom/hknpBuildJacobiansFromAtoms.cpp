@@ -391,15 +391,15 @@ struct CallData {
 
 void hk1dLinearBilateralConstraintUserTauBuildJacobian(CallData* data, void* arg2, void* arg5, const hkTransformf* transforms);
 
-void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const hkpLinSoftConstraintAtom& control, void* in, const hkTransformf& source, const hkTransformf& transforms, void* out)
+void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const hkpLinSoftConstraintAtom& atom, void* in, const hkTransformf& baseA, const hkTransformf& baseB, void* out)
 {
-    CallData data;
-    data.first = source.entries[3];
-    data.second = transforms.entries[3];
-    data.third = transforms.entries[control.m_axisIndex];
-    data.unk30 = control.m_tau;
-    data.unk34 = control.m_damping;
-    hk1dLinearBilateralConstraintUserTauBuildJacobian(&data, in, out, &transforms);
+    CallData bp;
+    bp.first = baseA.entries[3];
+    bp.second = baseB.entries[3];
+    bp.third = baseB.entries[atom.m_axisIndex];
+    bp.unk30 = atom.m_tau;
+    bp.unk34 = atom.m_damping;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian(&bp, in, out, &baseB);
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom
 
@@ -593,50 +593,50 @@ struct BlendItem
 
 void hk1dAngularBilateralConstraintBuildJacobian(BlendItem* item, void* context, void* output);
 
-void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom& control, void* context,
-                   const uint8_t* firstBuffer, const uint8_t* secondBuffer,
-                   void* output)
+void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom& atom, void* in,
+                   const uint8_t* baseA, const uint8_t* baseB,
+                   void* out)
 {
-    uint8_t mode = control.m_numConstrainedAxes;
-    BlendItem item;
+    uint8_t mode = atom.m_numConstrainedAxes;
+    BlendItem bp;
 
     if (mode != 2)
     {
-        int32_t index = control.m_firstConstrainedAxis;
-        for (; index < control.m_numConstrainedAxes + control.m_firstConstrainedAxis; ++index)
+        int32_t i = atom.m_firstConstrainedAxis;
+        for (; i < atom.m_numConstrainedAxes + atom.m_firstConstrainedAxis; ++i)
         {
-            uint8_t t0 = modulo3Table[index];
-            uint8_t t1 = modulo3Table[index + 1];
-            uint8_t t2 = modulo3Table[index + 2];
+            uint8_t t0 = modulo3Table[i];
+            uint8_t t1 = modulo3Table[i + 1];
+            uint8_t t2 = modulo3Table[i + 2];
 
-            item.second.value = *reinterpret_cast<const __m128*>(firstBuffer + t0);
-            item.first.value = *reinterpret_cast<const __m128*>(firstBuffer + t1);
-            item.third.value = *reinterpret_cast<const __m128*>(secondBuffer + t2);
-            hk1dAngularBilateralConstraintBuildJacobian(&item, context, output);
+            bp.second.value = *reinterpret_cast<const __m128*>(baseA + t0);
+            bp.first.value = *reinterpret_cast<const __m128*>(baseA + t1);
+            bp.third.value = *reinterpret_cast<const __m128*>(baseB + t2);
+            hk1dAngularBilateralConstraintBuildJacobian(&bp, in, out);
         }
     }
     else
     {
-        uint8_t m_firstConstrainedAxis = control.m_firstConstrainedAxis;
+        uint8_t m_firstConstrainedAxis = atom.m_firstConstrainedAxis;
         uint8_t packed = modulo3Table[m_firstConstrainedAxis + 2];
-        uint8_t index = packed >> 4;
-        uint8_t i1 = modulo3Table[index + 1];
-        uint8_t i2 = modulo3Table[index + 2];
+        uint8_t i = packed >> 4;
+        uint8_t i1 = modulo3Table[i + 1];
+        uint8_t i2 = modulo3Table[i + 2];
 
         const BlendVector* vectors =
-            reinterpret_cast<const BlendVector*>(firstBuffer);
+            reinterpret_cast<const BlendVector*>(baseA);
 
-        (&item.first.value)[0] = vectors[index].value;
-        (&item.third.value)[0] = *reinterpret_cast<const __m128*>(secondBuffer + i1);
-        (&item.second.value)[0] = *reinterpret_cast<const __m128*>(secondBuffer + i2);
-        hk1dAngularBilateralConstraintBuildJacobian(&item, context, output);
+        (&bp.first.value)[0] = vectors[i].value;
+        (&bp.third.value)[0] = *reinterpret_cast<const __m128*>(baseB + i1);
+        (&bp.second.value)[0] = *reinterpret_cast<const __m128*>(baseB + i2);
+        hk1dAngularBilateralConstraintBuildJacobian(&bp, in, out);
 
-        (&item.third.value)[0] = *reinterpret_cast<const __m128*>(secondBuffer + i2);
+        (&bp.third.value)[0] = *reinterpret_cast<const __m128*>(baseB + i2);
         __m128 zero = _mm_setzero_ps();
         __m128i signBits = _mm_insert_epi16(_mm_castps_si128(zero), 0x8000, 1);
         __m128 mask = _mm_castsi128_ps(_mm_shuffle_epi32(signBits, 0));
-        (&item.second.value)[0] = _mm_xor_ps(mask, *reinterpret_cast<const __m128*>(secondBuffer + i1));
-        hk1dAngularBilateralConstraintBuildJacobian(&item, context, output);
+        (&bp.second.value)[0] = _mm_xor_ps(mask, *reinterpret_cast<const __m128*>(baseB + i1));
+        hk1dAngularBilateralConstraintBuildJacobian(&bp, in, out);
     }
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromAngAtom
@@ -2291,12 +2291,12 @@ void hkpStableStiffSpringSchema::setArms(hkVector4f const& vArmA, hkVector4f con
     const hkVector4fComparison cmpB = armLenB.greater(eps);
     hkSimdFloat32 invArmLenA; invArmLenA.setReciprocal(armLenA);
     hkSimdFloat32 invArmLenB; invArmLenB.setReciprocal(armLenB);
-    hkVector4f armA; armA.setMul(vArmA, invArmLenA);
-    hkVector4f armB; armB.setMul(vArmB, invArmLenB);
-    armA.setSelect(cmpA, armA, big);
-    armB.setSelect(cmpB, armB, big);
-    m_armVecA.setXYZ_W(armA, armLenA);
-    m_armVecB.setXYZ_W(armB, armLenB);
+    hkVector4f dA; dA.setMul(vArmA, invArmLenA);
+    hkVector4f dB; dB.setMul(vArmB, invArmLenB);
+    dA.setSelect(cmpA, dA, big);
+    dB.setSelect(cmpB, dB, big);
+    m_armVecA.setXYZ_W(dA, armLenA);
+    m_armVecB.setXYZ_W(dB, armLenB);
 }
 }   // namespace ns_hkpStableStiffSpringSchema_setArms
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2355,10 +2355,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x1419df1e0
-void hkpDeformableLinSchema::setPivots(const hkVector4f& pivotA, const hkVector4f& pivotB)
+void hkpDeformableLinSchema::setPivots(const hkVector4f& vArmA, const hkVector4f& vArmB)
 {
-    m_pivotA.setXYZ_W(pivotA, pivotA.length<3>());
-    m_pivotB.setXYZ_W(pivotB, pivotB.length<3>());
+    m_pivotA.setXYZ_W(vArmA, vArmA.length<3>());
+    m_pivotB.setXYZ_W(vArmB, vArmB.length<3>());
 }
 }   // namespace ns_hkpDeformableLinSchema_setPivots
 #pragma pop_macro("hkSse_floatHalf")

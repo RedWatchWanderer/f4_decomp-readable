@@ -832,10 +832,10 @@ public:
 };
 
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~hkUnnamedElement();
+		t[i].~hkUnnamedElement();
 }
 
 template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -867,10 +867,10 @@ public:
 };
 
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~hkUnnamedElement();
+		t[i].~hkUnnamedElement();
 }
 
 template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -902,10 +902,10 @@ public:
 };
 
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~hkUnnamedElement();
+		t[i].~hkUnnamedElement();
 }
 
 template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -1405,17 +1405,17 @@ struct Entry16Array
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack(Entry16Array* array, void* lock, const BoolVariableInfo* entry)
+void hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack(Entry16Array* array, void* alloc, const BoolVariableInfo* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x10);
+        hkArrayUtil_reserveMore(alloc, (IntArray*)array, 0x10);
 
     BoolVariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
-        hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
-        slot->unk08 = entry->unk08;
-        slot->unk09 = entry->unk09;
+        hkStringPtr_ctor_2((Object*)slot, (const Object*)t);
+        slot->unk08 = t->unk08;
+        slot->unk09 = t->unk09;
     }
 
     array->size++;
@@ -1444,17 +1444,17 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(IntVariableInfo* dest, const IntVariableInfo* src);
 
-void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(EntryArray* array, void* lock, const IntVariableInfo* entry)
+void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(EntryArray* array, void* alloc, const IntVariableInfo* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x10);
+        hkArrayUtil_reserveMore(alloc, (IntArray*)array, 0x10);
 
     IntVariableInfo* slot = &array->data[array->size];
     if (slot != 0)
     {
-        hkStringPtr_ctor_2(slot, entry);
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
+        hkStringPtr_ctor_2(slot, t);
+        slot->unk08 = t->unk08;
+        slot->unk0c = t->unk0c;
     }
 
     ++array->size;
@@ -1491,18 +1491,18 @@ struct Object3
 void hkArrayUtil_reserveMore(void*, Object*, int);
 void hkStringPtr_ctor_2(void*, void*);
 
-void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(Object* apArg1, void* apArg2, RealVariableInfo* apArg3)
+void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(Object* apArg1, void* alloc, RealVariableInfo* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x10);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x10);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 16) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 16);
-        hkStringPtr_ctor_2(sub, apArg3);
-        sub->m8 = apArg3->m8;
-        sub->mc = apArg3->mc;
+        hkStringPtr_ctor_2(sub, t);
+        sub->m8 = t->m8;
+        sub->mc = t->mc;
     }
     ++apArg1->m8;
 }
@@ -1532,20 +1532,20 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(EntryArray* array, void* lock, const Vector4VariableInfo* entry)
+void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(EntryArray* array, void* alloc, const Vector4VariableInfo* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x20);
+        hkArrayUtil_reserveMore(alloc, (IntArray*)array, 0x20);
 
     Vector4VariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
-        hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
-        slot->unk10 = entry->unk10;
-        slot->unk14 = entry->unk14;
-        slot->unk18 = entry->unk18;
+        hkStringPtr_ctor_2((Object*)slot, (const Object*)t);
+        slot->unk08 = t->unk08;
+        slot->unk0c = t->unk0c;
+        slot->unk10 = t->unk10;
+        slot->unk14 = t->unk14;
+        slot->unk18 = t->unk18;
     }
 
     array->size++;
@@ -1871,7 +1871,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArray_pushBack_BoolVariableInfo(EntryArray* array, const BoolVariableInfo* entry)
+void hkArray_pushBack_BoolVariableInfo(EntryArray* array, const BoolVariableInfo* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x10);
@@ -1879,9 +1879,9 @@ void hkArray_pushBack_BoolVariableInfo(EntryArray* array, const BoolVariableInfo
     BoolVariableInfo* slot = &array->data[array->size];
     if (slot != 0)
     {
-        hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
-        slot->m_value = entry->m_value;
-        slot->m_tweakOn = entry->m_tweakOn;
+        hkStringPtr_ctor_2((Object*)slot, (const Object*)e);
+        slot->m_value = e->m_value;
+        slot->m_tweakOn = e->m_tweakOn;
     }
 
     array->size++;
@@ -1911,7 +1911,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, IntArray*, uint32_t);
 void hkStringPtr_ctor_2(Object*, const Object*);
 
-void hkArray_pushBack_IntVariableInfo(EntryArray* array, const IntVariableInfo* entry)
+void hkArray_pushBack_IntVariableInfo(EntryArray* array, const IntVariableInfo* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, reinterpret_cast<IntArray*>(array), 0x10);
@@ -1919,9 +1919,9 @@ void hkArray_pushBack_IntVariableInfo(EntryArray* array, const IntVariableInfo* 
     IntVariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
-        hkStringPtr_ctor_2(reinterpret_cast<Object*>(slot), reinterpret_cast<const Object*>(entry));
-        slot->m_value = entry->m_value;
-        slot->m_tweakOn = entry->m_tweakOn;
+        hkStringPtr_ctor_2(reinterpret_cast<Object*>(slot), reinterpret_cast<const Object*>(e));
+        slot->m_value = e->m_value;
+        slot->m_tweakOn = e->m_tweakOn;
     }
 
     array->size++;
@@ -1959,7 +1959,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 void hkStringPtr_ctor_2(void*, void*);
 
-void hkArray_pushBack_RealVariableInfo(Object* apArg1, RealVariableInfo* apArg2)
+void hkArray_pushBack_RealVariableInfo(Object* apArg1, RealVariableInfo* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1968,9 +1968,9 @@ void hkArray_pushBack_RealVariableInfo(Object* apArg1, RealVariableInfo* apArg2)
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 16) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 16);
-        hkStringPtr_ctor_2(sub, apArg2);
-        sub->m8 = apArg2->m8;
-        sub->m10 = apArg2->m10;
+        hkStringPtr_ctor_2(sub, e);
+        sub->m8 = e->m8;
+        sub->m10 = e->m10;
     }
     ++apArg1->m8;
 }
@@ -2002,7 +2002,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArray_pushBack_Vector4VariableInfo(EntryArray* array, const Vector4VariableInfo* entry)
+void hkArray_pushBack_Vector4VariableInfo(EntryArray* array, const Vector4VariableInfo* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
@@ -2010,12 +2010,12 @@ void hkArray_pushBack_Vector4VariableInfo(EntryArray* array, const Vector4Variab
     Vector4VariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
-        hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
-        slot->m_x = entry->m_x;
-        slot->m_y = entry->m_y;
-        slot->m_z = entry->m_z;
-        slot->m_w = entry->m_w;
-        slot->m_tweakOn = entry->m_tweakOn;
+        hkStringPtr_ctor_2((Object*)slot, (const Object*)e);
+        slot->m_x = e->m_x;
+        slot->m_y = e->m_y;
+        slot->m_z = e->m_z;
+        slot->m_w = e->m_w;
+        slot->m_tweakOn = e->m_tweakOn;
     }
 
     ++array->size;

@@ -18,15 +18,15 @@ public:
 };
 
 void hkDisplayCone::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a) {
-    hkArray<hkVector4f, hkContainerHeapAllocator> verts;
-    verts.reserve(256);
-    generateConeVertices(verts);
+    hkArray<hkVector4f, hkContainerHeapAllocator> conePoints;
+    conePoints.reserve(256);
+    generateConeVertices(conePoints);
 
     lines._setSize(a, m_numSegments * 4);
     for (int i = 0; i < m_numSegments; ++i) {
         lines[i * 4 + 0] = m_position;
-        lines[i * 4 + 1] = verts[i];
-        lines[i * 4 + 2] = verts[i];
-        lines[i * 4 + 3] = verts[(i + 1) % m_numSegments];
+        lines[i * 4 + 1] = conePoints[i];
+        lines[i * 4 + 2] = conePoints[i];
+        lines[i * 4 + 3] = conePoints[(i + 1) % m_numSegments];
     }
 }

@@ -36,15 +36,15 @@ struct hclCapsuleShape : public hkReferencedObject
 };
 
 void hclCapsuleShape::getClosestPoint4(
-    const hkVector4f* const vIn,
-    const hkVector4f& vInRadius,
-    const hkUint16* const indices,
-    hkVector4f* const closestPointsOut,
-    hkVector4f* const normalsOut,
-    hkVector4f& distancesOut) const
+    const hkVector4f* const P,
+    const hkVector4f& radii,
+    const hkUint16* const particleIndices,
+    hkVector4f* const pointOnSurface,
+    hkVector4f* const normal,
+    hkVector4f& signedDistance) const
 {
-    (void)vInRadius;
-    (void)indices;
+    (void)radii;
+    (void)particleIndices;
 
     hkVector4f params;
     params.load<4>(&m_radius);
@@ -56,10 +56,10 @@ void hclCapsuleShape::getClosestPoint4(
     ab.setSub(m_end, start);
 
     hkVector4f d0, d1, d2, d3;
-    d0.setSub(vIn[0], start);
-    d1.setSub(vIn[1], start);
-    d2.setSub(vIn[2], start);
-    d3.setSub(vIn[3], start);
+    d0.setSub(P[0], start);
+    d1.setSub(P[1], start);
+    d2.setSub(P[2], start);
+    d3.setSub(P[3], start);
 
     hkVector4f t;
     hkVector4fUtil::dot3_1vs4(ab, d0, d1, d2, d3, t);
@@ -74,10 +74,10 @@ void hclCapsuleShape::getClosestPoint4(
     c3.setAddMul(start, ab, t.getComponent(3));
 
     hkVector4f n0, n1, n2, n3;
-    n0.setSub(vIn[0], c0);
-    n1.setSub(vIn[1], c1);
-    n2.setSub(vIn[2], c2);
-    n3.setSub(vIn[3], c3);
+    n0.setSub(P[0], c0);
+    n1.setSub(P[1], c1);
+    n2.setSub(P[2], c2);
+    n3.setSub(P[3], c3);
 
     hkVector4f lenSq;
     hkVector4fUtil::dot3_4vs4(n0, n0, n1, n1, n2, n2, n3, n3, lenSq);
@@ -95,17 +95,17 @@ void hclCapsuleShape::getClosestPoint4(
     hkVector4f radVec;
     radVec.setAll(radius);
     dist.sub(radVec);
-    distancesOut = dist;
+    signedDistance = dist;
 
-    closestPointsOut[0].setAddMul(c0, n0, radius);
-    closestPointsOut[1].setAddMul(c1, n1, radius);
-    closestPointsOut[2].setAddMul(c2, n2, radius);
-    closestPointsOut[3].setAddMul(c3, n3, radius);
+    pointOnSurface[0].setAddMul(c0, n0, radius);
+    pointOnSurface[1].setAddMul(c1, n1, radius);
+    pointOnSurface[2].setAddMul(c2, n2, radius);
+    pointOnSurface[3].setAddMul(c3, n3, radius);
 
-    normalsOut[0] = n0;
-    normalsOut[1] = n1;
-    normalsOut[2] = n2;
-    normalsOut[3] = n3;
+    normal[0] = n0;
+    normal[1] = n1;
+    normal[2] = n2;
+    normal[3] = n3;
 }
 }   // namespace ns_hclCapsuleShape_getClosestPoint4
 #pragma pop_macro("HK_MASKTOCMP_F")

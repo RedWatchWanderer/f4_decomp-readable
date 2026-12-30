@@ -199,10 +199,10 @@ inline void ApplyScaled(void* target, void* source, float factor)
     PlayerCharacter_UpdatePlayerCombat(target, VATS_GetPlayerUpdateMult(source) * factor);
 }
 
-void CombatManager::Update(bool skip)
+void CombatManager::Update(bool abTimeStopped)
 {
     AllocationTagScope tag(0x71);
-    if (!skip) {
+    if (!abTimeStopped) {
         LockGuard guard(&CombatGroupLock);
         for (uint32_t index = 0; index < CombatGroups_m_usSize; ++index) {
             Child* child = CombatGroups_m_pBase[index];

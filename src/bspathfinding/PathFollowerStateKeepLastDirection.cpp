@@ -180,9 +180,9 @@ void PathFollowerStateKeepLastDirection::LoadGame(BSPathingStreamRead& arStream,
 {
     BSPathingStream::Trait<NiPoint3A>::Read(arStream, LastDirectionEuler);
     arStream.ReadFloat(fLastSpeed);
-    uint32_t uiFunctorID = 0xffffffff;
-    arStream.ReadUInt32(uiFunctorID);
-    pCheckEndReachedFunctor = arFunctorMapper.GetCheckEndReachedFunctorFromIndex(uiFunctorID);
+    uint32_t uifunctorIndex = 0xffffffff;
+    arStream.ReadUInt32(uifunctorIndex);
+    pCheckEndReachedFunctor = arFunctorMapper.GetCheckEndReachedFunctorFromIndex(uifunctorIndex);
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_LoadGame
 

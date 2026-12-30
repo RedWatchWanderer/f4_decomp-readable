@@ -811,9 +811,9 @@ struct CloneReserver
     CloneReserver* BSCloneReserver_ctor(NiAVObject* object, uint32_t reserveCount);
 };
 
-CloneReserver* CloneReserver::BSCloneReserver_ctor(NiAVObject* object, uint32_t reserveCount)
+CloneReserver* CloneReserver::BSCloneReserver_ctor(NiAVObject* apKey, uint32_t aiCloneCount)
 {
-    this->CloneReserver::CloneReserver(object, reserveCount);
+    this->CloneReserver::CloneReserver(apKey, aiCloneCount);
     return this;
 }
 }   // namespace ns_BSCloneReserver_ctor
@@ -922,15 +922,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -987,11 +987,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_NiAVObject(PointerArray* array, void* const& item)
+int32_t Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_NiAVObject(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1162,19 +1162,19 @@ static inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uin
     return result;
 }
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(Table* table, Entry* entries, uint32_t hash, const uint64_t* key, Obj** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(Table* table, Entry* apTable, uint32_t auiHashValue, const uint64_t* aKey, Obj** aValue)
 {
-    Entry* entry = Find(table, entries, hash, key);
+    Entry* entry = Find(table, apTable, auiHashValue, aKey);
     bool found = entry ? true : false;
     if (found)
     {
         Obj* obj = entry->value;
-        Obj* old = *out;
+        Obj* old = *aValue;
         if (obj != old)
         {
             if (obj)
                 _InterlockedIncrement(&obj->refCount);
-            *out = obj;
+            *aValue = obj;
             BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(old);
         }
     }
@@ -1230,19 +1230,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1401cb110
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -1255,7 +1255,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1263,7 +1263,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1304,12 +1304,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint
@@ -1381,13 +1381,13 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_BSClonePools(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_BSClonePools(Table* table, uint32_t auiSize)
 {
     uint32_t capacity;
-    if (requested != 0) {
+    if (auiSize != 0) {
         capacity = 1;
         uint32_t steps = 31;
-        while (capacity < requested) {
+        while (capacity < auiSize) {
             if (steps-- == 0)
                 break;
             capacity += capacity;
@@ -1400,7 +1400,7 @@ Table* BSTScatterTableBase_ctor_BSClonePools(Table* table, uint32_t requested)
     table->mask = capacity;
     table->field_10 = &BSTScatterTableKernel_deadbeef_BSClonePools;
     Entry* entries;
-    if (requested != 0) {
+    if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
@@ -1408,7 +1408,7 @@ Table* BSTScatterTableBase_ctor_BSClonePools(Table* table, uint32_t requested)
         entries = 0;
     }
     table->entries = entries;
-    if (requested != 0 && entries != 0) {
+    if (auiSize != 0 && entries != 0) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             Entry* entry = entries;
@@ -1455,7 +1455,7 @@ struct ClonePool {
     uint32_t uiDesiredClones;                      // +0x40
 };
 
-extern "C" ClonePool* BSClonePools_ClonePool_ctor(ClonePool* self, NiAVObject* provider, uint32_t count)
+extern "C" ClonePool* BSClonePools_ClonePool_ctor(ClonePool* self, NiAVObject* apBaseObject, uint32_t uiInitialClones)
 {
     self->uiRefCount = 0;
 
@@ -1463,18 +1463,18 @@ extern "C" ClonePool* BSClonePools_ClonePool_ctor(ClonePool* self, NiAVObject* p
     BSTArrayHeapAllocator_ctor(&a1->allocator);
     BSTArrayBase_ctor(&a1->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor1(&a1->allocator);
-    BSTArrayBase_InitialReserve(&a1->base, &functor1, count, sizeof(void*));
+    BSTArrayBase_InitialReserve(&a1->base, &functor1, uiInitialClones, sizeof(void*));
 
     OwnedArray* a2 = &self->UsedClones;
     BSTArrayHeapAllocator_ctor(&a2->allocator);
     BSTArrayBase_ctor(&a2->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor2(&a2->allocator);
-    BSTArrayBase_InitialReserve(&a2->base, &functor2, count, sizeof(void*));
+    BSTArrayBase_InitialReserve(&a2->base, &functor2, uiInitialClones, sizeof(void*));
 
-    self->spBaseObject = provider;
-    if (provider)
-        _InterlockedIncrement(&provider->refCount);
-    self->uiDesiredClones = count;
+    self->spBaseObject = apBaseObject;
+    if (apBaseObject)
+        _InterlockedIncrement(&apBaseObject->refCount);
+    self->uiDesiredClones = uiInitialClones;
     return self;
 }
 }   // namespace ns_BSClonePools_ClonePool_ctor
@@ -1528,9 +1528,9 @@ struct RefPtr
 
 void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(RefObject* object);
 
-RefPtr* BSTSmartPointer_operator_assign_BSClonePool(RefPtr* self, RefPtr* source)
+RefPtr* BSTSmartPointer_operator_assign_BSClonePool(RefPtr* self, RefPtr* aRhs)
 {
-    RefObject* newObject = source->object;
+    RefObject* newObject = aRhs->object;
     RefObject* oldObject = self->object;
     if (newObject != oldObject)
     {
@@ -1557,14 +1557,14 @@ struct RefPtr
 
 void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(RefObject* object);
 
-RefPtr* BSTSmartPointer_operator_assign_BSClonePool_2(RefPtr* self, RefObject* source)
+RefPtr* BSTSmartPointer_operator_assign_BSClonePool_2(RefPtr* self, RefObject* apRhs)
 {
     RefObject* previous = self->object;
-    if (source != previous)
+    if (apRhs != previous)
     {
-        if (source != NULL)
-            _InterlockedIncrement(&source->refCount);
-        self->object = source;
+        if (apRhs != NULL)
+            _InterlockedIncrement(&apRhs->refCount);
+        self->object = apRhs;
         BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(previous);
     }
     return self;
@@ -1696,9 +1696,9 @@ struct Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntru
 };
 
 // Allocates the entry block for count entries.
-void* Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BSClonePools(uint32_t count)
+void* Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BSClonePools(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSClonePools
 
@@ -1712,12 +1712,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSClonePools(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSClonePools(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSClonePools
 
@@ -1748,9 +1748,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BSClonePools(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_BSClonePools(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSClonePools
 
@@ -1765,12 +1765,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -1811,9 +1811,9 @@ struct PointerMap
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(PointerMap* map, MapEntry* entries, uint32_t hash, void* const* key, MapValue** value);
 
 // Looks the key up, storing its value when found; returns whether it was.
-bool PointerMap::BSTScatterTableBase_GetAtImpl_BSClonePools(void* const* key, MapValue** value)
+bool PointerMap::BSTScatterTableBase_GetAtImpl_BSClonePools(void* const* aKey, MapValue** aValue)
 {
-    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(this, entries, HashKey(*key), key, value);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(this, entries, HashKey(*aKey), aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSClonePools
 
@@ -1838,15 +1838,15 @@ struct Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntru
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSClonePools(Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* entries)
+Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSClonePools(Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1872,9 +1872,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems
 
@@ -2011,13 +2011,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BSClonePools(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BSClonePools(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSClonePools
 
@@ -2054,15 +2054,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -2085,12 +2085,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(HashTable* table, HashEntry* entries, uint32_t hash,
                    const uint64_t* key, HashRemovalContext* context);
 
-bool BSTScatterTableBase_RemoveImpl_BSClonePools(HashTable* table, const uint64_t* key)
+bool BSTScatterTableBase_RemoveImpl_BSClonePools(HashTable* table, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashRemovalContext context;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(table, table->entries, hash, key, &context);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(table, table->entries, hash, aKey, &context);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSClonePools
 
@@ -2126,13 +2126,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPo
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSClonePools(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -2141,7 +2141,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2149,7 +2149,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }

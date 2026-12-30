@@ -17,9 +17,9 @@ public:
     virtual ~hclInputConvertOperator();
 };
 
-void finishLoadedObjecthclInputConvertOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclInputConvertOperator(void* p, int finishing)
 {
-    ::new (a_object) hclInputConvertOperator(a_flag);
+    ::new (p) hclInputConvertOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclInputConvertOperator
 
@@ -37,8 +37,8 @@ public:
 
 const void* getVtablehclInputConvertOperator()
 {
-    uint64_t buffer[12];
-    hclInputConvertOperator* object = ::new (buffer) hclInputConvertOperator(0);
+    uint64_t u[12];
+    hclInputConvertOperator* object = ::new (u) hclInputConvertOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclInputConvertOperator

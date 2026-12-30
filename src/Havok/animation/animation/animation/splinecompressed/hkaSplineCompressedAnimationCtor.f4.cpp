@@ -371,9 +371,9 @@ void hkaSplineCompressedAnimation::initialize(
                 for (int subTrack = 0; subTrack < numSubTracks; ++subTrack)
                 {
                     hkVector4f mean = getMean(samplePoints[subTrack]);
-                    hkVector4f maxp = getMax(samplePoints[subTrack]);
-                    hkVector4f minp;
-                    hkaSplineCompressedAnimation_getMax(&minp, samplePoints[subTrack]);
+                    hkVector4f minp = getMax(samplePoints[subTrack]);
+                    hkVector4f maxp;
+                    hkaSplineCompressedAnimation_getMax(&maxp, samplePoints[subTrack]);
 
                     if (subTrack == 1)
                     {
@@ -386,7 +386,7 @@ void hkaSplineCompressedAnimation::initialize(
                     I[2] = hkVector4f::getConstant<HK_QUADREAL_1>();
                     I[2].zeroComponent<3>();
 
-                    hkUint8 mask = isStatic(mean, maxp, minp, tolerance[subTrack], I[subTrack]);
+                    hkUint8 mask = isStatic(mean, minp, maxp, tolerance[subTrack], I[subTrack]);
 
                     if (trackType == 1 && mask == 0)
                     {
@@ -439,9 +439,9 @@ void hkaSplineCompressedAnimation::initialize(
                     {
                         if (mask & 0xf0)
                         {
-                            maxp = getMax(controlPoints);
+                            minp = getMax(controlPoints);
                             hkVector4f tmpMin;
-                            minp.m_quad = hkaSplineCompressedAnimation_getMax(&tmpMin, controlPoints)->m_quad;
+                            maxp.m_quad = hkaSplineCompressedAnimation_getMax(&tmpMin, controlPoints)->m_quad;
                         }
                         TrackCompressionParams::ScalarQuantization sq;
                         if (trackType == 0)
@@ -452,7 +452,7 @@ void hkaSplineCompressedAnimation::initialize(
                         {
                             sq = params.m_floatQuantizationType;
                         }
-                        writePoints(mask, sq, mean, maxp, minp, n - 1, controlPoints);
+                        writePoints(mask, sq, mean, minp, maxp, n - 1, controlPoints);
                     }
 
                     writeAlign(4, m_data);

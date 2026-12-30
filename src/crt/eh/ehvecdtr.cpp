@@ -8,9 +8,9 @@
 // @f4 0x142937308
 __declspec(noreturn) void terminate();
 
-int ArrayUnwindFilter_ehvecdtr(void** exceptionInfo)
+int ArrayUnwindFilter_ehvecdtr(void** pExPtrs)
 {
-    uint32_t code = *(uint32_t*)(*exceptionInfo);
+    uint32_t code = *(uint32_t*)(*pExPtrs);
     if (code == 0xe06d7363)
     {
         terminate();

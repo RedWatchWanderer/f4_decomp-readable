@@ -416,8 +416,8 @@ bool TESObject_ReplaceModel(TESObject* self)
 {
     ContextSave save(100);
     void* target = self->GetTarget(0);
-    Request req;
-    ProcessForwardableRequest(target, &req);
+    Request UpdateData;
+    ProcessForwardableRequest(target, &UpdateData);
     save.Restore();
     return true;
 }
@@ -457,27 +457,27 @@ public:
 };
 
 NiAVObject* TESObject_FindGeometryByName(NiAVObject* obj, const char* findName);
-NiAVObject* TESObject_FindGeometryByName(NiAVObject* obj, const char* findName)
+NiAVObject* TESObject_FindGeometryByName(NiAVObject* pObject, const char* cpName)
 {
-    if (obj)
+    if (pObject)
     {
-        Node* node = obj->GetAsNode();
+        Node* node = pObject->GetAsNode();
         if (node)
         {
             uint32_t i = node->childCount;
             while (i)
             {
                 --i;
-                NiAVObject* found = TESObject_FindGeometryByName(node->GetAt(i), findName);
+                NiAVObject* found = TESObject_FindGeometryByName(node->GetAt(i), cpName);
                 if (found)
                     return found;
             }
         }
-        else if (obj->GetNameOwner())
+        else if (pObject->GetNameOwner())
         {
-            const char* s = BSFixedString_QString(obj->name);
-            if (s && !_stricmp(findName, s))
-                return obj;
+            const char* s = BSFixedString_QString(pObject->name);
+            if (s && !_stricmp(cpName, s))
+                return pObject;
         }
     }
     return 0;
@@ -502,15 +502,15 @@ unsigned __int64 TESObjectREFR_GetModel(Arg1*);
 unsigned __int64 TESBipedModelForm_GetWorldModel(unsigned __int64, Arg1*);
 void TESModel_GetModel_TESForm(unsigned __int64);
 
-void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apArg1)
+void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apRef)
 {
-	if (apArg1)
+	if (apRef)
 	{
-	if ((apArg1->u1a == 0x41 ? apArg1 : 0))
+	if ((apRef->u1a == 0x41 ? apRef : 0))
 	{
-	if (((unsigned char)(apArg1->u440 >> 5) & 1))
+	if (((unsigned char)(apRef->u440 >> 5) & 1))
 	{
-	unsigned __int64 nPC = Actor_GetNPC(apArg1);
+	unsigned __int64 nPC = Actor_GetNPC(apRef);
 	unsigned __int64 model = TESNPC_GetModel(nPC, 1);
 	if (model)
 	{
@@ -518,13 +518,13 @@ void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apArg1)
 	}
 	}
 	}
-	unsigned __int64 model2 = TESObjectREFR_GetModel(apArg1);
+	unsigned __int64 model2 = TESObjectREFR_GetModel(apRef);
 	if (model2)
 	{
 	return;
 	}
 	}
-	unsigned __int64 worldModel = TESBipedModelForm_GetWorldModel(auiArg0, apArg1);
+	unsigned __int64 worldModel = TESBipedModelForm_GetWorldModel(auiArg0, apRef);
 	if (worldModel)
 	{
 	return;
@@ -551,11 +551,11 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds the "<name>.<value>" base string for the source and its argument.
 // src: reasoned name (the "%s.%.2f" literal; the string is later completed with a path and extension)
-int TESObject_GetScaledModelFileName(TESObject* self, TESObjectREFR* arg, char* buffer)
+int TESObject_GetScaledModelFileName(TESObject* self, TESObjectREFR* apRef, char* apScaledFileName)
 {
-    const char* name = TESObject_GetModelFileName(self, arg);
-    float value = TESObjectREFR_GetScale(arg);
-    return FormatTextBuffer(buffer, 0x104, "%s.%.2f", name, value);
+    const char* name = TESObject_GetModelFileName(self, apRef);
+    float value = TESObjectREFR_GetScale(apRef);
+    return FormatTextBuffer(apScaledFileName, 0x104, "%s.%.2f", name, value);
 }
 }   // namespace ns_TESObject_GetScaledModelFileName
 
@@ -862,9 +862,9 @@ struct Source
     BOUND_DATA value;
 };
 
-void TESBoundObject_CopyBoundData(TESBoundObject* destination, const Source* source)
+void TESBoundObject_CopyBoundData(TESBoundObject* destination, const Source* apCopy)
 {
-    destination->BoundData = source->value;
+    destination->BoundData = apCopy->value;
 }
 }   // namespace ns_TESBoundObject_CopyBoundData
 
@@ -1242,9 +1242,9 @@ struct AlchemyItem
     void* TESBoundObject_Clone3D_TESObject(TESObjectREFR* a, void* b);
 };
 
-void* AlchemyItem::TESBoundObject_Clone3D_TESObject(TESObjectREFR* a, void* b)
+void* AlchemyItem::TESBoundObject_Clone3D_TESObject(TESObjectREFR* apRequester, void* arsp3d)
 {
-    return Slot78(a, b, 0);
+    return Slot78(apRequester, arsp3d, 0);
 }
 }   // namespace ns_TESBoundObject_Clone3D_TESObject
 
@@ -1347,12 +1347,12 @@ public:
 extern __declspec(thread) unsigned int etMemContextS;
 void TESBoundObject_CloneLoadedGraphics(TESBoundObject*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3)
+void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 apRequester, unsigned __int64 arsp3d, bool aDeepCopy)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x64;
 	unsigned __int64 r0 = apThis->LoadGraphics();
-	TESBoundObject_CloneLoadedGraphics(apThis, auiArg1, r0, auiArg2, (unsigned char)((unsigned char)auiArg3));
+	TESBoundObject_CloneLoadedGraphics(apThis, apRequester, r0, arsp3d, (unsigned char)((unsigned char)aDeepCopy));
 	etMemContextS = v0;
 }
 }   // namespace ns_TESBoundObject_Clone3D_bool
@@ -1735,11 +1735,11 @@ public:
 };
 
 // Applies the item to the target when it is an actor, through the actor's equip slot; false otherwise.
-bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* item, TESObjectREFR* target, TESBoundObject* unused, int count)
+bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject* unused, int aiCount)
 {
-    Actor* actor = dynamic_cast<Actor*>(target);
-    if (actor && item) {
-        actor->EquipItem(item, count, true);
+    Actor* actor = dynamic_cast<Actor*>(apActionRef);
+    if (actor && apItemActivated) {
+        actor->EquipItem(apItemActivated, aiCount, true);
         return true;
     }
     return false;
@@ -1846,13 +1846,13 @@ extern void* pPlayer_2;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
-uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* source, bool enabled, uint32_t mode, float value)
+uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* apActor, bool abOwned, uint32_t mode, float afMoralityMult)
 {
-    if (enabled != 0)
+    if (abOwned != 0)
     {
-        if (value > real_40000000)
+        if (afMoralityMult > real_40000000)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->pCurrentProcess, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
             return 3;
         }
     }
@@ -1871,13 +1871,13 @@ Mesh* TESModelDB_ExistsIn(const char* path);
 Mesh* TESBoundObject_GetLODObjectExists(TESForm* form)
 {
     const char* modelPath = TESModel_GetModel_TESForm(form);
-    char path[260];
-    strcpy_s(path, sizeof(path), "Data\\Meshes\\");
-    strcat_s(path, sizeof(path), modelPath);
+    char pnewFileName[260];
+    strcpy_s(pnewFileName, sizeof(pnewFileName), "Data\\Meshes\\");
+    strcat_s(pnewFileName, sizeof(pnewFileName), modelPath);
 
-    const size_t pathLength = strlen(path);
-    strcpy_s(path + pathLength - 4, sizeof(path) - pathLength, "_lod.NIF");
-    return TESModelDB_ExistsIn(path);
+    const size_t pathLength = strlen(pnewFileName);
+    strcpy_s(pnewFileName + pathLength - 4, sizeof(pnewFileName) - pathLength, "_lod.NIF");
+    return TESModelDB_ExistsIn(pnewFileName);
 }
 }   // namespace ns_TESBoundObject_GetLODObjectExists
 
@@ -1950,10 +1950,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2022,10 +2022,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObject_lambda_1a958e87_operator_call(const uint32_t& key, void* const& item)
+bool TESObject_lambda_1a958e87_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2038,10 +2038,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObject_lambda_4a1659e0_operator_call(const uint32_t& key, void* const& item)
+bool TESObject_lambda_4a1659e0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2052,9 +2052,9 @@ namespace ns_TESObject_lambda_35999505_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObject_lambda_35999505_operator_call(void*, void* entry)
+bool TESObject_lambda_35999505_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObject_lambda_35999505_operator_call
@@ -2065,9 +2065,9 @@ namespace ns_TESObject_lambda_35999505_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObject_lambda_35999505_helper_func_cdecl(void** handle)
+bool TESObject_lambda_35999505_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObject_lambda_35999505_helper_func_cdecl
@@ -2079,10 +2079,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObject_lambda_5f0ec73d_operator_call(void* context, ManagedObject* const& object)
+bool TESObject_lambda_5f0ec73d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2099,10 +2099,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObject_lambda_5f0ec73d_helper_func_cdecl(ManagedObject* const& object)
+bool TESObject_lambda_5f0ec73d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2117,12 +2117,12 @@ namespace ns_TESObject_lambda_5f82410d_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -2158,9 +2158,9 @@ struct Functor
     }
 };
 
-uint32_t TESObject_lambda_75457fb2_operator_call(Functor* self, Form** form)
+uint32_t TESObject_lambda_75457fb2_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_TESObject_lambda_75457fb2_operator_call
 
@@ -2168,18 +2168,18 @@ uint32_t TESObject_lambda_75457fb2_operator_call(Functor* self, Form** form)
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_1f6c621a {
 extern void BGSKeywordFunc_InterpretKeyword(void* collector, void* child);
 // src: reasoned name; adds stored children and an optional virtual child to a collector.
-void CollectObjectChildren(void* object, void*** collector)
+void CollectObjectChildren(void* object, void*** arFunc)
 {
     char* state = static_cast<char*>(object);
     for (unsigned int index = 0; index < *reinterpret_cast<unsigned int*>(state + 0x18); ++index) {
         void** children = *reinterpret_cast<void***>(state + 0x10);
-        BGSKeywordFunc_InterpretKeyword(**collector, children[index]);
+        BGSKeywordFunc_InterpretKeyword(**arFunc, children[index]);
     }
     typedef void* (*GetAdditionalChild)(void*);
     void** vtable = *static_cast<void***>(object);
     void* child = ((GetAdditionalChild)vtable[7])(object);
     if (child)
-        BGSKeywordFunc_InterpretKeyword(**collector, child);
+        BGSKeywordFunc_InterpretKeyword(**arFunc, child);
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_1f6c621a
 

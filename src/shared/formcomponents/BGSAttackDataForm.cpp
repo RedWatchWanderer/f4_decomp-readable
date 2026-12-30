@@ -19,10 +19,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAttackDataForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSAttackDataForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -141,9 +141,9 @@ struct AttackHolder {
     AttackData* data;
 };
 
-void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* component)
+void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* apCopyFC)
 {
-    BGSAttackDataForm* form = dynamic_cast<BGSAttackDataForm*>(component);
+    BGSAttackDataForm* form = dynamic_cast<BGSAttackDataForm*>(apCopyFC);
     if (form) {
         AttackData* source = form->data;
         AttackData* old = self->data;
@@ -245,13 +245,13 @@ struct BGSAttackDataForm {
 };
 
 // Takes a reference to the new object and releases the old one.
-void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* other)
+void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* apAttackDataMap)
 {
     BGSAttackDataMap* old = spAttackDataMap;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        spAttackDataMap = other;
+    if (old != apAttackDataMap) {
+        if (apAttackDataMap)
+            _InterlockedIncrement(&apAttackDataMap->refCount);
+        spAttackDataMap = apAttackDataMap;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -287,10 +287,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAttackDataForm_lambda_e72898a3_operator_call(const uint32_t& key, void* const& item)
+bool BGSAttackDataForm_lambda_e72898a3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -312,9 +312,9 @@ namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl(void** handle)
+bool BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl
@@ -366,9 +366,9 @@ inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
     }
 }
 
-bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& entry)
+bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& aHandle)
 {
-    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    NotifyChangedAsset(aHandle, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
 }   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl

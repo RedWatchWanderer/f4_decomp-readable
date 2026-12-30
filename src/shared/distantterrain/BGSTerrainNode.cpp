@@ -1611,7 +1611,7 @@ extern "C" TerrainSettings BGSTerrainNode_Settings;     // BGSTerrainNode::Setti
 extern "C" TESWorldSpace* TES_GetWorldSpace(const TES* tes);  // TES::GetWorldSpace  // src: PDB 1.10.155
 extern "C" float BGSTerrainNode_GetRangeSq(const BGSTerrainNode* node, const NiPoint3& viewPosition);  // BGSTerrainNode::GetRangeSq  // src: PDB 1.10.155
 
-char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& viewPosition)
+char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
 {
     unsigned int level = (uiNodeState >> 21) & 0x3FC;
 
@@ -1629,7 +1629,7 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& viewPosition)
     if (QIntersectsLoadedRange())
         return true;
 
-    float rangeSq = BGSTerrainNode_GetRangeSq(this, viewPosition);
+    float rangeSq = BGSTerrainNode_GetRangeSq(this, aViewPosition);
 
     float distanceSq;
     switch (level) {
@@ -1756,13 +1756,13 @@ bool BGSTerrainNode::CheckNodeVisible(TESObjectCELL* apCurrentCell, bool abStric
     }
 
     {
-        int iY;
-        int iX;
-        apCurrentCell->GetDataXandY(iX, iY);
+        int iy32;
+        int ix32;
+        apCurrentCell->GetDataXandY(ix32, iy32);
         TESWorldSpace* pWorld = apCurrentCell->GetWorldSpace();
         if (bSameWorld) {
-            const int iCellX = static_cast<short>(iX);
-            const int iCellY = static_cast<short>(iY);
+            const int iCellX = static_cast<short>(ix32);
+            const int iCellY = static_cast<short>(iy32);
             for (short i = -1; i <= 1; ++i) {
                 for (short j = -1; j <= 1; ++j) {
                     const unsigned int uiKey = ((iCellX + i) << 16) | static_cast<unsigned short>(iCellY + j);
@@ -1809,32 +1809,32 @@ class BGSTerrainNode
 };
 
 // src: PC_PDB_2019 0x1407c75e0
-bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const NiPoint2& end,
-                                                 const NiPoint2* const corners)
+bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const NiPoint2& aLine1,
+                                                 const NiPoint2* const aCorners)
 {
     {
-        const NiPoint2 edge = end - start;
-        const NiPoint2 offset = corners[0] - start;
+        const NiPoint2 edge = aLine1 - start;
+        const NiPoint2 offset = aCorners[0] - start;
         if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
             return false;
         }
     }
     {
-        const NiPoint2 edge = end - start;
-        const NiPoint2 offset = corners[1] - start;
+        const NiPoint2 edge = aLine1 - start;
+        const NiPoint2 offset = aCorners[1] - start;
         if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
             return false;
         }
     }
     {
-        const NiPoint2 edge = end - start;
-        const NiPoint2 offset = corners[2] - start;
+        const NiPoint2 edge = aLine1 - start;
+        const NiPoint2 offset = aCorners[2] - start;
         if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
             return false;
         }
     }
-    const NiPoint2 edge = end - start;
-    const NiPoint2 offset = corners[3] - start;
+    const NiPoint2 edge = aLine1 - start;
+    const NiPoint2 offset = aCorners[3] - start;
     if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
         return false;
     }
@@ -1848,9 +1848,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainNode_lambda_f20c04a7_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSTerrainNode_lambda_f20c04a7_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1862,9 +1862,9 @@ namespace ns_BGSTerrainNode_lambda_0db21b38_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTerrainNode_lambda_0db21b38_operator_call(void*, void** handle)
+bool BGSTerrainNode_lambda_0db21b38_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTerrainNode_lambda_0db21b38_operator_call
@@ -2058,9 +2058,9 @@ struct BGSTerrainManager
 };
 
 // Appends an object to the list.
-void BGSTerrainManager::BGSTerrainManager_AddUpdateNode(ListedObject* object)
+void BGSTerrainManager::BGSTerrainManager_AddUpdateNode(ListedObject* apNode)
 {
-    objects.PushBack(object);
+    objects.PushBack(apNode);
 }
 }   // namespace ns_BGSTerrainManager_AddUpdateNode
 
@@ -2069,9 +2069,9 @@ namespace ns_BGSTerrainNode_GetInRangeSq {
 class BGSTerrainNode;
 float BGSTerrainNode_GetRangeSq(void* a, void* b);
 
-bool BGSTerrainNode_GetInRangeSq(BGSTerrainNode* a, void* b, float limit)
+bool BGSTerrainNode_GetInRangeSq(BGSTerrainNode* a, void* aViewPosition, float afRangeSq)
 {
-    return limit > BGSTerrainNode_GetRangeSq(a, b);
+    return afRangeSq > BGSTerrainNode_GetRangeSq(a, aViewPosition);
 }
 }   // namespace ns_BGSTerrainNode_GetInRangeSq
 

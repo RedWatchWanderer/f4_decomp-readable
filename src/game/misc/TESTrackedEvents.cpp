@@ -30,10 +30,10 @@ namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TESTrackedEvents_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool TESTrackedEvents_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TESTrackedEvents_lambda_3917b636_operator_call
@@ -51,10 +51,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool TESTrackedEvents_lambda_4b841932_operator_call(void* context, Entry** item)
+bool TESTrackedEvents_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -390,10 +390,10 @@ namespace ns_TESTrackedEvents_lambda_f3f2666a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TESTrackedEvents_lambda_f3f2666a_operator_call(unsigned int* apValue, void** appObject)
+bool TESTrackedEvents_lambda_f3f2666a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TESTrackedEvents_lambda_f3f2666a_operator_call
@@ -403,10 +403,10 @@ namespace ns_TESTrackedEvents_lambda_e706e7d1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TESTrackedEvents_lambda_e706e7d1_operator_call(unsigned int* apValue, void** appObject)
+bool TESTrackedEvents_lambda_e706e7d1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TESTrackedEvents_lambda_e706e7d1_operator_call
@@ -416,10 +416,10 @@ namespace ns_TESTrackedEvents_lambda_5cb9db26_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TESTrackedEvents_lambda_5cb9db26_operator_call(unsigned int* apValue, void** appObject)
+bool TESTrackedEvents_lambda_5cb9db26_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TESTrackedEvents_lambda_5cb9db26_operator_call
@@ -430,9 +430,9 @@ namespace ns_TESTrackedEvents_lambda_cb55aac6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESTrackedEvents_lambda_cb55aac6_operator_call(void*, void** handle)
+bool TESTrackedEvents_lambda_cb55aac6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESTrackedEvents_lambda_cb55aac6_operator_call
@@ -454,10 +454,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTrackedEvents_lambda_ba76e8bf_operator_call(void* context, ManagedObject* const& object)
+bool TESTrackedEvents_lambda_ba76e8bf_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -474,10 +474,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl(ManagedObject* const& object)
+bool TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -494,10 +494,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTrackedEvents_lambda_3b3b6907_operator_call(void* context, ManagedObject* const& object)
+bool TESTrackedEvents_lambda_3b3b6907_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -514,10 +514,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl(ManagedObject* const& object)
+bool TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3744,10 +3744,10 @@ public:
     int ActorItemEquippedToMiscStatHandler_ProcessEvent(const Event& event, void* source);
 };
 
-int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_ProcessEvent(const Event& event, void* source)
+int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_ProcessEvent(const Event& arEvt, void* source)
 {
-    ConsumableItemForm* item = event.pItem;
-    if (item && event.pEquipper && event.pEquipper == TESObjectREFR_pPlayerRefr) {
+    ConsumableItemForm* item = arEvt.pItem;
+    if (item && arEvt.pEquipper && arEvt.pEquipper == TESObjectREFR_pPlayerRefr) {
         if (item->formType == 0x30) {
             TESForm* firstKeyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[392];
             if (item->HasKeyword(firstKeyword, 0)) {
@@ -3960,13 +3960,13 @@ struct Cls {
     uint8_t unk10;
 };
 
-extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(Cls* self, Cls* other)
+extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(Cls* self, Cls* arEvt)
 {
     MiscStatManager_Increment(&TESTrackedEvents_strCriticalStrikes, true);
-    if (other->unk10 != 0) {
+    if (arEvt->unk10 != 0) {
         MiscStatManager_Increment(&TESTrackedEvents_strSneakAttacks, true);
-        if (other->unk00 != nullptr && other->unk08 != nullptr) {
-            uint32_t eax = static_cast<uint32_t>(static_cast<signed char>(other->unk08[0x2cf]));
+        if (arEvt->unk00 != nullptr && arEvt->unk08 != nullptr) {
+            uint32_t eax = static_cast<uint32_t>(static_cast<signed char>(arEvt->unk08[0x2cf]));
             if (eax <= 4 || eax == 8) {
                 ++eax;
                 if (eax <= 7) {
@@ -4023,8 +4023,8 @@ public:
 };
 
 // Bumps the misc stat when the player was the one disarmed; always continues.
-uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* event) {
-    if (event->pAttacker && event->pAttacker == TESObjectREFR_pPlayerRefr) {
+uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* arEvt) {
+    if (arEvt->pAttacker && arEvt->pAttacker == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strWeaponsDisarmed, true);
     }
     return 0;
@@ -4077,10 +4077,10 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strPlantsHarvested;
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 
-extern "C" int32_t HarvestToMiscStatHandler_ProcessEvent(void* self, uint8_t* obj)
+extern "C" int32_t HarvestToMiscStatHandler_ProcessEvent(void* self, uint8_t* arEvt)
 {
-    void* p = *reinterpret_cast<void**>(obj + 0x10);
-    if (p != nullptr && p == TESObjectREFR_pPlayerRefr && *reinterpret_cast<void**>(obj) != nullptr) {
+    void* p = *reinterpret_cast<void**>(arEvt + 0x10);
+    if (p != nullptr && p == TESObjectREFR_pPlayerRefr && *reinterpret_cast<void**>(arEvt) != nullptr) {
         MiscStatManager_Increment(&TESTrackedEvents_strPlantsHarvested, 1);
     }
     return 0;
@@ -4110,9 +4110,9 @@ struct HoursPassedToMiscStatHandler
     int HoursPassedToMiscStatHandler_ProcessEvent(const Event* event, void* source);
 };
 
-int HoursPassedToMiscStatHandler::HoursPassedToMiscStatHandler_ProcessEvent(const Event* event, void* source)
+int HoursPassedToMiscStatHandler::HoursPassedToMiscStatHandler_ProcessEvent(const Event* arEvt, void* source)
 {
-    if (event->bSleeping)
+    if (arEvt->bSleeping)
         MiscStatManager_Increment(&TESTrackedEvents_strHoursSlept, true);
     else
         MiscStatManager_Increment(&TESTrackedEvents_strHoursWaiting, true);
@@ -4137,9 +4137,9 @@ extern EventHandler TESTrackedEvents_strPantsExploded;
 
 void MiscStatManager_ModVal(EventHandler* handler, uint32_t event, bool active);
 
-uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const SourceEvent& event)
+uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const SourceEvent& arEvent)
 {
-    if (event.source == pPlayer_2)
+    if (arEvent.source == pPlayer_2)
         MiscStatManager_ModVal(&TESTrackedEvents_strPantsExploded, 1, true);
     return 0;
 }
@@ -4174,12 +4174,12 @@ void InventoryToMiscStatHandler_UpdateMaxGold(DamageSink* sink);
 void MiscStatManager_ModVal(void* counter, int32_t amount, bool notify);
 
 // Handles damage the player took from the current combat target: notifies and records the amount lost.
-uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountChangedEvent* event) {
-    void* source = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &event->uiItemID);
-    if (event->uiInventoryOwnerID == pPlayer_2->formID && source && source == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
+uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountChangedEvent* arEvt) {
+    void* source = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &arEvt->uiItemID);
+    if (arEvt->uiInventoryOwnerID == pPlayer_2->formID && source && source == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
         InventoryToMiscStatHandler_UpdateMaxGold(sink);
-        if (event->iNewCount > event->iOldCount) {
-            MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, event->iNewCount - event->iOldCount, true);
+        if (arEvt->iNewCount > arEvt->iOldCount) {
+            MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, arEvt->iNewCount - arEvt->iOldCount, true);
         }
     }
     return 0;
@@ -4388,9 +4388,9 @@ struct ItemsStolenToMiscStatHandler
 	uint32_t ItemsStolenToMiscStatHandler_ProcessEvent(const Event& a_event, void* a_source);
 };
 
-uint32_t ItemsStolenToMiscStatHandler::ItemsStolenToMiscStatHandler_ProcessEvent(const Event& a_event, void* a_source)
+uint32_t ItemsStolenToMiscStatHandler::ItemsStolenToMiscStatHandler_ProcessEvent(const Event& arEvt, void* a_source)
 {
-	TESTrackedEvents_strItemsStolen.MiscStatManager_ModVal(a_event.uiNumStolen, true);
+	TESTrackedEvents_strItemsStolen.MiscStatManager_ModVal(arEvt.uiNumStolen, true);
 	return 0;
 }
 }   // namespace ns_ItemsStolenToMiscStatHandler_ProcessEvent
@@ -4581,14 +4581,14 @@ extern "C" char TESTrackedEvents_strMiscObjectivesCompleted[];
 void MiscStatManager_Increment(void* name, bool flag);
 
 // Reports an objective state change as a miscellaneous statistic event.  src: reasoned name
-int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, Event* ev)
+int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, Event* arEvt)
 {
-    BGSQuestObjective* who = ev->pObj;
+    BGSQuestObjective* who = arEvt->pObj;
     if ((who->flags & 2) > 0)
         return 0;
-    if (ev->ePrevState == ev->eNewState)
+    if (arEvt->ePrevState == arEvt->eNewState)
         return 0;
-    if (ev->eNewState != 3)
+    if (arEvt->eNewState != 3)
         return 0;
     if (((SubjectForm*)who->pOwnerQuest)->type != 6)
         return 0;
@@ -4603,9 +4603,9 @@ namespace ns_PlayerAddictedToMiscStatHandler_ProcessEvent {
 extern "C" void* TESTrackedEvents_strTimesAddicted;
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 
-extern "C" int32_t PlayerAddictedToMiscStatHandler_ProcessEvent(void* self, void* obj)
+extern "C" int32_t PlayerAddictedToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
 {
-    if (*reinterpret_cast<void**>(obj) != nullptr) {
+    if (*reinterpret_cast<void**>(arEvt) != nullptr) {
         MiscStatManager_Increment(&TESTrackedEvents_strTimesAddicted, 1);
     }
     return 0;
@@ -4725,9 +4725,9 @@ extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strTrespasses;
 
-extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* obj)
+extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
 {
-    void* p = *reinterpret_cast<void**>(obj);
+    void* p = *reinterpret_cast<void**>(arEvt);
     if (p != nullptr && p == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strTrespasses, 1);
     }
@@ -4773,15 +4773,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4789,14 +4789,14 @@ void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkL
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4804,11 +4804,11 @@ void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkL
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -4890,25 +4890,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_CountChangedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

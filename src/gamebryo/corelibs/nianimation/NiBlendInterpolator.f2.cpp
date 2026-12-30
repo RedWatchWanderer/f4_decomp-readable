@@ -35,20 +35,20 @@ struct Blend
     bool NiBlendInterpolator_IsEqual(Blend* other);
 };
 
-bool Blend::NiBlendInterpolator_IsEqual(Blend* other)
+bool Blend::NiBlendInterpolator_IsEqual(Blend* pkObject)
 {
-    if (!NiInterpolator_IsEqual(this, other))
+    if (!NiInterpolator_IsEqual(this, pkObject))
         return false;
-    if (count != other->count)
+    if (count != pkObject->count)
         return false;
     for (uint8_t i = 0; i < count; ++i)
     {
-        if (!NiBlendInterpolator_InterpArrayItem_IsEqual(&items[i], &other->items[i]))
+        if (!NiBlendInterpolator_InterpArrayItem_IsEqual(&items[i], &pkObject->items[i]))
             return false;
     }
-    if (b18 == other->b18 && f30 == other->f30 && b1a == other->b1a && b1b == other->b1b
-        && (!object || object->IsEqual(other->object)) && object == other->object
-        && f34 == other->f34 && b1c == other->b1c && b1d == other->b1d)
+    if (b18 == pkObject->b18 && f30 == pkObject->f30 && b1a == pkObject->b1a && b1b == pkObject->b1b
+        && (!object || object->IsEqual(pkObject->object)) && object == pkObject->object
+        && f34 == pkObject->f34 && b1c == pkObject->b1c && b1d == pkObject->b1d)
     {
         return true;
     }
@@ -345,21 +345,21 @@ struct NiBlendInterpolator
     void NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end);
 };
 
-void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end)
+void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& arEnd)
 {
     start = 3.402823466e+38f;
-    end = -3.402823466e+38f;
+    arEnd = -3.402823466e+38f;
     int n = m_ucArraySize;
     for (uint8_t i = 0; i < n; ++i)
     {
         Interp* interp = Get(i);
         if (interp)
         {
-            float lo = 0.0f;
+            float curBegin = 0.0f;
             float hi = 0.0f;
-            NiInterpolator_GetActiveTimeRange(interp, &lo, &hi, 0);
-            start = start < lo ? start : lo;
-            end = end > hi ? end : hi;
+            NiInterpolator_GetActiveTimeRange(interp, &curBegin, &hi, 0);
+            start = start < curBegin ? start : curBegin;
+            arEnd = arEnd > hi ? arEnd : hi;
         }
     }
 }

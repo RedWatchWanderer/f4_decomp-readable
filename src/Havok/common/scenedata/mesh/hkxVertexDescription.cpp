@@ -83,9 +83,9 @@ struct Object2
 };
 
 
-Object2* hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne(Object* apArg1, Object2* apArg2, unsigned short apArg3)
+Object2* hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne(Object* apArg1, Object2* apArg2, unsigned short e)
 {
-    apArg2->m0 = (apArg1->m0 != apArg3);
+    apArg2->m0 = (apArg1->m0 != e);
     return apArg2;
 }
 }   // namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne
@@ -106,9 +106,9 @@ struct Object2
 };
 
 
-Object2* hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne(Object* apArg1, Object2* apArg2, unsigned short apArg3)
+Object2* hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne(Object* apArg1, Object2* apArg2, unsigned short e)
 {
-    apArg2->m0 = (apArg1->m0 != apArg3);
+    apArg2->m0 = (apArg1->m0 != e);
     return apArg2;
 }
 }   // namespace ns_hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne

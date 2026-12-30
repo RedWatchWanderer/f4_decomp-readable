@@ -95,23 +95,23 @@ private:
 void hkbHandIkModifier::orientHand(int hand, hkReal fractionToRotate, const hkVector4f &desiredUpMS,
                                    const hkQsTransformf &worldFromModel, hkaPose &poseInOut) {
   const int wristIndex = m_hands[hand].m_wristIndex;
-  const hkQuaternionf wristRotation = poseInOut.getBoneModelSpace(wristIndex).m_rotation;
-  hkVector4f backHandNormalMS;
-  backHandNormalMS.setRotatedDir(wristRotation, m_hands[hand].m_backHandNormalLS);
-  const hkReal dot = desiredUpMS.dot<3>(backHandNormalMS).getReal();
-  hkQuaternionf rotation;
-  rotation.setIdentity();
+  const hkQuaternionf currentHandRotation = poseInOut.getBoneModelSpace(wristIndex).m_rotation;
+  hkVector4f currentUpMS;
+  currentUpMS.setRotatedDir(currentHandRotation, m_hands[hand].m_backHandNormalLS);
+  const hkReal dot = desiredUpMS.dot<3>(currentUpMS).getReal();
+  hkQuaternionf extraRotation;
+  extraRotation.setIdentity();
   if (!(dot - real_3f800000 >= real_b4000000)) {
     const hkReal angle = acosApprox(dot);
-    hkVector4f axis;
-    axis.setCross(backHandNormalMS, desiredUpMS);
-    if (axis.length<3>().getReal() > real_38d1b717) {
-      axis.normalize<3>();
-      rotation.setAxisAngle(axis, angle * fractionToRotate);
+    hkVector4f rotationAxis;
+    rotationAxis.setCross(currentUpMS, desiredUpMS);
+    if (rotationAxis.length<3>().getReal() > real_38d1b717) {
+      rotationAxis.normalize<3>();
+      extraRotation.setAxisAngle(rotationAxis, angle * fractionToRotate);
     }
   }
   hkQuaternionf newRotation;
-  newRotation.setMul(rotation, wristRotation);
+  newRotation.setMul(extraRotation, currentHandRotation);
   newRotation.normalize();
   poseInOut.accessBoneModelSpace(wristIndex, hkaPose::PROPAGATE).m_rotation = newRotation;
 }

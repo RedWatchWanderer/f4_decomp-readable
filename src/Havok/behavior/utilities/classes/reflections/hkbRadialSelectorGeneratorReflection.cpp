@@ -33,9 +33,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbRadialSelectorGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbRadialSelectorGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbRadialSelectorGenerator
 
@@ -65,8 +65,8 @@ void* getVtablehkbRadialSelectorGenerator()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbRadialSelectorGenerator obj(flag);
-	return *(void**)(&obj);
+	hkbRadialSelectorGenerator u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbRadialSelectorGenerator
 

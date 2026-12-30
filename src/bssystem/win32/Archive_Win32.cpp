@@ -34,44 +34,44 @@ struct BSHash {
     uint64_t unk00;
 };
 
-unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* rootPath, const char* subPath, FILETIME* cutoff)
+unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apBasePath, const char* apPath, FILETIME* apArchiveTime)
 {
     unsigned int invalidated = 0;
 
-    char path[260];
-    strcpy_s(path, 260, rootPath);
-    strcat_s(path, 260, subPath);
-    strcat_s(path, 260, &str_empty_70);
+    char ppath[260];
+    strcpy_s(ppath, 260, apBasePath);
+    strcat_s(ppath, 260, apPath);
+    strcat_s(ppath, 260, &str_empty_70);
 
     WIN32_FIND_DATAA findData;
-    HANDLE findHandle = FindFirstFileA(path, &findData);
+    HANDLE findHandle = FindFirstFileA(ppath, &findData);
     if (findHandle == INVALID_HANDLE_VALUE)
         return 0;
 
-    char directoryPath[260];
-    strcpy_s(directoryPath, 260, subPath);
-    uint8_t length = static_cast<uint8_t>(strlen(directoryPath));
+    char hashPath[260];
+    strcpy_s(hashPath, 260, apPath);
+    uint8_t length = static_cast<uint8_t>(strlen(hashPath));
     if (length > 1)
-        directoryPath[length - 1] = '\0';
+        hashPath[length - 1] = '\0';
 
-    BSHash directoryHash(directoryPath, 2);
-    uint64_t directoryHandle;
+    BSHash directoryHash(hashPath, 2);
+    uint64_t uidirectoryIndex;
     bool hasDirectory = false;
-    if (Archive_FindDirectory(archive, directoryHash, directoryHandle, 0))
+    if (Archive_FindDirectory(archive, directoryHash, uidirectoryIndex, 0))
         hasDirectory = true;
 
     do {
         if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && findData.cFileName[0] != '.')
         {
-            strcpy_s(path, 260, subPath);
-            strcat_s(path, 260, findData.cFileName);
-            strcat_s(path, 260, &str_empty_3);
-            invalidated += Archive_InvalidateOlderFilesByPath(archive, rootPath, path, cutoff);
+            strcpy_s(ppath, 260, apPath);
+            strcat_s(ppath, 260, findData.cFileName);
+            strcat_s(ppath, 260, &str_empty_3);
+            invalidated += Archive_InvalidateOlderFilesByPath(archive, apBasePath, ppath, apArchiveTime);
         }
-        else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, cutoff) > 0)
+        else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)
         {
-            BSHash fileHash(findData.cFileName, 0);
-            if (Archive_InvalidateFile_uint64(archive, directoryHandle, fileHash, 0))
+            BSHash filenameHash(findData.cFileName, 0);
+            if (Archive_InvalidateFile_uint64(archive, uidirectoryIndex, filenameHash, 0))
                 ++invalidated;
         }
     } while (FindNextFileA(findHandle, &findData));

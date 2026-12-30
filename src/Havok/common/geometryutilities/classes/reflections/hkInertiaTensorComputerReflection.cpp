@@ -23,9 +23,9 @@ void* hkMassProperties_ctor(void* object)
 
 // @f4 0x141df1070
 // Returns its second argument unchanged.
-void* hkMassProperties_operator_new(void* object, void* value)
+void* hkMassProperties_operator_new(void* object, void* p)
 {
-    return value;
+    return p;
 }
 
 // @f4 0x142b06b80

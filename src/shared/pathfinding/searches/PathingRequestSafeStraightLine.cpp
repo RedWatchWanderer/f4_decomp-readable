@@ -35,10 +35,10 @@ class PathingRequestSafeStraightLine;
 extern "C" void PathingRequestClosePoint_ctor_2(void* self);
 extern "C" void* PathingRequestSafeStraightLine_vftable;
 
-extern "C" void* PathingRequestSafeStraightLine_ctor_2(PathingRequestSafeStraightLine* self, void* other)
+extern "C" void* PathingRequestSafeStraightLine_ctor_2(PathingRequestSafeStraightLine* self, void* aRequest)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint8_t* q = reinterpret_cast<uint8_t*>(other);
+    uint8_t* q = reinterpret_cast<uint8_t*>(aRequest);
     PathingRequestClosePoint_ctor_2(self);
     *reinterpret_cast<void**>(p) = &PathingRequestSafeStraightLine_vftable;
     *reinterpret_cast<void**>(p + 0x188) = *reinterpret_cast<void**>(q + 0x188);
@@ -85,10 +85,10 @@ public:
     uint64_t pTarget;   // 188
 };
 
-void PathingRequestSafeStraightLine::PathingRequestSafeStraightLine_CopyTo(PathingRequestSafeStraightLine& destination) const
+void PathingRequestSafeStraightLine::PathingRequestSafeStraightLine_CopyTo(PathingRequestSafeStraightLine& apDest) const
 {
-    PathingRequest::BSPathingRequest_CopyTo(destination);
-    destination.pTarget = pTarget;
+    PathingRequest::BSPathingRequest_CopyTo(apDest);
+    apDest.pTarget = pTarget;
 }
 }   // namespace ns_PathingRequestSafeStraightLine_CopyTo
 
@@ -283,19 +283,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestSafeStraightLine;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestSafeStraightLine;

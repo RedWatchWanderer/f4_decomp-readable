@@ -82,9 +82,9 @@ void* NiPSysModifier_LoadBinary(void*, void*);
 Object2* BSTableCurve_ctor(void*);
 void BSTableCurve_LoadBinary(void*, void*);
 
-void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* apArg2)
+void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 {
-    NiPSysModifier_LoadBinary(apArg1, apArg2);
+    NiPSysModifier_LoadBinary(apArg1, kStream);
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -115,7 +115,7 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* apArg2)
             }
         }
     }
-    BSTableCurve_LoadBinary(apArg1->spTableCurve, apArg2);
+    BSTableCurve_LoadBinary(apArg1->spTableCurve, kStream);
 }
 }   // namespace ns_BSPSysScaleModifier_LoadBinary
 
@@ -153,10 +153,10 @@ extern "C" void NiPSysModifier_SaveBinary(BSPSysScaleModifier* self, void* data)
 extern "C" void BSTableCurve_SaveBinary(void* emitter, void* data);
 
 // Initialises the scale modifier.  src: reasoned name
-void InitializeScaleModifier(BSPSysScaleModifier* self, void* data)
+void InitializeScaleModifier(BSPSysScaleModifier* self, void* kStream)
 {
-    NiPSysModifier_SaveBinary(self, data);
-    BSTableCurve_SaveBinary(self->emitter, data);
+    NiPSysModifier_SaveBinary(self, kStream);
+    BSTableCurve_SaveBinary(self->emitter, kStream);
 }
 }   // namespace ns_BSPSysScaleModifier_SaveBinary
 
@@ -345,13 +345,13 @@ public:
 
 // src: RTTI (slot 40 of BSPSysScaleModifier's vtable) and a reasoned name. Sets every active particle's size from the
 // scale curve at the particle's relative age.
-bool Update(BSPSysScaleModifier* modifier, float time, NiPSysData* data)
+bool Update(BSPSysScaleModifier* modifier, float time, NiPSysData* pkData)
 {
-    float* sizes = data->m_pfSizes;
+    float* sizes = pkData->m_pfSizes;
     if (sizes) {
-        uint32_t count = data->m_usActive;
+        uint32_t count = pkData->m_usActive;
         for (uint32_t i = 0; i < count; ++i) {
-            const NiParticleInfo& particle = data->m_pkParticleInfo[i];
+            const NiParticleInfo& particle = pkData->m_pkParticleInfo[i];
             sizes[i] = BSTableCurve_GetSample(modifier->scales, particle.m_fAge / particle.m_fLifeSpan);
         }
     }
@@ -538,10 +538,10 @@ struct Object {
     void NiPointer_BSTableCurve_Release(BSTableCurve* a_object);
 };
 
-void Object::NiPointer_BSTableCurve_Release(BSTableCurve* a_object)
+void Object::NiPointer_BSTableCurve_Release(BSTableCurve* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSTableCurve_Release

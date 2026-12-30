@@ -300,14 +300,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x40);
 	stateScope.Restore();
 	return this;
 }

@@ -28,10 +28,10 @@ namespace ns_AnimationObjects_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationObjects_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationObjects_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationObjects_lambda_3917b636_operator_call
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationObjects_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool AnimationObjects_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -190,17 +190,17 @@ struct AnimationObject
 void SimpleAnimationGraphManagerHolder_ctor(AnimationObject* holder);
 
 // Copies another animation object; the reference count starts again at zero.
-AnimationObject* AnimationObject::AnimationObject_ctor_AnimationObjects(const AnimationObject& other)
+AnimationObject* AnimationObject::AnimationObject_ctor_AnimationObjects(const AnimationObject& arRhs)
 {
     SimpleAnimationGraphManagerHolder_ctor(this);
     refCount = 0;
     vtable = AnimationObject_vftable;
-    hRef_iBits = other.hRef_iBits;
-    pTESAnimObject = other.pTESAnimObject;
-    graph.CopyFrom(other.graph);
-    source.CopyFrom(other.source);
-    BackupCheckOnRelease = other.BackupCheckOnRelease;
-    bAttachVisible = other.bAttachVisible;
+    hRef_iBits = arRhs.hRef_iBits;
+    pTESAnimObject = arRhs.pTESAnimObject;
+    graph.CopyFrom(arRhs.graph);
+    source.CopyFrom(arRhs.source);
+    BackupCheckOnRelease = arRhs.BackupCheckOnRelease;
+    bAttachVisible = arRhs.bAttachVisible;
     bLoadOnFinishLoadSave = false;
     return this;
 }
@@ -246,20 +246,20 @@ struct QueuedAnimationObject
 extern unsigned char AnimationObject_vftable[];
 void SimpleAnimationGraphManagerHolder_ctor(void*, void*, void*, void*);
 
-void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, Object2* apArg2, TESObjectANIO* apArg3, Object3* apArg4)
+void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, Object2* ahRef, TESObjectANIO* apTESAnimObj, Object3* arspQueued)
 {
-    SimpleAnimationGraphManagerHolder_ctor(apArg1, apArg2, apArg3, apArg4);
+    SimpleAnimationGraphManagerHolder_ctor(apArg1, ahRef, apTESAnimObj, arspQueued);
     apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = AnimationObject_vftable;
-    (&apArg1->hRef)[0] = apArg2->m0;
-    apArg1->pTESAnimObject = apArg3;
+    (&apArg1->hRef)[0] = ahRef->m0;
+    apArg1->pTESAnimObject = apTESAnimObj;
     apArg1->spLoaded3D = 0;
-    apArg1->spQueuedAnimObj = apArg4->m0;
-    void* value3 = apArg4->m0;
-    if (apArg4->m0 != 0)
+    apArg1->spQueuedAnimObj = arspQueued->m0;
+    void* value3 = arspQueued->m0;
+    if (arspQueued->m0 != 0)
     {
-        void* value2 = apArg4->m0;
-        _InterlockedIncrement((long*)&apArg4->m0->iRefCount);
+        void* value2 = arspQueued->m0;
+        _InterlockedIncrement((long*)&arspQueued->m0->iRefCount);
         value3 = value2;
     }
     apArg1->spQueuedAnimObj = value3;
@@ -727,10 +727,10 @@ void Owner_AnimationObjects_LoadGame::Load(LoadBuffer_AnimationObjects_LoadGame*
     value = 0x7fffffff;
     if (buffer->GetVersion() >= 0x28)
         BGSLoadGameBuffer_LoadDataEndian(buffer, &value, 4, 4);
-    uint32_t count;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &count, 4, 4);
-    for (uint32_t i = 0; i < count; ++i) {
-        uint8_t flag = 0;
+    uint32_t icount;
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &icount, 4, 4);
+    for (uint32_t i = 0; i < icount; ++i) {
+        uint8_t bvisible = 0;
         Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle formID(0);
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID.id));
@@ -746,10 +746,10 @@ void Owner_AnimationObjects_LoadGame::Load(LoadBuffer_AnimationObjects_LoadGame*
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
         TESForm* form = TESForm_GetFormByNumericID(formID.id);
         TESObjectANIO* object = dynamic_cast<TESObjectANIO*>(form);
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &flag, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(buffer, &bvisible, 1, 1);
         if (object) {
             AnimationObjects_QueueAnimationObject(this, Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(key), object);
-            if (flag) {
+            if (bvisible) {
                 formID.id = key;
                 AnimationObjects_DrawAnimationObject(this, formID, object);
             }
@@ -897,16 +897,16 @@ void AnimationObjects::AnimationObjects_Update()
     BSNonReentrantSpinLock* heldLock = &lock;
     heldLock->Lock();
     uint32_t index = 0;
-    BSAnimationUpdateData settings;
+    BSAnimationUpdateData updateData;
     if (count > index)
     {
         do
         {
-            ResourceReference reference;
+            ResourceReference spobjectAnimGraph;
             ResourceSource* source = sources[index];
-            if (reference.Get(source) && reference.resource)
-                BSAnimationGraphManager_Update(reference.resource, &settings);
-            reference.Release();
+            if (spobjectAnimGraph.Get(source) && spobjectAnimGraph.resource)
+                BSAnimationGraphManager_Update(spobjectAnimGraph.resource, &updateData);
+            spobjectAnimGraph.Release();
             ++index;
         } while (index < count);
     }
@@ -927,10 +927,10 @@ struct Cls_arg {
     void* unk00;
 };
 
-extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_arg* obj)
+extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_arg* apObj)
 {
-    Cls_arg* rbx = obj;
-    Cls_arg* rcx = obj;
+    Cls_arg* rbx = apObj;
+    Cls_arg* rcx = apObj;
     void* result = reinterpret_cast<void*(__fastcall*)(void*)>(
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(rcx)) + 0xa0))(rcx);
     if (result != nullptr) {
@@ -1124,9 +1124,9 @@ public:
 };
 
 // Visitor: refreshes each reference that has 3D; always continues.
-uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectREFR* ref) {
-    if (ref && ref->Get3D()) {
-        ref->Update3D(true);
+uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectREFR* apChild) {
+    if (apChild && apChild->Get3D()) {
+        apChild->Update3D(true);
     }
     return 0;
 }
@@ -1274,9 +1274,9 @@ void IAnimationGraphManagerHolder_LoadAnimationGraphManager(WorkItem* item, void
 
 // AnimationObjects_lambda_c40ca313_operator_call: dispatch a matching queued item, then report whether the
 // queue has not yet been completed.
-bool AnimationObjects_lambda_c40ca313_operator_call(WorkQueue* queue, WorkBatch* batch)
+bool AnimationObjects_lambda_c40ca313_operator_call(WorkQueue* queue, WorkBatch* aspAnimObject)
 {
-    WorkItem* item = batch->item;
+    WorkItem* item = aspAnimObject->item;
     if (item != nullptr && item->typeCode == queue->wantedType && item->payload != nullptr) {
         IAnimationGraphManagerHolder_LoadAnimationGraphManager(item, queue->owner);
         *queue->completed = true;
@@ -1290,10 +1290,10 @@ namespace ns_AnimationObjects_lambda_9a5fccf9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationObjects_lambda_9a5fccf9_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationObjects_lambda_9a5fccf9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationObjects_lambda_9a5fccf9_operator_call
@@ -1303,10 +1303,10 @@ namespace ns_AnimationObjects_lambda_a47ad428_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationObjects_lambda_a47ad428_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationObjects_lambda_a47ad428_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationObjects_lambda_a47ad428_operator_call
@@ -1318,10 +1318,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationObjects_lambda_9c1a1c02_operator_call(void* context, ManagedObject* const& object)
+bool AnimationObjects_lambda_9c1a1c02_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1338,10 +1338,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationObjects_lambda_9c1a1c02_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationObjects_lambda_9c1a1c02_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1357,9 +1357,9 @@ namespace ns_AnimationObjects_lambda_5ac8c4ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AnimationObjects_lambda_5ac8c4ef_operator_call(void*, void** handle)
+bool AnimationObjects_lambda_5ac8c4ef_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationObjects_lambda_5ac8c4ef_operator_call
@@ -1369,9 +1369,9 @@ namespace ns_AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl(void* entry)
+bool AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl
@@ -1402,12 +1402,12 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_AnimationObject(ObjectPointerArray* array, AnimationObject* object)
+uint32_t BSTArray_Add_AnimationObject(ObjectPointerArray* array, AnimationObject* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
     if (index != uint32_t(-1))
-        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(object);
+        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_AnimationObject
@@ -1425,11 +1425,11 @@ struct ElementList {
 int AnimationObjects_lambda_19b3bd4f_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_19b3bd4f(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_19b3bd4f(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = AnimationObjects_lambda_19b3bd4f_operator_call(context, &element);
+        result = AnimationObjects_lambda_19b3bd4f_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -1562,18 +1562,18 @@ struct Node {
 
 void ShadowSceneNode_RemoveLight_NiLight(void* target, void* value);
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b(NiAVObject* object, void** visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b(NiAVObject* apAVObject, void** visitor)
 {
     int result = 0;
-    if (object) {
-        if (void* target = object->IsLight()) {
-            void* value = object->IsLight();
+    if (apAVObject) {
+        if (void* target = apAVObject->IsLight()) {
+            void* value = apAVObject->IsLight();
             void* inner = *visitor;
             void* first = *(void**)inner;
             ShadowSceneNode_RemoveLight_NiLight(first, value);
         }
 
-        if (Node* node = object->unk20()) {
+        if (Node* node = apAVObject->unk20()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1805,9 +1805,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects(RefCounted** apThis, RefCounted* const* arPtr)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *arPtr;
 	RefCounted* pOld = *apThis;
 	if (pOld != pNew)
 	{
@@ -1935,7 +1935,7 @@ struct Array
     uint32_t size;
 };
 
-void BSTArray_Clear_AnimationObject(Array* array, uint8_t freeMemory)
+void BSTArray_Clear_AnimationObject(Array* array, uint8_t abFreeMemory)
 {
     RefCounted** items = array->data;
     if (items != 0)
@@ -1948,7 +1948,7 @@ void BSTArray_Clear_AnimationObject(Array* array, uint8_t freeMemory)
                 item->Release(1);
         }
 
-        if (freeMemory)
+        if (abFreeMemory)
             ((BSTArrayHeapAllocator*)array)->Deallocate();
 
         array->size = 0;
@@ -1993,9 +1993,9 @@ struct BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray : BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_AnimationObject
 

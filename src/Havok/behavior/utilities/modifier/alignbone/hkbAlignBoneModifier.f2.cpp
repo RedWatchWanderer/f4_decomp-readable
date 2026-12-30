@@ -70,31 +70,31 @@ void hkbAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput&
         weight = real_3f800000;
     }
 
+    hkQuaternionf alignTarget;
     hkQuaternionf alignFrom;
     hkQuaternionf alignTo;
-    hkQuaternionf alignTarget;
 
     if (m_alignMode == 0)
     {
         char* tracks = (char*)inOut.m_tracks;
         short idx = *(short*)(tracks + 0x14);
-        _mm_store_ps(alignTo.m_v, _mm_load_ps((const float*)(tracks + 0x10 + idx)));
+        _mm_store_ps(alignFrom.m_v, _mm_load_ps((const float*)(tracks + 0x10 + idx)));
     }
     if (m_alignTargetMode == 3)
     {
-        _mm_store_ps(alignFrom.m_v, _mm_load_ps(m_frameOfReference.m_v));
+        _mm_store_ps(alignTarget.m_v, _mm_load_ps(m_frameOfReference.m_v));
     }
     if (m_alignSingleAxis)
     {
-        hkbUtils::alignLocalAxis(alignFrom, alignTo, m_alignTargetAxis, m_alignAxis,
-                                 alignTarget, weight, real_3b8efa35);
+        hkbUtils::alignLocalAxis(alignTarget, alignFrom, m_alignTargetAxis, m_alignAxis,
+                                 alignTo, weight, real_3b8efa35);
     }
     else
     {
-        alignTarget.setSlerp(alignTo, alignFrom, hkSimdFloat32(weight));
+        alignTo.setSlerp(alignFrom, alignTarget, hkSimdFloat32(weight));
     }
 
-    __m128 result = _mm_load_ps(alignTarget.m_v);
+    __m128 result = _mm_load_ps(alignTo.m_v);
     char* tracks = (char*)inOut.m_tracks;
     short idx = *(short*)(tracks + 0x14);
     _mm_store_ps((float*)(tracks + 0x10 + idx), result);

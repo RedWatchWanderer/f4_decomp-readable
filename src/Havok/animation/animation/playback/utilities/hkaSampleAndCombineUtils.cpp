@@ -419,17 +419,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x141889910
-void hkaSampleAndCombineUtils::blendNormalFloat(FloatBlendParameters& params, float* accumulationInOut, float* accumulatedWeightsInOut)
+void hkaSampleAndCombineUtils::blendNormalFloat(FloatBlendParameters& paramsIn, float* accumulationInOut, float* accumulatedWeightsInOut)
 {
-    const int maxIndex = params.m_maxFloatTrackIndex;
-    if (params.m_floatTrackToFloatSlotMapping) {
+    const int maxIndex = paramsIn.m_maxFloatTrackIndex;
+    if (paramsIn.m_floatTrackToFloatSlotMapping) {
         for (int i = 0; i <= maxIndex; i++) {
-            const short slot = params.m_floatTrackToFloatSlotMapping[i];
-            if (slot >= 0 && (hkUint16)slot < params.m_numFloatSlots) {
-    hkSimdFloat32 weight = hkSimdFloat32::fromFloat(params.m_masterWeight);
-    weight.mul(params.m_perFloatTrackWeights ? trackWeightFromUint8(params.m_perFloatTrackWeights[i]) : hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+            const short slot = paramsIn.m_floatTrackToFloatSlotMapping[i];
+            if (slot >= 0 && (hkUint16)slot < paramsIn.m_numFloatSlots) {
+    hkSimdFloat32 weight = hkSimdFloat32::fromFloat(paramsIn.m_masterWeight);
+    weight.mul(paramsIn.m_perFloatTrackWeights ? trackWeightFromUint8(paramsIn.m_perFloatTrackWeights[i]) : hkSimdFloat32::getConstant<HK_QUADREAL_1>());
                 hkSimdFloat32 acc; acc.load<1>(&accumulationInOut[slot]);
-                hkSimdFloat32 value; value.load<1>(&params.m_floatTracksIn[i]);
+                hkSimdFloat32 value; value.load<1>(&paramsIn.m_floatTracksIn[i]);
                 acc.setAddMul(acc, value, weight);
                 acc.store<1>(&accumulationInOut[slot]);
                 hkSimdFloat32 accWeight; accWeight.load<1>(&accumulatedWeightsInOut[slot]);
@@ -439,10 +439,10 @@ void hkaSampleAndCombineUtils::blendNormalFloat(FloatBlendParameters& params, fl
         }
     } else {
         for (int i = 0; i <= maxIndex; i++) {
-    hkSimdFloat32 weight = hkSimdFloat32::fromFloat(params.m_masterWeight);
-    weight.mul(params.m_perFloatTrackWeights ? trackWeightFromUint8(params.m_perFloatTrackWeights[i]) : hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+    hkSimdFloat32 weight = hkSimdFloat32::fromFloat(paramsIn.m_masterWeight);
+    weight.mul(paramsIn.m_perFloatTrackWeights ? trackWeightFromUint8(paramsIn.m_perFloatTrackWeights[i]) : hkSimdFloat32::getConstant<HK_QUADREAL_1>());
             hkSimdFloat32 acc; acc.load<1>(&accumulationInOut[i]);
-            hkSimdFloat32 value; value.load<1>(&params.m_floatTracksIn[i]);
+            hkSimdFloat32 value; value.load<1>(&paramsIn.m_floatTracksIn[i]);
             acc.setAddMul(acc, value, weight);
             acc.store<1>(&accumulationInOut[i]);
             if (accumulatedWeightsInOut) {
@@ -531,14 +531,14 @@ struct hkaSkeleton {
 
 void hkaSampleAndCombineUtils_copyReferencePose_uint(void* a, void* b, void* c, uint32_t d, void* e, uint32_t f);
 
-void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(hkQsTransformf* a, void* b, const hkaSkeleton* source)
+void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(hkQsTransformf* bonesOut, void* floatsOut, const hkaSkeleton* skeleton)
 {
-    uint32_t f = source->m_floatSlots_m_size;
-    uint32_t d = source->m_bones_m_size;
-    void* e = source->m_referenceFloats_m_data;
-    void* c = source->m_referencePose_m_data;
+    uint32_t f = skeleton->m_floatSlots_m_size;
+    uint32_t d = skeleton->m_bones_m_size;
+    void* e = skeleton->m_referenceFloats_m_data;
+    void* c = skeleton->m_referencePose_m_data;
 
-    hkaSampleAndCombineUtils_copyReferencePose_uint(a, b, c, d, e, f);
+    hkaSampleAndCombineUtils_copyReferencePose_uint(bonesOut, floatsOut, c, d, e, f);
 }
 }   // namespace ns_hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton
 

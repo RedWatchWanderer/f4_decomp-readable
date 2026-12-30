@@ -186,13 +186,13 @@ namespace Scaleform
         template <class ContainerType>
         float CompactedFont<ContainerType>::GetGlyphHeight(unsigned glyphIndex) const
         {
-            GlyphPathIteratorType glyph(Decoder);
-            glyph.ReadBounds(getGlyphPos(glyphIndex));
+            GlyphPathIteratorType it(Decoder);
+            it.ReadBounds(getGlyphPos(glyphIndex));
             SInt16 y1, y2;
-            if (glyph.GetXMin() < glyph.GetXMax() && glyph.GetYMin() < glyph.GetYMax())
+            if (it.GetXMin() < it.GetXMax() && it.GetYMin() < it.GetYMax())
             {
-                y1 = glyph.GetYMin();
-                y2 = glyph.GetYMax();
+                y1 = it.GetYMin();
+                y2 = it.GetYMax();
             }
             else
                 y1 = y2 = 0;

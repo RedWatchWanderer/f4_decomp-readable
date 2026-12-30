@@ -33,12 +33,12 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplineFloatInterpolator::CopyMembers(Arg1* apArg1)
+void NiBSplineFloatInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = u30;
+	pkDest->u30 = u30;
 	unsigned int u342 = m_kFloatCPHandle;
-	apArg1->u34 = u342;
+	pkDest->u34 = u342;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CopyMembers
 
@@ -86,11 +86,11 @@ void NiBSplineInterpolator_LoadBinary(NiBSplineFloatInterpolator* object, NiStre
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBSplineFloatInterpolator) and RTTI. Streams the base part, then
 // the fields at +0x30 and +0x34.
-void LoadBinary(NiBSplineFloatInterpolator* object, NiStream& stream)
+void LoadBinary(NiBSplineFloatInterpolator* object, NiStream& kStream)
 {
-    NiBSplineInterpolator_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->m_fFloatValue);
-    PairLoadBinary(stream, object->m_kFloatCPHandle);
+    NiBSplineInterpolator_LoadBinary(object, kStream);
+    PairLoadBinary(kStream, object->m_fFloatValue);
+    PairLoadBinary(kStream, object->m_kFloatCPHandle);
 }
 }   // namespace ns_NiBSplineFloatInterpolator_LoadBinary
 
@@ -156,11 +156,11 @@ void NiBSplineInterpolator_SaveBinary(NiBSplineFloatInterpolator* object, NiStre
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiBSplineFloatInterpolator) and RTTI. Streams the base part, then
 // the fields at +0x30 and +0x34.
-void SaveBinary(NiBSplineFloatInterpolator* object, NiStream& stream)
+void SaveBinary(NiBSplineFloatInterpolator* object, NiStream& kStream)
 {
-    NiBSplineInterpolator_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->m_fFloatValue);
-    PairSaveBinary(stream, object->m_kFloatCPHandle);
+    NiBSplineInterpolator_SaveBinary(object, kStream);
+    PairSaveBinary(kStream, object->m_fFloatValue);
+    PairSaveBinary(kStream, object->m_kFloatCPHandle);
 }
 }   // namespace ns_NiBSplineFloatInterpolator_SaveBinary
 
@@ -273,12 +273,12 @@ struct NiBSplineFloatInterpolator
 extern void* NiBSplineFloatInterpolator_vftable[];
 void NiBSplineInterpolator_ctor(NiBSplineFloatInterpolator*, unsigned __int64, unsigned __int64);
 
-NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSplineFloatInterpolator* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3)
+NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSplineFloatInterpolator* apThis, unsigned __int64 pkData, unsigned int kFloatCPHandle, unsigned __int64 pkBasisData)
 {
-	NiBSplineInterpolator_ctor(apThis, auiArg1, auiArg3);
+	NiBSplineInterpolator_ctor(apThis, pkData, pkBasisData);
 	apThis->m_fFloatValue = 0;
 	apThis->pVtable = NiBSplineFloatInterpolator_vftable;
-	apThis->m_kFloatCPHandle = (unsigned int)auiArg2;
+	apThis->m_kFloatCPHandle = (unsigned int)kFloatCPHandle;
 	return apThis;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData
@@ -298,11 +298,11 @@ struct NiBSplineFloatInterpolator
 extern void* NiBSplineFloatInterpolator_vftable[];
 void NiBSplineInterpolator_ctor(NiBSplineFloatInterpolator*, unsigned int, unsigned int);
 
-NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_float(NiBSplineFloatInterpolator* apThis, float afArg1)
+NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_float(NiBSplineFloatInterpolator* apThis, float kPoseValue)
 {
 	NiBSplineInterpolator_ctor(apThis, 0, 0);
 	apThis->m_kFloatCPHandle = 0xffff;
-	apThis->m_fFloatValue = afArg1;
+	apThis->m_fFloatValue = kPoseValue;
 	apThis->pVtable = NiBSplineFloatInterpolator_vftable;
 	return apThis;
 }
@@ -363,11 +363,11 @@ public:
 };
 
 // Whether the supplied 16-bit value is zero.
-int NiBSplineCompFloatInterpolator::NiBSplineFloatInterpolator_GetDimension(unsigned short value)
+int NiBSplineCompFloatInterpolator::NiBSplineFloatInterpolator_GetDimension(unsigned short usChannel)
 {
     unsigned short a = 0;
     unsigned short b = 0;
-    return (a == b) && (b == value);
+    return (a == b) && (b == usChannel);
 }
 }   // namespace ns_NiBSplineFloatInterpolator_GetDimension
 
@@ -411,9 +411,9 @@ public:
     uint32_t handle;    // 034
 };
 
-uint32_t NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_GetControlHandle(uint16_t channel) const
+uint32_t NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_GetControlHandle(uint16_t usChannel) const
 {
-    if (channel != 0)
+    if (usChannel != 0)
         return 0xFFFF;
     return handle;
 }
@@ -437,10 +437,10 @@ public:
     uint32_t handle;    // 034
 };
 
-void NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_SetControlHandle(uint32_t newHandle, uint16_t channel)
+void NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
-    if (channel == 0)
-        handle = newHandle;
+    if (usChannel == 0)
+        handle = kControlHandle;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_SetControlHandle
 

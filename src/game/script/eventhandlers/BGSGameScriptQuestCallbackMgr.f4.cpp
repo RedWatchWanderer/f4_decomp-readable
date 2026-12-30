@@ -438,13 +438,13 @@ bool QuestCallbackMgr::WaitForQuestStage(unsigned int auiQuestFormID, unsigned i
     bool bresult = false;
     BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStageLock);
 
-    BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts> spscripts;
-    if (!kWaitingOnQuestStage.GetAt(auiQuestFormID, spscripts) || !spscripts) {
-        spscripts = new QuestMgrInternal::WaitingOnQuestStageScripts(auiQuestFormID);
-        kWaitingOnQuestStage.SetAt(auiQuestFormID, spscripts);
+    BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts> pwaitingScripts;
+    if (!kWaitingOnQuestStage.GetAt(auiQuestFormID, pwaitingScripts) || !pwaitingScripts) {
+        pwaitingScripts = new QuestMgrInternal::WaitingOnQuestStageScripts(auiQuestFormID);
+        kWaitingOnQuestStage.SetAt(auiQuestFormID, pwaitingScripts);
     }
-    if (spscripts)
-        bresult = spscripts->AddWaitingScript(auiStageToWaitFor, auiStackID, apVM);
+    if (pwaitingScripts)
+        bresult = pwaitingScripts->AddWaitingScript(auiStageToWaitFor, auiStackID, apVM);
     return bresult;
 }
 }
@@ -3099,21 +3099,21 @@ bool WaitingOnQuestStartScripts::Load(const BSStorage& storage) {
     bool ok = (err == 0);
 
     for (uint32_t i = 0; i < count && ok; ++i) {
-        ScriptWithStage item;
-        item.flag = 0;
-        item.stage = 0;
-        item.extra = 0;
-        item.ptr = 0;
+        ScriptWithStage kitem;
+        kitem.flag = 0;
+        kitem.stage = 0;
+        kitem.extra = 0;
+        kitem.ptr = 0;
 
-        ok = GameScript_ScriptWithStage_Load(&item, storage);
+        ok = GameScript_ScriptWithStage_Load(&kitem, storage);
         if (ok) {
-            if (!m_scripts.push_back(item)) {
+            if (!m_scripts.push_back(kitem)) {
                 continue;
             }
         }
 
-        if (item.ptr && _InterlockedDecrement(&item.ptr->refCount) == 0) {
-            item.ptr->DeleteThis(1);
+        if (kitem.ptr && _InterlockedDecrement(&kitem.ptr->refCount) == 0) {
+            kitem.ptr->DeleteThis(1);
         }
     }
 
@@ -4004,21 +4004,21 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
     bool ok = (err == 0);
 
     for (uint32_t i = 0; i < count && ok; ++i) {
-        ScriptWithStage item;
-        item.flag = 0;
-        item.stage = 0;
-        item.extra = 0;
-        item.ptr = 0;
+        ScriptWithStage kitem;
+        kitem.flag = 0;
+        kitem.stage = 0;
+        kitem.extra = 0;
+        kitem.ptr = 0;
 
-        ok = GameScript_ScriptWithStage_Load(&item, storage);
+        ok = GameScript_ScriptWithStage_Load(&kitem, storage);
         if (ok) {
-            if (!m_scripts.push_back(item)) {
+            if (!m_scripts.push_back(kitem)) {
                 continue;
             }
         }
 
-        if (item.ptr && _InterlockedDecrement(&item.ptr->uiRefCount) == 0) {
-            item.ptr->DeleteThis(1);
+        if (kitem.ptr && _InterlockedDecrement(&kitem.ptr->uiRefCount) == 0) {
+            kitem.ptr->DeleteThis(1);
         }
     }
 
@@ -4060,8 +4060,8 @@ struct Visitor {
     uint32_t Visit(const void* obj);
 };
 
-uint32_t Visitor::Visit(const void* obj) {
-    uint64_t handle = handlePolicy->GetHandleForObject(0xa0, obj);
+uint32_t Visitor::Visit(const void* apAlias) {
+    uint64_t handle = handlePolicy->GetHandleForObject(0xa0, apAlias);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;

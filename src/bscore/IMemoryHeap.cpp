@@ -35,9 +35,9 @@ public:
 	virtual void V8(unsigned __int64, unsigned int);
 };
 
-void IMemoryHeap_AllocateAlignImpl(Object* apThis, unsigned __int64 auiArg1)
+void IMemoryHeap_AllocateAlignImpl(Object* apThis, unsigned __int64 auiSize)
 {
-	apThis->V8(auiArg1, 0);
+	apThis->V8(auiSize, 0);
 }
 
 // @f4 0x141b1e0e0
@@ -56,9 +56,9 @@ public:
 };
 
 // src: reasoned; vtable slot 9 with the value the argument points to and null. Name unknown.
-void* IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* value)
+void* IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* apFreeBlock)
 {
-    return target->Slot09(*value, 0);
+    return target->Slot09(*apFreeBlock, 0);
 }
 
 // @f4 0x141b1e100

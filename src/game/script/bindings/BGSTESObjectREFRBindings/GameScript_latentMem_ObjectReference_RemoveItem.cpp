@@ -127,10 +127,10 @@ static inline unsigned FormID(const TESForm *form) {
 
 // src: PC_PDB_2019 0x14140d1f0
 bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
-                                          TESObjectREFR *apSelf, FormOrInventoryObj item, int count,
-                                          bool silent, TESObjectREFR *destination) {
-    TESForm *form = item.GetForm();
-    TESObjectREFR *container = item.GetContainer();
+                                          TESObjectREFR *apSelf, FormOrInventoryObj arg1, int arg2,
+                                          bool arg3, TESObjectREFR *arg4) {
+    TESForm *form = arg1.GetForm();
+    TESObjectREFR *container = arg1.GetContainer();
     bool result = true;
     bool returnNone = true;
     if (!form && !container) {
@@ -138,10 +138,10 @@ bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *apVM, unsig
     } else if (!container || container == apSelf) {
         RemoveItemFunctor *functor = new RemoveItemFunctor(
             apVM, auiStackID, static_cast<InventoryReference *>(apSelf)->TESObjectREFR_GetHandle(),
-            item.GetUniqueID(), FormID(form),
-            (destination ? ReferenceHandle(static_cast<InventoryReference *>(destination)->TESObjectREFR_GetHandle())
+            arg1.GetUniqueID(), FormID(form),
+            (arg4 ? ReferenceHandle(static_cast<InventoryReference *>(arg4)->TESObjectREFR_GetHandle())
                          : ReferenceHandle()),
-            count, silent);
+            arg2, arg3);
         result = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(functor);
         returnNone = false;
     }

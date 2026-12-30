@@ -298,13 +298,13 @@ struct Local18
 extern unsigned char bNVFlexInstanceDebris_uValue_str;
 void BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(unsigned __int64, void*);
 
-void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(unsigned __int64 auiArg0, unsigned __int64 obj)
 {
 	Local18 kLocal18;
 	if (bNVFlexInstanceDebris_uValue_str)
 	{
 	kLocal18.u0 = auiArg0;
-	BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(auiArg1, &kLocal18);
+	BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(obj, &kLocal18);
 	}
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_RemoveDebrisInstance
@@ -338,7 +338,7 @@ struct ArrayCollector
 };
 
 // Appends the object to the collector's array and takes a reference on it.
-uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* collector, RefCountedObject* object)
+uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* collector, RefCountedObject* geom)
 {
     ScrapArray* array = collector->results;
     uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(array), array->capacity,
@@ -348,10 +348,10 @@ uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* col
         RefCountedObject** slot = array->entries + index;
         if (slot)
         {
-            *slot = object;
-            if (object)
+            *slot = geom;
+            if (geom)
             {
-                _InterlockedIncrement(&object->referenceCount);
+                _InterlockedIncrement(&geom->referenceCount);
             }
         }
     }
@@ -543,9 +543,9 @@ struct RefPointer {
     RefCountedObject* object;
 };
 
-uint32_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry(ScrapArray<RefPointer>* array, RefCountedObject* object)
+uint32_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry(ScrapArray<RefPointer>* array, RefCountedObject* aP0)
 {
-    return array->push_back(object);
+    return array->push_back(aP0);
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry
 
@@ -595,14 +595,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140264300
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -655,18 +655,18 @@ public:
     Entry* sentinel;  // ends every chain
 };
 
-bool ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(Entry* table, uint32_t hash, const uint64_t& key,
-                                 NiPointer<NiRefObject>& value) const
+bool ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(Entry* apTable, uint32_t auiHashValue, const uint64_t& aKey,
+                                 NiPointer<NiRefObject>& aValue) const
 {
     Entry* result = 0;
-    if (table)
+    if (apTable)
     {
-        Entry* entry = &table[hash & (capacity - 1)];
+        Entry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -678,7 +678,7 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPo
 
     bool found = result != 0;
     if (found)
-        value = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager
@@ -773,7 +773,7 @@ private:
 // src: PC_PDB_2019 0x1402644f0
 template <class Traits>
 template <class Functor>
-void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
+void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
         entry_type* entry = entries;
@@ -781,13 +781,13 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
         while (count) {
             --count;
             if (entry->next) {
-                functor(entry->key, entry->value);
+                aFunctor(entry->key, entry->value);
                 entry->next = 0;
                 entry->~entry_type();
             }
             ++entry;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             allocator.Deallocate(entries);
             capacity = 0;
             entries = 0;
@@ -861,19 +861,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1402645c0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -887,7 +887,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -895,7 +895,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -952,13 +952,13 @@ struct Node {
 int DebrisInstanceManager_lambda_8bc22d20_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = DebrisInstanceManager_lambda_8bc22d20_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1014,12 +1014,12 @@ public:
 
 uint32_t DebrisInstanceManager_lambda_1ae946bb_operator_call(Visitor* visitor, NiNode* node);
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* object, Visitor* visitor)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* ap3D, Visitor* visitor)
 {
     uint32_t result = 0;
-    if (object)
+    if (ap3D)
     {
-        NiNode* node = object->IsNode();
+        NiNode* node = ap3D->IsNode();
         if (node)
         {
             result = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, node);
@@ -1465,9 +1465,9 @@ struct Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup(uint32_t count)
+void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup
 
@@ -1496,7 +1496,7 @@ struct RefCountedArray {
 
 void BSScrapArrayAllocator_Deallocate(void*);
 
-void BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool freeMemory)
+void BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -1511,7 +1511,7 @@ void BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear(RefCountedArray* 
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(array);
         }
         array->base.size = 0;
@@ -1567,12 +1567,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(PointerMap* map, MapEntry* entries, uint32_t hash,
                    const uint64_t* key, MappedValue** value);
 
-bool BSTHashMapBase_GetAt_DebrisInstanceGroup(MapOwner* owner, const uint64_t* key, MappedValue** value)
+bool BSTHashMapBase_GetAt_DebrisInstanceGroup(MapOwner* owner, const uint64_t* aKey, MappedValue** aValue)
 {
     PointerMap* map = &owner->map;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(map, map->entries, hash, key, value);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(map, map->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup
 
@@ -1626,11 +1626,11 @@ struct HashTable
     void* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup(HashTable* table, void* const& key, void*& value)
+bool BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup(HashTable* table, void* const& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(hash, key, 0);
-    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(table, table->entries, hash, key, value);
+    BSCRC32_GenerateCRC_uint64(hash, aKey, 0);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(table, table->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup
 
@@ -1655,15 +1655,15 @@ struct Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryKernel::BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup(Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry* entries)
+Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryKernel::BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup(Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry* apTable)
 {
     Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1890,13 +1890,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_DebrisInstanceGroup(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_DebrisInstanceGroup(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_DebrisInstanceGroup
 
@@ -1929,10 +1929,10 @@ public:
     bool BSTScatterTableKernel_Remove_DebrisInstanceGroup(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_DebrisInstanceGroup(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_DebrisInstanceGroup(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
 {
-    Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(table, hash, key, removed);
+    Pair functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_DebrisInstanceGroup
 
@@ -1948,12 +1948,12 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int 
 extern void BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(HashedNameTable* table, const char** name)
+void InsertHashedName(HashedNameTable* table, const char** aKey)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(table, table->buckets, hash, name, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup(table, table->buckets, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_DebrisInstanceGroup
 

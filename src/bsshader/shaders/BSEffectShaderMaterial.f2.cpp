@@ -30,25 +30,25 @@ struct BSEffectShaderMaterial {
     unsigned char ucEnvmapMinLOD;
 };
 
-bool BSEffectShaderMaterial_DoIsCopy(const BSEffectShaderMaterial* a, const BSEffectShaderMaterial* b)
+bool BSEffectShaderMaterial_DoIsCopy(const BSEffectShaderMaterial* a, const BSEffectShaderMaterial* apMaterial)
 {
-    return fabsf(a->kFalloffDataR - b->kFalloffDataR) < 0.001f
-        && fabsf(a->kFalloffDataG - b->kFalloffDataG) < 0.001f
-        && fabsf(a->kFalloffDataB - b->kFalloffDataB) < 0.001f
-        && fabsf(a->kFalloffDataA - b->kFalloffDataA) < 0.001f
-        && fabsf(a->fSoftFalloffDepth - b->fSoftFalloffDepth) <= 0.001f
-        && fabsf(a->kBaseColorR - b->kBaseColorR) < 0.001f
-        && fabsf(a->kBaseColorG - b->kBaseColorG) < 0.001f
-        && fabsf(a->kBaseColorB - b->kBaseColorB) < 0.001f
-        && fabsf(a->kBaseColorA - b->kBaseColorA) < 0.001f
-        && fabsf(a->fBaseColorScale - b->fBaseColorScale) <= 0.001f
-        && a->ucTextureClampMode == b->ucTextureClampMode
-        && a->ucLightingInfluence == b->ucLightingInfluence
-        && a->ucEnvmapMinLOD == b->ucEnvmapMinLOD
-        && fabsf(a->fEnvmapScale - b->fEnvmapScale) <= 0.001f
-        && a->strTextureFilename == b->strTextureFilename
-        && a->strGrayscaleTextureFilename == b->strGrayscaleTextureFilename
-        && a->strEnvmapFilename == b->strEnvmapFilename
-        && a->strNormalFilename == b->strNormalFilename
-        && a->strEnvmapMaskFilename == b->strEnvmapMaskFilename;
+    return fabsf(a->kFalloffDataR - apMaterial->kFalloffDataR) < 0.001f
+        && fabsf(a->kFalloffDataG - apMaterial->kFalloffDataG) < 0.001f
+        && fabsf(a->kFalloffDataB - apMaterial->kFalloffDataB) < 0.001f
+        && fabsf(a->kFalloffDataA - apMaterial->kFalloffDataA) < 0.001f
+        && fabsf(a->fSoftFalloffDepth - apMaterial->fSoftFalloffDepth) <= 0.001f
+        && fabsf(a->kBaseColorR - apMaterial->kBaseColorR) < 0.001f
+        && fabsf(a->kBaseColorG - apMaterial->kBaseColorG) < 0.001f
+        && fabsf(a->kBaseColorB - apMaterial->kBaseColorB) < 0.001f
+        && fabsf(a->kBaseColorA - apMaterial->kBaseColorA) < 0.001f
+        && fabsf(a->fBaseColorScale - apMaterial->fBaseColorScale) <= 0.001f
+        && a->ucTextureClampMode == apMaterial->ucTextureClampMode
+        && a->ucLightingInfluence == apMaterial->ucLightingInfluence
+        && a->ucEnvmapMinLOD == apMaterial->ucEnvmapMinLOD
+        && fabsf(a->fEnvmapScale - apMaterial->fEnvmapScale) <= 0.001f
+        && a->strTextureFilename == apMaterial->strTextureFilename
+        && a->strGrayscaleTextureFilename == apMaterial->strGrayscaleTextureFilename
+        && a->strEnvmapFilename == apMaterial->strEnvmapFilename
+        && a->strNormalFilename == apMaterial->strNormalFilename
+        && a->strEnvmapMaskFilename == apMaterial->strEnvmapMaskFilename;
 }

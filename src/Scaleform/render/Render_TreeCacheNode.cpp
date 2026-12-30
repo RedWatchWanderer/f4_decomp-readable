@@ -240,30 +240,30 @@ extern float Scaleform_Render_Matrix2x4_float_Identity_M_1_2;
 extern float Scaleform_Render_Matrix2x4_float_Identity_M_1_3;
 
 Scaleform::Render::TransformArgs::TransformArgs(
-    const Scaleform::Render::TransformArgs& other,
-    const Scaleform::Render::Matrix3x4& matrix)
+    const Scaleform::Render::TransformArgs& copy,
+    const Scaleform::Render::Matrix3x4& mat)
 {
-    float x2 = other.CullRect.x2;
-    float y2 = other.CullRect.y2;
-    float y1 = other.CullRect.y1;
-    float x1 = other.CullRect.x1;
+    float x2 = copy.CullRect.x2;
+    float y2 = copy.CullRect.y2;
+    float y1 = copy.CullRect.y1;
+    float x1 = copy.CullRect.x1;
     CullRect.x1 = x1;
     CullRect.y1 = y1;
     CullRect.x2 = x2;
     CullRect.y2 = y2;
 
-    Mat3D.M[0][0] = matrix.M[0][0];
-    Mat3D.M[0][1] = matrix.M[0][1];
-    Mat3D.M[0][2] = matrix.M[0][2];
-    Mat3D.M[0][3] = matrix.M[0][3];
-    Mat3D.M[1][0] = matrix.M[1][0];
-    Mat3D.M[1][1] = matrix.M[1][1];
-    Mat3D.M[1][2] = matrix.M[1][2];
-    Mat3D.M[1][3] = matrix.M[1][3];
-    Mat3D.M[2][0] = matrix.M[2][0];
-    Mat3D.M[2][1] = matrix.M[2][1];
-    Mat3D.M[2][2] = matrix.M[2][2];
-    Mat3D.M[2][3] = matrix.M[2][3];
+    Mat3D.M[0][0] = mat.M[0][0];
+    Mat3D.M[0][1] = mat.M[0][1];
+    Mat3D.M[0][2] = mat.M[0][2];
+    Mat3D.M[0][3] = mat.M[0][3];
+    Mat3D.M[1][0] = mat.M[1][0];
+    Mat3D.M[1][1] = mat.M[1][1];
+    Mat3D.M[1][2] = mat.M[1][2];
+    Mat3D.M[1][3] = mat.M[1][3];
+    Mat3D.M[2][0] = mat.M[2][0];
+    Mat3D.M[2][1] = mat.M[2][1];
+    Mat3D.M[2][2] = mat.M[2][2];
+    Mat3D.M[2][3] = mat.M[2][3];
 
     Mat.M[0][0] = Scaleform_Render_Matrix2x4_float_Identity;
     Mat.M[0][1] = Scaleform_Render_Matrix2x4_float_Identity_M_0_1;
@@ -274,32 +274,32 @@ Scaleform::Render::TransformArgs::TransformArgs(
     Mat.M[1][2] = Scaleform_Render_Matrix2x4_float_Identity_M_1_2;
     Mat.M[1][3] = Scaleform_Render_Matrix2x4_float_Identity_M_1_3;
 
-    Cx.M[0] = other.Cx.M[0];
-    Cx.M[1] = other.Cx.M[1];
-    Cx.M[2] = other.Cx.M[2];
-    Cx.M[3] = other.Cx.M[3];
+    Cx.M[0] = copy.Cx.M[0];
+    Cx.M[1] = copy.Cx.M[1];
+    Cx.M[2] = copy.Cx.M[2];
+    Cx.M[3] = copy.Cx.M[3];
 
-    viewState = other.viewState;
-    projState = other.projState;
+    viewState = copy.viewState;
+    projState = copy.projState;
 
-    bRecomputeViewProj = other.bRecomputeViewProj;
+    bRecomputeViewProj = copy.bRecomputeViewProj;
 
-    ViewProj.M[0][0] = other.ViewProj.M[0][0];
-    ViewProj.M[0][1] = other.ViewProj.M[0][1];
-    ViewProj.M[0][2] = other.ViewProj.M[0][2];
-    ViewProj.M[0][3] = other.ViewProj.M[0][3];
-    ViewProj.M[1][0] = other.ViewProj.M[1][0];
-    ViewProj.M[1][1] = other.ViewProj.M[1][1];
-    ViewProj.M[1][2] = other.ViewProj.M[1][2];
-    ViewProj.M[1][3] = other.ViewProj.M[1][3];
-    ViewProj.M[2][0] = other.ViewProj.M[2][0];
-    ViewProj.M[2][1] = other.ViewProj.M[2][1];
-    ViewProj.M[2][2] = other.ViewProj.M[2][2];
-    ViewProj.M[2][3] = other.ViewProj.M[2][3];
-    ViewProj.M[3][0] = other.ViewProj.M[3][0];
-    ViewProj.M[3][1] = other.ViewProj.M[3][1];
-    ViewProj.M[3][2] = other.ViewProj.M[3][2];
-    ViewProj.M[3][3] = other.ViewProj.M[3][3];
+    ViewProj.M[0][0] = copy.ViewProj.M[0][0];
+    ViewProj.M[0][1] = copy.ViewProj.M[0][1];
+    ViewProj.M[0][2] = copy.ViewProj.M[0][2];
+    ViewProj.M[0][3] = copy.ViewProj.M[0][3];
+    ViewProj.M[1][0] = copy.ViewProj.M[1][0];
+    ViewProj.M[1][1] = copy.ViewProj.M[1][1];
+    ViewProj.M[1][2] = copy.ViewProj.M[1][2];
+    ViewProj.M[1][3] = copy.ViewProj.M[1][3];
+    ViewProj.M[2][0] = copy.ViewProj.M[2][0];
+    ViewProj.M[2][1] = copy.ViewProj.M[2][1];
+    ViewProj.M[2][2] = copy.ViewProj.M[2][2];
+    ViewProj.M[2][3] = copy.ViewProj.M[2][3];
+    ViewProj.M[3][0] = copy.ViewProj.M[3][0];
+    ViewProj.M[3][1] = copy.ViewProj.M[3][1];
+    ViewProj.M[3][2] = copy.ViewProj.M[3][2];
+    ViewProj.M[3][3] = copy.ViewProj.M[3][3];
 }
 }   // namespace ns_Scaleform_Render_TransformArgs_ctor_Matrix3x4
 
@@ -362,9 +362,9 @@ struct TransformArgs
     LocalCxform Cx;                 // C0
 };
 
-TransformArgs::TransformArgs(const RectF& cullRect, const Matrix2F& mat, const Matrix3F& mat3D,
+TransformArgs::TransformArgs(const RectF& cullRect, const Matrix2F& mat2D, const Matrix3F& mat3D,
                              const LocalCxform& cx)
-    : CullRect(cullRect), Mat3D(mat3D), pViewProj(0), pPerspective(0), ViewProjValid(false), Mat(mat), Cx(cx)
+    : CullRect(cullRect), Mat3D(mat3D), pViewProj(0), pPerspective(0), ViewProjValid(false), Mat(mat2D), Cx(cx)
 {
 }
 
@@ -424,14 +424,14 @@ struct SortKeyInterface
 extern unsigned char Scaleform_Render_TreeCacheMeshBase_vftable[];
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-TreeCacheMeshBase* Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheMeshBase* apArg1, void* apArg2, SortKey* apArg3, void* apArg4, unsigned short apArg5)
+TreeCacheMeshBase* Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheMeshBase* apArg1, void* pnode, SortKey* key, void* prenderer2D, unsigned short flags)
 {
-    apArg1->pNode = apArg2;
+    apArg1->pNode = pnode;
     apArg1->pRoot = 0;
-    apArg1->pRenderer2D = apArg4;
+    apArg1->pRenderer2D = prenderer2D;
     apArg1->pParent = 0;
     apArg1->Effects = 0;
-    (&apArg1->Flags)[0] = apArg5;
+    (&apArg1->Flags)[0] = flags;
     apArg1->pMask = 0;
     apArg1->Depth = 0;
     apArg1->UpdateFlags = 0x7e0000;
@@ -444,12 +444,12 @@ TreeCacheMeshBase* Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheMeshBase* ap
     apArg1->SorterShapeNode_pNextPattern = 0;
     apArg1->SorterShapeNode_pChain = 0;
     apArg1->m80 = 0;
-    SortKeyInterface* hoist1 = apArg3->pImpl;
+    SortKeyInterface* hoist1 = key->pImpl;
     apArg1->SorterShapeNode_Key_pImpl = hoist1;
     SortKeyInterface* value = hoist1;
-    void* hoist0 = apArg3->Data;
+    void* hoist0 = key->Data;
     apArg1->SorterShapeNode_Key_Data = hoist0;
-    value->vf1(hoist0, apArg3, apArg4);
+    value->vf1(hoist0, key, prenderer2D);
     (&apArg1->SorterShapeNode_pBundle)[0] = 0;
     apArg1->SorterShapeNode_pSourceNode = apArg1;
     apArg1->SorterShapeNode_Removed = 0;
@@ -799,19 +799,19 @@ struct BundleEntryRange {
     uint32_t count;
 };
 
-extern "C" void Scaleform_Render_BundleEntryRange_Append(BundleEntryRange* self, BundleEntryRange* other)
+extern "C" void Scaleform_Render_BundleEntryRange_Append(BundleEntryRange* self, BundleEntryRange* next)
 {
-    void* head = other->head;
+    void* head = next->head;
     if (head != nullptr) {
         if (self->head != nullptr) {
             *reinterpret_cast<void**>(self->tail) = head;
-            self->tail = other->tail;
-            self->count += other->count;
+            self->tail = next->tail;
+            self->count += next->count;
             return;
         }
         self->head = head;
-        self->tail = other->tail;
-        self->count += other->count;
+        self->tail = next->tail;
+        self->count += next->count;
     }
 }
 }   // namespace ns_Scaleform_Render_BundleEntryRange_Append
@@ -1219,15 +1219,15 @@ public:
     void GetMatrix3D(unsigned char flags, Matrix3x4<float>* out) const;
 };
 
-void MatrixState::GetMatrix3D(unsigned char flags, Matrix3x4<float>* out) const {
+void MatrixState::GetMatrix3D(unsigned char flags, Matrix3x4<float>* m) const {
     if (flags & 0x80) {
         if (flags & 0x40) {
-            out->MultiplyMatrix(M3D, M2D);
+            m->MultiplyMatrix(M3D, M2D);
         } else {
-            *out = M3D;
+            *m = M3D;
         }
     } else {
-        *out = Matrix3x4<float>(M2D);
+        *m = Matrix3x4<float>(M2D);
     }
 }
 
@@ -2510,14 +2510,14 @@ class Rect
 public:
     // Stores the overlap of this rectangle and r in result; false (result untouched) when they do not overlap.
     // src: PC_PDB_2019 0x142361bb0
-    bool IntersectRect(Rect* result, const Rect& r) const
+    bool IntersectRect(Rect* pdest, const Rect& r) const
     {
         if (y2 >= r.y1 && r.y2 >= y1 && r.x2 >= x1 && x2 >= r.x1)
         {
-            result->x1 = (x1 > r.x1) ? x1 : r.x1;
-            result->x2 = (x2 > r.x2) ? r.x2 : x2;
-            result->y1 = (y1 > r.y1) ? y1 : r.y1;
-            result->y2 = (y2 > r.y2) ? r.y2 : y2;
+            pdest->x1 = (x1 > r.x1) ? x1 : r.x1;
+            pdest->x2 = (x2 > r.x2) ? r.x2 : x2;
+            pdest->y1 = (y1 > r.y1) ? y1 : r.y1;
+            pdest->y2 = (y2 > r.y2) ? r.y2 : y2;
             return true;
         }
         return false;
@@ -2740,7 +2740,7 @@ extern "C" bool Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheN
 
 // Ensures room at the index, swaps the stored pointer and bumps the used count.
 // src: reasoned name
-void Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_Link(PointerArray* self, uint32_t index, uint64_t* out, uint64_t value)
+void Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_Link(PointerArray* self, uint32_t index, uint64_t* pnext, uint64_t val)
 {
     if (index >= self->count) {
         if (!Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow(self, index + 1))
@@ -2748,8 +2748,8 @@ void Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_Link(Po
     }
 
     uint64_t old = self->data[index];
-    *out = old;
-    self->data[index] = value;
+    *pnext = old;
+    self->data[index] = val;
 
     if (self->field8 < index + 1)
         self->field8 = index + 1;
@@ -2771,13 +2771,13 @@ struct SortKey
     bool MatchSingleItemOverlap(SortKey* right);
 };
 
-bool SortKey::MatchSingleItemOverlap(SortKey* right)
+bool SortKey::MatchSingleItemOverlap(SortKey* other)
 {
     Target* target = pImpl;
     uint32_t flags = target->unknown00c;
     if (flags & 0x8000)
         return false;
-    return Data == right->Data && target == right->pImpl && (flags & 0x4000) != 0;
+    return Data == other->Data && target == other->pImpl && (flags & 0x4000) != 0;
 }
 }   // namespace ns_Scaleform_Render_SortKey_MatchSingleItemOverlap
 
@@ -3012,9 +3012,9 @@ struct Rect
 };
 
 // Grows the rectangle outward by amount scaled by a constant, snapping to whole units.
-void Rect::Scaleform_Render_SnapRectToPixels(float amount)
+void Rect::Scaleform_Render_SnapRectToPixels(float numPixels)
 {
-    float grow = amount * 20.0f;
+    float grow = numPixels * 20.0f;
     minX = floorf(minX - grow);
     minY = floorf(minY - grow);
     maxX = ceilf(grow + maxX);
@@ -3204,11 +3204,11 @@ void TreeCacheMeshBase::Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern()
 {
     if (target && handler)
     {
-        Options options(optionsSource);
+        Options chain(optionsSource);
         Selection selection;
         target->Collect(&selection, 0);
         if (handler)
-            Scaleform_Render_CacheEffectChain_updateBundleChain(&handler, handler, &options, &selection);
+            Scaleform_Render_CacheEffectChain_updateBundleChain(&handler, handler, &chain, &selection);
     }
 }
 }   // namespace ns_Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern
@@ -3717,9 +3717,9 @@ struct SmallArray
     bool Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow(uint32_t newCapacity);
 };
 
-bool SmallArray::Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow(uint32_t newCapacity)
+bool SmallArray::Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow(uint32_t depth)
 {
-    uint32_t rounded = (newCapacity + 31) & 0xffffffe0;
+    uint32_t rounded = (depth + 31) & 0xffffffe0;
     uint64_t* block = (uint64_t*)allocator->Allocate((uint64_t)rounded * 8, 0);
     if (!block)
         return false;
@@ -3730,7 +3730,7 @@ bool SmallArray::Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCache
     if (data != inlineData)
         Scaleform_Memory_pGlobalHeap->Free(data);
     data = block;
-    capacity = newCapacity;
+    capacity = depth;
     return true;
 }
 }   // namespace ns_Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow
@@ -3843,14 +3843,14 @@ struct TreeCacheContainer
     void Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t mask);
 };
 
-void TreeCacheContainer::Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t mask)
+void TreeCacheContainer::Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t parent3D)
 {
     uint32_t bit = flags & 0x200;
-    if (mask == 0x200 && bit)
+    if (parent3D == 0x200 && bit)
         return;
-    mask |= bit;
+    parent3D |= bit;
     for (TreeCacheNode* n = head.next; n != TreeCacheNode::FromLink(&head); n = n->link.next)
-        n->Notify(mask);
+        n->Notify(parent3D);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_propagate3DFlag
 
@@ -4925,7 +4925,7 @@ struct TreeCacheNode
 
 void* Scaleform_Render_StateBag_GetState(uintptr_t ptr, uint32_t arg);
 
-void Scaleform_Render_TreeCacheNode_propagateScale9Flag(TreeCacheNode* state, uint32_t flags)
+void Scaleform_Render_TreeCacheNode_propagateScale9Flag(TreeCacheNode* state, uint32_t partOfScale9)
 {
     uintptr_t address = (uintptr_t)state->chunk;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
@@ -4934,9 +4934,9 @@ void Scaleform_Render_TreeCacheNode_propagateScale9Flag(TreeCacheNode* state, ui
     uintptr_t slot = region->table->slots[(uint32_t)index];
     uintptr_t ptr = (slot & ~(uintptr_t)1) + 0x40;
     if (Scaleform_Render_StateBag_GetState(ptr, 2) != 0)
-        flags |= 0x80;
+        partOfScale9 |= 0x80;
     state->flags &= 0xff7f;
-    state->flags |= flags;
+    state->flags |= partOfScale9;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_propagateScale9Flag
 
@@ -5262,14 +5262,14 @@ struct TreeCacheNode {
     void Scaleform_Render_TreeCacheNode_updateMaskTransform(TransformArgs* state, uint32_t flags);
 };
 
-void TreeCacheNode::Scaleform_Render_TreeCacheNode_updateMaskTransform(TransformArgs* state, uint32_t flags) {
+void TreeCacheNode::Scaleform_Render_TreeCacheNode_updateMaskTransform(TransformArgs* t, uint32_t flags) {
     if (node) {
         NodeData* data = node->GetData();
         if ((flags & 0x80) == 0)
-            state->Mat.Scaleform_Render_Matrix2x4_float_Prepend(data->m2);
+            t->Mat.Scaleform_Render_Matrix2x4_float_Prepend(data->m2);
         else
-            state->Mat3D.Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(data->m3);
-        node->Draw(data, state, flags);
+            t->Mat3D.Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(data->m3);
+        node->Draw(data, t, flags);
     }
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_updateMaskTransform

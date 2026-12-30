@@ -17,9 +17,9 @@ extern int BSSocketError_NOTCONN;
 extern int BSSocketError_TIMEDOUT;
 extern int BSSocketError_OTHER;
 
-int* BSSocketError_FromPlatformCode(int* result, int socketResult) {
+int* BSSocketError_FromPlatformCode(int* result, int aiPlatformCode) {
     *result = BSSocketError_NONE;
-    if (socketResult == -1) {
+    if (aiPlatformCode == -1) {
         switch (WSAGetLastError()) {
         case 10035:
             *result = BSSocketError_WOULDBLOCK;

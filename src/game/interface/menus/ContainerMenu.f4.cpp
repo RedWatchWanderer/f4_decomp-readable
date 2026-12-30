@@ -4965,17 +4965,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_nsContainerMenu(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_nsContainerMenu(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_32e381ea(manager, &pair);
         }
     }
@@ -5132,11 +5132,11 @@ public:
 ValidFunc::ValidFunc(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ahInventoryRef, ContainerMenuBase& arMenu, ContainerMenuMode aeMode)
     : IValidFunc(ahInventoryRef, arMenu), eMode(aeMode)
 {
-    NiPointer<TESObjectREFR> reference;
-    BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(ahInventoryRef, reference);
+    NiPointer<TESObjectREFR> spContainerRef;
+    BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(ahInventoryRef, spContainerRef);
     int level = 0;
-    if (reference.m_pObject) {
-        Actor* actor = AsActor(reference.m_pObject);
+    if (spContainerRef.m_pObject) {
+        Actor* actor = AsActor(spContainerRef.m_pObject);
         if (actor) level = actor->RequestDetectionLevel(pPlayer_2, DETECTION_NORMAL);
     }
     iDetectionLevel = level;
@@ -5208,12 +5208,12 @@ public:
 
 // Allocates and constructs a ContainerMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<ContainerMenu, &g_pContainerMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<ContainerMenu, &g_pContainerMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x440);  // sizeof(ContainerMenu)
     if (memory) {
-        return static_cast<ContainerMenu*>(memory)->ContainerMenu_ctor(message);
+        return static_cast<ContainerMenu*>(memory)->ContainerMenu_ctor(arMessage);
     }
     return 0;
 }

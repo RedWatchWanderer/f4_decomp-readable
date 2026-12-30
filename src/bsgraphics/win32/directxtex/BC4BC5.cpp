@@ -126,12 +126,12 @@ struct Packed
 
 float DirectX_BC4_SNORM_DecodeFromIndex(Packed* self, uint32_t bits) throw();
 
-void DirectX_D3DXDecodeBC5S(Vec4* out, Packed* p)
+void DirectX_D3DXDecodeBC5S(Vec4* pColor, Packed* pBC)
 {
     for (uint64_t shift = 16; shift < 64; shift += 3)
     {
-        out->v = _mm_set_ps(1.0f, 0.0f, (DirectX_BC4_SNORM_DecodeFromIndex((Packed*)&p->b, (uint32_t)(p->b >> shift) & 7)), (DirectX_BC4_SNORM_DecodeFromIndex(p, (uint32_t)(p->a >> shift) & 7)));
-        ++out;
+        pColor->v = _mm_set_ps(1.0f, 0.0f, (DirectX_BC4_SNORM_DecodeFromIndex((Packed*)&pBC->b, (uint32_t)(pBC->b >> shift) & 7)), (DirectX_BC4_SNORM_DecodeFromIndex(pBC, (uint32_t)(pBC->a >> shift) & 7)));
+        ++pColor;
     }
 }
 }   // namespace ns_DirectX_D3DXDecodeBC5S
@@ -451,12 +451,12 @@ namespace DirectX
     };
 }
 
-float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long index) const
+float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long uIndex) const
 {
-    if (index == 0)
+    if (uIndex == 0)
         return static_cast<float>(m_data[0]) * (1.0f / 255.0f);
 
-    if (index == 1)
+    if (uIndex == 1)
         return static_cast<float>(m_data[1]) * (1.0f / 255.0f);
 
     float const value0 = static_cast<float>(m_data[0]) * (1.0f / 255.0f);
@@ -464,17 +464,17 @@ float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long index) const
 
     if (m_data[0] > m_data[1])
     {
-        unsigned long long const step = index - 1;
+        unsigned long long const step = uIndex - 1;
         return (static_cast<float>(7 - step) * value0 + static_cast<float>(step) * value1) * (1.0f / 7.0f);
     }
 
-    if (index == 6)
+    if (uIndex == 6)
         return 0.0f;
 
-    if (index == 7)
+    if (uIndex == 7)
         return 1.0f;
 
-    unsigned long long const step = index - 1;
+    unsigned long long const step = uIndex - 1;
     return (static_cast<float>(5 - step) * value0 + static_cast<float>(step) * value1) * (1.0f / 5.0f);
 }
 }   // namespace ns_DirectX_BC4_UNORM_DecodeFromIndex
@@ -509,10 +509,10 @@ public:
     uint32_t ExtractField(uint8_t value);
 };
 
-uint32_t BitPacked::ExtractField(uint8_t value)
+uint32_t BitPacked::ExtractField(uint8_t uOffset)
 {
-    uint8_t doubled = value + value;
-    uint8_t shift = value + doubled + 0x10;
+    uint8_t doubled = uOffset + uOffset;
+    uint8_t shift = uOffset + doubled + 0x10;
     uint32_t bits = (uint32_t)((words >> shift) & 7);
     return DirectX_BC4_SNORM_DecodeFromIndex(this, bits);
 }

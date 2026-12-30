@@ -20,10 +20,10 @@ namespace ns_ScriptEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ScriptEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_3917b636_operator_call
@@ -35,10 +35,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ScriptEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ScriptEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -204,7 +204,7 @@ public:
 
 void Script_RunScriptEffectUpdate(unsigned __int64, unsigned __int64, unsigned __int64, float);
 
-void ScriptEffect_Update(ScriptEffect* apThis, float afArg1)
+void ScriptEffect_Update(ScriptEffect* apThis, float afSecondsElapsed)
 {
 	if (apThis->pScript)
 	{
@@ -212,7 +212,7 @@ void ScriptEffect_Update(ScriptEffect* apThis, float afArg1)
 	if (p582)
 	{
 	unsigned __int64 r0 = p582->GetTargetStatsObject();
-	Script_RunScriptEffectUpdate(apThis->pScript, r0, apThis->pEffectLocals, afArg1);
+	Script_RunScriptEffectUpdate(apThis->pScript, r0, apThis->pEffectLocals, afSecondsElapsed);
 	}
 	}
 }
@@ -336,24 +336,24 @@ struct ScriptEffect {
     void* pEffectLocals;
 };
 
-extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, BGSLoadFormBuffer* arg)
+extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffect_LoadGame(self);
-    uint8_t flag = 0;
-    BGSLoadGameBuffer_LoadDataEndian(arg, &flag, 1, 1);
-    if (flag != 0) {
+    uint8_t bhasLocals = 0;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocals, 1, 1);
+    if (bhasLocals != 0) {
         if (self->pEffectLocals == nullptr) {
             self->pEffectLocals = Script_CloneLocals(self->pScript);
         }
         void* p = self->pEffectLocals;
         if (p != nullptr) {
-            ScriptLocals_LoadGame(p, arg);
+            ScriptLocals_LoadGame(p, apLoadGameBuffer);
             return;
         }
-        uint8_t buf[0x30];
-        ScriptLocals_ctor(buf);
-        ScriptLocals_LoadGame(buf, arg);
-        ScriptLocals_dtor(buf);
+        uint8_t tempLocals[0x30];
+        ScriptLocals_ctor(tempLocals);
+        ScriptLocals_LoadGame(tempLocals, apLoadGameBuffer);
+        ScriptLocals_dtor(tempLocals);
     }
 }
 }   // namespace ns_ScriptEffect_LoadGame
@@ -363,10 +363,10 @@ namespace ns_ScriptEffect_lambda_fcb2d004_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_fcb2d004_operator_call(unsigned int* apValue, void** appObject)
+bool ScriptEffect_lambda_fcb2d004_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_fcb2d004_operator_call
@@ -376,10 +376,10 @@ namespace ns_ScriptEffect_lambda_37e0beb8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_37e0beb8_operator_call(unsigned int* apValue, void** appObject)
+bool ScriptEffect_lambda_37e0beb8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_37e0beb8_operator_call
@@ -389,10 +389,10 @@ namespace ns_ScriptEffect_lambda_075645f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_075645f5_operator_call(unsigned int* apValue, void** appObject)
+bool ScriptEffect_lambda_075645f5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_075645f5_operator_call
@@ -415,9 +415,9 @@ struct ResourceVisitor;
 extern ResourceSystem* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceRegistry* registry, ResourceEntry* entry);
 
-bool ScriptEffect_lambda_36ed6259_operator_call(ResourceVisitor*, ResourceEntry* const* resource)
+bool ScriptEffect_lambda_36ed6259_operator_call(ResourceVisitor*, ResourceEntry* const* aHandle)
 {
-    ResourceEntry* entry = *resource;
+    ResourceEntry* entry = *aHandle;
     ResourceSystem* system = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -453,9 +453,9 @@ namespace ns_ScriptEffect_lambda_e6b961f6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ScriptEffect_lambda_e6b961f6_operator_call(void*, void** handle)
+bool ScriptEffect_lambda_e6b961f6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ScriptEffect_lambda_e6b961f6_operator_call
@@ -469,9 +469,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool ScriptEffect_lambda_e6b961f6_helper_func_cdecl(EventSink* sink)
+bool ScriptEffect_lambda_e6b961f6_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ScriptEffect_lambda_e6b961f6_helper_func_cdecl
@@ -483,10 +483,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ScriptEffect_lambda_7279a5ce_operator_call(void* context, ManagedObject* const& object)
+bool ScriptEffect_lambda_7279a5ce_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -503,10 +503,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ScriptEffect_lambda_7279a5ce_helper_func_cdecl(ManagedObject* const& object)
+bool ScriptEffect_lambda_7279a5ce_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -534,7 +534,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_Explosion(FindExplosionFunctor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_Explosion(FindExplosionFunctor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -542,7 +542,7 @@ uint32_t ValueArray::BSTArray_ForEach_Explosion(FindExplosionFunctor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->FindExplosionFunctor_operator_call(&value);
+        result = functor->FindExplosionFunctor_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -595,9 +595,9 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-TargetObject* BSPointerHandleSmartPointer_ctor_Explosion(TargetObject* self, void* unk_arg1) {
+TargetObject* BSPointerHandleSmartPointer_ctor_Explosion(TargetObject* self, void* ahHandle) {
     self->unk_field_0 = nullptr;
-    BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer(unk_arg1, self);
+    BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer(ahHandle, self);
     return self;
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_Explosion
@@ -697,9 +697,9 @@ struct RefPtr
     RefObject* object;
 };
 
-RefPtr& NiPointer_Explosion_operator_assign_ScriptEffect(RefPtr* self, RefPtr* source)
+RefPtr& NiPointer_Explosion_operator_assign_ScriptEffect(RefPtr* self, RefPtr* arPtr)
 {
-    RefObject* next = source->object;
+    RefObject* next = arPtr->object;
     RefObject* previous = self->object;
     if (previous != next)
     {
@@ -750,14 +750,14 @@ struct PtrHolder {
     PtrHolder* NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* rhs);
 };
 
-PtrHolder* PtrHolder::NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* rhs)
+PtrHolder* PtrHolder::NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* apObject)
 {
     RefObject* prev = this->ptr;
-    if (prev != rhs) {
-        if (rhs != 0) {
-            _InterlockedIncrement(&rhs->refCount);
+    if (prev != apObject) {
+        if (apObject != 0) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        this->ptr = rhs;
+        this->ptr = apObject;
         if (prev != 0) {
             prev->ReleaseReference();
         }

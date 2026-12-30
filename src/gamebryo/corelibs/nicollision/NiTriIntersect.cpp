@@ -51,14 +51,14 @@ template<class T, size_t N>
 inline void ClearTriangle(T (&field)[N]) {
     std::fill_n(reinterpret_cast<unsigned char*>(field), sizeof(field), static_cast<unsigned char>(0));
 }
-NiTriIntersect* NiTriIntersect_ctor(NiTriIntersect* intersection, const NiPoint3* const* firstVertices,
-    const NiPoint3& firstVelocity, const NiPoint3* const* secondVertices, const NiPoint3& secondVelocity)
+NiTriIntersect* NiTriIntersect_ctor(NiTriIntersect* intersection, const NiPoint3* const* apkP,
+    const NiPoint3& rkV0, const NiPoint3* const* apkQ, const NiPoint3& rkV1)
 {
-    intersection->first.velocity = &firstVelocity;
-    intersection->second.velocity = &secondVelocity;
-    memcpy_s(intersection->first.vertices, sizeof(intersection->first.vertices), firstVertices, sizeof(intersection->first.vertices));
-    memcpy_s(intersection->second.vertices, sizeof(intersection->second.vertices), secondVertices, sizeof(intersection->second.vertices));
-    intersection->relativeVelocity = secondVelocity.Difference(firstVelocity);
+    intersection->first.velocity = &rkV0;
+    intersection->second.velocity = &rkV1;
+    memcpy_s(intersection->first.vertices, sizeof(intersection->first.vertices), apkP, sizeof(intersection->first.vertices));
+    memcpy_s(intersection->second.vertices, sizeof(intersection->second.vertices), apkQ, sizeof(intersection->second.vertices));
+    intersection->relativeVelocity = rkV1.Difference(rkV0);
     intersection->firstAxes.directions[0] = intersection->first.vertices[1]->Difference(*intersection->first.vertices[0]);
     intersection->firstAxes.directions[1] = intersection->first.vertices[2]->Difference(*intersection->first.vertices[0]);
     intersection->secondAxes.directions[0] = intersection->second.vertices[1]->Difference(*intersection->second.vertices[0]);
@@ -783,41 +783,41 @@ struct NiTriIntersect {
 };
 
 bool NiTriIntersect::FindN() {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     firstNormal = firstEdge.cross(otherFirstEdge);
     firstFaceEdgeDelta = firstNormal.dot(secondEdge);
     firstFaceOtherEdgeDelta = firstNormal.dot(otherSecondEdge);
-    stationary[0] = 0;
-    stationary[1] = 0;
-    stationary[2] = 0;
-    fixedOrder[0] = 0;
-    fixedOrder[1] = 1;
-    fixedOrder[2] = 2;
+    afPSort[0] = 0;
+    afPSort[1] = 0;
+    afPSort[2] = 0;
+    aiPIndex[0] = 0;
+    aiPIndex[1] = 1;
+    aiPIndex[2] = 2;
     firstFaceOrigin = firstNormal.dot(displacement);
     firstFaceSpeed = firstNormal.dot(relativeVelocity);
     const float a = firstFaceOrigin;
     const float b = a + firstFaceEdgeDelta;
     const float c = a + firstFaceOtherEdgeDelta;
-    sortProjections(a, b, c, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + duration * firstFaceSpeed > stationary[2])
+    sortProjections(a, b, c, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + duration * firstFaceSpeed > afPSort[2])
             return false;
-        const float time = (-moving[0]) / firstFaceSpeed;
+        const float time = (-afQSort[0]) / firstFaceSpeed;
         if (time > contactTime) {
             contactTime = time;
-            recordContact(1, stationary, fixedOrder, moving, order);
+            recordContact(1, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + duration * firstFaceSpeed >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + duration * firstFaceSpeed >= afPSort[0]))
             return false;
-        const float distance = -moving[2];
+        const float distance = -afQSort[2];
         const float time = distance / firstFaceSpeed;
         if (time > contactTime) {
             contactTime = time;
-            recordContact(1, stationary, fixedOrder, moving, order);
+            recordContact(1, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -930,41 +930,41 @@ struct TriangleSweep {
 
 // src: REASONED from the cross product and interval test for the swept triangles
 bool TestSecondTriangleFaceContact(TriangleSweep* sweep) {
-    float movingValues[3];
-    int movingIndices[3];
-    float fixedValues[3];
-    int fixedIndices[3];
+    float afQSort[3];
+    int aiQIndex[3];
+    float afPSort[3];
+    int aiPIndex[3];
     sweep->secondNormal = sweep->secondEdge.cross(sweep->otherSecondEdge);
     sweep->faceDelta = sweep->secondNormal.dot(sweep->firstEdge);
     sweep->faceOtherDelta = sweep->secondNormal.dot(sweep->otherFirstEdge);
-    movingIndices[0] = 0;
-    movingIndices[1] = 1;
-    movingIndices[2] = 2;
+    aiQIndex[0] = 0;
+    aiQIndex[1] = 1;
+    aiQIndex[2] = 2;
     sweep->faceOrigin = sweep->secondNormal.dot(sweep->displacement);
     sweep->faceSpeed = sweep->secondNormal.dot(sweep->relativeVelocity);
-    movingValues[0] = sweep->faceOrigin;
-    movingValues[1] = sweep->faceOrigin;
-    movingValues[2] = sweep->faceOrigin;
+    afQSort[0] = sweep->faceOrigin;
+    afQSort[1] = sweep->faceOrigin;
+    afQSort[2] = sweep->faceOrigin;
     const float a = 0.0f;
     const float b = sweep->faceDelta;
     const float c = sweep->faceOtherDelta;
-    sortProjections(a, b, c, fixedValues, fixedIndices);
-    if (movingValues[0] > fixedValues[2]) {
-        if (movingValues[0] + sweep->duration * sweep->faceSpeed > fixedValues[2])
+    sortProjections(a, b, c, afPSort, aiPIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->faceSpeed > afPSort[2])
             return false;
-        const float time = (fixedValues[2] - movingValues[0]) / sweep->faceSpeed;
+        const float time = (afPSort[2] - afQSort[0]) / sweep->faceSpeed;
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(2, fixedValues, fixedIndices, movingValues, movingIndices);
+            sweep->recordContact(2, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(movingValues[2] >= fixedValues[0])) {
-        if (!(movingValues[2] + sweep->duration * sweep->faceSpeed >= fixedValues[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->faceSpeed >= afPSort[0]))
             return false;
-        const float distance = fixedValues[0] - movingValues[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->faceSpeed;
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(2, fixedValues, fixedIndices, movingValues, movingIndices);
+            sweep->recordContact(2, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1077,32 +1077,32 @@ struct TriangleSweep {
 
 // src: REASONED from the separating axis of the first edges of both triangles
 bool TestFirstEdgePairContact(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->edgeAxes[0] = sweep->firstEdge.cross(sweep->secondEdge);
     sweep->axisOrigins[0][0] = sweep->edgeAxes[0].dot(sweep->displacement);
     sweep->axisSpeeds[0][0] = sweep->edgeAxes[0].dot(sweep->relativeVelocity);
-    sortProjections(0.0f, 0.0f, -sweep->firstFaceEdgeDelta, stationary, fixedOrder);
+    sortProjections(0.0f, 0.0f, -sweep->firstFaceEdgeDelta, afPSort, aiPIndex);
     const float& origin = sweep->axisOrigins[0][0];
-    sortProjections(origin, origin, origin + sweep->secondFaceProjections[0], moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->axisSpeeds[0][0] > stationary[2])
+    sortProjections(origin, origin, origin + sweep->secondFaceProjections[0], afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->axisSpeeds[0][0] > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->axisSpeeds[0][0];
+        const float time = (afPSort[2] - afQSort[0]) / sweep->axisSpeeds[0][0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(4, stationary, fixedOrder, moving, order);
+            sweep->recordContact(4, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->axisSpeeds[0][0] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->axisSpeeds[0][0] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->axisSpeeds[0][0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(4, stationary, fixedOrder, moving, order);
+            sweep->recordContact(4, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1215,32 +1215,32 @@ struct TriangleSweep {
 
 // src: REASONED from the separating axis of the first edge of one triangle and second edge of the other
 bool TestFirstEdgeAgainstSecondEdgeContact(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->edgeAxes[1] = sweep->firstEdge.cross(sweep->otherSecondEdge);
     sweep->axisOrigins[0][1] = sweep->edgeAxes[1].dot(sweep->displacement);
     sweep->axisSpeeds[0][1] = sweep->edgeAxes[1].dot(sweep->relativeVelocity);
-    sortProjections(0.0f, 0.0f, -sweep->firstFaceOtherEdgeDelta, stationary, fixedOrder);
+    sortProjections(0.0f, 0.0f, -sweep->firstFaceOtherEdgeDelta, afPSort, aiPIndex);
     float origin = sweep->axisOrigins[0][1];
-    sortProjections(origin, origin - sweep->secondFaceProjections[0], origin, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->axisSpeeds[0][1] > stationary[2])
+    sortProjections(origin, origin - sweep->secondFaceProjections[0], origin, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->axisSpeeds[0][1] > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->axisSpeeds[0][1];
+        const float time = (afPSort[2] - afQSort[0]) / sweep->axisSpeeds[0][1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(8, stationary, fixedOrder, moving, order);
+            sweep->recordContact(8, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->axisSpeeds[0][1] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->axisSpeeds[0][1] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->axisSpeeds[0][1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(8, stationary, fixedOrder, moving, order);
+            sweep->recordContact(8, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1353,56 +1353,56 @@ struct TriangleSweep {
 
 // src: REASONED from the separating axis of the second edge of one triangle and first edge of the other
 bool TestSecondEdgeAgainstFirstEdgeContact(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->edgeAxes[2] = sweep->otherFirstEdge.cross(sweep->secondEdge);
     sweep->axisOrigins[1][0] = sweep->edgeAxes[2].dot(sweep->displacement);
     sweep->axisSpeeds[1][0] = sweep->edgeAxes[2].dot(sweep->relativeVelocity);
     const float delta = sweep->firstFaceEdgeDelta;
     if (!(delta > 0.0f)) {
         if (0.0f <= delta) {
-            stationary[0] = 0.0f;
-            stationary[1] = delta;
-            stationary[2] = 0.0f;
-            fixedOrder[0] = 0;
-            fixedOrder[1] = 1;
-            fixedOrder[2] = 2;
+            afPSort[0] = 0.0f;
+            afPSort[1] = delta;
+            afPSort[2] = 0.0f;
+            aiPIndex[0] = 0;
+            aiPIndex[1] = 1;
+            aiPIndex[2] = 2;
         } else {
-            stationary[0] = delta;
-            stationary[1] = 0.0f;
-            stationary[2] = 0.0f;
-            fixedOrder[0] = 1;
-            fixedOrder[1] = 0;
-            fixedOrder[2] = 2;
+            afPSort[0] = delta;
+            afPSort[1] = 0.0f;
+            afPSort[2] = 0.0f;
+            aiPIndex[0] = 1;
+            aiPIndex[1] = 0;
+            aiPIndex[2] = 2;
         }
     } else {
-        stationary[0] = 0.0f;
-        stationary[1] = 0.0f;
-        stationary[2] = delta;
-        fixedOrder[0] = 0;
-        fixedOrder[1] = 2;
-        fixedOrder[2] = 1;
+        afPSort[0] = 0.0f;
+        afPSort[1] = 0.0f;
+        afPSort[2] = delta;
+        aiPIndex[0] = 0;
+        aiPIndex[1] = 2;
+        aiPIndex[2] = 1;
     }
     const float& origin = sweep->axisOrigins[1][0];
-    sortProjections(origin, origin, origin + sweep->secondFaceProjections[1], moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->axisSpeeds[1][0] > stationary[2])
+    sortProjections(origin, origin, origin + sweep->secondFaceProjections[1], afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->axisSpeeds[1][0] > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->axisSpeeds[1][0];
+        const float time = (afPSort[2] - afQSort[0]) / sweep->axisSpeeds[1][0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x20, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x20, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->axisSpeeds[1][0] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->axisSpeeds[1][0] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->axisSpeeds[1][0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x20, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x20, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1515,56 +1515,56 @@ struct TriangleSweep {
 
 // src: REASONED from the separating axis of the two second edges
 bool TestSecondEdgePairContact(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->edgeAxes[3] = sweep->otherFirstEdge.cross(sweep->otherSecondEdge);
     sweep->axisOrigins[1][1] = sweep->edgeAxes[3].dot(sweep->displacement);
     sweep->axisSpeeds[1][1] = sweep->edgeAxes[3].dot(sweep->relativeVelocity);
     const float delta = sweep->firstFaceOtherEdgeDelta;
     if (!(delta > 0.0f)) {
         if (0.0f <= delta) {
-            stationary[0] = 0.0f;
-            stationary[1] = delta;
-            stationary[2] = 0.0f;
-            fixedOrder[0] = 0;
-            fixedOrder[1] = 1;
-            fixedOrder[2] = 2;
+            afPSort[0] = 0.0f;
+            afPSort[1] = delta;
+            afPSort[2] = 0.0f;
+            aiPIndex[0] = 0;
+            aiPIndex[1] = 1;
+            aiPIndex[2] = 2;
         } else {
-            stationary[0] = delta;
-            stationary[1] = 0.0f;
-            stationary[2] = 0.0f;
-            fixedOrder[0] = 1;
-            fixedOrder[1] = 0;
-            fixedOrder[2] = 2;
+            afPSort[0] = delta;
+            afPSort[1] = 0.0f;
+            afPSort[2] = 0.0f;
+            aiPIndex[0] = 1;
+            aiPIndex[1] = 0;
+            aiPIndex[2] = 2;
         }
     } else {
-        stationary[0] = 0.0f;
-        stationary[1] = 0.0f;
-        stationary[2] = delta;
-        fixedOrder[0] = 0;
-        fixedOrder[1] = 2;
-        fixedOrder[2] = 1;
+        afPSort[0] = 0.0f;
+        afPSort[1] = 0.0f;
+        afPSort[2] = delta;
+        aiPIndex[0] = 0;
+        aiPIndex[1] = 2;
+        aiPIndex[2] = 1;
     }
     float origin = sweep->axisOrigins[1][1];
-    sortProjections(origin, origin - sweep->secondFaceProjections[1], origin, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->axisSpeeds[1][1] > stationary[2])
+    sortProjections(origin, origin - sweep->secondFaceProjections[1], origin, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->axisSpeeds[1][1] > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->axisSpeeds[1][1];
+        const float time = (afPSort[2] - afQSort[0]) / sweep->axisSpeeds[1][1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x40, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x40, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->axisSpeeds[1][1] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->axisSpeeds[1][1] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->axisSpeeds[1][1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x40, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x40, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1658,32 +1658,32 @@ struct TriangleSweep {
 
 // src: REASONED from the projected third edge of the first triangle against the first edge of the second triangle
 bool TestThirdEdgeAgainstFirstEdgeContact(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->axisOrigins[2][0] = sweep->axisOrigins[1][0] - sweep->axisOrigins[0][0];
     sweep->axisSpeeds[2][0] = sweep->axisSpeeds[1][0] - sweep->axisSpeeds[0][0];
     sweep->secondFaceThirdEdge = sweep->secondFaceOtherEdge - sweep->secondFaceFirstEdge;
     const float origin = sweep->axisOrigins[2][0];
-    sortProjections(0.0f, sweep->firstFaceEdgeDelta, sweep->firstFaceEdgeDelta, stationary, fixedOrder);
-    sortProjections(origin, origin, sweep->secondFaceThirdEdge + origin, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->axisSpeeds[2][0] > stationary[2])
+    sortProjections(0.0f, sweep->firstFaceEdgeDelta, sweep->firstFaceEdgeDelta, afPSort, aiPIndex);
+    sortProjections(origin, origin, sweep->secondFaceThirdEdge + origin, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->axisSpeeds[2][0] > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->axisSpeeds[2][0];
+        const float time = (afPSort[2] - afQSort[0]) / sweep->axisSpeeds[2][0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x100, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x100, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->axisSpeeds[2][0] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->axisSpeeds[2][0] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->axisSpeeds[2][0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x100, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x100, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1777,31 +1777,31 @@ struct TriangleSweep {
 
 // src: REASONED from the projected third edge of the first triangle against the second edge of the second triangle
 bool TestThirdEdgeAgainstSecondEdgeContact(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->axisOrigins[2][1] = sweep->axisOrigins[1][1] - sweep->axisOrigins[0][1];
     sweep->axisSpeeds[2][1] = sweep->axisSpeeds[1][1] - sweep->axisSpeeds[0][1];
-    sortProjections(0.0f, sweep->firstFaceOtherEdgeDelta, sweep->firstFaceOtherEdgeDelta, stationary, fixedOrder);
+    sortProjections(0.0f, sweep->firstFaceOtherEdgeDelta, sweep->firstFaceOtherEdgeDelta, afPSort, aiPIndex);
     float origin = sweep->axisOrigins[2][1];
-    sortProjections(origin, origin - sweep->secondFaceProjections[2], origin, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->axisSpeeds[2][1] > stationary[2])
+    sortProjections(origin, origin - sweep->secondFaceProjections[2], origin, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->axisSpeeds[2][1] > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->axisSpeeds[2][1];
+        const float time = (afPSort[2] - afQSort[0]) / sweep->axisSpeeds[2][1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x200, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x200, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->axisSpeeds[2][1] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->axisSpeeds[2][1] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->axisSpeeds[2][1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x200, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x200, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -1893,41 +1893,41 @@ bool NiTriIntersect::FindE2xF2()
 {
     positionDelta = positionEnd - positionStart;
     speedDelta = speedEnd - speedStart;
-    float first[3], second[3];
-    int firstOrder[3], secondOrder[3];
-    sortProjection(0.0f, m_fNdF2, m_fNdF2, first, firstOrder);
+    float afPSort[3], afQSort[3];
+    int aiPIndex[3], aiQIndex[3];
+    sortProjection(0.0f, m_fNdF2, m_fNdF2, afPSort, aiPIndex);
     const float base = positionDelta;
     const float other = base - m_fMdE2;
     if (base <= other) {
-        second[0] = base;
-        second[1] = other;
-        second[2] = other;
-        secondOrder[0] = 0;
-        secondOrder[1] = 1;
-        secondOrder[2] = 2;
+        afQSort[0] = base;
+        afQSort[1] = other;
+        afQSort[2] = other;
+        aiQIndex[0] = 0;
+        aiQIndex[1] = 1;
+        aiQIndex[2] = 2;
     } else {
-        second[0] = other;
-        second[1] = other;
-        second[2] = base;
-        secondOrder[0] = 1;
-        secondOrder[1] = 2;
-        secondOrder[2] = 0;
+        afQSort[0] = other;
+        afQSort[1] = other;
+        afQSort[2] = base;
+        aiQIndex[0] = 1;
+        aiQIndex[1] = 2;
+        aiQIndex[2] = 0;
     }
-    if (second[0] > first[2]) {
-        if (second[0] + duration * speedDelta > first[2])
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + duration * speedDelta > afPSort[2])
             return false;
-        const float time = (first[2] - second[0]) / speedDelta;
+        const float time = (afPSort[2] - afQSort[0]) / speedDelta;
         if (time > contactTime) {
             contactTime = time;
-            saveProjections(this, first, firstOrder, second, secondOrder);
+            saveProjections(this, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(second[2] >= first[0])) {
-        if (!(second[2] + duration * speedDelta >= first[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + duration * speedDelta >= afPSort[0]))
             return false;
-        const float time = (first[0] - second[2]) / speedDelta;
+        const float time = (afPSort[0] - afQSort[2]) / speedDelta;
         if (time > contactTime) {
             contactTime = time;
-            saveProjections(this, first, firstOrder, second, secondOrder);
+            saveProjections(this, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -2040,42 +2040,42 @@ struct TriangleSweep {
 
 // src: REASONED from the cross product and interval test for the swept triangles
 bool TestSecondTriangleNormalCrossEdge0(TriangleSweep* sweep) {
-    float movingValues[3];
-    int movingIndices[3];
-    float fixedValues[3];
-    int fixedIndices[3];
+    float afQSort[3];
+    int aiQIndex[3];
+    float afPSort[3];
+    int aiPIndex[3];
     sweep->secondNormalSquared = sweep->secondNormal.dot(sweep->secondNormal);
     sweep->secondSideAxis = sweep->secondNormal.cross(sweep->secondEdge);
     sweep->thirdEdgeDelta = sweep->secondSideAxis.dot(sweep->firstEdge);
     sweep->fourthEdgeDelta = sweep->secondSideAxis.dot(sweep->otherFirstEdge);
-    movingIndices[0] = 0;
-    movingIndices[1] = 1;
-    movingIndices[2] = 2;
+    aiQIndex[0] = 0;
+    aiQIndex[1] = 1;
+    aiQIndex[2] = 2;
     sweep->secondOrigin = sweep->secondSideAxis.dot(sweep->displacement);
     sweep->secondSpeed = sweep->secondSideAxis.dot(sweep->relativeVelocity);
-    movingValues[0] = sweep->secondOrigin;
-    movingValues[1] = sweep->secondOrigin;
-    movingValues[2] = sweep->secondOrigin + sweep->secondNormalSquared;
+    afQSort[0] = sweep->secondOrigin;
+    afQSort[1] = sweep->secondOrigin;
+    afQSort[2] = sweep->secondOrigin + sweep->secondNormalSquared;
     const float a = 0.0f;
     const float b = sweep->thirdEdgeDelta;
     const float c = sweep->fourthEdgeDelta;
-    sortProjections(a, b, c, fixedValues, fixedIndices);
-    if (movingValues[0] > fixedValues[2]) {
-        if (movingValues[0] + sweep->duration * sweep->secondSpeed > fixedValues[2])
+    sortProjections(a, b, c, afPSort, aiPIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->secondSpeed > afPSort[2])
             return false;
-        const float time = (fixedValues[2] - movingValues[0]) / sweep->secondSpeed;
+        const float time = (afPSort[2] - afQSort[0]) / sweep->secondSpeed;
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x4000, fixedValues, fixedIndices, movingValues, movingIndices);
+            sweep->recordContact(0x4000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(movingValues[2] >= fixedValues[0])) {
-        if (!(movingValues[2] + sweep->duration * sweep->secondSpeed >= fixedValues[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->secondSpeed >= afPSort[0]))
             return false;
-        const float distance = fixedValues[0] - movingValues[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->secondSpeed;
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x4000, fixedValues, fixedIndices, movingValues, movingIndices);
+            sweep->recordContact(0x4000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -2188,41 +2188,41 @@ struct NiTriIntersect {
 };
 
 bool NiTriIntersect::FindMxF1() {
-    float movingValues[3];
-    int movingIndices[3];
-    float fixedValues[3];
-    int fixedIndices[3];
+    float afQSort[3];
+    int aiQIndex[3];
+    float afPSort[3];
+    int aiPIndex[3];
     otherSecondSideAxes[0] = secondNormal.cross(otherSecondEdge);
     otherSecondEdgeDeltas[1] = otherSecondSideAxes[0].dot(firstEdge);
     otherSecondEdgeDeltas[2] = otherSecondSideAxes[0].dot(otherFirstEdge);
-    movingIndices[0] = 1;
-    movingIndices[1] = 0;
-    movingIndices[2] = 2;
+    aiQIndex[0] = 1;
+    aiQIndex[1] = 0;
+    aiQIndex[2] = 2;
     otherSecondOrigins[0] = otherSecondSideAxes[0].dot(displacement);
     otherSecondSpeeds[0] = otherSecondSideAxes[0].dot(relativeVelocity);
-    movingValues[0] = otherSecondOrigins[0] - secondNormalSquared;
-    movingValues[1] = otherSecondOrigins[0];
-    movingValues[2] = otherSecondOrigins[0];
+    afQSort[0] = otherSecondOrigins[0] - secondNormalSquared;
+    afQSort[1] = otherSecondOrigins[0];
+    afQSort[2] = otherSecondOrigins[0];
     const float a = 0.0f;
     const float b = otherSecondEdgeDeltas[1];
     const float c = otherSecondEdgeDeltas[2];
-    sortProjections(a, b, c, fixedValues, fixedIndices);
-    if (movingValues[0] > fixedValues[2]) {
-        if (movingValues[0] + duration * otherSecondSpeeds[0] > fixedValues[2])
+    sortProjections(a, b, c, afPSort, aiPIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + duration * otherSecondSpeeds[0] > afPSort[2])
             return false;
-        const float time = (fixedValues[2] - movingValues[0]) / otherSecondSpeeds[0];
+        const float time = (afPSort[2] - afQSort[0]) / otherSecondSpeeds[0];
         if (time > contactTime) {
             contactTime = time;
-            recordContact(0x8000, fixedValues, fixedIndices, movingValues, movingIndices);
+            recordContact(0x8000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(movingValues[2] >= fixedValues[0])) {
-        if (!(movingValues[2] + duration * otherSecondSpeeds[0] >= fixedValues[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + duration * otherSecondSpeeds[0] >= afPSort[0]))
             return false;
-        const float distance = fixedValues[0] - movingValues[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / otherSecondSpeeds[0];
         if (time > contactTime) {
             contactTime = time;
-            recordContact(0x8000, fixedValues, fixedIndices, movingValues, movingIndices);
+            recordContact(0x8000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -2322,10 +2322,10 @@ struct TriangleSweep {
 
 // src: adjacent second-triangle tests and the third edge projection
 bool TestSecondTriangleNormalCrossEdge2(TriangleSweep *sweep) {
-  float movingValues[3];
-  int movingIndices[3];
-  float fixedValues[3];
-  int fixedIndices[3];
+  float afQSort[3];
+  int aiQIndex[3];
+  float afPSort[3];
+  int aiPIndex[3];
   sweep->otherSecondEdgeDeltas[4] =
       sweep->otherSecondEdgeDeltas[1] - sweep->thirdEdgeDelta;
   sweep->otherSecondEdgeDeltas[5] =
@@ -2334,37 +2334,37 @@ bool TestSecondTriangleNormalCrossEdge2(TriangleSweep *sweep) {
       sweep->otherSecondOrigins[0] - sweep->secondOrigin;
   sweep->otherSecondSpeeds[1] =
       sweep->otherSecondSpeeds[0] - sweep->secondSpeed;
-  movingValues[1] = movingValues[0] =
+  afQSort[1] = afQSort[0] =
       sweep->otherSecondOrigins[1] - sweep->secondNormalSquared;
-  movingValues[2] = sweep->otherSecondOrigins[1];
-  movingIndices[0] = 1;
-  movingIndices[1] = 2;
-  movingIndices[2] = 0;
+  afQSort[2] = sweep->otherSecondOrigins[1];
+  aiQIndex[0] = 1;
+  aiQIndex[1] = 2;
+  aiQIndex[2] = 0;
   const float a = 0.0f;
   const float b = sweep->otherSecondEdgeDeltas[4];
   const float c = sweep->otherSecondEdgeDeltas[5];
-  sortProjections(a, b, c, fixedValues, fixedIndices);
-  if (movingValues[0] > fixedValues[2]) {
-    if (movingValues[0] + sweep->duration * sweep->otherSecondSpeeds[1] >
-        fixedValues[2])
+  sortProjections(a, b, c, afPSort, aiPIndex);
+  if (afQSort[0] > afPSort[2]) {
+    if (afQSort[0] + sweep->duration * sweep->otherSecondSpeeds[1] >
+        afPSort[2])
       return false;
     const float time =
-        (fixedValues[2] - movingValues[0]) / sweep->otherSecondSpeeds[1];
+        (afPSort[2] - afQSort[0]) / sweep->otherSecondSpeeds[1];
     if (time > sweep->contactTime) {
       sweep->contactTime = time;
-      sweep->recordContact(0x10000, fixedValues, fixedIndices, movingValues,
-                           movingIndices);
+      sweep->recordContact(0x10000, afPSort, aiPIndex, afQSort,
+                           aiQIndex);
     }
-  } else if (!(movingValues[2] >= fixedValues[0])) {
-    if (!(movingValues[2] + sweep->duration * sweep->otherSecondSpeeds[1] >=
-          fixedValues[0]))
+  } else if (!(afQSort[2] >= afPSort[0])) {
+    if (!(afQSort[2] + sweep->duration * sweep->otherSecondSpeeds[1] >=
+          afPSort[0]))
       return false;
-    const float distance = fixedValues[0] - movingValues[2];
+    const float distance = afPSort[0] - afQSort[2];
     const float time = distance / sweep->otherSecondSpeeds[1];
     if (time > sweep->contactTime) {
       sweep->contactTime = time;
-      sweep->recordContact(0x10000, fixedValues, fixedIndices, movingValues,
-                           movingIndices);
+      sweep->recordContact(0x10000, afPSort, aiPIndex, afQSort,
+                           aiQIndex);
     }
   }
   return true;
@@ -2477,41 +2477,41 @@ struct TriangleSweep {
 
 // src: REASONED from the cross product and interval test for the swept triangles
 bool TestFirstTriangleNormalCrossEdge0(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->firstNormalSquared = sweep->firstNormal.dot(sweep->firstNormal);
     sweep->firstSideAxis = sweep->firstNormal.cross(sweep->firstEdge);
     sweep->firstEdgeDelta = sweep->firstSideAxis.dot(sweep->secondEdge);
     sweep->secondEdgeDelta = sweep->firstSideAxis.dot(sweep->otherSecondEdge);
-    stationary[0] = stationary[1] = 0;
-    fixedOrder[0] = 0;
-    fixedOrder[1] = 1;
-    fixedOrder[2] = 2;
-    stationary[2] = sweep->firstNormalSquared;
+    afPSort[0] = afPSort[1] = 0;
+    aiPIndex[0] = 0;
+    aiPIndex[1] = 1;
+    aiPIndex[2] = 2;
+    afPSort[2] = sweep->firstNormalSquared;
     sweep->firstOrigin = sweep->firstSideAxis.dot(sweep->displacement);
     sweep->firstSpeed = sweep->firstSideAxis.dot(sweep->relativeVelocity);
     const float a = sweep->firstOrigin;
     const float b = a + sweep->firstEdgeDelta;
     const float c = a + sweep->secondEdgeDelta;
-    sortProjections(a, b, c, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->firstSpeed > stationary[2])
+    sortProjections(a, b, c, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->firstSpeed > afPSort[2])
             return false;
-        const float time = (stationary[2] - moving[0]) / sweep->firstSpeed;
+        const float time = (afPSort[2] - afQSort[0]) / sweep->firstSpeed;
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x800, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x800, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->firstSpeed >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->firstSpeed >= afPSort[0]))
             return false;
-        const float distance = -moving[2];
+        const float distance = -afQSort[2];
         const float time = distance / sweep->firstSpeed;
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x800, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x800, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -2624,41 +2624,41 @@ struct TriangleSweep {
 
 // src: REASONED from the cross product and interval test for the swept triangles
 bool TestFirstTriangleNormalCrossEdge1(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->otherFirstSideAxes[0] = sweep->firstNormal.cross(sweep->otherFirstEdge);
     sweep->otherFirstEdgeDeltas[1] = sweep->otherFirstSideAxes[0].dot(sweep->secondEdge);
     sweep->otherFirstEdgeDeltas[2] = sweep->otherFirstSideAxes[0].dot(sweep->otherSecondEdge);
-    stationary[1] = stationary[2] = 0;
-    fixedOrder[0] = 1;
-    fixedOrder[1] = 0;
-    fixedOrder[2] = 2;
-    stationary[0] = -sweep->firstNormalSquared;
+    afPSort[1] = afPSort[2] = 0;
+    aiPIndex[0] = 1;
+    aiPIndex[1] = 0;
+    aiPIndex[2] = 2;
+    afPSort[0] = -sweep->firstNormalSquared;
     sweep->otherFirstOrigins[0] = sweep->otherFirstSideAxes[0].dot(sweep->displacement);
     sweep->otherFirstSpeeds[0] = sweep->otherFirstSideAxes[0].dot(sweep->relativeVelocity);
     const float a = sweep->otherFirstOrigins[0];
     const float b = a + sweep->otherFirstEdgeDeltas[1];
     const float c = a + sweep->otherFirstEdgeDeltas[2];
-    sortProjections(a, b, c, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->otherFirstSpeeds[0] > stationary[2])
+    sortProjections(a, b, c, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->otherFirstSpeeds[0] > afPSort[2])
             return false;
-        const float distance = -moving[0];
+        const float distance = -afQSort[0];
         const float time = distance / sweep->otherFirstSpeeds[0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x1000, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x1000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->otherFirstSpeeds[0] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->otherFirstSpeeds[0] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->otherFirstSpeeds[0];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x1000, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x1000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;
@@ -2752,39 +2752,39 @@ struct TriangleSweep {
 
 // src: REASONED from the cross product and interval test for the swept triangles
 bool TestFirstTriangleNormalCrossEdge2(TriangleSweep* sweep) {
-    float stationary[3];
-    int fixedOrder[3];
-    float moving[3];
-    int order[3];
+    float afPSort[3];
+    int aiPIndex[3];
+    float afQSort[3];
+    int aiQIndex[3];
     sweep->otherFirstEdgeDeltas[4] = sweep->otherFirstEdgeDeltas[1] - sweep->firstEdgeDelta;
     sweep->otherFirstEdgeDeltas[5] = sweep->otherFirstEdgeDeltas[2] - sweep->secondEdgeDelta;
     sweep->otherFirstOrigins[1] = sweep->otherFirstOrigins[0] - sweep->firstOrigin;
     sweep->otherFirstSpeeds[1] = sweep->otherFirstSpeeds[0] - sweep->firstSpeed;
-    stationary[1] = stationary[0] = -sweep->firstNormalSquared;
-    stationary[2] = 0.0f;
-    fixedOrder[0] = 1;
-    fixedOrder[1] = 2;
-    fixedOrder[2] = 0;
+    afPSort[1] = afPSort[0] = -sweep->firstNormalSquared;
+    afPSort[2] = 0.0f;
+    aiPIndex[0] = 1;
+    aiPIndex[1] = 2;
+    aiPIndex[2] = 0;
     const float c = sweep->otherFirstOrigins[1] + sweep->otherFirstEdgeDeltas[5];
     const float b = sweep->otherFirstOrigins[1] + sweep->otherFirstEdgeDeltas[4];
-    sortProjections(sweep->otherFirstOrigins[1], b, c, moving, order);
-    if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->otherFirstSpeeds[1] > stationary[2])
+    sortProjections(sweep->otherFirstOrigins[1], b, c, afQSort, aiQIndex);
+    if (afQSort[0] > afPSort[2]) {
+        if (afQSort[0] + sweep->duration * sweep->otherFirstSpeeds[1] > afPSort[2])
             return false;
-        const float distance = -moving[0];
+        const float distance = -afQSort[0];
         const float time = distance / sweep->otherFirstSpeeds[1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x2000, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x2000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
-    } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->otherFirstSpeeds[1] >= stationary[0]))
+    } else if (!(afQSort[2] >= afPSort[0])) {
+        if (!(afQSort[2] + sweep->duration * sweep->otherFirstSpeeds[1] >= afPSort[0]))
             return false;
-        const float distance = stationary[0] - moving[2];
+        const float distance = afPSort[0] - afQSort[2];
         const float time = distance / sweep->otherFirstSpeeds[1];
         if (time > sweep->contactTime) {
             sweep->contactTime = time;
-            sweep->recordContact(0x2000, stationary, fixedOrder, moving, order);
+            sweep->recordContact(0x2000, afPSort, aiPIndex, afQSort, aiQIndex);
         }
     }
     return true;

@@ -16,9 +16,9 @@ public:
     virtual ~hclBendLinkConstraintSet();
 };
 
-void finishLoadedObjecthclBendLinkConstraintSet(void* a_object, int a_flag)
+void finishLoadedObjecthclBendLinkConstraintSet(void* p, int finishing)
 {
-    ::new (a_object) hclBendLinkConstraintSet(a_flag);
+    ::new (p) hclBendLinkConstraintSet(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclBendLinkConstraintSet
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclBendLinkConstraintSet()
 {
-    uint64_t buffer[5];
-    hclBendLinkConstraintSet* object = ::new (buffer) hclBendLinkConstraintSet(0);
+    uint64_t u[5];
+    hclBendLinkConstraintSet* object = ::new (u) hclBendLinkConstraintSet(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclBendLinkConstraintSet

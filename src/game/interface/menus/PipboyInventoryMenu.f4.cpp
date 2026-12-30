@@ -289,17 +289,17 @@ void PipboyInventoryMenu::UpdateData()
 {
     ContextSlot context(0x42);
     {
-    Value root;
-    menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC), &root);
-    Value lists;
-    menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformFavoriteItemsKeySC), &lists);
-    MoviePtr movie(root.pObjectInterface->movieRoot);
-    root.ClearElements();
-    lists.ClearElements();
-    lists.SetArraySize(12);
-    uint32_t count = 0;
+    Value inventoryRootObject;
+    menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC), &inventoryRootObject);
+    Value scaleformFavItemsArray;
+    menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformFavoriteItemsKeySC), &scaleformFavItemsArray);
+    MoviePtr spMovie(inventoryRootObject.pObjectInterface->movieRoot);
+    inventoryRootObject.ClearElements();
+    scaleformFavItemsArray.ClearElements();
+    scaleformFavItemsArray.SetArraySize(12);
+    uint32_t itemIndex = 0;
     {
-        InventoryContext ctx = { &movie, &lists, &count, &root };
+        InventoryContext ctx = { &spMovie, &scaleformFavItemsArray, &itemIndex, &inventoryRootObject };
         PipboyObjectList& itemLists = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->itemLists;
         PipboyObjectIterator it = itemLists.begin();
         PipboyObjectIterator last = itemLists.end();
@@ -313,35 +313,35 @@ void PipboyInventoryMenu::UpdateData()
     SetMemberFrom<bool>(menuObj, PipboyInventoryMenu_ScaleformHolotapeKeySC, inventory, PipboyInventoryData_HolotapeKeySC);
     ObjectWithValue28* items = (ObjectWithValue28*)inventory->Find(PipboyInventoryData_InventoryComponentsKeySC);
     if (items) {
-        Value list;
-        menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInvComponentKeySC), &list);
-        list.ClearElements();
+        Value scaleformComponentArray;
+        menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInvComponentKeySC), &scaleformComponentArray);
+        scaleformComponentArray.ClearElements();
         for (uint32_t i = 0; i < ReadValue28(items); ++i) {
             PipboyObject* item = items->items[i];
-            Value entry;
-            Scaleform_GFx_Movie_CreateObject(movie.movie, &entry, 0, 0, 0);
+            Value flashEntry;
+            Scaleform_GFx_Movie_CreateObject(spMovie.movie, &flashEntry, 0, 0, 0);
             {
                 TextCopy_BSFixedStringCS_ctor_2 name = FindMember<TextCopy_BSFixedStringCS_ctor_2>(item, PipboyInventoryData_TextKeySC)->value;
-                entry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), Value(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
+                flashEntry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), Value(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
             }
-            SetMemberFrom<bool>(&entry, PipboyInventoryMenu_ScaleformTaggedForSearchKeySC, item, PipboyInventoryData_TaggedForSearchKeySC);
-            SetMemberFrom<uint32_t>(&entry, PipboyInventoryMenu_ScaleformComponentFormIDKeySC, item, PipboyInventoryData_ComponentFormIDKeySC);
-            SetMemberFrom<uint32_t>(&entry, PipboyInventoryMenu_ScaleformCountKeySC, item, PipboyInventoryData_CountKeySC);
-            Value subList;
-            Value sub;
-            Scaleform_GFx_Movie_CreateArray(movie.movie, &subList);
+            SetMemberFrom<bool>(&flashEntry, PipboyInventoryMenu_ScaleformTaggedForSearchKeySC, item, PipboyInventoryData_TaggedForSearchKeySC);
+            SetMemberFrom<uint32_t>(&flashEntry, PipboyInventoryMenu_ScaleformComponentFormIDKeySC, item, PipboyInventoryData_ComponentFormIDKeySC);
+            SetMemberFrom<uint32_t>(&flashEntry, PipboyInventoryMenu_ScaleformCountKeySC, item, PipboyInventoryData_CountKeySC);
+            Value ownersFlashArray;
+            Value ownerFlashEntry;
+            Scaleform_GFx_Movie_CreateArray(spMovie.movie, &ownersFlashArray);
             ObjectWithValue28* subs = (ObjectWithValue28*)item->Find(PipboyInventoryData_ComponentOwnersKeySC);
             for (uint32_t j = 0; j < ReadValue28(subs); ++j) {
                 PipboyObject* subItem = subs->items[j];
-                Scaleform_GFx_Movie_CreateObject(movie.movie, &sub, 0, 0, 0);
+                Scaleform_GFx_Movie_CreateObject(spMovie.movie, &ownerFlashEntry, 0, 0, 0);
                 {
                     TextCopy_BSFixedStringCS_ctor_2 name = FindMember<TextCopy_BSFixedStringCS_ctor_2>(subItem, PipboyInventoryData_TextKeySC)->value;
-                    sub.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), Value(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
+                    ownerFlashEntry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), Value(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
                 }
-                subList.PushBack(sub);
+                ownersFlashArray.PushBack(ownerFlashEntry);
             }
-            entry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformComponentOwnersKeySC), subList);
-            list.PushBack(entry);
+            flashEntry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformComponentOwnersKeySC), ownersFlashArray);
+            scaleformComponentArray.PushBack(flashEntry);
         }
     }
     SetMemberFrom<int32_t>(menuObj, PipboyInventoryMenu_ScaleformSortModeSC, inventory, PipboyInventoryData_SortModeKeySC);
@@ -967,12 +967,12 @@ public:
 // src: PC_PDB_2019 0x140b8e9e0
 void PipboyInventoryMenu::UpdateStoredSelections()
 {
-    Scaleform::GFx::Value selections;
-    dataObj->GetMember(PipboyInventoryMenu_ScaleformInvSelectedItemSC.QString(), &selections);
-    selections.RemoveElements(0);
-    selections.SetArraySize(7);
+    Scaleform::GFx::Value scaleformInvSelectionsArray;
+    dataObj->GetMember(PipboyInventoryMenu_ScaleformInvSelectedItemSC.QString(), &scaleformInvSelectionsArray);
+    scaleformInvSelectionsArray.RemoveElements(0);
+    scaleformInvSelectionsArray.SetArraySize(7);
     for (uint32_t i = 0; i < 7; ++i) {
-        selections.SetElement(i, Scaleform::GFx::Value(StoredSelections[i]));
+        scaleformInvSelectionsArray.SetElement(i, Scaleform::GFx::Value(StoredSelections[i]));
     }
 }
 }   // namespace ns_PipboyInventoryMenu_UpdateStoredSelections
@@ -1205,8 +1205,8 @@ void PipboyInventoryMenu::ToggleNextValidSort(Scaleform::GFx::Value aInvPage)
     }
 
     unsigned int uiNewIndex = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.GetIndexFromObjectID(uiSelectedID);
-    Scaleform::GFx::Value kArg(uiNewIndex != 0xFFFFFFFF ? static_cast<int>(uiNewIndex) : -1);
-    aInvPage.Invoke("onSortComplete", &kArg, 1);
+    Scaleform::GFx::Value newSelectionVal(uiNewIndex != 0xFFFFFFFF ? static_cast<int>(uiNewIndex) : -1);
+    aInvPage.Invoke("onSortComplete", &newSelectionVal, 1);
 }
 }   // namespace ns_PipboyInventoryMenu_ToggleNextValidSort
 
@@ -1499,16 +1499,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x140b8f220
-void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex, bool& used, bool& openedBook) {
+void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int uistackID, bool& bsuccess, bool& bupdate) {
     if (!BGSInventoryInterface::IsValidHandle(handleID))
         return;
 
-    PlayerCharacter::ScopedInventoryChangeMessageContext suppressMessages(true, false);
+    PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
     {
         const InventoryInterface::Handle handle(handleID);
-        used = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, stackIndex, nullptr, true, false);
+        bsuccess = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, uistackID, nullptr, true, false);
     }
-    if (used) {
+    if (bsuccess) {
         TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
         if (object) {
             const TESForm::FormType formType = object->formType;
@@ -1519,7 +1519,7 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex
                     MiscStatManager::SendStatUpdateEvent(TESTrackedEvents_strPlayedFutureRetroHolotape);
                 }
             } else if (formType == TESForm::kBook) {
-                used = ReadItem(object, handleID, stackIndex, openedBook);
+                bsuccess = ReadItem(object, handleID, uistackID, bupdate);
             }
         }
     }
@@ -1600,18 +1600,18 @@ public:
 };
 
 // Refills the list with one flag per entry of the owner's collection.
-void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Value* list)
+void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* pitemDataEntry, Value* arPaperDollInfoObj)
 {
-    list->objectInterface->Scaleform_GFx_Value_ObjectInterface_RemoveElements(list->data.pointer, 0, -1);
-    if (owner) {
-        ObjectWithValue28* entries = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(owner, &PipboyInventoryData_PaperdollKeySC);
-        Unknown_State* state = PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(owner, &PipboyInventoryData_IsPowerArmorItemKeySC);
+    arPaperDollInfoObj->objectInterface->Scaleform_GFx_Value_ObjectInterface_RemoveElements(arPaperDollInfoObj->data.pointer, 0, -1);
+    if (pitemDataEntry) {
+        ObjectWithValue28* entries = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(pitemDataEntry, &PipboyInventoryData_PaperdollKeySC);
+        Unknown_State* state = PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(pitemDataEntry, &PipboyInventoryData_IsPowerArmorItemKeySC);
         bool inverted = state->unk18;
         bool blocked = (!inverted && PowerArmor_QActorInPowerArmor(pPlayer_2)) || (inverted && !PowerArmor_QActorInPowerArmor(pPlayer_2));
         if (entries) {
             for (uint32_t i = 0; i < ReadValue28(entries); ++i) {
                 Value value(entries->unk18[i]->unk18 && !blocked);
-                list->objectInterface->Scaleform_GFx_Value_ObjectInterface_PushBack(list->data.pointer, value);
+                arPaperDollInfoObj->objectInterface->Scaleform_GFx_Value_ObjectInterface_PushBack(arPaperDollInfoObj->data.pointer, value);
             }
         }
     }

@@ -121,14 +121,14 @@ void Rumble_ModifyContinuous(uint32_t category, float volume);
 void BGSAudio_UpdateSidechainCompression(float volume);
 
 // Applies the faded volumes for the two categories and the master volume.
-void BGSAudioMonitors_Update(float fade) {
+void BGSAudioMonitors_Update(float afExponentAdjustment) {
     if (bInitialized_2) {
         if (bAudioRumbleEnabled_uValue_str) {
-            float first = fAudioRumbleSmallExponent_uValue_str + fade;
+            float first = fAudioRumbleSmallExponent_uValue_str + afExponentAdjustment;
             if (!(first > real_3c23d70a)) {
                 first = real_3c23d70a;
             }
-            float second = fAudioRumbleBigExponent_uValue_str + fade;
+            float second = fAudioRumbleBigExponent_uValue_str + afExponentAdjustment;
             if (!(second > real_3c23d70a)) {
                 second = real_3c23d70a;
             }

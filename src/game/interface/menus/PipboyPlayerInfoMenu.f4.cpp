@@ -297,10 +297,10 @@ public:
 
 // PipboySubMenu::UpdateSimpleDataEntry<double,float>: copies a primitive member of the Pipboy data into a field of the menu's object.
 // src: modding community (Buffout 4 PDB)
-void PipboySubMenu_UpdateSimpleDataEntry_double_float(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu_UpdateSimpleDataEntry_double_float(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<float>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.BSFixedStringCS_QString(), Scaleform::GFx::Value(static_cast<double>(member->value)));
+    PipboyPrimitiveValue<float>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.BSFixedStringCS_QString(), Scaleform::GFx::Value(static_cast<double>(member->value)));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_double_float

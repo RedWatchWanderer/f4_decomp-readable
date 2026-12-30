@@ -69,36 +69,36 @@ struct ReleaseNote  // src: PDB 1.10.155
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* destination, const char* source, int count);
 void BSPlatform_BSUserContent_ReleaseNote_Clear(ReleaseNote* note);
 
-void ReleaseNote::SetReleaseNote(const UgcReleaseNote* releaseNote)
+void ReleaseNote::SetReleaseNote(const UgcReleaseNote* arReleaseNote)
 {
     BSPlatform_BSUserContent_ReleaseNote_Clear(this);
 
-    const char* text = releaseNote->m_description.m_first;
-    if (releaseNote->m_description.m_end == text)
-        text = releaseNote->m_description.m_buffer;
+    const char* text = arReleaseNote->m_description.m_first;
+    if (arReleaseNote->m_description.m_end == text)
+        text = arReleaseNote->m_description.m_buffer;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sDescription, text, 0);
 
-    text = releaseNote->m_versionName.m_first;
-    if (releaseNote->m_versionName.m_end == text)
-        text = releaseNote->m_versionName.m_buffer;
+    text = arReleaseNote->m_versionName.m_first;
+    if (arReleaseNote->m_versionName.m_end == text)
+        text = arReleaseNote->m_versionName.m_buffer;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sVersionName, text, 0);
 
-    text = releaseNote->m_published.m_first;
-    if (releaseNote->m_published.m_end == text)
-        text = releaseNote->m_published.m_buffer;
+    text = arReleaseNote->m_published.m_first;
+    if (arReleaseNote->m_published.m_end == text)
+        text = arReleaseNote->m_published.m_buffer;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sPublished, text, 0);
 
-    text = releaseNote->m_updated.m_first;
-    if (releaseNote->m_updated.m_end == text)
-        text = releaseNote->m_updated.m_buffer;
+    text = arReleaseNote->m_updated.m_first;
+    if (arReleaseNote->m_updated.m_end == text)
+        text = arReleaseNote->m_updated.m_buffer;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sUpdated, text, 0);
 
-    text = releaseNote->m_id.m_first;
-    if (releaseNote->m_id.m_end == text)
-        text = releaseNote->m_id.m_buffer;
+    text = arReleaseNote->m_id.m_first;
+    if (arReleaseNote->m_id.m_end == text)
+        text = arReleaseNote->m_id.m_buffer;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sId, text, 0);
 
-    iVersion = releaseNote->m_version;
+    iVersion = arReleaseNote->m_version;
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote
 
@@ -227,7 +227,7 @@ struct BSPlatform_BSUserContent_ctor_bnet
     BSPlatform_BSUserContent_ctor_bnet(const Content& content);
 };
 
-BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Content& content)
+BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Content& arContent)
     : ready(false),
       name(),
       title(),
@@ -253,7 +253,7 @@ BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Con
       entries(),
       records()
 {
-    BSPlatform_BSUserContent_SetContent(this, content);
+    BSPlatform_BSUserContent_SetContent(this, arContent);
 }
 }   // namespace ns_BSPlatform_BSUserContent_ctor_bnet
 
@@ -293,13 +293,13 @@ struct BSUserContent {
     uint32_t unk58;
 };
 
-extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self, const char* str)
+extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self, const char* apContentId)
 {
-    if (str != nullptr && *str != 0) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, str, 0);
+    if (apContentId != nullptr && *apContentId != 0) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, apContentId, 0);
         typedef long long (__cdecl *StrToI64Fn)(const char*, char**, int);
         self->unk58 = static_cast<uint32_t>(
-            reinterpret_cast<StrToI64Fn>(imp_strtoi64)(str, nullptr, 10));
+            reinterpret_cast<StrToI64Fn>(imp_strtoi64)(apContentId, nullptr, 10));
         return;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, &str_empty, 0);
@@ -410,22 +410,22 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(void*, void
 void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(void*, void*);
 Object2* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(void*, void*);
 
-void BSUserContent::RemovePlatform(int apArg2)
+void BSUserContent::RemovePlatform(int aPlatform)
 {
-    void* tmp;
+    void* it;
     __int64 tmp2;
     void* value3;
     void* value;
     Object3* cur;
-    BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &tmp);
-    value3 = tmp;
-    if (tmp != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
+    BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &it);
+    value3 = it;
+    if (it != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
     {
-        value = tmp;
+        value = it;
         cur = (Object3*)value;
         do
         {
-            if (cur->m0 == apArg2)
+            if (cur->m0 == aPlatform)
             {
                 goto L_6a;
             }
@@ -433,8 +433,8 @@ void BSUserContent::RemovePlatform(int apArg2)
         } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0));
         return;
         L_6a: ;
-        tmp = cur;
-        BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(&me0, &tmp2, &tmp);
+        it = cur;
+        BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(&me0, &tmp2, &it);
         value3 = cur;
     }
 }
@@ -999,28 +999,28 @@ struct BSUserContent {
 };
 
 // Remove the first occurrence of `id` from the id list (nothing for id 0).
-void BSUserContent::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t id)
+void BSUserContent::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t aRequiredDLC)
 {
-    if (id == 0)
+    if (aRequiredDLC == 0)
     {
         return;
     }
     IdList* list = reinterpret_cast<IdList*>(ids);
-    IdIterator begin;
-    BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu_ModManager(list, &begin);
+    IdIterator it;
+    BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu_ModManager(list, &it);
     IdIterator end;
     IdIterator* last = BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_end_MainMenu_ModManager(list, &end);
-    uint32_t* item = begin.item;
+    uint32_t* item = it.item;
     if (item == last->item)
     {
         return;
     }
     do
     {
-        if (*item == id)
+        if (*item == aRequiredDLC)
         {
-            begin.item = item;
-            BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_RemoveAt(list, &end, &begin);
+            it.item = item;
+            BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_RemoveAt(list, &end, &it);
             return;
         }
         ++item;
@@ -1075,11 +1075,11 @@ struct Entry {
 
 // Returns the name of entry `index` of the 0x18-byte entry table at +0xC8; the empty string for a missing name or an
 // index past the count at +0xD8.
-const char* BSPlatform_BSUserContent_GetDetailedImageURL(char* object, uint32_t index)
+const char* BSPlatform_BSUserContent_GetDetailedImageURL(char* object, uint32_t auiImage)
 {
     const char* name = str_empty;
-    if (index < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0xC8))[index].name;
+    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
+        const char* entry = (*reinterpret_cast<Entry**>(object + 0xC8))[auiImage].name;
         if (entry) {
             name = entry;
         }
@@ -1097,10 +1097,10 @@ struct Entry {
 };
 
 // Returns the value (+0x10) of entry `index` of the 0x18-byte entry table at +0xC8, or null past the count at +0xD8.
-void* BSPlatform_BSUserContent_GetDetailedImageSize(char* object, uint32_t index)
+void* BSPlatform_BSUserContent_GetDetailedImageSize(char* object, uint32_t auiImage)
 {
-    if (index < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
-        return (*reinterpret_cast<Entry**>(object + 0xC8))[index].value;
+    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
+        return (*reinterpret_cast<Entry**>(object + 0xC8))[auiImage].value;
     }
     return 0;
 }
@@ -1196,11 +1196,11 @@ struct Entry {
 
 // Returns the name (+0x10) of entry `index` of the 0x58-byte entry table at +0x140; the empty string for a missing
 // name or an index past the count at +0x150.
-const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(char* object, uint32_t index)
+const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(char* object, uint32_t auiReleaseNote)
 {
     const char* name = str_empty;
-    if (index < *reinterpret_cast<uint32_t*>(object + 0x150)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[index].name;
+    if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
+        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].name;
         if (entry) {
             name = entry;
         }
@@ -1224,11 +1224,11 @@ struct Entry {
 
 // Returns the label (+0x20) of entry `index` of the 0x58-byte entry table at +0x140; the empty string for a missing
 // label or an index past the count at +0x150.
-const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(char* object, uint32_t index)
+const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(char* object, uint32_t auiReleaseNote)
 {
     const char* label = str_empty;
-    if (index < *reinterpret_cast<uint32_t*>(object + 0x150)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[index].label;
+    if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
+        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].label;
         if (entry) {
             label = entry;
         }
@@ -1254,11 +1254,11 @@ struct Entry {
 
 // Returns the text (+0x30) of entry `index` of the 0x58-byte entry table at +0x140; the empty string for missing text
 // or an index past the count at +0x150.
-const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(char* object, uint32_t index)
+const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(char* object, uint32_t auiReleaseNote)
 {
     const char* text = str_empty;
-    if (index < *reinterpret_cast<uint32_t*>(object + 0x150)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[index].text;
+    if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
+        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].text;
         if (entry) {
             text = entry;
         }
@@ -1847,11 +1847,11 @@ struct Entry {
 
 // Returns the name of entry `index` of the 0x18-byte entry table at +0x60; the empty string for a missing name or an
 // index past the count at +0x70.
-const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t index)
+const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t auiImage)
 {
     const char* name = str_empty;
-    if (index < *reinterpret_cast<uint32_t*>(object + 0x70)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x60))[index].name;
+    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0x70)) {
+        const char* entry = (*reinterpret_cast<Entry**>(object + 0x60))[auiImage].name;
         if (entry) {
             name = entry;
         }
@@ -1869,10 +1869,10 @@ struct Entry {
 };
 
 // Returns the value (+0x10) of entry `index` of the 0x18-byte entry table at +0x60, or null past the count at +0x70.
-void* BSPlatform_BSCreation_GetDetailedImageSize(char* object, uint32_t index)
+void* BSPlatform_BSCreation_GetDetailedImageSize(char* object, uint32_t auiImage)
 {
-    if (index < *reinterpret_cast<uint32_t*>(object + 0x70)) {
-        return (*reinterpret_cast<Entry**>(object + 0x60))[index].value;
+    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0x70)) {
+        return (*reinterpret_cast<Entry**>(object + 0x60))[auiImage].value;
     }
     return 0;
 }
@@ -2085,10 +2085,10 @@ struct BSCreation {
 };
 
 // Stores the text and its integer value.
-void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* text) {
-    if (text && *text) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<BSFixedString*>(name), text, false);
-        value = static_cast<int32_t>(_strtoi64(text, 0, 10));
+void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* apContentId) {
+    if (apContentId && *apContentId) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<BSFixedString*>(name), apContentId, false);
+        value = static_cast<int32_t>(_strtoi64(apContentId, 0, 10));
     } else {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<BSFixedString*>(name), "", false);
         value = 0;
@@ -3429,12 +3429,12 @@ struct BNetImage
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, unsigned __int64, unsigned int);
 
-BNetImage* BSPlatform_BNetImage_ctor_char(BNetImage* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+BNetImage* BSPlatform_BNetImage_ctor_char(BNetImage* apThis, unsigned __int64 apImageURL, unsigned __int64 auiImageSize)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
-	BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, auiArg1, 0);
-	apThis->uiImageSize = auiArg2;
+	BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, apImageURL, 0);
+	apThis->uiImageSize = auiImageSize;
 	return apThis;
 }
 }   // namespace ns_BSPlatform_BNetImage_ctor_char
@@ -3661,13 +3661,13 @@ public:
 };
 
 template <>
-uint32_t BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatform::BNetPlatform&& item) {
+uint32_t BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatform::BNetPlatform&& amValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
         idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSPlatform::BNetPlatform));
     }
-    ::new (static_cast<BSPlatform::BNetPlatform*>(data) + idx) BSPlatform::BNetPlatform(item);
+    ::new (static_cast<BSPlatform::BNetPlatform*>(data) + idx) BSPlatform::BNetPlatform(amValue);
     return idx;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_BSUserContent
@@ -3758,10 +3758,10 @@ struct F4SlotHolder {
 };
 
 // Default-constructs count slots in place, starting at slot index.
-void BSTArray_ConstructDefaultItems_ReleaseNote(F4SlotHolder* holder, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_ReleaseNote(F4SlotHolder* holder, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    F4Slot58* slot = holder->slots + index;
-    for (uint32_t i = 0; i < count; ++i, ++slot)
+    F4Slot58* slot = holder->slots + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++slot)
         new (slot) F4Slot58;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_ReleaseNote
@@ -4517,9 +4517,9 @@ struct BSStringTChar1DynamicMemoryManagementPolArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSStringTChar1DynamicMemoryManagementPolArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSStringTChar1DynamicMemoryManagementPolArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSStringT<char,-1,DynamicMemoryManagementPol>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSStringT<char,-1,DynamicMemoryManagementPol>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSStringT
 
@@ -4533,9 +4533,9 @@ struct BSPlatform_BNetPlatformArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPlatform_BNetPlatformArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPlatform_BNetPlatformArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPlatform::BNetPlatform) */);
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_MoveItems
 
@@ -4549,9 +4549,9 @@ struct BSPlatform_BSUserContent_DLCArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPlatform_BSUserContent_DLCArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPlatform_BSUserContent_DLCArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_MoveItems
 
@@ -4571,9 +4571,9 @@ struct Arr {
     BSTArrayBase base;
 };
 
-void BSTArray_Remove_BSStringT(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_Remove_BSStringT(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
-    if (count == size) {
+    if (aiHowMany == size) {
         if (arr->data) {
             Item* it = arr->data;
             if (size) {
@@ -4591,9 +4591,9 @@ void BSTArray_Remove_BSStringT(Arr* arr, uint32_t index, uint32_t count) {
         }
         return;
     }
-    Item* it = arr->data + index;
-    if (count) {
-        size_t i = count;
+    Item* it = arr->data + aiIndex;
+    if (aiHowMany) {
+        size_t i = aiHowMany;
         do {
             if (it->ptr) {
                 operator_delete_array(it->ptr);
@@ -4603,9 +4603,9 @@ void BSTArray_Remove_BSStringT(Arr* arr, uint32_t index, uint32_t count) {
             --i;
         } while (i);
     }
-    uint32_t moveCount = arr->base.size - index - count;
-    arr->base.MoveItems(arr->data, index, index + count, moveCount, sizeof(Item));
-    arr->base.size -= count;
+    uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
+    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Item));
+    arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Remove_BSStringT
 
@@ -4734,11 +4734,11 @@ template <class T, class Alloc>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
     // Remove the element at aWhere and return the iterator for the next element.  // src: PC_PDB_2019 0x142571340
-    BSTArrayIterator<T>* RemoveAt(BSTArrayIterator<T>* result, const BSTArrayIterator<T>& where)
+    BSTArrayIterator<T>* RemoveAt(BSTArrayIterator<T>* result, const BSTArrayIterator<T>& aWhere)
     {
         uint32_t oldSize = size;
         T* items = (T*)data;
-        ArrayIndex index = ((__int64)where.pCurrent - (__int64)items) >> 2;
+        ArrayIndex index = ((__int64)aWhere.pCurrent - (__int64)items) >> 2;
 
         if (oldSize == 1)
         {
@@ -4798,11 +4798,11 @@ template <class T, class Alloc>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
     // Remove the element at aWhere and return the iterator for the next element.  // src: PC_PDB_2019 0x142571340
-    BSTArrayIterator<T>* RemoveAt(BSTArrayIterator<T>* result, const BSTArrayIterator<T>& where)
+    BSTArrayIterator<T>* RemoveAt(BSTArrayIterator<T>* result, const BSTArrayIterator<T>& aWhere)
     {
         uint32_t oldSize = size;
         T* items = (T*)data;
-        ArrayIndex index = ((__int64)where.pCurrent - (__int64)items) >> 2;
+        ArrayIndex index = ((__int64)aWhere.pCurrent - (__int64)items) >> 2;
 
         if (oldSize == 1)
         {
@@ -4845,13 +4845,13 @@ struct Array
     uint32_t size;
 };
 
-bool BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetAllocSize(Array* self, uint32_t newSize)
+bool BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetAllocSize(Array* self, uint32_t aiAllocSize)
 {
     try {
         Functor functor;
         functor.vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.owner = self;
-        return BSTArrayBase_SetAllocSize((char*)self + 0x10, &functor, self->capacity, newSize, 4);
+        return BSTArrayBase_SetAllocSize((char*)self + 0x10, &functor, self->capacity, aiAllocSize, 4);
     } catch (...) {
         throw;
     }
@@ -4893,9 +4893,9 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: PC_PDB_2019 0x142571610
-bool Arr::SetSize(uint32_t newSize) {
+bool Arr::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             uint32_t count = size;
             BSStr* p = static_cast<BSStr*>(data);
@@ -4905,24 +4905,24 @@ bool Arr::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(BSStr));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSStr));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(BSStr));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSStr));
         }
         if (ok) {
-            ConstructDefaultItems(size, newSize - size);
+            ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_BSStringT(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_BSStringT(this, aiNewSize, size - aiNewSize);
     } else {
-        ConstructDefaultItems(size, newSize - size);
+        ConstructDefaultItems(size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -5024,9 +5024,9 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: PC_PDB_2019 0x142571830
-bool Arr::SetSize(uint32_t newSize) {
+bool Arr::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             uint32_t count = size;
             ReleaseNote* p = static_cast<ReleaseNote*>(data);
@@ -5040,24 +5040,24 @@ bool Arr::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(ReleaseNote));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReleaseNote));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(ReleaseNote));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReleaseNote));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_ReleaseNote(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_ReleaseNote(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_BSPlatform(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_BSPlatform(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_ReleaseNote(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_ReleaseNote(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -5078,24 +5078,24 @@ struct BSPlatform_BNetPlatformArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSPlatform_BNetPlatformArray::SetSize(uint32_t newSize)
+bool BSPlatform_BNetPlatformArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BNetPlatform) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BNetPlatform) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -5116,24 +5116,24 @@ struct BSPlatform_BSUserContent_DLCArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSPlatform_BSUserContent_DLCArray::SetSize(uint32_t newSize)
+bool BSPlatform_BSUserContent_DLCArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

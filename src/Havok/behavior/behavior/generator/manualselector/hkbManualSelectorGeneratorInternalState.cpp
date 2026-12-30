@@ -104,10 +104,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141fd2770
-void hkbManualSelectorGenerator::getInternalState(hkbManualSelectorGeneratorInternalState &state) const {
-  state.m_currentGeneratorIndex = m_currentGeneratorIndex;
-  state.m_generatorIndexAtActivate = m_generatorIndexAtActivate;
-  state.m_activeTransitions = m_activeTransitions;
+void hkbManualSelectorGenerator::getInternalState(hkbManualSelectorGeneratorInternalState &internalStateOut) const {
+  internalStateOut.m_currentGeneratorIndex = m_currentGeneratorIndex;
+  internalStateOut.m_generatorIndexAtActivate = m_generatorIndexAtActivate;
+  internalStateOut.m_activeTransitions = m_activeTransitions;
 }
 }   // namespace ns_hkbManualSelectorGenerator_getInternalState
 
@@ -173,9 +173,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbManualSelectorGeneratorInternalState_operator_new(unsigned long long value)
+void hkbManualSelectorGeneratorInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbManualSelectorGeneratorInternalState_operator_new

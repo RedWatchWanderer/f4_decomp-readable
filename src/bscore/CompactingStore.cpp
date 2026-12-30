@@ -103,9 +103,9 @@ struct Accessor {
 };
 
 // src: reasoned; copies the object and derives its companion with CompactingStore_Accessor_BeginStoreBlockAccess (null without one). Name unknown.
-Accessor* CompactingStore_Accessor_ctor_HandleType(Accessor* pair, void* const* object)
+Accessor* CompactingStore_Accessor_ctor_HandleType(Accessor* pair, void* const* aRhs)
 {
-    void* p = *object;
+    void* p = *aRhs;
     pair->pStoreBlock = p;
     if (p) {
         pair->extra = CompactingStore_Accessor_BeginStoreBlockAccess(p);
@@ -145,17 +145,17 @@ struct Object
     uint64_t unknown008;
 };
 
-Object* CompactingStore_Accessor_operator_assign(Object* object, Object* source)
+Object* CompactingStore_Accessor_operator_assign(Object* object, Object* aRhs)
 {
     RefCounted* current = object->target;
-    if (source->target != current)
+    if (aRhs->target != current)
     {
         if (current)
             _InterlockedDecrement(&current->refCount);
-        object->target = source->target;
-        object->unknown008 = source->unknown008;
-        source->target = nullptr;
-        source->unknown008 = 0;
+        object->target = aRhs->target;
+        object->unknown008 = aRhs->unknown008;
+        aRhs->target = nullptr;
+        aRhs->unknown008 = 0;
     }
     return object;
 }
@@ -177,14 +177,14 @@ struct CompactingStore_Accessor_operator_assign_HandleType_Struct {
     void* unk08;
 };
 
-extern "C" CompactingStore_Accessor_operator_assign_HandleType_Struct* CompactingStore_Accessor_operator_assign_HandleType(CompactingStore_Accessor_operator_assign_HandleType_Struct* self, CompactingStore_Accessor_operator_assign_HandleType_Struct* other)
+extern "C" CompactingStore_Accessor_operator_assign_HandleType_Struct* CompactingStore_Accessor_operator_assign_HandleType(CompactingStore_Accessor_operator_assign_HandleType_Struct* self, CompactingStore_Accessor_operator_assign_HandleType_Struct* aRhs)
 {
     CompactingStore_Accessor_operator_assign_HandleType_RefCounted* old = self->unk00;
-    if (old != other->unk00) {
+    if (old != aRhs->unk00) {
         if (old != nullptr) {
             _InterlockedDecrement(&old->refCount);
         }
-        CompactingStore_Accessor_operator_assign_HandleType_RefCounted* next = other->unk00;
+        CompactingStore_Accessor_operator_assign_HandleType_RefCounted* next = aRhs->unk00;
         self->unk00 = next;
         void* result;
         if (next != nullptr) {
@@ -222,16 +222,16 @@ struct Source
     StoreBlock* object; // 0x00
 };
 
-void Source::CompactingStore_Accessor_Replicate(Accessor* handle) const
+void Source::CompactingStore_Accessor_Replicate(Accessor* arDest) const
 {
-    if (object != handle->object)
+    if (object != arDest->object)
     {
-        if (handle->object)
+        if (arDest->object)
         {
-            _InterlockedDecrement(&handle->object->refCount);
+            _InterlockedDecrement(&arDest->object->refCount);
         }
-        handle->object = object;
-        handle->data = object ? CompactingStore_Accessor_BeginStoreBlockAccess(object) : NULL;
+        arDest->object = object;
+        arDest->data = object ? CompactingStore_Accessor_BeginStoreBlockAccess(object) : NULL;
     }
 }
 }   // namespace ns_CompactingStore_Accessor_Replicate
@@ -339,10 +339,10 @@ extern "C" uint32_t (__stdcall *imp_GetCurrentThreadId)();
 extern "C" uint32_t (__stdcall *imp_TlsAlloc)();
 extern "C" void* (__stdcall *imp_VirtualAlloc)(void*, uintptr_t, uintptr_t, uint32_t);
 
-Store* CompactingStore_Store_ctor(Store* apArg1, void* apArg2, void* apArg3)
+Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecommit)
 {
-    void* value3 = apArg3;
-    void* value2 = apArg2;
+    void* value3 = auiPrecommit;
+    void* value2 = auiSize;
     Store* value1 = apArg1;
     IMemoryStoreBase_ctor(value1, value2, value3);
     int zero = 0;
@@ -579,11 +579,11 @@ static inline unsigned long callGetCurrentThreadId()
 }
 
 // src: PC_PDB_2019 0x141b175f0
-void Store::Deallocate(void* arg, bool flag, Task** outPtr)
+void Store::Deallocate(void* apTrack, bool abTrack, Task** arHandle)
 {
     void* tlsValue = callTlsGetValue(tlsIndex);
     if (tlsValue != 0) {
-        Task* task = *outPtr;
+        Task* task = *arHandle;
         if (task != 0) {
             uint8_t* data = CompactingStore_Accessor_BeginStoreBlockAccess(task);
             AllocHeader* header = (AllocHeader*)data - 1;
@@ -594,12 +594,12 @@ void Store::Deallocate(void* arg, bool flag, Task** outPtr)
             }
             Task** slot = BSTObjectArena_Reserve_CompactingStore(tlsValue);
             if (slot != 0)
-                *slot = *outPtr;
-            *outPtr = 0;
+                *slot = *arHandle;
+            *arHandle = 0;
             _InterlockedDecrement(&task->refCount);
         }
     } else {
-        void* task = *outPtr;
+        void* task = *arHandle;
         _InterlockedIncrement(&CompactingStore_uiWantFree);
         long* lockPtr = (long*)&lockWord;
         uint32_t spinCount = 0;
@@ -613,8 +613,8 @@ void Store::Deallocate(void* arg, bool flag, Task** outPtr)
         }
         _mm_mfence();
         threadId = callGetCurrentThreadId();
-        *outPtr = 0;
-        CompactingStore_Store_DeallocateBlock(this, arg, flag, task);
+        *arHandle = 0;
+        CompactingStore_Store_DeallocateBlock(this, apTrack, abTrack, task);
         threadId = 0;
         _InterlockedDecrement(&CompactingStore_uiWantFree);
         if (lockPtr != 0) {
@@ -643,12 +643,12 @@ struct BatchDeallocateOperation
     uint8_t flag;           // 0x50
 };
 
-int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* target, bool flag, BatchDeallocateOperation* context)
+int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* apTrack, bool abTrack, BatchDeallocateOperation* arBatch)
 {
-    context->target = target;
-    context->owner = owner;
-    context->flag = flag;
-    return TlsSetValue(owner->tlsIndex, context);
+    arBatch->target = apTrack;
+    arBatch->owner = owner;
+    arBatch->flag = abTrack;
+    return TlsSetValue(owner->tlsIndex, arBatch);
 }
 }   // namespace ns_CompactingStore_Store_BeginBatchDeallocate
 
@@ -914,7 +914,7 @@ struct Store
     uint64_t committed;     // 0x288
 };
 
-void Store::CompactingStore_Store_RequestDecommit(bool flush)
+void Store::CompactingStore_Store_RequestDecommit(bool abAlwaysCompact)
 {
     bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     if (locked)
@@ -926,7 +926,7 @@ void Store::CompactingStore_Store_RequestDecommit(bool flush)
             CompactingStore_Store_RequestCompact(limit - start);
             CompactingStore_Store_TryDecommit();
         }
-        else if (flush)
+        else if (abAlwaysCompact)
             CompactingStore_Store_RequestCompact(limit - start);
         owner = 0;
         _mm_mfence();
@@ -1007,9 +1007,9 @@ struct Store {
     uint64_t unk288;
 };
 
-extern "C" void CompactingStore_Store_RequestCompactForSize(Store* self, uint64_t* ptr)
+extern "C" void CompactingStore_Store_RequestCompactForSize(Store* self, uint64_t* auiSize)
 {
-    uint64_t* rdi = reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x10);
+    uint64_t* rdi = reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(auiSize) + 0x10);
     if (self->unk288 < reinterpret_cast<uint64_t>(rdi)) {
         return;
     }
@@ -1136,9 +1136,9 @@ public:
     };
 };
 
-void* CompactingStore::Store::Size(void* ref)
+void* CompactingStore::Store::Size(void* apBlock)
 {
-    char* entry = *static_cast<char**>(ref);
+    char* entry = *static_cast<char**>(apBlock);
     return *reinterpret_cast<void**>(entry - 0x10);
 }
 }   // namespace ns_CompactingStore_Store_Size
@@ -1176,24 +1176,24 @@ struct Store
 
 extern const char cstoreName_CompactingStore[];
 
-void CompactingStore_Store_GetMemoryStats(Store* store, MemoryStats* stats)
+void CompactingStore_Store_GetMemoryStats(Store* store, MemoryStats* apStats)
 {
-    stats->name = cstoreName_CompactingStore;
+    apStats->name = cstoreName_CompactingStore;
 
     uint32_t used = store->unk28 - store->unk258;
     used = (used + 0xffff) & 0xffff0000;
     used += store->unk20;
     used -= store->unk10;
-    stats->uiCommittedSize = used;
+    apStats->uiCommittedSize = used;
 
-    stats->uiFreeSize = store->unk288;
+    apStats->uiFreeSize = store->unk288;
 
     uint32_t total = (store->unk280 << 4) + store->unk278;
-    stats->uiUsedSize = total;
+    apStats->uiUsedSize = total;
 
-    stats->uiReservedSize = store->unk28 - store->unk10;
+    apStats->uiReservedSize = store->unk28 - store->unk10;
 
-    stats->uiOverhead = 0x2a0;
+    apStats->uiOverhead = 0x2a0;
 }
 }   // namespace ns_CompactingStore_Store_GetMemoryStats
 
@@ -1490,12 +1490,12 @@ struct Store
 void CompactingStore_Store_MergeFrom(Store* manager, FreeBlock* header);
 void CompactingStore_Store_TryDecommit(Store* manager);
 
-void Store::DeallocateBlock(void* unused1, void* unused2, StoreBlock* handle)
+void Store::DeallocateBlock(void* apTrack, void* abTrack, StoreBlock* apStoreBlock)
 {
-    if (!handle)
+    if (!apStoreBlock)
         return;
 
-    uint8_t* userData = handle->userData;
+    uint8_t* userData = apStoreBlock->userData;
     FreeBlock* header = (FreeBlock*)((uint64_t*)userData - 2);
     uint32_t size = header->size & 0xfffffffc;
     uint32_t units = (uint32_t)(((uint64_t)size + 7) / 8);
@@ -1526,9 +1526,9 @@ void Store::DeallocateBlock(void* unused1, void* unused2, StoreBlock* handle)
     CompactingStore_Store_MergeFrom(this, header);
     CompactingStore_Store_TryDecommit(this);
 
-    handle->marker = 0xffffffff;
-    handle->userData = (uint8_t*)pendingHead;
-    pendingHead = handle;
+    apStoreBlock->marker = 0xffffffff;
+    apStoreBlock->userData = (uint8_t*)pendingHead;
+    pendingHead = apStoreBlock;
     lastCounter = 0;
 }
 }   // namespace ns_CompactingStore_Store_DeallocateBlock
@@ -2422,9 +2422,9 @@ struct Store
 };
 
 // Whether the block after this one is the end of the heap, or passes the check.
-bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* block)
+bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* apBlock)
 {
-    BlockHeader* next = reinterpret_cast<BlockHeader*>(reinterpret_cast<uint8_t*>(block) + (block->sizeAndFlags & ~3u));
+    BlockHeader* next = reinterpret_cast<BlockHeader*>(reinterpret_cast<uint8_t*>(apBlock) + (apBlock->sizeAndFlags & ~3u));
     if (next == end || CompactingStore_Store_QBlockIsValid(next))
         return true;
     return false;
@@ -3001,11 +3001,11 @@ namespace ns_BSTObjectArena_Add_CompactingStore {
 void** BSTObjectArena_Reserve_CompactingStore(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_Reserve_CompactingStore(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_CompactingStore
@@ -3081,24 +3081,24 @@ struct ChunkQueue {
 
 // Clears queued uint64 items and optionally releases active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         *curItem = 0;
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);

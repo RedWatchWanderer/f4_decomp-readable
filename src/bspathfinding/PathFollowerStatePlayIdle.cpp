@@ -374,9 +374,9 @@ struct CountedDataPtr
 	CountedData* ptr;  // 00
 };
 
-CountedDataPtr* CountedDataPtr::BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const CountedDataPtr& a_rhs)
+CountedDataPtr* CountedDataPtr::BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const CountedDataPtr& aRhs)
 {
-	CountedData* object = a_rhs.ptr;
+	CountedData* object = aRhs.ptr;
 	CountedData* old = ptr;
 	if (object != old) {
 		if (object)

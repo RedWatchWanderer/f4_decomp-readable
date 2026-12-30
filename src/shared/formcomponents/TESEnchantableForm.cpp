@@ -94,23 +94,23 @@ void TESForm_AddCompileIndex(uint32_t* formId, PluginFile* file);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 bool EnchantmentItem_IsValidEnchantForObject(EnchantmentItem* enchantment, TESForm* form);
 
-void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* form)
+void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* apOwner)
 {
     if (slot->serializedFormId)
     {
         uint32_t formId = static_cast<uint32_t>(slot->serializedFormId);
-        if (form)
+        if (apOwner)
         {
-            PluginFile* file = TESForm_GetFile(form, -1);
+            PluginFile* file = TESForm_GetFile(apOwner, -1);
             TESForm_AddCompileIndex(&formId, file);
         }
         slot->pFormEnchanting = dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(formId));
-        if (!slot->pFormEnchanting && form)
+        if (!slot->pFormEnchanting && apOwner)
         {
-            const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(form);
-            operations->ResolveMissingEnchantment(form);
+            const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(apOwner);
+            operations->ResolveMissingEnchantment(apOwner);
         }
-        if (slot->pFormEnchanting && form && !EnchantmentItem_IsValidEnchantForObject(slot->pFormEnchanting, form))
+        if (slot->pFormEnchanting && apOwner && !EnchantmentItem_IsValidEnchantForObject(slot->pFormEnchanting, apOwner))
             slot->pFormEnchanting = 0;
     }
 }
@@ -141,9 +141,9 @@ public:
     uint16_t amountOfEnchantment;
 };
 
-void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* copy)
+void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESEnchantableForm* form = dynamic_cast<TESEnchantableForm*>(copy);
+    TESEnchantableForm* form = dynamic_cast<TESEnchantableForm*>(apCopyFC);
     if (form)
     {
         formEnchanting = form->formEnchanting;
@@ -162,18 +162,18 @@ extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void* ExtraDataList_GetEnchantment(void* self);
 
-extern "C" void* TESEnchantableForm_GetFormEnchanting(TESForm* self, void* arg)
+extern "C" void* TESEnchantableForm_GetFormEnchanting(TESForm* apForm, void* apExtra)
 {
     void* rbx = nullptr;
-    void* rax = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &TESEnchantableForm_RTTI_Type_Descriptor, 0);
+    void* rax = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESEnchantableForm_RTTI_Type_Descriptor, 0);
     if (rax != nullptr) {
         rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 8);
         if (rbx != nullptr) {
             return rbx;
         }
     }
-    if (arg != nullptr) {
-        return ExtraDataList_GetEnchantment(arg);
+    if (apExtra != nullptr) {
+        return ExtraDataList_GetEnchantment(apExtra);
     }
     return rbx;
 }
@@ -197,16 +197,16 @@ struct EnchantableFormData_140150610 {
 
 uint16_t ExtraDataList_GetBaseCharge(void* form);
 
-uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* form, void* fallback)
+uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* apForm, void* apExtra)
 {
     uint16_t enchantmentId = 0;
     EnchantableFormData_140150610* enchantable =
-        (EnchantableFormData_140150610*)__RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESEnchantableForm_RTTI_Type_Descriptor, 0);
+        (EnchantableFormData_140150610*)__RTDynamicCast(apForm, 0, TESForm_RTTI_Type_Descriptor, TESEnchantableForm_RTTI_Type_Descriptor, 0);
     if (enchantable != 0) {
         enchantmentId = enchantable->enchantmentId;
     }
-    if (enchantmentId == 0 && fallback != 0) {
-        return ExtraDataList_GetBaseCharge(fallback);
+    if (enchantmentId == 0 && apExtra != 0) {
+        return ExtraDataList_GetBaseCharge(apExtra);
     }
     return enchantmentId;
 }
@@ -219,10 +219,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESEnchantableForm_lambda_4ec82376_operator_call(const uint32_t& key, void* const& item)
+bool TESEnchantableForm_lambda_4ec82376_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -249,9 +249,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool TESEnchantableForm_lambda_c20a0e6e_operator_call(void* context, void* const& item)
+bool TESEnchantableForm_lambda_c20a0e6e_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESEnchantableForm_lambda_c20a0e6e_operator_call
@@ -263,9 +263,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl(void* const& item)
+bool TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl
@@ -277,10 +277,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESEnchantableForm_lambda_6e8c59af_operator_call(void* context, ManagedObject* const& object)
+bool TESEnchantableForm_lambda_6e8c59af_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -387,8 +387,8 @@ struct TESEnchantableForm {
     void SetBaseCharge(uint16_t value);
 };
 
-void TESEnchantableForm::SetBaseCharge(uint16_t value) {
-    iAmountofEnchantment = value;
+void TESEnchantableForm::SetBaseCharge(uint16_t ausAmount) {
+    iAmountofEnchantment = ausAmount;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseCharge
 
@@ -401,8 +401,8 @@ struct TESEnchantableForm {
     void SetBaseEnchanting(EnchantmentItem* value);
 };
 
-void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* value) {
-    pFormEnchanting = value;
+void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* apEnch) {
+    pFormEnchanting = apEnch;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseEnchanting
 

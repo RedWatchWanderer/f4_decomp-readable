@@ -1555,13 +1555,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x142043cf0
-void UI::RegisterMenu(const char* name, CreateMenu create, UpdateMenu update)
+void UI::RegisterMenu(const char* apMenu, CreateMenu afCreate, UpdateMenu afStaticUpdate)
 {
     enum { kUIMemoryContext = 0x42 };
     MemoryContext context(kUIMemoryContext);
-    UIMenuEntry entry = {Scaleform::Ptr<IMenu>(), create, update};
+    UIMenuEntry menuEntry = {Scaleform::Ptr<IMenu>(), afCreate, afStaticUpdate};
     MenuMapRWLock.LockForWrite();
-    menuTable.SetAt(BSFixedString(name), entry);
+    menuTable.SetAt(BSFixedString(apMenu), menuEntry);
     MenuMapRWLock.UnlockWrite();
 }
 }   // namespace ns_UI_RegisterMenu
@@ -3066,19 +3066,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x142046a80
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const UIMenuEntry* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const UIMenuEntry* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == key->pData) {
-                    cur->value.Assign(*value);
+                if (cur->key.pData == aKey->pData) {
+                    cur->value.Assign(*aValue);
                     result = true;
                     break;
                 }
@@ -3091,7 +3091,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -3099,7 +3099,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(entry, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -3153,8 +3153,8 @@ struct NamedValueEntry
 };
 
 // Constructs a scatter-table entry in place from its key, value and chain link.
-void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(NamedValueEntry* entry, NamedValueEntry* next, const BSFixedString& key, const UIMenuEntry& value)
+void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(NamedValueEntry* apEntry, NamedValueEntry* apNext, const BSFixedString& aKey, const UIMenuEntry& aValue)
 {
-    new (entry) NamedValueEntry(next, key, value);
+    new (apEntry) NamedValueEntry(apNext, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_UIMenuEntry

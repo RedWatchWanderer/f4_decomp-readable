@@ -12,29 +12,29 @@ int ValidateModuleHandle(int);
 
 int NvAPI_Mosaic_ChooseGpuTopologies(uint64_t pGridTopologies, unsigned long gridCount, unsigned long setTopoFlags, uint64_t pGpuTopologies)
 {
-    int s14 = 0;
-    g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
-    int s18 = ValidateModuleHandle(s14);
-    if (s18 != 0) {
-        g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
-        return s18;
+    int nvapiModuleId = 0;
+    g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
+    int retCode = ValidateModuleHandle(nvapiModuleId);
+    if (retCode != 0) {
+        g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
+        return retCode;
     }
     if (nvapi_vtbl_287 == 0 && g_nvapi_lpNvAPI_gpuQueryInterface != 0) {
         nvapi_vtbl_287 = g_nvapi_lpNvAPI_gpuQueryInterface(0xb033b140);
     }
     if (nvapi_vtbl_287 == 0) {
-        g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
+        g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
         return -3;
     }
-    NvFunc pc1 = nvapi_vtbl_287;
-    uint64_t s20 = 0;
+    NvFunc cast = nvapi_vtbl_287;
+    uint64_t callStart = 0;
     if (g_nvapi_callStart != 0) {
-        g_nvapi_callStart(0xb033b140, &s20);
+        g_nvapi_callStart(0xb033b140, &callStart);
     }
-    s18 = pc1(pGridTopologies, gridCount, setTopoFlags, pGpuTopologies);
+    retCode = cast(pGridTopologies, gridCount, setTopoFlags, pGpuTopologies);
     if (g_nvapi_callReturn != 0) {
-        g_nvapi_callReturn(0xb033b140, s20, s18);
+        g_nvapi_callReturn(0xb033b140, callStart, retCode);
     }
-    g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
-    return s18;
+    g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
+    return retCode;
 }

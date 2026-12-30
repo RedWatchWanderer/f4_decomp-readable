@@ -95,23 +95,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x141881fa0
-int hkbUtils::computeAllNodeValidities(hkbCharacter* character, hkArray<hkbNode*>& validNodesOut,
-                                       hkArray<hkbNode*>& invalidNodesOut, hkArray<hkStringPtr>& errorStringsOut)
+int hkbUtils::computeAllNodeValidities(hkbCharacter* character, hkArray<hkbNode*>& validNodes,
+                                       hkArray<hkbNode*>& invalidNodes, hkArray<hkStringPtr>& errorStrings)
 {
-    hkArray<NodeBehaviorPair, hkContainerTempAllocator> nodes;
-    collectNodesLeafFirst(character->m_behaviorGraph->m_rootGenerator, character->m_behaviorGraph, 0, nodes);
+    hkArray<NodeBehaviorPair, hkContainerTempAllocator> nodeInfos;
+    collectNodesLeafFirst(character->m_behaviorGraph->m_rootGenerator, character->m_behaviorGraph, 0, nodeInfos);
 
     int numInvalid = 0;
     hkbContext context(character, 0, 0);
-    const int numNodes = nodes.getSize();
+    const int numNodes = nodeInfos.getSize();
     for (int i = 0; i < numNodes; i++) {
         hkStringPtr errorString;
-        if (!nodes[i].m_node->isValid(character, errorString)) {
-            invalidNodesOut.pushBack(nodes[i].m_node);
-            errorStringsOut.pushBack(errorString);
+        if (!nodeInfos[i].m_node->isValid(character, errorString)) {
+            invalidNodes.pushBack(nodeInfos[i].m_node);
+            errorStrings.pushBack(errorString);
             numInvalid++;
         } else {
-            validNodesOut.pushBack(nodes[i].m_node);
+            validNodes.pushBack(nodeInfos[i].m_node);
         }
     }
     return numInvalid;

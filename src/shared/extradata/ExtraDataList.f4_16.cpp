@@ -118,9 +118,9 @@ public:
 void ExtraDataList::SetHeadTrackTargetExtra(ObjectRefHandle ahRef)
 {
     ScopedMemoryContext context(94);
-    TESObjectREFR* pLookup = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, pLookup);
-    NiPointer<TESObjectREFR> spRef(pLookup, NiPointer<TESObjectREFR>::Adopt());
+    TESObjectREFR* spref = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
+    NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
     if (spRef) {
         ExtraHeadingTarget* pExtra = static_cast<ExtraHeadingTarget*>(ExtraDataList_GetExtraData(this, kExtraData_HeadingTarget));
         if (pExtra) {

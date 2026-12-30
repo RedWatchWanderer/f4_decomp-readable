@@ -44,9 +44,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDRolloverModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -59,10 +59,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDRolloverModel_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HUDRolloverModel_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -301,7 +301,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr();
 void atexit_UserEvents_QSpecialActivate_SpecialActivateStr();
 
-void HUDRolloverModel_HandleEvent(void* apArg1, void* apArg2)
+void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
 {
     if ((UserEvents_QSpecialActivate_local_static_guard & 1) == 0)
     {
@@ -309,7 +309,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apArg2)
         BSFixedString_ctor_char(UserEvents_QSpecialActivate_SpecialActivateStr, "SpecialActivate");
         atexit_atonexit(atexit_UserEvents_QSpecialActivate_SpecialActivateStr);
     }
-    unsigned char result3 = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apArg2, UserEvents_QSpecialActivate_SpecialActivateStr, 0);
+    unsigned char result3 = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, 0);
     if (result3 == 0)
     {
         if ((UserEvents_QSecondaryActivate_local_static_guard & 1) == 0)
@@ -318,7 +318,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apArg2)
             BSFixedString_ctor_char(UserEvents_QSecondaryActivate_SecondaryActivateStr, "SecondaryActivate");
             atexit_atonexit(atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr);
         }
-        HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apArg2, UserEvents_QSecondaryActivate_SecondaryActivateStr, 1);
+        HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSecondaryActivate_SecondaryActivateStr, 1);
     }
 }
 }   // namespace ns_HUDRolloverModel_HandleEvent
@@ -467,10 +467,10 @@ struct TargetObject {
     uint32_t unk_field_3;
 };
 
-TargetObject* GetActivateText(TargetObject* self, void* param_rdx) {
+TargetObject* GetActivateText(TargetObject* self, void* arPickRef) {
     self->unk_field_1 = 0;
     self->unk_field_2 = 0;
-    TESObjectREFR_GetActivateText(param_rdx, self);
+    TESObjectREFR_GetActivateText(arPickRef, self);
     return self;
 }
 }   // namespace ns_GetActivateText
@@ -483,11 +483,11 @@ extern TaskManager* pPlayer_2;  // the object the event is sent to
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
 // src: reasoned name. Asks for a float about the subject with event 0x4a (zero when unanswered).
-float EntryPoint_FilterActivation(void* subject)
+float EntryPoint_FilterActivation(void* arPickRefInstance)
 {
-    float result = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, subject, &result);
-    return result;
+    float entryPointResult = 0.0f;
+    BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, arPickRefInstance, &entryPointResult);
+    return entryPointResult;
 }
 }   // namespace ns_EntryPoint_FilterActivation
 
@@ -505,11 +505,11 @@ struct EventAnswer51 {
 };
 
 // src: reasoned name (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
-EventAnswer51* EntryPoint_GetPerkActivateText(EventAnswer51* answer, void* subject)
+EventAnswer51* EntryPoint_GetPerkActivateText(EventAnswer51* answer, void* arPickRefInstance)
 {
     answer->object = 0;
     answer->value = 0;
-    BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, subject, answer);
+    BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, arPickRefInstance, answer);
     return answer;
 }
 }   // namespace ns_EntryPoint_GetPerkActivateText
@@ -5470,13 +5470,13 @@ BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context
         category->value = HUDRolloverModel_lambda_b5fa5026_operator_call(category->calculation);
         if (!category->valid) category->valid = true;
     }
-    char buffer[512];
+    char ptemp[512];
     switch (category->value) {
     case 1: {
         char* remainder = 0;
         const char* value = *BSTCachedCalculation_lambda_2b8d0fee_operator_call(context->first);
-        strcpy_s(buffer, sizeof(buffer), value ? value : str_empty);
-        *result += strtok_s(buffer, str_empty_12, &remainder);
+        strcpy_s(ptemp, sizeof(ptemp), value ? value : str_empty);
+        *result += strtok_s(ptemp, str_empty_12, &remainder);
         break;
     }
     case 2:
@@ -5487,8 +5487,8 @@ BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context
         break;
     case 4: {
         char* remainder = 0;
-        strcpy_s(buffer, sizeof(buffer), HUDRolloverModel_lambda_58e7e61a_operator_call(context->fourth));
-        *result += strtok_s(buffer, str_empty_12, &remainder);
+        strcpy_s(ptemp, sizeof(ptemp), HUDRolloverModel_lambda_58e7e61a_operator_call(context->fourth));
+        *result += strtok_s(ptemp, str_empty_12, &remainder);
         break;
     }
     case 5:
@@ -6872,9 +6872,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -6886,9 +6886,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -6900,9 +6900,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *value, *key);
+bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -6927,10 +6927,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDRolloverModel_lambda_e5a74b3b_operator_call(void* context, ManagedObject* const& object)
+bool HUDRolloverModel_lambda_e5a74b3b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -6947,10 +6947,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDRolloverModel_lambda_e5a74b3b_helper_func_cdecl(ManagedObject* const& object)
+bool HUDRolloverModel_lambda_e5a74b3b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -6966,9 +6966,9 @@ namespace ns_HUDRolloverModel_lambda_1c457169_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDRolloverModel_lambda_1c457169_operator_call(void*, void** handle)
+bool HUDRolloverModel_lambda_1c457169_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDRolloverModel_lambda_1c457169_operator_call
@@ -6990,10 +6990,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDRolloverModel_lambda_421ebae4_operator_call(void* context, ManagedObject* const& object)
+bool HUDRolloverModel_lambda_421ebae4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7010,10 +7010,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDRolloverModel_lambda_421ebae4_helper_func_cdecl(ManagedObject* const& object)
+bool HUDRolloverModel_lambda_421ebae4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7029,9 +7029,9 @@ namespace ns_HUDRolloverModel_lambda_662011aa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDRolloverModel_lambda_662011aa_operator_call(void*, void** handle)
+bool HUDRolloverModel_lambda_662011aa_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDRolloverModel_lambda_662011aa_operator_call
@@ -7052,9 +7052,9 @@ namespace ns_HUDRolloverModel_lambda_b73f5f79_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDRolloverModel_lambda_b73f5f79_operator_call(void*, void** handle)
+bool HUDRolloverModel_lambda_b73f5f79_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDRolloverModel_lambda_b73f5f79_operator_call
@@ -7065,8 +7065,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
+bool HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl
@@ -7084,10 +7084,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int HUDRolloverModel_lambda_19554d22_operator_call(TypeMatcher* matcher, Form** slot)
+int HUDRolloverModel_lambda_19554d22_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_HUDRolloverModel_lambda_19554d22_operator_call
@@ -7117,10 +7117,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int HUDRolloverModel_lambda_1410aff3_operator_call(TypeMatcher* matcher, Form** slot)
+int HUDRolloverModel_lambda_1410aff3_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_HUDRolloverModel_lambda_1410aff3_operator_call
@@ -7132,10 +7132,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7151,11 +7151,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_HUDCommmandModeEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDCommmandModeEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7170,10 +7170,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7189,11 +7189,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_HUDReinitializedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDReinitializedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7208,10 +7208,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7227,11 +7227,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7246,10 +7246,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7265,11 +7265,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7284,10 +7284,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7303,11 +7303,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7322,10 +7322,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7341,11 +7341,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7360,10 +7360,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7379,11 +7379,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7398,10 +7398,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7417,11 +7417,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7436,10 +7436,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7455,11 +7455,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7474,10 +7474,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7493,11 +7493,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7512,10 +7512,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7531,11 +7531,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_InventoryUpdateEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_InventoryUpdateEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7550,10 +7550,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7569,11 +7569,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PipboyLightEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PipboyLightEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7588,10 +7588,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7607,11 +7607,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PlayerCommandTypeEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerCommandTypeEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -7638,11 +7638,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRei
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
 void* BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent
@@ -7653,11 +7653,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;
 void* BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
@@ -7668,11 +7668,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent
@@ -7696,11 +7696,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
 void* BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent
@@ -7711,11 +7711,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
 void* BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled
@@ -7726,11 +7726,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
 void* BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent
@@ -7754,11 +7754,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
 void* BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
@@ -7769,11 +7769,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Invent
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
 void* BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_InventoryUpdateEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_InventoryUpdateEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_InventoryUpdateEvent
@@ -7784,11 +7784,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Pipboy
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 void* BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent
@@ -7812,11 +7812,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCom
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent
@@ -7827,11 +7827,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRei
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
 void* BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_HUDReinitializedEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDReinitializedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDReinitializedEvent
@@ -7842,11 +7842,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;
 void* BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
@@ -7870,11 +7870,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent
@@ -7885,11 +7885,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
 void* BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent
@@ -7900,11 +7900,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
 void* BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled
@@ -7928,11 +7928,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent
@@ -7943,11 +7943,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
 void* BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
@@ -7958,11 +7958,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Invent
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
 void* BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent
@@ -7986,11 +7986,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent
@@ -8010,11 +8010,11 @@ struct BSTEventSinkHUDCommmandModeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkHUDCommmandModeEventPtrArray& array, BSTEventSinkHUDCommmandModeEvent*& key, BSTEventSinkHUDCommmandModeEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkHUDCommmandModeEventPtrArray& arArray, BSTEventSinkHUDCommmandModeEvent*& arValue, BSTEventSinkHUDCommmandModeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHUDCommmandModeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHUDCommmandModeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8032,11 +8032,11 @@ struct BSTEventSinkHUDCommmandModeEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkHUDCommmandModeEventPtrArray& array, BSTEventSinkHUDCommmandModeEvent*& key)
+bool IsInArray(BSTEventSinkHUDCommmandModeEventPtrArray& arArray, BSTEventSinkHUDCommmandModeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkHUDCommmandModeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkHUDCommmandModeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8059,11 +8059,11 @@ struct BSTEventSinkHUDReinitializedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkHUDReinitializedEventPtrArray& array, BSTEventSinkHUDReinitializedEvent*& key, BSTEventSinkHUDReinitializedEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkHUDReinitializedEventPtrArray& arArray, BSTEventSinkHUDReinitializedEvent*& arValue, BSTEventSinkHUDReinitializedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHUDReinitializedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHUDReinitializedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8082,15 +8082,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSTEventSink_HUDReinitializedEvent(PointerArray* self, void* const* candidate)
+bool IsInArray_BSTEventSink_HUDReinitializedEvent(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -8136,7 +8136,7 @@ struct PointerArray
 };
 
 // Returns whether the array holds the given pointer.
-bool PointerArray::IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* const& value) const
+bool PointerArray::IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* const& arValue) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -8147,7 +8147,7 @@ bool PointerArray::IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRollo
         {
             if (foundIndex != -1)
                 break;
-            if (*reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(entries) + byteOffset) == value)
+            if (*reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(entries) + byteOffset) == arValue)
                 foundIndex = index;
             ++index;
             byteOffset += sizeof(void*);
@@ -8172,11 +8172,11 @@ struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& array, BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent*& key, BSTEventSinkBSTValueRequestEventHUDCommmandModeEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent*& arValue, BSTEventSinkBSTValueRequestEventHUDCommmandModeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8194,11 +8194,11 @@ struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray : BSTArrayHe
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& array, BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8219,12 +8219,12 @@ struct ArrayView
 };
 
 // Reports whether the array holds the pointer given by address.
-bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(ArrayView* arr, void** value)
+bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(ArrayView* arArray, void** arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arr->count && index == -1; ++i)
+    for (uint32_t i = 0; i < arArray->count && index == -1; ++i)
     {
-        if (arr->data[i] == *value)
+        if (arArray->data[i] == *arValue)
             index = i;
     }
     return index != -1;
@@ -8241,11 +8241,11 @@ struct BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray : BSTArrayH
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray& array, BSTEventSinkBSTValueRequestEventHUDReinitializedEvent*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventHUDReinitializedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventHUDReinitializedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventHUDReinitializedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8268,11 +8268,11 @@ struct BSTEventSinkBSTValueRequestEventPickRefStateChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray& array, BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent*& key, BSTEventSinkBSTValueRequestEventPickRefStateChangedEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent*& arValue, BSTEventSinkBSTValueRequestEventPickRefStateChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8315,11 +8315,11 @@ struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabledEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray& array, BSTEventSinkBSTValueRequestEventCompanionMenuEnabled*& key, BSTEventSinkBSTValueRequestEventCompanionMenuEnabledEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray& arArray, BSTEventSinkBSTValueRequestEventCompanionMenuEnabled*& arValue, BSTEventSinkBSTValueRequestEventCompanionMenuEnabledEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventCompanionMenuEnabled**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventCompanionMenuEnabled**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8337,11 +8337,11 @@ struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray : BSTArrayHe
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray& array, BSTEventSinkBSTValueRequestEventCompanionMenuEnabled*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray& arArray, BSTEventSinkBSTValueRequestEventCompanionMenuEnabled*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventCompanionMenuEnabled**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventCompanionMenuEnabled**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8364,11 +8364,11 @@ struct BSTEventSinkBSTValueRequestEventInventoryUpdateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray& array, BSTEventSinkBSTValueRequestEventInventoryUpdateEvent*& key, BSTEventSinkBSTValueRequestEventInventoryUpdateEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventInventoryUpdateEvent*& arValue, BSTEventSinkBSTValueRequestEventInventoryUpdateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventInventoryUpdateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventInventoryUpdateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8386,11 +8386,11 @@ struct BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray : BSTArrayHe
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray& array, BSTEventSinkBSTValueRequestEventInventoryUpdateEvent*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventInventoryUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventInventoryUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventInventoryUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8413,11 +8413,11 @@ struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray& array, BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent*& key, BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent*& arValue, BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8435,11 +8435,11 @@ struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray : BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray& array, BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8462,11 +8462,11 @@ struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdateEqualFun
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray& array, BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate*& key, BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdateEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray& arArray, BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate*& arValue, BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8484,11 +8484,11 @@ struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray& array, BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray& arArray, BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8511,11 +8511,11 @@ struct BSTEventSinkInventoryUpdateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkInventoryUpdateEventPtrArray& array, BSTEventSinkInventoryUpdateEvent*& key, BSTEventSinkInventoryUpdateEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkInventoryUpdateEventPtrArray& arArray, BSTEventSinkInventoryUpdateEvent*& arValue, BSTEventSinkInventoryUpdateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkInventoryUpdateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkInventoryUpdateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8533,11 +8533,11 @@ struct BSTEventSinkInventoryUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkInventoryUpdateEventPtrArray& array, BSTEventSinkInventoryUpdateEvent*& key)
+bool IsInArray(BSTEventSinkInventoryUpdateEventPtrArray& arArray, BSTEventSinkInventoryUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkInventoryUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkInventoryUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8560,11 +8560,11 @@ struct BSTEventSinkPipboyLightEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkPipboyLightEventPtrArray& array, BSTEventSinkPipboyLightEvent*& key, BSTEventSinkPipboyLightEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkPipboyLightEventPtrArray& arArray, BSTEventSinkPipboyLightEvent*& arValue, BSTEventSinkPipboyLightEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPipboyLightEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPipboyLightEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8582,11 +8582,11 @@ struct BSTEventSinkPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkPipboyLightEventPtrArray& array, BSTEventSinkPipboyLightEvent*& key)
+bool IsInArray(BSTEventSinkPipboyLightEventPtrArray& arArray, BSTEventSinkPipboyLightEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPipboyLightEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPipboyLightEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8609,11 +8609,11 @@ struct BSTEventSinkPlayerCommandTypeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkPlayerCommandTypeEventPtrArray& array, BSTEventSinkPlayerCommandTypeEvent*& key, BSTEventSinkPlayerCommandTypeEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkPlayerCommandTypeEventPtrArray& arArray, BSTEventSinkPlayerCommandTypeEvent*& arValue, BSTEventSinkPlayerCommandTypeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPlayerCommandTypeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPlayerCommandTypeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8631,11 +8631,11 @@ struct BSTEventSinkPlayerCommandTypeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkPlayerCommandTypeEventPtrArray& array, BSTEventSinkPlayerCommandTypeEvent*& key)
+bool IsInArray(BSTEventSinkPlayerCommandTypeEventPtrArray& arArray, BSTEventSinkPlayerCommandTypeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPlayerCommandTypeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPlayerCommandTypeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8663,7 +8663,7 @@ Manager* BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(void* storage, voi
 void BSTEventSource_HUDCommmandModeEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_HUDCommmandModeEvent(void* item)
+void BSTGlobalEvent_Notify_HUDCommmandModeEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
     if (manager == NULL)
@@ -8671,7 +8671,7 @@ void BSTGlobalEvent_Notify_HUDCommmandModeEvent(void* item)
         manager = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = manager;
     }
-    BSTEventSource_HUDCommmandModeEvent_Notify(manager->items, item);
+    BSTEventSource_HUDCommmandModeEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDCommmandModeEvent
 
@@ -8693,11 +8693,11 @@ Owner* BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ctor(Pool* pool, Part* part
 void BSTEventSource_HUDRolloverIsCrime_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_HUDRolloverIsCrime(Item* item)
+void BSTGlobalEvent_Notify_HUDRolloverIsCrime(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime)
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime = BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverIsCrime, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_HUDRolloverIsCrime_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime->part, item);
+    BSTEventSource_HUDRolloverIsCrime_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDRolloverIsCrime
 
@@ -8721,7 +8721,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(void* storage
 void BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;
     if (manager == NULL)
@@ -8729,7 +8729,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* 
         manager = BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
@@ -8751,11 +8751,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(Pool* pool, Part* p
 void BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent->part, item);
+    BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent
 
@@ -8779,7 +8779,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(void* storage,
 void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
     if (manager == NULL)
@@ -8787,7 +8787,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent(void* i
         manager = BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent
 
@@ -8809,11 +8809,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(Pool* pool, Part* pa
 void BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled->part, item);
+    BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled
 
@@ -8835,11 +8835,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(Pool* pool, Part* pa
 void BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent->part, item);
+    BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent
 
@@ -8863,7 +8863,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(void* storage, v
 void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
     if (manager == NULL)
@@ -8871,7 +8871,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent(void* ite
         manager = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent
 
@@ -8893,11 +8893,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(Pool* p
 void BSTEventSource_Notify_QuickContainerStateRequiresUpdate(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_HUDRolloverModel(Item* item)
+void BSTGlobalEvent_Notify_HUDRolloverModel(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_Notify_QuickContainerStateRequiresUpdate(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate->part, item);
+    BSTEventSource_Notify_QuickContainerStateRequiresUpdate(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDRolloverModel
 
@@ -8919,11 +8919,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(Pool* pool, Part*
 void BSTEventSource_BSTValueRequestEvent_RolloverSuppressedEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent = BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_RolloverSuppressedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_RolloverSuppressedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent->part, item);
+    BSTEventSource_BSTValueRequestEvent_RolloverSuppressedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent
 
@@ -8945,11 +8945,11 @@ Owner* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(Pool* pool, Part* p
 void BSTEventSource_HUDRolloverStateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_HUDRolloverStateEvent(Item* item)
+void BSTGlobalEvent_Notify_HUDRolloverStateEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_HUDRolloverStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent->part, item);
+    BSTEventSource_HUDRolloverStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDRolloverStateEvent
 
@@ -8973,7 +8973,7 @@ Manager* BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(void* storage, void* s
 void BSTEventSource_PipboyLightEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_PipboyLightEvent(void* item)
+void BSTGlobalEvent_Notify_PipboyLightEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
     if (manager == NULL)
@@ -8981,7 +8981,7 @@ void BSTGlobalEvent_Notify_PipboyLightEvent(void* item)
         manager = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = manager;
     }
-    BSTEventSource_PipboyLightEvent_Notify(manager->items, item);
+    BSTEventSource_PipboyLightEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PipboyLightEvent
 
@@ -9003,11 +9003,11 @@ Owner* BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(Pool* pool, Pa
 void BSTEventSource_PlayerActivatePickRefEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_PlayerActivatePickRefEvent(Item* item)
+void BSTGlobalEvent_Notify_PlayerActivatePickRefEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_PlayerActivatePickRefEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent->part, item);
+    BSTEventSource_PlayerActivatePickRefEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerActivatePickRefEvent
 
@@ -9029,11 +9029,11 @@ Owner* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(Pool* pool, Part
 void BSTEventSource_PlayerCrosshairModeEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_PlayerCrosshairModeEvent(Item* item)
+void BSTGlobalEvent_Notify_PlayerCrosshairModeEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_PlayerCrosshairModeEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->part, item);
+    BSTEventSource_PlayerCrosshairModeEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerCrosshairModeEvent
 
@@ -9057,7 +9057,7 @@ Manager* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(void* storage,
 void BSTEventSource_PickRefStateChangedEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent(void* item)
+void BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
     if (manager == NULL)
@@ -9065,7 +9065,7 @@ void BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent(void* item)
         manager = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = manager;
     }
-    BSTEventSource_PickRefStateChangedEvent_RegisterSink(manager->items, item);
+    BSTEventSource_PickRefStateChangedEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent
 
@@ -9089,7 +9089,7 @@ Manager* BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(void* storage, voi
 void BSTEventSource_InventoryUpdateEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_InventoryUpdateEvent(void* item)
+void BSTGlobalEvent_RegisterSink_InventoryUpdateEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
     if (manager == NULL)
@@ -9097,7 +9097,7 @@ void BSTGlobalEvent_RegisterSink_InventoryUpdateEvent(void* item)
         manager = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = manager;
     }
-    BSTEventSource_InventoryUpdateEvent_RegisterSink(manager->items, item);
+    BSTEventSource_InventoryUpdateEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_InventoryUpdateEvent
 
@@ -9885,12 +9885,12 @@ struct OptionalIdString {
 };
 
 // src: reasoned name (an optional's copy constructor, written out). Copies the value when the other one has it.
-OptionalIdString* BSTOptional_AutoLoadDoorRolloverData_ctor_HUDRolloverModel(OptionalIdString* optional, const OptionalIdString* other)
+OptionalIdString* BSTOptional_AutoLoadDoorRolloverData_ctor_HUDRolloverModel(OptionalIdString* optional, const OptionalIdString* arRHS)
 {
     optional->hasValue = false;
-    if (other->hasValue) {
-        optional->id = other->id;
-        BSFixedStringCS_ctor_2(&optional->string, &other->string);
+    if (arRHS->hasValue) {
+        optional->id = arRHS->id;
+        BSFixedStringCS_ctor_2(&optional->string, &arRHS->string);
         optional->hasValue = true;
     }
     return optional;
@@ -9909,11 +9909,11 @@ void BSFixedStringCS_ctor_2(OptionalCopiedF8* optional, const OptionalCopiedF8* 
 
 // src: reasoned name (one instance of an optional copy constructor template). Starts empty and copies the other
 // value when it holds one.
-OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional, const OptionalCopiedF8* other)
+OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional, const OptionalCopiedF8* arRHS)
 {
     optional->present = false;
-    if (other->present) {
-        BSFixedStringCS_ctor_2(optional, other);
+    if (arRHS->present) {
+        BSFixedStringCS_ctor_2(optional, arRHS);
         optional->present = true;
     }
     return optional;
@@ -13138,18 +13138,18 @@ extern "C" void BSFixedStringCS_dtor(void* self);
 
 // Assigns another optional string, building, replacing or clearing the value.
 // src: reasoned name
-OptionalString* BSTOptional_BGSLocalizedString_operator_assign(OptionalString* self, const OptionalString* other)
+OptionalString* BSTOptional_BGSLocalizedString_operator_assign(OptionalString* self, const OptionalString* arRHS)
 {
-    if (other == self)
+    if (arRHS == self)
         return self;
 
-    if (other->m_bHasValue)
+    if (arRHS->m_bHasValue)
     {
         if (self->m_bHasValue)
-            BSFixedStringCS_operator_assign(&self->m_pValue, &other->m_pValue);
+            BSFixedStringCS_operator_assign(&self->m_pValue, &arRHS->m_pValue);
         else
         {
-            BSFixedStringCS_ctor_2(&self->m_pValue, &other->m_pValue);
+            BSFixedStringCS_ctor_2(&self->m_pValue, &arRHS->m_pValue);
             self->m_bHasValue = true;
         }
     }
@@ -13216,12 +13216,12 @@ extern "C" char str_empty[];
 
 // Tells whether the holder's string equals the given text, ignoring case.
 // A null argument only matches a holder with no string.
-bool BSStringT_char_1_DynamicMemoryManagementPol_operator_eq(StringHolder* self, const char* other)
+bool BSStringT_char_1_DynamicMemoryManagementPol_operator_eq(StringHolder* self, const char* apString)
 {
     int diff = 0;
     const char* text = self->data ? self->data : str_empty;
-    if (other != NULL)
-        diff = _stricmp(text, other);
+    if (apString != NULL)
+        diff = _stricmp(text, apString);
     else
         diff = (self->data != NULL);
 

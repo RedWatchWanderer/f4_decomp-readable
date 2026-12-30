@@ -1142,8 +1142,8 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
     bool bResult = false;   // Q14: declared after the out flag is cleared (declared first, its zero register is stored there)
     if (apViewerRefr && apTargetRefr)
     {
-        NiPoint3 kStart = GetPositionWithNode(*apViewerRefr, asViewerNode);
-        NiPoint3 kEnd = GetPositionWithNode(*apTargetRefr, asTargetNode);
+        NiPoint3 startPosition = GetPositionWithNode(*apViewerRefr, asViewerNode);
+        NiPoint3 targetPosition = GetPositionWithNode(*apTargetRefr, asTargetNode);
         arbPickPerformed = true;
 
         bhkNPCollisionObject* pViewerCollision = bhkUtilFunctions::FindFirstCollisionObject(apViewerRefr->Get3D());
@@ -1155,8 +1155,8 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
         CFilter kPickFilter;
         kPickFilter.uiFilter = (kViewerFilter.GetSystemGroup() << 16) | 0x29;   // the viewer's system group, layer 41 (line of sight)
 
-        __declspec(align(16)) bhkPickData kPickData(kPickFilter, kStart, kEnd);
-        NiAVObject* pHit = tes_2->Pick(kPickData);
+        __declspec(align(16)) bhkPickData pickData(kPickFilter, startPosition, targetPosition);
+        NiAVObject* pHit = tes_2->Pick(pickData);
         TESObjectREFR* pHitRefr = TESObjectREFR::FindReferenceFor3D(pHit);
         if (pHitRefr == apTargetRefr)
         {
@@ -1167,9 +1167,9 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
             bhkNPCollisionObject* pHitCollision = bhkNPCollisionObject::GetbhkNPCollisionObject(pHit);
             if (pHitCollision)
             {
-                const CFilter kHitFilter = pHitCollision->GetCollisionFilterInfo();   // Q14: a named copy (read through the returned
+                const CFilter fltr = pHitCollision->GetCollisionFilterInfo();   // Q14: a named copy (read through the returned
                                                                                       // pointer, only the high word is loaded)
-                const unsigned int uiGroup = kHitFilter.GetSystemGroup();
+                const unsigned int uiGroup = fltr.GetSystemGroup();
                 bResult = uiGroup != 1 && uiGroup != 7;
             }
         }
@@ -1314,25 +1314,25 @@ namespace GameScript
 }
 
 // src: PC_PDB_2019 0x14135b850
-bool GameScript::CheckDetectionLOSValid(Actor* a_actor, TESObjectREFR* a_target, BSScript::IVirtualMachine* a_vm, uint32_t a_stackID)
+bool GameScript::CheckDetectionLOSValid(Actor* apViewer, TESObjectREFR* apTarget, BSScript::IVirtualMachine* apVM, uint32_t auiStackID)
 {
-    if (a_actor) {
-        if (a_target) {
-            Actor* targetActor = a_target->cFormType == 0x41 ? static_cast<Actor*>(a_target) : 0;
+    if (apViewer) {
+        if (apTarget) {
+            Actor* targetActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
             bool targetIsActor = targetActor != 0;
             if (!targetIsActor) {
-                if (a_actor != TESObjectREFR_pPlayerRefr) {
-                    a_vm->PostErrorToLogger("Non-player actors cannot request detection-based LOS to a non-actor", a_stackID, BSScript::ErrorLogger::kError);
+                if (apViewer != TESObjectREFR_pPlayerRefr) {
+                    apVM->PostErrorToLogger("Non-player actors cannot request detection-based LOS to a non-actor", auiStackID, BSScript::ErrorLogger::kError);
                 } else {
                     return true;
                 }
             }
             return targetIsActor;
         }
-        a_vm->PostErrorToLogger("Cannot check for detection LOS with a None target", a_stackID, BSScript::ErrorLogger::kError);
+        apVM->PostErrorToLogger("Cannot check for detection LOS with a None target", auiStackID, BSScript::ErrorLogger::kError);
         return false;
     }
-    a_vm->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for detection LOS from a None actor"), a_stackID, BSScript::ErrorLogger::kError);
+    apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for detection LOS from a None actor"), auiStackID, BSScript::ErrorLogger::kError);
     return false;
 }
 }   // namespace ns_GameScript_CheckDetectionLOSValid
@@ -1743,7 +1743,7 @@ struct Msg1 {
 };
 
 // src: PC_PDB_2019 0x14135bd00
-uint32_t LocalFn(Obj135bd00* self) {
+uint32_t LocalFn(Obj135bd00* aVM) {
     GameScript_ConverterLock.Lock();
     if (!converted) {
         const char* name = sVMTraceStatusOfQuest_uValue_str;
@@ -1756,18 +1756,18 @@ uint32_t LocalFn(Obj135bd00* self) {
                     TESForm* s = n;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable, &s);
-                    self->vfn1e8(&m, 0);
+                    aVM->vfn1e8(&m, 0);
                 } else {
                     TESForm* s = n;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable, &s);
-                    self->vfn1e8(&m, 2);
+                    aVM->vfn1e8(&m, 2);
                 }
             } else {
                 const char* s = name;
                 Msg1 m;
                 m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_vftable, &s);
-                self->vfn1e8(&m, 2);
+                aVM->vfn1e8(&m, 2);
             }
         }
     }
@@ -2194,7 +2194,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -2204,7 +2204,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2215,11 +2215,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -2333,7 +2333,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x4 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -2343,7 +2343,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x4, &tp.ptr)) {
+            if (arVM->ResolveType(0x4, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2354,11 +2354,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x4, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x4, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -2697,13 +2697,13 @@ void BGSGameScriptUtils_lambda_d889a3e5_operator_call(FormatScriptMessageLambda*
         }
     }
 
-    char messageBuffer[260];
-    strncpy_s(messageBuffer, sizeof(messageBuffer), self->message, 259);
-    messageBuffer[259] = '\0';
+    char errorBuffer[260];
+    strncpy_s(errorBuffer, sizeof(errorBuffer), self->message, 259);
+    errorBuffer[259] = '\0';
 
-    BSStringT<char, 520, FixedLengthMemoryManagementPol> errorBuffer;
-    errorBuffer.SPrintF("%s: %s.", objectName.QString(), messageBuffer);
-    arMessage = errorBuffer.Get();
+    BSStringT<char, 520, FixedLengthMemoryManagementPol> messageBuffer;
+    messageBuffer.SPrintF("%s: %s.", objectName.QString(), errorBuffer);
+    arMessage = messageBuffer.Get();
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_d889a3e5_operator_call
 
@@ -2809,10 +2809,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint
 
@@ -2919,10 +2919,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint
 
@@ -3029,10 +3029,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_68
 
@@ -3139,10 +3139,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3
 
@@ -3249,10 +3249,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d
 
@@ -3359,10 +3359,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5
 

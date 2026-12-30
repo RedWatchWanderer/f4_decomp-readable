@@ -110,12 +110,12 @@ class hkbStateMachine : public hkbGenerator
 };
 
 // src: PC_PDB_2019 0x1417427e0
-void hkbBehaviorGraph::computeUniqueNodeIdsInternal(int& nextNodeId, hkArray<GlobalTransitionData*>& activeTransitionData)
+void hkbBehaviorGraph::computeUniqueNodeIdsInternal(int& nextIdInOut, hkArray<GlobalTransitionData*>& rootwardTransitionDatas)
 {
     if (getId() == 0) {
-        nextNodeId = hkMath::max2(nextNodeId, 1);
-        setId(static_cast<hkUint16>(nextNodeId));
-        ++nextNodeId;
+        nextIdInOut = hkMath::max2(nextIdInOut, 1);
+        setId(static_cast<hkUint16>(nextIdInOut));
+        ++nextIdInOut;
     }
 
     if (m_globalTransitionData.val() == 0) {
@@ -124,34 +124,34 @@ void hkbBehaviorGraph::computeUniqueNodeIdsInternal(int& nextNodeId, hkArray<Glo
 
     GlobalTransitionData* transitionData = m_globalTransitionData.val();
     if (transitionData->m_stateMachineByNodeId.getSize() == 0) {
-        activeTransitionData.pushBack(transitionData);
+        rootwardTransitionDatas.pushBack(transitionData);
     }
 
-    hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator> nodes;
-    hkbUtils::collectNodesLeafFirst(m_rootGenerator.val(), this, hkbUtils::SKIP_REFERENCED_BEHAVIORS, nodes);
-    const int numNodes = nodes.getSize();
+    hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator> nodeInfo;
+    hkbUtils::collectNodesLeafFirst(m_rootGenerator.val(), this, hkbUtils::SKIP_REFERENCED_BEHAVIORS, nodeInfo);
+    const int numNodes = nodeInfo.getSize();
     for (int i = 0; i < numNodes; ++i) {
-        hkbNode* node = nodes[i].m_node;
+        hkbNode* node = nodeInfo[i].m_node;
         if (node->getId() == 0) {
-            node->setId(static_cast<hkUint16>(nextNodeId));
-            ++nextNodeId;
+            node->setId(static_cast<hkUint16>(nextIdInOut));
+            ++nextIdInOut;
         }
 
         if (node->getType() == HKB_NODE_TYPE_STATE_MACHINE) {
-            for (int j = 0; j < activeTransitionData.getSize(); ++j) {
-                activeTransitionData[j]->m_stateMachineByNodeId.insert(node->getId(), static_cast<hkbStateMachine*>(node));
+            for (int j = 0; j < rootwardTransitionDatas.getSize(); ++j) {
+                rootwardTransitionDatas[j]->m_stateMachineByNodeId.insert(node->getId(), static_cast<hkbStateMachine*>(node));
             }
         } else if (node->getType() == HKB_NODE_TYPE_BEHAVIOR_REFERENCE) {
             hkbBehaviorGraph* referencedBehavior = static_cast<hkbBehaviorReferenceGenerator*>(node)->getBehavior();
             if (referencedBehavior != 0) {
-                referencedBehavior->computeUniqueNodeIdsInternal(nextNodeId, activeTransitionData);
+                referencedBehavior->computeUniqueNodeIdsInternal(nextIdInOut, rootwardTransitionDatas);
             }
         }
     }
 
     m_nextTransitionEffectId = 0xfc00;
-    const int dataIndex = activeTransitionData.indexOf(m_globalTransitionData.val());
+    const int dataIndex = rootwardTransitionDatas.indexOf(m_globalTransitionData.val());
     if (dataIndex != -1) {
-        activeTransitionData.removeAt(dataIndex);
+        rootwardTransitionDatas.removeAt(dataIndex);
     }
 }

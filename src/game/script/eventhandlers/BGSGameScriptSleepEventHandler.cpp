@@ -203,9 +203,9 @@ struct SleepEventHandler
 extern char str_sleep[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void SleepEventHandler::LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void SleepEventHandler::LoadGame(unsigned __int64 aSaveLoadInterface, unsigned __int64 aStorage, unsigned __int64 arDataValid)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, auiArg1, auiArg2, auiArg3, str_sleep, spVM);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, aSaveLoadInterface, aStorage, arDataValid, str_sleep, spVM);
 }
 }   // namespace ns_GameScript_SleepEventHandler_LoadGame
 
@@ -309,15 +309,15 @@ extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* a
 extern "C" void BSScript_ICachedErrorMessage_dtor(CachedError* cached);
 extern "C" void GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(BroadcastEventManager* part, const char* message, const char* name, uint64_t arg3, uint64_t arg4, void* arg5);
 
-void SleepEventHandler::DumpEventInformationToLog(void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger)
+void SleepEventHandler::DumpEventInformationToLog(void* apLinePrefix, uint64_t aObject, uint64_t aScriptName, void* arLogger)
 {
-    Local local;
-    local.message = 0;
-    local.unk48 = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&local, str_s_7, context, aScriptName);
+    Local indentedPrefix;
+    indentedPrefix.message = 0;
+    indentedPrefix.unk48 = 0;
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&indentedPrefix, str_s_7, apLinePrefix, aScriptName);
 
     CachedError cached;
-    void* contextCopy = context;
+    void* contextCopy = apLinePrefix;
     BSScript_ICachedErrorMessage_ctor(&cached);
     cached.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_vftable;
     cached.lambda.contextSlot = &contextCopy;
@@ -329,7 +329,7 @@ void SleepEventHandler::DumpEventInformationToLog(void* context, uint64_t aObjec
     str->~BSFixedString();
     BSScript_ICachedErrorMessage_dtor(&cached);
 
-    const char* message = local.message != 0 ? local.message : str_empty;
+    const char* message = indentedPrefix.message != 0 ? indentedPrefix.message : str_empty;
     GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&EventManager, message, str_sleep, aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_SleepEventHandler_DumpEventInformationToLog
@@ -447,11 +447,11 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call(const char** a_prefix, BSFixedString* a_out)
+void BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call(const char** a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sSleep Events:", *a_prefix);
-    *a_out = buffer.result ? buffer.result : "";
+    *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call
 
@@ -466,9 +466,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptSleepEventHandler_lambda_5fa6222b_operator_call(HandleOwner* owner, void** handle)
+bool BGSGameScriptSleepEventHandler_lambda_5fa6222b_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -482,10 +482,10 @@ namespace ns_BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call
@@ -672,7 +672,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -685,7 +685,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEv
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x40, typeInfo))
+            if (arVM->GetScriptObjectType(0x40, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -698,17 +698,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEv
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -719,9 +719,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEv
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -734,10 +734,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptSleepEventHandler_lambda_c1c1eb97_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptSleepEventHandler_lambda_c1c1eb97_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -754,10 +754,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptSleepEventHandler_lambda_c1c1eb97_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptSleepEventHandler_lambda_c1c1eb97_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -773,9 +773,9 @@ namespace ns_BGSGameScriptSleepEventHandler_lambda_6214797a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSGameScriptSleepEventHandler_lambda_6214797a_operator_call(void*, void** handle)
+bool BGSGameScriptSleepEventHandler_lambda_6214797a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptSleepEventHandler_lambda_6214797a_operator_call
@@ -791,9 +791,9 @@ struct GlobalManager
 
 extern GlobalManager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-bool BGSGameScriptSleepEventHandler_lambda_6214797a_helper_func_cdecl(void* a_item)
+bool BGSGameScriptSleepEventHandler_lambda_6214797a_helper_func_cdecl(void* aHandle)
 {
-    BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(a_item);
+    BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptSleepEventHandler_lambda_6214797a_helper_func_cdecl
@@ -893,7 +893,7 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
@@ -901,10 +901,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(
         shared = wrapper->node->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (arVM->slot_60(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->slot_38(0x40, akCObj);
+        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
     if (shared) {
@@ -931,14 +931,14 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void BSScript_ErrorLogger_PostError_lambda_4edbfa5e(void* logger, void* lambda, uint32_t severity)
+void BSScript_ErrorLogger_PostError_lambda_4edbfa5e(void* logger, void* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_vftable;
-    message.lambda = lambda;
+    message.lambda = aFunctorOrString;
     BSFixedString_ctor(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, aSeverity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -957,10 +957,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -1338,11 +1338,11 @@ struct Lambda54a6f70cFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda54a6f70cFuncImpl::_Delete_this(bool deallocate)
+void Lambda54a6f70cFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_54a6f70c
@@ -1388,11 +1388,11 @@ struct Lambdaea9bd934FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdaea9bd934FuncImpl::_Delete_this(bool deallocate)
+void Lambdaea9bd934FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ea9bd934
@@ -1642,9 +1642,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_ea9bd934(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_ea9bd934(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -1667,13 +1667,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_54a6f70c(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_54a6f70c(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_54a6f70c
 
@@ -1691,13 +1691,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_ea9bd934(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_ea9bd934(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ea9bd934
 

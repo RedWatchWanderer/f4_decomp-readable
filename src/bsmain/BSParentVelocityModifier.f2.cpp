@@ -82,9 +82,9 @@ struct BSParentVelocityModifier {
   NiPoint3 lastPosition, lastVelocity;
 };
 
-bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
-                   NiPSysData *particles) {
-  if (particles->m_usActive) {
+bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float afTime,
+                   NiPSysData *apData) {
+  if (apData->m_usActive) {
     NiNode *parent = self->emitter->m_pkParent;
     if (!parent) {
       self->methods->reset(self);
@@ -92,18 +92,18 @@ bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
     }
     if (self->lastPosition == NiPoint3_ZERO) {
       self->lastVelocity = NiPoint3_ZERO;
-      self->lastTime = time;
+      self->lastTime = afTime;
       self->lastPosition = parent->m_kWorld_m_Translate;
     }
-    unsigned count = particles->m_usActive;
+    unsigned count = apData->m_usActive;
     NiPoint3 position = parent->m_kWorld_m_Translate;
-    float elapsed = time - self->lastTime;
+    float elapsed = afTime - self->lastTime;
     if (elapsed != 0.0f) {
       NiPoint3 offset = (position - self->lastPosition) * self->scale;
       NiPoint3 velocity = offset / elapsed;
       NiPoint3 change = velocity - self->lastVelocity;
       if (!(change == NiPoint3_ZERO)) {
-        NiParticleInfo *particle = particles->m_pkParticleInfo;
+        NiParticleInfo *particle = apData->m_pkParticleInfo;
         while (count--) {
           particle->m_kVelocity = particle->m_kVelocity + change;
           ++particle;
@@ -112,7 +112,7 @@ bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
       self->lastVelocity = velocity;
     }
     self->deltaTime = elapsed;
-    self->lastTime = time;
+    self->lastTime = afTime;
     self->lastPosition = position;
   }
   return true;

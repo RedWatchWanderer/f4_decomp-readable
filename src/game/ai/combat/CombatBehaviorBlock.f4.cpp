@@ -3778,11 +3778,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* a_name, const AttackerTargetFunctionChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* apName, const AttackerTargetFunctionChanceExpression* arChance, TreeBuilder* apNode)
 {
 	AttackerTargetFunctionRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3800,11 +3800,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* 
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2
 
@@ -4206,7 +4206,7 @@ public:
 // src: PC_PDB_2019 0x1410f6c00
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase> > >::QInstance().uiDataSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -4215,7 +4215,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::LoadGame(
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextMelee();
-    reinterpret_cast<CombatBehaviorContextMelee*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextMelee*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

@@ -39,7 +39,7 @@ public:
 };
 
 // src: RTTI (virtual slot 1 of CachedErrorMessageImpl<lambda_7bc3597f...>; format "Object with save ID 0x%016I64X is missing, ...")
-void CachedErrorMessage::GetMessage(BSFixedString* out)
+void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -51,5 +51,5 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
         FormatTextBuffer(buffer, 0x400, str_Object_with_save_ID_0x_016I64X_is_missin_12, **capture);
         message = buffer;
     }
-    BSFixedString_operator_assign(out, &message);
+    BSFixedString_operator_assign(arMessage, &message);
 }

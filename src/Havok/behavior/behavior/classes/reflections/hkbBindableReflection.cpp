@@ -26,11 +26,11 @@ public:
 };
 
 // src: STRING "!hkbBindable" (type registry entry: runs the constructor for an object that was loaded from a file)
-void finishLoadedObjecthkbBindable(void* object, int finishing)
+void finishLoadedObjecthkbBindable(void* p, int finishing)
 {
     hkFinishLoadedObjectFlag flag;
     flag.m_finishing = finishing;
-    new (object) hkbBindable(flag);
+    new (p) hkbBindable(flag);
 }
 
 // @f4 0x141a789b0
@@ -43,9 +43,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBindable(Object* apArg1)
+void cleanupLoadedObjecthkbBindable(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 
 // @f4 0x141a789c0

@@ -126,14 +126,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&lock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_InitRagdollFunctor_operator_call(context, &spGraphA.begin()[index]);
+            result = RagdollSystemUtils_InitRagdollFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor
@@ -182,14 +182,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&lock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(context, &spGraphA.begin()[index]);
+            result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor

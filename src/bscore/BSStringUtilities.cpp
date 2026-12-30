@@ -5,9 +5,9 @@
 #include "MemoryManager.h"
 
 // @f4 0x141b13b50
-bool BSStringUtilities_IsWhitespace(char character)
+bool BSStringUtilities_IsWhitespace(char acTestChar)
 {
-    switch (character)
+    switch (acTestChar)
     {
     case '\t':
     case '\n':
@@ -21,18 +21,18 @@ bool BSStringUtilities_IsWhitespace(char character)
 
 // @f4 0x141b13b80
 // True when the text is null, empty or only spaces, tabs and line breaks.
-bool BSStringUtilities_IsWhitespaceString(const char* text)
+bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
 {
     bool blank = true;
     while (blank)
     {
-        if (!text || !*text)
+        if (!apcTestString || !*apcTestString)
         {
             break;
         }
-        char c = *text;
+        char c = *apcTestString;
         blank = c == ' ' || c == '\t' || c == '\n' || c == '\r';
-        ++text;
+        ++apcTestString;
     }
     return blank;
 }
@@ -41,17 +41,17 @@ bool BSStringUtilities_IsWhitespaceString(const char* text)
 // Checks that a string is a plain number: digits, at most one decimal point,
 // and an optional leading minus sign.
 // src: reasoned name
-bool IsValidNumberString(const char* text)
+bool IsValidNumberString(const char* apTestString)
 {
     bool valid = true;
     bool seenDot = false;
     bool allowSign = true;
 
     while (valid) {
-        if (text == NULL || *text == '\0')
+        if (apTestString == NULL || *apTestString == '\0')
             break;
 
-        char c = *text;
+        char c = *apTestString;
         if (c == '.') {
             valid = !seenDot;
             seenDot = true;
@@ -59,7 +59,7 @@ bool IsValidNumberString(const char* text)
             valid = (c >= '0' && c <= '9') || (allowSign && c == '-');
         }
 
-        ++text;
+        ++apTestString;
         allowSign = false;
     }
 
@@ -68,18 +68,18 @@ bool IsValidNumberString(const char* text)
 
 // @f4 0x141b13c20
 // Removes trailing whitespace from a null-terminated string in place.
-char* BSStringUtilities_Rstrip(char* text)
+char* BSStringUtilities_Rstrip(char* apString)
 {
-    size_t length = strlen(text);
+    size_t length = strlen(apString);
     while (length >= 1)
     {
-        char c = text[length - 1];
+        char c = apString[length - 1];
         if (c != ' ' && c != '\t' && c != '\n' && c != '\r')
             break;
         --length;
     }
-    text[length] = 0;
-    return text;
+    apString[length] = 0;
+    return apString;
 }
 
 // @f4 0x141b13c80
@@ -115,15 +115,15 @@ char* BSStringUtilities::Strip(char* apString)
 
 // @f4 0x141b13cf0
 // src: reasoned name; finds inclusive bounds after trimming ASCII whitespace.
-bool FindTrimmedStringBounds(const char* text, size_t* first, size_t* last)
+bool FindTrimmedStringBounds(const char* apString, size_t* aruiStart, size_t* aruiEnd)
 {
     bool found = false;
-    if (text) {
-        size_t length = strlen(text);
+    if (apString) {
+        size_t length = strlen(apString);
         size_t end = 0;
         size_t begin = length;
         for (size_t index = 0; index < length; ++index) {
-            switch (text[index]) {
+            switch (apString[index]) {
             case '\t':
             case '\n':
             case '\r':
@@ -136,8 +136,8 @@ bool FindTrimmedStringBounds(const char* text, size_t* first, size_t* last)
             }
         }
         if (begin <= end && begin < length) {
-            *first = begin;
-            *last = end;
+            *aruiStart = begin;
+            *aruiEnd = end;
             found = true;
         }
     }

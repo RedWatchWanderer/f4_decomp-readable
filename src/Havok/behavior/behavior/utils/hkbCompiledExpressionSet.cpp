@@ -939,13 +939,13 @@ struct hkStringBuf
     uint32_t m_string_m_size;
 };
 
-bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* self, const hkStringBuf& data, int32_t index)
+bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* self, const hkStringBuf& expression, int32_t index)
 {
-    int32_t limit = (int32_t)data.m_string_m_size - 2;
+    int32_t limit = (int32_t)expression.m_string_m_size - 2;
     if (index > limit)
         return false;
 
-    uint8_t ch = data.m_string_m_data[index];
+    uint8_t ch = expression.m_string_m_data[index];
     uint8_t bytes[2];
     bytes[1] = 0;
     bytes[0] = ch;
@@ -1565,14 +1565,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1589,14 +1589,14 @@ struct PtrArray {
 
 void hkArrayUtil_reserveMore(void* lock, PtrArray* array, int32_t itemSize);
 
-void hkArrayBase_hkbCompiledExpressionSet_Token_pushBack(PtrArray* array, void* lock, void** value)
+void hkArrayBase_hkbCompiledExpressionSet_Token_pushBack(PtrArray* array, void* alloc, void** t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 8);
+        hkArrayUtil_reserveMore(alloc, array, 8);
 
     void** slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *t;
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack
@@ -1889,14 +1889,14 @@ struct EntryArray {
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
 
-void hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* value)
+void hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *e;
     ++array->size;
 }
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack

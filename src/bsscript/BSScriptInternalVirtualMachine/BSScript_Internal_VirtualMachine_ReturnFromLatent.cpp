@@ -779,19 +779,19 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
             else
             {
                 AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
-                char stext[1024];
-                BSsprintf(stext, 1024, str_Received_a_latent_return_for_stack_u_but, auiStackID);
                 char serrorText[1024];
-                FormatError(kstack, stext, ErrorLogger::ERR_ERROR, serrorText, 1024);
-                rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
+                BSsprintf(serrorText, 1024, str_Received_a_latent_return_for_stack_u_but, auiStackID);
+                char stext[1024];
+                FormatError(kstack, serrorText, ErrorLogger::ERR_ERROR, stext, 1024);
+                rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
             }
         }
         else
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
-            char stext[1024];
-            BSsprintf(stext, 1024, str_error_Received_a_latent_return_for_stack, auiStackID);
-            rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
+            char serrorText[1024];
+            BSsprintf(serrorText, 1024, str_error_Received_a_latent_return_for_stack, auiStackID);
+            rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
         }
     }
 }

@@ -418,15 +418,15 @@ public:
 void NiPSysData_RemoveParticle(BSStripPSysData* self, uint16_t index);
 
 // Removes the strip particle at index, reusing the last slot.
-void BSStripPSysData_RemoveParticle(BSStripPSysData* self, uint16_t index) {
-    if (self->particles[index].usPointCount > 1)
+void BSStripPSysData_RemoveParticle(BSStripPSysData* self, uint16_t ausParticle) {
+    if (self->particles[ausParticle].usPointCount > 1)
         return;
     uint16_t last = self->particleCount - 1;
-    NiPSysData_RemoveParticle(self, index);
-    if (index == last)
+    NiPSysData_RemoveParticle(self, ausParticle);
+    if (ausParticle == last)
         return;
-    StripData tmp = self->particles[index];
-    self->particles[index] = self->particles[last];
+    StripData tmp = self->particles[ausParticle];
+    self->particles[ausParticle] = self->particles[last];
     self->particles[last] = tmp;
 }
 }   // namespace ns_BSStripPSysData_RemoveParticle
@@ -477,9 +477,9 @@ struct BSStripPSysData {
 };
 
 // src: reasoned; the 16-bit count of entry i. Name unknown.
-unsigned short BSStripPSysData::GetPointCount(unsigned short i) const
+unsigned short BSStripPSysData::GetPointCount(unsigned short ausParticle) const
 {
-    return pStripList[i].count;
+    return pStripList[ausParticle].count;
 }
 }   // namespace ns_BSStripPSysData_GetPointCount
 
@@ -563,9 +563,9 @@ struct BSStripPSysData {
 };
 
 // src: reasoned; the +0x1c float of entry i. Name unknown.
-float BSStripPSysData::GetPointLastUpdateTime(unsigned short i) const
+float BSStripPSysData::GetPointLastUpdateTime(unsigned short ausParticle) const
 {
-    return pStripList[i].fLastTime;
+    return pStripList[ausParticle].fLastTime;
 }
 }   // namespace ns_BSStripPSysData_GetPointLastUpdateTime
 
@@ -587,9 +587,9 @@ struct BSStripPSysData {
 };
 
 // src: reasoned; address of item j of entry i. Name unknown.
-NiPoint3* BSStripPSysData::GetPointPoint(unsigned short i, unsigned short j) const
+NiPoint3* BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsigned short ausPoint) const
 {
-    return &pStripList[i].pPointList[j];
+    return &pStripList[ausParticle].pPointList[ausPoint];
 }
 }   // namespace ns_BSStripPSysData_GetPointPoint
 
@@ -610,10 +610,10 @@ struct StripData
 	unsigned __int64 a0[1];
 };
 
-unsigned __int64 BSStripPSysData::GetPointVelocity(unsigned short auiArg1, unsigned short auiArg2)
+unsigned __int64 BSStripPSysData::GetPointVelocity(unsigned short ausParticle, unsigned short ausPoint)
 {
 
-	return pStripList->a0[(unsigned __int64)((unsigned short)auiArg1) * 5] + (((unsigned __int64)((unsigned short)auiArg2) * 0xb8) + 0x90);
+	return pStripList->a0[(unsigned __int64)((unsigned short)ausParticle) * 5] + (((unsigned __int64)((unsigned short)ausPoint) * 0xb8) + 0x90);
 }
 }   // namespace ns_BSStripPSysData_GetPointVelocity
 
@@ -648,12 +648,12 @@ struct BSStripPSysData
     float GetPointSize(uint16_t firstIndex, uint16_t secondIndex);
 };
 
-float BSStripPSysData::GetPointSize(uint16_t firstIndex, uint16_t secondIndex)
+float BSStripPSysData::GetPointSize(uint16_t ausParticle, uint16_t ausPoint)
 {
-    uint64_t groupIndex = firstIndex;
+    uint64_t groupIndex = ausParticle;
     groupIndex *= 5;
     Element* element = pStripList[groupIndex];
-    return element[secondIndex].value;
+    return element[ausPoint].value;
 }
 }   // namespace ns_BSStripPSysData_GetPointSize
 
@@ -693,10 +693,10 @@ struct StripData
 	unsigned __int64 a0[1];
 };
 
-unsigned __int64 BSStripPSysData::GetPointVerts(unsigned short auiArg1, unsigned short auiArg2)
+unsigned __int64 BSStripPSysData::GetPointVerts(unsigned short ausParticle, unsigned short ausPoint)
 {
 
-	return pStripList->a0[(unsigned __int64)((unsigned short)auiArg1) * 5] + (((unsigned __int64)((unsigned short)auiArg2) * 0xb8) + 0xc);
+	return pStripList->a0[(unsigned __int64)((unsigned short)ausParticle) * 5] + (((unsigned __int64)((unsigned short)ausPoint) * 0xb8) + 0xc);
 }
 }   // namespace ns_BSStripPSysData_GetPointVerts
 

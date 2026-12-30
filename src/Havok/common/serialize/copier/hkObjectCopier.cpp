@@ -76,9 +76,9 @@ public:
     int writeRaw(const void* buf, int nbytes);
 };
 
-int writeZeros(hkOArchive& ar, int size, hkArray<hkUint8>& buf) {
-    buf.setSize(size, 0);
-    return ar.writeRaw(buf.begin(), size);
+int writeZeros(hkOArchive& oa, int numZeros, hkArray<hkUint8>& zeroArray) {
+    zeroArray.setSize(numZeros, 0);
+    return oa.writeRaw(zeroArray.begin(), numZeros);
 }
 }   // namespace ns_writeZeros
 
@@ -89,17 +89,17 @@ public:
     void writeArrayGeneric(const void* data, int elemSize, int count);
 };
 
-void writeUlongArray(hkOArchive& oa, int elemSize, int count, const hkUint64* ptrs) {
-    if (elemSize == 8) {
-        oa.writeArrayGeneric(ptrs, elemSize, count);
+void writeUlongArray(hkOArchive& oa, int elemsize, int nelem, const hkUint64* startAddress) {
+    if (elemsize == 8) {
+        oa.writeArrayGeneric(startAddress, elemsize, nelem);
         return;
     }
-    hkUint32* buf = hkAllocateStack<hkUint32>(count);
-    for (int i = 0; i < count; ++i) {
-        buf[i] = (hkUint32)ptrs[i];
+    hkUint32* buf = hkAllocateStack<hkUint32>(nelem);
+    for (int i = 0; i < nelem; ++i) {
+        buf[i] = (hkUint32)startAddress[i];
     }
-    oa.writeArrayGeneric(buf, elemSize, count);
-    hkDeallocateStack<hkUint32>(buf, count);
+    oa.writeArrayGeneric(buf, elemsize, nelem);
+    hkDeallocateStack<hkUint32>(buf, nelem);
 }
 }   // namespace ns_writeUlongArray
 
@@ -561,20 +561,20 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_RelArrayFixup_pushBack(Object* apArg1, void* apArg2, RelArrayFixup* apArg3)
+void hkArrayBase_RelArrayFixup_pushBack(Object* apArg1, void* alloc, RelArrayFixup* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x28);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = apArg3->m0;
-        sub->m8 = apArg3->m8;
-        sub->m10 = apArg3->m10;
-        sub->m18 = apArg3->m18;
-        sub->m20 = apArg3->m20;
+        sub->m0 = t->m0;
+        sub->m8 = t->m8;
+        sub->m10 = t->m10;
+        sub->m18 = t->m18;
+        sub->m20 = t->m20;
     }
     ++apArg1->m8;
 }
@@ -1216,7 +1216,7 @@ void* hkArrayUtil_reserveMore(void*, Object*, int);
 
 // src: PC_PDB_2019 names this hkArray<RelArrayFixup, hkContainerTempAllocator>::pushBack with RelArrayFixup in an
 // anonymous namespace, which does not bind, so the placeholder stays
-void hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack(Object* apArg1, RelArrayFixup* apArg2)
+void hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack(Object* apArg1, RelArrayFixup* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1225,11 +1225,11 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack(Object* apArg1, Rel
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = apArg2->m0;
-        sub->m8 = apArg2->m8;
-        sub->m10 = apArg2->m10;
-        sub->m18 = apArg2->m18;
-        sub->m20 = apArg2->m20;
+        sub->m0 = e->m0;
+        sub->m8 = e->m8;
+        sub->m10 = e->m10;
+        sub->m18 = e->m18;
+        sub->m20 = e->m20;
     }
     ++apArg1->m8;
 }

@@ -224,16 +224,16 @@ BaseFormComponent* GetComponentsTESObjectSTAT(TESForm* form, unsigned int compon
 
 // src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a movable static, or null.
-BaseFormComponent* GetComponentsMSTT(TESForm* form, unsigned int componentID)
+BaseFormComponent* GetComponentsMSTT(TESForm* apForm, unsigned int auiType)
 {
-    BGSMovableStatic* const item = static_cast<BGSMovableStatic*>(form);
+    BGSMovableStatic* const item = static_cast<BGSMovableStatic*>(apForm);
     BaseFormComponent* component;
-    if (componentID == COMPONENT_ID_CDOF)
+    if (auiType == COMPONENT_ID_CDOF)
         component = static_cast<BGSDestructibleObjectForm*>(item);
-    else if (componentID == COMPONENT_ID_CKWD)
+    else if (auiType == COMPONENT_ID_CKWD)
         component = static_cast<BGSKeywordForm*>(item);
     else
-        component = GetComponentsTESObjectSTAT(form, componentID);
+        component = GetComponentsTESObjectSTAT(apForm, auiType);
     return component;
 }
 }   // namespace ns_GetComponentsBGSMovableStatic

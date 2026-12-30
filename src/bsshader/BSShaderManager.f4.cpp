@@ -243,10 +243,10 @@ void BSShaderManager::Initialize()
     AllocationContext scope;
     scope.Enter(26);
     if (!BSShaderManager_bInitialized) {
-        char filename[260];
-        FormatTextBuffer(filename, sizeof(filename), "SHADERSFX/Shaders%03u.fxp", BSShaderManager_uiGlobalShaderVersion);
-        ShaderStream stream;
-        BSIStream_ctor_char(&stream, filename, 0, true);
+        char pcfilename[260];
+        FormatTextBuffer(pcfilename, sizeof(pcfilename), "SHADERSFX/Shaders%03u.fxp", BSShaderManager_uiGlobalShaderVersion);
+        ShaderStream inStream;
+        BSIStream_ctor_char(&inStream, pcfilename, 0, true);
         void* storage;
         storage = HeapAllocate(0x120);
         Assign(BSShaderManager_pspShader_9_m_pObject, storage ? BSBloodSplatterShader_ctor(storage) : 0);
@@ -272,30 +272,30 @@ void BSShaderManager::Initialize()
         Assign(BSShaderManager_pspShader_6_m_pObject, storage ? BSDFCompositeShader_ctor(storage) : 0);
         storage = HeapAllocate(0x128);
         Assign(BSShaderManager_pspShader_11_m_pObject, storage ? BSFaceCustomizationShader_ctor(storage) : 0);
-        BSShader_Load(BSShaderManager_pspShader_9_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_2_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_3_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_7_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader, &stream);
-        BSShader_Load(BSShaderManager_pspShader_8_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_1_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_10_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_4_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_5_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_6_m_pObject, &stream);
-        BSShader_Load(BSShaderManager_pspShader_11_m_pObject, &stream);
-        BSDFTiledLighting_InitSDM(&stream);
-        BSDFDecals_Compute_InitSDM(&stream);
-        BSMeshCombinerComputeShader_InitSDM(&stream);
+        BSShader_Load(BSShaderManager_pspShader_9_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_2_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_3_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_7_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_8_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_1_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_10_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_4_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_5_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_6_m_pObject, &inStream);
+        BSShader_Load(BSShaderManager_pspShader_11_m_pObject, &inStream);
+        BSDFTiledLighting_InitSDM(&inStream);
+        BSDFDecals_Compute_InitSDM(&inStream);
+        BSMeshCombinerComputeShader_InitSDM(&inStream);
         AllocationContext shaderContext;
         shaderContext.Enter(31);
-        BSImagespaceShader_pLoadStream = &stream;
+        BSImagespaceShader_pLoadStream = &inStream;
         storage = HeapAllocate(0x1b8);
         ImageSpaceManager_pInstance = storage ? ImageSpaceManager_ctor(storage) : 0;
         shaderContext.Leave();
-        BSGraphics_Renderer_LoadZPrePassShader(&BSGraphics_gRenderer, &stream);
-        BSDismemberCompute_InitSDM(&stream);
-        BSSkinnedDecalCompute_InitSDM(&stream);
+        BSGraphics_Renderer_LoadZPrePassShader(&BSGraphics_gRenderer, &inStream);
+        BSDismemberCompute_InitSDM(&inStream);
+        BSSkinnedDecalCompute_InitSDM(&inStream);
         BSShaderManager_RegisterStreamables();
         ImageSpaceManager_pInstance->effects->fxaa->enabled = _stricmp(sAntiAliasing_uValue_str, "fxaa") == 0;
         BSGraphics_gState_TaaState = _stricmp(sAntiAliasing_uValue_str, "taa") == 0;
@@ -303,7 +303,7 @@ void BSShaderManager::Initialize()
         BSShadowLight_uiPrimaryResolution = iShadowMapResolution_uValue_str;
         BSShaderManager_St_ScreenSpaceReflectionsEnabled = bScreenSpaceReflections_uValue_str;
         BSShaderManager_St_ScreenSpaceSubsurfaceScatteringEnabled = bScreenSpaceSubsurfaceScattering_uValue_str;
-        BSIStream_dtor(&stream);
+        BSIStream_dtor(&inStream);
     }
     for (unsigned index = 0; index < 39; ++index) BSShaderAccumulator_pFinishAccumulatingFunc[index] = 0;
     for (unsigned index = 0; index < 39; ++index) BSShaderAccumulator_pRegisterObjectFunc[index] = BSShaderAccumulator_RegisterObject_Standard;
@@ -368,13 +368,13 @@ void BSShaderManager::Initialize()
     } else {
         textures = 0;
     }
-    char path[260];
-    strcpy_s(path, sizeof(path), "Data\\Textures\\Effects\\TestMeatcapGore01_d.dds");
-    textures->SetTextureFilename(0, path);
-    strcpy_s(path, sizeof(path), "Data\\Textures\\Effects\\TestMeatcapGore01_n.dds");
-    textures->SetTextureFilename(1, path);
-    strcpy_s(path, sizeof(path), "Data\\Textures\\Effects\\TestMeatcapGore01_h.dds");
-    textures->SetTextureFilename(3, path);
+    char pfullfilename[260];
+    strcpy_s(pfullfilename, sizeof(pfullfilename), "Data\\Textures\\Effects\\TestMeatcapGore01_d.dds");
+    textures->SetTextureFilename(0, pfullfilename);
+    strcpy_s(pfullfilename, sizeof(pfullfilename), "Data\\Textures\\Effects\\TestMeatcapGore01_n.dds");
+    textures->SetTextureFilename(1, pfullfilename);
+    strcpy_s(pfullfilename, sizeof(pfullfilename), "Data\\Textures\\Effects\\TestMeatcapGore01_h.dds");
+    textures->SetTextureFilename(3, pfullfilename);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&BSShaderManager_DismembermentTextureArray);
     uint32_t index = BSShaderManager_DismembermentTextureArray_iSize.AddUninitialized(allocator, BSShaderManager_DismembermentTextureArray.capacity, sizeof(BSShaderTextureSet*));
     if (index != (uint32_t)-1) {

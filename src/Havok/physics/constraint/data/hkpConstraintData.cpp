@@ -74,7 +74,7 @@ public:
     virtual void setBodyToNotify(int bodyIdx);
 };
 
-void hkpConstraintData::setBodyToNotify(int bodyIdx) {
+void hkpConstraintData::setBodyToNotify(int breachImpulse) {
 }
 }   // namespace ns_hkpConstraintData_setBreachImpulse
 
@@ -771,11 +771,11 @@ struct hkpConstraintInfo
     uint32_t m_numSolverElemTemps;
 };
 
-void hkp3dAngConstraintAtom_addToConstraintInfo(const hkp3dAngConstraintAtom* unused, hkpConstraintInfo& counters)
+void hkp3dAngConstraintAtom_addToConstraintInfo(const hkp3dAngConstraintAtom* unused, hkpConstraintInfo& infoOut)
 {
-    counters.m_sizeOfSchemas += 0x30;
-    counters.m_numSolverResults += 3;
-    counters.m_numSolverElemTemps += 3;
+    infoOut.m_sizeOfSchemas += 0x30;
+    infoOut.m_numSolverResults += 3;
+    infoOut.m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo
 
@@ -869,11 +869,11 @@ public:
     void addToConstraintInfo(hkpConstraintInfo& apInfo) const;
 };
 
-void hkpAngMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& apInfo) const
+void hkpAngMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
-    apInfo.m_uiMaxSchemaSize += 0x40;
-    apInfo.m_uiSchemaSize += 2;
-    apInfo.m_uiNumSolverResults += 2;
+    infoOut.m_uiMaxSchemaSize += 0x40;
+    infoOut.m_uiSchemaSize += 2;
+    infoOut.m_uiNumSolverResults += 2;
 }
 }   // namespace ns_hkpAngMotorConstraintAtom_addToConstraintInfo
 
@@ -1006,11 +1006,11 @@ struct hkpConstraintInfo
     uint32_t m_numSolverElemTemps;
 };
 
-void hkpLinMotorConstraintAtom_addToConstraintInfo(const hkpLinMotorConstraintAtom* unused, hkpConstraintInfo& stats)
+void hkpLinMotorConstraintAtom_addToConstraintInfo(const hkpLinMotorConstraintAtom* unused, hkpConstraintInfo& infoOut)
 {
-    stats.m_sizeOfSchemas += 0x50;
-    stats.m_numSolverResults += 2;
-    stats.m_numSolverElemTemps += 2;
+    infoOut.m_sizeOfSchemas += 0x50;
+    infoOut.m_numSolverResults += 2;
+    infoOut.m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo
 
@@ -1056,11 +1056,11 @@ struct hkpRagdollMotorConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo& info) const;
 };
 
-void hkpRagdollMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info) const
+void hkpRagdollMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
-    info.m_sizeOfSchemas += 0xc0;
-    info.m_numSolverResults += 6;
-    info.m_numSolverElemTemps += 6;
+    infoOut.m_sizeOfSchemas += 0xc0;
+    infoOut.m_numSolverResults += 6;
+    infoOut.m_numSolverElemTemps += 6;
 }
 }   // namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo
 

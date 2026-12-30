@@ -67,11 +67,11 @@ extern void* TESRegionDataGrass_vftable[];
 void TESRegionData_ctor_2();
 unsigned __int64 TESRegionGrassObjectList_Copy(unsigned __int64, unsigned int);
 
-TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, Arg1* apArg1)
+TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, Arg1* aData)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataGrass_vftable;
-	unsigned __int64 copy = TESRegionGrassObjectList_Copy(apArg1->u10, 0);
+	unsigned __int64 copy = TESRegionGrassObjectList_Copy(aData->u10, 0);
 	apThis->pObjects = copy;
 	return apThis;
 }
@@ -95,14 +95,14 @@ struct TESRegionDataGrass {
     void* pObjects;
 };
 
-extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self, void* arg)
+extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self, void* aData)
 {
     TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataGrass_vftable;
-    void** vtbl = *reinterpret_cast<void***>(arg);
-    uint32_t type = reinterpret_cast<uint32_t(*)(void*)>(vtbl[3])(arg);
+    void** vtbl = *reinterpret_cast<void***>(aData);
+    uint32_t type = reinterpret_cast<uint32_t(*)(void*)>(vtbl[3])(aData);
     if (type == 6) {
-        self->pObjects = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x10), 0);
+        self->pObjects = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aData) + 0x10), 0);
         return self;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -200,10 +200,10 @@ struct TESRegionDataGrass
     virtual void BlendInto(void* source, int value);
 };
 
-TESRegionDataGrass* TESRegionDataGrass_Blend(TESRegionDataGrass* object, void* source)
+TESRegionDataGrass* TESRegionDataGrass_Blend(TESRegionDataGrass* object, void* apRegionData)
 {
     TESRegionDataGrass* result = object->Copy();
-    result->BlendInto(source, 2);
+    result->BlendInto(apRegionData, 2);
     return result;
 }
 }   // namespace ns_TESRegionDataGrass_Blend

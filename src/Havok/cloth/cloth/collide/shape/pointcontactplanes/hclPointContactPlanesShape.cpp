@@ -138,22 +138,22 @@ struct hclPointContactPlanesShape {
 
 void hclPointContactPlanesShape::getClosestPoint4(
 
-    const __m128* inMat,
-    const __m128* offset,
-    const uint16_t* idx,
-    __m128* outMat,
-    __m128* tmpMat,
-    __m128* outVec)
+    const __m128* localPos,
+    const __m128* particleRadii,
+    const uint16_t* particleIndices,
+    __m128* pointOnSurface,
+    __m128* normal,
+    __m128* signedDistance)
 {
-    tmpMat[0] = m_contactPlanes[idx[0]];
-    tmpMat[1] = m_contactPlanes[idx[1]];
-    tmpMat[2] = m_contactPlanes[idx[2]];
-    tmpMat[3] = m_contactPlanes[idx[3]];
+    normal[0] = m_contactPlanes[particleIndices[0]];
+    normal[1] = m_contactPlanes[particleIndices[1]];
+    normal[2] = m_contactPlanes[particleIndices[2]];
+    normal[3] = m_contactPlanes[particleIndices[3]];
 
-    __m128 m0 = _mm_mul_ps(inMat[0], tmpMat[0]);
-    __m128 m1 = _mm_mul_ps(inMat[1], tmpMat[1]);
-    __m128 m2 = _mm_mul_ps(inMat[2], tmpMat[2]);
-    __m128 m3 = _mm_mul_ps(inMat[3], tmpMat[3]);
+    __m128 m0 = _mm_mul_ps(localPos[0], normal[0]);
+    __m128 m1 = _mm_mul_ps(localPos[1], normal[1]);
+    __m128 m2 = _mm_mul_ps(localPos[2], normal[2]);
+    __m128 m3 = _mm_mul_ps(localPos[3], normal[3]);
 
     __m128 t0 = _mm_shuffle_ps(m0, m1, 0x44);
     __m128 t1 = _mm_shuffle_ps(m0, m1, 0xEE);
@@ -162,20 +162,20 @@ void hclPointContactPlanesShape::getClosestPoint4(
 
     __m128 sum = _mm_add_ps(_mm_shuffle_ps(t0, t2, 0xDD), _mm_shuffle_ps(t0, t2, 0x88));
     sum = _mm_add_ps(_mm_shuffle_ps(t1, t3, 0x88), sum);
-    *outVec = sum;
+    *signedDistance = sum;
 
-    __m128 w23 = _mm_unpacklo_ps(_mm_shuffle_ps(tmpMat[2], tmpMat[2], 0xFF), _mm_shuffle_ps(tmpMat[3], tmpMat[3], 0xFF));
-    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(tmpMat[0], tmpMat[0], 0xFF), _mm_shuffle_ps(tmpMat[1], tmpMat[1], 0xFF));
+    __m128 w23 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[2], normal[2], 0xFF), _mm_shuffle_ps(normal[3], normal[3], 0xFF));
+    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[0], normal[0], 0xFF), _mm_shuffle_ps(normal[1], normal[1], 0xFF));
     __m128 w = _mm_movelh_ps(w01, w23);
     __m128 r = _mm_add_ps(w, sum);
-    *outVec = r;
-    r = _mm_add_ps(*offset, r);
-    *outVec = r;
+    *signedDistance = r;
+    r = _mm_add_ps(*particleRadii, r);
+    *signedDistance = r;
 
-    outMat[0] = _mm_sub_ps(inMat[0], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0x00), tmpMat[0]));
-    outMat[1] = _mm_sub_ps(inMat[1], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0x55), tmpMat[1]));
-    outMat[2] = _mm_sub_ps(inMat[2], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0xAA), tmpMat[2]));
-    outMat[3] = _mm_sub_ps(inMat[3], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0xFF), tmpMat[3]));
+    pointOnSurface[0] = _mm_sub_ps(localPos[0], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x00), normal[0]));
+    pointOnSurface[1] = _mm_sub_ps(localPos[1], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x55), normal[1]));
+    pointOnSurface[2] = _mm_sub_ps(localPos[2], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xAA), normal[2]));
+    pointOnSurface[3] = _mm_sub_ps(localPos[3], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xFF), normal[3]));
 }
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4
 
@@ -188,22 +188,22 @@ struct hclPointContactPlanesShape {
 
 void hclPointContactPlanesShape_getClosestPoint4Virtual(
     const hclPointContactPlanesShape* obj,
-    const __m128* inMat,
-    const __m128* offset,
-    const uint16_t* idx,
-    __m128* outMat,
-    __m128* tmpMat,
-    __m128* outVec)
+    const __m128* localPos,
+    const __m128* particleRadii,
+    const uint16_t* particleIndices,
+    __m128* pointOnSurface,
+    __m128* normal,
+    __m128* signedDistance)
 {
-    tmpMat[0] = obj->m_contactPlanes[idx[0]];
-    tmpMat[1] = obj->m_contactPlanes[idx[1]];
-    tmpMat[2] = obj->m_contactPlanes[idx[2]];
-    tmpMat[3] = obj->m_contactPlanes[idx[3]];
+    normal[0] = obj->m_contactPlanes[particleIndices[0]];
+    normal[1] = obj->m_contactPlanes[particleIndices[1]];
+    normal[2] = obj->m_contactPlanes[particleIndices[2]];
+    normal[3] = obj->m_contactPlanes[particleIndices[3]];
 
-    __m128 m0 = _mm_mul_ps(inMat[0], tmpMat[0]);
-    __m128 m1 = _mm_mul_ps(inMat[1], tmpMat[1]);
-    __m128 m2 = _mm_mul_ps(inMat[2], tmpMat[2]);
-    __m128 m3 = _mm_mul_ps(inMat[3], tmpMat[3]);
+    __m128 m0 = _mm_mul_ps(localPos[0], normal[0]);
+    __m128 m1 = _mm_mul_ps(localPos[1], normal[1]);
+    __m128 m2 = _mm_mul_ps(localPos[2], normal[2]);
+    __m128 m3 = _mm_mul_ps(localPos[3], normal[3]);
 
     __m128 t0 = _mm_shuffle_ps(m0, m1, 0x44);
     __m128 t1 = _mm_shuffle_ps(m0, m1, 0xEE);
@@ -212,20 +212,20 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
 
     __m128 sum = _mm_add_ps(_mm_shuffle_ps(t0, t2, 0xDD), _mm_shuffle_ps(t0, t2, 0x88));
     sum = _mm_add_ps(_mm_shuffle_ps(t1, t3, 0x88), sum);
-    *outVec = sum;
+    *signedDistance = sum;
 
-    __m128 w23 = _mm_unpacklo_ps(_mm_shuffle_ps(tmpMat[2], tmpMat[2], 0xFF), _mm_shuffle_ps(tmpMat[3], tmpMat[3], 0xFF));
-    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(tmpMat[0], tmpMat[0], 0xFF), _mm_shuffle_ps(tmpMat[1], tmpMat[1], 0xFF));
+    __m128 w23 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[2], normal[2], 0xFF), _mm_shuffle_ps(normal[3], normal[3], 0xFF));
+    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[0], normal[0], 0xFF), _mm_shuffle_ps(normal[1], normal[1], 0xFF));
     __m128 w = _mm_movelh_ps(w01, w23);
     __m128 r = _mm_add_ps(w, sum);
-    *outVec = r;
-    r = _mm_add_ps(*offset, r);
-    *outVec = r;
+    *signedDistance = r;
+    r = _mm_add_ps(*particleRadii, r);
+    *signedDistance = r;
 
-    outMat[0] = _mm_sub_ps(inMat[0], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0x00), tmpMat[0]));
-    outMat[1] = _mm_sub_ps(inMat[1], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0x55), tmpMat[1]));
-    outMat[2] = _mm_sub_ps(inMat[2], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0xAA), tmpMat[2]));
-    outMat[3] = _mm_sub_ps(inMat[3], _mm_mul_ps(_mm_shuffle_ps(outVec[0], outVec[0], 0xFF), tmpMat[3]));
+    pointOnSurface[0] = _mm_sub_ps(localPos[0], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x00), normal[0]));
+    pointOnSurface[1] = _mm_sub_ps(localPos[1], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x55), normal[1]));
+    pointOnSurface[2] = _mm_sub_ps(localPos[2], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xAA), normal[2]));
+    pointOnSurface[3] = _mm_sub_ps(localPos[3], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xFF), normal[3]));
 }
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual
 

@@ -494,9 +494,9 @@ public:
 typedef BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64> PathingManager;
 typedef AutoRegisterCreator<PathingRequestClosePoint, PathingManager> ClosePointCreator;
 
-ClosePointCreator* AutoRegisterCreator_ctor_PathingRequestClosePoint(ClosePointCreator* creator, const uint32_t& type)
+ClosePointCreator* AutoRegisterCreator_ctor_PathingRequestClosePoint(ClosePointCreator* creator, const uint32_t& arIdentifier)
 {
-    creator->ClosePointCreator::AutoRegisterCreator(type);
+    creator->ClosePointCreator::AutoRegisterCreator(arIdentifier);
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestClosePoint
@@ -575,19 +575,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosePoint;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosePoint;
@@ -611,9 +611,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {

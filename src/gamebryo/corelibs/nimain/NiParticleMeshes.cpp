@@ -430,9 +430,9 @@ struct NiParticleMeshes {
 };
 
 // src: reasoned; forwards both arguments to slot 57 of the inner target. Name unknown.
-void* NiParticleMeshes_OnVisible(const NiParticleMeshes* object, void* a, void* b)
+void* NiParticleMeshes_OnVisible(const NiParticleMeshes* object, void* kCuller, void* b)
 {
-    return object->m_spModelData->target->Slot57(a, b);
+    return object->m_spModelData->target->Slot57(kCuller, b);
 }
 }   // namespace ns_NiParticleMeshes_OnVisible
 

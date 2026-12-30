@@ -2240,33 +2240,33 @@ extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 void hkGeometryProcessing::subdivideGeometry(hkGeometry& geometry)
 {
     using hkGeometryProcessingInternals::HashedEdgeValue;
-    HashTable<HashedEdgeValue> edges(geometry.m_triangles.getSize());
+    HashTable<HashedEdgeValue> edgeVertexHash(geometry.m_triangles.getSize());
     const int numTriangles = geometry.m_triangles.getSize();
     for (int i = 0; i < numTriangles; ++i) {
         hkGeometry::Triangle* children = geometry.m_triangles.expandBy(3);
         hkGeometry::Triangle& triangle = geometry.m_triangles[i];
-        int midpoints[3] = {-1, -1, -1};
-        const int vertices[3] = {triangle.m_a, triangle.m_b, triangle.m_c};
+        int nv[3] = {-1, -1, -1};
+        const int ov[3] = {triangle.m_a, triangle.m_b, triangle.m_c};
         for (int current = 0, previous = 2; current < 3; previous = current++) {
-            HashedEdgeValue key(vertices[previous], vertices[current]);
-            const int hash = key.getHash();
-            HashedEdgeValue* edge = edges.find(hash, key);
+            HashedEdgeValue ev(ov[previous], ov[current]);
+            const int hash = ev.getHash();
+            HashedEdgeValue* edge = edgeVertexHash.find(hash, ev);
             if (!edge) {
-                key.m_vertex = geometry.m_vertices.getSize();
+                ev.m_vertex = geometry.m_vertices.getSize();
                 hkVector4 midpoint;
-                midpoint.setInterpolate(geometry.m_vertices[key.m_a], geometry.m_vertices[key.m_b],
+                midpoint.setInterpolate(geometry.m_vertices[ev.m_a], geometry.m_vertices[ev.m_b],
                                         hkSimdReal::convert(g_vectorfConstants_18_m128_f32_0));
                 geometry.m_vertices.pushBack(midpoint);
-                edge = edges.insert(hash, key);
+                edge = edgeVertexHash.insert(hash, ev);
             }
-            midpoints[previous] = edge->m_vertex;
+            nv[previous] = edge->m_vertex;
         }
-        children[0].set(vertices[0], midpoints[0], midpoints[2], triangle.m_material);
-        children[1].set(vertices[1], midpoints[1], midpoints[0], triangle.m_material);
-        children[2].set(vertices[2], midpoints[2], midpoints[1], triangle.m_material);
-        triangle.m_a = midpoints[0];
-        triangle.m_b = midpoints[1];
-        triangle.m_c = midpoints[2];
+        children[0].set(ov[0], nv[0], nv[2], triangle.m_material);
+        children[1].set(ov[1], nv[1], nv[0], triangle.m_material);
+        children[2].set(ov[2], nv[2], nv[1], triangle.m_material);
+        triangle.m_a = nv[0];
+        triangle.m_b = nv[1];
+        triangle.m_c = nv[2];
     }
 }
 }   // namespace ns_hkGeometryProcessing_subdivideGeometry
@@ -2398,8 +2398,8 @@ void hkGeometryProcessing::laplacianSmoothing(hkGeometry &geometry,
   hkSimdFloat32 blend = hkSimdFloat32::fromFloat(factor);
 
   for (int n = 0; n < iterations; ++n) {
-    for (Mesh::EdgeIterator it = mesh.getEdgeIterator(); it; ++it) {
-      const hkgpIndexedMeshDefinitions::Edge &edge = it.m_edge;
+    for (Mesh::EdgeIterator ei = mesh.getEdgeIterator(); ei; ++ei) {
+      const hkgpIndexedMeshDefinitions::Edge &edge = ei.m_edge;
       vertices[edge.start()->m_index].add(geometry.m_vertices[edge.end()->m_index]);
       ++counts[edge.start()->m_index];
       vertices[edge.end()->m_index].add(geometry.m_vertices[edge.start()->m_index]);

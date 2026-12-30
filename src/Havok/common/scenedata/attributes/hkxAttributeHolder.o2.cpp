@@ -50,13 +50,13 @@ struct hkxAttributeGroup
 void hkStringPtr_ctor(void*, void*);
 void hkxAttributeGroup_operator_assign(void*, void*);
 
-void* hkxAttributeGroup_ctor_hkxAttributeHolder(hkxAttributeGroup* apArg1, void* apArg2)
+void* hkxAttributeGroup_ctor_hkxAttributeHolder(hkxAttributeGroup* apArg1, void* other)
 {
-    hkStringPtr_ctor(apArg1, apArg2);
+    hkStringPtr_ctor(apArg1, other);
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     apArg1->m14 = 0x80000000;
-    hkxAttributeGroup_operator_assign(apArg1, apArg2);
+    hkxAttributeGroup_operator_assign(apArg1, other);
     return apArg1;
 }
 }   // namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder

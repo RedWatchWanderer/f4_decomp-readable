@@ -63,11 +63,11 @@ public:
 };
 
 // src: rebuilt from the listing and PDB layouts
-hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const hkaAnimation& anim) throw()
-    : hkaAnimation(anim)
+hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const hkaAnimation& that) throw()
+    : hkaAnimation(that)
 {
     m_type = (hkaAnimation::AnimationType)1;
-    const int numFrames = anim.getNumOriginalFrames();
+    const int numFrames = that.getNumOriginalFrames();
     m_transforms.setSize(numFrames * m_numberOfTransformTracks);
     m_floats.setSize(numFrames * m_numberOfFloatTracks);
 
@@ -79,7 +79,7 @@ hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const h
         hkSimdFloat32 fi; fi.setFromInt32(i);
         hkSimdFloat32 t = fi * duration * inv;
         hkReal* floatsOut = m_numberOfFloatTracks ? &m_floats[i * m_numberOfFloatTracks] : 0;
-        anim.sampleTracks(t.getReal(), &m_transforms[i * m_numberOfTransformTracks], floatsOut);
+        that.sampleTracks(t.getReal(), &m_transforms[i * m_numberOfTransformTracks], floatsOut);
     }
     for (int i = 0; i < m_transforms.getSize(); i++)
     {

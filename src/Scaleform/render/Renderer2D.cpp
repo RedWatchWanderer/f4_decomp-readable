@@ -60,11 +60,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_NewOverrideBase_65_operator_new(void* apArg1, void* apArg2)
+void Scaleform_NewOverrideBase_65_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x41;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_65_operator_new
 
@@ -212,11 +212,11 @@ struct Renderer2D
 
 void Scaleform_Render_Renderer2DImpl_BeginDisplay(void*, void*);
 
-void Renderer2D::BeginDisplay(Object* apArg2)
+void Renderer2D::BeginDisplay(Object* backgroundColor)
 {
     int tmp;
     void* value = pImpl;
-    tmp = apArg2->m0;
+    tmp = backgroundColor->m0;
     Scaleform_Render_Renderer2DImpl_BeginDisplay(value, &tmp);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_BeginDisplay

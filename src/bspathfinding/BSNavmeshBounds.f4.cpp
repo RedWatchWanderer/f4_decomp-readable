@@ -124,7 +124,7 @@ private:
 };
 
 // Keeps closing triangles over vertices with exactly two neighbours until none can be added.
-void EditorNavMeshBounds::MakeConvex(const BSScrapArray<EditorNavMeshBounds*>& otherBounds)
+void EditorNavMeshBounds::MakeConvex(const BSScrapArray<EditorNavMeshBounds*>& aOtherBounds)
 {
     bool added;
     do {
@@ -132,10 +132,10 @@ void EditorNavMeshBounds::MakeConvex(const BSScrapArray<EditorNavMeshBounds*>& o
         uint32_t count = vertices.size;
         for (uint32_t i = 0; i < count; ++i) {
             EditorNavMeshBoundsVertex* vertex = vertices[i];
-            BSScrapArray<EditorNavMeshBoundsVertex*> adjacent;
-            GetAdjacentVerts(vertex, &adjacent);
-            if (adjacent.size == 2 && CanMakeTriangle(adjacent[0], vertex, adjacent[1], otherBounds)) {
-                AddNewTri(adjacent[0], vertex, adjacent[1]);
+            BSScrapArray<EditorNavMeshBoundsVertex*> AdjacentVerts;
+            GetAdjacentVerts(vertex, &AdjacentVerts);
+            if (AdjacentVerts.size == 2 && CanMakeTriangle(AdjacentVerts[0], vertex, AdjacentVerts[1], aOtherBounds)) {
+                AddNewTri(AdjacentVerts[0], vertex, AdjacentVerts[1]);
                 added = true;
             }
         }

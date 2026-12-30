@@ -15,13 +15,13 @@ struct BoolArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BoolArrayScrap::Add(const bool& item)
+uint32_t BoolArrayScrap::Add(const bool& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
     if (index != (uint32_t)-1) {
-        new (&static_cast<bool*>(data)[index]) bool(item);
+        new (&static_cast<bool*>(data)[index]) bool(aValue);
     }
     return index;
 }

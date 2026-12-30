@@ -250,20 +250,20 @@ extern SelectionListener* Main_spWeatherRoot;
 Sky* Sky_GetInstance();
 void BGSShaderParticleGeometryData_CreateShaderGeometry(BGSShaderParticleGeometryData* source, float radius, float height, Selection* selection);
 
-void Precipitation_CreatePrecip(Selection* selection, BGSShaderParticleGeometryData* source, float* duration, float* scale)
+void Precipitation_CreatePrecip(Selection* arGeom, BGSShaderParticleGeometryData* arData, float* arfCubeSize, float* arfParticleDensity)
 {
-    const Weather* weather = source->Data_pBuffer;
-    *duration = static_cast<float>(weather->transitionDuration);
+    const Weather* weather = arData->Data_pBuffer;
+    *arfCubeSize = static_cast<float>(weather->transitionDuration);
     float transitionScale = weather->transitionScale;
-    *scale = transitionScale;
+    *arfParticleDensity = transitionScale;
     if (transitionScale == 0.0f)
-        *scale = 1.0f;
+        *arfParticleDensity = 1.0f;
 
     float height = Sky_GetInstance()->searchHeight;
-    BGSShaderParticleGeometryData_CreateShaderGeometry(source, fPrecipWindMult_uValue_str * Sky_GetInstance()->searchRadius, height, selection);
+    BGSShaderParticleGeometryData_CreateShaderGeometry(arData, fPrecipWindMult_uValue_str * Sky_GetInstance()->searchRadius, height, arGeom);
     SelectionListener* listener = Main_spWeatherRoot;
     if (listener)
-        listener->dispatch->notifySelection(listener, selection->object, true);
+        listener->dispatch->notifySelection(listener, arGeom->object, true);
 }
 }   // namespace ns_Precipitation_CreatePrecip
 

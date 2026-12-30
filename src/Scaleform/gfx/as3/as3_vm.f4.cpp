@@ -240,19 +240,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, ApplicationDomain** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(ApplicationDomain* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(ApplicationDomain* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        ApplicationDomain* subjectRef = subject;
+        ApplicationDomain* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system
@@ -309,19 +309,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Array** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Array* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Array* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Array* subjectRef = subject;
+        Array* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Array
@@ -378,19 +378,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Boolean** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Boolean* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Boolean* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Boolean* subjectRef = subject;
+        Boolean* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean
@@ -447,19 +447,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, ClassClass** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(ClassClass* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(ClassClass* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        ClassClass* subjectRef = subject;
+        ClassClass* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass
@@ -516,19 +516,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Function** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Function* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Function* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Function* subjectRef = subject;
+        Function* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Function
@@ -585,19 +585,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Namespace** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Namespace* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Namespace* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Namespace* subjectRef = subject;
+        Namespace* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace
@@ -654,19 +654,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Object** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Object* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Object* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Object* subjectRef = subject;
+        Object* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Object
@@ -723,19 +723,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, QName** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(QName* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(QName* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        QName* subjectRef = subject;
+        QName* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_QName
@@ -792,19 +792,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, String** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_String(String* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_String(String* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        String* subjectRef = subject;
+        String* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_String
@@ -861,19 +861,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Vector** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Vector* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Vector* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Vector* subjectRef = subject;
+        Vector* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector
@@ -930,19 +930,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Vector_double** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Vector_double* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Vector_double* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Vector_double* subjectRef = subject;
+        Vector_double* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double
@@ -999,19 +999,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Vector_int** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Vector_int* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Vector_int* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Vector_int* subjectRef = subject;
+        Vector_int* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int
@@ -1068,19 +1068,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, XML** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(XML* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(XML* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        XML* subjectRef = subject;
+        XML* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_XML
@@ -1137,19 +1137,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, XMLList** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(XMLList* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(XMLList* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        XMLList* subjectRef = subject;
+        XMLList* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList
@@ -1206,19 +1206,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, int_** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_int(int_* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_int(int_* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        int_* subjectRef = subject;
+        int_* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_int
@@ -1275,19 +1275,19 @@ struct VM {
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, uint** subjectRef);
 
-Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(uint* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(uint* p)
 {
     VMAppDomain* tableRef = table;
-    Traits* source = subject->source;
+    Traits* source = p->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        uint* subjectRef = subject;
+        uint* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
-    handle.subject = subject;
+    handle.subject = p;
     return handle;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PrepareClassTraits_uint
@@ -1571,9 +1571,9 @@ struct HashSet
     void Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All(void* heapAddr, const HashValuePair& key, uint64_t hashValue);
 };
 
-void HashSet::Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All(void* heapAddr, const HashValuePair& key, uint64_t hashValue)
+void HashSet::Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All(void* pmemAddr, const HashValuePair& key, uint64_t hashValue)
 {
-    Scaleform_HashSetBase_CheckExpand_DynAttrsKey(heapAddr);
+    Scaleform_HashSetBase_CheckExpand_DynAttrsKey(pmemAddr);
     hashValue &= table->sizeMask;
     table->entryCount++;
 
@@ -1701,9 +1701,9 @@ struct HashSet
     void Scaleform_HashSetBase_add_ASStringHashFunctor_324(void* heapAddr, const NodeValue& key, uint64_t hashValue);
 };
 
-void HashSet::Scaleform_HashSetBase_add_ASStringHashFunctor_324(void* heapAddr, const NodeValue& key, uint64_t hashValue)
+void HashSet::Scaleform_HashSetBase_add_ASStringHashFunctor_324(void* pmemAddr, const NodeValue& key, uint64_t hashValue)
 {
-    Scaleform_HashSetBase_CheckExpand_ASStringHashFunctor_324(heapAddr);
+    Scaleform_HashSetBase_CheckExpand_ASStringHashFunctor_324(pmemAddr);
     hashValue &= table->sizeMask;
     table->entryCount++;
 
@@ -2917,11 +2917,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x14205ffb0
-Image::Image(Texture* texture, ImageUpdateSync* updateSync)
-    : pTexture(texture), pUpdateSync(updateSync), pInverseMatrix(nullptr)
+Image::Image(Texture* ptexture, ImageUpdateSync* psync)
+    : pTexture(ptexture), pUpdateSync(psync), pInverseMatrix(nullptr)
 {
-    if (texture)
-        Scaleform_RefCountImpl_AddRef(texture);
+    if (ptexture)
+        Scaleform_RefCountImpl_AddRef(ptexture);
 }
 }
 }
@@ -18545,8 +18545,8 @@ namespace Scaleform
             // src: PC_PDB_2019 0x14207dea0
             void Traits::AddSlot(const ASString& name, Pickable<const Instances::fl::Namespace> ns, const ClassTraits::Traits* tr, SlotInfo::BindingType dt, AbsoluteIndex offset, bool _const)
             {
-                const AbsoluteIndex index = Add(name, SlotInfo(ns, tr, _const ? SlotInfo::aReadOnly | SlotInfo::aDontEnum : SlotInfo::aDontEnum));
-                SlotInfo& si = GetOwnSlotInfo(index);
+                const AbsoluteIndex ind = Add(name, SlotInfo(ns, tr, _const ? SlotInfo::aReadOnly | SlotInfo::aDontEnum : SlotInfo::aDontEnum));
+                SlotInfo& si = GetOwnSlotInfo(ind);
                 si.SetBindingType(dt);
                 si.SetValueInd(offset);
             }
@@ -18854,8 +18854,8 @@ namespace Scaleform
             // src: PC_PDB_2019 0x14207dff0
             void Traits::AddSlot(const ASString& name, Pickable<const Instances::fl::Namespace> ns, SlotInfo::BindingType dt, AbsoluteIndex offset, bool const_)
             {
-                const AbsoluteIndex index = Add(name, SlotInfo(ns, NULL, const_ ? SlotInfo::aReadOnly | SlotInfo::aDontEnum : SlotInfo::aDontEnum));
-                SlotInfo& si = GetOwnSlotInfo(index);
+                const AbsoluteIndex ind = Add(name, SlotInfo(ns, NULL, const_ ? SlotInfo::aReadOnly | SlotInfo::aDontEnum : SlotInfo::aDontEnum));
+                SlotInfo& si = GetOwnSlotInfo(ind);
                 si.SetBindingType(dt);
                 si.SetValueInd(offset);
             }
@@ -19438,8 +19438,8 @@ namespace Scaleform
                 else
                     ns = Pickable<const Instances::fl::Namespace>(vm.MakeInternedNamespace(mi.GetNamespaceKind(), sm.CreateEmptyString()).GetPtr());
                 const ASString name = sm.CreateConstString(mi.Name);
-                const AbsoluteIndex index = Add(name, SlotInfo(ns, NULL, attrs));
-                SlotInfo& si = GetOwnSlotInfo(index);
+                const AbsoluteIndex ind = Add(name, SlotInfo(ns, NULL, attrs));
+                SlotInfo& si = GetOwnSlotInfo(ind);
                 const SlotInfo::BindingType bt = mi.GetBindingType();
                 const AbsoluteIndex offset(mi.Offset);
                 si.SetBindingType(bt);
@@ -19749,8 +19749,8 @@ namespace Scaleform
             // src: PC_PDB_2019 0x14207e430
             void Traits::AddSlotCPP(const ASString& name, Pickable<const Instances::fl::Namespace> ns, const ClassTraits::Traits* tr, SlotInfo::BindingType dt, AbsoluteIndex offset, bool const_)
             {
-                const AbsoluteIndex index = Add(name, SlotInfo(ns, tr, (const_ ? SlotInfo::aReadOnly | SlotInfo::aDontEnum : SlotInfo::aDontEnum) | SlotInfo::aCppBinding));
-                SlotInfo& si = GetOwnSlotInfo(index);
+                const AbsoluteIndex ind = Add(name, SlotInfo(ns, tr, (const_ ? SlotInfo::aReadOnly | SlotInfo::aDontEnum : SlotInfo::aDontEnum) | SlotInfo::aCppBinding));
+                SlotInfo& si = GetOwnSlotInfo(ind);
                 si.SetBindingType(dt);
                 si.SetValueInd(offset);
             }
@@ -30512,16 +30512,16 @@ public:
 void MovieRoot::CreateObject(GFx::Value *pvalue, const char *className,
                              const GFx::Value *pargs, unsigned nargs) {
   enum { MaxLocalArgs = 10, LocalBufferBytes = 400 };
-  void *storage[LocalBufferBytes / sizeof(void *)];
+  void *argArrayOnStack[LocalBufferBytes / sizeof(void *)];
   Value *argv = nargs > MaxLocalArgs
                     ? static_cast<Value *>(Scaleform_Memory_pGlobalHeap->ops->AutoAlloc(
                           Scaleform_Memory_pGlobalHeap, this, nargs * sizeof(Value), 0))
-                    : reinterpret_cast<Value *>(storage);
+                    : reinterpret_cast<Value *>(argArrayOnStack);
   for (unsigned i = 0; i < nargs; ++i)
     Scaleform_GFx_AS3_MovieRoot_GFxValue2ASValue(this, pargs + i, new (argv + i) Value);
-  Value result;
+  Value obj;
   bool execute = Scaleform_GFx_AS3_VM_Construct(vm, className ? className : "Object",
-                               vm->domain(), &result, nargs, argv, false);
+                               vm->domain(), &obj, nargs, argv, false);
   if (!vm->exception) {
     if (execute)
       Scaleform_GFx_AS3_VM_ExecuteCode(vm, 1);
@@ -30534,7 +30534,7 @@ void MovieRoot::CreateObject(GFx::Value *pvalue, const char *className,
     error.clear();
   }
 
-  Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(this, &result, pvalue);
+  Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(this, &obj, pvalue);
   for (unsigned i = 0; i < nargs; ++i)
     argv[i].release();
   if (nargs > MaxLocalArgs)
@@ -46687,9 +46687,9 @@ namespace Scaleform
             };
 
             // src: PC_PDB_2019 0x142093df0
-            void MovieRoot::ExecuteActionQueue(ActionLevel lvl, void* insertionPoint)
+            void MovieRoot::ExecuteActionQueue(ActionLevel lvl, void* rootEntry)
             {
-                ActionQueueIterator iter(&ActionQueue, lvl, (ActionEntry*)insertionPoint);
+                ActionQueueIterator iter(&ActionQueue, lvl, (ActionEntry*)rootEntry);
                 while (const ActionEntry* pentry = iter.getNext())
                     pentry->Execute(this);
             }
@@ -48714,11 +48714,11 @@ void Scaleform::GFx::AS3::UserDefinedFunction::ExecuteImpl(
     const AS3::Value *argv) const {
   using namespace Scaleform::GFx;
   ValueArray args;
-  GFx::Value thisValue, returnValue;
+  GFx::Value thisVal, retVal;
   AS3::VM *vm = pTraits->pVM;
   MovieRoot *root = vm->pMovieRoot;
-  Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(root, &_this, &thisValue);
-  args.PushBack(thisValue);
+  Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(root, &_this, &thisVal);
+  args.PushBack(thisVal);
   for (unsigned i = 0; i < argc; ++i) {
     GFx::Value arg;
     Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(root, argv + i, &arg);
@@ -48726,16 +48726,16 @@ void Scaleform::GFx::AS3::UserDefinedFunction::ExecuteImpl(
   }
   FunctionHandler::Params params;
   void *movie = vm->pMovieRoot->pMovie;
-  params.pRetVal = &returnValue;
+  params.pRetVal = &retVal;
   params.pMovie = movie;
-  params.pThis = &thisValue;
+  params.pThis = &thisVal;
   params.pArgs = argc ? args.GetData() + 1 : 0;
   params.pArgsWithThis = args.GetData();
   params.ArgCount = unsigned(args.GetSize() - 1);
   params.pUserData = pUserData;
   pHandler->Call(params);
-  if (returnValue.GetType() != GFx::Value::Undefined)
-    Scaleform_GFx_AS3_MovieRoot_GFxValue2ASValue(root, &returnValue, &result);
+  if (retVal.GetType() != GFx::Value::Undefined)
+    Scaleform_GFx_AS3_MovieRoot_GFxValue2ASValue(root, &retVal, &result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_UserDefinedFunction_ExecuteImpl
 
@@ -48813,12 +48813,12 @@ void Runner::RunFrame(unsigned int frame) {
     unsigned int bitIdx = frame & 7;
     if ((Bitset[byteIdx] & (1 << bitIdx)) == 0) {
         Ptr<TargetObj> guard(pTarget);
-        ActionList list;
-        list.pActions = 0;
-        list.Count = 0;
-        if (pTarget->pDef->GetActions(&list, frame) && list.Count) {
-            for (unsigned int i = 0; i < list.Count; ++i) {
-                list.pActions[i]->Execute(pTarget);
+        ActionList initActionsFrame;
+        initActionsFrame.pActions = 0;
+        initActionsFrame.Count = 0;
+        if (pTarget->pDef->GetActions(&initActionsFrame, frame) && initActionsFrame.Count) {
+            for (unsigned int i = 0; i < initActionsFrame.Count; ++i) {
+                initActionsFrame.pActions[i]->Execute(pTarget);
             }
             Bitset[byteIdx] |= static_cast<unsigned char>(1 << bitIdx);
         }
@@ -65073,8 +65073,8 @@ public:
     bool GetClassUnsafe(const StringDataPtr& name, VMAppDomain& domain, Value& result);
 };
 
-bool VM::GetClassUnsafe(const StringDataPtr& name, VMAppDomain& domain, Value& result) {
-    Class* cls = GetClass(name, domain);
+bool VM::GetClassUnsafe(const StringDataPtr& gname, VMAppDomain& appDomain, Value& result) {
+    Class* cls = GetClass(gname, appDomain);
     if (cls) {
         result.AssignUnsafe(cls);
         return true;
@@ -67165,11 +67165,11 @@ public:
     Instances::fl::Namespace& GetInternedNamespace(unsigned __int64 ind);
 };
 
-Instances::fl::Namespace& VMFile::GetInternedNamespace(unsigned __int64 ind) {
-    SPtr<Instances::fl::Namespace>* ns = IntNamespaces.Get(ind);
+Instances::fl::Namespace& VMFile::GetInternedNamespace(unsigned __int64 nsIndex) {
+    SPtr<Instances::fl::Namespace>* ns = IntNamespaces.Get(nsIndex);
     if (!ns) {
-        IntNamespaces.Add(ind, SPtr<Instances::fl::Namespace>(MakeInternedNamespace(ind)));
-        ns = IntNamespaces.Get(ind);
+        IntNamespaces.Add(nsIndex, SPtr<Instances::fl::Namespace>(MakeInternedNamespace(nsIndex)));
+        ns = IntNamespaces.Get(nsIndex);
     }
     return *ns->pObject;
 }
@@ -77965,11 +77965,11 @@ public:
     unsigned int GetVariableArraySize(const char* path) const;
 };
 
-unsigned int MovieRoot::GetVariableArraySize(const char* path) const {
-    Value v;
+unsigned int MovieRoot::GetVariableArraySize(const char* ppathToVar) const {
+    Value resolvedVal;
     unsigned int sz = 0;
-    if (GetASVariableAtPath(&v, path)) {
-        ArrayObj* obj = v.VObj1;
+    if (GetASVariableAtPath(&resolvedVal, ppathToVar)) {
+        ArrayObj* obj = resolvedVal.VObj1;
         if (obj && obj->pTraits->Type == 7 && obj->pTraits->IsInstanceTraits()) {
             sz = obj->Length;
         }
@@ -79351,9 +79351,9 @@ namespace AS3 {
     // src: PC_PDB_2019 0x1420b01a0
     bool Object::HasProperty(const Multiname& prop_name, bool check_prototype)
     {
-        PropRef prop;
-        FindProperty(prop, prop_name, check_prototype ? FindGet : FindCall);
-        return prop.IsFound();
+        PropRef result;
+        FindProperty(result, prop_name, check_prototype ? FindGet : FindCall);
+        return result.IsFound();
     }
 }
 }
@@ -82520,12 +82520,12 @@ struct Holder {
     bool IsByteArray(Object* obj);
 };
 
-bool Holder::IsByteArray(Object* obj) {
+bool Holder::IsByteArray(Object* pdata) {
     VM* vm = p08->p18->pVM;
     Multiname mn(*vm, StringDataPtr("flash.utils.ByteArray", 21));
     const ClassTraits::Traits* ct = vm->Resolve2ClassTraits(mn, *vm->pAppDomain);
     if (ct) {
-        LocalTraits* tr = obj->pTraits;
+        LocalTraits* tr = pdata->pTraits;
         if (!tr->pClass) {
             tr->v50();
         }
@@ -83179,12 +83179,12 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420b6030
-            void Tracer::JoinSNodesUpdateType(Value& to, const Value& from, ClassTraits::Traits& tr) const
+            void Tracer::JoinSNodesUpdateType(Value& to, const Value& from, ClassTraits::Traits& result_type) const
             {
-                Value::TraceNullType isNull = IsNotNullableType(tr.GetInstanceTraits()) ? Value::NotNull : Value::NullOrNot;
+                Value::TraceNullType isNull = IsNotNullableType(result_type.GetInstanceTraits()) ? Value::NotNull : Value::NullOrNot;
                 if (isNull != Value::NotNull)
                     isNull = to.GetTraceNullType() == from.GetTraceNullType() ? to.GetTraceNullType() : Value::NullOrNot;
-                to.Assign(Value(tr, isNull));
+                to.Assign(Value(result_type, isNull));
             }
         }
     }
@@ -83823,12 +83823,12 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420b6140
-            void Tracer::JoinSNodesUpdateType(Value& to, const Value& from, InstanceTraits::Traits& tr) const
+            void Tracer::JoinSNodesUpdateType(Value& to, const Value& from, InstanceTraits::Traits& result_type) const
             {
-                Value::TraceNullType isNull = IsNotNullableType(tr) ? Value::NotNull : Value::NullOrNot;
+                Value::TraceNullType isNull = IsNotNullableType(result_type) ? Value::NotNull : Value::NullOrNot;
                 if (isNull != Value::NotNull)
                     isNull = to.GetTraceNullType() == from.GetTraceNullType() ? to.GetTraceNullType() : Value::NullOrNot;
-                to.Assign(Value(tr, isNull));
+                to.Assign(Value(result_type, isNull));
             }
         }
     }
@@ -95622,8 +95622,8 @@ private:
 // src: PC_PDB_2019 0x1420c49d0
 void State::RefineOpCodeStack2(Abc::Code::OpCode opcode, InstanceTraits::Traits &type,
                                Abc::Code::OpCode op) {
-  Value rhs = OpStack.Scaleform_ArrayBase_Pop_AS3();
-  if (GetValueTraits(OpStack.Back()) == &type && pTracer->GetTraits(rhs) == &type) {
+  Value _2 = OpStack.Scaleform_ArrayBase_Pop_AS3();
+  if (GetValueTraits(OpStack.Back()) == &type && pTracer->GetTraits(_2) == &type) {
     pTracer->PushNewOpCode(op);
   } else {
     pTracer->PushNewOpCode(opcode);
@@ -100155,10 +100155,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x1420ce730
-void Bitmap::SetBitmapData(BitmapData* data)
+void Bitmap::SetBitmapData(BitmapData* b)
 {
-    Value result;
-    bitmapDataSet(result, data);
+    Value r;
+    bitmapDataSet(r, b);
 }
 }}}}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_SetBitmapData
@@ -100730,9 +100730,9 @@ struct ArrayObj {
 
 bool Scaleform_GFx_Value_ObjectInterface_SetElement(ObjectInterface* apThis, ArrayObj* pdata, unsigned int idx, const GFx::Value& value) {
     MovieRoot* root = apThis->pHolder->pMovieRoot;
-    AS3::Value asVal;
-    root->GFxValue2ASValue(value, &asVal);
-    pdata->SA.Set(idx, asVal);
+    AS3::Value asval;
+    root->GFxValue2ASValue(value, &asval);
+    pdata->SA.Set(idx, asval);
     return true;
 }
 
@@ -106707,9 +106707,9 @@ namespace Scaleform
                 void State::SwapOp()
                 {
                     const UPInt i = OpStack.GetSize() - 1;
-                    Value v(OpStack[i]);
+                    Value _2(OpStack[i]);
                     OpStack[i] = OpStack[i - 1];
-                    OpStack[i - 1] = v;
+                    OpStack[i - 1] = _2;
                 }
             }
         }
@@ -108414,13 +108414,13 @@ struct ObjInterface {
     void ToString(String* pstr, const GFx::Value& val);
 };
 
-void ObjInterface::ToString(String* pstr, const GFx::Value& val) {
+void ObjInterface::ToString(String* pstr, const GFx::Value& thisVal) {
     MovieRoot* root = pMovieImpl->pRoot;
-    Value v;
-    root->GFxValue2ASValue(val, &v);
-    ASString s(&root->pStringManager->EmptyStringNode);
-    v.Convert2String(s);
-    pstr->AssignString(s.pNode->pData, s.pNode->Size);
+    Value asVal;
+    root->GFxValue2ASValue(thisVal, &asVal);
+    ASString asStr(&root->pStringManager->EmptyStringNode);
+    asVal.Convert2String(asStr);
+    pstr->AssignString(asStr.pNode->pData, asStr.pNode->Size);
 }
 
 }
@@ -117159,8 +117159,8 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420dca80
             void VM::exec_add()
             {
-                ReadValueRef args(OpStack);
-                Add(GetStringManager(), args.ArgRef, args.ArgRef, args.ArgValue);
+                ReadValueRef stack(OpStack);
+                Add(GetStringManager(), stack.ArgRef, stack.ArgRef, stack.ArgValue);
             }
         }
     }
@@ -118497,16 +118497,16 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420dd310
             void VM::exec_astypelate()
             {
-                Value class_value(OpStack, Value::PopPick);
+                Value vclass(OpStack, Value::PopPick);
                 Value& value = OpStack.Top0();
 
-                if (!class_value.IsClass())
+                if (!vclass.IsClass())
                 {
-                    if (class_value.IsNullOrUndefined())
-                        return ThrowTypeError(Error(class_value.IsNull() ? eConvertNullToObjectError : eConvertUndefinedToObjectError, *this));
+                    if (vclass.IsNullOrUndefined())
+                        return ThrowTypeError(Error(vclass.IsNull() ? eConvertNullToObjectError : eConvertUndefinedToObjectError, *this));
                     return ThrowTypeError(Error(eIsTypeMustBeClassError, *this));
                 }
-                if (!IsOfType(value, class_value.AsClass().GetClassTraits()))
+                if (!IsOfType(value, vclass.AsClass().GetClassTraits()))
                         value.SetNull();
             }
         }
@@ -120102,9 +120102,9 @@ namespace Scaleform
                 };
 
                 // src: PC_PDB_2019 0x1420e2020
-                void State::exec_convert_reg_u(unsigned long index)
+                void State::exec_convert_reg_u(unsigned long reg_num)
                 {
-                    Registers[index].Assign(Value(GetVM().GetITraitsUInt()));
+                    Registers[reg_num].Assign(Value(GetVM().GetITraitsUInt()));
                 }
             }
         }
@@ -121472,10 +121472,10 @@ namespace Scaleform
                 };
 
                 // src: PC_PDB_2019 0x1420e2280
-                void State::exec_declocal(unsigned long index)
+                void State::exec_declocal(unsigned long v)
                 {
                     GetTracer().PushNewOpCode(Abc::Code::op_declocal);
-                    Registers[index].Assign(Value(GetVM().GetITraitsNumber()));
+                    Registers[v].Assign(Value(GetVM().GetITraitsNumber()));
                 }
             }
         }
@@ -135324,8 +135324,8 @@ namespace Scaleform
                 if (IsException())
                     return;
 
-                Value _this(args.ArgObject, Value::PickValue);
-                if (!GetSuperProperty(*this, &ot, args.ArgObject, _this, args.ArgMN))
+                Value value(args.ArgObject, Value::PickValue);
+                if (!GetSuperProperty(*this, &ot, args.ArgObject, value, args.ArgMN))
                     ThrowReferenceError(Error(eReadSealedError, *this));
             }
         }
@@ -135983,10 +135983,10 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420e5cb0
             void VM::exec_greaterequals()
             {
-                ReadValueRef args(*this);
+                ReadValueRef stack(*this);
                 Boolean3 result = undefined3;
-                if (AbstractLessThan(result, args.ArgRef, args.ArgValue))
-                    args.ArgRef.SetBool(result == false3);
+                if (AbstractLessThan(result, stack.ArgRef, stack.ArgValue))
+                    stack.ArgRef.SetBool(result == false3);
             }
         }
     }
@@ -136643,10 +136643,10 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420e5d60
             void VM::exec_greaterthan()
             {
-                ReadValueRef args(*this);
+                ReadValueRef stack(*this);
                 Boolean3 result = undefined3;
-                if (AbstractLessThan(result, args.ArgValue, args.ArgRef))
-                    args.ArgRef.SetBool(result == true3);
+                if (AbstractLessThan(result, stack.ArgValue, stack.ArgRef))
+                    stack.ArgRef.SetBool(result == true3);
             }
         }
     }
@@ -138888,10 +138888,10 @@ namespace Scaleform
                 };
 
                 // src: PC_PDB_2019 0x1420e7890
-                void State::exec_inclocal(unsigned long index)
+                void State::exec_inclocal(unsigned long v)
                 {
                     GetTracer().PushNewOpCode(Abc::Code::op_inclocal);
-                    Registers[index].Assign(Value(GetVM().GetITraitsNumber()));
+                    Registers[v].Assign(Value(GetVM().GetITraitsNumber()));
                 }
             }
         }
@@ -142412,10 +142412,10 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420e8410
             void VM::exec_lessequals()
             {
-                ReadValueRef args(*this);
+                ReadValueRef stack(*this);
                 Boolean3 result = undefined3;
-                if (AbstractLessThan(result, args.ArgValue, args.ArgRef))
-                    args.ArgRef.SetBool(result == false3);
+                if (AbstractLessThan(result, stack.ArgValue, stack.ArgRef))
+                    stack.ArgRef.SetBool(result == false3);
             }
         }
     }
@@ -143072,10 +143072,10 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420e84c0
             void VM::exec_lessthan()
             {
-                ReadValueRef args(*this);
+                ReadValueRef stack(*this);
                 Boolean3 result = undefined3;
-                if (AbstractLessThan(result, args.ArgRef, args.ArgValue))
-                    args.ArgRef.SetBool(result == true3);
+                if (AbstractLessThan(result, stack.ArgRef, stack.ArgValue))
+                    stack.ArgRef.SetBool(result == true3);
             }
         }
     }

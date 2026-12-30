@@ -1207,9 +1207,9 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathT
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController();
 
 // src: PC_PDB_2019 0x1409ba070
-void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* buffer)
+void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer* stream = buffer;
+    BGSLoadGameBuffer* stream = apLoadGameBuffer;
 
     CombatPathController_LoadGame(this, stream);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &hActor);

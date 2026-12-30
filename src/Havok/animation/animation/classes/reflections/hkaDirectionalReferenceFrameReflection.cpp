@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaDirectionalReferenceFrame(Object* apArg1)
+void cleanupLoadedObjecthkaDirectionalReferenceFrame(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame
 
@@ -61,8 +61,8 @@ void* getVtablehkaDirectionalReferenceFrame()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkaDirectionalReferenceFrame obj(flag);
-	return *(void**)(&obj);
+	hkaDirectionalReferenceFrame u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkaDirectionalReferenceFrame
 

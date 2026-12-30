@@ -81,10 +81,10 @@ extern "C" float real_7f7fffff;
 extern "C" float real_ff7fffff;
 extern "C" float AITimer_fTimer;
 
-extern "C" void AITimer_LoadGame(void* self, void* arg)
+extern "C" void AITimer_LoadGame(void* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg, self, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg, static_cast<uint8_t*>(self) + 4, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, static_cast<uint8_t*>(self) + 4, 4, 4);
     float* p = reinterpret_cast<float*>(self);
     if (*p < real_7f7fffff && *p > real_ff7fffff) {
         *p = *p + AITimer_fTimer;

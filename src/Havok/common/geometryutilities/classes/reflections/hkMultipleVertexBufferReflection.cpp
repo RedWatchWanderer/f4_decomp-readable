@@ -82,9 +82,9 @@ void hkMultipleVertexBuffer_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehkMultipleVertexBuffer()
 {
-    Result result;
-    hkMultipleVertexBuffer_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hkMultipleVertexBuffer_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehkMultipleVertexBuffer
 

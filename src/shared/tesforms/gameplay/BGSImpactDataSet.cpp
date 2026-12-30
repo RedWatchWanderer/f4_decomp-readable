@@ -54,10 +54,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSImpactDataSet_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSImpactDataSet_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -79,8 +79,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSImpactDataSet_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSImpactDataSet_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -464,69 +464,69 @@ struct ImpactDataPair
 };
 
 // src: PC_PDB_2019 0x1404aca30
-bool BGSImpactDataSet::Load(TESFile* file)
+bool BGSImpactDataSet::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    if (file->GetTESForm() != 0x68) {
+    if (apFile->GetTESForm() != 0x68) {
         outer.Restore();
         return false;
     }
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_PNAM: {
-            ImpactDataPair pair;
-            file->GetChunkData(&pair, sizeof(pair));
-            BGSMaterialType* material = 0;
-            BGSImpactData* impact = 0;
-            AddCompileIndex(pair.m_material, file);
-            TESForm* form = TESForm_GetFormByNumericID(pair.m_material);
+            ImpactDataPair filedata;
+            apFile->GetChunkData(&filedata, sizeof(filedata));
+            BGSMaterialType* ptype = 0;
+            BGSImpactData* pdata = 0;
+            AddCompileIndex(filedata.m_material, apFile);
+            TESForm* form = TESForm_GetFormByNumericID(filedata.m_material);
             if (form)
-                material = form->m_formType == 0x66 ? (BGSMaterialType*)form : 0;
-            AddCompileIndex(pair.m_impact, file);
-            form = TESForm_GetFormByNumericID(pair.m_impact);
+                ptype = form->m_formType == 0x66 ? (BGSMaterialType*)form : 0;
+            AddCompileIndex(filedata.m_impact, apFile);
+            form = TESForm_GetFormByNumericID(filedata.m_impact);
             if (form)
-                impact = form->m_formType == 0x67 ? (BGSImpactData*)form : 0;
-            if (material && impact)
-                m_impactMap.Insert(material, impact);
+                pdata = form->m_formType == 0x67 ? (BGSImpactData*)form : 0;
+            if (ptype && pdata)
+                m_impactMap.Insert(ptype, pdata);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     outer.Restore();
     return true;
@@ -683,10 +683,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, uint64_t key)
+void* ScatterTableFindValue(Owner* table, uint64_t apType)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(apType);
     if (e)
         value = e->value;
     return value;
@@ -800,10 +800,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSImpactDataSet_lambda_4d49f386_operator_call(const uint32_t& key, void* const& item)
+bool BGSImpactDataSet_lambda_4d49f386_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -820,10 +820,10 @@ extern HandleOwner* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* object, uint32_t handle);
 
 // src: reasoned name (visitor: adds each non-null object to the owner's table under its handle, keeps iterating)
-bool RegisterHandleVisitor(const uint32_t* handle, void** object)
+bool RegisterHandleVisitor(const uint32_t* handle, void** aHandle)
 {
-    if (*object) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handleTable, *object, *handle);
+    if (*aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handleTable, *aHandle, *handle);
     }
     return false;
 }
@@ -845,8 +845,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSImpactDataSet_lambda_430c314f_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSImpactDataSet_lambda_430c314f_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -864,10 +864,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSImpactDataSet_lambda_430c314f_helper_func_cdecl(ManagedObject* const& object)
+bool BGSImpactDataSet_lambda_430c314f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -882,9 +882,9 @@ namespace ns_BGSImpactDataSet_lambda_29158408_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSImpactDataSet_lambda_29158408_operator_call(void*, void* entry)
+bool BGSImpactDataSet_lambda_29158408_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSImpactDataSet_lambda_29158408_operator_call
@@ -896,9 +896,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSImpactDataSet_lambda_29158408_helper_func_cdecl(void* const& item)
+bool BGSImpactDataSet_lambda_29158408_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSImpactDataSet_lambda_29158408_helper_func_cdecl
@@ -926,11 +926,11 @@ namespace ns_BSTBTreePolicy_ClearEachImpl_BGSTextureSet {
 extern void BSTBTreePolicy_ClearNode_BGSTextureSet(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearEachImpl_BGSTextureSet(void* self, void* arg, bool freeNodes)
+void BSTBTreePolicy_ClearEachImpl_BGSTextureSet(void* self, void* arFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_BGSTextureSet(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BGSTextureSet(self, base + 0x10, arFunctor, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -961,21 +961,21 @@ struct TreeNode {
 extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_BGSImpactData(TreeOwner* owner, TreeNode** slot, void* context, bool release)
+void BSTBTreePolicy_ClearNode_BGSImpactData(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *slot;
+    TreeNode* node = *appNode;
     if (node != 0) {
         unsigned int count = node->count;
         if (count != 0) {
             TreeNode** child = node->children;
             do {
-                BSTBTreePolicy_ClearNode_BGSImpactData(owner, child, context, release);
+                BSTBTreePolicy_ClearNode_BGSImpactData(owner, child, arFunctor, abFreeMemory);
                 ++child;
                 --count;
             } while (count != 0);
-            BSTBTreePolicy_ClearNode_BGSImpactData(owner, child, context, release);
+            BSTBTreePolicy_ClearNode_BGSImpactData(owner, child, arFunctor, abFreeMemory);
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, node);
             owner->total -= 6;
         } else {
@@ -984,7 +984,7 @@ void BSTBTreePolicy_ClearNode_BGSImpactData(TreeOwner* owner, TreeNode** slot, v
             owner->free_list = node;
         }
     }
-    *slot = 0;
+    *appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BGSImpactData
 
@@ -1008,21 +1008,21 @@ struct TreeNode {
 extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_BGSTextureSet(TreeOwner* owner, TreeNode** slot, void* context, bool release)
+void BSTBTreePolicy_ClearNode_BGSTextureSet(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *slot;
+    TreeNode* node = *appNode;
     if (node != 0) {
         unsigned int count = node->count;
         if (count != 0) {
             TreeNode** child = node->children;
             do {
-                BSTBTreePolicy_ClearNode_BGSTextureSet(owner, child, context, release);
+                BSTBTreePolicy_ClearNode_BGSTextureSet(owner, child, arFunctor, abFreeMemory);
                 ++child;
                 --count;
             } while (count != 0);
-            BSTBTreePolicy_ClearNode_BGSTextureSet(owner, child, context, release);
+            BSTBTreePolicy_ClearNode_BGSTextureSet(owner, child, arFunctor, abFreeMemory);
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, node);
             owner->total -= 6;
         } else {
@@ -1031,7 +1031,7 @@ void BSTBTreePolicy_ClearNode_BGSTextureSet(TreeOwner* owner, TreeNode** slot, v
             owner->free_list = node;
         }
     }
-    *slot = 0;
+    *appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BGSTextureSet
 
@@ -1051,10 +1051,10 @@ struct TESDataHandler {
 
 int ImpactDataSetUtilFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && ImpactDataSetUtilFunctor_operator_call(context, item) == 0) {
+        if (item != nullptr && ImpactDataSetUtilFunctor_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -1121,82 +1121,82 @@ struct ScrapTree {
   bool BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(TreeNode *, unsigned &, Promotion &, const Entry &, void *,
                      ExistingValue &, bool);
 };
-bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(TreeNode *node, unsigned &split,
-                              Promotion &result, const Entry &key, void *value,
-                              ExistingValue &existing, bool unique) {
-  unsigned size = node->size;
+bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(TreeNode *apNode, unsigned &aruiHeightModified,
+                              Promotion &arAccum, const Entry &arKey, void *arValue,
+                              ExistingValue &arPreviousValue, bool abRequireUnique) {
+  unsigned size = apNode->size;
   unsigned lo = 0, hi = size;
   while (lo < hi) {
     unsigned mid = (lo + hi) >> 1;
-    if (key.key <= node->keys[mid].key)
+    if (arKey.key <= apNode->keys[mid].key)
       hi = mid;
     else
       lo = mid + 1;
   }
-  if (hi < size && node->keys[hi] == key) {
-    if (!unique) {
-      existing.countAdded = 0;
+  if (hi < size && apNode->keys[hi] == arKey) {
+    if (!abRequireUnique) {
+      arPreviousValue.countAdded = 0;
       return true;
     }
-    existing.countAdded = 0;
+    arPreviousValue.countAdded = 0;
     return false;
   }
-  Promotion incoming;
-  incoming.right = 0;
-  TreeNode *child = node->children[hi];
+  Promotion accum;
+  accum.right = 0;
+  TreeNode *child = apNode->children[hi];
   if (child) {
     bool ok =
-        BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(child, split, incoming, key, value, existing, unique);
-    if (!split)
+        BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return ok;
   } else {
-    incoming.key = key;
-    split = 1;
+    accum.key = arKey;
+    aruiHeightModified = 1;
   }
   if (size < 6) {
-    node->BSTBTreePolicy_ShiftRight_BGSImpactData(hi, size);
-    new (node->keys + hi) Entry(incoming.key);
-    node->children[hi + 1] = incoming.right;
-    node->size = size + 1;
-    split = 0;
+    apNode->BSTBTreePolicy_ShiftRight_BGSImpactData(hi, size);
+    new (apNode->keys + hi) Entry(accum.key);
+    apNode->children[hi + 1] = accum.right;
+    apNode->size = size + 1;
+    aruiHeightModified = 0;
     return true;
   }
   TreeNode *right = BSTBTreePolicy_NewNode_BGSImpactData();
   if (hi < 3) {
-    result.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData(node, 2);
+    arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData(apNode, 2);
     unsigned n = 2 - hi;
     if (n) {
       size_t bytes = n * sizeof(Key);
-      memmove_s(node->keys + hi + 1, bytes, node->keys + hi, bytes);
+      memmove_s(apNode->keys + hi + 1, bytes, apNode->keys + hi, bytes);
       bytes = n * sizeof(TreeNode *);
-      memmove_s(node->children + hi + 2, bytes, node->children + hi + 1, bytes);
+      memmove_s(apNode->children + hi + 2, bytes, apNode->children + hi + 1, bytes);
     }
-    new (node->keys + hi) Entry(incoming.key);
-    node->children[hi + 1] = incoming.right;
-    memcpy_s(right->keys, sizeof(Key) * 3, node->keys + 3, sizeof(Key) * 3);
-    memcpy_s(right->children + 1, sizeof(TreeNode *) * 3, node->children + 4,
+    new (apNode->keys + hi) Entry(accum.key);
+    apNode->children[hi + 1] = accum.right;
+    memcpy_s(right->keys, sizeof(Key) * 3, apNode->keys + 3, sizeof(Key) * 3);
+    memcpy_s(right->children + 1, sizeof(TreeNode *) * 3, apNode->children + 4,
              sizeof(TreeNode *) * 3);
   } else {
     unsigned dest = 0;
     unsigned shift = hi - 3;
     if (shift) {
-      result.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData(node, 3);
+      arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData(apNode, 3);
       unsigned prefix = shift - 1;
-      right->BSTBTreePolicy_MoveToNode_BGSImpactData(0, node, 4, prefix);
-      new (right->keys + prefix) Entry(incoming.key);
-      right->children[prefix + 1] = incoming.right;
+      right->BSTBTreePolicy_MoveToNode_BGSImpactData(0, apNode, 4, prefix);
+      new (right->keys + prefix) Entry(accum.key);
+      right->children[prefix + 1] = accum.right;
       dest = shift;
     } else {
-      result.key.key = incoming.key.key;
-      result.right = incoming.right;
+      arAccum.key.key = accum.key.key;
+      arAccum.right = accum.right;
     }
     if (dest < 3)
-      right->BSTBTreePolicy_MoveToNode_BGSImpactData(dest, node, 3 + dest, 3 - dest);
+      right->BSTBTreePolicy_MoveToNode_BGSImpactData(dest, apNode, 3 + dest, 3 - dest);
   }
-  node->size = 3;
+  apNode->size = 3;
   right->size = 3;
-  right->children[0] = result.right;
-  result.right = right;
+  right->children[0] = arAccum.right;
+  arAccum.right = right;
   return true;
 }
 
@@ -1349,16 +1349,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(Cls* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *pp;
-    LocalA a;
-    a.f8 = 0;
+    Node* cur = *arpNode;
+    LocalA accum;
+    accum.f8 = 0;
     int status = 0;
-    LocalS s;
-    s.f0 = arPreviousValue;
-    s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
+    LocalS pvhid;
+    pvhid.f0 = arPreviousValue;
+    pvhid.f8 = 1;
+    bool ok = BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -1369,11 +1369,11 @@ bool BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(Cls* self, Node** pp, 
         }
         n->f68 = 1;
         n->f30 = cur;
-        n->f00 = a.f0;
-        n->f38 = a.f8;
-        *pp = n;
+        n->f00 = accum.f0;
+        n->f38 = accum.f8;
+        *arpNode = n;
     }
-    self->f8 += s.f8;
+    self->f8 += pvhid.f8;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet
@@ -1411,16 +1411,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(Cls* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *pp;
-    LocalA a;
-    a.f8 = 0;
+    Node* cur = *arpNode;
+    LocalA accum;
+    accum.f8 = 0;
     int status = 0;
-    LocalS s;
-    s.f0 = arPreviousValue;
-    s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
+    LocalS pvhid;
+    pvhid.f0 = arPreviousValue;
+    pvhid.f8 = 1;
+    bool ok = BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -1431,11 +1431,11 @@ bool BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(Cls* self, Node** pp, 
         }
         n->f68 = 1;
         n->f30 = cur;
-        n->f00 = a.f0;
-        n->f38 = a.f8;
-        *pp = n;
+        n->f00 = accum.f0;
+        n->f38 = accum.f8;
+        *arpNode = n;
     }
-    self->f8 += s.f8;
+    self->f8 += pvhid.f8;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet
@@ -1460,7 +1460,7 @@ Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
 bool BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData(Pool* pool, void* first, void* second, void* third, bool flag)
+bool BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!pool->root) {
         Node* node = pool->freeList;
@@ -1474,7 +1474,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData(Pool* pool, void* first, voi
         pool->root = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(pool, &pool->root, first, second, third, flag);
+    return BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData
 
@@ -1498,7 +1498,7 @@ Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
 bool BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(Pool* pool, void* first, void* second, void* third, bool flag)
+bool BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!pool->root) {
         Node* node = pool->freeList;
@@ -1512,7 +1512,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(Pool* pool, void* first, voi
         pool->root = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(pool, &pool->root, first, second, third, flag);
+    return BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet
 
@@ -1528,7 +1528,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -1537,11 +1537,11 @@ void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*de
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1583,21 +1583,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -1611,7 +1611,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1623,7 +1623,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1638,9 +1638,9 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_NoOpFunctor {
 void BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_NoOpFunctor(void* first, void* second, void* third, void* fourth)
+void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_NoOpFunctor(void* first, void* arKey, void* arValue, void* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData(first, second, third, fourth, 1);
+    BSTBTreePolicy_InsertEntryAtRoot_BGSImpactData(first, arKey, arValue, arPreviousValue, 1);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_NoOpFunctor
 
@@ -1648,9 +1648,9 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_NoOpFunctor(void* first,
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor {
 void BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor(void* first, void* second, void* third, void* fourth)
+void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor(void* first, void* arKey, void* arValue, void* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(first, second, third, fourth, 1);
+    BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(first, arKey, arValue, arPreviousValue, 1);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor
 
@@ -1661,12 +1661,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSImpactData(table);
     }
 }
@@ -2152,17 +2152,17 @@ static inline BGSMaterialType *findAndCache(ImpactVisitor **cache, BGSMaterialTy
   }
   return 0;
 }
-int ImpactDataSetUtilFunctor_operator_call(ImpactVisitor **cache, BGSMaterialType *input) {
-  BGSImpactData *value;
-  BGSMaterialType *ancestor = findAndCache(cache, input, value);
+int ImpactDataSetUtilFunctor_operator_call(ImpactVisitor **cache, BGSMaterialType *apForm) {
+  BGSImpactData *pfounddata;
+  BGSMaterialType *ancestor = findAndCache(cache, apForm, pfounddata);
   if (ancestor) {
-      BGSMaterialType *current = input->parent;
+      BGSMaterialType *current = apForm->parent;
       const BGSMaterialType *nextKey = current;
       while (current && current != ancestor) {
         {
           ImpactMap &map = (*cache)->map;
           unsigned hash = map.hashMaterial(current);
-          map.insert(hash, nextKey, value);
+          map.insert(hash, nextKey, pfounddata);
         }
         current = current->parent;
         nextKey = current;
@@ -2399,10 +2399,10 @@ struct SourceTable
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData(Output* output, SourceTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData(Output* output, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 8, &table->unknown000[index], 8);
-    output->unknown008 = table->unknown030[index + 1];
+    memcpy_s(output, 8, &apNode->unknown000[auiIndex], 8);
+    output->unknown008 = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSImpactData
 
@@ -2422,10 +2422,10 @@ struct SourceTable
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(Output* output, SourceTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(Output* output, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 8, &table->unknown000[index], 8);
-    output->unknown008 = table->unknown030[index + 1];
+    memcpy_s(output, 8, &apNode->unknown000[auiIndex], 8);
+    output->unknown008 = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet
 
@@ -2465,9 +2465,9 @@ struct BGSMaterialTypeBGSImpactDataEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* BGSMaterialTypeBGSImpactDataEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSImpactData(uint32_t count)
+void* BGSMaterialTypeBGSImpactDataEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSImpactData(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(BGSMaterialTypeBGSImpactDataEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BGSMaterialTypeBGSImpactDataEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSImpactData
 
@@ -2534,10 +2534,10 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSImpactData(void*, void* block)
 namespace ns_BSTBTreePolicy_DeleteNode_BGSImpactData {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BGSImpactData(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_BGSImpactData(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
@@ -2545,9 +2545,9 @@ void BSTBTreePolicy_DeleteNode_BGSImpactData(void* apArg1, void* apArg2, uint8_t
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apArg2 + 0x68)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
+        *((void**)((uintptr_t)apNode + 0x30)) = value;
+        *((void**)((uintptr_t)obj + 0x18)) = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BGSImpactData
@@ -2556,10 +2556,10 @@ void BSTBTreePolicy_DeleteNode_BGSImpactData(void* apArg1, void* apArg2, uint8_t
 namespace ns_BSTBTreePolicy_DeleteNode_BGSTextureSet {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BGSTextureSet(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_BGSTextureSet(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
@@ -2567,9 +2567,9 @@ void BSTBTreePolicy_DeleteNode_BGSTextureSet(void* apArg1, void* apArg2, uint8_t
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apArg2 + 0x68)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
+        *((void**)((uintptr_t)apNode + 0x30)) = value;
+        *((void**)((uintptr_t)obj + 0x18)) = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BGSTextureSet
@@ -2617,16 +2617,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSImpactData(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSImpactData(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2636,7 +2636,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSImpactData(HashMap* map, const uint64_t* k
     }
     bool result = found != nullptr;
     if (result) {
-        *value = found->value;
+        *aValue = found->value;
     }
     return result;
 }
@@ -2687,15 +2687,15 @@ struct BGSMaterialTypeBGSImpactDataEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSMaterialTypeBGSImpactDataEntry* BGSMaterialTypeBGSImpactDataEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSImpactData(BGSMaterialTypeBGSImpactDataEntry* entries)
+BGSMaterialTypeBGSImpactDataEntry* BGSMaterialTypeBGSImpactDataEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSImpactData(BGSMaterialTypeBGSImpactDataEntry* apTable)
 {
     BGSMaterialTypeBGSImpactDataEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -2757,14 +2757,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BGSMaterialType(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_BGSMaterialType(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSMaterialType
 
@@ -2775,12 +2775,12 @@ struct StandInStruct {
     uint64_t field8;
 };
 
-void BSTHashMapBase_GetValue_BGSMaterialType(uint64_t* a, StandInStruct* b, uint64_t* c)
+void BSTHashMapBase_GetValue_BGSMaterialType(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
 {
-    uint64_t* ptr = (uint64_t*)b->field0;
+    uint64_t* ptr = (uint64_t*)aWhere->field0;
     if (ptr != 0)
     {
-        *c = ptr[1];
+        *aValue = ptr[1];
     }
 }
 }   // namespace ns_BSTHashMapBase_GetValue_BGSMaterialType
@@ -2792,12 +2792,12 @@ struct StandInStruct {
     uint64_t field8;
 };
 
-void BSTScatterTableBase_GetValueImpl_BGSMaterialType(uint64_t* a, StandInStruct* b, uint64_t* c)
+void BSTScatterTableBase_GetValueImpl_BGSMaterialType(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
 {
-    uint64_t* ptr = (uint64_t*)b->field0;
+    uint64_t* ptr = (uint64_t*)aWhere->field0;
     if (ptr != 0)
     {
-        *c = ptr[1];
+        *aValue = ptr[1];
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_BGSMaterialType
@@ -2859,34 +2859,34 @@ void BSTScatterTableKernel_InitializeTable_BGSImpactData(ArrayObject* obj, void*
 // @f4 0x1404af860
 namespace ns_BSTBTreePolicy_MoveToNode_BGSImpactData {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BGSImpactData(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BGSImpactData(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BGSImpactData
 
 // @f4 0x1404af8e0
 namespace ns_BSTBTreePolicy_MoveToNode_BGSTextureSet {
-void BSTBTreePolicy_MoveToNode_BGSTextureSet(uint64_t* destination, uint32_t destinationIndex,
-                   const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BGSTextureSet(uint64_t* apDestNode, uint32_t auiDestIndex,
+                   const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        const size_t bytes = static_cast<size_t>(count) * sizeof(*source);
-        memcpy_s(destination + to, bytes, source + from, bytes);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        const size_t bytes = static_cast<size_t>(auiCount) * sizeof(*apSourceNode);
+        memcpy_s(apDestNode + to, bytes, apSourceNode + from, bytes);
 
         const size_t channelStride = 7;
         from += channelStride;
         to += channelStride;
-        memcpy_s(destination + to, bytes, source + from, bytes);
+        memcpy_s(apDestNode + to, bytes, apSourceNode + from, bytes);
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BGSTextureSet
@@ -3012,9 +3012,9 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::BSTBTreePolicy_Node_QRightEntryNode_BGSImpactData(uint32_t index) const
+void* Object::BSTBTreePolicy_Node_QRightEntryNode_BGSImpactData(uint32_t auiIndex) const
 {
-    return items[index + 1];
+    return items[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BGSImpactData
 
@@ -3029,9 +3029,9 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::BSTBTreePolicy_Node_QRightEntryNode_BGSTextureSet(uint32_t index) const
+void* Object::BSTBTreePolicy_Node_QRightEntryNode_BGSTextureSet(uint32_t auiIndex) const
 {
-    return items[index + 1];
+    return items[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BGSTextureSet
 
@@ -3169,12 +3169,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSImpactData(BSTScatt
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -3183,7 +3183,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_
             BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -3192,7 +3192,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -3247,7 +3247,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_BSTScrapSet(Tree* tree, const uint64_t& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_BSTScrapSet(Tree* tree, const uint64_t& arKey, const uint64_t& arValue) {
     if (tree->root == 0) {
         TreeNode* first = tree->AllocNode();
         first->keyCount = 0;
@@ -3259,7 +3259,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_BSTScrapSet(Tree* tree, 
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, key, value, position, true);
+    bool inserted = BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, arKey, arValue, position, true);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->keyCount = 1;
@@ -3320,7 +3320,7 @@ struct LocalTree {
     }
 };
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_BSTScrapSet(LocalTree* tree, const uint64_t& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_BSTScrapSet(LocalTree* tree, const uint64_t& arKey, const uint64_t& arValue) {
     if (tree->root == 0) {
         TreeNode* first = tree->AllocNode();
         first->keyCount = 0;
@@ -3332,7 +3332,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_BSTScrapSet(LocalTree* t
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, key, value, position, true);
+    bool inserted = BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, arKey, arValue, position, true);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->keyCount = 1;
@@ -3352,13 +3352,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSImpactData(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSImpactData(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator
@@ -3366,14 +3366,14 @@ void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTable
 // @f4 0x1404b0130
 namespace ns_BSTBTreePolicy_ShiftRight_BGSImpactData {
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_BGSImpactData(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BGSImpactData(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - index;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
 
-    memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
-    memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 1, count * sizeof(uint64_t), apNode + auiStart, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 8, count * sizeof(uint64_t), apNode + auiStart + 7, count * sizeof(uint64_t));
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BGSImpactData
 

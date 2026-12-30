@@ -343,9 +343,9 @@ void hknpHybridBroadPhaseUtils::removeFromLeaf(
   for (int iIdx = 0; iIdx < numIdx; ++iIdx) {
     hknpBodyId bid = idx[iIdx];
     int location = -1;
-    for (int j = 0; j < thisLeafData.m_numAabbs; ++j) {
-      if (thisLeafData.m_aabbs[j].getKey() == bid.m_value) {
-        location = j;
+    for (int i = 0; i < thisLeafData.m_numAabbs; ++i) {
+      if (thisLeafData.m_aabbs[i].getKey() == bid.m_value) {
+        location = i;
         break;
       }
     }
@@ -355,8 +355,8 @@ void hknpHybridBroadPhaseUtils::removeFromLeaf(
     if (!contained) {
       hkAabb16 vol;
       vol.set(thisLeafData.m_aabbs[0]);
-      for (int j = 1; j < thisLeafData.m_numAabbs; ++j)
-        vol.includeAabb(thisLeafData.m_aabbs[j]);
+      for (int i = 1; i < thisLeafData.m_numAabbs; ++i)
+        vol.includeAabb(thisLeafData.m_aabbs[i]);
       thisLeaf.m_volume.copyBounds(vol);
     }
   }
@@ -478,14 +478,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -506,14 +506,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -591,10 +591,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -618,14 +618,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -712,10 +712,10 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-Object* hkArrayBase_expandOne_LeafData(EntryArray* array, void* lock)
+Object* hkArrayBase_expandOne_LeafData(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (RecordArray*)array, 0x200);
+        hkArrayUtil_reserveMore(alloc, (RecordArray*)array, 0x200);
 
     return array->data + array->size++;
 }
@@ -759,11 +759,11 @@ public:
 
 // src: PC_PDB_2019 0x14179a5f0
 template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, e);
+	hkConstructElements(m_data + m_size, 1, t);
 	m_size++;
 }
 
@@ -789,16 +789,16 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArrayBase_OptimizeStruct_pushBack(EntryArray* array, void* allocator, const OptimizeStruct* entry)
+void hkArrayBase_OptimizeStruct_pushBack(EntryArray* array, void* alloc, const OptimizeStruct* t)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, (RecordArray*)array, 0x20);
+        hkArrayUtil_reserveMore(alloc, (RecordArray*)array, 0x20);
 
     OptimizeStruct* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -825,20 +825,20 @@ struct EntryArray {
 };
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* lock, const UpdateWorkStruct* entry)
+void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* alloc, const UpdateWorkStruct* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (RecordArray*)array, 0x18);
+        hkArrayUtil_reserveMore(alloc, (RecordArray*)array, 0x18);
 
     UpdateWorkStruct* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->m_nodeIdx = entry->m_nodeIdx;
-        slot->m_bufferStartIdx = entry->m_bufferStartIdx;
-        slot->m_numValidEntries = entry->m_numValidEntries;
-        slot->m_bufferSize = entry->m_bufferSize;
-        slot->m_writeIdxBufferIdx = entry->m_writeIdxBufferIdx;
-        slot->m_tHelperIdx = entry->m_tHelperIdx;
+        slot->m_nodeIdx = t->m_nodeIdx;
+        slot->m_bufferStartIdx = t->m_bufferStartIdx;
+        slot->m_numValidEntries = t->m_numValidEntries;
+        slot->m_bufferSize = t->m_bufferSize;
+        slot->m_writeIdxBufferIdx = t->m_writeIdxBufferIdx;
+        slot->m_tHelperIdx = t->m_tHelperIdx;
     }
     ++array->size;
 }
@@ -863,15 +863,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-LocalHashSlot* hkArrayBase_reserve_hknpHybridBroadPhase(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_reserve_hknpHybridBroadPhase(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlotCopy*)slot, key, (HashTableCopy*)table, capacity, 8);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve((HashSlotCopy*)slot, alloc, (HashTableCopy*)table, n, 8);
     }
     else
     {
@@ -897,15 +897,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlotCopy*)(slot), key, (HashTableCopy*)(table), capacity, 0x18);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve((HashSlotCopy*)(slot), alloc, (HashTableCopy*)(table), n, 0x18);
     }
     else
     {
@@ -932,15 +932,15 @@ struct HashTableCopy
 
 void hkArrayUtil_reserve(HashSlotCopy* slot, void* key, HashTableCopy* table, int capacity, int mode);
 
-HashSlotCopy* hkArrayBase_reserve_TraverseHelper(HashTableCopy* table, HashSlotCopy* slot, void* key, int capacity)
+HashSlotCopy* hkArrayBase_reserve_TraverseHelper(HashTableCopy* table, HashSlotCopy* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x14);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x14);
     }
     else
     {
@@ -966,15 +966,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlotCopy*)(slot), key, (HashTableCopy*)(table), capacity, 8);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve((HashSlotCopy*)(slot), alloc, (HashTableCopy*)(table), n, 8);
     }
     else
     {
@@ -1074,15 +1074,15 @@ public:
 
 // src: PC_PDB_2019 0x14179a930
 template <>
-void hkArrayBase<hkRadixSort::SortData32>::_setSize(hkMemoryAllocator& alloc, int size)
+void hkArrayBase<hkRadixSort::SortData32>::_setSize(hkMemoryAllocator& alloc, int n)
 {
     int capacity = getCapacity();
-    if (capacity < size) {
+    if (capacity < n) {
         int doubled = capacity * 2;
-        int newCapacity = size < doubled ? doubled : size;
+        int newCapacity = n < doubled ? doubled : n;
         hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(hkRadixSort::SortData32));
     }
-    m_size = size;
+    m_size = n;
 }
 }   // namespace ns_hkArrayBase_hkRadixSort_SortData32_setSize
 
@@ -1159,10 +1159,10 @@ struct Object
 void hkAlgorithm_insertionSort_hkAabb16(void*, int);
 void hkAabb16_setExtents(void*, void*, int);
 
-void buildLeafIncremental(void* apArg1, Object* apArg2)
+void buildLeafIncremental(void* leaf, Object* leafData)
 {
-    hkAabb16_setExtents(apArg1, &apArg2->m10, apArg2->m0);
-    hkAlgorithm_insertionSort_hkAabb16(&apArg2->m10, apArg2->m0);
+    hkAabb16_setExtents(leaf, &leafData->m10, leafData->m0);
+    hkAlgorithm_insertionSort_hkAabb16(&leafData->m10, leafData->m0);
 }
 }   // namespace ns_buildLeafIncremental
 
@@ -1387,8 +1387,8 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext *queryContext,
                                         hknpCollisionQueryCollector *collector,
                                         hknpCollisionQueryCollector *startCollector)
 {
-    Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
-    monitor->timer("TtCastShape");
+    Monitor *_timerStreamPtr129 = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
+    _timerStreamPtr129->timer("TtCastShape");
     hkTransformf queryShapeToWorldFullTransform;
     queryShapeToWorldFullTransform = *queryShapeInfo.m_shapeToWorld;
     queryShapeToWorldFullTransform.getTranslation()._setTransformedPos(*targetShapeInfo.m_shapeToWorld, query.m_origin);
@@ -1399,7 +1399,7 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext *queryContext,
     queryToTarget._setMulInverseMul(*targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
     hknpCollisionQueryDispatcherBase_castShape(queryContext->m_dispatcher, queryContext, query, queryShapeInfoWithFullTransform, &targetShape,
                   targetShapeFilterData, targetShapeInfo, queryToTarget, false, collector, startCollector);
-    monitor->timer(str_Et);
+    _timerStreamPtr129->timer(str_Et);
 }
 }   // namespace ns_hknpShapeQueryInterface_castShape_hknpShapeQueryInfo
 
@@ -1788,14 +1788,14 @@ struct Owner {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hknpHybridAabbTree_deallocateLeafDataIdx(Owner* owner, int32_t value)
+void hknpHybridAabbTree_deallocateLeafDataIdx(Owner* owner, int32_t idx)
 {
     IntArray* array = &owner->array;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (RecordArray*)array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
+    array->data[(int64_t)(int32_t)array->unk08] = idx;
     array->unk08++;
     owner->unk24--;
 }
@@ -2025,26 +2025,26 @@ public:
 // Records the node at the next level and its leaves from leafIndex on; returns the index after its last leaf.
 // src: PC_PDB_2019 0x14179c570
 template <class KeyType, class ValueType, class AabbType>
-int TraverseHelper<KeyType, ValueType, AabbType>::fillAndReturn(Node* node, int& levelIndex, int leafIndex)
+int TraverseHelper<KeyType, ValueType, AabbType>::fillAndReturn(Node* node, int& dataLocation, int leafLocation)
 {
-    LevelData& level = m_levels.m_data[levelIndex];
+    LevelData& myData = m_levels.m_data[dataLocation];
     if (node->m_children[1] == 0x7fffffff) {
-        level.m_firstLeaf = leafIndex;
-        level.m_leftCount = 0;
-        level.m_rightCount = 0;
-        ++levelIndex;
-        m_leaves.m_data[leafIndex] = node;
-        return leafIndex + 1;
+        myData.m_firstLeaf = leafLocation;
+        myData.m_leftCount = 0;
+        myData.m_rightCount = 0;
+        ++dataLocation;
+        m_leaves.m_data[leafLocation] = node;
+        return leafLocation + 1;
     }
-    level.m_firstLeaf = leafIndex;
-    ++levelIndex;
-    level.m_leftLevel = levelIndex;
-    int middle = fillAndReturn(&m_tree->m_nodes.m_data[node->m_children[0]], levelIndex, leafIndex);
-    level.m_leftCount = middle - leafIndex;
-    level.m_rightLevel = levelIndex;
-    int end = fillAndReturn(&m_tree->m_nodes.m_data[node->m_children[1]], levelIndex, middle);
-    level.m_rightCount = end - middle;
-    return end;
+    myData.m_firstLeaf = leafLocation;
+    ++dataLocation;
+    myData.m_leftLevel = dataLocation;
+    int rightLocation = fillAndReturn(&m_tree->m_nodes.m_data[node->m_children[0]], dataLocation, leafLocation);
+    myData.m_leftCount = rightLocation - leafLocation;
+    myData.m_rightLevel = dataLocation;
+    int nextLeafLocation = fillAndReturn(&m_tree->m_nodes.m_data[node->m_children[1]], dataLocation, rightLocation);
+    myData.m_rightCount = nextLeafLocation - rightLocation;
+    return nextLeafLocation;
 }
 
 template int TraverseHelper<unsigned int, unsigned int, hkAabb16>::fillAndReturn(Node* node, int& levelIndex, int leafIndex);
@@ -2191,13 +2191,13 @@ struct CenterElem {
     uint32_t c[3];
 };
 
-void target(const CenterElem* elems, int count, Aabb16* aabb) {
-    for (int i = 0; i < count; ++i) {
+void target(const CenterElem* idxStart, int numIdx, Aabb16* aabbInOut) {
+    for (int i = 0; i < numIdx; ++i) {
         uint32_t center[3];
-        center[0] = elems[i].c[0] >> 1;
-        center[1] = elems[i].c[1] >> 1;
-        center[2] = elems[i].c[2] >> 1;
-        aabb->includePoint(center);
+        center[0] = idxStart[i].c[0] >> 1;
+        center[1] = idxStart[i].c[1] >> 1;
+        center[2] = idxStart[i].c[2] >> 1;
+        aabbInOut->includePoint(center);
     }
 }
 }   // namespace ns_includeCentersToAabb
@@ -2224,14 +2224,14 @@ struct Object2
 
 void* hknpHybridBroadPhaseInternals_assignBodiesToTrees(void*, void*, void*, int, void*);
 
-void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int apArg2)
+void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int bitIndex)
 {
-    if (((*(int*)((uint8_t*)apArg1->m8 + (((__int64)apArg2 * 9) + ((__int64)apArg2 * 9)) * 8 + 0x6c)) + 1) != 0)
+    if (((*(int*)((uint8_t*)apArg1->m8 + (((__int64)bitIndex * 9) + ((__int64)bitIndex * 9)) * 8 + 0x6c)) + 1) != 0)
     {
         if (((uint8_t*)apArg1->m10 + (__int64)apArg1->m18 * 4) != 0)
         {
             Object2* sub = (Object2*)((uint8_t*)apArg1->m10 + (__int64)apArg1->m18 * 4);
-            sub->m0 = apArg2;
+            sub->m0 = bitIndex;
         }
         ++apArg1->m18;
         if (apArg1->m18 == 0x100)
@@ -2451,11 +2451,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2483,7 +2483,7 @@ struct EntryArray
 extern uint8_t hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const OptimizeStruct* entry)
+void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const OptimizeStruct* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, 0x20);
@@ -2491,8 +2491,8 @@ void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array,
     OptimizeStruct* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;
@@ -2513,7 +2513,7 @@ struct EntryArray {
 extern uint32_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const UpdateWorkStruct* entry)
+void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const UpdateWorkStruct* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (RecordArray*)array, 0x18);
@@ -2521,12 +2521,12 @@ void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* arra
     UpdateWorkStruct* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->m_nodeIdx = entry->m_nodeIdx;
-        slot->m_bufferStartIdx = entry->m_bufferStartIdx;
-        slot->m_numValidEntries = entry->m_numValidEntries;
-        slot->m_bufferSize = entry->m_bufferSize;
-        slot->m_writeIdxBufferIdx = entry->m_writeIdxBufferIdx;
-        slot->m_tHelperIdx = entry->m_tHelperIdx;
+        slot->m_nodeIdx = e->m_nodeIdx;
+        slot->m_bufferStartIdx = e->m_bufferStartIdx;
+        slot->m_numValidEntries = e->m_numValidEntries;
+        slot->m_bufferSize = e->m_bufferSize;
+        slot->m_writeIdxBufferIdx = e->m_writeIdxBufferIdx;
+        slot->m_tHelperIdx = e->m_tHelperIdx;
     }
     ++array->size;
 }

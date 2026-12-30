@@ -132,17 +132,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e1e9b0
-void bhkCharacterRigidBody::SetLinearVelocity(const hkVector4f& velocity, float deltaTime)
+void bhkCharacterRigidBody::SetLinearVelocity(const hkVector4f& arVel, float afTimeStep)
 {
     hknpBSCharacterRigidBody* character = spCharacter;
     if (character) {
         const bhkWorldLock lock(character->getWorld());
         bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* deferred = character->GetDeferredCommands();
         if (deferred) {
-            const bhkCharRigidBodyManager::SetCharRBLinVelCmd command = { character, velocity, deltaTime };
+            const bhkCharRigidBodyManager::SetCharRBLinVelCmd command = { character, arVel, afTimeStep };
             deferred->setLinearVelocity.Add(command);
         } else {
-            character->setLinearVelocity(velocity, hkSimdFloat32(deltaTime), false);
+            character->setLinearVelocity(arVel, hkSimdFloat32(afTimeStep), false);
         }
     }
 }

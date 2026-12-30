@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpConvexShape(Object* apArg1)
+void cleanupLoadedObjecthknpConvexShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpConvexShape
 
@@ -43,9 +43,9 @@ void hknpConvexShape_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehknpConvexShape()
 {
-    Result result;
-    hknpConvexShape_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hknpConvexShape_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpConvexShape
 

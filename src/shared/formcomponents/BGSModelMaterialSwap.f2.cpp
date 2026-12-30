@@ -31,11 +31,11 @@ class NiAVObject;
 struct Caps { float* d; void** b; void** e; void** a; float* c; };
 extern float real_7f7fffff;
 void BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(void*, const Caps&);
-void BGSModelMaterialSwap_Apply(void* a, void* b, float c, float d, void* e) {
-    if (a) {
-        if (b || c != real_7f7fffff || d != real_7f7fffff) {
-            Caps caps = { &d, &b, &e, &a, &c };
-            BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(a, caps);
+void BGSModelMaterialSwap_Apply(void* ap3D, void* apSwap, float afBaseColorRemappingIndex, float afColorRemappingIndexOverride, void* apRequestOnlyTask) {
+    if (ap3D) {
+        if (apSwap || afBaseColorRemappingIndex != real_7f7fffff || afColorRemappingIndexOverride != real_7f7fffff) {
+            Caps caps = { &afColorRemappingIndexOverride, &apSwap, &apRequestOnlyTask, &ap3D, &afBaseColorRemappingIndex };
+            BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(ap3D, caps);
         }
     }
 }

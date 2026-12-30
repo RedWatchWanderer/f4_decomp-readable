@@ -79,9 +79,9 @@ struct BSEffectShader {
 
 void BSShader_EndTechnique(BSEffectShader* shader);
 
-void BSEffectShader::RestoreTechnique(uint32_t technique)
+void BSEffectShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
-    if (technique & 0x1000) {
+    if (auiCurrentPass & 0x1000) {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
         if (state.View(3)) {
             state.DirtyViews() |= 8;
@@ -97,11 +97,11 @@ void BSEffectShader::RestoreTechnique(uint32_t technique)
             state.AlphaToCoverage() = 1;
         }
     }
-    if (technique & 0x10000000)
+    if (auiCurrentPass & 0x10000000)
         StateOf(BSGraphics_pCurContext).SetDepthMode(1);
-    else if (technique & 0x40000000)
+    else if (auiCurrentPass & 0x40000000)
         StateOf(BSGraphics_pCurContext).SetDepthMode(1);
-    if (technique & 0x8000000) {
+    if (auiCurrentPass & 0x8000000) {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
         if (state.StencilMode() != 0) {
             state.Dirty() |= 8;
@@ -186,10 +186,10 @@ struct BSEffectShader {
 
 
 
-void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* pass)
+void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurrentPass)
 {
-    const BSShaderProperty* material = pass->pShaderProperty;
-    if (((material->ulFlags & (1ULL << 32)) <= 0) && pass->eAccumulationHint != 3) {
+    const BSShaderProperty* material = apCurrentPass->pShaderProperty;
+    if (((material->ulFlags & (1ULL << 32)) <= 0) && apCurrentPass->eAccumulationHint != 3) {
         RenderPassState& depth = CurrentPassState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
@@ -227,7 +227,7 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* pass)
             depth.depthMode = 3;
         }
     }
-    if ((pass->pShaderProperty->ulFlags & (1ULL << 45)) > 0) {
+    if ((apCurrentPass->pShaderProperty->ulFlags & (1ULL << 45)) > 0) {
         RenderPassState& raster = CurrentPassState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
@@ -734,10 +734,10 @@ namespace ns_BSEffectShader_lambda_438ac3e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, void** appObject)
+bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSEffectShader_lambda_438ac3e3_operator_call
@@ -758,9 +758,9 @@ namespace ns_BSEffectShader_lambda_ec22a14b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSEffectShader_lambda_ec22a14b_helper_func_cdecl(void* apArg)
+bool BSEffectShader_lambda_ec22a14b_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSEffectShader_lambda_ec22a14b_helper_func_cdecl
@@ -827,22 +827,22 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t index, Texture* source, uint32_t minSlot)
+void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t auiStage, Texture* apTexture, uint32_t auiMinLOD)
 {
-    void* pointer = source ? source->pSRView : 0;
+    void* pointer = apTexture ? apTexture->pSRView : 0;
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.pointers[index] != pointer)
+    if (s.pointers[auiStage] != pointer)
     {
-        s.pointers[index] = pointer;
-        s.dirtyA |= 1 << index;
+        s.pointers[auiStage] = pointer;
+        s.dirtyA |= 1 << auiStage;
     }
-    uint32_t slot = source->uiMinLOD;
-    if (slot > minSlot)
-        minSlot = slot;
-    if (s.slots[index] != minSlot)
+    uint32_t slot = apTexture->uiMinLOD;
+    if (slot > auiMinLOD)
+        auiMinLOD = slot;
+    if (s.slots[auiStage] != auiMinLOD)
     {
-        s.slots[index] = minSlot;
-        s.dirtyB |= 1 << index;
+        s.slots[auiStage] = auiMinLOD;
+        s.dirtyB |= 1 << auiStage;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetTexture_BSEffectShader

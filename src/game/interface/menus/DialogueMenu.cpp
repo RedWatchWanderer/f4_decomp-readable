@@ -507,8 +507,8 @@ UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
             SetIsLookingAtSpeaker(data->value);
         } else if (data->eventName == InterfaceStrings::QDialogueSetButtonText()) {
             SetClipColorByDifficulty(*DialogueButtonObjs[data->buttonIndex], data->difficulty, data->value);
-            Scaleform::GFx::Value args[2] = { static_cast<unsigned int>(data->buttonIndex), data->buttonText.c_str() };
-            menuObj.Invoke("SetButtonText", 0, args, 2);
+            Scaleform::GFx::Value params[2] = { static_cast<unsigned int>(data->buttonIndex), data->buttonText.c_str() };
+            menuObj.Invoke("SetButtonText", 0, params, 2);
         } else if (data->eventName == InterfaceStrings::QDialogueShowButtons()) {
             menuObj.Invoke("ShowButtonHelp");
             AreButtonsShown = true;
@@ -626,7 +626,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x14126b8c0
-void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
+void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
     const BSTSmartPointer<TESCameraState> cameraState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState.get());
     bool cursorMenuOpen = false;
     if (useCursor && bUseDialogueCursor.uValue.b) {
@@ -637,7 +637,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
         const unsigned int width = BSGraphics_gState_uiScreenWidth;
         const float divider = fDialogueScreenDivider.uValue.f;
         const int side = static_cast<int>(width * divider);
-        const int x = event->x;
+        const int x = apEvent->x;
         float horizontal;
         if (x <= side)
             horizontal = static_cast<float>(side - x) / static_cast<float>(side) * -1.0f;
@@ -650,7 +650,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
         const unsigned int height = BSGraphics_gState_uiScreenHeight;
         const int top = static_cast<int>(height * divider);
         const int bottom = static_cast<int>(height * fDialogueScreenBottomDivider.uValue.f);
-        const int y = event->y;
+        const int y = apEvent->y;
         float vertical = 0.0f;
         if (y <= top)
             vertical = static_cast<float>(top - y) / static_cast<float>(top);
@@ -662,7 +662,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
     } else {
         BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(0.0f, 0.0f);
     }
-    event->handled = CursorMoveEvent::kHandled;
+    apEvent->handled = CursorMoveEvent::kHandled;
 }
 }   // namespace ns_DialogueMenu_HandleEvent_CursorMoveEvent
 
@@ -844,10 +844,10 @@ public:
 void DialogueMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
-    BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::ValueData perkEvent = CurrentPerkVB.TakeData();
-    if (perkEvent.changed && perkEvent.value.HasValue()) {
-        HUDPerkVaultBoySwfDisplayEvent displayEvent = *perkEvent.value;
-        if (displayEvent.playSpeechChallengeAnim) {
+    BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::ValueData vaultBoyAnim = CurrentPerkVB.TakeData();
+    if (vaultBoyAnim.changed && vaultBoyAnim.value.HasValue()) {
+        HUDPerkVaultBoySwfDisplayEvent vbDisplayData = *vaultBoyAnim.value;
+        if (vbDisplayData.playSpeechChallengeAnim) {
             menuObj.Invoke("PlaySpeechChallengeAnim");
             UIUtils::PlayMenuSound("UISpeechChallengePass");
             bool showing = true;
@@ -1050,12 +1050,12 @@ public:
 
 // Allocates and constructs a DialogueMenu.  src: reasoned (the TMenuFactory shape; it constructs a DialogueMenu)
 template <>
-IMenu* TMenuFactory<DialogueMenu, &g_pDialogueMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<DialogueMenu, &g_pDialogueMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x168);  // sizeof(DialogueMenu)
     if (memory) {
-        return static_cast<DialogueMenu*>(memory)->DialogueMenu_ctor(message);
+        return static_cast<DialogueMenu*>(memory)->DialogueMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -1105,10 +1105,10 @@ struct LockScope {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSource* self, ValueSink** sink)
+int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSource* self, ValueSink** arEvent)
 {
     LockScope guard(&self->lock);
-    ValueSink* target = *sink;
+    ValueSink* target = *arEvent;
     if (self->hasValue) {
         target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
@@ -1154,13 +1154,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(object);

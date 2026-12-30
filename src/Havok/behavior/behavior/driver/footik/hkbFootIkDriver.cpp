@@ -279,9 +279,9 @@ public:
 
 // Copies out the vector stored at 0x20. The symbol names this getAlignWithGroundRotation, but the code reads the
 // field the layout calls m_errorOutTranslation; the next function (0x1417262b0) reads m_alignWithGroundRotation.
-void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const
+void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& errorOutTranslation) const
 {
-    alignWithGroundRotation.m_vec.m_quad = m_errorOutTranslation.m_quad;
+    errorOutTranslation.m_vec.m_quad = m_errorOutTranslation.m_quad;
 }
 }   // namespace ns_hkbFootIkDriver_getErrorOutTranslation
 
@@ -500,9 +500,9 @@ struct hkbFootIkDriver
     void hkbFootIkDriver_setTimestep(float v);
 };
 
-void hkbFootIkDriver::hkbFootIkDriver_setTimestep(float v)
+void hkbFootIkDriver::hkbFootIkDriver_setTimestep(float timestep)
 {
-    m_timeStep = v;
+    m_timeStep = timestep;
 }
 }   // namespace ns_hkbFootIkDriver_setTimestep
 
@@ -570,7 +570,7 @@ class hkbFootIkDriver { char pad[16]; Arr m_legs; float computeError(float); };
 
 static inline float mn2(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&b), _mm_load_ss(&a))); }
 static inline float mx2(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&b), _mm_load_ss(&a))); }
-float hkbFootIkDriver::computeError(float bias) {
+float hkbFootIkDriver::computeError(float errorUpDownBias) {
     Leg* d = m_legs.data;
     int n = m_legs.size;
     float hi = d[0].field;
@@ -580,7 +580,7 @@ float hkbFootIkDriver::computeError(float bias) {
         lo = mn2(lo, v);
         hi = mx2(hi, v);
     }
-    return (real_3f800000 - bias) * hi + lo * bias;
+    return (real_3f800000 - errorUpDownBias) * hi + lo * errorUpDownBias;
 }
 }   // namespace ns_hkbFootIkDriver_computeError
 
@@ -602,25 +602,25 @@ class hkbFootIkDriver
 };
 
 // src: PC_PDB_2019 0x141728d00
-void hkbFootIkDriver::computeAxis(hkFloat32 alignFraction, const hkVector4f& referenceAxis, hkVector4f& axisInOut)
+void hkbFootIkDriver::computeAxis(hkFloat32 alignFraction, const hkVector4f& from, hkVector4f& toInOut)
 {
     if (alignFraction >= 1.0f) {
         return;
     }
 
     hkQuaternionf rotation;
-    const hkSimdFloat32 dot = axisInOut.dot<3>(referenceAxis);
+    const hkSimdFloat32 dot = toInOut.dot<3>(from);
     const hkSimdFloat32 parallel = hkSimdFloat32::fromFloat(0.99999f);
     if (dot.isGreater(parallel)) {
         rotation.setIdentity();
     } else if (dot.isLess(-parallel)) {
-        rotation.setFlippedRotation(referenceAxis);
+        rotation.setFlippedRotation(from);
     } else {
         const hkSimdFloat32 half = hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
         const hkSimdFloat32 cosHalfSquared = half * dot + half;
         const hkSimdFloat32 invCosHalf = cosHalfSquared.sqrtInverse();
         hkVector4f cross;
-        cross.setCross(referenceAxis, axisInOut);
+        cross.setCross(from, toInOut);
         hkSimdFloat32 imagScale = invCosHalf * half;
 
         // Close to antiparallel, recover the imaginary magnitude independently of the cross length.
@@ -640,10 +640,10 @@ void hkbFootIkDriver::computeAxis(hkFloat32 alignFraction, const hkVector4f& ref
         hkVector4f rotationAxis;
         rotation.getAxis(rotationAxis);
         rotation.setAxisAngle(rotationAxis, angle);
-        axisInOut.setRotatedDir(rotation, referenceAxis);
-        axisInOut.normalize<3>();
+        toInOut.setRotatedDir(rotation, from);
+        toInOut.normalize<3>();
     } else {
-        axisInOut = referenceAxis;
+        toInOut = from;
     }
 }
 }   // namespace ns_hkbFootIkDriver_computeAxis
@@ -667,10 +667,10 @@ struct hkLifoAllocator
 
 void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* allocator, int32_t alignedSize);
 
-void* hkAllocateStack_bool(uint32_t size)
+void* hkAllocateStack_bool(uint32_t n)
 {
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int32_t aligned = (size + 0x7f) & ~0x7f;
+    int32_t aligned = (n + 0x7f) & ~0x7f;
     uint8_t* current = allocator->m_cur;
     uint8_t* next = current + aligned;
     if (aligned > allocator->m_slabSize || next > allocator->m_end)
@@ -952,10 +952,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaFootPlacementIkSolver_operator_new(unsigned long long value)
+void hkaFootPlacementIkSolver_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaFootPlacementIkSolver_operator_new
 
@@ -1023,11 +1023,11 @@ struct Array
 };
 
 // src: New Vegas Havok array release reference.
-void Array::hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(InternalLegData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(InternalLegData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1053,11 +1053,11 @@ struct Array
     void hkArrayBase_hkQuaternionf_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkQuaternionf_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hkQuaternionf_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkQuaternionf));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkQuaternionf));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1073,11 +1073,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbFootIkDriver_InternalLegData_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkbFootIkDriver_InternalLegData_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x30);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x30);
         return res;
     }
     *res = 0;
@@ -1095,11 +1095,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkQuaternionf_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkQuaternionf_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
         return res;
     }
     *res = 0;
@@ -1297,9 +1297,9 @@ struct hkbCharacter {
 // src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy. Name unknown.
 unsigned int hkbCharacter::getCapabilities()
 {
-    unsigned int flags = m_effectiveCapabilities;
-    hkbCharacter_clearUnsupportedBits(this, &flags, 0);
-    return flags;
+    unsigned int currentCapabilities = m_effectiveCapabilities;
+    hkbCharacter_clearUnsupportedBits(this, &currentCapabilities, 0);
+    return currentCapabilities;
 }
 }   // namespace ns_hkbCharacter_getCapabilities
 

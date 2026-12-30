@@ -37,9 +37,9 @@ namespace ns_BGSFootstepManager_IsFootstepEvent {
 extern char ValidFootstepTags[];
 void BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
 
-void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 auiArg1)
+void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
 {
-	BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, auiArg1 + 8);
+	BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
 }
 }   // namespace ns_BGSFootstepManager_IsFootstepEvent
 
@@ -96,10 +96,10 @@ namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSFootstepManager_lambda_53c48bf4_operator_call(unsigned int* apValue, void** appObject)
+bool BGSFootstepManager_lambda_53c48bf4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call
@@ -110,9 +110,9 @@ namespace ns_BGSFootstepManager_lambda_e3e41769_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSFootstepManager_lambda_e3e41769_operator_call(void*, void** handle)
+bool BGSFootstepManager_lambda_e3e41769_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSFootstepManager_lambda_e3e41769_operator_call
@@ -122,9 +122,9 @@ namespace ns_BGSFootstepManager_lambda_e3e41769_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSFootstepManager_lambda_e3e41769_helper_func_cdecl(void* apArg)
+bool BGSFootstepManager_lambda_e3e41769_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSFootstepManager_lambda_e3e41769_helper_func_cdecl
@@ -171,8 +171,8 @@ struct TESDataHandler {
 };
 
 // Registers the extra data of every live form in the group.
-void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t group) {
-    FormArray& forms = groups[group];
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t aeType) {
+    FormArray& forms = groups[aeType];
     for (FormArray::iterator it = forms.begin(), last = forms.end(); it != last; ++it) {
         TESForm* form = *it;
         if (form && !form->IsDeleted()) {

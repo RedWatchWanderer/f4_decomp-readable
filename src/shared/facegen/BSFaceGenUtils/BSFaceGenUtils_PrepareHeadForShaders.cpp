@@ -67,13 +67,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x14068beb0
-void BSFaceGenUtils::PrepareHeadForShaders(const BSScrapArray<BGSHeadPart*>& arHeadPartA, BSFaceGenNiNode* apNode, TESNPC* apNPC, BSFaceGenPendingHeadData* apPendingData)
+void BSFaceGenUtils::PrepareHeadForShaders(const BSScrapArray<BGSHeadPart*>& arHeadPartA, BSFaceGenNiNode* apNode, TESNPC* apNPC, BSFaceGenPendingHeadData* apPendingHeadData)
 {
     ScopedMemoryContext context(0x4d);
     if (!apNode)
         return;
     for (BGSHeadPart* pHeadPart : arHeadPartA)
-        PrepareHeadPartForShaders(apNode, pHeadPart, apNPC, apPendingData);
+        PrepareHeadPartForShaders(apNode, pHeadPart, apNPC, apPendingHeadData);
     NiUpdateData UpdateData;
     apNode->Update(UpdateData);
 }

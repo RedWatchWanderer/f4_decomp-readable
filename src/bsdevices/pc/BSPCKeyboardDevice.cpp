@@ -104,11 +104,11 @@ struct BSPCKeyboardDevice
 
 extern uint32_t (*imp_MapVirtualKeyA)(uint32_t code, uint32_t mapType);
 
-void BSPCKeyboardDevice::ProcessWinPCRawInput(const tagRAWINPUT* input)
+void BSPCKeyboardDevice::ProcessWinPCRawInput(const tagRAWINPUT* apInputData)
 {
-    uint32_t key = input->data_mouse_usButtonData;
-    uint32_t flags = input->data_keyboard_Flags;
-    uint32_t makeCode = input->data_mouse_usFlags;
+    uint32_t key = apInputData->data_mouse_usButtonData;
+    uint32_t flags = apInputData->data_keyboard_Flags;
+    uint32_t makeCode = apInputData->data_mouse_usFlags;
 
     if (key == 0xff)
         return;

@@ -220,11 +220,11 @@ bool BSPathBuilder::BuildPath() {
         const float maxDrop = 64.0f;
         const uint8_t originTraversalFlags = request->traversalFlags;
         const float originWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(origin);
-        FindTriangleForLocationWaterFilter originFilter(originWaterHeight, originTraversalFlags, 0.0f, maxDrop);
+        FindTriangleForLocationWaterFilter originWaterFilter(originWaterHeight, originTraversalFlags, 0.0f, maxDrop);
 
         const uint8_t destinationTraversalFlags = request->traversalFlags;
         const float destinationWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(request->destination);
-        FindTriangleForLocationWaterFilter destinationFilter(
+        FindTriangleForLocationWaterFilter destinationWaterFilter(
             destinationWaterHeight, destinationTraversalFlags, 0.0f, maxDrop);
 
         if (solution->virtualNodeCount == 0) {
@@ -238,7 +238,7 @@ bool BSPathBuilder::BuildPath() {
                 destinationRequest->destination, "Request Destination: ");
             GetTracker(request).Message("Resolving Navmesh Infos");
 
-            if (origin.ResolveNavMeshInfo(originFilter)) {
+            if (origin.ResolveNavMeshInfo(originWaterFilter)) {
                 originNavmesh = origin.GetBestNavMeshInfo();
             }
             while (!origin.HasNavMeshData() && request->optionalStarts.size > 0) {
@@ -251,16 +251,16 @@ bool BSPathBuilder::BuildPath() {
                 }
                 request->optionalStarts.PopBack();
 
-                if (origin.ResolveNavMeshInfo(originFilter)) {
+                if (origin.ResolveNavMeshInfo(originWaterFilter)) {
                     originNavmesh = origin.GetBestNavMeshInfo();
                 }
             }
 
             if (request->SnapDestinationToNavmesh()) {
-                FindTriangleForLocationTraversableFilter closestFilter(request->traversalFlags, 0.0f, maxDrop);
-                request->destination.ResolveToClosestNavmeshAndTriangle(closestFilter);
+                FindTriangleForLocationTraversableFilter traversalFilter(request->traversalFlags, 0.0f, maxDrop);
+                request->destination.ResolveToClosestNavmeshAndTriangle(traversalFilter);
             }
-            if (request->destination.ResolveNavMeshInfo(destinationFilter)) {
+            if (request->destination.ResolveNavMeshInfo(destinationWaterFilter)) {
                 destinationNavmesh = request->destination.GetBestNavMeshInfo();
             }
 
@@ -279,8 +279,8 @@ bool BSPathBuilder::BuildPath() {
                 }
             }
         } else if (solution->virtualNodeCount > 1) {
-            origin.ResolveNavMeshInfo(originFilter);
-            request->destination.ResolveNavMeshInfo(destinationFilter);
+            origin.ResolveNavMeshInfo(originWaterFilter);
+            request->destination.ResolveNavMeshInfo(destinationWaterFilter);
             builtPath = true;
         } else {
             solution->allowPartialPath = false;
@@ -1800,15 +1800,15 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(BSPathingLocati
       }
       return BSPathManager_GetRayCastPath(&BSPathManager_QInstance_instance, spRequest, aStartLocation, aGoalLocation, aRetPath);
     }
-    BSRayCastPathRequest request;
-    request.StartLocation = aStartLocation;
-    request.GoalLocation = aGoalLocation;
-    request.eType = 2;
-    request.spInitialPathRequest.assign(spRequest.ptr);
-    BSRayCastPath path;
-    BSPathingSearchRayCast search(FLT_MAX);
-    if (search.BuildPath(request, path) == Success) {
-      BSTArray_CopyTo_BSPathManager(&path.Nodes, aRetPath);
+    BSRayCastPathRequest rayCastRequest;
+    rayCastRequest.StartLocation = aStartLocation;
+    rayCastRequest.GoalLocation = aGoalLocation;
+    rayCastRequest.eType = 2;
+    rayCastRequest.spInitialPathRequest.assign(spRequest.ptr);
+    BSRayCastPath retPath;
+    BSPathingSearchRayCast rayCastSearch(FLT_MAX);
+    if (rayCastSearch.BuildPath(rayCastRequest, retPath) == Success) {
+      BSTArray_CopyTo_BSPathManager(&retPath.Nodes, aRetPath);
       return Success;
     }
     return Failure;

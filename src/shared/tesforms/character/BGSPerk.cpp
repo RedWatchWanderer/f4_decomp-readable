@@ -43,10 +43,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSPerk_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSPerk_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_BGSPerk_lambda_3763db3e_ctor
@@ -89,9 +89,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPerk_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSPerk_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -113,8 +113,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSPerk_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPerk_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -133,9 +133,9 @@ Owner* PerkAdded_QEventSource(Object* object);
 void BSTEventSource_PerkAdded_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PerkAdded_RegisterSink(Object* object)
+void PerkAdded_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PerkAdded_Event_RegisterSink(PerkAdded_QEventSource(object), object);
+    BSTEventSource_PerkAdded_Event_RegisterSink(PerkAdded_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PerkAdded_RegisterSink
 
@@ -147,9 +147,9 @@ Owner* PerkAdded_QEventSource(Object* object);
 void BSTEventSource_PerkAdded_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PerkAdded_UnregisterSink(Object* object)
+void PerkAdded_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PerkAdded_Event_UnregisterSink(PerkAdded_QEventSource(object), object);
+    BSTEventSource_PerkAdded_Event_UnregisterSink(PerkAdded_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PerkAdded_UnregisterSink
 
@@ -168,12 +168,12 @@ void* PerkAdded_QEventSource(void);
 void BSTEventSource_PerkAdded_Event_Notify(void* registry, Event* key);
 
 // Builds a lookup key and hands it to the registry.  src: reasoned name
-void PerkAdded_NotifyOfAddedPerk(void* owner, void* value, uint8_t kind)
+void PerkAdded_NotifyOfAddedPerk(void* apAdder, void* apPerk, uint8_t uiRank)
 {
     Event key;
-    key.owner = owner;
-    key.value = value;
-    key.kind = kind;
+    key.owner = apAdder;
+    key.value = apPerk;
+    key.kind = uiRank;
     BSTEventSource_PerkAdded_Event_Notify(PerkAdded_QEventSource(), &key);
 }
 }   // namespace ns_PerkAdded_NotifyOfAddedPerk
@@ -209,40 +209,40 @@ struct QuestPerkEntryData {
     void LoadFrom(ScrapStreamer* stream);
 };
 
-void QuestPerkEntryData::LoadFrom(ScrapStreamer* stream)
+void QuestPerkEntryData::LoadFrom(ScrapStreamer* arStreamer)
 {
-    uint8_t* cursor = stream->pLoc;
+    uint8_t* cursor = arStreamer->pLoc;
     QuestPerkEntryData* result = this;
 
-    uint32_t packed = 0;
-    uint8_t* bytes = (uint8_t*)&packed;
+    uint32_t uiid = 0;
+    uint8_t* bytes = (uint8_t*)&uiid;
 
     bytes[0] = *cursor;
     cursor++;
-    stream->pLoc = cursor;
+    arStreamer->pLoc = cursor;
 
     bytes[1] = *cursor;
     cursor++;
-    stream->pLoc = cursor;
+    arStreamer->pLoc = cursor;
 
     bytes[2] = *cursor;
     cursor++;
-    stream->pLoc = cursor;
+    arStreamer->pLoc = cursor;
 
     bytes[3] = *cursor;
 
     uint8_t* next = cursor + 1;
-    stream->pLoc = next;
+    arStreamer->pLoc = next;
 
     result->unk08 = *next;
-    stream->pLoc++;
+    arStreamer->pLoc++;
 
-    uint8_t* after = stream->pLoc;
+    uint8_t* after = arStreamer->pLoc;
     uint8_t byte9 = *after;
     result->unk09 = byte9;
-    stream->pLoc++;
+    arStreamer->pLoc++;
 
-    result->pQuest = packed;
+    result->pQuest = uiid;
 }
 }   // namespace ns_QuestPerkEntryData_LoadFrom
 
@@ -369,17 +369,17 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 
 // Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void BGSQuestPerkEntry_InitItem(BGSQuestPerkEntry* a_self, TESForm* a_form)
+void BGSQuestPerkEntry_InitItem(BGSQuestPerkEntry* a_self, TESForm* apOwner)
 {
     if (a_self->Data.pQuest != nullptr) {
         unsigned int id = a_self->Data.id;
-        TESFile* file = a_form->GetFile(-1);
+        TESFile* file = apOwner->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
         a_self->Data.pQuest = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
                                                TESForm_RTTI_Type_Descriptor,
                                                TESQuest_RTTI_Type_Descriptor, 0);
         if (a_self->Data.pQuest == nullptr) {
-            a_form->vt1c8();
+            apOwner->vt1c8();
         }
     }
 }
@@ -432,18 +432,18 @@ public:
     uint8_t pad19;          // 0x19
 };
 
-bool BGSQuestPerkEntry::Load(TESFile* file)
+bool BGSQuestPerkEntry::Load(TESFile* apFile)
 {
-    uint32_t type = file->GetTESChunk();
+    uint32_t type = apFile->GetTESChunk();
     while (type) {
         switch (type) {
         case 'ATAD': {
             ChunkBuffer buffer;
-            buffer.count = file->chunkSize;
+            buffer.count = apFile->chunkSize;
             BSStreamer_ScrapAllocator_Allocate(&buffer);
             buffer.data = static_cast<uint8_t*>(buffer.ptr);
-            buffer.id = file->id;
-            if (file->GetChunkData(buffer.ptr, buffer.count)) {
+            buffer.id = apFile->id;
+            if (apFile->GetChunkData(buffer.ptr, buffer.count)) {
                 uint32_t questID = 0;
                 buffer.Read(&questID);
                 buffer.Read(&stage);
@@ -456,9 +456,9 @@ bool BGSQuestPerkEntry::Load(TESFile* file)
         case 'FKRP':
             return true;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        type = file->GetTESChunk();
+        type = apFile->GetTESChunk();
     }
     return true;
 }
@@ -493,7 +493,7 @@ void TESQuest_SetStage(Quest* quest, uint16_t objectiveIndex);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(ObjectiveState** objectives, const QuestUpdate* update);
 
-void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* actor)
+void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* apActor)
 {
     Quest* quest = objective->Data_pQuest;
     if (quest)
@@ -503,8 +503,8 @@ void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* actor
         {
             TESQuest_SetStage(objective->Data_pQuest, objective->Data_uiQuestStage);
             uint32_t handle;
-            QuestUpdate update = { *Actor_GetActorHandle(actor, &handle), objective };
-            BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(&actor->objectives, &update);
+            QuestUpdate update = { *Actor_GetActorHandle(apActor, &handle), objective };
+            BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(&apActor->objectives, &update);
         }
     }
 }
@@ -520,10 +520,10 @@ struct BGSQuestPerkEntry {
     uint8_t unk00[0x220];
 };
 
-extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, Actor* arg)
+extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, Actor* apActor)
 {
     void* out;
-    uint32_t value = *static_cast<uint32_t*>(Actor_GetActorHandle(arg, &out));
+    uint32_t value = *static_cast<uint32_t*>(Actor_GetActorHandle(apActor, &out));
     struct {
         uint32_t value;
         uint32_t pad04;
@@ -531,7 +531,7 @@ extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, Actor
     } local;
     local.value = value;
     local.ptr = self;
-    BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(reinterpret_cast<uint8_t*>(arg) + 0x220, &local, value);
+    BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(reinterpret_cast<uint8_t*>(apActor) + 0x220, &local, value);
 }
 }   // namespace ns_BGSQuestPerkEntry_RemovePerkEntry
 
@@ -628,17 +628,17 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 
 // Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void BGSAbilityPerkEntry_InitItem(BGSAbilityPerkEntry* a_self, TESForm* a_form)
+void BGSAbilityPerkEntry_InitItem(BGSAbilityPerkEntry* a_self, TESForm* apOwner)
 {
     if (a_self->ref.item != nullptr) {
         unsigned int id = a_self->ref.id;
-        TESFile* file = a_form->GetFile(-1);
+        TESFile* file = apOwner->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
         a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
                                                TESForm_RTTI_Type_Descriptor,
                                                SpellItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
-            a_form->vt1c8();
+            apOwner->vt1c8();
         }
     }
 }
@@ -774,17 +774,17 @@ void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void*, void*, i
 Object3* Actor_GetActorHandle(void*, void*);
 void Actor_AddSpell(void*, void*);
 
-void BGSAbilityPerkEntry_ApplyPerkEntry(BGSAbilityPerkEntry* apArg1, Actor* apArg2)
+void BGSAbilityPerkEntry_ApplyPerkEntry(BGSAbilityPerkEntry* apArg1, Actor* apActor)
 {
     __int64 tmp;
     StackObj20 tmp2;
     if (apArg1->m10 != 0)
     {
-        Actor_AddSpell(apArg2, apArg1->m10);
-        int value = (Actor_GetActorHandle(apArg2, &tmp))->m0;
+        Actor_AddSpell(apActor, apArg1->m10);
+        int value = (Actor_GetActorHandle(apActor, &tmp))->m0;
         tmp2.m8 = apArg1;
         tmp2.m0 = value;
-        BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(&apArg2->m220, &tmp2, value);
+        BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(&apActor->m220, &tmp2, value);
     }
 }
 }   // namespace ns_BGSAbilityPerkEntry_ApplyPerkEntry
@@ -947,10 +947,10 @@ public:
 extern "C" void TESCondition_InitItem(TESCondition* pData, void* pArg);
 
 // Runs the perk entry point.  src: reasoned name
-void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* pArg)
+void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* apOwner)
 {
     for (uint32_t i = 0; i < pThis->m_uiCount; ++i)
-        TESCondition_InitItem(&pThis->m_pData[i], pArg);
+        TESCondition_InitItem(&pThis->m_pData[i], apOwner);
     if (pThis->m_pEffect != NULL)
     {
         BGSEntryPointFunctionData* pNew = pThis->m_pEffect->Clone(pThis->ShouldRun());
@@ -960,7 +960,7 @@ void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* pAr
                 pThis->m_pEffect->DeleteThis(1);
             pThis->m_pEffect = pNew;
         }
-        pThis->m_pEffect->Apply(pArg);
+        pThis->m_pEffect->Apply(apOwner);
     }
 }
 }   // namespace ns_BGSEntryPointPerkEntry_InitItem
@@ -1004,11 +1004,11 @@ public:
     BGSPerk* perk;                             // 028
 };
 
-void BGSEntryPointPerkEntry::SetParent(BGSPerk* newPerk)
+void BGSEntryPointPerkEntry::SetParent(BGSPerk* apParent)
 {
-    perk = newPerk;
+    perk = apParent;
     if (functionData)
-        functionData->SetParentPerk(newPerk);
+        functionData->SetParentPerk(apParent);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_SetParent
 
@@ -1069,9 +1069,9 @@ struct BGSEntryPointPerkEntry
 
 extern void BGSEntryPoint_SetConditionParams(int index, void* context, void* const* values);
 
-void BGSEntryPointPerkEntry_SetConditionParams(BGSEntryPointPerkEntry* record, void* context, void* const* values)
+void BGSEntryPointPerkEntry_SetConditionParams(BGSEntryPointPerkEntry* record, void* arParams, void* const* apFilterForms)
 {
-    BGSEntryPoint_SetConditionParams(record->Data_cEntryPoint, context, values);
+    BGSEntryPoint_SetConditionParams(record->Data_cEntryPoint, arParams, apFilterForms);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_SetConditionParams
 
@@ -1121,17 +1121,17 @@ void Actor_AddPerkEntry(Actor* context, void* entry);
 uint32_t* Actor_GetActorHandle(Actor* context, uint32_t* out);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void* list, ListItem* item);
 
-void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* context)
+void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
 {
-    Actor_AddPerkEntry(context, this);
+    Actor_AddPerkEntry(apActor, this);
     uint32_t tmp;
     ListItem item;
-    item.value = *Actor_GetActorHandle(context, &tmp);
+    item.value = *Actor_GetActorHandle(apActor, &tmp);
     item.entry = this;
-    BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(context->list, &item);
+    BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(apActor->list, &item);
     PerkEffect* effect = GetEffect();
     if (effect)
-        effect->Apply(context, this);
+        effect->Apply(apActor, this);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry
 
@@ -1235,10 +1235,10 @@ struct Key
     uint8_t unknown008;
 };
 
-bool PerkRankData_operator_eq(const Key* left, const Key* right)
+bool PerkRankData_operator_eq(const Key* left, const Key* arCompare)
 {
-    uint64_t value = right->unknown000;
-    if (left->unknown000 == value && left->unknown008 == right->unknown008)
+    uint64_t value = arCompare->unknown000;
+    if (left->unknown000 == value && left->unknown008 == arCompare->unknown008)
         return true;
     return false;
 }
@@ -1826,31 +1826,31 @@ void    BSFixedStringCS_operator_shl(uint64_t* name, const char* text);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(BGSPerk* form, TESFile* file);
 
-bool BGSPerk::BGSPerk_Load(TESFile* file)
+bool BGSPerk::BGSPerk_Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x5f)
+    if (TESFile_GetTESForm(apFile) != 0x5f)
         return false;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x43534544:
-            TESDescription_LoadDescriptionData(this, file);
+            TESDescription_LoadDescriptionData(this, apFile);
             break;
         case 0x41544144:
             {
-                uint32_t size = file->chunkSize;
+                uint32_t size = apFile->chunkSize;
                 if (size != 5) {
                 if (size == 3) {
                     Bytes3 value;
                     value.v[0] = 0;
                     value.v[1] = 0;
                     value.v[2] = 1;
-                    TESFile_GetChunkData_uint(file, &value, size);
+                    TESFile_GetChunkData_uint(apFile, &value, size);
                     data.a = value.v[0];
                     data.b = value.v[1];
                     data.c = value.v[2];
@@ -1860,7 +1860,7 @@ bool BGSPerk::BGSPerk_Load(TESFile* file)
                     value.v[1] = 0;
                     value.v[2] = 1;
                     value.v[3] = 1;
-                    TESFile_GetChunkData_uint(file, &value, size);
+                    TESFile_GetChunkData_uint(apFile, &value, size);
                     data.a = value.v[0];
                     data.b = value.v[1];
                     data.c = value.v[2];
@@ -1869,40 +1869,40 @@ bool BGSPerk::BGSPerk_Load(TESFile* file)
                     return false;
                 }
                 } else {
-                    TESFile_GetChunkData_uint(file, &data, 5);
+                    TESFile_GetChunkData_uint(apFile, &data, 5);
                 }
             }
             break;
         case 0x41445443:
-            TESCondition_Load(conditions, file);
+            TESCondition_Load(conditions, apFile);
             break;
         case 0x44494445:
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
-                SetFormEditorID(text);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                char* cfile = buffer.data;
+                TESFile_GetChunkData_uint(apFile, cfile, apFile->chunkSize);
+                SetFormEditorID(cfile);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 0x444e424f:
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 0x454b5250:
             {
-                if (file->chunkSize != 3)
+                if (apFile->chunkSize != 3)
                     return false;
                 Bytes3 value;
-                TESFile_GetChunkData_uint(file, &value, 3);
+                TESFile_GetChunkData_uint(apFile, &value, 3);
                 BGSPerkEntry* entry = BGSPerkEntry_CreatePerkEntryOfType(value.v[0], this);
                 if (!entry)
                     return false;
                 entry->cRank = value.v[1];
                 entry->cPriority = value.v[2];
-                if (!entry->Load(file))
+                if (!entry->Load(apFile))
                     return false;
                 BGSPerk_AddPerkEntry(this, entry);
             }
@@ -1913,46 +1913,46 @@ bool BGSPerk::BGSPerk_Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 0x4c4c5546:
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(this, file);
+            TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 0x4d414e46:
             {
-                char text[0x104];
-                TESFile_GetChunkData_uint(file, text, 0x104);
-                BSFixedStringCS_operator_shl(&SWFFile, text);
+                char cfile[0x104];
+                TESFile_GetChunkData_uint(apFile, cfile, 0x104);
+                BSFixedStringCS_operator_shl(&SWFFile, cfile);
             }
             break;
         case 0x4d414e4e:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 pNextPerk = value;
             }
             break;
         case 0x4d414e53:
             {
                 uint32_t value;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 pSound = value;
             }
             break;
         case 0x4e525450:
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -2249,12 +2249,12 @@ struct BGSPerkEntry
     unsigned char index, priority;
 };
 
-int BGSPerk_PerkEntryPrioritySortFunction(BGSPerkEntry* left, BGSPerkEntry* right)
+int BGSPerk_PerkEntryPrioritySortFunction(BGSPerkEntry* apPerkEntry1, BGSPerkEntry* apPerkEntry2)
 {
-    if (left->priority > right->priority) return -1;
-    if (left->priority < right->priority) return 1;
-    if (left->index < right->index) return -1;
-    return left->index > right->index;
+    if (apPerkEntry1->priority > apPerkEntry2->priority) return -1;
+    if (apPerkEntry1->priority < apPerkEntry2->priority) return 1;
+    if (apPerkEntry1->index < apPerkEntry2->index) return -1;
+    return apPerkEntry1->index > apPerkEntry2->index;
 }
 }   // namespace ns_BGSPerk_PerkEntryPrioritySortFunction
 
@@ -2423,11 +2423,11 @@ struct BGSPerk
 };
 
 // Passes the argument to every child in the array (slot 12), skipping empty entries.
-void BGSPerk::BGSPerk_RemovePerk(Actor* arg)
+void BGSPerk::BGSPerk_RemovePerk(Actor* apActor)
 {
     for (Child* child : children) {
         if (child)
-            child->Unk0C(arg);
+            child->Unk0C(apActor);
     }
 }
 }   // namespace ns_BGSPerk_RemovePerk
@@ -2597,12 +2597,12 @@ struct Record {
 void TaskQueueInterface_QueueApplyPerk(Manager* manager, void* target, Owner* owner, uint8_t oldLevel, uint8_t newLevel);
 
 // Moves the record to the source's level when it belongs to the same owner and the level is allowed.
-uint32_t BGSPerk_AddPerkVisitor_operator_call(Source* source, Record* record)
+uint32_t BGSPerk_AddPerkVisitor_operator_call(Source* source, Record* apPerkRankData)
 {
-    if (record && record->owner == source->owner && record->level != source->level &&
+    if (apPerkRankData && apPerkRankData->owner == source->owner && apPerkRankData->level != source->level &&
         source->level <= source->owner->maxLevel) {
-        TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, source->target, source->owner, record->level, source->level);
-        record->level = source->level;
+        TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, source->target, source->owner, apPerkRankData->level, source->level);
+        apPerkRankData->level = source->level;
         source->changed = true;
         return 0;
     }
@@ -2616,16 +2616,16 @@ uint64_t TaskQueueInterface_QueueApplyPerk(uint64_t, uint64_t, uint64_t, uint32_
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint32_t BGSPerk_ApplyPerksVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSPerk_ApplyPerksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
-    if (arg2 == 0) {
+    if (apPerkRankData == 0) {
         return 1;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
     if (value1 == 0) {
         return 1;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apPerkRankData + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value4 = TaskQueueInterface_pInstance;
     TaskQueueInterface_QueueApplyPerk(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
@@ -2668,10 +2668,10 @@ struct BGSBaseAlias {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSPerk_lambda_750c1e7b_helper_func_cdecl(BGSBaseAlias* self)
+int BGSPerk_lambda_750c1e7b_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2723,9 +2723,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPerk_lambda_7e127bf0_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSPerk_lambda_7e127bf0_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2738,10 +2738,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSPerk_lambda_1e33c37c_operator_call(const uint32_t& key, void* const& item)
+bool BGSPerk_lambda_1e33c37c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2753,9 +2753,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPerk_lambda_483b3411_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSPerk_lambda_483b3411_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2777,8 +2777,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSPerk_lambda_1d3acd34_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPerk_lambda_1d3acd34_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -2796,10 +2796,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPerk_lambda_1d3acd34_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPerk_lambda_1d3acd34_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2826,9 +2826,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSPerk_lambda_41a1a380_helper_func_cdecl(void* const& item)
+bool BGSPerk_lambda_41a1a380_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPerk_lambda_41a1a380_helper_func_cdecl
@@ -2849,8 +2849,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSPerk_lambda_c4dbb8ce_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPerk_lambda_c4dbb8ce_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -2868,10 +2868,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPerk_lambda_c4dbb8ce_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPerk_lambda_c4dbb8ce_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2909,25 +2909,25 @@ struct Object3
 
 void BSTArrayHeapAllocator_Deallocate(Object*);
 
-void ClearArray_BGSPerkEntry_BSTArrayHeapAllocator(Object* apArg1, unsigned char apArg2)
+void ClearArray_BGSPerkEntry_BSTArrayHeapAllocator(Object* arArray, unsigned char abFreeMemory)
 {
     void* value;
-    if (apArg1->m10 == 0)
+    if (arArray->m10 == 0)
     {
         value = 0;
     }
     else
     {
-        value = apArg1->m0;
+        value = arArray->m0;
     }
     void* value3;
-    if (apArg1->m10 == 0)
+    if (arArray->m10 == 0)
     {
         value3 = 0;
     }
     else
     {
-        value3 = (uint8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->m10) * 8;
+        value3 = (uint8_t*)arArray->m0 + ((unsigned __int64)(unsigned int)arArray->m10) * 8;
     }
     Object2* value5 = (Object2*)value;
     if (value != value3)
@@ -2943,13 +2943,13 @@ void ClearArray_BGSPerkEntry_BSTArrayHeapAllocator(Object* apArg1, unsigned char
         } while (((void*)(cur)) != value3);
         value5 = cur;
     }
-    if (apArg1->m0 != 0)
+    if (arArray->m0 != 0)
     {
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
-            BSTArrayHeapAllocator_Deallocate(apArg1);
+            BSTArrayHeapAllocator_Deallocate(arArray);
         }
-        apArg1->m10 = 0;
+        arArray->m10 = 0;
     }
 }
 }   // namespace ns_ClearArray_BGSPerkEntry_BSTArrayHeapAllocator
@@ -2961,10 +2961,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkAdded_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PerkAdded_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2980,11 +2980,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PerkAdded_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PerkAdded_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -2999,10 +2999,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3018,11 +3018,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -3037,10 +3037,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSPerkEntry(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSPerkEntry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3060,7 +3060,7 @@ struct PointerArray
     uint32_t Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(void* const& value) const;
 };
 
-uint32_t PointerArray::Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(void* const& value) const
+uint32_t PointerArray::Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(void* const& arValue) const
 {
     const uint32_t notFound = uint32_t(-1);
     uint32_t found = notFound;
@@ -3072,7 +3072,7 @@ uint32_t PointerArray::Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(void
         {
             if (found != notFound)
                 break;
-            if (entries[index] == value)
+            if (entries[index] == arValue)
                 found = index;
             ++index;
         } while (index < length);
@@ -3223,7 +3223,7 @@ struct PerkEntryArray : PerkEntryAllocator
 };
 
 // Deletes every perk entry held by the array.
-int PerkEntryArray::BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter(void* arFunctor)
+int PerkEntryArray::BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter(void* functor)
 {
     BGSPerkEntry** it = begin();
     BGSPerkEntry** last = end();
@@ -3386,15 +3386,15 @@ public:
     ListenerArray listeners;
 };
 
-int Dispatcher::Dispatch(Event* ev)
+int Dispatcher::Dispatch(Event* functor)
 {
     for (Listener2* l : listeners) {
         if (l) {
             uint32_t k = (uint32_t)*((uint8_t*)l + 8) + 1;
-            if (k == ev->kind) {
-                (*(void (**)(Listener2*, void*))(*(uint8_t**)l + 0x60))(l, ev->data);
-            } else if (k == ev->other) {
-                (*(void (**)(Listener2*, void*))(*(uint8_t**)l + 0x58))(l, ev->data);
+            if (k == functor->kind) {
+                (*(void (**)(Listener2*, void*))(*(uint8_t**)l + 0x60))(l, functor->data);
+            } else if (k == functor->other) {
+                (*(void (**)(Listener2*, void*))(*(uint8_t**)l + 0x58))(l, functor->data);
             }
         }
     }
@@ -3474,11 +3474,11 @@ struct TargetArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Passes the value to every target in the array.
-int BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor(TargetArray& targets, void* const& value)
+int BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor(TargetArray& targets, void* const& functor)
 {
     for (Target* target : targets) {
         if (target)
-            target->Unk0C(value);
+            target->Unk0C(functor);
     }
     return 1;
 }
@@ -3728,15 +3728,15 @@ struct TESFile {
 
 // Reads the current chunk into a temporary buffer and takes the form id and the 16-bit value from it. Returns whether
 // the chunk could be read.
-bool TESFile::TESFile_GetChunkDataStructStream_QuestPerkEntryData(QuestPerkEntryData* data)
+bool TESFile::TESFile_GetChunkDataStructStream_QuestPerkEntryData(QuestPerkEntryData* aStruct)
 {
-    ChunkReader reader(m_actualChunkSize, m_currentform_sFormVersion);
-    bool read = TESFile_GetChunkData_uint(reader.data, reader.size);
+    ChunkReader buffer(m_actualChunkSize, m_currentform_sFormVersion);
+    bool read = TESFile_GetChunkData_uint(buffer.data, buffer.size);
     if (read) {
         uint32_t formID = 0;
-        reader.Read(formID);
-        reader.Read(data->uiQuestStage);
-        data->pQuest = reinterpret_cast<void*>(static_cast<uintptr_t>(formID));
+        buffer.Read(formID);
+        buffer.Read(aStruct->uiQuestStage);
+        aStruct->pQuest = reinterpret_cast<void*>(static_cast<uintptr_t>(formID));
     }
     return read;
 }
@@ -3751,10 +3751,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PerkAdded_Event_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_PerkAdded_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3771,10 +3771,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_PerkAdded_Event(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_PerkAdded_Event(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3791,10 +3791,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3814,7 +3814,7 @@ struct PointerArray
     bool IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(void* const& value) const;
 };
 
-bool PointerArray::IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(void* const& value) const
+bool PointerArray::IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(void* const& arValue) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -3826,7 +3826,7 @@ bool PointerArray::IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(
             if (foundIndex != -1)
                 break;
             const uint8_t* data = reinterpret_cast<const uint8_t*>(entries);
-            if (*reinterpret_cast<void* const*>(data + byteOffset) == value)
+            if (*reinterpret_cast<void* const*>(data + byteOffset) == arValue)
                 foundIndex = index;
             ++index;
             byteOffset += sizeof(void*);
@@ -3845,23 +3845,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSPerkEntry(PointerArray* array, void** target)
+bool RemoveFirstEqual_BGSPerkEntry(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -3877,23 +3877,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(PointerArray* array, void** target)
+bool RemoveFirstEqual_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -3909,11 +3909,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_BGSPerkEntry(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_BGSPerkEntry(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_BGSPerkEntry(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BGSPerkEntry(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_BGSPerkEntry(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_BGSPerkEntry
@@ -4413,11 +4413,11 @@ struct Source
     uint64_t unknown000;
 };
 
-uint32_t InitItemsPerkVisitor_operator_call(Source* source, Object* object)
+uint32_t InitItemsPerkVisitor_operator_call(Source* source, Object* apPerkEntry)
 {
-    if (object != NULL)
+    if (apPerkEntry != NULL)
     {
-        object->unknown030(source->unknown000);
+        apPerkEntry->unknown030(source->unknown000);
     }
     return 1;
 }
@@ -4447,11 +4447,11 @@ struct Owner
     void* unknown000;
 };
 
-int RemovePerkVisitor_operator_call(Owner* owner, Object* object)
+int RemovePerkVisitor_operator_call(Owner* owner, Object* apPerkEntry)
 {
-    if (object != NULL)
+    if (apPerkEntry != NULL)
     {
-        object->unknown060(owner->unknown000);
+        apPerkEntry->unknown060(owner->unknown000);
     }
     return 1;
 }
@@ -4755,14 +4755,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4778,14 +4778,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PerkEntryUpdatedEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PerkEntryUpdatedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4848,10 +4848,10 @@ struct BSTEventSinkPerkAdded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPerkAdded_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPerkAdded_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4869,10 +4869,10 @@ struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray : BSTArrayHeapA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4890,10 +4890,10 @@ struct BGSPerkEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSPerkEntryPtrArray::Clear(bool freeMemory)
+void BGSPerkEntryPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4921,7 +4921,7 @@ struct Container
 
 void BSScrapArrayAllocator_Deallocate(Container* self);
 
-void Container::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear(bool freeMemory)
+void Container::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     Element* p = data;
     if (p)
@@ -4933,7 +4933,7 @@ void Container::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear(bool free
             Element* e = p;
             do { e->~Element(); ++e; --k; } while (k);
         }
-        if (freeMemory)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(this);
         size = 0;
     }
@@ -4963,10 +4963,10 @@ struct ExtraInstanceDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void ExtraInstanceDataArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t count)
+void ExtraInstanceDataArrayScrap::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ExtraInstanceData* item = &static_cast<ExtraInstanceData*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    ExtraInstanceData* item = &static_cast<ExtraInstanceData*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->ExtraInstanceData_ctor_ExtraDataObjects();
         }
@@ -5061,10 +5061,10 @@ struct Owner
     Element* elements;
 };
 
-void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = (Element*)((char*)owner->elements + (uint64_t)index * 40);
-    for (uint32_t i = 0; i < count; ++i)
+    Element* element = (Element*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         element->unk00(0);
         ++element;
@@ -5324,14 +5324,14 @@ struct ItemArray {
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t index, void* const* value)
+bool BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, sizeof(void*));
+    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
     if (grown) {
-        void** element = static_cast<void**>(array->allocator.data) + index;
+        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
-            *element = *value;
+            *element = *aValue;
         }
     }
     return grown;
@@ -5387,9 +5387,9 @@ struct BSTEventSinkPerkAdded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPerkAdded_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPerkAdded_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPerkAdded_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPerkAdded_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -5403,9 +5403,9 @@ struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray : BSTArrayHeapA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_PerkEntryUpdatedEvent
 
@@ -5419,9 +5419,9 @@ struct BGSPerkEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSPerkEntryPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSPerkEntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSPerkEntry*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSPerkEntry*));
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_MoveItems
 
@@ -5535,7 +5535,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PerkAdded_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PerkAdded_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5549,7 +5549,7 @@ void Unknown::BSTEventSource_PerkAdded_Event_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5677,7 +5677,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5691,7 +5691,7 @@ void Unknown::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5713,10 +5713,10 @@ void Unknown::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const 
 namespace ns_MainStatusHandler_ProcessEvent_BGSPerk {
 void BGSPerk_ValidatePerkChains(void* object, const uint32_t& value);
 
-int MainStatusHandler_ProcessEvent_BGSPerk(void* object, const uint32_t& value)
+int MainStatusHandler_ProcessEvent_BGSPerk(void* object, const uint32_t& arEvt)
 {
-    if (value == 2)
-        BGSPerk_ValidatePerkChains(object, value);
+    if (arEvt == 2)
+        BGSPerk_ValidatePerkChains(object, arEvt);
     return 0;
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_BGSPerk
@@ -5775,16 +5775,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PerkAdded_Event_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_PerkAdded_Event_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -5812,18 +5812,18 @@ void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
 
 // @f4 0x1405741f0
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast
 
@@ -5856,7 +5856,7 @@ struct BGSPerk {
     void SetNextPerk(BGSPerk* v);
 };
 
-void BGSPerk::SetNextPerk(BGSPerk* v) { pNextPerk = v; }
+void BGSPerk::SetNextPerk(BGSPerk* apPerk) { pNextPerk = apPerk; }
 }   // namespace ns_BGSPerk_SetNextPerk
 
 // @f4 0x1405742d0
@@ -5966,9 +5966,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_PerkAdded_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_PerkAdded_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -5977,7 +5977,7 @@ void BSTEventSource_PerkAdded_Event_UnregisterSink(ObjectLists* lists, ListedObj
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -5987,14 +5987,14 @@ void BSTEventSource_PerkAdded_Event_UnregisterSink(ObjectLists* lists, ListedObj
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -6006,7 +6006,7 @@ void BSTEventSource_PerkAdded_Event_UnregisterSink(ObjectLists* lists, ListedObj
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

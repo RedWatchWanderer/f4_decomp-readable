@@ -75,17 +75,17 @@ struct Arg1
 extern void* BGSZoomData_vftable[];
 void TESForm_ctor();
 
-BGSZoomData* BGSZoomData_ctor_2(BGSZoomData* apThis, Arg1* apArg1)
+BGSZoomData* BGSZoomData_ctor_2(BGSZoomData* apThis, Arg1* arCopy)
 {
 	TESForm_ctor();
 	apThis->pVtable = BGSZoomData_vftable;
-	apThis->ZoomData_fFOVMult = apArg1->u20;
-	apThis->ZoomData_uiOverlay = apArg1->u24;
-	apThis->ZoomData_uiISModFormID = apArg1->u28;
-	apThis->ZoomData_CameraOffset_x = apArg1->u2c;
-	apThis->ZoomData_CameraOffset_y = apArg1->u30;
-	apThis->ZoomData_CameraOffset_z = apArg1->u34;
-	apThis->pISMod = apArg1->u38;
+	apThis->ZoomData_fFOVMult = arCopy->u20;
+	apThis->ZoomData_uiOverlay = arCopy->u24;
+	apThis->ZoomData_uiISModFormID = arCopy->u28;
+	apThis->ZoomData_CameraOffset_x = arCopy->u2c;
+	apThis->ZoomData_CameraOffset_y = arCopy->u30;
+	apThis->ZoomData_CameraOffset_z = arCopy->u34;
+	apThis->pISMod = arCopy->u38;
 	apThis->cFormType = 0x92;
 	return apThis;
 }
@@ -326,32 +326,32 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSZoomData::Load)
-bool BGSZoomData::Load(TESFile* file)
+bool BGSZoomData::Load(TESFile* apFile)
 {
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_GNAM:
-            file->TESFile_GetChunkData_uint(&ZoomData, sizeof(ZoomData));
+            apFile->TESFile_GetChunkData_uint(&ZoomData, sizeof(ZoomData));
             pISMod = (TESImageSpaceModifier*)(uintptr_t)ZoomData.iISModFormID;
             break;
         case CHUNK_OBTE:
@@ -359,19 +359,19 @@ bool BGSZoomData::Load(TESFile* file)
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -437,14 +437,14 @@ struct Data
     uint32_t field14;
 };
 
-extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* src)
+extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* arCopy)
 {
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
+    dest->field00 = arCopy->field00;
+    dest->field04 = arCopy->field04;
+    dest->field08 = arCopy->field08;
+    dest->field0c = arCopy->field0c;
+    dest->field10 = arCopy->field10;
+    dest->field14 = arCopy->field14;
 
     return dest;
 }
@@ -483,9 +483,9 @@ void BGSZoomData_Data_dtor()
 namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
-void TESFile_GetChunkDataStruct_BGSZoomData_Data(void* apArg1, void* apArg2)
+void TESFile_GetChunkDataStruct_BGSZoomData_Data(void* apArg1, void* aStruct)
 {
-    TESFile_GetChunkData_uint(apArg1, apArg2, 0x18);
+    TESFile_GetChunkData_uint(apArg1, aStruct, 0x18);
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data
 

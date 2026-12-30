@@ -279,10 +279,10 @@ public:
     bool          m_bEnabled;                         // +0x78
 };
 
-void hkbStateDependentModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
+void hkbStateDependentModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     if (m_bEnabled && m_pModifier)
-        hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
+        hkbModifierUtils::modify(context, *m_pModifier, inOut, 0.0f);
 }
 }   // namespace ns_hkbStateDependentModifier_modify
 
@@ -355,14 +355,14 @@ struct hkbStateDependentModifier {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
-void hkbStateDependentModifier::addStateId(int32_t value)
+void hkbStateDependentModifier::addStateId(int32_t stateId)
 {
     IntArray* array = &m_stateIds;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalIntArray*)array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
+    array->data[(int64_t)(int32_t)array->unk08] = stateId;
     array->unk08++;
 }
 }   // namespace ns_hkbStateDependentModifier_addStateId
@@ -431,10 +431,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbStateDependentModifier_operator_new(unsigned long long value)
+void hkbStateDependentModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbStateDependentModifier_operator_new
 

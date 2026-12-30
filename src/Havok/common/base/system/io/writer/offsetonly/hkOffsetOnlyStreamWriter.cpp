@@ -47,14 +47,14 @@ public:
     virtual int write(const void* source, int count);
 };
 
-int hkOffsetOnlyStreamWriter_write(hkOffsetOnlyStreamWriter* object, const void* source, int count)
+int hkOffsetOnlyStreamWriter_write(hkOffsetOnlyStreamWriter* object, const void* source, int n)
 {
     int eofOffset = object->m_eofOffset;
-    object->m_offset += count;
+    object->m_offset += n;
     if (object->m_offset > eofOffset)
         eofOffset = object->m_offset;
     object->m_eofOffset = eofOffset;
-    return count;
+    return n;
 }
 }   // namespace ns_hkOffsetOnlyStreamWriter_write
 

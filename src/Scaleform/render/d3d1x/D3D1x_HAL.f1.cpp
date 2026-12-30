@@ -1662,17 +1662,17 @@ public:
     void SetUniform(const S&,unsigned,const float*,unsigned,unsigned,unsigned);
     void SetMatrix(const S&,unsigned,const Matrix2x4<float>&,const MatrixPoolImpl::HMatrix&,const MatrixState*,unsigned,unsigned);
 };
-template<> void ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetMatrix(const D3D1x::ShaderPair& sd,unsigned var,const Matrix2x4<float>& m1,const MatrixPoolImpl::HMatrix& m2,const MatrixState* matrices,unsigned index,unsigned batch) {
+template<> void ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetMatrix(const D3D1x::ShaderPair& sd,unsigned var,const Matrix2x4<float>& m1,const MatrixPoolImpl::HMatrix& m2,const MatrixState* Matrices,unsigned index,unsigned batch) {
     if (m2.Has3D()) {
         __declspec(align(16)) Matrix3x4<float> model;
         model.MultiplyMatrix(m2.Get<Matrix3x4<float> >(),m1);
-        __declspec(align(16)) Matrix4x4<float> final;
-        final.MultiplyMatrix(matrices->GetUVP(),model);
-        SetUniform(sd,var,final.rows[0],16,index,batch);
+        __declspec(align(16)) Matrix4x4<float> m;
+        m.MultiplyMatrix(Matrices->GetUVP(),model);
+        SetUniform(sd,var,m.rows[0],16,index,batch);
     } else {
-        __declspec(align(16)) Matrix2x4<float> final;
-        final.SetToAppend(m1,m2.Get<Matrix2x4<float> >(),matrices->viewport);
-        SetUniform(sd,var,final.rows[0],8,index*2,batch);
+        __declspec(align(16)) Matrix2x4<float> m;
+        m.SetToAppend(m1,m2.Get<Matrix2x4<float> >(),Matrices->viewport);
+        SetUniform(sd,var,m.rows[0],8,index*2,batch);
     }
 }
 }}
@@ -2426,7 +2426,7 @@ struct HAL {
 };
 
 // src: PC_PDB_2019 0x142151cf0
-bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* target, bool flag)
+bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget, bool setState)
 {
     if (hal->flags & 4)
         hal->prepare();
@@ -2436,7 +2436,7 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* target, 
 
     RenderTargetEntry entry;
 
-    RenderTargetState* state = target->state;
+    RenderTargetState* state = ptarget->state;
 
     entry.unk2d0 = _mm_setzero_si128();
     entry.unk2e0 = 0;
@@ -2447,19 +2447,19 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* target, 
     entry.unk2f4 = 1;
     entry.unk2f0 = 1;
 
-    void* arg = state->object;
+    void* prtView = state->object;
 
-    if (flag) {
+    if (setState) {
         void* extra = state->unk28;
-        hal->context->unk108(1, &arg, extra);
+        hal->context->unk108(1, &prtView, extra);
     }
 
-    target->addRef();
+    ptarget->addRef();
 
     if (entry.target)
         entry.target->release();
 
-    entry.target = target;
+    entry.target = ptarget;
 
     if (hal->renderTargets.size > 0) {
         Scaleform_Render_HAL_RenderTargetEntry_operator_assign(&hal->renderTargets.data[0], &entry);

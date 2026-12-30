@@ -20,14 +20,14 @@ struct VirtualObject
 
 VirtualObject* hkbContext_getPhysicsInterface(void* arg);
 
-void hkbCharacterController_applyVelocityModifiers(hkbCharacterController* unused, void* source, void* unused2, __m128* base,
-                   float scale1, float scale2, __m128* out)
+void hkbCharacterController_applyVelocityModifiers(hkbCharacterController* unused, void* context, void* currentOutput, __m128* desiredVelocity,
+                   float gravityBlendFactor, float timestep, __m128* newVelocityOut)
 {
-    VirtualObject* object = hkbContext_getPhysicsInterface(source);
-    __m128 direction;
-    object->unk48(&direction);
-    scale1 *= scale2;
-    __m128 scale = _mm_load_ss(&scale1);
+    VirtualObject* object = hkbContext_getPhysicsInterface(context);
+    __m128 gravity;
+    object->unk48(&gravity);
+    gravityBlendFactor *= timestep;
+    __m128 scale = _mm_load_ss(&gravityBlendFactor);
     scale = _mm_shuffle_ps(scale, scale, 0);
-    *out =_mm_add_ps(_mm_mul_ps(scale, direction), *base);
+    *newVelocityOut =_mm_add_ps(_mm_mul_ps(scale, gravity), *desiredVelocity);
 }

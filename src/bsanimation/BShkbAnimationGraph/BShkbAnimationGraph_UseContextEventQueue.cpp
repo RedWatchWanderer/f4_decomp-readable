@@ -179,29 +179,29 @@ void BShkbAnimationGraph::UseContextEventQueue(const hkbContext &arContext,
     queue->clear();
     return;
   }
-  hkbEventQueue pending;
+  hkbEventQueue heqtempQueue;
   if (sphkbBehaviorGraph->m_isActive) {
     BSAutoLock<BSSpinLock> lock(SwapDataLock);
     for (unsigned short pass = 0; queue->m_numElements && pass < 5; ++pass) {
       if (apEventQueue)
-        pending.enqueueAll(*queue);
+        heqtempQueue.enqueueAll(*queue);
       hkbUtils::removeDuplicateEvents(*queue);
       if (sphkbBehaviorGraph)
         sphkbBehaviorGraph->handleEvents(arContext, *queue);
     }
   } else if (apEventQueue)
-    pending.enqueueAll(*queue);
+    heqtempQueue.enqueueAll(*queue);
   if (queue->m_numElements)
     queue->clear();
-  while (pending.m_numElements && apEventQueue) {
-    hkbEvent e = pending.dequeue();
-    if (static_cast<unsigned>(e.m_id) < pProjectDBData->EventNamesA.size) {
+  while (heqtempQueue.m_numElements && apEventQueue) {
+    hkbEvent hetempEvent = heqtempQueue.dequeue();
+    if (static_cast<unsigned>(hetempEvent.m_id) < pProjectDBData->EventNamesA.size) {
       BSFixedString payload(
-          e.m_payload ? static_cast<hkbStringEventPayload *>(e.m_payload)
+          hetempEvent.m_payload ? static_cast<hkbStringEventPayload *>(hetempEvent.m_payload)
                             ->m_data.cString()
                       : "");
       const BSFixedString &name = static_cast<BSFixedString *>(
-          pProjectDBData->EventNamesA.data)[static_cast<unsigned>(e.m_id)];
+          pProjectDBData->EventNamesA.data)[static_cast<unsigned>(hetempEvent.m_id)];
       bool add = true;
       if (payload.pData == Enter().pData) {
         add = !RemoveEvent(*apEventQueue, EventPair(name, Exit()));

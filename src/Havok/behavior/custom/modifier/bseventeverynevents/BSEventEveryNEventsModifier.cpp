@@ -193,19 +193,19 @@ struct BSEventEveryNEventsModifier {
 void hkQueue_hkbEvent_enqueue(void* target, void* message);
 void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* self, hkbContext* ctx);
 
-void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbContext* ctx, const int* event)
+void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbContext* arContext, const int* aEvent)
 {
-    if (*event != m_eventToCheckFor_m_id)
+    if (*aEvent != m_eventToCheckFor_m_id)
         return;
     m_numberOfEventsSeen = (m_numberOfEventsSeen + 1) % m_calculatedNumberOfEventsBeforeSend;
     if (m_numberOfEventsSeen != 0)
         return;
-    void* target = ctx->m_eventQueue;
-    void* resolved = target ? target : ctx->m_character->m_eventQueue;
+    void* target = arContext->m_eventQueue;
+    void* resolved = target ? target : arContext->m_character->m_eventQueue;
     if (resolved) {
-        hkbSymbolIdMap* owner = ctx->m_behavior->m_eventIdMap;
+        hkbSymbolIdMap* owner = arContext->m_behavior->m_eventIdMap;
         if (!target)
-            target = ctx->m_character->m_eventQueue;
+            target = arContext->m_character->m_eventQueue;
         int v = m_eventToSend_m_id;
         Message msg;
         msg.sequence = this;
@@ -216,7 +216,7 @@ void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbCon
         hkQueue_hkbEvent_enqueue(target, &msg);
     }
     if (m_randomizeNumberOfEvents)
-        BSEventEveryNEventsModifier_ChooseNewRandomNumber(this, ctx);
+        BSEventEveryNEventsModifier_ChooseNewRandomNumber(this, arContext);
 }
 }   // namespace ns_BSEventEveryNEventsModifier_handleEvent
 
@@ -432,14 +432,14 @@ struct ThreadMemoryContext
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-void AllocationBlock::BSEventEveryNEventsModifier_operator_delete(size_t size)
+void AllocationBlock::BSEventEveryNEventsModifier_operator_delete(size_t nbytes)
 {
     const uint16_t blockSize = storedSize;
     if (blockSize != 0xffff)
-        size = blockSize;
+        nbytes = blockSize;
 
     ThreadMemoryContext* context = static_cast<ThreadMemoryContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Free(this, static_cast<uint32_t>(size));
+    return context->allocator->Free(this, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_BSEventEveryNEventsModifier_operator_delete
 

@@ -109,7 +109,7 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 struct Entry{virtual void Destroy(unsigned);long count;Entry* BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_InitWithExternalData(void*);};
 struct Loader{virtual void Slot0();virtual int Load(void*,void**);};struct Manager{char fields[0x1d8];Loader* loader;};Manager* BSAudioManager_QInstance();
 struct BSXAudio2GameSound{char fields[0x48];char path[0x20];Entry* entry;void BSGameSound_OpenResult(bool);void BSXAudio2GameSound_HandleExternalOpen();};
-void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool success=false;void* resource=0;Manager* manager=BSAudioManager_QInstance();if(manager->loader&&manager->loader->Load(path,&resource)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Entry* created=0;Entry* memory=(Entry*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();Entry* old=entry;if(created!=old){if(created)_InterlockedIncrement(&created->count);entry=created;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}success=entry->BSXAudio2DataSrc_InitWithExternalData(resource);}BSGameSound_OpenResult(success);}
+void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool success=false;void* ppayload=0;Manager* manager=BSAudioManager_QInstance();if(manager->loader&&manager->loader->Load(path,&ppayload)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Entry* created=0;Entry* memory=(Entry*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();Entry* old=entry;if(created!=old){if(created)_InterlockedIncrement(&created->count);entry=created;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}success=entry->BSXAudio2DataSrc_InitWithExternalData(ppayload);}BSGameSound_OpenResult(success);}
 }   // namespace ns_BSXAudio2GameSound_HandleExternalOpen
 
 // @f4 0x141afb310
@@ -621,14 +621,14 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
     if (outputModel && outputModel->HasAttenuation()) {
         const BSISoundOutputModel::BSIAttenuationCharacteristics* attenuation =
             outputModel->GetAttenuationCharacteristics();
-        BSISoundOutputModel::AttenuationCurve points;
-        attenuation->GetAttenuationCurve(points);
+        BSISoundOutputModel::AttenuationCurve attenCurve;
+        attenuation->GetAttenuationCurve(attenCurve);
         const float maxDistance = attenuation->GetMaxDistance();
         maxAttenuationDistance = maxDistance;
-        attenuationPointCount = points.size();
+        attenuationPointCount = attenCurve.size();
 
         uint32_t index = 0;
-        for (const auto& point : points) {
+        for (const auto& point : attenCurve) {
             float distance = point.distance * (1.0f / maxDistance);
             if (distance > 0.0f) {
                 if (distance >= 1.0f) {

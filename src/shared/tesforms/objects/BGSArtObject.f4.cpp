@@ -258,11 +258,11 @@ public:
     unsigned int uiFlags;
 };
 
-BGSArtObjectCloneTask::BGSArtObjectCloneTask(void* param)
+BGSArtObjectCloneTask::BGSArtObjectCloneTask(void* apArtObject)
     : BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, true>(
           IO_TASK_PRIORITY_DEFAULT, 0, true),
       BusyList(-1),
-      pArtObject(param),
+      pArtObject(apArtObject),
       mC0(0),
       uiFlags(0)
 {
@@ -729,7 +729,7 @@ public:
 
 template <>
 uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add(
-    BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry&& item) {
+    BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry&& amValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
@@ -737,7 +737,7 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
     }
     ::new (static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry*>(GetData()) + idx)
         BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry(
-            static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry&&>(item));
+            static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry&&>(amValue));
     return idx;
 }
 }   // namespace ns_BSTArray_Add_BSModelDB_24
@@ -837,14 +837,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>:
 
 // src: PC_PDB_2019 0x1402e6910
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;

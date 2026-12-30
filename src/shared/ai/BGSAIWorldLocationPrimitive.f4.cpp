@@ -812,9 +812,9 @@ public:
 
 // Returns the smaller extent of the shape while the reference exists, else 0.
 float BGSAIWorldLocationPrimitive::GetRadius() {
-    NiPointer<TESObjectREFR> ref;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&reference, ref);
-    if (ref.object) {
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&reference, spref);
+    if (spref.object) {
         float length = shape->Radii_y;
         float extent = shape->Radii_x;
         if (extent >= length) {

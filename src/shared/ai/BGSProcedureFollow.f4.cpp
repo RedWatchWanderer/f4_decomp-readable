@@ -702,11 +702,11 @@ struct BGSProcedureFollowExecState
 	uint8_t                      key[8];   // 40
 };
 
-void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest(HandlerSource* a_source)
+void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest(HandlerSource* arActorC)
 {
 	current->pending = 0;
-	if (*Actor_QMovementControllerNPC(a_source)) {
-		IHandlerSink* sink = (*Actor_QMovementControllerNPC(a_source))->QueryInterface(&IMovementSetGoal_TypeString);
+	if (*Actor_QMovementControllerNPC(arActorC)) {
+		IHandlerSink* sink = (*Actor_QMovementControllerNPC(arActorC))->QueryInterface(&IMovementSetGoal_TypeString);
 		if (sink)
 			sink->Notify(key, current);
 	}

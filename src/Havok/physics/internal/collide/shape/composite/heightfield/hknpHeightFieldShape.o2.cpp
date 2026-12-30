@@ -1273,31 +1273,31 @@ extern void QuadTreeWalker_0_0_ctor(QuadTreeWalker<0, 0> *, const hknpHeightFiel
                           const hkVector4f &);
 
 // src: REASONED height bounds for a height field cell
-void hknpHeightFieldShape_getCellMinMax(hknpHeightFieldShape* shape, int x, int z, int level, int gridSize,
-                   hkSimdFloat32 &minHeight, hkSimdFloat32 &maxHeight) {
-    QuadTreeWalker<0, 0> walker;
+void hknpHeightFieldShape_getCellMinMax(hknpHeightFieldShape* self, int x, int z, int coarseness, int gridSize,
+                   hkSimdFloat32 &minOut, hkSimdFloat32 &maxOut) {
+    QuadTreeWalker<0, 0> quadTreeWalker;
     {
-        hkVector4f extent;
-        extent.set(float(shape->m_intSizeX), 0.f, float(shape->m_intSizeZ), 0.f);
-        QuadTreeWalker_0_0_ctor(&walker, shape, hkVector4f::getConstant<HK_QUADREAL_0>(), extent);
+        hkVector4f m;
+        m.set(float(self->m_intSizeX), 0.f, float(self->m_intSizeZ), 0.f);
+        QuadTreeWalker_0_0_ctor(&quadTreeWalker, self, hkVector4f::getConstant<HK_QUADREAL_0>(), m);
     }
-    if (level >= 0) {
-        walker.m_stack[walker.m_stackSize - 1].m_x = x;
-        walker.m_stack[walker.m_stackSize - 1].m_z = z;
-        walker.m_stack[walker.m_stackSize - 1].m_level = level;
-        walker.m_stack[walker.m_stackSize - 1].m_aabb.m_min.set(x * float(gridSize), 0.f, z * float(gridSize),
+    if (coarseness >= 0) {
+        quadTreeWalker.m_stack[quadTreeWalker.m_stackSize - 1].m_x = x;
+        quadTreeWalker.m_stack[quadTreeWalker.m_stackSize - 1].m_z = z;
+        quadTreeWalker.m_stack[quadTreeWalker.m_stackSize - 1].m_level = coarseness;
+        quadTreeWalker.m_stack[quadTreeWalker.m_stackSize - 1].m_aabb.m_min.set(x * float(gridSize), 0.f, z * float(gridSize),
                                                                 0.f);
-        walker.m_stack[walker.m_stackSize - 1].m_aabb.m_max.set((x + 1) * float(gridSize), 1.f,
+        quadTreeWalker.m_stack[quadTreeWalker.m_stackSize - 1].m_aabb.m_max.set((x + 1) * float(gridSize), 1.f,
                                                                 (z + 1) * float(gridSize), 0.f);
     }
-    minHeight = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
-    maxHeight = -hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
-    hkAabb query;
-    query.setFull();
-    while (walker.getNextLeafAabb(query, 0)) {
-        const hkVector4f &heights = walker.m_quad.m_heights;
-        minHeight.setMin(minHeight, heights.horizontalMin<4>());
-        maxHeight.setMax(maxHeight, heights.horizontalMax<4>());
+    minOut = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    maxOut = -hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    hkAabb testAabb;
+    testAabb.setFull();
+    while (quadTreeWalker.getNextLeafAabb(testAabb, 0)) {
+        const hkVector4f &heights = quadTreeWalker.m_quad.m_heights;
+        minOut.setMin(minOut, heights.horizontalMin<4>());
+        maxOut.setMax(maxOut, heights.horizontalMax<4>());
     }
 }
 }   // namespace ns_hknpHeightFieldShape_getCellMinMax
@@ -1578,13 +1578,13 @@ template <int Mode, int Cache> struct QuadTreeWalker {
 
 } // namespace
 // src: REASONED height-field distance estimate with an identity transform
-unsigned hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate_0(const hknpHeightFieldShape *shape, const hkTransformf &heightfieldToWorld,
-                       const hkAabb &bounds, int minLevel, const hkVector4f &center,
-                       const hkVector4f &halfExtent, const hkSimdFloat32 &maxSquaredDist,
-                       hkSimdFloat32 *distanceOut) {
-  QuadTreeWalker<0, 0> walker(shape, bounds.m_min, bounds.m_max);
-  return walker.calcClosestDistanceSquaredLowerEstimate(shape->m_intToFloatScale, heightfieldToWorld, minLevel,
-                                                        center, halfExtent, maxSquaredDist, *distanceOut);
+unsigned hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate_0(const hknpHeightFieldShape *heightfield, const hkTransformf &heightfieldToWorld,
+                       const hkAabb &intAabb, int level, const hkVector4f &queryCenter,
+                       const hkVector4f &queryHalfExtents, const hkSimdFloat32 &maxSquaredDist,
+                       hkSimdFloat32 *distSquaredOut) {
+  QuadTreeWalker<0, 0> quadTreeWalker(heightfield, intAabb.m_min, intAabb.m_max);
+  return quadTreeWalker.calcClosestDistanceSquaredLowerEstimate(heightfield->m_intToFloatScale, heightfieldToWorld, level,
+                                                        queryCenter, queryHalfExtents, maxSquaredDist, *distSquaredOut);
 }
 }   // namespace ns_hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate_0
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")

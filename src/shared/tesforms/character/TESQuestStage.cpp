@@ -33,9 +33,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESQuestStage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESQuestStage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -57,8 +57,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESQuestStage_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESQuestStage_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -133,14 +133,14 @@ struct TESQuestStage
 };
 
 // Appends one pointer, growing the array first when it is full.
-void TESQuestStage::AddStageItem(TESQuestStageItem* value)
+void TESQuestStage::AddStageItem(TESQuestStageItem* apItem)
 {
     const uint32_t capacity = storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&storage);
     const uint32_t index = base.AddUninitialized(allocator, capacity, sizeof(void*));
     if (index != UINT32_MAX)
     {
-        new (static_cast<void**>(storage.data) + index) void*(value);
+        new (static_cast<void**>(storage.data) + index) void*(apItem);
     }
 }
 }   // namespace ns_TESQuestStage_AddStageItem
@@ -273,7 +273,7 @@ extern "C" void TESQuestStage_InitItem(TESQuestStage* self, TESForm* apOwner)
 namespace ns_TESQuestStage_RemoveStageItem {
 // Reference: saved FNV ReleaseObject/FindOrAdd wrapper. Target passes its copied node pointer parameter by reference.
 struct Node;struct TESQuestStage {void RemoveFirstEqual_TESQuestStageItem(Node* const&);void TESQuestStage_RemoveStageItem(Node*);};
-void TESQuestStage::TESQuestStage_RemoveStageItem(Node* node){RemoveFirstEqual_TESQuestStageItem(node);}
+void TESQuestStage::TESQuestStage_RemoveStageItem(Node* apItem){RemoveFirstEqual_TESQuestStageItem(apItem);}
 }   // namespace ns_TESQuestStage_RemoveStageItem
 
 // @f4 0x1405f9070
@@ -642,10 +642,10 @@ void TESQuestStageItem::SetConditions(TESCondition* apCond)
     }
     else
     {
-        TESCondition local;
-        TESCondition_ctor(&local);
-        TESCondition_Copy(this, &local, 0);
-        TESCondition_dtor(&local);
+        TESCondition temp;
+        TESCondition_ctor(&temp);
+        TESCondition_Copy(this, &temp, 0);
+        TESCondition_dtor(&temp);
     }
 }
 }   // namespace ns_TESQuestStageItem_SetConditions
@@ -856,9 +856,9 @@ struct Object
 
 void TESQuestStageItem_InitItem(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int TESQuestStage_lambda_aaceff5c_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int TESQuestStage_lambda_aaceff5c_operator_call(Object* apThis, unsigned __int64 apItem)
 {
-	TESQuestStageItem_InitItem(auiArg1, apThis->u8, apThis->u0);
+	TESQuestStageItem_InitItem(apItem, apThis->u8, apThis->u0);
 	return 1;
 }
 }   // namespace ns_TESQuestStage_lambda_aaceff5c_operator_call
@@ -881,17 +881,17 @@ struct Cls_arg {
     uint8_t unk15;
 };
 
-extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* arg)
+extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* apItem)
 {
     if (self->unk10 != 0) {
         void* p = self->ptr00;
-        uint32_t r9 = arg->unk15;
+        uint32_t r9 = apItem->unk15;
         uint32_t r8 = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
         void* p2 = self->ptr08;
         uint32_t edx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p2) + 0x14);
         BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, edx, r8, r9);
     }
-    TESQuestStageItem_Resolve(arg, self->unk11);
+    TESQuestStageItem_Resolve(apItem, self->unk11);
     return 1;
 }
 }   // namespace ns_TESQuestStage_lambda_fd7e2e76_operator_call
@@ -902,9 +902,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESQuestStage_lambda_f11da5da_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESQuestStage_lambda_f11da5da_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -917,10 +917,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESQuestStage_lambda_28a45d4a_operator_call(const uint32_t& key, void* const& item)
+bool TESQuestStage_lambda_28a45d4a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -942,8 +942,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESQuestStage_lambda_c4500a11_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESQuestStage_lambda_c4500a11_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -961,10 +961,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESQuestStage_lambda_c4500a11_helper_func_cdecl(ManagedObject* const& object)
+bool TESQuestStage_lambda_c4500a11_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -979,9 +979,9 @@ namespace ns_TESQuestStage_lambda_fcf00974_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESQuestStage_lambda_fcf00974_operator_call(void*, void* entry)
+bool TESQuestStage_lambda_fcf00974_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESQuestStage_lambda_fcf00974_operator_call
@@ -993,9 +993,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESQuestStage_lambda_fcf00974_helper_func_cdecl(void* const& item)
+bool TESQuestStage_lambda_fcf00974_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESQuestStage_lambda_fcf00974_helper_func_cdecl
@@ -1043,7 +1043,7 @@ struct RecordArray
     void ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool releaseStorage);
 };
 
-void RecordArray::ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool releaseStorage)
+void RecordArray::ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     Record** entry = Begin();
     Record** end = End();
@@ -1061,7 +1061,7 @@ void RecordArray::ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool releas
 
     if (records)
     {
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(this);
         count = 0;
     }
@@ -1289,15 +1289,15 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern void BGSStoryTeller_AddWaitingStageForQuest(void* g, unsigned int a, unsigned int b, unsigned int c);
 extern void TESQuestStageItem_Resolve(Item15* item, unsigned int arg);
 
-int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr* arr, Args* args)
+int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr* arr, Args* functor)
 {
     Item15** it = arr->begin();
     Item15** end = arr->end();
     for (; it != end; ++it) {
         Item15* item = *it;
-        if (args->flag)
-            BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, args->b->v, args->a->v, item->b);
-        TESQuestStageItem_Resolve(item, args->arg);
+        if (functor->flag)
+            BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, functor->b->v, functor->a->v, item->b);
+        TESQuestStageItem_Resolve(item, functor->arg);
     }
     return 1;
 }
@@ -1326,23 +1326,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESQuestStageItem_ArrayEqualFunctor(PointerArray* array, void** target)
+bool RemoveFirstEqual_TESQuestStageItem_ArrayEqualFunctor(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -1358,23 +1358,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESQuestStageItem(PointerArray* array, void** target)
+bool RemoveFirstEqual_TESQuestStageItem(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -1497,16 +1497,16 @@ void TESCondition_dtor(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-int BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call(void* apArg1, void* apArg2)
+int BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call(void* apArg1, void* apThing)
 {
-    if (apArg2 != 0)
+    if (apThing != 0)
     {
-        TESCondition_dtor(apArg2, apArg2);
+        TESCondition_dtor(apThing, apThing);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
     return 1;
 }
@@ -1617,14 +1617,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1659,10 +1659,10 @@ struct TESQuestStageItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestStageItemPtrArray::Clear(bool freeMemory)
+void TESQuestStageItemPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1883,7 +1883,7 @@ int BGSNumericIDIndex_GetNumericID(void*);
 
 bool StageItemFinishedCallback::Load(BSStorage* akStorage)
 {
-    StackObj40 tmp;
+    StackObj40 formIDIndex;
     unsigned short tmp2;
     int value3;
     unsigned char result;
@@ -1892,12 +1892,12 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
     int result4;
     int result5;
     result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
-    tmp.m0 = 0x0; tmp.m0_hi = 0x0;
-    tmp.m2 = 0;
+    formIDIndex.m0 = 0x0; formIDIndex.m0_hi = 0x0;
+    formIDIndex.m2 = 0;
     unsigned char value5;
     if (result != 0)
     {
-        result2 = akStorage->Read(3, &tmp);
+        result2 = akStorage->Read(3, &formIDIndex);
         if (result2 != 0)
         {
             value3 = result2;
@@ -1911,7 +1911,7 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
         L_46: ;
         value5 = 0;
     }
-    result3 = BGSNumericIDIndex_GetNumericID(&tmp);
+    result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     m10 = result3;
     if (value5 != 0)
     {
@@ -1938,9 +1938,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems
 
@@ -2019,26 +2019,26 @@ static inline bool writeInline(BSStorage* writer, T& value)
     return true;
 }
 
-bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage& writer)
+bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage& arkStorage)
 {
-    bool valid = REFREventCallbacks_IEventCallback_Save(source, &writer);
-    BGSNumericIDIndex header;
-    *(uint8_t*)&header = 0;
-    *(uint8_t*)((char*)&header + 1) = 0;
-    *(uint8_t*)((char*)&header + 2) = 0;
-    BGSNumericIDIndex_SetNumericID(&header, source->uiQuestFormID);
+    bool valid = REFREventCallbacks_IEventCallback_Save(source, &arkStorage);
+    BGSNumericIDIndex formIDIndex;
+    *(uint8_t*)&formIDIndex = 0;
+    *(uint8_t*)((char*)&formIDIndex + 1) = 0;
+    *(uint8_t*)((char*)&formIDIndex + 2) = 0;
+    BGSNumericIDIndex_SetNumericID(&formIDIndex, source->uiQuestFormID);
 
     if (valid) {
-        if (writer.write(3, &header) != 0)
+        if (arkStorage.write(3, &formIDIndex) != 0)
             return false;
 
         ValueLocal value;
         value.shortValue = source->shortValue;
-        if (!writeInline(&writer, value.shortValue))
+        if (!writeInline(&arkStorage, value.shortValue))
             return false;
 
         value.byteValue = source->byteValue;
-        if (!writeInline(&writer, value.byteValue))
+        if (!writeInline(&arkStorage, value.byteValue))
             return false;
 
         return true;

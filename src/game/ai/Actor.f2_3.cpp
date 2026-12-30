@@ -88,10 +88,10 @@ float Actor::GetHeight() const
             currentProcess->SetActorHeight(height);
         } else if (ShouldBeRagdolled() && currentProcess) {
             const bhkNPCollisionObject* poseBound = currentProcess->GetPoseBound();
-            hkAabb bounds;
-            if (poseBound && poseBound->GetAabb(bounds)) {
+            hkAabb ragdollPoseAABB;
+            if (poseBound && poseBound->GetAabb(ragdollPoseAABB)) {
                 hkVector4 extent;
-                bounds.getExtents(extent);
+                ragdollPoseAABB.getExtents(extent);
                 height = extent.getComponent(2).getReal() * fHk2BSScaleSC_Actor;
             }
         }

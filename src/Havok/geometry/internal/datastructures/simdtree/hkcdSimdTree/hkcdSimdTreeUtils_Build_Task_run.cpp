@@ -362,13 +362,13 @@ inline void hkcdSimdTreeUtils::Build::splitRangeInFourSinglePass(
 
 void hkcdSimdTreeUtils::Build::Task::run()
 {
-	const int branchIdx = (int)_InterlockedExchangeAdd((long*)m_nextBranchIndex, 1);
-	const Range range = m_ranges[branchIdx];
-	hkcdSimdTree::Node* firstNode = m_branchNodesBase + branchIdx * m_nodeCapacityPerBranch;
-	hkcdSimdTree::Node* nextNode = firstNode;
-	buildHierarchy(*m_context, range, m_treeNodes, nextNode);
+	const int branchIndex = (int)_InterlockedExchangeAdd((long*)m_nextBranchIndex, 1);
+	const Range range = m_ranges[branchIndex];
+	hkcdSimdTree::Node* branchNodes = m_branchNodesBase + branchIndex * m_nodeCapacityPerBranch;
+	hkcdSimdTree::Node* nodes = branchNodes;
+	buildHierarchy(*m_context, range, m_treeNodes, nodes);
 	const hkVector4f* points = m_context->m_points.begin();
-	m_refit->refitBranch(points, m_context->m_log2ClusterSize, m_treeNodes, (int)(firstNode - m_treeNodes), (int)(nextNode - firstNode));
+	m_refit->refitBranch(points, m_context->m_log2ClusterSize, m_treeNodes, (int)(branchNodes - m_treeNodes), (int)(nodes - branchNodes));
 	m_refit->refitNode(points, m_context->m_log2ClusterSize, m_treeNodes, m_treeNodes + range.m_root);
-	m_context->m_parallel->branchCompleted(branchIdx, range.m_root, range.m_origin, range.m_size);
+	m_context->m_parallel->branchCompleted(branchIndex, range.m_root, range.m_origin, range.m_size);
 }

@@ -21,7 +21,7 @@ struct hknpMxJacobianSorter {
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* block);
 
-int hknpMxJacobianSorter::getJacobianLocation(unsigned int unused, void** out1, void** out2)
+int hknpMxJacobianSorter::getJacobianLocation(unsigned int bodyIdsHashCode, void** jacOut, void** jacOnPpuOut)
 {
     hknpCsContactJacWriter* block = m_jacWriter;
     int32_t offset = block->m_currentByteLocation;
@@ -31,8 +31,8 @@ int hknpMxJacobianSorter::getJacobianLocation(unsigned int unused, void** out1, 
     else
         result = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(block);
 
-    *out1 = result;
-    *out2 = result;
+    *jacOut = result;
+    *jacOnPpuOut = result;
 
     hknpCsContactJacWriter* block2 = m_jacWriter;
     block2->m_currentByteLocation += 0x150;

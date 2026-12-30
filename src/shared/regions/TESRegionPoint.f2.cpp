@@ -9,15 +9,15 @@ extern "C" float real_bf800000;
 
 // Computes the Euclidean distance between two 2D points, or returns a default if the second point is null.
 // src: reasoned name
-float Distance2D(float* p1, float* p2)
+float Distance2D(float* p1, float* apOther)
 {
-    if (p2 == 0)
+    if (apOther == 0)
     {
         return real_bf800000;
     }
 
-    float dx = p1[0] - p2[0];
-    float dy = p1[1] - p2[1];
+    float dx = p1[0] - apOther[0];
+    float dy = p1[1] - apOther[1];
     return sqrtf(dx * dx + dy * dy);
 }
 
@@ -31,19 +31,19 @@ struct Point2
 };
 
 // True when other lies strictly inside the given radius of this point, or equals it when the radius is zero.
-bool Point2::TESRegionPoint_Collide(const Point2* other, uint32_t radius) const
+bool Point2::TESRegionPoint_Collide(const Point2* apOther, uint32_t aiRadius) const
 {
     bool inside = false;
-    if (other)
+    if (apOther)
     {
-        if (radius)
+        if (aiRadius)
         {
-            float dx = x - other->x;
-            float dy = y - other->y;
-            if (dx * dx + dy * dy < static_cast<float>(radius * radius))
+            float dx = x - apOther->x;
+            float dy = y - apOther->y;
+            if (dx * dx + dy * dy < static_cast<float>(aiRadius * aiRadius))
                 inside = true;
         }
-        else if (x == other->x && y == other->y)
+        else if (x == apOther->x && y == apOther->y)
             inside = true;
     }
     return inside;

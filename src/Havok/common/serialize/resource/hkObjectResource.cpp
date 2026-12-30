@@ -274,17 +274,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkObjectResource::setTypeInfoRegistry(void* apArg2)
+void hkObjectResource::setTypeInfoRegistry(void* typeReg)
 {
-    if (apArg2 != 0)
+    if (typeReg != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(typeReg);
     }
     if (m_typeRegistry)
     {
         HkRemoveReference(m_typeRegistry);
     }
-    m_typeRegistry = apArg2;
+    m_typeRegistry = typeReg;
 }
 }   // namespace ns_hkObjectResource_setTypeInfoRegistry
 

@@ -11759,26 +11759,26 @@ struct DualQuaternionSkinning
     }
 };
 
-void skinBatch_hclSkinOperatorCpu_12(const hclSkinningParameters* params)
+void skinBatch_hclSkinOperatorCpu_12(const hclSkinningParameters* parameters)
 {
     static_cast<hkMonitorStream_local*>(TlsGetValue(hkMonitorStream_m_instance))->addTimer("TtSkinBatch");
 
-    const hkUint16* startInfluencePerVertex = params->m_startInfluencePerVertex;
+    const hkUint16* startInfluencePerVertex = parameters->m_startInfluencePerVertex;
     const hkUint16* startIndices = startInfluencePerVertex;
     hkUint16 curStart = *startIndices;
-    const hclSkinOperator::BoneInfluence* boneInfluences = params->m_boneInfluences;
+    const hclSkinOperator::BoneInfluence* boneInfluences = parameters->m_boneInfluences;
     const hclSkinOperator::BoneInfluence* __restrict bw = boneInfluences + curStart;
     _mm_prefetch(reinterpret_cast<const char*>(bw), _MM_HINT_NTA);
 
-    const hclDualQuaternion* __restrict dualQuats = params->m_dualQuaternions;
+    const hclDualQuaternion* __restrict dualQuats = parameters->m_dualQuaternions;
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x00, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x40, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x80, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0xC0, _MM_HINT_NTA);
 
-    const hkUint32 numVertices = params->m_numVertices;
-    const hclSkinningParameters& inputStream = *params;
-    const hclSkinningParameters& outputStream = *params;
+    const hkUint32 numVertices = parameters->m_numVertices;
+    const hclSkinningParameters& inputStream = *parameters;
+    const hclSkinningParameters& outputStream = *parameters;
     const char* inPos = inputStream.m_bufferIn_m_positions_m_bufferStart;
     char* __restrict outPos = outputStream.m_bufferOut_m_positions_m_bufferStart;
     const hkUint32 inPosStride = inputStream.m_inPosStride;

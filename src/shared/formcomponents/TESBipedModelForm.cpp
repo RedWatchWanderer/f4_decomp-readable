@@ -22,10 +22,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESBipedModelForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESBipedModelForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -209,17 +209,17 @@ void TESBipedModelForm::TESBipedModelForm_ClearDataComponent()
 namespace ns_TESBipedModelForm_InitComponent {
 class TESBipedModelForm;
 class TESForm;
-extern "C" void TESBipedModelForm_InitComponent(TESBipedModelForm* self, TESForm* arg)
+extern "C" void TESBipedModelForm_InitComponent(TESBipedModelForm* self, TESForm* apOwner)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void** vtable1 = *reinterpret_cast<void***>(p + 8);
     typedef void (*Func1)(void*, void*);
     Func1 f1 = reinterpret_cast<Func1>(vtable1[4]);
-    f1(p + 8, arg);
+    f1(p + 8, apOwner);
     void** vtable2 = *reinterpret_cast<void***>(p + 0x48);
     typedef void (*Func2)(void*, void*);
     Func2 f2 = reinterpret_cast<Func2>(vtable2[4]);
-    f2(p + 0x48, arg);
+    f2(p + 0x48, apOwner);
 }
 }   // namespace ns_TESBipedModelForm_InitComponent
 
@@ -257,9 +257,9 @@ public:
     TESModelRDT constraintTemplate;
 };
 
-void TESBipedModelForm::TESBipedModelForm_CopyComponent(BaseFormComponent* source)
+void TESBipedModelForm::TESBipedModelForm_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESBipedModelForm* other = dynamic_cast<TESBipedModelForm*>(source);
+    TESBipedModelForm* other = dynamic_cast<TESBipedModelForm*>(apCopyFC);
     if (other) {
         worldModel[0].CopyComponent(&other->worldModel[0]);
         worldModel[1].CopyComponent(&other->worldModel[1]);
@@ -283,9 +283,9 @@ struct ArmorFormView14014d840 {
 };
 
 // src: reasoned name (checks form type 0x1D, ARMO, and returns its component at 0xC8)
-void* GetArmorComponentFromForm(ArmorFormView14014d840* form) {
-    if (form && form->formType == 0x1d)
-        return form->armorComponent;
+void* GetArmorComponentFromForm(ArmorFormView14014d840* apForm) {
+    if (apForm && apForm->formType == 0x1d)
+        return apForm->armorComponent;
     return 0;
 }
 }   // namespace ns_TESBipedModelForm_GetFormAsBipedModel
@@ -451,14 +451,14 @@ public:
 };
 
 // Picks the form's biped model for the reference's sex, falling back to the first model when the second has no path.
-BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* form, TESObjectREFR* ref)
+BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj, TESObjectREFR* apRef)
 {
-    TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(form);
+    TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(apObj);
     if (!biped)
         return 0;
-    if (!ref)
+    if (!apRef)
         return &biped->models[0];
-    TESNPC* npc = ref->TESObjectREFR_GetOwnerAsNPC();
+    TESNPC* npc = apRef->TESObjectREFR_GetOwnerAsNPC();
     int sex = npc ? npc->TESActorBase_GetSex() : 0;
     if (biped->models[sex].cModel.BSFixedString_QLength() == 0 && sex == 1)
         sex = 0;
@@ -471,9 +471,9 @@ namespace ns_TESBipedModelForm_GetWorldTESModel_SEX {
 class TESBipedModelForm;
 extern "C" int32_t BSFixedString_QLength(void* self);
 
-extern "C" void* TESBipedModelForm_GetWorldTESModel_SEX(TESBipedModelForm* self, int32_t index)
+extern "C" void* TESBipedModelForm_GetWorldTESModel_SEX(TESBipedModelForm* self, int32_t aeSex)
 {
-    int32_t idx = index;
+    int32_t idx = aeSex;
     int32_t ok = BSFixedString_QLength(reinterpret_cast<uint8_t*>(self) + 0x10 + (static_cast<int64_t>(idx) << 6));
     if (ok == 0 && idx == 1) {
         idx = 0;
@@ -501,13 +501,13 @@ struct TESBipedModelForm // src: reasoned
     const char* TESBipedModelForm_GetIcon_SEX( int32_t index ) const;
 };
 
-const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t index ) const
+const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t aeSex ) const
 {
-    if ( BSFixedString_QLength( &entries[index] ) == 0 && index == 1 )
+    if ( BSFixedString_QLength( &entries[aeSex] ) == 0 && aeSex == 1 )
     {
-        index = 0;
+        aeSex = 0;
     }
-    return BSFixedString_QString( &entries[index] );
+    return BSFixedString_QString( &entries[aeSex] );
 }
 }   // namespace ns_TESBipedModelForm_GetIcon_SEX
 
@@ -571,14 +571,14 @@ int BSFixedString_QLength(const BSFixedString* value);
 
 // Name of the male or female model; an empty female model falls back to the
 // male one.
-const char* TESBipedModelForm::GetModelName(int index)
+const char* TESBipedModelForm::GetModelName(int aeSex)
 {
-    if (!BSFixedString_QLength(&models[index].name)) {
-        if (index == 1) {
-            index = 0;
+    if (!BSFixedString_QLength(&models[aeSex].name)) {
+        if (aeSex == 1) {
+            aeSex = 0;
         }
     }
-    return models[index].GetName();
+    return models[aeSex].GetName();
 }
 }   // namespace ns_TESBipedModelForm_GetWorldModel_SEX
 
@@ -679,10 +679,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESBipedModelForm_lambda_8879e43f_operator_call(const uint32_t& key, void* const& item)
+bool TESBipedModelForm_lambda_8879e43f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -709,9 +709,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool TESBipedModelForm_lambda_eb766a53_operator_call(void* context, void* const& item)
+bool TESBipedModelForm_lambda_eb766a53_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESBipedModelForm_lambda_eb766a53_operator_call
@@ -735,10 +735,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESBipedModelForm_lambda_d640b726_operator_call(void* context, ManagedObject* const& object)
+bool TESBipedModelForm_lambda_d640b726_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

@@ -135,10 +135,10 @@ struct BGSObjectInstance_ctor_Ref
     BGSObjectInstance_ctor_Object* object; // 0x08
 };
 
-BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_ctor_Ref& other) : key(other.key), object(other.object)
+BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_ctor_Ref& arCopy) : key(arCopy.key), object(arCopy.object)
 {
-    if (other.object)
-        _InterlockedIncrement(&other.object->refCount);
+    if (arCopy.object)
+        _InterlockedIncrement(&arCopy.object->refCount);
 }
 }   // namespace ns_BGSObjectInstance_ctor
 
@@ -229,13 +229,13 @@ struct BGSObjectInstance
     void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(void* a_arg, TESObjectREFR* a_ref) throw();
 };
 
-void BGSObjectInstance::BGSObjectInstance_LoadGame_BSPointerHandle(BGSLoadGameBuffer* a_arg, const RefHandle* a_handle)
+void BGSObjectInstance::BGSObjectInstance_LoadGame_BSPointerHandle(BGSLoadGameBuffer* apLoadGameBuffer, const RefHandle* ahRef)
 {
     TESObjectREFR* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a_handle, &found);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &found);
     RefPtr ref;
     ref.object = found;
-    BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(a_arg, found);
+    BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(apLoadGameBuffer, found);
 }
 }   // namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle
 
@@ -310,20 +310,20 @@ public:
 };
 
 // src: PDB symbol ?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@PEAVTESObjectREFR@@_N@Z
-void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apBuffer, TESObjectREFR* apRef, bool abUnused) const {
-    apBuffer->SaveFormID(pObject, 0);
-    unsigned int uiStack = 0xFFFFFFFF;
+void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, TESObjectREFR* apRef, bool abIgnoreFailure) const {
+    apSaveGameBuffer->SaveFormID(pObject, 0);
+    unsigned int uistackID = 0xFFFFFFFF;
     if (pObject && spInstanceData.get()) {
         const TESBoundObject* pBoundObject = pObject->IsBoundObject() ? static_cast<const TESBoundObject*>(pObject) : nullptr;
         if (apRef && pBoundObject) {
             const BGSInventoryItem* pItem = apRef->GetInventoryItem(pBoundObject);
-            uiStack = pItem ? pItem->GetInstanceDataStack(spInstanceData.get()) : 0xFFFFFFFF;
-            if (uiStack == 0xFFFFFFFF) {
+            uistackID = pItem ? pItem->GetInstanceDataStack(spInstanceData.get()) : 0xFFFFFFFF;
+            if (uistackID == 0xFFFFFFFF) {
                 SaveGameWarning(
                     "Stack or inventory item not found when saving object instance '%s' (%08X): Ref: '%s' (%08X) Item: %p Stack: %08X",
                     pObject->GetFormEditorID(), pObject->GetFormID(),
                     apRef->GetFormEditorID(), apRef->GetFormID(),
-                    pItem, uiStack);
+                    pItem, uistackID);
             }
         } else {
             SaveGameWarning(
@@ -334,7 +334,7 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apBuffer, TESObjectREFR* apR
                 pBoundObject);
         }
     }
-    apBuffer->SaveData(uiStack);
+    apSaveGameBuffer->SaveData(uistackID);
 }
 }   // namespace ns_BGSObjectInstance_SaveGame_bool
 
@@ -371,10 +371,10 @@ struct BGSLoadFormBuffer
 unsigned __int64 BGSLoadFormData_GetReference(void*);
 void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(unsigned __int64, BGSLoadFormBuffer*, unsigned __int64);
 
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, BGSLoadFormBuffer* apArg1)
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	unsigned __int64 k282 = BGSLoadFormData_GetReference(&apArg1->k28);
-	BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(auiArg0, apArg1, k282);
+	unsigned __int64 k282 = BGSLoadFormData_GetReference(&apLoadGameBuffer->k28);
+	BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(auiArg0, apLoadGameBuffer, k282);
 }
 }   // namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer
 
@@ -385,10 +385,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSObjectInstance_lambda_9ed78441_operator_call(const uint32_t& key, void* const& item)
+bool BGSObjectInstance_lambda_9ed78441_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -401,10 +401,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSObjectInstance_lambda_55462cb7_operator_call(const uint32_t& key, void* const& item)
+bool BGSObjectInstance_lambda_55462cb7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -417,10 +417,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSObjectInstance_lambda_296779eb_operator_call(void* context, ManagedObject* const& object)
+bool BGSObjectInstance_lambda_296779eb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -453,9 +453,9 @@ namespace ns_BGSObjectInstance_lambda_56461a60_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSObjectInstance_lambda_56461a60_operator_call(void*, void* entry)
+bool BGSObjectInstance_lambda_56461a60_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSObjectInstance_lambda_56461a60_operator_call
@@ -466,9 +466,9 @@ namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSObjectInstance_lambda_56461a60_helper_func_cdecl(void** handle)
+bool BGSObjectInstance_lambda_56461a60_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl

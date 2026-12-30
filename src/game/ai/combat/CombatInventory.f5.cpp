@@ -750,93 +750,93 @@ void CombatInventory::DetermineEquipment() {
     currentEquipment.Clear();
     currentEquipment.threshold = close ? 0 : threshold;
     SetupDefaultEquipment();
-    BudgetList firstBudget(spattacker.pObject, this, fCombatInventoryResourceDesiredRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
-    Inventory firstStock(stock);
-    Scratch postponed;
-    postponed.Reserve();
-    Scratch overBudget;
-    overBudget.Reserve();
-    CombatSortedInventoryItemArray ranks[7];
+    BudgetList desiredEquipmentResourceManager(spattacker.pObject, this, fCombatInventoryResourceDesiredRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
+    Inventory desiredItemDataMap(stock);
+    Scratch outOfRangeItemQueue;
+    outOfRangeItemQueue.Reserve();
+    Scratch outOfResourcesItemQueue;
+    outOfResourcesItemQueue.Reserve();
+    CombatSortedInventoryItemArray sortedItemArrays[7];
     const CalculateDesiredEquipmentScoreFunctor desiredScore = { this };
     for (unsigned i = 0; i < 7; ++i)
-        SortEquipmentItems(inventory[i], ranks[i], desiredScore);
+        SortEquipmentItems(inventory[i], sortedItemArrays[i], desiredScore);
     for (unsigned i = 0; i < uicategoryOrderCount; ++i) {
         const int category = categoryOrderArray[i];
-        while (ranks[category].size) {
-            Option* option = ranks[category].Pop();
-            if (!(desired.mask & option->equipSlots) && Available(firstStock.table, option->GetObjectInstance())) {
+        while (sortedItemArrays[category].size) {
+            Option* option = sortedItemArrays[category].Pop();
+            if (!(desired.mask & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance())) {
                 if (PrimaryFits(desired, option)) {
                     if (option->CheckCondition(context)) {
-                        if (WithinBudget(firstBudget, option, false)) {
+                        if (WithinBudget(desiredEquipmentResourceManager, option, false)) {
                             desired.AddItem(option);
-                            DecrementCountFull(firstStock, option->GetObjectInstance());
+                            DecrementCountFull(desiredItemDataMap, option->GetObjectInstance());
                             if (!bcategoryAllowMultipleItemsArray[i]) break;
                         } else {
-                            overBudget.Add(option);
+                            outOfResourcesItemQueue.Add(option);
                         }
                     }
                 } else {
-                    postponed.Add(option);
+                    outOfRangeItemQueue.Add(option);
                 }
             }
         }
     }
-    for (unsigned i = 0; i < postponed.size; ++i) {
-        Option* option = postponed.At(i);
-        if (!(desired.mask & option->equipSlots) && Available(firstStock.table, option->GetObjectInstance()) &&
+    for (unsigned i = 0; i < outOfRangeItemQueue.size; ++i) {
+        Option* option = outOfRangeItemQueue.At(i);
+        if (!(desired.mask & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance()) &&
             option->CheckCondition(context)) {
-            if (!WithinBudget(firstBudget, option, false)) { overBudget.Add(option); continue; }
+            if (!WithinBudget(desiredEquipmentResourceManager, option, false)) { outOfResourcesItemQueue.Add(option); continue; }
             desired.AddItem(option);
-            DecrementCountFull(firstStock, option->GetObjectInstance());
+            DecrementCountFull(desiredItemDataMap, option->GetObjectInstance());
         }
     }
-    for (unsigned i = 0; i < overBudget.size; ++i) {
-        Option* option = overBudget.At(i);
-        if (!(desired.mask & option->equipSlots) && Available(firstStock.table, option->GetObjectInstance()) &&
-            WithinBudget(firstBudget, option, true)) {
+    for (unsigned i = 0; i < outOfResourcesItemQueue.size; ++i) {
+        Option* option = outOfResourcesItemQueue.At(i);
+        if (!(desired.mask & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance()) &&
+            WithinBudget(desiredEquipmentResourceManager, option, true)) {
             desired.AddItem(option);
-            DecrementCountOuter(firstStock, option->GetObjectInstance());
+            DecrementCountOuter(desiredItemDataMap, option->GetObjectInstance());
         }
     }
-    BudgetList secondBudget(spattacker.pObject, this, fCombatInventoryResourceCurrentRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
-    Inventory secondStock(stock);
-    postponed.Clear(); overBudget.Clear();
+    BudgetList currentEquipmentResourceManager(spattacker.pObject, this, fCombatInventoryResourceCurrentRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
+    Inventory currentItemDataMap(stock);
+    outOfRangeItemQueue.Clear(); outOfResourcesItemQueue.Clear();
     const CalculateCurrentEquipmentScoreFunctor currentScore = { this };
     for (unsigned i = 0; i < 7; ++i)
-        SortEquipmentItems(inventory[i], ranks[i], currentScore);
+        SortEquipmentItems(inventory[i], sortedItemArrays[i], currentScore);
     for (unsigned i = 0; i < uicategoryOrderCount; ++i) {
         const int category = categoryOrderArray[i];
-        while (ranks[category].size) {
-            Option* option = ranks[category].Pop();
-            if (!(currentEquipment.mask & option->equipSlots) && Available(secondStock.table, option->GetObjectInstance())) {
+        while (sortedItemArrays[category].size) {
+            Option* option = sortedItemArrays[category].Pop();
+            if (!(currentEquipment.mask & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance())) {
                 if (currentEquipment.CheckItemRange(option)) {
                     if (option->CheckCondition(context)) {
-                        if (secondBudget.CheckResource(option)) {
-                            AddSecondary(currentEquipment, secondStock, option);
+                        if (currentEquipmentResourceManager.CheckResource(option)) {
+                            AddSecondary(currentEquipment, currentItemDataMap, option);
                             if (!bcategoryAllowMultipleItemsArray[i]) break;
                         } else {
-                            overBudget.Add(option);
+                            outOfResourcesItemQueue.Add(option);
                         }
                     }
                 } else {
-                    postponed.Add(option);
+                    outOfRangeItemQueue.Add(option);
                 }
             }
         }
     }
-    for (unsigned i = 0; i < postponed.size; ++i) {
-        Option* option = postponed.At(i);
-        if (!(currentEquipment.mask & option->equipSlots) && Available(secondStock.table, option->GetObjectInstance()) &&
+    for (unsigned i = 0; i < outOfRangeItemQueue.size; ++i) {
+        Option* option = outOfRangeItemQueue.At(i);
+        if (!(currentEquipment.mask & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance()) &&
             option->CheckCondition(context)) {
-            if (secondBudget.CheckResource(option)) AddSecondary(currentEquipment, secondStock, option);
-            else overBudget.Add(option);
+            if (currentEquipmentResourceManager.CheckResource(option)) AddSecondary(currentEquipment, currentItemDataMap, option);
+            else outOfResourcesItemQueue.Add(option);
         }
     }
-    for (unsigned i = 0; i < overBudget.size; ++i) {
-        Option* option = overBudget.At(i);
-        if (!(currentEquipment.mask & option->equipSlots) && Available(secondStock.table, option->GetObjectInstance()) &&
-            WithinBudget(secondBudget, option, true))
-            AddSecondary(currentEquipment, secondStock, option);
+    for (unsigned i = 0; i < outOfResourcesItemQueue.size; ++i) {
+        Option* option = outOfResourcesItemQueue.At(i);
+        if (!(currentEquipment.mask & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance()) &&
+            WithinBudget(currentEquipmentResourceManager, option, true))
+            AddSecondary(currentEquipment, currentItemDataMap, option);
     }
     if (currentEquipment.options.size || desired.options.size) {
         const float primaryStart = fActorExtents + desired.minRange;

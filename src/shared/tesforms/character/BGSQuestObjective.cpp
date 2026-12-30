@@ -45,9 +45,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSQuestObjective_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSQuestObjective_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -69,8 +69,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSQuestObjective_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSQuestObjective_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -256,13 +256,13 @@ struct BGSQuestObjective
 
 void TESQuestTarget_InitItem(void* item, void* value);
 
-void BGSQuestObjective::InitItem(TESQuest* value)
+void BGSQuestObjective::InitItem(TESQuest* apUser)
 {
     if (bInitialized == 0)
     {
-        pOwnerQuest = value;
+        pOwnerQuest = apUser;
         for (uint32_t i = 0; i < uiNumTargets; ++i)
-            TESQuestTarget_InitItem(pTargetsA[i], value);
+            TESQuestTarget_InitItem(pTargetsA[i], apUser);
         bInitialized = 1;
     }
 }
@@ -345,20 +345,20 @@ struct BGSQuestObjective {
 };
 
 // Removes the item from the list, destroys it, and frees the list storage once it is empty.
-void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* item)
+void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* apTarget)
 {
     if (uiNumTargets == 0)
         return;
     bool notFound = true;
     uint32_t i = 0;
     for (i = 0; i < uiNumTargets && notFound; ++i)
-        notFound = item != pTargetsA[i];
+        notFound = apTarget != pTargetsA[i];
     if (!notFound) {
         for (; i < uiNumTargets; ++i)
             pTargetsA[i - 1] = pTargetsA[i];
-        if (item) {
-            item->TESQuestTarget_dtor();
-            FreeMemory(item);
+        if (apTarget) {
+            apTarget->TESQuestTarget_dtor();
+            FreeMemory(apTarget);
         }
         if (--uiNumTargets == 0) {
             FreeMemory(pTargetsA);
@@ -478,16 +478,16 @@ public:
 };
 
 // Switches the owner to a new state, runs the per-state hooks and sends the change event.
-void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t newState)
+void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
 {
     TESQuest* current = pOwnerQuest;
     if (current && (current->IsFlag0() || current->IsFlag7()))
     {
         current->AddChange(0x20000000);
-        if (newState != 1)
+        if (aeNewState != 1)
         {
-            if (newState - 2 <= 3)
-                BGSQuestObjective_SetORedObjectiveStates(newState);
+            if (aeNewState - 2 <= 3)
+                BGSQuestObjective_SetORedObjectiveStates(aeNewState);
         }
         else
         {
@@ -496,14 +496,14 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t newState)
         }
         if (cState == 1 && (!current->IsFlag1() || current->GetKind() == 6))
         {
-            if (newState == 3)
+            if (aeNewState == 3)
                 SendHUDMessage_DisplayObjectiveComplete();
-            else if (newState == 5)
+            else if (aeNewState == 5)
                 SendHUDMessage_DisplayObjectiveFailed();
         }
-        StateChangeEvent event = { cState, static_cast<int32_t>(newState), this };
+        StateChangeEvent event = { cState, static_cast<int32_t>(aeNewState), this };
         BSTEventSource_ObjectiveState_Event_Notify(GetEventSource(), &event);
-        cState = static_cast<int8_t>(newState);
+        cState = static_cast<int8_t>(aeNewState);
         PlayerCharacter_UpdateInstancedQuestObjective(pPlayer_2, this, current->GetID());
     }
 }
@@ -552,19 +552,19 @@ struct BGSQuestObjective {
 
 void BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(BGSQuestObjective* self, Job_BGSQuestObjective_UpdateCurrentTargetList* job);
 
-void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* source, bool flag)
+void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* arTargetArray, bool abPath)
 {
     if (cState == 1) {
-        Scratch_BGSQuestObjective_UpdateCurrentTargetList scratch;
-        uint8_t* buf = (uint8_t*)&scratch;
+        Scratch_BGSQuestObjective_UpdateCurrentTargetList paramdata;
+        uint8_t* buf = (uint8_t*)&paramdata;
         ConditionCheckParams_ctor_TESCondition(buf);
         ConditionCheckParams_InitFromForm(buf, pOwnerQuest);
-        Job_BGSQuestObjective_UpdateCurrentTargetList job;
-        job.source = source;
-        job.target = pOwnerQuest;
-        job.buffer = buf;
-        job.flag = flag;
-        BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(this, &job);
+        Job_BGSQuestObjective_UpdateCurrentTargetList updater;
+        updater.source = arTargetArray;
+        updater.target = pOwnerQuest;
+        updater.buffer = buf;
+        updater.flag = abPath;
+        BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(this, &updater);
     }
 }
 }   // namespace ns_BGSQuestObjective_UpdateCurrentTargetList_QuestTargetArray
@@ -749,9 +749,9 @@ Owner* ObjectiveState_QEventSource(Object* object);
 void BSTEventSource_ObjectiveState_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ObjectiveState_RegisterSink(Object* object)
+void ObjectiveState_RegisterSink(Object* apSink)
 {
-    BSTEventSource_ObjectiveState_Event_RegisterSink(ObjectiveState_QEventSource(object), object);
+    BSTEventSource_ObjectiveState_Event_RegisterSink(ObjectiveState_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ObjectiveState_RegisterSink
 
@@ -763,9 +763,9 @@ Owner* ObjectiveState_QEventSource(Object* object);
 void BSTEventSource_ObjectiveState_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ObjectiveState_UnregisterSink(Object* object)
+void ObjectiveState_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectiveState_QEventSource(object), object);
+    BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectiveState_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ObjectiveState_UnregisterSink
 
@@ -895,10 +895,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSQuestObjective_lambda_b6841fac_operator_call(const uint32_t& key, void* const& item)
+bool BGSQuestObjective_lambda_b6841fac_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -920,8 +920,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSQuestObjective_lambda_ef926fef_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSQuestObjective_lambda_ef926fef_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -939,10 +939,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSQuestObjective_lambda_ef926fef_helper_func_cdecl(ManagedObject* const& object)
+bool BGSQuestObjective_lambda_ef926fef_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -957,9 +957,9 @@ namespace ns_BGSQuestObjective_lambda_1415c2d6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSQuestObjective_lambda_1415c2d6_operator_call(void*, void* entry)
+bool BGSQuestObjective_lambda_1415c2d6_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSQuestObjective_lambda_1415c2d6_operator_call
@@ -1099,11 +1099,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ObjectiveState_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ObjectiveState_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1133,10 +1133,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1166,10 +1166,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1207,10 +1207,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_ObjectiveState_Event(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_ObjectiveState_Event(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1857,14 +1857,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1890,14 +1890,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -1912,14 +1912,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2022,10 +2022,10 @@ struct BSTEventSinkObjectiveState_EventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkObjectiveState_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkObjectiveState_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2043,10 +2043,10 @@ struct TESQuestTargetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestTargetPtrArray::Clear(bool freeMemory)
+void TESQuestTargetPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2094,27 +2094,27 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool release)
+void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool abFreeMemory)
 {
     if (list->count != 0) {
         do {
             Block* block = list->head;
             list->cursor += 1;
             if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
+                DiscardBlock(list, block, block->next, abFreeMemory);
             --list->count;
         } while (list->count != 0);
     }
     if (list->head != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, release);
+            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
         } while (list->head != 0);
     }
     list->current = 0;
     list->field_28 = 0;
     list->cursor = 0;
     list->headSlot = &list->head;
-    if (release) {
+    if (abFreeMemory) {
         while (list->freeList != 0) {
             Block* next = list->freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
@@ -2152,7 +2152,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock)
+void SlotPool::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -2169,7 +2169,7 @@ void SlotPool::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clea
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -2228,10 +2228,10 @@ namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve
 
@@ -2245,9 +2245,9 @@ struct BSTEventSinkObjectiveState_EventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkObjectiveState_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkObjectiveState_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkObjectiveState_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkObjectiveState_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_ObjectiveState
 
@@ -2286,9 +2286,9 @@ struct TESQuestTargetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void TESQuestTargetPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void TESQuestTargetPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(TESQuestTarget*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESQuestTarget*));
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_MoveItems
 
@@ -2402,7 +2402,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2416,7 +2416,7 @@ void Unknown::BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2488,16 +2488,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_ObjectiveState_Event_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_ObjectiveState_Event_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -2506,18 +2506,18 @@ void BSTEventSource_ObjectiveState_Event_RegisterSink(RegistrationLists* lists, 
 
 // @f4 0x1405798d0
 namespace ns_BSTArray_RemoveFast_ObjectiveState {
-void BSTArray_RemoveFast_ObjectiveState(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_ObjectiveState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ObjectiveState
 
@@ -2540,12 +2540,12 @@ struct ScrapPointerArray
 void BSTArrayBase_MoveItems(uint32_t* size, ArrayEntry** entries, uint32_t destination,
     uint32_t source, uint32_t moveCount, uint32_t elementSize);
 
-void ScrapPointerArray::BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast(uint32_t first, uint32_t removed)
+void ScrapPointerArray::BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    const uint32_t trailingCount = count - first - removed;
-    const uint32_t moveCount = trailingCount < removed ? trailingCount : removed;
-    BSTArrayBase_MoveItems(&count, entries, first, count - moveCount, moveCount, sizeof(ArrayEntry*));
-    count -= removed;
+    const uint32_t trailingCount = count - aiIndex - aiHowMany;
+    const uint32_t moveCount = trailingCount < aiHowMany ? trailingCount : aiHowMany;
+    BSTArrayBase_MoveItems(&count, entries, aiIndex, count - moveCount, moveCount, sizeof(ArrayEntry*));
+    count -= aiHowMany;
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast
 
@@ -2569,7 +2569,7 @@ namespace ns_BSTObjectArena_RemoveHeadPage_BGSQuestObjective {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BGSQuestObjective(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_BGSQuestObjective(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -2584,7 +2584,7 @@ void BSTObjectArena_RemoveHeadPage_BGSQuestObjective(NodeQueue* queue, bool rele
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -2621,9 +2621,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_ObjectiveState(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -2632,7 +2632,7 @@ void BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectLists* lists, List
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -2642,14 +2642,14 @@ void BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectLists* lists, List
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -2661,7 +2661,7 @@ void BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectLists* lists, List
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

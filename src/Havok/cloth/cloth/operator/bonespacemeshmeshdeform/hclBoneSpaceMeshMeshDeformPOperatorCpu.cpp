@@ -147,11 +147,11 @@ struct hclBoneSpaceMeshMeshDeformPOperator
 };
 
 // Records which buffers the operator reads and writes.
-void hclBoneSpaceMeshMeshDeformPOperator::getBufferUsage(hclBufferUsageRecorder* recorder)
+void hclBoneSpaceMeshMeshDeformPOperator::getBufferUsage(hclBufferUsageRecorder* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(recorder, inputBufferIndex);
-    hclBufferUsageTracker_flagAllVerticesRead(recorder, inputBufferIndex, 0);
-    hclBoneSpaceDeformer_flagVerticesWritten(&boneSpaceDeformer, recorder, outputBufferIndex, 0);
+    hclBufferUsageTracker_flagTrianglesRead(tracker, inputBufferIndex);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, inputBufferIndex, 0);
+    hclBoneSpaceDeformer_flagVerticesWritten(&boneSpaceDeformer, tracker, outputBufferIndex, 0);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPOperator_getBufferUsage
 

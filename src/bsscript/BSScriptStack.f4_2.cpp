@@ -136,16 +136,16 @@ struct Binder
 };
 
 // Binds target: directly when the source is the default one, otherwise through the list node named like the source.
-bool Binder::BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result* result_)
+bool Binder::BSScript_BuildUnlinkedFunction(Node** apObjType, Target* akVM, Result* arkUnlinkedFunction)
 {
     bool result = true;
     if (source->IsDefault())
     {
-        BSScript_UnlinkedTypes_Function_SetFromFunction(result_, this, 0, target->GetHandle());
+        BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, 0, akVM->GetHandle());
     }
     else
     {
-        NodePtr node(*list);
+        NodePtr node(*apObjType);
         BSFixedString name(source->GetName());
         for (;;)
         {
@@ -156,9 +156,9 @@ bool Binder::BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result*
             }
             if (node.object->name.data == name.data)
             {
-                NameArray names;
-                BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &names);
-                BSScript_UnlinkedTypes_Function_SetFromFunction(result_, this, &names, target->GetHandle());
+                NameArray kreverseMemberHash;
+                BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &kreverseMemberHash);
+                BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, &kreverseMemberHash, akVM->GetHandle());
                 break;
             }
             node = node.object->next;

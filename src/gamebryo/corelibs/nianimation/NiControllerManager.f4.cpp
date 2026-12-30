@@ -2598,9 +2598,9 @@ public:
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
 // src: PC_PDB_2019 0x141c11b10
 template <>
-void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence> > >::SetSize(unsigned int newSize)
+void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence> > >::SetSize(unsigned int uiMaxSize)
 {
-    uint16_t newMax = static_cast<uint16_t>(newSize);
+    uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
     if (newMax == maxSize) {
         return;
     }

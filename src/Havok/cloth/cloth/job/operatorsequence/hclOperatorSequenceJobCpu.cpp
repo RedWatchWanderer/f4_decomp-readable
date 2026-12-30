@@ -117,18 +117,18 @@ struct hclOperatorSequenceJob : Head, StateBase
     hclOperatorSequenceJob(const hclOperatorExecutionData& src);
 };
 
-hclOperatorSequenceJob::hclOperatorSequenceJob(const hclOperatorExecutionData& src)
+hclOperatorSequenceJob::hclOperatorSequenceJob(const hclOperatorExecutionData& data)
 {
     flags.a = 0x60;
     flags.b = -1;
-    m10 = *(void**)((char*)&src + 0x00);
-    m_executionData_m_world = *(void**)((char*)&src + 0x08);
-    m_executionData_m_clothInstance = *(void**)((char*)&src + 0x10);
-    m_executionData_m_runtimeBuffer = *(void**)((char*)&src + 0x18);
-    m30 = *(void**)((char*)&src + 0x20);
+    m10 = *(void**)((char*)&data + 0x00);
+    m_executionData_m_world = *(void**)((char*)&data + 0x08);
+    m_executionData_m_clothInstance = *(void**)((char*)&data + 0x10);
+    m_executionData_m_runtimeBuffer = *(void**)((char*)&data + 0x18);
+    m30 = *(void**)((char*)&data + 0x20);
     m_currentOperator = -1;
     state = 2;
-    void* p = *(void**)((char*)&src + 0x10);
+    void* p = *(void**)((char*)&data + 0x10);
     void* q = *(void**)((char*)p + 0x10);
     void* r = *(void**)((char*)q + 0x10);
     m_clothNamePpu = (void*)((unsigned __int64)r & ~1ui64);

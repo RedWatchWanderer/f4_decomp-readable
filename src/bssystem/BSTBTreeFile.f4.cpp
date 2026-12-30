@@ -90,20 +90,20 @@ BSBTreeFile::PageFile::PageFile(const char* apPath, unsigned int auiPageSize, un
     _BitScanReverse(&ulShift, auiPageSize);
     uiPageShift = ulShift;
     bValid = false;
-    unsigned __int64 uiPos = 0;
+    unsigned __int64 ul = 0;
     bool bOpened = false;
-    Header kHeader;
+    Header params;
     if (aeOpenMode != BSSystemFile::OM_CREATE && aeOpenMode != BSSystemFile::OM_CREATE_ALWAYS &&
         File.GetErrorCode() == BSSystemFile::EC_NONE) {
-        if (File.Seek(0, BSSystemFile::SM_SET, uiPos) == BSSystemFile::EC_NONE &&
-            File.Read(&kHeader, sizeof(kHeader), uiPos) == BSSystemFile::EC_NONE && uiPos == sizeof(kHeader)) {
+        if (File.Seek(0, BSSystemFile::SM_SET, ul) == BSSystemFile::EC_NONE &&
+            File.Read(&params, sizeof(params), ul) == BSSystemFile::EC_NONE && ul == sizeof(params)) {
             bool bBad = true;
-            if (kHeader.uiMagic == 0x9a6ef17e) {
-                uiPageSize = kHeader.uiPageSize;
-                uiLogicalSize = kHeader.uiLogicalSize;
-                uiPageShift = kHeader.uiPageShift;
-                File.Seek(0, BSSystemFile::SM_END, uiPos);
-                uiPhysicalSize = (unsigned int)uiPos;
+            if (params.uiMagic == 0x9a6ef17e) {
+                uiPageSize = params.uiPageSize;
+                uiLogicalSize = params.uiLogicalSize;
+                uiPageShift = params.uiPageShift;
+                File.Seek(0, BSSystemFile::SM_END, ul);
+                uiPhysicalSize = (unsigned int)ul;
                 bBad = uiPhysicalSize < uiLogicalSize;
             }
             bValid = !bBad;
@@ -114,11 +114,11 @@ BSBTreeFile::PageFile::PageFile(const char* apPath, unsigned int auiPageSize, un
         unsigned int uiNewSize = auiInitialSize;
         if (uiNewSize < auiPageSize)
             uiNewSize = auiPageSize;
-        kHeader.uiMagic = 0x9a6ef17e;
-        kHeader.uiPageSize = auiPageSize;
-        kHeader.uiLogicalSize = auiPageSize;
-        if (File.Seek(0, BSSystemFile::SM_SET, uiPos) == BSSystemFile::EC_NONE &&
-            File.Write(&kHeader, sizeof(kHeader), uiPos) == BSSystemFile::EC_NONE) {
+        params.uiMagic = 0x9a6ef17e;
+        params.uiPageSize = auiPageSize;
+        params.uiLogicalSize = auiPageSize;
+        if (File.Seek(0, BSSystemFile::SM_SET, ul) == BSSystemFile::EC_NONE &&
+            File.Write(&params, sizeof(params), ul) == BSSystemFile::EC_NONE) {
             uiPhysicalSize = uiNewSize;
             uiLogicalSize = auiPageSize;
             bValid = true;

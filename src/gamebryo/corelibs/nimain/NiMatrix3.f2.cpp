@@ -241,27 +241,27 @@ static inline float ClampedASin(float value, float halfPi)
 	return -halfPi;
 }
 
-bool NiMatrix3::ToEulerAnglesYZX(float* a, float* b, float* c) const
+bool NiMatrix3::ToEulerAnglesYZX(float* rfYAngle, float* rfZAngle, float* rfXAngle) const
 {
 	float halfPi = NI_HALF_PI_NiMatrix3;
 	float y = -ClampedASin(m01, halfPi);
-	*b = y;
+	*rfZAngle = y;
 	if (!(y >= halfPi))
 	{
 		if (y > -halfPi)
 		{
-			*a = -NiFastATan2_float(-m02, m00);
-			*c = -NiFastATan2_float(-m21, m11);
+			*rfYAngle = -NiFastATan2_float(-m02, m00);
+			*rfXAngle = -NiFastATan2_float(-m21, m11);
 			return true;
 		}
 		float r = NiFastATan2_float(m12, m22);
-		*c = 0;
-		*a = r;
+		*rfXAngle = 0;
+		*rfYAngle = r;
 		return false;
 	}
 	float r = -NiFastATan2_float(m12, m22);
-	*c = 0;
-	*a = r;
+	*rfXAngle = 0;
+	*rfYAngle = r;
 	return false;
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesYZX

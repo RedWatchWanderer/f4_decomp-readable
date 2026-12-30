@@ -7377,13 +7377,13 @@ struct BSTTupleUintUintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintUintArray::BSTArray_Add_CombatPathUtilities(const BSTTupleUintUint& item)
+uint32_t BSTTupleUintUintArray::BSTArray_Add_CombatPathUtilities(const BSTTupleUintUint& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintUint));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintUint*>(data)[index]) BSTTupleUintUint(item);
+        new (&static_cast<BSTTupleUintUint*>(data)[index]) BSTTupleUintUint(aValue);
     }
     return index;
 }
@@ -7415,13 +7415,13 @@ struct BSTTupleBGSWorldLocationFloatArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSWorldLocationFloatArray::Add(const BSTTupleBGSWorldLocationFloat& item)
+uint32_t BSTTupleBGSWorldLocationFloatArray::Add(const BSTTupleBGSWorldLocationFloat& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSWorldLocationFloat));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSWorldLocationFloat*>(data)[index]) BSTTupleBGSWorldLocationFloat(item);
+        new (&static_cast<BSTTupleBGSWorldLocationFloat*>(data)[index]) BSTTupleBGSWorldLocationFloat(aValue);
     }
     return index;
 }
@@ -7463,9 +7463,9 @@ struct Handler {
 };
 
 // Calls a virtual function on the handler for every element of the container.
-void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(Handler* handler, Container* container)
+void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
-    for (Element& element : container->elements)
+    for (Element& element : arStartNodeArray->elements)
         handler->process(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
@@ -7506,9 +7506,9 @@ struct Handler {
 };
 
 // Calls a virtual function on the handler for every element of the container.
-void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Handler* handler, Container* container)
+void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
-    for (Element& element : container->elements)
+    for (Element& element : arStartNodeArray->elements)
         handler->process(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
@@ -8426,10 +8426,10 @@ struct BSTTuple3UintFloatNiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTuple3UintFloatNiPoint3Array::Clear(bool freeMemory)
+void BSTTuple3UintFloatNiPoint3Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

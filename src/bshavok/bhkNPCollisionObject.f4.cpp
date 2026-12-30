@@ -274,7 +274,7 @@ static_assert(sizeof(hknpMotion) == 0x80, "hknpMotion layout");
 static_assert(offsetof(hknpWorld, m_threadSafetyCheck) == 0x690, "hknpWorld layout");
 
 // src: shared symbols
-void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset motionType) const
+void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) const
 {
     const bhkPhysicsSystem* const system = m_physicsSystem;
     const hknpBodyId bodyId = system ? system->GetBodyId(m_bodyIndex) : hknpBodyId::invalid();
@@ -284,20 +284,20 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset motionTy
 
     const hknpBSWorld& world = *m_physicsSystem->getWorld();
     const hknpBody& body = world.getBody(bodyId);
-    if (motionType == hknpMotionPropertiesId::KEYFRAMED) {
+    if (aeType == hknpMotionPropertiesId::KEYFRAMED) {
         if (body.m_flags & hknpBody::IS_KEYFRAMED) {
             return;
         }
         if (body.m_flags & hknpBody::IS_STATIC) {
-            hknpMotionCinfo motionInfo;
+            hknpMotionCinfo keyframedMotion;
             {
                 hknpBodyCinfo bodyInfo;
                 bodyInfo.m_shape = body.m_shape;
                 bodyInfo.m_position = body.m_transform.getTranslation();
                 bodyInfo.m_orientation.set(body.m_transform.getRotation());
-                motionInfo.initializeAsKeyFramed(&bodyInfo, 1);
+                keyframedMotion.initializeAsKeyFramed(&bodyInfo, 1);
             }
-            const hknpMotionId motionId = m_physicsSystem->accessWorld()->createMotion(motionInfo);
+            const hknpMotionId motionId = m_physicsSystem->accessWorld()->createMotion(keyframedMotion);
             m_physicsSystem->accessWorld()->setBodyMotion(bodyId, motionId, hknpWorld::REBUILD_CACHES);
         } else {
             m_physicsSystem->accessWorld()->setBodyKeyframed(bodyId, hknpWorld::REBUILD_CACHES);
@@ -305,7 +305,7 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset motionTy
         return;
     }
 
-    if (motionType == hknpMotionPropertiesId::DYNAMIC) {
+    if (aeType == hknpMotionPropertiesId::DYNAMIC) {
         if (!(body.m_flags & (hknpBody::IS_STATIC | hknpBody::IS_KEYFRAMED))) {
             return;
         }
@@ -344,7 +344,7 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset motionTy
         return;
     }
 
-    if (motionType == hknpMotionPropertiesId::STATIC && !(body.m_flags & hknpBody::IS_STATIC)) {
+    if (aeType == hknpMotionPropertiesId::STATIC && !(body.m_flags & hknpBody::IS_STATIC)) {
         m_physicsSystem->accessWorld()->setBodyStatic(bodyId, hknpWorld::REBUILD_CACHES);
     }
 }

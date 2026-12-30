@@ -2044,12 +2044,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, UIMessage** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    UIMessage* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    UIMessage* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -2104,17 +2104,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_8fb24c64(manager, &pair);
         }
     }
@@ -2167,17 +2167,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_HealthiestBatteryCollector(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_HealthiestBatteryCollector(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_c6d52081(manager, &pair);
         }
     }
@@ -3142,7 +3142,7 @@ public:
 
 // src: PC_PDB_2019 0x140aa0840
 template <>
-uint32_t BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120 >>::Add(const InventoryItemDisplayData& value)
+uint32_t BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120 >>::Add(const InventoryItemDisplayData& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
@@ -3150,7 +3150,7 @@ uint32_t BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120 >>::A
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(InventoryItemDisplayData));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<InventoryItemDisplayData*>(GetData()) + index) InventoryItemDisplayData(value);
+        new (static_cast<InventoryItemDisplayData*>(GetData()) + index) InventoryItemDisplayData(aValue);
     }
     return index;
 }
@@ -3509,13 +3509,13 @@ public:
 
 // src: shared symbols (mangled name)
 template <>
-BSTValueEventSink<ViewCasterUpdateEvent>::BSTEventValueData BSTValueEventSink<ViewCasterUpdateEvent>::CopyEventData(CopyEventDataAction aeAction)
+BSTValueEventSink<ViewCasterUpdateEvent>::BSTEventValueData BSTValueEventSink<ViewCasterUpdateEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
     BSTEventValueData kData(kEventData);
-    if (0 != (aeAction & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
         kEventData.bChanged = false;
-    if (0 != (aeAction & kCopyEventData_ClearEvent) && kEventData.optEvent.bHasValue)
+    if (0 != (eActionFlag & kCopyEventData_ClearEvent) && kEventData.optEvent.bHasValue)
         kEventData.optEvent.Reset();
     return kData;
 }
@@ -3645,9 +3645,9 @@ struct QuickContainerSource {
 };
 
 // src: PC_PDB_2019 0x140aa3dc0
-uint32_t QuickContainerSource::ProcessEvent(Sink** ppSink) {
+uint32_t QuickContainerSource::ProcessEvent(Sink** arEvent) {
     BSAutoLock<BSSpinLock> guard(m_c8);
-    Sink* sink = *ppSink;
+    Sink* sink = *arEvent;
     if (m_c0) {
         OptionalStateData ev;
         ev.bSet = false;
@@ -3761,13 +3761,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_BlockPipboyOpeningEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_BlockPipboyOpeningEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_BlockPipboyOpeningEvent_BroadcastEvent(object);
@@ -3812,13 +3812,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_RolloverSuppressedEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_RolloverSuppressedEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_RolloverSuppressedEvent_BroadcastEvent(object);
@@ -3960,10 +3960,10 @@ class HUDQuickContainerDataModel {
 
 // src: PC_PDB_2019 0x140a92350
 void HUDQuickContainerDataModel::OnActivate() {
-    SmartPtr_14000ac90 reference = {NULL};
-    ResolveHandle_14000ac90(&containerHandle, reference);
+    SmartPtr_14000ac90 spcontainerRef = {NULL};
+    ResolveHandle_14000ac90(&containerHandle, spcontainerRef);
     // The resolver returns a held reference; the smart pointer takes over that hold.
-    const NiPointer<TESObjectREFR> container = {reference.ptr};
+    const NiPointer<TESObjectREFR> container = {spcontainerRef.ptr};
     switch (mode) {
     case kLoot:
     case kSteal:
@@ -3974,8 +3974,8 @@ void HUDQuickContainerDataModel::OnActivate() {
         break;
     case kWorkshop: {
         BeforeOpeningAnotherMenu();
-        const Workshop::ContextData context(*pPlayer_2);
-        Workshop::ToggleWorkshopMode(context, container.get());
+        const Workshop::ContextData workshopContext(*pPlayer_2);
+        Workshop::ToggleWorkshopMode(workshopContext, container.get());
         break;
     }
     case kInteraction:

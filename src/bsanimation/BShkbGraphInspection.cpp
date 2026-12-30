@@ -611,9 +611,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BShkbGraphInspection_lambda_56a6ebab_operator_call(HandleOwner* owner, void** handle)
+bool BShkbGraphInspection_lambda_56a6ebab_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -629,10 +629,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BShkbGraphInspection_lambda_ccf6d398_operator_call(void* context, ManagedObject* const& object)
+bool BShkbGraphInspection_lambda_ccf6d398_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -649,10 +649,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl(ManagedObject* const& object)
+bool BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -681,14 +681,14 @@ void BSTArrayBase_SetAllocSize(uint32_t* count, BSTArrayAllocatorFunctor<BSScrap
                    uint32_t capacity, uint32_t required, uint32_t itemSize);
 
 // Makes room for `extraCount` more elements, growing the block when the count would pass the capacity.
-void AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator(ScrapArray* array, uint32_t extraCount)
+void AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator(ScrapArray* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t required = array->count + extraCount;
-    const uint32_t capacity = array->capacity;
+    const uint32_t required = arArray->count + auiNumToAdd;
+    const uint32_t capacity = arArray->capacity;
     if (required > capacity)
     {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&array->count, &allocator, capacity, required, sizeof(ScrapArrayItem));
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(arArray);
+        BSTArrayBase_SetAllocSize(&arArray->count, &allocator, capacity, required, sizeof(ScrapArrayItem));
     }
 }
 }   // namespace ns_AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator
@@ -700,14 +700,14 @@ extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED initializes scrap-backed storage and reserves the requested element count.
-uint8_t* InitializeScrapArrayFor18ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeScrapArrayFor18ByteEntries(uint8_t* fields, uint32_t auiReserveSize) {
     *reinterpret_cast<uint64_t*>(fields) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 0x10) = 0;
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     BSTArrayBase_ctor(entries);
     const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    BSTArrayBase_InitialReserve(entries, callback, count, 0x18);
+    BSTArrayBase_InitialReserve(entries, callback, auiReserveSize, 0x18);
     return fields;
 }
 }   // namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_ctor
@@ -729,14 +729,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BShkbUtils_StateRecursionDataScrapBSTArray* BShkbUtils_StateRecursionDataScrapBSTArray::BSTArray(uint32_t count)
+BShkbUtils_StateRecursionDataScrapBSTArray* BShkbUtils_StateRecursionDataScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 24  /* sizeof(BShkbUtils::StateRecursionData) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 24  /* sizeof(BShkbUtils::StateRecursionData) */);
     return this;
 }
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_ctor
@@ -892,10 +892,10 @@ public:
     void BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -917,10 +917,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_StateRecursionData(uint32_t count)
+void Array::BSTArray_InitialReserve_StateRecursionData(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_InitialReserve_StateRecursionData
 

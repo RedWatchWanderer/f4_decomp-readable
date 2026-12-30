@@ -69,8 +69,8 @@ struct Object : Head {
     Object(void* a, void* b, void* c, const Handle& handle);
 };
 
-Object::Object(void* a, void* b, void* c, const Handle& handle)
-    : Head(a, b, c, handle), unknown108(0)
+Object::Object(void* pbindingDefImpl, void* pasRoot, void* pparent, const Handle& id)
+    : Head(pbindingDefImpl, pasRoot, pparent, id), unknown108(0)
 {
     flags |= 0x200;
 }
@@ -483,14 +483,14 @@ struct ReferenceHolder
     void* unknown000;
 };
 
-void Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc(ReferenceHolder* object, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc(ReferenceHolder* p, ReferenceHolder* source)
 {
-    if (object == NULL)
+    if (p == NULL)
         return;
     void* value = source->unknown000;
     if (value != NULL)
         Scaleform_RefCountImpl_AddRef(value);
-    object->unknown000 = source->unknown000;
+    p->unknown000 = source->unknown000;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc
 
@@ -1955,9 +1955,9 @@ struct DisplayObjContainer
 void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(void*);
 void Scaleform_GFx_DisplayList_MoveDisplayObject(void*, void*, void*);
 
-void DisplayObjContainer::MoveDisplayObject(void* apArg2)
+void DisplayObjContainer::MoveDisplayObject(void* pos)
 {
-    Scaleform_GFx_DisplayList_MoveDisplayObject(&md8, this, apArg2);
+    Scaleform_GFx_DisplayList_MoveDisplayObject(&md8, this, pos);
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(this);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_MoveDisplayObject
@@ -3154,21 +3154,21 @@ void Scaleform_GFx_InteractiveObject_DoMouseDrag(DisplayObjContainer* object, in
 void Scaleform_GFx_DisplayList_PropagateMouseEvent(uint8_t* context, EventId* data);
 void* Scaleform_RefCountNTSImpl_Release(DisplayObjContainer* object);
 
-void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* data)
+void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
 {
     if (object)
         ++object->counter;
 
-    if (data->Id == 8)
+    if (id->Id == 8)
     {
         MovieImpl* sub = object->subHolder->sub;
         if (sub->MouseCursorCount > 0u)
-            Scaleform_GFx_InteractiveObject_DoMouseDrag(object, static_cast<int>(data->ControllerIndex), sub);
+            Scaleform_GFx_InteractiveObject_DoMouseDrag(object, static_cast<int>(id->ControllerIndex), sub);
     }
 
     if (object->shouldProcess())
     {
-        Scaleform_GFx_DisplayList_PropagateMouseEvent(object->contextD8, data);
+        Scaleform_GFx_DisplayList_PropagateMouseEvent(object->contextD8, id);
 
         uint8_t index = object->stateIndex;
         if (index)
@@ -3176,7 +3176,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
             uint32_t* slots = reinterpret_cast<uint32_t*>(object);
             Handler* handler = reinterpret_cast<Handler*>(slots + index);
             Result* result = handler->getResult();
-            result->process(data);
+            result->process(id);
         }
     }
 
@@ -3195,15 +3195,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_RefCountImpl_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_RefCountImpl_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc
@@ -3219,15 +3219,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_AmpMovieObjectDesc(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_AmpMovieObjectDesc(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_RefCountImpl_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_RefCountImpl_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_AmpMovieObjectDesc

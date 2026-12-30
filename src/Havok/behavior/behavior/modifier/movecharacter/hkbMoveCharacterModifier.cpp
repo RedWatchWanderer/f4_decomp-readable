@@ -172,8 +172,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ef16f0
-hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifier& mod) :
-    hkbModifier(mod), m_offsetPerSecondMS(mod.m_offsetPerSecondMS), m_timeSinceLastModify(0.0f)
+hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifier& that) :
+    hkbModifier(that), m_offsetPerSecondMS(that.m_offsetPerSecondMS), m_timeSinceLastModify(0.0f)
 {
 }
 }   // namespace ns_hkbMoveCharacterModifier_ctor_2
@@ -351,10 +351,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbMoveCharacterModifier_operator_new(unsigned long long value)
+void hkbMoveCharacterModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbMoveCharacterModifier_operator_new
 

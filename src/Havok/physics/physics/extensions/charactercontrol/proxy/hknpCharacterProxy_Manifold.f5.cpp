@@ -120,7 +120,7 @@ public:
 // src: PC_PDB_2019 0x141a8a750
 void hknpCharacterProxyInternals::updateManifold(
     const hknpAllHitsCollector &startCollector,
-    const hknpAllHitsCollector &castCollector, const hkVector4f &displacement) {
+    const hknpAllHitsCollector &castCollector, const hkVector4f &castPath) {
   if (startCollector.hasHit()) {
     const int numHits = startCollector.getNumHits();
     hkLocalArray<Contact> contacts(numHits);
@@ -171,7 +171,7 @@ void hknpCharacterProxyInternals::updateManifold(
   if (castCollector.hasHit()) {
     for (int i = 0; i < castCollector.getNumHits(); ++i) {
       Contact contact;
-      contact.setFromCast(castCollector, i, displacement);
+      contact.setFromCast(castCollector, i, castPath);
       if (findContact(contact, m_manifold, 0.1f) == -1) {
         fireContactAdded(contact);
         m_manifold.pushBack(contact);

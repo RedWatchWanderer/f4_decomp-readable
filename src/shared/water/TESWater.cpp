@@ -147,9 +147,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESWater_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESWater_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -162,10 +162,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESWater_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESWater_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -247,9 +247,9 @@ public:
     uint8_t ucFlags;
 };
 
-TESWaterObject::TESWaterObject(NiRefObject* param) throw()
+TESWaterObject::TESWaterObject(NiRefObject* apObj) throw()
 {
-    m20 = param;
+    m20 = apObj;
     ucFlags = 0;
     pWaterType = 0;
 }
@@ -1332,15 +1332,15 @@ struct Stack {
     uint8_t unk_field_1[6];
 };
 
-extern "C" void TESWaterSystem_AddWaterRecurse(TESWaterSystem* a, NiAVObject* b, TESWaterForm* c, float d, void* e, bool f, bool g)
+extern "C" void TESWaterSystem_AddWaterRecurse(TESWaterSystem* a, NiAVObject* apScene, TESWaterForm* apWaterType, float afForcedHeight, void* apMultiBoundShapeA, bool abNoDisplacements, bool abProceduralWater)
 {
-    Stack s;
-    s.unk00 = c;
-    s.unk08 = d;
-    s.unk10 = e;
-    s.unk18 = f;
-    s.unk19 = g;
-    BSVisit_TraverseScenegraphAVObjects_DoAddWater(b, &s);
+    Stack processAddWaterFunctor;
+    processAddWaterFunctor.unk00 = apWaterType;
+    processAddWaterFunctor.unk08 = afForcedHeight;
+    processAddWaterFunctor.unk10 = apMultiBoundShapeA;
+    processAddWaterFunctor.unk18 = abNoDisplacements;
+    processAddWaterFunctor.unk19 = abProceduralWater;
+    BSVisit_TraverseScenegraphAVObjects_DoAddWater(apScene, &processAddWaterFunctor);
 }
 }   // namespace ns_TESWaterSystem_AddWaterRecurse
 
@@ -1356,10 +1356,10 @@ struct TESWaterSystem
     void TESWaterSystem_MoveWater(NiAVObject* object);
 };
 
-void TESWaterSystem::TESWaterSystem_MoveWater(NiAVObject* object)
+void TESWaterSystem::TESWaterSystem_MoveWater(NiAVObject* apScene)
 {
-    if (object)
-        BSVisit_TraverseScenegraphGeometries_BSGeometry(object, DoMoveWater);
+    if (apScene)
+        BSVisit_TraverseScenegraphGeometries_BSGeometry(apScene, DoMoveWater);
 }
 }   // namespace ns_TESWaterSystem_MoveWater
 
@@ -1371,8 +1371,8 @@ extern "C" void BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(void* param_rc
 
 void TESWaterSystem_RemoveWaterRecurse(TESWaterSystem* self, NiAVObject* apScene)
 {
-    void* stack_buffer;
-    BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(apScene, &stack_buffer);
+    void* processRemoveWaterFunctor;
+    BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(apScene, &processRemoveWaterFunctor);
 }
 }   // namespace ns_TESWaterSystem_RemoveWaterRecurse
 
@@ -1541,7 +1541,7 @@ struct TESWaterSystem {
     void SetCurrentWaterType(TESWaterForm* v);
 };
 
-void TESWaterSystem::SetCurrentWaterType(TESWaterForm* v) { pCurrentWaterType = v; }
+void TESWaterSystem::SetCurrentWaterType(TESWaterForm* apType) { pCurrentWaterType = apType; }
 }   // namespace ns_TESWaterSystem_SetCurrentWaterType
 
 // @f4 0x1407df7b0
@@ -1632,13 +1632,13 @@ struct TESWaterSystem
     bool TESWaterSystem_IsWaterObjectVisible(NiAVObject* ref);
 };
 
-bool TESWaterSystem::TESWaterSystem_IsWaterObjectVisible(NiAVObject* ref)
+bool TESWaterSystem::TESWaterSystem_IsWaterObjectVisible(NiAVObject* apWaterObj)
 {
-    if (ref)
+    if (apWaterObj)
     {
-        if (ref->m_pkParent && ref->m_pkParent->GetRTTI() == BSMultiBoundNode_ms_RTTI)
-            return ref->m_pkParent->inner->state->mode == 1;
-        return NodeInFrustum(ref, Main_WorldRootCamera());
+        if (apWaterObj->m_pkParent && apWaterObj->m_pkParent->GetRTTI() == BSMultiBoundNode_ms_RTTI)
+            return apWaterObj->m_pkParent->inner->state->mode == 1;
+        return NodeInFrustum(apWaterObj, Main_WorldRootCamera());
     }
     return false;
 }
@@ -1886,8 +1886,8 @@ extern Main* appMain;
 extern ShadowSceneNode* BSShaderManager_St;
 
 // src: PC_PDB_2019 0x1407df8a0
-bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* water, const NiPoint3& eye, BSCullingProcess* culler) {
-    NiAVObject* object = water->object;
+bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const NiPoint3& arViewPoint, BSCullingProcess* apCullingProcess) {
+    NiAVObject* object = apWaterObject->object;
     BSGeometry* geometry = object->IsGeometry();
     BSMultiBoundNode* boundNode = static_cast<BSMultiBoundNode*>(object->parent);
     bool passesFade = true;
@@ -1927,27 +1927,27 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* water, const NiPoint
                 frustum = cameraEntry->hasExteriorFrustum ? &cameraEntry->exteriorFrustum : nullptr;
             }
             if (frustum) {
-                int activePlanes[256];
-                if (water->bounds.size > 0) {
+                int puisaveActive[256];
+                if (apWaterObject->bounds.size > 0) {
                     uint32_t index = 0;
                     visible = false;
                     do {
-                        frustum->GetActivePlaneState(activePlanes, 256);
-                        BSMultiBoundShape* shape = water->bounds[index];
-                        const uint32_t basePlaneState = culler->activePlaneState;
-                        bool shapeVisible = frustum->includesBaseFrustum || culler->TestBaseVisibility(*shape);
+                        frustum->GetActivePlaneState(puisaveActive, 256);
+                        BSMultiBoundShape* shape = apWaterObject->bounds[index];
+                        const uint32_t basePlaneState = apCullingProcess->activePlaneState;
+                        bool shapeVisible = frustum->includesBaseFrustum || apCullingProcess->TestBaseVisibility(*shape);
                         if (shapeVisible) {
                             shapeVisible = frustum->WalkToLeaf(reinterpret_cast<TreeContext*>(shape));
                         }
                         shape->visibility = shapeVisible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
                         visible |= shapeVisible;
-                        frustum->SetActivePlaneState(activePlanes, 256);
-                        culler->activePlaneState = basePlaneState;
-                    } while (++index < water->bounds.size && !visible);
+                        frustum->SetActivePlaneState(puisaveActive, 256);
+                        apCullingProcess->activePlaneState = basePlaneState;
+                    } while (++index < apWaterObject->bounds.size && !visible);
                 } else {
-                    frustum->GetActivePlaneState(activePlanes, 256);
-                    const uint32_t basePlaneState = culler->activePlaneState;
-                    if (!frustum->includesBaseFrustum && !culler->TestBaseVisibility(object->worldBound)) {
+                    frustum->GetActivePlaneState(puisaveActive, 256);
+                    const uint32_t basePlaneState = apCullingProcess->activePlaneState;
+                    if (!frustum->includesBaseFrustum && !apCullingProcess->TestBaseVisibility(object->worldBound)) {
                         goto culled;
                     }
                     visible = true;
@@ -1955,17 +1955,17 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* water, const NiPoint
                     culled:
                         visible = false;
                     }
-                    frustum->SetActivePlaneState(activePlanes, 256);
-                    culler->activePlaneState = basePlaneState;
+                    frustum->SetActivePlaneState(puisaveActive, 256);
+                    apCullingProcess->activePlaneState = basePlaneState;
                 }
             } else {
                 visible = false;
             }
         } else {
             visible = false;
-            for (uint32_t index = 0; index < water->bounds.size && !visible; ++index) {
-                BSMultiBoundShape* shape = water->bounds[index];
-                visible = culler->TestBaseVisibility(*shape);
+            for (uint32_t index = 0; index < apWaterObject->bounds.size && !visible; ++index) {
+                BSMultiBoundShape* shape = apWaterObject->bounds[index];
+                visible = apCullingProcess->TestBaseVisibility(*shape);
                 shape->visibility = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
             }
         }
@@ -1977,16 +1977,16 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* water, const NiPoint
         if (!(object->flags & NiAVObject::kAppCulled) && passesFade && object->parent &&
             object->parent->GetRTTI() == &BSMultiBoundNode_ms_RTTI) {
             visible = true;
-            if (water->bounds.size > 0) {
+            if (apWaterObject->bounds.size > 0) {
                 if (boundNode) {
                     boundNode->multiBound->shape->visibility = BSMultiBoundShape::kCulled;
                 }
-                for (uint32_t index = 0; index < water->bounds.size; ++index) {
-                    BSMultiBoundShape* shape = water->bounds[index];
+                for (uint32_t index = 0; index < apWaterObject->bounds.size; ++index) {
+                    BSMultiBoundShape* shape = apWaterObject->bounds[index];
                     shape->visibility = BSMultiBoundShape::kUntested;
-                    shadowScene->UpdateMultiboundVisibility(shape, eye, *culler);
+                    shadowScene->UpdateMultiboundVisibility(shape, arViewPoint, *apCullingProcess);
                     if (shape->visibility == BSMultiBoundShape::kVisible) {
-                        visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(eye, *culler, shape);
+                        visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, shape);
                         if (visible) {
                             if (boundNode) {
                                 boundNode->multiBound->shape->visibility = BSMultiBoundShape::kVisible;
@@ -1999,10 +1999,10 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* water, const NiPoint
                 }
             } else if (boundNode) {
                 boundNode->multiBound->shape->visibility = BSMultiBoundShape::kUntested;
-                shadowScene->UpdateMultiboundVisibility(boundNode, eye, *culler);
-                visible = IsWaterObjectVisible(water->object);
+                shadowScene->UpdateMultiboundVisibility(boundNode, arViewPoint, *apCullingProcess);
+                visible = IsWaterObjectVisible(apWaterObject->object);
                 if (visible) {
-                    visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(eye, *culler, boundNode->multiBound);
+                    visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, boundNode->multiBound);
                 }
             }
         } else {
@@ -2074,10 +2074,10 @@ struct TESWaterSystem
     TESWaterReflections* FindWaterReflectionCubeMap(bool alt);
 };
 
-TESWaterReflections* TESWaterSystem::FindWaterReflectionCubeMap(bool alt)
+TESWaterReflections* TESWaterSystem::FindWaterReflectionCubeMap(bool abFindStaticCubeMap)
 {
     for (uint32_t i = 0; i < WaterReflections.size; ++i) {
-        uint8_t bit = !alt ? WaterReflections[i]->flags >> 2 : WaterReflections[i]->flags >> 1;
+        uint8_t bit = !abFindStaticCubeMap ? WaterReflections[i]->flags >> 2 : WaterReflections[i]->flags >> 1;
         if (bit & 1) return WaterReflections[i];
     }
     return 0;
@@ -2239,32 +2239,32 @@ extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
 void TESWaterSystem_EnableWaterSystem(void* output);
 
-void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* context, TESWorldSpace* target, NiNode* map, ExtraData* extra, bool useOverride)
+void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, ExtraData* apBound, bool abLODWaterHeight)
 {
-    if (!target)
+    if (!apWorldSpace)
         return;
 
-    if (TESWorldSpace_GetNoLODWater(target))
+    if (TESWorldSpace_GetNoLODWater(apWorldSpace))
         return;
 
     uint64_t zero = 0;
 
-    if (extra)
+    if (apBound)
     {
-        LocalData data;
-        data.unk08 = zero;
-        data.unk10 = zero;
-        data.unk18 = (uint32_t)zero;
-        data.weight = 0.0f;
-        NiAVObject_Update(extra, &data);
+        LocalData foo;
+        foo.unk08 = zero;
+        foo.unk10 = zero;
+        foo.unk18 = (uint32_t)zero;
+        foo.weight = 0.0f;
+        NiAVObject_Update(apBound, &foo);
     }
 
-    TESObjectACTI* value = TESWaterForm_GetPlaceableLODWater(TESWorldSpace_GetLODWaterType(target));
+    TESObjectACTI* value = TESWaterForm_GetPlaceableLODWater(TESWorldSpace_GetLODWaterType(apWorldSpace));
     void* result = value->getValue();
 
-    if (useOverride != (uint8_t)zero)
+    if (abLODWaterHeight != (uint8_t)zero)
     {
-        TESWaterSystem_AddWater(output, context, result, target->weight, zero, (uint8_t)zero, (uint8_t)zero);
+        TESWaterSystem_AddWater(output, apLODWater, result, apWorldSpace->weight, zero, (uint8_t)zero, (uint8_t)zero);
     }
     else
     {
@@ -2272,11 +2272,11 @@ void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* context, TES
         TESWaterReflections* config = TESWaterSystem_FindWaterReflectionSkyOnly(output);
         if (config)
             weight = config->weight;
-        TESWaterSystem_AddWater(output, context, result, weight, zero, (uint8_t)zero, (uint8_t)zero);
+        TESWaterSystem_AddWater(output, apLODWater, result, weight, zero, (uint8_t)zero, (uint8_t)zero);
     }
 
-    map->setData(extra, true);
-    BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, extra);
+    apWaterLODRoot->setData(apBound, true);
+    BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, apBound);
     TESWaterSystem_EnableWaterSystem(output);
 }
 }   // namespace ns_TESWaterSystem_AddLODWater
@@ -2369,10 +2369,10 @@ struct NiNode {
     virtual void dispatch(void* item) {}
 };
 
-void TESWaterSystem_RemoveLODWater(TESWaterSystem* a, NiAVObject* b, NiNode* c, BSMultiBoundNode* d) {
-    TESWaterSystem_RemoveWater(a, b, c, d);
-    c->dispatch(b->m_pkParent);
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, d);
+void TESWaterSystem_RemoveLODWater(TESWaterSystem* a, NiAVObject* apLODWater, NiNode* apWaterLODRoot, BSMultiBoundNode* apBound) {
+    TESWaterSystem_RemoveWater(a, apLODWater, apWaterLODRoot, apBound);
+    apWaterLODRoot->dispatch(apLODWater->m_pkParent);
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, apBound);
 }
 }   // namespace ns_TESWaterSystem_RemoveLODWater
 
@@ -2550,11 +2550,11 @@ struct TESWaterSystem {
     char pad[0xb0]; bool enabled; char pad2[7]; float value;
     void TESWaterSystem_SetUnderwaterVariables(bool enable, float v);
 };
-void TESWaterSystem::TESWaterSystem_SetUnderwaterVariables(bool enable, float v) {
-    if (enable) value = v;
-    if (enable != enabled) BGSWaterAudio_SetUnderWater(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, enable);
-    enabled = enable;
-    BSWaterShader_bUnderWater = enable;
+void TESWaterSystem::TESWaterSystem_SetUnderwaterVariables(bool abUnderwater, float afCameraZ) {
+    if (abUnderwater) value = afCameraZ;
+    if (abUnderwater != enabled) BGSWaterAudio_SetUnderWater(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, abUnderwater);
+    enabled = abUnderwater;
+    BSWaterShader_bUnderWater = abUnderwater;
 }
 }   // namespace ns_TESWaterSystem_SetUnderwaterVariables
 
@@ -2566,9 +2566,9 @@ class BSGeometryListCullingProcess;
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterSystem_UpdateWaterSystem(void*, void*);
 
-void TESWaterSystem_UpdateWaterSystemCallback(BSGeometryListCullingProcess* apArg1)
+void TESWaterSystem_UpdateWaterSystemCallback(BSGeometryListCullingProcess* apGeometryListCullingProcess)
 {
-    TESWaterSystem_UpdateWaterSystem(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, apArg1);
+    TESWaterSystem_UpdateWaterSystem(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, apGeometryListCullingProcess);
 }
 }   // namespace ns_TESWaterSystem_UpdateWaterSystemCallback
 
@@ -2617,27 +2617,27 @@ extern PointArray ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset;
 // Records the start and the far corner of an area around position at the two
 // points queued for the next update, unless position is outside the current
 // world origin's radius.
-void TESWaterSystem::AddRipple(const NiPoint3& position, float extent)
+void TESWaterSystem::AddRipple(const NiPoint3& arPosition, float afSize)
 {
     if (!TESWaterSystem_bUseBulletWaterDisplacements_uValue_str)
         return;
 
     NiPoint3 origin;
     origin = NiPoint3(pPlayer_2->position.x, pPlayer_2->position.y);
-    const float deltaY = origin.y - position.y;
-    const float deltaX = origin.x - position.x;
+    const float deltaY = origin.y - arPosition.y;
+    const float deltaX = origin.x - arPosition.x;
     if (deltaX * deltaX + deltaY * deltaY > TESWaterSystem_fWadingWaterQuadSize_uValue_str * TESWaterSystem_fWadingWaterQuadSize_uValue_str)
         return;
 
     fTimeSinceLastRipplePlaced = 0;
     const WorldOrigin* world = pPlayer_2;
-    const float startX = (position.x - world->position.x - (-512.0f)) * 0.0009765625f - 0.5f;
-    const float startY = (position.y - world->position.y - (-512.0f)) * 0.0009765625f - 0.5f;
-    const float halfExtent = extent * 0.5f;
+    const float startX = (arPosition.x - world->position.x - (-512.0f)) * 0.0009765625f - 0.5f;
+    const float startY = (arPosition.y - world->position.y - (-512.0f)) * 0.0009765625f - 0.5f;
+    const float halfExtent = afSize * 0.5f;
     NiPoint3 end(halfExtent + startX, halfExtent + startY);
-    NiPoint3 start(startX, startY);
+    NiPoint3 ripplepos(startX, startY);
     ImageSpaceEffectWaterDisplacement_fDisplaceOffset.Append(end);
-    ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset.Append(start);
+    ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset.Append(ripplepos);
 }
 }   // namespace ns_TESWaterSystem_AddRipple
 
@@ -3321,33 +3321,33 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_TESWater(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_TESWater(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        children->GetChild(i, &triangleVertices);
+        ChildShape* child = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(child, &triangleVertices, &bounds.lower, &bounds.upper);
+        child->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, shape->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, shape, triangleShapeInfo.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESWater
@@ -3518,45 +3518,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_TESWater(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_TESWater(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*shape); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        queryChildToTarget.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
         __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(instance.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_TESWater
@@ -3567,12 +3567,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_TESWater(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_TESWater(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_TESWater(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_TESWater(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_TESWater(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESWater
 
@@ -4009,16 +4009,16 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
+    hkTransformf curBToA = queryToTarget;
     hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
     int numTargetVerts = targetShape->m_numVertices;
@@ -4061,18 +4061,18 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
                 targetVerts, numTargetVerts,
                 queryVerts, numQueryVerts,
-                input, &cache, output);
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
+            dist.setSub(result.m_distance, combinedRadius);
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
+            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
 
@@ -4084,7 +4084,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
             hknpCollisionResult hit;
             fillCollisionResult(
                 hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -4105,7 +4105,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
         frac = nextFrac;
         ++iter;
     } while (iter < 0x100);
@@ -4117,7 +4117,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
         hknpCollisionResult hit;
         fillCollisionResult(
             hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }
@@ -4274,16 +4274,16 @@ extern const RuntimeType BSWaterShaderProperty_ms_RTTI;
 extern BindingRegistry* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterDisplacement_SetPosition(HeightState* state, const Position* position);
 
-uint32_t DoMoveWater(SceneObject* object)
+uint32_t DoMoveWater(SceneObject* apGeometry)
 {
-    if (object)
+    if (apGeometry)
     {
-        ObjectExtension* extension = object->extension;
-        const Position& position = object->position;
+        ObjectExtension* extension = apGeometry->extension;
+        const Position& position = apGeometry->position;
         if (extension && extension->GetType() == &BSWaterShaderProperty_ms_RTTI)
         {
             extension->height = position.height;
-            Binding* binding = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->Find(object);
+            Binding* binding = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->Find(apGeometry);
             if (binding)
             {
                 HeightState* primary = binding->primaryState;
@@ -4323,9 +4323,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESWater_lambda_e94a87dc_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESWater_lambda_e94a87dc_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -4337,9 +4337,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESWater_lambda_e1e839db_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool TESWater_lambda_e1e839db_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -4352,10 +4352,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESWater_lambda_28d4abf1_operator_call(void* context, ManagedObject* const& object)
+bool TESWater_lambda_28d4abf1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -4372,10 +4372,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESWater_lambda_28d4abf1_helper_func_cdecl(ManagedObject* const& object)
+bool TESWater_lambda_28d4abf1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -4403,9 +4403,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESWater_lambda_8ae627fd_helper_func_cdecl(void* const& item)
+bool TESWater_lambda_8ae627fd_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESWater_lambda_8ae627fd_helper_func_cdecl
@@ -4433,12 +4433,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_TESWaterObject(RefArray* array, TESWaterObject* item)
+unsigned int BSTArray_Add_TESWaterObject(RefArray* array, TESWaterObject* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -4451,16 +4451,16 @@ struct TraversalVisitor;
 int DoAddWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = DoAddWater_operator_call(visitor, node);
+    if (apAVObject) {
+        result = DoAddWater_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -4481,16 +4481,16 @@ struct TraversalVisitor;
 int DoRemoveWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = DoRemoveWater_operator_call(visitor, node);
+    if (apAVObject) {
+        result = DoRemoveWater_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -4756,9 +4756,9 @@ void hknpClosestPointFuncs_compoundVsShape_TESWater(CollisionDetector* detector,
                    const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
-                   bool flipped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(CollisionDetector* queryContext, const CollisionQuery* query, void* queryShapeInfo, void* targetShape,
+                   const QueryFilterData* targetShapeFilterData, void* targetShapeInfo, const hkTransformf* queryToTarget,
+                   bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
     __m128 c0 = queryToTarget->m_rotation.m_quad;
@@ -4784,19 +4784,19 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(CollisionDetector* d
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
 
     CollisionQuery flippedQuery = *query;
-    flippedQuery.shapeInfo = targetShapeInfo;
-    flippedQuery.filterData.materialId = targetFilterData->materialId;
-    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
-    flippedQuery.filterData.userData = targetFilterData->userData;
+    flippedQuery.shapeInfo = targetShape;
+    flippedQuery.filterData.materialId = targetShapeFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetShapeFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetShapeFilterData->userData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 
-    hknpClosestPointFuncs_compoundVsShape_TESWater(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
-                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+    hknpClosestPointFuncs_compoundVsShape_TESWater(queryContext, &flippedQuery, targetShapeInfo, query->shapeInfo, &query->filterData,
+                  queryShapeInfo, &targetToQuery, !queryAndTargetSwapped, &flippedCollector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_TESWater
 
@@ -4874,13 +4874,13 @@ struct MapStub
     MapStub *NiTMapBase_ctor_Actor(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_ctor_Actor(unsigned int buckets_)
+MapStub *MapStub::NiTMapBase_ctor_Actor(unsigned int uiHashSize)
 {
-    this->bucketCount = buckets_;
+    this->bucketCount = uiHashSize;
     this->vtable = &NiTMapBase_vftable_Actor;
     this->size = 0;
 
-    void *table = NiMalloc_uint64(buckets_ * 8);
+    void *table = NiMalloc_uint64(uiHashSize * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
@@ -5207,14 +5207,14 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(RefCounted** apThis, RefCounted* apRhs)
 {
 	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
+	if (apRhs != pOld)
 	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
+		if (apRhs)
+			_InterlockedIncrement(&apRhs->iRefCount);
+		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
 			pOld->Dtor(1);
 	}
@@ -5239,18 +5239,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5293,18 +5293,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5381,18 +5381,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_TESWaterReflections_operator_assign_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_TESWaterReflections_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5439,9 +5439,9 @@ struct Vtbl2 {
     void* (*unk10)(void*);
 };
 
-extern "C" int DoAddWater_operator_call(Cls* self, Obj* obj)
+extern "C" int DoAddWater_operator_call(Cls* self, Obj* apAVObject)
 {
-    void* r = obj->vtbl->unk50(obj);
+    void* r = apAVObject->vtbl->unk50(apAVObject);
     void* rdi = r;
     if (r != nullptr) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x138);
@@ -5462,8 +5462,8 @@ extern "C" int DoAddWater_operator_call(Cls* self, Obj* obj)
     } else {
         void* rax = self->unk00;
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xa8) != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            void* r = reinterpret_cast<void*(*)(void*)>(vtbl[4])(obj);
+            void** vtbl = *reinterpret_cast<void***>(apAVObject);
+            void* r = reinterpret_cast<void*(*)(void*)>(vtbl[4])(apAVObject);
             void* rdi2 = r;
             if (BGSWaterAudio_IsSoundNode(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, r)) {
                 void* r8 = self->unk00;
@@ -5508,16 +5508,16 @@ uint64_t TESWaterSystem_RemoveWater(uint64_t, uint64_t);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 
-uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apAVObject)->Invoke();
     if (!(callResult1 == 0)) {
         const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
         const uint64_t callResult2 = TESWaterSystem_RemoveWater(value3, callResult1);
         return 0;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(arg2)->Invoke();
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apAVObject);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(apAVObject)->Invoke();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
     const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(value5, callResult2);
     if (!(static_cast<uint8_t>(callResult3) == 0)) {
@@ -5939,13 +5939,13 @@ struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Add(const NiPointer<NiAVObject>& item)
+uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Add(const NiPointer<NiAVObject>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiAVObject>*>(data)[index]) NiPointer<NiAVObject>(item);
+        new (&static_cast<NiPointer<NiAVObject>*>(data)[index]) NiPointer<NiAVObject>(aValue);
     }
     return index;
 }
@@ -5962,13 +5962,13 @@ struct TESWaterDisplacementNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESWaterDisplacementNiPtrArray::Add(const NiPointer<TESWaterDisplacement>& item)
+uint32_t TESWaterDisplacementNiPtrArray::Add(const NiPointer<TESWaterDisplacement>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<TESWaterDisplacement>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<TESWaterDisplacement>*>(data)[index]) NiPointer<TESWaterDisplacement>(item);
+        new (&static_cast<NiPointer<TESWaterDisplacement>*>(data)[index]) NiPointer<TESWaterDisplacement>(aValue);
     }
     return index;
 }
@@ -6003,13 +6003,13 @@ struct TESWaterNormalsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESWaterNormalsNiPtrArray::Add(const NiPointer<TESWaterNormals>& item)
+uint32_t TESWaterNormalsNiPtrArray::Add(const NiPointer<TESWaterNormals>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<TESWaterNormals>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<TESWaterNormals>*>(data)[index]) NiPointer<TESWaterNormals>(item);
+        new (&static_cast<NiPointer<TESWaterNormals>*>(data)[index]) NiPointer<TESWaterNormals>(aValue);
     }
     return index;
 }
@@ -6054,13 +6054,13 @@ struct TESWaterReflectionsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESWaterReflectionsNiPtrArray::Add(const NiPointer<TESWaterReflections>& item)
+uint32_t TESWaterReflectionsNiPtrArray::Add(const NiPointer<TESWaterReflections>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<TESWaterReflections>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<TESWaterReflections>*>(data)[index]) NiPointer<TESWaterReflections>(item);
+        new (&static_cast<NiPointer<TESWaterReflections>*>(data)[index]) NiPointer<TESWaterReflections>(aValue);
     }
     return index;
 }
@@ -6075,14 +6075,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_NiPoint2_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_NiPoint2_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -6116,7 +6116,7 @@ struct BSCubeMapCamera {
     Array spCubeMapSceneA;
 };
 
-void __fastcall BSCubeMapCamera_AddCubeMapScene(BSCubeMapCamera* pThis, NiAVObject* pItem) {
+void __fastcall BSCubeMapCamera_AddCubeMapScene(BSCubeMapCamera* pThis, NiAVObject* apObject) {
     Array* pArr = &pThis->spCubeMapSceneA;
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -6125,9 +6125,9 @@ void __fastcall BSCubeMapCamera_AddCubeMapScene(BSCubeMapCamera* pThis, NiAVObje
     if (idx != 0xFFFFFFFF) {
         NiAVObject** pDst = pArr->m_o0 + idx;
         if (pDst) {
-            *pDst = pItem;
-            if (pItem) {
-                _InterlockedIncrement(&pItem->m_uiRefCount);
+            *pDst = apObject;
+            if (apObject) {
+                _InterlockedIncrement(&apObject->m_uiRefCount);
             }
         }
     }
@@ -6244,7 +6244,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -6257,7 +6257,7 @@ void ScrapArr::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Cle
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -6285,7 +6285,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -6298,7 +6298,7 @@ void ScrapArr::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear(bo
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -6326,7 +6326,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -6339,7 +6339,7 @@ void ScrapArr::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_Clear(boo
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -6367,7 +6367,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -6380,7 +6380,7 @@ void ScrapArr::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clea
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -6412,9 +6412,9 @@ struct Arg1
 
 void BSPointerAllocator_Deallocate(unsigned __int64);
 
-void NiTPointerListBase_DeleteItem_BSPointerHandle(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiTPointerListBase_DeleteItem_BSPointerHandle(unsigned __int64 auiArg0, Arg1* pkItem)
 {
-	apArg1->u10 = 0;
+	pkItem->u10 = 0;
 	BSPointerAllocator_Deallocate(auiArg0 + 0x10);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_BSPointerHandle
@@ -6431,9 +6431,9 @@ struct Arg1
 
 void BSPointerAllocator_Deallocate(unsigned __int64);
 
-void NiTPointerMap_DeleteItem(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiTPointerMap_DeleteItem(unsigned __int64 auiArg0, Arg1* pkItem)
 {
-	apArg1->u10 = 0;
+	pkItem->u10 = 0;
 	BSPointerAllocator_Deallocate(auiArg0 + 0x18);
 }
 }   // namespace ns_NiTPointerMap_DeleteItem
@@ -6458,10 +6458,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_TESWaterDisplacement(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_TESWaterDisplacement(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -6479,10 +6479,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -6500,10 +6500,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -6521,10 +6521,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_TESWaterReflections(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_TESWaterReflections(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -6668,9 +6668,9 @@ struct Object {
     uint64_t* BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt
 
@@ -6684,9 +6684,9 @@ struct Object {
     uint64_t* BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt
 
@@ -6700,9 +6700,9 @@ struct Object {
     uint64_t* BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_GetAt
 
@@ -6716,9 +6716,9 @@ struct Object {
     uint64_t* BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt
 
@@ -6941,9 +6941,9 @@ struct NiPointerTESWaterDisplacementArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterDisplacementArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerTESWaterDisplacementArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<TESWaterDisplacement>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterDisplacement>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_MoveItems
 
@@ -6957,9 +6957,9 @@ struct NiPointerTESWaterNormalsArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterNormalsArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerTESWaterNormalsArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<TESWaterNormals>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterNormals>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_MoveItems
 
@@ -6973,9 +6973,9 @@ struct NiPointerTESWaterObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterObjectArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerTESWaterObjectArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<TESWaterObject>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterObject>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_MoveItems
 
@@ -6989,9 +6989,9 @@ struct NiPointerTESWaterReflectionsArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterReflectionsArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerTESWaterReflectionsArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<TESWaterReflections>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterReflections>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_MoveItems
 
@@ -7816,10 +7816,10 @@ struct BSWaterShaderMaterial
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_BSWaterShaderMaterial_Release(BSWaterShaderMaterial* apObject)
+void BSTSmartPointerIntrusiveRefCount_BSWaterShaderMaterial_Release(BSWaterShaderMaterial* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSWaterShaderMaterial_Release
 
@@ -7842,10 +7842,10 @@ struct Object {
     void NiPointer_BSCubeMapCamera_Release(BSCubeMapCamera* a_object);
 };
 
-void Object::NiPointer_BSCubeMapCamera_Release(BSCubeMapCamera* a_object)
+void Object::NiPointer_BSCubeMapCamera_Release(BSCubeMapCamera* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_BSCubeMapCamera_Release
@@ -7869,10 +7869,10 @@ struct Object {
     void NiPointer_TESWaterDisplacement_Release(TESWaterDisplacement* a_object);
 };
 
-void Object::NiPointer_TESWaterDisplacement_Release(TESWaterDisplacement* a_object)
+void Object::NiPointer_TESWaterDisplacement_Release(TESWaterDisplacement* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_TESWaterDisplacement_Release
@@ -7896,10 +7896,10 @@ struct Object {
     void NiPointer_TESWaterNormals_Release(TESWaterNormals* a_object);
 };
 
-void Object::NiPointer_TESWaterNormals_Release(TESWaterNormals* a_object)
+void Object::NiPointer_TESWaterNormals_Release(TESWaterNormals* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_TESWaterNormals_Release
@@ -7923,10 +7923,10 @@ struct Object {
     void NiPointer_TESWaterObject_Release(TESWaterObject* a_object);
 };
 
-void Object::NiPointer_TESWaterObject_Release(TESWaterObject* a_object)
+void Object::NiPointer_TESWaterObject_Release(TESWaterObject* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_TESWaterObject_Release
@@ -7950,10 +7950,10 @@ struct Object {
     void NiPointer_TESWaterReflections_Release(TESWaterReflections* a_object);
 };
 
-void Object::NiPointer_TESWaterReflections_Release(TESWaterReflections* a_object)
+void Object::NiPointer_TESWaterReflections_Release(TESWaterReflections* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_TESWaterReflections_Release
@@ -8154,15 +8154,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_RemoveFast(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_RemoveFast
 
@@ -8190,15 +8190,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_RemoveFast(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_RemoveFast
 
@@ -8226,15 +8226,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_RemoveFast(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_RemoveFast
 
@@ -8262,15 +8262,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_RemoveFast(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_RemoveFast
 
@@ -8286,11 +8286,11 @@ struct NiPointerBSMultiBoundAABBArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void NiPointerBSMultiBoundAABBArray::SetAllocSize(uint32_t newSize)
+void NiPointerBSMultiBoundAABBArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 8  /* sizeof(NiPointer<BSMultiBoundAABB>) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 8  /* sizeof(NiPointer<BSMultiBoundAABB>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_SetAllocSize
 
@@ -8393,13 +8393,13 @@ struct NiTMapBaseWadingWaterData {
 };
 
 // Fills an entry with a key and the data found under it. The map is not consulted.
-void NiTMapBaseWadingWaterData::NiTMapBase_SetValue_Actor(WadingWaterMapEntry* entry, const ActorHandle& key, WadingWaterData* data)
+void NiTMapBaseWadingWaterData::NiTMapBase_SetValue_Actor(WadingWaterMapEntry* pkItem, const ActorHandle& key, WadingWaterData* val)
 {
     // Written through a reference to the entry's own key, which takes the key first and only then points
     // the entry at its data; a plain member write here is free to move behind the write below.
-    ActorHandle& slot = entry->key;
+    ActorHandle& slot = pkItem->key;
     slot = key;
-    entry->data = data;
+    pkItem->data = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_Actor
 

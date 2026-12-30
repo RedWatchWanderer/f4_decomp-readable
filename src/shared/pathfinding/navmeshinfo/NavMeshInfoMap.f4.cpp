@@ -250,13 +250,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x14074f3c0
-void NavMeshInfoMap::ForEach(IVisitor& visitor)
+void NavMeshInfoMap::ForEach(IVisitor& arVisitor)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(meshInfosLock);
     BSContainer::ForEachResult result = BSContainer::kContinue;
     auto it = meshInfos.begin();
     while (it != meshInfos.end() && result == BSContainer::kContinue) {
-        result = visitor.Visit(it.GetValue());
+        result = arVisitor.Visit(it.GetValue());
         ++it;
     }
 }

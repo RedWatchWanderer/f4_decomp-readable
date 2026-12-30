@@ -6,12 +6,12 @@ const wchar_t* CreateUnicodeStringFromAscii(const char* name);
 HMODULE __stdcall nvLoadSystemLibraryExW(const wchar_t* name, uint32_t flags);
 extern void* (__stdcall *imp_LocalFree)(void* hMem);
 
-HMODULE nvLoadSystemLibraryExA(const char* name, unsigned long flags)
+HMODULE nvLoadSystemLibraryExA(const char* fileName, unsigned long dwFlags)
 {
     HMODULE hResult = 0;
-    const wchar_t* unicodeFilePath = CreateUnicodeStringFromAscii(name);
-    if (!name || unicodeFilePath)
-        hResult = nvLoadSystemLibraryExW(unicodeFilePath, flags);
-    imp_LocalFree((void*)unicodeFilePath);
+    const wchar_t* unicodeFileName = CreateUnicodeStringFromAscii(fileName);
+    if (!fileName || unicodeFileName)
+        hResult = nvLoadSystemLibraryExW(unicodeFileName, dwFlags);
+    imp_LocalFree((void*)unicodeFileName);
     return hResult;
 }

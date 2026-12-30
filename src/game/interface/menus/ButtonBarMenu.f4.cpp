@@ -70,13 +70,13 @@ public:
 };
 
 // src: reasoned from the registered method and the SetButtons movie call
-void ButtonHintData::SetButtonIcons(const BSFixedStringCS& pc, const BSFixedStringCS& psn, const BSFixedStringCS& xenon)
+void ButtonHintData::SetButtonIcons(const BSFixedStringCS& arPCKey, const BSFixedStringCS& arPSNButton, const BSFixedStringCS& arXenonButton)
 {
-    pcKey = pc;
-    psnButton = psn;
-    xenonButton = xenon;
-    Scaleform::GFx::Value buttons[] = {pc.QString(), psn.QString(), xenon.QString()};
-    Invoke("SetButtons", nullptr, buttons, 3);
+    pcKey = arPCKey;
+    psnButton = arPSNButton;
+    xenonButton = arXenonButton;
+    Scaleform::GFx::Value params[] = {arPCKey.QString(), arPSNButton.QString(), arXenonButton.QString()};
+    Invoke("SetButtons", nullptr, params, 3);
 }
 }   // namespace ns_ButtonHintData_SetButtonIcons
 
@@ -192,8 +192,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x140b05270
-ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value& object, Scaleform::GFx::Movie& movie)
-    : ButtonHintData(object), clone(CreateClone(movie)) {
+ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value& arValue, Scaleform::GFx::Movie& arParentMovie)
+    : ButtonHintData(arValue), clone(CreateClone(arParentMovie)) {
     AddFunction(*this, &ButtonHintDataWithClone::onAnnounceDataChange, BSFixedStringCS("onAnnounceDataChange"));
     AddFunction(*this, &ButtonHintDataWithClone::ButtonHintDataWithClone_onTextClick, BSFixedStringCS("onTextClick"), clone);
 }
@@ -738,15 +738,15 @@ public:
 void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     BSGFxShaderFXTarget* holder = spMessageHolder_mc.get();
-    BSTValueEventSink<SaveLoadMessageStringEvent>::Snapshot snapshot = SaveLoadMessage.TakeValue();
-    if (snapshot.changed) {
-        if (snapshot.value.HasValue()) {
+    BSTValueEventSink<SaveLoadMessageStringEvent>::Snapshot copySaveLoadMessage = SaveLoadMessage.TakeValue();
+    if (copySaveLoadMessage.changed) {
+        if (copySaveLoadMessage.value.HasValue()) {
             holder->Invoke("SetIsDirty", 0);
-            const char* message = snapshot.value.Value().message.QString();
+            const char* message = copySaveLoadMessage.value.Value().message.QString();
             spMessage_tf->SetText(message);
-            const char* sound = snapshot.value.Value().sound.QString();
+            const char* sound = copySaveLoadMessage.value.Value().sound.QString();
             if (sound && *sound) {
-                UIUtils::PlayMenuSound(snapshot.value.Value().sound.QString());
+                UIUtils::PlayMenuSound(copySaveLoadMessage.value.Value().sound.QString());
             }
         } else {
             BSGFxDisplayObjectScopedUpdate(*holder).SetVisible(false);
@@ -754,7 +754,7 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
             spMessage_tf->SetText(0);
         }
     }
-    if (snapshot.value.HasValue()) {
+    if (copySaveLoadMessage.value.HasValue()) {
         bool visible = !GetUI()->IsMenuVisible(InterfaceStrings::QWorkshopMenu())
             && !GetMessageQueue()->HasMessage(InterfaceStrings::QWorkshopMenu(), kMessage_Show);
         BSGFxDisplayObjectScopedUpdate(*holder).SetVisible(visible);
@@ -1961,12 +1961,12 @@ public:
 
 // Allocates and constructs a ButtonBarMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<ButtonBarMenu, &g_pButtonBarMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<ButtonBarMenu, &g_pButtonBarMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x138);  // sizeof(ButtonBarMenu)
     if (memory) {
-        return static_cast<ButtonBarMenu*>(memory)->ButtonBarMenu_ctor(message);
+        return static_cast<ButtonBarMenu*>(memory)->ButtonBarMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -2034,10 +2034,10 @@ public:
 
 // Keeps the value that came with an event and notes that one came.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTValueEventSink<SaveLoadMessageStringEvent>::OnEventReceived(BSTOptional<SaveLoadMessageStringData>& value)
+void BSTValueEventSink<SaveLoadMessageStringEvent>::OnEventReceived(BSTOptional<SaveLoadMessageStringData>& arRHS)
 {
     BSAutoLock locker(dataLock);
-    eventData.optionalValue = value;
+    eventData.optionalValue = arRHS;
     eventData.eventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived

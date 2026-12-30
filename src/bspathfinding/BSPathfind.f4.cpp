@@ -205,26 +205,26 @@ public:
 
 // Returns 1 when the object is handled directly, otherwise collects a query around it and returns 2 when that query
 // is handled, 0 when not.
-uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* object, bool flag, uint32_t value, Unknown_Extra* extra)
+uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocation, bool aucActorTraversalFlags, uint32_t aiMaxCount, Unknown_Extra* aRetEdges)
 {
     ContextScope context(0x47);
-    BSPathingLocation_ResolveNavMeshInfo(object);
+    BSPathingLocation_ResolveNavMeshInfo(aLocation);
     uint32_t result;
-    if (BSPathingLocation_HasNavMeshData(object) && BSPathingLocation_IsTraversable(object, flag)) {
+    if (BSPathingLocation_HasNavMeshData(aLocation) && BSPathingLocation_IsTraversable(aLocation, aucActorTraversalFlags)) {
         result = 1;
     } else {
         float radius = fFindClosestEdgesRadius_uValue_str;
-        Unknown_Query query;
-        BSTObjectArenaScrapAllocBase_ctor(&query.head);
-        query.unk08 = 0;
-        query.unk10 = &query.unk08;
-        query.unk18 = 0;
-        query.unk20 = _mm_setzero_si128();
-        query.unk30 = 0;
-        query.unk38 = 0;
-        BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->Unk18(object, radius, &query);
-        result = FindClosestEdgesInternal_BSTObjectArena(object, flag, value, &query, radius, extra) ? 2 : 0;
-        BSTObjectArena_dtor_BSNavmesh(&query);
+        Unknown_Query navmeshes;
+        BSTObjectArenaScrapAllocBase_ctor(&navmeshes.head);
+        navmeshes.unk08 = 0;
+        navmeshes.unk10 = &navmeshes.unk08;
+        navmeshes.unk18 = 0;
+        navmeshes.unk20 = _mm_setzero_si128();
+        navmeshes.unk30 = 0;
+        navmeshes.unk38 = 0;
+        BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->Unk18(aLocation, radius, &navmeshes);
+        result = FindClosestEdgesInternal_BSTObjectArena(aLocation, aucActorTraversalFlags, aiMaxCount, &navmeshes, radius, aRetEdges) ? 2 : 0;
+        BSTObjectArena_dtor_BSNavmesh(&navmeshes);
     }
     return result;
 }
@@ -522,18 +522,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x14248e060
-bool BSPathing::CheckLineOfSight(BSPathingLocation& start, const NiPoint3& end, BSNavmesh* endNavmesh,
-    uint16_t endTriangle, BSPathingLocation* result, CheckLineOfSightFilter* filter)
+bool BSPathing::CheckLineOfSight(BSPathingLocation& aStartLocation, const NiPoint3& aGoalLocation, BSNavmesh* apGoalNavMesh,
+    uint16_t ausGoalTriangle, BSPathingLocation* result, CheckLineOfSightFilter* apFilter)
 {
     AutoMemContext context(kPathingMemory);
-    BSPathingLocation endLocation;
-    BSPathingLocation* location = result ? result : &endLocation;
-    bool visible = CheckLineOfSight(start, end, location, filter);
+    BSPathingLocation retLoc;
+    BSPathingLocation* location = result ? result : &retLoc;
+    bool visible = CheckLineOfSight(aStartLocation, aGoalLocation, location, apFilter);
     if (visible) {
-        BSTSmartPointer<BSNavmesh> navmesh;
+        BSTSmartPointer<BSNavmesh> spmesh;
         uint16_t triangle = UINT16_MAX;
-        visible = location->GetNavMeshAndTriangle(navmesh, triangle) && navmesh.get() == endNavmesh &&
-            triangle == endTriangle;
+        visible = location->GetNavMeshAndTriangle(spmesh, triangle) && spmesh.get() == apGoalNavMesh &&
+            triangle == ausGoalTriangle;
     }
     return visible;
 }
@@ -1058,8 +1058,8 @@ bool BSPathing::PiecewiseSmoothPath(
 {
     BSPathSmootherRayCastParams params;
     BSPathingRequest_GetSmoothingParameters(&arRequest, params);
-    PathSmootherRayCastUsePreferredTris smoother(params);
-    return BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind(this, arRequest, arSolution, smoother, arStartLocation, arGoalLocation, arNodes, arLinks);
+    PathSmootherRayCastUsePreferredTris usePreferredTrisCast(params);
+    return BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind(this, arRequest, arSolution, usePreferredTrisCast, arStartLocation, arGoalLocation, arNodes, arLinks);
 }
 }   // namespace ns_BSPathing_PiecewiseSmoothPath_BSPathfind
 

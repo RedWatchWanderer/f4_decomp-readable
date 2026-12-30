@@ -187,24 +187,24 @@ public:
     uint32_t value16C;
 };
 
-void PathingRequestCover::CopyTo(PathingRequestCover* a_other)
+void PathingRequestCover::CopyTo(PathingRequestCover* apDest)
 {
-    PathingRequest::BSPathingRequest_CopyTo(a_other);
-    a_other->value140 = value140;
-    a_other->value144 = value144;
-    a_other->value148 = value148;
-    a_other->value150 = value150;
-    a_other->value14C = value14C;
-    a_other->value154 = value154;
-    a_other->value158 = value158;
-    a_other->flag15D = flag15D;
-    a_other->flag15E = flag15E;
-    a_other->flag15F = flag15F;
-    a_other->flag160 = flag160;
-    a_other->flag161 = flag161;
-    a_other->value164 = value164;
-    a_other->value168 = value168;
-    a_other->value16C = value16C;
+    PathingRequest::BSPathingRequest_CopyTo(apDest);
+    apDest->value140 = value140;
+    apDest->value144 = value144;
+    apDest->value148 = value148;
+    apDest->value150 = value150;
+    apDest->value14C = value14C;
+    apDest->value154 = value154;
+    apDest->value158 = value158;
+    apDest->flag15D = flag15D;
+    apDest->flag15E = flag15E;
+    apDest->flag15F = flag15F;
+    apDest->flag160 = flag160;
+    apDest->flag161 = flag161;
+    apDest->value164 = value164;
+    apDest->value168 = value168;
+    apDest->value16C = value16C;
 }
 }   // namespace ns_PathingRequestCover_CopyTo
 
@@ -457,25 +457,25 @@ public:
 
 void BSPathingLocation_Write(void*);
 
-void PathingCoverLocation_Write(PathingCoverLocation* apThis, BSPathingStreamWrite* apArg1)
+void PathingCoverLocation_Write(PathingCoverLocation* apThis, BSPathingStreamWrite* aStream)
 {
 	BSPathingLocation_Write(&apThis->Location);
-	apArg1->V1(apThis->LeftVertex_x);
-	apArg1->V1(apThis->LeftVertex_y);
-	apArg1->V1(apThis->LeftVertex_z);
-	apArg1->V1(apThis->RightVertex_x);
-	apArg1->V1(apThis->RightVertex_y);
-	apArg1->V1(apThis->RightVertex_z);
-	apArg1->V1(apThis->EdgeDirection_x);
-	apArg1->V1(apThis->EdgeDirection_y);
-	apArg1->V1(apThis->EdgeDirection_z);
-	apArg1->V8(apThis->cCoverHeight);
-	apArg1->V10(apThis->bStandCover);
-	apArg1->V10(apThis->bHigherThanCrouch);
-	apArg1->V10(apThis->bLeftEdgeOpen);
-	apArg1->V10(apThis->bRightEdgeOpen);
-	apArg1->V8(apThis->cEdge);
-	apArg1->V8(apThis->cState);
+	aStream->V1(apThis->LeftVertex_x);
+	aStream->V1(apThis->LeftVertex_y);
+	aStream->V1(apThis->LeftVertex_z);
+	aStream->V1(apThis->RightVertex_x);
+	aStream->V1(apThis->RightVertex_y);
+	aStream->V1(apThis->RightVertex_z);
+	aStream->V1(apThis->EdgeDirection_x);
+	aStream->V1(apThis->EdgeDirection_y);
+	aStream->V1(apThis->EdgeDirection_z);
+	aStream->V8(apThis->cCoverHeight);
+	aStream->V10(apThis->bStandCover);
+	aStream->V10(apThis->bHigherThanCrouch);
+	aStream->V10(apThis->bLeftEdgeOpen);
+	aStream->V10(apThis->bRightEdgeOpen);
+	aStream->V8(apThis->cEdge);
+	aStream->V8(apThis->cState);
 }
 }   // namespace ns_PathingCoverLocation_Write
 
@@ -569,9 +569,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestCover_lambda_044198ba_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PathingRequestCover_lambda_044198ba_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -596,10 +596,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingRequestCover_lambda_3a803e76_operator_call(void* context, ManagedObject* const& object)
+bool PathingRequestCover_lambda_3a803e76_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -616,10 +616,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingRequestCover_lambda_3a803e76_helper_func_cdecl(ManagedObject* const& object)
+bool PathingRequestCover_lambda_3a803e76_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -635,9 +635,9 @@ namespace ns_PathingRequestCover_lambda_18cf8fa4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PathingRequestCover_lambda_18cf8fa4_operator_call(void*, void** handle)
+bool PathingRequestCover_lambda_18cf8fa4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingRequestCover_lambda_18cf8fa4_operator_call
@@ -649,9 +649,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl(void* const& item)
+bool PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl
@@ -751,19 +751,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestCover;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestCover;
@@ -1021,7 +1021,7 @@ struct PathingRequestCover {
     void SetFindBehindTarget(bool v);
 };
 
-void PathingRequestCover::SetFindBehindTarget(bool v) { bFindBehindTarget = v; }
+void PathingRequestCover::SetFindBehindTarget(bool abValue) { bFindBehindTarget = abValue; }
 }   // namespace ns_PathingRequestCover_SetFindBehindTarget
 
 // @f4 0x140791e40
@@ -1032,7 +1032,7 @@ struct PathingRequestCover {
     void SetFindBothSides(bool v);
 };
 
-void PathingRequestCover::SetFindBothSides(bool v) { bFindBothSides = v; }
+void PathingRequestCover::SetFindBothSides(bool abValue) { bFindBothSides = abValue; }
 }   // namespace ns_PathingRequestCover_SetFindBothSides
 
 // @f4 0x140791e50
@@ -1043,7 +1043,7 @@ struct PathingRequestCover {
     void SetHideCover(bool v);
 };
 
-void PathingRequestCover::SetHideCover(bool v) { bHideCover = v; }
+void PathingRequestCover::SetHideCover(bool abValue) { bHideCover = abValue; }
 }   // namespace ns_PathingRequestCover_SetHideCover
 
 // @f4 0x140791e60
@@ -1066,7 +1066,7 @@ struct PathingRequestCover {
     void SetMaxResults(unsigned int v);
 };
 
-void PathingRequestCover::SetMaxResults(unsigned int v) { iMaxResults = v; }
+void PathingRequestCover::SetMaxResults(unsigned int aiResults) { iMaxResults = aiResults; }
 }   // namespace ns_PathingRequestCover_SetMaxResults
 
 // @f4 0x140791e90
@@ -1077,7 +1077,7 @@ struct PathingRequestCover {
     void SetSortDistanceFromTarget(bool v);
 };
 
-void PathingRequestCover::SetSortDistanceFromTarget(bool v) { bSortDistanceFromTarget = v; }
+void PathingRequestCover::SetSortDistanceFromTarget(bool abValue) { bSortDistanceFromTarget = abValue; }
 }   // namespace ns_PathingRequestCover_SetSortDistanceFromTarget
 
 // @f4 0x140791ea0
@@ -1088,7 +1088,7 @@ struct PathingRequestCover {
     void SetSortFarthestFirst(bool v);
 };
 
-void PathingRequestCover::SetSortFarthestFirst(bool v) { bSortFarthestFirst = v; }
+void PathingRequestCover::SetSortFarthestFirst(bool abValue) { bSortFarthestFirst = abValue; }
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
 // @f4 0x140791eb0

@@ -39,16 +39,16 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysFieldModifier::CopyMembers(Arg1* apArg1)
+void NiPSysFieldModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = u30;
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u40 = (unsigned char)u40;
-	apArg1->u44 = u44;
+	pkDest->u30 = u30;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u40 = (unsigned char)u40;
+	pkDest->u44 = u44;
 	unsigned int u482 = m_fMaxDistanceSqr;
-	apArg1->u48 = u482;
+	pkDest->u48 = u482;
 }
 }   // namespace ns_NiPSysFieldModifier_CopyMembers
 
@@ -98,16 +98,16 @@ struct NiPSysFieldModifier
 
 void NiPSysModifier_LoadBinary(NiPSysFieldModifier* self, NiStream* stream);
 
-void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream& stream)
+void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	NiStream_ReadLinkID(&stream);
-	StreamRead(&stream, &self->magnitude, 4);
-	StreamRead(&stream, &self->attenuation, 4);
+	NiPSysModifier_LoadBinary(self, &kStream);
+	NiStream_ReadLinkID(&kStream);
+	StreamRead(&kStream, &self->magnitude, 4);
+	StreamRead(&kStream, &self->attenuation, 4);
 	char value;
-	StreamRead(&stream, &value, 1);
+	StreamRead(&kStream, &value, 1);
 	self->useMaxDistance = value != 0;
-	StreamRead(&stream, &self->maxDistance, 4);
+	StreamRead(&kStream, &self->maxDistance, 4);
 	self->maxDistanceSqr = self->maxDistance * self->maxDistance;
 }
 }   // namespace ns_NiPSysFieldModifier_LoadBinary
@@ -125,11 +125,11 @@ struct NiPSysFieldModifier
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int64 auiArg1)
+void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
-	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
+	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
 	unsigned __int64 v1 = objectFromLinkID;
 	apThis->m_pkFieldObj = v1;
 }
@@ -208,15 +208,15 @@ public:
 void NiPSysModifier_SaveBinary(NiPSysFieldModifier* modifier, NiStream* stream); // NiPSysModifier::SaveBinary
 
 // Virtual slot 30 (SaveBinary): the base part, the field object link, then the field settings.
-void NiPSysFieldModifier::LocalSaveBinary(NiStream& stream)
+void NiPSysFieldModifier::LocalSaveBinary(NiStream& kStream)
 {
-    NiPSysModifier_SaveBinary(this, &stream);
-    stream.SaveLinkID(fieldObject);
-    SaveBinary(stream.output, magnitude);
-    SaveBinary(stream.output, attenuation);
-    uint8_t useMax = useMaxDistance;
-    SaveBinary(stream.output, useMax);
-    SaveBinary(stream.output, maxDistance);
+    NiPSysModifier_SaveBinary(this, &kStream);
+    kStream.SaveLinkID(fieldObject);
+    SaveBinary(kStream.output, magnitude);
+    SaveBinary(kStream.output, attenuation);
+    uint8_t kBool = useMaxDistance;
+    SaveBinary(kStream.output, kBool);
+    SaveBinary(kStream.output, maxDistance);
 }
 }   // namespace ns_NiPSysFieldModifier_SaveBinary
 
@@ -259,12 +259,12 @@ private:
 };
 
 NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier_ctor_char(
-    const char* name, SceneObject* object, float strength, float falloff, bool limited, float radius)
+    const char* pcName, SceneObject* pkFieldObj, float fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance)
 {
     FixedString fieldName;
-    NiPSysModifier_ctor_BSFixedString(this, BSFixedString_ctor_char(&fieldName, name), 4000);
+    NiPSysModifier_ctor_BSFixedString(this, BSFixedString_ctor_char(&fieldName, pcName), 4000);
     BSFixedString_dtor(&fieldName);
-    this->NiPSysFieldModifier::NiPSysFieldModifier(object, strength, falloff, limited, radius);
+    this->NiPSysFieldModifier::NiPSysFieldModifier(pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance);
     return this;
 }
 }   // namespace ns_NiPSysFieldModifier_ctor_char
@@ -327,15 +327,15 @@ struct NiPSysFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysFieldModifier_ProcessClone(NiPSysFieldModifier* self, NiCloningProcess& cloning)
+void NiPSysFieldModifier_ProcessClone(NiPSysFieldModifier* self, NiCloningProcess& kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysFieldModifier* dest = (NiPSysFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

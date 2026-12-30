@@ -515,14 +515,14 @@ public:
 
 // src: PC_PDB_2019 0x140a50ac0
 template <>
-uint32_t BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType&& value)
+uint32_t BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType&& amValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(HUDModeType));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<HUDModeType*>(data) + index) HUDModeType(value);
+    new (static_cast<HUDModeType*>(data) + index) HUDModeType(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDModes

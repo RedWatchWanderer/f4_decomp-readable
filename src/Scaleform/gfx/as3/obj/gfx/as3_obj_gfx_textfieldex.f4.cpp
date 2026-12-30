@@ -378,14 +378,14 @@ struct UnboxArgV1_ASString_ulong
 
 // src: PC_PDB_2019 0x1424066e0
 template <>
-void ThunkFunc1<Classes::fl_gfx::Extensions, 7, ASString, unsigned long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* args)
+void ThunkFunc1<Classes::fl_gfx::Extensions, 7, ASString, unsigned long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
     void* self = obj.object;
-    UnboxArgV1_ASString_ulong a(vm, result, argc, args);
+    UnboxArgV1_ASString_ulong args(vm, result, argc, argv);
     if (!vm.HandleException)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions_at_8, &a.r, a.a0);
-    if (!a.vm->HandleException)
-        a.result->AssignUnsafe(a.r);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions_at_8, &args.r, args.a0);
+    if (!args.vm->HandleException)
+        args.result->AssignUnsafe(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_Extensions
 
@@ -574,9 +574,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::Extensions, 8, unsigned long, Instances::fl_display::DisplayObject*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::Extensions, 8, unsigned long, Instances::fl_display::DisplayObject*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::Extensions* object = static_cast<Classes::fl_gfx::Extensions*>(thisValue.GetObject());
+    Classes::fl_gfx::Extensions* object = static_cast<Classes::fl_gfx::Extensions*>(obj.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_display::DisplayObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Extensions_8)(args.r, args.a0);
@@ -801,9 +801,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::FocusManager, 6, Value, Instances::fl_display::InteractiveObject*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::FocusManager, 6, Value, Instances::fl_display::InteractiveObject*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_9)(args.result, args.a0, args.a1);
@@ -1253,8 +1253,8 @@ namespace Scaleform
             void ThunkFunc4<Classes::fl_gfx::FocusManager, 3, SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv)
             {
                 Classes::fl_gfx::FocusManager* obj = static_cast<Classes::fl_gfx::FocusManager*>(_this.GetObject());
-                DefArgs4<const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long> da(vm.GetStringManager().CreateEmptyString(), 0, false, 0);
-                UnboxArgV4<SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long> args(vm, result, argc, argv, da);
+                DefArgs4<const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long> def_ags(vm.GetStringManager().CreateEmptyString(), 0, false, 0);
+                UnboxArgV4<SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.r, args._0, args._1, args._2, args._3);
             }
@@ -1443,9 +1443,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_gfx_InteractiveObjectEx_InteractiveObject)(args.r, args.a0);
@@ -1949,8 +1949,8 @@ namespace Scaleform
             void ThunkFunc6<Classes::fl_gfx::FocusManager, 4, SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv)
             {
                 Classes::fl_gfx::FocusManager* obj = static_cast<Classes::fl_gfx::FocusManager*>(_this.GetObject());
-                DefArgs6<const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long> da(vm.GetStringManager().CreateEmptyString(), 0, false, 0, false, 0);
-                UnboxArgV6<SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long> args(vm, result, argc, argv, da);
+                DefArgs6<const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long> def_ags(vm.GetStringManager().CreateEmptyString(), 0, false, 0, false, 0);
+                UnboxArgV6<SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.r, args._0, args._1, args._2, args._3, args._4, args._5);
             }
@@ -2103,8 +2103,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x142407540
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
-    UnboxArgV1 args(vm, result, argc, argv, defs);
+    DefArgs def_ags = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc1_Method_SystemEx_6)(args.r, *args.a1);
     }
@@ -2322,9 +2322,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::InteractiveObjectEx, 2, Value, Instances::fl_display::InteractiveObject*, bool>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::InteractiveObjectEx, 2, Value, Instances::fl_display::InteractiveObject*, bool>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::InteractiveObjectEx* object = static_cast<Classes::fl_gfx::InteractiveObjectEx*>(thisValue.GetObject());
+    Classes::fl_gfx::InteractiveObjectEx* object = static_cast<Classes::fl_gfx::InteractiveObjectEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_InteractiveObjectEx_2_InteractiveObject)(args.result, args.a0, args.a1);
@@ -2547,9 +2547,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::FocusManager, 6, Value, Instances::fl_display::InteractiveObject*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::FocusManager, 6, Value, Instances::fl_display::InteractiveObject*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_6_InteractiveObject)(args.result, args.a0, args.a1);
@@ -2933,9 +2933,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::InteractiveObjectEx, 3, bool, Instances::fl_display::InteractiveObject*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::InteractiveObjectEx, 3, bool, Instances::fl_display::InteractiveObject*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::InteractiveObjectEx* object = static_cast<Classes::fl_gfx::InteractiveObjectEx*>(thisValue.GetObject());
+    Classes::fl_gfx::InteractiveObjectEx* object = static_cast<Classes::fl_gfx::InteractiveObjectEx*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_display::InteractiveObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_InteractiveObjectEx_3_InteractiveObject)(args.r, args.a0);
@@ -3054,17 +3054,17 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = holder->target;
-    Guard guard(object, argument);
-    if (count > 0)
+    Target* target = obj->target;
+    Guard args(vm, argument);
+    if (argc > 0)
     {
         Variable value;
         value.type = 0;
         value.field_08 = 0;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(object, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, extra);
-        guard.result = value.data;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, argv);
+        args.result = value.data;
         if (value.Kind() > 9)
         {
             if (value.IsHeap())
@@ -3073,8 +3073,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* object, V
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(&guard.ref, guard.result);
+    if (vm->skipNotify == 0)
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2
 
@@ -3289,9 +3289,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::FocusManager, 9, Value, Instances::fl_display::InteractiveObject*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::FocusManager, 9, Value, Instances::fl_display::InteractiveObject*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_9_InteractiveObject)(args.result, args.a0, args.a1);
@@ -3488,9 +3488,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::FocusManager, 10, unsigned long, Instances::fl_display::InteractiveObject*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::FocusManager, 10, unsigned long, Instances::fl_display::InteractiveObject*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_display::InteractiveObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_10)(args.r, args.a0);
@@ -3609,17 +3609,17 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = holder->target;
-    Guard guard(object, argument);
-    if (count > 0)
+    Target* target = obj->target;
+    Guard args(vm, argument);
+    if (argc > 0)
     {
         Variable value;
         value.type = 0;
         value.field_08 = 0;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(object, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, extra);
-        guard.result = value.data;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, argv);
+        args.result = value.data;
         if (value.Kind() > 9)
         {
             if (value.IsHeap())
@@ -3628,8 +3628,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* object, V
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(&guard.ref, guard.result);
+    if (vm->skipNotify == 0)
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4
 
@@ -3922,9 +3922,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::FocusManager, 12, unsigned long, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::FocusManager, 12, unsigned long, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV1<unsigned long, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_12)(args.r, args.a0);
@@ -4043,17 +4043,17 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = holder->target;
-    Guard guard(object, argument);
-    if (count > 0)
+    Target* target = obj->target;
+    Guard args(vm, argument);
+    if (argc > 0)
     {
         Variable value;
         value.type = 0;
         value.field_08 = 0;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(object, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, extra);
-        guard.result = value.data;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, argv);
+        args.result = value.data;
         if (value.Kind() > 9)
         {
             if (value.IsHeap())
@@ -4062,8 +4062,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* object, V
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(&guard.ref, guard.result);
+    if (vm->skipNotify == 0)
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6
 
@@ -4186,9 +4186,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::FocusManager, 13, unsigned long, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::FocusManager, 13, unsigned long, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV1<unsigned long, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_13)(args.r, args.a0);
@@ -4264,22 +4264,22 @@ extern const TypeInfo Scaleform_GFx_AS3_fl_text_TextFieldTI;
 extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_7)(Value& a_result, Object* a_arg0, bool a_arg1);  // the bound method
 
 // src: reasoned - native AS3 thunk: coerces (Object, Boolean) arguments and calls the bound method on 'this'.
-void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField(const ThunkInfo& a_info, VM& a_vm, const Value& a_this, Value& a_result, uint32_t a_argc,
-                   const Value* a_argv)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField(const ThunkInfo& a_info, VM& vm, const Value& obj, Value& result, uint32_t argc,
+                   const Value* argv)
 {
-	Instance* self = static_cast<Instance*>(a_this.GetObject());
+	Instance* self = static_cast<Instance*>(obj.GetObject());
 	Object* arg0 = 0;
-	if (a_argc > 0) {
+	if (argc > 0) {
 		Value converted;
-		a_vm.Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_fl_text_TextFieldTI, converted, a_argv[0]);
+		vm.Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_fl_text_TextFieldTI, converted, argv[0]);
 		arg0 = static_cast<Object*>(converted.GetObject());
 	}
 	bool arg1 = false;
-	if (!a_vm.IsException() && a_argc > 1)
-		arg1 = a_argv[1].Convert2Boolean();
-	if (a_vm.IsException())
+	if (!vm.IsException() && argc > 1)
+		arg1 = argv[1].Convert2Boolean();
+	if (vm.IsException())
 		return;
-	(self->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_7)(a_result, arg0, arg1);
+	(self->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_7)(result, arg0, arg1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_7
 
@@ -4387,8 +4387,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x142408ca0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
-    UnboxArgV2 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_8)(*args.result, args.a1, *args.a2);
     }
@@ -4606,9 +4606,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::FocusManager, 15, Value, Instances::fl_display::Sprite*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::FocusManager, 15, Value, Instances::fl_display::Sprite*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
+    Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_display::Sprite*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_Sprite)(args.result, args.a0, args.a1);
@@ -5014,8 +5014,8 @@ namespace Scaleform
             void ThunkFunc3<Classes::fl_gfx::TextFieldEx, 8, const Value, Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv)
             {
                 Classes::fl_gfx::TextFieldEx* obj = static_cast<Classes::fl_gfx::TextFieldEx*>(_this.GetObject());
-                DefArgs3<Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*> da(0, vm.GetStringManager().CreateEmptyString(), 0);
-                UnboxArgV3<const Value, Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*> args(vm, result, argc, argv, da);
+                DefArgs3<Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*> def_ags(0, vm.GetStringManager().CreateEmptyString(), 0);
+                UnboxArgV3<const Value, Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1, args._2);
             }
@@ -5235,9 +5235,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 10, Value, Instances::fl_text::TextField*, bool>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 10, Value, Instances::fl_text::TextField*, bool>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_10)(args.result, args.a0, args.a1);
@@ -5429,9 +5429,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_11)(args.r, args.a0);
@@ -5654,9 +5654,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 12, Value, Instances::fl_text::TextField*, bool>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 12, Value, Instances::fl_text::TextField*, bool>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_12)(args.result, args.a0, args.a1);
@@ -5848,9 +5848,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_13)(args.r, args.a0);
@@ -6073,9 +6073,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 14, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 14, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_TextField)(args.result, args.a0, args.a1);
@@ -6272,9 +6272,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 15, unsigned long, Instances::fl_text::TextField*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 15, unsigned long, Instances::fl_text::TextField*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_15)(args.r, args.a0);
@@ -6497,9 +6497,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 16, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 16, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_16)(args.result, args.a0, args.a1);
@@ -6696,9 +6696,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 17, unsigned long, Instances::fl_text::TextField*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 17, unsigned long, Instances::fl_text::TextField*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_17)(args.r, args.a0);
@@ -6921,9 +6921,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 18, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 18, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_18)(args.result, args.a0, args.a1);
@@ -7342,9 +7342,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 20, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 20, Value, Instances::fl_text::TextField*, unsigned long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_20)(args.result, args.a0, args.a1);
@@ -7541,9 +7541,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 21, unsigned long, Instances::fl_text::TextField*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 21, unsigned long, Instances::fl_text::TextField*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
+    Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(obj.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_21)(args.r, args.a0);
@@ -7766,9 +7766,9 @@ struct ThunkFunc2 {
 };
 
 template <>
-void ThunkFunc2<Classes::fl_gfx::DisplayObjectEx, 0, Value, Instances::fl_display::DisplayObject*, bool>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc2<Classes::fl_gfx::DisplayObjectEx, 0, Value, Instances::fl_display::DisplayObject*, bool>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::DisplayObjectEx* object = static_cast<Classes::fl_gfx::DisplayObjectEx*>(thisValue.GetObject());
+    Classes::fl_gfx::DisplayObjectEx* object = static_cast<Classes::fl_gfx::DisplayObjectEx*>(obj.GetObject());
     UnboxArgV2<Value, Instances::fl_display::DisplayObject*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectEx_0)(args.result, args.a0, args.a1);
@@ -7887,17 +7887,17 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = holder->target;
-    Guard guard(object, argument);
-    if (count > 0)
+    Target* target = obj->target;
+    Guard args(vm, argument);
+    if (argc > 0)
     {
         Variable value;
         value.type = 0;
         value.field_08 = 0;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(object, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &value, extra);
-        guard.result = value.data;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &value, argv);
+        args.result = value.data;
         if (value.Kind() > 9)
         {
             if (value.IsHeap())
@@ -7906,8 +7906,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* un
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(&guard.ref, guard.result);
+    if (vm->skipNotify == 0)
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_3
 
@@ -7951,16 +7951,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx(Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx_at_8 + base, argument, value);
     }
 }
@@ -8548,8 +8548,8 @@ namespace Scaleform
             {
                 Classes::fl_gfx::IMEEx* obj = static_cast<Classes::fl_gfx::IMEEx*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs3<Instances::fl_display::Sprite*, const ASString&, const ASString&> da(0, sm.CreateEmptyString(), sm.CreateEmptyString());
-                UnboxArgV3<const Value, Instances::fl_display::Sprite*, const ASString&, const ASString&> args(vm, result, argc, argv, da);
+                DefArgs3<Instances::fl_display::Sprite*, const ASString&, const ASString&> def_ags(0, sm.CreateEmptyString(), sm.CreateEmptyString());
+                UnboxArgV3<const Value, Instances::fl_display::Sprite*, const ASString&, const ASString&> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1, args._2);
             }
@@ -8748,9 +8748,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Classes::fl_gfx::DisplayObjectEx, 5, double, Instances::fl_display::DisplayObject*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Classes::fl_gfx::DisplayObjectEx, 5, double, Instances::fl_display::DisplayObject*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Classes::fl_gfx::DisplayObjectEx* object = static_cast<Classes::fl_gfx::DisplayObjectEx*>(thisValue.GetObject());
+    Classes::fl_gfx::DisplayObjectEx* object = static_cast<Classes::fl_gfx::DisplayObjectEx*>(obj.GetObject());
     UnboxArgV1<double, Instances::fl_display::DisplayObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_5)(args.r, args.a0);
@@ -11216,8 +11216,8 @@ namespace Scaleform
                             IMEManagerBase* pime = movie->GetIMEManager();
                             if (pime)
                             {
-                                String str(pime->GetCompositionString());
-                                result.AssignNode(result.GetManager()->CreateStringNode(str.ToCStr(), str.GetSize()));
+                                String compString(pime->GetCompositionString());
+                                result.AssignNode(result.GetManager()->CreateStringNode(compString.ToCStr(), compString.GetSize()));
                             }
                         }
                     }
@@ -11483,8 +11483,8 @@ namespace Scaleform
                             IMEManagerBase* pime = movie->GetIMEManager();
                             if (pime)
                             {
-                                String str = pime->GetOSVersion();
-                                result.AssignNode(result.GetManager()->CreateStringNode(str.ToCStr(), str.GetSize()));
+                                String version = pime->GetOSVersion();
+                                result.AssignNode(result.GetManager()->CreateStringNode(version.ToCStr(), version.GetSize()));
                             }
                         }
                     }
@@ -14455,7 +14455,7 @@ namespace Scaleform
                         void setTextAutoSize(const Value& result, Instances::fl_text::TextField* textField, const ASString& autoSize);
                     };
 
-                    void TextFieldEx::setTextAutoSize(const Value& result, Instances::fl_text::TextField* textField, const ASString& autoSize)
+                    void TextFieldEx::setTextAutoSize(const Value& result, Instances::fl_text::TextField* textField, const ASString& autoSz)
                     {
                         if (!textField)
                         {
@@ -14468,17 +14468,17 @@ namespace Scaleform
                         if (vm.ExtensionsEnabled)
                         {
                             GFx::TextField* field = textField->GetTextField();
-                            if (autoSize == "none")
+                            if (autoSz == "none")
                             {
                                 field->SetTextAutoSize(Render::Text::DocView::TAS_None);
                             }
                             else
                             {
-                                if (autoSize == "shrink")
+                                if (autoSz == "shrink")
                                 {
                                     field->SetTextAutoSize(Render::Text::DocView::TAS_Shrink);
                                 }
-                                else if (autoSize == "fit")
+                                else if (autoSz == "fit")
                                 {
                                     field->SetTextAutoSize(Render::Text::DocView::TAS_Fit);
                                 }

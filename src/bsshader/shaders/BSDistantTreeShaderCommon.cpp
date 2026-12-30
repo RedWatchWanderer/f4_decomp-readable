@@ -7,9 +7,9 @@
 extern const char str_Add_your_constant_to_BSDistantTreeShader[];
 
 // The name of slot index (0 "DistantTreeBlock", 1 "Depth").
-const char* BSDistantTreeShaderTechniques_GetString(uint32_t index)
+const char* BSDistantTreeShaderTechniques_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "DistantTreeBlock";
     case 1:
@@ -21,9 +21,9 @@ const char* BSDistantTreeShaderTechniques_GetString(uint32_t index)
 // @f4 0x1428dfa00
 extern const char str_Add_your_constant_to_BSDistantTreeShader_2[];
 
-const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t index)
+const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0: return "InstanceData";
     case 1: return "WorldViewProj";
@@ -38,9 +38,9 @@ const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t index)
 
 // @f4 0x1428dfa80
 // src: reasoned name (maps a small type code to its value; unknown codes give 0)
-int BSDistantTreeShaderVertexConstants_GetSize(uint32_t type)
+int BSDistantTreeShaderVertexConstants_GetSize(uint32_t auiIndex)
 {
-    switch (type) {
+    switch (auiIndex) {
     case 1:
         return 4;
     case 2:
@@ -61,9 +61,9 @@ int BSDistantTreeShaderVertexConstants_GetSize(uint32_t type)
 extern const char str_Add_your_constant_to_BSDistantTreeShader_3[];
 
 // The name of constant index (0 "DiffuseColor", 1 "AmbientColor").
-const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t index)
+const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "DiffuseColor";
     case 1:
@@ -74,9 +74,9 @@ const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t index)
 
 // @f4 0x1428dfb00
 // 1 for the values 0 and 1, 0 otherwise.
-uint32_t BSDistantTreeShaderPixelConstants_GetSize(uint32_t value)
+uint32_t BSDistantTreeShaderPixelConstants_GetSize(uint32_t auiIndex)
 {
-    switch (value) {
+    switch (auiIndex) {
     case 0:
         return 1;
     case 1:
@@ -93,9 +93,9 @@ public:
     static const char* GetString(uint32_t index);
 };
 
-const char* BSDistantTreeShaderSamplers::GetString(uint32_t index)
+const char* BSDistantTreeShaderSamplers::GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "Diffuse";
@@ -106,32 +106,32 @@ const char* BSDistantTreeShaderSamplers::GetString(uint32_t index)
 
 // @f4 0x1428dfb40
 
-ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t mode, ShaderMacro* macros)
+ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* apMacros)
 {
     uint32_t count = 0;
-    if (mode == 1)
+    if (auiTechniqueID == 1)
     {
-        count = mode;
-        macros[0].name = "RENDER_DEPTH";
-        macros[0].value = "";
+        count = auiTechniqueID;
+        apMacros[0].name = "RENDER_DEPTH";
+        apMacros[0].value = "";
     }
-    macros[count].name = 0;
-    macros[count].value = 0;
-    return macros;
+    apMacros[count].name = 0;
+    apMacros[count].value = 0;
+    return apMacros;
 }
 
 // @f4 0x1428dfb80
 // Returns the value it was given unchanged.
-int BSDistantTreeShaderMacros_GetVertexShaderID(unsigned int value)
+int BSDistantTreeShaderMacros_GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428dfb90
 // Returns the value it was given unchanged.
-int BSDistantTreeShaderMacros_GetPixelShaderID(unsigned int value)
+int BSDistantTreeShaderMacros_GetPixelShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428dfba0

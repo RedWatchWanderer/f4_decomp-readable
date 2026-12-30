@@ -10,10 +10,10 @@ namespace ns_finishLoadedObjecthkbCharacterData {
 
 void hkbCharacterData_ctor(void* apThis);
 
-void finishLoadedObjecthkbCharacterData(void* apThis)
+void finishLoadedObjecthkbCharacterData(void* p)
 {
-	if (apThis)
-		hkbCharacterData_ctor(apThis);
+	if (p)
+		hkbCharacterData_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterData
 
@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterData(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterData
 
@@ -40,9 +40,9 @@ void hkbCharacterData_ctor(void* buffer, uint32_t flags);
 
 void* getVtablehkbCharacterData()
 {
-    uint8_t buffer[0xF0];
-    hkbCharacterData_ctor(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xF0];
+    hkbCharacterData_ctor(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbCharacterData
 

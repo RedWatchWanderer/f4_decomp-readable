@@ -603,9 +603,9 @@ namespace Scaleform
                 };
 
                 // src: PC_PDB_2019 0x1420e1f00
-                void State::exec_convert_reg_d(unsigned long index)
+                void State::exec_convert_reg_d(unsigned long reg_num)
                 {
-                    Registers[index].Assign(Value(GetVM().GetITraitsNumber()));
+                    Registers[reg_num].Assign(Value(GetVM().GetITraitsNumber()));
                 }
             }
         }

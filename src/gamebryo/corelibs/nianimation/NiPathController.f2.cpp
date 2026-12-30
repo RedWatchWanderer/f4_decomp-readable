@@ -127,26 +127,26 @@ struct NiPathController {
   unsigned count() const { return path ? path->count : 0; }
   float PathLength(unsigned first, unsigned next, float t);
 };
-void NiPathController_GetPercentLoc(NiPathController *controller, float progress,
-                   unsigned &first, unsigned &next, float &parameter) {
+void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent,
+                   unsigned &uiI1, unsigned &uiI2, float &fNormTime) {
   unsigned count = controller->count();
-  if (progress == 0.0f) {
-    first = 0;
-    next = 1;
-    parameter = 0.0f;
+  if (fPercent == 0.0f) {
+    uiI1 = 0;
+    uiI2 = 1;
+    fNormTime = 0.0f;
     return;
   }
-  if (progress < 0.0f)
-    progress = fmodf(progress, 1.0f) + 1.0f;
-  if (progress == 1.0f) {
-    first = count - 2;
-    next = count - 1;
-    parameter = 1.0f;
+  if (fPercent < 0.0f)
+    fPercent = fmodf(fPercent, 1.0f) + 1.0f;
+  if (fPercent == 1.0f) {
+    uiI1 = count - 2;
+    uiI2 = count - 1;
+    fNormTime = 1.0f;
     return;
   }
-  if (progress > 1.0f)
-    progress = fmodf(progress, 1.0f);
-  float distance = progress * controller->totalLength;
+  if (fPercent > 1.0f)
+    fPercent = fmodf(fPercent, 1.0f);
+  float distance = fPercent * controller->totalLength;
   float localDistance = 0.0f, t = 0.0f;
   unsigned lower = 0, upper = 1;
   for (; lower < count - 1; ++lower, ++upper) {
@@ -179,9 +179,9 @@ void NiPathController_GetPercentLoc(NiPathController *controller, float progress
                         velocity);
     t -= error / velocity.length();
   }
-  first = lower;
-  next = upper;
-  parameter = t;
+  uiI1 = lower;
+  uiI2 = upper;
+  fNormTime = t;
 }
 }   // namespace ns_NiPathController_GetPercentLoc
 

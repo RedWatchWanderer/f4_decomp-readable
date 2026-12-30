@@ -430,12 +430,12 @@ void* InterfaceStrings_QStreamingInstallMenu();
 void UIMessageQueue_AddMessage(void* target, void* value, uint32_t mode);
 void MainMenu_OpenMainMenuAfterInstallScreen();
 
-void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float elapsed, uint32_t counter)
+void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeDelta, uint32_t auiTime)
 {
-    LocalAdvanceMovie(menu, elapsed, counter);
+    LocalAdvanceMovie(menu, afTimeDelta, auiTime);
     StreamUtility* utility = BSGameStreamUtility_QInstance();
     if (!utility->unk28() || StreamingInstallMenu_MovieIsPreLoading != 0)
-        return StreamingInstallMenu_UpdateVideoPlaylist(menu, elapsed);
+        return StreamingInstallMenu_UpdateVideoPlaylist(menu, afTimeDelta);
 
     if (menu->PostIntallationInitialized == 0)
     {
@@ -649,10 +649,10 @@ namespace ns_StreamingInstallMenu_lambda_57a8c7e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool StreamingInstallMenu_lambda_57a8c7e3_operator_call(unsigned int* apValue, void** appObject)
+bool StreamingInstallMenu_lambda_57a8c7e3_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StreamingInstallMenu_lambda_57a8c7e3_operator_call
@@ -662,10 +662,10 @@ namespace ns_StreamingInstallMenu_lambda_b0f77f72_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool StreamingInstallMenu_lambda_b0f77f72_operator_call(unsigned int* apValue, void** appObject)
+bool StreamingInstallMenu_lambda_b0f77f72_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StreamingInstallMenu_lambda_b0f77f72_operator_call
@@ -676,9 +676,9 @@ namespace ns_StreamingInstallMenu_lambda_798da265_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool StreamingInstallMenu_lambda_798da265_operator_call(void*, void** handle)
+bool StreamingInstallMenu_lambda_798da265_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_StreamingInstallMenu_lambda_798da265_operator_call
@@ -692,9 +692,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool StreamingInstallMenu_lambda_798da265_helper_func_cdecl(EventSink* sink)
+bool StreamingInstallMenu_lambda_798da265_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_StreamingInstallMenu_lambda_798da265_helper_func_cdecl
@@ -706,10 +706,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool StreamingInstallMenu_lambda_71253a6e_operator_call(void* context, ManagedObject* const& object)
+bool StreamingInstallMenu_lambda_71253a6e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -726,10 +726,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool StreamingInstallMenu_lambda_71253a6e_helper_func_cdecl(ManagedObject* const& object)
+bool StreamingInstallMenu_lambda_71253a6e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -772,12 +772,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_30(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_30(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
 
@@ -796,11 +796,11 @@ Menu* TMenuFactory_CreateMenu_StreamingInstallMenu(Argument* argument);
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the StreamingInstallMenu creator with the UI, creating the UI on first use.  src: STRING "StreamingInstallMenu"
-Registration* TMenuFactory_StreamingInstallMenu_g_pStreamingInstallMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_StreamingInstallMenu_g_pStreamingInstallMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "StreamingInstallMenu", TMenuFactory_CreateMenu_StreamingInstallMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "StreamingInstallMenu", TMenuFactory_CreateMenu_StreamingInstallMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_StreamingInstallMenu_g_pStreamingInstallMenuNameA_ctor
@@ -843,7 +843,7 @@ struct ValueArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, Value* value, Tag)
+uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, Value* amValue, Tag)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(Value));
@@ -851,13 +851,13 @@ uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, Value* value, Tag)
     if (slot)
     {
         slot->unk00 = 0;
-        slot->unk08 = value->unk08;
-        slot->unk0a = value->unk0a;
-        void* oldPointer = value->unk00;
-        value->unk00 = 0;
+        slot->unk08 = amValue->unk08;
+        slot->unk0a = amValue->unk0a;
+        void* oldPointer = amValue->unk00;
+        amValue->unk00 = 0;
         slot->unk00 = oldPointer;
-        value->unk08 = 0;
-        value->unk0a = 0;
+        amValue->unk08 = 0;
+        amValue->unk0a = 0;
     }
     return index;
 }

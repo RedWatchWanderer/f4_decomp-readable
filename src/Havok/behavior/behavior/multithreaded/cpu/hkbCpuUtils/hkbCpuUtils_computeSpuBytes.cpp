@@ -185,23 +185,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x142020590
-int hkbCpuUtils::computeSpuBytes(hkbGenerator *gen, hkbNodeType gt, hkbBehaviorGraph::GenerateWorkingData &data) {
+int hkbCpuUtils::computeSpuBytes(hkbGenerator *node, hkbNodeType gt, hkbBehaviorGraph::GenerateWorkingData &data) {
   hkMonitorStream::getInstance()->timer("TtcomputeSpuBytes - Gen");
   int bytes = 0;
   switch (gt) {
   case HKB_NODE_TYPE_CLIP_GENERATOR: {
-    hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(gen);
+    hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(node);
     const hkaAnimationBinding *binding = clip->getAnimationControl()->getAnimationBinding();
     const hkaAnimation *animation = binding->m_animation.val();
     int numTracks = 0;
     int numFloatTracks = 0;
     const bool additive = (unsigned char)(binding->m_blendHint - 1) <= 1;
-    hkaAnimation *clipAnimation = 0;
+    hkaAnimation *_animation = 0;
     hkbGeneratorOutput::Tracks *tracks = data.m_output.m_tracks;
     const int numPoseLocal =
         (tracks->m_numTracks > 2 && !(tracks->m_trackHeaders[2].m_flags & 0x10)) ? tracks->m_trackHeaders[2].m_numData : 0;
     clip->getNumTracksNumFloatTracksAndAnimation(data.m_context, numPoseLocal,
-                  numTracks, numFloatTracks, clipAnimation);
+                  numTracks, numFloatTracks, _animation);
     const int numEchos = clip->m_echos.getSize();
     const int mapperBytes = clip->m_mapperData
                                 ? computeMapperDataSizeForSpu(*clip->m_mapperData, additive)
@@ -221,7 +221,7 @@ int hkbCpuUtils::computeSpuBytes(hkbGenerator *gen, hkbNodeType gt, hkbBehaviorG
     break;
   }
   case HKB_NODE_TYPE_BLENDER_GENERATOR: {
-    hkbBlenderGenerator *blender = static_cast<hkbBlenderGenerator *>(gen);
+    hkbBlenderGenerator *blender = static_cast<hkbBlenderGenerator *>(node);
     const int numChildren = blender->m_children.getSize();
     const int perChild = numChildren * 128;
     bytes = perChild + perChild + perChild + (ROUND_UP_FOR_SPU(numChildren * 8) + 256);
@@ -237,25 +237,25 @@ int hkbCpuUtils::computeSpuBytes(hkbGenerator *gen, hkbNodeType gt, hkbBehaviorG
   }
   case HKB_NODE_TYPE_MODIFIER_GENERATOR: {
     hkMonitorStream::getInstance()->timer("TtflattenModifiers");
-    hkLocalArray<hkbModifier *> modifiersLeafFirst(32);
-    hkbModifier* modifier = static_cast<hkbModifierGenerator*>(gen)->m_modifier;
+    hkLocalArray<hkbModifier *> modifiers(32);
+    hkbModifier* modifier = static_cast<hkbModifierGenerator*>(node)->m_modifier;
     flattenModifiers(static_cast<hkbModifier *>(data.m_behaviorGraph.getNodeClone(modifier)),
-                     data.m_behaviorGraph, modifiersLeafFirst);
+                     data.m_behaviorGraph, modifiers);
     hkMonitorStream::getInstance()->timer(str_Et);
     int i = 0;
-    bytes = ROUND_UP_FOR_SPU(modifiersLeafFirst.getSize() * 16);
-    if (modifiersLeafFirst.getSize() > 0) {
+    bytes = ROUND_UP_FOR_SPU(modifiers.getSize() * 16);
+    if (modifiers.getSize() > 0) {
       hkLong offset = 0;
       do {
-        hkbModifier *current = *hkAddByteOffset(modifiersLeafFirst.begin(), offset);
+        hkbModifier *current = *hkAddByteOffset(modifiers.begin(), offset);
         bytes += computeSpuBytes(current, data);
         offset += sizeof(hkbModifier *);
-      } while (++i < modifiersLeafFirst.getSize());
+      } while (++i < modifiers.getSize());
     }
     break;
   }
   case HKB_NODE_TYPE_LAYER_GENERATOR: {
-    hkbLayerGenerator *layer = static_cast<hkbLayerGenerator *>(gen);
+    hkbLayerGenerator *layer = static_cast<hkbLayerGenerator *>(node);
     const int numLayers = layer->m_numLayers;
     const short numBones = (layer->m_numBonesValid > 0)
                                ? layer->m_numBones

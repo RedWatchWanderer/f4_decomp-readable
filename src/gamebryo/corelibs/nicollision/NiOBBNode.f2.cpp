@@ -210,43 +210,43 @@ public:
 };
 
 // src: RTTI and the bounding box tree builder
-void NiOBBNode::Split(const PartitionPoint* centroids, int first, int last, const int* triangles,
-                      int& leftEnd, int& rightBegin, int* split) const
+void NiOBBNode::Split(const PartitionPoint* pCentroid, int i0, int i1, const int* pISplit,
+                      int& j0, int& j1, int* pOSplit) const
 {
-    const int lo = first;
-    const int middle = (lo + last) / 2;
-    leftEnd = lo - 1;
-    rightBegin = last + 1;
+    const int lo = i0;
+    const int middle = (lo + i1) / 2;
+    j0 = lo - 1;
+    j1 = i1 + 1;
     const Box& bounds = box;
     const PartitionPoint* currentAxis = bounds.axis;
     int direction, i;
-    for (direction = 0; direction < 3 && (leftEnd < lo || rightBegin > last); ++direction) {
-        leftEnd = lo - 1;
-        rightBegin = last + 1;
+    for (direction = 0; direction < 3 && (j0 < lo || j1 > i1); ++direction) {
+        j0 = lo - 1;
+        j1 = i1 + 1;
         const PartitionPoint& origin = bounds.center;
-        for (i = lo; i <= last; ++i) {
+        for (i = lo; i <= i1; ++i) {
             const PartitionPoint& splitAxis = currentAxis[direction];
-            int tri = triangles[i];
-            const PartitionPoint& point = centroids[tri];
+            int tri = pISplit[i];
+            const PartitionPoint& point = pCentroid[tri];
             PartitionPoint d = point - origin;
             float side = d.Dot(splitAxis);
             if (side > 0.0f)
-                split[++leftEnd] = tri;
+                pOSplit[++j0] = tri;
             else if (side < 0.0f)
-                split[--rightBegin] = tri;
+                pOSplit[--j1] = tri;
             else if (i <= middle)
-                split[++leftEnd] = tri;
+                pOSplit[++j0] = tri;
             else
-                split[--rightBegin] = tri;
+                pOSplit[--j1] = tri;
         }
     }
-    if (direction == 3 && (leftEnd < lo || rightBegin > last)) {
-        leftEnd = middle;
-        rightBegin = middle + 1;
-        for (i = lo; i <= last; ++i)
+    if (direction == 3 && (j0 < lo || j1 > i1)) {
+        j0 = middle;
+        j1 = middle + 1;
+        for (i = lo; i <= i1; ++i)
         {
-            const int& in = triangles[i];
-            int& out = split[i];
+            const int& in = pISplit[i];
+            int& out = pOSplit[i];
             out = in;
         }
     }

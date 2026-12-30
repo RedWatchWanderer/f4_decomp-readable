@@ -30,27 +30,27 @@ struct IMovementState {
     virtual void DoGetMovementRotation(void* out);
 };
 
-extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* arg, bool flag)
+extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* arRetVector, bool abHeadingOnly)
 {
     float a = NiPoint3_ZERO;
     float b = NiPoint3_ZERO_y;
     float c = NiPoint3_ZERO_z;
-    float out1[3];
-    out1[0] = a;
-    out1[1] = b;
-    out1[2] = c;
-    self->DoGetEulerAngles(out1);
+    float actorOrient[3];
+    actorOrient[0] = a;
+    actorOrient[1] = b;
+    actorOrient[2] = c;
+    self->DoGetEulerAngles(actorOrient);
 
     float a2 = NiPoint3_ZERO;
     float b2 = NiPoint3_ZERO_y;
     float c2 = NiPoint3_ZERO_z;
-    float out2[3];
-    out2[0] = a2;
-    out2[1] = b2;
-    out2[2] = c2;
-    self->DoGetMovementRotation(out2);
+    float movementOrient[3];
+    movementOrient[0] = a2;
+    movementOrient[1] = b2;
+    movementOrient[2] = c2;
+    self->DoGetMovementRotation(movementOrient);
 
-    MovementUtils_ComputeDirectionVector(out1, out2, arg, flag);
+    MovementUtils_ComputeDirectionVector(actorOrient, movementOrient, arRetVector, abHeadingOnly);
 }
 }   // namespace ns_IMovementState_GetDirectionVector
 
@@ -141,22 +141,22 @@ struct IMovementState {
   virtual void DoGetMovementRotation(NiPoint3 &) const = 0;
     void GetDirectionAngles(NiPoint3 &angles, bool yawOnly) const;
 };
-void IMovementState::GetDirectionAngles(NiPoint3 &angles,
-                   bool yawOnly) const {
-  angles = NiPoint3_ZERO;
-  NiPoint3 orientation = NiPoint3_ZERO;
-  DoGetEulerAngles(orientation);
-  NiPoint3 movement = NiPoint3_ZERO;
-  if (!yawOnly || DoGetMovementSpeed() >= 5.0f)
-    DoGetMovementRotation(movement);
-  if (yawOnly) {
-    angles.z = orientation.z + movement.z;
+void IMovementState::GetDirectionAngles(NiPoint3 &arAngles,
+                   bool abHeadingOnly) const {
+  arAngles = NiPoint3_ZERO;
+  NiPoint3 actorOrient_WS = NiPoint3_ZERO;
+  DoGetEulerAngles(actorOrient_WS);
+  NiPoint3 movementOrient_BS = NiPoint3_ZERO;
+  if (!abHeadingOnly || DoGetMovementSpeed() >= 5.0f)
+    DoGetMovementRotation(movementOrient_BS);
+  if (abHeadingOnly) {
+    arAngles.z = actorOrient_WS.z + movementOrient_BS.z;
   } else {
-    NiMatrix3 basis, offset, combined;
-    basis.FromEulerAnglesZXY(orientation.z, orientation.x, orientation.y);
-    offset.FromEulerAnglesZXY(movement.z, movement.x, movement.y);
-    combined.set(offset.multiply(basis));
-    combined.ToEulerAnglesZXY(angles.z, angles.x, angles.y);
+    NiMatrix3 actorRot, movementRot, rot;
+    actorRot.FromEulerAnglesZXY(actorOrient_WS.z, actorOrient_WS.x, actorOrient_WS.y);
+    movementRot.FromEulerAnglesZXY(movementOrient_BS.z, movementOrient_BS.x, movementOrient_BS.y);
+    rot.set(movementRot.multiply(actorRot));
+    rot.ToEulerAnglesZXY(arAngles.z, arAngles.x, arAngles.y);
   }
 }
 }   // namespace ns_IMovementState_GetDirectionAngles
@@ -188,16 +188,16 @@ struct IMovementState {
 };
 
 float IMovementState::GetMovementHeading() {
-    Vec3 a;
-    a.x = NiPoint3_ZERO;
-    a.y = NiPoint3_ZERO_y;
-    a.z = NiPoint3_ZERO_z;
+    Vec3 movementAngle;
+    movementAngle.x = NiPoint3_ZERO;
+    movementAngle.y = NiPoint3_ZERO_y;
+    movementAngle.z = NiPoint3_ZERO_z;
     if (DoGetMovementSpeed() >= 5.0f) {
-        DoGetMovementRotation(&a);
+        DoGetMovementRotation(&movementAngle);
     }
-    Vec3 b;
-    DoGetEulerAngles(&b);
-    return b.z + a.z;
+    Vec3 eulerAngle;
+    DoGetEulerAngles(&eulerAngle);
+    return eulerAngle.z + movementAngle.z;
 }
 }   // namespace ns_IMovementState_GetMovementHeading
 
@@ -221,11 +221,11 @@ struct IMovementState {
 void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, void* target);
 
 // Reads the object's point (its fifth virtual function) and hands z, x and y with the target to MovementUtils_ComputeRotationFromEulerAngles.
-void IMovementState::GetRotation(void* target)
+void IMovementState::GetRotation(void* arRetRotation)
 {
-    Point point;
-    GetPoint(&point);
-    MovementUtils_ComputeRotationFromEulerAngles(point.z, point.x, point.y, target);
+    Point euler;
+    GetPoint(&euler);
+    MovementUtils_ComputeRotationFromEulerAngles(euler.z, euler.x, euler.y, arRetRotation);
 }
 }   // namespace ns_IMovementState_GetRotation
 
@@ -250,13 +250,13 @@ struct NiTransform {
 void MovementUtils_ComputeRotationFromEulerAngles(float first, float second, float third, NiTransform* target);
 
 // Reads the position into the target, takes the direction from the source, passes both on, and sets the target's scale to one.
-void IMovementState_GetTransform(IMovementState* source, NiTransform* target)
+void IMovementState_GetTransform(IMovementState* source, NiTransform* arRetTransform)
 {
     float direction[3];
-    source->FillPosition(target->position);
+    source->FillPosition(arRetTransform->position);
     source->FillDirection(direction);
-    MovementUtils_ComputeRotationFromEulerAngles(direction[2], direction[0], direction[1], target);
-    target->m_fScale = 1.0f;
+    MovementUtils_ComputeRotationFromEulerAngles(direction[2], direction[0], direction[1], arRetTransform);
+    arRetTransform->m_fScale = 1.0f;
 }
 }   // namespace ns_IMovementState_GetTransform
 
@@ -333,11 +333,11 @@ void IMovementState_GetCCRotation(IMovementState* object, void* record);
 
 // Lets the object fill the record's part at +0x30, completes the record with IMovementState_GetCCRotation and sets its float at
 // +0x3C to 1.
-void IMovementState::GetCCTransform(NiTransform* record)
+void IMovementState::GetCCTransform(NiTransform* arRetTransform)
 {
-    Fill(reinterpret_cast<char*>(record) + 0x30);
-    IMovementState_GetCCRotation(this, record);
-    record->m_fScale = 1.0f;
+    Fill(reinterpret_cast<char*>(arRetTransform) + 0x30);
+    IMovementState_GetCCRotation(this, arRetTransform);
+    arRetTransform->m_fScale = 1.0f;
 }
 }   // namespace ns_IMovementState_GetCCTransform
 
@@ -372,9 +372,9 @@ struct IMovementState {
 // src: PC_PDB_2019 0x1424cb710
 float IMovementState::GetMinSpeed() const
 {
-    MovementSpeedData data;
-    if (DoGetMovementSpeeds(data)) {
-        return data.speeds[9];
+    MovementSpeedData maxSpeeds;
+    if (DoGetMovementSpeeds(maxSpeeds)) {
+        return maxSpeeds.speeds[9];
     }
     return 0.0f;
 }
@@ -466,18 +466,18 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void MovementUtils_GetMaxRotationSpeedFromSpeed(float value, const MaxSpeeds& ramp, Color& output);
 
-void IMovementState::IMovementState_GetMaxRotationSpeed(const MaxSpeeds& ramp, Color& output) const
+void IMovementState::IMovementState_GetMaxRotationSpeed(const MaxSpeeds& arMaxSpeeds, Color& arMaxRotationSpeed) const
 {
     const void* const* operations = dispatch;
-    output.red = NiPoint3_ZERO;
-    output.green = NiPoint3_ZERO_y;
-    output.blue = NiPoint3_ZERO_z;
+    arMaxRotationSpeed.red = NiPoint3_ZERO;
+    arMaxRotationSpeed.green = NiPoint3_ZERO_y;
+    arMaxRotationSpeed.blue = NiPoint3_ZERO_z;
     if (reinterpret_cast<EndpointQuery>(operations[endpointSlot])(this))
-        ramp.Sample(3, output);
+        arMaxSpeeds.Sample(3, arMaxRotationSpeed);
     else if (Value() >= 5.0f)
-        return MovementUtils_GetMaxRotationSpeedFromSpeed(Value(), ramp, output);
+        return MovementUtils_GetMaxRotationSpeedFromSpeed(Value(), arMaxSpeeds, arMaxRotationSpeed);
     else
-        ramp.Sample(0, output);
+        arMaxSpeeds.Sample(0, arMaxRotationSpeed);
 }
 }   // namespace ns_IMovementState_GetMaxRotationSpeed
 
@@ -592,10 +592,10 @@ struct IMovementState : IMovementInterface {
 // src: PC_PDB_2019 0x1424cbb00
 bool IMovementState::CanMoveBackwards() const
 {
-    Movement::MaxSpeeds speeds;
-    return DoGetCurrentMaxSpeeds(speeds) &&
-        (speeds.speed[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::walk] >= 5.0f ||
-         speeds.speed[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::run] >= 5.0f);
+    Movement::MaxSpeeds maxSpeeds;
+    return DoGetCurrentMaxSpeeds(maxSpeeds) &&
+        (maxSpeeds.speed[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::walk] >= 5.0f ||
+         maxSpeeds.speed[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::run] >= 5.0f);
 }
 }   // namespace ns_IMovementState_CanMoveBackwards
 
@@ -693,14 +693,14 @@ struct IMovementState {
 
 float MovementUtils_NormalizeSpeed(float value, MaxSpeeds* result);
 
-float IMovementState::NormalizeSpeed(float value)
+float IMovementState::NormalizeSpeed(float afSpeed)
 {
-    MaxSpeeds result;
+    MaxSpeeds maxSpeeds;
     for (uint32_t i = 0; i < 0x1c; ++i)
-        result.unk00[i] = 0;
+        maxSpeeds.unk00[i] = 0;
 
-    if (DoGetCurrentMaxSpeeds(&result))
-        return MovementUtils_NormalizeSpeed(value, &result);
+    if (DoGetCurrentMaxSpeeds(&maxSpeeds))
+        return MovementUtils_NormalizeSpeed(afSpeed, &maxSpeeds);
     return 0.0f;
 }
 }   // namespace ns_IMovementState_NormalizeSpeed
@@ -786,18 +786,18 @@ struct MaxSpeeds {
 
 void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float value, MaxSpeeds* scratch, NiPoint3* out);
 
-void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float value, NiPoint3& out)
+void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float afSpeedC, NiPoint3& arOutMaxRotationSpeed)
 {
-    MaxSpeeds scratch;
+    MaxSpeeds maxSpeeds;
     for (int i = 0; i < 28; i++) {
-        scratch.data[i] = 0;
+        maxSpeeds.data[i] = 0;
     }
-    out.x = NiPoint3_ZERO;
-    out.y = NiPoint3_ZERO_y;
-    out.z = NiPoint3_ZERO_z;
-    bool ok = ((bool (*)(IMovementState*, MaxSpeeds*))self->vtable[10])(self, &scratch);
+    arOutMaxRotationSpeed.x = NiPoint3_ZERO;
+    arOutMaxRotationSpeed.y = NiPoint3_ZERO_y;
+    arOutMaxRotationSpeed.z = NiPoint3_ZERO_z;
+    bool ok = ((bool (*)(IMovementState*, MaxSpeeds*))self->vtable[10])(self, &maxSpeeds);
     if (ok) {
-        MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(value, &scratch, &out);
+        MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(afSpeedC, &maxSpeeds, &arOutMaxRotationSpeed);
     }
 }
 }   // namespace ns_IMovementState_DenormalizeMaxRotationSpeed
@@ -825,14 +825,14 @@ struct IMovementState {
 
 float MovementUtils_DenormalizeAcceleration(float value, MaxSpeeds* result);
 
-float IMovementState::DenormalizeAcceleration(float value)
+float IMovementState::DenormalizeAcceleration(float afAcceleration)
 {
-    MaxSpeeds result;
+    MaxSpeeds maxSpeeds;
     for (uint32_t i = 0; i < 0x1c; ++i)
-        result.unk00[i] = 0;
+        maxSpeeds.unk00[i] = 0;
 
-    if (DoGetCurrentMaxSpeeds(&result))
-        return MovementUtils_DenormalizeAcceleration(value, &result);
+    if (DoGetCurrentMaxSpeeds(&maxSpeeds))
+        return MovementUtils_DenormalizeAcceleration(afAcceleration, &maxSpeeds);
     return 0.0f;
 }
 }   // namespace ns_IMovementState_DenormalizeAcceleration
@@ -866,12 +866,12 @@ public:
     float IMovementState_NormalizeAngleAcceleration(float value);
 };
 
-float IMovementState::IMovementState_NormalizeAngleAcceleration(float value)
+float IMovementState::IMovementState_NormalizeAngleAcceleration(float afAcceleration)
 {
-    MaxSpeeds data;
-    for (int i = 0; i < 28; ++i) data.words[i] = 0;
-    if (Fill(&data))
-        return MovementUtils_NormalizeAngleAcceleration(GetTarget(), value, &data);
+    MaxSpeeds maxSpeeds;
+    for (int i = 0; i < 28; ++i) maxSpeeds.words[i] = 0;
+    if (Fill(&maxSpeeds))
+        return MovementUtils_NormalizeAngleAcceleration(GetTarget(), afAcceleration, &maxSpeeds);
     return 0.0f;
 }
 }   // namespace ns_IMovementState_NormalizeAngleAcceleration
@@ -950,14 +950,14 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, float* out_ptr)
+void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, float* arRetLocation)
 {
     float val0 = NiPoint3_ZERO;
-    out_ptr[0] = val0;
+    arRetLocation[0] = val0;
     float val1 = NiPoint3_ZERO_y;
-    out_ptr[1] = val1;
+    arRetLocation[1] = val1;
     float val2 = NiPoint3_ZERO_z;
-    out_ptr[2] = val2;
+    arRetLocation[2] = val2;
 }
 }   // namespace ns_NullMovementState_DoGetLocation
 
@@ -988,9 +988,9 @@ struct NullMovementState
 };
 
 // Copies the stored point out.
-void NullMovementState::NullMovementState_DoGetEulerAngles(NiPoint3& point) const
+void NullMovementState::NullMovementState_DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 {
-    point = NiPoint3_ZERO;
+    arRetEulerAngles = NiPoint3_ZERO;
 }
 }   // namespace ns_NullMovementState_DoGetEulerAngles
 
@@ -1020,14 +1020,14 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, float* out_ptr)
+void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, float* arOutRotationSpeed)
 {
     float val0 = NiPoint3_ZERO;
-    out_ptr[0] = val0;
+    arOutRotationSpeed[0] = val0;
     float val1 = NiPoint3_ZERO_y;
-    out_ptr[1] = val1;
+    arOutRotationSpeed[1] = val1;
     float val2 = NiPoint3_ZERO_z;
-    out_ptr[2] = val2;
+    arOutRotationSpeed[2] = val2;
 }
 }   // namespace ns_NullMovementState_DoGetRotationSpeed
 
@@ -1385,9 +1385,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 10 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 10 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransformOverride* state, void* argument)
+void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransformOverride* state, void* arRetMaxSpeeds)
 {
-    state->GetTarget()->Forward(argument);
+    state->GetTarget()->Forward(arRetMaxSpeeds);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCurrentMaxSpeeds
 
@@ -1927,9 +1927,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 18 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 18 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStateTransformOverride* state, void* argument)
+void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStateTransformOverride* state, void* aspParameters)
 {
-    state->GetTarget()->Forward(argument);
+    state->GetTarget()->Forward(aspParameters);
 }
 }   // namespace ns_MovementStateTransformOverride_DoMakeDefaultMovementParameters
 
@@ -2483,9 +2483,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 25 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 25 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransformOverride* state, void* argument)
+void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransformOverride* state, void* arspRequest)
 {
-    state->GetTarget()->Forward(argument);
+    state->GetTarget()->Forward(arspRequest);
 }
 }   // namespace ns_MovementStateTransformOverride_DoUpdatePathingRequest
 
@@ -2561,9 +2561,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 26 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its two arguments to virtual function 26 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransformOverride* state, void* first, void* second)
+void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransformOverride* state, void* arLocation, void* arOrientation)
 {
-    state->GetTarget()->Forward(first, second);
+    state->GetTarget()->Forward(arLocation, arOrientation);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFaceTargetSource
 
@@ -2720,9 +2720,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 28 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call with its float and pointer arguments to virtual function 28 of
 // the object the state's virtual function 33 returns.
-void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransformOverride* state, float value, void* argument)
+void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransformOverride* state, float afCurrentSpeedC, void* arfNonDecelerateStopDistance)
 {
-    state->GetTarget()->Forward(value, argument);
+    state->GetTarget()->Forward(afCurrentSpeedC, arfNonDecelerateStopDistance);
 }
 }   // namespace ns_MovementStateTransformOverride_DoShouldDecelerateToStop
 
@@ -2801,9 +2801,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 29 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 29 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverride* state, void* argument)
+void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverride* state, void* arMaxAngles)
 {
-    state->GetTarget()->Forward(argument);
+    state->GetTarget()->Forward(arMaxAngles);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMaxAngles
 
@@ -2883,9 +2883,9 @@ struct MovementStateTransformOverride {
 // src: RTTI (slot 30 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 30 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformOverride* state, void* argument)
+void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformOverride* state, void* arLocation)
 {
-    state->GetTarget()->Forward(argument);
+    state->GetTarget()->Forward(arLocation);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetLookingLocation
 

@@ -46,16 +46,16 @@ public:
 
 // src: PC_PDB_2019 0x141c434e0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void NiQuaternionInterpolator::CopyMembers(NiQuaternionInterpolator* dest, NiCloningProcess& cloning)
+void NiQuaternionInterpolator::CopyMembers(NiQuaternionInterpolator* pkDest, NiCloningProcess& kCloning)
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
-    NiKeyBasedInterpolator::CopyMembers(dest, cloning);
-    dest->m_kQuaternionValue_m_fW = this->m_kQuaternionValue_m_fW;
-    dest->m_kQuaternionValue_m_fX = this->m_kQuaternionValue_m_fX;
-    dest->m_kQuaternionValue_m_fY = this->m_kQuaternionValue_m_fY;
-    dest->m_kQuaternionValue_m_fZ = this->m_kQuaternionValue_m_fZ;
-    dest->m_spQuaternionData = this->m_spQuaternionData;
-    dest->m_uiLastIdx = this->m_uiLastIdx;
+    NiKeyBasedInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_kQuaternionValue_m_fW = this->m_kQuaternionValue_m_fW;
+    pkDest->m_kQuaternionValue_m_fX = this->m_kQuaternionValue_m_fX;
+    pkDest->m_kQuaternionValue_m_fY = this->m_kQuaternionValue_m_fY;
+    pkDest->m_kQuaternionValue_m_fZ = this->m_kQuaternionValue_m_fZ;
+    pkDest->m_spQuaternionData = this->m_spQuaternionData;
+    pkDest->m_uiLastIdx = this->m_uiLastIdx;
 }
 }   // namespace ns_NiQuaternionInterpolator_CopyMembers
 
@@ -156,13 +156,13 @@ struct NiQuaternionInterpolator {
 
 extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream);
 
-bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream)
+bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* kStream)
 {
-    if (!NiKeyBasedInterpolator_RegisterStreamables(interpolator, stream))
+    if (!NiKeyBasedInterpolator_RegisterStreamables(interpolator, kStream))
         return false;
 
     if (interpolator->m_spQuaternionData)
-        interpolator->m_spQuaternionData->RegisterStreamables(stream);
+        interpolator->m_spQuaternionData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiQuaternionInterpolator_RegisterStreamables
@@ -196,11 +196,11 @@ extern void NiKeyBasedInterpolator_SaveBinary(NiQuaternionInterpolator* interpol
 
 extern void NiQuaternion_SaveBinary(float* rotation, NiStream* stream);
 
-void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream& stream)
+void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream& kStream)
 {
-    NiKeyBasedInterpolator_SaveBinary(interpolator, &stream);
-    NiQuaternion_SaveBinary(interpolator->rotation, &stream);
-    stream.WriteInterpolatorData(interpolator->m_spQuaternionData);
+    NiKeyBasedInterpolator_SaveBinary(interpolator, &kStream);
+    NiQuaternion_SaveBinary(interpolator->rotation, &kStream);
+    kStream.WriteInterpolatorData(interpolator->m_spQuaternionData);
 }
 }   // namespace ns_NiQuaternionInterpolator_SaveBinary
 
@@ -340,7 +340,7 @@ struct NiQuaternionInterpolator
 };
 
 // Builds a quaternion interpolator around the given object.  src: reasoned name
-NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionInterpolator* self, NiRotData* pObject)
+NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionInterpolator* self, NiRotData* pkQuaternionData)
 {
     NiKeyBasedInterpolator_ctor(self);
     *(void**)self = NiQuaternionInterpolator_vftable;
@@ -351,9 +351,9 @@ NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionIn
     self->m_uiQuatW = NiInterpolator_INVALID_QUATERNION_m_fZ;
 
     NiRotData*& rObject = self->m_pObject;
-    rObject = pObject;
-    if (pObject != 0)
-        _InterlockedIncrement(&pObject->m_iRefCount);
+    rObject = pkQuaternionData;
+    if (pkQuaternionData != 0)
+        _InterlockedIncrement(&pkQuaternionData->m_iRefCount);
 
     self->m_uiFlags30 = 0;
 
@@ -389,14 +389,14 @@ struct Arg1
 extern void* NiQuaternionInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiQuaternion(NiQuaternionInterpolator* apThis, Arg1* apArg1)
+NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiQuaternion(NiQuaternionInterpolator* apThis, Arg1* kPoseValue)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiQuaternionInterpolator_vftable;
-	apThis->m_kQuaternionValue_m_fW = apArg1->u0;
-	apThis->m_kQuaternionValue_m_fX = apArg1->u4;
-	apThis->m_kQuaternionValue_m_fY = apArg1->u8;
-	unsigned int v0 = apArg1->uc;
+	apThis->m_kQuaternionValue_m_fW = kPoseValue->u0;
+	apThis->m_kQuaternionValue_m_fX = kPoseValue->u4;
+	apThis->m_kQuaternionValue_m_fY = kPoseValue->u8;
+	unsigned int v0 = kPoseValue->uc;
 	apThis->m_kQuaternionValue_m_fZ = v0;
 	apThis->m_spQuaternionData = 0;
 	apThis->m_uiLastIdx = 0;
@@ -696,10 +696,10 @@ struct Object {
     void NiPointer_NiRotData_Release(NiRotData* a_object);
 };
 
-void Object::NiPointer_NiRotData_Release(NiRotData* a_object)
+void Object::NiPointer_NiRotData_Release(NiRotData* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiRotData_Release
@@ -717,14 +717,14 @@ struct NiQuaternionInterpolator {
     void SetQuaternionData(NiRotData* incoming);
 };
 
-void NiQuaternionInterpolator::SetQuaternionData(NiRotData* incoming)
+void NiQuaternionInterpolator::SetQuaternionData(NiRotData* pkQuaternionData)
 {
     NiRotData* previous = m_spQuaternionData;
-    if (previous != incoming) {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->m_uiRefCount);
+    if (previous != pkQuaternionData) {
+        if (pkQuaternionData != 0)
+            _InterlockedIncrement(&pkQuaternionData->m_uiRefCount);
 
-        m_spQuaternionData = incoming;
+        m_spQuaternionData = pkQuaternionData;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0) {
             void* vtable = previous->vtable;
@@ -768,9 +768,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c44030
-bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
+bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& kValue)
 {
-    return NiInterpolator_Update_NiPoint3(this, fTime, pkInterpTarget, bValue);
+    return NiInterpolator_Update_NiPoint3(this, fTime, pkInterpTarget, kValue);
 }
 }   // namespace ns_NiQuaternionInterpolator_Update_NiPoint3
 

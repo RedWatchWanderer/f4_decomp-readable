@@ -117,10 +117,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool XGameSetting_lambda_d778b045_operator_call(const uint32_t& key, void* const& item)
+bool XGameSetting_lambda_d778b045_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -142,9 +142,9 @@ namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool XGameSetting_lambda_4a016c36_helper_func_cdecl(void** handle)
+bool XGameSetting_lambda_4a016c36_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl
@@ -158,9 +158,9 @@ struct FloatHolder {
 
 void SettingHandlerMap_SettingUpdated(FloatHolder* self);
 
-FloatHolder* Setting_operator_assign_float(FloatHolder* self, float value)
+FloatHolder* Setting_operator_assign_float(FloatHolder* self, float afValue)
 {
-    self->value = value;
+    self->value = afValue;
     SettingHandlerMap_SettingUpdated(self);
     return self;
 }

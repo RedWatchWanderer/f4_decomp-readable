@@ -323,31 +323,31 @@ hkResult hkServerDebugDisplayHandler::addGeometryFromBuilder(
 {
     void* continueData = builder->getInitialContinueData(source);
     bool ok = true;
-    hkArray<hkDisplayGeometry*> geoms;
+    hkArray<hkDisplayGeometry*> displayGeometries;
     hkBool done;
     do {
-        int maxGeoms = m_maxGeomsPerPacket;
-        done = builder->buildPartialDisplayGeometries(source, maxGeoms, continueData, geoms);
-        for (int i = geoms.getSize() - 1; i >= 0; --i) {
-            hkDisplayGeometryEx* g = (hkDisplayGeometryEx*)geoms[i];
+        int numSimpleShapes = m_maxGeomsPerPacket;
+        done = builder->buildPartialDisplayGeometries(source, numSimpleShapes, continueData, displayGeometries);
+        for (int i = displayGeometries.getSize() - 1; i >= 0; --i) {
+            hkDisplayGeometryEx* g = (hkDisplayGeometryEx*)displayGeometries[i];
             if (g->m_type == 6 && g->m_geometry == 0) {
                 {
-                    char buf[512];
-                    hkErrStream os(buf, 512);
-                    os << "Unable to build display geometry from source";
-                    hkError::messageReport(-1, buf, "hkServerDebugDisplayHandler.cpp", 0x41f);
+                    char reportBuf[512];
+                    hkErrStream ostr(reportBuf, 512);
+                    ostr << "Unable to build display geometry from source";
+                    hkError::messageReport(-1, reportBuf, "hkServerDebugDisplayHandler.cpp", 0x41f);
                 }
-                geoms.removeAt(i);
+                displayGeometries.removeAt(i);
             }
         }
-        if (geoms.getSize() != 0) {
-            ok = (addGeometryPart(geoms, transform, id, tag, shapeIdHint, done) == HK_SUCCESS);
+        if (displayGeometries.getSize() != 0) {
+            ok = (addGeometryPart(displayGeometries, transform, id, tag, shapeIdHint, done) == HK_SUCCESS);
         }
         if (!ok) {
             break;
         }
-        hkReferencedObject::removeReferences((const hkReferencedObject* const*)geoms.begin(), geoms.getSize(), sizeof(hkDisplayGeometry*));
-        geoms.clear();
+        hkReferencedObject::removeReferences((const hkReferencedObject* const*)displayGeometries.begin(), displayGeometries.getSize(), sizeof(hkDisplayGeometry*));
+        displayGeometries.clear();
     } while (!done);
 
     hkResult res;
@@ -468,12 +468,12 @@ void hkServerDebugDisplayHandler::buildAndSendGeometries()
 	for ( int i = 0; ( i < numGeometries ) && simpleShapesRemaining; )
 	{
 		UnbuiltGeometryInfo& info = m_geometriesAwaitingDeparture[i];
-		hkInplaceArray<hkDisplayGeometry*, 8> geometries;
+		hkInplaceArray<hkDisplayGeometry*, 8> displayGeometries;
 		hkBool finished;
 
 		if ( !m_simpleShapesPerFrame && !m_simpleShapesPerPart && !m_continueData )
 		{
-			info.m_builder->buildDisplayGeometries( info.m_source, geometries );
+			info.m_builder->buildDisplayGeometries( info.m_source, displayGeometries );
 			finished = true;
 		}
 		else
@@ -493,17 +493,17 @@ void hkServerDebugDisplayHandler::buildAndSendGeometries()
 				maxSimpleShapes = hkMath::min2( maxSimpleShapes, m_simpleShapesPerPart );
 			}
 
-			int numSimpleShapes = maxSimpleShapes;
-			finished = info.m_builder->buildPartialDisplayGeometries( info.m_source, numSimpleShapes, m_continueData, geometries );
+			int numSimpleShapesThisShape = maxSimpleShapes;
+			finished = info.m_builder->buildPartialDisplayGeometries( info.m_source, numSimpleShapesThisShape, m_continueData, displayGeometries );
 			if ( m_simpleShapesPerFrame )
 			{
-				simpleShapesRemaining += numSimpleShapes - maxSimpleShapes;
+				simpleShapesRemaining += numSimpleShapesThisShape - maxSimpleShapes;
 			}
 		}
 
-		for ( int j = geometries.getSize() - 1; j >= 0; --j )
+		for ( int j = displayGeometries.getSize() - 1; j >= 0; --j )
 		{
-			if ( ( geometries[j]->getType() == HK_DISPLAY_CONVEX ) && ( geometries[j]->getGeometry() == 0 ) )
+			if ( ( displayGeometries[j]->getType() == HK_DISPLAY_CONVEX ) && ( displayGeometries[j]->getGeometry() == 0 ) )
 			{
 				{
 					char reportBuf[512];
@@ -511,7 +511,7 @@ void hkServerDebugDisplayHandler::buildAndSendGeometries()
 					ostr << str_Unable_to_build_some_display_geometry_da;
 					hkError::messageReport( -1, reportBuf, str_hkServerDebugDisplayHandler_cpp, 925 );
 				}
-				geometries.removeAt( j );
+				displayGeometries.removeAt( j );
 			}
 		}
 
@@ -520,7 +520,7 @@ void hkServerDebugDisplayHandler::buildAndSendGeometries()
 			m_continueData = 0;
 			++numSent;
 			++i;
-			useGeometryForHash( geometries, info.m_hash, true );
+			useGeometryForHash( displayGeometries, info.m_hash, true );
 
 			HashCountMap::Iterator it = m_hashCountMap.findKey( info.m_hash );
 			const int count = m_hashCountMap.getValue( it ) - 1;
@@ -538,12 +538,12 @@ void hkServerDebugDisplayHandler::buildAndSendGeometries()
 		}
 		else
 		{
-			useGeometryForHash( geometries, info.m_hash, false );
+			useGeometryForHash( displayGeometries, info.m_hash, false );
 		}
 
-		for ( int j = 0; j < geometries.getSize(); ++j )
+		for ( int j = 0; j < displayGeometries.getSize(); ++j )
 		{
-			delete geometries[j];
+			delete displayGeometries[j];
 		}
 	}
 

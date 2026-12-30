@@ -61,12 +61,12 @@ PluginFile* TESForm_GetFile(FormFile* file, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, PluginFile* plugin);
 BGSInstanceNamingRules* TESForm_GetFormByNumericID(uint32_t formId);
 
-void BGSInstanceNamingRulesForm_InitComponent(BGSInstanceNamingRulesForm* link, FormFile* file)
+void BGSInstanceNamingRulesForm_InitComponent(BGSInstanceNamingRulesForm* link, FormFile* apForm)
 {
-    if (link->unresolvedForm && file)
+    if (link->unresolvedForm && apForm)
     {
         uint32_t formId = link->formId;
-        TESForm_AddCompileIndex(&formId, TESForm_GetFile(file, -1));
+        TESForm_AddCompileIndex(&formId, TESForm_GetFile(apForm, -1));
         BGSInstanceNamingRules* form = TESForm_GetFormByNumericID(formId);
         if (form && form->cFormType == 0x93)
             link->pInstanceNamingRules = form;
@@ -82,8 +82,8 @@ class BaseFormComponent;
 extern "C" char BaseFormComponent_RTTI_Type_Descriptor[];
 extern "C" char BGSInstanceNamingRulesForm_RTTI_Type_Descriptor[];
 struct BGSInstanceNamingRulesForm { void* f0; void* f8; };
-void BGSInstanceNamingRulesForm_CopyComponent(BGSInstanceNamingRulesForm* self, BaseFormComponent* p) {
-    void* r = __RTDynamicCast(p, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSInstanceNamingRulesForm_RTTI_Type_Descriptor, 0);
+void BGSInstanceNamingRulesForm_CopyComponent(BGSInstanceNamingRulesForm* self, BaseFormComponent* apCopyFC) {
+    void* r = __RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSInstanceNamingRulesForm_RTTI_Type_Descriptor, 0);
     if (r) self->f8 = *(void**)((char*)r + 8);
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_CopyComponent

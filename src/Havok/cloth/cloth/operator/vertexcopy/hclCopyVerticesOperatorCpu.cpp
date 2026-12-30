@@ -122,15 +122,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e274a0
-hkResult hclCopyVerticesOperator::_execute_simd_P(const hclBuffer& input, const hclBuffer& output) const
+hkResult hclCopyVerticesOperator::_execute_simd_P(const hclBuffer& meshIn, const hclBuffer& meshOut) const
 {
-    const hkUint32 inputStride = input.m_positions.m_stride;
-    const char* inputVertex = input.m_positions.m_bufferStart + m_startVertexIn * inputStride;
-    const hkUint32 outputStride = output.m_positions.m_stride;
-    char* outputVertex = output.m_positions.m_bufferStart + m_startVertexOut * outputStride;
+    const hkUint32 inputStride = meshIn.m_positions.m_stride;
+    const char* inputVertex = meshIn.m_positions.m_bufferStart + m_startVertexIn * inputStride;
+    const hkUint32 outputStride = meshOut.m_positions.m_stride;
+    char* outputVertex = meshOut.m_positions.m_bufferStart + m_startVertexOut * outputStride;
     const int numVertices = static_cast<int>(m_numberOfVertices);
     hkMatrix4f transform;
-    transform.setMulAffine(output.m_worldToBuffer, input.m_bufferToWorld);
+    transform.setMulAffine(meshOut.m_worldToBuffer, meshIn.m_bufferToWorld);
     for (int vertex = 0; vertex < numVertices; ++vertex)
     {
         hkVector4f position = *reinterpret_cast<const hkVector4f*>(inputVertex);

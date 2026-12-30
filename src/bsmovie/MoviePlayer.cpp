@@ -194,22 +194,22 @@ struct SessionProcessor
 };
 
 // src: reasoned name; runs a processor with optional paired sessions and reports input completion.
-bool SessionProcessor::RunWithSessions(void* options)
+bool SessionProcessor::RunWithSessions(void* arSettings)
 {
     void* processor = this;
     char* state = static_cast<char*>(processor);
 
     *reinterpret_cast<unsigned int*>(state + 0x30) = 1;
     *(state + 0x34) = true;
-    bool initialized = Movie_LoadBink(processor, options);
+    bool initialized = Movie_LoadBink(processor, arSettings);
     *(state + 0x34) = false;
     if (initialized) {
 
-    if (*(static_cast<char*>(options) + 0x18) & 0x10)
+    if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
         pMoviePlayer->BeginFirst();
-    if (*(static_cast<char*>(options) + 0x18) & 0x20)
+    if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
         pMoviePlayer->BeginSecond();
-    while (Movie_Update(processor, (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 2) != 0, (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 8) != 0)) {
+    while (Movie_Update(processor, (*reinterpret_cast<unsigned char*>(static_cast<char*>(arSettings) + 0x18) & 2) != 0, (*reinterpret_cast<unsigned char*>(static_cast<char*>(arSettings) + 0x18) & 8) != 0)) {
     }
 
     void* input = *reinterpret_cast<void**>(state + 8);
@@ -217,9 +217,9 @@ bool SessionProcessor::RunWithSessions(void* options)
         static_cast<char*>(input) + 8);
     bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
     Movie_Stop(processor);
-    if (*(static_cast<char*>(options) + 0x18) & 0x10)
+    if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
         pMoviePlayer->EndFirst();
-    if (*(static_cast<char*>(options) + 0x18) & 0x20)
+    if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
         pMoviePlayer->EndSecond();
     initialized = complete;
     }
@@ -243,7 +243,7 @@ struct PlaybackSettings {
     uint8_t field18;
 };
 
-extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* arg)
+extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* aSettings)
 {
     self->bLoading = 1;
     bool result = Movie_LoadBink(self);
@@ -251,7 +251,7 @@ extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* arg)
     if (!result) {
         return false;
     }
-    uint8_t v = arg->field18;
+    uint8_t v = aSettings->field18;
     self->ePlayingState = 2;
     self->Loop = (v >> 1) & 1;
     return true;
@@ -394,9 +394,9 @@ struct Movie
 };
 
 // Sets the movie's track volume from a 0..1 value.
-int Movie::Movie_ProcessEvent(const float* volume)
+int Movie::Movie_ProcessEvent(const float* arEvt)
 {
-    BinkSetVolume(bink, track, (int32_t)(BSAudioUtil_AudioVolumeToSlider(*volume) * real_47000000));
+    BinkSetVolume(bink, track, (int32_t)(BSAudioUtil_AudioVolumeToSlider(*arEvt) * real_47000000));
     return 0;
 }
 }   // namespace ns_Movie_ProcessEvent
@@ -426,9 +426,9 @@ struct Movie {
     void Movie_SetupAudioHandler(uint32_t trackIndex);
 };
 
-void Movie::Movie_SetupAudioHandler(uint32_t trackIndex)
+void Movie::Movie_SetupAudioHandler(uint32_t aTrackID)
 {
-    PreferredAudioTrack = trackIndex;
+    PreferredAudioTrack = aTrackID;
     BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager_QInstance(), true, this);
     const float volume = BSAudioUtil_AudioVolumeToSlider(BSAudioManager_QInstance()->movieVolume);
     return BinkSetVolume(pBink, PreferredAudioTrack, static_cast<int32_t>(volume * 32768.0f));
@@ -456,9 +456,9 @@ struct Movie
 };
 
 // Sets the movie's sound track volume.
-void Movie::Movie_SetSoundVolume(float volume)
+void Movie::Movie_SetSoundVolume(float aVolume)
 {
-    BinkSetVolume(pBink, PreferredAudioTrack, (long)(BSAudioUtil_AudioVolumeToSlider(volume) * real_47000000));
+    BinkSetVolume(pBink, PreferredAudioTrack, (long)(BSAudioUtil_AudioVolumeToSlider(aVolume) * real_47000000));
 }
 }   // namespace ns_Movie_SetSoundVolume
 
@@ -770,11 +770,11 @@ struct MoviePlayer
     float CalculateScale(uint32_t firstCount, uint32_t secondCount, bool useFirst);
 };
 
-float MoviePlayer::CalculateScale(uint32_t firstCount, uint32_t secondCount, bool useFirst)
+float MoviePlayer::CalculateScale(uint32_t afWidth, uint32_t afHeight, bool abLetterBoxed)
 {
-    if (useFirst)
-        return (float)GetScreenWidth() / (float)firstCount;
-    return (float)GetScreenHeight() / (float)secondCount;
+    if (abLetterBoxed)
+        return (float)GetScreenWidth() / (float)afWidth;
+    return (float)GetScreenHeight() / (float)afHeight;
 }
 }   // namespace ns_MoviePlayer_CalculateScale
 
@@ -800,14 +800,14 @@ public:
     float CalculateXOffset(float afArg1, unsigned int auiArg2, bool auiArg3);
 };
 
-float MoviePlayer::CalculateXOffset(float afArg1, unsigned int auiArg2, bool auiArg3)
+float MoviePlayer::CalculateXOffset(float afScale, unsigned int afWidth, bool abLetterBoxed)
 {
-	if ((unsigned char)auiArg3)
+	if ((unsigned char)abLetterBoxed)
 	{
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenWidth();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afWidth))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
 
@@ -834,14 +834,14 @@ public:
     float CalculateYOffset(float afArg1, unsigned int auiArg2, bool auiArg3);
 };
 
-float MoviePlayer::CalculateYOffset(float afArg1, unsigned int auiArg2, bool auiArg3)
+float MoviePlayer::CalculateYOffset(float afScale, unsigned int afHeight, bool abLetterBoxed)
 {
-	if (!(unsigned char)auiArg3)
+	if (!(unsigned char)abLetterBoxed)
 	{
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenHeight();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afHeight))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset
 
@@ -1064,10 +1064,10 @@ struct MoviePlayer
     void SetThreadLoadedMovie(Movie* source);
 };
 
-void MoviePlayer::SetThreadLoadedMovie(Movie* source)
+void MoviePlayer::SetThreadLoadedMovie(Movie* apMovie)
 {
-    pThreadLoadedMovie = source;
-    bUseThreadLoadedMovie = source != nullptr;
+    pThreadLoadedMovie = apMovie;
+    bUseThreadLoadedMovie = apMovie != nullptr;
     hMovieLoadingThreadHandle = 0;
     callback(this);
     callback = nullptr;
@@ -1148,10 +1148,10 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-void* AudioMemoryAllocate(uint32_t size)
+void* AudioMemoryAllocate(uint32_t num_bytes)
 {
     MemoryContextScope scope(0x46);
-    return GetMemoryManager().Allocate(size, 0, false);
+    return GetMemoryManager().Allocate(num_bytes, 0, false);
 }
 }   // namespace ns_BinkAlloc
 
@@ -1192,7 +1192,7 @@ Manager* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void* stor
 void BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent(void* item)
+void BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
     if (manager == NULL)
@@ -1200,7 +1200,7 @@ void BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent(void* item)
         manager = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = manager;
     }
-    BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(manager->items, item);
+    BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent
 
@@ -1421,7 +1421,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1435,7 +1435,7 @@ void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

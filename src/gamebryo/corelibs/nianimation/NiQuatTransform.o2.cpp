@@ -65,11 +65,11 @@ struct Transform
 void NiPoint3_SaveBinary(Position* position, LoadContext* context);
 void NiQuaternion_SaveBinary(NiQuaternion* rotation, LoadContext* context);
 
-void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* context)
+void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* kStream)
 {
-    NiPoint3_SaveBinary(&transform->position, context);
-    NiQuaternion_SaveBinary(&transform->rotation, context);
-    NiBinaryStream* stream = context->stream;
+    NiPoint3_SaveBinary(&transform->position, kStream);
+    NiQuaternion_SaveBinary(&transform->rotation, kStream);
+    NiBinaryStream* stream = kStream->stream;
     stream->m_uiAbsoluteCurrentPos += stream->Read(&transform->scale, sizeof(transform->scale));
 }
 

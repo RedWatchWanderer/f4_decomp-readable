@@ -41,12 +41,12 @@ struct ShortestPathVisitor {
     void* const& destination;
     unsigned GuideEffect_lambda_536608b6_operator_call(TeleportPath& path);
 };
-unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(TeleportPath& path) {
-    float length = path.ComputeLength();
+unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(TeleportPath& apData) {
+    float length = apData.ComputeLength();
     if (length < best.length) {
         best.origin = origin;
         best.destination = destination;
-        best.tracking = path.GetTrackingRef();
+        best.tracking = apData.GetTrackingRef();
         best.length = length;
     }
     return 1;
@@ -94,19 +94,19 @@ struct RefDataArray {
     REF_DATA* const* end() const { return !uiSize ? 0 : pData + uiSize; }
 };
 
-BSContainer::ForEachResult BSTArray_ForEach_lambda_536608b6(const RefDataArray* apArray, const TargetFunctor& arFunctor)
+BSContainer::ForEachResult BSTArray_ForEach_lambda_536608b6(const RefDataArray* apArray, const TargetFunctor& functor)
 {
     REF_DATA* const* pIt = apArray->begin();
     REF_DATA* const* pEnd = apArray->end();
     for (; pIt != pEnd; ++pIt) {
         REF_DATA* pRefData = *pIt;
         float fLength = TeleportPath_ComputeLength(pRefData);
-        if (fLength < arFunctor.pBest->fBestLength) {
-            arFunctor.pBest->pField00 = *arFunctor.ppField08;
-            arFunctor.pBest->pField08 = *arFunctor.ppField10;
+        if (fLength < functor.pBest->fBestLength) {
+            functor.pBest->pField00 = *functor.ppField08;
+            functor.pBest->pField08 = *functor.ppField10;
             Handle kTemp;
-            arFunctor.pBest->kHandle = *TESQuestTarget_REF_DATA_GetTrackingRef(pRefData, &kTemp);
-            arFunctor.pBest->fBestLength = fLength;
+            functor.pBest->kHandle = *TESQuestTarget_REF_DATA_GetTrackingRef(pRefData, &kTemp);
+            functor.pBest->fBestLength = fLength;
         }
     }
     return BSContainer::kContinue;

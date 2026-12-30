@@ -30,9 +30,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool Package_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -45,10 +45,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Package_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Package_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -463,9 +463,9 @@ struct TESPackage
     void TESPackage_SetWaiting(bool enabled);
 };
 
-void TESPackage::TESPackage_SetWaiting(bool enabled)
+void TESPackage::TESPackage_SetWaiting(bool abVal)
 {
-    if (enabled)
+    if (abVal)
     {
         PackData_iPackFlags |= 0x10000;
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
@@ -580,9 +580,9 @@ struct TESPackage {
     void TESPackage_SetUnlockDoorsAtStart(bool a_set);
 };
 
-void TESPackage::TESPackage_SetUnlockDoorsAtStart(bool a_set)
+void TESPackage::TESPackage_SetUnlockDoorsAtStart(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x40;
     } else {
         PackData_iPackFlags &= ~0x40u;
@@ -617,9 +617,9 @@ struct TESPackage {
     void TESPackage_SetUnlockDoorsAtEnd(bool a_set);
 };
 
-void TESPackage::TESPackage_SetUnlockDoorsAtEnd(bool a_set)
+void TESPackage::TESPackage_SetUnlockDoorsAtEnd(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x80;
     } else {
         PackData_iPackFlags &= ~0x80u;
@@ -659,9 +659,9 @@ struct TESPackage {
     void TESPackage_SetOncePerDay(bool a_set);
 };
 
-void TESPackage::TESPackage_SetOncePerDay(bool a_set)
+void TESPackage::TESPackage_SetOncePerDay(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x400;
     } else {
         PackData_iPackFlags &= ~0x400u;
@@ -706,11 +706,11 @@ struct TESPackage
 
 // Sets or clears the 0x800 flag when the object's id is in the reserved range.
 // src: reasoned name
-void TESPackage::SetIsCreated(bool bEnable)
+void TESPackage::SetIsCreated(bool abVal)
 {
     if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
     {
-        if (bEnable)
+        if (abVal)
             PackData_iPackFlags |= 0x800;
         else
             PackData_iPackFlags &= ~0x800;
@@ -743,9 +743,9 @@ struct TESPackage
     void SetLoadIntoFurniture(bool enable);
 };
 
-void TESPackage::SetLoadIntoFurniture(bool enable)
+void TESPackage::SetLoadIntoFurniture(bool abVal)
 {
-    if (enable)
+    if (abVal)
         PackData_iPackFlags &= 0xffffefff;
     else
         PackData_iPackFlags |= 0x1000;
@@ -784,9 +784,9 @@ struct TESPackage {
     void TESPackage_SetScriptPackage(bool a_set);
 };
 
-void TESPackage::TESPackage_SetScriptPackage(bool a_set)
+void TESPackage::TESPackage_SetScriptPackage(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x4000;
     } else {
         PackData_iPackFlags &= ~0x4000u;
@@ -1149,12 +1149,12 @@ struct TESPackage {
 
 uint32_t TESPackage_GetLocationRadius(TESPackage* source);
 
-bool TESPackage::GetAcquireRadius(int unused, float* result)
+bool TESPackage::GetAcquireRadius(int apActor, float* afResult)
 {
-    *result = 0.0f;
+    *afResult = 0.0f;
     if (PackData_cPackType == 0xc) {
         uint32_t value = TESPackage_GetLocationRadius(this);
-        *result = (float)value;
+        *afResult = (float)value;
         return true;
     }
     return false;
@@ -1209,17 +1209,17 @@ static T* Create() {
     return storage ? Construct(storage) : 0;
 }
 
-void TESPackage::SetPackType(int kind) {
-    if (kind == FindAlternate) kind = Find;
-    if (kind == PackData_cPackType) return;
-    if ((kind == Custom && PackData_cPackType == CustomAlternate) ||
-        (kind == CustomAlternate && PackData_cPackType == Custom)) {
-        PackData_cPackType = static_cast<signed char>(kind);
+void TESPackage::SetPackType(int aeType) {
+    if (aeType == FindAlternate) aeType = Find;
+    if (aeType == PackData_cPackType) return;
+    if ((aeType == Custom && PackData_cPackType == CustomAlternate) ||
+        (aeType == CustomAlternate && PackData_cPackType == Custom)) {
+        PackData_cPackType = static_cast<signed char>(aeType);
         return;
     }
     delete pPackData;
     pPackData = 0;
-    switch (kind) {
+    switch (aeType) {
     case Sleep: case Wander: case Travel: case Patrol:
         {
             PackageTarget* target = pPackTarg;
@@ -1252,7 +1252,7 @@ void TESPackage::SetPackType(int kind) {
         pPackLoc = 0;
         break;
     }
-    switch (kind) {
+    switch (aeType) {
     case Ambush:
         if (!pPackLoc) pPackLoc = Create<PackageLocation, 32, PackageLocation_ctor>();
         pPackData = Create<TESPackageData, 16, TESAmbushPackageData_ctor>();
@@ -1301,9 +1301,9 @@ void TESPackage::SetPackType(int kind) {
         break;
     }
     PackData_iPackageSpecificFlags = 0;
-    if (kind == Sandbox) PackData_iPackageSpecificFlags = 0;
-    PackData_cPackType = static_cast<signed char>(kind);
-    if (kind == Ambush && !TESPackage_GetPackageSecondLocation(this)) {
+    if (aeType == Sandbox) PackData_iPackageSpecificFlags = 0;
+    PackData_cPackType = static_cast<signed char>(aeType);
+    if (aeType == Ambush && !TESPackage_GetPackageSecondLocation(this)) {
         PackageLocation* location = Create<PackageLocation, 32, PackageLocation_ctor>();
         TESPackage_SetPackageSecondLocation(this, location);
         delete location;
@@ -1340,9 +1340,9 @@ struct TESPackage
 PackageLocation* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(PackageLocation* member, void* arg, int mode);
 
-void TESPackage::SetPackageLocation(void* arg)
+void TESPackage::SetPackageLocation(void* apPackLoc)
 {
-    if (arg != 0)
+    if (apPackLoc != 0)
     {
         if (pPackLoc == 0)
         {
@@ -1351,7 +1351,7 @@ void TESPackage::SetPackageLocation(void* arg)
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
             pPackLoc = memory ? PackageLocation_ctor(memory) : 0;
         }
-        PackageLocation_Copy(pPackLoc, arg, 0);
+        PackageLocation_Copy(pPackLoc, apPackLoc, 0);
     }
     else
     {
@@ -1630,10 +1630,10 @@ void TESPackage::SetPackageSchedule(PackageSchedule* apPackSched)
     }
     else
     {
-        PackageSchedule local;
-        PackageSchedule_ctor(&local);
-        PackageSchedule_Copy((char*)this + 0x50, &local);
-        PackageSchedule_dtor(&local);
+        PackageSchedule temp;
+        PackageSchedule_ctor(&temp);
+        PackageSchedule_Copy((char*)this + 0x50, &temp);
+        PackageSchedule_dtor(&temp);
     }
 }
 }   // namespace ns_TESPackage_SetPackageSchedule
@@ -1673,10 +1673,10 @@ void TESPackage::SetPackageConditions(TESCondition* apPackCond)
     }
     else
     {
-        TESCondition local;
-        TESCondition_ctor(&local);
-        TESCondition_Copy((char*)this + 0x60, &local, 0);
-        TESCondition_dtor(&local);
+        TESCondition temp;
+        TESCondition_ctor(&temp);
+        TESCondition_Copy((char*)this + 0x60, &temp, 0);
+        TESCondition_dtor(&temp);
     }
 }
 }   // namespace ns_TESPackage_SetPackageConditions
@@ -1716,9 +1716,9 @@ struct TESPackage
 
 BGSIdleCollection* BGSIdleCollection_ctor(void* memory);
 
-void TESPackage::SetPackageIdles(BGSIdleCollection* value)
+void TESPackage::SetPackageIdles(BGSIdleCollection* apIdles)
 {
-    if (value != 0)
+    if (apIdles != 0)
     {
         if (pIdleCollection == 0)
         {
@@ -1727,7 +1727,7 @@ void TESPackage::SetPackageIdles(BGSIdleCollection* value)
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
             pIdleCollection = memory ? BGSIdleCollection_ctor(memory) : 0;
         }
-        pIdleCollection->unk30(value);
+        pIdleCollection->unk30(apIdles);
     }
     else
     {
@@ -1977,7 +1977,7 @@ struct TESPackage
 
 Extra* TESDialoguePackageData_ctor_PackageDataDialogue(void* memory) throw();
 
-void TESPackage::SetDialogueDoNotControlTarget(bool value)
+void TESPackage::SetDialogueDoNotControlTarget(bool abControl)
 {
     if (PackData_cPackType == 0xf || PackData_cPackType == 0x1c)
     {
@@ -1990,7 +1990,7 @@ void TESPackage::SetDialogueDoNotControlTarget(bool value)
             e = memory ? TESDialoguePackageData_ctor_PackageDataDialogue(memory) : 0;
             pPackData = e;
         }
-        e->value = value;
+        e->value = abControl;
     }
 }
 }   // namespace ns_TESPackage_SetDialogueDoNotControlTarget
@@ -2034,7 +2034,7 @@ struct TESPackage {
 
 Extra* TESDialoguePackageData_ctor_PackageDataDialogue(void* memory);
 
-void TESPackage::SetDialogueSayToFlag(bool enabled)
+void TESPackage::SetDialogueSayToFlag(bool abSayto)
 {
     if (PackData_cPackType == 0xf || PackData_cPackType == 0x1c) {
         Extra* extra = pPackData;
@@ -2046,7 +2046,7 @@ void TESPackage::SetDialogueSayToFlag(bool enabled)
                 extra = 0;
             pPackData = extra;
         }
-        extra->enabled = enabled;
+        extra->enabled = abSayto;
     }
 }
 }   // namespace ns_TESPackage_SetDialogueSayToFlag
@@ -2130,8 +2130,8 @@ struct TESPackage {
     void SetOwnerQuest(TESQuest* value);
 };
 
-void TESPackage::SetOwnerQuest(TESQuest* value) {
-    pOwnerQuest = value;
+void TESPackage::SetOwnerQuest(TESQuest* apQuest) {
+    pOwnerQuest = apQuest;
 }
 }   // namespace ns_TESPackage_SetOwnerQuest
 
@@ -2167,8 +2167,8 @@ struct TESPackage {
     void SetInterruptOverrideType(char value);
 };
 
-void TESPackage::SetInterruptOverrideType(char value) {
-    PackData_cInterruptOverrideType = value;
+void TESPackage::SetInterruptOverrideType(char aeOverride) {
+    PackData_cInterruptOverrideType = aeOverride;
 }
 }   // namespace ns_TESPackage_SetInterruptOverrideType
 
@@ -2678,16 +2678,16 @@ struct TESPackage
 
 // Returns false only when the condition needs a reference (its form kind is 6,
 // or the flag forces it) and the reference does not resolve.
-bool TESPackage::IsReadyToRun(Reference* reference)
+bool TESPackage::IsReadyToRun(Reference* apActor)
 {
     switch (PackData_cPackType)
     {
     case 6:
     case 13:
-        return PackageLocation_GetLocType(pPackLoc) != 6 || TESObjectREFR_GetLinkedRef(reference, false) != 0;
+        return PackageLocation_GetLocType(pPackLoc) != 6 || TESObjectREFR_GetLinkedRef(apActor, false) != 0;
     case 12:
         return (!UsesReference() && (!pPackLoc || PackageLocation_GetLocType(pPackLoc) != 6)) ||
-               TESObjectREFR_GetLinkedRef(reference, false) != 0;
+               TESObjectREFR_GetLinkedRef(apActor, false) != 0;
     default:
         return true;
     }
@@ -4123,18 +4123,18 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
             if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->GetPackageThatIsRunning() == this) {
                 // While the actor runs this package: the position of the object its process picked as the second
                 // location, else the actor's own position.
-                BSScopedHandleRef<TESObjectREFR> spgenericsecondloc(
+                BSScopedHandleRef<TESObjectREFR> spref(
                     apActor->pCurrentProcess->GetSecondGenericLocation());
-                if (spgenericsecondloc)
-                    result = spgenericsecondloc->location;
+                if (spref)
+                    result = spref->location;
                 else
                     result = apActor->location;
             } else if (apActor == pPlayer_2 && packType == 0x1c) {
                 // The player in a package of type 0x1c, taken to be a conversation package: the position of
                 // the reference that package holds.
-                BSScopedHandleRef<TESObjectREFR> spref(static_cast<DialoguePackage*>(this)->hTarget);
-                if (spref)
-                    result = spref->location;
+                BSScopedHandleRef<TESObjectREFR> spgenericsecondloc(static_cast<DialoguePackage*>(this)->hTarget);
+                if (spgenericsecondloc)
+                    result = spgenericsecondloc->location;
             }
             break;
         }
@@ -4305,15 +4305,15 @@ unsigned __int64 TESPackage_GetPackageSearchLocation();
 void TESPackage_GetLocationCell(TESPackage*, unsigned __int64);
 void TESPackage_GetSecondLocationCell(TESPackage*, unsigned __int64);
 
-void TESPackage::GetSearchLocationCell(unsigned __int64 auiArg1)
+void TESPackage::GetSearchLocationCell(unsigned __int64 apActor)
 {
 	unsigned __int64 packageSearchLocation = TESPackage_GetPackageSearchLocation();
 	if (packageSearchLocation == pPackLoc)
 	{
-	TESPackage_GetLocationCell(this, auiArg1);
+	TESPackage_GetLocationCell(this, apActor);
 	return;
 	}
-	TESPackage_GetSecondLocationCell(this, auiArg1);
+	TESPackage_GetSecondLocationCell(this, apActor);
 }
 }   // namespace ns_TESPackage_GetSearchLocationCell
 
@@ -4360,19 +4360,19 @@ unsigned __int64 TESPackage_GetPackageSearchLocation();
 unsigned __int64 TESPackage_GetLocationCoord(Object*, void*, unsigned __int64);
 Result2* TESPackage_GetSecondLocationCoord(Object*, void*, unsigned __int64);
 
-Arg1* TESPackage_GetSearchLocationCoord(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+Arg1* TESPackage_GetSearchLocationCoord(Object* apThis, Arg1* apArg1, unsigned __int64 apActor)
 {
 	Localm28 kLocalm28;
 	unsigned __int64 packageSearchLocation = TESPackage_GetPackageSearchLocation();
 	Result2* v0;
 	if (packageSearchLocation == apThis->u38)
 	{
-	unsigned __int64 locationCoord = TESPackage_GetLocationCoord(apThis, &kLocalm28, auiArg2);
+	unsigned __int64 locationCoord = TESPackage_GetLocationCoord(apThis, &kLocalm28, apActor);
 	v0 = (Result2*)locationCoord;
 	}
 	else
 	{
-	Result2* secondLocationCoord = TESPackage_GetSecondLocationCoord(apThis, &kLocalm28.kc, auiArg2);
+	Result2* secondLocationCoord = TESPackage_GetSecondLocationCoord(apThis, &kLocalm28.kc, apActor);
 	v0 = secondLocationCoord;
 	}
 	apArg1->u0 = v0->u0;
@@ -4403,10 +4403,10 @@ struct TESPackage
     unsigned int GetSearchLocationRadius(Actor* aActor);
 };
 
-unsigned int TESPackage::GetSearchLocationRadius(Actor* aActor)
+unsigned int TESPackage::GetSearchLocationRadius(Actor* apActor)
 {
     if (TESPackage_GetPackageSearchLocation(this) == pPackLoc)
-        return TESPackage_GetLocationRadius(this, aActor);
+        return TESPackage_GetLocationRadius(this, apActor);
 
     void* secondLocation = TESPackage_GetPackageSecondLocation(this);
     if (secondLocation != nullptr)
@@ -4703,7 +4703,7 @@ static inline void FreeHeap(void* p)
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
 }
 
-void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
+void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
 {
     switch (type)
     {
@@ -4736,28 +4736,28 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
             {
             case 0:
                 {
-                    RefPointer ref = LookupRef(location->PackageTarget_GetTargReference());
-                    if (ref.ptr)
+                    RefPointer sptarg = LookupRef(location->PackageTarget_GetTargReference());
+                    if (sptarg.ptr)
                     {
-                        switch (ref.ptr->baseForm->cFormType)
+                        switch (sptarg.ptr->baseForm->cFormType)
                         {
                         case kNPC_:
                             procedureType = 0x14;
-                            ref.Release();
+                            sptarg.Release();
                             return;
                         case kACTI: case kCONT: case kDOOR: case kSTAT: case kSCOL:
                         case kTREE: case kFLOR: case kFURN: case kTERM:
                             isObject = true;
                             break;
                         }
-                        ref.Release();
+                        sptarg.Release();
                     }
                 }
                 break;
             case 3:
-                if (actor)
+                if (apLinkedRef)
                 {
-                    switch (actor->baseForm->cFormType)
+                    switch (apLinkedRef->baseForm->cFormType)
                     {
                     case kNPC_:
                         procedureType = 0x14;
@@ -4836,13 +4836,13 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
                 {
                 case 0:
                     {
-                        RefPointer ref = LookupRef(location->PackageTarget_GetTargReference());
-                        if (ref.ptr)
+                        RefPointer sptarg = LookupRef(location->PackageTarget_GetTargReference());
+                        if (sptarg.ptr)
                         {
-                            TESForm* base = ref.ptr->baseForm;
+                            TESForm* base = sptarg.ptr->baseForm;
                             if (base && base->cFormType == kNPC_)
                                 isNPC = true;
-                            ref.Release();
+                            sptarg.Release();
                         }
                     }
                     break;
@@ -4855,7 +4855,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
                         isNPC = true;
                     break;
                 case 3:
-                    if (actor && actor->baseForm && actor->baseForm->cFormType == kNPC_)
+                    if (apLinkedRef && apLinkedRef->baseForm && apLinkedRef->baseForm->cFormType == kNPC_)
                         isNPC = true;
                     break;
                 }
@@ -4903,8 +4903,8 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
 
     if (procedureType == -1)
     {
-        char buffer[260];
-        FormatTextBuffer(buffer, sizeof(buffer), str_Package_s_is_not_a_valid_package_because, GetFormEditorID());
+        char message[260];
+        FormatTextBuffer(message, sizeof(message), str_Package_s_is_not_a_valid_package_because, GetFormEditorID());
         procedureType = 0;
         if (type != 6)
         {
@@ -5289,23 +5289,23 @@ public:
 
 // src: reasoned name (sorts the array of TESPackage pointers in AIProcess::UpdateMissedPackages)
 // Orders the packages by the start in their schedule; a package that starts at any time goes last.
-int ComparePackageSchedules(TESPackage* left, TESPackage* right)
+int ComparePackageSchedules(TESPackage* apPack1, TESPackage* apPack2)
 {
     int result = 0;
-    if (left && right) {
-        if ((left->schedule.month == 0 && right->schedule.month == 0) || left->schedule.month == right->schedule.month) {
-            if ((left->schedule.date == 0 && right->schedule.date == -1) || left->schedule.date == right->schedule.date) {
-                if ((left->schedule.dayOfWeek == -1 && right->schedule.dayOfWeek == -1) || left->schedule.dayOfWeek == right->schedule.dayOfWeek) {
-                    if (!((left->schedule.hour == -1 && right->schedule.hour == -1) || left->schedule.hour == right->schedule.hour))
-                        result = (left->schedule.hour != -1 && (right->schedule.hour == -1 || left->schedule.hour < right->schedule.hour)) ? -1 : 1;
+    if (apPack1 && apPack2) {
+        if ((apPack1->schedule.month == 0 && apPack2->schedule.month == 0) || apPack1->schedule.month == apPack2->schedule.month) {
+            if ((apPack1->schedule.date == 0 && apPack2->schedule.date == -1) || apPack1->schedule.date == apPack2->schedule.date) {
+                if ((apPack1->schedule.dayOfWeek == -1 && apPack2->schedule.dayOfWeek == -1) || apPack1->schedule.dayOfWeek == apPack2->schedule.dayOfWeek) {
+                    if (!((apPack1->schedule.hour == -1 && apPack2->schedule.hour == -1) || apPack1->schedule.hour == apPack2->schedule.hour))
+                        result = (apPack1->schedule.hour != -1 && (apPack2->schedule.hour == -1 || apPack1->schedule.hour < apPack2->schedule.hour)) ? -1 : 1;
                 } else {
-                    result = (left->schedule.dayOfWeek != -1 && (right->schedule.dayOfWeek == -1 || left->schedule.dayOfWeek < right->schedule.dayOfWeek)) ? -1 : 1;
+                    result = (apPack1->schedule.dayOfWeek != -1 && (apPack2->schedule.dayOfWeek == -1 || apPack1->schedule.dayOfWeek < apPack2->schedule.dayOfWeek)) ? -1 : 1;
                 }
             } else {
-                result = (left->schedule.date != -1 && (right->schedule.date == -1 || left->schedule.date < right->schedule.date)) ? -1 : 1;
+                result = (apPack1->schedule.date != -1 && (apPack2->schedule.date == -1 || apPack1->schedule.date < apPack2->schedule.date)) ? -1 : 1;
             }
         } else {
-            result = (left->schedule.month != 0 && (right->schedule.month == 0 || left->schedule.month < right->schedule.month)) ? -1 : 1;
+            result = (apPack1->schedule.month != 0 && (apPack2->schedule.month == 0 || apPack1->schedule.month < apPack2->schedule.month)) ? -1 : 1;
         }
     }
     return result;
@@ -5924,16 +5924,16 @@ struct BGSLoadFormBuffer
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 
-void TESPackage_Revert(TESPackage* apThis, BGSLoadFormBuffer* apArg1)
+void TESPackage_Revert(TESPackage* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
 	if (!(unsigned char)u142)
 	{
-	if ((apArg1->iOldChangeFlags & 0x80000000))
+	if ((apLoadGameBuffer->iOldChangeFlags & 0x80000000))
 	{
 	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xffff7fff;
 	}
-	unsigned int v0 = apArg1->iOldChangeFlags >> 0x1e;
+	unsigned int v0 = apLoadGameBuffer->iOldChangeFlags >> 0x1e;
 	if (((unsigned char)(v0) & 1))
 	{
 	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xfffeffff;
@@ -6763,12 +6763,12 @@ struct TESPackage {
     float GetPackageRadiusTargetToLocation(Actor* arg, bool flag);
 };
 
-float TESPackage::GetPackageRadiusTargetToLocation(Actor* arg, bool flag)
+float TESPackage::GetPackageRadiusTargetToLocation(Actor* apMobileObject, bool abSecondLoc)
 {
     int value = TESPackage_GetLocationRadius((TypedValueSource*)this);
     if (value == 0) {
         void* current;
-        if (flag)
+        if (abSecondLoc)
             current = TESPackage_GetPackageSecondLocation(this);
         else
             current = pPackLoc;
@@ -6776,7 +6776,7 @@ float TESPackage::GetPackageRadiusTargetToLocation(Actor* arg, bool flag)
         if (current == 0)
             return fAIDistanceRadiusMinLocation_uValue_str;
 
-        current = PackageLocation_GetRunningPackageLocReference(current, arg);
+        current = PackageLocation_GetRunningPackageLocReference(current, apMobileObject);
         if (current == 0)
             return fAIDistanceRadiusMinLocation_uValue_str;
 
@@ -6805,10 +6805,10 @@ struct TESPackage
 extern void TESPackage_CalculateProcedureType(TESPackage* record, void* context);
 
 // src: reasoned - invokes initialization when the cached state has the uninitialized sentinel.
-void InitializeStateIfNeeded(TESPackage* record, void* context)
+void InitializeStateIfNeeded(TESPackage* record, void* apLinkedRef)
 {
     if (record->ePROCEDURE_TYPE == -1)
-        TESPackage_CalculateProcedureType(record, context);
+        TESPackage_CalculateProcedureType(record, apLinkedRef);
 }
 }   // namespace ns_TESPackage_RebuildProcedureTypeIfNecessary
 
@@ -6924,9 +6924,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_9ca21981_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool Package_lambda_9ca21981_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -6938,9 +6938,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool Package_lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -6952,9 +6952,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_978cb94d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool Package_lambda_978cb94d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -6966,9 +6966,9 @@ namespace ns_Package_lambda_71833390_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Package_lambda_71833390_operator_call(void*, void** handle)
+bool Package_lambda_71833390_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Package_lambda_71833390_operator_call
@@ -6980,9 +6980,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool Package_lambda_71833390_helper_func_cdecl(void* const& item)
+bool Package_lambda_71833390_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Package_lambda_71833390_helper_func_cdecl
@@ -6994,10 +6994,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Package_lambda_ad61be8c_operator_call(void* context, ManagedObject* const& object)
+bool Package_lambda_ad61be8c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7038,10 +7038,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Package_lambda_a6d31c02_operator_call(void* context, Entry** item)
+bool Package_lambda_a6d31c02_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -7059,10 +7059,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Package_lambda_a6d31c02_helper_func_cdecl(ManagedObject* const& object)
+bool Package_lambda_a6d31c02_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -7093,11 +7093,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t Package_lambda_7aca7f65_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t Package_lambda_7aca7f65_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -7133,9 +7133,9 @@ struct Functor
     }
 };
 
-uint32_t Package_lambda_f61600cd_operator_call(Functor* self, Form** form)
+uint32_t Package_lambda_f61600cd_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Package_lambda_f61600cd_operator_call
 
@@ -7772,9 +7772,9 @@ struct TESPackage
     void SandboxSetAllowConversation(bool auiArg1);
 };
 
-void TESPackage::SandboxSetAllowConversation(bool auiArg1)
+void TESPackage::SandboxSetAllowConversation(bool abVal)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffb;
 	return;
@@ -7794,9 +7794,9 @@ struct TESPackage
     void SandboxSetAllowEating(bool auiArg1);
 };
 
-void TESPackage::SandboxSetAllowEating(bool auiArg1)
+void TESPackage::SandboxSetAllowEating(bool abVal)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffe;
 	return;
@@ -7816,9 +7816,9 @@ struct TESPackage
     void SandboxSetAllowFurniture(bool auiArg1);
 };
 
-void TESPackage::SandboxSetAllowFurniture(bool auiArg1)
+void TESPackage::SandboxSetAllowFurniture(bool abVal)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xffef;
 	return;
@@ -7838,9 +7838,9 @@ struct TESPackage
     void SandboxSetAllowIdleMarkers(bool auiArg1);
 };
 
-void TESPackage::SandboxSetAllowIdleMarkers(bool auiArg1)
+void TESPackage::SandboxSetAllowIdleMarkers(bool abVal)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfff7;
 	return;
@@ -7860,9 +7860,9 @@ struct TESPackage
     void SandboxSetAllowSleeping(bool auiArg1);
 };
 
-void TESPackage::SandboxSetAllowSleeping(bool auiArg1)
+void TESPackage::SandboxSetAllowSleeping(bool abVal)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffd;
 	return;
@@ -7882,9 +7882,9 @@ struct TESPackage
     void SandboxSetAllowWandering(bool auiArg1);
 };
 
-void TESPackage::SandboxSetAllowWandering(bool auiArg1)
+void TESPackage::SandboxSetAllowWandering(bool abVal)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xffdf;
 	return;
@@ -7909,9 +7909,9 @@ struct TESPackage {
     void TESPackage_SandboxSetLocationIsLinkedRef(bool a_set);
 };
 
-void TESPackage::TESPackage_SandboxSetLocationIsLinkedRef(bool a_set)
+void TESPackage::TESPackage_SandboxSetLocationIsLinkedRef(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackageSpecificFlags |= 0x40;
     } else {
         PackData_iPackageSpecificFlags &= ~0x40;
@@ -7933,9 +7933,9 @@ struct TESPackage {
     void TESPackage_SetAllowFalls(bool a_set);
 };
 
-void TESPackage::TESPackage_SetAllowFalls(bool a_set)
+void TESPackage::TESPackage_SetAllowFalls(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x80000;
     } else {
         PackData_iPackFlags &= ~0x80000u;
@@ -7957,9 +7957,9 @@ struct TESPackage {
     void TESPackage_SetAllowsSwim(bool a_set);
 };
 
-void TESPackage::TESPackage_SetAllowsSwim(bool a_set)
+void TESPackage::TESPackage_SetAllowsSwim(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x40000;
     } else {
         PackData_iPackFlags &= ~0x40000u;
@@ -7981,9 +7981,9 @@ struct TESPackage {
     void TESPackage_SetAlwaysSneak(bool a_set);
 };
 
-void TESPackage::TESPackage_SetAlwaysSneak(bool a_set)
+void TESPackage::TESPackage_SetAlwaysSneak(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x20000;
     } else {
         PackData_iPackFlags &= ~0x20000u;
@@ -8000,9 +8000,9 @@ struct TESPackage
     void SetCombatAlert(bool enabled);
 };
 
-void TESPackage::SetCombatAlert(bool enabled)
+void TESPackage::SetCombatAlert(bool abVal)
 {
-    if (!enabled)
+    if (!abVal)
         PackData_iPackFlags |= 0x8000000;
     else
         PackData_iPackFlags &= 0xf7ffffff;
@@ -8030,8 +8030,8 @@ struct TESPackage {
     void SetCombatStyle(TESCombatStyle* value);
 };
 
-void TESPackage::SetCombatStyle(TESCombatStyle* value) {
-    pCombatStyle = value;
+void TESPackage::SetCombatStyle(TESCombatStyle* apStyle) {
+    pCombatStyle = apStyle;
 }
 }   // namespace ns_TESPackage_SetCombatStyle
 
@@ -8049,9 +8049,9 @@ struct TESPackage {
     void TESPackage_SetContinueDuringCombat(bool a_set);
 };
 
-void TESPackage::TESPackage_SetContinueDuringCombat(bool a_set)
+void TESPackage::TESPackage_SetContinueDuringCombat(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x4000000;
     } else {
         PackData_iPackFlags &= ~0x4000000u;
@@ -8073,9 +8073,9 @@ struct TESPackage {
     void TESPackage_SetDefensive(bool a_set);
 };
 
-void TESPackage::TESPackage_SetDefensive(bool a_set)
+void TESPackage::TESPackage_SetDefensive(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x400000;
     } else {
         PackData_iPackFlags &= ~0x400000u;
@@ -8097,9 +8097,9 @@ struct TESPackage {
     void TESPackage_SetDrawWeaponFlag(bool a_set);
 };
 
-void TESPackage::TESPackage_SetDrawWeaponFlag(bool a_set)
+void TESPackage::TESPackage_SetDrawWeaponFlag(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x800000;
     } else {
         PackData_iPackFlags &= ~0x800000u;
@@ -8122,9 +8122,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableAggroRadiusBehavior(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableAggroRadiusBehavior(bool a_set)
+void TESPackage::TESPackage_SetFOEnableAggroRadiusBehavior(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x40;
     } else {
         PackData_iFOBehaviorFlags &= ~0x40;
@@ -8147,9 +8147,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableAvoidRadiationBehavior(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableAvoidRadiationBehavior(bool a_set)
+void TESPackage::TESPackage_SetFOEnableAvoidRadiationBehavior(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x100;
     } else {
         PackData_iFOBehaviorFlags &= ~0x100;
@@ -8172,9 +8172,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableFriendlyFireComments(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableFriendlyFireComments(bool a_set)
+void TESPackage::TESPackage_SetFOEnableFriendlyFireComments(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x20;
     } else {
         PackData_iFOBehaviorFlags &= ~0x20;
@@ -8197,9 +8197,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableGreetCorpseBehavior(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableGreetCorpseBehavior(bool a_set)
+void TESPackage::TESPackage_SetFOEnableGreetCorpseBehavior(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x8;
     } else {
         PackData_iFOBehaviorFlags &= ~0x8;
@@ -8233,9 +8233,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableIdleChatterBehavior(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableIdleChatterBehavior(bool a_set)
+void TESPackage::TESPackage_SetFOEnableIdleChatterBehavior(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x80;
     } else {
         PackData_iFOBehaviorFlags &= ~0x80;
@@ -8271,9 +8271,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableObserveCombatBehavior(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableObserveCombatBehavior(bool a_set)
+void TESPackage::TESPackage_SetFOEnableObserveCombatBehavior(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x4;
     } else {
         PackData_iFOBehaviorFlags &= ~0x4;
@@ -8296,9 +8296,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableRandomConversations(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableRandomConversations(bool a_set)
+void TESPackage::TESPackage_SetFOEnableRandomConversations(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x2;
     } else {
         PackData_iFOBehaviorFlags &= ~0x2;
@@ -8321,9 +8321,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableReactionToPlayerActions(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableReactionToPlayerActions(bool a_set)
+void TESPackage::TESPackage_SetFOEnableReactionToPlayerActions(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x10;
     } else {
         PackData_iFOBehaviorFlags &= ~0x10;
@@ -8346,9 +8346,9 @@ struct TESPackage {
     void TESPackage_SetFOEnableWorldInteractions(bool a_set);
 };
 
-void TESPackage::TESPackage_SetFOEnableWorldInteractions(bool a_set)
+void TESPackage::TESPackage_SetFOEnableWorldInteractions(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iFOBehaviorFlags |= 0x200;
     } else {
         PackData_iFOBehaviorFlags &= ~0x200;
@@ -8370,9 +8370,9 @@ struct TESPackage {
     void TESPackage_SetForceUnequipWeapon(bool a_set);
 };
 
-void TESPackage::TESPackage_SetForceUnequipWeapon(bool a_set)
+void TESPackage::TESPackage_SetForceUnequipWeapon(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x200000;
     } else {
         PackData_iPackFlags &= ~0x200000u;
@@ -8389,9 +8389,9 @@ struct TESPackage
     void SetGuardWarnBehavior(bool enabled);
 };
 
-void TESPackage::SetGuardWarnBehavior(bool enabled)
+void TESPackage::SetGuardWarnBehavior(bool abVal)
 {
-    if (!enabled)
+    if (!abVal)
         PackData_iPackFlags |= 0x10000000;
     else
         PackData_iPackFlags &= 0xefffffff;
@@ -8412,9 +8412,9 @@ struct TESPackage {
     void TESPackage_SetIgnoreCombat(bool a_set);
 };
 
-void TESPackage::TESPackage_SetIgnoreCombat(bool a_set)
+void TESPackage::TESPackage_SetIgnoreCombat(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x100000;
     } else {
         PackData_iPackFlags &= ~0x100000u;
@@ -8431,9 +8431,9 @@ struct PackageEventAction {
     void SetType(uint32_t value);
 };
 
-void PackageEventAction::SetType(uint32_t value)
+void PackageEventAction::SetType(uint32_t aeType)
 {
-    eType = value;
+    eType = aeType;
 }
 }   // namespace ns_PackageEventAction_SetType
 
@@ -8448,9 +8448,9 @@ struct TESPackage
 };
 
 // Sets or clears flag 0x2000.
-void TESPackage::TESPackage_SetUseMaxSpeed(bool set)
+void TESPackage::TESPackage_SetUseMaxSpeed(bool abVal)
 {
-    if (set)
+    if (abVal)
     {
         PackData_iPackFlags |= 0x2000;
     }
@@ -8475,9 +8475,9 @@ struct TESPackage {
     void TESPackage_SetWearSleepOutfit(bool a_set);
 };
 
-void TESPackage::TESPackage_SetWearSleepOutfit(bool a_set)
+void TESPackage::TESPackage_SetWearSleepOutfit(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         PackData_iPackFlags |= 0x20000000;
     } else {
         PackData_iPackFlags &= ~0x20000000u;

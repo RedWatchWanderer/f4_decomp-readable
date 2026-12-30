@@ -213,13 +213,13 @@ struct BSDirectAtCapturePoseModifier : hkbModifier
 };
 
 BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(
-    const BSDirectAtCapturePoseModifier& other)
-    : hkbModifier(other)
+    const BSDirectAtCapturePoseModifier& mod)
+    : hkbModifier(mod)
 {
     *(char**)this = BSDirectAtCapturePoseModifier_vftable;
-    m_iValue58 = other.m_iValue58;
-    m_bFlag5c = other.m_bFlag5c;
-    m_bFlag5d = other.m_bFlag5d;
+    m_iValue58 = mod.m_iValue58;
+    m_bFlag5c = mod.m_bFlag5c;
+    m_bFlag5d = mod.m_bFlag5d;
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor_2
 

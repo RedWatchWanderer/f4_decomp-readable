@@ -91,36 +91,36 @@ void hkgpCgo::optimize(const hkgpCgo::Config &config, hkGeometry &geometry,
   bool first = true, repeat = true;
   while (repeat) {
     int count = geometry.m_triangles.getSize();
-    hkgpCgoInternal worker;
-    worker.m_config = config;
-    worker.load(&geometry);
+    hkgpCgoInternal cgo;
+    cgo.m_config = config;
+    cgo.load(&geometry);
     if (first && clusters)
-      worker.analyze(*clusters);
+      cgo.analyze(*clusters);
     repeat = false;
     first = false;
-    while (worker.getBestEdge() &&
-           worker.getBestEdge()->m_error < config.m_maxDistance &&
-           worker.m_topology.vertices.count > config.m_maxVertices) {
-      float previous = worker.getBestEdge()->m_error;
-      while (worker.getBestEdge() &&
-             worker.getBestEdge()->m_error < config.m_maxDistance &&
-             worker.m_topology.vertices.count > config.m_maxVertices) {
-        if (progress && !progress->step(worker, worker.getBestEdge()->m_error,
-                                        worker.m_topology.vertices.count,
-                                        worker.m_triangles.getSize()))
+    while (cgo.getBestEdge() &&
+           cgo.getBestEdge()->m_error < config.m_maxDistance &&
+           cgo.m_topology.vertices.count > config.m_maxVertices) {
+      float previous = cgo.getBestEdge()->m_error;
+      while (cgo.getBestEdge() &&
+             cgo.getBestEdge()->m_error < config.m_maxDistance &&
+             cgo.m_topology.vertices.count > config.m_maxVertices) {
+        if (progress && !progress->step(cgo, cgo.getBestEdge()->m_error,
+                                        cgo.m_topology.vertices.count,
+                                        cgo.m_triangles.getSize()))
           break;
-        worker.collapseEdge(worker.getBestEdge());
-        if (worker.getBestEdge()) {
-          float next = worker.getBestEdge()->m_error;
+        cgo.collapseEdge(cgo.getBestEdge());
+        if (cgo.getBestEdge()) {
+          float next = cgo.getBestEdge()->m_error;
           if (config.m_updateThreshold > 0 &&
               next - previous > config.m_updateThreshold)
             break;
           previous = next;
         }
       }
-      worker.update();
+      cgo.update();
     }
-    worker.bake();
+    cgo.bake();
     if (geometry.m_triangles.getSize() < count && config.m_multiPass)
       repeat = true;
   }

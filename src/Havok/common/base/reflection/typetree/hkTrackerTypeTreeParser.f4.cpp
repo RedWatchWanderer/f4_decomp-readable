@@ -85,8 +85,8 @@ protected:
 // src: PC_PDB_2019 0x141ac6df0
 const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseType(TokenRange& range, hkTrackerTypeTreeCache& cache)
 {
-    hkStringBuf buf;
-    const hkTrackerTypeTreeNode* node = _parseTerminalType(range, cache, buf);
+    hkStringBuf emptyPrefix;
+    const hkTrackerTypeTreeNode* node = _parseTerminalType(range, cache, emptyPrefix);
     if (!node) {
         return 0;
     }

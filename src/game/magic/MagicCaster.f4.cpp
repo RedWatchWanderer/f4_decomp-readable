@@ -930,15 +930,15 @@ void MagicCaster::FinishCast()
     MagicItem* pSpell = pCurrentSpell;
     if (BSTSingletonSDMBase_pinstanceS_Projectile && pSpell && pSpell->GetCastingType() == 2 && pSpell->GetDelivery() == 2)
     {
-        ProjectileLaunchData kData;
-        kData.pShooter = GetCasterStatsObject(false);
+        ProjectileLaunchData data;
+        data.pShooter = GetCasterStatsObject(false);
         const bool bDualCasting = GetIsDualCasting();
-        kData.pProjectileBase = pSpell->GetAVEffect()->GetProjectile(bDualCasting);
-        kData.eCastingSource = GetCastingSource();
-        Projectile::FindMatchingProjectileFunctor kFunctor;
-        NiPointer<Projectile> spProjectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(kData, kFunctor);
-        if (spProjectile)
-            spProjectile->Kill();
+        data.pProjectileBase = pSpell->GetAVEffect()->GetProjectile(bDualCasting);
+        data.eCastingSource = GetCastingSource();
+        Projectile::FindMatchingProjectileFunctor functor;
+        NiPointer<Projectile> spprojectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(data, functor);
+        if (spprojectile)
+            spprojectile->Kill();
     }
     ClearSounds();
     pCurrentSpell = 0;
@@ -1063,14 +1063,14 @@ public:
     BSSpinLock m_lock;
 };
 
-ProjHandlePtr Manager::FindMatching(const ProjectileLaunchData& data, const Projectile::FindMatchingProjectileFunctor& functor) {
+ProjHandlePtr Manager::FindMatching(const ProjectileLaunchData& arData, const Projectile::FindMatchingProjectileFunctor& arFunctor) {
     BSAutoLock<BSSpinLock> guard(m_lock);
     ProjHandlePtr result;
-    uint32_t idx = m_arr08.FindMatch(data, functor);
+    uint32_t idx = m_arr08.FindMatch(arData, arFunctor);
     if (idx < m_arr08.m_size) {
         result = m_arr08.m_data[idx];
     } else {
-        idx = m_arr20.FindMatch(data, functor);
+        idx = m_arr20.FindMatch(arData, arFunctor);
         if (idx < m_arr20.m_size) {
             result = m_arr20.m_data[idx];
         }

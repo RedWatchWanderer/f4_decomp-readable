@@ -74,21 +74,21 @@ public:
     static void construct(const hknpWorld& arWorld, const hknpBody& arBodyA, const hknpBody& arBodyB, hknpCollisionCacheWriter* pCacheWriter);
 };
 
-void hknpTriggerCollisionCache::construct(const hknpWorld& arWorld, const hknpBody& arBodyA, const hknpBody& arBodyB, hknpCollisionCacheWriter* pCacheWriter) {
+void hknpTriggerCollisionCache::construct(const hknpWorld& world, const hknpBody& bodyA, const hknpBody& bodyB, hknpCollisionCacheWriter* cacheWriterInOut) {
     hknpCollisionCache* pItem;
 
-    if (pCacheWriter->m_iOffset + 0x10 <= 0xfe0) {
-        pItem = (hknpCollisionCache*)((char*)pCacheWriter->m_pBlock + 0x20 + pCacheWriter->m_iOffset);
+    if (cacheWriterInOut->m_iOffset + 0x10 <= 0xfe0) {
+        pItem = (hknpCollisionCache*)((char*)cacheWriterInOut->m_pBlock + 0x20 + cacheWriterInOut->m_iOffset);
     } else {
-        pItem = (hknpCollisionCache*)pCacheWriter->allocateAndAccessNewBlock();
+        pItem = (hknpCollisionCache*)cacheWriterInOut->allocateAndAccessNewBlock();
     }
 
-    pItem->m_bodyIdA = arBodyA.m_id;
+    pItem->m_bodyIdA = bodyA.m_id;
     pItem->m_flags = 0x100;
-    const unsigned int iIdB = arBodyB.m_id;
+    const unsigned int iIdB = bodyB.m_id;
 
-    pCacheWriter->m_iOffset += 0x10;
-    pCacheWriter->m_numItems++;
+    cacheWriterInOut->m_iOffset += 0x10;
+    cacheWriterInOut->m_numItems++;
     pItem->m_bodyIdB = iIdB;
 }
 }   // namespace ns_hknpTriggerCollisionCache_construct

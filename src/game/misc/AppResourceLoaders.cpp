@@ -112,9 +112,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AppResourceLoaders_lambda_bbf72c11_operator_call(HandleOwner* owner, void** handle)
+bool AppResourceLoaders_lambda_bbf72c11_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -128,10 +128,10 @@ namespace ns_AppResourceLoaders_lambda_74846edb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppResourceLoaders_lambda_74846edb_operator_call(unsigned int* apValue, void** appObject)
+bool AppResourceLoaders_lambda_74846edb_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AppResourceLoaders_lambda_74846edb_operator_call
@@ -141,10 +141,10 @@ namespace ns_AppResourceLoaders_lambda_fc443c5c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppResourceLoaders_lambda_fc443c5c_operator_call(unsigned int* apValue, void** appObject)
+bool AppResourceLoaders_lambda_fc443c5c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AppResourceLoaders_lambda_fc443c5c_operator_call
@@ -162,10 +162,10 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* registry, void* object, uint32_t id);
 
 // Registers the object under the id with the manager's registry; always returns false.
-bool AppResourceLoaders_lambda_09b1da62_operator_call(const uint32_t* id, void** object)
+bool AppResourceLoaders_lambda_09b1da62_operator_call(const uint32_t* id, void** aHandle)
 {
-    if (*object)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, *object, *id);
+    if (*aHandle)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, *aHandle, *id);
     return false;
 }
 }   // namespace ns_AppResourceLoaders_lambda_09b1da62_operator_call
@@ -176,9 +176,9 @@ namespace ns_AppResourceLoaders_lambda_53500569_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AppResourceLoaders_lambda_53500569_operator_call(void*, void** handle)
+bool AppResourceLoaders_lambda_53500569_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AppResourceLoaders_lambda_53500569_operator_call
@@ -188,9 +188,9 @@ namespace ns_AppResourceLoaders_lambda_53500569_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool AppResourceLoaders_lambda_53500569_helper_func_cdecl(void* apArg)
+bool AppResourceLoaders_lambda_53500569_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_AppResourceLoaders_lambda_53500569_helper_func_cdecl
@@ -202,10 +202,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppResourceLoaders_lambda_efbcd4c0_operator_call(void* context, ManagedObject* const& object)
+bool AppResourceLoaders_lambda_efbcd4c0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
@@ -222,10 +222,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppResourceLoaders_lambda_efbcd4c0_helper_func_cdecl(ManagedObject* const& object)
+bool AppResourceLoaders_lambda_efbcd4c0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
@@ -248,10 +248,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AppResourceLoaders_lambda_68a45d6a_operator_call(void* context, Entry** item)
+bool AppResourceLoaders_lambda_68a45d6a_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -269,10 +269,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl(ManagedObject* const& object)
+bool AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
@@ -289,10 +289,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppResourceLoaders_lambda_80639a3c_operator_call(void* context, ManagedObject* const& object)
+bool AppResourceLoaders_lambda_80639a3c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -309,10 +309,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppResourceLoaders_lambda_80639a3c_helper_func_cdecl(ManagedObject* const& object)
+bool AppResourceLoaders_lambda_80639a3c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -334,10 +334,10 @@ extern void* pIOManager_2;
 
 void IOManager_RegisterResourceDB(void* context, Object* object);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits(Object* object, uint32_t value)
+void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits(Object* apInstance, uint32_t aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, object);
-    object->unknown108 = value;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    apInstance->unknown108 = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits
 
@@ -346,10 +346,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits
 
@@ -358,10 +358,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits
 
@@ -370,10 +370,10 @@ namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BGSTerrainVisibilityDataDB(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BGSTerrainVisibilityDataDB(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB
 
@@ -392,10 +392,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits
 
@@ -404,10 +404,10 @@ namespace ns_AppResourceLoaders_Register_BSStaticTriShapeDB {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSStaticTriShapeDB(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSStaticTriShapeDB(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSStaticTriShapeDB
 
@@ -416,10 +416,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits
 
@@ -428,10 +428,10 @@ namespace ns_AppResourceLoaders_Register_BSPrecomputedVisibility {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSPrecomputedVisibility(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSPrecomputedVisibility(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSPrecomputedVisibility
 
@@ -440,10 +440,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits 
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits
 
@@ -452,10 +452,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTra
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits
 
@@ -464,10 +464,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTra
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits
 
@@ -486,10 +486,10 @@ namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTr
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits
 

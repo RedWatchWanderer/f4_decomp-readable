@@ -27,10 +27,10 @@ void* BSiStateTaggingStateListener_staticClass()
 namespace ns_finishLoadedObjectBSiStateTaggingGenerator {
 void BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjectBSiStateTaggingGenerator(void* object)
+void finishLoadedObjectBSiStateTaggingGenerator(void* p)
 {
-    if (object != 0)
-        BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjectBSiStateTaggingGenerator
 
@@ -44,9 +44,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjectBSiStateTaggingGenerator(Object* apArg1)
+void cleanupLoadedObjectBSiStateTaggingGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSiStateTaggingGenerator
 
@@ -89,9 +89,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSiStateTaggingStateListener(Object* apArg1)
+void cleanupLoadedObjectBSiStateTaggingStateListener(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener
 
@@ -120,8 +120,8 @@ public:
 // src: PC_PDB_2019 0x1418bc7b0
 const void* getVtableBSiStateTaggingStateListener()
 {
-    BSiStateTaggingStateListener object(hkFinishLoadedObjectFlag(false));
-    return *(void* const*)&object;
+    BSiStateTaggingStateListener u(hkFinishLoadedObjectFlag(false));
+    return *(void* const*)&u;
 }
 }   // namespace ns_getVtableBSiStateTaggingStateListener
 

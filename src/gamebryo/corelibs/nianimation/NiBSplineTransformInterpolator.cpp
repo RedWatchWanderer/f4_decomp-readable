@@ -162,10 +162,10 @@ struct NiBSplineTransformInterpolator {
     bool NiBSplineInterpolator_IsEqual(NiBSplineTransformInterpolator* other);
     bool IsEqual(NiBSplineTransformInterpolator* other);
 };
-bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* other)
+bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* pkObject)
 {
-    if (NiBSplineInterpolator_IsEqual(other) && !part30.NiQuatTransform_operator_ne(&other->part30) &&
-        other->unk50 == unk50 && other->unk54 == unk54 && other->unk58 == unk58)
+    if (NiBSplineInterpolator_IsEqual(pkObject) && !part30.NiQuatTransform_operator_ne(&pkObject->part30) &&
+        pkObject->unk50 == unk50 && pkObject->unk54 == unk54 && pkObject->unk58 == unk58)
         return true;
     return false;
 }
@@ -301,11 +301,11 @@ struct NiBSplineTransformInterpolator
 };
 
 // Constructor, written out by hand: a fixed pose with no spline channels.
-NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_ctor_NiQuatTransform(const NiQuatTransform& transform)
+NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_ctor_NiQuatTransform(const NiQuatTransform& kPoseValue)
 {
     NiBSplineInterpolator_ctor(this, NULL, NULL);
     this->NiBSplineTransformInterpolator::NiBSplineTransformInterpolator();
-    this->transform = transform;
+    this->transform = kPoseValue;
     handles[0] = 0xFFFF;
     handles[1] = 0xFFFF;
     handles[2] = 0xFFFF;
@@ -348,9 +348,9 @@ struct NiBSplineTransformInterpolator {
 };
 
 // src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* value)
+void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* kTranslate)
 {
-    m_kTransformValue = *value;
+    m_kTransformValue = *kTranslate;
     if (m_spData) {
         m_kTransCPHandle = 0xffff;
     }
@@ -386,9 +386,9 @@ struct NiBSplineTransformInterpolator {
 };
 
 // src: reasoned; stores the pose colour and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* value)
+void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* kRotate)
 {
-    m_kTransformValue_m_kRotate = *value;
+    m_kTransformValue_m_kRotate = *kRotate;
     if (m_spData) {
         m_kRotCPHandle = 0xffff;
     }
@@ -555,9 +555,9 @@ public:
     uint32_t scaleHandle;         // 058
 };
 
-uint32_t NiBSplineTransformInterpolator::GetControlHandle(uint16_t channel) const
+uint32_t NiBSplineTransformInterpolator::GetControlHandle(uint16_t usChannel) const
 {
-    switch (channel)
+    switch (usChannel)
     {
     case 0:
         return translationHandle;
@@ -591,18 +591,18 @@ public:
     uint32_t scaleHandle;
 };
 
-void NiBSplineTransformInterpolator::SetControlHandle(uint32_t handle, uint16_t channel)
+void NiBSplineTransformInterpolator::SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
-    switch (channel)
+    switch (usChannel)
     {
     case 0:
-        translationHandle = handle;
+        translationHandle = kControlHandle;
         break;
     case 1:
-        rotationHandle = handle;
+        rotationHandle = kControlHandle;
         break;
     case 2:
-        scaleHandle = handle;
+        scaleHandle = kControlHandle;
         break;
     }
 }

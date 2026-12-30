@@ -34,21 +34,21 @@ struct Source
 
 void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(CallTree* output, uint64_t value, uint32_t zero, uint64_t first, uint32_t count);
 
-CallTree* hkStackTracer_CallTree_ctor(CallTree* output, Source* source)
+CallTree* hkStackTracer_CallTree_ctor(CallTree* output, Source* rhs)
 {
     output->flags = 0x80000000;
     memset(output, 0, 8);
     output->unk08 = 0;
 
-    uint64_t value = source->unk10;
+    uint64_t value = rhs->unk10;
     output->unk10 = value;
 
-    uint32_t count = source->unk08;
-    uint64_t first = source->unk00;
+    uint32_t count = rhs->unk08;
+    uint64_t first = rhs->unk00;
     hkArrayBase_hkStackTracer_CallTree_Node_insertAt(output, value, 0, first, count);
 
-    output->unk18 = source->unk18;
-    output->unk1c = source->unk1c;
+    output->unk18 = rhs->unk18;
+    output->unk1c = rhs->unk1c;
     return output;
 }
 }   // namespace ns_hkStackTracer_CallTree_ctor
@@ -150,13 +150,13 @@ namespace ns_hkStackTracer_CallTree_insertCallStack {
 int hkStackTracer_getStackTrace(void* buffer, char* data, int size, int flags);
 int hkStackTracer_CallTree_insertCallStack_uint64(void* destination, const char* source, int maxLength);
 
-int hkStackTracer_CallTree_insertCallStack(void* destination, void* source)
+int hkStackTracer_CallTree_insertCallStack(void* destination, void* tracer)
 {
-    char data[0x400];
+    char trace[0x400];
 
-    int length = hkStackTracer_getStackTrace(source, data, 0x80, 0);
+    int length = hkStackTracer_getStackTrace(tracer, trace, 0x80, 0);
     if (length > 0) {
-        return hkStackTracer_CallTree_insertCallStack_uint64(destination, data + 8, length - 1);
+        return hkStackTracer_CallTree_insertCallStack_uint64(destination, trace + 8, length - 1);
     }
     return -1;
 }
@@ -698,12 +698,12 @@ struct Object
 extern Object* s_impl;
 void hkStackTracerImpl_ensureInitialized(void*, void*, int, int);
 
-int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* apArg2, int apArg3, int apArg4)
+int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* trace, int maxtrace, int framesToSkip)
 {
-    hkStackTracerImpl_ensureInitialized(s_impl, apArg2, apArg3, apArg4);
+    hkStackTracerImpl_ensureInitialized(s_impl, trace, maxtrace, framesToSkip);
     if (s_impl->m90 != 0)
     {
-        return ((unsigned short (*)(int, int, void*, int))s_impl->m90)(apArg4, apArg3, apArg2, 0);
+        return ((unsigned short (*)(int, int, void*, int))s_impl->m90)(framesToSkip, maxtrace, trace, 0);
     }
     return 0;
 }
@@ -746,15 +746,15 @@ void hkString_snprintf(void*, int, const char*, void*);
 void hkStackTracerImpl_ensureInitialized(void*, void*, void*);
 extern "C" __declspec(dllimport) int __stdcall GetModuleFileNameA(int, void*, int);
 
-void hkStackTracer_getModuleInfo(const hkStackTracer* apArg1, void* apArg2, void* apArg3)
+void hkStackTracer_getModuleInfo(const hkStackTracer* apArg1, void* pfunc, void* context)
 {
-    unsigned char tmp[1024];
-    unsigned char tmp2[1024];
-    hkStackTracerImpl_ensureInitialized(s_impl, apArg2, apArg3);
-    if ((GetModuleFileNameA(0, tmp, 0x400)) != 0)
+    unsigned char module[1024];
+    unsigned char buf[1024];
+    hkStackTracerImpl_ensureInitialized(s_impl, pfunc, context);
+    if ((GetModuleFileNameA(0, module, 0x400)) != 0)
     {
-        hkString_snprintf(tmp2, 0x400, "Win32 \"%s\"", tmp);
-        ((void (*)(void*, void*))apArg2)(tmp2, apArg3);
+        hkString_snprintf(buf, 0x400, "Win32 \"%s\"", module);
+        ((void (*)(void*, void*))pfunc)(buf, context);
     }
 }
 }   // namespace ns_hkStackTracer_getModuleInfo
@@ -769,9 +769,9 @@ int capacityOrFlag(int apArg1)
 namespace ns_dumpStackTrace {
 void hkOstream_operator_shl_char_2(void*, void*);
 
-void dumpStackTrace_hkStackTracer(void* apArg1, void* apArg2)
+void dumpStackTrace_hkStackTracer(void* text, void* context)
 {
-    hkOstream_operator_shl_char_2(apArg2, apArg1);
+    hkOstream_operator_shl_char_2(context, text);
 }
 }   // namespace ns_dumpStackTrace
 
@@ -896,13 +896,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkStackTracer_operator_delete(int64_t argument1)
+void hkStackTracer_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -1051,10 +1051,10 @@ extern void hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(hkArrayBase* pArr
                           CallTreeNode const* t, int count);
 
 // Inserts a run of nodes at an index: the run is spliced in at the front.
-void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc, int i, CallTreeNode const* t,
-                   int count)
+void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc, int index, CallTreeNode const* p,
+                   int numtoinsert)
 {
-    hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(pArray, alloc, i, 0, t, count);
+    hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(pArray, alloc, index, 0, p, numtoinsert);
 }
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt
 

@@ -1149,14 +1149,14 @@ struct SectionGuard
     ~SectionGuard() { if (section) LeaveCriticalSection(section); }
 };
 
-void IOManager_RemoveSystemTask(IOManager* self, IOSystemTask* object)
+void IOManager_RemoveSystemTask(IOManager* self, IOSystemTask* apTask)
 {
     SectionGuard guard(&self->section);
     self->pSystemTasks = 0;
-    object->pRight = 0;
-    object->pLeft = 0;
-    if (_InterlockedDecrement(&object->uiRefCount) == 0)
-        object->unk00(1);
+    apTask->pRight = 0;
+    apTask->pLeft = 0;
+    if (_InterlockedDecrement(&apTask->uiRefCount) == 0)
+        apTask->unk00(1);
 }
 }   // namespace ns_IOManager_RemoveSystemTask
 

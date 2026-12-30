@@ -23,7 +23,7 @@ struct hkQTransformf{__m128 value;};
 struct Bones{short* data;int size,capacity;void Init(){data=0;size=0;capacity=0x80000000;}void hkArrayBase_short_append(void*,const short*,int);};struct Vectors{hkQTransformf* data;int size,capacity;void Init(){data=0;size=0;capacity=0x80000000;}};struct Name{const char* text;void hkStringPtr_ctor_char(const char*);};void hkArrayUtil_reserve(int*,void*,void*,int,int);
 struct hkSkinnedRefMeshShape{void** vtable;unsigned refs,unk0c;hkSkinnedMeshShape* skin;Bones bones;Vectors transforms;Name name;hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape*,const short*,const hkQTransformf*,int);};
 // src: PC_PDB_2019 0x141f63330
-hkSkinnedRefMeshShape* hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape* full,const short* boneIds,const hkQTransformf* values,int count){refs=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(full)full->Add();skin=full;bones.Init();transforms.Init();name.hkStringPtr_ctor_char(0);bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,boneIds,count);int added=count*2;int old=transforms.size;int next=old+added;int cap=transforms.capacity&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&transforms,requested,16);}transforms.size+=added;hkQTransformf* dst=transforms.data+old;if(added>0){size_t remaining=(unsigned)added;do{hkQTransformf* item=dst++;item->value=values++->value;}while(--remaining);}return this;}
+hkSkinnedRefMeshShape* hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape* fullSkin,const short* boneIds,const hkQTransformf* localFromRootTransforms,int numBones){refs=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(fullSkin)fullSkin->Add();skin=fullSkin;bones.Init();transforms.Init();name.hkStringPtr_ctor_char(0);bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,boneIds,numBones);int added=numBones*2;int old=transforms.size;int next=old+added;int cap=transforms.capacity&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&transforms,requested,16);}transforms.size+=added;hkQTransformf* dst=transforms.data+old;if(added>0){size_t remaining=(unsigned)added;do{hkQTransformf* item=dst++;item->value=localFromRootTransforms++->value;}while(--remaining);}return this;}
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_short
 
 // @f4 0x141f63480
@@ -64,22 +64,22 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg1, void* apArg2, Tag)
+void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg1, void* fullSkin, Tag)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkSkinnedRefMeshShape_vftable;
-    if (apArg2 != 0)
+    if (fullSkin != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(fullSkin);
     }
-    (&apArg1->m10)[0] = apArg2;
+    (&apArg1->m10)[0] = fullSkin;
     apArg1->m24 = 0x80000000;
     apArg1->m18 = 0;
     (&apArg1->m20)[0] = 0;
     apArg1->m28 = 0;
     apArg1->m30 = 0;
     apArg1->m34 = 0x80000000;
-    hkStringPtr_ctor_char(&apArg1->m38, 0, apArg2);
+    hkStringPtr_ctor_char(&apArg1->m38, 0, fullSkin);
     return apArg1;
 }
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape
@@ -292,10 +292,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkSkinnedRefMeshShape_operator_new(unsigned long long value)
+void hkSkinnedRefMeshShape_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkSkinnedRefMeshShape_operator_new
 

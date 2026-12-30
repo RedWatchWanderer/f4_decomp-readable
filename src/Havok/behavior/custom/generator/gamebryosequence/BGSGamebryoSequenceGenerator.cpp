@@ -522,10 +522,10 @@ struct TraitBool {
 // Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
     template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
+    static void destruct(T* t, int n, hkTrait::TraitBool<0> hasTrivialDestructor)
     {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
+        for (int i = n - 1; i >= 0; i--) {
+            t[i].~T();
         }
     }
 };
@@ -810,12 +810,12 @@ public:
 
 extern Type* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 
-unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigned __int64 arRootGraphC, unsigned __int64 arGamebryoSequenceGenerator, unsigned __int64 arfSequenceLength, unsigned __int64 arEventA)
 {
 	Type* v0 = IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 	if (v0)
 	{
-	unsigned char r0 = v0->V1(auiArg0, auiArg1, auiArg2, auiArg3);
+	unsigned char r0 = v0->V1(arRootGraphC, arGamebryoSequenceGenerator, arfSequenceLength, arEventA);
 	return (unsigned char)r0;
 	}
 	return 0;

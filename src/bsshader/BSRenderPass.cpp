@@ -79,21 +79,21 @@ public:
 };
 
 // src: reasoned (initialises every field of the pass and returns it; BSRenderPass::SetLights is named in the symbol map)
-BSRenderPass::BSRenderPass(BSShader* newShader, BSShaderProperty* property, BSGeometry* newGeometry, uint32_t newTechnique, uint8_t count, BSLight** lights)
+BSRenderPass::BSRenderPass(BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, uint32_t auiPassEnum, uint8_t ausNumLights, BSLight** appSceneLights)
 {
-    shader = newShader;
+    shader = apShader;
     pCommandBuffer = 0;
     pInstanceGroupPass = 0;
-    shaderProperty = property;
-    geometry = newGeometry;
+    shaderProperty = apShaderProperty;
+    geometry = apGeometry;
     links.Clear();
     unk4C = 0;
     ucLODMode = 3;
     bFirstPerson = 0;
-    numLights = count;
-    technique = newTechnique;
-    if (count)
-        SetLights(count, lights);
+    numLights = ausNumLights;
+    technique = auiPassEnum;
+    if (ausNumLights)
+        SetLights(ausNumLights, appSceneLights);
 }
 }   // namespace ns_BSRenderPass_ctor_BSShader
 
@@ -219,10 +219,10 @@ public:
 // src: reasoned name (Skyrim/Fallout 4 BSRenderPass keeps its scene light list at this spot; the
 // render pass setup function stores its light count argument here).
 // Reuses the light list when it is big enough, otherwise frees it and allocates one for numLights.
-void BSRenderPass::SetLights(unsigned char numLights, BSLight** lights)
+void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight** appSceneLights)
 {
     BSLight** sceneLights = m_SceneLights;
-    if (sceneLights && numLights > m_NumLights)
+    if (sceneLights && aucNumLights > m_NumLights)
     {
         if (m_NumLights <= 4)
         {
@@ -236,11 +236,11 @@ void BSRenderPass::SetLights(unsigned char numLights, BSLight** lights)
         }
         m_SceneLights = 0;
     }
-    if (!m_SceneLights && numLights)
-        m_SceneLights = AllocateLightArray(numLights);
-    m_NumLights = numLights;
-    for (unsigned char i = 0; i < numLights; ++i)
-        m_SceneLights[i] = lights[i];
+    if (!m_SceneLights && aucNumLights)
+        m_SceneLights = AllocateLightArray(aucNumLights);
+    m_NumLights = aucNumLights;
+    for (unsigned char i = 0; i < aucNumLights; ++i)
+        m_SceneLights[i] = appSceneLights[i];
 }
 }   // namespace ns_BSRenderPass_SetLights
 
@@ -408,9 +408,9 @@ struct RefCounted
 extern RefCounted* pRenderPassCacheAlloc;
 extern RefCounted* pLightArrayCacheAlloc;
 
-void BSRenderPass_EnableBatchAllocMode(bool enable)
+void BSRenderPass_EnableBatchAllocMode(bool abEnable)
 {
-    if (enable)
+    if (abEnable)
     {
         _InterlockedIncrement(&pRenderPassCacheAlloc->refCount);
         _InterlockedIncrement(&pLightArrayCacheAlloc->refCount);
@@ -446,12 +446,12 @@ struct PoolSlot {
 };
 
 // Returns a shared small-array block for counts up to four, otherwise allocates count pointer slots from the pool.
-void* AllocateLightArray(unsigned int count)
+void* AllocateLightArray(unsigned int aCount)
 {
-    if (count <= 4) {
+    if (aCount <= 4) {
         return BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(pLightArrayCacheAlloc);
     }
-    return new PoolSlot[count];
+    return new PoolSlot[aCount];
 }
 }   // namespace ns_AllocateLightArray
 
@@ -465,16 +465,16 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(void*, void*);
 
-void DeallocateLightArray(void* object, uint32_t value)
+void DeallocateLightArray(void* appLights, uint32_t aCount)
 {
-    if (value <= 4) {
-        BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, object);
+    if (aCount <= 4) {
+        BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, appLights);
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, appLights, 0);
 }
 }   // namespace ns_DeallocateLightArray
 

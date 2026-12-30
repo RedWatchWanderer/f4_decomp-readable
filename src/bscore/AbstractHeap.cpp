@@ -42,7 +42,7 @@ struct AbstractHeap {
     uint8_t bSupportsSwapping;
 };
 
-AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t aiInitialSize, uint64_t apName, uint32_t aiPageSize, bool arga5, bool arga4)
+AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t aiInitialSize, uint64_t apName, uint32_t aiPageSize, bool abSupportsSwapping, bool abAllowDecommits)
 {
     IMemoryStore_ctor((ConstructedObject*)self);
     self->vtable = &AbstractHeap_vftable;
@@ -57,9 +57,9 @@ AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t ai
     self->pBlockHead = 0;
     self->pBlockTail = 0;
     self->iNumFreeBlocks = 0;
-    self->bAllowDecommits = arga4;
+    self->bAllowDecommits = abAllowDecommits;
     self->pName = apName;
-    self->bSupportsSwapping = arga5;
+    self->bSupportsSwapping = abSupportsSwapping;
     self->MemHeapSize = aiSize;
     self->iInitialSize = aiInitialSize;
     self->iCurrentSize = aiInitialSize;
@@ -219,14 +219,14 @@ struct MemoryStats {
 };
 
 // src: reasoned; fills the heap statistics. Name unknown.
-void AbstractHeap_GetMemoryStats(AbstractHeap* heap, MemoryStats* stats)
+void AbstractHeap_GetMemoryStats(AbstractHeap* heap, MemoryStats* apStats)
 {
-    stats->pName = heap->pName;
-    stats->used = heap->used;
-    stats->capacity = heap->capacity;
-    stats->blocks = heap->blocks;
-    stats->uiOverhead = heap->iNumBlocks * 32 + 0x2a8;
-    stats->inUse = heap->capacity - heap->freeSize;
+    apStats->pName = heap->pName;
+    apStats->used = heap->used;
+    apStats->capacity = heap->capacity;
+    apStats->blocks = heap->blocks;
+    apStats->uiOverhead = heap->iNumBlocks * 32 + 0x2a8;
+    apStats->inUse = heap->capacity - heap->freeSize;
 }
 }   // namespace ns_AbstractHeap_GetMemoryStats
 
@@ -742,9 +742,9 @@ struct HeapBlock {
     HeapBlock* pNextFree;
 };
 
-extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlock* node)
+extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlock* apBlock)
 {
-    uint64_t rax = node->uiMemSize;
+    uint64_t rax = apBlock->uiMemSize;
     uint64_t rcx = 0x1fffffffffffffffULL;
     rax &= rcx;
     rcx = 1;
@@ -753,23 +753,23 @@ extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlo
     }
     --rcx;
     if (rcx < 0x20) {
-        if (self->buckets[rcx] == node) {
-            self->buckets[rcx] = node->pNextFree;
+        if (self->buckets[rcx] == apBlock) {
+            self->buckets[rcx] = apBlock->pNextFree;
         }
-        HeapBlock* prev = node->FreeOrUsed;
-        HeapBlock* next = node->pNextFree;
+        HeapBlock* prev = apBlock->FreeOrUsed;
+        HeapBlock* next = apBlock->pNextFree;
         if (prev != nullptr) {
             prev->pNextFree = next;
         }
         if (next != nullptr) {
             next->FreeOrUsed = prev;
         }
-        node->FreeOrUsed = nullptr;
-        node->pNextFree = nullptr;
+        apBlock->FreeOrUsed = nullptr;
+        apBlock->pNextFree = nullptr;
     } else {
-        HeapBlockFreeHead_TreeRemove(node);
+        HeapBlockFreeHead_TreeRemove(apBlock);
     }
-    node->uiMemSize &= 0xbfffffffffffffffULL;
+    apBlock->uiMemSize &= 0xbfffffffffffffffULL;
     --self->iNumFreeBlocks;
 }
 }   // namespace ns_AbstractHeap_RemoveBlockFromFreeList
@@ -815,9 +815,9 @@ public:
     void* AbstractHeap_BaseAllocate(size_t size, size_t alignment, bool);   // the heap's own allocation
 };
 
-void* AbstractHeap::AbstractHeap_AllocateAlignImpl(size_t size, uint32_t alignment)
+void* AbstractHeap::AbstractHeap_AllocateAlignImpl(size_t auiSize, uint32_t auiAlignment)
 {
-    return AbstractHeap_BaseAllocate(size, alignment, true);
+    return AbstractHeap_BaseAllocate(auiSize, auiAlignment, true);
 }
 }   // namespace ns_AbstractHeap_AllocateAlignImpl
 

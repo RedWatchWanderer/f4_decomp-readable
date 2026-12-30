@@ -104,10 +104,10 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* functor, VisitedSlot5* const* item)
+uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* functor, VisitedSlot5* const* aspGraph)
 {
-    if (*item) {
-        (*item)->Visit(functor->argument);
+    if (*aspGraph) {
+        (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
     return 1;
@@ -165,10 +165,10 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot7** object)
+uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot7** aspGraph)
 {
-    if (*object) {
-        (*object)->Visit();
+    if (*aspGraph) {
+        (*aspGraph)->Visit();
         functor->visited = true;
     }
     return 1;
@@ -198,10 +198,10 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot8** object)
+uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot8** aspGraph)
 {
-    if (*object) {
-        (*object)->Visit();
+    if (*aspGraph) {
+        (*aspGraph)->Visit();
         functor->visited = true;
     }
     return 1;
@@ -271,10 +271,10 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor* functor, VisitedSlot9* const* item)
+uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor* functor, VisitedSlot9* const* aspGraph)
 {
-    if (*item) {
-        (*item)->Visit(functor->argument);
+    if (*aspGraph) {
+        (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
     return 1;
@@ -306,10 +306,10 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot10** object)
+uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot10** aspGraph)
 {
-    if (*object) {
-        (*object)->Visit();
+    if (*aspGraph) {
+        (*aspGraph)->Visit();
         functor->visited = true;
     }
     return 1;
@@ -342,10 +342,10 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot11** object)
+uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot11** aspGraph)
 {
-    if (*object) {
-        (*object)->Visit();
+    if (*aspGraph) {
+        (*aspGraph)->Visit();
         functor->visited = true;
     }
     return 1;
@@ -381,10 +381,10 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor* functor, VisitedSlot13* const* item)
+uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor* functor, VisitedSlot13* const* aspGraph)
 {
-    if (*item) {
-        (*item)->Visit(functor->argument);
+    if (*aspGraph) {
+        (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
     return 1;
@@ -421,10 +421,10 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(VisitFunctor* functor, VisitedSlot14* const* item)
+uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(VisitFunctor* functor, VisitedSlot14* const* aspGraph)
 {
-    if (*item) {
-        (*item)->Visit(functor->argument);
+    if (*aspGraph) {
+        (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
     return 1;
@@ -461,10 +461,10 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot15** object)
+uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot15** aspGraph)
 {
-    if (*object) {
-        (*object)->Visit();
+    if (*aspGraph) {
+        (*aspGraph)->Visit();
         functor->visited = true;
     }
     return 1;
@@ -503,10 +503,10 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor* functor, VisitedSlot16* const* item)
+uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor* functor, VisitedSlot16* const* aspGraph)
 {
-    if (*item) {
-        (*item)->Visit(functor->argument);
+    if (*aspGraph) {
+        (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
     return 1;
@@ -644,10 +644,10 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunctor* functor, VisitedSlot21* const* item)
+uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunctor* functor, VisitedSlot21* const* aspGraph)
 {
-    if (*item) {
-        (*item)->Visit(functor->argument);
+    if (*aspGraph) {
+        (*aspGraph)->Visit(functor->argument);
         functor->visited = true;
     }
     return 1;
@@ -664,9 +664,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool RagdollSystemUtils_lambda_c8dd2d1f_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool RagdollSystemUtils_lambda_c8dd2d1f_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -687,10 +687,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool RagdollSystemUtils_lambda_17628846_operator_call(void* context, Entry** item)
+bool RagdollSystemUtils_lambda_17628846_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {

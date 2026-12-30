@@ -11,9 +11,9 @@
 // @f4 0x141b67c80
 namespace ns_FileFinder_SearchCWD {
 // src: reasoned; true when bit 1 of the flags is clear. Name unknown.
-bool FileFinder_SearchCWD(void* unused, unsigned int flags)
+bool FileFinder_SearchCWD(void* unused, unsigned int aiFlags)
 {
-    return !((flags >> 1) & 1);
+    return !((aiFlags >> 1) & 1);
 }
 }   // namespace ns_FileFinder_SearchCWD
 
@@ -32,10 +32,10 @@ __declspec(dllimport) int FindClose(void* findHandle);
 }
 
 // Tests whether a path matches an existing file by opening a find handle.
-bool FileFinder_PlatformFindSingleFile(const char* fileName)
+bool FileFinder_PlatformFindSingleFile(const char* apSearchName)
 {
-    char findData[320];
-    void* findHandle = FindFirstFileA(fileName, findData);
+    char fileData[320];
+    void* findHandle = FindFirstFileA(apSearchName, fileData);
     if (findHandle != (void*)(uintptr_t)-1) {
         FindClose(findHandle);
         return true;
@@ -64,13 +64,13 @@ struct FindData
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* fileName, FindData* findData);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 
-bool FileFinder_PlatformGetFileTime(const char* path, _FILETIME* lastWriteTime)
+bool FileFinder_PlatformGetFileTime(const char* apFileName, _FILETIME* arFileTime)
 {
-    FindData data;
-    void* find = FindFirstFileA(path, &data);
+    FindData findData;
+    void* find = FindFirstFileA(apFileName, &findData);
     if (find != (void*)-1)
     {
-        *lastWriteTime = data.write;
+        *arFileTime = findData.write;
         FindClose(find);
         return true;
     }

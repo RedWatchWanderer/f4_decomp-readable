@@ -176,17 +176,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x140685720
-void BSFaceGenNiNode::FixSkinInstances(NiNode* skeleton, bool update)
+void BSFaceGenNiNode::FixSkinInstances(NiNode* apRoot, bool abWarnOnFail)
 {
-    if (skeleton) {
-        BSTScrapHashMap<BSFixedString, NiAVObject*> bones(128);
-        bones.Allocate(MemoryManager::GetSingleton().GetThreadScrapHeap());
+    if (apRoot) {
+        BSTScrapHashMap<BSFixedString, NiAVObject*> boneMap(128);
+        boneMap.Allocate(MemoryManager::GetSingleton().GetThreadScrapHeap());
         for (unsigned int i = 0; i < childCount; ++i) {
             NiAVObject* child = children[i];
             if (child) {
                 BSTriShape* shape = child->IsBSTriShape();
                 if (shape)
-                    FixSkinInstances(skeleton, shape, bones, update);
+                    FixSkinInstances(apRoot, shape, boneMap, abWarnOnFail);
             }
         }
     }

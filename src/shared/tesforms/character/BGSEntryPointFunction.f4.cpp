@@ -494,8 +494,8 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR* apPer
             TESObjectREFR* pRef = (TESObjectREFR*)apFunctionArgument[0];
             if (pRef && strlen(pData->GetText()))
             {
-                BSFixedString name(pData->GetText());
-                BShkbAnimationGraph_SetVariableImpl_bool(pRef, name, true);
+                BSFixedString svariable(pData->GetText());
+                BShkbAnimationGraph_SetVariableImpl_bool(pRef, svariable, true);
             }
         }
     }
@@ -591,13 +591,13 @@ struct Obj {
 
 extern "C" bool BGSEntryPoint_HandleEntryPoint(uint32_t ep, void* actor, void* graph);
 
-void Obj::TargetFunc(Fn_563000* fn) {
+void Obj::TargetFunc(Fn_563000* arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&lock_c8);
     for (uint32_t i = 0; i < arr40.size; ++i) {
         void* graph = arr40.Data()[i];
         if (graph) {
-            BGSEntryPoint_HandleEntryPoint(fn->ep, fn->actor, graph);
+            BGSEntryPoint_HandleEntryPoint(arFunctor->ep, arFunctor->actor, graph);
         }
     }
 }

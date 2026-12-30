@@ -14,7 +14,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_D3D9_GpuSyncMapSurfaceBuffer(unsigned long* pExpertDetailLevel, unsigned long* pExpertReportMask, unsigned long* pExpertOutputMask)
+_NvAPI_Status NvAPI_D3D9_GpuSyncMapSurfaceBuffer(unsigned long* pDev, unsigned long* pSurface, unsigned long* syncData)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -37,7 +37,7 @@ _NvAPI_Status NvAPI_D3D9_GpuSyncMapSurfaceBuffer(unsigned long* pExpertDetailLev
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x2AB714AB, &callStart);
-    retCode = cast(pExpertDetailLevel, pExpertReportMask, pExpertOutputMask);
+    retCode = cast(pDev, pSurface, syncData);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x2AB714AB, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

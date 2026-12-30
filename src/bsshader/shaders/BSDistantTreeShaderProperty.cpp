@@ -124,9 +124,9 @@ public:
     BSRenderPass* m_pRenderPass;
 };
 
-NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess& kCloning) {
+NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess& arCloneData) {
     BSDistantTreeShaderProperty* pClone = new BSDistantTreeShaderProperty();
-    CopyMembers(pClone, kCloning);
+    CopyMembers(pClone, arCloneData);
     return pClone;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_CreateClone
@@ -189,9 +189,9 @@ struct BSDistantTreeShaderProperty {
 };
 
 // Copies the base part, then shares other's counted object.
-void BSDistantTreeShaderProperty::CopyMembers(const BSDistantTreeShaderProperty* source) {
-    BSShaderProperty_CopyMembers(reinterpret_cast<CopyBase*>(this), reinterpret_cast<const CopyBase*>(source));
-    shared = source->shared;
+void BSDistantTreeShaderProperty::CopyMembers(const BSDistantTreeShaderProperty* pDest) {
+    BSShaderProperty_CopyMembers(reinterpret_cast<CopyBase*>(this), reinterpret_cast<const CopyBase*>(pDest));
+    shared = pDest->shared;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_CopyMembers
 
@@ -285,14 +285,14 @@ struct BSDistantTreeShaderProperty {
 };
 
 // Builds the render pass list for the given render mode.
-RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* geometry, uint32_t renderMode)
+RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* apGeom, uint32_t auiRenderMode)
 {
-    if (renderMode - 13 <= 4)
+    if (auiRenderMode - 13 <= 4)
         return 0;
-    if (renderMode - 22 <= 1)
-        return BSShaderProperty_GetSilhouetteRenderPass(geometry);
+    if (auiRenderMode - 22 <= 1)
+        return BSShaderProperty_GetSilhouetteRenderPass(apGeom);
     if (renderPasses.pPassList == 0)
-        renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, geometry, 0, false, 0, 0, 0, 0)->eAccumulationHint = 8;
+        renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, apGeom, 0, false, 0, 0, 0, 0)->eAccumulationHint = 8;
     return &renderPasses;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetRenderPasses
@@ -318,12 +318,12 @@ public:
     void* property;
 };
 
-void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* param)
+void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* apGeom)
 {
     if (property == nullptr)
     {
         void* object = BSRenderPass_operator_new(0x58);
-        property = object ? BSRenderPass_ctor_BSShader(object, BSDistantTreeShader_pInstance, this, param, 1, false, nullptr) : object;
+        property = object ? BSRenderPass_ctor_BSShader(object, BSDistantTreeShader_pInstance, this, apGeom, 1, false, nullptr) : object;
     }
     return property;
 }
@@ -344,9 +344,9 @@ struct BSDistantTreeShaderProperty {
     TextureResource* textures[1];
 };
 
-void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* property, ForEachVisitor* visitor) {
+void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* property, ForEachVisitor* arVisitor) {
     for (int index = 0; index < 1; ++index) {
-        if (visitor->Visit(property->textures[index]) <= 0) {
+        if (arVisitor->Visit(property->textures[index]) <= 0) {
             break;
         }
     }

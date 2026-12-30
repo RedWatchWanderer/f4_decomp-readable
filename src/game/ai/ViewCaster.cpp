@@ -61,9 +61,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool ViewCaster_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -78,10 +78,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ViewCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ViewCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -198,9 +198,9 @@ Actor* GetAsActor_TESForm(TESObjectREFR* apRef);
 ViewCasterUpdateData::ViewCasterUpdateData(const ViewCasterData& arVCData)
     : CurrentVCData(arVCData), PlayerShouldActivate(false)
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CurrentVCData.hActivatePickRef, spRef);
-    NiPointer<TESObjectREFR> spHeld = spRef;
+    NiPointer<TESObjectREFR> sppickRef;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CurrentVCData.hActivatePickRef, sppickRef);
+    NiPointer<TESObjectREFR> spHeld = sppickRef;
     if (spHeld.m_pObject)
     {
         PlayerShouldActivate = pPlayer_2->CloseEnoughForPlayerToActivate(spHeld.m_pObject);
@@ -1059,33 +1059,33 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        children->GetChild(i, &triangleVertices);
+        ChildShape* child = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(child, &triangleVertices, &bounds.lower, &bounds.upper);
+        child->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, shape->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, shape, triangleShapeInfo.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster
@@ -1256,45 +1256,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*shape); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        queryChildToTarget.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
         __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(instance.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_ViewCaster
@@ -1305,12 +1305,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_ViewCaster(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_ViewCaster(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_ViewCaster(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_ViewCaster(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_ViewCaster
 
@@ -1747,16 +1747,16 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
+    hkTransformf curBToA = queryToTarget;
     hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
     int numTargetVerts = targetShape->m_numVertices;
@@ -1799,18 +1799,18 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
                 targetVerts, numTargetVerts,
                 queryVerts, numQueryVerts,
-                input, &cache, output);
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
+            dist.setSub(result.m_distance, combinedRadius);
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
+            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
 
@@ -1822,7 +1822,7 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
             hknpCollisionResult hit;
             fillCollisionResult(
                 hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -1843,7 +1843,7 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
         frac = nextFrac;
         ++iter;
     } while (iter < 0x100);
@@ -1855,7 +1855,7 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
         hknpCollisionResult hit;
         fillCollisionResult(
             hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }
@@ -1912,9 +1912,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool ViewCaster_lambda_49e2f1db_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_49e2f1db_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -1932,9 +1932,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool ViewCaster_lambda_eb40c884_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_eb40c884_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -1952,9 +1952,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool ViewCaster_lambda_c2f13101_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_c2f13101_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -1969,10 +1969,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ViewCaster_lambda_4d2f84cf_operator_call(void* context, ManagedObject* const& object)
+bool ViewCaster_lambda_4d2f84cf_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1989,10 +1989,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ViewCaster_lambda_4d2f84cf_helper_func_cdecl(ManagedObject* const& object)
+bool ViewCaster_lambda_4d2f84cf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2008,9 +2008,9 @@ namespace ns_ViewCaster_lambda_add2af96_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ViewCaster_lambda_add2af96_operator_call(void*, void** handle)
+bool ViewCaster_lambda_add2af96_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ViewCaster_lambda_add2af96_operator_call
@@ -2021,8 +2021,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool ViewCaster_lambda_add2af96_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool ViewCaster_lambda_add2af96_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ViewCaster_lambda_add2af96_helper_func_cdecl
@@ -2034,10 +2034,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ViewCaster_lambda_afd38710_operator_call(void* context, ManagedObject* const& object)
+bool ViewCaster_lambda_afd38710_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2054,10 +2054,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ViewCaster_lambda_afd38710_helper_func_cdecl(ManagedObject* const& object)
+bool ViewCaster_lambda_afd38710_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2080,10 +2080,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ViewCaster_lambda_fa875928_operator_call(TypeMatcher* matcher, Form** slot)
+int ViewCaster_lambda_fa875928_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ViewCaster_lambda_fa875928_operator_call
@@ -2116,10 +2116,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ViewCaster_lambda_6ef69c79_operator_call(TypeMatcher* matcher, Form** slot)
+int ViewCaster_lambda_6ef69c79_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ViewCaster_lambda_6ef69c79_operator_call
@@ -2162,19 +2162,19 @@ void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(LockedReadyOwner_48_40
 
 // src: reasoned name (one instance of a template). Unless checking is asked for and the ready flag (read under the
 // lock) is clear, does the work and returns true; otherwise returns false.
-bool ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent(LockedReadyOwner_48_40* owner, int32_t check)
+bool ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent(LockedReadyOwner_48_40* arContainer, int32_t aeCondition)
 {
-    if (check) {
+    if (aeCondition) {
         bool ready;
         {
-            BSAutoSpinLock locker(&owner->lock);
-            ready = owner->ready;
+            BSAutoSpinLock locker(&arContainer->lock);
+            ready = arContainer->ready;
         }
         if (!ready) {
             return false;
         }
     }
-    BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(owner);
+    BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(arContainer);
     return true;
 }
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent
@@ -2187,11 +2187,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2207,11 +2207,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2227,11 +2227,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2247,11 +2247,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2272,10 +2272,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCaste
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
@@ -2293,10 +2293,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEv
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent
@@ -2314,10 +2314,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCaste
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
@@ -2335,10 +2335,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEv
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent
@@ -2350,11 +2350,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2369,11 +2369,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2388,11 +2388,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2407,11 +2407,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -2428,13 +2428,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(void*, void*);
 extern "C" void BSTEventSource_ViewCasterUpdateEvent_Notify(void*, void*);
 
-void BSTGlobalEvent_Notify_ViewCasterUpdateEvent(void* self) {
+void BSTGlobalEvent_Notify_ViewCasterUpdateEvent(void* arEvent) {
     void* p = BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
     if (!p) {
         p = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = p;
     }
-    BSTEventSource_ViewCasterUpdateEvent_Notify((char*)p + 0x10, self);
+    BSTEventSource_ViewCasterUpdateEvent_Notify((char*)p + 0x10, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ViewCasterUpdateEvent
 
@@ -2504,9 +2504,9 @@ void hknpClosestPointFuncs_compoundVsShape_ViewCaster(CollisionDetector* detecto
                    const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
-                   bool flipped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector* queryContext, const CollisionQuery* query, void* queryShapeInfo, void* targetShape,
+                   const QueryFilterData* targetShapeFilterData, void* targetShapeInfo, const hkTransformf* queryToTarget,
+                   bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
     __m128 c0 = queryToTarget->m_rotation.m_quad;
@@ -2532,19 +2532,19 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector*
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
 
     CollisionQuery flippedQuery = *query;
-    flippedQuery.shapeInfo = targetShapeInfo;
-    flippedQuery.filterData.materialId = targetFilterData->materialId;
-    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
-    flippedQuery.filterData.userData = targetFilterData->userData;
+    flippedQuery.shapeInfo = targetShape;
+    flippedQuery.filterData.materialId = targetShapeFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetShapeFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetShapeFilterData->userData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 
-    hknpClosestPointFuncs_compoundVsShape_ViewCaster(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
-                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+    hknpClosestPointFuncs_compoundVsShape_ViewCaster(queryContext, &flippedQuery, targetShapeInfo, query->shapeInfo, &query->filterData,
+                  queryShapeInfo, &targetToQuery, !queryAndTargetSwapped, &flippedCollector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster
 
@@ -3015,9 +3015,9 @@ struct Object {
     uint64_t* BSTArray_operator_index_BSTValueRequestEvent(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_operator_index_BSTValueRequestEvent(uint32_t a_index)
+uint64_t* Object::BSTArray_operator_index_BSTValueRequestEvent(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_operator_index_BSTValueRequestEvent
 
@@ -3031,9 +3031,9 @@ struct Object {
     uint64_t* BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t a_index)
+uint64_t* Object::BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent
 
@@ -3265,13 +3265,13 @@ struct PointerArray {
 };
 
 // Appends a copy of the pointer at item to the end of the array and returns its index, or 0xFFFFFFFF when it could not grow.
-uint32_t BSTArray_Add_ViewCasterUpdateEvent(PointerArray* array, void* const* item) {
+uint32_t BSTArray_Add_ViewCasterUpdateEvent(PointerArray* array, void* const* aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
         void** slot = &static_cast<void**>(array->allocator.data)[index];
         if (slot) {
-            *slot = *item;
+            *slot = *aValue;
         }
     }
     return index;
@@ -3287,14 +3287,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -3343,10 +3343,10 @@ struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray : BSTArrayH
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3364,10 +3364,10 @@ struct BSTEventSinkViewCasterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkViewCasterUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkViewCasterUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3533,9 +3533,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent
 
@@ -3547,9 +3547,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent
 
@@ -3663,7 +3663,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3677,7 +3677,7 @@ void Unknown::BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3795,11 +3795,11 @@ struct RequestState
     uint32_t BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(RequestSink* const& output);
 };
 
-uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(RequestSink* const& output)
+uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(RequestSink* const& arEvent)
 {
     ScopedLock guard;
     guard.Enter(&lock);
-    RequestSink* sink = output;
+    RequestSink* sink = arEvent;
     if (active)
     {
         RequestSnapshot snapshot(request);
@@ -3865,10 +3865,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
@@ -3925,10 +3925,10 @@ extern BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >* BSTSingletonSDMBase_
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
@@ -4033,16 +4033,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -4061,18 +4061,18 @@ void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(Regi
 
 // @f4 0x1409e4c60
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent {
-void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent
 
@@ -4124,13 +4124,13 @@ struct Optional {
 
 void ViewCasterUpdateData_operator_assign(Optional* self, const ViewCasterUpdateData& value);
 
-void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const ViewCasterUpdateData& value)
+void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const ViewCasterUpdateData& arValue)
 {
     if (engaged) {
-        ViewCasterUpdateData_operator_assign(this, value);
+        ViewCasterUpdateData_operator_assign(this, arValue);
         return;
     }
-    new (&data) ViewCasterUpdateData(value);
+    new (&data) ViewCasterUpdateData(arValue);
     engaged = true;
 }
 }   // namespace ns_BSTOptional_ViewCasterUpdateData_SetValue
@@ -4327,10 +4327,10 @@ void BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent(LockedValueOwner48
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent(LockedValueOwner48* owner, const void* newValue)
+bool BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent(LockedValueOwner48* owner, const void* arValue)
 {
     BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_ViewCasterUpdateData_SetValueIfDifferent(owner->value, newValue);
+    bool changed = BSTOptional_ViewCasterUpdateData_SetValueIfDifferent(owner->value, arValue);
     if (changed) {
         BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent(owner);
     }
@@ -4423,25 +4423,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

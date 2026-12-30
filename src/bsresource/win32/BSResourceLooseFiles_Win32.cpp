@@ -11,13 +11,13 @@ namespace ns_BSResource_LooseFileLocation_GetLocationFreeSpace {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" __declspec(dllimport) int __stdcall GetDiskFreeSpaceExA(const char* path, void* freeBytesAvailable, void* totalBytes, void* totalFreeBytes);
 
-extern "C" bool BSResource_LooseFileLocation_GetLocationFreeSpace(void* self, uint64_t* out)
+extern "C" bool BSResource_LooseFileLocation_GetLocationFreeSpace(void* self, uint64_t* arFreeSpace)
 {
     void* path = BSFixedString_QString(reinterpret_cast<uint8_t*>(self) + 0x10);
     uint64_t freeBytesAvailable;
     int result = GetDiskFreeSpaceExA(static_cast<const char*>(path), &freeBytesAvailable, nullptr, nullptr);
     if (result != 0) {
-        *out = freeBytesAvailable;
+        *arFreeSpace = freeBytesAvailable;
         return true;
     }
     return false;
@@ -41,12 +41,12 @@ struct WIN32_FILE_ATTRIBUTE_DATA {
     uint32_t nFileSizeHigh;
 };
 
-extern "C" bool BSResource_LooseFileLocation_FileExists(const char* name, uint32_t* outSize)
+extern "C" bool BSResource_LooseFileLocation_FileExists(const char* apCanonicalFullPath, uint32_t* auiTotalSize)
 {
-    WIN32_FILE_ATTRIBUTE_DATA data;
-    if (GetFileAttributesExA(name, 0, &data) != 0) {
-        if ((data.dwFileAttributes & 0x10U) == 0) {
-            *outSize = data.nFileSizeLow;
+    WIN32_FILE_ATTRIBUTE_DATA attr;
+    if (GetFileAttributesExA(apCanonicalFullPath, 0, &attr) != 0) {
+        if ((attr.dwFileAttributes & 0x10U) == 0) {
+            *auiTotalSize = attr.nFileSizeLow;
             return true;
         }
     }

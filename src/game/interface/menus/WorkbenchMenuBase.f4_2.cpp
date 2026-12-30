@@ -391,10 +391,10 @@ struct ModChoiceData
     uint8_t index; // +0x31
 };
 
-ModChoiceData::ModChoiceData(void* recipe, void* mod, uint8_t rank, uint8_t aIndex)
-    : pMod(mod), pRecipe(recipe), pRequiredItems(nullptr)
+ModChoiceData::ModChoiceData(void* apRecipe, void* apMod, uint8_t acRank, uint8_t aIndex)
+    : pMod(apMod), pRecipe(apRecipe), pRequiredItems(nullptr)
 {
-    cRank = rank;
+    cRank = acRank;
     index = aIndex;
     if (pRecipe != nullptr)
     {

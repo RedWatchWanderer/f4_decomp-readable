@@ -179,10 +179,10 @@ extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Keeps the
 // blackboard and binds the agent's four values to their keys.
-void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFollowerFlight* agent, IMovementControllerRegisterInterface& blackboard)
+void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFollowerFlight* agent, IMovementControllerRegisterInterface& arRegisterInterface)
 {
-    agent->pRegisterInterface = &blackboard;
-    blackboard.Bind(&IMovementQueryPathFollowing_TypeString, agent->unk40);
+    agent->pRegisterInterface = &arRegisterInterface;
+    arRegisterInterface.Bind(&IMovementQueryPathFollowing_TypeString, agent->unk40);
     agent->pRegisterInterface->Bind(&IMovementQueryFlight_TypeString, agent->unk48);
     agent->pRegisterInterface->Bind(&IMovementSetState_TypeString, agent->unk18);
     agent->pRegisterInterface->Bind(&IMovementQueryState_TypeString, agent->unk20);
@@ -389,17 +389,17 @@ struct MovementAgentPathFollowerFlight
     uint32_t CurrentFaceTarget_eType;
 };
 
-void MovementAgentPathFollowerFlight_SetFaceTarget_float(MovementAgentPathFollowerFlight* self, const BSPathingFaceTarget* source)
+void MovementAgentPathFollowerFlight_SetFaceTarget_float(MovementAgentPathFollowerFlight* self, const BSPathingFaceTarget* arNewFaceTargetC)
 {
     ScopedLock lock((void*)&self->unkA0);
 
-    self->MyID = source->eType;
-    self->Lock_uiWriterThread = source->fAngle;
-    self->unkAC = source->Point_x;
-    self->unkB0 = source->Point_y;
-    self->unkB4 = source->Point_z;
-    self->Lock_uiLock = source->fAngleToleranceCCW;
-    self->CurrentFaceTarget_eType = source->fAngleToleranceCW;
+    self->MyID = arNewFaceTargetC->eType;
+    self->Lock_uiWriterThread = arNewFaceTargetC->fAngle;
+    self->unkAC = arNewFaceTargetC->Point_x;
+    self->unkB0 = arNewFaceTargetC->Point_y;
+    self->unkB4 = arNewFaceTargetC->Point_z;
+    self->Lock_uiLock = arNewFaceTargetC->fAngleToleranceCCW;
+    self->CurrentFaceTarget_eType = arNewFaceTargetC->fAngleToleranceCW;
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_float
 
@@ -482,10 +482,10 @@ struct MovementAgentPathFollowerFlight
     void MovementAgentPathFollowerFlight_UpdateSmallDelta(void* a, void* b);
 };
 
-void MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_UpdateSmallDelta(void* a, void* b)
+void MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_UpdateSmallDelta(void* arUpdateData, void* arRetData)
 {
     BSAutoWriteLock guard(&Curve_SamplesA);
-    MovementAgentPathFollowerFlight_ProcessUpdate((Flight*)((char*)this - 0x28), a, b);
+    MovementAgentPathFollowerFlight_ProcessUpdate((Flight*)((char*)this - 0x28), arUpdateData, arRetData);
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta
 
@@ -498,11 +498,11 @@ struct MovementAgentPathFollowerFlight {
     uint32_t type;
 };
 
-void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataLargeDelta(MovementAgentPathFollowerFlight* obj, void* arg)
+void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataLargeDelta(MovementAgentPathFollowerFlight* obj, void* arUpdateData)
 {
     switch (obj->type) {
     case 1:
-        MovementAgentPathFollowerFlight_ProcessFollowingVirtualPath((uint8_t*)obj - 0x28, arg);
+        MovementAgentPathFollowerFlight_ProcessFollowingVirtualPath((uint8_t*)obj - 0x28, arUpdateData);
         break;
     }
 }
@@ -708,11 +708,11 @@ struct FlightPathPointer {
 
 // src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the
 // follower's read lock, copies its path into the output and reports whether there is one.
-bool MovementAgentPathFollowerFlight_GetCurrentRequest(MovementAgentPathFollowerFlight* follower, FlightPathPointer& path)
+bool MovementAgentPathFollowerFlight_GetCurrentRequest(MovementAgentPathFollowerFlight* follower, FlightPathPointer& arspRetRequest)
 {
     BSAutoReadLock locker(&follower->lock);
     FlightPathPointer& current = reinterpret_cast<FlightPathPointer&>(follower->path);
-    path = current;
+    arspRetRequest = current;
     return current.object != 0;
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_GetCurrentRequest
@@ -754,11 +754,11 @@ public:
 };
 
 // Copies the current path out under the read lock; true when one is set.
-bool MovementAgentPathFollowerFlight::GetCurrentPath(PathPointer& out)
+bool MovementAgentPathFollowerFlight::GetCurrentPath(PathPointer& aspRetPath)
 {
     ReadLockScope scope = { &pathLock };
     scope.lock->BSReadWriteLock_LockForRead();
-    out.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path);
+    aspRetPath.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path);
     bool result = path.object != 0;
     if (scope.lock)
         scope.lock->BSReadWriteLock_UnlockRead();
@@ -782,17 +782,17 @@ class MovementAgentPathFollowerFlight;
 
 // src: RTTI (slot 9 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. In state 1 (+0x10)
 // reports the distance left (+0x28 minus +0x2C and +0x14, at least 0) in *left; answers whether it is in state 1.
-bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(const MovementAgentPathFollowerFlight* object, float* left)
+bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(const MovementAgentPathFollowerFlight* object, float* arfRetDistance)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     bool active = *reinterpret_cast<const uint32_t*>(bytes + 0x10) == 1;
-    *left = 0.0f;
+    *arfRetDistance = 0.0f;
     if (active) {
         const float* fields = reinterpret_cast<const float*>(bytes);
         float value = fields[0x28 / 4] - (fields[0x2C / 4] + fields[0x14 / 4]);
-        *left = value;
+        *arfRetDistance = value;
         if (!(value >= 0.0f)) {
-            *left = 0.0f;
+            *arfRetDistance = 0.0f;
         }
     }
     return active;
@@ -836,18 +836,18 @@ void BSPathingFaceTarget_Write(void* value, BSPathingStreamWrite* stream);   // 
 
 // src: RTTI (slot 11 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Saves the
 // agent's values, its two handles and the members at +0x78 and +0xC0.
-void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* agent, BSPathingStreamWrite* stream)
+void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* agent, BSPathingStreamWrite* arStream)
 {
-    stream->WriteUInt32(agent->State_ePathFollowerState);
-    stream->WriteFloat(agent->fApproximateSolutionDistance);
-    stream->WriteFloat(agent->fSolutionDistanceTraveled);
-    stream->WriteHandle(agent->unk58);
-    stream->WriteFormHandle(agent->unk60);
-    stream->WriteFloat(agent->State_fCurveDistanceTraveled);
-    stream->WriteUInt32(agent->uiCurPathNodeIndex);
-    stream->WriteUInt32(agent->uiLastPathNodeIndex);
-    WriteBezierCurve(stream, agent->unk78);
-    BSPathingFaceTarget_Write(agent->unkC0, stream);
+    arStream->WriteUInt32(agent->State_ePathFollowerState);
+    arStream->WriteFloat(agent->fApproximateSolutionDistance);
+    arStream->WriteFloat(agent->fSolutionDistanceTraveled);
+    arStream->WriteHandle(agent->unk58);
+    arStream->WriteFormHandle(agent->unk60);
+    arStream->WriteFloat(agent->State_fCurveDistanceTraveled);
+    arStream->WriteUInt32(agent->uiCurPathNodeIndex);
+    arStream->WriteUInt32(agent->uiLastPathNodeIndex);
+    WriteBezierCurve(arStream, agent->unk78);
+    BSPathingFaceTarget_Write(agent->unkC0, arStream);
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_SaveGame
 
@@ -1107,14 +1107,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementAgentPathFollowerFlight;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_vftable;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ctor

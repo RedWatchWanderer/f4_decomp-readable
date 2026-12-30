@@ -389,15 +389,15 @@ struct Obj_9f1600 {
     void collect(hkArray<float>& out) const;
 };
 
-void Obj_9f1600::collect(hkArray<float>& out) const {
-    out.clear();
+void Obj_9f1600::collect(hkArray<float>& errors) const {
+    errors.clear();
     if (m_numActive == 0) {
         return;
     }
     for (int i = getFirst(); i != 0; i = getNext(i)) {
-        out.pushBack(m_slots[i].m_ptr->m_val);
+        errors.pushBack(m_slots[i].m_ptr->m_val);
     }
-    hkAlgorithm::quickSort(out.begin(), out.getSize());
+    hkAlgorithm::quickSort(errors.begin(), errors.getSize());
 }
 }   // namespace ns_hkgpCgoInternal_getErrors
 
@@ -841,18 +841,18 @@ struct hkgpCgoInternal
     void setEdgeInfo(Edge* apArg2, EdgeInfo* apArg3);
 };
 
-void hkgpCgoInternal::setEdgeInfo(Edge* apArg2, EdgeInfo* apArg3)
+void hkgpCgoInternal::setEdgeInfo(Edge* edge, EdgeInfo* edgeInfo)
 {
-    if (apArg3 != 0)
+    if (edgeInfo != 0)
     {
-        *apArg3 = *(EdgeInfo*)apArg2;
+        *edgeInfo = *(EdgeInfo*)edge;
     }
-    __int64 m40 = *(int*)((uint8_t*)apArg2->m0 + 0x40);
-    __int64 m8 = apArg2->m8;
+    __int64 m40 = *(int*)((uint8_t*)edge->m0 + 0x40);
+    __int64 m8 = edge->m8;
     __int64 index = m40 * 8 + m8;
-    ((void**)((uint8_t*)m_triangles_m_data + 0x10))[index] = apArg3;
+    ((void**)((uint8_t*)m_triangles_m_data + 0x10))[index] = edgeInfo;
 
-    void* element = (uint8_t*)apArg2->m0 + (__int64)apArg2->m8 * 8;
+    void* element = (uint8_t*)edge->m0 + (__int64)edge->m8 * 8;
     unsigned __int64 qword = *(unsigned __int64*)((uint8_t*)element + 0x28);
     if ((qword & 0xfffffffffffffffc) != 0)
     {
@@ -904,24 +904,24 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,int32_t);
 void hkSortedTree_removeNode_hkgpCgoInternal(Pool* pool, int32_t index);
 
-void hkgpCgoInternal::invalidateEdgeInfo(EdgeInfo* entry)
+void hkgpCgoInternal::invalidateEdgeInfo(EdgeInfo* edgeInfo)
 {
-    if (entry == 0)
+    if (edgeInfo == 0)
         return;
 
-    if (entry->unk2c != -1)
+    if (edgeInfo->unk2c != -1)
         return;
 
-    entry->unk2c = m_invalidEdges.size;
+    edgeInfo->unk2c = m_invalidEdges.size;
 
     PtrArray* array = &m_invalidEdges;
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalPtrArray*)array, 8);
 
-    array->items[array->size] = entry;
+    array->items[array->size] = edgeInfo;
     ++array->size;
 
-    int32_t index = entry->unk28;
+    int32_t index = edgeInfo->unk28;
     if (index != 0)
     {
         Pool* pool = &m_edgesTree;
@@ -931,7 +931,7 @@ void hkgpCgoInternal::invalidateEdgeInfo(EdgeInfo* entry)
         *(uint32_t*)((uint8_t*)slot + index * 24 + 0x10) = freeHead;
         --pool->unk10;
         pool->unk18 = index;
-        entry->unk28 = 0;
+        edgeInfo->unk28 = 0;
     }
 }
 }   // namespace ns_hkgpCgoInternal_invalidateEdgeInfo
@@ -1005,9 +1005,9 @@ struct VertexInfo
 void computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(void*, void*, void*);
 
 // src: PC_PDB_2019 0x1419f3ce0
-void hkgpCgoInternal::getRing(int self, int v1, void* ring) const
+void hkgpCgoInternal::getRing(int v0, int v1, void* ring) const
 {
-    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)self << 6), (uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)v1 << 6), ring);
+    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)v0 << 6), (uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)v1 << 6), ring);
 }
 }   // namespace ns_hkgpCgoInternal_getRing
 
@@ -1195,11 +1195,11 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 void* computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(Counter* first, Counter* second, Slot* slot);
 
-void* computeUnionOfSortedArray_int(Counter* first, Counter* second, Table* table)
+void* computeUnionOfSortedArray_int(Counter* first, Counter* b, Table* output)
 {
-    int count = table->count;
-    table->unk08 = 0;
-    int capacity = first->value + second->value;
+    int count = output->count;
+    output->unk08 = 0;
+    int capacity = first->value + b->value;
     count &= 0x3fffffff;
 
     Slot slot;
@@ -1208,11 +1208,11 @@ void* computeUnionOfSortedArray_int(Counter* first, Counter* second, Table* tabl
         int doubled = count + count;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)&slot, &hkContainerHeapAllocator_s_alloc, (HashTable*)table, capacity, 4);
+        hkArrayUtil_reserve((HashSlot*)&slot, &hkContainerHeapAllocator_s_alloc, (HashTable*)output, capacity, 4);
     }
 
-    slot.table = table;
-    return computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(first, second, &slot);
+    slot.table = output;
+    return computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(first, b, &slot);
 }
 }   // namespace ns_computeUnionOfSortedArray_int
 
@@ -1817,13 +1817,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t argument1)
+void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -1914,7 +1914,7 @@ struct PtrArrayOwner {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,int32_t);
 
-void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrArrayOwner* owner, const uint64_t* value)
+void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrArrayOwner* owner, const uint64_t* item)
 {
     PtrArray* array = owner->array;
 
@@ -1923,7 +1923,7 @@ void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrA
 
     uint64_t* slot = &array->data[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *item;
     ++array->size;
 }
 }   // namespace ns_hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call
@@ -1954,14 +1954,14 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 extern float real_7f7fffee;
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,int32_t);
 
-void hkgpCgoInternal_ErrorCollector_operator_call(IntArray* array, uint32_t unused, FloatHolder* holder)
+void hkgpCgoInternal_ErrorCollector_operator_call(IntArray* array, uint32_t index, FloatHolder* ei)
 {
-    if (real_7f7fffee > *(float*)&holder->value)
+    if (real_7f7fffee > *(float*)&ei->value)
     {
         if (array->size == (array->capacity & 0x3fffffff))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalPtrArray*)array, 4);
 
-        array->data[(int64_t)(int32_t)array->size] = holder->value;
+        array->data[(int64_t)(int32_t)array->size] = ei->value;
         array->size++;
     }
 }
@@ -2141,14 +2141,14 @@ struct LocalPtrArray {
 
 void hkArrayUtil_reserveMore(void* lock, LocalPtrArray* array, int32_t itemSize);
 
-void hkArrayBase_hkgpCgoInternal_HTriangle_pushBack(LocalPtrArray* array, void* lock, void** value)
+void hkArrayBase_hkgpCgoInternal_HTriangle_pushBack(LocalPtrArray* array, void* alloc, void** t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 8);
+        hkArrayUtil_reserveMore(alloc, array, 8);
 
     void** slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *t;
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_pushBack
@@ -2165,15 +2165,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -2270,15 +2270,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkgpCgoInternal_HTriangle_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkgpCgoInternal_HTriangle_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -2307,15 +2307,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkgpCgoInternal_Set_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkgpCgoInternal_Set_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -2414,15 +2414,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkAabb_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkAabb_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
     }
     else
     {
@@ -2970,11 +2970,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2994,14 +2994,14 @@ struct EntryArray {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
 
-void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* value)
+void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *e;
     ++array->size;
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack
@@ -3021,13 +3021,13 @@ struct Object
 
 void hkSortedTree_removeNode_hkgpCgoInternal(void*, int);
 
-void hkSortedTree_remove_hkgpCgoInternal(Object* apArg1, int apArg2)
+void hkSortedTree_remove_hkgpCgoInternal(Object* apArg1, int nodeIndex)
 {
-    hkSortedTree_removeNode_hkgpCgoInternal(apArg1, apArg2);
-    (*(int*)((uint8_t*)apArg1->m0 + (3 * (__int64)apArg2) * 8 + 0x10)) = apArg1->m18;
+    hkSortedTree_removeNode_hkgpCgoInternal(apArg1, nodeIndex);
+    (*(int*)((uint8_t*)apArg1->m0 + (3 * (__int64)nodeIndex) * 8 + 0x10)) = apArg1->m18;
     int value2;
     value2 = apArg1->m18;
-    apArg1->m18 = apArg2;
+    apArg1->m18 = nodeIndex;
     --apArg1->m10;
 }
 }   // namespace ns_hkSortedTree_remove_hkgpCgoInternal
@@ -3632,11 +3632,11 @@ public:
 
 // src: PC_PDB_2019 0x1419f6b60
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -3666,15 +3666,15 @@ struct HashTableCopy
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
-HashSlotCopy* hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve(HashTableCopy* table, HashSlotCopy* slot, int capacity)
+HashSlotCopy* hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve(HashTableCopy* table, HashSlotCopy* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), size, 8);
     }
     else
     {
@@ -3705,14 +3705,14 @@ public:
 
 // src: PC_PDB_2019 0x1419f6e70
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_setSize_hkgpCgoInternals
 
@@ -3737,14 +3737,14 @@ public:
 
 // src: PC_PDB_2019 0x1419f6f60
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_setSize
 
@@ -3769,14 +3769,14 @@ public:
 
 // src: PC_PDB_2019 0x1419f6fc0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_setSize
 

@@ -16,9 +16,9 @@ public:
     virtual ~hclCompressibleLinkConstraintSet();
 };
 
-void finishLoadedObjecthclCompressibleLinkConstraintSet(void* a_object, int a_flag)
+void finishLoadedObjecthclCompressibleLinkConstraintSet(void* p, int finishing)
 {
-    ::new (a_object) hclCompressibleLinkConstraintSet(a_flag);
+    ::new (p) hclCompressibleLinkConstraintSet(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclCompressibleLinkConstraintSet
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclCompressibleLinkConstraintSet()
 {
-    uint64_t buffer[5];
-    hclCompressibleLinkConstraintSet* object = ::new (buffer) hclCompressibleLinkConstraintSet(0);
+    uint64_t u[5];
+    hclCompressibleLinkConstraintSet* object = ::new (u) hclCompressibleLinkConstraintSet(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclCompressibleLinkConstraintSet

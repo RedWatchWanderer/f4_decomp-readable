@@ -256,12 +256,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d67a30
-ParentPtr Parents::FindMatch(const BSFixedString& name, const char* parentName) const
+ParentPtr Parents::FindMatch(const BSFixedString& arName, const char* apSuffix) const
 {
-    ConnectPointName match(name.QString());
-    if (parentName)
-        match.SetParentName(parentName);
-    return FindMatch(match);
+    ConnectPointName name(arName.QString());
+    if (apSuffix)
+        name.SetParentName(apSuffix);
+    return FindMatch(name);
 }
 }
 }   // namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString

@@ -236,15 +236,15 @@ struct ThreadState
     Object* allocator;
 };
 
-void hknpDeactivationStepInfo_operator_delete(void* ptr)
+void hknpDeactivationStepInfo_operator_delete(void* p)
 {
-    if (ptr == 0)
+    if (p == 0)
         return;
 
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadState* state = (ThreadState*)tls;
     Object* allocator = state->allocator;
-    allocator->unk10(ptr, 0x1a0);
+    allocator->unk10(p, 0x1a0);
 }
 }   // namespace ns_hknpDeactivationStepInfo_operator_delete
 

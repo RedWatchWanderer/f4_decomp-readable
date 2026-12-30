@@ -969,34 +969,34 @@ template<> void TexturePolicy::MoveToNode(LeafNode* __restrict apDest, unsigned 
     }
 }
 
-template<> bool TexturePolicy::BalancedInsert(LeafNode* __restrict apLeaf1, LeafNode* __restrict apLeaf2, LeafNode* __restrict apLeaf3, const TextureEntry& arEntry, unsigned auiPos, InteriorNode* __restrict apInteriorNode, unsigned auiInteriorPos, unsigned& arFlag)
+template<> bool TexturePolicy::BalancedInsert(LeafNode* __restrict apLeft, LeafNode* __restrict apRight, LeafNode* __restrict apNode, const TextureEntry& arEntry, unsigned auiPos, InteriorNode* __restrict apParent, unsigned auiParentPos, unsigned& aruiDirtyFlags)
 {
-    const unsigned uiLeftCount = apLeaf1 ? QActiveCount(apLeaf1) : eMaxEntries;
-    const unsigned uiRightCount = apLeaf2 ? QActiveCount(apLeaf2) : eMaxEntries;
+    const unsigned uiLeftCount = apLeft ? QActiveCount(apLeft) : eMaxEntries;
+    const unsigned uiRightCount = apRight ? QActiveCount(apRight) : eMaxEntries;
     bool bResult = false;
 
     if (uiRightCount < eMaxEntries)
     {
         const unsigned uiNewCount = (uiRightCount + eMaxEntries) / 2;
         const unsigned uiMove = eMaxEntries - uiNewCount;
-        MoveRight(apLeaf2, 0, uiMove, uiRightCount);
+        MoveRight(apRight, 0, uiMove, uiRightCount);
         if (auiPos <= uiNewCount)
         {
-            MoveToNode(apLeaf2, 0, apLeaf3, uiNewCount, uiMove);
-            ShiftRight(apLeaf3, auiPos, uiNewCount);
-            new (&apLeaf3->EntryA[auiPos]) TextureEntry(arEntry);
+            MoveToNode(apRight, 0, apNode, uiNewCount, uiMove);
+            ShiftRight(apNode, auiPos, uiNewCount);
+            new (&apNode->EntryA[auiPos]) TextureEntry(arEntry);
         }
         else
         {
             const unsigned uiRightPos = auiPos - uiNewCount;
-            MoveToNode(apLeaf2, 0, apLeaf3, uiNewCount + 1, uiRightPos - 1);
-            new (&apLeaf2->EntryA[uiRightPos - 1]) TextureEntry(arEntry);
-            MoveToNode(apLeaf2, uiRightPos, apLeaf3, auiPos, eMaxEntries - auiPos);
+            MoveToNode(apRight, 0, apNode, uiNewCount + 1, uiRightPos - 1);
+            new (&apRight->EntryA[uiRightPos - 1]) TextureEntry(arEntry);
+            MoveToNode(apRight, uiRightPos, apNode, auiPos, eMaxEntries - auiPos);
         }
-        SetActiveCount(apLeaf3, uiNewCount + 1);
-        SetActiveCount(apLeaf2, uiMove + uiRightCount);
-        apInteriorNode->KeyA[auiInteriorPos] = apLeaf3->EntryA[uiNewCount].QKey();
-        arFlag = 2;
+        SetActiveCount(apNode, uiNewCount + 1);
+        SetActiveCount(apRight, uiMove + uiRightCount);
+        apParent->KeyA[auiParentPos] = apNode->EntryA[uiNewCount].QKey();
+        aruiDirtyFlags = 2;
         bResult = true;
     }
     else if (uiLeftCount < uiRightCount)
@@ -1005,32 +1005,32 @@ template<> bool TexturePolicy::BalancedInsert(LeafNode* __restrict apLeaf1, Leaf
         const unsigned uiMove = eMaxEntries - uiNewCount;
         if (uiMove <= auiPos)
         {
-            MoveToNode(apLeaf1, uiLeftCount, apLeaf3, 0, uiMove);
+            MoveToNode(apLeft, uiLeftCount, apNode, 0, uiMove);
             const unsigned uiLeftKeep = auiPos - uiMove;
-            MoveLeft(apLeaf3, 0, uiMove, uiLeftKeep);
-            new (apLeaf3->EntryA + auiPos - uiMove) TextureEntry(arEntry);
-            MoveLeft(apLeaf3, uiLeftKeep + 1, auiPos, eMaxEntries - auiPos);
+            MoveLeft(apNode, 0, uiMove, uiLeftKeep);
+            new (apNode->EntryA + auiPos - uiMove) TextureEntry(arEntry);
+            MoveLeft(apNode, uiLeftKeep + 1, auiPos, eMaxEntries - auiPos);
         }
         else
         {
-            MoveToNode(apLeaf1, uiLeftCount, apLeaf3, 0, auiPos);
+            MoveToNode(apLeft, uiLeftCount, apNode, 0, auiPos);
             unsigned uiInsertPos = uiLeftCount + auiPos;
             unsigned uiRem = uiMove - auiPos;
-            new (&apLeaf1->EntryA[uiInsertPos]) TextureEntry(arEntry);
+            new (&apLeft->EntryA[uiInsertPos]) TextureEntry(arEntry);
             ++uiInsertPos;
             --uiRem;
-            MoveToNode(apLeaf1, uiInsertPos, apLeaf3, auiPos, uiRem);
-            MoveLeft(apLeaf3, 0, uiRem + auiPos, uiNewCount + 1);
+            MoveToNode(apLeft, uiInsertPos, apNode, auiPos, uiRem);
+            MoveLeft(apNode, 0, uiRem + auiPos, uiNewCount + 1);
         }
-        SetActiveCount(apLeaf3, uiNewCount + 1);
-        SetActiveCount(apLeaf1, uiLeftCount + uiMove);
-        apInteriorNode->KeyA[auiInteriorPos - 1] = apLeaf1->EntryA[uiLeftCount + uiMove - 1].QKey();
-        arFlag = 1;
+        SetActiveCount(apNode, uiNewCount + 1);
+        SetActiveCount(apLeft, uiLeftCount + uiMove);
+        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiLeftCount + uiMove - 1].QKey();
+        aruiDirtyFlags = 1;
         bResult = true;
     }
     else
     {
-        arFlag = 0;
+        aruiDirtyFlags = 0;
     }
     return bResult;
 }
@@ -1342,23 +1342,23 @@ inline void Manager::Unlink(TextureRequest* request) {
 }
 
 // src: PC_PDB_2019 0x141cb7410
-void Manager::HandleUpgradeLoadRequest(TextureModifyBatch& queue, LocalHeap& heap, TextureRequest* pending) {
-    TextureRequest* request = pending;
+void Manager::HandleUpgradeLoadRequest(TextureModifyBatch& arWaitQueue, LocalHeap& arHeap, TextureRequest* apReq) {
+    TextureRequest* request = apReq;
     Texture* texture = request->texture;
     if (texture->resourceStream.ptr) {
-        BSResourceNiBinaryStream stream(pending->texture->resourceStream, true, false);
+        BSResourceNiBinaryStream stream(apReq->texture->resourceStream, true, false);
         BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, texture->rendererTexture, &stream);
         Unlink(request);
         texture->flags &= ~16u;
-        ReleaseRequest(pending);
+        ReleaseRequest(apReq);
     } else {
-        request->inputBuffer = heap.Allocate(request->totalLoadSize);
+        request->inputBuffer = arHeap.Allocate(request->totalLoadSize);
         if (request->inputBuffer) {
             StartStreamingChunks(request);
             Unlink(request);
-            *queue.tail = request;
-            queue.tail = &request->next;
-            *queue.tail = 0;
+            *arWaitQueue.tail = request;
+            arWaitQueue.tail = &request->next;
+            *arWaitQueue.tail = 0;
         }
     }
 }
@@ -1418,33 +1418,33 @@ struct PGFSEDL {
 typedef BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> TextureDesc;
 // src: PC_PDB_2019 0x141cb79b0
 template<>
-void PGFSEDL<TextureDesc, BSResource::ID, 4096>::InsertSplit(LeafNode* __restrict dest, LeafNode* __restrict src, const TextureDesc& entry, unsigned pos, BSResource::ID& split)
+void PGFSEDL<TextureDesc, BSResource::ID, 4096>::InsertSplit(LeafNode* __restrict apDest, LeafNode* __restrict apSrc, const TextureDesc& arEntry, unsigned auiPos, BSResource::ID& arKeySplit)
 {
-    if (pos < Half) {
-        CopyEntries(dest->EntryA, src->EntryA + Half, Half);
-        const unsigned count = Half - pos;
+    if (auiPos < Half) {
+        CopyEntries(apDest->EntryA, apSrc->EntryA + Half, Half);
+        const unsigned count = Half - auiPos;
         if (count) {
             size_t bytes = count * unsigned(sizeof(TextureDesc));
-            TextureDesc* first = src->EntryA + pos;
+            TextureDesc* first = apSrc->EntryA + auiPos;
             memmove_s(first + 1, bytes, first, bytes);
         }
-        new (src->EntryA + pos) TextureDesc(entry);
-        src->SetCount(Half + 1);
-        dest->SetCount(Half);
-        split.Set(src->EntryA[Half].id);
+        new (apSrc->EntryA + auiPos) TextureDesc(arEntry);
+        apSrc->SetCount(Half + 1);
+        apDest->SetCount(Half);
+        arKeySplit.Set(apSrc->EntryA[Half].id);
     } else {
-        pos -= Half;
-        CopyEntries(dest->EntryA, src->EntryA + Half, pos);
-        new (dest->EntryA + pos) TextureDesc(entry);
-        const unsigned count = Half - pos;
+        auiPos -= Half;
+        CopyEntries(apDest->EntryA, apSrc->EntryA + Half, auiPos);
+        new (apDest->EntryA + auiPos) TextureDesc(arEntry);
+        const unsigned count = Half - auiPos;
         if (count) {
             size_t bytes = count * unsigned(sizeof(TextureDesc));
-            const TextureDesc* first = src->EntryA + (pos + Half);
-            memcpy_s(dest->EntryA + (pos + 1), bytes, first, bytes);
+            const TextureDesc* first = apSrc->EntryA + (auiPos + Half);
+            memcpy_s(apDest->EntryA + (auiPos + 1), bytes, first, bytes);
         }
-        src->SetCount(Half);
-        dest->SetCount(Half + 1);
-        split.Set(src->EntryA[Half - 1].id);
+        apSrc->SetCount(Half);
+        apDest->SetCount(Half + 1);
+        arKeySplit.Set(apSrc->EntryA[Half - 1].id);
     }
 }
 }

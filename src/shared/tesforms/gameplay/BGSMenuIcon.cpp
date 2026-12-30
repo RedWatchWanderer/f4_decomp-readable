@@ -227,55 +227,55 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSMenuIcon::Load)
-bool BGSMenuIcon::Load(TESFile* file)
+bool BGSMenuIcon::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    if (file->GetTESForm() != 0xa) {
+    if (apFile->GetTESForm() != 0xa) {
         outer.Restore();
         return false;
     }
-    TESForm_LoadForm(file);
-    ChunkID chunk = file->TESFile_GetTESChunk();
+    TESForm_LoadForm(apFile);
+    ChunkID chunk = apFile->TESFile_GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            TESForm_LoadVMData(file);
+            TESForm_LoadVMData(apFile);
             break;
         case CHUNK_ICON:
-            TESTexture::LoadTextureChunk(this, file);
+            TESTexture::LoadTextureChunk(this, apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            TESForm_LoadSoundTagComponent(file);
+            TESForm_LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->TESFile_GetTESChunk();
+        chunk = apFile->TESFile_GetTESChunk();
     }
     outer.Restore();
     return true;

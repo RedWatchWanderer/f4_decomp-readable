@@ -65,20 +65,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbVariableValueSet::setObject(int apArg2, hkReferencedObject* apArg3)
+void hkbVariableValueSet::setObject(int variableIndex, hkReferencedObject* obj)
 {
-    Object2* sub = (Object2*)((uint8_t*)m_variantVariableValues_m_data + (__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2] * 8);
-    if ((void*)(m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2]] != apArg3 && sub->m0 != apArg3)
+    Object2* sub = (Object2*)((uint8_t*)m_variantVariableValues_m_data + (__int64)((int*)m_wordVariableValues_m_data)[(__int64)variableIndex] * 8);
+    if ((void*)(m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)variableIndex]] != obj && sub->m0 != obj)
     {
-        if (apArg3 != 0)
+        if (obj != 0)
         {
-            HkAddReference(apArg3);
+            HkAddReference(obj);
         }
         if (sub->m0 != 0)
         {
             HkRemoveReference(sub->m0);
         }
-        sub->m0 = apArg3;
+        sub->m0 = obj;
     }
 }
 }   // namespace ns_hkbVariableValueSet_setObject
@@ -92,11 +92,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbVariableValue(hkMemoryAllocator* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkbVariableValue(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int scaled = value * 4;
+    int scaled = reqNumInOut * 4;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 4;
+    reqNumInOut = scaled / 4;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbVariableValue
@@ -676,13 +676,13 @@ public:
 
 // src: PC_PDB_2019 0x1418df4b0
 template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& t)
+void hkArray<T, A>::pushBack(const T& e)
 {
 	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
 	T* p = &m_data[m_size];
 	if (p)
-		*p = t;
+		*p = e;
 	++m_size;
 }
 
@@ -822,9 +822,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1418df540
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 

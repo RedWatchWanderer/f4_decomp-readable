@@ -132,7 +132,7 @@ class hkXmlLexAnalyzer : public hkReferencedObject
 // src: PC_PDB_2019 0x1419eba60
 hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexComment()
 {
-	const char endComment[] = "-->";
+	const char match[] = "-->";
 	hk_size_t matched = 0;
 	for (;;)
 	{
@@ -141,7 +141,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexComment()
 		{
 			break;
 		}
-		if (endComment[matched] == c)
+		if (match[matched] == c)
 		{
 			matched++;
 			if (matched == 3)

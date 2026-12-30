@@ -836,12 +836,12 @@ public:
 
 // Allocates and constructs a FaderMenu.  src: reasoned (the TMenuFactory shape; it constructs a FaderMenu)
 template <>
-IMenu* TMenuFactory<FaderMenu, &g_pFaderMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<FaderMenu, &g_pFaderMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x128);  // sizeof(FaderMenu)
     if (memory) {
-        return static_cast<FaderMenu*>(memory)->FaderMenu_ctor(message);
+        return static_cast<FaderMenu*>(memory)->FaderMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -956,10 +956,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(const BSTValueRequestEvent<FaderMenuDisplayState>& event, BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState> >* source)
+BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(const BSTValueRequestEvent<FaderMenuDisplayState>& arEvent, BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<FaderMenuDisplayState> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<FaderMenuDisplayState> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<FaderMenuDisplayState>(optionalValue.value), 0);
     } else {

@@ -68,9 +68,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageTarget_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool PackageTarget_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -83,10 +83,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageTarget_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PackageTarget_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -383,7 +383,7 @@ inline void* T93F0FormOf(const PackageTarget* target)
 // The reference handle the target names in the context: a stored handle (kind 0), the subject's matching form
 // (kind 3, invalid when that form has none of the low ten flag bits set), a package target (kinds 4 and 8) or the
 // subject (kinds 5 and 6); any other kind gives the invalid handle.
-T93F0Handle PackageTarget::PackageTarget_GetRef(AITargetContext* context)
+T93F0Handle PackageTarget::PackageTarget_GetRef(AITargetContext* arContext)
 {
     T93F0Handle made;
     T93F0Handle found4;
@@ -397,7 +397,7 @@ T93F0Handle PackageTarget::PackageTarget_GetRef(AITargetContext* context)
         handle.value = *reinterpret_cast<uint32_t*>(&pObject);
         return handle;
     case 3: {
-        TESObjectREFR* form = TESObjectREFR_GetLinkedRef(context->rUser, T93F0FormOf(this));
+        TESObjectREFR* form = TESObjectREFR_GetLinkedRef(arContext->rUser, T93F0FormOf(this));
         if (form && !(form->m_uiRefCount & 0x3FF)) {
             handle.value = BSUntypedPointerHandle_21_5_hNull;
             return handle;
@@ -407,22 +407,22 @@ T93F0Handle PackageTarget::PackageTarget_GetRef(AITargetContext* context)
         return handle;
     }
     case 4:
-        if (context->pQuest) {
-            handle = *TESQuest_GetAliasedRef(context->pQuest, &found4, *reinterpret_cast<uint32_t*>(&pObject));
+        if (arContext->pQuest) {
+            handle = *TESQuest_GetAliasedRef(arContext->pQuest, &found4, *reinterpret_cast<uint32_t*>(&pObject));
             return handle;
         }
         break;
     case 8:
-        if (context->pQuest) {
-            handle = *TESQuest_GetAliasCollectionRef(context->pQuest, &found8, *reinterpret_cast<uint32_t*>(&pObject), iValue);
+        if (arContext->pQuest) {
+            handle = *TESQuest_GetAliasCollectionRef(arContext->pQuest, &found8, *reinterpret_cast<uint32_t*>(&pObject), iValue);
             return handle;
         }
         break;
     case 5:
-        handle = *TESObjectREFR_GetHandle(context->rUser, &subject5);
+        handle = *TESObjectREFR_GetHandle(arContext->rUser, &subject5);
         break;
     case 6:
-        handle = *TESObjectREFR_GetHandle(context->rUser, &subject6);
+        handle = *TESObjectREFR_GetHandle(arContext->rUser, &subject6);
         break;
     }
     return handle;
@@ -638,10 +638,10 @@ struct TESObjectREFR {
     uint32_t m_uiRefCount;
 };
 
-extern "C" void PackageTarget_SetTargReference(uint8_t* self, TESObjectREFR* param)
+extern "C" void PackageTarget_SetTargReference(uint8_t* self, TESObjectREFR* apRef)
 {
     uint32_t value;
-    if (param != nullptr && (param->m_uiRefCount & 0x3FF) == 0) {
+    if (apRef != nullptr && (apRef->m_uiRefCount & 0x3FF) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value);
@@ -698,10 +698,10 @@ struct PackageTarget
 };
 
 // Stores the value only when the kind is 2.
-void PackageTarget::PackageTarget_SetTargObjectType(int a_value)
+void PackageTarget::PackageTarget_SetTargObjectType(int aeType)
 {
 	if (eTargType == 2)
-		iRefHandle = a_value;
+		iRefHandle = aeType;
 }
 }   // namespace ns_PackageTarget_SetTargObjectType
 
@@ -718,10 +718,10 @@ struct PackageTarget
 };
 
 // Stores the value only when the kind is 4.
-void PackageTarget::PackageTarget_SetTargRefAlias(unsigned int a_value)
+void PackageTarget::PackageTarget_SetTargRefAlias(unsigned int auiAliasID)
 {
 	if (eTargType == 4)
-		iRefHandle = a_value;
+		iRefHandle = auiAliasID;
 }
 }   // namespace ns_PackageTarget_SetTargRefAlias
 
@@ -760,10 +760,10 @@ struct PackageTarget
 };
 
 // Stores the value only when the kind is 5.
-void PackageTarget::PackageTarget_SetTargInterruptData(int a_value)
+void PackageTarget::PackageTarget_SetTargInterruptData(int aeTarg)
 {
 	if (eTargType == 5)
-		iRefHandle = a_value;
+		iRefHandle = aeTarg;
 }
 }   // namespace ns_PackageTarget_SetTargInterruptData
 
@@ -777,9 +777,9 @@ struct PackageTarget {
     void SetTargValue(int value);
 };
 
-void PackageTarget::SetTargValue(int value)
+void PackageTarget::SetTargValue(int aiValue)
 {
-    iValue = value;
+    iValue = aiValue;
 }
 }   // namespace ns_PackageTarget_SetTargValue
 
@@ -1606,9 +1606,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageTarget_lambda_b31169c4_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PackageTarget_lambda_b31169c4_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1620,9 +1620,9 @@ namespace ns_PackageTarget_lambda_0c7e7b2e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PackageTarget_lambda_0c7e7b2e_operator_call(void*, void** handle)
+bool PackageTarget_lambda_0c7e7b2e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageTarget_lambda_0c7e7b2e_operator_call
@@ -1634,9 +1634,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PackageTarget_lambda_0c7e7b2e_helper_func_cdecl(void* const& item)
+bool PackageTarget_lambda_0c7e7b2e_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageTarget_lambda_0c7e7b2e_helper_func_cdecl
@@ -1648,10 +1648,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageTarget_lambda_46ff9643_operator_call(void* context, ManagedObject* const& object)
+bool PackageTarget_lambda_46ff9643_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1668,10 +1668,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageTarget_lambda_46ff9643_helper_func_cdecl(ManagedObject* const& object)
+bool PackageTarget_lambda_46ff9643_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1694,10 +1694,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageTarget_lambda_e3fd9796_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageTarget_lambda_e3fd9796_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageTarget_lambda_e3fd9796_operator_call
@@ -1727,10 +1727,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageTarget_lambda_051422f2_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageTarget_lambda_051422f2_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageTarget_lambda_051422f2_operator_call

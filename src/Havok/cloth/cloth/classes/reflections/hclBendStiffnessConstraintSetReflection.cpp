@@ -23,9 +23,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendStiffnessConstraintSet(Object* apArg1)
+void cleanupLoadedObjecthclBendStiffnessConstraintSet(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet
 
@@ -48,9 +48,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclBendStiffnessConstraintSet()
 {
-    ConstraintSet object;
-    object.vftable = hclConstraintSet_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclConstraintSet_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclBendStiffnessConstraintSet_vftable;
 }
 }   // namespace ns_getVtablehclBendStiffnessConstraintSet

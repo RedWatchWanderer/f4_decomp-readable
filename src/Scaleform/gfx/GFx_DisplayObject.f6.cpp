@@ -212,14 +212,14 @@ private:
 Render::Scale9GridInfo* DisplayObjectBase::CreateScale9Grid() const
 {
     const DisplayObjectBase* parent = pParentChar;
-    Render::Matrix2x4<float> shapeMatrix(GetMatrix());
+    Render::Matrix2x4<float> shapeMtx(GetMatrix());
     for (; parent; parent = parent->pParentChar) {
         if (parent->HasScale9Grid()) {
             const Render::Rect<float> bounds = parent->GetRectBounds(Render::Matrix2x4<float>());
             return new (this, 0x47) Render::Scale9GridInfo(
-                parent->GetRenderNode()->GetScale9Grid(), parent->GetMatrix(), shapeMatrix, bounds);
+                parent->GetRenderNode()->GetScale9Grid(), parent->GetMatrix(), shapeMtx, bounds);
         }
-        shapeMatrix.Append(parent->GetMatrix());
+        shapeMtx.Append(parent->GetMatrix());
     }
     return 0;
 }

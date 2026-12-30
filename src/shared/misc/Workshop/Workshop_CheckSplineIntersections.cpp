@@ -328,50 +328,50 @@ struct hknpWorkshopIntersectCollector : hknpAnyHitCollector {
 static_assert(sizeof(hknpWorkshopIntersectCollector)==224 && sizeof(BodyArena)==64, "collector");
 static_assert(sizeof(hknpClosestPointsQuery)==56 && sizeof(hknpBSCustomCollisionFilter)==40, "query");
 // src: PC_PDB_2019 0x1401fb870
-bool CheckSplineIntersections(const ContextData& context, TESObjectREFR& spline,
-                              TESObjectREFR* endpoint1, TESObjectREFR* endpoint2)
+bool CheckSplineIntersections(const ContextData& arContext, TESObjectREFR& arSpline,
+                              TESObjectREFR* apEndpoint1, TESObjectREFR* apEndpoint2)
 {
     bool hit = false;
-    NiAVObject* root = TESObjectREFR_IsSpline(&spline) ? Get3D(spline) : 0;
+    NiAVObject* root = TESObjectREFR_IsSpline(&arSpline) ? Get3D(arSpline) : 0;
     if (root) {
-        BodyArena bodies;
-        bhkUtilFunctions_GatherNPCollisionObjects(root, &bodies);
-        bhkWorld* parentWorld = context.pParentCell ? context.pParentCell->GetHavokWorld() : 0;
+        BodyArena bodyA;
+        bhkUtilFunctions_GatherNPCollisionObjects(root, &bodyA);
+        bhkWorld* parentWorld = arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : 0;
         if (parentWorld) {
             const hknpBSWorld* physicsWorld = parentWorld->world;
-            if (physicsWorld && bodies.count) {
+            if (physicsWorld && bodyA.count) {
                 const hknpBSWorld& world = *physicsWorld;
-                ReferenceArena ignoreRefs;
-                ignoreRefs.Add(&spline);
-                if (endpoint1)
-                    ignoreRefs.Add(endpoint1);
-                if (endpoint2)
-                    ignoreRefs.Add(endpoint2);
+                ReferenceArena ignoreIntersectRefsA;
+                ignoreIntersectRefsA.Add(&arSpline);
+                if (apEndpoint1)
+                    ignoreIntersectRefsA.Add(apEndpoint1);
+                if (apEndpoint2)
+                    ignoreIntersectRefsA.Add(apEndpoint2);
 
                 ReferencePtr powerConnection;
-                TESObjectREFR* connection = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hCurrentPowerConnection, &connection);
-                powerConnection.pointer = connection;
-                if (connection) {
-                    connection->BSHandleRefObject::IncRefCount();
-                    ignoreRefs.AddAndRelease(connection);
-                    powerConnection.pointer = connection;
+                TESObjectREFR* spcurrent = 0;
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hCurrentPowerConnection, &spcurrent);
+                powerConnection.pointer = spcurrent;
+                if (spcurrent) {
+                    spcurrent->BSHandleRefObject::IncRefCount();
+                    ignoreIntersectRefsA.AddAndRelease(spcurrent);
+                    powerConnection.pointer = spcurrent;
                 }
 
-                hknpWorkshopIntersectCollector collector(world, ignoreRefs, false, 0);
-                BodyArena::Iterator body = bodies.begin();
-                while (body != bodies.end() && !hit) {
+                hknpWorkshopIntersectCollector collector(world, ignoreIntersectRefsA, false, 0);
+                BodyArena::Iterator body = bodyA.begin();
+                while (body != bodyA.end() && !hit) {
                     collector.Reset();
                     const hknpShape* shape = (*body)->GetShape();
                     bhkNPCollisionObject* active = *body;
                     hknpClosestPointsQuery query(shape);
-                    hkTransformf transform;
-                    if (active->GetTransform(transform)) {
+                    hkTransformf bodyTransf;
+                    if (active->GetTransform(bodyTransf)) {
                         query.collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
-                        hknpBSCustomCollisionFilter filter(0x20000616, 0x60000, false);
-                        query.filter = &filter;
+                        hknpBSCustomCollisionFilter customFilter(0x20000616, 0x60000, false);
+                        query.filter = &customFilter;
                         bhkAutoWorldMark readMark(world);
-                        world.getClosestPoints(query, transform, &collector);
+                        world.getClosestPoints(query, bodyTransf, &collector);
                     }
                     hit = collector.hasHit != 0;
                     ++body;

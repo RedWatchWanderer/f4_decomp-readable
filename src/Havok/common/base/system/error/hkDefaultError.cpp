@@ -78,9 +78,9 @@ public:
     Msg m_minimumMessageLevel;   // 40 hkError::Message
 };
 
-hkDefaultError* hkDefaultError_ctor(hkDefaultError* self, void (__cdecl* f)(char const*,void*), void* o)
+hkDefaultError* hkDefaultError_ctor(hkDefaultError* self, void (__cdecl* errorReportFunction)(char const*,void*), void* errorReportObject)
 {
-    self->hkDefaultError::hkDefaultError(f, o);
+    self->hkDefaultError::hkDefaultError(errorReportFunction, errorReportObject);
     return self;
 }
 }   // namespace ns_hkDefaultError_ctor
@@ -99,15 +99,15 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, __int64, int);
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, __int64);
 
-void hkDefaultError_setEnabled(hkDefaultError* apArg1, int apArg2, unsigned char apArg3)
+void hkDefaultError_setEnabled(hkDefaultError* apArg1, int id, unsigned char enabled)
 {
     __int64 tmp;
-    if (apArg3 != 0)
+    if (enabled != 0)
     {
-        hkMapBase_remove_uint64_hkMapOperations(&apArg1->m10, &tmp, (__int64)apArg2);
+        hkMapBase_remove_uint64_hkMapOperations(&apArg1->m10, &tmp, (__int64)id);
         return;
     }
-    hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, (__int64)apArg2, 1);
+    hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, (__int64)id, 1);
 }
 }   // namespace ns_hkDefaultError_setEnabled
 
@@ -294,14 +294,14 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hkDefaultError_sectionBegin(hkDefaultError* owner, int32_t value)
+void hkDefaultError_sectionBegin(hkDefaultError* owner, int32_t id)
 {
     IntArray* array = &owner->m_sectionIds;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
+    array->data[(int64_t)(int32_t)array->unk08] = id;
     array->unk08++;
 }
 }   // namespace ns_hkDefaultError_sectionBegin

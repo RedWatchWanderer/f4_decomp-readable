@@ -112,10 +112,10 @@ struct GridCellArray
     TESObjectCELL** GridCellArray_Get(uint32_t x, uint32_t y) const;
 };
 
-TESObjectCELL** GridCellArray::GridCellArray_Get(uint32_t x, uint32_t y) const
+TESObjectCELL** GridCellArray::GridCellArray_Get(uint32_t aiX, uint32_t aiY) const
 {
-    if (x < length && y < length)
-        return &cells[x * length + y];
+    if (aiX < length && aiY < length)
+        return &cells[aiX * length + aiY];
     return nullptr;
 }
 }   // namespace ns_GridCellArray_Get
@@ -210,9 +210,9 @@ struct GridCellArray {
     bool GetAttached(uint32_t x, uint32_t y);
 };
 
-bool GridCellArray::GetAttached(uint32_t x, uint32_t y)
+bool GridCellArray::GetAttached(uint32_t aiX, uint32_t aiY)
 {
-    TESObjectCELL* cell = *grid.GetSlot(x, y);
+    TESObjectCELL* cell = *grid.GetSlot(aiX, aiY);
     if (cell != 0) {
         return cell->cellState == 8;
     }
@@ -391,9 +391,9 @@ public:
     bool bLandAttached;              // 064
 };
 
-void GridCellArray::ClearItem(uint32_t x, uint32_t y)
+void GridCellArray::ClearItem(uint32_t aiX, uint32_t aiY)
 {
-    *GetCellSlot(x, y) = NULL;
+    *GetCellSlot(aiX, aiY) = NULL;
     bLandAttached = false;
 }
 }   // namespace ns_GridCellArray_ClearItem
@@ -573,7 +573,7 @@ struct GridCellArray
 extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 
 // Visits every populated cell of the square grid.  src: reasoned name
-void GridCellArray::RunReferenceMovement(void* pArg)
+void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 {
     for (uint32_t iRow = 0; iRow < iDimension; ++iRow)
     {
@@ -581,7 +581,7 @@ void GridCellArray::RunReferenceMovement(void* pArg)
         {
             GridNode** ppCell = Get(iRow, iColumn);
             if (ppCell != NULL && *ppCell != NULL)
-                TESObjectCELL_RunReferenceMovement(*ppCell, pArg);
+                TESObjectCELL_RunReferenceMovement(*ppCell, arOutRefsToMoveToNewSpacesA);
         }
     }
 }
@@ -613,7 +613,7 @@ struct GridCellArray
 };
 
 // Updates every cell, either directly or by queueing the update task.
-void GridCellArray::GridCellArray_UpdateManagedNodes(float delta, TaskQueue* queue)
+void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, TaskQueue* apJobList)
 {
     uint32_t count = iDimension;
     for (uint32_t row = 0; row < count; ++row)
@@ -623,10 +623,10 @@ void GridCellArray::GridCellArray_UpdateManagedNodes(float delta, TaskQueue* que
             GridCell* cell = *GetCell(row, column);
             if (cell)
             {
-                if (queue)
-                    BSJobs_JobList_AddJob(queue, UpdateManagedNodesJob_address, cell, 0);
+                if (apJobList)
+                    BSJobs_JobList_AddJob(apJobList, UpdateManagedNodesJob_address, cell, 0);
                 else
-                    TESObjectCELL_UpdateManagedNodes(cell, delta);
+                    TESObjectCELL_UpdateManagedNodes(cell, afTime);
             }
         }
     }
@@ -906,10 +906,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool GridCell_lambda_56d7cc77_operator_call(const uint32_t& key, void* const& item)
+bool GridCell_lambda_56d7cc77_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -922,10 +922,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool GridCell_lambda_b5814f10_operator_call(const uint32_t& key, void* const& item)
+bool GridCell_lambda_b5814f10_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -938,10 +938,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GridCell_lambda_d5cb1a2a_operator_call(void* context, ManagedObject* const& object)
+bool GridCell_lambda_d5cb1a2a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -958,10 +958,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GridCell_lambda_d5cb1a2a_helper_func_cdecl(ManagedObject* const& object)
+bool GridCell_lambda_d5cb1a2a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -976,9 +976,9 @@ namespace ns_GridCell_lambda_700ae992_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool GridCell_lambda_700ae992_operator_call(void*, void* entry)
+bool GridCell_lambda_700ae992_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GridCell_lambda_700ae992_operator_call
@@ -989,9 +989,9 @@ namespace ns_GridCell_lambda_700ae992_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool GridCell_lambda_700ae992_helper_func_cdecl(void** handle)
+bool GridCell_lambda_700ae992_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GridCell_lambda_700ae992_helper_func_cdecl
@@ -1026,11 +1026,11 @@ struct KeyedArray
 
 uint32_t BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(KeyedArray* entries, QueuedAttach* entry);
 
-uint32_t AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator(KeyedArray* entries, QueuedAttach* entry)
+uint32_t AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator(KeyedArray* arArray, QueuedAttach* arValue)
 {
-    uint32_t found = entries->Find(*entry);
+    uint32_t found = arArray->Find(*arValue);
     if (found == UINT32_MAX)
-        found = BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(entries, entry);
+        found = BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(arArray, arValue);
     return found;
 }
 }   // namespace ns_AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator
@@ -1068,11 +1068,11 @@ struct KeyedSlotArray
 int BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(KeyedSlotArray* slots, void* const& key);
 
 // Index of the slot with the key, adding one when there is none.
-int KeyedSlotArray::AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(void* const& key)
+int KeyedSlotArray::AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(void* const& arValue)
 {
-    int index = Find(key);
+    int index = Find(arValue);
     if (index == -1)
-        index = BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(this, key);
+        index = BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(this, arValue);
     return index;
 }
 }   // namespace ns_AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator
@@ -1092,16 +1092,16 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_QueuedAttach_TESObjectCELL(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_QueuedAttach_TESObjectCELL(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; aiStartIndex < count; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex].value == target->value)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex].value == arValue->value)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -1151,13 +1151,13 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_GridCellArray_QueuedAttach_BSTArray(SearchArray* array, SearchValue* target)
+int Find_GridCellArray_QueuedAttach_BSTArray(SearchArray* arArray, SearchValue* arValue)
 {
     int found = -1;
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i].value == target->value)
+        if (arArray->entries[i].value == arValue->value)
             found = (int)i;
     }
     return found;
@@ -1180,13 +1180,13 @@ struct KeyedArray
     uint32_t count;
 };
 
-uint32_t Find_GridCellArray_QueuedDetach_ArrayEqualFunctor(const KeyedArray* array, const void* const& key, uint32_t start)
+uint32_t Find_GridCellArray_QueuedDetach_ArrayEqualFunctor(const KeyedArray* arArray, const void* const& arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    const uint32_t count = array->count;
-    for (uint32_t index = start; index < count && found == UINT32_MAX; ++index)
+    const uint32_t count = arArray->count;
+    for (uint32_t index = aiStartIndex; index < count && found == UINT32_MAX; ++index)
     {
-        if (array->entries[index].key == key)
+        if (arArray->entries[index].key == arValue)
         {
             found = index;
         }
@@ -1208,12 +1208,12 @@ struct Array : public BSTArrayHeapAllocator
     BSTArrayBase base;
 };
 
-uint32_t Find_GridCellArray_QueuedDetach_BSTArray(Array* array, void** key)
+uint32_t Find_GridCellArray_QueuedDetach_BSTArray(Array* arArray, void** arValue)
 {
     uint32_t result = 0xffffffff;
-    for (uint32_t i = 0; i < array->base.size && result == 0xffffffff; ++i)
+    for (uint32_t i = 0; i < arArray->base.size && result == 0xffffffff; ++i)
     {
-        if (((Entry*)array->data)[i].key == *key)
+        if (((Entry*)arArray->data)[i].key == *arValue)
             result = i;
     }
     return result;
@@ -1269,9 +1269,9 @@ struct PairArray
     BSTArrayBase base;
 };
 
-bool PairArray::RemoveFirstEqual_GridCellArray_QueuedAttach_ArrayEqualFunctor_TESObjectCELL(void* const& key)
+bool PairArray::RemoveFirstEqual_GridCellArray_QueuedAttach_ArrayEqualFunctor_TESObjectCELL(void* const& arValue)
 {
-    uint32_t index = Find(key);
+    uint32_t index = Find(arValue);
     if (index != 0xFFFFFFFF)
         RemoveAt(index);
     return index != 0xFFFFFFFF;
@@ -1293,20 +1293,20 @@ struct EntryArray {
     BSTArrayBase base;
 };
 
-bool RemoveFirstEqual_GridCellArray_QueuedAttach(EntryArray* array, void* const* key)
+bool RemoveFirstEqual_GridCellArray_QueuedAttach(EntryArray* arArray, void* const* arValue)
 {
     int index = -1;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == -1; ++i) {
-        if (static_cast<ArrayEntry*>(array->allocator.data)[i].key == *key)
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == -1; ++i) {
+        if (static_cast<ArrayEntry*>(arArray->allocator.data)[i].key == *arValue)
             index = i;
     }
     if (index != -1) {
-        if (array->base.size == 1) {
-            if (array->allocator.data)
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data)
+                arArray->base.size = 0;
         } else {
-            array->base.MoveItems(array->allocator.data, index, index + 1, array->base.size - index - 1, sizeof(ArrayEntry));
-            --array->base.size;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, arArray->base.size - index - 1, sizeof(ArrayEntry));
+            --arArray->base.size;
         }
     }
     return index != -1;
@@ -1362,9 +1362,9 @@ struct PairArray
     BSTArrayBase base;
 };
 
-bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach_ArrayEqualFunctor(void* const& key)
+bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach_ArrayEqualFunctor(void* const& arValue)
 {
-    uint32_t index = Find(key);
+    uint32_t index = Find(arValue);
     if (index != 0xFFFFFFFF)
         RemoveAt(index);
     return index != 0xFFFFFFFF;
@@ -1420,9 +1420,9 @@ struct PairArray
     BSTArrayBase base;
 };
 
-bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach(void* const& key)
+bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach(void* const& arValue)
 {
-    uint32_t index = Find(key);
+    uint32_t index = Find(arValue);
     if (index != 0xFFFFFFFF)
         RemoveAt(index);
     return index != 0xFFFFFFFF;
@@ -1544,14 +1544,14 @@ struct EntryArray {
 };
 
 // Appends a copy of the entry, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(EntryArray* array, const QueuedAttach* value)
+uint32_t BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(EntryArray* array, const QueuedAttach* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     uint32_t index = array->base.AddUninitialized(allocator, array->heap.capacity, sizeof(QueuedAttach));
     if (index != uint32_t(-1)) {
         QueuedAttach* slot = static_cast<QueuedAttach*>(array->heap.data) + index;
         if (slot)
-            *slot = *value;
+            *slot = *aValue;
     }
     return index;
 }
@@ -1572,12 +1572,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(PairEntryArray* array, const QueuedDetach& value)
+uint32_t BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(PairEntryArray* array, const QueuedDetach& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<QueuedDetach*>(array->data) + index) QueuedDetach(value);
+        ::new (static_cast<QueuedDetach*>(array->data) + index) QueuedDetach(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add
@@ -1628,10 +1628,10 @@ struct GridCellArray_QueuedAttachArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void GridCellArray_QueuedAttachArray::Clear(bool freeMemory)
+void GridCellArray_QueuedAttachArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1649,10 +1649,10 @@ struct GridCellArray_QueuedDetachArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void GridCellArray_QueuedDetachArray::Clear(bool freeMemory)
+void GridCellArray_QueuedDetachArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1670,9 +1670,9 @@ struct GridCellArray_QueuedAttachArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void GridCellArray_QueuedAttachArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void GridCellArray_QueuedAttachArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(GridCellArray::QueuedAttach) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(GridCellArray::QueuedAttach) */);
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_MoveItems
 
@@ -1686,9 +1686,9 @@ struct GridCellArray_QueuedDetachArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void GridCellArray_QueuedDetachArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void GridCellArray_QueuedDetachArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(GridCellArray::QueuedDetach) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(GridCellArray::QueuedDetach) */);
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_MoveItems
 
@@ -1709,19 +1709,19 @@ struct EntryArray
 void BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry* entries, uint32_t destination,
     uint32_t source, uint32_t moveCount, uint32_t entrySize);
 
-void EntryArray::BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove(uint32_t first, uint32_t removeCount)
+void EntryArray::BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t* countField = &count;
-    if (removeCount == *countField)
+    if (aiHowMany == *countField)
     {
         if (entries)
             *countField = 0;
     }
     else
     {
-        BSTArrayBase_MoveItems(countField, entries, first, first + removeCount,
-            *countField - first - removeCount, 16);
-        *countField -= removeCount;
+        BSTArrayBase_MoveItems(countField, entries, aiIndex, aiIndex + aiHowMany,
+            *countField - aiIndex - aiHowMany, 16);
+        *countField -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove

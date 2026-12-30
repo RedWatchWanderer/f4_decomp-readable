@@ -16,11 +16,11 @@ struct Entry
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(Entry* arr, int low, int high, Less comp);
 
-void hknpSparseCompactMapUtil_sort(Entry* arr, int size)
+void hknpSparseCompactMapUtil_sort(Entry* entries, int numEntries)
 {
     Less comp = {};
-    if (size > 1)
-        hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(arr, 0, size - 1, comp);
+    if (numEntries > 1)
+        hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(entries, 0, numEntries - 1, comp);
 }
 }   // namespace ns_hknpSparseCompactMapUtil_sort
 
@@ -35,11 +35,11 @@ struct Entry
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(Entry* arr, int low, int high, Less comp);
 
-void hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry(Entry* arr, int size)
+void hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry(Entry* pArr, int iSize)
 {
     Less comp = {};
-    if (size > 1)
-        hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(arr, 0, size - 1, comp);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(pArr, 0, iSize - 1, comp);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry
 

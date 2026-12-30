@@ -372,11 +372,11 @@ public:
 };
 
 // Creates the set's state object for the given context on the calling thread's heap; null when out of memory.
-ConstraintSetState* hclTransitionConstraintSet::createInstanceData(void* context)
+ConstraintSetState* hclTransitionConstraintSet::createInstanceData(void* simClothInstance)
 {
     void* memory = hkMemoryRouter::getInstance().heap->blockAlloc(0x30);
     if (memory) {
-        return hclTransitionConstraintInstanceData_ctor(static_cast<ConstraintSetState*>(memory), context, this);
+        return hclTransitionConstraintInstanceData_ctor(static_cast<ConstraintSetState*>(memory), simClothInstance, this);
     }
     return 0;
 }
@@ -426,10 +426,10 @@ public:
     int value;
 };
 
-void hclTransitionConstraintSet::getBufferUsage(void* target)
+void hclTransitionConstraintSet::getBufferUsage(void* tracker)
 {
     for (int i = 0; i < count; ++i) {
-        hclBufferUsageTracker_flagVertexRead(target, value, entries[i].index, 0);
+        hclBufferUsageTracker_flagVertexRead(tracker, value, entries[i].index, 0);
     }
 }
 }   // namespace ns_hclTransitionConstraintSet_getBufferUsage
@@ -1181,10 +1181,10 @@ struct hkReferencedObject
 
 // Class operator delete: hand the block back to the thread's heap allocator, using the recorded
 // object size when there is one and the size passed by the compiler otherwise.
-void hclTransitionConstraintInstanceData_operator_delete(void* p, size_t requestedSize)
+void hclTransitionConstraintInstanceData_operator_delete(void* p, size_t nbytes)
 {
     const hkReferencedObject* object = static_cast<const hkReferencedObject*>(p);
-    int numBytes = static_cast<int>(requestedSize);
+    int numBytes = static_cast<int>(nbytes);
     if (object->memSizeAndFlags != 0xffff)
         numBytes = object->memSizeAndFlags;
     hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));

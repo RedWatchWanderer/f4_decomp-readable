@@ -5,10 +5,10 @@
 
 // @f4 0x141a7eb90
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal_hkbLuaUser(const __m128* values)
+__m128 hkMath_quadReciprocal_hkbLuaUser(const __m128* r)
 {
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
+    const __m128 estimate = _mm_rcp_ps(*r);
+    const __m128 product = _mm_mul_ps(*r, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
@@ -16,7 +16,7 @@ __m128 hkMath_quadReciprocal_hkbLuaUser(const __m128* values)
 void hkbLuaBase_registerFunction(void*, const char*, void (*)());
 void hkbLuaUser_hklua_hkbGetRagdollBalanceErrorModelSpace();
 
-void hkbLuaUser_openLuaUser(void* apArg1)
+void hkbLuaUser_openLuaUser(void* L)
 {
-    hkbLuaBase_registerFunction(apArg1, "hkbGetRagdollBalanceErrorModelSpace", hkbLuaUser_hklua_hkbGetRagdollBalanceErrorModelSpace);
+    hkbLuaBase_registerFunction(L, "hkbGetRagdollBalanceErrorModelSpace", hkbLuaUser_hklua_hkbGetRagdollBalanceErrorModelSpace);
 }

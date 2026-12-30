@@ -15,12 +15,12 @@
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor
@@ -108,11 +108,11 @@ static inline void InitList(void** field, size_t offset)
 }
 
 // src: PC_PDB_2019 0x14213e020
-Context* Scaleform_Render_ContextImpl_Context_ctor(Context* context, MemoryHeap* heap)
+Context* Scaleform_Render_ContextImpl_Context_ctor(Context* context, MemoryHeap* pheap)
 {
-    context->pHeap = heap;
+    context->pHeap = pheap;
     context->unk10 = context;
-    context->unk18 = heap;
+    context->unk18 = pheap;
     InitSelfList(&context->unk20);
     InitSelfList(&context->unk30);
     context->unk68 = 0;
@@ -189,13 +189,13 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_ContextImpl_ContextLock_vftable[];
 void Scaleform_Lock_ctor(void*, int);
 
-void* Scaleform_Render_ContextImpl_ContextLock_ctor(ContextLock* apArg1, void* apArg2)
+void* Scaleform_Render_ContextImpl_ContextLock_ctor(ContextLock* apArg1, void* context)
 {
     ((Base*)apArg1)->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m8 = 1;
     apArg1->m0 = Scaleform_Render_ContextImpl_ContextLock_vftable;
     Scaleform_Lock_ctor(&apArg1->m10, 0);
-    apArg1->m38 = apArg2;
+    apArg1->m38 = context;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextLock_ctor
@@ -356,9 +356,9 @@ struct Object8
 };
 
 
-Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* apArg2, MemoryHeap* apArg3)
+Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* pcontext, MemoryHeap* pheap)
 {
-    apArg1->m10 = apArg2;
+    apArg1->m10 = pcontext;
     Object2* sub = (Object2*)&apArg1->m18;
     sub->m0 = &apArg1->m18;
     sub->m8 = sub;
@@ -375,11 +375,11 @@ Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* apA
     Object5* sub4 = (Object5*)&apArg1->m90;
     sub4->m0 = (Object8*)&apArg1->m90;
     sub4->m8 = sub4;
-    Object7* result = (Object7*)(apArg3->vf10(0 + 0x38, 0));
+    Object7* result = (Object7*)(pheap->vf10(0 + 0x38, 0));
     Object7* value6;
     if (result != 0)
     {
-        result->m10 = apArg3;
+        result->m10 = pheap;
         result->m18 = 0x2000;
         result->m20 = 0;
         result->m28 = 0;
@@ -1473,17 +1473,17 @@ struct EntryPage
     void AddEntriesToList(ListNode* head);
 };
 
-void EntryPage::AddEntriesToList(ListNode* head)
+void EntryPage::AddEntriesToList(ListNode* plist)
 {
     for (uint32_t group = 0; group < 12; ++group)
     {
         for (uint32_t index = 0; index < 6; ++index)
         {
             ListNode* node = &nodes[group * 6 + index + 1];
-            node->next = head->next;
-            node->prev = head;
-            head->next->prev = node;
-            head->next = node;
+            node->next = plist->next;
+            node->prev = plist;
+            plist->next->prev = node;
+            plist->next = node;
         }
     }
 }
@@ -1561,13 +1561,13 @@ struct SnapshotPage {
     uint64_t unk20;
 };
 
-SnapshotPage* Scaleform_Render_ContextImpl_SnapshotPage_Alloc(MemoryHeap* allocator, void* owner)
+SnapshotPage* Scaleform_Render_ContextImpl_SnapshotPage_Alloc(MemoryHeap* pheap, void* pentryPage)
 {
-    SnapshotPage* node = (SnapshotPage*)allocator->Deallocate(0x268, 0x10, 0);
+    SnapshotPage* node = (SnapshotPage*)pheap->Deallocate(0x268, 0x10, 0);
     if (node == 0)
         return 0;
 
-    node->pEntryPage = owner;
+    node->pEntryPage = pentryPage;
     node->unk00 = 0;
     node->unk08 = 0;
     node->unk18 = 0;
@@ -2285,16 +2285,16 @@ struct EntryTable {
 
 void Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage(EntryTable* owner, HeapRegion* region);
 
-void EntryTable::FreeEntry(Entry* node)
+void EntryTable::FreeEntry(Entry* p)
 {
     Entry* previous = this->head.prev;
     Entry* head = &this->head;
-    node->next = head;
-    node->prev = previous;
-    head->prev->next = node;
-    head->prev = node;
+    p->next = head;
+    p->prev = previous;
+    head->prev->next = p;
+    head->prev = p;
 
-    uintptr_t address = (uintptr_t)node;
+    uintptr_t address = (uintptr_t)p;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
@@ -2862,9 +2862,9 @@ struct Entry
     void* f;
 };
 
-void* Scaleform_List2_GetPrev(Entry* p)
+void* Scaleform_List2_GetPrev(Entry* self)
 {
-    return p->f;
+    return self->f;
 }
 }   // namespace ns_Scaleform_List2_GetPrev
 
@@ -2875,9 +2875,9 @@ struct Entry
     void* f;
 };
 
-void* Scaleform_Render_ContextImpl_EntryListAccessor_GetPrev(Entry* p)
+void* Scaleform_Render_ContextImpl_EntryListAccessor_GetPrev(Entry* self)
 {
-    return p->f;
+    return self->f;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetPrev
 
@@ -3079,13 +3079,13 @@ struct Entry
     void Init(void* apArg2, void* apArg3);
 };
 
-void Entry::Init(void* apArg2, void* apArg3)
+void Entry::Init(void* pnative, void* pchange)
 {
     m8 = (void*)1;
-    m10 = apArg2;
+    m10 = pnative;
     (&m18)[0] = 0;
     m20 = 0;
-    m0 = apArg3;
+    m0 = pchange;
     m30 = 0;
     m28 = 0;
 }
@@ -3661,9 +3661,9 @@ public:
 };
 
 // Whether the given node is the one this list object carries.
-bool List::IsNull(MovieDefRootNode const* pNode) const
+bool List::IsNull(MovieDefRootNode const* p) const
 {
-    return pNode == (this ? reinterpret_cast<MovieDefRootNode const*>(this) - 1 : 0);
+    return p == (this ? reinterpret_cast<MovieDefRootNode const*>(this) - 1 : 0);
 }
 }   // namespace ns_Scaleform_List_IsNull_ContextCaptureNotify
 
@@ -4290,14 +4290,14 @@ struct Context
     RenderNotify nodeA0;
 };
 
-void Scaleform_Render_ContextImpl_RenderNotify_NewCapture(RenderNotify* node, Context* container)
+void Scaleform_Render_ContextImpl_RenderNotify_NewCapture(RenderNotify* node, Context* context)
 {
-    if (container->unk88 != node)
+    if (context->unk88 != node)
     {
-        container->unk88 = node;
+        context->unk88 = node;
 
         RenderNotify* next = node->next;
-        RenderNotify* self = &container->nodeA0;
+        RenderNotify* self = &context->nodeA0;
 
         self->prev = next;
         self->next = (RenderNotify*)&node->next;
@@ -4682,12 +4682,12 @@ struct Object3
 };
 
 
-int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entry* apArg2)
+int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entry* e)
 {
-    apArg2->PNode_pPrev->pNext = apArg2->m30;
-    apArg2->m30->m0 = apArg2->PNode_pPrev;
-    apArg2->m30 = 0;
-    apArg2->PNode_pPrev = 0;
+    e->PNode_pPrev->pNext = e->m30;
+    e->m30->m0 = e->PNode_pPrev;
+    e->m30 = 0;
+    e->PNode_pPrev = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate
@@ -4865,9 +4865,9 @@ public:
 }
 }
 
-void Scaleform::Render::ContextImpl::EntryListAccessor::SetPrev(class Scaleform::Render::ContextImpl::Entry * arg0, class Scaleform::Render::ContextImpl::Entry * arg1)
+void Scaleform::Render::ContextImpl::EntryListAccessor::SetPrev(class Scaleform::Render::ContextImpl::Entry * self, class Scaleform::Render::ContextImpl::Entry * what)
 {
-    *reinterpret_cast<class Scaleform::Render::ContextImpl::Entry **>(const_cast<char*>(reinterpret_cast<const char*>(arg0))) = arg1;
+    *reinterpret_cast<class Scaleform::Render::ContextImpl::Entry **>(const_cast<char*>(reinterpret_cast<const char*>(self))) = what;
 }
 }   // namespace ns_Scaleform_List2_SetPrev
 
@@ -4878,9 +4878,9 @@ struct Entry
     __int64 f;
 };
 
-void Scaleform_Render_ContextImpl_EntryListAccessor_SetPrev(Entry* p, __int64 v)
+void Scaleform_Render_ContextImpl_EntryListAccessor_SetPrev(Entry* self, __int64 what)
 {
-    p->f = v;
+    self->f = what;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_SetPrev
 
@@ -5578,21 +5578,21 @@ struct Object9
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_Render_ContextImpl_Snapshot_AddChangeItem(void*, Entry*, unsigned int);
 Entry* Scaleform_Render_ContextImpl_EntryTable_AllocEntry(void*, void*) throw();
-Entry* Context::createEntryHelper(EntryData* apArg2)
+Entry* Context::createEntryHelper(EntryData* pdata)
 {
-    if (apArg2 == 0)
+    if (pdata == 0)
     {
         return 0;
     }
-    Entry* result = (Entry*)(Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, apArg2));
+    Entry* result = (Entry*)(Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, pdata));
     if (!result)
     {
-        apArg2->vf4();
-        Scaleform_Memory_pGlobalHeap->vf12(apArg2);
+        pdata->vf4();
+        Scaleform_Memory_pGlobalHeap->vf12(pdata);
         return 0;
     }
     (&result->m0)[0] = (Scaleform_Render_ContextImpl_Snapshot_AddChangeItem((mc8), result, 0x80000000));
-    (&result->m10)[0] = apArg2;
+    (&result->m10)[0] = pdata;
     result->m8 = 1;
     result->m18 = 0;
     result->m20 = 0;
@@ -5680,15 +5680,15 @@ struct Context
 
 void Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage(Node** head, Block* block);
 
-void Context::destroyNativeNodes(Node* source)
+void Context::destroyNativeNodes(Node* destroyList)
 {
-    Node* node = source->next;
-    if (node == source)
+    Node* node = destroyList->next;
+    if (node == destroyList)
         return;
 
     Node** head = &links[0];
 
-    while (node != source)
+    while (node != destroyList)
     {
         node->prev->next = node->next;
         node->next->prev = node->prev;
@@ -5709,7 +5709,7 @@ void Context::destroyNativeNodes(Node* source)
         if (--block->refCount == 0)
             Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage(head, block);
 
-        node = source->next;
+        node = destroyList->next;
     }
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_destroyNativeNodes
@@ -5833,15 +5833,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x1421415d0
-void Context::destroySnapshot(Snapshot* snapshot) {
-    if (!snapshot)
+void Context::destroySnapshot(Snapshot* p) {
+    if (!p)
         return;
 
-    for (SnapshotPage* page = snapshot->pages.next; page != &snapshot->pages; page = page->next) {
+    for (SnapshotPage* page = p->pages.next; page != &p->pages; page = page->next) {
         if (page->owner)
             page->owner->snapshot = page;
     }
-    for (ChangePage* page = snapshot->firstChangePage; page; page = page->next) {
+    for (ChangePage* page = p->firstChangePage; page; page = page->next) {
         for (unsigned int index = 0; index < page->count; ++index) {
             const EntryChange& change = page->entries[index];
             Entry* entry = change.entry;
@@ -5849,9 +5849,9 @@ void Context::destroySnapshot(Snapshot* snapshot) {
                 entry->GetSnapshotData()->ReleaseNodes();
         }
     }
-    destroyNativeNodes(snapshot->destroyedEntries);
-    snapshot->~Snapshot();
-    Scaleform_Memory_pGlobalHeap->Free(snapshot);
+    destroyNativeNodes(p->destroyedEntries);
+    p->~Snapshot();
+    Scaleform_Memory_pGlobalHeap->Free(p);
 }
 }
 }
@@ -6049,9 +6049,9 @@ struct GrowableArray {
 
 extern Object1478a0* Scaleform_Memory_pGlobalHeap;
 
-bool Scaleform_Render_DepthUpdateArrayPOD_grow(GrowableArray* array, uint32_t count)
+bool Scaleform_Render_DepthUpdateArrayPOD_grow(GrowableArray* array, uint32_t depth)
 {
-    uint32_t aligned = (count + 0x1f) & ~0x1fu;
+    uint32_t aligned = (depth + 0x1f) & ~0x1fu;
     void** newData = array->allocator->unk50((uint64_t)aligned * 8, 0);
     if (!newData)
         return false;
@@ -6067,7 +6067,7 @@ bool Scaleform_Render_DepthUpdateArrayPOD_grow(GrowableArray* array, uint32_t co
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(oldData);
 
     array->data = newData;
-    array->size = count;
+    array->size = depth;
     return true;
 }
 }   // namespace ns_Scaleform_Render_DepthUpdateArrayPOD_grow
@@ -6489,14 +6489,14 @@ inline void Context::clearRTHandle(Entry* entry) {
 }
 
 // src: PC_PDB_2019 0x142141d20
-void Context::nextCapture_NotifyChanges(Snapshot* displaySnapshot, RenderNotify* pnotify) {
-    if (!displaySnapshot)
+void Context::nextCapture_NotifyChanges(Snapshot* displaySnaphot, RenderNotify* pnotify) {
+    if (!displaySnaphot)
         return;
 
-    pnotify->EntryChanges(*this, displaySnapshot->Changes, displaySnapshot->ForceUpdateImagesFlag);
-    Entry* entry = displaySnapshot->DestroyedNodes.GetFirst();
-    displaySnapshot->ForceUpdateImagesFlag = false;
-    List2<Entry, EntryListAccessor>& destroyedNodes = displaySnapshot->DestroyedNodes;
+    pnotify->EntryChanges(*this, displaySnaphot->Changes, displaySnaphot->ForceUpdateImagesFlag);
+    Entry* entry = displaySnaphot->DestroyedNodes.GetFirst();
+    displaySnaphot->ForceUpdateImagesFlag = false;
+    List2<Entry, EntryListAccessor>& destroyedNodes = displaySnaphot->DestroyedNodes;
     if (!destroyedNodes.IsNull(entry)) {
         do {
             pnotify->EntryDestroy(entry);
@@ -6504,7 +6504,7 @@ void Context::nextCapture_NotifyChanges(Snapshot* displaySnapshot, RenderNotify*
             entry = destroyedNodes.GetNext(entry);
         } while (!destroyedNodes.IsNull(entry));
 
-        Entry* handleEntry = displaySnapshot->DestroyedNodes.GetFirst();
+        Entry* handleEntry = displaySnaphot->DestroyedNodes.GetFirst();
         Lock::Locker locker(&pCaptureLock->CaptureLock);
         do {
             if (handleEntry->HasRTHandle())

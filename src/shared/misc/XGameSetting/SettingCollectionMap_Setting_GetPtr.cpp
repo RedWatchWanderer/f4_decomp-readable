@@ -37,11 +37,11 @@ inline void SearchSettingTree(const uint8_t* apTree, const BSFixedString& arKey,
 
 // src: PC_PDB_2019 0x140254ff0
 template <class T>
-T* SettingCollectionMap<T>::GetPtr(const char* key)
+T* SettingCollectionMap<T>::GetPtr(const char* apID)
 {
-    T* pValue = 0;
-    SearchSettingTree(Settings, BSFixedString(key), pValue);
-    return pValue;
+    T* ps = 0;
+    SearchSettingTree(Settings, BSFixedString(apID), ps);
+    return ps;
 }
 
 template Setting* SettingCollectionMap<Setting>::GetPtr(const char* key);

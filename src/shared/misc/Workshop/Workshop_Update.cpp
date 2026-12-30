@@ -2411,15 +2411,15 @@ void Workshop::Update(const ContextData& arContext)
     ProcessExitWorkshop(arContext, bForce);
     return;
   }
-  NiPointer<TESObjectREFR> spworkshopRef;
-  RefHandleInterface::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshopRef);
+  NiPointer<TESObjectREFR> spworkshop;
+  RefHandleInterface::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
 
   if (Workshop_BuildTimer > 0.0f)
     Workshop_BuildTimer -= appTimer_fDelta;
   if (Workshop_BuildTimer < 0.0f)
     Workshop_BuildTimer = 0.0f;
 
-  CheckPlayerPosition(spworkshopRef);
+  CheckPlayerPosition(spworkshop);
   if (static_cast<int>(pPlayer->nWeaponState) >= 3)
     DrawPlayerWeapon(pPlayer, false);
 
@@ -2427,9 +2427,9 @@ void Workshop::Update(const ContextData& arContext)
   DropUnsupportedItems(arContext);
   ProcessExpandActiveEdit(arContext);
 
-  NiPointer<TESObjectREFR> spworkshop;
-  RefHandleInterface::GetSmartPointer(Workshop_hPlacementItem, spworkshop);
-  const bool bIsSpline = spworkshop && spworkshop->IsSpline();
+  NiPointer<TESObjectREFR> spworkshopRef;
+  RefHandleInterface::GetSmartPointer(Workshop_hPlacementItem, spworkshopRef);
+  const bool bIsSpline = spworkshopRef && spworkshopRef->IsSpline();
 
   ObjectRefHandle hcurrentWorkshopEdit =
     ((Workshop_hPlacementItem != ObjectRefHandle::hNull && Workshop_bActiveEdit) || !Workshop_bEditMode)
@@ -2520,9 +2520,9 @@ void Workshop::Update(const ContextData& arContext)
     CenterPlacementItem(arContext, workshopItemLoc, fworkshopZRot, Workshop_fItemZRotDelta);
 
     if (!bIsSpline && p3D) {
-      spworkshop->RegisterWithPrecomputedVisibility();
-      if (spworkshop->IsInGameFormFlagSet(4))
-        spworkshop->StoreRefAttachNodeInitialPosition();
+      spworkshopRef->RegisterWithPrecomputedVisibility();
+      if (spworkshopRef->IsInGameFormFlagSet(4))
+        spworkshopRef->StoreRefAttachNodeInitialPosition();
     }
 
     NiPoint3 groundReferenceLoc = workshopItemLoc - expandedOffset;
@@ -2563,18 +2563,18 @@ void Workshop::Update(const ContextData& arContext)
     BodyIdArena ignoreBodiesA;
 
     if (Workshop_CurrentPlacementItemData.HasBodies()) {
-      NiPoint3 workshopItemEuler;
-      workshopItemEuler.x = spworkshopItem->GetAngle().x;
-      workshopItemEuler.y = spworkshopItem->GetAngle().y;
-      workshopItemEuler.z = fworkshopZRot;
+      NiPoint3 workshopItemRot;
+      workshopItemRot.x = spworkshopItem->GetAngle().x;
+      workshopItemRot.y = spworkshopItem->GetAngle().y;
+      workshopItemRot.z = fworkshopZRot;
 
       if (!Workshop_MultiSelect && !BSTArrEmpty(Workshop_CurrentPlacementItemData.SnapPointsA) && BSTArrSize(Workshop_CurrentPlacementItemData.SnapPointsA) < uWorkshopSnapTargetOnlyThreshold_uValue_str) {
         if (Workshop_CurrentPlacementItemData.ForwardCast) {
-          NiPoint3 workshopItemRot(spworkshopItem->GetAngle().x, spworkshopItem->GetAngle().y, fworkshopZRot);
+          NiPoint3 workshopItemEuler(spworkshopItem->GetAngle().x, spworkshopItem->GetAngle().y, fworkshopZRot);
           hkVector4f castVector = BuildCastVector(arContext.LookDir);
-          bClamped = CastSelection(arContext, Workshop_CurrentPlacementItemData, groundInfo, castVector, groundReferenceLoc, workshopItemRot, ignoreIntersectRefsA, ignoreBodiesA);
+          bClamped = CastSelection(arContext, Workshop_CurrentPlacementItemData, groundInfo, castVector, groundReferenceLoc, workshopItemEuler, ignoreIntersectRefsA, ignoreBodiesA);
           if (bClamped) {
-            fworkshopZRot = workshopItemRot.z + Workshop_CurrentPlacementItemData.ForwardCastZRot;
+            fworkshopZRot = workshopItemEuler.z + Workshop_CurrentPlacementItemData.ForwardCastZRot;
             ignoreIntersectRefsA.ForEach([&](TESObjectREFR* apRef) -> int {
               pforwardSettledRef = apRef;
               return pforwardSettledRef == nullptr ? 1 : 0;
@@ -2604,11 +2604,11 @@ void Workshop::Update(const ContextData& arContext)
             SnapPtr& snap = *&snapRaw;
             NiPoint3 pt = itemTransform * snap.pPtr->vPosition;
             if (PointInFrustum(pt, Main_WorldRootCamera(), Workshop_fPointInFrustumRadius.Float())) {
-              NiTransform magPointTransf;
-              magPointTransf = NiTransform_IDENTITY;
-              magPointTransf.m_Translate = pt;
+              NiTransform ksnapPointTransform;
+              ksnapPointTransform = NiTransform_IDENTITY;
+              ksnapPointTransform.m_Translate = pt;
               hkTransformf kqueryTransformHK;
-              ConvertNiToHkTransform(magPointTransf, kqueryTransformHK);
+              ConvertNiToHkTransform(ksnapPointTransform, kqueryTransformHK);
               collector.SetParentConnectPoint(snap);
 
               hknpClosestPointsQuery query(reinterpret_cast<const hknpShape*>(shapeBuffer), 0.0f);
@@ -2629,10 +2629,10 @@ void Workshop::Update(const ContextData& arContext)
           if (Workshop_CurrentSnapCandidate > totalSnaps)
             Workshop_CurrentSnapCandidate = 0;
 
-          NiTransform ksnapPointTransform;
+          NiTransform magPointTransf;
           SnapPtr closestItemPoint;
 
-          if (collector.getClosestSnapPointTransf(ksnapPointTransform, closestItemPoint, Workshop_CurrentSnapCandidate)) {
+          if (collector.getClosestSnapPointTransf(magPointTransf, closestItemPoint, Workshop_CurrentSnapCandidate)) {
             const SnapPointEntry* pSnapEntry = collector.GetSnapEntry(Workshop_CurrentSnapCandidate);
             ObjectRefHandle snappedHandleCopy = pSnapEntry ? pSnapEntry->hRef : ObjectRefHandle::hNull;
             NiPointer<TESObjectREFR> spsnappedRef;
@@ -2651,7 +2651,7 @@ void Workshop::Update(const ContextData& arContext)
               NiMatrix3 itemRotInv;
               itemTransfWS.m_Rotate.Inverse(itemRotInv);
               NiMatrix3 diffRot;
-              diffRot = itemRotInv * ksnapPointTransform.m_Rotate;
+              diffRot = itemRotInv * magPointTransf.m_Rotate;
 
               NiPoint3 eulerDiff;
               diffRot.ToEulerAnglesZXY(eulerDiff.z, eulerDiff.x, eulerDiff.y);
@@ -2662,7 +2662,7 @@ void Workshop::Update(const ContextData& arContext)
               float newZRot = eulerDiff.z - DEG_180_Workshop + fworkshopZRot;
               itemTransfNew.m_Rotate.FromEulerAnglesZXY(newZRot, 0.0f, 0.0f);
 
-              const NiPoint3 newLoc = ksnapPointTransform.m_Translate - itemTransfNew * vPos + groundReferenceLoc;
+              const NiPoint3 newLoc = magPointTransf.m_Translate - itemTransfNew * vPos + groundReferenceLoc;
               itemTransfNew.m_Translate = newLoc;
 
               SnapPtr spsnappedPoint;
@@ -2788,20 +2788,20 @@ void Workshop::Update(const ContextData& arContext)
         Workshop_CurrentSnapCandidate = 0;
         Workshop_SnapCandidateCount = 0;
         if (bWorkshopEnableGridBasedSnapping.uValue.b) {
-          TESObjectREFR* pMagRef = FindMagRefr(*spworkshopItem, workshopItemLoc, workshopItemEuler, arContext);
+          TESObjectREFR* pMagRef = FindMagRefr(*spworkshopItem, workshopItemLoc, workshopItemRot, arContext);
           if (pMagRef) {
             NiTransform magTransf;
             pMagRef->GetTransform(magTransf);
             workshopItemLoc = origLoc;
-            workshopItemEuler.z = arContext.fZAngle + Workshop_fItemZRotation;
-            SnapToTransform(magTransf, workshopItemLoc, workshopItemEuler, true);
+            workshopItemRot.z = arContext.fZAngle + Workshop_fItemZRotation;
+            SnapToTransform(magTransf, workshopItemLoc, workshopItemRot, true);
             NiMatrix3 rotMat;
-            rotMat.FromEulerAnglesZXY(workshopItemEuler.z, 0.0f, 0.0f);
+            rotMat.FromEulerAnglesZXY(workshopItemRot.z, 0.0f, 0.0f);
             NiPoint3 offsetRot = rotMat * Workshop_ItemBoundOffset;
             workshopItemLoc.x -= offsetRot.x;
             workshopItemLoc.y -= offsetRot.y;
-            CenterPlacementItem(arContext, workshopItemLoc, workshopItemEuler.z, 0.0f);
-            fworkshopZRot = workshopItemEuler.z;
+            CenterPlacementItem(arContext, workshopItemLoc, workshopItemRot.z, 0.0f);
+            fworkshopZRot = workshopItemRot.z;
             bSnapped = true;
           }
         }
@@ -2825,7 +2825,7 @@ void Workshop::Update(const ContextData& arContext)
       if (Workshop_CurrentPlacementItemData.HasBodies() && !bSnapped && !bSnappedAny) {
         groundInfo.CorrectZLocation(Workshop_CurrentPlacementItemData, groundReferenceLoc.z);
         if (Workshop_CurrentPlacementItemData.SinkDepth == 0.0f || !groundInfo.GetSinkValid()) {
-          NiPoint3 workshopItemRot(spworkshopItem->GetAngle().x, spworkshopItem->GetAngle().y, fworkshopZRot);
+          NiPoint3 workshopItemEuler(spworkshopItem->GetAngle().x, spworkshopItem->GetAngle().y, fworkshopZRot);
           if (!Workshop_CurrentPlacementItemData.IsClampUp() && !Workshop_CurrentPlacementItemData.ForwardCast) {
             if (!Workshop_bAdjustMode) {
               bClamped = groundInfo.ClampToGround(Workshop_CurrentPlacementItemData, groundReferenceLoc, false);
@@ -2843,16 +2843,16 @@ void Workshop::Update(const ContextData& arContext)
               up.m_quad = _mm_load_ps(reinterpret_cast<const float*>(&xmm_000000003f8000000000000000000000));
               castVector.m_quad = DirectX::XMVectorMultiply(up.m_quad, DirectX::XMVectorReplicate(Workshop_fDropModeCastDist.Float()));
             }
-            bClamped = CastSelection(arContext, Workshop_CurrentPlacementItemData, groundInfo, castVector, workshopItemLoc, workshopItemRot, ignoreIntersectRefsA, ignoreBodiesA);
+            bClamped = CastSelection(arContext, Workshop_CurrentPlacementItemData, groundInfo, castVector, workshopItemLoc, workshopItemEuler, ignoreIntersectRefsA, ignoreBodiesA);
             if (bClamped) {
               TESObjectREFR** ppForwardSettled = &pforwardSettledRef;
               BSTObjectArena_ForEach_lambda_93215e38(&ignoreIntersectRefsA, &ppForwardSettled);
             }
           }
           if (Workshop_CurrentPlacementItemData.ForwardCast) {
-            fworkshopZRot = workshopItemRot.z + Workshop_CurrentPlacementItemData.ForwardCastZRot;
-            spworkshopItem->SetAngleOnReferenceX(workshopItemRot.x);
-            spworkshopItem->SetAngleOnReferenceY(workshopItemRot.y);
+            fworkshopZRot = workshopItemEuler.z + Workshop_CurrentPlacementItemData.ForwardCastZRot;
+            spworkshopItem->SetAngleOnReferenceX(workshopItemEuler.x);
+            spworkshopItem->SetAngleOnReferenceY(workshopItemEuler.y);
           }
         }
       }
@@ -2876,33 +2876,33 @@ void Workshop::Update(const ContextData& arContext)
           Workshop_bAllAttachedSplinesValid = true;
         } else {
           Workshop_bAllAttachedSplinesValid = UpdateAttachedSplines(arContext, spworkshopItem);
-          if (spworkshopRef) {
-            BSExtraData* pExtra = spworkshopRef->GetExtraData(0xbf);
+          if (spworkshop) {
+            BSExtraData* pExtra = spworkshop->GetExtraData(0xbf);
             if (pExtra)
               PowerUtils::UpdateMovingWirelessItem(*spworkshopItem, *static_cast<Workshop::ExtraData*>(pExtra));
           }
         }
-        if (spworkshop && spworkshopRef)
-          UpdateMovingStackedItems(*spworkshopRef, workshopItemLoc, fworkshopZRot);
+        if (spworkshopRef && spworkshop)
+          UpdateMovingStackedItems(*spworkshop, workshopItemLoc, fworkshopZRot);
       }
     } else {
       if (Workshop_hCurrentPowerConnection != ObjectRefHandle::hNull && Workshop_hCurrentPowerConnection != Workshop_hFirstPowerConnection &&
         !SplineUtils::HasSplineBetweenReferences(Workshop_hCurrentPowerConnection, Workshop_hFirstPowerConnection, Workshop_CurrentPowerConnectionType)) {
-        NiPointer<TESObjectREFR> spendPoint;
-        RefHandleInterface::GetSmartPointer(Workshop_hCurrentPowerConnection, spendPoint);
-        if (spendPoint)
-          SplineUtils::GetSplineSnapPointLocation(*spendPoint, Workshop_CurrentPowerConnectionType, workshopItemLoc);
+        NiPointer<TESObjectREFR> spselectedPower;
+        RefHandleInterface::GetSmartPointer(Workshop_hCurrentPowerConnection, spselectedPower);
+        if (spselectedPower)
+          SplineUtils::GetSplineSnapPointLocation(*spselectedPower, Workshop_CurrentPowerConnectionType, workshopItemLoc);
         PowerUtils::EnableSparks(false, arContext);
       } else if (Workshop_hLastPlacedSplineMarker != ObjectRefHandle::hNull) {
-        NiPointer<TESObjectREFR> spselectedPower;
-        RefHandleInterface::GetSmartPointer(Workshop_hFirstPowerConnection, spselectedPower);
-        if (spselectedPower && IsPowered(*spselectedPower)) {
+        NiPointer<TESObjectREFR> spfirstConnection;
+        RefHandleInterface::GetSmartPointer(Workshop_hFirstPowerConnection, spfirstConnection);
+        if (spfirstConnection && IsPowered(*spfirstConnection)) {
           PowerUtils::EnableSparks(true, arContext);
-          NiPointer<TESObjectREFR> spfirstConnection;
-          RefHandleInterface::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spfirstConnection);
-          if (spfirstConnection) {
+          NiPointer<TESObjectREFR> spendPoint;
+          RefHandleInterface::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spendPoint);
+          if (spendPoint) {
             NiPoint3 wireDirWS;
-            wireDirWS = workshopItemLoc - spfirstConnection->GetLocation();
+            wireDirWS = workshopItemLoc - spendPoint->GetLocation();
             wireDirWS.Unitize();
             if (wireDirWS.x != 0.0f || wireDirWS.y != 0.0f)
               PowerUtils::SyncSparks(workshopItemLoc, wireDirWS.GetZAngleFromVector());
@@ -2910,11 +2910,11 @@ void Workshop::Update(const ContextData& arContext)
         }
       }
 
-      NiPointer<TESObjectREFR> spfirstConnection;
-      RefHandleInterface::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spfirstConnection);
-      if (spfirstConnection) {
+      NiPointer<TESObjectREFR> spendPoint;
+      RefHandleInterface::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spendPoint);
+      if (spendPoint) {
         NiPoint3 endPos;
-        SplineUtils::GetSplineSnapPointLocation(*spfirstConnection, Workshop_LastPlacedSplineConnectionType, endPos);
+        SplineUtils::GetSplineSnapPointLocation(*spendPoint, Workshop_LastPlacedSplineConnectionType, endPos);
         // Q14: the midpoint is summed component by component
         NiPoint3 splineLoc = NiPoint3(endPos.x + workshopItemLoc.x, endPos.y + workshopItemLoc.y, endPos.z + workshopItemLoc.z) * 0.5f;
         spworkshopItem->SetLocationOnReference(splineLoc);
@@ -3060,11 +3060,11 @@ void Workshop::Update(const ContextData& arContext)
         }
       }
     } else if (bIsSpline) {
-      NiPointer<TESObjectREFR> spfirst;
-      RefHandleInterface::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spfirst);
       NiPointer<TESObjectREFR> splast;
-      RefHandleInterface::GetSmartPointer(Workshop_hFirstPowerConnection, splast);
-      Workshop_bSplineIntersecting = CheckSplineIntersections(arContext, *spworkshop, spfirst, splast);
+      RefHandleInterface::GetSmartPointer(Workshop_hLastPlacedSplineMarker, splast);
+      NiPointer<TESObjectREFR> spfirst;
+      RefHandleInterface::GetSmartPointer(Workshop_hFirstPowerConnection, spfirst);
+      Workshop_bSplineIntersecting = CheckSplineIntersections(arContext, *spworkshopRef, splast, spfirst);
       if (!IsSplineValid(spworkshopItem) && Workshop_InternalPlacementStatus != 2) {
         VatsEffectControl::Disable(true);
         SetVATShaderColor(3);
@@ -3084,7 +3084,7 @@ void Workshop::Update(const ContextData& arContext)
     }
   }
 
-  RunBedChecks(spworkshopRef);
+  RunBedChecks(spworkshop);
   Workshop_bRotateOutsideUpdate = false;
   unsigned char ucCurStatus = Workshop_InternalPlacementStatus;
   if (ucCurStatus != Workshop_ExternalPlacementStatus) {

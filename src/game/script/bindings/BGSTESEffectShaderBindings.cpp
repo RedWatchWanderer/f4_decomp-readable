@@ -146,16 +146,16 @@ public:
 extern const char str_Cannot_stop_an_effect_shader_on_a_None_o[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_FinishShaderEffect(void* a, void* b);
-void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t id, void* unused, void* object)
+void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t auiStackID, void* apSelf, void* arg1)
 {
-    if (object)
+    if (arg1)
     {
-        ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, object);
+        ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1);
         return;
     }
     {
     BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Cannot_stop_an_effect_shader_on_a_None_o);
-    Log(&msg, id, 2);
+    Log(&msg, auiStackID, 2);
     BSFixedString_dtor(&msg.text);
     BSScript_ICachedErrorMessage_dtor(&msg);
     }
@@ -178,10 +178,10 @@ namespace ns_BGSTESEffectShaderBindings_lambda_7ca04166_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESEffectShaderBindings_lambda_7ca04166_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESEffectShaderBindings_lambda_7ca04166_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESEffectShaderBindings_lambda_7ca04166_operator_call
@@ -191,10 +191,10 @@ namespace ns_BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call
@@ -249,10 +249,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* table, StoreEntry* e
 // shared classes, then re-checks the word before reporting success.
 // src: reasoned name (the kind check and the store lookup are shared by the
 // whole family of functors around this block).
-bool BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl(StoreEntry** slot)
+bool BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl(StoreEntry** aHandle)
 {
     EntryStore* store = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    StoreEntry* entry = *slot;
+    StoreEntry* entry = *aHandle;
 
     switch (entry->kind & 0x70000000u) {
     case 0x10000000u:
@@ -274,9 +274,9 @@ namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call(void*, void** handle)
+bool BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call
@@ -286,9 +286,9 @@ namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl(void* entry)
+bool BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl
@@ -350,12 +350,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void* object);
 
 // src: reasoned name (unpacks one argument, calls the native function pointer, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* object, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(stack, vm);
+    void* argument = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(arSelf, apVM);
     if (argument)
-        function(vm, stackID, argument, object);
+        apStub(apVM, auiStackID, argument, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -367,12 +367,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* object, void
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -452,17 +452,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(ItemSource* source, ItemCallback callback, void* extra, float secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(ItemSource* arSelf, ItemCallback apStub, void* p1, float p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra, secondExtra);
+        apStub(apVM, auiStackID, item, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader
@@ -655,12 +655,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESEffectShader, void, TESObjectREFR*>::MarshallAndDispatch(
@@ -735,16 +735,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESEffectShader, void, TESObjectREFR*, float>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESObjectREFR* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    float arg2 = 1 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESEffectShader
 
@@ -765,11 +765,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x58, BSScript_Object_GetHandle(sub))) {
             return true;
         }

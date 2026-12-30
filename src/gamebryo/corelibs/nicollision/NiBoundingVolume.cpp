@@ -111,10 +111,10 @@ public:
     void SaveBinary(NiStream& stream);
 };
 
-void NiBoundingVolume::SaveBinary(NiStream& stream)
+void NiBoundingVolume::SaveBinary(NiStream& kStream)
 {
     uint32_t type = unknownVirtual018();
-    stream.ostr->Write(&type, sizeof(type));
+    kStream.ostr->Write(&type, sizeof(type));
 }
 }   // namespace ns_NiBoundingVolume_SaveBinary
 
@@ -211,9 +211,9 @@ public:
 typedef bool (*TriIntersection)(float time, const NiBoundingVolume& volume, const NiPoint3& velocity, const NiPoint3& first, const NiPoint3& second, const NiPoint3& third, const NiPoint3& triangleVelocity, float& hitTime, NiPoint3& point, bool calcNormals, NiPoint3& normal, NiPoint3& triangleNormal);
 extern TriIntersection* NiBoundingVolume_ms_pfnTriFindFuncTable;
 
-bool NiBoundingVolume::FindTriIntersect(float time, const NiBoundingVolume& volume, const NiPoint3& velocity, const NiPoint3& first, const NiPoint3& second, const NiPoint3& third, const NiPoint3& triangleVelocity, float& hitTime, NiPoint3& point, bool calcNormals, NiPoint3& normal, NiPoint3& triangleNormal) {
-    TriIntersection intersect = NiBoundingVolume_ms_pfnTriFindFuncTable[volume.GetType()];
-    return intersect(time, volume, velocity, first, second, third, triangleVelocity, hitTime, point, calcNormals, normal, triangleNormal);
+bool NiBoundingVolume::FindTriIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kVel0, const NiPoint3& kVert0, const NiPoint3& kVert1, const NiPoint3& kVert2, const NiPoint3& kVel1, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1) {
+    TriIntersection intersect = NiBoundingVolume_ms_pfnTriFindFuncTable[kBV0.GetType()];
+    return intersect(fTime, kBV0, kVel0, kVert0, kVert1, kVert2, kVel1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1);
 }
 }   // namespace ns_NiBoundingVolume_FindTriIntersect
 
@@ -273,9 +273,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_int(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_int(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_int
 

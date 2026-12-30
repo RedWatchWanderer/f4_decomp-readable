@@ -31,10 +31,10 @@ void NiPoint3_LoadBinary(NiSegment* owner, Arg* arg);
 void NiPoint3_LoadBinary(NiPoint3* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void NiSegment::NiSegment_LoadBinary(Arg* arg)
+void NiSegment::NiSegment_LoadBinary(Arg* kStream)
 {
-    NiPoint3_LoadBinary(this, arg);
-    NiPoint3_LoadBinary(&m_kDirection, arg);
+    NiPoint3_LoadBinary(this, kStream);
+    NiPoint3_LoadBinary(&m_kDirection, kStream);
 }
 }   // namespace ns_NiSegment_LoadBinary
 
@@ -55,9 +55,9 @@ void NiPoint3_SaveBinary(NiSegment* owner, Arg* arg);
 void NiPoint3_SaveBinary(NiPoint3* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void NiSegment::NiSegment_SaveBinary(Arg* arg)
+void NiSegment::NiSegment_SaveBinary(Arg* kStream)
 {
-    NiPoint3_SaveBinary(this, arg);
-    NiPoint3_SaveBinary(&m_kDirection, arg);
+    NiPoint3_SaveBinary(this, kStream);
+    NiPoint3_SaveBinary(&m_kDirection, kStream);
 }
 }   // namespace ns_NiSegment_SaveBinary

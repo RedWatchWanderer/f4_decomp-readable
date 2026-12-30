@@ -82,7 +82,7 @@ struct ContextSave_NiPSysMeshEmitter_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProcess& cloning)
+NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysMeshEmitter_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -93,7 +93,7 @@ NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProces
 		clone = NiPSysMeshEmitter_ctor(memory);
 	else
 		clone = 0;
-	NiPSysEmitter_CopyMembers(self, clone, &cloning);
+	NiPSysEmitter_CopyMembers(self, clone, &kCloning);
 	NiTArray_SetSize_BSTriShape(&clone->meshes, self->meshes.freeIndex);
 	clone->initVelocityType = self->initVelocityType;
 	clone->emissionType = self->emissionType;
@@ -170,13 +170,13 @@ struct NiPSysMeshEmitter
 void NiPSysEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream* stream);
 void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiPSysMeshEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream& stream)
+void NiPSysMeshEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream& kStream)
 {
-	NiPSysEmitter_LoadBinary(self, &stream);
-	NiStream_ReadMultipleLinkIDs(&stream);
-	StreamRead(&stream, &self->velocityType, 4);
-	StreamRead(&stream, &self->emissionType, 4);
-	NiPoint3_LoadBinary(&self->emissionAxis, &stream);
+	NiPSysEmitter_LoadBinary(self, &kStream);
+	NiStream_ReadMultipleLinkIDs(&kStream);
+	StreamRead(&kStream, &self->velocityType, 4);
+	StreamRead(&kStream, &self->emissionType, 4);
+	NiPoint3_LoadBinary(&self->emissionAxis, &kStream);
 }
 }   // namespace ns_NiPSysMeshEmitter_LoadBinary
 
@@ -260,16 +260,16 @@ struct NiPSysMeshEmitter {
 };
 
 // Saves the holder to the stream.
-void NiPSysMeshEmitter::NiPSysMeshEmitter_SaveBinary(NiStream& stream) {
-    NiPSysEmitter_SaveBinary(&stream);
-    uint32_t count = m_kGeomEmitterArray_m_usSize;
-    WriteValue(&stream, &count);
-    for (uint32_t i = 0; i < count; ++i) {
-        stream.SaveLinkID(m_kGeomEmitterArray_m_pBase[i]);
+void NiPSysMeshEmitter::NiPSysMeshEmitter_SaveBinary(NiStream& kStream) {
+    NiPSysEmitter_SaveBinary(&kStream);
+    uint32_t uiGeomEmittersSize = m_kGeomEmitterArray_m_usSize;
+    WriteValue(&kStream, &uiGeomEmittersSize);
+    for (uint32_t i = 0; i < uiGeomEmittersSize; ++i) {
+        kStream.SaveLinkID(m_kGeomEmitterArray_m_pBase[i]);
     }
-    WriteValue(&stream, &m_eInitVelocityType);
-    WriteValue(&stream, &m_eEmissionType);
-    bound.NiPoint3_SaveBinary(&stream);
+    WriteValue(&kStream, &m_eInitVelocityType);
+    WriteValue(&kStream, &m_eEmissionType);
+    bound.NiPoint3_SaveBinary(&kStream);
 }
 }   // namespace ns_NiPSysMeshEmitter_SaveBinary
 
@@ -463,7 +463,7 @@ public:
 
 uint32_t WeightedRandom_BinarySearch(void* source, uint32_t count);
 
-void NiPSysMeshEmitter::NiPSysMeshEmitter_ComputeInitialPositionAndVelocity(void* a, void* b)
+void NiPSysMeshEmitter::NiPSysMeshEmitter_ComputeInitialPositionAndVelocity(void* kPosition, void* kVelocity)
 {
     uint32_t count = meshCount;
     if (count)
@@ -485,16 +485,16 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_ComputeInitialPositionAndVelocity(void
                 case 1:
                 case 3:
                     if (data)
-                        NiPSysMeshEmitter_EmitFromSkinnedFace(mesh, &slots[index], a, b);
+                        NiPSysMeshEmitter_EmitFromSkinnedFace(mesh, &slots[index], kPosition, kVelocity);
                     else
-                        NiPSysMeshEmitter_EmitFromFace(mesh, &slots[index], a, b);
+                        NiPSysMeshEmitter_EmitFromFace(mesh, &slots[index], kPosition, kVelocity);
                     break;
                 case 2:
                 case 4:
                     break;
                 default:
                     if (data)
-                        NiPSysMeshEmitter_EmitFromSkinnedVertex(mesh, a, b);
+                        NiPSysMeshEmitter_EmitFromSkinnedVertex(mesh, kPosition, kVelocity);
                     break;
                 }
             }
@@ -680,24 +680,24 @@ extern "C" float BSRandom_Float0To1();
 
 // Locates a generated value within a sorted array of floats, returning the
 // index of a match or the position at which the value belongs.
-int WeightedRandom_BinarySearch(float* values, int count)
+int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
 {
-    if (count == 1)
+    if (auiCount == 1)
         return 0;
 
     float value = BSRandom_Float0To1();
     int low = 0;
-    int high = count - 1;
+    int high = auiCount - 1;
     if (high < 0)
         return 0;
 
     while (low <= high)
     {
         int mid = low + (high - low) / 2;
-        float x = values[mid];
+        float x = apCDF[mid];
 
         // A gap immediately before this element fixes the insertion point.
-        if (x > value && (mid == 0 || value > values[mid - 1]))
+        if (x > value && (mid == 0 || value > apCDF[mid - 1]))
             return mid;
 
         if (!(x >= value))
@@ -735,9 +735,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -774,10 +774,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -791,10 +791,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
 
@@ -812,10 +812,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -833,10 +833,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType
 
@@ -848,9 +848,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* object, void* context)
+void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -864,9 +864,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* object, void* context)
+void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -910,15 +910,15 @@ extern const void* const NiTArray_vftable_BSTriShape[];
 void* NiTNewInterface_NiPointer_BSTriShape_Allocate(size_t count);
 
 // src: RTTI: constructor of NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>(maxSize, growBy)
-NiTArray_NiPointer_BSTriShape* ConstructNiTArray_NiPointer_BSTriShape(NiTArray_NiPointer_BSTriShape* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_NiPointer_BSTriShape* ConstructNiTArray_NiPointer_BSTriShape(NiTArray_NiPointer_BSTriShape* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_BSTriShape;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiTNewInterface_NiPointer_BSTriShape_Allocate(maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiTNewInterface_NiPointer_BSTriShape_Allocate(uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -944,15 +944,15 @@ extern const void* const NiTArray_vftable_NiGeometry[];
 void* NiTNewInterface_NiPointer_NiGeometry_Allocate(size_t count);
 
 // src: RTTI: constructor of NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>(maxSize, growBy)
-NiTArray_NiPointer_NiGeometry* ConstructNiTArray_NiPointer_NiGeometry(NiTArray_NiPointer_NiGeometry* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_NiPointer_NiGeometry* ConstructNiTArray_NiPointer_NiGeometry(NiTArray_NiPointer_NiGeometry* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiGeometry;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiTNewInterface_NiPointer_NiGeometry_Allocate(maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiTNewInterface_NiPointer_NiGeometry_Allocate(uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -1006,7 +1006,7 @@ namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor {
 struct NiTArray_NiGeometry { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_vftable_NiGeometry[]; extern const void* const NiTObjectArray_NiPointer_NiGeometry_vftable[];
 void* NiTNewInterface_NiPointer_NiGeometry_Allocate(size_t count);
-NiTArray_NiGeometry* ConstructNiTObjectArray_NiPointer_NiGeometry(NiTArray_NiGeometry* a, uint16_t maxSize, uint16_t growBy) { a->vtable = NiTArray_vftable_NiGeometry; a->m_usMaxSize = maxSize; a->m_usGrowBy = growBy; a->m_usSize = 0; a->m_usESize = 0; if (maxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiGeometry_Allocate(maxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiGeometry_vftable; return a; }
+NiTArray_NiGeometry* ConstructNiTObjectArray_NiPointer_NiGeometry(NiTArray_NiGeometry* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_vftable_NiGeometry; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiGeometry_Allocate(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiGeometry_vftable; return a; }
 }   // namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor
 
 // @f4 0x141c5b1b0
@@ -1158,12 +1158,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void NiPSysMeshEmitter_operator_delete(void* block)
+void NiPSysMeshEmitter_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_NiPSysMeshEmitter_operator_delete
 
@@ -1506,13 +1506,13 @@ struct Object
 void NiTArray_SetSize_BSTriShape(Object* object, uint32_t count, uint16_t capacity);
 void NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(Object* object, uint32_t count, void* source);
 
-uint32_t NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add(Object* object, void* source)
+uint32_t NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add(Object* object, void* element)
 {
     uint32_t count = object->unknown012;
     uint16_t capacity = object->unknown010;
     if (count >= capacity)
         NiTArray_SetSize_BSTriShape(object, count + object->unknown016, capacity);
-    NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(object, count, source);
+    NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(object, count, element);
     return count;
 }
 }   // namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add
@@ -1759,7 +1759,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys every inner array, frees the outer storage when asked to and empties it.
-void BSTArray_Clear_float(Array* array, bool freeMemory)
+void BSTArray_Clear_float(Array* array, bool abFreeMemory)
 {
     Array* inner = static_cast<Array*>(array->allocator.data);
     if (inner) {
@@ -1773,7 +1773,7 @@ void BSTArray_Clear_float(Array* array, bool freeMemory)
             BSTArrayHeapAllocator_dtor(&inner->allocator);
             ++inner;
         }
-        if (freeMemory)
+        if (abFreeMemory)
             array->allocator.Deallocate();
         array->base.size = 0;
     }
@@ -1785,7 +1785,7 @@ namespace ns_BSTArray_ConstructDefaultItems_float {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
 struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, uint32_t count); };
-void ArraySlotArray::ConstructRange(uint32_t index, uint32_t count) { ArraySlot24* p = data + index; for (uint32_t i = 0; i < count; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
+void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_float
 
 // @f4 0x141c5bd80
@@ -1913,10 +1913,10 @@ struct InnerArrayArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Destroys count inner arrays starting at index.
-void InnerArrayArray::BSTArray_DestructItems_float(uint32_t index, uint32_t count)
+void InnerArrayArray::BSTArray_DestructItems_float(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    InnerArray* item = static_cast<InnerArray*>(data) + index;
-    for (uint32_t i = 0; i < count; ++i)
+    InnerArray* item = static_cast<InnerArray*>(data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         item->Destroy();
         ++item;
@@ -2061,10 +2061,10 @@ struct Object {
     void NiPointer_NiGeometry_Release(NiGeometry* a_object);
 };
 
-void Object::NiPointer_NiGeometry_Release(NiGeometry* a_object)
+void Object::NiPointer_NiGeometry_Release(NiGeometry* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiGeometry_Release
@@ -2078,9 +2078,9 @@ struct NiPSysModifier
 };
 
 // Sets the 8-bit field at offset 0x28.
-void NiPSysModifier_SetActive(NiPSysModifier* object, bool value)
+void NiPSysModifier_SetActive(NiPSysModifier* object, bool bActive)
 {
-    object->m_bActive = value;
+    object->m_bActive = bActive;
 }
 }   // namespace ns_NiPSysModifier_SetActive
 
@@ -2263,14 +2263,14 @@ struct Object
 void NiTArray_SetSize_BSTriShape(Object* object, uint32_t index);
 void NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(Object* object, uint32_t index, void* context);
 
-uint32_t NiTArray_SetAtGrow_BSTriShape(Object* object, uint32_t index, void* context)
+uint32_t NiTArray_SetAtGrow_BSTriShape(Object* object, uint32_t uiIndex, void* element)
 {
-    if (index >= object->count)
+    if (uiIndex >= object->count)
     {
-        NiTArray_SetSize_BSTriShape(object, object->offset + index);
+        NiTArray_SetSize_BSTriShape(object, object->offset + uiIndex);
     }
-    NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(object, index, context);
-    return index;
+    NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(object, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_BSTriShape
 
@@ -2287,14 +2287,14 @@ struct Object
 void NiTArray_SetSize_NiGeometry(Object* object, uint32_t index);
 void NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_SetAt(Object* object, uint32_t index, void* context);
 
-uint32_t NiTArray_SetAtGrow_NiGeometry(Object* object, uint32_t index, void* context)
+uint32_t NiTArray_SetAtGrow_NiGeometry(Object* object, uint32_t uiIndex, void* element)
 {
-    if (index >= object->count)
+    if (uiIndex >= object->count)
     {
-        NiTArray_SetSize_NiGeometry(object, object->offset + index);
+        NiTArray_SetSize_NiGeometry(object, object->offset + uiIndex);
     }
-    NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_SetAt(object, index, context);
-    return index;
+    NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_SetAt(object, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiGeometry
 

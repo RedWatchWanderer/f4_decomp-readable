@@ -144,10 +144,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerScanSnapshot_operator_new(unsigned long long value)
+void hkTrackerScanSnapshot_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerScanSnapshot_operator_new
 
@@ -172,14 +172,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkTrackerLayoutBlock_operator_delete(void* object)
+void hkTrackerLayoutBlock_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkTrackerLayoutBlock_operator_delete
@@ -268,14 +268,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -425,11 +425,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

@@ -57,10 +57,10 @@ public:
 };
 
 // Forwards to the source in memory context 86.  src: modding community (Buffout 4 PDB)
-void BSInputEnableManager::RegisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent>* value)
+void BSInputEnableManager::RegisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent>* apSink)
 {
     MemoryContextScope context(86);
-    source.RegisterSink(value);
+    source.RegisterSink(apSink);
 }
 }   // namespace ns_BSInputEnableManager_RegisterForUserEventEnabled
 
@@ -104,10 +104,10 @@ public:
 };
 
 // Forwards to the source in memory context 86.  src: modding community (Buffout 4 PDB)
-void BSInputEnableManager::UnregisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent>* value)
+void BSInputEnableManager::UnregisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent>* apSink)
 {
     MemoryContextScope context(86);
-    source.UnregisterSink(value);
+    source.UnregisterSink(apSink);
 }
 }   // namespace ns_BSInputEnableManager_UnregisterForUserEventEnabled
 
@@ -151,10 +151,10 @@ public:
 };
 
 // Forwards to the source in memory context 86.  src: modding community (Buffout 4 PDB)
-void BSInputEnableManager::RegisterForOtherEventEnabled(BSTEventSink<OtherEventEnabledEvent>* value)
+void BSInputEnableManager::RegisterForOtherEventEnabled(BSTEventSink<OtherEventEnabledEvent>* apSink)
 {
     MemoryContextScope context(86);
-    source.RegisterSink(value);
+    source.RegisterSink(apSink);
 }
 }   // namespace ns_BSInputEnableManager_RegisterForOtherEventEnabled
 
@@ -713,41 +713,41 @@ public:
 // Lists every layer that still has an owner, with the event flags it disables, and returns the combined flags.
 // src: PC_PDB_2019 0x141b21a30
 void BSInputEnableManager::GetAllActiveDisables(
-    BSTObjectArena<ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>& arDisables, uint32_t& auiUserEventFlags,
-    uint32_t& auiOtherEventFlags) const {
-    while (arDisables.uiSize) {
-        arDisables.PopFront();
+    BSTObjectArena<ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>& arkActiveDisables, uint32_t& aruiForceEnabledUserFlags,
+    uint32_t& aruiForceEnabledOtherFlags) const {
+    while (arkActiveDisables.uiSize) {
+        arkActiveDisables.PopFront();
     }
-    while (arDisables.pHead) {
-        arDisables.ReleaseFrontPage();
+    while (arkActiveDisables.pHead) {
+        arkActiveDisables.ReleaseFrontPage();
     }
-    arDisables.ppTailLink = &arDisables.pHead;
-    arDisables.pTail = nullptr;
-    arDisables.pReserved = nullptr;
-    arDisables.pFront = nullptr;
-    if (arDisables.pFreePages) {
+    arkActiveDisables.ppTailLink = &arkActiveDisables.pHead;
+    arkActiveDisables.pTail = nullptr;
+    arkActiveDisables.pReserved = nullptr;
+    arkActiveDisables.pFront = nullptr;
+    if (arkActiveDisables.pFreePages) {
         do {
             BSTObjectArena<ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>::Page* pNext =
-                arDisables.pFreePages->pNext;
-            arDisables.Deallocate(arDisables.pFreePages);
-            arDisables.pFreePages = pNext;
-        } while (arDisables.pFreePages);
+                arkActiveDisables.pFreePages->pNext;
+            arkActiveDisables.Deallocate(arkActiveDisables.pFreePages);
+            arkActiveDisables.pFreePages = pNext;
+        } while (arkActiveDisables.pFreePages);
     }
     {
         BSAutoLock<BSSpinLock> kLock(kEventLock);
-        auiUserEventFlags = uiCurrentUserEventFlags;
-        auiOtherEventFlags = uiCurrentOtherEventFlags;
+        aruiForceEnabledUserFlags = uiCurrentUserEventFlags;
+        aruiForceEnabledOtherFlags = uiCurrentOtherEventFlags;
     }
     BSAutoLock<BSSpinLock> kLock(kLayerLock);
     for (uint32_t i = 0; i < kLayers.GetSize(); ++i) {
         if (kLayerOwners[i]->uiRefCount > 1) {
-            BSFixedString strName;
+            BSFixedString sdebugName;
             if (kLayerNames.GetSize() > i) {
-                strName = kLayerNames[i];
+                sdebugName = kLayerNames[i];
             }
             const EnableLayer& kLayer = kLayers[i];
-            ActiveDisableLayerInfo kInfo(i, strName, kLayer.uiUserEventFlags, kLayer.uiOtherEventFlags);
-            arDisables.Add(kInfo);
+            ActiveDisableLayerInfo kInfo(i, sdebugName, kLayer.uiUserEventFlags, kLayer.uiOtherEventFlags);
+            arkActiveDisables.Add(kInfo);
         }
     }
 }

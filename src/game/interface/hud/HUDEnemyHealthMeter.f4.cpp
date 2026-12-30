@@ -165,8 +165,8 @@ public:
 };
 
 // src: RTTI (vtable ??_7HUDEnemyHealthMeter@@6BBSGFxDisplayObject@@@)
-HUDEnemyHealthMeter::HUDEnemyHealthMeter(const BSGFxObject& value, void* arg2)
-    : HUDMeter_ctor_(value, arg2, nsHUDModes_QEnemyHealthMeterModesA()),
+HUDEnemyHealthMeter::HUDEnemyHealthMeter(const BSGFxObject& arFlashObject, void* apMemberName)
+    : HUDMeter_ctor_(arFlashObject, apMemberName, nsHUDModes_QEnemyHealthMeterModesA()),
       legendaryIcon(*GetChildElement(&this->value, BSGFxObject(), "LegendaryIcon_mc")),
       skullIcon(*GetChildElement(&this->value, BSGFxObject(), "SkullIcon_mc"))
 {
@@ -391,12 +391,12 @@ struct __declspec(align(8)) BSTOptionalHUDEnemyHealthDisplayData  // src: PDB 1.
 };
 
 BSTOptionalHUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(BSTOptionalHUDEnemyHealthDisplayData* self,
-                                                    const BSTOptionalHUDEnemyHealthDisplayData* rhs)
+                                                    const BSTOptionalHUDEnemyHealthDisplayData* arRHS)
 {
     self->hasValue = false;
-    if (rhs->hasValue)
+    if (arRHS->hasValue)
     {
-        new (&self->Value) HUDEnemyHealthDisplayData(rhs->Value);
+        new (&self->Value) HUDEnemyHealthDisplayData(arRHS->Value);
         self->hasValue = true;
     }
     return self;

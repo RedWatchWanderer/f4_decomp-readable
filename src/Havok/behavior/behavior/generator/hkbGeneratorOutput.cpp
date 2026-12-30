@@ -28,19 +28,19 @@ hkbGeneratorOutput* hkbGeneratorOutput_ctor(hkbGeneratorOutput* handle)
     handle->ptr = 0;
     handle->flag = 1;
 
-    uint32_t desc[3];
-    desc[0] = 0x300001;
-    desc[1] = 0x10100;
-    desc[2] = 0x1000030;
+    uint32_t trackInfos[3];
+    trackInfos[0] = 0x300001;
+    trackInfos[1] = 0x10100;
+    trackInfos[2] = 0x1000030;
 
-    uint32_t id = hkbGeneratorOutputUtils_computeTrackBufferSizeBytes(2, desc);
+    uint32_t id = hkbGeneratorOutputUtils_computeTrackBufferSizeBytes(2, trackInfos);
 
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* context = *(void**)((uint8_t*)tls + 0x58);
     void* result = hkMemoryRouter_easyAlloc(context, id & 0xfffffff0);
 
     handle->ptr = result;
-    hkbGeneratorOutputUtils_initTracks(id, 2, desc, result);
+    hkbGeneratorOutputUtils_initTracks(id, 2, trackInfos, result);
 
     return handle;
 }
@@ -106,13 +106,13 @@ struct hkbGeneratorOutput {
 
 Tracks* hkMemoryRouter_easyAlloc(void* allocator, uint32_t size);
 
-hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, int size)
+hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, int trackBufferSizeBytes)
 {
     handle->m_deleteTracks = 1;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Tracks* allocation = hkMemoryRouter_easyAlloc(*(void**)((uint8_t*)tls + 0x58), size & 0xfffffff0);
+    Tracks* allocation = hkMemoryRouter_easyAlloc(*(void**)((uint8_t*)tls + 0x58), trackBufferSizeBytes & 0xfffffff0);
     handle->m_tracks = allocation;
-    allocation->m_masterHeader_m_numBytes = size;
+    allocation->m_masterHeader_m_numBytes = trackBufferSizeBytes;
     return handle;
 }
 }   // namespace ns_hkbGeneratorOutput_ctor_int
@@ -136,7 +136,7 @@ struct hkThreadLocalAllocator
 
 
 template <typename T>
-T* hkAllocate(int numberOfObjects, int alignment)
+T* hkAllocate(int numberOfObjects, int cl)
 {
     hkThreadLocalAllocator* tls = (hkThreadLocalAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return (T*)hkMemoryRouter::easyAlloc(*tls->m_allocator, numberOfObjects * (int)sizeof(T));

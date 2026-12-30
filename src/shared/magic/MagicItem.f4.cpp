@@ -950,14 +950,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>:
 
 // src: PC_PDB_2019 0x14007afa0
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;

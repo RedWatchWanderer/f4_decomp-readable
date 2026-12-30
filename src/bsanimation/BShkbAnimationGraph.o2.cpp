@@ -2273,10 +2273,10 @@ struct ThreadContext
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaSkeletonMapper_operator_new(uint64_t operation)
+void hkaSkeletonMapper_operator_new(uint64_t nbytes)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->service->Dispatch(static_cast<uint32_t>(operation));
+    context->service->Dispatch(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaSkeletonMapper_operator_new
 
@@ -2458,12 +2458,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BShkbAnimationGraph_operator_delete(void* block)
+void BShkbAnimationGraph_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BShkbAnimationGraph_operator_delete
 
@@ -2791,7 +2791,7 @@ namespace ns_hkArray_short_hkContainerHeapAllocator_operator_assign {
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target unsigned-short stride 2 and global allocator.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Array {unsigned short* data;int count,capacity;Array& hkArray_short_hkContainerHeapAllocator_operator_assign(const Array&);};
-Array& Array::hkArray_short_hkContainerHeapAllocator_operator_assign(const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<unsigned short>(n);capacity=n;}int n=other.count;count=n;unsigned short* d=data;const unsigned short* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+Array& Array::hkArray_short_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<unsigned short>(n);capacity=n;}int n=a.count;count=n;unsigned short* d=data;const unsigned short* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_short_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x141639ab0
@@ -3030,15 +3030,15 @@ struct Object
 
 void BSTArray_CopyTo_BShkbUtils(void*, void*);
 
-Object* BShkbUtils_SavedLookAtModifierData_operator_assign(Object* apThis, Arg1* apArg1)
+Object* BShkbUtils_SavedLookAtModifierData_operator_assign(Object* apThis, Arg1* arSaved)
 {
-	apThis->u0 = (unsigned char)apArg1->u0;
-	apThis->u1 = (unsigned char)apArg1->u1;
-	apThis->u2 = (unsigned char)apArg1->u2;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = (unsigned char)apArg1->u8;
-	BSTArray_CopyTo_BShkbUtils(&apArg1->k10, &apThis->k10);
-	BSTArray_CopyTo_BShkbUtils(&apArg1->k30, &apThis->k30);
+	apThis->u0 = (unsigned char)arSaved->u0;
+	apThis->u1 = (unsigned char)arSaved->u1;
+	apThis->u2 = (unsigned char)arSaved->u2;
+	apThis->u4 = arSaved->u4;
+	apThis->u8 = (unsigned char)arSaved->u8;
+	BSTArray_CopyTo_BShkbUtils(&arSaved->k10, &apThis->k10);
+	BSTArray_CopyTo_BShkbUtils(&arSaved->k30, &apThis->k30);
 	return apThis;
 }
 }   // namespace ns_BShkbUtils_SavedLookAtModifierData_operator_assign
@@ -3122,13 +3122,13 @@ Object* BShkbUtils_SavedStateMachineData_operator_assign(Object* apThis, Arg1* a
 namespace ns_hkaBone_operator_assign {
 uint64_t hkStringPtr_operator_assign();
 
-uint64_t hkaBone_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t hkaBone_operator_assign(uint64_t arg1, uint64_t other)
 {
-    if (arg1 == arg2) {
+    if (arg1 == other) {
         return arg1;
     }
     hkStringPtr_operator_assign();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(other + 0x8);
     *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
     return arg1;
 }
@@ -3155,9 +3155,9 @@ struct SmallArray
     };
 };
 
-void*& SmallArray::BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index(uint32_t index)
+void*& SmallArray::BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index(uint32_t aiIndex)
 {
-    return GetData()[index];
+    return GetData()[aiIndex];
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index
 
@@ -3176,10 +3176,10 @@ struct SmallArray {
 };
 
 // src: reasoned; address of element i, inline or on the heap. Name unknown.
-Element* BSTArray_operator_index_PushedSpeedContourInfo(SmallArray* array, unsigned int i)
+Element* BSTArray_operator_index_PushedSpeedContourInfo(SmallArray* array, unsigned int aiIndex)
 {
     Element* data = (array->header & 0x80000000) ? (Element*)&array->heap : array->heap;
-    return &data[i];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_operator_index_PushedSpeedContourInfo
 
@@ -3211,9 +3211,9 @@ struct Object {
     uint64_t* BSTArray_operator_index_BShkbAnimationGraph(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_operator_index_BShkbAnimationGraph(uint32_t a_index)
+uint64_t* Object::BSTArray_operator_index_BShkbAnimationGraph(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_operator_index_BShkbAnimationGraph
 
@@ -3227,9 +3227,9 @@ struct Object {
     uint64_t* BSTArray_operator_index_BShkbAnimationGraph_2(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_operator_index_BShkbAnimationGraph_2(uint32_t a_index)
+uint64_t* Object::BSTArray_operator_index_BShkbAnimationGraph_2(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_operator_index_BShkbAnimationGraph_2
 
@@ -3249,9 +3249,9 @@ struct Object
 };
 
 // The address of the item at the index.
-Item* Object::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph(uint32_t index) const
+Item* Object::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph(uint32_t aiIndex) const
 {
-    return &items[index];
+    return &items[aiIndex];
 }
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph
 
@@ -3271,9 +3271,9 @@ struct Object
 };
 
 // The address of the item at the index.
-Item* Object::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2(uint32_t index) const
+Item* Object::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2(uint32_t aiIndex) const
 {
-    return &items[index];
+    return &items[aiIndex];
 }
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2
 
@@ -3302,9 +3302,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint64_t* Object::hkArrayBase_hkbNodeInfo_operator_index(int32_t index) const
+uint64_t* Object::hkArrayBase_hkbNodeInfo_operator_index(int32_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_hkArrayBase_hkbNodeInfo_operator_index
 
@@ -3350,9 +3350,9 @@ struct EntryRun
 };
 
 // Address of entry a_index.
-Entry* EntryRun::hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index(int a_index)
+Entry* EntryRun::hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index(int i)
 {
-	return &m_entries[a_index];
+	return &m_entries[i];
 }
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index
 
@@ -3366,9 +3366,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint64_t* Object::hkArrayBase_hkRefPtr_hkReferencedObject_operator_index(int32_t index) const
+uint64_t* Object::hkArrayBase_hkRefPtr_hkReferencedObject_operator_index(int32_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_operator_index
 
@@ -3400,9 +3400,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint64_t* Object::hkArrayBase_hkStringPtr_operator_index(int32_t index) const
+uint64_t* Object::hkArrayBase_hkStringPtr_operator_index(int32_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_operator_index
 
@@ -3425,9 +3425,9 @@ struct ItemRun
 };
 
 // Address of item a_index.
-Item* ItemRun::hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph(int a_index)
+Item* ItemRun::hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph(int i)
 {
-	return &m_items[a_index];
+	return &m_items[i];
 }
 }   // namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph
 
@@ -3450,9 +3450,9 @@ struct ItemRun
 };
 
 // Address of item a_index (const overload).
-const Item* ItemRun::hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2(int a_index) const
+const Item* ItemRun::hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2(int i) const
 {
-	return &m_items[a_index];
+	return &m_items[i];
 }
 }   // namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2
 
@@ -3466,9 +3466,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint32_t* Object::hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph(int32_t index) const
+uint32_t* Object::hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph(int32_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph
 
@@ -3482,9 +3482,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint32_t* Object::hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2(int32_t index) const
+uint32_t* Object::hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2(int32_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2
 
@@ -4184,9 +4184,9 @@ struct Key {
 };
 
 // src: reasoned; true when both words of the two keys are equal (an equality functor). Name unknown.
-bool ArrayEqualFunctor_operator_call_BSTTuple(void* unused, const Key* a, const Key* b)
+bool ArrayEqualFunctor_operator_call_BSTTuple(void* unused, const Key* arOne, const Key* arTwo)
 {
-    return a->first == b->first && a->second == b->second;
+    return arOne->first == arTwo->first && arOne->second == arTwo->second;
 }
 }   // namespace ns_ArrayEqualFunctor_operator_call_BSTTuple
 
@@ -4298,14 +4298,14 @@ namespace ns_BShkbAnimationGraphInternal_PublishChannelsFunctor_operator_call {
 uint64_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(uint64_t);
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint32_t BShkbAnimationGraphInternal_PublishChannelsFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BShkbAnimationGraphInternal_PublishChannelsFunctor_operator_call(uint64_t arg1, uint64_t arKey)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t callResult1 = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(value1);
     if (callResult1 == 0) {
         return 1;
     }
-    BSFixedString_ctor_2(callResult1, arg2);
+    BSFixedString_ctor_2(callResult1, arKey);
     return 1;
 }
 }   // namespace ns_BShkbAnimationGraphInternal_PublishChannelsFunctor_operator_call
@@ -5883,12 +5883,12 @@ struct BShkNonTransformControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BShkNonTransformControllerPtrArray::Add(BShkNonTransformController* const& item)
+uint32_t BShkNonTransformControllerPtrArray::Add(BShkNonTransformController* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BShkNonTransformController*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BShkNonTransformController**>(data)[index]) BShkNonTransformController*(item);
+        new (&static_cast<BShkNonTransformController**>(data)[index]) BShkNonTransformController*(aValue);
     }
     return index;
 }
@@ -5991,7 +5991,7 @@ struct Obj {
     uint32_t BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const SavedLayerData* src);
 };
 
-uint32_t Obj::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const SavedLayerData* src) {
+uint32_t Obj::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const SavedLayerData* aValue) {
     uint32_t idx;
     {
         Functor f(this);
@@ -6000,9 +6000,9 @@ uint32_t Obj::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const
     if (idx != 0xFFFFFFFF) {
         SavedLayerData* dst = reinterpret_cast<SavedLayerData*>(reinterpret_cast<char*>(m_o8) + (static_cast<uint64_t>(idx) << 4));
         if (dst) {
-            BSFixedString_ctor_2(dst, src);
-            dst->OnFraction = src->OnFraction;
-            dst->FadingState = src->FadingState;
+            BSFixedString_ctor_2(dst, aValue);
+            dst->OnFraction = aValue->OnFraction;
+            dst->FadingState = aValue->FadingState;
         }
     }
     return idx;
@@ -6110,12 +6110,12 @@ struct OwnedArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves value onto the end of the array.
-uint32_t OwnedArray::BSTArray_Add_RHandleType_BSAnimationDBData(Owned& value) {
+uint32_t OwnedArray::BSTArray_Add_RHandleType_BSAnimationDBData(Owned& aValue) {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, cap, sizeof(Owned));
     if (index != 0xffffffff) {
-        new (&static_cast<Owned*>(data)[index]) Owned(value);
+        new (&static_cast<Owned*>(data)[index]) Owned(aValue);
     }
     return index;
 }
@@ -6148,11 +6148,11 @@ public:
 };
 
 template <>
-uint32_t BSTArray<hkRefPtr<hkbEventPayload>, BSTSmallArrayHeapAllocator<8>>::Add(const hkRefPtr<hkbEventPayload>& item) {
+uint32_t BSTArray<hkRefPtr<hkbEventPayload>, BSTSmallArrayHeapAllocator<8>>::Add(const hkRefPtr<hkbEventPayload>& aValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> func(this);
     uint32_t idx = AddUninitialized(func, GetCapacity(), sizeof(hkRefPtr<hkbEventPayload>));
     if (idx != 0xffffffffu) {
-        ::new (static_cast<hkRefPtr<hkbEventPayload>*>(GetData()) + idx) hkRefPtr<hkbEventPayload>(item);
+        ::new (static_cast<hkRefPtr<hkbEventPayload>*>(GetData()) + idx) hkRefPtr<hkbEventPayload>(aValue);
     }
     return idx;
 }
@@ -6168,12 +6168,12 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString(Cls* self, void* src)
+extern "C" uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString(Cls* self, void* arElem)
 {
     void* p = BSTObjectArena_Reserve_BSTTuple_BSFixedString(self);
     if (p != nullptr) {
-        BSFixedString_ctor_2(p, src);
-        BSFixedString_ctor_2(static_cast<uint8_t*>(p) + 8, static_cast<uint8_t*>(src) + 8);
+        BSFixedString_ctor_2(p, arElem);
+        BSFixedString_ctor_2(static_cast<uint8_t*>(p) + 8, static_cast<uint8_t*>(arElem) + 8);
     }
     return self->count - 1;
 }
@@ -6197,25 +6197,25 @@ bool BSTArrayBase_SetAllocSize(uint32_t* count, TransformAllocator* allocator, u
                    uint32_t elementSize);
 
 // Appends copies of the transform, returning the index of the first one, or -1 when growing fails.
-uint32_t BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN(TransformArray* array, const DeferredMove* source, uint32_t copies)
+uint32_t BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN(TransformArray* array, const DeferredMove* aValue, uint32_t aiHowMany)
 {
     uint32_t firstIndex = array->count;
     TransformAllocator allocator(array);
-    if (!BSTArrayBase_SetAllocSize(&array->count, &allocator, array->capacity, firstIndex + copies, sizeof(DeferredMove)))
+    if (!BSTArrayBase_SetAllocSize(&array->count, &allocator, array->capacity, firstIndex + aiHowMany, sizeof(DeferredMove)))
         return static_cast<uint32_t>(-1);
 
     DeferredMove* destination = static_cast<DeferredMove*>(array->data) + array->count;
-    if (copies)
+    if (aiHowMany)
     {
-        size_t remaining = copies;
+        size_t remaining = aiHowMany;
         do
         {
-            new (destination) DeferredMove(*source);
+            new (destination) DeferredMove(*aValue);
             ++destination;
             --remaining;
         } while (remaining);
     }
-    array->count += copies;
+    array->count += aiHowMany;
     return firstIndex;
 }
 }   // namespace ns_BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN
@@ -7326,10 +7326,10 @@ struct BSTEventSinkBSMovementDataChangedEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSMovementDataChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSMovementDataChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7347,10 +7347,10 @@ struct BSTEventSinkBSSubGraphActivationUpdatePtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSSubGraphActivationUpdatePtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSSubGraphActivationUpdatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7368,10 +7368,10 @@ struct BSTEventSinkBSTransformDeltaEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTransformDeltaEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTransformDeltaEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7389,10 +7389,10 @@ struct BShkNonTransformControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BShkNonTransformControllerPtrArray::Clear(bool freeMemory)
+void BShkNonTransformControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7427,10 +7427,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 20
 };
 
-void SmallArray::BSTArray_Clear_PushediStateInfo(bool a_freeMemory)
+void SmallArray::BSTArray_Clear_PushediStateInfo(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -7448,10 +7448,10 @@ struct BSBoneLODSettingArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBoneLODSettingArray::Clear(bool freeMemory)
+void BSBoneLODSettingArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7469,10 +7469,10 @@ struct BShkbAnimationGraph_DeferredMoveArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BShkbAnimationGraph_DeferredMoveArray::Clear(bool freeMemory)
+void BShkbAnimationGraph_DeferredMoveArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7501,7 +7501,7 @@ struct SmallArray
     void BSTArray_Clear_PushedSpeedContourInfo(bool freeMemory) throw();
 };
 
-void SmallArray::BSTArray_Clear_PushedSpeedContourInfo(bool freeMemory) throw()
+void SmallArray::BSTArray_Clear_PushedSpeedContourInfo(bool abFreeMemory) throw()
 {
     uint32_t local = flags >> 31;
     Elem* first = local ? (Elem*)&storage : storage;
@@ -7511,7 +7511,7 @@ void SmallArray::BSTArray_Clear_PushedSpeedContourInfo(bool freeMemory) throw()
         Elem* it = local ? (Elem*)&storage : storage;
         for (uint32_t i = 0; i < count; ++i)
             it[i].name.~BSFixedString_dtor_();
-        if (freeMemory)
+        if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate();
         size = 0;
     }
@@ -7608,7 +7608,7 @@ struct NamedEntryArray
     void BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Clear(bool releaseStorage);
 };
 
-void NamedEntryArray::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Clear(bool releaseStorage)
+void NamedEntryArray::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     NamedEntry* entry = entries;
     if (entry)
@@ -7623,7 +7623,7 @@ void NamedEntryArray::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_C
                 ++entry;
             } while (--remaining);
         }
-        if (releaseStorage)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(this);
         count = 0;
     }
@@ -7645,10 +7645,10 @@ public:
     void BSTArray_Clear_SavedLookAtModifierBoneData(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_SavedLookAtModifierBoneData(bool enable)
+void NiCamera::BSTArray_Clear_SavedLookAtModifierBoneData(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -7668,7 +7668,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_BSTSmartPointer_BShkbAnimationGraph(RefCountedArray* array, bool freeMemory)
+void BSTArray_Clear_BSTSmartPointer_BShkbAnimationGraph(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -7683,7 +7683,7 @@ void BSTArray_Clear_BSTSmartPointer_BShkbAnimationGraph(RefCountedArray* array, 
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -7799,7 +7799,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem16* p = data;
     if (p) {
         if (size) {
@@ -7812,7 +7812,7 @@ void ScrapArr::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Clear(bool free
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -7947,24 +7947,24 @@ struct ChunkQueue {
 
 // Destroys queued string entries and optionally releases active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8028,24 +8028,24 @@ struct ChunkQueue {
 
 // Destroys queued string pairs and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8107,24 +8107,24 @@ struct ChunkQueue {
 
 // Destroys remaining 144-byte items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8186,24 +8186,24 @@ struct ChunkQueue {
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8320,11 +8320,11 @@ struct ChunkQueue {
 
 // Destroys remaining string-pair items and recycles or frees active pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
-    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(freePages); --count; }
-    while (head != NULL) { PopFront(freePages); }
+void ChunkQueue::Clear(bool abFreeMemory) {
+    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(abFreeMemory); --count; }
+    while (head != NULL) { PopFront(abFreeMemory); }
     tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
     }
 }
@@ -8381,24 +8381,24 @@ struct ChunkQueue {
 
 // Destroys queued 32-byte string entries and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8462,24 +8462,24 @@ struct ChunkQueue {
 
 // Destroys queued 40-byte string pairs and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8541,24 +8541,24 @@ struct ChunkQueue {
 
 // Destroys remaining 160-byte items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8620,24 +8620,24 @@ struct ChunkQueue {
 
 // Destroys remaining 112-byte items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8703,24 +8703,24 @@ struct ChunkQueue {
 
 // Destroys remaining string-pair items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8754,11 +8754,11 @@ struct ChunkQueue {
 
 // Destroys remaining items and recycles or frees active pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
-    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(freePages); --count; }
-    while (head != NULL) { PopFront(freePages); }
+void ChunkQueue::Clear(bool abFreeMemory) {
+    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(abFreeMemory); --count; }
+    while (head != NULL) { PopFront(abFreeMemory); }
     tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
     }
 }
@@ -8818,11 +8818,11 @@ struct ChunkQueue {
 
 // Releases queued reference-counted pointers and frees or recycles pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
-    while (count != 0) { curItem->~SmartPtr(); ++curItem; if (curItem >= &head->items[32]) PopFront(freePages); --count; }
-    while (head != NULL) { PopFront(freePages); }
+void ChunkQueue::Clear(bool abFreeMemory) {
+    while (count != 0) { curItem->~SmartPtr(); ++curItem; if (curItem >= &head->items[32]) PopFront(abFreeMemory); --count; }
+    while (head != NULL) { PopFront(abFreeMemory); }
     tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
     }
 }
@@ -8852,11 +8852,11 @@ struct ChunkQueue {
 
 // Destroys remaining string-pair items and recycles or frees active pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
-    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(freePages); --count; }
-    while (head != NULL) { PopFront(freePages); }
+void ChunkQueue::Clear(bool abFreeMemory) {
+    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(abFreeMemory); --count; }
+    while (head != NULL) { PopFront(abFreeMemory); }
     tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
     }
 }
@@ -8913,24 +8913,24 @@ struct ChunkQueue {
 
 // Destroys queued string items and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -8962,7 +8962,7 @@ struct PagedFreeList
 
 void BSTObjectArenaScrapAlloc_Deallocate(PagedFreeList* list, FreeListPage* page);
 
-void BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_ClearFront(PagedFreeList* list, bool releasePage)
+void BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_ClearFront(PagedFreeList* list, bool abFreeMemory)
 {
     ++list->readCursor;
     FreeListPage*& head = list->head;
@@ -8979,7 +8979,7 @@ void BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_ClearFront(PagedFreeList
             list->readCursor = next->slots;
         }
 
-        if (releasePage) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(list, page);
         } else {
             *nextLink = list->recycledPages;
@@ -9009,12 +9009,12 @@ extern void BSFixedString_dtor(void* entry);
 extern void BSTObjectArena_RemoveHeadPage_short(BlockQueueStorage* queue, unsigned char releaseBlock);
 
 // src: reasoned name; destroys a sixteen-byte queue entry and advances across block boundaries.
-void DestroyAndAdvanceQueueEntry(BlockQueueStorage* queue, unsigned char releaseBlock)
+void DestroyAndAdvanceQueueEntry(BlockQueueStorage* queue, unsigned char abFreeMemory)
 {
     BSFixedString_dtor(queue->cursor);
     queue->cursor += 16;
     if (queue->cursor >= queue->block + 512)
-        BSTObjectArena_RemoveHeadPage_short(queue, releaseBlock);
+        BSTObjectArena_RemoveHeadPage_short(queue, abFreeMemory);
     --queue->count;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_short
@@ -9041,13 +9041,13 @@ struct Pool {
 void BSFixedString_dtor(void* object);
 void BSTObjectArena_RemoveHeadPage_ClipGeneratorSaveData(Pool* pool, bool flag);
 
-void BSTObjectArena_ClearFront_ClipGeneratorSaveData(Pool* pool, bool flag) {
+void BSTObjectArena_ClearFront_ClipGeneratorSaveData(Pool* pool, bool abFreeMemory) {
     Slot* slot = pool->cursor;
     BSFixedString_dtor(&slot->field_8);
     BSFixedString_dtor(slot);
     pool->cursor++;
     if (pool->cursor >= pool->begin + 32) {
-        BSTObjectArena_RemoveHeadPage_ClipGeneratorSaveData(pool, flag);
+        BSTObjectArena_RemoveHeadPage_ClipGeneratorSaveData(pool, abFreeMemory);
     }
     --pool->count;
 }
@@ -9075,12 +9075,12 @@ public:
 
 void BSTObjectArena_RemoveHeadPage_SavedDirectAtModifierData(Pool* pool, uint8_t flag);
 
-void Pool::BSTObjectArena_ClearFront_SavedDirectAtModifierData(uint8_t flag)
+void Pool::BSTObjectArena_ClearFront_SavedDirectAtModifierData(uint8_t abFreeMemory)
 {
     current->name.~BSFixedString_dtor_();
     ++current;
     if ((char*)current >= base + 0x1200)
-        BSTObjectArena_RemoveHeadPage_SavedDirectAtModifierData(this, flag);
+        BSTObjectArena_RemoveHeadPage_SavedDirectAtModifierData(this, abFreeMemory);
     --count;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedDirectAtModifierData
@@ -9104,12 +9104,12 @@ struct Object
 
 void BSTObjectArena_RemoveHeadPage_SavedLayerGeneratorData(Object* object, bool flag);
 
-void BSTObjectArena_ClearFront_SavedLayerGeneratorData(Object* object, bool flag)
+void BSTObjectArena_ClearFront_SavedLayerGeneratorData(Object* object, bool abFreeMemory)
 {
     object->cursor->~BSFixedString();
     ++object->cursor;
     if (object->cursor >= object->strings + 32)
-        BSTObjectArena_RemoveHeadPage_SavedLayerGeneratorData(object, flag);
+        BSTObjectArena_RemoveHeadPage_SavedLayerGeneratorData(object, abFreeMemory);
     --object->count;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedLayerGeneratorData
@@ -9163,12 +9163,12 @@ struct Pool {
 
 void BSTObjectArena_RemoveHeadPage_SavedLookAtModifierData(Pool* pool, bool freeMemory) throw();
 
-void Pool::BSTObjectArena_ClearFront_SavedLookAtModifierData(bool freeMemory)
+void Pool::BSTObjectArena_ClearFront_SavedLookAtModifierData(bool abFreeMemory)
 {
     head->Destroy();
     head = (Entry*)((uint8_t*)head + sizeof(Entry));
     if ((uint8_t*)head >= block + 0xb00)
-        BSTObjectArena_RemoveHeadPage_SavedLookAtModifierData(this, freeMemory);
+        BSTObjectArena_RemoveHeadPage_SavedLookAtModifierData(this, abFreeMemory);
     --count;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedLookAtModifierData
@@ -9195,13 +9195,13 @@ struct Pool {
 void BSFixedString_dtor(void* object);
 void BSTObjectArena_RemoveHeadPage_SavedManualSelectorGeneratorData(Pool* pool, bool flag);
 
-void BSTObjectArena_ClearFront_SavedManualSelectorGeneratorData(Pool* pool, bool flag) {
+void BSTObjectArena_ClearFront_SavedManualSelectorGeneratorData(Pool* pool, bool abFreeMemory) {
     Slot* slot = pool->cursor;
     BSFixedString_dtor(&slot->field_8);
     BSFixedString_dtor(slot);
     pool->cursor++;
     if (pool->cursor >= pool->begin + 32) {
-        BSTObjectArena_RemoveHeadPage_SavedManualSelectorGeneratorData(pool, flag);
+        BSTObjectArena_RemoveHeadPage_SavedManualSelectorGeneratorData(pool, abFreeMemory);
     }
     --pool->count;
 }
@@ -9220,14 +9220,14 @@ struct Cls {
     int32_t unk38;
 };
 
-extern "C" void BSTObjectArena_ClearFront_SavedPoseMatchingGenData(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_SavedPoseMatchingGenData(Cls* self, uint8_t abFreeMemory)
 {
     BSFixedString_dtor(self->unk30);
     void* rax = self->unk08;
     self->unk30 = static_cast<uint8_t*>(self->unk30) + 0x20;
     rax = static_cast<uint8_t*>(rax) + 0x400;
     if (self->unk30 >= rax) {
-        BSTObjectArena_RemoveHeadPage_SavedPoseMatchingGenData(self, flag);
+        BSTObjectArena_RemoveHeadPage_SavedPoseMatchingGenData(self, abFreeMemory);
     }
     --self->unk38;
 }
@@ -9246,7 +9246,7 @@ struct Cls {
     uint32_t unk38;
 };
 
-extern "C" void BSTObjectArena_ClearFront_SavedStateMachineData(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_SavedStateMachineData(Cls* self, uint8_t abFreeMemory)
 {
     uint64_t rbx = self->unk30;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
@@ -9254,7 +9254,7 @@ extern "C" void BSTObjectArena_ClearFront_SavedStateMachineData(Cls* self, uint8
     uint64_t rax = self->unk08 + 0x500;
     self->unk30 += 0x28;
     if (self->unk30 >= rax) {
-        BSTObjectArena_RemoveHeadPage_SavedStateMachineData(self, flag);
+        BSTObjectArena_RemoveHeadPage_SavedStateMachineData(self, abFreeMemory);
     }
     --self->unk38;
 }
@@ -9273,13 +9273,13 @@ struct Cls {
     uint32_t unk38;
 };
 
-extern "C" void BSTObjectArena_ClearFront_SavedSyncClipGenData(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_SavedSyncClipGenData(Cls* self, uint8_t abFreeMemory)
 {
     BSFixedString_dtor(reinterpret_cast<void*>(self->unk30));
     uint64_t limit = self->unk08 + 0x1400;
     self->unk30 += 0xa0;
     if (self->unk30 >= limit) {
-        BSTObjectArena_RemoveHeadPage_SavedSyncClipGenData(self, flag);
+        BSTObjectArena_RemoveHeadPage_SavedSyncClipGenData(self, abFreeMemory);
     }
     --self->unk38;
 }
@@ -9317,13 +9317,13 @@ namespace saved
 }
 
 // Arena<...>::ClearFront(bool)  // src: PDB 1.10.155
-void BSTObjectArena_ClearFront_SavedTweenerModifierData(saved::Arena* a_arena, bool a_freeMemory)
+void BSTObjectArena_ClearFront_SavedTweenerModifierData(saved::Arena* a_arena, bool abFreeMemory)
 {
 	BSFixedString_dtor(a_arena->begin);
 	saved::Page* head = a_arena->head;
 	a_arena->begin += 0x70;
 	if (a_arena->begin >= reinterpret_cast<unsigned char*>(&head->next))
-		BSTObjectArena_RemoveHeadPage_SavedTweenerModifierData(a_arena, a_freeMemory);
+		BSTObjectArena_RemoveHeadPage_SavedTweenerModifierData(a_arena, abFreeMemory);
 	--a_arena->size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedTweenerModifierData
@@ -9370,12 +9370,12 @@ struct Object
 
 void BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2(Object* object, bool flag);
 
-void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2(Object* object, bool flag)
+void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2(Object* object, bool abFreeMemory)
 {
     object->cursor->~BSFixedString();
     ++object->cursor;
     if (object->cursor >= object->strings + 32)
-        BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2(object, flag);
+        BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2(object, abFreeMemory);
     --object->count;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2
@@ -9427,7 +9427,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_ClearFront(Object* apArg1, unsigned char apArg2)
+void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_ClearFront(Object* apArg1, unsigned char abFreeMemory)
 {
     if (apArg1->m30->m0 != 0)
     {
@@ -9437,7 +9437,7 @@ void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_ClearFront(Object
     (*(__int64*)&apArg1->m30) += 8;
     if (apArg1->m30 >= (void*)&value->m100)
     {
-        BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(apArg1, apArg2);
+        BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(apArg1, abFreeMemory);
     }
     --apArg1->m38;
 }
@@ -9490,13 +9490,13 @@ struct Pool {
 void BSFixedString_dtor(void* object);
 void BSTObjectArena_RemoveHeadPage_SavedIntervalTransitionInfo(Pool* pool, bool flag);
 
-void BSTObjectArena_ClearFront_SavedIntervalTransitionInfo(Pool* pool, bool flag) {
+void BSTObjectArena_ClearFront_SavedIntervalTransitionInfo(Pool* pool, bool abFreeMemory) {
     Slot* slot = pool->cursor;
     BSFixedString_dtor(&slot->field_8);
     BSFixedString_dtor(slot);
     pool->cursor++;
     if (pool->cursor >= pool->begin + 32) {
-        BSTObjectArena_RemoveHeadPage_SavedIntervalTransitionInfo(pool, flag);
+        BSTObjectArena_RemoveHeadPage_SavedIntervalTransitionInfo(pool, abFreeMemory);
     }
     --pool->count;
 }
@@ -9521,12 +9521,12 @@ struct Object
 
 void BSTObjectArena_RemoveHeadPage_SavedLayerData(Object* object, bool flag);
 
-void BSTObjectArena_ClearFront_SavedLayerData(Object* object, bool flag)
+void BSTObjectArena_ClearFront_SavedLayerData(Object* object, bool abFreeMemory)
 {
     object->cursor->~BSFixedString();
     ++object->cursor;
     if (object->cursor >= object->strings + 32)
-        BSTObjectArena_RemoveHeadPage_SavedLayerData(object, flag);
+        BSTObjectArena_RemoveHeadPage_SavedLayerData(object, abFreeMemory);
     --object->count;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedLayerData
@@ -9563,15 +9563,15 @@ struct ElementArray
     void* elements;
 };
 
-void BSTArray_ConstructDefaultItems_LoadedBehavior(ElementArray* object, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_LoadedBehavior(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
     void** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (void**)object->elements;
-    void** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
+    void** current = elements + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (current != NULL)
             LoadedBehavior_ctor_BSLoadedBehavior(current);
@@ -9608,10 +9608,10 @@ struct Table
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(uint64_t* value);
 void BSFixedString_ctor(void*);
 
-void BSTArray_ConstructDefaultItems_SavedActiveTransitionInfo(Table* table, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_SavedActiveTransitionInfo(Table* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Record* record = table->records + index;
-    for (uint32_t i = 0; i < count; ++i)
+    Record* record = table->records + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (record != 0)
         {
@@ -9651,10 +9651,10 @@ struct PairArray
     Pair* data;
 };
 
-void BSTArray_ConstructDefaultItems_SavedIntervalTransitionInfo(PairArray* array, uint32_t start, uint32_t count)
+void BSTArray_ConstructDefaultItems_SavedIntervalTransitionInfo(PairArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Pair* pair = &array->data[start];
-    for (uint32_t i = 0; i < count; ++i)
+    Pair* pair = &array->data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (pair != 0)
         {
@@ -9678,15 +9678,15 @@ struct BSTScatterTableKernel_ConstructEntry_short_Struct {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_short(BSTScatterTableKernel_ConstructEntry_short_Struct* self, uint64_t value, const void* src, const uint16_t* flag)
+extern "C" void BSTScatterTableKernel_ConstructEntry_short(BSTScatterTableKernel_ConstructEntry_short_Struct* apEntry, uint64_t apNext, const void* aKey, const uint16_t* aValue)
 {
-    if (self == nullptr) {
+    if (apEntry == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(self, src);
-    uint16_t v = *flag;
-    self->unk10 = value;
-    self->unk08 = v;
+    BSFixedString_ctor_2(apEntry, aKey);
+    uint16_t v = *aValue;
+    apEntry->unk10 = apNext;
+    apEntry->unk08 = v;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_short
 
@@ -9701,15 +9701,15 @@ struct BSFixedString {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(BSFixedString* self, void* apNext, const void* aKey, uint32_t* aValue)
+extern "C" void BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(BSFixedString* apEntry, void* apNext, const void* aKey, uint32_t* aValue)
 {
-    if (self == nullptr) {
+    if (apEntry == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(self, aKey);
+    BSFixedString_ctor_2(apEntry, aKey);
     uint32_t value = *aValue;
-    self->unk10 = apNext;
-    self->unk08 = value;
+    apEntry->unk10 = apNext;
+    apEntry->unk08 = value;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator
 
@@ -9718,13 +9718,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper
 
@@ -9766,13 +9766,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData
 
@@ -9880,14 +9880,14 @@ struct ValueHolder {
     void* value;
 };
 
-void BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(ValueHolder* self, void* value, const void* source, const uint8_t* kindSource) {
-    if (!self)
+void BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(ValueHolder* apEntry, void* apNext, const void* aKey, const uint8_t* aValue) {
+    if (!apEntry)
         return;
 
-    BSFixedString_ctor_2(self, source);
-    uint8_t kind = *kindSource;
-    self->value = value;
-    self->kind = kind;
+    BSFixedString_ctor_2(apEntry, aKey);
+    uint8_t kind = *aValue;
+    apEntry->value = apNext;
+    apEntry->kind = kind;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator
 
@@ -9895,10 +9895,10 @@ void BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(Val
 namespace ns_BSTBTreePolicy_DeleteNode_hkbNode {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_hkbNode(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_hkbNode(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
@@ -9906,9 +9906,9 @@ void BSTBTreePolicy_DeleteNode_hkbNode(void* apArg1, void* apArg2, uint8_t apArg
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apArg2 + 0x68)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
+        *((void**)((uintptr_t)apNode + 0x30)) = value;
+        *((void**)((uintptr_t)obj + 0x18)) = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_hkbNode
@@ -9924,11 +9924,11 @@ struct Object {
 
 void BSFixedString_dtor(Object* obj);
 
-void BSTScatterTableKernel_DestructEntry_ClipGeneratorSaveData(Object* obj)
+void BSTScatterTableKernel_DestructEntry_ClipGeneratorSaveData(Object* apEntry)
 {
-    obj->field18 = 0;
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
-    BSFixedString_dtor(obj);
+    apEntry->field18 = 0;
+    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
+    BSFixedString_dtor(apEntry);
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_ClipGeneratorSaveData
 
@@ -9943,11 +9943,11 @@ struct Object {
 
 void BSFixedString_dtor(Object* obj);
 
-void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object* obj)
+void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object* apEntry)
 {
-    obj->field18 = 0;
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
-    BSFixedString_dtor(obj);
+    apEntry->field18 = 0;
+    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
+    BSFixedString_dtor(apEntry);
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData
 
@@ -9987,11 +9987,11 @@ struct ItemArray {
 void BSFixedString_dtor(void* object);
 
 // Releases the member at +8 of each element in [index, index + count).
-void BSTArray_DestructItems_PushedSpeedContourInfo(ItemArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_PushedSpeedContourInfo(ItemArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* item = &array->GetItems()[index];
-    if (count != 0) {
-        size_t remaining = count;
+    Item* item = &array->GetItems()[aiStartIndex];
+    if (aiCount != 0) {
+        size_t remaining = aiCount;
         do {
             BSFixedString_dtor(&item->field_8);
             ++item;
@@ -10032,9 +10032,9 @@ struct ScrapArr {
     void DestructItems(uint32_t start, uint32_t count);
 };
 
-void ScrapArr::DestructItems(uint32_t start, uint32_t count) {
-    Elem* p = &pData[start];
-    for (uint32_t i = 0; i < count; ++i) {
+void ScrapArr::DestructItems(uint32_t aiStartIndex, uint32_t aiCount) {
+    Elem* p = &pData[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         p[i].~Elem();
     }
 }
@@ -10064,9 +10064,9 @@ struct ScrapArr {
 };
 
 // src: PC_PDB_2019 0x1416405c0
-void ScrapArr::DestructItems(uint32_t idx, uint32_t count) {
-    Elem* p = &data[idx];
-    for (uint32_t i = 0; i < count; ++i) {
+void ScrapArr::DestructItems(uint32_t aiStartIndex, uint32_t aiCount) {
+    Elem* p = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         p->~Elem();
         ++p;
     }
@@ -10094,9 +10094,9 @@ struct NamedValueArray {
 };
 
 // Destroys count entries starting at index.
-void BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_DestructItems(NamedValueArray* array, uint32_t index, uint32_t count) {
-    NamedValue* entry = &array->data[index];
-    for (uint32_t i = 0; i < count; ++i) {
+void BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_DestructItems(NamedValueArray* array, uint32_t aiStartIndex, uint32_t aiCount) {
+    NamedValue* entry = &array->data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         entry[i].~NamedValue();
     }
 }
@@ -10124,10 +10124,10 @@ struct RefObjectPtrArray
     NiRefObject** data;  // 00
 };
 
-void BSTArray_DestructItems_BSTSmartPointer_BShkbAnimationGraph(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_BSTSmartPointer_BShkbAnimationGraph(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->data + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();
@@ -10218,9 +10218,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_ClipGeneratorSaveData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_ClipGeneratorSaveData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_ClipGeneratorSaveData
 
@@ -10251,9 +10251,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SavedDirectAtModifierData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SavedDirectAtModifierData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedDirectAtModifierData
 
@@ -10284,9 +10284,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SavedLookAtModifierData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SavedLookAtModifierData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedLookAtModifierData
 
@@ -10317,9 +10317,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SavedPoseMatchingGenData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SavedPoseMatchingGenData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedPoseMatchingGenData
 
@@ -10350,9 +10350,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SavedStateMachineData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SavedStateMachineData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedStateMachineData
 
@@ -10383,9 +10383,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SavedSyncClipGenData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SavedSyncClipGenData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedSyncClipGenData
 
@@ -10416,9 +10416,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SavedTweenerModifierData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SavedTweenerModifierData(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedTweenerModifierData
 
@@ -10432,16 +10432,16 @@ struct HashTable
     HashNode* sentinel;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_float_BSTScatterTableScrapAllocator(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_float_BSTScatterTableScrapAllocator(HashTable* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
     HashNode* found = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint32_t bucket = (table->capacity - 1) & hash;
-        HashNode* node = &buckets[bucket];
+        uint32_t bucket = (table->capacity - 1) & aHashValue;
+        HashNode* node = &apTable[bucket];
         if (node != NULL && node->next != NULL)
         {
-            void* target = key->pointer;
+            void* target = aKey->pointer;
             do
             {
                 if (node->key == target)
@@ -10472,13 +10472,13 @@ struct HashTable {
     HashEntry* end;
 };
 
-HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(HashTable* table, HashEntry* buckets, uint32_t hash, void** key)
+HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, void** aKey)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & aHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = *aKey;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -10595,16 +10595,16 @@ struct HashTable
     HashNode* sentinel;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2(HashTable* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
     HashNode* found = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint32_t bucket = (table->capacity - 1) & hash;
-        HashNode* node = &buckets[bucket];
+        uint32_t bucket = (table->capacity - 1) & aHashValue;
+        HashNode* node = &apTable[bucket];
         if (node != NULL && node->next != NULL)
         {
-            void* target = key->pointer;
+            void* target = aKey->pointer;
             do
             {
                 if (node->key == target)
@@ -10645,10 +10645,10 @@ struct HashTable
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint16_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_short_BSTScatterTableScrapAllocator(HashTable* table, uint16_t* key, uint16_t* out)
+bool BSTScatterTableBase_GetAtImpl_short_BSTScatterTableScrapAllocator(HashTable* table, uint16_t* aKey, uint16_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     HashEntry* result = 0;
     HashEntry* entry = 0;
@@ -10657,7 +10657,7 @@ bool BSTScatterTableBase_GetAtImpl_short_BSTScatterTableScrapAllocator(HashTable
 
     if (entry != 0 && entry->next != 0) {
         do {
-            if (entry->key == *key) {
+            if (entry->key == *aKey) {
                 result = entry;
                 break;
             }
@@ -10667,7 +10667,7 @@ bool BSTScatterTableBase_GetAtImpl_short_BSTScatterTableScrapAllocator(HashTable
 
     bool found = result != 0;
     if (found)
-        *out = result->value;
+        *aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_short_BSTScatterTableScrapAllocator_8
@@ -10740,12 +10740,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_ClipGeneratorSaveData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_ClipGeneratorSaveData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_ClipGeneratorSaveData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_ClipGeneratorSaveData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_ClipGeneratorSaveData(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_ClipGeneratorSaveData
 
@@ -10768,12 +10768,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SavedDirectAtModifierData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SavedDirectAtModifierData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SavedDirectAtModifierData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_SavedDirectAtModifierData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_SavedDirectAtModifierData(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedDirectAtModifierData
 
@@ -10796,12 +10796,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SavedLookAtModifierData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SavedLookAtModifierData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SavedLookAtModifierData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedLookAtModifierData
 
@@ -10824,12 +10824,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SavedPoseMatchingGenData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SavedPoseMatchingGenData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SavedPoseMatchingGenData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_SavedPoseMatchingGenData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_SavedPoseMatchingGenData(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedPoseMatchingGenData
 
@@ -10852,12 +10852,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SavedStateMachineData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SavedStateMachineData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SavedStateMachineData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_SavedStateMachineData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_SavedStateMachineData(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedStateMachineData
 
@@ -10880,12 +10880,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SavedSyncClipGenData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SavedSyncClipGenData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SavedSyncClipGenData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_SavedSyncClipGenData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_SavedSyncClipGenData(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedSyncClipGenData
 
@@ -10908,12 +10908,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SavedTweenerModifierData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SavedTweenerModifierData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SavedTweenerModifierData(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_SavedTweenerModifierData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_SavedTweenerModifierData(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedTweenerModifierData
 
@@ -10957,9 +10957,9 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedString_bool_BSTScatterTableScrapAllocator(const uint64_t& key, uint8_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedString_bool_BSTScatterTableScrapAllocator(const uint64_t& aKey, uint8_t& aValue) const
 {
-    uint32_t hash = HashKey(key);
+    uint32_t hash = HashKey(aKey);
     Entry* result = 0;
     if (entries)
     {
@@ -10968,7 +10968,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedString_bool_BSTScatterTa
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -10980,7 +10980,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedString_bool_BSTScatterTa
 
     bool found = result != 0;
     if (found)
-        value = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_bool_BSTScatterTableScrapAllocator
@@ -11002,14 +11002,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_short(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_short(HashTable* table, HashEntry* apTable)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
+            HashEntry* entry = &apTable[table->freeOffset];
             if (entry->next == 0) {
                 result = entry;
             }
@@ -11041,15 +11041,15 @@ struct BSFixedStringShortEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringShortEntry* BSFixedStringShortEntryKernel::GetNewEntry(BSFixedStringShortEntry* entries)
+BSFixedStringShortEntry* BSFixedStringShortEntryKernel::GetNewEntry(BSFixedStringShortEntry* apTable)
 {
     BSFixedStringShortEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -11079,15 +11079,15 @@ struct BSFixedStringFloatEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringFloatEntry* BSFixedStringFloatEntryKernel::GetNewEntry(BSFixedStringFloatEntry* entries)
+BSFixedStringFloatEntry* BSFixedStringFloatEntryKernel::GetNewEntry(BSFixedStringFloatEntry* apTable)
 {
     BSFixedStringFloatEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -11117,15 +11117,15 @@ struct BSFixedStringBSAnimationGraphLoadScrapperEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSAnimationGraphLoadScrapperEntry* BSFixedStringBSAnimationGraphLoadScrapperEntryKernel::GetNewEntry(BSFixedStringBSAnimationGraphLoadScrapperEntry* entries)
+BSFixedStringBSAnimationGraphLoadScrapperEntry* BSFixedStringBSAnimationGraphLoadScrapperEntryKernel::GetNewEntry(BSFixedStringBSAnimationGraphLoadScrapperEntry* apTable)
 {
     BSFixedStringBSAnimationGraphLoadScrapperEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -11144,7 +11144,7 @@ struct HashEntry
 
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_ClipGeneratorSaveData(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_ClipGeneratorSaveData(HashTable* table, HashEntry* apTable)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -11152,7 +11152,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ClipGeneratorSaveData(HashTable* ta
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &entries[table->freeCursor];
+            HashEntry* entry = &apTable[table->freeCursor];
             if (!entry->next)
                 found = entry;
         } while (!found);
@@ -11178,7 +11178,7 @@ struct Table
     uint32_t freeIndex;
 };
 
-Entry* BSTScatterTableKernel_GetNewEntry_SavedDirectAtModifierData(Table* table, Entry* entries)
+Entry* BSTScatterTableKernel_GetNewEntry_SavedDirectAtModifierData(Table* table, Entry* apTable)
 {
     uint32_t count = table->count;
     Entry* entry = 0;
@@ -11188,7 +11188,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_SavedDirectAtModifierData(Table* table,
         do
         {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            Entry* candidate = &entries[table->freeIndex];
+            Entry* candidate = &apTable[table->freeIndex];
             if (candidate->unknown090 == 0)
                 entry = candidate;
         } while (entry == 0);
@@ -11310,7 +11310,7 @@ struct HashEntry
 
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_SavedManualSelectorGeneratorData(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_SavedManualSelectorGeneratorData(HashTable* table, HashEntry* apTable)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -11318,7 +11318,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_SavedManualSelectorGeneratorData(Ha
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &entries[table->freeCursor];
+            HashEntry* entry = &apTable[table->freeCursor];
             if (!entry->next)
                 found = entry;
         } while (!found);
@@ -11345,7 +11345,7 @@ struct ScatterTable {
     uint32_t freeCursor;
 };
 
-ScatterEntry* BSTScatterTableKernel_GetNewEntry_SavedPoseMatchingGenData(ScatterTable* table, ScatterEntry* entries)
+ScatterEntry* BSTScatterTableKernel_GetNewEntry_SavedPoseMatchingGenData(ScatterTable* table, ScatterEntry* apTable)
 {
     const uint32_t freeCount = table->freeCount;
     ScatterEntry* freeEntry = nullptr;
@@ -11356,7 +11356,7 @@ ScatterEntry* BSTScatterTableKernel_GetNewEntry_SavedPoseMatchingGenData(Scatter
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            ScatterEntry* entry = &entries[index];
+            ScatterEntry* entry = &apTable[index];
             freeEntry = entry->next == nullptr ? entry : freeEntry;
         } while (freeEntry == nullptr);
 
@@ -11453,7 +11453,7 @@ public:
     uint32_t freeIndex;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_SavedSyncClipGenData(Entry* entries)
+ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_SavedSyncClipGenData(Entry* apTable)
 {
     uint32_t index = freeIndex;
     Entry* entry = 0;
@@ -11463,7 +11463,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_SavedSyncCl
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &entries[freeIndex];
+            Entry* candidate = &apTable[freeIndex];
             if (candidate->next == 0)
                 entry = candidate;
         } while (entry == 0);
@@ -11543,15 +11543,15 @@ struct BSFixedStringBoolEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBoolEntry* BSFixedStringBoolEntryKernel::GetNewEntry(BSFixedStringBoolEntry* entries)
+BSFixedStringBoolEntry* BSFixedStringBoolEntryKernel::GetNewEntry(BSFixedStringBoolEntry* apTable)
 {
     BSFixedStringBoolEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -11575,10 +11575,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_InitialReserve_SavedActiveTransitionInfo(uint32_t a_count)
+void Array::BSTArray_InitialReserve_SavedActiveTransitionInfo(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 72);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 72);
 }
 }   // namespace ns_BSTArray_InitialReserve_SavedActiveTransitionInfo
 
@@ -11597,10 +11597,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_InitialReserve_SavedIntervalTransitionInfo(uint32_t a_count)
+void Array::BSTArray_InitialReserve_SavedIntervalTransitionInfo(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_InitialReserve_SavedIntervalTransitionInfo
 
@@ -11619,10 +11619,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 16);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
 }
 }   // namespace ns_BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve
 
@@ -11641,10 +11641,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_InitialReserve_SavedLookAtModifierBoneData(uint32_t a_count)
+void Array::BSTArray_InitialReserve_SavedLookAtModifierBoneData(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 252);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 252);
 }
 }   // namespace ns_BSTArray_InitialReserve_SavedLookAtModifierBoneData
 
@@ -11666,14 +11666,14 @@ struct ScrapArray : BSScrapArrayAllocator {
     bool BSTArray_InitialSetup_SavedActiveTransitionInfo(uint32_t capacityHint, uint32_t count);
 };
 
-bool ScrapArray::BSTArray_InitialSetup_SavedActiveTransitionInfo(uint32_t capacityHint, uint32_t count)
+bool ScrapArray::BSTArray_InitialSetup_SavedActiveTransitionInfo(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     entries.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&entries, &functor, capacityHint > count ? capacityHint : count, 0x48u);
-    if (ok && count) {
-        BSTArray_ConstructDefaultItems_SavedActiveTransitionInfo(this, 0, count);
-        entries.size = count;
+    bool ok = BSTArrayBase_InitialReserve(&entries, &functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x48u);
+    if (ok && aiInitialSize) {
+        BSTArray_ConstructDefaultItems_SavedActiveTransitionInfo(this, 0, aiInitialSize);
+        entries.size = aiInitialSize;
     }
     return ok;
 }
@@ -11708,18 +11708,18 @@ public:
 
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
-bool ScrapArray::BSTArray_InitialSetup_SavedIntervalTransitionInfo(uint32_t minCount, uint32_t count)
+bool ScrapArray::BSTArray_InitialSetup_SavedIntervalTransitionInfo(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t reserve = minCount > count ? minCount : count;
+    uint32_t reserve = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     bool ok = BSTArrayBase_InitialReserve(&base, functor, reserve, sizeof(Element));
-    if (ok && count)
+    if (ok && aiInitialSize)
     {
         Element* items = (Element*)data;
-        for (uint32_t i = 0; i < count; ++i)
+        for (uint32_t i = 0; i < aiInitialSize; ++i)
             new (&items[i]) Element();
-        base.size = count;
+        base.size = aiInitialSize;
     }
     return ok;
 }
@@ -11804,7 +11804,7 @@ struct InlineArray
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
                    const void* items, uint32_t count, uint32_t index, uint32_t itemSize);
 
-void BSTArray_InsertUninitialized_int(InlineArray* array, uint32_t index)
+void BSTArray_InsertUninitialized_int(InlineArray* array, uint32_t aiIndex)
 {
     uint32_t count = (uint32_t)array->allocator.count & 0x7fffffffu;
 
@@ -11820,7 +11820,7 @@ void BSTArray_InsertUninitialized_int(InlineArray* array, uint32_t index)
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> > allocator(&array->allocator);
 
-    BSTArrayBase_InsertUninitialized(&array->base, allocator, items, count, index, sizeof(Element));
+    BSTArrayBase_InsertUninitialized(&array->base, allocator, items, count, aiIndex, sizeof(Element));
 }
 }   // namespace ns_BSTArray_InsertUninitialized_int
 
@@ -11855,7 +11855,7 @@ struct InlineArray
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
                    const void* items, uint32_t count, uint32_t index, uint32_t itemSize);
 
-void BSTArray_InsertUninitialized_int(InlineArray* array, uint32_t index)
+void BSTArray_InsertUninitialized_int(InlineArray* array, uint32_t aiIndex)
 {
     uint32_t count = (uint32_t)array->allocator.count & 0x7fffffffu;
 
@@ -11871,7 +11871,7 @@ void BSTArray_InsertUninitialized_int(InlineArray* array, uint32_t index)
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> > allocator(&array->allocator);
 
-    BSTArrayBase_InsertUninitialized(&array->base, allocator, items, count, index, sizeof(Element));
+    BSTArrayBase_InsertUninitialized(&array->base, allocator, items, count, aiIndex, sizeof(Element));
 }
 }   // namespace ns_BSTArray_InsertUninitialized_PushedSpeedContourInfo
 
@@ -11901,9 +11901,9 @@ struct BSTTupleIntBShkbAnimationGraph_PushediStateInfoArraySmall24 : BSTSmallArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleIntBShkbAnimationGraph_PushediStateInfoArraySmall24::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTTupleIntBShkbAnimationGraph_PushediStateInfoArraySmall24::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(GetData(), destIndex, srcIndex, count, 24  /* sizeof(BSTTuple<int,BShkbAnimationGraph::PushediStateInfo>) */);
+    BSTArrayBase::MoveItems(GetData(), aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(BSTTuple<int,BShkbAnimationGraph::PushediStateInfo>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_PushediStateInfo
 
@@ -11915,10 +11915,10 @@ struct Array
 	BSTArrayBase kBase;
 };
 
-void BSTArray_MoveItems_BSTTuple_BSFixedString(char* apThis, uint32_t auiDest, uint32_t auiSource, uint32_t auiCount)
+void BSTArray_MoveItems_BSTTuple_BSFixedString(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
 	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, auiDest, auiSource, auiCount, 0x10);
+	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 }   // namespace ns_BSTArray_MoveItems_BSFixedString_BSScrapArrayAllocator
 
@@ -11948,9 +11948,9 @@ struct BShkbAnimationGraph_PushedSpeedContourInfoArraySmall24 : BSTSmallArrayHea
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BShkbAnimationGraph_PushedSpeedContourInfoArraySmall24::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BShkbAnimationGraph_PushedSpeedContourInfoArraySmall24::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(GetData(), destIndex, srcIndex, count, 24  /* sizeof(BShkbAnimationGraph::PushedSpeedContourInfo) */);
+    BSTArrayBase::MoveItems(GetData(), aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(BShkbAnimationGraph::PushedSpeedContourInfo) */);
 }
 }   // namespace ns_BSTArray_MoveItems_PushedSpeedContourInfo
 
@@ -12158,7 +12158,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12172,7 +12172,7 @@ void Unknown::BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12300,7 +12300,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12314,7 +12314,7 @@ void Unknown::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

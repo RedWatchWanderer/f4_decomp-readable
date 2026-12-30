@@ -62,18 +62,18 @@ struct BSPathingSearchParameters {
     uint8_t unk0a;
 };
 
-extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, void* reader)
+extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, void* arStream)
 {
-    void** vtable = *reinterpret_cast<void***>(reader);
+    void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, void*);
     typedef void (*Fn30)(void*, void*);
-    reinterpret_cast<Fn8>(vtable[1])(reader, self);
-    vtable = *reinterpret_cast<void***>(reader);
-    reinterpret_cast<Fn8>(vtable[1])(reader, &self->unk04);
-    vtable = *reinterpret_cast<void***>(reader);
-    reinterpret_cast<Fn30>(vtable[6])(reader, &self->unk08);
-    vtable = *reinterpret_cast<void***>(reader);
-    reinterpret_cast<Fn30>(vtable[6])(reader, &self->unk0a);
+    reinterpret_cast<Fn8>(vtable[1])(arStream, self);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<Fn8>(vtable[1])(arStream, &self->unk04);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<Fn30>(vtable[6])(arStream, &self->unk08);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<Fn30>(vtable[6])(arStream, &self->unk0a);
 }
 }   // namespace ns_BSPathingSearchParameters_Read
 

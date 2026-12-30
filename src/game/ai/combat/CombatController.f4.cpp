@@ -2652,8 +2652,8 @@ void CombatController::UpdatePackageData(TESPackage* apCurrentPackage)
 	UpdateCurrentCombatStyle();
 	if (bInactive)
 	{
-		ActorSmartPtr<Actor> spAttacker(GetAttacker());
-		ActorPackage* pPackage = static_cast<Actor*>(spAttacker)->currentProcess->GetRunningPackage();
+		ActorSmartPtr<Actor> spattacker(GetAttacker());
+		ActorPackage* pPackage = static_cast<Actor*>(spattacker)->currentProcess->GetRunningPackage();
 		if (!pPackage || pPackage->IsNotFlag27Set())
 			SetInactive(false);
 	}
@@ -4769,14 +4769,14 @@ void CombatController::StartHoldPosition(TESPackage* apPackage, const IAIWorldLo
                                          const IAIWorldLocation* apHoldPreferredLocation,
                                          const IAIWorldLocation* apHoldUntilEngagedLocation)
 {
-    CombatAreaHoldPosition::Area areas[3] = {
+    CombatAreaHoldPosition::Area holdAreaArray[3] = {
         CombatAreaHoldPosition::Area(apHoldLocation),
         CombatAreaHoldPosition::Area(apHoldPreferredLocation),
         CombatAreaHoldPosition::Area(apHoldUntilEngagedLocation),
     };
-    if (areas[0].location || areas[1].location || areas[2].location) {
+    if (holdAreaArray[0].location || holdAreaArray[1].location || holdAreaArray[2].location) {
         CombatAreaHoldPosition* area =
-            new (MemoryManager::GetSingleton().Allocate(sizeof(CombatAreaHoldPosition), 0, false)) CombatAreaHoldPosition(this, areas);
+            new (MemoryManager::GetSingleton().Allocate(sizeof(CombatAreaHoldPosition), 0, false)) CombatAreaHoldPosition(this, holdAreaArray);
         area->package = apPackage;
         holdPositionAreas.Add(area);
     }
@@ -5218,8 +5218,8 @@ bool CombatController::IsTargetReachable(float afRadius) const
     }
     else
     {
-        CombatActorPtr spTarget(GetTargetRef());
-        if (!CanReachLocation(spTarget->GetWorldLocation(), afRadius))
+        CombatActorPtr sptarget(GetTargetRef());
+        if (!CanReachLocation(sptarget->GetWorldLocation(), afRadius))
             bReachable = false;
     }
     return bReachable;
@@ -5564,14 +5564,14 @@ struct CombatEventSource
     BSSpinLock lock;
 };
 
-bool CombatEventSource::CombatEventSource_IsRegistered_CombatActorHitEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatActorHitEvent(Argument* arDelegate)
 {
     AutoLock guard(lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatActorHitEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatActorHitEvent
@@ -5655,14 +5655,14 @@ struct CombatEventSource {
     bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource::IsRegistered(void* argument)
+bool CombatEventSource::IsRegistered(void* arDelegate)
 {
     ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatAreaChangedEvent_uiEventID;
     bool result = false;
     void* value;
     if (GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }
@@ -5779,14 +5779,14 @@ struct CombatEventSource
     BSSpinLock lock;
 };
 
-bool CombatEventSource::CombatEventSource_IsRegistered_CombatMeleeAttackEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatMeleeAttackEvent(Argument* arDelegate)
 {
     AutoLock guard(lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatMeleeAttackEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMeleeAttackEvent
@@ -5902,14 +5902,14 @@ struct CombatEventSource
     BSSpinLock lock;
 };
 
-bool CombatEventSource::CombatEventSource_IsRegistered_CombatProjectileFiredEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatProjectileFiredEvent(Argument* arDelegate)
 {
     AutoLock guard(lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatProjectileFiredEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatProjectileFiredEvent

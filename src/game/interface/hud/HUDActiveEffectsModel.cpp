@@ -33,9 +33,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActiveEffectsModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActiveEffectsModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -56,10 +56,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDActiveEffectsModel_lambda_4b841932_operator_call(void* context, Entry** item)
+bool HUDActiveEffectsModel_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -95,10 +95,10 @@ namespace ns_nsHUDActiveEffects_UpdateSetting {
 extern uint32_t nsHUDActiveEffects_uHUDActiveEffectWidget_uValue_str;  // the stored level
 
 // src: reasoned name. Stores the level, at most 2.
-void nsHUDActiveEffects_UpdateSetting(uint32_t level)
+void nsHUDActiveEffects_UpdateSetting(uint32_t aNewSetting)
 {
     uint32_t limit = 2;
-    nsHUDActiveEffects_uHUDActiveEffectWidget_uValue_str = level > limit ? limit : level;
+    nsHUDActiveEffects_uHUDActiveEffectWidget_uValue_str = aNewSetting > limit ? limit : aNewSetting;
 }
 }   // namespace ns_nsHUDActiveEffects_UpdateSetting
 
@@ -251,10 +251,10 @@ struct AssignedBlock20 {
 
 // src: reasoned name (operator= on the 0x20-byte value). Copies the other value with memcpy_s unless it is this one;
 // returns this one.
-AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value, const AssignedBlock20* other)
+AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value, const AssignedBlock20* arRHS)
 {
-    if (value != other) {
-        memcpy_s(value, sizeof(AssignedBlock20), other, sizeof(AssignedBlock20));
+    if (value != arRHS) {
+        memcpy_s(value, sizeof(AssignedBlock20), arRHS, sizeof(AssignedBlock20));
     }
     return value;
 }
@@ -641,13 +641,13 @@ struct HUDActiveEffectsModel
     void AddActiveEffect(EntryKey* const& key);
 };
 
-void HUDActiveEffectsModel::AddActiveEffect(EntryKey* const& key)
+void HUDActiveEffectsModel::AddActiveEffect(EntryKey* const& arEffectData)
 {
     EntryLockScope scope;
     scope.Enter(&PlayerActiveEffectsLock);
-    if (PlayerActiveEffectsA.Find(key) == -1)
+    if (PlayerActiveEffectsA.Find(arEffectData) == -1)
     {
-        BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(&PlayerActiveEffectsA, key);
+        BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(&PlayerActiveEffectsA, arEffectData);
     }
     scope.Leave();
 }
@@ -844,9 +844,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActiveEffectsModel_lambda_26ed5e40_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActiveEffectsModel_lambda_26ed5e40_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -864,9 +864,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActiveEffectsModel_lambda_039f23f9_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActiveEffectsModel_lambda_039f23f9_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -884,9 +884,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActiveEffectsModel_lambda_279b925a_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActiveEffectsModel_lambda_279b925a_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -901,10 +901,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActiveEffectsModel_lambda_48849f2e_operator_call(void* context, ManagedObject* const& object)
+bool HUDActiveEffectsModel_lambda_48849f2e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -921,10 +921,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActiveEffectsModel_lambda_48849f2e_helper_func_cdecl(ManagedObject* const& object)
+bool HUDActiveEffectsModel_lambda_48849f2e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -940,9 +940,9 @@ namespace ns_HUDActiveEffectsModel_lambda_8b639163_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDActiveEffectsModel_lambda_8b639163_operator_call(void*, void** handle)
+bool HUDActiveEffectsModel_lambda_8b639163_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_8b639163_operator_call
@@ -953,8 +953,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDActiveEffectsModel_lambda_8b639163_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDActiveEffectsModel_lambda_8b639163_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_8b639163_helper_func_cdecl
@@ -966,10 +966,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActiveEffectsModel_lambda_a9fd39b0_operator_call(void* context, ManagedObject* const& object)
+bool HUDActiveEffectsModel_lambda_a9fd39b0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -986,10 +986,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActiveEffectsModel_lambda_a9fd39b0_helper_func_cdecl(ManagedObject* const& object)
+bool HUDActiveEffectsModel_lambda_a9fd39b0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1007,11 +1007,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_EndLoadGameEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_EndLoadGameEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1027,11 +1027,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_EndLoadGameEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_EndLoadGameEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1177,11 +1177,11 @@ struct ElementList {
 int HUDActiveEffectsModel_lambda_7136aa7d_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_7136aa7d(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_7136aa7d(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = HUDActiveEffectsModel_lambda_7136aa7d_operator_call(context, &element);
+        result = HUDActiveEffectsModel_lambda_7136aa7d_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -1236,11 +1236,11 @@ struct MagicTarget {
 void BSTArray_ForEach_lambda_7136aa7d(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_lambda_7136aa7d(node, arg);
+        BSTArray_ForEach_lambda_7136aa7d(node, arFunc);
         --node->busy;
     }
 }
@@ -1259,10 +1259,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;  // the cach
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent) {
-        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_EndLoadGameEvent
@@ -1280,10 +1280,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;  // the cach
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent) {
-        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EndLoadGameEvent
@@ -1295,11 +1295,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_EndLoadGameEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_EndLoadGameEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1314,11 +1314,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_EndLoadGameEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_EndLoadGameEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1335,13 +1335,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(void*, void*);
 extern "C" void BSTEventSource_PlayerActiveEffectIconsEvent_Notify(void*, void*);
 
-void BSTGlobalEvent_Notify_PlayerActiveEffectIconsEvent(void* self) {
+void BSTGlobalEvent_Notify_PlayerActiveEffectIconsEvent(void* arEvent) {
     void* p = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
     if (!p) {
         p = BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent = p;
     }
-    BSTEventSource_PlayerActiveEffectIconsEvent_Notify((char*)p + 0x10, self);
+    BSTEventSource_PlayerActiveEffectIconsEvent_Notify((char*)p + 0x10, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerActiveEffectIconsEvent
 
@@ -1432,10 +1432,10 @@ struct OptionalBlock20 {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(OptionalBlock20* optional, const PlayerActiveEffectIcons* value)
+OptionalBlock20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(OptionalBlock20* optional, const PlayerActiveEffectIcons* arValue)
 {
     optional->present = false;
-    memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), value, sizeof(PlayerActiveEffectIcons));
+    memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), arValue, sizeof(PlayerActiveEffectIcons));
     optional->present = true;
     return optional;
 }
@@ -1488,10 +1488,10 @@ struct OptionalBlock20 {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* BSTValueEvent_PlayerActiveEffectIcons_ctor(OptionalBlock20* optional, const PlayerActiveEffectIcons* value)
+OptionalBlock20* BSTValueEvent_PlayerActiveEffectIcons_ctor(OptionalBlock20* optional, const PlayerActiveEffectIcons* arEventValue)
 {
     optional->present = false;
-    memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), value, sizeof(PlayerActiveEffectIcons));
+    memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), arEventValue, sizeof(PlayerActiveEffectIcons));
     optional->present = true;
     return optional;
 }
@@ -1554,10 +1554,10 @@ struct PlayerActiveEffectIconsEvent {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-PlayerActiveEffectIconsEvent* PlayerActiveEffectIconsEvent_ctor(PlayerActiveEffectIconsEvent* optional, const PlayerActiveEffectIcons& value)
+PlayerActiveEffectIconsEvent* PlayerActiveEffectIconsEvent_ctor(PlayerActiveEffectIconsEvent* optional, const PlayerActiveEffectIcons& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    memcpy_s(&optional->OptionalValue, sizeof(PlayerActiveEffectIcons), &value, sizeof(PlayerActiveEffectIcons));
+    memcpy_s(&optional->OptionalValue, sizeof(PlayerActiveEffectIcons), &arValue, sizeof(PlayerActiveEffectIcons));
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -2012,14 +2012,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2045,14 +2045,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -2111,13 +2111,13 @@ struct EntryArray
     uint32_t BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const PlayerActiveEffectData& entry);
 };
 
-uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const PlayerActiveEffectData& entry)
+uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const PlayerActiveEffectData& aValue)
 {
     const uint32_t capacity = storage.capacityAndMode & 0x7fffffffu;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > allocator(&storage);
     const uint32_t index = count.AddUninitialized(allocator, capacity, sizeof(PlayerActiveEffectData));
     if (index != uint32_t(-1))
-        new (static_cast<PlayerActiveEffectData*>(storage.Data()) + index) PlayerActiveEffectData(entry);
+        new (static_cast<PlayerActiveEffectData*>(storage.Data()) + index) PlayerActiveEffectData(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add
@@ -2280,10 +2280,10 @@ struct BSTEventSinkEndLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkEndLoadGameEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkEndLoadGameEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2576,9 +2576,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2604,10 +2604,10 @@ struct SmallArray400 : public BSTSmallArrayHeapAllocator<0x400>, public BSTArray
 
 // src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0x10-byte items
 // from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_MoveItems_PlayerActiveEffectData(SmallArray400* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_PlayerActiveEffectData(SmallArray400* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
     void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    array->MoveItems(data, destIndex, srcIndex, count, 0x10);
+    array->MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 }   // namespace ns_BSTArray_MoveItems_PlayerActiveEffectData
 
@@ -2721,7 +2721,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2735,7 +2735,7 @@ void Unknown::BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2799,10 +2799,10 @@ extern BSTGlobalEvent::EventSource<EndLoadGameEvent >* BSTSingletonSDMBase_pinst
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<EndLoadGameEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<EndLoadGameEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global) {
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global = nullptr;
@@ -2849,15 +2849,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2865,14 +2865,14 @@ void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2880,11 +2880,11 @@ void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -2939,15 +2939,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2955,14 +2955,14 @@ void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* so
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2970,11 +2970,11 @@ void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* so
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -3118,18 +3118,18 @@ EffectIterator EffectArray::RemoveAt(EffectIterator aWhere)
 
 // @f4 0x140a0d200
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -3331,10 +3331,10 @@ void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(LockedValue
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent(LockedValueOwner30* owner, const void* newValue)
+bool BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent(LockedValueOwner30* owner, const void* arValue)
 {
     BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent(owner->value, newValue);
+    bool changed = BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent(owner->value, arValue);
     if (changed) {
         BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(owner);
     }
@@ -3423,25 +3423,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -3531,25 +3531,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

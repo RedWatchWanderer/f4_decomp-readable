@@ -262,11 +262,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager
 
@@ -367,7 +367,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_uint(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_uint(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -375,12 +375,12 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_uint(PoolOwner* own
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -428,7 +428,7 @@ struct Table {
 };
 
 // Releases the arrays owned by the table's entries and optionally the entry storage.
-void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(Table* table, int unused, bool freeEntries) {
+void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(Table* table, int aFunctor, bool abFreeMemory) {
     TableEntry* entries = table->entries;
     if (entries) {
         uint32_t remaining = table->count;
@@ -454,7 +454,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(Table* 
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             void* memory = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -494,21 +494,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -522,7 +522,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOp
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -534,7 +534,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOp
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -552,12 +552,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray(table);
     }
 }
@@ -767,19 +767,19 @@ struct Alloc {
     uint32_t unk14;
 };
 
-extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* self, void* unused, Alloc* obj)
+extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* self, void* unused, Alloc* apItem)
 {
-    if (obj != nullptr) {
-        if (obj->data != nullptr) {
-            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(obj));
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x10) = 0;
+    if (apItem != nullptr) {
+        if (apItem->data != nullptr) {
+            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(apItem));
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apItem) + 0x10) = 0;
         }
-        BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
-        BSTArrayHeapAllocator_dtor(obj);
+        BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
+        BSTArrayHeapAllocator_dtor(apItem);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
     return 1;
 }
@@ -851,13 +851,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray
 
@@ -871,10 +871,10 @@ struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSPathEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSPathEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -892,12 +892,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSPathingRequest_BSTArray(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSPathingRequest_BSTArray(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathingRequest_BSTArray
 
@@ -912,12 +912,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -953,10 +953,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -965,7 +965,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, c
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -978,7 +978,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, c
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -1033,10 +1033,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathEventManager(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathEventManager(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathEventManager
@@ -1157,7 +1157,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSPathEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSPathEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1171,7 +1171,7 @@ void Unknown::BSTEventSource_BSPathEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1288,14 +1288,14 @@ void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, unsigned __int64 aData, uns
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(PathingScatterTableKernel* apKernel, void* apEntries, unsigned int aCRC,
                    const PathingRequest** apKey, const AlwaysMatchFunctor& aFunctor);
 
-void BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apThis, const PathingRequest** apKey)
+void BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apThis, const PathingRequest** aKey)
 {
     AlwaysMatchFunctor functor;
     unsigned int aiCRC;
     PathingScatterTableKernel* kernel = &apThis->ScatterTable;
 
-    BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*apKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(kernel, kernel->pTable, aiCRC, apKey, functor);
+    BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(kernel, kernel->pTable, aiCRC, aKey, functor);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSPathingRequest_BSTArray
 
@@ -1303,10 +1303,10 @@ void BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apTh
 namespace ns_BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray
 
@@ -1315,12 +1315,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray
 
@@ -1329,13 +1329,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTab
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSPathingRequest_BSTArray(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1344,7 +1344,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAl
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1352,7 +1352,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAl
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }

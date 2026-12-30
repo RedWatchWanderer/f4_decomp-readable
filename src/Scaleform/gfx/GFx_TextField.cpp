@@ -848,13 +848,13 @@ struct Object
 
 void Scaleform_RefCountImpl_AddRef(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField_2(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField_2(Object* apArg1, void* pobj)
 {
-    if (apArg2 != 0)
+    if (pobj != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2);
+        Scaleform_RefCountImpl_AddRef(pobj);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = pobj;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField_2
@@ -1136,9 +1136,9 @@ struct Object
 };
 
 
-Object* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField(Object* apArg1, void* apArg2)
+Object* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField(Object* apArg1, void* arr)
 {
-    apArg1->m0 = apArg2;
+    apArg1->m0 = arr;
     apArg1->m8 = 0;
     return apArg1;
 }
@@ -1162,10 +1162,10 @@ struct Object2
 };
 
 
-Object2* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_2(Object2* apArg1, Object* apArg2)
+Object2* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_2(Object2* apArg1, Object* it)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
+    apArg1->m0 = it->m0;
+    apArg1->m8 = it->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_2
@@ -1200,10 +1200,10 @@ struct Object
 };
 
 
-Object* Scaleform_StringLH_HashNode_NodeRef_ctor(Object* apArg1, void* apArg2, void* apArg3)
+Object* Scaleform_StringLH_HashNode_NodeRef_ctor(Object* apArg1, void* f, void* s)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
+    apArg1->m0 = f;
+    apArg1->m8 = s;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_NodeRef_ctor
@@ -1226,10 +1226,10 @@ struct Object2
 };
 
 
-Object2* Scaleform_WStringBuffer_ReserveHeader_ctor_GFx_TextField(Object2* apArg1, ReserveHeader* apArg2)
+Object2* Scaleform_WStringBuffer_ReserveHeader_ctor_GFx_TextField(Object2* apArg1, ReserveHeader* other)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
+    apArg1->m0 = other->m0;
+    apArg1->m8 = other->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_WStringBuffer_ReserveHeader_ctor_GFx_TextField
@@ -1245,10 +1245,10 @@ struct ReserveHeader
 };
 
 
-ReserveHeader* Scaleform_WStringBuffer_ReserveHeader_ctor_wchar_t(ReserveHeader* apArg1, void* apArg2, void* apArg3)
+ReserveHeader* Scaleform_WStringBuffer_ReserveHeader_ctor_wchar_t(ReserveHeader* apArg1, void* pbuffer, void* size)
 {
-    apArg1->pBuffer = apArg2;
-    apArg1->Size = apArg3;
+    apArg1->pBuffer = pbuffer;
+    apArg1->Size = size;
     return apArg1;
 }
 }   // namespace ns_Scaleform_WStringBuffer_ReserveHeader_ctor_wchar_t
@@ -2031,11 +2031,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_NewOverrideBase_323_operator_new(void* apArg1, void* apArg2)
+void Scaleform_NewOverrideBase_323_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x143;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_323_operator_new
 
@@ -2064,11 +2064,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new(void* apArg1, void* apArg2)
+void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x4a;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new
 
@@ -2097,11 +2097,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_StringHashLH_operator_new(void* apArg1, void* apArg2)
+void Scaleform_StringHashLH_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 2;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_StringHashLH_operator_new
 
@@ -2122,9 +2122,9 @@ struct Object2
 };
 
 
-void* Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign(Object* apArg1, void* p)
 {
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         if (apArg1->m0 != 0)
         {
@@ -2135,9 +2135,9 @@ void* Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign(Ob
                 value->vf0(1);
             }
         }
-        apArg1->m0 = (Object2*)apArg2;
+        apArg1->m0 = (Object2*)p;
     }
-    apArg1->m8 = (apArg2 != 0);
+    apArg1->m8 = (p != 0);
     return apArg1;
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign
@@ -2152,9 +2152,9 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextField(Holder* destination, Holder* source)
+Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextField(Holder* destination, Holder* src)
 {
-    RefCounted* replacement = source->object;
+    RefCounted* replacement = src->object;
     if (replacement != NULL)
         ++replacement->refCount;
 
@@ -2162,7 +2162,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextFi
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextField
@@ -2179,17 +2179,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_Clipboard_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_Clipboard_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Clipboard_operator_assign
@@ -2237,11 +2237,11 @@ public:
 void Scaleform_RefCountImpl_Release(void* apObject);
 
 // src: PC_PDB_2019 0x142290660
-ScaleformPtr* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField(ScaleformPtr* apThis, ScaleformEditorKit& arSrc)
+ScaleformPtr* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField(ScaleformPtr* apThis, ScaleformEditorKit& src)
 {
     if (apThis->m_pObject != 0)
         Scaleform_RefCountImpl_Release(apThis->m_pObject);
-    apThis->m_pObject = &arSrc;
+    apThis->m_pObject = &src;
     return apThis;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField
@@ -2264,17 +2264,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField_2(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField_2(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField_2
@@ -2324,17 +2324,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField_2
@@ -2385,9 +2385,9 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign(Holder* destination, Holder* source)
+Holder* Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign(Holder* destination, Holder* src)
 {
-    RefCounted* replacement = source->object;
+    RefCounted* replacement = src->object;
     if (replacement != NULL)
         ++replacement->refCount;
 
@@ -2395,7 +2395,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign(Holder* d
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign_GFx_TextField_2
@@ -2412,17 +2412,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_TextKeyMap_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_TextKeyMap_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextKeyMap_operator_assign
@@ -3399,7 +3399,7 @@ void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_String_ctor_char_SF_String_2(void*, void*);
 void Scaleform_HashSetBase_Set_ImageDesc(void*, void*, void*);
 
-void TextField::AddIdImageDescAssoc(void* apArg2, ImageDesc* apArg3)
+void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
 {
     int tmp;
     void* tmp2;
@@ -3420,7 +3420,7 @@ void TextField::AddIdImageDescAssoc(void* apArg2, ImageDesc* apArg3)
         ++apArg3->RefCount;
     }
     tmp3 = apArg3;
-    Scaleform_String_ctor_char_SF_String_2(&tmp2, apArg2);
+    Scaleform_String_ctor_char_SF_String_2(&tmp2, idStr);
     void* value3 = m120;
     tmp4.m0 = &tmp2;
     tmp4.m8 = &tmp3;
@@ -3788,12 +3788,12 @@ struct Object
     float y;
 };
 
-Object* Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance(Object* point, float angle, float radius)
+Object* Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance(Object* point, float angle, float distance)
 {
     float cosAngle = cosf(angle);
-    point->x = cosAngle * radius;
+    point->x = cosAngle * distance;
     float sinAngle = sinf(angle);
-    point->y = sinAngle * radius;
+    point->y = sinAngle * distance;
     return point;
 }
 }   // namespace ns_Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance
@@ -4004,19 +4004,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_ImageDesc(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_ImageDesc(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_ImageDesc(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_ImageDesc(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_ImageDesc(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_ImageDesc(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_ImageDesc(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_ImageDesc
 
@@ -4499,25 +4499,25 @@ public:
 };
 
 // src: PC_PDB_2019 0x142292450
-void TextField::CommitCompositionString(const wchar_t* text, size_t length)
+void TextField::CommitCompositionString(const wchar_t* pstr, size_t len)
 {
     if (pDocument->pEditorKit.GetPtr()) {
         Text::CompositionString* composition = pDocument->pEditorKit->GetCompositionString();
         if (composition) {
             composition->AddRef();
-            if (!text) {
-                text = composition->GetText();
-                length = composition->GetLength();
-            } else if (length == size_t(-1)) {
-                length = SFwcslen(text);
+            if (!pstr) {
+                pstr = composition->GetText();
+                len = composition->GetLength();
+            } else if (len == size_t(-1)) {
+                len = SFwcslen(pstr);
             }
             size_t documentLength = pDocument->GetLength();
             Render::Text::DocView* document = pDocument.GetPtr();
             const size_t maxLength = document->GetMaxLength();
             Text::EditorKit* editor = document->pEditorKit.GetPtr();
             editor->SetCursorPos(composition->GetPosition(), false);
-            for (size_t i = 0; i < length && documentLength < maxLength; ++i) {
-                if (pDocument->pEditorKit->OnChar(text[i]))
+            for (size_t i = 0; i < len && documentLength < maxLength; ++i) {
+                if (pDocument->pEditorKit->OnChar(pstr[i]))
                     ++documentLength;
             }
             composition->SetText(str_empty_69);
@@ -4593,16 +4593,16 @@ extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 extern void Scaleform_Render_TreeText_NodeData_ctor_2(uint64_t);
 extern void Scaleform_Render_TreeText_Init_DocView(uint64_t, uint64_t);
 
-int64_t * Scaleform_GFx_TextField_CreateRenderNode(int64_t argument1,int64_t *argument2,uint64_t *argument3)
+int64_t * Scaleform_GFx_TextField_CreateRenderNode(int64_t argument1,int64_t *argument2,uint64_t *context)
 {
   int64_t *value1;
   int64_t value2;
 
-  value2 = ((Callback3R)(*(uint64_t *)(*(int64_t *)*argument3 + 0x50)))((uint64_t)((int64_t *)*argument3), (uint64_t)(0xb0), (uint64_t)(0));
+  value2 = ((Callback3R)(*(uint64_t *)(*(int64_t *)*context + 0x50)))((uint64_t)((int64_t *)*context), (uint64_t)(0xb0), (uint64_t)(0));
   if (value2 != 0) {
     Scaleform_Render_TreeText_NodeData_ctor_2((uint64_t)(value2));
   }
-  value2 = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(argument3), (uint64_t)(value2));
+  value2 = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(context), (uint64_t)(value2));
   Scaleform_Render_TreeText_Init_DocView((uint64_t)(value2), (uint64_t)(*(uint64_t *)(argument1 + 0xe0)));
   if (value2 != 0) {
     *(int64_t *)(value2 + 8) = *(int64_t *)(value2 + 8) + 1;
@@ -4873,13 +4873,13 @@ struct Slots
 __int64 Scaleform_GFx_DisplayObjectBase_GetRenderNode(__int64, __int64, __int64, __int64);
 void Scaleform_Render_TreeText_NotifyLayoutChanged(__int64);
 
-void Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorBlink(__int64 self, __int64 editor, __int64 third, __int64 fourth)
+void Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorBlink(__int64 self, __int64 editor, __int64 cursorState, __int64 fourth)
 {
     Slots slots;
     (&slots.first)[0] = *(__int64*)editor;
     __int64 shifted = self - 0x130;
     (&slots.second)[0] = *((__int64*)editor + 1);
-    __int64 result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(shifted, editor, third, fourth);
+    __int64 result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(shifted, editor, cursorState, fourth);
     Scaleform_Render_TreeText_NotifyLayoutChanged(result);
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorBlink
@@ -5018,9 +5018,9 @@ public:
 }
 }
 
-unsigned int Scaleform::Render::Text::DocView::DocumentListener::Editor_OnKey(class Scaleform::Render::Text::EditorKitBase &, unsigned int arg1)
+unsigned int Scaleform::Render::Text::DocView::DocumentListener::Editor_OnKey(class Scaleform::Render::Text::EditorKitBase &, unsigned int keyCode)
 {
-    return arg1;
+    return keyCode;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentListener_Editor_OnKey
 
@@ -6941,19 +6941,19 @@ struct Source {
 
 void Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(void* a, ResourceBindData* result, int value);
 
-ResourceBindData* Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle(void* a, ResourceBindData* result, Source* source)
+ResourceBindData* Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle(void* a, ResourceBindData* result, Source* h)
 {
     result->pResource.object = 0;
     result->pBinding = 0;
 
-    if (source->kind == 1) {
-        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, *(int*)((char*)source + 8));
+    if (h->kind == 1) {
+        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, *(int*)((char*)h + 8));
         return result;
     }
 
     result->pBinding = a;
 
-    result->pResource = source->kind == 0 ? source->payload : 0;
+    result->pResource = h->kind == 0 ? h->payload : 0;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle
@@ -7289,9 +7289,9 @@ inline Scaleform::String::~String() {
 }
 
 // src: PC_PDB_2019 0x142294760
-Scaleform::GFx::ASString Scaleform::GFx::TextField::GetText(bool html) const {
+Scaleform::GFx::ASString Scaleform::GFx::TextField::GetText(bool reqHtml) const {
     ASStringManager* const manager = GetStringManager();
-    if (html) {
+    if (reqHtml) {
         if (adapterOffset) {
             if (Adapter()->Script()->HasSourceText()) {
                 return ASString(manager, sourceText);
@@ -7737,15 +7737,15 @@ void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
 void Scaleform_GFx_Text_CompositionString_HighlightText(void*, void*, void*, int);
 void Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::HighlightCompositionStringText(void* apArg2, void* apArg3, int apArg4)
+void TextField::HighlightCompositionStringText(void* posInCompStr, void* len, int hcategory)
 {
     if (me0->md8 != 0)
     {
-        void* result = me0->md8->vf7(apArg2, apArg3, apArg4);
+        void* result = me0->md8->vf7(posInCompStr, len, hcategory);
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);
-            Scaleform_GFx_Text_CompositionString_HighlightText(result, apArg2, apArg3, apArg4);
+            Scaleform_GFx_Text_CompositionString_HighlightText(result, posInCompStr, len, hcategory);
             void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
             Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
             Scaleform_RefCountImpl_Release(result);
@@ -7859,20 +7859,20 @@ void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_RangeDataArray_ExpandRange_GFx(void*, void*, void*, void*);
 void Scaleform_RangeDataArray_SetRange_GFx_TextField(void*, void*);
 
-void Scaleform_RangeDataArray_InsertRange(void* apArg1, void* apArg2, void* apArg3, UrlZone* apArg4)
+void Scaleform_RangeDataArray_InsertRange(void* apArg1, void* startPos, void* length, UrlZone* data)
 {
     StackObj20 tmp;
-    Scaleform_RangeDataArray_ExpandRange_GFx(apArg1, apArg2, apArg3, apArg4);
-    StyledText* value2 = apArg4->m0;
-    tmp.m0 = apArg2;
-    tmp.m8 = apArg3;
+    Scaleform_RangeDataArray_ExpandRange_GFx(apArg1, startPos, length, data);
+    StyledText* value2 = data->m0;
+    tmp.m0 = startPos;
+    tmp.m8 = length;
     if (value2 != 0)
     {
         ++value2->m8;
     }
-    tmp.m10 = apArg4->m0;
-    tmp.m18 = apArg4->m8;
-    tmp.m1c = apArg4->mc;
+    tmp.m10 = data->m0;
+    tmp.m18 = data->m8;
+    tmp.m1c = data->mc;
     Scaleform_RangeDataArray_SetRange_GFx_TextField(apArg1, &tmp);
     if (tmp.m10 != 0)
     {
@@ -9514,12 +9514,12 @@ void Scaleform_Render_Text_DocView_SetVScrollOffset(void* buffer, uint32_t count
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-bool Scaleform_GFx_TextField_OnMouseWheelEvent(TextField* object, int amount)
+bool Scaleform_GFx_TextField_OnMouseWheelEvent(TextField* object, int mwDelta)
 {
     if (((uint8_t)(object->flags >> 7) & 1) != 0)
     {
         uint32_t available = Scaleform_Render_Text_DocView_GetVScrollOffset(object->buffer);
-        uint32_t remaining = available - amount;
+        uint32_t remaining = available - mwDelta;
         if ((int32_t)remaining < 0)
             remaining = 0;
 
@@ -10155,9 +10155,9 @@ struct CSSHolderBase
 };
 
 
-void Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_Reset(Object* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_Reset(Object* apArg1, void* p, unsigned char owner)
 {
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         if (apArg1->m0 != 0)
         {
@@ -10165,14 +10165,14 @@ void Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_Reset(Object* apArg
             {
                 CSSHolderBase* value = apArg1->m0;
                 apArg1->m8 = 0;
-                value->vf0(1, apArg3);
+                value->vf0(1, owner);
             }
         }
-        apArg1->m0 = (CSSHolderBase*)apArg2;
+        apArg1->m0 = (CSSHolderBase*)p;
     }
-    if (apArg2 != 0)
+    if (p != 0)
     {
-        if (apArg3 != 0)
+        if (owner != 0)
         {
             apArg1->m8 = 1;
             return;
@@ -10207,12 +10207,12 @@ void Scaleform_GFx_Text_EditorKit_ResetBlink(EditorKit* inner, uint8_t a, uint8_
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(LocalOuter*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::ResetBlink(bool a, bool b)
+void TextField::ResetBlink(bool state, bool blocked)
 {
     EditorKit* inner = holder->inner;
     if (inner != 0 && !inner->unk10())
     {
-        Scaleform_GFx_Text_EditorKit_ResetBlink(holder->inner, a, b);
+        Scaleform_GFx_Text_EditorKit_ResetBlink(holder->inner, state, blocked);
         Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((LocalOuter*)this));
     }
 }
@@ -10576,12 +10576,12 @@ struct StackObj20
 
 void Scaleform_HashSetBase_Set_ImageDesc(void*, void*, void*);
 
-void Scaleform_StringHashLH_Set_Ptr(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_StringHashLH_Set_Ptr(void* apArg1, void* key, void* value)
 {
-    StackObj20 tmp;
-    tmp.m8 = apArg3;
-    tmp.m0 = apArg2;
-    Scaleform_HashSetBase_Set_ImageDesc(apArg1, apArg1, &tmp);
+    StackObj20 e;
+    e.m8 = value;
+    e.m0 = key;
+    Scaleform_HashSetBase_Set_ImageDesc(apArg1, apArg1, &e);
 }
 }   // namespace ns_Scaleform_StringHashLH_Set_Ptr
 
@@ -10732,9 +10732,9 @@ struct TextField {
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField* outer);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void* value);
 
-void* TextField::SetBackgroundColor(unsigned long value)
+void* TextField::SetBackgroundColor(unsigned long rgb)
 {
-    inner->flags = value;
+    inner->flags = rgb;
     return Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetBackgroundColor_ulong
@@ -11253,17 +11253,17 @@ struct EditorKit
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void EditorKit::SetClipboard(void* apArg2)
+void EditorKit::SetClipboard(void* pclipbrd)
 {
-    if (apArg2 != 0)
+    if (pclipbrd != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(pclipbrd, pclipbrd);
     }
     if (pClipboard != 0)
     {
         Scaleform_RefCountImpl_Release(pClipboard);
     }
-    pClipboard = apArg2;
+    pClipboard = pclipbrd;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetClipboard
 
@@ -11304,15 +11304,15 @@ void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
 void Scaleform_GFx_Text_CompositionString_SetPosition(void*, void*);
 void Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::SetCompositionStringPosition(void* apArg2)
+void TextField::SetCompositionStringPosition(void* pos)
 {
     if (me0->md8 != 0)
     {
-        void* result = me0->md8->vf7(apArg2);
+        void* result = me0->md8->vf7(pos);
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);
-            Scaleform_GFx_Text_CompositionString_SetPosition(result, apArg2);
+            Scaleform_GFx_Text_CompositionString_SetPosition(result, pos);
             void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
             Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
             Scaleform_RefCountImpl_Release(result);
@@ -11358,15 +11358,15 @@ void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
 void Scaleform_GFx_Text_CompositionString_SetText(void*, void*, void*);
 void Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::SetCompositionStringText(void* apArg2, void* apArg3)
+void TextField::SetCompositionStringText(void* pstr, void* len)
 {
     if (me0->md8 != 0)
     {
-        void* result = me0->md8->vf7(apArg2, apArg3);
+        void* result = me0->md8->vf7(pstr, len);
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);
-            Scaleform_GFx_Text_CompositionString_SetText(result, apArg2, apArg3);
+            Scaleform_GFx_Text_CompositionString_SetText(result, pstr, len);
             void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
             Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
             Scaleform_RefCountImpl_Release(result);
@@ -11412,15 +11412,15 @@ void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
 void Scaleform_GFx_Text_CompositionString_SetCursorPosition(void*, void*);
 void Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::SetCursorInCompositionString(void* apArg2)
+void TextField::SetCursorInCompositionString(void* pos)
 {
     if (me0->md8 != 0)
     {
-        void* result = me0->md8->vf7(apArg2);
+        void* result = me0->md8->vf7(pos);
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);
-            Scaleform_GFx_Text_CompositionString_SetCursorPosition(result, apArg2);
+            Scaleform_GFx_Text_CompositionString_SetCursorPosition(result, pos);
             void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
             Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
             Scaleform_RefCountImpl_Release(result);
@@ -11531,30 +11531,30 @@ struct Object3
 
 unsigned char Scaleform_Render_Text_TextFilter_operator_eq(void*, void*);
 
-bool DocView::SetFilters(TextFilter* apArg2)
+bool DocView::SetFilters(TextFilter* f)
 {
-    if ((Scaleform_Render_Text_TextFilter_operator_eq(&me0, apArg2)) != 0)
+    if ((Scaleform_Render_Text_TextFilter_operator_eq(&me0, f)) != 0)
     {
         return false;
     }
     Object3* sub = (Object3*)&me0;
-    sub->m10 = apArg2->m10;
-    sub->m14 = apArg2->m14;
-    sub->m18 = apArg2->m18;
-    sub->m1c = apArg2->m1c;
-    sub->m20 = apArg2->m20;
-    sub->m24 = apArg2->m24;
-    sub->m28 = apArg2->m28;
-    float value2 = apArg2->ShadowParams_Offset_y;
-    sub->m2c = apArg2->m2c;
+    sub->m10 = f->m10;
+    sub->m14 = f->m14;
+    sub->m18 = f->m18;
+    sub->m1c = f->m1c;
+    sub->m20 = f->m20;
+    sub->m24 = f->m24;
+    sub->m28 = f->m28;
+    float value2 = f->ShadowParams_Offset_y;
+    sub->m2c = f->m2c;
     sub->m30 = value2;
-    sub->m34 = apArg2->m34;
-    sub->m38 = apArg2->m38;
-    sub->m3c = apArg2->m3c;
-    sub->m40 = apArg2->m40;
-    sub->m44 = apArg2->m44;
-    sub->m48 = apArg2->m48;
-    sub->m4c = apArg2->m4c;
+    sub->m34 = f->m34;
+    sub->m38 = f->m38;
+    sub->m3c = f->m3c;
+    sub->m40 = f->m40;
+    sub->m44 = f->m44;
+    sub->m48 = f->m48;
+    sub->m4c = f->m4c;
     return true;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetFilters
@@ -11589,17 +11589,17 @@ struct EditorKit
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void EditorKit::SetKeyMap(void* apArg2)
+void EditorKit::SetKeyMap(void* pkeymap)
 {
-    if (apArg2 != 0)
+    if (pkeymap != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(pkeymap, pkeymap);
     }
     if (pKeyMap != 0)
     {
         Scaleform_RefCountImpl_Release(pKeyMap);
     }
-    pKeyMap = apArg2;
+    pKeyMap = pkeymap;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetKeyMap
 
@@ -11624,13 +11624,13 @@ struct TextField
     void SetOverwriteMode(bool enable);
 };
 
-void TextField::SetOverwriteMode(bool enable)
+void TextField::SetOverwriteMode(bool overwMode)
 {
     Inner* inner = middle->inner;
     if (inner == 0)
         return;
 
-    if (enable)
+    if (overwMode)
         inner->flags |= 0x80;
     else
         inner->flags &= 0xff7f;
@@ -11651,9 +11651,9 @@ struct TextField
 
 } }
 
-void Scaleform_GFx_TextField_SetPassword(Scaleform::GFx::TextField* object, bool password)
+void Scaleform_GFx_TextField_SetPassword(Scaleform::GFx::TextField* object, bool v)
 {
-    if (password)
+    if (v)
     {
         object->unknown0fc |= 4;
         return;
@@ -11742,12 +11742,12 @@ void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
 void Scaleform_GFx_DisplayObjectBase_SetRotation(TextField*, double);
 void Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void Scaleform_GFx_TextField_SetRotation(TextField* apArg1, double apArg2)
+void Scaleform_GFx_TextField_SetRotation(TextField* apArg1, double rotation)
 {
     apArg1->Flags |= 0x2000;
     void* temp1 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
     Scaleform_Render_TreeText_NotifyLayoutChanged(temp1);
-    Scaleform_GFx_DisplayObjectBase_SetRotation(apArg1, apArg2);
+    Scaleform_GFx_DisplayObjectBase_SetRotation(apArg1, rotation);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetRotation
 
@@ -12018,12 +12018,12 @@ void Scaleform_GFx_Text_EditorKit_ClearWideCursor(EditorKit *sub);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::SetWideCursor(bool flag)
+void TextField::SetWideCursor(bool wideCursor)
 {
     EditorKit *sub = inner->sub;
     if (sub)
     {
-        if (flag)
+        if (wideCursor)
             sub->Flags |= 0x100;
         else
             Scaleform_GFx_Text_EditorKit_ClearWideCursor(sub);
@@ -12791,12 +12791,12 @@ void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
 void Scaleform_GFx_DisplayObjectBase_SetYScale(TextField*, float);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void Scaleform_GFx_TextField_SetYScale(TextField* apArg1, float apArg2)
+void Scaleform_GFx_TextField_SetYScale(TextField* apArg1, float yscale)
 {
     apArg1->mfc |= 0x2000;
     void* result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
     Scaleform_Render_TreeText_NotifyLayoutChanged(result);
-    Scaleform_GFx_DisplayObjectBase_SetYScale(apArg1, apArg2);
+    Scaleform_GFx_DisplayObjectBase_SetYScale(apArg1, yscale);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetYScale
 
@@ -12982,10 +12982,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x14229ab40
-DisplayObjectBase::GeomDataType& TextField::UpdateAndGetGeomData(GeomDataType* output, bool forceUpdate)
+DisplayObjectBase::GeomDataType& TextField::UpdateAndGetGeomData(GeomDataType* pgeomData, bool force)
 {
-    GetGeomData(*output);
-    if (forceUpdate || (Flags & 0x2000)) {
+    GetGeomData(*pgeomData);
+    if (force || (Flags & 0x2000)) {
         Render::Rect<float> const& view = pDocument->GetViewRect();
         float x = view.x1;
         float y = view.y1;
@@ -12996,12 +12996,12 @@ DisplayObjectBase::GeomDataType& TextField::UpdateAndGetGeomData(GeomDataType* o
         transformedY += double(matrix.m[1][1]) * y;
         transformedX += matrix.m[0][3];
         transformedY += matrix.m[1][3];
-        output->X = static_cast<int>(transformedX > 0.0 ? transformedX + 0.5 : transformedX - 0.5);
-        output->Y = static_cast<int>(transformedY > 0.0 ? transformedY + 0.5 : transformedY - 0.5);
-        SetGeomData(*output);
+        pgeomData->X = static_cast<int>(transformedX > 0.0 ? transformedX + 0.5 : transformedX - 0.5);
+        pgeomData->Y = static_cast<int>(transformedY > 0.0 ? transformedY + 0.5 : transformedY - 0.5);
+        SetGeomData(*pgeomData);
         Flags &= ~0x2000u;
     }
-    return *output;
+    return *pgeomData;
 }
 }
 }

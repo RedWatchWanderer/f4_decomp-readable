@@ -293,15 +293,15 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
 {
     NiExtraData::LoadBinary(stream);
 
-    uint32_t count;
-    stream.input->Read(&count, sizeof(count));
-    if (count) {
-        NiTextKey* loaded = new NiTextKey[count];
-        for (uint32_t i = 0; i < count; ++i) {
+    uint32_t uiCount;
+    stream.input->Read(&uiCount, sizeof(uiCount));
+    if (uiCount) {
+        NiTextKey* loaded = new NiTextKey[uiCount];
+        for (uint32_t i = 0; i < uiCount; ++i) {
             loaded[i].LoadBinary(stream);
         }
         keys = loaded;
-        numKeys = count;
+        numKeys = uiCount;
     }
 }
 }   // namespace ns_NiTextKeyExtraData_LoadBinary

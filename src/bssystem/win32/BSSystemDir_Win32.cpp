@@ -21,19 +21,19 @@ struct BSSystemDir {
     uint32_t eLastError;
 };
 
-extern "C" uint32_t BSSystemDir_NextEntry(BSSystemDir* self, uint8_t* out)
+extern "C" uint32_t BSSystemDir_NextEntry(BSSystemDir* self, uint8_t* abIsComplete)
 {
     if (self->bFirstFile != 0) {
         self->bFirstFile = 0;
-        *out = 0;
+        *abIsComplete = 0;
         return self->eLastError;
     }
     void* handle = self->Handle_;
     if (handle != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
         int r = FindNextFileA(handle, &self->unk110);
-        *out = (r == 0);
+        *abIsComplete = (r == 0);
         uint32_t err = GetLastError();
-        if (*out != 0 && err != 0x12) {
+        if (*abIsComplete != 0 && err != 0x12) {
             self->eLastError = BSTranslateFileError_ulong(err);
         }
     }
@@ -88,21 +88,21 @@ struct BSSystemDir
     uint32_t BSSystemDir_DoOpen(const char* name);
 };
 
-uint32_t BSSystemDir::BSSystemDir_DoOpen(const char* name)
+uint32_t BSSystemDir::BSSystemDir_DoOpen(const char* apcPath)
 {
     Handle_ = (void*)-1;
     bFirstFile = 1;
-    if (!name)
+    if (!apcPath)
     {
         error = 4;
         return error;
     }
     uint32_t result = 0;
-    PathBuffer buf;
-    buf.str = 0;
-    buf.length = 0;
-    FilePathUtilities_Join(name, str_empty_4, &buf);
-    imp_strcpy_s(path, 0x104, buf.str ? buf.str : str_empty);
+    PathBuffer joinedPath;
+    joinedPath.str = 0;
+    joinedPath.length = 0;
+    FilePathUtilities_Join(apcPath, str_empty_4, &joinedPath);
+    imp_strcpy_s(path, 0x104, joinedPath.str ? joinedPath.str : str_empty);
     Handle_ = imp_FindFirstFileA(path, findData);
     if (Handle_ == (void*)-1)
         result = BSTranslateFileError_ulong(imp_GetLastError());

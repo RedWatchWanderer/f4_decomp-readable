@@ -68,12 +68,12 @@ public:
 
 // Allocates and constructs a SafeZoneMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<SafeZoneMenu, &g_pSafeZoneMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<SafeZoneMenu, &g_pSafeZoneMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE0);  // sizeof(SafeZoneMenu)
     if (memory) {
-        return static_cast<SafeZoneMenu*>(memory)->SafeZoneMenu_ctor(message);
+        return static_cast<SafeZoneMenu*>(memory)->SafeZoneMenu_ctor(arMessage);
     }
     return 0;
 }

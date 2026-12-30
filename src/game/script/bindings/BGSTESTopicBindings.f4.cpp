@@ -105,7 +105,7 @@ public:
 
 void GameScript_mem_Topic_Add(void* self);
 
-void BindTESTopicToScript(IVirtualMachine** vm)
+void BindTESTopicToScript(IVirtualMachine** apVM)
 {
     ScopedMemoryContext scope(0x17);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -116,5 +116,5 @@ void BindTESTopicToScript(IVirtualMachine** vm)
         fn = new (memory) BSScript::NativeFunction0<TESTopic, void>(str_Add, "Topic", GameScript_mem_Topic_Add);
     else
         fn = 0;
-    (*vm)->RegisterFunction(fn);
+    (*apVM)->RegisterFunction(fn);
 }

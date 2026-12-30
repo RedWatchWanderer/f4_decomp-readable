@@ -89,15 +89,15 @@ BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* apList, unsigned char aeT
 
 // src: PC_PDB_2019 0x140086ec0
 // Full health (or the -1 "unset" value) needs no extra data; anything else is kept in an ExtraHealth.
-void ExtraDataList::SetHealthPerc(float afHealthPerc) throw()
+void ExtraDataList::SetHealthPerc(float afHealth) throw()
 {
     MemoryContextScope scope(0x5e);
-    if (afHealthPerc != real_bf800000 && afHealthPerc != real_3f800000) {
+    if (afHealth != real_bf800000 && afHealth != real_3f800000) {
         ExtraHealth* pHealth = (ExtraHealth*)ExtraDataList_GetExtraData(this, kHealth);
         if (pHealth)
-            pHealth->fHealth = afHealthPerc;
+            pHealth->fHealth = afHealth;
         else
-            AddExtra(new ExtraHealth(afHealthPerc));
+            AddExtra(new ExtraHealth(afHealth));
     } else {
         RemoveExtra(kHealth);
     }
@@ -173,21 +173,21 @@ struct AllocationContextScope
 
 // Stores the awake sound in the list's type-0x79 record, creating the record when missing; a missing or default
 // sound removes it.
-void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoundData* sound)
+void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoundData* apNewData)
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    if (sound && (sound->hSound_iSoundID != -1 || real_3f800000 != sound->fVolume || sound->eState != 0))
+    if (apNewData && (apNewData->hSound_iSoundID != -1 || real_3f800000 != apNewData->fVolume || apNewData->eState != 0))
     {
         ExtraCreatureAwakeSound* extra = ExtraDataList_GetExtraData(list, 0x79);
         if (extra)
         {
-            extra->sound = *sound;
+            extra->sound = *apNewData;
         }
         else
         {
             void* memory = AllocateExtra(sizeof(ExtraCreatureAwakeSound));
-            ExtraDataList_AddExtra(list, memory ? new (memory) ExtraCreatureAwakeSound(*sound) : 0);
+            ExtraDataList_AddExtra(list, memory ? new (memory) ExtraCreatureAwakeSound(*apNewData) : 0);
         }
     }
     else
@@ -899,19 +899,19 @@ void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity)
     if (pArray)
     {
         BSCurrent::Action* pAction = pArray->GetFirstActionOfType(BSCurrent::Action::LINEAR, 0);
-        __m128 vel;
-        vel.m128_f32[0] = arVelocity.x;
-        vel.m128_f32[1] = arVelocity.y;
-        vel.m128_f32[2] = arVelocity.z;
-        vel.m128_f32[3] = 0.0f;
+        __m128 vlin;
+        vlin.m128_f32[0] = arVelocity.x;
+        vlin.m128_f32[1] = arVelocity.y;
+        vlin.m128_f32[2] = arVelocity.z;
+        vlin.m128_f32[3] = 0.0f;
         if (!pAction)
         {
-            __m128 zero = _mm_setzero_ps();
-            pArray->Add(vel, zero);
+            __m128 vang = _mm_setzero_ps();
+            pArray->Add(vlin, vang);
         }
         else
         {
-            pAction->SetLinearVelocity(vel);
+            pAction->SetLinearVelocity(vlin);
         }
     }
 }
@@ -953,21 +953,21 @@ public:
     void ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& v);
 };
 
-void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& v)
+void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& arVelocity)
 {
     Node_ExtraWaterCurrentZoneData_ctor* node = ExtraDataList_GetExtraData(0xab);
     if (!node)
     {
-        if (v.x == NiPoint3_ZERO && v.y == NiPoint3_ZERO_y && v.z == NiPoint3_ZERO_z)
+        if (arVelocity.x == NiPoint3_ZERO && arVelocity.y == NiPoint3_ZERO_y && arVelocity.z == NiPoint3_ZERO_z)
             return;
         node = new Node_ExtraWaterCurrentZoneData_ctor();
         ExtraDataList_AddExtra(node);
         if (!node)
             return;
     }
-    node->x = v.x;
-    node->y = v.y;
-    node->z = v.z;
+    node->x = arVelocity.x;
+    node->y = arVelocity.y;
+    node->z = arVelocity.z;
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity
 
@@ -1006,15 +1006,15 @@ struct VectorObject
 
 // Looks the object up and stores the vector on it, creating it when absent.
 // src: reasoned name
-void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const float* aVec)
+void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const float* arVelocity)
 {
     VectorObject* obj = (VectorObject*)ExtraDataList_GetExtraData(self, 0xAB);
 
     if (!obj)
     {
-        if (NiPoint3_ZERO == aVec[0] &&
-            NiPoint3_ZERO_y == aVec[1] &&
-            NiPoint3_ZERO_z == aVec[2])
+        if (NiPoint3_ZERO == arVelocity[0] &&
+            NiPoint3_ZERO_y == arVelocity[1] &&
+            NiPoint3_ZERO_z == arVelocity[2])
             return;
 
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1027,9 +1027,9 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const
             return;
     }
 
-    obj->m_fField58 = aVec[0];
-    obj->m_fField5C = aVec[1];
-    obj->m_fField60 = aVec[2];
+    obj->m_fField58 = arVelocity[0];
+    obj->m_fField5C = arVelocity[1];
+    obj->m_fField60 = arVelocity[2];
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity
 

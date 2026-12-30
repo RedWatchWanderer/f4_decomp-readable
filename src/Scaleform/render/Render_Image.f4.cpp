@@ -2600,10 +2600,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x14213d420
-void TextureManager::UpdateImage(ImageUpdate* pimage)
+void TextureManager::UpdateImage(ImageUpdate* pupdate)
 {
     Mutex::Locker locker(&pLocks->ImageLock);
-    ImageUpdates.Add(pimage);
+    ImageUpdates.Add(pupdate);
 }
 
 } }

@@ -100,7 +100,7 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextField::replaceSelectedText(::S
     wchar_t *v8;
     uint64_t v9;
     uint64_t v10;
-    wchar_t s848 [1024];
+    wchar_t buf [1024];
 
     this_00 = *(uint8_t **)(self + 0x60);
     v6 = ((::Scaleform::GFx::TextField *)(this_00))->HasStyleSheet();
@@ -117,8 +117,8 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextField::replaceSelectedText(::S
         v9 = (*(Sel **)(*(int64_t *)(*(int64_t *)(this_00 + 0xe0) + 0xd8) + 0x10))->Begin();
         v10 = (*(Sel **)(*(int64_t *)(*(int64_t *)(this_00 + 0xe0) + 0xd8) + 0x10))->End();
         if (v7 < 0x400) {
-            ::Scaleform::UTF8Util::DecodeString(s848, (char const *)((char *)**(uint64_t **)a2), -1);
-            ((::Scaleform::GFx::TextField *)(this_00))->ReplaceTextA((wchar_t const *)(s848), v9, v10, 0xffffffffffffffff);
+            ::Scaleform::UTF8Util::DecodeString(buf, (char const *)((char *)**(uint64_t **)a2), -1);
+            ((::Scaleform::GFx::TextField *)(this_00))->ReplaceTextA((wchar_t const *)(buf), v9, v10, 0xffffffffffffffff);
         }
         else {
             v8 = (wchar_t *)(*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x50)))(Scaleform_Memory_pGlobalHeap,(uint64_t)(v7 + 1) * 2,0);

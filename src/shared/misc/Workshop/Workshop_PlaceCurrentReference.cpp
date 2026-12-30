@@ -410,10 +410,10 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 bplaced = true;
             }
         } else {
-            NiPointer<TESObjectREFR> spwireConnectEnd;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hFirstPowerConnection, spwireConnectEnd);
             NiPointer<TESObjectREFR> spwireConnectStart;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentPowerConnection, spwireConnectStart);
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hFirstPowerConnection, spwireConnectStart);
+            NiPointer<TESObjectREFR> spwireConnectEnd;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentPowerConnection, spwireConnectEnd);
             bool bvalid;
             if (bisSpline)
                 bvalid = Workshop_IsSplineValid(spcurrentItem);
@@ -459,17 +459,17 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 }
                 if (!Workshop_IsWorkshopItem(*spcurrentItem))
                     LinkToWorkshop(spcurrentItem, spworkshop);
-                if (spwireConnectStart && !Workshop_IsWorkshopItem(*spwireConnectStart) && spwireConnectStart != spworkshop)
-                    LinkToWorkshop(spwireConnectStart, spworkshop);
                 if (spwireConnectEnd && !Workshop_IsWorkshopItem(*spwireConnectEnd) && spwireConnectEnd != spworkshop)
                     LinkToWorkshop(spwireConnectEnd, spworkshop);
+                if (spwireConnectStart && !Workshop_IsWorkshopItem(*spwireConnectStart) && spwireConnectStart != spworkshop)
+                    LinkToWorkshop(spwireConnectStart, spworkshop);
                 if (bisSpline) {
                     PowerUtils_EnableSparks(false, arContext);
-                    SplineUtils_UpdateSpline(&arContext, *spcurrentItem, *spwireConnectEnd, Workshop_FirstPowerConnectionType,
-                                  *spwireConnectStart, Workshop_CurrentPowerConnectionType);
+                    SplineUtils_UpdateSpline(&arContext, *spcurrentItem, *spwireConnectStart, Workshop_FirstPowerConnectionType,
+                                  *spwireConnectEnd, Workshop_CurrentPowerConnectionType);
                     SoundUtils_PlaySound(PowerUtils_PowerLineCableStopSound_pForm,
-                                  *&spwireConnectStart->data.Location);
-                    SplineUtils_ConnectSpline(*spwireConnectStart, Workshop_CurrentPowerConnectionType, *spwireConnectEnd, Workshop_FirstPowerConnectionType,
+                                  *&spwireConnectEnd->data.Location);
+                    SplineUtils_ConnectSpline(*spwireConnectEnd, Workshop_CurrentPowerConnectionType, *spwireConnectStart, Workshop_FirstPowerConnectionType,
                                   *spcurrentItem);
                     SetWireConnection(BSUntypedPointerHandle_21_5_hNull, 0);
                 }
@@ -513,10 +513,10 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 bool bconnected = false;
                 if (pextra) {
                     Workshop_ExtraData_AddItem(pextra, *spcurrentItem);
-                    if (bisSpline && spwireConnectEnd && spwireConnectStart) {
-                        Workshop_ExtraData_AddConnection(pextra, *spwireConnectStart, *spwireConnectEnd, spcurrentItem);
-                        PowerUtils_UpdateMovingWirelessItem(*spwireConnectEnd, *pextra);
+                    if (bisSpline && spwireConnectStart && spwireConnectEnd) {
+                        Workshop_ExtraData_AddConnection(pextra, *spwireConnectEnd, *spwireConnectStart, spcurrentItem);
                         PowerUtils_UpdateMovingWirelessItem(*spwireConnectStart, *pextra);
+                        PowerUtils_UpdateMovingWirelessItem(*spwireConnectEnd, *pextra);
                         bconnected = true;
                     }
                     TerminalUtils_EstablishTerminalLinks(*spcurrentItem);

@@ -58,14 +58,14 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplinePoint3Interpolator::CopyMembers(Arg1* apArg1)
+void NiBSplinePoint3Interpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = u30;
-	apArg1->u34 = u34;
-	apArg1->u38 = u38;
+	pkDest->u30 = u30;
+	pkDest->u34 = u34;
+	pkDest->u38 = u38;
 	unsigned int u3c2 = u3c;
-	apArg1->u3c = u3c2;
+	pkDest->u3c = u3c2;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_CopyMembers
 
@@ -100,12 +100,12 @@ struct NiBSplinePoint3Interpolator {
     float m_value;             // +0x3c
 };
 
-void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, SplineDataSource* data)
+void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, SplineDataSource* kStream)
 {
-    NiBSplineInterpolator_LoadBinary(self, data);
-    NiPoint3_LoadBinary(self->_controlPoints, data);
+    NiBSplineInterpolator_LoadBinary(self, kStream);
+    NiPoint3_LoadBinary(self->_controlPoints, kStream);
 
-    BSplineBasis* basis = data->basis;
+    BSplineBasis* basis = kStream->basis;
     basis->m_accumulated += basis->AccumulateControlPoints(&self->m_value, 4);
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_LoadBinary
@@ -197,11 +197,11 @@ public:
     uint32_t handle;
 };
 
-void NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_SaveBinary(NiStream& stream)
+void NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_SaveBinary(NiStream& kStream)
 {
-    NiBSplineInterpolator::NiBSplineInterpolator_SaveBinary(stream);
-    value.NiPoint3_SaveBinary(stream);
-    stream.ostr->Write(&handle, sizeof(handle));
+    NiBSplineInterpolator::NiBSplineInterpolator_SaveBinary(kStream);
+    value.NiPoint3_SaveBinary(kStream);
+    kStream.ostr->Write(&handle, sizeof(handle));
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_SaveBinary
 
@@ -336,12 +336,12 @@ struct NiBSplinePoint3Interpolator
     uint32_t handle; // 0x3c
 };
 
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineData* data, uint32_t h, NiBSplineBasisData* basis)
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineData* pkData, uint32_t kPoint3CPHandle, NiBSplineBasisData* pkBasisData)
 {
-    NiBSplineInterpolator_ctor(this, data, basis);
+    NiBSplineInterpolator_ctor(this, pkData, pkBasisData);
     vtable = NiBSplinePoint3Interpolator_vftable;
     cache.Clear();
-    handle = h;
+    handle = kPoint3CPHandle;
     return this;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData
@@ -371,13 +371,13 @@ struct NiPoint3
 extern void* NiBSplinePoint3Interpolator_vftable[];
 void NiBSplineInterpolator_ctor(NiBSplinePoint3Interpolator*, unsigned int, unsigned int);
 
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplinePoint3Interpolator* apThis, const NiPoint3& apArg1)
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplinePoint3Interpolator* apThis, const NiPoint3& kPoseValue)
 {
 	NiBSplineInterpolator_ctor(apThis, 0, 0);
 	apThis->pVtable = NiBSplinePoint3Interpolator_vftable;
-	apThis->u30 = apArg1.x;
-	apThis->u34 = apArg1.y;
-	apThis->u38 = apArg1.z;
+	apThis->u30 = kPoseValue.x;
+	apThis->u34 = kPoseValue.y;
+	apThis->u38 = kPoseValue.z;
 	apThis->u3c = 0xffff;
 	return apThis;
 }
@@ -443,9 +443,9 @@ class NiBSplinePoint3Interpolator;
 enum BSplineCompPoint3InterpolatorChannel { POINT3_CHANNEL };
 
 // NiBSplinePoint3Interpolator_GetDimension: NiBSplineCompPoint3Interpolator, virtual function slot 62; returns 3 for the first channel and 0 for any other.  src: RTTI (class and slot), placeholder name
-uint32_t NiBSplinePoint3Interpolator_GetDimension(const NiBSplinePoint3Interpolator* self, uint16_t channel)
+uint32_t NiBSplinePoint3Interpolator_GetDimension(const NiBSplinePoint3Interpolator* self, uint16_t usChannel)
 {
-    if (POINT3_CHANNEL == channel)
+    if (POINT3_CHANNEL == usChannel)
         return 3;
     return 0;
 }
@@ -458,9 +458,9 @@ class NiBSplinePoint3Interpolator;
 enum BSplineCompPoint3InterpolatorChannel { POINT3_CHANNEL };
 
 // NiBSplinePoint3Interpolator_GetDegree: NiBSplineCompPoint3Interpolator, virtual function slot 63; returns 3 for the first channel and 0 for any other.  src: RTTI (class and slot), placeholder name
-uint32_t NiBSplinePoint3Interpolator_GetDegree(const NiBSplinePoint3Interpolator* self, uint16_t channel)
+uint32_t NiBSplinePoint3Interpolator_GetDegree(const NiBSplinePoint3Interpolator* self, uint16_t usChannel)
 {
-    if (POINT3_CHANNEL == channel)
+    if (POINT3_CHANNEL == usChannel)
         return 3;
     return 0;
 }
@@ -534,10 +534,10 @@ struct NiBSplinePoint3Interpolator
     virtual int unknown1e8(uint32_t value);
 };
 
-bool NiBSplinePoint3Interpolator_GetChannelPosed(NiBSplinePoint3Interpolator* object, uint16_t index)
+bool NiBSplinePoint3Interpolator_GetChannelPosed(NiBSplinePoint3Interpolator* object, uint16_t usChannel)
 {
     uint16_t expectedIndex = 0;
-    if (expectedIndex == index)
+    if (expectedIndex == usChannel)
         return object->unknown1e8(expectedIndex) == expectedIndex;
     return false;
 }
@@ -561,9 +561,9 @@ public:
     uint32_t handle;    // 03C
 };
 
-uint32_t NiBSplinePoint3Interpolator::GetControlHandle(uint16_t channel) const
+uint32_t NiBSplinePoint3Interpolator::GetControlHandle(uint16_t usChannel) const
 {
-    if (channel != 0)
+    if (usChannel != 0)
         return 0xFFFF;
     return handle;
 }

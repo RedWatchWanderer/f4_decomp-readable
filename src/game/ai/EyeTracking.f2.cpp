@@ -56,16 +56,16 @@ extern "C" float sinf_2(float x);
 extern "C" float DEG_TO_RAD_EyeTracking;
 extern "C" float real_3f800000;
 
-extern "C" void GetSinAndReciprocalFromSetting(void* self, float* outSin, float* outCsc)
+extern "C" void GetSinAndReciprocalFromSetting(void* arSetting, float* apValue, float* apRecip)
 {
-    float angle = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float angle = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(arSetting) + 8);
     float s = sinf_2(DEG_TO_RAD_EyeTracking * angle);
-    *outSin = s;
+    *apValue = s;
     float csc = 0.0f;
     if (s != 0.0f) {
         csc = real_3f800000 / s;
     }
-    *outCsc = csc;
+    *apRecip = csc;
 }
 }   // namespace ns_GetSinAndReciprocalFromSetting
 
@@ -98,9 +98,9 @@ extern "C" float fSinEyeDownMaximumAngle;
 extern "C" float real_3f800000;
 extern "C" float fSinEyeDownMaximumAngleRecip;
 
-extern "C" void UpdateEyeDownMaximumAngleConstants(void* self)
+extern "C" void UpdateEyeDownMaximumAngleConstants(void* arSetting)
 {
-    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(arSetting) + 8);
     float s = sinf_2(angle);
     fSinEyeDownMaximumAngle = s;
     if (s != 0.0f) {
@@ -120,9 +120,9 @@ extern "C" float fSinEyeLeftRightMaximumAngle;
 extern "C" float real_3f800000;
 extern "C" float fSinEyeLeftRightMaximumAngleRecip;
 
-extern "C" void UpdateEyeLeftRightMaximumAngleConstants(void* self)
+extern "C" void UpdateEyeLeftRightMaximumAngleConstants(void* arSetting)
 {
-    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(arSetting) + 8);
     float s = sinf_2(angle);
     fSinEyeLeftRightMaximumAngle = s;
     if (s != 0.0f) {
@@ -139,9 +139,9 @@ extern SettingT<GameSettingCollection> fEyeMaxTimeOnTargetBeforeSaccade;
 extern float fRandomFromTargetTransitionTimesA[32];    // times on the target before a saccade, from shortest to longest
 
 // src: reasoned name (the handler installed for the setting fEyeMinTimeOnTargetBeforeSaccade, as UpdateEyeDownMaximumAngleConstants is for its own)
-void UpdateEyeMinTimeOnTargetBeforeSaccadeConstants(const Setting& setting)
+void UpdateEyeMinTimeOnTargetBeforeSaccadeConstants(const Setting& arSetting)
 {
-    const float first = setting.uValue.f;
+    const float first = arSetting.uValue.f;
     const float step = (fEyeMaxTimeOnTargetBeforeSaccade.uValue.f - first) / 31.0f;
     float value = first;
     float* entry = fRandomFromTargetTransitionTimesA;
@@ -158,10 +158,10 @@ extern SettingT<GameSettingCollection> fEyeMinTimeOnTargetBeforeSaccade;
 extern float fRandomFromTargetTransitionTimesA[32];    // times on the target before a saccade, from shortest to longest
 
 // src: reasoned name (the handler installed for the setting fEyeMaxTimeOnTargetBeforeSaccade, as UpdateEyeDownMaximumAngleConstants is for its own)
-void UpdateEyeMaxTimeOnTargetBeforeSaccadeConstants(const Setting& setting)
+void UpdateEyeMaxTimeOnTargetBeforeSaccadeConstants(const Setting& arSetting)
 {
     const float first = fEyeMinTimeOnTargetBeforeSaccade.uValue.f;
-    const float step = (setting.uValue.f - first) / 31.0f;
+    const float step = (arSetting.uValue.f - first) / 31.0f;
     float value = first;
     float* entry = fRandomFromTargetTransitionTimesA;
     for (uint32_t index = 0; index < 32; ++index) {
@@ -177,9 +177,9 @@ extern SettingT<GameSettingCollection> fEyeMaxTimeOnSaccadeBeforeTransition;
 extern float fRandomFromSaccadeTransitionTimesA[32];    // times on a saccade before the transition, from shortest to longest
 
 // src: reasoned name (the handler installed for the setting fEyeMinTimeOnSaccadeBeforeTransition, as UpdateEyeDownMaximumAngleConstants is for its own)
-void UpdateEyeMinTimeOnSaccadeBeforeTransitionConstants(const Setting& setting)
+void UpdateEyeMinTimeOnSaccadeBeforeTransitionConstants(const Setting& arSetting)
 {
-    const float first = setting.uValue.f;
+    const float first = arSetting.uValue.f;
     const float step = (fEyeMaxTimeOnSaccadeBeforeTransition.uValue.f - first) / 31.0f;
     float value = first;
     float* entry = fRandomFromSaccadeTransitionTimesA;
@@ -196,10 +196,10 @@ extern SettingT<GameSettingCollection> fEyeMinTimeOnSaccadeBeforeTransition;
 extern float fRandomFromSaccadeTransitionTimesA[32];    // times on a saccade before the transition, from shortest to longest
 
 // src: reasoned name (the handler installed for the setting fEyeMaxTimeOnSaccadeBeforeTransition, as UpdateEyeDownMaximumAngleConstants is for its own)
-void UpdateEyeMaxTimeOnSaccadeBeforeTransitionConstants(const Setting& setting)
+void UpdateEyeMaxTimeOnSaccadeBeforeTransitionConstants(const Setting& arSetting)
 {
     const float first = fEyeMinTimeOnSaccadeBeforeTransition.uValue.f;
-    const float step = (setting.uValue.f - first) / 31.0f;
+    const float step = (arSetting.uValue.f - first) / 31.0f;
     float value = first;
     float* entry = fRandomFromSaccadeTransitionTimesA;
     for (uint32_t index = 0; index < 32; ++index) {
@@ -214,10 +214,10 @@ namespace ns_UpdateLeftRightEyeSaccadePositions {
 extern float fRandomLeftRightPositionsA[16];    // sideways offsets of a saccade, from smallest to largest
 
 // src: reasoned name (the handler installed for the setting fEyeLeftRightMaximumSaccadeCoordOffset, as UpdateEyeDownMaximumAngleConstants is for its own)
-void UpdateEyeLeftRightMaximumSaccadeCoordOffsetConstants(const Setting& setting)
+void UpdateEyeLeftRightMaximumSaccadeCoordOffsetConstants(const Setting& arSetting)
 {
-    const float first = setting.uValue.f / 15.0f;
-    const float step = (setting.uValue.f - first) / 15.0f;
+    const float first = arSetting.uValue.f / 15.0f;
+    const float step = (arSetting.uValue.f - first) / 15.0f;
     float value = first;
     float* entry = fRandomLeftRightPositionsA;
     for (uint32_t index = 0; index < 16; ++index) {
@@ -337,7 +337,7 @@ extern float fEyeUpMaximumSaccadeCoordOffset_uValue_str;
 
 // src: reasoned (computes next eye saccade coordinate using fEyeLeftRightMaximumSaccadeCoordOffset,
 // fEyeDownMaximumSaccadeCoordOffset, and fEyeUpMaximumSaccadeCoordOffset)
-void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& outCoord) {
+void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& apSaccadeTarget) {
     NiPoint2 result;
     result.x = fRandomLeftRightPositionsA[BSRandom_UnsignedInt() % 16];
     result.y = fRandomUpDownPositionsA[BSRandom_UnsignedInt() % 16];
@@ -371,7 +371,7 @@ void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& outCoord) {
         result.y += currentCoord.y;
     }
 
-    outCoord = result;
+    apSaccadeTarget = result;
 }
 }   // namespace ns_GenerateSmallSaccade
 
@@ -873,17 +873,17 @@ struct BSShaderProperty
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
 
-void BSShaderProperty::SetTexCoordOffset(const NiPoint2& value)
+void BSShaderProperty::SetTexCoordOffset(const NiPoint2& aOffset)
 {
     if (NiPoint2_ZERO == pMaterial->field00c.x &&
         NiPoint2_ZERO_y == pMaterial->field00c.y &&
         NiPoint2_ZERO == pMaterial->field014.x &&
         NiPoint2_ZERO_y == pMaterial->field014.y &&
-        !(NiPoint2_ZERO == value.x && NiPoint2_ZERO_y == value.y))
+        !(NiPoint2_ZERO == aOffset.x && NiPoint2_ZERO_y == aOffset.y))
     {
         iLastRenderPassState = 0x7fffffff;
     }
-    pMaterial->field00c = value;
-    pMaterial->field014 = value;
+    pMaterial->field00c = aOffset;
+    pMaterial->field014 = aOffset;
 }
 }   // namespace ns_BSShaderProperty_SetTexCoordOffset

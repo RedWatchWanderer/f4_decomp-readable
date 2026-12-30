@@ -86,14 +86,14 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
 
     unsigned int storedSize = 0;
     source += LoadGameSizeFromBuffer(source, storedSize, sizeType);
-    unsigned int expandedSize = 0;
-    source += LoadGameSizeFromBuffer(source, expandedSize, sizeType);
+    unsigned int uiuncompressedSize = 0;
+    source += LoadGameSizeFromBuffer(source, uiuncompressedSize, sizeType);
     if (storedSize) {
-        if (!expandedSize) {
+        if (!uiuncompressedSize) {
             loadBuffer.CopyBuffer(source, storedSize);
         } else {
-            loadBuffer.SetBufferSize(expandedSize);
-            BGSSaveLoadUtilities::DecompressBuffer(source, storedSize, loadBuffer.GetBuffer(), expandedSize, false);
+            loadBuffer.SetBufferSize(uiuncompressedSize);
+            BGSSaveLoadUtilities::DecompressBuffer(source, storedSize, loadBuffer.GetBuffer(), uiuncompressedSize, false);
         }
     }
 
@@ -151,14 +151,14 @@ bool BGSUnloadedFormBuffer::CheckBuffer() const
 		// The first header byte holds the width of the size fields in its top two bits.
 		const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(*buffer) >> 6);
 		buffer += 2;
-		unsigned int compressedSize = 0;
-		unsigned int uncompressedSize = 0;
-		buffer += LoadGameSizeFromBuffer(buffer, compressedSize, sizeType);
-		buffer += LoadGameSizeFromBuffer(buffer, uncompressedSize, sizeType);
-		if (uncompressedSize)
+		unsigned int uidataSize = 0;
+		unsigned int uiuncompressedSize = 0;
+		buffer += LoadGameSizeFromBuffer(buffer, uidataSize, sizeType);
+		buffer += LoadGameSizeFromBuffer(buffer, uiuncompressedSize, sizeType);
+		if (uiuncompressedSize)
 		{
-			MemoryManager::AutoScrapBuffer scrap(uncompressedSize, 8);
-			result = BGSSaveLoadUtilities::DecompressBuffer(buffer, compressedSize, scrap.GetPtr(), uncompressedSize, false);
+			MemoryManager::AutoScrapBuffer scrapBuffer(uiuncompressedSize, 8);
+			result = BGSSaveLoadUtilities::DecompressBuffer(buffer, uidataSize, scrapBuffer.GetPtr(), uiuncompressedSize, false);
 		}
 	}
 	return result;

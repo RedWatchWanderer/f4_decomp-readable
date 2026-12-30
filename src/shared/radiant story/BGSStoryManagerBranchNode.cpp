@@ -50,29 +50,29 @@ __forceinline uint32_t T1170IndexOf(T1170Children* list, T1170Node* child)
 // src: reasoned name (adds a child to a tree node; the real name is not known yet).
 // Puts the child at the index (or at the end for -1) unless it is the node itself; when linking, also sets its
 // previous sibling, makes it the next one's previous sibling and sets its parent.
-void BGSStoryManagerBranchNode_AddChild(T1170Node* parent, T1170Node* child, int32_t index, bool link)
+void BGSStoryManagerBranchNode_AddChild(T1170Node* parent, T1170Node* apChild, int32_t aiAtIndex, bool abUpdatePointers)
 {
-    if (parent->kind == child->kind && parent->id == child->id) {
+    if (parent->kind == apChild->kind && parent->id == apChild->id) {
         return;
     }
     T1170Children* list = &parent->children;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&list->allocator);
-    if (index == -1) {
+    if (aiAtIndex == -1) {
         const uint32_t slot = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(T1170Node*));
         if (slot != 0xFFFFFFFF) {
-            new (&static_cast<T1170Node**>(list->allocator.data)[slot]) T1170Node*(child);
+            new (&static_cast<T1170Node**>(list->allocator.data)[slot]) T1170Node*(apChild);
         }
-    } else if (BSTArrayBase_InsertUninitialized(&list->base, &functor, list->allocator.data, list->allocator.capacity, index,
+    } else if (BSTArrayBase_InsertUninitialized(&list->base, &functor, list->allocator.data, list->allocator.capacity, aiAtIndex,
                              sizeof(T1170Node*))) {
-        new (&static_cast<T1170Node**>(list->allocator.data)[static_cast<uint32_t>(index)]) T1170Node*(child);
+        new (&static_cast<T1170Node**>(list->allocator.data)[static_cast<uint32_t>(aiAtIndex)]) T1170Node*(apChild);
     }
-    if (link) {
-        const uint32_t position = index > -1 ? index : T1170IndexOf(list, child);
-        child->previous = position ? static_cast<T1170Node**>(list->allocator.data)[position - 1] : NULL;
+    if (abUpdatePointers) {
+        const uint32_t position = aiAtIndex > -1 ? aiAtIndex : T1170IndexOf(list, apChild);
+        apChild->previous = position ? static_cast<T1170Node**>(list->allocator.data)[position - 1] : NULL;
         if (static_cast<int32_t>(position) < static_cast<int32_t>(parent->children.base.size - 1)) {
-            static_cast<T1170Node**>(list->allocator.data)[position + 1]->previous = child;
+            static_cast<T1170Node**>(list->allocator.data)[position + 1]->previous = apChild;
         }
-        child->parent = parent;
+        apChild->parent = parent;
     }
 }
 }   // namespace ns_BGSStoryManagerBranchNode_AddChild
@@ -237,11 +237,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSStoryManagerNodeBase_BSTArray(PointerArray* array, void* const& item)
+int32_t Find_BGSStoryManagerNodeBase_BSTArray(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -333,14 +333,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -423,14 +423,14 @@ struct ItemArray {
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t index, void* const* value)
+bool BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, sizeof(void*));
+    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
     if (grown) {
-        void** element = static_cast<void**>(array->allocator.data) + index;
+        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
-            *element = *value;
+            *element = *aValue;
         }
     }
     return grown;
@@ -448,12 +448,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSStoryManagerNodeBase(uint32_t count)
+void Array::BSTArray_InsertUninitialized_BGSStoryManagerNodeBase(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerNodeBase
 
@@ -467,9 +467,9 @@ struct BGSStoryManagerNodeBasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSStoryManagerNodeBasePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSStoryManagerNodeBasePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSStoryManagerNodeBase*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSStoryManagerNodeBase*));
 }
 }   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_MoveItems
 

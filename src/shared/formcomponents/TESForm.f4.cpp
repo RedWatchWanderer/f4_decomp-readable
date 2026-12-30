@@ -406,12 +406,12 @@ static inline HashEntry* Find(HashEntry* entries, uint32_t hash, uint32_t key)
     return result;
 }
 
-bool TESForm_IsUnloadedFormID(uint32_t id)
+bool TESForm_IsUnloadedFormID(uint32_t aID)
 {
     BSAutoWriteLock guard(&ReservedUnloadedFormSetLock);
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, id, 0);
-    HashEntry* entry = Find(ReservedUnloadedFormSet_pTable, hash, id);
+    BSCRC32_GenerateCRC_2(&hash, aID, 0);
+    HashEntry* entry = Find(ReservedUnloadedFormSet_pTable, hash, aID);
     return entry != 0;
 }
 }   // namespace ns_TESForm_IsUnloadedFormID
@@ -758,10 +758,10 @@ void BGSTypedFormValuePair::SetFormValueFloat(PairArray*& arpPairs, const TESFor
             arpPairs = new PairArray;
         // Q14: the pair is filled member by member (the float goes into the union through memory and is copied as an
         // integer, as in the game; building it with the two-argument constructor from a SharedVal adds a second temporary)
-        Pair kPair;
-        kPair.first = const_cast<TESForm*>(apForm);
-        kPair.second.fValue = afValue;
-        arpPairs->Add(kPair);
+        Pair pair;
+        pair.first = const_cast<TESForm*>(apForm);
+        pair.second.fValue = afValue;
+        arpPairs->Add(pair);
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_SetFormValueFloat
@@ -794,15 +794,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes null pointer elements.
 // src: PC_PDB_2019 0x1401560c0
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {

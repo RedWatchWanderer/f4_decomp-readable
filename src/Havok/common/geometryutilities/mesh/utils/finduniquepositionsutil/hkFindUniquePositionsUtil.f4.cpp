@@ -31,22 +31,22 @@ private:
     hkArray<hkUint64> m_hashes;        // 0x20
 };
 
-void hkFindUniquePositionsUtil::setBuffer(void* buffer, int numVertices)
+void hkFindUniquePositionsUtil::setBuffer(void* _buffer, int numPoints)
 {
-    char* base = static_cast<char*>(buffer);
-    int positionBytes = numVertices * 16;
+    char* base = static_cast<char*>(_buffer);
+    int positionBytes = numPoints * 16;
 
-    m_positions.setDataUserFree(reinterpret_cast<hkVector4*>(base), 0, numVertices);
+    m_positions.setDataUserFree(reinterpret_cast<hkVector4*>(base), 0, numPoints);
 
     hkUint64* hashes = reinterpret_cast<hkUint64*>(base + positionBytes);
-    m_hashes.setDataUserFree(hashes, 0, numVertices);
+    m_hashes.setDataUserFree(hashes, 0, numPoints);
 
-    int mapOffset = positionBytes + ((numVertices * 8 + 15) & ~15);
+    int mapOffset = positionBytes + ((numPoints * 8 + 15) & ~15);
 
     hkMap<hkUint64, hkUint64>* map = &m_map;
     if (map)
     {
         new (map) hkMapInit(base + mapOffset,
-                            hkMap<hkUint64, hkUint64>::getSizeInBytesFor(numVertices));
+                            hkMap<hkUint64, hkUint64>::getSizeInBytesFor(numPoints));
     }
 }

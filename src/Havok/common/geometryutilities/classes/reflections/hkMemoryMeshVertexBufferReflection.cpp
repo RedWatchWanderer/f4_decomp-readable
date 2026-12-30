@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkMemoryMeshVertexBuffer(Object* apArg1)
+void cleanupLoadedObjecthkMemoryMeshVertexBuffer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer
 
@@ -44,9 +44,9 @@ void hkMemoryMeshVertexBuffer_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehkMemoryMeshVertexBuffer()
 {
-    Result result;
-    hkMemoryMeshVertexBuffer_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hkMemoryMeshVertexBuffer_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehkMemoryMeshVertexBuffer
 

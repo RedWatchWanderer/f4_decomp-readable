@@ -32,13 +32,13 @@ void* Scaleform_Render_SortKey_ctor_SortKeyTextType(SortKey* temp, int zero, uin
 void Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheText* object, void* arg, void* temp, void* r9, uint32_t size);
 void Scaleform_Render_TextMeshProvider_ctor(void* dest, void* src);
 
-TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* arg, void* r8, uint32_t flags)
+TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* node, void* prenderer2D, uint32_t flags)
 {
     SortKey temp;
     uint8_t flag = (uint8_t)((flags >> 9) & 1);
     void* result = Scaleform_Render_SortKey_ctor_SortKeyTextType(&temp, 0, flag);
 
-    Scaleform_Render_TreeCacheMeshBase_ctor(object, arg, result, r8, flags);
+    Scaleform_Render_TreeCacheMeshBase_ctor(object, node, result, prenderer2D, flags);
 
     void* tempObj = temp.unk00;
     void* tempArg = temp.unk08;
@@ -245,10 +245,10 @@ struct TreeCacheContainer
 	unsigned __int64 pRoot;
 };
 
-void TreeCacheText::UpdateCache(TreeCacheContainer* apArg1, unsigned short auiArg2)
+void TreeCacheText::UpdateCache(TreeCacheContainer* pparent, unsigned short depth)
 {
-	u48 = (unsigned short)auiArg2;
-	unsigned __int64 u182 = apArg1->pRoot;
+	u48 = (unsigned short)depth;
+	unsigned __int64 u182 = pparent->pRoot;
 	u18 = u182;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_UpdateCache
@@ -404,9 +404,9 @@ protected:
 };
 
 // src: reasoned; combines the view with the cached matrix or the identity transform.
-void TreeCacheText::getMatrix4F(Matrix4x4<float>* result, const Matrix4x4<float>& view) const
+void TreeCacheText::getMatrix4F(Matrix4x4<float>* m4, const Matrix4x4<float>& viewProj) const
 {
-    result->MultiplyMatrix(view, matrix->data->GetMatrix());
+    m4->MultiplyMatrix(viewProj, matrix->data->GetMatrix());
 }
 }
 }

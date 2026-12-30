@@ -99,25 +99,25 @@ struct MoonMemoryScope {
     ~MoonMemoryScope() { etMemContextS = previous; }
 };
 
-Moon::Moon(const char* name,
-    float angleFadeStart, float angleFadeEnd, float shadowEarlyFade, float speed, float zOffset, unsigned size) throw()
+Moon::Moon(const char* apMoonName,
+    float afAngleFadeStart, float afAngleFadeEnd, float afAngleShadowEarlyFade, float afSpeed, float afZOffset, unsigned aiSize) throw()
     : SkyObject(&Moon_vftable)
 {
     MoonMemoryScope scope;
-    phases[NewMoon].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "new");
-    phases[OneWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "one_wan");
-    phases[OneWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "one_wax");
-    phases[HalfWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "half_wan");
-    phases[HalfWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "half_wax");
-    phases[ThreeWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "three_wan");
-    phases[ThreeWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "three_wax");
-    phases[Full].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", name, "full");
-    this->angleFadeStart = angleFadeStart;
-    this->angleFadeEnd = angleFadeEnd;
-    this->shadowEarlyFade = shadowEarlyFade;
-    this->speed = speed;
-    this->zOffset = zOffset;
-    this->size = size;
+    phases[NewMoon].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "new");
+    phases[OneWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "one_wan");
+    phases[OneWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "one_wax");
+    phases[HalfWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "half_wan");
+    phases[HalfWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "half_wax");
+    phases[ThreeWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "three_wan");
+    phases[ThreeWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "three_wax");
+    phases[Full].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "full");
+    this->angleFadeStart = afAngleFadeStart;
+    this->angleFadeEnd = afAngleFadeEnd;
+    this->shadowEarlyFade = afAngleShadowEarlyFade;
+    this->speed = afSpeed;
+    this->zOffset = afZOffset;
+    this->size = aiSize;
     surfaces[0].reset();
     surfaces[1].reset();
     surfaces[2].reset();
@@ -487,9 +487,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Moon_lambda_d26ee4a9_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool Moon_lambda_d26ee4a9_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -525,8 +525,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool Moon_lambda_1e0d3821_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool Moon_lambda_1e0d3821_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -544,10 +544,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Moon_lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& object)
+bool Moon_lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -574,9 +574,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool Moon_lambda_4dbb3a10_helper_func_cdecl(void* const& item)
+bool Moon_lambda_4dbb3a10_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Moon_lambda_4dbb3a10_helper_func_cdecl
@@ -621,18 +621,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAlphaProperty_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiAlphaProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -658,18 +658,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBillboardNode_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiBillboardNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -951,10 +951,10 @@ struct Object {
     void NiPointer_NiBillboardNode_Release(NiBillboardNode* a_object);
 };
 
-void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* a_object)
+void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiBillboardNode_Release
@@ -1008,10 +1008,10 @@ struct NiBillboardNode
     void SetMode(unsigned short auiArg1);
 };
 
-void NiBillboardNode::SetMode(unsigned short auiArg1)
+void NiBillboardNode::SetMode(unsigned short eMode)
 {
 	m_uFlags = m_uFlags & 0xfff8;
-	m_uFlags = m_uFlags | (unsigned short)auiArg1;
+	m_uFlags = m_uFlags | (unsigned short)eMode;
 }
 }   // namespace ns_NiBillboardNode_SetMode
 

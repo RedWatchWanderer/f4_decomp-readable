@@ -22,10 +22,10 @@ class BSPathingSolution {
 public: bool ComputeLocationFromParameter(float,NiPoint3A&) const;
 };
 // src: PC_PDB_2019 0x14249dde0
-bool BSPathingSolution::ComputeLocationFromParameter(float parameter,NiPoint3A& out) const {
+bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParameter,NiPoint3A& arOutLoc) const {
     unsigned last = nodeCount.size - 1;
-    int index = static_cast<int>(parameter);
-    float fraction = parameter - index;
+    int index = static_cast<int>(afCurrentSplineParameter);
+    float fraction = afCurrentSplineParameter - index;
     bool valid = index >= 0;
     if (valid) {
         if (index < static_cast<int>(last)) {
@@ -33,11 +33,11 @@ bool BSPathingSolution::ComputeLocationFromParameter(float parameter,NiPoint3A& 
             const BSPathingNode& a = node(index);
             const BSPathingNode& b = node(index+1);
             spline.SetKeys(a.position,a.tangent,b.position,b.tangent,false);
-            spline.Interpolate(fraction,out);
+            spline.Interpolate(fraction,arOutLoc);
         } else {
-            out.Set(node(last).position);
+            arOutLoc.Set(node(last).position);
             valid = index == static_cast<int>(last) && fraction == 0.0f;
         }
-    } else out.Set(node(last).position);
+    } else arOutLoc.Set(node(last).position);
     return valid;
 }

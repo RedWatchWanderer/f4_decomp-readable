@@ -103,19 +103,19 @@ namespace {
 ExtraRefWeaponSounds* SetupWeaponSounds(TESObjectREFR& arRef) {
     TESBoundObject* obj = arRef.objectReference;
     ExtraRefWeaponSounds* result = 0;
-    const BGSSoundKeywordMapping* soundKeywords = 0;
+    const BGSSoundKeywordMapping* pmapping = 0;
     if (obj != 0 && obj->formType == 0x2b) {
         TBO_InstanceData* instanceData = arRef.spExtraList.ptr->GetInstanceData();
-        BSScrapArray<const BGSKeyword*> pmapping;
-        static_cast<TESObjectWEAP*>(obj)->CollectSoundKeywords(pmapping, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));
-        if (BGSAudio::KeywordListToSoundData(pmapping, soundKeywords)) {
+        BSScrapArray<const BGSKeyword*> soundKeywords;
+        static_cast<TESObjectWEAP*>(obj)->CollectSoundKeywords(soundKeywords, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));
+        if (BGSAudio::KeywordListToSoundData(soundKeywords, pmapping)) {
             BSExtraData* extra = arRef.spExtraList.ptr->GetExtraData(0xd2);
             if (extra == 0) {
-                result = new ExtraRefWeaponSounds(*soundKeywords);
+                result = new ExtraRefWeaponSounds(*pmapping);
                 arRef.spExtraList.ptr->AddExtra(result);
             } else {
                 result = static_cast<ExtraRefWeaponSounds*>(extra);
-                result->soundKeywords = soundKeywords;
+                result->soundKeywords = pmapping;
             }
         } else {
             arRef.spExtraList.ptr->RemoveExtra(0xd2);

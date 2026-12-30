@@ -60,14 +60,14 @@ struct Source
 void PathingRequest_ctor_2(PathingRequestOptimalLocation* apThis, Source* apOther);
 extern void* PathingRequestOptimalLocation_vftable[];
 
-PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingRequestOptimalLocation* apThis, Source* apOther)
+PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingRequestOptimalLocation* apThis, Source* aRequest)
 {
-	PathingRequest_ctor_2(apThis, apOther);
+	PathingRequest_ctor_2(apThis, aRequest);
 	apThis->pVtable = PathingRequestOptimalLocation_vftable;
-	apThis->fMinDistance = apOther->u140;
-	apThis->fMaxDistance = apOther->u144;
-	apThis->fAbsoluteMinDistance = apOther->u148;
-	apThis->fAbsoluteMaxDistance = apOther->u14c;
+	apThis->fMinDistance = aRequest->u140;
+	apThis->fMaxDistance = aRequest->u144;
+	apThis->fAbsoluteMinDistance = aRequest->u148;
+	apThis->fAbsoluteMaxDistance = aRequest->u14c;
 	return apThis;
 }
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
@@ -152,13 +152,13 @@ struct PathingRequestOptimalLocation : PathingRequest
 };
 
 // Copies the request into a_target (virtual slot 2): the base part through the base's copy, then this class's fields.
-void PathingRequestOptimalLocation::CopyTo(PathingRequestOptimalLocation* a_target)
+void PathingRequestOptimalLocation::CopyTo(PathingRequestOptimalLocation* apDest)
 {
-	PathingRequest::BSPathingRequest_CopyTo(a_target);
-	a_target->fMinDistance = fMinDistance;
-	a_target->fMaxDistance = fMaxDistance;
-	a_target->fAbsoluteMinDistance = fAbsoluteMinDistance;
-	a_target->fAbsoluteMaxDistance = fAbsoluteMaxDistance;
+	PathingRequest::BSPathingRequest_CopyTo(apDest);
+	apDest->fMinDistance = fMinDistance;
+	apDest->fMaxDistance = fMaxDistance;
+	apDest->fAbsoluteMinDistance = fAbsoluteMinDistance;
+	apDest->fAbsoluteMaxDistance = fAbsoluteMaxDistance;
 }
 }   // namespace ns_PathingRequestOptimalLocation_CopyTo
 
@@ -286,10 +286,10 @@ struct OptimalLocationFactory {
     OptimalLocationFactory* AutoRegisterCreator_ctor_PathingRequestOptimalLocation(const uint32_t& key);
 };
 
-OptimalLocationFactory* OptimalLocationFactory::AutoRegisterCreator_ctor_PathingRequestOptimalLocation(const uint32_t& key) {
+OptimalLocationFactory* OptimalLocationFactory::AutoRegisterCreator_ctor_PathingRequestOptimalLocation(const uint32_t& arIdentifier) {
     dispatch = &AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
     OptimalLocationFactory* registeredFactory = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), key, registeredFactory);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), arIdentifier, registeredFactory);
     dispatch = &AutoRegisterCreator_vftable_PathingRequestOptimalLocation;
     return this;
 }
@@ -368,19 +368,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestOptimalLocation;

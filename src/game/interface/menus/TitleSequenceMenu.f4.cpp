@@ -96,19 +96,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x1412b4ce0
-UI_MESSAGE_RESULTS TitleSequenceMenu::ProcessMessage(UIMessage& message) {
+UI_MESSAGE_RESULTS TitleSequenceMenu::ProcessMessage(UIMessage& arMessage) {
     UI_MESSAGE_RESULTS result = kPassOn;
-    if (message.type == kUpdate && message.GetData()) {
+    if (arMessage.type == kUpdate && arMessage.GetData()) {
         result = kHandled;
-        Scaleform::GFx::Value clip;
-        const BSUIMessageData& data = *static_cast<const BSUIMessageData*>(message.GetData());
-        char path[260];
-        FormatTextBuffer(path, sizeof(path), "_root.%s", data.string.QString());
-        Lowercase(path, sizeof(path));
+        Scaleform::GFx::Value anim;
+        const BSUIMessageData& data = *static_cast<const BSUIMessageData*>(arMessage.GetData());
+        char pseq[260];
+        FormatTextBuffer(pseq, sizeof(pseq), "_root.%s", data.string.QString());
+        Lowercase(pseq, sizeof(pseq));
 
-        if (movie->IsAvailable(path)) {
-            Scaleform_GFx_Movie_GetVariable(*movie, &clip, path);
-            clip.GotoAndPlay(1);
+        if (movie->IsAvailable(pseq)) {
+            Scaleform_GFx_Movie_GetVariable(*movie, &anim, pseq);
+            anim.GotoAndPlay(1);
         }
     }
     return result;
@@ -393,12 +393,12 @@ public:
 
 // Allocates and constructs a TitleSequenceMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<TitleSequenceMenu, &g_pTitleSequenceMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<TitleSequenceMenu, &g_pTitleSequenceMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE0);  // sizeof(TitleSequenceMenu)
     if (memory) {
-        return static_cast<TitleSequenceMenu*>(memory)->TitleSequenceMenu_ctor(message);
+        return static_cast<TitleSequenceMenu*>(memory)->TitleSequenceMenu_ctor(arMessage);
     }
     return 0;
 }

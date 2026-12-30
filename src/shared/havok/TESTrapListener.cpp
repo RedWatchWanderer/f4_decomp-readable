@@ -41,9 +41,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTrapListener_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESTrapListener_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -65,8 +65,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESTrapListener_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESTrapListener_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -114,12 +114,12 @@ struct TrapTargetEntry {
     uint32_t hRef;
 };
 
-extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, ZoneEntry* apTrap, bool* out)
+extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, ZoneEntry* apTrap, bool* arbShouldDelete)
 {
     uint32_t handle = self->hRef;
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &result);
-    void* ptr = result;
+    void* spref = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spref);
+    void* ptr = spref;
     if (ptr != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(ptr);
         reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[0x71])(ptr, apTrap, self);
@@ -131,7 +131,7 @@ extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, ZoneEntry* 
             reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
         }
     } else {
-        *out = true;
+        *arbShouldDelete = true;
     }
 }
 }   // namespace ns_TrapTargetEntry_Run
@@ -951,10 +951,10 @@ struct TrapTriggerInfo
     uint32_t component2;
 };
 
-bool ActiveTriggers_CompareTrapTriggerInfo(const TrapTriggerInfo& left, const TrapTriggerInfo& right)
+bool ActiveTriggers_CompareTrapTriggerInfo(const TrapTriggerInfo& arOne, const TrapTriggerInfo& arTwo)
 {
-    return (left.component2 == right.component2)
-        && (left.component1 == right.component1);
+    return (arOne.component2 == arTwo.component2)
+        && (arOne.component1 == arTwo.component1);
 }
 }   // namespace ns_ActiveTriggers_CompareTrapTriggerInfo
 
@@ -1258,10 +1258,10 @@ struct ReadAccessGuard
     ~ReadAccessGuard() { hknpThreadSafetyCheck_releaseReadAccess(m0); }
 };
 
-int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apArg2)
+int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj)
 {
     __int64 tmp;
-    StackObj20 tmp2;
+    StackObj20 query;
     unsigned char result;
     Object2* result2;
     uint64_t value3;
@@ -1275,41 +1275,41 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apArg2)
     void* value12;
     void* value14;
     unsigned char result12;
-    result = bhkNPCollisionObject_HasInstance(apArg2);
+    result = bhkNPCollisionObject_HasInstance(apColObj);
     if (result != 0)
     {
-        result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apArg2, &tmp);
+        result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &tmp);
         uint32_t layer = result2->m0 & 0x7f;
         value3 = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->m1a0[layer];
         result3 = apArg1->m8->vf192(1, layer);
         if ((result3 != 0 && (0x100000000 & value3) != 0) || (value3 & 0x100) != 0)
         {
-            result4 = bhkNPCollisionObject_AccessWorld(apArg2);
-            result5 = bhkNPCollisionObject_GetBodyId(apArg2, &tmp);
+            result4 = bhkNPCollisionObject_AccessWorld(apColObj);
+            result5 = bhkNPCollisionObject_GetBodyId(apColObj, &tmp);
             result6 = hknpWorld_getEventSignal_hknpBodyId(result4, 0, result5->m0);
             result7 = hkSignal2_hasSubscription(result6, 0, ActiveTriggers_ContactEvent);
             if (result7 != 0)
             {
-                result8 = bhkNPCollisionObject_GetBody(apArg2);
-                tmp2.mc = 0;
-                tmp2.m10 = 0;
-                tmp2.m0 = 0;
-                tmp2.m18 = 0;
-                tmp2.m8 = 0xffff;
-                tmp2.m8 = result8->m70;
-                tmp2.mc = result8->m44;
-                tmp2.m10 = result8->m88;
+                result8 = bhkNPCollisionObject_GetBody(apColObj);
+                query.mc = 0;
+                query.m10 = 0;
+                query.m0 = 0;
+                query.m18 = 0;
+                query.m8 = 0xffff;
+                query.m8 = result8->m70;
+                query.mc = result8->m44;
+                query.m10 = result8->m88;
                 value10 = result8->m48;
-                tmp2.m30 = result8;
-                tmp2.m28 = 0.0f;
-                tmp2.m20 = value10;
+                query.m30 = result8;
+                query.m28 = 0.0f;
+                query.m20 = value10;
                 {
                     ReadAccessGuard guard(&result4->m690);
                     value12 = result4->m150->m5e8;
                 }
                 value14 = apArg1->m0;
-                tmp2.m0 = value12;
-                hknpWorld_getClosestPoints(result4, &tmp2, result8, value14);
+                query.m0 = value12;
+                hknpWorld_getClosestPoints(result4, &query, result8, value14);
             }
         }
     }
@@ -1324,9 +1324,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTrapListener_lambda_ab145ef4_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESTrapListener_lambda_ab145ef4_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1339,10 +1339,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESTrapListener_lambda_6557c2b7_operator_call(const uint32_t& key, void* const& item)
+bool TESTrapListener_lambda_6557c2b7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1364,8 +1364,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESTrapListener_lambda_aaeaa437_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESTrapListener_lambda_aaeaa437_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1383,10 +1383,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTrapListener_lambda_aaeaa437_helper_func_cdecl(ManagedObject* const& object)
+bool TESTrapListener_lambda_aaeaa437_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1401,9 +1401,9 @@ namespace ns_TESTrapListener_lambda_637d7fad_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESTrapListener_lambda_637d7fad_operator_call(void*, void* entry)
+bool TESTrapListener_lambda_637d7fad_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESTrapListener_lambda_637d7fad_operator_call
@@ -1415,9 +1415,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESTrapListener_lambda_637d7fad_helper_func_cdecl(void* const& item)
+bool TESTrapListener_lambda_637d7fad_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESTrapListener_lambda_637d7fad_helper_func_cdecl
@@ -1828,24 +1828,24 @@ struct Node {
 int TESTrapListener_lambda_aa2890f4_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TESTrapListener_lambda_aa2890f4_operator_call(context, child);
+            result = TESTrapListener_lambda_aa2890f4_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(item, visitor);
                 }
             }
         }
@@ -2158,10 +2158,10 @@ struct TrapTriggerInfo
     TrapTriggerInfo* ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& entryKey, const uint32_t& entryValue);
 };
 
-TrapTriggerInfo* TrapTriggerInfo::ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& entryKey, const uint32_t& entryValue)
+TrapTriggerInfo* TrapTriggerInfo::ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& ahTriggerRef, const uint32_t& ahHitRef)
 {
-    key = entryKey;
-    value = entryValue;
+    key = ahTriggerRef;
+    value = ahHitRef;
     uint32_t* slot = &items.allocator.capacity;
     *slot = 0x80000000;
     BSTArrayBase_ctor(&items.base);
@@ -2760,7 +2760,7 @@ public:
     BSTArrayBase array;
 };
 
-uint32_t EntryArray::Add(const TrapTriggerInfo& src)
+uint32_t EntryArray::Add(const TrapTriggerInfo& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
     uint32_t index = array.AddUninitialized(functor, capacity, 0x28);
@@ -2768,10 +2768,10 @@ uint32_t EntryArray::Add(const TrapTriggerInfo& src)
     if (index != 0xFFFFFFFF) {
         TrapTriggerInfo* entry = &items[index];
         if (entry) {
-            entry->id = src.id;
-            entry->value = src.value;
-            BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener(&entry->unk08, &src.unk08);
-            entry->extra = src.extra;
+            entry->id = aValue.id;
+            entry->value = aValue.value;
+            BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener(&entry->unk08, &aValue.unk08);
+            entry->extra = aValue.extra;
         }
     }
     return index;
@@ -2803,13 +2803,13 @@ struct SmallArray {
 };
 
 // BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item)
+uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
     if (index != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(item);
+        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
     }
     return index;
 }
@@ -2961,10 +2961,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 10
 };
 
-void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -3012,27 +3012,27 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool release)
+void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool abFreeMemory)
 {
     if (list->count != 0) {
         do {
             Block* block = list->head;
             list->cursor += 1;
             if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
+                DiscardBlock(list, block, block->next, abFreeMemory);
             --list->count;
         } while (list->count != 0);
     }
     if (list->head != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, release);
+            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
         } while (list->head != 0);
     }
     list->current = 0;
     list->field_28 = 0;
     list->cursor = 0;
     list->headSlot = &list->head;
-    if (release) {
+    if (abFreeMemory) {
         while (list->freeList != 0) {
             Block* next = list->freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
@@ -3070,7 +3070,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock)
+void SlotPool::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -3087,7 +3087,7 @@ void SlotPool::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront(bo
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -3141,9 +3141,9 @@ public:
     TrapEntry* CreateZoneEntry(const Handle* handle, hknpBodyId flags);
 };
 
-TrapEntry* TESTrapListener::CreateZoneEntry(const Handle* handle, hknpBodyId flags)
+TrapEntry* TESTrapListener::CreateZoneEntry(const Handle* ahRef, hknpBodyId aBodyId)
 {
-    return new TrapEntry(*handle, flags);
+    return new TrapEntry(*ahRef, aBodyId);
 }
 }   // namespace ns_TESTrapListener_CreateZoneEntry
 
@@ -3229,9 +3229,9 @@ extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_v
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t count) {
+bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, count, 0x4);
+    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, aiReserveSize, 0x4);
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve
 
@@ -3245,9 +3245,9 @@ struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void ActiveTriggers_TrapTriggerInfoArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void ActiveTriggers_TrapTriggerInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems
 
@@ -3262,7 +3262,7 @@ struct Array {
     BSTArrayBase base;
 };
 
-extern "C" void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems(Array* self, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+extern "C" void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems(Array* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
     void* items;
     if ((self->flags & 0x80000000U) != 0) {
@@ -3270,7 +3270,7 @@ extern "C" void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems(Array
     } else {
         items = self->data;
     }
-    BSTArrayBase_MoveItems(&self->base, items, destIndex, srcIndex, count, 4);
+    BSTArrayBase_MoveItems(&self->base, items, aiDestIndex, aiSrcIndex, aiCount, 4);
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems
 
@@ -3360,9 +3360,9 @@ uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint(void* self, uint32_t index, uint32_t count);
 
-uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(uint8_t** self, uint8_t** outIt, uint8_t* const* aWhere)
 {
-    ptrdiff_t idx = (*it - *self) / 40;
+    ptrdiff_t idx = (*aWhere - *self) / 40;
     BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint(self, static_cast<uint32_t>(idx), 1);
     if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
         *outIt = nullptr;
@@ -3398,13 +3398,13 @@ void BSTArray_DestructItems_ActiveTriggers(RecordArray* array, uint32_t index, u
 void BSTArrayBase_MoveItems(uint32_t* size, Record* records, uint32_t destination,
                    uint32_t source, uint32_t moveCount, uint32_t elementSize);
 
-void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint(RecordArray* array, uint32_t index, uint32_t count)
+void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint(RecordArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    const uint32_t following = array->count - index - count;
-    const uint32_t moveCount = following < count ? following : count;
-    BSTArray_DestructItems_ActiveTriggers(array, index, count);
-    BSTArrayBase_MoveItems(&array->count, array->records, index, array->count - moveCount, moveCount, sizeof(Record));
-    array->count -= count;
+    const uint32_t following = array->count - aiIndex - aiHowMany;
+    const uint32_t moveCount = following < aiHowMany ? following : aiHowMany;
+    BSTArray_DestructItems_ActiveTriggers(array, aiIndex, aiHowMany);
+    BSTArrayBase_MoveItems(&array->count, array->records, aiIndex, array->count - moveCount, moveCount, sizeof(Record));
+    array->count -= aiHowMany;
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -3427,7 +3427,7 @@ namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage 
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
+void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -3442,7 +3442,7 @@ void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueu
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -3626,11 +3626,11 @@ struct hknpQueryFilterData
     void setFromBody(const hknpBody& apArg1);
 };
 
-void hknpQueryFilterData::setFromBody(const hknpBody& apArg1)
+void hknpQueryFilterData::setFromBody(const hknpBody& body)
 {
-	m_materialId = (unsigned short)apArg1.m_materialId;
-	m_collisionFilterInfo = apArg1.m_collisionFilterInfo;
-	unsigned __int64 u882 = apArg1.m_userData;
+	m_materialId = (unsigned short)body.m_materialId;
+	m_collisionFilterInfo = body.m_collisionFilterInfo;
+	unsigned __int64 u882 = body.m_userData;
 	m_userData = u882;
 }
 }   // namespace ns_hknpQueryFilterData_setFromBody

@@ -113,12 +113,12 @@ extern const char str_Yes_2[];
 extern const char str_No_2[];
 }
 
-extern "C" void MessageMenuManager_CreateYesNoMessage(MessageMenuManager* self, const char* header, const char* body,
-                              IMessageBoxCallback* cb, WARNING_TYPES warn, bool swapYesNo, bool flag) {
-    if (!swapYesNo) {
-        self->Create(header, body, cb, warn, str_Yes_2, str_No_2, 0, 0, flag);
+extern "C" void MessageMenuManager_CreateYesNoMessage(MessageMenuManager* self, const char* apHeaderText, const char* apBodyText,
+                              IMessageBoxCallback* apCallback, WARNING_TYPES aWarningContext, bool abReverse, bool aEnsureUnique) {
+    if (!abReverse) {
+        self->Create(apHeaderText, apBodyText, apCallback, aWarningContext, str_Yes_2, str_No_2, 0, 0, aEnsureUnique);
     } else {
-        self->Create(header, body, cb, warn, str_No_2, str_Yes_2, 0, 0, flag);
+        self->Create(apHeaderText, apBodyText, apCallback, aWarningContext, str_No_2, str_Yes_2, 0, 0, aEnsureUnique);
     }
 }
 }   // namespace ns_MessageMenuManager_CreateYesNoMessage
@@ -168,13 +168,13 @@ struct MessageMenuManager
     uint8_t flags[1];                 // 0x2c
 };
 
-bool MessageMenuManager::MessageMenuManager_CanShowMessage(int index)
+bool MessageMenuManager::MessageMenuManager_CanShowMessage(int aWarningContext)
 {
     BSAutoWriteLock guard(&MessageRWLock);
     Global* g = tes_2;
     if (g && !g->flagA && !g->flagB)
         return true;
-    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || index == 0x1a) && index != 0x22 && !flags[index])
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || aWarningContext == 0x1a) && aWarningContext != 0x22 && !flags[aWarningContext])
         return true;
     return false;
 }
@@ -521,9 +521,9 @@ bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieInterface* movie, void* obj
                    const char* method, const MovieValue* arguments, size_t count,
                    bool displayObject);
 
-uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuModeChangeEvent& event, MovieEventSource* source)
+uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuModeChangeEvent& arEvent, MovieEventSource* source)
 {
-    if (event.bEnteringMenuMode)
+    if (arEvent.bEnteringMenuMode)
     {
         const char* menuAddress = reinterpret_cast<const char*>(this) - offsetof(MessageBoxMenu, sink);
         const MenuObject& root = reinterpret_cast<const MessageBoxMenu*>(menuAddress)->menu.root;
@@ -704,10 +704,10 @@ namespace ns_MessageBoxMenu_lambda_3330387d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MessageBoxMenu_lambda_3330387d_operator_call(unsigned int* apValue, void** appObject)
+bool MessageBoxMenu_lambda_3330387d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MessageBoxMenu_lambda_3330387d_operator_call
@@ -730,9 +730,9 @@ extern Registry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(EntryTable* table, Entry* entry, uint32_t key);
 
-bool MessageBoxMenu_lambda_2d7773e0_operator_call(const uint32_t* key, Entry* const* entry)
+bool MessageBoxMenu_lambda_2d7773e0_operator_call(const uint32_t* key, Entry* const* aHandle)
 {
-    Entry* value = *entry;
+    Entry* value = *aHandle;
     if (value)
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->GetTable(), value, *key);
     return false;
@@ -746,10 +746,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MessageBoxMenu_lambda_5d3e0a15_operator_call(void* context, ManagedObject* const& object)
+bool MessageBoxMenu_lambda_5d3e0a15_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -766,10 +766,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& object)
+bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -795,9 +795,9 @@ namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool MessageBoxMenu_lambda_148d110e_helper_func_cdecl(void* entry)
+bool MessageBoxMenu_lambda_148d110e_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl
@@ -824,13 +824,13 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-void ItemArray::ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool release)
+void ItemArray::ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (Item* item : *this)
         delete item;
     if (allocator.data)
     {
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -978,11 +978,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_MessageBoxData(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_MessageBoxData(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_MessageBoxData(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_MessageBoxData(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_MessageBoxData(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_MessageBoxData
@@ -1075,11 +1075,11 @@ Menu* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu(Argument* ar
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the MessageBoxMenu creator with the UI, creating the UI on first use.  src: STRING "MessageBoxMenu"
-Registration* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MessageBoxMenu", TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MessageBoxMenu", TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor
@@ -1132,18 +1132,18 @@ public:
     uint8_t d;                      // 0x65
 };
 
-MessageBoxData::MessageBoxData(const BSStringT* titleText, const BSStringT* messageText,
-    const ButtonList* buttonList, const SmartRef& cb, int aa, int bb, uint8_t cc, uint8_t dd) throw()
-    : title(titleText), message(messageText)
+MessageBoxData::MessageBoxData(const BSStringT* arHeader, const BSStringT* arBody,
+    const ButtonList* arButtonText, const SmartRef& arCallback, int aWarningContext, int aeDepth, uint8_t abModal, uint8_t abEnsureUnique) throw()
+    : title(arHeader), message(arBody)
 {
-    buttons.BSTArray_ctor_MessageBoxMenu(buttonList);
-    a = aa;
-    callback.object = cb.object;
-    if (cb.object)
-        _InterlockedIncrement(&cb.object->refCount);
-    b = bb;
-    c = cc;
-    d = dd;
+    buttons.BSTArray_ctor_MessageBoxMenu(arButtonText);
+    a = aWarningContext;
+    callback.object = arCallback.object;
+    if (arCallback.object)
+        _InterlockedIncrement(&arCallback.object->refCount);
+    b = aeDepth;
+    c = abModal;
+    d = abEnsureUnique;
 }
 }   // namespace ns_MessageBoxData_ctor
 
@@ -1457,10 +1457,10 @@ struct MessageBoxDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void MessageBoxDataPtrArray::Clear(bool freeMemory)
+void MessageBoxDataPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1477,12 +1477,12 @@ struct PtrArray : public BSTArrayHeapAllocator
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(PtrArray* array, uint32_t index, void** value)
+bool BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(PtrArray* array, uint32_t aiIndex, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, index, sizeof(void*));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(void*));
     if (inserted)
-        new (&((void**)array->data)[index]) (void*)(*value);
+        new (&((void**)array->data)[aiIndex]) (void*)(*aValue);
     return inserted;
 }
 }   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert
@@ -1498,12 +1498,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized
 

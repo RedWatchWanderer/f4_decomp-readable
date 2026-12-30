@@ -46,45 +46,45 @@ static inline float edgeLength(__m128 difference) {
       _mm_and_ps(_mm_cmp_ps(DirectX_g_XMInfinity, length, _CMP_NEQ_UQ), length));
 }
 
-void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &volume, const ClipVector *vertices,
-                   const unsigned *indices, unsigned count,
-                   const ClipVector &direction, const ClipVector &translation,
-                   unsigned faceVertex) {
-  volume.active = 0;
-  float lengths[5];
+void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &aPlanes, const ClipVector *apFrustumCorners,
+                   const unsigned *pHullSegmentIndices, unsigned auiHullIndexCount,
+                   const ClipVector &arProjectionDir, const ClipVector &arCameraPosition,
+                   unsigned auiMaxDepthIndex) {
+  aPlanes.active = 0;
+  float fpsegmentlength[5];
   unsigned shortest = 0;
   ClipPlane plane;
   unsigned i = 0;
-  for (; i < count; ++i) {
+  for (; i < auiHullIndexCount; ++i) {
 
     unsigned slot = i;
     float length =
-        edgeLength(vertices[indices[i]] - vertices[indices[(i + 1) % count]]);
-    if (i > 4 && length > lengths[shortest]) {
-      lengths[shortest] = length;
+        edgeLength(apFrustumCorners[pHullSegmentIndices[i]] - apFrustumCorners[pHullSegmentIndices[(i + 1) % auiHullIndexCount]]);
+    if (i > 4 && length > fpsegmentlength[shortest]) {
+      fpsegmentlength[shortest] = length;
       slot = shortest;
       shortest = 0;
       for (unsigned j = 1; j < i; ++j) {
         if (j >= 5)
           break;
-        if (lengths[j] < lengths[shortest])
+        if (fpsegmentlength[j] < fpsegmentlength[shortest])
           shortest = j;
       }
     }
     if (slot < 5) {
-      lengths[slot] = length;
-      if (length < lengths[shortest])
+      fpsegmentlength[slot] = length;
+      if (length < fpsegmentlength[shortest])
         shortest = slot;
 
-      volume.planes[slot] =
-          *NiPlane_ctor_NiPoint3_2(&plane, vertices[indices[i]] + translation,
-                         vertices[indices[(i + 1) % count]] + translation,
-                         vertices[indices[i]] + translation - direction);
-      volume.active |= 1u << slot;
+      aPlanes.planes[slot] =
+          *NiPlane_ctor_NiPoint3_2(&plane, apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition,
+                         apFrustumCorners[pHullSegmentIndices[(i + 1) % auiHullIndexCount]] + arCameraPosition,
+                         apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition - arProjectionDir);
+      aPlanes.active |= 1u << slot;
     }
   }
   unsigned cap = i < 5 ? i : 5;
-  volume.planes[cap] =
-      *NiPlane_ctor_NiPoint3(&plane, -direction, vertices[faceVertex] + translation);
-  volume.active |= 1u << cap;
+  aPlanes.planes[cap] =
+      *NiPlane_ctor_NiPoint3(&plane, -arProjectionDir, apFrustumCorners[auiMaxDepthIndex] + arCameraPosition);
+  aPlanes.active |= 1u << cap;
 }

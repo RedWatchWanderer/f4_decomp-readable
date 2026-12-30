@@ -301,17 +301,17 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       if (spParametersArbitrationScheme &&
           !spParametersArbitrationScheme->Arbitrate(parametersVisitor, spparameters))
         spparameters.Reset();
-      MovementVector pathVector(NiPoint3::ZERO, 0.0f);
+      MovementVector normalizedTranslation(NiPoint3::ZERO, 0.0f);
       VisitReturnData<MovementVector> translationVisitor(VisitReturnData_vftable_MovementVector, returnData, 0);
       bool noTranslation = !spTranslationArbitrationScheme ||
-                            !spTranslationArbitrationScheme->Arbitrate(translationVisitor, pathVector);
+                            !spTranslationArbitrationScheme->Arbitrate(translationVisitor, normalizedTranslation);
       VisitReturnData<NiPoint3> angleVisitor(VisitReturnData_vftable_NiPoint3, returnData, 0x30);
       if (!spAngleArbitrationScheme ||
           !spAngleArbitrationScheme->Arbitrate(angleVisitor, arRetUpdateData.Angle))
         Queries(pMovementState).GetEulerAngles(pMovementState, arRetUpdateData.Angle);
       if (noTranslation)
-        pathVector.Set(arRetUpdateData.Angle, 0.0f);
-      arRetUpdateData.Translation.Set(pathVector.Angle, IMovementState_DenormalizeSpeed(pMovementState, pathVector.fSpeed));
+        normalizedTranslation.Set(arRetUpdateData.Angle, 0.0f);
+      arRetUpdateData.Translation.Set(normalizedTranslation.Angle, IMovementState_DenormalizeSpeed(pMovementState, normalizedTranslation.fSpeed));
       ComputeAccelerationDeceleration(*pMovementState,
                     spparameters.ptr ? *spparameters.ptr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.fAcceleration,
@@ -320,14 +320,14 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
                     spparameters.ptr ? *spparameters.ptr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
       if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
-        MovementVector normalizedTranslation = arRetUpdateData.Translation;
+        MovementVector pathVector = arRetUpdateData.Translation;
         if (pRegisterInterface) {
           IPathTangentInterface *path = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
           NiPoint3A pathTangent;
           if (path && path->GetPathTangent(pathTangent))
-            ComputeEulerAngles(pathTangent, normalizedTranslation.Angle);
+            ComputeEulerAngles(pathTangent, pathVector.Angle);
         }
-        ModifyTranslationForObstacles(arRetUpdateData, normalizedTranslation);
+        ModifyTranslationForObstacles(arRetUpdateData, pathVector);
       }
       if (arRetUpdateData.Angle == NiPoint3_INFINITY_POINT3)
         arRetUpdateData.Angle = arRetUpdateData.Translation.Angle;

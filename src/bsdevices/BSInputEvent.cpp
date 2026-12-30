@@ -54,18 +54,18 @@ extern void* ButtonEvent_vftable[];
 void IDEvent_ctor();
 void BSFixedString_operator_assign(void*, void*);
 
-ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* apArg1)
+ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* arCopyEvent)
 {
 	IDEvent_ctor();
 	apThis->eEventType = 0;
 	apThis->pVtable = ButtonEvent_vftable;
-	apThis->eDevice = apArg1->u8;
-	apThis->eHandled = apArg1->u24;
-	apThis->iIDCode = apArg1->u30;
-	apThis->fValue = apArg1->u38;
-	apThis->fHeldDownSecs = apArg1->u3c;
-	BSFixedString_operator_assign(&apThis->k28, &apArg1->k28);
-	apThis->bDisabled = (unsigned char)apArg1->u34;
+	apThis->eDevice = arCopyEvent->u8;
+	apThis->eHandled = arCopyEvent->u24;
+	apThis->iIDCode = arCopyEvent->u30;
+	apThis->fValue = arCopyEvent->u38;
+	apThis->fHeldDownSecs = arCopyEvent->u3c;
+	BSFixedString_operator_assign(&apThis->k28, &arCopyEvent->k28);
+	apThis->bDisabled = (unsigned char)arCopyEvent->u34;
 	return apThis;
 }
 }   // namespace ns_ButtonEvent_ctor_BSInputEvent
@@ -99,18 +99,18 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void ButtonEvent::Init(int apArg2, int apArg3, int apArg4, float apArg5, float apArg6)
+void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs)
 {
-    eDevice = apArg2;
+    eDevice = aeDevice;
     eHandled = 0;
-    _DeviceID = apArg3;
-    iIDCode = apArg4;
-    fValue = apArg5;
-    fHeldDownSecs = apArg6;
+    _DeviceID = aDeviceID;
+    iIDCode = aiButtonID;
+    fValue = afValue;
+    fHeldDownSecs = afHeldDownSecs;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty, apArg3, apArg4);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty, aDeviceID, aiButtonID);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m28, BSFixedString_QEmptyString_empty);
@@ -156,13 +156,13 @@ struct MouseMoveEvent
     void MouseMoveEvent_Init(int id, int first, int second);
 };
 
-void MouseMoveEvent::MouseMoveEvent_Init(int id, int first, int second)
+void MouseMoveEvent::MouseMoveEvent_Init(int aDeviceID, int aiInputX, int aiInputY)
 {
     eDevice = 1;
-    _DeviceID = id;
+    _DeviceID = aDeviceID;
     eHandled = 0;
-    iMouseInputX = first;
-    iMouseInputY = second;
+    iMouseInputX = aiInputX;
+    iMouseInputY = aiInputY;
     BSFixedString_operator_assign(&name, EmptyString());
     bDisabled = false;
 }
@@ -258,17 +258,17 @@ struct ThumbstickEvent
 };
 
 // Sets the event up as a type 2 event with the given timing and an empty name.
-void ThumbstickEvent::ThumbstickEvent_Init(int eventID, uint32_t eventTarget, float eventStart, float eventDuration,
-                               uint32_t eventFlags, uint32_t eventPriority)
+void ThumbstickEvent::ThumbstickEvent_Init(int aDeviceID, uint32_t aeID, float afXValue, float afYValue,
+                               uint32_t aePrevDirection, uint32_t aeCurrentDir)
 {
     eDevice = 2;
-    _DeviceID = eventID;
+    _DeviceID = aDeviceID;
     eHandled = 0;
-    iIDCode = eventTarget;
-    fXValue = eventStart;
-    fYValue = eventDuration;
-    ePrevDir = eventFlags;
-    eCurrDir = eventPriority;
+    iIDCode = aeID;
+    fXValue = afXValue;
+    fYValue = afYValue;
+    ePrevDir = aePrevDirection;
+    eCurrDir = aeCurrentDir;
     BSFixedString_operator_assign(&name, EmptyName());
     bDisabled = false;
 }
@@ -289,11 +289,11 @@ struct KinectEvent {
 };
 
 // src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
-void KinectEvent::Init(void* first, void* second)
+void KinectEvent::Init(void* astrEventName, void* astrHeard)
 {
     eHandled = 0;
-    BSFixedString_operator_assign(this->first, first);
-    BSFixedString_operator_assign(this->second, second);
+    BSFixedString_operator_assign(this->first, astrEventName);
+    BSFixedString_operator_assign(this->second, astrHeard);
     bDisabled = false;
 }
 }   // namespace ns_KinectEvent_Init
@@ -343,10 +343,10 @@ struct BSInputEventQueue {
     void BSInputEventQueue_PushOntoInputQueue(Cmd*);
     void BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e);
 };
-void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e) {
+void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs) {
     Cmd* cmd = BSInputEventQueue_GetCachedEvent_ButtonEvent(0, pool, 0x1e);
     if (cmd) {
-        cmd->ButtonEvent_Init(a, b, c, d, e);
+        cmd->ButtonEvent_Init(aeDevice, aDeviceID, aiButtonID, afValue, afHeldDownSecs);
         BSInputEventQueue_PushOntoInputQueue(cmd);
     }
 }
@@ -370,11 +370,11 @@ struct Node {
     uint32_t f28;
 };
 
-extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t value)
+extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t auiChar)
 {
     Node* node = static_cast<Node*>(BSInputEventQueue_GetCachedEvent_CharacterEvent(self, 3, &self->unk788, 0xF));
     if (node != nullptr) {
-        node->f28 = value;
+        node->f28 = auiChar;
         node->f08 = 0;
         node->f24 = 0;
         BSInputEventQueue_PushOntoInputQueue(self, node);
@@ -440,12 +440,12 @@ Item* BSInputEventQueue_GetCachedEvent_ThumbstickEvent(BSInputEventQueue* owner,
 void ThumbstickEvent_Init(Item* item, int a, int b, float x, float y, int c, int d);
 void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* owner, Item* item);
 
-void BSInputEventQueue::AddThumbstickEvent(int a, int b, float x, float y, int c, int d)
+void BSInputEventQueue::AddThumbstickEvent(int aDeviceID, int aeID, float afXValue, float afYValue, int aePrevDir, int aeCurrDir)
 {
     Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(this, 4, unkBD8, 6);
     if (item)
     {
-        ThumbstickEvent_Init(item, a, b, x, y, c, d);
+        ThumbstickEvent_Init(item, aDeviceID, aeID, afXValue, afYValue, aePrevDir, aeCurrDir);
         BSInputEventQueue_PushOntoInputQueue(this, item);
     }
 }
@@ -482,13 +482,13 @@ struct BSInputEventQueue {
 };
 
 // Takes a free device-connect event (type 5) from the three-entry pool, fills it and queues it.
-void BSInputEventQueue::AddConnectEvent(uint32_t device, int32_t deviceID, bool connected)  // src: reasoned name
+void BSInputEventQueue::AddConnectEvent(uint32_t aeDevice, int32_t aDeviceID, bool abConnected)  // src: reasoned name
 {
     DeviceConnectEvent* event = GetCachedEvent(5, GetConnectEvents(), 3);
     if (event) {
-        event->device = device;
-        event->deviceID = deviceID;
-        event->connected = connected;
+        event->device = aeDevice;
+        event->deviceID = aDeviceID;
+        event->connected = abConnected;
         event->handled = 0;
         BSInputEventQueue_PushOntoInputQueue(event);
     }
@@ -536,14 +536,14 @@ Result0* BSInputEventQueue_GetCachedEvent_KinectEvent(BSInputEventQueue*, unsign
 void BSFixedString_operator_assign(void*, unsigned __int64);
 void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue*, Result0*);
 
-void BSInputEventQueue::AddKinectEvent(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BSInputEventQueue::AddKinectEvent(unsigned __int64 astrEventName, unsigned __int64 astrHeard)
 {
 	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(this, 6, &ke18, 3);
 	if (kinectEvent)
 	{
 	kinectEvent->u24 = 0;
-	BSFixedString_operator_assign(&kinectEvent->k28, auiArg1);
-	BSFixedString_operator_assign(&kinectEvent->k38, auiArg2);
+	BSFixedString_operator_assign(&kinectEvent->k28, astrEventName);
+	BSFixedString_operator_assign(&kinectEvent->k38, astrHeard);
 	kinectEvent->u34 = 0;
 	BSInputEventQueue_PushOntoInputQueue(this, kinectEvent);
 	}
@@ -635,19 +635,19 @@ extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_MapToUserEvent(void* p, InputEvent* node);
 }
 
-void BSInputEventQueue::PushOntoInputQueue(InputEvent* node) {
+void BSInputEventQueue::PushOntoInputQueue(InputEvent* apEvent) {
     AutoWriteLock guard(&lock);
     if (!pQueueHead) {
-        pQueueHead = node;
+        pQueueHead = apEvent;
     }
     if (pQueueTail) {
-        pQueueTail->pNext = node;
+        pQueueTail->pNext = apEvent;
     }
-    pQueueTail = node;
-    node->uiTimeCode = uiEventTimeCounter++;
-    node->pNext = 0;
-    if (!bUseDebugGamepad_uValue_str || node->_DeviceID != 1) {
-        ControlMap_MapToUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, node);
+    pQueueTail = apEvent;
+    apEvent->uiTimeCode = uiEventTimeCounter++;
+    apEvent->pNext = 0;
+    if (!bUseDebugGamepad_uValue_str || apEvent->_DeviceID != 1) {
+        ControlMap_MapToUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, apEvent);
     }
 }
 }   // namespace ns_BSInputEventQueue_PushOntoInputQueue
@@ -692,14 +692,14 @@ struct BSInputEventQueue {
 
 // Finds an available cached input event or reclaims a matching entry from the active queue.
 // src: PC_PDB_2019 0x141b2d8b0
-InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* cache, uint8_t count) {
-    InputEvent* result = cache;
+InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
+    InputEvent* result = aArrayHeadA;
     uint8_t idx = 1;
     while (result && result->state != -1) {
-        if (idx >= count) {
+        if (idx >= aCacheSize) {
             break;
         }
-        result = &cache[idx++];
+        result = &aArrayHeadA[idx++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&rwLock);
@@ -707,7 +707,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
         InputEvent* found = 0;
         InputEvent* prev = 0;
         while (!found && cur) {
-            if (cur->eventType == eventType && cur->state != -1) {
+            if (cur->eventType == aeType && cur->state != -1) {
                 found = cur;
             } else {
                 prev = cur;
@@ -773,14 +773,14 @@ struct BSInputEventQueue {
 
 // Finds an available cached input event or reclaims a matching entry from the active queue.
 // src: PC_PDB_2019 0x141b2d9b0
-InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* cache, uint8_t count) {
-    InputEvent* result = cache;
+InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
+    InputEvent* result = aArrayHeadA;
     uint8_t idx = 1;
     while (result && result->state != -1) {
-        if (idx >= count) {
+        if (idx >= aCacheSize) {
             break;
         }
-        result = &cache[idx++];
+        result = &aArrayHeadA[idx++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&rwLock);
@@ -788,7 +788,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
         InputEvent* found = 0;
         InputEvent* prev = 0;
         while (!found && cur) {
-            if (cur->eventType == eventType && cur->state != -1) {
+            if (cur->eventType == aeType && cur->state != -1) {
                 found = cur;
             } else {
                 prev = cur;
@@ -854,14 +854,14 @@ struct BSInputEventQueue {
 
 // Finds an available cached input event or reclaims a matching entry from the active queue.
 // src: PC_PDB_2019 0x141b2dac0
-InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* cache, uint8_t count) {
-    InputEvent* result = cache;
+InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
+    InputEvent* result = aArrayHeadA;
     uint8_t idx = 1;
     while (result && result->state != -1) {
-        if (idx >= count) {
+        if (idx >= aCacheSize) {
             break;
         }
-        result = &cache[idx++];
+        result = &aArrayHeadA[idx++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&rwLock);
@@ -869,7 +869,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
         InputEvent* found = 0;
         InputEvent* prev = 0;
         while (!found && cur) {
-            if (cur->eventType == eventType && cur->state != -1) {
+            if (cur->eventType == aeType && cur->state != -1) {
                 found = cur;
             } else {
                 prev = cur;
@@ -1041,15 +1041,15 @@ struct BSInputEventQueue
     KinectEvent* BSInputEventQueue_GetCachedEvent_KinectEvent(uint32_t eventType, KinectEvent* cache, uint8_t cacheSize);
 };
 
-KinectEvent* BSInputEventQueue::BSInputEventQueue_GetCachedEvent_KinectEvent(uint32_t eventType, KinectEvent* cache, uint8_t cacheSize)
+KinectEvent* BSInputEventQueue::BSInputEventQueue_GetCachedEvent_KinectEvent(uint32_t aeType, KinectEvent* aArrayHeadA, uint8_t aCacheSize)
 {
-    KinectEvent* result = cache;
+    KinectEvent* result = aArrayHeadA;
     uint8_t index = 1;
     while (result && result->timeCode != 0xFFFFFFFF)
     {
-        if (index >= cacheSize)
+        if (index >= aCacheSize)
             break;
-        result = &cache[index++];
+        result = &aArrayHeadA[index++];
     }
     if (result && result->timeCode == 0xFFFFFFFF)
         return result;
@@ -1061,7 +1061,7 @@ KinectEvent* BSInputEventQueue::BSInputEventQueue_GetCachedEvent_KinectEvent(uin
     InputEvent* previous = 0;
     while (!found && current)
     {
-        if (current->eventType == eventType && current->timeCode != 0xFFFFFFFF)
+        if (current->eventType == aeType && current->timeCode != 0xFFFFFFFF)
         {
             found = current;
         }
@@ -1129,14 +1129,14 @@ struct BSInputEventQueue {
 
 // Finds an available cached input event or reclaims a matching entry from the active queue.
 // src: PC_PDB_2019 0x141b2ddd0
-InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* cache, uint8_t count) {
-    InputEvent* result = cache;
+InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
+    InputEvent* result = aArrayHeadA;
     uint8_t idx = 1;
     while (result && result->state != -1) {
-        if (idx >= count) {
+        if (idx >= aCacheSize) {
             break;
         }
-        result = &cache[idx++];
+        result = &aArrayHeadA[idx++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&rwLock);
@@ -1144,7 +1144,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
         InputEvent* found = 0;
         InputEvent* prev = 0;
         while (!found && cur) {
-            if (cur->eventType == eventType && cur->state != -1) {
+            if (cur->eventType == aeType && cur->state != -1) {
                 found = cur;
             } else {
                 prev = cur;
@@ -1210,14 +1210,14 @@ struct BSInputEventQueue {
 
 // Finds an available cached input event or reclaims a matching entry from the active queue.
 // src: PC_PDB_2019 0x141b2ded0
-InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* cache, uint8_t count) {
-    InputEvent* result = cache;
+InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
+    InputEvent* result = aArrayHeadA;
     uint8_t idx = 1;
     while (result && result->state != -1) {
-        if (idx >= count) {
+        if (idx >= aCacheSize) {
             break;
         }
-        result = &cache[idx++];
+        result = &aArrayHeadA[idx++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&rwLock);
@@ -1225,7 +1225,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
         InputEvent* found = 0;
         InputEvent* prev = 0;
         while (!found && cur) {
-            if (cur->eventType == eventType && cur->state != -1) {
+            if (cur->eventType == aeType && cur->state != -1) {
                 found = cur;
             } else {
                 prev = cur;

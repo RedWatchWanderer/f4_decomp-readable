@@ -271,18 +271,18 @@ public:
     bool next(hkFileSystem::Entry& entryOut);
 };
 
-bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& entryOut) {
-    _WIN32_FIND_DATAW fd;
+bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& e) {
+    _WIN32_FIND_DATAW findData;
     if (m_handle == 0) {
         hkStringBuf pattern(m_dir);
         pattern.pathAppend((m_wildcard.cString() ? hkStringPtr(m_wildcard) : hkStringPtr("*")).cString(), 0, 0);
         s_convertFileNameToNative(&pattern);
-        m_handle = FindFirstFileW(hkUtf8::WideFromUtf8(pattern.cString()), &fd);
+        m_handle = FindFirstFileW(hkUtf8::WideFromUtf8(pattern.cString()), &findData);
         if (m_handle == INVALID_HANDLE_VALUE) {
             return false;
         }
-        if (hkFileSystem::Iterator::nameAcceptable(hkUtf8::Utf8FromWide(fd.cFileName), 0)) {
-            s_entryFromFindData(&entryOut, m_fs, m_dir.cString(), &fd);
+        if (hkFileSystem::Iterator::nameAcceptable(hkUtf8::Utf8FromWide(findData.cFileName), 0)) {
+            s_entryFromFindData(&e, m_fs, m_dir.cString(), &findData);
             return true;
         }
     }
@@ -291,9 +291,9 @@ bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& entryOut) {
         return false;
     }
 
-    while (FindNextFileW(m_handle, &fd)) {
-        if (hkFileSystem::Iterator::nameAcceptable(hkUtf8::Utf8FromWide(fd.cFileName), 0)) {
-            s_entryFromFindData(&entryOut, m_fs, m_dir.cString(), &fd);
+    while (FindNextFileW(m_handle, &findData)) {
+        if (hkFileSystem::Iterator::nameAcceptable(hkUtf8::Utf8FromWide(findData.cFileName), 0)) {
+            s_entryFromFindData(&e, m_fs, m_dir.cString(), &findData);
             return true;
         }
     }

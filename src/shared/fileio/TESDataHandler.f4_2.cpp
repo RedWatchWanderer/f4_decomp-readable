@@ -974,16 +974,16 @@ void InitializeDefaultForms(DataHandler *handler) {
         form->Initialize();
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
-    uint32_t furnitureIDs[] = {100, 101, 102, 103, 104};
-    const char *furnitureNames[] = {"FurnitureMarker01", "FurnitureMarker02", "FurnitureMarker03",
+    uint32_t ifurFormID[] = {100, 101, 102, 103, 104};
+    const char *pfurFormEdID[] = {"FurnitureMarker01", "FurnitureMarker02", "FurnitureMarker03",
                                     "FurnitureMarker04", "FurnitureMarker05"};
     for (int i = 0; i < 5; ++i) {
-        uint32_t markerID = furnitureIDs[i];
+        uint32_t markerID = ifurFormID[i];
         if (!TESForm_GetFormByNumericID(markerID)) {
             void *memory = Allocate(0xe8);
             TESForm *form = memory ? TESObjectSTAT_ctor(memory) : 0;
             form->SetID(markerID);
-            form->SetEditorID(furnitureNames[i]);
+            form->SetEditorID(pfurFormEdID[i]);
             form->Initialize();
             TESDataHandler_AddFormToDataHandler(handler, form);
         }
@@ -1104,7 +1104,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pLightBoxMarker->flags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pLightBoxMarker);
     }
-    const char *helpNames[32] = {0,
+    const char *phelpMessageEditorIDs[32] = {0,
                                  0,
                                  0,
                                  0,
@@ -1137,7 +1137,7 @@ void InitializeDefaultForms(DataHandler *handler) {
                                  0,
                                  0};
     for (unsigned i = 0; i < 32; ++i) {
-        const char *helpName = helpNames[i];
+        const char *helpName = phelpMessageEditorIDs[i];
         if (helpName) {
             void *memory = Allocate(0x80);
             TESForm *form = memory ? BGSMessage_ctor(memory) : 0;

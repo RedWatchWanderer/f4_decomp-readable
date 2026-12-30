@@ -80,9 +80,9 @@ extern "C" const __m128 P_hkQuaternionf;
 // Fast sine of four angles at once: the angle range is folded into [-pi, pi) and the
 // remaining arc is approximated with the cubic y*(0.775 + 0.225*|y|).
 // src: reasoned name
-__m128 hkMath_quadSinApproximation(const float* angles)
+__m128 hkMath_quadSinApproximation(const float* inX)
 {
-    __m128 x = _mm_load_ps(angles);
+    __m128 x = _mm_load_ps(inX);
 
     __m128 high = _mm_cmpnlt_ps(x, hkMath_hkSse_pi);
     x = _mm_sub_ps(x, _mm_and_ps(high, hkMath_hkSse_twoPi));
@@ -120,10 +120,10 @@ extern __m128 hkMath_hkSse_sinCoeff1;
 extern __m128 hkMath_hkSse_sinCoeff2;
 
 // Four-lane math routine driven by constant tables.
-__m128 hkMath_quadSin_hkQuaternionf(const __m128* input)
+__m128 hkMath_quadSin_hkQuaternionf(const __m128* inX)
 {
-    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
-    __m128 signBit = _mm_and_ps(hkMath_hkSse_signMask, *input);
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, *inX);
+    __m128 signBit = _mm_and_ps(hkMath_hkSse_signMask, *inX);
 
     __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
 
@@ -353,10 +353,10 @@ extern "C" __m128 coeff1_hkQuaternionf;
 extern "C" __m128 coeff0_hkQuaternionf;
 
 // Approximates asin for four floats at once.  src: reasoned name
-__m128 hkMath_quadAsin_hkQuaternionf(__m128* in)
+__m128 hkMath_quadAsin_hkQuaternionf(__m128* xx)
 {
     __m128 negzero = hkMath_hkSse_signMask;
-    __m128 x = *in;
+    __m128 x = *xx;
     __m128 one = hkMath_hkSse_floatOne;
     __m128 half = hkMath_hkSse_floatHalf;
 
@@ -408,10 +408,10 @@ extern const __m128 coeff1_hkQuaternionf;
 extern const __m128 coeff0_hkQuaternionf;
 
 // Four-wide polynomial approximation with a half-angle reduction above one half.
-__m128 hkMath_quadAcos_hkQuaternionf(__m128 value)
+__m128 hkMath_quadAcos_hkQuaternionf(__m128 xx)
 {
-    __m128 magnitude = _mm_min_ps(hkMath_hkSse_floatOne, _mm_andnot_ps(hkMath_hkSse_signMask, value));
-    __m128 sign = _mm_and_ps(value, hkMath_hkSse_signMask);
+    __m128 magnitude = _mm_min_ps(hkMath_hkSse_floatOne, _mm_andnot_ps(hkMath_hkSse_signMask, xx));
+    __m128 sign = _mm_and_ps(xx, hkMath_hkSse_signMask);
     __m128 reduced = _mm_mul_ps(_mm_sub_ps(hkMath_hkSse_floatOne, magnitude), hkMath_hkSse_floatHalf);
     __m128 isSmall = _mm_cmplt_ps(magnitude, linearLimit_hkQuaternionf);
     __m128 isLarge = _mm_cmplt_ps(hkMath_hkSse_floatHalf, magnitude);
@@ -548,9 +548,9 @@ extern const VectorConstant hkMath_hkSse_sinCoeff2;  // sine coefficient 2
 extern const __m128i hkMath_hkSse_intOne; // integer 1
 
 // Cosine of a scalar (Cephes-style polynomial), returned in the low lane.
-__m128 hkMath_cos_hkQuaternionf(float angle)
+__m128 hkMath_cos_hkQuaternionf(float r)
 {
-    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, _mm_load_ss(&angle));
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, _mm_load_ss(&r));
     __m128 y = _mm_mul_ps(hkMath_hkSse_fourOverPi, x);
 
     __m128i one = hkMath_hkSse_intOne;
@@ -788,9 +788,9 @@ extern "C" const __m128i hkMath_hkSse_intOne;
 namespace hkMath {
 
 // src: PC_PDB_2019 0x14169bfa0
-void quadSinCos(__m128 inX, __m128& s, __m128& c) {
-    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
-    __m128 sign_bit_sin = _mm_and_ps(inX, hkMath_hkSse_signMask);
+void quadSinCos(__m128 r, __m128& s, __m128& c) {
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, r);
+    __m128 sign_bit_sin = _mm_and_ps(r, hkMath_hkSse_signMask);
 
     __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
 

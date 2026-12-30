@@ -41,10 +41,10 @@ public:
     float value;
 };
 
-TESFollowPackageData* TESFollowPackageData_ctor_PACK_FOLLOW_DATA(TESFollowPackageData* rcx, int32_t edx)
+TESFollowPackageData* TESFollowPackageData_ctor_PACK_FOLLOW_DATA(TESFollowPackageData* rcx, int32_t eFolData)
 {
     __assume(rcx != 0);
-    float v = *(float*)&edx;
+    float v = *(float*)&eFolData;
     new (rcx) TESFollowPackageData(v);
     return rcx;
 }
@@ -80,8 +80,8 @@ public:
 };
 
 // Copies another follow package's data.
-void TESFollowPackageData::Copy(TESPackageData* other) {
-    TESFollowPackageData* source = dynamic_cast<TESFollowPackageData*>(other);
+void TESFollowPackageData::Copy(TESPackageData* apCopy) {
+    TESFollowPackageData* source = dynamic_cast<TESFollowPackageData*>(apCopy);
     if (source) {
         distance = source->distance;
         if (target) {
@@ -225,15 +225,15 @@ struct TESFollowPackageData {
 };
 
 // Loads the value and, when present, the attached data.
-void TESFollowPackageData::TESFollowPackageData_LoadGame(SaveStream* stream) {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fTriggerRadius, 4, 4);
-    bool present = false;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &present, 1, 1);
-    if (present) {
+void TESFollowPackageData::TESFollowPackageData_LoadGame(SaveStream* apLoadGameBuffer) {
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fTriggerRadius, 4, 4);
+    bool bhasLocation = false;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
+    if (bhasLocation) {
         void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
         LoadedData* loaded = memory ? PackageLocation_ctor(memory) : 0;
         pStartLocation = loaded;
-        PackageLocation_LoadGame(loaded, stream);
+        PackageLocation_LoadGame(loaded, apLoadGameBuffer);
     }
 }
 }   // namespace ns_TESFollowPackageData_LoadGame

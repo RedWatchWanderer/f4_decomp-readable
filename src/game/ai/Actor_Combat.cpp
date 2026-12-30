@@ -83,10 +83,10 @@ namespace ns_Actor_Combat_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Combat_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Combat_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Combat_lambda_3917b636_operator_call
@@ -98,10 +98,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Combat_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Actor_Combat_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -119,9 +119,9 @@ Owner* Bleedout_QEventSource(Object* object);
 void BSTEventSource_Bleedout_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Bleedout_RegisterSink(Object* object)
+void Bleedout_RegisterSink(Object* apSink)
 {
-    BSTEventSource_Bleedout_Event_RegisterSink(Bleedout_QEventSource(object), object);
+    BSTEventSource_Bleedout_Event_RegisterSink(Bleedout_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Bleedout_RegisterSink
 
@@ -132,9 +132,9 @@ void* Bleedout_QEventSource();
 void BSTEventSource_Bleedout_Event_UnregisterSink(void* manager, void* item);
 
 // Hand `item` to the singleton returned by Bleedout_QEventSource.
-void Bleedout_UnregisterSink(void* item)
+void Bleedout_UnregisterSink(void* apSink)
 {
-    BSTEventSource_Bleedout_Event_UnregisterSink(Bleedout_QEventSource(), item);
+    BSTEventSource_Bleedout_Event_UnregisterSink(Bleedout_QEventSource(), apSink);
 }
 }   // namespace ns_Bleedout_UnregisterSink
 
@@ -159,9 +159,9 @@ Owner* ContractedDisease_QEventSource(Object* object);
 void BSTEventSource_ContractedDisease_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ContractedDisease_RegisterSink(Object* object)
+void ContractedDisease_RegisterSink(Object* apSink)
 {
-    BSTEventSource_ContractedDisease_Event_RegisterSink(ContractedDisease_QEventSource(object), object);
+    BSTEventSource_ContractedDisease_Event_RegisterSink(ContractedDisease_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ContractedDisease_RegisterSink
 
@@ -173,9 +173,9 @@ Owner* ContractedDisease_QEventSource(Object* object);
 void BSTEventSource_ContractedDisease_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ContractedDisease_UnregisterSink(Object* object)
+void ContractedDisease_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ContractedDisease_Event_UnregisterSink(ContractedDisease_QEventSource(object), object);
+    BSTEventSource_ContractedDisease_Event_UnregisterSink(ContractedDisease_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ContractedDisease_UnregisterSink
 
@@ -444,18 +444,18 @@ struct Actor
 bool Actor_GetEssential(Actor* self, bool flag);
 void Actor_RestoreFullHealthAndConditions(Actor* self);
 
-void Actor::SetNoBleedoutRecovery(bool enable)
+void Actor::SetNoBleedoutRecovery(bool abVal)
 {
     uint32_t flags = ((fields::Actor *)this)->uiFlags;
     uint8_t wasSet = (uint8_t)((flags >> 5) & 1);
 
-    if (enable)
+    if (abVal)
         flags |= 0x20;
     else
         flags &= 0xFFFFFFDF;
     ((fields::Actor *)this)->uiFlags = flags;
 
-    if (wasSet && !enable)
+    if (wasSet && !abVal)
     {
         if (!IsInCombat())
         {
@@ -1036,23 +1036,23 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Shows the base part of an entry's model and the numbered parts below the entry's count, hiding the rest.
-void Actor_AdjustArrowsInQuiver(ModelOwner* owner, ModelHolder* holder, int index, NiNode* node)
+void Actor_AdjustArrowsInQuiver(ModelOwner* owner, ModelHolder* aspBiped, int aEquipIndex, NiNode* apQuiverBone)
 {
-    ModelEntry* entry = Actor_GetCurrentAmmo(owner, index);
+    ModelEntry* entry = Actor_GetCurrentAmmo(owner, aEquipIndex);
     if (!entry || (*((uint8_t*)entry + 0x16c) & 4) == 0)
         return;
     int count = TESObjectREFR_GetInventoryObjectCount(owner, entry);
-    NiNode* root = node ? node : BSUtilities_GetObjectByName(holder->root->GetResources(), &FixedStrings_strArrowQuiver, true, true);
+    NiNode* root = apQuiverBone ? apQuiverBone : BSUtilities_GetObjectByName(aspBiped->root->GetResources(), &FixedStrings_strArrowQuiver, true, true);
     if (!root)
         return;
     NiNode* base = root->FindByName(FixedStrings_strArrow0);
     if (base)
         base->SetHidden(false);
     for (int i = 1; i < iMaxArrowsInQuiver_uValue_str; i++) {
-        BSString name;
-        FormatBSString(&name, "%s%d", BSFixedString_QString(&FixedStrings_strArrow), i);
+        BSString arrowName;
+        FormatBSString(&arrowName, "%s%d", BSFixedString_QString(&FixedStrings_strArrow), i);
         StringHandle handle;
-        char* buffer = name.data;
+        char* buffer = arrowName.data;
         const char* text = buffer ? buffer : "";
         NiNode* part = root->FindByName(*BSFixedString_ctor_char(&handle, text));
         BSFixedString_dtor(&handle);
@@ -1062,7 +1062,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, ModelHolder* holder, int inde
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, 0);
-            name.data = 0;
+            arrowName.data = 0;
         }
     }
 }
@@ -1187,10 +1187,10 @@ struct Actor {
 };
 
 // Sets the part's setting, if there is a part.
-void Actor::Actor_SetCombatGroup(CombatGroup* value)
+void Actor::Actor_SetCombatGroup(CombatGroup* apGroup)
 {
     if (pCombatController)
-        pCombatController->setting = value;
+        pCombatController->setting = apGroup;
 }
 }   // namespace ns_Actor_SetCombatGroup
 
@@ -2016,9 +2016,9 @@ public:
 };
 
 // Value function of the actor value "DamageResist", given to ActorValue::RegisterActorValue.
-float Actor_GetBaseDamageResistance(ActorValueOwner* owner, const ActorValueInfo&)
+float Actor_GetBaseDamageResistance(ActorValueOwner* apActor, const ActorValueInfo&)
 {
-    return static_cast<Actor*>(owner)->CalcArmorRating();
+    return static_cast<Actor*>(apActor)->CalcArmorRating();
 }
 }   // namespace ns_Actor_GetBaseDamageResistance
 
@@ -2376,12 +2376,12 @@ struct Actor {
 };
 
 // Looks up the handle for key in the owner's manager, under the manager's lock.
-ObjectHandle Actor::Actor_GetAttackEquipIndex(uint32_t key)
+ObjectHandle Actor::Actor_GetAttackEquipIndex(uint32_t aeAttackState)
 {
 	ObjectHandle result;
 	void* owned = pCurrentProcess;
 	if (owned) {
-		HandleSearch search = { &result, &key };
+		HandleSearch search = { &result, &aeAttackState };
 		HandleSearchRef ref = { &search };
 		char mode = 0x2b;
 		BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owned);
@@ -2550,13 +2550,13 @@ struct Arg {
     uint32_t unk18;
 };
 
-extern "C" bool Actor_GetCurrentEquipmentArray(Actor* self, Arg* arg)
+extern "C" bool Actor_GetCurrentEquipmentArray(Actor* self, Arg* arEquipmentArray)
 {
     void* p = self->pCurrentProcess;
     if (p != nullptr) {
-        AIProcess_GetCurrentEquipmentArray(p, self, arg);
+        AIProcess_GetCurrentEquipmentArray(p, self, arEquipmentArray);
     }
-    return arg->unk18 > 0;
+    return arEquipmentArray->unk18 > 0;
 }
 }   // namespace ns_Actor_GetCurrentEquipmentArray
 
@@ -2597,13 +2597,13 @@ uint32_t Actor_GetAnimationSex(Actor* actor);
 bool InteractionUtils_CollectCombatData_SubgraphIdentifier(ActorBase* base, uint32_t mode,
                    const SubgraphIdentifier* selection, InventoryFilter* filter);
 
-bool Actor::GetAttackArray(InventoryFilter* filter)
+bool Actor::GetAttackArray(InventoryFilter* arAttackAnimationArray)
 {
     ActorProcess* process = GetProcess();
     SubgraphIdentifier selection = process ? process->AIProcess_GetWeaponSubgraphID() : SubgraphIdentifier_ctor_BSSubGraphDataTypes();
     uint32_t mode = Actor_GetAnimationSex(this);
     ActorBase* base = vtable[GetBaseSlot](this);
-    return InteractionUtils_CollectCombatData_SubgraphIdentifier(base, mode, &selection, filter);
+    return InteractionUtils_CollectCombatData_SubgraphIdentifier(base, mode, &selection, arAttackAnimationArray);
 }
 }   // namespace ns_Actor_GetAttackArray
 
@@ -2750,9 +2750,9 @@ class Actor;
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueActorHitMe(void*, void*, void*);
 
-void Actor_HitMe(Actor* apArg1, void* apArg2)
+void Actor_HitMe(Actor* apArg1, void* arData)
 {
-    TaskQueueInterface_QueueActorHitMe(TaskQueueInterface_pInstance, apArg1, apArg2);
+    TaskQueueInterface_QueueActorHitMe(TaskQueueInterface_pInstance, apArg1, arData);
 }
 }   // namespace ns_Actor_HitMe
 
@@ -2823,11 +2823,11 @@ struct Owner
     Part* part;   // 300
 };
 
-void Owner::Update(void* argument)
+void Owner::Update(void* arData)
 {
     MemoryContextScope scope(0x71);
     if (part)
-        AIProcess_SetLastHitData(part, argument);
+        AIProcess_SetLastHitData(part, arData);
 }
 }   // namespace ns_Actor_SetLastHitData
 
@@ -3024,7 +3024,7 @@ static inline void ReleaseWeaponData(WeaponData* data)
 }
 
 // src: PC_PDB_2019 0x140e00870
-void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_t state)
+void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex aEquipIndex, uint32_t state)
 {
     uint32_t previousState = (actor->flags >> 25) & 7u;
 
@@ -3034,7 +3034,7 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_
     weapon.unk18 = 0xffffffffu;
     weapon.weaponData = 0;
 
-    if (actor->aiProcess && AIProcess_GetEquippedWeapon(actor->aiProcess, equipIndex, &weapon))
+    if (actor->aiProcess && AIProcess_GetEquippedWeapon(actor->aiProcess, aEquipIndex, &weapon))
     {
         previousState = weapon.weaponData->attackState;
         weapon.weaponData->attackState = state;
@@ -3046,11 +3046,11 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_
 
     if ((uint32_t)(state - 1u) <= 5u)
     {
-        EquippedWeapon other;
-        BGSObjectInstance_ctor_TESForm(&other, 0, 0);
-        other.unk10 = 0;
-        other.unk18 = 0xffffffffu;
-        other.weaponData = 0;
+        EquippedWeapon previousWeapon;
+        BGSObjectInstance_ctor_TESForm(&previousWeapon, 0, 0);
+        previousWeapon.unk10 = 0;
+        previousWeapon.unk18 = 0xffffffffu;
+        previousWeapon.weaponData = 0;
 
         if (weapon.form != 0)
         {
@@ -3062,9 +3062,9 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_
                 uint32_t* indexPointer = Actor_GetAttackEquipIndex(actor, &outIndex, currentState);
                 BGSEquipIndex indexValue;
                 indexValue.m_index = *indexPointer;
-                if (AIProcess_GetEquippedWeapon(aiProcess, indexValue, &other))
-                    other.weaponData->attackState = 0;
-                previousWeaponData = other.weaponData;
+                if (AIProcess_GetEquippedWeapon(aiProcess, indexValue, &previousWeapon))
+                    previousWeapon.weaponData->attackState = 0;
+                previousWeaponData = previousWeapon.weaponData;
             }
         }
 
@@ -3072,7 +3072,7 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_
         actor->flags |= (state & 7u) << 25;
 
         ReleaseWeaponData(previousWeaponData);
-        ReleaseInstanceData(other.instanceData);
+        ReleaseInstanceData(previousWeapon.instanceData);
     }
     else if ((uint32_t)(previousState - 1u) <= 5u)
     {
@@ -3244,10 +3244,10 @@ public:
 extern "C" BSContainer::ForEachResult Actor_ForEachAttackState_lambda_cc6d2370(const Actor*, const MidAttackPredicate&);
 
 // src: PC_PDB_2019 0x140e00ae0
-bool Actor::IsMidAttack(BGSEquipIndex slot) const
+bool Actor::IsMidAttack(BGSEquipIndex aEquipIndex) const
 {
-    if (slot.uiIndex != 0xffffffffu)
-        return MidAttackPredicate()(GetAttackState(slot));
+    if (aEquipIndex.uiIndex != 0xffffffffu)
+        return MidAttackPredicate()(GetAttackState(aEquipIndex));
     return Actor_ForEachAttackState_lambda_cc6d2370(this, MidAttackPredicate()) == BSContainer::kStop;
 }
 }   // namespace ns_Actor_IsMidAttack
@@ -3288,10 +3288,10 @@ public:
 extern "C" BSContainer::ForEachResult Actor_ForEachAttackState_lambda_3ce878d4(const Actor*, const StartingAttackPredicate&);
 
 // src: PC_PDB_2019 0x140e00b50
-bool Actor::IsStartingAttack(BGSEquipIndex slot) const
+bool Actor::IsStartingAttack(BGSEquipIndex aEquipIndex) const
 {
-    if (slot.uiIndex != 0xffffffffu)
-        return StartingAttackPredicate()(GetAttackState(slot));
+    if (aEquipIndex.uiIndex != 0xffffffffu)
+        return StartingAttackPredicate()(GetAttackState(aEquipIndex));
     return Actor_ForEachAttackState_lambda_3ce878d4(this, StartingAttackPredicate()) == BSContainer::kStop;
 }
 }   // namespace ns_Actor_IsStartingAttack
@@ -3427,10 +3427,10 @@ public:
 extern "C" BSContainer::ForEachResult Actor_ForEachAttackState_lambda_96379718(const Actor*, const RangedAttackPredicate&);
 
 // src: PC_PDB_2019 0x140e00c70
-bool Actor::IsRangedAttacking(BGSEquipIndex slot) const
+bool Actor::IsRangedAttacking(BGSEquipIndex aEquipIndex) const
 {
-    if (slot.uiIndex != 0xffffffffu)
-        return RangedAttackPredicate()(GetAttackState(slot));
+    if (aEquipIndex.uiIndex != 0xffffffffu)
+        return RangedAttackPredicate()(GetAttackState(aEquipIndex));
     return Actor_ForEachAttackState_lambda_96379718(this, RangedAttackPredicate()) == BSContainer::kStop;
 }
 }   // namespace ns_Actor_IsRangedAttacking
@@ -3471,10 +3471,10 @@ public:
 
 extern int Actor_ForEachAttackState_lambda_ef2f45a6(const Actor* actor, const void* functor);
 
-bool Actor::IsMidRangedAttack(BGSEquipIndex equipIndex) const
+bool Actor::IsMidRangedAttack(BGSEquipIndex aEquipIndex) const
 {
-    if (equipIndex.index != 0xFFFFFFFF) {
-        ATTACK_STATE_ENUM state = GetAttackState(equipIndex);
+    if (aEquipIndex.index != 0xFFFFFFFF) {
+        ATTACK_STATE_ENUM state = GetAttackState(aEquipIndex);
         bool midRanged = false;
         if (state >= kAttackState8 && state <= kAttackState12) {
             midRanged = true;
@@ -3697,11 +3697,11 @@ struct Actor {
 
 uint8_t Actor::Actor_IsMidAction()
 {
-    uint8_t result = 0;
+    uint8_t bresult = 0;
     if (Check_Actor_IsAttacking(BGSEquipIndex_INVALID) || ((uint32_t)flags & 0x3c000) == 0x10000 || Check_Actor_IsCasting(0) || (bool)(((uint32_t)flags >> 9) & 1))
         return true;
-    holder.Query(0x15, &result);
-    return result;
+    holder.Query(0x15, &bresult);
+    return bresult;
 }
 }   // namespace ns_Actor_IsMidAction
 
@@ -3775,12 +3775,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e00f60
-bool Actor::CanRangedAttack(BGSEquipIndex slot) const
+bool Actor::CanRangedAttack(BGSEquipIndex aEquipIndex) const
 {
     if (AttackingDisabled())
         return false;
 
-    switch (GetAttackState(slot)) {
+    switch (GetAttackState(aEquipIndex)) {
     case kNoAttack:
     case kAttackState13:
     case kAttackState17:
@@ -3921,10 +3921,10 @@ struct Actor {
 extern char FixedStrings_strIsLeftCastReady;
 extern char FixedStrings_strIsRightCastReady;
 
-bool Actor::CanCast(uint32_t which)
+bool Actor::CanCast(uint32_t aeSource)
 {
     if (!Bit21()) {
-        switch (which) {
+        switch (aeSource) {
         case 0: {
             bool value = false;
             sub.GetBool(&FixedStrings_strIsLeftCastReady, &value);
@@ -4158,9 +4158,9 @@ public:
 };
 
 // Queues a melee attack with the weapon in this slot.  src: modding community (Buffout 4 PDB)
-void Actor::MeleeAttack(BGSEquipIndex equipIndex, bool power)
+void Actor::MeleeAttack(BGSEquipIndex aEquipIndex, bool abInCombatAttack)
 {
-    TaskQueueInterface_pInstance->QueueActorMeleeAttack(this, equipIndex, power);
+    TaskQueueInterface_pInstance->QueueActorMeleeAttack(this, aEquipIndex, abInCombatAttack);
 }
 }   // namespace ns_Actor_MeleeAttack
 
@@ -4405,14 +4405,14 @@ public:
     void Actor_HandleHealthDamage(InventoryItemOwner* item, float amount);
 };
 
-void Actor::Actor_HandleHealthDamage(InventoryItemOwner* item, float amount)
+void Actor::Actor_HandleHealthDamage(InventoryItemOwner* apAttacker, float afDamage)
 {
     if (IsDead(false))
         return;
     ActorValueList* list = BSTSingletonImplicit_ActorValue_QInstance();
     if (actorValues.GetActorValue(*list->tracked) > 0.0f)
         return;
-    Actor_Kill(item, amount, true, false);
+    Actor_Kill(apAttacker, afDamage, true, false);
 }
 }   // namespace ns_Actor_HandleHealthDamage
 
@@ -4486,10 +4486,10 @@ public:
 };
 
 // The aim model for one equip slot (none without AI).  src: modding community (Buffout 4 PDB)
-BGSAimModel* Actor::GetAimModel(BGSEquipIndex equipIndex)
+BGSAimModel* Actor::GetAimModel(BGSEquipIndex aEquipIndex)
 {
     if (currentProcess) {
-        return currentProcess->GetAimModel(equipIndex);
+        return currentProcess->GetAimModel(aEquipIndex);
     }
     return 0;
 }
@@ -5037,13 +5037,13 @@ extern "C" bool Actor_IsAttackReady(Actor* self)
 {
     void** obj = &self->vtable;
     uint8_t a = 0;
-    uint8_t b = 0;
+    uint8_t bdisableAttackReady = 0;
     void* vt = *obj;
     typedef void (*Fn)(void*, int, uint8_t*);
     reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1a, &a);
     vt = *obj;
-    reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1b, &b);
-    if (a != 0 && b == 0) {
+    reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1b, &bdisableAttackReady);
+    if (a != 0 && bdisableAttackReady == 0) {
         return true;
     }
     return false;
@@ -5091,9 +5091,9 @@ extern uint8_t FixedStrings_strIsLeftCastReady;   // the key
 // src: the function's name is not known. Asks the +0x48 object's slot 21 about FixedStrings_strIsLeftCastReady, starting from false.
 bool Actor::IsLeftCastReady()
 {
-    bool result = false;
-    target.v21(&FixedStrings_strIsLeftCastReady, &result);
-    return result;
+    bool bcastReady = false;
+    target.v21(&FixedStrings_strIsLeftCastReady, &bcastReady);
+    return bcastReady;
 }
 }   // namespace ns_Actor_IsLeftCastReady
 
@@ -5138,9 +5138,9 @@ extern uint8_t FixedStrings_strIsRightCastReady;   // the key
 // src: the function's name is not known. Asks the +0x48 object's slot 21 about FixedStrings_strIsRightCastReady, starting from false.
 bool Actor::IsRightCastReady()
 {
-    bool result = false;
-    target.v21(&FixedStrings_strIsRightCastReady, &result);
-    return result;
+    bool bcastReady = false;
+    target.v21(&FixedStrings_strIsRightCastReady, &bcastReady);
+    return bcastReady;
 }
 }   // namespace ns_Actor_IsRightCastReady
 
@@ -5179,9 +5179,9 @@ struct Actor {
 // src: the function's name is not known. Asks the +0x48 object's slot 17 for query 0x14, starting from true.
 bool Actor::IsEquipReady()
 {
-    bool result = true;
-    target.v17(0x14, &result);
-    return result;
+    bool bequipReady = true;
+    target.v17(0x14, &bequipReady);
+    return bequipReady;
 }
 }   // namespace ns_Actor_IsEquipReady
 
@@ -5562,12 +5562,12 @@ inline ValueTable* GetTable(ValueOwner* owner) {
 }
 
 // Looks up the entry for the two-byte key and returns its value at index, or 0.
-float Actor_GetStanceLocationHeight(ValueOwner* owner, uint32_t index, const uint8_t* key) {
+float Actor_GetStanceLocationHeight(ValueOwner* owner, uint32_t aeStanceLocation, const uint8_t* arStance) {
     if (GetTable(owner)) {
-        uint32_t id = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(key[0], key[1]);
+        uint32_t id = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(arStance[0], arStance[1]);
         ValueSet* sets = AIProcess_GetNodeLocationData(GetTable(owner), id);
         if (sets) {
-            return sets[index].value;
+            return sets[aeStanceLocation].value;
         }
     }
     return 0.0f;
@@ -5645,13 +5645,13 @@ void Actor::GetStanceLookingLocation(const ActorStance& arStance, const NiPoint3
         return;
 
     const float fLookingHeight = m_state.GetStanceLookingHeight();
-    NiPoint3 kOffset;
-    kOffset.x = 0.0f;
-    kOffset.y = 0.0f;
-    kOffset.z = fLookingHeight;
-    ActorUtils::ActorUtils_ApplyActorRotation(arActorRotation, kOffset);
+    NiPoint3 heightVector;
+    heightVector.x = 0.0f;
+    heightVector.y = 0.0f;
+    heightVector.z = fLookingHeight;
+    ActorUtils::ActorUtils_ApplyActorRotation(arActorRotation, heightVector);
 
-    arLookingLocation = kOffset + arActorLocation;
+    arLookingLocation = heightVector + arActorLocation;
 }
 }   // namespace ns_Actor_GetStanceLookingLocation
 
@@ -6585,19 +6585,19 @@ float MagicItem_GetCost(MagicItem* object, Owner* owner);
 void PlayerCharacter_ShowInsufficientChargeMessage(void* list, int32_t id);
 void TESObjectREFR_QuickRelease_MagicItem(Owner* owner, MagicItem* object, void* condition, void* other);
 
-int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* object)
+int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* apEnch)
 {
-    if (!object)
+    if (!apEnch)
         return 1;
-    if (object->GetCastingType() != 1)
+    if (apEnch->GetCastingType() != 1)
         return 1;
-    if (object->GetDelivery() != 1)
+    if (apEnch->GetDelivery() != 1)
         return 1;
 
-    void* entry = MagicUtilities_GetAssociatedResource(object, Actor_GetMagicCastingSource_BGSEquipIndex(context->owner, *context->id));
+    void* entry = MagicUtilities_GetAssociatedResource(apEnch, Actor_GetMagicCastingSource_BGSEquipIndex(context->owner, *context->id));
     if (entry)
     {
-        float time = MagicItem_GetCost(object, context->owner);
+        float time = MagicItem_GetCost(apEnch, context->owner);
         float whole = (float)(int)time;
         float fraction = time - whole;
         if (fraction >= 0.0f)
@@ -6619,7 +6619,7 @@ int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* obje
         }
     }
 
-    TESObjectREFR_QuickRelease_MagicItem(context->owner, object, *context->condition, *context->other);
+    TESObjectREFR_QuickRelease_MagicItem(context->owner, apEnch, *context->condition, *context->other);
     return 1;
 }
 }   // namespace ns_Actor_Combat_lambda_bfc5a609_operator_call
@@ -6656,14 +6656,14 @@ enum VisitResult
 void FatmanDeaths_NotifyOfFatmanDeaths(void* matches, TESForm* form);
 
 // Stops at the first form of type 0x5a that is the owner's linked form, and records it.
-VisitResult Actor_Combat_lambda_0a08e2cb_operator_call(FormMatchVisitor* visitor, TESForm* form)
+VisitResult Actor_Combat_lambda_0a08e2cb_operator_call(FormMatchVisitor* visitor, TESForm* apForm)
 {
-    if (form != NULL && form->formType == 0x5a)
+    if (apForm != NULL && apForm->formType == 0x5a)
     {
         TESForm* linked = (*visitor->owner)->linkedForm;
-        if (linked != NULL && form->formID == linked->formID)
+        if (linked != NULL && apForm->formID == linked->formID)
         {
-            FatmanDeaths_NotifyOfFatmanDeaths(visitor->matches, form);
+            FatmanDeaths_NotifyOfFatmanDeaths(visitor->matches, apForm);
             return kVisitStop;
         }
     }
@@ -6942,15 +6942,15 @@ struct Obj {
 extern "C" bool Actor_GetEssential(void* self, bool flag);
 extern "C" void Actor_RestoreFullHealthAndConditions(void* self);
 
-extern "C" void ReviveEssentialActor(Obj* self)
+extern "C" void ReviveEssentialActor(Obj* arActor)
 {
-    if (!Actor_GetEssential(self, true)) {
+    if (!Actor_GetEssential(arActor, true)) {
         return;
     }
-    if (self->vtable->fn600(self, 0)) {
+    if (arActor->vtable->fn600(arActor, 0)) {
         return;
     }
-    Actor_RestoreFullHealthAndConditions(self);
+    Actor_RestoreFullHealthAndConditions(arActor);
 }
 }   // namespace ns_ReviveEssentialActor
 
@@ -7031,9 +7031,9 @@ struct Actor_Combat_lambda_f6564e63_operator_call_FindBest
     int32_t Actor_Combat_lambda_f6564e63_operator_call(Actor_Combat_lambda_f6564e63_operator_call_Item* item);
 };
 
-int32_t Actor_Combat_lambda_f6564e63_operator_call_FindBest::Actor_Combat_lambda_f6564e63_operator_call(Actor_Combat_lambda_f6564e63_operator_call_Item* item)
+int32_t Actor_Combat_lambda_f6564e63_operator_call_FindBest::Actor_Combat_lambda_f6564e63_operator_call(Actor_Combat_lambda_f6564e63_operator_call_Item* arStack)
 {
-    Actor_Combat_lambda_f6564e63_operator_call_Data*  data = item->extra;
+    Actor_Combat_lambda_f6564e63_operator_call_Data*  data = arStack->extra;
     Actor_Combat_lambda_f6564e63_operator_call_Extra* found;
     {
         ReadLocker locker(&data->lock);
@@ -7185,9 +7185,9 @@ struct Object
 
 void StopActorAttack_Actor_Combat(unsigned __int64, unsigned int, unsigned int);
 
-unsigned int Actor_Combat_lambda_193bef10_operator_call(Object* apThis, unsigned int auiArg1, void*, unsigned int auiArg3)
+unsigned int Actor_Combat_lambda_193bef10_operator_call(Object* apThis, unsigned int aeAttackState, void*, unsigned int aEquipIndex)
 {
-	StopActorAttack_Actor_Combat(apThis->u0, (unsigned int)auiArg3, (unsigned int)auiArg1);
+	StopActorAttack_Actor_Combat(apThis->u0, (unsigned int)aEquipIndex, (unsigned int)aeAttackState);
 	return 1;
 }
 }   // namespace ns_Actor_Combat_lambda_193bef10_operator_call
@@ -7203,9 +7203,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_Combat_lambda_0c77c58f_operator_call(HandleOwner* owner, void** handle)
+bool Actor_Combat_lambda_0c77c58f_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -7219,10 +7219,10 @@ namespace ns_Actor_Combat_lambda_3ec05547_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Combat_lambda_3ec05547_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Combat_lambda_3ec05547_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Combat_lambda_3ec05547_operator_call
@@ -7232,10 +7232,10 @@ namespace ns_Actor_Combat_lambda_1d840745_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Combat_lambda_1d840745_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Combat_lambda_1d840745_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Combat_lambda_1d840745_operator_call
@@ -7256,9 +7256,9 @@ namespace ns_Actor_Combat_lambda_863b2bcc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool Actor_Combat_lambda_863b2bcc_helper_func_cdecl(void* apArg)
+bool Actor_Combat_lambda_863b2bcc_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_Actor_Combat_lambda_863b2bcc_helper_func_cdecl
@@ -7276,10 +7276,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Actor_Combat_lambda_5c73b28a_operator_call(void* context, Entry** item)
+bool Actor_Combat_lambda_5c73b28a_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -7297,10 +7297,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Combat_lambda_5c73b28a_helper_func_cdecl(ManagedObject* const& object)
+bool Actor_Combat_lambda_5c73b28a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -7317,10 +7317,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Combat_lambda_6872377f_operator_call(void* context, ManagedObject* const& object)
+bool Actor_Combat_lambda_6872377f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7337,10 +7337,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Combat_lambda_6872377f_helper_func_cdecl(ManagedObject* const& object)
+bool Actor_Combat_lambda_6872377f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7363,10 +7363,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Actor_Combat_lambda_71e7575b_operator_call(TypeMatcher* matcher, Form** slot)
+int Actor_Combat_lambda_71e7575b_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Actor_Combat_lambda_71e7575b_operator_call
@@ -7500,8 +7500,8 @@ struct Functor {
     bool* flagPtr;
 };
 
-extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* self, const Item* item) {
-    uint32_t kind = item->sub->kind;
+extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* self, const Item* arEquippedWeapon) {
+    uint32_t kind = arEquippedWeapon->sub->kind;
     bool* flag = self->flagPtr;
     *flag = *flag || (kind >= 1 && kind <= 6);
     if (kind != 0) {
@@ -7681,15 +7681,15 @@ struct Source
 
 extern "C" void StopActorAttack_Actor_Combat(void* target, uint32_t index, uint32_t state);
 
-uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* source)
+uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* arEquippedWeapon)
 {
     FlagHolder* holder = outer->holder;
-    Record* record = source->record;
+    Record* record = arEquippedWeapon->record;
     uint32_t value = record->value;
     int enabled = (holder->flag != 0 || value - 1 <= 5) ? 1 : 0;
     holder->flag = (uint8_t)enabled;
     if (value != 0)
-        StopActorAttack_Actor_Combat(*outer->target, source->index, value);
+        StopActorAttack_Actor_Combat(*outer->target, arEquippedWeapon->index, value);
     return 1;
 }
 }   // namespace ns_Actor_Combat_lambda_8b7375a5_operator_call
@@ -7712,9 +7712,9 @@ struct Functor
     }
 };
 
-uint32_t Actor_Combat_lambda_1ddcb5f4_operator_call(Functor* self, Form** form)
+uint32_t Actor_Combat_lambda_1ddcb5f4_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Actor_Combat_lambda_1ddcb5f4_operator_call
 
@@ -7757,16 +7757,16 @@ struct Arg2 {
 };
 
 // Actor_Combat_lambda_ec6ee90b_operator_call: compared discriminators decide whether the refcounted slot is rebound.
-int Actor_Combat_lambda_ec6ee90b_operator_call(Arg1* a, Arg2* b)
+int Actor_Combat_lambda_ec6ee90b_operator_call(Arg1* a, Arg2* arEquippedItem)
 {
     FormInfo* left = a->info;
-    FormInfo* right = (FormInfo*)b->ref.object;
+    FormInfo* right = (FormInfo*)arEquippedItem->ref.object;
     if (right->matchKind == left->kind)
     {
         RefCell* cell = *a->cell;
-        uint32_t selector = b->range->selector - 1;
+        uint32_t selector = arEquippedItem->range->selector - 1;
         if (selector <= 5)
-            BGSObjectInstance_operator_assign(cell->slot, &b->ref);
+            BGSObjectInstance_operator_assign(cell->slot, &arEquippedItem->ref);
 
         return cell->slot->object == nullptr;
     }
@@ -7901,14 +7901,14 @@ struct Visitor
     int Actor_Combat_lambda_26e7295b_operator_call(Item* item);
 };
 
-int Visitor::Actor_Combat_lambda_26e7295b_operator_call(Item* item)
+int Visitor::Actor_Combat_lambda_26e7295b_operator_call(Item* arEquippedItem)
 {
-    uint32_t type = item->entry->type;
+    uint32_t type = arEquippedItem->entry->type;
     Captures* c = captures;
     bool* found = c->found;
     *found = *found || (type - 1) <= 5;
     if (type)
-        StopActorAttack_Actor_Combat(*c->target, item->id, type);
+        StopActorAttack_Actor_Combat(*c->target, arEquippedItem->id, type);
     return true;
 }
 }   // namespace ns_Actor_Combat_lambda_26e7295b_operator_call
@@ -7980,13 +7980,13 @@ struct Object9
 
 extern "C" void StopActorAttack_Actor_Combat(void*, int, int, void*);
 
-int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, Object2* apArg2)
+int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, Object2* arEquippedItem)
 {
-    if (apArg2->m0->m1a == apArg1->m0->m0)
+    if (arEquippedItem->m0->m1a == apArg1->m0->m0)
     {
         Object6* value3 = apArg1->m8->m0;
         Object8* value4 = value3->m0;
-        int value2 = apArg2->m20->m38;
+        int value2 = arEquippedItem->m20->m38;
         int value;
         if (value4->m0 == 0 && ((unsigned int)(value2 - 1)) > 5)
         {
@@ -7999,7 +7999,7 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, Object2* apArg2)
         (&value4->m0)[0] = value;
         if (value2 != 0)
         {
-            StopActorAttack_Actor_Combat(value3->m8->m0, apArg2->m18, value2, value3);
+            StopActorAttack_Actor_Combat(value3->m8->m0, arEquippedItem->m18, value2, value3);
         }
     }
     return 1;
@@ -8010,12 +8010,12 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, Object2* apArg2)
 namespace ns_Find_Bleedout_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Bleedout_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_Bleedout_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8030,11 +8030,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_Bleedout_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_Bleedout_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8046,12 +8046,12 @@ int32_t Find_BSTEventSink_Bleedout_Event(PointerArray* array, void* const& item)
 namespace ns_Find_ContractedDisease_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ContractedDisease_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_ContractedDisease_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8066,11 +8066,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ContractedDisease_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ContractedDisease_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8150,11 +8150,11 @@ struct EquippedItemArray
     BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(Lambda& arFunctor) const;
 };
 
-BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(Lambda& arFunctor) const
+BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(Lambda& functor) const
 {
     for (iterator iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
     {
-        if (arFunctor(*iter) == BSContainer::kStop)
+        if (functor(*iter) == BSContainer::kStop)
             return BSContainer::kStop;
     }
     return BSContainer::kContinue;
@@ -8238,12 +8238,12 @@ struct FindEquipIndex
 };
 
 // Visits each equipped item until the visitor stops; returns the last visit result (1 = continue).
-int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(EquippedItemArray& items, const FindEquipIndex& visitor)
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(EquippedItemArray& items, const FindEquipIndex& functor)
 {
     int result = 1;
     for (EquippedItem& item : items)
     {
-        result = visitor(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -8329,10 +8329,10 @@ struct EquipIndexFinder {
 
 // Calls the functor on every equipped item until it stops the walk.
 // src: PC_PDB_2019 0x140e09fd0
-BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb(const BSTArray<EquippedItem>* apItems, const EquipIndexFinder& arFunctor) {
+BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb(const BSTArray<EquippedItem>* apItems, const EquipIndexFinder& functor) {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const EquippedItem& rItem : *apItems) {
-        eResult = arFunctor(rItem);
+        eResult = functor(rItem);
         if (eResult != BSContainer::kContinue) {
             break;
         }
@@ -8445,13 +8445,13 @@ struct Visitor {
     Result* result;
 };
 
-ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(EntryArray* entries, Visitor& visitor)
+ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(EntryArray* entries, Visitor& functor)
 {
     ForEachResult result = kContinue;
     EntryIterator it = entries->begin();
     EntryIterator last = entries->end();
     for (; it != last; ++it) {
-        result = visitor(*it);
+        result = functor(*it);
         if (result != kContinue) {
             break;
         }
@@ -8649,13 +8649,13 @@ struct EntryVisitor
     }
 };
 
-uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8(const EntryArray* source, const EntryVisitor& visitor)
+uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8(const EntryArray* source, const EntryVisitor& functor)
 {
     Entry* current = source->Begin();
     Entry* end = source->End();
 
     for (; current != end; ++current)
-        visitor.Visit(*current);
+        functor.Visit(*current);
     return 1;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8
@@ -8677,13 +8677,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(ItemArray* items, Context* context)
+uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = Actor_Combat_lambda_bfc5a609_operator_call(context, *it);
+        result = Actor_Combat_lambda_bfc5a609_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -8932,7 +8932,7 @@ struct GetCurrentWeaponHealthPctFunctor
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void* a, int b);
 extern "C" void* BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(void* a, void* b);
 
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(Object* apArg1, Object3* apArg2)
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(Object* apArg1, Object3* functor)
 {
     void* value = 0;
     void* value2 = 0;
@@ -8950,9 +8950,9 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(Obje
             int value9;
             if (BGSInventoryItem_IsEquipped_uint(cur, 0))
             {
-                GetCurrentWeaponHealthPctFunctor* value8 = apArg2->m0;
+                GetCurrentWeaponHealthPctFunctor* value8 = functor->m0;
                 Object4* rax = cur->m0;
-                GetCurrentWeaponHealthPctFunctor* rdi = apArg2->m0;
+                GetCurrentWeaponHealthPctFunctor* rdi = functor->m0;
                 if (rax != 0 && rax->m1a == 0x2b)
                 {
                     BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(cur, rdi);
@@ -8998,10 +8998,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_e687dbce(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e687dbce(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_e687dbce
 
@@ -9074,10 +9074,10 @@ struct VisitEntryArray {
     int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(const EntryKindVisitor& visitor);
 };
 
-int VisitEntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(const EntryKindVisitor& visitor) {
+int VisitEntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(const EntryKindVisitor& functor) {
     int result = 1;
     for (VisitEntry& entry : *this) {
-        result = visitor(entry);
+        result = functor(entry);
         if (result != 1)
             break;
     }
@@ -9152,12 +9152,12 @@ struct ListedEntryArray
 };
 
 // Visits the entries until the visitor asks to stop.
-int ListedEntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ec6ee90b(const EntryVisitor& visitor)
+int ListedEntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ec6ee90b(const EntryVisitor& functor)
 {
     int result = 1;
     for (ListedEntry& entry : *this)
     {
-        result = visitor(entry);
+        result = functor(entry);
         if (result != 1)
             break;
     }
@@ -9420,10 +9420,10 @@ public:
 
 // src: PC_PDB_2019 0x140e0a9f0
 int __fastcall Actor::ForEachAttackState(void** arArg) {
-    uint8_t local70 = 0;
+    uint8_t bfoundMeleeAttackState = 0;
     Wrapper w;
     Functor fn;
-    fn.flagPtr = &local70;
+    fn.flagPtr = &bfoundMeleeAttackState;
     fn.arg = arArg;
     Functor* pFn = &fn;
     uint8_t local78 = 0x2b;
@@ -9440,7 +9440,7 @@ int __fastcall Actor::ForEachAttackState(void** arArg) {
             res = 1;
         }
     }
-    if (res == 1 && !local70 && (f130 & 0xe000000) != 0) {
+    if (res == 1 && !bfoundMeleeAttackState && (f130 & 0xe000000) != 0) {
         Obj obj;
         BGSObjectInstance_ctor_TESForm(&obj, 0, 0);
         StopActorAttack_Actor_Combat(*arArg, BGSEquipIndex_DEFAULT, (f130 >> 0x19) & 7);
@@ -9501,10 +9501,10 @@ public:
 
 // src: PC_PDB_2019 0x140e0ac90
 int __fastcall Actor::ForEachAttackState(void* arArg) {
-    uint8_t local70 = 0;
+    uint8_t bfoundMeleeAttackState = 0;
     Wrapper w;
     Functor fn;
-    fn.flagPtr = &local70;
+    fn.flagPtr = &bfoundMeleeAttackState;
     fn.arg = arArg;
     Functor* pFn = &fn;
     uint8_t local78 = 0x2b;
@@ -9521,7 +9521,7 @@ int __fastcall Actor::ForEachAttackState(void* arArg) {
             res = 1;
         }
     }
-    if (res == 1 && !local70 && (f130 & 0xe000000) != 0) {
+    if (res == 1 && !bfoundMeleeAttackState && (f130 & 0xe000000) != 0) {
         Obj obj;
         BGSObjectInstance_ctor_TESForm(&obj, 0, 0);
         res = Actor_Combat_lambda_7ef71a16_operator_call(arArg, (f130 >> 0x19) & 7, &obj, BGSEquipIndex_DEFAULT);
@@ -9827,24 +9827,24 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(void
 void Actor_Combat_lambda_bfc5a609_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609(TESForm* form, ExtraDataList* owner, TBO_InstanceData* node, Output* output)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
+    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
     if (enchantable) {
-        if (!node && owner) {
-            node = ExtraDataList_GetInstanceData(owner);
+        if (!apData && apExtra) {
+            apData = ExtraDataList_GetInstanceData(apExtra);
         }
-        if (node) {
-            void* target = node->GetTarget();
+        if (apData) {
+            void* target = apData->GetTarget();
             if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(target, output);
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(target, arFunc);
             }
         }
         void* value = enchantable->field_08;
-        if (!value && owner) {
-            value = ExtraDataList_GetEnchantment(owner);
+        if (!value && apExtra) {
+            value = ExtraDataList_GetEnchantment(apExtra);
         }
-        Actor_Combat_lambda_bfc5a609_operator_call(output, value);
+        Actor_Combat_lambda_bfc5a609_operator_call(arFunc, value);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609
@@ -9856,7 +9856,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_26e7295b(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_26e7295b(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -9865,7 +9865,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_26e7295b(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8(target, &pair);
     } else {
         result = 1;
@@ -9891,7 +9891,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_39c3db01(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_39c3db01(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -9900,7 +9900,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_39c3db01(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(target, &pair);
     } else {
         result = 1;
@@ -9926,7 +9926,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e04f3046(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_4a932601(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_4a932601(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -9935,7 +9935,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_4a932601(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e04f3046(target, &pair);
     } else {
         result = 1;
@@ -9961,7 +9961,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a2b391e2(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_5b112882(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_5b112882(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -9970,7 +9970,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_5b112882(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a2b391e2(target, &pair);
     } else {
         result = 1;
@@ -9996,7 +9996,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_6ce27c3e(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_6ce27c3e(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -10005,7 +10005,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_6ce27c3e(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb(target, &pair);
     } else {
         result = 1;
@@ -10031,7 +10031,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_edd8ca52(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_747b3f9c(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_747b3f9c(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -10040,7 +10040,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_747b3f9c(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_edd8ca52(target, &pair);
     } else {
         result = 1;
@@ -10066,7 +10066,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_88af0a14(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_88af0a14(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -10075,7 +10075,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_88af0a14(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(target, &pair);
     } else {
         result = 1;
@@ -10101,7 +10101,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_aacee7fb(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_aacee7fb(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -10110,7 +10110,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_aacee7fb(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(target, &pair);
     } else {
         result = 1;
@@ -10136,7 +10136,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_d1f1d820(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_ac80c299(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_ac80c299(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -10145,7 +10145,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_ac80c299(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_d1f1d820(target, &pair);
     } else {
         result = 1;
@@ -10171,7 +10171,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ec6ee90b(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_de5c96e4(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_de5c96e4(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -10180,7 +10180,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_de5c96e4(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ec6ee90b(target, &pair);
     } else {
         result = 1;
@@ -10710,11 +10710,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Bleedout(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_Bleedout(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -10732,11 +10732,11 @@ struct BSTEventSinkBleedout_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBleedout_EventPtrArray& array, BSTEventSinkBleedout_Event*& key)
+bool IsInArray(BSTEventSinkBleedout_EventPtrArray& arArray, BSTEventSinkBleedout_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBleedout_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBleedout_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -10759,11 +10759,11 @@ struct BSTEventSinkContractedDisease_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkContractedDisease_EventPtrArray& array, BSTEventSinkContractedDisease_Event*& key, BSTEventSinkContractedDisease_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkContractedDisease_EventPtrArray& arArray, BSTEventSinkContractedDisease_Event*& arValue, BSTEventSinkContractedDisease_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkContractedDisease_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkContractedDisease_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -10781,11 +10781,11 @@ struct BSTEventSinkContractedDisease_EventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkContractedDisease_EventPtrArray& array, BSTEventSinkContractedDisease_Event*& key)
+bool IsInArray(BSTEventSinkContractedDisease_EventPtrArray& arArray, BSTEventSinkContractedDisease_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkContractedDisease_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkContractedDisease_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -10814,9 +10814,9 @@ struct BGSObjectInstance
 
 void BGSObjectInstance_ctor_TESForm(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned __int64 BGSObjectInstanceT_TESObjectLIGH_ctor_BGSObjectInstance(unsigned __int64 auiArg0, BGSObjectInstance* apArg1)
+unsigned __int64 BGSObjectInstanceT_TESObjectLIGH_ctor_BGSObjectInstance(unsigned __int64 auiArg0, BGSObjectInstance* arObjectInstance)
 {
-	BGSObjectInstance_ctor_TESForm(auiArg0, apArg1->pObject, apArg1->spInstanceData);
+	BGSObjectInstance_ctor_TESForm(auiArg0, arObjectInstance->pObject, arObjectInstance->spInstanceData);
 	return auiArg0;
 }
 }   // namespace ns_BGSObjectInstanceT_TESObjectLIGH_ctor_BGSObjectInstance
@@ -10953,10 +10953,10 @@ struct AutoCacheCombatActorHandles {
 
 void CombatController_CacheActorHandles(void* value);
 
-AutoCacheCombatActorHandles* AutoCacheCombatActorHandles_ctor(AutoCacheCombatActorHandles* object, CombatController* value)
+AutoCacheCombatActorHandles* AutoCacheCombatActorHandles_ctor(AutoCacheCombatActorHandles* object, CombatController* apCombatController)
 {
-    object->pCombatController = value;
-    CombatController_CacheActorHandles(value);
+    object->pCombatController = apCombatController;
+    CombatController_CacheActorHandles(apCombatController);
     return object;
 }
 }   // namespace ns_AutoCacheCombatActorHandles_ctor
@@ -10993,14 +10993,14 @@ public:
 void Actor_GetCurrentItem_TESObjectWEAP_43(unsigned __int64, void*, unsigned int);
 float Actor_GetAttackReach(unsigned __int64, void*);
 
-SweepAttackFunctor* SweepAttackFunctor_ctor(SweepAttackFunctor* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
+SweepAttackFunctor* SweepAttackFunctor_ctor(SweepAttackFunctor* apThis, unsigned __int64 apAttacker, unsigned __int64 apPrimaryTarget, unsigned __int64 apAttackData, unsigned int aEquipIndex)
 {
 	Localm18 kLocalm18;
-	apThis->pPrimaryTarget = auiArg2;
-	apThis->pAttacker = auiArg1;
-	apThis->pAttackData = auiArg3;
-	apThis->EquipIndex = (unsigned int)auiArg4;
-	Actor_GetCurrentItem_TESObjectWEAP_43(auiArg1, &kLocalm18, (unsigned int)auiArg4);
+	apThis->pPrimaryTarget = apPrimaryTarget;
+	apThis->pAttacker = apAttacker;
+	apThis->pAttackData = apAttackData;
+	apThis->EquipIndex = (unsigned int)aEquipIndex;
+	Actor_GetCurrentItem_TESObjectWEAP_43(apAttacker, &kLocalm18, (unsigned int)aEquipIndex);
 	float attackReach = Actor_GetAttackReach(apThis->pAttacker, &kLocalm18);
 	Type2_8* v0 = kLocalm18.p8;
 	apThis->fAttackReach = attackReach;
@@ -11225,9 +11225,9 @@ struct RefPtr
     RefObject* object;
 };
 
-RefPtr& BSPointerHandleSmartPointer_operator_assign_Actor_NiPointer(RefPtr* self, RefPtr* source)
+RefPtr& BSPointerHandleSmartPointer_operator_assign_Actor_NiPointer(RefPtr* self, RefPtr* aPtr)
 {
-    RefObject* next = source->object;
+    RefObject* next = aPtr->object;
     RefObject* previous = self->object;
     if (previous != next)
     {
@@ -11264,11 +11264,11 @@ struct Obj {
     uint32_t value;
 };
 
-extern "C" uint32_t GetCurrentWeaponHealthPctFunctor_operator_call(Obj* self, Arg* arg)
+extern "C" uint32_t GetCurrentWeaponHealthPctFunctor_operator_call(Obj* self, Arg* arEquippedItem)
 {
-    Node* node = arg->node;
+    Node* node = arEquippedItem->node;
     if (node != nullptr && node->type == 0x2b) {
-        BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arg, self);
+        BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arEquippedItem, self);
         return self->value;
     }
     return self->value;
@@ -11292,10 +11292,10 @@ struct Cls {
     float unk1c;
 };
 
-extern "C" char SweepAttackFunctor_operator_call(Cls* self, void* arg)
+extern "C" char SweepAttackFunctor_operator_call(Cls* self, void* hrPotentialTarget)
 {
     void* result = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arg, &result);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(hrPotentialTarget, &result);
     void* rsi = self->unk00;
     void* rbx = result;
     if (rsi != nullptr) {
@@ -11726,10 +11726,10 @@ public:
 
 // src: PC_PDB_2019 0x140e0d5d0 (function name)
 // src: PDB 1.10.155 (parameter names)
-CombatUtilities::CheckDistanceProxy CombatUtilities::CheckMeleeRange(const Actor* attacker, const Actor* target)
+CombatUtilities::CheckDistanceProxy CombatUtilities::CheckMeleeRange(const Actor* apAttacker, const Actor* apTarget)
 {
-    return CheckDistanceProxy(CalculateMeleeDistanceSquared(attacker, target),
-                              GetAttackerTargetExtents(attacker, target));
+    return CheckDistanceProxy(CalculateMeleeDistanceSquared(apAttacker, apTarget),
+                              GetAttackerTargetExtents(apAttacker, apTarget));
 }
 }   // namespace ns_CombatUtilities_CheckMeleeRange
 
@@ -11741,10 +11741,10 @@ struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -11765,13 +11765,13 @@ struct Object
 
 void BSTArrayHeapAllocator_Deallocate(Object*, unsigned char);
 
-void BSTArray_Clear_ContractedDisease(Object* apArg1, unsigned char apArg2)
+void BSTArray_Clear_ContractedDisease(Object* apArg1, unsigned char abFreeMemory)
 {
     if (apArg1->m0 != 0)
     {
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
-            BSTArrayHeapAllocator_Deallocate(apArg1, apArg2);
+            BSTArrayHeapAllocator_Deallocate(apArg1, abFreeMemory);
         }
         apArg1->m10 = 0;
     }
@@ -11834,9 +11834,9 @@ struct BSFlattenedBoneTree
     void* GetBoneWorldTranslate(int index);
 };
 
-void* BSFlattenedBoneTree::GetBoneWorldTranslate(int index)
+void* BSFlattenedBoneTree::GetBoneWorldTranslate(int aiBone)
 {
-    int64_t offset = (int64_t)index * 5 * 32;
+    int64_t offset = (int64_t)aiBone * 5 * 32;
     FlattenedBone* entry = (FlattenedBone*)((uint8_t*)pBoneA + offset);
     void* ptr = entry->spGBNode;
     if (ptr != 0)
@@ -11865,11 +11865,11 @@ struct TESObjectWEAP
 };
 
 
-void* TESObjectWEAP::GetCriticalEffect(InstanceData* apArg2)
+void* TESObjectWEAP::GetCriticalEffect(InstanceData* apData)
 {
-    if (apArg2 != 0)
+    if (apData != 0)
     {
-        return apArg2->m78;
+        return apData->m78;
     }
     return WeaponData_pEffect;
 }
@@ -11934,9 +11934,9 @@ struct TESObjectWEAP
     bool GetNonHostile(InstanceData* holder);
 };
 
-bool TESObjectWEAP::GetNonHostile(InstanceData* holder)
+bool TESObjectWEAP::GetNonHostile(InstanceData* apData)
 {
-    uint32_t flags = holder ? holder->flags : this->flags;
+    uint32_t flags = apData ? apData->flags : this->flags;
     return ((flags >> 12) & 1) ? true : false;
 }
 }   // namespace ns_TESObjectWEAP_GetNonHostile
@@ -12027,9 +12027,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -12044,8 +12044,8 @@ struct Arr {
     BSTArrayBase base;
 };
 
-void __fastcall BSTArray_MoveItems_ContractedDisease(Arr* arr, uint32_t dst, uint32_t src, uint32_t count) {
-    arr->base.MoveItems(arr->data, dst, src, count, sizeof(void*));
+void __fastcall BSTArray_MoveItems_ContractedDisease(Arr* arr, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    arr->base.MoveItems(arr->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_ContractedDisease
 
@@ -12159,7 +12159,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12173,7 +12173,7 @@ void Unknown::BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12301,7 +12301,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ContractedDisease_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ContractedDisease_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12315,7 +12315,7 @@ void Unknown::BSTEventSource_ContractedDisease_Event_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12395,21 +12395,21 @@ public:
 };
 
 template <>
-void BSTEventSource<Bleedout::Event>::RegisterSink(BSTEventSink<Bleedout::Event>* sink) {
-    if (!sink) {
+void BSTEventSource<Bleedout::Event>::RegisterSink(BSTEventSink<Bleedout::Event>* pSink) {
+    if (!pSink) {
         return;
     }
     lock.Lock();
     if (notifying > 0) {
-        if (pendingAdd.Find(sink) == 0xFFFFFFFFu) {
-            pendingAdd.Add(sink);
+        if (pendingAdd.Find(pSink) == 0xFFFFFFFFu) {
+            pendingAdd.Add(pSink);
         }
     } else {
-        if (sinks.Find(sink) == 0xFFFFFFFFu) {
-            sinks.Add(sink);
+        if (sinks.Find(pSink) == 0xFFFFFFFFu) {
+            sinks.Add(pSink);
         }
     }
-    uint32_t remIdx = pendingRemove.Find(sink);
+    uint32_t remIdx = pendingRemove.Find(pSink);
     if (remIdx != 0xFFFFFFFFu) {
         pendingRemove.Remove(remIdx, 1);
     }
@@ -12479,21 +12479,21 @@ public:
 };
 
 template <>
-void BSTEventSource<ContractedDisease::Event>::RegisterSink(BSTEventSink<ContractedDisease::Event>* sink) {
-    if (!sink) {
+void BSTEventSource<ContractedDisease::Event>::RegisterSink(BSTEventSink<ContractedDisease::Event>* pSink) {
+    if (!pSink) {
         return;
     }
     lock.Lock();
     if (notifying > 0) {
-        if (pendingAdd.Find(sink) == 0xFFFFFFFFu) {
-            pendingAdd.Add(sink);
+        if (pendingAdd.Find(pSink) == 0xFFFFFFFFu) {
+            pendingAdd.Add(pSink);
         }
     } else {
-        if (sinks.Find(sink) == 0xFFFFFFFFu) {
-            sinks.Add(sink);
+        if (sinks.Find(pSink) == 0xFFFFFFFFu) {
+            sinks.Add(pSink);
         }
     }
-    uint32_t remIdx = pendingRemove.Find(sink);
+    uint32_t remIdx = pendingRemove.Find(pSink);
     if (remIdx != 0xFFFFFFFFu) {
         pendingRemove.Remove(remIdx, 1);
     }

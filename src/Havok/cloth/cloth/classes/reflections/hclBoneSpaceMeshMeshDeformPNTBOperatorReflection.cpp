@@ -25,14 +25,14 @@ struct ClothOperator
     } settings;
 };
 
-void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(ClothOperator* storage)
+void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(ClothOperator* p)
 {
-    if (storage)
+    if (p)
     {
-        storage->dispatch = hclOperator_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(reinterpret_cast<OperatorSettings*>(&storage->settings));
-        storage->dispatch = hclBoneSpaceMeshMeshDeformPNTBOperator_vftable;
-        storage->settings.vertexFormat = 0x1d;
+        p->dispatch = hclOperator_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(reinterpret_cast<OperatorSettings*>(&p->settings));
+        p->dispatch = hclBoneSpaceMeshMeshDeformPNTBOperator_vftable;
+        p->settings.vertexFormat = 0x1d;
     }
 }
 }   // namespace ns_finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator
@@ -48,9 +48,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(Object* apArg1)
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator
 
@@ -198,11 +198,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBoneSpaceDeformer::LocalBlockPNTB)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBoneSpaceDeformer::LocalBlockPNTB)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -242,12 +242,12 @@ public:
     int32_t _capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& allocator)
+void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& alloc)
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
     {
-        allocator.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
+        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }

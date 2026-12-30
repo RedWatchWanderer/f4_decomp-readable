@@ -625,25 +625,25 @@ bool ComputeSpeedForDistanceAndTargetSpeed(float, float, float, float, float, fl
 }
 extern float real_40a00000;
 
-bool ShouldReduceSpeedForRemainingDistanceToGoal(float cur, float dist, float accel, bool flag, MoveParams* p, float target)
+bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float dist, float aTimeDeltaC, bool abSoftGoalRadius, MoveParams* arInOutVector, float aAccelAndDeceleration)
 {
-    if (!(dist > 0.0f) && !(cur >= real_40a00000))
+    if (!(dist > 0.0f) && !(aGoalSpeedC >= real_40a00000))
         return true;
     float minSpeed = real_40a00000;
-    if (!flag && cur < minSpeed)
-        cur = minSpeed;
-    float out = 0.0f;
-    float speed = p->speed;
-    float rem = dist - speed * accel;
+    if (!abSoftGoalRadius && aGoalSpeedC < minSpeed)
+        aGoalSpeedC = minSpeed;
+    float ftimeToReachTarget = 0.0f;
+    float speed = arInOutVector->speed;
+    float rem = dist - speed * aTimeDeltaC;
     if (!(rem > 0.0f))
         rem = 0.0f;
-    MovementUtils::ComputeSpeedForDistanceAndTargetSpeed(target, target, speed, cur, rem, out, speed, true);
-    float now = p->speed;
-    if (now > cur) {
+    MovementUtils::ComputeSpeedForDistanceAndTargetSpeed(aAccelAndDeceleration, aAccelAndDeceleration, speed, aGoalSpeedC, rem, ftimeToReachTarget, speed, true);
+    float now = arInOutVector->speed;
+    if (now > aGoalSpeedC) {
         if (now > speed)
             return true;
     }
-    if (!(now >= cur)) {
+    if (!(now >= aGoalSpeedC)) {
         if (!(now >= speed))
             return true;
     }

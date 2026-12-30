@@ -1697,9 +1697,9 @@ void TerminalMenu::SetMode(Mode nextMode)
             if ((item->flags & BGSTerminal::MenuItem::kDisplayText) && item->text) {
                 const char* localizedText = GetTextAfterLocalizationId(*item->text);
                 if (localizedText) {
-                    BSString text(localizedText);
-                    TerminalMenuUtils::PrepareTextForDisplay(text);
-                    SetDisplayText(text.c_str());
+                    BSString strdisplayText(localizedText);
+                    TerminalMenuUtils::PrepareTextForDisplay(strdisplayText);
+                    SetDisplayText(strdisplayText.c_str());
                     ActivateList(false);
                 }
             }
@@ -1733,10 +1733,10 @@ void TerminalMenu::SetMode(Mode nextMode)
         SetDisplayText(HackingGame_strGameBoard.c_str());
         break;
     case kHolotape: {
-        ObjectRefHandle tapeHandle;
-        unsigned int ownerID = 0;
+        ObjectRefHandle hcurrentHolotapeOriginalRef;
+        unsigned int uicurrentHolotapeBaseID = 0;
         unsigned short uniqueID = 0;
-        BGSNote* tape = TerminalMenuUtils::GetCurrentHolotape(tapeHandle, ownerID, uniqueID);
+        BGSNote* tape = TerminalMenuUtils::GetCurrentHolotape(hcurrentHolotapeOriginalRef, uicurrentHolotapeBaseID, uniqueID);
         if (tape) {
             if (tape->type == BGSNote::kAudio && pPlayer_2->IsHolotapePlaying(tape)) {
                 TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer_2->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
@@ -1750,8 +1750,8 @@ void TerminalMenu::SetMode(Mode nextMode)
                 SetElementVisibility(kBody, false);
                 ActivateList(false);
                 SetResponseText(sPleaseWaitHolotape_uValue_str, skipProgramLoadDelay ? 0 : 2000);
-                TESObjectREFR* tapeRef = tapeHandle.Acquire();
-                TESObjectREFR_Events::SendHolotapePlay(tapeRef, TerminalMenuUtils_spTerminalRef.get(), ownerID, uniqueID);
+                TESObjectREFR* tapeRef = hcurrentHolotapeOriginalRef.Acquire();
+                TESObjectREFR_Events::SendHolotapePlay(tapeRef, TerminalMenuUtils_spTerminalRef.get(), uicurrentHolotapeBaseID, uniqueID);
                 if (tapeRef)
                     tapeRef->DecRefCount();
             }

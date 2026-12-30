@@ -32,9 +32,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbHandle(Object* apArg1)
+void cleanupLoadedObjecthkbHandle(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandle
 

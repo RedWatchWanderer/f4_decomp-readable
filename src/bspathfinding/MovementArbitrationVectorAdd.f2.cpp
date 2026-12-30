@@ -51,7 +51,7 @@ void MovementUtils_ComputeDirectionFromEulerAngles(const NiPoint3A* aEulerAngles
 bool MovementArbitrationMaxWeight_MovementVector_DoArbitrate(WeightedModifierVisitor* aVisitor, MovementVector* aRetValue);
 }
 
-bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, MovementVector& aRetValue)
+bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* arVisitor, MovementVector& arRetValue)
 {
     NiPoint3A direction;
     WeightedModifier modifier;
@@ -65,7 +65,7 @@ bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, 
     modifier.Value.EulerAngles.y = y;
     modifier.Value.EulerAngles.x = x;
 
-    if (aVisitor->vtable->GetFirst(aVisitor, &modifier))
+    if (arVisitor->vtable->GetFirst(arVisitor, &modifier))
     {
         do
         {
@@ -92,18 +92,18 @@ bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, 
                 y += dy;
                 z += dz;
             }
-        } while (aVisitor->vtable->GetNext(aVisitor, &modifier));
+        } while (arVisitor->vtable->GetNext(arVisitor, &modifier));
     }
 
     if (x == NiPoint3_ZERO && y == NiPoint3_ZERO_y && z == NiPoint3_ZERO_z)
-        return MovementArbitrationMaxWeight_MovementVector_DoArbitrate(aVisitor, &aRetValue);
+        return MovementArbitrationMaxWeight_MovementVector_DoArbitrate(arVisitor, &arRetValue);
 
     float horizontal = x * x;
     horizontal += y * y;
     float pitch = atan2f_2(z, sqrtf(horizontal));
-    aRetValue.EulerAngles.y = 0.0f;
-    aRetValue.EulerAngles.x = -pitch;
-    aRetValue.EulerAngles.z = atan2f_2(x, y);
-    aRetValue.fSpeed = sqrtf(z * z + horizontal);
+    arRetValue.EulerAngles.y = 0.0f;
+    arRetValue.EulerAngles.x = -pitch;
+    arRetValue.EulerAngles.z = atan2f_2(x, y);
+    arRetValue.fSpeed = sqrtf(z * z + horizontal);
     return true;
 }

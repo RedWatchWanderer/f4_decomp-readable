@@ -34,9 +34,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclTransformSetDefinition(Object* apArg1)
+void cleanupLoadedObjecthclTransformSetDefinition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclTransformSetDefinition
 
@@ -53,9 +53,9 @@ public:
 
 void* getVtablehclTransformSetDefinition()
 {
-    hclTransformSetDefinition obj;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(obj.member, 0);
-    return *(void**)&obj;
+    hclTransformSetDefinition u;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.member, 0);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehclTransformSetDefinition
 

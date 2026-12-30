@@ -50,11 +50,11 @@ struct Lambda72b2a867FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda72b2a867FuncImpl::_Delete_this(bool deallocate)
+void Lambda72b2a867FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_72b2a867
@@ -94,11 +94,11 @@ struct Lambda7f629fdaFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda7f629fdaFuncImpl::_Delete_this(bool deallocate)
+void Lambda7f629fdaFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_7f629fda
@@ -138,11 +138,11 @@ struct Lambda95f5adb3FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda95f5adb3FuncImpl::_Delete_this(bool deallocate)
+void Lambda95f5adb3FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_95f5adb3
@@ -182,11 +182,11 @@ struct Lambdaa48f425aFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaa48f425aFuncImpl::_Delete_this(bool deallocate)
+void Lambdaa48f425aFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a48f425a
@@ -226,11 +226,11 @@ struct Lambdaa4dff8aeFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaa4dff8aeFuncImpl::_Delete_this(bool deallocate)
+void Lambdaa4dff8aeFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a4dff8ae
@@ -270,11 +270,11 @@ struct Lambdaa9ebd384FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaa9ebd384FuncImpl::_Delete_this(bool deallocate)
+void Lambdaa9ebd384FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a9ebd384
@@ -314,11 +314,11 @@ struct Lambdaac270bf7FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaac270bf7FuncImpl::_Delete_this(bool deallocate)
+void Lambdaac270bf7FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ac270bf7
@@ -358,11 +358,11 @@ struct Lambdad0a2a575FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdad0a2a575FuncImpl::_Delete_this(bool deallocate)
+void Lambdad0a2a575FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_d0a2a575
@@ -402,11 +402,11 @@ struct Lambdae3889e3fFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdae3889e3fFuncImpl::_Delete_this(bool deallocate)
+void Lambdae3889e3fFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_e3889e3f
@@ -446,11 +446,11 @@ struct Lambdaf0b55f18FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaf0b55f18FuncImpl::_Delete_this(bool deallocate)
+void Lambdaf0b55f18FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_f0b55f18
@@ -490,11 +490,11 @@ struct Lambdafe01bf3eFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdafe01bf3eFuncImpl::_Delete_this(bool deallocate)
+void Lambdafe01bf3eFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fe01bf3e
@@ -526,9 +526,9 @@ struct Object
     uint32_t* unknown008;
 };
 
-void std_Func_impl_Do_call_lambda_07bd1a2a(Object* object, const uint32_t& value)
+void std_Func_impl_Do_call_lambda_07bd1a2a(Object* object, const uint32_t& _V0)
 {
-    *object->unknown008 = value;
+    *object->unknown008 = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_07bd1a2a
 
@@ -543,9 +543,9 @@ struct Object
 };
 
 // Stores the value through the pointer.
-void Object::std_Func_impl_Do_call_lambda_0bac696f(const uint32_t& value) const
+void Object::std_Func_impl_Do_call_lambda_0bac696f(const uint32_t& _V0) const
 {
-    *target = value;
+    *target = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0bac696f
 
@@ -568,12 +568,12 @@ struct Object
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
 
-void std_Func_impl_Do_call_lambda_19d063ef(Object* object, const uint32_t& value, uint32_t flags, void* context)
+void std_Func_impl_Do_call_lambda_19d063ef(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
-    uint32_t current = value;
+    uint32_t current = _V0;
     *object->valuePointer = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(context, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_19d063ef
 
@@ -588,12 +588,12 @@ struct Object
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
 
-void std_Func_impl_Do_call_lambda_4af6dde3(Object* object, const uint32_t& value, uint32_t flags, void* context)
+void std_Func_impl_Do_call_lambda_4af6dde3(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
-    uint32_t current = value;
+    uint32_t current = _V0;
     *object->valuePointer = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(context, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_4af6dde3
 
@@ -608,12 +608,12 @@ struct Object
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
 
-void std_Func_impl_Do_call_lambda_5168267b(Object* object, const uint32_t& value, uint32_t flags, void* context)
+void std_Func_impl_Do_call_lambda_5168267b(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
-    uint32_t current = value;
+    uint32_t current = _V0;
     *object->valuePointer = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(context, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_5168267b
 
@@ -651,9 +651,9 @@ struct Object
 };
 
 // Stores the value through the pointer.
-void Object::std_Func_impl_Do_call_lambda_686312c7(const uint32_t& value) const
+void Object::std_Func_impl_Do_call_lambda_686312c7(const uint32_t& _V0) const
 {
-    *target = value;
+    *target = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_686312c7
 
@@ -668,12 +668,12 @@ struct Object
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
 
-void std_Func_impl_Do_call_lambda_72b2a867(Object* object, const uint32_t& value, uint32_t flags, void* context)
+void std_Func_impl_Do_call_lambda_72b2a867(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
-    uint32_t current = value;
+    uint32_t current = _V0;
     *object->valuePointer = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(context, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_72b2a867
 
@@ -688,9 +688,9 @@ struct Object
 };
 
 // Stores the value through the pointer.
-void Object::std_Func_impl_Do_call_lambda_7f629fda(const uint32_t& value) const
+void Object::std_Func_impl_Do_call_lambda_7f629fda(const uint32_t& _V0) const
 {
-    *target = value;
+    *target = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_7f629fda
 
@@ -712,9 +712,9 @@ struct Object
 };
 
 // Stores the value through the pointer.
-void Object::std_Func_impl_Do_call_lambda_a48f425a(const uint32_t& value) const
+void Object::std_Func_impl_Do_call_lambda_a48f425a(const uint32_t& _V0) const
 {
-    *target = value;
+    *target = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a48f425a
 
@@ -729,9 +729,9 @@ struct Object
 };
 
 // Stores the value through the pointer.
-void Object::std_Func_impl_Do_call_lambda_a4dff8ae(const uint32_t& value) const
+void Object::std_Func_impl_Do_call_lambda_a4dff8ae(const uint32_t& _V0) const
 {
-    *target = value;
+    *target = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a4dff8ae
 
@@ -746,9 +746,9 @@ struct Object
 };
 
 // Stores the value through the pointer.
-void Object::std_Func_impl_Do_call_lambda_a9ebd384(const uint32_t& value) const
+void Object::std_Func_impl_Do_call_lambda_a9ebd384(const uint32_t& _V0) const
 {
-    *target = value;
+    *target = _V0;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a9ebd384
 
@@ -781,12 +781,12 @@ struct Object
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
 
-void std_Func_impl_Do_call_lambda_d0a2a575(Object* object, const uint32_t& value, uint32_t flags, void* context)
+void std_Func_impl_Do_call_lambda_d0a2a575(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
-    uint32_t current = value;
+    uint32_t current = _V0;
     *object->valuePointer = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(context, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_d0a2a575
 
@@ -840,12 +840,12 @@ struct Object
 
 void BSTArray_CopyTo_uint(void* context, void* data);
 
-void std_Func_impl_Do_call_lambda_fe01bf3e(Object* object, const uint32_t& value, uint32_t flags, void* context)
+void std_Func_impl_Do_call_lambda_fe01bf3e(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
-    uint32_t current = value;
+    uint32_t current = _V0;
     *object->valuePointer = current;
     if (current == 0)
-        BSTArray_CopyTo_uint(context, object->unknown010);
+        BSTArray_CopyTo_uint(_V2, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_fe01bf3e
 
@@ -1448,22 +1448,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_0334f482(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0334f482(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0334f482(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_0334f482;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_0334f482;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0334f482
 
@@ -1481,19 +1481,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_07bd1a2a(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_07bd1a2a(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_07bd1a2a;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_07bd1a2a;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_07bd1a2a
 
@@ -1511,19 +1511,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_0bac696f(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_0bac696f(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_0bac696f;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_0bac696f;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0bac696f
 
@@ -1631,12 +1631,12 @@ struct FuncImpl : ImplBase {
     Allocator alloc;
 };
 
-void* std_Func_impl_Move_lambda_0fb5607c(FuncImpl* self, void* where)
+void* std_Func_impl_Move_lambda_0fb5607c(FuncImpl* self, void* _Where)
 {
-    if (where == 0)
-        where = self->alloc.allocate(1);
-    ::new (where) FuncImpl(static_cast<Callable&&>(self->callee));
-    return where;
+    if (_Where == 0)
+        _Where = self->alloc.allocate(1);
+    ::new (_Where) FuncImpl(static_cast<Callable&&>(self->callee));
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0fb5607c
 
@@ -1662,22 +1662,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_19d063ef(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_19d063ef(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_19d063ef(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_19d063ef;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_19d063ef;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_19d063ef
 
@@ -1703,22 +1703,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_4af6dde3(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_4af6dde3(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_4af6dde3(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_4af6dde3;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_4af6dde3;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_4af6dde3
 
@@ -1744,22 +1744,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_5168267b(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5168267b(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5168267b(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_5168267b;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_5168267b;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5168267b
 
@@ -1785,22 +1785,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_5e1d7808(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5e1d7808(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5e1d7808(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_5e1d7808;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_5e1d7808;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5e1d7808
 
@@ -1818,19 +1818,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_686312c7(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_686312c7(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_686312c7;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_686312c7;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_686312c7
 
@@ -1856,22 +1856,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_72b2a867(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_72b2a867(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_72b2a867(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_72b2a867;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_72b2a867;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_72b2a867
 
@@ -1889,19 +1889,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_7f629fda(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_7f629fda(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_7f629fda;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_7f629fda;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_7f629fda
 
@@ -1919,19 +1919,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_95f5adb3(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_95f5adb3(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_95f5adb3;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_95f5adb3;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_95f5adb3
 
@@ -1949,19 +1949,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_a48f425a(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_a48f425a(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_a48f425a;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_a48f425a;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a48f425a
 
@@ -1979,19 +1979,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_a4dff8ae(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_a4dff8ae(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_a4dff8ae;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_a4dff8ae;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a4dff8ae
 
@@ -2018,16 +2018,16 @@ struct CompletionCallable {
     }
 };
 
-CompletionCallable* std_Func_impl_Move_lambda_a9ebd384(const CompletionCallable* source, void* storage)
+CompletionCallable* std_Func_impl_Move_lambda_a9ebd384(const CompletionCallable* source, void* _Where)
 {
-    if (!storage) {
+    if (!_Where) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CompletionCallable), 0, false);
-        if (!storage)
+        _Where = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CompletionCallable), 0, false);
+        if (!_Where)
             std::_Xbad_alloc();
     }
-    return new (storage) CompletionCallable(*source);
+    return new (_Where) CompletionCallable(*source);
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a9ebd384
 
@@ -2053,22 +2053,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_ac270bf7(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_ac270bf7(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_ac270bf7(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_ac270bf7;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_ac270bf7;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ac270bf7
 
@@ -2094,22 +2094,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_d0a2a575(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d0a2a575(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d0a2a575(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_d0a2a575;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_d0a2a575;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_d0a2a575
 
@@ -2135,22 +2135,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_e3889e3f(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_e3889e3f(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_e3889e3f(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_e3889e3f;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_e3889e3f;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_e3889e3f
 
@@ -2176,22 +2176,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_fe01bf3e(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_fe01bf3e(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_fe01bf3e(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_fe01bf3e;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_fe01bf3e;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fe01bf3e
 
@@ -2215,25 +2215,25 @@ struct Function
     void std_Func_class_Resetm_uint(Function* other);
 };
 
-void Function::std_Func_class_Resetm_uint(Function* other)
+void Function::std_Func_class_Resetm_uint(Function* _Right)
 {
-    if (!other->impl)
+    if (!_Right->impl)
     {
         impl = 0;
     }
-    else if (other->impl == (Impl*)other)
+    else if (_Right->impl == (Impl*)_Right)
     {
-        impl = other->impl->Copy(this);
-        if (other->impl)
+        impl = _Right->impl->Copy(this);
+        if (_Right->impl)
         {
-            other->impl->Destroy(other->impl != (Impl*)other);
-            other->impl = 0;
+            _Right->impl->Destroy(_Right->impl != (Impl*)_Right);
+            _Right->impl = 0;
         }
     }
     else
     {
-        impl = other->impl;
-        other->impl = 0;
+        impl = _Right->impl;
+        _Right->impl = 0;
     }
 }
 }   // namespace ns_std_Func_class_Resetm_uint
@@ -2250,23 +2250,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSTArray_BSCreation(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSTArray_BSCreation(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSTArray_BSCreation
 
@@ -2282,23 +2282,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSPlatform_BSCreation(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSPlatform_BSCreation(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSPlatform_BSCreation
 
@@ -2314,23 +2314,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_int(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_int(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_int
 
@@ -2545,10 +2545,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_0334f482(void* self, size_t count) {
+void* std_allocator_allocate_lambda_0334f482(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -2568,16 +2568,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2599,16 +2599,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2652,12 +2652,12 @@ struct Allocator {
     Item* std_allocator_allocate_lambda_0fb5607c(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_lambda_0fb5607c(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_0fb5607c(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -2675,10 +2675,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_19d063ef(void* self, size_t count) {
+void* std_allocator_allocate_lambda_19d063ef(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -2697,10 +2697,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_4af6dde3(void* self, size_t count) {
+void* std_allocator_allocate_lambda_4af6dde3(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -2721,15 +2721,15 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Allocates storage for the given number of 32-byte elements; throws std::bad_alloc when too large or out of memory.
-void* std_allocator_allocate_lambda_5168267b(void* unused, size_t count)
+void* std_allocator_allocate_lambda_5168267b(void* unused, size_t _Count)
 {
     void* result = 0;
-    if (count) {
-        if (count <= 0x7ffffffffffffff) {
+    if (_Count) {
+        if (_Count <= 0x7ffffffffffffff) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * 32, 0, 0);
+            result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 32, 0, 0);
         }
         if (!result) {
             std::_Xbad_alloc();
@@ -2750,10 +2750,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_5e1d7808(void* self, size_t count) {
+void* std_allocator_allocate_lambda_5e1d7808(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -2773,16 +2773,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2803,10 +2803,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_72b2a867(void* self, size_t count) {
+void* std_allocator_allocate_lambda_72b2a867(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -2826,16 +2826,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2857,16 +2857,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2888,16 +2888,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2919,16 +2919,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2950,16 +2950,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2980,10 +2980,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_ac270bf7(void* self, size_t count) {
+void* std_allocator_allocate_lambda_ac270bf7(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -3002,10 +3002,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_d0a2a575(void* self, size_t count) {
+void* std_allocator_allocate_lambda_d0a2a575(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -3024,10 +3024,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_e3889e3f(void* self, size_t count) {
+void* std_allocator_allocate_lambda_e3889e3f(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -3066,11 +3066,11 @@ struct GameHeapAllocator
 };
 
 // allocate: room for count elements; throws bad_alloc on overflow or when the heap is exhausted.
-Element* GameHeapAllocator::std_allocator_allocate_lambda_f0b55f18(size_t count)
+Element* GameHeapAllocator::std_allocator_allocate_lambda_f0b55f18(size_t _Count)
 {
     void* memory = 0;
-    if (count != 0 && ((size_t)-1 / sizeof(Element) < count ||
-                       (memory = MemoryManager_Allocate(GetMemoryManager(), count * sizeof(Element), 0, false)) == 0))
+    if (_Count != 0 && ((size_t)-1 / sizeof(Element) < _Count ||
+                       (memory = MemoryManager_Allocate(GetMemoryManager(), _Count * sizeof(Element), 0, false)) == 0))
         std::_Xbad_alloc();
     return static_cast<Element*>(memory);
 }
@@ -3110,12 +3110,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_0334f482(void*, void* block)
+void std_allocator_deallocate_lambda_0334f482(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0334f482
 
@@ -3129,12 +3129,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_07bd1a2a(void*, void* block)
+void std_allocator_deallocate_lambda_07bd1a2a(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_07bd1a2a
 
@@ -3148,12 +3148,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_0bac696f(void*, void* block)
+void std_allocator_deallocate_lambda_0bac696f(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0bac696f
 
@@ -3167,12 +3167,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_0fb5607c(void*, void* block)
+void std_allocator_deallocate_lambda_0fb5607c(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0fb5607c
 
@@ -3186,12 +3186,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_19d063ef(void*, void* block)
+void std_allocator_deallocate_lambda_19d063ef(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_19d063ef
 
@@ -3205,12 +3205,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_4af6dde3(void*, void* block)
+void std_allocator_deallocate_lambda_4af6dde3(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_4af6dde3
 
@@ -3224,12 +3224,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_5168267b(void*, void* block)
+void std_allocator_deallocate_lambda_5168267b(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_5168267b
 
@@ -3243,12 +3243,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_5e1d7808(void*, void* block)
+void std_allocator_deallocate_lambda_5e1d7808(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_5e1d7808
 
@@ -3262,12 +3262,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_686312c7(void*, void* block)
+void std_allocator_deallocate_lambda_686312c7(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_686312c7
 
@@ -3281,12 +3281,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_72b2a867(void*, void* block)
+void std_allocator_deallocate_lambda_72b2a867(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_72b2a867
 
@@ -3300,12 +3300,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_7f629fda(void*, void* block)
+void std_allocator_deallocate_lambda_7f629fda(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_7f629fda
 
@@ -3319,12 +3319,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_95f5adb3(void*, void* block)
+void std_allocator_deallocate_lambda_95f5adb3(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_95f5adb3
 
@@ -3338,12 +3338,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_a48f425a(void*, void* block)
+void std_allocator_deallocate_lambda_a48f425a(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a48f425a
 
@@ -3357,12 +3357,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_a4dff8ae(void*, void* block)
+void std_allocator_deallocate_lambda_a4dff8ae(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a4dff8ae
 
@@ -3376,12 +3376,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_a9ebd384(void*, void* block)
+void std_allocator_deallocate_lambda_a9ebd384(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a9ebd384
 
@@ -3395,12 +3395,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_ac270bf7(void*, void* block)
+void std_allocator_deallocate_lambda_ac270bf7(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_ac270bf7
 
@@ -3414,12 +3414,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_d0a2a575(void*, void* block)
+void std_allocator_deallocate_lambda_d0a2a575(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_d0a2a575
 
@@ -3433,12 +3433,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_e3889e3f(void*, void* block)
+void std_allocator_deallocate_lambda_e3889e3f(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_e3889e3f
 
@@ -3452,12 +3452,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_f0b55f18(void*, void* block)
+void std_allocator_deallocate_lambda_f0b55f18(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_f0b55f18
 
@@ -3471,12 +3471,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_fe01bf3e(void*, void* block)
+void std_allocator_deallocate_lambda_fe01bf3e(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_fe01bf3e
 

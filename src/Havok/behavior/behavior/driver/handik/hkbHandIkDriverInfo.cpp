@@ -17,9 +17,9 @@ hkQuad quadFabs(const hkQuad& q);
 }
 
 // src: PC_PDB_2019 0x14198b270
-hkQuad hkMath::quadFabs(const hkQuad& q)
+hkQuad hkMath::quadFabs(const hkQuad& v)
 {
-    __m128i i = _mm_castps_si128(q);
+    __m128i i = _mm_castps_si128(v);
     i = _mm_slli_epi32(i, 1);
     i = _mm_srli_epi32(i, 1);
     return _mm_castsi128_ps(i);

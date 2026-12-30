@@ -37,7 +37,7 @@ struct AllocationTagScope
     }
 };
 
-void* DualValueModifierEffect_Instantiate(Actor* owner, MagicItem* value, EffectItem* extra)
+void* DualValueModifierEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     AllocationTagScope scope(0x5c);
 
@@ -47,7 +47,7 @@ void* DualValueModifierEffect_Instantiate(Actor* owner, MagicItem* value, Effect
 
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0xb8, 0, false);
     if (memory) {
-        memory = DualValueModifierEffect_ctor(memory, owner, value, extra);
+        memory = DualValueModifierEffect_ctor(memory, apCaster, apSpell, apEffect);
     }
 
     return memory;

@@ -216,11 +216,11 @@ namespace Scaleform
                         Render::DrawableImage* src = getDrawableImageFromBitmapData(sourceBitmapData);
                         if (!src || !dst)
                             return GetVM().ThrowArgumentError(VM::Error(VM::eInvalidBitmapData, GetVM()));
-                        unsigned long mult[4];
+                        unsigned long multipliers[4];
                         for (unsigned i = 0; i < 4; ++i)
-                            argv[i + 3].Convert2UInt32(mult[i]);
+                            argv[i + 3].Convert2UInt32(multipliers[i]);
                         dst->Merge(src, RectangleToRect(*sourceRect), Render::Point<long>((long)destPoint->x, (long)destPoint->y),
-                                   mult[0], mult[1], mult[2], mult[3]);
+                                   multipliers[0], multipliers[1], multipliers[2], multipliers[3]);
                     }
                 }
             }

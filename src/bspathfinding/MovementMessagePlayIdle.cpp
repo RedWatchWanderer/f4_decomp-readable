@@ -101,8 +101,8 @@ public:
     uint32_t id;                    // 0xb0
 };
 
-MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t id_, const BSFixedString& name_, void* owner, const RefPtr_142537e80& target_) throw()
-    : member(owner), name(name_), target(target_), id(id_)
+MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t aIdleFormIDC, const BSFixedString& arDynamicAnimationFilenameC, void* arCorrectionC, const RefPtr_142537e80& aspRequesterC) throw()
+    : member(arCorrectionC), name(arDynamicAnimationFilenameC), target(aspRequesterC), id(aIdleFormIDC)
 {
 }
 }   // namespace ns_MovementMessagePlayIdle_ctor_uint
@@ -209,13 +209,13 @@ public:
 };
 
 // Virtual slot 4: reads the message from the stream.
-void MovementMessagePlayIdle::Load(BSPathingStreamRead* stream)
+void MovementMessagePlayIdle::Load(BSPathingStreamRead* arStream)
 {
     IdleFormID = 0;
-    stream->ReadUInt32(&IdleFormID);
-    MovementCorrection_Read(base, stream);
-    stream->ReadFloat(&unkA8);
-    stream->ReadPointer(&idle);
+    arStream->ReadUInt32(&IdleFormID);
+    MovementCorrection_Read(base, arStream);
+    arStream->ReadFloat(&unkA8);
+    arStream->ReadPointer(&idle);
 }
 }   // namespace ns_MovementMessagePlayIdle_Read
 
@@ -362,19 +362,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessagePlayIdle(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessagePlayIdle(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePlayIdle;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessagePlayIdle;

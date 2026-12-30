@@ -58,8 +58,8 @@ void hkResourceHandle::tryToResolveLinks(hkResourceMap& map)
 	for (int i = links.getSize() - 1; i >= 0; i--)
 	{
 		Link& link = links[i];
-		const hkClass* klass;
-		void* object = map.findObjectByName(link.m_externalId, &klass);
+		const hkClass* externalClass;
+		void* object = map.findObjectByName(link.m_externalId, &externalClass);
 		if (!object)
 		{
 			continue;
@@ -67,11 +67,11 @@ void hkResourceHandle::tryToResolveLinks(hkResourceMap& map)
 
 		const hkClassMember& member = link.m_memberAccessor.getClassMember();
 		const hkClass* memberClass = member.getClass();
-		if (!memberClass->isSuperClass(*klass) && klass != memberClass)
+		if (!memberClass->isSuperClass(*externalClass) && externalClass != memberClass)
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
-			ostr << "Class mismatch, cannot resolve link: " << klass->getName() << " != " << memberClass->getName();
+			ostr << "Class mismatch, cannot resolve link: " << externalClass->getName() << " != " << memberClass->getName();
 			hkError_messageWarning(0xf034ed21, assertBuf, "ResourceDatabase\\hkResourceHandle.cpp", 178);
 			continue;
 		}

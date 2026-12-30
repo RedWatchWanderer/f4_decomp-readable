@@ -21,8 +21,8 @@ size_t Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(SortedRange* range, size_t fir
                      void* context, RangeComparator compare);
 
 // Searches the whole filled range of the container with the supplied comparator.
-size_t Scaleform_Alg_LowerBound_ArrayUnsafe(SortedRange* range, void* context, RangeComparator compare) {
-    return Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(range, 0, range->count, context, compare);
+size_t Scaleform_Alg_LowerBound_ArrayUnsafe(SortedRange* arr, void* val, RangeComparator less) {
+    return Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(arr, 0, arr->count, val, less);
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_ArrayUnsafe
 
@@ -45,16 +45,16 @@ struct SortedEntryArray
 };
 
 // Binary search for the first index in [first, last) whose entry is not less than target.
-__int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(__int64 first, __int64 last, const void* target, bool (*less)(const SortedPathType*, const void*))
+__int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(__int64 start, __int64 end, const void* val, bool (*less)(const SortedPathType*, const void*))
 {
-    __int64 count = last - first;
+    __int64 count = end - start;
     while (0 < count)
     {
         __int64 half = count >> 1;
-        __int64 mid = first + half;
-        if (less(&entries[mid], target))
+        __int64 mid = start + half;
+        if (less(&entries[mid], val))
         {
-            first = mid + 1;
+            start = mid + 1;
             count -= half + 1;
         }
         else
@@ -62,7 +62,7 @@ __int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(__int64 fir
             count = half;
         }
     }
-    return first;
+    return start;
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_ArrayUnsafe
 
@@ -347,11 +347,11 @@ struct Stroker
 
 extern unsigned char Scaleform_Render_Stroker_vftable[];
 
-Stroker* Scaleform_Render_Stroker_ctor(Stroker* apArg1, void* apArg2)
+Stroker* Scaleform_Render_Stroker_ctor(Stroker* apArg1, void* heap)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = heap;
     apArg1->m0 = Scaleform_Render_Stroker_vftable;
-    (&apArg1->m10)[0] = apArg2;
+    (&apArg1->m10)[0] = heap;
     (&apArg1->m18)[0] = 0;
     apArg1->m20 = 0;
     apArg1->m28 = 0;
@@ -451,9 +451,9 @@ struct Object
 };
 
 // The address of the item at the index.
-Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker(uint64_t index) const
+Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker(uint64_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker
 
@@ -473,9 +473,9 @@ struct Object
 };
 
 // The address of the item at the index.
-Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2(uint64_t index) const
+Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2(uint64_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2
 
@@ -706,14 +706,14 @@ struct StrokePath
 };
 
 // Appends a vertex; first stores the distance from the previous vertex and drops a zero-length step.
-void StrokePath::Scaleform_Render_StrokePath_AddVertex(const StrokeVertex& vertex)
+void StrokePath::Scaleform_Render_StrokePath_AddVertex(const StrokeVertex& v)
 {
     if (size)
     {
         size_t last = size - 1;
         StrokeVertex& previous = pages[last >> 4][last & 15];
-        float dx = vertex.x - previous.x;
-        float dy = vertex.y - previous.y;
+        float dx = v.x - previous.x;
+        float dy = v.y - previous.y;
         previous.dist = sqrtf(dy * dy + dx * dx);
         if (!(previous.dist > 0.0f))
             return;
@@ -721,7 +721,7 @@ void StrokePath::Scaleform_Render_StrokePath_AddVertex(const StrokeVertex& verte
     size_t page = size >> 4;
     if (page >= numPages)
         Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(page);
-    pages[page][size & 15] = vertex;
+    pages[page][size & 15] = v;
     ++size;
 }
 }   // namespace ns_Scaleform_Render_StrokePath_AddVertex
@@ -844,11 +844,11 @@ struct Vector3
 };
 
 // src: reasoned name
-void Scaleform_Render_Stroker_AddVertex(void* self, float a, float b)
+void Scaleform_Render_Stroker_AddVertex(void* self, float x, float y)
 {
     Vector3 value;
-    value.m_fX = a;
-    value.m_fY = b;
+    value.m_fX = x;
+    value.m_fY = y;
     value.m_fZ = 0.0f;
     Scaleform_Render_StrokePath_AddVertex((char*)self + 0x10, &value);
 }
@@ -1506,10 +1506,10 @@ struct Vec3 {
     float z;
 };
 
-extern "C" bool Scaleform_Render_StrokeVertex_Distance(Vec3* self, StrokeVertex* other)
+extern "C" bool Scaleform_Render_StrokeVertex_Distance(Vec3* self, StrokeVertex* val)
 {
-    float dx = other->x - self->x;
-    float dy = other->y - self->y;
+    float dx = val->x - self->x;
+    float dy = val->y - self->y;
     float dist = sqrtf_2(dx * dx + dy * dy);
     self->z = dist;
     return dist > 0.0f;
@@ -2179,16 +2179,16 @@ struct StrokePath
     StrokeVertex* GetVertexNext(uint64_t index);
 };
 
-StrokeVertex* StrokePath::GetVertexNext(uint64_t index)
+StrokeVertex* StrokePath::GetVertexNext(uint64_t i)
 {
     uint64_t size = count;
-    ++index;
-    if (index >= size)
+    ++i;
+    if (i >= size)
     {
-        index -= size;
+        i -= size;
     }
-    uint64_t blockIndex = index >> 4;
-    uint64_t slot = index & 0xf;
+    uint64_t blockIndex = i >> 4;
+    uint64_t slot = i & 0xf;
     StrokeVertex* block = Path_Pages[blockIndex];
     return &block[slot];
 }
@@ -2211,13 +2211,13 @@ struct StrokePath
     StrokeVertex* Scaleform_Render_StrokePath_GetVertexPrev(uint64_t index);
 };
 
-StrokeVertex* StrokePath::Scaleform_Render_StrokePath_GetVertexPrev(uint64_t index)
+StrokeVertex* StrokePath::Scaleform_Render_StrokePath_GetVertexPrev(uint64_t i)
 {
-    if (index == 0)
+    if (i == 0)
     {
-        index = defaultIndex;
+        i = defaultIndex;
     }
-    return blocks[(index - 1) >> 4] + ((index - 1) & 0xf);
+    return blocks[(i - 1) >> 4] + ((i - 1) & 0xf);
 }
 }   // namespace ns_Scaleform_Render_StrokePath_GetVertexPrev
 
@@ -2284,14 +2284,14 @@ struct BlockList {
 void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType
@@ -2316,7 +2316,7 @@ struct Container
 
 void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(Container* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack(Container* container, StrokeVertex* source)
+void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack(Container* container, StrokeVertex* val)
 {
     uint64_t index = container->count >> 4;
     if (index >= container->capacity)
@@ -2326,9 +2326,9 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack(Con
     uint32_t slot = (uint32_t)container->count & 0xf;
     StrokeVertex* block = container->blocks[index];
     StrokeVertex* dest = &block[slot];
-    dest->unknown000 = source->unknown000;
-    dest->unknown004 = source->unknown004;
-    dest->unknown008 = source->unknown008;
+    dest->unknown000 = val->unknown000;
+    dest->unknown004 = val->unknown004;
+    dest->unknown008 = val->unknown008;
     ++container->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack
@@ -2351,7 +2351,7 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType(Object* object, const VertexType* value)
+void Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType(Object* object, const VertexType* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
@@ -2360,7 +2360,7 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType(Object* object
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     VertexType* block = object->blocks[blockIndex];
-    block[slot] = *value;
+    block[slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType
@@ -2377,11 +2377,11 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Cls* self, uint64_t count)
+extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Cls* self, uint64_t size)
 {
-    if (count > self->capacity) {
+    if (size > self->capacity) {
         void* old = self->data;
-        uint64_t bytes = count << 4;
+        uint64_t bytes = size << 4;
         void* mem = Scaleform_Render_LinearHeap_Alloc(old, bytes);
         memset_2(mem, 0, bytes);
         void* src = self->unk10;
@@ -2393,10 +2393,10 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Cls* self, uint
             }
         }
         self->unk10 = mem;
-        self->capacity = count;
+        self->capacity = size;
         return;
     }
-    self->capacity = count;
+    self->capacity = size;
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter
 
@@ -2620,8 +2620,8 @@ void StrokeSorter::Sort()
 {
     const size_t numPaths = SrcPaths.GetSize();
     for (size_t i = 0; i < numPaths; ++i) {
-        const PathType path = SrcPaths[i];
-        SrcPaths.PushBack(path);
+        const PathType p = SrcPaths[i];
+        SrcPaths.PushBack(p);
     }
 
     SortedPaths.Resize(numPaths);
@@ -2641,26 +2641,26 @@ void StrokeSorter::Sort()
             continue;
 
         unsigned next = static_cast<unsigned>(i);
-        PathType path = {0, 0};
+        PathType p = {0, 0};
         unsigned start;
         unsigned countAndFlags;
         do {
             SortedPaths[next & PathCountMask].path->num |= PathVisited;
-            appendPath(&path, SortedPaths[next & PathCountMask].path);
+            appendPath(&p, SortedPaths[next & PathCountMask].path);
 
-            start = path.start;
-            countAndFlags = path.num;
+            start = p.start;
+            countAndFlags = p.num;
             const VertexType& first = OutVertices[start];
             const VertexType& last = OutVertices[start + ((countAndFlags & PathCountMask) - 1)];
             if (first.x == last.x && first.y == last.y)
                 break;
-            next = findNext(path);
+            next = findNext(p);
         } while (next != static_cast<unsigned>(-1));
 
         const VertexType& first = OutVertices[start];
         const VertexType& last = OutVertices[start + ((countAndFlags & PathCountMask) - 1)];
         if (first.x == last.x && first.y == last.y)
-            path.num = countAndFlags | PathClosed;
+            p.num = countAndFlags | PathClosed;
         const size_t page = OutPaths.Size >> 4;
         if (page >= OutPaths.NumPages) {
             if (page >= OutPaths.MaxPages) {
@@ -2678,7 +2678,7 @@ void StrokeSorter::Sort()
             OutPaths.Pages[page] = static_cast<PathType*>(OutPaths.Heap->Alloc(16 * sizeof(PathType)));
             ++OutPaths.NumPages;
         }
-        OutPaths.Pages[page][OutPaths.Size & 15] = path;
+        OutPaths.Pages[page][OutPaths.Size & 15] = p;
         ++OutPaths.Size;
     }
 }
@@ -2765,12 +2765,12 @@ public:
     VertexType** pages;
 };
 
-void StrokeSorter::Scaleform_Render_StrokeSorter_Transform_TransformerBase(TransformerBase* callback)
+void StrokeSorter::Scaleform_Render_StrokeSorter_Transform_TransformerBase(TransformerBase* tr)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
         VertexType* element = &pages[index >> 4][index & 0xf];
-        callback->unknown008(element, element->unknown004);
+        tr->unknown008(element, element->unknown004);
     }
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_Transform_TransformerBase
@@ -2809,9 +2809,9 @@ struct ElemVector {
     void**     data;   // +0x20
 };
 
-void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(ElemVector* self, uint64_t index)
+void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(ElemVector* self, uint64_t nb)
 {
-    if (index >= self->capacity) {
+    if (nb >= self->capacity) {
         if (self->data) {
             void* grown = Scaleform_Render_LinearHeap_Alloc(self->heap, self->capacity * 16);
             memcpy(grown, self->data, self->count * 8);
@@ -2823,7 +2823,7 @@ void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(ElemVector* se
         }
     }
     void* elem = Scaleform_Render_LinearHeap_Alloc(self->heap, 128);
-    self->data[index] = elem;
+    self->data[nb] = elem;
     self->count++;
     return elem;
 }
@@ -2864,9 +2864,9 @@ struct Array {
     void** data;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(Array* self, uint64_t index)
+void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(Array* self, uint64_t nb)
 {
-    if (index >= self->capacity) {
+    if (nb >= self->capacity) {
         if (self->data != nullptr) {
             void* newData = Scaleform_Render_LinearHeap_Alloc(self->allocator, self->capacity * 16);
             memcpy(newData, self->data, self->count * 8);
@@ -2878,7 +2878,7 @@ void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(Array* self, 
         }
     }
     void* value = Scaleform_Render_LinearHeap_Alloc(self->allocator, 256);
-    self->data[index] = value;
+    self->data[nb] = value;
     ++self->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType
@@ -3463,11 +3463,11 @@ public:
 } }
 
 // Order of the paths in StrokeSorter::Sort: by the first key, equal ones by the second.
-bool Scaleform_Render_StrokeSorter_cmpPaths(const Scaleform::Render::StrokeSorter::SortedPathType& left, const Scaleform::Render::StrokeSorter::SortedPathType& right)
+bool Scaleform_Render_StrokeSorter_cmpPaths(const Scaleform::Render::StrokeSorter::SortedPathType& a, const Scaleform::Render::StrokeSorter::SortedPathType& b)
 {
-    if (left.firstKey == right.firstKey)
-        return left.secondKey < right.secondKey;
-    return left.firstKey < right.firstKey;
+    if (a.firstKey == b.firstKey)
+        return a.secondKey < b.secondKey;
+    return a.firstKey < b.firstKey;
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_cmpPaths
 

@@ -45,35 +45,35 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void DetectionLevels_SaveGame(uint16_t* src, BGSSaveGameBuffer* dst)
+extern "C" void DetectionLevels_SaveGame(uint16_t* src, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t edi = dst->iBufferPosition + 2;
+    uint32_t edi = apSaveGameBuffer->iBufferPosition + 2;
     uint16_t bp = src[0];
-    if (edi > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, edi);
+    if (edi > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    uint32_t ecx = dst->iBufferPosition;
-    uint8_t* rax = dst->Buffer;
+    uint32_t ecx = apSaveGameBuffer->iBufferPosition;
+    uint8_t* rax = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint16_t*>(rax + ecx) = bp;
-    dst->iBufferPosition = edi;
+    apSaveGameBuffer->iBufferPosition = edi;
     uint16_t si = src[1];
     edi += 2;
-    if (edi > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, edi);
+    if (edi > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    uint32_t ecx2 = dst->iBufferPosition;
-    uint8_t* rax2 = dst->Buffer;
+    uint32_t ecx2 = apSaveGameBuffer->iBufferPosition;
+    uint8_t* rax2 = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint16_t*>(rax2 + ecx2) = si;
-    dst->iBufferPosition = edi;
+    apSaveGameBuffer->iBufferPosition = edi;
 }
 
 // @f4 0x140f5f520
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, const void* src, uint32_t a, uint32_t b);
 
-extern "C" void DetectionLevels_LoadGame(void* self, void* dst)
+extern "C" void DetectionLevels_LoadGame(void* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(dst, self, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(dst, static_cast<uint8_t*>(self) + 2, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, static_cast<uint8_t*>(self) + 2, 2, 2);
 }
 
 // @f4 0x140f5f570

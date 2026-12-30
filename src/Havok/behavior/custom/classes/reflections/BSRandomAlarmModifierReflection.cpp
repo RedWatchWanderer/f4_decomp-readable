@@ -23,9 +23,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRandomAlarmModifier(Object* apArg1)
+void cleanupLoadedObjectBSRandomAlarmModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSRandomAlarmModifier
 
@@ -55,8 +55,8 @@ void* getVtableBSRandomAlarmModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	BSRandomAlarmModifier obj(flag);
-	return *(void**)(&obj);
+	BSRandomAlarmModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtableBSRandomAlarmModifier
 

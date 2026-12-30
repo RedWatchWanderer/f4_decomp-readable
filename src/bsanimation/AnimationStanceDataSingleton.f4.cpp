@@ -208,15 +208,15 @@ struct AnimationStanceDataHelperSingleton
     bool AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* key, void** out);
 };
 
-bool AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* key, void** out)
+bool AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* arIdentifierC, void** arspStanceData)
 {
     bool result;
     {
         BSAutoWriteLock guard(&table.lock);
         Table* t = &table;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-        if (BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(t, t->entries, hash, key, out) && *out)
+        BSCRC32_GenerateCRC_uint64(&hash, *arIdentifierC, 0);
+        if (BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(t, t->entries, hash, arIdentifierC, arspStanceData) && *arspStanceData)
             result = true;
         else
             result = false;

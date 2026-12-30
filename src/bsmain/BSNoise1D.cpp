@@ -9,7 +9,7 @@ extern float fg1[514];
 extern int BSRandom_UnsignedInt_uint(int limit);
 extern float BSRandom_Float(float low, float high);
 
-float BSNoise1D_Noise(float coordinate) {
+float BSNoise1D_Noise(float afX) {
     if (!bready) {
         int i;
         for (i = 0; i < 256; ++i) {
@@ -28,7 +28,7 @@ float BSNoise1D_Noise(float coordinate) {
         }
         bready = true;
     }
-    float t = coordinate + 4096.0f;
+    float t = afX + 4096.0f;
     int lattice = static_cast<int>(t);
     int left = lattice & 255;
     int right = (left + 1) & 255;

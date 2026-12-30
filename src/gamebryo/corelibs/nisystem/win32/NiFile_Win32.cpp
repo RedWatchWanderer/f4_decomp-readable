@@ -61,25 +61,25 @@ uint32_t BSSystemFile_DoSeek(NiFile::SystemFile* system, int64_t offset, int whe
 
 // src: modding community (NiFile::Seek(offset, whence), slot 7) and RTTI. Seeks within the buffer when it can,
 // otherwise flushes and seeks the underlying file.
-void Seek(NiFile* file, int64_t offset, int whence)
+void Seek(NiFile* file, int64_t aiOffset, int aiWhence)
 {
     if (!file->m_bGood) {
         return;
     }
-    if (whence == 1) {
-        int64_t inBuffer = file->m_uiPos + offset;
+    if (aiWhence == 1) {
+        int64_t inBuffer = file->m_uiPos + aiOffset;
         if (inBuffer >= 0 && inBuffer < file->m_uiBufferReadSize) {
             file->m_uiPos = inBuffer;
-            file->m_uiAbsoluteCurrentPos += offset;
+            file->m_uiAbsoluteCurrentPos += aiOffset;
             return;
         }
         if (file->m_eMode == 0) {
-            offset += file->m_uiPos - file->m_uiBufferReadSize;
+            aiOffset += file->m_uiPos - file->m_uiBufferReadSize;
         }
     }
     NiFile_Flush(file);
     int64_t newPosition;
-    uint32_t error = BSSystemFile_DoSeek(&file->system, offset, whence, &newPosition);
+    uint32_t error = BSSystemFile_DoSeek(&file->system, aiOffset, aiWhence, &newPosition);
     file->system.status = (file->system.status & 0x80000000) | error;
     file->m_bGood = error == 0;
     if (file->m_bGood) {
@@ -128,30 +128,30 @@ public:
     bool isOpen;                // 0x4c
 };
 
-uint64_t NiFile::DoRead(void* dst, uint64_t size)
+uint64_t NiFile::DoRead(void* pBuffer, uint64_t uiBytes)
 {
     if (isOpen) {
-        char* out = (char*)dst;
+        char* out = (char*)pBuffer;
         uint64_t available = bytesInBuffer - position;
         uint64_t copied = 0;
-        if (size > available) {
+        if (uiBytes > available) {
             if (available != 0) {
                 memcpy_s(out, available, buffer + position, available);
                 out += available;
-                size -= available;
+                uiBytes -= available;
                 copied = available;
             }
             NiFile_Flush(this);
-            if (size > bufferSize)
-                return NiFile_DiskRead(this, out, size) + copied;
+            if (uiBytes > bufferSize)
+                return NiFile_DiskRead(this, out, uiBytes) + copied;
             uint64_t got = NiFile_DiskRead(this, buffer, bufferSize);
             bytesInBuffer = got;
-            if (got < size)
-                size = got;
+            if (got < uiBytes)
+                uiBytes = got;
         }
-        memcpy_s(out, size, buffer + position, size);
-        position += size;
-        return copied + size;
+        memcpy_s(out, uiBytes, buffer + position, uiBytes);
+        position += uiBytes;
+        return copied + uiBytes;
     }
     return 0;
 }

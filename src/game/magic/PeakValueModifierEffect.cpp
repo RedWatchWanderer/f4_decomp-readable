@@ -176,15 +176,15 @@ void PeakValueModifierEffect::ClearTargetImpl()
             ++pList->cIterating;
             for (ActiveEffectList::iterator it = pList->begin(), itEnd = pList->end(); it != itEnd; ++it)
             {
-                PeakValueModifierEffect* pPeak = 0;
+                PeakValueModifierEffect* pother = 0;
                 auto Matches = [&]() -> bool
                 {
-                    pPeak = dynamic_cast<PeakValueModifierEffect*>(*it);
-                    return pPeak && pPeak->spPeakOwner == this;
+                    pother = dynamic_cast<PeakValueModifierEffect*>(*it);
+                    return pother && pother->spPeakOwner == this;
                 };
                 if (Matches())
                 {
-                    pPeak->spPeakOwner = spPeakOwner;
+                    pother->spPeakOwner = spPeakOwner;
                     break;
                 }
             }
@@ -218,7 +218,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(Actor* apActor, MagicItem* apMagicItem, EffectItem* apEffectItem)
+PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextGuard guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -228,7 +228,7 @@ PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(Actor* apActor, Mag
     PeakValueModifierEffect* obj = (PeakValueModifierEffect*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     if (obj)
     {
-        ValueModifierEffect_ctor(obj, apActor, apMagicItem, apEffectItem);
+        ValueModifierEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtable = PeakValueModifierEffect_vftable;
         obj->ma8 = 0;
         return obj;
@@ -244,10 +244,10 @@ class PeakValueModifierEffect;
 void PeakValueModifierEffect_FindListPosition(void*, void*);
 void ValueModifierEffect_OnAdd(void*, void*);
 
-void PeakValueModifierEffect_OnAdd(PeakValueModifierEffect* apArg1, MagicTarget* apArg2)
+void PeakValueModifierEffect_OnAdd(PeakValueModifierEffect* apArg1, MagicTarget* apOriginalTarget)
 {
-    PeakValueModifierEffect_FindListPosition(apArg1, apArg2);
-    ValueModifierEffect_OnAdd(apArg1, apArg2);
+    PeakValueModifierEffect_FindListPosition(apArg1, apOriginalTarget);
+    ValueModifierEffect_OnAdd(apArg1, apOriginalTarget);
 }
 }   // namespace ns_PeakValueModifierEffect_OnAdd
 
@@ -423,10 +423,10 @@ class PeakValueModifierEffect;
 void ActiveEffect_FinishLoadGame(void*, void*);
 void PeakValueModifierEffect_FindListPosition(void*, void*);
 
-void PeakValueModifierEffect_FinishLoadGame(PeakValueModifierEffect* apArg1, BGSLoadFormBuffer* apArg2)
+void PeakValueModifierEffect_FinishLoadGame(PeakValueModifierEffect* apArg1, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    PeakValueModifierEffect_FindListPosition(apArg1, apArg2);
-    ActiveEffect_FinishLoadGame(apArg1, apArg2);
+    PeakValueModifierEffect_FindListPosition(apArg1, apLoadGameBuffer);
+    ActiveEffect_FinishLoadGame(apArg1, apLoadGameBuffer);
 }
 }   // namespace ns_PeakValueModifierEffect_FinishLoadGame
 
@@ -446,12 +446,12 @@ int32_t ActiveEffect_Compare(ActiveEffect* effect, ActiveEffect* other);        
 
 // src: RTTI (slot 15 of PeakValueModifierEffect's vtable); the function's name is not known. Compares two peak-value
 // effects by magnitude (the other's minus this one's, truncated); other effects use the base comparison.
-int32_t PeakValueModifierEffect_Compare(ActiveEffect* effect, ActiveEffect* other)
+int32_t PeakValueModifierEffect_Compare(ActiveEffect* effect, ActiveEffect* apCompare)
 {
-    if (ActiveEffect_QEffectSetting(other)->archetype == 0x22 && PeakValueModifierEffect_IsPeakValueMatch(effect, other)) {
-        return static_cast<int32_t>(ActiveEffect_GetMagnitude(other) - ActiveEffect_GetMagnitude(effect));
+    if (ActiveEffect_QEffectSetting(apCompare)->archetype == 0x22 && PeakValueModifierEffect_IsPeakValueMatch(effect, apCompare)) {
+        return static_cast<int32_t>(ActiveEffect_GetMagnitude(apCompare) - ActiveEffect_GetMagnitude(effect));
     }
-    return ActiveEffect_Compare(effect, other);
+    return ActiveEffect_Compare(effect, apCompare);
 }
 }   // namespace ns_PeakValueModifierEffect_Compare
 
@@ -570,10 +570,10 @@ class PeakValueModifierEffect;
 void* EffectSetting_GetAssociatedKeyword(void*);
 void* ActiveEffect_QEffectSetting(void*);
 
-bool PeakValueModifierEffect_HasMatchingKeyword(PeakValueModifierEffect* object, PeakValueModifierEffect* object2)
+bool PeakValueModifierEffect_HasMatchingKeyword(PeakValueModifierEffect* object, PeakValueModifierEffect* apOtherEffect)
 {
-    if (object2 != 0) {
-        void* result = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(object2));
+    if (apOtherEffect != 0) {
+        void* result = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(apOtherEffect));
         if (result != 0) {
             if (result == EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(object))) {
                 return true;
@@ -591,13 +591,13 @@ extern "C" void* EffectSetting_GetAssociatedKeyword(void* self);
 
 class ActorValueInfo;
 
-extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* self, PeakValueModifierEffect* other)
+extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* self, PeakValueModifierEffect* apEffect)
 {
-    if (other != nullptr) {
-        void* rsi = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(other));
+    if (apEffect != nullptr) {
+        void* rsi = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(apEffect));
         if (rsi != nullptr) {
             void* rax = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(self));
-            if (rsi == rax && self->pWhichActorValue == other->pWhichActorValue) {
+            if (rsi == rax && self->pWhichActorValue == apEffect->pWhichActorValue) {
                 return true;
             }
         }
@@ -673,9 +673,9 @@ struct FindPeakValueModifierFromSource
 };
 
 // src: PC_PDB_2019 0x140c7a120 (<lambda>::operator(), PeakValueModifierEffect.cpp)
-BSContainer::ForEachResult FindPeakValueModifierFromSource::PeakValueModifierEffect_lambda_3101fc7c_operator_call(ActiveEffect* const& arpEffect) const
+BSContainer::ForEachResult FindPeakValueModifierFromSource::PeakValueModifierEffect_lambda_3101fc7c_operator_call(ActiveEffect* const& arspEffect) const
 {
-    ActiveEffect* pEffect = arpEffect;
+    ActiveEffect* pEffect = arspEffect;
     rpFound = dynamic_cast<PeakValueModifierEffect*>(pEffect);
     if (rpFound)
     {
@@ -742,10 +742,10 @@ namespace ns_PeakValueModifierEffect_lambda_d6de77e8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PeakValueModifierEffect_lambda_d6de77e8_operator_call(unsigned int* apValue, void** appObject)
+bool PeakValueModifierEffect_lambda_d6de77e8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_d6de77e8_operator_call
@@ -755,10 +755,10 @@ namespace ns_PeakValueModifierEffect_lambda_312f44d8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PeakValueModifierEffect_lambda_312f44d8_operator_call(unsigned int* apValue, void** appObject)
+bool PeakValueModifierEffect_lambda_312f44d8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_312f44d8_operator_call
@@ -768,10 +768,10 @@ namespace ns_PeakValueModifierEffect_lambda_d112c100_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PeakValueModifierEffect_lambda_d112c100_operator_call(unsigned int* apValue, void** appObject)
+bool PeakValueModifierEffect_lambda_d112c100_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_d112c100_operator_call
@@ -783,10 +783,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PeakValueModifierEffect_lambda_5e19e354_operator_call(void* context, ManagedObject* const& object)
+bool PeakValueModifierEffect_lambda_5e19e354_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -803,10 +803,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PeakValueModifierEffect_lambda_5e19e354_helper_func_cdecl(ManagedObject* const& object)
+bool PeakValueModifierEffect_lambda_5e19e354_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -822,9 +822,9 @@ namespace ns_PeakValueModifierEffect_lambda_27f99532_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PeakValueModifierEffect_lambda_27f99532_operator_call(void*, void** handle)
+bool PeakValueModifierEffect_lambda_27f99532_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_27f99532_operator_call
@@ -838,9 +838,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PeakValueModifierEffect_lambda_27f99532_helper_func_cdecl(EventSink* sink)
+bool PeakValueModifierEffect_lambda_27f99532_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_27f99532_helper_func_cdecl
@@ -858,10 +858,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PeakValueModifierEffect_lambda_e0310581_operator_call(void* context, Entry** item)
+bool PeakValueModifierEffect_lambda_e0310581_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -879,10 +879,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PeakValueModifierEffect_lambda_e0310581_helper_func_cdecl(ManagedObject* const& object)
+bool PeakValueModifierEffect_lambda_e0310581_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1147,11 +1147,11 @@ struct ElementList {
 int PeakValueModifierEffect_lambda_3101fc7c_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_3101fc7c(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_3101fc7c(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = PeakValueModifierEffect_lambda_3101fc7c_operator_call(context, &element);
+        result = PeakValueModifierEffect_lambda_3101fc7c_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -1194,11 +1194,11 @@ struct ElementList {
 int PeakValueModifierEffect_lambda_6dce7675_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_6dce7675(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_6dce7675(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = PeakValueModifierEffect_lambda_6dce7675_operator_call(context, &element);
+        result = PeakValueModifierEffect_lambda_6dce7675_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -1253,11 +1253,11 @@ struct MagicTarget {
 void BSTArray_ForEach_lambda_0ee65758(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_lambda_0ee65758(node, arg);
+        BSTArray_ForEach_lambda_0ee65758(node, arFunc);
         --node->busy;
     }
 }
@@ -1288,11 +1288,11 @@ struct MagicTarget {
 void BSTArray_ForEach_lambda_3101fc7c(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_lambda_3101fc7c(node, arg);
+        BSTArray_ForEach_lambda_3101fc7c(node, arFunc);
         --node->busy;
     }
 }
@@ -1323,11 +1323,11 @@ struct MagicTarget {
 void BSTArray_ForEach_lambda_6dce7675(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_lambda_6dce7675(node, arg);
+        BSTArray_ForEach_lambda_6dce7675(node, arFunc);
         --node->busy;
     }
 }

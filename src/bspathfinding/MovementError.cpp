@@ -226,15 +226,15 @@ public:
     float f18, f1c, f20, f24, f28, f2c;
 };
 
-void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite& stream)
+void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite& arStream)
 {
-    stream.WriteFloat(f18);
-    MovementErrorTracker_WriteFrameBuffer(&stream);
-    stream.WriteFloat(f1c);
-    stream.WriteFloat(f20);
-    stream.WriteFloat(f24);
-    stream.WriteFloat(f28);
-    stream.WriteFloat(f2c);
+    arStream.WriteFloat(f18);
+    MovementErrorTracker_WriteFrameBuffer(&arStream);
+    arStream.WriteFloat(f1c);
+    arStream.WriteFloat(f20);
+    arStream.WriteFloat(f24);
+    arStream.WriteFloat(f28);
+    arStream.WriteFloat(f2c);
 }
 }   // namespace ns_MovementErrorTracker_Write
 
@@ -314,22 +314,22 @@ struct MovementErrorTracker {
 };
 
 // Saves the items in order (from the ring start when wrapped).
-void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite& stream) {
+void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite& arStream) {
     if (Buffering) {
-        stream.WriteCount(Frames_iSize);
+        arStream.WriteCount(Frames_iSize);
         uint16_t first = ErrorFrameCurrentIndex;
         uint16_t index = first;
         do {
-            MovementErrorFrame_Write(&Frames_pBuffer[index], &stream);
+            MovementErrorFrame_Write(&Frames_pBuffer[index], &arStream);
             if (++index >= ErrorBufferSize) {
                 index = 0;
             }
         } while (index != first);
     } else {
         uint32_t total = Frames_iSize;
-        stream.WriteCount(total);
+        arStream.WriteCount(total);
         for (uint32_t i = 0; i < total; ++i) {
-            MovementErrorFrame_Write(&Frames_pBuffer[i], &stream);
+            MovementErrorFrame_Write(&Frames_pBuffer[i], &arStream);
         }
     }
 }
@@ -351,21 +351,21 @@ struct MovementErrorFrame
     void MovementErrorFrame_Write(BSPathingStreamWrite& s);
 };
 
-void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite& s)
+void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite& arStream)
 {
-    s.WriteFloat(v[0]);
-    s.WriteFloat(v[1]);
-    s.WriteFloat(v[2]);
-    s.WriteFloat(v[3]);
-    s.WriteFloat(v[4]);
-    s.WriteFloat(v[5]);
-    s.WriteFloat(v[6]);
-    s.WriteFloat(v[7]);
-    s.WriteFloat(v[8]);
-    s.WriteFloat(v[9]);
-    s.WriteFloat(v[10]);
-    s.WriteFloat(v[11]);
-    s.WriteFloat(v[12]);
+    arStream.WriteFloat(v[0]);
+    arStream.WriteFloat(v[1]);
+    arStream.WriteFloat(v[2]);
+    arStream.WriteFloat(v[3]);
+    arStream.WriteFloat(v[4]);
+    arStream.WriteFloat(v[5]);
+    arStream.WriteFloat(v[6]);
+    arStream.WriteFloat(v[7]);
+    arStream.WriteFloat(v[8]);
+    arStream.WriteFloat(v[9]);
+    arStream.WriteFloat(v[10]);
+    arStream.WriteFloat(v[11]);
+    arStream.WriteFloat(v[12]);
 }
 }   // namespace ns_MovementErrorFrame_Write
 
@@ -440,18 +440,18 @@ struct Arr {
     uint32_t size;
 };
 
-extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arr)
+extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arRetVal)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
     GetCountFn fn = reinterpret_cast<GetCountFn>(vtbl[4]);
     fn(self, &count);
-    BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arr, count);
+    BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arRetVal, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arr->data) + static_cast<uint64_t>(i) * 0x34;
+            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->data) + static_cast<uint64_t>(i) * 0x34;
             MovementErrorFrame_Read(item, self);
             ++i;
         } while (i < count);
@@ -464,16 +464,16 @@ extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead*
 namespace ns_BSPathingStreamWrite_Write_MovementErrorFrame {
 extern "C" void MovementErrorFrame_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_MovementErrorFrame(void* dst, uint8_t* arr)
+uint8_t BSPathingStreamWrite_Write_MovementErrorFrame(void* dst, uint8_t* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arr + 16);
+    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
     typedef void (*ReserveFn)(void*, uint32_t);
     (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            MovementErrorFrame_Write(*reinterpret_cast<uint8_t**>(arr) + off, dst);
+            MovementErrorFrame_Write(*reinterpret_cast<uint8_t**>(arVal) + off, dst);
             off += 52;
             --n;
         } while (n);
@@ -607,10 +607,10 @@ struct MovementErrorFrameArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void MovementErrorFrameArray::Clear(bool freeMemory)
+void MovementErrorFrameArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -704,18 +704,18 @@ struct Arr {
     uint32_t size;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arr)
+extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arRetVal)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
     GetCountFn fn = reinterpret_cast<GetCountFn>(vtbl[4]);
     fn(self, &count);
-    BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arr, count);
+    BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arRetVal, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arr->data) + static_cast<uint64_t>(i) * 0x34;
+            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->data) + static_cast<uint64_t>(i) * 0x34;
             MovementErrorFrame_Read(item, self);
             ++i;
         } while (i < count);
@@ -735,11 +735,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 52);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 52);
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize
 
@@ -760,29 +760,29 @@ struct MovementErrorFrameArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool MovementErrorFrameArray::SetSize(uint32_t newSize)
+bool MovementErrorFrameArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 52  /* sizeof(MovementErrorFrame) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 52  /* sizeof(MovementErrorFrame) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 52  /* sizeof(MovementErrorFrame) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 52  /* sizeof(MovementErrorFrame) */);
         }
         if (result) {
-            BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+            BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -826,14 +826,14 @@ struct BSPathingStreamWrite {
 void MovementErrorFrame_Write(ChannelRecord* record, BSPathingStreamWrite* sink);
 
 // Copies every record of the list into the sink.
-bool BSPathingStream_Trait_Write_MovementErrorFrame(BSPathingStreamWrite* sink, RecordList* list) {
-    uint32_t count = list->count;
-    sink->prepare(count);
+bool BSPathingStream_Trait_Write_MovementErrorFrame(BSPathingStreamWrite* arStream, RecordList* arVal) {
+    uint32_t count = arVal->count;
+    arStream->prepare(count);
     if (count == 0) {
         return true;
     }
     for (uint32_t i = 0; i < count; ++i) {
-        MovementErrorFrame_Write(&list->data[i], sink);
+        MovementErrorFrame_Write(&arVal->data[i], arStream);
     }
     return true;
 }

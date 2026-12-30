@@ -28,7 +28,7 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
 void* FindCollisionObjectBFSRec(void* self, ScrapAllocator* allocator, uint32_t count, uint32_t flags);
 
-void* bhkUtilFunctions_FindCollisionObjectBFS(void* self, uint32_t count)
+void* bhkUtilFunctions_FindCollisionObjectBFS(void* apObject, uint32_t auiMaxLevel)
 {
     uint32_t zero = 0;
     LocalState state;
@@ -46,7 +46,7 @@ void* bhkUtilFunctions_FindCollisionObjectBFS(void* self, uint32_t count)
 
     BSTArrayBase_InitialReserve(&state.array, (BSTArrayBase::IAllocatorFunctor*)&state.functor, zero + 0x20, zero + 0x10);
 
-    void* result = FindCollisionObjectBFSRec(self, &state.allocator, count, zero);
+    void* result = FindCollisionObjectBFSRec(apObject, &state.allocator, auiMaxLevel, zero);
 
     if (state.allocator.unk08 != zero) {
         BSScrapArrayAllocator_Deallocate(&state.allocator);

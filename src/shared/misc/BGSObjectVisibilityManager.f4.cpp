@@ -43,14 +43,14 @@ struct ScatterTable {
     bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const ObjectVisibilityData& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const ObjectVisibilityData& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t& aKey, const ObjectVisibilityData& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        uint32_t k = key;
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        uint32_t k = aKey;
         if (!slot->next) {
-            new (slot) ScatterEntry(k, val, sentinel);
+            new (slot) ScatterEntry(k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
@@ -58,7 +58,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& k
             bool found = false;
             do {
                 if (cur->value.first == k) {
-                    cur->value.second = val;
+                    cur->value.second = aValue;
                     found = true;
                     break;
                 }
@@ -73,7 +73,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& k
                     BSCRC32_GenerateCRC_2(&homeHash, slot->value.first, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(spare, slot->next, &key, &val);
+                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(spare, slot->next, &aKey, &aValue);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -82,7 +82,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& k
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(slot, sentinel, &key, &val);
+                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(slot, sentinel, &aKey, &aValue);
                     }
                     inserted = true;
                 }
@@ -138,21 +138,21 @@ struct ScatterTable {
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x1401b9d60
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
         if (!slot->next) {
-            new (slot) ScatterEntry(key, val, sentinel);
+            new (slot) ScatterEntry(aKey, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
             ScatterEntry* cur = slot;
             bool found = false;
             do {
-                if (cur->key == key) {
-                    cur->val = val;
+                if (cur->key == aKey) {
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -167,7 +167,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                     BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
+                        new (spare) ScatterEntry(aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -176,7 +176,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
+                        new (slot) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }

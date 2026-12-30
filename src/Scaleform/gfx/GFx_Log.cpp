@@ -429,7 +429,7 @@ struct LogState
 
 extern "C" Log* Scaleform_Log_GetGlobalLog(Log* current);
 
-void Scaleform_GFx_LogState_LogMessageVarg(LogState* source, const uint32_t& value, void* fmt, void* argList)
+void Scaleform_GFx_LogState_LogMessageVarg(LogState* source, const uint32_t& messageType, void* fmt, void* argList)
 {
     Log* target = source->pLog;
     if (target == 0)
@@ -440,7 +440,7 @@ void Scaleform_GFx_LogState_LogMessageVarg(LogState* source, const uint32_t& val
             return;
     }
 
-    uint32_t localValue = value;
+    uint32_t localValue = messageType;
     target->unk08(&localValue, fmt, argList);
 }
 }   // namespace ns_Scaleform_GFx_LogState_LogMessageVarg

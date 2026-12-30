@@ -41,15 +41,15 @@ public:
 
 // src: PC_PDB_2019 0x141c42a00 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator* dest, NiCloningProcess& cloning)
+void NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator* pkDest, NiCloningProcess& kCloning)
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
-    NiKeyBasedInterpolator::CopyMembers(dest, cloning);
-    dest->m_kPoint3Value_x = this->m_kPoint3Value_x;
-    dest->m_kPoint3Value_y = this->m_kPoint3Value_y;
-    dest->m_kPoint3Value_z = this->m_kPoint3Value_z;
-    dest->m_spPoint3Data = this->m_spPoint3Data;
-    dest->m_uiLastIdx = this->m_uiLastIdx;
+    NiKeyBasedInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_kPoint3Value_x = this->m_kPoint3Value_x;
+    pkDest->m_kPoint3Value_y = this->m_kPoint3Value_y;
+    pkDest->m_kPoint3Value_z = this->m_kPoint3Value_z;
+    pkDest->m_spPoint3Data = this->m_spPoint3Data;
+    pkDest->m_uiLastIdx = this->m_uiLastIdx;
 }
 }   // namespace ns_NiPoint3Interpolator_CopyMembers
 
@@ -155,7 +155,7 @@ public:
 
 unsigned char NiKeyBasedInterpolator_RegisterStreamables();
 
-unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apThis, unsigned __int64 auiArg1)
+unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiKeyBasedInterpolator_RegisterStreamables();
 	if (!(unsigned char)registerStreamables)
@@ -165,7 +165,7 @@ unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apT
 	NiPosData* p282 = apThis->m_spPoint3Data;
 	if (p282)
 	{
-	p282->RegisterStreamables(auiArg1);
+	p282->RegisterStreamables(kStream);
 	}
 	return 1;
 }
@@ -202,11 +202,11 @@ struct NiPoint3Interpolator {
 void NiKeyBasedInterpolator_SaveBinary(NiPoint3Interpolator* interpolator, NiStream* stream);
 void NiPoint3_SaveBinary(float* value, NiStream* stream);
 
-void NiPoint3Interpolator::SaveBinary(NiStream& stream)
+void NiPoint3Interpolator::SaveBinary(NiStream& kStream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, &stream);
-    NiPoint3_SaveBinary(value, &stream);
-    stream.WriteInterpolatorData(keyframeData);
+    NiKeyBasedInterpolator_SaveBinary(this, &kStream);
+    NiPoint3_SaveBinary(value, &kStream);
+    kStream.WriteInterpolatorData(keyframeData);
 }
 }   // namespace ns_NiPoint3Interpolator_SaveBinary
 
@@ -387,13 +387,13 @@ struct Arg1
 extern void* NiPoint3Interpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3Interpolator* apThis, Arg1* apArg1)
+NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3Interpolator* apThis, Arg1* kPoseValue)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiPoint3Interpolator_vftable;
-	apThis->m_kPoint3Value_x = apArg1->u0;
-	apThis->m_kPoint3Value_y = apArg1->u4;
-	unsigned int v0 = apArg1->u8;
+	apThis->m_kPoint3Value_x = kPoseValue->u0;
+	apThis->m_kPoint3Value_y = kPoseValue->u4;
+	unsigned int v0 = kPoseValue->u8;
 	apThis->m_kPoint3Value_z = v0;
 	apThis->m_spPoint3Data = 0;
 	apThis->m_uiLastIdx = 0;

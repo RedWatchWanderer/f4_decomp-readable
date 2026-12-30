@@ -81,23 +81,23 @@ bool BShkbAnimationGraph_SetVariableImpl_int(BShkbAnimationGraph*, const BSFixed
 }
 
 // src: PC_PDB_2019 0x140ec0030
-bool PlayerCharacter::InitializeAnimationGraphVariables(const GraphPtr& graph) const
+bool PlayerCharacter::InitializeAnimationGraphVariables(const GraphPtr& aspAnimGraph) const
 {
-    Actor::InitializeAnimationGraphVariables(graph);
-    if (graph.get()) {
-        BShkbAnimationGraph_SetVariableImpl_bool(graph.get(), FixedStrings_strIsPlayer, true);
-        BShkbAnimationGraph_SetVariableImpl_bool(graph.get(), FixedStrings_strIsNPC, false);
-        BShkbAnimationGraph_SetVariableImpl_int(graph.get(), FixedStrings_striIsPlayer, 1);
+    Actor::InitializeAnimationGraphVariables(aspAnimGraph);
+    if (aspAnimGraph.get()) {
+        BShkbAnimationGraph_SetVariableImpl_bool(aspAnimGraph.get(), FixedStrings_strIsPlayer, true);
+        BShkbAnimationGraph_SetVariableImpl_bool(aspAnimGraph.get(), FixedStrings_strIsNPC, false);
+        BShkbAnimationGraph_SetVariableImpl_int(aspAnimGraph.get(), FixedStrings_striIsPlayer, 1);
 
-        BSStaticStringT<260> projectName;
-        BSStaticStringT<260> unusedPathPart;
-        BSFixedString firstPersonProject;
+        BSStaticStringT<260> strprojectName;
+        BSStaticStringT<260> strunused;
+        BSFixedString graphName;
         if (AnimationSystemUtils::GetPotentialFirstPersonProject(BGSAnimationSystemUtils::GetProjectForActor(*this),
-                                                               firstPersonProject) &&
-            FilePathUtilities::SplitPath(firstPersonProject.QString(), unusedPathPart, projectName) &&
-            FilePathUtilities::SplitExt(projectName.c_str(), projectName, unusedPathPart) &&
-            graph->GetProjectNameImpl() == projectName.c_str()) {
-            BShkbAnimationGraph_SetVariableImpl_bool(graph.get(), FixedStrings_strIsFirstPerson, true);
+                                                               graphName) &&
+            FilePathUtilities::SplitPath(graphName.QString(), strunused, strprojectName) &&
+            FilePathUtilities::SplitExt(strprojectName.c_str(), strprojectName, strunused) &&
+            aspAnimGraph->GetProjectNameImpl() == strprojectName.c_str()) {
+            BShkbAnimationGraph_SetVariableImpl_bool(aspAnimGraph.get(), FixedStrings_strIsFirstPerson, true);
         }
         return true;
     }

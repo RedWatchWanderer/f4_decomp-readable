@@ -422,14 +422,14 @@ namespace
 }
 
 // src: PC_PDB_2019 0x1412640b0
-bool ContainerMenu::OnButtonEventRelease(const BSFixedString& a_eventName)
+bool ContainerMenu::OnButtonEventRelease(const BSFixedString& arEventName)
 {
     bool bResult = true;
-    if (a_eventName == QCancel())
+    if (arEventName == QCancel())
     {
         UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QContainerMenu(), UIMT_HIDE);
     }
-    else if (a_eventName == QXButton())
+    else if (arEventName == QXButton())
     {
         if (ContainerInv.StackedEntriesA.size >= uConfirmContainerTakeAllMinimumItems.uValue.u)
         {
@@ -443,7 +443,7 @@ bool ContainerMenu::OnButtonEventRelease(const BSFixedString& a_eventName)
             TakeAllItems();
         }
     }
-    else if (a_eventName == UserEvents::QYButton())
+    else if (arEventName == UserEvents::QYButton())
     {
         if (eMode == WORKBENCH)
         {
@@ -455,11 +455,11 @@ bool ContainerMenu::OnButtonEventRelease(const BSFixedString& a_eventName)
             MenuObj.Invoke("onToggleEquip");
         }
     }
-    else if (a_eventName == UserEvents::QL3())
+    else if (arEventName == UserEvents::QL3())
     {
         MenuObj.Invoke("requestSort");
     }
-    else if (a_eventName == UserEvents::QR3())
+    else if (arEventName == UserEvents::QR3())
     {
         MenuObj.Invoke("onInspect");
     }

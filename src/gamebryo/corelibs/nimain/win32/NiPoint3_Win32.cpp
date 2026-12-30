@@ -57,11 +57,11 @@ struct MeshNormal
 };
 
 // src: triangle geometry callers and the shared square-root table
-void NormalizeMeshNormals(MeshNormal* normals, unsigned count, unsigned stride)
+void NormalizeMeshNormals(MeshNormal* pkV, unsigned count, unsigned uiStride)
 {
     for (unsigned i = 0; i < count; ++i) {
-        normals->Normalize();
-        normals = reinterpret_cast<MeshNormal*>(reinterpret_cast<char*>(normals) + stride);
+        pkV->Normalize();
+        pkV = reinterpret_cast<MeshNormal*>(reinterpret_cast<char*>(pkV) + uiStride);
     }
 }
 }   // namespace ns_NiPoint3_UnitizeVectors
@@ -99,11 +99,11 @@ inline NiPoint3 operator*(float scale, const NiPoint3& point)
 }
 
 // src: reasoned name (scales each point in the input array)
-void NiPoint3::PointsEqualFloatTimesPoints(NiPoint3* __restrict result, float scale,
-                                           const NiPoint3* __restrict points, unsigned int count)
+void NiPoint3::PointsEqualFloatTimesPoints(NiPoint3* __restrict pkDst, float f,
+                                           const NiPoint3* __restrict pkSrc, unsigned int uiVerts)
 {
-    for (unsigned int i = 0; i < count; ++i) {
-        result[i] = scale * points[i];
+    for (unsigned int i = 0; i < uiVerts; ++i) {
+        pkDst[i] = f * pkSrc[i];
     }
 }
 }   // namespace ns_NiPoint3_PointsEqualFloatTimesPoints

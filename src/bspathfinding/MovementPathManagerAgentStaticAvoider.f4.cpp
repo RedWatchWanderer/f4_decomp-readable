@@ -168,16 +168,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x14252ea00
-void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest>& a_request)
+void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest>& aspRequest)
 {
     const unsigned int restrictionCount = restrictions.Size();
     if (restrictionCount) {
-        BSPathingAvoidNodeArray* nodes = a_request->avoidNodes.get();
+        BSPathingAvoidNodeArray* nodes = aspRequest->avoidNodes.get();
         if (!nodes) {
             nodes = new BSPathingAvoidNodeArray;
             nodes->SetAllocSize(restrictions.Size());
             const BSTSmartPointer<BSPathingAvoidNodeArray> newNodes(nodes);
-            a_request->avoidNodes = newNodes;
+            aspRequest->avoidNodes = newNodes;
         } else {
             nodes->ReserveAdditional(restrictionCount);
         }

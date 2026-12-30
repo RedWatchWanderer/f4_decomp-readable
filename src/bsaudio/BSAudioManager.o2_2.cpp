@@ -530,17 +530,17 @@ void* AllocateDefaultAlignedBytes(size_t size) throw();
 void* AudioLoadToCacheTask_ctor(void* memory, BSGameSound* node) throw();
 void IOManager_AddTask(Queue* queue, void* item) throw();
 
-bool BSAudioManager::BSAudioManager_Precache_BSGameSound(BSGameSound* node)
+bool BSAudioManager::BSAudioManager_Precache_BSGameSound(BSGameSound* apToCache)
 {
     ScopedMemoryContext context(0x2f);
     bool result = false;
-    if (!BSSystemFileStreamer_QEnabled() && pIOManager_2 && ShouldCache(node, uiMaxSizeForCachedSound)
-        && !BSAudioManager_IsInCache(this, ((uint64_t)node->File_uiDir << 32) | node->File_uiFile))
+    if (!BSSystemFileStreamer_QEnabled() && pIOManager_2 && ShouldCache(apToCache, uiMaxSizeForCachedSound)
+        && !BSAudioManager_IsInCache(this, ((uint64_t)apToCache->File_uiDir << 32) | apToCache->File_uiFile))
     {
-        node->uiSoundTypeFlags |= 0x40;
+        apToCache->uiSoundTypeFlags |= 0x40;
         void* memory = AllocateDefaultAlignedBytes(0x68);
-        void* item = memory ? AudioLoadToCacheTask_ctor(memory, node) : 0;
-        node->uiStateFlags |= 1;
+        void* item = memory ? AudioLoadToCacheTask_ctor(memory, apToCache) : 0;
+        apToCache->uiStateFlags |= 1;
         IOManager_AddTask(pIOManager_2, item);
         result = true;
     }

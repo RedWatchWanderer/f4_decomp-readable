@@ -29,10 +29,10 @@ namespace ns_JobListManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool JobListManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool JobListManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_JobListManager_lambda_3917b636_operator_call
@@ -50,10 +50,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool JobListManager_lambda_4b841932_operator_call(void* context, Entry** item)
+bool JobListManager_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -95,14 +95,14 @@ struct JobListManager_CheckState_State
 extern JobListManager_CheckState_State* BSTSingletonSDMBase_pinstanceS_JobListManager;
 
 // Reasoned: whether the current mode is the given one (0 means any mode).
-char JobListManager_CheckState(int32_t mode)
+char JobListManager_CheckState(int32_t aeState)
 {
     JobListManager_CheckState_State* state = BSTSingletonSDMBase_pinstanceS_JobListManager;
     if (state)
     {
-        if (mode == 0)
-            return state->mode != mode;
-        return state->mode == mode;
+        if (aeState == 0)
+            return state->mode != aeState;
+        return state->mode == aeState;
     }
     return false;
 }
@@ -129,9 +129,9 @@ struct MenuManager {
 extern JobListState* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern MenuManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-void JobListManager_SetLoading(bool loading)
+void JobListManager_SetLoading(bool abTF)
 {
-    if (loading) {
+    if (abTF) {
         JobListState* jobs = BSTSingletonSDMBase_pinstanceS_JobListManager;
         if (jobs->state == 0) {
             jobs->state = 2;
@@ -466,9 +466,9 @@ extern void Workshop_UpdateOffline();
 void ApplyCurrentReferenceSnapshot() {
   MemoryLevelManager_CheckMemoryLevel(BSTSingletonImplicit_MemoryLevelManager_QInstance(), true);
   if (Workshop_QEnabled()) {
-    ContextData snapshot;
-    Workshop_ContextData_ctor(&snapshot, pPlayer_2);
-    Workshop_Update(&snapshot);
+    ContextData workshopContext;
+    Workshop_ContextData_ctor(&workshopContext, pPlayer_2);
+    Workshop_Update(&workshopContext);
     BSThreadStagesManager_SetThreadStage(3);
   } else {
     Workshop_UpdateOffline();
@@ -691,7 +691,7 @@ void JobListManager_AutoAim_PickRef()
 {
     if (Workshop_QEnabled()) {
         {
-            Scratch scratch(pPlayer_2);
+            Scratch workshopContext(pPlayer_2);
         }
     } else {
         PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, 0);
@@ -1170,13 +1170,13 @@ void CompactingStore_BatchDeallocateOperation_dtor(Context* ctx) throw();
 
 void JobListManager_MemCleanup_LipSynch()
 {
-	Context ctx;
-	CompactingStore_BatchDeallocateOperation_ctor(&ctx);
+	Context op;
+	CompactingStore_BatchDeallocateOperation_ctor(&op);
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_BeginBatchDeallocateCompactable(&MemoryManager_Instance_cbuffer, &ctx);
+	MemoryManager_BeginBatchDeallocateCompactable(&MemoryManager_Instance_cbuffer, &op);
 	BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->v2();
-	CompactingStore_BatchDeallocateOperation_dtor(&ctx);
+	CompactingStore_BatchDeallocateOperation_dtor(&op);
 }
 }   // namespace ns_JobListManager_MemCleanup_LipSynch
 
@@ -1278,8 +1278,8 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void JobListManager_MemCleanup_HkxDB()
 {
-    __declspec(align(128)) uint8_t buffer[0x80];
-    void* p = buffer;
+    __declspec(align(128)) uint8_t op[0x80];
+    void* p = op;
     CompactingStore_BatchDeallocateOperation_ctor(p);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1577,10 +1577,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool JobListManager_lambda_d43844b9_operator_call(void* context, Entry** item)
+bool JobListManager_lambda_d43844b9_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1598,10 +1598,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool JobListManager_lambda_d43844b9_helper_func_cdecl(ManagedObject* const& object)
+bool JobListManager_lambda_d43844b9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
@@ -1707,15 +1707,15 @@ void JobListManager_lambda_aee5316a_helper_func_cdecl(void* apArg1)
 namespace ns_BSTArray_ConstructItems_JobListManager {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_JobListManager(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_JobListManager(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
 {
-    void** slot = static_cast<void**>(block->data) + index;
-    if (count != 0)
+    void** slot = static_cast<void**>(block->data) + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
-            new (slot) void*(*value);
+            new (slot) void*(*aP0);
             ++slot;
         } while (--remaining != 0);
     }
@@ -1749,7 +1749,7 @@ struct NodeSink {
 void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, QueueNode* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSink* sink)
+void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
@@ -1786,7 +1786,7 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSin
         _InterlockedExchange(&slot->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(sink->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(aFunctor->target, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b
@@ -2245,12 +2245,12 @@ struct KeywordPointerArray
 };
 
 // Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
+uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
     const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
+    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add
@@ -2304,10 +2304,10 @@ struct JobListManager_ManagerJLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void JobListManager_ManagerJLPtrArray::Clear(bool freeMemory)
+void JobListManager_ManagerJLPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2328,17 +2328,17 @@ void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* object)
+void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor((LocalOwnedObject*)object);
+    BSResource_EntryBase_dtor((LocalOwnedObject*)apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
@@ -2379,8 +2379,8 @@ struct Obj {
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(Obj* self, bool all) {
-    if (all) {
+void FlushRange(Obj* self, bool abFullQueue) {
+    if (abFullQueue) {
         Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {
@@ -2482,7 +2482,7 @@ struct LockedQueue {
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** out)
+bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** arpEntry)
 {
     unsigned int spins = 0;
     while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
@@ -2497,7 +2497,7 @@ bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** out)
     bool popped;
     QueueNode* node = queue->head;
     if (node) {
-        *out = node;
+        *arpEntry = node;
         queue->head = node->next;
         node->next = 0;
         popped = true;
@@ -2561,7 +2561,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or defers it to a release queue if locked.
 // src: PC_PDB_2019 0x140cc0490
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -2610,7 +2610,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_BSShaderData(&aQueues[(auiSlot - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_BSShaderData(&aQueues[(auiStep - 1) & 0x1f], apEntry);
     }
 }
 

@@ -153,34 +153,34 @@ extern Range pGSTimeSpan[7];
 extern LocalSetting* pGSTimeSpan_0_pStart;
 extern LocalSetting* pGSTimeSpan_2_pEnd;
 
-bool Calendar_CheckTimeSpan(int index, float value)
+bool Calendar_CheckTimeSpan(int aeSpan, float afHour)
 {
-    if (index >= 0)
+    if (aeSpan >= 0)
     {
         float start = 0.0f;
         float end = 0.0f;
-        if (index < 7)
+        if (aeSpan < 7)
         {
-            start = pGSTimeSpan[index].start->value;
-            end = pGSTimeSpan[index].end->value;
+            start = pGSTimeSpan[aeSpan].start->value;
+            end = pGSTimeSpan[aeSpan].end->value;
         }
-        else if (index == 8)
+        else if (aeSpan == 8)
         {
             start = pGSTimeSpan_0_pStart->value;
             end = pGSTimeSpan_2_pEnd->value;
         }
-        else if (index == 9)
+        else if (aeSpan == 9)
         {
             start = pGSTimeSpan_2_pEnd->value;
             end = pGSTimeSpan_0_pStart->value;
         }
         if (end > start)
         {
-            if (value >= start && !(value >= end))
+            if (afHour >= start && !(afHour >= end))
                 return true;
             return false;
         }
-        if (value >= start || value < end)
+        if (afHour >= start || afHour < end)
             return true;
         return false;
     }
@@ -234,71 +234,71 @@ extern const char *TimeSpanSubTag;
 extern const char *TimerSubTag;
 
 // Formats a calendar value or elapsed duration for the requested display token.
-void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float days, BSString *out) {
+void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValue, BSString *arOutText) {
   if (token.pData == DaySubTag) {
     PackedDate date;
     Date_ctor(&date);
-    Calendar_GetDateFromDaysPassed(&date, days);
-    FormatBSString(out, "%u", unsigned(Date_GetDay(&date)));
+    Calendar_GetDateFromDaysPassed(&date, afValue);
+    FormatBSString(arOutText, "%u", unsigned(Date_GetDay(&date)));
     Date_dtor(&date);
   } else if (token.pData == MonthSubTag) {
     PackedDate date;
     Date_ctor(&date);
-    Calendar_GetDateFromDaysPassed(&date, days);
-    FormatBSString(out, "%i", Date_GetMonth(&date));
+    Calendar_GetDateFromDaysPassed(&date, afValue);
+    FormatBSString(arOutText, "%i", Date_GetMonth(&date));
     Date_dtor(&date);
   } else if (token.pData == YearSubTag) {
     PackedDate date;
     Date_ctor(&date);
-    Calendar_GetDateFromDaysPassed(&date, days);
-    FormatBSString(out, "%u", unsigned(Date_GetYear(&date)));
+    Calendar_GetDateFromDaysPassed(&date, afValue);
+    FormatBSString(arOutText, "%u", unsigned(Date_GetYear(&date)));
     Date_dtor(&date);
   } else if (token.pData == WeekdaySubTag) {
     PackedDate date;
     Date_ctor(&date);
-    Calendar_GetDateFromDaysPassed(&date, days);
+    Calendar_GetDateFromDaysPassed(&date, afValue);
     unsigned short day = Date_GetDayOfTheWeek(&date);
     if (day < 7)
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(out, pGSDay[day]->value, 0);
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSDay[day]->value, 0);
     Date_dtor(&date);
   } else if (token.pData == MonthWordSubTag) {
     PackedDate date;
     Date_ctor(&date);
-    Calendar_GetDateFromDaysPassed(&date, days);
+    Calendar_GetDateFromDaysPassed(&date, afValue);
     unsigned short month = static_cast<unsigned short>(Date_GetMonth(&date));
     if (month >= 1 && month <= 12)
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(out, pGSMonth[month]->value, 0);
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSMonth[month]->value, 0);
     Date_dtor(&date);
   } else if (token.pData == HourSubTag) {
-    int hour = static_cast<int>(fmodf(days, 1.f) * 24.f);
-    FormatBSString(out, "%i", hour);
+    int hour = static_cast<int>(fmodf(afValue, 1.f) * 24.f);
+    FormatBSString(arOutText, "%i", hour);
   } else if (token.pData == Hour12SubTag) {
-    int hour = static_cast<int>(fmodf(days, 1.f) * 24.f);
+    int hour = static_cast<int>(fmodf(afValue, 1.f) * 24.f);
     if (hour > 12)
       hour -= 12;
     if (hour == 0)
       hour = 12;
-    FormatBSString(out, "%i", hour);
+    FormatBSString(arOutText, "%i", hour);
   } else if (token.pData == MinutesSubTag) {
-    float hours = fmodf(days, 1.f) * 24.f;
-    FormatBSString(out, "%02i", static_cast<int>(fmodf(hours, 1.f) * 60.f));
+    float hours = fmodf(afValue, 1.f) * 24.f;
+    FormatBSString(arOutText, "%02i", static_cast<int>(fmodf(hours, 1.f) * 60.f));
   } else if (token.pData == MeridiemSubTag) {
-    int hour = static_cast<int>(fmodf(days, 1.f) * 24.f);
+    int hour = static_cast<int>(fmodf(afValue, 1.f) * 24.f);
     if (hour < 12)
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(out, sTimeAM_uValue_str, 0);
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, sTimeAM_uValue_str, 0);
     else
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(out, sTimePM_uValue_str, 0);
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, sTimePM_uValue_str, 0);
   } else if (token.pData == TimeSpanSubTag) {
-    int period = FindTimeSpanForHour(fmodf(days, 1.f) * 24.f);
+    int period = FindTimeSpanForHour(fmodf(afValue, 1.f) * 24.f);
     if (period != -1)
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(out, pGSTimeSpan[period].label->value, 0);
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSTimeSpan[period].label->value, 0);
   } else if (token.pData == TimerSubTag) {
-    if (days <= 0.f)
-      FormatBSString(out, "0 %s", sTimeMinutes_uValue_str);
-    else if (days >= 1.f)
-      FormatBSString(out, "%.1f %s", double(days), sTimeHours_uValue_str);
+    if (afValue <= 0.f)
+      FormatBSString(arOutText, "0 %s", sTimeMinutes_uValue_str);
+    else if (afValue >= 1.f)
+      FormatBSString(arOutText, "%.1f %s", double(afValue), sTimeHours_uValue_str);
     else
-      FormatBSString(out, "%.0f %s", double(days * 60.f), sTimeMinutes_uValue_str);
+      FormatBSString(arOutText, "%.0f %s", double(afValue * 60.f), sTimeMinutes_uValue_str);
   }
 }
 }   // namespace ns_Calendar_GetTimeDateStringForValue

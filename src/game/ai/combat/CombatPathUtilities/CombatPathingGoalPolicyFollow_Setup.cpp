@@ -458,22 +458,22 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
         if (TargetPath.spSolution && TargetPath.spSolution->uiNodeCount >= 2)
         {
             BSPathingLocation currentLocation(pSearch->spRequest->StartLocation);
-            NiPoint3 intersection;
-            if (CombatPathUtilities::CheckLocationNearPath(TargetPath, currentLocation, fCombatFollowTargetCheckNearPathDistance.uValue.f + fDistance, intersection))
+            NiPoint3 closestPathLocation;
+            if (CombatPathUtilities::CheckLocationNearPath(TargetPath, currentLocation, fCombatFollowTargetCheckNearPathDistance.uValue.f + fDistance, closestPathLocation))
             {
-                BSPathingLocation closestPathLocation(currentLocation);
-                NiPoint3 vec = currentLocation.GetLocation() - intersection;
-                float fDistanceSquared = vec * vec;
+                BSPathingLocation desiredLocation(currentLocation);
+                NiPoint3 movementVector = currentLocation.GetLocation() - closestPathLocation;
+                float fDistanceSquared = movementVector * movementVector;
                 if (fDistanceSquared < fMinDistance * fMinDistance || fDistanceSquared > fDistance * fDistance)
                 {
                     float fDesiredDistance = (fDistanceSquared < fMinDistance * fMinDistance) ? fMinDistance : fDistance;
-                    vec = vec * (1.0f / sqrtf(fDistanceSquared));
-                    NiPoint3 desiredLocation = intersection + vec * fDesiredDistance;
-                    CombatUtilities::CheckNavmeshLineOfSight(currentLocation, desiredLocation, closestPathLocation);
+                    movementVector = movementVector * (1.0f / sqrtf(fDistanceSquared));
+                    NiPoint3 location = closestPathLocation + movementVector * fDesiredDistance;
+                    CombatUtilities::CheckNavmeshLineOfSight(currentLocation, location, desiredLocation);
                 }
 
                 BSFastNavmeshTriLocation triangleLocation;
-                if (closestPathLocation.GetFastNavMeshTriLocation(triangleLocation))
+                if (desiredLocation.GetFastNavMeshTriLocation(triangleLocation))
                 {
                     uiDesiredGoalIndex = GoalLocationArray.Add((triangleLocation.pNavMesh->GetID() << 16) | triangleLocation.usTriangle, kfMaxValue, triangleLocation.Location);
                 }
@@ -482,9 +482,9 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
 
         if (GoalLocationArray.size == 0)
         {
-            NiPoint3 vec;
-            vec = targetPathingLocation.GetLocation() - sptarget->data.Location;
-            float fTargetHeading = (vec.SqrXYLength() > 0.0001f) ? vec.GetZAngleFromVector() : -FLT_MAX;
+            NiPoint3 movementVector;
+            movementVector = targetPathingLocation.GetLocation() - sptarget->data.Location;
+            float fTargetHeading = (movementVector.SqrXYLength() > 0.0001f) ? movementVector.GetZAngleFromVector() : -FLT_MAX;
 
             NiPoint3 aimVector;
             CombatUtilities::CalculateHeadingVector(fTargetAimHeading, aimVector);
@@ -505,21 +505,21 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
                 float fTargetDelta = (fTargetHeading > -FLT_MAX) ? fabsf(GetAngleDelta(fAngle, fTargetHeading)) : kfMaxValue;
                 if (fAimDelta > fCombatFollowTargetAimConeAngle.uValue.f * 0.5f * DEG_1_CombatPathUtilities + fActorAngle * 0.5f && fTargetDelta > fActorAngle * 0.5f + fTargetAngle)
                 {
-                    BSPathingLocation location;
-                    NiPoint3 movementVector;
-                    NiPoint3 desiredLocation = targetPathingLocation.GetLocation() + fSearchDistance * CombatUtilities::CalculateHeadingVector(fAngle, movementVector);
+                    BSPathingLocation intersection;
+                    NiPoint3 vec;
+                    NiPoint3 location = targetPathingLocation.GetLocation() + fSearchDistance * CombatUtilities::CalculateHeadingVector(fAngle, vec);
                     float fLocationDistance;
-                    if (CombatUtilities::CheckNavmeshLineOfSight(targetPathingLocation, desiredLocation, location))
+                    if (CombatUtilities::CheckNavmeshLineOfSight(targetPathingLocation, location, intersection))
                         fLocationDistance = fDistance;
                     else
-                        fLocationDistance = (targetPathingLocation.GetLocation() - location.GetLocation()).Length() - pSearch->spRequest->fActorRadius;
+                        fLocationDistance = (targetPathingLocation.GetLocation() - intersection.GetLocation()).Length() - pSearch->spRequest->fActorRadius;
 
                     if (fLocationDistance > fMinDistance)
                     {
-                        NiPoint3 intersection = targetPathingLocation.GetLocation() + movementVector * fLocationDistance;
-                        CombatUtilities::CheckNavmeshLineOfSight(targetPathingLocation, intersection, location);
+                        NiPoint3 closestPathLocation = targetPathingLocation.GetLocation() + vec * fLocationDistance;
+                        CombatUtilities::CheckNavmeshLineOfSight(targetPathingLocation, closestPathLocation, intersection);
                         BSFastNavmeshTriLocation triangleLocation;
-                        if (location.GetFastNavMeshTriLocation(triangleLocation))
+                        if (intersection.GetFastNavMeshTriLocation(triangleLocation))
                         {
                             float fDelta = fabsf(GetAngleDelta(fStartAngle, fAngle));
                             unsigned int uiKey = (triangleLocation.pNavMesh->GetID() << 16) | triangleLocation.usTriangle;

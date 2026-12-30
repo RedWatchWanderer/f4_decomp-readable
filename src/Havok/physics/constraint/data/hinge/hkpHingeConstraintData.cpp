@@ -248,9 +248,9 @@ struct hkpHingeConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpHingeConstraintData_getConstraintInfo(hkpHingeConstraintData* apArg1, void* apArg2)
+void hkpHingeConstraintData_getConstraintInfo(hkpHingeConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, infoOut);
 }
 }   // namespace ns_hkpHingeConstraintData_getConstraintInfo
 
@@ -282,9 +282,9 @@ public:
     Atoms m_atoms;
 };
 
-void hkpHingeConstraintData::setBreachImpulse(float value)
+void hkpHingeConstraintData::setBreachImpulse(float breachImpulse)
 {
-    m_atoms.m_breachImpulse = value;
+    m_atoms.m_breachImpulse = breachImpulse;
 }
 }   // namespace ns_hkpHingeConstraintData_setBreachImpulse
 
@@ -404,11 +404,11 @@ struct Object3
 };
 
 
-Object2* hkpHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* apArg3)
+Object2* hkpHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
 {
     int value = apArg1->mdc;
     apArg2->m0 = 0;
-    apArg3->m0 = value;
+    inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
 }   // namespace ns_hkpHingeConstraintData_getInertiaStabilizationFactor

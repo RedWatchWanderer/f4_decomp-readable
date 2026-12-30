@@ -2047,8 +2047,8 @@ void TextField::CollectUrlZones() {
   ZoneArray &zones = css->zones;
   Scaleform_ArrayDataBase_ResizeNoConstruct_TextField(&zones, &zones, 0);
   StyledText *doc = this->doc->GetStyledText();
-  UrlString current;
-  Scaleform_String_ctor_SF_String_2(&current);
+  UrlString currentUrl;
+  Scaleform_String_ctor_SF_String_2(&currentUrl);
   size_t start = 0, length = 0;
   unsigned count = doc->count;
   for (unsigned i = 0; i < count; ++i) {
@@ -2060,9 +2060,9 @@ void TextField::CollectUrlZones() {
       TextFormat *format = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format;
       if (!(format->flags & 256) || !Scaleform_String_GetLength(&format->url))
         continue;
-      if (!current.empty()) {
+      if (!currentUrl.empty()) {
         if (pos == start + length &&
-            !strcmp(current.data()->text,
+            !strcmp(currentUrl.data()->text,
                     Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url.data()->text))
           length += Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
         else {
@@ -2081,19 +2081,19 @@ void TextField::CollectUrlZones() {
             range.OverCount = 0;
             Scaleform_RangeDataArray_SetRange_GFx_TextField(&zones, range);
           }
-          Scaleform_String_Clear(&current);
+          Scaleform_String_Clear(&currentUrl);
           if (copy)
             Scaleform_RefCountNTSImpl_Release(copy);
         }
       }
-      if (current.empty()) {
+      if (currentUrl.empty()) {
         start = pos;
         length = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
-        Scaleform_String_operator_assign_SF_String(&current, Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url);
+        Scaleform_String_operator_assign_SF_String(&currentUrl, Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url);
       }
     }
   }
-  if (!current.empty()) {
+  if (!currentUrl.empty()) {
     StyledText *copy =
         Scaleform_Render_Text_StyledText_CopyStyledText(this->doc->GetStyledText(), start, start + length);
     ZoneArray &zones = css->zones;
@@ -3938,15 +3938,15 @@ static inline void UpdateColor(ColorState* state, uint32_t rgb)
 
 void TextField::SetTextColor(unsigned long rgb)
 {
-    ColorState state((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
+    ColorState colorTextFmt((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
 
-    UpdateColor(&state, rgb);
-    Scaleform_Render_Text_DocView_SetTextFormat(component, &state, 0, -1);
+    UpdateColor(&colorTextFmt, rgb);
+    Scaleform_Render_Text_DocView_SetTextFormat(component, &colorTextFmt, 0, -1);
 
-    Scaleform_Render_Text_TextFormat_operator_assign(&state, component->sub->data);
+    Scaleform_Render_Text_TextFormat_operator_assign(&colorTextFmt, component->sub->data);
 
-    UpdateColor(&state, rgb);
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(component->sub, &state);
+    UpdateColor(&colorTextFmt, rgb);
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(component->sub, &colorTextFmt);
 
     flags |= 0x10000;
     Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(reinterpret_cast<Outer*>(this)));
@@ -4440,30 +4440,30 @@ private:
 };
 
 // src: PC_PDB_2019 0x14229b530
-bool TextField::TextDocumentListener::View_OnLineFormat(Render::Text::DocView&, Render::Text::DocView::LineFormatDesc& line)
+bool TextField::TextDocumentListener::View_OnLineFormat(Render::Text::DocView&, Render::Text::DocView::LineFormatDesc& desc)
 {
     MovieImpl* movie = GetTextField()->pASRoot->pMovieImpl;
     Ptr<Translator> translator(static_cast<Translator*>(movie->GetStateAddRef(State::State_Translator)));
     if (translator.GetPtr()) {
         const float twipsToPixels = 0.05f;
-        Translator::LineFormatDesc pixelLine;
-        pixelLine.LineStart = line.LineStart;
-        pixelLine.LineWidth = line.LineWidth * twipsToPixels;
-        pixelLine.pWidths = line.pWidths;
-        pixelLine.DashWidth = line.DashWidth * twipsToPixels;
-        pixelLine.pParaText = line.pParaText;
-        pixelLine.NumCharsInLine = line.NumCharsInLine;
-        pixelLine.LineWidthBeforeWrap = line.LineWidthBeforeWrap * twipsToPixels;
-        pixelLine.ParaTextLength = line.ParaTextLength;
-        pixelLine.VisibleWidth = line.VisibleWidth * twipsToPixels;
-        pixelLine.WrapPoint = line.WrapPoint;
-        pixelLine.UseDash = line.UseDash;
-        pixelLine.Hyphenate = line.Hyphenate;
-        for (size_t i = 0; i < pixelLine.NumCharsInLine; ++i)
-            line.pWidths[i] *= twipsToPixels;
-        if (translator->OnWordWrapping(&pixelLine)) {
-            line.WrapPoint = pixelLine.WrapPoint;
-            line.UseDash = pixelLine.UseDash;
+        Translator::LineFormatDesc tdesc;
+        tdesc.LineStart = desc.LineStart;
+        tdesc.LineWidth = desc.LineWidth * twipsToPixels;
+        tdesc.pWidths = desc.pWidths;
+        tdesc.DashWidth = desc.DashWidth * twipsToPixels;
+        tdesc.pParaText = desc.pParaText;
+        tdesc.NumCharsInLine = desc.NumCharsInLine;
+        tdesc.LineWidthBeforeWrap = desc.LineWidthBeforeWrap * twipsToPixels;
+        tdesc.ParaTextLength = desc.ParaTextLength;
+        tdesc.VisibleWidth = desc.VisibleWidth * twipsToPixels;
+        tdesc.WrapPoint = desc.WrapPoint;
+        tdesc.UseDash = desc.UseDash;
+        tdesc.Hyphenate = desc.Hyphenate;
+        for (size_t i = 0; i < tdesc.NumCharsInLine; ++i)
+            desc.pWidths[i] *= twipsToPixels;
+        if (translator->OnWordWrapping(&tdesc)) {
+            desc.WrapPoint = tdesc.WrapPoint;
+            desc.UseDash = tdesc.UseDash;
             return true;
         }
     }
@@ -4531,12 +4531,12 @@ struct Derived : public Base1 {
     bool DoLoad(void* unused, void* a3, void* a4, void* a5, void* a6, void* a7);
 };
 
-bool Derived::DoLoad(void* unused, void* a3, void* a4, void* a5, void* a6, void* a7) {
+bool Derived::DoLoad(void* unused, void* paraText, void* textLen, void* newParaText, void* indexMap, void* mirroredBits) {
     Outer* outer = *reinterpret_cast<Outer**>(reinterpret_cast<char*>(this) - 0x110);
     Ptr<RefCountVImpl> h;
     h.pObject = outer->pHolder->Bag.GetStateAddRef(1);
     if (h.pObject && h.pObject->CanLoad()) {
-        return h.pObject->Load(a3, a4, a5, a6, a7);
+        return h.pObject->Load(paraText, textLen, newParaText, indexMap, mirroredBits);
     }
     return false;
 }

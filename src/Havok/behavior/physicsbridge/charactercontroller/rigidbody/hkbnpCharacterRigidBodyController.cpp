@@ -73,18 +73,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* apArg1, void* apArg2, hknpCharacterRigidBodyCinfo& apArg3)
+void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* apArg1, void* physicsInterface, hknpCharacterRigidBodyCinfo& characterRigidBodyCinfo)
 {
-    hkbnpCharacterController_ctor(apArg1, apArg2, &apArg3);
+    hkbnpCharacterController_ctor(apArg1, physicsInterface, &characterRigidBodyCinfo);
     apArg1->m0 = hkbnpCharacterRigidBodyController_vftable;
     apArg1->m_characterRigidBody = 0;
-    apArg3.m_additionMode = 1;
+    characterRigidBodyCinfo.m_additionMode = 1;
     Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x80);
     void* value5 = 0;
     if (result3 != 0)
     {
-        void* result4 = hknpCharacterRigidBody_ctor(result3, &apArg3);
+        void* result4 = hknpCharacterRigidBody_ctor(result3, &characterRigidBodyCinfo);
         value5 = result4;
     }
     if (apArg1->m_characterRigidBody != 0 && apArg1->m_characterRigidBody != value5)
@@ -313,7 +313,7 @@ struct hkVector4f
 void hknpThreadSafetyCheck_acquireReadAccess(void*) throw();
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-__m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& apArg2)
+__m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
     hknpWorld* value2;
     value2 = apArg1->m50->m20;
@@ -333,7 +333,7 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterR
     Object5* value7 = (Object5*)(((uint8_t*)value5->m_motionManager_m_motions_m_data) + (((__int64)t1) << 7));
     hknpThreadSafetyCheck_releaseReadAccess(&value5->m690);
     __m128 hoist0 = value7->m40;
-    (&apArg2.m0)[0] = hoist0;
+    (&linearVelocityOut.m0)[0] = hoist0;
     return hoist0;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
@@ -572,10 +572,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpCharacterRigidBody_operator_new(unsigned long long value)
+void hknpCharacterRigidBody_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpCharacterRigidBody_operator_new
 

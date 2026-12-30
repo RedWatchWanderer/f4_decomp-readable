@@ -31,9 +31,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbAttributeModifier(Object* apArg1)
+void cleanupLoadedObjecthkbAttributeModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttributeModifier
 
@@ -53,8 +53,8 @@ public:
 // src: PC_PDB_2019 0x141ddfd30
 void* getVtablehkbAttributeModifier()
 {
-    hkbAttributeModifier obj((hkFinishLoadedObjectFlag()));
-    return obj.m_first;
+    hkbAttributeModifier u((hkFinishLoadedObjectFlag()));
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbAttributeModifier
 

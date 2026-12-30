@@ -237,7 +237,7 @@ struct hkPackfileData
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-void hkPackfileData::addExport(void* first, void* second)
+void hkPackfileData::addExport(void* symbolName, void* object)
 {
     PairArray* array = &m_exports;
 
@@ -246,8 +246,8 @@ void hkPackfileData::addExport(void* first, void* second)
 
     Export* entry = array->data + array->size;
     array->size++;
-    entry->first = first;
-    entry->second = second;
+    entry->first = symbolName;
+    entry->second = object;
 }
 }   // namespace ns_hkPackfileData_addExport
 
@@ -324,7 +324,7 @@ struct hkPackfileData
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-void hkPackfileData::addImport(void* first, void* second)
+void hkPackfileData::addImport(void* symbolName, void* location)
 {
     PairArray* array = &m_imports;
 
@@ -332,8 +332,8 @@ void hkPackfileData::addImport(void* first, void* second)
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
     Import* entry = array->data + array->size++;
-    entry->first = first;
-    entry->second = second;
+    entry->first = symbolName;
+    entry->second = location;
 }
 }   // namespace ns_hkPackfileData_addImport
 
@@ -345,9 +345,9 @@ public:
     void setContentsWithName(void *, char const *);
 };
 
-void hkPackfileData::setContentsWithName(void * arg0, char const *)
+void hkPackfileData::setContentsWithName(void * topLevelObject, char const *)
 {
-    *reinterpret_cast<void **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = arg0;
+    *reinterpret_cast<void **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = topLevelObject;
 }
 }   // namespace ns_hkPackfileData_setContentsWithName
 
@@ -405,18 +405,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkPackfileData::setPackfileClassNameRegistry(void* apArg2)
+void hkPackfileData::setPackfileClassNameRegistry(void* classReg)
 {
-    if (apArg2 != 0)
+    if (classReg != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(classReg);
     }
     if (m_packfileClassRegistry != 0)
     {
         auto t1 = m_packfileClassRegistry;
         HkRemoveReference(t1);
     }
-    m_packfileClassRegistry = apArg2;
+    m_packfileClassRegistry = classReg;
 }
 }   // namespace ns_hkPackfileData_setPackfileClassNameRegistry
 
@@ -820,10 +820,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -855,10 +855,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -890,10 +890,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;

@@ -16,9 +16,9 @@ public:
     virtual ~hclMeshMeshDeformOperator();
 };
 
-void finishLoadedObjecthclMeshMeshDeformOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclMeshMeshDeformOperator(void* p, int finishing)
 {
-    ::new (a_object) hclMeshMeshDeformOperator(a_flag);
+    ::new (p) hclMeshMeshDeformOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclMeshMeshDeformOperator
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclMeshMeshDeformOperator()
 {
-    uint64_t buffer[14];
-    hclMeshMeshDeformOperator* object = ::new (buffer) hclMeshMeshDeformOperator(0);
+    uint64_t u[14];
+    hclMeshMeshDeformOperator* object = ::new (u) hclMeshMeshDeformOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclMeshMeshDeformOperator

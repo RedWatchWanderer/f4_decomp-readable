@@ -765,8 +765,8 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
             if (elapsedSeconds >= 1.0f) {
                 pPlayer_2->PlayerSleep();
 
-                Scaleform::GFx::Value hours;
-                menuObject.GetMember("hours", &hours);
+                Scaleform::GFx::Value ihours;
+                menuObject.GetMember("hours", &ihours);
 
                 const int secondsPerHour = 3600;
                 const int hoursRemaining = (pPlayer_2->sleepSecondsRemaining + secondsPerHour - 1) /
@@ -780,7 +780,7 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
 
                     HoursPassed::Event event = { sleeping };
                     HoursPassed_QEventSource()->Notify(event);
-                } else if (hours.GetInt() > hoursRemaining) {
+                } else if (ihours.GetInt() > hoursRemaining) {
                     elapsedSeconds = 0.0f;
                     const Scaleform::GFx::Value hoursDelta(-1);
                     menuObject.Invoke("ModifyHours", nullptr, &hoursDelta, 1);
@@ -912,14 +912,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x1412b1510
-void SleepWaitMenu::ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> furniture, bool sleeping) {
+void SleepWaitMenu::ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> ahFurnitureRef, bool abSleeping) {
     ScopedMemoryContext memoryContext(0x42);
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!ui->GetMenuOpen(InterfaceStrings::QSleepWaitMenu())) {
         if (pPlayer_2->CanPassTime(0, true, false)) {
             ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (!ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu())) {
-                SleepWaitRequest* request = new SleepWaitRequest(furniture, sleeping);
+                SleepWaitRequest* request = new SleepWaitRequest(ahFurnitureRef, abSleeping);
                 BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QSleepWaitMenu(), kShow, request);
             }
         }
@@ -1024,17 +1024,17 @@ class SleepWaitMenu {
 // src: PC_PDB_2019 0x1412b1720
 void SleepWaitMenu::OnAccept() {
     if (!waiting) {
-        Scaleform::GFx::Value hours;
-        menuObj.GetMember("hours", &hours);
+        Scaleform::GFx::Value ihours;
+        menuObj.GetMember("hours", &ihours);
         if (sleeping) {
             menuObj.Invoke("FadeInBackgroundRect");
             pPlayer_2->currentProcess->SetPlayerBed(furniture);
-            pPlayer_2->Sleep(hours.GetInt());
+            pPlayer_2->Sleep(ihours.GetInt());
         } else {
-            pPlayer_2->Wait(hours.GetInt());
+            pPlayer_2->Wait(ihours.GetInt());
         }
-        Scaleform::GFx::Value isWaiting(true);
-        menuObj.Invoke("SetWaiting", nullptr, &isWaiting, 1);
+        Scaleform::GFx::Value bwaiting(true);
+        menuObj.Invoke("SetWaiting", nullptr, &bwaiting, 1);
         waiting = true;
         elapsedHours = 0;
     }
@@ -1105,12 +1105,12 @@ public:
 
 // Allocates and constructs a SleepWaitMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<SleepWaitMenu, &g_pSleepWaitMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<SleepWaitMenu, &g_pSleepWaitMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x108);  // sizeof(SleepWaitMenu)
     if (memory) {
-        return static_cast<SleepWaitMenu*>(memory)->SleepWaitMenu_ctor(message);
+        return static_cast<SleepWaitMenu*>(memory)->SleepWaitMenu_ctor(arMessage);
     }
     return 0;
 }

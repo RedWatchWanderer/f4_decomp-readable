@@ -87,13 +87,13 @@ void hclLandscapeUtil::computeContactPlanesBegin(const hclSimClothInstance* __re
 	const unsigned int* indices = simClothData->m_landscapeCollisionParticleIndices.begin();
 	const hclSimClothData::ParticleData* particleDatas = simClothData->m_particleDatas.begin();
 	hkAabb16* aabbs = particleAabbs.m_data;
-	const hkSimdFloat32 sortTolerance = hkSimdFloat32::convert(tolerance.m_real);
-	hkAabb expandedAabb = collidablesAabb;
-	expandedAabb.expandBy(tolerance);
+	const hkSimdFloat32 collisionTolerance = hkSimdFloat32::convert(tolerance.m_real);
+	hkAabb collidablesAabbExtended = collidablesAabb;
+	collidablesAabbExtended.expandBy(tolerance);
 
-	numActiveParticles = sortParticleAabbs(simClothInstance->m_landscapeCollisionParticlesAabb, expandedAabb,
+	numActiveParticles = sortParticleAabbs(simClothInstance->m_landscapeCollisionParticlesAabb, collidablesAabbExtended,
 		simClothInstance->m_particlePositions.begin(), simClothInstance->m_particlePositionsPrevious.begin(),
-		particleDatas, indices, numParticles, sortTolerance, aabbs);
+		particleDatas, indices, numParticles, collisionTolerance, aabbs);
 }
 }   // namespace ns_hclLandscapeUtil_computeContactPlanesBegin
 
@@ -298,46 +298,46 @@ extern "C"
     void collideParticlesAndConvex_hclPlaneShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
 }
 
-void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* instance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, hkVector4f* contactPlanes)
+void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* simClothInstance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, hkVector4f* contactPlanes)
 {
     if (convex == nullptr)
         return;
 
     SimdFloat radius;
-    radius.m_real = _mm_set1_ps(instance->m_simClothData->m_landscapeCollisionData.m_landscapeRadius);
+    radius.m_real = _mm_set1_ps(simClothInstance->m_simClothData->m_landscapeCollisionData.m_landscapeRadius);
 
-    const OverridableSimulationInfo* info = hclSimClothInstance_getSimulationInfo(instance);
+    const OverridableSimulationInfo* info = hclSimClothInstance_getSimulationInfo(simClothInstance);
 
-    void* positions = instance->m_particlePositions.m_data;
-    void* previousPositions = instance->m_particlePositionsPrevious.m_data;
+    void* positions = simClothInstance->m_particlePositions.m_data;
+    void* previousPositions = simClothInstance->m_particlePositionsPrevious.m_data;
 
-    SimdFloat tolerance;
-    tolerance.m_real = _mm_set1_ps(info->m_collisionTolerance);
+    SimdFloat collisionTolerance;
+    collisionTolerance.m_real = _mm_set1_ps(info->m_collisionTolerance);
 
     const hclShape* shape = convex->m_convex;
 
     switch (shape->m_type)
     {
     case 0: // hclSphereShape
-        collideParticlesAndConvex_hclSphereShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclSphereShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     case 2: // hclCapsuleShape
-        collideParticlesAndConvex_hclCapsuleShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclCapsuleShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     case 3: // hclTaperedCapsuleShape
-        collideParticlesAndConvex_hclTaperedCapsuleShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclTaperedCapsuleShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     case 5: // hclConvexHeightFieldShape
-        collideParticlesAndConvex_hclConvexHeightFieldShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclConvexHeightFieldShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     case 9: // hclConvexGeometryShape
-        collideParticlesAndConvex_hclConvexGeometryShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclConvexGeometryShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     case 11: // hclConvexPlanesShape
-        collideParticlesAndConvex_hclConvexPlanesShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclConvexPlanesShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     case 1: // hclPlaneShape
-        collideParticlesAndConvex_hclPlaneShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &tolerance, contactPlanes);
+        collideParticlesAndConvex_hclPlaneShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     default:
         break;
@@ -1129,21 +1129,21 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		particleIndex[0] = particleAabbs[i + 0].m_key;
 		particleIndex[3] = particleAabbs[i + 3].m_key;
 
-		hkVector4f poss[4];
-		poss[0] = *hkAddByteOffsetConst(particlePositions, particleIndex[0] * hkUint32(sizeof(hkVector4f)));
-		poss[1] = *hkAddByteOffsetConst(particlePositions, particleIndex[1] * hkUint32(sizeof(hkVector4f)));
-		poss[2] = *hkAddByteOffsetConst(particlePositions, particleIndex[2] * hkUint32(sizeof(hkVector4f)));
-		poss[3] = *hkAddByteOffsetConst(particlePositions, particleIndex[3] * hkUint32(sizeof(hkVector4f)));
-		poss[0].setW(zero);
-		poss[1].setW(zero);
-		poss[2].setW(zero);
-		poss[3].setW(zero);
-
 		hkVector4f curs[4];
-		curs[0] = poss[0];
-		curs[1] = poss[1];
-		curs[2] = poss[2];
-		curs[3] = poss[3];
+		curs[0] = *hkAddByteOffsetConst(particlePositions, particleIndex[0] * hkUint32(sizeof(hkVector4f)));
+		curs[1] = *hkAddByteOffsetConst(particlePositions, particleIndex[1] * hkUint32(sizeof(hkVector4f)));
+		curs[2] = *hkAddByteOffsetConst(particlePositions, particleIndex[2] * hkUint32(sizeof(hkVector4f)));
+		curs[3] = *hkAddByteOffsetConst(particlePositions, particleIndex[3] * hkUint32(sizeof(hkVector4f)));
+		curs[0].setW(zero);
+		curs[1].setW(zero);
+		curs[2].setW(zero);
+		curs[3].setW(zero);
+
+		hkVector4f poss[4];
+		poss[0] = curs[0];
+		poss[1] = curs[1];
+		poss[2] = curs[2];
+		poss[3] = curs[3];
 
 		hkVector4f tolerance; tolerance.setAll(collisionTolerance);
 		hkVector4f normals[4];
@@ -1152,7 +1152,7 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		normals[2].setZero();
 		normals[3].setZero();
 		hkVector4f dists;
-		shape->getClosestPoint4(poss, tolerance, particleIndex, curs, normals, dists);
+		shape->getClosestPoint4(curs, tolerance, particleIndex, poss, normals, dists);
 
 		dists.mul(dists);
 		dists.mul(scale);
@@ -1163,10 +1163,10 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		hkVector4f f3; f3.setAll(computeFactor(dists.getComponent<3>().getReal()));
 
 		hkVector4f deltas[4];
-		deltas[0].setSub(curs[0], poss[0]);
-		deltas[1].setSub(curs[1], poss[1]);
-		deltas[2].setSub(curs[2], poss[2]);
-		deltas[3].setSub(curs[3], poss[3]);
+		deltas[0].setSub(poss[0], curs[0]);
+		deltas[1].setSub(poss[1], curs[1]);
+		deltas[2].setSub(poss[2], curs[2]);
+		deltas[3].setSub(poss[3], curs[3]);
 		hkVector4f dots;
 		hkVector4Util::dot3_4vs4(deltas[0], normals[0], deltas[1], normals[1], deltas[2], normals[2], deltas[3], normals[3], dots);
 
@@ -1192,13 +1192,13 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 	{
 		const unsigned short particleIndex = particleAabbs[i].m_key;
 		const hkVector4f& position = particlePositions[particleIndex];
-		hkVector4f pos; pos.setXYZ_0(position);
+		hkVector4f cur; cur.setXYZ_0(position);
 		hkVector4f normal; normal.setZero();
 		hkSimdFloat32 dist;
-		hkVector4f cur = pos;
-		shape->getClosestPoint(pos, collisionTolerance, particleIndex, cur, normal, dist);
+		hkVector4f pos = cur;
+		shape->getClosestPoint(cur, collisionTolerance, particleIndex, pos, normal, dist);
 
-		hkVector4f diff; diff.setSub(cur, pos);
+		hkVector4f diff; diff.setSub(pos, cur);
 		dist = dist * dist * scale;
 		hkVector4f f; f.setAll(computeFactor(dist.getReal()));
 		hkVector4f plane; plane.setXYZ_W(normal, diff.dot<3>(normal));
@@ -1242,11 +1242,11 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(ScrapHeap* heap, int32_t si
 // Allocates a run of 16-bit values from the thread's scrap heap, rounded up to
 // 128-byte units; asks the heap to grow when the run is too large or does not
 // fit.  src: reasoned name
-ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t uiCount)
+ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t capacity)
 {
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 
-    int32_t iSize = (int32_t)(uiCount * sizeof(uint16_t) + 0x7F) & ~0x7F;
+    int32_t iSize = (int32_t)(capacity * sizeof(uint16_t) + 0x7F) & ~0x7F;
 
     char* pOld = heap->m_pBump;
     char* pNew = pOld + iSize;
@@ -1260,7 +1260,7 @@ ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t uiCount)
     }
 
     pRun->m_pData = pData;
-    pRun->m_uiCount = uiCount;
+    pRun->m_uiCount = capacity;
     return pRun;
 }
 }   // namespace ns_hkLocalBuffer_unsigned_short_ctor
@@ -1629,33 +1629,33 @@ static inline __m128 InvSqrt(__m128 r)
     return _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree));
 }
 
-void setupCacheInternal(const hkVector4f* triangle, _TriangleCache& frame)
+void setupCacheInternal(const hkVector4f* tri, _TriangleCache& cache)
 {
-    const __m128 e0 = _mm_sub_ps(triangle->vertices[1], triangle->vertices[0]);
-    const __m128 e2 = _mm_sub_ps(triangle->vertices[2], triangle->vertices[1]);
-    const __m128 e1 = _mm_sub_ps(triangle->vertices[2], triangle->vertices[0]);
-    frame.edges[0] = e0;
-    frame.edges[1] = e1;
-    frame.edges[2] = e2;
+    const __m128 e0 = _mm_sub_ps(tri->vertices[1], tri->vertices[0]);
+    const __m128 e2 = _mm_sub_ps(tri->vertices[2], tri->vertices[1]);
+    const __m128 e1 = _mm_sub_ps(tri->vertices[2], tri->vertices[0]);
+    cache.edges[0] = e0;
+    cache.edges[1] = e1;
+    cache.edges[2] = e2;
     const __m128 normal = Cross(e0, e2);
-    frame.normal = normal;
+    cache.normal = normal;
 
     const __m128 lengthsSquared = Dot3x4(e0, e1, e2, normal);
     const __m128 inverse = InvSqrt(lengthsSquared);
-    frame.lengths = _mm_mul_ps(inverse, lengthsSquared);
+    cache.lengths = _mm_mul_ps(inverse, lengthsSquared);
 
     const __m128 n0 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(0, 0, 0, 0)), e0);
     const __m128 n1 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(1, 1, 1, 1)), e1);
     const __m128 n2 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(2, 2, 2, 2)), e2);
     const __m128 nn = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(3, 3, 3, 3)), normal);
-    frame.edges[0] = n0;
-    frame.edges[1] = n1;
-    frame.edges[2] = n2;
-    frame.normal = nn;
+    cache.edges[0] = n0;
+    cache.edges[1] = n1;
+    cache.edges[2] = n2;
+    cache.normal = nn;
 
-    frame.perpendiculars[0] = Cross(n0, nn);
-    frame.perpendiculars[1] = Cross(nn, n1);
-    frame.perpendiculars[2] = Cross(n2, nn);
+    cache.perpendiculars[0] = Cross(n0, nn);
+    cache.perpendiculars[1] = Cross(nn, n1);
+    cache.perpendiculars[2] = Cross(n2, nn);
 }
 }   // namespace ns_setupCacheInternal
 

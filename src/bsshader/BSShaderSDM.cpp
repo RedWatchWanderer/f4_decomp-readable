@@ -39,10 +39,10 @@ namespace ns_BSShaderSDM_lambda_90573464_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderSDM_lambda_90573464_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderSDM_lambda_90573464_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderSDM_lambda_90573464_operator_call
@@ -52,10 +52,10 @@ namespace ns_BSShaderSDM_lambda_08f350f0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderSDM_lambda_08f350f0_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderSDM_lambda_08f350f0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderSDM_lambda_08f350f0_operator_call
@@ -66,9 +66,9 @@ namespace ns_BSShaderSDM_lambda_d7568ef4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderSDM_lambda_d7568ef4_operator_call(void*, void** handle)
+bool BSShaderSDM_lambda_d7568ef4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderSDM_lambda_d7568ef4_operator_call
@@ -89,9 +89,9 @@ namespace ns_BSShaderSDM_lambda_27d05ea5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderSDM_lambda_27d05ea5_operator_call(void*, void** handle)
+bool BSShaderSDM_lambda_27d05ea5_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderSDM_lambda_27d05ea5_operator_call
@@ -104,9 +104,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool BSShaderSDM_lambda_27d05ea5_helper_func_cdecl(void* item)
+bool BSShaderSDM_lambda_27d05ea5_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderSDM_lambda_27d05ea5_helper_func_cdecl

@@ -40,17 +40,17 @@ struct NiPSysPlanarCollider
 
 bool NiPSysCollider_IsEqual(NiPSysPlanarCollider* self, NiPSysPlanarCollider* other);
 
-bool NiPSysPlanarCollider_IsEqual(NiPSysPlanarCollider* self, NiPSysPlanarCollider* other)
+bool NiPSysPlanarCollider_IsEqual(NiPSysPlanarCollider* self, NiPSysPlanarCollider* pkObject)
 {
-	return NiPSysCollider_IsEqual(self, other) && !(self->m_pkColliderObj && !other->m_pkColliderObj || !self->m_pkColliderObj && other->m_pkColliderObj) && (!self->m_pkColliderObj || !other->m_pkColliderObj || self->m_pkColliderObj->IsEqual(other->m_pkColliderObj))
-		&& self->m_fWidth == other->m_fWidth
-		&& self->m_fHeight == other->m_fHeight
-		&& self->m_kXAxis_x == other->m_kXAxis_x
-		&& self->m_kXAxis_y == other->m_kXAxis_y
-		&& self->m_kXAxis_z == other->m_kXAxis_z
-		&& self->m_kYAxis_x == other->m_kYAxis_x
-		&& self->m_kYAxis_y == other->m_kYAxis_y
-		&& self->m_kYAxis_z == other->m_kYAxis_z;
+	return NiPSysCollider_IsEqual(self, pkObject) && !(self->m_pkColliderObj && !pkObject->m_pkColliderObj || !self->m_pkColliderObj && pkObject->m_pkColliderObj) && (!self->m_pkColliderObj || !pkObject->m_pkColliderObj || self->m_pkColliderObj->IsEqual(pkObject->m_pkColliderObj))
+		&& self->m_fWidth == pkObject->m_fWidth
+		&& self->m_fHeight == pkObject->m_fHeight
+		&& self->m_kXAxis_x == pkObject->m_kXAxis_x
+		&& self->m_kXAxis_y == pkObject->m_kXAxis_y
+		&& self->m_kXAxis_z == pkObject->m_kXAxis_z
+		&& self->m_kYAxis_x == pkObject->m_kYAxis_x
+		&& self->m_kYAxis_y == pkObject->m_kYAxis_y
+		&& self->m_kYAxis_z == pkObject->m_kYAxis_z;
 }
 }   // namespace ns_NiPSysPlanarCollider_IsEqual
 

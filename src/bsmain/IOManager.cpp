@@ -233,9 +233,9 @@ struct BSTaskThread {
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
-unsigned long BSTaskThread::WaitTask(unsigned int milliseconds) const
+unsigned long BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
 {
-    return WaitForSingleObjectEx(TaskEvent, milliseconds, 0);
+    return WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
 }
 }   // namespace ns_BSTaskThread_WaitTask
 
@@ -313,14 +313,14 @@ struct ProcessQueue {
     volatile long counter;
 };
 
-extern "C" void IOManager_ProcessQueue_Push(ProcessQueue* self, IOTask* arg)
+extern "C" void IOManager_ProcessQueue_Push(ProcessQueue* self, IOTask* apTask)
 {
-    _InterlockedIncrement(&arg->refCount);
+    _InterlockedIncrement(&apTask->refCount);
     _InterlockedIncrement(&self->counter);
-    if (!BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(self, arg)) {
+    if (!BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(self, apTask)) {
         do {
             IOManager_ProcessQueue_ConsumeAdds(self);
-        } while (!BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(self, arg));
+        } while (!BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(self, apTask));
     }
 }
 }   // namespace ns_IOManager_ProcessQueue_Push
@@ -719,12 +719,12 @@ struct IOManager
 
 bool IOManager_UnscheduleTask(IOManager* pool, IOTask* item);
 
-bool IOManager::IOManager_RemoveTask(IOTask* item)
+bool IOManager::IOManager_RemoveTask(IOTask* apTask)
 {
-    bool removed = IOManager_UnscheduleTask(this, item);
+    bool removed = IOManager_UnscheduleTask(this, apTask);
     if (removed)
     {
-        uint64_t key = item->iKey;
+        uint64_t key = apTask->iKey;
         uint32_t high = (uint32_t)(key >> 0x38);
         uint32_t low = (uint8_t)(key >> 0x30);
         uint32_t index = high * 5 + low;
@@ -1064,12 +1064,12 @@ struct IOManager
 
 // Queues a job: takes a reference on it, counts it as pending, then offers it to the queue until it is taken,
 // letting the queue do work between attempts.
-void IOManager::IOManager_AddPostProcessTask(IOTask* a_job)
+void IOManager::IOManager_AddPostProcessTask(IOTask* apTask)
 {
 	ProcessQueue& jobs = PostProcessQueue;
-	_InterlockedIncrement(&a_job->refCount);
+	_InterlockedIncrement(&apTask->refCount);
 	_InterlockedIncrement(&jobs.pending);
-	while (!jobs.BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(a_job))
+	while (!jobs.BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(apTask))
 		jobs.IOManager_ProcessQueue_ConsumeAdds();
 }
 }   // namespace ns_IOManager_AddPostProcessTask
@@ -1344,9 +1344,9 @@ struct IOManager
 
 void BSTEventSource_BSTaskManagerWaitAction_Notify(BSSpinLock* source, const EventCode& event);
 
-void IOManager::Notify(EventCode event)
+void IOManager::Notify(EventCode aeAction)
 {
-    BSTEventSource_BSTaskManagerWaitAction_Notify(&mLock, event);
+    BSTEventSource_BSTaskManagerWaitAction_Notify(&mLock, aeAction);
 }
 }   // namespace ns_IOManager_Notify
 
@@ -1915,23 +1915,23 @@ struct IOManager
     void InstallSystemTask(IOSystemTask* entry);
 };
 
-void IOManager::InstallSystemTask(IOSystemTask* entry)
+void IOManager::InstallSystemTask(IOSystemTask* apTask)
 {
     LockScope scope;
     scope.Enter(&lock);
-    _InterlockedIncrement(&entry->references);
+    _InterlockedIncrement(&apTask->references);
     if (pSystemTasks)
     {
-        entry->pRight = pSystemTasks;
-        entry->pLeft = pSystemTasks->pRight;
-        pSystemTasks->pLeft->pRight = entry;
-        pSystemTasks->pLeft = entry;
+        apTask->pRight = pSystemTasks;
+        apTask->pLeft = pSystemTasks->pRight;
+        pSystemTasks->pLeft->pRight = apTask;
+        pSystemTasks->pLeft = apTask;
     }
     else
     {
-        pSystemTasks = entry;
-        entry->pLeft = entry;
-        entry->pRight = entry;
+        pSystemTasks = apTask;
+        apTask->pLeft = apTask;
+        apTask->pRight = apTask;
     }
     scope.Leave();
 }
@@ -2652,13 +2652,13 @@ public:
 
 bool IOManager_UnscheduleTask(IOManager* manager, IOTask* job);
 
-void IOManager::IOManager_FinishTask(IOTask* job)
+void IOManager::IOManager_FinishTask(IOTask* apTask)
 {
-    job->eState = 4;
-    job->Run();
-    job->eState = 5;
-    if (IOManager_UnscheduleTask(this, job)) {
-        uint64_t key = job->iKey;
+    apTask->eState = 4;
+    apTask->Run();
+    apTask->eState = 5;
+    if (IOManager_UnscheduleTask(this, apTask)) {
+        uint64_t key = apTask->iKey;
         uint32_t index = (uint32_t)(key >> 0x38) * 5 + (uint8_t)(key >> 0x30);
         _InterlockedDecrement((long*)&pBucketCounts[index]);
         _InterlockedDecrement((long*)&uiBucketCountTotal);
@@ -2724,10 +2724,10 @@ class IOTask;
 // IOTask_GetDescription: AttachDistant3DTask virtual slot 1. Copies the default
 // name "Unnamed" into the caller's buffer and reports failure.
 // The receiver (rcx) is unused by the original routine.
-bool IOTask_GetDescription(const IOTask* receiver, char* dest, unsigned int count)
+bool IOTask_GetDescription(const IOTask* receiver, char* apDescription, unsigned int aiSize)
 {
     (void)receiver;
-    strncpy_s(dest, (size_t)count + 1, "Unnamed", (size_t)count);
+    strncpy_s(apDescription, (size_t)aiSize + 1, "Unnamed", (size_t)aiSize);
     return false;
 }
 }   // namespace ns_IOTask_GetDescription
@@ -2767,9 +2767,9 @@ class IOTask;
 extern void* pIOManager_2;
 void IOManager_RequeueTask(void*, void*, int);
 
-void IOTask_Requeue(IOTask* apArg1, int apArg2)
+void IOTask_Requeue(IOTask* apArg1, int aeNewPriority)
 {
-    IOManager_RequeueTask(pIOManager_2, apArg1, apArg2);
+    IOManager_RequeueTask(pIOManager_2, apArg1, aeNewPriority);
 }
 }   // namespace ns_IOTask_Requeue
 
@@ -3314,9 +3314,9 @@ namespace ns_IOManager_lambda_f470e759_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool IOManager_lambda_f470e759_operator_call(void*, void** handle)
+bool IOManager_lambda_f470e759_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_IOManager_lambda_f470e759_operator_call
@@ -3329,9 +3329,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool IOManager_lambda_f470e759_helper_func_cdecl(void* item)
+bool IOManager_lambda_f470e759_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_IOManager_lambda_f470e759_helper_func_cdecl
@@ -3357,7 +3357,7 @@ struct Elem1_0
 	char pad15[0x3];
 };
 
-unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3)
+unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 aP0, unsigned int aP1, unsigned int aP2)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -3367,10 +3367,10 @@ unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 auiArg1, un
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
-	v1->u8 = (unsigned int)auiArg2;
-	v1->uc = (unsigned int)auiArg3;
-	v1->u10 = (unsigned int)auiArg2;
+	v1->u0 = aP0;
+	v1->u8 = (unsigned int)aP1;
+	v1->uc = (unsigned int)aP2;
+	v1->u10 = (unsigned int)aP1;
 	v1->u14 = 0;
 	}
 	}
@@ -3385,10 +3385,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTaskManagerTaskCycleComleteEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTaskManagerTaskCycleComleteEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3406,11 +3406,11 @@ struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllo
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& array, BSTEventSinkBSTaskManagerTaskCycleComleteEvent*& key)
+uint32_t Find(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& arArray, BSTEventSinkBSTaskManagerTaskCycleComleteEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTaskManagerTaskCycleComleteEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTaskManagerTaskCycleComleteEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3425,10 +3425,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTaskManagerWaitAction(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTaskManagerWaitAction(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3446,11 +3446,11 @@ struct BSTEventSinkBSTaskManagerWaitActionPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkBSTaskManagerWaitActionPtrArray& array, BSTEventSinkBSTaskManagerWaitAction*& key)
+uint32_t Find(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSinkBSTaskManagerWaitAction*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTaskManagerWaitAction**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTaskManagerWaitAction**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3473,11 +3473,11 @@ struct BSTEventSinkBSTaskManagerTaskCycleComleteEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& array, BSTEventSinkBSTaskManagerTaskCycleComleteEvent*& key, BSTEventSinkBSTaskManagerTaskCycleComleteEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& arArray, BSTEventSinkBSTaskManagerTaskCycleComleteEvent*& arValue, BSTEventSinkBSTaskManagerTaskCycleComleteEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTaskManagerTaskCycleComleteEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTaskManagerTaskCycleComleteEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3495,11 +3495,11 @@ struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllo
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& array, BSTEventSinkBSTaskManagerTaskCycleComleteEvent*& key)
+bool IsInArray(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& arArray, BSTEventSinkBSTaskManagerTaskCycleComleteEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTaskManagerTaskCycleComleteEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTaskManagerTaskCycleComleteEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3522,11 +3522,11 @@ struct BSTEventSinkBSTaskManagerWaitActionEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& array, BSTEventSinkBSTaskManagerWaitAction*& key, BSTEventSinkBSTaskManagerWaitActionEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSinkBSTaskManagerWaitAction*& arValue, BSTEventSinkBSTaskManagerWaitActionEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTaskManagerWaitAction**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTaskManagerWaitAction**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3544,11 +3544,11 @@ struct BSTEventSinkBSTaskManagerWaitActionPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& array, BSTEventSinkBSTaskManagerWaitAction*& key)
+bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSinkBSTaskManagerWaitAction*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTaskManagerWaitAction**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTaskManagerWaitAction**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3611,34 +3611,34 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->right;
+    TreeNode* sibling = (*arpParent)->right;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
+        (*arpParent)->SetRed();
+        RotateLeft(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->right;
     }
     TreeNode* outer = sibling->right;
     TreeNode* inner = sibling->left;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(root, sibling);
-            sibling = (*parent)->right;
+            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(arpTreeRoot, sibling);
+            sibling = (*arpParent)->right;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->right)
             sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(root, *parent);
+        BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -3670,34 +3670,34 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->left;
+    TreeNode* sibling = (*arpParent)->left;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        sibling = (*parent)->left;
+        (*arpParent)->SetRed();
+        RotateRight(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->left;
     }
     TreeNode* outer = sibling->left;
     TreeNode* inner = sibling->right;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(root, sibling);
-            sibling = (*parent)->left;
+            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(arpTreeRoot, sibling);
+            sibling = (*arpParent)->left;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->left)
             sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(root, *parent);
+        BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -3856,25 +3856,25 @@ struct IOTask {
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(IOTask*& root, IOTask* node)
+void RotateTaggedTreeLeft(IOTask*& arpTreeRoot, IOTask* apNode)
 {
     const uintptr_t colorMask = 1;
-    IOTask* pivot = node->pRight;
-    IOTask* parent = reinterpret_cast<IOTask*>(node->parentAndColor & ~colorMask);
+    IOTask* pivot = apNode->pRight;
+    IOTask* parent = reinterpret_cast<IOTask*>(apNode->parentAndColor & ~colorMask);
     IOTask* middle = pivot->pLeft;
 
-    pivot->pLeft = node;
-    node->parentAndColor &= colorMask;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    node->pRight = middle;
+    pivot->pLeft = apNode;
+    apNode->parentAndColor &= colorMask;
+    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
+    apNode->pRight = middle;
     if (middle) {
         middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(node);
+        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        root = pivot;
-    } else if (parent->pLeft == node) {
+        arpTreeRoot = pivot;
+    } else if (parent->pLeft == apNode) {
         parent->pLeft = pivot;
     } else {
         parent->pRight = pivot;
@@ -4115,13 +4115,13 @@ extern unsigned char IOManagerThread_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(int, int, int, int);
 void BSThread_ctor(void*, void*);
 
-void* IOManagerThread_ctor(IOManagerThread* apArg1, IOManager* apArg2)
+void* IOManagerThread_ctor(IOManagerThread* apArg1, IOManager* apOwner)
 {
-    BSThread_ctor(apArg1, apArg2);
+    BSThread_ctor(apArg1, apOwner);
     apArg1->m0 = BSTaskThread_vftable;
     (&apArg1->PauseResumeRequest)[0] = 0;
     apArg1->TaskEvent = CreateEventA(0, 0, 0, 0);
-    (&apArg1->pOwner)[0] = apArg2;
+    (&apArg1->pOwner)[0] = apOwner;
     (&apArg1->m0)[0] = IOManagerThread_vftable;
     (&apArg1->bExit)[0] = 0;
     apArg1->bExited = 0;
@@ -4534,12 +4534,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTaskManagerTaskCycleComleteEvent(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTaskManagerTaskCycleComleteEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -4555,12 +4555,12 @@ struct BSTEventSinkBSTaskManagerWaitActionPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::Add(BSTEventSinkBSTaskManagerWaitAction* const& item)
+uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::Add(BSTEventSinkBSTaskManagerWaitAction* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTaskManagerWaitAction*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSTaskManagerWaitAction**>(data)[index]) BSTEventSinkBSTaskManagerWaitAction*(item);
+        new (&static_cast<BSTEventSinkBSTaskManagerWaitAction**>(data)[index]) BSTEventSinkBSTaskManagerWaitAction*(aValue);
     }
     return index;
 }
@@ -4630,10 +4630,10 @@ struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllo
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4651,10 +4651,10 @@ struct BSTEventSinkBSTaskManagerWaitActionPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTaskManagerWaitActionPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTaskManagerWaitActionPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4672,10 +4672,10 @@ struct IOManager_DBEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IOManager_DBEntryArray::Clear(bool freeMemory)
+void IOManager_DBEntryArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4806,9 +4806,9 @@ struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllo
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTaskManagerTaskCycleComleteEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTaskManagerTaskCycleComleteEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTaskManagerTaskCycleComleteEvent
 
@@ -4981,7 +4981,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4995,7 +4995,7 @@ void Unknown::BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const Unk
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5123,7 +5123,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5137,7 +5137,7 @@ void Unknown::BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5204,7 +5204,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     bool isBlack = node->IsBlack();
     TaggedRBNode** rootPtr = node->rootPtr;
     TaggedRBNode* x;
-    TaggedRBNode* xParent;
+    TaggedRBNode* pparent;
     TaggedRBNode* y = node;
     TaggedRBNode* cx;
     TaggedRBNode* cp;
@@ -5231,7 +5231,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 
     if (y == node) {
         cp = node->GetParent();
-        xParent = cp;
+        pparent = cp;
         if (cx != 0) {
             cx->SetParent(cp);
         }
@@ -5249,10 +5249,10 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
         y->left = left;
         if (right == y) {
             cp = y;
-            xParent = cp;
+            pparent = cp;
         } else {
             cp = y->GetParent();
-            xParent = cp;
+            pparent = cp;
             if (cx != 0) {
                 cx->SetParent(cp);
             }
@@ -5280,13 +5280,13 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
             if (cx == cp->left) {
-                done = BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(rootPtr, x, xParent);
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(rootPtr, x, pparent);
             } else {
-                done = BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(rootPtr, x, xParent);
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(rootPtr, x, pparent);
             }
             if (!done) {
                 cx = x;
-                cp = xParent;
+                cp = pparent;
             } else {
                 cx = x;
             }

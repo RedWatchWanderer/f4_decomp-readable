@@ -175,9 +175,9 @@ struct hkMemoryRouter {
 
 struct Elem { uint64_t d[8]; };
 
-Elem* hkAllocateStack_hkMxVectorf_4(int numElems) {
+Elem* hkAllocateStack_hkMxVectorf_4(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -207,17 +207,17 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* block, void* mem, int size);
 
-void hkDeallocateStack_hkMxVectorf_4(void* mem, int count)
+void hkDeallocateStack_hkMxVectorf_4(void* ptr, int n)
 {
-    int size = (count * 64 + 127) & ~127;
+    int size = (n * 64 + 127) & ~127;
     hkLifoAllocator* block = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 15) & ~15;
-    if (size <= block->m_slabSize && (char*)mem + aligned == block->m_cur && block->m_firstNonLifoEnd != mem)
+    if (size <= block->m_slabSize && (char*)ptr + aligned == block->m_cur && block->m_firstNonLifoEnd != ptr)
     {
-        block->m_cur = (char*)mem;
+        block->m_cur = (char*)ptr;
         return;
     }
-    hkLifoAllocator_slowBlockFree(block, mem, aligned);
+    hkLifoAllocator_slowBlockFree(block, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hkMxVectorf_4
 

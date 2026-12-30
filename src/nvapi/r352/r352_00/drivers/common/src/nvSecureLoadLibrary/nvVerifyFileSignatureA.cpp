@@ -7,16 +7,16 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, void* 
 wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 
 // src: PC_PDB_2019 0x14296d9b0 (verifies a file's signature, ANSI name)
-extern "C" int __cdecl nvVerifyFileSignatureA(const char* pszFileName, void* pSignerInfo)
+extern "C" int __cdecl nvVerifyFileSignatureA(const char* fileName, void* pSignedByNvidia)
 {
     int bResult = 0;
-    wchar_t* pszWideFileName = CreateUnicodeStringFromAscii(pszFileName);
+    wchar_t* unicodeFileName = CreateUnicodeStringFromAscii(fileName);
 
-    if (!pszFileName || pszWideFileName)
+    if (!fileName || unicodeFileName)
     {
-        bResult = nvVerifyFileSignatureW(pszWideFileName, pSignerInfo);
+        bResult = nvVerifyFileSignatureW(unicodeFileName, pSignedByNvidia);
     }
 
-    LocalFree(pszWideFileName);
+    LocalFree(unicodeFileName);
     return bResult;
 }

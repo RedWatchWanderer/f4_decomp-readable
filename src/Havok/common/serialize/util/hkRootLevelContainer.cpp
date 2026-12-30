@@ -34,13 +34,13 @@ void hkRefVariant_set(void* node, void* text, void* context);
 void* hkRefVariant_getClass(void* node);
 void* hkClass_getName(void* value);
 
-NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(NamedVariant* node, void* first, void* text, void* context)
+NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(NamedVariant* node, void* name, void* object, void* klass)
 {
     hkStringPtr_ctor(node);
     hkStringPtr_ctor(&node->unk08);
     node->unk10 = 0;
-    hkStringPtr_operator_assign_char(node, first);
-    hkRefVariant_set(&node->unk10, text, context);
+    hkStringPtr_operator_assign_char(node, name);
+    hkRefVariant_set(&node->unk10, object, klass);
     void* parsed = hkRefVariant_getClass(&node->unk10);
     void* converted = 0;
     if (parsed != 0) {
@@ -428,10 +428,10 @@ struct NamedVariant {
     void set(void* a, void* b, void* c);
 };
 
-void NamedVariant::set(void* a, void* b, void* c)
+void NamedVariant::set(void* name, void* object, void* klass)
 {
-    hkStringPtr_operator_assign_char(this, a);
-    hkRefVariant_set(&unk10, b, c);
+    hkStringPtr_operator_assign_char(this, name);
+    hkRefVariant_set(&unk10, object, klass);
     void* result = hkRefVariant_getClass(&unk10);
     if (result != 0) {
         result = hkClass_getName(hkRefVariant_getClass(&unk10));

@@ -19,7 +19,7 @@ struct AllocatorFunctor {
     void* allocator;
 };
 
-uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* rcx, float* rdx, void* r8) {
+uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* rcx, float* aP0, void* aP1) {
     AllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.allocator = rcx;
@@ -29,14 +29,14 @@ uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
     if (idx != 0xFFFFFFFFu) {
         float tmp[3];
-        tmp[0] = rdx[0];
-        tmp[1] = rdx[1];
-        tmp[2] = rdx[2];
+        tmp[0] = aP0[0];
+        tmp[1] = aP0[1];
+        tmp[2] = aP0[2];
 
         char* base = (*(uint32_t*)rcx & 0x80000000u) ? ((char*)rcx + 8) : *(char**)((char*)rcx + 8);
         char* elem = base + (uint64_t)idx * 0x38;
         if (elem) {
-            BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(elem, tmp, r8);
+            BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(elem, tmp, aP1);
         }
     }
 
@@ -73,12 +73,12 @@ struct SmallElementArray
 	Element38* heapData;   // 08
 };
 
-void SmallElementArray::BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(uint32_t a_index, uint32_t a_count, void* a_first, void* a_second)
+void SmallElementArray::BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-	Element38* element = &data()[a_index];
-	for (uint32_t i = 0; i < a_count; ++i) {
+	Element38* element = &data()[aiStartIndex];
+	for (uint32_t i = 0; i < aiCount; ++i) {
 		if (element)
-			BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(element, a_first, a_second);
+			BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(element, aP0, aP1);
 		++element;
 	}
 }
@@ -226,15 +226,15 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, B
 		unsigned int uType = ((unsigned int (__fastcall*)(BSPathingRequest*))(*(void***)pRequest)[1])(pRequest);
 		if (uType == PathingRequestFlee_GetClassType())
 		{
-			BSTSmartPointer_PathingRequestFlee spReq;
+			BSTSmartPointer_PathingRequestFlee spreq;
 			PathingRequestFlee* pReq = (PathingRequestFlee*)aspRequest->pPtr;
-			spReq.pPtr = pReq;
+			spreq.pPtr = pReq;
 			if (pReq != 0)
 			{
 				_InterlockedIncrement(&pReq->uiRefCount);
 			}
-			bResult = PathBuilderFlee_BuildFleePath(&spReq, aspRetSolution);
-			PathingRequestFlee* pLocal = spReq.pPtr;
+			bResult = PathBuilderFlee_BuildFleePath(&spreq, aspRetSolution);
+			PathingRequestFlee* pLocal = spreq.pPtr;
 			if (pLocal != 0)
 			{
 				if (_InterlockedDecrement(&pLocal->uiRefCount) == 0)

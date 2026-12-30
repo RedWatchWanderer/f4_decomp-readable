@@ -67,26 +67,26 @@ struct NiBlendInterpolator : NiInterpolator {
 };
 
 // src: NiBlendInterpolator RTTI, serializer slot and niftools' blend field names.
-void NiBlendInterpolator::LoadBinary(NiStream& stream)
+void NiBlendInterpolator::LoadBinary(NiStream& kStream)
 {
-    NiInterpolator_LoadBinary(this, stream);
-    stream.input->Read(flags);
+    NiInterpolator_LoadBinary(this, kStream);
+    kStream.input->Read(flags);
     flags &= ~4;
-    stream.input->Read(arraySize);
+    kStream.input->Read(arraySize);
     items = new InterpArrayItem[arraySize];
-    stream.input->Read(weightThreshold);
+    kStream.input->Read(weightThreshold);
     if (!(flags & 1)) {
-        stream.input->Read(interpCount);
-        stream.input->Read(singleIndex);
-        stream.input->Read(highPriority);
-        stream.input->Read(nextHighPriority);
-        stream.input->Read(singleTime);
-        stream.input->Read(highWeightsSum);
-        stream.input->Read(nextHighWeightsSum);
-        stream.input->Read(highEaseSpinner);
+        kStream.input->Read(interpCount);
+        kStream.input->Read(singleIndex);
+        kStream.input->Read(highPriority);
+        kStream.input->Read(nextHighPriority);
+        kStream.input->Read(singleTime);
+        kStream.input->Read(highWeightsSum);
+        kStream.input->Read(nextHighWeightsSum);
+        kStream.input->Read(highEaseSpinner);
         for (uint8_t i = 0; i < arraySize; ++i)
-            NiBlendInterpolator_InterpArrayItem_LoadBinary(&items[i], stream);
-        singleInterpolator = NiStream_ResolveLinkID(&stream);
+            NiBlendInterpolator_InterpArrayItem_LoadBinary(&items[i], kStream);
+        singleInterpolator = NiStream_ResolveLinkID(&kStream);
     }
 }
 }   // namespace ns_NiBlendInterpolator_LoadBinary

@@ -82,17 +82,17 @@ struct TESDialoguePackageData
     uint32_t eTriggerType;
 };
 
-TESDialoguePackageData* TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA(TESDialoguePackageData* self, TESDialoguePackageDataSrc* src)
+TESDialoguePackageData* TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA(TESDialoguePackageData* self, TESDialoguePackageDataSrc* eDialData)
 {
     self->vfptr = (void*)TESDialoguePackageData_vftable;
-    self->fFov = src->unk00;
-    self->bNOHeadtracking = src->unk08;
-    self->ptopic = src->unk04;
-    self->fDistanceStartTalking = src->unk0c;
+    self->fFov = eDialData->unk00;
+    self->bNOHeadtracking = eDialData->unk08;
+    self->ptopic = eDialData->unk04;
+    self->fDistanceStartTalking = eDialData->unk0c;
     self->pTargetLocation = 0;
-    self->bDoNotControlTarget = src->unk09;
-    self->bSayTo = src->unk10;
-    self->eTriggerType = src->unk14;
+    self->bDoNotControlTarget = eDialData->unk09;
+    self->bSayTo = eDialData->unk10;
+    self->eTriggerType = eDialData->unk14;
     return self;
 }
 }   // namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA
@@ -176,9 +176,9 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apArg2)
+void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
 {
-    Object* result = (Object*)(RTDynamicCast(apArg2, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
+    Object* result = (Object*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
     void* value10 = 0;
     if (result != 0)
     {

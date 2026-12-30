@@ -16,10 +16,10 @@ namespace ns_PipboyPerksMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPerksMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPerksMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPerksMenu_lambda_3917b636_operator_call
@@ -31,10 +31,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyPerksMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PipboyPerksMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -180,14 +180,14 @@ public:
 // Virtual slot 2: rebuilds the menu's "PerksList" array from the player's perks.
 void PipboyPerksMenu::UpdateData()
 {
-    Scaleform::GFx::Value perksList;
+    Scaleform::GFx::Value PerkChainArrayObj;
     PlayerCharacter* player = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-    menuObject->GetMember("PerksList", &perksList);
-    if (perksList.IsArray())
+    menuObject->GetMember("PerksList", &PerkChainArrayObj);
+    if (PerkChainArrayObj.IsArray())
     {
-        perksList.ClearElements();
-        Scaleform::Ptr<Scaleform::RefCountImpl> movie(perksList.pObjectInterface->pMovieRoot);
-        PerkEntryBuilder builder = { &movie, &perksList };
+        PerkChainArrayObj.ClearElements();
+        Scaleform::Ptr<Scaleform::RefCountImpl> spMovie(PerkChainArrayObj.pObjectInterface->pMovieRoot);
+        PerkEntryBuilder builder = { &spMovie, &PerkChainArrayObj };
         for (uint32_t i = 0; i < ReadValue28(player->perkList); ++i)
             builder.PipboyPerksMenu_lambda_9e60007a_operator_call(player->perkList->perks[i]);
     }
@@ -199,10 +199,10 @@ namespace ns_PipboyPerksMenu_lambda_9ab6d898_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPerksMenu_lambda_9ab6d898_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPerksMenu_lambda_9ab6d898_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPerksMenu_lambda_9ab6d898_operator_call
@@ -212,10 +212,10 @@ namespace ns_PipboyPerksMenu_lambda_a42429a1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPerksMenu_lambda_a42429a1_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPerksMenu_lambda_a42429a1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPerksMenu_lambda_a42429a1_operator_call
@@ -226,9 +226,9 @@ namespace ns_PipboyPerksMenu_lambda_73022e62_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyPerksMenu_lambda_73022e62_operator_call(void*, void** handle)
+bool PipboyPerksMenu_lambda_73022e62_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyPerksMenu_lambda_73022e62_operator_call
@@ -242,9 +242,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PipboyPerksMenu_lambda_73022e62_helper_func_cdecl(EventSink* sink)
+bool PipboyPerksMenu_lambda_73022e62_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyPerksMenu_lambda_73022e62_helper_func_cdecl
@@ -256,10 +256,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyPerksMenu_lambda_263d3ae9_operator_call(void* context, ManagedObject* const& object)
+bool PipboyPerksMenu_lambda_263d3ae9_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -276,10 +276,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyPerksMenu_lambda_263d3ae9_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyPerksMenu_lambda_263d3ae9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -357,10 +357,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -405,10 +405,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -453,10 +453,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;

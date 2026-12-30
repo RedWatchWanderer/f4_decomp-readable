@@ -117,9 +117,9 @@ public:
 };
 
 // Calls slot 51 of the second argument and returns 0.
-uint32_t BSCombinedNode_lambda_92e46936_operator_call(void* context, Object* object)
+uint32_t BSCombinedNode_lambda_92e46936_operator_call(void* context, Object* apGeometry)
 {
-    object->Run();
+    apGeometry->Run();
     return 0;
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_operator_call
@@ -183,9 +183,9 @@ public:
 };
 
 // Calls slot 51 and returns 0.
-uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(BSGeometry* object)
+uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(BSGeometry* apGeometry)
 {
-    object->Run();
+    apGeometry->Run();
     return 0;
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl
@@ -249,9 +249,9 @@ public:
 };
 
 // Calls slot 51 of the second argument and returns 0.
-uint32_t BSCombinedNode_lambda_47e35658_operator_call(void* context, Object* object)
+uint32_t BSCombinedNode_lambda_47e35658_operator_call(void* context, Object* apGeometry)
 {
-    object->Run();
+    apGeometry->Run();
     return 0;
 }
 }   // namespace ns_BSCombinedNode_lambda_47e35658_operator_call
@@ -325,9 +325,9 @@ public:
 };
 
 // Calls slot 51 of the second argument and returns 0.
-uint32_t BSCombinedNode_lambda_aa06b2d0_operator_call(void* context, Object* object)
+uint32_t BSCombinedNode_lambda_aa06b2d0_operator_call(void* context, Object* apGeometry)
 {
-    object->Run();
+    apGeometry->Run();
     return 0;
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call
@@ -391,9 +391,9 @@ public:
 };
 
 // Calls slot 51 and returns 0.
-uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(BSGeometry* object)
+uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(BSGeometry* apGeometry)
 {
-    object->Run();
+    apGeometry->Run();
     return 0;
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl
@@ -482,19 +482,19 @@ struct Functor {
 
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x1428a2650
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        BSGeom* geom = obj->IsGeometry();
+    if (apAVObject) {
+        BSGeom* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = fn(geom);
+            res = visitor(geom);
         } else {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
-                    res = Traverse(child, fn);
+                    res = Traverse(child, visitor);
                 }
             }
         }
@@ -587,19 +587,19 @@ struct Functor {
 
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x1428a2710
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        BSGeom* geom = obj->IsGeometry();
+    if (apAVObject) {
+        BSGeom* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = fn(geom);
+            res = visitor(geom);
         } else {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
-                    res = Traverse(child, fn);
+                    res = Traverse(child, visitor);
                 }
             }
         }
@@ -692,19 +692,19 @@ struct Functor {
 
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x1428a27d0
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        BSGeom* geom = obj->IsGeometry();
+    if (apAVObject) {
+        BSGeom* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = fn(geom);
+            res = visitor(geom);
         } else {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
-                    res = Traverse(child, fn);
+                    res = Traverse(child, visitor);
                 }
             }
         }

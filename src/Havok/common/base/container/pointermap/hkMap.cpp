@@ -508,10 +508,10 @@ struct IndexPool
     uint32_t unk0c;
 };
 
-void hkMapBase_init_uint64(IndexPool* pool, FreeEntry* entries, uint32_t byteCount)
+void hkMapBase_init_uint64(IndexPool* pool, FreeEntry* ptr, uint32_t sizeInBytes)
 {
-    pool->entries = entries;
-    int count = (int)(byteCount >> 4);
+    pool->entries = ptr;
+    int count = (int)(sizeInBytes >> 4);
     pool->unk08 = 0x80000000;
     pool->unk0c = count - 1;
     for (int i = 0; i < count; ++i)
@@ -771,9 +771,9 @@ protected:
     hkResult resizeTable(hkMemoryAllocator& allocator, int capacity);
 };
 
-void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count)
+void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& alloc, int numElements)
 {
-    int doubled = count + count;
+    int doubled = numElements + numElements;
     int capacity = 8;
     if (doubled > capacity)
     {
@@ -782,7 +782,7 @@ void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint
             capacity += capacity;
         } while (capacity < doubled);
     }
-    object->resizeTable(allocator, capacity);
+    object->resizeTable(alloc, capacity);
 }
 }   // namespace ns_hkMapBase_reserve_uint64
 
@@ -892,22 +892,22 @@ struct Map {
 extern int* hkMapBase_resizeTable_uint64(Map* map, int* local, void* key, int32_t newSize);
 extern int hkMapBase_insert_uint64(Map* map, void* key, void* arg3, void* arg4);
 
-int hkMapBase_tryInsert_uint64(Map* map, void* key, void* arg3, void* val, int* out)
+int hkMapBase_tryInsert_uint64(Map* map, void* alloc, void* key, void* val, int* res)
 {
     int32_t capacity = (map->bucketCount & 0x7fffffff) * 2;
     int32_t count = map->itemCount;
     if (capacity > count)
     {
         int local;
-        int value = *hkMapBase_resizeTable_uint64(map, &local, key, count * 2 + 2);
-        *out = value;
+        int value = *hkMapBase_resizeTable_uint64(map, &local, alloc, count * 2 + 2);
+        *res = value;
         if (value != 0)
             return 0;
     }
     else
     {
-        *out = 0;
+        *res = 0;
     }
-    return hkMapBase_insert_uint64(map, key, arg3, val);
+    return hkMapBase_insert_uint64(map, alloc, key, val);
 }
 }   // namespace ns_hkMapBase_tryInsert_uint64

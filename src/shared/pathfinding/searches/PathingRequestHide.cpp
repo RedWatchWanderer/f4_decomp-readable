@@ -113,12 +113,12 @@ public:
     uint32_t extra;                             // 0x170
 };
 
-PathingRequestHide::PathingRequestHide(const PathingRequestHide& other)
-    : PathingRequestBase_PathingRequest_ctor_2(other)
+PathingRequestHide::PathingRequestHide(const PathingRequestHide& aRequest)
+    : PathingRequestBase_PathingRequest_ctor_2(aRequest)
 {
-    BSPathingLocation_operator_assign(&location, other.location);
+    BSPathingLocation_operator_assign(&location, aRequest.location);
     uint32_t* p = &extra;
-    *p = other.extra;
+    *p = aRequest.extra;
     flags |= 2;
 }
 }   // namespace ns_PathingRequestHide_ctor_2
@@ -165,12 +165,12 @@ struct Arg1
 void BSPathingRequest_CopyTo();
 void BSPathingLocation_operator_assign(void*, void*);
 
-void PathingRequestHide_CopyTo(PathingRequestHide* apThis, Arg1* apArg1)
+void PathingRequestHide_CopyTo(PathingRequestHide* apThis, Arg1* apDest)
 {
 	BSPathingRequest_CopyTo();
-	BSPathingLocation_operator_assign(&apArg1->k140, &apThis->k140);
+	BSPathingLocation_operator_assign(&apDest->k140, &apThis->k140);
 	unsigned int u1702 = apThis->fMinHideDistance;
-	apArg1->u170 = u1702;
+	apDest->u170 = u1702;
 }
 }   // namespace ns_PathingRequestHide_CopyTo
 
@@ -232,11 +232,11 @@ public:
 void PathingRequest_Write();
 void BSPathingLocation_Write(void*, BSPathingStreamWrite*);
 
-void PathingRequestHide_Write(PathingRequestHide* apThis, BSPathingStreamWrite* apArg1)
+void PathingRequestHide_Write(PathingRequestHide* apThis, BSPathingStreamWrite* arStream)
 {
 	PathingRequest_Write();
-	BSPathingLocation_Write(&apThis->ThreatLocation, apArg1);
-	apArg1->V1(apThis->fMinHideDistance);
+	BSPathingLocation_Write(&apThis->ThreatLocation, arStream);
+	arStream->V1(apThis->fMinHideDistance);
 }
 }   // namespace ns_PathingRequestHide_Write
 
@@ -269,11 +269,11 @@ public:
 void PathingRequest_Read();
 void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead& apArg1)
+void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead& arStream)
 {
 	PathingRequest_Read();
-	BSPathingLocation_Read(&apThis->ThreatLocation, &apArg1);
-	apArg1.V1(&apThis->k170);
+	BSPathingLocation_Read(&apThis->ThreatLocation, &arStream);
+	arStream.V1(&apThis->k170);
 }
 }   // namespace ns_PathingRequestHide_Read
 
@@ -301,11 +301,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestHide(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestHide(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PathingRequestHide;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_PathingRequestHide;
     return this;
 }
@@ -384,19 +384,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestHide;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestHide;

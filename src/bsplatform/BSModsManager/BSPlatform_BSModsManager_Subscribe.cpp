@@ -75,12 +75,12 @@ public:
 
 // Dispatches Subscribe synchronously via SubscribeAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257f220
-BNetResult BSModsManager::Subscribe(const char* apId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::Subscribe(const char* apContentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = SubscribeAsync(apId, std::bind(&BSModsManager::SubscribeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = SubscribeAsync(apContentId, std::bind(&BSModsManager::SubscribeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

@@ -33,10 +33,10 @@ namespace ns_TextureManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TextureManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool TextureManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TextureManager_lambda_3917b636_operator_call
@@ -48,10 +48,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TextureManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TextureManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -777,9 +777,9 @@ bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arPr
 namespace ns_TextureManager_lambda_16a078ab_operator_call {
 void ResetToggle(void*, void*);
 
-int TextureManager_lambda_16a078ab_operator_call(void* apArg1, void* apArg2)
+int TextureManager_lambda_16a078ab_operator_call(void* apArg1, void* apChild)
 {
-    ResetToggle(apArg2, apArg2);
+    ResetToggle(apChild, apChild);
     return 1;
 }
 }   // namespace ns_TextureManager_lambda_16a078ab_operator_call
@@ -1118,10 +1118,10 @@ namespace ns_TextureManager_lambda_3a5b564d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TextureManager_lambda_3a5b564d_operator_call(unsigned int* apValue, void** appObject)
+bool TextureManager_lambda_3a5b564d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TextureManager_lambda_3a5b564d_operator_call
@@ -1131,10 +1131,10 @@ namespace ns_TextureManager_lambda_68269666_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TextureManager_lambda_68269666_operator_call(unsigned int* apValue, void** appObject)
+bool TextureManager_lambda_68269666_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TextureManager_lambda_68269666_operator_call
@@ -1145,9 +1145,9 @@ namespace ns_TextureManager_lambda_a0ba410c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TextureManager_lambda_a0ba410c_operator_call(void*, void** handle)
+bool TextureManager_lambda_a0ba410c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TextureManager_lambda_a0ba410c_operator_call
@@ -1157,9 +1157,9 @@ namespace ns_TextureManager_lambda_a0ba410c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool TextureManager_lambda_a0ba410c_helper_func_cdecl(void* apArg)
+bool TextureManager_lambda_a0ba410c_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_TextureManager_lambda_a0ba410c_helper_func_cdecl
@@ -1177,10 +1177,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool TextureManager_lambda_ee346209_operator_call(void* context, Entry** item)
+bool TextureManager_lambda_ee346209_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1198,10 +1198,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TextureManager_lambda_ee346209_helper_func_cdecl(ManagedObject* const& object)
+bool TextureManager_lambda_ee346209_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1235,11 +1235,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSResource_CacheEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSResource_CacheEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1264,13 +1264,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_ProcessObjectsDecals(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_ProcessObjectsDecals(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = ProcessObjectsDecals_Run_DoDecal_operator_call(context, *it);
+        result = ProcessObjectsDecals_Run_DoDecal_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -1290,16 +1290,16 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, void** param)
+extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, void** aFunctor)
 {
     uint32_t result = 1;
     uint32_t i = 0;
     while (i < self->m_kChildren_m_usSize) {
         void* ptr = self->m_kChildren_m_pBase[i];
         if (ptr != nullptr) {
-            int32_t val = ProcessObjects_UpdateRec(param[1], ptr);
-            *(int32_t*)param[0] = val;
-            result = (*(int32_t*)param[0] == 0) ? 1 : 0;
+            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], ptr);
+            *(int32_t*)aFunctor[0] = val;
+            result = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
         }
         ++i;
         if (result == 1) {
@@ -1357,16 +1357,16 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, void** param)
+extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, void** aFunctor)
 {
     uint32_t result = 1;
     uint32_t i = 0;
     while (i < self->m_kChildren_m_usSize) {
         void* ptr = self->m_kChildren_m_pBase[i];
         if (ptr != nullptr) {
-            int32_t val = ProcessObjects_UpdateRec(param[1], ptr);
-            *(int32_t*)param[0] = val;
-            result = (*(int32_t*)param[0] == 0) ? 1 : 0;
+            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], ptr);
+            *(int32_t*)aFunctor[0] = val;
+            result = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
         }
         ++i;
         if (result == 1) {
@@ -1504,11 +1504,11 @@ struct BSTEventSinkBSResource_CacheEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& array, BSTEventSinkBSResource_CacheEvent*& key, BSTEventSinkBSResource_CacheEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& arArray, BSTEventSinkBSResource_CacheEvent*& arValue, BSTEventSinkBSResource_CacheEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSResource_CacheEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSResource_CacheEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1526,11 +1526,11 @@ struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& array, BSTEventSinkBSResource_CacheEvent*& key)
+bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& arArray, BSTEventSinkBSResource_CacheEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSResource_CacheEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSResource_CacheEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2340,14 +2340,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2613,9 +2613,9 @@ struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSResource_CacheEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_CacheEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_CacheEvent
 
@@ -2775,15 +2775,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2791,14 +2791,14 @@ void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2806,11 +2806,11 @@ void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -2819,18 +2819,18 @@ void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, v
 
 // @f4 0x140d6c440
 namespace ns_BSTArray_RemoveFast_CacheEvent {
-void BSTArray_RemoveFast_CacheEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_CacheEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_CacheEvent
 
@@ -3511,9 +3511,9 @@ extern unsigned char TextureUpdateStage_uiTextureBatchTagValue[];
 
 void BSTextureStreamer_TryAddToBatch(void*, void*, void*, void*, uint32_t);
 
-void TextureUpdateStage_TryAddToBatch(NiTexture* object, uint32_t value)
+void TextureUpdateStage_TryAddToBatch(NiTexture* apTexture, uint32_t aDegradeLevel)
 {
-    BSTextureStreamer_TryAddToBatch(TextureUpdateStage_pCurTextureBatch, object, TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, value);
+    BSTextureStreamer_TryAddToBatch(TextureUpdateStage_pCurTextureBatch, apTexture, TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, aDegradeLevel);
 }
 }   // namespace ns_TextureUpdateStage_TryAddToBatch
 
@@ -3592,25 +3592,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_CacheEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

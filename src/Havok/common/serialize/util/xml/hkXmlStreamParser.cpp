@@ -272,7 +272,7 @@ class hkXmlStreamParser : public hkReferencedObject
 };
 
 // src: PC_PDB_2019 0x141942020
-hkResult hkXmlStreamParser::getValue(const char* key, hkSubString& value) const
+hkResult hkXmlStreamParser::getValue(const char* key, hkSubString& valueOut) const
 {
 	int index = m_attribMap.getWithDefault(key, -1);
 	if (index < 0)
@@ -280,7 +280,7 @@ hkResult hkXmlStreamParser::getValue(const char* key, hkSubString& value) const
 		return HK_FAILURE;
 	}
 	const SubString& sub = m_lexemes[index];
-	value = m_lex.getLexeme(sub.m_start, sub.m_end);
+	valueOut = m_lex.getLexeme(sub.m_start, sub.m_end);
 	return HK_SUCCESS;
 }
 }   // namespace ns_hkXmlStreamParser_getValue
@@ -355,19 +355,19 @@ struct ParseResult
 ParseResult* hkXmlStreamParser_getValue(void* reader, void* scratch, void* context, StringSpan* span);
 void hkXmlStreamParser_parseReal(ParseResult* result, StringSpan* span, void* arg4);
 
-ParseResult* hkXmlStreamParser_getRealAttribute(void* reader, ParseResult* result, void* context, void* arg4)
+ParseResult* hkXmlStreamParser_getRealAttribute(void* reader, ParseResult* result, void* key, void* value)
 {
     void* scratch;
-    StringSpan span;
-    span.begin = 0;
-    span.end = 0;
+    StringSpan subString;
+    subString.begin = 0;
+    subString.end = 0;
 
-    ParseResult* parsed = hkXmlStreamParser_getValue(reader, &scratch, context, &span);
-    if (parsed->status == 0 && *span.begin == '"' && span.end[-1] == '"')
+    ParseResult* parsed = hkXmlStreamParser_getValue(reader, &scratch, key, &subString);
+    if (parsed->status == 0 && *subString.begin == '"' && subString.end[-1] == '"')
     {
-        ++span.begin;
-        --span.end;
-        hkXmlStreamParser_parseReal(result, &span, arg4);
+        ++subString.begin;
+        --subString.end;
+        hkXmlStreamParser_parseReal(result, &subString, value);
         return result;
     }
     result->status = 1;

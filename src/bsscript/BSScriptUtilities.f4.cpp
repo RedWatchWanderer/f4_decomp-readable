@@ -708,12 +708,12 @@ inline const VDescEntry_& NativeFunctionStub::VDescTable_::GetEntry(unsigned int
 }
 
 // src: PC_PDB_2019 0x142710470
-bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& asName) const
+bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
     const bool bValid = auiIndex < kDescTable.uiTotalEntries;
     if (bValid)
     {
-        asName = kDescTable.GetEntry(auiIndex).kName;
+        arsVariableName = kDescTable.GetEntry(auiIndex).kName;
     }
     else
     {
@@ -723,7 +723,7 @@ bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
             new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        asName = BSFixedString_QEmptyString_empty;
+        arsVariableName = BSFixedString_QEmptyString_empty;
     }
     return bValid;
 }
@@ -1354,7 +1354,7 @@ struct ScatterTable
     void BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor functor, bool freeMemory);
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor functor, bool freeMemory)
+void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor aFunctor, bool abFreeMemory)
 {
     ScatterEntry* entry = table;
     if (entry)
@@ -1367,7 +1367,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor f
                 --remaining;
                 if (entry->next)
                 {
-                    functor(entry->key, entry->value);
+                    aFunctor(entry->key, entry->value);
                     SaveTypeInfo* value = entry->value;
                     entry->next = 0;
                     if (value && _InterlockedDecrement(&value->refCount) == 0)
@@ -1381,7 +1381,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor f
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeMemory)
+        if (abFreeMemory)
         {
             heap->Deallocate(table);
             size = 0;
@@ -2656,7 +2656,7 @@ extern const char str_Unable_to_get_type_s_referenced_by_the_s_2[];   // the mes
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -2665,7 +2665,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Unable_to_get_type_s_referenced_by_the_s_2, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg
 
@@ -2729,7 +2729,7 @@ extern const char str_Unable_to_get_type_s_referenced_by_the_s[];   // the messa
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -2738,6 +2738,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Unable_to_get_type_s_referenced_by_the_s, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg

@@ -60,9 +60,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkcdPlanarSolidNodeStorage(Object* apArg1)
+void cleanupLoadedObjecthkcdPlanarSolidNodeStorage(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarSolidNodeStorage
 
@@ -105,9 +105,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkcdPlanarSolid(Object* apArg1)
+void cleanupLoadedObjecthkcdPlanarSolid(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarSolid
 
@@ -128,9 +128,9 @@ void hkcdPlanarSolid_ctor(Geometry* self, hkFinishLoadedObjectFlag flag);
 void* getVtablehkcdPlanarSolid()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    Geometry obj;
-    hkcdPlanarSolid_ctor(&obj, flag);
-    return obj.vtable;
+    Geometry u;
+    hkcdPlanarSolid_ctor(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkcdPlanarSolid
 
@@ -240,14 +240,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdPlanarSolid_NodeStorage_operator_delete(GameObject* object, uint64_t index)
+void hkcdPlanarSolid_NodeStorage_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkcdPlanarSolid_NodeStorage_operator_delete
 

@@ -173,8 +173,8 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathFromNavMeshSearchGoal(
       ScopedPathingLocation exitLoc;
       if (FindExitPoint(&node, &next, exitLoc)) {
         BSPathingLocation_operator_assign(&node.Location, exitLoc);
-        BSPathingLocation copy;
-        BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&copy, exitLoc));
+        BSPathingLocation retPathLoc;
+        BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&retPathLoc, exitLoc));
         return Success;
       }
     }
@@ -186,8 +186,8 @@ resolveGoal:
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&node.Location, filter))
       return Failure;
     if (BSPathingLocation_HasNavMeshData(&node.Location)) {
-      BSPathingLocation copy;
-      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&copy, node.Location));
+      BSPathingLocation retPathLoc;
+      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&retPathLoc, node.Location));
     } else {
       IPathBuilderTracker_Warning(&tracker(), str_Goal_location_is_not_on_the_navmesh);
       return AppendGoalFromEdges(node, aRetPath, aRetEdges);

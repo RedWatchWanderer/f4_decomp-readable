@@ -99,10 +99,10 @@ const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
         area = WorldCameraMode::DetermineMapWorld();
     }
     if (area) {
-        NiPoint3 position = { x, y, 0.0f };
+        NiPoint3 markerMapCoord = { x, y, 0.0f };
         if (!localMap && !(static_cast<TESWorldSpace*>(area)->worldFlags & TESWorldSpace::kNoMapCoordinateAdjustment))
-            static_cast<TESWorldSpace*>(area)->AdjustMapMarkerCoord(position, true);
-        pPlayer_2->SetPlayerMapMarker(position, area);
+            static_cast<TESWorldSpace*>(area)->AdjustMapMarkerCoord(markerMapCoord, true);
+        pPlayer_2->SetPlayerMapMarker(markerMapCoord, area);
     }
     void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PipboyCommandResult), 0, false);
     return storage ? new (storage) PipboyCommandResult(commandID, true, false) : nullptr;

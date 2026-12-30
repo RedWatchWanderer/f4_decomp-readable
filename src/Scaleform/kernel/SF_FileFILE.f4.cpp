@@ -111,8 +111,8 @@ public:
 };
 
 // src: reasoned; initializes the file object, copies the path, then opens the stream.
-FILEFile::FILEFile(const char* path, int flags, int)
-    : RefCountImplCore(Scaleform_FILEFile_vftable), fileName(path)
+FILEFile::FILEFile(const char* pfileName, int flags, int)
+    : RefCountImplCore(Scaleform_FILEFile_vftable), fileName(pfileName)
 {
     openFlags = flags;
     init();

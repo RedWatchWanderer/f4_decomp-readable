@@ -19,9 +19,9 @@ namespace ns_BSMusicEvent_ProcessEvent {
 extern unsigned char MESource[];
 void* BSTEventSource_BSMusicEvent_Notify(void*, void*);
 
-void* BSMusicEvent_ProcessEvent(char* rcx)
+void* BSMusicEvent_ProcessEvent(char* arEvt)
 {
-    return BSTEventSource_BSMusicEvent_Notify(MESource, rcx);
+    return BSTEventSource_BSMusicEvent_Notify(MESource, arEvt);
 }
 }   // namespace ns_BSMusicEvent_ProcessEvent
 
@@ -145,11 +145,11 @@ struct BSTEventSinkBSMusicEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkBSMusicEventPtrArray& array, BSTEventSinkBSMusicEvent*& key)
+uint32_t Find(BSTEventSinkBSMusicEventPtrArray& arArray, BSTEventSinkBSMusicEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSMusicEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSMusicEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -165,7 +165,7 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, void** key)
+extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, void** arFunctor)
 {
     uint32_t count = self->size;
     uint32_t idx = 0xFFFFFFFF;
@@ -177,7 +177,7 @@ extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, void** key)
                 break;
             }
             void** items = self->data;
-            void** k = static_cast<void**>(*key);
+            void** k = static_cast<void**>(*arFunctor);
             void* item = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(items) + off);
             if (*k == item) {
                 idx = i;
@@ -234,7 +234,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** key, void** out)
+extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** arFunctor, void** arElement)
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -247,7 +247,7 @@ extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** key, void** out)
             }
             void** data = self->data;
             void* val = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + off);
-            if (*reinterpret_cast<void**>(*key) == val) {
+            if (*reinterpret_cast<void**>(*arFunctor) == val) {
                 idx = i;
             }
             ++i;
@@ -257,7 +257,7 @@ extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** key, void** out)
     bool found = idx != 0xFFFFFFFF;
     if (found) {
         void** data = self->data;
-        *out = data[idx];
+        *arElement = data[idx];
     }
     return found;
 }
@@ -298,11 +298,11 @@ struct BSTEventSinkBSMusicEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSMusicEventPtrArray& array, BSTEventSinkBSMusicEvent*& key, BSTEventSinkBSMusicEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSMusicEventPtrArray& arArray, BSTEventSinkBSMusicEvent*& arValue, BSTEventSinkBSMusicEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSMusicEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSMusicEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -320,11 +320,11 @@ struct BSTEventSinkBSMusicEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSMusicEventPtrArray& array, BSTEventSinkBSMusicEvent*& key)
+bool IsInArray(BSTEventSinkBSMusicEventPtrArray& arArray, BSTEventSinkBSMusicEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSMusicEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSMusicEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -437,12 +437,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor
@@ -461,12 +461,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTBinaryHeap_ctor_BSIMusicType(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTBinaryHeap_ctor_BSIMusicType(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTBinaryHeap_ctor_BSIMusicType
@@ -571,12 +571,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTPriorityQueue_ctor_BSIMusicType(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTPriorityQueue_ctor_BSIMusicType(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTPriorityQueue_ctor_BSIMusicType
@@ -888,12 +888,12 @@ struct BSTEventSinkBSMusicEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSMusicEventPtrArray::Add(BSTEventSinkBSMusicEvent* const& item)
+uint32_t BSTEventSinkBSMusicEventPtrArray::Add(BSTEventSinkBSMusicEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSMusicEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSMusicEvent**>(data)[index]) BSTEventSinkBSMusicEvent*(item);
+        new (&static_cast<BSTEventSinkBSMusicEvent**>(data)[index]) BSTEventSinkBSMusicEvent*(aValue);
     }
     return index;
 }
@@ -909,12 +909,12 @@ struct BSIMusicTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSIMusicTypePtrArray::Add(BSIMusicType* const& item)
+uint32_t BSIMusicTypePtrArray::Add(BSIMusicType* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSIMusicType*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSIMusicType**>(data)[index]) BSIMusicType*(item);
+        new (&static_cast<BSIMusicType**>(data)[index]) BSIMusicType*(aValue);
     }
     return index;
 }
@@ -966,10 +966,10 @@ struct BSTEventSinkBSMusicEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSMusicEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSMusicEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -987,10 +987,10 @@ struct BSIMusicTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSIMusicTypePtrArray::Clear(bool freeMemory)
+void BSIMusicTypePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1006,10 +1006,10 @@ struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTPriorityQueue_Clear_BSIMusicType(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTPriorityQueue_Clear_BSIMusicType(BGSKeywordPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -1085,9 +1085,9 @@ struct Object {
     uint64_t* BSTArray_BSIMusicType_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_BSIMusicType_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_BSIMusicType_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_GetAt
 
@@ -1104,10 +1104,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSIMusicType_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSIMusicType_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_InitialReserve
 
@@ -1175,9 +1175,9 @@ struct BSTEventSinkBSMusicEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSMusicEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSMusicEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSMusicEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSMusicEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -1359,7 +1359,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1373,7 +1373,7 @@ void Unknown::BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1406,11 +1406,11 @@ struct HandlerList {
 };
 
 // Appends handler and notifies.
-bool HandlerList::BSTBinaryHeap_PushImpl_BSIMusicType(Handler* const* handler) {
+bool HandlerList::BSTBinaryHeap_PushImpl_BSIMusicType(Handler* const* arElement) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(Handler*));
     if (index != 0xffffffff) {
-        new (&static_cast<Handler**>(allocator.data)[index]) Handler*(*handler);
+        new (&static_cast<Handler**>(allocator.data)[index]) Handler*(*arElement);
     }
     bool added = index != 0xffffffff;
     if (added) {
@@ -1489,24 +1489,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -1517,18 +1517,18 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 
 // @f4 0x142488a80
 namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -1619,15 +1619,15 @@ struct EventSinkLists
 void BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSMusicEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSMusicEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1635,18 +1635,18 @@ void BSTEventSource_BSMusicEvent_UnregisterSink(EventSinkLists* source, void* si
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

@@ -257,9 +257,9 @@ extern float BSPrecisionTimer_fFrequencyMS;
 
 void* BSPrecisionTimer_GetTimer();
 
-void BSSystemMonitor_StartTimer(int index)
+void BSSystemMonitor_StartTimer(int aeTimerC)
 {
-    TimerSlot* slot = &TimerAS[index];
+    TimerSlot* slot = &TimerAS[aeTimerC];
     uint32_t previous = slot->unk10;
     slot->unk10 = 0;
     slot->unk14 = previous;
@@ -312,10 +312,10 @@ extern float BSPrecisionTimer_fFrequencyMSRecip;
 int64_t BSPrecisionTimer_GetTimer();
 
 // Adds the time since timer index started (in seconds, scale at 0x143845854) to its total.
-void BSSystemMonitor_PauseTimer(int index)
+void BSSystemMonitor_PauseTimer(int aeTimerC)
 {
     Timer* timers = TimerAS;
-    timers[index].total += static_cast<float>(BSPrecisionTimer_GetTimer() - timers[index].start) * BSPrecisionTimer_fFrequencyMSRecip;
+    timers[aeTimerC].total += static_cast<float>(BSPrecisionTimer_GetTimer() - timers[aeTimerC].start) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSSystemMonitor_PauseTimer
 
@@ -333,9 +333,9 @@ extern float BSPrecisionTimer_fFrequencyMS;
 int64_t BSPrecisionTimer_GetTimer();
 
 // src: reasoned name from taking a performance-counter sample and resetting elapsed time.
-void StartIndexedPerformanceTimer(int index)
+void StartIndexedPerformanceTimer(int aeTimerC)
 {
-    PerformanceTimerRecord& timer = TimerAS[index];
+    PerformanceTimerRecord& timer = TimerAS[aeTimerC];
     timer.counterStart = BSPrecisionTimer_GetTimer();
     timer.elapsed = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * 0.0f);
 }
@@ -509,9 +509,9 @@ struct BSSystemMonitor {
 };
 // src: BSSystemMonitor::MemOpsThread calls this routine on its monitor.
 void BSSystemMonitor::DoMemOpsThreadProc() {
-  ScratchBuffer storage;
-  MemoryManager_AutoScrapBuffer_ctor_uint64(&storage, sizeof(MemoryOperationPacket), 8);
-  MemoryOperationPacket *packet = new (storage.data) MemoryOperationPacket;
+  ScratchBuffer msgBuffer;
+  MemoryManager_AutoScrapBuffer_ctor_uint64(&msgBuffer, sizeof(MemoryOperationPacket), 8);
+  MemoryOperationPacket *packet = new (msgBuffer.data) MemoryOperationPacket;
   while (running) {
     WaitForSingleObjectEx(available, timedWait ? 1000 : ~0ul,
                           false);
@@ -536,7 +536,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
       new (packet) MemoryOperationPacket;
     }
   }
-  MemoryManager_AutoScrapBuffer_dtor(&storage);
+  MemoryManager_AutoScrapBuffer_dtor(&msgBuffer);
 }
 }   // namespace ns_BSSystemMonitor_DoMemOpsThreadProc
 
@@ -628,9 +628,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSSystemMonitor_lambda_ca053472_operator_call(HandleOwner* owner, void** handle)
+bool BSSystemMonitor_lambda_ca053472_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -644,10 +644,10 @@ namespace ns_BSSystemMonitor_lambda_5dfa2f82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSSystemMonitor_lambda_5dfa2f82_operator_call(unsigned int* apValue, void** appObject)
+bool BSSystemMonitor_lambda_5dfa2f82_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSSystemMonitor_lambda_5dfa2f82_operator_call
@@ -658,9 +658,9 @@ namespace ns_BSSystemMonitor_lambda_38293202_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSSystemMonitor_lambda_38293202_operator_call(void*, void** handle)
+bool BSSystemMonitor_lambda_38293202_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSSystemMonitor_lambda_38293202_operator_call
@@ -670,9 +670,9 @@ namespace ns_BSSystemMonitor_lambda_38293202_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSSystemMonitor_lambda_38293202_helper_func_cdecl(void* apArg)
+bool BSSystemMonitor_lambda_38293202_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSSystemMonitor_lambda_38293202_helper_func_cdecl
@@ -684,10 +684,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSSystemMonitor_lambda_87249459_operator_call(void* context, ManagedObject* const& object)
+bool BSSystemMonitor_lambda_87249459_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -704,10 +704,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSSystemMonitor_lambda_87249459_helper_func_cdecl(ManagedObject* const& object)
+bool BSSystemMonitor_lambda_87249459_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -722,10 +722,10 @@ namespace ns_BSSystemMonitor_lambda_363cf12c_operator_call {
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* apA, void* apB);
 void SendModelInfoFunctor_operator_call(void* apA, void* apB, void* apC);
 
-void BSSystemMonitor_lambda_363cf12c_operator_call(void** apThis, void* apA, void* apB)
+void BSSystemMonitor_lambda_363cf12c_operator_call(void** apThis, void* aKey, void* apEntry)
 {
-	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apThis[1], apB);
-	SendModelInfoFunctor_operator_call(apThis[0], apA, apThis[1]);
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apThis[1], apEntry);
+	SendModelInfoFunctor_operator_call(apThis[0], aKey, apThis[1]);
 }
 }   // namespace ns_BSSystemMonitor_lambda_363cf12c_operator_call
 
@@ -784,19 +784,19 @@ struct HolderB
     void Release(Entry *apEntry);
 };
 
-void HolderB::Release(Entry *apEntry)
+void HolderB::Release(Entry *aFunctor)
 {
-    Entry *found = 0;
+    Entry *h = 0;
 
     Query query;
-    query.m_pEntry = apEntry;
-    query.m_ppOut  = &found;
+    query.m_pEntry = aFunctor;
+    query.m_ppOut  = &h;
 
     BSResource_REntryCache_ForEach_lambda_363cf12c(&m_lock, &query);
 
-    if (found)
+    if (h)
     {
-        Entry *entry = found;
+        Entry *entry = h;
         EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
@@ -828,11 +828,11 @@ struct BSTEventSinkBSSysMonFrameCapturedEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find(BSTEventSinkBSSysMonFrameCapturedPtrArray& array, BSTEventSinkBSSysMonFrameCaptured*& key, uint32_t start, BSTEventSinkBSSysMonFrameCapturedEqualFunctor& equal)
+uint32_t Find(BSTEventSinkBSSysMonFrameCapturedPtrArray& arArray, BSTEventSinkBSSysMonFrameCaptured*& arValue, uint32_t aiStartIndex, BSTEventSinkBSSysMonFrameCapturedEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSSysMonFrameCaptured**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSSysMonFrameCaptured**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -850,11 +850,11 @@ struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkBSSysMonFrameCapturedPtrArray& array, BSTEventSinkBSSysMonFrameCaptured*& key)
+uint32_t Find(BSTEventSinkBSSysMonFrameCapturedPtrArray& arArray, BSTEventSinkBSSysMonFrameCaptured*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSSysMonFrameCaptured**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSSysMonFrameCaptured**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1035,7 +1035,7 @@ uint32_t SendModelInfoFunctor_operator_call(void* target, StatefulObject* object
 extern StatefulObject BSResource_REntryCache_deadbeef_NiNode;
 
 // src: reasoned name (acquires a reference on each loaded element via its state/refcount word, then hands it to the visitor pair until one returns non-1)
-void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* context)
+void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
     for (uint32_t i = 0; i < objects->size; ++i) {
@@ -1044,8 +1044,8 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* co
         StatefulObject* object = objects->data[i];
         if (object && object != &BSResource_REntryCache_deadbeef_NiNode && TryAcquire(object)) {
             StatefulObject* current = objects->data[i];
-            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(context->extra, current);
-            result = SendModelInfoFunctor_operator_call(context->target, current, context->extra);
+            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->extra, current);
+            result = SendModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
     }
 }
@@ -1066,11 +1066,11 @@ struct BSTEventSinkBSSysMonFrameCapturedEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSSysMonFrameCapturedPtrArray& array, BSTEventSinkBSSysMonFrameCaptured*& key, BSTEventSinkBSSysMonFrameCapturedEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSSysMonFrameCapturedPtrArray& arArray, BSTEventSinkBSSysMonFrameCaptured*& arValue, BSTEventSinkBSSysMonFrameCapturedEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSSysMonFrameCaptured**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSSysMonFrameCaptured**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1100,9 +1100,9 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // True when the pointer is in the array.
-bool PointerArray::IsInArray_BSSysMonFrameCaptured(void* const& item)
+bool PointerArray::IsInArray_BSSysMonFrameCaptured(void* const& arValue)
 {
-    return Find(item) != 0xffffffff;
+    return Find(arValue) != 0xffffffff;
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSSysMonFrameCaptured
 
@@ -1761,17 +1761,17 @@ struct NamedRecord {
     int32_t e;
 };
 
-NamedRecord* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign(NamedRecord* dst, const NamedRecord* src) {
-    strcpy_s(dst->name, sizeof(dst->name), src->name);
-    dst->tag = src->tag;
-    uint64_t id = ((uint64_t)src->idHigh << 32) | src->idLow;
+NamedRecord* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign(NamedRecord* dst, const NamedRecord* arOther) {
+    strcpy_s(dst->name, sizeof(dst->name), arOther->name);
+    dst->tag = arOther->tag;
+    uint64_t id = ((uint64_t)arOther->idHigh << 32) | arOther->idLow;
     dst->idLow = (uint32_t)id;
     dst->idHigh = (uint32_t)(id >> 32);
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
-    dst->e = src->e;
+    dst->a = arOther->a;
+    dst->b = arOther->b;
+    dst->c = arOther->c;
+    dst->d = arOther->d;
+    dst->e = arOther->e;
     return dst;
 }
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign
@@ -2041,12 +2041,12 @@ struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::Add(BSTEventSinkBSSysMonFrameCaptured* const& item)
+uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::Add(BSTEventSinkBSSysMonFrameCaptured* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSSysMonFrameCaptured*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSSysMonFrameCaptured**>(data)[index]) BSTEventSinkBSSysMonFrameCaptured*(item);
+        new (&static_cast<BSTEventSinkBSSysMonFrameCaptured**>(data)[index]) BSTEventSinkBSSysMonFrameCaptured*(aValue);
     }
     return index;
 }
@@ -2114,7 +2114,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7ff) == 0) {
@@ -2123,7 +2123,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessage
             break;
         }
     }
-    items[head & 0x7ff] = item;
+    items[head & 0x7ff] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7ff]) {
         do {
@@ -2221,9 +2221,9 @@ struct RecordArray {
 };
 
 // src: reasoned name - appends a record to the array and advances the count
-void AppendRecord(RecordArray* array, const Record& value)
+void AppendRecord(RecordArray* array, const Record& arMemOpC)
 {
-    array->records[array->size] = value;
+    array->records[array->size] = arMemOpC;
     ++array->size;
 }
 }   // namespace ns_BSSystemMonitorMessageMemOps_AddMemOp
@@ -2256,9 +2256,9 @@ struct StackTrace {
 };
 
 // Captures the call stack (up to the limit at 0x143845970 frames, skipping skip) into the trace.
-void BSCaptureStackBackTrace(StackTrace* trace, uint32_t skip)
+void BSCaptureStackBackTrace(StackTrace* arStackTrace, uint32_t auiFramesToSkip)
 {
-    trace->uiNumFrames = RtlCaptureStackBackTrace(skip, BSCoreUtils_StackTrace_uiFramesS, trace->frames, 0);
+    arStackTrace->uiNumFrames = RtlCaptureStackBackTrace(auiFramesToSkip, BSCoreUtils_StackTrace_uiFramesS, arStackTrace->frames, 0);
 }
 }   // namespace ns_BSCaptureStackBackTrace
 
@@ -2272,10 +2272,10 @@ struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSSysMonFrameCapturedPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSSysMonFrameCapturedPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2312,9 +2312,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured
 
@@ -2473,7 +2473,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2487,7 +2487,7 @@ void Unknown::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2559,16 +2559,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -2577,18 +2577,18 @@ void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(RegistrationLists* lists,
 
 // @f4 0x142929be0
 namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured {
-void BSTArray_RemoveFast_BSSysMonFrameCaptured(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSSysMonFrameCaptured(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured
 
@@ -2632,15 +2632,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_BSSysMonFrameCaptured(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2648,18 +2648,18 @@ void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSSysMonFrameCaptured(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpBreakableConstraintData(Object* apArg1)
+void cleanupLoadedObjecthknpBreakableConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpBreakableConstraintData
 
@@ -46,9 +46,9 @@ void hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(Result* result, i
 // Builds the result with no flags and returns its value.
 void* getVtablehknpBreakableConstraintData()
 {
-    Result result;
-    hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpBreakableConstraintData
 

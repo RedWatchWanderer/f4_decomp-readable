@@ -4798,9 +4798,9 @@ public:
     bool LocalMap(bool allowDirect);
 };
 
-bool DrawableImage::LocalMap(bool allowDirect) {
+bool DrawableImage::LocalMap(bool readOnly) {
     LockLocker lock(pContext->CritSec);
-    if (allowDirect && MapImageSource(&MappedData, pImageSrc)) {
+    if (readOnly && MapImageSource(&MappedData, pImageSrc)) {
         Flags |= 2;
     } else {
         if (pImageSrc && !ensureRenderableRT()) {

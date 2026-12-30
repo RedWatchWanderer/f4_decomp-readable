@@ -76,9 +76,9 @@ struct hkaSkeleton{void* vtable;union Count{long raw;struct{unsigned short refer
 struct Array{int* data;int count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};
 struct hknpRagdollData{void* vtable;
 void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;hkaSkeleton* ref;Array array;void hknpPhysicsSystemData_ctor_CellHfCollision(void*);void hknpRagdollData_copyPhysicsSystemData(void*);hknpRagdollData* hknpRagdollData_ctor_hknpPhysicsSystemData(void*,hkaSkeleton*,const Array&);};
-hknpRagdollData* hknpRagdollData::hknpRagdollData_ctor_hknpPhysicsSystemData(void* context,hkaSkeleton* r,const Array& rhs){hknpPhysicsSystemData_ctor_CellHfCollision(context);vtable=hknpRagdollData_vftable;if(r)r->AddReference();ref=r;array.Init();hknpRagdollData_copyPhysicsSystemData(context);
- if((array.capacity&0x3fffffff)<rhs.count){if(array.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(array.data,(array.capacity&0x3fffffff)*4);int bytes=rhs.count*4;array.data=(int*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);array.capacity=bytes/4;}
- int n=rhs.count;array.count=n;int* d=array.data;int* s=rhs.data;for(int i=0;i<n;++i)d[i]=s[i];return this;
+hknpRagdollData* hknpRagdollData::hknpRagdollData_ctor_hknpPhysicsSystemData(void* system,hkaSkeleton* skeleton,const Array& boneToBodyMap){hknpPhysicsSystemData_ctor_CellHfCollision(system);vtable=hknpRagdollData_vftable;if(skeleton)skeleton->AddReference();ref=skeleton;array.Init();hknpRagdollData_copyPhysicsSystemData(system);
+ if((array.capacity&0x3fffffff)<boneToBodyMap.count){if(array.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(array.data,(array.capacity&0x3fffffff)*4);int bytes=boneToBodyMap.count*4;array.data=(int*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);array.capacity=bytes/4;}
+ int n=boneToBodyMap.count;array.count=n;int* d=array.data;int* s=boneToBodyMap.data;for(int i=0;i<n;++i)d[i]=s[i];return this;
 }
 }   // namespace ns_hknpRagdollData_ctor_hkArrayBase
 
@@ -318,13 +318,13 @@ private:
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
 // src: PC_PDB_2019 0x1418dc360
-void hknpRagdoll::setPoseWorldSpace(const hkQsTransformf* poseWorld)
+void hknpRagdoll::setPoseWorldSpace(const hkQsTransformf* poseWorldSpaceIn)
 {
     for (int boneIndex = 0; boneIndex < m_skeleton->m_bones.getSize(); ++boneIndex) {
         const hknpBodyId body = getBodyIdOfBone(boneIndex);
         if (body.isValid()) {
             hkTransformf bodyTransform;
-            poseWorld[boneIndex].copyToTransformNoScale(bodyTransform);
+            poseWorldSpaceIn[boneIndex].copyToTransformNoScale(bodyTransform);
             m_world->setBodyTransform(body, bodyTransform, hknpActivationBehavior::ACTIVATE);
             m_world->setBodyLinearVelocity(body, g_vectorfConstants_2_m128_f32_0);
             m_world->setBodyAngularVelocity(body, g_vectorfConstants_2_m128_f32_0);
@@ -743,14 +743,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpRagdollData_operator_delete(GameObject* object, uint64_t index)
+void hknpRagdollData_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpRagdollData_operator_delete
 
@@ -1328,15 +1328,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hknpBodyCinfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpBodyCinfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x60);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x60);
     }
     else
     {
@@ -1360,15 +1360,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 8);
     }
     else
     {
@@ -1392,15 +1392,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hknpConstraintCinfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpConstraintCinfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
     }
     else
     {
@@ -1468,8 +1468,8 @@ struct hkRefPtr {
     }
 };
 
-void target(hkRefPtr* dst, const hkRefPtr* src, int32_t num) {
-    for (int32_t i = 0; i < num; ++i) {
+void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
+    for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
 }
@@ -1814,9 +1814,9 @@ struct hkArrayBase {
 };
 
 // src: PC_PDB_2019 0x1418de320
-hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a) {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t minSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
@@ -1829,12 +1829,12 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
     for (int32_t i = oldSize - newSize - 1; i >= 0; --i) {
         destroyBase[i].~hkRefPtr();
     }
-    const hkRefPtr* srcAssign = other.m_data;
+    const hkRefPtr* srcAssign = a.m_data;
     hkRefPtr* dstAssign = m_data;
     for (int32_t i = 0; i < minSize; ++i) {
         dstAssign[i] = srcAssign[i];
     }
-    const hkRefPtr* src = other.m_data + minSize;
+    const hkRefPtr* src = a.m_data + minSize;
     hkRefPtr* dst = m_data + minSize;
     int32_t extra = newSize - minSize;
     for (int32_t i = 0; i < extra; ++i) {
@@ -1903,22 +1903,22 @@ public:
 template <>
 hkArrayBase<hknpConstraintCinfo>&
 hkArrayBase<hknpConstraintCinfo>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hknpConstraintCinfo>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hknpConstraintCinfo>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hknpConstraintCinfo));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hknpConstraintCinfo));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

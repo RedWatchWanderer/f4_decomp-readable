@@ -190,26 +190,26 @@ void Simplifier::execute() {
   typedef hkcdVertexGeometry::VPolygonId PolygonId;
   const hkcdVertexGeometry &geom = m_vertexGeom;
   const hkcdVertexGeometry::VPolygonCollection &polys = geom.m_polys;
-  hkArray<PolyMtlPair> pairs;
+  hkArray<PolyMtlPair> polyMtlPairs;
   for (PolygonId id = polys.getNextPolygonId(PolygonId(0)); id.isValid();
        id = polys.getNextPolygonId(id)) {
     const hkcdVertexGeometry::VPolygon &polygon = polys.accessPolygon(id);
-    PolyMtlPair &pair = pairs.expandOne();
+    PolyMtlPair &pair = polyMtlPairs.expandOne();
     pair.m_materialId = polygon.m_materialId & 0x1fffffffu;
     pair.m_polygonId = id;
   }
-  int count = pairs.getSize();
+  int count = polyMtlPairs.getSize();
   if (count > 1)
-    hkAlgorithm_quickSortRecursive_hkndPlanarSimplificationImpl(pairs.begin(), 0, count - 1, hkndPlanarSimplificationImpl_PolyMtlPair_less);
-  PolyMtlPair &sentinel = pairs.expandOne();
+    hkAlgorithm_quickSortRecursive_hkndPlanarSimplificationImpl(polyMtlPairs.begin(), 0, count - 1, hkndPlanarSimplificationImpl_PolyMtlPair_less);
+  PolyMtlPair &sentinel = polyMtlPairs.expandOne();
   sentinel.m_materialId = ~0u;
   sentinel.m_polygonId = PolygonId(0);
   int start = 0;
   unsigned material = ~0u;
   for (int i = 0; i <= count; ++i) {
-    const PolyMtlPair &pair = pairs[i];
+    const PolyMtlPair &pair = polyMtlPairs[i];
     if (material != pair.m_materialId) {
-      hkndPlanarSimplificationImpl_Simplifier_simplifyCoplanar(this, &pairs[start], i - start, material);
+      hkndPlanarSimplificationImpl_Simplifier_simplifyCoplanar(this, &polyMtlPairs[start], i - start, material);
       material = pair.m_materialId;
       start = i;
     }
@@ -438,46 +438,46 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141feef00
-bool Simplifier::buildSimplifyingSolidForBoundedGroup(hkcdPlanarSolid& solid, const hkArray<VPolygonId>& group,
-                                                      hkLocalArray<PolygonId>& sourceIds, PlaneId& supportPlane,
+bool Simplifier::buildSimplifyingSolidForBoundedGroup(hkcdPlanarSolid& solidOut, const hkArray<VPolygonId>& vPolyIds,
+                                                      hkLocalArray<PolygonId>& pPolyIds, PlaneId& supportPlaneId,
                                                       unsigned int)
 {
     const hkcdPlanarGeometry* geometry = m_geometry;
     const hkcdVertexGeometry* vertexGeometry = m_vertexGeometry;
-    const int count = group.getSize();
+    const int count = vPolyIds.getSize();
     const hkcdPlanarGeometryPolygonCollection& polygons = *geometry->m_polygons.val();
 
     hkArray<EdgePolyPair>& boundaryEdges = m_boundaryEdges;
     boundaryEdges.setSize(0);
-    collectBoundaryEdges(group, boundaryEdges);
+    collectBoundaryEdges(vPolyIds, boundaryEdges);
     if (boundaryEdges.getSize() == 0) {
         return false;
     }
 
-    hkLocalArray<PolygonId> scratchIds(count);
-    scratchIds.reserve(count);
-    scratchIds.setSizeUnchecked(count);
+    hkLocalArray<PolygonId> tempPolyIds(count);
+    tempPolyIds.reserve(count);
+    tempPolyIds.setSizeUnchecked(count);
     for (int i = count - 1; i >= 0; --i) {
-        const PolygonId id = vertexGeometry->m_polygons.getSourcePolygonId(group[i]);
+        const PolygonId id = vertexGeometry->m_polygons.getSourcePolygonId(vPolyIds[i]);
         const hkcdPlanarGeometryPolygonCollection::Polygon& polygon = polygons.getPolygon(id);
-        sourceIds[i] = id;
-        supportPlane = polygon.getSupportPlaneId();
+        pPolyIds[i] = id;
+        supportPlaneId = polygon.getSupportPlaneId();
     }
 
     hkArray<PlaneId>& boundaryPlanes = m_boundaryPlanes;
     boundaryPlanes.setSize(0);
-    extractBoundaryPlanes(supportPlane, boundaryEdges, boundaryPlanes);
+    extractBoundaryPlanes(supportPlaneId, boundaryEdges, boundaryPlanes);
     const int numPlanes = boundaryPlanes.getSize();
     hkAlgorithm::quickSort(boundaryPlanes.begin(), numPlanes);
     const int uniquePlanes = hkAlgorithm::removeDuplicatesFromSortedList(boundaryPlanes.begin(), numPlanes);
     boundaryPlanes.setSize(uniquePlanes);
 
     m_scratchGeometry.m_polygons->clear();
-    solid.clear();
+    solidOut.clear();
     m_cellsTree.m_cellGeometry->m_polygons->clear();
-    m_scratchGeometry.appendGeometryPolygons(*m_geometry, sourceIds, false, scratchIds, 0);
-    solid.buildTree2D(m_scratchGeometry, m_random, boundaryPlanes, scratchIds, m_scratchGeometry.m_debugger.val());
-    solid.collapseIdenticalLabels();
+    m_scratchGeometry.appendGeometryPolygons(*m_geometry, pPolyIds, false, tempPolyIds, 0);
+    solidOut.buildTree2D(m_scratchGeometry, m_random, boundaryPlanes, tempPolyIds, m_scratchGeometry.m_debugger.val());
+    solidOut.collapseIdenticalLabels();
     return true;
 }
 }
@@ -957,20 +957,20 @@ private:
 };
 
 // src: PC_PDB_2019 0x141fef7f0
-void Simplifier::simplifyBoundedGroup(const hkArray<VPolygonId>& group, hkUint32 materialId)
+void Simplifier::simplifyBoundedGroup(const hkArray<VPolygonId>& vPolyIds, hkUint32 materialId)
 {
-    const int numPolygons = group.getSize();
+    const int numPolygons = vPolyIds.getSize();
     if (numPolygons < 2) {
         return;
     }
 
-    hkLocalArray<PolygonId> originalIds(numPolygons);
-    originalIds.setSize(numPolygons);
+    hkLocalArray<PolygonId> pPolyIds(numPolygons);
+    pPolyIds.setSize(numPolygons);
     PlaneId planeId;
     int numSolidNodes;
     {
         PlaneId supportPlaneId(PlaneId::InvalidValue);
-        if (!buildSimplifyingSolidForBoundedGroup(m_solid, group, originalIds, supportPlaneId, materialId)) {
+        if (!buildSimplifyingSolidForBoundedGroup(m_solid, vPolyIds, pPolyIds, supportPlaneId, materialId)) {
             return;
         }
         numSolidNodes = m_solid.computeNumNodesWithLabel(hkcdPlanarSolid::NODE_TYPE_SOLID);
@@ -980,14 +980,14 @@ void Simplifier::simplifyBoundedGroup(const hkArray<VPolygonId>& group, hkUint32
         return;
     }
 
-    hkLocalArray<PolygonId> simplifiedIds(numPolygons);
-    simplifiedIds.setSize(numPolygons);
+    hkLocalArray<PolygonId> tempPolyIds(numPolygons);
+    tempPolyIds.setSize(numPolygons);
     m_cellTree.setSupportPlaneId(planeId);
     m_cellTree.buildFromSolid(&m_solid);
 
     const hkcdPlanarSolid::NodeStorage* nodeStorage = m_solid.getNodeStorage();
     hkcdPlanarGeometry* simplifiedGeometry = m_cellTree.accessGeometry();
-    simplifiedIds.setSize(numSolidNodes);
+    tempPolyIds.setSize(numSolidNodes);
 
     int nextPolygon = 0;
     for (int i = nodeStorage->m_nodes.getSize() - 1; i >= 0; --i) {
@@ -995,12 +995,12 @@ void Simplifier::simplifyBoundedGroup(const hkArray<VPolygonId>& group, hkUint32
         if (node.m_type == hkcdPlanarSolid::NODE_TYPE_SOLID) {
             const PolygonId id = node.m_polygon;
             simplifiedGeometry->accessPolygons().accessPolygon(id).setMaterialId(materialId);
-            simplifiedIds[nextPolygon++] = id;
+            tempPolyIds[nextPolygon++] = id;
         }
     }
 
-    m_geometry->removePolygons(originalIds);
-    m_geometry->appendGeometryPolygons(*simplifiedGeometry, simplifiedIds, false, originalIds, 0);
+    m_geometry->removePolygons(pPolyIds);
+    m_geometry->appendGeometryPolygons(*simplifiedGeometry, tempPolyIds, false, pPolyIds, 0);
 }
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_Simplifier_simplifyBoundedGroup

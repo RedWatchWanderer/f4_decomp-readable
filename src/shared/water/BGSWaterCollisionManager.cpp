@@ -44,9 +44,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSWaterCollisionManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSWaterCollisionManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -59,10 +59,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSWaterCollisionManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSWaterCollisionManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -201,12 +201,12 @@ public:
 
 extern Node* BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
 
-void BGSWaterCollisionManager_SetAllEnabled(bool enable)
+void BGSWaterCollisionManager_SetAllEnabled(bool abEnabled)
 {
     Node* node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (node)
     {
-        if (!enable)
+        if (!abEnabled)
         {
             node->unknown00c |= 1;
             node->unknown028();
@@ -644,12 +644,12 @@ struct Entry {
 void BGSWaterCollisionManager_BGSWaterUpdateI_Add(void* self, uint32_t value, uint64_t ptr);
 void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(void* self, uint32_t value, uint64_t ptr);
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(void* self, const hknpEventHandlerInput& data, Entry* entry)
+void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(void* self, const hknpEventHandlerInput& arInput, Entry* arEvent)
 {
-    if (entry->mode == 0) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, entry->values[1 - data.m_bodiesAreReversed], data.m_world);
-    } else if (entry->mode == 1) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, entry->values[1 - data.m_bodiesAreReversed], data.m_world);
+    if (arEvent->mode == 0) {
+        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, arEvent->values[1 - arInput.m_bodiesAreReversed], arInput.m_world);
+    } else if (arEvent->mode == 1) {
+        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, arEvent->values[1 - arInput.m_bodiesAreReversed], arInput.m_world);
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent
@@ -666,12 +666,12 @@ struct Node {
     Node* next;
 };
 
-extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled(bool flag)
+extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled(bool abEnabled)
 {
     Node* node = static_cast<Node*>(BGSWaterCollisionManager_BGSWaterUpdateI_pHead);
     if (node != nullptr) {
         do {
-            if (flag == 0) {
+            if (abEnabled == 0) {
                 void** vt = node->vtable;
                 node->flags |= 1;
                 typedef void (*Fn)(Node*);
@@ -762,7 +762,7 @@ extern Node* BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
 
 void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(Entry* entry, Entry* other);
 
-void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float value)
+void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
 {
     Entry* entries = BGSWaterCollisionManager_FrameProcessedBodySet_pTable;
     if (entries != 0) {
@@ -787,7 +787,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float value)
     __m128 vec = _mm_mul_ps(pState->unk0d0, vBS2HkScaleSC_BGSWaterCollisionManager);
     PlayerPosition = _mm_and_ps(vec, DirectX_g_XMMask3);
     fDistanceLODSquared = lod;
-    fSplashTimer = fSplashTimer - value;
+    fSplashTimer = fSplashTimer - afDeltaTime;
 
     Node* node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (node != 0) {
@@ -799,7 +799,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float value)
     node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (node != 0) {
         if (node->unk18())
-            node->unk20(value);
+            node->unk20(afDeltaTime);
         node = node->next;
     }
 }
@@ -1530,9 +1530,9 @@ struct Capture {
 };
 
 // Hands each item to the captured state; always continues.
-int BGSWaterCollisionManager_lambda_88d50a50_operator_call(const Capture* capture, Item* item)
+int BGSWaterCollisionManager_lambda_88d50a50_operator_call(const Capture* capture, Item* aBodyId)
 {
-    BGSWaterCollisionManager_BGSWaterUpdateI_Remove(capture->first, item, *capture->second);
+    BGSWaterCollisionManager_BGSWaterUpdateI_Remove(capture->first, aBodyId, *capture->second);
     return 1;
 }
 }   // namespace ns_BGSWaterCollisionManager_lambda_88d50a50_operator_call
@@ -1543,9 +1543,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSWaterCollisionManager_lambda_8863b402_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSWaterCollisionManager_lambda_8863b402_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1557,9 +1557,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSWaterCollisionManager_lambda_4cca1c7e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSWaterCollisionManager_lambda_4cca1c7e_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1572,10 +1572,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSWaterCollisionManager_lambda_f94e63a8_operator_call(void* context, ManagedObject* const& object)
+bool BGSWaterCollisionManager_lambda_f94e63a8_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1592,10 +1592,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSWaterCollisionManager_lambda_f94e63a8_helper_func_cdecl(ManagedObject* const& object)
+bool BGSWaterCollisionManager_lambda_f94e63a8_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1611,9 +1611,9 @@ namespace ns_BGSWaterCollisionManager_lambda_32451c1f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSWaterCollisionManager_lambda_32451c1f_operator_call(void*, void** handle)
+bool BGSWaterCollisionManager_lambda_32451c1f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSWaterCollisionManager_lambda_32451c1f_operator_call
@@ -1706,13 +1706,13 @@ public:
 
 // src: PDB 1.10.155 (function template name)
 template <class T, class Function, class Allocator, class Key>
-uint32_t Find(const BSTArray<T, Allocator>& array, const Key& value, uint32_t startIndex, Function* test)
+uint32_t Find(const BSTArray<T, Allocator>& arArray, const Key& arValue, uint32_t aiStartIndex, Function* arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
-    uint32_t count = array.QSize();
-    for (uint32_t i = startIndex; i < count && index == static_cast<uint32_t>(-1); ++i)
+    uint32_t count = arArray.QSize();
+    for (uint32_t i = aiStartIndex; i < count && index == static_cast<uint32_t>(-1); ++i)
     {
-        if (test(array[i], value))
+        if (arFunctor(arArray[i], arValue))
             index = i;
     }
     return index;
@@ -1730,15 +1730,15 @@ namespace ns_Find_BGSWaterCollisionManager_RefInWater_bool {
 template<class T> struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* items() const { return static_cast<T*>(data); }
 };
-uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* array, const uint32_t* key, uint32_t start,
-    bool (*predicate)(void* item, uint32_t* key))
+uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const uint32_t* arValue, uint32_t start,
+    bool (*arFunctor)(void* item, uint32_t* arValue))
 {
-    uint32_t size = array->size;
+    uint32_t size = arArray->size;
     uint32_t result = 0xffffffff;
     for (uint32_t i = start; i < size && result == 0xffffffff; ++i)
     {
-        uint32_t current = *key;
-        if (predicate(array->items()[i], &current))
+        uint32_t current = *arValue;
+        if (arFunctor(arArray->items()[i], &current))
             result = i;
     }
     return result;
@@ -1762,13 +1762,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_BGSWaterCollisionManager(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_BGSWaterCollisionManager(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = BGSWaterCollisionManager_lambda_7caa45bb_operator_call(context, *it);
+        result = BGSWaterCollisionManager_lambda_7caa45bb_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -1833,11 +1833,11 @@ struct Table {
 
 // Iterates occupied hash-table entries and invokes the entry callback.
 // src: PC_PDB_2019 0x1407d9aa0
-void TraverseEntries(Table* table, Ctx* ctx) {
+void TraverseEntries(Table* table, Ctx* arFunctor) {
     Iter it = table->Begin();
     Entry* end = table->End();
     while (it.cur != end) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(ctx->p0, it.cur->key, *ctx->p8);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(arFunctor->p0, it.cur->key, *arFunctor->p8);
         it.Advance();
     }
 }
@@ -1991,18 +1991,18 @@ struct hkMemberSlotStub {
     float m_event[4];
 };
 
-void* hkSignal2_subscribe_AutoWater(void* owner, hkUptr member, hkUptr2 const& event)
+void* hkSignal2_subscribe_AutoWater(void* owner, hkUptr object, hkUptr2 const& method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);
     hkMemberSlotStub* p = static_cast<hkMemberSlotStub*>(heap->blockAlloc(0x28));
     hkUptr* tag = static_cast<hkUptr*>(owner);
     if (p != 0) {
-        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&event));
+        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&method));
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
         p->m_vft = reinterpret_cast<void**>(hkSignal2_MemberSlot_vftable_AutoWater);
         _mm_storeu_ps(p->m_event, ev);
@@ -2032,18 +2032,18 @@ struct hkMemberSlotStub {
     float m_event[4];
 };
 
-void* hkSignal2_subscribe_bhkPlaceableWater(void* owner, hkUptr member, hkUptr2 const& event)
+void* hkSignal2_subscribe_bhkPlaceableWater(void* owner, hkUptr object, hkUptr2 const& method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);
     hkMemberSlotStub* p = static_cast<hkMemberSlotStub*>(heap->blockAlloc(0x28));
     hkUptr* tag = static_cast<hkUptr*>(owner);
     if (p != 0) {
-        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&event));
+        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&method));
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
         p->m_vft = reinterpret_cast<void**>(hkSignal2_MemberSlot_vftable_bhkPlaceableWater);
         _mm_storeu_ps(p->m_event, ev);
@@ -2123,13 +2123,13 @@ inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, Waterfall* target, 
     _mm_storeu_ps(reinterpret_cast<float*>(&callback), handler);
 }
 
-WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, Waterfall* receiver,
-                            const MemberCallback& callback)
+WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, Waterfall* object,
+                            const MemberCallback& method)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     WaterfallSlot* slot = static_cast<WaterfallSlot*>(router->heap->Allocate(sizeof(WaterfallSlot)));
-    return slot ? new (slot) WaterfallSlot(signal, receiver,
-        _mm_loadu_ps(reinterpret_cast<const float*>(&callback))) : 0;
+    return slot ? new (slot) WaterfallSlot(signal, object,
+        _mm_loadu_ps(reinterpret_cast<const float*>(&method))) : 0;
 }
 }   // namespace ns_hkSignal2_subscribe_bhkWaterfall
 
@@ -2137,9 +2137,9 @@ WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, Waterfa
 namespace ns_hkSignal2_unsubscribe_AutoWater {
 void hkSignal_unsubscribeInternal(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkSignal2_unsubscribe_AutoWater(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned __int64 hkSignal2_unsubscribe_AutoWater(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 object, unsigned __int64 method)
 {
-	hkSignal_unsubscribeInternal(auiArg0, auiArg1, auiArg2, auiArg3, 0x10);
+	hkSignal_unsubscribeInternal(auiArg0, auiArg1, object, method, 0x10);
 	return auiArg1;
 }
 }   // namespace ns_hkSignal2_unsubscribe_AutoWater
@@ -2148,9 +2148,9 @@ unsigned __int64 hkSignal2_unsubscribe_AutoWater(unsigned __int64 auiArg0, unsig
 namespace ns_hkSignal2_unsubscribe_bhkPlaceableWater {
 void hkSignal_unsubscribeInternal(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkSignal2_unsubscribe_bhkPlaceableWater(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned __int64 hkSignal2_unsubscribe_bhkPlaceableWater(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 object, unsigned __int64 method)
 {
-	hkSignal_unsubscribeInternal(auiArg0, auiArg1, auiArg2, auiArg3, 0x10);
+	hkSignal_unsubscribeInternal(auiArg0, auiArg1, object, method, 0x10);
 	return auiArg1;
 }
 }   // namespace ns_hkSignal2_unsubscribe_bhkPlaceableWater
@@ -2159,9 +2159,9 @@ unsigned __int64 hkSignal2_unsubscribe_bhkPlaceableWater(unsigned __int64 auiArg
 namespace ns_hkSignal2_unsubscribe_bhkWaterfall {
 void hkSignal_unsubscribeInternal(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkSignal2_unsubscribe_bhkWaterfall(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned __int64 hkSignal2_unsubscribe_bhkWaterfall(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 object, unsigned __int64 method)
 {
-	hkSignal_unsubscribeInternal(auiArg0, auiArg1, auiArg2, auiArg3, 0x10);
+	hkSignal_unsubscribeInternal(auiArg0, auiArg1, object, method, 0x10);
 	return auiArg1;
 }
 }   // namespace ns_hkSignal2_unsubscribe_bhkWaterfall
@@ -2540,12 +2540,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BGSWaterCollisionManager_AutoWater_operator_delete(void* block)
+void BGSWaterCollisionManager_AutoWater_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_operator_delete
 
@@ -2579,9 +2579,9 @@ struct Type3_8
 
 void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, Arg1* akKey)
 {
-	BGSWaterCollisionManager_BGSWaterUpdateI_Remove(apThis->p0->u0, apArg1->u0, apThis->p0->p8->u0);
+	BGSWaterCollisionManager_BGSWaterUpdateI_Remove(apThis->p0->u0, akKey->u0, apThis->p0->p8->u0);
 	return 1;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call
@@ -2819,14 +2819,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2936,10 +2936,10 @@ struct BGSWaterCollisionManager_RefInWaterPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSWaterCollisionManager_RefInWaterPtrArray::Clear(bool freeMemory)
+void BGSWaterCollisionManager_RefInWaterPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2989,10 +2989,10 @@ bool BGSWaterCollisionManager::RefInWater::ContainsBody(hknpBodyId aBodyId) cons
 namespace ns_BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy(const void* table, const uint32_t* key, uint32_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy(const void* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
@@ -3003,7 +3003,7 @@ bool BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy(const void* t
         const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3014,7 +3014,7 @@ bool BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy(const void* t
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint32_t*>(found + 0x0);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x0);
     }
     return ok;
 }
@@ -3058,9 +3058,9 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterSetContains(Owner* table, const uint32_t& key)
+bool ScatterSetContains(Owner* table, const uint32_t& arElem)
 {
-    return table->table.find(key) ? true : false;
+    return table->table.find(arElem) ? true : false;
 }
 }   // namespace ns_BSTSetBase_GetIsElement_hknpBodyId
 
@@ -3074,9 +3074,9 @@ struct BGSWaterCollisionManager_RefInWaterPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSWaterCollisionManager_RefInWaterPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSWaterCollisionManager_RefInWaterPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSWaterCollisionManager_RefInWater*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSWaterCollisionManager_RefInWater*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSWaterCollisionManager
 
@@ -3195,13 +3195,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTSetBase_RemoveElement_hknpBodyId(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTSetBase_RemoveElement_hknpBodyId(UnkOwner* a_this, const uint32_t* arElem)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *arElem, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->entries, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_hknpBodyId
 
@@ -3234,12 +3234,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_hknpBodyId(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_hknpBodyId(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_hknpBodyId
 
@@ -3504,12 +3504,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal2_MemberSlot_matchMethod_AutoWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal2_MemberSlot_matchMethod_AutoWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t typeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t match;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         match = 1;
     } else {
         match = 0;
@@ -3537,12 +3537,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal2_MemberSlot_matchMethod_bhkPlaceableWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal2_MemberSlot_matchMethod_bhkPlaceableWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t typeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t match;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         match = 1;
     } else {
         match = 0;
@@ -3570,12 +3570,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal2_MemberSlot_matchMethod_bhkWaterfall(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal2_MemberSlot_matchMethod_bhkWaterfall(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t typeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t match;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         match = 1;
     } else {
         match = 0;

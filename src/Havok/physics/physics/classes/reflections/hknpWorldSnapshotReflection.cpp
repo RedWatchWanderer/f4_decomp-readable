@@ -33,9 +33,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpWorldSnapshot(Object* apArg1)
+void cleanupLoadedObjecthknpWorldSnapshot(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpWorldSnapshot
 
@@ -99,8 +99,8 @@ public:
 void* getVtablehknpWorldSnapshot()
 {
     const hkFinishLoadedObjectFlag flag = hkFinishLoadedObjectFlag();
-    hknpWorldSnapshot local(flag);
-    return local.m_unknown00;
+    hknpWorldSnapshot u(flag);
+    return u.m_unknown00;
 }
 }   // namespace ns_getVtablehknpWorldSnapshot
 

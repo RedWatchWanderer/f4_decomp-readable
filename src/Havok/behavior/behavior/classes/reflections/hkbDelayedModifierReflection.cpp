@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDelayedModifier(Object* apArg1)
+void cleanupLoadedObjecthkbDelayedModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbDelayedModifier
 
@@ -47,8 +47,8 @@ public:
 // src: PC_PDB_2019 0x141de1880
 void* getVtablehkbDelayedModifier()
 {
-    hkbDelayedModifier obj((hkFinishLoadedObjectFlag()));
-    return obj.m_first;
+    hkbDelayedModifier u((hkFinishLoadedObjectFlag()));
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbDelayedModifier
 

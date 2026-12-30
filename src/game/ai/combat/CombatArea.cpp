@@ -76,11 +76,11 @@ struct Event
 };
 
 // Forwards the event to the manager when the object is set; always returns false.
-bool CombatArea_lambda_3917b636_operator_call(const Event* event, Object* const* object)
+bool CombatArea_lambda_3917b636_operator_call(const Event* event, Object* const* aHandle)
 {
-    if (*object)
+    if (*aHandle)
     {
-        BSTSingletonSDMBase_pinstanceS_BSModelDB->source.BSResource_Streamer_RescheduleEntry_NiNode(*object, event->value);
+        BSTSingletonSDMBase_pinstanceS_BSModelDB->source.BSResource_Streamer_RescheduleEntry_NiNode(*aHandle, event->value);
     }
     return false;
 }
@@ -93,10 +93,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatArea_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatArea_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -172,14 +172,14 @@ void CombatObjectT_SaveGame_CombatObject(CombatArea* area, BGSSaveGameBuffer* bu
 
 // src: RTTI (slot 3 of CombatArea's vtable); the function's name is not known. Saves the base object, the form at
 // +0x18, the 4 bytes at +0x28, the bytes at +0x2C and +0x2D, then the member at +0x20.
-void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* buffer)
+void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    CombatObjectT_SaveGame_CombatObject(area, buffer);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, area->pOwner, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buffer, &area->ePriority, 4, 4, 0);
-    CombatAreaBaseWrite(buffer, area->bEnabled);
-    CombatAreaBaseWrite(buffer, area->bActive);
-    AITimer_SaveGame(area->unk20, buffer);
+    CombatObjectT_SaveGame_CombatObject(area, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, area->pOwner, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &area->ePriority, 4, 4, 0);
+    CombatAreaBaseWrite(apSaveGameBuffer, area->bEnabled);
+    CombatAreaBaseWrite(apSaveGameBuffer, area->bActive);
+    AITimer_SaveGame(area->unk20, apSaveGameBuffer);
 }
 }   // namespace ns_CombatArea_SaveGame
 
@@ -209,19 +209,19 @@ void CombatObjectT_LoadGame_CombatObject(CombatArea* area, AreaBaseLoadBuffer* b
 
 // src: RTTI (slot 4 of CombatArea's vtable); the function's name is not known. Loads the base object, clears +0x10,
 // then reads the form at +0x18 (as an ID), the value at +0x28, the bytes at +0x2C and +0x2D and the member at +0x20.
-void CombatArea_LoadGame(CombatArea* area, AreaBaseLoadBuffer* buffer)
+void CombatArea_LoadGame(CombatArea* area, AreaBaseLoadBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(area, buffer);
+    CombatObjectT_LoadGame_CombatObject(area, apLoadGameBuffer);
     area->pCombatController = 0;
     {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(buffer, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         area->pOwner = TESForm_GetFormByNumericID(formID);
     }
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->ePriority, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->bEnabled, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->bActive, 1, 1);
-    AITimer_LoadGame(area->unk20, buffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->ePriority, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bEnabled, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bActive, 1, 1);
+    AITimer_LoadGame(area->unk20, apLoadGameBuffer);
 }
 }   // namespace ns_CombatArea_LoadGame
 
@@ -630,7 +630,7 @@ typedef void (*Handler)(GenericShape* self, MessageData* data);
 extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
 extern Handler** CombatMathUtilities_pCalculateDistanceFunctionArray;
 
-void CombatAreaShape_CalculateDistance(CombatAreaShape* object, const Vector3* position)
+void CombatAreaShape_CalculateDistance(CombatAreaShape* object, const Vector3* arLocation)
 {
     GenericShape* sub = &object->Shape;
     uint8_t index = sub->unknown002;
@@ -638,10 +638,10 @@ void CombatAreaShape_CalculateDistance(CombatAreaShape* object, const Vector3* p
     MessageData message;
     message.unknown000 = 0;
     uint32_t slotValue = CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
-    message.x = position->x;
+    message.x = arLocation->x;
     message.unknown002 = slotValue;
-    message.y = position->y;
-    message.z = position->z;
+    message.y = arLocation->y;
+    message.z = arLocation->z;
     message.unknown003 = 0;
 
     uint8_t slot = slotValue;
@@ -670,11 +670,11 @@ void CombatArea_SaveGame();
 void CombatMathUtilities_Save_Shape(unsigned __int64, void*);
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatAreaShape_SaveGame(CombatAreaShape* apThis, unsigned __int64 auiArg1)
+void CombatAreaShape_SaveGame(CombatAreaShape* apThis, unsigned __int64 apSaveGameBuffer)
 {
 	CombatArea_SaveGame();
-	CombatMathUtilities_Save_Shape(auiArg1, &apThis->Shape);
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->pSpace, 0);
+	CombatMathUtilities_Save_Shape(apSaveGameBuffer, &apThis->Shape);
+	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->pSpace, 0);
 }
 }   // namespace ns_CombatAreaShape_SaveGame
 
@@ -693,12 +693,12 @@ struct CombatAreaShape {
     void* pSpace;
 };
 
-extern "C" void CombatAreaShape_LoadGame(CombatAreaShape* self, BGSLoadGameBuffer* arg)
+extern "C" void CombatAreaShape_LoadGame(CombatAreaShape* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatArea_LoadGame(self);
-    CombatMathUtilities_Load_Shape(arg, self->field30);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, self->field30);
     uint32_t local = 0;
-    BGSLoadGameBuffer_LoadFormID(arg, &local);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &local);
     self->pSpace = TESForm_GetFormByNumericID(local);
 }
 }   // namespace ns_CombatAreaShape_LoadGame
@@ -817,17 +817,17 @@ void CombatArea_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* buf
 
 // src: RTTI (slot 4 of CombatAreaReference's vtable); the function's name is not known. Loads the base area, the value
 // at +0x30, the form at +0xD0 (as an ID), the handle at +0xD8 and the member at +0xDC.
-void CombatAreaReference_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* buffer)
+void CombatAreaReference_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* apLoadGameBuffer)
 {
-    CombatArea_LoadGame(area, buffer);
-    CombatMathUtilities_Load_Shape(buffer, area->unk30);
+    CombatArea_LoadGame(area, apLoadGameBuffer);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
     {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(buffer, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         area->pSpace = TESForm_GetFormByNumericID(formID);
     }
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &area->hRef);
-    AITimer_LoadGame(area->unkDC, buffer);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &area->hRef);
+    AITimer_LoadGame(area->unkDC, apLoadGameBuffer);
 }
 }   // namespace ns_CombatAreaReference_LoadGame
 
@@ -956,12 +956,12 @@ void CombatArea_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer);  
 
 // src: RTTI (slot 3 of CombatAreaStandard's vtable); the function's name is not known. Saves the base area, the value
 // at +0x30, the form at +0xD0 and the float at +0xD8.
-void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer)
+void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    CombatArea_SaveGame(area, buffer);
-    CombatMathUtilities_Save_Shape(buffer, area->unk30);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, area->pSpace, 0);
-    CombatAreaWrite(buffer, area->fBaseRadius);
+    CombatArea_SaveGame(area, apSaveGameBuffer);
+    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->unk30);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, area->pSpace, 0);
+    CombatAreaWrite(apSaveGameBuffer, area->fBaseRadius);
 }
 }   // namespace ns_CombatAreaStandard_SaveGame
 
@@ -986,16 +986,16 @@ void CombatArea_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* buffer);  // 
 
 // src: RTTI (slot 4 of CombatAreaStandard's vtable); the function's name is not known. Loads the base area, the value
 // at +0x30, the form at +0xD0 (read as an ID and looked up) and the float at +0xD8.
-void CombatAreaStandard_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* buffer)
+void CombatAreaStandard_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* apLoadGameBuffer)
 {
-    CombatArea_LoadGame(area, buffer);
-    CombatMathUtilities_Load_Shape(buffer, area->unk30);
+    CombatArea_LoadGame(area, apLoadGameBuffer);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
     {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(buffer, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         area->pSpace = TESForm_GetFormByNumericID(formID);
     }
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->fBaseRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->fBaseRadius, 4, 4);
 }
 }   // namespace ns_CombatAreaStandard_LoadGame
 
@@ -1178,7 +1178,7 @@ struct CombatAreaHoldPosition {
     int iActiveAreaIndex;
 };
 
-extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(CombatAreaHoldPosition* self, void** arg)
+extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(CombatAreaHoldPosition* self, void** arEvent)
 {
     if (self->bEnabled != 0) {
         int idx = self->iActiveAreaIndex;
@@ -1186,7 +1186,7 @@ extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(Comba
             uint64_t off = static_cast<uint64_t>(static_cast<uint32_t>(idx)) * 0xb8;
             uint8_t* r8 = static_cast<uint8_t*>(self->HoldAreaArray_pBuffer) + off;
             if (*reinterpret_cast<int*>(r8) == 2) {
-                void* rax = *arg;
+                void* rax = *arEvent;
                 void* rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x78);
                 if (CombatBlackboard_HasData(rcx, &CombatAreaInvalidatedAreaSetKey, r8 + 0xb0)) {
                     CombatAreaHoldPosition_SetActiveArea(self, self->iActiveAreaIndex - 1);
@@ -1277,11 +1277,11 @@ static __forceinline void Help_1(BGSSaveGameBuffer*& apArg2, int& value22, int& 
     value23 = value20;
 }
 
-void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGameBuffer* apArg2)
+void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     __declspec(align(16)) StackObj70 tmp;
 
-    CombatAreaReference_SaveGame(apArg1, apArg2);
+    CombatAreaReference_SaveGame(apArg1, apSaveGameBuffer);
     int value2;
     if (&apArg1->me8 != 0)
     {
@@ -1291,7 +1291,7 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
     {
         value2 = 0;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue(apArg2, value2);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value2);
     if (value2 != 0)
     {
         int tmp2;
@@ -1305,15 +1305,15 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
             Object2* sub = (Object2*)&apArg1->me8;
             auto t3 = (uint8_t*)sub->m0;
             Object3* value7 = (Object3*)(t3 + cur2);
-            BGSSaveGameBuffer_SaveDataEndian(apArg2, (uint8_t*)sub->m0 + cur2, 4, 4, 0);
-            CombatMathUtilities_Save_Shape(apArg2, &value7->m8);
+            BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (uint8_t*)sub->m0 + cur2, 4, 4, 0);
+            CombatMathUtilities_Save_Shape(apSaveGameBuffer, &value7->m8);
             auto t2 = value7->ma8;
-            BGSSaveGameBuffer_SaveFormID_TESForm(apArg2, t2, 0);
+            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, t2, 0);
             tmp2 = value7->mb0;
             tmp.m0 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&tmp2, &tmp);
             value13 = (Object4*)tmp.m0;
-            BGSSaveGameBuffer_SaveFormID_TESForm(apArg2, tmp.m0, 0);
+            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, tmp.m0, 0);
             if (value13 != 0)
             {
                 __declspec(align(16)) Object5* sub2 = (Object5*)&value13->m20;
@@ -1327,20 +1327,20 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
             cur = cur - 1;
         } while ((cur) != 0);
     }
-    AITimer_SaveGame(&apArg1->m100, apArg2);
-    auto t1 = apArg2->iBufferPosition;
+    AITimer_SaveGame(&apArg1->m100, apSaveGameBuffer);
+    auto t1 = apSaveGameBuffer->iBufferPosition;
     int value22 = t1 + 4;
     int value23 = apArg1->iActiveAreaIndex;
-    if (((unsigned int)(apArg2->iBufferPosition + 4)) > apArg2->iBufferSize)
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
     {
         int value19;
-        value19 = apArg2->iBufferPosition + 4;
+        value19 = apSaveGameBuffer->iBufferPosition + 4;
         int value20 = apArg1->iActiveAreaIndex;
-        Help_1(apArg2, value22, value19, value23, value20);
+        Help_1(apSaveGameBuffer, value22, value19, value23, value20);
     }
-    void* __restrict value24 = apArg2->Buffer;
-    (*(int*)((uint8_t*)apArg2->Buffer + ((unsigned int)apArg2->iBufferPosition))) = value23;
-    apArg2->iBufferPosition = value22;
+    void* __restrict value24 = apSaveGameBuffer->Buffer;
+    (*(int*)((uint8_t*)apSaveGameBuffer->Buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value23;
+    apSaveGameBuffer->iBufferPosition = value22;
     return value24;
 }
 }   // namespace ns_CombatAreaHoldPosition_SaveGame
@@ -1379,10 +1379,10 @@ void AITimer_LoadGame(NiObject*, void*);
 void CombatAreaReference_LoadGame(void*, void*);
 bool BSTArray_SetSize_CombatAreaHoldPosition(void*, uint32_t);
 
-void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGameBuffer* buffer)
+void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    CombatAreaReference_LoadGame(apThis, buffer);
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(buffer);
+    CombatAreaReference_LoadGame(apThis, apLoadGameBuffer);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_CombatAreaHoldPosition(&apThis->HoldAreaArray_pBuffer, count);
     if (count != 0)
     {
@@ -1391,18 +1391,18 @@ void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGame
         do
         {
             Object2* entry = (Object2*)((uint8_t*)(&apThis->HoldAreaArray_pBuffer)[0] + index);
-            BGSLoadGameBuffer_LoadDataEndian(buffer, entry, 4, 4);
-            CombatMathUtilities_Load_Shape(buffer, &entry->m8);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, entry, 4, 4);
+            CombatMathUtilities_Load_Shape(apLoadGameBuffer, &entry->m8);
             uint32_t formID = 0;
-            BGSLoadGameBuffer_LoadFormID(buffer, &formID);
+            BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
             (&entry->ma8)[0] = TESForm_GetFormByNumericID(formID);
-            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &entry->mb0);
+            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &entry->mb0);
             index += 0xb8;
             --remaining;
         } while (remaining != 0);
     }
-    AITimer_LoadGame((NiObject*)&apThis->m100, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &apThis->m108, 4, 4);
+    AITimer_LoadGame((NiObject*)&apThis->m100, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->m108, 4, 4);
 }
 }   // namespace ns_CombatAreaHoldPosition_LoadGame
 
@@ -1576,10 +1576,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatArea_lambda_13485466_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatArea_lambda_13485466_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -1606,10 +1606,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatArea_lambda_ab7f036d_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatArea_lambda_ab7f036d_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -1630,10 +1630,10 @@ typedef bool (*PredFn)(Node*, Node*);
 extern PredFn** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
 // src: reasoned name (evaluate node predicate via 2D dispatch table)
-int CombatArea_lambda_6b0a2e76_operator_call(Node** a, Node* b) {
-    if ((b->flags & 0x80) != 0) {
+int CombatArea_lambda_6b0a2e76_operator_call(Node** a, Node* arShape) {
+    if ((arShape->flags & 0x80) != 0) {
         Node* n = *a;
-        if (CombatMathUtilities_pCheckIntersectionFunctionArray[b->type][n->type](b, n) != ((b->flags & 1) != 0)) {
+        if (CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][n->type](arShape, n) != ((arShape->flags & 1) != 0)) {
             return false;
         }
     }
@@ -1646,10 +1646,10 @@ namespace ns_CombatArea_lambda_b33a9f2a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatArea_lambda_b33a9f2a_operator_call(unsigned int* apValue, void** appObject)
+bool CombatArea_lambda_b33a9f2a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatArea_lambda_b33a9f2a_operator_call
@@ -1659,10 +1659,10 @@ namespace ns_CombatArea_lambda_7be1ccda_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatArea_lambda_7be1ccda_operator_call(unsigned int* apValue, void** appObject)
+bool CombatArea_lambda_7be1ccda_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatArea_lambda_7be1ccda_operator_call
@@ -1673,9 +1673,9 @@ namespace ns_CombatArea_lambda_35465d25_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatArea_lambda_35465d25_operator_call(void*, void** handle)
+bool CombatArea_lambda_35465d25_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatArea_lambda_35465d25_operator_call
@@ -1685,9 +1685,9 @@ namespace ns_CombatArea_lambda_35465d25_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatArea_lambda_35465d25_helper_func_cdecl(void* entry)
+bool CombatArea_lambda_35465d25_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatArea_lambda_35465d25_helper_func_cdecl
@@ -1699,10 +1699,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatArea_lambda_f6ebb504_operator_call(void* context, ManagedObject* const& object)
+bool CombatArea_lambda_f6ebb504_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1719,10 +1719,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatArea_lambda_f6ebb504_helper_func_cdecl(ManagedObject* const& object)
+bool CombatArea_lambda_f6ebb504_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1807,12 +1807,12 @@ struct CombatBlackboard
 
 void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(BindingTable* table, const uint32_t& id, const Binding& binding);
 
-void CombatBlackboard::CombatBlackboard_Add_TESObjectREFR(const GroupKey& key, const Binding& binding)
+void CombatBlackboard::CombatBlackboard_Add_TESObjectREFR(const GroupKey& arKey, const Binding& arData)
 {
     LockScope scope;
     scope.Enter(&Lock);
-    BindingGroup* group = CombatBlackboard_GetData_TESObjectREFR(key);
-    BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&group->bindings, binding.id, binding);
+    BindingGroup* group = CombatBlackboard_GetData_TESObjectREFR(arKey);
+    BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&group->bindings, arData.id, arData);
     scope.Leave();
 }
 }   // namespace ns_CombatBlackboard_Add_TESObjectREFR
@@ -1911,9 +1911,9 @@ extern "C" void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_
 
 // Builds the object on the caller's storage, installing the handler.
 // src: reasoned name
-HandlerObject* MakeHandlerObject(HandlerObject* self, void* arg)
+HandlerObject* MakeHandlerObject(HandlerObject* self, void* apObject)
 {
-    CombatPtr_ctor(self, arg);
+    CombatPtr_ctor(self, apObject);
     self->handler = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatGroupMergedEvent;
     return self;
 }
@@ -2118,14 +2118,14 @@ extern const float real_ff7fffff;
 State* CombatPtr_GetObjectA(void* self) throw();
 void CombatAreaHoldPosition_SetActiveArea(State* state, int index) throw();
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent(void* self, CombatHoldPositionAreaInvalidatedEvent* info) {
-    State* s = CombatPtr_GetObjectA(self);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent(void* arObjectPtr, CombatHoldPositionAreaInvalidatedEvent* aArgument1) {
+    State* s = CombatPtr_GetObjectA(arObjectPtr);
     if (s->active) {
         int idx = s->index;
         if (idx >= 0) {
             Entry* data = s->entries.data;
             uint32_t i = idx;
-            if (data[i].kind == info->kind && data[i].id == info->id) {
+            if (data[i].kind == aArgument1->kind && data[i].id == aArgument1->id) {
                 if (data[i].kind != 1 || !(real_ff7fffff >= s->threshold))
                     CombatAreaHoldPosition_SetActiveArea(s, idx - 1);
             }
@@ -2138,9 +2138,9 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldP
 namespace ns_BSTSetBase_ForEach_BSPointerHandle_CopyValues {
 void BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(void* self, void** value);
 
-void BSTSetBase_ForEach_BSPointerHandle_CopyValues(void* self, void* value)
+void BSTSetBase_ForEach_BSPointerHandle_CopyValues(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_BSPointerHandle_CopyValues
@@ -2149,9 +2149,9 @@ void BSTSetBase_ForEach_BSPointerHandle_CopyValues(void* self, void* value)
 namespace ns_BSTSetBase_ForEach_lambda_5a5097b3 {
 void BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_5a5097b3(void* self, void* value)
+void BSTSetBase_ForEach_lambda_5a5097b3(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_5a5097b3((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_5a5097b3
@@ -2160,9 +2160,9 @@ void BSTSetBase_ForEach_lambda_5a5097b3(void* self, void* value)
 namespace ns_BSTSetBase_ForEach_lambda_7ac1b119 {
 void BSTScatterTableBase_ForEachImpl_lambda_7ac1b119(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_7ac1b119(void* self, void* value)
+void BSTSetBase_ForEach_lambda_7ac1b119(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_7ac1b119((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_7ac1b119
@@ -2208,7 +2208,7 @@ bool BSTScatterTableKernel_SetAt_PipboyMapData_2(Sub* sub, uint64_t field, int i
 void BSTScatterTableBase_Rehash_PipboyMapData(Sub* sub);
 
 // Walks the occupied entries of a table and retries a step for each one until it succeeds.
-void BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(Table* table, Holder* const& holder) {
+void BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(Table* table, Holder* const& aFunctor) {
     Entry* entry = nullptr;
     Entry* scan_end = nullptr;
     if (table->entries != nullptr) {
@@ -2222,7 +2222,7 @@ void BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(Table* table, Ho
         end = table->entries + table->bucket_count;
     }
     while (entry != end) {
-        Sub* sub = &holder->node->sub;
+        Sub* sub = &aFunctor->node->sub;
         int slot;
         BSCRC32_GenerateCRC_2(&slot, entry->key, 0);
         int index = slot;
@@ -2278,7 +2278,7 @@ bool BSTScatterTableKernel_SetAt_PipboyMapData_2(Sub* sub, uint64_t field, int i
 void BSTScatterTableBase_Rehash_PipboyMapData(Sub* sub);
 
 // Walks the occupied entries of a table and retries a step for each one until it succeeds.
-void BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(Table* table, Holder* const& holder) {
+void BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(Table* table, Holder* const& aFunctor) {
     Entry* entry = nullptr;
     Entry* scan_end = nullptr;
     if (table->entries != nullptr) {
@@ -2292,7 +2292,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(Table* table, Holder* const
         end = table->entries + table->bucket_count;
     }
     while (entry != end) {
-        Sub* sub = &holder->node->sub;
+        Sub* sub = &aFunctor->node->sub;
         int slot;
         BSCRC32_GenerateCRC_2(&slot, entry->key, 0);
         int index = slot;
@@ -2373,12 +2373,12 @@ public:
     uint64_t Lock;
 };
 
-uint64_t CombatBlackboard::CombatBlackboard_Get_TESObjectREFR(uint64_t key)
+uint64_t CombatBlackboard::CombatBlackboard_Get_TESObjectREFR(uint64_t arKey)
 {
     LockGuard guard((uint8_t*)this + 0x40);
     uint64_t result = 0;
     Entry* found = 0;
-    if (table.Find(key, &found)) {
+    if (table.Find(arKey, &found)) {
         uint32_t val = found->value;
         if (!(val & 0xf0000000)) {
             result = Stack_pBuffer + val;
@@ -2701,12 +2701,12 @@ struct SpinLockGuard {
     }
 };
 
-bool CombatBlackboard_HasData(CombatBlackboard* holder, const void* key, const void* value)
+bool CombatBlackboard_HasData(CombatBlackboard* holder, const void* arKey, const void* arData)
 {
     SpinLockGuard guard(&holder->lock);
-    const void* entry = CombatBlackboard_Get_TESObjectREFR(holder, key);
+    const void* entry = CombatBlackboard_Get_TESObjectREFR(holder, arKey);
     bool result;
-    if (entry && BSTSetBase_GetIsElement_TESObjectREFR(entry, value))
+    if (entry && BSTSetBase_GetIsElement_TESObjectREFR(entry, arData))
         result = true;
     else
         result = false;
@@ -2902,9 +2902,9 @@ struct CombatController {
 
 extern "C" void CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(void* p, void* a, void* b);
 
-void CombatController::NotifyGroupMembers(void* a, void* b) {
+void CombatController::NotifyGroupMembers(void* arEvent, void* apIgnoreMember) {
     UnlockGuard guard(&lock);
-    CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(pCombatGroup, a, b);
+    CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(pCombatGroup, arEvent, apIgnoreMember);
 }
 }   // namespace ns_CombatController_NotifyGroupMembers
 
@@ -3025,11 +3025,11 @@ struct Object
     uint32_t unknown010;
 };
 
-void CombatBlackboardUtilities_SaveObject_BSTSet_TESObjectREFR(Source* source, Object* object)
+void CombatBlackboardUtilities_SaveObject_BSTSet_TESObjectREFR(Source* apSaveGameBuffer, Object* object)
 {
-    BGSSaveGameBuffer_SaveVariableSizedValue(source, object ? object->unknown00c - object->unknown010 : 0);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, object ? object->unknown00c - object->unknown010 : 0);
 
-    Source** sourceRef = &source;
+    Source** sourceRef = &apSaveGameBuffer;
     Source*** chain = &sourceRef;
     BSTScatterTableBase_ForEachImpl_lambda_7ac1b119(&object->unknown008, &chain);
 }
@@ -3762,13 +3762,13 @@ struct Object
 
 void BSTSetBase_CopyTo_TESObjectREFR(void* source, Object* object);
 
-Object* Object::BSTSetBase_ctor_TESObjectREFR(void* source)
+Object* Object::BSTSetBase_ctor_TESObjectREFR(void* aRhs)
 {
     unk0C = 0;
     unk14 = 0;
     unk18 = BSTScatterTableKernel_deadbeef_5;
     unk28 = 0;
-    BSTSetBase_CopyTo_TESObjectREFR(source, this);
+    BSTSetBase_CopyTo_TESObjectREFR(aRhs, this);
     return this;
 }
 }   // namespace ns_BSTSetBase_ctor_TESObjectREFR
@@ -3777,10 +3777,10 @@ Object* Object::BSTSetBase_ctor_TESObjectREFR(void* source)
 namespace ns_BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea {
 void CombatAreaHoldPosition_Area_ctor(void* apThis, void* apOther);
 
-char* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea(char* apThis, char* apOther)
+char* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea(char* apThis, char* amOtherPair)
 {
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(apOther);
-	CombatAreaHoldPosition_Area_ctor(apThis + 8, apOther + 8);
+	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(amOtherPair);
+	CombatAreaHoldPosition_Area_ctor(apThis + 8, amOtherPair + 8);
 	return apThis;
 }
 }   // namespace ns_BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea
@@ -3799,10 +3799,10 @@ void CombatAreaHoldPosition_Area_ctor(void* container, void* other);
 
 // src: reasoned name (stores the incoming value, initialises the embedded
 // container and returns the record).
-RecordHead* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea_2(RecordHead* self, const int* value, void* other)
+RecordHead* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea_2(RecordHead* self, const int* arFirst, void* arSecond)
 {
-    self->value = *value;
-    CombatAreaHoldPosition_Area_ctor((unsigned char*)self + 8, other);
+    self->value = *arFirst;
+    CombatAreaHoldPosition_Area_ctor((unsigned char*)self + 8, arSecond);
     return self;
 }
 }   // namespace ns_BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea_2
@@ -3866,9 +3866,9 @@ struct TargetObject {
     uint64_t unk_field_3;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatActorKilledEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
+TargetObject* CombatDelegate_void_cdecl_CombatActorKilledEvent_ctor(TargetObject* self, void* apObject, void* apFunction) {
     CombatPtr_ctor(self);
-    (self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = apFunction;
     return self;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatActorKilledEvent_ctor
@@ -3881,10 +3881,10 @@ namespace ns_CombatDelegate_void_cdecl_CombatGroupMergedEvent_ctor {
 // src: reasoned name - chained constructor; original symbol not recovered.
 void* CombatPtr_ctor(void* self, void* firstValue, void* secondValue);
 
-void* CombatDelegate_void_cdecl_CombatGroupMergedEvent_ctor(void* self, void* firstValue, void* secondValue)
+void* CombatDelegate_void_cdecl_CombatGroupMergedEvent_ctor(void* self, void* apObject, void* apFunction)
 {
-    CombatPtr_ctor(self, firstValue, secondValue);
-    *(void**)((char*)self + 0x10) = secondValue;
+    CombatPtr_ctor(self, apObject, apFunction);
+    *(void**)((char*)self + 0x10) = apFunction;
     return self;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatGroupMergedEvent_ctor
@@ -3902,9 +3902,9 @@ struct TargetObject {
     uint64_t unk_field_3;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatHoldPositionAreaInvalidatedEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
+TargetObject* CombatDelegate_void_cdecl_CombatHoldPositionAreaInvalidatedEvent_ctor(TargetObject* self, void* apObject, void* apFunction) {
     CombatPtr_ctor(self);
-    (self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = apFunction;
     return self;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatHoldPositionAreaInvalidatedEvent_ctor
@@ -4002,9 +4002,9 @@ void BSTTupleCombatAreaHoldPosition_HOLD_AREACombatAreaHoldPosition_AreaArray::B
 namespace ns_BSTSetBase_CopyValues_operator_call_TESObjectREFR {
 void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(void* apThis, void* apA, void* apB);
 
-int BSTSetBase_CopyValues_operator_call_TESObjectREFR(char** apThis, void* apA)
+int BSTSetBase_CopyValues_operator_call_TESObjectREFR(char** apThis, void* aValue)
 {
-	BSTScatterTableBase_SetAtImpl_PipboyMapData_4(*apThis + 8, apA, apA);
+	BSTScatterTableBase_SetAtImpl_PipboyMapData_4(*apThis + 8, aValue, aValue);
 	return 1;
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_TESObjectREFR
@@ -4029,10 +4029,10 @@ struct Outer
 
 void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(uint8_t* field, void* source, void* other);
 
-int BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR(Outer* object, void* source)
+int BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR(Outer* object, void* akKey)
 {
     Inner* inner = object->unknown000;
-    BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&inner->unknown000->unknown008, source, source);
+    BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&inner->unknown000->unknown008, akKey, akKey);
     return 1;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR
@@ -5285,10 +5285,10 @@ struct BSTTupleCombatAreaHoldPosition_HOLD_AREACombatAreaHoldPosition_AreaArray 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleCombatAreaHoldPosition_HOLD_AREACombatAreaHoldPosition_AreaArray::Clear(bool freeMemory)
+void BSTTupleCombatAreaHoldPosition_HOLD_AREACombatAreaHoldPosition_AreaArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5349,10 +5349,10 @@ struct HoldAreaArrayData
 };
 
 // Builds new entries in place; called by BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area>>::SetSize when the array grows.
-void BSTArray_ConstructDefaultItems_CombatAreaHoldPosition(HoldAreaArrayData* areas, unsigned int first, unsigned int count)
+void BSTArray_ConstructDefaultItems_CombatAreaHoldPosition(HoldAreaArrayData* areas, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    HoldAreaEntry* entry = areas->items + first;
-    for (unsigned int i = 0; i < count; ++i, ++entry)
+    HoldAreaEntry* entry = areas->items + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++entry)
         new (entry) HoldAreaEntry();
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatAreaHoldPosition
@@ -5676,15 +5676,15 @@ struct Object
 extern "C" void BSTSetBase_CopyTo_TESObjectREFR(void* dst, Object* src);
 
 // Initialises the member and copies it to the destination.  src: reasoned name
-void CombatBlackboardMember_CreateObject_BSTSet_BSPointerHandle(void* unused, Object* self, void* out)
+void CombatBlackboardMember_CreateObject_BSTSet_BSPointerHandle(void* unused, Object* apObject, void* apCopyObject)
 {
-    if (self == NULL)
+    if (apObject == NULL)
         return;
-    self->field0c = 0;
-    self->field14 = 0;
-    self->field18 = (uint64_t)&BSTScatterTableKernel_deadbeef_5;
-    self->field28 = 0;
-    BSTSetBase_CopyTo_TESObjectREFR(out, self);
+    apObject->field0c = 0;
+    apObject->field14 = 0;
+    apObject->field18 = (uint64_t)&BSTScatterTableKernel_deadbeef_5;
+    apObject->field28 = 0;
+    BSTSetBase_CopyTo_TESObjectREFR(apCopyObject, apObject);
 }
 }   // namespace ns_CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTSet_BSPointerHandle_CombatArea
 
@@ -5692,7 +5692,7 @@ void CombatBlackboardMember_CreateObject_BSTSet_BSPointerHandle(void* unused, Ob
 namespace ns_CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTSet_BSPointerHandle_CombatArea_2 {
 extern char BSTScatterTableKernel_deadbeef_5[];
 struct StringSlot { char pad[0xc]; uint32_t a, b, c; const char* str; uint64_t pad2; void* d; };
-void ConstructStringSlot(void* self, StringSlot* p) { if (p) { p->a = 0; p->b = 0; p->c = 0; p->str = BSTScatterTableKernel_deadbeef_5; p->d = 0; } }
+void ConstructStringSlot(void* self, StringSlot* apObject) { if (apObject) { apObject->a = 0; apObject->b = 0; apObject->c = 0; apObject->str = BSTScatterTableKernel_deadbeef_5; apObject->d = 0; } }
 }   // namespace ns_CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTSet_BSPointerHandle_CombatArea_2
 
 // @f4 0x141000ef0
@@ -5708,9 +5708,9 @@ class CombatAreaHoldPosition;
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAreaHoldPosition_CombatObjectBase_Destroy
 
@@ -5761,9 +5761,9 @@ namespace ns_CombatBlackboardMember_DestroyObject_BSTSet_BSPointerHandle {
 void BSTScatterTableBase_dtor_PipboyMapData(void* object);
 
 // src: reasoned — tail call on a sub-object at offset 8
-void CombatBlackboardMember_DestroyObject_BSTSet_BSPointerHandle(void* self, void* object)
+void CombatBlackboardMember_DestroyObject_BSTSet_BSPointerHandle(void* self, void* apObject)
 {
-    BSTScatterTableBase_dtor_PipboyMapData((char*)object + 8);
+    BSTScatterTableBase_dtor_PipboyMapData((char*)apObject + 8);
 }
 }   // namespace ns_CombatBlackboardMember_DestroyObject_BSTSet_BSPointerHandle
 
@@ -5843,20 +5843,20 @@ struct Shape {
     uint8_t ucType;
 };
 
-extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Shape* self, float* out)
+extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Shape* arShape, float* arLocation)
 {
-    uint8_t idx = self->ucType;
+    uint8_t idx = arShape->ucType;
     if (idx < 0xFF) {
         uint64_t offset = static_cast<uint64_t>(idx) << 6;
         void (*fn)(Shape*, float*) = *reinterpret_cast<void (**)(Shape*, float*)>(
             reinterpret_cast<uint8_t*>(CombatMathUtilities_pShapeDataArray) + offset + 8);
-        fn(self, out);
+        fn(arShape, arLocation);
     } else {
-        out[0] = NiPoint3_ZERO;
-        out[1] = NiPoint3_ZERO_y;
-        out[2] = NiPoint3_ZERO_z;
+        arLocation[0] = NiPoint3_ZERO;
+        arLocation[1] = NiPoint3_ZERO_y;
+        arLocation[2] = NiPoint3_ZERO_z;
     }
-    return self->ucType < 0xFF;
+    return arShape->ucType < 0xFF;
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatArea
 
@@ -5864,9 +5864,9 @@ extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Shape* self, flo
 namespace ns_CombatBlackboardMember_LoadObject_BSTSet_BSPointerHandle {
 void CombatBlackboardUtilities_LoadObject_CombatArea(void*, void*, void*);
 
-void CombatBlackboardMember_LoadObject_TESObjectREFR(void* apArg1, void* apArg2, void* apArg3)
+void CombatBlackboardMember_LoadObject_TESObjectREFR(void* apArg1, void* apLoadGameBuffer, void* apObject)
 {
-    CombatBlackboardUtilities_LoadObject_CombatArea(apArg2, apArg3, apArg3);
+    CombatBlackboardUtilities_LoadObject_CombatArea(apLoadGameBuffer, apObject, apObject);
 }
 }   // namespace ns_CombatBlackboardMember_LoadObject_BSTSet_BSPointerHandle
 

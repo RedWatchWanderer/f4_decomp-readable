@@ -1182,75 +1182,75 @@ public:
 };
 
 // src: symbol map (TESCombatStyle::Load)
-bool TESCombatStyle::Load(TESFile* file)
+bool TESCombatStyle::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x53)
+    if (apFile->GetTESForm() != 0x53)
         return false;
     ClearData();
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_CSGD:
-            file->GetChunkData(&m_generalData, sizeof(m_generalData));
+            apFile->GetChunkData(&m_generalData, sizeof(m_generalData));
             break;
         case CHUNK_CSME:
-            file->GetChunkData(&m_meleeData, sizeof(m_meleeData));
+            apFile->GetChunkData(&m_meleeData, sizeof(m_meleeData));
             break;
         case CHUNK_CSRA:
-            file->GetChunkData(&m_rangedData, sizeof(m_rangedData));
+            apFile->GetChunkData(&m_rangedData, sizeof(m_rangedData));
             break;
         case CHUNK_CSCR:
-            file->GetChunkData(&m_closeRangeData, sizeof(m_closeRangeData));
+            apFile->GetChunkData(&m_closeRangeData, sizeof(m_closeRangeData));
             break;
         case CHUNK_CSLR:
-            file->GetChunkData(&m_longRangeData, sizeof(m_longRangeData));
+            apFile->GetChunkData(&m_longRangeData, sizeof(m_longRangeData));
             break;
         case CHUNK_CSCV:
-            file->GetChunkData(&m_coverData, sizeof(m_coverData));
+            apFile->GetChunkData(&m_coverData, sizeof(m_coverData));
             break;
         case CHUNK_CSFL:
-            file->GetChunkData(&m_flightData, sizeof(m_flightData));
+            apFile->GetChunkData(&m_flightData, sizeof(m_flightData));
             break;
         case CHUNK_DATA:
-            file->GetChunkData(&m_flags, sizeof(m_flags));
+            apFile->GetChunkData(&m_flags, sizeof(m_flags));
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -1411,10 +1411,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESCombatStyle_lambda_f9045d47_operator_call(const uint32_t& key, void* const& item)
+bool TESCombatStyle_lambda_f9045d47_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1427,10 +1427,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESCombatStyle_lambda_0afd1125_operator_call(const uint32_t& key, void* const& item)
+bool TESCombatStyle_lambda_0afd1125_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1443,10 +1443,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESCombatStyle_lambda_cfd9703b_operator_call(void* context, ManagedObject* const& object)
+bool TESCombatStyle_lambda_cfd9703b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1479,9 +1479,9 @@ namespace ns_TESCombatStyle_lambda_1b02b3ce_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESCombatStyle_lambda_1b02b3ce_operator_call(void*, void* entry)
+bool TESCombatStyle_lambda_1b02b3ce_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESCombatStyle_lambda_1b02b3ce_operator_call
@@ -1492,9 +1492,9 @@ namespace ns_TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl(void** handle)
+bool TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl

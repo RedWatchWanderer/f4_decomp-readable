@@ -47,15 +47,15 @@ struct NiBSplineTransformInterpolator
     unsigned translationHandle, rotationHandle, scaleHandle;
     bool NiBSplineTransformInterpolator_Update_NiQuatTransform(float, void*, NiQuatTransform&);
 };
-bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQuatTransform(float time, void*, NiQuatTransform& output)
+bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQuatTransform(float fTime, void*, NiQuatTransform& kValue)
 
 {
 
-    if (lastTime == time)
+    if (lastTime == fTime)
 
     {
 
-        output = transform;
+        kValue = transform;
 
         if (!transform.Valid())
 
@@ -65,17 +65,17 @@ bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQua
 
     }
 
-    float ratio = (time - startTime) / (endTime - startTime);
+    float ratio = (fTime - startTime) / (endTime - startTime);
 
-    float values[4];
+    float afValues[4];
 
     if (translationHandle != 0xffff)
 
     {
 
-        data->NiBSplineData_GetValueDegree3(ratio, values, 3, basis, translationHandle);
+        data->NiBSplineData_GetValueDegree3(ratio, afValues, 3, basis, translationHandle);
 
-        transform.translation = NiPoint3(values[0], values[1], values[2]);
+        transform.translation = NiPoint3(afValues[0], afValues[1], afValues[2]);
 
     }
 
@@ -83,13 +83,13 @@ bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQua
 
     {
 
-        data->NiBSplineData_GetValueDegree3(ratio, values, 4, basis, rotationHandle);
+        data->NiBSplineData_GetValueDegree3(ratio, afValues, 4, basis, rotationHandle);
 
-        NiQuaternion quat(values[0], values[1], values[2], values[3]);
+        NiQuaternion kQuat(afValues[0], afValues[1], afValues[2], afValues[3]);
 
-        quat.NiQuaternion_FastNormalize();
+        kQuat.NiQuaternion_FastNormalize();
 
-        transform.rotation = quat;
+        transform.rotation = kQuat;
 
     }
 
@@ -97,19 +97,19 @@ bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQua
 
     {
 
-        data->NiBSplineData_GetValueDegree3(ratio, values, 1, basis, scaleHandle);
+        data->NiBSplineData_GetValueDegree3(ratio, afValues, 1, basis, scaleHandle);
 
-        transform.scale = values[0];
+        transform.scale = afValues[0];
 
     }
 
-    output = transform;
+    kValue = transform;
 
     if (!transform.Valid())
 
         return false;
 
-    lastTime = time;
+    lastTime = fTime;
 
     return true;
 
@@ -182,11 +182,11 @@ virtual unsigned GetNumCPs(unsigned short);
  unsigned char reserved[0x28];float x;unsigned char gap[12];float y;unsigned char gap2[8];float z;
  bool NiBSplineTransformInterpolator_GetChannelPosed(unsigned short);
 };
-bool TransformInterpolator::NiBSplineTransformInterpolator_GetChannelPosed(unsigned short channel) {
- switch(channel){
- case 0:if(GetNumCPs(channel)>0)return false;return x != -3.4028234663852886e+38f;
- case 1:if(GetNumCPs(channel)>0)return false;return y != -3.4028234663852886e+38f;
- case 2:if(GetNumCPs(channel)>0)return false;return z != -3.4028234663852886e+38f;
+bool TransformInterpolator::NiBSplineTransformInterpolator_GetChannelPosed(unsigned short usChannel) {
+ switch(usChannel){
+ case 0:if(GetNumCPs(usChannel)>0)return false;return x != -3.4028234663852886e+38f;
+ case 1:if(GetNumCPs(usChannel)>0)return false;return y != -3.4028234663852886e+38f;
+ case 2:if(GetNumCPs(usChannel)>0)return false;return z != -3.4028234663852886e+38f;
  default:return false;
  }
 }

@@ -24,15 +24,15 @@ struct SplitterTarget_777260 {
 
 void SplitterTarget_777260::init(int n) {
     int numLinks = (n * (n + 1)) >> 1;
-    hkArray<hknpSpaceSplitter::Link> links;
+    hkArray<hknpSpaceSplitter::Link> sortedTasks;
     for (int s = 0; s < n; ++s) {
         for (int i = 0; i + s < n; ++i) {
             hknpSpaceSplitter::Link l((hkUint8)i, (hkUint8)(i + s));
-            links.pushBack(l);
+            sortedTasks.pushBack(l);
         }
     }
-    m_links.setSize(links.getSize());
-    hknpSpaceSplitter::scheduleLinks(n, numLinks, links.begin(), m_links.begin());
+    m_links.setSize(sortedTasks.getSize());
+    hknpSpaceSplitter::scheduleLinks(n, numLinks, sortedTasks.begin(), m_links.begin());
 }
 }   // namespace ns_hknpSpaceSplitter_initSortedLinks
 

@@ -72,12 +72,12 @@ extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vfta
 extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
                               uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
-extern "C" void AllocateSufficient_TESForm_BSTArrayHeapAllocator(EightByteArray* array, uint32_t additional)
+extern "C" void AllocateSufficient_TESForm_BSTArrayHeapAllocator(EightByteArray* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t requested = array->size + additional;
-    if (requested > array->capacity) {
-        HeapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(uint64_t));
+    const uint32_t requested = arArray->size + auiNumToAdd;
+    if (requested > arArray->capacity) {
+        HeapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arArray };
+        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, sizeof(uint64_t));
     }
 }
 }   // namespace ns_AllocateSufficient_TESForm_BSTArrayHeapAllocator
@@ -388,11 +388,11 @@ struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void TESFormPtrArray::SetAllocSize(uint32_t newSize)
+void TESFormPtrArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, sizeof(TESForm*));
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(TESForm*));
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize
 

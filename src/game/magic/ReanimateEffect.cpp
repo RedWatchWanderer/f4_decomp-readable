@@ -27,10 +27,10 @@ namespace ns_ReanimateEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReanimateEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReanimateEffect_lambda_3917b636_operator_call
@@ -92,9 +92,9 @@ struct ItemVisitor
 	bool ReanimateEffect_lambda_4b841932_operator_call(StatefulItem*& a_item);
 };
 
-bool ItemVisitor::ReanimateEffect_lambda_4b841932_operator_call(StatefulItem*& a_item)
+bool ItemVisitor::ReanimateEffect_lambda_4b841932_operator_call(StatefulItem*& aHandle)
 {
-	StatefulItem* item = a_item;
+	StatefulItem* item = aHandle;
 	ItemManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
 	unsigned int state = item->m_flags0C & 0x70000000;
 	if (state == 0x10000000 || state == 0x20000000)
@@ -148,10 +148,10 @@ namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReanimateEffect_lambda_8cb51f91_operator_call(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_8cb51f91_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call
@@ -161,10 +161,10 @@ namespace ns_ReanimateEffect_lambda_cc1d1b7e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReanimateEffect_lambda_cc1d1b7e_operator_call(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_cc1d1b7e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReanimateEffect_lambda_cc1d1b7e_operator_call
@@ -182,10 +182,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ReanimateEffect_lambda_d9a4ba23_operator_call(void* context, Entry** item)
+bool ReanimateEffect_lambda_d9a4ba23_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -203,10 +203,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl(ManagedObject* const& object)
+bool ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -236,9 +236,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl(EventSink* sink)
+bool ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl
@@ -256,10 +256,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ReanimateEffect_lambda_264cb8b7_operator_call(void* context, Entry** item)
+bool ReanimateEffect_lambda_264cb8b7_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -277,10 +277,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReanimateEffect_lambda_264cb8b7_helper_func_cdecl(ManagedObject* const& object)
+bool ReanimateEffect_lambda_264cb8b7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -303,10 +303,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ReanimateEffect_lambda_a1af1317_operator_call(TypeMatcher* matcher, Form** slot)
+int ReanimateEffect_lambda_a1af1317_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ReanimateEffect_lambda_a1af1317_operator_call
@@ -341,9 +341,9 @@ struct Functor
     }
 };
 
-uint32_t ReanimateEffect_lambda_3384d8be_operator_call(Functor* self, Form** form)
+uint32_t ReanimateEffect_lambda_3384d8be_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ReanimateEffect_lambda_3384d8be_operator_call
 
@@ -408,9 +408,9 @@ unsigned char MagicUtilities_CanBeReanimated(unsigned __int64);
 unsigned short Actor_GetLevel(unsigned __int64);
 unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckTargetArgs*);
 
-unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* apThis)
+unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = apThis->pTarget;
+	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -420,7 +420,7 @@ unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* apThis)
 	if ((unsigned char)canBeReanimated)
 	{
 	unsigned short level = Actor_GetLevel(targetAsActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, apThis);
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
 	if ((unsigned char)checkTargetLevelMagnitude)
 	{
 	return 1;
@@ -518,10 +518,10 @@ void ReanimateEffect::Finish()
 
     Actor* pPrevAttacker = nullptr;
     unsigned int commandedHandle = hCommandedActor;
-    NiPointerActor commandedActor;
-    commandedActor.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&commandedHandle, &commandedActor.m_pObject);
-    Actor* pObject = commandedActor.m_pObject;
+    NiPointerActor spcommandedActor;
+    spcommandedActor.m_pObject = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&commandedHandle, &spcommandedActor.m_pObject);
+    Actor* pObject = spcommandedActor.m_pObject;
 
     if (pObject != nullptr)
     {
@@ -546,16 +546,16 @@ void ReanimateEffect::Finish()
             if (bHasKiller)
             {
                 unsigned int killerHandle = pObject->hMyKiller;
-                NiPointerActor prevAttacker;
-                prevAttacker.m_pObject = nullptr;
-                BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&killerHandle, &prevAttacker.m_pObject);
-                pPrevAttacker = prevAttacker.m_pObject;
+                NiPointerActor spprevAttacker;
+                spprevAttacker.m_pObject = nullptr;
+                BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&killerHandle, &spprevAttacker.m_pObject);
+                pPrevAttacker = spprevAttacker.m_pObject;
                 if (pPrevAttacker != nullptr)
                 {
                     NiRefObject* pRef = &pPrevAttacker->handleRefObject;
                     if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
                         pRef->DeleteThis();
-                    pObject = commandedActor.m_pObject;
+                    pObject = spcommandedActor.m_pObject;
                 }
             }
             Actor_Kill(pObject, pPrevAttacker, 0.0f, true, false);
@@ -748,10 +748,10 @@ public:
     bool bGettingUp;   // 0A0
 };
 
-void ReanimateEffect::LoadGame(BGSLoadFormBuffer* buffer)
+void ReanimateEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&bGettingUp, 1, 1);
-    CommandEffect::LoadGame(buffer);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bGettingUp, 1, 1);
+    CommandEffect::LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_ReanimateEffect_LoadGame
 
@@ -810,10 +810,10 @@ public:
     bool bGettingUp;   // 0A0
 };
 
-void ReanimateEffect::SaveGame(BGSSaveFormBuffer* buffer)
+void ReanimateEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    buffer->Write(bGettingUp);
-    CommandEffect::SaveGame(buffer);
+    apSaveGameBuffer->Write(bGettingUp);
+    CommandEffect::SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_ReanimateEffect_SaveGame
 

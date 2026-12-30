@@ -191,10 +191,10 @@ extern __m128 coeff0_hkaSignedQuaternion;
 
 // Four-lane arcsine: polynomial on |x| <= 0.5, half-angle identity above it.
 // src: Havok 2014.1.0 SDK (hkSseMathFuncs.inl, quadAsin)
-__m128 hkMath_quadAsin_hkaSignedQuaternion(const __m128* input) {
-    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
+__m128 hkMath_quadAsin_hkaSignedQuaternion(const __m128* xx) {
+    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *xx);
     a = _mm_min_ps(hkMath_hkSse_floatOne, a);
-    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *input);
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *xx);
 
     __m128 lessLimit = _mm_cmplt_ps(a, linearLimit_hkaSignedQuaternion);
 

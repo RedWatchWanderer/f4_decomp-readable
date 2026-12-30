@@ -266,22 +266,22 @@ void hkaSkeletonMapper::initializeBindingMaps( const hkaAnimationBinding* bindin
 	// Chain mappings
 	for ( hkInt16 c = 0; c < m_mapping.m_chainMappings.getSize(); c++ )
 	{
-		hkArray< hkInt16 > chainA;
-		hkArray< hkInt16 > chainB;
+		hkArray< hkInt16 > chainBonesA;
+		hkArray< hkInt16 > chainBonesB;
 
-		if ( !hkaSkeletonUtils::getBoneChain( *skeletonA, m_mapping.m_chainMappings[c].m_startBoneA, m_mapping.m_chainMappings[c].m_endBoneA, chainA ) )
+		if ( !hkaSkeletonUtils::getBoneChain( *skeletonA, m_mapping.m_chainMappings[c].m_startBoneA, m_mapping.m_chainMappings[c].m_endBoneA, chainBonesA ) )
 		{
 			continue;
 		}
-		if ( !hkaSkeletonUtils::getBoneChain( *skeletonB, m_mapping.m_chainMappings[c].m_startBoneB, m_mapping.m_chainMappings[c].m_endBoneB, chainB ) )
+		if ( !hkaSkeletonUtils::getBoneChain( *skeletonB, m_mapping.m_chainMappings[c].m_startBoneB, m_mapping.m_chainMappings[c].m_endBoneB, chainBonesB ) )
 		{
 			continue;
 		}
 
 		bool complete = true;
-		for ( int b = 0; b < chainA.getSize(); b++ )
+		for ( int b = 0; b < chainBonesA.getSize(); b++ )
 		{
-			if ( srcBoneToTrackIndicesOut[ chainA[b] ] < 0 )
+			if ( srcBoneToTrackIndicesOut[ chainBonesA[b] ] < 0 )
 			{
 				complete = false;
 				break;
@@ -293,9 +293,9 @@ void hkaSkeletonMapper::initializeBindingMaps( const hkaAnimationBinding* bindin
 			continue;
 		}
 
-		for ( int b = 0; b < chainB.getSize(); b++ )
+		for ( int b = 0; b < chainBonesB.getSize(); b++ )
 		{
-			const hkInt16 bone = chainB[b];  // Q14: named copy before pushBack (const T& argument)
+			const hkInt16 bone = chainBonesB[b];  // Q14: named copy before pushBack (const T& argument)
 			dstTrackToBoneIndicesOut.pushBack( bone );
 		}
 	}
@@ -352,10 +352,10 @@ void hkaSkeletonMapperData::checkMapping() const {
                 hkSimdFloat32 err = m_simpleMappings[i].m_aFromBTransform.m_translation.lengthSquared<3>();
                 hkSimdFloat32 tol = hkSimdFloat32::fromFloat(1e-4f);
                 if (err > tol) {
-                    char buf[512];
-                    hkErrStream os(buf, 512);
-                    os << "Bones A:" << boneA.m_name << " and B:" << boneB.m_name << " are not fully aligned (error :" << err << str_empty_58;
-                    hkError_messageWarning(0xabbaefbf, buf, "Mapper\\hkaSkeletonMapper.cpp", 0x3a0);
+                    char assertBuf[512];
+                    hkErrStream ostr(assertBuf, 512);
+                    ostr << "Bones A:" << boneA.m_name << " and B:" << boneB.m_name << " are not fully aligned (error :" << err << str_empty_58;
+                    hkError_messageWarning(0xabbaefbf, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 0x3a0);
                 }
             }
         }
@@ -366,10 +366,10 @@ void hkaSkeletonMapperData::checkMapping() const {
                 return;
             }
         }
-        char buf[512];
-        hkErrStream os(buf, 512);
-        os << str_None_of_the_bones_in_skeleton_have_trans;
-        hkError_messageWarning(0xabba77a5, buf, "Mapper\\hkaSkeletonMapper.cpp", 0x3b7);
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, 512);
+        ostr << str_None_of_the_bones_in_skeleton_have_trans;
+        hkError_messageWarning(0xabba77a5, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 0x3b7);
     }
 }
 }   // namespace ns_hkaSkeletonMapper_checkMapping
@@ -486,9 +486,9 @@ class hkaSkeletonMapper : public hkReferencedObject
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 // src: PC_PDB_2019 0x141874d00
-void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapping)
+void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& m_mapping)
 {
-	const int numBonesB = mapping.m_skeletonB->m_bones.getSize();
+	const int numBonesB = m_mapping.m_skeletonB->m_bones.getSize();
 	hkLocalArray<int> mappedCount(numBonesB);
 	mappedCount.setSizeUnchecked(numBonesB);
 	for (int i = 0; i < numBonesB; i++)
@@ -496,11 +496,11 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 		mappedCount[i] = 0;
 	}
 
-	for (int i = 0; i < mapping.m_simpleMappings.getSize(); i++)
+	for (int i = 0; i < m_mapping.m_simpleMappings.getSize(); i++)
 	{
-		const hkaSkeletonMapperData::SimpleMapping& sm = mapping.m_simpleMappings[i];
+		const hkaSkeletonMapperData::SimpleMapping& sm = m_mapping.m_simpleMappings[i];
 
-		if (!checkTransform(mapping.m_mappingType, sm.m_aFromBTransform))
+		if (!checkTransform(m_mapping.m_mappingType, sm.m_aFromBTransform))
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -508,7 +508,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0xabbabac1, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 981);
 		}
 
-		if (sm.m_boneA < 0 || sm.m_boneA >= mapping.m_skeletonA->m_bones.getSize())
+		if (sm.m_boneA < 0 || sm.m_boneA >= m_mapping.m_skeletonA->m_bones.getSize())
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -516,7 +516,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0xabba3f01, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 986);
 		}
 
-		if (sm.m_boneB < 0 || sm.m_boneB >= mapping.m_skeletonB->m_bones.getSize())
+		if (sm.m_boneB < 0 || sm.m_boneB >= m_mapping.m_skeletonB->m_bones.getSize())
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -534,11 +534,11 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 		}
 	}
 
-	for (int i = 0; i < mapping.m_chainMappings.getSize(); i++)
+	for (int i = 0; i < m_mapping.m_chainMappings.getSize(); i++)
 	{
-		const hkaSkeletonMapperData::ChainMapping& cm = mapping.m_chainMappings[i];
+		const hkaSkeletonMapperData::ChainMapping& cm = m_mapping.m_chainMappings[i];
 
-		if (!checkTransform(mapping.m_mappingType, cm.m_startAFromBTransform))
+		if (!checkTransform(m_mapping.m_mappingType, cm.m_startAFromBTransform))
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -546,7 +546,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0xabbabac1, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1012);
 		}
 
-		if (!checkTransform(mapping.m_mappingType, cm.m_endAFromBTransform))
+		if (!checkTransform(m_mapping.m_mappingType, cm.m_endAFromBTransform))
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -570,7 +570,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0xabba819f, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1027);
 		}
 
-		if (cm.m_endBoneA < 0 || cm.m_endBoneA >= mapping.m_skeletonA->m_bones.getSize())
+		if (cm.m_endBoneA < 0 || cm.m_endBoneA >= m_mapping.m_skeletonA->m_bones.getSize())
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -578,7 +578,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0x17626ee1, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1032);
 		}
 
-		if (cm.m_startBoneA < 0 || cm.m_startBoneA >= mapping.m_skeletonA->m_bones.getSize())
+		if (cm.m_startBoneA < 0 || cm.m_startBoneA >= m_mapping.m_skeletonA->m_bones.getSize())
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -586,7 +586,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0x6073fdc, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1037);
 		}
 
-		if (cm.m_endBoneB < 0 || cm.m_endBoneB >= mapping.m_skeletonB->m_bones.getSize())
+		if (cm.m_endBoneB < 0 || cm.m_endBoneB >= m_mapping.m_skeletonB->m_bones.getSize())
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -594,7 +594,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0x19a18bfd, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1042);
 		}
 
-		if (cm.m_startBoneB < 0 || cm.m_startBoneB >= mapping.m_skeletonB->m_bones.getSize())
+		if (cm.m_startBoneB < 0 || cm.m_startBoneB >= m_mapping.m_skeletonB->m_bones.getSize())
 		{
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -602,14 +602,14 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 			hkError_messageWarning(0xfb695b1, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1047);
 		}
 
-		for (int b = cm.m_endBoneB; b >= cm.m_startBoneB; b = mapping.m_skeletonB->m_parentIndices[b])
+		for (int b = cm.m_endBoneB; b >= cm.m_startBoneB; b = m_mapping.m_skeletonB->m_parentIndices[b])
 		{
 			mappedCount[b]++;
 			if (mappedCount[b] > 1)
 			{
 				char assertBuf[512];
 				hkErrStream ostr(assertBuf, sizeof(assertBuf));
-				ostr << "Improperly mapped bone found. Bone \"" << mapping.m_skeletonB->m_bones[b].m_name << "\" has been mapped more than once.";
+				ostr << "Improperly mapped bone found. Bone \"" << m_mapping.m_skeletonB->m_bones[b].m_name << "\" has been mapped more than once.";
 				hkError_messageWarning(0xabba819f, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 1059);
 			}
 		}

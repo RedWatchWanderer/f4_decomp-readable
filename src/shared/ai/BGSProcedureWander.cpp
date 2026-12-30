@@ -82,9 +82,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureWander_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureWander_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -103,10 +103,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureWander_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BGSProcedureWander_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -209,10 +209,10 @@ Result* BGSProcedureBase_ParameterArray_GetParam_2(void* context, int mode, void
 void BGSProcedureWanderExecState_ProcessLow(Sub* sub, BGSProcessContext* holder, uint8_t bit);
 void BGSProcedureWanderExecState_ProcessHigh(Sub* sub, BGSProcessContext* holder, uint8_t bit);
 
-void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* holder)
+void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* arContext)
 {
-	BGSProcessParams* inner = holder->rParams;
-	Sub* sub = holder->rExecState;
+	BGSProcessParams* inner = arContext->rParams;
+	Sub* sub = arContext->rExecState;
 	void* extra = inner->PackageData;
 
 	Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->Parameters_ParametersA_pBuffer, 2, extra);
@@ -225,13 +225,13 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* h
 	Checker* checker = sub->checker;
 	if (checker == 0 || !checker->unk98())
 	{
-		source->InitExecState(holder);
+		source->InitExecState(arContext);
 		checker = sub->checker;
 		if (checker == 0 || !checker->unk98())
 			return;
 	}
 
-	BGSProcessParams* current = holder->rParams;
+	BGSProcessParams* current = arContext->rParams;
 	if (current->rProcessingActor[96] == 0)
 		return;
 
@@ -240,11 +240,11 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* h
 	{
 		--state;
 		if (state <= 2)
-			BGSProcedureWanderExecState_ProcessLow(sub, holder, bit);
+			BGSProcedureWanderExecState_ProcessLow(sub, arContext, bit);
 	}
 	else
 	{
-		BGSProcedureWanderExecState_ProcessHigh(sub, holder, bit);
+		BGSProcedureWanderExecState_ProcessHigh(sub, arContext, bit);
 	}
 }
 }   // namespace ns_BGSProcedureWander_Process
@@ -562,10 +562,10 @@ struct BGSProcedureWanderExecState {
     void BGSProcedureWanderExecState_SetTimeRemaining(float delta);
 };
 
-void BGSProcedureWanderExecState::BGSProcedureWanderExecState_SetTimeRemaining(float delta)
+void BGSProcedureWanderExecState::BGSProcedureWanderExecState_SetTimeRemaining(float afTime)
 {
     if (fDelayTimer - AITimer_fTimer > 0.0f) {
-        fDelayTimer = AITimer_fTimer + delta;
+        fDelayTimer = AITimer_fTimer + afTime;
     }
 }
 }   // namespace ns_BGSProcedureWanderExecState_SetTimeRemaining
@@ -727,12 +727,12 @@ struct BGSProcedureWanderExecState
     void BGSProcedureWanderExecState_Init(IAIWorldLocation* source, bool flag, float value);
 };
 
-void BGSProcedureWanderExecState::BGSProcedureWanderExecState_Init(IAIWorldLocation* source, bool flag, float value)
+void BGSProcedureWanderExecState::BGSProcedureWanderExecState_Init(IAIWorldLocation* apLocation, bool abPreferredOnly, float afMinDist)
 {
-    pLocation = source->GetTarget();
+    pLocation = apLocation->GetTarget();
     fDelayTimer = AITimer_fTimer;
-    fMinDist = value;
-    bPreferredOnly = flag;
+    fMinDist = afMinDist;
+    bPreferredOnly = abPreferredOnly;
     FramesWaitedForSuccess = 0;
 }
 }   // namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation
@@ -1421,9 +1421,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureWander_lambda_b374c971_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureWander_lambda_b374c971_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1435,9 +1435,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureWander_lambda_661e83b7_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureWander_lambda_661e83b7_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1450,10 +1450,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureWander_lambda_22ff365c_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureWander_lambda_22ff365c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1470,10 +1470,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureWander_lambda_22ff365c_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureWander_lambda_22ff365c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1489,9 +1489,9 @@ namespace ns_BGSProcedureWander_lambda_c13a2231_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureWander_lambda_c13a2231_operator_call(void*, void** handle)
+bool BGSProcedureWander_lambda_c13a2231_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureWander_lambda_c13a2231_operator_call
@@ -1503,9 +1503,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureWander_lambda_c13a2231_helper_func_cdecl(void* const& item)
+bool BGSProcedureWander_lambda_c13a2231_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureWander_lambda_c13a2231_helper_func_cdecl
@@ -1531,11 +1531,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t BGSProcedureWander_lambda_a5373626_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t BGSProcedureWander_lambda_a5373626_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -1571,9 +1571,9 @@ struct Functor
     }
 };
 
-uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** form)
+uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_BGSProcedureWander_lambda_55b30771_operator_call
 
@@ -2093,9 +2093,9 @@ struct Entry18b
 };
 extern Entry18b kProcedureWanderParamTypes_0_bRequired[];
 
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes(void* apThis, unsigned int auiIndex)
+unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes(void* apThis, unsigned int iparamIndex)
 {
-	return kProcedureWanderParamTypes_0_bRequired[auiIndex].ucValue;
+	return kProcedureWanderParamTypes_0_bRequired[iparamIndex].ucValue;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes
 
@@ -2108,7 +2108,7 @@ void* BGSProcedureTyped_QExpectedParamName_kProcedureWanderParamTypes(void* self
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes {
 extern "C" char kProcedureWanderParamTypes_0_pTypeCheck[];
 
-void* BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWanderParamTypes_0_pTypeCheck + (unsigned __int64)i * 24); }
+void* BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes(void* self, unsigned iparamIndex) { return *(void**)(kProcedureWanderParamTypes_0_pTypeCheck + (unsigned __int64)iparamIndex * 24); }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes
 
 // @f4 0x140716ba0
@@ -2135,9 +2135,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes(uint32_t iparamIndex)
 {
-    kProcedureWanderParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureWanderParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes
 
@@ -2206,10 +2206,10 @@ struct PathingRequestClosePoint
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release(PathingRequestClosePoint* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release(PathingRequestClosePoint* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release
 
@@ -2271,9 +2271,9 @@ struct PathingRequestClosePoint {
     void PathingRequestClosePoint_SetMaxDistance(float a_value);
 };
 
-void PathingRequestClosePoint::PathingRequestClosePoint_SetMaxDistance(float a_value)
+void PathingRequestClosePoint::PathingRequestClosePoint_SetMaxDistance(float afDistance)
 {
-    fMaxDistance = a_value;
+    fMaxDistance = afDistance;
 }
 }   // namespace ns_PathingRequestClosePoint_SetMaxDistance
 
@@ -2334,9 +2334,9 @@ struct PathingRequestClosePoint {
     void PathingRequestClosePoint_SetMinDistance(float a_value);
 };
 
-void PathingRequestClosePoint::PathingRequestClosePoint_SetMinDistance(float a_value)
+void PathingRequestClosePoint::PathingRequestClosePoint_SetMinDistance(float afDistance)
 {
-    fMinDistance = a_value;
+    fMinDistance = afDistance;
 }
 }   // namespace ns_PathingRequestClosePoint_SetMinDistance
 
@@ -2367,10 +2367,10 @@ struct PathingRequestClosePoint
     void SetNonPreferredTrisOnly(bool value);
 };
 
-void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool value)
+void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly)
 {
-    NonPreferredTrisOnly = value;
-    if (value != 0)
+    NonPreferredTrisOnly = aNonPreferredTrisOnly;
+    if (aNonPreferredTrisOnly != 0)
     {
         bPreferredTrisOnly = 0;
     }
@@ -2387,10 +2387,10 @@ struct PathingRequestClosePoint
     void SetPreferredTrisOnly(bool value);
 };
 
-void PathingRequestClosePoint::SetPreferredTrisOnly(bool value)
+void PathingRequestClosePoint::SetPreferredTrisOnly(bool abPreferredTrisOnly)
 {
-    bPreferredTrisOnly = value;
-    if (value != 0)
+    bPreferredTrisOnly = abPreferredTrisOnly;
+    if (abPreferredTrisOnly != 0)
         NonPreferredTrisOnly = 0;
 }
 }   // namespace ns_PathingRequestClosePoint_SetPreferredTrisOnly
@@ -2403,7 +2403,7 @@ struct PathingRequestClosePoint {
     void SetStochasticGoalSearch(bool v);
 };
 
-void PathingRequestClosePoint::SetStochasticGoalSearch(bool v) { bStochastic = v; }
+void PathingRequestClosePoint::SetStochasticGoalSearch(bool abStochastic) { bStochastic = abStochastic; }
 }   // namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch
 
 // @f4 0x142a61fc0

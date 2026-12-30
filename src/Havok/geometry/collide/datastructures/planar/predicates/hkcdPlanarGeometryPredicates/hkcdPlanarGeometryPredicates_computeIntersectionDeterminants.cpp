@@ -11,51 +11,51 @@ extern "C" {
 // src: PC_PDB_2019 0x141ff4720
 void __cdecl hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
     const Plane (&planes)[3],
-    hkSimdInt<256>* detX,
-    hkSimdInt<256>* detY,
-    hkSimdInt<256>* detZ,
-    hkSimdInt<256>* detW)
+    hkSimdInt<256>* outDetX,
+    hkSimdInt<256>* outDetY,
+    hkSimdInt<256>* outDetZ,
+    hkSimdInt<256>* outDetW)
 {
-    hkInt64Vector4 iNrmA, iNrmB, iNrmC;
-    planes[0].getExactNormal(iNrmA);
+    hkInt64Vector4 iNrm0, iNrmB, iNrmC;
+    planes[0].getExactNormal(iNrm0);
     planes[1].getExactNormal(iNrmB);
     planes[2].getExactNormal(iNrmC);
 
-    hkInt128Vector4 nAB; nAB.setCross(iNrmA, iNrmB);
+    hkInt128Vector4 nAB; nAB.setCross(iNrm0, iNrmB);
     hkInt128Vector4 nBC; nBC.setCross(iNrmB, iNrmC);
-    hkInt128Vector4 nCA; nCA.setCross(iNrmC, iNrmA);
+    hkInt128Vector4 nCA; nCA.setCross(iNrmC, iNrm0);
 
-    hkSimdInt<128> iOffA, iOffB, iOffC;
-    planes[0].getExactOffset(iOffA);
-    planes[1].getExactOffset(iOffB);
-    planes[2].getExactOffset(iOffC);
+    hkSimdInt<128> iOffset0, iOffset1, iOffset2;
+    planes[0].getExactOffset(iOffset0);
+    planes[1].getExactOffset(iOffset1);
+    planes[2].getExactOffset(iOffset2);
 
-    if ( detX )
+    if ( outDetX )
     {
         hkSimdInt<256> d;
-        d.setMul(iOffA, nBC.m_x);
-        d.addMul(iOffB, nCA.m_x);
-        d.addMul(iOffC, nAB.m_x);
-        detX->setNeg(d);
+        d.setMul(iOffset0, nBC.m_x);
+        d.addMul(iOffset1, nCA.m_x);
+        d.addMul(iOffset2, nAB.m_x);
+        outDetX->setNeg(d);
     }
-    if ( detY )
+    if ( outDetY )
     {
         hkSimdInt<256> d;
-        d.setMul(iOffA, nBC.m_y);
-        d.addMul(iOffB, nCA.m_y);
-        d.addMul(iOffC, nAB.m_y);
-        detY->setNeg(d);
+        d.setMul(iOffset0, nBC.m_y);
+        d.addMul(iOffset1, nCA.m_y);
+        d.addMul(iOffset2, nAB.m_y);
+        outDetY->setNeg(d);
     }
-    if ( detZ )
+    if ( outDetZ )
     {
         hkSimdInt<256> d;
-        d.setMul(iOffA, nBC.m_z);
-        d.addMul(iOffB, nCA.m_z);
-        d.addMul(iOffC, nAB.m_z);
-        detZ->setNeg(d);
+        d.setMul(iOffset0, nBC.m_z);
+        d.addMul(iOffset1, nCA.m_z);
+        d.addMul(iOffset2, nAB.m_z);
+        outDetZ->setNeg(d);
     }
-    if ( detW )
+    if ( outDetW )
     {
-        *detW = nBC.dot<3>(iNrmA);
+        *outDetW = nBC.dot<3>(iNrm0);
     }
 }

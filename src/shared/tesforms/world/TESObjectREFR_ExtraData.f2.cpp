@@ -422,7 +422,7 @@ struct TESObjectREFR {
 };
 
 // Store `value` in the reference's type-0x27 extra data; drop the entry when it equals the base object's default.
-void TESObjectREFR::TESObjectREFR_SetTimeLeft(float value)
+void TESObjectREFR::TESObjectREFR_SetTimeLeft(float afVal)
 {
     BaseObject* base = baseObject->formType == 0x22 ? baseObject : NULL;
     if (base == NULL)
@@ -432,18 +432,18 @@ void TESObjectREFR::TESObjectREFR_SetTimeLeft(float value)
     FloatExtraData* extra = extraList->GetByType(0x27);
     if (extra != NULL)
     {
-        if (value == static_cast<float>(base->defaultValue))
+        if (afVal == static_cast<float>(base->defaultValue))
         {
             ExtraDataList_RemoveExtra_BSExtraData(extraList, extra, true);
         }
         else
         {
-            extra->value = value;
+            extra->value = afVal;
         }
     }
-    else if (value != static_cast<float>(base->defaultValue))
+    else if (afVal != static_cast<float>(base->defaultValue))
     {
-        ExtraDataList_SetTimeLeft(extraList, value);
+        ExtraDataList_SetTimeLeft(extraList, afVal);
     }
 }
 }   // namespace ns_TESObjectREFR_SetTimeLeft

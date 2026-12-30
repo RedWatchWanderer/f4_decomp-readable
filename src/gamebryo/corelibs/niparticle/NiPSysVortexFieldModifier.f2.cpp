@@ -32,9 +32,9 @@ struct NiPSysVortexFieldModifier
 
 bool NiPSysFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* other);
 
-bool NiPSysVortexFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* other)
+bool NiPSysVortexFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* pkObject)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
+	return NiPSysFieldModifier_IsEqual(self, pkObject) && pkObject->m_kDirection_x == self->m_kDirection_x && pkObject->m_kDirection_y == self->m_kDirection_y && pkObject->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysVortexFieldModifier_IsEqual
 
@@ -680,10 +680,10 @@ public:
 NiPoint3 NiPSysVortexFieldModifier::VortexDirection(NiPoint3& kVortexPos, NiPoint3& kDirection, NiPoint3& kParticle)
 {
     NiPoint3 kOffset = kParticle - kVortexPos;
-    NiPoint3 kRadial = kOffset - kDirection * (kDirection * kOffset);
-    if (kRadial == NiPoint3_ZERO)
-        return kRadial;
-    return kDirection.UnitCross(kRadial);
+    NiPoint3 kDiff = kOffset - kDirection * (kDirection * kOffset);
+    if (kDiff == NiPoint3_ZERO)
+        return kDiff;
+    return kDirection.UnitCross(kDiff);
 }
 }   // namespace ns_NiPSysVortexFieldModifier_VortexDirection
 

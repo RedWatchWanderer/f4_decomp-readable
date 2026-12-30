@@ -21,12 +21,12 @@ struct ShadowBufferDefinitionStorage
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* name);
 
 // src: RTTI hclBufferDefinition and hclShadowBufferDefinition vtables; reasoned initialization name.
-void InitializeShadowBufferDefinition(ShadowBufferDefinitionStorage* definition)
+void InitializeShadowBufferDefinition(ShadowBufferDefinitionStorage* p)
 {
-    if (definition) {
-        definition->vtable = hclBufferDefinition_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&definition->name);
-        definition->vtable = hclShadowBufferDefinition_vftable;
+    if (p) {
+        p->vtable = hclBufferDefinition_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->name);
+        p->vtable = hclShadowBufferDefinition_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclShadowBufferDefinition
@@ -42,9 +42,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclShadowBufferDefinition(Object* apArg1)
+void cleanupLoadedObjecthclShadowBufferDefinition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclShadowBufferDefinition
 
@@ -67,9 +67,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclShadowBufferDefinition()
 {
-    ConstraintSet object;
-    object.vftable = hclBufferDefinition_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclBufferDefinition_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclShadowBufferDefinition_vftable;
 }
 }   // namespace ns_getVtablehclShadowBufferDefinition

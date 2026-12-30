@@ -80,12 +80,12 @@ extern char BSUtilities_pPersonalPath[];
 void PathConcat(char* path, uint32_t capacity, const char* suffix);
 void BSFixedString_operator_shl(FixedString* output, const char* path);
 
-void BSLog_MakeLogPath(const char* suffix, FixedString* output)
+void BSLog_MakeLogPath(const char* apLogSubdir, FixedString* arOutPath)
 {
-    char path[260];
-    strcpy_s(path, sizeof(path), BSUtilities_pPersonalPath);
-    PathConcat(path, sizeof(path), suffix ? suffix : "");
-    for (char* cursor = path; cursor != path + sizeof(path); ++cursor)
+    char plogPathBuffer[260];
+    strcpy_s(plogPathBuffer, sizeof(plogPathBuffer), BSUtilities_pPersonalPath);
+    PathConcat(plogPathBuffer, sizeof(plogPathBuffer), apLogSubdir ? apLogSubdir : "");
+    for (char* cursor = plogPathBuffer; cursor != plogPathBuffer + sizeof(plogPathBuffer); ++cursor)
     {
         const char current = *cursor;
         if (!current)
@@ -93,7 +93,7 @@ void BSLog_MakeLogPath(const char* suffix, FixedString* output)
         if (current == '/')
             *cursor = '\\';
     }
-    BSFixedString_operator_shl(output, path);
+    BSFixedString_operator_shl(arOutPath, plogPathBuffer);
 }
 }   // namespace ns_BSLog_MakeLogPath
 
@@ -712,7 +712,7 @@ bool CreateFolderAndParents(const char *path)
 namespace ns_WriteToFile {
 int BSSystemFile_DoWrite(__int64, __int64, __int64, __int64);
 
-int WriteToFile_BSSystemFile_char(__int64 obj, __int64 value, int value2)
+int WriteToFile_BSSystemFile_char(__int64 akFile, __int64 value, int auiBufferLength)
 {
     __int64 value3;
     __int64 value4;
@@ -720,15 +720,15 @@ int WriteToFile_BSSystemFile_char(__int64 obj, __int64 value, int value2)
     unsigned char flag;
     unsigned int doWrite;
     value3 = value;
-    value4 = (unsigned int)value2;
+    value4 = (unsigned int)auiBufferLength;
     value5 = 0;
     flag = 1;
-    if (value2 != (unsigned int)0) {
+    if (auiBufferLength != (unsigned int)0) {
         again:
         if (flag != 0) {
-            doWrite = BSSystemFile_DoWrite(obj, value3, value4, (__int64)&value5);
-            *(int*)obj &= -2147483647 - 1;
-            *(int*)obj |= (int)doWrite;
+            doWrite = BSSystemFile_DoWrite(akFile, value3, value4, (__int64)&value5);
+            *(int*)akFile &= -2147483647 - 1;
+            *(int*)akFile |= (int)doWrite;
             if (doWrite != 0) {
                 flag = 0;
             } else {
@@ -756,13 +756,13 @@ struct PointerArray
     int32_t Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& item, uint32_t start) const;
 };
 
-int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& item, uint32_t start) const
+int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t found = -1;
     const uint32_t entryCount = count;
-    for (uint32_t index = start; index < entryCount && found == -1; ++index)
+    for (uint32_t index = aiStartIndex; index < entryCount && found == -1; ++index)
     {
-        if (entries[index] == item)
+        if (entries[index] == arValue)
             found = index;
     }
     return found;
@@ -779,11 +779,11 @@ struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSLogPtrArray& array, BSLog*& key)
+uint32_t Find(BSLogPtrArray& arArray, BSLog*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSLog**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSLog**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -864,12 +864,12 @@ struct PointerArray {
 };
 
 // src: reasoned name (BSTArray push_back: appends one slot, copies the pointer into it and returns its index)
-uint32_t PointerArray::push_back(void* const& item)
+uint32_t PointerArray::push_back(void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
     if (index != 0xFFFFFFFF) {
-        new (static_cast<void**>(allocator.data) + index) void*(item);
+        new (static_cast<void**>(allocator.data) + index) void*(aValue);
     }
     return index;
 }
@@ -903,10 +903,10 @@ struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLogPtrArray::Clear(bool freeMemory)
+void BSLogPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -924,9 +924,9 @@ struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSLogPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSLogPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSLog*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSLog*));
 }
 }   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_MoveItems
 

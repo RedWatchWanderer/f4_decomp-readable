@@ -29,21 +29,21 @@ struct ScaleResult {
     bool Matches(void* other, float value);
 };
 
-bool ScaleResult::Matches(void* other, float value)
+bool ScaleResult::Matches(void* apPoint, float afDistance)
 {
-    if (other == 0) {
+    if (apPoint == 0) {
         return false;
     }
     bool inRange;
-    if (value > fdist) {
-        float diff = value - fdist;
+    if (afDistance > fdist) {
+        float diff = afDistance - fdist;
         inRange = !(diff >= real_3a83126f);
     } else {
-        float diff = fdist - value;
+        float diff = fdist - afDistance;
         inRange = !(diff >= real_3a83126f);
     }
     if (inRange) {
-        if (TESRegionPoint_operator_eq(other, this)) {
+        if (TESRegionPoint_operator_eq(apPoint, this)) {
             return true;
         }
     }
@@ -147,7 +147,7 @@ struct TESRegionPointList {
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionPointList::SetDistanceInsideAtMax(unsigned int value) { this->value = value; }
+void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance) { this->value = aiDistance; }
 }   // namespace ns_TESRegionPointList_SetDistanceInsideAtMax
 
 // @f4 0x140297670
@@ -698,10 +698,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegionPointList_lambda_0e671296_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionPointList_lambda_0e671296_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -714,10 +714,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegionPointList_lambda_e10049c8_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionPointList_lambda_e10049c8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -730,10 +730,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESRegionPointList_lambda_e9d86f48_operator_call(void* context, ManagedObject* const& object)
+bool TESRegionPointList_lambda_e9d86f48_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -750,10 +750,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESRegionPointList_lambda_e9d86f48_helper_func_cdecl(ManagedObject* const& object)
+bool TESRegionPointList_lambda_e9d86f48_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -768,9 +768,9 @@ namespace ns_TESRegionPointList_lambda_9278667e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESRegionPointList_lambda_9278667e_operator_call(void*, void* entry)
+bool TESRegionPointList_lambda_9278667e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionPointList_lambda_9278667e_operator_call
@@ -781,9 +781,9 @@ namespace ns_TESRegionPointList_lambda_9278667e_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESRegionPointList_lambda_9278667e_helper_func_cdecl(void** handle)
+bool TESRegionPointList_lambda_9278667e_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionPointList_lambda_9278667e_helper_func_cdecl
@@ -861,10 +861,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -873,8 +873,8 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** source, Va
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -884,7 +884,7 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** source, Va
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_TESRegionPoint_AddHead
 
@@ -919,7 +919,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_TESRegionPoint_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -942,8 +942,8 @@ void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeD
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_TESRegionPoint_RemoveAll(second, 0);
@@ -957,8 +957,8 @@ void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeD
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_TESRegionPoint_RemoveAll(node, 0);
@@ -985,15 +985,15 @@ struct ListNode
 
 typedef void (*ReleaseNode)(ListNode* node, void* context);
 
-void BSSimpleList_TESRegionPoint_RemoveAll(ListNode* head, ReleaseNode releaseNode, void* context)
+void BSSimpleList_TESRegionPoint_RemoveAll(ListNode* head, ReleaseNode apDeallocateFn, void* apArg)
 {
     while (head->next)
     {
         ListNode* following = head->next->next;
         head->next->next = 0;
-        if (releaseNode)
+        if (apDeallocateFn)
         {
-            releaseNode(head->next, context);
+            apDeallocateFn(head->next, apArg);
         }
         else
         {
@@ -1038,7 +1038,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -1047,9 +1047,9 @@ void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback callbac
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

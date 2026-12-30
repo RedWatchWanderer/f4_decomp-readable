@@ -91,9 +91,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -117,9 +117,9 @@ namespace ns_NavMeshInfo_lambda_862a1e8d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool NavMeshInfo_lambda_862a1e8d_operator_call(void*, void** handle)
+bool NavMeshInfo_lambda_862a1e8d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NavMeshInfo_lambda_862a1e8d_operator_call
@@ -149,10 +149,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool NavMeshInfo_lambda_af45bc5b_operator_call(void* context, Entry** item)
+bool NavMeshInfo_lambda_af45bc5b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -170,10 +170,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NavMeshInfo_lambda_af45bc5b_helper_func_cdecl(ManagedObject* const& object)
+bool NavMeshInfo_lambda_af45bc5b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -380,12 +380,12 @@ struct EntryPointerScrapArray : BSScrapArrayAllocator {
 };
 
 // Appends a copy of a_item; returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t EntryPointerScrapArray::BSTArray_Add_NavMeshInfo(const EntryPointer8& a_item)
+uint32_t EntryPointerScrapArray::BSTArray_Add_NavMeshInfo(const EntryPointer8& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(EntryPointer8));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<EntryPointer8*>(data)[index]) EntryPointer8(a_item);
+        new (&static_cast<EntryPointer8*>(data)[index]) EntryPointer8(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_NavMeshInfo
@@ -428,15 +428,15 @@ public:
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t index, const uint32_t* value)
+bool BSTArray_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, const uint32_t* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, index, sizeof(uint32_t));
+    bool ok = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(uint32_t));
     if (ok)
     {
-        uint32_t* slot = &array->data[index];
+        uint32_t* slot = &array->data[aiIndex];
         if (slot)
-            *slot = *value;
+            *slot = *aValue;
     }
     return ok;
 }

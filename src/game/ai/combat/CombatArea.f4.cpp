@@ -1001,10 +1001,10 @@ inline TESForm* ReferenceSpace(TESForm* form) {
     return form && form->AsReference() ? reinterpret_cast<TESObjectREFR*>(form)->GetSpace() : form;
 }
 // src: PC_PDB_2019 0x140ffbcf0
-CombatAreaReference::CombatAreaReference(CombatController* controller,TESForm* form,const CombatMathUtilities::GenericShape& shape)
-    : CombatAreaShape(controller,ReferenceSpace(form),shape)
+CombatAreaReference::CombatAreaReference(CombatController* apCombatController,TESForm* apForm,const CombatMathUtilities::GenericShape& arShape)
+    : CombatAreaShape(apCombatController,ReferenceSpace(apForm),arShape)
 {
-    hRef = form ? BSPointerHandle<TESObjectREFR>(form->AsReference()) : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
+    hRef = apForm ? BSPointerHandle<TESObjectREFR>(apForm->AsReference()) : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
     UpdateTimer.Start(0.25f);
 }
 }   // namespace ns_CombatAreaReference_ctor
@@ -2792,14 +2792,14 @@ struct CombatEventSource
     BSSpinLock lock;
 };
 
-bool CombatEventSource::CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* arDelegate)
 {
     AutoLock guard(lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent

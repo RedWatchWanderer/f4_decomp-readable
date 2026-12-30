@@ -58,16 +58,16 @@ struct RuntimeInfo
     uint32_t m_numSolverResults;
 };
 
-void hkpFixedConstraintData_getRuntimeInfo(const hkpFixedConstraintData* object, bool flag, RuntimeInfo* result)
+void hkpFixedConstraintData_getRuntimeInfo(const hkpFixedConstraintData* object, bool wantRuntime, RuntimeInfo* infoOut)
 {
-    if (!flag && real_7f7fffee == object->m_atoms_m_ballSocket_m_breachImpulse)
+    if (!wantRuntime && real_7f7fffee == object->m_atoms_m_ballSocket_m_breachImpulse)
     {
-        result->m_sizeOfExternalRuntime = 0;
-        result->m_numSolverResults = 0;
+        infoOut->m_sizeOfExternalRuntime = 0;
+        infoOut->m_numSolverResults = 0;
         return;
     }
 
-    result->m_numSolverResults = 6;
-    result->m_sizeOfExternalRuntime = 0x30;
+    infoOut->m_numSolverResults = 6;
+    infoOut->m_sizeOfExternalRuntime = 0x30;
 }
 }   // namespace ns_hkpFixedConstraintData_getRuntimeInfo

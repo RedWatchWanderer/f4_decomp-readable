@@ -135,16 +135,16 @@ class hkTrackerLayoutCalculator : public hkReferencedObject
 };
 
 // src: PC_PDB_2019 0x141abcf80
-void hkTrackerLayoutCalculator::setLayout(const Node* node, const hkTrackerTypeLayout* layout)
+void hkTrackerLayoutCalculator::setLayout(const Node* type, const hkTrackerTypeLayout* layout)
 {
-	hkPointerMap<const Node*, const hkTrackerTypeLayout*>::Iterator iter = m_layoutMap.findKey(node);
+	hkPointerMap<const Node*, const hkTrackerTypeLayout*>::Iterator iter = m_layoutMap.findKey(type);
 	if (m_layoutMap.isValid(iter))
 	{
 		const hkTrackerTypeLayout* old = m_layoutMap.getValue(iter);
 		old->removeReference();
 	}
 	layout->addReference();
-	m_layoutMap.insert(node, layout);
+	m_layoutMap.insert(type, layout);
 }
 }   // namespace ns_hkTrackerLayoutCalculator_setLayout
 
@@ -401,10 +401,10 @@ hk_size_t hkTrackerLayoutCalculator::calcTypeSize(const hkTrackerTypeTreeNode* t
                 m_sizeMap.insert(hkContainerHeapAllocator::s_alloc, (hkUint64)type, size);
                 return size;
             }
-            hkTrackerLayoutTypeInfo info;
-            hkResult res = calcTypeInfo(type, info);
+            hkTrackerLayoutTypeInfo typeInfo;
+            hkResult res = calcTypeInfo(type, typeInfo);
             if (res == HK_SUCCESS) {
-                return info.m_size;
+                return typeInfo.m_size;
             }
             size = _calcTypeSizeFromMember(type);
             if (size) {
@@ -433,9 +433,9 @@ struct hkTrackerLayoutCalculator
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, void*, void*);
 
-void hkTrackerLayoutCalculator::setTypeSize(void* apArg2, void* apArg3)
+void hkTrackerLayoutCalculator::setTypeSize(void* type, void* size)
 {
-    hkMapBase_insert_uint64(&m50, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
+    hkMapBase_insert_uint64(&m50, hkContainerHeapAllocator_s_alloc, type, size);
 }
 }   // namespace ns_hkTrackerLayoutCalculator_setTypeSize
 
@@ -1382,10 +1382,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerArrayLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerArrayLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerArrayLayoutHandler_operator_new
 
@@ -1412,10 +1412,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerEnumLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerEnumLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerEnumLayoutHandler_operator_new
 
@@ -1442,10 +1442,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerFlagsLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerFlagsLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerFlagsLayoutHandler_operator_new
 
@@ -1472,10 +1472,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerJobQueueDynamicDataLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerJobQueueDynamicDataLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_operator_new
 
@@ -1502,10 +1502,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerJobQueueLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerJobQueueLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerJobQueueLayoutHandler_operator_new
 
@@ -1550,10 +1550,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerPointerMapLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerPointerMapLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerPointerMapLayoutHandler_operator_new
 
@@ -1580,10 +1580,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerQueueLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerQueueLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerQueueLayoutHandler_operator_new
 
@@ -1630,10 +1630,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerSetLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerSetLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerSetLayoutHandler_operator_new
 
@@ -1660,10 +1660,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerStringMapLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerStringMapLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerStringMapLayoutHandler_operator_new
 
@@ -1690,10 +1690,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerStringPtrLayoutHandler_operator_new(unsigned long long value)
+void hkTrackerStringPtrLayoutHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerStringPtrLayoutHandler_operator_new
 
@@ -1720,10 +1720,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerTypeLayout_operator_new(unsigned long long value)
+void hkTrackerTypeLayout_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerTypeLayout_operator_new
 
@@ -2462,14 +2462,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2490,14 +2490,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2526,10 +2526,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2559,10 +2559,10 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*, LocalEntryArray*, uint32_t);
 
-Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void* lock)
+Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, reinterpret_cast<LocalEntryArray*>(array), 0x20);
+        hkArrayUtil_reserveMore(alloc, reinterpret_cast<LocalEntryArray*>(array), 0x20);
 
     return array->data + array->size++;
 }
@@ -2601,11 +2601,11 @@ public:
 
 // src: PC_PDB_2019 0x141ac06e0
 template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, e);
+	hkConstructElements(m_data + m_size, 1, t);
 	m_size++;
 }
 
@@ -2624,15 +2624,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkMemoryTracker_TypeDefinition_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkMemoryTracker_TypeDefinition_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -2661,15 +2661,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkTrackerLayoutBlock_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkTrackerLayoutBlock_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -3052,11 +3052,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -3084,13 +3084,13 @@ public:
 
 // src: PC_PDB_2019 0x141ac0df0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_setSize

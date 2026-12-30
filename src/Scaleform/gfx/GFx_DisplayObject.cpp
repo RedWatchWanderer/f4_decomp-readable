@@ -226,17 +226,17 @@ struct DisplayObjectBase
     uint16_t unk6c;
 };
 
-DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* object, void* owner, void* context, const uint32_t* priority)
+DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* object, void* pasRoot, void* parent, const uint32_t* id)
 {
     object->type = 1;
     object->link = 0;
-    object->owner = owner;
+    object->owner = pasRoot;
     object->vtable = &Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport;
     object->handler = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
-    object->priority = *priority;
+    object->priority = *id;
     (&object->index)[0] = 0xffffffffu;
     object->state = 0;
-    object->context = context;
+    object->context = parent;
     object->unk48 = 0;
     object->unk50 = 0;
     object->unk58 = 0;
@@ -792,11 +792,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_NewOverrideBase_322_operator_new(void* apArg1, void* apArg2)
+void Scaleform_NewOverrideBase_322_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x142;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_322_operator_new
 
@@ -1141,10 +1141,10 @@ struct DisplayObjectBase
     void BindAvmObj(uint8_t* end);
 };
 
-void DisplayObjectBase::BindAvmObj(uint8_t* end)
+void DisplayObjectBase::BindAvmObj(uint8_t* p)
 {
     uint8_t* start = (uint8_t*)this;
-    uint64_t diff = (uint64_t)(end - start) + 3;
+    uint64_t diff = (uint64_t)(p - start) + 3;
     count = (uint8_t)(diff >> 2);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_BindAvmObj
@@ -1217,7 +1217,7 @@ void Scaleform_String_AppendString_char(SFString*, const char*, int64_t);
 ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*, const char*, size_t);
 }
 
-extern "C" void Scaleform_GFx_CharacterHandle_ChangeName(CharacterHandle* self, ASString* name, DisplayObject* parent) {
+extern "C" void Scaleform_GFx_CharacterHandle_ChangeName(CharacterHandle* self, ASString* name, DisplayObject* pparent) {
     ASStringNode* newNode = name->node;
     ++newNode->refCount;
     ASStringNode* oldNode = self->str10;
@@ -1226,12 +1226,12 @@ extern "C" void Scaleform_GFx_CharacterHandle_ChangeName(CharacterHandle* self, 
     }
     self->str10 = newNode;
 
-    if (parent && parent->info20->flag20 == 1) {
+    if (pparent && pparent->info20->flag20 == 1) {
         SFString tmp;
         Scaleform_String_ctor_SF_String_2(&tmp);
-        uint8_t off = parent->off6D;
+        uint8_t off = pparent->off6D;
         if (off != 0) {
-            VObj* v = (VObj*)((uint32_t*)parent + off);
+            VObj* v = (VObj*)((uint32_t*)pparent + off);
             v->GetPath(&tmp);
         }
         Scaleform_String_AppendString_char(&tmp, str_empty_2, -1);
@@ -1614,9 +1614,9 @@ struct CharacterHandle
 };
 
 
-void CharacterHandle::ForceResolveCharacter(MovieImpl* apArg2)
+void CharacterHandle::ForceResolveCharacter(MovieImpl* proot)
 {
-    apArg2->m18->vf8(&m18, this);
+    proot->m18->vf8(&m18, this);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ForceResolveCharacter
 
@@ -2210,25 +2210,25 @@ struct DisplayObjectBase
 
 void Scaleform_Render_Matrix2x4_float_Prepend(void* destination, void* source);
 
-void DisplayObjectBase::GetLevelMatrix(Transform* out)
+void DisplayObjectBase::GetLevelMatrix(Transform* pmat)
 {
     void* child = *(void**)((uint8_t*)this + 0x38);
 
     if (child != nullptr)
     {
-        ((DisplayObjectBase*)child)->GetLevelMatrix(out);
+        ((DisplayObjectBase*)child)->GetLevelMatrix(pmat);
 
         void* result = unk10();
-        Scaleform_Render_Matrix2x4_float_Prepend(out, result);
+        Scaleform_Render_Matrix2x4_float_Prepend(pmat, result);
         return;
     }
 
     uint32_t zero = 0;
-    *(uint64_t*)(out + 0x00) = 0x3f800000;
-    *(uint64_t*)((uint8_t*)out + 0x08) = zero;
-    *(uint32_t*)((uint8_t*)out + 0x10) = zero;
-    *(uint32_t*)((uint8_t*)out + 0x1c) = zero;
-    *(uint64_t*)((uint8_t*)out + 0x14) = 0x3f800000;
+    *(uint64_t*)(pmat + 0x00) = 0x3f800000;
+    *(uint64_t*)((uint8_t*)pmat + 0x08) = zero;
+    *(uint32_t*)((uint8_t*)pmat + 0x10) = zero;
+    *(uint32_t*)((uint8_t*)pmat + 0x1c) = zero;
+    *(uint64_t*)((uint8_t*)pmat + 0x14) = 0x3f800000;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_Render
 
@@ -4016,8 +4016,8 @@ public:
 // src: PC_PDB_2019 0x1421e6540
 double DisplayObjectBase::GetRotation() const
 {
-    GeomDataType data;
-    return GetGeomData(data).Rotation;
+    GeomDataType geomData;
+    return GetGeomData(geomData).Rotation;
 }
 }
 }
@@ -4970,8 +4970,8 @@ public:
 // src: PC_PDB_2019 0x1421e6c00
 double DisplayObjectBase::GetXScale() const
 {
-    GeomDataType data;
-    return GetGeomData(data).XScale;
+    GeomDataType geomData;
+    return GetGeomData(geomData).XScale;
 }
 }
 }
@@ -5186,8 +5186,8 @@ public:
 // src: PC_PDB_2019 0x1421e6d60
 double DisplayObjectBase::GetYScale() const
 {
-    GeomDataType data;
-    return GetGeomData(data).YScale;
+    GeomDataType geomData;
+    return GetGeomData(geomData).YScale;
 }
 }
 }
@@ -5224,8 +5224,8 @@ public:
 // src: PC_PDB_2019 0x1421e6dd0
 double DisplayObjectBase::GetZ() const
 {
-    GeomDataType data;
-    return GetGeomData(data).Z;
+    GeomDataType geomData;
+    return GetGeomData(geomData).Z;
 }
 }
 }
@@ -6316,11 +6316,11 @@ struct Vec3 {
 
 void Scaleform_GFx_DisplayObjectBase_Local3DToGlobal(void* self, void* out, Vec3* vec);
 
-void* Scaleform_GFx_DisplayObjectBase_LocalToGlobal(void* self, void* out, const Vec2* src)
+void* Scaleform_GFx_DisplayObjectBase_LocalToGlobal(void* self, void* out, const Vec2* ptIn)
 {
     Vec3 vec;
-    vec.x = src->x;
-    vec.y = src->y;
+    vec.x = ptIn->x;
+    vec.y = ptIn->y;
     vec.z = 0.0f;
     Scaleform_GFx_DisplayObjectBase_Local3DToGlobal(self, out, &vec);
     return out;
@@ -6736,9 +6736,9 @@ struct CharacterHandle
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-void CharacterHandle::ResetName(ASStringManager* source)
+void CharacterHandle::ResetName(ASStringManager* psm)
 {
-    ASStringNode* object = &source->EmptyStringNode;
+    ASStringNode* object = &psm->EmptyStringNode;
     object->refCount += 2;
     ASStringNode* oldFirst = first;
     if (--oldFirst->refCount == 0)
@@ -6796,11 +6796,11 @@ struct CharacterHandle
 
 Scaleform::GFx::DisplayObject* Scaleform_GFx_CharacterHandle_ResolveCharacter(
     Scaleform::GFx::CharacterHandle const* handle,
-    Scaleform::GFx::MovieImpl* movie)
+    Scaleform::GFx::MovieImpl* proot)
 {
     if (handle->character != nullptr)
         return handle->character;
-    return movie->resolver->unknown040(&handle->unknown018);
+    return proot->resolver->unknown040(&handle->unknown018);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ResolveCharacter
 
@@ -6892,10 +6892,10 @@ public:
 
     // The matrix rotating by angle radians.
     // src: PC_PDB_2019 0x1421e7e60
-    static Matrix2x4 Rotation(T angle)
+    static Matrix2x4 Rotation(T r)
     {
-        T cosAngle = cosf(angle);
-        T sinAngle = sinf(angle);
+        T cosAngle = cosf(r);
+        T sinAngle = sinf(r);
         return Matrix2x4(cosAngle, -sinAngle, 0, sinAngle, cosAngle, 0);
     }
 
@@ -7150,21 +7150,21 @@ extern DispatchObject* Scaleform_Memory_pGlobalHeap;
 void DisplayObject::SetAcceptAnimMoves(bool accept)
 {
     if (this->nameHandle == 0) {
-        GeomDataType data;
+        GeomDataType geomData;
         __m128 m = _mm_load_ps(xmm_0000000000000000000000003f800000);
         __m128 c = _mm_load_ps(xmm_00000000000000003f80000000000000);
-        data.source = 0;
-        data.matrix = m;
-        data.color = c;
+        geomData.source = 0;
+        geomData.matrix = m;
+        geomData.color = c;
         double v = real_4059000000000000;
-        data.top = v;
-        data.left = v;
+        geomData.top = v;
+        geomData.left = v;
         c = _mm_setzero_ps();
-        _mm_store_sd(&data.depth, _mm_castps_pd(c));
+        _mm_store_sd(&geomData.depth, _mm_castps_pd(c));
         __m128d b = _mm_load_pd(xmm_40590000000000000000000000000000);
-        data.padding = c;
-        data.bounds = b;
-        SetGeomData(GetGeomData(data));
+        geomData.padding = c;
+        geomData.bounds = b;
+        SetGeomData(GetGeomData(geomData));
     }
 
     if (accept)
@@ -8099,7 +8099,7 @@ struct DisplayObject
 
 void Scaleform_GFx_DisplayObject_SetMask(DisplayObject* self, int arg);
 
-void DisplayObject::SetMaskOwner(void* value)
+void DisplayObject::SetMaskOwner(void* pmaskOwner)
 {
     if (unk78_field != 0)
     {
@@ -8110,9 +8110,9 @@ void DisplayObject::SetMaskOwner(void* value)
         }
     }
 
-    unk78_field = value;
+    unk78_field = pmaskOwner;
 
-    if (value != 0)
+    if (pmaskOwner != 0)
         flags |= 4;
     else
         flags &= 0xFFFB;
@@ -8853,15 +8853,15 @@ private:
 class DisplayObjContainer : public DisplayObjectBase {};
 
 // src: PC_PDB_2019 0x1421e9b80
-void DisplayObjectBase::SetProjectionMatrix3D(const Render::Matrix4x4<float>& matrix)
+void DisplayObjectBase::SetProjectionMatrix3D(const Render::Matrix4x4<float>& m)
 {
     const bool hasProjection = pRenderNode && pRenderNode->HasProjectionMatrix3D();
     if (!pParent || !pParent->Is3D() || pParent->pPerspectiveData || hasProjection) {
-        GetRenderNode()->SetProjectionMatrix3D(matrix);
+        GetRenderNode()->SetProjectionMatrix3D(m);
         MovieImpl* movie = GetMovieImpl();
         if (movie && movie->LevelMovies[0].pSprite == this) {
-            movie->pRenderRoot->SetProjectionMatrix3D(matrix);
-            movie->pTopmostRoot->SetProjectionMatrix3D(matrix);
+            movie->pRenderRoot->SetProjectionMatrix3D(m);
+            movie->pTopmostRoot->SetProjectionMatrix3D(m);
         }
     }
 }
@@ -9691,11 +9691,11 @@ namespace Scaleform
         {
             if (pScrollRect)
             {
-                Render::Point<float> pt2;
-                TransformPointToLocal(&pt2, pt, bPtInParentSpace, mat);
-                *p = pt2;
+                Render::Point<float> localPt2;
+                TransformPointToLocal(&localPt2, pt, bPtInParentSpace, mat);
+                *p = localPt2;
                 p->Offset((float)pScrollRect->Rectangle.x1, (float)pScrollRect->Rectangle.y1);
-                if (pt2.x < 0 || pt2.y < 0 || pt2.x > pScrollRect->Rectangle.Width() || pt2.y > pScrollRect->Rectangle.Height())
+                if (localPt2.x < 0 || localPt2.y < 0 || localPt2.x > pScrollRect->Rectangle.Width() || localPt2.y > pScrollRect->Rectangle.Height())
                     return false;
             }
             else
@@ -9723,12 +9723,12 @@ struct Object {
     float m23;
 };
 
-Object* Scaleform_Render_Matrix3x4_float_Translation(Object* matrix, float x, float y, float z)
+Object* Scaleform_Render_Matrix3x4_float_Translation(Object* matrix, float tX, float tY, float tZ)
 {
     memset(matrix, 0, 0x30);
-    matrix->m03 = x;
-    matrix->m13 = y;
-    matrix->m23 = z;
+    matrix->m03 = tX;
+    matrix->m13 = tY;
+    matrix->m23 = tZ;
     matrix->m00 = 1.0f;
     matrix->m11 = 1.0f;
     matrix->m22 = 1.0f;

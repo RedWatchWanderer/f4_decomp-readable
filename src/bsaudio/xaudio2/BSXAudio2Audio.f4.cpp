@@ -120,11 +120,11 @@ struct BSXAudio2Audio
     virtual void BSXAudio2Audio_ReleaseGameSound(BSGameSound* object);
 };
 
-void BSXAudio2Audio::BSXAudio2Audio_ReleaseGameSound(BSGameSound* object)
+void BSXAudio2Audio::BSXAudio2Audio_ReleaseGameSound(BSGameSound* apSound)
 {
     ScopedMemoryContext scope(0x2f);
-    if (object)
-        object->Delete(1);
+    if (apSound)
+        apSound->Delete(1);
 }
 }   // namespace ns_BSXAudio2Audio_ReleaseGameSound
 
@@ -153,11 +153,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141af13c0
-void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice* voice)
+void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice* apVoice)
 {
     AutoMemContext context(kAudioContext, false, __FILE__, __LINE__);
-    if (voice)
-        voice->DestroyVoice();
+    if (apVoice)
+        apVoice->DestroyVoice();
 }
 }   // namespace ns_BSXAudio2Audio_ReleaseSourceVoice
 

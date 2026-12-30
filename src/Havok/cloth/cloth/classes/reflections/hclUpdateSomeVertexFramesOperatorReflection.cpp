@@ -20,9 +20,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator(Object* apArg1)
+void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator
 
@@ -151,11 +151,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclUpdateSomeVertexFramesOperator::Triangle)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclUpdateSomeVertexFramesOperator::Triangle)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;

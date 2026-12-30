@@ -544,7 +544,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b1d50
-void Signal::Fire(Arg arg) {
+void Signal::Fire(Arg p0) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -555,7 +555,7 @@ void Signal::Fire(Arg arg) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg);
+            cur->Call(p0);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -581,12 +581,12 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x50);
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x50);
     }
     else
     {
@@ -623,7 +623,7 @@ struct Object3
 extern "C" void hkFreeListArray_grow_hknpMaterial(Object*, int);
 extern "C" void hknpMaterial_ctor_2(Object2*, void*);
 
-void* hkFreeListArray_allocate_hknpMaterial(Object* apArg1, Object3* apArg2, void* apArg3)
+void* hkFreeListArray_allocate_hknpMaterial(Object* apArg1, Object3* apArg2, void* valueToCopy)
 {
     if (apArg1->m10 < 0)
     {
@@ -632,7 +632,7 @@ void* hkFreeListArray_allocate_hknpMaterial(Object* apArg1, Object3* apArg2, voi
     int value2 = apArg1->m10;
     Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + ((((unsigned __int64)(unsigned short)value2) * 5) << 4));
     apArg1->m10 = sub->m8;
-    hknpMaterial_ctor_2(sub, apArg3);
+    hknpMaterial_ctor_2(sub, valueToCopy);
     apArg2->m0 = value2;
     return apArg2;
 }
@@ -742,7 +742,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b2020
-void Signal::Fire(Arg arg) {
+void Signal::Fire(Arg p0) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -753,7 +753,7 @@ void Signal::Fire(Arg arg) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg);
+            cur->Call(p0);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -895,12 +895,12 @@ struct FormatContext
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void* hkArray_reserveExactly_hknpMaterial(FormatContext* context, int* result, uint32_t limit)
+void* hkArray_reserveExactly_hknpMaterial(FormatContext* context, int* result, uint32_t size)
 {
     int value = (int)(context->flags & 0x3fffffff);
-    if (value < (int)limit)
+    if (value < (int)size)
     {
-        hkArrayUtil_reserve((HashSlot*)result, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)context, limit, 0x50);
+        hkArrayUtil_reserve((HashSlot*)result, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)context, size, 0x50);
     }
     else
     {
@@ -924,11 +924,11 @@ struct hknpMaterial
 
 void hknpMaterial_ctor(hknpMaterial* object);
 
-void hknpMaterial_FreeListArrayOperations_setEmpty(hknpMaterial* object, uint32_t value)
+void hknpMaterial_FreeListArrayOperations_setEmpty(hknpMaterial* material, uint32_t next)
 {
-    if (object != NULL)
-        hknpMaterial_ctor(object);
-    object->m_maxContactImpulse = 0xbf800000;
-    object->m_isExclusive = value;
+    if (material != NULL)
+        hknpMaterial_ctor(material);
+    material->m_maxContactImpulse = 0xbf800000;
+    material->m_isExclusive = next;
 }
 }   // namespace ns_hknpMaterial_FreeListArrayOperations_setEmpty

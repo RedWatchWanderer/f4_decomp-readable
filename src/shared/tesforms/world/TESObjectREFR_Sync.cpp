@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_Sync_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_Sync_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -62,8 +62,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESObjectREFR_Sync_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectREFR_Sync_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -256,11 +256,11 @@ struct TESObjectREFR
     void TESObjectREFRSync_Add_NiTransform(Target* target, void* name, const char* text, bool flag);
 };
 
-void TESObjectREFR::TESObjectREFRSync_Add_BSPointerHandle(void* handle, NiAVObject* named)
+void TESObjectREFR::TESObjectREFRSync_Add_BSPointerHandle(void* ahSource, NiAVObject* named)
 {
     void* name = 0;
     Target* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahSource, &found);
     Target* target = found;
     NiAVObject* source = named;
     if (!source && target)
@@ -574,9 +574,9 @@ class NiAVObject;
 void ClearSyncControllerFrom3DFunctor();
 void BSVisit_TraverseScenegraphAVObjects_BSVisitControl(void*, void (*)());
 
-void TESObjectREFRSync_ClearSyncControllerFrom3D(NiAVObject* apArg1)
+void TESObjectREFRSync_ClearSyncControllerFrom3D(NiAVObject* apObj)
 {
-    BSVisit_TraverseScenegraphAVObjects_BSVisitControl(apArg1, ClearSyncControllerFrom3DFunctor);
+    BSVisit_TraverseScenegraphAVObjects_BSVisitControl(apObj, ClearSyncControllerFrom3DFunctor);
 }
 }   // namespace ns_TESObjectREFRSync_ClearSyncControllerFrom3D
 
@@ -614,10 +614,10 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-void TESObjectREFRSync_REFRSyncController_CopyMembers(void* a, void* b, void* c)
+void TESObjectREFRSync_REFRSyncController_CopyMembers(void* a, void* pDest, void* arCloneData)
 {
     ScopedMemoryContext context(0x74);
-    NiTimeController_CopyMembers(a, b, c);
+    NiTimeController_CopyMembers(a, pDest, arCloneData);
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_CopyMembers
 
@@ -713,12 +713,12 @@ extern unsigned char TESObjectREFRSync_REFRSyncController_ms_RTTI[];
 void NiObjectNET_RemoveController(void*, void*);
 void* NiObjectNET_GetController(void*, void*);
 
-bool TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* object)
+bool TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* apTarget)
 {
-    if (object != 0) {
-        void* result = NiObjectNET_GetController(object, TESObjectREFRSync_REFRSyncController_ms_RTTI);
+    if (apTarget != 0) {
+        void* result = NiObjectNET_GetController(apTarget, TESObjectREFRSync_REFRSyncController_ms_RTTI);
         if (result != 0) {
-            NiObjectNET_RemoveController(object, result);
+            NiObjectNET_RemoveController(apTarget, result);
             return true;
         }
     }
@@ -733,10 +733,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_Sync_lambda_0c641690_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_Sync_lambda_0c641690_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -749,10 +749,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_Sync_lambda_a163fb4f_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_Sync_lambda_a163fb4f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -774,8 +774,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESObjectREFR_Sync_lambda_73c503c4_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectREFR_Sync_lambda_73c503c4_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -793,10 +793,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -823,9 +823,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl(void* const& item)
+bool TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl

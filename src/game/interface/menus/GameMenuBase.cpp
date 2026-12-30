@@ -138,12 +138,12 @@ struct GameMenuBase {
     uint8_t MenuHUDMode_hasValue;
 };
 
-extern "C" void GameMenuBase_SetMenuHUDMode(GameMenuBase* self, void* other)
+extern "C" void GameMenuBase_SetMenuHUDMode(GameMenuBase* self, void* arHUDModeType)
 {
     uint8_t* sub = self->unkD0;
     if (sub[8] != 0) {
-        if (sub != other) {
-            BSFixedString_operator_assign(sub, other);
+        if (sub != arHUDModeType) {
+            BSFixedString_operator_assign(sub, arHUDModeType);
         }
     } else {
         BSFixedString_ctor_2(sub);
@@ -277,12 +277,12 @@ public:
 };
 
 // Passes the menu's viewport to its custom 3D renderer, for menus that render through one.  src: modding community (F4SE 0.6.23)
-void GameMenuBase::SetViewportRect(const NiRect<float>& rect)
+void GameMenuBase::SetViewportRect(const NiRect<float>& arViewportRect)
 {
     if (uiMovie && (menuFlags & 0x8000) > 0) {
         Interface3D::Renderer* renderer = Interface3D_Renderer_GetByName(&customRendererName);
         if (renderer) {
-            Interface3D_Renderer_SetViewport(renderer, uiMovie, rect);
+            Interface3D_Renderer_SetViewport(renderer, uiMovie, arViewportRect);
         }
     }
 }
@@ -365,9 +365,9 @@ struct GameMenuBase {
     ButtonHintBar* pButtonHintBar_mc;
 };
 
-extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, bool arg)
+extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, bool abIsTopButtonBar)
 {
-    IMenu_UpdateFlag(self, 0x80000U, arg);
+    IMenu_UpdateFlag(self, 0x80000U, abIsTopButtonBar);
     if (self->pButtonHintBar_mc == nullptr) {
         return;
     }
@@ -649,10 +649,10 @@ struct BSGFxShaderFXTargetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGFxShaderFXTargetPtrArray::Clear(bool freeMemory)
+void BSGFxShaderFXTargetPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

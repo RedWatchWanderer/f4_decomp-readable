@@ -59,10 +59,10 @@ struct Arg1
 void NiExtraData_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiStringExtraData::CopyMembers(Arg1* apArg1)
+void NiStringExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k18, &k18);
+	BSFixedString_operator_assign(&pDest->k18, &k18);
 }
 }   // namespace ns_NiStringExtraData_CopyMembers
 
@@ -179,11 +179,11 @@ public:
     BSFixedString stringData;   // 018
 };
 
-bool NiStringExtraData::NiStringExtraData_IsEqual(NiObject* object)
+bool NiStringExtraData::NiStringExtraData_IsEqual(NiObject* pObject)
 {
-    if (!object)
+    if (!pObject)
         return false;
-    if (stringData.pData != static_cast<NiStringExtraData*>(object)->stringData.pData)
+    if (stringData.pData != static_cast<NiStringExtraData*>(pObject)->stringData.pData)
         return false;
     return true;
 }

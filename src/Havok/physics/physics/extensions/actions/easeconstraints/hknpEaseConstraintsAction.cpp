@@ -27,11 +27,11 @@ struct hknpEaseConstraintsAction {
 void* hknpEaseConstraintsAction_loosenConstraints_hkArray(void* source, void* data);
 
 // src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source. Name unknown.
-void*hknpEaseConstraintsAction::loosenConstraints(void* source)
+void*hknpEaseConstraintsAction::loosenConstraints(void* world)
 {
     m_duration = -1.0f;
     m_timePassed = 0.0f;
-    return hknpEaseConstraintsAction_loosenConstraints_hkArray(source, data);
+    return hknpEaseConstraintsAction_loosenConstraints_hkArray(world, data);
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 
@@ -235,7 +235,7 @@ void* hkErrStream_ctor(void*, void*, int);
 void hkErrStream_dtor(void*);
 void* hkOstream_operator_shl_char_2(void*, const char*);
 
-int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& apArg1, float* apArg2, float apArg3)
+int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& apArg1, float* originalLimitsPtr, float restorationWeight)
 {
     Object* constraint = apArg1.m_data;
     Object3* vtable = (Object3*)*(void**)constraint;
@@ -244,10 +244,10 @@ int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& a
     {
         if (type != 7)
         {
-            AssertBuf assertBuf;
-            hkErrStream_ctor(&assertBuf.m0, &assertBuf.m20, 0x200);
-            hkOstream_operator_shl_char_2(&assertBuf.m0, "hknpEaseConstraintsAction does not handle this type of constraint.");
-            int result = hkError_messageError(0x2e7f44e3, (const char*)&assertBuf.m20, "Extensions\\Actions\\EaseConstraints\\hknpEaseConstraintsAction.cpp", 0x83);
+            AssertBuf ostr;
+            hkErrStream_ctor(&ostr.m0, &ostr.m20, 0x200);
+            hkOstream_operator_shl_char_2(&ostr.m0, "hknpEaseConstraintsAction does not handle this type of constraint.");
+            int result = hkError_messageError(0x2e7f44e3, (const char*)&ostr.m20, "Extensions\\Actions\\EaseConstraints\\hknpEaseConstraintsAction.cpp", 0x83);
             if (result == 0)
             {
             }
@@ -255,32 +255,32 @@ int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& a
             {
                 __debugbreak();
             }
-            hkErrStream_dtor(&assertBuf.m0);
+            hkErrStream_dtor(&ostr.m0);
             return 0;
         }
         float value = constraint->m15c;
-        float target = apArg2[0];
-        constraint->m15c = (target - value) * apArg3 + value;
+        float target = originalLimitsPtr[0];
+        constraint->m15c = (target - value) * restorationWeight + value;
         value = constraint->m17c;
-        target = apArg2[1];
-        constraint->m17c = (target - value) * apArg3 + value;
+        target = originalLimitsPtr[1];
+        constraint->m17c = (target - value) * restorationWeight + value;
         value = constraint->m178;
-        target = apArg2[2];
-        constraint->m178 = (target - value) * apArg3 + value;
+        target = originalLimitsPtr[2];
+        constraint->m178 = (target - value) * restorationWeight + value;
         value = constraint->m13c;
-        target = apArg2[3];
-        constraint->m13c = (target - value) * apArg3 + value;
+        target = originalLimitsPtr[3];
+        constraint->m13c = (target - value) * restorationWeight + value;
         value = constraint->m138;
-        target = apArg2[4];
-        constraint->m138 = (target - value) * apArg3 + value;
+        target = originalLimitsPtr[4];
+        constraint->m138 = (target - value) * restorationWeight + value;
         return 5;
     }
     float value = constraint->m100;
-    float target = apArg2[0];
-    constraint->m100 = (target - value) * apArg3 + value;
+    float target = originalLimitsPtr[0];
+    constraint->m100 = (target - value) * restorationWeight + value;
     value = constraint->mfc;
-    target = apArg2[1];
-    constraint->mfc = (target - value) * apArg3 + value;
+    target = originalLimitsPtr[1];
+    constraint->mfc = (target - value) * restorationWeight + value;
     return 2;
 }
 }   // namespace ns_hknpEaseConstraintsAction_partiallyRestoreConstraint

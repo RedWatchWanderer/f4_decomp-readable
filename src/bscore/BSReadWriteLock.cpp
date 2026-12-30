@@ -142,15 +142,15 @@ void BSReadWriteLock::LockForReadAndWrite()
         _InterlockedIncrement(&lockCount);
     } else {
         unsigned int uiSpins = 0;
-        long lPrevious = _InterlockedCompareExchange(&lockCount, 1, 0);
-        while (lPrevious != 0) {
+        long uiwitness = _InterlockedCompareExchange(&lockCount, 1, 0);
+        while (uiwitness != 0) {
             if (uiSpins < 10000) {
                 ++uiSpins;
                 imp_Sleep(0);
             } else {
                 imp_Sleep(1);
             }
-            lPrevious = _InterlockedCompareExchange(&lockCount, 1, 0);
+            uiwitness = _InterlockedCompareExchange(&lockCount, 1, 0);
         }
     }
 }
@@ -319,12 +319,12 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 void BSReadWriteLock_LockForWrite(BSReadWriteLock*);
 void BSReadWriteLock_LockForReadAndWrite(BSReadWriteLock*);
 
-BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apThis, BSReadWriteLock* apArg1)
+BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apThis, BSReadWriteLock* arLock)
 {
-	apThis->rLock = apArg1;
+	apThis->rLock = arLock;
 	unsigned int r0 = (unsigned int)GetCurrentThreadId();
 	BSReadWriteLock* v0 = apThis->rLock;
-	if ((unsigned int)r0 == apArg1->uiWriterThread)
+	if ((unsigned int)r0 == arLock->uiWriterThread)
 	{
 	BSReadWriteLock_LockForWrite(v0);
 	return apThis;

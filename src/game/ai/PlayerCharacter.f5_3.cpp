@@ -480,16 +480,16 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     if (pBiped) {
         ShadowSceneNode_ProcessQueuedLights(BSShaderManager_St, 0);
         if (!pSaveLoadGame->QLoading()) {
-            NiPoint3 kSettlePos;
-            kSettlePos.x = kLocation.x;
-            kSettlePos.y = kLocation.y;
-            kSettlePos.z = kLocation.z;
+            NiPoint3 startpos;
+            startpos.x = kLocation.x;
+            startpos.y = kLocation.y;
+            startpos.z = kLocation.z;
             if (!apCell->IsInterior()) {
                 float fheight;
-                if (LandHeightAbove(apCell, kSettlePos, fheight)) {
-                    if (fheight > kSettlePos.z) {
-                        kSettlePos.z = fheight;
-                        SetPosition(kSettlePos, true);
+                if (LandHeightAbove(apCell, startpos, fheight)) {
+                    if (fheight > startpos.z) {
+                        startpos.z = fheight;
+                        SetPosition(startpos, true);
                     }
                 }
             }
@@ -505,7 +505,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
                 }
             }
             if (!Actor_SettleActorAtLocation(this))
-                SetPosition(kSettlePos, true);
+                SetPosition(startpos, true);
         }
         Update3DPosition();
         NiAVObject* pThirdPerson = Get3D1(false);

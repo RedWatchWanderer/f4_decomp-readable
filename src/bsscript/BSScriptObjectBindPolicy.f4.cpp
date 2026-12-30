@@ -1833,12 +1833,12 @@ struct ObjectBindPolicy {
 // src: PC_PDB_2019 0x1426e37c0
 void BSScript::ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
     BSAutoLock<BSSpinLock> guard(lock);
-    BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32> arena;
-    CopyHandlesFunctor fn(arena);
-    BSTScatterTableBase_ForEachImpl_ObjBindPolicyInternal(map, fn);
-    BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Chunk* blk = arena.headBlock;
-    unsigned int rem = arena.count;
-    unsigned __int64* p = arena.cur;
+    BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32> kallHandles;
+    CopyHandlesFunctor kcopyHandleFunctor(kallHandles);
+    BSTScatterTableBase_ForEachImpl_ObjBindPolicyInternal(map, kcopyHandleFunctor);
+    BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Chunk* blk = kallHandles.headBlock;
+    unsigned int rem = kallHandles.count;
+    unsigned __int64* p = kallHandles.cur;
     unsigned __int64* end = (unsigned __int64*)((char*)blk + 0x100);
     while (rem != 0) {
         rem--;
@@ -1981,10 +1981,10 @@ void ObjectBindPolicy::BSScript_ObjectBindPolicy_ClearAllBoundInfo()
     Get30();
     BSAutoLock guard(&lock);
     void* result = holder->Get198()->Get30();
-    Pair pair;
-    pair.first = field10;
-    pair.second = result;
-    table.BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(&pair, 0);
+    Pair kclearInfoFunctor;
+    kclearInfoFunctor.first = field10;
+    kclearInfoFunctor.second = result;
+    table.BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(&kclearInfoFunctor, 0);
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ClearAllBoundInfo
 
@@ -2360,11 +2360,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x1426e3c40
-void ObjectBindPolicy::HandleLoadedBinding(const ObjectPtr& object, uint64_t handle, bool attached)
+void ObjectBindPolicy::HandleLoadedBinding(const ObjectPtr& apObj, uint64_t auiCObjHandle, bool abLoadedFromDisk)
 {
     AutoMemContext context(kScriptContext);
     if (bindInterface)
-        bindInterface->HandleLoadedBinding(object, handle, attached);
+        bindInterface->HandleLoadedBinding(apObj, auiCObjHandle, abLoadedFromDisk);
 }
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_HandleLoadedBinding
@@ -3063,23 +3063,23 @@ public:
     virtual bool Forward(BSStorage* source, void** out);   // 0x18
 };
 
-bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* source, IHandleReaderWriter* handler, uint16_t kind, void** out)
+bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleReaderWriter* akHandleReaderWriter, uint16_t ausReadHandleVersion, void** arhHandle)
 {
     ScopedMemoryContext scope(0x16);
     bool result;
-    if (kind < 2)
+    if (ausReadHandleVersion < 2)
     {
         void* value;
         void* object = 0;
-        int hr = source->Query(8, &value);
+        int hr = akStorage->Query(8, &value);
         if (hr == 0)
             object = value;
-        *out = object;
+        *arhHandle = object;
         result = hr == 0;
     }
     else
     {
-        result = handler->Forward(source, out);
+        result = akHandleReaderWriter->Forward(akStorage, arhHandle);
     }
     return result;
 }
@@ -4424,11 +4424,11 @@ protected:
     // Iterates occupied scatter table entries and copies each handle into the functor's object arena.
     // src: PC_PDB_2019 0x1426e73b0
     template <class Functor>
-    void ForEachImpl(Functor& functor) const {
+    void ForEachImpl(Functor& aFunctor) const {
         const_iterator it(entries, capacity);
         entry_type* endPtr = entries ? entries + capacity : 0;
         while (it.cur != endPtr) {
-            functor(it.cur->key);
+            aFunctor(it.cur->key);
             it.Advance();
         }
     }
@@ -4582,19 +4582,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1426e7db0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MergedBoundScript* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const MergedBoundScript* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == key->pData) {
-                    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->value.a, &value->a); BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->value.b, &value->b);
+                if (cur->key.pData == aKey->pData) {
+                    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->value.a, &aValue->a); BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->value.b, &aValue->b);
                     result = true;
                     break;
                 }
@@ -4607,7 +4607,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4615,7 +4615,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(entry, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -4663,10 +4663,10 @@ struct TlsGuard {
     ~TlsGuard() { etMemContextS = previous; }
 };
 
-int BSScript_ConvertScriptMapToList_operator_call(Context* self, void* arg2, BSScript::MergedBoundScript* script) {
+int BSScript_ConvertScriptMapToList_operator_call(Context* self, void* arg2, BSScript::MergedBoundScript* akScript) {
     TlsGuard guard;
-    if (script->GetDiffType() != BSScript::BoundScript::DiffType::Three || self->flag) {
-        ((BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>*)self->array)->Add(*script);
+    if (akScript->GetDiffType() != BSScript::BoundScript::DiffType::Three || self->flag) {
+        ((BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>*)self->array)->Add(*akScript);
     }
     return 1;
 }

@@ -57,13 +57,13 @@ public:
 
 bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const Element* request)
 {
-    Element element(*request);
-    float lowZ = element.pos.z;
-    float highZ = element.pos.z;
-    if (BSNavmeshMath_SnapPointToPlane(&element.pos, first, second, &lowZ)
+    Element intersectionLoc(*request);
+    float fplaneZ = intersectionLoc.pos.z;
+    float highZ = intersectionLoc.pos.z;
+    if (BSNavmeshMath_SnapPointToPlane(&intersectionLoc.pos, first, second, &fplaneZ)
         && BSNavmesh_ComputeTriangleZForLocation(request->target, request->id, &request->pos, &highZ)
-        && lowZ < highZ)
-        BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, &element);
+        && fplaneZ < highZ)
+        BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, &intersectionLoc);
     return true;
 }
 }   // namespace ns_PathSmootherAddNodeForWaterPath_operator_call
@@ -146,8 +146,8 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
         NiPoint3 rayEnd = rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = rStartLocation;
         BSFastNavmeshEdgeHandle hmatchingEdge;
-        NiPoint3 edgeVert0;
         NiPoint3 edgeVert1;
+        NiPoint3 edgeVert0;
         float fsegmentParameter;
         float ftriZ;
         unsigned int count = 0;
@@ -172,17 +172,17 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
                 BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(&arTraverseFunctor, loc);
             result = true;
             if (type != -1) {
-                result = BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.navmesh, hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert1, &edgeVert0);
+                result = BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.navmesh, hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
                 if (!result)
                     break;
                 fsegmentParameter = 0.5f;
-                BSNavmeshMath_LineSegmentToLine2DIntersection(edgeVert1, edgeVert0, rayStart, rayEnd, fsegmentParameter);
+                BSNavmeshMath_LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
                 if (fsegmentParameter > 1.0f)
                     fsegmentParameter = 1.0f;
                 else if (fsegmentParameter < 0.0f)
                     fsegmentParameter = 0.0f;
-                NiPoint3 d = edgeVert0 - edgeVert1;
-                rayStart = edgeVert1 + d * fsegmentParameter;
+                NiPoint3 d = edgeVert1 - edgeVert0;
+                rayStart = edgeVert0 + d * fsegmentParameter;
                 const BSNavmeshTriangle& tri = hmatchingEdge.navmesh->triangles[hmatchingEdge.triangle];
                 const NiPoint3* verts = hmatchingEdge.navmesh->vertices;
                 NiPoint3 c = verts[tri.vertices[0]]; c += verts[tri.vertices[1]]; c += verts[tri.vertices[2]]; c *= 0.333333f;

@@ -41,13 +41,13 @@ struct BSMultiBoundOBB
     int CheckBound(const NiBound& sphere) const;
 };
 
-int BSMultiBoundOBB::CheckBound(const NiBound& sphere) const
+int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
 {
     bool contained = true;
     bool overlaps = true;
     const BoundPoint& boxCenter = this->center;
-    const float radius = sphere.m_fRadius;
-    const BoundPoint sphereCenter = sphere.center;
+    const float radius = aTargetBound.m_fRadius;
+    const BoundPoint sphereCenter = aTargetBound.center;
     const float& extentX = this->halfExtent[0];
     {
         const NiMatrix3 normal = this->axis[0];
@@ -193,17 +193,17 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
     if (type == 2) {
         NiPoint3 kOBBPoint[8];
         static_cast<const BSMultiBoundOBB*>(aTargetBound.spShape)->GetVertices(kOBBPoint);
-        NiPlane kOBBPlane[3];
-        kOBBPlane[0].Set(Axis.m_pEntry[0], Center);
-        kOBBPlane[1].Set(Axis.m_pEntry[1], Center);
-        kOBBPlane[2].Set(Axis.m_pEntry[2], Center);
+        NiPlane kobbplane[3];
+        kobbplane[0].Set(Axis.m_pEntry[0], Center);
+        kobbplane[1].Set(Axis.m_pEntry[1], Center);
+        kobbplane[2].Set(Axis.m_pEntry[2], Center);
         for (int i = 0; i < 8; ++i) {
             const NiPoint3& p(kOBBPoint[i]);
-            if (fabsf(kOBBPlane[0].Distance(p)) - HalfExtents.x > 0.0f)
+            if (fabsf(kobbplane[0].Distance(p)) - HalfExtents.x > 0.0f)
                 return partial;
-            if (fabsf(kOBBPlane[1].Distance(p)) - HalfExtents.y > 0.0f)
+            if (fabsf(kobbplane[1].Distance(p)) - HalfExtents.y > 0.0f)
                 return partial;
-            if (fabsf(kOBBPlane[2].Distance(p)) - HalfExtents.z > 0.0f)
+            if (fabsf(kobbplane[2].Distance(p)) - HalfExtents.z > 0.0f)
                 return partial;
         }
         return inside;
@@ -211,31 +211,31 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
     if (type == 1) {
         NiPoint3 kAABBPoint[8];
         static_cast<const BSMultiBoundAABB*>(aTargetBound.spShape)->GetVertices(kAABBPoint);
-        NiPlane kOBBPlane[3];
-        kOBBPlane[0].Set(Axis.m_pEntry[0], Center);
-        kOBBPlane[1].Set(Axis.m_pEntry[1], Center);
-        kOBBPlane[2].Set(Axis.m_pEntry[2], Center);
+        NiPlane kobbplane[3];
+        kobbplane[0].Set(Axis.m_pEntry[0], Center);
+        kobbplane[1].Set(Axis.m_pEntry[1], Center);
+        kobbplane[2].Set(Axis.m_pEntry[2], Center);
         for (int i = 0; i < 8; ++i) {
             const NiPoint3& p(kAABBPoint[i]);
-            if (fabsf(kOBBPlane[0].Distance(p)) - HalfExtents.x > 0.0f)
+            if (fabsf(kobbplane[0].Distance(p)) - HalfExtents.x > 0.0f)
                 return partial;
-            if (fabsf(kOBBPlane[1].Distance(p)) - HalfExtents.y > 0.0f)
+            if (fabsf(kobbplane[1].Distance(p)) - HalfExtents.y > 0.0f)
                 return partial;
-            const NiPoint3& n = kOBBPlane[2].m_kNormal;
+            const NiPoint3& n = kobbplane[2].m_kNormal;
             NiPoint3 d = p;
             d.y *= n.y;
             d.x *= n.x;
             d.z *= n.z;
-            if (fabsf(d.x + d.y + d.z - kOBBPlane[2].m_fConstant) - HalfExtents.z > 0.0f)
+            if (fabsf(d.x + d.y + d.z - kobbplane[2].m_fConstant) - HalfExtents.z > 0.0f)
                 return partial;
         }
         return inside;
     }
     if (type == 3) {
         BSMultiBoundShape* shape = aTargetBound.spShape;
-        NiBound kBound;
-        shape->GetBound(kBound);
-        return CheckBound(kBound);
+        NiBound kbound;
+        shape->GetBound(kbound);
+        return CheckBound(kbound);
     }
     return partial;
 }
@@ -269,15 +269,15 @@ void BSMultiBoundOBB_GetVertices(BSMultiBoundOBB* box, NiPoint3* corners);  // t
 
 // src: RTTI (slot 45 of BSMultiBoundOBB's vtable) and a reasoned name. True when all eight corners of the box lie in
 // front of every active frustum plane.
-bool CompletelyWithinFrustum(BSMultiBoundOBB* box, const NiFrustumPlanes& frustum)
+bool CompletelyWithinFrustum(BSMultiBoundOBB* box, const NiFrustumPlanes& aPlanes)
 {
-    NiPoint3 corners[8];
-    BSMultiBoundOBB_GetVertices(box, corners);
+    NiPoint3 kboxpoints[8];
+    BSMultiBoundOBB_GetVertices(box, kboxpoints);
     for (int i = 0; i < 6; ++i) {
-        if (frustum.activePlanes & (1 << i)) {
-            const NiPlane& plane = frustum.planes[i];
+        if (aPlanes.activePlanes & (1 << i)) {
+            const NiPlane& plane = aPlanes.planes[i];
             for (int j = 0; j < 8; ++j) {
-                if (Dot(plane.normal, corners[j]) - plane.constant < 0.0f) {
+                if (Dot(plane.normal, kboxpoints[j]) - plane.constant < 0.0f) {
                     return false;
                 }
             }

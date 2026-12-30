@@ -30,7 +30,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundAABB_ctor(NiObject*);
 void BSMultiBoundOBB_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
-NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -48,7 +48,7 @@ NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64
 	{
 	v0 = 0;
 	}
-	BSMultiBoundOBB_CopyMembers(auiArg0, v0, auiArg1);
+	BSMultiBoundOBB_CopyMembers(auiArg0, v0, arCloneData);
 	return v0;
 }
 }   // namespace ns_BSMultiBoundOBB_CreateClone
@@ -87,18 +87,18 @@ inline void CopyVector(NiMatrix3* destination, const NiMatrix3* source) {
 void BSMultiBoundAABB_CopyMembers(const BSMultiBoundOBB* source, BSMultiBoundOBB* destination);
 
 // Copies the shape into destination: the base part first, then the three weighted vectors.
-void BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* destination) const {
-    BSMultiBoundAABB_CopyMembers(this, destination);
+void BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* pDest) const {
+    BSMultiBoundAABB_CopyMembers(this, pDest);
     uint32_t mode = Axis.mode;
     float z = Axis.z;
     float y = Axis.y;
     float x = Axis.x;
-    destination->Axis.mode = mode;
-    destination->Axis.x = x;
-    destination->Axis.y = y;
-    destination->Axis.z = z;
-    CopyVector(&destination->second, &second);
-    CopyVector(&destination->third, &third);
+    pDest->Axis.mode = mode;
+    pDest->Axis.x = x;
+    pDest->Axis.y = y;
+    pDest->Axis.z = z;
+    CopyVector(&pDest->second, &second);
+    CopyVector(&pDest->third, &third);
 }
 }   // namespace ns_BSMultiBoundOBB_CopyMembers
 
@@ -182,10 +182,10 @@ public:
     NiMatrix3 rotation;
 };
 
-void BSMultiBoundOBB::BSMultiBoundOBB_SaveBinary(NiStream& stream)
+void BSMultiBoundOBB::BSMultiBoundOBB_SaveBinary(NiStream& arStream)
 {
-    BSMultiBoundAABB::BSMultiBoundAABB_SaveBinary(stream);
-    rotation.NiMatrix3_SaveBinary(stream);
+    BSMultiBoundAABB::BSMultiBoundAABB_SaveBinary(arStream);
+    rotation.NiMatrix3_SaveBinary(arStream);
 }
 }   // namespace ns_BSMultiBoundOBB_SaveBinary
 
@@ -232,11 +232,11 @@ public:
     NiMatrix3 rotation;   // 40
 };
 
-bool BSMultiBoundOBB::IsEqual(NiObject* object)
+bool BSMultiBoundOBB::IsEqual(NiObject* apObject)
 {
-    bool equal = BSMultiBoundAABB_IsEqual(object);
+    bool equal = BSMultiBoundAABB_IsEqual(apObject);
     if (equal)
-        equal = rotation.NiMatrix3_operator_eq(static_cast<BSMultiBoundOBB*>(object)->rotation);
+        equal = rotation.NiMatrix3_operator_eq(static_cast<BSMultiBoundOBB*>(apObject)->rotation);
     return equal;
 }
 }   // namespace ns_BSMultiBoundOBB_IsEqual
@@ -336,7 +336,7 @@ struct BSMultiBoundOBB {
 
 // src: reasoned from the eight corners and RTTI-identified BSMultiBoundOBB
 // callers
-void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *corners) {
+void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *apPoints) {
   BoxCorner xAxis =
       BoxCorner(box.axes[0].value.x, box.axes[0].value.y, box.axes[0].value.z);
   xAxis *= box.halfExtents.value.x;
@@ -354,22 +354,22 @@ void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *corners) {
   sum += yAxis;
   BoxCorner difference = yAxis;
   difference -= zAxis;
-  corners[0] = positive;
-  corners[0] += sum;
-  corners[1] = positive;
-  corners[1] += difference;
-  corners[2] = positive;
-  corners[2] -= difference;
-  corners[3] = positive;
-  corners[3] -= sum;
-  corners[4] = negative;
-  corners[4] += sum;
-  corners[5] = negative;
-  corners[5] += difference;
-  corners[6] = negative;
-  corners[6] -= difference;
-  corners[7] = negative;
-  corners[7] -= sum;
+  apPoints[0] = positive;
+  apPoints[0] += sum;
+  apPoints[1] = positive;
+  apPoints[1] += difference;
+  apPoints[2] = positive;
+  apPoints[2] -= difference;
+  apPoints[3] = positive;
+  apPoints[3] -= sum;
+  apPoints[4] = negative;
+  apPoints[4] += sum;
+  apPoints[5] = negative;
+  apPoints[5] += difference;
+  apPoints[6] = negative;
+  apPoints[6] -= difference;
+  apPoints[7] = negative;
+  apPoints[7] -= sum;
 }
 }   // namespace ns_BSMultiBoundOBB_GetVertices
 
@@ -419,9 +419,9 @@ struct BSMultiBoundOBB : BSMultiBoundAABB {
 void GetOrientedBoxCorners(const BSMultiBoundOBB& bound, BoxCorner* corners);
 
 // src: PC_PDB_2019 0x141cad5c0
-bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& frustum) const {
-    BoxCorner corners[8];
-    GetOrientedBoxCorners(*this, corners);
+bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
+    BoxCorner kboxpoints[8];
+    GetOrientedBoxCorners(*this, kboxpoints);
 
     bool visible = true;
     unsigned int planeBit = 1;
@@ -436,10 +436,10 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& frustum) const {
     const int64_t start = firstCorner;
     const int64_t step = cornerStep;
     for (int plane = 0; plane < 6 && visible; ++plane, planeBit <<= 1) {
-        if (frustum.activePlanes & planeBit) {
+        if (aPlanes.activePlanes & planeBit) {
             bool allOutside = true;
             for (int64_t corner = start; corner < 8 && allOutside; corner += step)
-                allOutside = frustum.planes[plane].WhichSide(corners[corner].point) == NiPlane::Negative;
+                allOutside = aPlanes.planes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
             visible = !allOutside;
         }
     }
@@ -534,18 +534,18 @@ struct Tail
 };
 
 // src: PC_PDB_2019 0x141cada30
-bool BSMultiBoundOBB::MoveToWorld(const NiTransform& arg)
+bool BSMultiBoundOBB::MoveToWorld(const NiTransform& akWorld)
 {
     __m128 v = _mm_load_ps(&Center.x);
-    __m128 t = _mm_load_ps(&arg.m_Translate.x);
+    __m128 t = _mm_load_ps(&akWorld.m_Translate.x);
 
     __m128 vy = _mm_shuffle_ps(v, v, 0x55);
     __m128 vx = _mm_shuffle_ps(v, v, 0x00);
     __m128 vz = _mm_shuffle_ps(v, v, 0xaa);
 
-    vy = _mm_mul_ps(vy, _mm_load_ps(&arg.m_Rotate.m_pEntry[1].v.x));
-    vx = _mm_mul_ps(vx, _mm_load_ps(&arg.m_Rotate.m_pEntry[0].v.x));
-    vz = _mm_mul_ps(vz, _mm_load_ps(&arg.m_Rotate.m_pEntry[2].v.x));
+    vy = _mm_mul_ps(vy, _mm_load_ps(&akWorld.m_Rotate.m_pEntry[1].v.x));
+    vx = _mm_mul_ps(vx, _mm_load_ps(&akWorld.m_Rotate.m_pEntry[0].v.x));
+    vz = _mm_mul_ps(vz, _mm_load_ps(&akWorld.m_Rotate.m_pEntry[2].v.x));
 
     vy = _mm_add_ps(vy, vx);
     vy = _mm_add_ps(vy, vz);
@@ -557,7 +557,7 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& arg)
     VTable* vtable = *reinterpret_cast<VTable**>(this);
     vtable->transform(this, reinterpret_cast<NiPoint3A*>(&result));
 
-    __m128 scale = _mm_set_ps1(arg.m_fScale);
+    __m128 scale = _mm_set_ps1(akWorld.m_fScale);
     __m128 scaled = _mm_load_ps(&HalfExtents.x);
     scaled = _mm_mul_ps(scaled, scale);
     _mm_store_ss(&HalfExtents.x, scaled);
@@ -568,9 +568,9 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& arg)
 
     __m128 c0 = _mm_load_ps(&Axis.m_pEntry[0].v.x);
     __m128 c1 = _mm_load_ps(&Axis.m_pEntry[1].v.x);
-    __m128 a0 = _mm_load_ps(&arg.m_Rotate.m_pEntry[0].v.x);
-    __m128 a1 = _mm_load_ps(&arg.m_Rotate.m_pEntry[1].v.x);
-    __m128 a2 = _mm_load_ps(&arg.m_Rotate.m_pEntry[2].v.x);
+    __m128 a0 = _mm_load_ps(&akWorld.m_Rotate.m_pEntry[0].v.x);
+    __m128 a1 = _mm_load_ps(&akWorld.m_Rotate.m_pEntry[1].v.x);
+    __m128 a2 = _mm_load_ps(&akWorld.m_Rotate.m_pEntry[2].v.x);
 
     Splat3 sp0 = { _mm_shuffle_ps(c0, c0, 0x00), _mm_shuffle_ps(c0, c0, 0x55), _mm_shuffle_ps(c0, c0, 0xaa) };
     __m128 c0x = sp0.x;

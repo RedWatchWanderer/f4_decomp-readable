@@ -1331,12 +1331,12 @@ public:
 }
 }
 
-Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph(Scaleform::Render::Text::Allocator* allocator, const Scaleform::Render::Text::Paragraph& source)
+Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph(Scaleform::Render::Text::Allocator* allocator, const Scaleform::Render::Text::Paragraph& srcPara)
 {
     Scaleform::Render::Text::Heap* heap = allocator->heap;
     void* memory = heap->unknown050(0x48, 0);
     if (memory != NULL)
-        return new (memory) Scaleform::Render::Text::Paragraph(source, allocator);
+        return new (memory) Scaleform::Render::Text::Paragraph(srcPara, allocator);
     return NULL;
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph

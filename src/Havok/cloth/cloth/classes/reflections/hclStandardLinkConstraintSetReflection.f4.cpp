@@ -16,9 +16,9 @@ public:
     virtual ~hclStandardLinkConstraintSet();
 };
 
-void finishLoadedObjecthclStandardLinkConstraintSet(void* a_object, int a_flag)
+void finishLoadedObjecthclStandardLinkConstraintSet(void* p, int finishing)
 {
-    ::new (a_object) hclStandardLinkConstraintSet(a_flag);
+    ::new (p) hclStandardLinkConstraintSet(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclStandardLinkConstraintSet
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclStandardLinkConstraintSet()
 {
-    uint64_t buffer[5];
-    hclStandardLinkConstraintSet* object = ::new (buffer) hclStandardLinkConstraintSet(0);
+    uint64_t u[5];
+    hclStandardLinkConstraintSet* object = ::new (u) hclStandardLinkConstraintSet(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclStandardLinkConstraintSet

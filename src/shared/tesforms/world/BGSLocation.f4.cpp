@@ -173,9 +173,9 @@ void BGSLocation::InitItemImpl() {
         dynamic_cast<TESFaction *>(GetFormByNumericID(uitempID));
   }
   if (hWorldLocMarker != BSUntypedPointerHandle_21_5_hNull) {
-    unsigned id = hWorldLocMarker;
-    AddCompileIndex(id, file);
-    TESForm *form = GetFormByNumericID(id);
+    unsigned itempint = hWorldLocMarker;
+    AddCompileIndex(itempint, file);
+    TESForm *form = GetFormByNumericID(itempint);
     TESObjectREFR *ref = form ? form->AsReference() : 0;
     if (ref) {
       RefPointer hold(ref);
@@ -185,9 +185,9 @@ void BGSLocation::InitItemImpl() {
       hWorldLocMarker = BSUntypedPointerHandle_21_5_hNull;
   }
   if (hHorseLocMarker != BSUntypedPointerHandle_21_5_hNull) {
-    unsigned id = hHorseLocMarker;
-    AddCompileIndex(id, file);
-    TESForm *form = GetFormByNumericID(id);
+    unsigned itempint = hHorseLocMarker;
+    AddCompileIndex(itempint, file);
+    TESForm *form = GetFormByNumericID(itempint);
     TESObjectREFR *ref = form ? form->AsReference() : 0;
     if (ref) {
       RefPointer hold(ref);
@@ -2439,15 +2439,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes elements whose secondary identifier matches the context.
 // src: PC_PDB_2019 0x1403839f0
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -2511,15 +2511,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates 16-byte array entries, flags a match on the target form ID, and removes it.
 // src: PC_PDB_2019 0x140383b40
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -2577,15 +2577,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes elements whose secondary identifier matches the context.
 // src: PC_PDB_2019 0x140383cc0
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -2669,14 +2669,14 @@ public:
     void ForEachLocRefType(LocRefFunctor* functor);
 };
 
-void TESObjectREFR::ForEachLocRefType(LocRefFunctor* functor) {
+void TESObjectREFR::ForEachLocRefType(LocRefFunctor* arFunc) {
     BGSLocationRefType* type = GetBaseLocationRefType();
     if (type) {
         unsigned int id = static_cast<unsigned int>(reinterpret_cast<unsigned long long>(type));
-        TESFile* file = (*functor->ppForm)->GetFile(-1);
+        TESFile* file = (*arFunc->ppForm)->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
-        *functor->pStop = (id != *functor->pTargetID);
-        if (!*functor->pStop) {
+        *arFunc->pStop = (id != *arFunc->pTargetID);
+        if (!*arFunc->pStop) {
             return;
         }
     }
@@ -2688,7 +2688,7 @@ void TESObjectREFR::ForEachLocRefType(LocRefFunctor* functor) {
         data = extra->list.GetExtraData(0x8b);
     }
     if (data) {
-        BSTArray_ForEach_lambda_05377137(data->unk18, functor);
+        BSTArray_ForEach_lambda_05377137(data->unk18, arFunc);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137
@@ -2719,19 +2719,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140386890
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const EnableParentData* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const EnableParentData* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -2744,7 +2744,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2752,7 +2752,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

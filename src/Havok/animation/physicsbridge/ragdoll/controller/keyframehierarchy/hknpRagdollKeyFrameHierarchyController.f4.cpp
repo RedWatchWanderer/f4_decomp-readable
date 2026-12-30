@@ -50,6 +50,6 @@ public:
 };
 
 // src: RTTI (hknpRagdollKeyFrameHierarchyController ctor)
-hknpRagdollKeyFrameHierarchyController hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility(hknpWorld* world, hknpRagdoll* ragdoll, ControllerSetup* setup) {
-    return hknpRagdollKeyFrameHierarchyController(world, ragdoll, setup);
+hknpRagdollKeyFrameHierarchyController hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility(hknpWorld* ragdoll, hknpRagdoll* world, ControllerSetup* data) {
+    return hknpRagdollKeyFrameHierarchyController(ragdoll, world, data);
 }

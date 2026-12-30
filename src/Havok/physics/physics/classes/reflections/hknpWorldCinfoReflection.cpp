@@ -40,15 +40,15 @@ struct TaskDispatcher
     virtual void submit(void* task, uint32_t flags) = 0;
 };
 
-void hknpWorldCinfo_operator_delete(void* task)
+void hknpWorldCinfo_operator_delete(void* p)
 {
-    if (task == 0)
+    if (p == 0)
         return;
 
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     TaskContext* context = (TaskContext*)tls;
     TaskDispatcher* dispatcher = (TaskDispatcher*)context->dispatcher;
-    dispatcher->submit(task, 0x100);
+    dispatcher->submit(p, 0x100);
 }
 }   // namespace ns_hknpWorldCinfo_operator_delete
 

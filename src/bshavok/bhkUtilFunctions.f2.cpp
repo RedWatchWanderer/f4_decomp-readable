@@ -198,16 +198,16 @@ struct Query
     bool IsPositive(LocalNiAVObject* root, const char* name) throw();
 };
 
-bool Query::IsPositive(LocalNiAVObject* root, const char* name) throw()
+bool Query::IsPositive(LocalNiAVObject* apRoot, const char* apName) throw()
 {
-    if (root) {
+    if (apRoot) {
         LocalNiAVObject* object;
-        if (name) {
-            object = root->GetObjectByName(BSFixedString(name));
+        if (apName) {
+            object = apRoot->GetObjectByName(BSFixedString(apName));
             if (!object)
-                object = root;
+                object = apRoot;
         } else {
-            object = root;
+            object = apRoot;
         }
         if (object->unk88 > 0.0f)
             return true;
@@ -288,16 +288,16 @@ public:
     virtual Node* Lookup(Str_BSFixedString_dtor* name) throw();   // slot 46
 };
 
-bool GetDirectionUp_lambda_bbfe5385(void* self, Obj* obj, const char* name)
+bool GetDirectionUp_lambda_bbfe5385(void* aFunc, Obj* obj, const char* apName)
 {
     bool result = false;
     if (obj)
     {
         Node* node;
-        if (name)
+        if (apName)
         {
             Str_BSFixedString_dtor tmp;
-            node = obj->Lookup(BSFixedString_ctor_char(&tmp, name));
+            node = obj->Lookup(BSFixedString_ctor_char(&tmp, apName));
             BSFixedString_dtor(&tmp);
             if (!node)
                 node = (Node*)obj;

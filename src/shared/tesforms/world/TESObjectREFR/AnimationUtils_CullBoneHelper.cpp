@@ -313,44 +313,44 @@ inline const BSFixedString &BSShaderDataEmptyPath() {
 }
 namespace AnimationUtils {
 // src: SYMBOL_MAP 0x140412770
-bool CullBoneHelper(TESObjectREFR &ref, const BSFixedString &boneName,
-                    bool cull, BSFixedString &parentName) {
+bool CullBoneHelper(TESObjectREFR &arRefrToCullFor, const BSFixedString &arBoneName,
+                    bool abCull, BSFixedString &arParentBoneName) {
   bool culled = false;
-  BipedList bipeds(2);
-  bipeds.Add(GetBiped(ref, false));
-  const BipedPointer &firstPerson = GetBiped(ref, true);
-  bipeds.AddUnique(firstPerson);
-  BoneArena bones;
-  for (const auto &biped : bipeds) {
+  BipedList bipedAnimA(2);
+  bipedAnimA.Add(GetBiped(arRefrToCullFor, false));
+  const BipedPointer &firstPerson = GetBiped(arRefrToCullFor, true);
+  bipedAnimA.AddUnique(firstPerson);
+  BoneArena parentBoneA;
+  for (const auto &biped : bipedAnimA) {
     if (biped.pPtr) {
-      BoneCollector collect = {bones};
+      BoneCollector collect = {parentBoneA};
       BipedAnim_ForEachBipedObject_lambda_5e79b155(biped.pPtr, collect);
     }
   }
-  parentName = BSShaderDataEmptyPath();
-  SkeletonRoots roots;
-  GetSkeletonRoots(ref, roots);
-  for (unsigned i = 0; i < roots.size; ++i) {
-    BSFlattenedBoneRef bone;
-    if (BSFlattenedBoneTree::GetBoneByName(roots[i], boneName, bone) &&
-        bone.iIndex < 0) {
-      NiAVObject *object = bone.spObject;
+  arParentBoneName = BSShaderDataEmptyPath();
+  SkeletonRoots refr3DA;
+  GetSkeletonRoots(arRefrToCullFor, refr3DA);
+  for (unsigned i = 0; i < refr3DA.size; ++i) {
+    BSFlattenedBoneRef boneRef;
+    if (BSFlattenedBoneTree::GetBoneByName(refr3DA[i], arBoneName, boneRef) &&
+        boneRef.iIndex < 0) {
+      NiAVObject *object = boneRef.spObject;
       NiPointer<NiAVObject> parent(object->m_parent);
       bool found = false;
       while (parent && !found) {
-        found |= bones.IsInArray(parent);
+        found |= parentBoneA.IsInArray(parent);
         if (found)
-          parentName = parent->m_name;
+          arParentBoneName = parent->m_name;
         parent = parent->m_parent;
       }
-      object->SetAppCulled(cull);
+      object->SetAppCulled(abCull);
       culled = true;
       if (object->IsNode()) {
         NiNode *node = object->IsNode();
         if (node->freeIndex > 0) {
           NiAVObject *child = node->children[0];
           if (child && child->IsLight())
-            child->SetAppCulled(cull);
+            child->SetAppCulled(abCull);
         }
       }
     }

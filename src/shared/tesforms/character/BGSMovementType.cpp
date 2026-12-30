@@ -345,33 +345,33 @@ public:
 };
 
 // src: symbol map (BGSMovementType::Load)
-bool BGSMovementType::Load(TESFile* file)
+bool BGSMovementType::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_MNAM: {
             char buffer[0x104];
-            file->GetChunkData(buffer, sizeof(buffer));
+            apFile->GetChunkData(buffer, sizeof(buffer));
             BSFixedString name;
             m_typeName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
             name.BSFixedString_dtor();
@@ -379,32 +379,32 @@ bool BGSMovementType::Load(TESFile* file)
             break;
         }
         case CHUNK_SPED:
-            LoadMaxSpeeds(file, m_maxSpeeds);
+            LoadMaxSpeeds(apFile, m_maxSpeeds);
             break;
         case CHUNK_JNAM:
-            file->GetChunkData(&m_floatHeight, sizeof(m_floatHeight));
+            apFile->GetChunkData(&m_floatHeight, sizeof(m_floatHeight));
             break;
         case CHUNK_LNAM:
-            file->GetChunkData(&m_flightAngleGain, sizeof(m_flightAngleGain));
+            apFile->GetChunkData(&m_flightAngleGain, sizeof(m_flightAngleGain));
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     outer.Restore();
     return true;
@@ -871,15 +871,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const BSFixedString* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -922,16 +922,16 @@ struct HashTable
     HashNode* endMarker;
 };
 
-bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* buckets, uint32_t index, uint64_t* key, uint64_t* valueOut)
+bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* apTable, uint32_t auiHashValue, uint64_t* aKey, uint64_t* aValue)
 {
     HashNode* found = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint64_t slot = (uint64_t)(table->bucketCount - 1) & index;
-        HashNode* node = &buckets[slot];
+        uint64_t slot = (uint64_t)(table->bucketCount - 1) & auiHashValue;
+        HashNode* node = &apTable[slot];
         if (node != NULL && node->next != NULL)
         {
-            uint64_t searchKey = *key;
+            uint64_t searchKey = *aKey;
             do
             {
                 if (node->key == searchKey)
@@ -945,7 +945,7 @@ bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* buc
     }
     bool result = (found != NULL);
     if (result)
-        *valueOut = found->value;
+        *aValue = found->value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType
@@ -975,7 +975,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BGSMovementType(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BGSMovementType(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -984,14 +984,14 @@ void BSTScatterTableBase_KillTable_BGSMovementType(Container* container, void (*
             do {
                 --remaining;
                 if (slot->field_10) {
-                    callback(slot, &slot->field_08);
+                    aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
             } while (remaining != 0);
         }
-        if (release) {
+        if (abFreeMemory) {
             void* memory = container->data;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1064,19 +1064,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSMovementType(a_entries);
@@ -1085,7 +1085,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoO
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BGSMovementType(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BGSMovementType(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -1094,7 +1094,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoO
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_BGSMovementType(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BGSMovementType(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -1112,12 +1112,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSMovementType(table);
     }
 }
@@ -1127,10 +1127,10 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTable
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor
@@ -1153,10 +1153,10 @@ struct BSTScatterTableEntry_ctor_BGSMovementType
 	BSTScatterTableEntry_ctor_BGSMovementType(void* apA, const BSFixedString& aName, void* const& apB);
 };
 
-BSTScatterTableEntry_ctor_BGSMovementType::BSTScatterTableEntry_ctor_BGSMovementType(void* apA, const BSFixedString& aName, void* const& apB) :
-	kName(aName),
-	pB(apB),
-	pA(apA)
+BSTScatterTableEntry_ctor_BGSMovementType::BSTScatterTableEntry_ctor_BGSMovementType(void* apNext, const BSFixedString& aKey, void* const& aValue) :
+	kName(aKey),
+	pB(aValue),
+	pA(apNext)
 {
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BGSMovementType
@@ -1426,13 +1426,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSMovementType(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSMovementType(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMovementType
 
@@ -1441,13 +1441,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType
 
@@ -1500,12 +1500,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSMovementType(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSMovementType(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMovementType
 
@@ -1534,14 +1534,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSMovementType_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BGSMovementType_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     ScatterEntry24* result = NULL;
-    if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     result = entry;
                     break;
                 }
@@ -1568,16 +1568,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1587,7 +1587,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const uint64_t*
     }
     bool result = found != nullptr;
     if (result) {
-        *value = found->value;
+        *aValue = found->value;
     }
     return result;
 }
@@ -1640,7 +1640,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSMovementType(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSMovementType(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -1648,7 +1648,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSMovementType(ScatterTable24
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -1722,9 +1722,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType
 
@@ -1737,9 +1737,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType_2
 
@@ -1979,13 +1979,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BGSMovementType(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BGSMovementType(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSMovementType
 
@@ -2018,10 +2018,10 @@ public:
     bool BSTScatterTableKernel_Remove_BGSMovementType(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSMovementType(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_BGSMovementType(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
 {
-    Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, hash, key, removed);
+    Pair functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSMovementType
 
@@ -2037,12 +2037,12 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int 
 extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(HashedNameTable* table, const char** name)
+void InsertHashedName(HashedNameTable* table, const char** aKey)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->buckets, hash, name, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->buckets, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType
 
@@ -2088,13 +2088,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSMovementType(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSMovementType(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator

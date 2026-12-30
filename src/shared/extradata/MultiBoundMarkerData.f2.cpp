@@ -9,12 +9,12 @@ struct MultiBoundMarkerData
     float HalfExtents_z;
 };
 
-extern "C" bool MultiBoundMarkerData_Compare(MultiBoundMarkerData* self, MultiBoundMarkerData* other)
+extern "C" bool MultiBoundMarkerData_Compare(MultiBoundMarkerData* self, MultiBoundMarkerData* apCompare)
 {
-    if (other != nullptr &&
-        self->HalfExtents_x == other->HalfExtents_x &&
-        self->HalfExtents_y == other->HalfExtents_y &&
-        self->HalfExtents_z == other->HalfExtents_z)
+    if (apCompare != nullptr &&
+        self->HalfExtents_x == apCompare->HalfExtents_x &&
+        self->HalfExtents_y == apCompare->HalfExtents_y &&
+        self->HalfExtents_z == apCompare->HalfExtents_z)
     {
         return false;
     }

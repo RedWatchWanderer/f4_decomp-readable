@@ -292,7 +292,7 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     NiCamera* camera = firstMap.camera;
     firstMap.depthStencilTarget = BSGraphics_gRenderTargetManager.QShadowMapArrayDepthStencil();
     const NiAVObject* focus = pFocusObject;
-    NiFrustum frustum = camera->m_kViewFrustum;
+    NiFrustum kfrustum = camera->m_kViewFrustum;
     const float radius = focus->worldBound.radius;
     // Fit an orthographic view to the focus sphere along the light direction.
     const NiPoint3 eye = eyeFromBound(focus->worldBound.center, aLightDirection, radius);
@@ -300,14 +300,14 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     const NiMatrix3 cameraRotation =
         buildRotation(aLightDirection, aLightUp, aLightDirection.Cross(aLightUp));
     camera->SetRotate(cameraRotation);
-    frustum.nearPlane = radius * 0.1f;
-    frustum.farPlane = radius * 2.2f;
-    frustum.left = -radius;
-    frustum.right = radius;
-    frustum.top = radius;
-    frustum.bottom = -radius;
-    frustum.orthographic = true;
-    camera->SetViewFrustum(frustum);
+    kfrustum.nearPlane = radius * 0.1f;
+    kfrustum.farPlane = radius * 2.2f;
+    kfrustum.left = -radius;
+    kfrustum.right = radius;
+    kfrustum.top = radius;
+    kfrustum.bottom = -radius;
+    kfrustum.orthographic = true;
+    camera->SetViewFrustum(kfrustum);
 
     // Select the shadow-map resolution from the distance to the world camera.
     const NiPoint3 delta = pFocusObject->world.m_Translate - apWorldCamera->world.m_Translate;
@@ -329,8 +329,8 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     port.top = fraction > 1.0f ? 1.0f : fraction;
     shadowMapData->camera->port = port;
 
-    NiUpdateData updateData;
-    camera->Update(updateData);
+    NiUpdateData kupdata;
+    camera->Update(kupdata);
     SetShape(BOX, 0, 0, 0, 1, 1, 1);
     NiPoint3 center = aLightDirection * 2000.0f;
     center += focus->worldBound.center;

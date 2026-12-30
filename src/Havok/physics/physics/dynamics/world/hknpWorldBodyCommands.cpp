@@ -1300,7 +1300,7 @@ void* hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(hknpWorld
 void* hkSignal2_hknpWorld_hknpBodyId_fire(void*, hknpWorld*, hknpBodyId);
 void* hknpWorld_activateBody(hknpWorld*, hknpBodyId);
 
-void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* apArg3, Tag)
+void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* linearImpulse, Tag)
 {
     unsigned char* check = &m690;
     hknpThreadSafetyCheck_acquireWriteAccess(check);
@@ -1326,7 +1326,7 @@ void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* apArg3, Ta
         xmm1 = _mm_unpacklo_epi16(xmm1, xmm0);
         __m128 result = _mm_castsi128_ps(xmm1);
         result = _mm_shuffle_ps(result, result, 0xff);
-        result = _mm_mul_ps(result, *(__m128*)apArg3);
+        result = _mm_mul_ps(result, *(__m128*)linearImpulse);
         result = _mm_add_ps(result, value10->m40);
         value10->m40 = result;
         hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(this, bodyId, *value10);
@@ -3701,10 +3701,10 @@ struct Object
 
 void hkArrayUtil_reserveMore(void* lockBase, Object* array, uint32_t allocatorTag);
 
-ScheduledBodyChange* hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne(Object* array, void* lockBase)
+ScheduledBodyChange* hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne(Object* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lockBase, array, 0xc);
+        hkArrayUtil_reserveMore(alloc, array, 0xc);
 
     int64_t index = array->size;
     ScheduledBodyChange* element = array->data + index;
@@ -3912,7 +3912,7 @@ struct hknpMotion
 
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
-void hknpMotion_getAngularVelocity_hknpWorldBodyCommands(const hknpMotion* object, hkVector4f& result)
+void hknpMotion_getAngularVelocity_hknpWorldBodyCommands(const hknpMotion* object, hkVector4f& angVelocityOut)
 {
     __m128 angular = object->angular.value;
     __m128 inertia = object->angular2.value;
@@ -3956,7 +3956,7 @@ void hknpMotion_getAngularVelocity_hknpWorldBodyCommands(const hknpMotion* objec
     sum = _mm_add_ps(sum, inertiaCross);
     sum = _mm_add_ps(sum, sum);
 
-    result.value = sum;
+    angVelocityOut.value = sum;
 }
 }   // namespace ns_hknpMotion_getAngularVelocity_hknpWorldBodyCommands
 
@@ -4172,15 +4172,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpBodyIdPair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpBodyIdPair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -4467,14 +4467,14 @@ struct hknpBody
 
 extern "C" __m128 g_vectorfConstants_18_m128_f32_0;
 
-void hknpMotionUtil_calcStaticBodyAabb(hknpBody* object, const __m128* source, __m128* target)
+void hknpMotionUtil_calcStaticBodyAabb(hknpBody* body, const __m128* collisionTolance, __m128* aabbOut)
 {
-    object->m_shape->Prepare(object);
-    __m128 delta = _mm_mul_ps(*source, g_vectorfConstants_18_m128_f32_0);
-    __m128 upper = _mm_add_ps(target[1], delta);
-    __m128 lower = _mm_sub_ps(target[0], delta);
-    target[1] = upper;
-    target[0] = lower;
+    body->m_shape->Prepare(body);
+    __m128 delta = _mm_mul_ps(*collisionTolance, g_vectorfConstants_18_m128_f32_0);
+    __m128 upper = _mm_add_ps(aabbOut[1], delta);
+    __m128 lower = _mm_sub_ps(aabbOut[0], delta);
+    aabbOut[1] = upper;
+    aabbOut[0] = lower;
 }
 }   // namespace ns_hknpMotionUtil_calcStaticBodyAabb
 
@@ -4530,7 +4530,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b8940
-void Signal::Fire(void* arg0, Arg2 arg1) {
+void Signal::Fire(void* p0, Arg2 p1) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -4541,7 +4541,7 @@ void Signal::Fire(void* arg0, Arg2 arg1) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg0, arg1);
+            cur->Call(p0, p1);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -4578,7 +4578,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b8a20
-void Signal::Fire(void* arg0, Arg2 arg1, void* arg2) {
+void Signal::Fire(void* p0, Arg2 p1, void* p2) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -4589,7 +4589,7 @@ void Signal::Fire(void* arg0, Arg2 arg1, void* arg2) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg0, arg1, arg2);
+            cur->Call(p0, p1, p2);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -4626,7 +4626,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b8b00
-void Signal::Fire(void* arg0, Arg2 arg1, bool arg2) {
+void Signal::Fire(void* p0, Arg2 p1, bool p2) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -4637,7 +4637,7 @@ void Signal::Fire(void* arg0, Arg2 arg1, bool arg2) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg0, arg1, arg2);
+            cur->Call(p0, p1, p2);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -4734,14 +4734,14 @@ struct Object3
 Object2* hkRefCountedProperties_accessProperty(void*, int, void*);
 void hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties(void*, void*);
 
-void* hknpShape_getMassProperties_hkDiagonalizedMassProperties(Object* apArg1, Object3* apArg2, void* apArg3)
+void* hknpShape_getMassProperties_hkDiagonalizedMassProperties(Object* apArg1, Object3* apArg2, void* massPropertiesOut)
 {
     if (apArg1->m20 != 0)
     {
-        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m20, 0xf100, apArg3);
+        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m20, 0xf100, massPropertiesOut);
         if (result != 0)
         {
-            hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties(&result->m10, apArg3);
+            hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties(&result->m10, massPropertiesOut);
             apArg2->m0 = 0;
             return apArg2;
         }
@@ -4777,14 +4777,14 @@ struct Object3
 Object2* hkRefCountedProperties_accessProperty(void*, int, void*);
 void hkCompressedMassProperties_unpack_hkMassProperties(void*, void*);
 
-void* hknpShape_getMassProperties_hkMassProperties(Object* apArg1, Object3* apArg2, void* apArg3)
+void* hknpShape_getMassProperties_hkMassProperties(Object* apArg1, Object3* apArg2, void* massPropertiesOut)
 {
     if (apArg1->m20 != 0)
     {
-        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m20, 0xf100, apArg3);
+        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m20, 0xf100, massPropertiesOut);
         if (result != 0)
         {
-            hkCompressedMassProperties_unpack_hkMassProperties(&result->m10, apArg3);
+            hkCompressedMassProperties_unpack_hkMassProperties(&result->m10, massPropertiesOut);
             apArg2->m0 = 0;
             return apArg2;
         }
@@ -5307,12 +5307,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template<>
-void hkArray<hkHandle<unsigned short, 65535u, hknpIslandIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned short, 65535u, hknpIslandIdDiscriminant>& item)
+void hkArray<hkHandle<unsigned short, 65535u, hknpIslandIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned short, 65535u, hknpIslandIdDiscriminant>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned short, 65535u, hknpIslandIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&e, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_hknpIslandIdDiscriminant
@@ -5338,15 +5338,15 @@ struct LocalHashTable
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve(LocalHashTable* table, LocalHashSlot* slot, int capacity)
+LocalHashSlot* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve(LocalHashTable* table, LocalHashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (HashTable*)table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (HashTable*)table, size, 8);
     }
     else
     {
@@ -5921,13 +5921,13 @@ public:
 
 // src: PC_PDB_2019 0x1414b9a60
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_setSize

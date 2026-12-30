@@ -203,8 +203,8 @@ void __cdecl hkbMirrorModifierUtils::modifyInternal(hkbMirrorModifier& mod, cons
         hkbGeneratorPartitionInfo& partitionInfo = inOut.accessPartitionInfo();
         const int numBones = partitionInfo.getNumBones();
 
-        hkbGeneratorPartitionInfo oldPartitionInfo;
-        oldPartitionInfo = partitionInfo;
+        hkbGeneratorPartitionInfo partitionInfoCopy;
+        partitionInfoCopy = partitionInfo;
 
         partitionInfo.mirror(animatedSkeleton, mirroredSkeleton);
         partitionInfo.setNumBones(animatedSkeleton, (hkInt16)numPoseLocal);
@@ -213,12 +213,12 @@ void __cdecl hkbMirrorModifierUtils::modifyInternal(hkbMirrorModifier& mod, cons
 
         if (partitionInfo.hasPartitions()) {
             hkInt16 trackIndex = 0;
-            for (hkInt16 partitionIndex = 0; partitionIndex < oldPartitionInfo.getMaxNumPartitions();
+            for (hkInt16 partitionIndex = 0; partitionIndex < partitionInfoCopy.getMaxNumPartitions();
                  partitionIndex++) {
                 if (trackIndex >= numBones) {
                     break;
                 }
-                if (oldPartitionInfo.hasPartitionIndex(partitionIndex)) {
+                if (partitionInfoCopy.hasPartitionIndex(partitionIndex)) {
                     const hkaSkeleton::Partition& partition = animatedSkeleton.m_partitions[partitionIndex];
                     for (hkInt16 i = 0; i < partition.m_numBones; i++) {
                         if (trackIndex >= numBones) {

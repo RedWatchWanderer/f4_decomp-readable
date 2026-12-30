@@ -343,11 +343,11 @@ namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager {
 void BSPathingLocation_ctor_2(void* object, const void* source);
 
 // Copies the common part from the source (BSPathingLocation_ctor_2) and the three 32-bit values at +0x30; returns the object.
-char* MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager(char* object, const char* source)
+char* MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager(char* object, const char* arAvoidBoxQuery)
 {
-    BSPathingLocation_ctor_2(object, source);
+    BSPathingLocation_ctor_2(object, arAvoidBoxQuery);
     uint32_t* target = reinterpret_cast<uint32_t*>(object + 0x30);
-    const uint32_t* values = reinterpret_cast<const uint32_t*>(source + 0x30);
+    const uint32_t* values = reinterpret_cast<const uint32_t*>(arAvoidBoxQuery + 0x30);
     target[0] = values[0];
     target[1] = values[1];
     target[2] = values[2];
@@ -424,10 +424,10 @@ struct Obj {
 
 typedef void (*FUN_VTABLE_DTOR)(RefCounted*, int);
 
-extern "C" Obj* MovementAvoidBoxResultSignal_Result_operator_assign(Obj* self, Obj* src)
+extern "C" Obj* MovementAvoidBoxResultSignal_Result_operator_assign(Obj* self, Obj* arResult)
 {
-    self->unk00 = src->unk00;
-    RefCounted* newPtr = src->ptr;
+    self->unk00 = arResult->unk00;
+    RefCounted* newPtr = arResult->ptr;
     RefCounted* oldPtr = self->ptr;
     if (newPtr != oldPtr) {
         if (newPtr != nullptr) {
@@ -508,12 +508,12 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Destroys all array elements via BSPathingLocation_dtor and optionally frees the buffer.
 // src: reasoned name
-void ElementArray::ClearElements(bool dealloc) {
+void ElementArray::ClearElements(bool abFreeMemory) {
     if (data) {
         if (size) {
             DestroyItems((Elem*)data, size);
         }
-        if (dealloc) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

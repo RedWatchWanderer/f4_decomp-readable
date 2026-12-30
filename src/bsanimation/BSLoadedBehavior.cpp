@@ -64,10 +64,10 @@ struct LocalHkRefPtr {
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: stores it, then takes a reference)
-LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer) : object(pointer)
+LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* apLoadedBehavior) : object(apLoadedBehavior)
 {
-    if (pointer)
-        pointer->addReference();
+    if (apLoadedBehavior)
+        apLoadedBehavior->addReference();
 }
 }   // namespace ns_LoadedBehavior_ctor_hkbBehaviorGraph
 
@@ -82,10 +82,10 @@ struct LocalHkRefPtr {
 };
 
 // src: reasoned (hkRefPtr copy constructor: copies the pointer, then takes a reference)
-LocalHkRefPtr::LocalHkRefPtr(const LocalHkRefPtr& other) : object(other.object)
+LocalHkRefPtr::LocalHkRefPtr(const LocalHkRefPtr& arLoadedBehavior) : object(arLoadedBehavior.object)
 {
-    if (other.object)
-        other.object->addReference();
+    if (arLoadedBehavior.object)
+        arLoadedBehavior.object->addReference();
 }
 }   // namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2
 
@@ -141,9 +141,9 @@ struct LocalHkRefPtr {
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: stores it, then takes a reference)
-LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer) : object(pointer)
+LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* apRhs) : object(apRhs)
 {
-    if (pointer)
-        pointer->addReference();
+    if (apRhs)
+        apRhs->addReference();
 }
 }   // namespace ns_BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount_ctor

@@ -18,11 +18,11 @@ class ConsoleLog;
 void ConsoleLog_Print(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of ConsoleLog_Print: it packs its arguments into a va_list and forwards them).
-void ConsoleLog_PrintLine(ConsoleLog* target, const char* format, ...)
+void ConsoleLog_PrintLine(ConsoleLog* target, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    ConsoleLog_Print(target, format, args);
+    va_start(args, apFormat);
+    ConsoleLog_Print(target, apFormat, args);
     va_end(args);
 }
 }   // namespace ns_ConsoleLog_PrintLine
@@ -52,17 +52,17 @@ struct AllocationScope
     }
 };
 
-void ConsoleLog_Print(Log* log, const char* format, va_list arguments)
+void ConsoleLog_Print(Log* log, const char* apFormat, va_list aArgList)
 {
     AllocationScope scope;
     scope.Enter(0x42);
-    char message[4096];
-    int count = vsprintf(message, format, arguments);
+    char formattedStringA[4096];
+    int count = vsprintf(formattedStringA, apFormat, aArgList);
     if (count > 0)
     {
-        message[count] = '\n';
-        message[count + 1] = '\0';
-        ConsoleLog_AddString(log, message);
+        formattedStringA[count] = '\n';
+        formattedStringA[count + 1] = '\0';
+        ConsoleLog_AddString(log, formattedStringA);
     }
     scope.Leave();
 }
@@ -79,9 +79,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ConsoleLog_lambda_e7d996b3_operator_call(HandleOwner* owner, void** handle)
+bool ConsoleLog_lambda_e7d996b3_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -95,10 +95,10 @@ namespace ns_ConsoleLog_lambda_ede23807_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ConsoleLog_lambda_ede23807_operator_call(unsigned int* apValue, void** appObject)
+bool ConsoleLog_lambda_ede23807_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ConsoleLog_lambda_ede23807_operator_call
@@ -110,10 +110,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ConsoleLog_lambda_8ef1e549_operator_call(void* context, ManagedObject* const& object)
+bool ConsoleLog_lambda_8ef1e549_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -130,10 +130,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ConsoleLog_lambda_8ef1e549_helper_func_cdecl(ManagedObject* const& object)
+bool ConsoleLog_lambda_8ef1e549_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -149,9 +149,9 @@ namespace ns_ConsoleLog_lambda_4e2f05b5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ConsoleLog_lambda_4e2f05b5_operator_call(void*, void** handle)
+bool ConsoleLog_lambda_4e2f05b5_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ConsoleLog_lambda_4e2f05b5_operator_call
@@ -164,9 +164,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool ConsoleLog_lambda_4e2f05b5_helper_func_cdecl(void* item)
+bool ConsoleLog_lambda_4e2f05b5_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ConsoleLog_lambda_4e2f05b5_helper_func_cdecl

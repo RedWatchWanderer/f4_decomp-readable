@@ -179,10 +179,10 @@ namespace ns_PlayerCharacter_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerCharacter_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_lambda_3917b636_operator_call
@@ -194,10 +194,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCharacter_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PlayerCharacter_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -278,9 +278,9 @@ Owner* CriticalHitEvent_QEventSource(Object* object);
 void BSTEventSource_CriticalHitEvent_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CriticalHitEvent_UnregisterSink(Object* object)
+void CriticalHitEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_CriticalHitEvent_Event_UnregisterSink(CriticalHitEvent_QEventSource(object), object);
+    BSTEventSource_CriticalHitEvent_Event_UnregisterSink(CriticalHitEvent_QEventSource(apSink), apSink);
 }
 }   // namespace ns_CriticalHitEvent_UnregisterSink
 
@@ -292,9 +292,9 @@ Owner* BobbleheadCollected_QEventSource(Object* object);
 void BSTEventSource_BobbleheadCollected_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BobbleheadCollected_RegisterSink(Object* object)
+void BobbleheadCollected_RegisterSink(Object* apSink)
 {
-    BSTEventSource_BobbleheadCollected_Event_RegisterSink(BobbleheadCollected_QEventSource(object), object);
+    BSTEventSource_BobbleheadCollected_Event_RegisterSink(BobbleheadCollected_QEventSource(apSink), apSink);
 }
 }   // namespace ns_BobbleheadCollected_RegisterSink
 
@@ -306,9 +306,9 @@ Owner* BobbleheadCollected_QEventSource(Object* object);
 void BSTEventSource_BobbleheadCollected_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BobbleheadCollected_UnregisterSink(Object* object)
+void BobbleheadCollected_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_BobbleheadCollected_Event_UnregisterSink(BobbleheadCollected_QEventSource(object), object);
+    BSTEventSource_BobbleheadCollected_Event_UnregisterSink(BobbleheadCollected_QEventSource(apSink), apSink);
 }
 }   // namespace ns_BobbleheadCollected_UnregisterSink
 
@@ -333,9 +333,9 @@ Owner* Bounty_QEventSource(Object* object);
 void BSTEventSource_Bounty_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Bounty_RegisterSink(Object* object)
+void Bounty_RegisterSink(Object* apSink)
 {
-    BSTEventSource_Bounty_Event_RegisterSink(Bounty_QEventSource(object), object);
+    BSTEventSource_Bounty_Event_RegisterSink(Bounty_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Bounty_RegisterSink
 
@@ -347,9 +347,9 @@ Owner* Bounty_QEventSource(Object* object);
 void BSTEventSource_Bounty_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Bounty_UnregisterSink(Object* object)
+void Bounty_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_Bounty_Event_UnregisterSink(Bounty_QEventSource(object), object);
+    BSTEventSource_Bounty_Event_UnregisterSink(Bounty_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Bounty_UnregisterSink
 
@@ -368,9 +368,9 @@ TripleHandler* Bounty_QEventSource();                                           
 void BSTEventSource_Bounty_Event_Notify(TripleHandler* handler, Event* argument);   // takes the record
 
 // src: the function's name is not known. Passes the three arguments, as one record, to the handler from Bounty_QEventSource.
-void Bounty_NotifyOfBounty(void* pointer, int32_t first, int32_t second)
+void Bounty_NotifyOfBounty(void* apInFaction, int32_t aiCurrentBounty, int32_t aiOldBounty)
 {
-    Event argument = { pointer, first, second };
+    Event argument = { apInFaction, aiCurrentBounty, aiOldBounty };
     BSTEventSource_Bounty_Event_Notify(Bounty_QEventSource(), &argument);
 }
 }   // namespace ns_Bounty_NotifyOfBounty
@@ -383,9 +383,9 @@ Owner* ChestLooted_QEventSource(Object* object);
 void BSTEventSource_ChestLooted_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ChestLooted_RegisterSink(Object* object)
+void ChestLooted_RegisterSink(Object* apSink)
 {
-    BSTEventSource_ChestLooted_Event_RegisterSink(ChestLooted_QEventSource(object), object);
+    BSTEventSource_ChestLooted_Event_RegisterSink(ChestLooted_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ChestLooted_RegisterSink
 
@@ -425,9 +425,9 @@ Owner* CorpseEaten_QEventSource(Object* object);
 void BSTEventSource_CorpseEaten_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CorpseEaten_RegisterSink(Object* object)
+void CorpseEaten_RegisterSink(Object* apSink)
 {
-    BSTEventSource_CorpseEaten_Event_RegisterSink(CorpseEaten_QEventSource(object), object);
+    BSTEventSource_CorpseEaten_Event_RegisterSink(CorpseEaten_QEventSource(apSink), apSink);
 }
 }   // namespace ns_CorpseEaten_RegisterSink
 
@@ -439,9 +439,9 @@ Owner* CorpseEaten_QEventSource(Object* object);
 void BSTEventSource_CorpseEaten_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CorpseEaten_UnregisterSink(Object* object)
+void CorpseEaten_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_CorpseEaten_Event_UnregisterSink(CorpseEaten_QEventSource(object), object);
+    BSTEventSource_CorpseEaten_Event_UnregisterSink(CorpseEaten_QEventSource(apSink), apSink);
 }
 }   // namespace ns_CorpseEaten_UnregisterSink
 
@@ -466,9 +466,9 @@ Owner* CustomMarkerUpdate_QEventSource(Object* object);
 void BSTEventSource_CustomMarkerUpdate_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CustomMarkerUpdate_RegisterSink(Object* object)
+void CustomMarkerUpdate_RegisterSink(Object* apSink)
 {
-    BSTEventSource_CustomMarkerUpdate_Event_RegisterSink(CustomMarkerUpdate_QEventSource(object), object);
+    BSTEventSource_CustomMarkerUpdate_Event_RegisterSink(CustomMarkerUpdate_QEventSource(apSink), apSink);
 }
 }   // namespace ns_CustomMarkerUpdate_RegisterSink
 
@@ -480,9 +480,9 @@ Owner* CustomMarkerUpdate_QEventSource(Object* object);
 void BSTEventSource_CustomMarkerUpdate_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CustomMarkerUpdate_UnregisterSink(Object* object)
+void CustomMarkerUpdate_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_CustomMarkerUpdate_Event_UnregisterSink(CustomMarkerUpdate_QEventSource(object), object);
+    BSTEventSource_CustomMarkerUpdate_Event_UnregisterSink(CustomMarkerUpdate_QEventSource(apSink), apSink);
 }
 }   // namespace ns_CustomMarkerUpdate_UnregisterSink
 
@@ -521,9 +521,9 @@ Owner* DaysJailed_QEventSource(Object* object);
 void BSTEventSource_DaysJailed_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DaysJailed_UnregisterSink(Object* object)
+void DaysJailed_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_DaysJailed_Event_UnregisterSink(DaysJailed_QEventSource(object), object);
+    BSTEventSource_DaysJailed_Event_UnregisterSink(DaysJailed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_DaysJailed_UnregisterSink
 
@@ -547,9 +547,9 @@ Owner* FatmanDeaths_QEventSource(Object* object);
 void BSTEventSource_FatmanDeaths_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FatmanDeaths_RegisterSink(Object* object)
+void FatmanDeaths_RegisterSink(Object* apSink)
 {
-    BSTEventSource_FatmanDeaths_Event_RegisterSink(FatmanDeaths_QEventSource(object), object);
+    BSTEventSource_FatmanDeaths_Event_RegisterSink(FatmanDeaths_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FatmanDeaths_RegisterSink
 
@@ -586,9 +586,9 @@ Owner* FinePaid_QEventSource(Object* object);
 void BSTEventSource_FinePaid_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FinePaid_RegisterSink(Object* object)
+void FinePaid_RegisterSink(Object* apSink)
 {
-    BSTEventSource_FinePaid_Event_RegisterSink(FinePaid_QEventSource(object), object);
+    BSTEventSource_FinePaid_Event_RegisterSink(FinePaid_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FinePaid_RegisterSink
 
@@ -600,9 +600,9 @@ Owner* FinePaid_QEventSource(Object* object);
 void BSTEventSource_FinePaid_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FinePaid_UnregisterSink(Object* object)
+void FinePaid_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_FinePaid_Event_UnregisterSink(FinePaid_QEventSource(object), object);
+    BSTEventSource_FinePaid_Event_UnregisterSink(FinePaid_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FinePaid_UnregisterSink
 
@@ -624,9 +624,9 @@ Owner* FusionCoreConsumed_QEventSource(Object* object);
 void BSTEventSource_FusionCoreConsumed_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FusionCoreConsumed_RegisterSink(Object* object)
+void FusionCoreConsumed_RegisterSink(Object* apSink)
 {
-    BSTEventSource_FusionCoreConsumed_Event_RegisterSink(FusionCoreConsumed_QEventSource(object), object);
+    BSTEventSource_FusionCoreConsumed_Event_RegisterSink(FusionCoreConsumed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FusionCoreConsumed_RegisterSink
 
@@ -638,9 +638,9 @@ Owner* FusionCoreConsumed_QEventSource(Object* object);
 void BSTEventSource_FusionCoreConsumed_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FusionCoreConsumed_UnregisterSink(Object* object)
+void FusionCoreConsumed_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_FusionCoreConsumed_Event_UnregisterSink(FusionCoreConsumed_QEventSource(object), object);
+    BSTEventSource_FusionCoreConsumed_Event_UnregisterSink(FusionCoreConsumed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FusionCoreConsumed_UnregisterSink
 
@@ -706,9 +706,9 @@ Owner* HolotapeStateChanged_QEventSource(Object* object);
 void BSTEventSource_HolotapeStateChanged_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void HolotapeStateChanged_RegisterSink(Object* object)
+void HolotapeStateChanged_RegisterSink(Object* apSink)
 {
-    BSTEventSource_HolotapeStateChanged_Event_RegisterSink(HolotapeStateChanged_QEventSource(object), object);
+    BSTEventSource_HolotapeStateChanged_Event_RegisterSink(HolotapeStateChanged_QEventSource(apSink), apSink);
 }
 }   // namespace ns_HolotapeStateChanged_RegisterSink
 
@@ -747,9 +747,9 @@ Owner* InvestmentMade_QEventSource(Object* object);
 void BSTEventSource_InvestmentMade_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void InvestmentMade_RegisterSink(Object* object)
+void InvestmentMade_RegisterSink(Object* apSink)
 {
-    BSTEventSource_InvestmentMade_Event_RegisterSink(InvestmentMade_QEventSource(object), object);
+    BSTEventSource_InvestmentMade_Event_RegisterSink(InvestmentMade_QEventSource(apSink), apSink);
 }
 }   // namespace ns_InvestmentMade_RegisterSink
 
@@ -761,9 +761,9 @@ Owner* InvestmentMade_QEventSource(Object* object);
 void BSTEventSource_InvestmentMade_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void InvestmentMade_UnregisterSink(Object* object)
+void InvestmentMade_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_InvestmentMade_Event_UnregisterSink(InvestmentMade_QEventSource(object), object);
+    BSTEventSource_InvestmentMade_Event_UnregisterSink(InvestmentMade_QEventSource(apSink), apSink);
 }
 }   // namespace ns_InvestmentMade_UnregisterSink
 
@@ -788,9 +788,9 @@ Owner* ItemCrafted_QEventSource(Object* object);
 void BSTEventSource_ItemCrafted_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ItemCrafted_RegisterSink(Object* object)
+void ItemCrafted_RegisterSink(Object* apSink)
 {
-    BSTEventSource_ItemCrafted_Event_RegisterSink(ItemCrafted_QEventSource(object), object);
+    BSTEventSource_ItemCrafted_Event_RegisterSink(ItemCrafted_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ItemCrafted_RegisterSink
 
@@ -802,9 +802,9 @@ Owner* ItemCrafted_QEventSource(Object* object);
 void BSTEventSource_ItemCrafted_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ItemCrafted_UnregisterSink(Object* object)
+void ItemCrafted_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ItemCrafted_Event_UnregisterSink(ItemCrafted_QEventSource(object), object);
+    BSTEventSource_ItemCrafted_Event_UnregisterSink(ItemCrafted_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ItemCrafted_UnregisterSink
 
@@ -848,9 +848,9 @@ Owner* ItemPickpocketed_QEventSource(Object* object);
 void BSTEventSource_ItemPickpocketed_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ItemPickpocketed_UnregisterSink(Object* object)
+void ItemPickpocketed_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ItemPickpocketed_Event_UnregisterSink(ItemPickpocketed_QEventSource(object), object);
+    BSTEventSource_ItemPickpocketed_Event_UnregisterSink(ItemPickpocketed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ItemPickpocketed_UnregisterSink
 
@@ -884,9 +884,9 @@ Owner* ItemSteal_QEventSource(Object* object);
 void BSTEventSource_ItemSteal_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ItemSteal_RegisterSink(Object* object)
+void ItemSteal_RegisterSink(Object* apSink)
 {
-    BSTEventSource_ItemSteal_Event_RegisterSink(ItemSteal_QEventSource(object), object);
+    BSTEventSource_ItemSteal_Event_RegisterSink(ItemSteal_QEventSource(apSink), apSink);
 }
 }   // namespace ns_ItemSteal_RegisterSink
 
@@ -922,9 +922,9 @@ Owner* JailEscape_QEventSource(Object* object);
 void BSTEventSource_JailEscape_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void JailEscape_RegisterSink(Object* object)
+void JailEscape_RegisterSink(Object* apSink)
 {
-    BSTEventSource_JailEscape_Event_RegisterSink(JailEscape_QEventSource(object), object);
+    BSTEventSource_JailEscape_Event_RegisterSink(JailEscape_QEventSource(apSink), apSink);
 }
 }   // namespace ns_JailEscape_RegisterSink
 
@@ -936,9 +936,9 @@ Owner* JailEscape_QEventSource(Object* object);
 void BSTEventSource_JailEscape_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void JailEscape_UnregisterSink(Object* object)
+void JailEscape_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_JailEscape_Event_UnregisterSink(JailEscape_QEventSource(object), object);
+    BSTEventSource_JailEscape_Event_UnregisterSink(JailEscape_QEventSource(apSink), apSink);
 }
 }   // namespace ns_JailEscape_UnregisterSink
 
@@ -963,9 +963,9 @@ Owner* Jailing_QEventSource(Object* object);
 void BSTEventSource_Jailing_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Jailing_RegisterSink(Object* object)
+void Jailing_RegisterSink(Object* apSink)
 {
-    BSTEventSource_Jailing_Event_RegisterSink(Jailing_QEventSource(object), object);
+    BSTEventSource_Jailing_Event_RegisterSink(Jailing_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Jailing_RegisterSink
 
@@ -977,9 +977,9 @@ Owner* Jailing_QEventSource(Object* object);
 void BSTEventSource_Jailing_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Jailing_UnregisterSink(Object* object)
+void Jailing_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_Jailing_Event_UnregisterSink(Jailing_QEventSource(object), object);
+    BSTEventSource_Jailing_Event_UnregisterSink(Jailing_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Jailing_UnregisterSink
 
@@ -1018,9 +1018,9 @@ Owner* JunkItemFound_QEventSource(Object* object);
 void BSTEventSource_JunkItemFound_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void JunkItemFound_UnregisterSink(Object* object)
+void JunkItemFound_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_JunkItemFound_Event_UnregisterSink(JunkItemFound_QEventSource(object), object);
+    BSTEventSource_JunkItemFound_Event_UnregisterSink(JunkItemFound_QEventSource(apSink), apSink);
 }
 }   // namespace ns_JunkItemFound_UnregisterSink
 
@@ -1044,9 +1044,9 @@ Owner* LevelIncrease_QEventSource(Object* object);
 void BSTEventSource_LevelIncrease_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LevelIncrease_RegisterSink(Object* object)
+void LevelIncrease_RegisterSink(Object* apSink)
 {
-    BSTEventSource_LevelIncrease_Event_RegisterSink(LevelIncrease_QEventSource(object), object);
+    BSTEventSource_LevelIncrease_Event_RegisterSink(LevelIncrease_QEventSource(apSink), apSink);
 }
 }   // namespace ns_LevelIncrease_RegisterSink
 
@@ -1082,9 +1082,9 @@ Owner* LocationMarkerArrayUpdate_QEventSource(Object* object);
 void BSTEventSource_LocationMarkerArrayUpdate_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LocationMarkerArrayUpdate_RegisterSink(Object* object)
+void LocationMarkerArrayUpdate_RegisterSink(Object* apSink)
 {
-    BSTEventSource_LocationMarkerArrayUpdate_Event_RegisterSink(LocationMarkerArrayUpdate_QEventSource(object), object);
+    BSTEventSource_LocationMarkerArrayUpdate_Event_RegisterSink(LocationMarkerArrayUpdate_QEventSource(apSink), apSink);
 }
 }   // namespace ns_LocationMarkerArrayUpdate_RegisterSink
 
@@ -1096,9 +1096,9 @@ Owner* LocationMarkerArrayUpdate_QEventSource(Object* object);
 void BSTEventSource_LocationMarkerArrayUpdate_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LocationMarkerArrayUpdate_UnregisterSink(Object* object)
+void LocationMarkerArrayUpdate_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_LocationMarkerArrayUpdate_Event_UnregisterSink(LocationMarkerArrayUpdate_QEventSource(object), object);
+    BSTEventSource_LocationMarkerArrayUpdate_Event_UnregisterSink(LocationMarkerArrayUpdate_QEventSource(apSink), apSink);
 }
 }   // namespace ns_LocationMarkerArrayUpdate_UnregisterSink
 
@@ -1122,9 +1122,9 @@ Owner* MineDisarmed_QEventSource(Object* object);
 void BSTEventSource_MineDisarmed_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MineDisarmed_RegisterSink(Object* object)
+void MineDisarmed_RegisterSink(Object* apSink)
 {
-    BSTEventSource_MineDisarmed_Event_RegisterSink(MineDisarmed_QEventSource(object), object);
+    BSTEventSource_MineDisarmed_Event_RegisterSink(MineDisarmed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_MineDisarmed_RegisterSink
 
@@ -1136,9 +1136,9 @@ Owner* MineDisarmed_QEventSource(Object* object);
 void BSTEventSource_MineDisarmed_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MineDisarmed_UnregisterSink(Object* object)
+void MineDisarmed_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_MineDisarmed_Event_UnregisterSink(MineDisarmed_QEventSource(object), object);
+    BSTEventSource_MineDisarmed_Event_UnregisterSink(MineDisarmed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_MineDisarmed_UnregisterSink
 
@@ -1177,9 +1177,9 @@ Owner* MysteriousStrangerVisits_QEventSource(Object* object);
 void BSTEventSource_MysteriousStrangerVisits_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MysteriousStrangerVisits_UnregisterSink(Object* object)
+void MysteriousStrangerVisits_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_MysteriousStrangerVisits_Event_UnregisterSink(MysteriousStrangerVisits_QEventSource(object), object);
+    BSTEventSource_MysteriousStrangerVisits_Event_UnregisterSink(MysteriousStrangerVisits_QEventSource(apSink), apSink);
 }
 }   // namespace ns_MysteriousStrangerVisits_UnregisterSink
 
@@ -1206,9 +1206,9 @@ Owner* PlayerAddicted_QEventSource(Object* object);
 void BSTEventSource_PlayerAddicted_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerAddicted_RegisterSink(Object* object)
+void PlayerAddicted_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerAddicted_Event_RegisterSink(PlayerAddicted_QEventSource(object), object);
+    BSTEventSource_PlayerAddicted_Event_RegisterSink(PlayerAddicted_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerAddicted_RegisterSink
 
@@ -1245,9 +1245,9 @@ Owner* PlayerDifficultySettingChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerDifficultySettingChanged_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerDifficultySettingChanged_RegisterSink(Object* object)
+void PlayerDifficultySettingChanged_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerDifficultySettingChanged_Event_RegisterSink(PlayerDifficultySettingChanged_QEventSource(object), object);
+    BSTEventSource_PlayerDifficultySettingChanged_Event_RegisterSink(PlayerDifficultySettingChanged_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerDifficultySettingChanged_RegisterSink
 
@@ -1259,9 +1259,9 @@ Owner* PlayerDifficultySettingChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerDifficultySettingChanged_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerDifficultySettingChanged_UnregisterSink(Object* object)
+void PlayerDifficultySettingChanged_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerDifficultySettingChanged_Event_UnregisterSink(PlayerDifficultySettingChanged_QEventSource(object), object);
+    BSTEventSource_PlayerDifficultySettingChanged_Event_UnregisterSink(PlayerDifficultySettingChanged_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerDifficultySettingChanged_UnregisterSink
 
@@ -1278,9 +1278,9 @@ PairHandler* PlayerDifficultySettingChanged_QEventSource();                     
 void BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(PairHandler* handler, Event* argument);   // takes the pair
 
 // src: the function's name is not known. Passes the two arguments, as a pair, to the handler from PlayerDifficultySettingChanged_QEventSource.
-void PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged(int32_t first, int32_t second)
+void PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged(int32_t aaOldDifficulty, int32_t aaNewDifficulty)
 {
-    Event argument = { first, second };
+    Event argument = { aaOldDifficulty, aaNewDifficulty };
     BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(PlayerDifficultySettingChanged_QEventSource(), &argument);
 }
 }   // namespace ns_PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged
@@ -1305,9 +1305,9 @@ Owner* PlayerInDialogueChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerInDialogueChanged_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerInDialogueChanged_UnregisterSink(Object* object)
+void PlayerInDialogueChanged_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerInDialogueChanged_Event_UnregisterSink(PlayerInDialogueChanged_QEventSource(object), object);
+    BSTEventSource_PlayerInDialogueChanged_Event_UnregisterSink(PlayerInDialogueChanged_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerInDialogueChanged_UnregisterSink
 
@@ -1333,9 +1333,9 @@ Owner* PlayerLifeStateChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerLifeStateChanged_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerLifeStateChanged_RegisterSink(Object* object)
+void PlayerLifeStateChanged_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerLifeStateChanged_Event_RegisterSink(PlayerLifeStateChanged_QEventSource(object), object);
+    BSTEventSource_PlayerLifeStateChanged_Event_RegisterSink(PlayerLifeStateChanged_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerLifeStateChanged_RegisterSink
 
@@ -1371,9 +1371,9 @@ Owner* PoisonedWeapon_QEventSource(Object* object);
 void BSTEventSource_PoisonedWeapon_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PoisonedWeapon_RegisterSink(Object* object)
+void PoisonedWeapon_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PoisonedWeapon_Event_RegisterSink(PoisonedWeapon_QEventSource(object), object);
+    BSTEventSource_PoisonedWeapon_Event_RegisterSink(PoisonedWeapon_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PoisonedWeapon_RegisterSink
 
@@ -1385,9 +1385,9 @@ Owner* PoisonedWeapon_QEventSource(Object* object);
 void BSTEventSource_PoisonedWeapon_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PoisonedWeapon_UnregisterSink(Object* object)
+void PoisonedWeapon_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PoisonedWeapon_Event_UnregisterSink(PoisonedWeapon_QEventSource(object), object);
+    BSTEventSource_PoisonedWeapon_Event_UnregisterSink(PoisonedWeapon_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PoisonedWeapon_UnregisterSink
 
@@ -1412,9 +1412,9 @@ Owner* RelationshipChange_QEventSource(Object* object);
 void BSTEventSource_RelationshipChange_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void RelationshipChange_RegisterSink(Object* object)
+void RelationshipChange_RegisterSink(Object* apSink)
 {
-    BSTEventSource_RelationshipChange_Event_RegisterSink(RelationshipChange_QEventSource(object), object);
+    BSTEventSource_RelationshipChange_Event_RegisterSink(RelationshipChange_QEventSource(apSink), apSink);
 }
 }   // namespace ns_RelationshipChange_RegisterSink
 
@@ -1426,9 +1426,9 @@ Owner* RelationshipChange_QEventSource(Object* object);
 void BSTEventSource_RelationshipChange_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void RelationshipChange_UnregisterSink(Object* object)
+void RelationshipChange_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_RelationshipChange_Event_UnregisterSink(RelationshipChange_QEventSource(object), object);
+    BSTEventSource_RelationshipChange_Event_UnregisterSink(RelationshipChange_QEventSource(apSink), apSink);
 }
 }   // namespace ns_RelationshipChange_UnregisterSink
 
@@ -1447,9 +1447,9 @@ TripleHandler* RelationshipChange_QEventSource();                               
 void BSTEventSource_RelationshipChange_Event_Notify(TripleHandler* handler, PointerIntsArgument* argument);   // takes the record
 
 // src: the function's name is not known. Passes the three arguments, as one record, to the handler from RelationshipChange_QEventSource.
-void RelationshipChange_NotifyOfRelationshipChange(void* pointer, int32_t first, int32_t second)
+void RelationshipChange_NotifyOfRelationshipChange(void* apWithThisNPC, int32_t aiPrevious, int32_t aiNew)
 {
-    PointerIntsArgument argument = { pointer, first, second };
+    PointerIntsArgument argument = { apWithThisNPC, aiPrevious, aiNew };
     BSTEventSource_RelationshipChange_Event_Notify(RelationshipChange_QEventSource(), &argument);
 }
 }   // namespace ns_RelationshipChange_NotifyOfRelationshipChange
@@ -1462,9 +1462,9 @@ Owner* RicochetHit_QEventSource(Object* object);
 void BSTEventSource_RicochetHit_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void RicochetHit_RegisterSink(Object* object)
+void RicochetHit_RegisterSink(Object* apSink)
 {
-    BSTEventSource_RicochetHit_Event_RegisterSink(RicochetHit_QEventSource(object), object);
+    BSTEventSource_RicochetHit_Event_RegisterSink(RicochetHit_QEventSource(apSink), apSink);
 }
 }   // namespace ns_RicochetHit_RegisterSink
 
@@ -1503,9 +1503,9 @@ Owner* SandmanKill_QEventSource(Object* object);
 void BSTEventSource_SandmanKill_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SandmanKill_RegisterSink(Object* object)
+void SandmanKill_RegisterSink(Object* apSink)
 {
-    BSTEventSource_SandmanKill_Event_RegisterSink(SandmanKill_QEventSource(object), object);
+    BSTEventSource_SandmanKill_Event_RegisterSink(SandmanKill_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SandmanKill_RegisterSink
 
@@ -1517,9 +1517,9 @@ Owner* SandmanKill_QEventSource(Object* object);
 void BSTEventSource_SandmanKill_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SandmanKill_UnregisterSink(Object* object)
+void SandmanKill_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_SandmanKill_Event_UnregisterSink(SandmanKill_QEventSource(object), object);
+    BSTEventSource_SandmanKill_Event_UnregisterSink(SandmanKill_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SandmanKill_UnregisterSink
 
@@ -1544,9 +1544,9 @@ Owner* SpeechChallengeSucceeded_QEventSource(Object* object);
 void BSTEventSource_SpeechChallengeSucceeded_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SpeechChallengeSucceeded_RegisterSink(Object* object)
+void SpeechChallengeSucceeded_RegisterSink(Object* apSink)
 {
-    BSTEventSource_SpeechChallengeSucceeded_Event_RegisterSink(SpeechChallengeSucceeded_QEventSource(object), object);
+    BSTEventSource_SpeechChallengeSucceeded_Event_RegisterSink(SpeechChallengeSucceeded_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SpeechChallengeSucceeded_RegisterSink
 
@@ -1558,9 +1558,9 @@ Owner* SpeechChallengeSucceeded_QEventSource(Object* object);
 void BSTEventSource_SpeechChallengeSucceeded_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SpeechChallengeSucceeded_UnregisterSink(Object* object)
+void SpeechChallengeSucceeded_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_SpeechChallengeSucceeded_Event_UnregisterSink(SpeechChallengeSucceeded_QEventSource(object), object);
+    BSTEventSource_SpeechChallengeSucceeded_Event_UnregisterSink(SpeechChallengeSucceeded_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SpeechChallengeSucceeded_UnregisterSink
 
@@ -1599,9 +1599,9 @@ Owner* TerminalHacked_QEventSource(Object* object);
 void BSTEventSource_TerminalHacked_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TerminalHacked_UnregisterSink(Object* object)
+void TerminalHacked_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_TerminalHacked_Event_UnregisterSink(TerminalHacked_QEventSource(object), object);
+    BSTEventSource_TerminalHacked_Event_UnregisterSink(TerminalHacked_QEventSource(apSink), apSink);
 }
 }   // namespace ns_TerminalHacked_UnregisterSink
 
@@ -1632,9 +1632,9 @@ Owner* WeaponAttack_QEventSource(Object* object);
 void BSTEventSource_WeaponAttack_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void WeaponAttack_RegisterSink(Object* object)
+void WeaponAttack_RegisterSink(Object* apSink)
 {
-    BSTEventSource_WeaponAttack_Event_RegisterSink(WeaponAttack_QEventSource(object), object);
+    BSTEventSource_WeaponAttack_Event_RegisterSink(WeaponAttack_QEventSource(apSink), apSink);
 }
 }   // namespace ns_WeaponAttack_RegisterSink
 
@@ -1646,9 +1646,9 @@ Owner* WeaponAttack_QEventSource(Object* object);
 void BSTEventSource_WeaponAttack_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void WeaponAttack_UnregisterSink(Object* object)
+void WeaponAttack_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_WeaponAttack_Event_UnregisterSink(WeaponAttack_QEventSource(object), object);
+    BSTEventSource_WeaponAttack_Event_UnregisterSink(WeaponAttack_QEventSource(apSink), apSink);
 }
 }   // namespace ns_WeaponAttack_UnregisterSink
 
@@ -1670,9 +1670,9 @@ Owner* TravelMarkerStateChange_QEventSource(Object* object);
 void BSTEventSource_TravelMarkerStateChange_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TravelMarkerStateChange_RegisterSink(Object* object)
+void TravelMarkerStateChange_RegisterSink(Object* apSink)
 {
-    BSTEventSource_TravelMarkerStateChange_Event_RegisterSink(TravelMarkerStateChange_QEventSource(object), object);
+    BSTEventSource_TravelMarkerStateChange_Event_RegisterSink(TravelMarkerStateChange_QEventSource(apSink), apSink);
 }
 }   // namespace ns_TravelMarkerStateChange_RegisterSink
 
@@ -1684,9 +1684,9 @@ Owner* TravelMarkerStateChange_QEventSource(Object* object);
 void BSTEventSource_TravelMarkerStateChange_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TravelMarkerStateChange_UnregisterSink(Object* object)
+void TravelMarkerStateChange_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_TravelMarkerStateChange_Event_UnregisterSink(TravelMarkerStateChange_QEventSource(object), object);
+    BSTEventSource_TravelMarkerStateChange_Event_UnregisterSink(TravelMarkerStateChange_QEventSource(apSink), apSink);
 }
 }   // namespace ns_TravelMarkerStateChange_UnregisterSink
 
@@ -1735,9 +1735,9 @@ Owner* FirstThirdPersonSwitch_QEventSource(Object* object);
 void BSTEventSource_FirstThirdPersonSwitch_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FirstThirdPersonSwitch_UnregisterForEvent(Object* object)
+void FirstThirdPersonSwitch_UnregisterForEvent(Object* apSink)
 {
-    BSTEventSource_FirstThirdPersonSwitch_Event_UnregisterSink(FirstThirdPersonSwitch_QEventSource(object), object);
+    BSTEventSource_FirstThirdPersonSwitch_Event_UnregisterSink(FirstThirdPersonSwitch_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FirstThirdPersonSwitch_UnregisterForEvent
 
@@ -1749,9 +1749,9 @@ Owner* PlayerActiveEffectChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerActiveEffectChanged_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerActiveEffectChanged_RegisterSink(Object* object)
+void PlayerActiveEffectChanged_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerActiveEffectChanged_Event_RegisterSink(PlayerActiveEffectChanged_QEventSource(object), object);
+    BSTEventSource_PlayerActiveEffectChanged_Event_RegisterSink(PlayerActiveEffectChanged_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerActiveEffectChanged_RegisterSink
 
@@ -1764,9 +1764,9 @@ Manager* PlayerActiveEffectChanged_QEventSource();                              
 void               BSTEventSource_PlayerActiveEffectChanged_Event_UnregisterSink(Manager* manager, Object* object);
 
 // Hands the object to the manager.
-void PlayerActiveEffectChanged_UnregisterSink(Object* object)
+void PlayerActiveEffectChanged_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerActiveEffectChanged_Event_UnregisterSink(PlayerActiveEffectChanged_QEventSource(), object);
+    BSTEventSource_PlayerActiveEffectChanged_Event_UnregisterSink(PlayerActiveEffectChanged_QEventSource(), apSink);
 }
 }   // namespace ns_PlayerActiveEffectChanged_UnregisterSink
 
@@ -1790,16 +1790,16 @@ struct Event
 extern void* PlayerActiveEffectChanged_QEventSource(ActiveEffect* guard, unsigned int arg);
 extern void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(void* result, Event* context);
 
-void PlayerActiveEffectChanged_Notify(ActiveEffect* guard, unsigned int arg)
+void PlayerActiveEffectChanged_Notify(ActiveEffect* apActiveEffect, unsigned int aeStatus)
 {
     Event context;
-    context.guard = guard;
-    if (guard)
+    context.guard = apActiveEffect;
+    if (apActiveEffect)
     {
-        _InterlockedIncrement(&guard->refCount);
+        _InterlockedIncrement(&apActiveEffect->refCount);
     }
-    context.arg = arg;
-    void* result = PlayerActiveEffectChanged_QEventSource(guard, arg);
+    context.arg = aeStatus;
+    void* result = PlayerActiveEffectChanged_QEventSource(apActiveEffect, aeStatus);
     BSTEventSource_PlayerActiveEffectChanged_Event_Notify(result, &context);
     ActiveEffect* held = context.guard;
     if (held)
@@ -1942,7 +1942,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveFormBuffer* apSaveGameBuffer) const
 namespace ns_PLAYER_TARGET_LOC_LoadData {
 class TESWorldSpace:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Point{float x,y,z;};struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);};
 struct PLAYER_TARGET_LOC{TESWorldSpace* world;void* field8;void* field10;Point field18,field24;void* field30;void* field38;void* field40;unsigned field48,field4c,field50;unsigned char field54,field55,field56,field57;bool enabled;void PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer*);};
-void PLAYER_TARGET_LOC::PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer* b){b->BGSLoadGameBuffer_LoadDataEndian(&enabled,1,1);if(enabled){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));b->BGSLoadGameBuffer_LoadDataEndian(&field18,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field24,12,4);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field48);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field4c);b->BGSLoadGameBuffer_LoadDataEndian(&field54,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field55,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field56,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field57,1,1);}}
+void PLAYER_TARGET_LOC::PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer* apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&enabled,1,1);if(enabled){unsigned id=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&id);world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field18,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field24,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field48);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field4c);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field54,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field55,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field56,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field57,1,1);}}
 }   // namespace ns_PLAYER_TARGET_LOC_LoadData
 
 // @f4 0x140e97310
@@ -1965,9 +1965,9 @@ Owner* PlayerCharacterQuestEvent_QEventSource(Object* object);
 void BSTEventSource_PlayerCharacterQuestEvent_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerCharacterQuestEvent_UnregisterSink(Object* object)
+void PlayerCharacterQuestEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerCharacterQuestEvent_Event_UnregisterSink(PlayerCharacterQuestEvent_QEventSource(object), object);
+    BSTEventSource_PlayerCharacterQuestEvent_Event_UnregisterSink(PlayerCharacterQuestEvent_QEventSource(apSink), apSink);
 }
 }   // namespace ns_PlayerCharacterQuestEvent_UnregisterSink
 
@@ -2028,11 +2028,11 @@ struct Event
 void* PlayerCharacterQuestEvent_QEventSource();
 void BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(void* object, Event* values);
 
-void PlayerCharacterQuestEvent_Notify(uint32_t first, uint64_t second)
+void PlayerCharacterQuestEvent_Notify(uint32_t aChangeType, uint64_t aQuestObjective)
 {
     Event values;
-    values.first = first;
-    values.second = second;
+    values.first = aChangeType;
+    values.second = aQuestObjective;
     void* object = PlayerCharacterQuestEvent_QEventSource();
     BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(object, &values);
 }
@@ -2125,12 +2125,12 @@ float Calendar_GetDaysPassedExact(void* p);
 void TESObjectREFR_Events_SendWaitStartEvent(float a, float b);
 }
 
-extern "C" void PlayerCharacter_Wait(Target* owner, int value)
+extern "C" void PlayerCharacter_Wait(Target* owner, int aiHours)
 {
     float f = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
-    TESObjectREFR_Events_SendWaitStartEvent(f, (float)value * real_3d2aaaab + f);
+    TESObjectREFR_Events_SendWaitStartEvent(f, (float)aiHours * real_3d2aaaab + f);
 
-    int t = value * 3600;
+    int t = aiHours * 3600;
     bSleepInterruptedS = 0;
     bsleep = 0;
     if (t < 0)
@@ -2180,20 +2180,20 @@ extern "C" Sky* Sky_GetInstance();
 extern "C" void PlayerCharacter_PlayerSleep(PlayerCharacter* player);
 
 // src: PC_PDB_2019 0x140e99870
-void PlayerCharacter::PassTime(int hours, bool allowAutoSave)
+void PlayerCharacter::PassTime(int aiHours, bool abAllowAutoSave)
 {
     PlayerCharacter* player = this;
     uint8_t savedWait = bSaveOnWait_uValue_str;
     uint8_t savedRest = bSaveOnRest_uValue_str;
 
-    if (!allowAutoSave) {
+    if (!abAllowAutoSave) {
         bSaveOnWait_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&bSaveOnWait);
         bSaveOnRest_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&bSaveOnRest);
     }
 
-    PlayerCharacter_Wait(player, hours);
+    PlayerCharacter_Wait(player, aiHours);
 
     bSaveOnWait_uValue_str = savedWait;
     SettingHandlerMap_SettingUpdated(&bSaveOnWait);
@@ -2798,34 +2798,34 @@ void* AIProcess_ClearActionHeadTrackTarget(void*, void*, int);
 void* AIProcess_SetRunOncePackage(void*, int, void*);
 void* MovementControllerNPC_SetAIDriven(void*);
 
-void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apArg2)
+void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apDoor)
 {
-    unsigned char tmp[32];
-    unsigned char tmp2[24];
-    if (apArg2 != 0)
+    unsigned char loc[32];
+    unsigned char newPTarget[24];
+    if (apDoor != 0)
     {
         Object* result = Actor_QMovementControllerNPC(this);
         MovementControllerNPC_SetAIDriven(result->m0);
         Actor_StopSprinting(this);
         BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
         mdfe |= 2;
-        pWalkThroughDoor = apArg2;
+        pWalkThroughDoor = apDoor;
         TESObjectREFR_SetNoCollision(this, 1);
         BGSOpenCloseForm_SetOpenState(pWalkThroughDoor, 1, 0);
         AIProcess_SetRunOncePackage(pCurrentProcess, 0, this);
         AIProcess_ClearActionHeadTrackTarget(pCurrentProcess, this, 0);
         Object4* result8 = TESPackage_CreatePackage(6);
         result8->m20 |= 6;
-        PackageLocation_ctor(tmp);
-        PackageLocation_SetLocType(tmp, 0);
-        PackageLocation_SetLocReference(tmp, apArg2);
-        TESPackage_SetPackageLocation(result8, tmp);
-        PackageTarget_ctor(tmp2);
-        TESPackage_SetPackageTarget(result8, tmp2);
+        PackageLocation_ctor(loc);
+        PackageLocation_SetLocType(loc, 0);
+        PackageLocation_SetLocReference(loc, apDoor);
+        TESPackage_SetPackageLocation(result8, loc);
+        PackageTarget_ctor(newPTarget);
+        TESPackage_SetPackageTarget(result8, newPTarget);
         AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
         PutCreatedPackage(result8, 0, 1, 0);
-        PackageTarget_dtor(tmp2);
-        PackageLocation_dtor(tmp);
+        PackageTarget_dtor(newPTarget);
+        PackageLocation_dtor(loc);
     }
 }
 }   // namespace ns_PlayerCharacter_InitiateWalkThroughDoor
@@ -3164,8 +3164,8 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
 {
     __m128 tmp;
     StackObj30 tmp2;
-    unsigned char tmp3[40];
-    unsigned char tmp4[24];
+    unsigned char loc[40];
+    unsigned char newtarget[24];
     uint32_t tmp5;
     if (0 != apArg2)
     {
@@ -3188,12 +3188,12 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             AIProcess_ClearActionHeadTrackTarget(this->m300, this, 0);
             Object5* result11 = TESPackage_CreatePackage(0x26);
             result11->m20 |= 6;
-            PackageLocation_ctor(tmp3);
-            PackageLocation_SetLocType(tmp3, 0);
-            PackageLocation_SetLocReference(tmp3, this);
-            TESPackage_SetPackageLocation(result11, tmp3);
-            PackageTarget_ctor(tmp4);
-            TESPackage_SetPackageTarget(result11, tmp4);
+            PackageLocation_ctor(loc);
+            PackageLocation_SetLocType(loc, 0);
+            PackageLocation_SetLocReference(loc, this);
+            TESPackage_SetPackageLocation(result11, loc);
+            PackageTarget_ctor(newtarget);
+            TESPackage_SetPackageTarget(result11, newtarget);
             result11->mc0 = 0x2d;
             PackageTarget_SetTargType(result11->m40, 0);
             void* value21 = result11->m40;
@@ -3202,8 +3202,8 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             PackageTarget_SetTargValue(t1, 0);
             AIProcess_ComputeLastTimeProcessed(this->m300);
             this->PutCreatedPackage(result11, 0, 1, 0);
-            PackageTarget_dtor(tmp4);
-            PackageLocation_dtor(tmp3);
+            PackageTarget_dtor(newtarget);
+            PackageLocation_dtor(loc);
         }
     }
 }
@@ -3220,10 +3220,10 @@ extern "C" {
 float TESObjectREFR_GetWeightInContainer(TESObjectREFR* a);
 }
 
-void PlayerCharacter_GetInventoryEncumbrance(TESObjectREFR* self, float* currentWeightOut, float* carryWeightOut)
+void PlayerCharacter_GetInventoryEncumbrance(TESObjectREFR* self, float* afCurrentEncumbrance, float* afMaxEncumbrance)
 {
-    *carryWeightOut = self->GetCarryWeight();
-    *currentWeightOut = TESObjectREFR_GetWeightInContainer(self);
+    *afMaxEncumbrance = self->GetCarryWeight();
+    *afCurrentEncumbrance = TESObjectREFR_GetWeightInContainer(self);
 }
 }   // namespace ns_PlayerCharacter_GetInventoryEncumbrance
 
@@ -3266,10 +3266,10 @@ struct TESObjectREFR {
   TESObjectCELL *PlayerCharacter_GetWaterCell(float radius) const;
 };
 
-TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float radius) const {
+TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float afCheckRadius) const {
   bool wide = false;
-  if (radius > 2048.0f) {
-    radius = 2048.0f;
+  if (afCheckRadius > 2048.0f) {
+    afCheckRadius = 2048.0f;
     wide = true;
   }
   TESObjectCELL *cell = parentCell;
@@ -3281,17 +3281,17 @@ TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float radius) const {
     CellPoint span(CELL_WIDTH_FLOAT, CELL_WIDTH_FLOAT);
     CellPoint high = span + low;
     int dx = 0;
-    if (!(px - radius > low.x))
+    if (!(px - afCheckRadius > low.x))
       dx = -1;
-    else if (px + radius >= high.x)
+    else if (px + afCheckRadius >= high.x)
       dx = 1;
     if (dx)
       cell = tes_2->GetGridCellCell(cx + dx, cy);
     if (!cell || !cell->hasWater()) {
       int dy = 0;
-      if (!(py - radius > low.y))
+      if (!(py - afCheckRadius > low.y))
         dy = -1;
-      else if (py + radius >= high.y)
+      else if (py + afCheckRadius >= high.y)
         dy = 1;
       if (dy)
         cell = tes_2->GetGridCellCell(cx, cy + dy);
@@ -3463,9 +3463,9 @@ public:
 
 // Sets the ammo count for one equip slot (the actor version takes the arguments the other way round).  src: modding
 // community (Buffout 4 PDB)
-void PlayerCharacter::SetCurrentAmmoCount(uint32_t count, BGSEquipIndex equipIndex)
+void PlayerCharacter::SetCurrentAmmoCount(uint32_t auiCount, BGSEquipIndex aEquipIndex)
 {
-    Actor_SetCurrentAmmoCount(equipIndex, count);
+    Actor_SetCurrentAmmoCount(aEquipIndex, auiCount);
 }
 }   // namespace ns_PlayerCharacter_SetCurrentAmmoCount
 
@@ -3524,12 +3524,12 @@ extern "C" unsigned int Actor_GetCurrentAmmoCount(PlayerCharacter* self, int32_t
 extern "C" void Actor_SetCurrentAmmoCount(PlayerCharacter* self, int32_t id, unsigned int count);
 extern "C" void SendHUDMessage_OnPlayerReloaded();
 
-bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* handle, BGSEquipIndex value)
+bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* arWeapon, BGSEquipIndex aEquipIndex)
 {
-    Source* first = handle->first;
+    Source* first = arWeapon->first;
     bool result = false;
     TESAmmo* target = first != nullptr
-        ? (handle->second != nullptr ? handle->second->target : first->target)
+        ? (arWeapon->second != nullptr ? arWeapon->second->target : first->target)
         : nullptr;
 
     if (TESAmmo_GetReloadsWithAmmoRef(target))
@@ -3545,7 +3545,7 @@ bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* handle, BGSEqui
     }
     else
     {
-        result = Actor_ReloadWeapon(self, handle, value);
+        result = Actor_ReloadWeapon(self, arWeapon, aEquipIndex);
         if (self->EquippingAmmoCount >= 0 && target != nullptr && target->data_uiHealth == 0)
         {
             unsigned int limit = Actor_GetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT);
@@ -3704,9 +3704,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e9bf30
-void PlayerCharacter::CopyToInventoryActor(Actor* inventoryActor)
+void PlayerCharacter::CopyToInventoryActor(Actor* apInvActor)
 {
-    TESBoundObject* inventoryBase = inventoryActor->baseObject;
+    TESBoundObject* inventoryBase = apInvActor->baseObject;
     inventoryBase->Copy(baseObject);
     TESForm_GetFormComponent_2(inventoryBase, 'TNCC')->FreeObjectList();
 
@@ -3718,7 +3718,7 @@ void PlayerCharacter::CopyToInventoryActor(Actor* inventoryActor)
             if (slot.item.object && slot.item.object->IsBoundObject() && slot.partClone && skin != slot.item.object &&
                 (slot.item.object->formType != ENUM_FORM_ID::kArmor ||
                  slot.item.object->GetPlayable(slot.item.instanceData))) {
-                inventoryActor->AddObjecttoContainer(static_cast<TESBoundObject*>(slot.item.object),
+                apInvActor->AddObjecttoContainer(static_cast<TESBoundObject*>(slot.item.object),
                                                      BSTSmartPointer<ExtraDataList>(), 1, nullptr,
                                                      ITEM_REMOVE_REASON::kRemove);
             }
@@ -3838,28 +3838,28 @@ struct PlayerCharacter {
     void RequestPositionPlayer(const PLAYER_TARGET_LOC& settings);
 };
 
-void PlayerCharacter::RequestPositionPlayer(const PLAYER_TARGET_LOC& settings)
+void PlayerCharacter::RequestPositionPlayer(const PLAYER_TARGET_LOC& arkTargetLoc)
 {
-	kQueuedTargetLoc_pWorld = settings.pWorld;
-	kQueuedTargetLoc_pInterior = settings.pInterior;
-	kQueuedTargetLoc_pTransitionTel = settings.pTransitionTel;
-	kQueuedTargetLoc_Location_x = settings.Location_x;
-	kQueuedTargetLoc_Location_y = settings.Location_y;
-	kQueuedTargetLoc_Location_z = settings.Location_z;
-	kQueuedTargetLoc_Angle_x = settings.Angle_x;
-	kQueuedTargetLoc_Angle_y = settings.Angle_y;
-	kQueuedTargetLoc_Angle_z = settings.Angle_z;
-	kQueuedTargetLoc_pWalkThroughDoor = settings.pWalkThroughDoor;
-	kQueuedTargetLoc_pfnArrivalFunc = settings.pfnArrivalFunc;
-	kQueuedTargetLoc_iArrivalFuncData = settings.iArrivalFuncData;
-	kQueuedTargetLoc_hFurnitureRef = settings.hFurnitureRef;
-	kQueuedTargetLoc_hFastTravelMarker = settings.hFastTravelMarker;
-	kQueuedTargetLoc_fFastTravelDist = settings.fFastTravelDist;
-	kQueuedTargetLoc_bResetWeather = settings.bResetWeather;
-	kQueuedTargetLoc_bAllowAutoSave = settings.bAllowAutoSave;
-	kQueuedTargetLoc_bPreventLoadMenu = settings.bPreventLoadMenu;
-	kQueuedTargetLoc_bSkyTransition = settings.bSkyTransition;
-	kQueuedTargetLoc_bIsValid = settings.bIsValid;
+	kQueuedTargetLoc_pWorld = arkTargetLoc.pWorld;
+	kQueuedTargetLoc_pInterior = arkTargetLoc.pInterior;
+	kQueuedTargetLoc_pTransitionTel = arkTargetLoc.pTransitionTel;
+	kQueuedTargetLoc_Location_x = arkTargetLoc.Location_x;
+	kQueuedTargetLoc_Location_y = arkTargetLoc.Location_y;
+	kQueuedTargetLoc_Location_z = arkTargetLoc.Location_z;
+	kQueuedTargetLoc_Angle_x = arkTargetLoc.Angle_x;
+	kQueuedTargetLoc_Angle_y = arkTargetLoc.Angle_y;
+	kQueuedTargetLoc_Angle_z = arkTargetLoc.Angle_z;
+	kQueuedTargetLoc_pWalkThroughDoor = arkTargetLoc.pWalkThroughDoor;
+	kQueuedTargetLoc_pfnArrivalFunc = arkTargetLoc.pfnArrivalFunc;
+	kQueuedTargetLoc_iArrivalFuncData = arkTargetLoc.iArrivalFuncData;
+	kQueuedTargetLoc_hFurnitureRef = arkTargetLoc.hFurnitureRef;
+	kQueuedTargetLoc_hFastTravelMarker = arkTargetLoc.hFastTravelMarker;
+	kQueuedTargetLoc_fFastTravelDist = arkTargetLoc.fFastTravelDist;
+	kQueuedTargetLoc_bResetWeather = arkTargetLoc.bResetWeather;
+	kQueuedTargetLoc_bAllowAutoSave = arkTargetLoc.bAllowAutoSave;
+	kQueuedTargetLoc_bPreventLoadMenu = arkTargetLoc.bPreventLoadMenu;
+	kQueuedTargetLoc_bSkyTransition = arkTargetLoc.bSkyTransition;
+	kQueuedTargetLoc_bIsValid = arkTargetLoc.bIsValid;
 }
 }   // namespace ns_PlayerCharacter_RequestPositionPlayer
 
@@ -4445,27 +4445,27 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e9e910
-void PlayerCharacter::ModifyMovementData(float deltaTime, NiPoint3& translation, NiPoint3& rotation)
+void PlayerCharacter::ModifyMovementData(float afDelta, NiPoint3& arMoveDelta, NiPoint3& arAngleDelta)
 {
     if ((movementFlags & kPitchLock) || (restFlags & kRestPitchLock) || (movementFlags & kSecondaryPitchLock)) {
-        rotation.x = 0.0f;
+        arAngleDelta.x = 0.0f;
     } else {
         if (actorState.GetSitSleepState() == kNormal)
-            rotation += UpdateMagnetism(translation, rotation);
+            arAngleDelta += UpdateMagnetism(arMoveDelta, arAngleDelta);
 
         if (AimModel* model = GetAimModel(BGSEquipIndex_DEFAULT)) {
-            NiPoint2 adjustment = NiPoint2_ZERO;
-            model->ApplyAimAdjust(adjustment);
-            rotation.x = adjustment.y + rotation.x;
-            rotation.z = adjustment.x + rotation.z;
+            NiPoint2 recoil = NiPoint2_ZERO;
+            model->ApplyAimAdjust(recoil);
+            arAngleDelta.x = recoil.y + arAngleDelta.x;
+            arAngleDelta.z = recoil.x + arAngleDelta.z;
         }
 
         IMovementMotionDrivenControl* control = static_cast<IMovementMotionDrivenControl*>(
             QMovementControllerNPC()->GetInterface(IMovementMotionDrivenControl_TypeString));
         if (control && control->IsAnimationRotationDriven() && !control->AllowsPitchAdjustment())
-            rotation.x = 0.0f;
+            arAngleDelta.x = 0.0f;
     }
-    Actor::ModifyMovementData(deltaTime, translation, rotation);
+    Actor::ModifyMovementData(afDelta, arMoveDelta, arAngleDelta);
 }
 }   // namespace ns_PlayerCharacter_ModifyMovementData
 
@@ -4497,13 +4497,13 @@ void Actor_AddPerk(void* a, BGSPerk* node, int zero);
 void* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void* a, void* b);
 void BSTEventSource_PerkPointIncreaseEvent_Notify(void* a, uint8_t* b);
 
-void PlayerCharacter_SelectPerk(PlayerCharacter* self, unsigned int id, uint32_t depth)
+void PlayerCharacter_SelectPerk(PlayerCharacter* self, unsigned int auiPerkID, uint32_t auiRank)
 {
-    BGSPerk* node = TESForm_GetFormByNumericID(id);
+    BGSPerk* node = TESForm_GetFormByNumericID(auiPerkID);
     if (!node || node->cFormType != 0x5f)
         return;
 
-    for (uint32_t i = 0; node && i < depth; ++i)
+    for (uint32_t i = 0; node && i < auiRank; ++i)
         node = node->pNextPerk;
 
     if (!node)
@@ -4836,11 +4836,11 @@ struct PlayerCharacter {
 };
 
 // Builds a hit event for the actor and dispatches it.
-void PlayerCharacter::PlayerCharacter_AddPlayerRemoveItemEvent(Actor* actor, TESObjectREFR* b, TESObjectREFR* c, uint32_t flags) {
-    uint32_t id = TESValueForm_GetFormValue(actor, 0);
-    BGSRemoveFromPlayerEvent event;
-    BGSRemoveFromPlayerEvent_ctor(&event, c, b, TESObjectREFR_GetCurrentLocation(this), actor, flags, id);
-    BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSRemoveFromPlayerEvent_uiIndex, &event);
+void PlayerCharacter::PlayerCharacter_AddPlayerRemoveItemEvent(Actor* pObject, TESObjectREFR* apRef, TESObjectREFR* apOwner, uint32_t aeType) {
+    uint32_t id = TESValueForm_GetFormValue(pObject, 0);
+    BGSRemoveFromPlayerEvent removeEvent;
+    BGSRemoveFromPlayerEvent_ctor(&removeEvent, apOwner, apRef, TESObjectREFR_GetCurrentLocation(this), pObject, aeType, id);
+    BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSRemoveFromPlayerEvent_uiIndex, &removeEvent);
 }
 }   // namespace ns_PlayerCharacter_AddPlayerRemoveItemEvent
 
@@ -4868,22 +4868,22 @@ struct MismatchInfo
     int   actual;    // +0x0c
 };
 
-void PlayerCharacter_CheckedAddRelationshipRankChangeEvent(PlayerCharacter* self, Actor* apActor, unsigned int expected)
+void PlayerCharacter_CheckedAddRelationshipRankChangeEvent(PlayerCharacter* self, Actor* apActor, unsigned int aiOldLevel)
 {
     void* gotA = Actor_GetNPC(apActor);
     void* gotB = Actor_GetNPC(self);
     unsigned int actual = BGSRelationship_GetRelationshipLevel_TESNPC(gotB, gotA);
-    if (actual == expected)
+    if (actual == aiOldLevel)
         return;
 
-    MismatchInfo info;
-    BGSRelationshipChangeRankEvent_ctor(&info, self, apActor, BGSRelationship_iNumericValueForRelationShip[expected], BGSRelationship_iNumericValueForRelationShip[actual]);
+    MismatchInfo changerelationshipEvent;
+    BGSRelationshipChangeRankEvent_ctor(&changerelationshipEvent, self, apActor, BGSRelationship_iNumericValueForRelationShip[aiOldLevel], BGSRelationship_iNumericValueForRelationShip[actual]);
     void* sink = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    BGSStoryEventManager_AddEvent(sink, BGSRelationshipChangeRankEvent_uiIndex, &info);
+    BGSStoryEventManager_AddEvent(sink, BGSRelationshipChangeRankEvent_uiIndex, &changerelationshipEvent);
 
     MismatchInfo report;
     report.obj = gotA;
-    report.expected = expected;
+    report.expected = aiOldLevel;
     report.actual = actual;
     BSTEventSource_RelationshipChange_Event_Notify(RelationshipChange_QEventSource(), &report);
 }
@@ -4904,15 +4904,15 @@ struct NiAVObject {
     Vtbl* vtable;
 };
 
-extern "C" void PlayerCharacter_Setup3rdPerson3D(PlayerCharacter* a, NiAVObject* obj, bool flag)
+extern "C" void PlayerCharacter_Setup3rdPerson3D(PlayerCharacter* a, NiAVObject* ap3rdPerson3D, bool abCull3rdPerson3D)
 {
-    if (obj == nullptr) {
+    if (ap3rdPerson3D == nullptr) {
         return;
     }
-    if (flag) {
-        obj->vtable->fn168(obj, 1);
+    if (abCull3rdPerson3D) {
+        ap3rdPerson3D->vtable->fn168(ap3rdPerson3D, 1);
     }
-    PlayerCamera_Init3rdPersonCamera3D(BSTSingletonSDMBase_pinstanceS_PlayerCamera, obj);
+    PlayerCamera_Init3rdPersonCamera3D(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ap3rdPerson3D);
 }
 }   // namespace ns_PlayerCharacter_Setup3rdPerson3D
 
@@ -5021,20 +5021,20 @@ private:
 };
 
 // src: PC_PDB_2019 (symbol name)
-void PlayerCharacter::Generate1stTo3rdBoneMap(NiAVObject* object, BSFlattenedBoneTree* firstPersonTree,
-    BSFlattenedBoneTree* thirdPersonTree, NiAVObject* excludedObject) {
-    if (object->collisionObject.get() && object != excludedObject) {
-        const int thirdPersonIndex = thirdPersonTree->GetBoneIndex(object->GetName());
-        const int firstPersonIndex = firstPersonTree->GetBoneIndex(object->GetName());
-        if (thirdPersonIndex >= 0 && thirdPersonIndex < thirdPersonTree->boneCount &&
-            firstPersonIndex >= 0 && firstPersonIndex < firstPersonTree->boneCount) {
+void PlayerCharacter::Generate1stTo3rdBoneMap(NiAVObject* ap3rdAV, BSFlattenedBoneTree* ap1stBoneTree,
+    BSFlattenedBoneTree* ap3rdBoneTree, NiAVObject* apNeckAV) {
+    if (ap3rdAV->collisionObject.get() && ap3rdAV != apNeckAV) {
+        const int thirdPersonIndex = ap3rdBoneTree->GetBoneIndex(ap3rdAV->GetName());
+        const int firstPersonIndex = ap1stBoneTree->GetBoneIndex(ap3rdAV->GetName());
+        if (thirdPersonIndex >= 0 && thirdPersonIndex < ap3rdBoneTree->boneCount &&
+            firstPersonIndex >= 0 && firstPersonIndex < ap1stBoneTree->boneCount) {
             firstToThirdBoneMap.emplace_back(firstPersonIndex, thirdPersonIndex);
         }
     }
 
-    if (NiNode* node = object->IsNode()) {
+    if (NiNode* node = ap3rdAV->IsNode()) {
         node->ForEachChild([&](NiAVObject* child) -> BSContainer::ForEachResult {
-            Generate1stTo3rdBoneMap(child, firstPersonTree, thirdPersonTree, excludedObject);
+            Generate1stTo3rdBoneMap(child, ap1stBoneTree, ap3rdBoneTree, apNeckAV);
             return BSContainer::ForEachResult::kContinue;
         });
     }
@@ -6161,9 +6161,9 @@ public:
     BSTSmartPointer<BipedAnim> firstPersonBipedAnim;   // B70
 };
 
-const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped(bool firstPerson) const
+const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped(bool abFirstPerson) const
 {
-    if (firstPerson)
+    if (abFirstPerson)
         return firstPersonBipedAnim;
     return Actor_GetBiped();
 }
@@ -6178,12 +6178,12 @@ struct PlayerCharacter
     BipedAnim* sp1stPersonBipedAnim;
 };
 
-extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, void** other)
+extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, void** aspBiped)
 {
     void* val = self->sp1stPersonBipedAnim;
     if (val != nullptr)
     {
-        if (val == other[0])
+        if (val == aspBiped[0])
         {
             return true;
         }
@@ -6577,7 +6577,7 @@ extern "C" void PlayerCharacter_PoisonWeapon();
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 void* AllocateDefaultAlignedBytes(uint64_t size);
 
-void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* argument)
+void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* apPoison)
 {
     Locals_140ea0e40 locals;
 
@@ -6589,7 +6589,7 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* argument)
     if (owner != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&owner->refCount)) == 0)
         owner->unk00(1);
 
-    if (argument == 0)
+    if (apPoison == 0)
         return;
 
     const char* message;
@@ -6608,7 +6608,7 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* argument)
     else
     {
         void* target = pInventoryList;
-        pPendingPoison = argument;
+        pPendingPoison = apPoison;
 
         const char* detail;
         if (target != 0)
@@ -7296,23 +7296,23 @@ extern "C" GameManager* BSTSingletonImplicit_ActorValue_QInstance();
 
 // Returns the normalised position of a point along the indexed timeline; a
 // negative input is resolved through the provider first.  src: reasoned name
-extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, float value)
+extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, float afProgress)
 {
     uint16_t index = Actor_GetLevel(self);
     float high = GamePlayFormulas_GetRequiredExperiencePoints(index + 1);
     float low = GamePlayFormulas_GetRequiredExperiencePoints(index);
     float span = high - low;
     if (span > 0.0f) {
-        if (!(value >= 0.0f)) {
+        if (!(afProgress >= 0.0f)) {
             GameManager* manager = BSTSingletonImplicit_ActorValue_QInstance();
             Provider* provider = &self->provider;
-            value = provider->vtbl->get(provider, manager->argument);
+            afProgress = provider->vtbl->get(provider, manager->argument);
 
             int current = Actor_GetLevel(self);
-            value = value - GamePlayFormulas_GetRequiredExperiencePoints(current);
+            afProgress = afProgress - GamePlayFormulas_GetRequiredExperiencePoints(current);
         }
 
-        float result = value / span;
+        float result = afProgress / span;
         if (result > 1.0f)
             return 1.0f;
         if (!(result >= 0.0f))
@@ -7398,16 +7398,16 @@ void PlayerCharacter::BeginLevelUp()
 {
     uint16_t value;
     Object* object;
-    uint8_t count[8];
+    uint8_t levelraiseevent[8];
     uint32_t index[2];
 
     value = Actor_GetLevel(this);
     value = value + 1;
     object = BSAudioManager_QInstance();
     BSAudioManager_Precache_char(object, "UILevelUp", 18.0, 0);
-    BGSIncreaseLevelEvent_ctor(count, (uint32_t)value);
+    BGSIncreaseLevelEvent_ctor(levelraiseevent, (uint32_t)value);
     object = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    BGSStoryEventManager_AddEvent(object, BGSIncreaseLevelEvent_uiIndex, count);
+    BGSStoryEventManager_AddEvent(object, BGSIncreaseLevelEvent_uiIndex, levelraiseevent);
     index[0] = (uint32_t)value;
     object = LevelIncrease_QEventSource();
     BSTEventSource_LevelIncrease_Event_Notify(object, index);
@@ -7427,10 +7427,10 @@ extern "C" void TESActorBaseData_SetLevel(void* self, uint16_t value);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void ActorValueStorage_RemoveBaseActorValue(void* self, void* param);
 
-extern "C" void PlayerCharacter_SetLevel(PlayerCharacter* self, uint16_t value)
+extern "C" void PlayerCharacter_SetLevel(PlayerCharacter* self, uint16_t ausLevel)
 {
     void* obj = Actor_GetActorBase(self);
-    TESActorBaseData_SetLevel(reinterpret_cast<uint8_t*>(obj) + 0x68, value);
+    TESActorBaseData_SetLevel(reinterpret_cast<uint8_t*>(obj) + 0x68, ausLevel);
     void* global = BSTSingletonImplicit_ActorValue_QInstance();
     ActorValueStorage_RemoveBaseActorValue(reinterpret_cast<uint8_t*>(self) + 0x338, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xD8));
 }
@@ -7469,11 +7469,11 @@ void PlayerCharacter::FinishLevelUp()
     uint64_t v3;
     uint8_t *instance;
     float v5;
-    uint64_t home_8;
+    uint64_t visitor;
 
     ((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->UpdateAutoCalcNPCs();
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->InitActorLeveledItems();
-    ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists,(uint8_t *)(&home_8));
+    ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists,(uint8_t *)(&visitor));
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     v1 = *(uint64_t *)(instance + 0xd8);
     instance = BSTSingletonImplicit_ActorValue_QInstance();
@@ -7552,7 +7552,7 @@ float GetRequiredExperiencePoints(unsigned int level);
 }
 
 // src: PC_PDB_2019 0x140ea1d60
-void PlayerCharacter::RaiseLevelTo(unsigned int level)
+void PlayerCharacter::RaiseLevelTo(unsigned int aDesiredLevel)
 {
     const unsigned int currentLevel = GetLevel();
     const float minimumXP = GamePlayFormulas::GetRequiredExperiencePoints(currentLevel);
@@ -7564,17 +7564,17 @@ void PlayerCharacter::RaiseLevelTo(unsigned int level)
         SynchronizePlayerLevelAndExperience();
     }
 
-    if (level < currentLevel) {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level is not changed.  Player is currently at level %u.  Level was requested to be changed to %u.   We do not support leveling the player down.", currentLevel, level);
-    } else if (level == currentLevel) {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level is not changed.  Player is already at the requested level of %u.", level);
+    if (aDesiredLevel < currentLevel) {
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level is not changed.  Player is currently at level %u.  Level was requested to be changed to %u.   We do not support leveling the player down.", currentLevel, aDesiredLevel);
+    } else if (aDesiredLevel == currentLevel) {
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level is not changed.  Player is already at the requested level of %u.", aDesiredLevel);
     } else {
-        const float award = GamePlayFormulas::GetRequiredExperiencePoints(level) - currentXP + 1.0f;
+        const float award = GamePlayFormulas::GetRequiredExperiencePoints(aDesiredLevel) - currentXP + 1.0f;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Current Level is %u, Current XP is %0.f", currentLevel, currentXP);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Awarding %0.f XP", award);
         const ActorValueInfo& experienceToAward = *BSTSingletonImplicit<ActorValue>::QInstance().experience;
         ModBaseActorValue(experienceToAward, award);
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player level has been raised from %u to %u", currentLevel, level);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player level has been raised from %u to %u", currentLevel, aDesiredLevel);
     }
 }
 }   // namespace ns_PlayerCharacter_RaiseLevelTo
@@ -7804,10 +7804,10 @@ class PlayerCharacter;
 extern "C" __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 extern "C" void Actor_ResetInventory(void* self, char c);
 
-void PlayerCharacter_ResetInventory(PlayerCharacter* self, bool c)
+void PlayerCharacter_ResetInventory(PlayerCharacter* self, bool abLeveledOnly)
 {
     ++PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
-    Actor_ResetInventory(self, c);
+    Actor_ResetInventory(self, abLeveledOnly);
     --PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 }
 }   // namespace ns_PlayerCharacter_ResetInventory
@@ -8230,16 +8230,16 @@ struct PlayerCharacter
     bool PlayerCharacter_IsActorFollowingPlayer(Actor* ref);
 };
 
-bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* ref)
+bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
 {
     bool result = false;
-    if (!Actor_IsWaiting(ref) && !ref->Query600(0)
-        && !ref->IsFlag10()
-        && !ref->IsFlag2d0()
-        && (ref->flags130 & 0x1e0000) != 0xc0000) {
+    if (!Actor_IsWaiting(apActor) && !apActor->Query600(0)
+        && !apActor->IsFlag10()
+        && !apActor->IsFlag2d0()
+        && (apActor->flags130 & 0x1e0000) != 0xc0000) {
         uint32_t tmp;
-        if (*AIProcess_GetFollowTarget(ref->pCurrentProcess, &tmp) == hPlayer_2) {
-            if (!Actor_IsWaiting(ref))
+        if (*AIProcess_GetFollowTarget(apActor->pCurrentProcess, &tmp) == hPlayer_2) {
+            if (!Actor_IsWaiting(apActor))
                 result = true;
         }
     }
@@ -8673,18 +8673,18 @@ struct PlayerControls {
 };
 
 // Switches the control mode on or off.
-void PlayerControls::PlayerCharacter_StopDialogueCamera(bool enable, bool silent) {
+void PlayerControls::PlayerCharacter_StopDialogueCamera(bool abConsiderResume, bool abSwitchingTo1stP) {
     if (!PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc)) {
         return;
     }
     if (process) {
         AIProcess_ClearDialogHeadTrackTarget(process, pPlayer_2, 0);
     }
-    if (enable && !silent) {
+    if (abConsiderResume && !abSwitchingTo1stP) {
         timer = fDialogueCameraResumeTime_uValue_str;
     }
-    this->enabled = enable;
-    PlayerCamera_StopDialogueMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, silent);
+    this->enabled = abConsiderResume;
+    PlayerCamera_StopDialogueMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, abSwitchingTo1stP);
     Actor_ClearPath();
     flags &= ~0x400000u;
     mode = 2;
@@ -8750,23 +8750,23 @@ extern "C" TESObjectREFR* pLastActivatedRef;
 void PlayerCharacter::StartDialogueCameraOrCenterOnTarget(TESObjectREFR* target)
 {
     const uint32_t dialogueHandle = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->dialogueActorHandle.GetNativeHandle();
-    SmartPtr dialogueTarget;
-    ResolveDialogueTarget(dialogueHandle, dialogueTarget);
+    SmartPtr sptarget;
+    ResolveDialogueTarget(dialogueHandle, sptarget);
     if (target) {
         SmartPtr explicitTarget;
         ResolveDialogueTarget(target->GetHandle().GetNativeHandle(), explicitTarget);
-        if (dialogueTarget.object != explicitTarget.object) {
-            TESObjectREFR* oldTarget = dialogueTarget.object;
+        if (sptarget.object != explicitTarget.object) {
+            TESObjectREFR* oldTarget = sptarget.object;
             if (explicitTarget.object)
                 explicitTarget.object->IncRefCount();
-            dialogueTarget.object = explicitTarget.object;
+            sptarget.object = explicitTarget.object;
             if (oldTarget)
                 oldTarget->DecRefCount();
         }
         if (explicitTarget.object)
             explicitTarget.object->DecRefCount();
     }
-    if (TESObjectREFR* reference = dialogueTarget.object) {
+    if (TESObjectREFR* reference = sptarget.object) {
         pLastActivatedRef = reference;
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCenterOnDialogueTarget = true;
         pPlayer_2->StartDialogueRotation(reference, true);
@@ -9420,13 +9420,13 @@ public:
 
 // src: RTTI (slot 230 of PlayerCharacter's vtable); the function's name is not known. Fills the two values either
 // through Actor_GetEyeAngles (when slot 142 says so) or from slot 199 and Actor_GetLooking.
-void PlayerCharacter_GetEyeAngles(PlayerCharacter* player, float* first, float* second)
+void PlayerCharacter_GetEyeAngles(PlayerCharacter* player, float* arfEyeHeading, float* arfEyeLooking)
 {
     if (player->Is3rdPersonVisible()) {
-        Actor_GetEyeAngles(player, first, second);
+        Actor_GetEyeAngles(player, arfEyeHeading, arfEyeLooking);
     } else {
-        *first = player->GetHeading();
-        *second = Actor_GetLooking(player);
+        *arfEyeHeading = player->GetHeading();
+        *arfEyeLooking = Actor_GetLooking(player);
     }
 }
 }   // namespace ns_PlayerCharacter_GetEyeAngles
@@ -9539,16 +9539,16 @@ struct PlayerCamera {
 };
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 // src: REASONED, player camera origin and normalized forward direction.
-void PlayerCharacter_GetEyeVector(PlayerCharacter *actor, NiPoint3 &origin,
-                   NiPoint3 &direction, bool includeOffset) {
-  BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(origin);
-  origin += actor->position;
-  if (includeOffset) {
+void PlayerCharacter_GetEyeVector(PlayerCharacter *actor, NiPoint3 &aOrigin,
+                   NiPoint3 &aDirection, bool abIncludeCameraOffset) {
+  BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(aOrigin);
+  aOrigin += actor->position;
+  if (abIncludeCameraOffset) {
     PlayerCamera *cam = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     if (cam->offsetState()) {
-      NiPoint3 offset;
-      cam->Get3rdPersonShoulderOffset(offset, false);
-      origin += offset;
+      NiPoint3 shoulderOffset;
+      cam->Get3rdPersonShoulderOffset(shoulderOffset, false);
+      aOrigin += shoulderOffset;
     }
   }
   CameraMatrix yaw;
@@ -9558,8 +9558,8 @@ void PlayerCharacter_GetEyeVector(PlayerCharacter *actor, NiPoint3 &origin,
   NiMatrix3 rotation;
   rotation = pitch * yaw;
   __m128 f = _mm_load_ps(rotation.rows[1]);
-  direction.set(f);
-  direction.Unitize();
+  aDirection.set(f);
+  aDirection.Unitize();
 }
 }   // namespace ns_PlayerCharacter_GetEyeVector
 
@@ -9584,9 +9584,9 @@ extern void* TESObjectREFR_pPlayerRefr;
 extern GlobalSettings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern int32_t iDeferredHitEffectCount;
 
-bool PlayerCharacter_AllowHitEffects(const ActiveEffect& owner)
+bool PlayerCharacter_AllowHitEffects(const ActiveEffect& arEffect)
 {
-    void* target = MagicTarget_GetTargetAsActor(owner.pTarget);
+    void* target = MagicTarget_GetTargetAsActor(arEffect.pTarget);
     if (target == 0 || target != TESObjectREFR_pPlayerRefr)
         return true;
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count1e0 <= 0)
@@ -9771,9 +9771,9 @@ struct PlayerCharacter {
 
 extern "C" bool BSTScatterTableBase_GetAtImpl_QuestTargetArray(void* sub, void* a, void* b);
 
-bool PlayerCharacter::GetQuestTargetArray(void* a, void* b) {
+bool PlayerCharacter::GetQuestTargetArray(void* arQuest, void* arpOutArray) {
     LockGuard guard(&lock);
-    return BSTScatterTableBase_GetAtImpl_QuestTargetArray(sub7f8, a, b);
+    return BSTScatterTableBase_GetAtImpl_QuestTargetArray(sub7f8, arQuest, arpOutArray);
 }
 }   // namespace ns_PlayerCharacter_GetQuestTargetArray
 
@@ -10172,7 +10172,7 @@ void* BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 void* BSFixedString_ctor(void*);
 void* BSFixedString_dtor(void*);
 
-int PlayerCharacter_PopulateGraphProjectsToLoad(void* apArg1, void* apArg2, Object* apArg3)
+int PlayerCharacter_PopulateGraphProjectsToLoad(void* apArg1, void* ap3D, Object* apArg3)
 {
     StackObj30 tmp;
     int tmp2;
@@ -10180,7 +10180,7 @@ int PlayerCharacter_PopulateGraphProjectsToLoad(void* apArg1, void* apArg2, Obje
     int value = apArg3->m10;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     BSTArrayBase_SetAllocSize(&apArg3->m18, &tmp, value, 2, 0x118);
-    unsigned char result2 = Actor_PopulateGraphProjectsToLoad(apArg1, apArg2, apArg3);
+    unsigned char result2 = Actor_PopulateGraphProjectsToLoad(apArg1, ap3D, apArg3);
     BSFixedString_ctor(&tmp2);
     void* result4 = BGSAnimationSystemUtils_GetProjectForActor(apArg1);
     unsigned char result5 = AnimationSystemUtils_GetPotentialFirstPersonProject(result4, &tmp2);
@@ -10226,49 +10226,49 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
     char *v6;
     bool v7;
     uint64_t home_18;
-    uint64_t home_20;
-    struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s4a8;
-    struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s388;
-    struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s268;
-    struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s148;
+    uint64_t projectName;
+    struct { uint8_t f0[264]; char *f1; uint32_t f2; } modelName;
+    struct { uint8_t f0[264]; char *f1; uint32_t f2; } thirdModelName;
+    struct { uint8_t f0[264]; char *f1; uint32_t f2; } graphRootPath;
+    struct { uint8_t f0[264]; char *f1; uint32_t f2; } temp;
 
     v7 = false;
     v3 = ((char *)(((TESObjectREFR *)(self))->GetModel()));
-    m_s388.f1 = (char *)0x0;
-    m_s388.f2 = 0;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(m_s388.f0,v3,0);
-    m_s268.f1 = (char *)0x0;
-    m_s268.f2 = 0;
-    m_s148.f1 = (char *)0x0;
-    m_s148.f2 = 0;
-    if (m_s388.f1 != (char *)0x0) {
-        _strlwr_s(m_s388.f1,(int64_t)(int)((m_s388.f2 & 0xffff) + 1));
+    thirdModelName.f1 = (char *)0x0;
+    thirdModelName.f2 = 0;
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(thirdModelName.f0,v3,0);
+    graphRootPath.f1 = (char *)0x0;
+    graphRootPath.f2 = 0;
+    temp.f1 = (char *)0x0;
+    temp.f2 = 0;
+    if (thirdModelName.f1 != (char *)0x0) {
+        _strlwr_s(thirdModelName.f1,(int64_t)(int)((thirdModelName.f2 & 0xffff) + 1));
     }
-    BSFixedString_ctor((uint8_t *)(&home_20));
-    if ((uint16_t)m_s388.f2 == 0xffff) {
-        v4 = strlen(m_s388.f1);
+    BSFixedString_ctor((uint8_t *)(&projectName));
+    if ((uint16_t)thirdModelName.f2 == 0xffff) {
+        v4 = strlen(thirdModelName.f1);
     }
     else {
-        v4 = (uint64_t)(uint16_t)m_s388.f2;
+        v4 = (uint64_t)(uint16_t)thirdModelName.f2;
     }
     if ((int)v4 != 0) {
         v3 = ((char *)(BGSAnimationSystemUtils::GetProjectForActor(*(Actor const *)(self))));
-        v1 = FilePathUtilities_SplitPath(v3,m_s268.f0,m_s148.f0);
+        v1 = FilePathUtilities_SplitPath(v3,graphRootPath.f0,temp.f0);
         if (v1) {
-            if (m_s268.f1 != (char *)0x0) {
-                _strlwr_s(m_s268.f1,(int64_t)(int)((m_s268.f2 & 0xffff) + 1));
+            if (graphRootPath.f1 != (char *)0x0) {
+                _strlwr_s(graphRootPath.f1,(int64_t)(int)((graphRootPath.f2 & 0xffff) + 1));
             }
-            m_s4a8.f1 = (char *)0x0;
-            m_s4a8.f2 = 0;
+            modelName.f1 = (char *)0x0;
+            modelName.f2 = 0;
             v1 = true;
             do {
                 v3 = "";
-                if (m_s388.f1 != (char *)0x0) {
-                    v3 = m_s388.f1;
+                if (thirdModelName.f1 != (char *)0x0) {
+                    v3 = thirdModelName.f1;
                 }
                 v6 = "";
-                if (m_s268.f1 != (char *)0x0) {
-                    v6 = m_s268.f1;
+                if (graphRootPath.f1 != (char *)0x0) {
+                    v6 = graphRootPath.f1;
                 }
                 if (v3 != (char *)0x0) {
                     stricmp = _stricmp(v6,v3);
@@ -10276,27 +10276,27 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
 LAB:
                         if (v1 != false) {
                             v3 = "";
-                            if (m_s4a8.f1 != (char *)0x0) {
-                                v3 = m_s4a8.f1;
+                            if (modelName.f1 != (char *)0x0) {
+                                v3 = modelName.f1;
                             }
-                            FilePathUtilities_Join((char *)(strPlayerCharacterBehavior1stPGraphPathAddition_uValue_str),v3,m_s4a8.f0);
+                            FilePathUtilities_Join((char *)(strPlayerCharacterBehavior1stPGraphPathAddition_uValue_str),v3,modelName.f0);
                             v3 = "";
-                            if (m_s4a8.f1 != (char *)0x0) {
-                                v3 = m_s4a8.f1;
+                            if (modelName.f1 != (char *)0x0) {
+                                v3 = modelName.f1;
                             }
                             v6 = "";
-                            if (m_s268.f1 != (char *)0x0) {
-                                v6 = m_s268.f1;
+                            if (graphRootPath.f1 != (char *)0x0) {
+                                v6 = graphRootPath.f1;
                             }
-                            FilePathUtilities_Join(v6,v3,m_s4a8.f0);
+                            FilePathUtilities_Join(v6,v3,modelName.f0);
                             v3 = "";
-                            if (m_s4a8.f1 != (char *)0x0) {
-                                v3 = m_s4a8.f1;
+                            if (modelName.f1 != (char *)0x0) {
+                                v3 = modelName.f1;
                             }
-                            FilePathUtilities_NormPath(v3,m_s4a8.f0,true);
+                            FilePathUtilities_NormPath(v3,modelName.f0,true);
                             v3 = "";
-                            if (m_s4a8.f1 != (char *)0x0) {
-                                v3 = m_s4a8.f1;
+                            if (modelName.f1 != (char *)0x0) {
+                                v3 = modelName.f1;
                             }
                             v5 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_18),v3);
                             BSFixedString_operator_assign_2(arSkeletonModelName,v5);
@@ -10307,44 +10307,44 @@ LAB:
                     }
                 }
                 else {
-                    if (m_s268.f1 == (char *)0x0) goto LAB;
+                    if (graphRootPath.f1 == (char *)0x0) goto LAB;
                 }
                 if (v1 == false) break;
                 v3 = "";
-                if (m_s388.f1 != (char *)0x0) {
-                    v3 = m_s388.f1;
+                if (thirdModelName.f1 != (char *)0x0) {
+                    v3 = thirdModelName.f1;
                 }
-                v1 = FilePathUtilities_SplitPath(v3,m_s388.f0,m_s148.f0);
+                v1 = FilePathUtilities_SplitPath(v3,thirdModelName.f0,temp.f0);
                 if (v1) {
-                    if ((uint16_t)m_s4a8.f2 == 0xffff) {
-                        v4 = strlen(m_s4a8.f1);
+                    if ((uint16_t)modelName.f2 == 0xffff) {
+                        v4 = strlen(modelName.f1);
                     }
                     else {
-                        v4 = (uint64_t)(uint16_t)m_s4a8.f2;
+                        v4 = (uint64_t)(uint16_t)modelName.f2;
                     }
                     if ((int)v4 == 0) {
                         v3 = "";
-                        if (m_s148.f1 != (char *)0x0) {
-                            v3 = m_s148.f1;
+                        if (temp.f1 != (char *)0x0) {
+                            v3 = temp.f1;
                         }
-                        BSStringT_char_260_FixedLengthMemoryManagementPol_Set(m_s4a8.f0,v3,0);
+                        BSStringT_char_260_FixedLengthMemoryManagementPol_Set(modelName.f0,v3,0);
                     }
                     else {
                         v3 = "";
-                        if (m_s4a8.f1 != (char *)0x0) {
-                            v3 = m_s4a8.f1;
+                        if (modelName.f1 != (char *)0x0) {
+                            v3 = modelName.f1;
                         }
                         v6 = "";
-                        if (m_s148.f1 != (char *)0x0) {
-                            v6 = m_s148.f1;
+                        if (temp.f1 != (char *)0x0) {
+                            v6 = temp.f1;
                         }
-                        FilePathUtilities_Join(v6,v3,m_s4a8.f0);
+                        FilePathUtilities_Join(v6,v3,modelName.f0);
                     }
                 }
             } while(true);
         }
     }
-    BSFixedString_dtor((uint8_t *)(&home_20));
+    BSFixedString_dtor((uint8_t *)(&projectName));
     return v7;
 }
 }   // namespace ns_PlayerCharacter_Get1stPersonSkeletonModelName
@@ -10880,9 +10880,9 @@ struct PlayerCharacter
 
 void SetMapMarkerHelper(unsigned __int64, unsigned __int64, void*, void*);
 
-void PlayerCharacter::SetPlayerMapMarker(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void PlayerCharacter::SetPlayerMapMarker(unsigned __int64 aLocation, unsigned __int64 apSpace)
 {
-	SetMapMarkerHelper(auiArg1, auiArg2, &hPlayerMapMarker, &kbc8);
+	SetMapMarkerHelper(aLocation, apSpace, &hPlayerMapMarker, &kbc8);
 }
 }   // namespace ns_PlayerCharacter_SetPlayerMapMarker
 
@@ -11397,26 +11397,26 @@ extern PlayerCharacter* pPlayer_2;
 // src: PC_PDB_2019 0x140eacf30
 bool PlayerCharacter::ActivatePickRef()
 {
-    ObjectRefHandle handle = BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef();
+    ObjectRefHandle hpickRefHandle = BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef();
     bool travelCommand = false;
-    if (handle == BSUntypedPointerHandle_21_5_hNull) {
+    if (hpickRefHandle == BSUntypedPointerHandle_21_5_hNull) {
         if (GetActorDoingPlayerCommand()) {
-            handle = FindTravelCommandLocation();
+            hpickRefHandle = FindTravelCommandLocation();
             travelCommand = true;
         } else {
-            handle = GetInteractionHandle();
+            hpickRefHandle = GetInteractionHandle();
         }
-        if (handle == BSUntypedPointerHandle_21_5_hNull)
+        if (hpickRefHandle == BSUntypedPointerHandle_21_5_hNull)
             UIUtils::PlayMenuSound("UIVATSNoTarget");
     }
 
-    ObjectRefPtr reference(handle);
-    TESObjectREFR* const target = reference.get();
+    ObjectRefPtr spref(hpickRefHandle);
+    TESObjectREFR* const target = spref.get();
     if (target) {
         if (travelCommand)
             target->SetOwner(pPlayer_2->GetNPC());
 
-        const bool activated = ActivateReference(reference);
+        const bool activated = ActivateReference(spref);
         target->DecRefCount();
         return activated;
     }
@@ -11532,9 +11532,9 @@ struct Actor
 void BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor* actor, float* value);
 
 // Restarts the timer from its base value adjusted by the perk entry point, or clears it when no time passed.
-void Actor::PlayerCharacter_SetTelekinesis(float elapsed)
+void Actor::PlayerCharacter_SetTelekinesis(float afTelekinesisValue)
 {
-    if (elapsed > 0.0f)
+    if (afTelekinesisValue > 0.0f)
     {
         timer = fMagicTelekinesisBaseDistance_uValue_str;
         BGSEntryPoint_HandleEntryPoint(0x17, this, &timer);
@@ -11863,15 +11863,15 @@ extern unsigned char bShowDeathMessage;
 extern void* pSaveLoadManager;
 void BGSSaveLoadManager_LoadMostRecentSaveGame(void*);
 
-void PlayerCharacter_DeathMenu(char apArg1)
+void PlayerCharacter_DeathMenu(char acButtonPressed)
 {
     bShowDeathMessage = 0;
-    if (apArg1 == 1)
+    if (acButtonPressed == 1)
     {
         BGSSaveLoadManager_LoadMostRecentSaveGame(pSaveLoadManager);
         return;
     }
-    if (apArg1 == 2)
+    if (acButtonPressed == 2)
     {
         appMain->m25 = 1;
     }
@@ -11914,12 +11914,12 @@ void PlayerCharacter::CheckBorderRegion()
         return;
     bool bShowMessage;
     {
-        bool bShow = false;
-        if (!CheckInBorderRegion(&bShow))
+        bool bclose = false;
+        if (!CheckInBorderRegion(&bclose))
             ReturnToLastKnownGoodPosition(false);
         else
             SetLastKnownGoodPosition();
-        bShowMessage = bShow;
+        bShowMessage = bclose;
     }
     if (bShowMessage)
         SendHUDMessage::ShowHUDMessage(sPlayerLeavingBorderRegion_uValue_str, 0, true, true);
@@ -12133,15 +12133,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x140eb06e0
-void PlayerCharacter::SetDifficultyLevel(DifficultyLevel level, bool force, bool updateForms)
+void PlayerCharacter::SetDifficultyLevel(DifficultyLevel aDifficulty, bool aForceUpdate, bool aExpectGameDataLoaded)
 {
-    DifficultyLevel newLevel = ValidateDifficultyLevel(level);
+    DifficultyLevel newLevel = ValidateDifficultyLevel(aDifficulty);
     DifficultyLevel oldLevel = ValidateDifficultyLevel(iDifficultySetting_G_uValue_str);
-    if (oldLevel != newLevel || force)
+    if (oldLevel != newLevel || aForceUpdate)
     {
         iDifficultySetting_G_uValue_str = ValidateDifficultyLevel(newLevel);
         MiscStatManager::SetVal(TESTrackedEvents_strGameDifficulty, iDifficultySetting_G_uValue_str + 1);
-        if (updateForms)
+        if (aExpectGameDataLoaded)
         {
             UpdateHardcoreSettingsFormList();
         }
@@ -12157,14 +12157,14 @@ void PlayerCharacter::SetDifficultyLevel(DifficultyLevel level, bool force, bool
 namespace ns_PlayerCharacter_ConstrainDifficultyLevel {
 extern "C" uint8_t bStroud_uValue_str;
 
-extern "C" int PlayerCharacter_ConstrainDifficultyLevel(int unused, int value)
+extern "C" int PlayerCharacter_ConstrainDifficultyLevel(int unused, int aDifficulty)
 {
-    if (value <= 6) {
-        if (value < 0) {
+    if (aDifficulty <= 6) {
+        if (aDifficulty < 0) {
             return 0;
         }
-        if (value < 5) {
-            return value;
+        if (aDifficulty < 5) {
+            return aDifficulty;
         }
     }
     int result = 0;
@@ -12498,7 +12498,7 @@ struct PlayerCharacter {
     void* MagicFailureSound;
 };
 
-extern "C" void PlayerCharacter_PlayMagicFailureSound(PlayerCharacter* self, uint32_t formId)
+extern "C" void PlayerCharacter_PlayMagicFailureSound(PlayerCharacter* self, uint32_t aeSpellType)
 {
     if (BSSoundHandle_IsValid(&self->MagicFailureSound)) {
         BSSoundHandle_Stop(&self->MagicFailureSound);
@@ -12508,7 +12508,7 @@ extern "C" void PlayerCharacter_PlayMagicFailureSound(PlayerCharacter* self, uin
         BSSoundHandle_Play(&self->MagicFailureSound);
         return;
     }
-    void* form = MagicSystem_GetMagicFailureSound(formId);
+    void* form = MagicSystem_GetMagicFailureSound(aeSpellType);
     if (form != nullptr) {
         void* out;
         void* result = Actor_PlayASound(self, &out, form, 0);
@@ -12714,7 +12714,7 @@ public:
 };
 
 // Moves the world position of every following attachment by offset.
-void PlayerCharacter::PlayerCharacter_Update1stPersonLights(const NiPoint3& offset)
+void PlayerCharacter::PlayerCharacter_Update1stPersonLights(const NiPoint3& arOffset)
 {
     if (Is3rdPersonVisible())
         return;
@@ -12728,7 +12728,7 @@ void PlayerCharacter::PlayerCharacter_Update1stPersonLights(const NiPoint3& offs
     for (AttachmentIterator it(first), last(final); it != last; ++it)
     {
         if (it->follows)
-            it->node->worldTranslate = it->node->worldTranslate + offset;
+            it->node->worldTranslate = it->node->worldTranslate + arOffset;
     }
 }
 }   // namespace ns_PlayerCharacter_Update1stPersonLights
@@ -12983,17 +12983,17 @@ public:
 // src: PC_PDB_2019 0x140eb0f60
 void PlayerCharacter::EnableTorchLight()
 {
-    bool bFirstPerson = GetBiped(false)->ucFlags & 1;
+    bool b1stperson = GetBiped(false)->ucFlags & 1;
     if (pFirstPersonTorchLight || pThirdPersonTorchLight)
     {
-        TorchLightFunctor kFunctor = { this, &bFirstPerson };
+        TorchLightFunctor kFunctor = { this, &b1stperson };
         pEquippedItems->AIProcess_ForEachEquippedItem_lambda_f601dcb3(0x22, kFunctor);
-        BSLight* pLight = bFirstPerson ? pFirstPersonTorchLight : pThirdPersonTorchLight;
+        BSLight* pLight = b1stperson ? pFirstPersonTorchLight : pThirdPersonTorchLight;
         reinterpret_cast<TESObjectREFR*>(this)->SetLight(pLight ? pLight->pLight : 0, pLight);
     }
     for (BSTArray<TorchNode>::iterator it = kTorchNodes.begin(), itEnd = kTorchNodes.end(); it != itEnd; ++it)
     {
-        it->pNode->SetAppCulled(!(bFirstPerson == it->bFirstPerson && !BipedAnim::FadeNodeOrParentCulled(it->pNode) && GetSitSleepState() >= SIT_SLEEP_STATE_IS_SITTING));
+        it->pNode->SetAppCulled(!(b1stperson == it->bFirstPerson && !BipedAnim::FadeNodeOrParentCulled(it->pNode) && GetSitSleepState() >= SIT_SLEEP_STATE_IS_SITTING));
     }
 }
 }   // namespace ns_PlayerCharacter_EnableTorchLight
@@ -13148,27 +13148,27 @@ struct PlayerCharacter {
     RefCounted* sp3rdPersonLight;
 };
 
-extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, RefCounted* value, bool flag)
+extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, RefCounted* apLight, bool abFirstPerson)
 {
     RefCounted* old;
-    if (flag) {
+    if (abFirstPerson) {
         old = self->sp1stPersonLight;
-        if (old == value) {
+        if (old == apLight) {
             return;
         }
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
+        if (apLight != nullptr) {
+            _InterlockedIncrement(&apLight->refCount);
         }
-        self->sp1stPersonLight = value;
+        self->sp1stPersonLight = apLight;
     } else {
         old = self->sp3rdPersonLight;
-        if (old == value) {
+        if (old == apLight) {
             return;
         }
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
+        if (apLight != nullptr) {
+            _InterlockedIncrement(&apLight->refCount);
         }
-        self->sp3rdPersonLight = value;
+        self->sp3rdPersonLight = apLight;
     }
     if (old != nullptr) {
         if (_InterlockedDecrement(&old->refCount) == 0) {
@@ -13551,17 +13551,17 @@ struct PlayerCharacter {
 
 // Counts the player's followers matching this counter.
 uint32_t PlayerCharacter::PlayerCharacter_GetNumberOfFollowers() {
-    uint32_t count = 0;
+    uint32_t ifollowers = 0;
     AutoWriteLock locker(&pPlayer_2->extraList->lock);
     ExtraDataList* list = pPlayer_2->extraList;
     BSExtraData* extra = GetFollowerExtraData(list);
     if (extra) {
         CountContext context;
         context.owner = this;
-        context.count = &count;
+        context.count = &ifollowers;
         BSTArray_ConditionalRemove_lambda_91616393(reinterpret_cast<FollowerList*>(reinterpret_cast<uint8_t*>(extra) + 0x18), context, true);
     }
-    uint32_t result = count;
+    uint32_t result = ifollowers;
     locker.Release();
     return result;
 }
@@ -13717,8 +13717,8 @@ struct PlayerCharacter {
 
 void PlayerCharacter::ModWarnToLeave()
 {
-    float sum = AITimer_fTimer + fWarningTimer_uValue_str;
-    WarnToLeaveTimeStamp = *(uint32_t*)&sum;
+    float stamp = AITimer_fTimer + fWarningTimer_uValue_str;
+    WarnToLeaveTimeStamp = *(uint32_t*)&stamp;
 }
 }   // namespace ns_PlayerCharacter_ModWarnToLeave
 
@@ -13783,9 +13783,9 @@ struct PlayerCharacter {
     uint8_t flags_dfe;
 };
 
-extern "C" void PlayerCharacter_SetAIControlledPackage(PlayerCharacter* self, bool enable)
+extern "C" void PlayerCharacter_SetAIControlledPackage(PlayerCharacter* self, bool abTF)
 {
-    if (enable) {
+    if (abTF) {
         void* p = Actor_QMovementControllerNPC(self);
         MovementControllerNPC_SetAIDriven(*reinterpret_cast<void**>(p));
         Actor_StopSprinting(self);
@@ -13796,7 +13796,7 @@ extern "C" void PlayerCharacter_SetAIControlledPackage(PlayerCharacter* self, bo
         MovementControllerNPC_SetControlsDriven(*reinterpret_cast<void**>(p));
     }
     self->flags_dfe &= 0xfd;
-    self->flags_dfe |= static_cast<uint8_t>((enable & 1) * 2);
+    self->flags_dfe |= static_cast<uint8_t>((abTF & 1) * 2);
 }
 }   // namespace ns_PlayerCharacter_SetAIControlledPackage
 
@@ -14270,12 +14270,12 @@ struct Crime
 void PlayerCharacter_AttemptYield(PlayerCharacter*, unsigned int);
 void TESFaction_SetUpResistArrestTimeStamp(unsigned __int64);
 
-void PlayerCharacter::YieldRequest(bool auiArg1)
+void PlayerCharacter::YieldRequest(bool abYield)
 {
 	unsigned char r0 = IsInCombat();
 	if ((unsigned char)r0)
 	{
-	if ((unsigned char)((unsigned char)auiArg1))
+	if ((unsigned char)((unsigned char)abYield))
 	{
 	PlayerCharacter_AttemptYield(this, 0);
 	return;
@@ -14323,14 +14323,14 @@ struct PlayerCharacter {
     void** vtable;
 };
 
-extern "C" void PlayerCharacter_StealthMeterChanged(PlayerCharacter* self, bool flag)
+extern "C" void PlayerCharacter_StealthMeterChanged(PlayerCharacter* self, bool abHidden)
 {
     typedef bool (*Fn7f0)(PlayerCharacter*);
     typedef void (*Fn840)(PlayerCharacter*, void*, float, int);
     if (!reinterpret_cast<Fn7f0>(self->vtable[0x7f0 / 8])(self)) {
         return;
     }
-    if (flag == 0) {
+    if (abHidden == 0) {
         return;
     }
     float f = fSkillUsageSneakHidden_uValue_str;
@@ -14764,23 +14764,23 @@ struct PlayerCharacter
     void SetAIControlledToPosition(bool value);
 };
 
-void PlayerCharacter::SetAIControlledToPosition(bool value)
+void PlayerCharacter::SetAIControlledToPosition(bool abTF)
 {
     if ((flagsDfd & 0x80) != 0)
     {
-        if (value == 0)
+        if (abTF == 0)
             fAiControlTimer = 0.0f;
         else
             m_uFlags &= 0xfffeffff;
     }
-    else if (value != 0)
+    else if (abTF != 0)
     {
         m_uFlags &= 0xfffeffff;
     }
 
     flagsDfd &= 0x7f;
     uint8_t flagsDfe = this->flagsDfe;
-    flagsDfd |= (uint8_t)(value << 7);
+    flagsDfd |= (uint8_t)(abTF << 7);
 
     if ((flagsDfe & 1) == 0 && (flagsDfd & 0x80) == 0 && (flagsDfe & 2) == 0)
         SetAvoidanceDisabled(true);
@@ -14862,19 +14862,19 @@ struct PlayerCharacter
     void SetAIControlledFromPosition(bool enable);
 };
 
-void PlayerCharacter::SetAIControlledFromPosition(bool enable)
+void PlayerCharacter::SetAIControlledFromPosition(bool abTF)
 {
     uint8_t flag = flags;
-    if ((flag & 1) != 0 && !enable)
+    if ((flag & 1) != 0 && !abTF)
         fAiControlTimer = 0.0f;
 
     uint8_t mixed = flag;
-    mixed ^= (uint8_t)enable;
+    mixed ^= (uint8_t)abTF;
     mixed &= 1;
     mixed ^= flag;
     (&flags)[0] = mixed;
 
-    if (enable)
+    if (abTF)
         m_uFlags &= 0xfffeffff;
 
     uint8_t current = flags;
@@ -14900,9 +14900,9 @@ public:
 };
 
 // True when slot index exists and is not of type 0x10.
-bool PlayerCharacter::PlayerCharacter_IsActionInList(int32_t index) const {
+bool PlayerCharacter::PlayerCharacter_IsActionInList(int32_t aeAction) const {
     const Slot* slots = reinterpret_cast<const Slot*>(reinterpret_cast<const char*>(this) + 0xA6C);
-    if (index < 15 && slots[index].type != 0x10) {
+    if (aeAction < 15 && slots[aeAction].type != 0x10) {
         return true;
     }
     return false;
@@ -15034,7 +15034,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140eb3400
-void PlayerCharacter::AddPlayerAction(PLAYER_ACTION action, TESObjectREFR* object)
+void PlayerCharacter::AddPlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apActObject)
 {
     if (vtable->IsInCombat(this)) {
         return;
@@ -15046,9 +15046,9 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION action, TESObjectREFR* objec
 
     PLAYER_ACTION current = recentAction;
     PLAYER_ACTION previous = kNoPlayerAction;
-    PlayerActionObject& entry = playerActions[action];
+    PlayerActionObject& entry = playerActions[aeAction];
     while (current < kNoPlayerAction) {
-        if (current == action) {
+        if (current == aeAction) {
             if (recentAction == current) {
                 recentAction = entry.next == kUnusedPlayerAction ? kNoPlayerAction : entry.next;
             } else {
@@ -15062,12 +15062,12 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION action, TESObjectREFR* objec
     }
 
     entry.fTimer = fAICommentTimeWindow_uValue_str;
-    if (object) {
-        object->SetTargeted(true);
+    if (apActObject) {
+        apActObject->SetTargeted(true);
     }
-    entry.object = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(object);
+    entry.object = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apActObject);
     entry.next = recentAction;
-    recentAction = action;
+    recentAction = aeAction;
 }
 }   // namespace ns_PlayerCharacter_AddPlayerAction
 
@@ -15602,10 +15602,10 @@ extern uint8_t bShouldPlayConcussionIMod;
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*);
 void* TESImageSpaceModifier_GetConcussion();
 
-void PlayerCharacter_UpdateConcussionIMod(void*, bool value2)
+void PlayerCharacter_UpdateConcussionIMod(void*, bool abPlay)
 {
-    bShouldPlayConcussionIMod = value2;
-    if (value2 == 0) {
+    bShouldPlayConcussionIMod = abPlay;
+    if (abPlay == 0) {
         fConcussionIModTimer = -1.0f;
         ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier_GetConcussion());
     }
@@ -15714,11 +15714,11 @@ struct Payload
 };
 
 // src: reasoned name — resolves the payload's category, or the default one.
-uint32_t ResolvePayloadCategory(PayloadOwner* owner, PayloadOwner* source)
+uint32_t ResolvePayloadCategory(PayloadOwner* owner, PayloadOwner* apActor)
 {
-    Payload* payload = (Payload*)Actor_GetActorBase(source);
+    Payload* payload = (Payload*)Actor_GetActorBase(apActor);
 
-    if (Actor_GetIntimidatedbyPlayer(source))
+    if (Actor_GetIntimidatedbyPlayer(apActor))
         return BGSRelationship_GetRelationshipValue(3);
 
     if (payload != NULL && (uint8_t)((payload->m_uiFlags >> 5) & 1) != 0)
@@ -16039,22 +16039,22 @@ public:
 void PlayerCharacter::SetCrimeGoldValue(TESFaction* apFaction, bool abViolent, uint32_t aiValue)
 {
     if (apFaction) {
-        CrimeGoldStruct goldstruct;
+        CrimeGoldStruct pgoldstruct;
         CrimeGoldMapLock.LockForWrite();
-        CrimeGoldMap.m_table.GetAt(apFaction, goldstruct);
-        const uint32_t iOldBounty = goldstruct.iViolent + goldstruct.iNonViolent;
+        CrimeGoldMap.m_table.GetAt(apFaction, pgoldstruct);
+        const uint32_t iOldBounty = pgoldstruct.iViolent + pgoldstruct.iNonViolent;
         if (abViolent) {
-            goldstruct.iViolent = aiValue;
+            pgoldstruct.iViolent = aiValue;
             if (aiValue)
-                goldstruct.iTotalViolentAccumulated += aiValue;
+                pgoldstruct.iTotalViolentAccumulated += aiValue;
         } else {
-            goldstruct.iNonViolent = aiValue;
+            pgoldstruct.iNonViolent = aiValue;
             if (aiValue)
-                goldstruct.iTotalNonViolentAccumulated += aiValue;
+                pgoldstruct.iTotalNonViolentAccumulated += aiValue;
         }
-        CrimeGoldMap.m_table.SetAt(apFaction, goldstruct);
+        CrimeGoldMap.m_table.SetAt(apFaction, pgoldstruct);
         CrimeGoldMapLock.UnlockWrite();
-        Bounty_QEventSource()->Notify(Bounty::Event(apFaction, goldstruct.iViolent + goldstruct.iNonViolent, iOldBounty));
+        Bounty_QEventSource()->Notify(Bounty::Event(apFaction, pgoldstruct.iViolent + pgoldstruct.iNonViolent, iOldBounty));
     }
 }
 }   // namespace ns_PlayerCharacter_SetCrimeGoldValue
@@ -16552,16 +16552,16 @@ public:
 	ObjectMap tracked;  // 640
 };
 
-uint32_t PlayerCharacter::GetViolentCrimeGoldValue(void* a_key)
+uint32_t PlayerCharacter::GetViolentCrimeGoldValue(void* apFaction)
 {
-	TrackedValue result;
-	if (a_key) {
+	TrackedValue pgoldstruct;
+	if (apFaction) {
 		BSReadLockGuard guard(&CrimeGoldMapLock);
-		MapIterator it = tracked.find(a_key);
+		MapIterator it = tracked.find(apFaction);
 		if (it.entry)
-			result = it.entry->value;
+			pgoldstruct = it.entry->value;
 	}
-	return result.id;
+	return pgoldstruct.id;
 }
 }   // namespace ns_PlayerCharacter_GetViolentCrimeGoldValue
 
@@ -16648,14 +16648,14 @@ int PlayerCharacter::PlayerCharacter_GetNonViolentCrimeGoldValue(uint64_t key)
     if (key)
     {
         BSAutoWriteLock guard(&CrimeGoldMapLock);
-        Values v;
-        v.b = 0;
+        Values pgoldstruct;
+        pgoldstruct.b = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* e = Find(CrimeGoldMap_pTable, hash, key);
         if (e)
-            v = e->values;
-        result = v.b;
+            pgoldstruct = e->values;
+        result = pgoldstruct.b;
     }
     return result;
 }
@@ -16744,14 +16744,14 @@ uint32_t PlayerCharacter::PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(ui
     if (key)
     {
         BSAutoReadLock guard(&CrimeGoldMapLock);
-        Values v;
-        v.d = 0;
+        Values pgoldstruct;
+        pgoldstruct.d = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* e = Find(CrimeGoldMap_pTable, hash, key);
         if (e)
-            v = e->values;
-        result = v.d;
+            pgoldstruct = e->values;
+        result = pgoldstruct.d;
     }
     return result;
 }
@@ -16820,8 +16820,8 @@ uint32_t PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(uint64_t key)
 
         Slot* found = Find(this, hash, key);
         if (found != 0) {
-            CrimeGoldStruct value = found->value;
-            result = value.iTotalNonViolentAccumulated;
+            CrimeGoldStruct pgoldstruct = found->value;
+            result = pgoldstruct.iTotalNonViolentAccumulated;
         }
 
         BSReadWriteLock_UnlockRead(&CrimeGoldMapLock);
@@ -17200,16 +17200,16 @@ struct PlayerCharacter
 };
 
 // Returns the count stored for the key, or 0 when the key is not in the table.
-uint32_t PlayerCharacter::PlayerCharacter_GetStolenItemValueCrime(const TESFaction* key)
+uint32_t PlayerCharacter::PlayerCharacter_GetStolenItemValueCrime(const TESFaction* apFaction)
 {
-    if (key)
+    if (apFaction)
     {
-        CountedValue value;
-        value.count = 0;
-        MapIterator it = GetTable().Find(key);
+        CountedValue pstolenstruct;
+        pstolenstruct.count = 0;
+        MapIterator it = GetTable().Find(apFaction);
         if (it.entry)
-            value = it.entry->value;
-        return value.count;
+            pstolenstruct = it.entry->value;
+        return pstolenstruct.count;
     }
     return 0;
 }
@@ -17817,8 +17817,8 @@ void PlayerCharacter::ServePrisonTime()
             show = pPlayer_2->GetCurrentLocation();
         tes_2->ShowLoadingMenu(show, false, false);
         unsigned id = GetPrisonId(pPrison);
-        BGSServedTime served(id, pPrison, loc, uiDaysJailed);
-        BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSServedTime_uiIndex, &served);
+        BGSServedTime servetime(id, pPrison, loc, uiDaysJailed);
+        BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSServedTime_uiIndex, &servetime);
         DaysJailed::Event ev;
         ev.days = uiDaysJailed;
         DaysJailed_QEventSource()->Notify(ev);
@@ -18438,8 +18438,8 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
     uint8_t *v6;
     uint8_t *this_01;
     uint8_t home_8[8];
-    uint8_t s138[16];
-    char s128 [272];
+    uint8_t escapeJailevent[16];
+    char strTemp [272];
 
     v2 = *(int64_t *)(self + 0xa28);
     if ((v2 != 0) && (*(uint16_t *)(v2 + 0xa0) > 0)) {
@@ -18451,16 +18451,16 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
             v2 = *(int64_t *)(self + 0xa28);
             v1 = *(uint16_t *)(v2 + 0xa0);
             v5 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(v2 + 0x20) + 0x40)))(v2 + 0x20);
-            BSsprintf(s128, 0x104, (char const *)("%u %s %s"), (uint64_t)v1, v4, v5);
-            BGSEscapeJailEvent_ctor(s138,*(uint8_t **)(self + 0xcc8),*(uint8_t **)(self + 0xa28));
+            BSsprintf(strTemp, 0x104, (char const *)("%u %s %s"), (uint64_t)v1, v4, v5);
+            BGSEscapeJailEvent_ctor(escapeJailevent,*(uint8_t **)(self + 0xcc8),*(uint8_t **)(self + 0xa28));
             this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-            ((BGSStoryEventManager *)(this_00))->AddEvent(BGSEscapeJailEvent_uiIndex, (void const *)(s138));
+            ((BGSStoryEventManager *)(this_00))->AddEvent(BGSEscapeJailEvent_uiIndex, (void const *)(escapeJailevent));
             v6 = ((uint8_t *)(((Actor *)(pPlayer_2))->IsInCombatWithGuard()));
             if ((v6 != (uint8_t *)0x0) && (*(uint8_t **)(self + 0xa28) != (uint8_t *)0x0)) {
                 ((TESFaction *)(*(uint8_t **)(self + 0xa28)))->SetUpResistArrestTimeStamp();
                 ((TESFaction *)(*(uint8_t **)(self + 0xa28)))->SetPCAnEnemy(true, true);
             }
-            SendHUDMessage::ShowHUDMessage((char const *)(s128), (char const *)((char *)0x0), true, true);
+            SendHUDMessage::ShowHUDMessage((char const *)(strTemp), (char const *)((char *)0x0), true, true);
             *(uint64_t *)(self + 0xa28) = 0;
             *(uint32_t *)(self + 0xa30) = 0;
             this_01 = (uint8_t *)JailEscape_QEventSource();
@@ -19609,10 +19609,10 @@ struct PlayerCharacter {
     uint32_t eCurrentCommand;
 };
 
-extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, TESObjectREFR* arg)
+extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, TESObjectREFR* apTarget)
 {
-    self->pCommandTarget = arg;
-    if (arg != nullptr) {
+    self->pCommandTarget = apTarget;
+    if (apTarget != nullptr) {
         void* result = nullptr;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->unk_b1c, &result);
         void* ptr = result;
@@ -19626,7 +19626,7 @@ extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, T
             }
             ptr = result;
         }
-        self->eCurrentCommand = PlayerCharacter_EvaluateForCommandType(self, ptr, arg);
+        self->eCurrentCommand = PlayerCharacter_EvaluateForCommandType(self, ptr, apTarget);
     }
 }
 }   // namespace ns_PlayerCharacter_SetCurrentCommandTarget
@@ -20304,15 +20304,15 @@ int PlayerCharacter::PlayerCharacter_GetOwnerFactionFriendshipValue(TESFaction* 
     int result = 0;
     if (form && form->HasFlag15())
     {
-        Counts counts = {};
+        Counts pfriendfact = {};
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, form, 0);
         HashEntry* found = Find(&table, table.entries, hash, form);
         if (found)
-            counts = found->value;
+            pfriendfact = found->value;
         for (uint32_t i = 0; i < 4; ++i)
         {
-            if (counts.count[i] > 0)
+            if (pfriendfact.count[i] > 0)
                 result = BGSRelationship_GetFavorPointsValue(i);
         }
     }
@@ -20442,9 +20442,9 @@ struct LockedUpdater {
 
 // Acquires global spin-lock and updates member subobject via BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator.
 // src: reasoned name
-void LockedUpdater::UpdateLocked(void* arg) {
+void LockedUpdater::UpdateLocked(void* arMarkers) {
     AutoLock guard(&MapMarkerLock);
-    BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(sub, arg);
+    BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(sub, arMarkers);
 }
 }   // namespace ns_PlayerCharacter_GetMapMarkerArray
 
@@ -20731,20 +20731,20 @@ inline int32_t EffectiveDifficulty(int32_t difficulty)
     return result;
 }
 
-void PlayerCharacter::PlayerCharacter_CheckClampDamageModifier(Actor* actor, float change)
+void PlayerCharacter::PlayerCharacter_CheckClampDamageModifier(Actor* arInfo, float afDelta)
 {
     const float noChange = 0.0f;
     if (bImmortalMode && EffectiveDifficulty(iDifficultySetting_G_uValue_str) != 6 &&
-        actor == BSTSingletonImplicit_ActorValue_QInstance()->player && !(change >= noChange) &&
-        !(values.dispatch->read(&values, actor) + change > noChange))
+        arInfo == BSTSingletonImplicit_ActorValue_QInstance()->player && !(afDelta >= noChange) &&
+        !(values.dispatch->read(&values, arInfo) + afDelta > noChange))
     {
-        change = noChange;
+        afDelta = noChange;
     }
     const int32_t difficulty = iDifficultySetting_G_uValue_str;
-    if (bGodMode && EffectiveDifficulty(difficulty) != 6 && actor->HasProtectedFlag() && !(change >= noChange))
-        change = noChange;
+    if (bGodMode && EffectiveDifficulty(difficulty) != 6 && arInfo->HasProtectedFlag() && !(afDelta >= noChange))
+        afDelta = noChange;
 
-    return Actor_CheckClampDamageModifier(this, actor, change);
+    return Actor_CheckClampDamageModifier(this, arInfo, afDelta);
 }
 }   // namespace ns_PlayerCharacter_CheckClampDamageModifier
 
@@ -21630,7 +21630,7 @@ void* BSCRC32_GenerateCRC_2(void*, int, int);
 void PlayerCharacter::AddRepeatableSpeechChallengeTopicInfo(TESTopicInfo* apArg2)
 {
     int tmp;
-    StackObj30 tmp2;
+    StackObj30 timestamp;
     int tmp3;
     char tmp4;
     if (apArg2 != 0)
@@ -21638,20 +21638,20 @@ void PlayerCharacter::AddRepeatableSpeechChallengeTopicInfo(TESTopicInfo* apArg2
         int result;
         result = AIProcess_GetPackedDate(this, apArg2);
         int value2 = (&apArg2->iFormID)[0];
-        (&tmp2.m4)[0] = AIProcess_fCurrentGameHour;
-        tmp2.m0 = result;
+        (&timestamp.m4)[0] = AIProcess_fCurrentGameHour;
+        timestamp.m0 = result;
         tmp3 = value2;
         Object3* sub = (Object3*)&m858;
         BSCRC32_GenerateCRC_2(&tmp, value2, 0);
         int value5 = tmp;
-        unsigned char result3 = BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(sub, sub->m20, tmp, &tmp3, &tmp2, &tmp4);
+        unsigned char result3 = BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(sub, sub->m20, tmp, &tmp3, &timestamp, &tmp4);
         if (result3 == 0)
         {
             unsigned char result5;
             do
             {
                 BSTScatterTableBase_Rehash_SayOnceTimeStampStruct(sub);
-                result5 = BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(sub, sub->m20, value5, &tmp3, &tmp2, &tmp4);
+                result5 = BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(sub, sub->m20, value5, &tmp3, &timestamp, &tmp4);
             } while (result5 == 0);
         }
     }
@@ -21750,11 +21750,11 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
 
     while (entry != timedForms.End())
     {
-        SayOnceTimeStampStruct stamp = { 0, 0.0f };
+        SayOnceTimeStampStruct timestamp = { 0, 0.0f };
         uint32_t formID = 0;
         if (entry)
         {
-            stamp = entry->stamp;
+            timestamp = entry->stamp;
             formID = entry->formID;
         }
 
@@ -21765,10 +21765,10 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
             {
                 // The record stays until its stamp, pushed one day ahead, is reached by the current date and hour.
                 bool expired = false;
-                float expireHour = stamp.fHour + 24.0f;
-                int32_t day = stamp.uiDate & 0x1ff;
-                int32_t month = (stamp.uiDate >> 9) & 0xf;
-                int32_t year = (stamp.uiDate >> 13) & 0x3fff;
+                float expireHour = timestamp.fHour + 24.0f;
+                int32_t day = timestamp.uiDate & 0x1ff;
+                int32_t month = (timestamp.uiDate >> 9) & 0xf;
+                int32_t year = (timestamp.uiDate >> 13) & 0x3fff;
                 if (expireHour > 23.0f || currentDay > day || currentMonth > month || currentYear > year)
                 {
                     if (!(expireHour > 23.0f))
@@ -22551,11 +22551,11 @@ struct PlayerCharacter
     void SetChallengeTestInfo(TESTopicInfo* apArg1);
 };
 
-void PlayerCharacter::SetChallengeTestInfo(TESTopicInfo* apArg1)
+void PlayerCharacter::SetChallengeTestInfo(TESTopicInfo* apInfo)
 {
-	if (apArg1)
+	if (apInfo)
 	{
-	unsigned int u142 = apArg1->iFormID;
+	unsigned int u142 = apInfo->iFormID;
 	ue01 = ue01 & 0xef;
 	TestChallangeInfoID = u142;
 	return;
@@ -22707,13 +22707,13 @@ bool Actor_AddWornItem(PlayerCharacter* player, PlayerItemForm* form, PlayerShar
 
 // src: RTTI (slot 111 of PlayerCharacter's vtable); the function's name is not known. Clears +0xDA0 for a type-0x2B
 // form of kind 10 or 11, then hands everything to the base class's handler.
-bool PlayerCharacter_AddWornItem(PlayerCharacter* player, PlayerItemForm* form, PlayerSharedPointer data, void* extra,
-                   bool flag, uint32_t count)
+bool PlayerCharacter_AddWornItem(PlayerCharacter* player, PlayerItemForm* apObject, PlayerSharedPointer aspExtra, void* aiNumber,
+                   bool abForceEquip, uint32_t aEquipIndex)
 {
-    if (player->pLastUsedThrownWeapon && form->formType == 0x2b && static_cast<uint8_t>(form->kind - 10) <= 1) {
+    if (player->pLastUsedThrownWeapon && apObject->formType == 0x2b && static_cast<uint8_t>(apObject->kind - 10) <= 1) {
         player->pLastUsedThrownWeapon = 0;
     }
-    return Actor_AddWornItem(player, form, data, extra, flag, count);
+    return Actor_AddWornItem(player, apObject, aspExtra, aiNumber, abForceEquip, aEquipIndex);
 }
 }   // namespace ns_PlayerCharacter_AddWornItem
 
@@ -23911,15 +23911,15 @@ unsigned char BSSoundHandle_IsValid(void*, unsigned char);
 void* BSAudioManager_QInstance();
 void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void PlayerCharacter_PlayHoloTapeSound(PlayerCharacter* apArg1, bool apArg2)
+void PlayerCharacter_PlayHoloTapeSound(PlayerCharacter* apArg1, bool abPlay)
 {
-    if (0 != apArg2)
+    if (0 != abPlay)
     {
         void* value5 = HoloTapeFSound_DO_pForm;
         if (0 != HoloTapeFSound_DO_pForm)
         {
             Object* value = HoloTapeFSound_DO_pForm;
-            unsigned char result = BSSoundHandle_IsValid(hholotapesound, apArg2);
+            unsigned char result = BSSoundHandle_IsValid(hholotapesound, abPlay);
             if (result == 0)
             {
                 BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), hholotapesound, &value->m20, 0.0f, 0x10, 0);
@@ -23944,10 +23944,10 @@ struct PlayerCharacter {
     uint8_t flags;
 };
 
-extern "C" void PlayerCharacter_EnableRadio(PlayerCharacter* self, bool enable)
+extern "C" void PlayerCharacter_EnableRadio(PlayerCharacter* self, bool abEnable)
 {
-    uint8_t value = enable;
-    if (enable == 0) {
+    uint8_t value = abEnable;
+    if (abEnable == 0) {
         if (RadioManager_QPlayerRadioEnabled()) {
             RadioManager_EnablePlayerRadio(0, 1);
             self->flags |= 0x80;
@@ -24008,17 +24008,17 @@ void TESContainer_ForEachContainerObject_lambda_b3337e21(void* target, Pending* 
 
 void PlayerCharacter::NotifyOnLoadItemsInInventory()
 {
-	Param param;
+	Param inventoryCrawl;
 	BGSInventoryList* q = pInventoryList;
 	if (q) {
 		AutoLock guard(&q->RWLock);
-		BSTArray_ForEach_StatInventoryVisitor(q->list, &param);
+		BSTArray_ForEach_StatInventoryVisitor(q->list, &inventoryCrawl);
 	} else {
 		void* target = TESObjectREFR_HasContainer();
 		if (target) {
 			Pending pending;
 			pending.object = BGSInventoryItem_GetScratchItem();
-			pending.param = &param;
+			pending.param = &inventoryCrawl;
 			TESContainer_ForEachContainerObject_lambda_b3337e21(target, &pending);
 		}
 	}
@@ -24048,11 +24048,11 @@ struct PlayerCharacter
 };
 
 // Sets the owner's effect up from the three inputs (each optional) and starts it.
-void PlayerCharacter::PlayerCharacter_StartHolotapeSoundfile(BGSSoundDescriptorForm* a, BGSSoundOutput* b, BGSSoundCategory* c)
+void PlayerCharacter::PlayerCharacter_StartHolotapeSoundfile(BGSSoundDescriptorForm* apSound, BGSSoundOutput* apOutputModel, BGSSoundCategory* apCategory)
 {
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), effect, a ? a->data : NULL, 0.0f, 0x10, NULL);
-    BSSoundHandle_SetOutputModel(effect, b ? b->data : NULL);
-    BSSoundHandle_SetSoundCategory(effect, c ? c->data : NULL, 1000);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), effect, apSound ? apSound->data : NULL, 0.0f, 0x10, NULL);
+    BSSoundHandle_SetOutputModel(effect, apOutputModel ? apOutputModel->data : NULL);
+    BSSoundHandle_SetSoundCategory(effect, apCategory ? apCategory->data : NULL, 1000);
     BSSoundHandle_Play(effect);
 }
 }   // namespace ns_PlayerCharacter_StartHolotapeSoundfile
@@ -24071,13 +24071,13 @@ struct ActorValueInfo
     uint32_t eAVType;
 };
 
-extern "C" void PlayerCharacter_SetStimpakTarget(PlayerCharacter* self, ActorValueInfo* source)
+extern "C" void PlayerCharacter_SetStimpakTarget(PlayerCharacter* self, ActorValueInfo* apInfo)
 {
-    if (source != nullptr)
+    if (apInfo != nullptr)
     {
-        if (source->eAVType == 5)
+        if (apInfo->eAVType == 5)
         {
-            self->pStimpakTarget = source;
+            self->pStimpakTarget = apInfo;
             return;
         }
     }
@@ -24249,9 +24249,9 @@ public:
     PipboyAnimSubGraphs pipboyAnimSubGraph;   // 8C8 (BSTSmallArray<SubgraphHandle, 2>)
 };
 
-bool PlayerCharacter::IsReadyForAttach(const IO_TASK_PRIORITY& priority) const
+bool PlayerCharacter::IsReadyForAttach(const IO_TASK_PRIORITY& arePriority) const
 {
-    if (Actor_IsReadyForAttach(priority) && BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(pipboyAnimSubGraph, priority))
+    if (Actor_IsReadyForAttach(arePriority) && BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(pipboyAnimSubGraph, arePriority))
         return true;
     return false;
 }
@@ -24265,7 +24265,7 @@ struct PlayerCharacter {
     void SetVATSCriticalCount(unsigned int v);
 };
 
-void PlayerCharacter::SetVATSCriticalCount(unsigned int v) { uiVATSCriticalCount = v; }
+void PlayerCharacter::SetVATSCriticalCount(unsigned int auiCriticalCount) { uiVATSCriticalCount = auiCriticalCount; }
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCount
 
 // @f4 0x140eba350
@@ -24748,12 +24748,12 @@ private:
 };
 
 // src: offline symbol metadata
-bool PlayerCharacter::IsLockedOutOfTerminal(ObjectRefHandle terminal)
+bool PlayerCharacter::IsLockedOutOfTerminal(ObjectRefHandle ahTerminal)
 {
     bool lockedOut = true;
     const float now = BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassedExact();
     while (terminalLockouts.size && now > terminalLockouts[0].expiryHour) {
-        if (terminalLockouts[0].terminal == terminal)
+        if (terminalLockouts[0].terminal == ahTerminal)
             lockedOut = false;
         terminalLockouts.Remove(0);
     }
@@ -24761,7 +24761,7 @@ bool PlayerCharacter::IsLockedOutOfTerminal(ObjectRefHandle terminal)
     const uint32_t notFound = static_cast<uint32_t>(-1);
     uint32_t found = notFound;
     for (uint32_t index = 0; index < terminalLockouts.size && found == notFound; ++index) {
-        if (terminalLockouts[index].terminal == terminal)
+        if (terminalLockouts[index].terminal == ahTerminal)
             found = index;
     }
     return static_cast<bool>((found != notFound) & lockedOut);
@@ -25158,10 +25158,10 @@ class PlayerCharacter;
 extern void *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_UpdateFollowersPackages(void *object);
 
-void PlayerCharacter_SetOnElevator(void *object, bool enabled) {
+void PlayerCharacter_SetOnElevator(void *object, bool abFlag) {
   uint8_t *flags = static_cast<uint8_t *>(object) + 0xe02;
   *flags &= 0xfb;
-  *flags |= (enabled & 1) << 2;
+  *flags |= (abFlag & 1) << 2;
   ProcessLists_UpdateFollowersPackages(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 }
 }   // namespace ns_PlayerCharacter_SetOnElevator
@@ -25804,10 +25804,10 @@ public:
     void Actor_ReparentWeaponHelper(void* target, BGSEquipIndex value, bool flag, HandData* hand);
 };
 
-void PlayerCharacter::DoReparentWeapon(void* target, BGSEquipIndex value, bool flag)
+void PlayerCharacter::DoReparentWeapon(void* apWeapon, BGSEquipIndex aEquipIndex, bool abWeaponDrawn)
 {
-    Actor_ReparentWeaponHelper(target, value, flag, GetHandData(false));
-    Actor_ReparentWeaponHelper(target, value, flag, GetHandData(true));
+    Actor_ReparentWeaponHelper(apWeapon, aEquipIndex, abWeaponDrawn, GetHandData(false));
+    Actor_ReparentWeaponHelper(apWeapon, aEquipIndex, abWeaponDrawn, GetHandData(true));
 }
 }   // namespace ns_PlayerCharacter_DoReparentWeapon
 
@@ -25953,9 +25953,9 @@ struct MenuModeChangeEvent {
     uint8_t bEnteringMenuMode;
 };
 
-extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, MenuModeChangeEvent* param)
+extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, MenuModeChangeEvent* arEvent)
 {
-    if (param->bEnteringMenuMode != 0) {
+    if (arEvent->bEnteringMenuMode != 0) {
         iDeferredHitEffectCount = 0;
         Actor_ClearCachedActorValues(reinterpret_cast<uint8_t*>(self) - 0x498, 0);
     } else {
@@ -26046,9 +26046,9 @@ int32_t Actor_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* e
 // src: RTTI (slot 1 of PlayerCharacter's vtable for its event-sink base at +0x40); the function's name is not known.
 // When a kind-2 event names the object at +0xD60, hands that object to BSTSingletonSDMBase_pinstanceS_ActorEquipManager and clears +0xD60; then
 // passes the event to the base handler.
-int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* event, void* source)
+int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* arEvtC, void* apSrc)
 {
-    if (sink->target && event->ChangeType == 2 && event->pObjAffected == sink->target) {
+    if (sink->target && arEvtC->ChangeType == 2 && arEvtC->pObjAffected == sink->target) {
         {
             PlayerTargetValue value;
             BGSObjectInstance_ctor_TESForm(&value, sink->target, 0);
@@ -26057,7 +26057,7 @@ int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink
         }
         sink->target = 0;
     }
-    return Actor_ProcessEvent_BGSInventoryListEvent(sink, event, source);
+    return Actor_ProcessEvent_BGSInventoryListEvent(sink, arEvtC, apSrc);
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_BGSInventoryListEvent
 
@@ -26154,36 +26154,36 @@ inline float FloorCoordinate(float coordinate)
 }
 
 // src: PC_PDB_2019 0x140ebd140
-void PlayerCharacter::PositionPlayerExterior(const NiPoint3& position, const NiPoint3& rotation,
-                                             TESWorldSpace* worldSpace, bool resetWeather)
+void PlayerCharacter::PositionPlayerExterior(const NiPoint3& aPos, const NiPoint3& aAngle,
+                                             TESWorldSpace* apWorld, bool abResetWeather)
 {
-    if (!worldSpace)
+    if (!apWorld)
         return;
 
     tes_2->CancelMasterFileLoads();
-    const int x = static_cast<int>(FloorCoordinate(position.x)) >> 12;
-    const int y = static_cast<int>(FloorCoordinate(position.y)) >> 12;
+    const int x = static_cast<int>(FloorCoordinate(aPos.x)) >> 12;
+    const int y = static_cast<int>(FloorCoordinate(aPos.y)) >> 12;
     const unsigned int key = (static_cast<unsigned int>(static_cast<short>(x)) << 16) | static_cast<unsigned short>(y);
-    TESObjectCELL* cell = worldSpace->GetCellFromKey(key);
-    BGSLocation* location = cell ? cell->GetLocation() : worldSpace->GetLocationForWorldCoord(position);
+    TESObjectCELL* cell = apWorld->GetCellFromKey(key);
+    BGSLocation* location = cell ? cell->GetLocation() : apWorld->GetLocationForWorldCoord(aPos);
     if (location && location->loadCount > 0)
         location->LoadLocation();
     else
         location = 0;
 
-    SetZoneAttachDetachTimes(static_cast<BGSEncounterZone*>(ResolveCachedOrCreatedData(worldSpace)));
-    ClearCellsIfTargetNotLoaded(cell, worldSpace);
+    SetZoneAttachDetachTimes(static_cast<BGSEncounterZone*>(ResolveCachedOrCreatedData(apWorld)));
+    ClearCellsIfTargetNotLoaded(cell, apWorld);
     if (!cell) {
-        cell = worldSpace->LoadCell(x, y);
+        cell = apWorld->LoadCell(x, y);
         if (!cell)
-            cell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->NewCell(0, x, y, worldSpace);
+            cell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->NewCell(0, x, y, apWorld);
     }
 
     if (location)
         location->UnloadLocation();
     tes_2->ResumeMasterFileLoads();
     if (cell)
-        pPlayer_2->PositionPlayer(position, rotation, cell, resetWeather);
+        pPlayer_2->PositionPlayer(aPos, aAngle, cell, abResetWeather);
 }
 }   // namespace ns_PlayerCharacter_PositionPlayerExterior
 
@@ -26673,12 +26673,12 @@ void Actor_SetWeaponMagicDrawn(PlayerCharacter* base, bool flag);  // the base c
 // src: RTTI (slot 33 of PlayerCharacter's vtable for its base at +0x128); the function's name is not known. When one
 // of the player's two handles is the tracker's, sets the tracker's byte (the first handle stores the inverse of the
 // flag, the second stores true); then resets +0xB98 and runs the base slot.
-void PlayerCharacter_SetWeaponMagicDrawn(PlayerCharacter* base, bool flag)
+void PlayerCharacter_SetWeaponMagicDrawn(PlayerCharacter* base, bool abDrawn)
 {
     PlayerSlotCharacter* player = reinterpret_cast<PlayerSlotCharacter*>(reinterpret_cast<char*>(base) - 0x128);
     PlayerSlotTracker* tracker = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     if (player->Actor_GetActorHandle().value == tracker->handle) {
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag1A6 = !flag;
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag1A6 = !abDrawn;
     } else {
         tracker = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         if (player->Actor_GetMountHandle().value == tracker->handle) {
@@ -26686,6 +26686,6 @@ void PlayerCharacter_SetWeaponMagicDrawn(PlayerCharacter* base, bool flag)
         }
     }
     base->fEncumberedTimer = -FLT_MAX;
-    Actor_SetWeaponMagicDrawn(base, flag);
+    Actor_SetWeaponMagicDrawn(base, abDrawn);
 }
 }   // namespace ns_PlayerCharacter_SetWeaponMagicDrawn

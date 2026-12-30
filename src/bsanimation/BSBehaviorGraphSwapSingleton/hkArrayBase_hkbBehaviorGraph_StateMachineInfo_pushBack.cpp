@@ -16,9 +16,9 @@ struct LocalHkArray {
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
-void LocalHkArray::hkArrayBase_hkbBehaviorGraph_StateMachineInfo_pushBack(void* allocator, const StateMachineInfo* value) {
+void LocalHkArray::hkArrayBase_hkbBehaviorGraph_StateMachineInfo_pushBack(void* alloc, const StateMachineInfo* t) {
     if (size == (capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, this, 0x30);
-    new (&data[size]) StateMachineInfo(*value);
+        hkArrayUtil_reserveMore(alloc, this, 0x30);
+    new (&data[size]) StateMachineInfo(*t);
     ++size;
 }

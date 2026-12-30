@@ -71,9 +71,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpBSMaterial(Object* apArg1)
+void cleanupLoadedObjecthknpBSMaterial(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpBSMaterial
 
@@ -108,9 +108,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpBSMaterialProperties(Object* apArg1)
+void cleanupLoadedObjecthknpBSMaterialProperties(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpBSMaterialProperties
 

@@ -501,14 +501,14 @@ struct TextTransform {
 }
 
 // src: PC_PDB_2019 0x142457c10
-void TreeCacheText::UpdateTransform(const TreeNode::NodeData* data, const TransformArgs& args, TransformFlags flags)
+void TreeCacheText::UpdateTransform(const TreeNode::NodeData* nodeData, const TransformArgs& t, TransformFlags flags)
 {
-    __declspec(align(16)) TextTransform transform(args.CullRect);
-    updateCulling(data, args, &transform.CullRect, static_cast<TransformFlags>(flags | TF_NeedCull));
-    const Rect<float>& bounds = data->ApproxLocalBounds;
+    __declspec(align(16)) TextTransform transform(t.CullRect);
+    updateCulling(nodeData, t, &transform.CullRect, static_cast<TransformFlags>(flags | TF_NeedCull));
+    const Rect<float>& bounds = nodeData->ApproxLocalBounds;
     SortParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= ~CF_HasExpandedBounds;
-    ComputeFinalMatrix(args, flags);
+    ComputeFinalMatrix(t, flags);
 
     const TextLayout* layout = static_cast<const TreeText::NodeData*>(pNode->GetDisplayData())->pLayout;
     const unsigned matrixChanged = flags & TF_Matrix;
@@ -529,12 +529,12 @@ void TreeCacheText::UpdateTransform(const TreeNode::NodeData* data, const Transf
             return;
 
         Matrix4x4<float> matrix;
-        Viewport viewport;
+        Viewport vp;
         if (M.Is3D() && pRoot) {
-            getMatrix4F(&matrix, args.GetViewProj());
-            viewport = pRoot->GetRootData()->VP;
+            getMatrix4F(&matrix, t.GetViewProj());
+            vp = pRoot->GetRootData()->VP;
         }
-        if (MeshProvider.NeedsUpdate(M, matrix, viewport, layout->Param)) {
+        if (MeshProvider.NeedsUpdate(M, matrix, vp, layout->Param)) {
             bundle->RemoveEntry(&SorterShape);
             MeshProvider.Clear();
             return;

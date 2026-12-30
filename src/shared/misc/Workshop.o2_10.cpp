@@ -434,16 +434,16 @@ void hknpCastShapeFuncs_castShapeConvex_Workshop(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
+    hkTransformf curBToA = queryToTarget;
     hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
     int numTargetVerts = targetShape->m_numVertices;
@@ -486,18 +486,18 @@ void hknpCastShapeFuncs_castShapeConvex_Workshop(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
                 targetVerts, numTargetVerts,
                 queryVerts, numQueryVerts,
-                input, &cache, output);
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
+            dist.setSub(result.m_distance, combinedRadius);
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
+            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
 
@@ -509,7 +509,7 @@ void hknpCastShapeFuncs_castShapeConvex_Workshop(
             hknpCollisionResult hit;
             fillCollisionResult(
                 hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -530,7 +530,7 @@ void hknpCastShapeFuncs_castShapeConvex_Workshop(
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
         frac = nextFrac;
         ++iter;
     } while (iter < 0x100);
@@ -542,7 +542,7 @@ void hknpCastShapeFuncs_castShapeConvex_Workshop(
         hknpCollisionResult hit;
         fillCollisionResult(
             hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }

@@ -387,17 +387,17 @@ struct Removal {
 };
 
 // src: PC_PDB_2019 0x1403fe6d0
-void TESObjectREFR::RemoveAllItems(TESObjectREFR* destination, ITEM_REMOVE_REASON reason)
+void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_REASON aeReason)
 {
     TESObjectREFR* source = this;
-    if (source == destination) return;
+    if (source == apOtherContainer) return;
     if (!source->inventory && source->base) {
         void* container = TESForm_GetFormComponent_2(source->base, 'TNCC');
         if (container) source->methods->populate(source, container);
     }
     BGSInventoryList* inventory = source->inventory;
     if (!inventory) return;
-    if (!destination && reason != 3) {
+    if (!apOtherContainer && aeReason != 3) {
         BGSInventoryList_Clear(inventory);
         return;
     }
@@ -413,7 +413,7 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* destination, ITEM_REMOVE_REASO
             ++index;
             continue;
         }
-        Removal rem(entry->object, reason, destination);
+        Removal rem(entry->object, aeReason, apOtherContainer);
         uint32_t removed;
         source->methods->remove(source, &removed, &rem);
         if (rem.selection.local || rem.selection.external) {
@@ -570,27 +570,27 @@ inline void ExtraPointer::Release() {
 }
 
 // src: PC_PDB_2019
-void TESObjectREFR::AddObjecttoContainer(TESBoundObject* object, ExtraPointer& extra, int count, TESObjectREFR* previous, int reason) {
+void TESObjectREFR::AddObjecttoContainer(TESBoundObject* apObj, ExtraPointer& extra, int aicount, TESObjectREFR* apOldContainer, int reason) {
     if (extra.ptr) {
         if (ExtraDataList_GetOwner(extra.ptr) && ExtraDataList_GetOwner(extra.ptr) == TESObjectREFR_GetOwner(this))
             ExtraDataList_RemoveOwnership(extra.ptr);
         RefHandle originalHandle;
         const RefHandle* handleValue = ExtraDataList_GetOriginalReferenceHandle(extra.ptr, &originalHandle);
-        NiPointer<TESObjectREFR> original;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(*handleValue, original);
-        if (original) {
-            unsigned id = original->formID;
-            ScrapArray targets;
-            targets.heap = 0;
-            targets.data = 0;
-            targets.capacity = 0;
-            BSTArrayBase_ctor(&targets.base);
-            ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, id, this, &targets);
-            const unsigned size = targets.base.size;
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(*handleValue, spref);
+        if (spref) {
+            unsigned id = spref->formID;
+            ScrapArray targetingObjectA;
+            targetingObjectA.heap = 0;
+            targetingObjectA.data = 0;
+            targetingObjectA.capacity = 0;
+            BSTArrayBase_ctor(&targetingObjectA.base);
+            ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, id, this, &targetingObjectA);
+            const unsigned size = targetingObjectA.base.size;
             for (unsigned i = 0; i < size; ++i) {
-                Actor* actor = 0;
-                BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&targets.data[i], &actor);
-                Actor* resolved = actor;
+                Actor* spactor = 0;
+                BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&targetingObjectA.data[i], &spactor);
+                Actor* resolved = spactor;
                 Handle target;
                 Actor_SetCurrentTarget(resolved, resolved && Actor_GetCurrentPackageTarget(resolved, &target)->bits ? this : 0);
                 if (resolved) resolved->handle.Release();
@@ -598,18 +598,18 @@ void TESObjectREFR::AddObjecttoContainer(TESBoundObject* object, ExtraPointer& e
             Handle container;
             if (this && !(handle.count & 0x3ff)) container.bits = BSUntypedPointerHandle_21_5_hNull;
             else BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&container, this);
-            TESObjectREFR* reference = original;
+            TESObjectREFR* reference = spref;
             ExtraDataList_SetContainerReferenceHandle(reference->extraList, &container);
-            if (targets.data) {
-                BSScrapArrayAllocator_Deallocate(&targets);
-                targets.base.size = 0;
+            if (targetingObjectA.data) {
+                BSScrapArrayAllocator_Deallocate(&targetingObjectA);
+                targetingObjectA.base.size = 0;
             }
-            BSTArrayBase_dtor(&targets.base);
+            BSTArrayBase_dtor(&targetingObjectA.base);
             reference->handle.Release();
         }
     }
     ExtraPointer copy(extra);
-    TESObjectREFR_AddBoundObjectItem(this, object, copy, count, previous);
+    TESObjectREFR_AddBoundObjectItem(this, apObj, copy, aicount, apOldContainer);
     extra.Release();
 }
 }   // namespace ns_TESObjectREFR_AddObjecttoContainer

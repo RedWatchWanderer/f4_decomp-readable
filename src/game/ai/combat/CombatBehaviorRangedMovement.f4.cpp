@@ -1770,14 +1770,14 @@ void CombatBehaviorTreeNode_AddChild(Node* node, void* context);
 void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 
 // Creates a named node, labels it and registers it.
-void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement(void* result, void* name, void* owner, void* context)
+void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement(owner, true);
-    char buffer[260];
-    FormatTextBuffer(buffer, 260, "ConditionalNode - %s", name);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(buffer));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement(arCondition, true);
+    char pname[260];
+    FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
+    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement
@@ -1816,7 +1816,7 @@ void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1825,19 +1825,19 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(
     if (memory)
     {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->owner = owner;
+        memory->owner = apNode;
         memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorFunc2_CombatBehaviorTarget;
-        memory->data = *data;
+        memory->data = *arValue;
         node = memory;
     }
     else
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
-    char label[0x104];
-    FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
-    CombatBehaviorTree_AddNode(result, label, node);
+    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
+    CombatBehaviorTree_AddNode(result, pname, node);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget
@@ -2129,17 +2129,17 @@ void AITimer_LoadGame(void* state, void* context);
 extern float real_3e800000;
 
 // Pushes a fresh 16-byte timer onto the stack, then starts the current frame with context.
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(void* node, CombatBehaviorStack* stack, void* context) {
-    uint32_t newTop = stack->top + 0x10;
-    CombatBehaviorStack_CheckBuffer(stack, newTop);
-    uint32_t offset = stack->top;
-    stack->top = newTop;
-    void* memory = stack->data + offset;
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(void* node, CombatBehaviorStack* apThread, void* apLoadGameBuffer) {
+    uint32_t newTop = apThread->top + 0x10;
+    CombatBehaviorStack_CheckBuffer(apThread, newTop);
+    uint32_t offset = apThread->top;
+    apThread->top = newTop;
+    void* memory = apThread->data + offset;
     if (memory) {
         new (memory) BehaviorTimer(real_3e800000);
     }
-    BehaviorFrame* frame = reinterpret_cast<BehaviorFrame*>(stack->data + FrameOffset(stack));
-    CombatBehaviorIdle_LoadGame(frame, context);
-    AITimer_LoadGame(reinterpret_cast<char*>(frame) + 8, context);
+    BehaviorFrame* frame = reinterpret_cast<BehaviorFrame*>(apThread->data + FrameOffset(apThread));
+    CombatBehaviorIdle_LoadGame(frame, apLoadGameBuffer);
+    AITimer_LoadGame(reinterpret_cast<char*>(frame) + 8, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget

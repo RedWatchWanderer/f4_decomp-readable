@@ -92,9 +92,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkMemoryResourceContainer(Object* apArg1)
+void cleanupLoadedObjecthkMemoryResourceContainer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceContainer
 
@@ -126,9 +126,9 @@ void hkMemoryResourceContainer_ctor_hkFinishLoadedObjectFlag(LocalHkMemoryResour
 void* getVtablehkMemoryResourceContainer()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceContainer obj;
-    hkMemoryResourceContainer_ctor_hkFinishLoadedObjectFlag(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceContainer u;
+    hkMemoryResourceContainer_ctor_hkFinishLoadedObjectFlag(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkMemoryResourceContainer
 
@@ -165,10 +165,10 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkMemoryResourceHandleExternalLink(Object* apArg1)
+void cleanupLoadedObjecthkMemoryResourceHandleExternalLink(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
-    hkStringPtr_dtor(apArg1);
+    hkStringPtr_dtor(&p->m8);
+    hkStringPtr_dtor(p);
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceHandleExternalLink
 
@@ -178,10 +178,10 @@ namespace ns_finishLoadedObjecthkMemoryResourceHandle {
 
 void hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkMemoryResourceHandle(void* apThis)
+void finishLoadedObjecthkMemoryResourceHandle(void* p)
 {
-	if (apThis)
-		hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkMemoryResourceHandle
 
@@ -196,9 +196,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkMemoryResourceHandle(Object* apArg1)
+void cleanupLoadedObjecthkMemoryResourceHandle(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceHandle
 
@@ -228,9 +228,9 @@ void hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(LocalHkMemoryResourceH
 void* getVtablehkMemoryResourceHandle()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceHandle obj;
-    hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceHandle u;
+    hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkMemoryResourceHandle
 

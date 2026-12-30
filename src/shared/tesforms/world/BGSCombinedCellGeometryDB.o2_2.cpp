@@ -165,14 +165,14 @@ struct Block
     void BSBTreeFile_PageBasics_MoveLeft(uint32_t to, uint32_t from, uint32_t count);
 };
 
-void Block::BSBTreeFile_PageBasics_MoveLeft(uint32_t to, uint32_t from, uint32_t count)
+void Block::BSBTreeFile_PageBasics_MoveLeft(uint32_t auiDest, uint32_t auiStart, uint32_t auiCount)
 {
-    if (from == to) return;
-    if (count == 0) return;
-    uint32_t bytes = count << 4;
-    uint32_t bytes8 = count * 8;
-    memmove_s((char*)this + (uint64_t)to * 16, bytes, (char*)this + (uint64_t)from * 16, bytes);
-    memmove_s((char*)this + 0xaa8 + (uint64_t)to * 8, bytes8, (char*)this + 0xaa8 + (uint64_t)from * 8, bytes8);
+    if (auiStart == auiDest) return;
+    if (auiCount == 0) return;
+    uint32_t bytes = auiCount << 4;
+    uint32_t bytes8 = auiCount * 8;
+    memmove_s((char*)this + (uint64_t)auiDest * 16, bytes, (char*)this + (uint64_t)auiStart * 16, bytes);
+    memmove_s((char*)this + 0xaa8 + (uint64_t)auiDest * 8, bytes8, (char*)this + 0xaa8 + (uint64_t)auiStart * 8, bytes8);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_MoveLeft
 #pragma pop_macro("memmove_s")

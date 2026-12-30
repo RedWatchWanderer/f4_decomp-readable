@@ -91,8 +91,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSEntryPoint_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSEntryPoint_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -515,13 +515,13 @@ void ConditionCheckParams_ClearExtraForms(EntryPointFormList* list);            
 void ConditionCheckParams_AddExtraForm(EntryPointFormList* list, TESForm* form);   // adds a form unless already there
 
 // reasoned name: gathers the form arguments of an entry point's condition tabs
-void CollectEntryPointArgumentForms(int entryPoint, EntryPointFormList* list, TESForm** const* args)
+void CollectEntryPointArgumentForms(int aeEntryPoint, EntryPointFormList* arParams, TESForm** const* apFilterForms)
 {
-    ConditionCheckParams_ClearExtraForms(list);
-    for (uint32_t i = 0; i < BGSEntryPoint_EntryPoints[entryPoint].numTabs; ++i)
+    ConditionCheckParams_ClearExtraForms(arParams);
+    for (uint32_t i = 0; i < BGSEntryPoint_EntryPoints[aeEntryPoint].numTabs; ++i)
     {
-        if (BGSEntryPoint_EntryPoints[entryPoint].tabs[i].collectArg)
-            ConditionCheckParams_AddExtraForm(list, *args[i]);
+        if (BGSEntryPoint_EntryPoints[aeEntryPoint].tabs[i].collectArg)
+            ConditionCheckParams_AddExtraForm(arParams, *apFilterForms[i]);
     }
 }
 }   // namespace ns_BGSEntryPoint_SetConditionParams
@@ -533,10 +533,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSEntryPoint_lambda_93a4f477_operator_call(const uint32_t& key, void* const& item)
+bool BGSEntryPoint_lambda_93a4f477_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -559,9 +559,9 @@ namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSEntryPoint_lambda_fe3bb49d_operator_call(void*, void* entry)
+bool BGSEntryPoint_lambda_fe3bb49d_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call
@@ -594,8 +594,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSEntryPoint_lambda_64e18497_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSEntryPoint_lambda_64e18497_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -613,10 +613,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSEntryPoint_lambda_64e18497_helper_func_cdecl(ManagedObject* const& object)
+bool BGSEntryPoint_lambda_64e18497_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -635,21 +635,21 @@ typedef uint64_t (*StoredCallback4)(uint64_t);
 void ConditionCheckParams_ctor_TESCondition(uint64_t);
 void BGSEntryPointFunction_ExecuteFunction(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *argument2)
+uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerkEntry)
 
 {
   char value1;
   uint8_t value2;
   uint64_t value3;
-  uint8_t value4 [112];
+  uint8_t params [112];
 
-  if (argument2 != (int64_t *)0x0) {
-    ConditionCheckParams_ctor_TESCondition((uint64_t)(value4));
-    (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x40)))((uint64_t)(argument2), (uint64_t)(value4), (uint64_t)(*(uint64_t *)(argument1 + 0x18)));
-    value1 = (char)((*reinterpret_cast<const StoredCallback2*>(*argument2))((uint64_t)(argument2), (uint64_t)(*(uint8_t *)(argument1 + 0x28)), (uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(value4)));
+  if (apPerkEntry != (int64_t *)0x0) {
+    ConditionCheckParams_ctor_TESCondition((uint64_t)(params));
+    (*reinterpret_cast<const StoredCallback1*>((*apPerkEntry + 0x40)))((uint64_t)(apPerkEntry), (uint64_t)(params), (uint64_t)(*(uint64_t *)(argument1 + 0x18)));
+    value1 = (char)((*reinterpret_cast<const StoredCallback2*>(*apPerkEntry))((uint64_t)(apPerkEntry), (uint64_t)(*(uint8_t *)(argument1 + 0x28)), (uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(params)));
     if (value1 != '\0') {
-      value3 = (*reinterpret_cast<const StoredCallback3*>((*argument2 + 0x10)))((uint64_t)(argument2));
-      value2 = (uint8_t)((*reinterpret_cast<const StoredCallback4*>((*argument2 + 8)))((uint64_t)(argument2)));
+      value3 = (*reinterpret_cast<const StoredCallback3*>((*apPerkEntry + 0x10)))((uint64_t)(apPerkEntry));
+      value2 = (uint8_t)((*reinterpret_cast<const StoredCallback4*>((*apPerkEntry + 8)))((uint64_t)(apPerkEntry)));
       BGSEntryPointFunction_ExecuteFunction((uint64_t)(value2),(uint64_t)(*(uint64_t *)(argument1 + 8)),(uint64_t)(*(uint32_t *)(argument1 + 0x10)),(uint64_t)(
                     *(uint8_t *)(argument1 + 0x29)),(uint64_t)(*(uint64_t *)(argument1 + 0x20)),(uint64_t)(value3));
     }

@@ -20,9 +20,9 @@ void* hkRotationd_set(void* arg, ParamBuffer* params);
 
 void* hkRotationd_setAxisAngle_double(void* arg)
 {
-    ParamBuffer params;
-    hkQuaterniond_setAxisAngle_double(&params);
-    return hkRotationd_set(arg, &params);
+    ParamBuffer q;
+    hkQuaterniond_setAxisAngle_double(&q);
+    return hkRotationd_set(arg, &q);
 }
 }   // namespace ns_hkRotationd_setAxisAngle_double
 
@@ -75,12 +75,12 @@ struct __declspec(align(32)) hkQuadDouble64
 };
 
 
-unsigned int hkVector4d_allEqual_3(const hkQuadDouble64* self, const hkQuadDouble64* other,
+unsigned int hkVector4d_allEqual_3(const hkQuadDouble64* self, const hkQuadDouble64* v,
                            const hkSimdDouble64* epsilon)
 {
     hkQuadDouble64 diff;
-    diff.m_real[1] = _mm_sub_pd(self->m_real[1], other->m_real[1]);
-    diff.m_real[0] = _mm_sub_pd(self->m_real[0], other->m_real[0]);
+    diff.m_real[1] = _mm_sub_pd(self->m_real[1], v->m_real[1]);
+    diff.m_real[0] = _mm_sub_pd(self->m_real[0], v->m_real[0]);
 
     __m128d hi = _mm_castsi128_pd(_mm_srli_epi64(_mm_slli_epi64(_mm_castpd_si128(diff.m_real[1]), 1), 1));
     __m128d lo = _mm_castsi128_pd(_mm_srli_epi64(_mm_slli_epi64(_mm_castpd_si128(diff.m_real[0]), 1), 1));

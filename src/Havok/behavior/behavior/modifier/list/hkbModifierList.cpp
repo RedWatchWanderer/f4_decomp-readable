@@ -219,12 +219,12 @@ struct hkbModifierList {
 
 void hkbModifierUtils_modify(void* target, void* item, void* arg, float zero);
 
-void hkbModifierList_modify(hkbModifierList* container, void* target, void* arg)
+void hkbModifierList_modify(hkbModifierList* container, void* context, void* inOut)
 {
     int count = container->m_modifiers_m_size;
     for (int i = 0; i < count; ++i) {
         void* item = container->m_modifiers_m_data[i];
-        hkbModifierUtils_modify(target, item, arg, 0.0f);
+        hkbModifierUtils_modify(context, item, inOut, 0.0f);
     }
 }
 }   // namespace ns_hkbModifierList_modify
@@ -252,11 +252,11 @@ struct hkbModifierList {
 };
 void hkbModifierUtils_modify(void*,void*,void*,float);
 
-void hkbModifierList_predictiveModify(hkbModifierList* container, void* target, void* arg, float value)
+void hkbModifierList_predictiveModify(hkbModifierList* container, void* context, void* inOut, float timeOffset)
 {
     int64_t count = container->m_modifiers_m_size;
     for (int64_t i = 0; i < count; ++i) {
-        hkbModifierUtils_modify(target, (void*)(container->m_modifiers_m_data[i]), arg, value);
+        hkbModifierUtils_modify(context, (void*)(container->m_modifiers_m_data[i]), inOut, timeOffset);
     }
 }
 }   // namespace ns_hkbModifierList_predictiveModify
@@ -419,7 +419,7 @@ Object* hkbBehaviorGraph_getNodeClone(hkbBehaviorGraph* context, void* element);
 void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 
-void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, void* third)
+void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, void* syncInfo)
 {
     int count = self->m_modifiers_m_size;
     for (int index = 0; index < count; ++index)
@@ -439,7 +439,7 @@ void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, voi
 
         hkbBehaviorGraph* checkContext = arg2->m_rootBehavior ? arg2->m_rootBehavior : arg2->inner->m_behaviorGraph;
         if (checkContext->flag1ae == 0 || object->unk68(arg2->inner, &local))
-            object->unkc8(arg2, third);
+            object->unkc8(arg2, syncInfo);
 
         hkStringPtr_dtor((void*)&local);
     }
@@ -547,11 +547,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbModifier(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbModifier(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbModifier
@@ -594,10 +594,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbModifierList_operator_new(unsigned long long value)
+void hkbModifierList_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbModifierList_operator_new
 
@@ -696,14 +696,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -804,21 +804,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
@@ -879,11 +879,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

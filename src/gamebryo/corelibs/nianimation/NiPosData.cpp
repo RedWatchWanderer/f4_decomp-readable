@@ -55,18 +55,18 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 
 void NiPosData_LoadBinary(NiPosData* self, NiStream& stream)
 {
-    int type;
-    uint32_t count;
+    int ePosType;
+    uint32_t uiNumKeys;
 
     NiObject_LoadBinary(self, &stream);
-    ReadBytes(&stream, &count, 4);
-    if (count > 0) {
-        ReadBytes(&stream, &type, 4);
-        self->unk24 = (&NiAnimationKey_ms_keysizes_6)[type];
-        MakeFunc make = reinterpret_cast<MakeFunc*>(&NiAnimationKey_ms_loaders_6)[type];
-        void* data = make(&stream, count);
-        reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[type](data, count, self->unk24);
-        NiPosData_ReplaceAnim(self, data, count, type);
+    ReadBytes(&stream, &uiNumKeys, 4);
+    if (uiNumKeys > 0) {
+        ReadBytes(&stream, &ePosType, 4);
+        self->unk24 = (&NiAnimationKey_ms_keysizes_6)[ePosType];
+        MakeFunc make = reinterpret_cast<MakeFunc*>(&NiAnimationKey_ms_loaders_6)[ePosType];
+        void* data = make(&stream, uiNumKeys);
+        reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[ePosType](data, uiNumKeys, self->unk24);
+        NiPosData_ReplaceAnim(self, data, uiNumKeys, ePosType);
     }
 }
 }   // namespace ns_NiPosData_LoadBinary
@@ -185,17 +185,17 @@ inline NiPosDataKey* GetKeyAt(char* keys, unsigned int index, uint8_t keySize)
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiPosData) and RTTI. Equal when the base part,
 // the key count, key type and key size agree and every key compares equal with the type's function.
-bool IsEqual(NiPosDataView* data, NiPosDataView* other)
+bool IsEqual(NiPosDataView* data, NiPosDataView* pkObject)
 {
-    if (!NiObject_IsEqual(data, other)) {
+    if (!NiObject_IsEqual(data, pkObject)) {
         return false;
     }
-    if (data->numKeys != other->numKeys || data->keyType != other->keyType || data->keySize != other->keySize) {
+    if (data->numKeys != pkObject->numKeys || data->keyType != pkObject->keyType || data->keySize != pkObject->keySize) {
         return false;
     }
     NiPosDataKeyEqual equal = NiAnimationKey_ms_equals_6[data->keyType];
     for (unsigned int i = 0; i < data->numKeys; ++i) {
-        if (!equal(*GetKeyAt(data->keys, i, data->keySize), *GetKeyAt(other->keys, i, data->keySize))) {
+        if (!equal(*GetKeyAt(data->keys, i, data->keySize), *GetKeyAt(pkObject->keys, i, data->keySize))) {
             return false;
         }
     }
@@ -426,14 +426,14 @@ void NiObject_CreateDeepCopy(NiPosData*, Object**, float, void*);
 void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*&, unsigned int&);
 void NiPosData_ReplaceAnim(Object4*, void*, unsigned int, int);
 
-void NiPosData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
+void NiPosData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
 {
-    Object* tmp;
-    unsigned int tmp2;
-    void* tmp3;
-    (&tmp)[0] = 0;
-    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
-    Object4* value8 = (Object4*)tmp;
+    Object* spDeepCopy;
+    unsigned int uiNewNumKeys;
+    void* pkNewKeys;
+    (&spDeepCopy)[0] = 0;
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    Object4* value8 = (Object4*)spDeepCopy;
     if (value8 != 0)
     {
         _InterlockedIncrement((long*)&value8->m8);
@@ -443,10 +443,10 @@ void NiPosData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
         int value2 = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
-        (&tmp3)[0] = 0;
-        (&tmp2)[0] = 0;
-        NiAnimationKey_CopySequence(1, value4, value3, value2, apArg2, apArg3, tmp3, tmp2);
-        NiPosData_ReplaceAnim(value8, tmp3, tmp2, m_eType);
+        (&pkNewKeys)[0] = 0;
+        (&uiNewNumKeys)[0] = 0;
+        NiAnimationKey_CopySequence(1, value4, value3, value2, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys);
+        NiPosData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m0 != (void*)value8)
     {
@@ -474,7 +474,7 @@ void NiPosData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
             value8->vf1();
         }
     }
-    Object* value12 = tmp;
+    Object* value12 = spDeepCopy;
     if (value12 != 0)
     {
         if (_InterlockedDecrement((long*)&value12->m8) == 0)

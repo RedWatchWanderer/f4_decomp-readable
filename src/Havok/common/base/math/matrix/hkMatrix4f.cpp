@@ -64,12 +64,12 @@ struct hkMatrix4f
     void set4x4ColumnMajor(const float *source);
 };
 
-void hkMatrix4f::set4x4ColumnMajor(const float *source)
+void hkMatrix4f::set4x4ColumnMajor(const float *p)
 {
-    m_col0.value = _mm_load_ps(source);
-    m_col1.value = _mm_load_ps(source + 4);
-    m_col2.value = _mm_load_ps(source + 8);
-    m_col3.value = _mm_load_ps(source + 12);
+    m_col0.value = _mm_load_ps(p);
+    m_col1.value = _mm_load_ps(p + 4);
+    m_col2.value = _mm_load_ps(p + 8);
+    m_col3.value = _mm_load_ps(p + 12);
 }
 }   // namespace ns_hkMatrix4f_set4x4ColumnMajor_float
 

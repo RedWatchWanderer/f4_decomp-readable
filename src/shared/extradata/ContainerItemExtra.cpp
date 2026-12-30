@@ -159,18 +159,18 @@ struct TESForm {
     struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
     void SetOwnerNPC(TESNPC* value);
 };
-void ContainerItemExtra::SetOwnerNPC(TESNPC* value)
+void ContainerItemExtra::SetOwnerNPC(TESNPC* apNPC)
 {
     TESForm* old = unk00;
     if (old) {
         if (old->type == 0x2d)
-            unk00 = (TESForm*)value;
+            unk00 = (TESForm*)apNPC;
         else {
             unk08 = nullptr;
-            unk00 = (TESForm*)value;
+            unk00 = (TESForm*)apNPC;
         }
     } else {
-        unk00 = (TESForm*)value;
+        unk00 = (TESForm*)apNPC;
     }
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerNPC
@@ -229,10 +229,10 @@ struct ObjInt {
     TESForm* unk00;
     int value08;
 };
-void ContainerItemExtra::SetOwnerGlobal(TESGlobal* value)
+void ContainerItemExtra::SetOwnerGlobal(TESGlobal* apGlobal)
 {
     if (pOwnerForm && pOwnerForm->type == 0x2d)
-        pOwnerGlobal = value;
+        pOwnerGlobal = apGlobal;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerGlobal
 
@@ -278,18 +278,18 @@ struct TESForm {
     struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
     void SetOwnerFaction(TESFaction* value);
 };
-void ContainerItemExtra::SetOwnerFaction(TESFaction* value)
+void ContainerItemExtra::SetOwnerFaction(TESFaction* apFaction)
 {
     TESForm* old = unk00;
     if (old) {
         if (old->type == 0xe)
-            unk00 = (TESForm*)value;
+            unk00 = (TESForm*)apFaction;
         else {
             unk08 = nullptr;
-            unk00 = (TESForm*)value;
+            unk00 = (TESForm*)apFaction;
         }
     } else {
-        unk00 = (TESForm*)value;
+        unk00 = (TESForm*)apFaction;
     }
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFaction
@@ -345,10 +345,10 @@ struct ContainerItemExtra {
     int iOwnerRank;
     void SetOwnerFactionRank(int value);
 };
-void ContainerItemExtra::SetOwnerFactionRank(int value)
+void ContainerItemExtra::SetOwnerFactionRank(int aiRank)
 {
     if (pOwnerForm && pOwnerForm->type == 0xe)
-        iOwnerRank = value;
+        iOwnerRank = aiRank;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFactionRank
 
@@ -376,10 +376,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ContainerItemExtra_lambda_4f3eb622_operator_call(const uint32_t& key, void* const& item)
+bool ContainerItemExtra_lambda_4f3eb622_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -401,9 +401,9 @@ namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ContainerItemExtra_lambda_67506569_helper_func_cdecl(void** handle)
+bool ContainerItemExtra_lambda_67506569_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl
@@ -464,14 +464,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ExtraDataList* resource)
+void ReleaseReferencedResourceStorage(ExtraDataList* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        ExtraDataList_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        ExtraDataList_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_ContainerItemExtra

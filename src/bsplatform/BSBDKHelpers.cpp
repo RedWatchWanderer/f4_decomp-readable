@@ -56,9 +56,9 @@ uint8_t BSPlatform_ConvertBdk(int value)
 // @f4 0x14259be10
 namespace ns_BSPlatform_GetBDKPlatform {
 // Maps 0 to 3, 1 to 2 and 2 to 1; anything else gives 3.  src: reasoned name
-int ReverseThreeWayIndex(int value)
+int ReverseThreeWayIndex(int aePlatform)
 {
-    switch (value) {
+    switch (aePlatform) {
     case 0:
         return 3;
     case 1:
@@ -138,9 +138,9 @@ int32_t BSPlatform_GetBDKSortType(int32_t kind)
 // @f4 0x14259bf80
 namespace ns_BSPlatform_GetBDKSortOrder {
 // Is the value 0x10?
-int BSPlatform_GetBDKSortOrder(int a_value)
+int BSPlatform_GetBDKSortOrder(int aeSearchOrder)
 {
-	return a_value == 0x10;
+	return aeSearchOrder == 0x10;
 }
 }   // namespace ns_BSPlatform_GetBDKSortOrder
 
@@ -202,8 +202,8 @@ static void InitializeMapping(ResultMapping& dest, uint64_t code, uint32_t value
     dest.result = value;
 }
 
-uint32_t BSPlatform_GetBNetResult(uint64_t serviceCode) {
-    uint32_t resultValue;
+uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
+    uint32_t eresult;
     uint32_t initialized = S1_BSBDKHelpers;
     if (!(initialized & 1)) {
         S1_BSBDKHelpers = initialized |= 1;
@@ -360,9 +360,9 @@ uint32_t BSPlatform_GetBNetResult(uint64_t serviceCode) {
         std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers[149], &entry, 0);
         uint64_t serviceValue;
         const auto constructMapping = [&](size_t index, uint64_t code, uint32_t result) {
-            resultValue = result;
+            eresult = result;
             serviceValue = code;
-            std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers[index], std_make_pair_bnet_BNetError_BSPlatform_BNetResult(&entry, serviceValue, resultValue), 0);
+            std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers[index], std_make_pair_bnet_BNetError_BSPlatform_BNetResult(&entry, serviceValue, eresult), 0);
         };
         constructMapping(150, 0x000700000000004cull, 241);
         constructMapping(151, 0x000700000000004dull, 242);
@@ -544,9 +544,9 @@ uint32_t BSPlatform_GetBNetResult(uint64_t serviceCode) {
             BSTHashMapBase_SetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &entry.serviceCode, &entry.result);
         }
     }
-    resultValue = 4;
-    BSTHashMapBase_GetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &serviceCode, &resultValue);
-    return resultValue;
+    eresult = 4;
+    BSTHashMapBase_GetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &aeErrorCode, &eresult);
+    return eresult;
 }
 }   // namespace ns_BSPlatform_GetBNetResult
 
@@ -662,7 +662,7 @@ static const char* FindName(NameTable* table, const uint32_t& code, const char* 
     return fallback;
 }
 
-const char* BSPlatform_GetBNetResultString(uint32_t resultCode) {
+const char* BSPlatform_GetBNetResultString(uint32_t aeResult) {
     uint32_t initialized = S2_BSBDKHelpers;
     if (!(initialized & 1)) {
         S2_BSBDKHelpers = initialized |= 1;
@@ -824,10 +824,10 @@ const char* BSPlatform_GetBNetResultString(uint32_t resultCode) {
         SetName(arrayBNetResultMapping_BSBDKHelpers_2[155], 157, "BNET_USL_PARAMETER_INVALID_OR_MISSING");
         ResultName entry = {158, "BNET_USL_PROFANITY_OR_INVALID_HEADER_OR_PARAMETER"};
         std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_2[156], &entry, 0);
-        uint32_t code;
+        uint32_t ptext;
         const auto addName = [&](size_t index, uint32_t value, const char* text, NameConstructor construct) {
-            code = value;
-            std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_2[index], construct(&entry, code, text), 0);
+            ptext = value;
+            std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_2[index], construct(&entry, ptext, text), 0);
         };
         addName(157, 159, "BNET_USL_INVALID_INPUT_RECEIVED", std_make_pair_BSPlatform_BNetResult_char_32);
         addName(158, 160, "BNET_USL_SYNTAX_ERROR_IN_JSON", std_make_pair_BSPlatform_BNetResult_char_30);
@@ -1009,7 +1009,7 @@ const char* BSPlatform_GetBNetResultString(uint32_t resultCode) {
             BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_2, &entry.code, &entry.name);
         }
     }
-    return FindName(&mapBNetResultMapping_BSBDKHelpers_2, resultCode, "");
+    return FindName(&mapBNetResultMapping_BSBDKHelpers_2, aeResult, "");
 }
 }   // namespace ns_BSPlatform_GetBNetResultString
 
@@ -1081,7 +1081,7 @@ static const char* FindName(NameTable* table, const uint32_t& code, const char* 
     return fallback;
 }
 
-const char* BSPlatform_GetBNetResultUserMessage(uint32_t resultCode) {
+const char* BSPlatform_GetBNetResultUserMessage(uint32_t aeResult) {
     uint32_t initialized = S3_BSBDKHelpers;
     if (!(initialized & 1)) {
         S3_BSBDKHelpers = initialized |= 1;
@@ -1243,10 +1243,10 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t resultCode) {
         SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[155], 157, "Parameter Invalid or Missing");
         ResultName entry = {158, "Profanity or Invalid Header or Parameter"};
         std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[156], &entry, 0);
-        uint32_t code;
+        uint32_t ptext;
         const auto addName = [&](size_t index, uint32_t value, const char* text, NameConstructor construct) {
-            code = value;
-            std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[index], construct(&entry, code, text), 0);
+            ptext = value;
+            std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[index], construct(&entry, ptext, text), 0);
         };
         addName(157, 159, "Invalid Input Received", std_make_pair_BSPlatform_BNetResult_char_23);
         addName(158, 160, "Syntax Error in JSON", std_make_pair_BSPlatform_BNetResult_char_21);
@@ -1428,7 +1428,7 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t resultCode) {
             BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, &entry.code, &entry.name);
         }
     }
-    return FindName(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, resultCode, "");
+    return FindName(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, aeResult, "");
 }
 }   // namespace ns_BSPlatform_GetBNetResultUserMessage
 
@@ -1444,10 +1444,10 @@ struct PointerAndValue
 };
 
 // Copies the other record into this one; returns this.
-PointerAndValue* PointerAndValue::std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const PointerAndValue& a_other)
+PointerAndValue* PointerAndValue::std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const PointerAndValue& _Right)
 {
-	m_pointer = a_other.m_pointer;
-	m_value = a_other.m_value;
+	m_pointer = _Right.m_pointer;
+	m_value = _Right.m_value;
 	return this;
 }
 }   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers
@@ -1472,11 +1472,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_5(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1493,11 +1493,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_8(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1514,11 +1514,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_9(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1535,11 +1535,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_10(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1556,11 +1556,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_16(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1577,11 +1577,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_17(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1598,11 +1598,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_18(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1619,11 +1619,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_19(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1640,11 +1640,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_20(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1661,11 +1661,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_21(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1682,11 +1682,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_22(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1703,11 +1703,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_23(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1715,10 +1715,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_23(CountedCell25a4* se
 
 // @f4 0x1425a5040
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_24 {
-void *std_pair_BSPlatform_BNetResult_char_ctor_24(void *object, const uint32_t *source, uint64_t second) {
-  uint32_t value = *source;
+void *std_pair_BSPlatform_BNetResult_char_ctor_24(void *object, const uint32_t *_Val1, uint64_t _Val2) {
+  uint32_t value = *_Val1;
   char *bytes = static_cast<char *>(object);
-  *reinterpret_cast<uint64_t *>(bytes + 8) = second;
+  *reinterpret_cast<uint64_t *>(bytes + 8) = _Val2;
   *reinterpret_cast<uint32_t *>(object) = value;
   return object;
 }
@@ -1735,11 +1735,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_25(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1756,11 +1756,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_26(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1777,11 +1777,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_27(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1798,11 +1798,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_28(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1819,11 +1819,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_29(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1840,11 +1840,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_30(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1861,11 +1861,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_31(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1882,11 +1882,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_32(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1903,11 +1903,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_33(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1924,11 +1924,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_34(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1945,11 +1945,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_35(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1966,11 +1966,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_36(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -1987,11 +1987,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_37(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2008,11 +2008,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_38(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2029,11 +2029,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_39(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2050,11 +2050,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_40(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2071,11 +2071,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_41(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2092,11 +2092,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_42(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2113,11 +2113,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_43(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2134,11 +2134,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_44(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2155,11 +2155,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_45(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2176,11 +2176,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_46(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2197,11 +2197,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_47(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2218,11 +2218,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_48(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2239,11 +2239,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_49(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2260,11 +2260,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_50(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2281,11 +2281,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_51(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2302,11 +2302,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_52(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2323,11 +2323,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_54(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2344,11 +2344,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_55(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2365,11 +2365,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_56(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2386,11 +2386,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_57(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2407,11 +2407,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_60(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2428,11 +2428,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_61(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2449,11 +2449,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_62(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2470,11 +2470,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_65(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2491,11 +2491,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_11(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2512,11 +2512,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_12(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2533,11 +2533,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_13(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2554,11 +2554,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_14(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2575,11 +2575,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_15(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -2597,10 +2597,10 @@ struct ValueAndPointer
 };
 
 // Copies the other record into this one; returns this.
-ValueAndPointer* ValueAndPointer::std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const ValueAndPointer& a_other)
+ValueAndPointer* ValueAndPointer::std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const ValueAndPointer& _Right)
 {
-	m_value = a_other.m_value;
-	m_pointer = a_other.m_pointer;
+	m_value = _Right.m_value;
+	m_pointer = _Right.m_pointer;
 	return this;
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers
@@ -2638,10 +2638,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_2(Handle* handle, uint32_t id, int flags);
 
 // The handle for the id.
-uint32_t BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers(const uint32_t* id, int flags)
+uint32_t BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers(const uint32_t* aData, int aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_2(&handle, *id, flags);
+    BSCRC32_GenerateCRC_2(&handle, *aData, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers
@@ -2650,11 +2650,11 @@ uint32_t BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers(const uint32_t* id, int 
 namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType(int* apThis, int aiValue, void* apUnused)
+int BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType(int* aData, int aInitialValue, void* apUnused)
 {
-	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apThis, aiValue);
-	return iResult;
+	int uiCRC;
+	BSCRC32_GenerateCRC_2(&uiCRC, *aData, aInitialValue);
+	return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType
 
@@ -2676,17 +2676,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -2697,7 +2697,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSB
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
@@ -2718,14 +2718,14 @@ struct Table {
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(Table* table, TableEntry* entries, uint32_t hash, void** key, uint32_t* result)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
 {
     TableEntry* found = 0;
-    if (entries) {
-        TableEntry* node = &entries[(table->size - 1) & hash];
+    if (apTable) {
+        TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
         if (node && node->next) {
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -2735,7 +2735,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
     }
     bool hit = found != 0;
     if (hit) {
-        *result = found->value;
+        *aValue = found->value;
     }
     return hit;
 }
@@ -2745,7 +2745,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
 namespace ns_BSTScatterTableBase_KillTable_bnet {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_bnet(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_bnet(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x3018);
@@ -2754,12 +2754,12 @@ void BSTScatterTableBase_KillTable_bnet(void* self, VisitFn fn, bool resetCount)
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0x3018) = nullptr;
         }
@@ -2825,19 +2825,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1425a5570
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -2850,7 +2850,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2858,7 +2858,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2895,19 +2895,19 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -2921,7 +2921,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2929,7 +2929,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2955,19 +2955,19 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
     while (result == 0)
     {
         BSTScatterTableBase_Rehash_bnet(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
     }
     return result;
 }
@@ -2988,19 +2988,19 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)item, 0);
+    BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
     while (result == 0)
     {
         BSTScatterTableBase_Rehash_BSPlatform_324(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
     }
     return result;
 }
@@ -3015,9 +3015,9 @@ struct PointerAndValue : public std::pair<void*, unsigned int>
 };
 
 // Sets both members from the arguments; returns this.
-PointerAndValue* PointerAndValue::std_make_pair_bnet_BNetError_BSPlatform_BNetResult(void* const& a_pointer, const unsigned int& a_value)
+PointerAndValue* PointerAndValue::std_make_pair_bnet_BNetError_BSPlatform_BNetResult(void* const& _Val1, const unsigned int& _Val2)
 {
-	std::pair<void*, unsigned int>::operator=(std::pair<void*, unsigned int>(a_pointer, a_value));
+	std::pair<void*, unsigned int>::operator=(std::pair<void*, unsigned int>(_Val1, _Val2));
 	return this;
 }
 }   // namespace ns_std_make_pair_bnet_BNetError_BSPlatform_BNetResult
@@ -3033,11 +3033,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_5(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3054,11 +3054,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_8(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3075,11 +3075,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_9(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3096,11 +3096,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_10(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3117,11 +3117,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_16(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3138,11 +3138,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_17(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3159,11 +3159,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_18(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3180,11 +3180,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_19(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3201,11 +3201,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_20(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3222,11 +3222,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_21(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3243,11 +3243,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_22(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3264,11 +3264,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_23(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3285,11 +3285,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_24(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3306,11 +3306,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_25(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3327,11 +3327,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_26(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3348,11 +3348,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_27(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3369,11 +3369,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_28(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3391,10 +3391,10 @@ struct IDPointerPair
     void* pointer;
 };
 
-IDPointerPair* IDPointerPair::std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& a_id, void* a_pointer)
+IDPointerPair* IDPointerPair::std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& _Val1, void* _Val2)
 {
-    unsigned int id = a_id;
-    pointer = a_pointer;
+    unsigned int id = _Val1;
+    pointer = _Val2;
     this->id = id;
     return this;
 }
@@ -3411,11 +3411,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_30(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3432,11 +3432,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_31(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3453,11 +3453,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_32(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3474,11 +3474,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_33(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3495,11 +3495,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_34(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3516,11 +3516,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_35(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3537,11 +3537,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_36(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3558,11 +3558,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_37(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3579,11 +3579,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_38(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3600,11 +3600,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_39(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3621,11 +3621,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_40(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3642,11 +3642,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_41(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3663,11 +3663,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_42(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3684,11 +3684,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_43(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3705,11 +3705,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_44(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3726,11 +3726,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_45(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3747,11 +3747,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_46(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3768,11 +3768,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_47(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3789,11 +3789,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_48(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3810,11 +3810,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_49(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3831,11 +3831,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_50(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3852,11 +3852,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_51(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3873,11 +3873,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_52(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3894,11 +3894,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_54(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3915,11 +3915,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_55(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3936,11 +3936,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_56(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3957,11 +3957,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_57(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3978,11 +3978,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_60(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -3999,11 +3999,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_61(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4020,11 +4020,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_62(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4041,11 +4041,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_65(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4062,11 +4062,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_11(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4083,11 +4083,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_12(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4104,11 +4104,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_13(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4125,11 +4125,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_14(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4146,11 +4146,11 @@ struct CountedCell25a4 {
 
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_15(CountedCell25a4* self,
-                               const CountedCell25a4* source,
-                               void* link)
+                               const CountedCell25a4* _Val1,
+                               void* _Val2)
 {
-    unsigned int incoming = source->count;
-    self->link = link;
+    unsigned int incoming = _Val1->count;
+    self->link = _Val2;
     self->count = incoming;
     return self;
 }
@@ -4354,10 +4354,10 @@ void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
 
 // @f4 0x1425a6190
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet {
-extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* src, uint32_t* val)
+extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* aKey, uint32_t* aValue)
 {
-    *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(src);
-    *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *val;
+    *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(aKey);
+    *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *aValue;
 
     return dest;
 }
@@ -4395,11 +4395,11 @@ struct Arg3
 	unsigned int u0;
 };
 
-Object* BSTScatterTableEntry_ctor_bnet(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3)
+Object* BSTScatterTableEntry_ctor_bnet(Object* apThis, unsigned __int64 apNext, Arg2* aKey, Arg3* aValue)
 {
-	apThis->u0 = apArg2->u0;
-	unsigned int v0 = apArg3->u0;
-	apThis->u10 = auiArg1;
+	apThis->u0 = aKey->u0;
+	unsigned int v0 = aValue->u0;
+	apThis->u10 = apNext;
 	apThis->u8 = v0;
 	return apThis;
 }
@@ -4852,12 +4852,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -4889,12 +4889,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -4941,12 +4941,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint64_t& key, uint32_t& value)
+bool ScatterTableGet(Table* table, const uint64_t& aKey, uint32_t& aValue)
 {
-    Entry* entry = table->find(key);
+    Entry* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        value = entry->value;
+        aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_bnet
@@ -4987,10 +4987,10 @@ static inline bool StoreValue(ScatterEntry* entry, void** out)
 }
 
 // Looks the key up in the scatter table.  src: reasoned name
-bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* key, void** out)
+bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* aKey, void** aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     ScatterEntry* found = NULL;
     ScatterEntry* slot = self->m_pSlots;
@@ -4998,7 +4998,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* 
         size_t index = (size_t)(self->m_count - 1) & (size_t)hash;
         slot = &slot[index];
         if (slot != NULL && slot->m_pNext != NULL) {
-            uint32_t wanted = *key;
+            uint32_t wanted = *aKey;
             do {
                 if (slot->m_key == wanted) {
                     found = slot;
@@ -5008,7 +5008,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* 
             } while (slot != NULL && slot != self->m_pEnd);
         }
     }
-    return StoreValue(found, out);
+    return StoreValue(found, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_324
 
@@ -5028,15 +5028,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -5093,10 +5093,10 @@ namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash
@@ -5105,10 +5105,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash(void* unused, cons
 namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash {
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash(void* self, const uint32_t* key)
+uint32_t BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash(void* self, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash
@@ -5373,13 +5373,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(ScatterTable* table,
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -5389,7 +5389,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -5398,7 +5398,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -5424,13 +5424,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterTab
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -5440,7 +5440,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSB
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -5449,7 +5449,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSB
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -5484,12 +5484,12 @@ struct PointerScatterTable {
 };
 
 // Inserts key/value, growing the table until the insert succeeds.
-void PointerScatterTable::BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& key, const uint64_t& value) {
+void PointerScatterTable::BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& aKey, const uint64_t& aValue) {
     uint32_t crc;
-    BSCRC32_GenerateCRC_uint64(crc, key, 0);
+    BSCRC32_GenerateCRC_uint64(crc, aKey, 0);
     uint32_t hash = crc;
-    InsertHint hint;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(entries, hash, key, value, hint))
+    InsertHint functor;
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(entries, hash, aKey, aValue, functor))
         BSTScatterTableBase_Rehash_bnet();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2

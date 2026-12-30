@@ -217,17 +217,17 @@ protected:
 
 // src: PC_PDB_2019 0x14200b060
 void BSLookAtModifierUtils::DrawDebugBoneAxis(const hkQsTransformf &arCharacterWorldFromModelC, const hkQsTransformf &arBoneTransMSC, const hkVector4f &arBoneAxisLSC, int aiColor) {
-    hkVector4f bonePos;
-    bonePos._setRotatedDir(arCharacterWorldFromModelC.m_rotation, arBoneTransMSC.m_translation);
-    bonePos.add(arCharacterWorldFromModelC.m_translation);
-    hkVector4f axis;
-    axis.setRotatedDir(arBoneTransMSC.m_rotation, arBoneAxisLSC);
-    axis.setRotatedDir(arCharacterWorldFromModelC.m_rotation, axis);
-    hkVector4f end;
-    end.setAddMul(bonePos, axis, hkSimdFloat32(100.0f));
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePos, end, aiColor, 0, hkDebugDisplayProcess_m_tag);
-    axis.mul(hkSimdFloat32(10.0f));
-    hkSingleton_hkDebugDisplay_s_instance->displayArrow(end, axis, aiColor, 0, hkDebugDisplayProcess_m_tag);
+    hkVector4f bonePosWS;
+    bonePosWS._setRotatedDir(arCharacterWorldFromModelC.m_rotation, arBoneTransMSC.m_translation);
+    bonePosWS.add(arCharacterWorldFromModelC.m_translation);
+    hkVector4f boneAxisMS;
+    boneAxisMS.setRotatedDir(arBoneTransMSC.m_rotation, arBoneAxisLSC);
+    boneAxisMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, boneAxisMS);
+    hkVector4f boneAxisEndPosWS;
+    boneAxisEndPosWS.setAddMul(bonePosWS, boneAxisMS, hkSimdFloat32(100.0f));
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, boneAxisEndPosWS, aiColor, 0, hkDebugDisplayProcess_m_tag);
+    boneAxisMS.mul(hkSimdFloat32(10.0f));
+    hkSingleton_hkDebugDisplay_s_instance->displayArrow(boneAxisEndPosWS, boneAxisMS, aiColor, 0, hkDebugDisplayProcess_m_tag);
 }
 }   // namespace ns_BSLookAtModifierUtils_DrawDebugBoneAxis
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -710,30 +710,30 @@ static __forceinline float acosApprox(float r)
     return _mm_cvtss_f32(_mm_sub_ps(hkMath_hkSse_piOver2, zz));
 }
 
-void GetTargetAngles(Object* apArg1, void* apArg2, void* apArg3, Object2* apArg4, TargetAngles* apArg5)
+void GetTargetAngles(Object* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, Object2* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
 {
     __m128 sourceBoneFwdMS;
     __m128 sourceBoneUpMS;
     __m128 sourceBoneSideMS;
 
-    BSLookAtModifierBoneData_GetFwdAxisMS(apArg2, apArg3, &sourceBoneFwdMS);
-    if (apArg1->m290 != 0)
+    BSLookAtModifierBoneData_GetFwdAxisMS(arSourceBoneC, arSourceBoneMS, &sourceBoneFwdMS);
+    if (arModifierC->m290 != 0)
     {
-        BSLookAtModifierBoneData_GetUpAxisMS(apArg2, apArg3, &sourceBoneUpMS);
-        BSLookAtModifierBoneData_GetSideAxisMS(apArg2, apArg3, &sourceBoneSideMS);
-        float first = GetFwdPlaneAngleToTarget_hkVector4f(&sourceBoneFwdMS, &sourceBoneUpMS, &sourceBoneSideMS, apArg4);
-        apArg5->m0 = first;
-        apArg5->m4 = GetVerticalPlaneAngleToTarget_hkVector4f(&sourceBoneUpMS, apArg4);
+        BSLookAtModifierBoneData_GetUpAxisMS(arSourceBoneC, arSourceBoneMS, &sourceBoneUpMS);
+        BSLookAtModifierBoneData_GetSideAxisMS(arSourceBoneC, arSourceBoneMS, &sourceBoneSideMS);
+        float first = GetFwdPlaneAngleToTarget_hkVector4f(&sourceBoneFwdMS, &sourceBoneUpMS, &sourceBoneSideMS, arVecToTargetMSC);
+        arTargetAnglesTotal->m0 = first;
+        arTargetAnglesTotal->m4 = GetVerticalPlaneAngleToTarget_hkVector4f(&sourceBoneUpMS, arVecToTargetMSC);
     }
     else
     {
-        __m128 vec = _mm_load_ps((const float*)apArg4);
+        __m128 vec = _mm_load_ps((const float*)arVecToTargetMSC);
         __m128 prod = _mm_mul_ps(vec, sourceBoneFwdMS);
         __m128 x = _mm_shuffle_ps(prod, prod, 0x00);
         __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
         __m128 z = _mm_shuffle_ps(prod, prod, 0xaa);
         __m128 sum = _mm_add_ps(_mm_add_ps(y, x), z);
-        apArg5->m0 = acosApprox(_mm_cvtss_f32(sum));
+        arTargetAnglesTotal->m0 = acosApprox(_mm_cvtss_f32(sum));
     }
 }
 }   // namespace ns_GetTargetAngles

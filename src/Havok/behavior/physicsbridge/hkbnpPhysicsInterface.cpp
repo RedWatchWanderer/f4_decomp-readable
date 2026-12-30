@@ -103,7 +103,7 @@ extern unsigned char hkbnpPhysicsInterface_vftable_hkReferencedObject[];
 extern unsigned char hkbnpPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 void hkbnpPhysicsInterface_init(void*, void*, void*, void*, void*);
 
-void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, hknpWorld* apArg2, hkTaskQueue* apArg3, hkThreadPool* apArg4, hkBlockStreamAllocator* apArg5)
+void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, hknpWorld* world, hkTaskQueue* taskQueue, hkThreadPool* threadPool, hkBlockStreamAllocator* stepLocalStreamAllocator)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbnpPhysicsInterface_vftable_hkReferencedObject;
@@ -129,7 +129,7 @@ void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, hknpWo
     apArg1->m90 = 0;
     apArg1->m98 = 0;
     apArg1->m9c = 0x80000000;
-    hkbnpPhysicsInterface_init(apArg1, apArg2, apArg3, apArg4, apArg5);
+    hkbnpPhysicsInterface_init(apArg1, world, taskQueue, threadPool, stepLocalStreamAllocator);
     return apArg1;
 }
 }   // namespace ns_hkbnpPhysicsInterface_ctor_hknpWorld
@@ -1720,12 +1720,12 @@ public:
 };
 
 // Subscribed to the signal that a body is destroyed: entries that still use the body forget it.
-void hkbnpPhysicsInterface::onBodyDestroyedSignal(hknpWorld*, hknpBodyId removedId)
+void hkbnpPhysicsInterface::onBodyDestroyedSignal(hknpWorld*, hknpBodyId bodyId)
 {
     for (int i = 0; i < m_numUsers; ++i)
     {
         BodyUser* user = m_users[i];
-        if (user->m_id == removedId)
+        if (user->m_id == bodyId)
             user->m_id.m_value = 0x7fffffff;
     }
 }
@@ -1757,12 +1757,12 @@ public:
 };
 
 // Subscribed to the signal that a constraint is destroyed: entries that still use the constraint forget it.
-void hkbnpPhysicsInterface::onConstraintDestroyedSignal(hknpWorld*, hknpConstraintId removedId)
+void hkbnpPhysicsInterface::onConstraintDestroyedSignal(hknpWorld*, hknpConstraintId constraintId)
 {
     for (int i = 0; i < m_numUsers; ++i)
     {
         ConstraintUser* user = m_users[i];
-        if (user->m_id == removedId)
+        if (user->m_id == constraintId)
             user->m_id.m_value = 0x7fffffff;
     }
 }
@@ -1816,12 +1816,12 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
         }
     }
     else {
-        uint8_t s228[32];
-        uint8_t s208 [512];
-        hkErrStream_ctor(s228,s208,0x200);
-        hkOstream_operator_shl_char_2(s228,"Could not find ragdoll data in root level container.");
-        hkError_messageWarning(0xabbae4d0,s208,"hkbnpPhysicsInterface.cpp",0x1a9);
-        hkErrStream_dtor(s228);
+        uint8_t ostr[32];
+        uint8_t assertBuf [512];
+        hkErrStream_ctor(ostr,assertBuf,0x200);
+        hkOstream_operator_shl_char_2(ostr,"Could not find ragdoll data in root level container.");
+        hkError_messageWarning(0xabbae4d0,assertBuf,"hkbnpPhysicsInterface.cpp",0x1a9);
+        hkErrStream_dtor(ostr);
     }
     return (hkbRagdollInterface *)((uint8_t *)0x0);
 }
@@ -1858,10 +1858,10 @@ static inline void* Acquire()
     return static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->unk58->unk08(0x18);
 }
 
-void* hkbnpPhysicsInterface_createRagdollController(const hkbnpPhysicsInterface* owner, const int8_t* selector, const hkbRagdollControllerInstanceSetup& source)
+void* hkbnpPhysicsInterface_createRagdollController(const hkbnpPhysicsInterface* owner, const int8_t* setup, const hkbRagdollControllerInstanceSetup& instanceSetup)
 {
-    int value = *selector;
-    void* item = source.m_ragdollInterface;
+    int value = *setup;
+    void* item = instanceSetup.m_ragdollInterface;
     switch (value)
     {
     case 2:
@@ -1898,9 +1898,9 @@ struct Object
 
 // src: PC_PDB_2019 names this hkbnpPhysicsInterface::castRay (the overload without a filter); that member name is
 // already bound to another overload's address in the shared map, so the placeholder stays
-void* hkbnpPhysicsInterface_castRay(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
+void* hkbnpPhysicsInterface_castRay(Object* apArg1, void* apArg2, void* fromWS, void* toWS, void* hitFractionOut, void* normalWSOut)
 {
-    apArg1->vf1(apArg2, apArg3, apArg4, 0, apArg5, apArg6);
+    apArg1->vf1(apArg2, fromWS, toWS, 0, hitFractionOut, normalWSOut);
     return apArg2;
 }
 }   // namespace ns_hkbnpPhysicsInterface_castRay
@@ -2171,26 +2171,26 @@ extern "C" void hkString_memSet(void*, int, int);
 extern float real_3f800000;
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
-void* hkbnpPhysicsInterface_isCollisionEnabled(Object* apArg1, Object6* apArg2, int apArg3, int apArg4)
+void* hkbnpPhysicsInterface_isCollisionEnabled(Object* apArg1, Object6* apArg2, int collisionFilterA, int collisionFilterB)
 {
-    StackObj68 tmp;
-    StackObj30 tmp2;
+    StackObj68 cA;
+    StackObj30 cB;
     if (apArg1->m18 != 0 && apArg1->m18->m150->m5e8 != 0)
     {
-        Object5* result = hknpSphereShape_createSphereShape(&g_vectorfConstants_2_m128_f32_0, real_3f800000, apArg3, apArg4);
-        tmp.m0 = 0xffff;
-        tmp.m4 = 0;
-        tmp.m8 = 0;
-        hkString_memSet(&tmp, 0, 0x38);
-        tmp.m30 = result;
-        tmp.m4 = apArg3;
-        tmp2.m0 = 0xffff;
-        tmp2.m4 = 0;
-        tmp2.m8 = 0;
-        hkString_memSet(&tmp2, 0, 0x38);
-        tmp2.m30 = result;
-        tmp2.m4 = apArg4;
-        unsigned char result4 = apArg1->m18->m150->m5e8->vf5(0, 0, &tmp, &tmp2);
+        Object5* result = hknpSphereShape_createSphereShape(&g_vectorfConstants_2_m128_f32_0, real_3f800000, collisionFilterA, collisionFilterB);
+        cA.m0 = 0xffff;
+        cA.m4 = 0;
+        cA.m8 = 0;
+        hkString_memSet(&cA, 0, 0x38);
+        cA.m30 = result;
+        cA.m4 = collisionFilterA;
+        cB.m0 = 0xffff;
+        cB.m4 = 0;
+        cB.m8 = 0;
+        hkString_memSet(&cB, 0, 0x38);
+        cB.m30 = result;
+        cB.m4 = collisionFilterB;
+        unsigned char result4 = apArg1->m18->m150->m5e8->vf5(0, 0, &cA, &cB);
         if (result != 0)
         {
             result->vf0(1);
@@ -2685,10 +2685,10 @@ struct Object2
 };
 
 
-void* hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl(hkbnpPhysicsInterface* apArg1, void* apArg2)
+void* hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl(hkbnpPhysicsInterface* apArg1, void* handle)
 {
     __int64 tmp;
-    return (apArg1->vf26(&tmp, apArg2, 0x1404))->m0;
+    return (apArg1->vf26(&tmp, handle, 0x1404))->m0;
 }
 }   // namespace ns_hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl
 
@@ -3860,13 +3860,13 @@ struct hkbnpPhysicsInterface
 
 void hknpWorld_destroyConstraints(hknpWorld* manager, uint32_t* index, int flag);
 
-void hkbnpPhysicsInterface_removeConstraintImpl(hkbnpPhysicsInterface* source, const Request* request)
+void hkbnpPhysicsInterface_removeConstraintImpl(hkbnpPhysicsInterface* source, const Request* handle)
 {
     hknpWorld* manager = source->manager;
     if (manager == 0)
         return;
 
-    uint32_t index = request->index;
+    uint32_t index = handle->index;
     if (index == 0x7fffffff)
         return;
 
@@ -3999,9 +3999,9 @@ void hkbnpPhysicsInterface::addEntity(hkReferencedObject* handle)
 {
     hknpWorld* world = m_world;
     if (world && handle) {
-        hknpBodyId bodyId = static_cast<hkbnpRigidBody*>(handle)->m_bodyId;
-        if (bodyId.isValid() && world->isBodyAdded(bodyId))
-            m_world->addBodies(&bodyId, 1, hknpWorld::ADD_ACTIVE, hknpWorld::AdditionFlags(hknpWorld::ADDITION_FLAGS_NONE));
+        hknpBodyId rbId = static_cast<hkbnpRigidBody*>(handle)->m_bodyId;
+        if (rbId.isValid() && world->isBodyAdded(rbId))
+            m_world->addBodies(&rbId, 1, hknpWorld::ADD_ACTIVE, hknpWorld::AdditionFlags(hknpWorld::ADDITION_FLAGS_NONE));
     }
 }
 }   // namespace ns_hkbnpPhysicsInterface_addEntity
@@ -4083,9 +4083,9 @@ void hkbnpPhysicsInterface::removeEntity(hkReferencedObject* handle)
 {
     hknpWorld* world = m_world;
     if (world && handle) {
-        hknpBodyId bodyId = static_cast<hkbnpRigidBody*>(handle)->m_bodyId;
-        if (bodyId.isValid() && world->isBodyAdded(bodyId))
-            m_world->removeBodies(&bodyId, 1, hknpActivationMode::ACTIVATE);
+        hknpBodyId rbId = static_cast<hkbnpRigidBody*>(handle)->m_bodyId;
+        if (rbId.isValid() && world->isBodyAdded(rbId))
+            m_world->removeBodies(&rbId, 1, hknpActivationMode::ACTIVATE);
     }
 }
 }   // namespace ns_hkbnpPhysicsInterface_removeEntity
@@ -4167,9 +4167,9 @@ void hkbnpPhysicsInterface::destroyEntity(hkReferencedObject* handle)
 {
     hknpWorld* world = m_world;
     if (world && handle) {
-        hknpBodyId bodyId = static_cast<hkbnpRigidBody*>(handle)->m_bodyId;
-        if (bodyId.isValid() && world->isBodyAdded(bodyId))
-            m_world->destroyBodies(&bodyId, 1, hknpActivationMode::ACTIVATE);
+        hknpBodyId rbId = static_cast<hkbnpRigidBody*>(handle)->m_bodyId;
+        if (rbId.isValid() && world->isBodyAdded(rbId))
+            m_world->destroyBodies(&rbId, 1, hknpActivationMode::ACTIVATE);
     }
 }
 }   // namespace ns_hkbnpPhysicsInterface_destroyEntity
@@ -4288,14 +4288,14 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal2_Slot_vftable_hkHandle[];
 
-Object* hkSignal2_Slot_ctor_hkHandle(Object* apArg1, void* apArg2, void* apArg3)
+Object* hkSignal2_Slot_ctor_hkHandle(Object* apArg1, void* _slots, void* object)
 {
     apArg1->m0 = hkSlot_vftable;
-    uintptr_t value = *(uintptr_t*)apArg2;
+    uintptr_t value = *(uintptr_t*)_slots;
     (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
-    apArg1->m10 = apArg3;
-    uintptr_t low = *(uint32_t*)apArg2 & 3;
-    *(uintptr_t*)apArg2 = low | (uintptr_t)apArg1;
+    apArg1->m10 = object;
+    uintptr_t low = *(uint32_t*)_slots & 3;
+    *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
     apArg1->m0 = hkSignal2_Slot_vftable_hkHandle;
     return apArg1;
 }
@@ -4315,14 +4315,14 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal2_Slot_vftable_hknpBodyId[];
 
-Object* hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface(Object* apArg1, void* apArg2, void* apArg3)
+Object* hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface(Object* apArg1, void* _slots, void* object)
 {
     apArg1->m0 = hkSlot_vftable;
-    uintptr_t value = *(uintptr_t*)apArg2;
+    uintptr_t value = *(uintptr_t*)_slots;
     (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
-    apArg1->m10 = apArg3;
-    uintptr_t low = *(uint32_t*)apArg2 & 3;
-    *(uintptr_t*)apArg2 = low | (uintptr_t)apArg1;
+    apArg1->m10 = object;
+    uintptr_t low = *(uint32_t*)_slots & 3;
+    *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
     apArg1->m0 = hkSignal2_Slot_vftable_hknpBodyId;
     return apArg1;
 }
@@ -4342,14 +4342,14 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal3_Slot_vftable[];
 
-Object* hkSignal3_Slot_ctor(Object* apArg1, void* apArg2, void* apArg3)
+Object* hkSignal3_Slot_ctor(Object* apArg1, void* _slots, void* object)
 {
     apArg1->m0 = hkSlot_vftable;
-    uintptr_t value = *(uintptr_t*)apArg2;
+    uintptr_t value = *(uintptr_t*)_slots;
     (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
-    apArg1->m10 = apArg3;
-    uintptr_t low = *(uint32_t*)apArg2 & 3;
-    *(uintptr_t*)apArg2 = low | (uintptr_t)apArg1;
+    apArg1->m10 = object;
+    uintptr_t low = *(uint32_t*)_slots & 3;
+    *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
     apArg1->m0 = hkSignal3_Slot_vftable;
     return apArg1;
 }
@@ -4605,12 +4605,12 @@ extern uint8_t hkbnpPhysicsInterface_onConstraintDestroyedSignal;
 
 extern void hkSignal2_subscribe_hkHandle_hkbnpPhysicsInterface(void* first, void* second, ArgStruct third, void* fourth);
 
-void hknpWorldSignals_ConstraintDestroyedSignal_implicitSubscribe(void* first, void* second, void* third)
+void hknpWorldSignals_ConstraintDestroyedSignal_implicitSubscribe(void* first, void* instance, void* slotname)
 {
     ArgStruct arg;
     arg.unk08 = 0;
     arg.unk00 = &hkbnpPhysicsInterface_onConstraintDestroyedSignal;
-    hkSignal2_subscribe_hkHandle_hkbnpPhysicsInterface(first, second, arg, third);
+    hkSignal2_subscribe_hkHandle_hkbnpPhysicsInterface(first, instance, arg, slotname);
 }
 }   // namespace ns_hknpWorldSignals_ConstraintDestroyedSignal_implicitSubscribe
 
@@ -4884,7 +4884,7 @@ public:
     // Sets property `key` of body `id`, growing (or creating) the key's buffer as needed.
     // src: PC_PDB_2019 0x1418d8c00
     template<typename T>
-    void setProperty(hknpBodyId id, hkUint16 key, const T& value)
+    void setProperty(hknpBodyId bodyId, hkUint16 key, const T& value)
     {
         PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
         if (!buffer)
@@ -4892,15 +4892,15 @@ public:
             buffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), 0);
             m_propertyMap.insert(key, buffer);
         }
-        else if (id.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
+        else if (bodyId.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
         {
             PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), buffer);
             PropertyBuffer::destruct(buffer);
             buffer = newBuffer;
             m_propertyMap.insert(key, buffer);
         }
-        buffer->m_occupancy.set(id.value());
-        static_cast<T*>(buffer->m_properties)[id.value()] = value;
+        buffer->m_occupancy.set(bodyId.value());
+        static_cast<T*>(buffer->m_properties)[bodyId.value()] = value;
     }
 
     hknpWorld* m_world;
@@ -5000,7 +5000,7 @@ public:
     // Sets property `key` of body `id`, growing (or creating) the key's buffer as needed.
     // src: PC_PDB_2019 0x1418d8ce0
     template<typename T>
-    void setProperty(hknpBodyId id, hkUint16 key, const T& value)
+    void setProperty(hknpBodyId bodyId, hkUint16 key, const T& value)
     {
         PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
         if (!buffer)
@@ -5008,15 +5008,15 @@ public:
             buffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), 0);
             m_propertyMap.insert(key, buffer);
         }
-        else if (id.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
+        else if (bodyId.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
         {
             PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), buffer);
             PropertyBuffer::destruct(buffer);
             buffer = newBuffer;
             m_propertyMap.insert(key, buffer);
         }
-        buffer->m_occupancy.set(id.value());
-        static_cast<T*>(buffer->m_properties)[id.value()] = value;
+        buffer->m_occupancy.set(bodyId.value());
+        static_cast<T*>(buffer->m_properties)[bodyId.value()] = value;
     }
 
     hknpWorld* m_world;
@@ -5156,18 +5156,18 @@ struct hkMemberSlotStub {
     float m_event[4];
 };
 
-void* hkSignal3_subscribe_hknpBodyCinfo(void* owner, hkUptr member, hkUptr2 const& event)
+void* hkSignal3_subscribe_hknpBodyCinfo(void* owner, hkUptr object, hkUptr2 const& method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);
     hkMemberSlotStub* p = static_cast<hkMemberSlotStub*>(heap->blockAlloc(0x28));
     hkUptr* tag = static_cast<hkUptr*>(owner);
     if (p != 0) {
-        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&event));
+        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&method));
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
         p->m_vft = reinterpret_cast<void**>(hkSignal3_MemberSlot_vftable_hknpBodyCinfo);
         _mm_storeu_ps(p->m_event, ev);
@@ -5197,18 +5197,18 @@ struct hkMemberSlotStub {
     float m_event[4];
 };
 
-void* hkSignal2_subscribe_hkHandle_hkbnpPhysicsInterface(void* owner, hkUptr member, hkUptr2 const& event)
+void* hkSignal2_subscribe_hkHandle_hkbnpPhysicsInterface(void* owner, hkUptr object, hkUptr2 const& method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);
     hkMemberSlotStub* p = static_cast<hkMemberSlotStub*>(heap->blockAlloc(0x28));
     hkUptr* tag = static_cast<hkUptr*>(owner);
     if (p != 0) {
-        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&event));
+        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&method));
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
         p->m_vft = reinterpret_cast<void**>(hkSignal2_MemberSlot_vftable_hknpWorld_hkHandle_uint_2_hknpConstraintIdDiscriminant_hkbnpPhysicsInterface);
         _mm_storeu_ps(p->m_event, ev);
@@ -5238,18 +5238,18 @@ struct hkMemberSlotStub {
     float m_event[4];
 };
 
-void* hkSignal2_subscribe_hknpBodyId_hkbnpPhysicsInterface(void* owner, hkUptr member, hkUptr2 const& event)
+void* hkSignal2_subscribe_hknpBodyId_hkbnpPhysicsInterface(void* owner, hkUptr object, hkUptr2 const& method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);
     hkMemberSlotStub* p = static_cast<hkMemberSlotStub*>(heap->blockAlloc(0x28));
     hkUptr* tag = static_cast<hkUptr*>(owner);
     if (p != 0) {
-        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&event));
+        __m128 ev = _mm_loadu_ps(reinterpret_cast<float const*>(&method));
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
         p->m_vft = reinterpret_cast<void**>(hkSignal2_MemberSlot_vftable_hknpBodyId_hkbnpPhysicsInterface);
         _mm_storeu_ps(p->m_event, ev);
@@ -5680,10 +5680,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpRefCountedId_operator_new(unsigned long long value)
+void hkbnpRefCountedId_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRefCountedId_operator_new
 
@@ -5710,10 +5710,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpRefCountedId_hknpBodyId_operator_new(unsigned long long value)
+void hkbnpRefCountedId_hknpBodyId_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_new
 
@@ -5740,10 +5740,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkFixedBlockStreamAllocator_operator_new(unsigned long long value)
+void hkFixedBlockStreamAllocator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_operator_new
 
@@ -5770,10 +5770,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpCharacterProxyController_operator_new(unsigned long long value)
+void hkbnpCharacterProxyController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpCharacterProxyController_operator_new
 
@@ -5800,10 +5800,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpCharacterRigidBodyController_operator_new(unsigned long long value)
+void hkbnpCharacterRigidBodyController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_operator_new
 
@@ -5830,10 +5830,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpRagdollPoweredConstraintController_operator_new(unsigned long long value)
+void hkbnpRagdollPoweredConstraintController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_operator_new
 
@@ -5860,10 +5860,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpRagdollRigidBodyController_operator_new(unsigned long long value)
+void hkbnpRagdollRigidBodyController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRagdollRigidBodyController_operator_new
 
@@ -5890,10 +5890,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface(unsigned long long value)
+void hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface
 
@@ -5920,10 +5920,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpWorld_operator_new(unsigned long long value)
+void hknpWorld_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpWorld_operator_new
 
@@ -5937,13 +5937,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkSignal3_MemberSlot_operator_delete_hknpBodyCinfo(void* object)
+void hkSignal3_MemberSlot_operator_delete_hknpBodyCinfo(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkSignal3_MemberSlot_operator_delete_hknpBodyCinfo
@@ -5958,13 +5958,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkSignal2_MemberSlot_operator_delete_hkHandle_hkbnpPhysicsInterface(void* object)
+void hkSignal2_MemberSlot_operator_delete_hkHandle_hkbnpPhysicsInterface(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hkHandle_hkbnpPhysicsInterface
@@ -5979,13 +5979,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkSignal2_MemberSlot_operator_delete_hknpBodyId_hkbnpPhysicsInterface(void* object)
+void hkSignal2_MemberSlot_operator_delete_hknpBodyId_hkbnpPhysicsInterface(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpBodyId_hkbnpPhysicsInterface
@@ -6011,14 +6011,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpRefCountedId_hknpBodyId_operator_delete(GameObject* object, uint64_t index)
+void hkbnpRefCountedId_hknpBodyId_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_delete
 
@@ -6028,14 +6028,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpGroupCollisionFilterBase_operator_delete(GameObject* object, uint64_t index)
+void hknpGroupCollisionFilterBase_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpGroupCollisionFilterBase_operator_delete
 
@@ -6079,14 +6079,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
+void hkbnpPhysicsInterface_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpPhysicsInterface_operator_delete
 
@@ -6096,14 +6096,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpCharacterProxyCinfo_operator_delete(GameObject* object, uint64_t index)
+void hknpCharacterProxyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterProxyCinfo_operator_delete
 
@@ -6113,14 +6113,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* object, uint64_t index)
+void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_operator_delete
 
@@ -6655,11 +6655,11 @@ struct hkPointerArray
 };
 
 // Empties the array and returns its buffer to the allocator unless the buffer is not owned.
-void hkPointerArray::hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkPointerArray::hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * (int)sizeof(void*));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * (int)sizeof(void*));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
@@ -6678,9 +6678,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_pushBack_hkbnpRefCountedId(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_pushBack_hkbnpRefCountedId(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_pushBack_hkbnpRefCountedId(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_pushBack_hkbnpRefCountedId
@@ -6698,9 +6698,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack
@@ -6793,9 +6793,9 @@ struct hkSignalMemberSlot3
     int m_offset;               // +0x20  signed adjustment to m_object
 };
 
-void hkSignalMemberSlot3::hkSignal3_MemberSlot_call_hknpBodyCinfo(hknpWorld* world, const hknpBodyCinfo* cinfo, hknpBodyId bodyId)
+void hkSignalMemberSlot3::hkSignal3_MemberSlot_call_hknpBodyCinfo(hknpWorld* p0, const hknpBodyCinfo* p1, hknpBodyId p2)
 {
-    m_function(m_object + m_offset, world, cinfo, bodyId);
+    m_function(m_object + m_offset, p0, p1, p2);
 }
 }   // namespace ns_hkSignal3_MemberSlot_call_hknpBodyCinfo
 
@@ -6860,9 +6860,9 @@ struct hkPhysicsConstraintSlot2
     int m_offset;               // +0x20  signed adjustment to m_object
 };
 
-void hkPhysicsConstraintSlot2::hkSignal2_MemberSlot_call_hkHandle_hkbnpPhysicsInterface(hknpWorld* world, hknpConstraintId constraintId)
+void hkPhysicsConstraintSlot2::hkSignal2_MemberSlot_call_hkHandle_hkbnpPhysicsInterface(hknpWorld* p0, hknpConstraintId p1)
 {
-    m_function(m_object + m_offset, world, constraintId);
+    m_function(m_object + m_offset, p0, p1);
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hkHandle_hkbnpPhysicsInterface
 
@@ -6922,9 +6922,9 @@ struct hkPhysicsBodySlot2
     int m_offset;               // +0x20  signed adjustment to m_object
 };
 
-void hkPhysicsBodySlot2::hkSignal2_MemberSlot_call_hknpBodyId_hkbnpPhysicsInterface(hknpWorld* world, hknpBodyId bodyId)
+void hkPhysicsBodySlot2::hkSignal2_MemberSlot_call_hknpBodyId_hkbnpPhysicsInterface(hknpWorld* p0, hknpBodyId p1)
 {
-    m_function(m_object + m_offset, world, bodyId);
+    m_function(m_object + m_offset, p0, p1);
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_hkbnpPhysicsInterface
 
@@ -7050,9 +7050,9 @@ struct hkbPhysicsInterface
 };
 
 
-void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(hkbPhysicsInterface* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(hkbPhysicsInterface* apArg1, void* rigidBody, void* timestep, void* futureTransformOut)
 {
-    apArg1->getRigidBodyTransformImpl(apArg2, apArg4, apArg4);
+    apArg1->getRigidBodyTransformImpl(rigidBody, futureTransformOut, futureTransformOut);
 }
 }   // namespace ns_hkbPhysicsInterface_getRigidBodyFutureTransformImpl
 
@@ -7184,12 +7184,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal3_MemberSlot_matchMethod_hknpBodyCinfo(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal3_MemberSlot_matchMethod_hknpBodyCinfo(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t typeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t match;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         match = 1;
     } else {
         match = 0;
@@ -7217,12 +7217,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal2_MemberSlot_matchMethod_hkHandle_hkbnpPhysicsInterface(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal2_MemberSlot_matchMethod_hkHandle_hkbnpPhysicsInterface(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t typeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t match;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         match = 1;
     } else {
         match = 0;
@@ -7250,12 +7250,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hkbnpPhysicsInterface(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hkbnpPhysicsInterface(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t typeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t match;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         match = 1;
     } else {
         match = 0;
@@ -7345,11 +7345,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -7409,11 +7409,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -7443,10 +7443,10 @@ public:
     };
 };
 
-void hkRefPtr_hknpShape_setAndDontIncrementRefCount(hknpShape** slot, hknpShape* object)
+void hkRefPtr_hknpShape_setAndDontIncrementRefCount(hknpShape** slot, hknpShape* e)
 {
     hknpShape* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -7458,7 +7458,7 @@ void hkRefPtr_hknpShape_setAndDontIncrementRefCount(hknpShape** slot, hknpShape*
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hknpShape_setAndDontIncrementRefCount_hkbnpPhysicsInterface
 
@@ -7485,10 +7485,10 @@ public:
     };
 };
 
-void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(hkBlockStreamAllocator** slot, hkBlockStreamAllocator* object)
+void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(hkBlockStreamAllocator** slot, hkBlockStreamAllocator* e)
 {
     hkBlockStreamAllocator* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -7500,7 +7500,7 @@ void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(hkBlockStreamAl
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount
 
@@ -7527,10 +7527,10 @@ public:
     };
 };
 
-void hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount(hknpGroupCollisionFilter** slot, hknpGroupCollisionFilter* object)
+void hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount(hknpGroupCollisionFilter** slot, hknpGroupCollisionFilter* e)
 {
     hknpGroupCollisionFilter* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -7542,6 +7542,6 @@ void hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount(hknpGroupColl
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount

@@ -189,27 +189,27 @@ struct NiNode : ObjectBase
 };
 
 void* bhkNPCollisionObject_GetbhkNPCollisionObject(NiNode* object);
-uint8_t RagDollData_CountRagDollBones(NiNode* obj)
+uint8_t RagDollData_CountRagDollBones(NiNode* apNode)
 {
     uint8_t result = 0;
-    if (obj == 0)
+    if (apNode == 0)
         goto done;
 
-    if (bhkNPCollisionObject_GetbhkNPCollisionObject(obj) != 0)
+    if (bhkNPCollisionObject_GetbhkNPCollisionObject(apNode) != 0)
     {
-        uint64_t flags = obj->flags;
+        uint64_t flags = apNode->flags;
         if (((uint8_t)(flags >> 14) & 1) != 0)
         {
-            if (obj->unk30() != 0)
+            if (apNode->unk30() != 0)
                 goto done;
         }
         result = 1;
     }
 
-    uint32_t count = obj->m_kChildren_m_usSize;
+    uint32_t count = apNode->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Object2* entry = obj->m_kChildren_m_pBase[i];
+        Object2* entry = apNode->m_kChildren_m_pBase[i];
         if (entry != 0)
         {
             NiNode* sub = entry->unk20();
@@ -632,17 +632,17 @@ struct ActorRootChildEulerAngles {
 };
 
 // src: reasoned
-void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm* form) {
-    if (!form) {
+void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm* apRef) {
+    if (!apRef) {
         return;
     }
 
-    Actor* actor = (form->formType == 0x41) ? static_cast<Actor*>(form) : nullptr;
+    Actor* actor = (apRef->formType == 0x41) ? static_cast<Actor*>(apRef) : nullptr;
     if (!actor) {
         return;
     }
 
-    NiAVObject* rootObj = form->vtable->Get3D(form);
+    NiAVObject* rootObj = apRef->vtable->Get3D(apRef);
     if (!rootObj) {
         return;
     }
@@ -859,9 +859,9 @@ void ApplyRotationToFirstChild(NiAVObject& arObject, const NiMatrix3& arRot)
 namespace ns_RagDollData_lambda_10e70517_operator_call {
 void bhkNPCollisionObject_ForceNoSync(void*, void*);
 
-int RagDollData_lambda_10e70517_operator_call(void* apArg1, void* apArg2)
+int RagDollData_lambda_10e70517_operator_call(void* apArg1, void* apColObj)
 {
-    bhkNPCollisionObject_ForceNoSync(apArg2, apArg2);
+    bhkNPCollisionObject_ForceNoSync(apColObj, apColObj);
     return 0;
 }
 }   // namespace ns_RagDollData_lambda_10e70517_operator_call
@@ -884,10 +884,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool RagDollData_lambda_b724e61f_operator_call(const uint32_t& key, void* const& item)
+bool RagDollData_lambda_b724e61f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -900,10 +900,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool RagDollData_lambda_494d5d28_operator_call(const uint32_t& key, void* const& item)
+bool RagDollData_lambda_494d5d28_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -916,10 +916,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool RagDollData_lambda_5ecd2605_operator_call(void* context, ManagedObject* const& object)
+bool RagDollData_lambda_5ecd2605_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -936,10 +936,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool RagDollData_lambda_5ecd2605_helper_func_cdecl(ManagedObject* const& object)
+bool RagDollData_lambda_5ecd2605_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -954,9 +954,9 @@ namespace ns_RagDollData_lambda_f74a081b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool RagDollData_lambda_f74a081b_operator_call(void*, void* entry)
+bool RagDollData_lambda_f74a081b_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_RagDollData_lambda_f74a081b_operator_call
@@ -1029,13 +1029,13 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg);
 };
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* arFunctor)
 {
-    Result* result = 0;
-    if (GetAnimationGraphManagerImpl(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(result, a_arg);
+    Result* spmanager = 0;
+    if (GetAnimationGraphManagerImpl(&spmanager)) {
+        BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(spmanager, arFunctor);
     }
-    Result* held = result;
+    Result* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -1068,13 +1068,13 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg);
 };
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* arFunctor)
 {
-    Result* result = 0;
-    if (GetAnimationGraphManagerImpl(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(result, a_arg);
+    Result* spmanager = 0;
+    if (GetAnimationGraphManagerImpl(&spmanager)) {
+        BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(spmanager, arFunctor);
     }
-    Result* held = result;
+    Result* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -1153,23 +1153,23 @@ enum VisitResult
 
 void bhkNPCollisionObject_ForceNoSync(NiCollisionObject* collision);
 
-VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* object, const CollisionVisitContext& context)
+VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* apAVObject, const CollisionVisitContext& visitor)
 {
     uint32_t index = 0;
     VisitResult result = ContinueVisit;
 
-    if (object)
+    if (apAVObject)
     {
-        NiCollisionObject* collision = object->m_spCollisionObject;
+        NiCollisionObject* collision = apAVObject->m_spCollisionObject;
         if (collision && collision->dispatch->GetPhysicsObject(collision))
             bhkNPCollisionObject_ForceNoSync(collision);
 
-        NiNode* node = object->AsNode();
+        NiNode* node = apAVObject->AsNode();
         if (node)
         {
             const uint32_t count = node->m_kChildren.firstFreeEntry;
             for (; index < count && result != StopVisit; ++index)
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.entries[index].Get(), context);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.entries[index].Get(), visitor);
         }
     }
     return result;
@@ -1206,11 +1206,11 @@ __declspec(align(16)) struct SimdMatrix3
 };
 
 // True when all three rows are exactly equal.
-bool SimdMatrix3::NiMatrix3_operator_eq(const SimdMatrix3& other) const
+bool SimdMatrix3::NiMatrix3_operator_eq(const SimdMatrix3& mat) const
 {
-    return CompareLanesEqual(other.entry[0], entry[0]).AllLanes() &&
-           CompareLanesEqual(other.entry[1], entry[1]).AllLanes() &&
-           CompareLanesEqual(other.entry[2], entry[2]).AllLanes();
+    return CompareLanesEqual(mat.entry[0], entry[0]).AllLanes() &&
+           CompareLanesEqual(mat.entry[1], entry[1]).AllLanes() &&
+           CompareLanesEqual(mat.entry[2], entry[2]).AllLanes();
 }
 }   // namespace ns_NiMatrix3_operator_eq
 

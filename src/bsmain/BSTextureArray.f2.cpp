@@ -15,12 +15,12 @@ struct Texture
     bool    bDirty;  // 0x58
 };
 
-void Texture::BSTextureArray_Texture_SetLODLevel(uint32_t index, uint32_t value)
+void Texture::BSTextureArray_Texture_SetLODLevel(uint32_t auiIndex, uint32_t auiLODLevel)
 {
-    float f = (float)value;
-    if (f != pfLODLevel[index])
+    float f = (float)auiLODLevel;
+    if (f != pfLODLevel[auiIndex])
     {
-        pfLODLevel[index] = f;
+        pfLODLevel[auiIndex] = f;
         bDirty = true;
     }
 }

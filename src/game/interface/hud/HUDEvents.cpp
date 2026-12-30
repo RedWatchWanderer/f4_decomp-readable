@@ -48,9 +48,9 @@ struct ThrottleMessageData {
 };
 
 // src: reasoned name. Names the timer and starts it at the current time.
-ThrottleMessageData* ThrottleMessageData_ctor_BSFixedString(ThrottleMessageData* timer, const char* name)
+ThrottleMessageData* ThrottleMessageData_ctor_BSFixedString(ThrottleMessageData* timer, const char* arMessageText)
 {
-    BSFixedString_ctor_2(&timer->MessageText, name);
+    BSFixedString_ctor_2(&timer->MessageText, arMessageText);
     float now = (float)(uint64_t)uHUDMessageThrottleTimeMS_uValue_str * 0.001f;
     timer->ThrottleTimer_IsActive = true;
     timer->ThrottleTimer_TimeRemaining = now;
@@ -75,11 +75,11 @@ void BSFixedString_ctor_2(void* name, const void* source);  // builds the name
 
 // src: reasoned name (a constructor, written out). Builds the name, scales the count into both floats and marks
 // the value present; returns the object.
-ThrottleMessageData* ThrottleMessageData_ctor_uint(ThrottleMessageData* object, const void* source, uint32_t count)
+ThrottleMessageData* ThrottleMessageData_ctor_uint(ThrottleMessageData* object, const void* arMessageText, uint32_t aThrottleTime)
 {
-    BSFixedString_ctor_2(&object->MessageText, source);
+    BSFixedString_ctor_2(&object->MessageText, arMessageText);
     object->ThrottleTimer_IsActive = true;
-    float scaled = static_cast<float>(count) * real_3a83126f;
+    float scaled = static_cast<float>(aThrottleTime) * real_3a83126f;
     object->ThrottleTimer_TimeRemaining = scaled;
     object->ThrottleTimer_CountdownDuration = scaled;
     return object;
@@ -96,9 +96,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDEvents_lambda_a23e9f01_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDEvents_lambda_a23e9f01_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -116,9 +116,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDEvents_lambda_1ac5cfe5_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDEvents_lambda_1ac5cfe5_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -163,9 +163,9 @@ struct PendingVisitor
 };
 
 // Visitor step: entries in state 1 or 2 are handed to the manager's loader; always continues.
-bool PendingVisitor::HUDEvents_lambda_0bec3b8c_operator_call(ResourceEntry*& entry)
+bool PendingVisitor::HUDEvents_lambda_0bec3b8c_operator_call(ResourceEntry*& aHandle)
 {
-    ResourceEntry* current = entry;
+    ResourceEntry* current = aHandle;
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t state = current->GetState();
     if (state == 0x10000000 || state == 0x20000000)
@@ -181,10 +181,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDEvents_lambda_0bec3b8c_helper_func_cdecl(ManagedObject* const& object)
+bool HUDEvents_lambda_0bec3b8c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -211,8 +211,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDEvents_lambda_897fbd0c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDEvents_lambda_897fbd0c_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDEvents_lambda_897fbd0c_helper_func_cdecl

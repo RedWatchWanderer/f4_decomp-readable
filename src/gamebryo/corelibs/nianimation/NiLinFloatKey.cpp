@@ -73,8 +73,8 @@ extern void* NiAnimationKey_ms_inserts[];
 
 // Registers handler slot callbacks in global dispatch tables.
 // src: reasoned name
-void RegisterHandlerSlot(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
+void RegisterHandlerSlot(int eContent, int eType) {
+    intptr_t idx = (intptr_t)eContent * 6 + eType;
     NiAnimationKey_ms_interps[idx] = (void*)&NiLinFloatKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
     NiAnimationKey_ms_equals[idx] = (void*)&NiLinFloatKey_Equal;
@@ -91,10 +91,10 @@ void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0
 
 // @f4 0x141c4ecc0
 namespace ns_NiLinFloatKey_Copy {
-void NiLinFloatKey_Copy(unsigned* dest, const unsigned* source)
+void NiLinFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 {
-    dest[0] = source[0];
-    dest[1] = source[1];
+    pkNewKey[0] = pkOrigKey[0];
+    pkNewKey[1] = pkOrigKey[1];
 }
 }   // namespace ns_NiLinFloatKey_Copy
 

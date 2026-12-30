@@ -2009,8 +2009,8 @@ struct LocalTESHitEvent : HitData
     LocalTESHitEvent(const HitData& hitData);
 };
 
-LocalTESHitEvent::LocalTESHitEvent(const HitData& hitData)
-    : HitData(hitData)
+LocalTESHitEvent::LocalTESHitEvent(const HitData& arHitData)
+    : HitData(arHitData)
     , target(0)
     , cause(0)
     , material()
@@ -2041,16 +2041,16 @@ struct TESSleepStartEvent {
     TESObjectREFR* hBed;
 };
 
-TESSleepStartEvent* TESSleepStartEvent_ctor(TESSleepStartEvent* self, float x, float y, TESObjectREFR** src)
+TESSleepStartEvent* TESSleepStartEvent_ctor(TESSleepStartEvent* self, float afStartTime, float afDesiredEndTime, TESObjectREFR** ahBed)
 {
-    TESObjectREFR* first = *src;
-    self->fStartTime = x;
-    self->fDesiredEndTime = y;
+    TESObjectREFR* first = *ahBed;
+    self->fStartTime = afStartTime;
+    self->fDesiredEndTime = afDesiredEndTime;
     self->hBed = first;
-    TESObjectREFR* q = *src;
+    TESObjectREFR* q = *ahBed;
     if (q) _InterlockedIncrement(&q->sub.ref);
     self->hBed = q;
-    TESObjectREFR* r = *src;
+    TESObjectREFR* r = *ahBed;
     if (r) {
         Sub* s = &r->sub;
         if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->FUN_Destroy();
@@ -2088,17 +2088,17 @@ struct TESSleepStopEvent
     TESObjectREFR* hBed;
 };
 
-TESSleepStopEvent& TESSleepStopEvent_ctor(TESSleepStopEvent* result, bool flag, Source* source)
+TESSleepStopEvent& TESSleepStopEvent_ctor(TESSleepStopEvent* result, bool abInterrupted, Source* ahBed)
 {
-    result->bInterrupted = flag;
-    result->hBed = source->object;
-    TESObjectREFR* object = source->object;
+    result->bInterrupted = abInterrupted;
+    result->hBed = ahBed->object;
+    TESObjectREFR* object = ahBed->object;
     if (object != NULL)
         _InterlockedIncrement(&object->refCounted.refCount);
     result->hBed = object;
-    if (source->object != NULL)
+    if (ahBed->object != NULL)
     {
-        RefCounted* counted = &source->object->refCounted;
+        RefCounted* counted = &ahBed->object->refCounted;
         long count = _InterlockedDecrement(&counted->refCount);
         if ((count & 0x3ff) == 0)
             counted->unknown008();
@@ -2125,7 +2125,7 @@ struct TESTrackedStatsEvent_ctor_Entry
     uint32_t      value; // 0x08
 };
 
-TESTrackedStatsEvent_ctor_Entry::TESTrackedStatsEvent_ctor_Entry(const BSFixedString& n, uint32_t v) : name(n), value(v)
+TESTrackedStatsEvent_ctor_Entry::TESTrackedStatsEvent_ctor_Entry(const BSFixedString& arStat, uint32_t aiValue) : name(arStat), value(aiValue)
 {
 }
 }   // namespace ns_TESTrackedStatsEvent_ctor
@@ -9769,12 +9769,12 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSLocationLoadedEvent* const& item)
+uint32_t BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSLocationLoadedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSLocationLoadedEvent**>(data)[index]) BSTEventSinkBGSLocationLoadedEvent*(item);
+        new (&static_cast<BSTEventSinkBGSLocationLoadedEvent**>(data)[index]) BSTEventSinkBGSLocationLoadedEvent*(aValue);
     }
     return index;
 }
@@ -9790,12 +9790,12 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_Add_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& item)
+uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_Add_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(data)[index]) BSTEventSinkBGSOnPlayerCompanionDismiss*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(data)[index]) BSTEventSinkBGSOnPlayerCompanionDismiss*(aValue);
     }
     return index;
 }
@@ -9811,12 +9811,12 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_Add_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_Add_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(data)[index]) BSTEventSinkBGSOnPlayerCreateRobotEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(data)[index]) BSTEventSinkBGSOnPlayerCreateRobotEvent*(aValue);
     }
     return index;
 }
@@ -9832,12 +9832,12 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_Add_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_Add_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(data)[index]) BSTEventSinkBGSOnPlayerEnterVertibirdEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(data)[index]) BSTEventSinkBGSOnPlayerEnterVertibirdEvent*(aValue);
     }
     return index;
 }
@@ -9853,12 +9853,12 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_Add_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& item)
+uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_Add_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(data)[index]) BSTEventSinkBGSOnPlayerFallLongDistances*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(data)[index]) BSTEventSinkBGSOnPlayerFallLongDistances*(aValue);
     }
     return index;
 }
@@ -9874,12 +9874,12 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(data)[index]) BSTEventSinkBGSOnPlayerFireWeaponEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(data)[index]) BSTEventSinkBGSOnPlayerFireWeaponEvent*(aValue);
     }
     return index;
 }
@@ -9895,12 +9895,12 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_Add_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_Add_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(data)[index]) BSTEventSinkBGSOnPlayerHealTeammateEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(data)[index]) BSTEventSinkBGSOnPlayerHealTeammateEvent*(aValue);
     }
     return index;
 }
@@ -9916,12 +9916,12 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(data)[index]) BSTEventSinkBGSOnPlayerModArmorWeaponEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(data)[index]) BSTEventSinkBGSOnPlayerModArmorWeaponEvent*(aValue);
     }
     return index;
 }
@@ -9937,12 +9937,12 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_BSTEventSink_BGSOnPlayerModRobotEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSOnPlayerModRobotEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_BSTEventSink_BGSOnPlayerModRobotEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSOnPlayerModRobotEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(data)[index]) BSTEventSinkBGSOnPlayerModRobotEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(data)[index]) BSTEventSinkBGSOnPlayerModRobotEvent*(aValue);
     }
     return index;
 }
@@ -9958,12 +9958,12 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSOnPlayerSwimmingEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSOnPlayerSwimmingEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(data)[index]) BSTEventSinkBGSOnPlayerSwimmingEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(data)[index]) BSTEventSinkBGSOnPlayerSwimmingEvent*(aValue);
     }
     return index;
 }
@@ -9979,12 +9979,12 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_Add_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_Add_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(data)[index]) BSTEventSinkBGSOnPlayerUseWorkBenchEvent*(item);
+        new (&static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(data)[index]) BSTEventSinkBGSOnPlayerUseWorkBenchEvent*(aValue);
     }
     return index;
 }
@@ -10000,12 +10000,12 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_Add_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& item)
+uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_Add_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(data)[index]) BSTEventSinkBGSOnSpeechChallengeAvailable*(item);
+        new (&static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(data)[index]) BSTEventSinkBGSOnSpeechChallengeAvailable*(aValue);
     }
     return index;
 }
@@ -10021,12 +10021,12 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSRadiationDamageEvent* const& item)
+uint32_t BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSRadiationDamageEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSRadiationDamageEvent**>(data)[index]) BSTEventSinkBGSRadiationDamageEvent*(item);
+        new (&static_cast<BSTEventSinkBGSRadiationDamageEvent**>(data)[index]) BSTEventSinkBGSRadiationDamageEvent*(aValue);
     }
     return index;
 }
@@ -10042,12 +10042,12 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkHolotapeChatterEvent* const& item)
+uint32_t BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkHolotapeChatterEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapeChatterEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHolotapeChatterEvent**>(data)[index]) BSTEventSinkHolotapeChatterEvent*(item);
+        new (&static_cast<BSTEventSinkHolotapeChatterEvent**>(data)[index]) BSTEventSinkHolotapeChatterEvent*(aValue);
     }
     return index;
 }
@@ -10063,12 +10063,12 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkHolotapePlayEventPtrArray::BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_Add(BSTEventSinkHolotapePlayEvent* const& item)
+uint32_t BSTEventSinkHolotapePlayEventPtrArray::BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_Add(BSTEventSinkHolotapePlayEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapePlayEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHolotapePlayEvent**>(data)[index]) BSTEventSinkHolotapePlayEvent*(item);
+        new (&static_cast<BSTEventSinkHolotapePlayEvent**>(data)[index]) BSTEventSinkHolotapePlayEvent*(aValue);
     }
     return index;
 }
@@ -10084,12 +10084,12 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESActivateEvent* const& item)
+uint32_t BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESActivateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActivateEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESActivateEvent**>(data)[index]) BSTEventSinkTESActivateEvent*(item);
+        new (&static_cast<BSTEventSinkTESActivateEvent**>(data)[index]) BSTEventSinkTESActivateEvent*(aValue);
     }
     return index;
 }
@@ -10105,12 +10105,12 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_Add_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& item)
+uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_Add_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(data)[index]) BSTEventSinkTESActiveEffectApplyRemoveEvent*(item);
+        new (&static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(data)[index]) BSTEventSinkTESActiveEffectApplyRemoveEvent*(aValue);
     }
     return index;
 }
@@ -10126,12 +10126,12 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_Add_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& item)
+uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_Add_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESActorLocationChangeEvent**>(data)[index]) BSTEventSinkTESActorLocationChangeEvent*(item);
+        new (&static_cast<BSTEventSinkTESActorLocationChangeEvent**>(data)[index]) BSTEventSinkTESActorLocationChangeEvent*(aValue);
     }
     return index;
 }
@@ -10147,12 +10147,12 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESBookReadEvent* const& item)
+uint32_t BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESBookReadEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESBookReadEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESBookReadEvent**>(data)[index]) BSTEventSinkTESBookReadEvent*(item);
+        new (&static_cast<BSTEventSinkTESBookReadEvent**>(data)[index]) BSTEventSinkTESBookReadEvent*(aValue);
     }
     return index;
 }
@@ -10168,12 +10168,12 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_TESCellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCellAttachDetachEvent* const& item)
+uint32_t BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_TESCellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCellAttachDetachEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCellAttachDetachEvent**>(data)[index]) BSTEventSinkTESCellAttachDetachEvent*(item);
+        new (&static_cast<BSTEventSinkTESCellAttachDetachEvent**>(data)[index]) BSTEventSinkTESCellAttachDetachEvent*(aValue);
     }
     return index;
 }
@@ -10189,12 +10189,12 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCellFullyLoadedEvent* const& item)
+uint32_t BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCellFullyLoadedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(data)[index]) BSTEventSinkTESCellFullyLoadedEvent*(item);
+        new (&static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(data)[index]) BSTEventSinkTESCellFullyLoadedEvent*(aValue);
     }
     return index;
 }
@@ -10210,12 +10210,12 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_Add_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& item)
+uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_Add_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(data)[index]) BSTEventSinkTESCellReadyToApplyDecalsEvent*(item);
+        new (&static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(data)[index]) BSTEventSinkTESCellReadyToApplyDecalsEvent*(aValue);
     }
     return index;
 }
@@ -10231,12 +10231,12 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCombatEvent* const& item)
+uint32_t BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCombatEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCombatEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCombatEvent**>(data)[index]) BSTEventSinkTESCombatEvent*(item);
+        new (&static_cast<BSTEventSinkTESCombatEvent**>(data)[index]) BSTEventSinkTESCombatEvent*(aValue);
     }
     return index;
 }
@@ -10252,12 +10252,12 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_Add_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& item)
+uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_Add_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(data)[index]) BSTEventSinkTESCommandModeCompleteCommandEvent*(item);
+        new (&static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(data)[index]) BSTEventSinkTESCommandModeCompleteCommandEvent*(aValue);
     }
     return index;
 }
@@ -10273,12 +10273,12 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_BSTEventSink_TESCommandModeEnterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCommandModeEnterEvent* const& item)
+uint32_t BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_BSTEventSink_TESCommandModeEnterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCommandModeEnterEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeEnterEvent**>(data)[index]) BSTEventSinkTESCommandModeEnterEvent*(item);
+        new (&static_cast<BSTEventSinkTESCommandModeEnterEvent**>(data)[index]) BSTEventSinkTESCommandModeEnterEvent*(aValue);
     }
     return index;
 }
@@ -10294,12 +10294,12 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCommandModeExitEvent* const& item)
+uint32_t BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCommandModeExitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeExitEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeExitEvent**>(data)[index]) BSTEventSinkTESCommandModeExitEvent*(item);
+        new (&static_cast<BSTEventSinkTESCommandModeExitEvent**>(data)[index]) BSTEventSinkTESCommandModeExitEvent*(aValue);
     }
     return index;
 }
@@ -10315,12 +10315,12 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_Add_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& item)
+uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_Add_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(data)[index]) BSTEventSinkTESCommandModeGiveCommandEvent*(item);
+        new (&static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(data)[index]) BSTEventSinkTESCommandModeGiveCommandEvent*(aValue);
     }
     return index;
 }
@@ -10336,12 +10336,12 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESConsciousnessEvent* const& item)
+uint32_t BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESConsciousnessEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESConsciousnessEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESConsciousnessEvent**>(data)[index]) BSTEventSinkTESConsciousnessEvent*(item);
+        new (&static_cast<BSTEventSinkTESConsciousnessEvent**>(data)[index]) BSTEventSinkTESConsciousnessEvent*(aValue);
     }
     return index;
 }
@@ -10357,12 +10357,12 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_BSTEventSink_TESContainerChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESContainerChangedEvent* const& item)
+uint32_t BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_BSTEventSink_TESContainerChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESContainerChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESContainerChangedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESContainerChangedEvent**>(data)[index]) BSTEventSinkTESContainerChangedEvent*(item);
+        new (&static_cast<BSTEventSinkTESContainerChangedEvent**>(data)[index]) BSTEventSinkTESContainerChangedEvent*(aValue);
     }
     return index;
 }
@@ -10378,12 +10378,12 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESDeathEvent* const& item)
+uint32_t BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESDeathEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDeathEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESDeathEvent**>(data)[index]) BSTEventSinkTESDeathEvent*(item);
+        new (&static_cast<BSTEventSinkTESDeathEvent**>(data)[index]) BSTEventSinkTESDeathEvent*(aValue);
     }
     return index;
 }
@@ -10399,12 +10399,12 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESDeferredKillEvent* const& item)
+uint32_t BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESDeferredKillEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDeferredKillEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESDeferredKillEvent**>(data)[index]) BSTEventSinkTESDeferredKillEvent*(item);
+        new (&static_cast<BSTEventSinkTESDeferredKillEvent**>(data)[index]) BSTEventSinkTESDeferredKillEvent*(aValue);
     }
     return index;
 }
@@ -10420,12 +10420,12 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_Add_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& item)
+uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_Add_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(data)[index]) BSTEventSinkTESDestructionStageChangedEvent*(item);
+        new (&static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(data)[index]) BSTEventSinkTESDestructionStageChangedEvent*(aValue);
     }
     return index;
 }
@@ -10441,12 +10441,12 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEnterBleedoutEvent* const& item)
+uint32_t BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEnterBleedoutEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEnterBleedoutEvent**>(data)[index]) BSTEventSinkTESEnterBleedoutEvent*(item);
+        new (&static_cast<BSTEventSinkTESEnterBleedoutEvent**>(data)[index]) BSTEventSinkTESEnterBleedoutEvent*(aValue);
     }
     return index;
 }
@@ -10462,12 +10462,12 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_BSTEventSink_TESEnterSneakingEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEnterSneakingEvent* const& item)
+uint32_t BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_BSTEventSink_TESEnterSneakingEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEnterSneakingEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEnterSneakingEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEnterSneakingEvent**>(data)[index]) BSTEventSinkTESEnterSneakingEvent*(item);
+        new (&static_cast<BSTEventSinkTESEnterSneakingEvent**>(data)[index]) BSTEventSinkTESEnterSneakingEvent*(aValue);
     }
     return index;
 }
@@ -10483,12 +10483,12 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEquipEvent* const& item)
+uint32_t BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEquipEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEquipEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEquipEvent**>(data)[index]) BSTEventSinkTESEquipEvent*(item);
+        new (&static_cast<BSTEventSinkTESEquipEvent**>(data)[index]) BSTEventSinkTESEquipEvent*(aValue);
     }
     return index;
 }
@@ -10504,12 +10504,12 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_BSTEventSink_TESEscortWaitStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEscortWaitStartEvent* const& item)
+uint32_t BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_BSTEventSink_TESEscortWaitStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEscortWaitStartEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEscortWaitStartEvent**>(data)[index]) BSTEventSinkTESEscortWaitStartEvent*(item);
+        new (&static_cast<BSTEventSinkTESEscortWaitStartEvent**>(data)[index]) BSTEventSinkTESEscortWaitStartEvent*(aValue);
     }
     return index;
 }
@@ -10525,12 +10525,12 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEscortWaitStopEvent* const& item)
+uint32_t BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEscortWaitStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEscortWaitStopEvent**>(data)[index]) BSTEventSinkTESEscortWaitStopEvent*(item);
+        new (&static_cast<BSTEventSinkTESEscortWaitStopEvent**>(data)[index]) BSTEventSinkTESEscortWaitStopEvent*(aValue);
     }
     return index;
 }
@@ -10546,12 +10546,12 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_BSTEventSink_TESExitFurnitureEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESExitFurnitureEvent* const& item)
+uint32_t BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_BSTEventSink_TESExitFurnitureEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESExitFurnitureEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESExitFurnitureEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESExitFurnitureEvent**>(data)[index]) BSTEventSinkTESExitFurnitureEvent*(item);
+        new (&static_cast<BSTEventSinkTESExitFurnitureEvent**>(data)[index]) BSTEventSinkTESExitFurnitureEvent*(aValue);
     }
     return index;
 }
@@ -10567,12 +10567,12 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFormDeleteEvent* const& item)
+uint32_t BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFormDeleteEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFormDeleteEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESFormDeleteEvent**>(data)[index]) BSTEventSinkTESFormDeleteEvent*(item);
+        new (&static_cast<BSTEventSinkTESFormDeleteEvent**>(data)[index]) BSTEventSinkTESFormDeleteEvent*(aValue);
     }
     return index;
 }
@@ -10588,12 +10588,12 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_BSTEventSink_TESFormIDRemapEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFormIDRemapEvent* const& item)
+uint32_t BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_BSTEventSink_TESFormIDRemapEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFormIDRemapEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFormIDRemapEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESFormIDRemapEvent**>(data)[index]) BSTEventSinkTESFormIDRemapEvent*(item);
+        new (&static_cast<BSTEventSinkTESFormIDRemapEvent**>(data)[index]) BSTEventSinkTESFormIDRemapEvent*(aValue);
     }
     return index;
 }
@@ -10609,12 +10609,12 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFurnitureEvent* const& item)
+uint32_t BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFurnitureEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFurnitureEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESFurnitureEvent**>(data)[index]) BSTEventSinkTESFurnitureEvent*(item);
+        new (&static_cast<BSTEventSinkTESFurnitureEvent**>(data)[index]) BSTEventSinkTESFurnitureEvent*(aValue);
     }
     return index;
 }
@@ -10630,12 +10630,12 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_BSTEventSink_TESGrabReleaseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESGrabReleaseEvent* const& item)
+uint32_t BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_BSTEventSink_TESGrabReleaseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESGrabReleaseEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESGrabReleaseEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESGrabReleaseEvent**>(data)[index]) BSTEventSinkTESGrabReleaseEvent*(item);
+        new (&static_cast<BSTEventSinkTESGrabReleaseEvent**>(data)[index]) BSTEventSinkTESGrabReleaseEvent*(aValue);
     }
     return index;
 }
@@ -10651,12 +10651,12 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESInitScriptEventPtrArray::BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESInitScriptEvent* const& item)
+uint32_t BSTEventSinkTESInitScriptEventPtrArray::BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESInitScriptEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESInitScriptEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESInitScriptEvent**>(data)[index]) BSTEventSinkTESInitScriptEvent*(item);
+        new (&static_cast<BSTEventSinkTESInitScriptEvent**>(data)[index]) BSTEventSinkTESInitScriptEvent*(aValue);
     }
     return index;
 }
@@ -10672,12 +10672,12 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_BSTEventSink_TESLimbCrippleEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLimbCrippleEvent* const& item)
+uint32_t BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_BSTEventSink_TESLimbCrippleEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLimbCrippleEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLimbCrippleEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLimbCrippleEvent**>(data)[index]) BSTEventSinkTESLimbCrippleEvent*(item);
+        new (&static_cast<BSTEventSinkTESLimbCrippleEvent**>(data)[index]) BSTEventSinkTESLimbCrippleEvent*(aValue);
     }
     return index;
 }
@@ -10693,12 +10693,12 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLoadGameEvent* const& item)
+uint32_t BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLoadGameEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLoadGameEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLoadGameEvent**>(data)[index]) BSTEventSinkTESLoadGameEvent*(item);
+        new (&static_cast<BSTEventSinkTESLoadGameEvent**>(data)[index]) BSTEventSinkTESLoadGameEvent*(aValue);
     }
     return index;
 }
@@ -10714,12 +10714,12 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_BSTEventSink_TESLocationClearedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLocationClearedEvent* const& item)
+uint32_t BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_BSTEventSink_TESLocationClearedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLocationClearedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLocationClearedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLocationClearedEvent**>(data)[index]) BSTEventSinkTESLocationClearedEvent*(item);
+        new (&static_cast<BSTEventSinkTESLocationClearedEvent**>(data)[index]) BSTEventSinkTESLocationClearedEvent*(aValue);
     }
     return index;
 }
@@ -10735,12 +10735,12 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESLockChangedEventPtrArray::BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLockChangedEvent* const& item)
+uint32_t BSTEventSinkTESLockChangedEventPtrArray::BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLockChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLockChangedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLockChangedEvent**>(data)[index]) BSTEventSinkTESLockChangedEvent*(item);
+        new (&static_cast<BSTEventSinkTESLockChangedEvent**>(data)[index]) BSTEventSinkTESLockChangedEvent*(aValue);
     }
     return index;
 }
@@ -10756,12 +10756,12 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_BSTEventSink_TESMagicEffectApplyEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESMagicEffectApplyEvent* const& item)
+uint32_t BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_BSTEventSink_TESMagicEffectApplyEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESMagicEffectApplyEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(data)[index]) BSTEventSinkTESMagicEffectApplyEvent*(item);
+        new (&static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(data)[index]) BSTEventSinkTESMagicEffectApplyEvent*(aValue);
     }
     return index;
 }
@@ -10777,12 +10777,12 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESMagicWardHitEventPtrArray::BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESMagicWardHitEvent* const& item)
+uint32_t BSTEventSinkTESMagicWardHitEventPtrArray::BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESMagicWardHitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESMagicWardHitEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESMagicWardHitEvent**>(data)[index]) BSTEventSinkTESMagicWardHitEvent*(item);
+        new (&static_cast<BSTEventSinkTESMagicWardHitEvent**>(data)[index]) BSTEventSinkTESMagicWardHitEvent*(aValue);
     }
     return index;
 }
@@ -10798,12 +10798,12 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESObjectLoadedEvent* const& item)
+uint32_t BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESObjectLoadedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectLoadedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESObjectLoadedEvent**>(data)[index]) BSTEventSinkTESObjectLoadedEvent*(item);
+        new (&static_cast<BSTEventSinkTESObjectLoadedEvent**>(data)[index]) BSTEventSinkTESObjectLoadedEvent*(aValue);
     }
     return index;
 }
@@ -10819,12 +10819,12 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_Add_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& item)
+uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_Add_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(data)[index]) BSTEventSinkTESObjectREFRTranslationEvent*(item);
+        new (&static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(data)[index]) BSTEventSinkTESObjectREFRTranslationEvent*(aValue);
     }
     return index;
 }
@@ -10840,12 +10840,12 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_Add_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& item)
+uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_Add_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(data)[index]) BSTEventSinkTESOnPCDialogueTargetEvent*(item);
+        new (&static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(data)[index]) BSTEventSinkTESOnPCDialogueTargetEvent*(aValue);
     }
     return index;
 }
@@ -10861,12 +10861,12 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESOpenCloseEventPtrArray::BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESOpenCloseEvent* const& item)
+uint32_t BSTEventSinkTESOpenCloseEventPtrArray::BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESOpenCloseEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOpenCloseEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESOpenCloseEvent**>(data)[index]) BSTEventSinkTESOpenCloseEvent*(item);
+        new (&static_cast<BSTEventSinkTESOpenCloseEvent**>(data)[index]) BSTEventSinkTESOpenCloseEvent*(aValue);
     }
     return index;
 }
@@ -10882,12 +10882,12 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESPackageEventPtrArray::BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPackageEvent* const& item)
+uint32_t BSTEventSinkTESPackageEventPtrArray::BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPackageEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPackageEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPackageEvent**>(data)[index]) BSTEventSinkTESPackageEvent*(item);
+        new (&static_cast<BSTEventSinkTESPackageEvent**>(data)[index]) BSTEventSinkTESPackageEvent*(aValue);
     }
     return index;
 }
@@ -10903,12 +10903,12 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESPerkEntryRunEventPtrArray::BSTArray_BSTEventSink_TESPerkEntryRunEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPerkEntryRunEvent* const& item)
+uint32_t BSTEventSinkTESPerkEntryRunEventPtrArray::BSTArray_BSTEventSink_TESPerkEntryRunEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPerkEntryRunEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPerkEntryRunEvent**>(data)[index]) BSTEventSinkTESPerkEntryRunEvent*(item);
+        new (&static_cast<BSTEventSinkTESPerkEntryRunEvent**>(data)[index]) BSTEventSinkTESPerkEntryRunEvent*(aValue);
     }
     return index;
 }
@@ -10924,12 +10924,12 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESPickNewIdleEventPtrArray::BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPickNewIdleEvent* const& item)
+uint32_t BSTEventSinkTESPickNewIdleEventPtrArray::BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPickNewIdleEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPickNewIdleEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPickNewIdleEvent**>(data)[index]) BSTEventSinkTESPickNewIdleEvent*(item);
+        new (&static_cast<BSTEventSinkTESPickNewIdleEvent**>(data)[index]) BSTEventSinkTESPickNewIdleEvent*(aValue);
     }
     return index;
 }
@@ -10945,12 +10945,12 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_BSTEventSink_TESPickpocketFailedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPickpocketFailedEvent* const& item)
+uint32_t BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_BSTEventSink_TESPickpocketFailedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPickpocketFailedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPickpocketFailedEvent**>(data)[index]) BSTEventSinkTESPickpocketFailedEvent*(item);
+        new (&static_cast<BSTEventSinkTESPickpocketFailedEvent**>(data)[index]) BSTEventSinkTESPickpocketFailedEvent*(aValue);
     }
     return index;
 }
@@ -10966,12 +10966,12 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESQuestInitEventPtrArray::BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestInitEvent* const& item)
+uint32_t BSTEventSinkTESQuestInitEventPtrArray::BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestInitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestInitEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestInitEvent**>(data)[index]) BSTEventSinkTESQuestInitEvent*(item);
+        new (&static_cast<BSTEventSinkTESQuestInitEvent**>(data)[index]) BSTEventSinkTESQuestInitEvent*(aValue);
     }
     return index;
 }
@@ -10987,12 +10987,12 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESQuestStageEventPtrArray::BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestStageEvent* const& item)
+uint32_t BSTEventSinkTESQuestStageEventPtrArray::BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestStageEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestStageEvent**>(data)[index]) BSTEventSinkTESQuestStageEvent*(item);
+        new (&static_cast<BSTEventSinkTESQuestStageEvent**>(data)[index]) BSTEventSinkTESQuestStageEvent*(aValue);
     }
     return index;
 }
@@ -11008,12 +11008,12 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_Add_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& item)
+uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_Add_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(data)[index]) BSTEventSinkTESQuestStageItemDoneEvent*(item);
+        new (&static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(data)[index]) BSTEventSinkTESQuestStageItemDoneEvent*(aValue);
     }
     return index;
 }
@@ -11029,12 +11029,12 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESQuestStartStopEventPtrArray::BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestStartStopEvent* const& item)
+uint32_t BSTEventSinkTESQuestStartStopEventPtrArray::BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestStartStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStartStopEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestStartStopEvent**>(data)[index]) BSTEventSinkTESQuestStartStopEvent*(item);
+        new (&static_cast<BSTEventSinkTESQuestStartStopEvent**>(data)[index]) BSTEventSinkTESQuestStartStopEvent*(aValue);
     }
     return index;
 }
@@ -11050,12 +11050,12 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESResetEventPtrArray::BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESResetEvent* const& item)
+uint32_t BSTEventSinkTESResetEventPtrArray::BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESResetEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResetEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESResetEvent**>(data)[index]) BSTEventSinkTESResetEvent*(item);
+        new (&static_cast<BSTEventSinkTESResetEvent**>(data)[index]) BSTEventSinkTESResetEvent*(aValue);
     }
     return index;
 }
@@ -11071,12 +11071,12 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_Add_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& item)
+uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_Add_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(data)[index]) BSTEventSinkTESResolveNPCTemplatesEvent*(item);
+        new (&static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(data)[index]) BSTEventSinkTESResolveNPCTemplatesEvent*(aValue);
     }
     return index;
 }
@@ -11092,12 +11092,12 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSceneActionEventPtrArray::BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSceneActionEvent* const& item)
+uint32_t BSTEventSinkTESSceneActionEventPtrArray::BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSceneActionEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSceneActionEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSceneActionEvent**>(data)[index]) BSTEventSinkTESSceneActionEvent*(item);
+        new (&static_cast<BSTEventSinkTESSceneActionEvent**>(data)[index]) BSTEventSinkTESSceneActionEvent*(aValue);
     }
     return index;
 }
@@ -11113,12 +11113,12 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSceneEventPtrArray::BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSceneEvent* const& item)
+uint32_t BSTEventSinkTESSceneEventPtrArray::BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSceneEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSceneEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSceneEvent**>(data)[index]) BSTEventSinkTESSceneEvent*(item);
+        new (&static_cast<BSTEventSinkTESSceneEvent**>(data)[index]) BSTEventSinkTESSceneEvent*(aValue);
     }
     return index;
 }
@@ -11134,12 +11134,12 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESScenePhaseEventPtrArray::BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESScenePhaseEvent* const& item)
+uint32_t BSTEventSinkTESScenePhaseEventPtrArray::BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESScenePhaseEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESScenePhaseEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESScenePhaseEvent**>(data)[index]) BSTEventSinkTESScenePhaseEvent*(item);
+        new (&static_cast<BSTEventSinkTESScenePhaseEvent**>(data)[index]) BSTEventSinkTESScenePhaseEvent*(aValue);
     }
     return index;
 }
@@ -11155,12 +11155,12 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSellEventPtrArray::BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSellEvent* const& item)
+uint32_t BSTEventSinkTESSellEventPtrArray::BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSellEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSellEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSellEvent**>(data)[index]) BSTEventSinkTESSellEvent*(item);
+        new (&static_cast<BSTEventSinkTESSellEvent**>(data)[index]) BSTEventSinkTESSellEvent*(aValue);
     }
     return index;
 }
@@ -11176,12 +11176,12 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSleepStartEventPtrArray::BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSleepStartEvent* const& item)
+uint32_t BSTEventSinkTESSleepStartEventPtrArray::BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSleepStartEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSleepStartEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSleepStartEvent**>(data)[index]) BSTEventSinkTESSleepStartEvent*(item);
+        new (&static_cast<BSTEventSinkTESSleepStartEvent**>(data)[index]) BSTEventSinkTESSleepStartEvent*(aValue);
     }
     return index;
 }
@@ -11197,12 +11197,12 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSleepStopEventPtrArray::BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSleepStopEvent* const& item)
+uint32_t BSTEventSinkTESSleepStopEventPtrArray::BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSleepStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSleepStopEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSleepStopEvent**>(data)[index]) BSTEventSinkTESSleepStopEvent*(item);
+        new (&static_cast<BSTEventSinkTESSleepStopEvent**>(data)[index]) BSTEventSinkTESSleepStopEvent*(aValue);
     }
     return index;
 }
@@ -11218,12 +11218,12 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSpellCastEventPtrArray::BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSpellCastEvent* const& item)
+uint32_t BSTEventSinkTESSpellCastEventPtrArray::BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSpellCastEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSpellCastEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSpellCastEvent**>(data)[index]) BSTEventSinkTESSpellCastEvent*(item);
+        new (&static_cast<BSTEventSinkTESSpellCastEvent**>(data)[index]) BSTEventSinkTESSpellCastEvent*(aValue);
     }
     return index;
 }
@@ -11239,12 +11239,12 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_Add_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& item)
+uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_Add_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(data)[index]) BSTEventSinkTESSwitchRaceCompleteEvent*(item);
+        new (&static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(data)[index]) BSTEventSinkTESSwitchRaceCompleteEvent*(aValue);
     }
     return index;
 }
@@ -11260,12 +11260,12 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESTopicInfoEventPtrArray::BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTopicInfoEvent* const& item)
+uint32_t BSTEventSinkTESTopicInfoEventPtrArray::BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTopicInfoEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTopicInfoEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTopicInfoEvent**>(data)[index]) BSTEventSinkTESTopicInfoEvent*(item);
+        new (&static_cast<BSTEventSinkTESTopicInfoEvent**>(data)[index]) BSTEventSinkTESTopicInfoEvent*(aValue);
     }
     return index;
 }
@@ -11281,12 +11281,12 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESTrackedStatsEventPtrArray::BSTArray_BSTEventSink_TESTrackedStatsEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTrackedStatsEvent* const& item)
+uint32_t BSTEventSinkTESTrackedStatsEventPtrArray::BSTArray_BSTEventSink_TESTrackedStatsEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTrackedStatsEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTrackedStatsEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTrackedStatsEvent**>(data)[index]) BSTEventSinkTESTrackedStatsEvent*(item);
+        new (&static_cast<BSTEventSinkTESTrackedStatsEvent**>(data)[index]) BSTEventSinkTESTrackedStatsEvent*(aValue);
     }
     return index;
 }
@@ -11302,12 +11302,12 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESTrapHitEventPtrArray::BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTrapHitEvent* const& item)
+uint32_t BSTEventSinkTESTrapHitEventPtrArray::BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTrapHitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTrapHitEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTrapHitEvent**>(data)[index]) BSTEventSinkTESTrapHitEvent*(item);
+        new (&static_cast<BSTEventSinkTESTrapHitEvent**>(data)[index]) BSTEventSinkTESTrapHitEvent*(aValue);
     }
     return index;
 }
@@ -11323,12 +11323,12 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESTriggerEnterEventPtrArray::BSTArray_BSTEventSink_TESTriggerEnterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerEnterEvent* const& item)
+uint32_t BSTEventSinkTESTriggerEnterEventPtrArray::BSTArray_BSTEventSink_TESTriggerEnterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerEnterEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerEnterEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTriggerEnterEvent**>(data)[index]) BSTEventSinkTESTriggerEnterEvent*(item);
+        new (&static_cast<BSTEventSinkTESTriggerEnterEvent**>(data)[index]) BSTEventSinkTESTriggerEnterEvent*(aValue);
     }
     return index;
 }
@@ -11344,12 +11344,12 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESTriggerEventPtrArray::BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerEvent* const& item)
+uint32_t BSTEventSinkTESTriggerEventPtrArray::BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTriggerEvent**>(data)[index]) BSTEventSinkTESTriggerEvent*(item);
+        new (&static_cast<BSTEventSinkTESTriggerEvent**>(data)[index]) BSTEventSinkTESTriggerEvent*(aValue);
     }
     return index;
 }
@@ -11365,12 +11365,12 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESTriggerLeaveEventPtrArray::BSTArray_BSTEventSink_TESTriggerLeaveEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerLeaveEvent* const& item)
+uint32_t BSTEventSinkTESTriggerLeaveEventPtrArray::BSTArray_BSTEventSink_TESTriggerLeaveEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerLeaveEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTriggerLeaveEvent**>(data)[index]) BSTEventSinkTESTriggerLeaveEvent*(item);
+        new (&static_cast<BSTEventSinkTESTriggerLeaveEvent**>(data)[index]) BSTEventSinkTESTriggerLeaveEvent*(aValue);
     }
     return index;
 }
@@ -11386,12 +11386,12 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESUniqueIDChangeEventPtrArray::BSTArray_BSTEventSink_TESUniqueIDChangeEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESUniqueIDChangeEvent* const& item)
+uint32_t BSTEventSinkTESUniqueIDChangeEventPtrArray::BSTArray_BSTEventSink_TESUniqueIDChangeEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESUniqueIDChangeEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(data)[index]) BSTEventSinkTESUniqueIDChangeEvent*(item);
+        new (&static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(data)[index]) BSTEventSinkTESUniqueIDChangeEvent*(aValue);
     }
     return index;
 }
@@ -11407,12 +11407,12 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESWaitStartEventPtrArray::BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESWaitStartEvent* const& item)
+uint32_t BSTEventSinkTESWaitStartEventPtrArray::BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESWaitStartEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESWaitStartEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESWaitStartEvent**>(data)[index]) BSTEventSinkTESWaitStartEvent*(item);
+        new (&static_cast<BSTEventSinkTESWaitStartEvent**>(data)[index]) BSTEventSinkTESWaitStartEvent*(aValue);
     }
     return index;
 }
@@ -11428,12 +11428,12 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESWaitStopEventPtrArray::BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESWaitStopEvent* const& item)
+uint32_t BSTEventSinkTESWaitStopEventPtrArray::BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESWaitStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESWaitStopEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESWaitStopEvent**>(data)[index]) BSTEventSinkTESWaitStopEvent*(item);
+        new (&static_cast<BSTEventSinkTESWaitStopEvent**>(data)[index]) BSTEventSinkTESWaitStopEvent*(aValue);
     }
     return index;
 }
@@ -11449,12 +11449,12 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_BSTEventSink_TerminalMenuItemRunEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTerminalMenuItemRunEvent* const& item)
+uint32_t BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_BSTEventSink_TerminalMenuItemRunEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTerminalMenuItemRunEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(data)[index]) BSTEventSinkTerminalMenuItemRunEvent*(item);
+        new (&static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(data)[index]) BSTEventSinkTerminalMenuItemRunEvent*(aValue);
     }
     return index;
 }
@@ -11470,12 +11470,12 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_BSTEventSink_WorkshopNPCTransferEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshopNPCTransferEvent* const& item)
+uint32_t BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_BSTEventSink_WorkshopNPCTransferEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshopNPCTransferEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(data)[index]) BSTEventSinkWorkshopNPCTransferEvent*(item);
+        new (&static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(data)[index]) BSTEventSinkWorkshopNPCTransferEvent*(aValue);
     }
     return index;
 }
@@ -11491,12 +11491,12 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESHitEventPtrArray::BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESHitEvent* const& item)
+uint32_t BSTEventSinkTESHitEventPtrArray::BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESHitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESHitEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESHitEvent**>(data)[index]) BSTEventSinkTESHitEvent*(item);
+        new (&static_cast<BSTEventSinkTESHitEvent**>(data)[index]) BSTEventSinkTESHitEvent*(aValue);
     }
     return index;
 }

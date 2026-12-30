@@ -32,8 +32,8 @@ struct std_pair_Json_Value_CZString_Json_Value_ctor
     std_pair_Json_Value_CZString_Json_Value_ctor(const Json::Value::CZString& val1, Json::Value&& val2, void** formal);
 };
 
-std_pair_Json_Value_CZString_Json_Value_ctor::std_pair_Json_Value_CZString_Json_Value_ctor(const Json::Value::CZString& val1, Json::Value&& val2, void** formal)
-    : first(val1), second(val2)
+std_pair_Json_Value_CZString_Json_Value_ctor::std_pair_Json_Value_CZString_Json_Value_ctor(const Json::Value::CZString& _Val1, Json::Value&& _Val2, void** formal)
+    : first(_Val1), second(_Val2)
 {
 }
 }   // namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_jsoncpp
@@ -118,11 +118,11 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 8-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_Value_jsoncpp(unsigned long long count)
+Element* std_Allocate_Json_Value_jsoncpp(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(Element) < _Count || (p = operator_new(_Count * sizeof(Element))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Element*>(p);
@@ -143,11 +143,11 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 8-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp(unsigned long long count)
+Element* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(Element) < _Count || (p = operator_new(_Count * sizeof(Element))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Element*>(p);
@@ -168,11 +168,11 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 8-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_Reader_ErrorInfo_jsoncpp(unsigned long long count)
+Element* std_Allocate_Json_Reader_ErrorInfo_jsoncpp(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(Element) < _Count || (p = operator_new(_Count * sizeof(Element))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Element*>(p);
@@ -193,13 +193,13 @@ struct Element
     void* data;
 };
 
-Element* std_Allocate_Json_Value_jsoncpp_2(size_t count)
+Element* std_Allocate_Json_Value_jsoncpp_2(size_t _Count)
 {
     Element* result = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count <= 0x1fffffffffffffffULL)
-            result = (Element*)AllocateDefaultAlignedBytes(count * sizeof(Element));
+        if (_Count <= 0x1fffffffffffffffULL)
+            result = (Element*)AllocateDefaultAlignedBytes(_Count * sizeof(Element));
         if (!result)
             std::_Xbad_alloc();
     }
@@ -221,11 +221,11 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 8-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_PathArgument_jsoncpp(unsigned long long count)
+Element* std_Allocate_Json_PathArgument_jsoncpp(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(Element) < _Count || (p = operator_new(_Count * sizeof(Element))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Element*>(p);
@@ -242,12 +242,12 @@ extern "C" void* operator_new(size_t bytes);
 
 // std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void: allocates an array of 0x58-byte records from the engine's
 // aligned-byte allocator.  src: reasoned name
-void* std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void(size_t count)
+void* std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void(size_t _Count)
 {
     void* block = nullptr;
-    if (count == 0)
+    if (_Count == 0)
         ;
-    else if (count > (size_t)-1 / 0x58 || (block = operator_new(count * 0x58)) == nullptr)
+    else if (_Count > (size_t)-1 / 0x58 || (block = operator_new(_Count * 0x58)) == nullptr)
         std::_Xbad_alloc();
     return block;
 }
@@ -267,11 +267,11 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Tree_node_basic_string(unsigned long long count)
+Element* std_Allocate_Tree_node_basic_string(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(Element) < _Count || (p = operator_new(_Count * sizeof(Element))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Element*>(p);
@@ -292,11 +292,11 @@ struct StructuredError {
 };
 
 // src: reasoned (std::_Allocate<T> for a 48-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-StructuredError* std_Allocate_Json_OurReader_StructuredError(unsigned long long count)
+StructuredError* std_Allocate_Json_OurReader_StructuredError(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(StructuredError) < count || (p = operator_new(count * sizeof(StructuredError))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(StructuredError) < _Count || (p = operator_new(_Count * sizeof(StructuredError))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<StructuredError*>(p);
@@ -317,13 +317,13 @@ struct StructuredError
     char data[0x30];
 };
 
-StructuredError* std_Allocate_Json_Reader_StructuredError(size_t count)
+StructuredError* std_Allocate_Json_Reader_StructuredError(size_t _Count)
 {
     StructuredError* result = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count <= 0x555555555555555ULL)
-            result = (StructuredError*)AllocateDefaultAlignedBytes(count * sizeof(StructuredError));
+        if (_Count <= 0x555555555555555ULL)
+            result = (StructuredError*)AllocateDefaultAlignedBytes(_Count * sizeof(StructuredError));
         if (!result)
             std::_Xbad_alloc();
     }
@@ -345,11 +345,11 @@ struct _Container_proxy {
 };
 
 // src: reasoned (std::_Allocate<T> for a 16-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-_Container_proxy* std_Allocate_std_Container_proxy(unsigned long long count)
+_Container_proxy* std_Allocate_std_Container_proxy(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(_Container_proxy) < count || (p = operator_new(count * sizeof(_Container_proxy))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(_Container_proxy) < _Count || (p = operator_new(_Count * sizeof(_Container_proxy))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<_Container_proxy*>(p);
@@ -370,11 +370,11 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 32-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_basic_string_char_traits(unsigned long long count)
+Element* std_Allocate_basic_string_char_traits(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(Element) < _Count || (p = operator_new(_Count * sizeof(Element))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Element*>(p);
@@ -395,11 +395,11 @@ struct ErrorInfo {
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-ErrorInfo* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2(unsigned long long count)
+ErrorInfo* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < _Count || (p = operator_new(_Count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<ErrorInfo*>(p);
@@ -420,11 +420,11 @@ struct ErrorInfo {
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-ErrorInfo* std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2(unsigned long long count)
+ErrorInfo* std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < _Count || (p = operator_new(_Count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<ErrorInfo*>(p);
@@ -445,11 +445,11 @@ struct PathArgument {
 };
 
 // src: reasoned (std::_Allocate<T> for a 40-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-PathArgument* std_Allocate_Json_PathArgument_jsoncpp_2(unsigned long long count)
+PathArgument* std_Allocate_Json_PathArgument_jsoncpp_2(unsigned long long _Count)
 {
     void* p = 0;
-    if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(PathArgument) < count || (p = operator_new(count * sizeof(PathArgument))) == 0) {
+    if (_Count == 0) {
+    } else if (((unsigned long long)-1) / sizeof(PathArgument) < _Count || (p = operator_new(_Count * sizeof(PathArgument))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<PathArgument*>(p);

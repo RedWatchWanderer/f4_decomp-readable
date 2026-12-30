@@ -201,7 +201,7 @@ void ImageSpaceEffect_SetEffectInputs_4(ImageSpaceEffectScalableAmbientObscuranc
 extern float fSAOIntensity_uValue_str,fSAORadius_uValue_str,fSAOBias_uValue_str;
 extern float ImageSpaceEffectScalableAmbientObscurance_fIntensity,ImageSpaceEffectScalableAmbientObscurance_fRadius,ImageSpaceEffectScalableAmbientObscurance_fBias;
 // Configure the render targets and connect the image-processing passes.
-void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmbientObscurance* effect, ImageSpaceManager* manager) {
+void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmbientObscurance* effect, ImageSpaceManager* apManager) {
     ImageSpaceEffectScalableAmbientObscurance_fIntensity = fSAOIntensity_uValue_str;
     ImageSpaceEffectScalableAmbientObscurance_fRadius = fSAORadius_uValue_str;
     ImageSpaceEffectScalableAmbientObscurance_fBias = fSAOBias_uValue_str;
@@ -290,7 +290,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[176]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[176]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(0,pass);
@@ -299,7 +299,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[177]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[177]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(1,pass);
@@ -308,7 +308,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[177]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[177]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(2,pass);
@@ -317,7 +317,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[177]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[177]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(3,pass);
@@ -326,7 +326,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[177]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[177]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(4,pass);
@@ -335,7 +335,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[178]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[178]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(5,pass);
@@ -349,7 +349,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[179]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[179]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(7,pass);
@@ -358,7 +358,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[179]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[179]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(8,pass);
@@ -367,7 +367,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[180]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[180]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         effect->passes.SetAt(9,pass);

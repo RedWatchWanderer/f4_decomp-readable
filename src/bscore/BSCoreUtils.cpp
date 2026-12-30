@@ -12,7 +12,7 @@
 extern unsigned int BSCoreUtils_StackTrace_uiFramesS;
 
 // src: reasoned; stores the value, capped at 64. Name unknown.
-void BSCoreUtils_StackTrace_SetCaptureDepth(unsigned int value)
+void BSCoreUtils_StackTrace_SetCaptureDepth(unsigned int aDepth)
 {
-    BSCoreUtils_StackTrace_uiFramesS = value < 0x40 ? value : 0x40;
+    BSCoreUtils_StackTrace_uiFramesS = aDepth < 0x40 ? aDepth : 0x40;
 }

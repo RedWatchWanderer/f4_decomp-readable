@@ -38,9 +38,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxVertexBuffer(Object* apArg1)
+void cleanupLoadedObjecthkxVertexBuffer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxVertexBuffer
 
@@ -152,14 +152,14 @@ struct ThreadContext
     ThreadWorker* worker;
 };
 
-void hkxVertexBuffer_VertexData_operator_delete(void* object)
+void hkxVertexBuffer_VertexData_operator_delete(void* p)
 {
-    if (object == 0)
+    if (p == 0)
         return;
 
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadWorker* worker = context->worker;
-    worker->unk10(object, 0x68);
+    worker->unk10(p, 0x68);
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_operator_delete
 

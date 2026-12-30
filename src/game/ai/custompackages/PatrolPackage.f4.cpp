@@ -265,18 +265,18 @@ extern uint64_t TESObjectREFR_GetHandle(uint64_t, uint64_t);
 extern TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, BGSKeyword*);
 extern TESObjectREFR* PackageLocation_GetLocReference(PackageLocation*);
 
-uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument1,TESObjectREFR *argument2,int64_t argument3)
+uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument1,TESObjectREFR *apActor,int64_t apPack)
 {
   ScopedRefPtr ref;
   uint32_t *handle;
   uint8_t buffer8 [8];
 
   *argument1 = 0;
-  if (*(PackageLocation **)(argument3 + 0x38) != (PackageLocation *)0x0) {
-    ref = PackageLocation_GetLocReference(*(PackageLocation **)(argument3 + 0x38));
+  if (*(PackageLocation **)(apPack + 0x38) != (PackageLocation *)0x0) {
+    ref = PackageLocation_GetLocReference(*(PackageLocation **)(apPack + 0x38));
   }
   if (ref.p == (TESObjectREFR *)0x0) {
-    ref = TESObjectREFR_GetLinkedRef(argument2, (BGSKeyword *)0x0);
+    ref = TESObjectREFR_GetLinkedRef(apActor, (BGSKeyword *)0x0);
   }
   if (ref.p != (TESObjectREFR *)0x0) {
     handle = (uint32_t *)TESObjectREFR_GetHandle((uint64_t)(ref.p), (uint64_t)(buffer8));

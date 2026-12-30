@@ -2,14 +2,14 @@
 #include "f4_common.h"
 
 // @f4 0x141c076a0
-extern "C" bool NiSegment_operator_eq(const float* self, const float* other)
+extern "C" bool NiSegment_operator_eq(const float* self, const float* kSegment)
 {
-    if (self[0] == other[0] &&
-        self[1] == other[1] &&
-        self[2] == other[2] &&
-        self[3] == other[3] &&
-        self[4] == other[4] &&
-        self[5] == other[5])
+    if (self[0] == kSegment[0] &&
+        self[1] == kSegment[1] &&
+        self[2] == kSegment[2] &&
+        self[3] == kSegment[3] &&
+        self[4] == kSegment[4] &&
+        self[5] == kSegment[5])
     {
         return true;
     }

@@ -31,9 +31,9 @@ struct Object
 
 void hclTransformSetUsage_dtor(void*);
 
-void cleanupLoadedObjecthclClothStateTransformSetAccess(Object* apArg1)
+void cleanupLoadedObjecthclClothStateTransformSetAccess(Object* p)
 {
-    hclTransformSetUsage_dtor(&apArg1->m8);
+    hclTransformSetUsage_dtor(&p->m8);
 }
 }   // namespace ns_cleanupLoadedObjecthclClothStateTransformSetAccess
 
@@ -82,9 +82,9 @@ public:
 
 const void* getVtablehclClothState()
 {
-    hclClothState state;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(state.unknown010, 0);
-    return *(const void**)&state;
+    hclClothState u;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.unknown010, 0);
+    return *(const void**)&u;
 }
 }   // namespace ns_getVtablehclClothState
 
@@ -133,9 +133,9 @@ struct TransformSetAccess
 };
 
 // Destroys the first count arrays, last first: their elements (last first), then their storage.
-void TransformSetAccess::hkArrayUtil_destruct_hclClothState_TransformSetAccess(int32_t count)
+void TransformSetAccess::hkArrayUtil_destruct_hclClothState_TransformSetAccess(int32_t n)
 {
-    int32_t last = count - 1;
+    int32_t last = n - 1;
     int64_t i = last;
     if (last >= 0)
     {
@@ -382,11 +382,11 @@ struct Array
     void hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(BufferAccess));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(BufferAccess));
     data = 0;
     capacity = 0x80000000;
 }
@@ -399,7 +399,7 @@ struct Element72{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void*
 template<class T>struct Array{T* data;int count,capacity;void Clear(){T* start=data;for(int i=count-1;i>=0;--i)start[i].~T();count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000u;}};
 struct TransformSetAccess{void* p0;void* p8;Array<Element72> nested;~TransformSetAccess(){nested.Clear();}};
 struct Object{TransformSetAccess* data;int count,capacity;void hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate(hkMemoryAllocator*);};
-void Object::hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate(hkMemoryAllocator*heap){TransformSetAccess*start=data;for(int i=count-1;i>=0;--i)start[i].~TransformSetAccess();count=0;if(capacity>=0)heap->Free(data,(capacity&0x3fffffff)*sizeof(TransformSetAccess));data=0;capacity=0x80000000u;}
+void Object::hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate(hkMemoryAllocator*alloc){TransformSetAccess*start=data;for(int i=count-1;i>=0;--i)start[i].~TransformSetAccess();count=0;if(capacity>=0)alloc->Free(data,(capacity&0x3fffffff)*sizeof(TransformSetAccess));data=0;capacity=0x80000000u;}
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate
 
 // @f4 0x141dfa060

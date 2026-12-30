@@ -514,27 +514,27 @@ public:
 };
 
 // src: PC_PDB_2019 0x14003ce90
-bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& actor, const ActorValueInfo& limb, uint32_t& lastIndex, BSScrapArray<const BGSMod::Attachment::Mod*>* removedMods)
+bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& arActor, const ActorValueInfo& arActorValue, uint32_t& arModsRemaining, BSScrapArray<const BGSMod::Attachment::Mod*>* apModsRemoved)
 {
-    BGSBodyPartData* bodyPartData = actor.GetBodyPartData();
+    BGSBodyPartData* bodyPartData = arActor.GetBodyPartData();
     if (bodyPartData) {
-        BGSBodyPart* bodyPart = bodyPartData->GetBodyPart(&limb);
-        if (bodyPart) {
-            lastIndex = 0xFFFFFFFF;
-            ModArray mods(32);
-            NiAVObject* root = actor.Get3D(false);
-            if (root && bodyPart) {
-                GatherLimbModsFunctor gather = { bodyPart, mods };
+        BGSBodyPart* pbodyPart = bodyPartData->GetBodyPart(&arActorValue);
+        if (pbodyPart) {
+            arModsRemaining = 0xFFFFFFFF;
+            ModArray modsToRemoveA(32);
+            NiAVObject* root = arActor.Get3D(false);
+            if (root && pbodyPart) {
+                GatherLimbModsFunctor gather = { pbodyPart, modsToRemoveA };
                 NiNode_ForEachChild_lambda_26eedc1a(root, gather);
             }
-            if (!mods.empty()) {
-                for (const BGSMod::Attachment::Mod* mod : mods) {
-                    lastIndex = RemoveMod(mod, 0xFF);
+            if (!modsToRemoveA.empty()) {
+                for (const BGSMod::Attachment::Mod* mod : modsToRemoveA) {
+                    arModsRemaining = RemoveMod(mod, 0xFF);
                 }
-                if (&actor == TESObjectREFR_pPlayerRefr) {
-                    root = actor.Get3D(true);
+                if (&arActor == TESObjectREFR_pPlayerRefr) {
+                    root = arActor.Get3D(true);
                     if (root) {
-                        for (const BGSMod::Attachment::Mod* mod : mods) {
+                        for (const BGSMod::Attachment::Mod* mod : modsToRemoveA) {
                             if (mod) {
                                 HideModGeometryFunctor hide = { mod };
                                 BSFadeNode_ForEachGeometry_lambda_6afe6ea4(root, hide);
@@ -544,21 +544,21 @@ bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& actor, const ActorValueInfo
                 }
                 NiAVObject* node = 0;
                 if (root) {
-                    node = root->GetObjectByName(bodyPart->partNode);
+                    node = root->GetObjectByName(pbodyPart->partNode);
                 }
-                if (!node && actor.currentProcess) {
-                    node = actor.currentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(bodyPart->limb));
+                if (!node && arActor.currentProcess) {
+                    node = arActor.currentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->limb));
                 }
                 if (node) {
-                    NiTransform transform;
-                    actor.SetupDismembermentGoreTransform(*bodyPart, *node, 0.0f, transform);
-                    actor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(bodyPart->limb), node, transform);
+                    NiTransform goreTransform;
+                    arActor.SetupDismembermentGoreTransform(*pbodyPart, *node, 0.0f, goreTransform);
+                    arActor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->limb), node, goreTransform);
                 }
-                if (removedMods) {
-                    mods.CopyTo(*removedMods);
+                if (apModsRemoved) {
+                    modsToRemoveA.CopyTo(*apModsRemoved);
                 }
             }
-            return mods.size > 0;
+            return modsToRemoveA.size > 0;
         }
     }
     return false;
@@ -873,7 +873,7 @@ inline BGSKeyword* AsKeyword(TESForm* form) {
 }
 
 // src: PC_PDB_2019 0x14003d120
-bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const ActorValueInfo& actorValue, float previousValue, float value) {
+bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const ActorValueInfo& arActorValue, float aOriginalCondition, float aNewCondition) {
     bool changed = false;
     const BGSKeyword* exclusionKeyword = AsKeyword(ActorPreventSubsegmentDamage_DO_pForm);
     const BGSKeyword* inclusionKeyword = AsKeyword(ActorAllowSubsegmentDamage_DO_pForm);
@@ -881,41 +881,41 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
         (!actor.ExcludesLimbDamage() && !actor.keywords.HasKeyword(exclusionKeyword))) {
         NiAVObject* const model = actor.Get3D(false);
         if (model) {
-            BSScrapArray<LimbSubsegmentDamage> updates;
+            BSScrapArray<LimbSubsegmentDamage> modData;
             BGSBodyPartData* bodyParts = actor.GetBodyPartData();
             if (bodyParts) {
-                BGSBodyPart* part = bodyParts->GetBodyPart(&actorValue);
+                BGSBodyPart* part = bodyParts->GetBodyPart(&arActorValue);
                 if (part) {
-                    DoUpdate_BSScrapArray(updates, *model, *part, value);
-                    if (previousValue > value) {
+                    DoUpdate_BSScrapArray(modData, *model, *part, aNewCondition);
+                    if (aOriginalCondition > aNewCondition) {
                         const float threshold = static_cast<float>(iPartialCrippleAV.uValue.u);
-                        if (previousValue > threshold && !(value > threshold)) {
+                        if (aOriginalCondition > threshold && !(aNewCondition > threshold)) {
                             NiAVObject* limbNode = model->GetObjectByName(part->nodeName);
                             if (!limbNode && actor.currentProcess) {
                                 limbNode = actor.currentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->limb));
                             }
                             if (limbNode) {
-                                NiTransform transform;
-                                actor.SetupDismembermentGoreTransform(*part, *limbNode, 0.0f, transform);
-                                actor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->limb), limbNode, transform);
+                                NiTransform goreTransform;
+                                actor.SetupDismembermentGoreTransform(*part, *limbNode, 0.0f, goreTransform);
+                                actor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->limb), limbNode, goreTransform);
                             }
                         }
                     } else {
                         const float threshold = static_cast<float>(iPartialCrippleAV.uValue.u);
-                        if (!(previousValue > threshold) && value > threshold && part->crippleArt) {
+                        if (!(aOriginalCondition > threshold) && aNewCondition > threshold && part->crippleArt) {
                             BSTSingletonSDMBase_pinstanceS_ProcessLists->FinishModelEffect(&actor, part->crippleArt);
                         }
                     }
 
-                    LimbSubsegmentDamage* const data = updates.data();
-                    const uint32_t count = updates.size();
+                    LimbSubsegmentDamage* const data = modData.data();
+                    const uint32_t count = modData.size();
                     const NiExtraData* explosionSegment = nullptr;
                     const LimbSubsegmentDamage* begin = !count ? nullptr : data;
                     const LimbSubsegmentDamage* end = !count ? nullptr : data + count;
                     if (begin != end) {
                         bool damaged;
-                        uint32_t formID;
-                        const SetModDamage setDamage = {formID, damaged};
+                        uint32_t id;
+                        const SetModDamage enablefn = {id, damaged};
                         for (const LimbSubsegmentDamage* entry = begin; entry != end; ++entry) {
                             const LimbSubsegmentDamage& update = *entry;
                             if (update.lostSegment) {
@@ -926,7 +926,7 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                             }
                             const BGSMod::Attachment::Mod* mod = update.mod;
                             damaged = false;
-                            formID = mod->formID;
+                            id = mod->formID;
                             const bool wasEnabled = update.wasEnabled;
                             if (wasEnabled && !update.enabled) {
                                 damaged = true;
@@ -935,7 +935,7 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                                     ModIndexData* mod;
                                     const uint32_t modCount = instanceData->GetModData(mod);
                                     for (uint32_t i = 0; i < modCount; ++i, ++mod) {
-                                        if (mod->formID == formID) {
+                                        if (mod->formID == id) {
                                             mod->damaged = damaged;
                                             break;
                                         }
@@ -943,7 +943,7 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                                 }
                             } else if (!update.wasEnabled && update.enabled) {
                                 changed = true;
-                                BGSObjectInstanceExtra_ForEachModIndexData_lambda_8f9dde89(this, setDamage);
+                                BGSObjectInstanceExtra_ForEachModIndexData_lambda_8f9dde89(this, enablefn);
                             }
                         }
                     }

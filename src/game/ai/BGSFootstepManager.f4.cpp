@@ -626,9 +626,9 @@ void InitCachedFormData()
         NamedForm* pForm = *it;
         if (pForm && !pForm->IsDeleted())
         {
-            const BSFixedString& sName = pForm->sName;
-            if (sName.QLength())
-                static_cast<FixedStringSetAccess&>(ValidFootstepTags_at_8).SetAtImpl(sName, sName);
+            const BSFixedString& animTag = pForm->sName;
+            if (animTag.QLength())
+                static_cast<FixedStringSetAccess&>(ValidFootstepTags_at_8).SetAtImpl(animTag, animTag);
         }
     }
 
@@ -639,17 +639,17 @@ void InitCachedFormData()
         size_t uiLength = strlen(pList) + 1;
         if (uiLength > 1)
         {
-            MemoryManager::AutoScrapBuffer kBuffer(uiLength, 8);
-            char* pText = static_cast<char*>(kBuffer.pPtr);
+            MemoryManager::AutoScrapBuffer buf(uiLength, 8);
+            char* pText = static_cast<char*>(buf.pPtr);
             strcpy_s(pText, uiLength, pList);
-            char* pContext = 0;
-            char* pToken = strtok_s(pText, str_empty_14, &pContext);
+            char* ptokContext = 0;
+            char* pToken = strtok_s(pText, str_empty_14, &ptokContext);
             while (pToken)
             {
-                BSFixedString sName(pToken);
-                if (sName.QLength())
-                    ValidMidairTags_at_8.InsertInline(sName);
-                pToken = strtok_s(0, str_empty_14, &pContext);
+                BSFixedString animTag(pToken);
+                if (animTag.QLength())
+                    ValidMidairTags_at_8.InsertInline(animTag);
+                pToken = strtok_s(0, str_empty_14, &ptokContext);
             }
         }
     }

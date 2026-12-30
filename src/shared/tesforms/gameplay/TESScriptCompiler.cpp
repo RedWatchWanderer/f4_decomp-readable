@@ -56,10 +56,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScriptCompiler_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESScriptCompiler_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -81,8 +81,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESScriptCompiler_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESScriptCompiler_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -576,16 +576,16 @@ void ScriptCompileData_ctor(Context* context);
 bool ScriptCompiler_Compile(void* owner, Script* source, Context* context);
 void ScriptCompileData_dtor(Context* context);
 
-bool ScriptCompiler_CompileFullScript(ScriptCompiler* owner, Script* source, uint32_t argument)
+bool ScriptCompiler_CompileFullScript(ScriptCompiler* owner, Script* apScript, uint32_t index)
 {
-    Context context;
-    ScriptCompileData_ctor(&context);
-    context.object = source->m_text;
-    context.argument = argument;
-    context.source = source;
-    context.flag = false;
-    bool result = ScriptCompiler_Compile(owner, source, &context);
-    ScriptCompileData_dtor(&context);
+    Context compileData;
+    ScriptCompileData_ctor(&compileData);
+    compileData.object = apScript->m_text;
+    compileData.argument = index;
+    compileData.source = apScript;
+    compileData.flag = false;
+    bool result = ScriptCompiler_Compile(owner, apScript, &compileData);
+    ScriptCompileData_dtor(&compileData);
     return result;
 }
 }   // namespace ns_ScriptCompiler_CompileFullScript
@@ -881,8 +881,8 @@ inline void CopySafeText(char* dest, const char* text)
 // Compiles the parameters of a script command line: reads each word, checks it against the parameter type and
 // writes its compiled form to the line's output.
 // src: console diagnostics name ScriptCompiler::StandardCompile.
-bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_PARAMETER* parameters, SCRIPT_LINE* line,
-                   ScriptCompileData* compileData)
+bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* line,
+                   ScriptCompileData* apCompileData)
 {
     line->uiOffset = 0;
     char* countDestination = &line->output[line->uiOutputSize];
@@ -891,80 +891,80 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
     for (short index = 0; index < parameterCount; ++index)
     {
-        bool lookForVariable = scriptParameterDefs[parameters[index].type].lookForVariable;
-        SCRIPT_WORD word;
-        int length = ScriptCompiler_GetNextWord(compileData, &word, line->line, &line->uiOffset, lookForVariable, false);
+        bool lookForVariable = scriptParameterDefs[apParameters[index].type].lookForVariable;
+        SCRIPT_WORD currentWord;
+        int length = ScriptCompiler_GetNextWord(apCompileData, &currentWord, line->line, &line->uiOffset, lookForVariable, false);
         if (!length)
         {
-            if (!parameters[index].optional)
+            if (!apParameters[index].optional)
             {
-                ScriptCompiler_ScriptError(compileData, "Missing parameter %s.\r\nCompiled script not saved!", parameters[index].pParamName);
+                ScriptCompiler_ScriptError(apCompileData, "Missing parameter %s.\r\nCompiled script not saved!", apParameters[index].pParamName);
                 return false;
             }
             *reinterpret_cast<unsigned short*>(countDestination) = index;
             return true;
         }
 
-        if (!lookForVariable && (word.refIndex || word.variableType))
+        if (!lookForVariable && (currentWord.refIndex || currentWord.variableType))
         {
-            ScriptCompiler_ScriptError(compileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
-                          parameters[index].pParamName);
+            ScriptCompiler_ScriptError(apCompileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
+                          apParameters[index].pParamName);
             return false;
         }
 
         bool isNullReference = false;
-        if (scriptParameterDefs[parameters[index].type].isReference &&
-            (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(compileData, &word, false, false) || !word.refIndex))
+        if (scriptParameterDefs[apParameters[index].type].isReference &&
+            (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, &currentWord, false, false) || !currentWord.refIndex))
         {
-            if (!parameters[index].optional || (_stricmp(word.text, "0") && _stricmp(word.text, "nullptr")))
+            if (!apParameters[index].optional || (_stricmp(currentWord.text, "0") && _stricmp(currentWord.text, "nullptr")))
             {
-                char safeText[0x200];
-                CopySafeText(safeText, word.text);
-                ScriptCompiler_ScriptError(compileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!", safeText,
-                              parameters[index].pParamName);
+                char cleanedLine[0x200];
+                CopySafeText(cleanedLine, currentWord.text);
+                ScriptCompiler_ScriptError(apCompileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                              apParameters[index].pParamName);
                 return false;
             }
             isNullReference = true;
         }
 
-        if (scriptParameterDefs[parameters[index].type].isReference)
+        if (scriptParameterDefs[apParameters[index].type].isReference)
         {
             if (!isNullReference)
             {
-                switch (parameters[index].type)
+                switch (apParameters[index].type)
                 {
                 case 3:
-                    if (!word.variableID && (!word.form || !TESContainer_ContainerCanHoldType(word.form->GetFormType())))
+                    if (!currentWord.variableID && (!currentWord.form || !TESContainer_ContainerCanHoldType(currentWord.form->GetFormType())))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 53:
-                    if (!word.variableID &&
-                        (!word.form || (!TESContainer_ContainerCanHoldType(word.form->GetFormType()) && word.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID &&
+                        (!currentWord.form || (!TESContainer_ContainerCanHoldType(currentWord.form->GetFormType()) && currentWord.form->GetFormType() != 0x5e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 56:
-                    if (!word.variableID && (!word.form || (!word.form->IsObject() && word.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID && (!currentWord.form || (!currentWord.form->IsObject() && currentWord.form->GetFormType() != 0x5e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -973,30 +973,30 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 case 6:
                 case 24:
                 case 26:
-                    if (!word.variableID)
+                    if (!currentWord.variableID)
                     {
-                        TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(word.form);
+                        TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(currentWord.form);
                         if (!reference)
                         {
-                            char safeText[0x200];
-                            CopySafeText(safeText, word.text);
-                            ScriptCompiler_ScriptError(compileData,
+                            char cleanedLine[0x200];
+                            CopySafeText(cleanedLine, currentWord.text);
+                            ScriptCompiler_ScriptError(apCompileData,
                                           "Invalid object reference '%s' for parameter %s.\r\nCompiled script not saved!",
-                                          safeText, parameters[index].pParamName);
+                                          cleanedLine, apParameters[index].pParamName);
                             return false;
                         }
 
-                        switch (parameters[index].type)
+                        switch (apParameters[index].type)
                         {
                         case 26:
                             if (!TESObjectREFR_HasContainer(reference))
                             {
-                                char safeText[0x200];
-                                CopySafeText(safeText, word.text);
+                                char cleanedLine[0x200];
+                                CopySafeText(cleanedLine, currentWord.text);
                                 ScriptCompiler_ScriptError(
-                                    compileData,
+                                    apCompileData,
                                     "Invalid container reference '%s' for parameter %s.\r\nCompiled script not saved!",
-                                    safeText, parameters[index].pParamName);
+                                    cleanedLine, apParameters[index].pParamName);
                                 return false;
                             }
                             break;
@@ -1004,11 +1004,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         case 24:
                             if (reference->objectReference != pMapMarker)
                             {
-                                char safeText[0x200];
-                                CopySafeText(safeText, word.text);
-                                ScriptCompiler_ScriptError(compileData,
+                                char cleanedLine[0x200];
+                                CopySafeText(cleanedLine, currentWord.text);
+                                ScriptCompiler_ScriptError(apCompileData,
                                               "Invalid map marker '%s' for parameter %s.\r\nCompiled script not saved!",
-                                              safeText, parameters[index].pParamName);
+                                              cleanedLine, apParameters[index].pParamName);
                                 return false;
                             }
                             break;
@@ -1016,11 +1016,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         case 6:
                             if (!AsActor(reference))
                             {
-                                char safeText[0x200];
-                                CopySafeText(safeText, word.text);
-                                ScriptCompiler_ScriptError(compileData,
+                                char cleanedLine[0x200];
+                                CopySafeText(cleanedLine, currentWord.text);
+                                ScriptCompiler_ScriptError(apCompileData,
                                               "Invalid actor '%s' for parameter %s.\r\nCompiled script not saved!",
-                                              safeText, parameters[index].pParamName);
+                                              cleanedLine, apParameters[index].pParamName);
                                 return false;
                             }
                             break;
@@ -1029,578 +1029,578 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 7:
-                    if (!word.variableID &&
-                        (!word.form || (!dynamic_cast<SpellItem*>(word.form) && !dynamic_cast<TESObjectBOOK*>(word.form))))
+                    if (!currentWord.variableID &&
+                        (!currentWord.form || (!dynamic_cast<SpellItem*>(currentWord.form) && !dynamic_cast<TESObjectBOOK*>(currentWord.form))))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid spell item '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid spell item '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 9: {
-                    TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(word.form);
-                    if (!word.variableID && (!cell || !cell->IsInterior()))
+                    TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(currentWord.form);
+                    if (!currentWord.variableID && (!cell || !cell->IsInterior()))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid interior cell '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 50: {
-                    BGSEncounterZone* zone = dynamic_cast<BGSEncounterZone*>(word.form);
-                    if (!word.variableID && !zone)
+                    BGSEncounterZone* zone = dynamic_cast<BGSEncounterZone*>(currentWord.form);
+                    if (!currentWord.variableID && !zone)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid encounter zone '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 59: {
-                    BGSKeyword* keyword = dynamic_cast<BGSKeyword*>(word.form);
-                    if (!word.variableID && !keyword)
+                    BGSKeyword* keyword = dynamic_cast<BGSKeyword*>(currentWord.form);
+                    if (!currentWord.variableID && !keyword)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid keyword '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid keyword '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 60: {
-                    BGSLocationRefType* refType = dynamic_cast<BGSLocationRefType*>(word.form);
-                    if (!word.variableID && !refType)
+                    BGSLocationRefType* refType = dynamic_cast<BGSLocationRefType*>(currentWord.form);
+                    if (!currentWord.variableID && !refType)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid location ref type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 51: {
-                    TESIdleForm* idle = dynamic_cast<TESIdleForm*>(word.form);
-                    if (!word.variableID && !idle)
+                    TESIdleForm* idle = dynamic_cast<TESIdleForm*>(currentWord.form);
+                    if (!currentWord.variableID && !idle)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid Idle form'%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid Idle form'%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 37: {
-                    BGSListForm* list = dynamic_cast<BGSListForm*>(word.form);
-                    if (!word.variableID && !list)
+                    BGSListForm* list = dynamic_cast<BGSListForm*>(currentWord.form);
+                    if (!currentWord.variableID && !list)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid form list '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid form list '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 38: {
-                    BGSMenuIcon* icon = dynamic_cast<BGSMenuIcon*>(word.form);
-                    if (!word.variableID && !icon)
+                    BGSMenuIcon* icon = dynamic_cast<BGSMenuIcon*>(currentWord.form);
+                    if (!currentWord.variableID && !icon)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid menu icon '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid menu icon '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 39: {
-                    BGSPerk* perk = dynamic_cast<BGSPerk*>(word.form);
-                    if (!word.variableID && !perk)
+                    BGSPerk* perk = dynamic_cast<BGSPerk*>(currentWord.form);
+                    if (!currentWord.variableID && !perk)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid perk '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid perk '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 40: {
-                    BGSNote* note = dynamic_cast<BGSNote*>(word.form);
-                    if (!word.variableID && !note)
+                    BGSNote* note = dynamic_cast<BGSNote*>(currentWord.form);
+                    if (!currentWord.variableID && !note)
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid note '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid note '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 27:
-                    if (!word.variableID &&
-                        (!word.form || (word.form->GetFormType() != 0x4a && word.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID &&
+                        (!currentWord.form || (currentWord.form->GetFormType() != 0x4a && currentWord.form->GetFormType() != 0x5e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid worldspace or formlist '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 11:
-                    if (!word.variableID && (!word.form || !dynamic_cast<MagicItem*>(word.form)))
+                    if (!currentWord.variableID && (!currentWord.form || !dynamic_cast<MagicItem*>(currentWord.form)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid magic item '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid magic item '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 31:
-                    if (!word.variableID && (!word.form || !dynamic_cast<EffectSetting*>(word.form)))
+                    if (!currentWord.variableID && (!currentWord.form || !dynamic_cast<EffectSetting*>(currentWord.form)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid effect setting '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 12:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x84))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x84))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid sound '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid sound '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 57:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x71))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x71))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid music type '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid music type '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 13: {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x4e))
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x4e))
                     {
-                        ScriptCompiler_ScriptError(compileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 14: {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x50))
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x50))
                     {
-                        ScriptCompiler_ScriptError(compileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 15: {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x11))
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x11))
                     {
-                        ScriptCompiler_ScriptError(compileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 16: {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x0d))
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0d))
                     {
-                        ScriptCompiler_ScriptError(compileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                 }
                 break;
 
                 case 17:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x0e))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0e))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid faction '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid faction '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 19:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x0b))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0b))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid global '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid global '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 20:
-                    if (!word.variableID && (!word.form || (word.form->GetFormType() != 0x2a &&
-                                                            word.form->GetFormType() != 0x37 &&
-                                                            word.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID && (!currentWord.form || (currentWord.form->GetFormType() != 0x2a &&
+                                                            currentWord.form->GetFormType() != 0x37 &&
+                                                            currentWord.form->GetFormType() != 0x5e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid furniture object/list '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 21:
-                    if (!word.variableID && (!word.form || !dynamic_cast<TESObject*>(word.form)))
+                    if (!currentWord.variableID && (!currentWord.form || !dynamic_cast<TESObject*>(currentWord.form)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 25:
-                    if (!word.variableID && (!word.form || !dynamic_cast<TESActorBase*>(word.form)))
+                    if (!currentWord.variableID && (!currentWord.form || !dynamic_cast<TESActorBase*>(currentWord.form)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid actor base '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid actor base '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 29:
-                    if (!word.variableID && (!word.form || !dynamic_cast<TESPackage*>(word.form)))
+                    if (!currentWord.variableID && (!currentWord.form || !dynamic_cast<TESPackage*>(currentWord.form)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid package '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid package '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 30:
-                    if (!word.variableID && (!word.form || !dynamic_cast<TESCombatStyle*>(word.form)))
+                    if (!currentWord.variableID && (!currentWord.form || !dynamic_cast<TESCombatStyle*>(currentWord.form)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid combat style '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid combat style '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 33:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x39))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x39))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid weather '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid weather '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 42:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x5d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x5d))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Imagespace Modifier '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 43:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x5c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x5c))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid Imagespace '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid Imagespace '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 34:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x2d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x2d))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid NPC '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid NPC '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 35:
-                    if (!word.variableID &&
-                        (!word.form || (word.form->GetFormType() != 0x2d && word.form->GetFormType() != 0x0e)))
+                    if (!currentWord.variableID &&
+                        (!currentWord.form || (currentWord.form->GetFormType() != 0x2d && currentWord.form->GetFormType() != 0x0e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid owner '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid owner '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 36:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x58))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x58))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Effect Shader '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 52:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x6c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x6c))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 61:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x6b))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x6b))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid location '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid location '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 62:
                 case 78:
-                    if (!word.variableID)
+                    if (!currentWord.variableID)
                     {
-                        if (!word.form)
+                        if (!currentWord.form)
                         {
-                            char safeText[0x200];
-                            CopySafeText(safeText, word.text);
-                            ScriptCompiler_ScriptError(compileData, "Invalid form '%s' for parameter %s.\r\nCompiled script not saved!",
-                                          safeText, parameters[index].pParamName);
+                            char cleanedLine[0x200];
+                            CopySafeText(cleanedLine, currentWord.text);
+                            ScriptCompiler_ScriptError(apCompileData, "Invalid form '%s' for parameter %s.\r\nCompiled script not saved!",
+                                          cleanedLine, apParameters[index].pParamName);
                             return false;
                         }
-                        if (word.form->IsReference())
+                        if (currentWord.form->IsReference())
                         {
-                            char safeText[0x200];
-                            CopySafeText(safeText, word.text);
+                            char cleanedLine[0x200];
+                            CopySafeText(cleanedLine, currentWord.text);
                             ScriptCompiler_ScriptError(
-                                compileData,
+                                apCompileData,
                                 "Form '%s' for parameter %s is a reference, which is not allowed\r\nCompiled script not saved!",
-                                safeText, parameters[index].pParamName);
+                                cleanedLine, apParameters[index].pParamName);
                             return false;
                         }
                     }
                     break;
 
                 case 79:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x3d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x3d))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData, "Invalid Region '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData, "Invalid Region '%s' for parameter %s.\r\nCompiled script not saved!",
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 84:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x0c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0c))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid Damage Type '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid Damage Type '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 55:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x7c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x7c))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid EquipSlot '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid EquipSlot '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 67:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x7e))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x7e))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid BGSScene '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid BGSScene '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 69:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x7f))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x7f))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid BGSAssociationType '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 49:
-                    if (!word.variableID &&
-                        (!word.form || (word.form->GetFormType() != 0x65 && word.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID &&
+                        (!currentWord.form || (currentWord.form->GetFormType() != 0x65 && currentWord.form->GetFormType() != 0x5e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid VoiceType/FormList '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 75:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x3c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x3c))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid BGSReferenceEffect '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 77:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x86))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x86))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid sound category type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 80:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x06))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x06))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid BGSAction '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid BGSAction '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 5:
-                    if (!word.variableID && (!word.form || word.form->GetFormType() != 0x62))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x62))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
-                                      "Invalid ActorValue '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].pParamName);
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
+                                      "Invalid ActorValue '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                      apParameters[index].pParamName);
                         return false;
                     }
                     break;
 
                 case 86:
-                    if (!word.variableID &&
-                        (!word.form || (word.form->GetFormType() != 0x04 && word.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID &&
+                        (!currentWord.form || (currentWord.form->GetFormType() != 0x04 && currentWord.form->GetFormType() != 0x5e)))
                     {
-                        char safeText[0x200];
-                        CopySafeText(safeText, word.text);
-                        ScriptCompiler_ScriptError(compileData,
+                        char cleanedLine[0x200];
+                        CopySafeText(cleanedLine, currentWord.text);
+                        ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Keyword/FormList '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].pParamName);
+                                      cleanedLine, apParameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1608,7 +1608,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 default:
                     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                                   "Param type '%d' (referenced object) unimplemented in ScriptCompiler::StandardCompile.",
-                                  parameters[index].type);
+                                  apParameters[index].type);
                     return false;
                 }
             }
@@ -1616,17 +1616,17 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             char* output = line->output;
             output[line->uiOutputSize] = 'r';
             line->uiOutputSize++;
-            *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) = static_cast<unsigned short>(word.refIndex);
+            *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) = static_cast<unsigned short>(currentWord.refIndex);
             line->uiOutputSize += 2;
         }
         else
         {
-            switch (parameters[index].type)
+            switch (apParameters[index].type)
             {
             case 0:
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(length);
                 line->uiOutputSize += 2;
-                memcpy(&line->output[line->uiOutputSize], word.text, length);
+                memcpy(&line->output[line->uiOutputSize], currentWord.text, length);
                 line->uiOutputSize += length;
                 break;
 
@@ -1635,9 +1635,9 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             case 23:
             case 85: {
                 char* output = line->output;
-                if (word.refIndex)
+                if (currentWord.refIndex)
                 {
-                    if (word.variableType == 'G')
+                    if (currentWord.variableType == 'G')
                     {
                         output[line->uiOutputSize] = 'G';
                         line->uiOutputSize++;
@@ -1648,50 +1648,50 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         line->uiOutputSize++;
                     }
                     *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) =
-                        static_cast<unsigned short>(word.refIndex);
+                        static_cast<unsigned short>(currentWord.refIndex);
                     line->uiOutputSize += 2;
                 }
 
-                if (word.variableType != 'G')
+                if (currentWord.variableType != 'G')
                 {
-                    if (word.variableID > 0)
+                    if (currentWord.variableID > 0)
                     {
-                        output[line->uiOutputSize] = word.variableType;
+                        output[line->uiOutputSize] = currentWord.variableType;
                         line->uiOutputSize++;
                         *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) =
-                            static_cast<unsigned short>(word.variableID);
+                            static_cast<unsigned short>(currentWord.variableID);
                         line->uiOutputSize += 2;
                     }
-                    else if (parameters[index].type == 1 || parameters[index].type == 23 || parameters[index].type == 85)
+                    else if (apParameters[index].type == 1 || apParameters[index].type == 23 || apParameters[index].type == 85)
                     {
-                        if (!TESScript_IsAnInteger(word.text))
+                        if (!TESScript_IsAnInteger(currentWord.text))
                         {
-                            char safeText[0x200];
-                            CopySafeText(safeText, word.text);
-                            ScriptCompiler_ScriptError(compileData,
-                                          "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                          parameters[index].pParamName);
+                            char cleanedLine[0x200];
+                            CopySafeText(cleanedLine, currentWord.text);
+                            ScriptCompiler_ScriptError(apCompileData,
+                                          "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                          apParameters[index].pParamName);
                             return false;
                         }
                         output[line->uiOutputSize] = 'n';
                         line->uiOutputSize++;
-                        *reinterpret_cast<int*>(&output[line->uiOutputSize]) = atol(word.text);
+                        *reinterpret_cast<int*>(&output[line->uiOutputSize]) = atol(currentWord.text);
                         line->uiOutputSize += 4;
                     }
                     else
                     {
-                        if (!TESScript_IsAFloat(word.text))
+                        if (!TESScript_IsAFloat(currentWord.text))
                         {
-                            char safeText[0x200];
-                            CopySafeText(safeText, word.text);
-                            ScriptCompiler_ScriptError(compileData,
-                                          "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                          parameters[index].pParamName);
+                            char cleanedLine[0x200];
+                            CopySafeText(cleanedLine, currentWord.text);
+                            ScriptCompiler_ScriptError(apCompileData,
+                                          "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                          apParameters[index].pParamName);
                             return false;
                         }
                         output[line->uiOutputSize] = 'z';
                         line->uiOutputSize++;
-                        *reinterpret_cast<float*>(&output[line->uiOutputSize]) = static_cast<float>(atof(word.text));
+                        *reinterpret_cast<float*>(&output[line->uiOutputSize]) = static_cast<float>(atof(currentWord.text));
                         line->uiOutputSize += 4;
                     }
                 }
@@ -1702,15 +1702,15 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 short alignment;
                 for (alignment = 0; alignment < 5; ++alignment)
                 {
-                    if (!_stricmp(TESActorBaseData_pAlignmentNames[alignment], word.text))
+                    if (!_stricmp(TESActorBaseData_pAlignmentNames[alignment], currentWord.text))
                         break;
                 }
                 if (alignment == 5)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData, "Invalid alignment '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData, "Invalid alignment '%s' for parameter %s.\r\nCompiled script not saved!",
+                                  cleanedLine, apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = alignment;
@@ -1722,16 +1722,16 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 short stage;
                 for (stage = 0; stage < 7; ++stage)
                 {
-                    if (!_stricmp(pCriticalStageNames[stage], word.text))
+                    if (!_stricmp(pCriticalStageNames[stage], currentWord.text))
                         break;
                 }
                 if (stage == 7)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
-                                  "Invalid CriticalStage '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                  parameters[index].pParamName);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
+                                  "Invalid CriticalStage '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
+                                  apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = stage;
@@ -1743,16 +1743,16 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 int source = 4;
                 for (unsigned int i = 0; i < 4 && source == 4; ++i)
                 {
-                    if (!_stricmp(word.text, MagicSystem_GetCastingSourceName(i)))
+                    if (!_stricmp(currentWord.text, MagicSystem_GetCastingSourceName(i)))
                         source = i;
                 }
                 if (source >= 4)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Casting Source '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
+                                  cleanedLine, apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(source);
@@ -1764,15 +1764,15 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 int state = 3;
                 for (unsigned int i = 0; i < 3 && state == 3; ++i)
                 {
-                    if (!_stricmp(word.text, MagicSystem_GetWardStateName(i)))
+                    if (!_stricmp(currentWord.text, MagicSystem_GetWardStateName(i)))
                         state = i;
                 }
                 if (state >= 3)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData, "Invalid Ward State '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData, "Invalid Ward State '%s' for parameter %s.\r\nCompiled script not saved!",
+                                  cleanedLine, apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(state);
@@ -1781,21 +1781,21 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             break;
 
             case 87: {
-                BSFixedString entryName;
-                BSFixedString_ctor_char(&entryName, word.text);
-                int entryType = BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(&entryName);
+                BSFixedString propname;
+                BSFixedString_ctor_char(&propname, currentWord.text);
+                int entryType = BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(&propname);
                 if (!entryType)
                 {
-                    ScriptCompiler_ScriptError(compileData,
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Furniture Entry Type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  word.text, parameters[index].pParamName);
-                    BSFixedString_dtor(&entryName);
+                                  currentWord.text, apParameters[index].pParamName);
+                    BSFixedString_dtor(&propname);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
                     static_cast<unsigned short>(entryType);
                 line->uiOutputSize += 2;
-                BSFixedString_dtor(&entryName);
+                BSFixedString_dtor(&propname);
             }
             break;
 
@@ -1803,16 +1803,16 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 short rank;
                 for (rank = 0; rank < 9; ++rank)
                 {
-                    if (!_stricmp(BGSRelationship_pRelationshipText[rank], word.text))
+                    if (!_stricmp(BGSRelationship_pRelationshipText[rank], currentWord.text))
                         break;
                 }
                 if (rank == 9)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Relationship Rank '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
+                                  cleanedLine, apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = rank;
@@ -1821,23 +1821,23 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             break;
 
             case 63: {
-                TESQuest* quest = compileData->script ? compileData->script->GetOwnerQuest() : nullptr;
+                TESQuest* quest = apCompileData->script ? apCompileData->script->GetOwnerQuest() : nullptr;
                 if (!quest)
                 {
-                    ScriptCompiler_ScriptError(compileData, "No owner quest on script for parameter %s.\r\nCompiled script not saved!",
-                                  parameters[index].pParamName);
+                    ScriptCompiler_ScriptError(apCompileData, "No owner quest on script for parameter %s.\r\nCompiled script not saved!",
+                                  apParameters[index].pParamName);
                     return false;
                 }
                 BSFixedString aliasName;
-                BGSBaseAlias* alias = TESQuest_GetAlias_BSFixedString(quest, BSFixedString_ctor_char(&aliasName, word.text));
+                BGSBaseAlias* alias = TESQuest_GetAlias_BSFixedString(quest, BSFixedString_ctor_char(&aliasName, currentWord.text));
                 BSFixedString_dtor(&aliasName);
                 if (!alias)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Alias '%s' for parameter %s in owner quest '%s'.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName, quest->GetFormEditorID());
+                                  cleanedLine, apParameters[index].pParamName, quest->GetFormEditorID());
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
@@ -1847,46 +1847,46 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             break;
 
             case 41: {
-                BSFixedString statName;
-                BSFixedString_ctor_char(&statName, word.text);
+                BSFixedString currFixedString;
+                BSFixedString_ctor_char(&currFixedString, currentWord.text);
                 uint32_t stat = 0;
-                if (!MiscStatManager_GetValue(&statName, &stat))
+                if (!MiscStatManager_GetValue(&currFixedString, &stat))
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData, "Invalid misc stat '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
-                    BSFixedString_dtor(&statName);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData, "Invalid misc stat '%s' for parameter %s.\r\nCompiled script not saved!",
+                                  cleanedLine, apParameters[index].pParamName);
+                    BSFixedString_dtor(&currFixedString);
                     return false;
                 }
                 uint32_t statHash = 0;
-                BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&statName), 0, 0);
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&currFixedString), 0, 0);
                 *reinterpret_cast<uint32_t*>(&line->output[line->uiOutputSize]) = statHash;
                 line->uiOutputSize += 4;
-                BSFixedString_dtor(&statName);
+                BSFixedString_dtor(&currFixedString);
             }
             break;
 
             case 28: {
-                if (!TESScript_IsAnInteger(word.text))
+                if (!TESScript_IsAnInteger(currentWord.text))
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from "
                                   "0-%d.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName, 6);
+                                  cleanedLine, apParameters[index].pParamName, 6);
                     return false;
                 }
-                int crimeType = atol(word.text);
+                int crimeType = atol(currentWord.text);
                 if (crimeType < 0 || crimeType > 6)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from "
                                   "0-%d.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName, 6);
+                                  cleanedLine, apParameters[index].pParamName, 6);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
@@ -1896,11 +1896,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             break;
 
             case 8: {
-                char axis = static_cast<char>(toupper(word.text[0]));
+                char axis = static_cast<char>(toupper(currentWord.text[0]));
                 if (axis != 'X' && axis != 'Y' && axis != 'Z')
                 {
-                    ScriptCompiler_ScriptError(compileData, "Axis (X,Y,Z) required for parameter %s.\r\nCompiled script not saved!",
-                                  parameters[index].pParamName);
+                    ScriptCompiler_ScriptError(apCompileData, "Axis (X,Y,Z) required for parameter %s.\r\nCompiled script not saved!",
+                                  apParameters[index].pParamName);
                     return false;
                 }
                 line->output[line->uiOutputSize] = axis;
@@ -1910,15 +1910,15 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
             case 18: {
                 int sex = 2;
-                if (!_stricmp(word.text, sexName[0]))
+                if (!_stricmp(currentWord.text, sexName[0]))
                     sex = 0;
-                else if (!_stricmp(word.text, sexName[1]))
+                else if (!_stricmp(currentWord.text, sexName[1]))
                     sex = 1;
                 if (sex == 2)
                 {
-                    ScriptCompiler_ScriptError(compileData,
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Sex (Male, Female) required for parameter %s.\r\nCompiled script not saved!",
-                                  parameters[index].pParamName);
+                                  apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(sex);
@@ -1930,7 +1930,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 int group = 255;
                 for (int i = 0; i < 3; ++i)
                 {
-                    if (!_stricmp(word.text, animGroupInfo[i]))
+                    if (!_stricmp(currentWord.text, animGroupInfo[i]))
                     {
                         group = i;
                         break;
@@ -1938,11 +1938,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 }
                 if (group == 255)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData,
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData,
                                   "Animation group \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
+                                  cleanedLine, apParameters[index].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(group);
@@ -1953,15 +1953,15 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             case 32: {
                 FindObjectTypeHelper helper;
                 helper.vtable = FindObjectTypeHelper_vftable;
-                helper.typeName = word.text;
+                helper.typeName = currentWord.text;
                 helper.formType = 0x7e;
                 IFormFactory_VisitObjectFactories(&helper);
                 if (helper.formType == 0x7e)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
-                    ScriptCompiler_ScriptError(compileData, "Form Type \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].pParamName);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
+                    ScriptCompiler_ScriptError(apCompileData, "Form Type \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
+                                  cleanedLine, apParameters[index].pParamName);
                     IFormFactory_IFactoryVisitor_dtor(&helper);
                     return false;
                 }
@@ -1974,16 +1974,16 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
             case 81: {
                 FindMovementIdleEnumHelper helper;
-                InitMovementIdleHelper(&helper, word.text);
+                InitMovementIdleHelper(&helper, currentWord.text);
                 MovementLargeDelta_ForEachPossibleFromState(&helper);
                 if (!helper.found)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
                     ScriptCompiler_ScriptError(
-                        compileData,
+                        apCompileData,
                         "Movement Select Idle From State \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                        safeText, parameters[index].pParamName);
+                        cleanedLine, apParameters[index].pParamName);
                     MovementLargeDelta_IEnumVisitor_dtor(&helper);
                     return false;
                 }
@@ -1995,16 +1995,16 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
             case 82: {
                 FindMovementIdleEnumHelper helper;
-                InitMovementIdleHelper(&helper, word.text);
+                InitMovementIdleHelper(&helper, currentWord.text);
                 MovementLargeDelta_ForEachPossibleToState(&helper);
                 if (!helper.found)
                 {
-                    char safeText[0x200];
-                    CopySafeText(safeText, word.text);
+                    char cleanedLine[0x200];
+                    CopySafeText(cleanedLine, currentWord.text);
                     ScriptCompiler_ScriptError(
-                        compileData,
+                        apCompileData,
                         "Movement Select Idle To State \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                        safeText, parameters[index].pParamName);
+                        cleanedLine, apParameters[index].pParamName);
                     MovementLargeDelta_IEnumVisitor_dtor(&helper);
                     return false;
                 }
@@ -2016,7 +2016,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
             default:
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Param type '%d' unimplemented in ScriptCompiler::StandardCompile.",
-                              parameters[index].type);
+                              apParameters[index].type);
                 return false;
             }
         }
@@ -2024,7 +2024,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
     if (line->uiOffset < line->uiSize)
     {
-        ScriptCompiler_ScriptError(compileData, "Expected end of line.\r\nCompiled script not saved!");
+        ScriptCompiler_ScriptError(apCompileData, "Expected end of line.\r\nCompiled script not saved!");
         return false;
     }
     return true;
@@ -2035,9 +2035,9 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 namespace ns_ScriptCompiler_MessageBoxCompile_TESScriptCompiler {
 void ScriptCompiler_MessageBoxCompile_bool(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64 asParamCount, unsigned __int64 apParameters, unsigned __int64 apScriptLine, unsigned __int64 apCompileData)
 {
-	ScriptCompiler_MessageBoxCompile_bool(auiArg0, auiArg1, auiArg2, auiArg3, 1, 0);
+	ScriptCompiler_MessageBoxCompile_bool(asParamCount, apParameters, apScriptLine, apCompileData, 1, 0);
 }
 }   // namespace ns_ScriptCompiler_MessageBoxCompile_TESScriptCompiler
 
@@ -2045,9 +2045,9 @@ void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64 auiArg0
 namespace ns_ScriptCompiler_MessageCompile {
 void ScriptCompiler_MessageBoxCompile_bool(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void ScriptCompiler_MessageCompile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void ScriptCompiler_MessageCompile(unsigned __int64 asParamCount, unsigned __int64 apParameters, unsigned __int64 apScriptLine, unsigned __int64 apCompileData)
 {
-	ScriptCompiler_MessageBoxCompile_bool(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0);
+	ScriptCompiler_MessageBoxCompile_bool(asParamCount, apParameters, apScriptLine, apCompileData, 0, 0);
 }
 }   // namespace ns_ScriptCompiler_MessageCompile
 
@@ -2055,9 +2055,9 @@ void ScriptCompiler_MessageCompile(unsigned __int64 auiArg0, unsigned __int64 au
 namespace ns_ScriptCompiler_OldMessageCompile {
 void ScriptCompiler_MessageBoxCompile_bool(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void ScriptCompiler_OldMessageCompile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void ScriptCompiler_OldMessageCompile(unsigned __int64 asParamCount, unsigned __int64 apParameters, unsigned __int64 apScriptLine, unsigned __int64 apCompileData)
 {
-	ScriptCompiler_MessageBoxCompile_bool(auiArg0, auiArg1, auiArg2, auiArg3, 0, 1);
+	ScriptCompiler_MessageBoxCompile_bool(asParamCount, apParameters, apScriptLine, apCompileData, 0, 1);
 }
 }   // namespace ns_ScriptCompiler_OldMessageCompile
 
@@ -2087,23 +2087,23 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*);
 unsigned char ScriptCompiler_GetFunction(void*);
 
-unsigned char ScriptCompiler_IsValidVariableName(Object* apThis)
+unsigned char ScriptCompiler_IsValidVariableName(Object* apVarName)
 {
-	Localm228 kLocalm228;
-	if (apThis)
+	Localm228 checkword;
+	if (apVarName)
 	{
-	if (apThis->u0)
+	if (apVarName->u0)
 	{
 	unsigned __int64 r0 = TESForm_GetFormByEditorID_char();
 	if (!r0)
 	{
-	kLocalm228.u200 = (unsigned int)r0;
-	kLocalm228.u208 = r0;
-	kLocalm228.u204 = (unsigned char)r0;
-	kLocalm228.u210 = r0;
-	memset(&kLocalm228, 0, 0x200);
-	strcpy_s((char*)&kLocalm228, 0x200, (const char*)apThis);
-	unsigned char function = ScriptCompiler_GetFunction(&kLocalm228);
+	checkword.u200 = (unsigned int)r0;
+	checkword.u208 = r0;
+	checkword.u204 = (unsigned char)r0;
+	checkword.u210 = r0;
+	memset(&checkword, 0, 0x200);
+	strcpy_s((char*)&checkword, 0x200, (const char*)apVarName);
+	unsigned char function = ScriptCompiler_GetFunction(&checkword);
 	return !(unsigned char)function;
 	}
 	}
@@ -2165,22 +2165,22 @@ public:
 // src: PC_PDB_2019 0x1404eb730
 void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* text, ...)
 {
-    char cErrorMessage[0x110];
+    char buffer[0x110];
 
-    ((int (__cdecl*)(char*, const char*, ...))imp_vsprintf)(cErrorMessage, text, (va_list)((uint8_t*)&text + 8));
+    ((int (__cdecl*)(char*, const char*, ...))imp_vsprintf)(buffer, text, (va_list)((uint8_t*)&text + 8));
 
-    BSString result;
-    result.data = nullptr;
-    result.length = 0;
+    BSString cErrorMessage;
+    cErrorMessage.data = nullptr;
+    cErrorMessage.length = 0;
 
     const char* scriptName = apCompileData->cScriptName.data;
     const char* name = scriptName ? scriptName : str_empty;
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&result, str_SCRIPTS_Script_s_line_u_s, name, apCompileData->uiLastLineNumber, cErrorMessage);
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&cErrorMessage, str_SCRIPTS_Script_s_line_u_s, name, apCompileData->uiLastLineNumber, buffer);
 
     if (apCompileData->eCompilerIndex == 1)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, cErrorMessage);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, buffer);
 
-    char* data = result.data;
+    char* data = cErrorMessage.data;
     if (data) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2248,54 +2248,54 @@ bool ScriptCompiler_CompileLine(Context* context, Script* source, ScriptCompileD
 bool ScriptCompileData_VerifyReferencedObjectList(ScriptCompileData* target);
 void Script_Init(Script* source, ScriptCompileData* target);
 
-bool ScriptCompiler_Compile(Context* context, Script* source, ScriptCompileData* target)
+bool ScriptCompiler_Compile(Context* context, Script* apScript, ScriptCompileData* apCompileData)
 {
-    if (!source || !target)
+    if (!apScript || !apCompileData)
         return false;
-    source->m_header_bIsCompiled = 0;
-    target->header_bIsQuestScript = source->m_header_bIsQuestScript;
-    target->header_bIsMagicEffectScript = source->m_header_bIsMagicEffectScript;
-    target->header_m_uiLastID = source->m_header_m_uiLastID;
-    if (target->input) {
-        while (ScriptCompiler_GetNextExpression(context, target) != 0xffff) {
+    apScript->m_header_bIsCompiled = 0;
+    apCompileData->header_bIsQuestScript = apScript->m_header_bIsQuestScript;
+    apCompileData->header_bIsMagicEffectScript = apScript->m_header_bIsMagicEffectScript;
+    apCompileData->header_m_uiLastID = apScript->m_header_m_uiLastID;
+    if (apCompileData->input) {
+        while (ScriptCompiler_GetNextExpression(context, apCompileData) != 0xffff) {
         }
-        if (target->eLastError > 0)
+        if (apCompileData->eLastError > 0)
             return false;
-        target->uiLastLineNumber = 0;
-        if (!target->bIsPartialScript) {
-            ListNode* node = &target->listLines;
+        apCompileData->uiLastLineNumber = 0;
+        if (!apCompileData->bIsPartialScript) {
+            ListNode* node = &apCompileData->listLines;
             if (!node || (!node->next && !node->item)) {
-                ScriptCompiler_ScriptError(target, &str_You_need_to_start_scripts_with_scriptnam);
+                ScriptCompiler_ScriptError(apCompileData, &str_You_need_to_start_scripts_with_scriptnam);
                 return false;
             }
             int32_t kind = node->item->sExpression;
             if (kind == 0xffff)
                 return false;
             if (kind != 0x1d) {
-                ScriptCompiler_ScriptError(target, &str_You_need_to_start_scripts_with_scriptnam);
+                ScriptCompiler_ScriptError(apCompileData, &str_You_need_to_start_scripts_with_scriptnam);
                 return false;
             }
-            if (!ScriptCompiler_VerifyBlocks(context, target))
+            if (!ScriptCompiler_VerifyBlocks(context, apCompileData))
                 return false;
         }
     }
-    ListNode* node = &target->listLines;
+    ListNode* node = &apCompileData->listLines;
     if (node) {
         do {
             if (!node->next && !node->item)
                 break;
             SCRIPT_LINE* item = node->item;
-            target->uiLastLineNumber = item->uiLineNumber;
-            if (!ScriptCompiler_CompileLine(context, source, target, item))
+            apCompileData->uiLastLineNumber = item->uiLineNumber;
+            if (!ScriptCompiler_CompileLine(context, apScript, apCompileData, item))
                 return false;
             node = node->next;
         } while (node);
     }
-    target->header_dataSize = target->uiOutputOffset;
-    if (!ScriptCompileData_VerifyReferencedObjectList(target))
+    apCompileData->header_dataSize = apCompileData->uiOutputOffset;
+    if (!ScriptCompileData_VerifyReferencedObjectList(apCompileData))
         return false;
-    Script_Init(source, target);
-    source->m_header_bIsCompiled = 1;
+    Script_Init(apScript, apCompileData);
+    apScript->m_header_bIsCompiled = 1;
     return true;
 }
 }   // namespace ns_ScriptCompiler_Compile
@@ -2785,24 +2785,24 @@ protected:
 
 // Checks that every statement lies in a begin/end block and that blocks are neither nested nor unbalanced.
 // src: PC_PDB_2019 0x1404ecc00
-bool ScriptCompiler::VerifyBlocks(ScriptCompileData* data)
+bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
 {
     bool inBlock = false;
-    for (BSSimpleList<ScriptLine*>* node = &data->lines; node && (node->m_pkNext || node->m_item); node = node->m_pkNext) {
+    for (BSSimpleList<ScriptLine*>* node = &apCompileData->lines; node && (node->m_pkNext || node->m_item); node = node->m_pkNext) {
         ScriptLine* line = node->m_item;
         switch (line->statement) {
         case 0x10:
             if (inBlock) {
-                data->errorLine = line->lineNumber;
-                ScriptError(data, "Nested begin/end blocks are not allowed.");
+                apCompileData->errorLine = line->lineNumber;
+                ScriptError(apCompileData, "Nested begin/end blocks are not allowed.");
                 return false;
             }
             inBlock = true;
             break;
         case 0x11:
             if (!inBlock) {
-                data->errorLine = line->lineNumber;
-                ScriptError(data, "End without matching Begin.");
+                apCompileData->errorLine = line->lineNumber;
+                ScriptError(apCompileData, "End without matching Begin.");
                 return false;
             }
             inBlock = false;
@@ -2815,8 +2815,8 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* data)
             break;
         default:
             if (!inBlock) {
-                data->errorLine = line->lineNumber;
-                ScriptError(data, str_All_script_commands_must_be_inside_a_beg);
+                apCompileData->errorLine = line->lineNumber;
+                ScriptError(apCompileData, str_All_script_commands_must_be_inside_a_beg);
                 return false;
             }
             break;
@@ -2851,23 +2851,23 @@ struct ScriptBlock;
 
 void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* message, ...);
 
-int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompiler* compiler, const uint32_t& beginLine)
+int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompiler* apCompileData, const uint32_t& apStartingLine)
 {
     int32_t statementCount = 0;
     int32_t foundEnd = 0;
-    for (ScriptLineNode* node = &compiler->lines;
+    for (ScriptLineNode* node = &apCompileData->lines;
          node && (node->next || node->line); node = node->next)
     {
         if (foundEnd)
             return statementCount;
 
         ScriptLine* line = node->line;
-        if (line->number > beginLine)
+        if (line->number > apStartingLine)
         {
             switch (line->opcode)
             {
             case 0x10:
-                ScriptCompiler_ScriptError(compiler, "Nested begin/end blocks are not allowed.");
+                ScriptCompiler_ScriptError(apCompileData, "Nested begin/end blocks are not allowed.");
                 return -1;
             case 0x11:
                 foundEnd = 1;
@@ -2877,7 +2877,7 @@ int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompiler* compi
             case 0x14:
                 break;
             case 0xffff:
-                ScriptCompiler_ScriptError(compiler, "Begin without matching end starting on line %u.", beginLine);
+                ScriptCompiler_ScriptError(apCompileData, "Begin without matching end starting on line %u.", apStartingLine);
                 return -1;
             default:
                 ++statementCount;
@@ -2888,7 +2888,7 @@ int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompiler* compi
     if (foundEnd)
         return statementCount;
 
-    ScriptCompiler_ScriptError(compiler, "Mismatched begin/end block starting on line %u.", beginLine);
+    ScriptCompiler_ScriptError(apCompileData, "Mismatched begin/end block starting on line %u.", apStartingLine);
     return -1;
 }
 }   // namespace ns_ScriptCompiler_CountBlockLines
@@ -2922,14 +2922,14 @@ void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ..
 // Counts the lines after the given one up to the else/elseif/endif that closes its block, skipping nested
 // if blocks (at most 10 deep) and lines of types 0x12-0x14. Reports an error and returns -1 when the block
 // is never closed, nests too deep or meets a mismatched if/else/endif.
-int ScriptCompiler::CountIfLines(ScriptCompiler* compiler, const uint32_t* line)
+int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const uint32_t* apStartingLine)
 {
     int count = 0;
     int depth = 0;
     int found = 0;
-    for (ScriptLineNode* node = &compiler->lines; node && (node->next || node->item) && !found; node = node->next) {
+    for (ScriptLineNode* node = &apCompileData->lines; node && (node->next || node->item) && !found; node = node->next) {
         ScriptLine* current = node->item;
-        if (current->lineNumber > *line) {
+        if (current->lineNumber > *apStartingLine) {
             switch (current->token) {
             case 0x12:
             case 0x13:
@@ -2939,7 +2939,7 @@ int ScriptCompiler::CountIfLines(ScriptCompiler* compiler, const uint32_t* line)
                 ++depth;
                 ++count;
                 if (depth >= 10) {
-                    ScriptCompiler_ScriptError(compiler, "Max nesting of %d exceeded.", 10);
+                    ScriptCompiler_ScriptError(apCompileData, "Max nesting of %d exceeded.", 10);
                     return -1;
                 }
                 break;
@@ -2959,7 +2959,7 @@ int ScriptCompiler::CountIfLines(ScriptCompiler* compiler, const uint32_t* line)
                 }
                 break;
             case 0xffff:
-                ScriptCompiler_ScriptError(compiler, "Mismatched if/else/endif.");
+                ScriptCompiler_ScriptError(apCompileData, "Mismatched if/else/endif.");
                 return -1;
             default:
                 ++count;
@@ -2969,7 +2969,7 @@ int ScriptCompiler::CountIfLines(ScriptCompiler* compiler, const uint32_t* line)
     }
     if (found)
         return count;
-    ScriptCompiler_ScriptError(compiler, str_Mismatched_if_else_endif_block_starting, *line);
+    ScriptCompiler_ScriptError(apCompileData, str_Mismatched_if_else_endif_block_starting, *apStartingLine);
     return -1;
 }
 }   // namespace ns_ScriptCompiler_CountIfLines
@@ -3061,78 +3061,78 @@ struct DiagnosticName {
     }
 };
 
-unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptCompileData* data, const ScriptLine* line,
-                       const char* input, char* output) {
-    size_t length = strlen(input);
+unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptCompileData* apCompileData, const ScriptLine* apScriptLine,
+                       const char* apPostfix, char* apExpLine) {
+    size_t length = strlen(apPostfix);
     unsigned written = 0;
-    for (unsigned offset = 0; offset < length; ++offset) {
-        if (isalpha(static_cast<unsigned char>(input[offset])) || input[offset] == '"') {
-            ScriptToken token;
-            if (!ScriptCompiler_GetNextWord(data, &token, input, &offset, true, true))
+    for (unsigned n = 0; n < length; ++n) {
+        if (isalpha(static_cast<unsigned char>(apPostfix[n])) || apPostfix[n] == '"') {
+            ScriptToken currentWord;
+            if (!ScriptCompiler_GetNextWord(apCompileData, &currentWord, apPostfix, &n, true, true))
                 return 0;
-            if (token.reference) {
-                if (token.kind == 'G')
-                    output[written++] = token.kind;
+            if (currentWord.reference) {
+                if (currentWord.kind == 'G')
+                    apExpLine[written++] = currentWord.kind;
                 else
-                    output[written++] = 'r';
-                *reinterpret_cast<unsigned short*>(output + written) = static_cast<unsigned short>(token.reference);
+                    apExpLine[written++] = 'r';
+                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.reference);
                 written += 2;
             }
-            if (token.variable > 0) {
-                output[written++] = token.kind;
-                *reinterpret_cast<unsigned short*>(output + written) = static_cast<unsigned short>(token.variable);
+            if (currentWord.variable > 0) {
+                apExpLine[written++] = currentWord.kind;
+                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.variable);
                 written += 2;
-            } else if (token.kind == 'X') {
-                output[written++] = token.kind;
-                *reinterpret_cast<unsigned short*>(output + written) = static_cast<unsigned short>(token.opcode);
+            } else if (currentWord.kind == 'X') {
+                apExpLine[written++] = currentWord.kind;
+                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.opcode);
                 written += 2;
                 ScriptFunction* function = 0;
-                if (token.opcode >= 0x100 && token.opcode < 0x309)
-                    function = &scriptConsole[token.opcode - 0x100];
-                else if (token.opcode >= 0x1000 && token.opcode < 0x1332)
-                    function = &scriptFunctions_2[token.opcode - 0x1000];
+                if (currentWord.opcode >= 0x100 && currentWord.opcode < 0x309)
+                    function = &scriptConsole[currentWord.opcode - 0x100];
+                else if (currentWord.opcode >= 0x1000 && currentWord.opcode < 0x1332)
+                    function = &scriptFunctions_2[currentWord.opcode - 0x1000];
                 if (!function) {
-                    ScriptCompiler_ScriptError(data, "Syntax Error.  Undefined function '%s'.", DiagnosticName(token.text).text);
+                    ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Undefined function '%s'.", DiagnosticName(currentWord.text).text);
                     return 0;
                 }
-                if (function->referenceFunction && data->questScript && !token.reference) {
-                    ScriptCompiler_ScriptError(data, "Reference function '%s' requires explicit reference in quest script.", DiagnosticName(token.text).text);
+                if (function->referenceFunction && apCompileData->questScript && !currentWord.reference) {
+                    ScriptCompiler_ScriptError(apCompileData, "Reference function '%s' requires explicit reference in quest script.", DiagnosticName(currentWord.text).text);
                     return 0;
                 }
                 if (function->parameters) {
                     const ScriptParameter* parameters = function->parameters;
                     CompileFunction compile = function->compile;
                     unsigned short paramCount = function->paramCount;
-                    ScriptLine arguments;
-                    strcpy_s(arguments.line, sizeof(arguments.line), input + offset);
-                    arguments.outputSize = 0;
-                    arguments.lineNumber = line->lineNumber;
-                    if (!compile(paramCount, parameters, &arguments, data))
+                    ScriptLine tempLine;
+                    strcpy_s(tempLine.line, sizeof(tempLine.line), apPostfix + n);
+                    tempLine.outputSize = 0;
+                    tempLine.lineNumber = apScriptLine->lineNumber;
+                    if (!compile(paramCount, parameters, &tempLine, apCompileData))
                         return 0;
-                    unsigned size = arguments.outputSize;
-                    *reinterpret_cast<unsigned short*>(output + written) = static_cast<unsigned short>(size);
+                    unsigned size = tempLine.outputSize;
+                    *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(size);
                     written += 2;
-                    memcpy(output + written, arguments.output, size);
+                    memcpy(apExpLine + written, tempLine.output, size);
                     written += size;
-                    offset += arguments.offset;
+                    n += tempLine.offset;
                 } else {
-                    *reinterpret_cast<unsigned short*>(output + written) = 0;
+                    *reinterpret_cast<unsigned short*>(apExpLine + written) = 0;
                     written += 2;
                 }
-            } else if (token.kind != 'G') {
-                if (token.reference || !ScriptCompileData_GetReferencedObject_SCRIPT_WORD(data, &token, false, false)) {
-                    ScriptCompiler_ScriptError(data, "Syntax Error.  Unknown command '%s'.", DiagnosticName(token.text).text);
+            } else if (currentWord.kind != 'G') {
+                if (currentWord.reference || !ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, &currentWord, false, false)) {
+                    ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Unknown command '%s'.", DiagnosticName(currentWord.text).text);
                     return 0;
                 }
-                output[written++] = 'Z';
-                *reinterpret_cast<unsigned short*>(output + written) = static_cast<unsigned short>(token.reference);
+                apExpLine[written++] = 'Z';
+                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.reference);
                 written += 2;
             }
         }
-        if (offset < length)
-            output[written++] = input[offset];
+        if (n < length)
+            apExpLine[written++] = apPostfix[n];
     }
-    output[written + 1] = 0;
+    apExpLine[written + 1] = 0;
     return written;
 }
 }   // namespace ns_ScriptCompiler_ReplaceVariablesAndFunctions
@@ -3249,109 +3249,109 @@ extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
 extern const char str_Syntax_Error_Mismatched_quotes[], str_Syntax_Error_Reference_not_allowed_in_th[], str_Syntax_Error_Invalid_reference_syntax[], str_Unknown_object_s[];
 extern const char str_Unknown_variable_or_function_s[], str_Syntax_error_Invalid_reference_s_only_qu[], str_Syntax_error_Functions_may_not_be_called[];
 
-int ScriptCompiler_GetNextWord(ScriptCompileData* context, SCRIPT_WORD* token, char* input,
-                  unsigned& offset, bool allowReference, bool allowBase) {
-    while (input[offset] == ' ' || input[offset] == '\t' || input[offset] == ',')
-        ++offset;
+int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* apNextWord, char* apExpLine,
+                  unsigned& auiLineOffset, bool abAllowVariable, bool abAllowUnknownRef) {
+    while (apExpLine[auiLineOffset] == ' ' || apExpLine[auiLineOffset] == '\t' || apExpLine[auiLineOffset] == ',')
+        ++auiLineOffset;
     int length = 0;
-    if (input[offset] == '"') {
+    if (apExpLine[auiLineOffset] == '"') {
         int quotes = 0;
-        for (int i = static_cast<int>(offset); input[i]; ++i)
-            if (input[i] == '"')
+        for (int i = static_cast<int>(auiLineOffset); apExpLine[i]; ++i)
+            if (apExpLine[i] == '"')
                 ++quotes;
         if (quotes < 2 || (quotes & 1)) {
-            ScriptCompiler_ScriptError(context, str_Syntax_Error_Mismatched_quotes);
+            ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Mismatched_quotes);
             return 0;
         }
-        char* open = strchr(input + offset, '"');
+        char* open = strchr(apExpLine + auiLineOffset, '"');
         *open = ' ';
-        char* close = strchr(input + offset, '"');
+        char* close = strchr(apExpLine + auiLineOffset, '"');
         *close = 0;
-        strcpy_s(token->text, sizeof(token->text), open + 1);
-        length = static_cast<int>(strlen(token->text));
+        strcpy_s(apNextWord->text, sizeof(apNextWord->text), open + 1);
+        length = static_cast<int>(strlen(apNextWord->text));
         *open = '"';
         *close = '"';
-        offset += length + 2;
+        auiLineOffset += length + 2;
         // A dot after a quoted name starts a qualified reference.
-        if (input[offset] == '.') {
-            if (!allowReference) {
-                ScriptCompiler_ScriptError(context, str_Syntax_Error_Reference_not_allowed_in_th);
+        if (apExpLine[auiLineOffset] == '.') {
+            if (!abAllowVariable) {
+                ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Reference_not_allowed_in_th);
                 return 0;
             }
-            if (token->uiRefObjectIndex > 0) {
-                ScriptCompiler_ScriptError(context, str_Syntax_Error_Invalid_reference_syntax);
+            if (apNextWord->uiRefObjectIndex > 0) {
+                ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Invalid_reference_syntax);
                 return 0;
             }
-            ++offset;
-            if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase)) {
-                char display[512];
-                token->diagnosticText(display);
-                ScriptCompiler_ScriptError(context, str_Unknown_object_s, display);
+            ++auiLineOffset;
+            if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef)) {
+                char cleanedLine[512];
+                apNextWord->diagnosticText(cleanedLine);
+                ScriptCompiler_ScriptError(apCompileData, str_Unknown_object_s, cleanedLine);
                 return 0;
             }
-            return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
+            return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
         }
-        token->text[length] = 0;
+        apNextWord->text[length] = 0;
     }
 
     if (length == 0) {
-        while (isalnum(static_cast<unsigned char>(input[offset])) ||
-               input[offset] == '-' || input[offset] == '.' || input[offset] == '_') {
-            token->text[length++] = input[offset++];
-            if (token->text[length - 1] == '.') {
-                if (isalpha(static_cast<unsigned char>(token->text[0]))) {
-                    if (!allowReference) {
-                        ScriptCompiler_ScriptError(context, str_Syntax_Error_Reference_not_allowed_in_th);
+        while (isalnum(static_cast<unsigned char>(apExpLine[auiLineOffset])) ||
+               apExpLine[auiLineOffset] == '-' || apExpLine[auiLineOffset] == '.' || apExpLine[auiLineOffset] == '_') {
+            apNextWord->text[length++] = apExpLine[auiLineOffset++];
+            if (apNextWord->text[length - 1] == '.') {
+                if (isalpha(static_cast<unsigned char>(apNextWord->text[0]))) {
+                    if (!abAllowVariable) {
+                        ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Reference_not_allowed_in_th);
                         return 0;
                     }
-                    if (token->uiRefObjectIndex != 0) {
-                        ScriptCompiler_ScriptError(context, str_Syntax_Error_Invalid_reference_syntax);
+                    if (apNextWord->uiRefObjectIndex != 0) {
+                        ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Invalid_reference_syntax);
                         return 0;
                     }
-                    token->text[length - 1] = 0;
-                    if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase)) {
-                        char display[512];
-                        token->diagnosticText(display);
-                        ScriptCompiler_ScriptError(context, str_Unknown_object_s, display);
+                    apNextWord->text[length - 1] = 0;
+                    if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef)) {
+                        char cleanedLine[512];
+                        apNextWord->diagnosticText(cleanedLine);
+                        ScriptCompiler_ScriptError(apCompileData, str_Unknown_object_s, cleanedLine);
                         return 0;
                     }
-                    return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
+                    return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
                 }
-                if (isdigit(static_cast<unsigned char>(token->text[0])) && allowReference &&
-                    token->uiRefObjectIndex == 0 && !isdigit(static_cast<unsigned char>(input[offset]))) {
-                    token->text[length - 1] = 0;
-                    if (ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase))
-                        return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
-                    token->text[length - 1] = '.';
+                if (isdigit(static_cast<unsigned char>(apNextWord->text[0])) && abAllowVariable &&
+                    apNextWord->uiRefObjectIndex == 0 && !isdigit(static_cast<unsigned char>(apExpLine[auiLineOffset]))) {
+                    apNextWord->text[length - 1] = 0;
+                    if (ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef))
+                        return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
+                    apNextWord->text[length - 1] = '.';
                 }
             }
-            token->text[length] = 0;
+            apNextWord->text[length] = 0;
         }
     }
 
-    if (allowReference) {
-        if (token->uiRefObjectIndex > 0) {
-            if (!ScriptCompileData_GetVariable(context, token) && !ScriptCompiler_GetFunction(token)) {
-                char display[512];
-                token->diagnosticText(display);
-                ScriptCompiler_ScriptError(context, str_Unknown_variable_or_function_s, display);
+    if (abAllowVariable) {
+        if (apNextWord->uiRefObjectIndex > 0) {
+            if (!ScriptCompileData_GetVariable(apCompileData, apNextWord) && !ScriptCompiler_GetFunction(apNextWord)) {
+                char cleanedLine[512];
+                apNextWord->diagnosticText(cleanedLine);
+                ScriptCompiler_ScriptError(apCompileData, str_Unknown_variable_or_function_s, cleanedLine);
                 return 0;
             }
-            ScriptReference* ref = ScriptCompileData_GetReferencedObject_uint(context, token->uiRefObjectIndex);
+            ScriptReference* ref = ScriptCompileData_GetReferencedObject_uint(apCompileData, apNextWord->uiRefObjectIndex);
             TESObjectREFR* object = dynamic_cast<TESObjectREFR*>(ref->form);
             TESQuest* quest = dynamic_cast<TESQuest*>(ref->form);
-            if (!object && !quest && !allowBase) {
+            if (!object && !quest && !abAllowUnknownRef) {
                 if (ref->form)
-                    ScriptCompiler_ScriptError(context, str_Syntax_error_Invalid_reference_s_only_qu, ref->form->GetFormEditorID());
+                    ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Invalid_reference_s_only_qu, ref->form->GetFormEditorID());
                 return 0;
             }
-            if (quest && token->cVariableType == 'X') {
-                ScriptCompiler_ScriptError(context, str_Syntax_error_Functions_may_not_be_called);
+            if (quest && apNextWord->cVariableType == 'X') {
+                ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Functions_may_not_be_called);
                 return 0;
             }
         }
-        if (token->cVariableType == 0 && !ScriptCompileData_GetVariable(context, token))
-            ScriptCompiler_GetFunction(token);
+        if (apNextWord->cVariableType == 0 && !ScriptCompileData_GetVariable(apCompileData, apNextWord))
+            ScriptCompiler_GetFunction(apNextWord);
     }
     return length;
 }
@@ -3496,10 +3496,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScriptCompiler_lambda_70a65a26_operator_call(const uint32_t& key, void* const& item)
+bool TESScriptCompiler_lambda_70a65a26_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -3511,9 +3511,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -3525,9 +3525,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -3550,9 +3550,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl(void* const& item)
+bool TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl
@@ -3573,8 +3573,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESScriptCompiler_lambda_9d1976e6_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESScriptCompiler_lambda_9d1976e6_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -3592,10 +3592,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESScriptCompiler_lambda_9d1976e6_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptCompiler_lambda_9d1976e6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3621,8 +3621,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESScriptCompiler_lambda_8189c6e1_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESScriptCompiler_lambda_8189c6e1_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -3640,10 +3640,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3693,13 +3693,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -3707,7 +3707,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde
 
@@ -3798,17 +3798,17 @@ struct Arg1
 void MovementLargeDelta_GenerateIdleSelectionString_CurrentState(Arg1*, void*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
-unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThis, Arg1* apArg1)
+unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThis, Arg1* arFromState)
 {
-	Localm118 kLocalm118;
-	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(apArg1, &kLocalm118, 0x104);
-	unsigned int u182 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
+	Localm118 stateName;
+	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(arFromState, &stateName, 0x104);
+	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->u18);
 	unsigned char v0 = !(unsigned int)u182;
 	apThis->u20 = v0;
 	if (v0)
 	{
-	apThis->u8 = apArg1->u0;
-	unsigned int v1 = apArg1->u4;
+	apThis->u8 = arFromState->u0;
+	unsigned int v1 = arFromState->u4;
 	apThis->uc = v1;
 	return 0;
 	}
@@ -3845,17 +3845,17 @@ struct Arg1
 void MovementLargeDelta_GenerateIdleSelectionString_DesiredState(Arg1*, void*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
-unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThis, Arg1* apArg1)
+unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThis, Arg1* arToState)
 {
-	Localm118 kLocalm118;
-	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(apArg1, &kLocalm118, 0x104);
-	unsigned int u182 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
+	Localm118 stateName;
+	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(arToState, &stateName, 0x104);
+	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->u18);
 	unsigned char v0 = !(unsigned int)u182;
 	apThis->u20 = v0;
 	if (v0)
 	{
-	apThis->u10 = apArg1->u0;
-	unsigned int v1 = apArg1->u4;
+	apThis->u10 = arToState->u0;
+	unsigned int v1 = arToState->u4;
 	apThis->u14 = v1;
 	return 0;
 	}
@@ -3998,7 +3998,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -4011,9 +4011,9 @@ void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4057,14 +4057,14 @@ struct ListNode
     void BSSimpleList_SCRIPT_LINE_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context);
 };
 
-void ListNode::BSSimpleList_SCRIPT_LINE_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context)
+void ListNode::BSSimpleList_SCRIPT_LINE_RemoveAll(void (*apDeallocateFn)(ListNode*, void*), void* apArg)
 {
     while (next) {
         ListNode* node = next;
         ListNode* following = node->next;
         node->next = 0;
-        if (a_func) {
-            a_func(next, a_context);
+        if (apDeallocateFn) {
+            apDeallocateFn(next, apArg);
         } else if (ListNode* doomed = next) {
             doomed->BSSimpleList_SCRIPT_LINE_RemoveAll(0, 0);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4104,7 +4104,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_SCRIPT_LINE_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_SCRIPT_LINE_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -4113,9 +4113,9 @@ void BSSimpleList_SCRIPT_LINE_RemoveHead(ItemList* list, NodeCallback callback, 
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

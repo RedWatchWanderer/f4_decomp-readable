@@ -39,7 +39,7 @@ class NiStream{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f
 inline void WriteBytes(NiStream&stream,const void*data,unsigned n){Writer*writer=stream.writer;writer->written+=writer->Write(data,n);}
 class NiObject{public:virtual void SaveBinary(NiStream&);void*f8;};
 class NiAdditionalGeometryData:public NiObject{public:class NiAGDDataStream{public:unsigned field0,field4,field8;void SaveBinary(NiStream&);};class NiAGDDataBlock{public:unsigned field0,field4;void*data;void*field10;void SaveBinary(NiStream&,NiAGDDataStream*,unsigned,unsigned short);};unsigned m_uiRevID;unsigned short m_usVertexCount;unsigned char m_uiDataStreamCount;bool bIsBSPackedAGD;NiAGDDataStream*m_pkDataStreamEntries;NiAGDDataBlock DataBlock;virtual void SaveBinary(NiStream&);};
-void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned count=m_uiDataStreamCount;WriteBytes(kStream,&count,4);for(unsigned i=0;i<m_uiDataStreamCount;++i)m_pkDataStreamEntries[i].SaveBinary(kStream);count=1;WriteBytes(kStream,&count,4);bool present=DataBlock.data!=0;WriteBytes(kStream,&present,1);if(present)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
+void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned i=0;i<m_uiDataStreamCount;++i)m_pkDataStreamEntries[i].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.data!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
 }   // namespace ns_NiAdditionalGeometryData_SaveBinary
 
 // @f4 0x141bd90d0
@@ -228,8 +228,8 @@ struct NiAdditionalGeometryData {
 };
 
 // Points the buffer at source (copying it when asked).
-bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void* source, uint32_t length, bool copy) {
-    if (DataBlock_m_uiDataBlockSize != length) {
+bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void* pucData, uint32_t uiTotalSize, bool bCopyData) {
+    if (DataBlock_m_uiDataBlockSize != uiTotalSize) {
         if (DataBlock_m_pucDataBlock && DataBlock_m_bOwnData) {
             NiFree(DataBlock_m_pucDataBlock);
         }
@@ -240,18 +240,18 @@ bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void*
         DataBlock_m_bOwnData = false;
     }
     if (!DataBlock_m_pucDataBlock) {
-        if (copy) {
+        if (bCopyData) {
             DataBlock_m_bBSHeap = false;
-            void* buffer = NiMalloc_uint64(length);
-            if (source) {
-                memcpy(buffer, source, length);
+            void* buffer = NiMalloc_uint64(uiTotalSize);
+            if (pucData) {
+                memcpy(buffer, pucData, uiTotalSize);
             }
-            source = buffer;
+            pucData = buffer;
         }
-        DataBlock_m_uiDataBlockSize = length;
-        DataBlock_m_pucDataBlock = const_cast<void*>(source);
+        DataBlock_m_uiDataBlockSize = uiTotalSize;
+        DataBlock_m_pucDataBlock = const_cast<void*>(pucData);
     }
-    DataBlock_m_bOwnData = copy;
+    DataBlock_m_bOwnData = bCopyData;
     return true;
 }
 }   // namespace ns_NiAdditionalGeometryData_SetDataBlock
@@ -456,7 +456,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStream* self, NiStream& ctx)
+extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStream* self, NiStream& kStream)
 {
     uint32_t tmp;
     NiBinaryStream* w;
@@ -464,40 +464,40 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
     uint64_t n;
 
     tmp = self->unk01;
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     tmp = self->unk02;
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->unk04, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     tmp = self->unk03;
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     tmp = 0;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->unk08, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    w = ctx.m_pkOstr;
+    w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(vtbl[6])(w, self, 1);
     w->m_uiAbsoluteCurrentPos += n;
@@ -516,40 +516,40 @@ struct NiAGDDataStream {
     void FillInByteSizeArray(uint32_t* sizeArray, uint32_t& index) const;
 };
 
-void NiAGDDataStream::FillInByteSizeArray(uint32_t* sizeArray, uint32_t& index) const {
+void NiAGDDataStream::FillInByteSizeArray(uint32_t* pauiDataArray, uint32_t& uiIndex) const {
     switch (m_type) {
-        case 4:  sizeArray[index++] = 4;
-        case 3:  sizeArray[index++] = 4;
-        case 2:  sizeArray[index++] = 4;
-        case 1:  sizeArray[index++] = 4; break;
-        case 8:  sizeArray[index++] = 4;
-        case 7:  sizeArray[index++] = 4;
-        case 6:  sizeArray[index++] = 4;
-        case 5:  sizeArray[index++] = 4; break;
-        case 12: sizeArray[index++] = 4;
-        case 11: sizeArray[index++] = 4;
-        case 10: sizeArray[index++] = 4;
-        case 9:  sizeArray[index++] = 4; break;
-        case 16: sizeArray[index++] = 2;
-        case 15: sizeArray[index++] = 2;
-        case 14: sizeArray[index++] = 2;
-        case 13: sizeArray[index++] = 2; break;
-        case 20: sizeArray[index++] = 2;
-        case 19: sizeArray[index++] = 2;
-        case 18: sizeArray[index++] = 2;
-        case 17: sizeArray[index++] = 2; break;
-        case 24: sizeArray[index++] = 1;
-        case 23: sizeArray[index++] = 1;
-        case 22: sizeArray[index++] = 1;
-        case 21: sizeArray[index++] = 1; break;
-        case 28: sizeArray[index++] = 1;
-        case 27: sizeArray[index++] = 1;
-        case 26: sizeArray[index++] = 1;
-        case 25: sizeArray[index++] = 1; break;
-        case 32: sizeArray[index++] = 1;
-        case 31: sizeArray[index++] = 1;
-        case 30: sizeArray[index++] = 1;
-        case 29: sizeArray[index++] = 1; break;
+        case 4:  pauiDataArray[uiIndex++] = 4;
+        case 3:  pauiDataArray[uiIndex++] = 4;
+        case 2:  pauiDataArray[uiIndex++] = 4;
+        case 1:  pauiDataArray[uiIndex++] = 4; break;
+        case 8:  pauiDataArray[uiIndex++] = 4;
+        case 7:  pauiDataArray[uiIndex++] = 4;
+        case 6:  pauiDataArray[uiIndex++] = 4;
+        case 5:  pauiDataArray[uiIndex++] = 4; break;
+        case 12: pauiDataArray[uiIndex++] = 4;
+        case 11: pauiDataArray[uiIndex++] = 4;
+        case 10: pauiDataArray[uiIndex++] = 4;
+        case 9:  pauiDataArray[uiIndex++] = 4; break;
+        case 16: pauiDataArray[uiIndex++] = 2;
+        case 15: pauiDataArray[uiIndex++] = 2;
+        case 14: pauiDataArray[uiIndex++] = 2;
+        case 13: pauiDataArray[uiIndex++] = 2; break;
+        case 20: pauiDataArray[uiIndex++] = 2;
+        case 19: pauiDataArray[uiIndex++] = 2;
+        case 18: pauiDataArray[uiIndex++] = 2;
+        case 17: pauiDataArray[uiIndex++] = 2; break;
+        case 24: pauiDataArray[uiIndex++] = 1;
+        case 23: pauiDataArray[uiIndex++] = 1;
+        case 22: pauiDataArray[uiIndex++] = 1;
+        case 21: pauiDataArray[uiIndex++] = 1; break;
+        case 28: pauiDataArray[uiIndex++] = 1;
+        case 27: pauiDataArray[uiIndex++] = 1;
+        case 26: pauiDataArray[uiIndex++] = 1;
+        case 25: pauiDataArray[uiIndex++] = 1; break;
+        case 32: pauiDataArray[uiIndex++] = 1;
+        case 31: pauiDataArray[uiIndex++] = 1;
+        case 30: pauiDataArray[uiIndex++] = 1;
+        case 29: pauiDataArray[uiIndex++] = 1; break;
         default: break;
     }
 }
@@ -873,9 +873,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags
 
@@ -893,9 +893,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_NiTFlags(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
+	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags
 
@@ -921,10 +921,10 @@ struct Reader {
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary(void* buffer)
+void Reader::NiStreamLoadBinary(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary
 
@@ -951,10 +951,10 @@ struct Reader {
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary(void* buffer)
+void Reader::NiStreamSaveBinary(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary
 
@@ -1086,14 +1086,14 @@ struct NiBinaryStream
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_NiAdditionalGeometryData(NiBinaryStream& stream, void* value, uint32_t elementCount, const uint32_t* componentSizes, uint32_t componentCount)
+void NiBinaryStreamSave_NiAdditionalGeometryData(NiBinaryStream& os, void* pvValue, uint32_t uiNumEls, const uint32_t* puiComponentSizes, uint32_t uiNumComponents)
 {
     uint64_t totalSize = 0;
-    for (uint64_t i = 0; i < componentCount; ++i)
-        totalSize += componentSizes[i];
+    for (uint64_t i = 0; i < uiNumComponents; ++i)
+        totalSize += puiComponentSizes[i];
 
-    uint64_t byteCount = totalSize * elementCount;
-    stream.m_uiAbsoluteCurrentPos += stream.DoWrite(value, byteCount);
+    uint64_t byteCount = totalSize * uiNumEls;
+    os.m_uiAbsoluteCurrentPos += os.DoWrite(pvValue, byteCount);
 }
 }   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData
 

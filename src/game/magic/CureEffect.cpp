@@ -14,10 +14,10 @@ namespace ns_CureEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CureEffect_lambda_3917b636_operator_call
@@ -37,9 +37,9 @@ extern FormTrackingRegistry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(TrackedFormSet* set, FormTrackingRecord* record);
 
 // src: reasoned name from filtering two form flag categories before adding the record.
-bool TrackSelectedFormCategories(void*, FormTrackingRecord* const& source)
+bool TrackSelectedFormCategories(void*, FormTrackingRecord* const& aHandle)
 {
-    FormTrackingRecord* record = source;
+    FormTrackingRecord* record = aHandle;
     FormTrackingRegistry* registry = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t category = record->flags & 0x70000000u;
     if (((category - 0x10000000u) & 0xefffffffu) == 0) {
@@ -67,12 +67,12 @@ struct Object
 extern void* CureEffect_vftable[];
 void ActiveEffect_ctor();
 
-Object* CureEffect_ctor_MagicSystem(Object* apThis, void*, void*, void*, unsigned int auiArg4)
+Object* CureEffect_ctor_MagicSystem(Object* apThis, void*, void*, void*, unsigned int aeSpellType)
 {
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
 	apThis->u9c = 0xffffffff;
-	apThis->u98 = (unsigned int)auiArg4;
+	apThis->u98 = (unsigned int)aeSpellType;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_MagicSystem
@@ -92,12 +92,12 @@ struct Object
 extern void* CureEffect_vftable[];
 void ActiveEffect_ctor();
 
-Object* CureEffect_ctor_EffectArchetypes(Object* apThis, void*, void*, void*, unsigned int auiArg4)
+Object* CureEffect_ctor_EffectArchetypes(Object* apThis, void*, void*, void*, unsigned int aeArchetype)
 {
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
 	apThis->u98 = 0;
-	apThis->u9c = (unsigned int)auiArg4;
+	apThis->u9c = (unsigned int)aeArchetype;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_EffectArchetypes
@@ -160,10 +160,10 @@ public:
     uint32_t flags9c;
 };
 
-CureEffect* CureEffect_InstantiateCureAddiction(Actor* caster, MagicItem* target, EffectItem* effect)
+CureEffect* CureEffect_InstantiateCureAddiction(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextSave context(0x5c);
-    CureEffect* result = new CureEffect(caster, target, effect);
+    CureEffect* result = new CureEffect(apCaster, apSpell, apEffect);
     context.Restore();
     return result;
 }
@@ -227,9 +227,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(ObjectQueue* queue, 
 
 // Hands a non-null object to the manager's queue at +0x200 together with
 // the entry's flags; always returns false.
-bool CureEffect_lambda_062d597c_operator_call(const uint32_t* flags, Object* const* object)
+bool CureEffect_lambda_062d597c_operator_call(const uint32_t* flags, Object* const* aHandle)
 {
-    Object* current = *object;
+    Object* current = *aHandle;
     if (current)
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(reinterpret_cast<ObjectQueue*>(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200), current, *flags);
     return false;
@@ -241,10 +241,10 @@ namespace ns_CureEffect_lambda_cf7d85b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CureEffect_lambda_cf7d85b7_operator_call(unsigned int* apValue, void** appObject)
+bool CureEffect_lambda_cf7d85b7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CureEffect_lambda_cf7d85b7_operator_call
@@ -255,9 +255,9 @@ namespace ns_CureEffect_lambda_ef5a3b1c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CureEffect_lambda_ef5a3b1c_operator_call(void*, void** handle)
+bool CureEffect_lambda_ef5a3b1c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CureEffect_lambda_ef5a3b1c_operator_call
@@ -267,9 +267,9 @@ namespace ns_CureEffect_lambda_ef5a3b1c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool CureEffect_lambda_ef5a3b1c_helper_func_cdecl(void* apArg)
+bool CureEffect_lambda_ef5a3b1c_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_CureEffect_lambda_ef5a3b1c_helper_func_cdecl
@@ -281,10 +281,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CureEffect_lambda_bcc02ac3_operator_call(void* context, ManagedObject* const& object)
+bool CureEffect_lambda_bcc02ac3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

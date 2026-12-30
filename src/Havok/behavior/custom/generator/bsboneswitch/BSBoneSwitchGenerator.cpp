@@ -154,12 +154,12 @@ public:
 
 // src: RTTI (slot 4 of BSBoneSwitchGenerator's vtable) and a reasoned name. Visits the generator, then passes the
 // visitor through each of its child generators.
-void Accept(BSBoneSwitchGenerator* generator, NodeVisitor& visitor)
+void Accept(BSBoneSwitchGenerator* generator, NodeVisitor& arCollector)
 {
-    visitor.Visit(generator);
+    arCollector.Visit(generator);
     int64_t count = generator->childCount;
     for (int64_t i = 0; i < count; ++i) {
-        generator->children[i]->Accept(visitor);
+        generator->children[i]->Accept(arCollector);
     }
 }
 }   // namespace ns_BSBoneSwitchGenerator_collectBindables
@@ -279,19 +279,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f5e950
-void BSBoneSwitchGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
-  int numChildren = getMaxNumChildren(flags);
-  childrenInfo.m_childInfos.setSize(numChildren);
+void BSBoneSwitchGenerator::getChildren(int aFlags, ChildrenInfo &arChildrenInfo) {
+  int numChildren = getMaxNumChildren(aFlags);
+  arChildrenInfo.m_childInfos.setSize(numChildren);
   int index = 0;
   if (m_pDefaultGenerator) {
-    hkbNodeChildInfo &info = childrenInfo.m_childInfos[index];
+    hkbNodeChildInfo &info = arChildrenInfo.m_childInfos[index];
     info.m_node = m_pDefaultGenerator;
     info.m_syncToParent = false;
     ++index;
   }
   const long long n = m_ChildrenA.getSize();
   for (long long i = 0; i < n; ++i) {
-    hkbNodeChildInfo &info = childrenInfo.m_childInfos[index];
+    hkbNodeChildInfo &info = arChildrenInfo.m_childInfos[index];
     info.m_node = m_ChildrenA.begin()[i]->m_pGenerator;
     info.m_syncToParent = false;
     ++index;
@@ -361,17 +361,17 @@ extern void* hkbGeneratorSyncInfo_ctor(void* info);
 extern void hkString_memCpy(void* destination, const void* source, size_t size);
 struct GeneratorSyncContext { void* character; void* rootBehavior; };
 // src: reasoned name; copies a selected generator's sync state and clears its mirrored flag.
-void UpdateBoneSwitchGeneratorSync(void* generator, const GeneratorSyncContext* context)
+void UpdateBoneSwitchGeneratorSync(void* generator, const GeneratorSyncContext* arContext)
 {
-    void* root = context->rootBehavior;
+    void* root = arContext->rootBehavior;
     void* graph;
     if (root)
         graph = root;
     else
-        graph = *reinterpret_cast<void**>(static_cast<char*>(context->character) + 0x80);
+        graph = *reinterpret_cast<void**>(static_cast<char*>(arContext->character) + 0x80);
     if (graph) {
         if (!root)
-            root = *reinterpret_cast<void**>(static_cast<char*>(context->character) + 0x80);
+            root = *reinterpret_cast<void**>(static_cast<char*>(arContext->character) + 0x80);
         char* state = static_cast<char*>(generator);
         void* clone = hkbBehaviorGraph_getNodeClone(root, *reinterpret_cast<void**>(state + 0x90));
         const void* source = *reinterpret_cast<void**>(static_cast<char*>(clone) + 0x78);
@@ -581,11 +581,11 @@ struct Array
     void hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -604,9 +604,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack
@@ -632,11 +632,11 @@ struct ArrayStorage
     ReserveResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* allocator, int32_t requestedCapacity);
 };
 
-ReserveResult* ArrayStorage::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* allocator, int32_t requestedCapacity)
+ReserveResult* ArrayStorage::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* alloc, int32_t n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < requestedCapacity)
+    if ((capacityAndFlags & 0x3fffffff) < n)
     {
-        hkArrayUtil_reserve(result, allocator, this, requestedCapacity, sizeof(void*));
+        hkArrayUtil_reserve(result, alloc, this, n, sizeof(void*));
     }
     else
     {
@@ -670,14 +670,14 @@ struct hkByteArray
 void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator& allocator, void* array, int requestedCapacity, int sizeOfT);
 
 // Resizes the array, growing the buffer to at least double its capacity when it is too small.
-void hkByteArray::hkArrayBase_bool_setSize(hkMemoryAllocator& allocator, int size)
+void hkByteArray::hkArrayBase_bool_setSize(hkMemoryAllocator& alloc, int size)
 {
     if (getCapacity() < size)
     {
         int doubled = 2 * getCapacity();
         int newCapacity = size < doubled ? doubled : size;
         hkResult result;
-        hkArrayUtil_reserve(&result, allocator, this, newCapacity, 1);
+        hkArrayUtil_reserve(&result, alloc, this, newCapacity, 1);
     }
     m_size = size;
 }
@@ -758,11 +758,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -807,10 +807,10 @@ public:
 
 // Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator>::reserveExactly(int n)
+hkResult hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator>::reserveExactly(int size)
 {
-    if (getCapacity() < n) {
-        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(BSBoneSwitchGeneratorBoneData*));
+    if (getCapacity() < size) {
+        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, size, sizeof(BSBoneSwitchGeneratorBoneData*));
     }
     return HK_SUCCESS;
 }

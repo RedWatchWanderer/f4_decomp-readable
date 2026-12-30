@@ -39,9 +39,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AttractionObjectLOS_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AttractionObjectLOS_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -56,10 +56,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AttractionObjectLOS_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool AttractionObjectLOS_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -285,9 +285,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AttractionObjectLOS_lambda_81dd6ffd_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AttractionObjectLOS_lambda_81dd6ffd_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -305,9 +305,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AttractionObjectLOS_lambda_248191de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AttractionObjectLOS_lambda_248191de_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -320,9 +320,9 @@ namespace ns_AttractionObjectLOS_lambda_9182a2a1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AttractionObjectLOS_lambda_9182a2a1_operator_call(void*, void* entry)
+bool AttractionObjectLOS_lambda_9182a2a1_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AttractionObjectLOS_lambda_9182a2a1_operator_call
@@ -334,9 +334,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl(void* const& item)
+bool AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl
@@ -348,10 +348,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AttractionObjectLOS_lambda_21799a7c_operator_call(void* context, ManagedObject* const& object)
+bool AttractionObjectLOS_lambda_21799a7c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -423,14 +423,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140835d60
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -501,17 +501,17 @@ struct HashTable
     bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
 };
 
-bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out)
+bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
 {
     HashEntry* found = 0;
-    if (entries)
+    if (apTable)
     {
-        HashEntry* entry = &entries[hash & (capacity - 1)];
+        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     found = entry;
                     break;
@@ -522,7 +522,7 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
     }
     bool result = found != 0;
     if (result)
-        out = found->value;
+        aValue = found->value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS
@@ -595,7 +595,7 @@ struct HashMap
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries)
+void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFunctor)(HashMapEntry*, RefPointer*), bool abFreeMemory)
 {
 	if (m_entries)
 	{
@@ -605,14 +605,14 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_vi
 			--count;
 			if (entry->m_next)
 			{
-				a_visit(entry, &entry->m_value);
+				aFunctor(entry, &entry->m_value);
 				CacheEntry* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
 			}
 		}
-		if (a_freeEntries)
+		if (abFreeMemory)
 		{
 			HashMapEntry* entries = m_entries;
 			GetMemoryManager().Deallocate(entries, false);
@@ -681,19 +681,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140836030
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -707,7 +707,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -715,7 +715,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -733,12 +733,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(table);
     }
 }
@@ -906,14 +906,14 @@ struct NiPointer {
 
 // src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
 // stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* other)
+NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* apObject)
 {
     NiRefObject* old = self->object;
-    if (old != other) {
-        if (other) {
-            _InterlockedIncrement(&other->refCount);
+    if (old != apObject) {
+        if (apObject) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        self->object = other;
+        self->object = apObject;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             old->DeleteThis();
         }
@@ -1032,13 +1032,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils
 
@@ -1062,7 +1062,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_AttractionObjectLOSUtils(bool freeMem) {
+void ScrapArr::BSTArray_Clear_AttractionObjectLOSUtils(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -1075,7 +1075,7 @@ void ScrapArr::BSTArray_Clear_AttractionObjectLOSUtils(bool freeMem) {
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -1093,12 +1093,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils
 
@@ -1171,9 +1171,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_AttractionObjectLOSUtils(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_AttractionObjectLOSUtils(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_AttractionObjectLOSUtils
 
@@ -1188,12 +1188,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -1226,12 +1226,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils
 
@@ -1325,12 +1325,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_AttractionObjectLOSUtils(uint32_t count)
+void Array::BSTArray_InsertUninitialized_AttractionObjectLOSUtils(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_AttractionObjectLOSUtils
 
@@ -1527,13 +1527,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_AttractionObjectLOSUtils(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_AttractionObjectLOSUtils(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_AttractionObjectLOSUtils
 
@@ -1545,10 +1545,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_AttractionObjectLOSUtils(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_AttractionObjectLOSUtils(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_AttractionObjectLOSUtils
 
@@ -1557,12 +1557,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils
 
@@ -1618,12 +1618,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUti
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -1632,7 +1632,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_N
             BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -1641,7 +1641,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_N
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -1657,13 +1657,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2

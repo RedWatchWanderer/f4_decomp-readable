@@ -97,9 +97,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureActivate_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureActivate_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -121,8 +121,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSProcedureActivate_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSProcedureActivate_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -158,7 +158,7 @@ void BGSProcedureActivateExecState_SetLocationFromTarget(uint8_t*, uint8_t*);
 
 void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
 {
-    uint64_t l18[2];
+    uint64_t targContext[2];
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
@@ -187,8 +187,8 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     t3 = *(uint64_t*)(arContext + 0x8);
-    *(uint64_t*)(l18) = t2;
-    *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
+    *(uint64_t*)(targContext) = t2;
+    *(uint64_t*)((uint8_t*)targContext + 0x8) = t1;
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) == (uint64_t)0)) {
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
         param = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 0, (uint8_t*)t4);
@@ -206,7 +206,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
         t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
         if ((t6 != (uint64_t)0)) {
             t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
-            r8 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28))(t6, ((uint8_t*)l18));
+            r8 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28))(t6, ((uint8_t*)targContext));
             t9 = *(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28);
             *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) = r8;
             v2 = (uint8_t*)r8;
@@ -283,9 +283,9 @@ struct BGSProcessContext {
     Inner* rExecState;
 };
 
-extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* self, BGSProcessContext* arg, void* arVisitor)
+extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* self, BGSProcessContext* arContext, void* arVisitor)
 {
-    Inner* inner = arg->rExecState;
+    Inner* inner = arContext->rExecState;
     void* obj40 = inner->unk40;
     bool flag = false;
     if (obj40 != nullptr) {
@@ -294,7 +294,7 @@ extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* sel
     }
     if (!flag) {
         VTable* vt = self->vtable;
-        reinterpret_cast<void (*)(BGSProcedureActivate*, BGSProcessContext*)>(vt->func48)(self, arg);
+        reinterpret_cast<void (*)(BGSProcedureActivate*, BGSProcessContext*)>(vt->func48)(self, arContext);
     }
     void* obj40b = inner->unk40;
     if (obj40b != nullptr) {
@@ -326,19 +326,19 @@ struct BGSProcessContext {
     Inner* rExecState;
 };
 
-extern "C" void BGSProcedureActivate_Process(BGSProcedureActivate* self, BGSProcessContext* arg)
+extern "C" void BGSProcedureActivate_Process(BGSProcedureActivate* self, BGSProcessContext* arContext)
 {
-    Inner* inner = arg->rExecState;
+    Inner* inner = arContext->rExecState;
     if (inner->unk30 != nullptr && inner->unk38 != nullptr && inner->unk40 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(inner->unk40);
         if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(inner->unk40)) {
-            BGSProcedureActivateExecState_Process(inner, arg);
+            BGSProcedureActivateExecState_Process(inner, arContext);
             return;
         }
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(self, arg);
-    BGSProcedureActivateExecState_Process(inner, arg);
+    reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(self, arContext);
+    BGSProcedureActivateExecState_Process(inner, arContext);
 }
 }   // namespace ns_BGSProcedureActivate_Process
 
@@ -505,15 +505,15 @@ struct BGSProcedureActivateExecState
     void Init(unsigned __int64 auiArg1, int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, bool auiArg5);
 };
 
-void BGSProcedureActivateExecState::Init(unsigned __int64 auiArg1, int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, bool auiArg5)
+void BGSProcedureActivateExecState::Init(unsigned __int64 apActivateItem, int aiNumToActivate, unsigned __int64 apAcquireObject, unsigned __int64 apLocation, bool abLocationIsExactForFurniture)
 {
-	pActivateItem = auiArg1;
-	pActivateObject = auiArg3;
-	pLocation = auiArg4;
-	iNumToActivate = (unsigned int)auiArg2;
+	pActivateItem = apActivateItem;
+	pActivateObject = apAcquireObject;
+	pLocation = apLocation;
+	iNumToActivate = (unsigned int)aiNumToActivate;
 	fActivateAnimTimer = 0;
 	bActivateAnim = 0;
-	bLocationIsExactForFurniture = (unsigned char)((unsigned char)auiArg5);
+	bLocationIsExactForFurniture = (unsigned char)((unsigned char)abLocationIsExactForFurniture);
 }
 }   // namespace ns_BGSProcedureActivateExecState_Init_IAIWorldLocation
 
@@ -534,13 +534,13 @@ struct Object
 
 void BGSProcedureActivateExecState_SetLocationFromTarget();
 
-void BGSProcedureActivateExecState_Init_BGSProcessContext(Object* apThis, void*, unsigned __int64 auiArg2, int auiArg3, unsigned __int64 auiArg4)
+void BGSProcedureActivateExecState_Init_BGSProcessContext(Object* apThis, void*, unsigned __int64 apActivateItem, int aiNumToActivate, unsigned __int64 apAcquireObject)
 {
-	apThis->u30 = auiArg2;
-	apThis->u58 = (unsigned int)auiArg3;
+	apThis->u30 = apActivateItem;
+	apThis->u58 = (unsigned int)aiNumToActivate;
 	apThis->u5c = 0;
 	apThis->u60 = 0;
-	apThis->u38 = auiArg4;
+	apThis->u38 = apAcquireObject;
 	BGSProcedureActivateExecState_SetLocationFromTarget();
 }
 }   // namespace ns_BGSProcedureActivateExecState_Init_BGSProcessContext
@@ -731,8 +731,8 @@ struct BGSProcedureActivateExecState {
     void SetExternalTarget(IAITarget* value);
 };
 
-void BGSProcedureActivateExecState::SetExternalTarget(IAITarget* value) {
-    pActivateItem = value;
+void BGSProcedureActivateExecState::SetExternalTarget(IAITarget* apTarget) {
+    pActivateItem = apTarget;
 }
 }   // namespace ns_BGSProcedureActivateExecState_SetExternalTarget
 
@@ -1423,10 +1423,10 @@ struct BGSProcedureActivateExecState {
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureActivateExecState::BGSProcedureActivateExecState_InitLoadGame(Arg* arg)
+void BGSProcedureActivateExecState::BGSProcedureActivateExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureActivateExecState_InitLoadGame
 
@@ -1991,59 +1991,59 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 // `anonymous namespace'::NeedToExitPowerArmorToUseTarget(Actor& arActor,
 // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ahTarget)
 // src: PC_PDB_2019 0x1406c7010
-bool NeedToExitPowerArmorToUseTarget(LocalActor* actor, Handle* handle)
+bool NeedToExitPowerArmorToUseTarget(LocalActor* arActor, Handle* ahTarget)
 {
     bool result = false;
 
-    if (PowerArmor_QActorInPowerArmor(*actor))
+    if (PowerArmor_QActorInPowerArmor(*arActor))
     {
         BGSKeyword* keyword = PowerArmor_GetPreventCoreStealingKeyword();
-        if (!TESObjectREFR_WornHasKeyword(actor, keyword))
+        if (!TESObjectREFR_WornHasKeyword(arActor, keyword))
         {
             unsigned long long zero = 0;
 
             EVENT_COLLECT_FILTER filter;
-            ActorRef smart;
-            smart.object = (NiPointerHolder*)zero;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(*handle, smart);
+            ActorRef sptarget;
+            sptarget.object = (NiPointerHolder*)zero;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(*ahTarget, sptarget);
 
-            TESRace* actorRace = actor->vtable->getRace(actor);
+            TESRace* actorRace = arActor->vtable->getRace(arActor);
             TESRace* powerRace = PowerArmor_GetPowerArmorRace();
             TESRace* race;
             if (actorRace == powerRace)
-                race = actor->raceCache;
+                race = arActor->raceCache;
             else
                 race = PowerArmor_GetPowerArmorRace();
 
-            Array array;
-            array.allocator.pScrapHeap = (void*)zero;
-            array.allocator.pBuffer = (void*)zero;
-            array.allocator.uiAllocSize = (unsigned int)zero;
-            BSTArrayBase_ctor(&array.base);
+            Array entryData;
+            entryData.allocator.pScrapHeap = (void*)zero;
+            entryData.allocator.pBuffer = (void*)zero;
+            entryData.allocator.uiAllocSize = (unsigned int)zero;
+            BSTArrayBase_ctor(&entryData.base);
 
             AllocatorFunctor functor;
             functor.vtable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            functor.allocator = &array.allocator;
-            BSTArrayBase_InitialReserve(&array.base, functor, 9, 0x38);
+            functor.allocator = &entryData.allocator;
+            BSTArrayBase_InitialReserve(&entryData.base, functor, 9, 0x38);
 
             EVENT_COLLECT_FILTER_ctor_TESIdleManager(&filter);
 
-            SmartHolder smartObject; smartObject.p = smart.object;
+            SmartHolder smartObject; smartObject.p = sptarget.object;
 
             if (race)
             {
-                InteractionUtils_CollectInteractionData(race, Actor_GetAnimationSex(actor), false, 2, 0x8a, actor, *smartObject.p, &filter, &array);
+                InteractionUtils_CollectInteractionData(race, Actor_GetAnimationSex(arActor), false, 2, 0x8a, arActor, *smartObject.p, &filter, &entryData);
             }
 
-            unsigned int count = array.base.size;
+            unsigned int count = entryData.base.size;
             if (count != 0)
                 result = true;
 
-            if (array.allocator.pBuffer)
+            if (entryData.allocator.pBuffer)
             {
                 if (count != 0)
                 {
-                    Interaction* item = (Interaction*)array.allocator.pBuffer;
+                    Interaction* item = (Interaction*)entryData.allocator.pBuffer;
                     for (unsigned int i = 0; i != count; ++i)
                     {
                         item->text.~BSFixedString();
@@ -2060,10 +2060,10 @@ bool NeedToExitPowerArmorToUseTarget(LocalActor* actor, Handle* handle)
                         ++item;
                     }
                 }
-                BSScrapArrayAllocator_Deallocate(&array.allocator);
-                array.base.size = (unsigned int)zero;
+                BSScrapArrayAllocator_Deallocate(&entryData.allocator);
+                entryData.base.size = (unsigned int)zero;
             }
-            BSTArrayBase_dtor(&array.base);
+            BSTArrayBase_dtor(&entryData.base);
 
             if (smartObject.p)
                 smartObject.p->ref.DecRef();
@@ -2159,9 +2159,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureActivate_lambda_40c3882f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureActivate_lambda_40c3882f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2173,9 +2173,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureActivate_lambda_28bfd9d2_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureActivate_lambda_28bfd9d2_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2187,9 +2187,9 @@ namespace ns_BGSProcedureActivate_lambda_847c6c16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureActivate_lambda_847c6c16_operator_call(void*, void** handle)
+bool BGSProcedureActivate_lambda_847c6c16_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_847c6c16_operator_call
@@ -2201,9 +2201,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureActivate_lambda_847c6c16_helper_func_cdecl(void* const& item)
+bool BGSProcedureActivate_lambda_847c6c16_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_847c6c16_helper_func_cdecl
@@ -2224,8 +2224,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSProcedureActivate_lambda_0bf337fb_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSProcedureActivate_lambda_0bf337fb_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -2243,10 +2243,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureActivate_lambda_0bf337fb_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureActivate_lambda_0bf337fb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2261,12 +2261,12 @@ namespace ns_BGSProcedureActivate_lambda_5a653488_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -2297,10 +2297,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureActivate_lambda_0f4d0e17_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureActivate_lambda_0f4d0e17_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureActivate_lambda_0f4d0e17_operator_call
@@ -2385,11 +2385,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureActivate;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureActivate(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureActivate(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureActivate;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureActivate
@@ -2865,9 +2865,9 @@ unsigned char TESPackage::GetMustComplete() const
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes {
 extern const BGSProcedureParamInfo kProcedureActivateParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureActivateParamTypes_2[index].type;
+    return kProcedureActivateParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes
 
@@ -2927,11 +2927,11 @@ struct BSPathingSolution
     Entry* CurrentPathingNodes_pBuffer; // 0x90
 };
 
-void BSPathingSolution::BSPathingSolution_MakeSplineForNodes(uint32_t index, void* target)
+void BSPathingSolution::BSPathingSolution_MakeSplineForNodes(uint32_t auiFirstNodeIndex, void* arOutSpline)
 {
-    Entry* a = &CurrentPathingNodes_pBuffer[index];
-    Entry* b = &CurrentPathingNodes_pBuffer[index + 1];
-    BSPathingSpline_SetKeys_NiPoint3(target, a, a->sub, b, b->sub, false);
+    Entry* a = &CurrentPathingNodes_pBuffer[auiFirstNodeIndex];
+    Entry* b = &CurrentPathingNodes_pBuffer[auiFirstNodeIndex + 1];
+    BSPathingSpline_SetKeys_NiPoint3(arOutSpline, a, a->sub, b, b->sub, false);
 }
 }   // namespace ns_BSPathingSolution_MakeSplineForNodes
 
@@ -2939,9 +2939,9 @@ void BSPathingSolution::BSPathingSolution_MakeSplineForNodes(uint32_t index, voi
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes {
 extern const BGSProcedureParamInfo kProcedureActivateParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureActivateParamTypes_2[index].name;
+    return kProcedureActivateParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes
 
@@ -2979,9 +2979,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes(uint32_t iparamIndex)
 {
-    kProcedureActivateParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureActivateParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes
 
@@ -3147,10 +3147,10 @@ struct BSPathingGoal
     unsigned char Location_uiClientData;
     void SetHeightType(unsigned char value);
 };
-void BSPathingGoal::SetHeightType(unsigned char value)
+void BSPathingGoal::SetHeightType(unsigned char aeType)
 {
     Location_uiClientData &= 0xefu;
-    Location_uiClientData |= value;
+    Location_uiClientData |= aeType;
 }
 }   // namespace ns_BSPathingGoal_SetHeightType
 
@@ -3179,10 +3179,10 @@ struct BSPathingGoal
     unsigned char Location_uiClientData;
     void SetTargetType(unsigned char value);
 };
-void BSPathingGoal::SetTargetType(unsigned char value)
+void BSPathingGoal::SetTargetType(unsigned char aeType)
 {
     Location_uiClientData &= 0xf3u;
-    Location_uiClientData |= value;
+    Location_uiClientData |= aeType;
 }
 }   // namespace ns_BSPathingGoal_SetTargetType
 

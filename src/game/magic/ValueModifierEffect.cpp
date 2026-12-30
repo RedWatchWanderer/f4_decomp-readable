@@ -23,10 +23,10 @@ namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ValueModifierEffect_lambda_3917b636_operator_call
@@ -38,10 +38,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -370,9 +370,9 @@ struct Target
 
 extern void* MagicTarget_GetTargetAsActor(void* pointer);
 
-bool ValueModifierEffect_CheckTarget(CheckTargetArgs* holder)
+bool ValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-    void* pointer = holder->pTarget;
+    void* pointer = arArgs->pTarget;
     if (pointer != 0)
     {
         Target* target = (Target*)MagicTarget_GetTargetAsActor(pointer);
@@ -542,7 +542,7 @@ unsigned char EffectSetting_ShouldNegateMagnitude(unsigned __int64, unsigned __i
 float ActiveEffect_GetMagnitude(ValueModifierEffect*);
 void ActiveEffect_OnAdd(ValueModifierEffect*, unsigned __int64);
 
-void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 auiArg1)
+void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 apOriginalTarget)
 {
 	unsigned __int64 u982 = apThis->pWhichActorValue;
 	unsigned __int64 effectSetting = ActiveEffect_QEffectSetting();
@@ -552,7 +552,7 @@ void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 aui
 	float magnitude = ActiveEffect_GetMagnitude(apThis);
 	apThis->fMagnitude = -magnitude;
 	}
-	ActiveEffect_OnAdd(apThis, auiArg1);
+	ActiveEffect_OnAdd(apThis, apOriginalTarget);
 }
 }   // namespace ns_ValueModifierEffect_OnAdd
 
@@ -816,7 +816,7 @@ extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
 
 
-extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, float scale)
+extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, float afSecondsElapsed)
 {
     void* rsi;
     if (self->pTarget != nullptr) {
@@ -825,7 +825,7 @@ extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, fl
         rsi = nullptr;
     }
     void** vtbl = *reinterpret_cast<void***>(self);
-    float v = ActiveEffect_GetMagnitude(self) * scale;
+    float v = ActiveEffect_GetMagnitude(self) * afSecondsElapsed;
     void (*fn)(void*, void*, float, int) = reinterpret_cast<void (*)(void*, void*, float, int)>(vtbl[0x108 / 8]);
     fn(self, rsi, v, 0);
 }
@@ -884,11 +884,11 @@ public:
     void Update(float seconds);
 };
 
-void ValueModifierEffect::Update(float seconds)
+void ValueModifierEffect::Update(float afSecondsElapsed)
 {
     if (unknown0E8())
-        unknown0F0(seconds);
-    DoStandardCustomSkillUsage(seconds);
+        unknown0F0(afSecondsElapsed);
+    DoStandardCustomSkillUsage(afSecondsElapsed);
 }
 }   // namespace ns_ValueModifierEffect_Update
 
@@ -1036,10 +1036,10 @@ namespace ns_ValueModifierEffect_lambda_5066df53_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_5066df53_operator_call(unsigned int* apValue, void** appObject)
+bool ValueModifierEffect_lambda_5066df53_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ValueModifierEffect_lambda_5066df53_operator_call
@@ -1049,10 +1049,10 @@ namespace ns_ValueModifierEffect_lambda_7887cee1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_7887cee1_operator_call(unsigned int* apValue, void** appObject)
+bool ValueModifierEffect_lambda_7887cee1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ValueModifierEffect_lambda_7887cee1_operator_call
@@ -1063,9 +1063,9 @@ namespace ns_ValueModifierEffect_lambda_d53f41c6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ValueModifierEffect_lambda_d53f41c6_operator_call(void*, void** handle)
+bool ValueModifierEffect_lambda_d53f41c6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ValueModifierEffect_lambda_d53f41c6_operator_call
@@ -1075,9 +1075,9 @@ namespace ns_ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl(void* apArg)
+bool ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl
@@ -1095,10 +1095,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ValueModifierEffect_lambda_123fb89b_operator_call(void* context, Entry** item)
+bool ValueModifierEffect_lambda_123fb89b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1116,10 +1116,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ValueModifierEffect_lambda_123fb89b_helper_func_cdecl(ManagedObject* const& object)
+bool ValueModifierEffect_lambda_123fb89b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1136,10 +1136,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ValueModifierEffect_lambda_d6b9f9fc_operator_call(void* context, ManagedObject* const& object)
+bool ValueModifierEffect_lambda_d6b9f9fc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1156,10 +1156,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl(ManagedObject* const& object)
+bool ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1182,10 +1182,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ValueModifierEffect_lambda_d229ee97_operator_call(TypeMatcher* matcher, Form** slot)
+int ValueModifierEffect_lambda_d229ee97_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ValueModifierEffect_lambda_d229ee97_operator_call
@@ -1221,9 +1221,9 @@ struct Arg1 { SourceByte* byteSource; Wrapper* chain; };
 struct Arg2 { CompareByte* cmp; };
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(CallArg*, Arg2*);
 
-int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, Arg2* b) {
-    if (b->cmp->code == a->byteSource->value)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(a->chain->holder->target, b);
+int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, Arg2* arEquippedItem) {
+    if (arEquippedItem->cmp->code == a->byteSource->value)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(a->chain->holder->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call

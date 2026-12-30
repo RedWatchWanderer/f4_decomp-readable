@@ -2405,9 +2405,9 @@ namespace Scaleform
             const ClassTraits::Traits* VM::GetUserDefinedTraits(VMFile& file, const Abc::ClassInfo& ci)
             {
             const Abc::Multiname& mn = file.GetMultiname(ci.GetInstanceInfo().GetNameInd());
-            const ASString name = file.GetInternedString(mn.GetNameInd());
+            const ASString t_name = file.GetInternedString(mn.GetNameInd());
             const Instances::fl::Namespace& ns = file.GetInternedNamespace(mn.GetNamespaceInd());
-            ClassTraits::Traits** ptr = file.GetAppDomain().GetClassTrait(name, ns);
+            ClassTraits::Traits** ptr = file.GetAppDomain().GetClassTrait(t_name, ns);
             if (ptr == NULL)
             {
                 StringDataPtr uri;

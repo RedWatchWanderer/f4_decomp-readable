@@ -91,13 +91,13 @@ public:
 
 // Dispatches SearchContent synchronously via SearchContentAsync and flushes the platform request.
 // src: PC_PDB_2019 0x142581970
-BNetResult BSModsManager::SearchContent(const BSSearchParams& arParams, BSTArray<BSUserContent, BSTArrayHeapAllocator>& arOut) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSModsManager::SearchContent(const BSSearchParams& arSearchParams, BSTArray<BSUserContent, BSTArrayHeapAllocator>& arContentList) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arContentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = SearchContentAsync(arParams, std::bind(&BSModsManager::SearchContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        uint64_t reqId = SearchContentAsync(arSearchParams, std::bind(&BSModsManager::SearchContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

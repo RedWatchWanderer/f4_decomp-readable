@@ -203,11 +203,11 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     memcpy_s(pCur, sizeof(XMMATRIX), &kState.CameraData.kInv1stPersonProjMat, sizeof(XMMATRIX));
     pCur += sizeof(XMMATRIX);
 
-    float HairLightingShift[4] = { fHairPrimSpecScale_uValue_str, fHairPrimSpecPow_uValue_str, fHairSecSpecScale_uValue_str, fHairSecSpecPow_uValue_str };
-    memcpy_s(pCur, sizeof(HairLightingShift), HairLightingShift, sizeof(HairLightingShift));
-    pCur += sizeof(NiPoint4);
-    float HairLightingParams[4] = { fHairPrimSpecShift_uValue_str, fHairSecSpecShift_uValue_str, 0.0f, 0.0f };
+    float HairLightingParams[4] = { fHairPrimSpecScale_uValue_str, fHairPrimSpecPow_uValue_str, fHairSecSpecScale_uValue_str, fHairSecSpecPow_uValue_str };
     memcpy_s(pCur, sizeof(HairLightingParams), HairLightingParams, sizeof(HairLightingParams));
+    pCur += sizeof(NiPoint4);
+    float HairLightingShift[4] = { fHairPrimSpecShift_uValue_str, fHairSecSpecShift_uValue_str, 0.0f, 0.0f };
+    memcpy_s(pCur, sizeof(HairLightingShift), HairLightingShift, sizeof(HairLightingShift));
     pCur += sizeof(NiPoint4);
 
     ShadowSceneNode *pScene = BSShaderManager_St;

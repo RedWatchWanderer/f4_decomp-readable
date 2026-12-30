@@ -76,12 +76,12 @@ inline const VDescEntry_& ScriptFunction::VDescTable_::GetEntry(unsigned int idx
 }
 
 // src: PC_PDB_2019 0x1427acd80
-bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& asName) const
+bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
     const bool bValid = auiIndex < kDescTable.uiTotalEntries;
     if (bValid)
     {
-        asName = kDescTable.GetEntry(auiIndex).kName;
+        arsVariableName = kDescTable.GetEntry(auiIndex).kName;
     }
     else
     {
@@ -91,7 +91,7 @@ bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedStrin
             new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        asName = BSFixedString_QEmptyString_empty;
+        arsVariableName = BSFixedString_QEmptyString_empty;
     }
     return bValid;
 }

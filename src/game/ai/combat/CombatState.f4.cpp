@@ -2646,14 +2646,14 @@ struct CombatEventSource {
     bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource::IsRegistered(void* argument)
+bool CombatEventSource::IsRegistered(void* arDelegate)
 {
     ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatNewThreatEvent_uiEventID;
     bool result = false;
     void* value;
     if (GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }
@@ -2731,14 +2731,14 @@ struct CombatEventSource {
     bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource::IsRegistered(void* argument)
+bool CombatEventSource::IsRegistered(void* arDelegate)
 {
     ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
     bool result = false;
     void* value;
     if (GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }

@@ -495,14 +495,14 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
     }
   } else {
     for (unsigned i = 0; i < uiNumSegments; ++i) {
-      float fposX, fposY, fposZ, fdirX, fdirY, fdirZ;
+      float fdirX, fdirY, fdirZ, fposX, fposY, fposZ;
       kStream.Read(pSegmentStarts[i]);
-      kStream.Read(fposX);
-      kStream.Read(fposY);
-      kStream.Read(fposZ);
       kStream.Read(fdirX);
       kStream.Read(fdirY);
       kStream.Read(fdirZ);
+      kStream.Read(fposX);
+      kStream.Read(fposY);
+      kStream.Read(fposZ);
     }
     if (kStream.uiUserVersion >= 114) {
       for (unsigned i = 0; i < uiTotalNumSegments; ++i) {

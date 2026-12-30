@@ -15,7 +15,7 @@ public:
     virtual ~hclMoveParticlesOperator();
 };
 
-void finishLoadedObjecthclMoveParticlesOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclMoveParticlesOperator(void* p, int finishing)
 {
-    ::new (a_object) hclMoveParticlesOperator(a_flag);
+    ::new (p) hclMoveParticlesOperator(finishing);
 }

@@ -1022,11 +1022,11 @@ extern unsigned iCombatAimMaxIterations_uValue_str;
 extern float CombatUtilities_FindAngleOfProjectile(float, float, float, float, bool);
 extern float CombatUtilities_ComputeProjectileTime_float(float, float, float);
 extern void CombatUtilities_CalculateAnticipatedLocation(CombatTarget *, float, NiPoint3 &);
-void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimController *state, const NiPoint3 &origin,
-                   CombatTarget *target, const NiPoint3 &offset, bool update,
-                   NiPoint3 &point, NiPoint3 &result, float &time) {
-  point += offset;
-  result = point;
+void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimController *state, const NiPoint3 &arFireLocation,
+                   CombatTarget *arTarget, const NiPoint3 &arTargetLocationOffset, bool abAnticipateTargetLocation,
+                   NiPoint3 &arTargetLocation, NiPoint3 &arAimLocation, float &arfImpactTime) {
+  arTargetLocation += arTargetLocationOffset;
+  arAimLocation = arTargetLocation;
   float delay = state->fFireTime + state->delay +
                 (state->usesOwnDelay() ? 0.0f : appTimer_fDelta);
   float scale =
@@ -1034,8 +1034,8 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
           ? (state->pProjectile->unitScale() ? 1.0f : state->pProjectile->Data_fGravity) *
                 CombatUtilities_fWorldGravity
           : 0.0f;
-  NiPoint3 delta = point - origin;
-  if (update && (state->speed < real_7f7fffff || delay > fCombatAimDeltaThreshold_uValue_str)) {
+  NiPoint3 delta = arTargetLocation - arFireLocation;
+  if (abAnticipateTargetLocation && (state->speed < real_7f7fffff || delay > fCombatAimDeltaThreshold_uValue_str)) {
     float previous = 0.0f, adjustment = 0.0f;
     for (unsigned i = 0; i < iCombatAimMaxIterations_uValue_str; ++i) {
       float t = delay;
@@ -1050,24 +1050,24 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
 
       if (fabsf(t - previous) < fCombatAimDeltaThreshold_uValue_str)
         break;
-      CombatUtilities_CalculateAnticipatedLocation(target, t, point);
-      point += offset;
-      delta = point - origin;
+      CombatUtilities_CalculateAnticipatedLocation(arTarget, t, arTargetLocation);
+      arTargetLocation += arTargetLocationOffset;
+      delta = arTargetLocation - arFireLocation;
       previous = t;
     }
-    time = previous - state->delay;
-    result = point;
-    result.z = adjustment != 0.0f
+    arfImpactTime = previous - state->delay;
+    arAimLocation = arTargetLocation;
+    arAimLocation.z = adjustment != 0.0f
                    ? state->AnticipatedFireLocation.z +
-                         (point - state->AnticipatedFireLocation).lengthXY() * tanf(adjustment)
-                   : result.z;
+                         (arTargetLocation - state->AnticipatedFireLocation).lengthXY() * tanf(adjustment)
+                   : arAimLocation.z;
   } else if (scale > 0.0f) {
     float xy = delta.lengthXY();
     float adjustment = CombatUtilities_FindAngleOfProjectile(xy, delta.z, state->speed, scale, false);
-    result.z = state->AnticipatedFireLocation.z + xy * tanf(adjustment);
-    time = CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
+    arAimLocation.z = state->AnticipatedFireLocation.z + xy * tanf(adjustment);
+    arfImpactTime = CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
   } else {
-    time = state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;
+    arfImpactTime = state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;
   }
 }
 }   // namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR
@@ -1150,8 +1150,8 @@ struct SquaredLengthOwner {
 float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source);   // a squared length
 
 // src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_NiPoint3 for the owner's source.
-float CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3(SquaredLengthOwner* owner)
+float CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3(SquaredLengthOwner* arArg1)
 {
-    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source));
+    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(arArg1->source));
 }
 }   // namespace ns_CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3

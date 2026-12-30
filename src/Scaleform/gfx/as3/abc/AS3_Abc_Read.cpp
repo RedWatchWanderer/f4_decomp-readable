@@ -2652,15 +2652,15 @@ struct Object3
 
 int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, void*);
 
-bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, ValueDetail* apArg2)
+bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, ValueDetail* obj)
 {
-    apArg2->m4 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(apArg1, apArg2);
+    obj->m4 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(apArg1, obj);
     Object3* ptr = apArg1->m0;
     unsigned char value = ptr->m0;
     ptr++;
     apArg1->m0 = ptr;
-    bool result = apArg2->m4 >= 0;
-    apArg2->pad0[0] = value;
+    bool result = obj->m4 >= 0;
+    obj->pad0[0] = value;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Read_ValueDetail
@@ -2745,14 +2745,14 @@ struct ExceptionInfo {
 };
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo(Reader* stream, ExceptionInfo* out)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo(Reader* stream, ExceptionInfo* obj)
 {
     Reader* reader = (Reader*)((char*)stream + 8);
-    out->values[0] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
-    out->values[1] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
-    out->values[2] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
-    out->values[3] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
-    out->values[4] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
+    obj->values[0] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
+    obj->values[1] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
+    obj->values[2] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
+    obj->values[3] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
+    obj->values[4] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo
@@ -2799,25 +2799,25 @@ extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(void*
 extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(void*, void*, void*);
 extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(void*, void*, void*);
 
-bool Reader::Read(File* apArg2)
+bool Reader::Read(File* obj)
 {
-    Scaleform_GFx_AS3_Abc_File_Clear(apArg2, apArg2);
-    (&apArg2->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
+    Scaleform_GFx_AS3_Abc_File_Clear(obj, obj);
+    (&obj->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
     unsigned short minor = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
-    (&apArg2->MajorVersion)[0] = minor;
-    if (minor == 0x2e && apArg2->MinorVersion == 0x10)
+    (&obj->MajorVersion)[0] = minor;
+    if (minor == 0x2e && obj->MinorVersion == 0x10)
     {
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &apArg2->m28))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->m28))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &apArg2->me0))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->me0))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &apArg2->m28, &apArg2->mf8))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->m28, &obj->mf8))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &apArg2->m110, &apArg2->m128))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->m110, &obj->m128))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &apArg2->m110, &apArg2->m140))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->m110, &obj->m140))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &apArg2->m110, &apArg2->me0, &apArg2->m158))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->m110, &obj->me0, &obj->m158))
             goto fail;
         return true;
     }
@@ -2923,11 +2923,11 @@ struct Item {
 
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(Reader* state);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_Item(Reader* state, Item* output)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_Item(Reader* state, Item* obj)
 {
     Reader* generator = &state[1];
-    output->first = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
-    output->second = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
+    obj->first = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
+    obj->second = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Item
@@ -3080,12 +3080,12 @@ struct HasCode
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void *self, void *key, HasCode *result);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_HasCode(void *self, void *key, HasCode *result)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_HasCode(void *self, void *t, HasCode *obj)
 {
     int index = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char *)self + 8));
-    result->index = index;
-    bool found = Scaleform_GFx_AS3_Abc_Reader_ReadTraits(self, key, result);
-    int32_t resultIndex = result->index;
+    obj->index = index;
+    bool found = Scaleform_GFx_AS3_Abc_Reader_ReadTraits(self, t, obj);
+    int32_t resultIndex = obj->index;
     return found && resultIndex >= 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_HasCode
@@ -3202,17 +3202,17 @@ int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*);
 unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_Exception(void*, void*);
 unsigned char Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void*, void*, void*);
 
-unsigned char Reader::Read(void* apArg2, MethodBodyInfo* apArg3)
+unsigned char Reader::Read(void* t, MethodBodyInfo* obj)
 {
-    apArg3->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    apArg3->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    apArg3->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    apArg3->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    apArg3->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    apArg3->code_code = m8;
+    obj->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    obj->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    obj->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    obj->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    obj->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    obj->code_code = m8;
     (*(__int64*)&m8) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
     unsigned char value2;
-    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &apArg3->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, apArg2, apArg3)) != 0) && apArg3->method_info_ind >= 0)
+    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
     {
         value2 = 1;
     }
@@ -3299,12 +3299,12 @@ struct StaticInfo
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void*,void*,Result*);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *key, StaticInfo *result)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *t, StaticInfo *obj)
 {
     int index = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char *)self + 8));
-    result->method_info_ind = index;
-    bool found = Scaleform_GFx_AS3_Abc_Reader_ReadTraits(self, key, (Result*)result);
-    int32_t resultIndex = result->method_info_ind;
+    obj->method_info_ind = index;
+    bool found = Scaleform_GFx_AS3_Abc_Reader_ReadTraits(self, t, (Result*)obj);
+    int32_t resultIndex = obj->method_info_ind;
     return found && resultIndex >= 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo
@@ -3450,7 +3450,7 @@ public:
     bool readIndex(int &out) { out = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(cursor); return true; }
 };
 
-bool Reader::Read(const ConstPool &pool, Multiname &out) {
+bool Reader::Read(const ConstPool &cp, Multiname &obj) {
     bool ok = true;
     NameKind kind;
     const unsigned char byte = *cursor;
@@ -3469,29 +3469,29 @@ bool Reader::Read(const ConstPool &pool, Multiname &out) {
     case 29: kind = TypeName; break;
     default: kind = InvalidName; ok = false; break;
     }
-    out.kind = kind;
+    obj.kind = kind;
     switch (kind) {
     case QName: case QNameA:
-        ok = ok && readIndex(out.nameSpace) && readIndex(out.name);
+        ok = ok && readIndex(obj.nameSpace) && readIndex(obj.name);
         break;
     case RTQName: case RTQNameA:
-        ok = ok && readIndex(out.name);
+        ok = ok && readIndex(obj.name);
         break;
     case MultinameKind: case MultinameA:
-        ok = ok && readIndex(out.name) && readIndex(out.nameSpace);
+        ok = ok && readIndex(obj.name) && readIndex(obj.nameSpace);
         break;
     case MultinameL: case MultinameLA:
-        ok = ok && readIndex(out.nameSpace);
+        ok = ok && readIndex(obj.nameSpace);
         break;
     case TypeName: {
         int index, count;
         ok = ok && readIndex(index);
-        if (ok) out = pool.names[index];
-        ok = ok && readIndex(count) && count == 1 && readIndex(out.typeParameter);
+        if (ok) obj = cp.names[index];
+        ok = ok && readIndex(count) && count == 1 && readIndex(obj.typeParameter);
         break;
     }
     }
-    if (!ok) out.kind = InvalidName;
+    if (!ok) obj.kind = InvalidName;
     return ok;
 }
 

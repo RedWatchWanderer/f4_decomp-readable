@@ -340,9 +340,9 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
     }
 
     f.parrayVar = 0;
-    bool bisState;
     bool bisSelf;
-    if (!GetVarForArgument(f.top.arrayArg, bisState, bisSelf, f.parrayVar))
+    bool bisState;
+    if (!GetVarForArgument(f.top.arrayArg, bisSelf, bisState, f.parrayVar))
         return;
 
     Variable* pArrVar = f.parrayVar;

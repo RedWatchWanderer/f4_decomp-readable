@@ -69,10 +69,10 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call
@@ -90,10 +90,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -263,9 +263,9 @@ struct Holder {
 };
 
 // Reports entry 106 as "EncounterZone".  src: STRING "EncounterZone"
-void GameScript_BindBGSEncounterZoneTypeToScript(Holder* holder)
+void GameScript_BindBGSEncounterZoneTypeToScript(Holder* apVM)
 {
-    holder->sink->Report(106, "EncounterZone");
+    apVM->sink->Report(106, "EncounterZone");
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneTypeToScript
 
@@ -274,10 +274,10 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call
@@ -287,10 +287,10 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call
@@ -302,10 +302,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -322,10 +322,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -341,9 +341,9 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call(void*, void** handle)
+bool BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call
@@ -353,9 +353,9 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl(void* entry)
+bool BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl
@@ -461,7 +461,7 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
+void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
@@ -469,10 +469,10 @@ void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(Holder* hol
         held = holder->pair->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (source->vtable->probe(source, &held->sName, &value)) {
-        void* item = sink->vtable->open(sink, 0x41, context);
-        if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
-            BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
+    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+        if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
         }
     }
     if (held) {
@@ -685,7 +685,7 @@ struct FormIdArray
     uint32_t BSTArray_ForEach_lambda_ceb76a2c(FormVisitor* visitor);
 };
 
-uint32_t FormIdArray::BSTArray_ForEach_lambda_ceb76a2c(FormVisitor* visitor)
+uint32_t FormIdArray::BSTArray_ForEach_lambda_ceb76a2c(FormVisitor* functor)
 {
     FormId* begin = GetIterator(0);
     FormId* end = GetIterator(count);
@@ -693,7 +693,7 @@ uint32_t FormIdArray::BSTArray_ForEach_lambda_ceb76a2c(FormVisitor* visitor)
     while (begin != end)
     {
         FormId id = *begin;
-        result = BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(visitor, id);
+        result = BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(functor, id);
         if (result != 1)
         {
             break;
@@ -1006,11 +1006,11 @@ struct AllocationScope
     }
 };
 
-NativeFunction* BSScript_NativeFunction0_BGSEncounterZone_void_ctor(NativeFunction* function, const char* name,
-                            const char* className, EncounterZoneCallback callback)
+NativeFunction* BSScript_NativeFunction0_BGSEncounterZone_void_ctor(NativeFunction* function, const char* asName,
+                            const char* asObjName, EncounterZoneCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, className, false, 0);
-    function->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, false, 0);
+    function->callback = apStub;
     function->vtable = BSScript_NativeFunction0_BGSEncounterZone_void_vftable;
 
     AllocationScope scope;
@@ -1105,12 +1105,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 
 // src: reasoned name (unpacks one argument, calls the static native function pointer, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSEncounterZone_ExtractFromVariable(stack, vm);
+    void* argument = BSScript_TypeTraits_BGSEncounterZone_ExtractFromVariable(arSelf, apVM);
     if (argument)
-        function(vm, stackID, argument);
+        apStub(apVM, auiStackID, argument);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -1122,12 +1122,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -1145,11 +1145,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x6a)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6au, BSScript_Object_GetHandle(obj));
         } else {
@@ -1157,7 +1157,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -1250,11 +1250,11 @@ struct NativeScriptCall
     ScriptCallback callback;
 };
 
-bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(NativeScriptCall* call, ScriptOutput* output, ScriptVM* vm,
-                    uint32_t stackId, ScriptResult* result, const StackFrame* block)
+bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(NativeScriptCall* call, ScriptOutput* arSelf, ScriptVM* arVM,
+                    uint32_t auiStackID, ScriptResult* arRetVal, const StackFrame* arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(block->allocator, block);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(output, call->callback, vm, stackId, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame->allocator, arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(arSelf, call->callback, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch
 
@@ -1319,16 +1319,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<BGSEncounterZone, int, BGSKeyword*, BGSKeyword*>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    BGSKeyword* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    BGSKeyword* arg2 = 1 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    BGSKeyword* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    BGSKeyword* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_int
 
@@ -1397,16 +1397,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<BGSEncounterZone, BSScript::ArrayWrapper<Actor*>, BGSKeyword*, BGSKeyword*>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    BGSKeyword* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    BGSKeyword* arg2 = 1 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    BGSKeyword* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    BGSKeyword* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_ArrayWrapper
 
@@ -1427,11 +1427,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x6a, BSScript_Object_GetHandle(sub))) {
             return true;
         }

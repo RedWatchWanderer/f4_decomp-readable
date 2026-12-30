@@ -83,9 +83,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedure_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedure_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -107,8 +107,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSProcedure_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSProcedure_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -143,23 +143,23 @@ struct Local {
     uint16_t unk0e;
 };
 
-extern "C" void BGSPackageFlagOverrides_Load(BGSPackageFlagOverrides* self, TESFile* src)
+extern "C" void BGSPackageFlagOverrides_Load(BGSPackageFlagOverrides* self, TESFile* apFile)
 {
-    Local local;
-    local.unk00 = 0;
-    local.unk04 = 0;
-    local.unk08 = 0;
-    local.unk0a = 0;
-    local.unk0c = 0;
-    local.unk0d = 0;
-    local.unk0e = 0;
-    TESFile_GetChunkData_uint(src, &local, 0x10);
-    TESFile_NextChunk(src);
-    self->iPackageFlagsOverrideToTrue = local.unk00;
-    self->iPackageFlagsOverrideToFalse = local.unk04;
-    self->iInterruptFlagsOverrideToTrue = local.unk08;
-    self->iInterruptFlagsOverrideToFalse = local.unk0a;
-    self->ucPreferredSpeed = local.unk0c;
+    Local data;
+    data.unk00 = 0;
+    data.unk04 = 0;
+    data.unk08 = 0;
+    data.unk0a = 0;
+    data.unk0c = 0;
+    data.unk0d = 0;
+    data.unk0e = 0;
+    TESFile_GetChunkData_uint(apFile, &data, 0x10);
+    TESFile_NextChunk(apFile);
+    self->iPackageFlagsOverrideToTrue = data.unk00;
+    self->iPackageFlagsOverrideToFalse = data.unk04;
+    self->iInterruptFlagsOverrideToTrue = data.unk08;
+    self->iInterruptFlagsOverrideToFalse = data.unk0a;
+    self->ucPreferredSpeed = data.unk0c;
 }
 }   // namespace ns_BGSPackageFlagOverrides_Load
 
@@ -177,20 +177,20 @@ struct Src {
     uint16_t unk0a;
 };
 
-extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(BGSPackageFlagOverrides* self, TESFile* src)
+extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(BGSPackageFlagOverrides* self, TESFile* apFile)
 {
-    Src tmp;
-    tmp.unk00 = 0;
-    tmp.unk04 = 0;
-    tmp.unk08 = 0;
-    tmp.unk0a = 0;
-    TESFile_GetChunkData_uint(src, &tmp, 0xc);
-    TESFile_NextChunk(src);
-    self->iPackageFlagsOverrideToTrue = tmp.unk00;
+    Src data;
+    data.unk00 = 0;
+    data.unk04 = 0;
+    data.unk08 = 0;
+    data.unk0a = 0;
+    TESFile_GetChunkData_uint(apFile, &data, 0xc);
+    TESFile_NextChunk(apFile);
+    self->iPackageFlagsOverrideToTrue = data.unk00;
     self->ucPreferredSpeed = 2;
-    self->iPackageFlagsOverrideToFalse = tmp.unk04;
-    self->iInterruptFlagsOverrideToTrue = tmp.unk08;
-    self->iInterruptFlagsOverrideToFalse = tmp.unk0a;
+    self->iPackageFlagsOverrideToFalse = data.unk04;
+    self->iInterruptFlagsOverrideToTrue = data.unk08;
+    self->iInterruptFlagsOverrideToFalse = data.unk0a;
 }
 }   // namespace ns_BGSPackageFlagOverrides_Load_DEPRECATED
 
@@ -344,12 +344,12 @@ extern "C" void BGSProcedureBase_ParameterArray_SetPointerMode(void* self, void*
 extern "C" void BGSProcedureBase_ParameterArray_SetIndexMode(void* self, void* arg);
 
 // Dispatches to one of the two update routines.  src: reasoned name
-void BGSProcedureBase_SetParameterListToPointerMode(BGSProcedureBase* self, void* arg, bool flag)
+void BGSProcedureBase_SetParameterListToPointerMode(BGSProcedureBase* self, void* aPackageDataList, bool bmode)
 {
-    if (flag)
-        BGSProcedureBase_ParameterArray_SetPointerMode((char*)self + 8, arg);
+    if (bmode)
+        BGSProcedureBase_ParameterArray_SetPointerMode((char*)self + 8, aPackageDataList);
     else
-        BGSProcedureBase_ParameterArray_SetIndexMode((char*)self + 8, arg);
+        BGSProcedureBase_ParameterArray_SetIndexMode((char*)self + 8, aPackageDataList);
 }
 }   // namespace ns_BGSProcedureBase_SetParameterListToPointerMode
 
@@ -399,17 +399,17 @@ struct ResolvedProcedure {
     ProcedureVTable* vtable;
 };
 
-bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** ctx)
+bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arContext)
 {
-    ProcedureContext* context = *ctx;
+    ProcedureContext* context = *arContext;
     uint32_t count = self->count;
     void* manager = context->field10;
     void* second = context->field8;
     void* first = context->field0;
 
     bool ok = true;
-    BGSPackageDataValidationContext param;
-    BGSPackageDataValidationContext_ctor(&param, first, second);
+    BGSPackageDataValidationContext validateContext;
+    BGSPackageDataValidationContext_ctor(&validateContext, first, second);
 
     uint32_t i = 0;
     for (; i < count; ++i) {
@@ -423,7 +423,7 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** ctx)
         else
             procedure = (ResolvedProcedure*)BGSPackageDataList_GetByUID(manager, entry->id);
 
-        if (procedure && procedure->vtable->accept(procedure, &param)) {
+        if (procedure && procedure->vtable->accept(procedure, &validateContext)) {
             ok = true;
         } else {
             ok = false;
@@ -591,7 +591,7 @@ struct BGSProcedureBase
     void* pFlagOverrides;
 };
 
-extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, BGSPackageFlagOverrides* newPtr)
+extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, BGSPackageFlagOverrides* apOverrides)
 {
     void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
@@ -600,7 +600,7 @@ extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, BGSPac
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldPtr, false);
     }
-    self->pFlagOverrides = newPtr;
+    self->pFlagOverrides = apOverrides;
 }
 }   // namespace ns_BGSProcedureBase_SetFlagOverrides
 
@@ -628,12 +628,12 @@ struct ParameterArray : BSTArrayHeapAllocator, BSTArrayBase
     void BGSProcedureBase_ParameterArray_Copy(const ParameterArray& other);
 };
 
-void ParameterArray::BGSProcedureBase_ParameterArray_Copy(const ParameterArray& other)
+void ParameterArray::BGSProcedureBase_ParameterArray_Copy(const ParameterArray& apSource)
 {
-    BSTArray_SetSize_BGSProcedureBase(other.size);
-    uint32_t count = other.size;
+    BSTArray_SetSize_BGSProcedureBase(apSource.size);
+    uint32_t count = apSource.size;
     for (uint32_t i = 0; i < count; ++i)
-        (*this)[i] = other[i];
+        (*this)[i] = apSource[i];
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_Copy
 
@@ -645,14 +645,14 @@ void* BGSPackageDataList_GetByUID(void* target, uint32_t index);
 
 // src: reasoned name (indexed element accessor: returns the stored pointer when the flag is set,
 
-void* PackageDataArray_GetAt(void* self, uint32_t index, void* arg)
+void* PackageDataArray_GetAt(void* self, uint32_t aiIndex, void* aPackageDataList)
 {
     void** items = *static_cast<void***>(self);
-    void** element = &items[index];
+    void** element = &items[aiIndex];
     if (*(static_cast<char*>(self) + 0x18) != 0) {
         return *element;
     }
-    return BGSPackageDataList_GetByUID(arg, *reinterpret_cast<uint8_t*>(element));
+    return BGSPackageDataList_GetByUID(aPackageDataList, *reinterpret_cast<uint8_t*>(element));
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_GetParam
 
@@ -664,14 +664,14 @@ void* BGSPackageDataList_GetByUID(void* target, uint32_t index);
 
 // src: reasoned name (indexed element accessor: returns the stored pointer when the flag is set,
 
-void* PackageDataArray_GetAt(void* self, uint32_t index, void* arg)
+void* PackageDataArray_GetAt(void* self, uint32_t aiIndex, void* aPackageDataList)
 {
     void** items = *static_cast<void***>(self);
-    void** element = &items[index];
+    void** element = &items[aiIndex];
     if (*(static_cast<char*>(self) + 0x18) != 0) {
         return *element;
     }
-    return BGSPackageDataList_GetByUID(arg, *reinterpret_cast<uint8_t*>(element));
+    return BGSPackageDataList_GetByUID(aPackageDataList, *reinterpret_cast<uint8_t*>(element));
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_GetParam_2
 
@@ -776,14 +776,14 @@ struct ParameterArray
 };
 
 // Resolves every entry's index into its target, once.
-void ParameterArray::BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* resolver)
+void ParameterArray::BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* aPackageDataList)
 {
     if (!bPointerMode)
     {
         bPointerMode = true;
         for (Entry& entry : *this)
         {
-            entry.target = BGSPackageDataList_GetByUID(resolver, entry.index);
+            entry.target = BGSPackageDataList_GetByUID(aPackageDataList, entry.index);
         }
     }
 }
@@ -824,7 +824,7 @@ struct ParameterArray
 
 uint8_t BGSPackageDataList_GetUIDForData(KeyLookup* lookup, uint64_t key);
 
-void ParameterArray::SetIndexMode(KeyLookup* lookup)
+void ParameterArray::SetIndexMode(KeyLookup* aPackageDataList)
 {
     if (bPointerMode)
     {
@@ -836,7 +836,7 @@ void ParameterArray::SetIndexMode(KeyLookup* lookup)
         {
             do
             {
-                current->result = BGSPackageDataList_GetUIDForData(lookup, current->lookupKey);
+                current->result = BGSPackageDataList_GetUIDForData(aPackageDataList, current->lookupKey);
                 ++current;
             } while (current != end);
         }
@@ -862,15 +862,15 @@ struct ResettableEntryBuffer {
 void BSTArray_SetSize_BGSProcedureBase(ResettableEntryBuffer* buffer, uint32_t count);
 
 // src: reasoned name from the reset loop for each entry representation.
-void ResetEntries(ResettableEntryBuffer* buffer, uint32_t count)
+void ResetEntries(ResettableEntryBuffer* buffer, uint32_t aiSize)
 {
-    BSTArray_SetSize_BGSProcedureBase(buffer, count);
+    BSTArray_SetSize_BGSProcedureBase(buffer, aiSize);
     if (buffer->clearWholeEntry) {
-        for (uint32_t index = 0; index < count; ++index) {
+        for (uint32_t index = 0; index < aiSize; ++index) {
             buffer->entries[index].value = 0;
         }
     } else {
-        for (uint32_t index = 0; index < count; ++index) {
+        for (uint32_t index = 0; index < aiSize; ++index) {
             buffer->entries[index].state = 0xFF;
         }
     }
@@ -889,12 +889,12 @@ struct ParameterArray {
     uint32_t ParametersA_iSize;
 };
 
-extern "C" void BGSProcedureBase_ParameterArray_SetParam(ParameterArray* self, uint32_t index, IPackageData* value)
+extern "C" void BGSProcedureBase_ParameterArray_SetParam(ParameterArray* self, uint32_t aiIndex, IPackageData* apData)
 {
-    if (self->ParametersA_iSize <= index) {
-        BSTArray_SetSize_BGSProcedureBase(self, index + 1);
+    if (self->ParametersA_iSize <= aiIndex) {
+        BSTArray_SetSize_BGSProcedureBase(self, aiIndex + 1);
     }
-    self->ParametersA_pBuffer[index] = value;
+    self->ParametersA_pBuffer[aiIndex] = apData;
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_SetParam
 
@@ -915,12 +915,12 @@ struct ParameterArray {
 
 void BSTArray_SetSize_BGSProcedureBase(ParameterArray* storage, uint32_t newCount);
 
-void ParameterArray::SetParamByUID(uint32_t index, uint8_t value)
+void ParameterArray::SetParamByUID(uint32_t aiIndex, uint8_t aucUID)
 {
-    if (ParametersA_iSize <= index)
-        BSTArray_SetSize_BGSProcedureBase(this, index + 1);
+    if (ParametersA_iSize <= aiIndex)
+        BSTArray_SetSize_BGSProcedureBase(this, aiIndex + 1);
 
-    ParametersA_pBuffer[index].value = value;
+    ParametersA_pBuffer[aiIndex].value = aucUID;
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_SetParamByUID
 
@@ -1185,9 +1185,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedure_lambda_c87bdd46_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedure_lambda_c87bdd46_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1199,9 +1199,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedure_lambda_3edc2b72_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedure_lambda_3edc2b72_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1213,9 +1213,9 @@ namespace ns_BGSProcedure_lambda_114fd5d2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedure_lambda_114fd5d2_operator_call(void*, void** handle)
+bool BGSProcedure_lambda_114fd5d2_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedure_lambda_114fd5d2_operator_call
@@ -1227,9 +1227,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedure_lambda_114fd5d2_helper_func_cdecl(void* const& item)
+bool BGSProcedure_lambda_114fd5d2_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedure_lambda_114fd5d2_helper_func_cdecl
@@ -1250,8 +1250,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSProcedure_lambda_a21d88f4_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSProcedure_lambda_a21d88f4_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1269,10 +1269,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedure_lambda_a21d88f4_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedure_lambda_a21d88f4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1287,12 +1287,12 @@ namespace ns_BGSProcedure_lambda_cdafe6a3_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -1323,10 +1323,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedure_lambda_9d9d09ca_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedure_lambda_9d9d09ca_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedure_lambda_9d9d09ca_operator_call
@@ -1679,10 +1679,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 FactoryCreator* BSTFactoryManager_GetFactory_IProcedureTreeExecState(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -1707,9 +1707,9 @@ void BSTDerivedCreator_BGSProcedureDone_IProcedure_Destroy(void*, IProcedure* pr
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes {
 extern const BGSProcedureParamInfo kProcedureDoneParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureDoneParamTypes_2[index].type;
+    return kProcedureDoneParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes
 
@@ -1720,9 +1720,9 @@ extern const BGSProcedureParamInfo kProcedureDoneParamTypes_2[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes(const void* object, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureDoneParamTypes_2[index].name;
+    return kProcedureDoneParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes
 
@@ -1738,9 +1738,9 @@ extern const TableEntry kProcedureDoneParamTypes_0_pTypeCheck[];
 struct Context;
 
 // Looks the row up by index.
-const void* BGSProcedureTyped_QExpectedParamType_kProcedureDoneParamTypes(Context* context, uint32_t index)
+const void* BGSProcedureTyped_QExpectedParamType_kProcedureDoneParamTypes(Context* context, uint32_t iparamIndex)
 {
-    return kProcedureDoneParamTypes_0_pTypeCheck[index].value;
+    return kProcedureDoneParamTypes_0_pTypeCheck[iparamIndex].value;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureDoneParamTypes
 
@@ -1768,9 +1768,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes(uint32_t iparamIndex)
 {
-    kProcedureDoneParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureDoneParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes
 
@@ -1869,9 +1869,9 @@ struct BGSProcessContext
     BGSProcessParams* rParams;
     void SetPackageDone(bool value);
 };
-void BGSProcessContext::SetPackageDone(bool value)
+void BGSProcessContext::SetPackageDone(bool abDone)
 {
-    rParams->bPackageDone = value;
+    rParams->bPackageDone = abDone;
 }
 }   // namespace ns_BGSProcessContext_SetPackageDone
 
@@ -1894,24 +1894,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_BGSProcedureBase(PointerArray* array, uint32_t count)
+bool BSTArray_SetSize_BGSProcedureBase(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

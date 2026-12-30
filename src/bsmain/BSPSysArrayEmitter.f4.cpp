@@ -307,9 +307,9 @@ public:
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
 // src: PC_PDB_2019 0x141cc2a50
 template <>
-void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > >::SetSize(unsigned int newSize)
+void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > >::SetSize(unsigned int uiMaxSize)
 {
-    uint16_t newMax = static_cast<uint16_t>(newSize);
+    uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
     if (newMax == maxSize) {
         return;
     }

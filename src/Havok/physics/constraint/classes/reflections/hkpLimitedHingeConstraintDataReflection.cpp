@@ -6,10 +6,10 @@
 namespace ns_finishLoadedObjecthkpLimitedHingeConstraintDataAtoms {
 void hkpLimitedHingeConstraintData_Atoms_ctor(void* object);
 
-void finishLoadedObjecthkpLimitedHingeConstraintDataAtoms(void* object)
+void finishLoadedObjecthkpLimitedHingeConstraintDataAtoms(void* p)
 {
-    if (object != 0)
-        hkpLimitedHingeConstraintData_Atoms_ctor(object);
+    if (p != 0)
+        hkpLimitedHingeConstraintData_Atoms_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkpLimitedHingeConstraintDataAtoms
 
@@ -46,9 +46,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpLimitedHingeConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpLimitedHingeConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpLimitedHingeConstraintData
 
@@ -84,11 +84,11 @@ struct hkpLimitedHingeConstraintData {
     char atoms[1];
 };
 
-hkpLimitedHingeConstraintData* hkpLimitedHingeConstraintData_ctor_hkFinishLoadedObjectFlag(hkpLimitedHingeConstraintData* self, hkFinishLoadedObjectFlag flag)
+hkpLimitedHingeConstraintData* hkpLimitedHingeConstraintData_ctor_hkFinishLoadedObjectFlag(hkpLimitedHingeConstraintData* self, hkFinishLoadedObjectFlag f)
 {
-    hkpConstraintData_ctor(self, flag);
+    hkpConstraintData_ctor(self, f);
     *(void**)self = hkpLimitedHingeConstraintData_vftable;
-    hkpLimitedHingeConstraintData_Atoms_ctor(self->atoms, flag);
+    hkpLimitedHingeConstraintData_Atoms_ctor(self->atoms, f);
     return self;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_ctor_hkFinishLoadedObjectFlag

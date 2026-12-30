@@ -30,13 +30,13 @@ struct hknpPrepareConstraintsTask
 
 extern unsigned char hknpPrepareConstraintsTask_vftable[];
 
-hknpPrepareConstraintsTask* hknpPrepareConstraintsTask_ctor(hknpPrepareConstraintsTask* apArg1, void* apArg2, void* apArg3, void* apArg4)
+hknpPrepareConstraintsTask* hknpPrepareConstraintsTask_ctor(hknpPrepareConstraintsTask* apArg1, void* simulationContext, void* constraintStates, void* activeConstraintGroups)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_simulationContext = apArg2;
+    apArg1->m_simulationContext = simulationContext;
     apArg1->m0 = hknpPrepareConstraintsTask_vftable;
-    apArg1->m_constraintStates = apArg3;
-    apArg1->m_activeConstraintGroups = apArg4;
+    apArg1->m_constraintStates = constraintStates;
+    apArg1->m_activeConstraintGroups = activeConstraintGroups;
     return apArg1;
 }
 }   // namespace ns_hknpPrepareConstraintsTask_ctor
@@ -440,10 +440,10 @@ namespace ns_hknpBuildConstraintJacobiansTask_getName {
 
 void hkStringBuf_operator_assign_char(void* task, const char* name);
 
-void hknpBuildConstraintJacobiansTask_getName(hknpBuildConstraintJacobiansTask* self, void* task)
+void hknpBuildConstraintJacobiansTask_getName(hknpBuildConstraintJacobiansTask* self, void* nameOut)
 {
     const char* name = self->m_inputType == 0 ? "Build Active Constraint Jacobians" : "Build Activated Constraint Jacobians";
-    hkStringBuf_operator_assign_char(task, name);
+    hkStringBuf_operator_assign_char(nameOut, name);
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_getName
 

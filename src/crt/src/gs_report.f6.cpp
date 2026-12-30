@@ -21,7 +21,7 @@ extern uint8_t GS_ExceptionPointers[];
 
 void raise_securityfailure(void* descriptor);
 
-void report_gsfailure(uint64_t stackCookie)
+void report_gsfailure(uint64_t StackCookie)
 {
     if (IsProcessorFeaturePresent(0x17))
         __fastfail(2);
@@ -31,16 +31,16 @@ void report_gsfailure(uint64_t stackCookie)
     GS_ContextRecord_Rip = (uint64_t)_ReturnAddress();
     GS_ContextRecord_Rsp = (uint64_t)((char*)_AddressOfReturnAddress() + 8);
     GS_ExceptionRecord_ExceptionAddress = GS_ContextRecord_Rip;
-    GS_ContextRecord_Rcx = stackCookie;
+    GS_ContextRecord_Rcx = StackCookie;
 
     GS_ExceptionRecord = 0xC0000409;
     GS_ExceptionRecord_ExceptionFlags = 1;
     GS_ExceptionRecord_NumberParameters = 1;
     GS_ExceptionRecord_ExceptionInformation_0[0] = 2;
 
-    uint64_t stackArgs[2];
-    stackArgs[0] = __security_cookie;
-    stackArgs[1] = security_cookie_complement;
+    uint64_t cookie[2];
+    cookie[0] = __security_cookie;
+    cookie[1] = security_cookie_complement;
 
     raise_securityfailure(&GS_ExceptionPointers);
 }

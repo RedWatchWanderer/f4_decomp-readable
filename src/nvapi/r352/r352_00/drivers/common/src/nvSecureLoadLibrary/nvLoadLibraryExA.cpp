@@ -11,23 +11,23 @@ extern "C" HINSTANCE* __cdecl nvLoadLibraryExW(const wchar_t* pszFileName, int b
 wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 
 // src: PC_PDB_2019 0x14296bbe0 (ANSI form of nvLoadLibraryExW)
-extern "C" HINSTANCE* __cdecl nvLoadLibraryExA(const char* pszFileName, unsigned long bReserved, int dwFlags)
+extern "C" HINSTANCE* __cdecl nvLoadLibraryExA(const char* fileName, unsigned long dwFlags, int checkForNvidiaSignature)
 {
     HINSTANCE* hResult = 0;
-    wchar_t* pszWideFileName = 0;
+    wchar_t* unicodeFileName = 0;
 
-    if (pszFileName == 0)
+    if (fileName == 0)
     {
         SetLastError(0x57);
         return 0;
     }
 
-    pszWideFileName = CreateUnicodeStringFromAscii(pszFileName);
-    if (pszWideFileName != 0)
+    unicodeFileName = CreateUnicodeStringFromAscii(fileName);
+    if (unicodeFileName != 0)
     {
-        hResult = nvLoadLibraryExW(pszWideFileName, bReserved, dwFlags);
+        hResult = nvLoadLibraryExW(unicodeFileName, dwFlags, checkForNvidiaSignature);
     }
 
-    LocalFree(pszWideFileName);
+    LocalFree(unicodeFileName);
     return hResult;
 }

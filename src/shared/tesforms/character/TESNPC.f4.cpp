@@ -694,22 +694,22 @@ public:
 };
 
 // src: PC_PDB_2019 0x1405b2250
-void TESNPC::ScaleSkinBones(ReferenceHandle reference, NiAVObject* root, const NiPoint3* weight) const {
-    BoneScaleMap scaleMap;
-    NiPointer<TESObjectREFR> resolvedReference;
-    BoneScaleMap* scales = &scaleMap;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(reference, resolvedReference);
-    TESObjectREFR* const object = resolvedReference.pointer;
+void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, const NiPoint3* weight) const {
+    BoneScaleMap kboneScaleMap;
+    NiPointer<TESObjectREFR> sprequester;
+    BoneScaleMap* scales = &kboneScaleMap;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRequester, sprequester);
+    TESObjectREFR* const object = sprequester.pointer;
 
     if (!weight && object) {
         NiPoint3 referenceWeight;
         referenceWeight = NiPoint3_ZERO;
         GetWeight(*object, referenceWeight);
-        FillBoneScaleMap(root, scales, &referenceWeight);
+        FillBoneScaleMap(apRoot, scales, &referenceWeight);
     } else {
-        FillBoneScaleMap(root, scales, weight);
+        FillBoneScaleMap(apRoot, scales, weight);
     }
-    ScaleSkinBones(reference, root, scales, false);
+    ScaleSkinBones(ahRequester, apRoot, scales, false);
     if (object)
         object->DecRefCount();
 }
@@ -1409,12 +1409,12 @@ struct TESNPC {
 };
 
 // Queues item, creating the pending list on first use.
-void TESNPC::TESNPC_AddRelationship(void* item) {
+void TESNPC::TESNPC_AddRelationship(void* apRel) {
     if (!pRelationshipA) {
         void* memory = GetMemoryManager().Allocate(sizeof(PendingList), 0, false);
         pRelationshipA = memory ? new (memory) PendingList() : 0;
     }
-    AddUnique_BGSRelationship_BSTArrayHeapAllocator(pRelationshipA, &item);
+    AddUnique_BGSRelationship_BSTArrayHeapAllocator(pRelationshipA, &apRel);
 }
 }   // namespace ns_TESNPC_AddRelationship
 
@@ -1593,12 +1593,12 @@ public:
 };
 
 // The one actor made from a unique actor base, or none.  src: modding community (Buffout 4 PDB)
-Actor* TESNPC::GetUniqueActor(TESNPC* npc)
+Actor* TESNPC::GetUniqueActor(TESNPC* apNPC)
 {
     Actor* result = 0;
-    if (npc) {
+    if (apNPC) {
         BSAutoReadLock locker(UniqueActorLock);
-        UniqueActorEntry* entry = UniqueActorMap_2.Find(npc);
+        UniqueActorEntry* entry = UniqueActorMap_2.Find(apNPC);
         if (entry) {
             result = entry->value;
         }
@@ -2102,129 +2102,129 @@ private:
 };
 
 // src: PC_PDB_2019 0x1405b81b0
-void TESNPC::CopyFromTemplateForms(TESActorBase** templates)
+void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 {
     ScopedNPCHeapContext heapContext;
-    if ((!GetUsesTemplate() && !templates) || QCopiedTemplate()) {
+    if ((!GetUsesTemplate() && !appForceTemplateA) || QCopiedTemplate()) {
         return;
     }
 
     TESObjectREFR_Events::SendResolveNPCTemplatesEvent(formID);
-    TESNPC* source = 0;
-    NPCTemplateResolver resolve = {this, source, templates};
+    TESNPC* pactor = 0;
+    NPCTemplateResolver getactortocopy = {this, pactor, appForceTemplateA};
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kInventory)) && GetTemplateUseFlag(kInventory)) {
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kInventory)) && GetTemplateUseFlag(kInventory)) {
         const uint32_t containerComponent = 'TNCC';
         BaseFormComponent* container = TESForm_GetFormComponent_2(this, containerComponent);
-        BaseFormComponent* sourceContainer = TESForm_GetFormComponent_2(source, containerComponent);
+        BaseFormComponent* sourceContainer = TESForm_GetFormComponent_2(pactor, containerComponent);
         container->CopyComponent(sourceContainer);
-        furniture = source->furniture;
-        defaultOutfit = source->defaultOutfit;
-        sleepingOutfit = source->sleepingOutfit;
-        inventoryFlags = source->inventoryFlags;
+        furniture = pactor->furniture;
+        defaultOutfit = pactor->defaultOutfit;
+        sleepingOutfit = pactor->sleepingOutfit;
+        inventoryFlags = pactor->inventoryFlags;
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kBaseData)) && GetTemplateUseFlag(kBaseData)) {
-        TESFullName::CopyComponent(static_cast<TESFullName*>(source));
-        shortName = source->shortName;
-        SetFlags(actorFlags ^ ((source->actorFlags ^ actorFlags) & 0x90284a));
-        BGSNativeTerminalForm::CopyComponent(static_cast<BGSNativeTerminalForm*>(source));
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kBaseData)) && GetTemplateUseFlag(kBaseData)) {
+        TESFullName::CopyComponent(static_cast<TESFullName*>(pactor));
+        shortName = pactor->shortName;
+        SetFlags(actorFlags ^ ((pactor->actorFlags ^ actorFlags) & 0x90284a));
+        BGSNativeTerminalForm::CopyComponent(static_cast<BGSNativeTerminalForm*>(pactor));
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kTraits)) && GetTemplateUseFlag(kTraits)) {
-        deathItem = source->deathItem;
-        SetVoiceType(source->voiceType);
-        SetFlagBit(1, (source->actorFlags >> 0) & 1, true);
-        SetFlagBit(0x80000, (source->actorFlags >> 19) & 1, true);
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kTraits)) && GetTemplateUseFlag(kTraits)) {
+        deathItem = pactor->deathItem;
+        SetVoiceType(pactor->voiceType);
+        SetFlagBit(1, (pactor->actorFlags >> 0) & 1, true);
+        SetFlagBit(0x80000, (pactor->actorFlags >> 19) & 1, true);
 
         TESRace* oldRace = race;
-        race = source->race;
+        race = pactor->race;
         if (oldRace != race && oldRace && oldRace->attackData.attackDataMap == attackDataMap) {
             SetAttackDataMap(race->attackData.attackDataMap);
         }
         UpdateAttachPointsFromRace(oldRace);
 
-        heightMin = source->heightMin;
-        heightMax = source->heightMax;
-        weight = source->weight;
-        CopyTemplateSkin(GetActorBaseData(), skin, farSkin, npcValue, *source);
-        BGSDestructibleObjectForm::CopyComponent(static_cast<BGSDestructibleObjectForm*>(source));
+        heightMin = pactor->heightMin;
+        heightMax = pactor->heightMax;
+        weight = pactor->weight;
+        CopyTemplateSkin(GetActorBaseData(), skin, farSkin, npcValue, *pactor);
+        BGSDestructibleObjectForm::CopyComponent(static_cast<BGSDestructibleObjectForm*>(pactor));
 
-        if (source->HasCreatureSounds() && source->creatureSounds) {
+        if (pactor->HasCreatureSounds() && pactor->creatureSounds) {
             CreatureSounds* sounds = GetOrCreateCreatureSounds();
-            sounds->Copy(source->HasCreatureSounds() ? source->creatureSounds : nullptr);
+            sounds->Copy(pactor->HasCreatureSounds() ? pactor->creatureSounds : nullptr);
         } else {
-            SetSoundCreature(source->HasCreatureSounds() ? 0 : source->soundCreature);
+            SetSoundCreature(pactor->HasCreatureSounds() ? 0 : pactor->soundCreature);
         }
 
-        traitFlags = source->traitFlags;
-        soundTag.CopyComponent(source->Virtuals()->GetSoundTag(source), this);
-        CopyBoundData(source);
-        CopyHeadData(source, true);
-        attachParents.CopyComponent(&source->attachParents, this);
-        objectTemplate.CopyComponent(source->Virtuals()->GetObjectTemplateItems(source), this);
+        traitFlags = pactor->traitFlags;
+        soundTag.CopyComponent(pactor->Virtuals()->GetSoundTag(pactor), this);
+        CopyBoundData(pactor);
+        CopyHeadData(pactor, true);
+        attachParents.CopyComponent(&pactor->attachParents, this);
+        objectTemplate.CopyComponent(pactor->Virtuals()->GetObjectTemplateItems(pactor), this);
     }
 
     if (!creatureSounds) {
-        if (source->HasCreatureSounds() && source->creatureSounds) {
+        if (pactor->HasCreatureSounds() && pactor->creatureSounds) {
             CreatureSounds* sounds = GetOrCreateCreatureSounds();
-            sounds->Copy(source->HasCreatureSounds() ? source->creatureSounds : nullptr);
+            sounds->Copy(pactor->HasCreatureSounds() ? pactor->creatureSounds : nullptr);
         } else {
-            SetSoundCreature(source->HasCreatureSounds() ? 0 : source->soundCreature);
+            SetSoundCreature(pactor->HasCreatureSounds() ? 0 : pactor->soundCreature);
         }
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kKeywords)) && GetTemplateUseFlag(kKeywords)) {
-        BGSKeywordForm::CopyComponent(static_cast<BGSKeywordForm*>(source));
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kKeywords)) && GetTemplateUseFlag(kKeywords)) {
+        BGSKeywordForm::CopyComponent(static_cast<BGSKeywordForm*>(pactor));
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kStats)) && GetTemplateUseFlag(kStats)) {
-        SetClass(source->GetClass());
-        SetLevel(source->level);
-        SetFlagBit(0x80, (source->actorFlags >> 7) & 1, true);
-        SetCalcLevelMin(source->calcLevelMin);
-        SetCalcLevelMax(source->calcLevelMax);
-        SetXPValueOffset(source->xpValueOffset);
-        BGSPropertySheet::CopyComponent(static_cast<BGSPropertySheet*>(source), this);
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kStats)) && GetTemplateUseFlag(kStats)) {
+        SetClass(pactor->GetClass());
+        SetLevel(pactor->level);
+        SetFlagBit(0x80, (pactor->actorFlags >> 7) & 1, true);
+        SetCalcLevelMin(pactor->calcLevelMin);
+        SetCalcLevelMax(pactor->calcLevelMax);
+        SetXPValueOffset(pactor->xpValueOffset);
+        BGSPropertySheet::CopyComponent(static_cast<BGSPropertySheet*>(pactor), this);
         if (UsesPlayerLevel()) {
             Virtuals()->SetAutoCalc(this, true);
         } else {
-            Virtuals()->SetAutoCalc(this, source->Virtuals()->GetAutoCalc(source));
+            Virtuals()->SetAutoCalc(this, pactor->Virtuals()->GetAutoCalc(pactor));
         }
-        SetFlagBit(0x40000, (source->actorFlags >> 18) & 1, true);
-        bleedoutOverride = source->bleedoutOverride;
+        SetFlagBit(0x40000, (pactor->actorFlags >> 18) & 1, true);
+        bleedoutOverride = pactor->bleedoutOverride;
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kFactions)) && GetTemplateUseFlag(kFactions)) {
-        CopyFactions(*source);
-        crimeFaction = source->crimeFaction;
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kFactions)) && GetTemplateUseFlag(kFactions)) {
+        CopyFactions(*pactor);
+        crimeFaction = pactor->crimeFaction;
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kSpellList)) && GetTemplateUseFlag(kSpellList)) {
-        TESSpellList::CopyComponent(static_cast<TESSpellList*>(source));
-        BGSPerkRankArray::CopyComponent(static_cast<BGSPerkRankArray*>(source));
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kSpellList)) && GetTemplateUseFlag(kSpellList)) {
+        TESSpellList::CopyComponent(static_cast<TESSpellList*>(pactor));
+        BGSPerkRankArray::CopyComponent(static_cast<BGSPerkRankArray*>(pactor));
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kAIData)) && GetTemplateUseFlag(kAIData)) {
-        CopyAIData(source);
-        Virtuals()->SetCombatStyle(this, source->Virtuals()->GetCombatStyle(source));
-        aiPackageList = source->aiPackageList;
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kAIData)) && GetTemplateUseFlag(kAIData)) {
+        CopyAIData(pactor);
+        Virtuals()->SetCombatStyle(this, pactor->Virtuals()->GetCombatStyle(pactor));
+        aiPackageList = pactor->aiPackageList;
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kAIPackages)) && GetTemplateUseFlag(kAIPackages)) {
-        CopyAIPackageList(source);
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kAIPackages)) && GetTemplateUseFlag(kAIPackages)) {
+        CopyAIPackageList(pactor);
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kDefaultPackageList)) && GetTemplateUseFlag(kDefaultPackageList)) {
-        defaultPackList = source->defaultPackList;
-        BGSOverridePackCollection::CopyComponent(&static_cast<BGSOverridePackCollection&>(*source));
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kDefaultPackageList)) && GetTemplateUseFlag(kDefaultPackageList)) {
+        defaultPackList = pactor->defaultPackList;
+        BGSOverridePackCollection::CopyComponent(&static_cast<BGSOverridePackCollection&>(*pactor));
     }
 
-    if ((source = resolve.TESNPC_lambda_7de9b697_operator_call(kAttackData)) && GetTemplateUseFlag(kAttackData)) {
-        if (source->attackDataMap != source->race->attackData.attackDataMap) {
-            BGSAttackDataForm::CopyComponent(&static_cast<BGSAttackDataForm&>(*source));
+    if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kAttackData)) && GetTemplateUseFlag(kAttackData)) {
+        if (pactor->attackDataMap != pactor->race->attackData.attackDataMap) {
+            BGSAttackDataForm::CopyComponent(&static_cast<BGSAttackDataForm&>(*pactor));
         } else {
-            SetAttackDataMap(source->attackDataMap);
+            SetAttackDataMap(pactor->attackDataMap);
         }
     }
     if (!attackDataMap) {
@@ -2713,20 +2713,20 @@ private:
 };
 
 // src: PC_PDB_2019 0x1405ba2e0
-void TESNPC::ReplaceInvalidFacePresets(bool useDefaultPresets) {
+void TESNPC::ReplaceInvalidFacePresets(bool abWarn) {
     if (!facePresetData) {
         return;
     }
 
-    TESRace* currentRace = race;
-    if (!currentRace) {
+    TESRace* prace = race;
+    if (!prace) {
         return;
     }
 
-    if (currentRace->raceFlags.Test(TESRace::kFaceGenHeadBit)) {
-        SEX sex = GetSex();
+    if (prace->raceFlags.Test(TESRace::kFaceGenHeadBit)) {
+        SEX esex = GetSex();
         UsedMorphGroups usedGroups;
-        facePresetData->presets.ForEachRemovable(this, currentRace, sex, useDefaultPresets, usedGroups);
+        facePresetData->presets.ForEachRemovable(this, prace, esex, abWarn, usedGroups);
         return;
     }
 
@@ -2903,16 +2903,16 @@ struct Functor
     int TESNPC_lambda_33965105_operator_call(uint32_t id, float value);
 };
 
-int Functor::TESNPC_lambda_33965105_operator_call(uint32_t id, float value)
+int Functor::TESNPC_lambda_33965105_operator_call(uint32_t auiID, float afValue)
 {
     Entry* entry = TESRace_GetMorphPreset(*source);
     if (entry) {
         float v = TESNPC_GetMorphSliderValue(table, entry->type);
         BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *first, *second, &entry->name, v);
     } else {
-        BSFixedString name(TESNPC_GetMorphNameForSlider(table, id, value));
-        if (BSFixedString_QLength(&name))
-            BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *first, *second, &name, value < 0.0f ? -value : value);
+        BSFixedString cmorphName(TESNPC_GetMorphNameForSlider(table, auiID, afValue));
+        if (BSFixedString_QLength(&cmorphName))
+            BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *first, *second, &cmorphName, afValue < 0.0f ? -afValue : afValue);
     }
     return 1;
 }
@@ -3009,11 +3009,11 @@ public:
     void BipedAnim_ForEachBipedObject_lambda_b806f3b0(const CollectBipedObjectsFunctor& arVisitor) const;
 };
 
-void BipedAnim::BipedAnim_ForEachBipedObject_lambda_b806f3b0(const CollectBipedObjectsFunctor& arVisitor) const
+void BipedAnim::BipedAnim_ForEachBipedObject_lambda_b806f3b0(const CollectBipedObjectsFunctor& visitor) const
 {
     for (size_t i = 0; i < 44; ++i)
     {
-        arVisitor(object[i]);
+        visitor(object[i]);
     }
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_lambda_b806f3b0
@@ -3508,14 +3508,14 @@ struct ScrapStreamer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void BGSCharacterMorph_Transform_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
-        BGSCharacterMorph_Transform_LoadFrom(a_target, &buffer);
+        BGSCharacterMorph_Transform_LoadFrom(aStruct, &buffer);
     }
     return result;
 }
@@ -3555,14 +3555,14 @@ struct ScrapStreamer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void BGSCharacterTint_Entry_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
-        BGSCharacterTint_Entry_LoadFrom(a_target, &buffer);
+        BGSCharacterTint_Entry_LoadFrom(aStruct, &buffer);
     }
     return result;
 }
@@ -3633,13 +3633,13 @@ class BGSHeadPart;
 // Removes every element the functor finds equal to the key; returns how many were removed.
 // src: PC_PDB_2019 0x1405c9620
 template <class T, class Functor, class Allocator, class Key>
-unsigned int RemoveAllEqual(BSTArray<T, Allocator>& arArray, const Key& arKey, const Functor& arFunctor)
+unsigned int RemoveAllEqual(BSTArray<T, Allocator>& arArray, const Key& arValue, const Functor& arFunctor)
 {
     const unsigned int uiOldSize = arArray.QSize();
     typename BSTArray<T, Allocator>::iterator it = arArray.begin();
     while (it != arArray.end())
     {
-        if (arFunctor(*it, arKey))
+        if (arFunctor(*it, arValue))
             it = arArray.RemoveAt(it);
         else
             ++it;
@@ -3685,19 +3685,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1405c9bc0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Transform* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    BGSCharacterMorph_Transform_operator_assign(&cur->value, value);
+                if (cur->key == *aKey) {
+                    BGSCharacterMorph_Transform_operator_assign(&cur->value, aValue);
                     result = true;
                     break;
                 }
@@ -3710,7 +3710,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_Transform(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_Transform(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -3718,7 +3718,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_Transform(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_Transform(entry, sentinel, aKey, aValue);
                     }
                     result = true;
                 }

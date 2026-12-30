@@ -90,10 +90,10 @@ public:
     float floatData;
 };
 
-void NiFloatExtraData::LoadBinary(NiStream& stream)
+void NiFloatExtraData::LoadBinary(NiStream& kStream)
 {
-    NiExtraData::LoadBinary(stream);
-    stream.istr->Read(&floatData, sizeof(floatData));
+    NiExtraData::LoadBinary(kStream);
+    kStream.istr->Read(&floatData, sizeof(floatData));
 }
 }   // namespace ns_NiFloatExtraData_LoadBinary
 

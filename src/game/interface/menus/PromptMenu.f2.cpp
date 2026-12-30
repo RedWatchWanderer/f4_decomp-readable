@@ -104,22 +104,22 @@ const BSFixedString& InterfaceStrings_QPromptMenu();  // the prompt menu's name
 // src: RTTI (slot 8 of PromptMenu's vtable); the function's name is not known. When active, answers the prompt on a
 // long enough press (or on the release, by the callback's +0x24), hides the menu (message 3) and marks the event
 // handled.
-void PromptMenu_HandleEvent(PromptMenu* menu, ButtonEvent* event)
+void PromptMenu_HandleEvent(PromptMenu* menu, ButtonEvent* apEvent)
 {
     if (!menu->active) {
         return;
     }
     PromptCallback* callback = menu->callback;
     if (callback->onRelease) {
-        if (event->fValue == 0.0f || fPrompt_HoldDownSecs_uValue_str > event->fHeldDownSecs) {
+        if (apEvent->fValue == 0.0f || fPrompt_HoldDownSecs_uValue_str > apEvent->fHeldDownSecs) {
             return;
         }
-    } else if (event->fValue != 0.0f || 0.0f > event->fHeldDownSecs) {
+    } else if (apEvent->fValue != 0.0f || 0.0f > apEvent->fHeldDownSecs) {
         return;
     }
     callback->v01();
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->UIMessageQueue_AddMessage(InterfaceStrings_QPromptMenu(), 3);
-    event->eHandled = 2;
+    apEvent->eHandled = 2;
 }
 }   // namespace ns_PromptMenu_HandleEvent

@@ -167,9 +167,9 @@ public:
 
 // The null physics interface has no bodies: every linear velocity is zero.
 // src: PC_PDB_2019 0x141f51a10
-void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*, hkVector4f& linearVelocityOut) const
+void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*, hkVector4f& angularVelocityOut) const
 {
-    linearVelocityOut.m_quad = _mm_setzero_ps();
+    angularVelocityOut.m_quad = _mm_setzero_ps();
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyAngularVelocityImpl
 
@@ -201,9 +201,9 @@ public:
 
 // Another zero-vector getter of the null physics interface. The 2019 symbols give this address the same name and
 // declaration as 0x141f51a10 (getRigidBodyLinearVelocityImpl), so it keeps its address name here.
-void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*, hkVector4f& vectorOut) const
+void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*, hkVector4f& linearVelocityOut) const
 {
-    vectorOut.m_quad = _mm_setzero_ps();
+    linearVelocityOut.m_quad = _mm_setzero_ps();
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyLinearVelocityImpl
 

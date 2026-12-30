@@ -92,17 +92,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x14233faf0
-void HMatrix::SetMatrix2D(const Matrix2x4<float>& matrix)
+void HMatrix::SetMatrix2D(const Matrix2x4<float>& m)
 {
     EntryHandle* handle = pHandle;
     unsigned char format = handle->pHeader->Format;
     if (format & HasMatrix3D) {
-        Matrix3x4<float> matrix3D(matrix);
+        Matrix3x4<float> matrix3D(m);
         if (memcmp(&matrix3D, &Scaleform_Render_Matrix3x4_float_Identity, sizeof(matrix3D)) == 0)
             return;
         handle->GetPool()->reallocMatrixData(handle, format & ~HasMatrix3D);
     }
-    GetMatrixStorage() = matrix;
+    GetMatrixStorage() = m;
 }
 }
 }

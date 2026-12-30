@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpFirstPersonGun(Object* apArg1)
+void cleanupLoadedObjecthknpFirstPersonGun(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpFirstPersonGun
 
@@ -43,9 +43,9 @@ void hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(Result* result, int flags)
 // Builds the result with no flags and returns its value.
 void* getVtablehknpFirstPersonGun()
 {
-    Result result;
-    hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpFirstPersonGun
 

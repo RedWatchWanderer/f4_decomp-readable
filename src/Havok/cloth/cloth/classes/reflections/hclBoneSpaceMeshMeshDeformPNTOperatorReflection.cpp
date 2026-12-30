@@ -17,9 +17,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator(Object* apArg1)
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator
 
@@ -215,11 +215,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBoneSpaceDeformer::LocalBlockUnpackedPNT)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBoneSpaceDeformer::LocalBlockUnpackedPNT)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;

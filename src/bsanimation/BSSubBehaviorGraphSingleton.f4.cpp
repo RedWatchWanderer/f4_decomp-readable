@@ -1172,19 +1172,19 @@ struct ScatterTableBase {
 };
 
 // src: PC_PDB_2019 0x141712170
-void ScatterTableBase::KillTable(Callback fn, bool freeMem) {
+void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     ScatterEntry* cur = entries;
     if (cur) {
         uint32_t rem = capacity;
         while (rem) {
             --rem;
             if (cur->next) {
-                fn(cur->key, cur->value);
+                aFunctor(cur->key, cur->value);
                 cur->~ScatterEntry();
             }
             ++cur;
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSFree(entries);
             capacity = 0;
             entries = 0;
@@ -1230,19 +1230,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141712710
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const ValPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == key->pData) {
-                    BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&cur->value, value);
+                if (cur->key.pData == aKey->pData) {
+                    BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&cur->value, aValue);
                     result = true;
                     break;
                 }
@@ -1255,7 +1255,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(entry->next, *key, *value);
+                        new (freeEntry) ScatterEntry(entry->next, *aKey, *aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1263,7 +1263,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(sentinel, *key, *value);
+                        new (entry) ScatterEntry(sentinel, *aKey, *aValue);
                     }
                     result = true;
                 }
@@ -2422,19 +2422,19 @@ typedef QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64> Target
 
 // src: PC_PDB_2019 0x1417166e0
 template <>
-bool TargetQueue::Pop(NiPointer<BSSubBehaviorGraphSingletonData>& arOut)
+bool TargetQueue::Pop(NiPointer<BSSubBehaviorGraphSingletonData>& arItem)
 {
     bool bPopped = false;
     NiPointer<BSSubBehaviorGraphSingletonData>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }

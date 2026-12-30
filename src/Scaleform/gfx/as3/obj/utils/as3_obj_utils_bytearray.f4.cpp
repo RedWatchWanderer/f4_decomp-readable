@@ -583,11 +583,11 @@ extern void (Instances::fl_utils::ByteArray::*Scaleform_GFx_AS3_ThunkFunc0_Metho
 
 // src: PC_PDB_2019 0x14229bec0
 template <>
-void ThunkFunc0<Instances::fl_utils::ByteArray, 13, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_utils::ByteArray, 13, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_utils::ByteArray*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_13)(args.r);
+    (static_cast<Instances::fl_utils::ByteArray*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_13)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_13
 
@@ -1250,9 +1250,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_18(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_18.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_18.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_18.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_18
 
@@ -1550,9 +1550,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_22(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_22.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_22.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_22.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_22
 
@@ -1605,9 +1605,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_0(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_long.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_long.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_long.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_long
 
@@ -1660,9 +1660,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_23(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_23.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_23.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_23.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_23
 
@@ -1849,9 +1849,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_24(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_24.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_24.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_24.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_24
 
@@ -1950,13 +1950,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    EventDispatcher* instanceTraits = new (heap) EventDispatcher(machine);
+    EventDispatcher* instanceTraits = new (heap) EventDispatcher(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
     new (heap) Class(classTraits.pointer);
@@ -2157,9 +2157,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_3(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_3.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_3.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_3.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_3
 
@@ -2591,11 +2591,11 @@ extern void (Instances::fl_utils::Timer::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl
 
 // src: PC_PDB_2019 0x14229ce00
 template <>
-void ThunkFunc0<Instances::fl_utils::Timer, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_utils::Timer, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_utils::Timer*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_5)(args.r);
+    (static_cast<Instances::fl_utils::Timer*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_5)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_5
 
@@ -2977,9 +2977,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_1(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ulong.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ulong.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ulong.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ulong
 
@@ -3440,8 +3440,8 @@ namespace Scaleform
             {
                 T* obj = static_cast<T*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs2<A0, A1> da(sm.CreateEmptyString(), sm.CreateEmptyString());
-                UnboxArgV2<R, A0, A1> args(vm, result, argc, argv, da);
+                DefArgs2<A0, A1> def_ags(sm.CreateEmptyString(), sm.CreateEmptyString());
+                UnboxArgV2<R, A0, A1> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1);
             }
@@ -3546,8 +3546,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_36(
     const Value* argv
 ) {
     void* obj = ti.obj;
-    Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_36.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_36.fn(self, *args.result, *args.v1);
@@ -3727,9 +3727,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_0(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_ulong.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_ulong.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_ulong.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_ulong
 
@@ -3827,8 +3827,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_40(
     const Value* argv
 ) {
     void* obj = ti.obj;
-    Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_40.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_40.fn(self, *args.result, *args.v1);
@@ -6167,8 +6167,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_1(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_1.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_1.fn(self, args.arg, *args.v1);
@@ -6270,8 +6270,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_2(
     const Value* argv
 ) {
     void* obj = ti.obj;
-    Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_2.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_2.fn(self, *args.result, *args.v1);
@@ -6373,8 +6373,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_3(
     const Value* argv
 ) {
     void* obj = ti.obj;
-    Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_3.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_3.fn(self, *args.result, *args.v1);
@@ -6500,8 +6500,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_4(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_4.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_4.fn(self, args.arg, *args.v1);
@@ -6627,8 +6627,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_5(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_5.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_5.fn(self, args.arg, *args.v1);
@@ -15827,10 +15827,10 @@ struct ByteArray
     void writeFile(void* unused, ContextContent** context);
 };
 
-void ByteArray::writeFile(void* unused, ContextContent** context)
+void ByteArray::writeFile(void* unused, ContextContent** filename)
 {
     Traits* holder = unk28;
-    ContextContent* content = *context;
+    ContextContent* content = *filename;
     Resource* resource = holder->unk80;
     uint8_t* tail = content->unk08;
 
@@ -15842,15 +15842,15 @@ void ByteArray::writeFile(void* unused, ContextContent** context)
     }
     else
     {
-        SysFile arena;
-        Scaleform_SysFile_ctor_SF_SysFile(&arena);
+        SysFile file;
+        Scaleform_SysFile_ctor_SF_SysFile(&file);
 
-        ContextContent* current = *context;
+        ContextContent* current = *filename;
         uint32_t count = current->unk20;
         void* base = current->unk00;
         String tag;
         void* result = Scaleform_String_ctor_uint64(&tag, base, count);
-        bool ok = Scaleform_SysFile_Open(&arena, result, 0xb, 0x1b6);
+        bool ok = Scaleform_SysFile_Open(&file, result, 0xb, 0x1b6);
 
         TaggedObject* released = (TaggedObject*)(tag.unk00 & ~(uintptr_t)3);
         if (_InterlockedDecrement(&released->refCount) == 0)
@@ -15859,7 +15859,7 @@ void ByteArray::writeFile(void* unused, ContextContent** context)
             owner->unk00->unk60(owner, released);
         }
 
-        if (!ok || arena.unk10->unk00->unk48(arena.unk10, unk50, unk48) != unk48)
+        if (!ok || file.unk10->unk00->unk48(file.unk10, unk50, unk48) != unk48)
         {
             SimpleGuard guard;
             void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5dd, resource);

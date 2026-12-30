@@ -292,9 +292,9 @@ extern const float real_7f7fffff;
 
 float BSGeometrySegmentData_FindClosestValidCutOffset(void*, uint32_t, void*, float);
 
-int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** apArg2)
+int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** arShape)
 {
-    SourceObj* source = *apArg2;
+    SourceObj* source = *arShape;
     VTable59* vtbl = source->vtbl;
     void* blade = ((void* (*)(void*))vtbl->fn1d8)(source);
 

@@ -26,16 +26,16 @@ public:
 };
 template<class T> inline T smaller(T a,T b) { return a < b ? a : b; }
 template<class T> inline T larger(T a,T b) { return a > b ? a : b; }
-void BSPathingSearchRayCast::ComputeBounds(const BSTArray<BSNavmeshEdgeLocation,BSTArrayHeapAllocator>& edges) {
+void BSPathingSearchRayCast::ComputeBounds(const BSTArray<BSNavmeshEdgeLocation,BSTArrayHeapAllocator>& aEdges) {
     boundsMin = NiPoint3(FLT_MAX,FLT_MAX,FLT_MAX);
     boundsMax = NiPoint3(-FLT_MAX,-FLT_MAX,-FLT_MAX);
-    for (unsigned i = 0; i < edges.size; ++i) {
-        boundsMin.x = smaller(edges[i].point.x,boundsMin.x);
-        boundsMin.y = smaller(edges[i].point.y,boundsMin.y);
-        boundsMin.z = smaller(edges[i].point.z,boundsMin.z);
-        boundsMax.x = larger(edges[i].point.x,boundsMax.x);
-        boundsMax.y = larger(edges[i].point.y,boundsMax.y);
-        boundsMax.z = larger(edges[i].point.z,boundsMax.z);
+    for (unsigned i = 0; i < aEdges.size; ++i) {
+        boundsMin.x = smaller(aEdges[i].point.x,boundsMin.x);
+        boundsMin.y = smaller(aEdges[i].point.y,boundsMin.y);
+        boundsMin.z = smaller(aEdges[i].point.z,boundsMin.z);
+        boundsMax.x = larger(aEdges[i].point.x,boundsMax.x);
+        boundsMax.y = larger(aEdges[i].point.y,boundsMax.y);
+        boundsMax.z = larger(aEdges[i].point.z,boundsMax.z);
     }
     boundsMin.x = smaller(goalLocation.position.x,boundsMin.x);
     boundsMin.y = smaller(goalLocation.position.y,boundsMin.y);

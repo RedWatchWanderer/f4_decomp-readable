@@ -97,27 +97,27 @@ hkReferencedObject* hkbnpPhysicsInterface::createConstraintImpl(const hkbConstra
     hkbnpRefCountedId<hknpBodyId>* bodyB = instanceSetup.m_rigidBodyB;
     if (!m_world || !bodyA->m_id.isValid() || !bodyB->m_id.isValid() ||
         !m_world->isBodyAdded(bodyA->m_id) || !m_world->isBodyAdded(bodyB->m_id)) {
-        char buffer[512];
-        hkErrStream message(buffer, sizeof(buffer));
-        message << "Stored rigid body is no longer valid.";
-        hkError_messageWarning(0x22440081, buffer, "hkbnpPhysicsInterface.cpp", 1296);
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof(assertBuf));
+        ostr << "Stored rigid body is no longer valid.";
+        hkError_messageWarning(0x22440081, assertBuf, "hkbnpPhysicsInterface.cpp", 1296);
         return 0;
     }
     hkReferencedObject* data;
     switch (setup.m_type) {
     case hkbConstraintSetup::RAGDOLL: {
-        hkTransformf a, b;
-        if (!instanceSetup.m_frame) a.setIdentity();
-        else instanceSetup.m_frame->getTransformToRoot(a);
-        if (!instanceSetup.m_frame) b.setIdentity();
-        else instanceSetup.m_frame->getTransformToRoot(b);
-        hkVector4f twist = xmm_0000000000000000000000003f800000, plane = xmm_000000003f8000000000000000000000;
+        hkTransformf transformA, transformB;
+        if (!instanceSetup.m_frame) transformA.setIdentity();
+        else instanceSetup.m_frame->getTransformToRoot(transformA);
+        if (!instanceSetup.m_frame) transformB.setIdentity();
+        else instanceSetup.m_frame->getTransformToRoot(transformB);
+        hkVector4f twistAxis = xmm_0000000000000000000000003f800000, planeAxis = xmm_000000003f8000000000000000000000;
         hkVector4f twistA, twistB, planeA, planeB;
-        twistA.setRotatedDir(a.getRotation(), twist);
-        twistB.setRotatedDir(b.getRotation(), twist);
-        planeA.setRotatedDir(a.getRotation(), plane);
-        planeB.setRotatedDir(b.getRotation(), plane);
-        hkVector4f pivotA = a.getTranslation(), pivotB = b.getTranslation();
+        twistA.setRotatedDir(transformA.getRotation(), twistAxis);
+        twistB.setRotatedDir(transformB.getRotation(), twistAxis);
+        planeA.setRotatedDir(transformA.getRotation(), planeAxis);
+        planeB.setRotatedDir(transformB.getRotation(), planeAxis);
+        hkVector4f pivotA = transformA.getTranslation(), pivotB = transformB.getTranslation();
         hkpRagdollConstraintData* ragdoll = new hkpRagdollConstraintData;
         ragdoll->setInBodySpace(pivotA, pivotB, planeA, planeB, twistA, twistB);
         ragdoll->m_twistMin = ragdoll->m_twistMax = 0;
@@ -140,12 +140,12 @@ hkReferencedObject* hkbnpPhysicsInterface::createConstraintImpl(const hkbConstra
     default:
         return 0;
     }
-    hknpConstraintCinfo info;
-    info.m_constraintData = data;
-    info.m_bodyA = bodyA->m_id;
-    info.m_bodyB = bodyB->m_id;
-    hknpConstraintId constraint = m_world->createConstraint(info);
+    hknpConstraintCinfo cinfo;
+    cinfo.m_constraintData = data;
+    cinfo.m_bodyA = bodyA->m_id;
+    cinfo.m_bodyB = bodyB->m_id;
+    hknpConstraintId constraintId = m_world->createConstraint(cinfo);
     hkReferencedObject_removeReference(data);
-    return createHandle(constraint);
+    return createHandle(constraintId);
 }
 #pragma pop_macro("g_vectorfConstants")

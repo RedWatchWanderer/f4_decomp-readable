@@ -166,12 +166,12 @@ hkcdPlanarGeometry::PolygonId hkcdConvexCellsTree2D::createBoundaryCell()
     Plane supportPlane;
     m_sourceGeometry->getPlanesCollection()->getPlane(supportPlaneId, supportPlane);
 
-    hkInt64Vector4 normal;
-    supportPlane.getExactNormal(normal);
-    hkInt64Vector4 absNormal;
-    absNormal.setAbs(normal);
-    const int axis = absNormal.getIndexOfMaxComponent<3>();
-    const int side = static_cast<int>(normal.getComponent(axis) >> 63) & 1;
+    hkInt64Vector4 iN;
+    supportPlane.getExactNormal(iN);
+    hkInt64Vector4 absN;
+    absN.setAbs(iN);
+    const int axis = absN.getIndexOfMaxComponent<3>();
+    const int side = static_cast<int>(iN.getComponent(axis) >> 63) & 1;
     const int face = 2 * axis + side;
     const hkUint32 (&boundaryPlanes)[4] = hkcdConvexCellsTree2D_s_polyBounds[face];
 

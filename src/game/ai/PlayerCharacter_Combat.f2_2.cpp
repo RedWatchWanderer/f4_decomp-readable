@@ -44,24 +44,24 @@ static float clamp(float const& value, float const& low, float const& high) {
     return value;
 }
 
-void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const ActorTargetFinder& test, float& result, const NiPoint3& angle, Actor* actor, float margin) {
-    result = 1.0f;
-    if (actor && test.bIsValid) {
-        NiPoint3A delta = actor->position - NiPoint3A(test.origin);
+void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const ActorTargetFinder& test, float& arfFalloffMult, const NiPoint3& arRotationDelta, Actor* apActor, float afMagnetismFalloffBorder) {
+    arfFalloffMult = 1.0f;
+    if (apActor && test.bIsValid) {
+        NiPoint3A delta = apActor->position - NiPoint3A(test.origin);
         float distance = sqrtf(delta.dot(delta));
         if (distance > fMagnetismFalloffBorderMaxRange_uValue_str) distance = fMagnetismFalloffBorderMaxRange_uValue_str;
         else if (distance < fMagnetismFalloffBorderMinRange_uValue_str) distance = fMagnetismFalloffBorderMinRange_uValue_str;
         float fraction = (distance - fMagnetismFalloffBorderMinRange_uValue_str) / (fMagnetismFalloffBorderMaxRange_uValue_str - fMagnetismFalloffBorderMinRange_uValue_str);
         float scale = fraction * (fMagnetismFalloffBorderMaxMult_uValue_str - fMagnetismFalloffBorderMinMult_uValue_str) + fMagnetismFalloffBorderMinMult_uValue_str;
         float minimumRadius = fMagnetismMinActorWidth_uValue_str;
-        float radius = Actor_GetWidth(actor);
-        float limit = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + margin) * scale;
+        float radius = Actor_GetWidth(apActor);
+        float limit = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + afMagnetismFalloffBorder) * scale;
         if (limit > 0.0f) {
-            NiMatrix3 rotation;
-            NiMatrix3_FromEulerAnglesZXY(&rotation, angle.z, angle.x, 0.0f);
-            float projection = delta.dot(rotation.rotate(test.direction));
+            NiMatrix3 deltaRot;
+            NiMatrix3_FromEulerAnglesZXY(&deltaRot, arRotationDelta.z, arRotationDelta.x, 0.0f);
+            float projection = delta.dot(deltaRot.rotate(test.direction));
             projection = clamp(projection, -limit, limit);
-            result = 1.0f - powf(fabsf(projection) / limit, 0.7f);
+            arfFalloffMult = 1.0f - powf(fabsf(projection) / limit, 0.7f);
         }
     }
 }

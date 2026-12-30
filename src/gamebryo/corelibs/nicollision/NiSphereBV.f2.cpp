@@ -181,14 +181,14 @@ inline float NiPoint3::Unitize()
     return NiPoint3_Unitize(this);
 }
 
-bool NiSphereBV_SphereSphereFindIntersect(float maxTime, const NiBoundingVolume& volumeA, const NiPoint3& velocityA,
-    const NiBoundingVolume& volumeB, const NiPoint3& velocityB, float& contactTime, NiPoint3& contactPoint,
-    bool computeNormals, NiPoint3& normalA, NiPoint3& normalB)
+bool NiSphereBV_SphereSphereFindIntersect(float fTime, const NiBoundingVolume& kABV0, const NiPoint3& kV0,
+    const NiBoundingVolume& kABV1, const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt,
+    bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1)
 {
-    const NiSphereBV& sphereA = static_cast<const NiSphereBV&>(volumeA);
-    const NiSphereBV& sphereB = static_cast<const NiSphereBV&>(volumeB);
+    const NiSphereBV& sphereA = static_cast<const NiSphereBV&>(kABV0);
+    const NiSphereBV& sphereB = static_cast<const NiSphereBV&>(kABV1);
 
-    NiPoint3 relativeVelocity = velocityB - velocityA;
+    NiPoint3 relativeVelocity = kV1 - kV0;
     NiPoint3 offset = sphereB.GetCenter() - sphereA.GetCenter();
     float speedSquared = relativeVelocity.SqrLength();
     float distanceSquared = offset.SqrLength();
@@ -198,41 +198,41 @@ bool NiSphereBV_SphereSphereFindIntersect(float maxTime, const NiBoundingVolume&
     if (speedSquared > 0.0f) {
         float approach = offset * relativeVelocity;
         if (!(approach > 0.0f)) {
-            float travel = speedSquared * maxTime;
-            if (-travel > approach && (approach * 2.0f + travel) * maxTime + distanceSquared > radiusSumSquared + 1e-5f)
+            float travel = speedSquared * fTime;
+            if (-travel > approach && (approach * 2.0f + travel) * fTime + distanceSquared > radiusSumSquared + 1e-5f)
                 return false;
 
             float gap = distanceSquared - radiusSumSquared;
             float discriminant = approach * approach - gap * speedSquared;
             if (discriminant >= 0.0f) {
                 if (!(gap > 0.0f)) {
-                    contactTime = 0.0f;
-                    contactPoint = (sphereA.GetCenter() + sphereB.GetCenter()) * 0.5f;
-                    if (computeNormals) {
+                    fIntrTime = 0.0f;
+                    kIntrPt = (sphereA.GetCenter() + sphereB.GetCenter()) * 0.5f;
+                    if (bCalcNormals) {
                         if (distanceSquared > 1.1920929e-07f) {
-                            normalA = offset;
-                            normalA.Unitize();
+                            kNormal0 = offset;
+                            kNormal0.Unitize();
                         } else {
-                            normalA = NiPoint3_UNIT_X;
+                            kNormal0 = NiPoint3_UNIT_X;
                         }
-                        normalB = -normalA;
+                        kNormal1 = -kNormal0;
                     }
                     return true;
                 }
 
                 float time = -((sqrtf(discriminant) + approach) / speedSquared);
-                contactTime = time;
+                fIntrTime = time;
                 if (!(time >= 0.0f))
-                    contactTime = 0.0f;
-                else if (time > maxTime)
-                    contactTime = maxTime;
+                    fIntrTime = 0.0f;
+                else if (time > fTime)
+                    fIntrTime = fTime;
 
-                NiPoint3 separation = offset + relativeVelocity * contactTime;
-                contactPoint = sphereA.GetCenter() + velocityA * contactTime + separation * (sphereA.GetRadius() / radiusSum);
-                if (computeNormals) {
-                    normalA = separation;
-                    normalA.Unitize();
-                    normalB = -normalA;
+                NiPoint3 separation = offset + relativeVelocity * fIntrTime;
+                kIntrPt = sphereA.GetCenter() + kV0 * fIntrTime + separation * (sphereA.GetRadius() / radiusSum);
+                if (bCalcNormals) {
+                    kNormal0 = separation;
+                    kNormal0.Unitize();
+                    kNormal1 = -kNormal0;
                 }
                 return true;
             }
@@ -241,17 +241,17 @@ bool NiSphereBV_SphereSphereFindIntersect(float maxTime, const NiBoundingVolume&
     }
 
     if (distanceSquared <= radiusSumSquared) {
-        contactTime = 0.0f;
-        if (velocityB.SqrLength() > velocityA.SqrLength()) {
-            normalA = sphereB.GetCenter() - sphereA.GetCenter();
-            normalA.Unitize();
-            contactPoint = sphereA.GetCenter() + normalA * sphereA.GetRadius();
-            normalB = -normalA;
+        fIntrTime = 0.0f;
+        if (kV1.SqrLength() > kV0.SqrLength()) {
+            kNormal0 = sphereB.GetCenter() - sphereA.GetCenter();
+            kNormal0.Unitize();
+            kIntrPt = sphereA.GetCenter() + kNormal0 * sphereA.GetRadius();
+            kNormal1 = -kNormal0;
         } else {
-            normalB = sphereA.GetCenter() - sphereB.GetCenter();
-            normalB.Unitize();
-            contactPoint = sphereB.GetCenter() + normalB * sphereB.GetRadius();
-            normalA = -normalB;
+            kNormal1 = sphereA.GetCenter() - sphereB.GetCenter();
+            kNormal1.Unitize();
+            kIntrPt = sphereB.GetCenter() + kNormal1 * sphereB.GetRadius();
+            kNormal0 = -kNormal1;
         }
         return true;
     }

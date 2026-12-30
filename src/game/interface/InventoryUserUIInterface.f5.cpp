@@ -387,24 +387,24 @@ namespace InventoryUserUIUtils {
 void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInventoryItem& arItem,
                                  unsigned aItemStackID, BSScrapArray<ComparedItem>& aComparisonItems,
                                  bool aForceArmorCompare) {
-    Scaleform::Ptr<Movie> movie(arMenuObj.objectInterface->movie);
-    MovieValue array(arMenuObj);
+    Scaleform::Ptr<Movie> pmovie(arMenuObj.objectInterface->movie);
+    MovieValue itemCardArray(arMenuObj);
     bool hasComparison=aComparisonItems.size!=0;
     TESForm* form=arItem.form;
-    MovieValue row;
-    MovieValue value;
-    BGSObjectInstance instance(form, arItem.GetInstanceData(aItemStackID));
-    if ((array.type & MovieValue::Mask)!=9) arMenuObj.Read(str_ItemCardInfoList,array);
-    if ((array.type & MovieValue::Mask)==9) array.ClearElements();
-    else movie->CreateArray(&array);
+    MovieValue newEntryParam;
+    MovieValue entryVal;
+    BGSObjectInstance itemInstance(form, arItem.GetInstanceData(aItemStackID));
+    if ((itemCardArray.type & MovieValue::Mask)!=9) arMenuObj.Read(str_ItemCardInfoList,itemCardArray);
+    if ((itemCardArray.type & MovieValue::Mask)==9) itemCardArray.ClearElements();
+    else pmovie->CreateArray(&itemCardArray);
     if (form) {
         const float notCompared = real_7f7fffff;
         const float unitScale = real_3f800000;
         switch (form->cFormType) {
         case 0x1d: {
-            BSScrapArray<Stat> armor;
+            BSScrapArray<Stat> itemResistInfo;
             const Stack* stack=arItem.GetStackAt(aItemStackID);
-            PipboyInventoryUtils_FillResistTypeInfo(&arItem, stack, &armor, unitScale);
+            PipboyInventoryUtils_FillResistTypeInfo(&arItem, stack, &itemResistInfo, unitScale);
             bool powered=Field<KeywordList>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0);
             bool wearing=PowerArmor_QActorInPowerArmor(pPlayer_2) || IsPowerArmorModMenuOpen();
             bool ignoreComparison=powered!=wearing;
@@ -419,8 +419,8 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 if (PipboyInventoryUtils_DoSlotsOverlap(form,current->form))
                     PipboyInventoryUtils_FillResistTypeInfo(current, current->GetStackAt(selected), &previous, unitScale);
             }
-            if (const auto_any_base& cur = contain(armor.begin())) {} else
-            if (const auto_any_base& end = contain(armor.end())) {} else
+            if (const auto_any_base& cur = contain(itemResistInfo.begin())) {} else
+            if (const auto_any_base& end = contain(itemResistInfo.end())) {} else
             for (; auto_any_cast<BSScrapArray<Stat>::iterator>(cur) != auto_any_cast<BSScrapArray<Stat>::iterator>(end); ++auto_any_cast<BSScrapArray<Stat>::iterator>(cur))
                 if (bool once = false) {} else
                 for (const Stat& entry = *auto_any_cast<BSScrapArray<Stat>::iterator>(cur); !once; once = true) {
@@ -433,9 +433,9 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     for (const Stat& old = *auto_any_cast<BSScrapArray<Stat>::iterator>(cur); !once; once = true)
                     if (old.item==kind) delta-=old.index;
                 if (ignoreComparison) delta=0;
-                Number(value,entry.index);
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardDefenseRatingKeySC,&value,delta,notCompared,notCompared);
-                row.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(kind));
+                Number(entryVal,entry.index);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardDefenseRatingKeySC,&entryVal,delta,notCompared,notCompared);
+                newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(kind));
             }
             const Stack* selected=arItem.GetStackAt(aItemStackID);
             if (Field<KeywordList>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0) && selected) {
@@ -444,23 +444,23 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     unsigned maximum=TESHealthForm_GetFormHealth(form,ExtraDataList_GetInstanceData(selected->extra));
                     char text[260]="\0";
                     FormatTextBuffer(text,sizeof(text),str_u_u,static_cast<unsigned>(health),maximum);
-                    Text(value,text);
-                    IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardHealthKeySC,&value,0,notCompared,notCompared);
+                    Text(entryVal,text);
+                    IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardHealthKeySC,&entryVal,0,notCompared,notCompared);
                 }
             }
             void* data=selected ? ExtraDataList_GetInstanceData(selected->extra) : 0;
             if (!data) data=DefaultData(form);
             if (data) {
-                RowContext visit={&value,&array,&row};
+                RowContext effectItemLambda={&entryVal,&itemCardArray,&newEntryParam};
                 BSTArray<Component>* modifiers=Field<BSTArray<Component>*>(data,0x38);
                 if (modifiers)
                     for (auto it=modifiers->QBegin(),end=modifiers->QEnd();it!=end;it++)
-                        if (!InventoryUserUIInterface_lambda_8372f29c_operator_call(&visit,it->form,it->count)) break;
+                        if (!InventoryUserUIInterface_lambda_8372f29c_operator_call(&effectItemLambda,it->form,it->count)) break;
             }
             void* extra=selected ? selected->extra : 0;
-            RowContext enchantVisit={&value,&array,&row};
-            void* current=instance.data; // Q14: read before the cast
-            TESEnchantableForm* ench=dynamic_cast<TESEnchantableForm*>(instance.form);
+            RowContext enchantVisit={&entryVal,&itemCardArray,&newEntryParam};
+            void* current=itemInstance.data; // Q14: read before the cast
+            TESEnchantableForm* ench=dynamic_cast<TESEnchantableForm*>(itemInstance.form);
             if (ench) {
                 if (!current && extra) current=ExtraDataList_GetInstanceData(extra);
                 if (current) {
@@ -470,45 +470,45 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 void* enchantment=ench->enchantment;
                 if (!enchantment && extra) enchantment=ExtraDataList_GetEnchantment(extra);
                 if (enchantment) {
-                    RowContext visit={&value,&array,&row};
+                    RowContext effectItemLambda={&entryVal,&itemCardArray,&newEntryParam};
                     BSTArray<Effect*>& effects=Field<BSTArray<Effect*> >(enchantment,0x98);
                     for (auto it=effects.QBegin(),end=effects.QEnd();it!=end;it++)
-                        if (InventoryUserUIInterface_lambda_f530f1fc_operator_call(&visit,*it)!=1) break;
+                        if (InventoryUserUIInterface_lambda_f530f1fc_operator_call(&effectItemLambda,*it)!=1) break;
                 }
             }
             {
-                void* source=ExtraDataList_GetLegendaryMod(stack->extra);
-                if (source) {
+                void* palchItem=ExtraDataList_GetLegendaryMod(stack->extra);
+                if (palchItem) {
                     BSString legendaryDesc;
-                    TESDescription_GetDescription(&Field<char>(source,0x30),&legendaryDesc,0);
-                    FixedString label;
-                    IUUIIUtils_AddItemCardInfoEntry(&array,&row,BSFixedStringCS_ctor_char(&label,legendaryDesc.pString ? legendaryDesc.pString : str_empty),&value,0,notCompared,notCompared);
-                    BSFixedStringCS_dtor(&label);
-                    row.Set(str_showAsDescription, MovieValue(true));
+                    TESDescription_GetDescription(&Field<char>(palchItem,0x30),&legendaryDesc,0);
+                    FixedString pabbrev;
+                    IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&pabbrev,legendaryDesc.pString ? legendaryDesc.pString : str_empty),&entryVal,0,notCompared,notCompared);
+                    BSFixedStringCS_dtor(&pabbrev);
+                    newEntryParam.Set(str_showAsDescription, MovieValue(true));
                 }
             }
             break;
         }
         case 0x23: {
-            MovieValue components;
-            if (arMenuObj.Read(str_components,components)) components.ClearElements();
-            else movie->CreateArray(&components);
+            MovieValue componentArray;
+            if (arMenuObj.Read(str_components,componentArray)) componentArray.ClearElements();
+            else pmovie->CreateArray(&componentArray);
             BSTArray<Component>* list=Field<BSTArray<Component>*>(form,0x158);
-            ComponentContext visit={&movie.value,&components};
+            ComponentContext effectItemLambda={&pmovie.value,&componentArray};
             if (list)
                 for (auto it=list->QBegin(),end=list->QEnd();it!=end;it++)
-                    if (!InventoryUserUIInterface_lambda_ca715b8d_operator_call(&visit,it->form,it->count)) break;
+                    if (!InventoryUserUIInterface_lambda_ca715b8d_operator_call(&effectItemLambda,it->form,it->count)) break;
             if (arMenuObj.objectInterface->HasMember(arMenuObj.data.object,str_components,arMenuObj.IsDisplay()))
-                arMenuObj.Set(str_components,components);
+                arMenuObj.Set(str_components,componentArray);
             else {
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,BSFixedStringCS_QEmptyString(),&value,0,notCompared,notCompared);
-                row.Set(str_components,components);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_QEmptyString(),&entryVal,0,notCompared,notCompared);
+                newEntryParam.Set(str_components,componentArray);
             }
             break;
         }
         case 0x2b: {
-            BGSObjectInstance weapon(instance.form, instance.data);
-            InstanceData* weaponData=weapon.data ? weapon.data : (weapon.form ? DefaultData(weapon.form) : 0);
+            BGSObjectInstance weapInstance(itemInstance.form, itemInstance.data);
+            InstanceData* weaponData=weapInstance.data ? weapInstance.data : (weapInstance.form ? DefaultData(weapInstance.form) : 0);
             void* ammo=weaponData ? Field<void*>(weaponData,0x68) : Field<void*>(form,0x200);
             const BGSInventoryItem* other=0;
             unsigned otherIndex=0;
@@ -528,10 +528,10 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 }
             }
             TESForm* otherForm=other ? other->form : 0;
-            CachedInstance comparison(CompareLambda(other, otherIndex));
+            CachedInstance compareWeapInstance(CompareLambda(other, otherIndex));
             InstanceData* oldData;
             if (other) {
-                Instance* old=BSTCachedCalculation_lambda_6e506556_operator_call(&comparison);
+                Instance* old=BSTCachedCalculation_lambda_6e506556_operator_call(&compareWeapInstance);
                 oldData=old->data ? old->data : (old->form ? DefaultData(old->form) : 0);
             } else {
                 oldData=0;
@@ -543,41 +543,41 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 } else {
                     FormatTextBuffer(text,sizeof(text),str_u,TESObjectREFR_GetInventoryObjectCount(pPlayer_2,ammo));
                 }
-                Text(value,text);
+                Text(entryVal,text);
                 FixedString name;
                 const char* ammoName=GetTextAfterLocalizationId(Field<detail::BSFixedString<char,true> >(ammo,0x178));
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,BSFixedStringCS_ctor_char(&name,ammoName),&value,0,notCompared,notCompared);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&name,ammoName),&entryVal,0,notCompared,notCompared);
                 BSFixedStringCS_dtor(&name);
-                row.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(10u));
+                newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(10u));
             }
             if (static_cast<unsigned>(Field<int8_t>(form,0x2cf)+1)<=7) {
                 int speed=TESObjectWEAP_GetMeleeAttackSpeed(form);
                 float delta=otherForm ? static_cast<float>(speed-TESObjectWEAP_GetMeleeAttackSpeed(otherForm)) : 0;
-                Text(value,TESObjectWEAP_GetMeleeAttackSpeedLabel(speed));
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardAttackSpeedKeySC,&value,delta,notCompared,notCompared);
+                Text(entryVal,TESObjectWEAP_GetMeleeAttackSpeedLabel(speed));
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardAttackSpeedKeySC,&entryVal,delta,notCompared,notCompared);
             } else {
                 float rate=CombatFormulas_GetWeaponDisplayRateOfFire(form,weaponData);
                 float delta=otherForm && oldData ? rate-CombatFormulas_GetWeaponDisplayRateOfFire(otherForm,oldData) : 0;
-                Number(value,rate);
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardRoFKeySC,&value,delta,notCompared,notCompared);
-                float range=CombatFormulas_GetWeaponDisplayRange(&weapon);
-                delta=otherForm ? range-CombatFormulas_GetWeaponDisplayRange(BSTCachedCalculation_lambda_6e506556_operator_call(&comparison)) : 0;
-                Number(value,range);
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardRangeKeySC,&value,delta,notCompared,notCompared);
-                float accuracy=CombatFormulas_GetWeaponDisplayAccuracy(&weapon,0);
-                delta=otherForm ? accuracy-CombatFormulas_GetWeaponDisplayAccuracy(BSTCachedCalculation_lambda_6e506556_operator_call(&comparison),0) : 0;
-                Number(value,accuracy);
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardAccuracyKeySC,&value,delta,notCompared,notCompared);
+                Number(entryVal,rate);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardRoFKeySC,&entryVal,delta,notCompared,notCompared);
+                float range=CombatFormulas_GetWeaponDisplayRange(&weapInstance);
+                delta=otherForm ? range-CombatFormulas_GetWeaponDisplayRange(BSTCachedCalculation_lambda_6e506556_operator_call(&compareWeapInstance)) : 0;
+                Number(entryVal,range);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardRangeKeySC,&entryVal,delta,notCompared,notCompared);
+                float accuracy=CombatFormulas_GetWeaponDisplayAccuracy(&weapInstance,0);
+                delta=otherForm ? accuracy-CombatFormulas_GetWeaponDisplayAccuracy(BSTCachedCalculation_lambda_6e506556_operator_call(&compareWeapInstance),0) : 0;
+                Number(entryVal,accuracy);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardAccuracyKeySC,&entryVal,delta,notCompared,notCompared);
             }
             {
-                BSScrapArray<Stat> damage;
+                BSScrapArray<Stat> itemDamageInfo;
                 const Stack* stack=arItem.GetStackAt(aItemStackID);
-                PipboyInventoryUtils_FillDamageTypeInfo(&arItem,stack,&damage);
+                PipboyInventoryUtils_FillDamageTypeInfo(&arItem,stack,&itemDamageInfo);
                 BSScrapArray<Stat> previous;
                 if (other) PipboyInventoryUtils_FillDamageTypeInfo(other,other->GetStackAt(otherIndex),&previous);
                 float total=0,oldTotal=0;
-                if (const auto_any_base& cur = contain(damage.begin())) {} else
-                if (const auto_any_base& end = contain(damage.end())) {} else
+                if (const auto_any_base& cur = contain(itemDamageInfo.begin())) {} else
+                if (const auto_any_base& end = contain(itemDamageInfo.end())) {} else
                 for (; auto_any_cast<BSScrapArray<Stat>::iterator>(cur) != auto_any_cast<BSScrapArray<Stat>::iterator>(end); ++auto_any_cast<BSScrapArray<Stat>::iterator>(cur))
                     if (bool once = false) {} else
                     for (const Stat& entry = *auto_any_cast<BSScrapArray<Stat>::iterator>(cur); !once; once = true) total+=entry.index;
@@ -586,29 +586,29 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 for (; auto_any_cast<BSScrapArray<Stat>::iterator>(cur) != auto_any_cast<BSScrapArray<Stat>::iterator>(end); ++auto_any_cast<BSScrapArray<Stat>::iterator>(cur))
                     if (bool once = false) {} else
                     for (const Stat& entry = *auto_any_cast<BSScrapArray<Stat>::iterator>(cur); !once; once = true) oldTotal+=entry.index;
-                if (const auto_any_base& cur = contain(damage.begin())) {} else
-                if (const auto_any_base& end = contain(damage.end())) {} else
+                if (const auto_any_base& cur = contain(itemDamageInfo.begin())) {} else
+                if (const auto_any_base& end = contain(itemDamageInfo.end())) {} else
                 for (; auto_any_cast<BSScrapArray<Stat>::iterator>(cur) != auto_any_cast<BSScrapArray<Stat>::iterator>(end); ++auto_any_cast<BSScrapArray<Stat>::iterator>(cur))
                     if (bool once = false) {} else
                     for (const Stat& entry = *auto_any_cast<BSScrapArray<Stat>::iterator>(cur); !once; once = true) {
                     unsigned kind=entry.item;
-                    Number(value,entry.index);
-                    IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardDamageKeySC,&value,total-oldTotal,total,oldTotal);
-                    row.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(kind));
+                    Number(entryVal,entry.index);
+                    IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardDamageKeySC,&entryVal,total-oldTotal,total,oldTotal);
+                    newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(kind));
                 }
                 {
-                    void* source=ExtraDataList_GetLegendaryMod(stack->extra);
-                    if (source) {
+                    void* palchItem=ExtraDataList_GetLegendaryMod(stack->extra);
+                    if (palchItem) {
                         BSString legendaryDesc;
-                        TESDescription_GetDescription(&Field<char>(source,0x30),&legendaryDesc,0);
-                        FixedString label;
-                        IUUIIUtils_AddItemCardInfoEntry(&array,&row,BSFixedStringCS_ctor_char(&label,legendaryDesc.pString ? legendaryDesc.pString : str_empty),&value,0,notCompared,notCompared);
-                        BSFixedStringCS_dtor(&label);
-                        row.Set(str_showAsDescription, MovieValue(true));
+                        TESDescription_GetDescription(&Field<char>(palchItem,0x30),&legendaryDesc,0);
+                        FixedString pabbrev;
+                        IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&pabbrev,legendaryDesc.pString ? legendaryDesc.pString : str_empty),&entryVal,0,notCompared,notCompared);
+                        BSFixedStringCS_dtor(&pabbrev);
+                        newEntryParam.Set(str_showAsDescription, MovieValue(true));
                     }
                 }
             }
-            if (comparison.ready) {Drop(comparison.value);comparison.ready=false;}
+            if (compareWeapInstance.ready) {Drop(compareWeapInstance.value);compareWeapInstance.ready=false;}
             break;
         }
         case 0x2c:
@@ -623,19 +623,19 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     charge=0;
                 }
                 FormatTextBuffer(text,sizeof(text),str_u_u,static_cast<unsigned>(charge*PowerArmor_fNewBatteryCapacity_uValue_str),static_cast<unsigned>(PowerArmor_fNewBatteryCapacity_uValue_str));
-                Text(value,text);
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardChargeKeySC,&value,0,notCompared,notCompared);
-                row.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(10u));
+                Text(entryVal,text);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardChargeKeySC,&entryVal,0,notCompared,notCompared);
+                newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(10u));
             }
             break;
         case 0x30: {
             BSScrapArray<BSString> keywordElementsA;
-            TESForm* source=form;
-            bool skill=Field<KeywordList>(source,0x80).Has(ObjectTypeSyringerAmmo_DO_pForm,0);
-            EffectContext visit={&skill,&movie.value,&row,&source,&array};
-            BSTArray<Effect*>& list=Field<BSTArray<Effect*> >(source,0x98);
+            TESForm* palchItem=form;
+            bool isSyringerAmmo=Field<KeywordList>(palchItem,0x80).Has(ObjectTypeSyringerAmmo_DO_pForm,0);
+            EffectContext effectItemLambda={&isSyringerAmmo,&pmovie.value,&newEntryParam,&palchItem,&itemCardArray};
+            BSTArray<Effect*>& list=Field<BSTArray<Effect*> >(palchItem,0x98);
             for (auto it=list.QBegin(),end=list.QEnd();it!=end;it++)
-                if (InventoryUserUIInterface_lambda_594ce6ab_operator_call(&visit,*it)!=1) break;
+                if (InventoryUserUIInterface_lambda_594ce6ab_operator_call(&effectItemLambda,*it)!=1) break;
             break;
         }
         }
@@ -658,15 +658,15 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     int base=static_cast<int>(power);
                     power=static_cast<float>(base+(power-static_cast<float>(base)>=0.5f));
                 }
-                Number(value,power);
-                char label[260]="\0";
+                Number(entryVal,power);
+                char pabbrev[260]="\0";
                 void* actorValue=Field<void*>((*iter)->setting,0xd8);
                 if (actorValue) {
                     const char* name=ActorValueInfo_QAbbreviation(actorValue);
-                    if (name && *name) strcpy_s(label,sizeof(label),ActorValueInfo_QAbbreviation(actorValue));
+                    if (name && *name) strcpy_s(pabbrev,sizeof(pabbrev),ActorValueInfo_QAbbreviation(actorValue));
                 }
                 FixedString name;
-                IUUIIUtils_AddItemCardInfoEntry(&array,&row,BSFixedStringCS_ctor_char(&name,label),&value,0,notCompared,notCompared);
+                IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&name,pabbrev),&entryVal,0,notCompared,notCompared);
                 BSFixedStringCS_dtor(&name);
             }
         } else {
@@ -677,7 +677,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 compareStackID=static_cast<ComparedItem*>(aComparisonItems.data)[0].index;
             }
             const Stack* stack=arItem.GetStackAt(aItemStackID);
-            float weight=TESWeightForm_GetFormWeight(form,instance.data);
+            float weight=TESWeightForm_GetFormWeight(form,itemInstance.data);
             if (!(weight>0)) weight=0;
             if (stack)
                 weight=pPlayer_2->AdjustItemWeight(form,stack,weight,0);
@@ -691,16 +691,16 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     old=pPlayer_2->AdjustItemWeight(pcompareItem->form,comparisonStack,old,0);
             }
             float weightDiff=old-weight; // Q14: difference computed before the value is set
-            Number(value,weight);
-            IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardWeightKeySC,&value,weightDiff,old,weight);
-            row.Set(str_precision, MovieValue(form->cFormType == 0x2c ? uAmmoWeightPrecision_uValue_str : 1u));
+            Number(entryVal,weight);
+            IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardWeightKeySC,&entryVal,weightDiff,old,weight);
+            newEntryParam.Set(str_precision, MovieValue(form->cFormType == 0x2c ? uAmmoWeightPrecision_uValue_str : 1u));
             int price=arItem.GetInventoryValue(aItemStackID, false);
             float difference=pcompareItem ? static_cast<float>(price-pcompareItem->GetInventoryValue(compareStackID, false)) : 0;
-            value.Release(); value.type=MovieValue::Int; value.data.integer=price;
-            IUUIIUtils_AddItemCardInfoEntry(&array,&row,&PipboyInventoryData_ItemCardValueKeySC,&value,difference,notCompared,notCompared);
+            entryVal.Release(); entryVal.type=MovieValue::Int; entryVal.data.integer=price;
+            IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardValueKeySC,&entryVal,difference,notCompared,notCompared);
         }
     }
-    if ((arMenuObj.type & MovieValue::Mask)!=9) arMenuObj.Set(str_ItemCardInfoList,array);
+    if ((arMenuObj.type & MovieValue::Mask)!=9) arMenuObj.Set(str_ItemCardInfoList,itemCardArray);
 }
 }
 }   // namespace ns_InventoryUserUIUtils_PopulateItemCardInfo_Helper

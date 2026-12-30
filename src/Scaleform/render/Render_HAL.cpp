@@ -56,11 +56,11 @@ struct ObjectPtr {
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL(const ObjectPtr& src)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (src.object)
+        Scaleform_RefCountImpl_AddRef(src.object);
+    object = src.object;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL
@@ -78,11 +78,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2
@@ -100,11 +100,11 @@ struct ObjectPtr {
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MaskPrimitive_ctor(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MaskPrimitive_ctor(const ObjectPtr& src)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (src.object)
+        Scaleform_RefCountImpl_AddRef(src.object);
+    object = src.object;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_ctor
@@ -1007,12 +1007,12 @@ struct Object
 extern char Scaleform_Render_PrimitiveFill_vftable[];
 void Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(void*);
 
-Object* Scaleform_Render_PrimitiveFill_ctor(Object* apThis, void*, unsigned __int64 auiArg2)
+Object* Scaleform_Render_PrimitiveFill_ctor(Object* apThis, void*, unsigned __int64 manager)
 {
 	apThis->u8 = 1;
 	apThis->p0 = Scaleform_Render_PrimitiveFill_vftable;
 	Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(&apThis->k10);
-	apThis->u38 = auiArg2;
+	apThis->u38 = manager;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_ctor
@@ -1033,22 +1033,22 @@ struct PrimitiveFillData {
     uint64_t pFormat;
 };
 
-uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const PrimitiveFillData* typed2)
+uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const PrimitiveFillData* src)
 {
-    const uint32_t value101 = typed2->Type;
+    const uint32_t value101 = src->Type;
     *reinterpret_cast<uint32_t*>(self) = value101;
-    const uint32_t value201 = typed2->SolidColor;
+    const uint32_t value201 = src->SolidColor;
     *reinterpret_cast<uint32_t*>(self + 0x4) = value201;
     *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
-    const uint64_t value401 = typed2->pFormat;
+    const uint64_t value401 = src->pFormat;
     *reinterpret_cast<uint64_t*>(self + 0x20) = value401;
-    const uint8_t value481 = typed2->field8;
+    const uint8_t value481 = src->field8;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
-    const uint8_t value551 = typed2->field9;
+    const uint8_t value551 = src->field9;
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value551));
-    const uint64_t value621 = typed2->field10;
+    const uint64_t value621 = src->field10;
     if (!(value621 == 0)) {
         Scaleform_RefCountImpl_AddRef(value621);
     }
@@ -1056,9 +1056,9 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     if (!(value761 == 0)) {
         Scaleform_RefCountImpl_Release(value761);
     }
-    const uint64_t value901 = typed2->field10;
+    const uint64_t value901 = src->field10;
     *reinterpret_cast<uint64_t*>(self + 0x10) = value901;
-    const uint64_t value981 = typed2->field18;
+    const uint64_t value981 = src->field18;
     if (!(value981 == 0)) {
         Scaleform_RefCountImpl_AddRef(value981);
     }
@@ -1066,7 +1066,7 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     if (!(value1121 == 0)) {
         Scaleform_RefCountImpl_Release(value1121);
     }
-    const uint64_t value1261 = typed2->field18;
+    const uint64_t value1261 = src->field18;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value1261;
     return self;
 }
@@ -1095,10 +1095,10 @@ struct Registry {
 extern Registry* Scaleform_Memory_pGlobalHeap;
 
 // Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new: registers its two arguments with the registry under type 0x41.  src: reasoned name (placeholder kept)
-void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void* first, void* second)
+void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void* sz, void* adr)
 {
     uint32_t type = 0x41;
-    return Scaleform_Memory_pGlobalHeap->unk70(second, first, &type);
+    return Scaleform_Memory_pGlobalHeap->unk70(adr, sz, &type);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new
 
@@ -1131,13 +1131,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_HAL(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_HAL(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_HAL
@@ -1155,11 +1155,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MatrixState_operator_assign(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MatrixState_operator_assign(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MatrixState_operator_assign
@@ -1177,11 +1177,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_Render_HAL(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_Render_HAL(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_Render_HAL
@@ -1493,10 +1493,10 @@ struct Pool
     BeginDisplayData* Scaleform_ListAllocBase_allocate_BeginDisplayData() throw();
     BeginDisplayData* Scaleform_ListAllocBase_Alloc_BeginDisplayData(const BeginDisplayData* src);
 };
-BeginDisplayData* Pool::Scaleform_ListAllocBase_Alloc_BeginDisplayData(const BeginDisplayData* src)
+BeginDisplayData* Pool::Scaleform_ListAllocBase_Alloc_BeginDisplayData(const BeginDisplayData* v)
 {
     BeginDisplayData* node = Scaleform_ListAllocBase_allocate_BeginDisplayData();
-    *node = *src;
+    *node = *v;
     return node;
 }
 }   // namespace ns_Scaleform_ListAllocBase_Alloc_BeginDisplayData
@@ -1534,9 +1534,9 @@ struct RenderEvent
     void Scaleform_Render_RenderEvent_Begin(uintptr_t* handle);
 };
 
-void RenderEvent::Scaleform_Render_RenderEvent_Begin(uintptr_t* handle)
+void RenderEvent::Scaleform_Render_RenderEvent_Begin(uintptr_t* eventName)
 {
-    Scaleform_Render_RenderEvent_Begin_Object* object = (Scaleform_Render_RenderEvent_Begin_Object*)(*handle & ~(uintptr_t)3);
+    Scaleform_Render_RenderEvent_Begin_Object* object = (Scaleform_Render_RenderEvent_Begin_Object*)(*eventName & ~(uintptr_t)3);
     if (_InterlockedDecrement(&object->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(object);
 }
@@ -1919,28 +1919,28 @@ public:
     void CalcViewportMatrix(unsigned int flags, Matrix2x4<float>* pm, const Rect<int>& viewRect, int dx, int dy);
 };
 
-void MatrixState::CalcViewportMatrix(unsigned int flags, Matrix2x4<float>* pm, const Rect<int>& viewRect, int dx, int dy) {
+void MatrixState::CalcViewportMatrix(unsigned int vpFlags, Matrix2x4<float>* pmatrix, const Rect<int>& viewRect, int dx, int dy) {
     int w = viewRect.x2 - viewRect.x1;
     int h = viewRect.y2 - viewRect.y1;
     float fw = static_cast<float>(w);
     float fh = static_cast<float>(h);
     float halfX = 0.0f;
     float halfY = 0.0f;
-    if (flags & 0x100) {
+    if (vpFlags & 0x100) {
         halfX = (w > 0) ? (1.0f / fw) : 0.0f;
         halfY = (h > 0) ? (1.0f / fh) : 0.0f;
     }
-    pm->SetIdentity();
-    if (flags & 1) {
-        pm->M[0][0] = 2.0f / fw;
-        pm->M[1][1] = 2.0f / fh;
-        pm->M[0][3] = -1.0f - static_cast<float>(dx) * pm->M[0][0] - halfX;
-        pm->M[1][3] = -1.0f - static_cast<float>(dy) * pm->M[1][1] - halfY;
+    pmatrix->SetIdentity();
+    if (vpFlags & 1) {
+        pmatrix->M[0][0] = 2.0f / fw;
+        pmatrix->M[1][1] = 2.0f / fh;
+        pmatrix->M[0][3] = -1.0f - static_cast<float>(dx) * pmatrix->M[0][0] - halfX;
+        pmatrix->M[1][3] = -1.0f - static_cast<float>(dy) * pmatrix->M[1][1] - halfY;
     } else {
-        pm->M[0][0] = 2.0f / fw;
-        pm->M[1][1] = -2.0f / fh;
-        pm->M[0][3] = -1.0f - static_cast<float>(dx) * pm->M[0][0] - halfX;
-        pm->M[1][3] = 1.0f - static_cast<float>(dy) * pm->M[1][1] + halfY;
+        pmatrix->M[0][0] = 2.0f / fw;
+        pmatrix->M[1][1] = -2.0f / fh;
+        pmatrix->M[0][3] = -1.0f - static_cast<float>(dx) * pmatrix->M[0][0] - halfX;
+        pmatrix->M[1][3] = 1.0f - static_cast<float>(dy) * pmatrix->M[1][1] + halfY;
     }
 }
 
@@ -2031,22 +2031,22 @@ struct FilterStackEntry {
     void* ptr08;
 };
 
-extern "C" void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2(FilterStackEntry* self, FilterStackEntry* src)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2(FilterStackEntry* self, FilterStackEntry* source)
 {
     if (self == nullptr) {
         return;
     }
-    void* p = src->ptr00;
+    void* p = source->ptr00;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
-    self->ptr00 = src->ptr00;
-    void* q = src->ptr08;
+    self->ptr00 = source->ptr00;
+    void* q = source->ptr08;
     if (q != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(q);
         reinterpret_cast<void(*)(void*)>(vtbl[1])(q);
     }
-    self->ptr08 = src->ptr08;
+    self->ptr08 = source->ptr08;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2
 
@@ -2092,14 +2092,14 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_MaskStackEntry_Construct(Mask
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Construct {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Construct(void* self)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Construct(void* p)
 {
-    if (self == nullptr)
+    if (p == nullptr)
         return;
-    memset_2(self, 0, 0x30);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x00) = 0x3F800000U;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x14) = 0x3F800000U;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x28) = 0x3F800000U;
+    memset_2(p, 0, 0x30);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x00) = 0x3F800000U;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x14) = 0x3F800000U;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x28) = 0x3F800000U;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Construct
 
@@ -2126,16 +2126,16 @@ struct Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct_Struc
     uint32_t unk3c;
 };
 
-extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct(Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct_Struct* self)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct(Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct_Struct* p)
 {
-    if (self == nullptr) {
+    if (p == nullptr) {
         return;
     }
-    memset_2(self, 0, 0x40);
-    self->unk00 = 0x3F800000U;
-    self->unk14 = 0x3F800000U;
-    self->unk28 = 0x3F800000U;
-    self->unk3c = 0x3F800000U;
+    memset_2(p, 0, 0x40);
+    p->unk00 = 0x3F800000U;
+    p->unk14 = 0x3F800000U;
+    p->unk28 = 0x3F800000U;
+    p->unk3c = 0x3F800000U;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct
 
@@ -2380,168 +2380,168 @@ struct MatrixState {
 
 // Copies the settings block of source into target, marks target as changed and shares
 // source's attached object with it.
-void Scaleform_Render_MatrixState_Copy(void* owner, MatrixState* target, const MatrixState* source)
+void Scaleform_Render_MatrixState_Copy(void* owner, MatrixState* outmat, const MatrixState* inmat)
 {
-    target->unk10 = source->unk10;
-    target->unk14 = source->unk14;
-    target->unk18 = source->unk18;
-    target->unk1c = source->unk1c;
-    target->unk20 = source->unk20;
-    target->unk24 = source->unk24;
-    target->unk28 = source->unk28;
-    target->unk2c = source->unk2c;
-    target->unk30 = source->unk30;
-    target->unk34 = source->unk34;
-    target->unk38 = source->unk38;
-    target->unk3c = source->unk3c;
-    target->unk40 = source->unk40;
-    target->unk44 = source->unk44;
-    target->unk48 = source->unk48;
-    target->unk4c = source->unk4c;
-    target->unk50 = source->unk50;
-    target->unk54 = source->unk54;
-    target->unk58 = source->unk58;
-    target->unk5c = source->unk5c;
-    target->unk60 = source->unk60;
-    target->unk64 = source->unk64;
-    target->unk68 = source->unk68;
-    target->unk6c = source->unk6c;
-    target->unk70 = source->unk70;
-    target->unk74 = source->unk74;
-    target->unk78 = source->unk78;
-    target->unk7c = source->unk7c;
-    target->unk80 = source->unk80;
-    target->unk84 = source->unk84;
-    target->unk88 = source->unk88;
-    target->unk8c = source->unk8c;
-    target->unk90 = source->unk90;
-    target->unk94 = source->unk94;
-    target->unk98 = source->unk98;
-    target->unk9c = source->unk9c;
-    target->unka0 = source->unka0;
-    target->unka4 = source->unka4;
-    target->unka8 = source->unka8;
-    target->unkac = source->unkac;
-    target->unkb0 = source->unkb0;
-    target->unkb4 = source->unkb4;
-    target->unkb8 = source->unkb8;
-    target->unkbc = source->unkbc;
-    target->unkc0 = source->unkc0;
-    target->unkc4 = source->unkc4;
-    target->unkc8 = source->unkc8;
-    target->unkcc = source->unkcc;
-    target->unkd0 = source->unkd0;
-    target->unkd4 = source->unkd4;
-    target->unkd8 = source->unkd8;
-    target->unkdc = source->unkdc;
-    target->unke0 = source->unke0;
-    target->unke4 = source->unke4;
-    target->unke8 = source->unke8;
-    target->unkec = source->unkec;
-    target->unkf0 = source->unkf0;
-    target->unkf4 = source->unkf4;
-    target->unkf8 = source->unkf8;
-    target->unkfc = source->unkfc;
-    target->unk100 = source->unk100;
-    target->unk104 = source->unk104;
-    target->unk108 = source->unk108;
-    target->unk10c = source->unk10c;
-    target->unk110 = source->unk110;
-    target->unk114 = source->unk114;
-    target->unk118 = source->unk118;
-    target->unk11c = source->unk11c;
-    target->unk120 = source->unk120;
-    target->unk124 = source->unk124;
-    target->unk128 = source->unk128;
-    target->unk12c = source->unk12c;
-    target->unk130 = source->unk130;
-    target->unk134 = source->unk134;
-    target->unk138 = source->unk138;
-    target->unk13c = source->unk13c;
-    target->unk140 = source->unk140;
-    target->unk144 = source->unk144;
-    target->unk148 = source->unk148;
-    target->unk14c = source->unk14c;
-    target->unk150 = source->unk150;
-    target->unk154 = source->unk154;
-    target->unk158 = source->unk158;
-    target->unk15c = source->unk15c;
-    target->unk160 = source->unk160;
-    target->unk164 = source->unk164;
-    target->unk168 = source->unk168;
-    target->unk16c = source->unk16c;
-    target->unk170 = source->unk170;
-    target->unk174 = source->unk174;
-    target->unk178 = source->unk178;
-    target->unk17c = source->unk17c;
-    target->unk180 = source->unk180;
-    target->unk184 = source->unk184;
-    target->unk188 = source->unk188;
-    target->unk18c = source->unk18c;
-    target->unk190 = source->unk190;
-    target->unk194 = source->unk194;
-    target->unk198 = source->unk198;
-    target->unk19c = source->unk19c;
-    target->unk1a0 = source->unk1a0;
-    target->unk1a4 = source->unk1a4;
-    target->unk1a8 = source->unk1a8;
-    target->unk1ac = source->unk1ac;
-    target->unk1b0 = source->unk1b0;
-    target->unk1b4 = source->unk1b4;
-    target->unk1b8 = source->unk1b8;
-    target->unk1bc = source->unk1bc;
-    target->unk1c0.Set(source->unk1c0.unk00, source->unk1c0.unk04, source->unk1c0.unk08, source->unk1c0.unk0c);
-    target->unk1d0.Set(source->unk1d0.unk00, source->unk1d0.unk04, source->unk1d0.unk08, source->unk1d0.unk0c);
-    target->unk1e0 = source->unk1e0;
-    target->unk1e4 = source->unk1e4;
-    target->unk1e8 = source->unk1e8;
-    target->unk1ec = source->unk1ec;
-    target->unk1f0 = source->unk1f0;
-    target->unk1f4 = source->unk1f4;
-    target->unk1f8 = source->unk1f8;
-    target->unk1fc = source->unk1fc;
-    target->unk200 = source->unk200;
-    target->unk204 = source->unk204;
-    target->unk208 = source->unk208;
-    target->unk20c = source->unk20c;
-    target->unk210 = source->unk210;
-    target->unk214 = source->unk214;
-    target->unk218 = source->unk218;
-    target->unk21c = source->unk21c;
-    target->unk220 = source->unk220;
-    target->unk224 = source->unk224;
-    target->unk228 = source->unk228;
-    target->unk22c = source->unk22c;
-    target->unk230 = source->unk230;
-    target->unk234 = source->unk234;
-    target->unk238 = source->unk238;
-    target->unk23c = source->unk23c;
-    target->unk240 = source->unk240;
-    target->unk244 = source->unk244;
-    target->unk248 = source->unk248;
-    target->unk24c = source->unk24c;
-    target->unk250 = source->unk250;
-    target->unk254 = source->unk254;
-    target->unk258 = source->unk258;
-    target->unk25c = source->unk25c;
-    target->unk260 = source->unk260;
-    target->unk264 = source->unk264;
-    target->unk268 = source->unk268;
-    target->unk26c = source->unk26c;
-    target->unk270 = source->unk270;
-    target->unk274 = source->unk274;
-    target->unk278 = source->unk278;
-    target->unk27c = source->unk27c;
-    target->unk280 = 1;
-    target->unk281 = source->unk281;
-    const RefHandle& sourceHandle = source->unk288;
+    outmat->unk10 = inmat->unk10;
+    outmat->unk14 = inmat->unk14;
+    outmat->unk18 = inmat->unk18;
+    outmat->unk1c = inmat->unk1c;
+    outmat->unk20 = inmat->unk20;
+    outmat->unk24 = inmat->unk24;
+    outmat->unk28 = inmat->unk28;
+    outmat->unk2c = inmat->unk2c;
+    outmat->unk30 = inmat->unk30;
+    outmat->unk34 = inmat->unk34;
+    outmat->unk38 = inmat->unk38;
+    outmat->unk3c = inmat->unk3c;
+    outmat->unk40 = inmat->unk40;
+    outmat->unk44 = inmat->unk44;
+    outmat->unk48 = inmat->unk48;
+    outmat->unk4c = inmat->unk4c;
+    outmat->unk50 = inmat->unk50;
+    outmat->unk54 = inmat->unk54;
+    outmat->unk58 = inmat->unk58;
+    outmat->unk5c = inmat->unk5c;
+    outmat->unk60 = inmat->unk60;
+    outmat->unk64 = inmat->unk64;
+    outmat->unk68 = inmat->unk68;
+    outmat->unk6c = inmat->unk6c;
+    outmat->unk70 = inmat->unk70;
+    outmat->unk74 = inmat->unk74;
+    outmat->unk78 = inmat->unk78;
+    outmat->unk7c = inmat->unk7c;
+    outmat->unk80 = inmat->unk80;
+    outmat->unk84 = inmat->unk84;
+    outmat->unk88 = inmat->unk88;
+    outmat->unk8c = inmat->unk8c;
+    outmat->unk90 = inmat->unk90;
+    outmat->unk94 = inmat->unk94;
+    outmat->unk98 = inmat->unk98;
+    outmat->unk9c = inmat->unk9c;
+    outmat->unka0 = inmat->unka0;
+    outmat->unka4 = inmat->unka4;
+    outmat->unka8 = inmat->unka8;
+    outmat->unkac = inmat->unkac;
+    outmat->unkb0 = inmat->unkb0;
+    outmat->unkb4 = inmat->unkb4;
+    outmat->unkb8 = inmat->unkb8;
+    outmat->unkbc = inmat->unkbc;
+    outmat->unkc0 = inmat->unkc0;
+    outmat->unkc4 = inmat->unkc4;
+    outmat->unkc8 = inmat->unkc8;
+    outmat->unkcc = inmat->unkcc;
+    outmat->unkd0 = inmat->unkd0;
+    outmat->unkd4 = inmat->unkd4;
+    outmat->unkd8 = inmat->unkd8;
+    outmat->unkdc = inmat->unkdc;
+    outmat->unke0 = inmat->unke0;
+    outmat->unke4 = inmat->unke4;
+    outmat->unke8 = inmat->unke8;
+    outmat->unkec = inmat->unkec;
+    outmat->unkf0 = inmat->unkf0;
+    outmat->unkf4 = inmat->unkf4;
+    outmat->unkf8 = inmat->unkf8;
+    outmat->unkfc = inmat->unkfc;
+    outmat->unk100 = inmat->unk100;
+    outmat->unk104 = inmat->unk104;
+    outmat->unk108 = inmat->unk108;
+    outmat->unk10c = inmat->unk10c;
+    outmat->unk110 = inmat->unk110;
+    outmat->unk114 = inmat->unk114;
+    outmat->unk118 = inmat->unk118;
+    outmat->unk11c = inmat->unk11c;
+    outmat->unk120 = inmat->unk120;
+    outmat->unk124 = inmat->unk124;
+    outmat->unk128 = inmat->unk128;
+    outmat->unk12c = inmat->unk12c;
+    outmat->unk130 = inmat->unk130;
+    outmat->unk134 = inmat->unk134;
+    outmat->unk138 = inmat->unk138;
+    outmat->unk13c = inmat->unk13c;
+    outmat->unk140 = inmat->unk140;
+    outmat->unk144 = inmat->unk144;
+    outmat->unk148 = inmat->unk148;
+    outmat->unk14c = inmat->unk14c;
+    outmat->unk150 = inmat->unk150;
+    outmat->unk154 = inmat->unk154;
+    outmat->unk158 = inmat->unk158;
+    outmat->unk15c = inmat->unk15c;
+    outmat->unk160 = inmat->unk160;
+    outmat->unk164 = inmat->unk164;
+    outmat->unk168 = inmat->unk168;
+    outmat->unk16c = inmat->unk16c;
+    outmat->unk170 = inmat->unk170;
+    outmat->unk174 = inmat->unk174;
+    outmat->unk178 = inmat->unk178;
+    outmat->unk17c = inmat->unk17c;
+    outmat->unk180 = inmat->unk180;
+    outmat->unk184 = inmat->unk184;
+    outmat->unk188 = inmat->unk188;
+    outmat->unk18c = inmat->unk18c;
+    outmat->unk190 = inmat->unk190;
+    outmat->unk194 = inmat->unk194;
+    outmat->unk198 = inmat->unk198;
+    outmat->unk19c = inmat->unk19c;
+    outmat->unk1a0 = inmat->unk1a0;
+    outmat->unk1a4 = inmat->unk1a4;
+    outmat->unk1a8 = inmat->unk1a8;
+    outmat->unk1ac = inmat->unk1ac;
+    outmat->unk1b0 = inmat->unk1b0;
+    outmat->unk1b4 = inmat->unk1b4;
+    outmat->unk1b8 = inmat->unk1b8;
+    outmat->unk1bc = inmat->unk1bc;
+    outmat->unk1c0.Set(inmat->unk1c0.unk00, inmat->unk1c0.unk04, inmat->unk1c0.unk08, inmat->unk1c0.unk0c);
+    outmat->unk1d0.Set(inmat->unk1d0.unk00, inmat->unk1d0.unk04, inmat->unk1d0.unk08, inmat->unk1d0.unk0c);
+    outmat->unk1e0 = inmat->unk1e0;
+    outmat->unk1e4 = inmat->unk1e4;
+    outmat->unk1e8 = inmat->unk1e8;
+    outmat->unk1ec = inmat->unk1ec;
+    outmat->unk1f0 = inmat->unk1f0;
+    outmat->unk1f4 = inmat->unk1f4;
+    outmat->unk1f8 = inmat->unk1f8;
+    outmat->unk1fc = inmat->unk1fc;
+    outmat->unk200 = inmat->unk200;
+    outmat->unk204 = inmat->unk204;
+    outmat->unk208 = inmat->unk208;
+    outmat->unk20c = inmat->unk20c;
+    outmat->unk210 = inmat->unk210;
+    outmat->unk214 = inmat->unk214;
+    outmat->unk218 = inmat->unk218;
+    outmat->unk21c = inmat->unk21c;
+    outmat->unk220 = inmat->unk220;
+    outmat->unk224 = inmat->unk224;
+    outmat->unk228 = inmat->unk228;
+    outmat->unk22c = inmat->unk22c;
+    outmat->unk230 = inmat->unk230;
+    outmat->unk234 = inmat->unk234;
+    outmat->unk238 = inmat->unk238;
+    outmat->unk23c = inmat->unk23c;
+    outmat->unk240 = inmat->unk240;
+    outmat->unk244 = inmat->unk244;
+    outmat->unk248 = inmat->unk248;
+    outmat->unk24c = inmat->unk24c;
+    outmat->unk250 = inmat->unk250;
+    outmat->unk254 = inmat->unk254;
+    outmat->unk258 = inmat->unk258;
+    outmat->unk25c = inmat->unk25c;
+    outmat->unk260 = inmat->unk260;
+    outmat->unk264 = inmat->unk264;
+    outmat->unk268 = inmat->unk268;
+    outmat->unk26c = inmat->unk26c;
+    outmat->unk270 = inmat->unk270;
+    outmat->unk274 = inmat->unk274;
+    outmat->unk278 = inmat->unk278;
+    outmat->unk27c = inmat->unk27c;
+    outmat->unk280 = 1;
+    outmat->unk281 = inmat->unk281;
+    const RefHandle& sourceHandle = inmat->unk288;
     if (sourceHandle.object) {
-        target->unk288 = source->unk288;
-        StereoImplBase* object = target->unk288.object;
+        outmat->unk288 = inmat->unk288;
+        StereoImplBase* object = outmat->unk288.object;
         object->Apply(sourceHandle.object->GetValue());
     }
-    target->unk284 = source->unk284;
-    target->unk290 = source->unk290;
+    outmat->unk284 = inmat->unk284;
+    outmat->unk290 = inmat->unk290;
 }
 }   // namespace ns_Scaleform_Render_MatrixState_Copy
 
@@ -2564,9 +2564,9 @@ public:
 	virtual void V8(MatrixState*, unsigned __int64);
 };
 
-void Scaleform_Render_MatrixState_CopyFrom(MatrixState* apThis, unsigned __int64 auiArg1)
+void Scaleform_Render_MatrixState_CopyFrom(MatrixState* apThis, unsigned __int64 state)
 {
-	apThis->V8(apThis, auiArg1);
+	apThis->V8(apThis, state);
 }
 }   // namespace ns_Scaleform_Render_MatrixState_CopyFrom
 
@@ -2589,9 +2589,9 @@ public:
 	virtual void V8(unsigned __int64, MatrixState*);
 };
 
-void Scaleform_Render_MatrixState_CopyTo(MatrixState* apThis, unsigned __int64 auiArg1)
+void Scaleform_Render_MatrixState_CopyTo(MatrixState* apThis, unsigned __int64 state)
 {
-	apThis->V8(auiArg1, apThis);
+	apThis->V8(state, apThis);
 }
 }   // namespace ns_Scaleform_Render_MatrixState_CopyTo
 
@@ -2652,14 +2652,14 @@ public:
 
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct(FilterStackEntry* apThis)
+void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct(FilterStackEntry* p)
 {
-	RenderTarget* v0 = apThis->p8;
+	RenderTarget* v0 = p->p8;
 	if (v0)
 	{
 	v0->V2();
 	}
-	unsigned __int64 v1 = apThis->u0;
+	unsigned __int64 v1 = p->u0;
 	if (v1)
 	{
 	Scaleform_RefCountImpl_Release(v1);
@@ -3136,9 +3136,9 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Arg1* apArg1, Arg2* apArg2)
+void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Arg1* item, Arg2* qp)
 {
-	apArg2->p0->V11(apArg1->u8);
+	qp->p0->V11(item->u8);
 }
 }   // namespace ns_Scaleform_Render_HALBeginDisplayItem_EmitToHAL
 
@@ -3171,9 +3171,9 @@ public:
 	virtual void V12();
 };
 
-void Scaleform_Render_HALEndDisplayItem_EmitToHAL(void*, void*, Arg2* apArg2)
+void Scaleform_Render_HALEndDisplayItem_EmitToHAL(void*, void*, Arg2* qp)
 {
-	apArg2->p0->V12();
+	qp->p0->V12();
 }
 }   // namespace ns_Scaleform_Render_HALEndDisplayItem_EmitToHAL
 
@@ -3548,17 +3548,17 @@ struct Arg {
     uint32_t d;
 };
 
-extern "C" MatrixState* Scaleform_Render_MatrixState_GetUVP_Rect(MatrixState* self, Arg* arg)
+extern "C" MatrixState* Scaleform_Render_MatrixState_GetUVP_Rect(MatrixState* self, Arg* viewRect)
 {
-    uint32_t r9d = arg->a;
+    uint32_t r9d = viewRect->a;
     if (r9d != self->field1d0
-        || arg->c != self->field1d8
-        || arg->b != self->field1d4
-        || arg->d != self->field1dc) {
-        uint32_t dd = arg->d;
+        || viewRect->c != self->field1d8
+        || viewRect->b != self->field1d4
+        || viewRect->d != self->field1dc) {
+        uint32_t dd = viewRect->d;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        uint32_t cc = arg->c;
-        uint32_t bb = arg->b;
+        uint32_t cc = viewRect->c;
+        uint32_t bb = viewRect->b;
         self->field1d0 = r9d;
         self->field1d4 = bb;
         self->field1d8 = cc;
@@ -4162,17 +4162,17 @@ struct Container {
 
 // Grows the array by one element and fills it from the source pair.
 // src: reasoned name
-void AppendItem(Container* self, const Item* source)
+void AppendItem(Container* self, const Item* val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, self->count + 1);
     Item* slot = &self->data[self->count - 1];
     if (slot != NULL) {
-        if (source->first)
-            Scaleform_RefCountImpl_AddRef(source->first);
-        slot->first = source->first;
-        if (source->second)
-            source->second->AddRef();
-        slot->second = source->second;
+        if (val->first)
+            Scaleform_RefCountImpl_AddRef(val->first);
+        slot->first = val->first;
+        if (val->second)
+            val->second->AddRef();
+        slot->second = val->second;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_FilterStackEntry
@@ -4199,12 +4199,12 @@ static inline void Resize(GrowableArray* array, uint64_t newCount)
     array->count = newCount;
 }
 
-void Scaleform_ArrayData_PushBack_UserDataState(GrowableArray* array, void** value)
+void Scaleform_ArrayData_PushBack_UserDataState(GrowableArray* array, void** val)
 {
     Resize(array, array->count + 1);
     void** slot = &array->data[array->count - 1];
     if (slot != 0) {
-        *slot = *value;
+        *slot = *val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_UserDataState
@@ -4224,7 +4224,7 @@ struct FilterStackEntry {
     void* ptr08;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_FilterStackEntry(Cls* self, FilterStackEntry* src)
+extern "C" void Scaleform_ArrayData_PushBack_FilterStackEntry(Cls* self, FilterStackEntry* val)
 {
     uint64_t r8 = self->unk08 + 1;
     Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, r8);
@@ -4232,17 +4232,17 @@ extern "C" void Scaleform_ArrayData_PushBack_FilterStackEntry(Cls* self, FilterS
     uint8_t* base = static_cast<uint8_t*>(reinterpret_cast<void*>(self->unk00));
     FilterStackEntry* dst = reinterpret_cast<FilterStackEntry*>(base - 0x10 + (count << 4));
     if (dst != nullptr) {
-        void* p0 = src->ptr00;
+        void* p0 = val->ptr00;
         if (p0 != nullptr) {
             Scaleform_RefCountImpl_AddRef(p0);
         }
-        dst->ptr00 = src->ptr00;
-        void* p1 = src->ptr08;
+        dst->ptr00 = val->ptr00;
+        void* p1 = val->ptr08;
         if (p1 != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p1);
             reinterpret_cast<void(*)(void*)>(vtbl[1])(p1);
         }
-        dst->ptr08 = src->ptr08;
+        dst->ptr08 = val->ptr08;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_FilterStackEntry
@@ -4604,21 +4604,21 @@ struct HAL
 
 void Scaleform_ArrayData_PushBack_Matrix3x4(void* arg);
 
-void HAL::PushView3D(SourceData* source)
+void HAL::PushView3D(SourceData* m)
 {
     MatrixState* target = this->target;
-    target->values[0] = source->values[0];
-    target->values[1] = source->values[1];
-    target->values[2] = source->values[2];
-    target->values[3] = source->values[3];
-    target->values[4] = source->values[4];
-    target->values[5] = source->values[5];
-    target->values[6] = source->values[6];
-    target->values[7] = source->values[7];
-    target->values[8] = source->values[8];
-    target->values[9] = source->values[9];
-    target->values[10] = source->values[10];
-    target->values[11] = source->values[11];
+    target->values[0] = m->values[0];
+    target->values[1] = m->values[1];
+    target->values[2] = m->values[2];
+    target->values[3] = m->values[3];
+    target->values[4] = m->values[4];
+    target->values[5] = m->values[5];
+    target->values[6] = m->values[6];
+    target->values[7] = m->values[7];
+    target->values[8] = m->values[8];
+    target->values[9] = m->values[9];
+    target->values[10] = m->values[10];
+    target->values[11] = m->values[11];
 
     void* other = *(void**)((char*)this + 0x28);
     ((MatrixState*)other)->flag280 = 1;
@@ -5257,14 +5257,14 @@ struct Scaleform_ArrayData_Resize_FontDesc_Struct
     uint64_t unk08;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_FilterStackEntry(Scaleform_ArrayData_Resize_FontDesc_Struct* self, uint64_t count)
+extern "C" void Scaleform_ArrayData_Resize_FilterStackEntry(Scaleform_ArrayData_Resize_FontDesc_Struct* self, uint64_t newSize)
 {
     uint64_t oldSize = self->unk08;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, (void*)count);
-    if (count > oldSize)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, (void*)newSize);
+    if (newSize > oldSize)
     {
         uint64_t* p = (uint64_t*)(self->unk00 + (oldSize << 4));
-        uint64_t n = count - oldSize;
+        uint64_t n = newSize - oldSize;
         if (n != 0)
         {
             do
@@ -5760,19 +5760,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_UserDataState(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_UserDataState(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_UserDataState(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_UserDataState(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -5802,7 +5802,7 @@ struct EntryArray {
 void Scaleform_RefCountImpl_Release(void* buffer);
 void Scaleform_ArrayDataBase_Reserve_FilterStackEntry(EntryArray* array, void* allocator, uint64_t newCapacity);
 
-void EntryArray::Resize(void* allocator, uint64_t newSize)
+void EntryArray::Resize(void* pheapAddr, uint64_t newSize)
 {
     uint64_t oldSize = size;
     if (newSize < oldSize) {
@@ -5815,10 +5815,10 @@ void EntryArray::Resize(void* allocator, uint64_t newSize)
                 Scaleform_RefCountImpl_Release(entry->pPrimitive);
         }
         if (newSize < capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_FilterStackEntry(this, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_FilterStackEntry(this, pheapAddr, newSize);
         size = newSize;
     } else if (newSize > capacity) {
-        Scaleform_ArrayDataBase_Reserve_FilterStackEntry(this, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_FilterStackEntry(this, pheapAddr, newSize + (newSize >> 2));
         size = newSize;
     } else {
         size = newSize;
@@ -5863,15 +5863,15 @@ inline void DestructArray(MaskStackEntry* first, size_t count) {
 
 // Resizes the array without constructing new entries: shrinking destroys the tail (and gives memory back
 // when less than half is used), growing past the capacity reserves a quarter extra.
-void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(CountedEntryArray* array, const void* heap, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(CountedEntryArray* array, const void* pheapAddr, size_t newSize) {
     size_t oldSize = array->size;
     if (newSize < oldSize) {
         DestructArray(array->data + newSize, oldSize - newSize);
         if (newSize < (array->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_MaskStackEntry(array, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_MaskStackEntry(array, pheapAddr, newSize);
         }
     } else if (newSize > array->capacity) {
-        Scaleform_ArrayDataBase_Reserve_MaskStackEntry(array, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_MaskStackEntry(array, pheapAddr, newSize + (newSize >> 2));
     }
     array->size = newSize;
 }
@@ -5963,12 +5963,12 @@ struct Cls {
     float f3c;
 };
 
-extern "C" Cls* Scaleform_Render_Matrix4x4_float_Scaling(Cls* self, float a, float b, float c)
+extern "C" Cls* Scaleform_Render_Matrix4x4_float_Scaling(Cls* self, float sX, float sY, float sZ)
 {
     memset_2(self, 0, 0x40);
-    self->f00 = a;
-    self->f14 = b;
-    self->f28 = c;
+    self->f00 = sX;
+    self->f14 = sY;
+    self->f28 = sZ;
     self->f3c = 1.0f;
     return self;
 }
@@ -6363,13 +6363,13 @@ struct StereoImplBase
     uint32_t S3DParams_EyeSeparationCm;     // 0x20
 };
 
-void StereoImplBase::Scaleform_Render_StereoImplBase_SetParams(const StereoParams* source)
+void StereoImplBase::Scaleform_Render_StereoImplBase_SetParams(const StereoParams* p)
 {
-    S3DParams_DisplayWidthCm = source->v[0];
-    S3DParams_Distortion = source->v[1];
-    S3DParams_DisplayDiagInches = source->v[2];
-    S3DParams_DisplayAspectRatio = source->v[3];
-    S3DParams_EyeSeparationCm = source->v[4];
+    S3DParams_DisplayWidthCm = p->v[0];
+    S3DParams_Distortion = p->v[1];
+    S3DParams_DisplayDiagInches = p->v[2];
+    S3DParams_DisplayAspectRatio = p->v[3];
+    S3DParams_EyeSeparationCm = p->v[4];
 }
 }   // namespace ns_Scaleform_Render_StereoImplBase_SetParams
 
@@ -6389,9 +6389,9 @@ struct RenderQueueProcessor
 };
 
 // Stores the given state word.
-void RenderQueueProcessor::SetQueuePrepareFilter(uint32_t value)
+void RenderQueueProcessor::SetQueuePrepareFilter(uint32_t qf)
 {
-    QueuePrepareFilter = value;
+    QueuePrepareFilter = qf;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter
 
@@ -6410,14 +6410,14 @@ struct Viewport
     void SetStereoViewport(uint32_t type);
 };
 
-void Viewport::SetStereoViewport(uint32_t type)
+void Viewport::SetStereoViewport(uint32_t display)
 {
     switch (Flags & 0xc0)
     {
     case 0x40:
         Height >>= 1;
         Top >>= 1;
-        if (type == 2)
+        if (display == 2)
         {
             int32_t half = BufferHeight >> 1;
             Top += half;
@@ -6426,7 +6426,7 @@ void Viewport::SetStereoViewport(uint32_t type)
     case 0x80:
         Width >>= 1;
         Left >>= 1;
-        if (type == 2)
+        if (display == 2)
         {
             int32_t half = BufferWidth >> 1;
             Left += half;
@@ -6751,9 +6751,9 @@ public:
 	virtual void V2(unsigned __int64, unsigned __int64);
 };
 
-void Scaleform_Render_MatrixState_SetUserMatrix(MatrixState* apThis, unsigned __int64 auiArg1)
+void Scaleform_Render_MatrixState_SetUserMatrix(MatrixState* apThis, unsigned __int64 user)
 {
-	apThis->V2(auiArg1, auiArg1);
+	apThis->V2(user, user);
 }
 }   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2
 
@@ -6801,12 +6801,12 @@ void TransformHolder::Init(const Transform32* pMat)
 namespace ns_Scaleform_Render_Matrix4x4_float_Translation {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_Render_Matrix4x4_float_Translation(uint64_t arg1, float arg2, float arg3, float arg4)
+uint64_t Scaleform_Render_Matrix4x4_float_Translation(uint64_t arg1, float tX, float tY, float tZ)
 {
     memset_2(arg1, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
-    *reinterpret_cast<float*>(arg1 + 0xc) = arg2;
-    *reinterpret_cast<float*>(arg1 + 0x1c) = arg3;
-    *reinterpret_cast<float*>(arg1 + 0x2c) = arg4;
+    *reinterpret_cast<float*>(arg1 + 0xc) = tX;
+    *reinterpret_cast<float*>(arg1 + 0x1c) = tY;
+    *reinterpret_cast<float*>(arg1 + 0x2c) = tZ;
     *reinterpret_cast<uint32_t*>(arg1) = 0x3f800000;
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0x3f800000;
     *reinterpret_cast<uint32_t*>(arg1 + 0x28) = 0x3f800000;
@@ -6892,9 +6892,9 @@ struct HALBlendState
 
 void Scaleform_Render_HAL_applyBlendMode_BlendMode(unsigned __int64, unsigned int, unsigned int, unsigned int);
 
-void Scaleform_Render_HAL_applyBlendMode_HALBlendState(unsigned __int64 auiArg0, HALBlendState* apArg1)
+void Scaleform_Render_HAL_applyBlendMode_HALBlendState(unsigned __int64 auiArg0, HALBlendState* state)
 {
-	Scaleform_Render_HAL_applyBlendMode_BlendMode(auiArg0, apArg1->u0, apArg1->u4, apArg1->u5);
+	Scaleform_Render_HAL_applyBlendMode_BlendMode(auiArg0, state->u0, state->u4, state->u5);
 }
 }   // namespace ns_Scaleform_Render_HAL_applyBlendMode_HALBlendState
 
@@ -7415,7 +7415,7 @@ struct MatrixState
     Transform* updateStereoProjection(float time);
 };
 
-Transform* MatrixState::updateStereoProjection(float time)
+Transform* MatrixState::updateStereoProjection(float factor)
 {
     if (S3DDisplay && S3DImpl)
     {
@@ -7424,13 +7424,13 @@ Transform* MatrixState::updateStereoProjection(float time)
         if (S3DDisplay == 1)
         {
             Transform* output = &Proj3DLeft;
-            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, output, 0, time);
+            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, output, 0, factor);
             return output;
         }
         if (S3DDisplay == 2)
         {
             Transform* output = &Proj3DRight;
-            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, 0, output, time);
+            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, 0, output, factor);
             return output;
         }
     }

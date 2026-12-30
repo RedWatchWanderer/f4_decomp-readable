@@ -32,9 +32,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclCollidable(Object* apArg1)
+void cleanupLoadedObjecthclCollidable(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclCollidable
 
@@ -57,8 +57,8 @@ public:
 
 uint64_t getVtablehclCollidable()
 {
-    hclCollidable collidable;
-    return *(uint64_t*)&collidable;
+    hclCollidable u;
+    return *(uint64_t*)&u;
 }
 }   // namespace ns_getVtablehclCollidable
 

@@ -914,8 +914,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x141acad90
-void BSAudioManager::SetOPMFrequencyOverride(const BSISoundOutputModel* model, float frequency) {
-    if (model && (flags & 1)) {
+void BSAudioManager::SetOPMFrequencyOverride(const BSISoundOutputModel* apOPM, float afMultiplier) {
+    if (apOPM && (flags & 1)) {
         BSAutoLock<BSSpinLock> lock(MessageSpinLock);
         BSSoundMessage* message;
         {
@@ -924,8 +924,8 @@ void BSAudioManager::SetOPMFrequencyOverride(const BSISoundOutputModel* model, f
             message = freeMessages->Pop();
         }
         if (message) {
-            message->SetFrequencyOverride(model);
-            message->SetFrequency(frequency);
+            message->SetFrequencyOverride(apOPM);
+            message->SetFrequency(afMultiplier);
         }
         queues[writeQueue]->AddTail(message);
     }
@@ -1139,14 +1139,14 @@ private:
 };
 
 // src: PC_PDB_2019 0x141acb890
-void BSAudioManager::CategoryFade(const BSISoundCategory* category, BSISoundCategoryUtils::FadeType fadeType,
-                                 unsigned short delay, unsigned short duration)
+void BSAudioManager::CategoryFade(const BSISoundCategory* apCategory, BSISoundCategoryUtils::FadeType aeFadeType,
+                                 unsigned short ausAttenuation, unsigned short ausMilliseconds)
 {
-    if (!category) {
+    if (!apCategory) {
         return;
     }
 
-    const float messageFadeType = static_cast<float>(fadeType);
+    const float messageFadeType = static_cast<float>(aeFadeType);
     if (flags & kAudioReady) {
         MessageSpinLock.Lock();
         BSSoundMessage* message;
@@ -1157,7 +1157,7 @@ void BSAudioManager::CategoryFade(const BSISoundCategory* category, BSISoundCate
         }
 
         if (message) {
-            message->SetCategoryFade(category, duration, delay, messageFadeType);
+            message->SetCategoryFade(apCategory, ausMilliseconds, ausAttenuation, messageFadeType);
         }
         commandLists[commandListIndex]->AddTail(message);
         MessageSpinLock.Unlock();
@@ -1252,16 +1252,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x141acbda0
-void BSAudioManager::FadeVolume(unsigned int soundID, float volume, unsigned short delay, unsigned short fadeIn,
-                                unsigned short fadeOut) {
-    volume = volume > 1.0f ? 1.0f : (volume >= 0.0f ? volume : 0.0f);
+void BSAudioManager::FadeVolume(unsigned int auiSoundID, float afTargetVolume, unsigned short ausFadeDurMS, unsigned short ausDuckDurMS,
+                                unsigned short ausReturnDurMS) {
+    afTargetVolume = afTargetVolume > 1.0f ? 1.0f : (afTargetVolume >= 0.0f ? afTargetVolume : 0.0f);
     NiPoint3 position;
-    position.x = volume;
-    position.y = static_cast<float>(fadeIn);
-    position.z = static_cast<float>(fadeOut);
+    position.x = afTargetVolume;
+    position.y = static_cast<float>(ausDuckDurMS);
+    position.z = static_cast<float>(ausReturnDurMS);
     if (state & 1) {
         BSAutoLock<BSSpinLock> lock(MessageSpinLock);
-        queues[activeQueue]->AddTail(AcquireMessage(kFadeVolume, soundID, delay, 0, 0, position));
+        queues[activeQueue]->AddTail(AcquireMessage(kFadeVolume, auiSoundID, ausFadeDurMS, 0, 0, position));
     }
 }
 }   // namespace ns_BSAudioManager_FadeVolume
@@ -1433,10 +1433,10 @@ struct BSAudioManager {
 };
 
 // Posts message 0x26 for the id when the system is running.
-void BSAudioManager::BSAudioManager_SetAtListener(uint32_t id, bool flag) {
+void BSAudioManager::BSAudioManager_SetAtListener(uint32_t auiSoundID, bool abSetAtListener) {
     if (uiStateFlags & 1) {
         LockGuard guard(&MessageSpinLock);
-        void* message = BSAudioManager_AcquireMessage(0x26, id, flag, 0, 0, NiPoint3_ZERO);
+        void* message = BSAudioManager_AcquireMessage(0x26, auiSoundID, abSetAtListener, 0, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(queues[iMessageListIndex], message);
     }
 }
@@ -3410,18 +3410,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ad2fa0
-bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& apDescriptor, float afUnk,
-                                         unsigned int auiFlags, BSISoundDescriptor::ExtraResolutionData* apExtra)
+bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& arDesc, float afDistance,
+                                         unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData)
 {
     bool bResult = false;
-    BSScrapArray<BSISoundDescriptor::Resolution> kResolutions;
-    if (apDescriptor.Resolve(kResolutions, apExtra)) {
-        BSMultisound* pMultisound = new BSMultisound(kResolutions, afUnk, auiFlags);
-        unsigned int uiMasterID = pMultisound->QMasterID();
+    BSScrapArray<BSISoundDescriptor::Resolution> resolutionA;
+    if (arDesc.Resolve(resolutionA, apData)) {
+        BSMultisound* pnewSound = new BSMultisound(resolutionA, afDistance, auiUsageFlags);
+        unsigned int uiMasterID = pnewSound->QMasterID();
         bResult = true;
         arHandle = BSSoundHandle(uiMasterID);
 
-        MultisoundMap.SetAtLocked(uiMasterID, pMultisound, &MultisoundMapRWLock);
+        MultisoundMap.SetAtLocked(uiMasterID, pnewSound, &MultisoundMapRWLock);
     }
     return bResult;
 }
@@ -4791,19 +4791,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141adaaa0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const void* const* key, const NiPoint3* val) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const void* const* aKey, const NiPoint3* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *val, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *val;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -4816,7 +4816,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const void* const
                     BSCRC32_GenerateCRC_uint64(&existingHash, reinterpret_cast<uint64_t>(entry->key), 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *val, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4824,7 +4824,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const void* const
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *val, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

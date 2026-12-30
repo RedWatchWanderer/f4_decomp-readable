@@ -160,7 +160,7 @@ extern bool ExtraUsedMarkers_GetMarkerUsed(void* e1, uint32_t val);
 extern bool ExtraReservedMarkers_GetMarkerReserved(void* e2, uint32_t val);
 
 // src: PC_PDB_2019 0x14047bc70
-bool LocalFn(Obj47bc70* self, uint32_t val, uint8_t flag) {
+bool LocalFn(Obj47bc70* self, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
     ScopedReadLock outerGuard(&self->inner100->lock20);
     bool ok = false;
     Inner100* i1 = self->inner100;
@@ -178,11 +178,11 @@ bool LocalFn(Obj47bc70* self, uint32_t val, uint8_t flag) {
     if (e1) {
         SubE0* sub = self->subE0;
         if (sub && (sub->b1a == 0x2a || sub->b1a == 0x37)) {
-            ok = ExtraUsedMarkers_GetMarkerUsed(e1, val);
+            ok = ExtraUsedMarkers_GetMarkerUsed(e1, aiMarkerIndex);
         }
     }
-    if (e2 && !ok && !flag) {
-        ok = ExtraReservedMarkers_GetMarkerReserved(e2, val);
+    if (e2 && !ok && !abIgnoreReservations) {
+        ok = ExtraReservedMarkers_GetMarkerReserved(e2, aiMarkerIndex);
     }
     return ok;
 }
@@ -224,7 +224,7 @@ extern uint32_t* ExtraUsedMarkers_GetMarkerUser(void* e, uint32_t* tmp, uint32_t
 extern uint32_t* ExtraReservedMarkers_GetMarkerReserver(void* e, uint32_t* tmp, uint32_t arg3);
 
 // src: PC_PDB_2019 0x14047bd90
-uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t arg3, uint8_t arg4) {
+uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
     ScopedReadLock guard(&self->inner100->lock20);
     void* e1;
     {
@@ -241,11 +241,11 @@ uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t arg3, uint8_t arg4) 
     }
     if (e1 && self->subE0 && (self->subE0->b1a == 0x2a || self->subE0->b1a == 0x37)) {
         uint32_t tmp;
-        *pOut = *ExtraUsedMarkers_GetMarkerUser(e1, &tmp, arg3);
+        *pOut = *ExtraUsedMarkers_GetMarkerUser(e1, &tmp, aiMarkerIndex);
     }
-    if (e2 && *pOut == BSUntypedPointerHandle_21_5_hNull && !arg4) {
+    if (e2 && *pOut == BSUntypedPointerHandle_21_5_hNull && !abIgnoreReservations) {
         uint32_t tmp;
-        *pOut = *ExtraReservedMarkers_GetMarkerReserver(e2, &tmp, arg3);
+        *pOut = *ExtraReservedMarkers_GetMarkerReserver(e2, &tmp, aiMarkerIndex);
     }
     return pOut;
 }
@@ -963,15 +963,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x14047ca00
-void TESObjectREFR::SetRadioStation(float frequency)
+void TESObjectREFR::SetRadioStation(float afVal)
 {
     ExtraRadioData* radioData = static_cast<ExtraRadioData*>(extraList->GetExtraData(kExtraRadioData));
-    if (frequency > 0.0f) {
+    if (afVal > 0.0f) {
         if (!radioData) {
             radioData = new ExtraRadioData;
             extraList->AddExtra(radioData);
         }
-        radioData->data.station = frequency;
+        radioData->data.station = afVal;
     } else if (radioData) {
         extraList->RemoveExtra(kExtraRadioData);
     }
@@ -1123,29 +1123,29 @@ public:
 enum { kExtraRadioData = 0x64, kExtraRadioRepeater = 0x82 };
 
 // src: PC_PDB_2019 0x14047d030
-bool TESObjectREFR::GetTransmitterData(RADIO_DATA& data) const
+bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
 {
     bool found = false;
     ExtraRadioData* radio = static_cast<ExtraRadioData*>(spExtraList->GetExtraData(kExtraRadioData));
     if (!radio) {
         ExtraRadioRepeater* repeater = static_cast<ExtraRadioRepeater*>(spExtraList->GetExtraData(kExtraRadioRepeater));
         if (repeater) {
-            NiPointer<TESObjectREFR> transmitter;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(repeater->transmitter, transmitter);
-            if (TESObjectREFR* source = transmitter.get()) {
+            NiPointer<TESObjectREFR> sptransRef;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(repeater->transmitter, sptransRef);
+            if (TESObjectREFR* source = sptransRef.get()) {
                 ExtraRadioData* sourceRadio = static_cast<ExtraRadioData*>(ExtraDataList_GetExtraData(source->spExtraList, kExtraRadioData));
                 if (sourceRadio) {
                     found = true;
-                    data.stationFormID = sourceRadio->data.stationFormID;
-                    data.radius = repeater->radius;
-                    data.staticPercentage = repeater->staticPercentage;
-                    data.useEmitterLocation = repeater->useEmitterLocation;
+                    arOutData.stationFormID = sourceRadio->data.stationFormID;
+                    arOutData.radius = repeater->radius;
+                    arOutData.staticPercentage = repeater->staticPercentage;
+                    arOutData.useEmitterLocation = repeater->useEmitterLocation;
                 }
                 source->DecRefCount();
             }
         }
     } else {
-        data = radio->data;
+        arOutData = radio->data;
         found = true;
     }
     return found;
@@ -2673,7 +2673,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140481850
-void TESObjectREFR::InitChildActivates(TESObjectREFR* activator)
+void TESObjectREFR::InitChildActivates(TESObjectREFR* apActionRef)
 {
     bool hasDelayedChildren = false;
     BSSimpleList<REF_ACTIVATE_DATA*>* child = extraDataList->GetActivateRefChildren();
@@ -2692,7 +2692,7 @@ void TESObjectREFR::InitChildActivates(TESObjectREFR* activator)
             const float delay = target->extraDataList->GetActivateDelay(this);
             data->delay = delay;
             if (!(delay > 0.0f)) {
-                target->ActivateRef(IsAshPile(*this) ? activator : this, nullptr, 1, false, false, false);
+                target->ActivateRef(IsAshPile(*this) ? apActionRef : this, nullptr, 1, false, false, false);
             } else {
                 hasDelayedChildren = true;
             }
@@ -4590,11 +4590,11 @@ int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* arKey)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {

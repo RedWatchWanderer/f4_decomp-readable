@@ -34,10 +34,10 @@ struct CombatBehaviorTreeNode {
 };
 
 // Starts the group with node as its only member.
-void CombatBehaviorTreeNode::CombatBehaviorTreeNode_AddChild(PackageNode* node) {
+void CombatBehaviorTreeNode::CombatBehaviorTreeNode_AddChild(PackageNode* apChild) {
     uint32_t count = 1;
     uiChildCount = count;
     pChildArray = new PackageNode*[count];
-    pChildArray[0] = node;
-    node->group = this;
+    pChildArray[0] = apChild;
+    apChild->group = this;
 }

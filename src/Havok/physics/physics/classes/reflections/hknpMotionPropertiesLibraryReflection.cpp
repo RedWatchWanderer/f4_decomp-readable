@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMotionPropertiesLibrary(Object* apArg1)
+void cleanupLoadedObjecthknpMotionPropertiesLibrary(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary
 
@@ -57,9 +57,9 @@ void hknpMotionPropertiesLibrary_ctor(LocalHkMemoryResourceContainer* self, hkFi
 void* getVtablehknpMotionPropertiesLibrary()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceContainer obj;
-    hknpMotionPropertiesLibrary_ctor(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceContainer u;
+    hknpMotionPropertiesLibrary_ctor(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehknpMotionPropertiesLibrary
 

@@ -355,9 +355,9 @@ void MovementTweenerArbiter_Update(MovementTweenerArbiter* object, void* first, 
 
 // src: RTTI (slot 8 of MovementTweenerArbiter's vtable); the function's name is not known. Hands the two parts of the
 // record it is given (at +0xF0 and +0x130) on to MovementTweenerArbiter_Update.
-void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, char* record)
+void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, char* arUpdateData)
 {
-    MovementTweenerArbiter_Update(object, record + 0xF0, record + 0x130);
+    MovementTweenerArbiter_Update(object, arUpdateData + 0xF0, arUpdateData + 0x130);
 }
 }   // namespace ns_MovementTweenerArbiter_UpdateSmallDelta
 
@@ -472,16 +472,16 @@ struct NiTransform {
     uint32_t m_fScale;
 };
 
-extern "C" bool MovementTweenerArbiter_GetTransform(MovementTweenerArbiter* src, NiTransform& dst)
+extern "C" bool MovementTweenerArbiter_GetTransform(MovementTweenerArbiter* src, NiTransform& arRetTransform)
 {
-    dst.m_Translate_x = src->uiRefCount;
-    dst.m_Translate_y = src->unk0c;
-    dst.m_Translate_z = src->unk10;
+    arRetTransform.m_Translate_x = src->uiRefCount;
+    arRetTransform.m_Translate_y = src->unk0c;
+    arRetTransform.m_Translate_z = src->unk10;
     float f18 = *reinterpret_cast<float*>(&src->unk18);
     float f14 = *reinterpret_cast<float*>(&src->unk14);
     float f1c = *reinterpret_cast<float*>(&src->unk1c);
-    NiMatrix3_FromEulerAnglesZXY(&dst, f1c, f14, f18);
-    dst.m_fScale = 0x3F800000;
+    NiMatrix3_FromEulerAnglesZXY(&arRetTransform, f1c, f14, f18);
+    arRetTransform.m_fScale = 0x3F800000;
     return true;
 }
 }   // namespace ns_MovementTweenerArbiter_GetTransform
@@ -887,19 +887,19 @@ public:
     uint8_t pad50[0x10];
 };
 
-void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& stream)
+void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& arStream)
 {
-    MovementCorrection_Write(pad50, &stream);
-    stream.WriteFloat(v0);
-    stream.WriteFloat(v1);
-    stream.WriteFloat(v2);
-    stream.WriteFloat(v3);
-    stream.WriteFloat(v4);
-    stream.WriteFloat(v5);
-    stream.WriteFloat(v6);
-    stream.WriteFloat(v7);
-    stream.WriteFloat(v8);
-    stream.WriteFloat(v9);
+    MovementCorrection_Write(pad50, &arStream);
+    arStream.WriteFloat(v0);
+    arStream.WriteFloat(v1);
+    arStream.WriteFloat(v2);
+    arStream.WriteFloat(v3);
+    arStream.WriteFloat(v4);
+    arStream.WriteFloat(v5);
+    arStream.WriteFloat(v6);
+    arStream.WriteFloat(v7);
+    arStream.WriteFloat(v8);
+    arStream.WriteFloat(v9);
 }
 }   // namespace ns_MovementTweenerArbiter_SaveGame
 
@@ -1360,9 +1360,9 @@ extern "C" {
 }
 
 
-extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, void* ptr)
+extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, void* arStage)
 {
-    if (*(void**)ptr == IMovementTweenerAgent_StageString)
+    if (*(void**)arStage == IMovementTweenerAgent_StageString)
     {
         if (self != nullptr)
         {
@@ -1388,14 +1388,14 @@ void MovementTweenerAgent_GetTweenerAgentType(char* apThis)
 // @f4 0x1424f73e0
 namespace ns_BSTArray_ConstructItems_IMovementTweenerAgent {
 // Fills `count` pointer slots starting at slot `start` of the array's storage with the value given (placement copies).
-void BSTArray_ConstructItems_IMovementTweenerAgent(void*** storage, uint32_t start, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_IMovementTweenerAgent(void*** storage, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
 {
-    void** slot = *storage + start;
-    if (count) {
-        size_t left = count;
+    void** slot = *storage + aiStartIndex;
+    if (aiCount) {
+        size_t left = aiCount;
         do {
             if (slot) {
-                *slot = *value;
+                *slot = *aP0;
             }
             ++slot;
         } while (--left);
@@ -1429,11 +1429,11 @@ struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(IMovementTweenerAgentPtrArray& array, IMovementTweenerAgent*& key)
+uint32_t Find(IMovementTweenerAgentPtrArray& arArray, IMovementTweenerAgent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<IMovementTweenerAgent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<IMovementTweenerAgent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1574,14 +1574,14 @@ void MovementArbiter_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementTweenerArbiter;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementArbiter(object);
-    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_vftable;
-    MovementArbiter_RegisterSaveType(flag, manager);
+    MovementArbiter_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor
@@ -1955,12 +1955,12 @@ struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t IMovementTweenerAgentPtrArray::Add(IMovementTweenerAgent* const& item)
+uint32_t IMovementTweenerAgentPtrArray::Add(IMovementTweenerAgent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(IMovementTweenerAgent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<IMovementTweenerAgent**>(data)[index]) IMovementTweenerAgent*(item);
+        new (&static_cast<IMovementTweenerAgent**>(data)[index]) IMovementTweenerAgent*(aValue);
     }
     return index;
 }
@@ -1994,10 +1994,10 @@ struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementTweenerAgentPtrArray::Clear(bool freeMemory)
+void IMovementTweenerAgentPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2065,9 +2065,9 @@ struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void IMovementTweenerAgentPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void IMovementTweenerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(IMovementTweenerAgent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IMovementTweenerAgent*));
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_MoveItems
 
@@ -2139,12 +2139,12 @@ public:
 };
 
 // src: reasoned name (BSTArray range erase that fills the hole with elements from the end)
-void ArrayItem8Array::RemoveRangeUnordered(uint32_t index, uint32_t count)
+void ArrayItem8Array::RemoveRangeUnordered(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t tail = base.size - index - count;
-    uint32_t moved = tail < count ? tail : count;
-    base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(ArrayItem8));
-    base.size -= count;
+    uint32_t tail = base.size - aiIndex - aiHowMany;
+    uint32_t moved = tail < aiHowMany ? tail : aiHowMany;
+    base.MoveItems(allocator.data, aiIndex, base.size - moved, moved, sizeof(ArrayItem8));
+    base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_RemoveFast
 

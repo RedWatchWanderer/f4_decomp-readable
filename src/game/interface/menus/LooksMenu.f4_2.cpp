@@ -90,22 +90,22 @@ inline float ClampWeight(float weight)
 }
 
 // src: PC_PDB_2019 0x140b42670
-void LooksMenu::ComputeWeightPoint(const NiPoint2& point)
+void LooksMenu::ComputeWeightPoint(const NiPoint2& arCurrLoc)
 {
-    BarycentricWeights weights;
-    ComputeEquilateralTriangleWeights(weights, reinterpret_cast<const TrianglePoint&>(point));
-    weights.x = ClampWeight(weights.x);
-    weights.y = ClampWeight(weights.y);
-    weights.z = ClampWeight(weights.z);
-    const float sum = weights.x + weights.y + weights.z;
+    BarycentricWeights weight;
+    ComputeEquilateralTriangleWeights(weight, reinterpret_cast<const TrianglePoint&>(arCurrLoc));
+    weight.x = ClampWeight(weight.x);
+    weight.y = ClampWeight(weight.y);
+    weight.z = ClampWeight(weight.z);
+    const float sum = weight.x + weight.y + weight.z;
     if (sum > 1.0f)
-        weights *= 1.0f / sum;
+        weight *= 1.0f / sum;
 
-    NiPoint2 clampedPoint;
-    BGSChargenUtils::ConvertWeightToTriangleCoord(clampedPoint, weights);
-    Scaleform::GFx::Value args[] = { clampedPoint.x, clampedPoint.y };
+    NiPoint2 currLoc;
+    BGSChargenUtils::ConvertWeightToTriangleCoord(currLoc, weight);
+    Scaleform::GFx::Value args[] = { currLoc.x, currLoc.y };
     menuObject.Invoke("SetWeightPoint", nullptr, args, 2);
-    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetWeight(weights);
+    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetWeight(weight);
 }
 }   // namespace ns_LooksMenu_ComputeWeightPoint
 
@@ -188,10 +188,10 @@ extern float LooksMenu_CursorLocation_y;
 extern const float LooksMenuUtils_CursorRadius;
 
 // src: PC_PDB_2019 0x140b42910
-void LooksMenu::MoveSculptCursor(float x, float y)
+void LooksMenu::MoveSculptCursor(float aX, float aY)
 {
-    LooksMenu_CursorLocation = x;
-    LooksMenu_CursorLocation_y = y;
+    LooksMenu_CursorLocation = aX;
+    LooksMenu_CursorLocation_y = aY;
 
     const float margin = LooksMenuUtils_CursorRadius;
     const float width = static_cast<float>(BSGraphics_gState_uiBackBufferWidth);
@@ -583,12 +583,12 @@ public:
 
 // Allocates and constructs a LooksMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<LooksMenu, &g_pLooksMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<LooksMenu, &g_pLooksMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x218);  // sizeof(LooksMenu)
     if (memory) {
-        return static_cast<LooksMenu*>(memory)->LooksMenu_ctor(message);
+        return static_cast<LooksMenu*>(memory)->LooksMenu_ctor(arMessage);
     }
     return 0;
 }

@@ -161,10 +161,10 @@ void BGSMusicPaletteTrack::DoUpdate()
             } else {
                 selectTrack = true;
             }
-            unsigned int nextIndex = -1;
-            if (selectTrack && BGSMusicUtil::PickRandomTrack(nextIndex, m_tracks[group], m_tracks[group].size > 1,
+            unsigned int uinewIndex = -1;
+            if (selectTrack && BGSMusicUtil::PickRandomTrack(uinewIndex, m_tracks[group], m_tracks[group].size > 1,
                                                             currentIndex)) {
-                currentIndex = nextIndex;
+                currentIndex = uinewIndex;
                 m_tracks[group][currentIndex]->Play();
             }
         }
@@ -389,12 +389,12 @@ public:
     uint64_t uiPauseTime;                      // 080
 };
 
-void BGSMusicPaletteTrack::DoFinish(bool immediate, float fadeTime)
+void BGSMusicPaletteTrack::DoFinish(bool abImmediate, float afFadeTime)
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
         if (unknown060[i] >= 0)
-            unknown018[i][unknown060[i]]->DoFinish(immediate, fadeTime);
+            unknown018[i][unknown060[i]]->DoFinish(abImmediate, afFadeTime);
     }
     trackStatus = 3;
 }
@@ -490,15 +490,15 @@ struct BGSMusicPaletteTrack
     void ForEachPlayingSubTrack(const FinishFunctor* source);
 };
 
-void BGSMusicPaletteTrack::ForEachPlayingSubTrack(const FinishFunctor* source)
+void BGSMusicPaletteTrack::ForEachPlayingSubTrack(const FinishFunctor* arFunc)
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
         uint32_t index = indices[i];
         if ((int32_t)index >= 0)
         {
-            uint8_t flag = source->bImmediate;
-            float value = source->fFadeTime;
+            uint8_t flag = arFunc->bImmediate;
+            float value = arFunc->fFadeTime;
             Entry* entry = &entries[i];
             Element* element = entry->elements[index];
             element->unknown020(flag, value);
@@ -659,7 +659,7 @@ inline MusicTrackForm* ResolveTrack(MusicTrackForm* form, void* fileGroup)
     return form;
 }
 
-void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* context)
+void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* arFunc)
 {
     for (size_t layer = 0; layer < 3; ++layer)
     {
@@ -670,7 +670,7 @@ void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* context)
         {
             if (*entry)
             {
-                MusicTrackForm* form = ResolveTrack(reinterpret_cast<MusicTrackForm*>(*entry), context->fileGroup);
+                MusicTrackForm* form = ResolveTrack(reinterpret_cast<MusicTrackForm*>(*entry), arFunc->fileGroup);
                 *entry = form ? &form->track : 0;
             }
         }
@@ -748,19 +748,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
@@ -769,7 +769,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -777,7 +777,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -827,10 +827,10 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack(const uint32_t& key, const uint64_t& value, bool& flag)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack(const uint32_t& aKey, const uint64_t& aValue, bool& arPreviousValue)
 {
-    uint32_t hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(entries, hash, key, value, flag))
+    uint32_t hash = HashKey(aKey);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSIMusicTrack();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack
@@ -877,12 +877,12 @@ extern const void* const AutoRegisterFactory_vftable_BGSMusicPaletteTrack[];
 MusicTrackFactoryManager* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(MusicTrackCreatorMap* map, const uint32_t& key, MusicPaletteFactory* const* creator);
 
-MusicPaletteFactory* AutoRegisterFactory_ctor_BGSMusicPaletteTrack(MusicPaletteFactory* factory, const uint32_t& key)
+MusicPaletteFactory* AutoRegisterFactory_ctor_BGSMusicPaletteTrack(MusicPaletteFactory* factory, const uint32_t& aIdentifier)
 {
     factory->vtable = AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
     MusicPaletteFactory* creator = factory;
     MusicTrackFactoryManager* manager = BSTSingletonImplicit_QInstance_BSIMusicTrack();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(manager->CreatorMap(), key, &creator);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(manager->CreatorMap(), aIdentifier, &creator);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack
@@ -1103,9 +1103,9 @@ public:
 	virtual void V3();
 };
 
-unsigned int PauseFunctor_operator_call(void*, Arg1* apArg1)
+unsigned int PauseFunctor_operator_call(void*, Arg1* apTrack)
 {
-	apArg1->p0->V3();
+	apTrack->p0->V3();
 	return 1;
 }
 }   // namespace ns_PauseFunctor_operator_call
@@ -1129,9 +1129,9 @@ public:
 	virtual void V2();
 };
 
-unsigned int PlayFunctor_operator_call(void*, Arg1* apArg1)
+unsigned int PlayFunctor_operator_call(void*, Arg1* apTrack)
 {
-	apArg1->p0->V2();
+	apTrack->p0->V2();
 	return 1;
 }
 }   // namespace ns_PlayFunctor_operator_call
@@ -1390,10 +1390,10 @@ struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSIMusicTrackPtrArray::Clear(bool freeMemory)
+void BSIMusicTrackPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1572,15 +1572,15 @@ struct UintIBSTCreatorBSIMusicTrackEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntryKernel::BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(UintIBSTCreatorBSIMusicTrackEntry* entries)
+UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntryKernel::BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(UintIBSTCreatorBSIMusicTrackEntry* apTable)
 {
     UintIBSTCreatorBSIMusicTrackEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1702,9 +1702,9 @@ struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSIMusicTrackPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSIMusicTrackPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSIMusicTrack*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSIMusicTrack*));
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems
 
@@ -1862,9 +1862,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BSIMusicTrack(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSIMusicTrack(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSIMusicTrack
@@ -1965,9 +1965,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -1996,9 +1996,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -2022,12 +2022,12 @@ struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count)
+void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSIMusicTrack*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSIMusicTrack*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -2047,13 +2047,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(ScatterTabl
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2063,7 +2063,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2072,7 +2072,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2097,17 +2097,17 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMus
                           void* result);
 extern void BSTScatterTableBase_Rehash_BSIMusicTrack(Unk1402cd100* self);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(Unk1402cd100* self, uint32_t* value, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(Unk1402cd100* self, uint32_t* aKey, void* aValue)
 {
     uint32_t key;
     uint8_t result;
 
-    BSCRC32_GenerateCRC_2(&key, *value, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t id = key;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->field_d8, id, value, extra, &result)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->field_d8, id, aKey, aValue, &result)) {
         do {
             BSTScatterTableBase_Rehash_BSIMusicTrack(self);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->field_d8, id, value, extra, &result));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->field_d8, id, aKey, aValue, &result));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2

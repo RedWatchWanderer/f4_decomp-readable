@@ -393,11 +393,11 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(const BGSBaseAlias*
     unsigned int uiFormID = 0;
     if (IsRefAlias(apAlias))
     {
-        ObjectRefHandle hRef = apQuest->GetAliasedRef(apAlias->uiAliasID);
-        NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
-        if (spRef)
-            uiFormID = GetFullNameFormIDForRef(*spRef);
+        ObjectRefHandle href = apQuest->GetAliasedRef(apAlias->uiAliasID);
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
+        if (spref)
+            uiFormID = GetFullNameFormIDForRef(*spref);
     }
     else
     {
@@ -440,12 +440,12 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,uint8_t *a1)
+uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,uint8_t *apAlias)
 {
     uint8_t *this_00;
     uint64_t v2;
 
-    if ((a1 != (uint8_t *)0x0) && (bit_8(*(uint32_t *)(a1 + 0x1c)))) {
+    if ((apAlias != (uint8_t *)0x0) && (bit_8(*(uint32_t *)(apAlias + 0x1c)))) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -455,7 +455,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
             v2 = 0;
             *(uint64_t *)(self + 0x10) = (this_00 != (uint8_t *)0x0 ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }
-        ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddAlias((BGSBaseAlias const *)(a1), (TESQuest const *)(*(uint8_t **)self));
+        ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddAlias((BGSBaseAlias const *)(apAlias), (TESQuest const *)(*(uint8_t **)self));
     }
     return 1;
 }
@@ -490,12 +490,12 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint8_t *a1)
+uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint8_t *apGlobal)
 {
     uint8_t *this_00;
     uint64_t v2;
 
-    if (a1 != (uint8_t *)0x0) {
+    if (apGlobal != (uint8_t *)0x0) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -505,7 +505,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
             v2 = 0;
             *(uint64_t *)(self + 0x10) = (this_00 != (uint8_t *)0x0 ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }
-        ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddGlobal((TESGlobal const *)(a1));
+        ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddGlobal((TESGlobal const *)(apGlobal));
     }
     return 1;
 }

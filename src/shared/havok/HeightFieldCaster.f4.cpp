@@ -113,46 +113,46 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
   if (!world || !land)
     return false;
   float baseHeight = land->loadedData ? land->loadedData->minHeight : 0.0f;
-  __declspec(align(16)) NiPoint3A origin;
-  arCell.GetWorldXandY(origin.x, origin.y);
-  origin.z = 0.0f;
-  __declspec(align(16)) NiPoint3A offset;
-  offset.z = NiPoint3_ZERO_z;
+  __declspec(align(16)) NiPoint3A cellPos;
+  arCell.GetWorldXandY(cellPos.x, cellPos.y);
+  cellPos.z = 0.0f;
+  __declspec(align(16)) NiPoint3A rcOffsets;
+  rcOffsets.z = NiPoint3_ZERO_z;
   HeightFieldCaster caster(&arCell, apMaterialProperties, fsphereRadC,
                            2048.0f, 128.0f);
   unsigned index = 0;
   for (unsigned quadrant = 0; quadrant < 4; ++quadrant) {
     const float gridSpacing = _mm_cvtss_f32(_mm_load_ss(&fstepC));
-    offset.y = (((quadrant >> 1) & 1) * 32) * gridSpacing;
+    rcOffsets.y = (((quadrant >> 1) & 1) * 32) * gridSpacing;
     const float startX = ((quadrant & 1) * 32) * gridSpacing;
     for (size_t row = 0; row < 33; ++row) {
-      offset.x = startX;
+      rcOffsets.x = startX;
       for (size_t col = 0; col < 33; ++col) {
-        __declspec(align(16)) NiPoint3A point =
-            _mm_add_ps(_mm_load_ps(&offset.x), _mm_load_ps(&origin.x));
-        NiPointer<TESObjectREFR> picked;
-        unsigned short tag = 0xffff;
-        float height;
-        land->GetLandHeight(point, height);
-        point.z = height + caster.castHeight;
-        bool strayed = true;
-        const bool hit = caster(point, picked, tag, strayed);
-        const PickedReference pickedRef = {picked.m_pObject};
+        __declspec(align(16)) NiPoint3A pos =
+            _mm_add_ps(_mm_load_ps(&rcOffsets.x), _mm_load_ps(&cellPos.x));
+        NiPointer<TESObjectREFR> spref;
+        unsigned short materialData = 0xffff;
+        float flandHeight;
+        land->GetLandHeight(pos, flandHeight);
+        pos.z = flandHeight + caster.castHeight;
+        bool castSucceded = true;
+        const bool hit = caster(pos, spref, materialData, castSucceded);
+        const PickedReference pickedRef = {spref.m_pObject};
         if (hit) {
           if (pickedRef.ref)
-            arDisableM.SetAt(pickedRef.ref, picked);
-          if (height - point.z >= 0.01f)
-            point.z = height;
+            arDisableM.SetAt(pickedRef.ref, spref);
+          if (flandHeight - pos.z >= 0.01f)
+            pos.z = flandHeight;
         } else {
-          point.z = height;
+          pos.z = flandHeight;
         }
-        allStrayed = allStrayed && strayed;
-        apShapeTagBuffer[index] = tag;
-        offset.x += fstepC;
-        apBuffer[index] = point.z - baseHeight;
+        allStrayed = allStrayed && castSucceded;
+        apShapeTagBuffer[index] = materialData;
+        rcOffsets.x += fstepC;
+        apBuffer[index] = pos.z - baseHeight;
         ++index;
       }
-      offset.y += fstepC;
+      rcOffsets.y += fstepC;
     }
   }
   return allStrayed;

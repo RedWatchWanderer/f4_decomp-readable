@@ -237,9 +237,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector(BehaviorThread* apThread)
 {
-    CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector
 
@@ -265,9 +265,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorAvoidThreat_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorAvoidThreat_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update
 
@@ -302,9 +302,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorDodgeThreat_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorDodgeThreat_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update
 
@@ -320,9 +320,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorEvadeThreat_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorEvadeThreat_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update
 
@@ -338,9 +338,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorResetResource_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorResetResource_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update
 
@@ -577,9 +577,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorNode_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is above 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is above 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector(CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector(CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorNode_Validate(thread);
+    return CombatBehaviorNode_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector
 
@@ -611,9 +611,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Validate
 
@@ -643,9 +643,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate
 
@@ -675,9 +675,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate
 

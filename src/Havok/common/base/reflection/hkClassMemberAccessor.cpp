@@ -26,9 +26,9 @@ struct hkVariant
 
 void hkClassMemberAccessor_connect_hkClass(void*, void*, void*, void*);
 
-void* hkClassMemberAccessor_ctor_hkVariant(hkClassMemberAccessor* apArg1, const hkVariant& apArg2, void* apArg3)
+void* hkClassMemberAccessor_ctor_hkVariant(hkClassMemberAccessor* apArg1, const hkVariant& var, void* memberName)
 {
-    hkClassMemberAccessor_connect_hkClass(apArg1, apArg2.m_object, apArg2.m_class, apArg3);
+    hkClassMemberAccessor_connect_hkClass(apArg1, var.m_object, var.m_class, memberName);
     return apArg1;
 }
 }   // namespace ns_hkClassMemberAccessor_ctor_hkVariant
@@ -498,11 +498,11 @@ struct hkClassMember
     uint16_t m_offset;
 };
 
-void hkClassMemberAccessor_connect_hkClassMember(hkClassMemberAccessor* holder, uint64_t base, hkClassMember* owner)
+void hkClassMemberAccessor_connect_hkClassMember(hkClassMemberAccessor* holder, uint64_t obj, hkClassMember* mem)
 {
-    uint64_t offset = owner->m_offset;
-    holder->m_member = owner;
-    holder->m_address = (void*)(base + offset);
+    uint64_t offset = mem->m_offset;
+    holder->m_member = mem;
+    holder->m_address = (void*)(obj + offset);
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClassMember
 
@@ -527,13 +527,13 @@ struct hkClassMember
 
 hkClassMember* hkClass_getMemberByName(void* arg3, void* arg4);
 
-void hkClassMemberAccessor::connect(uint8_t* base, void* klass, void* memberName)
+void hkClassMemberAccessor::connect(uint8_t* obj, void* klass, void* memberName)
 {
     m_address = 0;
     hkClassMember* source = hkClass_getMemberByName(klass, memberName);
     m_member = source;
     if (source != 0)
-        m_address = base + source->m_offset;
+        m_address = obj + source->m_offset;
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClass
 
@@ -548,10 +548,10 @@ struct hkClassAccessor
 };
 
 
-hkClassAccessor* hkClassAccessor_ctor_hkClass(hkClassAccessor* apArg1, void* apArg2, void* apArg3)
+hkClassAccessor* hkClassAccessor_ctor_hkClass(hkClassAccessor* apArg1, void* object, void* klass)
 {
-    apArg1->m_variant_m_object = apArg2;
-    apArg1->m_variant_m_class = apArg3;
+    apArg1->m_variant_m_object = object;
+    apArg1->m_variant_m_class = klass;
     return apArg1;
 }
 }   // namespace ns_hkClassAccessor_ctor_hkClass
@@ -574,10 +574,10 @@ struct hkClassAccessor
 };
 
 
-hkClassAccessor* hkClassAccessor_ctor_hkVariant(hkClassAccessor* apArg1, hkVariant& apArg2)
+hkClassAccessor* hkClassAccessor_ctor_hkVariant(hkClassAccessor* apArg1, hkVariant& v)
 {
-    apArg1->m_variant_m_object = apArg2.m_object;
-    apArg1->m_variant_m_class = apArg2.m_class;
+    apArg1->m_variant_m_object = v.m_object;
+    apArg1->m_variant_m_class = v.m_class;
     return apArg1;
 }
 }   // namespace ns_hkClassAccessor_ctor_hkVariant

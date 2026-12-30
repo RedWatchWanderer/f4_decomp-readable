@@ -103,9 +103,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureFollow_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureFollow_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -124,10 +124,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureFollow_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BGSProcedureFollow_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -293,9 +293,9 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-bool BGSProcedureFollow_ValidateExecState(const BGSProcedureFollow* context, IProcedureTreeExecState* object)
+bool BGSProcedureFollow_ValidateExecState(const BGSProcedureFollow* context, IProcedureTreeExecState* arState)
 {
-    Result* result = object->QType();
+    Result* result = arState->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 }
 }   // namespace ns_BGSProcedureFollow_ValidateExecState
@@ -306,15 +306,15 @@ class BGSProcedureFollow;
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
-extern "C" void BGSProcedureFollow_InitActorLocation(void* self, void* keyPtr, void* out)
+extern "C" void BGSProcedureFollow_InitActorLocation(void* self, void* arContext, void* arVisitor)
 {
-    void* vtable = *reinterpret_cast<void**>(keyPtr);
+    void* vtable = *reinterpret_cast<void**>(arContext);
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x10);
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
     if (result != nullptr) {
         void* obj = reinterpret_cast<uint8_t*>(result) - 8;
         if (obj != nullptr) {
-            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(arVisitor, obj);
         }
     }
 }
@@ -377,13 +377,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x1406da7c0
-void BGSProcedureFollow::InitActorAnimPose(BGSProcessContext& context) const
+void BGSProcedureFollow::InitActorAnimPose(BGSProcessContext& arContext) const
 {
-    const BGSProcessParams& params = context.params;
+    const BGSProcessParams& params = arContext.params;
     const BGSPackageDataBool* useMount = GetParam<BGSPackageDataBool>(params.packageData, kUseMount);
     const bool shouldRide = useMount ? useMount->GetValue() : false;
     if (shouldRide) {
-        Actor& actor = context.params.actor;
+        Actor& actor = arContext.params.actor;
         if (actor.CanUseMount())
             actor.FindHorsetoRideOnLoad();
     }
@@ -472,9 +472,9 @@ struct Record
 };
 
 // src: reasoned - reads the byte value from the record's data object.
-unsigned char GetDataByteValue(const void*, const Record* record)
+unsigned char GetDataByteValue(const void*, const Record* arContext)
 {
-    return record->data->value;
+    return arContext->data->value;
 }
 }   // namespace ns_BGSProcedureFollow_GetWarningToLeave
 
@@ -730,9 +730,9 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-bool BGSProcedureFollowTo_ValidateExecState(const BGSProcedureFollowTo* context, IProcedureTreeExecState* object)
+bool BGSProcedureFollowTo_ValidateExecState(const BGSProcedureFollowTo* context, IProcedureTreeExecState* arState)
 {
-    Result* result = object->QType();
+    Result* result = arState->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 }
 }   // namespace ns_BGSProcedureFollowTo_ValidateExecState
@@ -743,15 +743,15 @@ class BGSProcedureFollowTo;
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
-extern "C" void BGSProcedureFollowTo_InitActorLocation(void* self, void* keyPtr, void* out)
+extern "C" void BGSProcedureFollowTo_InitActorLocation(void* self, void* arContext, void* arVisitor)
 {
-    void* vtable = *reinterpret_cast<void**>(keyPtr);
+    void* vtable = *reinterpret_cast<void**>(arContext);
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x10);
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
     if (result != nullptr) {
         void* obj = reinterpret_cast<uint8_t*>(result) - 8;
         if (obj != nullptr) {
-            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(arVisitor, obj);
         }
     }
 }
@@ -1312,7 +1312,7 @@ void BGSProcedureFollowExecState_ProcessHigh(BGSProcedureFollowExecState*, BGSPr
 float Calendar_GetHour(unsigned __int64);
 void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 
-void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool auiArg2)
+void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRideHorse)
 {
 	Local10 kLocal10;
 	Actor* v0 = apArg1.p0->p0;
@@ -1328,11 +1328,11 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool auiArg
 	{
 	if (((unsigned int)processLevel + 0xfffffffe) <= 1)
 	{
-	BGSProcedureFollowExecState_ProcessLow(this, &apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessLow(this, &apArg1, (unsigned char)((unsigned char)abRideHorse));
 	}
 	return;
 	}
-	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)abRideHorse));
 	if (hTarget == hPlayer_2)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -1341,7 +1341,7 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool auiArg
 	}
 	else
 	{
-	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)abRideHorse));
 	}
 	}
 }
@@ -1448,58 +1448,58 @@ struct BGSProcedureFollowExecState {
   void SaveGame(BGSSaveFormBuffer *out, void *context) const;
 };
 // src: RTTI BGSProcedureFollowExecState, save virtual
-void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *out,
+void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
                                            void *) const {
-  bool hasTarget = target != 0, hasLocation = location != 0,
-       hasDestination = destination != 0;
+  bool bhasEndWhenFollowerAtLocation = target != 0, bhasEndWhenLeaderAtLocation = location != 0,
+       bhasEndWhenLeaderLeavesLocation = destination != 0;
   {
     ReferenceHandle handle = followHandle;
     ObjectReference *ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
     ResolvedReference resolved(ref);
-    BGSSaveGameBuffer_SaveFormID_TESForm(out, resolved.value, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, resolved.value, false);
     resolved.release();
   }
-  out->SaveData(&hasTarget, sizeof(hasTarget));
-  if (hasTarget) {
-    BGSSaveGameBuffer_SaveString(out, BSFixedString_QString(target->methods->type(target)), false);
-    target->methods->save(target, out);
+  apSaveGameBuffer->SaveData(&bhasEndWhenFollowerAtLocation, sizeof(bhasEndWhenFollowerAtLocation));
+  if (bhasEndWhenFollowerAtLocation) {
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(target->methods->type(target)), false);
+    target->methods->save(target, apSaveGameBuffer);
   }
-  out->SaveData(&hasLocation, sizeof(hasLocation));
-  if (hasLocation) {
-    BGSSaveGameBuffer_SaveString(out, BSFixedString_QString(location->methods->type(location)), false);
-    location->methods->save(location, out);
+  apSaveGameBuffer->SaveData(&bhasEndWhenLeaderAtLocation, sizeof(bhasEndWhenLeaderAtLocation));
+  if (bhasEndWhenLeaderAtLocation) {
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(location->methods->type(location)), false);
+    location->methods->save(location, apSaveGameBuffer);
   }
-  out->SaveData(&hasDestination, sizeof(hasDestination));
-  if (hasDestination) {
-    BGSSaveGameBuffer_SaveString(out, BSFixedString_QString(destination->methods->type(destination)),
+  apSaveGameBuffer->SaveData(&bhasEndWhenLeaderLeavesLocation, sizeof(bhasEndWhenLeaderLeavesLocation));
+  if (bhasEndWhenLeaderLeavesLocation) {
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(destination->methods->type(destination)),
                   false);
-    destination->methods->save(destination, out);
+    destination->methods->save(destination, apSaveGameBuffer);
   }
-  out->SaveData(&distance, sizeof(distance));
-  out->SaveData(&speed, sizeof(speed));
-  out->SaveData(&timer, sizeof(timer));
-  PathingStreamSaveGame archive;
-  PathingStreamSaveGame_ctor(&archive, out);
-  PathingRequest *first = path;
-  if (first)
-    _InterlockedIncrement(&first->uiRefCount);
-  archive.methods->writePath(&archive, &first);
-  out->SaveData(&flags[0], sizeof(flags[0]));
-  out->SaveData(&flags[1], sizeof(flags[1]));
-  out->SaveData(&flags[2], sizeof(flags[2]));
-  out->SaveData(&flags[3], sizeof(flags[3]));
-  out->SaveData(&flags[4], sizeof(flags[4]));
+  apSaveGameBuffer->SaveData(&distance, sizeof(distance));
+  apSaveGameBuffer->SaveData(&speed, sizeof(speed));
+  apSaveGameBuffer->SaveData(&timer, sizeof(timer));
+  PathingStreamSaveGame stream;
+  PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
+  PathingRequest *sprequest = path;
+  if (sprequest)
+    _InterlockedIncrement(&sprequest->uiRefCount);
+  stream.methods->writePath(&stream, &sprequest);
+  apSaveGameBuffer->SaveData(&flags[0], sizeof(flags[0]));
+  apSaveGameBuffer->SaveData(&flags[1], sizeof(flags[1]));
+  apSaveGameBuffer->SaveData(&flags[2], sizeof(flags[2]));
+  apSaveGameBuffer->SaveData(&flags[3], sizeof(flags[3]));
+  apSaveGameBuffer->SaveData(&flags[4], sizeof(flags[4]));
   PathingRequest *previous = previousPath;
   if (previous)
     _InterlockedIncrement(&previous->uiRefCount);
-  archive.methods->writePath(&archive, &previous);
+  stream.methods->writePath(&stream, &previous);
   PathingRequest::release(previous);
-  archive.methods->writeLocation(&archive, &savedLocation);
-  out->SaveData(&delay, sizeof(delay));
-  out->SaveData(&flags[5], sizeof(flags[5]));
-  PathingRequest::release(first);
-  PathingStreamSaveGame_dtor(&archive);
+  stream.methods->writeLocation(&stream, &savedLocation);
+  apSaveGameBuffer->SaveData(&delay, sizeof(delay));
+  apSaveGameBuffer->SaveData(&flags[5], sizeof(flags[5]));
+  PathingRequest::release(sprequest);
+  PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_BGSProcedureFollowExecState_SaveGame
 
@@ -2025,17 +2025,17 @@ namespace ns_BGSProcedureFollowExecState_SetTargetNotFollowingPath {
 class BGSProcedureFollowExecState;
 extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(void* self);
 
-extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedureFollowExecState* self, bool value)
+extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedureFollowExecState* self, bool aTargetNotFollowingPath)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint8_t old = p[0x6D];
-    if (old != value && old != 0) {
+    if (old != aTargetNotFollowingPath && old != 0) {
         BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(self);
         *reinterpret_cast<uint32_t*>(p + 0x64) = 0x7F7FFFFF;
-        p[0x6D] = value;
+        p[0x6D] = aTargetNotFollowingPath;
         return;
     }
-    p[0x6D] = value;
+    p[0x6D] = aTargetNotFollowingPath;
 }
 }   // namespace ns_BGSProcedureFollowExecState_SetTargetNotFollowingPath
 
@@ -2129,12 +2129,12 @@ struct BGSProcedureFollowExecState {
     uint8_t unk30[0x18];
 };
 
-extern "C" void BGSProcedureFollowExecState_CheckForPlayerFollowerWarping(BGSProcedureFollowExecState* self, void* a, void* b)
+extern "C" void BGSProcedureFollowExecState_CheckForPlayerFollowerWarping(BGSProcedureFollowExecState* self, void* arActor, void* arTarget)
 {
-    if (b == TESObjectREFR_pPlayerRefr) {
+    if (arTarget == TESObjectREFR_pPlayerRefr) {
         if (CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(&self->unk30[0x18])) {
             CompanionWarpUtil_Initialize(&self->unk30[0x18], uFollowingCompanionFailsBeforeWarpAttempt_uValue_str, fFollowingCompanionFailsAtDistanceRatio_uValue_str, 0x96, 0);
-            if (CompanionWarpUtil_CheckDistancesWarpRequest(&self->unk30[0x18], a, b, 0)) {
+            if (CompanionWarpUtil_CheckDistancesWarpRequest(&self->unk30[0x18], arActor, arTarget, 0)) {
                 void* ptr = self->spRequest;
                 if (ptr != nullptr) {
                     self->spRequest = nullptr;
@@ -2267,9 +2267,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureFollow_lambda_928e0092_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureFollow_lambda_928e0092_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2281,9 +2281,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureFollow_lambda_4de2c0dd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureFollow_lambda_4de2c0dd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2295,9 +2295,9 @@ namespace ns_BGSProcedureFollow_lambda_5b5aa13d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureFollow_lambda_5b5aa13d_operator_call(void*, void** handle)
+bool BGSProcedureFollow_lambda_5b5aa13d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_5b5aa13d_operator_call
@@ -2309,9 +2309,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureFollow_lambda_5b5aa13d_helper_func_cdecl(void* const& item)
+bool BGSProcedureFollow_lambda_5b5aa13d_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_5b5aa13d_helper_func_cdecl
@@ -2323,10 +2323,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureFollow_lambda_aa7cdf15_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureFollow_lambda_aa7cdf15_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2343,10 +2343,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureFollow_lambda_aa7cdf15_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureFollow_lambda_aa7cdf15_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2369,10 +2369,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureFollow_lambda_158cdf1c_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureFollow_lambda_158cdf1c_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_158cdf1c_operator_call
@@ -2402,10 +2402,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureFollow_lambda_c556db2e_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureFollow_lambda_c556db2e_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureFollow_lambda_c556db2e_operator_call
@@ -2598,11 +2598,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFollow;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollow(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollow(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFollow;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollow
@@ -2618,11 +2618,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFollowTo;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollowTo(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollowTo(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFollowTo;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollowTo
@@ -3422,9 +3422,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint64_t* Object::NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt(uint32_t index) const
+uint64_t* Object::NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt(uint32_t uiIndex) const
 {
-    return &items[index];
+    return &items[uiIndex];
 }
 }   // namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt
 
@@ -3548,9 +3548,9 @@ void ActorState_GetMoveMode(void)
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes {
 extern const BGSProcedureParamInfo kProcedureFollowParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowParamTypes_2[index].type;
+    return kProcedureFollowParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes
 
@@ -3558,9 +3558,9 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes(const void
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes {
 extern const BGSProcedureParamInfo kProcedureFollowToParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowToParamTypes_2[index].type;
+    return kProcedureFollowToParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes
 
@@ -3624,9 +3624,9 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes(cons
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes {
 extern const BGSProcedureParamInfo kProcedureFollowToParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowToParamTypes_2[index].name;
+    return kProcedureFollowToParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes
 
@@ -3637,9 +3637,9 @@ extern const BGSProcedureParamInfo kProcedureFollowParamTypes_0_pTypeCheck[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamType_kProcedureFollowParamTypes(const void* object, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamType_kProcedureFollowParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureFollowParamTypes_0_pTypeCheck[index].name;
+    return kProcedureFollowParamTypes_0_pTypeCheck[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFollowParamTypes
 
@@ -3677,9 +3677,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFollowParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureFollowParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes
 
@@ -3707,9 +3707,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFollowToParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureFollowToParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes
 

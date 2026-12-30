@@ -48,11 +48,11 @@ extern "C" void finishLoadedObjecthkbEventProperty()
 // @f4 0x1419cbf40
 // src: PC_PDB_2019 0x1419cbf40
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 
 // @f4 0x142ae6070

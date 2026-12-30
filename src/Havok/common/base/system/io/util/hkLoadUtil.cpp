@@ -96,11 +96,11 @@ struct hkLoadUtil
 };
 
 // src: PC_PDB_2019 0x141a822e0
-void* hkLoadUtil_ctor_hkIstream(hkLoadUtil* self, void* source)
+void* hkLoadUtil_ctor_hkIstream(hkLoadUtil* self, void* is)
 {
     hkLoadUtil* result = self;
     result->m_fileName = 0;
-    Obj* value = *(Obj**)((char*)source + 0x10);
+    Obj* value = *(Obj**)((char*)is + 0x10);
     if (value && value->m_state != 0)
     {
         long* counter = (long*)&value->m_low;
@@ -198,11 +198,11 @@ inline void hkCharArray::PushBack(const char& arValue) {
     ++iSize;
 }
 
-bool hkLoadUtil_toString(hkLoadUtil* apLoader, hkStringBuf& arBuf) {
-    hkStringBuf_getArray(&arBuf).iSize--;
-    bool bOk = hkLoadUtil_toArray_hkContainerTempAllocator(apLoader, &hkStringBuf_getArray(&arBuf));
+bool hkLoadUtil_toString(hkLoadUtil* apLoader, hkStringBuf& buf) {
+    hkStringBuf_getArray(&buf).iSize--;
+    bool bOk = hkLoadUtil_toArray_hkContainerTempAllocator(apLoader, &hkStringBuf_getArray(&buf));
     char cNull = 0;
-    hkStringBuf_getArray(&arBuf).PushBack(cNull);
+    hkStringBuf_getArray(&buf).PushBack(cNull);
     return bOk;
 }
 }   // namespace ns_hkLoadUtil_toString_hkStringBuf

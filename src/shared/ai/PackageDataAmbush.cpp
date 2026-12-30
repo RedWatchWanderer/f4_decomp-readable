@@ -51,9 +51,9 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object3* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apArg2)
+void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
 {
-    Object3* result = (Object3*)(RTDynamicCast(apArg2, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
+    Object3* result = (Object3*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
     void* value9 = 0;
     if (result != 0)
     {
@@ -109,9 +109,9 @@ public:
     AmbushPackageData008* pAmbushLocation;   // 08
 };
 
-bool TESAmbushPackageData::Compare(TESPackageData* other)
+bool TESAmbushPackageData::Compare(TESPackageData* apCompare)
 {
-    TESAmbushPackageData* ambush = dynamic_cast<TESAmbushPackageData*>(other);
+    TESAmbushPackageData* ambush = dynamic_cast<TESAmbushPackageData*>(apCompare);
     if (!ambush)
         return true;
     if (pAmbushLocation)
@@ -217,12 +217,12 @@ struct TESAmbushPackageData
 };
 
 // src: reasoned name — creates the element when the source byte is set.
-void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer* source)
+void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint8_t value = 0;
-    BGSLoadGameBuffer_LoadDataEndian(source, &value, 1, 1);
+    uint8_t bhasLocation = 0;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
 
-    if (value == 0)
+    if (bhasLocation == 0)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -233,7 +233,7 @@ void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer
         object = PackageLocation_ctor(object);
 
     self->pAmbushLocation = object;
-    PackageLocation_LoadGame(object, source);
+    PackageLocation_LoadGame(object, apLoadGameBuffer);
 }
 }   // namespace ns_TESAmbushPackageData_LoadGame
 

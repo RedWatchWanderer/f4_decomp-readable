@@ -111,14 +111,14 @@ public:
 
 unsigned char NiParticlesData_RegisterStreamables();
 
-unsigned char NiParticleMeshesData_RegisterStreamables(NiParticleMeshesData* apThis, unsigned __int64 auiArg1)
+unsigned char NiParticleMeshesData_RegisterStreamables(NiParticleMeshesData* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiParticlesData_RegisterStreamables();
 	if (!(unsigned char)registerStreamables)
 	{
 	return (unsigned char)registerStreamables;
 	}
-	apThis->m_spParticleMeshes->RegisterStreamables(auiArg1);
+	apThis->m_spParticleMeshes->RegisterStreamables(kStream);
 	return 1;
 }
 }   // namespace ns_NiParticleMeshesData_RegisterStreamables
@@ -149,10 +149,10 @@ struct NiParticleMeshesData {
 
 extern void NiParticlesData_SaveBinary(NiParticleMeshesData* particles, NiStream* stream);
 
-void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream& stream)
+void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream& kStream)
 {
-    NiParticlesData_SaveBinary(particles, &stream);
-    stream.WriteMeshesData(particles->m_spParticleMeshes);
+    NiParticlesData_SaveBinary(particles, &kStream);
+    kStream.WriteMeshesData(particles->m_spParticleMeshes);
 }
 }   // namespace ns_NiParticleMeshesData_SaveBinary
 
@@ -184,12 +184,12 @@ struct NiParticleMeshesData
 
 bool NiParticlesData_IsEqual(const NiParticleMeshesData* object, const NiParticleMeshesData* other);
 
-bool NiParticleMeshesData_IsEqual(NiParticleMeshesData* object, const NiParticleMeshesData* other)
+bool NiParticleMeshesData_IsEqual(NiParticleMeshesData* object, const NiParticleMeshesData* pkObject)
 {
-    if (!NiParticlesData_IsEqual(object, other))
+    if (!NiParticlesData_IsEqual(object, pkObject))
         return false;
 
-    return object->mesh->vtable->IsEqual(object->mesh, other->mesh) != 0;
+    return object->mesh->vtable->IsEqual(object->mesh, pkObject->mesh) != 0;
 }
 }   // namespace ns_NiParticleMeshesData_IsEqual
 
@@ -435,13 +435,13 @@ struct NiParticleMeshesData {
     NiNode* m_spParticleMeshes;
 };
 
-void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint16_t first)
+void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint16_t usActive)
 {
-    for (uint16_t index = first; index < data->m_usActive; ++index)
+    for (uint16_t index = usActive; index < data->m_usActive; ++index)
         data->m_spParticleMeshes->RemoveMesh(index);
 
     const uint16_t capacity = data->m_usVertices;
-    data->m_usActive = first <= capacity ? first : capacity;
+    data->m_usActive = usActive <= capacity ? usActive : capacity;
 }
 }   // namespace ns_NiParticleMeshesData_SetActiveVertexCount
 

@@ -33,9 +33,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectGeometryDecal_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSTempEffectGeometryDecal_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -54,10 +54,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BSTempEffectGeometryDecal_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BSTempEffectGeometryDecal_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -674,14 +674,14 @@ static inline bool hasDepth(__m128 flags, __m128 mask) {
 }
 
 // Test the three vertices against the planar bounds and depth threshold.
-bool ShouldAddTriangle(VectorRef a, VectorRef b, VectorRef c) {
+bool ShouldAddTriangle(VectorRef arV0, VectorRef arV1, VectorRef arV2) {
     const Vector bothX = flagBits(3);
     const Vector bothY = flagBits(12);
     Vector one = xmm_3f8000003f8000003f8000003f800000;
     Vector zero = _mm_setzero_ps();
-    Vector x = packAxis(laneX(a), laneX(b), laneX(c));
-    Vector y = packAxis(laneY(a), laneY(b), laneY(c));
-    Vector z = packAxis(laneZ(a), laneZ(b), laneZ(c));
+    Vector x = packAxis(laneX(arV0), laneX(arV1), laneX(arV2));
+    Vector y = packAxis(laneY(arV0), laneY(arV1), laneY(arV2));
+    Vector z = packAxis(laneZ(arV0), laneZ(arV1), laneZ(arV2));
     Vector left = _mm_cmplt_ps(x, zero);
     Vector bottom = _mm_cmplt_ps(y, zero);
     Vector right = _mm_cmpgt_ps(x, one);
@@ -747,9 +747,9 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float value);
 // src: PC_PDB_2019 0x1407332b0
 
 // src: PC_PDB_2019 0x1407332b0
-void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, uint16_t index)
+void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, uint16_t aOldIndex)
 {
-    size_t byteOffset = (size_t)index * 2;
+    size_t byteOffset = (size_t)aOldIndex * 2;
     uint16_t mapped = *(uint16_t*)((uint8_t*)state->sourceTable->entries + byteOffset);
     if (mapped != 0xffff)
     {
@@ -760,7 +760,7 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
 
     memcpy_s(state->destBuffer->data + (*state->nextIndex) * (*state->recordSize),
              *state->recordSize,
-             state->srcBuffer->data + (*state->elementSize) * index,
+             state->srcBuffer->data + (*state->elementSize) * aOldIndex,
              *state->recordSize);
 
     uint8_t* output = state->destBuffer->data + *state->extraOffset + (*state->nextIndex) * (*state->recordSize);
@@ -769,7 +769,7 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
 
     if (mode > 3)
     {
-        const __m128* first = (const __m128*)(state->recordRef->records + (size_t)index * 16);
+        const __m128* first = (const __m128*)(state->recordRef->records + (size_t)aOldIndex * 16);
         *(uint16_t*)output = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(*first));
         uint16_t result = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(
             _mm_load_ss((const float*)((const uint8_t*)first + 4))));
@@ -778,7 +778,7 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
     else
     {
         const uint64_t* recs = (const uint64_t*)state->recordRef->records;
-        __m128 values = *(__m128*)(recs + (size_t)index * 2);
+        __m128 values = *(__m128*)(recs + (size_t)aOldIndex * 2);
         values = _mm_mul_ps(values, subTexMul);
         switch (mode)
         {
@@ -906,9 +906,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -920,9 +920,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectGeometryDecal_lambda_9af16878_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BSTempEffectGeometryDecal_lambda_9af16878_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -935,10 +935,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTempEffectGeometryDecal_lambda_34b05dac_operator_call(void* context, ManagedObject* const& object)
+bool BSTempEffectGeometryDecal_lambda_34b05dac_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -955,10 +955,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTempEffectGeometryDecal_lambda_34b05dac_helper_func_cdecl(ManagedObject* const& object)
+bool BSTempEffectGeometryDecal_lambda_34b05dac_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -974,9 +974,9 @@ namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BSTempEffectGeometryDecal_lambda_b932c568_operator_call(void*, void** handle)
+bool BSTempEffectGeometryDecal_lambda_b932c568_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_operator_call
@@ -1001,10 +1001,10 @@ namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object);
 
 // Looks up an object and returns it as a BSTriShape when it is one.
-bool BSLoadGameAVObject_BSTriShape(void* source, BSTriShape** shape)
+bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** shape)
 {
     NiAVObject* object = 0;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(source, &object);
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
     *shape = dynamic_cast<BSTriShape*>(object);
     return result;
 }
@@ -1049,10 +1049,10 @@ bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(BGSLoadGameBuffer* buffer, 
 
 // src: PDB 1.10.155 (function template name)
 template <class T>
-bool BSLoadGameAVObject(BGSLoadGameBuffer* buffer, NiPointer<T>& object, bool ignoreDecal, bool ignoreSkinnedDecal)
+bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiPointer<T>& object, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
 {
     NiAVObject* loaded = 0;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(buffer, loaded, ignoreDecal, ignoreSkinnedDecal);
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, loaded, aIgnoreDecal, aIgnoreSkinnedDecal);
     object = dynamic_cast<T*>(loaded);
     return result;
 }
@@ -1068,10 +1068,10 @@ extern "C" void* NiAVObject_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* typeSrc, void* typeDst, void* typeNiNode, int flags);
 extern "C" bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* self, void** out);
 
-extern "C" bool BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal(void* self, void** out)
+extern "C" bool BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal(void* apLoadGameBuffer, void** out)
 {
     void* obj = nullptr;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(self, &obj);
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &obj);
     void* casted = RTDynamicCast(obj, nullptr, &NiAVObject_RTTI_Type_Descriptor, &NiNode_RTTI_Type_Descriptor, 0);
     *out = casted;
     return result;
@@ -1117,10 +1117,10 @@ struct ModelSource;
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object);
 
 // Loads the source's 3D and keeps it when it is a node; returns whether loading worked.
-bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* source, NiPointer<NiNode>* node)
+bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* node)
 {
     NiAVObject* object = 0;
-    bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(source, &object);
+    bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
     *node = dynamic_cast<NiNode*>(object);
     return loaded;
 }
@@ -1140,11 +1140,11 @@ struct Holder
     void* block;
 };
 
-Holder* BSTEAutoScrapPtr_unsigned_char_ctor(Holder* self, uint32_t size)
+Holder* BSTEAutoScrapPtr_unsigned_char_ctor(Holder* self, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->block = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 0x10);
+    self->block = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), auiCount, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_ctor
@@ -1192,11 +1192,11 @@ struct Holder
     void* block;
 };
 
-Holder* BSTEAutoScrapPtr_unsigned_int_ctor(Holder* self, uint32_t count)
+Holder* BSTEAutoScrapPtr_unsigned_int_ctor(Holder* self, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count << 2, 0x10);
+    self->block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 2, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor
@@ -1216,11 +1216,11 @@ struct Holder
     void* block;
 };
 
-Holder* BSTEAutoScrapPtr_m128_ctor(Holder* self, uint32_t count)
+Holder* BSTEAutoScrapPtr_m128_ctor(Holder* self, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count << 4, 0x10);
+    self->block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 4, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_m128_ctor
@@ -1554,12 +1554,12 @@ struct Vec { float x, y, z, w; };
 
 extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
 
-void DirectX_PackedVector_XMStoreHalf2(uint16_t* out, Vec* v)
+void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 {
-    __m128 v0 = _mm_load_ps(&v->x);
-    out[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
-    __m128 v1 = _mm_load_ss(&v->y);
-    out[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
+    __m128 v0 = _mm_load_ps(&V->x);
+    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
+    __m128 v1 = _mm_load_ss(&V->y);
+    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 

@@ -21,10 +21,10 @@ struct LocalHkpVehicleFrictionDescription
     void** vtable;
 };
 
-void finishLoadedObjecthkpVehicleFrictionDescription(LocalHkpVehicleFrictionDescription* object)
+void finishLoadedObjecthkpVehicleFrictionDescription(LocalHkpVehicleFrictionDescription* p)
 {
-    if (object)
-        object->vtable = hkpVehicleFrictionDescription_vftable;
+    if (p)
+        p->vtable = hkpVehicleFrictionDescription_vftable;
 }
 }   // namespace ns_finishLoadedObjecthkpVehicleFrictionDescription
 

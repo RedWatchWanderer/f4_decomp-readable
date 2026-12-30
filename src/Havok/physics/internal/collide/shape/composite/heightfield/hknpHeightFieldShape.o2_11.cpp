@@ -181,7 +181,7 @@ struct QuadTreeWalker {
     } m_collector;
 };
 
-QuadTreeWalkerStackElement* QuadTreeWalker_0_1_getNextLeafAabb(QuadTreeWalker& walker, const hkAabb& query, hkAabb* nmpInOut) {
+QuadTreeWalkerStackElement* QuadTreeWalker_0_1_getNextLeafAabb(QuadTreeWalker& walker, const hkAabb& queryAabb, hkAabb* nmp) {
     while (walker.m_stackSize) {
         const QuadTreeWalkerStackElement& node = (walker.m_stack + walker.m_stackSize)[-1];
         if (!node.m_level) {
@@ -205,7 +205,7 @@ QuadTreeWalkerStackElement* QuadTreeWalker_0_1_getNextLeafAabb(QuadTreeWalker& w
             const QuadTreeWalkerStackElement& parent = (walker.m_stack + walker.m_stackSize)[-1];
             hknpHeightFieldShapeUtils::descendQuadTreeWithAabb<1>(
                 walker.m_stack, walker.m_stackSize, walker.m_stack[walker.m_stackSize - 1].m_aabb, minY, maxY,
-                parent.m_x, parent.m_z, parent.m_level - 1, query, nmpInOut);
+                parent.m_x, parent.m_z, parent.m_level - 1, queryAabb, nmp);
         }
     }
     return 0;

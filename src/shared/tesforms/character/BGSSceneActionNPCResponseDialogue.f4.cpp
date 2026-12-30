@@ -267,7 +267,7 @@ public:
 };
 
 // src: exact symbol and dialogue action vtable
-void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
+void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
     const bool skipStart = SkipsStart();
     state.running = true;
     if (skipStart)
@@ -275,9 +275,9 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
 
     MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
     MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
-    TESQuest* quest = scene->owningQuest;
-    const SmartPtr speaker = quest->GetAliasedRef(actorID).ResolveReference();
-    if (TESObjectREFR* speakerRef = speaker.ptr) {
+    TESQuest* quest = apParentScene->owningQuest;
+    const SmartPtr spref = quest->GetAliasedRef(actorID).ResolveReference();
+    if (TESObjectREFR* speakerRef = spref.ptr) {
         ResolvedReference speakerLease(*speakerRef);
         Actor* actor = speakerRef->AsActor();
         if (!speakerRef->IsDead(true) && !speakerRef->IsDisabled() && !speakerRef->IsDeleted()) {
@@ -286,20 +286,20 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                     AIProcess* process = actor->currentProcess;
                     if (!actor->IsDead(true) && !actor->IsDisabled() && !actor->IsDeleted() &&
                         actor->currentProcess && actor != TESObjectREFR_pPlayerRefr) {
-                        Actor* menuSpeaker = nullptr;
-                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetSpeakerAsActor(menuSpeaker);
+                        Actor* pact = nullptr;
+                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetSpeakerAsActor(pact);
                         const bool dialogueScene =
-                            scene->parentScene ? BGSScene_QPlayerDialogueScene(scene->parentScene) : scene->HasPlayerDialogueFlag();
-                        if (dialogueScene && !scene->SuppressesPlayerDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue) {
+                            apParentScene->parentScene ? BGSScene_QPlayerDialogueScene(apParentScene->parentScene) : apParentScene->HasPlayerDialogueFlag();
+                        if (dialogueScene && !apParentScene->SuppressesPlayerDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue) {
                             actor->SetDialoguewithPlayer(true, false, nullptr);
                         }
-                        if (UpdatesSpeaker() && menuSpeaker != actor) {
+                        if (UpdatesSpeaker() && pact != actor) {
                             if (actor->currentProcess)
                                 actor->currentProcess->SetTalkingtoPC(true);
                             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(speakerRef);
                         }
                     } else {
-                        EndAction(scene);
+                        EndAction(apParentScene);
                     }
 
                     if (soundOutput)
@@ -308,10 +308,10 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                         process->SetScriptHeadTrackTarget(actor, pPlayer_2);
                         actor->dialogueHeadTrackTarget = hPlayer_2;
                         if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue &&
-                            (scene->parentScene ? BGSScene_QPlayerDialogueScene(scene->parentScene) : scene->HasPlayerDialogueFlag()))
+                            (apParentScene->parentScene ? BGSScene_QPlayerDialogueScene(apParentScene->parentScene) : apParentScene->HasPlayerDialogueFlag()))
                             actor->SetDialoguewithPlayer(true, false, nullptr);
-                        if (!ShouldFaceTarget(scene))
-                            scene->dialogueReady = true;
+                        if (!ShouldFaceTarget(apParentScene))
+                            apParentScene->dialogueReady = true;
                     } else {
                         if (headTrackAliases.base.size) {
                             headTrackIndex = BSRandom::Int(0, headTrackAliases.base.size);
@@ -324,42 +324,42 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                                     if (targetActor)
                                         actor->dialogueHeadTrackTarget = targetActor->GetHandle();
                                     headTrackTime = CombatFormulas::GetRandomBetween(2.0f, 10.0f);
-                                    if (!ShouldFaceTarget(scene))
-                                        scene->dialogueReady = true;
+                                    if (!ShouldFaceTarget(apParentScene))
+                                        apParentScene->dialogueReady = true;
                                 }
-                                speakerLease.Restore(speaker);
+                                speakerLease.Restore(spref);
                             } else {
                                 process->ClearScriptHeadTrackTarget(actor);
-                                if (!ShouldFaceTarget(scene))
-                                    scene->dialogueReady = false;
+                                if (!ShouldFaceTarget(apParentScene))
+                                    apParentScene->dialogueReady = false;
                             }
                         } else {
                             process->ClearScriptHeadTrackTarget(actor);
-                            if (!ShouldFaceTarget(scene))
-                                scene->dialogueReady = false;
+                            if (!ShouldFaceTarget(apParentScene))
+                                apParentScene->dialogueReady = false;
                         }
                     }
                 } else {
-                    EndAction(scene);
+                    EndAction(apParentScene);
                 }
             } else {
                 MenuTopicManager* manager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
                 if (!manager->inDialogue &&
-                    (scene->parentScene ? BGSScene_QPlayerDialogueScene(scene->parentScene) : scene->HasPlayerDialogueFlag()))
+                    (apParentScene->parentScene ? BGSScene_QPlayerDialogueScene(apParentScene->parentScene) : apParentScene->HasPlayerDialogueFlag()))
                     manager->Initialize(speakerRef, true, nullptr, false);
-                currentTopic = GetCurrentTopic(scene);
+                currentTopic = GetCurrentTopic(apParentScene);
                 if (currentTopic)
                     speakerRef->Speak(currentTopic, soundOutput);
                 if (!GetSayToTopicInfoExtraData(speakerRef->extraList))
-                    EndAction(scene);
+                    EndAction(apParentScene);
                 if (UpdatesSpeaker())
                     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(speakerRef);
             }
         } else {
-            EndAction(scene);
+            EndAction(apParentScene);
         }
     } else {
-        EndAction(scene);
+        EndAction(apParentScene);
     }
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_StartAction

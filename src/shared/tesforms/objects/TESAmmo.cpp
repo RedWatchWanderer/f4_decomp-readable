@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESAmmo_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESAmmo_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_TESAmmo_lambda_3763db3e_ctor
@@ -71,10 +71,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESAmmo_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
+PairB220* TESAmmo_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _Bres;
+    self->second = _This;
     return self;
 }
 }   // namespace ns_TESAmmo_lambda_b4f61d57_ctor
@@ -375,13 +375,13 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool TESAmmo::TESAmmo_Load(TESFile* file)
+bool TESAmmo::TESAmmo_Load(TESFile* apFile)
 {
-    if(TESFile_GetTESForm(file)!=44) return false;
-    TESForm_LoadForm(this, file);
+    if(TESFile_GetTESForm(apFile)!=44) return false;
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
 
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
 
 
     typedef void (*ReadComponent)(TESAmmo*, TESFile*);
@@ -390,101 +390,101 @@ bool TESAmmo::TESAmmo_Load(TESFile* file)
     while (chunk) {
         switch (chunk) {
         case kVMAD:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case kDESC:
-            TESDescription_LoadDescriptionData(static_cast<DescriptionComponent*>(this), file);
+            TESDescription_LoadDescriptionData(static_cast<DescriptionComponent*>(this), apFile);
             break;
         case kMODC: {
-            float colorRemap = 0.0f;
-            TESFile_GetChunkData_uint(file, &colorRemap, sizeof(colorRemap));
-            static_cast<ModelComponent*>(this)->colorRemapScale = colorRemap;
+            float fval = 0.0f;
+            TESFile_GetChunkData_uint(apFile, &fval, sizeof(fval));
+            static_cast<ModelComponent*>(this)->colorRemapScale = fval;
             break;
         }
         case kMODD:
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(this, file);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case kOBND:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, apFile);
             break;
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
             ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, apFile->chunkSize, 8);
             char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->chunkSize);
+            TESFile_GetChunkData_uint(apFile, name, apFile->chunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&text);
             context.Leave();
             break;
         }
         case kFULL:
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case kOBTE:
         case kOBLT:
         case kOBML: {
             void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
             if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, file);
+                BGSMod_Template_Items_Load(objectTemplate, apFile);
             break;
         }
         case kMODS: {
             uint32_t materialSwapID = 0;
-            TESFile_GetChunkData_uint(file, &materialSwapID, sizeof(materialSwapID));
+            TESFile_GetChunkData_uint(apFile, &materialSwapID, sizeof(materialSwapID));
             static_cast<ModelComponent*>(this)->colorRemapIndex = materialSwapID;
             break;
         }
         case kSTCP:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case kPTRN:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, apFile);
             break;
 
         case kDATA:
-            if(file->m_currentform_sFormVersion<62) TESForm_LoadData(this,file,&ammo,24);
-            else TESForm_LoadData(this,file,0,0);
+            if(apFile->m_currentform_sFormVersion<62) TESForm_LoadData(this,apFile,&ammo,24);
+            else TESForm_LoadData(this,apFile,0,0);
             break;
         case kNAM2:
-            if(file->chunkSize) TESModel_LoadModelChildDataChunk(&casing,file);
+            if(apFile->chunkSize) TESModel_LoadModelChildDataChunk(&casing,apFile);
             break;
         case kNAM1:
-            if(file->chunkSize) {
+            if(apFile->chunkSize) {
                 ScratchChunk buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,file->chunkSize,8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,apFile->chunkSize,8);
                 void* text=buffer.data;
-                TESFile_GetChunkData_char(file,text);
+                TESFile_GetChunkData_char(apFile,text);
                 typedef void (*SetPath)(ModelComponent*,void*);
                 reinterpret_cast<SetPath>(casing.dispatch[8])(&casing,text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
             }
             break;
         case kDAMC: case kDSTD: case kDEST:
-            BGSDestructibleObjectForm_LoadChunk(this,file); break;
-        case kICON: TESTexture_LoadTextureChunk(this,file); break;
-        case kMICO: BGSMessageIcon_LoadMessageIcon(this,file); break;
-        case kKSIZ: BGSKeywordForm_Load(keywordData,file); break;
-        case kYNAM: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); pickup=id; break; }
-        case kZNAM: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); drop=id; break; }
-        case kONAM: BGSLocalizedString_LoadChunk(&ShortDesc,file); break;
+            BGSDestructibleObjectForm_LoadChunk(this,apFile); break;
+        case kICON: TESTexture_LoadTextureChunk(this,apFile); break;
+        case kMICO: BGSMessageIcon_LoadMessageIcon(this,apFile); break;
+        case kKSIZ: BGSKeywordForm_Load(keywordData,apFile); break;
+        case kYNAM: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); pickup=id; break; }
+        case kZNAM: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); drop=id; break; }
+        case kONAM: BGSLocalizedString_LoadChunk(&ShortDesc,apFile); break;
         case kDNAM: {
-            AmmoRecord record; record.projectile=0; record.flags=0; record.damage=0.f; record.health=0;
-            TESFile_GetChunkData_uint(file,&record,sizeof(record));
-            ammo.flags=record.flags;
-            ammo.damage=record.damage;
-            ammo.health=record.health;
-            ammo.projectile=record.projectile;
+            AmmoRecord saveData; saveData.projectile=0; saveData.flags=0; saveData.damage=0.f; saveData.health=0;
+            TESFile_GetChunkData_uint(apFile,&saveData,sizeof(saveData));
+            ammo.flags=saveData.flags;
+            ammo.damage=saveData.damage;
+            ammo.health=saveData.health;
+            ammo.projectile=saveData.projectile;
             break;
         }
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
 
     return true;
@@ -1074,10 +1074,10 @@ public:
     void SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void TESAmmo::SaveGame(BGSSaveFormBuffer* buffer)
+void TESAmmo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    TESForm::SaveGame(buffer);
-    TESValueForm::SaveGame(buffer);
+    TESForm::SaveGame(apSaveGameBuffer);
+    TESValueForm::SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_TESAmmo_SaveGame
 
@@ -1098,10 +1098,10 @@ void TESForm_LoadGame(TESAmmo* owner, Arg* arg);
 void TESValueForm_LoadGame(TESValueForm* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void TESAmmo::TESAmmo_LoadGame(Arg* arg)
+void TESAmmo::TESAmmo_LoadGame(Arg* apLoadGameBuffer)
 {
-    TESForm_LoadGame(this, arg);
-    TESValueForm_LoadGame(&member, arg);
+    TESForm_LoadGame(this, apLoadGameBuffer);
+    TESValueForm_LoadGame(&member, apLoadGameBuffer);
 }
 }   // namespace ns_TESAmmo_LoadGame
 
@@ -1126,7 +1126,7 @@ struct TESObjectREFR {
     ExtraDataList* spExtraList;
 };
 
-extern "C" void TESAmmo_HandleRemoveItemFromContainer(TESAmmo* self, TESObjectREFR* arg)
+extern "C" void TESAmmo_HandleRemoveItemFromContainer(TESAmmo* self, TESObjectREFR* apOwnerRef)
 {
     void* p = self->data_pProjectile;
     if (p != nullptr) {
@@ -1136,7 +1136,7 @@ extern "C" void TESAmmo_HandleRemoveItemFromContainer(TESAmmo* self, TESObjectRE
             ecx >>= 6;
             uint8_t cl = static_cast<uint8_t>(ecx);
             if ((cl & 1) != 0) {
-                ExtraDataList_RemoveExtra_uchar(arg->spExtraList, 0x98);
+                ExtraDataList_RemoveExtra_uchar(apOwnerRef->spExtraList, 0x98);
             }
         }
     }
@@ -1259,10 +1259,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESAmmo_lambda_1bb8b0d9_operator_call(const uint32_t& key, void* const& item)
+bool TESAmmo_lambda_1bb8b0d9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1275,10 +1275,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESAmmo_lambda_08d59b5d_operator_call(const uint32_t& key, void* const& item)
+bool TESAmmo_lambda_08d59b5d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1291,10 +1291,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESAmmo_lambda_85fcba63_operator_call(void* context, ManagedObject* const& object)
+bool TESAmmo_lambda_85fcba63_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1327,9 +1327,9 @@ namespace ns_TESAmmo_lambda_15b03ed2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESAmmo_lambda_15b03ed2_operator_call(void*, void* entry)
+bool TESAmmo_lambda_15b03ed2_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESAmmo_lambda_15b03ed2_operator_call
@@ -1340,9 +1340,9 @@ namespace ns_TESAmmo_lambda_15b03ed2_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESAmmo_lambda_15b03ed2_helper_func_cdecl(void** handle)
+bool TESAmmo_lambda_15b03ed2_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESAmmo_lambda_15b03ed2_helper_func_cdecl
@@ -1484,14 +1484,14 @@ public:
 };
 
 // Adds the event's value to the values of its key, adding an entry for a new key.
-uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* event)
+uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* apColObj)
 {
-    void* key = event->key;
+    void* key = apColObj->key;
     if (key) {
         uint32_t index = 0xffffffff;
         uint32_t i = 0;
-        for (Unknown_Entry entry : *entries) {
-            if (entry.key == key) {
+        for (Unknown_Entry data : *entries) {
+            if (data.key == key) {
                 index = i;
                 break;
             }
@@ -1505,8 +1505,8 @@ uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* eve
             }
             entries->Data()[index].key = key;
         }
-        Unknown_Entry& entry = entries->Data()[index];
-        entry.values.Push(event->value);
+        Unknown_Entry& data = entries->Data()[index];
+        data.values.Push(apColObj->value);
     }
     return 0;
 }
@@ -1581,10 +1581,10 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
     __int64 v1012;
     __int64 v1013;
     __int64 v1018;
-    __declspec(align(8)) __int64 v_lh2;
+    __declspec(align(8)) __int64 pnewSystem;
 
     __int64 v1028;
-    __declspec(align(8)) int v_lh1;
+    __declspec(align(8)) int uicurrentBodyIdx;
     __int64 v1029;
     __int64 v1030;
 
@@ -1624,7 +1624,7 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
     v1012 = (__int64)(*(__int64*)((char*)(v1010)));
     v1013 = (__int64)((__int64)(arData) + (__int64)8);
     v1018 = (__int64)((vc0*)(v1010))->s40((__int64)(v1013));
-    v_lh2 = (__int64)(v1018);
+    pnewSystem = (__int64)(v1018);
     __int64 v1071;
     __int64 v1036;
 
@@ -1637,15 +1637,15 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
         v1027 = (__int64)(*(__int64*)((char*)(v1009)));
         *(unsigned char*)((char*)(v1027)) = (bool)((unsigned char)1);
         v1028 = (__int64)(*(__int64*)((char*)(v1009) + 8));
-        v_lh1 = (unsigned int)((int)0);
+        uicurrentBodyIdx = (unsigned int)((int)0);
         v1029 = (__int64)(v1028 + (__int64)8);
         if (v1028 != v1029) {
             do {
                 v1030 = (__int64)(*(__int64*)((char*)(v1028)));
-                v1031 = (__int64)((__int64)&v_lh1);
+                v1031 = (__int64)((__int64)&uicurrentBodyIdx);
                 v1032 = (unsigned int)((unsigned int)0);
                 *(__int64*)((char*)((__int64)&lframe) + 8u) = (__int64)(v1031);
-                v1033 = (__int64)((__int64)&v_lh2);
+                v1033 = (__int64)((__int64)&pnewSystem);
                 *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
                 *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1033);
                 if (v1030 != (__int64)0) {
@@ -1803,9 +1803,9 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void* bhkNPCollisionObject_ctor(void*, int, void*);
 
-int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apArg2)
+int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
 {
-    if (apArg2->m20 == apArg1->m0->m0)
+    if (apColObj->m20 == apArg1->m0->m0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -1816,15 +1816,15 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apArg2)
         {
             result2 = bhkNPCollisionObject_ctor(result2, apArg1->m8->m0, apArg1->m10->m0);
         }
-        Object6* value10 = apArg2->m10;
-        if (apArg2->m10->m100 != result2)
+        Object6* value10 = apColObj->m10;
+        if (apColObj->m10->m100 != result2)
         {
-            Object6* value7 = apArg2->m10;
-            Object8* value8 = apArg2->m10->m100;
+            Object6* value7 = apColObj->m10;
+            Object8* value8 = apColObj->m10->m100;
             if (result2 != 0)
             {
-                void* value5 = apArg2->m10;
-                void* value6 = apArg2->m10->m100;
+                void* value5 = apColObj->m10;
+                void* value6 = apColObj->m10->m100;
                 _InterlockedIncrement((long*)((uint8_t*)result2 + 8));
                 value7 = (Object6*)value5;
                 value8 = (Object8*)value6;
@@ -1874,14 +1874,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_ac199c06(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_lambda_ac199c06(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->TESAmmo_lambda_ac199c06_operator_call(element);
+        result = functor->TESAmmo_lambda_ac199c06_operator_call(element);
         if (result != 1)
             break;
     }
@@ -1991,24 +1991,24 @@ struct Node {
 int TESAmmo_lambda_2f1ad5b4_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TESAmmo_lambda_2f1ad5b4_operator_call(context, child);
+            result = TESAmmo_lambda_2f1ad5b4_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(item, visitor);
                 }
             }
         }
@@ -2042,24 +2042,24 @@ struct Node {
 int TESAmmo_lambda_ad6e5855_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TESAmmo_lambda_ad6e5855_operator_call(context, child);
+            result = TESAmmo_lambda_ad6e5855_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(item, visitor);
                 }
             }
         }
@@ -2093,14 +2093,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_bhkUtilFunctions_SystemIndexData_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_bhkUtilFunctions_SystemIndexData_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 40);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 40);
     return storage;
 }
 }   // namespace ns_BSScrapArray_bhkUtilFunctions_SystemIndexData_ctor
@@ -2132,14 +2132,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 40);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 40);
     return storage;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_ctor
@@ -2627,10 +2627,10 @@ void ElementArray::Destroy()
     BSTArrayBase_dtor(&base);
 }
 
-void BSTArray_DestructItems_bhkUtilFunctions(ElementContainer* self, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_bhkUtilFunctions(ElementContainer* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = self->data + index;
-    for (uint32_t i = 0; i < count; ++i, ++element) {
+    Element* element = self->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++element) {
         element->array.Destroy();
     }
 }
@@ -2785,10 +2785,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_bhkUtilFunctions(uint32_t count)
+void Array::BSTArray_InitialReserve_bhkUtilFunctions(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 40);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
 }
 }   // namespace ns_BSTArray_InitialReserve_bhkUtilFunctions
 
@@ -2812,7 +2812,7 @@ struct TESAmmo {
     void SetProjectile(BGSProjectile* v);
 };
 
-void TESAmmo::SetProjectile(BGSProjectile* v) { data_pProjectile = v; }
+void TESAmmo::SetProjectile(BGSProjectile* apProjectile) { data_pProjectile = apProjectile; }
 }   // namespace ns_TESAmmo_SetProjectile
 
 // @f4 0x14030e8d0

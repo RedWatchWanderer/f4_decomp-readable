@@ -40,7 +40,7 @@ struct NiPSysAirFieldAirFrictionCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -53,7 +53,7 @@ NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtl
 		clone->vtbl = &NiPSysAirFieldAirFrictionCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -390,9 +390,9 @@ public:
     void GetTargetFloatValue(float& value) const;
 };
 
-void NiPSysAirFieldAirFrictionCtlr::GetTargetFloatValue(float& value) const
+void NiPSysAirFieldAirFrictionCtlr::GetTargetFloatValue(float& fValue) const
 {
-    value = static_cast<NiPSysAirFieldModifier*>(modifier)->airFriction;
+    fValue = static_cast<NiPSysAirFieldModifier*>(modifier)->airFriction;
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue
 

@@ -29,10 +29,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool EffectItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -45,10 +45,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool EffectItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -75,11 +75,11 @@ struct ObjectStatusAccumulator {
 };
 
 // src: reasoned name; accumulates the corresponding processor status for each non-null object.
-int AccumulateFirstObjectStatus(ObjectStatusAccumulator* context, const void* key, const void* object)
+int AccumulateFirstObjectStatus(ObjectStatusAccumulator* context, const void* key, const void* apSetting)
 {
     (void)key;
-    if (object)
-        *context->result &= context->processor->ProcessFirst(object);
+    if (apSetting)
+        *context->result &= context->processor->ProcessFirst(apSetting);
     return 1;
 }
 }   // namespace ns_EffectItem_lambda_b4f61d57_operator_call
@@ -101,11 +101,11 @@ struct ObjectStatusAccumulator {
 };
 
 // src: reasoned name; accumulates the corresponding processor status for each non-null object.
-int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* key, const void* object)
+int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* key, const void* apSetting)
 {
     (void)key;
-    if (object)
-        *context->result &= context->processor->ProcessSecond(object);
+    if (apSetting)
+        *context->result &= context->processor->ProcessSecond(apSetting);
     return 1;
 }
 }   // namespace ns_EffectItem_lambda_8070c6ed_operator_call
@@ -127,31 +127,31 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void EffectItemData_SaveGame(EffectItemData* src, BGSSaveGameBuffer* dst)
+extern "C" void EffectItemData_SaveGame(EffectItemData* src, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t idx = dst->iBufferPosition + 4;
+    uint32_t idx = apSaveGameBuffer->iBufferPosition + 4;
     float f = src->fMagnitude;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->Buffer + dst->iBufferPosition) = f;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     uint32_t u082 = src->iDuration;
     idx += 4;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u082;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u082;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     uint32_t u042 = src->iArea;
     idx += 4;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u042;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u042;
+    apSaveGameBuffer->iBufferPosition = idx;
 }
 }   // namespace ns_EffectItemData_SaveGame
 
@@ -160,11 +160,11 @@ namespace ns_EffectItemData_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* field, uint32_t size, uint32_t elementSize);
 
 // src: reasoned name; serializes three 32-bit fields in first, third, second order.
-void SerializeThreeFields(uint32_t* fields, void* stream)
+void SerializeThreeFields(uint32_t* fields, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fields[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fields[2], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fields[1], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields[0], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields[2], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields[1], 4, 4);
 }
 }   // namespace ns_EffectItemData_LoadGame
 
@@ -187,7 +187,7 @@ void TESCondition_ctor(BlendController** controller);
 void EffectItem_RecalculateRawCost(EffectItem* state);
 void EffectItem_Copy(EffectItem* state, const EffectItem* source);
 
-EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* source)
+EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* apEffect)
 {
     state->blend = 0.0f;
     state->firstIndex = 0;
@@ -196,7 +196,7 @@ EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* source)
     state->cachedWeight = 0.0f;
     TESCondition_ctor(&state->controller);
 
-    state->definition = source->definition;
+    state->definition = apEffect->definition;
     EffectItem_RecalculateRawCost(state);
 
     state->firstIndex = 0;
@@ -204,7 +204,7 @@ EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* source)
     state->blend = 0.0f;
     EffectItem_RecalculateRawCost(state);
 
-    EffectItem_Copy(state, source);
+    EffectItem_Copy(state, apEffect);
     return state;
 }
 }   // namespace ns_EffectItem_ctor
@@ -217,8 +217,8 @@ void EffectItem_RecalculateRawCost(void* object);
 }
 
 // src: reasoned name
-void* InitializeStateWithParameters(void* object, void* owner, float value,
-                                    uint32_t flags, uint32_t parameter)
+void* InitializeStateWithParameters(void* object, void* apEffectSetting, float afMagnitude,
+                                    uint32_t aiDuration, uint32_t aiArea)
 {
     uint8_t* state = static_cast<uint8_t*>(object);
     *reinterpret_cast<uint64_t*>(state) = 0;
@@ -227,12 +227,12 @@ void* InitializeStateWithParameters(void* object, void* owner, float value,
     *reinterpret_cast<uint32_t*>(state + 0x18) = 0;
     TESCondition_ctor(state + 0x20);
 
-    *reinterpret_cast<void**>(state + 0x10) = owner;
+    *reinterpret_cast<void**>(state + 0x10) = apEffectSetting;
     EffectItem_RecalculateRawCost(object);
 
-    *reinterpret_cast<float*>(state) = value;
-    *reinterpret_cast<uint32_t*>(state + 0x04) = parameter;
-    *reinterpret_cast<uint32_t*>(state + 0x08) = flags;
+    *reinterpret_cast<float*>(state) = afMagnitude;
+    *reinterpret_cast<uint32_t*>(state + 0x04) = aiArea;
+    *reinterpret_cast<uint32_t*>(state + 0x08) = aiDuration;
     EffectItem_RecalculateRawCost(object);
     return object;
 }
@@ -337,9 +337,9 @@ bool TESFile_GetChunkData_uint(TESFile* file, void* data, uint32_t size);
 void TESCondition_Load(Condition** conditions, TESFile* file);
 void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-bool EffectItem::Load(TESFile* file)
+bool EffectItem::Load(TESFile* apFile)
 {
-    const uint32_t tag = TESFile_GetTESChunk(file);
+    const uint32_t tag = TESFile_GetTESChunk(apFile);
     switch (tag)
     {
     case 0x54494645: // EFIT
@@ -347,22 +347,22 @@ bool EffectItem::Load(TESFile* file)
         parameters.fMagnitude = 0.0f;
         parameters.iArea = 0;
         parameters.iDuration = 0;
-        if (file->FormatVersion() < 22)
+        if (apFile->FormatVersion() < 22)
         {
-            LegacyEffectParameters legacy = {};
-            TESFile_GetChunkData_uint(file, &legacy, sizeof(legacy));
-            parameters.iArea = legacy.area;
-            parameters.fMagnitude = static_cast<float>(legacy.magnitude);
-            parameters.iDuration = legacy.duration;
+            LegacyEffectParameters odata = {};
+            TESFile_GetChunkData_uint(apFile, &odata, sizeof(odata));
+            parameters.iArea = odata.area;
+            parameters.fMagnitude = static_cast<float>(odata.magnitude);
+            parameters.iDuration = odata.duration;
             EffectItem_RecalculateRawCost(this);
             return true;
         }
-        TESFile_GetChunkData_uint(file, &parameters, sizeof(parameters));
+        TESFile_GetChunkData_uint(apFile, &parameters, sizeof(parameters));
         EffectItem_RecalculateRawCost(this);
         return true;
     }
     case 0x41445443: // CTDA
-        TESCondition_Load(&conditions, file);
+        TESCondition_Load(&conditions, apFile);
         return true;
     default:
         return false;
@@ -428,11 +428,11 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, SavedRefere
 void EffectItemData_SaveGame(EffectItem* record, BGSSaveGameBuffer* buffer);
 
 // Writes the record: its reference, the shared part, then its value.
-void EffectItem::SaveGame(BGSSaveGameBuffer* buffer)
+void EffectItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, pEffectSetting, 0);
-    EffectItemData_SaveGame(this, buffer);
-    buffer->WriteFloat(fRawCost);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pEffectSetting, 0);
+    EffectItemData_SaveGame(this, apSaveGameBuffer);
+    apSaveGameBuffer->WriteFloat(fRawCost);
 }
 }   // namespace ns_EffectItem_SaveGame
 
@@ -463,13 +463,13 @@ struct EffectItem
     void LoadGame(Reader* reader);
 };
 
-void EffectItem::LoadGame(Reader* reader)
+void EffectItem::LoadGame(Reader* apLoadGameBuffer)
 {
-    pEffectSetting = dynamic_cast<EffectSetting*>(ReadForm(reader));
-    BGSLoadGameBuffer_LoadDataEndian(reader, this, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data_iDuration, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data_iArea, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &fRawCost, 4, 4);
+    pEffectSetting = dynamic_cast<EffectSetting*>(ReadForm(apLoadGameBuffer));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, this, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data_iDuration, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data_iArea, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fRawCost, 4, 4);
 }
 }   // namespace ns_EffectItem_LoadGame
 
@@ -518,10 +518,10 @@ public:
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
-bool EffectItem::SetMagnitude(float magnitude)
+bool EffectItem::SetMagnitude(float afMagnitude)
 {
-    if (!baseEffect->HasNoMagnitude() && magnitude >= 0.0f) {
-        data.magnitude = magnitude;
+    if (!baseEffect->HasNoMagnitude() && afMagnitude >= 0.0f) {
+        data.magnitude = afMagnitude;
         EffectItem_RecalculateRawCost(this);
         return true;
     }
@@ -575,10 +575,10 @@ public:
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
-bool EffectItem::SetArea(int32_t area)
+bool EffectItem::SetArea(int32_t aiArea)
 {
-    if (!baseEffect->HasNoArea() && area >= 0) {
-        data.area = area;
+    if (!baseEffect->HasNoArea() && aiArea >= 0) {
+        data.area = aiArea;
         EffectItem_RecalculateRawCost(this);
         return true;
     }
@@ -632,10 +632,10 @@ public:
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
-bool EffectItem::SetDuration(int32_t duration)
+bool EffectItem::SetDuration(int32_t aiDuration)
 {
-    if (!baseEffect->HasNoDuration() && duration >= 0) {
-        data.duration = duration;
+    if (!baseEffect->HasNoDuration() && aiDuration >= 0) {
+        data.duration = aiDuration;
         EffectItem_RecalculateRawCost(this);
         return true;
     }
@@ -849,16 +849,16 @@ struct AllocationContextScope
     }
 };
 
-void EffectItem_GetDescription(Message* message, GameString* result, const FormatArgument* arguments,
-                   const FormatVariable* variables, float firstValue, float secondValue)
+void EffectItem_GetDescription(Message* message, GameString* arBuffer, const FormatArgument* apBeginTagFormat,
+                   const FormatVariable* apEndTagFormat, float aCalcedMagnitude, float aCalcedDuration)
 {
 
     AllocationContextScope scope;
     scope.Enter(0x5c);
-    MessageFormatContext context(message, arguments, variables, firstValue, secondValue);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(result, BGSLocalizedString_QString(&message->data->description), 0);
-    ReplaceTagsWithText_EffectItemReplaceTagsFunc(result, &context);
-    if (void* scratch = context.scratch)
+    MessageFormatContext func(message, apBeginTagFormat, apEndTagFormat, aCalcedMagnitude, aCalcedDuration);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arBuffer, BGSLocalizedString_QString(&message->data->description), 0);
+    ReplaceTagsWithText_EffectItemReplaceTagsFunc(arBuffer, &func);
+    if (void* scratch = func.scratch)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -929,14 +929,14 @@ struct EffectItem
                        int newDuration, int newArea);
 };
 
-void EffectItem::EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
-                                 int newDuration, int newArea)
+void EffectItem::EffectItem_Initialize(EffectSetting* apEffectSetting, float afMagnitude,
+                                 int aiDuration, int aiArea)
 {
-    pEffectSetting = effect;
+    pEffectSetting = apEffectSetting;
     EffectItem_RecalculateRawCost();
-    data_fMagnitude = newMagnitude;
-    data_iArea = newArea;
-    data_iDuration = newDuration;
+    data_fMagnitude = afMagnitude;
+    data_iArea = aiArea;
+    data_iDuration = aiDuration;
     EffectItem_RecalculateRawCost();
 }
 }   // namespace ns_EffectItem_Initialize
@@ -962,10 +962,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectItem_lambda_3e75b246_operator_call(const uint32_t& key, void* const& item)
+bool EffectItem_lambda_3e75b246_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -978,10 +978,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectItem_lambda_20116068_operator_call(const uint32_t& key, void* const& item)
+bool EffectItem_lambda_20116068_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -992,9 +992,9 @@ namespace ns_EffectItem_lambda_832ad1c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool EffectItem_lambda_832ad1c3_operator_call(void*, void* entry)
+bool EffectItem_lambda_832ad1c3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectItem_lambda_832ad1c3_operator_call
@@ -1005,9 +1005,9 @@ namespace ns_EffectItem_lambda_832ad1c3_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool EffectItem_lambda_832ad1c3_helper_func_cdecl(void** handle)
+bool EffectItem_lambda_832ad1c3_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectItem_lambda_832ad1c3_helper_func_cdecl
@@ -1019,10 +1019,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectItem_lambda_79e4706a_operator_call(void* context, ManagedObject* const& object)
+bool EffectItem_lambda_79e4706a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1039,10 +1039,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectItem_lambda_79e4706a_helper_func_cdecl(ManagedObject* const& object)
+bool EffectItem_lambda_79e4706a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1059,10 +1059,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectItem_lambda_04fde7f1_operator_call(void* context, ManagedObject* const& object)
+bool EffectItem_lambda_04fde7f1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1524,11 +1524,11 @@ class BSString;
 int BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF(BSString* output, const char* format, va_list args);
 
 // src: the callee formats the argument list and assigns the result to the output string.
-int FormatBSString(BSString* output, const char* format, ...)
+int FormatBSString(BSString* output, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    int length = BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF(output, format, args);
+    va_start(args, apFormat);
+    int length = BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF(output, apFormat, args);
     va_end(args);
     return length;
 }
@@ -1539,15 +1539,15 @@ namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* output, const char* text, bool flag);
 
 // src: reasoned name
-int PrintFormattedV(void* output, char* format, va_list args)
+int PrintFormattedV(void* output, char* apFormat, va_list aList)
 {
-    char buffer[0x1000];
+    char pstring[0x1000];
 
-    if (strlen(format) > sizeof(buffer))
-        format[sizeof(buffer) - 1] = '\0';
+    if (strlen(apFormat) > sizeof(pstring))
+        apFormat[sizeof(pstring) - 1] = '\0';
 
-    int result = vsprintf_s(buffer, sizeof(buffer), format, args);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(output, buffer, false);
+    int result = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(output, pstring, false);
     return result;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF
@@ -1555,7 +1555,7 @@ int PrintFormattedV(void* output, char* format, va_list args)
 // @f4 0x14006e5a0
 namespace ns_ourMemset {
 extern "C" void* memset(void*, int, size_t);
-void* ourMemset(void* p, int v, size_t n) { void* q = memset(p, v, n); return p; }
+void* ourMemset(void* apDest, int aiValue, size_t aCount) { void* q = memset(apDest, aiValue, aCount); return apDest; }
 }   // namespace ns_ourMemset
 
 // @f4 0x1429a3910

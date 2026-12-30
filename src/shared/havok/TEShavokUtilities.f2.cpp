@@ -20,11 +20,11 @@ extern const float fGameplayImpulseMultClutter_uValue_str;
 extern const float fGameplayImpulseMinMass_uValue_str;
 extern const float fGameplayImpulseScale_uValue_str;
 
-float TESHavokUtilities::ScaleGameplayImpulseForce(float afBaseForce, unsigned int auiFilter,
+float TESHavokUtilities::ScaleGameplayImpulseForce(float afBaseForce, unsigned int filter,
                                                    float afBodyMass, bool abUseMinMass)
 {
     float fFactor;
-    int iFilter = auiFilter & 0x7F;
+    int iFilter = filter & 0x7F;
     switch (iFilter)
     {
     case 14:
@@ -63,20 +63,20 @@ extern float fPhysicsDamageSpeedBase_uValue_str;
 extern float fPhysicsDamageSpeedMult_uValue_str;
 extern float fPhysicsDamageSpeedMin_uValue_str;
 
-float TESHavokUtilities_GetDamageForImpact(float value, float factor)
+float TESHavokUtilities_GetDamageForImpact(float afMass, float afSpeed)
 {
     float multiplier;
-    if (value < fPhysicsDamage1Mass_uValue_str)
+    if (afMass < fPhysicsDamage1Mass_uValue_str)
         multiplier = 0.0f;
-    else if (value < fPhysicsDamage2Mass_uValue_str)
+    else if (afMass < fPhysicsDamage2Mass_uValue_str)
         multiplier = fPhysicsDamage1Damage_uValue_str;
-    else if (value < fPhysicsDamage3Mass_uValue_str)
+    else if (afMass < fPhysicsDamage3Mass_uValue_str)
         multiplier = fPhysicsDamage2Damage_uValue_str;
     else
         multiplier = fPhysicsDamage3Damage_uValue_str;
 
     float result = 0.0f;
-    if (factor > fPhysicsDamageSpeedMin_uValue_str)
-        result = fPhysicsDamageSpeedMult_uValue_str * factor + fPhysicsDamageSpeedBase_uValue_str;
+    if (afSpeed > fPhysicsDamageSpeedMin_uValue_str)
+        result = fPhysicsDamageSpeedMult_uValue_str * afSpeed + fPhysicsDamageSpeedBase_uValue_str;
     return result * multiplier;
 }

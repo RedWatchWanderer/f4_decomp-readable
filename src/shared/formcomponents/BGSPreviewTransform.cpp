@@ -92,12 +92,12 @@ struct BGSPreviewTransform : BaseFormComponent {
     void BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* source);
 };
 
-void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* source)
+void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* apCopyFC)
 {
-    if (source) {
-        const uint32_t sourceType = source->GetComponentType();
+    if (apCopyFC) {
+        const uint32_t sourceType = apCopyFC->GetComponentType();
         if (sourceType == GetComponentType())
-            pTransform = static_cast<const BGSPreviewTransform*>(source)->pTransform;
+            pTransform = static_cast<const BGSPreviewTransform*>(apCopyFC)->pTransform;
     }
 }
 }   // namespace ns_BGSPreviewTransform_CopyComponent_TESForm
@@ -109,10 +109,10 @@ extern "C" extern void* DefaultPreviewTransform_pForm;
 struct VT { char pad[0x228]; void* (*fn)(void* self); };
 struct TESForm { VT* vt; };
 
-void* BGSPreviewTransform_GetPreviewTransform(TESForm* self)
+void* BGSPreviewTransform_GetPreviewTransform(TESForm* apForm)
 {
-    if (self) {
-        void* r = self->vt->fn(self);
+    if (apForm) {
+        void* r = apForm->vt->fn(apForm);
         if (r) {
             void* p = *(void**)((char*)r + 8);
             if (p)
@@ -146,11 +146,11 @@ extern Listener* DefaultPreviewTransform_pForm;
 
 void BGSTransform_ApplyTo3D(Listener* listener, Event* event);
 
-void BGSPreviewTransform_ApplyPreviewTransform(TESForm* owner, Event* event)
+void BGSPreviewTransform_ApplyPreviewTransform(TESForm* apForm, Event* ap3D)
 {
-    if (owner && event)
+    if (apForm && ap3D)
     {
-        EventSource* source = owner->vtable[69](owner);
+        EventSource* source = apForm->vtable[69](apForm);
         Listener* listener = source ? source->listener : 0;
         if (!listener)
         {
@@ -158,7 +158,7 @@ void BGSPreviewTransform_ApplyPreviewTransform(TESForm* owner, Event* event)
         }
         if (listener)
         {
-            BGSTransform_ApplyTo3D(listener, event);
+            BGSTransform_ApplyTo3D(listener, ap3D);
         }
     }
 }
@@ -186,15 +186,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSTransform(FormReference<BGSTransform>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSTransform(FormReference<BGSTransform>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSTransform*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSTransform*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -208,9 +208,9 @@ extern void* TESForm_GetFormByNumericID(uint32_t);
 extern char BGSTransform_RTTI_Type_Descriptor;
 extern char TESForm_RTTI_Type_Descriptor;
 
-void* TESForm_DefaultFormIDResolver_BGSTransform_operator_call(void* a, uint32_t* p)
+void* TESForm_DefaultFormIDResolver_BGSTransform_operator_call(void* a, uint32_t* auiID)
 {
-    void* obj = TESForm_GetFormByNumericID(*p);
+    void* obj = TESForm_GetFormByNumericID(*auiID);
     return __RTDynamicCast(obj, 0, &TESForm_RTTI_Type_Descriptor, &BGSTransform_RTTI_Type_Descriptor, 0);
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSTransform_operator_call

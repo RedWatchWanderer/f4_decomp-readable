@@ -760,8 +760,8 @@ void PipboyMapData::Populate(bool)
     const TypedArray<RefrHandle>& allWorkshops = (const TypedArray<RefrHandle>&)Workshop::QAllWorkshopsArray();
     for (const RefrHandle& rHandle : allWorkshops)
     {
-        NiPointer<TESObjectREFR> spWorkshop(rHandle);
-        if (spWorkshop.m_pObject)
-            spWorkshop.m_pObject->avEventSource.RegisterSink(static_cast<BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*>(this));
+        NiPointer<TESObjectREFR> spworkshop(rHandle);
+        if (spworkshop.m_pObject)
+            spworkshop.m_pObject->avEventSource.RegisterSink(static_cast<BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*>(this));
     }
 }

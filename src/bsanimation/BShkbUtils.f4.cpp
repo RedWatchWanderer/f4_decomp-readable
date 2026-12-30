@@ -1514,7 +1514,7 @@ public:
 namespace BShkbUtils
 {
     void ConvertAnimationAnnotations(
-        const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable>& arEventMap,
+        const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable>& arAnnotationToEventIdMapC,
         hkbAnimationBindingWithTriggers& arBindingWithTriggers,
         const char*,
         const char*)
@@ -1532,37 +1532,37 @@ namespace BShkbUtils
                     for (unsigned int uiAnnotation = 0; uiAnnotation < uiAnnotationCount; ++uiAnnotation)
                     {
                         const hkaAnnotationTrack::Annotation& rAnnotation = rTrack.m_annotations[uiAnnotation];
-                        BSFixedString kEventName(rAnnotation.m_text.cString());
+                        BSFixedString eventName(rAnnotation.m_text.cString());
                         int iEventId;
-                        if (arEventMap.GetAt(kEventName, iEventId))
+                        if (arAnnotationToEventIdMapC.GetAt(eventName, iEventId))
                         {
-                            hkbAnimationBindingWithTriggers::Trigger kTrigger;
-                            kTrigger.m_time = rAnnotation.m_time;
-                            kTrigger.m_event = hkbEventProperty(iEventId);
-                            arBindingWithTriggers.m_triggers.pushBack(kTrigger);
+                            hkbAnimationBindingWithTriggers::Trigger trigger;
+                            trigger.m_time = rAnnotation.m_time;
+                            trigger.m_event = hkbEventProperty(iEventId);
+                            arBindingWithTriggers.m_triggers.pushBack(trigger);
                         }
                         else
                         {
                             const char* pDot = strchr(rAnnotation.m_text.cString(), '.');
                             if (pDot)
                             {
-                                char cBuffer[260];
+                                char eventNameNoPayload[260];
                                 strncpy_s(
-                                    cBuffer,
+                                    eventNameNoPayload,
                                     static_cast<size_t>(pDot - rAnnotation.m_text.cString()) + 1,
                                     rAnnotation.m_text.cString(),
                                     static_cast<size_t>(pDot - rAnnotation.m_text.cString()));
-                                cBuffer[pDot - rAnnotation.m_text.cString()] = '\0';
-                                BSFixedString kPrefixEventName(cBuffer);
-                                if (arEventMap.GetAt(kPrefixEventName, iEventId))
+                                eventNameNoPayload[pDot - rAnnotation.m_text.cString()] = '\0';
+                                BSFixedString splitToCompare(eventNameNoPayload);
+                                if (arAnnotationToEventIdMapC.GetAt(splitToCompare, iEventId))
                                 {
                                     hkRefPtr<hkbStringEventPayload> spPayload;
                                     spPayload.setAndDontIncrementRefCount(new hkbStringEventPayload());
                                     spPayload->m_data = pDot + 1;
-                                    hkbAnimationBindingWithTriggers::Trigger kTrigger;
-                                    kTrigger.m_time = rAnnotation.m_time;
-                                    kTrigger.m_event = hkbEventProperty(iEventId, spPayload);
-                                    arBindingWithTriggers.m_triggers.pushBack(kTrigger);
+                                    hkbAnimationBindingWithTriggers::Trigger trigger;
+                                    trigger.m_time = rAnnotation.m_time;
+                                    trigger.m_event = hkbEventProperty(iEventId, spPayload);
+                                    arBindingWithTriggers.m_triggers.pushBack(trigger);
                                 }
                             }
                         }
@@ -3064,27 +3064,27 @@ private:
 };
 
 // Links the root behavior's symbols, then each sub-behavior into the root.
-void LinkBehavior_BSTSmallArray_LoadedBehavior_1(BSTSmallArray<LoadedBehavior, 1>& behaviors, hkbSymbolLinker* attributeLinker, hkbSymbolLinker* variableLinker,
-                   hkbSymbolLinker* eventLinker, hkbSymbolLinker* characterPropertyLinker)
+void LinkBehavior_BSTSmallArray_LoadedBehavior_1(BSTSmallArray<LoadedBehavior, 1>& behaviors, hkbSymbolLinker* arhkbAttributeSymbolLinker, hkbSymbolLinker* arhkbVariableSymbolLinker,
+                   hkbSymbolLinker* arhkbEventSymbolLinker, hkbSymbolLinker* arhkbCharacterPropertySymbolLinker)
 {
     if (!behaviors.empty()) {
         hkRefPtr<hkbBehaviorGraph> spRootBehavior = behaviors[0].spBehavior;
         if (spRootBehavior) {
             spRootBehavior->m_isLinked = true;
             if (spRootBehavior->m_data && spRootBehavior->m_data->m_stringData) {
-                hkbBehaviorLinkingUtils::linkBehaviorAttributes(*spRootBehavior, *attributeLinker);
-                hkbBehaviorLinkingUtils::linkBehaviorVariables(*spRootBehavior, *variableLinker);
-                hkbBehaviorLinkingUtils::linkBehaviorEvents(*spRootBehavior, *eventLinker);
-                hkbBehaviorLinkingUtils::linkBehaviorCharacterProperties(*spRootBehavior, *characterPropertyLinker);
+                hkbBehaviorLinkingUtils::linkBehaviorAttributes(*spRootBehavior, *arhkbAttributeSymbolLinker);
+                hkbBehaviorLinkingUtils::linkBehaviorVariables(*spRootBehavior, *arhkbVariableSymbolLinker);
+                hkbBehaviorLinkingUtils::linkBehaviorEvents(*spRootBehavior, *arhkbEventSymbolLinker);
+                hkbBehaviorLinkingUtils::linkBehaviorCharacterProperties(*spRootBehavior, *arhkbCharacterPropertySymbolLinker);
             }
             BSTSmallArray<LoadedBehavior, 1>::iterator it;
             it = behaviors.begin();
             BSTSmallArray<LoadedBehavior, 1>::iterator itEnd = behaviors.end();
             for (; it != itEnd; ++it) {
-                LoadedBehavior behavior(*it);
-                if (behavior.spBehavior) {
-                    hkbBehaviorLinkingUtils::linkSubBehavior(*spRootBehavior, *behavior.spBehavior, attributeLinker, variableLinker,
-                                                             eventLinker, characterPropertyLinker);
+                LoadedBehavior arUniqueGraphAElem(*it);
+                if (arUniqueGraphAElem.spBehavior) {
+                    hkbBehaviorLinkingUtils::linkSubBehavior(*spRootBehavior, *arUniqueGraphAElem.spBehavior, arhkbAttributeSymbolLinker, arhkbVariableSymbolLinker,
+                                                             arhkbEventSymbolLinker, arhkbCharacterPropertySymbolLinker);
                 }
             }
         }

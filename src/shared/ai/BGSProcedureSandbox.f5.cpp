@@ -1511,9 +1511,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                         {
                             if (PotentialFurnitures[uiIndex].spPathRequest.pPtr == pathMessage.spRequest.pPtr)
                             {
-                                RefSmartPointer spref(PotentialTargets[PotentialFurnitures[uiIndex].uiTargetIndex].hTarget);
+                                RefSmartPointer sptargetFurn(PotentialTargets[PotentialFurnitures[uiIndex].uiTargetIndex].hTarget);
                                 bool bUsePath = false;
-                                if (spref && pathMessage.eResult == 0)
+                                if (sptargetFurn && pathMessage.eResult == 0)
                                 {
                                     InteractionUtils::EntryPoint targetEntry;
                                     targetEntry.kSubgraph.SubgraphIdentifier_ctor_BSSubGraphDataTypes();
@@ -1568,14 +1568,14 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 {
                     BSScrapArray<InteractionUtils::MarkerData> markersA;
                     bool bFound = false;
-                    RefSmartPointer sptargetFurn((ObjectRefHandle(PotentialTargets[uiTarget].hTarget)));
+                    RefSmartPointer spref((ObjectRefHandle(PotentialTargets[uiTarget].hTarget)));
                     eState = BGSSandbox::STATE_APPROACH;
-                    if (sptargetFurn)
+                    if (spref)
                     {
-                        BSAutoWriteLock kLock(&sptargetFurn->pExtraList->kLock);
+                        BSAutoWriteLock kLock(&spref->pExtraList->kLock);
                         TESRace* pRace = pActor->GetVisualsRace();
                         if (pRace)
-                            InteractionUtils::GetAllAvailableEntryPoints(*pActor, *pRace, pActor->GetAnimationSex(), false, true, *sptargetFurn, markersA);
+                            InteractionUtils::GetAllAvailableEntryPoints(*pActor, *pRace, pActor->GetAnimationSex(), false, true, *spref, markersA);
                     }
                     if (markersA.QSize() == 0)
                     {

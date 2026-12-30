@@ -5,7 +5,7 @@
 // The writer every game setting is forwarded to.
 extern bool (*GameSettingCollection_RWPolicy_pWrite)(Setting& setting);
 
-bool GameSettingCollection::WriteSetting(Setting& setting)
+bool GameSettingCollection::WriteSetting(Setting& arSetting)
 {
-    return GameSettingCollection_RWPolicy_pWrite(setting);
+    return GameSettingCollection_RWPolicy_pWrite(arSetting);
 }

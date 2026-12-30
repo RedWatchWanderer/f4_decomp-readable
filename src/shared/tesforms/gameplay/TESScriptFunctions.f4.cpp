@@ -2408,22 +2408,22 @@ extern BSFixedString TESTrackedEvents_strGameDifficulty;
 extern BSFixedString TESTrackedEvents_strSurvivalDenied;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParams, char const* apFormat, TESObjectREFR* apRefr1,
-                   TESObjectREFR* apRefr2, Script* apScript, ScriptLocals* apLocals, void* apUnused,
-                   unsigned int& arValue)
+bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams, TESObjectREFR* apRefObject,
+                   TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, void* afReturnValue,
+                   unsigned int& auiOffset)
 {
-    unsigned int uiValue = 0;
-    char acName[0x200];
+    unsigned int iamount = 0;
+    char pstat[0x200];
 
-    if (!Script::ParseParameters(apParams, apFormat, arValue, apRefr1, apRefr2, apScript, apLocals, acName,
-                                 &uiValue))
+    if (!Script::ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pstat,
+                                 &iamount))
         return false;
 
-    BSFixedString kName(acName);
-    if (kName == TESTrackedEvents_strGameDifficulty || kName == TESTrackedEvents_strSurvivalDenied)
+    BSFixedString valID(pstat);
+    if (valID == TESTrackedEvents_strGameDifficulty || valID == TESTrackedEvents_strSurvivalDenied)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Nice try.");
     else
-        MiscStatManager::ModVal(kName, (int)uiValue, true);
+        MiscStatManager::ModVal(valID, (int)iamount, true);
 
     return true;
 }
@@ -2552,8 +2552,8 @@ bool Script::PickIdleFunction(SCRIPT_PARAMETER const* apParameters, char const* 
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
     if (pActor && pActor->pCurrentProcess)
     {
-        SmartPtr spTarget = GetHandleReference(pActor->pCurrentProcess->GetTarget());
-        BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(pActor, spTarget, 0);
+        SmartPtr sptarget = GetHandleReference(pActor->pCurrentProcess->GetTarget());
+        BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(pActor, sptarget, 0);
     }
     return true;
 }
@@ -2842,24 +2842,24 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: PlayMagicEffectVisuals)
-bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    EffectSetting* effect = 0;
-    float duration = -1.0f;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &effect, &duration))
+    EffectSetting* peffect = 0;
+    float ftime = -1.0f;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &peffect, &ftime))
         return false;
-    if (!thisObj)
-        thisObj = pPlayer_2;
-    if (tes_2->IsCellLoaded(thisObj->m_parentCell, false) && thisObj->GetCurrent3D()) {
+    if (!apRefObject)
+        apRefObject = pPlayer_2;
+    if (tes_2->IsCellLoaded(apRefObject->m_parentCell, false) && apRefObject->GetCurrent3D()) {
         ScopedVisualFormType formType(0x5c);
-        if (effect) {
-            TESEffectShader* shader = effect->m_visuals ? effect->m_visuals->tData_pArtObject : effect->m_hitShader;
-            BGSArtObject* art = effect->m_visuals ? effect->m_visuals->tData_pEffectShader : effect->m_hitEffectArt;
+        if (peffect) {
+            TESEffectShader* shader = peffect->m_visuals ? peffect->m_visuals->tData_pArtObject : peffect->m_hitShader;
+            BGSArtObject* art = peffect->m_visuals ? peffect->m_visuals->tData_pEffectShader : peffect->m_hitEffectArt;
             if (shader)
-                ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(thisObj, shader, duration, 0, false, false, 0, false);
+                ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(apRefObject, shader, ftime, 0, false, false, 0, false);
             if (art)
-                ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(thisObj, art, duration, 0, false, false, 0, false);
+                ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(apRefObject, art, ftime, 0, false, false, 0, false);
         }
     }
     return true;
@@ -4169,10 +4169,10 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
     {
         if (apRefObject)
         {
-            ConditionCheckParams param;
-            ConditionCheckParams_ctor_TESObjectREFR(&param, apRefObject);
-            BSFixedString kdata(pstring);
-            bResult = GetGraphVariableFloatConditionFunction(param, &kdata, 0, arReturnValue);
+            ConditionCheckParams kdata;
+            ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
+            BSFixedString param(pstring);
+            bResult = GetGraphVariableFloatConditionFunction(kdata, &param, 0, arReturnValue);
         }
 
         if (Script_m_bSystemOutput && bResult)
@@ -4226,14 +4226,14 @@ struct Actor : TESForm {
 };
 
 // Interrupts the form's casting: actors directly, other references through their caster extra data.
-bool Script_InterruptCastFunction(void* unused1, void* unused2, TESForm* form) {
-    if (form) {
-        Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
+bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TESForm* apRefObject) {
+    if (apRefObject) {
+        Actor* actor = apRefObject->formType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
         if (actor) {
             actor->InterruptCast(0);
             return true;
         }
-        ExtraList* list = form->extra;
+        ExtraList* list = apRefObject->extra;
         BSExtraData* data;
         {
             BSAutoReadLock guard(&list->lock);
@@ -4335,12 +4335,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1405112d0
-bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParamInfo, const char* apScriptData, TESObjectREFR* apThisObj, TESObjectREFR* apContainingObj, Script* apScriptObj, ScriptLocals* apLocals, float& arResult, uint32_t& arOpcodeOffset)
+bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& arResult, uint32_t& auiOffset)
 {
     bool bResult = true;
     *(uint32_t*)&arResult = 0;
-    uint32_t uiAliasID = 0;
-    if (!ParseParameters(apParamInfo, apScriptData, arOpcodeOffset, apThisObj, apContainingObj, apScriptObj, apLocals, &uiAliasID))
+    uint32_t uialiasID = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID))
         bResult = false;
     uint32_t uiFormID = 0;
     if (bResult)
@@ -4348,8 +4348,8 @@ bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParamInfo, const ch
         TESQuest* pQuest = Script_pScopeQuest;
         if (pQuest)
         {
-            BSPointerHandle<TESObjectREFR> hRef = pQuest->GetAliasedRef(uiAliasID);
-            RefHolder<TESObjectREFR> kRef(GetSmartPointer(hRef));
+            BSPointerHandle<TESObjectREFR> haliasref = pQuest->GetAliasedRef(uialiasID);
+            RefHolder<TESObjectREFR> kRef(GetSmartPointer(haliasref));
             if (kRef.spRef)
             {
                 uiFormID = kRef.spRef->iFormID;
@@ -4655,17 +4655,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_DisplayInventoryFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_DisplayInventoryFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_f9c45120(manager, &pair);
         }
     }
@@ -4713,17 +4713,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_GatherDataFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_GatherDataFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_79ff84d7(manager, &pair);
         }
     }
@@ -4850,16 +4850,16 @@ struct InventoryLine {
 int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryItem *entry) {
   if (entry->object) {
     entry->ForEachExtraList(report);
-    char worn[260] = {};
-    char label[16] = {};
+    char pequipped[260] = {};
+    char pplayable[16] = {};
     char prefix[8] = {};
-    WornLabels labels = {entry, worn};
+    WornLabels labels = {entry, pequipped};
     entry->ForEachStack(labels);
     TESForm *base = entry->object;
     switch (base->getType()) {
     case ArmorForm: {
       InventoryLine(report, entry, entry->name(), 0)
-          .print(entry, prefix, label, worn);
+          .print(entry, prefix, pplayable, pequipped);
       TESObjectARMO *armor = static_cast<TESObjectARMO *>(entry->object);
       if (armor && report->detail > 0) {
         for (unsigned i = 0; i < armor->modelArray.size; ++i) {
@@ -4884,12 +4884,12 @@ int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryI
                                  true)
               ? " [CANNOT EQUIP]"
               : "")
-          .printWeapon(entry, prefix, label, worn);
+          .printWeapon(entry, prefix, pplayable, pequipped);
       break;
     }
     default: {
       InventoryLine(report, entry, entry->name(), 0)
-          .print(entry, prefix, label, worn);
+          .print(entry, prefix, pplayable, pequipped);
       break;
     }
     }

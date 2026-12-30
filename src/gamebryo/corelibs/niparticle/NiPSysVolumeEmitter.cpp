@@ -49,11 +49,11 @@ struct NiPSysVolumeEmitter
 unsigned __int64 NiPSysEmitter_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysVolumeEmitter_LinkObject(NiPSysVolumeEmitter* apThis, unsigned __int64 auiArg1)
+void NiPSysVolumeEmitter_LinkObject(NiPSysVolumeEmitter* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysEmitter_LinkObject();
 	unsigned __int64 v0 = linkObject;
-	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
+	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
 	unsigned __int64 v1 = objectFromLinkID;
 	apThis->m_pkEmitterObj = v1;
 }
@@ -99,10 +99,10 @@ struct NiPSysVolumeEmitter
 
 void NiPSysEmitter_SaveBinary();
 
-void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream& apArg1)
+void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream& kStream)
 {
 	NiPSysEmitter_SaveBinary();
-	apArg1.SaveLinkID(apThis->m_pkEmitterObj);
+	kStream.SaveLinkID(apThis->m_pkEmitterObj);
 }
 }   // namespace ns_NiPSysVolumeEmitter_SaveBinary
 
@@ -120,11 +120,11 @@ struct NiPSysVolumeEmitter
 
 bool NiPSysEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter* other);
 
-bool NiPSysVolumeEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter* other)
+bool NiPSysVolumeEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter* pkObject)
 {
-	if (!NiPSysEmitter_IsEqual(self, other))
+	if (!NiPSysEmitter_IsEqual(self, pkObject))
 		return false;
-	if (self->emitterObj && !other->emitterObj || !self->emitterObj && other->emitterObj)
+	if (self->emitterObj && !pkObject->emitterObj || !self->emitterObj && pkObject->emitterObj)
 		return false;
 	return true;
 }
@@ -227,12 +227,12 @@ public:
     NiAVObject* emitterObject;    // 0x70
 };
 
-NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* name, NiAVObject* object, float f1, float f2,
-                                         float f3, float f4, float f5, float f6, NiColorA color, float g1,
-                                         float g2, float g3, float g4)
-    : NiPSysEmitter(name, 1000, f1, f2, f3, f4, f5, f6, color, g1, g2, g3, g4)
+NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* pcName, NiAVObject* pkEmitterObj, float fSpeed, float fSpeedVar,
+                                         float fDeclination, float fDeclinationVar, float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius,
+                                         float fLifeSpan, float fLifeSpanVar, float fRadiusVar)
+    : NiPSysEmitter(pcName, 1000, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle, fPlanarAngleVar, kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar)
 {
-    emitterObject = object;
+    emitterObject = pkEmitterObj;
 }
 }   // namespace ns_NiPSysVolumeEmitter_ctor_char
 

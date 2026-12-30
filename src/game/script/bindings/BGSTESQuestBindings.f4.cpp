@@ -891,14 +891,14 @@ struct ScriptNativeFunction1_14144b610 : ScriptNativeFunctionBase_14144b610
 	ScriptNativeFunction1_14144b610* BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_14144b610** a_vm);
 };
 
-ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_14144b610** a_vm)
+ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_14144b610** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESQuest_bool_TESGlobal_vftable;
 	ScriptStateScope_14144b610 stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0xb);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0xb);
 	stateScope.Restore();
 	return this;
 }

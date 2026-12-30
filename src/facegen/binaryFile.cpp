@@ -100,15 +100,15 @@ struct FutBinaryFileC {
 void fr2Assert(const char*, int);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str*, const Str*, uint64_t, uint64_t);
 
-void FutBinaryFileC::changeFileId(Str* other)
+void FutBinaryFileC::changeFileId(Str* newFileId)
 {
-    if (other->size != 8)
+    if (newFileId->size != 8)
         fr2Assert("binaryFile.cpp", 0x2d);
     if (fptr != 0)
         fr2Assert("binaryFile.cpp", 0x2e);
     Str* s = &fileId;
-    if (s != other)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(s, other, 0, (uint64_t)-1);
+    if (s != newFileId)
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(s, newFileId, 0, (uint64_t)-1);
     if (s->cap >= 0x10)
         ((char*)s->p)[5] = '0';
     else
@@ -162,11 +162,11 @@ public:
 	FILE*      file;      // 48
 };
 
-bool FutBinaryFileC::Write(const void* a_data, uint32_t a_size, uint32_t a_count)
+bool FutBinaryFileC::Write(const void* data, uint32_t size, uint32_t num)
 {
 	if (!file)
 		return false;
-	if (fwrite(a_data, a_size, a_count, file) != a_count) {
+	if (fwrite(data, size, num, file) != num) {
 		futSetLastError(6, fileName);
 		Close();
 		return false;
@@ -297,11 +297,11 @@ public:
 };
 
 // Moves to an absolute offset; on failure records error 7 with the file's name and closes the file.
-bool FutBinaryFileC::seek(long offset)
+bool FutBinaryFileC::seek(long offsetFromBeginning)
 {
 	if (!file)
 		return false;
-	if (fseek(file, offset, SEEK_SET) != 0) {
+	if (fseek(file, offsetFromBeginning, SEEK_SET) != 0) {
 		futSetLastError(7, name);
 		Close();
 		return false;

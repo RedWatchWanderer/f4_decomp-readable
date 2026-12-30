@@ -66,11 +66,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c33d60
-NiObject* NiBoolInterpolator::CreateClone(NiCloningProcess& arCloning)
+NiObject* NiBoolInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x74);
     NiBoolInterpolator* pkClone = new NiBoolInterpolator;
-    CopyMembers(pkClone, arCloning);
+    CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 }   // namespace ns_NiBoolInterpolator_CreateClone

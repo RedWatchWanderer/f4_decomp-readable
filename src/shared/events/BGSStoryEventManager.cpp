@@ -103,7 +103,7 @@ struct BGSRegisteredStoryEvent
     BGSStoryEventMember* GetMemberByID(uint32_t value);
 };
 
-BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t value)
+BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t auiMemberID)
 {
     EntryArray* array = pMemberArray;
     if (array)
@@ -115,7 +115,7 @@ BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t value)
             BGSStoryEventMember* entry = array->entries;
             do
             {
-                if (entry->uiUniqueID == value)
+                if (entry->uiUniqueID == auiMemberID)
                     return entry;
                 ++index;
                 ++entry;
@@ -335,9 +335,9 @@ struct BGSStoryEventManager {
 };
 
 // BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
-BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t index)
+BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t auiIndex)
 {
-    return &RegisteredEventArray_pBuffer[index];
+    return &RegisteredEventArray_pBuffer[auiIndex];
 }
 }   // namespace ns_BGSStoryEventManager_GetEventData
 
@@ -523,13 +523,13 @@ struct BGSStoryEventManager {
     Slot *slots;
     int BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key);
 };
-int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key) {
+int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t auiEventIndex, uint32_t auiMemberUniqueID) {
     int result = -1;
-    ElemArray *arr = slots[index].array;
+    ElemArray *arr = slots[auiEventIndex].array;
     for (uint32_t i = 0; i < arr->size; ++i) {
         if (result != -1)
             break;
-        if (arr->data[i].key == key)
+        if (arr->data[i].key == auiMemberUniqueID)
             result = i;
     }
     return result;
@@ -689,16 +689,16 @@ public:
     Array items;      // 0x48
 };
 
-void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* stream)
+void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t tag = BGSStoryEvent_uiNextID;
-    stream->Write32(tag);
+    apSaveGameBuffer->Write32(tag);
     Array* arr = &items;
     uint32_t n = arr ? items.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(stream, n);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, n);
     size_t offset = 0;
     for (uint32_t i = 0; i < n; ++i, offset += sizeof(Elem))
-        BGSStoryEvent_SaveGame((Elem*)((char*)arr->data + offset), stream);
+        BGSStoryEvent_SaveGame((Elem*)((char*)arr->data + offset), apSaveGameBuffer);
 }
 }   // namespace ns_BGSStoryEventManager_SaveGame
 
@@ -735,16 +735,16 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
 // BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
-void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* stream)
+void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, BGSStoryEvent_uiNextID, 4, 4);
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, BGSStoryEvent_uiNextID, 4, 4);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     EventArray.SetSize(count);
     if (count) {
         size_t n = count;
         size_t offset = 0;
         do {
-            BGSStoryEvent_LoadGame((BGSStoryEvent*)((uint8_t*)EventArray.data + offset), stream);
+            BGSStoryEvent_LoadGame((BGSStoryEvent*)((uint8_t*)EventArray.data + offset), apLoadGameBuffer);
             offset += sizeof(BGSStoryEvent);
             --n;
         } while (n);
@@ -835,12 +835,12 @@ inline void ReleaseLock(BSSpinLock* lock)
 }
 
 // Finds or creates the record for the key under the table lock and returns its value.
-uint32_t BGSStoryEventManager::BGSStoryEventManager_AddEvent(uint32_t key, void* extra)
+uint32_t BGSStoryEventManager::BGSStoryEventManager_AddEvent(uint32_t auiIndex, void* apEvent)
 {
     AllocationContextScope scope;
     scope.Enter(0x6c);
     BSSpinLock_Lock(&lock, 0);
-    uint32_t index = BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add_unsigned_int_void(&array, key, extra);
+    uint32_t index = BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add_unsigned_int_void(&array, auiIndex, apEvent);
     uint32_t result = BGSStoryEvent_AssignNextID(&array.records[index]);
     ReleaseLock(&lock);
     scope.Leave();
@@ -854,9 +854,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -868,9 +868,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEventManager_lambda_53d88bbd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSStoryEventManager_lambda_53d88bbd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -883,10 +883,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSStoryEventManager_lambda_bb910095_operator_call(void* context, ManagedObject* const& object)
+bool BGSStoryEventManager_lambda_bb910095_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -903,10 +903,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSStoryEventManager_lambda_bb910095_helper_func_cdecl(ManagedObject* const& object)
+bool BGSStoryEventManager_lambda_bb910095_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -922,9 +922,9 @@ namespace ns_BGSStoryEventManager_lambda_a786b224_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSStoryEventManager_lambda_a786b224_operator_call(void*, void** handle)
+bool BGSStoryEventManager_lambda_a786b224_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSStoryEventManager_lambda_a786b224_operator_call
@@ -936,9 +936,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSStoryEventManager_lambda_a786b224_helper_func_cdecl(void* const& item)
+bool BGSStoryEventManager_lambda_a786b224_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSStoryEventManager_lambda_a786b224_helper_func_cdecl
@@ -1217,10 +1217,10 @@ struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSStoryEventArray::Clear(bool freeMemory)
+void BGSStoryEventArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1244,10 +1244,10 @@ struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void BGSStoryEventArray::ConstructDefaultItems(uint32_t start, uint32_t count)
+void BGSStoryEventArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BGSStoryEvent* item = &static_cast<BGSStoryEvent*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BGSStoryEvent* item = &static_cast<BGSStoryEvent*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->BGSStoryEvent_ctor();
         }
@@ -1318,29 +1318,29 @@ struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool BGSStoryEventArray::SetSize(uint32_t newSize)
+bool BGSStoryEventArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 56  /* sizeof(BGSStoryEvent) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 56  /* sizeof(BGSStoryEvent) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 56  /* sizeof(BGSStoryEvent) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 56  /* sizeof(BGSStoryEvent) */);
         }
         if (result) {
-            BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+            BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

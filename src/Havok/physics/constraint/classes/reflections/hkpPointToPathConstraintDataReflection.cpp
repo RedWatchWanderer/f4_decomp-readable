@@ -31,14 +31,14 @@ struct ConstraintData
 void hkpConstraintData_ctor(ConstructedObject*);
 void hkpBridgeConstraintAtom_init(ConstraintPart* part, void* target);
 
-void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* constraint, int flag)
+void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* p, int finishing)
 {
-    if (constraint == 0)
+    if (p == 0)
         return;
-    hkpConstraintData_ctor((ConstructedObject*)constraint);
-    constraint->vtable = hkpPointToPathConstraintData_vftable;
-    ConstraintPart* part = &constraint->part;
-    if (flag != 0)
+    hkpConstraintData_ctor((ConstructedObject*)p);
+    p->vtable = hkpPointToPathConstraintData_vftable;
+    ConstraintPart* part = &p->part;
+    if (finishing != 0)
         hkpBridgeConstraintAtom_init(part, part->target);
 }
 }   // namespace ns_finishLoadedObjecthkpPointToPathConstraintData
@@ -54,9 +54,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPointToPathConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpPointToPathConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpPointToPathConstraintData
 
@@ -106,9 +106,9 @@ struct hkpBridgeAtoms
 
 void hkpBridgeConstraintAtom_init(hkpBridgeAtoms*, void*);
 
-void* hkpBridgeAtoms_ctor(hkpBridgeAtoms* apArg1, int apArg2)
+void* hkpBridgeAtoms_ctor(hkpBridgeAtoms* apArg1, int f)
 {
-    if (apArg2 != 0)
+    if (f != 0)
     {
         hkpBridgeConstraintAtom_init(apArg1, apArg1->m_bridgeAtom_m_constraintData);
     }
@@ -122,9 +122,9 @@ namespace ns_hkpBridgeConstraintAtom_ctor {
 
 void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom*, void*);
 
-void* hkpBridgeConstraintAtom_ctor(hkpBridgeConstraintAtom* apArg1, int apArg2)
+void* hkpBridgeConstraintAtom_ctor(hkpBridgeConstraintAtom* apArg1, int f)
 {
-    if (apArg2 != 0)
+    if (f != 0)
     {
         hkpBridgeConstraintAtom_init(apArg1, apArg1->m_constraintData);
     }

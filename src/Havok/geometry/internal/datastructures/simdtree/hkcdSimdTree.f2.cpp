@@ -161,22 +161,22 @@ namespace hkcdSimdTreeUtils
 void hkcdSimdTreeUtils::Build::splitRangeInFourSinglePass(
 	hkcdSimdTree::BuildContext& context,
 	const Range& range,
-	Range* __restrict outRanges)
+	Range* __restrict ranges)
 {
-	hkVector4f mean;
-	mean.setZero();
+	hkVector4f means;
+	means.setZero();
 	hkAabb bounds;
-	computeMeansAndBounds(context, range, &mean, &bounds);
+	computeMeansAndBounds(context, range, &means, &bounds);
 	hkVector4f extents;
 	extents.setSub(bounds.m_max, bounds.m_min);
-	const int axis = extents.getIndexOfMaxComponent<3>();
-	const hkReal p0 = mean(axis);
-	const hkReal p1 = (bounds.m_min(axis) + p0) / 2.0f;
-	const hkReal p2 = (bounds.m_max(axis) + p0) / 2.0f;
+	const int axisIndex = extents.getIndexOfMaxComponent<3>();
+	const hkReal axisValue0 = means(axisIndex);
+	const hkReal axisValue1 = (bounds.m_min(axisIndex) + axisValue0) / 2.0f;
+	const hkReal axisValue2 = (bounds.m_max(axisIndex) + axisValue0) / 2.0f;
 	Range half[2];
-	splitRange(context, range, axis, p0, 2, &half[0], &half[1]);
-	splitRange(context, half[0], axis, p1, 1, &outRanges[0], &outRanges[1]);
-	splitRange(context, half[1], axis, p2, 1, &outRanges[2], &outRanges[3]);
+	splitRange(context, range, axisIndex, axisValue0, 2, &half[0], &half[1]);
+	splitRange(context, half[0], axisIndex, axisValue1, 1, &ranges[0], &ranges[1]);
+	splitRange(context, half[1], axisIndex, axisValue2, 1, &ranges[2], &ranges[3]);
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_splitRangeInFourSinglePass
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -333,17 +333,17 @@ namespace hkcdSimdTreeUtils
 void hkcdSimdTreeUtils::Build::splitRangeInTwo(
 	hkcdSimdTree::BuildContext& context,
 	const Range& range,
-	Range* __restrict left,
-	Range* __restrict right)
+	Range* __restrict lRange,
+	Range* __restrict rRange)
 {
-	hkVector4f mean;
-	mean.setZero();
+	hkVector4f means;
+	means.setZero();
 	hkAabb bounds;
-	computeMeansAndBounds(context, range, &mean, &bounds);
+	computeMeansAndBounds(context, range, &means, &bounds);
 	hkVector4f extents;
 	extents.setSub(bounds.m_max, bounds.m_min);
-	const int axis = extents.getIndexOfMaxComponent<3>();
-	splitRange(context, range, axis, mean(axis), 1, left, right);
+	const int axisIndex = extents.getIndexOfMaxComponent<3>();
+	splitRange(context, range, axisIndex, means(axisIndex), 1, lRange, rRange);
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_splitRangeInTwo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

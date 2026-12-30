@@ -64,10 +64,10 @@ namespace ns_PlayerCamera_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCamera_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerCamera_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCamera_lambda_3917b636_operator_call
@@ -79,10 +79,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCamera_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PlayerCamera_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -293,13 +293,13 @@ void PlayerCamera::SetEnabled(bool abEnabled)
         mode = 2;
     }
 
-    struct Vec4 { float x, y, z, w; } pos;
+    struct Vec4 { float x, y, z, w; } bodyTransl;
     float s = fBS2HkScaleSC_PlayerCamera;
-    pos.x = s * src->m_x;
-    pos.y = s * src->m_y;
-    pos.z = s * src->m_z;
-    pos.w = 0.0f;
-    m_world->setBodyPosition(m_bodyId, *(hkVector4f const*)&pos, hknpActivationBehavior::ACTIVE);
+    bodyTransl.x = s * src->m_x;
+    bodyTransl.y = s * src->m_y;
+    bodyTransl.z = s * src->m_z;
+    bodyTransl.w = 0.0f;
+    m_world->setBodyPosition(m_bodyId, *(hkVector4f const*)&bodyTransl, hknpActivationBehavior::ACTIVE);
     m_world->setBodyVelocity(m_bodyId, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
 
     if (token)
@@ -346,9 +346,9 @@ void PlayerCamera_StopAutoVanityMode(PlayerCamera* camera);            // the ca
 // src: RTTI (slot 1 of PlayerCamera's vtable for its event-sink base at +0x48); the function's name is not known.
 // Runs the off update for a cleared event; otherwise, with +0x15C set, the manager agreeing, the two camera targets
 // not the same and no menus open, runs the camera's update. Continues the event chain (0).
-uint32_t PlayerCamera_ProcessEvent_IdleInputEvent(PlayerCamera* sink, const bool* event)
+uint32_t PlayerCamera_ProcessEvent_IdleInputEvent(PlayerCamera* sink, const bool* arEvent)
 {
-    if (*event) {
+    if (*arEvent) {
         if (sink->unk15C && PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
             PlayerCameraTargetsView* targets = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
             if ((!targets->unk28 || targets->unk28 != targets->unkF8) && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1E0 <= 0) {
@@ -441,16 +441,16 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void FirstPersonState_GetGeometryOffset(void* child, float* out);
 
-void PlayerCamera::PlayerCamera_Get1stPersonGeometryOffset(float* out)
+void PlayerCamera::PlayerCamera_Get1stPersonGeometryOffset(float* arOffset)
 {
     void* c = child;
     if (c) {
-        FirstPersonState_GetGeometryOffset(c, out);
+        FirstPersonState_GetGeometryOffset(c, arOffset);
         return;
     }
-    out[0] = NiPoint3_ZERO;
-    out[1] = NiPoint3_ZERO_y;
-    out[2] = NiPoint3_ZERO_z;
+    arOffset[0] = NiPoint3_ZERO;
+    arOffset[1] = NiPoint3_ZERO_y;
+    arOffset[2] = NiPoint3_ZERO_z;
 }
 }   // namespace ns_PlayerCamera_Get1stPersonGeometryOffset
 
@@ -549,14 +549,14 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void PlayerCamera::PlayerCamera_Get1stPersonDampeningOffset(NiPoint3& out)
+void PlayerCamera::PlayerCamera_Get1stPersonDampeningOffset(NiPoint3& arOffset)
 {
     if (holder)
-        out = holder->position;
+        arOffset = holder->position;
     else {
-        out.x = NiPoint3_ZERO;
-        out.y = NiPoint3_ZERO_y;
-        out.z = NiPoint3_ZERO_z;
+        arOffset.x = NiPoint3_ZERO;
+        arOffset.y = NiPoint3_ZERO_y;
+        arOffset.z = NiPoint3_ZERO_z;
     }
 }
 }   // namespace ns_PlayerCamera_Get1stPersonDampeningOffset
@@ -796,10 +796,10 @@ struct PlayerCamera {
     void PlayerCamera_SetSittingRotation(float a_value);
 };
 
-void PlayerCamera::PlayerCamera_SetSittingRotation(float a_value)
+void PlayerCamera::PlayerCamera_SetSittingRotation(float afNewRotation)
 {
     if (inner) {
-        inner->value = a_value;
+        inner->value = afNewRotation;
     }
 }
 }   // namespace ns_PlayerCamera_SetSittingRotation
@@ -846,7 +846,7 @@ extern CameraController* pPlayer_2;
 
 void Actor_SetLooking(CameraController* controller, float vertical);
 
-void PlayerCamera::SetSittingRotationPitch(float horizontal, float vertical)
+void PlayerCamera::SetSittingRotationPitch(float afRotation, float afPitch)
 {
     CameraState* active = activeState;
     if (active)
@@ -854,15 +854,15 @@ void PlayerCamera::SetSittingRotationPitch(float horizontal, float vertical)
         CameraState* preferred = preferredState;
         if (activeState == preferred)
         {
-            preferred->offsets.horizontal = horizontal;
-            preferred->offsets.vertical = vertical;
+            preferred->offsets.horizontal = afRotation;
+            preferred->offsets.vertical = afPitch;
         }
         else if (activeState && active->stateId >= 8)
         {
-            CameraOffsets offsets = NiPoint2_ZERO;
-            offsets.horizontal = horizontal;
-            rig->offsets = offsets;
-            Actor_SetLooking(pPlayer_2, vertical);
+            CameraOffsets freeRotation = NiPoint2_ZERO;
+            freeRotation.horizontal = afRotation;
+            rig->offsets = freeRotation;
+            Actor_SetLooking(pPlayer_2, afPitch);
         }
     }
 }
@@ -1262,15 +1262,15 @@ struct PlayerCamera {
     void* ptr120;
 };
 
-extern "C" void PlayerCamera_Get3rdPersonShoulderOffset(PlayerCamera* self, float* out)
+extern "C" void PlayerCamera_Get3rdPersonShoulderOffset(PlayerCamera* self, float* arOffset)
 {
     if (self->ptr120 != nullptr) {
-        ThirdPersonState_GetShoulderOffset(self->ptr120, out);
+        ThirdPersonState_GetShoulderOffset(self->ptr120, arOffset);
         return;
     }
-    out[0] = NiPoint3_ZERO;
-    out[1] = NiPoint3_ZERO_y;
-    out[2] = NiPoint3_ZERO_z;
+    arOffset[0] = NiPoint3_ZERO;
+    arOffset[1] = NiPoint3_ZERO_y;
+    arOffset[2] = NiPoint3_ZERO_z;
 }
 }   // namespace ns_PlayerCamera_Get3rdPersonShoulderOffset
 
@@ -1286,15 +1286,15 @@ struct PlayerCamera {
     void* ptr120;
 };
 
-extern "C" void PlayerCamera_Get3rdPersonRootOffset(PlayerCamera* self, float* out)
+extern "C" void PlayerCamera_Get3rdPersonRootOffset(PlayerCamera* self, float* arOffset)
 {
     if (self->ptr120 != nullptr) {
-        ThirdPersonState_GetRootOffset(self->ptr120, out);
+        ThirdPersonState_GetRootOffset(self->ptr120, arOffset);
         return;
     }
-    out[0] = NiPoint3_ZERO;
-    out[1] = NiPoint3_ZERO_y;
-    out[2] = NiPoint3_ZERO_z;
+    arOffset[0] = NiPoint3_ZERO;
+    arOffset[1] = NiPoint3_ZERO_y;
+    arOffset[2] = NiPoint3_ZERO_z;
 }
 }   // namespace ns_PlayerCamera_Get3rdPersonRootOffset
 
@@ -1674,9 +1674,9 @@ struct PlayerCamera
     uint8_t bAllowAutoVanityMode;
 };
 
-extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, bool flag)
+extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, bool abFlag)
 {
-    if (flag != 0)
+    if (abFlag != 0)
     {
         if (bDisableAutoVanityMode_G_uValue_str == 0)
         {
@@ -2022,14 +2022,14 @@ void PlayerCamera_StartVATSMode(char* self) {
         return;
     }
     void* owner = *reinterpret_cast<void**>(self + 0x28);
-    void* item[2];
+    void* currentCameraPos[2];
     typedef void (*ItemSlot)(void* self, void** out);
-    reinterpret_cast<ItemSlot>((*reinterpret_cast<void***>(owner))[13])(owner, item);
+    reinterpret_cast<ItemSlot>((*reinterpret_cast<void***>(owner))[13])(owner, currentCameraPos);
     void* current = *reinterpret_cast<void**>(self + 0x28);
     if (current != nullptr && current == *reinterpret_cast<void**>(self + 0x140)) {
-        DialogueCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0x140), item);
+        DialogueCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0x140), currentCameraPos);
     } else {
-        VATSCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0xf0), item);
+        VATSCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0xf0), currentCameraPos);
     }
     void* value = *reinterpret_cast<void**>(self + 0xf0);
     current = *reinterpret_cast<void**>(self + 0x28);
@@ -2471,10 +2471,10 @@ extern "C" void* PlayerCamera_PopState(void*);
 extern "C" uint32_t BSTArray_Add_PlayerCamera(void*, void*);
 extern "C" uint32_t BSTArray_Add_PlayerCamera_2(void*, void*);
 
-void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
+void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
 {
-    unsigned char tmp[16];
-    StackObj20 tmp2;
+    unsigned char currCameraRot[16];
+    StackObj20 currCameraPos;
     if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8)
     {
         void* result = PlayerCamera_PopState(this);
@@ -2482,8 +2482,8 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
     }
     else
     {
-        spCurrentState_pPtr->GetRotation(tmp);
-        PlayerCamera_GetCameraPosition(this, &tmp2, true);
+        spCurrentState_pPtr->GetRotation(currCameraRot);
+        PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
         Object3* value11;
         void* value5 = mf8;
         if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == m110)
@@ -2497,12 +2497,12 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
             TESCamera_SetState(this, value5);
             value11 = (Object3*)value5;
         }
-        value11->m28 = tmp2.m0;
-        value11->m2c = tmp2.m4;
-        value11->m30 = tmp2.m8;
-        FreeCameraState_SetRotation(value11, tmp);
+        value11->m28 = currCameraPos.m0;
+        value11->m2c = currCameraPos.m4;
+        value11->m30 = currCameraPos.m8;
+        FreeCameraState_SetRotation(value11, currCameraRot);
     }
-    if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8 && apArg2)
+    if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8 && abFreezeTime)
     {
         appMain->m2a = 1;
         return;
@@ -2560,17 +2560,17 @@ void PlayerCamera::ToggleTrailerCameraMode()
     this->customPose = customPose;
     if (customPose)
     {
-        Rotation rotation;
+        Rotation currCameraRot;
         TESCameraState* source = this->source;
-        source->dispatch->readRotation(source, &rotation);
+        source->dispatch->readRotation(source, &currCameraRot);
 
-        Vector3 position;
-        PlayerCamera_GetCameraPosition(this, &position, true);
+        Vector3 currCameraPos;
+        PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
         CameraPose* pose = this->pose;
-        pose->position.x = position.x;
-        pose->position.y = position.y;
-        pose->position.z = position.z;
-        FreeCameraState_SetRotation(pose, &rotation);
+        pose->position.x = currCameraPos.x;
+        pose->position.y = currCameraPos.y;
+        pose->position.z = currCameraPos.z;
+        FreeCameraState_SetRotation(pose, &currCameraRot);
     }
 }
 }   // namespace ns_PlayerCamera_ToggleTrailerCameraMode
@@ -2805,8 +2805,8 @@ void PlayerCamera::StartTweenMenuMode()
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->bAllowAutoVanityMode = false;
         if (IsInThirdPerson())
             static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(spCurrentState))->bPreserveRotation = true;
-        NiQuaternion kRotation;
-        spCurrentState->GetRotation(kRotation);
+        NiQuaternion rotation;
+        spCurrentState->GetRotation(rotation);
         TESCameraState* pTweenState = CameraStatesA[6];
         if (spCurrentState && spCurrentState == pTweenState)
             BSTArray_Add_PlayerCamera(&TempReturnStatesA, pTweenState);
@@ -2814,7 +2814,7 @@ void PlayerCamera::StartTweenMenuMode()
             BSTArray_Add_PlayerCamera_2(&TempReturnStatesA, spCurrentState);
             SetCameraState(pTweenState);
         }
-        static_cast<TweenMenuCameraState*>(pTweenState)->kRotation = kRotation;
+        static_cast<TweenMenuCameraState*>(pTweenState)->kRotation = rotation;
     }
 }
 }   // namespace ns_PlayerCamera_StartTweenMenuMode
@@ -3010,31 +3010,31 @@ void HorseCameraState_SetMount(void*, void*);
 void HorseCameraState_Init(void*);
 void PlayerCamera_PushState(PlayerCamera*, int);
 
-void PlayerCamera::StartMountMode(Object2* apArg2)
+void PlayerCamera::StartMountMode(Object2* arspMount)
 {
     int tmp;
     void* mount;
-    if ((spCurrentState_pPtr == 0 || spCurrentState_pPtr != m130) && apArg2->m0 != 0)
+    if ((spCurrentState_pPtr == 0 || spCurrentState_pPtr != m130) && arspMount->m0 != 0)
     {
         int value2;
-        if ((apArg2->m0->m_uiRefCount & 0x3ff) == 0)
+        if ((arspMount->m0->m_uiRefCount & 0x3ff) == 0)
         {
             value2 = BSUntypedPointerHandle_21_5_hNull;
         }
         else
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, apArg2->m0);
+            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, arspMount->m0);
             value2 = tmp;
         }
         (&hCameraTarget_iBits)[0] = value2;
         mount = m130;
-        if (apArg2->m0 != 0 && (apArg2->m0->m_uiRefCount & 0x3ff) == 0)
+        if (arspMount->m0 != 0 && (arspMount->m0->m_uiRefCount & 0x3ff) == 0)
         {
             tmp = BSUntypedPointerHandle_21_5_hNull;
         }
         else
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, apArg2->m0);
+            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, arspMount->m0);
         }
         HorseCameraState_SetMount(mount, &tmp);
         HorseCameraState_Init(mount);
@@ -3344,13 +3344,13 @@ struct PlayerCamera
     void* ptr_140;
 };
 
-extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera* self, void* rdx_val, TESObjectREFR* r8_val, TESObjectREFR* r9_val)
+extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera* self, void* apCameraList, TESObjectREFR* apLocationRef, TESObjectREFR* apTargetRef)
 {
-    if (r8_val != nullptr)
+    if (apLocationRef != nullptr)
     {
-        if (r9_val != nullptr)
+        if (apTargetRef != nullptr)
         {
-            if (rdx_val != nullptr)
+            if (apCameraList != nullptr)
             {
                 void* rcx_val = self->ptr_140;
                 if (rcx_val != nullptr)
@@ -4267,12 +4267,12 @@ struct Node {
     virtual void unk88(uint8_t enabled);
 };
 
-void PlayerCamera::ProcessWeaponDrawnChange(bool enabled)
+void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 {
     uint32_t index = Actor_IsOnMount(pPlayer_2) ? 10 : 8;
     Node* node = slots[index];
     if (node) {
-        node->unk88(enabled);
+        node->unk88(abDrawn);
     }
 }
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
@@ -4312,10 +4312,10 @@ struct PlayerCamera {
 };
 
 // Sets the part's setting, if there is a part.
-void PlayerCamera::PlayerCamera_Set1stPersonCameraPitchOverride(bool value)
+void PlayerCamera::PlayerCamera_Set1stPersonCameraPitchOverride(bool abEnable)
 {
     if (part)
-        part->setting = value;
+        part->setting = abEnable;
 }
 }   // namespace ns_PlayerCamera_Set1stPersonCameraPitchOverride
 
@@ -4354,19 +4354,19 @@ struct Object3
 unsigned char BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 float Actor_GetLooking(void*);
 
-void PlayerCamera::SetZeroOutPitch(bool apArg2)
+void PlayerCamera::SetZeroOutPitch(bool abEnable)
 {
-    void* tmp;
-    bZeroOutPitch = apArg2;
-    tmp = 0;
-    if (apArg2 != 0)
+    void* spcameraTarget;
+    bZeroOutPitch = abEnable;
+    spcameraTarget = 0;
+    if (abEnable != 0)
     {
-        unsigned char result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m64, &tmp);
-        Object2* value4 = (Object2*)tmp;
+        unsigned char result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m64, &spcameraTarget);
+        Object2* value4 = (Object2*)spcameraTarget;
         if (result != 0)
         {
-            void* value2 = tmp;
-            float result2 = Actor_GetLooking(tmp);
+            void* value2 = spcameraTarget;
+            float result2 = Actor_GetLooking(spcameraTarget);
             fTimeInPitchZero = 0;
             fOriginalPitchToZero = result2;
             value4 = (Object2*)value2;
@@ -4466,7 +4466,7 @@ struct TESObjectREFR {
     void** vtable;
 };
 
-extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self, uint32_t flags)
+extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self, uint32_t auiCollisionGroup)
 {
     void* rax = reinterpret_cast<void*(*)(TESObjectREFR*)>(self.vtable[0x8c])(&self);
     void* rdi = rax;
@@ -4477,7 +4477,7 @@ extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self,
         uint32_t* p = static_cast<uint32_t*>(bhkNPCollisionObject_GetCollisionFilterInfo(r, &out));
         ebx = *p & 0x7f;
     }
-    TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, rdi, ebx, flags);
+    TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, rdi, ebx, auiCollisionGroup);
 }
 }   // namespace ns_PlayerCamera_RestoreReferenceCollisionGroup
 
@@ -4567,9 +4567,9 @@ struct PlayerCamera
 };
 
 // Returns the item at the index.
-void* PlayerCamera::PlayerCamera_QCameraState(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QCameraState(uint32_t auiState) const
 {
-    return items[index];
+    return items[auiState];
 }
 }   // namespace ns_PlayerCamera_QCameraState
 
@@ -4585,9 +4585,9 @@ struct PlayerCamera
 };
 
 // Returns the item at the index.
-void* PlayerCamera::PlayerCamera_QCameraState_2(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QCameraState_2(uint32_t auiState) const
 {
-    return items[index];
+    return items[auiState];
 }
 }   // namespace ns_PlayerCamera_QCameraState_2
 
@@ -4606,9 +4606,9 @@ struct PlayerCamera
     void* slots[1];
 };
 
-bool PlayerCamera::PlayerCamera_QCameraEquals(unsigned int a_slot) const
+bool PlayerCamera::PlayerCamera_QCameraEquals(unsigned int auiState) const
 {
-    return current && current == slots[a_slot];
+    return current && current == slots[auiState];
 }
 }   // namespace ns_PlayerCamera_QCameraEquals
 
@@ -4624,9 +4624,9 @@ struct PlayerCamera
 };
 
 // Returns the item at the index.
-void* PlayerCamera::PlayerCamera_QThirdPersonCameraState(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QThirdPersonCameraState(uint32_t auiState) const
 {
-    return items[index];
+    return items[auiState];
 }
 }   // namespace ns_PlayerCamera_QThirdPersonCameraState
 
@@ -4642,9 +4642,9 @@ struct PlayerCamera
 };
 
 // Returns the item at the index.
-void* PlayerCamera::PlayerCamera_QThirdPersonCameraState_2(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QThirdPersonCameraState_2(uint32_t auiState) const
 {
-    return items[index];
+    return items[auiState];
 }
 }   // namespace ns_PlayerCamera_QThirdPersonCameraState_2
 
@@ -4703,9 +4703,9 @@ struct PlayerCamera
     TESCameraState* PlayerCamera_PushStateQuick(uint32_t index);
 };
 
-TESCameraState* PlayerCamera::PlayerCamera_PushStateQuick(uint32_t index)
+TESCameraState* PlayerCamera::PlayerCamera_PushStateQuick(uint32_t aeState)
 {
-    TESCameraState* item = table.items[index];
+    TESCameraState* item = table.items[aeState];
     TESCameraState** slot = &current;
     table.BSTArray_Add_PlayerCamera_2(slot);
     TESCameraState* old = *slot;
@@ -4956,10 +4956,10 @@ struct Manager
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-bool PlayerCamera_lambda_426cc64a_operator_call(const uint32_t& a_key, void* const& a_value)
+bool PlayerCamera_lambda_426cc64a_operator_call(const uint32_t& a_key, void* const& aHandle)
 {
-	if (a_value)
-		BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table.BSResource_Streamer_RescheduleEntry_BSAnimationDBData(a_value, a_key);
+	if (aHandle)
+		BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table.BSResource_Streamer_RescheduleEntry_BSAnimationDBData(aHandle, a_key);
 	return false;
 }
 }   // namespace ns_PlayerCamera_lambda_426cc64a_operator_call
@@ -4969,10 +4969,10 @@ namespace ns_PlayerCamera_lambda_91449d16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCamera_lambda_91449d16_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerCamera_lambda_91449d16_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCamera_lambda_91449d16_operator_call
@@ -4984,10 +4984,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCamera_lambda_738ab4e1_operator_call(void* context, ManagedObject* const& object)
+bool PlayerCamera_lambda_738ab4e1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -5004,10 +5004,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCamera_lambda_738ab4e1_helper_func_cdecl(ManagedObject* const& object)
+bool PlayerCamera_lambda_738ab4e1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -5033,9 +5033,9 @@ namespace ns_PlayerCamera_lambda_e272b9fc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool PlayerCamera_lambda_e272b9fc_helper_func_cdecl(void* entry)
+bool PlayerCamera_lambda_e272b9fc_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerCamera_lambda_e272b9fc_helper_func_cdecl
@@ -5044,13 +5044,13 @@ bool PlayerCamera_lambda_e272b9fc_helper_func_cdecl(void* entry)
 namespace ns_PlayerCamera_lambda_9c90f6ec_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int PlayerCamera_lambda_9c90f6ec_operator_call(const EntryFilter* self, const void* const* entry)
+int PlayerCamera_lambda_9c90f6ec_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -5086,9 +5086,9 @@ struct Functor
     }
 };
 
-uint32_t PlayerCamera_lambda_c6aa403a_operator_call(Functor* self, Form** form)
+uint32_t PlayerCamera_lambda_c6aa403a_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_PlayerCamera_lambda_c6aa403a_operator_call
 
@@ -5197,8 +5197,8 @@ struct SmallArr {
 
 // Scans inline-or-heap array storage linearly for *key and returns its index or -1.
 // src: reasoned name
-int32_t FindKey(SmallArr* arr, const uint64_t* key) {
-    return arr->Find(key);
+int32_t FindKey(SmallArr* arArray, const uint64_t* arValue) {
+    return arArray->Find(arValue);
 }
 }   // namespace ns_Find_TESCameraState_104_BleedoutCameraState
 
@@ -5229,8 +5229,8 @@ struct SmallArr {
 
 // Scans inline-or-heap array storage linearly for *key and returns its index or -1.
 // src: reasoned name
-int32_t FindKey(SmallArr* arr, const uint64_t* key) {
-    return arr->Find(key);
+int32_t FindKey(SmallArr* arArray, const uint64_t* arValue) {
+    return arArray->Find(arValue);
 }
 }   // namespace ns_Find_PlayerCamera_3
 
@@ -5261,8 +5261,8 @@ struct SmallArr {
 
 // Scans inline-or-heap array storage linearly for *key and returns its index or -1.
 // src: reasoned name
-int32_t FindKey(SmallArr* arr, const uint64_t* key) {
-    return arr->Find(key);
+int32_t FindKey(SmallArr* arArray, const uint64_t* arValue) {
+    return arArray->Find(arValue);
 }
 }   // namespace ns_Find_PlayerCamera_4
 
@@ -5423,13 +5423,13 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern unsigned char FreeCameraState_vftable[];
 
-FreeCameraState* FreeCameraState_ctor(FreeCameraState* apArg1, void* apArg2, unsigned int apArg3)
+FreeCameraState* FreeCameraState_ctor(FreeCameraState* apArg1, void* arCamera, unsigned int auiID)
 {
     apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = FreeCameraState_vftable;
     apArg1->InputEventHandlingEnabled = 1;
-    apArg1->rCamera = apArg2;
-    apArg1->uiID = apArg3;
+    apArg1->rCamera = arCamera;
+    apArg1->uiID = auiID;
     apArg1->Translation_x = NiPoint3_ZERO;
     apArg1->Translation_y = NiPoint3_ZERO_y;
     apArg1->Translation_z = NiPoint3_ZERO_z;
@@ -5996,13 +5996,13 @@ struct EntryPointerSmallArray : BSTSmallArrayHeapAllocator<0x68> {
 };
 
 // Appends a copy of a_item; returns its index, or -1 when the array could not grow.
-uint32_t EntryPointerSmallArray::BSTArray_Add_PlayerCamera_2(const EntryPointer& a_item)
+uint32_t EntryPointerSmallArray::BSTArray_Add_PlayerCamera_2(const EntryPointer& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x68> > functor(this);
     uint32_t index = base.AddUninitialized(functor, capacity, sizeof(EntryPointer));
     if (index != 0xFFFFFFFF) {
         EntryPointer* items = local ? reinterpret_cast<EntryPointer*>(data.inlineData) : static_cast<EntryPointer*>(data.heap);
-        new (&items[index]) EntryPointer(a_item);
+        new (&items[index]) EntryPointer(aValue);
     }
     return index;
 }
@@ -6135,17 +6135,17 @@ struct ElementArray
     RefCounted* elements;
 };
 
-void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
     RefCounted** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (RefCounted**)object->elements;
-    RefCounted** current = elements + index;
-    if (count != 0)
+    RefCounted** current = elements + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             RefCounted* element = *current;
@@ -6188,9 +6188,9 @@ struct Arr {
 };
 
 // src: PC_PDB_2019 0x1412500c0
-void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
-    if (count == size) {
+    if (aiHowMany == size) {
         if (arr->GetData()) {
             Ref** it = arr->GetData();
             if (size) {
@@ -6208,9 +6208,9 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t index, uint32_t count) {
         }
         return;
     }
-    Ref** it = arr->GetData() + index;
-    if (count) {
-        size_t i = count;
+    Ref** it = arr->GetData() + aiIndex;
+    if (aiHowMany) {
+        size_t i = aiHowMany;
         do {
             Ref* p = *it;
             if (p && _InterlockedDecrement(&p->refCount) == 0) {
@@ -6220,9 +6220,9 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t index, uint32_t count) {
             --i;
         } while (i);
     }
-    uint32_t moveCount = arr->base.size - index - count;
-    arr->base.MoveItems(arr->GetData(), index, index + count, moveCount, sizeof(Ref*));
-    arr->base.size -= count;
+    uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
+    arr->base.MoveItems(arr->GetData(), aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Ref*));
+    arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Remove_TESCameraState
 

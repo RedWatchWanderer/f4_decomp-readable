@@ -161,15 +161,15 @@ unsigned int GameScript_mem_MiscObject_GetObjectComponentCount(
     BSScript::IVirtualMachine* apVM,
     unsigned int auiStackID,
     TESObjectMISC* apSelf,
-    BGSComponent* apComponent)
+    BGSComponent* arg1)
 {
     unsigned int retVal = 0;
-    if (apComponent)
+    if (arg1)
     {
         apSelf->ForEachComponent(
             [&](BGSComponent* apEntryComponent, uint32_t auiCount) -> BSContainer::ForEachResult
             {
-                if (apEntryComponent == apComponent)
+                if (apEntryComponent == arg1)
                     retVal = auiCount;
                 return BSContainer::kContinue;
             });
@@ -248,13 +248,13 @@ public:
 };
 
 // Reasoned: registers MiscObject.GetObjectComponentCount with the virtual machine.
-void GameScript_BindTESObjectMISCToScript(VirtualMachine** vm)
+void GameScript_BindTESObjectMISCToScript(VirtualMachine** apVM)
 {
     MemoryContextScope context(0x17);
     void* memory = MemoryManager::GetSingleton().Allocate(sizeof(NativeFunction), 0, false);
     NativeFunction* function =
-        memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(str_GetObjectComponentCount, str_MiscObject, GameScript_mem_MiscObject_GetObjectComponentCount, vm) : NULL;
-    (*vm)->RegisterFunction(function);
+        memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(str_GetObjectComponentCount, str_MiscObject, GameScript_mem_MiscObject_GetObjectComponentCount, apVM) : NULL;
+    (*apVM)->RegisterFunction(function);
 }
 }   // namespace ns_GameScript_BindTESObjectMISCToScript
 
@@ -360,10 +360,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_34
 
@@ -408,14 +408,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x8);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x8);
 	stateScope.Restore();
 	return this;
 }

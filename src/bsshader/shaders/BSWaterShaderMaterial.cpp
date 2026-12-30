@@ -154,9 +154,9 @@ struct BSWaterShaderMaterial : BSShaderMaterial {
 };
 
 // src: RTTI BSWaterShaderMaterial and BSShaderMaterial virtual slot 2
-void BSWaterShaderMaterial::CopyMembers(const BSShaderMaterial* other) {
-    BSShaderMaterial_CopyMembers(this, other);
-    const BSWaterShaderMaterial* water = static_cast<const BSWaterShaderMaterial*>(other);
+void BSWaterShaderMaterial::CopyMembers(const BSShaderMaterial* apSource) {
+    BSShaderMaterial_CopyMembers(this, apSource);
+    const BSWaterShaderMaterial* water = static_cast<const BSWaterShaderMaterial*>(apSource);
     shallow = water->shallow;
     deep = water->deep;
     reflection = water->reflection;
@@ -369,10 +369,10 @@ void* BSMaterialManager_RegisterMaterial(void* factory, BSShaderMaterial* descri
 void BSWaterShaderMaterial_CreateDefault()
 {
     if (!BSWaterShaderMaterial_pWaterDefault) {
-        BSWaterShaderMaterial description;
-        BSWaterShaderMaterial_ctor(&description);
-        BSWaterShaderMaterial_pWaterDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, reinterpret_cast<BSShaderMaterial*>(&description), 0, 0);
-        BSWaterShaderMaterial_dtor(&description);
+        BSWaterShaderMaterial def;
+        BSWaterShaderMaterial_ctor(&def);
+        BSWaterShaderMaterial_pWaterDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, reinterpret_cast<BSShaderMaterial*>(&def), 0, 0);
+        BSWaterShaderMaterial_dtor(&def);
     }
 }
 }   // namespace ns_BSWaterShaderMaterial_CreateDefault
@@ -399,10 +399,10 @@ struct Object;
 void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-204 handle for the object and value.
-uint32_t BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
+uint32_t BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer(Object* aData, uint32_t aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC(&handle, object, 204, value);
+    BSCRC32_GenerateCRC(&handle, aData, 204, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer

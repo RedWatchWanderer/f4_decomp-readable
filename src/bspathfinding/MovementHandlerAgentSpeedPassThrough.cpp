@@ -112,11 +112,11 @@ extern const void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThro
 extern const void* AutoRegisterCreator_vftable_MovementHandlerAgentSpeedPassThrough[];
 
 // Registers the MovementHandlerAgentSpeedPassThrough creator under its name.
-const void** AutoRegisterCreator_MovementHandlerAgentSpeedPassThrough(const void** self, const BSFixedString& name)  // src: RTTI
+const void** AutoRegisterCreator_MovementHandlerAgentSpeedPassThrough(const void** self, const BSFixedString& arIdentifier)  // src: RTTI
 {
     *self = AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
     const void* creator = self;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(name, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(arIdentifier, creator);
     *self = AutoRegisterCreator_vftable_MovementHandlerAgentSpeedPassThrough;
     return self;
 }

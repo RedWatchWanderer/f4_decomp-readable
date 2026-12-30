@@ -104,42 +104,42 @@ static __forceinline void Apply(Object* object, Object* fieldObject,
     BSSoundHandle_Play(object);
 }
 
-void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* source, NiAVObject& subject,
-                   Object* first, Object* second)
+void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* arMapping, NiAVObject& arSoundNode,
+                   Object* arAttackHandle, Object* arReverbHandle)
 {
     float scale = BSTimer_fGlobalTimeMultiplierTarget;
     float factor = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, 0) * scale;
-    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &subject.m_kWorld_m_Translate_x);
+    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &arSoundNode.m_kWorld_m_Translate_x);
 
     Object* fieldObject;
     bool high;
-    if (source->pVATSDescriptor && factor <= source->fVATSDescThreshold)
+    if (arMapping->pVATSDescriptor && factor <= arMapping->fVATSDescThreshold)
     {
-        fieldObject = source->pVATSDescriptor;
+        fieldObject = arMapping->pVATSDescriptor;
         high = true;
     }
     else
     {
-        fieldObject = source->pDescriptor;
+        fieldObject = arMapping->pDescriptor;
         high = false;
     }
 
     if (fieldObject)
-        Apply(first, fieldObject, &subject, value);
+        Apply(arAttackHandle, fieldObject, &arSoundNode, value);
 
     if (high)
         return;
 
-    Object* secondaryField = BGSSoundKeywordMapping_GetReverbDescriptor(source, TESAudio_QCurrentReverbClass());
+    Object* secondaryField = BGSSoundKeywordMapping_GetReverbDescriptor(arMapping, TESAudio_QCurrentReverbClass());
     if (!secondaryField)
     {
         if (!TESAudio_QCurrentSpaceIsExterior())
             return;
-        secondaryField = source->pExteriorTail;
+        secondaryField = arMapping->pExteriorTail;
         if (!secondaryField)
             return;
     }
-    Apply(second, secondaryField, &subject, value);
+    Apply(arReverbHandle, secondaryField, &arSoundNode, value);
 }
 }   // namespace ns_TESAudio_PlayWeaponFireSounds
 

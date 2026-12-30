@@ -33,8 +33,8 @@ inline void Reset(char* apThis, Lambda aLambda)
 	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(aLambda, Allocator());
 }
 
-void* BSTThreadScrapFunction_BSFixedString_cdecl_void_ctor_lambda_193429bc(char* apThis, const Lambda* apLambda)
+void* BSTThreadScrapFunction_BSFixedString_cdecl_void_ctor_lambda_193429bc(char* apThis, const Lambda* aFunc)
 {
-	Reset(apThis, *apLambda);
+	Reset(apThis, *aFunc);
 	return apThis;
 }

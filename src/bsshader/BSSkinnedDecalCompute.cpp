@@ -18,7 +18,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
 
-void BSSkinnedDecalCompute_InitSDM(unsigned __int64 auiArg0)
+void BSSkinnedDecalCompute_InitSDM(unsigned __int64 apStream)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -33,7 +33,7 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 auiArg0)
 	v0 = r2;
 	}
 	BSSkinnedDecalCompute_pSkinnedDecalCS = v0;
-	BSComputeShader_LoadTechniquesFromStream(v0, auiArg0);
+	BSComputeShader_LoadTechniquesFromStream(v0, apStream);
 }
 }   // namespace ns_BSSkinnedDecalCompute_InitSDM
 

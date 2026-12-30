@@ -107,10 +107,10 @@ struct hkWin32StreamWriter
 
 extern unsigned char hkWin32StreamWriter_vftable[];
 
-hkWin32StreamWriter* hkWin32StreamWriter_ctor(hkWin32StreamWriter* apArg1, void* apArg2)
+hkWin32StreamWriter* hkWin32StreamWriter_ctor(hkWin32StreamWriter* apArg1, void* handle)
 {
     apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
+    apArg1->m10 = handle;
     apArg1->m0 = hkWin32StreamWriter_vftable;
     return apArg1;
 }
@@ -170,15 +170,15 @@ struct hkWin32StreamWriter {
 
 void hkWin32StreamWriter_close(hkWin32StreamWriter* file);
 
-int hkWin32StreamWriter_write(hkWin32StreamWriter* file, const void* buffer, int length)
+int hkWin32StreamWriter_write(hkWin32StreamWriter* file, const void* buf, int nbytes)
 {
     void* handle = file->m_handle;
-    if (handle == (void*)-1 || length <= 0)
+    if (handle == (void*)-1 || nbytes <= 0)
         return 0;
 
     DWORD bytesWritten;
     LPOVERLAPPED overlapped = 0;
-    WriteFile(handle, buffer, (DWORD)length, &bytesWritten, overlapped);
+    WriteFile(handle, buf, (DWORD)nbytes, &bytesWritten, overlapped);
     if (bytesWritten == 0)
         hkWin32StreamWriter_close(file);
 

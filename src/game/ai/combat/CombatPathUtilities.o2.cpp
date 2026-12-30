@@ -1416,13 +1416,13 @@ struct FlyingAttackPath
 };
 
 // src: reasoned name — constructs the base, copies the members, installs the vtable.
-FlyingAttackPath* FlyingAttackPath_Ctor(FlyingAttackPath* self, void* arg2,
-                                        const PathSource* source, void* arg4)
+FlyingAttackPath* FlyingAttackPath_Ctor(FlyingAttackPath* self, void* apActor,
+                                        const PathSource* arRequest, void* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(self, arg2, arg4);
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
 
-    self->m_kRef = source->m_kRef;
-    self->m_uiFieldA0 = source->m_uiField8;
+    self->m_kRef = arRequest->m_kRef;
+    self->m_uiFieldA0 = arRequest->m_uiField8;
 
     self->m_pVtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack;
 
@@ -2371,21 +2371,21 @@ extern const void* CombatPathT_vftable_42;
 
 void CombatSharedPathT_CombatPath_ctor_Actor(CombatSharedPath* path, PathOwner* owner, PathRequest* request);
 
-CombatSharedPath* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(CombatSharedPath* path, PathOwner* owner,
-                                const CombatPathDestinationRef* destination, PathRequest* request)
+CombatSharedPath* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(CombatSharedPath* path, PathOwner* apActor,
+                                const CombatPathDestinationRef* arDestination, PathRequest* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(path, owner, request);
+    CombatSharedPathT_CombatPath_ctor_Actor(path, apActor, aParameters);
     path->searchState = 0;
 
-    const Location* location = destination ? &destination->Destination : 0;
+    const Location* location = arDestination ? &arDestination->Destination : 0;
     path->destination.Destination.x = location->x;
     path->destination.Destination.y = location->y;
     path->destination.Destination.z = location->z;
     path->destination.Destination.space = location->space;
     path->destination.Destination.flags = location->flags;
     path->destination.dispatch = &CombatPathDestinationRef_vftable;
-    path->destination.hRef = destination->hRef;
-    path->destination.UpdateRefTimer = destination->UpdateRefTimer;
+    path->destination.hRef = arDestination->hRef;
+    path->destination.UpdateRefTimer = arDestination->UpdateRefTimer;
 
     path->dispatch = &CombatPathT_vftable_41;
     path->destination.dispatch = &CombatPathT_vftable_42;
@@ -3421,13 +3421,13 @@ struct CombatPathObject {
 };
 
 // ctor: src: RTTI (installed vftable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@6B@)
-CombatPathObject* ConstructFlyingAttackCombatPath(CombatPathObject* self, void* arg, RequestHandle* request, void* extra)
+CombatPathObject* ConstructFlyingAttackCombatPath(CombatPathObject* self, void* apActor, RequestHandle* arRequest, void* aParameters)
 {
-    CombatCoveredPath_ctor_Actor(self, arg, extra);
-    self->requestObject = request->object;
-    if (request->object != nullptr)
-        _InterlockedIncrement(reinterpret_cast<long*>(&request->object->refCount));
-    self->requestId = request->id;
+    CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    self->requestObject = arRequest->object;
+    if (arRequest->object != nullptr)
+        _InterlockedIncrement(reinterpret_cast<long*>(&arRequest->object->refCount));
+    self->requestId = arRequest->id;
     self->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
     return self;
 }
@@ -3476,17 +3476,17 @@ void CombatCoveredPath_ctor_Actor(CoveredHoverPath* path, const void* context, u
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(HoverWaypointArray* destination, const HoverWaypointArray* source);
 
 // src: RTTI (path specialization identified by its dispatch table); reasoned construction name.
-CoveredHoverPath* ConstructCoveredHoverPath(CoveredHoverPath* path, const void* context,
-                                          const CombatPathRequestHover* request, uint64_t flags)
+CoveredHoverPath* ConstructCoveredHoverPath(CoveredHoverPath* path, const void* apActor,
+                                          const CombatPathRequestHover* arRequest, uint64_t aParameters)
 {
-    CombatCoveredPath_ctor_Actor(path, context, flags);
+    CombatCoveredPath_ctor_Actor(path, apActor, aParameters);
 
     unsigned char* storage = reinterpret_cast<unsigned char*>(path);
-    *reinterpret_cast<CombatPathingRequest**>(storage + 0x78) = request->reference;
-    if (request->reference) {
-        _InterlockedIncrement(&request->reference->referenceCount);
+    *reinterpret_cast<CombatPathingRequest**>(storage + 0x78) = arRequest->reference;
+    if (arRequest->reference) {
+        _InterlockedIncrement(&arRequest->reference->referenceCount);
     }
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(reinterpret_cast<HoverWaypointArray*>(storage + 0x80), &request->waypoints);
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(reinterpret_cast<HoverWaypointArray*>(storage + 0x80), &arRequest->waypoints);
     *reinterpret_cast<const void* const**>(storage) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone;
     return path;
 }
@@ -4480,17 +4480,17 @@ void CombatCoveredPath_ctor_Actor(CombatCoveredStraightPath* pCoveredPath, void*
 
 // CombatPathT<CombatCoveredPath,CombatPathRequestStraightPath,CombatPathDestinationLocation>::CombatPathT
 // src: PDB 1.10.155
-CombatCoveredStraightPath::CombatCoveredStraightPath(void* pActor,
-                                                    const CombatPathDestinationLocation* pDestination,
-                                                    __int64 uiParameters)
+CombatCoveredStraightPath::CombatCoveredStraightPath(void* apActor,
+                                                    const CombatPathDestinationLocation* arDestination,
+                                                    __int64 aParameters)
 {
-    CombatCoveredPath_ctor_Actor(this, pActor, uiParameters);
-    Destination.Point.x = pDestination->Destination.Point.x;
+    CombatCoveredPath_ctor_Actor(this, apActor, aParameters);
+    Destination.Point.x = arDestination->Destination.Point.x;
     pRequest = nullptr;
-    Destination.Point.y = pDestination->Destination.Point.y;
-    Destination.Point.z = pDestination->Destination.Point.z;
-    Destination.pSpace = pDestination->Destination.pSpace;
-    fRadius = pDestination->fRadius;
+    Destination.Point.y = arDestination->Destination.Point.y;
+    Destination.Point.z = arDestination->Destination.Point.z;
+    Destination.pSpace = arDestination->Destination.pSpace;
+    fRadius = arDestination->fRadius;
     __vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor
@@ -5297,15 +5297,15 @@ extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestFlight_Combat
 CombatPath* CombatPath_ctor(CombatPath* path, Actor* actor, uint64_t mode);
 FlightRequest* CombatPathRequestFlight_ctor(FlightRequest* request);
 
-FlightPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(FlightPath* flight, Actor* actor, const CombatPathDestinationLocation& destination, uint64_t mode)
+FlightPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(FlightPath* flight, Actor* apActor, const CombatPathDestinationLocation& arDestination, uint64_t aParameters)
 {
-    CombatPath_ctor(&flight->path, actor, mode);
+    CombatPath_ctor(&flight->path, apActor, aParameters);
     CombatPathRequestFlight_ctor(&flight->request);
-    flight->destination.Destination_Point_x = destination.Destination_Point_x;
-    flight->destination.Destination_Point_y = destination.Destination_Point_y;
-    flight->destination.Destination_Point_z = destination.Destination_Point_z;
-    flight->destination.Destination_pSpace = destination.Destination_pSpace;
-    flight->destination.fRadius = destination.fRadius;
+    flight->destination.Destination_Point_x = arDestination.Destination_Point_x;
+    flight->destination.Destination_Point_y = arDestination.Destination_Point_y;
+    flight->destination.Destination_Point_z = arDestination.Destination_Point_z;
+    flight->destination.Destination_pSpace = arDestination.Destination_pSpace;
+    flight->destination.fRadius = arDestination.fRadius;
     flight->path.dispatch = CombatPathT_vftable_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation;
     return flight;
 }
@@ -6352,14 +6352,14 @@ struct Dest {
 
 #pragma pack(pop)
 
-void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* self, uint32_t apActor, CombatPathDestinationRef* other, uint64_t aParameters)
+void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* self, uint32_t apActor, CombatPathDestinationRef* arDestination, uint64_t aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
 
     Dest* d = (Dest*)self;
     d->h = 0;
 
-    SrcPart const* part = other ? &other->Destination : 0;
+    SrcPart const* part = arDestination ? &arDestination->Destination : 0;
     d->a = part->a;
     d->b = part->b;
     d->c = part->c;
@@ -6367,8 +6367,8 @@ void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinatio
     d->e = part->e;
 
     d->vptr40 = &CombatPathDestinationRef_vftable;
-    d->f = other->f;
-    d->g = other->g;
+    d->f = arDestination->f;
+    d->g = arDestination->g;
 
     d->vptr0 = &CombatPathT_vftable_37;
     d->vptr40 = &CombatPathT_vftable_38;
@@ -6915,12 +6915,12 @@ void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(void* member, void* 
 extern void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFollow[];
 
 // Constructor: runs the base constructor, installs the vtable, initialises the member and copies the goal.
-CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* CombatPathingRequestGeneric_ctor_CombatPathUtilities(CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* request, void* argument, const CombatPathingSearchPolicyStandard* goal)
+CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* CombatPathingRequestGeneric_ctor_CombatPathUtilities(CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* request, void* arGoalPolicy, const CombatPathingSearchPolicyStandard* arSearchPolicy)
 {
     CombatPathingRequest_ctor(request);
     request->vtable = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFollow;
-    CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(request->member, argument);
-    request->goal = *goal;
+    CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(request->member, arGoalPolicy);
+    request->goal = *arSearchPolicy;
     return request;
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatPathUtilities

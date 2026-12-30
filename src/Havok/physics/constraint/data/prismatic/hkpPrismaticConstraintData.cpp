@@ -260,15 +260,15 @@ public:
 // src: PC_PDB_2019 0x14192f1f0
 void hkpPrismaticConstraintData::setInWorldSpace(const hkTransformf& bodyATransform,
     const hkTransformf& bodyBTransform, const hkVector4f& pivot, const hkVector4f& axis) {
-    hkVector4f basis[3];
-    basis[0] = axis;
-    basis[0].normalize<3>();
-    hkVector4Util::calculatePerpendicularVector(basis[0], basis[1]);
-    basis[1].normalize<3>();
-    basis[2].setCross(basis[0], basis[1]);
+    hkVector4f constraintBaseInW[3];
+    constraintBaseInW[0] = axis;
+    constraintBaseInW[0].normalize<3>();
+    hkVector4Util::calculatePerpendicularVector(constraintBaseInW[0], constraintBaseInW[1]);
+    constraintBaseInW[1].normalize<3>();
+    constraintBaseInW[2].setCross(constraintBaseInW[0], constraintBaseInW[1]);
 
-    hkVector4Util::rotateInversePoints(bodyATransform.getRotation(), &basis[0], 3, &m_atoms.m_transforms.m_transformA.getColumn(0));
-    hkVector4Util::rotateInversePoints(bodyBTransform.getRotation(), &basis[0], 3, &m_atoms.m_transforms.m_transformB.getColumn(0));
+    hkVector4Util::rotateInversePoints(bodyATransform.getRotation(), &constraintBaseInW[0], 3, &m_atoms.m_transforms.m_transformA.getColumn(0));
+    hkVector4Util::rotateInversePoints(bodyBTransform.getRotation(), &constraintBaseInW[0], 3, &m_atoms.m_transforms.m_transformB.getColumn(0));
     m_atoms.m_transforms.m_transformA.getTranslation().setTransformedInversePos(bodyATransform, pivot);
     m_atoms.m_transforms.m_transformB.getTranslation().setTransformedInversePos(bodyBTransform, pivot);
 }
@@ -382,17 +382,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPrismaticConstraintData::setMotor(hkpConstraintMotor* apArg2)
+void hkpPrismaticConstraintData::setMotor(hkpConstraintMotor* motor)
 {
-    if (apArg2 != 0)
+    if (motor != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(motor);
     }
     if (m_atoms_m_motor_m_motor != 0)
     {
         HkRemoveReference(m_atoms_m_motor_m_motor);
     }
-    m_atoms_m_motor_m_motor = apArg2;
+    m_atoms_m_motor_m_motor = motor;
 }
 }   // namespace ns_hkpPrismaticConstraintData_setMotor
 
@@ -449,9 +449,9 @@ struct hkpPrismaticConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpPrismaticConstraintData_getConstraintInfo(hkpPrismaticConstraintData* apArg1, void* apArg2)
+void hkpPrismaticConstraintData_getConstraintInfo(hkpPrismaticConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xf8, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xf8, infoOut);
 }
 }   // namespace ns_hkpPrismaticConstraintData_getConstraintInfo
 
@@ -467,10 +467,10 @@ struct RuntimeInfo
 };
 
 
-void hkpPrismaticConstraintData_getRuntimeInfo(const hkpPrismaticConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpPrismaticConstraintData_getRuntimeInfo(const hkpPrismaticConstraintData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 0xa;
-    apArg3->m_sizeOfExternalRuntime = 0x58;
+    infoOut->m_numSolverResults = 0xa;
+    infoOut->m_sizeOfExternalRuntime = 0x58;
 }
 }   // namespace ns_hkpPrismaticConstraintData_getRuntimeInfo
 

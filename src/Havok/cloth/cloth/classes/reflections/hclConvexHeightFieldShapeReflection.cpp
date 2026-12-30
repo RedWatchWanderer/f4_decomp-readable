@@ -34,12 +34,12 @@ struct LocalHclConvexHeightFieldShape
     uint32_t type;   // 0x10
 };
 
-void finishLoadedObjecthclConvexHeightFieldShape(LocalHclConvexHeightFieldShape* shape)
+void finishLoadedObjecthclConvexHeightFieldShape(LocalHclConvexHeightFieldShape* p)
 {
-    if (shape)
+    if (p)
     {
-        shape->type = 5;
-        shape->vtable = hclConvexHeightFieldShape_vftable;
+        p->type = 5;
+        p->vtable = hclConvexHeightFieldShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclConvexHeightFieldShape

@@ -773,28 +773,28 @@ inline float clampFraction(float v) {
     return 0.0f;
   return v;
 }
-float CalculateRangingSpeed(RangeActor *actor, RangeActor *other, float deltaTime,
-                    float distance, bool limitPlayer) {
+float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDeltaTime,
+                    float afDistanceToRangeTarget, bool aActorWasVisible) {
   unsigned kind =
-      ((other->state.stance & 0x3800) == 0x800) &&
-              (!other->state.DoGetMoveModeBits(0x400) || PowerArmor_QActorInPowerArmor(other)) &&
-              (!Actor_IsOnMount(other))
+      ((arLeader->state.stance & 0x3800) == 0x800) &&
+              (!arLeader->state.DoGetMoveModeBits(0x400) || PowerArmor_QActorInPowerArmor(arLeader)) &&
+              (!Actor_IsOnMount(arLeader))
           ? true
           : false;
   RangeProfile profile = kind ? SneakRangingSettingsSC : NormalRangingSettingsSC;
-  float current = actor->state.IMovementState_NormalizeSpeed(actor->state.readSpeed());
-  float target = actor->state.IMovementState_NormalizeSpeed(other->state.readSpeed());
+  float current = arActor->state.IMovementState_NormalizeSpeed(arActor->state.readSpeed());
+  float target = arActor->state.IMovementState_NormalizeSpeed(arLeader->state.readSpeed());
   float desired;
-  if (distance > profile.middleDistance) {
+  if (afDistanceToRangeTarget > profile.middleDistance) {
     float lowerBound =
         target > 0 ? larger(target, profile.farMinimum) : profile.farMinimum;
     float upperBound = larger(target, lowerBound);
-    float t = clampFraction((distance - profile.middleDistance) /
+    float t = clampFraction((afDistanceToRangeTarget - profile.middleDistance) /
                             (profile.farDistance - profile.nearDistance));
     desired = interpolate(upperBound, profile.farMaximum, t);
   } else {
     RangeOverrides *overrides = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
-    RangeOverride *adjust = BGSRangeFormationsSingleton_QFollowerInfo(overrides, actor->Actor_GetActorHandle());
+    RangeOverride *adjust = BGSRangeFormationsSingleton_QFollowerInfo(overrides, arActor->Actor_GetActorHandle());
     float start =
         target > 0.0f
             ? (target > profile.nearMinimum ? target : profile.nearMinimum)
@@ -804,21 +804,21 @@ float CalculateRangingSpeed(RangeActor *actor, RangeActor *other, float deltaTim
                                                                      : 1.0f) *
         target;
     end = larger(end, start);
-    float t = clampFraction((distance - profile.nearDistance) /
+    float t = clampFraction((afDistanceToRangeTarget - profile.nearDistance) /
                             (profile.farDistance - profile.nearDistance));
     desired = interpolate(start, end, t);
   }
   float result = current + ((desired - current) * profile.response -
                             profile.damping * current) *
-                               deltaTime;
+                               aDeltaTime;
   float bounded = 0.0f;
   if (result >= 0.0f)
     bounded = result;
   result = bounded;
-  if (other != TESObjectREFR_pPlayerRefr) {
+  if (arLeader != TESObjectREFR_pPlayerRefr) {
     result = smaller(result, profile.maximum);
-  } else if ((actor->flags & 1)) {
-    if (!limitPlayer) {
+  } else if ((arActor->flags & 1)) {
+    if (!aActorWasVisible) {
       result = desired;
     } else {
       result = smaller(result, profile.maximum);

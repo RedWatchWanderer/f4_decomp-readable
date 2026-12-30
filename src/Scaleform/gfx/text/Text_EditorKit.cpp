@@ -28,11 +28,11 @@ struct ObjectPtr {
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit(const ObjectPtr& src)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (src.object)
+        Scaleform_RefCountImpl_AddRef(src.object);
+    object = src.object;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit
@@ -50,11 +50,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Text_EditorKit(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Text_EditorKit(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Text_EditorKit
@@ -413,10 +413,10 @@ struct AllocatorStub
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name - reports one object to the global allocator with a fixed diagnostic code.
-void ReportWithCode(void *object, void *argument)
+void ReportWithCode(void *sz, void *adr)
 {
     unsigned int code = 0x145;
-    Scaleform_Memory_pGlobalHeap->Report(argument, object, &code);
+    Scaleform_Memory_pGlobalHeap->Report(adr, sz, &code);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_325_operator_new
 
@@ -517,11 +517,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit
@@ -539,13 +539,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit_2(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit_2(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit_2
@@ -1200,10 +1200,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x1423eda20
-bool EditorKit::CheckRestrict(wchar_t character) const
+bool EditorKit::CheckRestrict(wchar_t wcharCode) const
 {
     if (pRestrict.pObject)
-        return !pRestrict.pObject->Ranges.GetIteratorAt(character).IsFinished();
+        return !pRestrict.pObject->Ranges.GetIteratorAt(wcharCode).IsFinished();
     return true;
 }
 }}}
@@ -1436,34 +1436,34 @@ struct EditorKit
 };
 
 // Copies the text between two positions of the source to the target, optionally with extra data.
-void EditorKit::CopyToClipboard(uint64_t start, uint64_t end, bool withExtra)
+void EditorKit::CopyToClipboard(uint64_t startPos, uint64_t endPos, bool useRichClipboard)
 {
     if (target == 0)
         return;
     DocView* source = this->source;
     if (source->flags & 0x10)
         return;
-    if (end < start)
+    if (endPos < startPos)
     {
-        uint64_t t = start;
-        start = end;
-        end = t;
+        uint64_t t = startPos;
+        startPos = endPos;
+        endPos = t;
     }
-    WStringBuffer text = { 0, 0, { 0, 0 } };
-    Scaleform_Render_Text_StyledText_GetText_WStringBuffer(source->document, &text, start, end);
-    if (withExtra)
+    WStringBuffer wbuf = { 0, 0, { 0, 0 } };
+    Scaleform_Render_Text_StyledText_GetText_WStringBuffer(source->document, &wbuf, startPos, endPos);
+    if (useRichClipboard)
     {
         StyledText* document = this->source->document;
-        ExtraRef_Scaleform_RefCountNTSImpl_Release extra(document->Scaleform_Render_Text_StyledText_CopyStyledText(start, end));
-        Scaleform_GFx_Clipboard_SetTextAndStyledText(target, text.c_str(), text.Length, extra.p);
+        ExtraRef_Scaleform_RefCountNTSImpl_Release extra(document->Scaleform_Render_Text_StyledText_CopyStyledText(startPos, endPos));
+        Scaleform_GFx_Clipboard_SetTextAndStyledText(target, wbuf.c_str(), wbuf.Length, extra.p);
         if (extra.p)
             Scaleform_RefCountNTSImpl_Release(extra.p);
     }
     else
     {
-        Scaleform_GFx_Clipboard_SetText_wchar_t(target, text.c_str(), text.Length);
+        Scaleform_GFx_Clipboard_SetText_wchar_t(target, wbuf.c_str(), wbuf.Length);
     }
-    Scaleform_WStringBuffer_dtor(&text);
+    Scaleform_WStringBuffer_dtor(&wbuf);
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CopyToClipboard
 
@@ -2335,15 +2335,15 @@ void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* lookup, Result* 
 void* CompositionString::GetSourceParagraph()
 {
     uint64_t key = unk08();
-    Result result;
-    Scaleform_Render_Text_StyledText_GetParagraphByIndex(holder->lookup->unk10, &result, key, 0);
+    Result it;
+    Scaleform_Render_Text_StyledText_GetParagraphByIndex(holder->lookup->unk10, &it, key, 0);
 
-    IndexedArray* array = result.array;
-    if (array == 0 || result.index < 0 || result.index >= array->count)
+    IndexedArray* array = it.array;
+    if (array == 0 || it.index < 0 || it.index >= array->count)
     {
         return 0;
     }
-    return array->items[result.index];
+    return array->items[it.index];
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetSourceParagraph
 
@@ -4238,10 +4238,10 @@ struct EditorKit {
 };
 
 // When the name resolves to something of kind 3 in the scope, a checked member stops being pending.
-bool EditorKit::Scaleform_GFx_Text_EditorKit_OnKeyUp(void* name, void* context) throw()
+bool EditorKit::Scaleform_GFx_Text_EditorKit_OnKeyUp(void* keyCode, void* specKeysState) throw()
 {
     if (scope) {
-        LookupResult* result = Scaleform_GFx_TextKeyMap_Find(scope, name, context, 1);
+        LookupResult* result = Scaleform_GFx_TextKeyMap_Find(scope, keyCode, specKeysState, 1);
         if (result && result->kind == 3) {
             if (IsChecked() && IsPending()) {
                 flags &= ~0x40;
@@ -4797,10 +4797,10 @@ struct Cls {
     uint8_t flag;
 };
 
-extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Reset(Cls* self, void* value, bool owned)
+extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Reset(Cls* self, void* p, bool owner)
 {
     void* old = self->ptr;
-    if (old != value) {
+    if (old != p) {
         if (old != nullptr && self->flag != 0) {
             self->flag = 0;
             RefCounted* rc = reinterpret_cast<RefCounted*>(
@@ -4814,9 +4814,9 @@ extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Re
             void** vtbl3 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
             reinterpret_cast<void(*)(void*, void*)>(vtbl3[0xc])(Scaleform_Memory_pGlobalHeap, old);
         }
-        self->ptr = value;
+        self->ptr = p;
     }
-    if (value != nullptr && owned) {
+    if (p != nullptr && owner) {
         self->flag = 1;
     } else {
         self->flag = 0;
@@ -4921,19 +4921,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_RangeData_AllocatorLH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_RangeData_AllocatorLH(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_RangeData_AllocatorLH(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -5134,10 +5134,10 @@ struct CompositionString
     void Scaleform_GFx_Text_CompositionString_SetCursorPosition(unsigned __int64 newOffset);
 };
 
-void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(unsigned __int64 newOffset)
+void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(unsigned __int64 pos)
 {
     EditorKit* t = target;
-    offset = newOffset;
+    offset = pos;
     if (!t->Query())
         t->flags |= 8;
     else
@@ -5162,13 +5162,13 @@ struct DocView {
 };
 
 // Replaces the held object, taking a reference to the new one and dropping the old one.
-void DocView::SetEditorKit(RefObject* object)
+void DocView::SetEditorKit(RefObject* ek)
 {
-    if (object)
-        Scaleform_RefCountImpl_AddRef(object);
+    if (ek)
+        Scaleform_RefCountImpl_AddRef(ek);
     if (pEditorKit)
         Scaleform_RefCountImpl_Release(pEditorKit);
-    pEditorKit = object;
+    pEditorKit = ek;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetEditorKit
 
@@ -5182,10 +5182,10 @@ struct Owner {
 void Scaleform_GFx_Text_CompositionString_Reformat(Owner* owner, void* target);
 
 // src: reasoned name (stores the new target, then refreshes the owner with it)
-void SetTarget(Owner* owner, void* target)
+void SetTarget(Owner* owner, void* pos)
 {
-    owner->target = target;
-    Scaleform_GFx_Text_CompositionString_Reformat(owner, target);
+    owner->target = pos;
+    Scaleform_GFx_Text_CompositionString_Reformat(owner, pos);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetPosition
 
@@ -5252,10 +5252,10 @@ struct EditorKit
 };
 
 // Parses the text, then keeps a copy of it in the current entry.
-bool EditorKit::Scaleform_GFx_Text_EditorKit_SetRestrict(const String& text)
+bool EditorKit::Scaleform_GFx_Text_EditorKit_SetRestrict(const String& restrStr)
 {
-    bool result = Scaleform_GFx_Text_EditorKit_ParseRestrict(text.ToCStr(), text.GetSize());
-    entry->RestrictString.Scaleform_String_operator_assign_SF_String(text);
+    bool result = Scaleform_GFx_Text_EditorKit_ParseRestrict(restrStr.ToCStr(), restrStr.GetSize());
+    entry->RestrictString.Scaleform_String_operator_assign_SF_String(restrStr);
     return result;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetRestrict
@@ -5283,11 +5283,11 @@ public:
 void Scaleform_GFx_Text_EditorKit_SetCursorPos(EditorKit* self, void* b, bool flag);
 void Scaleform_Render_Text_DocView_SetSelection(Target* target, void* a, void* b, bool flag);
 
-void EditorKit::Scaleform_GFx_Text_EditorKit_SetSelection(void* a, void* b)
+void EditorKit::Scaleform_GFx_Text_EditorKit_SetSelection(void* startPos, void* endPos)
 {
     if (!Query() || Flag())
-        Scaleform_GFx_Text_EditorKit_SetCursorPos(this, b, Flag());
-    Scaleform_Render_Text_DocView_SetSelection(target, a, b, Flag());
+        Scaleform_GFx_Text_EditorKit_SetCursorPos(this, endPos, Flag());
+    Scaleform_Render_Text_DocView_SetSelection(target, startPos, endPos, Flag());
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetSelection
 
@@ -5321,12 +5321,12 @@ void Scaleform_Render_Text_Paragraph_SetTextFormat(void*, unsigned __int64, unsi
 void Scaleform_Render_Text_Paragraph_AppendTermNull(void*, unsigned __int64, unsigned __int64);
 void Scaleform_GFx_Text_CompositionString_Reformat(CompositionString*);
 
-void CompositionString::SetText(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void CompositionString::SetText(unsigned __int64 pwstr, unsigned __int64 nchars)
 {
 	Scaleform_GFx_Text_CompositionString_ClearHighlighting();
 	Scaleform_Render_Text_Paragraph_Clear(&k28);
 	unsigned __int64 r2 = V5();
-	Scaleform_Render_Text_Paragraph_SetText(&k28, r2, auiArg1, auiArg2);
+	Scaleform_Render_Text_Paragraph_SetText(&k28, r2, pwstr, nchars);
 	unsigned __int64 u302 = String_Text_Size;
 	unsigned __int64 u102 = pDefaultFormat;
 	unsigned __int64 r4 = V5();
@@ -5361,18 +5361,18 @@ struct EditorKit {
     void* inner;
 };
 
-extern "C" uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset(EditorKit* self, uint64_t count)
+extern "C" uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset(EditorKit* self, uint64_t textPos)
 {
     if (self->vtable->fn18(self)) {
         void* inner = self->inner;
         InnerVtbl* ivt = *reinterpret_cast<InnerVtbl**>(inner);
-        if (count > ivt->fn08(inner)) {
+        if (textPos > ivt->fn08(inner)) {
             void* inner2 = self->inner;
             InnerVtbl* ivt2 = *reinterpret_cast<InnerVtbl**>(inner2);
-            return ivt2->fn10(inner2) + count;
+            return ivt2->fn10(inner2) + textPos;
         }
     }
-    return count;
+    return textPos;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset
 

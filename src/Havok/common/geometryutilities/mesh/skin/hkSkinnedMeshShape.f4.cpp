@@ -447,10 +447,10 @@ void hkSkinnedMeshShape::computeMeshSectionMappings(hkArray<hkMeshBoneIndexMappi
 	const int numBoneSections = getNumBoneSections();
 	boneSectionMappingsOut.setSize(numBoneSections);
 
-	hkArray<const hkMeshShape*> meshShapes;
-	meshShapes.setSize(numBoneSections);
-	hkArray<int> sectionOffsets;
-	sectionOffsets.setSize(numBoneSections);
+	hkArray<const hkMeshShape*> allMeshShapes;
+	allMeshShapes.setSize(numBoneSections);
+	hkArray<int> meshSectionBaseIdx;
+	meshSectionBaseIdx.setSize(numBoneSections);
 
 	int numSections = 0;
 	for (int i = 0; i < numBoneSections; i++)
@@ -460,12 +460,12 @@ void hkSkinnedMeshShape::computeMeshSectionMappings(hkArray<hkMeshBoneIndexMappi
 		BoneSection boneSection;
 		getBoneSection(i, boneSection);
 		const hkMeshShape* meshShape = boneSection.m_meshBuffer;
-		meshShapes[i] = meshShape;
+		allMeshShapes[i] = meshShape;
 
 		int j = i - 1;
 		for (; j >= 0; j--)
 		{
-			if (meshShapes[j] == meshShape)
+			if (allMeshShapes[j] == meshShape)
 			{
 				break;
 			}
@@ -473,11 +473,11 @@ void hkSkinnedMeshShape::computeMeshSectionMappings(hkArray<hkMeshBoneIndexMappi
 
 		if (j >= 0)
 		{
-			sectionOffsets[i] = sectionOffsets[j];
+			meshSectionBaseIdx[i] = meshSectionBaseIdx[j];
 		}
 		else
 		{
-			sectionOffsets[i] = numSections;
+			meshSectionBaseIdx[i] = numSections;
 			numSections += meshShape->getNumSections();
 		}
 	}
@@ -502,7 +502,7 @@ void hkSkinnedMeshShape::computeMeshSectionMappings(hkArray<hkMeshBoneIndexMappi
 			}
 		}
 
-		perSectionBoneMappingIndicesOut[sectionOffsets[s] + part.m_meshSectionIndex] = (hkUint16)s;
+		perSectionBoneMappingIndicesOut[meshSectionBaseIdx[s] + part.m_meshSectionIndex] = (hkUint16)s;
 	}
 }
 }   // namespace ns_hkSkinnedMeshShape_computeMeshSectionMappings

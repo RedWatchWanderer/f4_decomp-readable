@@ -32,11 +32,11 @@ public:
 
 // src: PC_PDB_2019 0x14179f0b0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -66,15 +66,15 @@ struct HashTableCopy
 extern uint32_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
-HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy* table, HashSlotCopy* slot, int capacity)
+HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy* table, HashSlotCopy* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerTempAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 4);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerTempAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), size, 4);
     }
     else
     {
@@ -105,14 +105,14 @@ public:
 
 // src: PC_PDB_2019 0x14179f280
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_int_hkContainerTempAllocator_setSize
 
@@ -137,14 +137,14 @@ public:
 
 // src: PC_PDB_2019 0x14179f2e0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator
 
@@ -169,14 +169,14 @@ public:
 
 // src: PC_PDB_2019 0x14179f340
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_TraverseHelper
 
@@ -201,14 +201,14 @@ public:
 
 // src: PC_PDB_2019 0x14179f3a0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize
 

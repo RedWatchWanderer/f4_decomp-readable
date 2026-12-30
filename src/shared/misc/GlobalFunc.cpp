@@ -340,17 +340,17 @@ struct NiNode : NiAVObject
     ChildArray children;
 };
 
-void RunOnPreDisplayOnAllControllers(NiAVObject* object)
+void RunOnPreDisplayOnAllControllers(NiAVObject* apObj)
 {
-    if (!object)
+    if (!apObj)
     {
         return;
     }
-    for (NiTimeController* controller = object->controllers; controller; controller = controller->next)
+    for (NiTimeController* controller = apObj->controllers; controller; controller = controller->next)
     {
         controller->OnPreDisplay();
     }
-    if (NiNode* node = object->IsNode())
+    if (NiNode* node = apObj->IsNode())
     {
         for (uint32_t index = 0; index < node->children.length; ++index)
         {
@@ -374,11 +374,11 @@ struct Pack {
 void BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, Pack* pack);
 
 // Runs the worker with a cleared result slot.
-void TintScenegraph(Object* object, Arg* arg)
+void TintScenegraph(Object* apRoot, Arg* arg)
 {
     void* result = 0;
     Pack pack = { &result, arg };
-    BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(object, &pack);
+    BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(apRoot, &pack);
 }
 }   // namespace ns_TintScenegraph
 
@@ -394,9 +394,9 @@ struct WalkVisitor
 
 int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(void* object, const WalkVisitor& visitor);   // the recursive walk
 
-int UnTintScenegraph(NiAVObject* object)
+int UnTintScenegraph(NiAVObject* apRoot)
 {
-    return BSVisit_TraverseScenegraphGeometries_lambda_986b3433(object, WalkVisitor());
+    return BSVisit_TraverseScenegraphGeometries_lambda_986b3433(apRoot, WalkVisitor());
 }
 }   // namespace ns_UnTintScenegraph
 
@@ -441,24 +441,24 @@ struct SearchQuery
 void GetCollisionObjectIndex();
 void bhkWorld_DoObjectRec(void* world, SearchQuery* query, void (*callback)());
 
-int32_t GetCollisionObjectIndexInSceneGraph(NiAVObject* world, bhkNPCollisionObject* target, bool flag0, bool flag1, bool flag2)
+int32_t GetCollisionObjectIndexInSceneGraph(NiAVObject* apRoot, bhkNPCollisionObject* apCollision, bool abIgnoreWeaponBone, bool abIgnoreFadeNodes, bool abIgnoreArrows)
 {
-    SearchQuery query;
-    query.target = target;
-    query.unk10 = 0;
-    query.type = 0xb;
-    query.active = true;
-    query.result = 0xffffffff;
+    SearchQuery recData;
+    recData.target = apCollision;
+    recData.unk10 = 0;
+    recData.type = 0xb;
+    recData.active = true;
+    recData.result = 0xffffffff;
     uint32_t flags = 0;
-    if (flag0)
+    if (abIgnoreWeaponBone)
         flags = 1;
-    query.flags = flags;
-    if (flag1)
-        query.flags |= 2;
-    if (flag2)
-        query.flags |= 4;
-    bhkWorld_DoObjectRec(world, &query, GetCollisionObjectIndex);
-    return query.result != 0xffffffff ? (int32_t)query.result : -1;
+    recData.flags = flags;
+    if (abIgnoreFadeNodes)
+        recData.flags |= 2;
+    if (abIgnoreArrows)
+        recData.flags |= 4;
+    bhkWorld_DoObjectRec(apRoot, &recData, GetCollisionObjectIndex);
+    return recData.result != 0xffffffff ? (int32_t)recData.result : -1;
 }
 }   // namespace ns_GetCollisionObjectIndexInSceneGraph
 
@@ -485,24 +485,24 @@ extern "C" void bhkWorld_DoObjectRec(void* ctx, Task* task, void (*callback)());
 extern "C" void GetCollisionObjectByIndex();
 
 // Builds the task and runs it.
-extern "C" void* GetCollisionObjectByIndexInSceneGraph(NiAVObject* ctx, int32_t index, bool first, bool second, bool third)
+extern "C" void* GetCollisionObjectByIndexInSceneGraph(NiAVObject* apRoot, int32_t aiIndex, bool abIgnoreWeaponBone, bool abIgnoreFadeNodes, bool abIgnoreArrows)
 {
-    Task task;
-    task.value = 0;
-    task.result = 0;
-    task.index = index;
-    task.op = 0xb;
-    task.one = 1;
+    Task recData;
+    recData.value = 0;
+    recData.result = 0;
+    recData.index = aiIndex;
+    recData.op = 0xb;
+    recData.one = 1;
     int32_t flags = 0;
-    if (first)
+    if (abIgnoreWeaponBone)
         flags = 1;
-    task.flags = flags;
-    if (second)
-        task.flags |= 2;
-    if (third)
-        task.flags |= 4;
-    bhkWorld_DoObjectRec(ctx, &task, &GetCollisionObjectByIndex);
-    return task.result;
+    recData.flags = flags;
+    if (abIgnoreFadeNodes)
+        recData.flags |= 2;
+    if (abIgnoreArrows)
+        recData.flags |= 4;
+    bhkWorld_DoObjectRec(apRoot, &recData, &GetCollisionObjectByIndex);
+    return recData.result;
 }
 }   // namespace ns_GetCollisionObjectByIndexInSceneGraph
 
@@ -571,18 +571,18 @@ private:
 };
 
 // src: PC_PDB_2019 0x1401cef00
-int GetObjectCountInSceneGraph(NiAVObject* object, bool skipDecals, bool skipSkinnedDecals)
+int GetObjectCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool abIgnoreSkinnedDecals)
 {
     int count = 0;
-    if (object) {
-        if ((!skipDecals || (object->GetName().QString() && strncmp(object->GetName().QString(), "Decal", 5))) &&
-            (!skipSkinnedDecals || (object->GetName().QString() && strncmp(object->GetName().QString(), "Skinned Decal", 5)))) {
+    if (apRoot) {
+        if ((!abIgnoreDecals || (apRoot->GetName().QString() && strncmp(apRoot->GetName().QString(), "Decal", 5))) &&
+            (!abIgnoreSkinnedDecals || (apRoot->GetName().QString() && strncmp(apRoot->GetName().QString(), "Skinned Decal", 5)))) {
             count = 1;
         }
-        NiNode* node = object->AsNode();
+        NiNode* node = apRoot->AsNode();
         if (node) {
             for (unsigned int index = 0; index < node->GetArrayCount(); ++index)
-                count += GetObjectCountInSceneGraph(node->GetAt(index), skipDecals, skipSkinnedDecals);
+                count += GetObjectCountInSceneGraph(node->GetAt(index), abIgnoreDecals, abIgnoreSkinnedDecals);
         }
     }
     return count;
@@ -608,12 +608,12 @@ uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
 uint64_t GetObjectByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex)
 {
-    uint32_t outputValue1;
+    uint32_t iindex;
     if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    outputValue1 = static_cast<uint32_t>(aiIndex);
-    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&outputValue1));
+    iindex = static_cast<uint32_t>(aiIndex);
+    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex));
     return callResult1;
 }
 }   // namespace ns_GetObjectByIndexInSceneGraph
@@ -746,12 +746,12 @@ uint64_t RecurseAndGetGeometryByIndexInSceneGraph(uint64_t, uint64_t, uint64_t, 
 
 uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint64_t abIgnoreDecals, uint64_t abRestrictToBlocks, uint64_t abIgnoreSkinnedDecals)
 {
-    uint32_t outputValue1;
+    uint32_t iindex;
     if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    outputValue1 = static_cast<uint32_t>(aiIndex);
-    const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&outputValue1), abIgnoreDecals, abRestrictToBlocks, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abIgnoreSkinnedDecals))));
+    iindex = static_cast<uint32_t>(aiIndex);
+    const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex), abIgnoreDecals, abRestrictToBlocks, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abIgnoreSkinnedDecals))));
     return callResult1;
 }
 }   // namespace ns_GetGeometryByIndexInSceneGraph
@@ -861,9 +861,9 @@ bool BoundInFrustum_NiBound_NiCamera(NiBound* part);
 
 
 // Reasoned: BoundInFrustum_NiBound_NiCamera of the object's part at 0xb0 (false without an object).
-bool NodeInFrustum(NiAVObject* object)
+bool NodeInFrustum(NiAVObject* apObject)
 {
-    return object ? BoundInFrustum_NiBound_NiCamera(&object->m_kWorldBound) : false;
+    return apObject ? BoundInFrustum_NiBound_NiCamera(&apObject->m_kWorldBound) : false;
 }
 }   // namespace ns_NodeInFrustum
 
@@ -948,14 +948,14 @@ struct NiBound
 bool BoundInFrustum_NiBound_NiCamera(const NiBound* bound, void* object);
 
 // Whether the sphere at the centre with the radius touches the object (false without an object).
-bool PointInFrustum(const NiPoint3* center, NiCamera* object, float radius)
+bool PointInFrustum(const NiPoint3* aTestLocation, NiCamera* apCamera, float afDistance)
 {
-    if (!object)
+    if (!apCamera)
         return false;
     NiBound bound;
-    bound.center = *center;
-    bound.radius = radius;
-    return BoundInFrustum_NiBound_NiCamera(&bound, object);
+    bound.center = *aTestLocation;
+    bound.radius = afDistance;
+    return BoundInFrustum_NiBound_NiCamera(&bound, apCamera);
 }
 }   // namespace ns_PointInFrustum
 
@@ -997,18 +997,18 @@ struct SceneNode
     uint16_t childCount;
 };
 
-void SetPhase(const NiObjectNET* object, float phase)
+void SetPhase(const NiObjectNET* apObj, float afPhase)
 {
-    if (object)
+    if (apObj)
     {
-        for (NiTimeController* controller = object->m_spControllers; controller; controller = controller->m_spNext)
-            controller->m_fPhase = phase;
+        for (NiTimeController* controller = apObj->m_spControllers; controller; controller = controller->m_spNext)
+            controller->m_fPhase = afPhase;
 
-        const SceneNode* node = object->AsNode();
+        const SceneNode* node = apObj->AsNode();
         if (node)
         {
             for (uint32_t index = 0; index < node->childCount; ++index)
-                SetPhase(node->children[index], phase);
+                SetPhase(node->children[index], afPhase);
         }
     }
 }
@@ -1071,11 +1071,11 @@ struct Argument {
 
 void BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(void *object, Argument *argument);
 
-void CullChildMarkersOn3D_GlobalFunc(NiAVObject* object, bool value) {
-  Argument argument;
-  argument.value = value;
-  argument.data = nullptr;
-  BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(object, &argument);
+void CullChildMarkersOn3D_GlobalFunc(NiAVObject* ap3D, bool abCull) {
+  Argument functor;
+  functor.value = abCull;
+  functor.data = nullptr;
+  BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(ap3D, &functor);
 }
 }   // namespace ns_CullChildMarkersOn3D_GlobalFunc
 
@@ -1178,9 +1178,9 @@ struct Functor {
     int GlobalFunc_lambda_96f0f7dd_operator_call(Actor* actor);
 };
 
-int Functor::GlobalFunc_lambda_96f0f7dd_operator_call(Actor* actor)
+int Functor::GlobalFunc_lambda_96f0f7dd_operator_call(Actor* apGeometry)
 {
-    SharedDataUser* user = actor->user;
+    SharedDataUser* user = apGeometry->user;
     if (user && user->IsEnabled()) {
         Type* typeRef = user->typeRef;
         if (!typeRef || typeRef->type == BSGraphics_gState_pDefaultTextureWhite_m_pObject) {
@@ -1435,10 +1435,10 @@ struct ObjectRecData {
     uint8_t flags;
 };
 
-void GetCollisionObjectIndex(bhkNPCollisionObject* source, ObjectRecData* context)
+void GetCollisionObjectIndex(bhkNPCollisionObject* apCollision, ObjectRecData* arData)
 {
-    if (context->flags & 2) {
-        NiAVObject* holder = source->m_pkSceneObject;
+    if (arData->flags & 2) {
+        NiAVObject* holder = apCollision->m_pkSceneObject;
         if (holder != nullptr) {
             TypeDescriptor* node = holder->getTypeChain();
             while (node != nullptr) {
@@ -1449,18 +1449,18 @@ void GetCollisionObjectIndex(bhkNPCollisionObject* source, ObjectRecData* contex
         }
     }
 
-    if (context->flags & 4) {
-        if (NiAVObject* holder = source->m_pkSceneObject) {
+    if (arData->flags & 4) {
+        if (NiAVObject* holder = apCollision->m_pkSceneObject) {
             if (BSFixedString_QString(&holder->m_kName) != nullptr) {
-                if (source->m_pkSceneObject->m_kName == FixedStrings_strArrow)
+                if (apCollision->m_pkSceneObject->m_kName == FixedStrings_strArrow)
                     return;
             }
         }
     }
 
-    if (source == context->watched)
-        context->snapshot = context->counter;
-    ++context->counter;
+    if (apCollision == arData->watched)
+        arData->snapshot = arData->counter;
+    ++arData->counter;
 }
 }   // namespace ns_GetCollisionObjectIndex
 
@@ -1510,9 +1510,9 @@ extern uint64_t FixedStrings_strArrow;
 void* BSFixedString_QString(void* object);
 
 // Counts this candidate for the query unless the query's filters exclude it; stores it when it is at the target position.
-void Candidate::GetCollisionObjectByIndex(ObjectRecData* query)
+void Candidate::GetCollisionObjectByIndex(ObjectRecData* arData)
 {
-    if (query->flags & 2)
+    if (arData->flags & 2)
     {
         if (owner)
         {
@@ -1525,7 +1525,7 @@ void Candidate::GetCollisionObjectByIndex(ObjectRecData* query)
             }
         }
     }
-    if (query->flags & 4)
+    if (arData->flags & 4)
     {
         if (owner && BSFixedString_QString(&owner->category))
         {
@@ -1535,12 +1535,12 @@ void Candidate::GetCollisionObjectByIndex(ObjectRecData* query)
             }
         }
     }
-    uint32_t current = query->count;
-    if (current == query->target)
+    uint32_t current = arData->count;
+    if (current == arData->target)
     {
-        query->match = this;
+        arData->match = this;
     }
-    query->count = current + 1;
+    arData->count = current + 1;
 }
 }   // namespace ns_GetCollisionObjectByIndex
 
@@ -1620,20 +1620,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x1401cff90
-bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* object, NiAVObject* target, int& index, bool ignoreDecals, bool ignoreSkinnedDecals)
+bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apObject, int& ariIndex, bool abIgnoreDecals, bool abIgnoreSkinnedDecals)
 {
-    if (object == target) {
+    if (apRoot == apObject) {
         return true;
     }
-    if (object) {
-        if ((!ignoreDecals || (object->m_name.QString() && strncmp(object->m_name.QString(), "Decal", 5) != 0))
-            && (!ignoreSkinnedDecals || (object->m_name.QString() && strncmp(object->m_name.QString(), "Skinned Decal", 13) != 0))) {
-            ++index;
+    if (apRoot) {
+        if ((!abIgnoreDecals || (apRoot->m_name.QString() && strncmp(apRoot->m_name.QString(), "Decal", 5) != 0))
+            && (!abIgnoreSkinnedDecals || (apRoot->m_name.QString() && strncmp(apRoot->m_name.QString(), "Skinned Decal", 13) != 0))) {
+            ++ariIndex;
         }
-        NiNode* node = object->IsNode();
+        NiNode* node = apRoot->IsNode();
         if (node) {
             for (unsigned int i = 0; i < node->m_children.GetSize(); ++i) {
-                bool found = RecurseAndGetObjectIndexInSceneGraph(node->m_children.GetAt(i).m_pObject, target, index, ignoreDecals, ignoreSkinnedDecals);
+                bool found = RecurseAndGetObjectIndexInSceneGraph(node->m_children.GetAt(i).m_pObject, apObject, ariIndex, abIgnoreDecals, abIgnoreSkinnedDecals);
                 if (found) {
                     return found;
                 }
@@ -1916,33 +1916,33 @@ struct NiAVObject {
     BSFixedString m_kName;
 };
 
-NiAVObject* RecurseAndGetGeometryByIndexInSceneGraph(NiAVObject* node, int* skipCount, bool matchDecal, bool matchBlock, bool matchSkinned)
+NiAVObject* RecurseAndGetGeometryByIndexInSceneGraph(NiAVObject* apRoot, int* ariIndex, bool abIgnoreDecals, bool abRestrictToBlocks, bool abIgnoreSkinnedDecals)
 {
-    if (!node)
+    if (!apRoot)
         return 0;
-    if (node->GetShape()) {
-        if (matchDecal) {
-            if (!BSFixedString_QString(&node->m_kName) || strncmp(BSFixedString_QString(&node->m_kName), "Decal", 5) == 0)
+    if (apRoot->GetShape()) {
+        if (abIgnoreDecals) {
+            if (!BSFixedString_QString(&apRoot->m_kName) || strncmp(BSFixedString_QString(&apRoot->m_kName), "Decal", 5) == 0)
                 goto children;
         }
-        if (matchSkinned) {
-            if (!BSFixedString_QString(&node->m_kName) || strncmp(BSFixedString_QString(&node->m_kName), "Skinned Decal", 13) == 0)
+        if (abIgnoreSkinnedDecals) {
+            if (!BSFixedString_QString(&apRoot->m_kName) || strncmp(BSFixedString_QString(&apRoot->m_kName), "Skinned Decal", 13) == 0)
                 goto children;
         }
-        if (matchBlock) {
-            if (strncmp(BSFixedString_QString(&node->m_kName), "Block (", 7) != 0)
+        if (abRestrictToBlocks) {
+            if (strncmp(BSFixedString_QString(&apRoot->m_kName), "Block (", 7) != 0)
                 goto children;
         }
-        if (*skipCount == 0)
-            return node;
-        --*skipCount;
+        if (*ariIndex == 0)
+            return apRoot;
+        --*ariIndex;
     }
 children:
-    SceneNodeChildren* group = node->GetChildren();
+    SceneNodeChildren* group = apRoot->GetChildren();
     if (group) {
         for (unsigned i = 0; i < group->childCount; ++i) {
             NiAVObject* child = group->children[i];
-            NiAVObject* found = RecurseAndGetGeometryByIndexInSceneGraph(child, skipCount, matchDecal, matchBlock, matchSkinned);
+            NiAVObject* found = RecurseAndGetGeometryByIndexInSceneGraph(child, ariIndex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals);
             if (found)
                 return found;
         }
@@ -2044,10 +2044,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool GlobalFunc_lambda_5d2eec91_operator_call(const uint32_t& key, void* const& item)
+bool GlobalFunc_lambda_5d2eec91_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2060,10 +2060,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool GlobalFunc_lambda_a552e173_operator_call(const uint32_t& key, void* const& item)
+bool GlobalFunc_lambda_a552e173_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2074,9 +2074,9 @@ namespace ns_GlobalFunc_lambda_3abe72d7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool GlobalFunc_lambda_3abe72d7_operator_call(void*, void* entry)
+bool GlobalFunc_lambda_3abe72d7_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GlobalFunc_lambda_3abe72d7_operator_call
@@ -2087,9 +2087,9 @@ namespace ns_GlobalFunc_lambda_3abe72d7_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool GlobalFunc_lambda_3abe72d7_helper_func_cdecl(void** handle)
+bool GlobalFunc_lambda_3abe72d7_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GlobalFunc_lambda_3abe72d7_helper_func_cdecl
@@ -2101,10 +2101,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GlobalFunc_lambda_a3d253e7_operator_call(void* context, ManagedObject* const& object)
+bool GlobalFunc_lambda_a3d253e7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2121,10 +2121,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GlobalFunc_lambda_a3d253e7_helper_func_cdecl(ManagedObject* const& object)
+bool GlobalFunc_lambda_a3d253e7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2141,16 +2141,16 @@ struct TraversalVisitor;
 int CullChildMarkersFunctor_operator_call_GlobalFunc(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = CullChildMarkersFunctor_operator_call_GlobalFunc(visitor, node);
+    if (apAVObject) {
+        result = CullChildMarkersFunctor_operator_call_GlobalFunc(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2171,16 +2171,16 @@ struct TraversalVisitor;
 int EditorMarkerRemover_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = EditorMarkerRemover_operator_call(visitor, node);
+    if (apAVObject) {
+        result = EditorMarkerRemover_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2265,26 +2265,26 @@ struct SceneNode
 typedef int (*GeometryVisitor)(SceneGeometry* a_geometry);
 
 // Visits every geometry under an object until the visitor returns 1.
-int BSVisit_TraverseScenegraphGeometries_BSGeometry(NiAVObject* a_object, GeometryVisitor a_visitor)
+int BSVisit_TraverseScenegraphGeometries_BSGeometry(NiAVObject* apAVObject, GeometryVisitor visitor)
 {
 	int result = 0;
-	if (a_object)
+	if (apAVObject)
 	{
-		SceneGeometry* geometry = a_object->AsGeometry();
+		SceneGeometry* geometry = apAVObject->AsGeometry();
 		if (geometry)
 		{
-			result = a_visitor(geometry);
+			result = visitor(geometry);
 		}
 		else
 		{
-			SceneNode* node = a_object->AsNode();
+			SceneNode* node = apAVObject->AsNode();
 			if (node)
 			{
 				unsigned int count = node->m_children.m_size;
 				for (unsigned int i = 0; i < count && result != 1; ++i)
 				{
 					NiAVObject* child = node->m_children.m_data[i];
-					result = BSVisit_TraverseScenegraphGeometries_BSGeometry(child, a_visitor);
+					result = BSVisit_TraverseScenegraphGeometries_BSGeometry(child, visitor);
 				}
 			}
 		}
@@ -2323,13 +2323,13 @@ struct Node {
 int GlobalFunc_lambda_96f0f7dd_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = GlobalFunc_lambda_96f0f7dd_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -2373,13 +2373,13 @@ struct Node {
 int GlobalFunc_lambda_986b3433_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = GlobalFunc_lambda_986b3433_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -2423,13 +2423,13 @@ struct Node {
 int GlobalFunc_lambda_f103ab6d_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = GlobalFunc_lambda_f103ab6d_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -2536,9 +2536,9 @@ void std_allocator_traits_destroy_Container_proxy()
 namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
-void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* value)
+void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* _Ptr)
 {
-    Json_Reader_ErrorInfo_dtor(value);
+    Json_Reader_ErrorInfo_dtor(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
@@ -2546,9 +2546,9 @@ void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* valu
 namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
-void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* value)
+void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* _Ptr)
 {
-    Json_Reader_ErrorInfo_dtor(value);
+    Json_Reader_ErrorInfo_dtor(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
@@ -2556,9 +2556,9 @@ void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFun
 namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
-void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* value)
+void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* _Ptr)
 {
-    Json_Reader_ErrorInfo_dtor(value);
+    Json_Reader_ErrorInfo_dtor(_Ptr);
 }
 }   // namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
@@ -2719,14 +2719,14 @@ struct EditorMarkerRemover {
 
 LookupResult* NiObjectNET_GetController(NiAVObject* key, void* data);
 
-EditorMarkerRemover* EditorMarkerRemover_ctor(EditorMarkerRemover* target, NiAVObject* __restrict incoming)
+EditorMarkerRemover* EditorMarkerRemover_ctor(EditorMarkerRemover* target, NiAVObject* __restrict apObject)
 {
     target->spPalette = 0;
-    (&target->spRoot)[0] = incoming;
-    if (incoming != 0)
-        _InterlockedIncrement(&incoming->m_uiRefCount);
+    (&target->spRoot)[0] = apObject;
+    if (apObject != 0)
+        _InterlockedIncrement(&apObject->m_uiRefCount);
 
-    LookupResult* result = NiObjectNET_GetController(incoming, &NiControllerManager_ms_RTTI);
+    LookupResult* result = NiObjectNET_GetController(apObject, &NiControllerManager_ms_RTTI);
     if (result != 0) {
         NiAVObject* value = result->found;
         NiAVObject* previous = target->spPalette;
@@ -3222,24 +3222,24 @@ struct MarkerCullVisitor
 const char* BSFixedString_QString(const FixedString* name);
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* substring);
 
-uint32_t CullChildMarkersFunctor_operator_call_GlobalFunc(MarkerCullVisitor* visitor, NiAVObject* object)
+uint32_t CullChildMarkersFunctor_operator_call_GlobalFunc(MarkerCullVisitor* visitor, NiAVObject* apObject)
 {
     const uint64_t fadeVisibilityFlag = 1ull << 30;
-    if (object)
+    if (apObject)
     {
         if (!visitor->fadeRoot)
         {
-            visitor->fadeRoot = ((static_cast<uint8_t>(object->flags >> 14) & uint8_t(1)) == uint8_t(1)) ? object->IsFadeNode() : nullptr;
+            visitor->fadeRoot = ((static_cast<uint8_t>(apObject->flags >> 14) & uint8_t(1)) == uint8_t(1)) ? apObject->IsFadeNode() : nullptr;
         }
 
-        const char* name = BSFixedString_QString(&object->name);
+        const char* name = BSFixedString_QString(&apObject->name);
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
         {
-            object->SetAppCulled(visitor->culled);
+            apObject->SetAppCulled(visitor->culled);
             if (visitor->fadeRoot)
             {
                 visitor->fadeRoot->flags &= ~fadeVisibilityFlag;
@@ -3389,26 +3389,26 @@ extern char str_EditorMarker[];
 unsigned __int64 BSFixedString_QString(void*);
 unsigned __int64 BSstristr_BGSModelMaterialSwap(unsigned __int64, void*);
 
-unsigned int EditorMarkerRemover_operator_call(void*, Arg1* apArg1)
+unsigned int EditorMarkerRemover_operator_call(void*, Arg1* apObject)
 {
-	unsigned __int64 k102 = BSFixedString_QString(&apArg1->k10);
+	unsigned __int64 k102 = BSFixedString_QString(&apObject->k10);
 	unsigned __int64 v1;
 	v1 = k102;
 	if (k102)
 	{
-	unsigned __int64 k103 = BSFixedString_QString(&apArg1->k10);
+	unsigned __int64 k103 = BSFixedString_QString(&apObject->k10);
 	unsigned __int64 bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap(k103, str_EditorMarker);
 	if (bGSModelMaterialSwap)
 	{
 	if (bLoadMarkers_uValue_str)
 	{
-	apArg1->V45(!bShowMarkersGame_uValue_str);
+	apObject->V45(!bShowMarkersGame_uValue_str);
 	return 2;
 	}
-	Type1_28* p282 = apArg1->p28;
+	Type1_28* p282 = apObject->p28;
 	if (p282)
 	{
-	p282->V61(apArg1);
+	p282->V61(apObject);
 	}
 	return 2;
 	}
@@ -3844,12 +3844,12 @@ struct NiAlphaProperty
     void SetBit(bool enable, uint16_t mask);
 };
 
-void NiAlphaProperty::SetBit(bool enable, uint16_t mask)
+void NiAlphaProperty::SetBit(bool bVal, uint16_t uMask)
 {
-    if (enable)
-        m_uFlags |= mask;
+    if (bVal)
+        m_uFlags |= uMask;
     else
-        m_uFlags &= ~mask;
+        m_uFlags &= ~uMask;
 }
 }   // namespace ns_NiAlphaProperty_SetBit
 
@@ -3862,11 +3862,11 @@ struct NiAlphaProperty
     void SetDestBlendMode(uint16_t value);
 };
 
-void NiAlphaProperty::SetDestBlendMode(uint16_t value)
+void NiAlphaProperty::SetDestBlendMode(uint16_t eDestBlend)
 {
-    value <<= 5;
+    eDestBlend <<= 5;
     m_uFlags &= 0xfe1f;
-    m_uFlags |= value;
+    m_uFlags |= eDestBlend;
 }
 }   // namespace ns_NiAlphaProperty_SetDestBlendMode
 
@@ -3898,14 +3898,14 @@ struct SharedDataUser
 void BSShaderProperty_ClearRenderPasses(SharedDataUser* user);
 
 // src: reasoned name (swaps the shared block reference, resets the limit, then refreshes)
-void SharedDataUser_SetBlock(SharedDataUser* user, SharedDataBlock* block)
+void SharedDataUser_SetBlock(SharedDataUser* user, SharedDataBlock* apData)
 {
-    if (block)
-        _InterlockedIncrement(&block->refCount);
+    if (apData)
+        _InterlockedIncrement(&apData->refCount);
     user->limit = 0x7fffffff;
     if (user->block && _InterlockedDecrement(&user->block->refCount) == 0 && user->block)
         BSEffectShaderData_scalar_deleting_dtor(user->block, 1);
-    user->block = block;
+    user->block = apData;
     BSShaderProperty_ClearRenderPasses(user);
 }
 }   // namespace ns_BSShaderProperty_SetEffectShaderData
@@ -4182,12 +4182,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* block)
+void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc
 
@@ -4201,12 +4201,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block)
+void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc
 
@@ -4220,12 +4220,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* block)
+void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
@@ -4239,12 +4239,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* block)
+void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
@@ -4258,12 +4258,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* block)
+void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate
 
@@ -4277,12 +4277,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* block)
+void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
@@ -4296,12 +4296,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_char_deallocate_GlobalFunc(void*, void* block)
+void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_char_deallocate_GlobalFunc
 
@@ -4332,12 +4332,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* block)
+void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
@@ -4351,12 +4351,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* block)
+void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
@@ -4370,12 +4370,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_std_Container_proxy_deallocate(void*, void* block)
+void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_std_Container_proxy_deallocate
 
@@ -4389,12 +4389,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* block)
+void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 

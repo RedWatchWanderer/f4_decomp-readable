@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_251;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_GPU_SetupClusterTopology(unsigned long moduleId, void* argument, void* userData)
+int NvAPI_GPU_SetupClusterTopology(unsigned long rootDisplayId, void* pClusterTopology, void* clusterId)
 {
     struct __declspec(align(16)) CallFrame
     {
@@ -48,7 +48,7 @@ int NvAPI_GPU_SetupClusterTopology(unsigned long moduleId, void* argument, void*
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x8534b728, &frame.callStart);
 
-    frame.retCode = frame.cast(moduleId, argument, userData);
+    frame.retCode = frame.cast(rootDisplayId, pClusterTopology, clusterId);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x8534b728, frame.callStart, frame.retCode);
 

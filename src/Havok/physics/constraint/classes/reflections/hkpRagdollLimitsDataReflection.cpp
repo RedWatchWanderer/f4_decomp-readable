@@ -40,9 +40,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpRagdollLimitsData(Object* apArg1)
+void cleanupLoadedObjecthkpRagdollLimitsData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpRagdollLimitsData
 
@@ -68,8 +68,8 @@ public:
 void* getVtablehkpRagdollLimitsData()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkpRagdollLimitsData temp(flag);
-    return *(void**)&temp;
+    hkpRagdollLimitsData u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkpRagdollLimitsData
 

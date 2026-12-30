@@ -740,13 +740,13 @@ void __cdecl hkcdPlanarGeometryBooleanUtil::addCoplanarPolygonsToMesh(hkcdPlanar
 		tmpOperand.setSolid(&surfaceTmp);
 
 		const int numBounds = workingGeom.getNumBoundaryPlanes(polyId);
-		hkArray<PlaneId> planeIds;
+		hkArray<PlaneId> planesIds;
 		for (int b = 0; b < numBounds; b++)
 		{
-			planeIds.pushBack(workingGeom.getPolygon(polyId).getBoundaryPlaneId(b));
+			planesIds.pushBack(workingGeom.getPolygon(polyId).getBoundaryPlaneId(b));
 		}
 
-		surfaceTmp.buildConvex(planeIds.begin(), planeIds.getSize());
+		surfaceTmp.buildConvex(planesIds.begin(), planesIds.getSize());
 
 		// Union with the surface built so far
 		boolOp.mergeInPlace2d(&tmpOperand, OP_UNION);

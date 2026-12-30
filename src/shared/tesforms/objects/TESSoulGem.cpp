@@ -595,15 +595,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESSoulGem_TESForm_DefaultFormIDResolver_TESSoulGem(FormReference<TESSoulGem>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESSoulGem_TESForm_DefaultFormIDResolver_TESSoulGem(FormReference<TESSoulGem>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESSoulGem*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESSoulGem*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -671,9 +671,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESSoulGem.
-TESSoulGem* TESForm_DefaultFormIDResolver_TESSoulGem_operator_call(Context* context, const uint32_t* formID)
+TESSoulGem* TESForm_DefaultFormIDResolver_TESSoulGem_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESSoulGem*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESSoulGem*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESSoulGem_operator_call
 

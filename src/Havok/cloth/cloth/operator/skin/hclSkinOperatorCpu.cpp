@@ -148,12 +148,12 @@ struct hclSkinOperator
 
 void hclTransformSetUsageTracker_flagTransformRead(void* context, uint32_t value, uint32_t code, uint8_t flag);
 
-void hclSkinOperator_getTransformSetUsage(const hclSkinOperator* owner, void* context)
+void hclSkinOperator_getTransformSetUsage(const hclSkinOperator* owner, void* tracker)
 {
     for (int index = 0; index < owner->m_boneInfluences_m_size; ++index)
     {
         uint8_t code = owner->m_boneInfluences_m_data[index * 2];
-        hclTransformSetUsageTracker_flagTransformRead(context, owner->m_transformSetIndex, code, 0);
+        hclTransformSetUsageTracker_flagTransformRead(tracker, owner->m_transformSetIndex, code, 0);
     }
 }
 }   // namespace ns_hclSkinOperator_getTransformSetUsage
@@ -723,9 +723,9 @@ struct hkMemoryRouter {
 
 struct hclDualQuaternion { uint64_t d[4]; };
 
-hclDualQuaternion* hkAllocateStack_hclDualQuaternion(int numElems) {
+hclDualQuaternion* hkAllocateStack_hclDualQuaternion(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(hclDualQuaternion)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(hclDualQuaternion)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -754,17 +754,17 @@ struct Stack
 
 void hkLifoAllocator_slowBlockFree(Stack* stack, void* block, int size);
 
-void hkDeallocateStack_hclDualQuaternion(char* block, int count)
+void hkDeallocateStack_hclDualQuaternion(char* ptr, int n)
 {
-    int size = (count * 32 + 0x7f) & 0xffffff80;
+    int size = (n * 32 + 0x7f) & 0xffffff80;
     Stack* stack = (Stack*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & 0xfffffff0;
-    if (size <= stack->limit && block + aligned == stack->top && stack->base != block)
+    if (size <= stack->limit && ptr + aligned == stack->top && stack->base != ptr)
     {
-        stack->top = block;
+        stack->top = ptr;
         return;
     }
-    hkLifoAllocator_slowBlockFree(stack, block, aligned);
+    hkLifoAllocator_slowBlockFree(stack, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hclDualQuaternion
 
@@ -1587,18 +1587,18 @@ struct Object2
 
 void hclBuffer_operator_assign(void*, void*, int, void*);
 
-void hclBufferUtils_clampBuffer(hclBuffer* apArg1, unsigned int apArg2, unsigned int apArg3, Object2* apArg4)
+void hclBufferUtils_clampBuffer(hclBuffer* original, unsigned int startElement, unsigned int numVertices, Object2* bufferInOut)
 {
-    hclBuffer_operator_assign(apArg4, apArg1, apArg3, apArg4);
-    apArg4->m10 = ((uint8_t*)apArg1->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_positions_m_stride * apArg2)));
-    apArg4->m38 = ((uint8_t*)apArg1->m_normals_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_normals_m_stride * apArg2)));
-    apArg4->m50 = ((uint8_t*)apArg1->m_tangents_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_tangents_m_stride * apArg2)));
-    void* value3 = (uint8_t*)apArg1->m_biTangents_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_biTangents_m_stride * apArg2));
-    apArg4->m18 = apArg3;
-    apArg4->m40 = apArg3;
-    apArg4->m58 = apArg3;
-    apArg4->m70 = apArg3;
-    apArg4->m68 = value3;
+    hclBuffer_operator_assign(bufferInOut, original, numVertices, bufferInOut);
+    bufferInOut->m10 = ((uint8_t*)original->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_positions_m_stride * startElement)));
+    bufferInOut->m38 = ((uint8_t*)original->m_normals_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_normals_m_stride * startElement)));
+    bufferInOut->m50 = ((uint8_t*)original->m_tangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_tangents_m_stride * startElement)));
+    void* value3 = (uint8_t*)original->m_biTangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_biTangents_m_stride * startElement));
+    bufferInOut->m18 = numVertices;
+    bufferInOut->m40 = numVertices;
+    bufferInOut->m58 = numVertices;
+    bufferInOut->m70 = numVertices;
+    bufferInOut->m68 = value3;
 }
 }   // namespace ns_hclBufferUtils_clampBuffer
 

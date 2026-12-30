@@ -26,10 +26,10 @@ namespace ns_SubtitleManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SubtitleManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SubtitleManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SubtitleManager_lambda_3917b636_operator_call
@@ -41,10 +41,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SubtitleManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool SubtitleManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -288,10 +288,10 @@ namespace ns_SubtitleManager_lambda_11fe2e82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SubtitleManager_lambda_11fe2e82_operator_call(unsigned int* apValue, void** appObject)
+bool SubtitleManager_lambda_11fe2e82_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SubtitleManager_lambda_11fe2e82_operator_call
@@ -326,10 +326,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SubtitleManager_lambda_f6db2dd7_operator_call(void* context, ManagedObject* const& object)
+bool SubtitleManager_lambda_f6db2dd7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -346,10 +346,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SubtitleManager_lambda_f6db2dd7_helper_func_cdecl(ManagedObject* const& object)
+bool SubtitleManager_lambda_f6db2dd7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -375,9 +375,9 @@ namespace ns_SubtitleManager_lambda_8d40e1aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool SubtitleManager_lambda_8d40e1aa_helper_func_cdecl(void* entry)
+bool SubtitleManager_lambda_8d40e1aa_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SubtitleManager_lambda_8d40e1aa_helper_func_cdecl
@@ -386,13 +386,13 @@ bool SubtitleManager_lambda_8d40e1aa_helper_func_cdecl(void* entry)
 namespace ns_SubtitleManager_lambda_f03a75bb_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int SubtitleManager_lambda_f03a75bb_operator_call(const EntryFilter* self, const void* const* entry)
+int SubtitleManager_lambda_f03a75bb_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -428,9 +428,9 @@ struct Functor
     }
 };
 
-uint32_t SubtitleManager_lambda_4b61fa80_operator_call(Functor* self, Form** form)
+uint32_t SubtitleManager_lambda_4b61fa80_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_SubtitleManager_lambda_4b61fa80_operator_call
 
@@ -514,17 +514,17 @@ namespace ns_QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_SubtitleInfo(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_SubtitleInfo(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_SubtitleInfo(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_SubtitleInfo(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_SubtitleInfo(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_SubtitleInfo(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -631,9 +631,9 @@ public:
     void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);
 };
 
-void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == base.size)
+    if (aiHowMany == base.size)
     {
         Element* e = data;
         if (e)
@@ -645,11 +645,11 @@ void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t i
         }
         return;
     }
-    Element* e = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    Element* e = data + aiIndex;
+    for (uint32_t i = 0; i < aiHowMany; ++i)
         BSFixedStringCS_dtor(&e[i].member);
-    base.MoveItems(data, index, index + count, base.size - index - count, sizeof(Element));
-    base.size -= count;
+    base.MoveItems(data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(Element));
+    base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove
 
@@ -684,9 +684,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x1412b48f0
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -725,9 +725,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x1412b4960
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveFast(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveFast(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     RemoveFast(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -795,16 +795,16 @@ static inline bool Equal(Optional* self, const HUDSubtitleDisplayData* other)
     return self->hasValue && self->first.value == other->first.value && self->second.value == other->second.value;
 }
 
-bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, const HUDSubtitleDisplayData* other)
+bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, const HUDSubtitleDisplayData* arValue)
 {
-    bool changed = !Equal(self, other);
+    bool changed = !Equal(self, arValue);
     if (changed) {
         if (self->hasValue) {
-            BSFixedStringCS_operator_assign(&self->first, &other->first);
-            BSFixedStringCS_operator_assign(&self->second, &other->second);
+            BSFixedStringCS_operator_assign(&self->first, &arValue->first);
+            BSFixedStringCS_operator_assign(&self->second, &arValue->second);
         } else {
-            BSFixedStringCS_ctor_2(&self->first, &other->first);
-            BSFixedStringCS_ctor_2(&self->second, &other->second);
+            BSFixedStringCS_ctor_2(&self->first, &arValue->first);
+            BSFixedStringCS_ctor_2(&self->second, &arValue->second);
             self->hasValue = true;
         }
     }
@@ -832,12 +832,12 @@ struct Self {
 //
 // The unsigned indices make cl zero-extend and use the game's 64-bit
 // `shl r10,5` / `shl rcx,5` instead of `shl r8d,5` plus `movsxd`.
-void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap(Self* self, uint32_t uFirst, uint32_t uSecond)
+void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap(Self* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Element* pArray = (Element*)self->m_pField00;
     Element kBuffer;
 
-    BSTArrayInternal_SwapElements(&pArray[uFirst], &pArray[uSecond], &kBuffer, 0x20);
+    BSTArrayInternal_SwapElements(&pArray[aiIndex1], &pArray[aiIndex2], &kBuffer, 0x20);
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap
 

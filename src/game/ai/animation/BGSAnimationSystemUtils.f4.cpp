@@ -816,49 +816,49 @@ struct Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
 
 void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(BGSLoadGameBuffer* buffer)
 {
-    uint32_t count = 0;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &count, 4, 4);
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor first;
-    for (uint32_t i = 0; i < count; ++i) {
-        SubGraphData entry;
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.GraphName);
+    uint32_t numActiveButReleasedSubgraph = 0;
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &numActiveButReleasedSubgraph, 4, 4);
+    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor activeButReleasedSubgraphA;
+    for (uint32_t i = 0; i < numActiveButReleasedSubgraph; ++i) {
+        SubGraphData loadedData;
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.GraphName);
         uint32_t nameCount = 0;
         BGSLoadGameBuffer_LoadDataEndian(buffer, &nameCount, 4, 4);
-        BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&entry.names, nameCount);
+        BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&loadedData.names, nameCount);
         bool valid = true;
         for (uint32_t j = 0; j < nameCount; ++j) {
-            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.names.Items()[j]);
-            valid = valid && BSFixedString_QLength(&entry.names.Items()[j]) != 0;
+            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.names.Items()[j]);
+            valid = valid && BSFixedString_QLength(&loadedData.names.Items()[j]) != 0;
         }
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &entry.bFirst, 1, 1);
-        if (BSFixedString_QLength(&entry.GraphName) && entry.names.size && valid)
-            first.Add(&entry);
+        BGSLoadGameBuffer_LoadDataEndian(buffer, &loadedData.bFirst, 1, 1);
+        if (BSFixedString_QLength(&loadedData.GraphName) && loadedData.names.size && valid)
+            activeButReleasedSubgraphA.Add(&loadedData);
     }
-    uint32_t secondCount = 0;
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor second;
+    uint32_t numloadedButToBeReplacedSubgraph = 0;
+    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor loadedButToBeReplacedBehaviorRootA;
     if (buffer->GetVersion() >= 0x27) {
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &secondCount, 4, 4);
-        for (uint32_t i = 0; i < secondCount; ++i) {
-            SubGraphData entry;
-            uint32_t value = 0;
-            BGSLoadGameBuffer_LoadDataEndian(buffer, &value, 4, 4);
-            entry.eRole = value;
-            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.GraphName);
+        BGSLoadGameBuffer_LoadDataEndian(buffer, &numloadedButToBeReplacedSubgraph, 4, 4);
+        for (uint32_t i = 0; i < numloadedButToBeReplacedSubgraph; ++i) {
+            SubGraphData loadedData;
+            uint32_t role = 0;
+            BGSLoadGameBuffer_LoadDataEndian(buffer, &role, 4, 4);
+            loadedData.eRole = role;
+            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.GraphName);
             uint32_t nameCount = 0;
             BGSLoadGameBuffer_LoadDataEndian(buffer, &nameCount, 4, 4);
-            BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&entry.names, nameCount);
+            BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&loadedData.names, nameCount);
             bool valid = true;
             for (uint32_t j = 0; j < nameCount; ++j) {
-                BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.names.Items()[j]);
-                valid = valid && BSFixedString_QLength(&entry.names.Items()[j]) != 0;
+                BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.names.Items()[j]);
+                valid = valid && BSFixedString_QLength(&loadedData.names.Items()[j]) != 0;
             }
-            BGSLoadGameBuffer_LoadDataEndian(buffer, &entry.bFirst, 1, 1);
-            if (BSFixedString_QLength(&entry.GraphName) && entry.names.size && valid)
-                second.Add(&entry);
+            BGSLoadGameBuffer_LoadDataEndian(buffer, &loadedData.bFirst, 1, 1);
+            if (BSFixedString_QLength(&loadedData.GraphName) && loadedData.names.size && valid)
+                loadedButToBeReplacedBehaviorRootA.Add(&loadedData);
         }
     }
-    if (count > 0 || secondCount != 0)
-        ExtraDataList_SetSavedUnrecoverableSubgraphs(target, &first, &second);
+    if (numActiveButReleasedSubgraph > 0 || numloadedButToBeReplacedSubgraph != 0)
+        ExtraDataList_SetSavedUnrecoverableSubgraphs(target, &activeButReleasedSubgraphA, &loadedButToBeReplacedBehaviorRootA);
 }
 }   // namespace ns_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor
 
@@ -1080,31 +1080,31 @@ public:
     void* target;
 };
 
-void Owner_BGSAnimationSystemUtils_ApplyUnrecoverableSubgraphsForLoadedActor::Update(Entity_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena* arg)
+void Owner_BGSAnimationSystemUtils_ApplyUnrecoverableSubgraphsForLoadedActor::Update(Entity_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena* arAnimationGraphManagerC)
 {
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor first;
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor second;
+    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor savedActiveButReleasedSubgraphDataA;
+    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor savedLoadedButToBeReplacedSubgraphDataA;
     if (target) {
-        if (ExtraDataList_GetSavedUnrecoverableSubgraphs(data, &first, &second)) {
-            AIProcess_ApplyLoadedButToBeReplacedRootData(target, this, arg, &second);
-            EntryList3_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena third;
+        if (ExtraDataList_GetSavedUnrecoverableSubgraphs(data, &savedActiveButReleasedSubgraphDataA, &savedLoadedButToBeReplacedSubgraphDataA)) {
+            AIProcess_ApplyLoadedButToBeReplacedRootData(target, this, arAnimationGraphManagerC, &savedLoadedButToBeReplacedSubgraphDataA);
+            EntryList3_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena savedActiveButReleasedSubgraphHandleA;
             bool found = false;
-            if (V145() && first.count) {
+            if (V145() && savedActiveButReleasedSubgraphDataA.count) {
                 VisitState_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena state;
-                state.first = &first;
+                state.first = &savedActiveButReleasedSubgraphDataA;
                 state.unk18 = 0;
                 state.target = target;
                 state.unk1C = 0;
                 state.found = 0;
-                state.third = &third;
+                state.third = &savedActiveButReleasedSubgraphHandleA;
                 Visitor_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena visitor;
                 visitor.state = &state;
-                BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(arg, &visitor);
+                BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(arAnimationGraphManagerC, &visitor);
                 if (state.found)
                     found = true;
             }
             if (found)
-                ExtraDataList_SetSavedActiveButReleasedSubgraphHandles(data, &third);
+                ExtraDataList_SetSavedActiveButReleasedSubgraphHandles(data, &savedActiveButReleasedSubgraphHandleA);
             else
                 ExtraDataList_ClearUnrecoverableSubgraphs(data);
         }
@@ -1222,17 +1222,17 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(co
 
 namespace BGSAnimationSystemUtils {
 // src: PC_PDB_2019 0x140f91d20
-void GatherAnimationSubGraph(const Actor& actor, const BGSAnimationSubGraphDataSingleton::Role& role,
-                             const BSScrapArray<const IKeywordFormBase*>& keywords, SubgraphIdentifiers& identifiers) {
-    const TESRace* race = actor.GetRace();
-    BSTSmartPointer<BSAnimationGraphManager> manager;
-    if (race && actor.GetGraphHolder().GetAnimationGraphManager(manager)) {
-        BSFixedString projectName;
-        ProjectNames animationFiles;
+void GatherAnimationSubGraph(const Actor& actor, const BGSAnimationSubGraphDataSingleton::Role& areRole,
+                             const BSScrapArray<const IKeywordFormBase*>& arTargetA, SubgraphIdentifiers& arSubGraphIDA) {
+    const TESRace* prace = actor.GetRace();
+    BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
+    if (prace && actor.GetGraphHolder().GetAnimationGraphManager(spgraphManager)) {
+        BSFixedString graphName;
+        ProjectNames animationPathA;
         bool matched = false;
-        const GatherSubgraphRequest request = {race, role, actor, keywords, matched, projectName, animationFiles, identifiers};
-        const GatherSubgraphVisitor visitor = {request};
-        BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(manager.pPtr, visitor);
+        const GatherSubgraphRequest graphVisitFunc = {prace, areRole, actor, arTargetA, matched, graphName, animationPathA, arSubGraphIDA};
+        const GatherSubgraphVisitor myhkbVisitor = {graphVisitFunc};
+        BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(spgraphManager.pPtr, myhkbVisitor);
     }
 }
 }
@@ -1329,12 +1329,12 @@ namespace BGSAnimationSystemUtils
     bool IsAnimationSubGraphLoaded(const Actor& arActorC, const BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandleAC,
         const IO_TASK_PRIORITY& arePriorityC)
     {
-        BSTSmartPointer<BSAnimationGraphManager> spManager;
+        BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
         bool bLoaded = arSubGraphHandleAC.uiSize == 0;
         if (!bLoaded)
         {
-            if (arActorC.GetAnimationGraphManagerImpl(spManager))
-                bLoaded = AnimationSystemUtils::IsAnimationSubGraphLoaded(spManager, arSubGraphHandleAC, arePriorityC);
+            if (arActorC.GetAnimationGraphManagerImpl(spgraphManager))
+                bLoaded = AnimationSystemUtils::IsAnimationSubGraphLoaded(spgraphManager, arSubGraphHandleAC, arePriorityC);
         }
         return bLoaded;
     }
@@ -1406,15 +1406,15 @@ struct TargetPtr
     Target* object;
 };
 
-void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool flag)
+void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool abShouldPerformRelinkC)
 {
-    Callback callback;
+    Callback myhkbVisitor;
     TargetPtr target;
     if (arg->count != 0 && provider.Get(&target.object))
     {
-        Visitor visitor = { arg, this, flag };
-        callback.visitor = &visitor;
-        BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(target.object, &callback);
+        Visitor myreleaser = { arg, this, abShouldPerformRelinkC };
+        myhkbVisitor.visitor = &myreleaser;
+        BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(target.object, &myhkbVisitor);
     }
 }
 }   // namespace ns_BGSAnimationSystemUtils_ReleaseSubGraph
@@ -1468,27 +1468,27 @@ __forceinline T BSMax(T x, T y)
     return x > y ? x : y;
 }
 
-void SmallItemArray::Swap(SmallItemArray& b)
+void SmallItemArray::Swap(SmallItemArray& arSecondContainer)
 {
-    uint32_t minSize = BSMin(size, b.size);
-    uint32_t maxSize = BSMax(size, b.size);
+    uint32_t minSize = BSMin(size, arSecondContainer.size);
+    uint32_t maxSize = BSMax(size, arSecondContainer.size);
 
     for (uint32_t i = 0; i < minSize; ++i)
     {
-        Elem* pB = b.QBuffer();
+        Elem* pB = arSecondContainer.QBuffer();
         Elem* pA = QBuffer();
         Elem tmp = pB[i];
         pB[i] = pA[i];
         pA[i] = tmp;
     }
 
-    bool aBigger = size > b.size;
+    bool aBigger = size > arSecondContainer.size;
     for (uint32_t i = minSize; i < maxSize; ++i)
     {
         if (aBigger)
-            b.PushBack(QBuffer()[i]);
+            arSecondContainer.PushBack(QBuffer()[i]);
         else
-            PushBack(b.QBuffer()[i]);
+            PushBack(arSecondContainer.QBuffer()[i]);
     }
 
     for (uint32_t i = minSize; i < maxSize; ++i)
@@ -1496,7 +1496,7 @@ void SmallItemArray::Swap(SmallItemArray& b)
         if (aBigger)
             --size;
         else
-            --b.size;
+            --arSecondContainer.size;
     }
 }
 }   // namespace ns_BGSAnimationSystemUtils_SwapSubGraphContainers
@@ -1869,7 +1869,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
         if (arActionData.DoIt() && arActionData.sEvent.QLength()) {
             BSFixedString animFilePath(arActionData.pTargetIdle ? arActionData.pTargetIdle->animFileName
                                                                 : BSFixedString::QEmptyString());
-            BSStringT<char, 260, FixedLengthMemoryManagementPol> animFullFilePath(animFilePath.QString());
+            BSStringT<char, 260, FixedLengthMemoryManagementPol> animOutPath(animFilePath.QString());
             const BGSKeyword* pKeyword1 =
                 ActorUtils::GetKeywordForType(arActor, BGSKeyword::kKeywordType_Furniture);
             const BGSKeyword* pKeyword2 =
@@ -1878,7 +1878,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
             GetDynamicIdleFullFilePath(
                 animFilePath,
                 arActor,
-                animFullFilePath,
+                animOutPath,
                 pKeyword1,
                 pKeyword2,
                 abAllowActiveButReleasedRoots,
@@ -1887,9 +1887,9 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
                 false,
                 0,
                 &arActor == pPlayer_2 && !pPlayer_2->IsInThirdPerson());
-            BSFixedString animOutPath(animFullFilePath.Get());
-            if (RunActionOnActorHelper(spmanager, arActionData, animOutPath)) {
-                arDynamicAnimationFilename = animOutPath;
+            BSFixedString animFullFilePath(animOutPath.Get());
+            if (RunActionOnActorHelper(spmanager, arActionData, animFullFilePath)) {
+                arDynamicAnimationFilename = animFullFilePath;
                 bSuccess = true;
             }
         }
@@ -2387,12 +2387,12 @@ void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 // When the actor is not excluded and its current target reports a match, flags the actor.
 void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
     Process* process = actor.process;
-    NiPointer<CountedObject> target;
-    if (!Actor_ShouldBeRagdolled(&actor) && process && !AIProcess_GetQueuedModifyInitialAnimationPose(process) && actor.source.GetTarget(target)) {
+    NiPointer<CountedObject> spmanager;
+    if (!Actor_ShouldBeRagdolled(&actor) && process && !AIProcess_GetQueuedModifyInitialAnimationPose(process) && actor.source.GetTarget(spmanager)) {
         bool matched = false;
-        MatchFlag flag = { &matched };
-        MatchVisitor visitor = { &flag };
-        BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(target, &visitor);
+        MatchFlag shouldInitialize = { &matched };
+        MatchVisitor myhkbVisitor = { &shouldInitialize };
+        BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(spmanager, &myhkbVisitor);
         if (matched) {
             BGSAnimationSystemUtils_InitializeActorInstant(&actor, true);
         }
@@ -3413,14 +3413,14 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(BSAnimationGraphManager* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(BSAnimationGraphManager* self, void* arFunctorC)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
     uint32_t index = self->uiActiveGraph;
     if (index < self->spGraphA_iSize) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
-        AnimationSystemUtils_VisithkbGraphFunctor_lambda_27d4e7fb_operator_call(target, &entries[index]);
+        AnimationSystemUtils_VisithkbGraphFunctor_lambda_27d4e7fb_operator_call(arFunctorC, &entries[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb

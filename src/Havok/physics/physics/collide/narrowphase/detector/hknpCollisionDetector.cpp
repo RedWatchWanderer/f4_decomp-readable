@@ -422,21 +422,21 @@ struct Context_176b {
     hkThreadLocalBlockStreamAllocator* alloc;
 };
 
-void target(void* unused, Context_176b* ctx, void* arg2, uint8_t* arg3,
-                      hkBlockStreamBase::Stream* s1, hkBlockStreamBase::Stream* s2,
-                      Out_176b* o1, Out_176b* o2, int arg8) {
-    hkBlockStreamBase::Consumer c;
-    c.setToRange(ctx->alloc, s1, s2, (const hkBlockStreamBase::Range*)(arg3 + 0x20));
-    const uint8_t* p = c.cur;
+void target(void* unused, Context_176b* tl, void* sharedData, uint8_t* cacheToDestruct,
+                      hkBlockStreamBase::Stream* childCdCacheStream, hkBlockStreamBase::Stream* childCdCacheStreamPpu,
+                      Out_176b* cdBodyA, Out_176b* cdBodyB, int reason) {
+    hkBlockStreamBase::Consumer cvxReader;
+    cvxReader.setToRange(tl->alloc, childCdCacheStream, childCdCacheStreamPpu, (const hkBlockStreamBase::Range*)(cacheToDestruct + 0x20));
+    const uint8_t* p = cvxReader.cur;
     while (p != 0) {
         uint8_t kind = p[8];
         if (kind == 1) {
-            o2->f28 = *(const uint32_t*)p;
+            cdBodyB->f28 = *(const uint32_t*)p;
         } else if (kind == 2) {
-            o1->f28 = *(const uint32_t*)p;
+            cdBodyA->f28 = *(const uint32_t*)p;
         }
-        ctx->f30->handlers[kind]->v2(ctx, arg2, p, 0, 0, o1, o2, arg8);
-        p = c.advance(p[9] << 4);
+        tl->f30->handlers[kind]->v2(tl, sharedData, p, 0, 0, cdBodyA, cdBodyB, reason);
+        p = cvxReader.advance(p[9] << 4);
     }
 }
 }   // namespace ns_hknpCompositeCollisionDetector_destructCollisionCache
@@ -591,11 +591,11 @@ public:
 
 const void* hkBlockStreamBase_Reader_advanceToNewBlock(void* pThis);
 
-const void* Reader::advanceAndAccessNext(const unsigned char* pData)
+const void* Reader::advanceAndAccessNext(const unsigned char* data)
 {
     if (--m_counter > 0)
     {
-        const char* pNew = m_current + (pData[9] << 4);
+        const char* pNew = m_current + (data[9] << 4);
         m_current = pNew;
         return pNew;
     }
@@ -627,10 +627,10 @@ protected:
 };
 }
 
-void const* hkBlockStream_Consumer_consumeAndAccessNext_int(hkBlockStreamBase::Consumer* consumer, uint32_t index)
+void const* hkBlockStream_Consumer_consumeAndAccessNext_int(hkBlockStreamBase::Consumer* consumer, uint32_t thisElemSize)
 {
     int32_t remaining = consumer->count - 1;
-    void const* next = (void const*)((uintptr_t)consumer->block + (uint64_t)(int64_t)(int32_t)index);
+    void const* next = (void const*)((uintptr_t)consumer->block + (uint64_t)(int64_t)(int32_t)thisElemSize);
     consumer->count = remaining;
     if (remaining > 0)
     {
@@ -704,10 +704,10 @@ protected:
 };
 }
 
-void const* hkBlockStreamBase_Consumer_consumeAndAccessNext(hkBlockStreamBase::Consumer* consumer, uint32_t index)
+void const* hkBlockStreamBase_Consumer_consumeAndAccessNext(hkBlockStreamBase::Consumer* consumer, uint32_t thisElemSize)
 {
     int32_t remaining = consumer->count - 1;
-    void const* next = (void const*)((uintptr_t)consumer->block + (uint64_t)(int64_t)(int32_t)index);
+    void const* next = (void const*)((uintptr_t)consumer->block + (uint64_t)(int64_t)(int32_t)thisElemSize);
     consumer->count = remaining;
     if (remaining > 0)
     {
@@ -805,17 +805,17 @@ public:
 extern "C" void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Writer* writer);
 
 // src: PC_PDB_2019 0x14176c1e0
-hknpCollisionCache* Writer::write16(const hknpCollisionCache* src, int size)
+hknpCollisionCache* Writer::write16(const hknpCollisionCache* data, int numBytes)
 {
     int offset = m_offset;
     char* dest;
-    if (offset + size <= 0xfe0)
+    if (offset + numBytes <= 0xfe0)
         dest = m_buffer + 0x20 + offset;
     else
         dest = (char*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(this);
 
-    int count = size >> 4;
-    const __m128* s = (const __m128*)src;
+    int count = numBytes >> 4;
+    const __m128* s = (const __m128*)data;
     __m128* d = (__m128*)dest;
     int i = count;
     do
@@ -823,7 +823,7 @@ hknpCollisionCache* Writer::write16(const hknpCollisionCache* src, int size)
         *d++ = *s++;
     } while (--i > 0);
 
-    m_offset += size;
+    m_offset += numBytes;
     ++m_blocks;
     return (hknpCollisionCache*)dest;
 }

@@ -74,10 +74,10 @@ namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Ranged_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Ranged_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call
@@ -1470,15 +1470,15 @@ public:
 };
 
 // src: the shared symbol map (name and signature)
-float CombatAIFormulas::CalcRangedGunRecoil(Actor* actor, const BGSObjectInstanceT<TESObjectWEAP>& weapon)
+float CombatAIFormulas::CalcRangedGunRecoil(Actor* apActor, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
 {
-    const BGSAimModel* pAimModel = weapon.GetAimModel();
-    if (!pAimModel || actor->IsInSittingSleepingState(true))
+    const BGSAimModel* pAimModel = arWeapon.GetAimModel();
+    if (!pAimModel || apActor->IsInSittingSleepingState(true))
         return 0.0f;
 
     float crippledMult;
-    if ((uint8_t)(actor->pRace->uiFlags >> 19) & 1) {
-        const uint32_t crippled = CombatFormulas::GetNumCrippledAttackConditions(*actor);
+    if ((uint8_t)(apActor->pRace->uiFlags >> 19) & 1) {
+        const uint32_t crippled = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
         if (crippled > 1)
             crippledMult = fAimModelRecoilMaxDegMultipleCrippledLimbMult.uValue.f;
         else if (crippled != 0)
@@ -1490,11 +1490,11 @@ float CombatAIFormulas::CalcRangedGunRecoil(Actor* actor, const BGSObjectInstanc
     }
     const float recoil = crippledMult * pAimModel->fRecoilMaxDegPerShot;
 
-    const float stanceMult = actor->IsSighted() ? 1.0f : pAimModel->fRecoilHipMult;
+    const float stanceMult = apActor->IsSighted() ? 1.0f : pAimModel->fRecoilHipMult;
 
     float rate = 1.0f;
-    if (weapon.IsAutomatic())
-        rate = weapon.pObject->GetShotsPerSecond(weapon.pInstanceData);
+    if (arWeapon.IsAutomatic())
+        rate = arWeapon.pObject->GetShotsPerSecond(arWeapon.pInstanceData);
 
     return stanceMult * recoil * rate;
 }
@@ -1541,14 +1541,14 @@ public:
 };
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
-float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* actor)
+float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* apActor)
 {
-    float minimum = real_7f7fffff;
-    MinimumCaptures captures = { &actor, &minimum };
-    void* manager = actor->manager;
+    float ftime = real_7f7fffff;
+    MinimumCaptures captures = { &apActor, &ftime };
+    void* manager = apActor->manager;
     MinimumVisitor visitor = { &captures };
     AIProcess_ForEachEquippedItem_lambda_4a42bf54(manager, 0x2B, &visitor);
-    return minimum;
+    return ftime;
 }
 }   // namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged
 
@@ -1784,10 +1784,10 @@ struct Holder
 
 Target* TESObjectWEAP_GetProjectile(Source* source, void* value, Provider* provider);
 
-bool ShouldUseBurstFire(Holder* self, float amount)
+bool ShouldUseBurstFire(Holder* arWeapon, float afRecoil)
 {
-    Target* target = TESObjectWEAP_GetProjectile(self->source, self->GetValue(), self->provider);
-    if (amount > 0.0f && (!target || !target->IsFlagSet()))
+    Target* target = TESObjectWEAP_GetProjectile(arWeapon->source, arWeapon->GetValue(), arWeapon->provider);
+    if (afRecoil > 0.0f && (!target || !target->IsFlagSet()))
         return true;
     return false;
 }
@@ -1804,9 +1804,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatAIFormulas_Ranged_lambda_8e161735_operator_call(HandleOwner* owner, void** handle)
+bool CombatAIFormulas_Ranged_lambda_8e161735_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1832,9 +1832,9 @@ namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call(void*, void** handle)
+bool CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call
@@ -1862,10 +1862,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call(void* context, Entry** item)
+bool CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1883,10 +1883,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1940,9 +1940,9 @@ struct Functor
     }
 };
 
-uint32_t CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call(Functor* self, Form** form)
+uint32_t CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call
 

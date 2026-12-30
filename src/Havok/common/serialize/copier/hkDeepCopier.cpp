@@ -148,18 +148,18 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_Copy_pushBack(Object* apArg1, void* apArg2, Copy* apArg3)
+void hkArrayBase_Copy_pushBack(Object* apArg1, void* alloc, Copy* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x18);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
-        sub->m0 = apArg3->m0;
-        sub->m8 = apArg3->m8;
-        sub->m10 = apArg3->m10;
+        sub->m0 = t->m0;
+        sub->m8 = t->m8;
+        sub->m10 = t->m10;
     }
     ++apArg1->m8;
 }
@@ -226,7 +226,7 @@ struct Object3
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* apArg2)
+void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -235,9 +235,9 @@ void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* apArg2
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
-        sub->m0 = apArg2->m0;
-        sub->m8 = apArg2->m8;
-        sub->m10 = apArg2->m10;
+        sub->m0 = e->m0;
+        sub->m8 = e->m8;
+        sub->m10 = e->m10;
     }
     ++apArg1->m8;
 }

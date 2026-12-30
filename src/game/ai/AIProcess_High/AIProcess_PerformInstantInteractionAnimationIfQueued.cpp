@@ -97,15 +97,15 @@ inline bool IsInInteractionSetupQueue(Actor& arActor)
 bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool abAlwaysPerform)
 {
     bool bPerformed = false;
-    const IO_TASK_PRIORITY ePriority = TES_GetCellPriority(tes_2, arActor.pParentCell, nullptr);
+    const IO_TASK_PRIORITY epriority = TES_GetCellPriority(tes_2, arActor.pParentCell, nullptr);
     if (pMiddleHigh && (abAlwaysPerform || pMiddleHigh->queuedInstantInteractionAnimation)) {
         if (abAlwaysPerform || !IsInInteractionSetupQueue(arActor)) {
             enum { kInteractionSubgraph = 5 };
-            if (BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActor, pMiddleHigh->pSubgraphHandles[kInteractionSubgraph], ePriority)) {
-                TESObjectREFR* pResolved = nullptr;
+            if (BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActor, pMiddleHigh->pSubgraphHandles[kInteractionSubgraph], epriority)) {
+                TESObjectREFR* spfurniture = nullptr;
                 TESFurniture* pBed = nullptr;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->occupiedFurniture, pResolved);
-                TESObjectREFR* const pFurniture = pResolved;
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->occupiedFurniture, spfurniture);
+                TESObjectREFR* const pFurniture = spfurniture;
                 // The event helper borrows the resolved pointer. Keep ownership in the scoped reference.
                 const RetainedFurniture retainFurniture(pFurniture);
                 if (!pFurniture || pFurniture->eModelState != 1) {
@@ -135,7 +135,7 @@ bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool 
                                 }
                             }
                             pMiddleHigh->queuedModifyInitialAnimationPose = false;
-                            SendAnimObjectEnterEvents(arActor, pResolved);
+                            SendAnimObjectEnterEvents(arActor, spfurniture);
                         }
                     }
                     if (!bPerformed) {

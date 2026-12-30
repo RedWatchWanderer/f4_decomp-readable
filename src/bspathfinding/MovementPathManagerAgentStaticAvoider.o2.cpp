@@ -25,10 +25,10 @@ struct NineFloatEntryArray : BSTSmallArrayHeapAllocator<0x24>, BSTArrayBase {
 };
 
 // Appends a copy of the entry and returns its index.
-uint32_t NineFloatEntryArray::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Add(const BSPathingAvoidNode& entry) {
+uint32_t NineFloatEntryArray::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Add(const BSPathingAvoidNode& amValue) {
     uint32_t currentCapacity = capacity & 0x7FFFFFFF;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x24> > functor(this);
     uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
-    new (GetData() + index) BSPathingAvoidNode(entry);
+    new (GetData() + index) BSPathingAvoidNode(amValue);
     return index;
 }

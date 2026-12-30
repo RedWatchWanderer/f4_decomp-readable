@@ -357,16 +357,16 @@ public:
     NiObject* skinInstance;
 };
 
-bool BSGeometry::BSGeometry_RegisterStreamables(NiStream& stream)
+bool BSGeometry::BSGeometry_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiAVObject::NiAVObject_RegisterStreamables(stream))
+    if (!NiAVObject::NiAVObject_RegisterStreamables(kStream))
         return false;
     if (skinInstance)
-        skinInstance->RegisterStreamables(stream);
+        skinInstance->RegisterStreamables(kStream);
     if (shaderProperty)
-        shaderProperty->RegisterStreamables(stream);
+        shaderProperty->RegisterStreamables(kStream);
     if (effectState)
-        effectState->RegisterStreamables(stream);
+        effectState->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_BSGeometry_RegisterStreamables
@@ -964,7 +964,7 @@ public:
 	unsigned __int64 u18;
 };
 
-void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 auiArg1)
+void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 UpdateData)
 {
 	if (((unsigned char)(apThis->m_uFlags >> 0x2e) & 1))
 	{
@@ -981,7 +981,7 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 a
 	{
 	if (p1302->u18)
 	{
-	p1302->V41(auiArg1);
+	p1302->V41(UpdateData);
 	}
 	}
 	}
@@ -1229,10 +1229,10 @@ struct BSGeometry
 void NiObjectNET_PostLinkObject(BSGeometry* geometry, NiStream& stream);
 void BSGeometry_SetSkinInstance(BSGeometry* geometry, GeometryData* data);
 
-void BSGeometry::PostLinkObject(NiStream& stream)
+void BSGeometry::PostLinkObject(NiStream& kStream)
 {
-    NiObjectNET_PostLinkObject(this, stream);
-    if (legacyData && stream.m_BSStreamHeader_uiVersion < 0x70)
+    NiObjectNET_PostLinkObject(this, kStream);
+    if (legacyData && kStream.m_BSStreamHeader_uiVersion < 0x70)
         BSGeometry_SetSkinInstance(this, 0);
 
     const uint64_t hasPropertyRenderData = 1ULL << 46;
@@ -1310,9 +1310,9 @@ public:
 
 void NiAVObject_UpdateTransforms();
 
-void BSGeometry_UpdateTransforms(BSGeometry* apThis, NiUpdateData& apArg1)
+void BSGeometry_UpdateTransforms(BSGeometry* apThis, NiUpdateData& arData)
 {
-	++apArg1.RenderObjects;
+	++arData.RenderObjects;
 	NiAVObject_UpdateTransforms();
 	apThis->UpdateWorldBound();
 }
@@ -1536,9 +1536,9 @@ void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
 }
 
 template <class T>
-void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamLoad(NiBinaryStream& is, T* apValue, uint32_t auiNumEls)
 {
-    stream.Read(values, count * sizeof(T));
+    is.Read(apValue, auiNumEls * sizeof(T));
 }
 
 template <class T>
@@ -1589,10 +1589,10 @@ struct NiBinaryStream {
     uint64_t currentPos;
 };
 
-void NiBinaryStreamSave_unsigned_int64(NiBinaryStream* __restrict pkStream, const uint64_t* pkValues, unsigned int uiCount) {
-    auto pVtbl = *(uint64_t**)pkStream;
-auto result = ((uint64_t (__fastcall*)(NiBinaryStream*, const void*, uint64_t))pVtbl[0x6])(pkStream, pkValues, 8u * uiCount);
-pkStream->currentPos += result;
+void NiBinaryStreamSave_unsigned_int64(NiBinaryStream* __restrict os, const uint64_t* pValue, unsigned int uiNumEls) {
+    auto pVtbl = *(uint64_t**)os;
+auto result = ((uint64_t (__fastcall*)(NiBinaryStream*, const void*, uint64_t))pVtbl[0x6])(os, pValue, 8u * uiNumEls);
+os->currentPos += result;
 }
 }   // namespace ns_NiBinaryStreamSave_unsigned_int64
 

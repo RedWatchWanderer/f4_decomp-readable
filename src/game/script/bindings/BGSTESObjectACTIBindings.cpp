@@ -136,9 +136,9 @@ struct Record
     unsigned short value;
 };
 
-unsigned GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio(void*, void*, const Record* self)
+unsigned GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio(void*, void*, const Record* apSelf)
 {
-    return (self->value >> 4) & 1;
+    return (apSelf->value >> 4) & 1;
 }
 }   // namespace ns_GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio
 
@@ -178,9 +178,9 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_TESObjectACTI_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
-    object->callback = callback;
+Function* BSScript_NativeFunction0_TESObjectACTI_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
+    object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_TESObjectACTI_bool_vftable;
     TypeInfo code;
     code.fields.type = 5;
@@ -322,11 +322,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x1b)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x1bu, BSScript_Object_GetHandle(obj));
         } else {
@@ -334,7 +334,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -430,11 +430,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESObjectACTI, bool>::MarshallAndDispatch(
@@ -460,11 +460,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x1b, BSScript_Object_GetHandle(sub))) {
             return true;
         }

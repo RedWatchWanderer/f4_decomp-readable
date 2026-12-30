@@ -184,26 +184,26 @@ namespace ModManager {
 // Looks up the forms named in the list and hands them on.  src: PC_PDB_2019 0x140b74050
 void FixModDependencies()
 {
-    Unknown_Names names;
-    names.Reserve(kUnknown_NameReserve);
-    Unknown_Forms forms;
-    PluginsFile_CollectFiles(&names, 0);
-    for (auto& name : names) {
+    Unknown_Names filenameA;
+    filenameA.Reserve(kUnknown_NameReserve);
+    Unknown_Forms modfileA;
+    PluginsFile_CollectFiles(&filenameA, 0);
+    for (auto& name : filenameA) {
         Unknown_Table* table = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         Unknown_Form* form = table->TESDataHandler_GetListFile(BSFixedString_QString(&name));
         if (form) {
             if (!form->TESFile_CheckMastersPresent() && form->TESFile_GetChecked()) {
                 form->TESFile_SetChecked(false);
             }
-            forms.Push(form);
+            modfileA.Push(form);
         }
     }
-    PluginsFile_WriteOut(&forms);
+    PluginsFile_WriteOut(&modfileA);
     if (PluginsFile_SupportsBackup()) {
         PluginsFile_Backup(0);
     }
-    forms.Release();
-    names.Release();
+    modfileA.Release();
+    filenameA.Release();
 }
 
 } // namespace ModManager
@@ -271,9 +271,9 @@ extern unsigned int ModManager_QueuedActions;
 extern char ModManager_strEnteredText[];
 unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned __int64, unsigned int);
 
-void ModManager_VirtualKeyboardDone(void*, unsigned __int64 auiArg1)
+void ModManager_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
-	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, auiArg1, 0);
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, apEnteredText, 0);
 	unsigned __int64 v0 = set;
 	ModManager_QueuedActions = ModManager_QueuedActions | 8;
 }
@@ -581,9 +581,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MainMenu_ModManager_lambda_feb02213_operator_call(HandleOwner* owner, void** handle)
+bool MainMenu_ModManager_lambda_feb02213_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -597,10 +597,10 @@ namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MainMenu_ModManager_lambda_e6275988_operator_call(unsigned int* apValue, void** appObject)
+bool MainMenu_ModManager_lambda_e6275988_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call
@@ -611,9 +611,9 @@ namespace ns_MainMenu_ModManager_lambda_264e59af_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MainMenu_ModManager_lambda_264e59af_operator_call(void*, void** handle)
+bool MainMenu_ModManager_lambda_264e59af_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_264e59af_operator_call
@@ -627,9 +627,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool MainMenu_ModManager_lambda_264e59af_helper_func_cdecl(EventSink* sink)
+bool MainMenu_ModManager_lambda_264e59af_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_264e59af_helper_func_cdecl
@@ -641,10 +641,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MainMenu_ModManager_lambda_f5fed94e_operator_call(void* context, ManagedObject* const& object)
+bool MainMenu_ModManager_lambda_f5fed94e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -699,7 +699,7 @@ struct Obj {
     uint8_t m_o18[1];
 };
 
-uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* src) {
+uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* aP0) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
@@ -710,7 +710,7 @@ uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* src) {
         if (elem) {
             elem->m_o0 = 0;
             elem->m_o8 = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(elem, src, 0);
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(elem, aP0, 0);
         }
     }
     return idx;

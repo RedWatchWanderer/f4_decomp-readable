@@ -88,12 +88,12 @@ struct TESRegionDataObjects {
     uint8_t bGeneratedObjects;
 };
 
-extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects* self, const TESRegionDataObjects& src)
+extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects* self, const TESRegionDataObjects& aData)
 {
     TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataObjects_vftable;
-    self->pObjects = TESRegionObjectList_Copy(src.pObjects, 0);
-    self->bGeneratedObjects = src.bGeneratedObjects;
+    self->pObjects = TESRegionObjectList_Copy(aData.pObjects, 0);
+    self->bGeneratedObjects = aData.bGeneratedObjects;
     return self;
 }
 }   // namespace ns_TESRegionDataObjects_ctor_2
@@ -128,13 +128,13 @@ void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, uint32_t, uint32_t, uint32_t);
 void* TESRegionObjectList_ctor(void*, uint8_t);
 
-TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjects* self, Source* arg)
+TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjects* self, Source* aData)
 {
     TESRegionData_ctor_2(self);
     self->TESRegionDataObjects::TESRegionDataObjects();
-    if (arg->kind() == 2) {
-        self->ptr10 = TESRegionObjectList_Copy(arg->ptr10, 0);
-        self->flag18 = arg->flag18;
+    if (aData->kind() == 2) {
+        self->ptr10 = TESRegionObjectList_Copy(aData->ptr10, 0);
+        self->flag18 = aData->flag18;
         return self;
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -284,10 +284,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegionDataObjects_lambda_16d23c2d_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionDataObjects_lambda_16d23c2d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -309,9 +309,9 @@ namespace ns_TESRegionDataObjects_lambda_53a00842_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESRegionDataObjects_lambda_53a00842_helper_func_cdecl(void** handle)
+bool TESRegionDataObjects_lambda_53a00842_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionDataObjects_lambda_53a00842_helper_func_cdecl

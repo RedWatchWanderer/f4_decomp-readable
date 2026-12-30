@@ -13,10 +13,10 @@
 namespace ns_finishLoadedObjecthkbCharacterControllerSetup {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
-void finishLoadedObjecthkbCharacterControllerSetup(void* object)
+void finishLoadedObjecthkbCharacterControllerSetup(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x10);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)p + 0x10);
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterControllerSetup
 
@@ -53,14 +53,14 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void cleanupLoadedObjecthkbCharacterControllerSetup(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterControllerSetup(Object* p)
 {
-    if (apArg1->m20 != 0)
+    if (p->m20 != 0)
     {
-        HkRemoveReference(apArg1->m20);
+        HkRemoveReference(p->m20);
     }
-    apArg1->m20 = 0;
-    hkStringPtr_dtor(&apArg1->m10);
+    p->m20 = 0;
+    hkStringPtr_dtor(&p->m10);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerSetup
 
@@ -97,9 +97,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkbRigidBodySetup(Object* apArg1)
+void cleanupLoadedObjecthkbRigidBodySetup(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&p->m10);
 }
 }   // namespace ns_cleanupLoadedObjecthkbRigidBodySetup
 
@@ -107,10 +107,10 @@ void cleanupLoadedObjecthkbRigidBodySetup(Object* apArg1)
 namespace ns_finishLoadedObjecthkbShapeSetup {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
-void finishLoadedObjecthkbShapeSetup(void* object)
+void finishLoadedObjecthkbShapeSetup(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 8);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)p + 8);
 }
 }   // namespace ns_finishLoadedObjecthkbShapeSetup
 
@@ -126,9 +126,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkbShapeSetup(Object* apArg1)
+void cleanupLoadedObjecthkbShapeSetup(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&p->m8);
 }
 }   // namespace ns_cleanupLoadedObjecthkbShapeSetup
 
@@ -163,13 +163,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkbCharacterControllerSetup_operator_delete(void* object)
+void hkbCharacterControllerSetup_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkbCharacterControllerSetup_operator_delete
@@ -180,13 +180,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbRigidBodySetup_operator_delete(int64_t argument1)
+void hkbRigidBodySetup_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }

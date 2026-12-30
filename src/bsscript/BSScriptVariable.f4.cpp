@@ -31,14 +31,14 @@ struct ScriptVariable
     void* value;
 };
 
-void ScriptVariable::BSScript_Variable_FromString(const BSFixedString& text)
+void ScriptVariable::BSScript_Variable_FromString(const BSFixedString& asValue)
 {
     if (type.BSScript_TypeInfo_GetRawType() == 2)
     {
         SavedContext saved = { etMemContextS };
         etMemContextS = 0x12;
         BSScript_Variable_Cleanup();
-        new (&value) BSFixedString(text);
+        new (&value) BSFixedString(asValue);
         etMemContextS = saved.value;
     }
 }
@@ -1803,7 +1803,7 @@ extern const char str_Variable_struct_type_s_is_unknown_data_w[];   // the messa
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -1812,7 +1812,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Variable_struct_type_s_is_unknown_data_w, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg
 
@@ -1876,7 +1876,7 @@ extern const char str_Variable_object_type_s_is_unknown_data_w[];   // the messa
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -1885,6 +1885,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Variable_object_type_s_is_unknown_data_w, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg

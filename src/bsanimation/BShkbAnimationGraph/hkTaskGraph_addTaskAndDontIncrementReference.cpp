@@ -58,7 +58,7 @@ struct hkTaskGraph
     uint16_t* hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, hkTask* ptr, uint32_t value);
 };
 
-uint16_t* hkTaskGraph::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, hkTask* ptr, uint32_t value)
+uint16_t* hkTaskGraph::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, hkTask* task, uint32_t multiplicity)
 {
     int* sizePtr = (int*)&m_tasks_m_size;
     *outSize = (uint16_t)*sizePtr;
@@ -68,9 +68,9 @@ uint16_t* hkTaskGraph::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* ou
     TaskInfo* e = &m_tasks_m_data[*sizePtr];
     ++*sizePtr;
     hkTask* old = e->ptr;
-    if (old && old != ptr)
+    if (old && old != task)
         old->Release();
-    e->ptr = ptr;
-    e->m_multiplicity = value;
+    e->ptr = task;
+    e->m_multiplicity = multiplicity;
     return outSize;
 }

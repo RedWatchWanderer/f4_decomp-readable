@@ -96,14 +96,14 @@ public:
     ScatterTable m_loggers;
 };
 
-bool LocalObjectBindPolicy::PostError(const uint64_t& key, const char* msg, BSScript::ErrorLogger::Severity severity) {
+bool LocalObjectBindPolicy::PostError(const uint64_t& asLogName, const char* asMsg, BSScript::ErrorLogger::Severity aeSeverity) {
     bool posted = false;
     BSAutoLock<BSSpinLock> guard(m_lock);
     BSScript::ErrorLogger* logger;
-    if (m_loggers.Find(key, logger) && logger) {
+    if (m_loggers.Find(asLogName, logger) && logger) {
         posted = true;
-        BSScript::Internal::CachedErrorMessageImpl<const char*> cachedMsg(msg);
-        logger->PostCachedError(cachedMsg, severity);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> cachedMsg(asMsg);
+        logger->PostCachedError(cachedMsg, aeSeverity);
     }
     return posted;
 }

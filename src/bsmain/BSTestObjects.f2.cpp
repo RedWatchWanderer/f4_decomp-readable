@@ -320,61 +320,61 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 
-BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &end, const NiPoint3 &start,
-                          float left, float right, float top, float bottom,
-                          const NiColorA *endColor,
-                          const NiColorA *startColor) {
+BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const NiPoint3 &arRightCorner,
+                          float afForwardDepth, float afBackwardDepth, float afUpwardHeight, float afDownwardHeight,
+                          const NiColorA *apLeftColor,
+                          const NiColorA *apRightColor) {
   const NiPoint3 up(0, 0, 1);
-  NiPoint3 side = (end - start).cross(up);
+  NiPoint3 side = (arLeftCorner - arRightCorner).cross(up);
   side.z = 0;
   side.normalize();
-  NiPoint3 leftOffset = side * left;
-  NiPoint3 rightOffset = side * -right;
-  const float lowerHeight = -bottom;
+  NiPoint3 leftOffset = side * afForwardDepth;
+  NiPoint3 rightOffset = side * -afBackwardDepth;
+  const float lowerHeight = -afDownwardHeight;
   NiPoint3 vertices[8];
-  const NiPoint3 upperStartRightBase = start + rightOffset;
+  const NiPoint3 upperStartRightBase = arRightCorner + rightOffset;
   vertices[0] = NiPoint3(upperStartRightBase.x, upperStartRightBase.y,
-                         upperStartRightBase.z + top);
-  const NiPoint3 upperStartLeftBase = start + leftOffset;
+                         upperStartRightBase.z + afUpwardHeight);
+  const NiPoint3 upperStartLeftBase = arRightCorner + leftOffset;
   vertices[1] = NiPoint3(upperStartLeftBase.x, upperStartLeftBase.y,
-                         upperStartLeftBase.z + top);
-  const NiPoint3 lowerStartRightBase = start + rightOffset;
+                         upperStartLeftBase.z + afUpwardHeight);
+  const NiPoint3 lowerStartRightBase = arRightCorner + rightOffset;
   vertices[2] = NiPoint3(lowerStartRightBase.x, lowerStartRightBase.y,
                          lowerStartRightBase.z + lowerHeight);
-  const NiPoint3 lowerStartLeftBase = start + leftOffset;
+  const NiPoint3 lowerStartLeftBase = arRightCorner + leftOffset;
   vertices[3] = NiPoint3(lowerStartLeftBase.x, lowerStartLeftBase.y,
                          lowerStartLeftBase.z + lowerHeight);
-  const NiPoint3 upperEndRightBase = end + rightOffset;
+  const NiPoint3 upperEndRightBase = arLeftCorner + rightOffset;
   vertices[4] = NiPoint3(upperEndRightBase.x, upperEndRightBase.y,
-                         upperEndRightBase.z + top);
-  const NiPoint3 upperEndLeftBase = end + leftOffset;
+                         upperEndRightBase.z + afUpwardHeight);
+  const NiPoint3 upperEndLeftBase = arLeftCorner + leftOffset;
   vertices[5] = NiPoint3(upperEndLeftBase.x, upperEndLeftBase.y,
-                         upperEndLeftBase.z + top);
-  const NiPoint3 lowerEndRightBase = end + rightOffset;
+                         upperEndLeftBase.z + afUpwardHeight);
+  const NiPoint3 lowerEndRightBase = arLeftCorner + rightOffset;
   vertices[6] = NiPoint3(lowerEndRightBase.x, lowerEndRightBase.y,
                          lowerEndRightBase.z + lowerHeight);
-  const NiPoint3 lowerEndLeftBase = end + leftOffset;
+  const NiPoint3 lowerEndLeftBase = arLeftCorner + leftOffset;
   vertices[7] = NiPoint3(lowerEndLeftBase.x, lowerEndLeftBase.y,
                          lowerEndLeftBase.z + lowerHeight);
-  NiPoint2 uv[8];
-  uv[0] = NiPoint2(0, 0);
-  uv[1] = NiPoint2(0, 1);
-  uv[2] = NiPoint2(1, 1);
-  uv[3] = NiPoint2(1, 0);
-  uv[4] = NiPoint2(1, 0);
-  uv[5] = NiPoint2(1, 1);
-  uv[6] = NiPoint2(0, 1);
-  uv[7] = NiPoint2(0, 0);
+  NiPoint2 texcoords[8];
+  texcoords[0] = NiPoint2(0, 0);
+  texcoords[1] = NiPoint2(0, 1);
+  texcoords[2] = NiPoint2(1, 1);
+  texcoords[3] = NiPoint2(1, 0);
+  texcoords[4] = NiPoint2(1, 0);
+  texcoords[5] = NiPoint2(1, 1);
+  texcoords[6] = NiPoint2(0, 1);
+  texcoords[7] = NiPoint2(0, 0);
   NiColorA colors[8];
-  if (endColor || startColor) {
-    if (endColor && !startColor)
-      startColor = endColor;
-    else if (!endColor && startColor)
-      endColor = startColor;
+  if (apLeftColor || apRightColor) {
+    if (apLeftColor && !apRightColor)
+      apRightColor = apLeftColor;
+    else if (!apLeftColor && apRightColor)
+      apLeftColor = apRightColor;
     for (int i = 0; i < 4; ++i)
-      colors[i] = *startColor;
+      colors[i] = *apRightColor;
     for (int i = 4; i < 8; ++i)
-      colors[i] = *endColor;
+      colors[i] = *apLeftColor;
   }
 
   if (MemoryManager_Instance_uiinitFence != 2)
@@ -383,7 +383,7 @@ BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &end, const NiPoint3 
       MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox), 0, false));
   memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateTexturedBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox));
   BSTriShape *mesh = IRendererResourceManager_pInstance->methods->createShape(
-      IRendererResourceManager_pInstance, 12, 8, vertices, uv, endColor || startColor ? colors : 0,
+      IRendererResourceManager_pInstance, 12, 8, vertices, texcoords, apLeftColor || apRightColor ? colors : 0,
       indices);
   BSEffectShaderProperty *property =
       IRendererResourceManager_pInstance->methods->createEffectProperty(IRendererResourceManager_pInstance, false, false);

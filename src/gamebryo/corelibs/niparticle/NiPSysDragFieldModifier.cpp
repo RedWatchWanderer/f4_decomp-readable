@@ -44,7 +44,7 @@ struct NiPSysDragFieldModifier
 	NiPoint3 direction;   // +0x54
 };
 
-NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysDragFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -61,7 +61,7 @@ NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiC
 		clone->direction.z = NiPoint3_ZERO.z;
 	} else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
 	clone->useDirection = self->useDirection;
 	clone->direction = self->direction;
 	save.Restore();
@@ -97,14 +97,14 @@ struct Arg1
 
 void NiPSysFieldModifier_CopyMembers();
 
-void NiPSysDragFieldModifier::CopyMembers(Arg1* apArg1)
+void NiPSysDragFieldModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysFieldModifier_CopyMembers();
-	apArg1->u50 = (unsigned char)u50;
-	apArg1->u54 = u54;
-	apArg1->u58 = u58;
+	pkDest->u50 = (unsigned char)u50;
+	pkDest->u54 = u54;
+	pkDest->u58 = u58;
 	unsigned int u5c2 = u5c;
-	apArg1->u5c = u5c2;
+	pkDest->u5c = u5c2;
 }
 }   // namespace ns_NiPSysDragFieldModifier_CopyMembers
 
@@ -150,13 +150,13 @@ struct NiPSysDragFieldModifier
 
 void NiPSysFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* stream);
 
-void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream& stream)
+void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream& kStream)
 {
-	NiPSysFieldModifier_LoadBinary(self, &stream);
+	NiPSysFieldModifier_LoadBinary(self, &kStream);
 	char value;
-	StreamRead(&stream, &value, 1);
+	StreamRead(&kStream, &value, 1);
 	self->useDirection = value != 0;
-	NiPoint3_LoadBinary(&self->direction, &stream);
+	NiPoint3_LoadBinary(&self->direction, &kStream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
 
@@ -354,15 +354,15 @@ struct NiPSysDragFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloningProcess& cloning)
+void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysDragFieldModifier* dest = (NiPSysDragFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }
@@ -466,18 +466,18 @@ struct Effect {
 
 // Fades the particle positions towards the array origin.
 // src: reasoned name
-void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
+void Effect_FadeParticles(Effect* self, float fTime, ParticleArray* pkData)
 {
     uint16_t i = 0;
-    if (i >= array->count)
+    if (i >= pkData->count)
         return;
 
     const float limit = real_3f800000;
 
     do {
-        Particle* particle = &array->particles[i];
+        Particle* particle = &pkData->particles[i];
 
-        float weight = value - particle->offset;
+        float weight = fTime - particle->offset;
         if (!(weight >= 0.0f))
             weight = 0.0f;
         weight = weight * self->scale;
@@ -492,7 +492,7 @@ void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
         }
 
         ++i;
-    } while (i < array->count);
+    } while (i < pkData->count);
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 

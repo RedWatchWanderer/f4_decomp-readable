@@ -5,24 +5,24 @@
 
 // @f4 0x1416dcf50
 
-int hkStreamReader::skip(int total)
+int hkStreamReader::skip(int nbytes)
 {
-    int remaining = total;
-    if (total != 0)
+    int remaining = nbytes;
+    if (nbytes != 0)
     {
-        uint8_t buffer[0x200];
+        uint8_t buf[0x200];
         while (remaining != 0)
         {
             int chunk = remaining;
             if (chunk > 0x200)
                 chunk = 0x200;
-            int read = this->read(buffer, chunk);
+            int read = this->read(buf, chunk);
             if (read == 0)
                 break;
             remaining -= read;
         }
     }
-    return total - remaining;
+    return nbytes - remaining;
 }
 
 // @f4 0x1416dcfd0

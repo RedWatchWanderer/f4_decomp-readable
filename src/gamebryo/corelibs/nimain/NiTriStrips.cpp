@@ -79,11 +79,11 @@ public:
     }
 };
 
-NiTriStrips* NiTriStrips::CreateClone(void* process)
+NiTriStrips* NiTriStrips::CreateClone(void* kCloning)
 {
     ScopedContext scope(0x3b);
     NiTriStrips* clone = new NiTriStrips();
-    NiTriBasedGeom_CopyMembers(this, clone, process);
+    NiTriBasedGeom_CopyMembers(this, clone, kCloning);
     return clone;
 }
 }   // namespace ns_NiTriStrips_CreateClone
@@ -287,7 +287,7 @@ struct NiTriStrips {
 };
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject*);
 
-NiTriStrips* NiTriStrips_ctor_NiPoint2_DataFlags(NiTriStrips* self, uint16_t count, Handle pkVertex, Handle pkNormal,
+NiTriStrips* NiTriStrips_ctor_NiPoint2_DataFlags(NiTriStrips* self, uint16_t usVertices, Handle pkVertex, Handle pkNormal,
                                       uint64_t pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips,
                                       uint64_t pusStripLengths, uint64_t pusStripLists)
 {
@@ -295,7 +295,7 @@ NiTriStrips* NiTriStrips_ctor_NiPoint2_DataFlags(NiTriStrips* self, uint16_t cou
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     StripData* data = (StripData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
     if (data)
-        data = NiTriStripsData_ctor_NiPoint2_DataFlags(data, count, pkVertex, pkNormal, pkTexture, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists);
+        data = NiTriStripsData_ctor_NiPoint2_DataFlags(data, usVertices, pkVertex, pkNormal, pkTexture, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists);
     ((void (*)(NiTriStrips*, StripData*))NiTriBasedGeom_ctor_NiTriBasedGeomData)(self, data);
     self->vtable = (decltype(self->vtable))&NiTriStrips_vftable;
     return self;
@@ -419,9 +419,9 @@ public:
     virtual ~NiTriStrips();
 };
 
-NiTriStrips::NiTriStrips(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
-                         uint16_t f, uint16_t g, void* h, void* i)
-    : NiTriBasedGeom_ctor_NiTriBasedGeomData_(new NiTriStripsData_ctor_NiColorA_DataFlags_(verts, a, b, c, e, f, g, h, i))
+NiTriStrips::NiTriStrips(uint16_t usVertices, Handle pkVertex, Handle pkNormal, void* pkColor, uint32_t eNBTMethod,
+                         uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+    : NiTriBasedGeom_ctor_NiTriBasedGeomData_(new NiTriStripsData_ctor_NiColorA_DataFlags_(usVertices, pkVertex, pkNormal, pkColor, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists))
 {
 }
 }   // namespace ns_NiTriStrips_ctor_NiColorA_DataFlags

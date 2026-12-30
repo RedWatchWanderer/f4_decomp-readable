@@ -1388,17 +1388,17 @@ public:
     _RTL_CRITICAL_SECTION* m_criticalSection;
 };
 
-void hkbWorld::notifyListenersOfEvents(hkbCharacter& character, hkbEventQueue& eventQueue, bool isFromBehavior) {
+void hkbWorld::notifyListenersOfEvents(hkbCharacter& character, hkbEventQueue& eventQueue, bool raisedBySdk) {
     if (m_criticalSection) {
         EnterCriticalSection(m_criticalSection);
     }
     for (int i = 0; i < m_listenersSize; ++i) {
-        hkbEventQueue localQueue;
-        localQueue.enqueueAll(eventQueue);
-        while (localQueue.m_elementsInUse != 0) {
-            hkbEvent ev;
-            localQueue.dequeue(ev);
-            m_listenersData[i]->onEvent(character, ev, isFromBehavior);
+        hkbEventQueue tempQueue;
+        tempQueue.enqueueAll(eventQueue);
+        while (tempQueue.m_elementsInUse != 0) {
+            hkbEvent e;
+            tempQueue.dequeue(e);
+            m_listenersData[i]->onEvent(character, e, raisedBySdk);
         }
     }
     if (m_criticalSection) {

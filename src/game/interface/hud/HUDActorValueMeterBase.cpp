@@ -25,9 +25,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActorValueMeterBase_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActorValueMeterBase_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -48,10 +48,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDActorValueMeterBase_lambda_4b841932_operator_call(void* context, Entry** item)
+bool HUDActorValueMeterBase_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -281,25 +281,25 @@ protected:
     virtual bool ProcessHUDMessage(const HUDDataBase& d);
 };
 // src: PC_PDB_2019 0x140a0de60
-bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
+bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
 {
-    bool r = HUDMeter::ProcessHUDMessage(d);
-    if (!r && d.eClassType == 1)
+    bool r = HUDMeter::ProcessHUDMessage(arHUDDataBase);
+    if (!r && arHUDDataBase.eClassType == 1)
     {
         FormLike* f = GetForm();
-        unsigned int val = d.m_value;
-        if (val == f->m_id || d.MessageType == HUDCRC32_HDT_HIDE_METER || d.MessageType == HUDCRC32_HDT_REFRESH_METERS)
+        unsigned int val = arHUDDataBase.m_value;
+        if (val == f->m_id || arHUDDataBase.MessageType == HUDCRC32_HDT_HIDE_METER || arHUDDataBase.MessageType == HUDCRC32_HDT_REFRESH_METERS)
         {
-            if (d.MessageType == HUDCRC32_HDT_HIDE_METER)
+            if (arHUDDataBase.MessageType == HUDCRC32_HDT_HIDE_METER)
             {
                 m_pct = (float)(unsigned long long)val;
             }
-            else if (d.MessageType == HUDCRC32_HDT_FLASH_METER)
+            else if (arHUDDataBase.MessageType == HUDCRC32_HDT_FLASH_METER)
             {
                 BeginFlashingMeterBar();
                 r = true;
             }
-            else if (d.MessageType == HUDCRC32_HDT_REFRESH_METERS)
+            else if (arHUDDataBase.MessageType == HUDCRC32_HDT_REFRESH_METERS)
             {
                 SetFlag(true);
                 r = false;
@@ -370,9 +370,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActorValueMeterBase_lambda_db0d8d6c_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActorValueMeterBase_lambda_db0d8d6c_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -411,10 +411,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDActorValueMeterBase_lambda_adc91ed2_operator_call(void* context, Entry** item)
+bool HUDActorValueMeterBase_lambda_adc91ed2_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -432,10 +432,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActorValueMeterBase_lambda_adc91ed2_helper_func_cdecl(ManagedObject* const& object)
+bool HUDActorValueMeterBase_lambda_adc91ed2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -451,9 +451,9 @@ namespace ns_HUDActorValueMeterBase_lambda_c8de4002_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDActorValueMeterBase_lambda_c8de4002_operator_call(void*, void** handle)
+bool HUDActorValueMeterBase_lambda_c8de4002_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDActorValueMeterBase_lambda_c8de4002_operator_call
@@ -464,8 +464,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDActorValueMeterBase_lambda_c8de4002_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDActorValueMeterBase_lambda_c8de4002_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDActorValueMeterBase_lambda_c8de4002_helper_func_cdecl
@@ -480,13 +480,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDActorValueMeterBase(PointerArray* array, void* value)
+uint32_t BSTArray_Add_HUDActorValueMeterBase(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_HUDActorValueMeterBase
@@ -567,10 +567,10 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Binds a method of the meter into a new callback and appends it to the array (a null entry when allocation fails).
-void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* pMemberFunc, void* arFuncName)
+void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* arOwner, MeterFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
     void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(MeterFunction), 0, false);
-    MeterFunction* function = memory ? ConstructMeterFunction(memory, meter, method, pMemberFunc, arFuncName) : 0;
+    MeterFunction* function = memory ? ConstructMeterFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase

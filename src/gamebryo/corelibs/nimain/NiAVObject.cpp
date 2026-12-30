@@ -214,10 +214,10 @@ void NiAVObject::LoadBinary(NiStream& kStream)
     NiObjectNET::NiObjectNET_LoadBinary(kStream);
 
     NiBinaryStream* pIstr = kStream.m_pkIstr;
-    unsigned int uiFlags = 0;
-    pIstr->m_uiBytesRead += pIstr->Read(&uiFlags, 4);
+    unsigned int uflags = 0;
+    pIstr->m_uiBytesRead += pIstr->Read(&uflags, 4);
 
-    unsigned int uiObjectFlags = uiFlags;
+    unsigned int uiObjectFlags = uflags;
     if (kStream.m_BSStreamHeader.uiVersion < 0x75)
     {
         uiObjectFlags &= ~0x1000;
@@ -346,12 +346,12 @@ public:
     NiCollisionObject* collisionObject;
 };
 
-bool NiAVObject::NiAVObject_RegisterStreamables(NiStream& stream)
+bool NiAVObject::NiAVObject_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiObjectNET::NiObjectNET_RegisterStreamables(stream))
+    if (!NiObjectNET::NiObjectNET_RegisterStreamables(kStream))
         return false;
     if (collisionObject)
-        collisionObject->RegisterStreamables(stream);
+        collisionObject->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiAVObject_RegisterStreamables
@@ -386,21 +386,21 @@ void __fastcall NiPoint3_SaveBinary(NiPoint3 *point, NiStream *stream);
 void __fastcall NiMatrix3_SaveBinary(NiMatrix3 *matrix, NiStream *stream);
 
 // NiAVObject::SaveBinary // src: PDB 1.10.155
-void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream& stream)
+void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream& kStream)
 {
-    NiObjectNET_SaveBinary(thisObj, &stream);
+    NiObjectNET_SaveBinary(thisObj, &kStream);
 
     uint32_t uflags = (uint32_t)thisObj->m_uFlags;
-    NiBinaryStream *ostr = stream.m_pkOstr;
+    NiBinaryStream *ostr = kStream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &uflags, 4u);
 
-    NiPoint3_SaveBinary(&thisObj->m_kLocal.m_Translate, &stream);
-    NiMatrix3_SaveBinary(&thisObj->m_kLocal.m_Rotate, &stream);
+    NiPoint3_SaveBinary(&thisObj->m_kLocal.m_Translate, &kStream);
+    NiMatrix3_SaveBinary(&thisObj->m_kLocal.m_Rotate, &kStream);
 
-    ostr = stream.m_pkOstr;
+    ostr = kStream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &thisObj->m_kLocal.m_fScale, 4u);
 
-    ((void (*)(NiStream *, void *))((void **)stream.vtbl)[0x58 / 8])(&stream, thisObj->m_spCollisionObject);
+    ((void (*)(NiStream *, void *))((void **)kStream.vtbl)[0x58 / 8])(&kStream, thisObj->m_spCollisionObject);
 }
 }   // namespace ns_NiAVObject_SaveBinary
 
@@ -460,20 +460,20 @@ inline bool IsRequestForwardingSuppressed(uint32_t flags) {
 }
 
 // src: reasoned initialization and conditional forwarding of a request.
-void ProcessForwardableRequest(void *object, void *request) {
-  uint8_t *data = static_cast<uint8_t *>(request);
+void ProcessForwardableRequest(void *object, void *arData) {
+  uint8_t *data = static_cast<uint8_t *>(arData);
   *reinterpret_cast<uint16_t *>(data + 0x12) = 0;
   *reinterpret_cast<uint32_t *>(data + 0x14) = 0;
   typedef void (*Initialize)(void *, void *, uint32_t);
   reinterpret_cast<Initialize>((*static_cast<void ***>(object))[48])(
-      object, request, 0);
+      object, arData, 0);
   void *receiver = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(object) + 0x28);
   if (receiver && !IsRequestForwardingSuppressed(
                       *reinterpret_cast<const uint32_t *>(data + 0x10))) {
     typedef void (*Forward)(void *, void *);
     reinterpret_cast<Forward>((*static_cast<void ***>(receiver))[66])(
-        receiver, request);
+        receiver, arData);
   }
 }
 }   // namespace ns_NiAVObject_Update
@@ -485,20 +485,20 @@ inline bool IsRequestForwardingSuppressed(uint32_t flags) {
 }
 
 // src: reasoned initialization and forwarding of an alternate request.
-void ProcessAlternateForwardableRequest(void *object, void *request) {
-  uint8_t *data = static_cast<uint8_t *>(request);
+void ProcessAlternateForwardableRequest(void *object, void *arData) {
+  uint8_t *data = static_cast<uint8_t *>(arData);
   *reinterpret_cast<uint16_t *>(data + 0x12) = 0;
   *reinterpret_cast<uint32_t *>(data + 0x14) = 0;
   typedef void (*Initialize)(void *, void *, uint32_t);
   reinterpret_cast<Initialize>((*static_cast<void ***>(object))[49])(
-      object, request, 0);
+      object, arData, 0);
   void *receiver = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(object) + 0x28);
   if (receiver && !IsRequestForwardingSuppressed(
                       *reinterpret_cast<const uint32_t *>(data + 0x10))) {
     typedef void (*Forward)(void *, void *);
     reinterpret_cast<Forward>((*static_cast<void ***>(receiver))[66])(
-        receiver, request);
+        receiver, arData);
   }
 }
 }   // namespace ns_NiAVObject_UpdateSelected
@@ -527,12 +527,12 @@ struct NiAVObject
     NiAVObject* nextLinkedObject;
 };
 
-void NiAVObject_UpdateControllers(NiAVObject* object, NiUpdateData& update)
+void NiAVObject_UpdateControllers(NiAVObject* object, NiUpdateData& arData)
 {
-    if (update.flags & 1)
+    if (arData.flags & 1)
     {
         for (NiAVObject* link = object->m_spControllers; link; link = link->nextLinkedObject)
-            link->dispatch->Update(link, update);
+            link->dispatch->Update(link, arData);
     }
 }
 }   // namespace ns_NiAVObject_UpdateControllers
@@ -557,9 +557,9 @@ public:
 };
 
 // Lets the visitor visit this object.
-void NiAVObject::NiAVObject_PerformOp(PerformOpFunc& visitor)
+void NiAVObject::NiAVObject_PerformOp(PerformOpFunc& arOperation)
 {
-    visitor.Visit(this);
+    arOperation.Visit(this);
 }
 }   // namespace ns_NiAVObject_PerformOp
 
@@ -600,11 +600,11 @@ struct Object2
 };
 
 
-void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool apArg2)
+void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
 {
-    if ((apArg1->m108 & 1) != apArg2)
+    if ((apArg1->m108 & 1) != bAppCulled)
     {
-        if (apArg2 != 0)
+        if (bAppCulled != 0)
         {
             (*(__int64*)&apArg1->m108) |= 1;
         }
@@ -728,7 +728,7 @@ struct NiAVObject
 };
 
 // Works out the selective-update flags of the object from its controllers and flags.
-void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& selectiveUpdate, bool selectiveUpdateTransforms, bool& rigid)
+void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid)
 {
     bool hasTransform = false;
     for (NiTimeController* controller = controllers; controller; controller = controller->next)
@@ -739,15 +739,15 @@ void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& selectiveUpdate, bool 
             break;
         }
     }
-    rigid = !hasTransform && !IsFlag80Set();
-    if (!selectiveUpdateTransforms)
-        selectiveUpdateTransforms = !rigid;
-    if (selectiveUpdateTransforms || controllers)
-        selectiveUpdate = true;
+    bRigid = !hasTransform && !IsFlag80Set();
+    if (!bSelectiveUpdateTransforms)
+        bSelectiveUpdateTransforms = !bRigid;
+    if (bSelectiveUpdateTransforms || controllers)
+        bSelectiveUpdate = true;
     else
-        selectiveUpdate = false;
-    flags.SetBit(selectiveUpdate, 2);
-    flags.SetBit(selectiveUpdateTransforms, 4);
+        bSelectiveUpdate = false;
+    flags.SetBit(bSelectiveUpdate, 2);
+    flags.SetBit(bSelectiveUpdateTransforms, 4);
     flags.SetBit(true, 0x10);
 }
 }   // namespace ns_NiAVObject_SetSelectiveUpdateFlags
@@ -966,23 +966,23 @@ struct NiAVObject
     void NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& context);
 };
 
-void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& context)
+void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& arData)
 {
-    const bool updateControllers = context.UpdateControllers();
-    context.SetUpdateControllers(HasSelectiveControllerUpdate());
-    if (context.UpdateControllers())
+    const bool updateControllers = arData.UpdateControllers();
+    arData.SetUpdateControllers(HasSelectiveControllerUpdate());
+    if (arData.UpdateControllers())
     {
         for (NiTimeController* controller = controllers; controller; controller = controller->next)
-            controller->Update(context);
+            controller->Update(arData);
     }
-    context.SetUpdateControllers(updateControllers);
+    arData.SetUpdateControllers(updateControllers);
 
-    if (!context.SkipTransform() && HasSelectiveTransformUpdate())
+    if (!arData.SkipTransform() && HasSelectiveTransformUpdate())
     {
-        reinterpret_cast<UpdateTransformMethod>(methods[52])(this, context);
+        reinterpret_cast<UpdateTransformMethod>(methods[52])(this, arData);
         reinterpret_cast<UpdateBoundsMethod>(methods[51])(this);
         if ((static_cast<uint8_t>(flags >> 30) & 1) == 0)
-            context.Flags |= 0x80000;
+            arData.Flags |= 0x80000;
     }
 }
 }   // namespace ns_NiAVObject_UpdateSelectedDownwardPass
@@ -1081,28 +1081,28 @@ public:
     uint64_t flags;                      // src: CommonLibF4 NiAVObject.h
 };
 
-void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& data, uint32_t updateFlags)
+void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& arData, uint32_t uFlags)
 {
-    bool controllersFlag = (data.flags & 1) != 0;
+    bool controllersFlag = (arData.flags & 1) != 0;
     if (TestFlag(3))
-        data.flags |= 1;
+        arData.flags |= 1;
     else
-        data.flags &= ~1;
-    if (data.flags & 1)
+        arData.flags &= ~1;
+    if (arData.flags & 1)
     {
         for (NiTimeController* controller = controllers; controller; controller = controller->next)
-            controller->Update(data);
+            controller->Update(arData);
     }
     if (controllersFlag)
-        data.flags |= 1;
+        arData.flags |= 1;
     else
-        data.flags &= ~1;
-    if (!data.TestFlag(1) && TestFlag(2))
+        arData.flags &= ~1;
+    if (!arData.TestFlag(1) && TestFlag(2))
     {
-        UpdateWorldData(&data);
+        UpdateWorldData(&arData);
         UpdateWorldBound();
         if (!TestFlag(30))
-            data.flags |= 0x80000;
+            arData.flags |= 0x80000;
     }
 }
 }   // namespace ns_NiAVObject_UpdateRigidDownwardPass
@@ -1155,10 +1155,10 @@ struct NiAVObject {
 };
 
 // src: public NiAVObject and NiCollisionObject virtual interfaces
-void NiAVObject::UpdateWorldData(NiUpdateData* data) {
-    if (data && collisionObject) {
-        if (!data->skipsCollisionUpdate())
-            collisionObject->operations->updateWorldData(collisionObject, *data);
+void NiAVObject::UpdateWorldData(NiUpdateData* apData) {
+    if (apData && collisionObject) {
+        if (!apData->skipsCollisionUpdate())
+            collisionObject->operations->updateWorldData(collisionObject, *apData);
         return;
     }
     previousWorld = world;
@@ -1300,14 +1300,14 @@ public:
     bool GetBit2() const { return (flags >> 2) & 1; }
     bool GetBit30() const { return (flags >> 30) & 1; }
 };
-void NiAVObject::NiAVObject_UpdateTransformAndBounds(NiUpdateData& data)
+void NiAVObject::NiAVObject_UpdateTransformAndBounds(NiUpdateData& arData)
 {
     if (GetBit2())
     {
-        UpdateChildren(data);
+        UpdateChildren(arData);
         FinishUpdate();
         if (!GetBit30())
-            data.flags |= 0x80000;
+            arData.flags |= 0x80000;
     }
 }
 }   // namespace ns_NiAVObject_UpdateTransformAndBounds
@@ -1441,10 +1441,10 @@ public:
     NiNode* parent;   // 028
 };
 
-void NiAVObject::NiAVObject_PreAttachUpdate(NiNode* eventualParent, NiUpdateData& data)
+void NiAVObject::NiAVObject_PreAttachUpdate(NiNode* pEventualParent, NiUpdateData& arData)
 {
-    parent = eventualParent;
-    UpdateDownwardPass(data, 0);
+    parent = pEventualParent;
+    UpdateDownwardPass(arData, 0);
     parent = NULL;
 }
 }   // namespace ns_NiAVObject_PreAttachUpdate
@@ -1602,9 +1602,9 @@ struct NiNode {
 // manager held at node+0x28 through its slot 66.
 void NiAVObject_PostAttachUpdate(BGSDecalNode* node)
 {
-    DecalParam param = { 0.0f, 0, 0, 0 };
-    node->vm53(&param);
-    node->manager->vm66(&param);
+    DecalParam data = { 0.0f, 0, 0, 0 };
+    node->vm53(&data);
+    node->manager->vm66(&data);
 }
 }   // namespace ns_NiAVObject_PostAttachUpdate
 
@@ -1879,10 +1879,10 @@ struct NiAVObject {
 
 void NiObjectNET_ProcessClone(NiAVObject* object, CloningProcess* cloning);
 
-void NiAVObject_ProcessClone(NiAVObject* object, CloningProcess* cloning) {
-    NiObjectNET_ProcessClone(object, cloning);
+void NiAVObject_ProcessClone(NiAVObject* object, CloningProcess* kCloning) {
+    NiObjectNET_ProcessClone(object, kCloning);
     if (object->m_spCollisionObject) {
-        object->m_spCollisionObject->ProcessClone(cloning);
+        object->m_spCollisionObject->ProcessClone(kCloning);
     }
 }
 }   // namespace ns_NiAVObject_ProcessClone

@@ -44,9 +44,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenNiNode_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSFaceGenNiNode_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -68,8 +68,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BSFaceGenNiNode_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenNiNode_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -565,11 +565,11 @@ public:
     void BSFaceGenNiNode_UpdateMorphing(NiUpdateData& data);                          // updates the morphs
 };
 
-void BSFaceGenNiNode::BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& data, uint32_t updateFlags)
+void BSFaceGenNiNode::BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& UpdateData, uint32_t auiFlags)
 {
     if (!GetAppCulled())
-        BSFaceGenNiNode_UpdateMorphing(data);
-    NiNode::NiNode_UpdateDownwardPass(data, updateFlags);
+        BSFaceGenNiNode_UpdateMorphing(UpdateData);
+    NiNode::NiNode_UpdateDownwardPass(UpdateData, auiFlags);
 }
 }   // namespace ns_BSFaceGenNiNode_UpdateDownwardPass
 
@@ -875,7 +875,7 @@ struct BSFaceGenNiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_t a)
+extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_t auiWhich)
 {
     uint32_t count = self->m_kChildren_m_usSize;
     bool found = false;
@@ -889,7 +889,7 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_
                 if (r != nullptr) {
                     void* faceGenMorphDataHead = BSFaceGenUtils_GetFaceGenMorphDataHead(r);
                     if (faceGenMorphDataHead != nullptr) {
-                        if (BSFaceGenMorphDataHead_MorphExists(faceGenMorphDataHead, a)) {
+                        if (BSFaceGenMorphDataHead_MorphExists(faceGenMorphDataHead, auiWhich)) {
                             i = count;
                             found = true;
                         }
@@ -1213,8 +1213,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
 
-bool BSFaceGenNiNode_lambda_3d331878_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenNiNode_lambda_3d331878_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_TRI;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1232,10 +1232,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSFaceGenNiNode_lambda_3d331878_helper_func_cdecl(ManagedObject* const& object)
+bool BSFaceGenNiNode_lambda_3d331878_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
@@ -1258,11 +1258,11 @@ struct ElementList {
 int BSFaceGenNiNode_lambda_2e2ed5c7_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_2e2ed5c7(ElementList* list, void* context)
+int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_2e2ed5c7(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = BSFaceGenNiNode_lambda_2e2ed5c7_operator_call(context, &element);
+        result = BSFaceGenNiNode_lambda_2e2ed5c7_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -1287,13 +1287,13 @@ struct Map {
     bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -1303,7 +1303,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVOb
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -1333,7 +1333,7 @@ extern void ScrapHeap_Deallocate(void* allocator, void* memory);
 extern void BSFixedString_dtor(Entry* entry);
 
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
-void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator(Table* table, Callback callback, bool freeStorage)
+void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator(Table* table, Callback aFunctor, bool abFreeMemory)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -1342,14 +1342,14 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator(Tabl
             do {
                 --remaining;
                 if (entry->object) {
-                    callback(entry, &entry->value);
+                    aFunctor(entry, &entry->value);
                     entry->object = 0;
                     BSFixedString_dtor(entry);
                 }
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage) {
+        if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
             table->count = 0;
             table->entries = 0;
@@ -1419,19 +1419,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(a_entries);
@@ -1440,7 +1440,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -1449,7 +1449,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -1481,10 +1481,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(ScatterTableHeader20* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
 {
-    const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(table, table->entries, hash, key, aValue, arPreviousValue)) {
+    const uint32_t hash = HashKey(*aKey);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(table, table->entries, hash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(table);
     }
 }
@@ -1734,16 +1734,16 @@ static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
     return cap;
 }
 
-ScrapTable::ScrapTable(uint32_t initialSize)
-    : capacity(CalcPow2Cap(initialSize)),
+ScrapTable::ScrapTable(uint32_t auiSize)
+    : capacity(CalcPow2Cap(auiSize)),
       freeCount(capacity),
       sentinel(&BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator),
       lastFreeIndex(capacity)
 {
-    storage.entries = initialSize != 0
+    storage.entries = auiSize != 0
         ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
         : 0;
-    if (initialSize != 0) {
+    if (auiSize != 0) {
         ClearEntries();
     }
 }
@@ -1940,10 +1940,10 @@ extern unsigned char BSFaceGenModelExtraData_sTag[];
 extern unsigned char BSFaceGenBaseMorphExtraData_sTag[];
 void NiObjectNET_RemoveExtraData(void*, void*);
 
-int DoClearMorphingData_operator_call(void* apArg1, void* apArg2)
+int DoClearMorphingData_operator_call(void* apArg1, void* apGeometry)
 {
-    NiObjectNET_RemoveExtraData(apArg2, BSFaceGenBaseMorphExtraData_sTag);
-    NiObjectNET_RemoveExtraData(apArg2, BSFaceGenModelExtraData_sTag);
+    NiObjectNET_RemoveExtraData(apGeometry, BSFaceGenBaseMorphExtraData_sTag);
+    NiObjectNET_RemoveExtraData(apGeometry, BSFaceGenModelExtraData_sTag);
     return 0;
 }
 }   // namespace ns_DoClearMorphingData_operator_call
@@ -2031,14 +2031,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     ScatterEntry24* result = NULL;
-    if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     result = entry;
                     break;
                 }
@@ -2072,10 +2072,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -2084,7 +2084,7 @@ bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(Hash
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2097,7 +2097,7 @@ bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(Hash
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -2160,7 +2160,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -2168,7 +2168,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScra
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -2435,13 +2435,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2

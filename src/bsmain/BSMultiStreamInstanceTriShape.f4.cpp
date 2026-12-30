@@ -1400,10 +1400,10 @@ BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup(
     Bound(arCenter, arHalfExtends), uiNumTriangles(auiNumTriangles), uiInstanceCount(auiInstanceCount),
     bVisible(abVisible), bHidden(false)
 {
-    unsigned int uiSize = auiInstanceCount * auiFloatsPerInstance * sizeof(unsigned short);
+    unsigned int uisize = auiInstanceCount * auiFloatsPerInstance * sizeof(unsigned short);
     void* buffer = MemoryManager::GetSingleton()->GetThreadScrapHeap()->Allocate(0x40000, 8);
-    apIStream->traits.Read(buffer, uiSize);
-    pVertexStream = IRendererResourceManager_pInstance->vtable->createVertexStream(IRendererResourceManager_pInstance, &uiSize, buffer, 0, 0);
+    apIStream->traits.Read(buffer, uisize);
+    pVertexStream = IRendererResourceManager_pInstance->vtable->createVertexStream(IRendererResourceManager_pInstance, &uisize, buffer, 0, 0);
     MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(buffer);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_BSIStream

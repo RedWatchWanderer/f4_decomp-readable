@@ -643,17 +643,17 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 		}
 
 		// src: PC_PDB_2019 0x1415e58a0
-		int getCustomPrimitiveVertices(int primitiveIndex, const hkAabb& aabb, hkVector4f* __restrict verticesOut, int maxVertices) const
+		int getCustomPrimitiveVertices(int localIndex, const hkAabb& aabb, hkVector4f* __restrict verticesOut, int maxVertices) const
 		{
-			const int customIndex = m_primitives[primitiveIndex].m_indices[0];
+			const int customIndex = m_primitives[localIndex].m_indices[0];
 			const hkUint16 info = m_sharedVerticesIndex[customIndex];
 			const int numVertices = hkMath::min2(int(info >> 8), maxVertices);
-			const hkUint16 dataOffset = m_sharedVerticesIndex[customIndex + 1];
+			const hkUint16 firstShared = m_sharedVerticesIndex[customIndex + 1];
 			switch ((info >> 4) & 3)
 			{
 				case 0:
 				{
-					const hkUint64* data = &m_sharedVertices[dataOffset];
+					const hkUint64* data = &m_sharedVertices[firstShared];
 					decompressCustomPrimitiveVertices<SharedCodec>(m_sharedDecoder, numVertices, data, verticesOut);
 				}
 				break;
@@ -665,7 +665,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					params.m_scale.setSub(aabb.m_max, aabb.m_min);
 					hkVector4f invBitScales; invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint);
 					params.m_scale.mul(invBitScales);
-					const hkUint32* data = reinterpret_cast<const hkUint32*>(&m_sharedVertices[dataOffset]);
+					const hkUint32* data = reinterpret_cast<const hkUint32*>(&m_sharedVertices[firstShared]);
 					decompressCustomPrimitiveVertices<Codec32>(params, numVertices, data, verticesOut);
 				}
 				break;
@@ -677,14 +677,14 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					params.m_scale.setSub(aabb.m_max, aabb.m_min);
 					hkVector4f invBitScales; invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort);
 					params.m_scale.mul(invBitScales);
-					const hkUint16* data = reinterpret_cast<const hkUint16*>(&m_sharedVertices[dataOffset]);
+					const hkUint16* data = reinterpret_cast<const hkUint16*>(&m_sharedVertices[firstShared]);
 					decompressCustomPrimitiveVertices<Codec16>(params, numVertices, data, verticesOut);
 				}
 				break;
 
 				default:
 				{
-					if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Compression method #" << ((getCustomPrimitive(primitiveIndex)[0] >> 4) & 3) << " not implemented"; if ( hkError::messageError(0x902f09ed, assertBuf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\Institute\\2014_1_0\\Source\\Geometry/Internal/DataStructures/StaticMeshTree/hkcdStaticMeshTree.inl", 499) ) { __debugbreak();; } } else;
+					if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Compression method #" << ((getCustomPrimitive(localIndex)[0] >> 4) & 3) << " not implemented"; if ( hkError::messageError(0x902f09ed, assertBuf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\Institute\\2014_1_0\\Source\\Geometry/Internal/DataStructures/StaticMeshTree/hkcdStaticMeshTree.inl", 499) ) { __debugbreak();; } } else;
 				}
 				break;
 			}

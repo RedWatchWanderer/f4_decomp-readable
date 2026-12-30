@@ -123,15 +123,15 @@ protected:
 
 } }
 
-void Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputEventsQueue* object, int type, double first, double second, double third, double fourth)
+void Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputEventsQueue* object, int idAcc, double timestamp, double accelerationX, double accelerationY, double accelerationZ)
 {
     Scaleform::GFx::InputEventsQueueEntry* entry = object->AddEmptyQueueEntry();
     entry->unknown000 = 5;
-    entry->unknown008 = type;
-    entry->unknown010 = first;
-    entry->unknown018 = second;
-    entry->unknown020 = third;
-    entry->unknown028 = fourth;
+    entry->unknown008 = idAcc;
+    entry->unknown010 = timestamp;
+    entry->unknown018 = accelerationX;
+    entry->unknown020 = accelerationY;
+    entry->unknown028 = accelerationZ;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent
 
@@ -182,14 +182,14 @@ struct EventData
 
 EventData* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(void* self);
 
-void Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, unsigned long value, float x, float y, uint8_t flag)
+void Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, unsigned long code, float analogx, float analogy, uint8_t controllerIdx)
 {
     EventData* data = Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(self);
     data->type = 4;
-    data->value = value;
-    data->flag = flag;
-    data->x = x;
-    data->y = y;
+    data->value = code;
+    data->flag = controllerIdx;
+    data->x = analogx;
+    data->y = analogy;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent
 
@@ -213,20 +213,20 @@ struct Node {
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Node* Scaleform_GFx_InputEventsQueue_AddGeolocationEvent(void* context, int value, double a, double b,
-                              double c, double d, double e, double f, double g, double h)
+Node* Scaleform_GFx_InputEventsQueue_AddGeolocationEvent(void* context, int idGeo, double latitude, double longitude,
+                              double altitude, double hAccuracy, double vAccuracy, double speed, double heading, double timestamp)
 {
     Node* node = reinterpret_cast<Node*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(context)));
     node->type = 6;
-    node->value = value;
-    node->a = a;
-    node->b = b;
-    node->c = c;
-    node->d = d;
-    node->e = e;
-    node->f = f;
-    node->g = g;
-    node->h = h;
+    node->value = idGeo;
+    node->a = latitude;
+    node->b = longitude;
+    node->c = altitude;
+    node->d = hAccuracy;
+    node->e = vAccuracy;
+    node->f = speed;
+    node->g = heading;
+    node->h = timestamp;
     return node;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddGeolocationEvent
@@ -301,15 +301,15 @@ struct InputEventsQueue {
 extern float real_00800000;
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseButtonEvent(unsigned int index, float* pos, unsigned int buttonsSt, uint8_t flags)
+Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, float* pos, unsigned int buttonsSt, uint8_t flags)
 {
     float x = pos[0];
     if (x != real_00800000)
-        mask &= ~(1 << index);
+        mask &= ~(1 << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
-    entry->unk14 = (uint8_t)index;
+    entry->unk14 = (uint8_t)mouseIndex;
     entry->unk08 = *(uint32_t*)pos;
     entry->unk0c = *(uint32_t*)((uint8_t*)pos + 4);
     entry->unk10 = (uint16_t)buttonsSt;
@@ -366,18 +366,18 @@ struct InputEventsQueue {
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseWheel(unsigned int index, const float* value, int flags)
+Object* InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* pos, int delta)
 {
-    float v = value[0];
+    float v = pos[0];
     if (v != real_00800000)
-        mask &= ~(1u << index);
+        mask &= ~(1u << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
-    entry->unk14 = (uint8_t)index;
-    entry->unk08 = *(const uint32_t*)value;
-    entry->unk0c = *(const uint32_t*)((const uint8_t*)value + 4);
-    entry->unk12 = (uint8_t)flags;
+    entry->unk14 = (uint8_t)mouseIndex;
+    entry->unk08 = *(const uint32_t*)pos;
+    entry->unk0c = *(const uint32_t*)((const uint8_t*)pos + 4);
+    entry->unk12 = (uint8_t)delta;
     entry->unk10 = 0;
     entry->unk13 = 0x20;
     return entry;
@@ -562,9 +562,9 @@ struct WeakPtrTo
     WeakPtrProxy* pObject;   // +0x00
 };
 
-void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* self)
+void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* p)
 {
-    WeakPtrProxy* pTarget = self->pObject;
+    WeakPtrProxy* pTarget = p->pObject;
     if (!pTarget)
         return;
     if (--pTarget->m_refCount != 0)
@@ -941,14 +941,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)

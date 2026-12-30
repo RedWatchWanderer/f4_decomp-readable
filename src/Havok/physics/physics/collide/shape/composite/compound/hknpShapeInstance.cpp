@@ -160,12 +160,12 @@ struct hknpShapeInstance {
     void getFullTransform(hkTransformf& transform) const;
 };
 
-void hknpShapeInstance::getFullTransform(hkTransformf& transform) const
+void hknpShapeInstance::getFullTransform(hkTransformf& transformOut) const
 {
-    transform.unknown000 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0), unknown000);
-    transform.unknown010 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0x55), unknown010);
-    transform.unknown020 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0xaa), unknown020);
-    transform.unknown030 = unknown030;
+    transformOut.unknown000 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0), unknown000);
+    transformOut.unknown010 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0x55), unknown010);
+    transformOut.unknown020 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0xaa), unknown020);
+    transformOut.unknown030 = unknown030;
 }
 }   // namespace ns_hknpShapeInstance_getFullTransform
 
@@ -265,13 +265,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141659d20
-void hknpShapeInstance::calculateAabb(hkAabb& aabb) const
+void hknpShapeInstance::calculateAabb(hkAabb& aabbOut) const
 {
     const hkUint32 flags = m_transform.getColumn<0>().getQuad().m128_u32[3];
-    hkReal convexRadius = m_shape->getConvexRadius();
+    hkReal radius = m_shape->getConvexRadius();
     hkVector4f scale = m_scale;
-    hkTransformf transform;
-    transform.setTranslation(m_transform.getTranslation());
+    hkTransformf fullTransform;
+    fullTransform.setTranslation(m_transform.getTranslation());
 
     if ((flags & HAS_SCALE) && m_shape->getDispatchType() == hknpShape::DISPATCH_CONVEX)
     {
@@ -279,20 +279,20 @@ void hknpShapeInstance::calculateAabb(hkAabb& aabb) const
                                                 ? static_cast<const hknpConvexShape*>(m_shape)
                                                 : 0;
         const hknpShape::ScaleMode scaleMode = static_cast<hknpShape::ScaleMode>(~(flags >> 5) & 1);
-        hkVector4f translationOffset;
+        hkVector4f offset;
         hknpShapeUtil::calcScalingParameters(convexShape->getType(), convexShape->getVertices(),
-                                             convexShape->getVertexCount(), scaleMode, &scale, &convexRadius,
-                                             &translationOffset);
-        translationOffset.setRotatedDir(m_transform.getRotation(), translationOffset);
-        transform.getTranslation().add(translationOffset);
+                                             convexShape->getVertexCount(), scaleMode, &scale, &radius,
+                                             &offset);
+        offset.setRotatedDir(m_transform.getRotation(), offset);
+        fullTransform.getTranslation().add(offset);
     }
 
-    transform.getColumn(0).setMul(scale.getComponent<0>(), m_transform.getColumn<0>());
-    transform.getColumn(1).setMul(scale.getComponent<1>(), m_transform.getColumn<1>());
-    transform.getColumn(2).setMul(scale.getComponent<2>(), m_transform.getColumn<2>());
-    m_shape->calcAabb(transform, aabb);
-    convexRadius -= m_shape->getConvexRadius();
-    aabb.expandBy(hkSimdFloat32::fromFloat(convexRadius));
+    fullTransform.getColumn(0).setMul(scale.getComponent<0>(), m_transform.getColumn<0>());
+    fullTransform.getColumn(1).setMul(scale.getComponent<1>(), m_transform.getColumn<1>());
+    fullTransform.getColumn(2).setMul(scale.getComponent<2>(), m_transform.getColumn<2>());
+    m_shape->calcAabb(fullTransform, aabbOut);
+    radius -= m_shape->getConvexRadius();
+    aabbOut.expandBy(hkSimdFloat32::fromFloat(radius));
 }
 }   // namespace ns_hknpShapeInstance_calculateAabb
 

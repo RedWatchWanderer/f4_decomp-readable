@@ -241,7 +241,7 @@ extern const hkUint8 s_indexMask[];
 
 // src: PC_PDB_2019 0x141655490
 int hknpConvexPolytopeShape::getFaceVertices(int faceIndex, hkVector4f& plane,
-                                            hkcdVertex* const __restrict verticesOut) const
+                                            hkcdVertex* const __restrict vertexBuffer) const
 {
     const hkcdVertex* vertices = m_vertices.begin();
     const Face& face = m_faces.begin()[faceIndex];
@@ -258,20 +258,20 @@ int hknpConvexPolytopeShape::getFaceVertices(int faceIndex, hkVector4f& plane,
         vertices[indices[0]], vertices[indices[1]],
         vertices[indices[2 & masks[2]]], vertices[indices[3 & masks[3]]]
     };
-    verticesOut[0] = batch[0];
-    verticesOut[1] = batch[1];
-    verticesOut[2] = batch[2];
-    verticesOut[3] = batch[3];
+    vertexBuffer[0] = batch[0];
+    vertexBuffer[1] = batch[1];
+    vertexBuffer[2] = batch[2];
+    vertexBuffer[3] = batch[3];
 
     for (int i = 4; i < count; i += 4) {
         const hkcdVertex batch[4] = {
             vertices[indices[i]], vertices[indices[(i + 1) & masks[i + 1]]],
             vertices[indices[(i + 2) & masks[i + 2]]], vertices[indices[(i + 3) & masks[i + 3]]]
         };
-        verticesOut[i] = batch[0];
-        verticesOut[i + 1] = batch[1];
-        verticesOut[i + 2] = batch[2];
-        verticesOut[i + 3] = batch[3];
+        vertexBuffer[i] = batch[0];
+        vertexBuffer[i + 1] = batch[1];
+        vertexBuffer[i + 2] = batch[2];
+        vertexBuffer[i + 3] = batch[3];
     }
     return count;
 }
@@ -530,10 +530,10 @@ float hknpConvexPolytopeShape::calcMinAngleBetweenFaces() const
 
     for (; faceIndex < faceTotal; ++faceIndex)
     {
-        FaceData faceData;
+        FaceData plane;
         uint32_t angle;
 
-        unknown068(faceIndex, &faceData, &angle);
+        unknown068(faceIndex, &plane, &angle);
 
         int angleValue = (int)angle;
         minAngle = (minAngle < angleValue) ? minAngle : angleValue;
@@ -634,17 +634,17 @@ void hknpConvexPolytopeShape::getSignedDistances(hknpShape::SdfQuery const & que
     {
         const hkVector4f* planes = m_planes.begin();
         hknpShape::SdfContactPoint* __restrict cp = &contactsOut[i];
-        hkVector4f pointOnSurface;
+        hkVector4f pos;
         hkSimdFloat32 distance;
         int numIterations;
-        hkcdDistancePointConvex::_hkcdPointConvex(query.m_sphereCenters[i], planes, m_faces.getSize(), hkSimdFloat32::getConstant<HK_QUADREAL_MAX>(), 1, pointOnSurface, cp->m_normal, distance, numIterations);
+        hkcdDistancePointConvex::_hkcdPointConvex(query.m_sphereCenters[i], planes, m_faces.getSize(), hkSimdFloat32::getConstant<HK_QUADREAL_MAX>(), 1, pos, cp->m_normal, distance, numIterations);
         cp->m_vertexId = (unsigned short)i;
         hkSimdFloat32 radius; radius.setFromFloat(query.m_spheresRadius);
         hkSimdFloat32 convexRadius; convexRadius.setFromFloat(m_convexRadius);
         distance = distance - (convexRadius - radius);
         hkVector4f t;
         t.setMul(radius, cp->m_normal);
-        cp->m_position.setAdd(t, pointOnSurface);
+        cp->m_position.setAdd(t, pos);
         cp->m_shapeKey = 0xffffffff;
         cp->m_shapeTag = 0xffff;
         distance.store<1>(&cp->m_distance);
@@ -1002,27 +1002,27 @@ namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromTwoVertices {
 namespace hknpConvexPolytopeShapeUtils
 {
 // src: PC_PDB_2019 0x141657cd0
-int findBestFaceFromTwoVertices(const hknpConvexPolytopeShape::Face* faces, int numFaces,
+int findBestFaceFromTwoVertices(const hknpConvexPolytopeShape::Face* faceInfo, int numFaces,
                                 const hkUint8* indices, const hkVector4f* vertices, const hkVector4f* planes,
-                                int vertexA, int vertexB, const hkVector4f& direction, int fallbackFace)
+                                int indexA, int indexB, const hkVector4f& normal, int fallbackFaceId)
 {
-    int matchingFaces[2];
+    int foundPlanes[2];
     int numMatchingFaces = 0;
     for (int faceIndex = 0; faceIndex < numFaces; ++faceIndex) {
         bool containsA = false;
         bool containsB = false;
-        for (int i = 0; i < faces[faceIndex].m_numIndices; ++i) {
+        for (int i = 0; i < faceInfo[faceIndex].m_numIndices; ++i) {
             const int vertex = *indices;
-            if (vertex == vertexA) {
+            if (vertex == indexA) {
                 containsA = true;
             }
-            if (vertex == vertexB) {
+            if (vertex == indexB) {
                 containsB = true;
             }
             ++indices;
         }
         if (containsA && containsB) {
-            matchingFaces[numMatchingFaces++] = faceIndex;
+            foundPlanes[numMatchingFaces++] = faceIndex;
             if (numMatchingFaces == 2) {
                 break;
             }
@@ -1030,12 +1030,12 @@ int findBestFaceFromTwoVertices(const hknpConvexPolytopeShape::Face* faces, int 
     }
 
     if (numMatchingFaces == 0) {
-        return fallbackFace;
+        return fallbackFaceId;
     }
-    if (numMatchingFaces == 2 && planes[matchingFaces[1]].dot<3>(direction) > planes[matchingFaces[0]].dot<3>(direction)) {
-        return matchingFaces[1];
+    if (numMatchingFaces == 2 && planes[foundPlanes[1]].dot<3>(normal) > planes[foundPlanes[0]].dot<3>(normal)) {
+        return foundPlanes[1];
     }
-    return matchingFaces[0];
+    return foundPlanes[0];
 }
 } // namespace hknpConvexPolytopeShapeUtils
 }   // namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromTwoVertices
@@ -1274,13 +1274,13 @@ public:
 
 // src: PC_PDB_2019 0x141658250
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_setSize_hknpConvexPolytopeShape

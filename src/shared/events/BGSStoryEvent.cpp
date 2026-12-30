@@ -55,14 +55,14 @@ struct BGSStoryEvent : Base {
   uint8_t data[0x30];
 };
 
-BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& input) {
-  output->first = input.first;
+BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& arEvent) {
+  output->first = arEvent.first;
   output->second =
-      input.second;
-  output->first = input.first;
-  output->second = input.second;
-  memcpy_s(output->data, sizeof(output->data), input.data,
-           sizeof(input.data));
+      arEvent.second;
+  output->first = arEvent.first;
+  output->second = arEvent.second;
+  memcpy_s(output->data, sizeof(output->data), arEvent.data,
+           sizeof(arEvent.data));
   return output;
 }
 }   // namespace ns_BGSStoryEvent_ctor_2
@@ -96,9 +96,9 @@ struct BGSStoryEvent
     void* QForm(uint32_t index);
 };
 
-void* BGSStoryEvent::QForm(uint32_t index)
+void* BGSStoryEvent::QForm(uint32_t auiMemberIndex)
 {
-    return entries[index];
+    return entries[auiMemberIndex];
 }
 }   // namespace ns_BGSStoryEvent_QForm
 
@@ -112,9 +112,9 @@ struct BGSStoryEvent
     void* QLocation(uint32_t index);
 };
 
-void* BGSStoryEvent::QLocation(uint32_t index)
+void* BGSStoryEvent::QLocation(uint32_t auiMemberIndex)
 {
-    return entries[index];
+    return entries[auiMemberIndex];
 }
 }   // namespace ns_BGSStoryEvent_QLocation
 
@@ -126,9 +126,9 @@ struct BGSStoryEvent
     unsigned int uiIndex;
     unsigned int QValue(unsigned int index) const;
 };
-unsigned int BGSStoryEvent::QValue(unsigned int index) const
+unsigned int BGSStoryEvent::QValue(unsigned int auiMemberIndex) const
 {
-    return this[static_cast<unsigned __int64>(index) + 1].uiID;
+    return this[static_cast<unsigned __int64>(auiMemberIndex) + 1].uiID;
 }
 }   // namespace ns_BGSStoryEvent_QValue
 
@@ -142,9 +142,9 @@ struct BGSStoryEvent
     void* QKeyword(uint32_t index);
 };
 
-void* BGSStoryEvent::QKeyword(uint32_t index)
+void* BGSStoryEvent::QKeyword(uint32_t auiMemberIndex)
 {
-    return entries[index];
+    return entries[auiMemberIndex];
 }
 }   // namespace ns_BGSStoryEvent_QKeyword
 
@@ -158,9 +158,9 @@ struct BGSStoryEvent
     void* QBaseForm(uint32_t index);
 };
 
-void* BGSStoryEvent::QBaseForm(uint32_t index)
+void* BGSStoryEvent::QBaseForm(uint32_t auiMemberIndex)
 {
-    return entries[index];
+    return entries[auiMemberIndex];
 }
 }   // namespace ns_BGSStoryEvent_QBaseForm
 
@@ -506,26 +506,26 @@ public:
 };
 
 // src: PC_PDB_2019 0x1407ec940
-void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* buffer)
+void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-	buffer->LoadDataEndian(&eventID, 4, 4);
-	uint32_t eventType = 0;
-	buffer->LoadDataEndian(&eventType, 4, 4);
-	uint32_t index = BGSStoryEventManager::QInstance().GetEventIndex(eventType);
+	apLoadGameBuffer->LoadDataEndian(&eventID, 4, 4);
+	uint32_t uiuniqueID = 0;
+	apLoadGameBuffer->LoadDataEndian(&uiuniqueID, 4, 4);
+	uint32_t index = BGSStoryEventManager::QInstance().GetEventIndex(uiuniqueID);
 	eventIndex = index;
 	const BGSRegisteredStoryEvent* registered = BGSStoryEventManager::QInstance().GetEventData(index);
-	uint32_t memberCount = 0;
-	buffer->LoadDataEndian(&memberCount, 4, 4);
-	for (uint32_t i = 0; i < memberCount; ++i)
+	uint32_t uimemberCount = 0;
+	apLoadGameBuffer->LoadDataEndian(&uimemberCount, 4, 4);
+	for (uint32_t i = 0; i < uimemberCount; ++i)
 	{
-		STORY_EVENT_MEMBER_TYPE memberType = SEM_NONE;
-		buffer->LoadDataEndian(&memberType, 4, 4);
-		switch (memberType)
+		STORY_EVENT_MEMBER_TYPE etype = SEM_NONE;
+		apLoadGameBuffer->LoadDataEndian(&etype, 4, 4);
+		switch (etype)
 		{
 		case 0:
 			{
 				uint32_t formID = 0;
-				buffer->LoadFormID(formID);
+				apLoadGameBuffer->LoadFormID(formID);
 				TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(formID));
 				BSPointerHandle<TESObjectREFR> handle = BSPointerHandleManagerInterface<TESObjectREFR>::GetHandle(ref);
 				memberData[i] = handle.handle.handle;
@@ -534,33 +534,33 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* buffer)
 		case 1:
 			{
 				uint32_t formID = 0;
-				buffer->LoadFormID(formID);
+				apLoadGameBuffer->LoadFormID(formID);
 				memberData[i] = reinterpret_cast<uint64_t>(TESForm::GetFormByNumericID(formID));
 			}
 			break;
 		case 2:
 			{
 				uint32_t formID = 0;
-				buffer->LoadFormID(formID);
+				apLoadGameBuffer->LoadFormID(formID);
 				memberData[i] = reinterpret_cast<uint64_t>(dynamic_cast<BGSLocation*>(TESForm::GetFormByNumericID(formID)));
 			}
 			break;
 		case 3:
 			{
 				uint32_t value = 0;
-				buffer->LoadDataEndian(&value, 4, 4);
+				apLoadGameBuffer->LoadDataEndian(&value, 4, 4);
 				memberData[i] = value;
 			}
 			break;
 		case 4:
 			{
 				uint32_t formID = 0;
-				buffer->LoadFormID(formID);
+				apLoadGameBuffer->LoadFormID(formID);
 				memberData[i] = reinterpret_cast<uint64_t>(dynamic_cast<BGSKeyword*>(TESForm::GetFormByNumericID(formID)));
 			}
 			break;
 		}
-		if (i >= registered->members->size || memberType != (*registered->members)[i].type)
+		if (i >= registered->members->size || etype != (*registered->members)[i].type)
 		{
 			memberData[i] = 0;
 		}
@@ -586,14 +586,14 @@ struct Table {
     uint32_t unk14;
 };
 
-extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t index, int value)
+extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t auiMemberIndex, int aiMemberType)
 {
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance(self);
     Table* table = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));
-    if (table == nullptr || table->count < index) {
+    if (table == nullptr || table->count < auiMemberIndex) {
         return false;
     }
-    return table->data[index].unk00 == value;
+    return table->data[auiMemberIndex].unk00 == aiMemberType;
 }
 }   // namespace ns_BGSStoryEvent_CheckMemberType
 
@@ -603,9 +603,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -636,10 +636,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSStoryEvent_lambda_1f1a354c_operator_call(void* context, Entry** item)
+bool BGSStoryEvent_lambda_1f1a354c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -657,10 +657,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl(ManagedObject* const& object)
+bool BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -676,9 +676,9 @@ namespace ns_BGSStoryEvent_lambda_b7632754_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSStoryEvent_lambda_b7632754_operator_call(void*, void** handle)
+bool BGSStoryEvent_lambda_b7632754_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSStoryEvent_lambda_b7632754_operator_call
@@ -690,9 +690,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSStoryEvent_lambda_b7632754_helper_func_cdecl(void* const& item)
+bool BGSStoryEvent_lambda_b7632754_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSStoryEvent_lambda_b7632754_helper_func_cdecl

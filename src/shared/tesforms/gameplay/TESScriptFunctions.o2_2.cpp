@@ -103,11 +103,11 @@ struct FillItemAndCheck {
 };
 
 // Returns 1 to go on and 0 once the object that is looked for has been filled in.
-uint32_t FillItemAndCheck::TESScriptFunctions_lambda_79ff84d7_operator_call(const ObjectCount* source) const
+uint32_t FillItemAndCheck::TESScriptFunctions_lambda_79ff84d7_operator_call(const ObjectCount* apContObj) const
 {
     uint32_t result = 1;
-    if (source) {
-        Fill(*item, *source);
+    if (apContObj) {
+        Fill(*item, *apContObj);
         result = Check(*item, *query);
     }
     return result;
@@ -127,10 +127,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESScriptFunctions_lambda_5e49adf0_operator_call(TypeMatcher* matcher, Form** slot)
+int TESScriptFunctions_lambda_5e49adf0_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESScriptFunctions_lambda_5e49adf0_operator_call
@@ -145,13 +145,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject(PointerArray* array, void* value)
+uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject
@@ -312,13 +312,13 @@ public:
 
 // Visits each element with the visitor's values until one asks to stop, and returns that answer (1 when the
 // walk reached the end).
-uint32_t ElementPointerArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_af523c50(ElementPairVisitor& visitor)
+uint32_t ElementPointerArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_af523c50(ElementPairVisitor& functor)
 {
     ArrayElement** it = size == 0 ? 0 : Items();
     ArrayElement** end = size == 0 ? 0 : Items() + size;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(*it, visitor.first, visitor.second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(*it, functor.first, functor.second);
         if (result != 1) {
             break;
         }
@@ -344,13 +344,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_TESQuestStage_BSTArrayHeapAllocator_ForEach_lambda_be15c2ae(ItemArray* items, Context* context)
+uint32_t BSTArray_TESQuestStage_BSTArrayHeapAllocator_ForEach_lambda_be15c2ae(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = TESScriptFunctions_lambda_be15c2ae_operator_call(context, *it);
+        result = TESScriptFunctions_lambda_be15c2ae_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -379,11 +379,11 @@ struct EntryArray {
 uint32_t DisplayInventoryFunctor_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_ForEach_DisplayInventoryFunctor(EntryArray* entries, void* context)
+uint32_t BSTArray_ForEach_DisplayInventoryFunctor(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = DisplayInventoryFunctor_operator_call(context, &entry);
+        result = DisplayInventoryFunctor_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -434,10 +434,10 @@ public:
 };
 
 // Visits every entry while holding the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& arFunctor)
 {
     BSAutoReadLock locker(&lock);
-    entries.BSTArray_ForEach_DisplayInventoryFunctor(visitor);
+    entries.BSTArray_ForEach_DisplayInventoryFunctor(arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_DisplayInventoryFunctor
 
@@ -574,10 +574,10 @@ public:
 };
 
 // Visits the entries with a key-matching visitor while holding the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& arFunctor)
 {
     BSAutoReadLock locker(&lock);
-    entries.BSTArray_ForEach_GatherDataFunctor(visitor);
+    entries.BSTArray_ForEach_GatherDataFunctor(arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GatherDataFunctor
 
@@ -624,7 +624,7 @@ struct BSAnimationGraphManager
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(BSAnimationGraphManager* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(BSAnimationGraphManager* owner, void** arFunctor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor guard(&owner->lock);
@@ -637,7 +637,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(B
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
-            result = SetAnimationGraphVarFunctor_operator_call(*visitor, *slot);
+            result = SetAnimationGraphVarFunctor_operator_call(*arFunctor, *slot);
     }
     guard.Release();
     save.Restore();
@@ -669,13 +669,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -683,7 +683,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86
 
@@ -773,13 +773,13 @@ struct InventoryVisitor
     }
 };
 
-VisitResult TESContainer_ForEachContainerObject_lambda_79ff84d7(const TESContainer* inventory, InventoryVisitor* visitor)
+VisitResult TESContainer_ForEachContainerObject_lambda_79ff84d7(const TESContainer* inventory, InventoryVisitor* arFunc)
 {
     VisitResult result = Continue;
     for (uint32_t index = 0; index < inventory->uiNumContainerObjects; ++index)
     {
         ContainerObject* entry = inventory->pContainerObjectsA[index];
-        result = visitor->Visit(entry);
+        result = arFunc->Visit(entry);
         if (result != Continue)
             index = inventory->uiNumContainerObjects;
     }
@@ -824,11 +824,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_d01d8ca1(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_d01d8ca1(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -883,11 +883,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_f9c45120(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_f9c45120(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -921,13 +921,13 @@ public:
 };
 
 // Visits the non-null items of one slot until the visitor returns 0.
-void TESDataHandler::TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor(int32_t slot, ModifyMapMarkerFunctor& visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor(int32_t aeType, ModifyMapMarkerFunctor& arFunc)
 {
-    SlotItemArray& items = slots[slot];
+    SlotItemArray& items = slots[aeType];
     SlotItem** it = items.size == 0 ? 0 : items.Items();
     SlotItem** end = items.size == 0 ? 0 : items.Items() + items.size;
     for (; it != end; ++it) {
-        if (*it && !visitor.ModifyMapMarkerFunctor_operator_call(*it)) {
+        if (*it && !arFunc.ModifyMapMarkerFunctor_operator_call(*it)) {
             break;
         }
     }
@@ -1015,14 +1015,14 @@ public:
 };
 
 // Hands every form of the list that passes the slot 0x2e test to the receiver.
-void BGSListForm::BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainerFunctor& request)
+void BGSListForm::BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainerFunctor& arFunc)
 {
     TESForm** it = forms.size == 0 ? 0 : forms.Items();
     TESForm** end = forms.size == 0 ? 0 : forms.Items() + forms.size;
     for (; it != end; ++it) {
         TESForm* form = *it;
         if (form->PassesCollectTest()) {
-            TESLeveledList_AddCalcedObject(request.rTempCont, form, request.iCount, false, 0, 0);
+            TESLeveledList_AddCalcedObject(arFunc.rTempCont, form, arFunc.iCount, false, 0, 0);
         }
     }
 }
@@ -1100,7 +1100,7 @@ inline void AppendForm(FormArray* array, Form* form)
     }
 }
 
-void BGSListForm_ForEachInList_AddToRemoveAFunctor(const BGSListForm* list, AddToRemoveAFunctor* collector)
+void BGSListForm_ForEachInList_AddToRemoveAFunctor(const BGSListForm* list, AddToRemoveAFunctor* arFunc)
 {
     const uint32_t count = list->ArrayOfForms.count;
     Form** iterator = list->ArrayOfForms.GetIterator(0, count);
@@ -1109,7 +1109,7 @@ void BGSListForm_ForEachInList_AddToRemoveAFunctor(const BGSListForm* list, AddT
     {
         Form* form = *iterator;
         if (form->IsAccepted())
-            AppendForm(collector->rRemoveA, form);
+            AppendForm(arFunc->rRemoveA, form);
     }
 }
 }   // namespace ns_BGSListForm_ForEachInList_AddToRemoveAFunctor
@@ -1257,24 +1257,24 @@ struct Node {
 int TESScriptFunctions_lambda_059e7a10_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TESScriptFunctions_lambda_059e7a10_operator_call(context, child);
+            result = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(item, visitor);
                 }
             }
         }
@@ -1388,7 +1388,7 @@ struct BSAnimationGraphManager
     void BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* output);
 };
 
-void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* output)
+void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* arFunctorC)
 {
     AllocationContextScope allocation;
     allocation.Enter(0x73);
@@ -1397,7 +1397,7 @@ void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestId
     access.Enter(Lock());
     const uint32_t index = SelectedIndex();
     if (index < Objects().count)
-        RequestIdleFunctor_operator_call(output, Objects().Data() + index);
+        RequestIdleFunctor_operator_call(arFunctorC, Objects().Data() + index);
     access.Leave();
 
     allocation.Leave();
@@ -1514,12 +1514,12 @@ void BSTArrayBase_ctor(BSTArrayCount* count);
 bool BSTArrayBase_InitialReserve(BSTArrayCount* count, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* reserve,
                    uint32_t capacity, uint32_t elementSize);
 
-PointerArray* PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint(uint32_t capacity)
+PointerArray* PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint(uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(&count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(this);
-    BSTArrayBase_InitialReserve(&count, &reserve, capacity, sizeof(void*));
+    BSTArrayBase_InitialReserve(&count, &reserve, aiReserveSize, sizeof(void*));
     return this;
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint
@@ -1603,10 +1603,10 @@ struct SetAnimationGraphVarFunctor {
     uint8_t bSuccessful;      // +0x20
 };
 
-void* SetAnimationGraphVarFunctor_ctor(SetAnimationGraphVarFunctor* self, const char* name, const char* val, const char* apVarValOpt1, const char* apVarValOpt2)
+void* SetAnimationGraphVarFunctor_ctor(SetAnimationGraphVarFunctor* self, const char* apVarName, const char* apVarVal, const char* apVarValOpt1, const char* apVarValOpt2)
 {
-    BSFixedString_ctor_char(&self->name, name);
-    self->pVarVal = (void*)val;
+    BSFixedString_ctor_char(&self->name, apVarName);
+    self->pVarVal = (void*)apVarVal;
     self->pVarValOpt1 = (void*)apVarValOpt1;
     self->pVarValOpt2 = (void*)apVarValOpt2;
     self->bSuccessful = 0;
@@ -2081,10 +2081,10 @@ void* SettingT_GameSettingCollection_operator_assign_int(void* apArg1, int aArg2
 namespace ns_SettingT_GameSettingCollection_operator_assign_uint {
 void SettingHandlerMap_SettingUpdated(void*, int);
 
-void* SettingT_GameSettingCollection_operator_assign_uint(void* apArg1, int aArg2)
+void* SettingT_GameSettingCollection_operator_assign_uint(void* apArg1, int aiValue)
 {
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
+    ((int*)((uint8_t*)apArg1 + 8))[0] = aiValue;
+    SettingHandlerMap_SettingUpdated(apArg1, aiValue);
     return apArg1;
 }
 }   // namespace ns_SettingT_GameSettingCollection_operator_assign_uint
@@ -2109,9 +2109,9 @@ struct FlaggedObject {
 
 void SettingHandlerMap_SettingUpdated(FlaggedObject* self);
 
-FlaggedObject* SettingT_GameSettingCollection_operator_assign_bool(FlaggedObject* self, bool value)
+FlaggedObject* SettingT_GameSettingCollection_operator_assign_bool(FlaggedObject* self, bool abValue)
 {
-    self->flag = (uint8_t)value;
+    self->flag = (uint8_t)abValue;
     SettingHandlerMap_SettingUpdated(self);
     return self;
 }
@@ -2121,10 +2121,10 @@ FlaggedObject* SettingT_GameSettingCollection_operator_assign_bool(FlaggedObject
 namespace ns_SettingT_INISettingCollection_operator_assign_uint {
 void SettingHandlerMap_SettingUpdated(void*, int);
 
-void* SettingT_INISettingCollection_operator_assign_uint(void* apArg1, int aArg2)
+void* SettingT_INISettingCollection_operator_assign_uint(void* apArg1, int aiValue)
 {
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
+    ((int*)((uint8_t*)apArg1 + 8))[0] = aiValue;
+    SettingHandlerMap_SettingUpdated(apArg1, aiValue);
     return apArg1;
 }
 }   // namespace ns_SettingT_INISettingCollection_operator_assign_uint
@@ -2154,15 +2154,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SetAnimationGraphVarFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetAnimationGraphVarFunctor(UnkOwner* owner, void** object)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetAnimationGraphVarFunctor(UnkOwner* owner, void** aspGraph)
 {
     int result = 1;
-    if (*object)
+    if (*aspGraph)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*object);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SetAnimationGraphVarFunctor_operator_call(owner->handler, *object, typed);
+            result = SetAnimationGraphVarFunctor_operator_call(owner->handler, *aspGraph, typed);
         }
     }
     return result;
@@ -2196,11 +2196,11 @@ enum VisitResult
     ContinueVisit = 1
 };
 
-VisitResult AddToContainerFunctor_operator_call(InventoryVisitor* visitor, ItemForm* form)
+VisitResult AddToContainerFunctor_operator_call(InventoryVisitor* visitor, ItemForm* apForm)
 {
-    if (form->virtualFunctions[46](form))
+    if (apForm->virtualFunctions[46](apForm))
     {
-        TESLeveledList_AddCalcedObject(visitor->inventory, form, visitor->count, 0, 0, 0);
+        TESLeveledList_AddCalcedObject(visitor->inventory, apForm, visitor->count, 0, 0, 0);
     }
     return ContinueVisit;
 }
@@ -2274,14 +2274,14 @@ public:
 };
 
 // Appends the form when it passes the test; always asks for the next form.
-uint32_t CollectFormsVisitor::AddToRemoveAFunctor_operator_call(TESForm* form)
+uint32_t CollectFormsVisitor::AddToRemoveAFunctor_operator_call(TESForm* apForm)
 {
-    if (form->PassesCollectTest()) {
+    if (apForm->PassesCollectTest()) {
         FormArray* array = forms;
         uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
                                                  sizeof(TESForm*));
         if (index != static_cast<uint32_t>(-1)) {
-            new (&static_cast<TESForm**>(array->data)[index]) TESForm*(form);
+            new (&static_cast<TESForm**>(array->data)[index]) TESForm*(apForm);
         }
     }
     return 1;
@@ -2410,12 +2410,12 @@ public:
 
 // On the entry with the key: records the first node's byte and the chain total, then stops the walk (0);
 // otherwise asks for the next entry (1).
-uint32_t FindKeyedEntryVisitor::GatherDataFunctor_operator_call(KeyedNodeEntry* entry)
+uint32_t FindKeyedEntryVisitor::GatherDataFunctor_operator_call(KeyedNodeEntry* arItem)
 {
-    if (entry->key == key) {
+    if (arItem->key == key) {
         found = true;
-        firstByte = entry->BGSInventoryItem_IsEquipped_uint(0);
-        total = static_cast<uint16_t>(entry->BGSInventoryItem_SumStackCounts());
+        firstByte = arItem->BGSInventoryItem_IsEquipped_uint(0);
+        total = static_cast<uint16_t>(arItem->BGSInventoryItem_SumStackCounts());
         return 0;
     }
     return 1;
@@ -2584,10 +2584,10 @@ public:
     void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2607,7 +2607,7 @@ struct BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear_Struct {
     uint32_t unk408;
 };
 
-extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear_Struct* self, uint8_t flag)
+extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear_Struct* self, uint8_t abFreeMemory)
 {
     void* ptr;
     if ((self->flags & 0x80000000U) != 0) {
@@ -2616,7 +2616,7 @@ extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArr
         ptr = self->data;
     }
     if (ptr != nullptr) {
-        if (flag != 0) {
+        if (abFreeMemory != 0) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
         }
         self->unk408 = 0;
@@ -2639,10 +2639,10 @@ public:
     void BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2665,10 +2665,10 @@ public:
     void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool enable);
 };
 
-void NiCamera::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool enable)
+void NiCamera::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2715,7 +2715,7 @@ public:
 };
 
 // Drops every element's reference, optionally gives the block back, and empties the array.
-void ScrapPointerArray::BSTArray_Clear_BSTSmartPointer_BSPathingDoor(bool freeMemory)
+void ScrapPointerArray::BSTArray_Clear_BSTSmartPointer_BSPathingDoor(bool abFreeMemory)
 {
     if (data) {
         NiPointer* item = data;
@@ -2723,7 +2723,7 @@ void ScrapPointerArray::BSTArray_Clear_BSTSmartPointer_BSPathingDoor(bool freeMe
         for (uint32_t i = 0; i < count; ++i) {
             item[i].~NiPointer();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate();
         }
         size = 0;
@@ -2765,10 +2765,10 @@ public:
 };
 
 // Destroys count pointers from index start, dropping their references.
-void NiPointerArray::BSTArray_DestructItems_BSPathingDoor(uint32_t start, uint32_t count)
+void NiPointerArray::BSTArray_DestructItems_BSPathingDoor(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiPointer* item = data + start;
-    for (uint32_t i = 0; i < count; ++i) {
+    NiPointer* item = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         item[i].~NiPointer();
     }
 }
@@ -2853,10 +2853,10 @@ namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve
 
@@ -2939,15 +2939,15 @@ namespace ns_GraphVarTypeQuery_Visit {
 typedef int (*Callback)(__int64, __int64);
 extern __int64 imp_stricmp;
 
-int GraphVarTypeQuery_Visit(__int64 obj, __int64 obj2)
+int GraphVarTypeQuery_Visit(__int64 obj, __int64 apNode)
 {
     __int64 ptr;
     __int64 ptr2;
     unsigned int cursor;
     __int64 index;
     __int64 cursor2;
-    if (obj2 != 0) {
-        ptr = *(__int64*)(obj2 + 0xc8);
+    if (apNode != 0) {
+        ptr = *(__int64*)(apNode + 0xc8);
         if (ptr != 0) {
             ptr2 = *(__int64*)(ptr + 0x68);
             if (ptr2 != 0) {
@@ -2958,7 +2958,7 @@ int GraphVarTypeQuery_Visit(__int64 obj, __int64 obj2)
                     again:
                     if (*(int*)(obj + 0x18) == -1) {
                         if ((unsigned int)((Callback)imp_stricmp)(*(__int64*)(cursor2 + *(__int64*)(ptr2 + 0x30)) & -2, *(__int64*)(obj + 0x20)) == 0) {
-                            *(int*)(obj + 0x18) = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)(obj2 + 0xc8) + 0x20) + index + 4);
+                            *(int*)(obj + 0x18) = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)(apNode + 0xc8) + 0x20) + index + 4);
                         }
                         ++cursor;
                         cursor2 += 8;
@@ -3022,12 +3022,12 @@ struct Lambdafad6a62dFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-Lambdafad6a62dFuncImpl* Lambdafad6a62dFuncImpl::_Copy(void* where)
+Lambdafad6a62dFuncImpl* Lambdafad6a62dFuncImpl::_Copy(void* _Where)
 {
-    if (where == 0)
-        where = allocator.allocate(1);
-    new (where) Lambdafad6a62dFuncImpl(callee);
-    return static_cast<Lambdafad6a62dFuncImpl*>(where);
+    if (_Where == 0)
+        _Where = allocator.allocate(1);
+    new (_Where) Lambdafad6a62dFuncImpl(callee);
+    return static_cast<Lambdafad6a62dFuncImpl*>(_Where);
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fad6a62d
 
@@ -3072,11 +3072,11 @@ struct Lambdafad6a62dFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdafad6a62dFuncImpl::_Delete_this(bool deallocate)
+void Lambdafad6a62dFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fad6a62d
@@ -3170,12 +3170,12 @@ struct Lambdafad6a62dFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-Lambdafad6a62dFuncImpl* Lambdafad6a62dFuncImpl::_Move(void* where)
+Lambdafad6a62dFuncImpl* Lambdafad6a62dFuncImpl::_Move(void* _Where)
 {
-    if (where == 0)
-        where = allocator.allocate(1);
-    new (where) Lambdafad6a62dFuncImpl(callee);
-    return static_cast<Lambdafad6a62dFuncImpl*>(where);
+    if (_Where == 0)
+        _Where = allocator.allocate(1);
+    new (_Where) Lambdafad6a62dFuncImpl(callee);
+    return static_cast<Lambdafad6a62dFuncImpl*>(_Where);
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fad6a62d
 
@@ -3248,9 +3248,9 @@ public:
 };
 
 // Takes room for count 16-byte elements, 8-byte aligned, from the calling thread's scrap heap.
-void* BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t count)
+void* BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t aiCount)
 {
-    size_t size = count * 16;
+    size_t size = aiCount * 16;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -3284,12 +3284,12 @@ public:
 };
 
 // Returns an array buffer to the calling thread's scrap heap.
-void BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* block)
+void BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap()->ScrapHeap_Deallocate(block);
+    MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap()->ScrapHeap_Deallocate(apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d
 

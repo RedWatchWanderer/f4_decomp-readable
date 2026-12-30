@@ -17,16 +17,16 @@ void* LockFileForGenericReadAccess(const wchar_t* pszPath);
 int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned long dwError);
 
 // src: PC_PDB_2019 0x14296b800 (loads a module only when its file is signed, optionally by NVIDIA)
-extern "C" HINSTANCE* __cdecl nvLoadSignedLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags, int bRequireNvidiaSigner)
+extern "C" HINSTANCE* __cdecl nvLoadSignedLibraryExW(const wchar_t* fileName, unsigned long dwFlags, int checkForNvidiaSignature)
 {
-    wchar_t* pszWideFileName = 0;
-    void* hLockedFile = (void*)-1;
+    wchar_t* resolvedFilePath = 0;
+    void* hFileLock = (void*)-1;
     HINSTANCE* hResult = 0;
 
     SetLastError(0);
 
-    pszWideFileName = ResolveLibraryPath(pszFileName, dwFlags);
-    if (pszWideFileName == 0)
+    resolvedFilePath = ResolveLibraryPath(fileName, dwFlags);
+    if (resolvedFilePath == 0)
     {
         if (GetLastError() != 0x20)
         {
@@ -35,37 +35,37 @@ extern "C" HINSTANCE* __cdecl nvLoadSignedLibraryExW(const wchar_t* pszFileName,
     }
     else
     {
-        hLockedFile = LockFileForGenericReadAccess(pszWideFileName);
-        if (hLockedFile == (void*)-1)
+        hFileLock = LockFileForGenericReadAccess(resolvedFilePath);
+        if (hFileLock == (void*)-1)
         {
-            LocalFree(pszWideFileName);
+            LocalFree(resolvedFilePath);
             SetLastError(0x20);
         }
         else
         {
-            int ret;
-            int nvSigned = 0;
+            int bSignatureVerified;
+            int bSignedByNvidia = 0;
 
-            ret = nvVerifyFileSignatureW(pszWideFileName, bRequireNvidiaSigner ? &nvSigned : 0);
-            if (ret && bRequireNvidiaSigner && !nvSigned)
+            bSignatureVerified = nvVerifyFileSignatureW(resolvedFilePath, checkForNvidiaSignature ? &bSignedByNvidia : 0);
+            if (bSignatureVerified && checkForNvidiaSignature && !bSignedByNvidia)
             {
                 SetLastError(0x80092009);
-                ret = 0;
+                bSignatureVerified = 0;
             }
 
-            if (ret || OverrideSignatureVerificationFailure(pszWideFileName, GetLastError()))
+            if (bSignatureVerified || OverrideSignatureVerificationFailure(resolvedFilePath, GetLastError()))
             {
-                hResult = LoadLibraryExW(pszWideFileName, 0, dwFlags & 0xffffe0f7);
+                hResult = LoadLibraryExW(resolvedFilePath, 0, dwFlags & 0xffffe0f7);
             }
 
-            LocalFree(pszWideFileName);
+            LocalFree(resolvedFilePath);
 
-            if (hLockedFile != 0 && hLockedFile != (void*)-1)
+            if (hFileLock != 0 && hFileLock != (void*)-1)
             {
-                unsigned long dwError = GetLastError();
-                CloseHandle(hLockedFile);
-                hLockedFile = (void*)-1;
-                SetLastError(dwError);
+                unsigned long lastError = GetLastError();
+                CloseHandle(hFileLock);
+                hFileLock = (void*)-1;
+                SetLastError(lastError);
             }
         }
     }

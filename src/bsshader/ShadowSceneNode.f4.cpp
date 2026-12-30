@@ -185,34 +185,34 @@ struct BSDFDecal : NiRefObject {
 // Constructs a deferred decal and its bounding box.
 // src: PC_PDB_2019 0x14280ddc0
 BSDeferredDecal::BSDFDecal::BSDFDecal(
-    const Point &p, const NiMatrix3 &m, float width, float height, float depth,
-    TextureRef *source, unsigned char decalFlags, unsigned short decalLayer,
-    NiRefObject *owner, float attenuation, unsigned char decalChannel,
-    unsigned char decalMode)
-    : parent(owner), rotation(m), position(p) {
+    const Point &aOrigin, const NiMatrix3 &aProjection, float afWidth, float afHeight, float afDepth,
+    TextureRef *ahTextureHandles, unsigned char aucSubTex, unsigned short auiStencilRef,
+    NiRefObject *apDynamicObject, float aParallaxOcclusionScale, unsigned char aParallaxOcclusionShadows,
+    unsigned char aMaxParralaxOcclusionSteps)
+    : parent(apDynamicObject), rotation(aProjection), position(aOrigin) {
   opacity = 1.f;
-  dimensions.x = width;
-  dimensions.y = height;
-  dimensions.z = depth;
-  falloff = attenuation;
-  layer = decalLayer;
-  flags = decalFlags;
-  mode = decalMode;
+  dimensions.x = afWidth;
+  dimensions.y = afHeight;
+  dimensions.z = afDepth;
+  falloff = aParallaxOcclusionScale;
+  layer = auiStencilRef;
+  flags = aucSubTex;
+  mode = aMaxParralaxOcclusionSteps;
   age = 0;
   fade = 1;
   state = 0;
-  channel = decalChannel;
+  channel = aParallaxOcclusionShadows;
   // Q14: explicit stride offset keeps SIB base/index order [rdi + r15 + 0x10].
   ptrdiff_t decalDelta =
-      reinterpret_cast<char *>(this) - reinterpret_cast<char *>(source);
+      reinterpret_cast<char *>(this) - reinterpret_cast<char *>(ahTextureHandles);
   for (unsigned i = 0; i < 10; ++i) {
-    TextureRef *srcSlot = source + i;
+    TextureRef *srcSlot = ahTextureHandles + i;
     TextureRef *dstSlot = reinterpret_cast<TextureRef *>(
         reinterpret_cast<char *>(srcSlot) + decalDelta +
         offsetof(BSDFDecal, textures));
     dstSlot->take(*srcSlot);
   }
-  if (decalLayer == 0) {
+  if (auiStencilRef == 0) {
     void *mem = allocate(sizeof(Bound), 0, false);
     bound = mem ? BSMultiBound_ctor(mem) : 0;
     void *storage = allocate(sizeof(BSMultiBoundOBB), 16, true);
@@ -377,16 +377,16 @@ struct BSDFDecal : NiRefObject {
 } // namespace BSDeferredDecal
 // Constructs a deferred decal and its bounds from the creation data.
 // src: PC_PDB_2019 0x14280e140
-BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &p, const NiMatrix3 &m,
-                                     const DecalData &data, TextureRef *source,
-                                     unsigned short decalLayer)
-    : parent(data.parent), rotation(m), position(p),
-      dimensions(data.dimensions), falloff(data.falloff), opacity(1.f),
-      layer(decalLayer), flags(data.flags), mode(data.mode), age(0),
-      fade(data.fade), state(0), channel(data.channel) {
+BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &aOrigin, const NiMatrix3 &aProjection,
+                                     const DecalData &arDecalData, TextureRef *ahTextureHandles,
+                                     unsigned short auiStencilRef)
+    : parent(arDecalData.parent), rotation(aProjection), position(aOrigin),
+      dimensions(arDecalData.dimensions), falloff(arDecalData.falloff), opacity(1.f),
+      layer(auiStencilRef), flags(arDecalData.flags), mode(arDecalData.mode), age(0),
+      fade(arDecalData.fade), state(0), channel(arDecalData.channel) {
   for (unsigned i = 0; i < 10; ++i)
-    textures[i].take(source[i]);
-  if (decalLayer == 0) {
+    textures[i].take(ahTextureHandles[i]);
+  if (auiStencilRef == 0) {
     void *mem = allocate(sizeof(Bound), 0, false);
     bound = mem ? BSMultiBound_ctor(mem) : 0;
     void *storage = allocate(sizeof(BSMultiBoundOBB), 16, true);
@@ -1306,53 +1306,53 @@ public:
 };
 
 // src: PC_PDB_2019 0x142810960
-void ShadowSceneNode::UpdateQueuedLight(BSLight* apLight)
+void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
 {
     MemoryContext context(27);
 
-    if (!apLight->IsShadowLight() || (pPortalGraph && pPortalGraph->kRooms.size != 0)) {
-        NiLight* pNiLight = apLight->spLight.ptr;
+    if (!apSSLight->IsShadowLight() || (pPortalGraph && pPortalGraph->kRooms.size != 0)) {
+        NiLight* pNiLight = apSSLight->spLight.ptr;
         if ((pNiLight->m_uFlags & 1) != 0 || pNiLight->m_fDimmer < real_3d4ccccd) {
-            apLight->RemoveAllObjects();
+            apSSLight->RemoveAllObjects();
         } else {
-            apLight->pPortalGraph = pPortalGraph;
-            const bool bUseMainScene = apLight->bFlag172 && (this == BSShaderManager_St);
+            apSSLight->pPortalGraph = pPortalGraph;
+            const bool bUseMainScene = apSSLight->bFlag172 && (this == BSShaderManager_St);
 
-            if (!apLight->IsShadowLight()) {
-                apLight->InsertUnusedFence();
+            if (!apSSLight->IsShadowLight()) {
+                apSSLight->InsertUnusedFence();
             }
 
-            BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* pAccum = apLight->IsShadowLight() ? &apLight->kAccumArray : nullptr;
+            BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* pAccum = apSSLight->IsShadowLight() ? &apSSLight->kAccumArray : nullptr;
             if (pAccum) {
                 pAccum->Clear(false);
-                UpdateQueuedLightHelper_AddToAccumArray(this, apLight, pAccum, bUseMainScene);
+                UpdateQueuedLightHelper_AddToAccumArray(this, apSSLight, pAccum, bUseMainScene);
             } else if (pPortalGraph && pPortalGraph->kRooms.size != 0) {
-                NiBound kBound;
-                NiLight* pLight = apLight->spLight.ptr;
-                kBound.SetCenterAndRadius(pLight->m_kWorldTranslate, pLight->m_fRadius);
+                NiBound klightbound;
+                NiLight* pLight = apSSLight->spLight.ptr;
+                klightbound.SetCenterAndRadius(pLight->m_kWorldTranslate, pLight->m_fRadius);
 
                 for (auto& spRoom : pPortalGraph->kRooms) {
                     BSMultiBoundRoom* pRoom = spRoom.ptr;
                     if (pRoom) {
-                        if (pRoom->QIntersects(kBound)) {
-                            if (spRoom.ptr->kLights.Find(apLight) == -1) {
-                                apLight->AddLightToRoomAndPortals(nullptr, spRoom.ptr, false);
+                        if (pRoom->QIntersects(klightbound)) {
+                            if (spRoom.ptr->kLights.Find(apSSLight) == -1) {
+                                apSSLight->AddLightToRoomAndPortals(nullptr, spRoom.ptr, false);
                             }
                         } else {
-                            apLight->RemoveLightFromRoomAndPortals(nullptr, spRoom.ptr);
+                            apSSLight->RemoveLightFromRoomAndPortals(nullptr, spRoom.ptr);
                         }
                     }
                 }
             }
 
-            if (!apLight->IsShadowLight()) {
-                apLight->RemoveUnusedGeom();
+            if (!apSSLight->IsShadowLight()) {
+                apSSLight->RemoveUnusedGeom();
             }
         }
     }
 
-    if (apLight->pGoboData && !apLight->IsShadowLight()) {
-        apLight->UpdateGoboProjection();
+    if (apSSLight->pGoboData && !apSSLight->IsShadowLight()) {
+        apSSLight->UpdateGoboProjection();
     }
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedLight
@@ -1853,22 +1853,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }
@@ -1978,22 +1978,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }

@@ -241,9 +241,9 @@ public:
     virtual void update(const hkbContext& context, float seconds);
 };
 
-void hkbEvaluateHandleModifier_update(hkbEvaluateHandleModifier* object, const hkbContext& context, float seconds)
+void hkbEvaluateHandleModifier_update(hkbEvaluateHandleModifier* object, const hkbContext& context, float timestep)
 {
-    object->m_timeSinceLastModify += seconds;
+    object->m_timeSinceLastModify += timestep;
 }
 }   // namespace ns_hkbEvaluateHandleModifier_update
 
@@ -443,10 +443,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbEvaluateHandleModifier_operator_new(unsigned long long value)
+void hkbEvaluateHandleModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbEvaluateHandleModifier_operator_new
 

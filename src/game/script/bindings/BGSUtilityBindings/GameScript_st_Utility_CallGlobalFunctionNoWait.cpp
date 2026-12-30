@@ -297,19 +297,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x141451a80
-void GameScript_st_Utility_CallGlobalFunctionNoWait(LocalVirtualMachine& arVM, unsigned int auiStackID, void*, const BSFixedString& asScript, const BSFixedString& asFunction, BSScript::Variable aArgs)
+void GameScript_st_Utility_CallGlobalFunctionNoWait(LocalVirtualMachine& apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, const BSFixedString& arg2, BSScript::Variable aArgs)
 {
 	bool bResult;
 	{
-		ArgsClosure kArgs = { &aArgs, &arVM };
+		ArgsClosure kArgs = { &aArgs, &apVM };
 		BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 		BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-		bResult = arVM.DispatchStaticCall(asScript, asFunction, kFunc, spCallback);
+		bResult = apVM.DispatchStaticCall(arg1, arg2, kFunc, spCallback);
 	}
 	if (!bResult)
 	{
-		ErrorText kText = { &asScript, &asFunction };
+		ErrorText kText = { &arg1, &arg2 };
 		ErrorMessage kError(kText);
-		arVM.PostError(kError, auiStackID, 2);
+		apVM.PostError(kError, auiStackID, 2);
 	}
 }

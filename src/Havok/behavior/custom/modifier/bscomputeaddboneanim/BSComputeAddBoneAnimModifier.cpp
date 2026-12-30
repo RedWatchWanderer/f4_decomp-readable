@@ -87,12 +87,12 @@ struct BSComputeAddBoneAnimModifier : hkbNode
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
+BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
-	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
+	hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
 	m_userData |= 1;
 	m_vtable = &BSComputeAddBoneAnimModifier_vftable;
-	if (a_flag.m_finishing)
+	if (flag.m_finishing)
 		m_type = 0x68;
 	return this;
 }

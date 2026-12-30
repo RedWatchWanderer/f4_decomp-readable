@@ -84,10 +84,10 @@ namespace hkRootLevelContainer
 }
 
 // src: PC_PDB_2019 0x141748d10
-hkRootLevelContainer::NamedVariant::NamedVariant(const char* name, const hkVariant& value)
+hkRootLevelContainer::NamedVariant::NamedVariant(const char* name, const hkVariant& v)
 {
     m_name = name;
-    m_variant = value;
+    m_variant = v;
     m_className = m_variant.getClass() ? hkClass_getName(m_variant.getClass()) : 0;
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkVariant
@@ -142,10 +142,10 @@ public:
 
 // src: PC_PDB_2019 0x1417490b0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 class RefHolder

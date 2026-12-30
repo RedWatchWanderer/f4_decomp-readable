@@ -68,13 +68,13 @@ extern void* NiStaticDataManager_ms_apfnShutdownFunctions[16];
 extern uint32_t NiStaticDataManager_ms_uiNumLibraries;
 extern char NiStaticDataManager_ms_bInitialized;
 
-void NiStaticDataManager_AddLibrary(Callback callback, void* context)
+void NiStaticDataManager_AddLibrary(Callback pfnInit, void* pfnShutdown)
 {
-    NiStaticDataManager_ms_apfnInitFunctions[NiStaticDataManager_ms_uiNumLibraries] = callback;
-    NiStaticDataManager_ms_apfnShutdownFunctions[NiStaticDataManager_ms_uiNumLibraries] = context;
+    NiStaticDataManager_ms_apfnInitFunctions[NiStaticDataManager_ms_uiNumLibraries] = pfnInit;
+    NiStaticDataManager_ms_apfnShutdownFunctions[NiStaticDataManager_ms_uiNumLibraries] = pfnShutdown;
     ++NiStaticDataManager_ms_uiNumLibraries;
     if (NiStaticDataManager_ms_bInitialized)
-        callback();
+        pfnInit();
 }
 }   // namespace ns_NiStaticDataManager_AddLibrary
 

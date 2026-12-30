@@ -54,7 +54,7 @@ public:
 };
 
 // src: RTTI (NiBackToFrontAccumulator vtable slot 26, the NiObject clone factory)
-NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess& process)
+NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess& kCloning)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x3B;
@@ -62,7 +62,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
     NiBackToFrontAccumulator* clone = memory ? static_cast<NiBackToFrontAccumulator*>(memory)->Construct() : 0;
-    NiAccumulator_CopyMembers(clone, process);
+    NiAccumulator_CopyMembers(clone, kCloning);
     etMemContextS = saved.value;
     return clone;
 }
@@ -258,11 +258,11 @@ public:
 
 // src: modding community (NiAccumulator::RegisterObjectArray, slot 42, overridden by NiBackToFrontAccumulator) and
 // RTTI. Appends every visible object to the accumulator's list, to be sorted back to front later.
-void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& array)
+void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& kArray)
 {
-    uint32_t count = array.count;
+    uint32_t count = kArray.count;
     for (uint32_t i = 0; i < count; ++i) {
-        NiAVObject* object = array.objects[i];
+        NiAVObject* object = kArray.objects[i];
         NiTListItem* item = BSPointerAllocator_Allocate(&accumulator->allocator);
         item->element = object;
         item->next = 0;
@@ -406,10 +406,10 @@ struct NodeQueue {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& value);
 };
 
-void NodeQueue::NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& value)
+void NodeQueue::NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& element)
 {
     QueueNode* node = BSPointerAllocator_Allocate(&count);
-    node->value = value;
+    node->value = element;
     node->next = 0;
     node->previous = tail;
     if (tail)

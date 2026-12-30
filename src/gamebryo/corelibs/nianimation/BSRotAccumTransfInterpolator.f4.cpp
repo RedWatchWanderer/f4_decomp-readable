@@ -84,10 +84,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c49400
-NiObject* BSRotAccumTransfInterpolator::CreateClone(NiCloningProcess& arCloning)
+NiObject* BSRotAccumTransfInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x74);
     BSRotAccumTransfInterpolator* pkClone = new BSRotAccumTransfInterpolator;
-    CopyMembers(pkClone, arCloning);
+    CopyMembers(pkClone, kCloning);
     return pkClone;
 }

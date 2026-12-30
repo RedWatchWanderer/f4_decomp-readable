@@ -63,19 +63,19 @@ extern const char* pCriticalStageNames[];                 // critical stage name
 extern const char str_IS[];                  // "IS"
 
 // src: string in the executable (console command table: IsInCriticalStage, condition function)
-bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& params, int32_t stage, void* param2, float& result)
+bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& arData, int32_t apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef->AsActor()) {
-        if (params.m_actionRef) {
-            Actor* actor = params.m_actionRef->AsActor();
-            if (actor && actor->GetCriticalStage() == stage)
-                result = 1.0f;
+    afReturnValue = 0;
+    if (arData.m_actionRef->AsActor()) {
+        if (arData.m_actionRef) {
+            Actor* actor = arData.m_actionRef->AsActor();
+            if (actor && actor->GetCriticalStage() == apParam1)
+                afReturnValue = 1.0f;
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor %s in stage %s.", result == 1.0f ? str_IS : "IS NOT",
-            pCriticalStageNames[stage]);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor %s in stage %s.", afReturnValue == 1.0f ? str_IS : "IS NOT",
+            pCriticalStageNames[apParam1]);
     return true;
 }
 }   // namespace ns_Script_IsInCritStageConditionFunction
@@ -94,21 +94,21 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 float TESObjectREFR_GetDistanceSqFromReference(Reference*, Reference*, bool, bool, bool);
 void ConsoleLog_PrintLine(ConsoleLog*, const char*, ...);
 
-bool Script_GetWithinDistanceConditionFunction(const ConditionCheckParams& subject, Reference* target,
-                   uint64_t distanceLimit, float* result)
+bool Script_GetWithinDistanceConditionFunction(const ConditionCheckParams& arData, Reference* apParam1,
+                   uint64_t apParam2, float* afReturnValue)
 {
-    const float radius = static_cast<float>(distanceLimit);
+    const float radius = static_cast<float>(apParam2);
     const float outside = 0.0f;
-    memcpy(result, &outside, sizeof(outside));
+    memcpy(afReturnValue, &outside, sizeof(outside));
 
-    Reference* reference = subject.pActionRef;
-    if (reference && target &&
-        TESObjectREFR_GetDistanceSqFromReference(reference, target, true, false, true) < radius * radius) {
-        *result = 1.0f;
+    Reference* reference = arData.pActionRef;
+    if (reference && apParam1 &&
+        TESObjectREFR_GetDistanceSqFromReference(reference, apParam1, true, false, true) < radius * radius) {
+        *afReturnValue = 1.0f;
     }
 
     if (Script_m_bSystemOutput) {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetWithinDistance >> %0.2f", *result);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetWithinDistance >> %0.2f", *afReturnValue);
     }
     return true;
 }
@@ -131,17 +131,17 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetWithinActivateDistance, condition function)
-bool Cmd_GetWithinActivateDistance_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetWithinActivateDistance_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    TESObjectREFR* other = (TESObjectREFR*)param1;
-    if (params.m_actionRef && other) {
+    afReturnValue = 0;
+    TESObjectREFR* other = (TESObjectREFR*)apParam1;
+    if (arData.m_actionRef && other) {
         const float activateDistance = fActivatePickLength_G_uValue_str;
-        if (TESObjectREFR_GetDistanceSqFromReference(params.m_actionRef, other, true, false, true) < activateDistance * activateDistance)
-            result = 1.0f;
+        if (TESObjectREFR_GetDistanceSqFromReference(arData.m_actionRef, other, true, false, true) < activateDistance * activateDistance)
+            afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetWithinActivateDistance >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetWithinActivateDistance >> %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetWithinActivateDistanceConditionFunction
@@ -187,24 +187,24 @@ inline float NormalizeAngle(float angle)
 }
 
 // src: string in the executable (console command table: GetRelativeAngle, condition function)
-bool Cmd_GetRelativeAngle_Eval(ConditionCheckParams& params, TESObjectREFR* target, char axis, float& result)
+bool Cmd_GetRelativeAngle_Eval(ConditionCheckParams& arData, TESObjectREFR* apParam1, char apParam2, float& arfReturnValue)
 {
-    TESObjectREFR* ref = params.m_actionRef;
-    if (ref && target) {
-        NiPoint3 angle = ref->m_angle - target->m_angle;
-        switch (axis) {
+    TESObjectREFR* ref = arData.m_actionRef;
+    if (ref && apParam1) {
+        NiPoint3 angle = ref->m_angle - apParam1->m_angle;
+        switch (apParam2) {
         case 'X':
-            result = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.x);
+            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.x);
             break;
         case 'Y':
-            result = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.y);
+            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.y);
             break;
         case 'Z':
-            result = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.z);
+            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.z);
             break;
         }
         if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetRelAng: %c >> %0.2f", axis, result);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetRelAng: %c >> %0.2f", apParam2, arfReturnValue);
     }
     return true;
 }
@@ -250,25 +250,25 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetLineOfSight, condition function)
-bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
+    afReturnValue = 0;
     if (!params.m_actionRef)
         return true;
     Actor* actor = params.m_actionRef->AsActor();
-    TESObjectREFR* target = (TESObjectREFR*)param1;
+    TESObjectREFR* target = (TESObjectREFR*)apParam1;
     if (!actor || !target)
         return true;
     if (actor == TESObjectREFR_pPlayerRefr) {
         bool flag = false;
-        result = pPlayer_2->PlayerCharacter_HasLOSToTarget(target, flag) ? 1.0f : 0.0f;
+        afReturnValue = pPlayer_2->PlayerCharacter_HasLOSToTarget(target, flag) ? 1.0f : 0.0f;
     } else {
         Actor* targetActor = target->AsActor();
         if (targetActor)
-            result = actor->RequestLOS(targetActor, 3) ? 1.0f : 0.0f;
+            afReturnValue = actor->RequestLOS(targetActor, 3) ? 1.0f : 0.0f;
     }
     if (Script_m_bSystemOutput) {
-        if (result) {
+        if (afReturnValue) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s sees %s", actor->GetBaseFullName(), target->GetBaseFullName());
         } else {
@@ -323,18 +323,18 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsBleedingOut, condition function)
-bool Cmd_IsBleedingOut_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsBleedingOut_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor) {
         const int32_t lifeState = actor->GetLifeState();
         if (lifeState == 7 || lifeState == 8
                 || (actor->m_currentProcess && actor->m_currentProcess->GetDyingFromBleedout()))
-            result = 1.0f;
+            afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput && actor) {
-        const char* negation = result == 1.0f ? "" : " NOT";
+        const char* negation = afReturnValue == 1.0f ? "" : " NOT";
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         log->PrintLine("%s is%s bleeding out.", actor->TESObjectREFR_GetBaseFullName(), negation);
     }
@@ -378,13 +378,13 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsAllowedToFly, condition function)
-bool Cmd_IsAllowedToFly_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsAllowedToFly_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
-    result = (actor && actor->CanFly()) ? 1.0f : 0.0f;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    afReturnValue = (actor && actor->CanFly()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput && actor) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s is allowed to fly.", TESObjectREFR_GetBaseFullName(actor));
         } else {
@@ -425,19 +425,19 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: CanFlyHere, condition function)
-bool Cmd_CanFlyHere_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_CanFlyHere_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor)
-        result = actor->CanFlyHere() ? 1.0f : 0.0f;
+        afReturnValue = actor->CanFlyHere() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput) {
         if (actor) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            if (result != 0.0f)
-                log->PrintLine("%s can fly here.", params.m_actionRef->TESObjectREFR_GetBaseFullName());
+            if (afReturnValue != 0.0f)
+                log->PrintLine("%s can fly here.", arData.m_actionRef->TESObjectREFR_GetBaseFullName());
             else
-                log->PrintLine("%s cannot fly here.", params.m_actionRef->TESObjectREFR_GetBaseFullName());
+                log->PrintLine("%s cannot fly here.", arData.m_actionRef->TESObjectREFR_GetBaseFullName());
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The reference does not exist or is not an actor.");
         }
@@ -536,33 +536,33 @@ extern float DEG_360_TESConditionFunctions;             // 2 pi
 extern float RAD_TO_DEG_TESConditionFunctions;             // degrees per radian
 
 // src: string in the executable (console command table: GetHeadingAngle, condition function)
-bool Cmd_GetHeadingAngle_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetHeadingAngle_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
-        TESObjectREFR* target = (TESObjectREFR*)param1;
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
+        TESObjectREFR* target = (TESObjectREFR*)apParam1;
         if (actor && target) {
             const __m128 d = _mm_sub_ps(target->m_position, actor->m_position);
-            NiPoint3 delta;
-            delta.x = _mm_cvtss_f32(d);
-            delta.y = _mm_cvtss_f32(_mm_shuffle_ps(d, d, 0x55));
-            delta.z = _mm_cvtss_f32(_mm_shuffle_ps(d, d, 0xaa));
-            if (delta.x != 0.0f || delta.y != 0.0f) {
-                const float angle = NiPoint3_GetZAngleFromVector(delta) - actor->GetHeading();
+            NiPoint3 headingToTarget;
+            headingToTarget.x = _mm_cvtss_f32(d);
+            headingToTarget.y = _mm_cvtss_f32(_mm_shuffle_ps(d, d, 0x55));
+            headingToTarget.z = _mm_cvtss_f32(_mm_shuffle_ps(d, d, 0xaa));
+            if (headingToTarget.x != 0.0f || headingToTarget.y != 0.0f) {
+                const float angle = NiPoint3_GetZAngleFromVector(headingToTarget) - actor->GetHeading();
                 const float pi = DEG_180_TESConditionFunctions;
                 const float twoPi = DEG_360_TESConditionFunctions;
-                result = angle;
-                while (!(result >= -pi))
-                    result += twoPi;
-                while (result > pi)
-                    result -= twoPi;
-                result = RAD_TO_DEG_TESConditionFunctions * result;
+                afReturnValue = angle;
+                while (!(afReturnValue >= -pi))
+                    afReturnValue += twoPi;
+                while (afReturnValue > pi)
+                    afReturnValue -= twoPi;
+                afReturnValue = RAD_TO_DEG_TESConditionFunctions * afReturnValue;
             }
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Heading Angle: %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Heading Angle: %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetHeadingAngleConditionFunction
@@ -590,7 +590,7 @@ inline bool FactionFlag2(const void* faction)
 
 // Condition: 1 if the player is expelled from the faction in the first parameter, else 0.
 // src: New Vegas twin (Script_GetPCExpelledConditionFunction, 0x005a20d0)
-bool Script_GetPCExpelledConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_GetPCExpelledConditionFunction(TESObjectREFR* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     void* pFaction = apParam1;
@@ -659,7 +659,7 @@ bool TESFaction_GetPCAnEnemy(TESFaction* faction);
 
 // Condition: 1 if the player is an enemy of the faction in the first parameter, else 0.
 // src: New Vegas twin (GetPCIsEnemyOfFaction, 0x005a21f0)
-bool GetPCIsEnemyOfFaction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
+bool GetPCIsEnemyOfFaction(TESObjectREFR* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     TESFaction* pFaction = static_cast<TESFaction*>(apParam1);
@@ -690,18 +690,18 @@ extern ConditionLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 void ConsoleLog_PrintLine(ConditionLog* log, const char* format, ...);
 
-bool Script_GetPCFactionAttackConditionFunction(const void* subject, const FactionCrimeState* faction,
-                   const void* context, float* result)
+bool Script_GetPCFactionAttackConditionFunction(const void* arData, const FactionCrimeState* apParam1,
+                   const void* apParam2, float* afReturnValue)
 {
-    *result = 0.0f;
-    if (faction && ((static_cast<uint8_t>(faction->crimeFlags >> 4) & 1) == 1))
+    *afReturnValue = 0.0f;
+    if (apParam1 && ((static_cast<uint8_t>(apParam1->crimeFlags >> 4) & 1) == 1))
     {
-        *result = 1.0f;
+        *afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
     {
         ConditionLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        if (0.0f != *result)
+        if (0.0f != *afReturnValue)
         {
             ConsoleLog_PrintLine(log, "PC attacked a faction member.");
         }
@@ -753,15 +753,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetUnconscious, condition function)
-bool Cmd_GetUnconscious_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetUnconscious_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor) {
         if ((actor->m_actorState.m_flags1 & 0x1e0000) == 0x60000)
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            if (result != 0.0f) {
+            if (afReturnValue != 0.0f) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->ConsoleLog_PrintLine("%s is unconscious", TESObjectREFR_GetBaseFullName(actor));
             } else {
@@ -799,19 +799,19 @@ struct ConditionValue {
 };
 
 // Condition function: 1 when the subject actor is restrained.
-bool GetRestrained(TESObjectREFR** subject, void* param1, void* param2, ConditionValue* result)  // src: STRING "GetRestrained"
+bool GetRestrained(TESObjectREFR** arData, void* apParam1, void* apParam2, ConditionValue* afReturnValue)  // src: STRING "GetRestrained"
 {
     ConditionValue cleared = { 0.0f };
-    *result = cleared;
-    TESObjectREFR* ref = *subject;
+    *afReturnValue = cleared;
+    TESObjectREFR* ref = *arData;
     if (ref) {
         Actor* actor = ref->GetFormType() == 0x41 ? static_cast<Actor*>(ref) : 0;
         if (actor) {
             if ((actor->GetStateFlags() & 0x1e0000) == 0xc0000)
-                result->value = 1.0f;
+                afReturnValue->value = 1.0f;
             if (Script_m_bSystemOutput) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                if (result->value != 0.0f)
+                if (afReturnValue->value != 0.0f)
                     log->ConsoleLog_PrintLine("%s is restrained", TESObjectREFR_GetBaseFullName(actor));
                 else
                     log->ConsoleLog_PrintLine("%s is not restrained", TESObjectREFR_GetBaseFullName(actor));
@@ -954,19 +954,19 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsOwner, condition function)
-bool Cmd_IsOwner_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESForm* owner = (TESForm*)param1;
+    TESForm* owner = (TESForm*)apParam1;
     if (!owner)
         owner = pPlayer_2->m_baseObject;
-    if (params.m_actionRef && owner) {
+    if (arData.m_actionRef && owner) {
         if (owner == pPlayer_2->m_baseObject)
-            result = (float)params.m_actionRef->IsAnOwner(pPlayer_2, true, false);
-        else if (ExtraDataList_GetOwner(params.m_actionRef->m_extraList) == owner)
-            result = 1.0f;
+            afReturnValue = (float)arData.m_actionRef->IsAnOwner(pPlayer_2, true, false);
+        else if (ExtraDataList_GetOwner(arData.m_actionRef->m_extraList) == owner)
+            afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(owner));
         } else {
@@ -995,21 +995,21 @@ extern __declspec(thread) bool Script_m_bSystemOutput;
 TESForm* TESObjectCELL_GetOwner(TESObjectCELL* cell);
 const char* TESFullName_GetFullName_TESForm(TESForm* form);
 
-bool IsCellOwner(TESObjectREFR** subject, TESObjectCELL* cell, TESForm* owner, ConditionValue* result)  // src: STRING "IsCellOwner"
+bool IsCellOwner(TESObjectREFR** arData, TESObjectCELL* apParam1, TESForm* apParam2, ConditionValue* afReturnValue)  // src: STRING "IsCellOwner"
 {
-    if (TESObjectCELL_GetOwner(cell) == owner)
-        result->value = 1.0f;
+    if (TESObjectCELL_GetOwner(apParam1) == apParam2)
+        afReturnValue->value = 1.0f;
     if (Script_m_bSystemOutput)
     {
-        if (result->value != 0.0f)
+        if (afReturnValue->value != 0.0f)
         {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(owner));
+            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(apParam2));
         }
         else
         {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(owner));
+            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(apParam2));
         }
     }
     return true;
@@ -1041,16 +1041,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsActorRefOwner, condition function)
-bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* ref = params.m_actionRef;
-    Actor* actor = (Actor*)param1;
+    TESObjectREFR* ref = arData.m_actionRef;
+    Actor* actor = (Actor*)apParam1;
     if (!actor)
         actor = pPlayer_2;
     if (ref && actor && ref->m_extraList->GetOwnerAsRef() == actor)
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(actor));
         } else {
@@ -1087,16 +1087,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasActorRefOwner, condition function)
-bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* ref = params.m_actionRef;
-    Actor* actor = (Actor*)param1;
+    TESObjectREFR* ref = arData.m_actionRef;
+    Actor* actor = (Actor*)apParam1;
     if (!actor)
         actor = pPlayer_2;
     if (ref && actor && ref->m_extraList->HasOwnerRef())
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(actor));
         } else {
@@ -1151,15 +1151,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsSneaking, condition function)
-bool Cmd_IsSneaking_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsSneaking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor && (actor->m_actorState.m_flags2 & 0x3800) == 0x800
             && (!actor->m_actorState.DoGetMoveModeBits(0x400) || actor->PowerArmor_QActorInPowerArmor()) && !actor->IsOnMount())
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s is sneaking", TESFullName_GetFullName_TESForm((TESForm*)actor));
         } else {
@@ -1196,16 +1196,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsRunning, condition function)
-bool Cmd_IsRunning_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
+    afReturnValue = 0;
     Actor* actor = 0;
-    if (params.m_actionRef)
-        actor = params.m_actionRef->AsActor();
+    if (arData.m_actionRef)
+        actor = arData.m_actionRef->AsActor();
     if (actor && actor->IsRunning())
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s is running", TESFullName_GetFullName_TESForm(actor));
         } else {
@@ -1291,16 +1291,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsSprinting, condition function)
-bool Cmd_IsSprinting_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsSprinting_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
+    afReturnValue = 0;
     Actor* actor = 0;
-    if (params.m_actionRef)
-        actor = params.m_actionRef->AsActor();
+    if (arData.m_actionRef)
+        actor = arData.m_actionRef->AsActor();
     if (actor && actor->m_actorState.DoGetSprinting())
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s is sprinting", TESFullName_GetFullName_TESForm(actor));
         } else {
@@ -1352,15 +1352,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetWantBlocking, condition function)
-bool Cmd_GetWantBlocking_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetWantBlocking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor) {
         if (actor->WantsToBlock())
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            const char* wants = result != 0.0f ? "wants" : "doesn't want";
+            const char* wants = afReturnValue != 0.0f ? "wants" : "doesn't want";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s (%s to block) is %sblocking", TESFullName_GetFullName_TESForm(actor), wants,
                 actor->GetBlocking() ? "" : "not ");
@@ -1410,15 +1410,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsBlocking, condition function)
-bool Cmd_IsBlocking_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsBlocking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor) {
         if (actor->GetBlocking())
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            const char* blocking = result != 0.0f ? "" : "not ";
+            const char* blocking = afReturnValue != 0.0f ? "" : "not ";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s (%s to block) is %sblocking", TESFullName_GetFullName_TESForm(actor),
                 actor->WantsToBlock() ? "wants" : "doesn't want", blocking);
@@ -1529,15 +1529,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsInCombat, condition function)
-bool Cmd_IsInCombat_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsInCombat_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (actor) {
-        if (actor->IsInCombat() && (!param1 || !actor->IsIgnoringCombat()))
-            result = 1.0f;
+        if (actor->IsInCombat() && (!apParam1 || !actor->IsIgnoringCombat()))
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            if (result != 0.0f) {
+            if (afReturnValue != 0.0f) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->PrintLine("%s is in combat", actor->GetDisplayFullName());
             } else {
@@ -1585,18 +1585,18 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsInInterior, condition function)
-bool Cmd_IsInInterior_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsInInterior_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef && params.m_actionRef->m_parentCell && params.m_actionRef->m_parentCell->IsInterior())
-        result = 1.0f;
+    afReturnValue = 0;
+    if (arData.m_actionRef && arData.m_actionRef->m_parentCell && arData.m_actionRef->m_parentCell->IsInterior())
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is in an Interior", TESFullName_GetFullName_TESForm(params.m_actionRef));
+            log->PrintLine("%s is in an Interior", TESFullName_GetFullName_TESForm(arData.m_actionRef));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is not an Interior", TESFullName_GetFullName_TESForm(params.m_actionRef));
+            log->PrintLine("%s is not an Interior", TESFullName_GetFullName_TESForm(arData.m_actionRef));
         }
     }
     return true;
@@ -1640,14 +1640,14 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsActorAVictim, condition function)
-bool Cmd_IsActorAVictim_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsActorAVictim_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
-    result = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    afReturnValue = 0;
     if (actor) {
         if (actor->m_baseObject && actor->m_baseObject == Script_pCrimeVictim)
-            result = 1.0f;
-        if (Script_m_bSystemOutput && result != 0.0f) {
+            afReturnValue = 1.0f;
+        if (Script_m_bSystemOutput && afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s  crime victim ", actor->GetBaseFullName());
         } else if (Script_m_bSystemOutput) {
@@ -1749,20 +1749,20 @@ struct ConditionCheckParams {  // src: RTTI symbol names
 extern const float fSmallAngleSpeedS_TESConditionFunctions;
 
 // src: reasoned name from the signed turn velocity and the IsTurning script command.
-bool EvaluateIsTurning(const ConditionCheckParams& params, const void*, const void*, float& result)
+bool EvaluateIsTurning(const ConditionCheckParams& arData, const void*, const void*, float& afReturnValue)
 {
-    memset(&result, 0, sizeof(result));
-    TESObjectREFR* reference = params.reference;
+    memset(&afReturnValue, 0, sizeof(afReturnValue));
+    TESObjectREFR* reference = arData.reference;
     if (reference != nullptr) {
         Actor* actor = reference->formType == kActorReference ? static_cast<Actor*>(reference) : nullptr;
         if (actor != nullptr) {
-            TurnVelocity velocity;
-            static_cast<Actor*>(reference)->GetTurnVelocity(velocity);
-            if (std::abs(velocity.z) > fSmallAngleSpeedS_TESConditionFunctions) {
-                if (velocity.z > 0.0f) {
-                    result = 2.0f;
+            TurnVelocity currentRotationSpeed;
+            static_cast<Actor*>(reference)->GetTurnVelocity(currentRotationSpeed);
+            if (std::abs(currentRotationSpeed.z) > fSmallAngleSpeedS_TESConditionFunctions) {
+                if (currentRotationSpeed.z > 0.0f) {
+                    afReturnValue = 2.0f;
                 } else {
-                    result = 1.0f;
+                    afReturnValue = 1.0f;
                 }
             }
         }
@@ -1815,18 +1815,18 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetActorCrimePlayerEnemy, condition function)
-bool Cmd_GetActorCrimePlayerEnemy_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetActorCrimePlayerEnemy_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             CrimeEnemyData* data = actor->m_extraList->GetPlayerCrimeList();
             if (data && (data->m_second || data->m_first))
-                result = 1.0f;
+                afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                if (result != 0.0f)
+                if (afReturnValue != 0.0f)
                     log->PrintLine("This actor is an enemy of player because of crime");
                 else
                     log->PrintLine("This actor is not an enemy of player because of crime");
@@ -1885,20 +1885,20 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetActorAggroRadiusViolated, condition function)
-bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef && params.m_actionRef->AsActor()) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef && arData.m_actionRef->AsActor()) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor && actor->m_currentProcess && actor->m_currentProcess->GetRunOncePackage()
                 && actor->m_currentProcess->GetRunOncePackage()->m_type == 0xe)
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            if (result > 0.0f)
-                log->PrintLine("%s has his aggro radius violated ", params.m_actionRef->GetBaseFullName());
+            if (afReturnValue > 0.0f)
+                log->PrintLine("%s has his aggro radius violated ", arData.m_actionRef->GetBaseFullName());
             else
-                log->PrintLine("%s does not have his aggro radius violated ", params.m_actionRef->GetBaseFullName());
+                log->PrintLine("%s does not have his aggro radius violated ", arData.m_actionRef->GetBaseFullName());
         }
     }
     return true;
@@ -1940,19 +1940,19 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsCarryable, condition function)
-bool Cmd_IsCarryable_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsCarryable_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        if (TESContainer_ContainerCanHoldType(params.m_actionRef->m_baseForm->m_formType))
-            result = 1.0f;
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        if (TESContainer_ContainerCanHoldType(arData.m_actionRef->m_baseForm->m_formType))
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            if (result > 0.0f) {
+            if (afReturnValue > 0.0f) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->PrintLine("%s is carryable", params.m_actionRef->GetBaseFullName());
+                log->PrintLine("%s is carryable", arData.m_actionRef->GetBaseFullName());
             } else {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->PrintLine("%s is not carryable ", params.m_actionRef->GetBaseFullName());
+                log->PrintLine("%s is not carryable ", arData.m_actionRef->GetBaseFullName());
             }
         }
     }
@@ -2002,15 +2002,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsScenePlaying, condition function)
-bool Cmd_IsScenePlaying_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsScenePlaying_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESForm* form = TESForm_GetFormByNumericID((uint32_t)(uintptr_t)param1);
+    TESForm* form = TESForm_GetFormByNumericID((uint32_t)(uintptr_t)apParam1);
     BGSScene* scene = (form && form->m_formType == 0x7e) ? (BGSScene*)form : 0;
-    result = 0;
+    afReturnValue = 0;
     if (scene) {
         if (scene->m_flags & 1)
-            result = 1.0f;
-        if (Script_m_bSystemOutput && result != 0.0f) {
+            afReturnValue = 1.0f;
+        if (Script_m_bSystemOutput && afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s  is playing  ", scene->GetFormEditorID());
         } else if (Script_m_bSystemOutput) {
@@ -2058,16 +2058,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsSceneActionComplete, condition function)
-bool Cmd_IsSceneActionComplete_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsSceneActionComplete_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    const uint32_t actionID = (uint32_t)(uintptr_t)param2;
-    TESForm* form = TESForm_GetFormByNumericID((uint32_t)(uintptr_t)param1);
+    const uint32_t actionID = (uint32_t)(uintptr_t)apParam2;
+    TESForm* form = TESForm_GetFormByNumericID((uint32_t)(uintptr_t)apParam1);
     BGSScene* scene = (form && form->m_formType == 0x7e) ? (BGSScene*)form : 0;
-    result = 0;
+    afReturnValue = 0;
     if (scene) {
         if (scene->GetSceneActionComplete(actionID))
-            result = 1.0f;
-        if (Script_m_bSystemOutput && result != 0.0f) {
+            afReturnValue = 1.0f;
+        if (Script_m_bSystemOutput && afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("Action %08x in scene %s is complete.", actionID, scene->GetFormEditorID());
         } else if (Script_m_bSystemOutput) {
@@ -2101,12 +2101,12 @@ extern ConditionLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 const char* TESObjectREFR_GetBaseFullName(Actor* actor);
 void ConsoleLog_PrintLine(ConditionLog* log, const char* format, ...);
 
-bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& subject, const void* argument,
-                   const void* reserved, void* result)
+bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& arData, const void* apParam1,
+                   const void* apParam2, void* afReturnValue)
 {
     const float grounded = 0.0f;
-    memcpy(result, &grounded, sizeof(grounded));
-    Form* form = subject.pActionRef;
+    memcpy(afReturnValue, &grounded, sizeof(grounded));
+    Form* form = arData.pActionRef;
     if (form)
     {
         Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
@@ -2116,12 +2116,12 @@ bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& subject, const vo
             if (flightState != 0 && flightState != 5)
             {
                 const float flying = 1.0f;
-                memcpy(result, &flying, sizeof(flying));
+                memcpy(afReturnValue, &flying, sizeof(flying));
             }
             if (Script_m_bSystemOutput)
             {
                 ConditionLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                if (grounded != *static_cast<const float*>(result))
+                if (grounded != *static_cast<const float*>(afReturnValue))
                     ConsoleLog_PrintLine(log, "%s is flying", TESObjectREFR_GetBaseFullName(actor));
                 else
                     ConsoleLog_PrintLine(log, "%s is not flying", TESObjectREFR_GetBaseFullName(actor));
@@ -2162,16 +2162,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetIsInjured, condition function)
-bool Cmd_GetIsInjured_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetIsInjured_Eval(ConditionCheckParams& arData, void* param1, void* param2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             if (actor->GetInjured())
-                result = 1.0f;
+                afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
-                if (result != 0.0f) {
+                if (afReturnValue != 0.0f) {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                     log->ConsoleLog_PrintLine("%s is injured", actor->TESObjectREFR_GetBaseFullName());
                 } else {
@@ -2215,16 +2215,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetIsCrashLandRequest, condition function)
-bool Cmd_GetIsCrashLandRequest_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetIsCrashLandRequest_Eval(ConditionCheckParams& arData, void* param1, void* param2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             if (actor->GetFlightLandingRequestType() == 2)
-                result = 1.0f;
+                afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
-                if (result != 0.0f) {
+                if (afReturnValue != 0.0f) {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                     log->ConsoleLog_PrintLine("%s is acting on a crash land request", actor->TESObjectREFR_GetBaseFullName());
                 } else {
@@ -2268,16 +2268,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetIsHastyLandRequest, condition function)
-bool Cmd_GetIsHastyLandRequest_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetIsHastyLandRequest_Eval(ConditionCheckParams& arData, void* param1, void* param2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             if (actor->GetFlightLandingRequestType() == 1)
-                result = 1.0f;
+                afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
-                if (result != 0.0f) {
+                if (afReturnValue != 0.0f) {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                     log->ConsoleLog_PrintLine("%s is acting on a hasty land request", actor->TESObjectREFR_GetBaseFullName());
                 } else {
@@ -2333,21 +2333,21 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasAssociationType, condition function)
-bool Cmd_HasAssociationType_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasAssociationType_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (!params.m_actionRef)
+    afReturnValue = 0;
+    if (!arData.m_actionRef)
         return true;
-    Actor* actor = params.m_actionRef->AsActor();
-    Actor* other = (Actor*)param1;
-    BGSAssociationType* type = (BGSAssociationType*)param2;
+    Actor* actor = arData.m_actionRef->AsActor();
+    Actor* other = (Actor*)apParam1;
+    BGSAssociationType* type = (BGSAssociationType*)apParam2;
     if (!actor || !other || !type)
         return true;
     BGSRelationship* relationship = BGSRelationship::BGSRelationship_GetRelationship(actor->m_baseObject, other->m_baseObject);
     if (relationship && type == relationship->m_associationType)
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result) {
+        if (afReturnValue) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s has the assocation to %s", actor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
         } else {
@@ -2399,20 +2399,20 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasFamilyRelationship, condition function)
-bool Cmd_HasFamilyRelationship_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasFamilyRelationship_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (!params.m_actionRef)
+    afReturnValue = 0;
+    if (!arData.m_actionRef)
         return true;
-    Actor* actor = params.m_actionRef->AsActor();
-    Actor* other = (Actor*)param1;
+    Actor* actor = arData.m_actionRef->AsActor();
+    Actor* other = (Actor*)apParam1;
     if (!actor || !other)
         return true;
     BGSRelationship* relationship = BGSRelationship::BGSRelationship_GetRelationship(actor->m_baseObject, other->m_baseObject);
     if (relationship && relationship->GetFamilyRelationship())
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
-        if (result) {
+        if (afReturnValue) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s is a family member of %s", actor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
         } else {
@@ -2456,30 +2456,30 @@ inline RelationshipForm* AsParticipantForm(RelationshipForm* form)
     return form->formType == 0x41 ? form : 0;
 }
 
-bool Script_HasParentRelationshipConditionFunction(ConditionContext* context, RelationshipForm* other, void*, float* result)
+bool Script_HasParentRelationshipConditionFunction(ConditionContext* arData, RelationshipForm* apParam1, void*, float* afReturnValue)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
 
-    if (!context->subject)
+    if (!arData->subject)
         return true;
 
-    RelationshipForm* first = AsParticipantForm(context->subject);
-    if (first && other) {
+    RelationshipForm* first = AsParticipantForm(arData->subject);
+    if (first && apParam1) {
         RelationshipParticipant* participant = first->participant;
-        Relationship* relationship = BGSRelationship_GetRelationship(participant, other->participant);
+        Relationship* relationship = BGSRelationship_GetRelationship(participant, apParam1->participant);
         if (relationship && relationship->parent == participant)
-            *result = 1.0f;
+            *afReturnValue = 1.0f;
 
         if (Script_m_bSystemOutput) {
-            if (*result != 0.0f) {
+            if (*afReturnValue != 0.0f) {
                 DiagnosticOutput* output = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                ConsoleLog_PrintLine(output, "%s is the parent  of %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(other));
+                ConsoleLog_PrintLine(output, "%s is the parent  of %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(apParam1));
             } else if (relationship) {
                 DiagnosticOutput* output = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                ConsoleLog_PrintLine(output, "%s is the child of %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(other));
+                ConsoleLog_PrintLine(output, "%s is the child of %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(apParam1));
             } else {
                 DiagnosticOutput* output = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                ConsoleLog_PrintLine(output, "%s has no relationship to %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(other));
+                ConsoleLog_PrintLine(output, "%s has no relationship to %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(apParam1));
             }
         }
     }
@@ -2505,13 +2505,13 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetPlayerRadioFrequency, condition function)
-bool Cmd_GetPlayerRadioFrequency_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetPlayerRadioFrequency_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = BSTSingletonSDMBase_pinstanceS_PipboyManager->m_frequency;
-    if (result == 3.402823466e+38f)
-        result = RadioManager_QCurrentPlayerFreq();
+    afReturnValue = BSTSingletonSDMBase_pinstanceS_PipboyManager->m_frequency;
+    if (afReturnValue == 3.402823466e+38f)
+        afReturnValue = RadioManager_QCurrentPlayerFreq();
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetPlayerRadioFrequency >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetPlayerRadioFrequency >> %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetPlayerRadioFrequencyConditionFunction
@@ -2648,9 +2648,9 @@ static float SafeAcos(float value)
 	}
 	return real_40490fdb;
 }
-bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** reference, size_t axis, void* unused, float* result)
+bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, size_t apParam1, void* apParam2, float* afReturnValue)
 {
-	PathingForm* form = *reference;
+	PathingForm* form = *arData;
 	if (form)
 	{
 		PathingForm* actor = form->formType == 0x41 ? form : 0;
@@ -2660,7 +2660,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** reference,
 		{
 		void* process = actor->middleProcess;
 		float value;
-		switch ((int)axis)
+		switch ((int)apParam1)
 		{
 		case 'X':
 			{
@@ -2695,9 +2695,9 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** reference,
 		else if (value < 0.0f)
 			value = fmodf(value, real_43b40000) + real_43b40000;
 	store:
-		*result = value;
+		*afReturnValue = value;
 		if (Script_m_bSystemOutput)
-			ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_c_0_2f, (int)axis, (double)value);
+			ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_c_0_2f, (int)apParam1, (double)value);
 		return true;
 		}
 		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_actor_is_not);
@@ -2747,9 +2747,9 @@ struct ConditionCheckParams
 };
 
 // Console function GetPathingCurrentSpeed: the length of the actor's pathing velocity.
-bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams& arguments, void* unk2, void* unk3, float* result)
+bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    LocalReference* reference = arguments.pActionRef;
+    LocalReference* reference = arData.pActionRef;
     if (reference)
     {
         LocalReference* actor = reference->formType == 0x41 ? reference : NULL;
@@ -2758,10 +2758,10 @@ bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams& argume
             if (!actor->Actor_GetProcessLevel())
             {
                 const Point* velocity = actor->process->AIProcess_QPathingCurrentMovementSpeed();
-                *result = sqrtf(velocity->x * velocity->x + velocity->y * velocity->y + velocity->z * velocity->z);
+                *afReturnValue = sqrtf(velocity->x * velocity->x + velocity->y * velocity->y + velocity->z * velocity->z);
                 if (Script_m_bSystemOutput)
                 {
-                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingCurrentSpeed >> %0.2f", *result);
+                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingCurrentSpeed >> %0.2f", *afReturnValue);
                 }
             }
             else
@@ -2807,16 +2807,16 @@ extern void ConsoleLog_PrintLine(Console *, const char *, ...);
 extern int Actor_GetProcessLevel(Actor *);
 extern const Velocity &AIProcess_QPathingCurrentMovementSpeed(AIProcess *);
 // src: console command name and axis diagnostics
-bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *context,
-                                           uintptr_t axis, void *,
-                                           float &result) {
-  if (context->reference) {
-    Actor *actor = context->reference->asActor();
+bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *arData,
+                                           uintptr_t apParam1, void *,
+                                           float &afReturnValue) {
+  if (arData->reference) {
+    Actor *actor = arData->reference->asActor();
     if (actor) {
       if (Actor_GetProcessLevel(actor) == 0) {
         AIProcess *process = actor->currentProcess;
         float degrees = 0.0f;
-        switch (static_cast<int>(axis)) {
+        switch (static_cast<int>(apParam1)) {
         case 'X': {
           const Velocity &v = AIProcess_QPathingCurrentMovementSpeed(process);
           float horizontal = v.x * v.x + v.y * v.y;
@@ -2847,11 +2847,11 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *context,
           degrees = fmodf(degrees, 360.0f);
         else if (degrees < 0.0f)
           degrees = fmodf(degrees, 360.0f) + 360.0f;
-        result = degrees;
+        afReturnValue = degrees;
         if (Script_m_bSystemOutput)
           ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                         "GetPathingCurrentSpeedAngle: %c >> %0.2f",
-                        static_cast<int>(axis), degrees);
+                        static_cast<int>(apParam1), degrees);
       } else
         ConsoleLog_PrintLine(
             BSTSingletonSDMBase_pinstanceS_ConsoleLog,
@@ -2900,10 +2900,10 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetLastBumpDirection, condition function)
-bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             if (actor->m_currentProcess) {
                 float direction = actor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
@@ -2911,7 +2911,7 @@ bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& params, void* param1, v
                     direction = fmodf(direction, 360.0f);
                 else if (direction < 0)
                     direction = fmodf(direction, 360.0f) + 360.0f;
-                result = direction;
+                afReturnValue = direction;
                 if (Script_m_bSystemOutput)
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection >> %0.2f", direction);
             } else {
@@ -2949,23 +2949,23 @@ bool Actor_CalculateBribeSuccess(Actor* actor);
 const char* TESFullName_GetFullName_TESForm(const Actor* actor);
 void ConsoleLog_PrintLine(VATSLogger* logger, const char* format, ...);
 
-bool Script_GetBribeSuccessConditionFunction(Form* const* subject, const void*, const void*, float* result)
+bool Script_GetBribeSuccessConditionFunction(Form* const* arData, const void*, const void*, float* afReturnValue)
 {
     const uint32_t zero = 0;
-    memcpy(result, &zero, sizeof(zero));
+    memcpy(afReturnValue, &zero, sizeof(zero));
 
-    Form* form = *subject;
+    Form* form = *arData;
     if (form)
     {
         Actor* actor = form->type == 0x41 ? static_cast<Actor*>(form) : nullptr;
         if (actor && Actor_CalculateBribeSuccess(actor))
         {
-            *result = 1.0f;
+            *afReturnValue = 1.0f;
         }
 
         if (Script_m_bSystemOutput)
         {
-            const char* outcome = *result != 0.0f ? "Success" : "Fail";
+            const char* outcome = *afReturnValue != 0.0f ? "Success" : "Fail";
             VATSLogger* logger = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(logger, "%s player bribe try: %s", TESFullName_GetFullName_TESForm(actor), outcome);
         }
@@ -2999,15 +2999,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetIntimidateSuccess, condition function)
-bool Cmd_GetIntimidateSuccess_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetIntimidateSuccess_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor && actor->CalculateIntimidateSuccess())
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            const char* state = result != 0.0f ? "Success" : "Fail";
+            const char* state = afReturnValue != 0.0f ? "Success" : "Fail";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s player intimidate try: %s", TESFullName_GetFullName_TESForm(actor), state);
         }
@@ -3049,15 +3049,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetArrestedState, condition function)
-bool Cmd_GetArrestedState_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetArrestedState_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor && actor->m_currentProcess && actor->m_currentProcess->GetArrested())
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            const char* state = result != 0.0f ? "True" : "False";
+            const char* state = afReturnValue != 0.0f ? "True" : "False";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s arrested state: %s", TESFullName_GetFullName_TESForm((TESForm*)actor), state);
         }
@@ -3091,15 +3091,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetArrestingActor, condition function)
-bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    afReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor && actor->IsArrestingActor())
-            result = 1.0f;
+            afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
-            const char* state = result != 0.0f ? "True" : "False";
+            const char* state = afReturnValue != 0.0f ? "True" : "False";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s arresting an actor: %s", TESFullName_GetFullName_TESForm(actor), state);
         }
@@ -3127,17 +3127,17 @@ struct ConditionCheckParams {
 
 
 // src: string in the executable (console command table: EPIsDamageType, condition function)
-bool Cmd_EPIsDamageType_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_EPIsDamageType_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (param1) {
+    afReturnValue = 0;
+    if (apParam1) {
         int32_t searching = 1;
         for (uint32_t i = 0; i < 5 && searching == 1; ++i) {
-            TESForm* form = params.m_damageTypes[i];
+            TESForm* form = arData.m_damageTypes[i];
             if (form) {
-                if (form->m_formType == 0xc && param1 == form)
-                    result = 1.0f;
-                searching = result == 0.0f;
+                if (form->m_formType == 0xc && apParam1 == form)
+                    afReturnValue = 1.0f;
+                searching = afReturnValue == 0.0f;
             }
         }
     }
@@ -3160,14 +3160,14 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: PlayerKnows, condition function)
-bool Cmd_PlayerKnows_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_PlayerKnows_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESForm* form = (TESForm*)param1;
-    result = 0;
+    TESForm* form = (TESForm*)apParam1;
+    afReturnValue = 0;
     if (form) {
-        result = (float)form->GetKnown();
+        afReturnValue = (float)form->GetKnown();
         if (Script_m_bSystemOutput) {
-            const char* knows = result != 0.0f ? "Knows" : "Doesn't Know";
+            const char* knows = afReturnValue != 0.0f ? "Knows" : "Doesn't Know";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("Player %s %s", knows, form->GetFormEditorID());
         }
@@ -3213,13 +3213,13 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsScenePackageRunning, condition function)
-bool Cmd_IsScenePackageRunning_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsScenePackageRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
-    result = (actor && (actor->m_scenePackageFlags & 1)) ? 1.0f : 0.0f;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    afReturnValue = (actor && (actor->m_scenePackageFlags & 1)) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput && actor) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s is running scene package.", TESObjectREFR_GetBaseFullName(actor));
         } else {
@@ -3254,18 +3254,18 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsCloserToAThanB, condition function)
-bool Cmd_IsCloserToAThanB_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_IsCloserToAThanB_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* a = (TESObjectREFR*)param1;
-    TESObjectREFR* b = (TESObjectREFR*)param2;
-    result = 0;
-    if (params.m_actionRef && a && b) {
-        const float distanceA = a->GetDistanceSqFromReference(params.m_actionRef, false, false, true);
-        const float distanceB = b->GetDistanceSqFromReference(params.m_actionRef, false, false, true);
-        result = distanceA < distanceB ? 1.0f : 0.0f;
+    TESObjectREFR* a = (TESObjectREFR*)apParam1;
+    TESObjectREFR* b = (TESObjectREFR*)apParam2;
+    afReturnValue = 0;
+    if (arData.m_actionRef && a && b) {
+        const float distanceA = a->GetDistanceSqFromReference(arData.m_actionRef, false, false, true);
+        const float distanceB = b->GetDistanceSqFromReference(arData.m_actionRef, false, false, true);
+        afReturnValue = distanceA < distanceB ? 1.0f : 0.0f;
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsCloserToAThanBFunction >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsCloserToAThanBFunction >> %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_IsCloserToAThanBConditionFunction
@@ -3357,20 +3357,20 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasBoundWeaponEquipped, condition function)
-bool Cmd_HasBoundWeaponEquipped_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasBoundWeaponEquipped_Eval(ConditionCheckParams& arData, void* apParam1, void* param2, float& arReturnValue)
 {
-    const uint32_t hand = (uint32_t)(uintptr_t)param1;
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    const uint32_t hand = (uint32_t)(uintptr_t)apParam1;
+    arReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor && actor->m_currentProcess) {
             TESForm* item = actor->m_currentProcess->GetEquippedItem(actor->GetMagicEquipSlot(hand)).m_object;
             if (item && item->m_formType == 0x2b && ((TESObjectWEAP*)item)->IsBoundWeapon())
-                result = 1.0f;
+                arReturnValue = 1.0f;
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Bound weapon %sequipped in %s hand.", result == 0 ? "not " : "",
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Bound weapon %sequipped in %s hand.", arReturnValue == 0 ? "not " : "",
             hand == 0 ? "left" : "right");
     return true;
 }
@@ -3437,16 +3437,16 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasScopeWeaponEquipped, condition function)
-bool Cmd_HasScopeWeaponEquipped_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasScopeWeaponEquipped_Eval(ConditionCheckParams& arData, void* apParam1, void* param2, float& arReturnValue)
 {
-    result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    arReturnValue = 0;
+    if (arData.m_actionRef) {
+        Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             BGSObjectInstance weapon = actor->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
             if (weapon.m_object) {
                 if (weapon.m_instanceData ? weapon.m_instanceData->HasScope() : weapon.m_object->m_weaponData.HasScope())
-                    result = 1.0f;
+                    arReturnValue = 1.0f;
             }
             WeaponInstanceData* instanceData = weapon.m_instanceData;
             if (instanceData && _InterlockedDecrement(&instanceData->m_refCount) == 0)
@@ -3454,7 +3454,7 @@ bool Cmd_HasScopeWeaponEquipped_Eval(ConditionCheckParams& params, void* param1,
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Equipped weapon does %shave a scope.", result == 0.0f ? "not " : "");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Equipped weapon does %shave a scope.", arReturnValue == 0.0f ? "not " : "");
     return true;
 }
 }   // namespace ns_Script_HasScopeWeaponEquippedConditionFunction
@@ -3517,17 +3517,17 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: IsPlayerInRegion, condition function)
-bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& params, TESForm* region, void* param2, float& result)
+bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& arData, TESForm* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    if (region && region->m_formType == 0x3d) {
+    afReturnValue = 0;
+    if (apParam1 && apParam1->m_formType == 0x3d) {
         PlayerCharacter* player = pPlayer_2;
         if (player && player->m_parentCell && !player->IsInChargen() && !player->IsTeleporting()) {
             TESRegionList* regions = player->m_parentCell->GetRegionList(false);
             if (regions) {
                 for (TESRegionList::Node* node = &regions->m_head; node; node = node->m_next) {
-                    if (node->m_item == region) {
-                        result = 1.0f;
+                    if (node->m_item == apParam1) {
+                        afReturnValue = 1.0f;
                         break;
                     }
                 }
@@ -3535,7 +3535,7 @@ bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& params, TESForm* region, vo
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player is%s in region.", result == 0.0f ? " not" : "");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player is%s in region.", afReturnValue == 0.0f ? " not" : "");
     return true;
 }
 }   // namespace ns_Script_IsPlayerInRegionConditionFunction
@@ -3585,15 +3585,15 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: LastCrippledCondition, condition function)
-bool Cmd_LastCrippledCondition_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_LastCrippledCondition_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0;
-    Actor* actor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
-    ActorValueInfo* actorValue = (ActorValueInfo*)param1;
+    afReturnValue = 0;
+    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    ActorValueInfo* actorValue = (ActorValueInfo*)apParam1;
     if (actorValue && actor && actor->m_currentProcess && actor->m_currentProcess->GetLastCrippledValue() == actorValue)
-        result = 1.0f;
+        afReturnValue = 1.0f;
     if (Script_m_bSystemOutput && actorValue) {
-        if (result != 0.0f) {
+        if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine(" %s is last crippled actor value ", actorValue->GetFormEditorID());
         } else {
@@ -3646,17 +3646,17 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 // src: string in the executable (console command table: GetSceneActionPercent, condition function)
-bool Cmd_GetSceneActionPercent_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_GetSceneActionPercent_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    const uint32_t actionID = (uint32_t)(uintptr_t)param2;
-    TESForm* form = TESForm_GetFormByNumericID((uint32_t)(uintptr_t)param1);
+    const uint32_t actionID = (uint32_t)(uintptr_t)apParam2;
+    TESForm* form = TESForm_GetFormByNumericID((uint32_t)(uintptr_t)apParam1);
     BGSScene* scene = (form && form->m_formType == 0x7e) ? (BGSScene*)form : 0;
-    result = 0;
+    afReturnValue = 0;
     if (scene) {
-        result = scene->GetSceneActionPercent(actionID);
-        if (Script_m_bSystemOutput && result != 0.0f) {
+        afReturnValue = scene->GetSceneActionPercent(actionID);
+        if (Script_m_bSystemOutput && afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("Action %08x in scene %s is %0.f done .", actionID, scene->GetFormEditorID(), result);
+            log->PrintLine("Action %08x in scene %s is %0.f done .", actionID, scene->GetFormEditorID(), afReturnValue);
         }
     }
     return true;
@@ -3686,13 +3686,13 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasSharedPowerGrid, condition function)
-bool Cmd_HasSharedPowerGrid_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasSharedPowerGrid_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     const float one = 1.0f;
-    if (params.m_actionRef && param1)
-        result = params.m_actionRef->Workshop_HaveSharedPowerGrid((TESObjectREFR*)param1) ? one : 0.0f;
+    if (arData.m_actionRef && apParam1)
+        afReturnValue = arData.m_actionRef->Workshop_HaveSharedPowerGrid((TESObjectREFR*)apParam1) ? one : 0.0f;
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The references %s on the same Power Grid.", result == one ? "ARE" : "ARE NOT");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The references %s on the same Power Grid.", afReturnValue == one ? "ARE" : "ARE NOT");
     return true;
 }
 }   // namespace ns_Script_HasSharedPowerGridConditionFunction
@@ -3750,13 +3750,13 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: HasKey, condition function)
-bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* apParam1, void* param2, float& afReturnValue)
 {
-    result = 0;
+    afReturnValue = 0;
     if (!params.m_actionRef)
         return true;
     Actor* actor = params.m_actionRef->AsActor();
-    TESObjectREFR* ref = (TESObjectREFR*)param1;
+    TESObjectREFR* ref = (TESObjectREFR*)apParam1;
     if (actor && ref) {
         const uint8_t type = ref->m_baseObject->m_formType;
         if (type == 0x1f || type == 0x20 || type == 0x37) {
@@ -3764,12 +3764,12 @@ bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* param1, void* param2, f
             if (lock) {
                 int32_t count = 0;
                 if (lock->m_key && actor->HasObjects(lock->m_key, 0, 1, 0, &count))
-                    result = 1.0f;
+                    afReturnValue = 1.0f;
             }
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("HasKey: %s", result == 0 ? "false" : "true");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("HasKey: %s", afReturnValue == 0 ? "false" : "true");
     return true;
 }
 }   // namespace ns_Script_HasKeyConditionFunction
@@ -3846,9 +3846,9 @@ public:
     float* value;
 };
 
-int Functor::TESConditionFunctions_lambda_9c3f4dc8_operator_call(Item* item)
+int Functor::TESConditionFunctions_lambda_9c3f4dc8_operator_call(Item* apForm)
 {
-    if (item->type == 4 && TESObjectREFR_WornHasKeyword(*owner))
+    if (apForm->type == 4 && TESObjectREFR_WornHasKeyword(*owner))
         *value = 1.0f;
     if (*value == real_3f800000)
         return 0;
@@ -3894,12 +3894,12 @@ struct Cond
     int TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* ref);
 };
 
-int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* ref)
+int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
 {
-    if (!BGSInventoryItem_IsEquipped_uint(ref, 0))
+    if (!BGSInventoryItem_IsEquipped_uint(arItem, 0))
         return 1;
     Values* v = values;
-    Actor* actor = ref->actor;
+    Actor* actor = arItem->actor;
     if (actor->type == 0x1d)
     {
         if (actor->sub.Check(*v->id))
@@ -4195,12 +4195,12 @@ private:
 
 // src: PC_PDB_2019 0x1404dca80
 template <>
-void BGSListForm::ForEachInList(const WornKeywordVisitor& visit)
+void BGSListForm::ForEachInList(const WornKeywordVisitor& arFunc)
 {
     TESForm* const* current = ArrayOfForms.begin();
     TESForm* const* last = ArrayOfForms.end();
     for (; current != last; ++current) {
-        if (!visit(*current))
+        if (!arFunc(*current))
             break;
     }
 }

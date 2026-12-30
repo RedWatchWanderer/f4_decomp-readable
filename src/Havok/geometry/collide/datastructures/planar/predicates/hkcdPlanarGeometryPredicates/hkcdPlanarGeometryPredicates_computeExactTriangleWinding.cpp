@@ -65,26 +65,26 @@ hkcdPlanarGeometryPredicates::Winding __cdecl hkcdPlanarGeometryPredicates::comp
     const Plane& supportPlane,
     int axisX, int axisY, int axisZ)
 {
-    hkSimdInt<256> ax, ay, ad;
-    hkSimdInt<256> bx, by, bd;
-    hkSimdInt<256> cx, cy, cd;
+    hkSimdInt<256> dAX, dAY, ad;
+    hkSimdInt<256> dBX, dBY, dB;
+    hkSimdInt<256> dCX, dCY, dC;
     {
         hkSimdInt<256>* detPtrs[3] = { 0 };
-        detPtrs[axisX] = &ax;
-        detPtrs[axisY] = &ay;
+        detPtrs[axisX] = &dAX;
+        detPtrs[axisY] = &dAY;
         computeIntersectionDeterminants(planesA, detPtrs[0], detPtrs[1], detPtrs[2], &ad);
 
-        detPtrs[axisX] = &bx;
-        detPtrs[axisY] = &by;
-        computeIntersectionDeterminants(planesB, detPtrs[0], detPtrs[1], detPtrs[2], &bd);
+        detPtrs[axisX] = &dBX;
+        detPtrs[axisY] = &dBY;
+        computeIntersectionDeterminants(planesB, detPtrs[0], detPtrs[1], detPtrs[2], &dB);
 
-        detPtrs[axisX] = &cx;
-        detPtrs[axisY] = &cy;
-        computeIntersectionDeterminants(planesC, detPtrs[0], detPtrs[1], detPtrs[2], &cd);
+        detPtrs[axisX] = &dCX;
+        detPtrs[axisY] = &dCY;
+        computeIntersectionDeterminants(planesC, detPtrs[0], detPtrs[1], detPtrs[2], &dC);
     }
 
-    const int lhsSign = hkSimdInt<256>::compareFractions(ax, ad, bx, bd) * hkSimdInt<256>::compareFractions(by, bd, cy, cd);
-    const int rhsSign = hkSimdInt<256>::compareFractions(ay, ad, by, bd) * hkSimdInt<256>::compareFractions(bx, bd, cx, cd);
+    const int lhsSign = hkSimdInt<256>::compareFractions(dAX, ad, dBX, dB) * hkSimdInt<256>::compareFractions(dBY, dB, dCY, dC);
+    const int rhsSign = hkSimdInt<256>::compareFractions(dAY, ad, dBY, dB) * hkSimdInt<256>::compareFractions(dBX, dB, dCX, dC);
 
     int negateWinding = 0;
     {
@@ -109,27 +109,27 @@ hkcdPlanarGeometryPredicates::Winding __cdecl hkcdPlanarGeometryPredicates::comp
     }
 
     {
-        hkSimdInt<512> abX;
-        abX.setMul(bd, ax);
-        abX.subMul(ad, bx);
-        abX.setAbs(abX);
+        hkSimdInt<512> topL;
+        topL.setMul(dB, dAX);
+        topL.subMul(ad, dBX);
+        topL.setAbs(topL);
 
-        hkSimdInt<512> abY;
-        abY.setMul(bd, ay);
-        abY.subMul(ad, by);
-        abY.setAbs(abY);
+        hkSimdInt<512> botL;
+        botL.setMul(dB, dAY);
+        botL.subMul(ad, dBY);
+        botL.setAbs(botL);
 
         hkSimdInt<512> bcX;
-        bcX.setMul(cd, bx);
-        bcX.subMul(bd, cx);
+        bcX.setMul(dC, dBX);
+        bcX.subMul(dB, dCX);
         bcX.setAbs(bcX);
 
         hkSimdInt<512> bcY;
-        bcY.setMul(cd, by);
-        bcY.subMul(bd, cy);
+        bcY.setMul(dC, dBY);
+        bcY.subMul(dB, dCY);
         bcY.setAbs(bcY);
 
-        const Winding w = static_cast<Winding>(hkSimdInt<512>::compareFractions(abX, abY, bcX, bcY));
+        const Winding w = static_cast<Winding>(hkSimdInt<512>::compareFractions(topL, botL, bcX, bcY));
         return negateWinding ? static_cast<Winding>(-w) : w;
     }
 }

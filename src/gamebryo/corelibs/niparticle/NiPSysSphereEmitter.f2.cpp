@@ -13,12 +13,12 @@ struct Obj {
     float value78;
 };
 
-extern "C" bool NiPSysSphereEmitter_IsEqual(Obj* self, Obj* other)
+extern "C" bool NiPSysSphereEmitter_IsEqual(Obj* self, Obj* pkObject)
 {
-    if (!NiPSysVolumeEmitter_IsEqual(self, other)) {
+    if (!NiPSysVolumeEmitter_IsEqual(self, pkObject)) {
         return false;
     }
-    if (self->value78 != other->value78) {
+    if (self->value78 != pkObject->value78) {
         return false;
     }
     return true;
@@ -126,8 +126,8 @@ inline void sinCos(float angle, float &sine, float &cosine) {
     cosine = s_fCosTableA[index];
 }
 
-void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSphereEmitter &emitter, const NiTransform &transform, NiPoint3 &position,
-                   NiPoint3 &velocity) {
+void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSphereEmitter &emitter, const NiTransform &kEmitterToPSys, NiPoint3 &kPosition,
+                   NiPoint3 &kVelocity) {
     const float radius = BSRandom_Float0To1() * emitter.radius;
     const float azimuthSample = BSRandom_Float0To1();
     const float azimuth = NI_TWO_PI_NiPSysSphereEmitter * azimuthSample;
@@ -137,11 +137,11 @@ void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSph
     sinCos(azimuth, azimuthSin, azimuthCos);
     float polarSin, polarCos;
     sinCos(polar, polarSin, polarCos);
-    position.x = radius * polarSin * azimuthCos;
-    position.y = radius * polarSin * azimuthSin;
-    position.z = polarCos * radius;
-    position = transform.apply(position);
-    velocity = transform.rotation.rotate(velocity);
+    kPosition.x = radius * polarSin * azimuthCos;
+    kPosition.y = radius * polarSin * azimuthSin;
+    kPosition.z = polarCos * radius;
+    kPosition = kEmitterToPSys.apply(kPosition);
+    kVelocity = kEmitterToPSys.rotation.rotate(kVelocity);
 }
 
 // @f4 0x142af3d50

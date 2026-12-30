@@ -55,33 +55,33 @@ void splitInto2(const Aabb &centerSpace, Aabb *leafVolumes, int *&idxArray, int 
     extent[0] = centerSpace.m_max[0] - centerSpace.m_min[0];
     extent[1] = centerSpace.m_max[1] - centerSpace.m_min[1];
     extent[2] = centerSpace.m_max[2] - centerSpace.m_min[2];
-    int axis = extent[0] < extent[1];
-    if (extent[axis] < extent[2])
-        axis = 2;
-    unsigned split = center[axis];
-    int partition;
-    if (extent[axis] > 1) {
+    int majorAxis = extent[0] < extent[1];
+    if (extent[majorAxis] < extent[2])
+        majorAxis = 2;
+    unsigned split = center[majorAxis];
+    int c;
+    if (extent[majorAxis] > 1) {
         int right = leafStartIdx + numLeaves - 1;
-        int left = leafStartIdx;
+        int l = leafStartIdx;
         do {
             unsigned leftCenter[3], rightCenter[3];
-            scanSide<1>(left, leafVolumes, idxArray, leftCSpace, leftCenter, axis, split);
-            scanSide<-1>(right, leafVolumes, idxArray, rightCSpace, rightCenter, axis, split);
-            if (left >= right)
+            scanSide<1>(l, leafVolumes, idxArray, leftCSpace, leftCenter, majorAxis, split);
+            scanSide<-1>(right, leafVolumes, idxArray, rightCSpace, rightCenter, majorAxis, split);
+            if (l >= right)
                 break;
-            hkMath::swap(idxArray[left], idxArray[right]);
+            hkMath::swap(idxArray[l], idxArray[right]);
             addPoint(leftCSpace, rightCenter);
             addPoint(rightCSpace, leftCenter);
-            ++left;
+            ++l;
             --right;
-        } while (left <= right);
-        partition = left;
+        } while (l <= right);
+        c = l;
     } else {
-        partition = leafStartIdx + (numLeaves >> 1);
+        c = leafStartIdx + (numLeaves >> 1);
         copyBounds(leftCSpace, centerSpace);
         copyBounds(rightCSpace, centerSpace);
     }
-    numChildrenLeft = partition - leafStartIdx;
+    numChildrenLeft = c - leafStartIdx;
     numChildrenRight = numLeaves - numChildrenLeft;
 }
 

@@ -18,10 +18,10 @@ namespace ns_finishLoadedObjecthkbHandIkDriverInfoHand {
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
 
-void finishLoadedObjecthkbHandIkDriverInfoHand(void* obj)
+void finishLoadedObjecthkbHandIkDriverInfoHand(void* p)
 {
-    if (obj != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)obj + 0x58);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)p + 0x58);
 }
 }   // namespace ns_finishLoadedObjecthkbHandIkDriverInfoHand
 
@@ -37,9 +37,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkbHandIkDriverInfoHand(Object* apArg1)
+void cleanupLoadedObjecthkbHandIkDriverInfoHand(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m58);
+    hkStringPtr_dtor(&p->m58);
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkDriverInfoHand
 
@@ -64,9 +64,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbHandIkDriverInfo(Object* apArg1)
+void cleanupLoadedObjecthkbHandIkDriverInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkDriverInfo
 
@@ -93,11 +93,11 @@ struct Hand {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand(Hand* table, int count)
+void hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand(Hand* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkStringPtr_dtor(&table->entries[index]);
+        hkStringPtr_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand
@@ -185,13 +185,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbHandIkDriverInfo_Hand_operator_delete(int64_t argument1)
+void hkbHandIkDriverInfo_Hand_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x60));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x60));
   }
   return;
 }

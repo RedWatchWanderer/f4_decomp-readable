@@ -72,10 +72,10 @@ namespace ns_Explosion_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Explosion_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Explosion_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Explosion_lambda_3917b636_operator_call
@@ -87,10 +87,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Explosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Explosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -149,10 +149,10 @@ struct Callback {
     uint32_t Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
+uint32_t Callback::Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
+    if (apSetting) {
+        *result &= checker->Unk04(apSetting);
     }
     return 1;
 }
@@ -183,7 +183,7 @@ extern uint8_t bExplosionFactoriesInitialized;
 extern uint64_t pExplosionFactoriesA;
 extern uint64_t pExplosionFactoriesA_1;
 
-uint64_t IExplosionFactory_GetFactory(uint8_t index)
+uint64_t IExplosionFactory_GetFactory(uint8_t aucType)
 {
     if (bExplosionFactoriesInitialized == 0)
     {
@@ -191,8 +191,8 @@ uint64_t IExplosionFactory_GetFactory(uint8_t index)
         pExplosionFactoriesA = 0;
         pExplosionFactoriesA_1 = 0;
     }
-    if (index < 2)
-        return (&pExplosionFactoriesA)[index];
+    if (aucType < 2)
+        return (&pExplosionFactoriesA)[aucType];
     return 0;
 }
 }   // namespace ns_IExplosionFactory_GetFactory
@@ -203,7 +203,7 @@ extern uint8_t bExplosionFactoriesInitialized;
 extern uint64_t pExplosionFactoriesA;
 extern uint64_t pExplosionFactoriesA_1;
 
-void IExplosionFactory_RegisterFactory(uint8_t index, uint64_t value)
+void IExplosionFactory_RegisterFactory(uint8_t aucType, uint64_t apFactory)
 {
     if (bExplosionFactoriesInitialized == 0)
     {
@@ -212,10 +212,10 @@ void IExplosionFactory_RegisterFactory(uint8_t index, uint64_t value)
         pExplosionFactoriesA_1 = 0;
     }
 
-    if (index < 2)
+    if (aucType < 2)
     {
         uint64_t* slots = &pExplosionFactoriesA;
-        slots[index] = value;
+        slots[aucType] = apFactory;
     }
 }
 }   // namespace ns_IExplosionFactory_RegisterFactory
@@ -225,15 +225,15 @@ namespace ns_IExplosionFactory_UnregisterFactory {
 extern bool bExplosionFactoriesInitialized;
 extern void* pExplosionFactoriesA[2];
 
-void IExplosionFactory_UnregisterFactory(uint8_t index)
+void IExplosionFactory_UnregisterFactory(uint8_t aucType)
 {
     if (!bExplosionFactoriesInitialized)
     {
         bExplosionFactoriesInitialized = true;
         memset(pExplosionFactoriesA, 0, sizeof(pExplosionFactoriesA));
     }
-    if (index < 2)
-        pExplosionFactoriesA[index] = 0;
+    if (aucType < 2)
+        pExplosionFactoriesA[aucType] = 0;
 }
 }   // namespace ns_IExplosionFactory_UnregisterFactory
 
@@ -305,11 +305,11 @@ struct Manager
 	HandleValueMap values;   // 28
 };
 
-void Manager::Explosion_Manager_AddTransientRef(TESObjectREFR* a_source, float a_value)
+void Manager::Explosion_Manager_AddTransientRef(TESObjectREFR* arRef, float afDelay)
 {
 	SpinLockGuard guard(&lock);
 	ObjectRefHandle handle;
-	values.BSTArray_Add_Manager(*a_source->TESObjectREFR_GetHandle(&handle), a_value);
+	values.BSTArray_Add_Manager(*arRef->TESObjectREFR_GetHandle(&handle), afDelay);
 }
 }   // namespace ns_Explosion_Manager_AddTransientRef
 
@@ -341,15 +341,15 @@ void BSTArray_SetSize_Explosion(Record** array, uint32_t count);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, Record* record);
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* destination, uint32_t size, uint32_t count);
 
-void Manager::LoadGame(BGSLoadGameBuffer* stream)
+void Manager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_Explosion(&records, count);
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
-        BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, record);
-        BGSLoadGameBuffer_LoadDataEndian(stream, &record->second, 4, 4);
+        BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, record);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->second, 4, 4);
     }
 }
 }   // namespace ns_Explosion_Manager_LoadGame
@@ -1647,13 +1647,13 @@ extern "C" void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocat
 // src: PC_PDB_2019 0x140fad0d0
 void* Explosion::GetOwnerActor()
 {
-    Object2* tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m590, &tmp);
+    Object2* spowner = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m590, &spowner);
     Object2* value6;
-    if (tmp != 0)
+    if (spowner != 0)
     {
-        Object3* sub = (Object3*)&tmp->m20;
-        value6 = (tmp->m1a == 0x41 ? tmp : 0);
+        Object3* sub = (Object3*)&spowner->m20;
+        value6 = (spowner->m1a == 0x41 ? spowner : 0);
         long result2 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
@@ -1698,16 +1698,16 @@ struct Explosion
 
 void AIProcess_KnockExplosion(unsigned __int64, Actor*, void*, float);
 
-void Explosion::PushActor(Actor* apArg1, float afArg2)
+void Explosion::PushActor(Actor* apTargetActor, float afExplosionPower)
 {
-	if (apArg1)
+	if (apTargetActor)
 	{
-	unsigned __int64 u3002 = apArg1->pCurrentProcess;
+	unsigned __int64 u3002 = apTargetActor->pCurrentProcess;
 	if (u3002)
 	{
-	if (afArg2 > 0.15f)
+	if (afExplosionPower > 0.15f)
 	{
-	AIProcess_KnockExplosion(u3002, apArg1, &data_Location, 0.0f);
+	AIProcess_KnockExplosion(u3002, apTargetActor, &data_Location, 0.0f);
 	return;
 	}
 	}
@@ -2179,10 +2179,10 @@ uint64_t BSSoundHandle_GetDuration(TrackedItem* const* item);
 // When every item is valid, marks the tracker ready and sets the delay from the longest item time (in ms).
 void Explosion::UpdateAudioLifetime()
 {
-    bool allValid = true;
-    ValidityVisitor visitor = { &allValid };
+    bool bready = true;
+    ValidityVisitor visitor = { &bready };
     BSTArray_ForEach_lambda_6b8bcab9(&SoundHandleA, &visitor);
-    if (allValid)
+    if (bready)
     {
         uiFlags |= 0x200;
         uint64_t longest = 0;
@@ -3065,33 +3065,33 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        children->GetChild(i, &triangleVertices);
+        ChildShape* child = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(child, &triangleVertices, &bounds.lower, &bounds.upper);
+        child->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, shape->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, shape, triangleShapeInfo.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion
@@ -3262,45 +3262,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*shape); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        queryChildToTarget.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
         __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(instance.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Explosion
@@ -3311,12 +3311,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_Explosion(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_Explosion(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_Explosion(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_Explosion(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_Explosion(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Explosion
 
@@ -3753,16 +3753,16 @@ void hknpCastShapeFuncs_castShapeConvex_Explosion(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
+    hkTransformf curBToA = queryToTarget;
     hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
     int numTargetVerts = targetShape->m_numVertices;
@@ -3805,18 +3805,18 @@ void hknpCastShapeFuncs_castShapeConvex_Explosion(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
                 targetVerts, numTargetVerts,
                 queryVerts, numQueryVerts,
-                input, &cache, output);
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
+            dist.setSub(result.m_distance, combinedRadius);
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
+            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
 
@@ -3828,7 +3828,7 @@ void hknpCastShapeFuncs_castShapeConvex_Explosion(
             hknpCollisionResult hit;
             fillCollisionResult(
                 hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -3849,7 +3849,7 @@ void hknpCastShapeFuncs_castShapeConvex_Explosion(
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
         frac = nextFrac;
         ++iter;
     } while (iter < 0x100);
@@ -3861,7 +3861,7 @@ void hknpCastShapeFuncs_castShapeConvex_Explosion(
         hknpCollisionResult hit;
         fillCollisionResult(
             hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }
@@ -3873,10 +3873,10 @@ namespace ns_Explosion_lambda_78e2b824_operator_call {
 void BSSoundHandle_Stop(void*);
 uint8_t BSSoundHandle_IsValid(void*);
 
-uint32_t Explosion_lambda_78e2b824_operator_call(void*, void* object)
+uint32_t Explosion_lambda_78e2b824_operator_call(void*, void* arHandle)
 {
-    if (BSSoundHandle_IsValid(object) != 0) {
-        BSSoundHandle_Stop(object);
+    if (BSSoundHandle_IsValid(arHandle) != 0) {
+        BSSoundHandle_Stop(arHandle);
     }
     return 1;
 }
@@ -3887,10 +3887,10 @@ namespace ns_Explosion_lambda_78e2b824_helper_func_cdecl {
 void BSSoundHandle_Stop(void*);
 uint8_t BSSoundHandle_IsValid(void*);
 
-uint32_t Explosion_lambda_78e2b824_helper_func_cdecl(void* object)
+uint32_t Explosion_lambda_78e2b824_helper_func_cdecl(void* arHandle)
 {
-    if (BSSoundHandle_IsValid(object) != 0) {
-        BSSoundHandle_Stop(object);
+    if (BSSoundHandle_IsValid(arHandle) != 0) {
+        BSSoundHandle_Stop(arHandle);
     }
     return 1;
 }
@@ -3907,9 +3907,9 @@ struct Closure
     bool Explosion_lambda_6b8bcab9_operator_call(void* o);
 };
 
-bool Closure::Explosion_lambda_6b8bcab9_operator_call(void* o)
+bool Closure::Explosion_lambda_6b8bcab9_operator_call(void* arHandle)
 {
-    if (BSSoundHandle_IsValid(o) && !BSSoundHandle_IsPlaying(o))
+    if (BSSoundHandle_IsValid(arHandle) && !BSSoundHandle_IsPlaying(arHandle))
         *flag = 0;
     return *flag != 0;
 }
@@ -3919,12 +3919,12 @@ bool Closure::Explosion_lambda_6b8bcab9_operator_call(void* o)
 namespace ns_Explosion_lambda_6e39fe28_operator_call {
 extern "C" uint64_t BSSoundHandle_GetDuration(void* self);
 
-extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* arg)
+extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* arHandle)
 {
-    uint64_t v = BSSoundHandle_GetDuration(arg);
+    uint64_t v = BSSoundHandle_GetDuration(arHandle);
     uint64_t* p = static_cast<uint64_t*>(*self);
     if (v > *p) {
-        uint64_t duration = BSSoundHandle_GetDuration(arg);
+        uint64_t duration = BSSoundHandle_GetDuration(arHandle);
         *static_cast<uint64_t*>(*self) = duration;
     }
     return 1;
@@ -3940,11 +3940,11 @@ struct ExplodedLimb
 };
 
 // Sort comparison of the limbs hit by an explosion: smallest value first.
-int LimbSortFunction(const ExplodedLimb& left, const ExplodedLimb& right)
+int LimbSortFunction(const ExplodedLimb& arLimb1, const ExplodedLimb& arLimb2)
 {
-    if (left.sortValue > right.sortValue)
+    if (arLimb1.sortValue > arLimb2.sortValue)
         return 1;
-    return right.sortValue > left.sortValue ? -1 : 0;
+    return arLimb2.sortValue > arLimb1.sortValue ? -1 : 0;
 }
 }   // namespace ns_LimbSortFunction
 
@@ -3959,9 +3959,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Explosion_lambda_392ac1f4_operator_call(HandleOwner* owner, void** handle)
+bool Explosion_lambda_392ac1f4_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -3975,10 +3975,10 @@ namespace ns_Explosion_lambda_36d8fdf2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Explosion_lambda_36d8fdf2_operator_call(unsigned int* apValue, void** appObject)
+bool Explosion_lambda_36d8fdf2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Explosion_lambda_36d8fdf2_operator_call
@@ -3988,10 +3988,10 @@ namespace ns_Explosion_lambda_e42b8485_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Explosion_lambda_e42b8485_operator_call(unsigned int* apValue, void** appObject)
+bool Explosion_lambda_e42b8485_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Explosion_lambda_e42b8485_operator_call
@@ -4009,10 +4009,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Explosion_lambda_072d4706_operator_call(void* context, Entry** item)
+bool Explosion_lambda_072d4706_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -4030,10 +4030,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Explosion_lambda_072d4706_helper_func_cdecl(ManagedObject* const& object)
+bool Explosion_lambda_072d4706_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -4049,9 +4049,9 @@ namespace ns_Explosion_lambda_1d098455_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Explosion_lambda_1d098455_operator_call(void*, void** handle)
+bool Explosion_lambda_1d098455_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Explosion_lambda_1d098455_operator_call
@@ -4079,10 +4079,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Explosion_lambda_adc9ff7d_operator_call(void* context, Entry** item)
+bool Explosion_lambda_adc9ff7d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -4100,10 +4100,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Explosion_lambda_adc9ff7d_helper_func_cdecl(ManagedObject* const& object)
+bool Explosion_lambda_adc9ff7d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -4126,10 +4126,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Explosion_lambda_17004079_operator_call(TypeMatcher* matcher, Form** slot)
+int Explosion_lambda_17004079_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Explosion_lambda_17004079_operator_call
@@ -4164,9 +4164,9 @@ struct Functor
     }
 };
 
-uint32_t Explosion_lambda_4249ffbd_operator_call(Functor* self, Form** form)
+uint32_t Explosion_lambda_4249ffbd_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Explosion_lambda_4249ffbd_operator_call
 
@@ -4191,10 +4191,10 @@ void BSTBTreePolicy_ClearNode_hknpBodyId(NodeContainer* container, TreeNode** ro
 void BSTObjectArenaScrapAlloc_Deallocate(NodeContainer* container, ListNode* node);
 
 // Clears the tree, optionally releases the pending node list, then resets the count.
-void BSTBTreePolicy_ClearEachImpl_hknpBodyId(NodeContainer* container, void* context, bool releaseNodes)
+void BSTBTreePolicy_ClearEachImpl_hknpBodyId(NodeContainer* container, void* arFunctor, bool abFreeMemory)
 {
-	BSTBTreePolicy_ClearNode_hknpBodyId(container, &container->root, context, releaseNodes);
-	if (releaseNodes)
+	BSTBTreePolicy_ClearNode_hknpBodyId(container, &container->root, arFunctor, abFreeMemory);
+	if (abFreeMemory)
 	{
 		ListNode* node = container->pending;
 		while (node)
@@ -4233,31 +4233,31 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_hknpBodyId(Pool* pool, Node** slot, void* context, bool release) {
-  Node* node = *slot;
+int BSTBTreePolicy_ClearNode_hknpBodyId(Pool* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
+  Node* node = *appNode;
   if (node != nullptr) {
     unsigned int count = node->count_0x68;
     if (count != 0) {
       Node** cursor = node->children_0x20;
       do {
-        BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, context, release);
+        BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, arFunctor, abFreeMemory);
         ++cursor;
       } while (--count != 0);
-      BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, context, release);
+      BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, arFunctor, abFreeMemory);
     }
-    if (release) {
+    if (abFreeMemory) {
       BSTObjectArenaScrapAlloc_Deallocate(pool, node);
       pool->used_bytes_0x0c -= 8;
-      *slot = nullptr;
+      *appNode = nullptr;
       return 0;
     }
     node->children_0x20[0] = pool->free_head_0x18;
     node->count_0x68 = 0;
     pool->free_head_0x18 = node;
-    *slot = nullptr;
+    *appNode = nullptr;
     return 0;
   }
-  *slot = nullptr;
+  *appNode = nullptr;
   return 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId
@@ -4322,13 +4322,13 @@ struct Entry { uint8_t unknown0[8]; void* f8; uint8_t unknown10[8]; };
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 struct ExplodedLimb { void* f0; void* f8; };
 // Finds the first entry at or after start whose key matches, returning its index or -1.
-int Find_Explosion(Arr* arr, ExplodedLimb* key, uint32_t start)
+int Find_Explosion(Arr* arArray, ExplodedLimb* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        Entry* e = (Entry*)((char*)arr->data + (size_t)i * 24);
-        if (e->f8 == key->f8)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        Entry* e = (Entry*)((char*)arArray->data + (size_t)i * 24);
+        if (e->f8 == arValue->f8)
             result = i;
     }
     return result;
@@ -4613,13 +4613,13 @@ struct SmallArray
 };
 
 // Raises the running maximum to the largest item value; always returns 1.
-uint32_t BSTArray_ForEach_lambda_6e39fe28(SmallArray* items, uint64_t** maximum)
+uint32_t BSTArray_ForEach_lambda_6e39fe28(SmallArray* items, uint64_t** functor)
 {
     for (Item& item : *items)
     {
-        if (item.BSSoundHandle_GetDuration() > **maximum)
+        if (item.BSSoundHandle_GetDuration() > **functor)
         {
-            **maximum = item.BSSoundHandle_GetDuration();
+            **functor = item.BSSoundHandle_GetDuration();
         }
     }
     return 1;
@@ -4718,93 +4718,93 @@ void BSTBTreePolicy_MoveToNode_hknpBodyId(BTreeNode* dst, uint32_t dstIdx, BTree
 }
 
 // src: PC_PDB_2019 0x140fb42c0
-bool BTree::InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAccum,
-                                  const hknpBodyId& key, const hknpBodyId& val,
-                                  PrevValDetect& prevVal, bool failIfPresent) {
-    uint32_t count = node->count;
+bool BTree::InsertEntry(BTreeNode* apNode, uint32_t& aruiHeightModified, EntryAccum& arAccum,
+                                  const hknpBodyId& arKey, const hknpBodyId& arValue,
+                                  PrevValDetect& arPreviousValue, bool abRequireUnique) {
+    uint32_t count = apNode->count;
     uint32_t lo = 0;
     uint32_t hi = count;
     if (count != 0) {
-        uint32_t k = key.m_value;
+        uint32_t k = arKey.m_value;
         do {
             uint32_t mid = (lo + hi) >> 1;
-            if (k <= node->entries[mid].m_value) {
+            if (k <= apNode->entries[mid].m_value) {
                 hi = mid;
             } else {
                 lo = mid + 1;
             }
         } while (lo < hi);
-        if (hi < count && node->entries[hi].m_value == k) {
-            if (!failIfPresent) {
-                prevVal.notFound = 0;
+        if (hi < count && apNode->entries[hi].m_value == k) {
+            if (!abRequireUnique) {
+                arPreviousValue.notFound = 0;
                 return true;
             }
-            prevVal.notFound = 0;
+            arPreviousValue.notFound = 0;
             return false;
         }
     }
 
-    EntryAccum childAccum;
-    childAccum.rightChild = 0;
-    BTreeNode* child = node->children[hi];
+    EntryAccum accum;
+    accum.rightChild = 0;
+    BTreeNode* child = apNode->children[hi];
     if (child) {
-        bool ret = InsertEntry(child, splitFlag, childAccum, key, val, prevVal, failIfPresent);
-        if (splitFlag == 0) {
+        bool ret = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+        if (aruiHeightModified == 0) {
             return ret;
         }
     } else {
-        childAccum.entry.m_value = key.m_value;
-        splitFlag = 1;
+        accum.entry.m_value = arKey.m_value;
+        aruiHeightModified = 1;
     }
 
     if (count < 8) {
-        BSTBTreePolicy_ShiftRight_hknpBodyId(node, hi, count);
-        new (&node->entries[hi]) hknpBodyId(childAccum.entry);
-        node->children[hi + 1] = childAccum.rightChild;
-        node->count = count + 1;
-        splitFlag = 0;
+        BSTBTreePolicy_ShiftRight_hknpBodyId(apNode, hi, count);
+        new (&apNode->entries[hi]) hknpBodyId(accum.entry);
+        apNode->children[hi + 1] = accum.rightChild;
+        apNode->count = count + 1;
+        aruiHeightModified = 0;
         return true;
     }
 
     BTreeNode* newNode = BSTBTreePolicy_NewNode_hknpBodyId(this);
     if (hi < 4) {
-        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&outAccum, node, 3);
+        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&arAccum, apNode, 3);
         uint32_t moveCount = 3 - hi;
         if (moveCount != 0) {
-            hknpBodyId* ep = &node->entries[hi];
+            hknpBodyId* ep = &apNode->entries[hi];
             memmove_s(ep + 1, moveCount * sizeof(hknpBodyId),
                       ep, moveCount * sizeof(hknpBodyId));
-            memmove_s((node->children + 2) + hi, moveCount * sizeof(BTreeNode*),
-                      (node->children + 1) + hi, moveCount * sizeof(BTreeNode*));
+            memmove_s((apNode->children + 2) + hi, moveCount * sizeof(BTreeNode*),
+                      (apNode->children + 1) + hi, moveCount * sizeof(BTreeNode*));
         }
-        new (&node->entries[hi]) hknpBodyId(childAccum.entry);
-        node->children[hi + 1] = childAccum.rightChild;
+        new (&apNode->entries[hi]) hknpBodyId(accum.entry);
+        apNode->children[hi + 1] = accum.rightChild;
         memcpy_s(&newNode->entries[0], 4 * sizeof(hknpBodyId),
-                 &node->entries[4], 4 * sizeof(hknpBodyId));
+                 &apNode->entries[4], 4 * sizeof(hknpBodyId));
         memcpy_s(&newNode->children[1], 4 * sizeof(BTreeNode*),
-                 &node->children[5], 4 * sizeof(BTreeNode*));
+                 &apNode->children[5], 4 * sizeof(BTreeNode*));
     } else {
         uint32_t rIdx = hi - 4;
         uint32_t copyStart = 0;
         if (rIdx != 0) {
-            BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&outAccum, node, 4);
+            BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&arAccum, apNode, 4);
             uint32_t insIdx = rIdx - 1;
-            BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, 0, node, 5, insIdx);
-            new (&newNode->entries[insIdx]) hknpBodyId(childAccum.entry);
-            newNode->children[insIdx + 1] = childAccum.rightChild;
+            BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, 0, apNode, 5, insIdx);
+            new (&newNode->entries[insIdx]) hknpBodyId(accum.entry);
+            newNode->children[insIdx + 1] = accum.rightChild;
             copyStart = rIdx;
         } else {
-            outAccum.entry = childAccum.entry;
-            outAccum.rightChild = childAccum.rightChild;
+            arAccum.entry = accum.entry;
+            arAccum.rightChild = accum.rightChild;
         }
         if (copyStart < 4) {
-            BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, copyStart, node, copyStart + 4, 4 - copyStart);
+            BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, copyStart, apNode, copyStart + 4, 4 - copyStart);
         }
     }
-    node->count = 4;
+    apNode->count = 4;
     newNode->count = 4;
-    newNode->children[0] = outAccum.rightChild;
-    outAccum.rightChild = newNode;
+    newNode->children[0] = arAccum.rightChild;
+    arAccum.rightChild = newNode;
     return true;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect
@@ -4906,23 +4906,23 @@ private:
 // src: PC_PDB_2019 0x140fb45a0
 template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Flags>
 template <class Functor>
-bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& root, const Key& key, const Value& value, Functor& functor, bool replace)
+bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& arpNode, const Key& arKey, const Value& arValue, Functor& arPreviousValue, bool abRequireUnique)
 {
     EntryAccum accum;
-    unsigned int promoted = 0;
-    Node* oldRoot = root;
-    PreviousValueInvokedDetect<Functor> detect(functor);
-    bool result = InsertEntry(oldRoot, promoted, accum, key, value, detect, replace);
-    if (promoted)
+    unsigned int uiheightModified = 0;
+    Node* oldRoot = arpNode;
+    PreviousValueInvokedDetect<Functor> pvhid(arPreviousValue);
+    bool result = InsertEntry(oldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    if (uiheightModified)
     {
         Node* newRoot = NewNode();
         newRoot->count = 1;
         newRoot->children[0] = oldRoot;
         new (&newRoot->entries[0]) Entry(accum.entry);
         newRoot->children[1] = accum.right;
-        root = newRoot;
+        arpNode = newRoot;
     }
-    size += detect.added;
+    size += pvhid.added;
     return result;
 }
 
@@ -4956,8 +4956,8 @@ struct SlotPool {
 // Acquires the pool slot from the free list or a fresh allocation,
 // then forwards the arguments to the per-type handler.
 // src: reasoned name
-void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
-                             unsigned long long a3, unsigned long long a4, bool a5) {
+void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
+                             unsigned long long arValue, unsigned long long arPreviousValue, bool abRequireUnique) {
     if (pool->slot == 0) {
         PoolNode *node = pool->free_list;
         if (node != 0) {
@@ -4970,19 +4970,19 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
         pool->slot = node;
         node->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet(pool, (void *)&pool->slot, a2, a3, a4, a5);
+    BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet(pool, (void *)&pool->slot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId
 
 // @f4 0x140fb4720
 namespace ns_IsInArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5_ArrayEqualFunctor {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -4993,12 +4993,12 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
 // @f4 0x140fb4780
 namespace ns_IsInArray_Explosion {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -5109,11 +5109,11 @@ typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
 extern int32_t FindFirstGreaterEqualSorted_Explosion(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
 extern void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_Explosion(SortedArray* entries, const ArrayEntry& entry, EntryCompare compare)
+int32_t SortedInsert_Explosion(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_Explosion(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_Explosion(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_Explosion
@@ -5143,24 +5143,24 @@ struct NiAVObject {
 int Explosion_lambda_306420c5_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        NiAVObject* child = node->m_spCollisionObject;
+    if (apAVObject) {
+        NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
-            result = Explosion_lambda_306420c5_operator_call(context, child);
+            result = Explosion_lambda_306420c5_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            NiAVObject* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     NiAVObject* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, visitor);
                 }
             }
         }
@@ -5178,20 +5178,20 @@ struct Cls {
     volatile long refCount;
 };
 
-extern "C" bool TryAtomicUpdate_ActorCause(void** slot, void** src, void** dst)
+extern "C" bool TryAtomicUpdate_ActorCause(void** apTarget, void** apSource, void** apWitness)
 {
-    Cls* rdi = static_cast<Cls*>(*src);
+    Cls* rdi = static_cast<Cls*>(*apSource);
     if (rdi != nullptr) {
         _InterlockedIncrement(&rdi->refCount);
     }
-    Cls* rbx = static_cast<Cls*>(*slot);
+    Cls* rbx = static_cast<Cls*>(*apTarget);
     if (rbx != nullptr) {
         _InterlockedIncrement(&rbx->refCount);
     }
     bool sil = false;
-    void** r14 = dst;
+    void** r14 = apWitness;
     Cls* rax = static_cast<Cls*>(
-        _InterlockedCompareExchangePointer(slot, rdi, rbx));
+        _InterlockedCompareExchangePointer(apTarget, rdi, rbx));
     Cls* rcx = static_cast<Cls*>(*r14);
     if (rax != rcx) {
         if (rax != nullptr) {
@@ -5272,9 +5272,9 @@ void hknpClosestPointFuncs_compoundVsShape_Explosion(CollisionDetector* detector
                    const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
-                   bool flipped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* queryContext, const CollisionQuery* query, void* queryShapeInfo, void* targetShape,
+                   const QueryFilterData* targetShapeFilterData, void* targetShapeInfo, const hkTransformf* queryToTarget,
+                   bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
     __m128 c0 = queryToTarget->m_rotation.m_quad;
@@ -5300,19 +5300,19 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* 
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
 
     CollisionQuery flippedQuery = *query;
-    flippedQuery.shapeInfo = targetShapeInfo;
-    flippedQuery.filterData.materialId = targetFilterData->materialId;
-    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
-    flippedQuery.filterData.userData = targetFilterData->userData;
+    flippedQuery.shapeInfo = targetShape;
+    flippedQuery.filterData.materialId = targetShapeFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetShapeFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetShapeFilterData->userData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 
-    hknpClosestPointFuncs_compoundVsShape_Explosion(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
-                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+    hknpClosestPointFuncs_compoundVsShape_Explosion(queryContext, &flippedQuery, targetShapeInfo, query->shapeInfo, &query->filterData,
+                  queryShapeInfo, &targetToQuery, !queryAndTargetSwapped, &flippedCollector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Explosion
 
@@ -5900,14 +5900,14 @@ struct CountedPointer
 };
 
 // Assigns a new object: takes a reference to it, stores it and drops the reference to the old one.
-CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_ActorCause(CountedObject* a_object)
+CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_ActorCause(CountedObject* apRhs)
 {
 	CountedObject* old = m_object;
-	if (a_object != old) {
-		if (a_object) {
-			_InterlockedIncrement(&a_object->m_refCount);
+	if (apRhs != old) {
+		if (apRhs) {
+			_InterlockedIncrement(&apRhs->m_refCount);
 		}
-		m_object = a_object;
+		m_object = apRhs;
 		if (old) {
 			ActorCause_DecRefCount(old);
 		}
@@ -5937,12 +5937,12 @@ extern "C" void BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHa
 // Compares a stored handle with the handle of the given object.  src: reasoned
 // name (handle equality test)
 // ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >,Explosion * __ptr64>::operator() in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >)
-bool ArrayEqualFunctor_operator_call_Explosion(void* unused, const uint32_t* value, HandleRefObject** objectPtr)
+bool ArrayEqualFunctor_operator_call_Explosion(void* unused, const uint32_t* value, HandleRefObject** arTwo)
 {
     (void)unused;
 
     uint32_t stored = *value;
-    HandleRefObject* object = *objectPtr;
+    HandleRefObject* object = *arTwo;
 
     if (object) {
         uint32_t handle;
@@ -6391,10 +6391,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -6403,8 +6403,8 @@ void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void**
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6414,7 +6414,7 @@ void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void**
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_AddHead
 
@@ -6434,11 +6434,11 @@ struct SelectedState
     StateResource* resource;
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(SelectedState* destination, const IndexedState* source, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(SelectedState* destination, const IndexedState* apNode, uint32_t auiIndex)
 {
     memcpy_s(&destination->value, sizeof(destination->value),
-             &source->values[index], sizeof(source->values[index]));
-    destination->resource = source->resources[index + 1];
+             &apNode->values[auiIndex], sizeof(apNode->values[auiIndex]));
+    destination->resource = apNode->resources[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId
 
@@ -6452,10 +6452,10 @@ struct Explosion_ExplodedLimbArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Explosion_ExplodedLimbArray::Clear(bool freeMemory)
+void Explosion_ExplodedLimbArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -6491,10 +6491,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 28
 };
 
-void SmallArray::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -6564,10 +6564,10 @@ class BSTArray : public Allocator, public BSTArrayBase {
 
 // src: PC_PDB_2019 0x140fb5c20
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::ConstructDefaultItems(uint32_t first, uint32_t count)
+void BSTArray<T, Allocator>::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    T* item = static_cast<T*>(this->data) + first;
-    for (uint32_t i = 0; i < count; ++i, ++item)
+    T* item = static_cast<T*>(this->data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++item)
         ::new (item) T;
 }
 
@@ -6584,13 +6584,13 @@ void* Explosion_ctor_SpawnExplosionData(void* object, void* source);
 
 // Factory method (the creator itself is unused): allocates a 0x600-byte, 16-aligned object from the memory manager
 // and constructs it from source.
-void* ConcreteExplosionFactory_Explosion_0_Create(void* creator, void* source)
+void* ConcreteExplosionFactory_Explosion_0_Create(void* creator, void* arData)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x600, 0x10, true);
     if (memory)
-        return Explosion_ctor_SpawnExplosionData(memory, source);
+        return Explosion_ctor_SpawnExplosionData(memory, arData);
     return 0;
 }
 }   // namespace ns_ConcreteExplosionFactory_Explosion_0_Create
@@ -6667,14 +6667,14 @@ __forceinline BSPointerHandle GetHandle(Explosion* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x140fb5cb0
-BSPointerHandle __fastcall CreateHandle(Explosion* apObject) {
+BSPointerHandle __fastcall CreateHandle(Explosion* apPtr) {
     BSPointerHandle outHandle;
-    if (apObject) {
-        outHandle = GetHandle(apObject);
+    if (apPtr) {
+        outHandle = GetHandle(apPtr);
         if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
             BSReadWriteLock_LockForWrite(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 
-            outHandle = GetHandle(apObject);
+            outHandle = GetHandle(apPtr);
             if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
                 if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v == 0xFFFFFFFFu) {
                     outHandle.uiHandle = 0;
@@ -6683,8 +6683,8 @@ BSPointerHandle __fastcall CreateHandle(Explosion* apObject) {
                     entry.SetInUse();
                     uint32_t age = entry.GetAge();
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
-                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apObject->kRefObj);
-                    apObject->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
+                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
+                    apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
                     uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
                     if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
@@ -6721,17 +6721,17 @@ struct List {
     Node* head;
 };
 
-extern "C" void BSTBTreePolicy_DeleteNode_hknpBodyId(List* self, Node* node, uint8_t flag)
+extern "C" void BSTBTreePolicy_DeleteNode_hknpBodyId(List* self, Node* apNode, uint8_t abFreeMemory)
 {
-    if (flag) {
+    if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(self);
         self->unk0c += 0xFFFFFFF8;
         return;
     }
     Node* head = self->head;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node) + 0x68) = 0;
-    *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(node) + 0x20) = head;
-    self->head = node;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apNode) + 0x68) = 0;
+    *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(apNode) + 0x20) = head;
+    self->head = apNode;
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId
 
@@ -6832,9 +6832,9 @@ struct Param {
     uint32_t unk28;
 };
 
-extern "C" uint32_t* BSPointerHandleManagerInterface_Explosion_HandleManager_GetHandle(uint32_t* self, Param* param)
+extern "C" uint32_t* BSPointerHandleManagerInterface_Explosion_HandleManager_GetHandle(uint32_t* self, Param* apPtr)
 {
-    if (param != nullptr && (param->unk28 & 0x3FF) == 0) {
+    if (apPtr != nullptr && (apPtr->unk28 & 0x3FF) == 0) {
         *self = BSUntypedPointerHandle_21_5_hNull;
         return self;
     }
@@ -6853,9 +6853,9 @@ struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Explosion_Manager_TransientRefDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Explosion_Manager_TransientRefDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
 }
 }   // namespace ns_BSTArray_MoveItems_Manager
 
@@ -6869,9 +6869,9 @@ struct BSPointerHandleExplosionBSUntypedPointerHandle215Array : BSTArrayHeapAllo
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleExplosionBSUntypedPointerHandle215Array::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPointerHandleExplosionBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion
 
@@ -6886,12 +6886,12 @@ struct ParallelTable
 };
 
 // Copies a run of words and a run of 64-bit entries between two tables.
-void BSTBTreePolicy_MoveToNode_hknpBodyId(ParallelTable* dest, uint32_t destIndex, ParallelTable* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_hknpBodyId(ParallelTable* apDestNode, uint32_t auiDestIndex, ParallelTable* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0)
+    if (auiCount != 0)
     {
-        memcpy_s(&dest->words[destIndex], count * sizeof(uint32_t), &source->words[sourceIndex], count * sizeof(uint32_t));
-        memcpy_s(&dest->entries[destIndex], count * sizeof(uint64_t), &source->entries[sourceIndex], count * sizeof(uint64_t));
+        memcpy_s(&apDestNode->words[auiDestIndex], auiCount * sizeof(uint32_t), &apSourceNode->words[auiSourceIndex], auiCount * sizeof(uint32_t));
+        memcpy_s(&apDestNode->entries[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->entries[auiSourceIndex], auiCount * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_hknpBodyId
@@ -6932,7 +6932,7 @@ struct BTree
     BTreeNode* root;
 };
 
-bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const uint32_t* key)
+bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const uint32_t* arKey)
 {
     if (tree->root)
     {
@@ -6948,12 +6948,12 @@ bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const uint32_t* key
                 do
                 {
                     uint32_t mid = (hi + lo) >> 1;
-                    if (*key <= node->keys[mid])
+                    if (*arKey <= node->keys[mid])
                         hi = mid;
                     else
                         lo = mid + 1;
                 } while (lo < hi);
-                if (hi < count && node->keys[hi] == *key)
+                if (hi < count && node->keys[hi] == *arKey)
                 {
                     found = true;
                     break;
@@ -7007,15 +7007,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
         void* next;
         do {
             void** node = static_cast<void**>(self[1]);
             next = node[1];
             node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self[1], apArg);
             } else {
                 void* p = self[1];
                 if (p != nullptr) {
@@ -7086,7 +7086,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -7095,9 +7095,9 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallb
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {
@@ -7170,7 +7170,7 @@ struct StackObj50
 unsigned char BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(void*, void*, void*, void*, void*, void*, void*, unsigned char);
 void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
 
-int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(Object* apArg1, void* apArg2, void* apArg3)
+int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(Object* apArg1, void* arKey, void* arValue)
 {
     char tmp;
     StackObj50 tmp2;
@@ -7200,7 +7200,7 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(Object* apArg1, void* apArg2
     tmp3.m8 = 0;
     tmp4 = 0;
     tmp2.m8 = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, apArg2, apArg3, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)
     {
         Object4* value9;
@@ -7244,29 +7244,29 @@ struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArray
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool Explosion_Manager_TransientRefDataArray::SetSize(uint32_t newSize)
+bool Explosion_Manager_TransientRefDataArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_Explosion(size, newSize - size);
+            BSTArray_ConstructDefaultItems_Explosion(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_Explosion(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_ConstructDefaultItems_Explosion(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -7282,15 +7282,15 @@ struct Object
 
 extern void (*imp_memmove_s)(void*, uint64_t, const void*, uint64_t);
 
-void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* object, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - first;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
     uint64_t bytes = (uint64_t)count * 4;
-    imp_memmove_s(object->unknown000 + first + 1, bytes, object->unknown000 + first, bytes);
+    imp_memmove_s(apNode->unknown000 + auiStart + 1, bytes, apNode->unknown000 + auiStart, bytes);
     uint64_t otherBytes = (uint64_t)count * 8;
-    imp_memmove_s(object->unknown028 + first + 1, otherBytes, object->unknown028 + first, otherBytes);
+    imp_memmove_s(apNode->unknown028 + auiStart + 1, otherBytes, apNode->unknown028 + auiStart, otherBytes);
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_hknpBodyId
 

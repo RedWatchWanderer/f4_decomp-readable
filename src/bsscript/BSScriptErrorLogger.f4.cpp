@@ -120,10 +120,10 @@ public:
 uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadWarningCount()
 {
     ScopedLock guard(&lock);
-    PerThreadErrorCounts value;
-    value.unk08 = 0;
-    table.GetAt(GetCurrentThreadId(), value);
-    return value.unk08;
+    PerThreadErrorCounts errorCounts;
+    errorCounts.unk08 = 0;
+    table.GetAt(GetCurrentThreadId(), errorCounts);
+    return errorCounts.unk08;
 }
 }   // namespace ns_BSScript_ErrorLogger_GetThreadWarningCount
 

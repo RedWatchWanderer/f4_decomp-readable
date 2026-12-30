@@ -27,8 +27,8 @@ hknpSolverInfo* hknpSolverInfo_ctor(hknpSolverInfo* __restrict object)
 {
     hknpSolverInfo_setTauAndDamping(object, real_3f000000, real_3f666666);
 
-    __m128 config = xmm_0000000000000000c11cf5c300000000;
-    hknpSolverInfo_setStepInfo(object, &config, real_3dcccccd, real_3c83126f, 4, 1);
+    __m128 gravity = xmm_0000000000000000c11cf5c300000000;
+    hknpSolverInfo_setStepInfo(object, &gravity, real_3dcccccd, real_3c83126f, 4, 1);
 
     object->m_maxApproachSpeedForHighQualitySolver = 0.1f;
     hknpSolverInfo_setMaxTimDistance(object, real_42c80000);
@@ -105,9 +105,9 @@ struct SimdFloat4
     operator __m128() const { return value; }
 };
 
-void hknpSolverInfo::setMaxTimDistance(float x)
+void hknpSolverInfo::setMaxTimDistance(float d)
 {
-    float inv = real_46fffe00 / x;
+    float inv = real_46fffe00 / d;
     SimdFloat4 v(inv);
     __m128 r = _mm_rcp_ps(v);
     _mm_store_ps(invValue, v);

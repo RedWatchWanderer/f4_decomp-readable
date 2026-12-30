@@ -257,7 +257,7 @@ struct Variable
 };
 
 // Stores the object when the variable holds an object type, taking a reference to it.
-void Variable::BSScript_Variable_FromObject_BSScriptVariable(Object* const& value)
+void Variable::BSScript_Variable_FromObject_BSScriptVariable(Object* const& apValue)
 {
     if (BSScript_TypeInfo_GetRawType() == 1)
     {
@@ -266,10 +266,10 @@ void Variable::BSScript_Variable_FromObject_BSScriptVariable(Object* const& valu
         Object** slot = &object;
         if (slot)
         {
-            *slot = value;
-            if (value)
+            *slot = apValue;
+            if (apValue)
             {
-                BSScript_Object_IncRef(value);
+                BSScript_Object_IncRef(apValue);
             }
         }
     }
@@ -564,27 +564,27 @@ void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(Object
 void BSScript_Struct_DumpToLogIfObjIs(BSScript::Struct* structure, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context);
 void BSScript_Array_DumpToLogIfObjIs(BSScript::Array* array, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context);
 
-void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context)
+void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, ObjectCollection* arLogger, const ObjectFilter& aPredicate, CollectContext* aNameGenerator)
 {
     uint32_t type = variable->BSScript_TypeInfo_GetRawType();
     if (type == 1) {
         BSScript::Object* const& object = variable->GetObject();
-        if (object && filter(*object))
-            BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(collection, context, 0);
+        if (object && aPredicate(*object))
+            BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(arLogger, aNameGenerator, 0);
     } else if (type == 7) {
         BSScript::Struct* const& structure = variable->GetStruct();
         if (structure)
-            BSScript_Struct_DumpToLogIfObjIs(structure, collection, filter, context);
+            BSScript_Struct_DumpToLogIfObjIs(structure, arLogger, aPredicate, aNameGenerator);
     } else if (type == 6) {
         const BSScript::Variable& inner = variable->GetVariable();
         BSScript::Variable copy;
         copy.BSScript_Variable_Assign(inner);
-        BSScript_Variable_DumpToLogIfObjIs(&copy, collection, filter, context);
+        BSScript_Variable_DumpToLogIfObjIs(&copy, arLogger, aPredicate, aNameGenerator);
         copy.BSScript_Variable_Cleanup();
     } else if (variable->type.IsArray()) {
         BSScript::Array* const& array = variable->GetArray();
         if (array)
-            BSScript_Array_DumpToLogIfObjIs(array, collection, filter, context);
+            BSScript_Array_DumpToLogIfObjIs(array, arLogger, aPredicate, aNameGenerator);
     }
 }
 }   // namespace ns_BSScript_Variable_DumpToLogIfObjIs
@@ -744,8 +744,8 @@ struct Variable {
 };
 // src: Script variable reference traversal through objects, structures and
 // arrays.
-unsigned Variable::CountRefsToRef(const void *target,
-                       VisitedSet &visited, unsigned depth) const {
+unsigned Variable::CountRefsToRef(const void *auiRef,
+                       VisitedSet &arCountedRefs, unsigned auiRecursionLeft) const {
   const Variable &value = *this;
   unsigned count = 0;
   if (!value.isNone()) {
@@ -755,32 +755,32 @@ unsigned Variable::CountRefsToRef(const void *target,
         ScriptObject *const &entry =
             value.BSScript_TypeInfo_GetRawType() == 1 ? value.object : pInvalidObjValueC;
         uintptr_t key = reinterpret_cast<uintptr_t>(entry);
-        if (entry == target)
+        if (entry == auiRef)
           count = 1;
-        if (!visited.lookup(key)) {
-          visited.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
-          count += entry->BSScript_Object_CountRefsToRef(target, visited, depth);
+        if (!arCountedRefs.lookup(key)) {
+          arCountedRefs.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
+          count += entry->BSScript_Object_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
         }
       } else if (raw == 7) {
         ScriptStruct *const &entry =
             value.BSScript_TypeInfo_GetRawType() == 7 ? value.record : pInvalidStructValueC;
         uintptr_t key = reinterpret_cast<uintptr_t>(entry);
-        if (entry == target)
+        if (entry == auiRef)
           count = 1;
-        if (!visited.lookup(key)) {
-          visited.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
-          count += entry->BSScript_Struct_CountRefsToRef(target, visited, depth);
+        if (!arCountedRefs.lookup(key)) {
+          arCountedRefs.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
+          count += entry->BSScript_Struct_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
         }
       }
     } else {
       ScriptArray *const &entry =
           value.type.isArray() ? value.array : pInvalidArrayValueC;
       uintptr_t key = reinterpret_cast<uintptr_t>(entry);
-      if (entry == target)
+      if (entry == auiRef)
         count = 1;
-      if (!visited.lookup(key)) {
-        visited.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
-        count += entry->BSScript_Array_CountRefsToRef(target, visited, depth);
+      if (!arCountedRefs.lookup(key)) {
+        arCountedRefs.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
+        count += entry->BSScript_Array_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
       }
     }
   }
@@ -803,11 +803,11 @@ void BSFixedString_operator_shl(FixedNameString* out, const char* text);
 
 // Formats the handle's name into a fixed string
 // src: reasoned name
-void BSScriptVariable_lambda_e0c11438_operator_call(NamedHandle* handle, FixedNameString* out)
+void BSScriptVariable_lambda_e0c11438_operator_call(NamedHandle* handle, FixedNameString* arsError)
 {
-    char buffer[0x400];
-    BSsprintf_char_uint64(buffer, sizeof(buffer), str_Variable_object_type_s_is_unknown_data_w, BSFixedString_QString(handle->name));
-    BSFixedString_operator_shl(out, buffer);
+    char serrorText[0x400];
+    BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Variable_object_type_s_is_unknown_data_w, BSFixedString_QString(handle->name));
+    BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_e0c11438_operator_call
 
@@ -825,10 +825,10 @@ struct BSScriptVariable_lambda_4db643e3_operator_call_Struct
 
 extern "C" void* BSScriptVariable_lambda_4db643e3_operator_call(BSScriptVariable_lambda_4db643e3_operator_call_Struct* self, void* arsError)
 {
-    char buffer[0x400];
+    char serrorText[0x400];
     void* name = BSFixedString_QString(self->unk00);
-    BSsprintf_char_uint64(buffer, 0x400, str_Variable_struct_type_s_is_unknown_data_w, name);
-    return BSFixedString_operator_shl(arsError, buffer);
+    BSsprintf_char_uint64(serrorText, 0x400, str_Variable_struct_type_s_is_unknown_data_w, name);
+    return BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_4db643e3_operator_call
 
@@ -838,13 +838,13 @@ extern char str_Array_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptVariable_lambda_312354d4_operator_call(void* apArg1, void* apArg2)
+void BSScriptVariable_lambda_312354d4_operator_call(void* apArg1, void* arsError)
 {
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
-    char buffer[1024];
-    FormatTextBuffer(buffer, sizeof(buffer), str_Array_handle_0x_016I64X_is_missing_from, v2);
-    BSFixedString_operator_shl(apArg2, buffer);
+    char serrorText[1024];
+    FormatTextBuffer(serrorText, sizeof(serrorText), str_Array_handle_0x_016I64X_is_missing_from, v2);
+    BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_312354d4_operator_call
 
@@ -854,13 +854,13 @@ extern char str_Object_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptVariable_lambda_37f85511_operator_call(void* apArg1, void* apArg2)
+void BSScriptVariable_lambda_37f85511_operator_call(void* apArg1, void* arsError)
 {
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
-    char buffer[1024];
-    FormatTextBuffer(buffer, sizeof(buffer), str_Object_handle_0x_016I64X_is_missing_from, v2);
-    BSFixedString_operator_shl(apArg2, buffer);
+    char serrorText[1024];
+    FormatTextBuffer(serrorText, sizeof(serrorText), str_Object_handle_0x_016I64X_is_missing_from, v2);
+    BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_37f85511_operator_call
 
@@ -870,13 +870,13 @@ extern char str_Struct_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptVariable_lambda_659ba9f0_operator_call(void* apArg1, void* apArg2)
+void BSScriptVariable_lambda_659ba9f0_operator_call(void* apArg1, void* arsError)
 {
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
-    char buffer[1024];
-    FormatTextBuffer(buffer, sizeof(buffer), str_Struct_handle_0x_016I64X_is_missing_from, v2);
-    BSFixedString_operator_shl(apArg2, buffer);
+    char serrorText[1024];
+    FormatTextBuffer(serrorText, sizeof(serrorText), str_Struct_handle_0x_016I64X_is_missing_from, v2);
+    BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_659ba9f0_operator_call
 
@@ -885,11 +885,11 @@ namespace ns_BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet {
 extern void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet(void* self, void* arg, bool freeNodes)
+void BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet(void* self, void* arFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(self, base + 0x10, arFunctor, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -920,21 +920,21 @@ struct TreeNode {
 extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(TreeOwner* owner, TreeNode** slot, void* context, bool release)
+void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *slot;
+    TreeNode* node = *appNode;
     if (node != 0) {
         unsigned int count = node->count;
         if (count != 0) {
             TreeNode** child = node->children;
             do {
-                BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, child, context, release);
+                BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, child, arFunctor, abFreeMemory);
                 ++child;
                 --count;
             } while (count != 0);
-            BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, child, context, release);
+            BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, child, arFunctor, abFreeMemory);
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, node);
             owner->total -= 6;
         } else {
@@ -943,7 +943,7 @@ void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(TreeOwner* owner, TreeNode** sl
             owner->free_list = node;
         }
     }
-    *slot = 0;
+    *appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_uint64_BSTScrapSet
 
@@ -1110,16 +1110,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Cls* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *pp;
-    LocalA a;
-    a.f8 = 0;
+    Node* cur = *arpNode;
+    LocalA accum;
+    accum.f8 = 0;
     int status = 0;
-    LocalS s;
-    s.f0 = arPreviousValue;
-    s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
+    LocalS pvhid;
+    pvhid.f0 = arPreviousValue;
+    pvhid.f8 = 1;
+    bool ok = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -1130,11 +1130,11 @@ bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Cls* self, Node** pp, void* a
         }
         n->f68 = 1;
         n->f30 = cur;
-        n->f00 = a.f0;
-        n->f38 = a.f8;
-        *pp = n;
+        n->f00 = accum.f0;
+        n->f38 = accum.f8;
+        *arpNode = n;
     }
-    self->f8 += s.f8;
+    self->f8 += pvhid.f8;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet
@@ -1159,7 +1159,7 @@ Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
 bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(Pool* pool, void* first, void* second, void* third, bool flag)
+bool BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!pool->root) {
         Node* node = pool->freeList;
@@ -1173,7 +1173,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(Pool* pool, void* first
         pool->root = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(pool, &pool->root, first, second, third, flag);
+    return BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet
 
@@ -1193,14 +1193,14 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(void* logger, void* lambda, uint32_t severity)
+void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(void* logger, void* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_vftable;
-    message.lambda = lambda;
+    message.lambda = aFunctorOrString;
     BSFixedString_ctor(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, aSeverity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1289,14 +1289,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1385,14 +1385,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1481,14 +1481,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1577,14 +1577,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1673,14 +1673,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1744,9 +1744,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(a, arKey, arValue, arPreviousValue, false);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor
 
@@ -1909,10 +1909,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -1932,10 +1932,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -1962,10 +1962,10 @@ struct ErrorMessage {
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 
 // src: RTTI - CachedErrorMessageImpl<lambda> constructor.
-ErrorMessage* ErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_ctor(void* lambdaCapture)
+ErrorMessage* ErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_ctor(void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(this);
-    capture = lambdaCapture;
+    capture = aFunctor;
     vftable = BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable;
     BSFixedString_ctor(&cached);
     return this;
@@ -1978,10 +1978,10 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
 
-void** BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_ctor(void** apThis, void* apValue)
+void** BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_ctor(void** apThis, void* aFunctor)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
-	apThis[1] = apValue;
+	apThis[1] = aFunctor;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable;
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
@@ -1994,10 +1994,10 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
 
-void** BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_ctor(void** apThis, void* apValue)
+void** BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_ctor(void** apThis, void* aFunctor)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
-	apThis[1] = apValue;
+	apThis[1] = aFunctor;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable;
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
@@ -2010,10 +2010,10 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
 
-void** BSScript_Internal_CachedErrorMessageImpl_ctor(void** apThis, void* apValue)
+void** BSScript_Internal_CachedErrorMessageImpl_ctor(void** apThis, void* aFunctor)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
-	apThis[1] = apValue;
+	apThis[1] = aFunctor;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_vftable;
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
@@ -2561,10 +2561,10 @@ struct SourceTable
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_uint64_BSTScrapSet(Output* output, SourceTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_uint64_BSTScrapSet(Output* output, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 8, &table->unknown000[index], 8);
-    output->unknown008 = table->unknown030[index + 1];
+    memcpy_s(output, 8, &apNode->unknown000[auiIndex], 8);
+    output->unknown008 = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_uint64_BSTScrapSet
 
@@ -2740,7 +2740,7 @@ public:
 };
 
 // src: RTTI (virtual slot 1 of CachedErrorMessageImpl<lambda_312354d4...>; format "Array handle 0x%016I64X is missing from the array table -...")
-void CachedErrorMessage::GetMessage(BSFixedString* out)
+void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -2752,7 +2752,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
         FormatTextBuffer(buffer, 0x400, str_Array_handle_0x_016I64X_is_missing_from, **capture);
         message = buffer;
     }
-    BSFixedString_operator_assign(out, &message);
+    BSFixedString_operator_assign(arMessage, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_GetErrorMsg
 
@@ -2788,7 +2788,7 @@ public:
 };
 
 // src: RTTI (virtual slot 1 of CachedErrorMessageImpl<lambda_37f85511...>; format "Object handle 0x%016I64X is missing from the object table...")
-void CachedErrorMessage::GetMessage(BSFixedString* out)
+void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -2800,7 +2800,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
         FormatTextBuffer(buffer, 0x400, str_Object_handle_0x_016I64X_is_missing_from, **capture);
         message = buffer;
     }
-    BSFixedString_operator_assign(out, &message);
+    BSFixedString_operator_assign(arMessage, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_GetErrorMsg
 
@@ -2836,7 +2836,7 @@ public:
 };
 
 // src: RTTI (virtual slot 1 of CachedErrorMessageImpl<lambda_659ba9f0...>; format "Struct handle 0x%016I64X is missing from the struct table...")
-void CachedErrorMessage::GetMessage(BSFixedString* out)
+void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -2848,7 +2848,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
         FormatTextBuffer(buffer, 0x400, str_Struct_handle_0x_016I64X_is_missing_from, **capture);
         message = buffer;
     }
-    BSFixedString_operator_assign(out, &message);
+    BSFixedString_operator_assign(arMessage, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_GetErrorMsg
 
@@ -2915,14 +2915,14 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 // @f4 0x1426f2d90
 namespace ns_BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet
@@ -2962,7 +2962,7 @@ struct BTreeSet
     uint64_t unk08;
     BTreeNode* root;
 };
-bool BSTBTreePolicy_QContainsKeyImpl_uint64(BTreeSet* set, const uint64_t& key)
+bool BSTBTreePolicy_QContainsKeyImpl_uint64(BTreeSet* set, const uint64_t& arKey)
 {
     if (set->root)
     {
@@ -2976,12 +2976,12 @@ bool BSTBTreePolicy_QContainsKeyImpl_uint64(BTreeSet* set, const uint64_t& key)
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (key <= node->keys[mid])
+                if (arKey <= node->keys[mid])
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->keys[hi] == key)
+            if (hi < count && node->keys[hi] == arKey)
             {
                 found = true;
                 break;
@@ -3024,7 +3024,7 @@ BTreeNode* BSTObjectArenaScrapAlloc_Allocate(BTree* tree, uint32_t size);
 bool BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(BTree* tree, BTreeNode* node, int* split, BTreeSplit* result, const uint64_t* key, void* value,
                    BTreeInsertState* state, bool replace);
 
-bool BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(BTree* tree, const uint64_t* key, void* value)
+bool BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(BTree* tree, const uint64_t* arKey, void* arValue)
 {
     if (!tree->root) {
         BTreeNode* node = tree->freeList;
@@ -3044,7 +3044,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(BTree* tree, const uint64_t* ke
     result.right = 0;
     int split = 0;
     BTreeInsertState state = { &seen, 1 };
-    bool added = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(tree, root, &split, &result, key, value, &state, false);
+    bool added = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(tree, root, &split, &result, arKey, arValue, &state, false);
     if (split) {
         BTreeNode* node = tree->freeList;
         if (node) {
@@ -3067,14 +3067,14 @@ bool BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(BTree* tree, const uint64_t* ke
 // @f4 0x1426f30d0
 namespace ns_BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet {
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - index;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
 
-    memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
-    memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 1, count * sizeof(uint64_t), apNode + auiStart, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 8, count * sizeof(uint64_t), apNode + auiStart + 7, count * sizeof(uint64_t));
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet
 

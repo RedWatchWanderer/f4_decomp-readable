@@ -672,9 +672,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x14126fcb0
-bool FavoritesManager::UseQuickkeyItem(int index) {
-    PlayerCharacter::ScopedInventoryChangeMessageContext changeContext(true, false);
-    const PipboyObject* entry = GetQuickkeyInvEntry(index);
+bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
+    PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
+    const PipboyObject* entry = GetQuickkeyInvEntry(aQuickkeyIndex);
     bool equipped = false;
     if (entry) {
         const unsigned int currentQuickkey = GetCurrentWeaponQuickkey();
@@ -698,9 +698,9 @@ bool FavoritesManager::UseQuickkeyItem(int index) {
         if (object && object->formType == TESForm::kWeapon) {
             const TESObjectWEAP* weapon = static_cast<const TESObjectWEAP*>(object);
             if ((weapon->weaponType == TESObjectWEAP::kGun || weapon->weaponType == TESObjectWEAP::kLauncher) &&
-                QuickkeyAmmo[index] >= 0) {
-                pPlayer_2->queuedWeaponAmmo = QuickkeyAmmo[index];
-                QuickkeyAmmo[index] = -1;
+                QuickkeyAmmo[aQuickkeyIndex] >= 0) {
+                pPlayer_2->queuedWeaponAmmo = QuickkeyAmmo[aQuickkeyIndex];
+                QuickkeyAmmo[aQuickkeyIndex] = -1;
             }
         }
         {
@@ -2766,17 +2766,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_11cf885d(manager, &pair);
         }
     }
@@ -2847,12 +2847,12 @@ public:
 
 // Allocates and constructs a FavoritesMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<FavoritesMenu, &g_pFavoritesMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<FavoritesMenu, &g_pFavoritesMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x148);  // sizeof(FavoritesMenu)
     if (memory) {
-        return static_cast<FavoritesMenu*>(memory)->FavoritesMenu_ctor(message);
+        return static_cast<FavoritesMenu*>(memory)->FavoritesMenu_ctor(arMessage);
     }
     return 0;
 }

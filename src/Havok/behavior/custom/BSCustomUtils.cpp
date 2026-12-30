@@ -141,12 +141,12 @@ void DrawDebugVector(const hkVector4f &arVectorC, const hkVector4f &arPosC, floa
 
 // src: PC_PDB_2019 0x142008e50
 void BSCustomUtils::DrawDebugVector(const hkVector4f &arVectorC, const hkVector4f &arPosC, float aScale, int aiColor) {
-    hkVector4f end;
-    end.setAddMul(arPosC, arVectorC, hkSimdFloat32(aScale));
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(arPosC, end, aiColor, 0, hkDebugDisplayProcess_m_tag);
-    hkVector4f arrow;
-    arrow.setMul(arVectorC, hkSimdFloat32(10.0f));
-    hkSingleton_hkDebugDisplay_s_instance->displayArrow(end, arrow, aiColor, 0, hkDebugDisplayProcess_m_tag);
+    hkVector4f vecEnd;
+    vecEnd.setAddMul(arPosC, arVectorC, hkSimdFloat32(aScale));
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(arPosC, vecEnd, aiColor, 0, hkDebugDisplayProcess_m_tag);
+    hkVector4f vec;
+    vec.setMul(arVectorC, hkSimdFloat32(10.0f));
+    hkSingleton_hkDebugDisplay_s_instance->displayArrow(vecEnd, vec, aiColor, 0, hkDebugDisplayProcess_m_tag);
 }
 }   // namespace ns_BSCustomUtils_DrawDebugVector
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

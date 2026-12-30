@@ -196,10 +196,10 @@ struct DataChunk
 };
 
 
-void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* apArg2, void* apArg3, DataChunk* apArg4)
+void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* frame, void* delta, DataChunk* chunks)
 {
-    apArg4->m0 = apArg1;
-    apArg4->m8 = 0x40;
+    chunks->m0 = apArg1;
+    chunks->m8 = 0x40;
 }
 }   // namespace ns_hkaReferencePoseAnimation_getDataChunks
 
@@ -346,11 +346,11 @@ struct Annotation {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkaAnnotationTrack_Annotation(Annotation* table, int count)
+void hkArrayUtil_destruct_hkaAnnotationTrack_Annotation(Annotation* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkStringPtr_dtor(&table->entries[index]);
+        hkStringPtr_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack_Annotation
@@ -367,11 +367,11 @@ struct hkaAnnotationTrack {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkaAnnotationTrack(hkaAnnotationTrack* table, int count)
+void hkArrayUtil_destruct_hkaAnnotationTrack(hkaAnnotationTrack* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkaAnnotationTrack_dtor(&table->entries[index]);
+        hkaAnnotationTrack_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack
@@ -1605,16 +1605,16 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaReferencePoseAnimation_setSkeleton(hkaReferencePoseAnimation* apArg1, void* apArg2)
+void hkaReferencePoseAnimation_setSkeleton(hkaReferencePoseAnimation* apArg1, void* skeleton)
 {
-    if (apArg2 != 0)
+    if (skeleton != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(skeleton);
     }
     if ((&apArg1->m_skeleton)[0])
     {
         HkRemoveReference((&apArg1->m_skeleton)[0]);
     }
-    (&apArg1->m_skeleton)[0] = apArg2;
+    (&apArg1->m_skeleton)[0] = skeleton;
 }
 }   // namespace ns_hkaReferencePoseAnimation_setSkeleton

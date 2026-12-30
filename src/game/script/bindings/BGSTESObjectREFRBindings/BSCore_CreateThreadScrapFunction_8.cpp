@@ -152,8 +152,8 @@ public:
     ExtraDataScrapFunction* BSCore_CreateThreadScrapFunction_lambda_d82ec403(const WriteStackLambda& arFunc) throw();
 };
 
-ExtraDataScrapFunction* ExtraDataScrapFunction::BSCore_CreateThreadScrapFunction_lambda_d82ec403(const WriteStackLambda& arFunc) throw()
+ExtraDataScrapFunction* ExtraDataScrapFunction::BSCore_CreateThreadScrapFunction_lambda_d82ec403(const WriteStackLambda& arFunctor) throw()
 {
-    _Resetm(ExtraDataFunction(arFunc, BSTThreadScrapSTLAllocator<void>()));
+    _Resetm(ExtraDataFunction(arFunctor, BSTThreadScrapSTLAllocator<void>()));
     return this;
 }

@@ -47,10 +47,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int BGSAudio_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int BGSAudio_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -233,10 +233,10 @@ namespace ns_BGSAudio_ResolveSoundID {
 void* TESForm_GetFormByNumericID(void* object, void* source);
 void* FormToSoundDescriptor_BSISoundDescriptor(void* object, void* source);
 
-void* BGSAudio_ResolveSoundID(void* object, void* source)
+void* BGSAudio_ResolveSoundID(void* aiFormID, void* aprDescriptor)
 {
-    void* result = TESForm_GetFormByNumericID(object, source);
-    return FormToSoundDescriptor_BSISoundDescriptor(result, source);
+    void* result = TESForm_GetFormByNumericID(aiFormID, aprDescriptor);
+    return FormToSoundDescriptor_BSISoundDescriptor(result, aprDescriptor);
 }
 }   // namespace ns_BGSAudio_ResolveSoundID
 
@@ -245,10 +245,10 @@ namespace ns_BGSAudio_ResolveSoundName {
 void FormToSoundDescriptor_BSISoundDescriptor(void*, void*);
 void* BGSAudio_FindSoundForm(void*, void*);
 
-void BGSAudio_ResolveSoundName(void* apArg1, void* apArg2)
+void BGSAudio_ResolveSoundName(void* apFormName, void* aprDescriptor)
 {
-    void* result = BGSAudio_FindSoundForm(apArg1, apArg2);
-    FormToSoundDescriptor_BSISoundDescriptor(result, apArg2);
+    void* result = BGSAudio_FindSoundForm(apFormName, aprDescriptor);
+    FormToSoundDescriptor_BSISoundDescriptor(result, aprDescriptor);
 }
 }   // namespace ns_BGSAudio_ResolveSoundName
 
@@ -306,13 +306,13 @@ void PrepareKeywordArray(ScrapKeyArray& keys) throw();                          
 void* KeywordStringSearchTree_GetClosestMapping(KeyedEntryCache* cache, ScrapKeyArray& keys) throw();    // finds the entry for the keys
 
 // src: reasoned name (collects and sorts the source's keys, then looks up the matching cached entry)
-bool FindCachedEntry(KeyedEntrySource* source, void** result)
+bool FindCachedEntry(KeyedEntrySource* arKeywordA, void** arpMapping)
 {
-    ScrapKeyArray keys(source->count);
-    BSTArray_CopyTo_BGSKeyword_BSScrapArrayAllocator(source, keys);
-    PrepareKeywordArray(keys);
-    *result = KeywordStringSearchTree_GetClosestMapping(&SKMSearchTree, keys);
-    return *result != 0;
+    ScrapKeyArray localKeywordA(arKeywordA->count);
+    BSTArray_CopyTo_BGSKeyword_BSScrapArrayAllocator(arKeywordA, localKeywordA);
+    PrepareKeywordArray(localKeywordA);
+    *arpMapping = KeywordStringSearchTree_GetClosestMapping(&SKMSearchTree, localKeywordA);
+    return *arpMapping != 0;
 }
 }   // namespace ns_BGSAudio_KeywordListToSoundData
 
@@ -321,9 +321,9 @@ namespace ns_BGSAudio_GetSoundKeywordPriority {
 extern char str_empty[];
 
 
-int BGSAudio_GetSoundKeywordPriority(BGSKeyword* source)
+int BGSAudio_GetSoundKeywordPriority(BGSKeyword* arSoundKeyword)
 {
-    const char* name = source->GetFormEditorID();
+    const char* name = arSoundKeyword->GetFormEditorID();
     const char* cursor = name ? name : str_empty;
 
     while (!isdigit((unsigned char)*cursor) && *cursor != '\0')
@@ -671,10 +671,10 @@ namespace BGSAudio {
 // src: PC_PDB_2019 0x14082f750
 void RegisterSoundForm(const char* apName, TESForm* pSound) {
     if (apName) {
-        unsigned int uiKey = 0;
+        unsigned int uikey = 0;
         if (pSound) {
-            BSCRC32::GenerateCRC(uiKey, apName, BSCRC32::kLower, 0);
-            SoundLookupMap_at_8.Insert(uiKey, pSound);
+            BSCRC32::GenerateCRC(uikey, apName, BSCRC32::kLower, 0);
+            SoundLookupMap_at_8.Insert(uikey, pSound);
         }
     }
 }
@@ -755,12 +755,12 @@ namespace BGSAudio
 // src: PC_PDB_2019 0x14082f830
 TESForm* FindSoundForm(const char* apName)
 {
-    unsigned int uiNameCRC = 0;
+    unsigned int uikey = 0;
     TESForm* pResult = 0;
     if (apName) {
-        BSCRC32::GenerateCRC(uiNameCRC, apName, BSCRC32::FCM_LOWER, 0);
+        BSCRC32::GenerateCRC(uikey, apName, BSCRC32::FCM_LOWER, 0);
         TESForm* pForm;
-        if (SoundLookupMap.GetAt(uiNameCRC, pForm))
+        if (SoundLookupMap.GetAt(uikey, pForm))
             pResult = pForm;
     }
     return pResult;
@@ -795,11 +795,11 @@ void UpdateSidechainCompression(float level);
 }
 
 // src: the shared symbol map (name and signature)
-void BGSAudio::UpdateSidechainCompression(float level)
+void BGSAudio::UpdateSidechainCompression(float afLevel)
 {
     const unsigned __int64 now = GetTickCount64();
     const unsigned __int64 elapsed = now - uiSidechainLastUpdate;
-    const float target = Min(Max((level - fSidechainThresholdMinAmp) / (fSidechainThresholdMaxAmp - fSidechainThresholdMinAmp), 0.0f), 1.0f);
+    const float target = Min(Max((afLevel - fSidechainThresholdMinAmp) / (fSidechainThresholdMaxAmp - fSidechainThresholdMinAmp), 0.0f), 1.0f);
     const float current = fSidechainTransitionPct;
     if (target > current) {
         const float value = (float)elapsed * fSidechainAttackDeltaPerMS + current;
@@ -833,9 +833,9 @@ namespace ns_BGSAudio_SetESMDataReady {
 
 extern "C" { extern unsigned char ESMDataReady; }
 
-void BGSAudio_SetESMDataReady(bool v)
+void BGSAudio_SetESMDataReady(bool abVal)
 {
-    ESMDataReady = v;
+    ESMDataReady = abVal;
 }
 }   // namespace ns_BGSAudio_SetESMDataReady
 
@@ -1590,13 +1590,13 @@ struct ScrapCollectVisitor {
 
 // src: reasoned name (one instance of a collect visitor template). Appends the item's pointer to the array and
 // asks for the next item.
-uint32_t BGSAudio_lambda_3bd7ec2c_operator_call(ScrapCollectVisitor* visitor, CollectedItem* item)
+uint32_t BGSAudio_lambda_3bd7ec2c_operator_call(ScrapCollectVisitor* visitor, CollectedItem* arRankedKW)
 {
     ScrapPointerArray* array = visitor->array;
     uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(array), array->capacity,
                                              sizeof(void*));
     if (index != static_cast<uint32_t>(-1)) {
-        new (&static_cast<void**>(array->data)[index]) void*(item->value);
+        new (&static_cast<void**>(array->data)[index]) void*(arRankedKW->value);
     }
     return 1;
 }
@@ -1626,16 +1626,16 @@ struct KeywordStringSearchNode {
 void KeywordStringSearchNode_ClearAllChildren(KeywordStringSearchNode* array);
 
 // Releases the array's entries and frees it; always continues.
-uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearchNode* array) {
-    KeywordStringSearchNode_ClearAllChildren(array);
-    if (array) {
-        if (array->allocator.data) {
-            array->allocator.Deallocate();
-            array->base.size = 0;
+uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearchNode* apNode) {
+    KeywordStringSearchNode_ClearAllChildren(apNode);
+    if (apNode) {
+        if (apNode->allocator.data) {
+            apNode->allocator.Deallocate();
+            apNode->base.size = 0;
         }
-        BSTArrayBase_dtor(&array->base);
-        BSTArrayHeapAllocator_dtor(&array->allocator);
-        GetMemoryManager().Deallocate(array, false);
+        BSTArrayBase_dtor(&apNode->base);
+        BSTArrayHeapAllocator_dtor(&apNode->allocator);
+        GetMemoryManager().Deallocate(apNode, false);
     }
     return 1;
 }
@@ -1676,12 +1676,12 @@ struct Registry {
 
 uint32_t KeywordStringSearchNode_AddChild(Registry* registry, const void* target);
 
-int BGSAudio_lambda_29b20eac_operator_call(State* state, const void* target)
+int BGSAudio_lambda_29b20eac_operator_call(State* state, const void* apKeyword)
 {
     Registry* registry = static_cast<Registry*>(state->node->current);
-    uint32_t found = registry->FindIndex(target);
+    uint32_t found = registry->FindIndex(apKeyword);
     if (found == 0xffffffff)
-        found = KeywordStringSearchNode_AddChild(registry, target);
+        found = KeywordStringSearchNode_AddChild(registry, apKeyword);
     Node* node = state->node;
     node->current = static_cast<Registry*>(node->current)->items[found];
     return 1;
@@ -1740,9 +1740,9 @@ namespace ns_HandleSidechainAttackChange {
 extern float fSidechainAttackDeltaPerMS;   // the change of the compression level per millisecond
 
 // src: reasoned name (the handler installed for the audio setting fSidechainAttackSecs)
-void OnSidechainAttackSecsChanged(const Setting& setting)
+void OnSidechainAttackSecsChanged(const Setting& arSetting)
 {
-    const float seconds = setting.Float();
+    const float seconds = arSetting.Float();
     fSidechainAttackDeltaPerMS = 0.001f / (seconds > 10.0f ? 10.0f : (!(seconds >= 0.001f) ? 0.001f : seconds));
 }
 }   // namespace ns_HandleSidechainAttackChange
@@ -1752,9 +1752,9 @@ namespace ns_HandleSidechainReleaseChange {
 extern float fSidechainReleaseDeltaPerMS;   // the change of the compression level per millisecond
 
 // src: reasoned name (the handler installed for the audio setting fSidechainReleaseSecs)
-void OnSidechainReleaseSecsChanged(const Setting& setting)
+void OnSidechainReleaseSecsChanged(const Setting& arSetting)
 {
-    const float seconds = setting.Float();
+    const float seconds = arSetting.Float();
     fSidechainReleaseDeltaPerMS = 0.001f / (seconds > 10.0f ? 10.0f : (!(seconds >= 0.001f) ? 0.001f : seconds));
 }
 }   // namespace ns_HandleSidechainReleaseChange
@@ -1792,10 +1792,10 @@ struct TESForm {
 };
 
 // Registers the entry with the global registry unless it is marked as skipped.
-int BGSAudio_lambda_58e8db15_helper_func_cdecl(TESForm* entry)
+int BGSAudio_lambda_58e8db15_helper_func_cdecl(TESForm* apForm)
 {
-    if (!entry->IsSkipped())
-        KeywordStringSearchTree_Insert(&SKMSearchTree, entry);
+    if (!apForm->IsSkipped())
+        KeywordStringSearchTree_Insert(&SKMSearchTree, apForm);
     return 1;
 }
 }   // namespace ns_BGSAudio_lambda_58e8db15_helper_func_cdecl
@@ -1920,9 +1920,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool BGSAudio_lambda_2e64f91b_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSAudio_lambda_2e64f91b_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -1935,9 +1935,9 @@ namespace ns_BGSAudio_lambda_6d46f82e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAudio_lambda_6d46f82e_operator_call(void*, void* entry)
+bool BGSAudio_lambda_6d46f82e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAudio_lambda_6d46f82e_operator_call
@@ -1949,9 +1949,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSAudio_lambda_6d46f82e_helper_func_cdecl(void* const& item)
+bool BGSAudio_lambda_6d46f82e_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAudio_lambda_6d46f82e_helper_func_cdecl
@@ -2139,31 +2139,31 @@ public:
 };
 
 // Copies this array into the other one, growing the other one when it is shorter.
-bool Unknown_Array::CopyTo(Unknown_Array& other) const
+bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 {
-    if (other.base.size >= base.size) {
+    if (arDestArray.base.size >= base.size) {
         uint32_t i = 0;
         for (auto& item : *this) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         }
-        BSTArray_BGSKeyword_BSScrapArrayAllocator_SetSize(&other, base.size);
+        BSTArray_BGSKeyword_BSScrapArrayAllocator_SetSize(&arDestArray, base.size);
         return true;
     }
-    if (other.allocator.capacity < base.size) {
+    if (arDestArray.allocator.capacity < base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &other.allocator;
-        if (!BSTArrayBase_SetAllocSize(&other.base, functor, other.allocator.capacity, base.size, 8)) {
+        functor.allocator = &arDestArray.allocator;
+        if (!BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.capacity, base.size, 8)) {
             return false;
         }
     }
     uint32_t i = 0;
-    uint32_t count = other.base.size;
+    uint32_t count = arDestArray.base.size;
     for (auto& item : *this) {
         if (i < count) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         } else {
-            other.Push(item);
+            arDestArray.Push(item);
         }
     }
     return true;
@@ -2184,10 +2184,10 @@ HeldStateSlots* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();  // th
 
 // src: reasoned name (one instance of a getter template). Returns the state's slot for the index while the state
 // is available, else null.
-void* ESMCheck_BGSMusicType(int index)
+void* ESMCheck_BGSMusicType(int aItem)
 {
     if (ESMDataReady) {
-        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[index];
+        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[aItem];
     }
     return 0;
 }
@@ -2207,10 +2207,10 @@ HeldStateSlots* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();  // th
 
 // src: reasoned name (one instance of a getter template). Returns the state's slot for the index while the state
 // is available, else null.
-void* ESMCheck_BGSReverbParameters(int index)
+void* ESMCheck_BGSReverbParameters(int aItem)
 {
     if (ESMDataReady) {
-        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[index];
+        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[aItem];
     }
     return 0;
 }
@@ -2230,10 +2230,10 @@ HeldStateSlots* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();  // th
 
 // src: reasoned name (one instance of a getter template). Returns the state's slot for the index while the state
 // is available, else null.
-void* ESMCheck_BGSSoundCategory(int index)
+void* ESMCheck_BGSSoundCategory(int aItem)
 {
     if (ESMDataReady) {
-        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[index];
+        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[aItem];
     }
     return 0;
 }
@@ -2253,10 +2253,10 @@ HeldStateSlots* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();  // th
 
 // src: reasoned name (one instance of a getter template). Returns the state's slot for the index while the state
 // is available, else null.
-void* ESMCheck_BGSSoundOutput(int index)
+void* ESMCheck_BGSSoundOutput(int aItem)
 {
     if (ESMDataReady) {
-        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[index];
+        return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->slots[aItem];
     }
     return 0;
 }
@@ -2282,17 +2282,17 @@ struct KeyHolder
     void* key;
 };
 
-int Find_KeywordStringSearchNode(Array* object, KeyHolder* target, uint32_t startIndex)
+int Find_KeywordStringSearchNode(Array* arArray, KeyHolder* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    for (uint64_t index = startIndex; startIndex < count; ++startIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
     {
         if (result != -1)
             break;
-        Entry* entry = object->entries[index];
-        if (entry->key == target->key)
-            result = (int)startIndex;
+        Entry* entry = arArray->entries[index];
+        if (entry->key == arValue->key)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -2319,16 +2319,16 @@ struct Object
     uint32_t count;
 };
 
-int Find_lambda_b790ada6(Object* object, SearchValue* target, uint32_t startIndex)
+int Find_lambda_b790ada6(Object* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    uint32_t index = startIndex;
+    uint32_t index = aiStartIndex;
     for (; index < count; ++index)
     {
         if (result != -1)
             break;
-        if (object->entries[index].value == target->value)
+        if (arArray->entries[index].value == arValue->value)
             result = (int)index;
     }
     return result;
@@ -2475,12 +2475,12 @@ public:
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c017379(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c017379(ItemVisitor* functor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
     {
-        result = visitor->BGSAudio_lambda_6c017379_operator_call(item);
+        result = functor->BGSAudio_lambda_6c017379_operator_call(item);
         if (result != 1)
             break;
     }
@@ -2597,12 +2597,12 @@ public:
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_d0049317(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_d0049317(ItemVisitor* functor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
     {
-        result = visitor->BGSAudio_lambda_d0049317_operator_call(item);
+        result = functor->BGSAudio_lambda_d0049317_operator_call(item);
         if (result != 1)
             break;
     }
@@ -2641,9 +2641,9 @@ struct Buckets
     Bucket buckets[1];   // 68
 };
 
-void Buckets::Flush(int bucket)
+void Buckets::Flush(int aeType)
 {
-    Bucket& forms = buckets[bucket];
+    Bucket& forms = buckets[aeType];
     for (Form** it = forms.begin(), **last = forms.end(); it != last; ++it) {
         Form* form = *it;
         if (form && !form->IsBit5Set())
@@ -2680,19 +2680,19 @@ struct OwnerForm : FormHeader {
 void TESForm_InitItem(FormHeader* form);
 
 // Gets the form's interface (from its target for type 0x12, from itself for type 0x84).
-bool FormToSoundDescriptor_BSISoundDescriptor(FormHeader* form, FormInterface** result) {
-    *result = 0;
-    if (form) {
-        if (form->formType == 0x12) {
-            if (!form->IsLoaded()) {
-                TESForm_InitItem(form);
+bool FormToSoundDescriptor_BSISoundDescriptor(FormHeader* apForm, FormInterface** arpDescriptor) {
+    *arpDescriptor = 0;
+    if (apForm) {
+        if (apForm->formType == 0x12) {
+            if (!apForm->IsLoaded()) {
+                TESForm_InitItem(apForm);
             }
-            *result = static_cast<OwnerForm*>(form)->target;
-        } else if (form->formType == 0x84) {
-            *result = static_cast<InterfaceForm*>(form);
+            *arpDescriptor = static_cast<OwnerForm*>(apForm)->target;
+        } else if (apForm->formType == 0x84) {
+            *arpDescriptor = static_cast<InterfaceForm*>(apForm);
         }
     }
-    return *result != 0;
+    return *arpDescriptor != 0;
 }
 }   // namespace ns_FormToSoundDescriptor_BSISoundDescriptor
 
@@ -2729,19 +2729,19 @@ uint32_t ArrayPartitionRecursive_lambda_4c9e77fa(SortList* list, void* context, 
 void ArrayQuickSortRecursive_lambda_4c9e77fa(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_lambda_4c9e77fa(SortList* list, void* context)
+void QuickSort_lambda_4c9e77fa(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_lambda_4c9e77fa(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_lambda_4c9e77fa(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_lambda_4c9e77fa(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_lambda_4c9e77fa(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_lambda_4c9e77fa(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_lambda_4c9e77fa(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -2776,11 +2776,11 @@ struct KeywordStringSearchNode
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(void*);
 
-KeywordStringSearchNode* KeywordStringSearchNode_ctor(KeywordStringSearchNode* apThis, unsigned __int64 auiArg1)
+KeywordStringSearchNode* KeywordStringSearchNode_ctor(KeywordStringSearchNode* apThis, unsigned __int64 apKey)
 {
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = auiArg1;
+	apThis->u18 = apKey;
 	apThis->u20 = 0;
 	return apThis;
 }
@@ -3063,14 +3063,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -3103,10 +3103,10 @@ struct Anonymous_namespace_KeywordStringSearchNodePtrArray : BSTArrayHeapAllocat
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_KeywordStringSearchNodePtrArray::Clear(bool freeMemory)
+void Anonymous_namespace_KeywordStringSearchNodePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3221,7 +3221,7 @@ struct KeywordStringSearchNode
     uint32_t           size;     // 0x10
 };
 
-int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(const BGSKeyword* key) const
+int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(const BGSKeyword* apSearchKW) const
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < size; ++i)
@@ -3230,7 +3230,7 @@ int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(const BGSKeyw
         {
             break;
         }
-        if (data[i]->key == key)
+        if (data[i]->key == apSearchKW)
         {
             index = i;
         }

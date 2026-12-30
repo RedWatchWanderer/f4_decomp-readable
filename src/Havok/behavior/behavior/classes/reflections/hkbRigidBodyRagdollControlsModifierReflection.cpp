@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier(Object* apArg1)
+void cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier
 

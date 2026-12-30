@@ -85,30 +85,30 @@ public:
 // src: PC_PDB_2019 0x141b5b8d0
 BSHash** ArchiveManager::AddArchiveToFileList(
     Archive* apArchive,
-    uint32_t auiNumHashes,
-    BSHash** appHashArray,
-    BSHash& arDirHash,
-    BSHash& arFileHash,
-    BSSimpleList<const char*>* apFileList,
-    const char* apPathPrefix)
+    uint32_t aiNumFiles,
+    BSHash** apHashArray,
+    BSHash& arDirectoryHash,
+    BSHash& arSearchHash,
+    BSSimpleList<const char*>* apFileNameList,
+    const char* apBaseFilename)
 {
     AutoMemContext kMemCtx(9);
     EnterCriticalSection(&apArchive->csLock);
 
-    uint64_t uiDirIndex;
-    if (apArchive->FindDirectory(arDirHash, uiDirIndex, 0)) {
-        if (!appHashArray && auiNumHashes) {
-            appHashArray = new BSHash*[auiNumHashes];
-            BSSimpleList<const char*>* pCur = apFileList;
-            for (uint32_t i = 0; i < auiNumHashes; ++i) {
+    uint64_t idirectoryIndex;
+    if (apArchive->FindDirectory(arDirectoryHash, idirectoryIndex, 0)) {
+        if (!apHashArray && aiNumFiles) {
+            apHashArray = new BSHash*[aiNumFiles];
+            BSSimpleList<const char*>* pCur = apFileNameList;
+            for (uint32_t i = 0; i < aiNumFiles; ++i) {
                 const char* pItem = pCur->m_item;
-                appHashArray[i] = new BSHash(pItem, BSHash::HASH_DEFAULT);
+                apHashArray[i] = new BSHash(pItem, BSHash::HASH_DEFAULT);
                 pCur = pCur->m_pkNext;
             }
-            QuickSortHashArray(appHashArray, 0, static_cast<int32_t>(auiNumHashes - 1));
+            QuickSortHashArray(apHashArray, 0, static_cast<int32_t>(aiNumFiles - 1));
         }
 
-        BSDirectoryEntry* pDir = &apArchive->pDirectories[uiDirIndex];
+        BSDirectoryEntry* pDir = &apArchive->pDirectories[idirectoryIndex];
         for (uint64_t i = 0; i < pDir->uiFiles; ++i) {
             BSFileEntry* pFile = &pDir->pFiles[i];
             bool bA = ((apArchive->ucFlags >> 3) & 1) != 0;
@@ -120,18 +120,18 @@ BSHash** ArchiveManager::AddArchiveToFileList(
                 continue;
             }
 
-            int32_t iCmp = arFileHash.WildCardCompare(pFile->kHash);
+            int32_t iCmp = arSearchHash.WildCardCompare(pFile->kHash);
             if (iCmp == 0) {
-                if (auiNumHashes) {
+                if (aiNumFiles) {
                     bool bFound = false;
                     uint32_t uiLow = 0;
-                    uint32_t uiHigh = auiNumHashes;
+                    uint32_t uiHigh = aiNumFiles;
                     uint32_t uiHalf;
                     do {
                         uiHalf = (uiHigh - uiLow) >> 1;
                         uint32_t uiMid = uiLow + uiHalf;
-                        if (pFile->kHash.uiHash >= appHashArray[uiMid]->uiHash) {
-                            if (pFile->kHash.uiHash > appHashArray[uiMid]->uiHash) {
+                        if (pFile->kHash.uiHash >= apHashArray[uiMid]->uiHash) {
+                            if (pFile->kHash.uiHash > apHashArray[uiMid]->uiHash) {
                                 uiLow = uiMid;
                             } else {
                                 bFound = true;
@@ -146,31 +146,31 @@ BSHash** ArchiveManager::AddArchiveToFileList(
                     }
                 }
 
-                char* pFileName = apArchive->GetFileString(uiDirIndex, i);
+                char* pFileName = apArchive->GetFileString(idirectoryIndex, i);
                 size_t ulFileLen = strlen(pFileName);
-                size_t ulPrefixLen = strlen(apPathPrefix);
+                size_t ulPrefixLen = strlen(apBaseFilename);
                 size_t ulTotalLen = ulPrefixLen + 1 + ulFileLen;
                 char* pFullPath = static_cast<char*>(MemoryManager::Instance().Allocate(ulTotalLen, 0, false));
-                strcpy_s(pFullPath, ulTotalLen, apPathPrefix);
+                strcpy_s(pFullPath, ulTotalLen, apBaseFilename);
                 strcat_s(pFullPath, ulTotalLen, pFileName);
                 if (pFullPath) {
-                    if (apFileList->m_item) {
+                    if (apFileNameList->m_item) {
                         BSSimpleList<const char*>* pRaw = static_cast<BSSimpleList<const char*>*>(
                             AllocMemory(sizeof(BSSimpleList<const char*>)));
                         BSSimpleList<const char*>* pNode;
                         if (pRaw) {
-                            const char* pOldItem = apFileList->m_item;
+                            const char* pOldItem = apFileNameList->m_item;
                             pRaw->m_pkNext = 0;
                             pRaw->m_item = pOldItem;
                             pNode = pRaw;
                         } else {
                             pNode = 0;
                         }
-                        pNode->m_pkNext = apFileList->m_pkNext;
-                        apFileList->m_pkNext = pNode;
-                        apFileList->m_item = pFullPath;
+                        pNode->m_pkNext = apFileNameList->m_pkNext;
+                        apFileNameList->m_pkNext = pNode;
+                        apFileNameList->m_item = pFullPath;
                     } else {
-                        apFileList->m_item = pFullPath;
+                        apFileNameList->m_item = pFullPath;
                     }
                 }
             } else if (iCmp < 0) {
@@ -180,5 +180,5 @@ BSHash** ArchiveManager::AddArchiveToFileList(
     }
 
     LeaveCriticalSection(&apArchive->csLock);
-    return appHashArray;
+    return apHashArray;
 }

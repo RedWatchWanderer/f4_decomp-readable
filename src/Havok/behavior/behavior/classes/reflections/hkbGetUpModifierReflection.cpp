@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGetUpModifier(Object* apArg1)
+void cleanupLoadedObjecthkbGetUpModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetUpModifier
 
@@ -60,8 +60,8 @@ void* getVtablehkbGetUpModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbGetUpModifier obj(flag);
-	return *(void**)(&obj);
+	hkbGetUpModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbGetUpModifier
 

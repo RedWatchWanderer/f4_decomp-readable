@@ -131,14 +131,14 @@ struct ShortArray
 	BSTArrayBase          base;       // 10
 };
 
-ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(uint32_t a_capacity, uint32_t a_size)
+ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
 	BSTArrayHeapAllocator_ctor(&allocator);
 	BSTArrayBase_ctor(&base);
 	base.size = 0;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-	if (BSTArrayBase_InitialReserve(&base, functor, a_capacity > a_size ? a_capacity : a_size, sizeof(uint16_t)) && a_size)
-		base.size = a_size;
+	if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, sizeof(uint16_t)) && aiInitialSize)
+		base.size = aiInitialSize;
 	return this;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint
@@ -170,14 +170,14 @@ extern char BSSplatterExtraData_sTag[];
 extern void* BSSplatterExtraData_vftable[];
 void NiExtraData_ctor_BSFixedString(BSSplatterExtraData*, void*);
 
-BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, const BSSplatterData& apArg1)
+BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, const BSSplatterData& aSplatterData)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSSplatterExtraData_sTag);
 	apThis->pVtable = BSSplatterExtraData_vftable;
-	apThis->u18 = apArg1.fAge;
-	apThis->u1c = apArg1.fDuration;
-	apThis->u20 = apArg1.fAlpha;
-	apThis->u24 = apArg1.uiCount;
+	apThis->u18 = aSplatterData.fAge;
+	apThis->u1c = aSplatterData.fDuration;
+	apThis->u20 = aSplatterData.fAlpha;
+	apThis->u24 = aSplatterData.uiCount;
 	return apThis;
 }
 }   // namespace ns_BSSplatterExtraData_ctor
@@ -311,11 +311,11 @@ struct Vector2
     float y;
 };
 
-Vector2* NiPoint2_operator_add(const Vector2* object, Vector2* output, const Vector2* source)
+Vector2* NiPoint2_operator_add(const Vector2* object, Vector2* output, const Vector2* pt)
 {
-    float sourceY = source->y;
+    float sourceY = pt->y;
     *output = *object;
-    output->x += source->x;
+    output->x += pt->x;
     output->y = sourceY + output->y;
     return output;
 }
@@ -368,10 +368,10 @@ uint64_t ScreenSplatterTextureManager_Begin(uint64_t self)
 namespace ns_BSRandom_Bool_float {
 float BSRandom_Float0To1();
 
-bool BSRandom_Bool_float(float value)
+bool BSRandom_Bool_float(float afPercentTrue)
 {
     float result = BSRandom_Float0To1();
-    return value >= result;
+    return afPercentTrue >= result;
 }
 }   // namespace ns_BSRandom_Bool_float
 
@@ -385,10 +385,10 @@ struct UshortArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UshortArray::Clear(bool freeMemory)
+void UshortArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -440,10 +440,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 2);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve
 
@@ -538,10 +538,10 @@ extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_ScreenSplatterText
 namespace ns_RandomBool_float {
 float BSRandom_Float0To1();
 
-bool RandomBool(float value)
+bool RandomBool(float afPercentTrue)
 {
     float result = BSRandom_Float0To1();
-    return value >= result;
+    return afPercentTrue >= result;
 }
 }   // namespace ns_RandomBool_float
 

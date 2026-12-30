@@ -93,11 +93,11 @@ public:
 // src: PC_PDB_2019 0x140791610
 unsigned long long PathingCoverLocation::GetDynamicCoverObstacleTimeStamp()
 {
-    BSTSmartPointer<BSNavmesh> spNavmesh;
-    if (GetNavMesh(spNavmesh))
+    BSTSmartPointer<BSNavmesh> spnavMesh;
+    if (GetNavMesh(spnavMesh))
     {
         NiPointer<BSNavmeshObstacleData> spObstacle;
-        if (spNavmesh->GetObstacleForTriangle(usTriangle, spObstacle))
+        if (spnavMesh->GetObstacleForTriangle(usTriangle, spObstacle))
             return spObstacle->uiTimeStamp;
     }
     return (unsigned long long)-1;

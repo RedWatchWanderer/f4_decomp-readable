@@ -33,9 +33,9 @@ struct Entry
     }
 };
 
-Entry* NiStepRotKey_CreateArray(uint32_t count) throw()
+Entry* NiStepRotKey_CreateArray(uint32_t uiNumKeys) throw()
 {
-    return new Entry[count];
+    return new Entry[uiNumKeys];
 }
 }   // namespace ns_NiStepRotKey_CreateArray
 

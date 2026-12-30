@@ -33,9 +33,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpSphereShape(Object* apArg1)
+void cleanupLoadedObjecthknpSphereShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpSphereShape
 
@@ -67,9 +67,9 @@ void hknpSphereShape_ctor(LocalHkMemoryResourceContainer* self, hkFinishLoadedOb
 void* getVtablehknpSphereShape()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceContainer obj;
-    hknpSphereShape_ctor(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceContainer u;
+    hknpSphereShape_ctor(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehknpSphereShape
 

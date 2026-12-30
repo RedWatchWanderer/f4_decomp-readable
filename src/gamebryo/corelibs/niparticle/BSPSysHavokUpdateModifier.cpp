@@ -203,12 +203,12 @@ struct BSPSysHavokUpdateModifier
 };
 
 // Runs the base handler and, when it accepts, passes the event to the listener.
-bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Event* event)
+bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Event* arStream)
 {
-    bool handled = NiPSysMeshUpdateModifier_RegisterStreamables(event);
+    bool handled = NiPSysMeshUpdateModifier_RegisterStreamables(arStream);
     if (handled && listener)
     {
-        listener->Handle(event);
+        listener->Handle(arStream);
     }
     return handled;
 }
@@ -282,10 +282,10 @@ public:
     NiPSysModifier* modifier;
 };
 
-void BSPSysHavokUpdateModifier::SaveBinary(NiStream& stream)
+void BSPSysHavokUpdateModifier::SaveBinary(NiStream& arStream)
 {
-    NiPSysMeshUpdateModifier::SaveBinary(stream);
-    stream.SaveLinkID(modifier);
+    NiPSysMeshUpdateModifier::SaveBinary(arStream);
+    arStream.SaveLinkID(modifier);
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_SaveBinary
 
@@ -579,18 +579,18 @@ class BSPSysHavokUpdateModifier;
 
 // src: RTTI (slot 40 of BSPSysHavokUpdateModifier's vtable) and a reasoned name. Updates every active particle's mesh
 // for the particle's age and stamps the particle with the current time.
-bool Update(BSPSysHavokUpdateModifier* modifier, float time, ParticleData* data)
+bool Update(BSPSysHavokUpdateModifier* modifier, float afTime, ParticleData* apData)
 {
-    for (uint16_t i = 0; i < data->activeCount; ++i) {
-        ParticleRecord* particle = &data->particles[i];
-        ParticleMeshObject* mesh = data->meshes->children[i];
-        NiUpdateData update;
-        update.time = particle->age;
-        update.culler = 0;
-        update.flags = 1;
-        update.FadeNodeDepth = 0;
-        mesh->Update(update, 0);
-        particle->lastUpdate = time;
+    for (uint16_t i = 0; i < apData->activeCount; ++i) {
+        ParticleRecord* particle = &apData->particles[i];
+        ParticleMeshObject* mesh = apData->meshes->children[i];
+        NiUpdateData updateData;
+        updateData.time = particle->age;
+        updateData.culler = 0;
+        updateData.flags = 1;
+        updateData.FadeNodeDepth = 0;
+        mesh->Update(updateData, 0);
+        particle->lastUpdate = afTime;
     }
     return true;
 }
@@ -1284,10 +1284,10 @@ struct Object {
     void NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* a_object);
 };
 
-void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* a_object)
+void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiPSysRotationModifier_Release
@@ -1301,9 +1301,9 @@ struct NiParticleInfo {
 };
 
 // src: reasoned - float accessor at offset 0x14
-void NiParticleInfo::SetLastUpdate(float value)
+void NiParticleInfo::SetLastUpdate(float aLastUpdate)
 {
-    m_fLastUpdate = value;
+    m_fLastUpdate = aLastUpdate;
 }
 }   // namespace ns_NiParticleInfo_SetLastUpdate
 

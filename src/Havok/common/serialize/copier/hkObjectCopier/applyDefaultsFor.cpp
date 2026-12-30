@@ -6,15 +6,15 @@
 int objectCopier_calcCArraySize(const hkClassMember* member);
 
 // src: PC_PDB_2019 0x1419cb360
-hkResult applyDefaultsFor(const hkClass& klass, const hkClassMember& member, int memberIndex, hkStreamWriter* writer)
+hkResult applyDefaultsFor(const hkClass& klass, const hkClassMember& mem, int memberIndex, hkStreamWriter* writer)
 {
 	hkResult result = klass.getDefault(memberIndex, writer);
-	if (member.getType() == hkClassMember::TYPE_STRUCT)
+	if (mem.getType() == hkClassMember::TYPE_STRUCT)
 	{
-		const hkClass* structClass = member.getClass();
+		const hkClass* structClass = mem.getClass();
 		if (structClass)
 		{
-			int arraySize = objectCopier_calcCArraySize(&member);
+			int arraySize = objectCopier_calcCArraySize(&mem);
 			for (int i = 0; i < arraySize; ++i)
 			{
 				for (int j = 0; j < structClass->getNumMembers(); ++j)

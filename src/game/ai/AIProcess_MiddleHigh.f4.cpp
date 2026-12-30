@@ -119,7 +119,7 @@ unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsig
 extern unsigned EquippedWeaponData_GetClassType_local_static_guard,EquippedWeaponData_GetClassType_uitype;extern char str_EquippedWeaponData[];void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned*,const char*,unsigned,bool);
 class EquippedItem{public:Instance item;BGSEquipSlot* slot;Index index;EquippedWeaponData* data;void LoadGame(BGSLoadFormBuffer*);};
 // src: PC_PDB_2019 0x140e6e8c0
-void EquippedItem::LoadGame(BGSLoadFormBuffer* b){item.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(b);unsigned formid=0;b->BGSLoadGameBuffer_LoadFormID(&formid);slot=dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formid));index.BGSEquipIndex_LoadGame(b);unsigned type=0;b->BGSLoadGameBuffer_LoadDataEndian(&type,4,4);if(type){unsigned crc;if(!(EquippedWeaponData_GetClassType_local_static_guard&1)){EquippedWeaponData_GetClassType_local_static_guard|=1;unsigned generated;BSCRC32_GenerateCRC_char_ForceCaseMode(&generated,str_EquippedWeaponData,0,false);crc=generated;EquippedWeaponData_GetClassType_uitype=crc;}else crc=EquippedWeaponData_GetClassType_uitype;EquippedWeaponData* created=0;if(type==crc)created=new EquippedWeaponData;EquippedWeaponData* old=data;if(old!=created){if(created)_InterlockedIncrement(&created->count);data=created;if(old&&!_InterlockedDecrement(&old->count))old->Release();}data->Load(b,this);}}
+void EquippedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){item.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);unsigned formid=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&formid);slot=dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formid));index.BGSEquipIndex_LoadGame(apLoadGameBuffer);unsigned uidataType=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uidataType,4,4);if(uidataType){unsigned crc;if(!(EquippedWeaponData_GetClassType_local_static_guard&1)){EquippedWeaponData_GetClassType_local_static_guard|=1;unsigned generated;BSCRC32_GenerateCRC_char_ForceCaseMode(&generated,str_EquippedWeaponData,0,false);crc=generated;EquippedWeaponData_GetClassType_uitype=crc;}else crc=EquippedWeaponData_GetClassType_uitype;EquippedWeaponData* created=0;if(uidataType==crc)created=new EquippedWeaponData;EquippedWeaponData* old=data;if(old!=created){if(created)_InterlockedIncrement(&created->count);data=created;if(old&&!_InterlockedDecrement(&old->count))old->Release();}data->Load(apLoadGameBuffer,this);}}
 }   // namespace ns_EquippedItem_LoadGame
 
 // @f4 0x140e6ee50
@@ -1003,10 +1003,10 @@ void AIProcess::ClearFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState)
 {
     if (!middleHigh)
         return;
-    NiPointer<TESObjectREFR> spFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(middleHigh->hOccupiedFurniture, spFurniture);
-    if (spFurniture)
-        spFurniture->SetMarkerReserved(middleHigh->uiOccupiedMarker, &arActor, false, false);
+    NiPointer<TESObjectREFR> spcurrentFurniture;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(middleHigh->hOccupiedFurniture, spcurrentFurniture);
+    if (spcurrentFurniture)
+        spcurrentFurniture->SetMarkerReserved(middleHigh->uiOccupiedMarker, &arActor, false, false);
     if (!arActor.kActorState.IsInFurniture())
         ClearOccupiedFurniture(arActor, aNewState);
     else if (aNewState == SIT_SLEEP_STATE_NORMAL)
@@ -1381,12 +1381,12 @@ void AIProcess::SetTarget_MiddleHigh(Actor* apActor, RefHandle ahRef)
 {
     if (ahRef != hTarget)
     {
-        NiPointer<TESObjectREFR> spref;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, spref);
         NiPointer<TESObjectREFR> sptarget;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, sptarget);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
 
-        if (spref)
+        if (sptarget)
         {
             MiddleHighUtil::ClearReservation(*this, *pMiddleHigh);
         }
@@ -1394,11 +1394,11 @@ void AIProcess::SetTarget_MiddleHigh(Actor* apActor, RefHandle ahRef)
         GetRunningPackage()->SetTarget(ahRef);
         hTarget = ahRef;
 
-        if (sptarget)
+        if (spref)
         {
             if (CurrentPackage.pPackage && CurrentPackage.pPackage->GetShouldReserveTarget())
             {
-                pMiddleHigh->uiReservedMarkerIndex = sptarget->SetFirstFreeMarkerReserved(apActor, true);
+                pMiddleHigh->uiReservedMarkerIndex = spref->SetFirstFreeMarkerReserved(apActor, true);
             }
         }
     }
@@ -1837,7 +1837,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e708a0
-void AIProcess::ResolveEquipmentQueue(Actor* actor)
+void AIProcess::ResolveEquipmentQueue(Actor* apActor)
 {
     if (!middleHigh || !middleHigh->equipmentQueue) {
         return;
@@ -1851,10 +1851,10 @@ void AIProcess::ResolveEquipmentQueue(Actor* actor)
         *link = entry->pNext;
         if (entry->bEquip) {
             BGSObjectInstance instance(entry->pObject, 0);
-            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, instance, entry->EquipParams_uiStackID, entry->EquipParams_uiNumber, entry->EquipParams_pEquipSlot, false, entry->EquipParams_bForceEquip, entry->EquipParams_bPlayEquipSounds, entry->EquipParams_bApplyNow, entry->EquipParams_bLocked);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(apActor, instance, entry->EquipParams_uiStackID, entry->EquipParams_uiNumber, entry->EquipParams_pEquipSlot, false, entry->EquipParams_bForceEquip, entry->EquipParams_bPlayEquipSounds, entry->EquipParams_bApplyNow, entry->EquipParams_bLocked);
         } else {
             BGSObjectInstance instance(entry->pObject, 0);
-            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(actor, instance, entry->EquipParams_uiNumber, entry->EquipParams_pEquipSlot, 0xFFFFFFFF, false, entry->EquipParams_bForceEquip, entry->EquipParams_bPlayEquipSounds, entry->EquipParams_bApplyNow, entry->EquipParams_pSlotBeingReplaced);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(apActor, instance, entry->EquipParams_uiNumber, entry->EquipParams_pEquipSlot, 0xFFFFFFFF, false, entry->EquipParams_bForceEquip, entry->EquipParams_bPlayEquipSounds, entry->EquipParams_bApplyNow, entry->EquipParams_pSlotBeingReplaced);
         }
         delete entry;
     }
@@ -2217,11 +2217,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e72e30
-bool AIProcess::GetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil>& util) const
+bool AIProcess::GetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil>& arRagdollPen) const
 {
-    BSTSmartPointer<bhkRagdollPenetrationUtil> nullUtil;
-    util = middleHigh ? middleHigh->spRagdollPenetrationUtil : nullUtil;
-    return util.get() != nullptr;
+    BSTSmartPointer<bhkRagdollPenetrationUtil> spempty;
+    arRagdollPen = middleHigh ? middleHigh->spRagdollPenetrationUtil : spempty;
+    return arRagdollPen.get() != nullptr;
 }
 }   // namespace ns_AIProcess_GetRagdollPenetrationUtil
 
@@ -5643,13 +5643,13 @@ struct AIProcess
     void* AIProcess_GetCurrentMuzzleFlash(void* key, void* unused);
 };
 
-void* AIProcess::AIProcess_GetCurrentMuzzleFlash(void* key, void* unused)
+void* AIProcess::AIProcess_GetCurrentMuzzleFlash(void* aEquipIndex, void* unused)
 {
     void* value = NULL;
-    Pointer result;
-    if (AIProcess_GetEquippedWeaponData(this, key, &result))
+    Pointer spequippedWeaponData;
+    if (AIProcess_GetEquippedWeaponData(this, aEquipIndex, &spequippedWeaponData))
     {
-        value = result.object->value;
+        value = spequippedWeaponData.object->value;
     }
     return value;
 }
@@ -5691,13 +5691,13 @@ struct AIProcess
     void* AIProcess_GetAimModel(void* key, void* unused);
 };
 
-void* AIProcess::AIProcess_GetAimModel(void* key, void* unused)
+void* AIProcess::AIProcess_GetAimModel(void* aEquipIndex, void* unused)
 {
     void* value = NULL;
-    Pointer result;
-    if (AIProcess_GetEquippedWeaponData(this, key, &result))
+    Pointer spequippedWeaponData;
+    if (AIProcess_GetEquippedWeaponData(this, aEquipIndex, &spequippedWeaponData))
     {
-        value = result.object->value;
+        value = spequippedWeaponData.object->value;
     }
     return value;
 }
@@ -5900,19 +5900,19 @@ void AIProcess::RefreshClothExtraDataCache(const Actor& actor) {
     if (ClothCache* cache = AccessClothExtraDataCache(actor))
         cache->Clear();
 
-    ClothArena cloth;
+    ClothArena localClothCache;
     NiAVObject* root = actor.Get3D(false);
     if (root) {
-        CollectRootCloth visitor = {*this, cloth};
+        CollectRootCloth visitor = {*this, localClothCache};
         BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc(root, visitor);
     }
     if (BipedAnim* biped = actor.GetBiped(false).get()) {
         for (unsigned int slot = 0; slot < 44; ++slot) {
-            CollectBipedCloth visitor = {cloth};
+            CollectBipedCloth visitor = {localClothCache};
             BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(biped->objects[slot].partClone, visitor);
         }
     }
-    if (!cloth.Empty()) {
+    if (!localClothCache.Empty()) {
         ClothCache* cache = AccessClothExtraDataCache(actor);
         if (!cache && actor.GetEditorDead() && root) {
             EditorDeadClothCacheExtraData* extra = 0;
@@ -5922,7 +5922,7 @@ void AIProcess::RefreshClothExtraDataCache(const Actor& actor) {
             cache = &extra->cache;
         }
         if (cache)
-            cloth.CopyTo(*cache);
+            localClothCache.CopyTo(*cache);
     }
 }
 }   // namespace ns_AIProcess_RefreshClothExtraDataCache
@@ -6006,9 +6006,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e797c0
-void AIProcess::AddPerkEntry(BGSPerkEntry* entry)
+void AIProcess::AddPerkEntry(BGSPerkEntry* apPerkEntry)
 {
-    BGSPerkEntry* const perkEntry = entry;
+    BGSPerkEntry* const perkEntry = apPerkEntry;
     if (middleLow) {
         if (!middleLow->perkData)
             middleLow->perkData = new AIPerkData;
@@ -6016,7 +6016,7 @@ void AIProcess::AddPerkEntry(BGSPerkEntry* entry)
             const unsigned char point = static_cast<BGSEntryPointPerkEntry*>(perkEntry)->GetEntryPoint();
             if (point < AIPerkData::kEntryPointCount) {
                 BSTArray<BGSPerkEntry*>& entries = middleLow->perkData->entries[point];
-                const unsigned int index = FindFirstGreaterEqualSorted(entries, entry, BGSPerk_PerkEntryPrioritySortFunction);
+                const unsigned int index = FindFirstGreaterEqualSorted(entries, apPerkEntry, BGSPerk_PerkEntryPrioritySortFunction);
                 if (index != static_cast<unsigned int>(-1)) {
                     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&entries.allocator);
                     if (BSTArrayBase_InsertUninitialized(entries.array, allocator, entries.allocator.data,
@@ -6112,25 +6112,25 @@ class AIProcess {
 };
 
 // src: PC_PDB_2019 0x140e7bea0
-void AIProcess::AddCommandedActor(CommandedActorData& actorData, Actor* commander)
+void AIProcess::AddCommandedActor(CommandedActorData& arCommandedActorData, Actor* apProcessOwner)
 {
     if (!middleHigh)
         return;
 
-    CommandedActorSearch search = { nullptr, actorData, false };
-    BSTArray_ForEach_CommandedActorData(&middleHigh->commandedActors, &search);
-    if (search.alreadyCommanded)
+    CommandedActorSearch searchFunctor = { nullptr, arCommandedActorData, false };
+    BSTArray_ForEach_CommandedActorData(&middleHigh->commandedActors, &searchFunctor);
+    if (searchFunctor.alreadyCommanded)
         return;
 
     if (!pSaveLoadGame->IsLoading()) {
-        float maximum = static_cast<float>(iMaxSummonedCreatures_uValue_str);
-        BGSObjectInstance source(actorData.effect ? actorData.effect->magicItem : nullptr, nullptr);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModMaxCommandedActors, commander, &source, &maximum);
-        const int whole = static_cast<int>(maximum);
-        const float roundedMaximum = static_cast<float>(whole + (maximum - static_cast<float>(whole) >= real_3f000000));
+        float fmaxCommandedCreatures = static_cast<float>(iMaxSummonedCreatures_uValue_str);
+        BGSObjectInstance spellInstance(arCommandedActorData.effect ? arCommandedActorData.effect->magicItem : nullptr, nullptr);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModMaxCommandedActors, apProcessOwner, &spellInstance, &fmaxCommandedCreatures);
+        const int whole = static_cast<int>(fmaxCommandedCreatures);
+        const float roundedMaximum = static_cast<float>(whole + (fmaxCommandedCreatures - static_cast<float>(whole) >= real_3f000000));
         int excess = middleHigh->commandedActors.size - static_cast<int>(roundedMaximum) + 1;
         if (excess > 0) {
-            CommandedActorData* weakest = search.weakest;
+            CommandedActorData* weakest = searchFunctor.weakest;
             do {
                 if (weakest) {
                     if (weakest->effect)
@@ -6138,15 +6138,15 @@ void AIProcess::AddCommandedActor(CommandedActorData& actorData, Actor* commande
                     RemoveCommandedActor(*weakest);
                 }
                 if (--excess) {
-                    search.weakest = nullptr;
-                    search.alreadyCommanded = false;
-                    BSTArray_ForEach_CommandedActorData(&middleHigh->commandedActors, &search);
-                    weakest = search.weakest;
+                    searchFunctor.weakest = nullptr;
+                    searchFunctor.alreadyCommanded = false;
+                    BSTArray_ForEach_CommandedActorData(&middleHigh->commandedActors, &searchFunctor);
+                    weakest = searchFunctor.weakest;
                 }
             } while (excess > 0);
         }
     }
-    middleHigh->commandedActors.Add(actorData);
+    middleHigh->commandedActors.Add(arCommandedActorData);
 }
 }   // namespace ns_AIProcess_AddCommandedActor
 
@@ -6541,107 +6541,107 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e7d130
-void AIProcess::UpdateMiddleHigh(Actor* actor)
+void AIProcess::UpdateMiddleHigh(Actor* apActor)
 {
-    if (!actor)
+    if (!apActor)
         return;
-    if (!actor->Get3D() || actor->IsDeleted() || actor->IsDisabled() || !actor->parentCell ||
-        actor->parentCell->loadState != TESObjectCELL::kAttached || actor->actorState.GetLifeState() == ActorState::kUnconscious) {
+    if (!apActor->Get3D() || apActor->IsDeleted() || apActor->IsDisabled() || !apActor->parentCell ||
+        apActor->parentCell->loadState != TESObjectCELL::kAttached || apActor->actorState.GetLifeState() == ActorState::kUnconscious) {
         ComputeLastTimeProcessed();
         return;
     }
 
-    if (actor->actorState.GetLifeState() == ActorState::kRecycle) {
+    if (apActor->actorState.GetLifeState() == ActorState::kRecycle) {
         SmartPtr resolvedTarget;
-        ResolveCurrentTarget(actor->GetCurrentTarget(), resolvedTarget);
-        actor->SetCurrentTarget(nullptr);
+        ResolveCurrentTarget(apActor->GetCurrentTarget(), resolvedTarget);
+        apActor->SetCurrentTarget(nullptr);
         const ResolvedReference target(resolvedTarget.pointer);
         if (target.get()) {
-            actor->SetPosition(target->position, true);
+            apActor->SetPosition(target->position, true);
             TESObjectCELL* targetCell = target->parentCell;
             TESWorldSpace* targetWorld = target->GetWorldspace();
-            TESObjectREFR::MoveRefToNewSpace(actor, targetCell, targetWorld);
+            TESObjectREFR::MoveRefToNewSpace(apActor, targetCell, targetWorld);
         }
-        actor->Resurrect(true, true);
+        apActor->Resurrect(true, true);
         if (middleHigh)
             middleHigh->furnitureState = 0;
-        TESObjectCELL* cell = actor->parentCell;
+        TESObjectCELL* cell = apActor->parentCell;
         if (cell && tes_2->IsCellLoaded(cell, false)) {
-            actor->Set3D(nullptr, true);
+            apActor->Set3D(nullptr, true);
             ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            loader->QueueReference(actor, tes_2->GetCellPriority(cell, nullptr), false);
+            loader->QueueReference(apActor, tes_2->GetCellPriority(cell, nullptr), false);
         }
         return;
     }
 
-    const bool changedPackage = CheckforNewPackage(actor, false);
+    const bool changedPackage = CheckforNewPackage(apActor, false);
     TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
-    if (changedPackage || (!package && !Actor_IsPathingComplete(actor)))
-        ClearCurrentDataforProcess(actor);
+    if (changedPackage || (!package && !Actor_IsPathingComplete(apActor)))
+        ClearCurrentDataforProcess(apActor);
     package = AIProcess_GetPackageThatIsRunning_2(this);
-    ResetTarget(actor);
+    ResetTarget(apActor);
     if (changedPackage) {
-        actor->AlertAccompanyToPackageChange();
-        SetLocationForPackage(actor, false);
+        apActor->AlertAccompanyToPackageChange();
+        SetLocationForPackage(apActor, false);
     }
-    UpdateTimers(*actor, appTimer_fDelta);
-    UpdateAnimGraphEventTimeout(*actor, appTimer_fDelta);
+    UpdateTimers(*apActor, appTimer_fDelta);
+    UpdateAnimGraphEventTimeout(*apActor, appTimer_fDelta);
 
-    if (package && package->procedureType != kNoProcedureType && !package->IsWaiting() && CanProcessPackage(actor, package)) {
+    if (package && package->procedureType != kNoProcedureType && !package->IsWaiting() && CanProcessPackage(apActor, package)) {
         const PACKAGE_PROCEDURE_TYPE procedureType = package->procedureType;
         const int procedureIndex = GetProcedureIndexRunning();
         switch (Procedure_Action[procedureType][procedureIndex]) {
         case kTravel:
-            ProcessTravel(actor, changedPackage, true, TESObjectREFR::kActor, false);
+            ProcessTravel(apActor, changedPackage, true, TESObjectREFR::kActor, false);
             break;
         case kAvoidArea:
-            ProcessAvoidArea_Low(actor);
+            ProcessAvoidArea_Low(apActor);
             break;
         case kActivate:
-            ProcessActivate_MiddleHigh(actor, true);
+            ProcessActivate_MiddleHigh(apActor, true);
             break;
         case kAdvanceTwice:
-            AddToProcedureIndexRunning(actor, 2);
+            AddToProcedureIndexRunning(apActor, 2);
             break;
         case kLand:
-            ProcessLand_Low(actor);
+            ProcessLand_Low(apActor);
             break;
         case kAmbushWait:
-            ProcessAmbushWait_Low(actor);
+            ProcessAmbushWait_Low(apActor);
             break;
         case kNotify:
-            ProcessNotify(actor);
+            ProcessNotify(apActor);
             break;
         case kRemoveWorn:
-            ProcessRemoveWorn(actor, true);
+            ProcessRemoveWorn(apActor, true);
             break;
         case kFleeNonCombat:
-            ProcessFleeNonCombat_MiddleHigh(actor);
+            ProcessFleeNonCombat_MiddleHigh(apActor);
             break;
         case kAcquire:
-            ProcessAcquire_MiddleHigh(actor);
+            ProcessAcquire_MiddleHigh(apActor);
             break;
         case kUseItem:
         case kUseItemAtTarget:
-            ProcessUseItem_Low_Generic(actor);
+            ProcessUseItem_Low_Generic(apActor);
             break;
         case kFollowWithoutAdvance:
-            ProcessFollow_MiddleHigh(actor, true, -1);
+            ProcessFollow_MiddleHigh(apActor, true, -1);
             break;
         case kStartEscort: {
             if (!packageTarget.HasValue()) {
-                SetTargetForPackage(actor);
+                SetTargetForPackage(apActor);
                 if (!packageTarget.HasValue()) {
-                    AddToProcedureIndexRunning(actor, 1);
-                    Actor_IsPathingComplete(actor);
+                    AddToProcedureIndexRunning(apActor, 1);
+                    Actor_IsPathingComplete(apActor);
                 }
             }
             NiPointer<TESObjectREFR> resolvedTarget;
             RefrHandleManager::GetSmartPointer(packageTarget, resolvedTarget);
             const ResolvedReference target(resolvedTarget.get());
             if (target.get() != pPlayer_2)
-                CreateFollowforEscort(actor, package);
-            AddToProcedureIndexRunning(actor, 1);
+                CreateFollowforEscort(apActor, package);
+            AddToProcedureIndexRunning(apActor, 1);
             break;
         }
         case kTravelToTarget: {
@@ -6649,31 +6649,31 @@ void AIProcess::UpdateMiddleHigh(Actor* actor)
             RefrHandleManager::GetSmartPointer(packageTarget, resolvedTarget);
             TESObjectREFR* targetRef = resolvedTarget.get();
             if (!targetRef) {
-                SetTargetForPackage(actor);
+                SetTargetForPackage(apActor);
                 RefrHandleManager::GetSmartPointer(packageTarget, resolvedTarget);
                 targetRef = resolvedTarget.get();
             }
             const ResolvedReference target(targetRef);
             if (!target.get() || target->IsDeleted())
-                AddToProcedureIndexRunning(actor, 1);
+                AddToProcedureIndexRunning(apActor, 1);
             if (!package->IsWaiting()) {
-                if (actor->GetCurrentPackage()->packageType == TESPackage::kFollowPackage) {
+                if (apActor->GetCurrentPackage()->packageType == TESPackage::kFollowPackage) {
                     const PackageTarget* followTarget = currentPackage.GetPackage()->GetPackageTarget();
                     const float radius = static_cast<float>(followTarget->GetTargValue());
-                    const float distanceSquared = actor->GetDistanceSqFromReference(target.get(), false, false, true);
+                    const float distanceSquared = apActor->GetDistanceSqFromReference(target.get(), false, false, true);
                     if (!(distanceSquared > radius * radius))
-                        AddToProcedureIndexRunning(actor, 1);
+                        AddToProcedureIndexRunning(apActor, 1);
                 } else {
                     int targetDistance = package->target->GetTargValue();
                     if (targetDistance <= 0)
                         targetDistance = 200;
-                    const float radius = actor->parentCell->IsInterior() ? fAIEscortWaitDistanceInterior.uValue.f :
+                    const float radius = apActor->parentCell->IsInterior() ? fAIEscortWaitDistanceInterior.uValue.f :
                         static_cast<float>(targetDistance) * fAIEscortWaitDistanceExterior.uValue.f;
-                    const float distanceSquared = actor->GetDistanceSqFromReference(target.get(), false, false, true);
+                    const float distanceSquared = apActor->GetDistanceSqFromReference(target.get(), false, false, true);
                     if (!(distanceSquared > radius * radius * 0.25f))
-                        AddToProcedureIndexRunning(actor, 1);
+                        AddToProcedureIndexRunning(apActor, 1);
                 }
-            } else if (!pPlayer_2->IsPlayerFollower(actor)) {
+            } else if (!pPlayer_2->IsPlayerFollower(apActor)) {
                 const int followerLimit = iNumberActorsAllowedToFollowPlayer.uValue.i;
                 if (pPlayer_2->GetNumberOfFollowers() < followerLimit)
                     package->SetWaiting(false);
@@ -6681,46 +6681,46 @@ void AIProcess::UpdateMiddleHigh(Actor* actor)
             break;
         }
         case kGetUp:
-            ProcessGetUp(actor);
-            if (actor->actorState.GetSitSleepState() == kNotSittingOrSleeping)
-                AddToProcedureIndexRunning(actor, 1);
+            ProcessGetUp(apActor);
+            if (apActor->actorState.GetSitSleepState() == kNotSittingOrSleeping)
+                AddToProcedureIndexRunning(apActor, 1);
             break;
         case kActivateTarget:
-            ProcessActivate_MiddleHigh(actor, false);
+            ProcessActivate_MiddleHigh(apActor, false);
             break;
         case kEat:
-            ProcessEat_MiddleHigh(*actor);
+            ProcessEat_MiddleHigh(*apActor);
             break;
         case kFollow:
-            ProcessFollow(actor, true, -1, false);
+            ProcessFollow(apActor, true, -1, false);
             break;
         case kEscort:
-            ProcessEscort_MiddleHigh(actor);
+            ProcessEscort_MiddleHigh(apActor);
             break;
         case kDialogue:
-            ProcessDialogue_MiddleHigh(actor);
+            ProcessDialogue_MiddleHigh(apActor);
             break;
         case kDialogueActivate:
-            ProcessDialogueActivate_MiddleHigh(actor);
+            ProcessDialogueActivate_MiddleHigh(apActor);
             break;
         case kAlarm:
-            ProcessAlarm_MiddleHigh(actor);
+            ProcessAlarm_MiddleHigh(apActor);
             break;
         case kPursue:
-            ProcessPursue(actor, 0);
+            ProcessPursue(apActor, 0);
             break;
         case kFlee:
-            ProcessFlee(actor);
+            ProcessFlee(apActor);
             break;
         case kCustom:
-            ProcessCustom(actor, changedPackage, false, appTimer_fDelta);
+            ProcessCustom(apActor, changedPackage, false, appTimer_fDelta);
             break;
         case kMovementBlocked:
-            ProcessMovementBlocked(actor);
+            ProcessMovementBlocked(apActor);
             break;
         case kDone: {
             if (!IsPackageDoneOnce() && !package->GetIsCreated() && package->IsInterruptPackage()) {
-                PackageDone(actor, package);
+                PackageDone(apActor, package);
                 SetByteBitAtDEMask20(reinterpret_cast<unsigned char*>(this), true);
             }
             if (package->procedureType == kUseWeaponProcedureType) {
@@ -6730,16 +6730,16 @@ void AIProcess::UpdateMiddleHigh(Actor* actor)
                 const TESUseWeaponPackageData* weaponData = TESPackage_GetPatrolPackageData(package);
                 if (weaponData && !weaponData->repeat) {
                     SetCurrentActionComplete(true);
-                    ClearCurrentDataforProcess(actor);
-                    ClearCurrentPackage(*actor);
-                    CheckforNewPackage(actor, true);
+                    ClearCurrentDataforProcess(apActor);
+                    ClearCurrentPackage(*apActor);
+                    CheckforNewPackage(apActor, true);
                 }
                 return;
             }
             const unsigned char packageType = package->packageType;
             if (packageType == TESPackage::kEatPackage || packageType == TESPackage::kSleepPackage ||
-                (packageType == TESPackage::kTravelPackage && !package->IsActorAtLocation(actor, false, real_bf800000, false))) {
-                AddToProcedureIndexRunning(actor, -1);
+                (packageType == TESPackage::kTravelPackage && !package->IsActorAtLocation(apActor, false, real_bf800000, false))) {
+                AddToProcedureIndexRunning(apActor, -1);
                 return;
             }
             switch (package->procedureType) {
@@ -6747,36 +6747,36 @@ void AIProcess::UpdateMiddleHigh(Actor* actor)
             case kCustomInterruptProcedureType:
             case kCustomProcedureType48:
             case kCustomProcedureType49:
-                ProcessCustom(actor, changedPackage, true, appTimer_fDelta);
+                ProcessCustom(apActor, changedPackage, true, appTimer_fDelta);
                 break;
             default:
                 break;
             }
             if (package->GetOncePerDay())
-                actor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+                apActor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             if (package->schedule.duration != 0)
                 break;
 
             ClearTarget();
             if (middleHigh && middleHigh->interruptPackage.package) {
                 TESPackage* interrupt = middleHigh->interruptPackage.package;
-                middleHigh->interruptPackage.Clear(*actor);
+                middleHigh->interruptPackage.Clear(*apActor);
                 SetEvalTimer(0.0f);
                 SetProcedureEvalTimer(0.0f);
                 if (interrupt)
                     SetupNewPackage();
             } else if (currentPackage.package->GetIsCreated()) {
-                ClearCurrentPackage(*actor);
-                Actor_IsPathingComplete(actor);
+                ClearCurrentPackage(*apActor);
+                Actor_IsPathingComplete(apActor);
             }
             if (activationData)
                 ReleaseOwner(activationData, 1);
             activationData = nullptr;
             while (objectsToAcquire.m_pkNext || objectsToAcquire.m_item) {
-                ObjectstoAcquire* item = objectsToAcquire.m_item;
-                if (item)
-                    ReleaseOwner(reinterpret_cast<Owner*>(item), 1);
-                BSSimpleList_ObjectstoAcquire_Remove(&objectsToAcquire, item, nullptr, nullptr);
+                ObjectstoAcquire* pobj = objectsToAcquire.m_item;
+                if (pobj)
+                    ReleaseOwner(reinterpret_cast<Owner*>(pobj), 1);
+                BSSimpleList_ObjectstoAcquire_Remove(&objectsToAcquire, pobj, nullptr, nullptr);
             }
             while (acquiredReferences.m_pkNext) {
                 BSSimpleList<TESObjectREFR*>* next = acquiredReferences.m_pkNext->m_pkNext;
@@ -6796,9 +6796,9 @@ void AIProcess::UpdateMiddleHigh(Actor* actor)
         }
     }
 
-    if (!Actor_IsWaitingOnPath(actor))
-        actor->currentProcess->ComputeLastTimeProcessed();
-    HandleExtraArrow3DUpdate(actor, false);
+    if (!Actor_IsWaitingOnPath(apActor))
+        apActor->currentProcess->ComputeLastTimeProcessed();
+    HandleExtraArrow3DUpdate(apActor, false);
 }
 }   // namespace ns_AIProcess_UpdateMiddleHigh_AIProcess_MiddleHigh
 
@@ -7092,170 +7092,170 @@ extern "C" bool Actor_IsPathingComplete(const Actor* actor);
 extern "C" bool Actor_IsWaitingOnPath(const Actor* actor);
 
 // src: PC_PDB_2019 0x140e7dbd0
-void AIProcess::UpdateMiddleHigh(Actor* actor, float deltaTime)
+void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
 {
     bool advance = true;
-    if (TESObjectREFR_GetRefPersists(actor)) {
-        CheckforNewPackage(actor, true);
+    if (TESObjectREFR_GetRefPersists(apActor)) {
+        CheckforNewPackage(apActor, true);
         TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
-        ResetTarget(actor);
+        ResetTarget(apActor);
         if (package && package->procedureType != kNoProcedureList && !package->IsWaiting() &&
-            CanProcessPackage(actor, package)) {
+            CanProcessPackage(apActor, package)) {
             while (advance) {
                 const PACKAGE_PROCEDURE_TYPE procedureType = package->procedureType;
                 const int procedureIndex = GetProcedureIndexRunning();
                 switch (Procedure_Action[procedureType][procedureIndex]) {
                 case kTravel: {
                     TESObjectREFR* location = nullptr;
-                    NiPointer<TESObjectREFR> locationRef;
-                    ObjectRefHandleManager::GetSmartPointer(locationHandle, locationRef);
+                    NiPointer<TESObjectREFR> spgeneric;
+                    ObjectRefHandleManager::GetSmartPointer(locationHandle, spgeneric);
                     if (package->location)
                         location = package->location->GetLocReference();
-                    TESObjectREFR* resolvedLocation = locationRef.get();
+                    TESObjectREFR* resolvedLocation = spgeneric.get();
                     const RetainedReference retainedLocation(resolvedLocation);
                     if (resolvedLocation && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
                         location = resolvedLocation;
-                    const ActorState& state = actor->actorState;
+                    const ActorState& state = apActor->actorState;
                     if (state.GetSitSleepState() != kNotSittingOrSleeping &&
-                        !actor->GetCurrentPackage()->IsActorAtLocation(actor, false, -1.0f, false) && middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    ProcessTravel(actor, true, true, -1, false);
-                    advance = state.GetSitSleepState() == kNotSittingOrSleeping && actor->GetCurrentPackage() &&
-                              actor->GetCurrentPackage()->packageType != TESPackage::kTravelPackage &&
-                              actor->GetCurrentPackage()->IsActorAtLocation(actor, false, -1.0f, false) &&
-                              Actor_GetProcessLevel(actor) == kMiddleHighProcess && (!location || !location->IsFurniture());
+                        !apActor->GetCurrentPackage()->IsActorAtLocation(apActor, false, -1.0f, false) && middleHigh)
+                        apActor->StopInteractingQuick(true, true, true);
+                    ProcessTravel(apActor, true, true, -1, false);
+                    advance = state.GetSitSleepState() == kNotSittingOrSleeping && apActor->GetCurrentPackage() &&
+                              apActor->GetCurrentPackage()->packageType != TESPackage::kTravelPackage &&
+                              apActor->GetCurrentPackage()->IsActorAtLocation(apActor, false, -1.0f, false) &&
+                              Actor_GetProcessLevel(apActor) == kMiddleHighProcess && (!location || !location->IsFurniture());
                     break;
                 }
                 case kActivate:
-                    advance = ProcessActivateOneHour(actor);
+                    advance = ProcessActivateOneHour(apActor);
                     break;
                 case kAvoidArea:
-                    ProcessAvoidArea_Low(actor);
+                    ProcessAvoidArea_Low(apActor);
                     advance = false;
                     break;
                 case kDialogue:
-                    ProcessDialogue_MiddleHigh(actor);
+                    ProcessDialogue_MiddleHigh(apActor);
                     advance = false;
                     break;
                 case kAdvanceTwice:
-                    AddToProcedureIndexRunning(actor, 2);
+                    AddToProcedureIndexRunning(apActor, 2);
                     break;
                 case kGetUp:
                     if (middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    AddToProcedureIndexRunning(actor, 1);
+                        apActor->StopInteractingQuick(true, true, true);
+                    AddToProcedureIndexRunning(apActor, 1);
                     break;
                 case kAdvance:
-                    AddToProcedureIndexRunning(actor, 1);
+                    AddToProcedureIndexRunning(apActor, 1);
                     advance = false;
                     break;
                 case kNotify:
-                    ProcessNotify(actor);
+                    ProcessNotify(apActor);
                     advance = false;
                     break;
                 case kMovementBlocked:
-                    ProcessMovementBlocked(actor);
+                    ProcessMovementBlocked(apActor);
                     advance = false;
                     break;
                 case kRemoveWorn:
-                    ProcessRemoveWorn(actor, true);
+                    ProcessRemoveWorn(apActor, true);
                     advance = false;
                     break;
                 case kFollowWithoutAdvance:
-                    ProcessFollowOneHour_MiddleHigh(actor, true);
+                    ProcessFollowOneHour_MiddleHigh(apActor, true);
                     advance = false;
                     break;
                 case kLand:
-                    ProcessLand_Low(actor);
+                    ProcessLand_Low(apActor);
                     advance = false;
                     break;
                 case kUseItem:
                 case kUseItemAtTarget:
-                    ProcessUseItem_Low_Generic(actor);
+                    ProcessUseItem_Low_Generic(apActor);
                     advance = false;
                     break;
                 case kTravelToTarget: {
-                    NiPointer<TESObjectREFR> target;
-                    ObjectRefHandleManager::GetSmartPointer(targetHandle, target);
-                    TESObjectREFR* reference = target.get();
+                    NiPointer<TESObjectREFR> sptarget;
+                    ObjectRefHandleManager::GetSmartPointer(targetHandle, sptarget);
+                    TESObjectREFR* reference = sptarget.get();
                     if (!reference) {
-                        SetTargetForPackage(actor);
-                        ObjectRefHandleManager::GetSmartPointer(targetHandle, target);
-                        reference = target.get();
+                        SetTargetForPackage(apActor);
+                        ObjectRefHandleManager::GetSmartPointer(targetHandle, sptarget);
+                        reference = sptarget.get();
                     }
                     const RetainedReference retainedTarget(reference);
                     if (!reference || reference->IsDeleted()) {
-                        AddToProcedureIndexRunning(actor, 1);
+                        AddToProcedureIndexRunning(apActor, 1);
                     } else {
-                        const unsigned int locationRadius = currentPackage->GetLocationRadius(actor);
+                        const unsigned int locationRadius = currentPackage->GetLocationRadius(apActor);
                         const int targetRadius = locationRadius >= 1 ? 0 : 400;
-                        if (package->IsActorAtRefTarget(actor, targetRadius))
-                            AddToProcedureIndexRunning(actor, 1);
+                        if (package->IsActorAtRefTarget(apActor, targetRadius))
+                            AddToProcedureIndexRunning(apActor, 1);
                     }
                     advance = false;
                     break;
                 }
                 case kActivateTarget: {
-                    NiPointer<TESObjectREFR> target;
-                    ObjectRefHandleManager::GetSmartPointer(targetHandle, target);
-                    TESObjectREFR* reference = target.get();
+                    NiPointer<TESObjectREFR> sptarget;
+                    ObjectRefHandleManager::GetSmartPointer(targetHandle, sptarget);
+                    TESObjectREFR* reference = sptarget.get();
                     if (!reference) {
-                        SetTargetForPackage(actor);
-                        ObjectRefHandleManager::GetSmartPointer(targetHandle, target);
-                        reference = target.get();
+                        SetTargetForPackage(apActor);
+                        ObjectRefHandleManager::GetSmartPointer(targetHandle, sptarget);
+                        reference = sptarget.get();
                     }
                     const RetainedReference retainedTarget(reference);
                     if (!reference) {
-                        AddToProcedureIndexRunning(actor, 1);
+                        AddToProcedureIndexRunning(apActor, 1);
                     } else {
                         if (reference->AsActor() && reference != pPlayer_2 && package->packageType == TESPackage::kEscortPackage)
-                            CreateFollowforEscort(actor, currentPackage);
+                            CreateFollowforEscort(apActor, currentPackage);
                     }
-                    ProcessActivateOneHour(actor);
-                    advance = actor->GetCurrentPackage() && actor->GetCurrentPackage()->IsActorAtRefTarget(actor, 0) &&
-                              Actor_GetProcessLevel(actor) == kMiddleHighProcess;
+                    ProcessActivateOneHour(apActor);
+                    advance = apActor->GetCurrentPackage() && apActor->GetCurrentPackage()->IsActorAtRefTarget(apActor, 0) &&
+                              Actor_GetProcessLevel(apActor) == kMiddleHighProcess;
                     break;
                 }
                 case kEat:
-                    advance = ProcessEatOneHour_MiddleHigh(actor);
+                    advance = ProcessEatOneHour_MiddleHigh(apActor);
                     break;
                 case kFollow:
-                    if (actor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    advance = ProcessFollowOneHour_MiddleHigh(actor, true);
+                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
+                        apActor->StopInteractingQuick(true, true, true);
+                    advance = ProcessFollowOneHour_MiddleHigh(apActor, true);
                     break;
                 case kEscort:
-                    if (actor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    advance = ProcessEscortOneHour_MiddleHigh(actor);
+                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
+                        apActor->StopInteractingQuick(true, true, true);
+                    advance = ProcessEscortOneHour_MiddleHigh(apActor);
                     break;
                 case kAlarm:
-                    if (actor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    ProcessAlarm_MiddleHigh(actor);
+                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
+                        apActor->StopInteractingQuick(true, true, true);
+                    ProcessAlarm_MiddleHigh(apActor);
                     advance = false;
                     break;
                 case kPursue:
-                    if (actor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    ProcessPursue(actor, 0);
+                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
+                        apActor->StopInteractingQuick(true, true, true);
+                    ProcessPursue(apActor, 0);
                     advance = false;
                     break;
                 case kFlee:
-                    if (actor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
-                        actor->StopInteractingQuick(true, true, true);
-                    ProcessFlee(actor);
+                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && middleHigh)
+                        apActor->StopInteractingQuick(true, true, true);
+                    ProcessFlee(apActor);
                     advance = false;
                     break;
                 case kSkipToCustom:
-                    AddToProcedureIndexRunning(actor, 1);
+                    AddToProcedureIndexRunning(apActor, 1);
                     // Fall through to update the next procedure.
                 case kCustom:
-                    ProcessCustom(actor, true, false, deltaTime);
+                    ProcessCustom(apActor, true, false, afTimeDelta);
                     advance = false;
                     break;
                 case kDone:
-                    ProcessCustom(actor, true, true, deltaTime);
+                    ProcessCustom(apActor, true, true, afTimeDelta);
                     advance = false;
                     break;
                 case kWander:
@@ -7269,34 +7269,34 @@ void AIProcess::UpdateMiddleHigh(Actor* actor, float deltaTime)
                     break;
                 }
 
-                if (actor->GetCurrentProcessType() == kMiddleHighProcess) {
+                if (apActor->GetCurrentProcessType() == kMiddleHighProcess) {
                     const PACKAGE_PROCEDURE_TYPE finishedType = package->procedureType;
                     const int finishedIndex = GetProcedureIndexRunning();
                     if (Procedure_Action[finishedType][finishedIndex] != kDone)
                         goto refreshPackage;
                     if (package->procedureType == kTravelOnly) {
                         package = AIProcess_GetPackageThatIsRunning_2(this);
-                        if (!package->IsActorAtLocation(actor, false, -1.0f, false)) {
-                            AddToProcedureIndexRunning(actor, -1);
+                        if (!package->IsActorAtLocation(apActor, false, -1.0f, false)) {
+                            AddToProcedureIndexRunning(apActor, -1);
                             return;
                         }
                     } else if (package->procedureType == kTravelThenAcquire || package->packageType == TESPackage::kEatPackage ||
                                package->packageType == TESPackage::kSleepPackage) {
-                        AddToProcedureIndexRunning(actor, -1);
+                        AddToProcedureIndexRunning(apActor, -1);
                         return;
                     }
                     if (package->GetOncePerDay())
-                        actor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+                        apActor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     if (!package->duration) {
                         ClearTarget();
                         if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !HasOptionalByteAt10Offset577(reinterpret_cast<const uint8_t* const*>(this))) {
-                            ClearRunOncePackage(*actor);
+                            ClearRunOncePackage(*apActor);
                         } else if (currentPackage->GetIsCreated()) {
                             if (currentPackage->IsInterruptPackage())
-                                LoadPackageFromExtraData(actor);
+                                LoadPackageFromExtraData(apActor);
                             else
-                                ClearCurrentPackage(*actor);
-                            Actor_IsPathingComplete(actor);
+                                ClearCurrentPackage(*apActor);
+                            Actor_IsPathingComplete(apActor);
                         }
 
                         if (activationData)
@@ -7304,10 +7304,10 @@ void AIProcess::UpdateMiddleHigh(Actor* actor, float deltaTime)
                         activationData = nullptr;
                         activationTarget = nullptr;
                         while (objectsToAcquire.m_pkNext || objectsToAcquire.m_item) {
-                            ObjectstoAcquire* object = objectsToAcquire.m_item;
-                            if (object)
-                                ReleaseOwner(reinterpret_cast<Owner*>(object), 1);
-                            BSSimpleList_ObjectstoAcquire_Remove(&objectsToAcquire, object, nullptr, nullptr);
+                            ObjectstoAcquire* pobj = objectsToAcquire.m_item;
+                            if (pobj)
+                                ReleaseOwner(reinterpret_cast<Owner*>(pobj), 1);
+                            BSSimpleList_ObjectstoAcquire_Remove(&objectsToAcquire, pobj, nullptr, nullptr);
                         }
                         while (acquiredReferences.m_pkNext) {
                             ReferenceList* next = acquiredReferences.m_pkNext->m_pkNext;
@@ -7330,9 +7330,9 @@ void AIProcess::UpdateMiddleHigh(Actor* actor, float deltaTime)
         }
     }
 
-    if (!Actor_IsWaitingOnPath(actor))
-        actor->GetCurrentProcess()->ComputeLastTimeProcessed();
-    actor->RemoveExtraArrows3D();
+    if (!Actor_IsWaitingOnPath(apActor))
+        apActor->GetCurrentProcess()->ComputeLastTimeProcessed();
+    apActor->RemoveExtraArrows3D();
 }
 }   // namespace ns_AIProcess_UpdateMiddleHigh_float
 
@@ -8430,32 +8430,32 @@ private:
 
 // Whether the actor has what its package targets (aiCount of an object or of an object type, or the target reference).
 // src: PC_PDB_2019 0x140e83600
-bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int aiCount)
+bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
 {
     bool bResult = false;
     PackageTarget* pTarget = pCurrentPackage->pPackTarg;
     if (pTarget)
     {
         const PACK_TARG_TYPE eType = pTarget->GetTargType();
-        PACKAGE_OBJECT_TYPE eLocalType = PACKAGE_OBJECT_TYPE_NONE;
-        PACKAGE_OBJECT_TYPE& reFoundType = middleHigh ? middleHigh->eFoundObjectType : eLocalType;
+        PACKAGE_OBJECT_TYPE aeUseItemIgnored = PACKAGE_OBJECT_TYPE_NONE;
+        PACKAGE_OBJECT_TYPE& reFoundType = middleHigh ? middleHigh->eFoundObjectType : aeUseItemIgnored;
         switch (eType)
         {
         case PACK_TARG_TYPE_REF:
         case PACK_TARG_TYPE_ALIAS:
         {
             BSPointerHandle<TESObjectREFR> hRef = hTarget;
-            NiPointer<TESObjectREFR> spTarget;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spTarget);
-            if (spTarget)
-                bResult = apActor->HasObjects(spTarget->pObjectReference, PACKAGE_OBJECT_TYPE_NONE, 1, spTarget->iFormID, reFoundType);
+            NiPointer<TESObjectREFR> spref;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
+            if (spref)
+                bResult = apActor->HasObjects(spref->pObjectReference, PACKAGE_OBJECT_TYPE_NONE, 1, spref->iFormID, reFoundType);
             break;
         }
         case PACK_TARG_TYPE_OBJECT:
-            bResult = apActor->HasObjects(PackageTarget_GetTargObject(pTarget), PACKAGE_OBJECT_TYPE_NONE, aiCount, 0, reFoundType);
+            bResult = apActor->HasObjects(PackageTarget_GetTargObject(pTarget), PACKAGE_OBJECT_TYPE_NONE, ainumb, 0, reFoundType);
             break;
         case PACK_TARG_TYPE_OBJECT_TYPE:
-            bResult = apActor->HasObjects(0, pTarget->GetTargObjectType(), aiCount, 0, reFoundType);
+            bResult = apActor->HasObjects(0, pTarget->GetTargObjectType(), ainumb, 0, reFoundType);
             break;
         }
     }
@@ -9497,23 +9497,23 @@ bool BSModelDB_FindModel(void*, Ref*) throw();
 void* BSCloneReserver_ctor(void*, Counted*, uint32_t) throw();
 void NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(void** slot, void* value) throw();
 
-int AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(void* unused, Args* args)
+int AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(void* unused, Args* arEquippedWeapon)
 {
-    Owner* owner = args->owner;
-    if (args->first) {
-        void* r = ResolveOverrideWithFallbacks(args->first, owner->key, args->second);
+    Owner* owner = arEquippedWeapon->owner;
+    if (arEquippedWeapon->first) {
+        void* r = ResolveOverrideWithFallbacks(arEquippedWeapon->first, owner->key, arEquippedWeapon->second);
         if (r) {
             if (!owner->slot && owner->source && QueuedFile_GetAllChildrenFinished(owner->source)) {
-                uint32_t n = BGSProjectile_GetPreCloneCount(r, args);
+                uint32_t n = BGSProjectile_GetPreCloneCount(r, arEquippedWeapon);
                 if (n) {
-                    Ref tmp;
+                    Ref spnode;
                     Target* t = (Target*)r;
                     void* p = t->provider.Get();
-                    if (BSModelDB_FindModel(p, &tmp) && tmp.ptr) {
+                    if (BSModelDB_FindModel(p, &spnode) && spnode.ptr) {
                         void* obj = 0;
                         void* mem = AllocateDefaultAlignedBytes(0x20);
                         if (mem)
-                            obj = BSCloneReserver_ctor(mem, tmp.ptr, n);
+                            obj = BSCloneReserver_ctor(mem, spnode.ptr, n);
                         NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(&owner->slot, obj);
                     }
                 }
@@ -9947,14 +9947,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&lock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_ResetRagdollFunctor_operator_call(context, &spGraphA.begin()[index]);
+            result = RagdollSystemUtils_ResetRagdollFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor
@@ -10003,14 +10003,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&lock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(context, &spGraphA.begin()[index]);
+            result = RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor
@@ -10685,17 +10685,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_CanUnequipObjectFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_CanUnequipObjectFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_07aa5aec(manager, &pair);
         }
     }
@@ -10743,17 +10743,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_SetAmmoItemInfoFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_SetAmmoItemInfoFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_b0ccfa3f(manager, &pair);
         }
     }

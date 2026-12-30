@@ -26,9 +26,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool BGSProcedureCompanionUtils_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSProcedureCompanionUtils_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -49,10 +49,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureCompanionUtils_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BGSProcedureCompanionUtils_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -159,15 +159,15 @@ void MakeRearOffsetVector(__m128* direction, Actor* actor, float timeStep);
 bool CompanionWarpUtil_ProcessWarpRequestInternal(CompanionWarpUtil* probe, MovementContext* context, Actor* actor,
                    const __m128* direction, bool allowUpdate);
 
-bool CompanionWarpUtil::CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate)
+bool CompanionWarpUtil::CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* aWarpSubject, Actor* aWarpToTarget, float aDistanceBehindTarget, bool aCheckLOS)
 {
     ++FailCount;
     if (FailCount >= FailThreshold && bUseCompanionWarping_uValue_str)
     {
-        const float adjustedTime = TESObjectREFR_GetInterior(actor) ? fDistanceModForInteriorCompanionWarping_uValue_str * timeStep : timeStep;
-        __m128 direction;
-        MakeRearOffsetVector(&direction, actor, adjustedTime);
-        return CompanionWarpUtil_ProcessWarpRequestInternal(this, context, actor, &direction, allowUpdate);
+        const float adjustedTime = TESObjectREFR_GetInterior(aWarpToTarget) ? fDistanceModForInteriorCompanionWarping_uValue_str * aDistanceBehindTarget : aDistanceBehindTarget;
+        __m128 offsetVector;
+        MakeRearOffsetVector(&offsetVector, aWarpToTarget, adjustedTime);
+        return CompanionWarpUtil_ProcessWarpRequestInternal(this, aWarpSubject, aWarpToTarget, &offsetVector, aCheckLOS);
     }
     return false;
 }
@@ -179,12 +179,12 @@ class CompanionWarpUtil;
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" void* IMovementQueryPathFollowing_TypeString;
 
-extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* self, void* obj)
+extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* self, void* aActor)
 {
-    float result = 0.0f;
-    void* p = Actor_QMovementControllerNPC(obj);
+    float distToGoal = 0.0f;
+    void* p = Actor_QMovementControllerNPC(aActor);
     if (*reinterpret_cast<void**>(p) != nullptr) {
-        void* q = Actor_QMovementControllerNPC(obj);
+        void* q = Actor_QMovementControllerNPC(aActor);
         void* v = *reinterpret_cast<void**>(q);
         void** vtbl = *reinterpret_cast<void***>(v);
         typedef void* (__fastcall *Fn18)(void*, void*);
@@ -192,10 +192,10 @@ extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* s
         if (r != nullptr) {
             void** vtbl2 = *reinterpret_cast<void***>(r);
             typedef void (__fastcall *Fn48)(void*, float*);
-            reinterpret_cast<Fn48>(vtbl2[9])(r, &result);
+            reinterpret_cast<Fn48>(vtbl2[9])(r, &distToGoal);
         }
     }
-    return result;
+    return distToGoal;
 }
 }   // namespace ns_CompanionWarpUtil_GetDistanceToCurrentGoal
 
@@ -490,9 +490,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool BGSProcedureCompanionUtils_lambda_e325187f_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSProcedureCompanionUtils_lambda_e325187f_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -510,9 +510,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool BGSProcedureCompanionUtils_lambda_cec8cd2a_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSProcedureCompanionUtils_lambda_cec8cd2a_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -525,9 +525,9 @@ namespace ns_BGSProcedureCompanionUtils_lambda_fdd74dab_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSProcedureCompanionUtils_lambda_fdd74dab_operator_call(void*, void* entry)
+bool BGSProcedureCompanionUtils_lambda_fdd74dab_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureCompanionUtils_lambda_fdd74dab_operator_call
@@ -539,9 +539,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureCompanionUtils_lambda_fdd74dab_helper_func_cdecl(void* const& item)
+bool BGSProcedureCompanionUtils_lambda_fdd74dab_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureCompanionUtils_lambda_fdd74dab_helper_func_cdecl
@@ -559,10 +559,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureCompanionUtils_lambda_7c8174b0_operator_call(void* context, Entry** item)
+bool BGSProcedureCompanionUtils_lambda_7c8174b0_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -580,10 +580,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureCompanionUtils_lambda_7c8174b0_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureCompanionUtils_lambda_7c8174b0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

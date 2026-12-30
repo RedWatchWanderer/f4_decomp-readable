@@ -84,10 +84,10 @@ struct BaseExtraList
     void RemoveAll(bool destroy);
 };
 
-void BaseExtraList::RemoveAll(bool destroy)
+void BaseExtraList::RemoveAll(bool abDelete)
 {
     ScopedMemoryContext scope(0x5e);
-    if (destroy)
+    if (abDelete)
     {
         BSExtraData* node = pHead;
         while (node)
@@ -3017,17 +3017,17 @@ __forceinline void ListAddHead(BSSimpleList<T>* pList, T item)
 }
 
 // src: PC_PDB_2019 0x1400881a0
-void ExtraDataList::AddToPlayerCrimeList(Crime* pCrime, float fUnused)
+void ExtraDataList::AddToPlayerCrimeList(Crime* apCrime, float fUnused)
 {
     MemoryContextGuard kGuard(0x5e);
     ExtraPlayerCrimeList* pExtra = static_cast<ExtraPlayerCrimeList*>(GetExtraData(0x34));
     if (!pExtra)
     {
-        AddExtra(new ExtraPlayerCrimeList(pCrime));
+        AddExtra(new ExtraPlayerCrimeList(apCrime));
     }
-    else if (!ListFind(pExtra->pList, pCrime) && pCrime)
+    else if (!ListFind(pExtra->pList, apCrime) && apCrime)
     {
-        ListAddHead(pExtra->pList, pCrime);
+        ListAddHead(pExtra->pList, apCrime);
     }
 }
 }   // namespace ns_ExtraDataList_AddToPlayerCrimeList
@@ -3699,23 +3699,23 @@ public:
     BSReadWriteLock lock;
 };
 
-void* ExtraDataList::ExtraDataList_CreateInstanceData(TESBoundObject* owner, bool notify)
+void* ExtraDataList::ExtraDataList_CreateInstanceData(TESBoundObject* apObject, bool abGenerateName)
 {
     AllocatorContext context(0x5e);
     BSAutoWriteLock locker(&lock);
     ExtraBA* extra = static_cast<ExtraBA*>(extraData.GetByTypeImpl(0xba));
-    if (!extra && owner) {
+    if (!extra && apObject) {
         BSExtraData* source = extraData.GetByTypeImpl(0x35);
         if (source) {
-            ObjectPtr object;
-            DispatchIfValid(source, owner, &object);
-            if (object.ptr) {
+            ObjectPtr spdata;
+            DispatchIfValid(source, apObject, &spdata);
+            if (spdata.ptr) {
                 void* memory = AllocateDefaultAlignedBytes(sizeof(ExtraBA));
-                extra = memory ? ExtraInstanceData_ctor_TESBoundObject(memory, owner, object.ptr) : 0;
+                extra = memory ? ExtraInstanceData_ctor_TESBoundObject(memory, apObject, spdata.ptr) : 0;
                 BaseExtraList_AddExtra(&extraData, extra);
             }
-            if (notify)
-                ExtraDataList_SetDisplayNameFromInstanceData(this, source, owner, &object);
+            if (abGenerateName)
+                ExtraDataList_SetDisplayNameFromInstanceData(this, source, apObject, &spdata);
         }
     }
     return extra ? extra->value : 0;
@@ -4615,11 +4615,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x14008dda0
-void ExtraDataList::AddLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arChildHandle, BGSKeyword* apKeyword)
+void ExtraDataList::AddLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahChild, BGSKeyword* apKeyword)
 {
     {
         NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arChildHandle, spRef);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahChild, spRef);
         if (!spRef)
             return;
     }
@@ -4635,7 +4635,7 @@ void ExtraDataList::AddLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPo
 
     ExtraLinkedRefChildren::LinkedRefChild kChild;
     kChild.pKeyword = apKeyword;
-    kChild.hChild = arChildHandle;
+    kChild.hChild = ahChild;
 
     if (pExtra->kChildren.Find(kChild) == 0xffffffff)
     {
@@ -5931,10 +5931,10 @@ __forceinline void ListAddHead(BSSimpleList<T>* pList, T item)
 }
 
 // src: PC_PDB_2019 0x140093cb0
-void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(SayOnceTopicInfos* pInfos)
+void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(SayOnceTopicInfos* apInfo)
 {
     MemoryContextGuard kGuard(0x5e);
-    if (!pInfos)
+    if (!apInfo)
     {
         RemoveExtra(0x6f);
     }
@@ -5943,12 +5943,12 @@ void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(SayOnceTopicInfos* pInfos)
         ExtraSayTopicInfoOnceADay* pExtra = static_cast<ExtraSayTopicInfoOnceADay*>(GetExtraData(0x6f));
         if (pExtra)
         {
-            if (!ListFind(pExtra->pList, pInfos))
-                ListAddHead(pExtra->pList, pInfos);
+            if (!ListFind(pExtra->pList, apInfo))
+                ListAddHead(pExtra->pList, apInfo);
         }
         else
         {
-            AddExtra(new ExtraSayTopicInfoOnceADay(pInfos));
+            AddExtra(new ExtraSayTopicInfoOnceADay(apInfo));
         }
     }
 }
@@ -6719,12 +6719,12 @@ public:
 Deletable_140096550* BaseExtraList_UnlinkExtra(void* table, uint32_t key) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 
-void ExtraDataList::SetAction(uint32_t value)
+void ExtraDataList::SetAction(uint32_t aeType)
 {
     BSExtraData* extra = GetByType(0xd);
     if (extra)
     {
-        uint32_t combined = extra->flags | value;
+        uint32_t combined = extra->flags | aeType;
         if (combined == 1 && extra->target == 0)
         {
             BSAutoWriteLock_140096550 guard(&lock);
@@ -6737,12 +6737,12 @@ void ExtraDataList::SetAction(uint32_t value)
             extra->flags = (uint8_t)combined;
         }
     }
-    else if (value != 1)
+    else if (aeType != 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);
-        extra = memory ? new (memory) ExtraAction((uint8_t)(value | 1)) : 0;
+        extra = memory ? new (memory) ExtraAction((uint8_t)(aeType | 1)) : 0;
         ExtraDataList_AddExtra(this, extra);
     }
 }
@@ -8225,11 +8225,11 @@ public:
     GrassInfo* GetGrassHandleArray(bool create);
 };
 
-GrassInfo* ExtraDataList::GetGrassHandleArray(bool create)
+GrassInfo* ExtraDataList::GetGrassHandleArray(bool abMustExist)
 {
     ExtraCellGrassData* data = (ExtraCellGrassData*)GetByType(0xa7);
     if (!data) {
-        if (create) {
+        if (abMustExist) {
             void* block = HeapAllocate(0x38);
             if (block)
                 data = new (block) ExtraCellGrassData();
@@ -8557,7 +8557,7 @@ public:
     BSReadWriteLock kLock;    // 20..28
 };
 
-void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRider)
+void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRiderHandle)
 {
     BSAutoLock<BSSpinLock> kSpinLock(ExtraInteraction_Lock);
     ExtraInteraction* pExtra = static_cast<ExtraInteraction*>(ExtraDataList_GetExtraData(this, 0xA9));
@@ -8569,7 +8569,7 @@ void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRid
     ArrType::Iterator it = pExtra->kInteractions.begin();
     int iContinue = 1;
     while (it != pExtra->kInteractions.end() && iContinue == 1) {
-        bool bMatch = ((*it)->kRider == arRider);
+        bool bMatch = ((*it)->kRider == arRiderHandle);
         iContinue = bMatch ? 0 : 1;
         if (bMatch) {
             it = pExtra->kInteractions.erase(it);
@@ -8642,20 +8642,20 @@ struct ProbeData {
     ~ProbeData() { data.vtable = &BSExtraData_vftable; }
 };
 
-void ExtraDataList::SetBendableSplineInfo(const float* scale, const float* radius, const float* position, const uint8_t* mode)
+void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float* apSlack, const float* apHalfExtents, const uint8_t* apDetachedEnd)
 {
     ExtraBendableSplineParams* data = ExtraDataList_GetExtraData(this, 0xB4);
     if (!data) {
-        ProbeData probe;
-        if (scale) probe.data.Data_fThickness = *scale;
-        if (radius) probe.data.Data_fSlack = *radius;
-        if (position) {
-            probe.data.Data_HalfExtents_x = position[0];
-            probe.data.Data_HalfExtents_y = position[1];
-            probe.data.Data_HalfExtents_z = position[2];
+        ProbeData temp;
+        if (apThickness) temp.data.Data_fThickness = *apThickness;
+        if (apSlack) temp.data.Data_fSlack = *apSlack;
+        if (apHalfExtents) {
+            temp.data.Data_HalfExtents_x = apHalfExtents[0];
+            temp.data.Data_HalfExtents_y = apHalfExtents[1];
+            temp.data.Data_HalfExtents_z = apHalfExtents[2];
         }
-        if (mode) probe.data.Data_bEndDetached = *mode;
-        if (!ExtraBendableSplineParams_IsDefault(&probe.data)) {
+        if (apDetachedEnd) temp.data.Data_bEndDetached = *apDetachedEnd;
+        if (!ExtraBendableSplineParams_IsDefault(&temp.data)) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
             data = memory ? ExtraBendableSplineParams_ctor(memory) : 0;
@@ -8663,14 +8663,14 @@ void ExtraDataList::SetBendableSplineInfo(const float* scale, const float* radiu
         }
     }
     if (data) {
-        if (scale) data->Data_fThickness = *scale;
-        if (radius) data->Data_fSlack = *radius;
-        if (position) {
-            data->Data_HalfExtents_x = position[0];
-            data->Data_HalfExtents_y = position[1];
-            data->Data_HalfExtents_z = position[2];
+        if (apThickness) data->Data_fThickness = *apThickness;
+        if (apSlack) data->Data_fSlack = *apSlack;
+        if (apHalfExtents) {
+            data->Data_HalfExtents_x = apHalfExtents[0];
+            data->Data_HalfExtents_y = apHalfExtents[1];
+            data->Data_HalfExtents_z = apHalfExtents[2];
         }
-        if (mode) data->Data_bEndDetached = *mode;
+        if (apDetachedEnd) data->Data_bEndDetached = *apDetachedEnd;
         if (ExtraBendableSplineParams_IsDefault(data)) {
             AutoLock guard(lock);
             if (data) {
@@ -8801,11 +8801,11 @@ struct ExtraDataList {
 extern BSExtraData* BaseExtraList_UnlinkExtra(BaseExtraList*, uint8_t);
 extern bool RemoveFirstEqualFast_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(void*, const BGSKeyword* const&);
 
-void ExtraDataList::RemoveIgnoredAttractionKeyword(const BGSKeyword* keyword)
+void ExtraDataList::RemoveIgnoredAttractionKeyword(const BGSKeyword* apKeyword)
 {
     ExtraIgnoredAttractionKeywords* extra = (ExtraIgnoredAttractionKeywords*)GetByType(0xC8);
     if (extra) {
-        RemoveFirstEqualFast_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(&extra->data, keyword);
+        RemoveFirstEqualFast_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(&extra->data, apKeyword);
         if (extra->size == 0) {
             BSAutoLock<BSReadWriteLock, BSAutoLockWritePolicy> lock(rwLock);
             BSExtraData* removed = BaseExtraList_UnlinkExtra(&baseExtraList, extra->type);
@@ -9372,11 +9372,11 @@ public:
 
 extern "C" BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 
-RoomRefData* GetOrCreateRoomRefData(ExtraDataList* list) {
-    ExtraRoomRefData* extra = static_cast<ExtraRoomRefData*>(list->GetByType(0x77));
+RoomRefData* GetOrCreateRoomRefData(ExtraDataList* arExtra) {
+    ExtraRoomRefData* extra = static_cast<ExtraRoomRefData*>(arExtra->GetByType(0x77));
     if (!extra) {
         extra = new ExtraRoomRefData(new RoomRefData());
-        ExtraDataList_AddExtra(list, extra);
+        ExtraDataList_AddExtra(arExtra, extra);
     }
     RoomRefData* data = extra->data;
     if (!data) {
@@ -9431,12 +9431,12 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
     struct { int64_t v; } w_v5;
     bool v6;
     uint8_t *this_00;
-    int64_t home_10;
+    int64_t spref;
 
-    home_10 = 0;
-    ResolveHandle((unsigned int const *)((uint32_t *)(arLink + 1)), *(SmartPtr *)((uint8_t *)&home_10));
-    w_v5.v = home_10;
-    if (home_10 != 0) {
+    spref = 0;
+    ResolveHandle((unsigned int const *)((uint32_t *)(arLink + 1)), *(SmartPtr *)((uint8_t *)&spref));
+    w_v5.v = spref;
+    if (spref != 0) {
         v6 = ExtraLinkedRef::IsTransientLinkedRefKeyword((BGSKeyword const *)((uint8_t *)*arLink));
         if (!v6) {
             self = *(uint8_t **)(w_v5.v + 0x100);
@@ -9612,15 +9612,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes elements matching the context identifier.
 // src: PC_PDB_2019 0x1400a43c0
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -9835,15 +9835,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes null pointer elements.
 // src: PC_PDB_2019 0x1400a46d0
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -10172,13 +10172,13 @@ struct RevertInteractionFunctor
 
 // addr: 0x1400a5b50
 // src: public symbol name, PC_PDB_2019 0x1400a5b50
-BSContainer::ForEachResult InteractionArray::BSTArray_ForEach_lambda_aa2ddf94(const RevertInteractionFunctor& arFunctor)
+BSContainer::ForEachResult InteractionArray::BSTArray_ForEach_lambda_aa2ddf94(const RevertInteractionFunctor& functor)
 {
     iterator&& rBegin = begin();
     iterator pEnd = end();
     for (; rBegin != pEnd; ++rBegin)
     {
-        if (arFunctor(*rBegin) == BSContainer::kStop)
+        if (functor(*rBegin) == BSContainer::kStop)
             return BSContainer::kStop;
     }
     return BSContainer::kContinue;
@@ -10219,14 +10219,14 @@ struct ScrapStreamer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void WORLD_LOCATION_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
-        WORLD_LOCATION_LoadFrom(a_target, &buffer);
+        WORLD_LOCATION_LoadFrom(aStruct, &buffer);
     }
     return result;
 }
@@ -10266,14 +10266,14 @@ struct ScrapStreamer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void ExtraInteriorLODWorldspace_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
-        ExtraInteriorLODWorldspace_LoadFrom(a_target, &buffer);
+        ExtraInteriorLODWorldspace_LoadFrom(aStruct, &buffer);
     }
     return result;
 }
@@ -10849,7 +10849,7 @@ namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair { BSFixedString key; BSFixedString value; };
 struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray::DestroyRange(uint32_t index, uint32_t count) { StringPair* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair(); }
+void StringPairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
 }   // namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString
 
 // @f4 0x1400b2a20
@@ -10955,10 +10955,10 @@ public:
 };
 
 // Forwards to the bSFixedString in memory context 98.  src: modding community (Buffout 4 PDB)
-void TESTexture::SetTextureName(char* value)
+void TESTexture::SetTextureName(char* apTextureName)
 {
     MemoryContextScope context(98);
-    bSFixedString.BSFixedString_operator_shl(value);
+    bSFixedString.BSFixedString_operator_shl(apTextureName);
 }
 }   // namespace ns_TESTexture_SetTextureName
 

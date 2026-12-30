@@ -50,9 +50,9 @@ struct ObjectRef {
     void BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& source);
 };
 
-void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& source)
+void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& arspNavmesh)
 {
-    RefCountedObject* incoming = source.object;
+    RefCountedObject* incoming = arspNavmesh.object;
     RefCountedObject* previous = object;
     if (incoming != previous) {
         if (incoming)
@@ -114,9 +114,9 @@ struct RefHandle
     RefCountedObject* object;
 };
 
-RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(RefHandle* handle, RefCountedObject** source)
+RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(RefHandle* handle, RefCountedObject** aRhs)
 {
-    RefCountedObject* incoming = *source;
+    RefCountedObject* incoming = *aRhs;
     RefCountedObject* previous = handle->object;
 
     if (incoming != previous)

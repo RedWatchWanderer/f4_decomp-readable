@@ -45,9 +45,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call(HandleOwner* owner, void** handle)
+bool BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -61,10 +61,10 @@ namespace ns_BGSAlchemyItemBindings_lambda_20407948_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAlchemyItemBindings_lambda_20407948_operator_call(unsigned int* apValue, void** appObject)
+bool BGSAlchemyItemBindings_lambda_20407948_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_20407948_operator_call
@@ -75,9 +75,9 @@ namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAlchemyItemBindings_lambda_4ded5935_operator_call(void*, void** handle)
+bool BGSAlchemyItemBindings_lambda_4ded5935_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call
@@ -105,10 +105,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSAlchemyItemBindings_lambda_0133b0e9_operator_call(void* context, Entry** item)
+bool BGSAlchemyItemBindings_lambda_0133b0e9_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -126,10 +126,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -202,11 +202,11 @@ struct NativeAlchemyPredicate
     NativeAlchemyPredicate* BSScript_NativeFunction0_AlchemyItem_bool_ctor(const char* name, const char* scriptClass, AlchemyPredicate callback);
 };
 
-NativeAlchemyPredicate* NativeAlchemyPredicate::BSScript_NativeFunction0_AlchemyItem_bool_ctor(const char* name, const char* scriptClass,
-                                                          AlchemyPredicate callback)
+NativeAlchemyPredicate* NativeAlchemyPredicate::BSScript_NativeFunction0_AlchemyItem_bool_ctor(const char* asName, const char* asObjName,
+                                                          AlchemyPredicate apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, false, 0);
-    predicate = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
+    predicate = apStub;
     dispatch = &BSScript_NativeFunction0_AlchemyItem_bool_vftable;
 
     AllocationContextScope scope;
@@ -347,11 +347,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x30)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x30u, BSScript_Object_GetHandle(obj));
         } else {
@@ -359,7 +359,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -418,11 +418,11 @@ struct AlchemyItemNativeFunction
 };
 
 // Sets up the frame's arguments (there are none) and invokes the bound callback.
-bool AlchemyItemNativeFunction::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue,
-                                              StackFrame* frame)
+bool AlchemyItemNativeFunction::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
+                                              StackFrame* arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(frame->stack, frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(result, callback, vm, stackID, baseValue);
+    BSScript_Stack_GetPageForFrame(arStackFrame->stack, arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch
 
@@ -443,11 +443,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x30, BSScript_Object_GetHandle(sub))) {
             return true;
         }

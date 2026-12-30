@@ -250,12 +250,12 @@ unsigned __int64 BSPortalGraphEntry_GetVisibilityFromMap(unsigned __int64, BSMul
 void BSCompoundFrustum_PrethreadOpList(unsigned __int64);
 void NiAVObject_Cull(unsigned __int64, Arg1*);
 
-void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* apArg1)
+void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 {
 	if (apThis->m_kChildren_m_usESize || apThis->kPortalList_m_kAllocator)
 	{
-	unsigned __int64 u1502 = apArg1->u150;
-	unsigned __int64 u1882 = apArg1->u188;
+	unsigned __int64 u1502 = kCuller->u150;
+	unsigned __int64 u1882 = kCuller->u188;
 	unsigned __int64 v2;
 	v2 = 0;
 	if (u1502)
@@ -263,7 +263,7 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* apArg1)
 	unsigned __int64 visibilityFromMap = BSPortalGraphEntry_GetVisibilityFromMap(u1502, apThis);
 	v2 = visibilityFromMap;
 	}
-	unsigned int u1582 = apArg1->u158;
+	unsigned int u1582 = kCuller->u158;
 	if (v2 || !((u1582 - 1) & 0xfffffffd))
 	{
 	unsigned int u1482 = apThis->CullingMode;
@@ -273,11 +273,11 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* apArg1)
 	{
 	BSCompoundFrustum_PrethreadOpList(v2);
 	}
-	apArg1->u188 = v2;
+	kCuller->u188 = v2;
 	}
 	if (u1582 != 3)
 	{
-	apArg1->u158 = u1482;
+	kCuller->u158 = u1482;
 	}
 	if (0 < apThis->m_kChildren_m_usSize)
 	{
@@ -288,15 +288,15 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* apArg1)
 	unsigned __int64 v6 = apThis->m_kChildren_m_pBase->a0[(unsigned __int64)index];
 	if (v6)
 	{
-	NiAVObject_Cull(v6, apArg1);
+	NiAVObject_Cull(v6, kCuller);
 	}
 	index = index + 1;
 	} while ((index) < apThis->m_kChildren_m_usSize);
 	}
-	apArg1->u158 = u1582;
+	kCuller->u158 = u1582;
 	if (((u1582 - 1) & 0xfffffffd))
 	{
-	apArg1->u188 = u1882;
+	kCuller->u188 = u1882;
 	}
 	}
 	}
@@ -387,7 +387,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141caaef0
-bool BSMultiBoundRoom::QPointWithin(const NiPoint3& point)
+bool BSMultiBoundRoom::QPointWithin(const NiPoint3& aPoint)
 {
     struct JoinedBound {
         JoinedBound* next;
@@ -402,14 +402,14 @@ bool BSMultiBoundRoom::QPointWithin(const NiPoint3& point)
 
     const char* room = reinterpret_cast<const char*>(this);
     BSMultiBound* primary = *reinterpret_cast<BSMultiBound* const*>(room + 0x140);
-    bool inside = primary->GetPointWithin(point);
+    bool inside = primary->GetPointWithin(aPoint);
     const JoinedBounds& joined = *reinterpret_cast<const JoinedBounds*>(room + 0x180);
     if (!inside && joined.count) {
         JoinedBound* node = joined.head;
         while (!inside && node) {
             const NiPointer<BSMultiBound>& bound = node->bound;
             node = node->next;
-            inside = bound->GetPointWithin(point);
+            inside = bound->GetPointWithin(aPoint);
         }
     }
     return inside;
@@ -553,9 +553,9 @@ public:
 
 // src: RTTI (slot 70 of BSMultiBoundRoom's vtable) and a reasoned name. Tests the room's own bound, then each portal's
 // bound, keeping the last non-zero answer and stopping once it is 1.
-uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* argument)
+uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->multiBound->shape->TestSlot43(argument);
+    uint32_t result = room->multiBound->shape->TestSlot43(aTargetBound);
     if (result != 1 && room->portalCount != 0) {
         MultiBoundListNode* node = room->portals;
         do {
@@ -563,7 +563,7 @@ uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* argument)
                 break;
             }
             BSMultiBound* portal = GetNextBound(node);
-            uint32_t portalResult = portal->shape->TestSlot43(argument);
+            uint32_t portalResult = portal->shape->TestSlot43(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
             }
@@ -710,9 +710,9 @@ public:
 
 // src: RTTI (slot 69 of BSMultiBoundRoom's vtable) and a reasoned name. Tests the room's own bound, then each portal's
 // bound, keeping the last non-zero answer and stopping once it is 1.
-uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* argument)
+uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->multiBound->shape->TestSlot42(argument);
+    uint32_t result = room->multiBound->shape->TestSlot42(aTargetBound);
     if (result != 1 && room->portalCount != 0) {
         MultiBoundListNode* node = room->portals;
         do {
@@ -720,7 +720,7 @@ uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* argument)
                 break;
             }
             BSMultiBound* portal = GetNextBound(node);
-            uint32_t portalResult = portal->shape->TestSlot42(argument);
+            uint32_t portalResult = portal->shape->TestSlot42(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
             }
@@ -1145,10 +1145,10 @@ struct Node {
     void* value;
 };
 
-extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(List* self, void** value)
+extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(List* self, void** element)
 {
     Node* node = static_cast<Node*>(BSPointerAllocator_Allocate(reinterpret_cast<uint8_t*>(self) + 0x10));
-    node->value = *value;
+    node->value = *element;
     node->next = nullptr;
     node->prev = static_cast<Node*>(self->tail);
     if (self->tail != nullptr) {
@@ -1171,10 +1171,10 @@ struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightPtrArray::Clear(bool freeMemory)
+void BSLightPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1226,14 +1226,14 @@ struct EntryListOwner
 
 // Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
 // +0x10.
-void EntryListOwner::NiTPointerListBase_DeleteItem_BSMultiBound(ListEntry* a_entry)
+void EntryListOwner::NiTPointerListBase_DeleteItem_BSMultiBound(ListEntry* pkItem)
 {
-	NiRefObject* old = a_entry->m_object10.m_object;
+	NiRefObject* old = pkItem->m_object10.m_object;
 	if (old) {
-		a_entry->m_object10.m_object = 0;
+		pkItem->m_object10.m_object = 0;
 		old->DecRefCount();
 	}
-	m_list.BSPointerAllocator_Deallocate(a_entry);
+	m_list.BSPointerAllocator_Deallocate(pkItem);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_BSMultiBound
 

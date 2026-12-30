@@ -108,9 +108,9 @@ struct BSParticleShader {
 
 void BSShader_EndTechnique(BSParticleShader* shader);
 
-void BSParticleShader::RestoreTechnique(uint32_t technique)
+void BSParticleShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
-    if (technique != 4 && technique != 5) {
+    if (auiCurrentPass != 4 && auiCurrentPass != 5) {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
         if (state.BlendMode() != 3) {
             state.Dirty() |= 4;
@@ -312,9 +312,9 @@ struct BSParticleShader {
     void RestoreGeometry(BSRenderPass* pass);
 };
 
-void BSParticleShader::RestoreGeometry(BSRenderPass* pass)
+void BSParticleShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
-    ParticleMaterial* material = pass->Material();
+    ParticleMaterial* material = apCurrentPass->Material();
     if (!((material->Flags() & 0x80000000ull) > 0))
         StateOf(BSGraphics_pCurContext).SetBlendMode(3);
     if (material->Texture() != 0) {

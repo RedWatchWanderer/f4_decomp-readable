@@ -67,76 +67,76 @@ public:
 };
 
 // src: PC_PDB_2019 0x142037d60
-hkImage* hkTgaImageDecoder::load(hkIstream& stream) {
-    if (!stream.isOk()) return 0;
-    TgaHeader header;
-    stream.read(&header, sizeof(header));
-    if (header.colorMapType || (header.imageType != 2 && header.imageType != 10)) return 0;
-    if (header.idLength) {
-        char imageId[256];
-        stream.read(imageId, header.idLength);
+hkImage* hkTgaImageDecoder::load(hkIstream& s) {
+    if (!s.isOk()) return 0;
+    TgaHeader tga;
+    s.read(&tga, sizeof(tga));
+    if (tga.colorMapType || (tga.imageType != 2 && tga.imageType != 10)) return 0;
+    if (tga.idLength) {
+        char dummy[256];
+        s.read(dummy, tga.idLength);
     }
 
-    hkImage::Descriptor descriptor;
-    descriptor.m_imageWidth = header.width;
-    descriptor.m_imageHeight = header.height;
-    bool hasAlpha = header.pixelDepth == 32;
-    int stride = header.pixelDepth / 8;
-    int pitch = stride * descriptor.m_imageWidth;
-    descriptor.m_channelInfos.expandOne().set(0, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_R);
-    descriptor.m_channelInfos.expandOne().set(1, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_G);
-    descriptor.m_channelInfos.expandOne().set(2, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_B);
-    if (hasAlpha) descriptor.m_channelInfos.expandOne().set(3, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_A);
+    hkImage::Descriptor imgInfo;
+    imgInfo.m_imageWidth = tga.width;
+    imgInfo.m_imageHeight = tga.height;
+    bool hasAlpha = tga.pixelDepth == 32;
+    int stride = tga.pixelDepth / 8;
+    int pitch = stride * imgInfo.m_imageWidth;
+    imgInfo.m_channelInfos.expandOne().set(0, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_R);
+    imgInfo.m_channelInfos.expandOne().set(1, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_G);
+    imgInfo.m_channelInfos.expandOne().set(2, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_B);
+    if (hasAlpha) imgInfo.m_channelInfos.expandOne().set(3, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_A);
 
-    hkImage* image = hkImage::createImage(descriptor);
+    hkImage* image = hkImage::createImage(imgInfo);
     unsigned char* data = static_cast<unsigned char*>(image->accessData());
     int offset = 0;
     unsigned char bgr[3];
-    for (unsigned row = 0; row < descriptor.m_imageHeight; ++row) {
-        for (unsigned column = 0; column < descriptor.m_imageWidth;) {
-            if (header.imageType == 10) {
-                unsigned char packet;
-                stream.read(&packet, 1);
-                unsigned short count = (packet & 127) + 1;
-                if (packet & 128) {
-                    stream.read(bgr, 3);
-                    unsigned char alpha = 0;
-                    if (hasAlpha) stream.read(&alpha, 1);
+    for (unsigned row = 0; row < imgInfo.m_imageHeight; ++row) {
+        for (unsigned column = 0; column < imgInfo.m_imageWidth;) {
+            if (tga.imageType == 10) {
+                unsigned char PacketInfo;
+                s.read(&PacketInfo, 1);
+                unsigned short count = (PacketInfo & 127) + 1;
+                if (PacketInfo & 128) {
+                    s.read(bgr, 3);
+                    unsigned char a = 0;
+                    if (hasAlpha) s.read(&a, 1);
                     while (count--) {
                         data[offset++] = bgr[2];
                         data[offset++] = bgr[1];
                         data[offset++] = bgr[0];
-                        if (hasAlpha) data[offset++] = alpha;
+                        if (hasAlpha) data[offset++] = a;
                         ++column;
                     }
                 } else {
                     while (count--) {
-                        stream.read(bgr, 3);
+                        s.read(bgr, 3);
                         data[offset++] = bgr[2];
                         data[offset++] = bgr[1];
                         data[offset++] = bgr[0];
                         if (hasAlpha) {
-                            unsigned char alpha;
-                            stream.read(&alpha, 1);
-                            data[offset++] = alpha;
+                            unsigned char a;
+                            s.read(&a, 1);
+                            data[offset++] = a;
                         }
                         ++column;
                     }
                 }
             } else {
-                stream.read(bgr, 3);
+                s.read(bgr, 3);
                 data[offset++] = bgr[2];
                 data[offset++] = bgr[1];
                 data[offset++] = bgr[0];
                 if (hasAlpha) {
-                    unsigned char alpha;
-                    stream.read(&alpha, 1);
-                    data[offset++] = alpha;
+                    unsigned char a;
+                    s.read(&a, 1);
+                    data[offset++] = a;
                 }
                 ++column;
             }
         }
     }
-    if (header.descriptor & 32) hkTgaDecoderImpl::flipY(data, descriptor);
+    if (tga.descriptor & 32) hkTgaDecoderImpl::flipY(data, imgInfo);
     return image;
 }

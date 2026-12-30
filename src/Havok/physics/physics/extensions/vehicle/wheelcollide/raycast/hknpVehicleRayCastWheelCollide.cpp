@@ -64,9 +64,9 @@ public:
     virtual void setCollisionFilterInfo(unsigned int);
 };
 
-void hknpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int value)
+void hknpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int filterInfo)
 {
-    *reinterpret_cast<unsigned int*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x14) = value;
+    *reinterpret_cast<unsigned int*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x14) = filterInfo;
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_setCollisionFilterInfo
 
@@ -1741,23 +1741,23 @@ typedef void (*hkl_CodecFn)(hknpShapeTagCodec*, int, const hknpBody*, const hknp
 // src: PC_PDB_2019 0x141f9d5a0
 void hknpVehicleRayCastWheelCollide::castSingleWheel(const hknpVehicleInstance::WheelInfo& wheelInfo, hknpWorld* world, hknpCollisionQueryCollector* collector) const
 {
-	hknpRayCastQuery query;
-	query.m_ray.setEndPoints(wheelInfo.m_hardPointWs, wheelInfo.m_rayEndPointWs, g_vectorfConstants_3_m128_f32_0);
-	query.m_flags = 0;
-	query.m_filterData.m_collisionFilterInfo = m_wheelCollisionFilterInfo;
+	hknpRayCastQuery input;
+	input.m_ray.setEndPoints(wheelInfo.m_hardPointWs, wheelInfo.m_rayEndPointWs, g_vectorfConstants_3_m128_f32_0);
+	input.m_flags = 0;
+	input.m_filterData.m_collisionFilterInfo = m_wheelCollisionFilterInfo;
 	hknpCollisionFilter* filter;
 	{
 		hkl_ReadCheck rc(&world->m_threadSafetyCheck);
 		filter = world->m_modifierManager->m_collisionFilter;
 	}
-	query.m_filter = filter;
+	input.m_filter = filter;
 	hknpShapeTagCodec* codec;
 	{
 		hkl_ReadCheck rc(&world->m_threadSafetyCheck);
 		codec = world->m_shapeTagCodec;
 	}
-	(*(hkl_CodecFn**)codec)[4](codec, 1, 0, 0, &query.m_filterData);
-	world->castRay(query, collector);
+	(*(hkl_CodecFn**)codec)[4](codec, 1, 0, 0, &input.m_filterData);
+	world->castRay(input, collector);
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_castSingleWheel
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

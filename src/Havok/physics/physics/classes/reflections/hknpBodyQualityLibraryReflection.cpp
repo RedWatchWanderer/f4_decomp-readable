@@ -11,10 +11,10 @@ namespace ns_finishLoadedObjecthknpBodyQualityLibrary {
 
 void hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpBodyQualityLibrary(void* apThis)
+void finishLoadedObjecthknpBodyQualityLibrary(void* p)
 {
-	if (apThis)
-		hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthknpBodyQualityLibrary
 
@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpBodyQualityLibrary(Object* apArg1)
+void cleanupLoadedObjecthknpBodyQualityLibrary(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpBodyQualityLibrary
 
@@ -48,9 +48,9 @@ void hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(Result* result, int fl
 // Builds the result with no flags and returns its value.
 void* getVtablehknpBodyQualityLibrary()
 {
-    Result result;
-    hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpBodyQualityLibrary
 

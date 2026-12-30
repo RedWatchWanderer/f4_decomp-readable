@@ -70,8 +70,8 @@ struct NiPoint2
     void SaveBinary(NiStream& context) const;
 };
 
-void NiPoint2::SaveBinary(NiStream& context) const
+void NiPoint2::SaveBinary(NiStream& stream) const
 {
-    context.GetStream()->WriteValue(x);
-    context.GetStream()->WriteValue(y);
+    stream.GetStream()->WriteValue(x);
+    stream.GetStream()->WriteValue(y);
 }

@@ -43,10 +43,10 @@ namespace ns_RefrInteraction_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool RefrInteraction_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool RefrInteraction_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_RefrInteraction_lambda_3917b636_operator_call
@@ -58,10 +58,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool RefrInteraction_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool RefrInteraction_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -141,14 +141,14 @@ public:
     uint8_t m_uiField18;   // 0x18
 };
 
-RefrInteraction::RefrInteraction(void* first, void* second)
+RefrInteraction::RefrInteraction(void* arActor, void* arTargetRefr)
 {
     m_uiIds[0] = 0;
     m_uiIds[1] = 0;
     m_uiField18 = 0;
     uint32_t storage;
-    m_uiIds[0] = Actor_GetActorHandle(first, storage);
-    m_uiIds[1] = TESObjectREFR_GetHandle(second, storage);
+    m_uiIds[0] = Actor_GetActorHandle(arActor, storage);
+    m_uiIds[1] = TESObjectREFR_GetHandle(arTargetRefr, storage);
 }
 }   // namespace ns_RefrInteraction_ctor_Actor
 
@@ -211,9 +211,9 @@ struct RefrInteraction
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-unsigned char RefrInteraction::IsInteractionTarget(Arg1* apArg1)
+unsigned char RefrInteraction::IsInteractionTarget(Arg1* arhTargetRefr)
 {
-	unsigned int v0 = apArg1->u0;
+	unsigned int v0 = arhTargetRefr->u0;
 	if (v0 != BSUntypedPointerHandle_21_5_hNull)
 	{
 	if (v0 == hTargetRefr)
@@ -499,21 +499,21 @@ struct Object6
 
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 
-bool RefrInteraction::GetActor(Object2* apArg2)
+bool RefrInteraction::GetActor(Object2* arspActor)
 {
     Object3* tmp;
     tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m10, &tmp);
-    if (apArg2->m0 != (void*)tmp)
+    if (arspActor->m0 != (void*)tmp)
     {
-        Actor* value3 = apArg2->m0;
+        Actor* value3 = arspActor->m0;
         if (tmp != 0)
         {
-            void* value2 = apArg2->m0;
+            void* value2 = arspActor->m0;
             _InterlockedIncrement((long*)&tmp->m28);
             value3 = (Actor*)value2;
         }
-        apArg2->m0 = (Actor*)tmp;
+        arspActor->m0 = (Actor*)tmp;
         if (value3 != 0)
         {
             Object5* sub = (Object5*)&value3->m20;
@@ -535,7 +535,7 @@ bool RefrInteraction::GetActor(Object2* apArg2)
         }
         value10 = result4;
     }
-    return (apArg2->m0 != 0);
+    return (arspActor->m0 != 0);
 }
 }   // namespace ns_RefrInteraction_GetActor
 
@@ -1280,7 +1280,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
     int64_t *v1;
     int64_t v2;
     bool v3;
-    int64_t *home_8;
+    int64_t *spint;
 
     v2 = *(int64_t *)(a1 + 0x100);
     w_self.v = (uint8_t *)(v2 + 0x20);
@@ -1290,14 +1290,14 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }
     if (v3) {
-        home_8 = (int64_t *)0x0;
-        v3 = TESObjectREFR_GetInteraction(a1,(uint8_t *)&home_8);
+        spint = (int64_t *)0x0;
+        v3 = TESObjectREFR_GetInteraction(a1,(uint8_t *)&spint);
         if (v3) {
-            (*(void (**)(int64_t *, uint64_t, bool))(*home_8 + 0x50))(home_8,0,aDeleting);
+            (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
         }
-        if (home_8 != (int64_t *)0x0) {
-            v1 = home_8 + 1;
-            decref_21(v1, home_8);
+        if (spint != (int64_t *)0x0) {
+            v1 = spint + 1;
+            decref_21(v1, spint);
         }
     }
     return;
@@ -1751,14 +1751,14 @@ struct RefrInteraction {
     void** vtable;
 };
 
-extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, uint32_t unused, bool flag)
+extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, uint32_t arActionData, bool abInstant)
 {
     typedef uint32_t (__fastcall *Fn88)(RefrInteraction*);
     typedef void (__fastcall *Fn70)(RefrInteraction*);
     uint32_t result = reinterpret_cast<Fn88>(self->vtable[0x88 / 8])(self);
     if (result != 2) {
         RefrInteraction_AssignHelper(self, true);
-        if (flag != 0 && result == 0) {
+        if (abInstant != 0 && result == 0) {
             reinterpret_cast<Fn70>(self->vtable[0x70 / 8])(self);
         }
     }
@@ -1958,10 +1958,10 @@ namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool RefrInteraction_lambda_f2ecfc69_operator_call(unsigned int* apValue, void** appObject)
+bool RefrInteraction_lambda_f2ecfc69_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call
@@ -1971,10 +1971,10 @@ namespace ns_RefrInteraction_lambda_4384c8c1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool RefrInteraction_lambda_4384c8c1_operator_call(unsigned int* apValue, void** appObject)
+bool RefrInteraction_lambda_4384c8c1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_RefrInteraction_lambda_4384c8c1_operator_call
@@ -1985,9 +1985,9 @@ namespace ns_RefrInteraction_lambda_87dad9ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool RefrInteraction_lambda_87dad9ef_operator_call(void*, void** handle)
+bool RefrInteraction_lambda_87dad9ef_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_RefrInteraction_lambda_87dad9ef_operator_call
@@ -1997,9 +1997,9 @@ namespace ns_RefrInteraction_lambda_87dad9ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool RefrInteraction_lambda_87dad9ef_helper_func_cdecl(void* entry)
+bool RefrInteraction_lambda_87dad9ef_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_RefrInteraction_lambda_87dad9ef_helper_func_cdecl
@@ -2011,10 +2011,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool RefrInteraction_lambda_9ba70e48_operator_call(void* context, ManagedObject* const& object)
+bool RefrInteraction_lambda_9ba70e48_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2031,10 +2031,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool RefrInteraction_lambda_9ba70e48_helper_func_cdecl(ManagedObject* const& object)
+bool RefrInteraction_lambda_9ba70e48_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2057,10 +2057,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int RefrInteraction_lambda_2643dc39_operator_call(TypeMatcher* matcher, Form** slot)
+int RefrInteraction_lambda_2643dc39_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_RefrInteraction_lambda_2643dc39_operator_call
@@ -2095,9 +2095,9 @@ struct Functor
     }
 };
 
-uint32_t RefrInteraction_lambda_8dfe3dfc_operator_call(Functor* self, Form** form)
+uint32_t RefrInteraction_lambda_8dfe3dfc_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_RefrInteraction_lambda_8dfe3dfc_operator_call
 
@@ -2153,11 +2153,11 @@ struct EntryArray
 
 uint32_t RefrInteraction_lambda_e333792d_operator_call(void* visitor, NiPointer<RefCounted> entry);
 
-uint32_t BSTArray_ForEach_lambda_e333792d(EntryArray* entries, void* visitor)
+uint32_t BSTArray_ForEach_lambda_e333792d(EntryArray* entries, void* functor)
 {
 	uint32_t result = 1;
 	for (EntryArray::iterator it = entries->begin(), last = entries->end(); it != last; ++it) {
-		result = [&it, visitor]() { return RefrInteraction_lambda_e333792d_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
+		result = [&it, functor]() { return RefrInteraction_lambda_e333792d_operator_call(functor, NiPointer<RefCounted>(*it)); }();
 		if (result != 1)
 			break;
 	}
@@ -2207,10 +2207,10 @@ struct ExtraInteraction
 
 void BSTArray_ForEach_lambda_e333792d(void* member, void* arg) throw();
 
-void ExtraInteraction::ForEach(void* arg)
+void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoLock guard(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_e333792d(member, arg);
+    BSTArray_ForEach_lambda_e333792d(member, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e333792d
 
@@ -2229,14 +2229,14 @@ struct EntryCollection {
     void* entries;
 };
 
-void TESObjectREFR_ForEachInteraction_lambda_e333792d(void* owner, void* out)
+void TESObjectREFR_ForEachInteraction_lambda_e333792d(void* owner, void* aFunc)
 {
     void* entries = TESObjectREFR_GetInteractionExtra(owner);
     if (entries)
     {
         BSSpinLock* lock = &ExtraInteraction_Lock;
         BSSpinLock_Lock(lock, 0);
-        BSTArray_ForEach_lambda_e333792d(&((EntryCollection*)entries)->entries, &out);
+        BSTArray_ForEach_lambda_e333792d(&((EntryCollection*)entries)->entries, &aFunc);
 
         long count = (long)lock->lockCount;
         long next = count - 1;
@@ -2272,17 +2272,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_RefrInteraction(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_RefrInteraction(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -2293,7 +2293,7 @@ bool BSTScatterTableKernel_GetAt_RefrInteraction(TableHeader* table, TableEntry*
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction
@@ -2371,10 +2371,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_RefrInteraction();
 FactoryCreator* BSTFactoryManager_GetFactory_RefrInteraction(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_RefrInteraction(BSTSingletonImplicit_QInstance_RefrInteraction(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_RefrInteraction(BSTSingletonImplicit_QInstance_RefrInteraction(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -2399,12 +2399,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -2422,10 +2422,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry*
 namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0xd8);
@@ -2436,7 +2436,7 @@ bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint
         const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2447,7 +2447,7 @@ bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
+        *aValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
     }
     return ok;
 }
@@ -2491,10 +2491,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint32_t& key)
+void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;

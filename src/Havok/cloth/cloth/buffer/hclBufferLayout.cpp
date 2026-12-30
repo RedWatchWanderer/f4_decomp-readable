@@ -26,11 +26,11 @@ void hclBufferLayout::checkLayoutValidity() {
     unsigned char slot = e.m_slotId;
     if (e.m_slotStart + m_elementsLayout[i].m_vectorSize >
         m_slots[slot].m_stride) {
-      char buffer[512];
-      hkErrStream stream(buffer, sizeof buffer);
-      stream << "Component " << i << " goes over the stride size of slot "
+      char assertBuf[512];
+      hkErrStream ostr(assertBuf, sizeof assertBuf);
+      ostr << "Component " << i << " goes over the stride size of slot "
              << int(slot) << str_empty_2;
-      hkError_messageWarning(0xabba7aaa, buffer, "Buffer\\hclBufferLayout.cpp", 40);
+      hkError_messageWarning(0xabba7aaa, assertBuf, "Buffer\\hclBufferLayout.cpp", 40);
     }
     int expected = 0;
     VectorConversion conversion = e.m_vectorConversion;
@@ -53,25 +53,25 @@ void hclBufferLayout::checkLayoutValidity() {
     }
     if (e.m_vectorConversion < 20) {
       if (e.m_vectorSize != expected) {
-        char buffer[512];
-        hkErrStream stream(buffer, sizeof buffer);
-        stream << "Component " << i << str_s_vector_size_doesn_t_match_it_s_vector;
-        hkError_messageWarning(0xabba7aab, buffer, "Buffer\\hclBufferLayout.cpp", 74);
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof assertBuf);
+        ostr << "Component " << i << str_s_vector_size_doesn_t_match_it_s_vector;
+        hkError_messageWarning(0xabba7aab, assertBuf, "Buffer\\hclBufferLayout.cpp", 74);
       }
     } else if (e.m_vectorConversion == 250) {
       if (e.m_vectorSize) {
-        char buffer[512];
-        hkErrStream stream(buffer, sizeof buffer);
-        stream << "Component " << i << str_s_vector_size_should_be_zero_as_it_s_not;
-        hkError_messageWarning(0xabba7aac, buffer, "Buffer\\hclBufferLayout.cpp", 82);
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof assertBuf);
+        ostr << "Component " << i << str_s_vector_size_should_be_zero_as_it_s_not;
+        hkError_messageWarning(0xabba7aac, assertBuf, "Buffer\\hclBufferLayout.cpp", 82);
       }
     } else {
-      char buffer[512];
-      hkErrStream stream(buffer, sizeof buffer);
+      char assertBuf[512];
+      hkErrStream ostr(assertBuf, sizeof assertBuf);
       char size = static_cast<char>(e.m_vectorSize);
-      stream << "Component " << i << "'s vector size = " << size
+      ostr << "Component " << i << "'s vector size = " << size
              << str_bytes_does_this_match_it_s_vector_conver;
-      hkError_messageWarning(0xabba7aad, buffer, "Buffer\\hclBufferLayout.cpp", 87);
+      hkError_messageWarning(0xabba7aad, assertBuf, "Buffer\\hclBufferLayout.cpp", 87);
     }
   }
   for (int i = 0; i < 4; ++i) {
@@ -84,11 +84,11 @@ void hclBufferLayout::checkLayoutValidity() {
         if (b.m_slotStart >= a.m_slotStart + a.m_vectorSize)
           overlap = false;
         if (overlap) {
-          char buffer[512];
-          hkErrStream stream(buffer, sizeof buffer);
-          stream << "Component " << i << " and " << j << " overlap in slot "
+          char assertBuf[512];
+          hkErrStream ostr(assertBuf, sizeof assertBuf);
+          ostr << "Component " << i << " and " << j << " overlap in slot "
                  << int(a.m_slotId) << str_empty_2;
-          hkError_messageWarning(0xabba7aae, buffer, "Buffer\\hclBufferLayout.cpp", 107);
+          hkError_messageWarning(0xabba7aae, assertBuf, "Buffer\\hclBufferLayout.cpp", 107);
         }
       }
     }

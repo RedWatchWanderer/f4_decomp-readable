@@ -83,11 +83,11 @@ struct ExtraDataListFunction
 ExtraDataListFunction* std_function_void_cdecl_ExtraDataList_ctor_lambda_d82ec403(
     ExtraDataListFunction* apThis,
     void* apAllocatorArg,
-    void* apAllocator,
-    ExtraDataListLambda aCapture)
+    void* _Ax,
+    ExtraDataListLambda _Func)
 {
     BSTThreadScrapSTLAllocator kAlloc;
     void* pMem = kAlloc.allocate(sizeof(FuncImpl<CallableObj<ExtraDataListLambda>, BSTThreadScrapSTLAllocator>));
-    apThis->pImpl = new (pMem) FuncImpl<CallableObj<ExtraDataListLambda>, BSTThreadScrapSTLAllocator>(aCapture, BSTThreadScrapSTLAllocator());
+    apThis->pImpl = new (pMem) FuncImpl<CallableObj<ExtraDataListLambda>, BSTThreadScrapSTLAllocator>(_Func, BSTThreadScrapSTLAllocator());
     return apThis;
 }

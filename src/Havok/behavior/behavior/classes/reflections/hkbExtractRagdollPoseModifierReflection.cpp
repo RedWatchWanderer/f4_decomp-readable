@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExtractRagdollPoseModifier(Object* apArg1)
+void cleanupLoadedObjecthkbExtractRagdollPoseModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier
 
@@ -57,8 +57,8 @@ public:
 
 void* getDefaulthkbExtractRagdollPoseModifierName()
 {
-    hkbExtractRagdollPoseModifier data(hkFinishLoadedObjectFlag(false));
-    return data.m_name;
+    hkbExtractRagdollPoseModifier u(hkFinishLoadedObjectFlag(false));
+    return u.m_name;
 }
 }   // namespace ns_getVtablehkbExtractRagdollPoseModifier
 

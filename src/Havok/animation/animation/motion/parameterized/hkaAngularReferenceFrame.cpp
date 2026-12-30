@@ -33,7 +33,7 @@ extern unsigned char hkaAngularReferenceFrame_vftable[];
 void hkaAngularReferenceFrame_initialize(hkaAngularReferenceFrame*, void*);
 void hkaDefaultAnimatedReferenceFrame_operator_assign(hkaAngularReferenceFrame*, void*);
 
-hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame(hkaAngularReferenceFrame* apArg1, void* apArg2)
+hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame(hkaAngularReferenceFrame* apArg1, void* baseReferenceFrame)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_frameType = 1;
@@ -44,7 +44,7 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedRefere
     hkaAngularReferenceFrame* self = apArg1;
     (&self->m0)[0] = vft;
     void* base;
-    base = apArg2;
+    base = baseReferenceFrame;
     hkaDefaultAnimatedReferenceFrame_operator_assign(self, base);
     self->m0 = hkaAngularReferenceFrame_vftable;
     self->m_frameType = 2;
@@ -190,29 +190,29 @@ public:
 extern "C" const float real_3db2b8c3;
 
 // src: PC_PDB_2019 0x141f9de00
-void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame* frame)
+void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame* baseReferenceFrame)
 {
-    const int sampleCount = frame->getNumSamples();
-    const float sampleInterval = frame->getDuration() / static_cast<float>(sampleCount);
-    const hkVector4f& forward = frame->getForward();
-    const hkVector4f& up = frame->getUp();
-    hkVector4f right;
+    const int sampleCount = baseReferenceFrame->getNumSamples();
+    const float sampleInterval = baseReferenceFrame->getDuration() / static_cast<float>(sampleCount);
+    const hkVector4f& forward = baseReferenceFrame->getForward();
+    const hkVector4f& up = baseReferenceFrame->getUp();
+    hkVector4f side;
     const __m128 forwardDirection = forward.getQuad();
     const __m128 upDirection = up.getQuad();
     const int cycle = _MM_SHUFFLE(3, 0, 2, 1);
     const __m128 crossA = _mm_mul_ps(_mm_shuffle_ps(upDirection, upDirection, cycle), forwardDirection);
     const __m128 crossB = _mm_mul_ps(_mm_shuffle_ps(forwardDirection, forwardDirection, cycle), upDirection);
     const __m128 difference = _mm_sub_ps(crossA, crossB);
-    right.m_quad = _mm_shuffle_ps(difference, difference, cycle);
-    hkVector4f turnCenter;
-    const hkBool turning = hkaParameterizeAnimationUtil::computeTurnParameters(
-        frame, sampleInterval, right, forward, up, m_angle, m_radius, turnCenter);
-    if (turning && hkMath::fabs(m_angle) >= real_3db2b8c3)
+    side.m_quad = _mm_shuffle_ps(difference, difference, cycle);
+    hkVector4f radiusDir;
+    const hkBool wasCircleComputed = hkaParameterizeAnimationUtil::computeTurnParameters(
+        baseReferenceFrame, sampleInterval, side, forward, up, m_angle, m_radius, radiusDir);
+    if (wasCircleComputed && hkMath::fabs(m_angle) >= real_3db2b8c3)
         return;
 
-    hkVector4f displacement;
-    hkaParameterizeAnimationUtil::computeMovementDisplacement(frame, up, displacement);
-    displacement.length<3>().store<1>(&m_radius);
+    hkVector4f movementDir;
+    hkaParameterizeAnimationUtil::computeMovementDisplacement(baseReferenceFrame, up, movementDir);
+    movementDir.length<3>().store<1>(&m_radius);
     m_angle = 0.0f;
 }
 }   // namespace ns_hkaAngularReferenceFrame_initialize
@@ -231,9 +231,9 @@ struct hkaParameterizedReferenceFrame
 extern unsigned char hkaParameterizedReferenceFrame_vftable[];
 void hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(void*, void*, int);
 
-void* hkaParameterizedReferenceFrame_ctor(hkaParameterizedReferenceFrame* apArg1, void* apArg2)
+void* hkaParameterizedReferenceFrame_ctor(hkaParameterizedReferenceFrame* apArg1, void* options)
 {
-    hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(apArg1, apArg2, 2);
+    hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(apArg1, options, 2);
     apArg1->m0 = hkaParameterizedReferenceFrame_vftable;
     return apArg1;
 }
@@ -306,10 +306,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaDefaultAnimatedReferenceFrame_operator_new(unsigned long long value)
+void hkaDefaultAnimatedReferenceFrame_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaDefaultAnimatedReferenceFrame_operator_new
 

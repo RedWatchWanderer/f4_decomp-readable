@@ -16,9 +16,9 @@ struct hkbModifier
 };
 
 
-bool hkbCpuUtils_canModifyOnSpu(hkbModifier* apArg1)
+bool hkbCpuUtils_canModifyOnSpu(hkbModifier* mod)
 {
-    return (apArg1->m_type < 0x5c);
+    return (mod->m_type < 0x5c);
 }
 }   // namespace ns_hkbCpuUtils_canModifyOnSpu
 
@@ -623,7 +623,7 @@ public:
 };
 
 // src: Havok Behavior SDK (hkbCpuUtils output recycling check)
-bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* workingData, short numBonesInOutput)
+bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* data, short numBonesInOutput)
 {
     const hkbGenerator* gen = static_cast<const hkbGenerator*>(nodeInfo.m_nodeClone);
     if (nodeInfo.m_activeChildren.getSize() > 0 || gen->m_type == 6) {

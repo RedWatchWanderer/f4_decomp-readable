@@ -585,10 +585,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x141653df0
-void hknpShape::setMassProperties(const MassConfig& config)
+void hknpShape::setMassProperties(const MassConfig& massConfig)
 {
-    hkDiagonalizedMassProperties massProperties;
-    buildMassProperties(config, massProperties);
+    hkDiagonalizedMassProperties dmp;
+    buildMassProperties(massConfig, dmp);
 
     const hkUint16 massPropertiesKey = 0xf100;
     hknpShapeMassProperties* existing;
@@ -598,7 +598,7 @@ void hknpShape::setMassProperties(const MassConfig& config)
         existing = static_cast<hknpShapeMassProperties*>(m_properties->accessProperty(massPropertiesKey));
     }
     hknpShapeMassProperties* property = existing ? existing : new hknpShapeMassProperties;
-    property->m_massProperties.pack(massProperties);
+    property->m_massProperties.pack(dmp);
 
     if (!m_properties) {
         m_properties = new hkRefCountedProperties;

@@ -139,12 +139,12 @@ class Actor : public TESObjectREFR {};
 namespace ActorSounds { void FadeAwakeSound(Actor&,float,unsigned short); }
 // src: PC_PDB_2019 0x140d6e4c0
 void ActorSounds::FadeAwakeSound(Actor& arActor,float afVolume,unsigned short auiFadeMS) {
-    BGSAwakeSoundData data={BSSoundHandle(),0,1.0f,BGSAwakeSoundData::NORMAL};
-    if(arActor.spExtraList->GetCreatureAwakeSound(data) || afVolume<1.0f) {
-        data.fVolume=afVolume;
+    BGSAwakeSoundData localData={BSSoundHandle(),0,1.0f,BGSAwakeSoundData::NORMAL};
+    if(arActor.spExtraList->GetCreatureAwakeSound(localData) || afVolume<1.0f) {
+        localData.fVolume=afVolume;
         if(afVolume<1.0f) arActor.AddChange(0x80000000u);
-        if(data.eState==BGSAwakeSoundData::NORMAL) data.hSound.FadeVolume(afVolume,auiFadeMS,0,0);
-        arActor.spExtraList->SetCreatureAwakeSound(&data);
+        if(localData.eState==BGSAwakeSoundData::NORMAL) localData.hSound.FadeVolume(afVolume,auiFadeMS,0,0);
+        arActor.spExtraList->SetCreatureAwakeSound(&localData);
     }
 }
 
@@ -231,9 +231,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140d70870
-void Actor::InitLightingPropertyPtr(NiAVObject* object) {
-    if (currentProcess && object) {
-        NiNode* root = object->IsNode();
+void Actor::InitLightingPropertyPtr(NiAVObject* apObject) {
+    if (currentProcess && apObject) {
+        NiNode* root = apObject->IsNode();
         BSLightingShaderProperty* lighting = nullptr;
         if (root) {
             NiNode* lightingRoot = nullptr;
@@ -418,15 +418,15 @@ struct FacingActor
     __m128 position;
 };
 
-void FacingActor::Actor_SetHeading_TESObjectREFR(const FacingActor* a_target)
+void FacingActor::Actor_SetHeading_TESObjectREFR(const FacingActor* apTargetReference)
 {
-    __m128 offset = _mm_sub_ps(a_target->position, position);
-    HeadingVector vector;
-    vector.x = _mm_cvtss_f32(offset);
-    vector.y = _mm_cvtss_f32(_mm_shuffle_ps(offset, offset, 0x55));
-    vector.z = _mm_cvtss_f32(_mm_shuffle_ps(offset, offset, 0xaa));
-    if (vector.x != 0.0f || vector.y != 0.0f) {
-        Actor_SetHeading_float(NiPoint3_GetZAngleFromVector(&vector));
+    __m128 offset = _mm_sub_ps(apTargetReference->position, position);
+    HeadingVector movedir;
+    movedir.x = _mm_cvtss_f32(offset);
+    movedir.y = _mm_cvtss_f32(_mm_shuffle_ps(offset, offset, 0x55));
+    movedir.z = _mm_cvtss_f32(_mm_shuffle_ps(offset, offset, 0xaa));
+    if (movedir.x != 0.0f || movedir.y != 0.0f) {
+        Actor_SetHeading_float(NiPoint3_GetZAngleFromVector(&movedir));
     }
 }
 }   // namespace ns_Actor_SetHeading_TESObjectREFR
@@ -842,12 +842,12 @@ struct Actor
 };
 
 // The value divided by the scale, or 1 when the scale is zero.
-float Actor::Actor_GetActorValuePercentage_float(void* unused, float value)
+float Actor::Actor_GetActorValuePercentage_float(void* arInfo, float afValue)
 {
     float d = scale.Get();
     if (d != 0.0f)
     {
-        return value / d;
+        return afValue / d;
     }
     return real_3f800000;
 }
@@ -1467,7 +1467,7 @@ extern bool bUseMovementBlockedPackage_uValue_str;
 }
 
 // src: offline symbol metadata
-void Actor::Process(float elapsed)
+void Actor::Process(float afDelta)
 {
     if (IsInitiallyDisabled() || !HasAI() ||
         (IsFollowing(pPlayer_2) && (pPlayer_2->scheduleFlags & 0x10)))
@@ -1518,13 +1518,13 @@ void Actor::Process(float elapsed)
                     updateTime = 24.0f - (GetAdjustedLastTimeProcessed() - AIProcess_fCurrentGameHour);
                 updateTime = updateTime * 3600.0f / BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale();
             } else if (updateTime == 0.0f) {
-                updateTime = elapsed;
+                updateTime = afDelta;
             }
         } else {
-            updateTime = elapsed;
+            updateTime = afDelta;
         }
         if (updateTime < 0.0f)
-            updateTime = elapsed;
+            updateTime = afDelta;
         UpdateLowMovement(updateTime);
         if (!IsDeleted())
             UpdateMagic(0.0f);
@@ -1588,8 +1588,8 @@ void Actor::Process(float elapsed)
                             else
                                 InitiateClearMountPosition();
                         }
-                    } else if (elapsed > 0.0f && this != pPlayer_2) {
-                        currentProcess->Update(this, elapsed);
+                    } else if (afDelta > 0.0f && this != pPlayer_2) {
+                        currentProcess->Update(this, afDelta);
                     } else {
                         currentProcess->Update(this);
                     }
@@ -1602,7 +1602,7 @@ void Actor::Process(float elapsed)
             currentProcess->MoveRider(this);
             if (this != TESObjectREFR_pPlayerRefr && extraList->HasExtra(0xbb) &&
                 GetCurrentProcessType() <= kMiddleHighProcess) {
-                PowerArmor::Update(*this, elapsed);
+                PowerArmor::Update(*this, afDelta);
             }
         } else if (vtable->IsDead(this, false)) {
             if (lifeState == kDead) {
@@ -2636,13 +2636,13 @@ struct Actor {
     void* unk300;
 };
 
-extern "C" float Actor_GetStanceLookingHeight(Actor* self, void* key)
+extern "C" float Actor_GetStanceLookingHeight(Actor* self, void* arStance)
 {
-    float result = Actor_GetStanceLocationHeight(self, 2, key);
+    float result = Actor_GetStanceLocationHeight(self, 2, arStance);
     if (!(result > 0.0f)) {
         void* holder = self->unk300;
         if (holder != nullptr) {
-            result = AIProcess_GetStanceHeight(holder, key);
+            result = AIProcess_GetStanceHeight(holder, arStance);
             if (result == 0.0f) {
                 result = Actor_GetHeight(self);
             }
@@ -2662,12 +2662,12 @@ extern "C" float TESObjectREFR_GetRelevantWaterHeight();
 extern "C" void TESObjectCELL_GetWaterHeight(void*, void*, float*);
 extern "C" float Actor_GetHeight(void*);
 
-extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* range, void* actor)
+extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* range, void* apCell)
 {
     float value = 0.0f;
-    if (actor != nullptr)
+    if (apCell != nullptr)
     {
-        TESObjectCELL_GetWaterHeight(actor, range, &value);
+        TESObjectCELL_GetWaterHeight(apCell, range, &value);
     }
     else
     {
@@ -3030,12 +3030,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x140d888c0
-bool Actor::ShouldTalkTo(TESObjectREFR* target)
+bool Actor::ShouldTalkTo(TESObjectREFR* apRef)
 {
     bool shouldTalk = false;
     if (pCurrentProcess && AllowsConversation() && !pCurrentProcess->GetGreetingFlag()) {
         TESObjectCELL* cell = GetParentCell();
-        if (cell && !(cell->IsInterior() && fabsf(GetPositionZ() - target->GetPositionZ()) >= 90.0f)) {
+        if (cell && !(cell->IsInterior() && fabsf(GetPositionZ() - apRef->GetPositionZ()) >= 90.0f)) {
             TESPackage* package = pCurrentProcess->GetProcessPackage();
             if (package && !ShouldSkipFallOutBehavior(kTalk)) {
                 const SIT_SLEEP_STATE state = actorState.GetSitSleepState();
@@ -3215,29 +3215,29 @@ struct Actor {
     uint8_t unk00[0x128];
 };
 
-extern "C" uint32_t Actor_ModifyMoveModeForFollow(Actor* self, Actor* other, uint32_t flags, float a, float b)
+extern "C" uint32_t Actor_ModifyMoveModeForFollow(Actor* self, Actor* arLeader, uint32_t emovemode, float afbaseRadius, float afDistToTargetSq)
 {
-    float s = AiFormulas_GetFollowRadiusWalk(a);
-    float c = AiFormulas_GetFollowRadiusMatchSpeed(a);
-    uint16_t mask = ActorState_DoGetMoveMode(&other->unk00[0x128]);
+    float s = AiFormulas_GetFollowRadiusWalk(afbaseRadius);
+    float c = AiFormulas_GetFollowRadiusMatchSpeed(afbaseRadius);
+    uint16_t mask = ActorState_DoGetMoveMode(&arLeader->unk00[0x128]);
     float sq = s * s;
-    if (b < sq) {
-        flags = (flags & ~0x80U) | 0x40U;
+    if (afDistToTargetSq < sq) {
+        emovemode = (emovemode & ~0x80U) | 0x40U;
     } else if (Actor_CanRun(self)) {
-        if (Actor_IsSneaking(other)) {
+        if (Actor_IsSneaking(arLeader)) {
             if ((mask & 0x40) == 0) {
-                flags = (flags & ~0x40U) | 0x80U;
-                return flags;
+                emovemode = (emovemode & ~0x40U) | 0x80U;
+                return emovemode;
             }
         }
         float csq = c * c;
-        if (b > csq) {
-            flags = (flags & ~0x40U) | 0x80U;
-        } else if (other == TESObjectREFR_pPlayerRefr && (flags & 0x400U) != 0) {
-            flags = (flags & ~0x40U) | 0x80U;
+        if (afDistToTargetSq > csq) {
+            emovemode = (emovemode & ~0x40U) | 0x80U;
+        } else if (arLeader == TESObjectREFR_pPlayerRefr && (emovemode & 0x400U) != 0) {
+            emovemode = (emovemode & ~0x40U) | 0x80U;
         }
     }
-    return flags;
+    return emovemode;
 }
 }   // namespace ns_Actor_ModifyMoveModeForFollow
 
@@ -3272,7 +3272,7 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
 // src: reasoned name
-float Actor::SetBanking(float x)
+float Actor::SetBanking(float afAngle)
 {
     float v;
     if (m_p418 != NULL)
@@ -3282,12 +3282,12 @@ float Actor::SetBanking(float x)
     v *= DEG_TO_RAD_Actor;
 
     float lo = -v;
-    if (x > v)
-        x = v;
-    else if (x < lo)
-        x = lo;
+    if (afAngle > v)
+        afAngle = v;
+    else if (afAngle < lo)
+        afAngle = lo;
 
-    return TESObjectREFR_SetAngleOnReferenceY(this, x);
+    return TESObjectREFR_SetAngleOnReferenceY(this, afAngle);
 }
 }   // namespace ns_Actor_SetBanking
 
@@ -3321,10 +3321,10 @@ public:
     Object* unknown418;
 };
 
-void Actor::ModBanking(float angle)
+void Actor::ModBanking(float afModAngleC)
 {
     Object* object = unknown418;
-    angle += unknown0c4;
+    afModAngleC += unknown0c4;
     float limit;
     if (object)
         limit = object->unknown274;
@@ -3332,11 +3332,11 @@ void Actor::ModBanking(float angle)
         limit = real_42b40000;
     limit *= DEG_TO_RAD_Actor;
     float negLimit = -limit;
-    if (angle > limit)
-        angle = limit;
-    else if (angle < negLimit)
-        angle = negLimit;
-    SetAngleOnReferenceY(angle);
+    if (afModAngleC > limit)
+        afModAngleC = limit;
+    else if (afModAngleC < negLimit)
+        afModAngleC = negLimit;
+    SetAngleOnReferenceY(afModAngleC);
 }
 }   // namespace ns_Actor_ModBanking
 
@@ -3438,22 +3438,22 @@ public:
 };
 
 // src: PC_PDB_2019 0x140d9cc00
-bool Actor::IsSkinnedToLimb(NiAVObject* object, unsigned char limb)
+bool Actor::IsSkinnedToLimb(NiAVObject* apSkin, unsigned char acSegmentIndex)
 {
-    if (!object)
+    if (!apSkin)
         return false;
 
-    if (BSGeometry* geometry = object->AsGeometry()) {
+    if (BSGeometry* geometry = apSkin->AsGeometry()) {
         if (BSGeometrySegmentData* segments = geometry->GetSegments()) {
             bool skinned = false;
-            if (segments->GetNumPrimitives(limb, 0xff))
+            if (segments->GetNumPrimitives(acSegmentIndex, 0xff))
                 skinned = true;
             return skinned;
         }
-    } else if (NiNode* node = object->AsNode()) {
+    } else if (NiNode* node = apSkin->AsNode()) {
         if (node->HasWorldBound() && !(node->IsFadeNode() && node->AsFadeNode())) {
             for (unsigned int index = 0; index < node->GetArrayCount(); ++index) {
-                if (IsSkinnedToLimb(node->GetAt(index), limb))
+                if (IsSkinnedToLimb(node->GetAt(index), acSegmentIndex))
                     return true;
             }
         }
@@ -3608,19 +3608,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x140da4150
-unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE eCrimeType, TESFaction * pFaction, unsigned int uiValue)
+unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE aeType, TESFaction * apCrimeFaction, unsigned int aiValue)
 {
-    TESFaction * pCrimeFaction = pFaction;
+    TESFaction * pCrimeFaction = apCrimeFaction;
     if (!pCrimeFaction) {
         pCrimeFaction = GetCrimeTrackingFaction();
     }
     unsigned short usGold = 0;
     if (pCrimeFaction) {
         const FACTION_CRIME_DATA_VALUES & values = pCrimeFaction->CrimeData.CrimeValues;
-        switch (eCrimeType) {
+        switch (aeType) {
         case PackageNS::CRIME_STEAL: {
             float fMult = values.fStealCrimeGoldMult;
-            float fGold = (float)uiValue * fMult;
+            float fGold = (float)aiValue * fMult;
             if (fGold < 1.0f && fMult != 0.0f) {
                 usGold = 1;
             } else {
@@ -3780,7 +3780,7 @@ inline void Actor::SetSoundCallback(char state)
     }
 }
 
-void Actor::UpdateVoiceTimer(bool force)
+void Actor::UpdateVoiceTimer(bool abForce)
 {
     if (!voiceFlags.test(8) && fVoiceTimer == -1.0f && cSoundCallBackSet != 3) {
         voiceFlags.set(8);
@@ -3788,7 +3788,7 @@ void Actor::UpdateVoiceTimer(bool force)
     }
     if ((!voiceFlags.test(7) && process->GetPickNewIdle()) ||
         (fVoiceTimer != -1.0f && fVoiceTimer != 0.0f &&
-         (!BSSoundHandle_IsValid(&process->GetSoundHandle(Voice)) || process->GetSoundHandle(Voice).IsPlaying())) || force) {
+         (!BSSoundHandle_IsValid(&process->GetSoundHandle(Voice)) || process->GetSoundHandle(Voice).IsPlaying())) || abForce) {
         fVoiceTimer -= appTimer_fDelta;
         DialogueItem* greeting = process->GetGreetingInfo();
         if (greeting && !greeting->subtitleShown && fVoiceTimer <= fDialoguePaddedAudioSubtitlePercent_uValue_str * fVoiceLengthTotal) {
@@ -3802,11 +3802,11 @@ void Actor::UpdateVoiceTimer(bool force)
             greeting->subtitleShown = true;
         }
         if (this != TESObjectREFR_pPlayerRefr && greeting && greeting->info && ((unsigned char)~(greeting->info->flags >> 11) & 1) && process->GetTryTalkTimer() != -1.0f) {
-            bool talking = false;
-            graph.table->query(&graph,28,&talking);
+            bool bflavoreplaying = false;
+            graph.table->query(&graph,28,&bflavoreplaying);
             float elapsed = appTimer_fDelta;
             process->SetTryTalkTimer(process->GetTryTalkTimer() - elapsed);
-            if (!process->IsPlayingPCap() && process->GetPickNewIdle() && !talking && process->GetTryTalkTimer() <= 0) {
+            if (!process->IsPlayingPCap() && process->GetPickNewIdle() && !bflavoreplaying && process->GetTryTalkTimer() <= 0) {
                 PlayTalkIdle(0,str_empty);
                 process->SetTryTalkAmount(process->GetTryTalkAmount()+1);
             }
@@ -3848,17 +3848,17 @@ void Actor::UpdateVoiceTimer(bool force)
                 TESObjectREFR_SetSceneDialogueActionsComplete(this);
             }
         }
-        if (fVoiceTimer <= 0 || force) {
+        if (fVoiceTimer <= 0 || abForce) {
             SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager,this);
             dialogueFlags &= ~128u;
             TESTopicInfo* challenge = pPlayer_2->GetChallengeTestInfo();
             if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == 1) {
-                SmartPtr resolved = {0};
+                SmartPtr spspeaker = {0};
                 unsigned handle = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speaker;
-                ResolveHandle(&handle,resolved);
+                ResolveHandle(&handle,spspeaker);
                 PlayerCharacter* player = pPlayer_2;
                 unsigned level = challenge->GetChallengeLevel();
-                SpeakerRef* speaker = resolved.ptr;
+                SpeakerRef* speaker = spspeaker.ptr;
                 player->RewardExperience(AiFormulas_GetSpeechChallangeXP(level,speaker),false,0,0);
                 fVoiceTimer = fAISpeechChallengeRewardDelay_uValue_str;
                 pPlayer_2->challengeFlags |= 16;
@@ -3938,15 +3938,15 @@ extern float NiPoint3_GetZAngleFromVector(const NiPoint3* direction);
 extern float GetAngleDelta_BGSProcedureActivate(float orientation, float direction);
 
 // src: reasoned name; absolute horizontal heading difference to a position.
-float Actor_CalculateViewDelta(Actor* object, const NiPoint3& target)
+float Actor_CalculateViewDelta(Actor* object, const NiPoint3& arPoint)
 {
-    NiPoint3 direction;
-    direction.x = target.x - object->position.x;
-    direction.y = target.y - object->position.y;
-    direction.z = target.z - object->position.z;
-    if (direction.x == 0.0f && direction.y == 0.0f)
+    NiPoint3 vec;
+    vec.x = arPoint.x - object->position.x;
+    vec.y = arPoint.y - object->position.y;
+    vec.z = arPoint.z - object->position.z;
+    if (vec.x == 0.0f && vec.y == 0.0f)
         return 0.0f;
-    float heading = NiPoint3_GetZAngleFromVector(&direction);
+    float heading = NiPoint3_GetZAngleFromVector(&vec);
     float orientation = object->vtable->operations[229](object);
     return fabsf(GetAngleDelta_BGSProcedureActivate(orientation, heading));
 }
@@ -4305,27 +4305,27 @@ private:
 // src: PC_PDB_2019 0x140dab730
 bool Actor::IsPointInCurrentAimCone(const NiPoint3& point) const
 {
-    const NiPoint3 direction = point - location;
+    const NiPoint3 vec = point - location;
     float delta;
-    if (direction.x == 0.0f && direction.y == 0.0f) {
+    if (vec.x == 0.0f && vec.y == 0.0f) {
         delta = 0.0f;
     } else {
-        const float targetHeading = direction.GetZAngleFromVector();
+        const float targetHeading = vec.GetZAngleFromVector();
         delta = GetAngleDelta(GetHeading(), targetHeading);
     }
 
-    float leftDegrees = 0.0f, rightDegrees = 0.0f;
+    float faimHeadingMaxLeft = 0.0f, faimHeadingMaxRight = 0.0f;
     bool aimActive = false, limitsEnabled = true;
     graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimActive, aimActive);
     graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitsEnabled, limitsEnabled);
 
     float leftRadians, rightRadians;
     if (aimActive && limitsEnabled &&
-        graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitLeft, leftDegrees) &&
-        graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitRight, rightDegrees)) {
+        graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitLeft, faimHeadingMaxLeft) &&
+        graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitRight, faimHeadingMaxRight)) {
         const float radiansPerDegree = 0.01745329238474369f;
-        leftRadians = leftDegrees * radiansPerDegree;
-        rightRadians = rightDegrees * radiansPerDegree;
+        leftRadians = faimHeadingMaxLeft * radiansPerDegree;
+        rightRadians = faimHeadingMaxRight * radiansPerDegree;
     } else {
         rightRadians = 0.0f;
         leftRadians = 0.0f;
@@ -4595,19 +4595,19 @@ public:
     float z;                           // 0xd8
 };
 
-bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3& target, float minAngle, float maxAngle)
+bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3& arPoint, float afLeftFOV, float afRightFOV)
 {
-    NiPoint3 delta;
-    delta.x = target.x - x;
-    delta.y = target.y - y;
-    delta.z = target.z - z;
+    NiPoint3 vec;
+    vec.x = arPoint.x - x;
+    vec.y = arPoint.y - y;
+    vec.z = arPoint.z - z;
     float result = 0.0f;
-    if (delta.x != 0.0f || delta.y != 0.0f)
+    if (vec.x != 0.0f || vec.y != 0.0f)
     {
-        float angle = NiPoint3_GetZAngleFromVector(&delta);
+        float angle = NiPoint3_GetZAngleFromVector(&vec);
         result = GetAngleDelta_BGSProcedureActivate(GetHeading(), angle);
     }
-    return result > -minAngle && result < maxAngle;
+    return result > -afLeftFOV && result < afRightFOV;
 }
 }   // namespace ns_Actor_IsPointInHeadingCone_2
 
@@ -4833,16 +4833,16 @@ public:
     float z;                           // 0xd8
 };
 
-float Actor::Actor_CalculateHeadingDelta(const NiPoint3& target)
+float Actor::Actor_CalculateHeadingDelta(const NiPoint3& arPoint)
 {
-    NiPoint3 delta;
-    delta.x = target.x - x;
-    delta.y = target.y - y;
-    delta.z = target.z - z;
+    NiPoint3 vec;
+    vec.x = arPoint.x - x;
+    vec.y = arPoint.y - y;
+    vec.z = arPoint.z - z;
     float result = 0.0f;
-    if (delta.x != 0.0f || delta.y != 0.0f)
+    if (vec.x != 0.0f || vec.y != 0.0f)
     {
-        float angle = NiPoint3_GetZAngleFromVector(&delta);
+        float angle = NiPoint3_GetZAngleFromVector(&vec);
         result = GetAngleDelta_BGSProcedureActivate(V199(), angle);
         result = result < 0.0f ? -result : result;
     }
@@ -5494,9 +5494,9 @@ float AIProcess_GetVoiceTimer(void*);
 void* CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void*, Actor*, int, int, int, unsigned char, float);
 void* Rumble_AddDiscreteRumble(int, float, float);
 
-void Actor::DoTriggerPain(bool apArg2, bool apArg3)
+void Actor::DoTriggerPain(bool abVoice, bool abBlur)
 {
-    unsigned char result = vf192(0, apArg3);
+    unsigned char result = vf192(0, abBlur);
     if (result == 0)
     {
         if ((((unsigned int)m130 >> 0x15) & 0xf) == 0 || (((unsigned int)m130 >> 0x15) & 0xf) == 7)
@@ -5514,7 +5514,7 @@ void Actor::DoTriggerPain(bool apArg2, bool apArg3)
                 AIProcess_SetVoiceTimer(m300, m474 + fPainDelay_uValue_str, fPainDelay_uValue_str);
                 if (this == TESObjectREFR_pPlayerRefr)
                 {
-                    if (apArg3 != 0 && BSTSingletonSDMBase_pinstanceS_VATS->m40 == 0)
+                    if (abBlur != 0 && BSTSingletonSDMBase_pinstanceS_VATS->m40 == 0)
                     {
                         void* result4 = TESImageSpaceModifier_GetGetHit();
                         ImageSpaceModifierInstanceForm_Trigger(result4, fGetHitPainMult_uValue_str, 0);
@@ -5524,7 +5524,7 @@ void Actor::DoTriggerPain(bool apArg2, bool apArg3)
                         Rumble_AddDiscreteRumble(1, fRumblePainStrength_uValue_str, fRumblePainTime_uValue_str);
                     }
                 }
-                if (apArg2 != 0)
+                if (abVoice != 0)
                 {
                     CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, this, 0, 3, 0x1c, 0, -1.0f);
                 }
@@ -5749,29 +5749,29 @@ enum AimGraphVariable {
 
 // src: PC_PDB_2019 0x140db6ec0
 float Actor::GetAimHeading() const {
-    float headingOffset = 0.0f;
-    NiPoint3 rotation;
-    GetActorRotation(rotation);
-    if (rotation.x == 0.0f && rotation.y == 0.0f) {
-        GetGraphVariable(kAimHeading, headingOffset);
-        return rotation.z - headingOffset;
+    float fresult = 0.0f;
+    NiPoint3 actorRotation;
+    GetActorRotation(actorRotation);
+    if (actorRotation.x == 0.0f && actorRotation.y == 0.0f) {
+        GetGraphVariable(kAimHeading, fresult);
+        return actorRotation.z - fresult;
     }
 
-    float heading = 0.0f;
-    float pitch = 0.0f;
+    float faimHeading = 0.0f;
+    float faimLooking = 0.0f;
     if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson()) {
-        heading = 0.0f;
-        pitch = GetLooking();
-    } else if (GetGraphVariable(kAimHeading, heading) && GetGraphVariable(kAimPitch, pitch)) {
-        heading = -heading;
-        pitch = -pitch;
+        faimHeading = 0.0f;
+        faimLooking = GetLooking();
+    } else if (GetGraphVariable(kAimHeading, faimHeading) && GetGraphVariable(kAimPitch, faimLooking)) {
+        faimHeading = -faimHeading;
+        faimLooking = -faimLooking;
     } else {
-        return rotation.z;
+        return actorRotation.z;
     }
 
-    NiPoint3 headingVector;
-    CombatUtilities::CalculateHeadingVector(heading, pitch, rotation, headingVector);
-    return headingVector.GetZAngleFromVector();
+    NiPoint3 aimVector;
+    CombatUtilities::CalculateHeadingVector(faimHeading, faimLooking, actorRotation, aimVector);
+    return aimVector.GetZAngleFromVector();
 }
 }   // namespace ns_Actor_GetAimHeading
 
@@ -6309,16 +6309,16 @@ GlobalData* BSTSingletonImplicit_ActorValue_QInstance();
 struct VecOut { float x; float y; float z; };
 } // namespace
 
-void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* out)
+void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* arMoveDelta)
 {
     if (obj->unk300)
     {
         ActionState* state = AIProcess_GetCharController(obj->unk300);
         if (state && state->unk43d && state->unk434 > 0)
         {
-            out->x = NiPoint3_ZERO;
-            out->y = NiPoint3_ZERO_y;
-            out->z = NiPoint3_ZERO_z;
+            arMoveDelta->x = NiPoint3_ZERO;
+            arMoveDelta->y = NiPoint3_ZERO_y;
+            arMoveDelta->z = NiPoint3_ZERO_z;
             return;
         }
     }
@@ -6341,9 +6341,9 @@ void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* out)
     float scale = fabsf(_mm_cvtss_f32(raw)) * real_3c23d70a;
     if (scale == 0.0f)
         scale = real_3f800000;
-    (&out->x)[0] = (&out->x)[0] * scale;
-    (&out->y)[0] = (&out->y)[0] * scale;
-    (&out->z)[0] = (&out->z)[0] * scale;
+    (&arMoveDelta->x)[0] = (&arMoveDelta->x)[0] * scale;
+    (&arMoveDelta->y)[0] = (&arMoveDelta->y)[0] * scale;
+    (&arMoveDelta->z)[0] = (&arMoveDelta->z)[0] * scale;
 }
 }   // namespace ns_Actor_ModifyMovementData
 
@@ -7323,15 +7323,15 @@ struct SpeedSource {
 
 // The current speed of the owning actor (its vehicle's speed when riding).
 float SpeedSource::Actor_DoGetCurrentSpeed() {
-    NiPoint3 velocity(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
+    NiPoint3 linearVelocity(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     Actor* actor = Actor_GetControllingActor_Actor_Interaction(reinterpret_cast<ActorHost*>(reinterpret_cast<char*>(this) - 0x128));
     VehicleBody* body;
     if (actor->vehicle && (body = AIProcess_GetCharController(actor->vehicle)) != 0 && body->GetPhysics() && !actor->IsMovementBlocked(true)) {
-        velocity = body->velocity;
+        linearVelocity = body->velocity;
     } else {
-        TESObjectREFR_GetLinearVelocity(actor, &velocity);
+        TESObjectREFR_GetLinearVelocity(actor, &linearVelocity);
     }
-    return sqrtf(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
+    return sqrtf(linearVelocity.x * linearVelocity.x + linearVelocity.y * linearVelocity.y + linearVelocity.z * linearVelocity.z);
 }
 }   // namespace ns_Actor_DoGetCurrentSpeed
 
@@ -8021,14 +8021,14 @@ struct Object
     Context* context;
 };
 
-int Actor_lambda_e91425d5_operator_call(Object* object, void* context)
+int Actor_lambda_e91425d5_operator_call(Object* object, void* arInfo)
 {
-    float value = object->context->calculator.unknown038(2, context);
+    float value = object->context->calculator.unknown038(2, arInfo);
     object->result->value = value;
     if (0.0f > value)
     {
         float remainder = real_3f800000 - value;
-        object->context->calculator.unknown040(context, remainder);
+        object->context->calculator.unknown040(arInfo, remainder);
     }
     return 1;
 }
@@ -8449,12 +8449,12 @@ struct Array
 };
 
 
-uint32_t Find_lambda_8485bb64(Array* array, const float* target, uint32_t first)
+uint32_t Find_lambda_8485bb64(Array* arArray, const float* arValue, uint32_t aiStartIndex)
 {
     uint32_t best = (uint32_t)-1;
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
 
-    if (first < count)
+    if (aiStartIndex < count)
     {
         const float period = TWOPI_Actor;
         const float pi = real_40490fdb;
@@ -8464,13 +8464,13 @@ uint32_t Find_lambda_8485bb64(Array* array, const float* target, uint32_t first)
         const float sentinel = DEG_180_Actor;
         const float tolerance = fSmallAngleS_Actor;
 
-        for (uint32_t index = first; index < count; ++index)
+        for (uint32_t index = aiStartIndex; index < count; ++index)
         {
             if (best != (uint32_t)-1)
                 break;
 
-            float reference = *target;
-            float value = array->entries[index].angle;
+            float reference = *arValue;
+            float value = arArray->entries[index].angle;
             float wrapped;
 
             wrapped = value;
@@ -8554,7 +8554,7 @@ inline bool IsInFaction(SubObject* self, void* form, bool check)
 } // namespace
 
 // src: PC_PDB_2019 0x140dda3f0
-void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self, Visitor* visitor)
+void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self, Visitor* aVisitor)
 {
     bool bResult = true;
     unsigned int index = 0;
@@ -8580,14 +8580,14 @@ void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self,
                 if (!Actor_IsBeingRidden(pActor))
                 {
                     float fLimit = fAIHorseSearchDistance_uValue_str;
-                    float fDistanceSq = TESObjectREFR_GetDistanceSqFromReference(pActor, visitor->pActor, false, false, bResult);
+                    float fDistanceSq = TESObjectREFR_GetDistanceSqFromReference(pActor, aVisitor->pActor, false, false, bResult);
                     if (fDistanceSq <= fLimit * fLimit)
                     {
                         if (!((unsigned char)(pActor->flags43c >> 3) & (unsigned char)bResult))
                         {
-                            if (visitor->bSteal || TESObjectREFR_IsAnOwner(pActor, visitor->pActor, bResult, bResult))
+                            if (aVisitor->bSteal || TESObjectREFR_IsAnOwner(pActor, aVisitor->pActor, bResult, bResult))
                             {
-                                visitor->pHorse = pCandidate;
+                                aVisitor->pHorse = pCandidate;
                                 bResult = false;
                             }
                         }
@@ -8780,30 +8780,30 @@ struct MaxSpeeds {
     void ModifyRunTranslationSpeeds(float scale);
 };
 
-void MaxSpeeds::ModifyRunTranslationSpeeds(float scale)
+void MaxSpeeds::ModifyRunTranslationSpeeds(float afMultiplier)
 {
-    if (scale < 0.0f)
+    if (afMultiplier < 0.0f)
         return;
 
-    float value = scale * unk08;
+    float value = afMultiplier * unk08;
     if (value > unk04)
         unk08 = value;
     else
         unk08 = unk04;
 
-    value = scale * unk18;
+    value = afMultiplier * unk18;
     if (value > unk14)
         unk18 = value;
     else
         unk18 = unk14;
 
-    value = scale * unk28;
+    value = afMultiplier * unk28;
     if (value > unk24)
         unk28 = value;
     else
         unk28 = unk24;
 
-    value = scale * unk38;
+    value = afMultiplier * unk38;
     if (value > unk34)
         unk38 = value;
     else

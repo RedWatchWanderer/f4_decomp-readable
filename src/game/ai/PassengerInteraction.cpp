@@ -48,9 +48,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PassengerInteraction_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PassengerInteraction_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -65,10 +65,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PassengerInteraction_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PassengerInteraction_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -98,8 +98,8 @@ extern const void* const PassengerInteraction_vftable[];
 extern uint8_t* RefrInteraction_ctor_Actor(uint8_t*, void* input, void* context);
 
 // src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializePassengerInteraction(uint8_t* fields, void* input, void* context) {
-    RefrInteraction_ctor_Actor(fields, input, context);
+uint8_t* InitializePassengerInteraction(uint8_t* fields, void* arRider, void* arTargetMount) {
+    RefrInteraction_ctor_Actor(fields, arRider, arTargetMount);
     *reinterpret_cast<const void* const**>(fields) = PassengerInteraction_vftable;
     *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
     return fields;
@@ -312,9 +312,9 @@ struct ReadScope
     }
 };
 
-ExtraData* PassengerInteraction_GetInteractionExtra(const TESObjectREFR& reference)
+ExtraData* PassengerInteraction_GetInteractionExtra(const TESObjectREFR& arMount)
 {
-    ObjectData* data = reference.spExtraList;
+    ObjectData* data = arMount.spExtraList;
     ReadScope scope;
     scope.Enter(&data->extras.lock);
     ExtraData* record = BaseExtraList_GetExtraData(&data->extras, 0xa9);
@@ -414,19 +414,19 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
+    uint64_t pseatKeyword;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arMount);
-    localState2 = 0;
+    pseatKeyword = 0;
     const uint64_t callResult241 = (*reinterpret_cast<const MemberCallback_18*>(value61 + 0x460))(arMount);
     if (!(callResult241 == 0)) {
         const uint64_t callResult451 = NiObjectNET_GetExtraData(callResult241, reinterpret_cast<uintptr_t>(BSConnectPoint_Parents_TagS));
         if (!(callResult451 == 0)) {
             localState1.value1 = arRider;
-            localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
+            localState1.value2 = reinterpret_cast<uintptr_t>(&pseatKeyword);
             BSTArray_ForEach_lambda_6e953b57(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
         }
     }
-    const uint64_t value841 = localState2;
+    const uint64_t value841 = pseatKeyword;
     return value841;
 }
 }   // namespace ns_PassengerInteraction_DetermineSeatKeyword
@@ -603,33 +603,33 @@ void BSTArray_ForEach_lambda_6e953b57(void* self, LookupArgs* args);
 void* PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectREFR* provider);
 void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* provider, UseArgs* args);
 
-bool PassengerInteraction_SeatIsAvailable(void* owner, TESObjectREFR* provider, void* value)
+bool PassengerInteraction_SeatIsAvailable(void* arPotentialRider, TESObjectREFR* arMount, void* apSeatKeyword)
 {
-    bool succeeded = false;
-    if (!value) {
-        void* resolved = value;
-        void* found = provider->unk460();
+    bool bseatAvailable = false;
+    if (!apSeatKeyword) {
+        void* resolved = apSeatKeyword;
+        void* found = arMount->unk460();
         if (found) {
             void* sub = NiObjectNET_GetExtraData(found, &BSConnectPoint_Parents_TagS);
             if (sub) {
                 LookupArgs args;
-                args.owner = owner;
+                args.owner = arPotentialRider;
                 args.result = &resolved;
                 BSTArray_ForEach_lambda_6e953b57(&((SubObject*)sub)->unk18, &args);
             }
         }
-        value = resolved;
-        if (!value)
-            value = PassengerInteraction_GetFirstUnoccupiedSeatKeyword(provider);
+        apSeatKeyword = resolved;
+        if (!apSeatKeyword)
+            apSeatKeyword = PassengerInteraction_GetFirstUnoccupiedSeatKeyword(arMount);
     }
-    if (value) {
+    if (apSeatKeyword) {
         UseArgs args;
-        args.value = &value;
-        succeeded = true;
-        args.success = &succeeded;
-        PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(provider, &args);
+        args.value = &apSeatKeyword;
+        bseatAvailable = true;
+        args.success = &bseatAvailable;
+        PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(arMount, &args);
     }
-    return succeeded;
+    return bseatAvailable;
 }
 }   // namespace ns_PassengerInteraction_SeatIsAvailable
 
@@ -948,10 +948,10 @@ bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, MountActorP
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
 bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {
-    MountActorPointer actor;
-    actor.object = 0;
-    bool result = RefrInteraction_GetTargetAsActor(interaction, actor) && actor.object->IsFlag2() && !actor.object->Slot192(0);
-    actor.Release();
+    MountActorPointer sptarget;
+    sptarget.object = 0;
+    bool result = RefrInteraction_GetTargetAsActor(interaction, sptarget) && sptarget.object->IsFlag2() && !sptarget.object->Slot192(0);
+    sptarget.Release();
     return result;
 }
 }   // namespace ns_PassengerInteraction_CanBeginInteractionImpl
@@ -1054,12 +1054,12 @@ unsigned PassengerInteraction_SyncWithMount(PassengerInteraction* request, const
 unsigned PassengerInteraction::PassengerInteraction_SyncImpl()
 {
     unsigned result = 2;
-    ScenePointer subjectReference;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&subject, &subjectReference);
-    ScenePointer targetReference;
-    if (subjectReference.IsPresent())
+    ScenePointer spactor;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&subject, &spactor);
+    ScenePointer spmount;
+    if (spactor.IsPresent())
     {
-        if (RefrInteraction_GetTargetAsActor(this, &targetReference))
+        if (RefrInteraction_GetTargetAsActor(this, &spmount))
         {
             if (!RefrInteraction_GetTargetHas3D(this))
             {
@@ -1070,11 +1070,11 @@ unsigned PassengerInteraction::PassengerInteraction_SyncImpl()
             }
             else
             {
-                result = PassengerInteraction_SyncWithMount(this, &subjectReference, &targetReference);
+                result = PassengerInteraction_SyncWithMount(this, &spactor, &spmount);
             }
         }
-        targetReference.Release();
-        subjectReference.object->reference.Release();
+        spmount.Release();
+        spactor.object->reference.Release();
     }
     return result;
 }
@@ -1091,14 +1091,14 @@ struct PassengerInteraction {
     uint8_t bSynced;
 };
 
-extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void** arg, bool flag)
+extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void** arg, bool abDeleting)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(self->unk10, &result);
     void* ptr = result;
     if (ptr != nullptr) {
         TESObjectREFRSync_Remove(ptr);
-        if (flag != 0) {
+        if (abDeleting != 0) {
             self->bSynced = 0;
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -1172,27 +1172,27 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* ExtraDataList_AddInteraction(void*, void*);
 void* ExtraDataList_RemoveInteractionByRider(void*, void*);
 
-void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, Object2* apArg2)
+void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, Object2* arspInteraction)
 {
-    Object3* tmp;
+    Object3* sptarget;
     int tmp2;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m14, &tmp);
-    void* value12 = tmp;
-    if (tmp != 0)
+    sptarget = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m14, &sptarget);
+    void* value12 = sptarget;
+    if (sptarget != 0)
     {
         Object4* value7;
-        if (apArg2->m0 != 0)
+        if (arspInteraction->m0 != 0)
         {
-            void* value2 = tmp;
-            ExtraDataList_AddInteraction(tmp->m100, apArg2);
+            void* value2 = sptarget;
+            ExtraDataList_AddInteraction(sptarget->m100, arspInteraction);
             value7 = (Object4*)value2;
         }
         else
         {
             tmp2 = apArg1->hActor;
-            void* value4 = tmp;
-            ExtraDataList_RemoveInteractionByRider(tmp->m100, &tmp2);
+            void* value4 = sptarget;
+            ExtraDataList_RemoveInteractionByRider(sptarget->m100, &tmp2);
             value7 = (Object4*)value4;
         }
         value7->vf13(0x80000000);
@@ -1283,17 +1283,17 @@ void PassengerInteraction::BeginMountState()
 {
     union { Object3* tmp2; unsigned char pad_1[4]; };
 
-    void* tmp;
+    void* spactor;
 
-    tmp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&m10, &tmp);
+    spactor = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&m10, &spactor);
     tmp2 = 0;
 
-    void* value17 = tmp;
+    void* value17 = spactor;
     unsigned __int64 value16 = (unsigned __int64)this;
-    if (tmp != 0)
+    if (spactor != 0)
     {
-        void* value2 = tmp;
+        void* value2 = spactor;
         unsigned char result2 = RefrInteraction_GetTargetAsActor(this, &tmp2);
         if (0 != result2)
         {
@@ -1320,7 +1320,7 @@ void PassengerInteraction::BeginMountState()
             {
                 sub->vf1();
             }
-            value12 = (Object5*)tmp;
+            value12 = (Object5*)spactor;
         }
         Object6* sub2 = (Object6*)&value12->m20;
         Help_2(sub2, value16);
@@ -1510,9 +1510,9 @@ void TaskQueueInterface_QueueNodeAttach(void* target, void* first, void* second,
 
 // src: reasoned name (the first parameter is the unused owner). Forwards both arguments to 0x140d589f0 on the
 // global target with true and false.
-void PassengerInteraction_lambda_0511b069_operator_call(void* owner, void* first, void* second)
+void PassengerInteraction_lambda_0511b069_operator_call(void* owner, void* apChild, void* apParent)
 {
-    TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, first, second, true, false);
+    TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, apChild, apParent, true, false);
 }
 }   // namespace ns_PassengerInteraction_lambda_0511b069_operator_call
 
@@ -1527,9 +1527,9 @@ extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
 void TaskQueueInterface_QueueNodeAttach(EventManager* manager, EventSource* source, EventSink* sink, bool add, bool flag);
 
 // src: reasoned name. Registers the sink for the source with the manager (add = true, flag = false).
-void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* source, EventSink* sink)
+void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* apChild, EventSink* apParent)
 {
-    TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, source, sink, true, false);
+    TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, apChild, apParent, true, false);
 }
 }   // namespace ns_PassengerInteraction_lambda_0511b069_helper_func_cdecl
 
@@ -1662,9 +1662,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PassengerInteraction_lambda_a6634f76_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PassengerInteraction_lambda_a6634f76_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -1682,9 +1682,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PassengerInteraction_lambda_22b12115_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PassengerInteraction_lambda_22b12115_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -1697,9 +1697,9 @@ namespace ns_PassengerInteraction_lambda_15bce9c7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool PassengerInteraction_lambda_15bce9c7_operator_call(void*, void* entry)
+bool PassengerInteraction_lambda_15bce9c7_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PassengerInteraction_lambda_15bce9c7_operator_call
@@ -1710,8 +1710,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool PassengerInteraction_lambda_15bce9c7_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool PassengerInteraction_lambda_15bce9c7_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PassengerInteraction_lambda_15bce9c7_helper_func_cdecl
@@ -1723,10 +1723,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PassengerInteraction_lambda_d00479a0_operator_call(void* context, ManagedObject* const& object)
+bool PassengerInteraction_lambda_d00479a0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1743,10 +1743,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PassengerInteraction_lambda_d00479a0_helper_func_cdecl(ManagedObject* const& object)
+bool PassengerInteraction_lambda_d00479a0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1769,10 +1769,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PassengerInteraction_lambda_8a8c63dd_operator_call(TypeMatcher* matcher, Form** slot)
+int PassengerInteraction_lambda_8a8c63dd_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PassengerInteraction_lambda_8a8c63dd_operator_call
@@ -1817,18 +1817,18 @@ struct Visitor
 
 // Clears the watched owner when a kind-1 object belongs to it; continues while the owner is still set. Releases
 // the object reference it was given.
-int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** object)
+int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** aspInteraction)
 {
     int32_t result = 1;
-    if (*object && (*object)->GetKind() == 1 && *object)
+    if (*aspInteraction && (*aspInteraction)->GetKind() == 1 && *aspInteraction)
     {
         void*** w = watched;
         void** slot = *w;
-        if ((*object)->owner == *slot)
+        if ((*aspInteraction)->owner == *slot)
             *slot = NULL;
         result = **w != NULL;
     }
-    Object* held = *object;
+    Object* held = *aspInteraction;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         held->DeleteThis(1);
     return result;
@@ -1894,10 +1894,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PassengerInteraction_lambda_ed3fae27_operator_call(TypeMatcher* matcher, Form** slot)
+int PassengerInteraction_lambda_ed3fae27_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PassengerInteraction_lambda_ed3fae27_operator_call
@@ -1912,10 +1912,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_2(Handle* handle, uint32_t id, int flags);
 
 // The handle for the id.
-uint32_t BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction(const uint32_t* id, int flags)
+uint32_t BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction(const uint32_t* aData, int aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_2(&handle, *id, flags);
+    BSCRC32_GenerateCRC_2(&handle, *aData, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction
@@ -1924,11 +1924,11 @@ uint32_t BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction(const 
 namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType(int* apThis, int aiValue, void* apUnused)
+int BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType(int* aData, int aInitialValue, void* apUnused)
 {
-	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apThis, aiValue);
-	return iResult;
+	int uiCRC;
+	BSCRC32_GenerateCRC_2(&uiCRC, *aData, aInitialValue);
+	return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType
 
@@ -2114,10 +2114,10 @@ void BSTArray_ForEach_lambda_6b1d99af(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction::ForEach(void* argument)
+void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_6b1d99af(part, argument);
+    BSTArray_ForEach_lambda_6b1d99af(part, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_6b1d99af
 
@@ -2477,10 +2477,10 @@ void BSTArray_ForEach_lambda_dbc67aaa(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction::ForEach(void* argument)
+void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_dbc67aaa(part, argument);
+    BSTArray_ForEach_lambda_dbc67aaa(part, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_dbc67aaa
 
@@ -2653,10 +2653,10 @@ void BSTArray_ForEach_lambda_e152ac11(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction::ForEach(void* argument)
+void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_e152ac11(part, argument);
+    BSTArray_ForEach_lambda_e152ac11(part, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e152ac11
 
@@ -2765,7 +2765,7 @@ ExtraArrayRecord* BaseExtraList_GetExtraData(ExtraDataList* records, uint8_t typ
 void BSSpinLock_Lock(SpinLock* lock, uint32_t delay);
 void BSTArray_ForEach_lambda_e152ac11(ExtraEntryArray* entries, const ExtraArrayVisitor& visitor);
 
-void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* reference, VisitContext* context)
+void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* reference, VisitContext* arFunctor)
 {
     ExtraData* extra = reference->GetExtraData();
     ReadAccess access;
@@ -2775,7 +2775,7 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectR
 
     if (record)
     {
-        ExtraArrayVisitor visitor = {context};
+        ExtraArrayVisitor visitor = {arFunctor};
         BSSpinLock_Lock(&ExtraInteraction_Lock, 0);
         BSTArray_ForEach_lambda_e152ac11(&record->entries, visitor);
         ExtraInteraction_Lock.Unlock();
@@ -2853,19 +2853,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_PassengerInteraction(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_PassengerInteraction(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrInteraction(table, entries);
@@ -2874,7 +2874,7 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction(HashTable* table, HashEntr
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -2882,7 +2882,7 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction(HashTable* table, HashEntr
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2899,17 +2899,17 @@ extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_PassengerInteraction(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_RefrInteraction(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_PassengerInteraction(void* self, uint32_t* a, void* b, void* c)
+extern "C" void BSTScatterTableBase_SetAtImpl_PassengerInteraction(void* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t local;
-    BSCRC32_GenerateCRC_2(&local, *a, 0);
+    BSCRC32_GenerateCRC_2(&local, *aKey, 0);
     uint32_t r14d = local;
     void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
-    if (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, rdx, r14d, a, b, c)) {
+    if (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, rdx, r14d, aKey, aValue, arPreviousValue)) {
         do {
             BSTScatterTableBase_Rehash_RefrInteraction(self);
             rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
-        } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, rdx, r14d, a, b, c));
+        } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, rdx, r14d, aKey, aValue, arPreviousValue));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_PassengerInteraction
@@ -2956,12 +2956,12 @@ public:
 
 uint32_t PassengerInteraction_lambda_1f95e83f_operator_call(Visitor* visitor, NiNode* node);
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* object, Visitor* visitor)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* ap3D, Visitor* visitor)
 {
     uint32_t result = 0;
-    if (object)
+    if (ap3D)
     {
-        NiNode* node = object->IsNode();
+        NiNode* node = ap3D->IsNode();
         if (node)
         {
             result = PassengerInteraction_lambda_1f95e83f_operator_call(visitor, node);
@@ -3009,11 +3009,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PassengerInteraction(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PassengerInteraction(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PassengerInteraction;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(BSTSingletonImplicit_QInstance_RefrInteraction()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(BSTSingletonImplicit_QInstance_RefrInteraction()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_PassengerInteraction;
     return this;
 }
@@ -3045,11 +3045,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_PassengerInteraction(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_PassengerInteraction(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PassengerInteraction;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(BSTSingletonImplicit_QInstance_RefrInteraction()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(BSTSingletonImplicit_QInstance_RefrInteraction()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PassengerInteraction
@@ -3353,15 +3353,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_RefrInteraction(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_RefrInteraction(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -3374,10 +3374,10 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 namespace ns_BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash(void* apThis, int* apValue)
+int BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash(void* apThis, int* aKey)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apValue, 0);
+	BSCRC32_GenerateCRC_2(&iResult, *aKey, 0);
 	return iResult;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash
@@ -3561,13 +3561,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_RefrInteraction(ScatterTa
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -3577,7 +3577,7 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(ScatterTable* table, Sca
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -3586,7 +3586,7 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(ScatterTable* table, Sca
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -3611,17 +3611,17 @@ extern bool BSTScatterTableKernel_SetAt_PassengerInteraction(Unk* self, void* fi
                           void* result);
 extern void BSTScatterTableBase_Rehash_RefrInteraction(Unk* self);
 
-void BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(Unk* self, uint32_t* value, void* extra)
+void BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(Unk* self, uint32_t* aKey, void* aValue)
 {
     uint32_t key;
     uint8_t result;
 
-    BSCRC32_GenerateCRC_2(&key, *value, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t id = key;
-    if (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, self->field_d8, id, value, extra, &result)) {
+    if (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, self->field_d8, id, aKey, aValue, &result)) {
         do {
             BSTScatterTableBase_Rehash_RefrInteraction(self);
-        } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, self->field_d8, id, value, extra, &result));
+        } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, self->field_d8, id, aKey, aValue, &result));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_PassengerInteraction_2

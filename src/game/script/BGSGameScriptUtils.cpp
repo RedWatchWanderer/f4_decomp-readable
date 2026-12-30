@@ -94,10 +94,10 @@ namespace ns_BGSGameScriptUtils_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_3917b636_operator_call
@@ -109,10 +109,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -292,7 +292,7 @@ struct Vtbl {
     int (*unk20)(void* self, int a, void* out);
 };
 
-extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* arg)
+extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* akStorage)
 {
     void* rax = BSTSingletonSDMBase_pinstanceS_GameVM;
     IVirtualMachine* rcx = self->unk08;
@@ -309,9 +309,9 @@ extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* arg
             }
         }
     }
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(akStorage);
     uint32_t out;
-    int edx = vtbl->unk20(arg, 4, &out);
+    int edx = vtbl->unk20(akStorage, 4, &out);
     if (edx == 0) {
         self->unk00 = out;
     }
@@ -478,14 +478,14 @@ void BSFixedString_dtor(BSFixedString* apThis);       // BSFixedString dtor  // 
 // GameScript::LogAliasError  // src: PC_PDB_2019 0x141359110
 // Logs an alias resolution error through the script VM's cached error mechanism.
 extern "C" void GameScript_LogFormError_TESForm(
-    const BGSBaseAlias* apAlias,
+    const BGSBaseAlias* apObj,
     const char* apError,
     IVirtualMachine* apVM,
     unsigned int aStackID,
     Severity aSeverity)
 {
     LogAliasErrorLocals locals;
-    locals.captureAlias = apAlias;
+    locals.captureAlias = apObj;
     locals.captureVM = apVM;
     locals.capturePtr = &locals.captureAlias;
     locals.captureError = apError;
@@ -548,23 +548,23 @@ extern "C" {
     void BSScript_ICachedErrorMessage_dtor(Object4* message);
 }
 
-void GameScript_LogFormError_ushort(const Object* form, uint16_t uniqueId, const char* error, IVirtualMachine* vm, uint32_t stackId, uint32_t severity)
+void GameScript_LogFormError_ushort(const Object* apFormOrContainer, uint16_t aUniqueID, const char* apError, IVirtualMachine* apVM, uint32_t aStackID, uint32_t aSeverity)
 {
-    if (uniqueId == 0)
-        GameScript_LogFormError_TESForm(form, error, vm, stackId, severity);
+    if (aUniqueID == 0)
+        GameScript_LogFormError_TESForm(apFormOrContainer, apError, apVM, aStackID, aSeverity);
     else {
         CombinedFrame frame;
-        frame.state.form = form;
-        frame.state.uniqueId = uniqueId;
+        frame.state.form = apFormOrContainer;
+        frame.state.uniqueId = aUniqueID;
         frame.state.self = &frame.state;
-        frame.state.error = error;
+        frame.state.error = apError;
 
         BSScript_ICachedErrorMessage_ctor(&frame.message);
         frame.message.vtablePtr = &BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_vftable;
         frame.message.callback = &frame.state.self;
         BSFixedString_ctor(&frame.message.text);
 
-        vm->vtable->unk1e0(vm, &frame.message, stackId, severity);
+        apVM->vtable->unk1e0(apVM, &frame.message, aStackID, aSeverity);
 
         BSFixedString_dtor(&frame.message.text);
         BSScript_ICachedErrorMessage_dtor(&frame.message);
@@ -583,14 +583,14 @@ struct RefrOrInventoryObj {
     uint16_t usUniqueID;
 };
 
-extern "C" void GameScript_LogFormError_RefrOrInventoryObj(RefrOrInventoryObj* self, void* a, void* b, uint32_t c, uint32_t d)
+extern "C" void GameScript_LogFormError_RefrOrInventoryObj(RefrOrInventoryObj* aObj, void* asError, void* apVM, uint32_t auiStackID, uint32_t aeSeverity)
 {
-    void* p = self->pRef;
+    void* p = aObj->pRef;
     if (p != nullptr) {
-        GameScript_LogFormError_TESForm(p, a, b, c, d);
+        GameScript_LogFormError_TESForm(p, asError, apVM, auiStackID, aeSeverity);
         return;
     }
-    GameScript_LogFormError_ushort(self->pContainer, self->usUniqueID, a, b, c, d);
+    GameScript_LogFormError_ushort(aObj->pContainer, aObj->usUniqueID, asError, apVM, auiStackID, aeSeverity);
 }
 }   // namespace ns_GameScript_LogFormError_RefrOrInventoryObj
 
@@ -936,20 +936,20 @@ extern Actor* pPlayer_2;
 bool PlayerCharacter_HasLOSToTarget(Actor* actor, TESObjectREFR* target, bool& valid);
 bool Actor_RequestLOS(Actor* actor, Actor* target, uint32_t interaction);
 
-bool GameScript_DetectionLOSToTarget(Actor* actor, TESObjectREFR* target, bool& valid)
+bool GameScript_DetectionLOSToTarget(Actor* apActorViewer, TESObjectREFR* apTargetRefr, bool& arbPickPerformed)
 {
-    valid = false;
-    if (actor && target)
+    arbPickPerformed = false;
+    if (apActorViewer && apTargetRefr)
     {
-        if (actor == TESObjectREFR_pPlayerRefr)
+        if (apActorViewer == TESObjectREFR_pPlayerRefr)
         {
-            return PlayerCharacter_HasLOSToTarget(pPlayer_2, target, valid);
+            return PlayerCharacter_HasLOSToTarget(pPlayer_2, apTargetRefr, arbPickPerformed);
         }
-        Actor* targetActor = target->AsActor();
+        Actor* targetActor = apTargetRefr->AsActor();
         if (targetActor)
         {
-            valid = true;
-            return Actor_RequestLOS(actor, targetActor, 3);
+            arbPickPerformed = true;
+            return Actor_RequestLOS(apActorViewer, targetActor, 3);
         }
     }
     return false;
@@ -1080,10 +1080,10 @@ struct Object4
     void* m0;
 };
 
-int GameScript_SortBySaveIDFunctor_operator_call(Object2* apArg1, Object* apArg2, Object4* apArg3)
+int GameScript_SortBySaveIDFunctor_operator_call(Object2* apArg1, Object* apObj1, Object4* apObj2)
 {
-    void* result = apArg1->m0->vf8(apArg2->m0);
-    void* hoist0 = apArg3->m0;
+    void* result = apArg1->m0->vf8(apObj1->m0);
+    void* hoist0 = apObj2->m0;
     void* result2 = apArg1->m0->vf8(hoist0);
     int result3 = 0;
     if ((unsigned __int64)(void*)result < (unsigned __int64)(void*)result2)
@@ -1495,12 +1495,12 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_GameVM;
 void* GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t type, uint32_t formID);
 
 // Builds the event for the key's type and form ID and sends it to the manager's sink with the argument.
-void BGSGameScriptUtils_lambda_c5ed8583_operator_call(EventKey* key, void* argument)
+void BGSGameScriptUtils_lambda_c5ed8583_operator_call(EventKey* key, void* arName)
 {
     Sink* sink = &BSTSingletonSDMBase_pinstanceS_GameVM->sink;
     uint32_t formID = key->form ? key->form->formID : 0;
     void* event = GameScript_HandlePolicy_GetHandleForInventoryID(key->type, formID);
-    sink->Send(event, argument);
+    sink->Send(event, arName);
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_c5ed8583_operator_call
 
@@ -1541,11 +1541,11 @@ struct Owner_BGSGameScriptUtils_lambda_669174e3_operator_call {
     void* value;                   // +0x08
 };
 
-void BGSGameScriptUtils_lambda_669174e3_operator_call(Owner_BGSGameScriptUtils_lambda_669174e3_operator_call* owner, void* arg)
+void BGSGameScriptUtils_lambda_669174e3_operator_call(Owner_BGSGameScriptUtils_lambda_669174e3_operator_call* owner, void* arName)
 {
     ContextSave context(0x12);
     Target_BGSGameScriptUtils_lambda_669174e3_operator_call* target = owner->source->GetTarget();
-    target->Apply(owner->value, arg);
+    target->Apply(owner->value, arName);
     context.Restore();
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_669174e3_operator_call
@@ -1652,13 +1652,13 @@ struct QuestTracker
     TESQuest* quest;   // 00
 };
 
-void QuestTracker::Describe(BSFixedString& description)
+void QuestTracker::Describe(BSFixedString& arError)
 {
-    DebugString text;
+    DebugString buffer;
     TESQuest* trackedQuest = quest;
     uint32_t formID = trackedQuest->formID;
-    text.BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF("Quest %s (%08X) being tracked...", trackedQuest->GetName(), formID);
-    description = text.c_str();
+    buffer.BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF("Quest %s (%08X) being tracked...", trackedQuest->GetName(), formID);
+    arError = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_3f05b228_operator_call
 
@@ -1781,13 +1781,13 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuffer* buff
 void BSFixedString_operator_shl(Name* name, const char* text);
 
 // Sets the name to the "cannot convert" warning for the given text.
-void BGSGameScriptUtils_lambda_b3124df4_operator_call(const char* const* value, Name* name)
+void BGSGameScriptUtils_lambda_b3124df4_operator_call(const char* const* value, Name* arError)
 {
     TextBuffer buffer;
     buffer.text = 0;
     buffer.length = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Cannot_convert_s_to_a_form_for_quest_tra, *value);
-    BSFixedString_operator_shl(name, buffer.text ? buffer.text : str_empty);
+    BSFixedString_operator_shl(arError, buffer.text ? buffer.text : str_empty);
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_b3124df4_operator_call
 
@@ -1808,11 +1808,11 @@ struct LocalVisitor {
     bool BGSGameScriptUtils_lambda_02b7b793_operator_call(void* const* object);
 };
 
-bool LocalVisitor::BGSGameScriptUtils_lambda_02b7b793_operator_call(void* const* object)
+bool LocalVisitor::BGSGameScriptUtils_lambda_02b7b793_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -1823,10 +1823,10 @@ namespace ns_BGSGameScriptUtils_lambda_4d51ef46_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptUtils_lambda_4d51ef46_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptUtils_lambda_4d51ef46_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_4d51ef46_operator_call
@@ -2013,7 +2013,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(ObjectPointe
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -2026,7 +2026,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(c
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x40, typeInfo))
+            if (arVM->GetScriptObjectType(0x40, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -2039,17 +2039,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(c
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -2060,9 +2060,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(c
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -2212,7 +2212,7 @@ inline void ReleaseObject(RefCounted* object)
     }
 }
 // Finds or builds an object for a name and stores it in a variable.
-Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(void* name, IVirtualMachine* context)
+Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(void* name, IVirtualMachine* arVM)
 {
     Variable result;
     if (name != 0) {
@@ -2220,7 +2220,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(voi
         TypeDesc buffer;
         TypeDesc one;
         TypeDesc* source;
-        if (context->slot_09(0x6b, &owner)) {
+        if (arVM->slot_09(0x6b, &owner)) {
             source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
@@ -2230,16 +2230,16 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(voi
         if (owner != 0)
             owner->DecRef();
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        RefCounted* found = 0;
-        void* handle = context->slot_33()->slot_07(0x6b, name);
+        RefCounted* pnewObj = 0;
+        void* handle = arVM->slot_33()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
-        if (!context->slot_1f(handle, key, 0, &found, false)) {
-            if (context->slot_17(&info->field_10, &found)) {
-                if (found != 0)
-                    BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(&found, name, context->slot_33(), context);
+        if (!arVM->slot_1f(handle, key, 0, &pnewObj, false)) {
+            if (arVM->slot_17(&info->field_10, &pnewObj)) {
+                if (pnewObj != 0)
+                    BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(&pnewObj, name, arVM->slot_33(), arVM);
             }
         }
-        if (found != 0) {
+        if (pnewObj != 0) {
             TypeDesc other;
             TypeDesc newType = *BSScript_TypeInfo_ctor_ObjectTypeInfo(&other, info, 0);
             VariableValue old;
@@ -2248,9 +2248,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(voi
             old.data = result.data;
             result.data = 0;
             BSScript_Variable_Cleanup(&old);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &found);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        ReleaseObject(found);
+        ReleaseObject(pnewObj);
     }
     return result;
 }
@@ -2262,9 +2262,9 @@ namespace ns_BGSGameScriptUtils_lambda_20fdb143_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSGameScriptUtils_lambda_20fdb143_operator_call(void*, void** handle)
+bool BGSGameScriptUtils_lambda_20fdb143_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_20fdb143_operator_call
@@ -2274,9 +2274,9 @@ namespace ns_BGSGameScriptUtils_lambda_20fdb143_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSGameScriptUtils_lambda_20fdb143_helper_func_cdecl(void* entry)
+bool BGSGameScriptUtils_lambda_20fdb143_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_20fdb143_helper_func_cdecl
@@ -2293,9 +2293,9 @@ struct ScriptObjectManager;
 extern ScriptObjectManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* pkList, ScriptObjectEntry* pkEntry);
 
-bool BGSGameScriptUtils_lambda_13ab586e_operator_call(void*, ScriptObjectEntry* const& pkEntry)
+bool BGSGameScriptUtils_lambda_13ab586e_operator_call(void*, ScriptObjectEntry* const& aHandle)
 {
-    ScriptObjectEntry* pkObj = pkEntry;
+    ScriptObjectEntry* pkObj = aHandle;
     char* pkMgr = (char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     unsigned int uiState = pkObj->uiFlags & 0x70000000;
     if (uiState == 0x10000000 || uiState == 0x20000000)
@@ -2314,10 +2314,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptUtils_lambda_13ab586e_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptUtils_lambda_13ab586e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2377,7 +2377,7 @@ struct Captures {
     const char* name;
 };
 
-void BGSGameScriptUtils_lambda_7294799d_operator_call(Captures* self, BSFixedString& result)
+void BGSGameScriptUtils_lambda_7294799d_operator_call(Captures* self, BSFixedString& arMessage)
 {
     BSFixedString messageBuffer;
     BSFixedString_ctor(&messageBuffer);
@@ -2403,7 +2403,7 @@ void BGSGameScriptUtils_lambda_7294799d_operator_call(Captures* self, BSFixedStr
     BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "%s: %s.", messageText, objectName);
 
     const char* text = errorBuffer.ptr ? errorBuffer.ptr : str_empty;
-    BSFixedString_operator_shl(&result, text);
+    BSFixedString_operator_shl(&arMessage, text);
 
     errorBuffer.ptr = 0;
     BSFixedString_dtor(&messageBuffer);
@@ -2505,7 +2505,7 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
@@ -2513,10 +2513,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wra
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (arVM->slot_60(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->slot_38(0x40, akCObj);
+        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
     if (shared) {
@@ -2649,15 +2649,15 @@ public:
 	virtual ObjectBindPolicy* GetObjectBindPolicy();
 };
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(ScriptObjectPtr& a_object, const void* a_native, IObjectHandlePolicy& a_policy,
-	IVirtualMachine& a_vm)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(ScriptObjectPtr& a_object, const void* akCObj, IObjectHandlePolicy& akHandlePolicy,
+	IVirtualMachine& arVM)
 {
 	uint32_t typeID = 0;
 	ScriptTypeInfoRef type(a_object.ptr->type);
-	if (a_vm.GetScriptObjectType(type.ptr->name, typeID)) {
-		uint64_t handle = a_policy.GetHandleForObject(0, a_native);
-		if (a_policy.HandleIsType(typeID, handle) || handle == a_policy.EmptyHandle()) {
-			a_vm.GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(a_object, handle);
+	if (arVM.GetScriptObjectType(type.ptr->name, typeID)) {
+		uint64_t handle = akHandlePolicy.GetHandleForObject(0, akCObj);
+		if (akHandlePolicy.HandleIsType(typeID, handle) || handle == akHandlePolicy.EmptyHandle()) {
+			arVM.GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(a_object, handle);
 		}
 	}
 	type.Release();
@@ -2759,8 +2759,8 @@ public:
 void BSScript_ObjectBindPolicy_BindObject(BSScript::IObjectBindPolicy* policy, BSScript::Object** object, uint64_t handle);
 
 // src: reasoned name (binds a script object to the handle of its native object when the handle fits the script type)
-void BindScriptObjectToNative(BSScript::Object** object, const void* native, BSScript::IObjectHandlePolicy* handlePolicy,
-                              BSScript::IVirtualMachine* vm)
+void BindScriptObjectToNative(BSScript::Object** object, const void* akCObj, BSScript::IObjectHandlePolicy* akHandlePolicy,
+                              BSScript::IVirtualMachine* arVM)
 {
     uint32_t typeId = 0;
     BSScript::ObjectTypeInfo* typeInfo = 0;
@@ -2768,10 +2768,10 @@ void BindScriptObjectToNative(BSScript::Object** object, const void* native, BSS
         typeInfo = (*object)->typeInfo;
         _InterlockedIncrement(&typeInfo->refCount);
     }
-    if (vm->GetTypeIDForScriptObject(typeInfo->name, typeId)) {
-        uint64_t handle = handlePolicy->GetHandleForObject(0x6b, native);
-        if (handlePolicy->HandleIsType(typeId, handle) || handle == handlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(vm->GetObjectBindPolicy(), object, handle);
+    if (arVM->GetTypeIDForScriptObject(typeInfo->name, typeId)) {
+        uint64_t handle = akHandlePolicy->GetHandleForObject(0x6b, akCObj);
+        if (akHandlePolicy->HandleIsType(typeId, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), object, handle);
         }
     }
     if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0) {
@@ -2882,7 +2882,7 @@ struct Holder
     void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t pos, IObjectHandlePolicy* stream, IVirtualMachine* owner);
 };
 
-void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t pos, IObjectHandlePolicy* stream, IVirtualMachine* owner)
+void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* c = 0;
     uint32_t value = 0;
@@ -2891,11 +2891,11 @@ void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_
         c = inner->pType;
         _InterlockedIncrement((long*)&c->uiRefCount);
     }
-    if (owner->Lookup(c->key, &value))
+    if (arVM->Lookup(c->key, &value))
     {
-        uint64_t p = stream->Seek(4, pos);
-        if (stream->Check(value, p) || p == stream->GetEnd())
-            owner->GetTarget()->BSScript_ObjectBindPolicy_BindObject(this, p);
+        uint64_t p = akHandlePolicy->Seek(4, akCObj);
+        if (akHandlePolicy->Check(value, p) || p == akHandlePolicy->GetEnd())
+            arVM->GetTarget()->BSScript_ObjectBindPolicy_BindObject(this, p);
     }
     if (c && _InterlockedDecrement((long*)&c->uiRefCount) == 0)
         c->Destroy(1);
@@ -2947,10 +2947,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Form_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Form_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(aFunc);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -3014,10 +3014,10 @@ struct Object {
 void std_Func_class_Do_alloc_KeywordStoryEventArgConverter(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_KeywordStoryEventArgConverter(this, d, &scratch);
+    std_Func_class_Do_alloc_KeywordStoryEventArgConverter(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter
@@ -3067,10 +3067,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(aFunc);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -3107,16 +3107,16 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(Object* object, Source* request, Result* result);
 
-Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4(Object* object, const Source* source)
+Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4(Object* object, const Source* aFunc)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = aFunc->unknown000;
+    request.unknown004 = aFunc->unknown004;
+    request.unknown008 = aFunc->unknown008;
+    request.unknown00c = aFunc->unknown00c;
+    request.unknown018 = aFunc->unknown018;
+    request.unknown020 = aFunc->unknown020;
+    request.unknown028 = aFunc->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(object, &request, &result);
@@ -3138,10 +3138,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3
@@ -3166,15 +3166,15 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(Object* object, Source* request, Result* result);
 
-Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_5(Object* object, const Source* source)
+Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_5(Object* object, const Source* aFunc)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
+    request.unknown000 = aFunc->unknown000;
+    request.unknown004 = aFunc->unknown004;
+    request.unknown008 = aFunc->unknown008;
+    request.unknown010 = aFunc->unknown010;
+    request.unknown018 = aFunc->unknown018;
+    request.unknown020 = aFunc->unknown020;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(object, &request, &result);
@@ -3196,10 +3196,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4
@@ -3244,17 +3244,17 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(Object* object, Source* request, Result* result);
 
-Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8(Object* object, const Source* source)
+Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8(Object* object, const Source* aFunc)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = aFunc->unknown000;
+    request.unknown004 = aFunc->unknown004;
+    request.unknown008 = aFunc->unknown008;
+    request.unknown00c = aFunc->unknown00c;
+    request.unknown010 = aFunc->unknown010;
+    request.unknown018 = aFunc->unknown018;
+    request.unknown020 = aFunc->unknown020;
+    request.unknown028 = aFunc->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(object, &request, &result);
@@ -3276,10 +3276,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7
@@ -3312,16 +3312,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9(void* self, Src* src)
+extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9(void* self, Src* aFunc)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = aFunc->unk00;
+    tmp.unk04 = aFunc->unk04;
+    tmp.unk08 = aFunc->unk08;
+    tmp.unk0c = aFunc->unk0c;
+    tmp.unk18 = aFunc->unk18;
+    tmp.unk20 = aFunc->unk20;
+    tmp.unk28 = aFunc->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -3341,10 +3341,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8
@@ -3377,16 +3377,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10(void* self, Src* src)
+extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10(void* self, Src* aFunc)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = aFunc->unk00;
+    tmp.unk04 = aFunc->unk04;
+    tmp.unk08 = aFunc->unk08;
+    tmp.unk0c = aFunc->unk0c;
+    tmp.unk18 = aFunc->unk18;
+    tmp.unk20 = aFunc->unk20;
+    tmp.unk28 = aFunc->unk28;
     std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgConverter(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -3406,10 +3406,10 @@ struct Object {
 void std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgConverter(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgConverter(this, d, &scratch);
+    std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgConverter(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9
@@ -3441,15 +3441,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* aFunc)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = aFunc->unk00;
+    local.unk04 = aFunc->unk04;
+    local.unk08 = aFunc->unk08;
+    local.unk10 = aFunc->unk10;
+    local.unk18 = aFunc->unk18;
+    local.unk20 = aFunc->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -3469,10 +3469,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10
@@ -3505,16 +3505,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12(void* self, Src* src)
+extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12(void* self, Src* aFunc)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = aFunc->unk00;
+    tmp.unk04 = aFunc->unk04;
+    tmp.unk08 = aFunc->unk08;
+    tmp.unk0c = aFunc->unk0c;
+    tmp.unk18 = aFunc->unk18;
+    tmp.unk20 = aFunc->unk20;
+    tmp.unk28 = aFunc->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -3534,10 +3534,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11
@@ -3564,17 +3564,17 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(Object* object, Source* request, Result* result);
 
-Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13(Object* object, const Source* source)
+Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13(Object* object, const Source* aFunc)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = aFunc->unknown000;
+    request.unknown004 = aFunc->unknown004;
+    request.unknown008 = aFunc->unknown008;
+    request.unknown00c = aFunc->unknown00c;
+    request.unknown010 = aFunc->unknown010;
+    request.unknown018 = aFunc->unknown018;
+    request.unknown020 = aFunc->unknown020;
+    request.unknown028 = aFunc->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(object, &request, &result);
@@ -3596,10 +3596,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12
@@ -3626,17 +3626,17 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(Object* object, Source* request, Result* result);
 
-Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_14(Object* object, const Source* source)
+Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_14(Object* object, const Source* aFunc)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = aFunc->unknown000;
+    request.unknown004 = aFunc->unknown004;
+    request.unknown008 = aFunc->unknown008;
+    request.unknown00c = aFunc->unknown00c;
+    request.unknown010 = aFunc->unknown010;
+    request.unknown018 = aFunc->unknown018;
+    request.unknown020 = aFunc->unknown020;
+    request.unknown028 = aFunc->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(object, &request, &result);
@@ -3658,10 +3658,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13
@@ -3694,16 +3694,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15(void* self, Src* src)
+extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15(void* self, Src* aFunc)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = aFunc->unk00;
+    tmp.unk04 = aFunc->unk04;
+    tmp.unk08 = aFunc->unk08;
+    tmp.unk0c = aFunc->unk0c;
+    tmp.unk18 = aFunc->unk18;
+    tmp.unk20 = aFunc->unk20;
+    tmp.unk28 = aFunc->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -3723,10 +3723,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_14(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_14(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_14
@@ -3759,16 +3759,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_16(void* self, Src* src)
+extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_16(void* self, Src* aFunc)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = aFunc->unk00;
+    tmp.unk04 = aFunc->unk04;
+    tmp.unk08 = aFunc->unk08;
+    tmp.unk0c = aFunc->unk0c;
+    tmp.unk18 = aFunc->unk18;
+    tmp.unk20 = aFunc->unk20;
+    tmp.unk28 = aFunc->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -3788,10 +3788,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15
@@ -3850,10 +3850,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(aFunc);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -3897,16 +3897,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20(void* self, Src* src)
+extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20(void* self, Src* aFunc)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = aFunc->unk00;
+    tmp.unk04 = aFunc->unk04;
+    tmp.unk08 = aFunc->unk08;
+    tmp.unk0c = aFunc->unk0c;
+    tmp.unk18 = aFunc->unk18;
+    tmp.unk20 = aFunc->unk20;
+    tmp.unk28 = aFunc->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -3926,10 +3926,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19
@@ -3961,15 +3961,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_21(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_21(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* aFunc)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = aFunc->unk00;
+    local.unk04 = aFunc->unk04;
+    local.unk08 = aFunc->unk08;
+    local.unk10 = aFunc->unk10;
+    local.unk18 = aFunc->unk18;
+    local.unk20 = aFunc->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -3989,10 +3989,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20
@@ -4033,15 +4033,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_23(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_23(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* aFunc)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = aFunc->unk00;
+    local.unk04 = aFunc->unk04;
+    local.unk08 = aFunc->unk08;
+    local.unk10 = aFunc->unk10;
+    local.unk18 = aFunc->unk18;
+    local.unk20 = aFunc->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_18(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -4061,10 +4061,10 @@ struct Object {
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_18(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22(Arg* b, Arg* _Ax, Arg* _Func)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_18(this, d, &scratch);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_18(this, _Func, &scratch);
     return this;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22
@@ -4122,10 +4122,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_UInt_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_UInt_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(aFunc);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -4177,10 +4177,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Form_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Form_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -4192,7 +4192,7 @@ namespace ns_BSCore_CreateThreadScrapFunction_KeywordStoryEventArgConverter {
 void std_Func_class_Do_alloc_KeywordStoryEventArgConverter(char*, void*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSCore_CreateThreadScrapFunction_KeywordStoryEventArgConverter(char* arg0, char* arg1)
+char* BSCore_CreateThreadScrapFunction_KeywordStoryEventArgConverter(char* arg0, char* arFunctor)
 {
     struct Local20 {
         uint32_t f0;
@@ -4207,23 +4207,23 @@ char* BSCore_CreateThreadScrapFunction_KeywordStoryEventArgConverter(char* arg0,
     };
     Local20 out1;
     uint64_t out2;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(arFunctor);
     out1.f0 = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x4));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arFunctor + 0x4));
     out1.f4 = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((arFunctor + 0x8));
     out1.f8 = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arg1 + 0xC));
+    uint32_t value4 = *reinterpret_cast<uint32_t*>((arFunctor + 0xC));
     out1.fC = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x10));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((arFunctor + 0x10));
     out1.f10 = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x14));
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((arFunctor + 0x14));
     out1.f14 = value6;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value7 = *reinterpret_cast<char**>((arFunctor + 0x18));
     out1.f18 = value7;
-    char* value8 = *reinterpret_cast<char**>((arg1 + 0x20));
+    char* value8 = *reinterpret_cast<char**>((arFunctor + 0x20));
     out1.f20 = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+    uint32_t value9 = *reinterpret_cast<uint32_t*>((arFunctor + 0x28));
     out1.f28 = value9;
     std_Func_class_Do_alloc_KeywordStoryEventArgConverter(arg0, &out1, &out2);
     return arg0;
@@ -4354,10 +4354,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -4392,16 +4392,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(void* self, Src* src)
+extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(void* self, Src* arFunctor)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = arFunctor->unk00;
+    tmp.unk04 = arFunctor->unk04;
+    tmp.unk08 = arFunctor->unk08;
+    tmp.unk0c = arFunctor->unk0c;
+    tmp.unk18 = arFunctor->unk18;
+    tmp.unk20 = arFunctor->unk20;
+    tmp.unk28 = arFunctor->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_2(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -4434,15 +4434,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* arFunctor)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = arFunctor->unk00;
+    local.unk04 = arFunctor->unk04;
+    local.unk08 = arFunctor->unk08;
+    local.unk10 = arFunctor->unk10;
+    local.unk18 = arFunctor->unk18;
+    local.unk20 = arFunctor->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_3(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -4494,10 +4494,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -4550,10 +4550,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -4582,17 +4582,17 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(Object* object, Source* request, Result* result);
 
-Object* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_5(Object* object, const Source* source)
+Object* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_5(Object* object, const Source* arFunctor)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = arFunctor->unknown000;
+    request.unknown004 = arFunctor->unknown004;
+    request.unknown008 = arFunctor->unknown008;
+    request.unknown00c = arFunctor->unknown00c;
+    request.unknown010 = arFunctor->unknown010;
+    request.unknown018 = arFunctor->unknown018;
+    request.unknown020 = arFunctor->unknown020;
+    request.unknown028 = arFunctor->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(object, &request, &result);
@@ -4628,16 +4628,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(void* self, Src* src)
+extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_6(void* self, Src* arFunctor)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = arFunctor->unk00;
+    tmp.unk04 = arFunctor->unk04;
+    tmp.unk08 = arFunctor->unk08;
+    tmp.unk0c = arFunctor->unk0c;
+    tmp.unk18 = arFunctor->unk18;
+    tmp.unk20 = arFunctor->unk20;
+    tmp.unk28 = arFunctor->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -4681,10 +4681,10 @@ void std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgCon
                    const ScrapAllocator& allocator);
 
 StoryArgumentFunction* BSCore_CreateThreadScrapFunction_LocationStoryEventArgConverter_BoolStoryEventArgConverter(StoryArgumentFunction* function,
-                                    const StoryEventArguments& arguments)
+                                    const StoryEventArguments& arFunctor)
 {
     ScrapAllocator allocator;
-    std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgConverter(function, arguments, allocator);
+    std_Func_class_Do_alloc_LocationStoryEventArgConverter_BoolStoryEventArgConverter(function, arFunctor, allocator);
     return function;
 }
 }   // namespace ns_BSCore_CreateThreadScrapFunction_LocationStoryEventArgConverter_BoolStoryEventArgConverter
@@ -4716,15 +4716,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_7(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* arFunctor)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = arFunctor->unk00;
+    local.unk04 = arFunctor->unk04;
+    local.unk08 = arFunctor->unk08;
+    local.unk10 = arFunctor->unk10;
+    local.unk18 = arFunctor->unk18;
+    local.unk20 = arFunctor->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -4758,16 +4758,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(void* self, Src* src)
+extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_8(void* self, Src* arFunctor)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = arFunctor->unk00;
+    tmp.unk04 = arFunctor->unk04;
+    tmp.unk08 = arFunctor->unk08;
+    tmp.unk0c = arFunctor->unk0c;
+    tmp.unk18 = arFunctor->unk18;
+    tmp.unk20 = arFunctor->unk20;
+    tmp.unk28 = arFunctor->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -4795,17 +4795,17 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(Object* object, Source* request, Result* result);
 
-Object* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(Object* object, const Source* source)
+Object* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_9(Object* object, const Source* arFunctor)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = arFunctor->unknown000;
+    request.unknown004 = arFunctor->unknown004;
+    request.unknown008 = arFunctor->unknown008;
+    request.unknown00c = arFunctor->unknown00c;
+    request.unknown010 = arFunctor->unknown010;
+    request.unknown018 = arFunctor->unknown018;
+    request.unknown020 = arFunctor->unknown020;
+    request.unknown028 = arFunctor->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(object, &request, &result);
@@ -4835,17 +4835,17 @@ struct Result {
 
 void std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(Object* object, Source* request, Result* result);
 
-Object* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(Object* object, const Source* source)
+Object* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_10(Object* object, const Source* arFunctor)
 {
     Source request;
-    request.unknown000 = source->unknown000;
-    request.unknown004 = source->unknown004;
-    request.unknown008 = source->unknown008;
-    request.unknown00c = source->unknown00c;
-    request.unknown010 = source->unknown010;
-    request.unknown018 = source->unknown018;
-    request.unknown020 = source->unknown020;
-    request.unknown028 = source->unknown028;
+    request.unknown000 = arFunctor->unknown000;
+    request.unknown004 = arFunctor->unknown004;
+    request.unknown008 = arFunctor->unknown008;
+    request.unknown00c = arFunctor->unknown00c;
+    request.unknown010 = arFunctor->unknown010;
+    request.unknown018 = arFunctor->unknown018;
+    request.unknown020 = arFunctor->unknown020;
+    request.unknown028 = arFunctor->unknown028;
 
     Result result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(object, &request, &result);
@@ -4887,10 +4887,10 @@ struct Target;
 
 Target* std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(Target* self, Params params, Result* result);
 
-Target* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(Target* self, Params params)
+Target* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_11(Target* self, Params arFunctor)
 {
     Result result;
-    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(self, params, &result);
+    std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(self, arFunctor, &result);
     return self;
 }
 }   // namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12
@@ -4923,16 +4923,16 @@ struct Tmp {
     uint32_t unk28;
 };
 
-extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(void* self, Src* src)
+extern "C" void* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_12(void* self, Src* arFunctor)
 {
     Tmp tmp;
-    tmp.unk00 = src->unk00;
-    tmp.unk04 = src->unk04;
-    tmp.unk08 = src->unk08;
-    tmp.unk0c = src->unk0c;
-    tmp.unk18 = src->unk18;
-    tmp.unk20 = src->unk20;
-    tmp.unk28 = src->unk28;
+    tmp.unk00 = arFunctor->unk00;
+    tmp.unk04 = arFunctor->unk04;
+    tmp.unk08 = arFunctor->unk08;
+    tmp.unk0c = arFunctor->unk0c;
+    tmp.unk18 = arFunctor->unk18;
+    tmp.unk20 = arFunctor->unk20;
+    tmp.unk28 = arFunctor->unk28;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(self, &tmp, (uint8_t*)&tmp + 0x40);
     return self;
 }
@@ -4984,10 +4984,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -5039,10 +5039,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -5095,10 +5095,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -5132,9 +5132,9 @@ struct Object
 };
 
 // Applies a copy of the settings and returns this.
-Object* Object::BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(const Settings& settings)
+Object* Object::BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_13(const Settings& arFunctor)
 {
-    Settings copy(settings);
+    Settings copy(arFunctor);
     uint32_t result;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(&copy, &result);
     return this;
@@ -5168,15 +5168,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_14(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_14(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* arFunctor)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = arFunctor->unk00;
+    local.unk04 = arFunctor->unk04;
+    local.unk08 = arFunctor->unk08;
+    local.unk10 = arFunctor->unk10;
+    local.unk18 = arFunctor->unk18;
+    local.unk20 = arFunctor->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -5228,10 +5228,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -5265,15 +5265,15 @@ struct BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGS
     uint64_t unk48;
 };
 
-extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* src)
+extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_16(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Dst* self, BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src* arFunctor)
 {
     BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11_Src local;
-    local.unk00 = src->unk00;
-    local.unk04 = src->unk04;
-    local.unk08 = src->unk08;
-    local.unk10 = src->unk10;
-    local.unk18 = src->unk18;
-    local.unk20 = src->unk20;
+    local.unk00 = arFunctor->unk00;
+    local.unk04 = arFunctor->unk04;
+    local.unk08 = arFunctor->unk08;
+    local.unk10 = arFunctor->unk10;
+    local.unk18 = arFunctor->unk18;
+    local.unk20 = arFunctor->unk20;
     std_Func_class_Do_alloc_bool_BSScrapArray_BSScript_BGSGameScriptUtils_18(self, &local, (uint8_t*)&local + 0x40);
     return self;
 }
@@ -5325,10 +5325,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -5380,10 +5380,10 @@ struct StoryEventFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* StoryEventFunction_UInt_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& source)
+ScriptArrayCallbackFunction* StoryEventFunction_UInt_Construct(ScriptArrayCallbackFunction* function, const StoryEventArgumentsCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    StoryEventArgumentsCallable callable(source);
+    StoryEventArgumentsCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(StoryEventFunctionImpl));
     function->impl = block ? new (block) StoryEventFunctionImpl(callable) : 0;
     return function;
@@ -5420,13 +5420,13 @@ struct ScriptArray {
 };
 
 // src: PC_PDB_2019 0x141361b90
-int BSTArray_ForEach_SuspendedScript(ScriptArray* apArray, SaveSuspendedScriptArrayFunctor* apFunctor)
+int BSTArray_ForEach_SuspendedScript(ScriptArray* apArray, SaveSuspendedScriptArrayFunctor* functor)
 {
     GameScript::SuspendedScript* pIter = !apArray->uiSize ? 0 : apArray->pData;
     GameScript::SuspendedScript* pEnd = !apArray->uiSize ? 0 : apArray->pData + apArray->uiSize;
     int iResult = 1;
     for (; pIter != pEnd; ++pIter) {
-        iResult = (*apFunctor)(*pIter);
+        iResult = (*functor)(*pIter);
         if (iResult != 1)
             break;
     }
@@ -5458,7 +5458,7 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_669174e3(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_669174e3(void* aNameFunctor, void* apError, ErrorHandler* arVM, uint32_t aStackID, uint32_t aSeverity)
 {
     LambdaCapture capture;
     capture.arg0 = aNameFunctor;
@@ -5470,10 +5470,10 @@ void GameScript_LogObjectError_lambda_669174e3(void* aNameFunctor, void* apError
     message.lambda = (void**)&capture;
     BSFixedString_ctor(&message.cachedMessage);
 
-    void** vtable = *(void***)handler;
+    void** vtable = *(void***)arVM;
     typedef void (*HandlerFn)(ErrorHandler*, void*, uint32_t, uint32_t);
     HandlerFn fn = (HandlerFn)vtable[0x1e0 / 8];
-    fn(handler, &message, severity, extra);
+    fn(arVM, &message, aStackID, aSeverity);
 
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -5504,7 +5504,7 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_a1c4875e(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_a1c4875e(void* aNameFunctor, void* apError, ErrorHandler* arVM, uint32_t aStackID, uint32_t aSeverity)
 {
     LambdaCapture capture;
     capture.arg0 = aNameFunctor;
@@ -5516,10 +5516,10 @@ void GameScript_LogObjectError_lambda_a1c4875e(void* aNameFunctor, void* apError
     message.lambda = (void**)&capture;
     BSFixedString_ctor(&message.cachedMessage);
 
-    void** vtable = *(void***)handler;
+    void** vtable = *(void***)arVM;
     typedef void (*HandlerFn)(ErrorHandler*, void*, uint32_t, uint32_t);
     HandlerFn fn = (HandlerFn)vtable[0x1e0 / 8];
-    fn(handler, &message, severity, extra);
+    fn(arVM, &message, aStackID, aSeverity);
 
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -5550,7 +5550,7 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_c5ed8583(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_c5ed8583(void* aNameFunctor, void* apError, ErrorHandler* arVM, uint32_t aStackID, uint32_t aSeverity)
 {
     LambdaCapture capture;
     capture.arg0 = aNameFunctor;
@@ -5562,10 +5562,10 @@ void GameScript_LogObjectError_lambda_c5ed8583(void* aNameFunctor, void* apError
     message.lambda = (void**)&capture;
     BSFixedString_ctor(&message.cachedMessage);
 
-    void** vtable = *(void***)handler;
+    void** vtable = *(void***)arVM;
     typedef void (*HandlerFn)(ErrorHandler*, void*, uint32_t, uint32_t);
     HandlerFn fn = (HandlerFn)vtable[0x1e0 / 8];
-    fn(handler, &message, severity, extra);
+    fn(arVM, &message, aStackID, aSeverity);
 
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -5596,7 +5596,7 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_c64b4243(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_c64b4243(void* aNameFunctor, void* apError, ErrorHandler* arVM, uint32_t aStackID, uint32_t aSeverity)
 {
     LambdaCapture capture;
     capture.arg0 = aNameFunctor;
@@ -5608,10 +5608,10 @@ void GameScript_LogObjectError_lambda_c64b4243(void* aNameFunctor, void* apError
     message.lambda = (void**)&capture;
     BSFixedString_ctor(&message.cachedMessage);
 
-    void** vtable = *(void***)handler;
+    void** vtable = *(void***)arVM;
     typedef void (*HandlerFn)(ErrorHandler*, void*, uint32_t, uint32_t);
     HandlerFn fn = (HandlerFn)vtable[0x1e0 / 8];
-    fn(handler, &message, severity, extra);
+    fn(arVM, &message, aStackID, aSeverity);
 
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -5701,14 +5701,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -5798,14 +5798,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -5895,14 +5895,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -5937,14 +5937,14 @@ struct IVirtualMachine
     void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a(const ErrorContext* context, uint32_t severity, uint32_t stackId);
 };
 
-void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a(const ErrorContext* context, uint32_t severity, uint32_t stackId)
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a(const ErrorContext* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     CachedErrorMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
-    message.context = context;
+    message.context = aFunctorOrString;
     message.dispatch = BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_vftable;
     BSFixedString_ctor(&message.cachedText);
-    dispatch[reportErrorSlot](this, &message, severity, stackId);
+    dispatch[reportErrorSlot](this, &message, aStackID, aSeverity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -5963,10 +5963,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -5986,10 +5986,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -6009,10 +6009,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -6032,10 +6032,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -6055,10 +6055,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -6078,10 +6078,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -6101,10 +6101,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -6129,14 +6129,14 @@ struct Result
     uint32_t valid;
 };
 
-Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* out, BGSStoryEvent* source, void* context, const int8_t* bytes)
+Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* out, BGSStoryEvent* aEvent, void* arVM, const int8_t* asArg1Name)
 {
-    uint32_t index = source->uiIndex;
-    int key = (bytes[1] << 8) + bytes[0];
+    uint32_t index = aEvent->uiIndex;
+    int key = (asArg1Name[1] << 8) + asArg1Name[0];
     int& slot = out->value;
     slot = BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), index, key);
-    out->source = source;
-    out->context = context;
+    out->source = aEvent;
+    out->context = arVM;
     out->valid = 1;
     return out;
 }
@@ -6331,11 +6331,11 @@ struct Result
 };
 
 // Builds a result record from two 16-bit little-endian values read from signed bytes.
-Result::Result(Context* inContext, void* inExtra, const char* low, const char* high)
-    : first(inContext, low),
-      second(inContext, high),
-      context(inContext),
-      extra(inExtra),
+Result::Result(Context* aEvent, void* arVM, const char* asArg1Name, const char* asArg2Name)
+    : first(aEvent, asArg1Name),
+      second(aEvent, asArg2Name),
+      context(aEvent),
+      extra(arVM),
       kind(2)
 {
 }
@@ -6384,15 +6384,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter
@@ -6480,11 +6480,11 @@ struct CodePair {
     CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode);
 };
 
-CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode)
+CodePair::CodePair(CodeSource* aEvent, void* arVM, const char* asArg1Name, const char* asArg2Name)
 {
-    first = Resolve(source, firstCode);
-    second = Resolve(source, secondCode);
-    origin.Set(source, context);
+    first = Resolve(aEvent, asArg1Name);
+    second = Resolve(aEvent, asArg2Name);
+    origin.Set(aEvent, arVM);
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2
 
@@ -6518,18 +6518,18 @@ static inline int ReadPair(const BytePair* pair)
     return (high << 8) + low;
 }
 
-Result* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils(Result* result, BGSStoryEvent* source, void* extra, const BytePair* firstPair, const BytePair* secondPair)
+Result* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils(Result* result, BGSStoryEvent* aEvent, void* arVM, const BytePair* asArg1Name, const BytePair* asArg2Name)
 {
-    uint32_t code = source->uiIndex;
-    const int firstValue = ReadPair(firstPair);
+    uint32_t code = aEvent->uiIndex;
+    const int firstValue = ReadPair(asArg1Name);
     result->first = BGSStoryEventManager_GetEventMemberIndex(reinterpret_cast<ChannelTable*>(reinterpret_cast<void*>(BSTSingletonImplicit_BGSStoryEventManager_QInstance())), code, firstValue);
 
-    code = source->uiIndex;
-    const int secondValue = (secondPair->high << 8) + secondPair->low;
+    code = aEvent->uiIndex;
+    const int secondValue = (asArg2Name->high << 8) + asArg2Name->low;
     (&result->second)[0] = BGSStoryEventManager_GetEventMemberIndex(reinterpret_cast<ChannelTable*>(reinterpret_cast<void*>(BSTSingletonImplicit_BGSStoryEventManager_QInstance())), code, secondValue);
 
-    result->source = source;
-    result->extra = extra;
+    result->source = aEvent;
+    result->extra = arVM;
     result->count = 2;
     return result;
 }
@@ -6553,9 +6553,9 @@ struct Dst {
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self, BGSStoryEvent* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self, BGSStoryEvent* aEvent, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
-    uint32_t v = src->uiIndex;
+    uint32_t v = aEvent->uiIndex;
 
     int b0 = asArg1Name[1];
     int b1 = asArg1Name[0];
@@ -6563,35 +6563,35 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
-    uint32_t v1 = src->uiIndex;
+    uint32_t v1 = aEvent->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
-    uint32_t v2 = src->uiIndex;
+    uint32_t v2 = aEvent->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
-    uint32_t v3 = src->uiIndex;
+    uint32_t v3 = aEvent->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
-    uint32_t v4 = src->uiIndex;
+    uint32_t v4 = aEvent->uiIndex;
     int f0 = asArg5Name[1];
     int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
     void* h4 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     (&self->unk10)[0] = BGSStoryEventManager_GetEventMemberIndex(h4, v4, key4);
 
-    self->unk18 = src;
+    self->unk18 = aEvent;
     self->unk20 = arVM;
     self->unk28 = 5;
     return self;
@@ -6642,15 +6642,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5
@@ -6699,15 +6699,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter
@@ -6796,15 +6796,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7
@@ -6827,9 +6827,9 @@ struct Dst {
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* self, BGSStoryEvent* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* self, BGSStoryEvent* aEvent, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
-    uint32_t v = src->uiIndex;
+    uint32_t v = aEvent->uiIndex;
 
     int b0 = asArg1Name[1];
     int b1 = asArg1Name[0];
@@ -6837,35 +6837,35 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* se
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
-    uint32_t v1 = src->uiIndex;
+    uint32_t v1 = aEvent->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
-    uint32_t v2 = src->uiIndex;
+    uint32_t v2 = aEvent->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
-    uint32_t v3 = src->uiIndex;
+    uint32_t v3 = aEvent->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
-    uint32_t v4 = src->uiIndex;
+    uint32_t v4 = aEvent->uiIndex;
     int f0 = asArg5Name[1];
     int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
     void* h4 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     (&self->unk10)[0] = BGSStoryEventManager_GetEventMemberIndex(h4, v4, key4);
 
-    self->unk18 = src;
+    self->unk18 = aEvent;
     self->unk20 = arVM;
     self->unk28 = 5;
     return self;
@@ -6890,9 +6890,9 @@ struct Dst {
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* self, BGSStoryEvent* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* self, BGSStoryEvent* aEvent, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
-    uint32_t v = src->uiIndex;
+    uint32_t v = aEvent->uiIndex;
 
     int b0 = asArg1Name[1];
     int b1 = asArg1Name[0];
@@ -6900,35 +6900,35 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* se
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
-    uint32_t v1 = src->uiIndex;
+    uint32_t v1 = aEvent->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
-    uint32_t v2 = src->uiIndex;
+    uint32_t v2 = aEvent->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
-    uint32_t v3 = src->uiIndex;
+    uint32_t v3 = aEvent->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
-    uint32_t v4 = src->uiIndex;
+    uint32_t v4 = aEvent->uiIndex;
     int f0 = asArg5Name[1];
     int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
     void* h4 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     (&self->unk10)[0] = BGSStoryEventManager_GetEventMemberIndex(h4, v4, key4);
 
-    self->unk18 = src;
+    self->unk18 = aEvent;
     self->unk20 = arVM;
     self->unk28 = 5;
     return self;
@@ -6979,15 +6979,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_10
@@ -7036,15 +7036,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11
@@ -7087,11 +7087,11 @@ struct CodePair {
     CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode);
 };
 
-CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode)
+CodePair::CodePair(CodeSource* aEvent, void* arVM, const char* asArg1Name, const char* asArg2Name)
 {
-    first = Resolve(source, firstCode);
-    second = Resolve(source, secondCode);
-    origin.Set(source, context);
+    first = Resolve(aEvent, asArg1Name);
+    second = Resolve(aEvent, asArg2Name);
+    origin.Set(aEvent, arVM);
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BoolStoryEventArgConverter
 
@@ -7173,11 +7173,11 @@ struct CodePair {
     CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode);
 };
 
-CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode)
+CodePair::CodePair(CodeSource* aEvent, void* arVM, const char* asArg1Name, const char* asArg2Name)
 {
-    first = Resolve(source, firstCode);
-    second = Resolve(source, secondCode);
-    origin.Set(source, context);
+    first = Resolve(aEvent, asArg1Name);
+    second = Resolve(aEvent, asArg2Name);
+    origin.Set(aEvent, arVM);
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter
 
@@ -7225,15 +7225,15 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* source,
-                                    ChannelOwner* owner, const char* tag0, const char* tag1,
-                                    const char* tag2, const char* tag3)
+ChannelSet* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* aEvent,
+                                    ChannelOwner* arVM, const char* asArg1Name, const char* asArg2Name,
+                                    const char* asArg3Name, const char* asArg4Name)
 {
-    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
-    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
-    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
-    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
-    self->binding.Set(source, owner, 4);
+    self->channels[0] = ResolveChannel(aEvent->uiIndex, asArg1Name);
+    self->channels[1] = ResolveChannel(aEvent->uiIndex, asArg2Name);
+    self->channels[2] = ResolveChannel(aEvent->uiIndex, asArg3Name);
+    self->channels[3] = ResolveChannel(aEvent->uiIndex, asArg4Name);
+    self->binding.Set(aEvent, arVM, 4);
     return self;
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter
@@ -7321,11 +7321,11 @@ struct CodePair {
     CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode);
 };
 
-CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode)
+CodePair::CodePair(CodeSource* aEvent, void* arVM, const char* asArg1Name, const char* asArg2Name)
 {
-    first = Resolve(source, firstCode);
-    second = Resolve(source, secondCode);
-    origin.Set(source, context);
+    first = Resolve(aEvent, asArg1Name);
+    second = Resolve(aEvent, asArg2Name);
+    origin.Set(aEvent, arVM);
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_14
 
@@ -7354,13 +7354,13 @@ static inline int Lookup(const uint8_t* pair, uint32_t index)
 }
 
 // src: PC_PDB_2019 0x141366aa0
-Result* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(Result* result, BGSStoryEvent* source, void* arg, const uint8_t* pair0, const uint8_t* pair1, const uint8_t* pair2)
+Result* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(Result* result, BGSStoryEvent* aEvent, void* arVM, const uint8_t* asArg1Name, const uint8_t* asArg2Name, const uint8_t* asArg3Name)
 {
-    result->unk00 = Lookup(pair0, source->uiIndex);
-    result->unk04 = Lookup(pair1, source->uiIndex);
-    (&result->unk08)[0] = Lookup(pair2, source->uiIndex);
-    result->source = source;
-    result->unk18 = arg;
+    result->unk00 = Lookup(asArg1Name, aEvent->uiIndex);
+    result->unk04 = Lookup(asArg2Name, aEvent->uiIndex);
+    (&result->unk08)[0] = Lookup(asArg3Name, aEvent->uiIndex);
+    result->source = aEvent;
+    result->unk18 = arVM;
     result->unk20 = 3;
     return result;
 }
@@ -7404,11 +7404,11 @@ struct CodePair {
     CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode);
 };
 
-CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, const char* secondCode)
+CodePair::CodePair(CodeSource* aEvent, void* arVM, const char* asArg1Name, const char* asArg2Name)
 {
-    first = Resolve(source, firstCode);
-    second = Resolve(source, secondCode);
-    origin.Set(source, context);
+    first = Resolve(aEvent, asArg1Name);
+    second = Resolve(aEvent, asArg2Name);
+    origin.Set(aEvent, arVM);
 }
 }   // namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_16
 
@@ -7468,11 +7468,11 @@ struct Source
 void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(BoolStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-BoolStoryEventArgConverter* GameScript_BoolStoryEventArgConverter_ctor(BoolStoryEventArgConverter* result, uint32_t value, const Source* source)
+BoolStoryEventArgConverter* GameScript_BoolStoryEventArgConverter_ctor(BoolStoryEventArgConverter* result, uint32_t auiEventIndex, const Source* asArgName)
 {
-    int32_t combined = (source->unknown001 << 8) + source->unknown000;
-    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    int32_t combined = (asArgName->unknown001 << 8) + asArgName->unknown000;
+    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, auiEventIndex, asArgName);
+    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, auiEventIndex, combined);
     return result;
 }
 }   // namespace ns_GameScript_BoolStoryEventArgConverter_ctor
@@ -7493,11 +7493,11 @@ struct Source
 void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(FormStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-FormStoryEventArgConverter* GameScript_FormStoryEventArgConverter_ctor(FormStoryEventArgConverter* result, uint32_t value, const Source* source)
+FormStoryEventArgConverter* GameScript_FormStoryEventArgConverter_ctor(FormStoryEventArgConverter* result, uint32_t auiEventIndex, const Source* asArgName)
 {
-    int32_t combined = (source->unknown001 << 8) + source->unknown000;
-    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    int32_t combined = (asArgName->unknown001 << 8) + asArgName->unknown000;
+    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, auiEventIndex, asArgName);
+    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, auiEventIndex, combined);
     return result;
 }
 }   // namespace ns_GameScript_FormStoryEventArgConverter_ctor
@@ -7518,11 +7518,11 @@ struct Source
 void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(KeywordStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-KeywordStoryEventArgConverter* GameScript_KeywordStoryEventArgConverter_ctor(KeywordStoryEventArgConverter* result, uint32_t value, const Source* source)
+KeywordStoryEventArgConverter* GameScript_KeywordStoryEventArgConverter_ctor(KeywordStoryEventArgConverter* result, uint32_t auiEventIndex, const Source* asArgName)
 {
-    int32_t combined = (source->unknown001 << 8) + source->unknown000;
-    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    int32_t combined = (asArgName->unknown001 << 8) + asArgName->unknown000;
+    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, auiEventIndex, asArgName);
+    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, auiEventIndex, combined);
     return result;
 }
 }   // namespace ns_GameScript_KeywordStoryEventArgConverter_ctor
@@ -7539,11 +7539,11 @@ struct LocationStoryEventArgConverter
     int32_t index;
 };
 
-LocationStoryEventArgConverter* GameScript_LocationStoryEventArgConverter_ctor(LocationStoryEventArgConverter* result, uint32_t category, const int8_t* encodedKey)
+LocationStoryEventArgConverter* GameScript_LocationStoryEventArgConverter_ctor(LocationStoryEventArgConverter* result, uint32_t auiEventIndex, const int8_t* asArgName)
 {
-    int32_t key = encodedKey[1] * 256 + encodedKey[0];
+    int32_t key = asArgName[1] * 256 + asArgName[0];
     LookupTable* table = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    result->index = BGSStoryEventManager_GetEventMemberIndex(table, category, key);
+    result->index = BGSStoryEventManager_GetEventMemberIndex(table, auiEventIndex, key);
     return result;
 }
 }   // namespace ns_GameScript_LocationStoryEventArgConverter_ctor
@@ -7564,11 +7564,11 @@ struct Source
 void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(RefStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-RefStoryEventArgConverter* GameScript_RefStoryEventArgConverter_ctor(RefStoryEventArgConverter* result, uint32_t value, const Source* source)
+RefStoryEventArgConverter* GameScript_RefStoryEventArgConverter_ctor(RefStoryEventArgConverter* result, uint32_t auiEventIndex, const Source* asArgName)
 {
-    int32_t combined = (source->unknown001 << 8) + source->unknown000;
-    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    int32_t combined = (asArgName->unknown001 << 8) + asArgName->unknown000;
+    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, auiEventIndex, asArgName);
+    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, auiEventIndex, combined);
     return result;
 }
 }   // namespace ns_GameScript_RefStoryEventArgConverter_ctor
@@ -7589,11 +7589,11 @@ struct Source
 void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(StoryEventArgConverterBase* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-StoryEventArgConverterBase* GameScript_StoryEventArgConverterBase_ctor(StoryEventArgConverterBase* result, uint32_t value, const Source* source)
+StoryEventArgConverterBase* GameScript_StoryEventArgConverterBase_ctor(StoryEventArgConverterBase* result, uint32_t auiEventIndex, const Source* asArgName)
 {
-    int32_t combined = (source->unknown001 << 8) + source->unknown000;
-    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    int32_t combined = (asArgName->unknown001 << 8) + asArgName->unknown000;
+    void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, auiEventIndex, asArgName);
+    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, auiEventIndex, combined);
     return result;
 }
 }   // namespace ns_GameScript_StoryEventArgConverterBase_ctor
@@ -7612,10 +7612,10 @@ Table* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 uint32_t BGSStoryEventManager_GetEventMemberIndex(Table* table, uint32_t id, int32_t code);
 
 // Looks up the entry for an id and a two-letter code.
-Handle GameScript_UIntStoryEventArgConverter_ctor(uint32_t id, const char* code)
+Handle GameScript_UIntStoryEventArgConverter_ctor(uint32_t auiEventIndex, const char* asArgName)
 {
-    int32_t packed = (code[1] << 8) + code[0];
-    return Handle(BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, packed));
+    int32_t packed = (asArgName[1] << 8) + asArgName[0];
+    return Handle(BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), auiEventIndex, packed));
 }
 }   // namespace ns_GameScript_UIntStoryEventArgConverter_ctor
 
@@ -8121,23 +8121,23 @@ static inline void EnsureNoneVariable(uint32_t flags)
     }
 }
 
-bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_7(Invocation* invocation, VariableArray* arguments)
+bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_7(Invocation* invocation, VariableArray* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
 
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arguments, invocation->argCount);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, invocation->argCount);
 
-    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arguments->data);
+    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arArgs->data);
 
     if (invocation->argCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arguments->data + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arArgs->data + 1);
 
     if (invocation->argCount > 2)
     {
         uint32_t index = invocation->eventIndex;
         StoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         Form* form = BGSStoryEvent_QForm(event, index);
@@ -8158,12 +8158,12 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_7(Invocatio
     }
 
     if (invocation->argCount > 3)
-        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->event, invocation->context, arguments->data + 3);
+        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->event, invocation->context, arArgs->data + 3);
 
     if (invocation->argCount > 4)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[4], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8171,7 +8171,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_7(Invocatio
     if (invocation->argCount > 5)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[5], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8262,23 +8262,23 @@ static inline void EnsureNoneVariable(uint32_t flags)
     }
 }
 
-bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_8(Invocation* invocation, VariableArray* arguments)
+bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_8(Invocation* invocation, VariableArray* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
 
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arguments, invocation->argCount);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, invocation->argCount);
 
-    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arguments->data);
+    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arArgs->data);
 
     if (invocation->argCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arguments->data + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arArgs->data + 1);
 
     if (invocation->argCount > 2)
     {
         uint32_t index = invocation->eventIndex;
         StoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         Form* form = BGSStoryEvent_QLocation(event, index);
@@ -8299,12 +8299,12 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_8(Invocatio
     }
 
     if (invocation->argCount > 3)
-        GameScript_BoolStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->event, invocation->context, arguments->data + 3);
+        GameScript_BoolStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->event, invocation->context, arArgs->data + 3);
 
     if (invocation->argCount > 4)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[4], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8312,7 +8312,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_8(Invocatio
     if (invocation->argCount > 5)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[5], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8405,17 +8405,17 @@ static inline void EnsureNoneVariable(uint32_t flags)
     }
 }
 
-bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocation* invocation, VariableArray* arguments)
+bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocation* invocation, VariableArray* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
 
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arguments, invocation->argCount);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, invocation->argCount);
 
-    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arguments->data);
+    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arArgs->data);
 
     if (invocation->argCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arguments->data + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arArgs->data + 1);
 
     Variable temp;
 
@@ -8423,7 +8423,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocati
     {
         uint32_t index = invocation->eventIndex;
         StoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         void* form = BGSStoryEvent_QLocation(event, index);
@@ -8446,7 +8446,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocati
     {
         uint32_t index = invocation->unk0c;
         StoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         void* form = BGSStoryEvent_QForm(event, index);
@@ -8468,7 +8468,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocati
     if (invocation->argCount > 4)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[4], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8476,7 +8476,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocati
     if (invocation->argCount > 5)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[5], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8569,17 +8569,17 @@ static inline void EnsureNoneVariable(uint32_t flags)
     }
 }
 
-bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocation* invocation, VariableArray* arguments)
+bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocation* invocation, VariableArray* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
 
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arguments, invocation->argCount);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, invocation->argCount);
 
-    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arguments->data);
+    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arArgs->data);
 
     if (invocation->argCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arguments->data + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arArgs->data + 1);
 
     Variable temp;
 
@@ -8587,7 +8587,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocati
     {
         uint32_t index = invocation->eventIndex;
         StoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         void* form = BGSStoryEvent_QLocation(event, index);
@@ -8610,7 +8610,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocati
     {
         uint32_t index = invocation->unk0c;
         StoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         void* form = BGSStoryEvent_QForm(event, index);
@@ -8630,12 +8630,12 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocati
     }
 
     if (invocation->argCount > 4)
-        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk10, invocation->event, invocation->context, arguments->data + 4);
+        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk10, invocation->event, invocation->context, arArgs->data + 4);
 
     if (invocation->argCount > 5)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[5], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8868,23 +8868,23 @@ static inline void EnsureNoneVariable(uint32_t flags)
 }
 
 // Serializes the story-event arguments into the script VM argument array.
-bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_13(Invocation* invocation, VariableArray* arguments)
+bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_13(Invocation* invocation, VariableArray* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
 
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arguments, invocation->argCount);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, invocation->argCount);
 
-    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arguments->data);
+    GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->event, invocation->context, arArgs->data);
 
     if (invocation->argCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arguments->data + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->event, invocation->context, arArgs->data + 1);
 
     if (invocation->argCount > 2)
     {
         uint32_t index = invocation->eventIndex;
         BGSStoryEvent* event = invocation->event;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         void* context = invocation->context;
 
         TESForm* form = event->QForm(index);
@@ -8905,12 +8905,12 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_13(Invocati
     }
 
     if (invocation->argCount > 3)
-        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->event, invocation->context, arguments->data + 3);
+        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->event, invocation->context, arArgs->data + 3);
 
     if (invocation->argCount > 4)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[4], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -8918,7 +8918,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_13(Invocati
     if (invocation->argCount > 5)
     {
         uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
-        Variable* data = arguments->data;
+        Variable* data = arArgs->data;
         EnsureNoneVariable(flags);
         BSScript_Variable_Assign(&data[5], &BSScript_Variable_QNoneValue_noneVar);
     }
@@ -9130,34 +9130,34 @@ inline const SlotValue* EmptySlotValue()
     return &BSScript_Variable_QNoneValue_noneVar;
 }
 
-bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_15(SlotSource* source, SlotOutput* output)
+bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_15(SlotSource* source, SlotOutput* arArgs)
 {
     ContextSave_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_15 context(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(output, source->count);
-    GameScript_RefStoryEventArgConverter_ConvertVariable(source, source->first, source->second, output->values);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, source->count);
+    GameScript_RefStoryEventArgConverter_ConvertVariable(source, source->first, source->second, arArgs->values);
     if (source->count > 1)
     {
-        SlotValue* values = output->values;
+        SlotValue* values = arArgs->values;
         BSScript_Variable_Assign(values + 1, EmptySlotValue());
     }
     if (source->count > 2)
     {
-        SlotValue* values = output->values;
+        SlotValue* values = arArgs->values;
         BSScript_Variable_Assign(values + 2, EmptySlotValue());
     }
     if (source->count > 3)
     {
-        SlotValue* values = output->values;
+        SlotValue* values = arArgs->values;
         BSScript_Variable_Assign(values + 3, EmptySlotValue());
     }
     if (source->count > 4)
     {
-        SlotValue* values = output->values;
+        SlotValue* values = arArgs->values;
         BSScript_Variable_Assign(values + 4, EmptySlotValue());
     }
     if (source->count > 5)
     {
-        SlotValue* values = output->values;
+        SlotValue* values = arArgs->values;
         BSScript_Variable_Assign(values + 5, EmptySlotValue());
     }
     context.Restore();
@@ -9600,42 +9600,42 @@ static const SlotValue& EmptySlot()
 	return BSScript_Variable_QNoneValue_noneVar;
 }
 
-bool GameScript_StoryEventArguments_operator_call_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(SlotSource* source, SlotTarget* target)
+bool GameScript_StoryEventArguments_operator_call_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(SlotSource* source, SlotTarget* arArgs)
 {
 	ContextSave_GameScript_StoryEventArguments_operator_call_UIntStoryEventArgConverter_EmptyStoryEventArgConverter save(0x12);
-	BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(target, source->slotCount);
-	GameScript_UIntStoryEventArgConverter_ConvertVariable(source, source->unk10, source->unk18, target->slots);
+	BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, source->slotCount);
+	GameScript_UIntStoryEventArgConverter_ConvertVariable(source, source->unk10, source->unk18, arArgs->slots);
 	if (source->slotCount > 1)
 	{
-		SlotArray* slots = target->slots;
+		SlotArray* slots = arArgs->slots;
 		EmptySlot();
 		SlotValue* dest = &slots->slots[1];
 		BSScript_Variable_Assign(dest, &BSScript_Variable_QNoneValue_noneVar);
 	}
 	if (source->slotCount > 2)
 	{
-		SlotArray* slots = target->slots;
+		SlotArray* slots = arArgs->slots;
 		EmptySlot();
 		SlotValue* dest = &slots->slots[2];
 		BSScript_Variable_Assign(dest, &BSScript_Variable_QNoneValue_noneVar);
 	}
 	if (source->slotCount > 3)
 	{
-		SlotArray* slots = target->slots;
+		SlotArray* slots = arArgs->slots;
 		EmptySlot();
 		SlotValue* dest = &slots->slots[3];
 		BSScript_Variable_Assign(dest, &BSScript_Variable_QNoneValue_noneVar);
 	}
 	if (source->slotCount > 4)
 	{
-		SlotArray* slots = target->slots;
+		SlotArray* slots = arArgs->slots;
 		EmptySlot();
 		SlotValue* dest = &slots->slots[4];
 		BSScript_Variable_Assign(dest, &BSScript_Variable_QNoneValue_noneVar);
 	}
 	if (source->slotCount > 5)
 	{
-		SlotArray* slots = target->slots;
+		SlotArray* slots = arArgs->slots;
 		EmptySlot();
 		SlotValue* dest = &slots->slots[5];
 		BSScript_Variable_Assign(dest, &BSScript_Variable_QNoneValue_noneVar);
@@ -10701,7 +10701,7 @@ struct IVirtualMachine
 	volatile long u8;
 };
 
-unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptUtils(Object* apThis, SuspendedScript* apArg1)
+unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptUtils(Object* apThis, SuspendedScript* aValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -10711,9 +10711,9 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = apArg1->u0;
-	v1->p8 = apArg1->p8;
-	IVirtualMachine* v2 = apArg1->p8;
+	v1->u0 = aValue->u0;
+	v1->p8 = aValue->p8;
+	IVirtualMachine* v2 = aValue->p8;
 	if (v2)
 	{
 	_InterlockedIncrement(&v2->u8);
@@ -10748,7 +10748,7 @@ struct VariableResult;
 
 void BSScript_Variable_Assign(VariableResult* a_result, const EmptyVariable* a_value);
 
-void GameScript_EmptyStoryEventArgConverter_ConvertVariable(void* a_vm, unsigned int a_stackID, void* a_unused, VariableResult* a_result)
+void GameScript_EmptyStoryEventArgConverter_ConvertVariable(void* a_vm, unsigned int a_stackID, void* a_unused, VariableResult* arVariable)
 {
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
@@ -10757,7 +10757,7 @@ void GameScript_EmptyStoryEventArgConverter_ConvertVariable(void* a_vm, unsigned
         BSScript_Variable_QNoneValue_noneVar.value = 0;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
-    BSScript_Variable_Assign(a_result, &BSScript_Variable_QNoneValue_noneVar);
+    BSScript_Variable_Assign(arVariable, &BSScript_Variable_QNoneValue_noneVar);
 }
 }   // namespace ns_GameScript_EmptyStoryEventArgConverter_ConvertVariable
 
@@ -10796,11 +10796,11 @@ static inline void SwapVariable(Variable& left, Variable& right)
     left.second = second;
 }
 
-void FormStoryEventArgConverter::ConvertVariable(void* object, LocalVM* vm, Variable* result)
+void FormStoryEventArgConverter::ConvertVariable(void* aEvent, LocalVM* arVM, Variable* arVariable)
 {
     Variable value;
-    BindScriptObject(&value, BGSStoryEvent_QForm(object, uiVarIndex), vm);
-    SwapVariable(*result, value);
+    BindScriptObject(&value, BGSStoryEvent_QForm(aEvent, uiVarIndex), arVM);
+    SwapVariable(*arVariable, value);
     BSScript_Variable_Cleanup(&value);
 }
 }   // namespace ns_GameScript_FormStoryEventArgConverter_ConvertVariable
@@ -10880,7 +10880,7 @@ void BGSGameScriptUtils_lambda_336031de_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10890,7 +10890,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptUtils_lambda_336031de_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg
 
@@ -10907,7 +10907,7 @@ void BGSGameScriptUtils_lambda_3f05b228_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10917,7 +10917,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptUtils_lambda_3f05b228_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg
 
@@ -10934,7 +10934,7 @@ void BGSGameScriptUtils_lambda_4ae70dc3_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10944,7 +10944,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptUtils_lambda_4ae70dc3_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg
 
@@ -10961,7 +10961,7 @@ void BGSGameScriptUtils_lambda_7294799d_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10971,7 +10971,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptUtils_lambda_7294799d_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg
 
@@ -11058,7 +11058,7 @@ void BGSGameScriptUtils_lambda_d523c09a_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -11068,7 +11068,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptUtils_lambda_d523c09a_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg
 
@@ -11085,7 +11085,7 @@ void BGSGameScriptUtils_lambda_d889a3e5_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -11095,7 +11095,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptUtils_lambda_d889a3e5_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg
 
@@ -11132,11 +11132,11 @@ namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF: it packs its arguments into a va_list and forwards them).
-void BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF(target, format, args);
+    va_start(args, apFormat);
+    BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
     va_end(args);
 }
 }   // namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF
@@ -11155,38 +11155,38 @@ struct StaticString {
 };
 
 
-bool StaticString::Set(const char* src, size_t maxLen) {
-    size_t slen = src ? strlen(src) : 0;
-    if (!maxLen) {
-        maxLen = slen + 1;
+bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+    size_t slen = apString ? strlen(apString) : 0;
+    if (!auiMaxLen) {
+        auiMaxLen = slen + 1;
     } else {
-        ++maxLen;
+        ++auiMaxLen;
     }
-    if (maxLen > cap) {
+    if (auiMaxLen > cap) {
         data = buf;
         cap = 0x208;
-        if (maxLen > 0x208) {
-            maxLen = 0x208;
+        if (auiMaxLen > 0x208) {
+            auiMaxLen = 0x208;
         }
     }
-    if (maxLen <= slen) {
-        slen = maxLen - 1;
+    if (auiMaxLen <= slen) {
+        slen = auiMaxLen - 1;
     }
     if (data) {
-        if (src) {
+        if (apString) {
             if (cap >= 1) {
                 size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap, src, slen);
+                if (apString + slen > data && data + copyCap > apString) {
+                    memmove_s(data, copyCap, apString, slen);
                 } else {
-                    memcpy_s(data, copyCap, src, slen);
+                    memcpy_s(data, copyCap, apString, slen);
                 }
                 data[slen] = '\0';
                 len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
                 len = 0;
             }
-        } else if (maxLen) {
+        } else if (auiMaxLen) {
             *data = '\0';
             len = 0;
         } else {
@@ -11282,12 +11282,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter
 
@@ -11329,12 +11329,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_KeywordStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_KeywordStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_KeywordStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_KeywordStoryEventArgConverter
 
@@ -11373,12 +11373,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
 
@@ -11409,12 +11409,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_16), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils
 
@@ -11445,12 +11445,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_15), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2
 
@@ -11489,12 +11489,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_4), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3
 
@@ -11534,12 +11534,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_5), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4
 
@@ -11579,12 +11579,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_8), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5
 
@@ -11625,12 +11625,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_17), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6
 
@@ -11661,12 +11661,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_13), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7
 
@@ -11697,12 +11697,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_LocationStoryEventArgConverter_BoolStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConverter
 
@@ -11741,12 +11741,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_9), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8
 
@@ -11777,12 +11777,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_18), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9
 
@@ -11892,11 +11892,11 @@ struct FormStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void FormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void FormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_FormStoryEventArgConverter_EmptyStoryEventArgConverter
@@ -11942,11 +11942,11 @@ struct KeywordStoryEventArgumentsFuncImpl
     RefStoryEventArgConverter allocator;
 };
 
-void KeywordStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void KeywordStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     RefStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_KeywordStoryEventArgConverter
@@ -11971,11 +11971,11 @@ struct FunctionImpl {
 };
 
 // Destroys the object through its virtual destructor slot, then, when asked, returns its memory to the heap.
-void std_Func_impl_Delete_this_GameScript(FunctionImpl* object, bool freeMemory)
+void std_Func_impl_Delete_this_GameScript(FunctionImpl* object, bool _Deallocate)
 {
     object->Destroy(false);
 
-    if (freeMemory)
+    if (_Deallocate)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -12028,11 +12028,11 @@ struct LocationFormStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void LocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void LocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils
@@ -12078,11 +12078,11 @@ struct LocationFormUIntUIntStoryEventArgumentsFuncImpl
     UIntStoryEventArgConverter allocator;
 };
 
-void LocationFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void LocationFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     UIntStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2
@@ -12128,11 +12128,11 @@ struct LocationRefRefStoryEventArgumentsFuncImpl
     RefStoryEventArgConverter allocator;
 };
 
-void LocationRefRefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void LocationRefRefStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     RefStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3
@@ -12178,11 +12178,11 @@ struct LocationRefStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void LocationRefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void LocationRefStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4
@@ -12228,11 +12228,11 @@ struct RefRefStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void RefRefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5
@@ -12278,11 +12278,11 @@ struct RefRefFormUIntUIntStoryEventArgumentsFuncImpl
     FormStoryEventArgConverter allocator;
 };
 
-void RefRefFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     FormStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6
@@ -12328,11 +12328,11 @@ struct RefRefFormUIntStoryEventArgumentsFuncImpl
     FormStoryEventArgConverter allocator;
 };
 
-void RefRefFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     FormStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7
@@ -12378,11 +12378,11 @@ struct RefRefLocationBoolStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefRefLocationBoolStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefLocationBoolStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_LocationStoryEventArgConverter_BoolStoryEventArgConverter
@@ -12428,11 +12428,11 @@ struct RefRefLocationStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefRefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8
@@ -12478,11 +12478,11 @@ struct RefRefLocationFormStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefRefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9
@@ -12528,11 +12528,11 @@ struct RefRefLocationFormUIntStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefRefLocationFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefLocationFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10
@@ -12578,11 +12578,11 @@ struct RefRefLocationUIntUIntStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefRefLocationUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefLocationUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11
@@ -12628,11 +12628,11 @@ struct RefRefLocationUIntStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefRefLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12
@@ -12678,11 +12678,11 @@ struct RefRefUIntUIntStoryEventArgumentsFuncImpl
     UIntStoryEventArgConverter allocator;
 };
 
-void RefRefUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefRefUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     UIntStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13
@@ -12728,11 +12728,11 @@ struct RefBoolStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void RefBoolStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefBoolStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_RefStoryEventArgConverter_BoolStoryEventArgConverter
@@ -12778,11 +12778,11 @@ struct RefStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void RefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14
@@ -12828,11 +12828,11 @@ struct RefFormStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void RefFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefFormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_RefStoryEventArgConverter_FormStoryEventArgConverter
@@ -12878,11 +12878,11 @@ struct RefFormLocationUIntStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefFormLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefFormLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15
@@ -12928,11 +12928,11 @@ struct RefLocationLocationStoryEventArgumentsFuncImpl
     LocationStoryEventArgConverter allocator;
 };
 
-void RefLocationLocationStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefLocationLocationStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16
@@ -12978,11 +12978,11 @@ struct RefLocationStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void RefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17
@@ -13028,11 +13028,11 @@ struct RefLocationFormStoryEventArgumentsFuncImpl
     FormStoryEventArgConverter allocator;
 };
 
-void RefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     FormStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18
@@ -13078,11 +13078,11 @@ struct RefUIntStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void RefUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void RefUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19
@@ -13128,11 +13128,11 @@ struct UIntStoryEventArgumentsFuncImpl
     EmptyStoryEventArgConverter allocator;
 };
 
-void UIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void UIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_UIntStoryEventArgConverter_EmptyStoryEventArgConverter
@@ -14267,12 +14267,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter
 
@@ -14341,11 +14341,11 @@ struct StoryEventFuncImpl : FuncBase {
 };
 
 // _Copy: copies this function object into where, or into a new scrap-heap block when where is null.
-StoryEventFuncImpl* StoryEventFuncImpl::std_Func_impl_Move_KeywordStoryEventArgConverter(void* where)
+StoryEventFuncImpl* StoryEventFuncImpl::std_Func_impl_Move_KeywordStoryEventArgConverter(void* _Where)
 {
-    where = where ? where : ScrapAllocator().Allocate(sizeof(StoryEventFuncImpl));
-    ::new (where) StoryEventFuncImpl(callee);
-    return static_cast<StoryEventFuncImpl*>(where);
+    _Where = _Where ? _Where : ScrapAllocator().Allocate(sizeof(StoryEventFuncImpl));
+    ::new (_Where) StoryEventFuncImpl(callee);
+    return static_cast<StoryEventFuncImpl*>(_Where);
 }
 }   // namespace ns_std_Func_impl_Move_KeywordStoryEventArgConverter
 
@@ -14384,12 +14384,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
 
@@ -14429,12 +14429,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_16), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils
 
@@ -14465,12 +14465,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_15), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2
 
@@ -14509,12 +14509,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_4), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3
 
@@ -14554,12 +14554,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_5), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4
 
@@ -14599,12 +14599,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_8), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5
 
@@ -14645,12 +14645,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_17), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6
 
@@ -14681,12 +14681,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_13), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7
 
@@ -14717,12 +14717,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_LocationStoryEventArgConverter_BoolStoryEventArgConverter), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConverter(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConverter
 
@@ -14761,12 +14761,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_9), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8
 
@@ -14797,12 +14797,12 @@ struct FuncImpl
 	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_18), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9
 

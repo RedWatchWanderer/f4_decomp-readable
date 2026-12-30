@@ -98,9 +98,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PlayerCharacter_Combat_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool PlayerCharacter_Combat_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -564,7 +564,7 @@ struct PlayerCharacter {
     void* pCombatGroup;
 };
 
-extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self, Actor* arg)
+extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self, Actor* apActor)
 {
     bool created = (self->pCombatGroup == nullptr);
     if (created) {
@@ -572,7 +572,7 @@ extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self
         self->pCombatGroup = obj;
         CombatGroup_AddMember(obj, self);
     }
-    CombatGroup_AddTarget(self->pCombatGroup, arg);
+    CombatGroup_AddTarget(self->pCombatGroup, apActor);
     if (created) {
         Actor_NotifyCombatStateChanged(self, 1);
     }
@@ -697,8 +697,8 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
     fCombatTimer = 0;
   if (EvaluateCombat() || (pCombatGroup && pCombatGroup->uiTargetCount)) {
     if (!bPositionReserved) {
-      PickRefStateChangedEvent event = {true, true};
-      GetPickRefEventSource()->kSource.Notify(event);
+      PickRefStateChangedEvent functor = {true, true};
+      GetPickRefEventSource()->kSource.Notify(functor);
     }
     BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(this, location, CombatPositionMap::POSITION_0);
     bPositionReserved = true;
@@ -1086,8 +1086,8 @@ void PlayerCharacter::ExitIronSights()
         const float coverX = coverPosition.x;
         const float coverY = coverPosition.y;
         const __m128 playerPosition = _mm_load_ps(&position.x);
-        NiPoint3A cover(coverX, coverY, coverPosition.z);
-        const __m128 delta = _mm_sub_ps(playerPosition, _mm_load_ps(&cover.x));
+        NiPoint3A vector(coverX, coverY, coverPosition.z);
+        const __m128 delta = _mm_sub_ps(playerPosition, _mm_load_ps(&vector.x));
         const float radiusSquared = fPlayerCoverPeekMaxMovementDistance_uValue_str * fPlayerCoverPeekMaxMovementDistance_uValue_str;
         const float deltaX = _mm_cvtss_f32(delta);
         const float deltaY = _mm_cvtss_f32(_mm_shuffle_ps(delta, delta, _MM_SHUFFLE(1, 1, 1, 1)));
@@ -1098,12 +1098,12 @@ void PlayerCharacter::ExitIronSights()
             else if (!IsSneaking())
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSneak, ActionInput::kTry);
         } else if (coverState == kCoverCrouch && !IsSneaking()) {
-            NiPoint3 rayOrigin;
-            GetLineOfFireData(fPlayerCoverGunBlockedDistance_uValue_str, rayOrigin, cover);
+            NiPoint3 location;
+            GetLineOfFireData(fPlayerCoverGunBlockedDistance_uValue_str, location, vector);
             const ActorStance crouch(kCrouchedStance, kUnmodifiedStance, false);
             const float eyeHeight = GetStanceEyeLevel(crouch);
-            const NiPoint3 crouchedOrigin = { rayOrigin.x, rayOrigin.y, eyeHeight + position.z };
-            if (!(CalculatePickHitFraction(crouchedOrigin, cover, true) >= real_3f800000))
+            const NiPoint3 crouchedOrigin = { location.x, location.y, eyeHeight + position.z };
+            if (!(CalculatePickHitFraction(crouchedOrigin, vector, true) >= real_3f800000))
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSneak, ActionInput::kTry);
         }
     }
@@ -1888,16 +1888,16 @@ struct Functor {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char ShouldDisplayHUDMarker(void* a, void* b, float c);
 
-unsigned int PlayerCharacter_Combat_lambda_33a1f69a_operator_call(Object2* a, Object* b)
+unsigned int PlayerCharacter_Combat_lambda_33a1f69a_operator_call(Object2* a, Object* ahActor)
 {
-    uint32_t tmp = b->id;
+    uint32_t tmp = ahActor->id;
     if (ShouldDisplayHUDMarker(&tmp, a->handle, a->inner->value)) {
         Arr* arr = (Arr*)((uint8_t*)a->owner + 0xc80);
         uint32_t index = arr->AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&Functor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arr), arr->capacity, 4);
         if (index != (uint32_t)-1) {
             uint32_t* slot = (uint32_t*)arr->data + index;
             if (slot) {
-                *slot = b->id;
+                *slot = ahActor->id;
             }
         }
     }
@@ -2208,9 +2208,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PlayerCharacter_Combat_lambda_14007028_operator_call(HandleOwner* owner, void** handle)
+bool PlayerCharacter_Combat_lambda_14007028_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -2224,10 +2224,10 @@ namespace ns_PlayerCharacter_Combat_lambda_81eb0dc5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_Combat_lambda_81eb0dc5_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerCharacter_Combat_lambda_81eb0dc5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_81eb0dc5_operator_call
@@ -2238,9 +2238,9 @@ namespace ns_PlayerCharacter_Combat_lambda_1eb3a4ea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayerCharacter_Combat_lambda_1eb3a4ea_operator_call(void*, void** handle)
+bool PlayerCharacter_Combat_lambda_1eb3a4ea_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_1eb3a4ea_operator_call
@@ -2262,10 +2262,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCharacter_Combat_lambda_cefb49e7_operator_call(void* context, ManagedObject* const& object)
+bool PlayerCharacter_Combat_lambda_cefb49e7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2282,10 +2282,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCharacter_Combat_lambda_cefb49e7_helper_func_cdecl(ManagedObject* const& object)
+bool PlayerCharacter_Combat_lambda_cefb49e7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2308,10 +2308,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PlayerCharacter_Combat_lambda_356736ee_operator_call(TypeMatcher* matcher, Form** slot)
+int PlayerCharacter_Combat_lambda_356736ee_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_356736ee_operator_call
@@ -2346,9 +2346,9 @@ struct Functor
     }
 };
 
-uint32_t PlayerCharacter_Combat_lambda_a7ff9e04_operator_call(Functor* self, Form** form)
+uint32_t PlayerCharacter_Combat_lambda_a7ff9e04_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_PlayerCharacter_Combat_lambda_a7ff9e04_operator_call
 
@@ -2955,13 +2955,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -2969,7 +2969,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9
 
@@ -3152,14 +3152,14 @@ struct Object
 extern unsigned __int64 pPlayer_2;
 unsigned char CombatGroup_IsTarget(Arg1*, unsigned __int64);
 
-unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(Object* apThis, Arg1* apArg1)
+unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(Object* apThis, Arg1* apCombatGroup)
 {
-	unsigned char target = CombatGroup_IsTarget(apArg1, pPlayer_2);
+	unsigned char target = CombatGroup_IsTarget(apCombatGroup, pPlayer_2);
 	if ((unsigned char)target)
 	{
-	unsigned int u302 = apArg1->u30;
+	unsigned int u302 = apCombatGroup->u30;
 	apThis->u4 = apThis->u4 + u302;
-	return apArg1->u98 <= 0;
+	return apCombatGroup->u98 <= 0;
 	}
 	return 0;
 }
@@ -3201,7 +3201,7 @@ struct Obj {
     uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* src);
 };
 
-uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* src) {
+uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* aValue) {
     uint32_t idx;
     {
         Functor f(this);
@@ -3210,11 +3210,11 @@ uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem
     if (idx != 0xFFFFFFFF) {
         EquippedItem* dst = reinterpret_cast<EquippedItem*>(reinterpret_cast<char*>(m_o0) + static_cast<uint64_t>(idx) * 0x28);
         if (dst) {
-            BGSObjectInstance_ctor(dst, src);
-            dst->pEquipSlot = src->pEquipSlot;
-            dst->EquipIndex = src->EquipIndex;
-            dst->spData = src->spData;
-            EquippedItemData* p = src->spData;
+            BGSObjectInstance_ctor(dst, aValue);
+            dst->pEquipSlot = aValue->pEquipSlot;
+            dst->EquipIndex = aValue->EquipIndex;
+            dst->spData = aValue->spData;
+            EquippedItemData* p = aValue->spData;
             if (p) {
                 _InterlockedIncrement(&p->m_uiRefCount);
             }

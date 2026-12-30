@@ -22,10 +22,10 @@ namespace ns_CommandEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CommandEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CommandEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CommandEffect_lambda_3917b636_operator_call
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CommandEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CommandEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -240,14 +240,14 @@ void ActiveEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer);  /
 
 // src: RTTI (slot 11 of CommandEffect's vtable); the function's name is not known. Writes the commanded reference
 // (looked up from its handle), then saves the base effect.
-void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer)
+void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGameBuffer)
 {
     {
         CommandedReferencePointer commanded;
         commanded.object = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CommandRefHandle(effect->hCommandedActor), commanded);
         CommandedReference* reference = commanded.object;
-        BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reference, 0);
         // the NiPointer's release
         if (reference) {
             CommandHandleRefObject* ref = &reference->handleRef;
@@ -256,7 +256,7 @@ void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer)
             }
         }
     }
-    ActiveEffect_SaveGame(effect, buffer);
+    ActiveEffect_SaveGame(effect, apSaveGameBuffer);
 }
 }   // namespace ns_CommandEffect_SaveGame
 
@@ -321,21 +321,21 @@ void* Actor_InitCommandedActor(void*, void*, void*);
 
 void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    void* tmp;
-    void* tmp2;
+    void* spcommanded;
+    void* spcaster;
     int tmp3;
-    tmp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m98, &tmp);
+    spcommanded = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m98, &spcommanded);
     tmp3 = apThis->hCaster_iBits;
-    tmp2 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
-    void* value7 = tmp;
-    Object2* value8 = (Object2*)tmp2;
-    if ((tmp != 0 && tmp2 != 0) && tmp != tmp2)
+    spcaster = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &spcaster);
+    void* value7 = spcommanded;
+    Object2* value8 = (Object2*)spcaster;
+    if ((spcommanded != 0 && spcaster != 0) && spcommanded != spcaster)
     {
-        void* value4 = tmp;
-        void* value5 = tmp2;
-        Actor_InitCommandedActor(tmp, tmp2, apThis);
+        void* value4 = spcommanded;
+        void* value5 = spcaster;
+        Actor_InitCommandedActor(spcommanded, spcaster, apThis);
         value7 = value4;
         value8 = (Object2*)value5;
     }
@@ -349,7 +349,7 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLo
         {
             sub->vf1();
         }
-        value13 = (Object4*)tmp;
+        value13 = (Object4*)spcommanded;
     }
     int value17 = -1;
     if (value13 != 0)
@@ -370,10 +370,10 @@ namespace ns_CommandEffect_lambda_524e1ab6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CommandEffect_lambda_524e1ab6_operator_call(unsigned int* apValue, void** appObject)
+bool CommandEffect_lambda_524e1ab6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CommandEffect_lambda_524e1ab6_operator_call
@@ -383,10 +383,10 @@ namespace ns_CommandEffect_lambda_f9e649fa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CommandEffect_lambda_f9e649fa_operator_call(unsigned int* apValue, void** appObject)
+bool CommandEffect_lambda_f9e649fa_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CommandEffect_lambda_f9e649fa_operator_call
@@ -397,9 +397,9 @@ namespace ns_CommandEffect_lambda_4ee014d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CommandEffect_lambda_4ee014d3_operator_call(void*, void** handle)
+bool CommandEffect_lambda_4ee014d3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CommandEffect_lambda_4ee014d3_operator_call
@@ -421,10 +421,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CommandEffect_lambda_ee3b429f_operator_call(void* context, ManagedObject* const& object)
+bool CommandEffect_lambda_ee3b429f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -441,10 +441,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CommandEffect_lambda_ee3b429f_helper_func_cdecl(ManagedObject* const& object)
+bool CommandEffect_lambda_ee3b429f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

@@ -38,7 +38,7 @@ struct NiPSysFieldMagnitudeCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldMagnitudeCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -51,7 +51,7 @@ NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, N
 		clone->vtbl = &NiPSysFieldMagnitudeCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -206,9 +206,9 @@ struct NiPSysFieldMagnitudeCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetTargetFloatValue
 
@@ -244,9 +244,9 @@ struct NiPSysFieldMagnitudeCtlr {
     void NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(float a_value)
+void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_SetTargetFloatValue
 

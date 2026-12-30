@@ -84,12 +84,12 @@ struct BSModifyOnceModifier : HavokModifierBase
 
 // The finish-loading constructor: builds the base, sets two flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-BSModifyOnceModifier* BSModifyOnceModifier::BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
+BSModifyOnceModifier* BSModifyOnceModifier::BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
-	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
+	hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
 	m_flags |= 3;
 	m_vtable = &BSModifyOnceModifier_vftable;
-	if (a_flag.m_finishing)
+	if (flag.m_finishing)
 		m_type = 0x75;
 	return this;
 }
@@ -425,16 +425,16 @@ struct Child {
 
 // src: RTTI (slot 14 of BSModifyOnceModifier's vtable); the function's name is not known. Passes the call on to both
 // child modifiers (+0x60 and +0x70) that are set.
-void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* context)
+void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* arContext)
 {
     char* bytes = reinterpret_cast<char*>(object);
     Child* first = *reinterpret_cast<Child**>(bytes + 0x60);
     if (first) {
-        first->Run(context);
+        first->Run(arContext);
     }
     Child* second = *reinterpret_cast<Child**>(bytes + 0x70);
     if (second) {
-        second->Run(context);
+        second->Run(arContext);
     }
 }
 }   // namespace ns_BSModifyOnceModifier_precompute
@@ -618,17 +618,17 @@ extern void* hkbModifier_vftable[];
 extern void* BSModifyOnceModifier_vftable[];
 void hkbNode_ctor();
 
-BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceModifier* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceModifier* apThis, Arg1* arToCopy, unsigned __int64 arRootBehavior)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)arToCopy->u50;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
-	hkbModifier* p602 = apArg1->p60;
+	hkbModifier* p602 = arToCopy->p60;
 	unsigned __int64 v1;
 	if (p602)
 	{
-	unsigned __int64 r1 = p602->cloneNode(auiArg2);
+	unsigned __int64 r1 = p602->cloneNode(arRootBehavior);
 	v1 = r1;
 	}
 	else
@@ -636,12 +636,12 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 	v1 = 0;
 	}
 	apThis->m_pOnActivateModifier = v1;
-	Type3_70* p702 = apArg1->p70;
+	Type3_70* p702 = arToCopy->p70;
 	unsigned __int64 v3;
 	v3 = 0;
 	if (p702)
 	{
-	unsigned __int64 r2 = p702->V15(auiArg2);
+	unsigned __int64 r2 = p702->V15(arRootBehavior);
 	v3 = r2;
 	}
 	apThis->m_userData = apThis->m_userData | 3;

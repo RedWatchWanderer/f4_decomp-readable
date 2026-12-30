@@ -138,9 +138,9 @@ struct hkTrackerTypeTreeNode
 };
 
 
-hkTrackerTypeTreeNode* hkTrackerTypeTreeNode_ctor(hkTrackerTypeTreeNode* apArg1, int apArg2)
+hkTrackerTypeTreeNode* hkTrackerTypeTreeNode_ctor(hkTrackerTypeTreeNode* apArg1, int type)
 {
-    apArg1->m_type = apArg2;
+    apArg1->m_type = type;
     apArg1->m_name_m_start = 0;
     apArg1->m_name_m_end = 0;
     apArg1->m_dimension = 0;

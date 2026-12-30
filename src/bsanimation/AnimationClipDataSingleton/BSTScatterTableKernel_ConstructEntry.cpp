@@ -27,7 +27,7 @@ struct LocalEntry
 
 inline void* operator new(size_t, void* p) throw() { return p; }
 
-void BSTScatterTableKernel_ConstructEntry_BSTTuple_bool(void* mem, void* owner, const void* name, const LocalPair* pair)
+void BSTScatterTableKernel_ConstructEntry_BSTTuple_bool(void* apEntry, void* apNext, const void* aKey, const LocalPair* aValue)
 {
-    new (mem) LocalEntry(owner, name, pair);
+    new (apEntry) LocalEntry(apNext, aKey, aValue);
 }

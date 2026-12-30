@@ -199,50 +199,50 @@ struct EntryBuilder {
     GFxValue* list;
 };
 // src: STRING "swfFile"
-uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, ValueMap* map) {
-    GFxValue entry;
-    self->holder->CreateObject(&entry);
+uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, ValueMap* arQuest) {
+    GFxValue sfQuest;
+    self->holder->CreateObject(&sfQuest);
 
     {
-        LocalStringValue* v = map->Get<LocalStringValue>(PipboyQuestData_TextKeySC);
-        entry.SetMember("text", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(BSFixedStringCS(v->value)))));
+        LocalStringValue* v = arQuest->Get<LocalStringValue>(PipboyQuestData_TextKeySC);
+        sfQuest.SetMember("text", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(BSFixedStringCS(v->value)))));
     }
     {
-        FixedStringValue* v = map->Get<FixedStringValue>(PipboyQuestData_SWFFileKeySC);
-        entry.SetMember("swfFile", GFxValue(BSFixedString_QString(BSFixedString_ctor_3(v->GetValue()))));
+        FixedStringValue* v = arQuest->Get<FixedStringValue>(PipboyQuestData_SWFFileKeySC);
+        sfQuest.SetMember("swfFile", GFxValue(BSFixedString_QString(BSFixedString_ctor_3(v->GetValue()))));
     }
     {
-        UIntValue* v = map->Get<UIntValue>(PipboyQuestData_FormIDKeySC);
-        entry.SetMember("formID", GFxValue(v->value));
+        UIntValue* v = arQuest->Get<UIntValue>(PipboyQuestData_FormIDKeySC);
+        sfQuest.SetMember("formID", GFxValue(v->value));
     }
     {
-        UIntValue* v = map->Get<UIntValue>(PipboyQuestData_InstanceKeySC);
-        entry.SetMember("instance", GFxValue(v->value));
+        UIntValue* v = arQuest->Get<UIntValue>(PipboyQuestData_InstanceKeySC);
+        sfQuest.SetMember("instance", GFxValue(v->value));
     }
     {
-        BoolValue* v = map->Get<BoolValue>(PipboyQuestData_ActiveKeySC);
-        entry.SetMember("active", GFxValue(v->value));
+        BoolValue* v = arQuest->Get<BoolValue>(PipboyQuestData_ActiveKeySC);
+        sfQuest.SetMember("active", GFxValue(v->value));
     }
     {
-        BoolValue* v = map->Get<BoolValue>(PipboyQuestData_EnableKeySC);
-        entry.SetMember("enabled", GFxValue(v->value));
+        BoolValue* v = arQuest->Get<BoolValue>(PipboyQuestData_EnableKeySC);
+        sfQuest.SetMember("enabled", GFxValue(v->value));
     }
     {
-        UIntValue* v = map->Get<UIntValue>(PipboyQuestData_TypeKeySC);
-        entry.SetMember("type", GFxValue(v->value));
+        UIntValue* v = arQuest->Get<UIntValue>(PipboyQuestData_TypeKeySC);
+        sfQuest.SetMember("type", GFxValue(v->value));
     }
     {
-        UIntValue* v = map->Get<UIntValue>(PipboyQuestData_SortValKeySC);
-        entry.SetMember("sortval", GFxValue(v->value));
+        UIntValue* v = arQuest->Get<UIntValue>(PipboyQuestData_SortValKeySC);
+        sfQuest.SetMember("sortval", GFxValue(v->value));
     }
     {
-        LocalStringValue* v = map->Get<LocalStringValue>(PipboyQuestData_DescriptionKeySC);
+        LocalStringValue* v = arQuest->Get<LocalStringValue>(PipboyQuestData_DescriptionKeySC);
         if (v) {
-            entry.SetMember("description", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(BSFixedStringCS(v->value)))));
+            sfQuest.SetMember("description", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(BSFixedStringCS(v->value)))));
         }
     }
 
-    self->list->PushBack(entry);
+    self->list->PushBack(sfQuest);
     return 1;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call

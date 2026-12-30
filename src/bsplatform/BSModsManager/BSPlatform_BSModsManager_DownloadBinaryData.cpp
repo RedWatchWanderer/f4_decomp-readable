@@ -75,12 +75,12 @@ public:
 
 // Dispatches DownloadBinaryData synchronously via DownloadBinaryDataAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257e9e0
-BNetResult BSModsManager::DownloadBinaryData(const char* apId, int aiA, int aiB, const char* apPath, size_t aSize) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::DownloadBinaryData(const char* apContentId, int aiProjectId, int aiBranchId, const char* apFileName, size_t auiFileSize) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = DownloadBinaryDataAsync(apId, aiA, aiB, apPath, aSize, std::bind(&BSModsManager::DownloadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes));
+        uint64_t reqId = DownloadBinaryDataAsync(apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, std::bind(&BSModsManager::DownloadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

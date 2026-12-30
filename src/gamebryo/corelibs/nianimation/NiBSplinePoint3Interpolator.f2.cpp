@@ -57,12 +57,12 @@ public:
     uint32_t handle;
 };
 
-bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* object)
+bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* pkObject)
 {
     bool equal = false;
-    if (NiBSplineInterpolator::NiBSplineInterpolator_IsEqual(object))
+    if (NiBSplineInterpolator::NiBSplineInterpolator_IsEqual(pkObject))
     {
-        NiBSplinePoint3Interpolator* other = static_cast<NiBSplinePoint3Interpolator*>(object);
+        NiBSplinePoint3Interpolator* other = static_cast<NiBSplinePoint3Interpolator*>(pkObject);
         if (value.x == other->value.x && value.y == other->value.y && value.z == other->value.z)
             equal = other->handle == handle;
     }
@@ -88,19 +88,19 @@ struct Interpolator {
 
     bool NiBSplinePoint3Interpolator_Update_NiPoint3(float time,void* object,Point* output);
 };
-bool Interpolator::NiBSplinePoint3Interpolator_Update_NiPoint3(float time,void*,Point* output)
+bool Interpolator::NiBSplinePoint3Interpolator_Update_NiPoint3(float fTime,void*,Point* kValue)
 {
-    if(lastTime==time){*output=cached;return true;}
+    if(lastTime==fTime){*kValue=cached;return true;}
     if(startIndex!=0xffff) {
-        Point values;
+        Point afValues;
         Point sampled;
-        spline->NiBSplineData_GetValueDegree3((time-startTime)/(endTime-startTime),&values,3,controlData,startIndex);
-        sampled.x=values.x;
-        sampled.y=values.y;
-        sampled.z=values.z;
+        spline->NiBSplineData_GetValueDegree3((fTime-startTime)/(endTime-startTime),&afValues,3,controlData,startIndex);
+        sampled.x=afValues.x;
+        sampled.y=afValues.y;
+        sampled.z=afValues.z;
         cached=sampled;
     }
-    *output=cached;
-    lastTime=time;
+    *kValue=cached;
+    lastTime=fTime;
     return true;
 }

@@ -649,20 +649,20 @@ namespace ModManager {
 // src: PC_PDB_2019 0x140b6a3e0
 void ModManager::UninstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 {
-    BSFixedString manifestPath;
-    ModManagerPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
-    BSSystemFileStorage manifest(manifestPath.QString(), 0, 0);
-    if (manifest.IsGood()) {
-        BSScrapArray<BSFixedString> plugins;
-        ModManagerPluginUtility::GetPluginFilesFromManifest(manifest, plugins);
-        for (BSScrapArray<BSFixedString>::iterator it = plugins.begin(); it != plugins.end(); ++it) {
+    BSFixedString strmanifestName;
+    ModManagerPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
+    BSSystemFileStorage manifestFile(strmanifestName.QString(), 0, 0);
+    if (manifestFile.IsGood()) {
+        BSScrapArray<BSFixedString> pluginFiles;
+        ModManagerPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
+        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); it != pluginFiles.end(); ++it) {
             TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString());
             if (file) {
                 file->SetChecked(false);
             }
         }
-        Scaleform::GFx::Value notQueued;
-        arModEntry.SetMember("installQueued", notQueued);
+        Scaleform::GFx::Value undefVal;
+        arModEntry.SetMember("installQueued", undefVal);
         arModEntry.SetMember("uninstallQueued", Scaleform::GFx::Value(true));
     }
 }
@@ -1124,16 +1124,16 @@ void ModManager::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, boo
 {
     BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
     ShowSpinnerText("$Creating quick account...");
-    BSPlatform::BSBNetAccountInfo info;
-    info.email.Set(astrEmailAddress.GetString(), 0);
-    info.coppaChecked = aCoppaChecked;
-    info.newsChecked = aNewsChecked;
+    BSPlatform::BSBNetAccountInfo quickAcctInfo;
+    quickAcctInfo.email.Set(astrEmailAddress.GetString(), 0);
+    quickAcctInfo.coppaChecked = aCoppaChecked;
+    quickAcctInfo.newsChecked = aNewsChecked;
     for (uint32_t i = 0; i < ModManager_LegalDocsA.size; ++i) {
-        info.AcceptLegalDocument(ModManager_LegalDocsA[i].id);
+        quickAcctInfo.AcceptLegalDocument(ModManager_LegalDocsA[i].id);
     }
     uint64_t handle;
     SavedGFxValueRequest* request =
-        (handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->CreateQuickAccountAsync(info, BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn)))
+        (handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->CreateQuickAccountAsync(quickAcctInfo, BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn)))
             != (uint64_t)-1
         ? new SavedGFxValueRequest(kCreateQuickAccount, handle, Scaleform::GFx::Value(static_cast<const char*>(0)), 0)
         : 0;
@@ -1353,10 +1353,10 @@ namespace ModManager {
 void UninstallBlacklistedMods() {
   bool changed = false;
   for (BlacklistEntry &entry : ModManager_BlacklistedModsA) {
-    Value modDataObj, isInstalledVal;
+    Value modDataObj, installedVal;
     if (ModManager_BlacklistedMods.GetMember(entry.name ? entry.name : "", &modDataObj)) {
-      if (modDataObj.GetMember("installed", &isInstalledVal) &&
-          isInstalledVal.GetType() == 2 && isInstalledVal.GetBool()) {
+      if (modDataObj.GetMember("installed", &installedVal) &&
+          installedVal.GetType() == 2 && installedVal.GetBool()) {
         ModManager_UninstallMod_NoUpdate(modDataObj);
         changed = true;
       }
@@ -1370,7 +1370,7 @@ void UninstallBlacklistedMods() {
           ModManager_BlacklistedPluginFiles.AddUnique(file);
       }
     }
-    Value pluginDataEntry, dataModObj, pluginNameVal, installedVal;
+    Value pluginDataEntry, dataModObj, pluginNameVal, isInstalledVal;
     unsigned count = ModManager_LibraryPluginArray.GetType() == 9
                          ? Scaleform_GFx_Value_ObjectInterface_GetArraySize(ModManager_LibraryPluginArray.pObjectInterface,
                                          ModManager_LibraryPluginArray.mValue.pData)
@@ -1383,8 +1383,8 @@ void UninstallBlacklistedMods() {
       if (dataModObj.GetType() != 0 &&
           !ModManager_CanInstallPlugin(
               BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString())) &&
-          dataModObj.GetMember("installed", &installedVal) &&
-          installedVal.GetBool()) {
+          dataModObj.GetMember("installed", &isInstalledVal) &&
+          isInstalledVal.GetBool()) {
         ModManager_UninstallMod_NoUpdate(dataModObj);
         Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj.pObjectInterface,
                       ModManager_ManagerObj.mValue.pData, 0, "onDataObjectChange",
@@ -1591,8 +1591,8 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
 
     const char* apFileName = strrchr(apFilePath, '/') + 1;
     const char* ext = strrchr(apFilePath, '.');
-    Value newTextObj;
     Value newTitleObj;
+    Value newTextObj;
     DLCNameArray unreleasedDLCNames;
     unreleasedDLCNames.Add("DLCNukaWorld.esm");
     unreleasedDLCNames.Add("DLCworkshop02.esm");
@@ -1603,15 +1603,15 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
         unreleasedDLCNames.Find(BSFixedString(apFileName)) == 0xffffffff;
     if (isPlugin) {
         TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(apFileName);
-        Scaleform_GFx_Movie_CreateObject(ModManager_LibraryPluginArray.GetMovie(), &newTextObj, 0, 0, 0);
-        CreateManagedString(*ModManager_LibraryPluginArray.GetMovie(), &newTitleObj, apFileName);
-        newTextObj.SetMember("text", newTitleObj);
-        newTextObj.SetMember("filename", newTitleObj);
-        newTextObj.SetMember("fileSizeDisplay", Value(static_cast<double>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(apFileName))));
+        Scaleform_GFx_Movie_CreateObject(ModManager_LibraryPluginArray.GetMovie(), &newTitleObj, 0, 0, 0);
+        CreateManagedString(*ModManager_LibraryPluginArray.GetMovie(), &newTextObj, apFileName);
+        newTitleObj.SetMember("text", newTextObj);
+        newTitleObj.SetMember("filename", newTextObj);
+        newTitleObj.SetMember("fileSizeDisplay", Value(static_cast<double>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(apFileName))));
         if (ModManager_IsPluginBlacklisted(apFileName))
-            newTextObj.SetMember("blacklisted", Value(true));
+            newTitleObj.SetMember("blacklisted", Value(true));
         if (ModManager_CanInstallPlugin(file)) {
-            newTextObj.SetMember("checked", Value(file->GetChecked()));
+            newTitleObj.SetMember("checked", Value(file->GetChecked()));
             uint32_t index = 0;
             bool found = false;
             TESDataHandler::FileNode* node = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileList;
@@ -1623,12 +1623,12 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
                     ++index;
                 node = node->next;
             }
-            newTextObj.SetMember("sortIndex", Value(index));
+            newTitleObj.SetMember("sortIndex", Value(index));
         } else {
-            newTextObj.SetMember("disabled", Value(true));
-            newTextObj.SetMember("checked", Value(false));
+            newTitleObj.SetMember("disabled", Value(true));
+            newTitleObj.SetMember("checked", Value(false));
         }
-        ModManager_LibraryPluginArray.PushBack(newTextObj);
+        ModManager_LibraryPluginArray.PushBack(newTitleObj);
     }
     return 1;
 }
@@ -1797,24 +1797,24 @@ struct ManifestScan {
 
 // For a "<dir>/<mod>-<suffix>.manifest" file, finds the mod's plugin array in the menu data and adds the
 // manifest's plugin files to it.
-uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, const char* path)
+uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, const char* apFilePath)
 {
-    Scaleform::GFx::Value pluginArray;
-    const char* fileName = strrchr(path, '/') + 1;
-    const char* dash = strrchr(path, '-');
-    const char* extension = strrchr(path, '.');
+    Scaleform::GFx::Value modDataObj;
+    const char* fileName = strrchr(apFilePath, '/') + 1;
+    const char* dash = strrchr(apFilePath, '-');
+    const char* extension = strrchr(apFilePath, '.');
     memset(scan->modName, 0, 260);
     if (dash && extension && !_stricmp(extension, ".manifest")) {
         size_t length = dash - fileName;
         strncpy_s(scan->modName, length + 1, fileName, length);
-        if (ModManager_ModsDataMap.GetMember(scan->modName, &pluginArray) ||
-            ModManager_BlacklistedMods.GetMember(scan->modName, &pluginArray)) {
-            BSSystemFileStorage storage(path, BSSystemFile::kAccessRead, BSSystemFile::kOpenDefault);
-            if (storage.IsGood()) {
-                BSScrapArray<BSFixedString> plugins;
-                ModManagerPluginUtility::GetPluginFilesFromManifest(storage, plugins);
-                for (BSFixedString& plugin : plugins) {
-                    ModManager::AddModDataToPluginArray(plugin.QString(), pluginArray);
+        if (ModManager_ModsDataMap.GetMember(scan->modName, &modDataObj) ||
+            ModManager_BlacklistedMods.GetMember(scan->modName, &modDataObj)) {
+            BSSystemFileStorage manifestFile(apFilePath, BSSystemFile::kAccessRead, BSSystemFile::kOpenDefault);
+            if (manifestFile.IsGood()) {
+                BSScrapArray<BSFixedString> pluginFiles;
+                ModManagerPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
+                for (BSFixedString& plugin : pluginFiles) {
+                    ModManager::AddModDataToPluginArray(plugin.QString(), modDataObj);
                 }
             }
         }

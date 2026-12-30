@@ -85,9 +85,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HavokStream_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HavokStream_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -109,8 +109,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool HavokStream_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool HavokStream_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -322,71 +322,71 @@ static inline void DecRef(NiObject* object)
         object->Release();
 }
 
-bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* destination, int layout)
+bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath, const char* apOutputFilenameAndPath, int aOutputLayout)
 {
-    Stream streamA;
-    NiStream_ctor(&streamA);
+    Stream inStream;
+    NiStream_ctor(&inStream);
     void* vtable = &BSStream_vftable;
-    streamA.table = 0;
-    streamA.root = 0;
+    inStream.table = 0;
+    inStream.root = 0;
     bool result = false;
-    streamA.vptr = vtable;
-    streamA.root = 0;
+    inStream.vptr = vtable;
+    inStream.root = 0;
 
-    if (destination != 0) {
-        if (BSStream_Load_char(&streamA, source)) {
-            NiObject* object = *streamA.firstObject;
+    if (apOutputFilenameAndPath != 0) {
+        if (BSStream_Load_char(&inStream, apInputFilenameAndPath)) {
+            NiObject* object = *inStream.firstObject;
             if (object != 0) {
                 _InterlockedIncrement(&object->m_uiRefCount);
 
-                Stream streamB;
-                NiStream_ctor(&streamB);
+                Stream outStream;
+                NiStream_ctor(&outStream);
                 vtable = &BSStream_vftable;
-                streamB.root = 0;
-                streamB.table = 0;
-                streamB.vptr = vtable;
-                imp_strncpy_s(streamB.name, 64, streamA.name, 63);
-                imp_strncpy_s(streamB.name2, 64, streamA.name2, 63);
-                NiStream_InsertObject(&streamB, object);
+                outStream.root = 0;
+                outStream.table = 0;
+                outStream.vptr = vtable;
+                imp_strncpy_s(outStream.name, 64, inStream.name, 63);
+                imp_strncpy_s(outStream.name2, 64, inStream.name2, 63);
+                NiStream_InsertObject(&outStream, object);
                 int previousLayout = bhkStream_GetSaveTargetLayout();
-                bhkStream_SetSaveTargetLayout(layout);
-                result = BSStream_Save_char(&streamB, destination);
+                bhkStream_SetSaveTargetLayout(aOutputLayout);
+                result = BSStream_Save_char(&outStream, apOutputFilenameAndPath);
                 bhkStream_SetSaveTargetLayout(previousLayout);
 
-                uint8_t* tableB = streamB.table;
+                uint8_t* tableB = outStream.table;
                 vtable = &BSStream_vftable;
-                streamB.vptr = vtable;
+                outStream.vptr = vtable;
                 if (tableB != 0) {
                     BSTScatterTableBase_dtor_NiObjectNET(tableB + 8);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableB, 0);
                 }
-                NiObject* rootB = streamB.root;
-                streamB.table = 0;
+                NiObject* rootB = outStream.root;
+                outStream.table = 0;
                 if (rootB != 0)
                     DecRef(rootB);
-                NiStream_dtor(&streamB);
+                NiStream_dtor(&outStream);
 
                 DecRef(object);
             }
         }
     }
 
-    uint8_t* tableA = streamA.table;
-    NiObject* rootA = streamA.root;
-    streamA.vptr = vtable;
+    uint8_t* tableA = inStream.table;
+    NiObject* rootA = inStream.root;
+    inStream.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableA, 0);
     }
-    rootA = streamA.root;
-    streamA.table = 0;
+    rootA = inStream.root;
+    inStream.table = 0;
     if (rootA != 0)
         DecRef(rootA);
-    NiStream_dtor(&streamA);
+    NiStream_dtor(&inStream);
     return result;
 }
 }   // namespace ns_HavokStream_ConvertFileForTargetPlatform
@@ -462,13 +462,13 @@ struct ObjectHolder
     VirtualObject* object;
 };
 
-int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int index, int value)
+int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int aiOffset, int aeWhence)
 {
     VirtualObject* object = holder->object;
     *result = 1;
     if (object != NULL)
     {
-        object->unknown038(index, value);
+        object->unknown038(aiOffset, aeWhence);
         *result = 0;
     }
     return result;
@@ -570,7 +570,7 @@ extern void* HavokFileStreambufWriter_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSFile_ctor_char(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
-HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter* apThis, unsigned __int64 auiArg1)
+HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter* apThis, unsigned __int64 apName)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->bOwned = 1;
@@ -582,7 +582,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
 	if (r1)
 	{
-	unsigned __int64 r2 = BSFile_ctor_char(r1, auiArg1, 1, 0x2800, 0);
+	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, 1, 0x2800, 0);
 	apThis->pFile = r2;
 	return apThis;
 	}
@@ -679,13 +679,13 @@ struct ObjectHolder
     VirtualObject* object;
 };
 
-int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int index, int value)
+int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int aiOffset, int aeWhence)
 {
     VirtualObject* object = holder->object;
     *result = 1;
     if (object != NULL)
     {
-        object->unknown038(index, value);
+        object->unknown038(aiOffset, aeWhence);
         *result = 0;
     }
     return result;
@@ -775,10 +775,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool HavokStream_lambda_f5dbc928_operator_call(const uint32_t& key, void* const& item)
+bool HavokStream_lambda_f5dbc928_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -790,9 +790,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HavokStream_lambda_197e5960_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HavokStream_lambda_197e5960_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -803,9 +803,9 @@ namespace ns_HavokStream_lambda_f8f481d6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool HavokStream_lambda_f8f481d6_operator_call(void*, void* entry)
+bool HavokStream_lambda_f8f481d6_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HavokStream_lambda_f8f481d6_operator_call
@@ -817,9 +817,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool HavokStream_lambda_f8f481d6_helper_func_cdecl(void* const& item)
+bool HavokStream_lambda_f8f481d6_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HavokStream_lambda_f8f481d6_helper_func_cdecl
@@ -840,8 +840,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool HavokStream_lambda_39b16c98_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool HavokStream_lambda_39b16c98_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -859,10 +859,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HavokStream_lambda_39b16c98_helper_func_cdecl(ManagedObject* const& object)
+bool HavokStream_lambda_39b16c98_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -877,12 +877,12 @@ namespace ns_HavokStream_lambda_dff7922e_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -918,9 +918,9 @@ struct Functor
     }
 };
 
-uint32_t HavokStream_lambda_59c4bc86_operator_call(Functor* self, Form** form)
+uint32_t HavokStream_lambda_59c4bc86_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_HavokStream_lambda_59c4bc86_operator_call
 
@@ -940,10 +940,10 @@ struct TESDataHandler {
 
 int HavokSystem_ApplyEditorDataFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(context, item) == 0) {
+        if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -1142,13 +1142,13 @@ struct ThreadContext
     VirtualObject* unknown058;
 };
 
-void RagdollFurnitureModifier_operator_delete(void* object)
+void RagdollFurnitureModifier_operator_delete(void* p)
 {
-    if (object == NULL)
+    if (p == NULL)
         return;
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     VirtualObject* virtualObject = context->unknown058;
-    virtualObject->unknown010(object, 0x10);
+    virtualObject->unknown010(p, 0x10);
 }
 }   // namespace ns_RagdollFurnitureModifier_operator_delete
 
@@ -1193,13 +1193,13 @@ struct MemoryRouter
     MemoryAllocator* heap;
 };
 
-void hkError_operator_delete(AllocatedBlock* block, size_t fallbackSize)
+void hkError_operator_delete(AllocatedBlock* p, size_t nbytes)
 {
-    const uint16_t size = block->allocationSize;
+    const uint16_t size = p->allocationSize;
     if (size != 0xffffu)
-        fallbackSize = size;
+        nbytes = size;
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->BlockFree(block, static_cast<int32_t>(fallbackSize));
+    return router->heap->BlockFree(p, static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_hkError_operator_delete
 
@@ -1227,10 +1227,10 @@ public:
     void hkFileSystem_operator_delete(uint64_t a2);
 };
 
-void Cls::hkFileSystem_operator_delete(uint64_t a2)
+void Cls::hkFileSystem_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -1264,10 +1264,10 @@ public:
     void hkStreamReader_operator_delete(uint64_t a2);
 };
 
-void Cls::hkStreamReader_operator_delete(uint64_t a2)
+void Cls::hkStreamReader_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -1301,10 +1301,10 @@ public:
     void hkStreamWriter_operator_delete(uint64_t a2);
 };
 
-void Cls::hkStreamWriter_operator_delete(uint64_t a2)
+void Cls::hkStreamWriter_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -1877,9 +1877,9 @@ protected:
 
 void HavokError::KillArray(hkArray<hkFileLine, hkContainerHeapAllocator>& arArray) {
     for (int32_t i = 0; i < arArray.getSize(); ++i) {
-        hkFileLine item = arArray[i];
+        hkFileLine ap = arArray[i];
         hkMemoryRouter* pRouter = reinterpret_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        hkMemoryRouter::easyFree(*pRouter->m_heap, item.pFile);
+        hkMemoryRouter::easyFree(*pRouter->m_heap, ap.pFile);
     }
 }
 }   // namespace ns_HavokError_KillArray
@@ -1972,25 +1972,25 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635380
-void HavokError::assertMessage(const char* what, int id, const char* description, const char* file, int line)
+void HavokError::assertMessage(const char* apWhat, int aiID, const char* apDescription, const char* apFile, int aiLine)
 {
-    char message[1024] = "";
-    if (what) {
-        strcpy_s(message, sizeof(message), what);
+    char pmsg[1024] = "";
+    if (apWhat) {
+        strcpy_s(pmsg, sizeof(pmsg), apWhat);
     }
-    char idText[1024] = "";
-    FormatTextBuffer(idText, sizeof(idText), " ID: 0x%X Message: ", id);
-    strcat_s(message, sizeof(message), idText);
-    if (description) {
-        strcat_s(message, sizeof(message), description);
+    char temp[1024] = "";
+    FormatTextBuffer(temp, sizeof(temp), " ID: 0x%X Message: ", aiID);
+    strcat_s(pmsg, sizeof(pmsg), temp);
+    if (apDescription) {
+        strcat_s(pmsg, sizeof(pmsg), apDescription);
     }
 
     const char* fileName = 0;
-    if (file) {
-        const char* separator = strrchr(file, '\\');
+    if (apFile) {
+        const char* separator = strrchr(apFile, '\\');
         fileName = (separator && separator[1] != '\0') ? separator + 1 : 0;
     }
-    BSCoreMessage::Assert(fileName ? fileName : file, line, message);
+    BSCoreMessage::Assert(fileName ? fileName : apFile, aiLine, pmsg);
 }
 }   // namespace ns_HavokError_assertMessage
 
@@ -2281,9 +2281,9 @@ int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->value; }
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault {
 void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned int auiArg2)
+void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
 {
-	hkMapBase_getWithDefault_uint64(auiArg0, (int)((unsigned int)auiArg1), (int)((unsigned int)auiArg2));
+	hkMapBase_getWithDefault_uint64(auiArg0, (int)((unsigned int)key), (int)((unsigned int)def));
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
@@ -2314,9 +2314,9 @@ void HavokError_hkGetFileBaseName(uint64_t self, uint64_t apPath)
 namespace ns_HavokError_isEnabled {
 uint64_t hkMapBase_getWithDefault_uint64(uint64_t, int64_t, uint32_t);
 
-uint64_t HavokError_isEnabled(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t HavokError_isEnabled(uint64_t arg1, uint64_t arg2, uint64_t id)
 {
-    const uint64_t callResult1 = hkMapBase_getWithDefault_uint64((arg1 + 0x20), static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))), 0);
+    const uint64_t callResult1 = hkMapBase_getWithDefault_uint64((arg1 + 0x20), static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(id))), 0);
     *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<uint32_t>(callResult1) == 0);
     return arg2;
 }
@@ -2410,7 +2410,7 @@ void hknpModifier::manifoldDestroyedCallback(hknpSimulationThreadContext const& 
                                            hknpModifierSharedData const& sharedData,
                                            hknpCdBody const& cdBodyA,
                                            hknpCdBody const& cdBodyB,
-                                           hknpManifold* __restrict manifold)
+                                           hknpManifold* __restrict cache)
 {
 }
 }   // namespace ns_hknpModifier_manifoldDestroyedCallback
@@ -2620,8 +2620,8 @@ public:
 
 // src: PC_PDB_2019 0x140635b10
 void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& tl,
-                                             hknpSolverInfo const& solverInfo,
-                                             hknpCdBodyBase const& cdBodyA,
+                                             hknpSolverInfo const& input,
+                                             hknpCdBodyBase const& solverResults,
                                              hknpCdBodyBase const& cdBodyB,
                                              hknpManifoldCollisionCache* cache,
                                              hknpStreamContactJacobian* jac)
@@ -2666,9 +2666,9 @@ public:
 
 // src: PC_PDB_2019 0x140635b30
 void hknpModifier::postContactSolve(hknpSimulationThreadContext const& tl,
-                                    ContactSolverCallbackInput const& input,
-                                    hkVector4f const& contactImpulses,
-                                    float frictionFactor)
+                                    ContactSolverCallbackInput const& solverInfo,
+                                    hkVector4f const& cdBodyA,
+                                    float cdBodyB)
 {
 }
 }   // namespace ns_hknpModifier_postContactJacobianReused
@@ -2711,7 +2711,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635b50
-void HavokError::programFlowMessage(char const* apWhat, int, char const* apDescription, char const* apFile, int aiLine) {}
+void HavokError::programFlowMessage(char const* tl, int, char const* contactImpulses, char const* frictionFactor, int aiLine) {}
 }   // namespace ns_hknpModifier_postContactSolve
 
 // @f4 0x140635b60
@@ -2750,13 +2750,13 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(void* source, Array* array, int entrySize);
 
-void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* array, const hkFileLine* source)
+void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* array, const hkFileLine* e)
 {
     if (array->count == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkFileLine));
     hkFileLine* entry = array->entries + array->count;
     if (entry)
-        *entry = *source;
+        *entry = *e;
     ++array->count;
 }
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack
@@ -2765,9 +2765,9 @@ void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* arra
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove {
 void hkMapBase_remove_uint64_hkMapOperations(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int auiArg2)
+unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int key)
 {
-	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)((unsigned int)auiArg2));
+	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)((unsigned int)key));
 	return auiArg1;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove
@@ -2798,12 +2798,12 @@ public:
 
 // src: PC_PDB_2019 0x140635c50
 template <>
-void hkSingleton<hkError>::replaceInstance(hkError* p)
+void hkSingleton<hkError>::replaceInstance(hkError* t)
 {
     if (hkSingleton_hkError_s_instance) {
         hkSingleton_hkError_s_instance->removeReference();
     }
-    hkSingleton_hkError_s_instance = p;
+    hkSingleton_hkError_s_instance = t;
 }
 }   // namespace ns_hkSingleton_hkError_replaceInstance
 
@@ -2878,15 +2878,15 @@ extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 void hkMapBase_insert_uint64(void*, void*, unsigned __int64, unsigned int);
 
-void HavokError_setEnabled(HavokError* apThis, int auiArg1, unsigned char auiArg2)
+void HavokError_setEnabled(HavokError* apThis, int id, unsigned char enabled)
 {
 	Local20 kLocal20;
-	if ((unsigned char)auiArg2)
+	if ((unsigned char)enabled)
 	{
-	hkMapBase_remove_uint64_hkMapOperations(&apThis->k20, &kLocal20, (int)((unsigned int)auiArg1));
+	hkMapBase_remove_uint64_hkMapOperations(&apThis->k20, &kLocal20, (int)((unsigned int)id));
 	return;
 	}
-	hkMapBase_insert_uint64(&apThis->k20, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)auiArg1), 1);
+	hkMapBase_insert_uint64(&apThis->k20, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)id), 1);
 }
 }   // namespace ns_HavokError_setEnabled
 
@@ -2901,7 +2901,7 @@ public:
 
 // Nothing to report through the error handler.
 // src: PC_PDB_2019 0x140635d80
-void HavokError::warningMessage(const char* apWhat, int, const char* apDescription,
+void HavokError::warningMessage(const char* msg, int, const char* apDescription,
                                 const char* apFile, int aiLine)
 {
 }

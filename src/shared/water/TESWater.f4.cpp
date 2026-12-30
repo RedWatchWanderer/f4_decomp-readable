@@ -1111,15 +1111,15 @@ TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, Displac
     : owner(owner), magnitude(magnitude), active(false)
 {
     this->source = source;
-    NiPoint3 position(0.0f, 0.0f, 0.0f);
+    NiPoint3 pos(0.0f, 0.0f, 0.0f);
     if (pPlayer_2)
     {
         NiPoint2 cameraPosition = pPlayer_2->position;
-        position.x = cameraPosition.x;
-        position.y = cameraPosition.y;
-        position.z = this->magnitude;
+        pos.x = cameraPosition.x;
+        pos.y = cameraPosition.y;
+        pos.z = this->magnitude;
     }
-    object = TESWaterSystem_CreateDisplacementGeometry(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, &position);
+    object = TESWaterSystem_CreateDisplacementGeometry(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, &pos);
 }
 }   // namespace ns_TESWaterDisplacement_ctor
 

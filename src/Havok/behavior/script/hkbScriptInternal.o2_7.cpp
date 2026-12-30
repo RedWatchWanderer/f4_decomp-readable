@@ -148,10 +148,10 @@ struct HeapAssertions
 
 void hkbInternal_hks_HeapAssertions_run(HeapAssertions*, void*);
 
-void* hkbInternal_hks_HeapAssertions_ctor(HeapAssertions* apArg1, void* apArg2)
+void* hkbInternal_hks_HeapAssertions_ctor(HeapAssertions* apArg1, void* s)
 {
-    apArg1->state = apArg2;
-    hkbInternal_hks_HeapAssertions_run(apArg1, apArg2);
+    apArg1->state = s;
+    hkbInternal_hks_HeapAssertions_run(apArg1, s);
     return apArg1;
 }
 }   // namespace ns_hkbInternal_hks_HeapAssertions_ctor
@@ -829,12 +829,12 @@ struct HksCharacterBuffer {
 
 void* hkbInternal_hks_getMemoryNoHeader(void* begin, void* end, uint32_t size);
 
-HksCharacterBuffer* hkbInternal_hks_HksCharacterBuffer_ctor(HksCharacterBuffer* self, void* begin, void* end)
+HksCharacterBuffer* hkbInternal_hks_HksCharacterBuffer_ctor(HksCharacterBuffer* self, void* s, void* initSize)
 {
-    self->begin = begin;
+    self->begin = s;
     self->unk18 = 0;
-    self->end = end;
-    self->current = hkbInternal_hks_getMemoryNoHeader(begin, end, 0xd);
+    self->end = initSize;
+    self->current = hkbInternal_hks_getMemoryNoHeader(s, initSize, 0xd);
     return self;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_ctor
@@ -900,7 +900,7 @@ struct HksCharacterBuffer
     int push(char ch);
 };
 
-int HksCharacterBuffer::push(char ch)
+int HksCharacterBuffer::push(char c)
 {
     if (size >= capacity)
     {
@@ -914,7 +914,7 @@ int HksCharacterBuffer::push(char ch)
         data = newData;
         capacity = newCapacity;
     }
-    data[size] = ch;
+    data[size] = c;
     ++size;
     return 1;
 }
@@ -1039,15 +1039,15 @@ struct CompilerReader
 
 void hkbInternal_hks_CompilerReader_advance(CompilerReader*, void*, void*, void*);
 
-void* hkbInternal_hks_CompilerReader_ctor(CompilerReader* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* hkbInternal_hks_CompilerReader_ctor(CompilerReader* apArg1, void* s, void* reader, void* udata)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = apArg4;
+    apArg1->m0 = s;
+    apArg1->m8 = reader;
+    apArg1->m10 = udata;
     apArg1->m28 = 0;
     apArg1->m18 = 0;
     apArg1->m_bufferPos = 0;
-    hkbInternal_hks_CompilerReader_advance(apArg1, apArg2, apArg3, apArg4);
+    hkbInternal_hks_CompilerReader_advance(apArg1, s, reader, udata);
     return apArg1;
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_ctor
@@ -1200,12 +1200,12 @@ struct CompilerReader
 
 void CompilerReader::advance()
 {
-    void* out;
-    void* result = read(context, unk10, &out);
+    void* size;
+    void* result = read(context, unk10, &size);
 
-    if (result != 0 && out != 0)
+    if (result != 0 && size != 0)
     {
-        data = out;
+        data = size;
         uint8_t oldState = state2c;
         cursor = result;
         prevState2d = oldState;

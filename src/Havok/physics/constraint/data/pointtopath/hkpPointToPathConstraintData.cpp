@@ -224,17 +224,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPointToPathConstraintData::setPath(hkpParametricCurve* apArg2)
+void hkpPointToPathConstraintData::setPath(hkpParametricCurve* path)
 {
-    if (apArg2 != 0)
+    if (path != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(path);
     }
     if (m_path != 0)
     {
         HkRemoveReference(m_path);
     }
-    m_path = apArg2;
+    m_path = path;
 }
 }   // namespace ns_hkpPointToPathConstraintData_setPath
 
@@ -299,14 +299,14 @@ struct ConstraintInfo
 };
 
 
-void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* apArg2)
+void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* info)
 {
-    apArg2->m_sizeOfAllAtoms = 0x20;
-    apArg2->m_maxSizeOfSchema = 0;
-    apArg2->m_sizeOfSchemas = 0x190;
-    apArg2->m_numSolverResults = 8;
-    apArg2->m_numSolverElemTemps = 8;
-    apArg2->m_atoms = &apArg1->m20;
+    info->m_sizeOfAllAtoms = 0x20;
+    info->m_maxSizeOfSchema = 0;
+    info->m_sizeOfSchemas = 0x190;
+    info->m_numSolverResults = 8;
+    info->m_numSolverElemTemps = 8;
+    info->m_atoms = &apArg1->m20;
     return &apArg1->m20;
 }
 }   // namespace ns_hkpPointToPathConstraintData_getConstraintInfo
@@ -323,10 +323,10 @@ struct RuntimeInfo
 };
 
 
-void hkpPointToPathConstraintData_getRuntimeInfo(const hkpPointToPathConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpPointToPathConstraintData_getRuntimeInfo(const hkpPointToPathConstraintData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 8;
-    apArg3->m_sizeOfExternalRuntime = 0x44;
+    infoOut->m_numSolverResults = 8;
+    infoOut->m_sizeOfExternalRuntime = 0x44;
 }
 }   // namespace ns_hkpPointToPathConstraintData_getRuntimeInfo
 

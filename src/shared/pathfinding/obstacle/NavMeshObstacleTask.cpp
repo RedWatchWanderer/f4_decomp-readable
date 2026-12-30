@@ -138,7 +138,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140766570
-void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION location, IDebugText* text)
+void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebugText* apText)
 {
     const char* format;
     switch (type) {
@@ -163,7 +163,7 @@ void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION location, I
     default:
         return;
     }
-    text->Printf(location, 1, format, obstacle->id);
+    apText->Printf(aLoc, 1, format, obstacle->id);
 }
 }   // namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText
 
@@ -365,15 +365,15 @@ extern char str_Navmesh_08x[];
 
 void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, IDebugText*);
 
-void ObstacleTaskData::PrintDebugText(int apArg2, IDebugText* apText)
+void ObstacleTaskData::PrintDebugText(int aLoc, IDebugText* apText)
 {
-    apText->PrintLine(apArg2, 1, str_Navmesh_08x, pInfo->NavMeshID);
+    apText->PrintLine(aLoc, 1, str_Navmesh_08x, pInfo->NavMeshID);
     unsigned int i = 0;
     if (i < Operations_iSize)
     {
         do
         {
-            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)Operations_pBuffer + (((unsigned __int64)i * 3) * 8), apArg2, apText);
+            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)Operations_pBuffer + (((unsigned __int64)i * 3) * 8), aLoc, apText);
             i++;
         } while (i < Operations_iSize);
     }
@@ -386,9 +386,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshObstacleTask_lambda_7acd94d2_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool NavMeshObstacleTask_lambda_7acd94d2_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -400,9 +400,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshObstacleTask_lambda_eca1eacd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool NavMeshObstacleTask_lambda_eca1eacd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -415,10 +415,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NavMeshObstacleTask_lambda_3e3cb610_operator_call(void* context, ManagedObject* const& object)
+bool NavMeshObstacleTask_lambda_3e3cb610_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -452,9 +452,9 @@ namespace ns_NavMeshObstacleTask_lambda_fb4f5246_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool NavMeshObstacleTask_lambda_fb4f5246_operator_call(void*, void** handle)
+bool NavMeshObstacleTask_lambda_fb4f5246_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NavMeshObstacleTask_lambda_fb4f5246_operator_call
@@ -466,9 +466,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl(void* const& item)
+bool NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl
@@ -535,15 +535,15 @@ struct SortableArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(SortableArray* array, SortContext* context, uint32_t low, uint32_t high);
 
 // Quicksorts the elements in [low, high]: partitions, then sorts each side.
-void SortableArray::ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(SortContext* context, uint32_t low, uint32_t high)
+void SortableArray::ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(SortContext* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high)
+    if (aiLowIndex < aiHighIndex)
     {
-        uint32_t pivot = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(this, context, low, high);
+        uint32_t pivot = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(this, arFunctor, aiLowIndex, aiHighIndex);
         if (pivot != 0)
-            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(context, low, pivot - 1);
+            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arFunctor, aiLowIndex, pivot - 1);
         if (pivot < size - 1)
-            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(context, pivot + 1, high);
+            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arFunctor, pivot + 1, aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation
@@ -553,17 +553,17 @@ namespace ns_QuickSort_ObstacleTaskNavMeshOperation {
 uint32_t ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_ObstacleTaskNavMeshOperation(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_ObstacleTaskNavMeshOperation(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -818,9 +818,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -937,22 +937,22 @@ public:
     uint32_t Add(const ObstacleTaskNavMeshOperation* src);
 };
 
-uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* src)
+uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, 0x18);
     ObstacleTaskNavMeshOperation* dest = (ObstacleTaskNavMeshOperation*)((uint8_t*)data + (uint64_t)index * 0x18);
     if (dest) {
-        dest->spObstacle = src->spObstacle;
-        RefCounted* p = src->spObstacle;
+        dest->spObstacle = amValue->spObstacle;
+        RefCounted* p = amValue->spObstacle;
         if (p) {
             _InterlockedIncrement((long*)&p->refCount);
         }
         dest->spObstacle = p;
-        dest->eType = src->eType;
-        dest->eResult = src->eResult;
-        dest->spNavMesh = src->spNavMesh;
-        RefCounted* q = src->spNavMesh;
+        dest->eType = amValue->eType;
+        dest->eResult = amValue->eResult;
+        dest->spNavMesh = amValue->spNavMesh;
+        RefCounted* q = amValue->spNavMesh;
         if (q) {
             _InterlockedIncrement((long*)&q->refCount);
         }
@@ -1067,10 +1067,10 @@ struct RefPairArray
     RefPairEntry* entries;
 };
 
-void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(RefPairArray* array, uint32_t startIndex, uint32_t count)
+void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(RefPairArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefPairEntry* entry = &array->entries[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
+    RefPairEntry* entry = &array->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         Object* first = entry->first;
         if (first != 0 && _InterlockedDecrement(&first->refCount) == 0)
@@ -1095,9 +1095,9 @@ struct ObstacleTaskNavMeshOperationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void ObstacleTaskNavMeshOperationArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void ObstacleTaskNavMeshOperationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 24  /* sizeof(ObstacleTaskNavMeshOperation) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(ObstacleTaskNavMeshOperation) */);
 }
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_MoveItems
 
@@ -1168,10 +1168,10 @@ struct Container
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap
 
@@ -1179,10 +1179,10 @@ void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap(Container*
 namespace ns_BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
-void BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap(void* apA, void* apB)
+void BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap(void* apItem1, void* apItem2)
 {
-	char acBuffer[24];
-	BSTArrayInternal_SwapElements(apA, apB, acBuffer, 24);
+	char tempBuffer[24];
+	BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 24);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap
 

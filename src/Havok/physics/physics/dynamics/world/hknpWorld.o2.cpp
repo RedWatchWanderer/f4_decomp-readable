@@ -26,12 +26,12 @@ struct ArrayStorage
     int capacityAndFlags;
 };
 
-void hkArray_pushBack_hkHandle_2(ArrayStorage& array, const Element& item)
+void hkArray_pushBack_hkHandle_2(ArrayStorage& array, const Element& e)
 {
     if (array.size == (array.capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &array, sizeof(Element));
     }
-    std::copy_n(&item, 1, array.data + array.size);
+    std::copy_n(&e, 1, array.data + array.size);
     ++array.size;
 }
 }   // namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant
@@ -130,11 +130,11 @@ namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x20);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x20);
         return res;
     }
     *res = 0;
@@ -147,11 +147,11 @@ namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x20);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x20);
         return res;
     }
     *res = 0;
@@ -221,10 +221,10 @@ public:
     hknpBodyQualityLibrary* m_ptr;
 };
 
-void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* object)
+void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* e)
 {
     hknpBodyQualityLibrary* old = m_ptr;
-    if (old && old != object && old->m_parts.m_flags != 0) {
+    if (old && old != e && old->m_parts.m_flags != 0) {
         long oldValue;
         long newValue;
         do {
@@ -234,7 +234,7 @@ void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCou
         if ((uint16_t)newValue == 0)
             old->DeleteThis();
     }
-    m_ptr = object;
+    m_ptr = e;
 }
 }   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount
 

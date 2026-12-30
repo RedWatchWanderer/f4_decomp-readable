@@ -41,13 +41,13 @@ struct Arg1
 
 void NiPSysVolumeEmitter_CopyMembers();
 
-void NiPSysBoxEmitter::CopyMembers(Arg1* apArg1)
+void NiPSysBoxEmitter::CopyMembers(Arg1* pkDest)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	apArg1->u78 = u78;
-	apArg1->u7c = u7c;
+	pkDest->u78 = u78;
+	pkDest->u7c = u7c;
 	unsigned int u802 = m_fEmitterDepth;
-	apArg1->u80 = u802;
+	pkDest->u80 = u802;
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers
 
@@ -93,12 +93,12 @@ struct NiPSysBoxEmitter
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream);
 
-void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream& stream)
+void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream& kStream)
 {
-	NiPSysVolumeEmitter_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->width, 4);
-	StreamRead(&stream, &self->height, 4);
-	StreamRead(&stream, &self->depth, 4);
+	NiPSysVolumeEmitter_LoadBinary(self, &kStream);
+	StreamRead(&kStream, &self->width, 4);
+	StreamRead(&kStream, &self->height, 4);
+	StreamRead(&kStream, &self->depth, 4);
 }
 }   // namespace ns_NiPSysBoxEmitter_LoadBinary
 

@@ -182,20 +182,20 @@ inline float WrapAngle(float angle) {
 }
 
 // src: reasoned from wrapping each Euler angle delta and storing the interpolation target.
-void SetRotationTarget(RotationState& rotation, const NiPoint3& requested, float duration) {
+void SetRotationTarget(RotationState& rotation, const NiPoint3& arDirectionEuler, float afTime) {
     WriteGuard guard(rotation.lock);
-    if (!(duration >= 0.01f)) {
-        MovementHandlerAgentDirectControl_SetMovementDirection(&rotation, requested);
+    if (!(afTime >= 0.01f)) {
+        MovementHandlerAgentDirectControl_SetMovementDirection(&rotation, arDirectionEuler);
         return;
     }
 
-    NiPoint3 delta = requested - rotation.current;
+    NiPoint3 delta = arDirectionEuler - rotation.current;
     delta.x = WrapAngle(delta.x);
     delta.y = WrapAngle(delta.y);
     delta.z = WrapAngle(delta.z);
     rotation.target = rotation.current;
     rotation.target += delta;
-    rotation.duration = duration;
+    rotation.duration = afTime;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_RampToMovementDirection
 
@@ -231,16 +231,16 @@ struct Target {
     void Fn(float a1, float a2);
 };
 
-void Target::Fn(float a1, float a2) {
+void Target::Fn(float afSpeedMult, float afTime) {
     AutoWriteLock guard(&lock);
-    if (!(a2 >= real_3c23d70a)) {
+    if (!(afTime >= real_3c23d70a)) {
         AutoWriteLock guard2(&lock);
         unk40 = 0.0f;
-        unk2c = a1;
-        unk64 = a1;
+        unk2c = afSpeedMult;
+        unk64 = afSpeedMult;
     } else {
-        unk64 = a1;
-        unk40 = a2;
+        unk64 = afSpeedMult;
+        unk40 = afTime;
     }
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_RampToMovementSpeed

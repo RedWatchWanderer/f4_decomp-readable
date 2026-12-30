@@ -270,11 +270,11 @@ struct hclBonePlanesConstraintSet {
     void hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(hclSimClothInstance* state, hclClothInstance* input, void* context, float strength);
 };
 
-void hclBonePlanesConstraintSet::hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(hclSimClothInstance* state, hclClothInstance* input, void* context, float strength)
+void hclBonePlanesConstraintSet::hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(hclSimClothInstance* simClothInstance, hclClothInstance* clothInstance, void* index, float constraintStiffness)
 {
     int32_t count = m_bonePlanes_m_size;
-    const hclTransformSet* transformSet = input->m_transformSets_m_data[m_transformSetIndex];
-    __m128* positions = state->m_particlePositions_m_data;
+    const hclTransformSet* transformSet = clothInstance->m_transformSets_m_data[m_transformSetIndex];
+    __m128* positions = simClothInstance->m_particlePositions_m_data;
     const BonePlane* constraint = m_bonePlanes_m_data;
     for (int32_t i = 0; i < count; ++i, ++constraint) {
         const __m128 zero = g_vectorfConstants_2_m128_f32_0;
@@ -282,7 +282,7 @@ void hclBonePlanesConstraintSet::hclBonePlanesConstraintSet_applyBonePlanes_hclC
         const __m128 normal = RotateDirection(transformSet->m_transforms_m_data[constraint->m_transformIndex], constraint->plane);
         const __m128 origin = TransformPosition(transformSet->m_transforms_m_data[constraint->m_transformIndex], zero);
         const __m128 distance = _mm_add_ps(Dot3(_mm_sub_ps(position, origin), normal), BroadcastW(constraint->plane));
-        const __m128 scale = _mm_set1_ps(strength * constraint->m_stiffness);
+        const __m128 scale = _mm_set1_ps(constraintStiffness * constraint->m_stiffness);
         const __m128 inside = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(distance), 31));
         position = Select(inside, _mm_add_ps(_mm_mul_ps(_mm_mul_ps(scale, _mm_sub_ps(_mm_setzero_ps(), distance)), normal), position), position);
     }

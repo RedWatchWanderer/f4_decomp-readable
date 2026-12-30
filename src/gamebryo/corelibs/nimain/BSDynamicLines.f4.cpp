@@ -79,11 +79,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x142976810
-NiObject* BSDynamicLines::CreateClone(NiCloningProcess& arCloning)
+NiObject* BSDynamicLines::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x3B);
     BSDynamicLines* pkClone = new BSDynamicLines;
-    CopyMembers(pkClone, arCloning);
+    CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 }   // namespace ns_BSDynamicLines_CreateClone

@@ -94,9 +94,9 @@ struct CombatBehaviorThread
 void CombatBehaviorAdvance_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame(void* unused, CombatBehaviorThread* source, void* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame(void* unused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorAdvance_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorAdvance_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame
 
@@ -179,7 +179,7 @@ struct CombatBehaviorThread {
 };
 
 extern "C" void CombatBehaviorAdvance_SaveGame(unsigned __int64, void*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_SaveGame(int, CombatBehaviorThread* p, void* v) { CombatBehaviorAdvance_SaveGame(p->uiStackPosition + p->Stack_pBuffer, v); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_SaveGame(int, CombatBehaviorThread* apThread, void* apSaveGameBuffer) { CombatBehaviorAdvance_SaveGame(apThread->uiStackPosition + apThread->Stack_pBuffer, apSaveGameBuffer); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_SaveGame
 
 // @f4 0x14087b4e0
@@ -191,7 +191,7 @@ struct CombatBehaviorThread {
 };
 
 extern "C" void CombatBehaviorSequence_SaveGame(unsigned __int64, void*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_SaveGame(int, CombatBehaviorThread* p, void* v) { CombatBehaviorSequence_SaveGame(p->uiStackPosition + p->Stack_pBuffer, v); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_SaveGame(int, CombatBehaviorThread* apThread, void* apSaveGameBuffer) { CombatBehaviorSequence_SaveGame(apThread->uiStackPosition + apThread->Stack_pBuffer, apSaveGameBuffer); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_SaveGame
 
 // @f4 0x14087b500
@@ -209,7 +209,7 @@ struct CombatBehaviorThread {
 };
 
 extern "C" void CombatBehaviorSideswipe_SaveGame(unsigned __int64, void*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_SaveGame(int, CombatBehaviorThread* p, void* v) { CombatBehaviorSideswipe_SaveGame(p->uiStackPosition + p->Stack_pBuffer, v); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_SaveGame(int, CombatBehaviorThread* apThread, void* apSaveGameBuffer) { CombatBehaviorSideswipe_SaveGame(apThread->uiStackPosition + apThread->Stack_pBuffer, apSaveGameBuffer); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_SaveGame
 
 // @f4 0x14087b530
@@ -234,11 +234,11 @@ void CombatObjectT_Save_CombatObject(SaveWriter* writer, void* reference);  // w
 
 // src: reasoned name (one instance of a save template; the first parameter is unused). Writes both references of
 // the marked entry.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_SaveGame(void* owner, CombatBehaviorThread* stack, SaveWriter* writer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_SaveGame(void* owner, CombatBehaviorThread* apThread, SaveWriter* apSaveGameBuffer)
 {
-    MarkedRefEntry* entry = reinterpret_cast<MarkedRefEntry*>(stack->Stack_pBuffer + stack->uiStackPosition);
-    CombatObjectT_Save_CombatObject(writer, entry->first);
-    CombatObjectT_Save_CombatObject(writer, entry->second);
+    MarkedRefEntry* entry = reinterpret_cast<MarkedRefEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->first);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->second);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_SaveGame
 
@@ -251,7 +251,7 @@ struct CombatBehaviorThread {
 };
 
 extern "C" void CombatBehaviorSurround_SaveGame(unsigned __int64, void*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_SaveGame(int, CombatBehaviorThread* p, void* v) { CombatBehaviorSurround_SaveGame(p->uiStackPosition + p->Stack_pBuffer, v); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_SaveGame(int, CombatBehaviorThread* apThread, void* apSaveGameBuffer) { CombatBehaviorSurround_SaveGame(apThread->uiStackPosition + apThread->Stack_pBuffer, apSaveGameBuffer); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_SaveGame
 
 // @f4 0x14087b590
@@ -263,7 +263,7 @@ struct CombatBehaviorThread {
 };
 
 extern "C" void CombatBehaviorWithdraw_SaveGame(unsigned __int64, void*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_SaveGame(int, CombatBehaviorThread* p, void* v) { CombatBehaviorWithdraw_SaveGame(p->uiStackPosition + p->Stack_pBuffer, v); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_SaveGame(int, CombatBehaviorThread* apThread, void* apSaveGameBuffer) { CombatBehaviorWithdraw_SaveGame(apThread->uiStackPosition + apThread->Stack_pBuffer, apSaveGameBuffer); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_SaveGame
 
 // @f4 0x14087b5b0
@@ -295,18 +295,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicyCharge(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyCharge
 
@@ -339,18 +339,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicyWithdraw(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyWithdraw
 
@@ -417,11 +417,11 @@ public:
 };
 
 template <>
-void CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::SaveGame(Stream* stream)
+void CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::SaveGame(Stream* apSaveGameBuffer)
 {
-    CombatPathingRequest::CombatPathingRequest_SaveGame(stream);
-    goalPolicy.Save(stream);
-    searchPolicy.Save(stream);
+    CombatPathingRequest::CombatPathingRequest_SaveGame(apSaveGameBuffer);
+    goalPolicy.Save(apSaveGameBuffer);
+    searchPolicy.Save(apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge
 
@@ -1514,11 +1514,11 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocato
 
 // src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
 // 0x28-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t count)
+void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t aiAllocSize)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x28);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x28);
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize
 
@@ -1529,13 +1529,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatDelegateBase(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1544,7 +1544,7 @@ bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTa
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1552,7 +1552,7 @@ bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTa
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -1569,13 +1569,13 @@ namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1584,7 +1584,7 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(HashTable* tab
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1592,7 +1592,7 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(HashTable* tab
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -1623,12 +1623,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -1638,7 +1638,7 @@ bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocato
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -1647,7 +1647,7 @@ bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocato
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -1742,11 +1742,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_CombatBehaviorChargingMovement_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_CombatBehaviorChargingMovement_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_CombatDelegateBase(map);
     }
@@ -1792,11 +1792,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BSTTuple_uchar(map);
     }
@@ -1818,10 +1818,10 @@ struct CombatBehaviorTreeNode {
 };
 
 // src: reasoned name. Sets the name from text, through a temporary BSFixedString.
-void CombatBehaviorTreeNode::SetName(const char* text)
+void CombatBehaviorTreeNode::SetName(const char* apName)
 {
     BSFixedString temporary;
-    BSFixedString_operator_assign_2(&Name, BSFixedString_ctor_char(&temporary, text));
+    BSFixedString_operator_assign_2(&Name, BSFixedString_ctor_char(&temporary, apName));
     BSFixedString_dtor(&temporary);
 }
 }   // namespace ns_CombatBehaviorTreeNode_SetName
@@ -1843,29 +1843,29 @@ struct CombatProblematicTargets_TargetArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool CombatProblematicTargets_TargetArray::SetSize(uint32_t newSize)
+bool CombatProblematicTargets_TargetArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 8  /* sizeof(CombatProblematicTargets::Target) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(CombatProblematicTargets::Target) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 8  /* sizeof(CombatProblematicTargets::Target) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(CombatProblematicTargets::Target) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_CombatProblematicTargets(size, newSize - size);
+            BSTArray_ConstructDefaultItems_CombatProblematicTargets(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_CombatProblematicTargets(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_ConstructDefaultItems_CombatProblematicTargets(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -1883,10 +1883,10 @@ void CombatPath_SetState(InitWithValueb8* object, void* argument);  // sets up t
 
 // src: reasoned name (one instance of an initializer template). Sets the object up with the argument, then stores
 // the value at +0xb8.
-void CombatSharedPathT_CombatCoveredPath_SetStates(InitWithValueb8* object, void* argument, uint32_t value)
+void CombatSharedPathT_CombatCoveredPath_SetStates(InitWithValueb8* object, void* aeState, uint32_t aeInternalState)
 {
-    CombatPath_SetState(object, argument);
-    object->value = value;
+    CombatPath_SetState(object, aeState);
+    object->value = aeInternalState;
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_SetStates
 
@@ -1902,10 +1902,10 @@ void CombatPath_SetState(InitWithValue80* object, void* argument);  // sets up t
 
 // src: reasoned name (one instance of an initializer template). Sets the object up with the argument, then stores
 // the value at +0x80.
-void CombatSharedPathT_CombatPath_SetStates(InitWithValue80* object, void* argument, uint32_t value)
+void CombatSharedPathT_CombatPath_SetStates(InitWithValue80* object, void* aeState, uint32_t aeInternalState)
 {
-    CombatPath_SetState(object, argument);
-    object->value = value;
+    CombatPath_SetState(object, aeState);
+    object->value = aeInternalState;
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_SetStates
 
@@ -1916,9 +1916,9 @@ namespace ns_CombatBehaviorContextChargingMovement_SetTimeUntilChargeRoarAllowed
 };
 extern const float AITimer_fTimer;
 
-void CombatBehaviorContextChargingMovement::SetTimeUntilChargeRoarAllowed(float value)
+void CombatBehaviorContextChargingMovement::SetTimeUntilChargeRoarAllowed(float afTime)
 {
-    this->value = AITimer_fTimer + value;
+    this->value = AITimer_fTimer + afTime;
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_SetTimeUntilChargeRoarAllowed
 
@@ -2184,15 +2184,15 @@ public:
 
 template <>
 bool CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::SetupSearch(
-    CombatNavmeshSearch* search)
+    CombatNavmeshSearch* apSearch)
 {
-    bool result = CombatPathingRequest::SetupSearch(search);
+    bool result = CombatPathingRequest::SetupSearch(apSearch);
     if (result)
     {
-        CombatPathingGoalPolicyCharge* goalPolicy = search->GetGoalPolicy();
+        CombatPathingGoalPolicyCharge* goalPolicy = apSearch->GetGoalPolicy();
         if (goalPolicy)
             goalPolicy->CombatPathingGoalPolicyCharge_operator_assign(GoalData);
-        CombatPathingSearchPolicyCharge* searchPolicy = search->GetSearchPolicy();
+        CombatPathingSearchPolicyCharge* searchPolicy = apSearch->GetSearchPolicy();
         if (searchPolicy)
             searchPolicy->CombatPathingSearchPolicyCharge_operator_assign(SearchData);
     }
@@ -2761,10 +2761,10 @@ struct SwappedItemArray {
 void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, uint32_t size);  // swaps two blocks of the size
 
 // src: reasoned name (one instance of a swap template). Swaps the items at the two indices through a scratch item.
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Swap(SwappedItemArray* array, uint32_t first, uint32_t second)
+void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Swap(SwappedItemArray* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     SwappedItem28 scratch;
-    BSTArrayInternal_SwapElements(&array->items[first], &array->items[second], &scratch, sizeof(SwappedItem28));
+    BSTArrayInternal_SwapElements(&array->items[aiIndex1], &array->items[aiIndex2], &scratch, sizeof(SwappedItem28));
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Swap
 
@@ -2774,10 +2774,10 @@ void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, u
 
 // src: reasoned name (one instance of a BSTArray template). Swaps two 0x28-byte items, using a temporary on the
 // stack.
-void BSTArrayInternal_SwapItems_CombatNavmeshSearchNode_40_Swap(void* first, void* second)
+void BSTArrayInternal_SwapItems_CombatNavmeshSearchNode_40_Swap(void* apItem1, void* apItem2)
 {
-    char temporary[0x28];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x28);
+    char tempBuffer[0x28];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x28);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_CombatNavmeshSearchNode_40_Swap
 
@@ -3061,9 +3061,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorDynamicSelector(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorDynamicSelector(BehaviorThread* apThread)
 {
-    CombatBehaviorDynamicSelector_ConditionalChildSelector_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorDynamicSelector_ConditionalChildSelector_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorDynamicSelector
 
@@ -3104,9 +3104,9 @@ struct FallbackSelector
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_NextChildSelector(CombatBehaviorThread& buffer);
 };
 
-void FallbackSelector::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_NextChildSelector(CombatBehaviorThread& buffer)
+void FallbackSelector::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_NextChildSelector(CombatBehaviorThread& apThread)
 {
-    SelectorRecord* record = reinterpret_cast<SelectorRecord*>(buffer.Stack_pBuffer + buffer.uiStackPosition);
+    SelectorRecord* record = reinterpret_cast<SelectorRecord*>(apThread.Stack_pBuffer + apThread.uiStackPosition);
     BehaviorSaveRegistry* registry = CombatBehaviorController_pCurrentThread;
     if (registry->mode != 1)
         return CombatBehaviorThread_Ascend(registry);
@@ -3128,9 +3128,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update(void* apUnu
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update {
 void CombatBehaviorAdvance_Update(unsigned char* apData);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update(void* apUnused, unsigned char** appBase)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update(void* apUnused, unsigned char** apThread)
 {
-	CombatBehaviorAdvance_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
+	CombatBehaviorAdvance_Update(*apThread + ((fields::CombatBehaviorThread *)apThread)->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update
 
@@ -3154,9 +3154,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorBackoff_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorBackoff_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Update
 
@@ -3180,9 +3180,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorCircle_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorCircle_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Update
 
@@ -3198,9 +3198,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorFallback_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorFallback_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Update
 
@@ -3216,9 +3216,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorFlipDynamicObject_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorFlipDynamicObject_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_Update
 
@@ -3251,9 +3251,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorIdle_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorIdle_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Update
 
@@ -3269,9 +3269,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorRepeat_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorRepeat_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Update
 
@@ -3287,9 +3287,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorAdvance_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorAdvance_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Update
 
@@ -3305,9 +3305,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSequence_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSequence_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Update
 
@@ -3340,9 +3340,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSideswipe_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSideswipe_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Update
 
@@ -3358,9 +3358,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSprintAway_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSprintAway_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Update
 
@@ -3376,9 +3376,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSurround_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSurround_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Update
 
@@ -3394,9 +3394,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorWithdraw_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorWithdraw_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Update
 
@@ -3522,11 +3522,11 @@ void CombatBehaviorContextChargingMovement_Update(void* argument);  // the call 
 
 // src: reasoned name (one instance of a template; the first parameter is unused). Installs the given state object
 // for this thread, calls 0x1408467a0 with the argument and puts the previous state back.
-void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextChargingMovement(void* owner, ThreadState* state, void* argument)
+void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextChargingMovement(void* owner, ThreadState* apThread, void* apContext)
 {
     ThreadState* saved = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorController_pCurrentThread = state;
-    CombatBehaviorContextChargingMovement_Update(argument);
+    CombatBehaviorController_pCurrentThread = apThread;
+    CombatBehaviorContextChargingMovement_Update(apContext);
     CombatBehaviorController_pCurrentThread = saved;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextChargingMovement
@@ -3794,10 +3794,10 @@ namespace ns_CombatBehaviorChildSelector_ConditionalChildSelector_Validate {
 bool CombatBehaviorNode_Validate(void* apThis);
 bool ConditionalChildSelector_Validate(void* apThis);
 
-bool CombatBehaviorChildSelector_ConditionalChildSelector_Validate(void* apThis)
+bool CombatBehaviorChildSelector_ConditionalChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!ConditionalChildSelector_Validate(apThis))
+	bool bA = CombatBehaviorNode_Validate(apNode);
+	if (!ConditionalChildSelector_Validate(apNode))
 		bA = false;
 	return bA;
 }
@@ -3808,10 +3808,10 @@ namespace ns_CombatBehaviorChildSelector_RandomChanceChildSelector_Validate {
 bool CombatBehaviorNode_Validate(void* apThis);
 bool RandomChanceChildSelector_Validate(void* apThis);
 
-bool CombatBehaviorChildSelector_RandomChanceChildSelector_Validate(void* apThis)
+bool CombatBehaviorChildSelector_RandomChanceChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!RandomChanceChildSelector_Validate(apThis))
+	bool bA = CombatBehaviorNode_Validate(apNode);
+	if (!RandomChanceChildSelector_Validate(apNode))
 		bA = false;
 	return bA;
 }
@@ -3822,10 +3822,10 @@ namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_Validate {
 bool CombatBehaviorNode_Validate(void* apThis);
 bool ConditionalChildSelector_Validate(void* apThis);
 
-bool CombatBehaviorDynamicSelector_ConditionalChildSelector_Validate(void* apThis)
+bool CombatBehaviorDynamicSelector_ConditionalChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!ConditionalChildSelector_Validate(apThis))
+	bool bA = CombatBehaviorNode_Validate(apNode);
+	if (!ConditionalChildSelector_Validate(apNode))
 		bA = false;
 	return bA;
 }
@@ -3840,9 +3840,9 @@ struct StateIsOneFilter {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc(const CombatBehaviorTreeNode* record) const;
 };
 
-bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc(const CombatBehaviorTreeNode* record) const
+bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc(const CombatBehaviorTreeNode* apNode) const
 {
-    return record->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc
 
@@ -3855,9 +3855,9 @@ struct StateIsOneFilter {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1(const CombatBehaviorTreeNode* record) const;
 };
 
-bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1(const CombatBehaviorTreeNode* record) const
+bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1(const CombatBehaviorTreeNode* apNode) const
 {
-    return record->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1
 
@@ -3870,9 +3870,9 @@ struct StateIsOneFilter {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement(const CombatBehaviorTreeNode* record) const;
 };
 
-bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement(const CombatBehaviorTreeNode* record) const
+bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement(const CombatBehaviorTreeNode* apNode) const
 {
-    return record->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement
 
@@ -3885,9 +3885,9 @@ struct StateIsOneFilter {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2(const CombatBehaviorTreeNode* record) const;
 };
 
-bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2(const CombatBehaviorTreeNode* record) const
+bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2(const CombatBehaviorTreeNode* apNode) const
 {
-    return record->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2
 
@@ -3900,9 +3900,9 @@ struct StateIsOneFilter {
     bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextChargingMovement(const CombatBehaviorTreeNode* record) const;
 };
 
-bool StateIsOneFilter::CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextChargingMovement(const CombatBehaviorTreeNode* record) const
+bool StateIsOneFilter::CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextChargingMovement(const CombatBehaviorTreeNode* apNode) const
 {
-    return record->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextChargingMovement
 
@@ -3921,10 +3921,10 @@ struct ObjectFilter
     bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(TestedObject* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(TestedObject* object)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(TestedObject* apNode)
 {
-    bool accepted = CombatBehaviorNode_Validate(object);
-    if (!RandomChanceChildSelector_Validate(object))
+    bool accepted = CombatBehaviorNode_Validate(apNode);
+    if (!RandomChanceChildSelector_Validate(apNode))
         accepted = false;
     return accepted;
 }
@@ -3945,10 +3945,10 @@ struct ObjectFilter
     bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(TestedObject* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(TestedObject* object)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(TestedObject* apNode)
 {
-    bool accepted = CombatBehaviorNode_Validate(object);
-    if (!ConditionalChildSelector_Validate(object))
+    bool accepted = CombatBehaviorNode_Validate(apNode);
+    if (!ConditionalChildSelector_Validate(apNode))
         accepted = false;
     return accepted;
 }
@@ -3958,9 +3958,9 @@ bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynam
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_NextChildSelector {
 extern void CombatBehaviorNode_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_NextChildSelector(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_NextChildSelector(void*, void* apNode)
 {
-    CombatBehaviorNode_Validate(value);
+    CombatBehaviorNode_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_NextChildSelector
 
@@ -3968,9 +3968,9 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_Ne
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Validate
 
@@ -3978,9 +3978,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Validate(void*, vo
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Validate
 
@@ -3988,9 +3988,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Validate(void*, void
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Validate
 
@@ -3998,9 +3998,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Validate(void*, void
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate
 
@@ -4016,9 +4016,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Validate(void*, v
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Validate
 
@@ -4026,9 +4026,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Validate(void*, void*
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Validate
 
@@ -4036,9 +4036,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Validate(void*, voi
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFlipDynamicObject {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFlipDynamicObject(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFlipDynamicObject(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFlipDynamicObject
 
@@ -4046,9 +4046,9 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFlipDynamicObject(v
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Validate
 
@@ -4056,9 +4056,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Validate(void*, vo
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Validate
 
@@ -4074,9 +4074,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Validate(void*, void*
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Validate
 
@@ -4084,9 +4084,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Validate(void*, v
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Validate {
 extern void CombatBehaviorNode_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Validate(void*, void* apNode)
 {
-    CombatBehaviorNode_Validate(value);
+    CombatBehaviorNode_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Validate
 
@@ -4094,9 +4094,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Validate(void*, voi
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardFlag {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardFlag(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardFlag(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardFlag
 
@@ -4104,9 +4104,9 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardFlag(v
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Validate
 
@@ -4114,9 +4114,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Validate(void*, vo
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Validate
 
@@ -4124,9 +4124,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Validate(void*, v
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Validate
 
@@ -4134,9 +4134,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Validate(void*, voi
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Validate
 

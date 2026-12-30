@@ -58,11 +58,11 @@ public:
  virtual ~CombatViewControllerGlance();
 };
 // src: PC_PDB_2019 0x1409bc4a0
-CombatViewControllerGlance::CombatViewControllerGlance(CombatController* controller,PRIORITY priority,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ref,float start,float time)
- :CombatViewController(controller,priority),hRef(ref)
+CombatViewControllerGlance::CombatViewControllerGlance(CombatController* apCombatController,PRIORITY aePriority,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ahRef,float afStartTime,float afTime)
+ :CombatViewController(apCombatController,aePriority),hRef(ahRef)
 {
- if(!(time>0)) time=BSRandom::Float(0.25f,0.4f);
- Timer.Start(time,start);
+ if(!(afTime>0)) afTime=BSRandom::Float(0.25f,0.4f);
+ Timer.Start(afTime,afStartTime);
 }
 }   // namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle
 
@@ -452,10 +452,10 @@ public:
 // src: PC_PDB_2019 0x1409bc730
 void CombatViewControllerGlance::UpdateViewLocation()
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
-    if (spRef) {
-        ViewLocation = spRef->GetLookingAtLocation();
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
+    if (spref) {
+        ViewLocation = spref->GetLookingAtLocation();
         Flags.Flags |= 1;
     }
 }

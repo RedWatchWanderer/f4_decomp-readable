@@ -173,9 +173,9 @@ struct BSDFPrePassShader {
 
 void BSShader_EndTechnique(BSDFPrePassShader* shader);
 
-void BSDFPrePassShader::RestoreTechnique(uint32_t technique)
+void BSDFPrePassShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
-    if (technique & 0x1000) {
+    if (auiCurrentPass & 0x1000) {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
         if (state.StateB0() != 0) {
             state.Dirty() |= 4;
@@ -612,10 +612,10 @@ struct BSDFPrePassShader {
 };
 
 // src: RTTI BSDFPrePassShader, material texture bindings in virtual slot 6
-void BSDFPrePassShader::SetupMaterial(const MaterialTextures *material) {
+void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
     if ((flags & (1u << 21)) || (flags & (1u << 22))) {
         {
-            const TextureResource *resource = material->slot9 ? material->slot9->resource : 0;
+            const TextureResource *resource = apMaterial->slot9 ? apMaterial->slot9->resource : 0;
             void *view = resource ? resource->view : 0;
             TexturePipelineState &bindings = CurrentTextureState();
             bindings.vertex.setResource(9, resource, view, bindings.vertexViewsDirty, bindings.vertexSamplersDirty);
@@ -623,7 +623,7 @@ void BSDFPrePassShader::SetupMaterial(const MaterialTextures *material) {
             samplers.vertex.setSampler(9, 3, 1, samplers.vertexSamplersDirty);
         }
         {
-            const TextureResource *resource = material->slot10 ? material->slot10->resource : 0;
+            const TextureResource *resource = apMaterial->slot10 ? apMaterial->slot10->resource : 0;
             void *view = resource ? resource->view : 0;
             TexturePipelineState &bindings = CurrentTextureState();
             bindings.vertex.setResource(10, resource, view, bindings.vertexViewsDirty, bindings.vertexSamplersDirty);
@@ -631,7 +631,7 @@ void BSDFPrePassShader::SetupMaterial(const MaterialTextures *material) {
             samplers.vertex.setSampler(10, 3, 1, samplers.vertexSamplersDirty);
         }
         {
-            const TextureResource *resource = material->slot11 ? material->slot11->resource : 0;
+            const TextureResource *resource = apMaterial->slot11 ? apMaterial->slot11->resource : 0;
             void *view = resource ? resource->view : 0;
             TexturePipelineState &bindings = CurrentTextureState();
             bindings.vertex.setResource(11, resource, view, bindings.vertexViewsDirty, bindings.vertexSamplersDirty);
@@ -639,7 +639,7 @@ void BSDFPrePassShader::SetupMaterial(const MaterialTextures *material) {
             samplers.vertex.setSampler(11, 3, 1, samplers.vertexSamplersDirty);
         }
         {
-            const TextureResource *resource = material->slot7 ? material->slot7->resource : 0;
+            const TextureResource *resource = apMaterial->slot7 ? apMaterial->slot7->resource : 0;
             void *view = resource ? resource->view : 0;
             TexturePipelineState &bindings = CurrentTextureState();
             bindings.pixel.setResource(7, resource, view, bindings.pixelViewsDirty, bindings.pixelSamplersDirty);
@@ -844,9 +844,9 @@ namespace ns_BSDFPrePassShader_SetDefaultZMode {
 // src: reasoned (name unknown)
 extern uint32_t DefaultDepthMode;
 
-void BSDFPrePassShader_SetDefaultZMode(uint32_t a_value)
+void BSDFPrePassShader_SetDefaultZMode(uint32_t aMode)
 {
-    DefaultDepthMode = a_value;
+    DefaultDepthMode = aMode;
 }
 }   // namespace ns_BSDFPrePassShader_SetDefaultZMode
 
@@ -907,9 +907,9 @@ namespace ns_BSDFPrePassShader_lambda_f86af920_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSDFPrePassShader_lambda_f86af920_helper_func_cdecl(void* apArg)
+bool BSDFPrePassShader_lambda_f86af920_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSDFPrePassShader_lambda_f86af920_helper_func_cdecl
@@ -1031,10 +1031,10 @@ public:
 extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 
-void BSGraphics_Renderer_ApplyConstantGroupDS(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSGraphics_Renderer_ApplyConstantGroupDS(void*, unsigned __int64 apConstantGroup, unsigned int aeLevel)
 {
 	BSGraphics_CheckCurrentThread();
-	BSGraphics_pContext->V66((unsigned int)auiArg2, 1, auiArg1);
+	BSGraphics_pContext->V66((unsigned int)aeLevel, 1, apConstantGroup);
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupDS
 
@@ -1114,10 +1114,10 @@ public:
 extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 
-void BSGraphics_Renderer_ApplyConstantGroupHS(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSGraphics_Renderer_ApplyConstantGroupHS(void*, unsigned __int64 apConstantGroup, unsigned int aeLevel)
 {
 	BSGraphics_CheckCurrentThread();
-	BSGraphics_pContext->V62((unsigned int)auiArg2, 1, auiArg1);
+	BSGraphics_pContext->V62((unsigned int)aeLevel, 1, apConstantGroup);
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupHS
 
@@ -1217,16 +1217,16 @@ extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 ConstantGroup* BSGraphics_Context_GetConstantBuffer_DomainShader(unsigned __int64, unsigned __int64, unsigned int);
 
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, unsigned __int64 apShader, unsigned int aeLevel)
 {
-	Localm18 kLocalm18;
+	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* domainShader = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	ConstantGroup* domainShader = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
 	if (domainShader->pBuffer)
 	{
-	BSGraphics_pContext->V66((unsigned int)auiArg2, 1, domainShader);
-	BSGraphics_pContext->V14(domainShader->pBuffer, 0, 4, 0, &kLocalm18);
-	domainShader->pData = kLocalm18.u0;
+	BSGraphics_pContext->V66((unsigned int)aeLevel, 1, domainShader);
+	BSGraphics_pContext->V14(domainShader->pBuffer, 0, 4, 0, &mappedData);
+	domainShader->pData = mappedData.u0;
 	}
 	return domainShader;
 }
@@ -1324,16 +1324,16 @@ extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 ConstantGroup* BSGraphics_Context_GetConstantBuffer_HullShader(unsigned __int64, unsigned __int64, unsigned int);
 
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsigned __int64 apShader, unsigned int aeLevel)
 {
-	Localm18 kLocalm18;
+	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* hullShader = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	ConstantGroup* hullShader = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
 	if (hullShader->pBuffer)
 	{
-	BSGraphics_pContext->V62((unsigned int)auiArg2, 1, hullShader);
-	BSGraphics_pContext->V14(hullShader->pBuffer, 0, 4, 0, &kLocalm18);
-	hullShader->pData = kLocalm18.u0;
+	BSGraphics_pContext->V62((unsigned int)aeLevel, 1, hullShader);
+	BSGraphics_pContext->V14(hullShader->pBuffer, 0, 4, 0, &mappedData);
+	hullShader->pData = mappedData.u0;
 	}
 	return hullShader;
 }

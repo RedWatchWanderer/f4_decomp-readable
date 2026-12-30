@@ -226,16 +226,16 @@ struct _lambda_22f1914c3f3dfb16fe491be57ef60eec_ {
 // ratio; stops taking when a transfer fails or the player cannot carry more.
 // src: PC_PDB_2019 0x141266fb0
 BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerMenu_lambda_22f1914c_operator_call(
-    const InventoryUserUIInterfaceEntry& entry) const
+    const InventoryUserUIInterfaceEntry& arEntry) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle.id);
-    if (item && !menu->IsPlantedExplosiveWeapon(*item, entry.GetFirstStack())) {
-        float weight = GetStackWeight(*item, entry.GetFirstStack());
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.id);
+    if (item && !menu->IsPlantedExplosiveWeapon(*item, arEntry.GetFirstStack())) {
+        float weight = GetStackWeight(*item, arEntry.GetFirstStack());
         weight = weight > 0.0f ? weight : 0.0f;
-        unsigned int value = item->GetInventoryValue(entry.GetFirstStack(), false);
+        unsigned int value = item->GetInventoryValue(arEntry.GetFirstStack(), false);
         if (fPackratRatio.uValue.f == FLT_MAX || !(weight > 0.0f) || float(value) / weight > fPackratRatio.uValue.f) {
-            ContainerMenu::TRANSFER_RESULT transfer = menu->TransferItem(entry, unsigned int(-1), true);
+            ContainerMenu::TRANSFER_RESULT transfer = menu->TransferItem(arEntry, unsigned int(-1), true);
             if (transfer == ContainerMenu::kTransferFailed || transfer == ContainerMenu::kTransferTooHeavy) {
                 result = BSContainer::kStop;
             }

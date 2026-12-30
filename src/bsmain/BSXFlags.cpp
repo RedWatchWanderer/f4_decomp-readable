@@ -173,11 +173,11 @@ extern void* BSXFlags_vftable[];
 void NiExtraData_ctor();
 void NiExtraData_SetName(BSXFlags*, void*);
 
-BSXFlags* BSXFlags_ctor_int(BSXFlags* apThis, int auiArg1)
+BSXFlags* BSXFlags_ctor_int(BSXFlags* apThis, int aValue)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = BSXFlags_vftable;
-	apThis->m_iValue = (unsigned int)auiArg1;
+	apThis->m_iValue = (unsigned int)aValue;
 	NiExtraData_SetName(apThis, BSXFlags_TagS);
 	return apThis;
 }
@@ -234,10 +234,10 @@ struct NiIntegerExtraData
 extern void* NiIntegerExtraData_vftable[];
 void NiExtraData_ctor();
 
-NiIntegerExtraData* NiIntegerExtraData_ctor(NiIntegerExtraData* apThis, int auiArg1)
+NiIntegerExtraData* NiIntegerExtraData_ctor(NiIntegerExtraData* apThis, int iValue)
 {
 	NiExtraData_ctor();
-	apThis->m_iValue = (unsigned int)auiArg1;
+	apThis->m_iValue = (unsigned int)iValue;
 	apThis->pVtable = NiIntegerExtraData_vftable;
 	return apThis;
 }

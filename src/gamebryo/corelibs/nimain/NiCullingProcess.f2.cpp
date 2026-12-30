@@ -118,8 +118,8 @@ public:
     NiFrustumPlanes frustumPlanes;
 };
 
-void NiCullingProcess::DoCulling(NiAVObject* object) {
-    const NiBound& bound = object->GetWorldBound();
+void NiCullingProcess::DoCulling(NiAVObject* apObject) {
+    const NiBound& bound = apObject->GetWorldBound();
     if (bound.radiusBits == 0)
         return;
     uint32_t savedPlanes = frustumPlanes.GetActivePlanes();
@@ -135,11 +135,11 @@ void NiCullingProcess::DoCulling(NiAVObject* object) {
         }
     }
     if (i == 6) {
-        object->OnVisible(*this);
+        apObject->OnVisible(*this);
         if (TracksVisibility())
-            object->GetFlags() |= 0x40000000000ULL;
+            apObject->GetFlags() |= 0x40000000000ULL;
     } else if (TracksVisibility()) {
-        object->GetFlags() &= ~0x40000000000ULL;
+        apObject->GetFlags() &= ~0x40000000000ULL;
     }
     frustumPlanes.SetActivePlanes(savedPlanes);
 }

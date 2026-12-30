@@ -26,11 +26,11 @@ struct Arg1
 
 void NiBlendInterpolator_CopyMembers();
 
-void NiBlendBoolInterpolator::CopyMembers(Arg1* apArg1)
+void NiBlendBoolInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBlendInterpolator_CopyMembers();
 	unsigned char u482 = m_bBoolValue;
-	apArg1->u48 = (unsigned char)u482;
+	pkDest->u48 = (unsigned char)u482;
 }
 }   // namespace ns_NiBlendBoolInterpolator_CopyMembers
 
@@ -64,10 +64,10 @@ struct NiBlendBoolInterpolator {
 void NiBlendInterpolator_LoadBinary(NiBlendBoolInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBlendBoolInterpolator::NiBlendBoolInterpolator_LoadBinary(NiStream& file)
+void NiBlendBoolInterpolator::NiBlendBoolInterpolator_LoadBinary(NiStream& kStream)
 {
-    NiBlendInterpolator_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiBlendInterpolator_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_bBoolValue, 1);
 }
 }   // namespace ns_NiBlendBoolInterpolator_LoadBinary
@@ -121,10 +121,10 @@ struct NiBlendBoolInterpolator {
 void NiBlendInterpolator_SaveBinary(NiBlendBoolInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBlendBoolInterpolator::NiBlendBoolInterpolator_SaveBinary(NiStream& file)
+void NiBlendBoolInterpolator::NiBlendBoolInterpolator_SaveBinary(NiStream& kStream)
 {
-    NiBlendInterpolator_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiBlendInterpolator_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_bBoolValue, 1);
 }
 }   // namespace ns_NiBlendBoolInterpolator_SaveBinary
@@ -181,11 +181,11 @@ public:
     bool value;
 };
 
-bool NiBlendBoolInterpolator::NiBlendBoolInterpolator_IsEqual(NiObject* object)
+bool NiBlendBoolInterpolator::NiBlendBoolInterpolator_IsEqual(NiObject* pkObject)
 {
-    if (!NiBlendInterpolator::NiBlendInterpolator_IsEqual(object))
+    if (!NiBlendInterpolator::NiBlendInterpolator_IsEqual(pkObject))
         return false;
-    NiBlendBoolInterpolator* other = static_cast<NiBlendBoolInterpolator*>(object);
+    NiBlendBoolInterpolator* other = static_cast<NiBlendBoolInterpolator*>(pkObject);
     if (value != other->value)
         return false;
     return true;

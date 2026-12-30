@@ -34,20 +34,20 @@ bool RegSettingCollection::ReadSetting(Setting& setting)
         case 6:  regType = 1; break;
         default: regType = 4; break;
         }
-        uint32_t outType = regType;
+        uint32_t itype = regType;
 
-        char nameBuf[0x40];
-        uint8_t dataBuf[0x104];
+        char ptempKey[0x40];
+        uint8_t pstring[0x104];
         const char* name;
         uint8_t* data;
         if (regType == 1)
         {
-            strcpy_s(nameBuf, 0x40, key);
-            nameBuf[0] = 's';
-            name = nameBuf;
-            dataBuf[0] = 0;
+            strcpy_s(ptempKey, 0x40, key);
+            ptempKey[0] = 's';
+            name = ptempKey;
+            pstring[0] = 0;
             dataSize = 0x104;
-            data = dataBuf;
+            data = pstring;
         }
         else
         {
@@ -55,10 +55,10 @@ bool RegSettingCollection::ReadSetting(Setting& setting)
             data = (uint8_t*)&setting.uValue;
         }
 
-        long err = RegQueryValueExA(this->pHandle, name, 0, &outType, data, &dataSize);
+        long err = RegQueryValueExA(this->pHandle, name, 0, &itype, data, &dataSize);
         ok = (err == 0);
-        if (ok && outType == 1)
-            Setting_operator_assign_char(&setting, (const char*)dataBuf);
+        if (ok && itype == 1)
+            Setting_operator_assign_char(&setting, (const char*)pstring);
     }
 
 done:

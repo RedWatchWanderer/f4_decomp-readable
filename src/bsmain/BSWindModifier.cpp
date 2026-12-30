@@ -53,7 +53,7 @@ public:
 
 // src: RTTI (BSWindModifier vtable, slot 26 = NiObject::CreateClone)
 // Clones the wind modifier: builds a new one and copies the base modifier data and the strength.
-BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& process)
+BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& arCloneData)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
@@ -71,7 +71,7 @@ BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& process)
     {
         clone = 0;
     }
-    CopyMembers(clone, process);
+    CopyMembers(clone, arCloneData);
     return clone;
 }
 }   // namespace ns_BSWindModifier_CreateClone
@@ -96,11 +96,11 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSWindModifier::CopyMembers(Arg1* apArg1)
+void BSWindModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned int u302 = fStrength;
-	apArg1->u30 = u302;
+	apDest->u30 = u302;
 }
 }   // namespace ns_BSWindModifier_CopyMembers
 
@@ -134,10 +134,10 @@ struct BSWindModifier {
 void NiPSysModifier_LoadBinary(BSWindModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSWindModifier::BSWindModifier_LoadBinary(NiStream& file)
+void BSWindModifier::BSWindModifier_LoadBinary(NiStream& arStream)
 {
-    NiPSysModifier_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiPSysModifier_LoadBinary(this, &arStream);
+    NiBinaryStream* s = arStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_LoadBinary
@@ -191,10 +191,10 @@ struct BSWindModifier {
 void NiPSysModifier_SaveBinary(BSWindModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSWindModifier::BSWindModifier_SaveBinary(NiStream& file)
+void BSWindModifier::BSWindModifier_SaveBinary(NiStream& arStream)
 {
-    NiPSysModifier_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiPSysModifier_SaveBinary(this, &arStream);
+    NiBinaryStream* s = arStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_SaveBinary
@@ -283,11 +283,11 @@ extern NiPoint3 BSWindModifier_WindDir;
 extern float NiPoint3_ZERO_z;
 
 // Sets the wind from a speed and a compass angle in radians.
-void BSWindModifier_SetWind(float speed, float angle)
+void BSWindModifier_SetWind(float afSpeed, float afAngle)
 {
-    float strength = speed * 100.0f;
-    float y = sinf_2(angle);
-    float x = cosf_2(angle);
+    float strength = afSpeed * 100.0f;
+    float y = sinf_2(afAngle);
+    float x = cosf_2(afAngle);
     BSWindModifier_WindDir = NiPoint3(x, y, NiPoint3_ZERO_z) * strength;
 }
 }   // namespace ns_BSWindModifier_SetWind
@@ -348,15 +348,15 @@ public:
 
 // src: RTTI (slot 40 of BSWindModifier's vtable) and a reasoned name. Pushes every active particle along the wind by
 // its age times the modifier's strength.
-bool Update(BSWindModifier* modifier, float time, NiPSysData* data)
+bool Update(BSWindModifier* modifier, float afTime, NiPSysData* apData)
 {
-    uint16_t count = data->m_usActive;
+    uint16_t count = apData->m_usActive;
     if (count) {
-        NiParticleInfo* particle = data->m_pkParticleInfo;
+        NiParticleInfo* particle = apData->m_pkParticleInfo;
         uint32_t i = count;
         while (i) {
             --i;
-            float age = time - particle->m_fLastUpdate;
+            float age = afTime - particle->m_fLastUpdate;
             float push = (age >= 0.0f ? age : 0.0f) * modifier->strength;
             float wx = BSWindModifier_WindDir * push;
             float wy = BSWindModifier_WindDir_y * push;

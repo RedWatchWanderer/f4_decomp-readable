@@ -74,8 +74,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x1420f07f0
-BSGFxObject::BSGFxObject(const Scaleform::GFx::Movie& movie, const char* path)
-    : Value(movie, path) {}
+BSGFxObject::BSGFxObject(const Scaleform::GFx::Movie& arParentMovie, const char* apPathToObject)
+    : Value(arParentMovie, apPathToObject) {}
 }   // namespace ns_BSGFxObject_ctor_Movie_char
 
 // @f4 0x1420f08d0
@@ -282,10 +282,10 @@ public:
 };
 
 // Reads a string member of the object.  src: modding community (Buffout 4 PDB)
-const char* BSGFxObject::GetMemberString(const char* name)
+const char* BSGFxObject::GetMemberString(const char* apMemberName)
 {
     Scaleform::GFx::Value value;
-    GetMember(name, &value);
+    GetMember(apMemberName, &value);
     return value.GetString();
 }
 }   // namespace ns_BSGFxObject_GetMemberString
@@ -390,18 +390,18 @@ public:
 };
 
 // Reads a number member of the object as a float.  src: modding community (Buffout 4 PDB)
-float BSGFxObject::GetMemberFloat(const char* name)
+float BSGFxObject::GetMemberFloat(const char* apMemberName)
 {
-    Scaleform::GFx::Value value;
-    GetMember(name, &value);
+    Scaleform::GFx::Value gfxMember;
+    GetMember(apMemberName, &gfxMember);
     float result;
-    uint32_t type = value.Type & VTC_TypeMask;
+    uint32_t type = gfxMember.Type & VTC_TypeMask;
     if (type == VT_Int) {
-        result = static_cast<float>(value.mValue.IValue);
+        result = static_cast<float>(gfxMember.mValue.IValue);
     } else if (type == VT_UInt) {
-        result = static_cast<float>(value.mValue.UIValue);
+        result = static_cast<float>(gfxMember.mValue.UIValue);
     } else {
-        result = static_cast<float>(value.mValue.NValue);
+        result = static_cast<float>(gfxMember.mValue.NValue);
     }
     return result;
 }
@@ -451,9 +451,9 @@ public:
     void BSGFxObject_SetMemberString(const char* name, const char* text);
 };
 
-void BSGFxObject::BSGFxObject_SetMemberString(const char* name, const char* text)
+void BSGFxObject::BSGFxObject_SetMemberString(const char* apMemberName, const char* apValue)
 {
-    SetMember(name, BSGFxObject(text));
+    SetMember(apMemberName, BSGFxObject(apValue));
 }
 }   // namespace ns_BSGFxObject_SetMemberString
 
@@ -557,9 +557,9 @@ public:
 };
 
 // Sets a member of the object.  src: modding community (Buffout 4 PDB)
-void BSGFxObject::SetMemberBool(const char* name, bool value)
+void BSGFxObject::SetMemberBool(const char* apMemberName, bool aValue)
 {
-    SetMember(name, Scaleform::GFx::Value(value));
+    SetMember(apMemberName, Scaleform::GFx::Value(aValue));
 }
 }   // namespace ns_BSGFxObject_SetMemberBool
 
@@ -663,9 +663,9 @@ public:
 };
 
 // Sets a member of the object.  src: modding community (Buffout 4 PDB)
-void BSGFxObject::SetMemberInt(const char* name, int32_t value)
+void BSGFxObject::SetMemberInt(const char* apMemberName, int32_t aValue)
 {
-    SetMember(name, Scaleform::GFx::Value(value));
+    SetMember(apMemberName, Scaleform::GFx::Value(aValue));
 }
 }   // namespace ns_BSGFxObject_SetMemberInt
 
@@ -769,9 +769,9 @@ public:
 };
 
 // Sets a member of the object.  src: modding community (Buffout 4 PDB)
-void BSGFxObject::SetMemberFloat(const char* name, float value)
+void BSGFxObject::SetMemberFloat(const char* apMemberName, float aValue)
 {
-    SetMember(name, Scaleform::GFx::Value(static_cast<double>(value)));
+    SetMember(apMemberName, Scaleform::GFx::Value(static_cast<double>(aValue)));
 }
 }   // namespace ns_BSGFxObject_SetMemberFloat
 
@@ -1014,16 +1014,16 @@ inline Scaleform::GFx::Value& Scaleform::GFx::Value::operator=(const Value& othe
 }
 
 // Walks a dotted member path (for example "a.b.c") starting at root and returns the final member.
-Scaleform::GFx::Value BSGFxObject_AcquireFlashObjectByMemberName(const Scaleform::GFx::Value& root, const char* path)
+Scaleform::GFx::Value BSGFxObject_AcquireFlashObjectByMemberName(const Scaleform::GFx::Value& arFlashObject, const char* apRelativePathToMember)
 {
     Scaleform::GFx::Value result;
-    Scaleform::GFx::Value current(root);
-    char buffer[260];
-    FormatTextBuffer(buffer, 260, "%s.", path);
-    char* context = 0;
-    for (char* token = strtok_s(buffer, ".", &context); token; token = strtok_s(0, ".", &context)) {
-        Scaleform_GFx_Value_ObjectInterface_GetMember(current.objectInterface, current.value.data, token, &result, current.IsDisplayObject());
-        current = result;
+    Scaleform::GFx::Value gfxParent(arFlashObject);
+    char szWritableBuffer[260];
+    FormatTextBuffer(szWritableBuffer, 260, "%s.", apRelativePathToMember);
+    char* pContext = 0;
+    for (char* token = strtok_s(szWritableBuffer, ".", &pContext); token; token = strtok_s(0, ".", &pContext)) {
+        Scaleform_GFx_Value_ObjectInterface_GetMember(gfxParent.objectInterface, gfxParent.value.data, token, &result, gfxParent.IsDisplayObject());
+        gfxParent = result;
     }
     return result;
 }

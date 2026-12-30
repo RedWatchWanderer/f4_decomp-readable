@@ -39,10 +39,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureHeadtrack_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureHeadtrack_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -55,10 +55,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureHeadtrack_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureHeadtrack_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -257,10 +257,10 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_
 
 struct BGSProcedureHeadtrackExecState { char pad[0xc]; uint8_t val; };
 
-void BGSProcedureHeadtrackExecState_LoadGame(BGSProcedureHeadtrackExecState* src, void* arr)
+void BGSProcedureHeadtrackExecState_LoadGame(BGSProcedureHeadtrackExecState* src, void* apLoadGameBuffer)
 {
     AITimeStamp_LoadGame((char*)src + 8);
-    BGSLoadGameBuffer_LoadDataEndian(arr, (char*)src + 0xc, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (char*)src + 0xc, 1, 1);
 }
 }   // namespace ns_BGSProcedureHeadtrackExecState_LoadGame
 
@@ -381,10 +381,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureHeadtrack_lambda_1d99b1bc_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureHeadtrack_lambda_1d99b1bc_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -397,10 +397,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureHeadtrack_lambda_b8d25e57_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureHeadtrack_lambda_b8d25e57_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -411,9 +411,9 @@ namespace ns_BGSProcedureHeadtrack_lambda_7f2560cd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSProcedureHeadtrack_lambda_7f2560cd_operator_call(void*, void* entry)
+bool BGSProcedureHeadtrack_lambda_7f2560cd_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_7f2560cd_operator_call
@@ -424,9 +424,9 @@ namespace ns_BGSProcedureHeadtrack_lambda_7f2560cd_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureHeadtrack_lambda_7f2560cd_helper_func_cdecl(void** handle)
+bool BGSProcedureHeadtrack_lambda_7f2560cd_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_7f2560cd_helper_func_cdecl
@@ -438,10 +438,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureHeadtrack_lambda_de05d200_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureHeadtrack_lambda_de05d200_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -458,10 +458,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureHeadtrack_lambda_de05d200_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureHeadtrack_lambda_de05d200_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -497,10 +497,10 @@ public:
     FormList** list;
 };
 
-uint32_t FormTypeCollector::BGSProcedureHeadtrack_lambda_dc5ef6a7_operator_call(TESForm* const& form)
+uint32_t FormTypeCollector::BGSProcedureHeadtrack_lambda_dc5ef6a7_operator_call(TESForm* const& arEquippedItem)
 {
-    if (form->formType == *wantedType)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*list, form);
+    if (arEquippedItem->formType == *wantedType)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*list, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureHeadtrack_lambda_dc5ef6a7_operator_call
@@ -534,11 +534,11 @@ struct LocalVisitor {
     uint32_t BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call(Form* const* form);
 };
 
-uint32_t LocalVisitor::BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call(Form* const* form)
+uint32_t LocalVisitor::BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call(Form* const* arEquippedItem)
 {
-    if ((*form)->formType == *formType)
+    if ((*arEquippedItem)->formType == *formType)
     {
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**target, form);
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**target, arEquippedItem);
     }
     return 1;
 }
@@ -625,16 +625,16 @@ struct HashTable
     HashNode* endMarker;
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(HashTable* table, HashNode* buckets, uint32_t index, uint64_t* key, uint64_t* valueOut)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(HashTable* table, HashNode* apTable, uint32_t auiHashValue, uint64_t* aKey, uint64_t* aValue)
 {
     HashNode* found = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint64_t slot = (uint64_t)(table->bucketCount - 1) & index;
-        HashNode* node = &buckets[slot];
+        uint64_t slot = (uint64_t)(table->bucketCount - 1) & auiHashValue;
+        HashNode* node = &apTable[slot];
         if (node != NULL && node->next != NULL)
         {
-            uint64_t searchKey = *key;
+            uint64_t searchKey = *aKey;
             do
             {
                 if (node->key == searchKey)
@@ -648,7 +648,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     }
     bool result = (found != NULL);
     if (result)
-        *valueOut = found->value;
+        *aValue = found->value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack
@@ -661,13 +661,13 @@ struct BGSProcessParams { char pad[0x10]; void* f10; };
 struct BGSProcessContext { BGSProcessParams* p; };
 struct Flags_100d0 { uint8_t b0 : 1; uint8_t b1 : 1; uint8_t rest : 6; };
 
-bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* self, BGSProcessContext* arContext, uint32_t count, bool def)
+bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* self, BGSProcessContext* arContext, uint32_t auiParamIndex, bool aDefault)
 {
     void* p10 = arContext->p->f10;
-    void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, count, p10);
+    void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, p10);
     if (r)
         return ((Flags_100d0*)((char*)r + 8))->b1;
-    return def;
+    return aDefault;
 }
 }   // namespace ns_BGSProcedureBase_GetParam_BGSPackageDataBool_bool
 
@@ -684,10 +684,10 @@ inline void* getField10(LocalB* b)
     return b->field10;
 }
 
-float BGSProcedureBase_GetParam_BGSPackageDataFloat_float(BGSProcedureBase* self, LocalB** arContext, int auiParamIndex, float f4)
+float BGSProcedureBase_GetParam_BGSPackageDataFloat_float(BGSProcedureBase* self, LocalB** arContext, int auiParamIndex, float aDefault)
 {
     void* p = BGSProcedureBase_ParameterArray_GetParam_2(&self->field8, auiParamIndex, getField10(*arContext));
-    return p ? ((LocalC*)p)->field10 : f4;
+    return p ? ((LocalC*)p)->field10 : aDefault;
 }
 }   // namespace ns_BGSProcedureBase_GetParam_BGSPackageDataFloat_float
 
@@ -705,20 +705,20 @@ struct Self {
     Item* f1818;
 };
 
-void BSTScatterTableBase_KillTable_IProcedure(Self* self, void (*cb)(Item*, void*), bool clear)
+void BSTScatterTableBase_KillTable_IProcedure(Self* self, void (*aFunctor)(Item*, void*), bool abFreeMemory)
 {
     Item* p = self->f1818;
     if (p) {
         int n = self->f4;
         while (n--) {
             if (p->f10) {
-                cb(p, &p->f8);
+                aFunctor(p, &p->f8);
                 p->f10 = 0;
                 BSFixedString_dtor(p);
             }
             p = (Item*)((char*)p + 0x18);
         }
-        if (clear) {
+        if (abFreeMemory) {
             self->f4 = 0;
             self->f1818 = 0;
         }
@@ -788,19 +788,19 @@ struct ScatterTable10200
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(ScatterEntry10200* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(ScatterEntry10200* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry10200* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry10200* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry10200(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry10200(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry10200* found = Find(entry, a_key);
+			ScatterEntry10200* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry10200* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedure(a_entries);
@@ -809,7 +809,7 @@ bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry10200* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_IProcedure(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IProcedure(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry10200* prev = home;
@@ -818,7 +818,7 @@ bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry10200), entry, sizeof(ScatterEntry10200));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_IProcedure(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IProcedure(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -853,10 +853,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // Inserts key, growing the map until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(LargeHashMap* map, const uint64_t* key, void* value, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(LargeHashMap* map, const uint64_t* aKey, void* aValue, void* arPreviousValue)
 {
-    uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(map, map->entries, hash, key, value, extra))
+    uint32_t hash = HashKey(*aKey);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(map, map->entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_IProcedure(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack
@@ -897,11 +897,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // (constructor): registers the creator under its key with the IProcedure factory manager.
-const void** AutoRegisterFactory_BGSProcedureHeadtrack(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSProcedureHeadtrack(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureHeadtrack;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHeadtrack
@@ -988,10 +988,10 @@ struct Source
 
 void BSFixedString_ctor_2(Object* object, void* context, Source* source);
 
-Object* BSTScatterTableDefaultKVStorage_ctor_IProcedure(Object* object, void* context, Source* source)
+Object* BSTScatterTableDefaultKVStorage_ctor_IProcedure(Object* object, void* aKey, Source* aValue)
 {
-    BSFixedString_ctor_2(object, context, source);
-    object->unknown008 = source->unknown000;
+    BSFixedString_ctor_2(object, aKey, aValue);
+    object->unknown008 = aValue->unknown000;
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedure
@@ -1007,11 +1007,11 @@ struct Object
 
 void BSFixedString_ctor_2(Object* object, uint64_t source);
 
-Object* BSTScatterTableEntry_ctor_IProcedure(Object* object, uint64_t value, uint64_t source, uint64_t* result)
+Object* BSTScatterTableEntry_ctor_IProcedure(Object* object, uint64_t apNext, uint64_t aKey, uint64_t* aValue)
 {
-    BSFixedString_ctor_2(object, source);
-    object->unknown008 = *result;
-    object->unknown010 = value;
+    BSFixedString_ctor_2(object, aKey);
+    object->unknown008 = *aValue;
+    object->unknown010 = apNext;
     return object;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IProcedure
@@ -2008,7 +2008,7 @@ struct Outer {
 
 void BGSObjectInstance_ctor(EquippedItem*, EquippedItem*) throw();
 
-uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, EquippedItem* src)
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, EquippedItem* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
     uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 0x28);
@@ -2016,12 +2016,12 @@ uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, EquippedIt
     if (idx != 0xffffffff) {
         EquippedItem* dst = self->data + idx;
         if (dst) {
-            BGSObjectInstance_ctor(dst, src);
-            dst->pEquipSlot = src->pEquipSlot;
-            dst->EquipIndex = src->EquipIndex;
-            void* p = src->spData;
+            BGSObjectInstance_ctor(dst, aValue);
+            dst->pEquipSlot = aValue->pEquipSlot;
+            dst->EquipIndex = aValue->EquipIndex;
+            void* p = aValue->spData;
             dst->spData = p;
-            p = src->spData;
+            p = aValue->spData;
             if (p)
                 _InterlockedIncrement((long*)((char*)p + 8));
             dst->spData = p;
@@ -2056,7 +2056,7 @@ struct Outer {
 
 void BGSObjectInstance_ctor(EquippedWeapon*, EquippedWeapon*) throw();
 
-uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, EquippedWeapon* src)
+uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, EquippedWeapon* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
     uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 0x28);
@@ -2064,12 +2064,12 @@ uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, Equipped
     if (idx != 0xffffffff) {
         EquippedWeapon* dst = self->data + idx;
         if (dst) {
-            BGSObjectInstance_ctor(dst, src);
-            dst->pEquipSlot = src->pEquipSlot;
-            dst->EquipIndex = src->EquipIndex;
-            void* p = src->spData;
+            BGSObjectInstance_ctor(dst, aValue);
+            dst->pEquipSlot = aValue->pEquipSlot;
+            dst->EquipIndex = aValue->EquipIndex;
+            void* p = aValue->spData;
             dst->spData = p;
-            p = src->spData;
+            p = aValue->spData;
             if (p)
                 _InterlockedIncrement((long*)((char*)p + 8));
             dst->spData = p;
@@ -2206,10 +2206,10 @@ struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureBase_ParameterArray_ParameterArray::Clear(bool freeMemory)
+void BGSProcedureBase_ParameterArray_ParameterArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2235,14 +2235,14 @@ struct TargetObject
 
 void BSFixedString_ctor_2(TargetObject* object, void* context);
 
-void BSTScatterTableKernel_ConstructEntry_IProcedure(TargetObject* object, void* value, void* context, void** source)
+void BSTScatterTableKernel_ConstructEntry_IProcedure(TargetObject* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (object == NULL)
+    if (apEntry == NULL)
         return;
-    BSFixedString_ctor_2(object, context);
-    void* stored = *source;
-    object->unknown010 = value;
-    object->unknown008 = stored;
+    BSFixedString_ctor_2(apEntry, aKey);
+    void* stored = *aValue;
+    apEntry->unknown010 = apNext;
+    apEntry->unknown008 = stored;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedure
 
@@ -2263,10 +2263,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 FactoryCreator* BSTFactoryManager_GetFactory_IProcedure(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_IProcedure(BSTSingletonImplicit_QInstance_IProcedure(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IProcedure(BSTSingletonImplicit_QInstance_IProcedure(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -2400,9 +2400,9 @@ struct BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure> {
 };
 
 // src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>::Destroy(IProcedure* object)
+void BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>::Destroy(IProcedure* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Destroy
 
@@ -2417,17 +2417,17 @@ void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_LipSynchAnim(void* unused, void* object)
+void BSResource_REntryCache_Destroy_LipSynchAnim(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor(object);
+    BSResource_EntryBase_dtor(apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_LipSynchAnim
 
@@ -2473,15 +2473,15 @@ struct HashTable {
 };
 
 // Walks the bucket chain selected by the hash and returns the entry whose key matches.
-HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(HashTable* table, HashEntry* buckets, uint32_t hash, uint64_t* key)
+HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, uint64_t* aKey)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & aHashValue];
         if (entry != 0 && entry->next != 0) {
             HashEntry* node = entry;
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -2518,10 +2518,10 @@ struct InlineHashTable
     bool BSTScatterTableBase_GetAtImpl_IProcedure(const uint64_t& key, EntryValue*& output) const;
 };
 
-bool InlineHashTable::BSTScatterTableBase_GetAtImpl_IProcedure(const uint64_t& key, EntryValue*& output) const
+bool InlineHashTable::BSTScatterTableBase_GetAtImpl_IProcedure(const uint64_t& aKey, EntryValue*& aValue) const
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
     Bucket* storage = buckets;
     Bucket* result = 0;
     if (storage)
@@ -2532,7 +2532,7 @@ bool InlineHashTable::BSTScatterTableBase_GetAtImpl_IProcedure(const uint64_t& k
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -2543,7 +2543,7 @@ bool InlineHashTable::BSTScatterTableBase_GetAtImpl_IProcedure(const uint64_t& k
     }
     const bool found = result != 0;
     if (found)
-        output = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IProcedure
@@ -2710,10 +2710,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -2816,15 +2816,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_IProcedure(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_IProcedure(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -2842,8 +2842,8 @@ struct Record24 {
 
 extern Record24 kProcedureHeadtrackParamTypes_0_bRequired[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHeadtrackParamTypes(uint32_t unused, uint32_t index) {
-    return kProcedureHeadtrackParamTypes_0_bRequired[index].first;
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHeadtrackParamTypes(uint32_t unused, uint32_t iparamIndex) {
+    return kProcedureHeadtrackParamTypes_0_bRequired[iparamIndex].first;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHeadtrackParamTypes
 
@@ -2948,9 +2948,9 @@ struct Entry {
     char data[24];
 };
 
-Entry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(Header* header, Entry* base, uint32_t mask) {
-    uint32_t index = (header->count - 1) & mask;
-    return &base[index];
+Entry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(Header* header, Entry* apTable, uint32_t auiHashValue) {
+    uint32_t index = (header->count - 1) & auiHashValue;
+    return &apTable[index];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack
 
@@ -2965,9 +2965,9 @@ struct Entry {
     char data[24];
 };
 
-Entry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Header* header, Entry* base, uint32_t mask) {
-    uint32_t index = (header->count - 1) & mask;
-    return &base[index];
+Entry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Header* header, Entry* apTable, uint32_t auiHashValue) {
+    uint32_t index = (header->count - 1) & auiHashValue;
+    return &apTable[index];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2
 
@@ -2982,9 +2982,9 @@ struct HashTable {
 };
 
 // Maps a hash value to its bucket index (capacity is a power of two).
-uint32_t HashTable::BSTScatterTableKernel_HashToIndex_IProcedure(uint32_t hash)
+uint32_t HashTable::BSTScatterTableKernel_HashToIndex_IProcedure(uint32_t auiHashValue)
 {
-    return (capacity - 1) & hash;
+    return (capacity - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_IProcedure
 
@@ -3061,14 +3061,14 @@ public:
     uint32_t count;
 };
 
-void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* items)
+void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* apTable)
 {
-    if (!items)
+    if (!apTable)
         return;
     int n = count;
     if (!n)
         return;
-    Link* p = (Link*)((uint8_t*)items + 16);
+    Link* p = (Link*)((uint8_t*)apTable + 16);
     while (n--)
     {
         p->ptr = nullptr;
@@ -3125,9 +3125,9 @@ struct LinkQueue {
     LinkNode** tail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_LipSynchAnim(LinkQueue* queue, LinkNode* node)
+void BSResource_EntryQueue_Push_LipSynchAnim(LinkQueue* queue, LinkNode* apEntry)
 {
-    if (!node) return;
+    if (!apEntry) return;
 
     unsigned long count = 0;
     while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
@@ -3140,8 +3140,8 @@ void BSResource_EntryQueue_Push_LipSynchAnim(LinkQueue* queue, LinkNode* node)
     }
 
     _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
+    *queue->tail = apEntry;
+    queue->tail = &apEntry->next;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -3201,9 +3201,9 @@ public:
     void* BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes(uint32_t index);
 };
 
-void* TableAccess::BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes(uint32_t index)
+void* TableAccess::BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes(uint32_t iparamIndex)
 {
-    return kProcedureHeadtrackParamTypes_2[(uint64_t)index * 3];
+    return kProcedureHeadtrackParamTypes_2[(uint64_t)iparamIndex * 3];
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes
 
@@ -3217,9 +3217,9 @@ public:
     void* BGSProcedureTyped_QExpectedParamType_kProcedureHeadtrackParamTypes(uint32_t index);
 };
 
-void* TableAccess::BGSProcedureTyped_QExpectedParamType_kProcedureHeadtrackParamTypes(uint32_t index)
+void* TableAccess::BGSProcedureTyped_QExpectedParamType_kProcedureHeadtrackParamTypes(uint32_t iparamIndex)
 {
-    return kProcedureHeadtrackParamTypes_0_pTypeCheck[(uint64_t)index * 3];
+    return kProcedureHeadtrackParamTypes_0_pTypeCheck[(uint64_t)iparamIndex * 3];
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureHeadtrackParamTypes
 
@@ -3244,10 +3244,10 @@ public:
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackParamTypes(uint32_t index);
 };
 
-void Dispatcher::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackParamTypes(uint32_t index)
+void Dispatcher::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackParamTypes(uint32_t iparamIndex)
 {
-    Entry* e = kProcedureHeadtrackParamTypes_0_pTypeCheck[(uint64_t)index * 3];
-    e->vtable->call(e, index);
+    Entry* e = kProcedureHeadtrackParamTypes_0_pTypeCheck[(uint64_t)iparamIndex * 3];
+    e->vtable->call(e, iparamIndex);
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackParamTypes
 
@@ -3552,9 +3552,9 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSScrapArrayAllocator
 namespace ns_BSTFactoryManager_RegisterFactory_IProcedure {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(uint64_t* next, uint64_t value, uint64_t* count);
 
-bool BSTFactoryManager_RegisterFactory_IProcedure(uint64_t* object, uint64_t source, uint64_t count)
+bool BSTFactoryManager_RegisterFactory_IProcedure(uint64_t* object, uint64_t arName, uint64_t apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(object + 1, source, &count);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(object + 1, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IProcedure
@@ -3725,7 +3725,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or defers it to a release queue if locked.
 // src: PC_PDB_2019 0x1400124f0
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -3774,7 +3774,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_LipSynchAnim(&aQueues[(auiSlot - 1) & 0x1], apEntry);
+        BSResource_EntryQueue_Push_LipSynchAnim(&aQueues[(auiStep - 1) & 0x1], apEntry);
     }
 }
 
@@ -3835,12 +3835,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_IProcedure(BSTScatterT
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -3849,7 +3849,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedS
             BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -3858,7 +3858,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedS
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -3883,13 +3883,13 @@ public:
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
-void Table::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void** const* key, void* value)
+void Table::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void** const* aKey, void* aValue)
 {
-    bool existed;
+    bool functor;
     uint32_t hashValue;
-    BSCRC32_GenerateCRC_uint64(&hashValue, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hashValue, *aKey, 0);
     uint32_t hash = hashValue;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(buckets, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(buckets, hash, aKey, aValue, &functor))
         BSTScatterTableBase_Rehash_IProcedure();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2
@@ -3914,11 +3914,11 @@ struct ThreeInts {
     int fourth;
 };
 
-void BSTScatterTableKernel_SetTableCounters_IProcedure(ThreeInts* ptr, int value)
+void BSTScatterTableKernel_SetTableCounters_IProcedure(ThreeInts* ptr, int auiSize)
 {
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
+    ptr->second = auiSize;
+    ptr->third = auiSize;
+    ptr->fourth = auiSize;
 }
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_IProcedure
 
@@ -3938,9 +3938,9 @@ void BSTScatterTableEntry_SetValue_IProcedure(uint64_t* object, const uint64_t* 
 
 // @f4 0x140012960
 namespace ns_DirectX_XMVectorSubtract {
-__m128 DirectX_XMVectorSubtract(const __m128* left, const __m128* right)
+__m128 DirectX_XMVectorSubtract(const __m128* V1, const __m128* V2)
 {
-    return _mm_sub_ps(*left, *right);
+    return _mm_sub_ps(*V1, *V2);
 }
 }   // namespace ns_DirectX_XMVectorSubtract
 

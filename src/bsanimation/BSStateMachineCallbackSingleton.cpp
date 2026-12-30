@@ -97,13 +97,13 @@ struct hkbStateMachine
     uint8_t unknown030;
 };
 
-void BSStateMachineCallbackSingleton_OnActivateImpl(BSStateMachineCallbackSingleton* destination, void* source, hkbStateMachine* object)
+void BSStateMachineCallbackSingleton_OnActivateImpl(BSStateMachineCallbackSingleton* destination, void* arContextC, hkbStateMachine* arStateMachineC)
 {
-    if ((object->unknown030 & 4) > 0)
+    if ((arStateMachineC->unknown030 & 4) > 0)
     {
-        void* found = BShkbAnimationGraphHelpers_GetGraphFromContext(source);
+        void* found = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
         if (found)
-            BShkbAnimationGraph_PushSpeedContour(found, source, object);
+            BShkbAnimationGraph_PushSpeedContour(found, arContextC, arStateMachineC);
     }
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl
@@ -132,13 +132,13 @@ StateHandler* BShkbAnimationGraphHelpers_GetGraphFromContext(StateMachine* machi
 void BShkbAnimationGraph_PopSpeedContour(StateHandler* handler, StateMachine* machine, hkbStateMachine* event);
 
 // Forwards events flagged with bit 2 to the machine's handler, if it has one.
-void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* machine, hkbStateMachine* event)
+void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* arContextC, hkbStateMachine* arStateMachineC)
 {
-    if ((event->flags & 4) > 0)
+    if ((arStateMachineC->flags & 4) > 0)
     {
-        StateHandler* handler = BShkbAnimationGraphHelpers_GetGraphFromContext(machine);
+        StateHandler* handler = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
         if (handler)
-            BShkbAnimationGraph_PopSpeedContour(handler, machine, event);
+            BShkbAnimationGraph_PopSpeedContour(handler, arContextC, arStateMachineC);
     }
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_OnDeactivateImpl
@@ -154,9 +154,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSStateMachineCallbackSingleton_lambda_872be271_operator_call(HandleOwner* owner, void** handle)
+bool BSStateMachineCallbackSingleton_lambda_872be271_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -172,10 +172,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call(void* context, ManagedObject* const& object)
+bool BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -192,10 +192,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl(ManagedObject* const& object)
+bool BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

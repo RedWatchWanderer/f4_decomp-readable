@@ -441,10 +441,10 @@ hkResult Reader::readClass() {
         if (*Reader_getBoolAttribute(this, &isArr, "array", 0)) {
             t = tm->makeArray(t);
         }
-        int count = 0;
-        getIntAttribute("count", count);
-        if (count > 0) {
-            t = tm->makeTuple(t, count);
+        int tupleCount = 0;
+        getIntAttribute("count", tupleCount);
+        if (tupleCount > 0) {
+            t = tm->makeTuple(t, tupleCount);
         }
         CinfoMember& m = cinfo.m_members.expandOne();
         m.m_name = mname;

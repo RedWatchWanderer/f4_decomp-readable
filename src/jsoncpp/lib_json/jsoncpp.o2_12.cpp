@@ -87,11 +87,11 @@ extern "C" Result* std_Tree_Insert_nohint_Tset_traits_basic_string(void* self, v
                                  void* argument, char value);
 
 // Looks a result up and copies it to the output.
-extern "C" Out* std_Tree_insert_Tset_traits_basic_string(void* self, Out* out, void* argument)
+extern "C" Out* std_Tree_insert_Tset_traits_basic_string(void* self, Out* out, void* _Val)
 {
     char value = Nil_obj;
     unsigned char buffer[16];
-    Result* result = std_Tree_Insert_nohint_Tset_traits_basic_string(self, buffer, 0, argument, value);
+    Result* result = std_Tree_Insert_nohint_Tset_traits_basic_string(self, buffer, 0, _Val, value);
     void* first = result->first;
     out->byte8 = result->byte8;
     out->first = first;

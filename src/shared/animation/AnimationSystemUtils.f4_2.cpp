@@ -124,10 +124,10 @@ bool IsAnimationSubGraphLoaded(const BSTSmartPointer<BSAnimationGraphManager, BS
 {
     bool bLoaded = arSubGraphHandleA.empty();
     if (!bLoaded && arspGraphManager) {
-        LocalSubBehaviorLoadedQueryFunctor query(arSubGraphHandleA, arePriorityC);
-        VisithkbGraphFunctor<LocalSubBehaviorLoadedQueryFunctor> visitor = { &query };
-        arspGraphManager->ForEachAnimationGraph(visitor);
-        bLoaded = query.bResult;
+        LocalSubBehaviorLoadedQueryFunctor myloadedQuery(arSubGraphHandleA, arePriorityC);
+        VisithkbGraphFunctor<LocalSubBehaviorLoadedQueryFunctor> myhkbVisitor = { &myloadedQuery };
+        arspGraphManager->ForEachAnimationGraph(myhkbVisitor);
+        bLoaded = myloadedQuery.bResult;
     }
     return bLoaded;
 }

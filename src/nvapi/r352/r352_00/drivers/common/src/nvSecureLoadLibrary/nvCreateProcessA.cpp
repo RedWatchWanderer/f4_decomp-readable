@@ -20,31 +20,31 @@ wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 extern "C" int __cdecl nvCreateProcessA(const char* lpApplicationName, char* lpCommandLine,
     SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const char* lpCurrentDirectory,
-    STARTUPINFOA* lpStartupInfo, int dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
+    STARTUPINFOA* lpStartupInfo, int checkForNvidiaSignature, PROCESS_INFORMATION* lpProcessInformation)
 {
-    wchar_t* pszWideApplicationName = 0;
-    wchar_t* pszWideCommandLine = 0;
+    wchar_t* unicodeApplicationName = 0;
+    wchar_t* unicodeCommandLine = 0;
 
     SetLastError(0);
 
     if (lpApplicationName)
     {
-        pszWideApplicationName = CreateUnicodeStringFromAscii(lpApplicationName);
+        unicodeApplicationName = CreateUnicodeStringFromAscii(lpApplicationName);
     }
     if (lpCommandLine)
     {
-        pszWideCommandLine = CreateUnicodeStringFromAscii(lpCommandLine);
+        unicodeCommandLine = CreateUnicodeStringFromAscii(lpCommandLine);
     }
 
-    if (!ValidateCreateProcessParameters(pszWideApplicationName, pszWideCommandLine, dwSecureFlags))
+    if (!ValidateCreateProcessParameters(unicodeApplicationName, unicodeCommandLine, checkForNvidiaSignature))
     {
-        LocalFree(pszWideApplicationName);
-        LocalFree(pszWideCommandLine);
+        LocalFree(unicodeApplicationName);
+        LocalFree(unicodeCommandLine);
         return 0;
     }
 
-    LocalFree(pszWideApplicationName);
-    LocalFree(pszWideCommandLine);
+    LocalFree(unicodeApplicationName);
+    LocalFree(unicodeCommandLine);
 
     return CreateProcessA(lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles,
                           dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation);

@@ -200,26 +200,26 @@ void NiLookAtController::Update(NiUpdateData&)
     NiPoint3 forward = m_pkLookAt->m_kWorld.m_Translate;
     NiAVObject* const target = static_cast<NiAVObject*>(m_pkTarget);
 
-    NiMatrix3 parentRotation;
+    NiMatrix3 kParentWorldRot;
     NiPoint3 origin;
     if (const NiNode* parent = target->m_pkParent) {
-        parentRotation = parent->m_kWorld.m_Rotate;
-        const NiPoint3A rotated = {parentRotation * target->m_kLocal.m_Translate};
+        kParentWorldRot = parent->m_kWorld.m_Rotate;
+        const NiPoint3A rotated = {kParentWorldRot * target->m_kLocal.m_Translate};
         const __m128 scaled = _mm_mul_ps(_mm_set1_ps(parent->m_kWorld.m_fScale), rotated.GetPacked());
         const NiPoint3& translate = parent->m_kWorld.m_Translate;
         origin.Set(_mm_cvtss_f32(scaled) + translate.x,
             _mm_cvtss_f32(_mm_shuffle_ps(scaled, scaled, 0x55)) + translate.y,
             _mm_cvtss_f32(_mm_shuffle_ps(scaled, scaled, 0xaa)) + translate.z);
     } else {
-        parentRotation = NiMatrix3_IDENTITY;
+        kParentWorldRot = NiMatrix3_IDENTITY;
         origin = target->m_kLocal.m_Translate;
     }
 
     forward -= origin;
-    NiMatrix3 rotation;
+    NiMatrix3 kRot;
     const float distanceSquared = forward.SqrLength();
     if (!(distanceSquared >= 0.001f)) {
-        rotation.SetIdentity();
+        kRot.SetIdentity();
     } else {
         forward.Unitize(NiSqrt(distanceSquared));
         NiPoint3 up;
@@ -242,25 +242,25 @@ void NiLookAtController::Update(NiUpdateData&)
 
         switch (axis) {
         case X_AXIS:
-            rotation.m_pEntry[0].Set(forward);
-            rotation.m_pEntry[1].Set(up);
-            rotation.m_pEntry[2].Set(-right);
+            kRot.m_pEntry[0].Set(forward);
+            kRot.m_pEntry[1].Set(up);
+            kRot.m_pEntry[2].Set(-right);
             break;
         case Y_AXIS:
-            rotation.m_pEntry[0].Set(right);
-            rotation.m_pEntry[1].Set(forward);
-            rotation.m_pEntry[2].Set(-up);
+            kRot.m_pEntry[0].Set(right);
+            kRot.m_pEntry[1].Set(forward);
+            kRot.m_pEntry[2].Set(-up);
             break;
         case Z_AXIS:
-            rotation.m_pEntry[0].Set(right);
-            rotation.m_pEntry[1].Set(up);
-            rotation.m_pEntry[2].Set(forward);
+            kRot.m_pEntry[0].Set(right);
+            kRot.m_pEntry[1].Set(up);
+            kRot.m_pEntry[2].Set(forward);
             break;
         }
 
-        rotation = parentRotation.TransposeTimes(rotation);
+        kRot = kParentWorldRot.TransposeTimes(kRot);
     }
-    target->m_kLocal.m_Rotate = rotation;
+    target->m_kLocal.m_Rotate = kRot;
 }
 
 // @f4 0x142af19f0

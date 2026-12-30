@@ -22,10 +22,10 @@ namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAcousticSpaceListener_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSAcousticSpaceListener_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAcousticSpaceListener_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSAcousticSpaceListener_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -176,10 +176,10 @@ extern unsigned char bDelayRemovalOperations;
 extern int SpaceDataLock;
 extern long SpaceDataLock_uiLockCount;
 
-void BGSAcousticSpaceListener_EnableDelayedRemoval(bool value)
+void BGSAcousticSpaceListener_EnableDelayedRemoval(bool abValue)
 {
     BSSpinLock_Lock(&SpaceDataLock, 0);
-    bDelayRemovalOperations = value;
+    bDelayRemovalOperations = abValue;
     int count = SpaceDataLock_uiLockCount;
     int remaining = count - 1;
     if (remaining == 0)
@@ -235,12 +235,12 @@ public:
     uint32_t m_idx;
 };
 
-void Host::Handle(const Event* a_event) {
-    uint8_t state = a_event->m_state;
+void Host::Handle(const Event* arEvent) {
+    uint8_t state = arEvent->m_state;
     if (state == 0) {
         uint32_t idx = m_idx;
-        if (a_event->m_bodies[1 - idx].m_id == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
-            TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*m_world, a_event->m_bodies[idx]);
+        if (arEvent->m_bodies[1 - idx].m_id == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
+            TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*m_world, arEvent->m_bodies[idx]);
             if (ref) {
                 SpaceDataLock.Lock();
                 HandleBoundEnter_TESObjectREFR(ref);
@@ -249,8 +249,8 @@ void Host::Handle(const Event* a_event) {
         }
     } else if (state == 1) {
         uint32_t idx = m_idx;
-        if (a_event->m_bodies[1 - idx].m_id == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
-            TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*m_world, a_event->m_bodies[idx]);
+        if (arEvent->m_bodies[1 - idx].m_id == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
+            TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*m_world, arEvent->m_bodies[idx]);
             if (ref) {
                 SpaceDataLock.Lock();
                 HandleBoundExit(ref);
@@ -610,16 +610,16 @@ struct Entry
 };
 
 // lambda in BGSAcousticSpaceListener.cpp (PC_PDB_2019 0x140d12b70: params arData, arRemove)
-int BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call(void* self, Entry* entry, bool* fired)
+int BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call(void* self, Entry* entry, bool* arRemove)
 {
     if (entry->Countdown())
     {
-        *fired = true;
+        *arRemove = true;
         uint32_t handle = entry->handle;
-        SmartPtr sp;
-        sp.ptr = 0;
-        ResolveHandle(&handle, sp);
-        LocalTESObjectREFR* refr = sp.ptr;
+        SmartPtr spref;
+        spref.ptr = 0;
+        ResolveHandle(&handle, spref);
+        LocalTESObjectREFR* refr = spref.ptr;
         if (refr)
         {
             TESAudio_ExitAcousticSpaceBound(refr);
@@ -637,10 +637,10 @@ namespace ns_BGSAcousticSpaceListener_lambda_88574ffe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAcousticSpaceListener_lambda_88574ffe_operator_call(unsigned int* apValue, void** appObject)
+bool BGSAcousticSpaceListener_lambda_88574ffe_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_88574ffe_operator_call
@@ -650,10 +650,10 @@ namespace ns_BGSAcousticSpaceListener_lambda_8b71f82e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAcousticSpaceListener_lambda_8b71f82e_operator_call(unsigned int* apValue, void** appObject)
+bool BGSAcousticSpaceListener_lambda_8b71f82e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_8b71f82e_operator_call
@@ -671,10 +671,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSAcousticSpaceListener_lambda_b8c850b6_operator_call(void* context, Entry** item)
+bool BGSAcousticSpaceListener_lambda_b8c850b6_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -692,10 +692,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -721,9 +721,9 @@ namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl(void* apArg)
+bool BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl
@@ -754,13 +754,13 @@ struct Arr {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_ASpaceRefData(Arr* self, const Handle* handle)
+uint32_t BSTArray_Add_ASpaceRefData(Arr* self, const Handle* aP0)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64> > functor(
         reinterpret_cast<BSTSmallArrayHeapAllocator<64>*>(self));
     uint32_t index = self->base.AddUninitialized(functor, self->capacity, 8);
     if (index != 0xffffffff) {
-        Handle h = *handle;
+        Handle h = *aP0;
         ASpaceRefData* items = self->local ? (ASpaceRefData*)self->buf : (ASpaceRefData*)self->heap;
         ASpaceRefData* e = items + index;
         if (e) {
@@ -852,27 +852,27 @@ struct ExpirationVisitor {
 };
 
 // src: small-array visitor and reference-handle expiration callback
-void BSTArray_ConditionalRemove_ASpaceRefData(HandleList &list, const ExpirationVisitor &visit,
-                   bool unordered) {
+void BSTArray_ConditionalRemove_ASpaceRefData(HandleList &list, const ExpirationVisitor &aFunctor,
+                   bool abRemoveFast) {
   VisitAction action = Continue;
-  HandleIterator it(list, 0u);
-  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+  HandleIterator curr(list, 0u);
+  while (curr != HandleIterator(list, list.count.size) && action == Continue) {
     bool remove;
-    action = visit(*it.entry, remove);
+    action = aFunctor(*curr.entry, remove);
     if (remove) {
-      if (unordered) {
+      if (abRemoveFast) {
         unsigned index = static_cast<unsigned>(
-            it.entry - (list.local ? list.stored : list.heap));
+            curr.entry - (list.local ? list.stored : list.heap));
         unsigned remaining = list.count.size - index - 1;
         unsigned moved = remaining < 1u ? remaining : 1u;
         unsigned source = list.count.size - moved;
         list.count.MoveItems(list.local ? list.stored : list.heap, index,
                              source, moved, sizeof(TimedHandle));
         --list.count.size;
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       } else {
         unsigned index = static_cast<unsigned>(
-            it.entry - (list.local ? list.stored : list.heap));
+            curr.entry - (list.local ? list.stored : list.heap));
         if (list.count.size == 1) {
           if (list.local ? list.stored : list.heap)
             list.count.size = 0;
@@ -882,10 +882,10 @@ void BSTArray_ConditionalRemove_ASpaceRefData(HandleList &list, const Expiration
                                index + 1, remaining, sizeof(TimedHandle));
           --list.count.size;
         }
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       }
     } else {
-      ++it.entry;
+      ++curr.entry;
     }
   }
 }
@@ -1140,10 +1140,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 48
 };
 
-void SmallArray::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -1174,9 +1174,9 @@ struct SmallArray {
 };
 
 // BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex: returns the index of an iterator in the array.  src: reasoned name (placeholder kept)
-ptrdiff_t BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex(SmallArray* self, void** const* iterator)
+ptrdiff_t BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex(SmallArray* self, void** const* aWhere)
 {
-    return *iterator - self->Begin();
+    return *aWhere - self->Begin();
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex
 

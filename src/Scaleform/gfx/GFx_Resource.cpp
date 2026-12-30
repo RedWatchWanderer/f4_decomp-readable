@@ -1065,13 +1065,13 @@ struct Object2
 extern unsigned char Scaleform_GFx_ResourceFileInfo_vftable[];
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_GFx_ResourceFileInfo_ctor(ResourceFileInfo* apArg1, Object2* apArg2)
+void* Scaleform_GFx_ResourceFileInfo_ctor(ResourceFileInfo* apArg1, Object2* src)
 {
     apArg1->RefCount = 1;
     apArg1->m0 = Scaleform_GFx_ResourceFileInfo_vftable;
-    Scaleform_String_ctor_SF_String(&apArg1->m20, &apArg2->m20);
-    apArg1->Format = apArg2->m10;
-    apArg1->pExporterInfo = apArg2->m18;
+    Scaleform_String_ctor_SF_String(&apArg1->m20, &src->m20);
+    apArg1->Format = src->m10;
+    apArg1->pExporterInfo = src->m18;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceFileInfo_ctor
@@ -1130,14 +1130,14 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_ResourceKey_ctor(Object3* apArg1, ResourceKey* apArg2)
+void* Scaleform_GFx_ResourceKey_ctor(Object3* apArg1, ResourceKey* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        apArg2->m0->vf1(apArg2->m8);
+        src->m0->vf1(src->m8);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
+    apArg1->m0 = src->m0;
+    apArg1->m8 = src->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor
@@ -1160,14 +1160,14 @@ struct ResourceKey
 };
 
 
-void* Scaleform_GFx_ResourceKey_ctor_KeyInterface(ResourceKey* apArg1, KeyInterface* apArg2, void* apArg3)
+void* Scaleform_GFx_ResourceKey_ctor_KeyInterface(ResourceKey* apArg1, KeyInterface* pki, void* hk)
 {
-    if (apArg2 != 0)
+    if (pki != 0)
     {
-        apArg2->vf1(apArg3, apArg3);
+        pki->vf1(hk, hk);
     }
-    apArg1->hKeyData = apArg3;
-    apArg1->pKeyInterface = apArg2;
+    apArg1->hKeyData = hk;
+    apArg1->pKeyInterface = pki;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor_KeyInterface
@@ -2257,12 +2257,12 @@ struct Holder {
     RefCounted* ptr;
 };
 
-Holder* Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign(Holder* holder, RefCounted* value)
+Holder* Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign(Holder* holder, RefCounted* src)
 {
     RefCounted* current = holder->ptr;
     if (current)
         current->unk40();
-    holder->ptr = value;
+    holder->ptr = src;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign
@@ -2300,18 +2300,18 @@ struct Object4
 };
 
 
-void* Scaleform_GFx_ResourceKey_operator_assign(Object3* apArg1, Object* apArg2)
+void* Scaleform_GFx_ResourceKey_operator_assign(Object3* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        apArg2->m0->vf1(apArg2->m8);
+        src->m0->vf1(src->m8);
     }
     if (apArg1->m0 != 0)
     {
         apArg1->m0->vf2(apArg1->m8);
     }
-    apArg1->m0 = (Object4*)apArg2->m0;
-    apArg1->m8 = apArg2->m8;
+    apArg1->m0 = (Object4*)src->m0;
+    apArg1->m8 = src->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_operator_assign
@@ -2386,15 +2386,15 @@ struct StackObj20
     void* m8;
 };
 
-bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object4* key)
+bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object4* k)
 {
     if (node->m0 == 0)
     {
         StackObj20 tmp;
         Object3* r = node->m8->vf1(&tmp);
         bool result;
-        if (r->m0 != 0 && key->m0 != 0)
-            result = r->m0->vf5(r->m8, key);
+        if (r->m0 != 0 && k->m0 != 0)
+            result = r->m0->vf5(r->m8, k);
         else
             result = false;
         if (tmp.m0 != 0)
@@ -2404,8 +2404,8 @@ bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object
     else
     {
         Object7* res = node->m8->m28;
-        if (res != 0 && key->m0 != 0)
-            return res->vf5(node->m8->m30, key);
+        if (res != 0 && k->m0 != 0)
+            return res->vf5(node->m8->m30, k);
         return false;
     }
 }
@@ -2969,7 +2969,7 @@ void* Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(WorkItem* 
 void Scaleform_HashSetBase_add_ResourceWeakLib(Table** table, Table** tableAgain, Pending* pending, void* item);
 void Scaleform_RefCountImpl_AddRef(SharedObject* object);
 
-int ResourceWeakLib::BindResourceKey(BindHandle* out, ResourceKey* key)
+int ResourceWeakLib::BindResourceKey(BindHandle* phandle, ResourceKey* k)
 {
     WL _sec = { &section };
     EnterCriticalSection(_sec.p);
@@ -2977,9 +2977,9 @@ int ResourceWeakLib::BindResourceKey(BindHandle* out, ResourceKey* key)
     int status;
     if (*_res != 0)
     {
-        uint64_t hash = (uint64_t)(uintptr_t)key->object;
-        if (hash != 0) hash = ((KeyInterface*)(uintptr_t)hash)->computeHash(key->value);
-        int64_t index = Scaleform_HashSetBase_findIndexCore_ResourceWeakLib(_res, key, hash & (*_res)->mask);
+        uint64_t hash = (uint64_t)(uintptr_t)k->object;
+        if (hash != 0) hash = ((KeyInterface*)(uintptr_t)hash)->computeHash(k->value);
+        int64_t index = Scaleform_HashSetBase_findIndexCore_ResourceWeakLib(_res, k, hash & (*_res)->mask);
         if (index >= 0)
         {
             Entry* entry = &(*_res)->entries[index];
@@ -2993,22 +2993,22 @@ int ResourceWeakLib::BindResourceKey(BindHandle* out, ResourceKey* key)
                     {
                         if (_InterlockedCompareExchange(&object->refCount, refs + 1, refs) == refs)
                         {
-                            out->object = entry->object;
+                            phandle->object = entry->object;
                             status = 1;
-                            out->code = status;
+                            phandle->code = status;
                             goto finish;
                         }
                         refs = object->refCount;
                     }
-                    Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib(_res, key);
+                    Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib(_res, k);
                 }
                 else
                 {
                     SharedObject* object = entry->object;
-                    out->code = 2;
-                    out->object = object;
+                    phandle->code = 2;
+                    phandle->object = object;
                     Scaleform_RefCountImpl_AddRef(object);
-                    status = out->code;
+                    status = phandle->code;
                     goto finish;
                 }
             }
@@ -3018,19 +3018,19 @@ int ResourceWeakLib::BindResourceKey(BindHandle* out, ResourceKey* key)
     void* memory = Scaleform_Memory_pGlobalHeap->allocate(0x98, 0);
     if (memory != 0)
     {
-        SharedObject* created = Scaleform_GFx_ResourceLib_ResourceSlot_ctor(memory, this, key);
+        SharedObject* created = Scaleform_GFx_ResourceLib_ResourceSlot_ctor(memory, this, k);
         if (created != 0)
         {
-            Pending pending;
+            Pending n;
             WorkItem work;
             status = 1;
-            pending.state = status;
-            pending.object = created;
-            void* item = Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(&work, &pending);
-            Scaleform_HashSetBase_add_ResourceWeakLib(_res, _res, &pending, item);
+            n.state = status;
+            n.object = created;
+            void* item = Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(&work, &n);
+            Scaleform_HashSetBase_add_ResourceWeakLib(_res, _res, &n, item);
             status = 3;
-            out->object = created;
-            out->code = status;
+            phandle->object = created;
+            phandle->code = status;
             goto finish;
         }
     }

@@ -173,17 +173,17 @@ public:
 void DisplayObject::scale9GridGet(SPtr<fl_geom::Rectangle>& result)
 {
     if (!pDispObj->GetScale9Grid().IsEmpty()) {
-        const Render::Rect<float> grid = pDispObj->GetScale9Grid();
+        const Render::Rect<float> s9g = pDispObj->GetScale9Grid();
         const float pixelsPerTwip = 0.05f;
-        Value args[4] = {
-            grid.x1 * pixelsPerTwip,
-            grid.y1 * pixelsPerTwip,
-            grid.Width() * pixelsPerTwip,
-            grid.Height() * pixelsPerTwip
+        Value params[4] = {
+            s9g.x1 * pixelsPerTwip,
+            s9g.y1 * pixelsPerTwip,
+            s9g.Width() * pixelsPerTwip,
+            s9g.Height() * pixelsPerTwip
         };
-        Value rectangle;
-        GetVM().GetClassRectangle().Construct(rectangle, 4, args, true);
-        result.SetPtr(static_cast<fl_geom::Rectangle*>(rectangle.GetObject()));
+        Value r;
+        GetVM().GetClassRectangle().Construct(r, 4, params, true);
+        result.SetPtr(static_cast<fl_geom::Rectangle*>(r.GetObject()));
     } else {
         result.Clear();
     }

@@ -45,7 +45,7 @@ struct MagicLight {
 
 extern void MagicLight_Init(MagicLight* self, uint32_t id, void* target);
 
-MagicLight* MagicLight_ctor(MagicLight* self, uint32_t id, TESObjectREFR* source)
+MagicLight* MagicLight_ctor(MagicLight* self, uint32_t aiLightID, TESObjectREFR* apRef)
 {
     HeldObject** slots = &self->first;
     self->field00 = 0;
@@ -58,8 +58,8 @@ MagicLight* MagicLight_ctor(MagicLight* self, uint32_t id, TESObjectREFR* source
     self->flag30 = 0;
     self->field28 = 0;
     typedef void* (*GetTarget)(TESObjectREFR*);
-    if (((GetTarget)source->vtable[0x460 / 8])(source))
-        MagicLight_Init(self, id, ((GetTarget)source->vtable[0x460 / 8])(source));
+    if (((GetTarget)apRef->vtable[0x460 / 8])(apRef))
+        MagicLight_Init(self, aiLightID, ((GetTarget)apRef->vtable[0x460 / 8])(apRef));
     return self;
 }
 }   // namespace ns_MagicLight_ctor_TESObjectREFR
@@ -303,13 +303,13 @@ struct MagicLight {
 };
 
 
-extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREFR* arg)
+extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREFR* apRef)
 {
-    void** vtbl = *reinterpret_cast<void***>(arg);
-    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(arg);
+    void** vtbl = *reinterpret_cast<void***>(apRef);
+    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(apRef);
     if (rax != nullptr) {
-        void** vtbl2 = *reinterpret_cast<void***>(arg);
-        void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(arg);
+        void** vtbl2 = *reinterpret_cast<void***>(apRef);
+        void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(apRef);
         if (self->pLightObject != nullptr) {
             void* rcx = self->pParent;
             if (rcx != rax2) {
@@ -344,17 +344,17 @@ struct MagicLight {
     NiLight* LightData_spLight;
 };
 
-extern "C" void MagicLight_Transfer_NiAVObject(MagicLight* self, RefCounted* ptr)
+extern "C" void MagicLight_Transfer_NiAVObject(MagicLight* self, RefCounted* apObj)
 {
     if (self->pLightObject == nullptr) {
         return;
     }
     RefCounted* old = self->pParent;
-    if (old != ptr) {
-        if (ptr != nullptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    if (old != apObj) {
+        if (apObj != nullptr) {
+            _InterlockedIncrement(&apObj->refCount);
         }
-        self->pParent = ptr;
+        self->pParent = apObj;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(old);
@@ -374,10 +374,10 @@ namespace ns_MagicLight_lambda_a430e8e0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicLight_lambda_a430e8e0_operator_call(unsigned int* apValue, void** appObject)
+bool MagicLight_lambda_a430e8e0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicLight_lambda_a430e8e0_operator_call
@@ -387,10 +387,10 @@ namespace ns_MagicLight_lambda_ff080bf8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicLight_lambda_ff080bf8_operator_call(unsigned int* apValue, void** appObject)
+bool MagicLight_lambda_ff080bf8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicLight_lambda_ff080bf8_operator_call
@@ -425,9 +425,9 @@ extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceCache* cache, ResourceEntry* entry);
 
-bool MagicLight_lambda_edec4906_operator_call(ResourceVisitor* visitor, const ResourceHandle& resource)
+bool MagicLight_lambda_edec4906_operator_call(ResourceVisitor* visitor, const ResourceHandle& aHandle)
 {
-    ResourceEntry* entry = resource.entry;
+    ResourceEntry* entry = aHandle.entry;
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t state = entry->state & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -446,10 +446,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicLight_lambda_edec4906_helper_func_cdecl(ManagedObject* const& object)
+bool MagicLight_lambda_edec4906_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -479,9 +479,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool MagicLight_lambda_0eff11d8_helper_func_cdecl(EventSink* sink)
+bool MagicLight_lambda_0eff11d8_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MagicLight_lambda_0eff11d8_helper_func_cdecl

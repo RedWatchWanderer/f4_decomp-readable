@@ -169,51 +169,51 @@ void BShkbAnimationGraph::AfterWholePhysicsUpdate(void* apWorkingMemory, Deferre
         unsigned short usNumBones = GetNumPoseLocal(*pGeneratorOutput);
         if (pPhysicsWorld)
         {
-            const BShkbAutoScrapTracks kTracks(CharacterInstance, *sphkbBehaviorGraph, apWorkingMemory);
-            hkbGeneratorOutput kOutput;
-            kOutput.m_tracks = kTracks.pTracks;
-            kOutput.m_deleteTracks = false;
-            SetNumData(kOutput, usNumBones, *CharacterInstance.m_setup->m_animationSkeleton);
+            const BShkbAutoScrapTracks tracks(CharacterInstance, *sphkbBehaviorGraph, apWorkingMemory);
+            hkbGeneratorOutput temp;
+            temp.m_tracks = tracks.pTracks;
+            temp.m_deleteTracks = false;
+            SetNumData(temp, usNumBones, *CharacterInstance.m_setup->m_animationSkeleton);
 
             if (pLastGeneratorOutput && IsTrackOn(*pLastGeneratorOutput, TRACK_POSE))
             {
-                usNumBones = BShkbAnimationGraph_BlendPoses(this, fBlendWeight, kOutput, 0xFFFF);
+                usNumBones = BShkbAnimationGraph_BlendPoses(this, fBlendWeight, temp, 0xFFFF);
             }
             else if (usNumBones)
             {
-                hkbGeneratorOutputUtils_copyGeneratorOutput(*pGeneratorOutput, kOutput);
+                hkbGeneratorOutputUtils_copyGeneratorOutput(*pGeneratorOutput, temp);
             }
             else
             {
-                AccessTrackTransform(kOutput, TRACK_WORLD_FROM_MODEL) = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL);
-                kOutput.m_tracks->m_trackHeaders[TRACK_POSE].m_numData = 0;
-                hkbGeneratorOutputUtils_initOffsets(kOutput.m_tracks);
+                AccessTrackTransform(temp, TRACK_WORLD_FROM_MODEL) = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL);
+                temp.m_tracks->m_trackHeaders[TRACK_POSE].m_numData = 0;
+                hkbGeneratorOutputUtils_initOffsets(temp.m_tracks);
             }
 
-            hkbContext kContext;
-            hkbContext_ctor_hkbCharacter(&kContext, &CharacterInstance, pPhysicsWorld->spBehaviorInterface, 0);
-            AccessTrackTransform(kOutput, TRACK_WORLD_FROM_MODEL).m_scale = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL).m_scale;
-            hkbRagdollDriver_postPhysics(CharacterInstance.m_ragdollDriver, kContext, bhkWorld_fPhysicsUpdateRemainderS, kOutput);
-            hkString_memCpy(&AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_POSE), &AccessTrackTransform(kOutput, TRACK_POSE), usNumBones * sizeof(hkQsTransformf));
+            hkbContext context;
+            hkbContext_ctor_hkbCharacter(&context, &CharacterInstance, pPhysicsWorld->spBehaviorInterface, 0);
+            AccessTrackTransform(temp, TRACK_WORLD_FROM_MODEL).m_scale = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL).m_scale;
+            hkbRagdollDriver_postPhysics(CharacterInstance.m_ragdollDriver, context, bhkWorld_fPhysicsUpdateRemainderS, temp);
+            hkString_memCpy(&AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_POSE), &AccessTrackTransform(temp, TRACK_POSE), usNumBones * sizeof(hkQsTransformf));
 
-            hkQsTransformf kWorldFromModel;
-            kWorldFromModel = GetTrackTransform(kOutput, TRACK_WORLD_FROM_MODEL);
-            pWorldFromModel = &kWorldFromModel;
+            hkQsTransformf curTransf;
+            curTransf = GetTrackTransform(temp, TRACK_WORLD_FROM_MODEL);
+            pWorldFromModel = &curTransf;
             if (apDeferredMove)
             {
-                apDeferredMove->kWorldFromModel = kWorldFromModel;
+                apDeferredMove->kWorldFromModel = curTransf;
             }
             else
             {
-                BShkbAnimationGraph_MoveCharacter(this, kWorldFromModel);
+                BShkbAnimationGraph_MoveCharacter(this, curTransf);
                 CharacterInstance.m_ragdollDriver->m_flag1E = false;
             }
-            hkbContext_dtor(&kContext);
+            hkbContext_dtor(&context);
 
-            if (kOutput.m_deleteTracks)
-                hkDeallocate<char>(reinterpret_cast<char*>(kOutput.m_tracks));
-            if (!kTracks.bInWorkingMemory)
-                GetMemoryManager().GetThreadScrapHeap()->Deallocate(kTracks.pTracks);
+            if (temp.m_deleteTracks)
+                hkDeallocate<char>(reinterpret_cast<char*>(temp.m_tracks));
+            if (!tracks.bInWorkingMemory)
+                GetMemoryManager().GetThreadScrapHeap()->Deallocate(tracks.pTracks);
         }
         else
         {

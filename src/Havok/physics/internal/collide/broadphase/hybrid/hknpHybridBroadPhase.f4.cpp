@@ -454,8 +454,8 @@ public:
 // Frees the tree of each layer and the task state.  src: PC_PDB_2019 0x14178a510
 hknpHybridBroadPhase::~hknpHybridBroadPhase()
 {
-    for (int i = 0; i < m_numLayers; i++) {
-        delete m_trees[i];
+    for (int ti = 0; ti < m_numLayers; ti++) {
+        delete m_trees[ti];
     }
     delete m_taskContext;
 }
@@ -613,20 +613,20 @@ public:
     virtual void addBodies(const hknpBodyId* ids, int numBodies, hknpBody* bodies);
 };
 // src: PC_PDB_2019 0x14178a9f0
-void hknpHybridBroadPhase::addBodies(const hknpBodyId* ids, int numBodies, hknpBody* bodies) {
-    hkLocalArray<unsigned char> layerIds(numBodies);
-    layerIds.setSize(numBodies);
-    m_broadPhaseConfig->getLayers(ids, numBodies, bodies, layerIds.begin());
-    if (numBodies == 1) {
+void hknpHybridBroadPhase::addBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies) {
+    hkLocalArray<unsigned char> layerIds(numIds);
+    layerIds.setSize(numIds);
+    m_broadPhaseConfig->getLayers(ids, numIds, bodies, layerIds.begin());
+    if (numIds == 1) {
         unsigned char treeIdx = layerIds[0];
         hknpBody& body = bodies[ids[0].m_value];
         body.m_broadPhaseId = (body.m_broadPhaseId & 0x1fffffff) | (unsigned(treeIdx) << 29);
         hknpHybridBroadPhaseUtils_addBody(m_trees[treeIdx], ids[0], bodies);
         m_isTreeDirty[treeIdx] = true;
     } else {
-        hkLocalArray<hknpBodyId> bodyIds(numBodies);
+        hkLocalArray<hknpBodyId> bodyIds(numIds);
         for (unsigned char layer = 0; layer < m_numLayers; ++layer) {
-            for (int i = 0; i < numBodies; ++i)
+            for (int i = 0; i < numIds; ++i)
                 if (layerIds[i] == layer) bodyIds.pushBackUnchecked(ids[i]);
             if (bodyIds.getSize()) {
                 hknpHybridBroadPhaseUtils_addBodyBatch(m_trees[layer], layer, bodyIds.begin(), bodyIds.getSize(), bodies);
@@ -5776,14 +5776,14 @@ void hknpHybridBroadPhaseUtils::cleanupLeaf(Tree* tree, unsigned int leafIndex)
 
 	// Find the leaf's parent and grandparent on the path.
 	Tree::Node* leafParent = traverseNode;
-	int i = 2;
-	for (; i < 4; i++)
+	int parentOffset = 2;
+	for (; parentOffset < 4; parentOffset++)
 	{
-		if (traversalStack.getSize() < i)
+		if (traversalStack.getSize() < parentOffset)
 		{
 			break;
 		}
-		Tree::Node* candidate = traversalStack[traversalStack.getSize() - i];
+		Tree::Node* candidate = traversalStack[traversalStack.getSize() - parentOffset];
 		if (!candidate->isLeaf() && (tree->getChild(candidate, 0) == traverseNode || tree->getChild(candidate, 1) == traverseNode))
 		{
 			leafParent = candidate;
@@ -5791,13 +5791,13 @@ void hknpHybridBroadPhaseUtils::cleanupLeaf(Tree* tree, unsigned int leafIndex)
 		}
 	}
 	Tree::Node* leafGrandParent = leafParent;
-	for (; i < 6; i++)
+	for (; parentOffset < 6; parentOffset++)
 	{
-		if (traversalStack.getSize() < i)
+		if (traversalStack.getSize() < parentOffset)
 		{
 			break;
 		}
-		Tree::Node* candidate = traversalStack[traversalStack.getSize() - i];
+		Tree::Node* candidate = traversalStack[traversalStack.getSize() - parentOffset];
 		if (!candidate->isLeaf() && (tree->getChild(candidate, 0) == leafParent || tree->getChild(candidate, 1) == leafParent))
 		{
 			leafGrandParent = candidate;
@@ -9493,14 +9493,14 @@ void hknpHybridBroadPhaseInternals::fullRebuild(hknpBody *bodies, unsigned char 
     hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectLeaves(tree->root, tree, &leafIndices);
     hkLocalArray<hknpBodyId> ids(tree->objectsPerLeaf * leafIndices.getSize());
     for (int i = 0; i < leafIndices.getSize(); ++i) {
-        unsigned leaf = tree->nodes[static_cast<int>(leafIndices[i])].leaf;
-        int j = 0;
-        if (tree->leaves[static_cast<int>(leaf)].count <= 0) continue;
+        unsigned iLeaf = tree->nodes[static_cast<int>(leafIndices[i])].leaf;
+        int ib = 0;
+        if (tree->leaves[static_cast<int>(iLeaf)].count <= 0) continue;
         do {
-            const PackedBodyBounds &bounds = tree->leaves[leaf].bounds[j];
-            hknpBodyId id = {(unsigned(bounds.max[3]) << 16) | bounds.min[3]};
-            ids.pushBackUnchecked(id);
-        } while (++j < tree->leaves[leaf].count);
+            const PackedBodyBounds &bounds = tree->leaves[iLeaf].bounds[ib];
+            hknpBodyId bIdx = {(unsigned(bounds.max[3]) << 16) | bounds.min[3]};
+            ids.pushBackUnchecked(bIdx);
+        } while (++ib < tree->leaves[iLeaf].count);
     }
     hknpHybridBroadPhaseUtils_build(tree, bodies, ids.begin(), ids.getSize());
 }

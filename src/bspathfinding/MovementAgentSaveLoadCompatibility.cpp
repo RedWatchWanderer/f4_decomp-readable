@@ -210,11 +210,11 @@ struct AutoRegisterCreator14252fba0 {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& name)
+AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
     return this;
 }
@@ -245,11 +245,11 @@ struct AutoRegisterCreator14252fbf0 {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& name)
+AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
     return this;
 }
@@ -278,11 +278,11 @@ struct AutoRegisterFactory14252fc40 {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory14252fc40* AutoRegisterFactory14252fc40::AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper(const BSFixedString& key)
+AutoRegisterFactory14252fc40* AutoRegisterFactory14252fc40::AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper
@@ -310,11 +310,11 @@ struct AutoRegisterFactory14252fc90 {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory14252fc90* AutoRegisterFactory14252fc90::AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& key)
+AutoRegisterFactory14252fc90* AutoRegisterFactory14252fc90::AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
@@ -342,11 +342,11 @@ struct AutoRegisterFactory14252fce0 {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory14252fce0* AutoRegisterFactory14252fce0::AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& key)
+AutoRegisterFactory14252fce0* AutoRegisterFactory14252fce0::AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper
@@ -363,14 +363,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper
@@ -387,14 +387,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
@@ -411,14 +411,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper

@@ -30,9 +30,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbTimerModifier(Object* apArg1)
+void cleanupLoadedObjecthkbTimerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbTimerModifier
 
@@ -62,8 +62,8 @@ void* getVtablehkbTimerModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbTimerModifier obj(flag);
-	return *(void**)(&obj);
+	hkbTimerModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbTimerModifier
 

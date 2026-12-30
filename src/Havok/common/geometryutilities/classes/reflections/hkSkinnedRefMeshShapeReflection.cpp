@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkSkinnedRefMeshShape(Object* apArg1)
+void cleanupLoadedObjecthkSkinnedRefMeshShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape
 
@@ -44,9 +44,9 @@ void hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(Result* result, int fla
 // Builds the result with no flags and returns its value.
 void* getVtablehkSkinnedRefMeshShape()
 {
-    Result result;
-    hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehkSkinnedRefMeshShape
 

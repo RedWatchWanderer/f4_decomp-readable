@@ -125,19 +125,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x14179ee00
-void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                        const hknpShape& shape, const hknpQueryFilterData& filter,
-                                        const hknpShapeQueryInfo& shapeInfo,
+void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query,
+                                        const hknpShape& targetShape, const hknpQueryFilterData& targetShapeFilterData,
+                                        const hknpShapeQueryInfo& targetShapeInfo,
                                         hknpCollisionQueryCollector* collector) {
-    hkMonitorStream* monitor = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
-    monitor->recordTimer("TtQueryPoint");
-    hknpShapeQueryInfo targetInfo = {shapeInfo.m_body, shapeInfo.m_rootShape, shapeInfo.m_parentShape,
-                                   shapeInfo.m_shapeToWorld, shapeInfo.m_shapeKeyPath, 0, shapeInfo.m_convexRadius,
-                                   shapeInfo.m_flags, shapeInfo.m_shapeTag, shapeInfo.m_scale, shapeInfo.m_offset};
-    targetInfo.m_convexRadius = shape.getConvexRadius();
+    hkMonitorStream* _timerStreamPtr195 = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+    _timerStreamPtr195->recordTimer("TtQueryPoint");
+    hknpShapeQueryInfo targetShapeInfoWithConvexRadius = {targetShapeInfo.m_body, targetShapeInfo.m_rootShape, targetShapeInfo.m_parentShape,
+                                   targetShapeInfo.m_shapeToWorld, targetShapeInfo.m_shapeKeyPath, 0, targetShapeInfo.m_convexRadius,
+                                   targetShapeInfo.m_flags, targetShapeInfo.m_shapeTag, targetShapeInfo.m_scale, targetShapeInfo.m_offset};
+    targetShapeInfoWithConvexRadius.m_convexRadius = targetShape.getConvexRadius();
     collector->limitEarlyOutThreshold(query.m_maxDistance);
-    shape.queryPointImpl(context, query, filter, targetInfo, collector);
-    monitor->recordTimer(str_Et);
+    targetShape.queryPointImpl(queryContext, query, targetShapeFilterData, targetShapeInfoWithConvexRadius, collector);
+    _timerStreamPtr195->recordTimer(str_Et);
 }
 }   // namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData
 

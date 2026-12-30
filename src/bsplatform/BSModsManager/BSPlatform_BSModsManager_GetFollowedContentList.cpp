@@ -91,13 +91,13 @@ public:
 
 // Dispatches GetFollowedContentList synchronously via GetFollowedContentListAsync and flushes the platform request.
 // src: PC_PDB_2019 0x142581050
-BNetResult BSModsManager::GetFollowedContentList(BSTArray<BSUserContent, BSTArrayHeapAllocator>& arOut) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSModsManager::GetFollowedContentList(BSTArray<BSUserContent, BSTArrayHeapAllocator>& arContentList) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arContentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetFollowedContentListAsync(std::bind(&BSModsManager::GetFollowedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        uint64_t reqId = GetFollowedContentListAsync(std::bind(&BSModsManager::GetFollowedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

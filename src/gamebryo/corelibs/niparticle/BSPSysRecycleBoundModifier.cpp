@@ -70,12 +70,12 @@ void NiPSysModifier_LoadBinary();
 void NiPoint3_LoadBinary(void*, unsigned __int64);
 void NiStream_ReadLinkID(unsigned __int64);
 
-void BSPSysRecycleBoundModifier_LoadBinary(BSPSysRecycleBoundModifier* apThis, unsigned __int64 auiArg1)
+void BSPSysRecycleBoundModifier_LoadBinary(BSPSysRecycleBoundModifier* apThis, unsigned __int64 arStream)
 {
 	NiPSysModifier_LoadBinary();
-	NiPoint3_LoadBinary(&apThis->BoundOffset, auiArg1);
-	NiPoint3_LoadBinary(&apThis->BoundExtents, auiArg1);
-	NiStream_ReadLinkID(auiArg1);
+	NiPoint3_LoadBinary(&apThis->BoundOffset, arStream);
+	NiPoint3_LoadBinary(&apThis->BoundExtents, arStream);
+	NiStream_ReadLinkID(arStream);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LoadBinary
 
@@ -114,10 +114,10 @@ public:
 };
 
 // Links the modifier after loading: the base's links, then the target object from the stream.
-void BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier_LinkObject(NiStream& stream)
+void BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier_LinkObject(NiStream& arStream)
 {
-    NiPSysModifier_LinkObject(stream);
-    target = stream.NiStream_GetObjectFromLinkID();
+    NiPSysModifier_LinkObject(arStream);
+    target = arStream.NiStream_GetObjectFromLinkID();
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LinkObject
 
@@ -184,12 +184,12 @@ public:
 void NiPSysModifier_SaveBinary();
 void NiPoint3_SaveBinary(void*, NiStream*);
 
-void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, NiStream& apArg1)
+void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, NiStream& arStream)
 {
 	NiPSysModifier_SaveBinary();
-	NiPoint3_SaveBinary(&apThis->BoundOffset, &apArg1);
-	NiPoint3_SaveBinary(&apThis->BoundExtents, &apArg1);
-	apArg1.SaveLinkID(apThis->spBound);
+	NiPoint3_SaveBinary(&apThis->BoundOffset, &arStream);
+	NiPoint3_SaveBinary(&apThis->BoundExtents, &arStream);
+	arStream.SaveLinkID(apThis->spBound);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
 
@@ -554,15 +554,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c7f450
-void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& process) {
+void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& arCloning) {
     static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier layout");
     static_assert(sizeof(BSTHashMap<NiObject*, NiObject*>) == 0x30, "clone map layout");
-    NiPSysModifier::ProcessClone(process);
+    NiPSysModifier::ProcessClone(arCloning);
 
     NiObject* clone = nullptr;
-    process.m_kCloneMap.GetAt(this, clone);
+    arCloning.m_kCloneMap.GetAt(this, clone);
     NiObject* boundClone = nullptr;
-    process.m_kCloneMap.GetAt(m_spBoundObject, boundClone);
+    arCloning.m_kCloneMap.GetAt(m_spBoundObject, boundClone);
     static_cast<BSPSysRecycleBoundModifier*>(clone)->m_spBoundObject = static_cast<NiAVObject*>(boundClone);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_ProcessClone

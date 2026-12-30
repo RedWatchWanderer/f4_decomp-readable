@@ -62,12 +62,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c93b60
-void BSUtilities::GetRotationZToVector(const NiPoint3A& arVector, NiMatrix3& arRotation) {
-    const NiPoint4 &input = reinterpret_cast<const NiPoint4&>(arVector);
-    NiPoint4 *axes = arRotation.entry;
-    NiPoint4 seed[2];
-    NiPoint4 &normal = seed[0];
-    NiPoint4 &tangent = seed[1];
+void BSUtilities::GetRotationZToVector(const NiPoint3A& apVector, NiMatrix3& arResult) {
+    const NiPoint4 &input = reinterpret_cast<const NiPoint4&>(apVector);
+    NiPoint4 *axes = arResult.entry;
+    NiPoint4 T[2];
+    NiPoint4 &normal = T[0];
+    NiPoint4 &tangent = T[1];
     NiPoint4 unit = input;
     unit.normalize();
     __m128 reversed = _mm_sub_ps(_mm_setzero_ps(), unit.get());

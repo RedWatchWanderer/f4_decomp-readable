@@ -199,11 +199,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -217,11 +217,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 void* BSTGlobalEvent_EventSource_BlurEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BlurEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BlurEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BlurEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BlurEvent = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BlurEvent = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BlurEvent
@@ -254,11 +254,11 @@ struct BSTEventSinkBlurEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBlurEventPtrArray& array, BSTEventSinkBlurEvent*& key, BSTEventSinkBlurEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBlurEventPtrArray& arArray, BSTEventSinkBlurEvent*& arValue, BSTEventSinkBlurEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBlurEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBlurEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -276,11 +276,11 @@ struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBlurEventPtrArray& array, BSTEventSinkBlurEvent*& key)
+bool IsInArray(BSTEventSinkBlurEventPtrArray& arArray, BSTEventSinkBlurEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBlurEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBlurEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -580,12 +580,12 @@ struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a pointer and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add(PtrArray* array, void* const& value)
+uint32_t BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add(PtrArray* array, void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<void**>(array->data) + index) void*(value);
+        ::new (static_cast<void**>(array->data) + index) void*(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add
@@ -618,10 +618,10 @@ struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBlurEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBlurEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -691,9 +691,9 @@ struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBlurEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBlurEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBlurEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBlurEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -736,10 +736,10 @@ extern BSTGlobalEvent::EventSource<BlurEvent >* BSTSingletonSDMBase_pinstanceS_B
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BlurEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BlurEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BlurEvent_global) {
         BSTSingletonSDMBase_pinstanceS_BlurEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BlurEvent_global = nullptr;
@@ -802,16 +802,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BlurEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BlurEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -820,18 +820,18 @@ void BSTEventSource_BlurEvent_RegisterSink(RegistrationLists* lists, void* item)
 
 // @f4 0x1412b9030
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -875,15 +875,15 @@ struct EventSinkLists
 void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BlurEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BlurEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -891,18 +891,18 @@ void BSTEventSource_BlurEvent_UnregisterSink(EventSinkLists* source, void* sink)
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

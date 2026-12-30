@@ -5,40 +5,40 @@
 // @f4 0x14123ba50
 // Maps value from [inMin, inMax] onto [outMin, outMax], clamping to the output range.
 // src: reasoned name (a clamped linear range remap)
-float MapRangeClamped(float value, float inMin, float inMax, float outMin, float outMax)
+float MapRangeClamped(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax)
 {
-    float t = (value - inMin) / (inMax - inMin);
+    float t = (afValue - afInputRangeMin) / (afInputRangeMax - afInputRangeMin);
     if (t > 1.0f)
         t = 1.0f;
     else if (t < 0.0f)
         t = 0.0f;
-    return (outMax - outMin) * t + outMin;
+    return (afOutputRangeMax - afOutputRangeMin) * t + afOutputRangeMin;
 }
 
 // @f4 0x14123bad0
 extern float real_3f800000;
 
-float CombatAIFormulas::Interpolate(float value, float lowBound, float midBound, float highBound,
-                    float lowResult, float midResult, float highResult)
+float CombatAIFormulas::Interpolate(float afValue, float afMinValue, float afMidValue, float afMaxValue,
+                    float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax)
 {
     float factor;
 
-    if (value > midBound)
+    if (afValue > afMidValue)
     {
-        factor = (value - midBound) / (highBound - midBound);
+        factor = (afValue - afMidValue) / (afMaxValue - afMidValue);
         if (factor > real_3f800000)
             factor = real_3f800000;
         else if (factor < 0.0f)
             factor = 0.0f;
-        return (highResult - midResult) * factor + midResult;
+        return (afOutputRangeMax - afOutputRangeMid) * factor + afOutputRangeMid;
     }
     else
     {
-        factor = (value - lowBound) / (midBound - lowBound);
+        factor = (afValue - afMinValue) / (afMidValue - afMinValue);
         if (factor > real_3f800000)
             factor = real_3f800000;
         else if (factor < 0.0f)
             factor = 0.0f;
-        return (midResult - lowResult) * factor + lowResult;
+        return (afOutputRangeMid - afOutputRangeMin) * factor + afOutputRangeMin;
     }
 }

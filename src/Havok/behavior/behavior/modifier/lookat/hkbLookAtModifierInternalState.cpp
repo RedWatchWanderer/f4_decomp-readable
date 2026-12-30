@@ -40,12 +40,12 @@ struct Dest
     uint8_t unk24;
 };
 
-void hkbLookAtModifier_getInternalState(const hkbLookAtModifier* src, Dest* dest)
+void hkbLookAtModifier_getInternalState(const hkbLookAtModifier* src, Dest* internalStateOut)
 {
     __m128 v = _mm_load_ps((const float*)&src->unkE0[0]);
-    _mm_store_ps((float*)&dest->unk10[0], v);
-    dest->unk20 = src->m_lookAtWeight;
-    dest->unk24 = src->m_isTargetInsideLimitCone;
+    _mm_store_ps((float*)&internalStateOut->unk10[0], v);
+    internalStateOut->unk20 = src->m_lookAtWeight;
+    internalStateOut->unk24 = src->m_isTargetInsideLimitCone;
 }
 }   // namespace ns_hkbLookAtModifier_getInternalState
 
@@ -68,12 +68,12 @@ struct hkbLookAtModifier
     uint32_t m_lookAtWeight;
 };
 
-void hkbLookAtModifier_setInternalState(hkbLookAtModifier* dest, Source* src)
+void hkbLookAtModifier_setInternalState(hkbLookAtModifier* dest, Source* internalStateIn)
 {
-    __m128 v = *(__m128*)&src->unk10[0];
+    __m128 v = *(__m128*)&internalStateIn->unk10[0];
     *(__m128*)&dest->unkE0[0] = v;
-    dest->m_lookAtWeight = src->unk20;
-    dest->m_isTargetInsideLimitCone = src->unk24;
+    dest->m_lookAtWeight = internalStateIn->unk20;
+    dest->m_isTargetInsideLimitCone = internalStateIn->unk24;
 }
 }   // namespace ns_hkbLookAtModifier_setInternalState
 
@@ -118,9 +118,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbLookAtModifierInternalState_operator_new(unsigned long long value)
+void hkbLookAtModifierInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbLookAtModifierInternalState_operator_new

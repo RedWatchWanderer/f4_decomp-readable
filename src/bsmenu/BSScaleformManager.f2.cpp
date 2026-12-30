@@ -104,9 +104,9 @@ void BSScaleformManager::InitMovieViewport(Scaleform::GFx::Movie &arMovie,
   float fAspect = fWidth / fHeight;
   float fLeft = SafeZone(fAspect, fSafeZoneX, fSafeZoneXWide, fSafeZoneXWide16x10);
   float fTop = SafeZone(fAspect, fSafeZoneY, fSafeZoneYWide, fSafeZoneYWide16x10);
-  Scaleform::Rect<float> safeRect = {fLeft, fTop, fRight - fLeft,
+  Scaleform::Rect<float> safeZone = {fLeft, fTop, fRight - fLeft,
                                      fBottom - fTop};
-  arMovie.SetSafeRect(safeRect);
+  arMovie.SetSafeRect(safeZone);
   Scaleform::GFx::Viewport viewDesc(iWidth, iHeight, 0, uiTop, iWidth, iHeight);
   arMovie.SetViewport(viewDesc);
 }

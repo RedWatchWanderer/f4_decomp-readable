@@ -105,9 +105,9 @@ public:
 void hkbnpCharacterProxyController::integrate(const hkVector4f &newVelocity,
                                               float timestep) {
   m_characterProxy->m_linearVelocity = newVelocity;
-  hkStepInfo stepInfo;
-  stepInfo.m_deltaTime = timestep;
-  stepInfo.m_invDeltaTime = 1.0f / timestep;
+  hkStepInfo si;
+  si.m_deltaTime = timestep;
+  si.m_invDeltaTime = 1.0f / timestep;
 
   hknpThreadSafetyCheck &check = m_characterProxy->m_world->m_threadSafetyCheck;
   hknpWorld &world = *m_characterProxy->m_world;
@@ -116,7 +116,7 @@ void hkbnpCharacterProxyController::integrate(const hkVector4f &newVelocity,
   check.releaseReadAccess();
 
   hknpAllHitsCollector castCollector, startCollector;
-  m_characterProxy->integrateWithCollectors(stepInfo, gravity,
+  m_characterProxy->integrateWithCollectors(si, gravity,
                                             castCollector, startCollector, 0);
 }
 }   // namespace ns_hkbnpCharacterProxyController_integrate

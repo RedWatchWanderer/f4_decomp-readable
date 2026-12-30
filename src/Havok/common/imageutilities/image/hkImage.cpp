@@ -314,9 +314,9 @@ struct hkDefaultImage
 
 void hkImage_Descriptor_operator_assign(void*, void*);
 
-void hkDefaultImage_getDescriptor(hkDefaultImage* apArg1, void* apArg2)
+void hkDefaultImage_getDescriptor(hkDefaultImage* apArg1, void* imageInfoOut)
 {
-    hkImage_Descriptor_operator_assign(apArg2, &apArg1->m20);
+    hkImage_Descriptor_operator_assign(imageInfoOut, &apArg1->m20);
 }
 }   // namespace ns_hkDefaultImage_getDescriptor
 
@@ -509,10 +509,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDefaultImage_operator_new(unsigned long long value)
+void hkDefaultImage_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDefaultImage_operator_new
 

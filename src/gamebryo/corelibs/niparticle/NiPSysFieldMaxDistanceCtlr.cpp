@@ -39,7 +39,7 @@ struct NiPSysFieldMaxDistanceCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldMaxDistanceCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -52,7 +52,7 @@ NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* sel
 		clone->vtbl = &NiPSysFieldMaxDistanceCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

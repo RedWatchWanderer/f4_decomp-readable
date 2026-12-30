@@ -66,9 +66,9 @@ public:
     TESWeatherList weather;
 };
 
-TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TESRegionDataWeather& source)
+TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TESRegionDataWeather& aData)
 {
-    this->TESRegionDataWeather::TESRegionDataWeather(source);
+    this->TESRegionDataWeather::TESRegionDataWeather(aData);
     return this;
 }
 }   // namespace ns_TESRegionDataWeather_ctor_2

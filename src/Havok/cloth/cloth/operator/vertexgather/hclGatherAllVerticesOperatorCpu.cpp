@@ -545,12 +545,12 @@ struct hclOperator
 extern void* hclOperator_vftable[];
 void hkStringPtr_ctor_char(void*, unsigned int);
 
-hclOperator* hclOperator_ctor_hclOperatorType(hclOperator* apThis, unsigned int auiArg1)
+hclOperator* hclOperator_ctor_hclOperatorType(hclOperator* apThis, unsigned int type)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclOperator_vftable;
 	hkStringPtr_ctor_char(&apThis->k10, 0);
-	apThis->m_type = (unsigned int)auiArg1;
+	apThis->m_type = (unsigned int)type;
 	return apThis;
 }
 }   // namespace ns_hclOperator_ctor_hclOperatorType

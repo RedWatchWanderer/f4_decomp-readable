@@ -50,7 +50,7 @@ struct Cls {
     uint8_t unk71;
 };
 
-extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* a, void* b)
+extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* apDirectoryPath, void* arNotificationReceiver)
 {
     void* rbx = *self;
     if (rbx == nullptr) {
@@ -59,7 +59,7 @@ extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* a, void* b
         }
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
         if (mem != nullptr) {
-            rbx = BSDirectoryMonitorThread_ctor(mem, a, b);
+            rbx = BSDirectoryMonitorThread_ctor(mem, apDirectoryPath, arNotificationReceiver);
         } else {
             rbx = nullptr;
         }
@@ -117,14 +117,14 @@ extern unsigned char BSDirectoryMonitorThread_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(int, int, int, int);
 void BSThread_ctor(void*, void*, void*);
 
-void* BSDirectoryMonitorThread_ctor(BSDirectoryMonitorThread* apArg1, void* apArg2, void* apArg3)
+void* BSDirectoryMonitorThread_ctor(BSDirectoryMonitorThread* apArg1, void* apDirectoryPath_, void* arNotificationReceiver)
 {
-    BSThread_ctor(apArg1, apArg2, apArg3);
+    BSThread_ctor(apArg1, apDirectoryPath_, arNotificationReceiver);
     apArg1->m0 = BSDirectoryMonitorThread_vftable;
     apArg1->SuspendSema = CreateSemaphoreA(0, 0, 0 + 1, 0);
     (&apArg1->SuspendedSema)[0] = CreateSemaphoreA(0, 0, 0 + 1, 0);
-    apArg1->pReceiver = apArg3;
-    apArg1->pDirectoryPath = apArg2;
+    apArg1->pReceiver = arNotificationReceiver;
+    apArg1->pDirectoryPath = apDirectoryPath_;
     apArg1->bExit = 0x0; apArg1->bSuspended = 0x1;
     return apArg1;
 }

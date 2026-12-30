@@ -214,42 +214,42 @@ public:
 // src: known decorated symbol
 template <typename Storage>
 template <typename DynamicTree>
-void Tree<Storage>::convertFromDynamicTree(const DynamicTree& source) {
+void Tree<Storage>::convertFromDynamicTree(const DynamicTree& dTree) {
     this->m_nodes.clear();
     this->m_domain.m_min = g_vectorfConstants_33_m128_f32_0;
     this->m_domain.m_max.template setNeg<4>(this->m_domain.m_min);
-    if (source.m_numLeaves == 0) {
+    if (dTree.m_numLeaves == 0) {
         return;
     }
 
-    DynamicTree ordered;
-    source.copyTo(ordered);
-    const int nodeCount = 2 * ordered.m_numLeaves - 1;
-    hkArray<hkAabb> domains(nodeCount + 1);
+    DynamicTree compactedTree;
+    dTree.copyTo(compactedTree);
+    const int numNodes = 2 * compactedTree.m_numLeaves - 1;
+    hkArray<hkAabb> domains(numNodes + 1);
     // The root is node one; entry zero is its uncompressed parent domain.
-    domains[0] = ordered.m_nodes[1].m_bounds;
-    this->m_nodes.setSize(nodeCount);
+    domains[0] = compactedTree.m_nodes[1].m_bounds;
+    this->m_nodes.setSize(numNodes);
     this->m_domain = domains[0];
 
-    Codec3Axis* packedNodes = this->m_nodes.begin();
-    const typename DynamicTree::Node* orderedNodes = ordered.m_nodes.begin();
-    for (int index = 0; index < nodeCount; ++index) {
-        const typename DynamicTree::Node& node = orderedNodes[index + 1];
-        const hkAabb bounds = node.m_bounds;
-        const hkAabb& parentDomain = domains[node.m_parent];
+    Codec3Axis* dstNodes = this->m_nodes.begin();
+    const typename DynamicTree::Node* orderedNodes = compactedTree.m_nodes.begin();
+    for (int dstIndex = 0; dstIndex < numNodes; ++dstIndex) {
+        const typename DynamicTree::Node& node = orderedNodes[dstIndex + 1];
+        const hkAabb childAabb = node.m_bounds;
+        const hkAabb& parentAabb = domains[node.m_parent];
         const int data = node.m_rightOrData;
-        Codec3Axis& packed = packedNodes[index];
-        Codec3Axis::pack(parentDomain, bounds, packed);
+        Codec3Axis& packed = dstNodes[dstIndex];
+        Codec3Axis::pack(parentAabb, childAabb, packed);
         // Child nodes are encoded relative to the bounds the decoder will see.
-        Codec3Axis::unpack(parentDomain, packed, domains[index + 1]);
+        Codec3Axis::unpack(parentAabb, packed, domains[dstIndex + 1]);
 
         if (node.m_left != 0) {
-            const int offset = (data - index - 1) >> 1;
-            packedNodes[index].m_hiData = static_cast<hkUint8>((offset >> 16) | 0x80);
-            packedNodes[index].m_loData = static_cast<hkUint16>(offset);
+            const int offset = (data - dstIndex - 1) >> 1;
+            dstNodes[dstIndex].m_hiData = static_cast<hkUint8>((offset >> 16) | 0x80);
+            dstNodes[dstIndex].m_loData = static_cast<hkUint16>(offset);
         } else {
-            packedNodes[index].m_hiData = static_cast<hkUint8>((data >> 16) & 0x7f);
-            packedNodes[index].m_loData = static_cast<hkUint16>(data);
+            dstNodes[dstIndex].m_hiData = static_cast<hkUint8>((data >> 16) & 0x7f);
+            dstNodes[dstIndex].m_loData = static_cast<hkUint16>(data);
         }
     }
 }
@@ -346,55 +346,55 @@ class DefaultTree48Storage : public Tree<DynamicStorage<0, AnisotropicMetric, Co
 // src: REASONED 0x141f3eef0
 template <typename Storage>
 template <typename Destination>
-void Tree<Storage>::copyTo(Destination& destination) const
+void Tree<Storage>::copyTo(Destination& output) const
 {
-    destination.clear();
-    destination.reserveNodes(2 * m_numLeaves);
+    output.clear();
+    output.reserveNodes(2 * m_numLeaves);
 
     if (m_root) {
         hkArray<hkUint32> parents;
         parents.setSize(this->m_nodes.getSize(), 0);
 
-        hkUint32 current = m_root;
-        hkInplaceArray<hkUint32, 64> pending;
-        pending.pushBack(0);
+        hkUint32 srcIndex = m_root;
+        hkInplaceArray<hkUint32, 64> stack;
+        stack.pushBack(0);
         int childSlot = 0;
 
         do {
-            const typename Storage::Node& source = this->getNode(current);
-            const hkUint32 parent = parents[current];
-            const hkAabb bounds = source.m_aabb;
-            const hkUint32 copied = destination.allocNode();
-            typename Destination::Node& node = destination.getNode(copied);
-            node.m_parent = parent;
-            node.m_aabb = bounds;
+            const typename Storage::Node& srcPtr = this->getNode(srcIndex);
+            const hkUint32 dstParent = parents[srcIndex];
+            const hkAabb bounds = srcPtr.m_aabb;
+            const hkUint32 copied = output.allocNode();
+            typename Destination::Node& dstNode = output.getNode(copied);
+            dstNode.m_parent = dstParent;
+            dstNode.m_aabb = bounds;
 
-            if (parent) {
-                destination.getNode(parent).m_children[childSlot] = copied;
+            if (dstParent) {
+                output.getNode(dstParent).m_children[childSlot] = copied;
             } else {
-                destination.m_root = copied;
+                output.m_root = copied;
             }
 
-            const hkUint32 left = source.m_children[0];
-            const hkUint32 right = source.m_children[1];
+            const hkUint32 left = srcPtr.m_children[0];
+            const hkUint32 children = srcPtr.m_children[1];
             if (left) {
                 parents[left] = copied;
-                parents[right] = copied;
-                pending.pushBack(right);
-                current = left;
+                parents[children] = copied;
+                stack.pushBack(children);
+                srcIndex = left;
                 childSlot = 0;
             } else {
-                node.m_children[0] = source.m_children[0];
-                node.m_children[1] = right;
-                current = pending.back();
-                pending.popBack();
+                dstNode.m_children[0] = srcPtr.m_children[0];
+                dstNode.m_children[1] = children;
+                srcIndex = stack.back();
+                stack.popBack();
                 childSlot = 1;
             }
-        } while (current);
+        } while (srcIndex);
     }
 
-    destination.m_numLeaves = m_numLeaves;
-    destination.m_path = m_path;
+    output.m_numLeaves = m_numLeaves;
+    output.m_path = m_path;
 }
 
 template void Tree<DynamicStorage32>::copyTo(DefaultTree48Storage&) const;

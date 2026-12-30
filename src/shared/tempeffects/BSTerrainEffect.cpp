@@ -29,9 +29,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTerrainEffect_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSTerrainEffect_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -44,10 +44,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -298,9 +298,9 @@ Result0* NiControllerManager_GetNiControllerManager(NiNode*);
 void BSTerrainEffect_SampleAdjustments(BSTerrainEffect*, void*);
 void BSTerrainEffect_ApplyAdjustments(BSTerrainEffect*);
 
-unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afArg1)
+unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afTimeDelta)
 {
-	Localm38 kLocalm38;
+	Localm38 updateData;
 	NiNode* p882 = apThis->spModel;
 	if (p882)
 	{
@@ -311,14 +311,14 @@ unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afArg1)
 	if (niControllerManager->p50->u0)
 	{
 	NiNode* p883 = apThis->spModel;
-	float f202 = afArg1 + apThis->fAge;
-	kLocalm38.u10 = 1;
-	kLocalm38.u8 = 0;
-	kLocalm38.u18 = 0;
+	float f202 = afTimeDelta + apThis->fAge;
+	updateData.u10 = 1;
+	updateData.u8 = 0;
+	updateData.u18 = 0;
 	apThis->fAge = f202;
 	float v4 = fCellAppTime;
-	kLocalm38.f0 = v4;
-	p883->UpdateControllers(&kLocalm38);
+	updateData.f0 = v4;
+	p883->UpdateControllers(&updateData);
 	BSTerrainEffect_SampleAdjustments(apThis, &apThis->DynamicAdjustmentsA);
 	BSTerrainEffect_ApplyAdjustments(apThis);
 	}
@@ -413,13 +413,13 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
     __m128 row2 = _mm_load_ps((const float*)&view->m_kWorld.row[2]);
     __m128 row3 = DirectX_g_XMIdentityR3;
     float viewHeight = view->translate.z;
-    NiMatrix3 rotation;
+    NiMatrix3 worldToSkin;
     NiMatrix3 rotation2 = {
         _mm_shuffle_ps(_mm_shuffle_ps(row0, row1, 0x44), _mm_shuffle_ps(row2, row3, 0x44), 0x88),
         _mm_shuffle_ps(_mm_shuffle_ps(row0, row1, 0x44), _mm_shuffle_ps(row2, row3, 0x44), 0xDD),
         _mm_shuffle_ps(_mm_shuffle_ps(row0, row1, 0xEE), _mm_shuffle_ps(row2, row3, 0xEE), 0x88),
     };
-    rotation = rotation2;
+    worldToSkin = rotation2;
 
     if (arAdjustmentsA.size) {
         adjustment = static_cast<BoneAdjustment*>(arAdjustmentsA.data);
@@ -430,7 +430,7 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
         float height;
         static_cast<TES*>(tes_2)->GetLandHeight(adjustment->object->translate, height);
         adjustment->relativeHeight = height - viewHeight;
-        adjustment->SampleOrientation(rotation);
+        adjustment->SampleOrientation(worldToSkin);
     }
 }
 }   // namespace ns_BSTerrainEffect_SampleAdjustments
@@ -554,9 +554,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -568,9 +568,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTerrainEffect_lambda_87bcb39c_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BSTerrainEffect_lambda_87bcb39c_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -582,9 +582,9 @@ namespace ns_BSTerrainEffect_lambda_8d6cb121_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BSTerrainEffect_lambda_8d6cb121_operator_call(void*, void** handle)
+bool BSTerrainEffect_lambda_8d6cb121_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSTerrainEffect_lambda_8d6cb121_operator_call
@@ -596,9 +596,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl(void* const& item)
+bool BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl
@@ -610,10 +610,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTerrainEffect_lambda_ecf20a04_operator_call(void* context, ManagedObject* const& object)
+bool BSTerrainEffect_lambda_ecf20a04_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -630,10 +630,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl(ManagedObject* const& object)
+bool BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -734,7 +734,7 @@ void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* block);
 
 // src: reasoned name from looking up and inserting a reference-counted entry
-CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource& source)
+CacheEntry* EntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource& arFunctor)
 {
     CacheEntry* const deletedEntry = &BSResource_REntryCache_deadbeef_NiNode;
     CacheEntry* entry = nullptr;
@@ -757,7 +757,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
             observed = access.CompareExchange(desired, expected);
         }
 
-        CacheEntry** slot = BSResource_REntryCache_Search_NiNode(this, key, deletedEntry);
+        CacheEntry** slot = BSResource_REntryCache_Search_NiNode(this, arID, deletedEntry);
         if (slot) {
             CacheEntry* current = *slot;
             unsigned int replacingDeleted = current == deletedEntry;
@@ -778,8 +778,8 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
                 }
 
                 _mm_mfence();
-                entry = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(this, key);
-                BSResource_SDirectory2_Retrieve_Stream(source.handle->value, &entry->value);
+                entry = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(this, arID);
+                BSResource_SDirectory2_Retrieve_Stream(arFunctor.handle->value, &entry->value);
                 if (capacity > 32 && deletedCount > capacity / 2) {
                     BSResource_REntryCache_RemoveTombstones_NiNode(this);
                     uint32_t mask = capacity - 1;
@@ -841,7 +841,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
         }
         CacheEntry* storage = static_cast<CacheEntry*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(CacheEntry), 0, false));
         if (storage) {
-            BSResource_EntryBase_ctor_BSResourceEntryDB(&storage->key, key);
+            BSResource_EntryBase_ctor_BSResourceEntryDB(&storage->key, arID);
             storage->firstLink = nullptr;
             storage->secondLink = nullptr;
             storage->flags = 0;
@@ -849,7 +849,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
         } else {
             entry = nullptr;
         }
-        BSResource_SDirectory2_Retrieve_Stream(source.handle->value, &entry->value);
+        BSResource_SDirectory2_Retrieve_Stream(arFunctor.handle->value, &entry->value);
 
         uint32_t mask = newCapacity - 1;
         uint32_t index = entry->key.hash & mask;
@@ -912,13 +912,13 @@ struct TargetEntryArray : BSTArrayHeapAllocator, BSTArrayBase
     uint32_t BSTArray_Add_BSTerrainEffect(void* object);
 };
 
-uint32_t TargetEntryArray::BSTArray_Add_BSTerrainEffect(void* object)
+uint32_t TargetEntryArray::BSTArray_Add_BSTerrainEffect(void* aP0)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(TargetEntry));
     if (index != 0xFFFFFFFF)
-        new (static_cast<TargetEntry*>(data) + index) TargetEntry(object);
+        new (static_cast<TargetEntry*>(data) + index) TargetEntry(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSTerrainEffect
@@ -956,13 +956,13 @@ struct TargetEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // BSTArray<BSTerrainEffect::BoneAdjustment,BSTArrayHeapAllocator>::Add<NiNode * __ptr64> in the 2019 PC symbols; placeholder name kept (template: BSTArray<BSTerrainEffect::BoneAdjustment,BSTArrayHeapAllocator>::Add<NiNode * __ptr64>)
-uint32_t TargetEntryArray::BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode(void* object)
+uint32_t TargetEntryArray::BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode(void* aP0)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(TargetEntry));
     if (index != 0xFFFFFFFF)
-        new (static_cast<TargetEntry*>(data) + index) TargetEntry(object);
+        new (static_cast<TargetEntry*>(data) + index) TargetEntry(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode
@@ -991,11 +991,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PositionPlayerEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PositionPlayerEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1077,10 +1077,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PositionPlayerEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_PositionPlayerEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1097,10 +1097,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_PositionPlayerEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_PositionPlayerEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1138,13 +1138,13 @@ struct Node {
 int EffectBoneFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = EffectBoneFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1188,13 +1188,13 @@ struct Node {
 int InstallPhysHandlerFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = InstallPhysHandlerFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1748,14 +1748,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1808,10 +1808,10 @@ struct BSTerrainEffect_BoneAdjustmentArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTerrainEffect_BoneAdjustmentArray::Clear(bool freeMemory)
+void BSTerrainEffect_BoneAdjustmentArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1881,9 +1881,9 @@ struct BSTEventSinkPositionPlayerEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPositionPlayerEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPositionPlayerEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPositionPlayerEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPositionPlayerEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_PositionPlayerEvent
 
@@ -1941,16 +1941,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PositionPlayerEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_PositionPlayerEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -1959,18 +1959,18 @@ void BSTEventSource_PositionPlayerEvent_RegisterSink(RegistrationLists* lists, v
 
 // @f4 0x14073d690
 namespace ns_BSTArray_RemoveFast_PositionPlayerEvent {
-void BSTArray_RemoveFast_PositionPlayerEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_PositionPlayerEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PositionPlayerEvent
 
@@ -2003,11 +2003,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSTerrainEffect(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSTerrainEffect(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 64);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 64);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSTerrainEffect
 
@@ -2033,9 +2033,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PositionPlayerEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -2044,7 +2044,7 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -2054,14 +2054,14 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -2073,7 +2073,7 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

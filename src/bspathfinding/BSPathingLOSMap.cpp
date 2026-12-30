@@ -344,7 +344,7 @@ public:
     bool GetNavMeshAndTriangleForIndex(uint32_t uiIndex, BSTSmartPointer<BSNavmesh>& spNavmesh, uint16_t& rusTri) const;
 };
 
-bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t uiIndex, BSTSmartPointer<BSNavmesh>& spNavmesh, uint16_t& rusTri) const {
+bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPointer<BSNavmesh>& aRetNavMesh, uint16_t& aRetTriangle) const {
     if (m_uiNumNavmeshes == 0) {
         return false;
     }
@@ -356,13 +356,13 @@ bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t uiIndex, BSTSmartPo
         if (!m_offsets.GetAt(navId, startOffset)) {
             return false;
         }
-        if (startOffset > uiIndex) {
+        if (startOffset > aiIndex) {
             break;
         }
         prevOffset = startOffset;
     }
-    rusTri = static_cast<uint16_t>(uiIndex - prevOffset);
-    spNavmesh = m_pNavmeshes[i - 1];
+    aRetTriangle = static_cast<uint16_t>(aiIndex - prevOffset);
+    aRetNavMesh = m_pNavmeshes[i - 1];
     return true;
 }
 }   // namespace ns_BSPathingLOSMap_GetNavMeshAndTriangleForIndex
@@ -488,13 +488,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x14251fc60
-bool BSPathingLOSMap::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& navmesh,
-                                                unsigned short& triangle) const {
+bool BSPathingLOSMap::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& aRetNavMesh,
+                                                unsigned short& aRetTriangle) const {
     if (!navmeshes.size)
         return false;
 
     for (unsigned index = 0; index < visibilityCount; ++index) {
-        if (visibility[index] <= 0 && GetNavMeshAndTriangle(index, navmesh, triangle))
+        if (visibility[index] <= 0 && GetNavMeshAndTriangle(index, aRetNavMesh, aRetTriangle))
             return true;
     }
     return false;
@@ -548,11 +548,11 @@ inline HashEntry* Find(BSPathingLOSMap* table, HashEntry* entries, uint32_t hash
 }
 
 
-char* BSPathingLOSMap::BSPathingLOSMap_GetArrayForNavMesh(uint32_t key)
+char* BSPathingLOSMap::BSPathingLOSMap_GetArrayForNavMesh(uint32_t aNavMeshID)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    HashEntry* found = Find(this, NavMeshToOffsetMap_pTable, hash, &key);
+    BSCRC32_GenerateCRC_2(&hash, aNavMeshID, 0);
+    HashEntry* found = Find(this, NavMeshToOffsetMap_pTable, hash, &aNavMeshID);
     uint32_t offset = 0;
     bool ok = found != 0;
     if (ok)
@@ -620,8 +620,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x14251fe70
-bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned meshID, unsigned& offset) {
-    return offsets.GetAt(meshID, offset);
+bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned aNavMeshID, unsigned& aRetOffset) {
+    return offsets.GetAt(aNavMeshID, aRetOffset);
 }
 }   // namespace ns_BSPathingLOSMap_GetOffsetForNavMesh
 
@@ -674,8 +674,8 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterSetContains(Owner* table, uint32_t key)
+bool ScatterSetContains(Owner* table, uint32_t aiNavMeshID)
 {
-    return table->table.find(key) ? true : false;
+    return table->table.find(aiNavMeshID) ? true : false;
 }
 }   // namespace ns_BSPathingLOSMap_IsNavMeshInMap

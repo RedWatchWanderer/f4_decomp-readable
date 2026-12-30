@@ -645,32 +645,32 @@ void DeferredLightsImpl() {
         if (tilesX && tilesY) {
             tiledAmbient = !hasFocusedShadows && !BSShaderManager_St_spClipVolumeGeom_m_pObject && DrawWorld_pShadowSceneNode->ambientLightCount == 0;
             // The general tiled technique does not consume the sun matrix.
-            TiledConstants constants;
+            TiledConstants pcameraData;
             const NiCamera& camera = *DrawWorld_pCamera;
-            constants.nearPlane = camera.frustumNear;
-            constants.farPlane = camera.frustumFar;
-            constants.padding = 0.0f;
-            constants.tilePitch = static_cast<float>(tileWidth);
-            constants.left = camera.frustumLeft;
-            constants.right = camera.frustumRight;
-            constants.top = camera.frustumTop;
-            constants.bottom = camera.frustumBottom;
-            constants.lightCount = static_cast<float>(BSDFTiledLighting_uiNumLights[BSDFTiledLighting_uiBuffer]);
-            constants.depthScale = 1.0f;
-            constants.tilesX = static_cast<float>(tilesX);
-            constants.tilesY = static_cast<float>(tilesY);
-            constants.invWidth = 1.0f / width;
-            constants.invHeight = 1.0f / height;
-            constants.tileWidth = (camera.frustumRight - camera.frustumLeft) / constants.tilesX;
-            constants.tileHeight = (camera.frustumTop - camera.frustumBottom) / constants.tilesY;
+            pcameraData.nearPlane = camera.frustumNear;
+            pcameraData.farPlane = camera.frustumFar;
+            pcameraData.padding = 0.0f;
+            pcameraData.tilePitch = static_cast<float>(tileWidth);
+            pcameraData.left = camera.frustumLeft;
+            pcameraData.right = camera.frustumRight;
+            pcameraData.top = camera.frustumTop;
+            pcameraData.bottom = camera.frustumBottom;
+            pcameraData.lightCount = static_cast<float>(BSDFTiledLighting_uiNumLights[BSDFTiledLighting_uiBuffer]);
+            pcameraData.depthScale = 1.0f;
+            pcameraData.tilesX = static_cast<float>(tilesX);
+            pcameraData.tilesY = static_cast<float>(tilesY);
+            pcameraData.invWidth = 1.0f / width;
+            pcameraData.invHeight = 1.0f / height;
+            pcameraData.tileWidth = (camera.frustumRight - camera.frustumLeft) / pcameraData.tilesX;
+            pcameraData.tileHeight = (camera.frustumTop - camera.frustumBottom) / pcameraData.tilesY;
             if (tiledAmbient) {
                 using namespace DirectX;
-                const XMMATRIX sunTransform = LoadTransform(BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x);
+                const XMMATRIX kworldtocolor = LoadTransform(BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x);
                 GET_SHADOW_STATE(state);
-                const XMMATRIX viewProjection = XMMatrixTranspose(state->viewProjection);
-                constants.sunViewProjection = XMMatrixMultiplyTranspose(viewProjection, sunTransform);
+                const XMMATRIX kviewtoworld = XMMatrixTranspose(state->viewProjection);
+                pcameraData.sunViewProjection = XMMatrixMultiplyTranspose(kviewtoworld, kworldtocolor);
             }
-            BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&constants), sizeof(constants));
+            BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&pcameraData), sizeof(pcameraData));
             BSGraphics_gRenderer.UpdateStructuredBuffer(BSDFTiledLighting_pSBLightData[BSDFTiledLighting_uiBuffer], BSDFTiledLighting_pLightDataList[BSDFTiledLighting_uiBuffer],
                 sizeof(TiledLight), BSDFTiledLighting_uiNumLights[BSDFTiledLighting_uiBuffer]);
             BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, -1, kKeepTarget);
@@ -760,7 +760,7 @@ void DeferredLightsImpl() {
     if (BSShaderManager_St_ForceDisableDirLights)
         drawSun = false;
     BSShadowDirectionalLight* sun = DrawWorld_pShadowSceneNode->sun;
-    BSLight* sunLight = sun;
+    BSLight* psunlight = sun;
     if (DrawWorld_bShadows) {
         if (!CullingJob_QBatchEnabled()) {
             sun->UpdateCameras(DrawWorld_pVisCamera);
@@ -802,8 +802,8 @@ void DeferredLightsImpl() {
             technique |= ambientTechnique;
 
         if (BSShaderManager_St_spClipVolumeGeom_m_pObject && !DrawWorld_bShadows && BSShaderManager_St->light) {
-            BSLight* overrideLight = BSShaderManager_St->light;
-            BSRenderPass region(BSDFLightShader_pInstance, nullptr, BSShaderManager_St_spClipVolumeGeom_m_pObject, technique | 0x2000000, 1, &overrideLight);
+            BSLight* plocalsunlight = BSShaderManager_St->light;
+            BSRenderPass region(BSDFLightShader_pInstance, nullptr, BSShaderManager_St_spClipVolumeGeom_m_pObject, technique | 0x2000000, 1, &plocalsunlight);
             region.technique |= stencilTechnique;
             region.flags.noBatch = false;
             SetStencil(kStencilRegionFront);
@@ -815,7 +815,7 @@ void DeferredLightsImpl() {
             SetStencil(kStencilRegionBack);
             SetCull(kCullFront);
             SetBlend(kBlendAdditive);
-            if (!IS_UNCOLORED(overrideLight->light->diffuse) || (technique & ambientTechnique)) {
+            if (!IS_UNCOLORED(plocalsunlight->light->diffuse) || (technique & ambientTechnique)) {
                 SetWrite(kWriteColor);
                 region.technique &= ~stencilTechnique;
             }
@@ -823,23 +823,23 @@ void DeferredLightsImpl() {
             BSBatchRenderer::EndPass();
             SetCull(kCullBack);
             SetWrite(kWriteColor);
-            if (!IS_UNCOLORED(sunLight->light->diffuse) || (technique & ambientTechnique)) {
+            if (!IS_UNCOLORED(psunlight->light->diffuse) || (technique & ambientTechnique)) {
                 SetStencil(kStencilRegionLighting);
                 SetBlend(kBlendAdditive);
-                BSRenderPass outside(BSDFLightShader_pInstance, nullptr, static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->fullscreenGeometry,
-                    technique, 1, &sunLight);
-                outside.flags.noBatch = false;
-                DrawPass(outside);
+                BSRenderPass tempfullpass(BSDFLightShader_pInstance, nullptr, static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->fullscreenGeometry,
+                    technique, 1, &psunlight);
+                tempfullpass.flags.noBatch = false;
+                DrawPass(tempfullpass);
                 BSBatchRenderer::EndPass();
             }
             SetStencil(kStencilOff);
-        } else if (!IS_UNCOLORED(sunLight->light->diffuse) || (technique & ambientTechnique)) {
+        } else if (!IS_UNCOLORED(psunlight->light->diffuse) || (technique & ambientTechnique)) {
             if (BSShadowLight_fSunShadowBlend > 0.0f && DrawWorld_bShadows)
                 technique |= 0x1000000;
             SetStencil(kStencilGlobalLighting);
             SetBlend(kBlendAdditive);
             BSRenderPass fullScreen(BSDFLightShader_pInstance, nullptr, static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->fullscreenGeometry,
-                technique, 1, &sunLight);
+                technique, 1, &psunlight);
             fullScreen.flags.noBatch = false;
             DrawPass(fullScreen);
             BSBatchRenderer::EndPass();
@@ -849,14 +849,14 @@ void DeferredLightsImpl() {
 
         if (DrawWorld_bShadows && DrawWorld_uiCurrentFocusLightCount) {
             const NiMatrix3& rotate = sun->shadowMaps->camera->local.m_Rotate;
-            NiPoint3 lightDir, lightUp;
-            GetColumn(rotate, 0, lightDir);
-            GetColumn(rotate, 1, lightUp);
+            NiPoint3 klightdir, klightup;
+            GetColumn(rotate, 0, klightdir);
+            GetColumn(rotate, 1, klightup);
             for (unsigned int i = 0; i < DrawWorld_uiCurrentFocusLightCount; ++i) {
                 if (BSShaderManager_St_bDeferredRGBSpec)
                     BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(1, -1, kKeepTarget);
                 BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
-                DrawWorld_spFocusLight[i]->UpdateCameraFocused(lightDir, lightUp, DrawWorld_pCamera);
+                DrawWorld_spFocusLight[i]->UpdateCameraFocused(klightdir, klightup, DrawWorld_pCamera);
                 DrawWorld_spFocusLight[i]->Accumulate(nullptr);
                 if (DrawWorld_spFocusLight[i]->shadowMaps->GetAccumulator()->QPassesWithinRange(1, 0, 0xffffffff)) {
                     DrawWorld_spFocusLight[i]->RenderShadowMaps(0xff);
@@ -870,11 +870,11 @@ void DeferredLightsImpl() {
                     BSShaderManager_SetCurrentAccumulator(DrawWorld_spDrawWorldAccum);
                     const unsigned int focusedTechnique =
                         BSDFLightShaderCommonFeatures::ConvertFilterSettingToFeature(BSDFLightShader_uiOrthoFilter) | 0x50202;
-                    BSLight* lights[2] = { sunLight, DrawWorld_spFocusLight[i] };
+                    BSLight* plightarray[2] = { psunlight, DrawWorld_spFocusLight[i] };
                     BSGeometry* volume = DrawWorld_spFocusLight[i]->volume;
                     if (volume)
                         volume->IncRefCount();
-                    BSRenderPass focused(BSDFLightShader_pInstance, nullptr, volume, focusedTechnique, 2, lights);
+                    BSRenderPass focused(BSDFLightShader_pInstance, nullptr, volume, focusedTechnique, 2, plightarray);
                     if (volume)
                         volume->DecRefCount();
                     focused.technique |= stencilTechnique;
@@ -934,13 +934,13 @@ void DeferredLightsImpl() {
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
         if (DrawWorld_pShadowSceneNode->ambientLightCount > 0) {
             for (unsigned int i = 0; i < DrawWorld_pShadowSceneNode->ambientListSize; ++i) {
-                BSLight* light = DrawWorld_pShadowSceneNode->GetAmbientLight(i);
-                if (light->renderIndex == 0xff || (DrawWorld_bTiledLighting && light->renderIndex == 0xfe))
+                BSLight* plight = DrawWorld_pShadowSceneNode->GetAmbientLight(i);
+                if (plight->renderIndex == 0xff || (DrawWorld_bTiledLighting && plight->renderIndex == 0xfe))
                     continue;
-                BSGeometry* volume = light->volume;
+                BSGeometry* volume = plight->volume;
                 if (volume)
                     volume->IncRefCount();
-                BSRenderPass ambient(BSDFLightShader_pInstance, nullptr, volume, ambientTechnique, 1, &light);
+                BSRenderPass ambient(BSDFLightShader_pInstance, nullptr, volume, ambientTechnique, 1, &plight);
                 if (volume)
                     volume->DecRefCount();
                 ambient.technique |= stencilTechnique;
@@ -962,22 +962,22 @@ void DeferredLightsImpl() {
             SetWrite(kWriteColor);
 
             if (BSShaderManager_St_spClipVolumeGeom_m_pObject && !DrawWorld_bShadows && BSShaderManager_St->light) {
-                BSLight* overrideLight = BSShaderManager_St->light;
-                BSRenderPass regionAmbient(BSDFLightShader_pInstance, nullptr, BSShaderManager_St_spClipVolumeGeom_m_pObject,
-                    ambientTechnique | 0x2000000, 1, &overrideLight);
-                regionAmbient.technique |= stencilTechnique;
-                regionAmbient.flags.noBatch = false;
+                BSLight* plocalsunlight = BSShaderManager_St->light;
+                BSRenderPass tempvpass(BSDFLightShader_pInstance, nullptr, BSShaderManager_St_spClipVolumeGeom_m_pObject,
+                    ambientTechnique | 0x2000000, 1, &plocalsunlight);
+                tempvpass.technique |= stencilTechnique;
+                tempvpass.flags.noBatch = false;
                 SetStencil(kStencilRegionFront);
                 SetCull(kCullNone);
                 SetWrite(kWriteNone);
                 SetBlend(kBlendOff);
-                DrawPass(regionAmbient);
-                regionAmbient.technique &= ~stencilTechnique;
+                DrawPass(tempvpass);
+                tempvpass.technique &= ~stencilTechnique;
                 SetStencil(kStencilRegionBack);
                 SetCull(kCullFront);
                 SetWrite(kWriteColor);
                 SetBlend(kBlendAdditive);
-                DrawPass(regionAmbient);
+                DrawPass(tempvpass);
                 BSBatchRenderer::EndPass();
             }
 
@@ -1003,27 +1003,27 @@ void DeferredLightsImpl() {
         BSDFLightShader* shader = static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5));
         bool newBatch = true;
         for (unsigned int i = 0; i < DrawWorld_pShadowSceneNode->pointListSize; ++i) {
-            BSLight* light = ShadowSceneNode_GetLight_uint(DrawWorld_pShadowSceneNode, i);
-            if (light->renderIndex == 0xff || (DrawWorld_bTiledLighting && light->renderIndex == 0xfe))
+            BSLight* plight = ShadowSceneNode_GetLight_uint(DrawWorld_pShadowSceneNode, i);
+            if (plight->renderIndex == 0xff || (DrawWorld_bTiledLighting && plight->renderIndex == 0xfe))
                 continue;
-            bool useStencil = light->drawStencil;
+            bool useStencil = plight->drawStencil;
             unsigned int technique = 4;
-            if (light->lightKind == 6)
+            if (plight->lightKind == 6)
                 technique = 0x400;
-            if (light->feature11)
+            if (plight->feature11)
                 technique |= 0x800;
-            else if (light->feature9)
+            else if (plight->feature9)
                 technique |= 0x200;
-            if (light->feature14)
+            if (plight->feature14)
                 technique |= 0x4000;
-            if (light->feature15)
+            if (plight->feature15)
                 technique |= 0x8000;
-            if (light->projectedTexture)
+            if (plight->projectedTexture)
                 technique |= 0x1000;
-            BSGeometry* volume = light->volume;
+            BSGeometry* volume = plight->volume;
             if (volume)
                 volume->IncRefCount();
-            BSRenderPass point(BSDFLightShader_pInstance, nullptr, volume, technique, 1, &light);
+            BSRenderPass point(BSDFLightShader_pInstance, nullptr, volume, technique, 1, &plight);
             if (volume)
                 volume->DecRefCount();
             point.flags.noBatch = false;
@@ -1046,21 +1046,21 @@ void DeferredLightsImpl() {
                 BSBatchRenderer::EndPass();
                 newBatch = true;
             } else {
-                shader->SetupPointLightGeometry(light, point.technique, newBatch);
+                shader->SetupPointLightGeometry(plight, point.technique, newBatch);
                 BSBatchRenderer::Draw(&point);
                 newBatch = false;
             }
             if (BSShaderManager_St_usDebugMode == 0x20) {
                 SetBlend(kBlendAdditive);
                 BSGeometry* sphere = static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->debugSphere;
-                sphere->world.m_Translate = light->light->world.m_Translate;
-                sphere->world.m_fScale = light->light->radius;
+                sphere->world.m_Translate = plight->light->world.m_Translate;
+                sphere->world.m_fScale = plight->light->radius;
                 sphere->world.m_Rotate = NiMatrix3_IDENTITY;
                 BSRenderPass* debug = sphere->shaderProperty->GetRenderPasses(sphere, 0xff, DrawWorld_spDrawWorldAccum)->first;
                 DrawPass(*debug);
             }
-            if (light->lensFlare)
-                BSImagespaceShaderLensFlare::QueueLight(light);
+            if (plight->lensFlare)
+                BSImagespaceShaderLensFlare::QueueLight(plight);
         }
         BSBatchRenderer::EndPass();
         SetCull(kCullBack);
@@ -1073,39 +1073,39 @@ void DeferredLightsImpl() {
     // Recheck queued shadow lights against the current camera and portal visibility.
     if (DrawWorld_pShadowSceneNode->shadowLightCount) {
         for (unsigned int i = 0; i < DrawWorld_pShadowSceneNode->shadowListSize; ++i) {
-            BSLight* light = ShadowSceneNode_GetShadowLight(DrawWorld_pShadowSceneNode, i);
-            BSShadowLight* shadow = static_cast<BSShadowLight*>(light);
-            if ((light->light->flags & 1) || light->skipShadow || !shadow->UpdateCameras(DrawWorld_pCamera))
+            BSLight* plight = ShadowSceneNode_GetShadowLight(DrawWorld_pShadowSceneNode, i);
+            BSShadowLight* shadow = static_cast<BSShadowLight*>(plight);
+            if ((plight->light->flags & 1) || plight->skipShadow || !shadow->UpdateCameras(DrawWorld_pCamera))
                 continue;
             PortalObject* portal = shadow->shadowMaps->portalObject;
             if (!portal || !portal->portalEntry || !DrawWorld_pDrawWorldGeomListCullProc0->GetPortalEntry()->GetHasSharedVisibleRoom(portal->portalEntry))
                 continue;
             DrawWorld_pShadowSceneNode->UpdateQueuedLight(shadow);
-            if (light->renderIndex == 0xff || (light->light->flags & 1))
+            if (plight->renderIndex == 0xff || (plight->light->flags & 1))
                 continue;
             shadow->Accumulate(&DrawWorld_kCullingGroup);
 
             if (shadow->shadowMaps->renderTarget != -1) {
                 unsigned int technique = shadow->IsDualParabolic() ? 8 : (shadow->IsParabolic() ? 0x10 : 0x20);
                 technique |= BSDFLightShaderCommonFeatures::ConvertFilterSettingToFeature(BSDFLightShader_uiNonOrthoFilter);
-                if (light->feature11)
+                if (plight->feature11)
                     technique |= 0x800;
-                else if (light->feature9)
+                else if (plight->feature9)
                     technique |= 0x200;
-                if (light->feature14)
+                if (plight->feature14)
                     technique |= 0x4000;
-                if (light->feature15)
+                if (plight->feature15)
                     technique |= 0x8000;
-                if (light->projectedTexture)
+                if (plight->projectedTexture)
                     technique |= 0x1000;
                 BSGeometry* volume = shadow->volume;
                 if (volume) {
                     volume->IncRefCount();
                     volume->DecRefCount();
                 }
-                const bool useStencil = light->drawStencil;
+                const bool useStencil = plight->drawStencil;
                 {
-                    BSRenderPass shadowed(BSDFLightShader_pInstance, nullptr, volume, technique, 1, &light);
+                    BSRenderPass shadowed(BSDFLightShader_pInstance, nullptr, volume, technique, 1, &plight);
                     shadowed.flags.group = 0;
                     shadowed.flags.noBatch = false;
                     BSGraphics_gRenderer.AlphaBlendStateSetMode(kBlendOff);
@@ -1146,12 +1146,12 @@ void DeferredLightsImpl() {
                     BSGraphics_gRenderer.DepthStencilStateSetExMode(kStencilOff);
 
                     if (BSShaderManager_St_usDebugMode == 0x20) {
-                        volume->world.m_Translate = light->light->world.m_Translate;
+                        volume->world.m_Translate = plight->light->world.m_Translate;
                         if (shadow->IsSpot()) {
                             volume->world.m_fScale = 1.0f;
-                            volume->SetWorldRotate(light->light->world.m_Rotate);
+                            volume->SetWorldRotate(plight->light->world.m_Rotate);
                         } else {
-                            volume->world.m_fScale = light->light->radius;
+                            volume->world.m_fScale = plight->light->radius;
                             volume->SetWorldRotate(NiMatrix3_IDENTITY);
                         }
                         DrawPass(*(volume->shaderProperty->GetRenderPasses(volume, 0xff, DrawWorld_spDrawWorldAccum)->first));
@@ -1169,9 +1169,9 @@ void DeferredLightsImpl() {
                     {
                         ImageSpaceEffect* slice = ImageSpaceManager_pInstance->effects->effects[0xaa];
                         static_cast<ImageSpaceVLSEffect*>(slice)->scatteringLight = shadow;
-                        ImageSpaceTexture stencilTexture;
-                        stencilTexture.SetTextureDepthBuffer(1);
-                        slice->SetTexture(1, &stencilTexture, kPointFilter);
+                        ImageSpaceTexture depthtex;
+                        depthtex.SetTextureDepthBuffer(1);
+                        slice->SetTexture(1, &depthtex, kPointFilter);
                     }
                     static_cast<ImageSpaceVLSEffect*>(ImageSpaceManager_pInstance->effects->effects[0xab])->scatteringLight = shadow;
                     static_cast<ImageSpaceVLSEffect*>(ImageSpaceManager_pInstance->effects->effects[0xac])->scatteringLight = shadow;
@@ -1181,8 +1181,8 @@ void DeferredLightsImpl() {
                     ImageSpaceEffectVLS::SetEnabled(true);
                 }
             }
-            if (light->lensFlare)
-                BSImagespaceShaderLensFlare::QueueLight(light);
+            if (plight->lensFlare)
+                BSImagespaceShaderLensFlare::QueueLight(plight);
         }
         BSShaderManager::GetShader(5)->RestoreGeometry(nullptr);
     }

@@ -4,21 +4,21 @@
 
 // @f4 0x1428db980
 // 0 for 0, otherwise the bit 1 << (value + 18).
-uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t value)
+uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t auiSetting)
 {
-    if (!value) {
+    if (!auiSetting) {
         return 0;
     }
-    return 1 << (value + 18);
+    return 1 << (auiSetting + 18);
 }
 
 // @f4 0x1428db9a0
 // BSDFLightShaderVertexConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
-const char* BSDFLightShaderVertexConstants_GetString(uint32_t index)
+const char* BSDFLightShaderVertexConstants_GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "WorldViewProj";
@@ -29,9 +29,9 @@ const char* BSDFLightShaderVertexConstants_GetString(uint32_t index)
 
 // @f4 0x1428db9c0
 // 4 for zero, 0 otherwise.
-uint32_t BSDFLightShaderVertexConstants_GetSize(int32_t value)
+uint32_t BSDFLightShaderVertexConstants_GetSize(int32_t auiIndex)
 {
-    return value ? 0 : 4;
+    return auiIndex ? 0 : 4;
 }
 
 // @f4 0x1428db9e0
@@ -41,9 +41,9 @@ namespace BSDFLightShaderPixelConstants {
 
 // Returns the shader constant name for a BSDF light pixel shader constant index.
 // src: PC_PDB_2019 0x1428db9e0
-const char* BSDFLightShaderPixelConstants::GetString(uint32_t index)
+const char* BSDFLightShaderPixelConstants::GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 1:
         return "LightVector";
     case 2:
@@ -85,10 +85,10 @@ const char* BSDFLightShaderPixelConstants::GetString(uint32_t index)
 
 // @f4 0x1428dbae0
 // Maps a type code (with its flag byte) to a category: 9 depends on flag bit 1
-uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiType, uint8_t aucFlags) {
-    if (auiType == 9)
-        return (aucFlags & 2) | 4;
-    switch (auiType) {
+uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiIndex, uint8_t auiTechnique) {
+    if (auiIndex == 9)
+        return (auiTechnique & 2) | 4;
+    switch (auiIndex) {
     case 0: case 1: case 2: case 3: case 4: case 5:
     case 7: case 8: case 10:
     case 12: case 13: case 14: case 15: case 16:
@@ -182,93 +182,93 @@ inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keywo
 // Fills the caller's list with the shader keywords selected by a light's flag
 // word and returns it.  src: reasoned name from the keyword strings it writes
 // and the caller-supplied list it returns.
-LightKeyword* BuildLightKeywordList(unsigned int flags, LightKeyword* out)
+LightKeyword* BuildLightKeywordList(unsigned int auiTechniqueID, LightKeyword* apMacros)
 {
     unsigned int count = 0;
 
-    if (flags & 0x00000001) {
-        AddKeyword(out, count, "DIRECTIONAL", "");
+    if (auiTechniqueID & 0x00000001) {
+        AddKeyword(apMacros, count, "DIRECTIONAL", "");
     }
-    if (flags & 0x00000002) {
-        AddKeyword(out, count, "DIRECTIONAL", "");
-        AddKeyword(out, count, "SHADOW", "");
+    if (auiTechniqueID & 0x00000002) {
+        AddKeyword(apMacros, count, "DIRECTIONAL", "");
+        AddKeyword(apMacros, count, "SHADOW", "");
     }
-    if (flags & 0x00000004) {
-        AddKeyword(out, count, "POINTOMNI", "");
+    if (auiTechniqueID & 0x00000004) {
+        AddKeyword(apMacros, count, "POINTOMNI", "");
     }
-    if (flags & 0x00000008) {
-        AddKeyword(out, count, "POINTOMNI", "");
-        AddKeyword(out, count, "SHADOW", "");
+    if (auiTechniqueID & 0x00000008) {
+        AddKeyword(apMacros, count, "POINTOMNI", "");
+        AddKeyword(apMacros, count, "SHADOW", "");
     }
-    if (flags & 0x00002000) {
-        AddKeyword(out, count, "POINTOMNI", "");
-        AddKeyword(out, count, "HALFOMNI", "");
+    if (auiTechniqueID & 0x00002000) {
+        AddKeyword(apMacros, count, "POINTOMNI", "");
+        AddKeyword(apMacros, count, "HALFOMNI", "");
     }
-    if (flags & 0x00000010) {
-        AddKeyword(out, count, "POINTOMNI", "");
-        AddKeyword(out, count, "SHADOW", "");
-        AddKeyword(out, count, "HALFOMNI", "");
+    if (auiTechniqueID & 0x00000010) {
+        AddKeyword(apMacros, count, "POINTOMNI", "");
+        AddKeyword(apMacros, count, "SHADOW", "");
+        AddKeyword(apMacros, count, "HALFOMNI", "");
     }
-    if (flags & 0x00000020) {
-        AddKeyword(out, count, "POINTSPOT", "");
-        AddKeyword(out, count, "SHADOW", "");
+    if (auiTechniqueID & 0x00000020) {
+        AddKeyword(apMacros, count, "POINTSPOT", "");
+        AddKeyword(apMacros, count, "SHADOW", "");
     }
-    if (flags & 0x00000140) {
-        AddKeyword(out, count, "OVERDRAW", "");
+    if (auiTechniqueID & 0x00000140) {
+        AddKeyword(apMacros, count, "OVERDRAW", "");
     }
-    if (flags & 0x00000800) {
-        AddKeyword(out, count, "ATTENUATION_ONLY", "");
-    } else if (flags & 0x00000200) {
-        AddKeyword(out, count, "SPECULAR", "");
+    if (auiTechniqueID & 0x00000800) {
+        AddKeyword(apMacros, count, "ATTENUATION_ONLY", "");
+    } else if (auiTechniqueID & 0x00000200) {
+        AddKeyword(apMacros, count, "SPECULAR", "");
     }
-    if (flags & 0x00000400) {
-        AddKeyword(out, count, "SPOT", "");
+    if (auiTechniqueID & 0x00000400) {
+        AddKeyword(apMacros, count, "SPOT", "");
     }
-    if (flags & 0x00001000) {
-        AddKeyword(out, count, "GOBOPROJECTION", "");
+    if (auiTechniqueID & 0x00001000) {
+        AddKeyword(apMacros, count, "GOBOPROJECTION", "");
     }
-    if (flags & 0x00004000) {
-        AddKeyword(out, count, "IGNOREROUGHNESS", "");
+    if (auiTechniqueID & 0x00004000) {
+        AddKeyword(apMacros, count, "IGNOREROUGHNESS", "");
     }
-    if (flags & 0x00008000) {
-        AddKeyword(out, count, "IGNORERIM", "");
+    if (auiTechniqueID & 0x00008000) {
+        AddKeyword(apMacros, count, "IGNORERIM", "");
     }
-    if (flags & 0x00020000) {
-        AddKeyword(out, count, "AMBIENT", "");
+    if (auiTechniqueID & 0x00020000) {
+        AddKeyword(apMacros, count, "AMBIENT", "");
     }
-    if (flags & 0x00040000) {
-        AddKeyword(out, count, "SHADOW_ONLY", "");
+    if (auiTechniqueID & 0x00040000) {
+        AddKeyword(apMacros, count, "SHADOW_ONLY", "");
     }
-    if (flags & 0x01000000) {
-        AddKeyword(out, count, "BLENDSPLIT", "");
+    if (auiTechniqueID & 0x01000000) {
+        AddKeyword(apMacros, count, "BLENDSPLIT", "");
     }
-    if (flags & 0x00080000) {
-        AddKeyword(out, count, "FILTER_PCF1", "");
-    } else if (flags & 0x00100000) {
-        AddKeyword(out, count, "FILTER_PCF9", "");
-    } else if (flags & 0x00200000) {
-        AddKeyword(out, count, "FILTER_POISSON", "");
-    } else if (flags & 0x00400000) {
-        AddKeyword(out, count, "FILTER_PCSS", "");
-    } else if (flags & 0x00800000) {
-        AddKeyword(out, count, "FILTER_PCSSPOISSON", "");
+    if (auiTechniqueID & 0x00080000) {
+        AddKeyword(apMacros, count, "FILTER_PCF1", "");
+    } else if (auiTechniqueID & 0x00100000) {
+        AddKeyword(apMacros, count, "FILTER_PCF9", "");
+    } else if (auiTechniqueID & 0x00200000) {
+        AddKeyword(apMacros, count, "FILTER_POISSON", "");
+    } else if (auiTechniqueID & 0x00400000) {
+        AddKeyword(apMacros, count, "FILTER_PCSS", "");
+    } else if (auiTechniqueID & 0x00800000) {
+        AddKeyword(apMacros, count, "FILTER_PCSSPOISSON", "");
     }
-    if (flags & 0x04000000) {
-        AddKeyword(out, count, "CHARACTER_LIGHT", "");
+    if (auiTechniqueID & 0x04000000) {
+        AddKeyword(apMacros, count, "CHARACTER_LIGHT", "");
     }
     if (BSShaderManager_St_bDeferredRGBSpec) {
-        AddKeyword(out, count, "RGBSPEC", "");
+        AddKeyword(apMacros, count, "RGBSPEC", "");
     }
 
-    if (flags & 0x00010000) {
-        AddKeyword(out, count, "DIRSPLITS", "1");
+    if (auiTechniqueID & 0x00010000) {
+        AddKeyword(apMacros, count, "DIRSPLITS", "1");
     } else {
-        AddKeyword(out, count, "DIRSPLITS", (flags & 0x08000000) ? "3" : "2");
+        AddKeyword(apMacros, count, "DIRSPLITS", (auiTechniqueID & 0x08000000) ? "3" : "2");
     }
 
-    out[count].keyword = 0;
-    out[count].value = 0;
-    return out;
+    apMacros[count].keyword = 0;
+    apMacros[count].value = 0;
+    return apMacros;
 }
 
 // @f4 0x1428dbfb0
@@ -281,13 +281,13 @@ int BSDFLightShaderMacros_GetVertexShaderID()
 // name: caller BSDFLightShader::SetupTechnique
 
 // src: reasoned name (clears the bits of a form's change flags that are not allowed to persist)
-uint32_t BSDFLightShader_SanitizeTechniqueFlags(uint32_t flags)
+uint32_t BSDFLightShader_SanitizeTechniqueFlags(uint32_t auiID)
 {
-    if (flags & 0x140)
-        flags &= 0xf801257f;
-    if (!(flags & 0x4003a))
-        flags &= 0xfc07ff7f;
-    return flags;
+    if (auiID & 0x140)
+        auiID &= 0xf801257f;
+    if (!(auiID & 0x4003a))
+        auiID &= 0xfc07ff7f;
+    return auiID;
 }
 
 // @f4 0x1428dbff0

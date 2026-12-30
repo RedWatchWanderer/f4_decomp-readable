@@ -1074,7 +1074,7 @@ public:
 
 // src: PC_PDB_2019 0x1407fcdc0
 template <>
-uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent& value)
+uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1082,7 +1082,7 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSStoryEvent));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSStoryEvent*>(data) + index) BGSStoryEvent(value);
+        new (static_cast<BGSStoryEvent*>(data) + index) BGSStoryEvent(aValue);
     }
     return index;
 }

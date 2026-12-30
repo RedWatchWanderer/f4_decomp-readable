@@ -317,32 +317,32 @@ bool NVHBAO_QEnabled();
 void BSGraphics_CheckCurrentThread();
 
 // src: RTTI (BSDFCompositeShader, virtual slot 2): sets up the shaders and render state for a technique
-bool BSDFCompositeShader::SetupTechnique(uint32_t technique)
+bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
 {
-    uint32_t vertexShader = BSDFCompositeShaderMacros_GetVertexShaderID(technique);
-    uint32_t pixelShader = BSDFCompositeShaderMacros_GetPixelShaderID(technique);
+    uint32_t vertexShader = BSDFCompositeShaderMacros_GetVertexShaderID(auiCurrentPass);
+    uint32_t pixelShader = BSDFCompositeShaderMacros_GetPixelShaderID(auiCurrentPass);
     bool ok = BSShader_BeginTechnique(this, vertexShader, 0, 0, pixelShader);
     if (ok) {
 
-        RenderField<uint32_t>(this, 0x118) = technique;
-        RenderField<uint32_t>(this, 0x11c) = technique & 7;
+        RenderField<uint32_t>(this, 0x118) = auiCurrentPass;
+        RenderField<uint32_t>(this, 0x11c) = auiCurrentPass & 7;
 
-        if (technique & 0x100000) {
+        if (auiCurrentPass & 0x100000) {
             CURRENT_STAGE(s);
             s->SetDepthMode(2);
         } else {
             CURRENT_STAGE(s);
             s->SetDepthMode(1);
         }
-        if (technique & 0x10) {
+        if (auiCurrentPass & 0x10) {
             CURRENT_STAGE(s);
             s->SetCullMode(1);
         } else {
             CURRENT_STAGE(s);
             s->SetCullMode(6);
         }
-        if (!(technique & 8) && !(technique & 0x20)) {
-            if (technique & 0x800) {
+        if (!(auiCurrentPass & 8) && !(auiCurrentPass & 0x20)) {
+            if (auiCurrentPass & 0x800) {
                 {
                     CURRENT_STAGE(s);
                     s->MarkStencilMode(0);
@@ -384,7 +384,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t technique)
         }
 
         ShaderBufferSlot* slot = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
-        if ((technique & 0x800) || (technique & 0x100)) {
+        if ((auiCurrentPass & 0x800) || (auiCurrentPass & 0x100)) {
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xa, 2, 0);
             {
                 CURRENT_STAGE(s);
@@ -456,7 +456,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t technique)
             s->SetFilterMode(9, 3);
         }
 
-        if (technique & 0x20) {
+        if (auiCurrentPass & 0x20) {
             TextureBinding* texture = BSDFCompositeShaderEnvmapAccumulator_GetTextureArray();
             TextureView* view = texture ? texture->view : 0;
             {
@@ -477,7 +477,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t technique)
                 s->SetSampler(14, 0, 2);
             }
         }
-        if (technique & 0x200) {
+        if (auiCurrentPass & 0x200) {
             uint32_t mode = (!ImageSpaceEffectScalableAmbientObscuranceCS_IsDownscaled || NVHBAO_QEnabled()) ? 0x25 : 0x27;
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 9, mode, 0);
             CURRENT_STAGE(s);
@@ -1140,7 +1140,7 @@ struct BSDFCompositeShader {
     void BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int frame, bool flag);
 };
 
-void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int frame, bool flag) {
+void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int uiInstanceStartIdx, bool abDecalTSNormal) {
     bool masked = false;
     uint32_t newTechnique = 0x1010;
     StringEntry* overlay = material->overlayTexture.entry;
@@ -1153,7 +1153,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     }
     if (!(0.0f >= BSShaderManager_St->effectStrength))
         newTechnique |= 0x20000;
-    if (flag)
+    if (abDecalTSNormal)
         newTechnique |= 0x2000;
     if (newTechnique != technique) {
         technique = newTechnique;
@@ -1176,7 +1176,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     }
     index = BSShader_pCurrentVertexShader->constantIndex[0x11];
     if (index != 0xff)
-        ((int32_t*)vertexGroup->data)[index] = frame;
+        ((int32_t*)vertexGroup->data)[index] = uiInstanceStartIdx;
     index = BSShader_pCurrentPixelShader->constantIndex[5];
     if (index != 0xff) {
         size_t slot = index;
@@ -1446,9 +1446,9 @@ namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDFCompositeShader_lambda_dba88a61_operator_call(void*, void** handle)
+bool BSDFCompositeShader_lambda_dba88a61_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call
@@ -1458,9 +1458,9 @@ namespace ns_BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl(void* apArg)
+bool BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl

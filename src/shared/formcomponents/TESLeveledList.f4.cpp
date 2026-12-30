@@ -81,18 +81,18 @@ struct TESLeveledList {
                                 signed char chanceNone, TESForm *form,
                                 ContainerItemExtra *itemExtra);
 };
-LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short level,
-                                              unsigned short amount,
-                                              signed char chanceNone,
-                                              TESForm *form,
-                                              ContainerItemExtra *itemExtra) {
+LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
+                                              unsigned short asCount,
+                                              signed char acChanceNone,
+                                              TESForm *apForm,
+                                              ContainerItemExtra *apExtra) {
   MemoryScope memory;
   unsigned char pos = 0;
   LEVELED_OBJECT *old = leveledLists;
   LEVELED_OBJECT *replacement = 0;
   if (old) {
     for (; pos < count; ++pos) {
-      if (old[pos].level > level)
+      if (old[pos].level > asLevel)
         break;
       if (!old[pos].form) {
         replacement = old;
@@ -103,11 +103,11 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short level,
   if (!replacement)
     replacement = new LEVELED_OBJECT[count + 1];
   LEVELED_OBJECT *entry = &replacement[pos];
-  entry->form = form;
-  entry->level = level;
-  entry->count = amount;
-  entry->itemExtra = itemExtra;
-  entry->chanceNone = chanceNone;
+  entry->form = apForm;
+  entry->level = asLevel;
+  entry->count = asCount;
+  entry->itemExtra = apExtra;
+  entry->chanceNone = acChanceNone;
   if (replacement != old) {
     if (pos)
       memcpy_s(replacement, (count + 1) * sizeof(LEVELED_OBJECT), old,
@@ -242,16 +242,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x14015c690
-void TESLeveledList::RemoveArrayIndices(const BSScrapArray<uint8_t>& indices)
+void TESLeveledList::RemoveArrayIndices(const BSScrapArray<uint8_t>& arIndices)
 {
-    uint8_t newCount = baseListCount - static_cast<uint8_t>(indices.size());
+    uint8_t newCount = baseListCount - static_cast<uint8_t>(arIndices.size());
     if (newCount < baseListCount) {
         LEVELED_OBJECT* newLists = 0;
         if (newCount) {
             newLists = new LEVELED_OBJECT[newCount];
             uint32_t keptCount = 0;
             for (uint8_t i = 0; i < baseListCount; ++i) {
-                if (indices.Find(i) == BSScrapArray<uint8_t>::kNotFound) {
+                if (arIndices.Find(i) == BSScrapArray<uint8_t>::kNotFound) {
                     LEVELED_OBJECT& kept = newLists[keptCount++];
                     LEVELED_OBJECT& old = leveledLists[i];
                     kept.form = old.form;

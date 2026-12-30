@@ -272,7 +272,7 @@ public:
   void OnVisible(const NiCamera &camera, bool update);
 };
 
-void BSFadeNode::OnVisible(const NiCamera &camera, bool update) {
+void BSFadeNode::OnVisible(const NiCamera &aCamera, bool abLockLightAdd) {
   if (BSFadeNode_bDrawFadingEnabled && (!flag(15) || fadeAmount != 1.0f ||
                         currentFade != 1.0f || currentDecalFade != 1.0f)) {
     float maxAlpha = fadeAmount;
@@ -289,13 +289,13 @@ void BSFadeNode::OnVisible(const NiCamera &camera, bool update) {
       }
     }
     if (multType == 6 && BSFadeNode_fFadeDistanceOverride == -1.0f) {
-      FadeView view = {camera.x, camera.y, camera.z, camera.lodAdjust};
-      float distance;
-      ComputeFadeAmount(view, distance);
+      FadeView udData = {aCamera.x, aCamera.y, aCamera.z, aCamera.lodAdjust};
+      float fadjusteddist;
+      ComputeFadeAmount(udData, fadjusteddist);
       if (currentFade == 0.0f)
         currentDecalFade = 0.0f;
       if (flag(12))
-        BSFadeNode_DetermineMeshLODLevel(distance);
+        BSFadeNode_DetermineMeshLODLevel(fadjusteddist);
       if (!BSFadeNode_bFadeEnabled) {
         previousMaxA = 1.0f;
         currentDecalFade = 1.0f;
@@ -313,8 +313,8 @@ void BSFadeNode::OnVisible(const NiCamera &camera, bool update) {
           flags |= 1ull << 37;
       }
     } else {
-      FadeView view = {camera.x, camera.y, camera.z, camera.lodAdjust};
-      UpdateFadeAmount(maxAlpha, view);
+      FadeView udData = {aCamera.x, aCamera.y, aCamera.z, aCamera.lodAdjust};
+      UpdateFadeAmount(maxAlpha, udData);
       if (currentFade == 0.0f)
         currentDecalFade = 0.0f;
     }
@@ -324,9 +324,9 @@ void BSFadeNode::OnVisible(const NiCamera &camera, bool update) {
   if (!flag(51) && (flag(33) || context->updateAll ||
                     (currentFade < 1.0f && currentFade > 0.0f))) {
     if (worldBoundRadius < 150.0f)
-      ShadowSceneNode_UpdateQueuedObjectLightingStart(context, 0, 0, true, update);
+      ShadowSceneNode_UpdateQueuedObjectLightingStart(context, 0, 0, true, abLockLightAdd);
     else
-      ShadowSceneNode_UpdateQueuedObjectLightingStart(context, 0, 0, false, update);
+      ShadowSceneNode_UpdateQueuedObjectLightingStart(context, 0, 0, false, abLockLightAdd);
   }
 }
 }   // namespace ns_BSFadeNode_OnVisible_NiCamera
@@ -369,11 +369,11 @@ static inline float fadeStep(float duration) {
   return step < BSFadeNode_maxFadeIncrement ? step : BSFadeNode_maxFadeIncrement;
 }
 
-bool BSFadeNode::UpdateFadeAmount(float maxAlpha, const FadeUpdateData &view) {
-  float distance = 0.0f;
-  float visibility = ComputeFadeAmount(view, distance);
+bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData) {
+  float fadjusteddist = 0.0f;
+  float visibility = ComputeFadeAmount(arData, fadjusteddist);
   if (flag(12))
-    BSFadeNode_DetermineMeshLODLevel(distance);
+    BSFadeNode_DetermineMeshLODLevel(fadjusteddist);
   const unsigned __int64 visible = 1ull << 37;
   if (multType != 8 && frameCounter < BSFadeNode_iFadeCounter - 20 &&
       boundRadius < 600.0f) {
@@ -390,19 +390,19 @@ bool BSFadeNode::UpdateFadeAmount(float maxAlpha, const FadeUpdateData &view) {
       flags &= ~visible;
     }
   }
-  if ((!flag(38) && flag(37) && maxAlpha != 1.0f) || previousMaxA != 1.0f) {
-    if (multType == 3 && maxAlpha <= 1.0f) {
-      currentFade = maxAlpha;
+  if ((!flag(38) && flag(37) && afMaxAlpha != 1.0f) || previousMaxA != 1.0f) {
+    if (multType == 3 && afMaxAlpha <= 1.0f) {
+      currentFade = afMaxAlpha;
     } else {
       float step = fadeStep(BSFadeNode_fActorAlphaFadeSeconds);
-      if (maxAlpha > 1.5f) {
-        currentFade = maxAlpha - 2.0f;
-      } else if (maxAlpha < previousMaxA) {
+      if (afMaxAlpha > 1.5f) {
+        currentFade = afMaxAlpha - 2.0f;
+      } else if (afMaxAlpha < previousMaxA) {
         float next = previousMaxA - step;
-        currentFade = next > maxAlpha ? next : maxAlpha;
+        currentFade = next > afMaxAlpha ? next : afMaxAlpha;
       } else {
         float next = previousMaxA + step;
-        currentFade = next < maxAlpha ? next : maxAlpha;
+        currentFade = next < afMaxAlpha ? next : afMaxAlpha;
       }
     }
     previousMaxA = currentFade;
@@ -471,7 +471,7 @@ extern float BSShaderManager_St_fTimerValues_1;
 extern float BSFadeNode_fMeshLODFadeTime;
 extern void BSFadeNode_GetMeshLODFadeDistances(BSFadeNode*, float&, float&);
 
-void BSFadeNode::DetermineMeshLODLevel(float distance)
+void BSFadeNode::DetermineMeshLODLevel(float afDist)
 {
     const bool animate = frameCounter >= BSFadeNode_iFadeCounter - 20 && BSFadeNode_bFadeEnabled && BSFadeNode_bMeshLODEnabled;
     previousMeshLODLevel = currentMeshLODLevel;
@@ -481,10 +481,10 @@ void BSFadeNode::DetermineMeshLODLevel(float distance)
     if (!BSFadeNode_bMeshLODEnabled) {
         desired = 3;
     } else if ((meshLODFadingLevel == 2 && (currentFade == 1.0f || !animate)) || !BSFadeNode_bFadeEnabled) {
-        float nearLimit = 0.0f;
-        float farLimit = 0.0f;
-        BSFadeNode_GetMeshLODFadeDistances(this, nearLimit, farLimit);
-        desired = distance > nearLimit ? 1 : distance > farLimit ? 2 : 3;
+        float flevel1dist = 0.0f;
+        float flevel2dist = 0.0f;
+        BSFadeNode_GetMeshLODFadeDistances(this, flevel1dist, flevel2dist);
+        desired = afDist > flevel1dist ? 1 : afDist > flevel2dist ? 2 : 3;
     }
 
     if (animate) {
@@ -561,14 +561,14 @@ void BSFadeNode_MergeWorldBounds(BSFadeNode* actor);
 void BSFadeNode_ComputeGeomArray(BSFadeNode* actor);
 void BSFadeNode_ClearGeomArray(BSFadeNode* actor);
 
-void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* data, unsigned int flags)
+void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* arUpdateData, unsigned int aFlags)
 {
-    ++data->FadeNodeDepth;
+    ++arUpdateData->FadeNodeDepth;
 
     if (BSFadeNode_bFadeEnabled == 0)
     {
-        actor->fTimeSinceUpdate = data->fTime;
-        bool visible = 0.0f < data->fTime;
+        actor->fTimeSinceUpdate = arUpdateData->fTime;
+        bool visible = 0.0f < arUpdateData->fTime;
         if (visible)
         {
             if (BSFadeNode_pApplicationDefinedFrustrumTest != 0)
@@ -581,14 +581,14 @@ void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* data
         }
     }
 
-    unsigned int third = flags;
-    if (data->FadeNodeDepth == 1)
+    unsigned int third = aFlags;
+    if (arUpdateData->FadeNodeDepth == 1)
     {
-        data->RenderObjects = 0;
-        NiNode_UpdateSelectedDownwardPass(actor, data, third);
-        if (((unsigned char)(data->Flags >> 1) & 1) == 0)
+        arUpdateData->RenderObjects = 0;
+        NiNode_UpdateSelectedDownwardPass(actor, arUpdateData, third);
+        if (((unsigned char)(arUpdateData->Flags >> 1) & 1) == 0)
         {
-            unsigned int count = data->RenderObjects;
+            unsigned int count = arUpdateData->RenderObjects;
             if (count == actor->kGeomArraySize &&
                 ((unsigned char)(actor->m_uFlags >> 29) & 1) == 0)
             {
@@ -607,18 +607,18 @@ void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* data
     }
     else
     {
-        NiNode_UpdateSelectedDownwardPass(actor, data, third);
+        NiNode_UpdateSelectedDownwardPass(actor, arUpdateData, third);
     }
 
-    if (data->FadeNodeDepth == 1)
+    if (arUpdateData->FadeNodeDepth == 1)
     {
-        if (((unsigned char)(data->Flags >> 0x15) & 1) != 0)
+        if (((unsigned char)(arUpdateData->Flags >> 0x15) & 1) != 0)
             actor->m_uFlags |= 0x200000000ull;
         else
             actor->m_uFlags &= 0xfffffffdffffffffull;
-        data->Flags &= 0xffdfffff;
+        arUpdateData->Flags &= 0xffdfffff;
     }
-    --data->FadeNodeDepth;
+    --arUpdateData->FadeNodeDepth;
 }
 }   // namespace ns_BSFadeNode_UpdateSelectedDownwardPass
 

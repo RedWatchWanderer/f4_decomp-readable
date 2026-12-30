@@ -507,38 +507,38 @@ namespace
 }
 
 // `anonymous namespace'::TGenerateCombinedShape<BSTObjectArena<hknpBodyCinfo,BSTObjectArenaScrapAlignAlloc<16>,32>>  // src: PC_PDB_2019 0x141d91480
-hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>& bodies, hkVector4f& centerOut)
+hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>& bodies, hkVector4f& arCombinedBodyPosOUT)
 {
     hknpCompressedMeshShape* shape = 0;
 
-    hkAabb aabb;
-    aabb.setEmpty();
+    hkAabb combinedBodyAabb;
+    combinedBodyAabb.setEmpty();
     for (const hknpBodyCinfo& info : bodies)
     {
-        hkTransformf transform(info.m_orientation, info.m_position);
-        hkAabb shapeAabb;
-        info.m_shape->calcAabb(transform, shapeAabb);
-        aabb.includeAabb(shapeAabb);
+        hkTransformf bodyTransf(info.m_orientation, info.m_position);
+        hkAabb bodyAabb;
+        info.m_shape->calcAabb(bodyTransf, bodyAabb);
+        combinedBodyAabb.includeAabb(bodyAabb);
     }
 
-    aabb.getCenter(centerOut);
+    combinedBodyAabb.getCenter(arCombinedBodyPosOUT);
 
     CombinedData combinedData;
     for (const hknpBodyCinfo& info : bodies)
     {
         hkVector4f pos;
-        pos.setSub(info.m_position, centerOut);
-        hkTransformf transform(info.m_orientation, pos);
-        combinedData.AddShape(info.m_shape, transform, info.m_collisionFilterInfo, MaterialData(info));
+        pos.setSub(info.m_position, arCombinedBodyPosOUT);
+        hkTransformf bodyTransf(info.m_orientation, pos);
+        combinedData.AddShape(info.m_shape, bodyTransf, info.m_collisionFilterInfo, MaterialData(info));
     }
 
     if (!combinedData.Geometry.m_triangles.isEmpty() || !combinedData.ConvexShapesA.isEmpty())
     {
-        hknpDefaultCompressedMeshShapeCinfo cinfo(
+        hknpDefaultCompressedMeshShapeCinfo combinedMeshInfo(
             &combinedData.Geometry,
             combinedData.ConvexShapesA.begin(),
             combinedData.ConvexShapesA.getSize());
-        shape = new hknpCompressedMeshShape(cinfo);
+        shape = new hknpCompressedMeshShape(combinedMeshInfo);
 
         hknpBSMaterialProperties* matProps = new hknpBSMaterialProperties();
         matProps->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
@@ -978,38 +978,38 @@ namespace
 }
 
 // `anonymous namespace'::TGenerateCombinedShape<hkLocalArray<hknpBodyCinfo>>  // src: PC_PDB_2019 0x141d91a30
-hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo>& bodies, hkVector4f& centerOut)
+hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo>& bodies, hkVector4f& arCombinedBodyPosOUT)
 {
     hknpCompressedMeshShape* shape = 0;
 
-    hkAabb aabb;
-    aabb.setEmpty();
+    hkAabb combinedBodyAabb;
+    combinedBodyAabb.setEmpty();
     for (const hknpBodyCinfo& info : bodies)
     {
-        hkTransformf transform(info.m_orientation, info.m_position);
-        hkAabb shapeAabb;
-        info.m_shape->calcAabb(transform, shapeAabb);
-        aabb.includeAabb(shapeAabb);
+        hkTransformf bodyTransf(info.m_orientation, info.m_position);
+        hkAabb bodyAabb;
+        info.m_shape->calcAabb(bodyTransf, bodyAabb);
+        combinedBodyAabb.includeAabb(bodyAabb);
     }
 
-    aabb.getCenter(centerOut);
+    combinedBodyAabb.getCenter(arCombinedBodyPosOUT);
 
     CombinedData combinedData;
     for (const hknpBodyCinfo& info : bodies)
     {
         hkVector4f pos;
-        pos.setSub(info.m_position, centerOut);
-        hkTransformf transform(info.m_orientation, pos);
-        combinedData.AddShape(info.m_shape, transform, info.m_collisionFilterInfo, MaterialData(info));
+        pos.setSub(info.m_position, arCombinedBodyPosOUT);
+        hkTransformf bodyTransf(info.m_orientation, pos);
+        combinedData.AddShape(info.m_shape, bodyTransf, info.m_collisionFilterInfo, MaterialData(info));
     }
 
     if (!combinedData.Geometry.m_triangles.isEmpty() || !combinedData.ConvexShapesA.isEmpty())
     {
-        hknpDefaultCompressedMeshShapeCinfo cinfo(
+        hknpDefaultCompressedMeshShapeCinfo combinedMeshInfo(
             &combinedData.Geometry,
             combinedData.ConvexShapesA.begin(),
             combinedData.ConvexShapesA.getSize());
-        shape = new hknpCompressedMeshShape(cinfo);
+        shape = new hknpCompressedMeshShape(combinedMeshInfo);
 
         hknpBSMaterialProperties* matProps = new hknpBSMaterialProperties();
         matProps->m_MaterialA.setSize(combinedData.MaterialMap.QCount());

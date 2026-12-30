@@ -67,20 +67,20 @@ private:
 };
 
 // src: PC_PDB_2019 0x141b30200
-void BSInputDevice::CreateButtonEvent(int button, float deltaSecs, float previousValue, float value)
+void BSInputDevice::CreateButtonEvent(int aiButtonID, float afDelta, float afPrevValue, float afCurrValue)
 {
-    if (previousValue != 0.0f || value != 0.0f) {
+    if (afPrevValue != 0.0f || afCurrValue != 0.0f) {
         float heldDownSecs = 0.0f;
         InputButton* inputButton;
-        if (FindButton(button, inputButton) && previousValue != 0.0f) {
-            if (value != 0.0f) {
-                heldDownSecs = deltaSecs + inputButton->heldDownSecs;
+        if (FindButton(aiButtonID, inputButton) && afPrevValue != 0.0f) {
+            if (afCurrValue != 0.0f) {
+                heldDownSecs = afDelta + inputButton->heldDownSecs;
                 inputButton->heldDownSecs = heldDownSecs;
             } else {
                 heldDownSecs = inputButton->heldDownSecs;
                 inputButton->heldDownSecs = 0.0f;
             }
         }
-        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, button, value, heldDownSecs);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, aiButtonID, afCurrValue, heldDownSecs);
     }
 }

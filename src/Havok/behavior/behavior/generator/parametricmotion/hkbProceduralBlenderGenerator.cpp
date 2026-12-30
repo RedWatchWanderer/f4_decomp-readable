@@ -161,18 +161,18 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbProceduralBlenderGenerator_ctor(hkbProceduralBlenderGenerator* apArg1, Object2* apArg2)
+void* hkbProceduralBlenderGenerator_ctor(hkbProceduralBlenderGenerator* apArg1, Object2* other)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, other);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     apArg1->m78 = 0;
-    if (apArg2->m88 != 0)
+    if (other->m88 != 0)
     {
-        HkAddReference(apArg2->m88);
+        HkAddReference(other->m88);
     }
-    apArg1->m88 = apArg2->m88;
+    apArg1->m88 = other->m88;
     return apArg1;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_ctor
@@ -202,10 +202,10 @@ struct hkbProceduralBlenderGenerator
 
 void hkbProceduralBlenderGenerator_updateWeights(hkbProceduralBlenderGenerator*, void*);
 
-void hkbProceduralBlenderGenerator_activate(hkbProceduralBlenderGenerator* apArg1, void* apArg2)
+void hkbProceduralBlenderGenerator_activate(hkbProceduralBlenderGenerator* apArg1, void* context)
 {
-    apArg1->vf14(apArg2);
-    hkbProceduralBlenderGenerator_updateWeights(apArg1, apArg2);
+    apArg1->vf14(context);
+    hkbProceduralBlenderGenerator_updateWeights(apArg1, context);
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_activate
 
@@ -220,8 +220,8 @@ struct hkbProceduralBlenderGenerator {
     Vtable* vtable;
 };
 
-int hkbProceduralBlenderGenerator_getMaxNumChildren(hkbProceduralBlenderGenerator* self, uint8_t flag) {
-    if (flag & 1)
+int hkbProceduralBlenderGenerator_getMaxNumChildren(hkbProceduralBlenderGenerator* self, uint8_t flags) {
+    if (flags & 1)
         return 1;
     return ((int (*)(void*))self->vtable->unkf0)(self);
 }
@@ -384,18 +384,18 @@ struct Inner00 {
 extern void hkbGeneratorOutputUtils_copyGeneratorOutput(void* dst, void* src);
 extern void hkbReferencePoseGeneratorUtils_generateInternal(void* a, void* b, uint32_t c);
 
-void hkbProceduralBlenderGenerator_generate(hkbProceduralBlenderGenerator* self, void** a, void** b, void* c)
+void hkbProceduralBlenderGenerator_generate(hkbProceduralBlenderGenerator* self, void** context, void** activeChildrenOutput, void* output)
 {
     if (self->m_blender != 0)
     {
-        void* src = *b;
-        if (c == src)
+        void* src = *activeChildrenOutput;
+        if (output == src)
             return;
-        hkbGeneratorOutputUtils_copyGeneratorOutput(src, c);
+        hkbGeneratorOutputUtils_copyGeneratorOutput(src, output);
         return;
     }
 
-    Inner* inner = (Inner*)*a;
+    Inner* inner = (Inner*)*context;
     Inner78* i78 = (Inner78*)inner->field78;
     Inner20* i20 = (Inner20*)i78->field20;
     Inner30* i30 = (Inner30*)inner->field30;
@@ -603,17 +603,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbProceduralBlenderGenerator::setBlender(hkbBlenderGenerator* apArg2)
+void hkbProceduralBlenderGenerator::setBlender(hkbBlenderGenerator* blender)
 {
-    if (0 != apArg2)
+    if (0 != blender)
     {
-        HkAddReference(apArg2);
+        HkAddReference(blender);
     }
     if (m_blender != 0)
     {
         HkRemoveReference(m_blender);
     }
-    m_blender = apArg2;
+    m_blender = blender;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_setBlender
 

@@ -692,7 +692,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                         pz += d.z;
                         NiPoint3 newPos(d.x + px, d.y + py, pz);
                         NiPoint3 collisionPoint(d.x + px, d.y + py, pz);
-                        Actor* pCollidedActor = 0;
+                        Actor* pcollidedActor = 0;
                         TESObjectCELL* pCell = pPlayer2->pParentCell;
                         if (pCell)
                         {
@@ -700,7 +700,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                             if (pWorld)
                             {
                                 bhkCharacterController* pCharCtrl = Actor_GetCharController(pPlayer_2);
-                                bool bHit = CameraCaster::Pick(pWorld, pos, collisionPoint, pCollidedActor, 5.0f);
+                                bool bHit = CameraCaster::Pick(pWorld, pos, collisionPoint, pcollidedActor, 5.0f);
                                 newPos.z -= pPlayer_2->fEyeHeight;
                                 collisionPoint.z -= pPlayer_2->fEyeHeight;
 

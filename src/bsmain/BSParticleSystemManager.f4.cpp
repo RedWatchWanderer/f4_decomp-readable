@@ -71,11 +71,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141cd5970
-NiObject* BSParticleSystemManager::CreateClone(NiCloningProcess& arCloning)
+NiObject* BSParticleSystemManager::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x3B);
     BSParticleSystemManager* pkClone = new BSParticleSystemManager;
-    NiNode::CopyMembers(pkClone, arCloning);
+    NiNode::CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 }   // namespace ns_BSParticleSystemManager_CreateClone

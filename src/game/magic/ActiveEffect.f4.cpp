@@ -1618,13 +1618,13 @@ private:
 unsigned short ActiveEffect::FindNextUniqueID() const
 {
     if (pTarget) {
-        EffectIDArray ids(256);
+        EffectIDArray kfunctor(256);
         if (ActiveEffectList* effects = pTarget->GetActiveEffectList())
-            effects->CollectEffectIDs(ids);
-        QuickSort(ids);
+            effects->CollectEffectIDs(kfunctor);
+        QuickSort(kfunctor);
 
-        const unsigned int count = ids.size;
-        const unsigned short* idsData = ids.GetData();
+        const unsigned int count = kfunctor.size;
+        const unsigned short* idsData = kfunctor.GetData();
         unsigned short nextID = 0;
         unsigned short lastID = 0;
         for (unsigned int i = 0; i < count && !nextID; ++i) {

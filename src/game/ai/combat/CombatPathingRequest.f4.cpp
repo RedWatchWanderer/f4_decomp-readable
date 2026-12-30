@@ -687,9 +687,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal
 
@@ -724,9 +724,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal
 
@@ -761,9 +761,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard
 

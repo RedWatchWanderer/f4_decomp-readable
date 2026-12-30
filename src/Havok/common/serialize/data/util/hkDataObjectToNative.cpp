@@ -172,11 +172,11 @@ struct hkMemoryAllocator {
     virtual signed char* bufAlloc(int& count);
 };
 
-signed char* hkMemoryAllocator_bufAlloc_signed_char(hkMemoryAllocator* object, int& size)
+signed char* hkMemoryAllocator_bufAlloc_signed_char(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int count = size;
+    int count = reqNumInOut;
     signed char* result = object->bufAlloc(count);
-    size = count;
+    reqNumInOut = count;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_signed_char
@@ -190,11 +190,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative
@@ -208,11 +208,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_void(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_void(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_void
@@ -241,11 +241,11 @@ struct hkMemoryAllocator {
     virtual signed char* bufAlloc(int& count);
 };
 
-signed char* hkMemoryAllocator_bufAlloc_hkBool(hkMemoryAllocator* object, int& size)
+signed char* hkMemoryAllocator_bufAlloc_hkBool(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int count = size;
+    int count = reqNumInOut;
     signed char* result = object->bufAlloc(count);
-    size = count;
+    reqNumInOut = count;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkBool
@@ -314,11 +314,11 @@ public:
 
 // src: PC_PDB_2019 0x14193b610
 template <class T>
-T* hkMemoryAllocator::_bufAlloc(int& numElemsInOut)
+T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 {
-    int numBytes = numElemsInOut * (int)sizeof(T);
-    T* p = (T*)bufAlloc(numBytes);
-    numElemsInOut = numBytes / (int)sizeof(T);
+    int n = reqNumInOut * (int)sizeof(T);
+    T* p = (T*)bufAlloc(n);
+    reqNumInOut = n / (int)sizeof(T);
     return p;
 }
 
@@ -351,11 +351,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkStringPtr(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkStringPtr(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkStringPtr
@@ -389,11 +389,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_int64(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_int64(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_int64
@@ -1275,10 +1275,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }
@@ -1303,10 +1303,10 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t itemSize);
 
-PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* array, void* lock)
+PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x20);
+        hkArrayUtil_reserveMore(alloc, array, 0x20);
 
     return array->data + array->size++;
 }
@@ -1341,7 +1341,7 @@ struct CopyInfoOut
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
 
-void CopyInfoOut::addAlloc(void* ptr, int value)
+void CopyInfoOut::addAlloc(void* p, int value)
 {
     LocalEntryArray* array = &this->array;
 
@@ -1350,7 +1350,7 @@ void CopyInfoOut::addAlloc(void* ptr, int value)
 
     Alloc* entry = array->data + array->size;
     array->size++;
-    entry->unk00 = ptr;
+    entry->unk00 = p;
     entry->unk08 = value;
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc

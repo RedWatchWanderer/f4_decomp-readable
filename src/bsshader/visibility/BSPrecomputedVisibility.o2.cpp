@@ -47,7 +47,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned int Umbra_Tome_getStatus(unsigned __int64);
 
-unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 auiArg1)
+unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 apBuffer)
 {
 	if (pUmbraTome)
 	{
@@ -58,10 +58,10 @@ unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 auiArg1)
 	MemoryManager_Instance_cbuffer.Deallocate((void*)(pUmbraTome), true);
 	pUmbraTome = 0;
 	}
-	if (auiArg1)
+	if (apBuffer)
 	{
-	pUmbraTome = auiArg1;
-	unsigned int status = Umbra_Tome_getStatus(auiArg1);
+	pUmbraTome = apBuffer;
+	unsigned int status = Umbra_Tome_getStatus(apBuffer);
 	return !(unsigned int)status;
 	}
 	return 0;

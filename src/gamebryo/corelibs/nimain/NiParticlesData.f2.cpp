@@ -105,9 +105,9 @@ static inline void StreamReadArray(NiStream* stream, T* data, uint32_t count)
 void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)
 {
     NiObject_LoadBinary(self, &stream);
-    uint32_t linkID;
-    StreamRead(&stream, &linkID, 4);
-    NiStream_GetGroupFromID(&stream, linkID);
+    uint32_t uiID;
+    StreamRead(&stream, &uiID, 4);
+    NiStream_GetGroupFromID(&stream, uiID);
     StreamRead(&stream, &self->vertexCount, 2);
     uint8_t flagA;
     StreamRead(&stream, &flagA, 1);
@@ -116,28 +116,28 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)
     StreamRead(&stream, &flagB, 1);
     self->vertices = (NiPoint3*)NiMalloc_uint64(self->vertexCount * sizeof(NiPoint3));
     memset(self->vertices, 0, self->vertexCount * sizeof(NiPoint3));
-    uint16_t texSetCount;
-    StreamRead(&stream, &texSetCount, 2);
-    uint32_t extraFlags;
-    StreamRead(&stream, &extraFlags, 4);
+    uint16_t usunused;
+    StreamRead(&stream, &usunused, 2);
+    uint32_t uiunused;
+    StreamRead(&stream, &uiunused, 4);
     StreamRead(&stream, &flagB, 1);
     NiBound_LoadBinary(&self->bound, &stream);
-    uint8_t hasColors;
-    StreamRead(&stream, &hasColors, 1);
+    uint8_t bHasColor;
+    StreamRead(&stream, &bHasColor, 1);
     self->normals = (NiColorA*)NiMalloc_uint64(self->vertexCount * sizeof(NiColorA));
-    StreamRead(&stream, &texSetCount, 2);
+    StreamRead(&stream, &usunused, 2);
     NiStream_ReadLinkID(&stream);
     self->TextureA_Ptr = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
-    uint8_t hasWeights;
-    StreamRead(&stream, &hasWeights, 1);
-    if (hasWeights && stream.version < 0x13) {
+    uint8_t bRadii;
+    StreamRead(&stream, &bRadii, 1);
+    if (bRadii && stream.version < 0x13) {
         StreamReadArray(&stream, self->TextureA_Ptr, self->vertexCount);
     } else {
         for (uint16_t i = 0; i < self->vertexCount; ++i) self->TextureA_Ptr[i] = 1.0f;
     }
     StreamRead(&stream, &self->m_usDirtyFlags, 2);
-    uint8_t hasUnk50;
-    StreamRead(&stream, &hasUnk50, 1);
+    uint8_t bSize;
+    StreamRead(&stream, &bSize, 1);
     self->unk50 = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
     for (uint16_t i = 0; i < self->vertexCount; ++i) self->unk50[i] = 1.0f;
     {
@@ -171,17 +171,17 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)
         }
     }
     }
-    uint8_t hasTexSets;
-    StreamRead(&stream, &hasTexSets, 1);
-    if (hasTexSets) {
+    uint8_t bHasRotationAxes;
+    StreamRead(&stream, &bHasRotationAxes, 1);
+    if (bHasRotationAxes) {
         self->texSets = new NiAdditionalGeometryData[self->vertexCount];
         if (stream.version < 0x13) {
             for (uint16_t i = 0; i < self->vertexCount; ++i) NiPoint3_LoadBinary(&self->texSets[i], &stream);
         }
     }
-    uint8_t hasUnk70;
-    StreamRead(&stream, &hasUnk70, 1);
-    if (hasUnk70) {
+    uint8_t bHasTextureIndices;
+    StreamRead(&stream, &bHasTextureIndices, 1);
+    if (bHasTextureIndices) {
         self->unk70 = (uint8_t*)NiMalloc_uint64(self->vertexCount);
         memset(self->unk70, 0, self->vertexCount);
     }
@@ -214,10 +214,10 @@ struct SortData
 // One partition of [begin, end] around the value of the first index, then the same again on the
 // nearer half; the further half is left to this function's own loop, so only the smaller side is
 // ever short of a stack frame.
-void SortData::QuickSort(int begin, int end)
+void SortData::QuickSort(int aiLeft, int aiRight)
 {
-    int left = begin;
-    int right = end;
+    int left = aiLeft;
+    int right = aiRight;
 
     for (;;)
     {

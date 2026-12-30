@@ -44,10 +44,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ExteriorCellLoader_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool ExteriorCellLoader_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -69,8 +69,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool ExteriorCellLoader_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ExteriorCellLoader_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -617,7 +617,7 @@ struct Sub {
     int32_t unk14;
 };
 
-extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* buffer, uint32_t size)
+extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* apDescription, uint32_t aiBufferSize)
 {
     if (self->CellData_bInterior != 0) {
         void* p = self->CellData_pCell;
@@ -625,13 +625,13 @@ extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* 
             void** vtbl = *reinterpret_cast<void***>(p);
             int32_t ebx = reinterpret_cast<Sub*>(p)->unk14;
             const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(p);
-            BSsprintf_char_uint64(buffer, size, str_CellLoaderTask_for_interior_cell_s_08X, name, ebx);
+            BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_interior_cell_s_08X, name, ebx);
             return true;
         }
-        BSsprintf_char_uint64(buffer, size, str_CellLoaderTask_for_interior_cell_NONE_ca);
+        BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_interior_cell_NONE_ca);
         return true;
     }
-    BSsprintf_char_uint64(buffer, size, str_CellLoaderTask_for_cell_i_i, self->CellData_iX, self->CellData_iY);
+    BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_cell_i_i, self->CellData_iX, self->CellData_iY);
     return true;
 }
 }   // namespace ns_CellLoaderTask_GetDescription
@@ -1617,13 +1617,13 @@ extern void *pIOManager_2;
 extern bool IOManager_TryCancelTask(void *manager, void *task, bool wait);
 // src: reasoned — processes a task dependency and records the task's completion
 // result.
-uint32_t RecordTaskCompletion(void *context, void **task, bool *result) {
+uint32_t RecordTaskCompletion(void *context, void **arspTask, bool *arbRemove) {
   (void)context;
   void *dependency =
-      *reinterpret_cast<void **>(static_cast<uint8_t *>(*task) + 0x68);
+      *reinterpret_cast<void **>(static_cast<uint8_t *>(*arspTask) + 0x68);
   if (dependency)
     IOManager_TryCancelTask(pIOManager_2, dependency, false);
-  *result = IOManager_TryCancelTask(pIOManager_2, *task, false);
+  *arbRemove = IOManager_TryCancelTask(pIOManager_2, *arspTask, false);
   return 1;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl
@@ -1640,9 +1640,9 @@ struct Arg2
 extern unsigned __int64 pIOManager_2;
 void IOManager_CancelTask(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int ExteriorCellLoader_lambda_390961f0_operator_call(void*, void*, Arg2* apArg2)
+unsigned int ExteriorCellLoader_lambda_390961f0_operator_call(void*, void*, Arg2* arspTask)
 {
-	IOManager_CancelTask(pIOManager_2, apArg2->u0, 0);
+	IOManager_CancelTask(pIOManager_2, arspTask->u0, 0);
 	return 1;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_operator_call
@@ -1659,9 +1659,9 @@ struct Arg1
 extern unsigned __int64 pIOManager_2;
 void IOManager_CancelTask(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int ExteriorCellLoader_lambda_390961f0_helper_func_cdecl(void*, Arg1* apArg1)
+unsigned int ExteriorCellLoader_lambda_390961f0_helper_func_cdecl(void*, Arg1* arspTask)
 {
-	IOManager_CancelTask(pIOManager_2, apArg1->u0, 0);
+	IOManager_CancelTask(pIOManager_2, arspTask->u0, 0);
 	return 1;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_helper_func_cdecl
@@ -1706,10 +1706,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ExteriorCellLoader_lambda_7b22be9c_operator_call(const uint32_t& key, void* const& item)
+bool ExteriorCellLoader_lambda_7b22be9c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1722,10 +1722,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ExteriorCellLoader_lambda_e2875505_operator_call(const uint32_t& key, void* const& item)
+bool ExteriorCellLoader_lambda_e2875505_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1736,9 +1736,9 @@ namespace ns_ExteriorCellLoader_lambda_17b00bed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ExteriorCellLoader_lambda_17b00bed_operator_call(void*, void* entry)
+bool ExteriorCellLoader_lambda_17b00bed_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_17b00bed_operator_call
@@ -1771,8 +1771,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
 
-bool ExteriorCellLoader_lambda_89844855_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ExteriorCellLoader_lambda_89844855_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1790,10 +1790,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ExteriorCellLoader_lambda_89844855_helper_func_cdecl(ManagedObject* const& object)
+bool ExteriorCellLoader_lambda_89844855_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
@@ -1819,8 +1819,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool ExteriorCellLoader_lambda_ae255a08_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ExteriorCellLoader_lambda_ae255a08_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1838,10 +1838,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ExteriorCellLoader_lambda_ae255a08_helper_func_cdecl(ManagedObject* const& object)
+bool ExteriorCellLoader_lambda_ae255a08_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1913,11 +1913,11 @@ struct LinkedDoors {
     uint32_t ExteriorCellLoader_lambda_67051cf4_operator_call(void* apUnused, BSPointerHandle<TESObjectREFR>& arHandle);
 };
 
-uint32_t LinkedDoors::ExteriorCellLoader_lambda_67051cf4_operator_call(void*, BSPointerHandle<TESObjectREFR>& arHandle)
+uint32_t LinkedDoors::ExteriorCellLoader_lambda_67051cf4_operator_call(void*, BSPointerHandle<TESObjectREFR>& ahRef)
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, spRef);
-    TESObjectREFR* pRef = spRef;
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
+    TESObjectREFR* pRef = spref;
     if (pRef) {
         Context* pCtx = pContext;
         if (BGSOpenCloseForm::GetOpenState(pRef) == 1) {
@@ -1996,15 +1996,15 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1403939f0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, ExtractFunctor* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, ExtractFunctor* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
-                    *pred->outValue = cur->value;
+                if (cur->key == *arKey) {
+                    *arFunctor->outValue = cur->value;
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -2073,14 +2073,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140393b50
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -2186,13 +2186,13 @@ struct LoadTaskVisitor {
     return IOManager_TryCancelTask(pIOManager_2, object.ptr, 0);
   }
 };
-void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(ObjectTable *table, const LoadTaskVisitor &visit) {
-  ObjectIterator it = table->begin();
+void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(ObjectTable *table, const LoadTaskVisitor &aFunctor) {
+  ObjectIterator curr = table->begin();
   ObjectEntry *end = table->end();
-  while (it.current != end) {
-    if (visit(*it.current)) {
-      ObjectEntry *cursor = it.current;
-      ObjectEntry *const &entry = it.current;
+  while (curr.current != end) {
+    if (aFunctor(*curr.current)) {
+      ObjectEntry *cursor = curr.current;
+      ObjectEntry *const &entry = curr.current;
       if (entry) {
         ObjectEntry *removed = entry->next;
         if (removed) {
@@ -2221,12 +2221,12 @@ void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(ObjectTable *table
             value->release();
           ++table->freeCount;
         }
-        while (!ObjectIterator::occupiedOrEnd(cursor, it.end))
+        while (!ObjectIterator::occupiedOrEnd(cursor, curr.end))
           ++cursor;
       }
-      it.current = cursor;
+      curr.current = cursor;
     } else
-      it.advance();
+      curr.advance();
   }
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask
@@ -2253,10 +2253,10 @@ struct LoadedReferenceMap {
     void LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* value);
 };
 
-void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* value)
+void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* arFunctor)
 {
     BSReadWriteLock_LockForRead(this);
-    void* copy = value;
+    void* copy = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_67051cf4(&this->entry, &copy);
     if (this != 0) {
         BSReadWriteLock_UnlockRead(this);
@@ -2283,15 +2283,15 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_CellLoaderTask_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
+bool BSTScatterTableKernel_GetAt_CellLoaderTask_NoOpPreviousValueFunctor(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
-    if (entries) {
-        entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2333,18 +2333,18 @@ struct HashTable
     HashEntry* lastEntry;       // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, CellLoaderTask** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, CellLoaderTask** aValue)
 {
     HashEntry* found = 0;
-    if (entries)
+    if (apTable)
     {
-        uint64_t index = (uint64_t)(table->bucketCount - 1) & hash;
-        HashEntry* entry = &entries[index];
+        uint64_t index = (uint64_t)(table->bucketCount - 1) & auiHashValue;
+        HashEntry* entry = &apTable[index];
         if (entry)
         {
             if (entry->next)
             {
-                uint32_t id = *key;
+                uint32_t id = *aKey;
                 do
                 {
                     if (entry->key == id)
@@ -2362,12 +2362,12 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_
     if (result)
     {
         CellLoaderTask* value = found->value;
-        CellLoaderTask* old = *out;
+        CellLoaderTask* old = *aValue;
         if (old != value)
         {
             if (value)
                 _InterlockedIncrement(&value->iRefCount);
-            *out = value;
+            *aValue = value;
             if (old && _InterlockedDecrement(&old->iRefCount) == 0)
                 old->Delete(1);
         }
@@ -2419,7 +2419,7 @@ struct Table
     void BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback callback, bool freeEntries);
 };
 
-void Table::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback callback, bool freeEntries)
+void Table::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback aFunctor, bool abFreeMemory)
 {
     Entry* e = entries;
     if (e) {
@@ -2428,7 +2428,7 @@ void Table::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback call
             do {
                 --n;
                 if (e->used != 0) {
-                    callback(e, &e->value);
+                    aFunctor(e, &e->value);
                     CellLoaderTask* r = e->value;
                     e->used = 0;
                     if (r && AtomicDecrement(&r->iRefCount) == 0)
@@ -2437,7 +2437,7 @@ void Table::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback call
                 ++e;
             } while (n != 0);
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             Entry* p = entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2648,14 +2648,14 @@ struct ScatterTable {
     bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        ScatterKey k = key;
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        ScatterKey k = aKey;
         if (!slot->next) {
-            new (slot) ScatterEntry(k, val, sentinel);
+            new (slot) ScatterEntry(k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
@@ -2663,7 +2663,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -2678,7 +2678,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                     BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
+                        new (spare) ScatterEntry(aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -2687,7 +2687,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
+                        new (slot) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }
@@ -2714,12 +2714,12 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunct
 void BSTScatterTableBase_Rehash_CellLoaderTask(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_CellLoaderTask(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableKernel
@@ -2824,13 +2824,13 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_CellLoaderTask(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_CellLoaderTask(Table* table, uint32_t auiSize)
 {
     uint32_t capacity;
-    if (requested != 0) {
+    if (auiSize != 0) {
         capacity = 1;
         uint32_t steps = 31;
-        while (capacity < requested) {
+        while (capacity < auiSize) {
             if (steps-- == 0)
                 break;
             capacity += capacity;
@@ -2843,7 +2843,7 @@ Table* BSTScatterTableBase_ctor_CellLoaderTask(Table* table, uint32_t requested)
     table->mask = capacity;
     table->field_10 = &BSTScatterTableKernel_deadbeef_CellLoaderTask;
     Entry* entries;
-    if (requested != 0) {
+    if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
@@ -2851,7 +2851,7 @@ Table* BSTScatterTableBase_ctor_CellLoaderTask(Table* table, uint32_t requested)
         entries = 0;
     }
     table->entries = entries;
-    if (requested != 0 && entries != 0) {
+    if (auiSize != 0 && entries != 0) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             Entry* entry = entries;
@@ -3034,11 +3034,11 @@ struct PointerRecordeaee0
 	PointerRecordeaee0& BSTScatterTableEntry_operator_assign_CellLoaderTask(const PointerRecordeaee0& a_other);
 };
 
-PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_CellLoaderTask(const PointerRecordeaee0& a_other)
+PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_CellLoaderTask(const PointerRecordeaee0& aRhs)
 {
-	m_key = a_other.m_key;
+	m_key = aRhs.m_key;
 	RefObjectCountAt30* old = m_object.m_object;
-	RefObjectCountAt30* object = a_other.m_object.m_object;
+	RefObjectCountAt30* object = aRhs.m_object.m_object;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
@@ -3048,7 +3048,7 @@ PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_Cel
 			old->DecRefCount();
 		}
 	}
-	m_value = a_other.m_value;
+	m_value = aRhs.m_value;
 	return *this;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_CellLoaderTask
@@ -3062,9 +3062,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(RefCounted** apThis, RefCounted* const* arPtr)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *arPtr;
 	RefCounted* pOld = *apThis;
 	if (pOld != pNew)
 	{
@@ -3319,13 +3319,13 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_Add(Cls* self, RefCounted** src)
+extern "C" uint32_t BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_Add(Cls* self, RefCounted** arElem)
 {
     void* p = BSTObjectArena_Reserve_CellLoaderTask(self);
     if (p != nullptr) {
-        RefCounted* v = *src;
+        RefCounted* v = *arElem;
         *static_cast<RefCounted**>(p) = v;
-        RefCounted* r = *src;
+        RefCounted* r = *arElem;
         if (r != nullptr) {
             _InterlockedIncrement(&r->refCount);
         }
@@ -3371,9 +3371,9 @@ struct UintNiPointerCellLoaderTaskEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* UintNiPointerCellLoaderTaskEntryAllocator::BSTScatterTableHeapAllocator_Allocate_CellLoaderTask(uint32_t count)
+void* UintNiPointerCellLoaderTaskEntryAllocator::BSTScatterTableHeapAllocator_Allocate_CellLoaderTask(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintNiPointerCellLoaderTaskEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintNiPointerCellLoaderTaskEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CellLoaderTask
 
@@ -3489,24 +3489,24 @@ struct ChunkQueue {
 
 // Releases queued smart pointers and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[64]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -3564,12 +3564,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CellLoaderTask(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CellLoaderTask(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CellLoaderTask
 
@@ -3598,12 +3598,12 @@ struct Owner
 
 	void BSTHashMapBase_GetAt_CellLoaderTask(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_CellLoaderTask(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_CellLoaderTask(const uint32_t& aKey, void* aValue)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CellLoaderTask
 
@@ -3625,12 +3625,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3663,12 +3663,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_CellLoaderTask(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_CellLoaderTask(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_CellLoaderTask(const uint32_t& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CellLoaderTask
 
@@ -3693,15 +3693,15 @@ struct UintNiPointerCellLoaderTaskEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintNiPointerCellLoaderTaskEntry* UintNiPointerCellLoaderTaskEntryKernel::BSTScatterTableKernel_GetNewEntry_CellLoaderTask(UintNiPointerCellLoaderTaskEntry* entries)
+UintNiPointerCellLoaderTaskEntry* UintNiPointerCellLoaderTaskEntryKernel::BSTScatterTableKernel_GetNewEntry_CellLoaderTask(UintNiPointerCellLoaderTaskEntry* apTable)
 {
     UintNiPointerCellLoaderTaskEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -3765,15 +3765,15 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_CellLoaderTask(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
+bool BSTScatterTableKernel_QContainsKey_CellLoaderTask(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
-    if (entries) {
-        entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3807,16 +3807,16 @@ struct HashTable
     HashEntry* entries;   // 0x20
 };
 
-bool BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(HashTable* table, const unsigned int* key)
+bool BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(HashTable* table, const unsigned int* aKey)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3911,13 +3911,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_CellLoaderTask(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_CellLoaderTask(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_CellLoaderTask
 
@@ -3925,10 +3925,10 @@ bool BSTHashMapBase_Remove_CellLoaderTask(UnkOwner* a_this, const uint32_t* a_ke
 namespace ns_BSTScatterTableKernel_Remove_CellLoaderTask {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_CellLoaderTask(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_CellLoaderTask(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CellLoaderTask
 
@@ -3974,13 +3974,13 @@ struct RefScatterOwner {
     bool BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask(const uint32_t& key, RefPointer& out);
 };
 
-bool RefScatterOwner::BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask(const uint32_t& key, RefPointer& out)
+bool RefScatterOwner::BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask(const uint32_t& aKey, RefPointer& out)
 {
     RefScatterTable& map = table;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, aKey, 0);
     CopyValue copy = {&out};
-    return map.BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(map.entries, hash, key, copy);
+    return map.BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(map.entries, hash, aKey, copy);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask
 
@@ -3996,11 +3996,11 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_CellLoaderTask(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_CellLoaderTask(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CellLoaderTask
 
@@ -4045,9 +4045,9 @@ struct Table {
 
 // Erases an occupied entry from the scatter table and returns the next valid iterator.
 // src: PC_PDB_2019 0x140395b40
-Iter Table::RemoveAtImpl(Iter pos)
+Iter Table::RemoveAtImpl(Iter aWhere)
 {
-    Entry* cur = pos.cur;
+    Entry* cur = aWhere.cur;
     if (cur) {
         Entry* next = cur->next;
         if (next) {
@@ -4081,7 +4081,7 @@ Iter Table::RemoveAtImpl(Iter pos)
             ++freeCount;
         }
         bool go = true;
-        Entry* end = pos.end;
+        Entry* end = aWhere.end;
         while (go) {
             if (cur >= end || cur->next) {
                 go = false;
@@ -4092,7 +4092,7 @@ Iter Table::RemoveAtImpl(Iter pos)
     }
     Iter ret;
     ret.cur = cur;
-    ret.end = pos.end;
+    ret.end = aWhere.end;
     return ret;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask_Iterator
@@ -4116,13 +4116,13 @@ struct Table
 	void BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask(const uint32_t& aKey, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator
 
@@ -4147,7 +4147,7 @@ struct Object
 
 void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_CellLoaderTask(Object* object, bool flag)
+void BSTObjectArena_RemoveHeadPage_CellLoaderTask(Object* object, bool abFreeMemory)
 {
     Node* node = object->unknown008;
     Node* next = node->unknown200;
@@ -4162,7 +4162,7 @@ void BSTObjectArena_RemoveHeadPage_CellLoaderTask(Object* object, bool flag)
     {
         object->unknown030 = next;
     }
-    if (flag)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, node);
         object->unknown008 = next;
@@ -4191,12 +4191,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_CellLoaderTask(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_CellLoaderTask(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CellLoaderTask
 
@@ -4260,13 +4260,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CellLoaderTask(ScatterTab
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -4276,7 +4276,7 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAll
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -4285,7 +4285,7 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAll
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -4308,11 +4308,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_CellLoaderTask(map);
     }

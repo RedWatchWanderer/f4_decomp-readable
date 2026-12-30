@@ -115,18 +115,18 @@ extern "C" MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern "C" SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput; // src: STRING "bDialogueSwingCameraNewPlayerInput:Dialogue"
 
 // src: PC_PDB_2019 0x140ca2d00
-void MenuTopicManager::SetCanSkip(bool canSkip)
+void MenuTopicManager::SetCanSkip(bool abSkip)
 {
-    if (canSkip) {
-        NiPointer<TESObjectREFR> resolved;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(dialogueActorHandle, resolved);
-        ScopedDialogueActor actor(resolved.get());
+    if (abSkip) {
+        NiPointer<TESObjectREFR> spspeaker;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(dialogueActorHandle, spspeaker);
+        ScopedDialogueActor actor(spspeaker.get());
         if (actor.get() && !bCanSkip && bDialogueSwingCameraNewPlayerInput.uValue.b)
             pPlayer_2->StartDialogueRotation(nullptr, false);
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSkipInputEnabled = true;
         if (pPlayer_2->GetCurrentScene())
             pPlayer_2->GetCurrentScene()->SetDialogueSkippable();
-        bCanSkip = canSkip;
+        bCanSkip = abSkip;
         pPlayer_2->EnableDialogueSkipInput();
         return;
     }

@@ -208,9 +208,9 @@ extern void* IMovementPlannerAgent_StageString;  // an interface id
 
 // src: RTTI (slot 3 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
-void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlannerAgentNavmeshBounds* object, void* const* id)
+void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlannerAgentNavmeshBounds* object, void* const* arStage)
 {
-    void* key = *id;
+    void* key = *arStage;
     if (key == IMovementPathManagerAgent_StageString) {
         return object ? reinterpret_cast<char*>(object) + 0x20 : 0;
     }
@@ -368,11 +368,11 @@ void BSTArray_AppendTo_VelocityObstacle(void* bounds, void* navmesh);
 
 // src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. While the owner
 // (the pointer just before this base) is active, adds the context's navmesh (+0x58) to the bounds at +0x40.
-void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused, char* context)
+void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {
     Owner* owner = *reinterpret_cast<Owner**>(base - 8);
     if (owner->IsActive()) {
-        BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(context + 0x58));
+        BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(arRetData + 0x58));
     }
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta
@@ -514,14 +514,14 @@ void BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite* stream, 
 
 // src: RTTI (slot 11 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Saves the value
 // at +0x40, the floats at +0x44 and +0x48, the bounds at +0x58, the handle at +0x308 and the float at +0x310.
-void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamWrite* stream)
+void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamWrite* arStream)
 {
-    stream->WriteUInt32(agent->eState);
-    stream->WriteFloat(agent->fNormalizedDeceleration);
-    stream->WriteFloat(agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Write_VelocityObstacle(stream, agent->unk058);
-    stream->WriteHandle(agent->unk308);
-    stream->WriteFloat(agent->fNormalizedPathSpeed);
+    arStream->WriteUInt32(agent->eState);
+    arStream->WriteFloat(agent->fNormalizedDeceleration);
+    arStream->WriteFloat(agent->fTimeSinceLastRequest);
+    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->unk058);
+    arStream->WriteHandle(agent->unk308);
+    arStream->WriteFloat(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
 
@@ -564,21 +564,21 @@ void BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* stream, vo
 
 // src: RTTI (slot 12 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Loads what slot
 // 11 saves (a loaded 0 at +0x40 becomes -1).
-void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamRead& stream)
+void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamRead& arStream)
 {
     {
         uint32_t value;
-        stream.ReadUInt32(&value);
+        arStream.ReadUInt32(&value);
         agent->eState = value;
     }
-    stream.ReadFloat(&agent->fNormalizedDeceleration);
-    stream.ReadFloat(&agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Read_VelocityObstacle(&stream, agent->unk058);
-    stream.ReadHandle(agent->unk308);
+    arStream.ReadFloat(&agent->fNormalizedDeceleration);
+    arStream.ReadFloat(&agent->fTimeSinceLastRequest);
+    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->unk058);
+    arStream.ReadHandle(agent->unk308);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }
-    stream.ReadFloat(&agent->fNormalizedPathSpeed);
+    arStream.ReadFloat(&agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_LoadGame
 
@@ -880,7 +880,7 @@ struct ResourceDescriptorArray
 
 void BSTSmallArrayHeapAllocatorCore_Adopt(ResourceDescriptorArray* destination, ResourceDescriptorArray& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity);
 
-void BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4(ResourceDescriptorArray* array, ResourceDescriptorArray& source)
+void BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4(ResourceDescriptorArray* array, ResourceDescriptorArray& arOther)
 {
     if (array->Data())
     {
@@ -897,9 +897,9 @@ void BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4(ResourceDescriptor
         }
         array->count = 0;
     }
-    BSTSmallArrayHeapAllocatorCore_Adopt(array, source, source.count, 0xa8, sizeof(source.inlineStorage));
-    array->count = source.count;
-    source.count = 0;
+    BSTSmallArrayHeapAllocatorCore_Adopt(array, arOther, arOther.count, 0xa8, sizeof(arOther.inlineStorage));
+    array->count = arOther.count;
+    arOther.count = 0;
 }
 }   // namespace ns_BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4
 
@@ -959,13 +959,13 @@ struct Array
 void* PoolAlloc(Pool* pool);
 void VelocityObstacle_Polygon_ctor_2(void* dest, Element* src);
 
-bool BSTArray_AppendTo_VelocityObstacle(Array* self, Pool* pool)
+bool BSTArray_AppendTo_VelocityObstacle(Array* self, Pool* arDestObjectArena)
 {
     Element* it = self->begin();
     Element* end = self->end();
     for (; it != end; it = (Element*)((uint8_t*)it + 0xa8))
     {
-        void* allocated = PoolAlloc(pool);
+        void* allocated = PoolAlloc(arDestObjectArena);
         if (allocated)
         {
             VelocityObstacle_Polygon_ctor_2(allocated, it);
@@ -1143,11 +1143,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds
@@ -1285,14 +1285,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentNavmeshBounds;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentNavmeshBounds;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_ctor
@@ -1314,14 +1314,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-NiPoint3AScrapArray* NiPoint3AScrapArray::BSScrapArray(uint32_t count)
+NiPoint3AScrapArray* NiPoint3AScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 16  /* sizeof(NiPoint3A) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 16  /* sizeof(NiPoint3A) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_NiPoint3A_ctor
@@ -1343,14 +1343,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-NiPoint3AScrapBSTArray* NiPoint3AScrapBSTArray::BSTArray(uint32_t count)
+NiPoint3AScrapBSTArray* NiPoint3AScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 16  /* sizeof(NiPoint3A) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 16  /* sizeof(NiPoint3A) */);
     return this;
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_ctor
@@ -1507,14 +1507,14 @@ struct BufferReference
     BufferReference& BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation(SharedBuffer* replacement);
 };
 
-BufferReference& BufferReference::BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation(SharedBuffer* replacement)
+BufferReference& BufferReference::BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation(SharedBuffer* apRhs)
 {
     SharedBuffer* previous = buffer;
-    if (replacement != previous)
+    if (apRhs != previous)
     {
-        if (replacement)
-            _InterlockedIncrement(&replacement->references);
-        buffer = replacement;
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->references);
+        buffer = apRhs;
         BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(previous);
     }
     return *this;
@@ -1542,9 +1542,9 @@ struct Array {
 
 // Returns item `index` of a small-buffer array of 0xA8-byte items: stored inline at +0x8 while bit 31 of the first
 // field is set, otherwise in the block that +0x8 points to.
-Item* BSTArray_operator_index_MovementPlannerAgentNavmeshBounds(Array* array, uint32_t index)
+Item* BSTArray_operator_index_MovementPlannerAgentNavmeshBounds(Array* array, uint32_t aiIndex)
 {
-    return array->Data() + index;
+    return array->Data() + aiIndex;
 }
 }   // namespace ns_BSTArray_operator_index_MovementPlannerAgentNavmeshBounds
 
@@ -1569,9 +1569,9 @@ struct Array {
 
 // Returns item `index` of a small-buffer array of 0xA8-byte items: inline at +0x8 when bit 31 of the first field is
 // set, else in the heap block +0x8 points to.
-Item* BSTArray_operator_index_MovementPlannerAgentNavmeshBounds_2(Array* array, uint32_t index)
+Item* BSTArray_operator_index_MovementPlannerAgentNavmeshBounds_2(Array* array, uint32_t aiIndex)
 {
-    return array->Data() + index;
+    return array->Data() + aiIndex;
 }
 }   // namespace ns_BSTArray_operator_index_MovementPlannerAgentNavmeshBounds_2
 
@@ -1840,12 +1840,12 @@ struct ObstaclePolygon {
     uint32_t unkA0;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_ObstaclePolygon(Cls* self, ObstaclePolygon* other)
+extern "C" uint32_t BSTObjectArena_Add_ObstaclePolygon(Cls* self, ObstaclePolygon* arElem)
 {
     void* obj = BSTObjectArena_Reserve_ObstaclePolygon(self);
     if (obj != nullptr) {
-        VelocityObstacle_Polygon_ctor_2(obj, other);
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0xa0) = other->unkA0;
+        VelocityObstacle_Polygon_ctor_2(obj, arElem);
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0xa0) = arElem->unkA0;
     }
     return self->unk38 - 1;
 }
@@ -1880,11 +1880,11 @@ struct ScrapArray
 
 void BSScrapArrayAllocator_Deallocate(ScrapArray* array);
 
-void ScrapArray::BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear(bool releaseStorage)
+void ScrapArray::BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (elements)
     {
-        if (releaseStorage)
+        if (abFreeMemory)
         {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -1910,11 +1910,11 @@ struct SlotSmallArray {
 };
 
 // Default-constructs count slots starting at index.
-void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_t index, uint32_t count) {
+void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_t aiStartIndex, uint32_t aiCount) {
     ObstaclePolygon* data = (flags & 0x80000000) ? reinterpret_cast<ObstaclePolygon*>(&heapData) : heapData;
-    ObstaclePolygon* slot = &data[index];
-    if (count) {
-        uint64_t remaining = count;
+    ObstaclePolygon* slot = &data[aiStartIndex];
+    if (aiCount) {
+        uint64_t remaining = aiCount;
         do {
             if (slot) {
                 VelocityObstacle_ObstaclePolygon_ctor(slot);
@@ -1981,10 +1981,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 16);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve
 
@@ -2011,15 +2011,15 @@ struct BSPathingStreamRead {
 void BSTArray_SetSize_VelocityObstacle(Array* array, uint32_t count);
 void VelocityObstacle_ObstaclePolygon_Read(Element* element, BSPathingStreamRead* source);
 
-bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Array* array)
+bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Array* arRetVal)
 {
     uint32_t count;
     source->unk20(&count);
-    BSTArray_SetSize_VelocityObstacle(array, count);
+    BSTArray_SetSize_VelocityObstacle(arRetVal, count);
 
     for (uint32_t i = 0; i < count; i++)
     {
-        Element* data = (array->flags & 0x80000000) ? (Element*)((uint8_t*)array + 8) : array->data;
+        Element* data = (arRetVal->flags & 0x80000000) ? (Element*)((uint8_t*)arRetVal + 8) : arRetVal->data;
         uint32_t index = i;
         Element* element = &data[index];
         VelocityObstacle_ObstaclePolygon_Read(element, source);
@@ -2035,9 +2035,9 @@ namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read {
 
 void VelocityObstacle_ObstaclePolygon_Read(void*, void*);
 
-bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read(char* arStream, char* arVal)
 {
-    VelocityObstacle_ObstaclePolygon_Read(rdx, rcx);
+    VelocityObstacle_ObstaclePolygon_Read(arVal, arStream);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read
@@ -2157,9 +2157,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x14254afc0
-bool BSTArraySetSize::SetSize(uint32_t newSize) {
+bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             uint32_t count = size;
             Elem* p = static_cast<Elem*>(GetData());
@@ -2169,24 +2169,24 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > GetCapacity()) {
+    } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(newSize, sizeof(Elem));
+            ok = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
+            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_VelocityObstacle(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_VelocityObstacle(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -2213,14 +2213,14 @@ struct SmallArr_x {
     char pad2[0x2a8 - 0x10];
     unsigned int size;
 };
-bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream, SmallArr_x& arArray)
+bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream, SmallArr_x& arVal)
 {
-    unsigned int n = arArray.size;
+    unsigned int n = arVal.size;
     arStream.WriteCount(n);
     for (unsigned int i = 0; i < n; ++i) {
-        VelocityObstacle::ObstaclePolygon* data = (arArray.capAndFlags & 0x80000000)
-            ? (VelocityObstacle::ObstaclePolygon*)&arArray.inlineData[0]
-            : arArray.heapData;
+        VelocityObstacle::ObstaclePolygon* data = (arVal.capAndFlags & 0x80000000)
+            ? (VelocityObstacle::ObstaclePolygon*)&arVal.inlineData[0]
+            : arVal.heapData;
         data[i].Write(arStream);
     }
     return true;

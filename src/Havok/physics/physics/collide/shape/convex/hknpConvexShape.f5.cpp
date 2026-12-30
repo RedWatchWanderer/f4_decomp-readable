@@ -72,30 +72,30 @@ public:
 
 // src: PC_PDB_2019 0x14164e260
 hknpConvexShape* hknpConvexShape::createFromCylinder(
-    const hkVector4f& halfExtents, int numVertices, hkReal convexRadius, const BuildConfig& config)
+    const hkVector4f& halfExtent, int numVertices, hkReal radius, const BuildConfig& config)
 {
     hkArray<hkVector4f> vertices;
     vertices.reserve(numVertices);
 
     extern const hkReal real_40c90fdb; // Full turn in radians.
-    const hkReal halfHeight = halfExtents(1);
+    const hkReal halfHeight = halfExtent(1);
     const int numSides = numVertices / 2;
     for (int side = 0; side < numSides; ++side) {
         const hkReal x = hkMath::sin((static_cast<hkReal>(side) * real_40c90fdb) / numSides)
-            * (halfExtents(0) - convexRadius);
+            * (halfExtent(0) - radius);
         const hkReal z = hkMath::cos((static_cast<hkReal>(side) * real_40c90fdb) / numSides)
-            * (halfExtents(2) - convexRadius);
-        vertices.expandByUnchecked(1)->set(x, convexRadius - halfHeight, z);
-        vertices.expandByUnchecked(1)->set(x, halfHeight - convexRadius, z);
+            * (halfExtent(2) - radius);
+        vertices.expandByUnchecked(1)->set(x, radius - halfHeight, z);
+        vertices.expandByUnchecked(1)->set(x, halfHeight - radius, z);
     }
 
     // The generated vertices already account for the convex margin.
-    BuildConfig cylinderConfig = config;
-    cylinderConfig.m_shrinkByConvexRadius = false;
+    BuildConfig conf = config;
+    conf.m_shrinkByConvexRadius = false;
     return createFromVertices(
         hkStridedVertices(reinterpret_cast<const hkReal*>(vertices.begin()), vertices.getSize(), sizeof(hkVector4f)),
-        convexRadius,
-        cylinderConfig);
+        radius,
+        conf);
 }
 #pragma pop_macro("hkSse_DP1")
 #pragma pop_macro("hkSse_DP2")

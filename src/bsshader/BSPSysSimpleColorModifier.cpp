@@ -64,28 +64,28 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysSimpleColorModifier::CopyMembers(Arg1* apArg1)
+void BSPSysSimpleColorModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = u30;
-	apArg1->u34 = u34;
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u40 = u40;
-	apArg1->u44 = u44;
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
-	apArg1->u50 = u50;
-	apArg1->u54 = u54;
-	apArg1->u58 = u58;
-	apArg1->u5c = u5c;
-	apArg1->u60 = u60;
-	apArg1->u64 = u64;
-	apArg1->u68 = u68;
-	apArg1->u6c = u6c;
-	apArg1->u70 = u70;
+	pkDest->u30 = u30;
+	pkDest->u34 = u34;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u40 = u40;
+	pkDest->u44 = u44;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
+	pkDest->u50 = u50;
+	pkDest->u54 = u54;
+	pkDest->u58 = u58;
+	pkDest->u5c = u5c;
+	pkDest->u60 = u60;
+	pkDest->u64 = u64;
+	pkDest->u68 = u68;
+	pkDest->u6c = u6c;
+	pkDest->u70 = u70;
 	unsigned int u742 = fColor3StartPct;
-	apArg1->u74 = u742;
+	pkDest->u74 = u742;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CopyMembers
 
@@ -133,18 +133,18 @@ inline void StreamRead(NiStream* stream, float* value)
     s->absolutePos += s->DoRead(value, 4);
 }
 
-void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream& stream)
+void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream& kStream)
 {
-    NiPSysModifier_LoadBinary(self, &stream);
-    StreamRead(&stream, &self->fadeInPercent);
-    StreamRead(&stream, &self->fadeOutPercent);
-    StreamRead(&stream, &self->color1EndPercent);
-    StreamRead(&stream, &self->color1StartPercent);
-    StreamRead(&stream, &self->color2EndPercent);
-    StreamRead(&stream, &self->color2StartPercent);
-    NiColorA_LoadBinary(&self->colors[0], &stream);
-    NiColorA_LoadBinary(&self->colors[1], &stream);
-    NiColorA_LoadBinary(&self->colors[2], &stream);
+    NiPSysModifier_LoadBinary(self, &kStream);
+    StreamRead(&kStream, &self->fadeInPercent);
+    StreamRead(&kStream, &self->fadeOutPercent);
+    StreamRead(&kStream, &self->color1EndPercent);
+    StreamRead(&kStream, &self->color1StartPercent);
+    StreamRead(&kStream, &self->color2EndPercent);
+    StreamRead(&kStream, &self->color2StartPercent);
+    NiColorA_LoadBinary(&self->colors[0], &kStream);
+    NiColorA_LoadBinary(&self->colors[1], &kStream);
+    NiColorA_LoadBinary(&self->colors[2], &kStream);
 }
 }   // namespace ns_BSPSysSimpleColorModifier_LoadBinary
 
@@ -337,21 +337,21 @@ public:
 };
 
 // src: RTTI (the vtable stored is BSPSysSimpleColorModifier's)
-BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* name, const NiColorA& color1, const NiColorA& color2,
-                                                     const NiColorA& color3, float fadeInEnd, float fadeOutStart,
-                                                     float color1End, float color2Start, float color2End,
-                                                     float color3Start) throw()
-    : BSPSysModifier_NiPSysModifier_ctor_BSFixedString(BSFixedString(name), 3000)
+BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* pcName, const NiColorA& akColor1, const NiColorA& akColor2,
+                                                     const NiColorA& akColor3, float afFadeInPct, float afFadeOutPct,
+                                                     float afColor1EndPct, float afColor2StartPct, float afColor2EndPct,
+                                                     float afColor3StartPct) throw()
+    : BSPSysModifier_NiPSysModifier_ctor_BSFixedString(BSFixedString(pcName), 3000)
 {
-    this->color1 = color1;
-    this->color2 = color2;
-    this->color3 = color3;
-    this->fadeInEnd = fadeInEnd;
-    this->fadeOutStart = fadeOutStart;
-    this->color1End = color1End;
-    this->color2Start = color2Start;
-    this->color2End = color2End;
-    this->color3Start = color3Start;
+    this->color1 = akColor1;
+    this->color2 = akColor2;
+    this->color3 = akColor3;
+    this->fadeInEnd = afFadeInPct;
+    this->fadeOutStart = afFadeOutPct;
+    this->color1End = afColor1EndPct;
+    this->color2Start = afColor2StartPct;
+    this->color2End = afColor2EndPct;
+    this->color3Start = afColor3StartPct;
     initialized = false;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_ctor_char
@@ -772,9 +772,9 @@ struct Source {
 void BSShaderProperty_SetMaterial(Inner* inner, void* value, bool flag);
 
 // Runs BSShaderProperty_SetMaterial on the source's inner object (+0x138) when there is one; answers 0.
-uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* source)
+uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* apGeometry)
 {
-    Inner* inner = source->inner;
+    Inner* inner = apGeometry->inner;
     if (inner) {
         BSShaderProperty_SetMaterial(inner, inner->value, true);
     }

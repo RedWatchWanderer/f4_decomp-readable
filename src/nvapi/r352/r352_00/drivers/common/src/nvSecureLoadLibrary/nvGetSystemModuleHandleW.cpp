@@ -12,27 +12,27 @@ int ContainsPathSeparator(const wchar_t* pszPath);
 wchar_t* CreateSystemFilePath(const wchar_t* pszModuleName);
 
 // src: PC_PDB_2019 0x14296b520 (handle of an already loaded system-directory module)
-extern "C" HINSTANCE* __cdecl nvGetSystemModuleHandleW(const wchar_t* pszModuleName)
+extern "C" HINSTANCE* __cdecl nvGetSystemModuleHandleW(const wchar_t* fileName)
 {
-    HINSTANCE* hModule = 0;
+    HINSTANCE* hResult = 0;
 
     SetLastError(0);
 
-    if (ContainsPathSeparator(pszModuleName))
+    if (ContainsPathSeparator(fileName))
     {
         SetLastError(0xa0);
     }
     else
     {
-        wchar_t* pszFullPath = CreateSystemFilePath(pszModuleName);
+        wchar_t* systemFilePath = CreateSystemFilePath(fileName);
 
-        if (!pszModuleName || pszFullPath)
+        if (!fileName || systemFilePath)
         {
-            hModule = GetModuleHandleW(pszFullPath);
+            hResult = GetModuleHandleW(systemFilePath);
         }
 
-        LocalFree(pszFullPath);
+        LocalFree(systemFilePath);
     }
 
-    return hModule;
+    return hResult;
 }

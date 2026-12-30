@@ -67,31 +67,31 @@ struct ProjectionCamera {
 };
 extern ProjectionCamera *ImageSpaceEffectRadialBlur_pWorldCamera;
 
-void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &sphere, NiPoint2 &result, float &screenRadius) {
+void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &sphere, NiPoint2 &aCenter, float &afStartBias) {
     float x = sphere.x, y = sphere.y, z = sphere.z;
     bool behind = false;
-    ProjectionMatrix matrix = ImageSpaceEffectRadialBlur_pWorldCamera->getTransform();
+    ProjectionMatrix m_aafWorldToCam = ImageSpaceEffectRadialBlur_pWorldCamera->getTransform();
     Viewport view = ImageSpaceEffectRadialBlur_pWorldCamera->viewport;
-    float w = matrix.projectRow(3, x, y, z);
+    float w = m_aafWorldToCam.projectRow(3, x, y, z);
     if (w < 0.0f)
         behind = true;
     float inverse = 1.0f / fabsf(w);
-    float sx = matrix.projectRow(0, x, y, z) * inverse;
-    float sy = matrix.projectRow(1, x, y, z) * inverse;
+    float sx = m_aafWorldToCam.projectRow(0, x, y, z) * inverse;
+    float sy = m_aafWorldToCam.projectRow(1, x, y, z) * inverse;
     if ((sx >= -1.0f && sx <= 1.0f && sy >= -1.0f && sy <= 1.0f) || !behind) {
         float upper = z + sphere.radius;
-        float upperW = matrix.projectRow(3, x, y, upper);
+        float upperW = m_aafWorldToCam.projectRow(3, x, y, upper);
         float scale = 1.0f / upperW;
-        NiPoint2 center = {sx, 1.0f - sy};
-        float upperX = matrix.projectRow(0, x, y, upper) * scale;
-        float upperY = matrix.projectRow(1, x, y, upper) * scale;
+        NiPoint2 kcenter = {sx, 1.0f - sy};
+        float upperX = m_aafWorldToCam.projectRow(0, x, y, upper) * scale;
+        float upperY = m_aafWorldToCam.projectRow(1, x, y, upper) * scale;
         NiPoint2 edge = {upperX, 1.0f - upperY};
-        NiPoint2 distance = center - edge;
-        screenRadius = sqrtf(distance.x * distance.x + distance.y * distance.y) * 0.5f;
-        if (screenRadius > 0.5f)
-            screenRadius = 0.5f;
+        NiPoint2 distance = kcenter - edge;
+        afStartBias = sqrtf(distance.x * distance.x + distance.y * distance.y) * 0.5f;
+        if (afStartBias > 0.5f)
+            afStartBias = 0.5f;
     } else {
-        screenRadius = 0.3f;
+        afStartBias = 0.3f;
     }
     NiPoint2 normalized = {sx, sy};
     NiPoint2 halfExtent = {(view.right - view.left) * 0.5f, (view.top - view.bottom) * 0.5f};
@@ -108,5 +108,5 @@ void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &sphere, NiPoint2 
         screen.y = 0.0f;
     if (behind)
         screen.x = screen.x <= 0.0f ? 0.0f : 1.0f;
-    result = screen;
+    aCenter = screen;
 }

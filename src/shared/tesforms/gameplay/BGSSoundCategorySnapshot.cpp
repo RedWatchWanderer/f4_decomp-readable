@@ -134,7 +134,7 @@ struct BGSSoundCategorySnapshot {
 };
 
 // Initializes a sound category snapshot from a byte value.
-BGSSoundCategorySnapshot* BGSSoundCategorySnapshot_ctor(BGSSoundCategorySnapshot* obj, unsigned char value) {
+BGSSoundCategorySnapshot* BGSSoundCategorySnapshot_ctor(BGSSoundCategorySnapshot* obj, unsigned char aucPriority) {
     TESForm_ctor(obj);
     obj->vtable = &BGSSoundCategorySnapshot_vftable;
     obj->CategoryMultM_uiSize = 0;
@@ -144,7 +144,7 @@ BGSSoundCategorySnapshot* BGSSoundCategorySnapshot_ctor(BGSSoundCategorySnapshot
     obj->unk48 = 0;
     obj->unk4c = 0;
     unsigned char* flag = &obj->cFormType;
-    unsigned char clamped = value > 100 ? 100 : value;
+    unsigned char clamped = aucPriority > 100 ? 100 : aucPriority;
     *flag = 0x98;
     obj->unk50 = clamped;
     return obj;
@@ -229,10 +229,10 @@ public:
 };
 
 // The volume multiplier this snapshot gives a sound category, or the default.  src: modding community (Buffout 4 PDB)
-float BGSSoundCategorySnapshot::GetCategoryMult(BGSSoundCategory* category) const
+float BGSSoundCategorySnapshot::GetCategoryMult(BGSSoundCategory* apCategory) const
 {
     float result = real_3f800000;
-    CategoryMultEntry* entry = categoryMults.Find(category);
+    CategoryMultEntry* entry = categoryMults.Find(apCategory);
     if (entry) {
         result = entry->value;
     }
@@ -446,19 +446,19 @@ struct Binding
 };
 
 // src: PC_PDB_2019 0x1402d9650
-int Binding::BGSSoundCategorySnapshot_lambda_98ab8720_operator_call(uint64_t value, float amount)
+int Binding::BGSSoundCategorySnapshot_lambda_98ab8720_operator_call(uint64_t apCategory, float afMultiplier)
 {
     TESForm* owner = form;
     uint32_t* id = idOut;
-    BGSSoundCategory* category = (BGSSoundCategory*)value;
-    uint32_t formId = (uint32_t)value;
+    BGSSoundCategory* category = (BGSSoundCategory*)apCategory;
+    uint32_t formId = (uint32_t)apCategory;
     *id = formId;
     if (formId != 0 && owner)
     {
         TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
         category = (BGSSoundCategory*)RTDynamicCast(
             TESForm_GetFormByNumericID(*id), 0, &TESForm_RTTI_Type_Descriptor, &BGSSoundCategory_RTTI_Type_Descriptor, 0);
-        value = (uint64_t)category;
+        apCategory = (uint64_t)category;
         if (!category)
             return 1;
     }
@@ -467,12 +467,12 @@ int Binding::BGSSoundCategorySnapshot_lambda_98ab8720_operator_call(uint64_t val
     uint32_t hashValue;
     BSCRC32_GenerateCRC_uint64(&hashValue, (uint64_t)category, 0);
     uint32_t hash = hashValue;
-    if (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(table, table->entries, hash, &value, &amount, &result))
+    if (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(table, table->entries, hash, &apCategory, &afMultiplier, &result))
     {
         do
         {
             BSTScatterTableBase_Rehash_BGSSoundCategory_float(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(table, table->entries, hash, &value, &amount, &result));
+        } while (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(table, table->entries, hash, &apCategory, &afMultiplier, &result));
     }
     return 1;
 }
@@ -495,11 +495,11 @@ uint32_t BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot(uint64_t* value, 
 namespace ns_BSCRC32_CRC_BGSSoundCategory_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BGSSoundCategory_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSSoundCategory_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BGSSoundCategory_BSIntToType
 
@@ -694,15 +694,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSSoundCategory(FormReference<BGSSoundCategory>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSSoundCategory(FormReference<BGSSoundCategory>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSSoundCategory*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSSoundCategory*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -737,7 +737,7 @@ struct HashTable
 
 typedef void (*DestroyEntry)(void** key, void** value);
 
-void BSTScatterTableBase_KillTable_BGSSoundCategory_float(HashTable* table, DestroyEntry destroyEntry, bool freeStorage)
+void BSTScatterTableBase_KillTable_BGSSoundCategory_float(HashTable* table, DestroyEntry aFunctor, bool abFreeMemory)
 {
     HashEntry* entry = table->entries;
     if (entry)
@@ -748,12 +748,12 @@ void BSTScatterTableBase_KillTable_BGSSoundCategory_float(HashTable* table, Dest
             --remaining;
             if (entry->next)
             {
-                destroyEntry(&entry->key, &entry->value);
+                aFunctor(&entry->key, &entry->value);
                 entry->next = 0;
             }
             ++entry;
         }
-        if (freeStorage)
+        if (abFreeMemory)
         {
             HashEntry* storage = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -815,19 +815,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Construct(bucket, key, value, table->chainEnd);
+            Construct(bucket, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_float(table, entries);
@@ -836,7 +836,7 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor
                     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Construct(freeEntry, key, value, bucket->next);
+                        Construct(freeEntry, aKey, aValue, bucket->next);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -844,7 +844,7 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Construct(bucket, key, value, table->chainEnd);
+                        Construct(bucket, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -938,13 +938,13 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_BGSSoundCategory(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_BGSSoundCategory(Table* table, uint32_t auiSize)
 {
     uint32_t capacity;
-    if (requested != 0) {
+    if (auiSize != 0) {
         capacity = 1;
         uint32_t steps = 31;
-        while (capacity < requested) {
+        while (capacity < auiSize) {
             if (steps-- == 0)
                 break;
             capacity += capacity;
@@ -957,7 +957,7 @@ Table* BSTScatterTableBase_ctor_BGSSoundCategory(Table* table, uint32_t requeste
     table->mask = capacity;
     table->field_10 = &BSTScatterTableKernel_deadbeef_BGSSoundCategory;
     Entry* entries;
-    if (requested != 0) {
+    if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
@@ -965,7 +965,7 @@ Table* BSTScatterTableBase_ctor_BGSSoundCategory(Table* table, uint32_t requeste
         entries = 0;
     }
     table->entries = entries;
-    if (requested != 0 && entries != 0) {
+    if (auiSize != 0 && entries != 0) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             Entry* entry = entries;
@@ -1034,9 +1034,9 @@ public:
     virtual void vm00();
 };
 
-ConcreteObjectFormFactory<BGSSoundCategorySnapshot, 152, 121, 8> ConcreteObjectFormFactory_BGSSoundCategorySnapshot_152_121_8_ctor(void* handler)
+ConcreteObjectFormFactory<BGSSoundCategorySnapshot, 152, 121, 8> ConcreteObjectFormFactory_BGSSoundCategorySnapshot_152_121_8_ctor(void* apName)
 {
-    return ConcreteObjectFormFactory<BGSSoundCategorySnapshot, 152, 121, 8>(handler);
+    return ConcreteObjectFormFactory<BGSSoundCategorySnapshot, 152, 121, 8>(apName);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategorySnapshot_152_121_8_ctor
 
@@ -1126,9 +1126,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSSoundCategory.
-BGSSoundCategory* TESForm_DefaultFormIDResolver_BGSSoundCategory_operator_call(Context* context, const uint32_t* formID)
+BGSSoundCategory* TESForm_DefaultFormIDResolver_BGSSoundCategory_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSSoundCategory*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSSoundCategory*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSSoundCategory_operator_call
 
@@ -1296,9 +1296,9 @@ struct BGSSoundCategoryFloatEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* BGSSoundCategoryFloatEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSSoundCategory_float(uint32_t count)
+void* BGSSoundCategoryFloatEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSSoundCategory_float(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(BGSSoundCategoryFloatEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BGSSoundCategoryFloatEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundCategory_float
 
@@ -1413,18 +1413,18 @@ struct HashTable
 };
 
 // Looks up a key in the bucket chain, stopping at the end sentinel.
-ListNode* BSTScatterTableKernel_GetAt_BGSSoundCategory(HashTable* self, ListNode* buckets, uint32_t hash, void** keyPtr)
+ListNode* BSTScatterTableKernel_GetAt_BGSSoundCategory(HashTable* self, ListNode* apTable, uint32_t aHashValue, void** aKey)
 {
     ListNode* found = 0;
-    if (buckets)
+    if (apTable)
     {
-        uint32_t index = (self->bucketCount - 1) & hash;
-        ListNode* node = &buckets[index];
+        uint32_t index = (self->bucketCount - 1) & aHashValue;
+        ListNode* node = &apTable[index];
         if (node)
         {
             if (node->next != found)
             {
-                void* key = *keyPtr;
+                void* key = *aKey;
                 do
                 {
                     if (node->key == key)
@@ -1531,15 +1531,15 @@ struct BGSSoundCategoryFloatEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSSoundCategoryFloatEntry* BGSSoundCategoryFloatEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_float(BGSSoundCategoryFloatEntry* entries)
+BGSSoundCategoryFloatEntry* BGSSoundCategoryFloatEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_float(BGSSoundCategoryFloatEntry* apTable)
 {
     BGSSoundCategoryFloatEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1607,10 +1607,10 @@ namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash
@@ -1793,13 +1793,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSoundCategory_float(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSSoundCategory_float(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAllocator

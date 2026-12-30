@@ -555,7 +555,7 @@ namespace DirectX
     // Save a WIC-supported file to memory
     //-------------------------------------------------------------------------------------
     // src: PC_PDB_2019 0x141d3d470
-    HRESULT SaveToWICMemory(const Image& image, DWORD flags, REFGUID containerFormat, Blob& blob)
+    HRESULT SaveToWICMemory(const Image& image, DWORD flags, REFGUID guidContainerFormat, Blob& blob)
     {
         if (!image.pixels)
             return E_POINTER;
@@ -567,7 +567,7 @@ namespace DirectX
         if (FAILED(hr))
             return hr;
 
-        hr = DirectX_EncodeSingleFrame(image, flags, containerFormat, stream.Get());
+        hr = DirectX_EncodeSingleFrame(image, flags, guidContainerFormat, stream.Get());
         if (FAILED(hr))
             return hr;
 
@@ -1789,7 +1789,7 @@ struct ValueBlock
     uint16_t unk16;
 };
 
-int32_t DirectX_EncodeSingleFrame(void* context, unsigned long flags, const uint64_t* guid, IStream* stream)
+int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64_t* guidContainerFormat, IStream* stream)
 {
     if (!stream)
         return 0x80070057;
@@ -1800,7 +1800,7 @@ int32_t DirectX_EncodeSingleFrame(void* context, unsigned long flags, const uint
 
     int32_t result;
     EncoderPtr encoder;
-    result = factory->unk40(guid, 0, &encoder.object);
+    result = factory->unk40(guidContainerFormat, 0, &encoder.object);
     if (failed(result))
         return result;
 
@@ -1809,27 +1809,27 @@ int32_t DirectX_EncodeSingleFrame(void* context, unsigned long flags, const uint
         return result;
 
     ClearingPtr<0> frame;
-    ClearingPtr<1> writer;
-    result = encoder.object->unk50(&frame.object, &writer.object);
+    ClearingPtr<1> props;
+    result = encoder.object->unk50(&frame.object, &props.object);
     if (failed(result))
         return result;
 
-    if (memcmp(guid, &GUID_ContainerFormatBmp_2, 16) == 0)
+    if (memcmp(guidContainerFormat, &GUID_ContainerFormatBmp_2, 16) == 0)
     {
-        PropertyBlock properties;
-        properties.unk00 = 0;
-        memset((char*)&properties + 8, 0, 32);
-        ValueBlock values;
-        properties.unk10 = (uint64_t)&str_EnableV5Header32bppBGRA;
-        values.unk00 = 11;
-        values.unk08 = -1;
-        result = writer.object->unk20(1, &properties, &values);
+        PropertyBlock option;
+        option.unk00 = 0;
+        memset((char*)&option + 8, 0, 32);
+        ValueBlock varValue;
+        option.unk10 = (uint64_t)&str_EnableV5Header32bppBGRA;
+        varValue.unk00 = 11;
+        varValue.unk08 = -1;
+        result = props.object->unk20(1, &option, &varValue);
         if (failed(result))
-            clear(writer.object);
+            clear(props.object);
     }
 
     int32_t zero = 0;
-    result = DirectX_EncodeImage(context, flags, frame.object, writer.object);
+    result = DirectX_EncodeImage(image, flags, frame.object, props.object);
     if (failed(result))
         return result;
     result = encoder.object->unk58();

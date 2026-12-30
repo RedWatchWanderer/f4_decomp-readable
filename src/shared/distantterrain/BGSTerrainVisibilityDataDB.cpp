@@ -31,9 +31,9 @@ void BGSTerrainVisibilityData_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* apArg1)
+void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* arpData)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = *(void**)arpData;
     if (obj != nullptr)
     {
         BGSTerrainVisibilityData_dtor(obj);
@@ -42,11 +42,11 @@ void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        *(void**)arpData = nullptr;
     }
     else
     {
-        *(void**)apArg1 = nullptr;
+        *(void**)arpData = nullptr;
     }
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy
@@ -133,20 +133,20 @@ void BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(void** hold
 int BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(void* loader, const char* name, void* entry, void** holder, int flag, void* arg);
 
 // src: reasoned name from the "vis" folder string and the resource table calls
-int BGSTerrainVisibilityDataDB_Request(const char* path, void** holder, void* arg)
+int BGSTerrainVisibilityDataDB_Request(const char* apNameText, void** arResult, void* arArgs)
 {
     struct Scratch {
         char buffer[260];
         char* name;
-    } s;
-    char* name = s.name = BSResource_PrepareName(s.buffer, 260, path, "vis\\");
+    } ctx;
+    char* name = ctx.name = BSResource_PrepareName(ctx.buffer, 260, apNameText, "vis\\");
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     int result;
     void* entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(manager->table, BSResource::ID(name), BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
     if (entry) {
-        if (*holder == entry)
-            BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(holder, 0);
-        result = BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(manager->loader, name, entry, holder, 1, arg);
+        if (*arResult == entry)
+            BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
+        result = BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(manager->loader, name, entry, arResult, 1, arArgs);
         if (result == 6)
             BSResource_IEntryDB_QRequestQueuedCB_instance();
     } else
@@ -166,7 +166,7 @@ __int64 BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(__int64, _
 __int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 __int64 BSResource_PrepareName(__int64, int, __int64, __int64);
 
-__int64 BGSTerrainVisibilityDataDB_Demand(__int64 value, __int64 obj, __int64 value2)
+__int64 BGSTerrainVisibilityDataDB_Demand(__int64 apNameText, __int64 arResult, __int64 arArgs)
 {
     struct Locals {
         __int64 first;
@@ -207,7 +207,7 @@ __int64 BGSTerrainVisibilityDataDB_Demand(__int64 value, __int64 obj, __int64 va
         __int64 item36;
     } locals;
     __int64 result;
-    __int64 prepareName = BSResource_PrepareName((__int64)&locals.third, 260, value, (__int64)str_vis);
+    __int64 prepareName = BSResource_PrepareName((__int64)&locals.third, 260, apNameText, (__int64)str_vis);
     __int64 value4 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     __int64 value5 = (__int64)&locals;
     __int64 value6 = prepareName;
@@ -216,10 +216,10 @@ __int64 BGSTerrainVisibilityDataDB_Demand(__int64 value, __int64 obj, __int64 va
     __int64 bGSTerrainVisibilityDataDB = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(value4 + 384, BSResource_ID_ctor_char_BSResourceID(value5, value6), (__int64)BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address);
     __int64 value9 = bGSTerrainVisibilityDataDB;
     if (bGSTerrainVisibilityDataDB != 0) {
-        if (*(__int64*)obj == bGSTerrainVisibilityDataDB) {
-            BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(obj, 0);
+        if (*(__int64*)arResult == bGSTerrainVisibilityDataDB) {
+            BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
         }
-        result = BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(value4 + 256, value7, value9, obj, value2, 1);
+        result = BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(value4 + 256, value7, value9, arResult, arArgs, 1);
     } else {
         result = 1;
     }
@@ -817,7 +817,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -846,7 +846,7 @@ void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_6c1d3102
@@ -876,34 +876,34 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->right;
+    TreeNode* sibling = (*arpParent)->right;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
+        (*arpParent)->SetRed();
+        RotateLeft(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->right;
     }
     TreeNode* outer = sibling->right;
     TreeNode* inner = sibling->left;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(root, sibling);
-            sibling = (*parent)->right;
+            BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(arpTreeRoot, sibling);
+            sibling = (*arpParent)->right;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->right)
             sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -1156,19 +1156,19 @@ struct Tree
 	void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode* a_node);
 };
 
-void Tree::BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode* a_node)
+void Tree::BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode* apNode)
 {
-	TreeNode* pivot = a_node->left;
-	TreeNode* parent = a_node->GetParent();
+	TreeNode* pivot = apNode->left;
+	TreeNode* parent = apNode->GetParent();
 	TreeNode* inner = pivot->right;
-	pivot->right = a_node;
-	a_node->SetParent(pivot);
-	a_node->left = inner;
+	pivot->right = apNode;
+	apNode->SetParent(pivot);
+	apNode->left = inner;
 	if (inner)
-		inner->SetParent(a_node);
+		inner->SetParent(apNode);
 	if (!parent)
 		root = pivot;
-	else if (parent->right == a_node)
+	else if (parent->right == apNode)
 		parent->right = pivot;
 	else
 		parent->left = pivot;
@@ -1192,9 +1192,9 @@ struct Object
     Stream* subObject;
 };
 
-void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(Object* object)
+void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(Object* aEntry)
 {
-    Stream* subObject = object->subObject;
+    Stream* subObject = aEntry->subObject;
     if (subObject != nullptr)
         return subObject->unknown018();
     return nullptr;
@@ -1607,10 +1607,10 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType(vo
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB {
 void BSFixedString_ctor_2(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB(void* apArg1, void* arRhs)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
+    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
     BSFixedString_ctor_2(ptr1, ptr2);
     return apArg1;
 }
@@ -2044,10 +2044,10 @@ RHandleType<
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB {
 void BSFixedString_operator_assign(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB(void* apArg1, void* arRhs)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
+    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
     BSFixedString_operator_assign(ptr1, ptr2);
     return apArg1;
 }
@@ -2125,11 +2125,11 @@ struct Heap
 
 extern "C" void* BSFixedString_operator_assign(void* destination, void* source, Heap* heap);
 
-void* BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData(uint8_t* begin, uint8_t* node, Heap* heap)
+void* BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData(uint8_t* begin, uint8_t* apReq, Heap* arArgs)
 {
-    void* target = ((Node*)node)->target;
-    BSFixedString_operator_assign(&heap->unknown008, &((Storage*)begin)->entries[(uint32_t)((node - begin - 0x400) >> 6)], heap);
-    ((Node*)node)->target = nullptr;
+    void* target = ((Node*)apReq)->target;
+    BSFixedString_operator_assign(&arArgs->unknown008, &((Storage*)begin)->entries[(uint32_t)((apReq - begin - 0x400) >> 6)], arArgs);
+    ((Node*)apReq)->target = nullptr;
     return target;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData
@@ -2202,13 +2202,13 @@ extern Entry BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData;
 
 Entry** BSResource_REntryCache_Search_BGSTerrainVisibilityData(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(void* a_map, const ID* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(void* a_map, const ID* arID)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_BGSTerrainVisibilityData(a_map, a_key, &BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData);
+    Entry** slot = BSResource_REntryCache_Search_BGSTerrainVisibilityData(a_map, arID, &BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData && entry->key == *arID) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -2238,7 +2238,7 @@ struct BSSafeSleep
 	}
 };
 
-void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData(Ctrl* apCtrl, BSSafeSleep& arSleep)
+void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
 	long iExpected = apCtrl->iValue & 0x7fffffff;
 	long iOld;
@@ -2246,7 +2246,7 @@ void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData(Ctrl* apCtr
 	{
 		if (iOld < 0)
 		{
-			arSleep.Wait();
+			arSleeper.Wait();
 			iExpected = apCtrl->iValue;
 		}
 		else
@@ -2276,10 +2276,10 @@ struct BSSafeSleep
 	}
 };
 
-void BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainVisibilityData(Ctrl* apCtrl, BSSafeSleep& arSleep)
+void BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainVisibilityData(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
-		arSleep.Wait();
+		arSleeper.Wait();
 	_mm_mfence();
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainVisibilityData
@@ -2304,11 +2304,11 @@ struct DestinationObject
 
 DestinationObject* BSTObjectArena_Reserve_BGSTerrainVisibilityData(TargetObject* object, SourceObject* source);
 
-uint32_t BSTObjectArena_Add_BGSTerrainVisibilityData(TargetObject* object, SourceObject* source)
+uint32_t BSTObjectArena_Add_BGSTerrainVisibilityData(TargetObject* object, SourceObject* arElem)
 {
-    DestinationObject* result = BSTObjectArena_Reserve_BGSTerrainVisibilityData(object, source);
+    DestinationObject* result = BSTObjectArena_Reserve_BGSTerrainVisibilityData(object, arElem);
     if (result != NULL)
-        result->unknown000 = source->unknown000;
+        result->unknown000 = arElem->unknown000;
     return object->unknown038 - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BGSTerrainVisibilityData
@@ -2329,7 +2329,7 @@ struct LockFreePointerRing {
 };
 
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
-void PushPointer(LockFreePointerRing* ring, void* item)
+void PushPointer(LockFreePointerRing* ring, void* apElement)
 {
     long reserved = ring->reserveIndex;
     for (;;) {
@@ -2343,7 +2343,7 @@ void PushPointer(LockFreePointerRing* ring, void* item)
         }
         reserved = ring->reserveIndex;
     }
-    ring->slots[reserved & 0x7f] = item;
+    ring->slots[reserved & 0x7f] = apElement;
     long published = ring->publishIndex;
     while (ring->slots[published & 0x7f]) {
         if (ring->publishIndex == ring->reserveIndex) {
@@ -2399,9 +2399,9 @@ extern "C" void BGSTerrainVisibilityDataDB_DBTraits_Create(void* a1, void* a2, v
 
 // Forwards the operation to the target sub-object.
 // src: reasoned name
-void BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB(void* self, void* arspCurr, void* apNameText, void* arUserArgs, TargetRef ref)
+void BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB(void* self, void* arspCurr, void* apNameText, void* arUserArgs, TargetRef apEntry)
 {
-    BGSTerrainVisibilityDataDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, (char*)ref.m_pTarget + 0x20);
+    BGSTerrainVisibilityDataDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, (char*)apEntry.m_pTarget + 0x20);
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB
 
@@ -2533,26 +2533,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BGSTerrainVisibilityData(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_BGSTerrainVisibilityData(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 128) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -2668,7 +2668,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BGSTerrainVisibilityData(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_BGSTerrainVisibilityData(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 128)
@@ -2685,7 +2685,7 @@ void SlotPool::BSTObjectArena_ClearFront_BGSTerrainVisibilityData(bool releaseBl
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -2716,13 +2716,13 @@ void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool f
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* owner, void* argument)
+HeapObject* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* owner, void* arID)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
-        BSResource_EntryBase_ctor_BSResourceEntryDB(object, argument);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
         object->field_20 = 0;
         object->field_28 = 0;
@@ -2766,33 +2766,33 @@ int   BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(BSResource_E
 
 // Finds (or creates) the entry for key, clears the slot if it already holds it,
 // then hands the entry on to the next step.
-int BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
+int BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData_Owner* owner, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     void* entry;
-    if (create)
+    if (abCreateIfNotExist)
     {
-        entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
+        entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(&owner->table, arNameID, (void*)&BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
     }
     else
     {
-        entry = BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData(&owner->table, arNameID);
         if (entry)
             goto found;
         void* name;
         BSResource_SDirectory2_GetReader(&name);
-        if (BSResource_SDirectory2_Exists(name, key))
+        if (BSResource_SDirectory2_Exists(name, arNameID))
         {
             void* args = &name;
-            entry = BSResource_REntryCache_Acquire_lambda_c93c53fb(&owner->table, key, &args);
+            entry = BSResource_REntryCache_Acquire_lambda_c93c53fb(&owner->table, arNameID, &args);
         }
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
         return 1;
 found:
-    if (*slot == entry)
-        BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(slot, 0);
-    return BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(owner, context, entry, slot, extra, create);
+    if (*arResult == entry)
+        BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
+    return BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(owner, apNameText, entry, arResult, arUserArgs, abCreateIfNotExist);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData
 
@@ -2856,25 +2856,25 @@ const char* BSFixedString_QString(BSFixedString* text);
 void BGSTerrainVisibilityDataDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
-int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, const char* name, Context* second, void* owner, void* extra, uint8_t flag)
+int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* found = nullptr;
-    int state = 0;
-    int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, name, second, &found, &state, flag);
-    BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(owner, second);
-    if (state == 1) {
-        BSFixedString text;
-        BSFixedString_ctor(&text);
-        if (name == nullptr || *name == 0) {
-            if (found->Matches(&text)) {
-                name = BSFixedString_QString(&text);
+    RefCountedObject* pcurr = nullptr;
+    int eaction = 0;
+    int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
+    BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, apEntry);
+    if (eaction == 1) {
+        BSFixedString streamName;
+        BSFixedString_ctor(&streamName);
+        if (apNameText == nullptr || *apNameText == 0) {
+            if (pcurr->Matches(&streamName)) {
+                apNameText = BSFixedString_QString(&streamName);
             }
         }
-        BGSTerrainVisibilityDataDB_DBTraits_Create(&found, name, extra, &second->field_20);
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction(second);
-        BSFixedString_dtor(&text);
+        BGSTerrainVisibilityDataDB_DBTraits_Create(&pcurr, apNameText, arUserArgs, &apEntry->field_20);
+        BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
+        BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = found;
+    RefCountedObject* owned = pcurr;
     if (owned) {
         uint32_t current = owned->refCount;
         uint32_t seen;
@@ -2939,8 +2939,8 @@ struct Obj {
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(Obj* self, bool all) {
-    if (all) {
+void FlushRange(Obj* self, bool abFullQueue) {
+    if (abFullQueue) {
         Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x80; ++i) {
@@ -2986,19 +2986,19 @@ extern void* BSResource_REntryCache_Acquire_lambda_c93c53fb(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, void* key, void** output, bool create)
+bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
     void* entry;
-    if (create) {
-        entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
+    if (abCreateIfNotExist) {
+        entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData(&owner->table, arNameID);
         if (!entry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle.value, key)) {
-                Handle* pointer = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_c93c53fb(&owner->table, key, &pointer);
+            if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
+                Handle* createStream = &handle;
+                entry = BSResource_REntryCache_Acquire_lambda_c93c53fb(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
@@ -3307,7 +3307,7 @@ struct LockedQueue {
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_BGSTerrainVisibilityData(LockedQueue* queue, QueueNode** out)
+bool BSResource_EntryQueue_Pop_BGSTerrainVisibilityData(LockedQueue* queue, QueueNode** arpEntry)
 {
     unsigned int spins = 0;
     while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
@@ -3322,7 +3322,7 @@ bool BSResource_EntryQueue_Pop_BGSTerrainVisibilityData(LockedQueue* queue, Queu
     bool popped;
     QueueNode* node = queue->head;
     if (node) {
-        *out = node;
+        *arpEntry = node;
         queue->head = node->next;
         node->next = 0;
         popped = true;
@@ -3367,7 +3367,7 @@ struct TerrainVisibilityStreamer {
     TerrainStreamRequest* PruneHeadProcessed(TerrainStreamRequest** ppOut);
 };
 
-TerrainStreamRequest* TerrainVisibilityStreamer::PruneHeadProcessed(TerrainStreamRequest** ppOut) {
+TerrainStreamRequest* TerrainVisibilityStreamer::PruneHeadProcessed(TerrainStreamRequest** appDeadHead) {
     TerrainStreamRequest* cur = root;
     while (cur != nullptr) {
         if (cur->pEntry != nullptr) {
@@ -3401,8 +3401,8 @@ TerrainStreamRequest* TerrainVisibilityStreamer::PruneHeadProcessed(TerrainStrea
         *cur->unk30 = unk2498;
         cur->unk30 = nullptr;
         --count;
-        cur->right = *ppOut;
-        *ppOut = cur;
+        cur->right = *appDeadHead;
+        *appDeadHead = cur;
         cur = next;
     }
     return cur;
@@ -3651,15 +3651,15 @@ extern HistoryManager* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TESForm* form);
 
 // Records the form in the previous frame's history entry when it qualifies.
-void BSResource_RHandleType_Release_BGSTerrainVisibilityData(TESForm* form)
+void BSResource_RHandleType_Release_BGSTerrainVisibilityData(TESForm* apEntry)
 {
-    if (form) {
+    if (apEntry) {
         HistoryManager* manager = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(form)) {
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry)) {
             HistoryRing& ring = manager->GetRing();
             uint32_t previous = ring.frame + 127;
             const uint32_t* index = &previous;
-            ring.entries[*index & 127].BSResource_EntryQueue_Push_BGSTerrainVisibilityData(form);
+            ring.entries[*index & 127].BSResource_EntryQueue_Push_BGSTerrainVisibilityData(apEntry);
         }
     }
 }
@@ -3687,7 +3687,7 @@ void UnlinkRBNode(Node* z) {
     Node* leftNode = z->left;
     Node* y = z;
     Node* fixNode;
-    Node* fixParent;
+    Node* pparent;
     Node* fn;
     Node* fp;
     Node* nRight;
@@ -3712,7 +3712,7 @@ void UnlinkRBNode(Node* z) {
 
     if (y == z) {
         fp = (Node*)(z->parentColor & ~(uintptr_t)1);
-        fixParent = fp;
+        pparent = fp;
         if (fn) {
             fn->parentColor &= 1;
             fn->parentColor |= (uintptr_t)fp;
@@ -3732,10 +3732,10 @@ void UnlinkRBNode(Node* z) {
         y->left = leftNode;
         if (nRight == y) {
             fp = y;
-            fixParent = fp;
+            pparent = fp;
         } else {
             fp = (Node*)(y->parentColor & ~(uintptr_t)1);
-            fixParent = fp;
+            pparent = fp;
             if (fn) {
                 fn->parentColor &= 1;
                 fn->parentColor |= (uintptr_t)fp;
@@ -3769,13 +3769,13 @@ void UnlinkRBNode(Node* z) {
             if (fn == *rootPtr) break;
             if (fn && (fn->parentColor & 1) == 0) break;
             if ((fn == fp->left)
-                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(rootPtr, &fixNode, &fixParent)
-                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(rootPtr, &fixNode, &fixParent)) {
+                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(rootPtr, &fixNode, &pparent)
+                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(rootPtr, &fixNode, &pparent)) {
                 fn = fixNode;
                 break;
             }
             fn = fixNode;
-            fp = fixParent;
+            fp = pparent;
         }
         if (fn) {
             fn->parentColor |= 1;
@@ -3805,7 +3805,7 @@ struct List
 
 void BSTObjectArenaScrapAlloc_Deallocate(List* list, Entry* entry);
 
-void BSTObjectArena_RemoveHeadPage_BGSTerrainVisibilityData(List* list, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_BGSTerrainVisibilityData(List* list, bool abFreeMemory)
 {
     Entry** headLink = &list->head;
     Entry* head = *headLink;
@@ -3821,7 +3821,7 @@ void BSTObjectArena_RemoveHeadPage_BGSTerrainVisibilityData(List* list, bool rem
     {
         list->unknown030 = parent;
     }
-    if (removeNow)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(list, head);
         *headLink = parent;
@@ -3958,12 +3958,12 @@ struct ChunkQueue {
 // src: reasoned name
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        ChunkQueue queue;
+        ChunkQueue arena;
         for (uint32_t i = 0; i < bucketCount; ++i) {
             Entry* const* slot = &buckets[i];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData) {
-                Entry** dst = queue.AllocSlot();
+                Entry** dst = arena.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -3973,8 +3973,8 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        Iter it = queue.Begin();
-        Iter end = queue.End();
+        Iter it = arena.Begin();
+        Iter end = arena.End();
         while (it != end) {
             Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
@@ -4010,10 +4010,10 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 Token* BSResource_ID_ctor_char_BSResourceID(Token* output);
 int BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(void* inner, void* first, Token* token, void* second, uint8_t flag, uint32_t count, uint64_t value);
 
-int BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Request(Owner* owner, void* first, void* second, uint8_t flag, uint32_t count, uint64_t value)
+int BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Request(Owner* owner, void* apNameText, void* arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
     Token token;
-    int result = BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(owner->inner, first, BSResource_ID_ctor_char_BSResourceID(&token), second, flag, count, value);
+    int result = BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(owner->inner, apNameText, BSResource_ID_ctor_char_BSResourceID(&token), arResult, abCreateIfNotExist, aPriority, aArgs);
     if (result == 6)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     return result;
@@ -4038,28 +4038,28 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(Container* container, void* arg, void* key, void** slot, bool flag, int number, void* extra)
+int BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
-    if (flag) {
-        item = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(container->sub_80, key, &BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
+    if (abCreateIfNotExist) {
+        item = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(container->sub_80, arNameID, &BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
     } else {
-        item = BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData(container->sub_80, key);
+        item = BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData(container->sub_80, arNameID);
         if (!item) {
             void* handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle, key)) {
+            if (BSResource_SDirectory2_Exists(handle, arNameID)) {
                 void** handleRef = &handle;
-                item = BSResource_REntryCache_Acquire_lambda_c93c53fb(container->sub_80, key, &handleRef);
+                item = BSResource_REntryCache_Acquire_lambda_c93c53fb(container->sub_80, arNameID, &handleRef);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle);
         }
     }
     if (!item)
         return 1;
-    if (*slot == item)
-        BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(slot, 0);
-    return BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(container, arg, item, slot, number, extra);
+    if (*arResult == item)
+        BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
+    return BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(container, apNameText, item, arResult, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData
 
@@ -4076,10 +4076,10 @@ Local* BSResource_ID_ctor_char_BSResourceID(Local* local);
 
 void BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(Object* object, void* source, Local* local, void* context, bool flag, uint32_t value, uint64_t extra);
 
-void BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData(Object* object, void* source, void* context, bool flag, uint32_t value, uint64_t extra)
+void BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData(Object* object, void* apNameText, void* arResult, bool abCreateIfNotExist, uint32_t aPriority, uint64_t arUserArgs)
 {
     Local local;
-    BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(object, source, BSResource_ID_ctor_char_BSResourceID(&local), context, flag, value, extra);
+    BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(object, apNameText, BSResource_ID_ctor_char_BSResourceID(&local), arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData
 
@@ -4140,7 +4140,7 @@ Entry* BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(void* poo
 void BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainVisibilityData(Table* table, Entry* entry);
 void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 
-bool BSResource_Streamer_Request_BGSTerrainVisibilityData(Registry* registry, Binding* binding, uint32_t kind, NameSource* name)
+bool BSResource_Streamer_Request_BGSTerrainVisibilityData(Registry* registry, Binding* apEntry, uint32_t aPriority, NameSource* arArgs)
 {
     Entry* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&registry->pool);
     if (entry == nullptr) {
@@ -4148,13 +4148,13 @@ bool BSResource_Streamer_Request_BGSTerrainVisibilityData(Registry* registry, Bi
     }
     Element* element = &registry->elements[static_cast<uint32_t>(entry - registry->entries)];
     if (element != nullptr) {
-        BSFixedString_ctor_2(&element->name, &name->name);
+        BSFixedString_ctor_2(&element->name, &arArgs->name);
     }
     uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&registry->counter), 1)) + 1;
-    uint64_t result = binding->provider != nullptr ? binding->provider->Query() : 0;
-    uint64_t key = (static_cast<uint64_t>(kind) << 32) | (result >> 32);
+    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->Query() : 0;
+    uint64_t key = (static_cast<uint64_t>(aPriority) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;
-    entry->binding = binding;
+    entry->binding = apEntry;
     entry->field_30 = 0;
     entry->key = key;
     entry->value = value;
@@ -4170,12 +4170,12 @@ void BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(void* other
 int BSResource_EntryDBBase_QueueToStreamer_BGSTerrainVisibilityDataDB(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
-int BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
-    int status = 0;
-    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(other, key);
-    if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_BGSTerrainVisibilityDataDB(object, first, key, value, extra);
+int BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(void* object, void* apNameText, uint64_t apEntry, void* arResult, int aPriority, void* arUserArgs) {
+    int eaction = 0;
+    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, apEntry, &eaction, aPriority);
+    BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, apEntry);
+    if (eaction == 1) {
+        return BSResource_EntryDBBase_QueueToStreamer_BGSTerrainVisibilityDataDB(object, apNameText, apEntry, aPriority, arUserArgs);
     }
     return result;
 }
@@ -4365,21 +4365,21 @@ struct Streamer {
 
 // src: RTTI and modding community. The BGSTerrainVisibilityDataDB entry database forwards its load-priority
 // merge to this streamer.
-void BSResource_Streamer_Reschedule_BGSTerrainVisibilityData(Streamer* queue, unsigned fromPriority, unsigned toPriority) {
+void BSResource_Streamer_Reschedule_BGSTerrainVisibilityData(Streamer* queue, unsigned aOld, unsigned aNew) {
     RequestList discard;
     {
         QueueGuard guard(queue->lock);
-        queue->searchRequest.setPriority(toPriority + 1);
+        queue->searchRequest.setPriority(aNew + 1);
         StreamRequest* pending = 0;
         StreamRequest* item = BSTIntrusiveRBTree_Search_BGSTerrainVisibilityData(queue->root, &queue->searchRequest);
-        while (item && item->priority() <= fromPriority) {
+        while (item && item->priority() <= aOld) {
             StreamRequest* next = item->successor();
             if (item == queue->first) {
                 queue->first = next;
             }
             BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(item);
             if (item->active()) {
-                item->setPriority(toPriority);
+                item->setPriority(aNew);
                 item->right = pending;
                 pending = item;
             } else {
@@ -4397,8 +4397,8 @@ void BSResource_Streamer_Reschedule_BGSTerrainVisibilityData(Streamer* queue, un
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
-                if (priority > toPriority && priority <= fromPriority) {
-                    entry->setPriority(toPriority);
+                if (priority > aNew && priority <= aOld) {
+                    entry->setPriority(aNew);
                 }
                 queue->insert(entry);
                 queue->indexRequest(entry);
@@ -4506,13 +4506,13 @@ inline bool Less(const TreeKey& lhs, const TreeKey& rhs)
 }
 
 // Inserts a node into the owner's tree, keeping the cached smallest node up to date.
-void TreeOwner::BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(TreeNode* node)
+void TreeOwner::BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(TreeNode* apReq)
 {
     TreeNode*& first = *reinterpret_cast<TreeNode**>(reinterpret_cast<char*>(this) + 0x2490);
-    if (Less(KeyOf(node), KeyOf(first)))
-        first = node;
-    TreeNode* result;
-    reinterpret_cast<Tree*>(reinterpret_cast<char*>(this) + 0x2488)->BSTIntrusiveRBTree_Insert_BGSTerrainVisibilityData(node, result);
+    if (Less(KeyOf(apReq), KeyOf(first)))
+        first = apReq;
+    TreeNode* pcurr;
+    reinterpret_cast<Tree*>(reinterpret_cast<char*>(this) + 0x2488)->BSTIntrusiveRBTree_Insert_BGSTerrainVisibilityData(apReq, pcurr);
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData
 
@@ -4545,8 +4545,8 @@ static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
 }
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x2488)
-void SpliceListToTree(Owner* owner, TreeNode** listHead) {
-    TreeNode* node = *listHead;
+void SpliceListToTree(Owner* owner, TreeNode** apHead) {
+    TreeNode* node = *apHead;
     while (node != 0) {
         TreeNode* next = node->next;
         NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData);
@@ -4557,7 +4557,7 @@ void SpliceListToTree(Owner* owner, TreeNode** listHead) {
         BSTIntrusiveRBTree_Insert_BGSTerrainVisibilityData(&owner->treeRoot, node, &inserted);
         node = next;
     }
-    *listHead = 0;
+    *apHead = 0;
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_BGSTerrainVisibilityData
 
@@ -4597,25 +4597,25 @@ struct KeyRef {
     const TreeKey* key;
 };
 
-TreeNode* BSTIntrusiveRBTree_Search_BGSTerrainVisibilityData(TreeNode* node, const TreeKey* const& keyRef)
+TreeNode* BSTIntrusiveRBTree_Search_BGSTerrainVisibilityData(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
     TreeNode* result = 0;
     KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData);
-    while (node) {
-        const TreeKey& key = *keyRef;
+    while (apTreeRoot) {
+        const TreeKey& key = *arKey;
         bool sameHigh = best.key->high == key.high;
         bool sameLow = best.key->low == key.low;
         if (sameHigh & sameLow)
             break;
-        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData);
+        const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData);
         if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = node;
+            result = apTreeRoot;
             best = ref;
         }
         if (key < *ref.key)
-            node = node->left;
+            apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
-            node = node->right;
+            apTreeRoot = apTreeRoot->right;
     }
     return result;
 }
@@ -4642,12 +4642,12 @@ static unsigned long long CombineKey(const HashKey* key)
     return ((unsigned long long)key->high << 32) | key->low;
 }
 
-HashKey** BSResource_REntryCache_Search_BGSTerrainVisibilityData(HashTable* table, const HashKey* key, HashKey* removed)
+HashKey** BSResource_REntryCache_Search_BGSTerrainVisibilityData(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
     unsigned int probes = table->capacity;
     unsigned int mask = probes - 1;
     HashKey** result = 0;
-    unsigned int index = key->low & mask;
+    unsigned int index = arID->low & mask;
     do {
         HashKey** slot = &table->entries[index];
         HashKey* entry = *slot;
@@ -4656,14 +4656,14 @@ HashKey** BSResource_REntryCache_Search_BGSTerrainVisibilityData(HashTable* tabl
                 result = slot;
             }
             probes = 1;
-        } else if (entry == removed) {
+        } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
             }
             index = (index * 5 + 1) & mask;
         } else {
-            bool sameId = CombineKey(entry) == CombineKey(key);
-            bool sameExtra = entry->extra == key->extra;
+            bool sameId = CombineKey(entry) == CombineKey(arID);
+            bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
                 probes = 1;
@@ -4684,7 +4684,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(LockVal* lockVal, uint32_t* spinCount) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(LockVal* lockVal, uint32_t* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -4692,8 +4692,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*spinCount < 10000) {
-            ++(*spinCount);
+        if (*arSleeper < 10000) {
+            ++(*arSleeper);
             Sleep(0);
         } else {
             Sleep(1);
@@ -4718,14 +4718,14 @@ struct Object
 unsigned __int64 BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(unsigned __int64);
 
-void BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData(Object* apThis, unsigned __int64 auiArg1)
+void BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData(Object* apThis, unsigned __int64 apReq)
 {
-	if (auiArg1 == apThis->u2490)
+	if (apReq == apThis->u2490)
 	{
-	unsigned __int64 bGSTerrainVisibilityData = BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(auiArg1);
+	unsigned __int64 bGSTerrainVisibilityData = BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(apReq);
 	apThis->u2490 = bGSTerrainVisibilityData;
 	}
-	BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(auiArg1);
+	BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData
 

@@ -161,12 +161,12 @@ struct VarHolder
 };
 
 // src: PC_PDB_2019 0x141451930
-bool GameScript_latentST_Utility_CallGlobalFunction(void* apVM, unsigned int auiStackID, void*, const BSFixedString& asScript, const BSFixedString& asFunction, BSScript::Variable aArgs)
+bool GameScript_latentST_Utility_CallGlobalFunction(void* apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, const BSFixedString& arg2, BSScript::Variable arg3)
 {
-	BSFixedString sScript(asScript);
-	BSFixedString sFunction(asFunction);
-	ArgsClosure kArgs = { &aArgs, apVM };
+	BSFixedString scriptName(arg1);
+	BSFixedString functionName(arg2);
+	ArgsClosure kArgs = { &arg3, apVM };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
-	BSTSingletonSDMBase_pinstanceS_GameVM->CallGlobalFunctionLatent(sScript, sFunction, kFunc, auiStackID);
+	BSTSingletonSDMBase_pinstanceS_GameVM->CallGlobalFunctionLatent(scriptName, functionName, kFunc, auiStackID);
 	return true;
 }

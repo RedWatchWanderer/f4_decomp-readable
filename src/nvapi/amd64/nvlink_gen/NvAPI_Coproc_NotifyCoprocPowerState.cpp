@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_242;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_Coproc_NotifyCoprocPowerState(unsigned long moduleId, void* argument, void* userData)
+int NvAPI_Coproc_NotifyCoprocPowerState(unsigned long IsSafetoPowerOff, void* SequenceNumber, void* pStatus)
 {
     struct __declspec(align(16)) CallFrame
     {
@@ -48,7 +48,7 @@ int NvAPI_Coproc_NotifyCoprocPowerState(unsigned long moduleId, void* argument, 
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xcadcb956, &frame.callStart);
 
-    frame.retCode = frame.cast(moduleId, argument, userData);
+    frame.retCode = frame.cast(IsSafetoPowerOff, SequenceNumber, pStatus);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0xcadcb956, frame.callStart, frame.retCode);
 

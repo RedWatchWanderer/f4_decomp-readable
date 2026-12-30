@@ -55,9 +55,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendLinkConstraintSet(Object* apArg1)
+void cleanupLoadedObjecthclBendLinkConstraintSet(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSet
 

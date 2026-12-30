@@ -3288,34 +3288,34 @@ void TES_ForEachBufferedCell_lambda_d5ea5ca5(void* manager, CountRef* out);
 }
 
 // src: PC_PDB_2019 0x140d41330
-void ApplyPlayerFlyMountSpeedScaling(Source* source, Holder* holder)
+void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
 {
     if (bUsePlayerFlyMountSpeedScale_uValue_str != 1)
         return;
-    if (holder->link == 0)
+    if (aspRequest->link == 0)
         return;
 
-    float value = Actor_GetNormalizedSpeedFromMoveMode(source->provider, 0, 0);
+    float value = Actor_GetNormalizedSpeedFromMoveMode(aspMount->provider, 0, 0);
     if (!(value > fPlayerFlyMountMinSpeed_uValue_str))
         return;
 
-    uint32_t count = 0;
+    uint32_t queuedRefCount = 0;
     CountRef countRef;
-    countRef.count = &count;
+    countRef.count = &queuedRefCount;
     TES_ForEachBufferedCell_lambda_d5ea5ca5(tes_2, &countRef);
 
     int32_t maxCount = iPlayerFlyMountHighQueuedRefCount_uValue_str;
-    count = count < static_cast<uint32_t>(maxCount) ? count : static_cast<uint32_t>(maxCount);
+    queuedRefCount = queuedRefCount < static_cast<uint32_t>(maxCount) ? queuedRefCount : static_cast<uint32_t>(maxCount);
 
     float factor = real_3f800000;
     float delta = value - fPlayerFlyMountMinSpeed_uValue_str;
-    float ratio = static_cast<float>(count) / static_cast<float>(maxCount);
+    float ratio = static_cast<float>(queuedRefCount) / static_cast<float>(maxCount);
     float blend = (factor - ratio) * delta + fPlayerFlyMountMinSpeed_uValue_str;
 
-    Target* target = holder->link->target;
+    Target* target = aspRequest->link->target;
     TargetRef targetRef(target);
-    Vec3 position;
-    target->unk28(&position);
+    Vec3 rotSpeedMult;
+    target->unk28(&rotSpeedMult);
     float a = target->unk20();
     float b = target->unk18();
     float c = target->unk10();
@@ -3323,9 +3323,9 @@ void ApplyPlayerFlyMountSpeedScaling(Source* source, Holder* holder)
     target->value24 = b;
     target->value20 = c;
     Vec3* pp = target ? (Vec3*)&target->positionX : 0;
-    pp->x = position.x;
-    pp->y = position.y;
-    pp->z = position.z;
+    pp->x = rotSpeedMult.x;
+    pp->y = rotSpeedMult.y;
+    pp->z = rotSpeedMult.z;
     float* end = &target->value28;
     *end = a;
 }
@@ -3668,14 +3668,14 @@ public:
     template <class F> void ForEachFormOfType(int aeType, F& arFunctor);
 };
 
-template <class F> void TESDataHandler::ForEachFormOfType(int aeType, F& arFunctor)
+template <class F> void TESDataHandler::ForEachFormOfType(int aeType, F& arFunc)
 {
     Array<TESForm*>& arr = formArrays[aeType];
     for (TESForm** it = arr.begin(), **last = arr.end(); it != last; ++it)
     {
         if (*it)
         {
-            if (arFunctor(*it) == BSContainer::kStop)
+            if (arFunc(*it) == BSContainer::kStop)
                 break;
         }
     }
@@ -3758,9 +3758,9 @@ extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 template <class T, template <class> class Op>
 template <class Arg>
-void BSTSingletonSDM<T, Op>::InitSDM(Arg aArg)
+void BSTSingletonSDM<T, Op>::InitSDM(Arg aArg1)
 {
-    Arg pArg = aArg;
+    Arg pArg = aArg1;
 
     if (!BSTSingletonSDMBase_pinstanceS_PlayerRegionState)
         BSTSingletonSDMBase_pinstanceS_PlayerRegionState = Op<T>::Create(pArg);
@@ -3879,7 +3879,7 @@ struct NamePairArray : BSTSmallArrayHeapAllocator<0x400>
     uint32_t size;
 };
 
-void NamePairArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(bool freeMemory)
+void NamePairArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(bool abFreeMemory)
 {
     if (GetData())
     {
@@ -3890,7 +3890,7 @@ void NamePairArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(b
             item->~NamePairEntry();
             ++item;
         }
-        if (freeMemory)
+        if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate();
         size = 0;
     }
@@ -4176,10 +4176,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDSubtitleDisplayEvent>& event, BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDSubtitleDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDSubtitleDisplayEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<HUDSubtitleDisplayEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(optionalValue.GetValue()), 0);
     } else {

@@ -359,10 +359,10 @@ struct QueueItemVisitor {
 };
 
 // src: reasoned name (queues one visited item; returns false so the visit continues)
-bool QueueItemVisitor::Visit(void* const* item)
+bool QueueItemVisitor::Visit(void* const* aHandle)
 {
-    if (*item)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->queue, *item, flags);
+    if (*aHandle)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->queue, *aHandle, flags);
     return false;
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_56e1480b_operator_call
@@ -373,9 +373,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageDataTopic_lambda_3697b6e7_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSPackageDataTopic_lambda_3697b6e7_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -397,8 +397,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSPackageDataTopic_lambda_36f35599_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPackageDataTopic_lambda_36f35599_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -433,9 +433,9 @@ namespace ns_BGSPackageDataTopic_lambda_3193af7c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSPackageDataTopic_lambda_3193af7c_operator_call(void*, void** handle)
+bool BGSPackageDataTopic_lambda_3193af7c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_3193af7c_operator_call
@@ -467,11 +467,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSPackageDataTopic, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSPackageDataTopic(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSPackageDataTopic(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSPackageDataTopic;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSPackageDataTopic;
     return creator;
 }

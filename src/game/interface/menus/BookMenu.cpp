@@ -35,10 +35,10 @@ namespace ns_BookMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BookMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BookMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BookMenu_lambda_3917b636_operator_call
@@ -50,10 +50,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BookMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BookMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1047,10 +1047,10 @@ namespace ns_BookMenu_lambda_98fab872_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BookMenu_lambda_98fab872_operator_call(unsigned int* apValue, void** appObject)
+bool BookMenu_lambda_98fab872_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BookMenu_lambda_98fab872_operator_call
@@ -1060,10 +1060,10 @@ namespace ns_BookMenu_lambda_bfef8d31_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BookMenu_lambda_bfef8d31_operator_call(unsigned int* apValue, void** appObject)
+bool BookMenu_lambda_bfef8d31_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BookMenu_lambda_bfef8d31_operator_call
@@ -1073,10 +1073,10 @@ namespace ns_BookMenu_lambda_70ef4a16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BookMenu_lambda_70ef4a16_operator_call(unsigned int* apValue, void** appObject)
+bool BookMenu_lambda_70ef4a16_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BookMenu_lambda_70ef4a16_operator_call
@@ -1086,10 +1086,10 @@ namespace ns_BookMenu_lambda_a041e186_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BookMenu_lambda_a041e186_operator_call(unsigned int* apValue, void** appObject)
+bool BookMenu_lambda_a041e186_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BookMenu_lambda_a041e186_operator_call
@@ -1099,10 +1099,10 @@ namespace ns_BookMenu_lambda_c463fb3b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BookMenu_lambda_c463fb3b_operator_call(unsigned int* apValue, void** appObject)
+bool BookMenu_lambda_c463fb3b_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BookMenu_lambda_c463fb3b_operator_call
@@ -1114,10 +1114,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BookMenu_lambda_1a9be0f5_operator_call(void* context, ManagedObject* const& object)
+bool BookMenu_lambda_1a9be0f5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1134,10 +1134,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BookMenu_lambda_1a9be0f5_helper_func_cdecl(ManagedObject* const& object)
+bool BookMenu_lambda_1a9be0f5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1160,10 +1160,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BookMenu_lambda_fdbaee6b_operator_call(void* context, Entry** item)
+bool BookMenu_lambda_fdbaee6b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1181,10 +1181,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BookMenu_lambda_fdbaee6b_helper_func_cdecl(ManagedObject* const& object)
+bool BookMenu_lambda_fdbaee6b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1200,9 +1200,9 @@ namespace ns_BookMenu_lambda_bcedc675_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BookMenu_lambda_bcedc675_operator_call(void*, void** handle)
+bool BookMenu_lambda_bcedc675_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BookMenu_lambda_bcedc675_operator_call
@@ -1212,9 +1212,9 @@ namespace ns_BookMenu_lambda_bcedc675_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool BookMenu_lambda_bcedc675_helper_func_cdecl(void* entry)
+bool BookMenu_lambda_bcedc675_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BookMenu_lambda_bcedc675_helper_func_cdecl
@@ -1225,9 +1225,9 @@ namespace ns_BookMenu_lambda_afd48ea8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool BookMenu_lambda_afd48ea8_operator_call(void*, void** handle)
+bool BookMenu_lambda_afd48ea8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_BookMenu_lambda_afd48ea8_operator_call
@@ -1237,9 +1237,9 @@ namespace ns_BookMenu_lambda_afd48ea8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool BookMenu_lambda_afd48ea8_helper_func_cdecl(void* entry)
+bool BookMenu_lambda_afd48ea8_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_BookMenu_lambda_afd48ea8_helper_func_cdecl
@@ -1250,9 +1250,9 @@ namespace ns_BookMenu_lambda_3931d931_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BookMenu_lambda_3931d931_operator_call(void*, void** handle)
+bool BookMenu_lambda_3931d931_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BookMenu_lambda_3931d931_operator_call
@@ -1262,9 +1262,9 @@ namespace ns_BookMenu_lambda_3931d931_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BookMenu_lambda_3931d931_helper_func_cdecl(void* entry)
+bool BookMenu_lambda_3931d931_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BookMenu_lambda_3931d931_helper_func_cdecl
@@ -1314,9 +1314,9 @@ inline UIRegistry* GetMenuRegistry()
     return registry;
 }
 
-BookMenuRegistration* TMenuFactory_BookMenu_g_pBookMenuNameA_ctor(BookMenuRegistration* registration, MenuOpenContext* context)
+BookMenuRegistration* TMenuFactory_BookMenu_g_pBookMenuNameA_ctor(BookMenuRegistration* registration, MenuOpenContext* apfStaticUpdate)
 {
-    UI_RegisterMenu(GetMenuRegistry(), "BookMenu", TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu, context);
+    UI_RegisterMenu(GetMenuRegistry(), "BookMenu", TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_BookMenu_g_pBookMenuNameA_ctor
@@ -1432,7 +1432,7 @@ public:
     BSTArrayBase base;      // 0x10
 };
 
-void Array::BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool freeMemory)
+void Array::BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     Element* element = (Element*)data;
     if (element)
@@ -1440,7 +1440,7 @@ void Array::BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool
         uint32_t count = base.size;
         for (uint32_t i = 0; i < count; ++i)
             element[i].BSScaleformExternalTexture_dtor();
-        if (freeMemory)
+        if (abFreeMemory)
             Deallocate();
         base.size = 0;
     }
@@ -1489,10 +1489,10 @@ struct ElementTable
     Element24* items;
 };
 
-void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t index, uint32_t count)
+void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element24* item = &table->items[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element24* item = &table->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSScaleformExternalTexture_dtor(item);
         ++item;
@@ -1584,9 +1584,9 @@ float LocationRotationInterpolator_GetPercent(LocationRotationInterpolator* inte
 void NiQuaternion_Slerp(NiQuaternion* result, float percent, NiQuaternion* from, NiQuaternion* to);
 
 // Interpolates the rotation between the two stored quaternions, at the fraction LocationRotationInterpolator_GetPercent returns.
-void LocationRotationInterpolator::GetRotation(NiQuaternion& out)
+void LocationRotationInterpolator::GetRotation(NiQuaternion& arRotation)
 {
-    NiQuaternion_Slerp(&out, LocationRotationInterpolator_GetPercent(this), &rotations[0], &rotations[1]);
+    NiQuaternion_Slerp(&arRotation, LocationRotationInterpolator_GetPercent(this), &rotations[0], &rotations[1]);
 }
 }   // namespace ns_LocationRotationInterpolator_GetRotation
 

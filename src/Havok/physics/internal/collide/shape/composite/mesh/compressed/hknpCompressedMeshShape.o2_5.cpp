@@ -197,7 +197,7 @@ hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, hkVector4fParameter v
     hkVector4fComparison isInverseRay; isInverseRay.set<hkVector4ComparisonMask::MASK_NONE>();
     hkSimdFloat32 invScale = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
     hkVector4fComparison isInside;
-    hkcdRayCastResult hitResult = hkcdRayCastResult::createOutsideHit();
+    hkcdRayCastResult success = hkcdRayCastResult::createOutsideHit();
 
     {
         hkSimdFloat32 sToCylDistSq = hkcdPointSegmentDistanceSquared(ray.m_origin, vertex0, vertex1);
@@ -206,7 +206,7 @@ hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, hkVector4fParameter v
         if (isInside.allAreSet())
         {
             // The origin is inside the capsule.
-            hitResult = hkcdRayCastResult::createInsideHit();
+            success = hkcdRayCastResult::createInsideHit();
             if (!insideHits.allAreSet())
             {
                 return hkcdRayCastResult::createMiss();
@@ -319,7 +319,7 @@ hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, hkVector4fParameter v
             fractionInOut->setSelect(isInverseRay, invIpT, ipT);
 
             *hitTypeOut = HK_CD_RAY_CAPSULE_BODY;
-            return hitResult;
+            return success;
         }
     }
 
@@ -353,7 +353,7 @@ hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, hkVector4fParameter v
             fractionInOut->setSelect(isInverseRay, invFraction, fraction);
 
             *hitTypeOut = mask.anyIsSet() ? HK_CD_RAY_CAPSULE_CAP0 : HK_CD_RAY_CAPSULE_CAP1;
-            return hitResult;
+            return success;
         }
 
         return hkcdRayCastResult::createMiss();

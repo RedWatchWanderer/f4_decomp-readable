@@ -1358,52 +1358,52 @@ public:
   TextFormat Merge(const TextFormat &) const;
 };
 TextFormat TextFormat::Merge(const TextFormat &fmt) const {
-  TextFormat merged(*this);
+  TextFormat result(*this);
   if (fmt.IsSet(4))
-    merged.SetStyle<Bold>(fmt.Flag(Bold));
+    result.SetStyle<Bold>(fmt.Flag(Bold));
   if (fmt.IsSet(5))
-    merged.SetStyle<Italic>(fmt.Flag(Italic));
+    result.SetStyle<Italic>(fmt.Flag(Italic));
   if (fmt.IsSet(6))
-    merged.SetStyle<Underline>(fmt.Flag(Underline));
+    result.SetStyle<Underline>(fmt.Flag(Underline));
   if (fmt.IsSet(7))
-    merged.SetStyle<Kerning>(fmt.Flag(Kerning));
+    result.SetStyle<Kerning>(fmt.Flag(Kerning));
   if (fmt.IsSet(0)) {
-    merged.ColorV = fmt.ColorV;
-    merged.PresentMask |= 1;
+    result.ColorV = fmt.ColorV;
+    result.PresentMask |= 1;
   }
   if (fmt.IsSet(10)) {
-    merged.ColorV = (merged.ColorV & 0xffffff) | (unsigned(fmt.Channels.Alpha) << 24);
-    merged.PresentMask |= 0x400;
+    result.ColorV = (result.ColorV & 0xffffff) | (unsigned(fmt.Channels.Alpha) << 24);
+    result.PresentMask |= 0x400;
   }
   if (fmt.IsSet(1)) {
-    merged.LetterSpacing = fmt.LetterSpacing;
-    merged.PresentMask |= 2;
+    result.LetterSpacing = fmt.LetterSpacing;
+    result.PresentMask |= 2;
   }
   if (fmt.IsSet(3)) {
     unsigned size = fmt.FontSize;
-    merged.FontSize = static_cast<unsigned short>(size <= 65536 ? size : 65535);
-    merged.PresentMask |= 8;
+    result.FontSize = static_cast<unsigned short>(size <= 65536 ? size : 65535);
+    result.PresentMask |= 8;
   }
   if (fmt.IsSet(2))
-    merged.SetFontList(fmt.GetFontList());
+    result.SetFontList(fmt.GetFontList());
   if (fmt.IsSet(11)) {
     FontHandle *font = fmt.GetFontHandle();
-    merged.pFontHandle.set(font);
-    merged.PresentMask |= 0x800;
+    result.pFontHandle.set(font);
+    result.PresentMask |= 0x800;
   }
   if ((fmt.PresentMask & 0x100) && !fmt.Url.GetLength()) {
-    merged.Url.Clear();
-    merged.PresentMask &= ~0x100;
+    result.Url.Clear();
+    result.PresentMask &= ~0x100;
   } else if (fmt.HasUrl()) {
-    static_cast<String &>(merged.Url) = fmt.Url;
-    merged.PresentMask |= 0x100;
+    static_cast<String &>(result.Url) = fmt.Url;
+    result.PresentMask |= 0x100;
   }
   if (fmt.IsSet(9)) {
     HTMLImageTagDesc *image = fmt.GetImageDesc();
-    merged.pImageDesc.set(image);
-    merged.PresentMask |= 0x200;
+    result.pImageDesc.set(image);
+    result.PresentMask |= 0x200;
   }
-  return TextFormat(merged);
+  return TextFormat(result);
 }
 } // namespace Text
 } // namespace Render

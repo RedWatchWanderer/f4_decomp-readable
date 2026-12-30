@@ -1222,12 +1222,12 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
     }
     BGSListForm* plist = RobotWorkBench_ModIndexPrefixLists_pForm;
     if (plist && KeywordAndIndexIntoDefaultObj.empty()) {
-        for (unsigned int i = 0; i < plist->QSizeOfArray(); ++i) {
-            const TESForm* pform = plist->GetItemAtIndex(i);
+        for (unsigned int ui = 0; ui < plist->QSizeOfArray(); ++ui) {
+            const TESForm* pform = plist->GetItemAtIndex(ui);
             if (pform && pform->formType == 0x5e && static_cast<const BGSListForm*>(pform)->QSizeOfArray()) {
                 const TESForm* pfirst = static_cast<const BGSListForm*>(pform)->GetItemAtIndex(0);
                 if (pfirst->formType == 4)
-                    KeywordAndIndexIntoDefaultObj.SetAt(reinterpret_cast<const BGSKeyword*>(pfirst), i);
+                    KeywordAndIndexIntoDefaultObj.SetAt(reinterpret_cast<const BGSKeyword*>(pfirst), ui);
             }
         }
     }

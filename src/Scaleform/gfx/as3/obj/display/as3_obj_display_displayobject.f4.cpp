@@ -652,11 +652,11 @@ extern void (Instances::fl_display::Stage::*Scaleform_GFx_AS3_ThunkFunc0_Method_
 
 // src: PC_PDB_2019 0x14222d870
 template <>
-void ThunkFunc0<Instances::fl_display::Stage, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Stage, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Stage*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_2)(args.r);
+    (static_cast<Instances::fl_display::Stage*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_2
 
@@ -754,8 +754,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_InteractiveObject_1(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1.fn(self, *args.result, *args.v1);
@@ -1303,9 +1303,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_display_BitmapData(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_long.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_long.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_long.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_long
 
@@ -1564,11 +1564,11 @@ extern void (Instances::fl_display::InteractiveObject::*Scaleform_GFx_AS3_ThunkF
 
 // src: PC_PDB_2019 0x14222dec0
 template <>
-void ThunkFunc0<Instances::fl_display::InteractiveObject, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::InteractiveObject, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::InteractiveObject*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_2)(args.r);
+    (static_cast<Instances::fl_display::InteractiveObject*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_2
 
@@ -2440,11 +2440,11 @@ extern void (Instances::fl_display::Stage::*Scaleform_GFx_AS3_ThunkFunc0_Method_
 
 // src: PC_PDB_2019 0x14222e240
 template <>
-void ThunkFunc0<Instances::fl_display::Stage, 45, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Stage, 45, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Stage*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45)(args.r);
+    (static_cast<Instances::fl_display::Stage*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_45
 
@@ -2559,11 +2559,11 @@ extern void (Instances::fl_display::DisplayObject::*Scaleform_GFx_AS3_ThunkFunc0
 
 // src: PC_PDB_2019 0x14222e310
 template <>
-void ThunkFunc0<Instances::fl_display::DisplayObject, 44, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::DisplayObject, 44, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::DisplayObject*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_44)(args.r);
+    (static_cast<Instances::fl_display::DisplayObject*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_44)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObject_44
 
@@ -2678,11 +2678,11 @@ extern void (Instances::fl_display::DisplayObjectContainer::*Scaleform_GFx_AS3_T
 
 // src: PC_PDB_2019 0x14222e380
 template <>
-void ThunkFunc0<Instances::fl_display::DisplayObjectContainer, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::DisplayObjectContainer, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::DisplayObjectContainer*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_0)(args.r);
+    (static_cast<Instances::fl_display::DisplayObjectContainer*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_0)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObjectContainer_0
 
@@ -3016,13 +3016,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_LoaderInfo_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_LoaderInfo_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) EventDispatcher(machine));
+    TraitsPointer classTraits(new (heap) EventDispatcher(vm));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    InstanceTraits* instanceTraits = new (heap) InstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
     new (heap) LocalClass(classTraits.pointer);
@@ -3346,9 +3346,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_3(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_3.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_3.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_3.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_3
 
@@ -3463,11 +3463,11 @@ extern void (Instances::fl_display::Sprite::*Scaleform_GFx_AS3_ThunkFunc0_Method
 
 // src: PC_PDB_2019 0x14222ea10
 template <>
-void ThunkFunc0<Instances::fl_display::Sprite, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Sprite, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Sprite*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_0)(args.r);
+    (static_cast<Instances::fl_display::Sprite*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_0)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Sprite_0
 
@@ -3520,9 +3520,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Scene(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_long.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_long.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_long.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Scene_long
 
@@ -3788,8 +3788,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_InteractiveObject_5(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5.fn(self, *args.result, *args.v1);
@@ -3980,9 +3980,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObjectContainer(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_long.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_long.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_long.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObjectContainer_long
 
@@ -4160,8 +4160,8 @@ struct ThunkInfo {
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
-    DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
-    UnboxArgV3 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
+    UnboxArgV3 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Stage)(*args.result, args.a1, *args.a2, args.a3);
     }
@@ -4809,8 +4809,8 @@ namespace Scaleform
             void ThunkFunc4<Instances::fl_display::BitmapData, 3, const Value, Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, Instances::fl_filters::BitmapFilter*>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv)
             {
                 Instances::fl_display::BitmapData* obj = static_cast<Instances::fl_display::BitmapData*>(_this.GetObject());
-                DefArgs4<Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, Instances::fl_filters::BitmapFilter*> da(0, 0, 0, 0);
-                UnboxArgV4<const Value, Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, Instances::fl_filters::BitmapFilter*> args(vm, result, argc, argv, da);
+                DefArgs4<Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, Instances::fl_filters::BitmapFilter*> def_ags(0, 0, 0, 0);
+                UnboxArgV4<const Value, Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, Instances::fl_filters::BitmapFilter*> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1, args._2, args._3);
             }
@@ -5114,11 +5114,11 @@ extern void (Instances::fl_display::InteractiveObject::*Scaleform_GFx_AS3_ThunkF
 
 // src: PC_PDB_2019 0x14222f560
 template <>
-void ThunkFunc0<Instances::fl_display::InteractiveObject, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::InteractiveObject, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::InteractiveObject*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_6)(args.r);
+    (static_cast<Instances::fl_display::InteractiveObject*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_6)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_6
 
@@ -5233,11 +5233,11 @@ extern void (Instances::fl_display::DisplayObjectContainer::*Scaleform_GFx_AS3_T
 
 // src: PC_PDB_2019 0x14222f5d0
 template <>
-void ThunkFunc0<Instances::fl_display::DisplayObjectContainer, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::DisplayObjectContainer, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::DisplayObjectContainer*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_3)(args.r);
+    (static_cast<Instances::fl_display::DisplayObjectContainer*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_3)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObjectContainer_3
 
@@ -6180,9 +6180,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_display_LoaderInfo(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ulong.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ulong.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ulong.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_ulong
 
@@ -6297,11 +6297,11 @@ extern void (Instances::fl_display::InteractiveObject::*Scaleform_GFx_AS3_ThunkF
 
 // src: PC_PDB_2019 0x1422301b0
 template <>
-void ThunkFunc0<Instances::fl_display::InteractiveObject, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::InteractiveObject, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::InteractiveObject*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_8)(args.r);
+    (static_cast<Instances::fl_display::InteractiveObject*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_8)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_8
 
@@ -6962,8 +6962,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_LoaderInfo_0(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0.fn(self, args.arg, *args.v1);
@@ -7020,9 +7020,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_10(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_10
 
@@ -8335,9 +8335,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_10(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_10.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_10.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_10.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_10
 
@@ -8804,9 +8804,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_3(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_3.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_3.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_3.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_3
 
@@ -9434,9 +9434,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_4(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_4.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_4.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_4.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_4
 
@@ -9657,9 +9657,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_13(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_13
 
@@ -10088,11 +10088,11 @@ extern void (Instances::fl_display::Sprite::*Scaleform_GFx_AS3_ThunkFunc0_Method
 
 // src: PC_PDB_2019 0x142232030
 template <>
-void ThunkFunc0<Instances::fl_display::Sprite, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Sprite, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Sprite*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_8)(args.r);
+    (static_cast<Instances::fl_display::Sprite*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_8)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Sprite_8
 
@@ -10207,11 +10207,11 @@ extern void (Instances::fl_display::LoaderInfo::*Scaleform_GFx_AS3_ThunkFunc0_Me
 
 // src: PC_PDB_2019 0x1422320a0
 template <>
-void ThunkFunc0<Instances::fl_display::LoaderInfo, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::LoaderInfo, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::LoaderInfo*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_5)(args.r);
+    (static_cast<Instances::fl_display::LoaderInfo*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_5)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_5
 
@@ -11064,11 +11064,11 @@ extern void (Instances::fl_display::SimpleButton::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x142232650
 template <>
-void ThunkFunc0<Instances::fl_display::SimpleButton, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::SimpleButton, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::SimpleButton*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_2)(args.r);
+    (static_cast<Instances::fl_display::SimpleButton*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SimpleButton_2
 
@@ -11167,13 +11167,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_Graphics_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_Graphics_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    InstanceTraits* instanceTraits = new (heap) InstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
     new (heap) LocalClass(classTraits.pointer);
@@ -11797,8 +11797,8 @@ namespace Scaleform
             {
                 Instances::fl_display::BitmapData* obj = static_cast<Instances::fl_display::BitmapData*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs6<Instances::fl::Object*, Instances::fl_geom::Matrix*, Instances::fl_geom::ColorTransform*, const ASString&, Instances::fl_geom::Rectangle*, bool> da(0, 0, 0, sm.CreateConstString("null"), 0, false);
-                UnboxArgV6<const Value, Instances::fl::Object*, Instances::fl_geom::Matrix*, Instances::fl_geom::ColorTransform*, const ASString&, Instances::fl_geom::Rectangle*, bool> args(vm, result, argc, argv, da);
+                DefArgs6<Instances::fl::Object*, Instances::fl_geom::Matrix*, Instances::fl_geom::ColorTransform*, const ASString&, Instances::fl_geom::Rectangle*, bool> def_ags(0, 0, 0, sm.CreateConstString("null"), 0, false);
+                UnboxArgV6<const Value, Instances::fl::Object*, Instances::fl_geom::Matrix*, Instances::fl_geom::ColorTransform*, const ASString&, Instances::fl_geom::Rectangle*, bool> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1, args._2, args._3, args._4, args._5);
             }
@@ -12384,8 +12384,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_LoaderInfo_7(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7.fn(self, *args.result, *args.v1);
@@ -12504,11 +12504,11 @@ extern void (Instances::fl_display::Stage::*Scaleform_GFx_AS3_ThunkFunc0_Method_
 
 // src: PC_PDB_2019 0x142232fc0
 template <>
-void ThunkFunc0<Instances::fl_display::Stage, 16, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Stage, 16, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Stage*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16)(args.r);
+    (static_cast<Instances::fl_display::Stage*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_16
 
@@ -12748,13 +12748,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_Scene_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_Scene_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -13829,9 +13829,9 @@ extern "C" int Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject_
 
 // src: PC_PDB_2019 0x1422337c0
 template <>
-void ThunkFunc0<Instances::fl_display::SimpleButton, 4, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*) {
+void ThunkFunc0<Instances::fl_display::SimpleButton, 4, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned, const Value*) {
     UnboxArgV0<DOPtr> args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject(reinterpret_cast<char*>(_this.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject_at_8, args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject(reinterpret_cast<char*>(obj.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject_at_8, args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SimpleButton_4_DisplayObject
 
@@ -15251,19 +15251,19 @@ using namespace Scaleform::GFx::AS3;
 
 // src: PC_PDB_2019 0x142234360
 template <>
-void ThunkFunc2<Instances::fl_display::BitmapData, 14, SPtr<Instances::fl_geom::Rectangle>, Instances::fl_geom::Rectangle*, Instances::fl_filters::BitmapFilter*>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* args)
+void ThunkFunc2<Instances::fl_display::BitmapData, 14, SPtr<Instances::fl_geom::Rectangle>, Instances::fl_geom::Rectangle*, Instances::fl_filters::BitmapFilter*>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
     void* self = obj.object;
     DefArgs2<Instances::fl_geom::Rectangle*, Instances::fl_filters::BitmapFilter*> def_ags;
     def_ags._0 = 0;
     def_ags._1 = 0;
-    UnboxArgV2<SPtr<Instances::fl_geom::Rectangle>, Instances::fl_geom::Rectangle*, Instances::fl_filters::BitmapFilter*> a(vm, result, argc, args, def_ags);
+    UnboxArgV2<SPtr<Instances::fl_geom::Rectangle>, Instances::fl_geom::Rectangle*, Instances::fl_filters::BitmapFilter*> args(vm, result, argc, argv, def_ags);
     if (!vm.HandleException)
-        Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters((char*)self + Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters_at_8, &a.r, a.a0, a.a1);
-    if (!a.vm->HandleException)
+        Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters((char*)self + Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters_at_8, &args.r, args.a0, args.a1);
+    if (!args.vm->HandleException)
     {
-        Value* res = a.result;
-        SPtr<Instances::fl_geom::Rectangle> tmp(a.r);
+        Value* res = args.result;
+        SPtr<Instances::fl_geom::Rectangle> tmp(args.r);
         res->Scaleform_GFx_AS3_Value_AssignUnsafe_Object(tmp.pObject);
     }
 }
@@ -16148,11 +16148,11 @@ template <>
 void ThunkFunc1<Instances::fl_display::DisplayObjectContainer, 15, SPtr<Instances::fl_display::DisplayObject>, long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
     void* self = obj.object;
-    UnboxArgV1_SPtr_long a(vm, result, argc, argv);
+    UnboxArgV1_SPtr_long args(vm, result, argc, argv);
     if (!vm.HandleException)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15_at_8, &a.r, a.a0);
-    if (!a.vm->HandleException)
-        a.result->AssignUnsafe(a.r);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15_at_8, &args.r, args.a0);
+    if (!args.vm->HandleException)
+        args.result->AssignUnsafe(args.r);
 }
 
 }}}
@@ -16503,13 +16503,13 @@ struct TraitsPointer_142234cd0
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer_142234cd0 Scaleform_GFx_AS3_ClassTraits_fl_display_BitmapData_MakeClassTraits(VM* machine)
+TraitsPointer_142234cd0 Scaleform_GFx_AS3_ClassTraits_fl_display_BitmapData_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer_142234cd0 classTraits(new (heap) ClassTraits_142234cd0(machine));
+    TraitsPointer_142234cd0 classTraits(new (heap) ClassTraits_142234cd0(vm));
 
-    InstanceTraits_142234cd0* instanceTraits = new (heap) InstanceTraits_142234cd0(machine);
+    InstanceTraits_142234cd0* instanceTraits = new (heap) InstanceTraits_142234cd0(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits_142232750*>(classTraits.pointer), reinterpret_cast<InstanceTraits_142232750*>(instanceTraits));
 
     new (heap) Class_142234cd0(classTraits.pointer);
@@ -17525,13 +17525,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPath_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPath_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -17588,9 +17588,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_display_MovieClip(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_long.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_long.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_long.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_long
 
@@ -17832,8 +17832,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObject_20(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20.fn(self, *args.result, *args.v1);
@@ -19337,11 +19337,11 @@ extern void (Instances::fl_display::SimpleButton::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x142235fd0
 template <>
-void ThunkFunc0<Instances::fl_display::SimpleButton, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::SimpleButton, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::SimpleButton*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_10)(args.r);
+    (static_cast<Instances::fl_display::SimpleButton*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_10)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SimpleButton_10
 
@@ -21009,11 +21009,11 @@ extern void (Instances::fl_display::Stage::*Scaleform_GFx_AS3_ThunkFunc0_Method_
 
 // src: PC_PDB_2019 0x142236b30
 template <>
-void ThunkFunc0<Instances::fl_display::Stage, 25, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Stage, 25, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Stage*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25)(args.r);
+    (static_cast<Instances::fl_display::Stage*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_25
 
@@ -21570,8 +21570,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_LoaderInfo_17(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17.fn(self, *args.result, *args.v1);
@@ -21724,8 +21724,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x1422371b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs(0, 0u, Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0, 1u);
-    UnboxArgV5 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(0, 0u, Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0, 1u);
+    UnboxArgV5 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point)(args.r, args.a1, args.a2, *args.a3, args.a4, args.a5);
     }
@@ -21986,11 +21986,11 @@ extern void (Instances::fl_display::MovieClip::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142237700
 template <>
-void ThunkFunc0<Instances::fl_display::MovieClip, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::MovieClip, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::MovieClip*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_5)(args.r);
+    (static_cast<Instances::fl_display::MovieClip*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_5)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_5
 
@@ -22105,11 +22105,11 @@ extern void (Instances::fl_display::LoaderInfo::*Scaleform_GFx_AS3_ThunkFunc0_Me
 
 // src: PC_PDB_2019 0x142237770
 template <>
-void ThunkFunc0<Instances::fl_display::LoaderInfo, 18, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::LoaderInfo, 18, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::LoaderInfo*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_18)(args.r);
+    (static_cast<Instances::fl_display::LoaderInfo*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_18)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_18
 
@@ -22577,11 +22577,11 @@ extern void (Instances::fl_display::SimpleButton::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x142237be0
 template <>
-void ThunkFunc0<Instances::fl_display::SimpleButton, 14, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::SimpleButton, 14, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::SimpleButton*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_14)(args.r);
+    (static_cast<Instances::fl_display::SimpleButton*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_14)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SimpleButton_14
 
@@ -22684,13 +22684,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_FrameLabel_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_display_FrameLabel_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -24610,9 +24610,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_9(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_9.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_9.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_9.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_9
 
@@ -24665,9 +24665,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_22(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_22.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_22.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_22.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_22
 
@@ -24958,8 +24958,8 @@ void ThunkFunc0<Instances::fl_display::DisplayObject, 29, double>::Func(
     unsigned int,
     const Value*) {
     Instances::fl_display::DisplayObject* pThis = static_cast<Instances::fl_display::DisplayObject*>(obj.GetObject());
-    ResultProxy r(vm, result);
-    (pThis->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_29)(r.value);
+    ResultProxy args(vm, result);
+    (pThis->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_29)(args.value);
 }
 
 } // namespace AS3
@@ -25368,8 +25368,8 @@ namespace Scaleform
             {
                 Instances::fl_display::Graphics* obj = static_cast<Instances::fl_display::Graphics*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs3<Instances::fl_vec::Vector_int*, Instances::fl_vec::Vector_double*, const ASString&> da(0, 0, sm.CreateConstString("evenOdd"));
-                UnboxArgV3<const Value, Instances::fl_vec::Vector_int*, Instances::fl_vec::Vector_double*, const ASString&> args(vm, result, argc, argv, da);
+                DefArgs3<Instances::fl_vec::Vector_int*, Instances::fl_vec::Vector_double*, const ASString&> def_ags(0, 0, sm.CreateConstString("evenOdd"));
+                UnboxArgV3<const Value, Instances::fl_vec::Vector_int*, Instances::fl_vec::Vector_double*, const ASString&> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1, args._2);
             }
@@ -25427,9 +25427,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_31(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_31
 
@@ -25876,11 +25876,11 @@ extern void (Instances::fl_display::MovieClip::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142239600
 template <>
-void ThunkFunc0<Instances::fl_display::MovieClip, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::MovieClip, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::MovieClip*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_10)(args.r);
+    (static_cast<Instances::fl_display::MovieClip*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_10)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_10
 
@@ -26585,11 +26585,11 @@ extern void (Instances::fl_display::Stage::*Scaleform_GFx_AS3_ThunkFunc0_Method_
 
 // src: PC_PDB_2019 0x142239e70
 template <>
-void ThunkFunc0<Instances::fl_display::Stage, 33, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Stage, 33, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Stage*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33)(args.r);
+    (static_cast<Instances::fl_display::Stage*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_33
 
@@ -26704,11 +26704,11 @@ extern void (Instances::fl_display::Bitmap::*Scaleform_GFx_AS3_ThunkFunc0_Method
 
 // src: PC_PDB_2019 0x142239ee0
 template <>
-void ThunkFunc0<Instances::fl_display::Bitmap, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_display::Bitmap, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_display::Bitmap*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_4)(args.r);
+    (static_cast<Instances::fl_display::Bitmap*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_4)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Bitmap_4
 
@@ -27576,8 +27576,8 @@ namespace Scaleform
             void ThunkFunc6<Instances::fl_display::BitmapData, 27, long, Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, long, long, unsigned long>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv)
             {
                 Instances::fl_display::BitmapData* obj = static_cast<Instances::fl_display::BitmapData*>(_this.GetObject());
-                DefArgs6<Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, long, long, unsigned long> da(0, 0, 0, 0, 0, 0);
-                UnboxArgV6<long, Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, long, long, unsigned long> args(vm, result, argc, argv, da);
+                DefArgs6<Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, long, long, unsigned long> def_ags(0, 0, 0, 0, 0, 0);
+                UnboxArgV6<long, Instances::fl_display::BitmapData*, Instances::fl_geom::Rectangle*, Instances::fl_geom::Point*, long, long, unsigned long> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.r, args._0, args._1, args._2, args._3, args._4, args._5);
             }
@@ -28699,11 +28699,11 @@ extern void (Classes::fl_display::Stage::*Scaleform_GFx_AS3_ThunkFunc0_Method_Cl
 
 // src: PC_PDB_2019 0x14223b270
 template <>
-void ThunkFunc0<Classes::fl_display::Stage, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_display::Stage, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_display::Stage*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_Stage)(args.r);
+    (static_cast<Classes::fl_display::Stage*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_Stage)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_Stage
 
@@ -29459,8 +29459,8 @@ struct ThunkInfo {
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
-    DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
-    UnboxArgV5 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
+    UnboxArgV5 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_Stage)(*args.result, args.a1, *args.a2, args.a3, args.a4, args.a5);
     }
@@ -40819,13 +40819,13 @@ void LoaderInfo::ExecuteProgressEvent(unsigned __int64 bytesLoaded, unsigned __i
     ASString evtName(GetVM().GetStringManager().GetBuiltin(AS3Builtin_progress));
     if (HasEventHandler(evtName, false))
     {
-        SPtr<fl_events::ProgressEvent> evt = CreateProgressEventObject(evtName);
-        evt->Target = this;
+        SPtr<fl_events::ProgressEvent> efe = CreateProgressEventObject(evtName);
+        efe->Target = this;
         BytesLoaded = static_cast<unsigned long>(bytesLoaded);
         BytesTotal = static_cast<unsigned long>(totalBytes);
-        evt->BytesLoaded = bytesLoaded;
-        evt->BytesTotal = totalBytes;
-        DispatchSingleEvent(evt.GetPtr(), false);
+        efe->BytesLoaded = bytesLoaded;
+        efe->BytesTotal = totalBytes;
+        DispatchSingleEvent(efe.GetPtr(), false);
     }
 }
 
@@ -48500,11 +48500,11 @@ void DisplayObjectContainer::getChildByName(SPtr<DisplayObject>& result, const A
     AvmDisplayObjContainer* container = display
         ? AvmDisplayObjContainer::FromBase(display->GetAvmObj()->ToAvmDispContainerBase())
         : nullptr;
-    const SPtr<DisplayObject> child = container->GetAS3ChildByName(name);
-    if (!child.GetPtr())
+    const SPtr<DisplayObject> obj = container->GetAS3ChildByName(name);
+    if (!obj.GetPtr())
         result.Clear();
     else
-        result = child;
+        result = obj;
 }
 
 }}}}}
@@ -54252,8 +54252,8 @@ public:
     void tabIndexSet(void* unused, long val);
 };
 
-void EventDispatcher::tabIndexSet(void* unused, long val) {
-    pDispObj->TabIndex = static_cast<short>(val);
+void EventDispatcher::tabIndexSet(void* result, long value) {
+    pDispObj->TabIndex = static_cast<short>(value);
     ASStringManager* sm = pTraits->pVM->pSub->pStringManager;
     SPtr<Event> e = CreateEventObject(
         ASString(sm->CreateConstStringNode("tabIndexChange", 14, 0)),
@@ -54659,10 +54659,10 @@ public:
 void DisplayObject::transformGet(SPtr<fl_geom::Transform>& result)
 {
     ASVM* vm = pTraits->pVM;
-    SPtr<fl_geom::Transform> transform;
-    if (vm->ConstructTransform(transform))
-        transform->pDispObj = pDispObj;
-    result = transform;
+    SPtr<fl_geom::Transform> ptransform;
+    if (vm->ConstructTransform(ptransform))
+        ptransform->pDispObj = pDispObj;
+    result = ptransform;
 }
 }
 }

@@ -53,22 +53,22 @@ void BSTArray_Add_BSPathingNode(void* points, void* key, P9960Point* point);    
 // src: reasoned name (a capturing visitor; the real name is not known yet).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
-bool BuildZeroLengthPath(P9960Capture* capture, BSPathingSolution** target)
+bool BuildZeroLengthPath(P9960Capture* aspRequest, BSPathingSolution** aspRetSolution)
 {
-    const void* name = capture->source + 0x10;
+    const void* name = aspRequest->source + 0x10;
     P9960Key key;
-    BSPathingSolution* object = *target;
+    BSPathingSolution* object = *aspRetSolution;
     BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
-    object = *target;
+    object = *aspRetSolution;
     BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
-    BSPathingSolution_SetLoadedVirtualNodeIndices(*target, 0, 1);
+    BSPathingSolution_SetLoadedVirtualNodeIndices(*aspRetSolution, 0, 1);
     {
-        object = *target;
+        object = *aspRetSolution;
         P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
         BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, name), &point);
     }
     {
-        object = *target;
+        object = *aspRetSolution;
         P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
         BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, name), &point);
     }
@@ -162,9 +162,9 @@ extern "C" char AutoRegisterPathBuilderFactory_vftable_PathingRequestRotate[];
 
 // Registers the path-builder factory in the global builder table and returns it.
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestRotate, PathBuilderRotatePath>)
-PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(PathingFactory* self, int kind)
+PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(PathingFactory* self, int aIdentifier)
 {
-    int key = kind;
+    int key = aIdentifier;
     self->vtable = AutoRegisterPathBuilderFactory_vftable_PathingRequestRotate;
     void* owner = self;
 
@@ -175,7 +175,7 @@ PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(Pathing
     uint32_t id = hash;
 
     uint8_t flag;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(base, base->buckets, id, &kind, &owner, &flag))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(base, base->buckets, id, &aIdentifier, &owner, &flag))
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(base);
 
     return self;
@@ -544,7 +544,7 @@ struct Object3
 
 unsigned char BuildZeroLengthPath(void*, void*, void*);
 
-int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
+int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* aspRetSolution)
 {
     Object3* tmp;
     tmp = (Object3*)apArg2->m0;
@@ -554,7 +554,7 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
         _InterlockedIncrement((long*)&apArg2->m0->uiRefCount);
         value2 = (PathingRequestRotate*)tmp;
     }
-    unsigned char result = BuildZeroLengthPath(&tmp, apArg3, apArg3);
+    unsigned char result = BuildZeroLengthPath(&tmp, aspRetSolution, aspRetSolution);
     if (value2 != 0)
     {
         if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
@@ -575,7 +575,7 @@ struct PathBuilderStopMovingPath {
     RefCounted* ptr;
 };
 
-extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, void* arg, void* r8)
+extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, void* arg, void* aspRetSolution)
 {
     RefCounted* rbx = *static_cast<RefCounted**>(arg);
     RefCounted* local = rbx;
@@ -583,7 +583,7 @@ extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath
         _InterlockedIncrement(&rbx->refCount);
         rbx = local;
     }
-    uint8_t edi = BuildZeroLengthPath(&local, r8);
+    uint8_t edi = BuildZeroLengthPath(&local, aspRetSolution);
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             RefCounted* p = local;

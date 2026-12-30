@@ -338,37 +338,37 @@ public:
     bool BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& other);
 };
 
-bool Unknown_Array::BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& other)
+bool Unknown_Array::BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& arDestArray)
 {
-    if (other.size >= size) {
+    if (arDestArray.size >= size) {
         uint32_t index = 0;
         for (auto& item : *this) {
-            other[index++] = item;
+            arDestArray[index++] = item;
         }
-        BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_SetSize(&other, size);
+        BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_SetSize(&arDestArray, size);
         return true;
     } else {
-        if (other.capacity < size) {
+        if (arDestArray.capacity < size) {
             Unknown_Functor functor;
             functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            functor.allocator = &other;
-            if (!BSTArrayBase_SetAllocSize(&other, functor, other.capacity, size, sizeof(Unknown_Ptr))) {
+            functor.allocator = &arDestArray;
+            if (!BSTArrayBase_SetAllocSize(&arDestArray, functor, arDestArray.capacity, size, sizeof(Unknown_Ptr))) {
                 return false;
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = other.size;
+        uint32_t oldSize = arDestArray.size;
         for (auto& item : *this) {
             if (index < oldSize) {
-                other[index++] = item;
+                arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                functor.allocator = &other;
-                uint32_t added = other.AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), other.capacity, sizeof(Unknown_Ptr));
+                functor.allocator = &arDestArray;
+                uint32_t added = arDestArray.AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), arDestArray.capacity, sizeof(Unknown_Ptr));
                 functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (added != 0xffffffff) {
-                    new (&other[added]) Unknown_Ptr(item);
+                    new (&arDestArray[added]) Unknown_Ptr(item);
                 }
             }
         }
@@ -379,14 +379,14 @@ bool Unknown_Array::BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& other)
 
 // @f4 0x1424e26b0
 namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator {
-int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < size && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -447,7 +447,7 @@ struct GridCellArray
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 uint32_t BSDynamicNavmesh_lambda_0ac9e295_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_lambda_0ac9e295(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
+uint32_t GridCellArray_ForEachAttachedCell_lambda_0ac9e295(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
     uint32_t result = 1;
     for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
@@ -457,13 +457,13 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_0ac9e295(GridCellArray* grid, 
             TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
             if (occupant && occupant->cCellState == 8)
             {
-                if (start)
+                if (apStartCell)
                 {
-                    if (start != occupant)
+                    if (apStartCell != occupant)
                         continue;
-                    start = 0;
+                    apStartCell = 0;
                 }
-                result = BSDynamicNavmesh_lambda_0ac9e295_operator_call(visitor, occupant);
+                result = BSDynamicNavmesh_lambda_0ac9e295_operator_call(arFunctor, occupant);
             }
         }
     }
@@ -552,13 +552,13 @@ struct SortArray
 void ArrayBuildHeap_InjectNewNavmeshes(SortArray* array, int index, uint32_t count, SortContext* context);
 
 // Heap sort: builds the heap, then repeatedly moves the top item to the end and restores the heap.
-void SortArray::HeapSort_InjectNewNavmeshes(SortContext* context)
+void SortArray::HeapSort_InjectNewNavmeshes(SortContext* arFunctor)
 {
     if (count <= 1)
         return;
 
     for (int i = (int)(count >> 1) - 1; i >= 0; --i)
-        ArrayBuildHeap_InjectNewNavmeshes(this, i, count, context);
+        ArrayBuildHeap_InjectNewNavmeshes(this, i, count, arFunctor);
 
     for (int last = (int)count - 1; last > 0; --last)
     {
@@ -567,7 +567,7 @@ void SortArray::HeapSort_InjectNewNavmeshes(SortContext* context)
         SortItem* top = first;
         first = end;
         end = top;
-        ArrayBuildHeap_InjectNewNavmeshes(this, 0, last, context);
+        ArrayBuildHeap_InjectNewNavmeshes(this, 0, last, arFunctor);
     }
 }
 }   // namespace ns_HeapSort_InjectNewNavmeshes
@@ -595,19 +595,19 @@ typedef int (*ValidPortalLinkCompare)(const ValidPortalLink&, const ValidPortalL
 void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, uint32_t elementSize);
 void ArrayBuildHeap_ConnectExternalPortals(ValidPortalLinkArray& array, uint32_t root, uint32_t count, ValidPortalLinkCompare& compare);
 
-void HeapSort_ConnectExternalPortals(ValidPortalLinkArray& array, ValidPortalLinkCompare& compare)
+void HeapSort_ConnectExternalPortals(ValidPortalLinkArray& arArray, ValidPortalLinkCompare& arFunctor)
 {
-	uint32_t count = array.size;
+	uint32_t count = arArray.size;
 	if (count > 1)
 	{
 		for (int32_t root = (int32_t)(count / 2) - 1; root >= 0; --root)
-			ArrayBuildHeap_ConnectExternalPortals(array, root, array.size, compare);
+			ArrayBuildHeap_ConnectExternalPortals(arArray, root, arArray.size, arFunctor);
 
-		for (int32_t last = (int32_t)array.size - 1; last > 0; --last)
+		for (int32_t last = (int32_t)arArray.size - 1; last > 0; --last)
 		{
 			ValidPortalLink scratch;
-			BSTArrayInternal_SwapElements(array.data, &array.data[(uint32_t)last], &scratch, sizeof(ValidPortalLink));
-			ArrayBuildHeap_ConnectExternalPortals(array, 0, last, compare);
+			BSTArrayInternal_SwapElements(arArray.data, &arArray.data[(uint32_t)last], &scratch, sizeof(ValidPortalLink));
+			ArrayBuildHeap_ConnectExternalPortals(arArray, 0, last, arFunctor);
 		}
 	}
 }
@@ -639,7 +639,7 @@ public:
     uint32_t BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 cb, uint8_t flag);
 };
 
-uint32_t Cls::BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 cb, uint8_t flag)
+uint32_t Cls::BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 aFunctor, uint8_t abFreeMemory)
 {
     Elem119* e = (Elem119*)f20;
     if (e) {
@@ -647,12 +647,12 @@ uint32_t Cls::BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStora
         while (i != 0) {
             --i;
             if (e->f08 != 0) {
-                cb(e, (char*)e + 2);
+                aFunctor(e, (char*)e + 2);
                 e->f08 = 0;
             }
             ++e;
         }
-        if (flag) {
+        if (abFreeMemory) {
             ScrapHeap_Deallocate(f18, f20);
             f04 = 0;
             f20 = 0;
@@ -696,19 +696,19 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint16_t* key, const uint16_t* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint16_t* key, const uint16_t* value) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint16_t* aKey, const uint16_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -722,7 +722,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -730,7 +730,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -747,12 +747,12 @@ extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_BSDynamicNavmesh(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableScrapAllocator_BSTScatterTableKernel(void* self, void* a, void* b, void* c)
+extern "C" void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableScrapAllocator_BSTScatterTableKernel(void* self, void* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t local;
-    BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(a), 0);
+    BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(aKey), 0);
     uint32_t r14d = local;
-    while (!BSTScatterTableKernel_SetAt_BSDynamicNavmesh(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20), r14d, a, b, c)) {
+    while (!BSTScatterTableKernel_SetAt_BSDynamicNavmesh(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20), r14d, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(self);
     }
 }
@@ -2155,9 +2155,9 @@ void DynamicNavmesh_BuildTask_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_DynamicNavmesh(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_DynamicNavmesh(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)

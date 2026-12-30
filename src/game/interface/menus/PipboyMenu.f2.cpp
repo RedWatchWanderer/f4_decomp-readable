@@ -451,8 +451,8 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
             Value* arg = params->pArgs;
             if (arg->GetType() == Value::UInt) {
                 if (PipboyMapMenu_CheckFastTravel(&menu->map, arg->data.integer)) {
-                    MarkerHandle marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map.PipboyMapData_GetTravelLocationRefr(params->pArgs->data.integer);
-                    BSTSingletonSDMBase_pinstanceS_PipboyManager->marker = marker;
+                    MarkerHandle fastTravelLoc = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map.PipboyMapData_GetTravelLocationRefr(params->pArgs->data.integer);
+                    BSTSingletonSDMBase_pinstanceS_PipboyManager->marker = fastTravelLoc;
                     void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     UIMessageQueue_AddMessage(queue, InterfaceStrings_QPipboyMenu(), 3);
                 }

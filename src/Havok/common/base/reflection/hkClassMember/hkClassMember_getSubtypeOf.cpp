@@ -6,19 +6,19 @@
 // Returns the first occurrence of needle in haystack, or null.
 const char* __cdecl hkString_strChr(const char* haystack, int needle);
 
-hkClassMember::Type hkClassMember::getSubtypeOf(const char* text)
+hkClassMember::Type hkClassMember::getSubtypeOf(const char* name)
 {
-    if (hkString::strNcmp(text, "hkArray<", 8) == 0) {
-        hkStringBuf type(text + 8, hkString::strLen(text + 8) - 1);
+    if (hkString::strNcmp(name, "hkArray<", 8) == 0) {
+        hkStringBuf type(name + 8, hkString::strLen(name + 8) - 1);
         return getTypeOf(type);
-    } else if (hkString::strNcmp(text, "hkRelArray<", 11) == 0) {
-        hkStringBuf type(text + 11, hkString::strLen(text + 11) - 1);
+    } else if (hkString::strNcmp(name, "hkRelArray<", 11) == 0) {
+        hkStringBuf type(name + 11, hkString::strLen(name + 11) - 1);
         return getTypeOf(type);
-    } else if (hkString::strNcmp(text, "hkSimpleArray<", 14) == 0) {
-        hkStringBuf type(text + 14, hkString::strLen(text + 14) - 1);
+    } else if (hkString::strNcmp(name, "hkSimpleArray<", 14) == 0) {
+        hkStringBuf type(name + 14, hkString::strLen(name + 14) - 1);
         return getTypeOf(type);
-    } else if (const char* open = hkString_strChr(text, '[')) {
-        const char* close = hkString_strChr(text, ']');
+    } else if (const char* open = hkString_strChr(name, '[')) {
+        const char* close = hkString_strChr(name, ']');
         hkStringBuf size(open + 1, int(close - open) - 1);
         return static_cast<hkClassMember::Type>(hkString::atoi(size, 0));
     }

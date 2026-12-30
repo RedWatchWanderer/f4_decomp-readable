@@ -120,17 +120,17 @@ struct CombatPathingSolution {
     NiPoint3 CombatPathingSolution_FindClosestPoint(const Segment& sample, const NiPoint3& query) const;
 };
 
-NiPoint3 CombatPathingSolution::CombatPathingSolution_FindClosestPoint(const Segment& sample, const NiPoint3& query) const {
-    BSPathingSpline curve;
+NiPoint3 CombatPathingSolution::CombatPathingSolution_FindClosestPoint(const Segment& arSegment, const NiPoint3& arLocation) const {
+    BSPathingSpline spline;
     float bestDistanceSquared = kMaxFloat;
-    NiPoint3 nearest = sample.position;
-    const unsigned key = sample.uiIndex;
+    NiPoint3 nearest = arSegment.position;
+    const unsigned key = arSegment.uiIndex;
     const CurveKnot* knots = spPath->knots;
     const CurveKnot& a = knots[key];
     const CurveKnot& b = knots[key + 1];
-    BSPathingSpline_SetKeys_NiPoint3(&curve, a.position, a.tangent, b.position, b.tangent, false);
+    BSPathingSpline_SetKeys_NiPoint3(&spline, a.position, a.tangent, b.position, b.tangent, false);
     NiPoint3 previous;
-    curve.Evaluate(sample.fPosition, previous);
+    spline.Evaluate(arSegment.fPosition, previous);
     unsigned index;
     if (fPosition > 0.0f)
         index = static_cast<int>(Ceiling(fPosition));
@@ -142,14 +142,14 @@ NiPoint3 CombatPathingSolution::CombatPathingSolution_FindClosestPoint(const Seg
         if (t >= 1.0f)
             t = 1.0f;
         NiPoint3 current;
-        curve.Evaluate(t, current);
-        CombatMathUtilities::LineSegment line(previous, current);
-        NiPoint3 point;
-        CombatMathUtilities::CalculateClosestPoint(line, query, point);
-        NiPoint3 diff = point - query;
+        spline.Evaluate(t, current);
+        CombatMathUtilities::LineSegment splineSegment(previous, current);
+        NiPoint3 currentClosestPoint;
+        CombatMathUtilities::CalculateClosestPoint(splineSegment, arLocation, currentClosestPoint);
+        NiPoint3 diff = currentClosestPoint - arLocation;
         float distanceSquared = diff.Dot(diff);
         if (distanceSquared < bestDistanceSquared) {
-            nearest = point;
+            nearest = currentClosestPoint;
             bestDistanceSquared = distanceSquared;
         }
         previous = current;
@@ -290,14 +290,14 @@ struct PathVisitor {
   float &limit;
   PathHits &hits;
 };
-int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, const PathSpan &span) {
-  PathPoint a = span.start;
-  PathPoint b = span.end;
+int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, const PathSpan &arPathSegment) {
+  PathPoint a = arPathSegment.start;
+  PathPoint b = arPathSegment.end;
   PathLine line(a, b);
   float t = line.project(visitor.query);
   if (t >= 0.0f) {
     PathPoint nearest =
-        t >= 1.0f ? b : visitor.curve.CombatPathingSolution_FindClosestPoint(span, visitor.query);
+        t >= 1.0f ? b : visitor.curve.CombatPathingSolution_FindClosestPoint(arPathSegment, visitor.query);
     float d = (nearest - visitor.query).squared();
     if (d < visitor.limit) {
       PathHit hit(nearest, d);
@@ -312,7 +312,7 @@ int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, cons
       }
     }
   } else {
-    if (span.parameter > 0.0f) {
+    if (arPathSegment.parameter > 0.0f) {
       float d = (a - visitor.query).squared();
       visitor.limit = visitor.limit < d ? visitor.limit : d;
     }
@@ -459,41 +459,41 @@ extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(v
 extern float fCombatPathingPreferredAreaCostMult_uValue_str;
 extern const float real_7f7fffff;
 
-SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ChargeTunnelSearch *search, SearchNode *source,
-                          const NiPoint3 &position, unsigned short edge) {
+SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ChargeTunnelSearch *search, SearchNode *arNode,
+                          const NiPoint3 &arLocation, unsigned short ausUserData) {
   SearchNode *result = 0;
-  TraversalFlags flags(source->location.flags | TraversalFlags::ParentFlags);
-  unsigned char level = source->location.depth;
-  float lengthSoFar = source->location.distance;
-  Coverage covered = classify(*search->settings, source->location.position);
-  CombatNavmeshSearchNode location(source->location);
-  location.edge = edge;
-  location.depth = level;
-  location.flags = covered.flag() | flags;
-  location.distance = lengthSoFar;
-  location.position = position;
-  const NiPoint3 candidatePoint = location.position;
-  float cost = source->location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
+  TraversalFlags flags(arNode->location.flags | TraversalFlags::ParentFlags);
+  unsigned char level = arNode->location.depth;
+  float lengthSoFar = arNode->location.distance;
+  Coverage covered = classify(*search->settings, arNode->location.position);
+  CombatNavmeshSearchNode goalNode(arNode->location);
+  goalNode.edge = ausUserData;
+  goalNode.depth = level;
+  goalNode.flags = covered.flag() | flags;
+  goalNode.distance = lengthSoFar;
+  goalNode.position = arLocation;
+  const NiPoint3 candidatePoint = goalNode.position;
+  float cost = arNode->location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    SearchNode *parent = source->parent ? source->parent : source;
+    SearchNode *parent = arNode->parent ? arNode->parent : arNode;
 
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
-        search->policy.price(parent->location, location, segmentKey, length);
+        search->policy.price(parent->location, goalNode, segmentKey, length);
     if (segment < real_7f7fffff) {
-      location.distance = parent->location.distance + length;
-      ++location.depth;
+      goalNode.distance = parent->location.distance + length;
+      ++goalNode.depth;
       float accumulated = parent->cost;
       SearchNode *node =
-          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(location);
+          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(goalNode);
       node->cost = accumulated + segment;
       node->heuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
       node->parent = parent;
-      node->entry = source->entry;
+      node->entry = arNode->entry;
       result = node;
     }
   }
@@ -608,40 +608,40 @@ extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(v
 extern float fCombatPathingPreferredAreaCostMult_uValue_str;
 extern const float real_7f7fffff;
 // src: RTTI identifies the Follow goal and Standard search policy.
-SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(FollowStandardSearch *search, SearchNode *source,
-                          const NiPoint3 &position, unsigned short edge) {
+SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(FollowStandardSearch *search, SearchNode *arNode,
+                          const NiPoint3 &arLocation, unsigned short ausUserData) {
   SearchNode *result = 0;
-  TraversalFlags flags(source->location.flags | TraversalFlags::ParentFlags);
-  unsigned char level = source->location.depth;
-  float lengthSoFar = source->location.distance;
-  Coverage covered = classify(*search->settings, source->location.position);
-  CombatNavmeshSearchNode location(source->location);
-  location.edge = edge;
-  location.depth = level;
-  location.flags = covered.flag() | flags;
-  location.distance = lengthSoFar;
-  location.position = position;
-  const NiPoint3 candidatePoint = location.position;
-  float cost = source->location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
+  TraversalFlags flags(arNode->location.flags | TraversalFlags::ParentFlags);
+  unsigned char level = arNode->location.depth;
+  float lengthSoFar = arNode->location.distance;
+  Coverage covered = classify(*search->settings, arNode->location.position);
+  CombatNavmeshSearchNode goalNode(arNode->location);
+  goalNode.edge = ausUserData;
+  goalNode.depth = level;
+  goalNode.flags = covered.flag() | flags;
+  goalNode.distance = lengthSoFar;
+  goalNode.position = arLocation;
+  const NiPoint3 candidatePoint = goalNode.position;
+  float cost = arNode->location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    SearchNode *parent = source->parent ? source->parent : source;
+    SearchNode *parent = arNode->parent ? arNode->parent : arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
-    float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, location,
+    float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
     if (segment < real_7f7fffff) {
-      location.distance = parent->location.distance + length;
-      ++location.depth;
+      goalNode.distance = parent->location.distance + length;
+      ++goalNode.depth;
       float accumulated = parent->cost;
       SearchNode *node =
-          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(location);
+          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(goalNode);
       node->cost = accumulated + segment;
       node->heuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
       node->parent = parent;
-      node->entry = source->entry;
+      node->entry = arNode->entry;
       result = node;
     }
   }
@@ -716,35 +716,35 @@ struct Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatP
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel policy;
 };
 
-void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* self, CombatNavmeshSearchNode* location, BSFastNavmeshEdgeHandle* edge, Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* node, float scale)
+void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* self, CombatNavmeshSearchNode* arNode, BSFastNavmeshEdgeHandle* arLink, Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* apParentNode, float afCostMult)
 {
-    CombatNavmeshSearchNode* target = &node->location;
-    float dx = target->x - location->x;
-    float dy = target->y - location->y;
-    float dz = target->z - location->z;
+    CombatNavmeshSearchNode* target = &apParentNode->location;
+    float dx = target->x - arNode->x;
+    float dy = target->y - arNode->y;
+    float dz = target->z - arNode->z;
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* policy = &self->policy;
     float cost;
-    if (edge->usTriangle == 0xffff)
+    if (arLink->usTriangle == 0xffff)
         cost = policy->defaultCost;
     else
-        cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, target, location, edge, sqrtf(dx * dx + dy * dy + dz * dz));
+        cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, target, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
     if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
         cost = fCombatPathingAddNodeMaxCost_uValue_str;
     else if (!(cost >= 0.0f))
         cost = 0.0f;
-    float base = node->cost;
-    unsigned int id = location->pNavMesh->GetID();
-    unsigned int key = location->usTriangle | (id << 16);
-    float gx = location->x - self->goalX;
-    float gy = location->y - self->goalY;
-    float gz = location->z - self->goalZ;
-    OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, location, base + cost * scale, sqrtf(gx * gx + gy * gy + gz * gz));
+    float base = apParentNode->cost;
+    unsigned int id = arNode->pNavMesh->GetID();
+    unsigned int key = arNode->usTriangle | (id << 16);
+    float gx = arNode->x - self->goalX;
+    float gy = arNode->y - self->goalY;
+    float gz = arNode->z - self->goalZ;
+    OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, arNode, base + cost * afCostMult, sqrtf(gx * gx + gy * gy + gz * gz));
     if (open)
     {
-        open->parent = node;
-        open->parentNavmesh = edge->pNavMesh;
-        open->parentTriangle = edge->usTriangle;
-        open->parentEdge = edge->iEdgeIndex;
+        open->parent = apParentNode;
+        open->parentNavmesh = arLink->pNavMesh;
+        open->parentTriangle = arLink->usTriangle;
+        open->parentEdge = arLink->iEdgeIndex;
     }
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
@@ -815,31 +815,31 @@ struct Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatP
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard policy;
 };
 
-void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* self, CombatNavmeshSearchNode* location, BSFastNavmeshEdgeHandle* edge, Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* node, float scale)
+void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* self, CombatNavmeshSearchNode* arNode, BSFastNavmeshEdgeHandle* arLink, Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* apParentNode, float afCostMult)
 {
-    CombatNavmeshSearchNode* target = &node->location;
-    float dx = target->x - location->x;
-    float dy = target->y - location->y;
-    float dz = target->z - location->z;
+    CombatNavmeshSearchNode* target = &apParentNode->location;
+    float dx = target->x - arNode->x;
+    float dy = target->y - arNode->y;
+    float dz = target->z - arNode->z;
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* policy = &self->policy;
-    float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, target, location, edge, sqrtf(dx * dx + dy * dy + dz * dz));
+    float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, target, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
     if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
         cost = fCombatPathingAddNodeMaxCost_uValue_str;
     else if (!(cost >= 0.0f))
         cost = 0.0f;
-    float base = node->cost;
-    unsigned int id = location->pNavMesh->GetID();
-    unsigned int key = location->usTriangle | (id << 16);
-    float gx = location->x - self->goalX;
-    float gy = location->y - self->goalY;
-    float gz = location->z - self->goalZ;
-    OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, location, base + cost * scale, sqrtf(gx * gx + gy * gy + gz * gz));
+    float base = apParentNode->cost;
+    unsigned int id = arNode->pNavMesh->GetID();
+    unsigned int key = arNode->usTriangle | (id << 16);
+    float gx = arNode->x - self->goalX;
+    float gy = arNode->y - self->goalY;
+    float gz = arNode->z - self->goalZ;
+    OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, arNode, base + cost * afCostMult, sqrtf(gx * gx + gy * gy + gz * gz));
     if (open)
     {
-        open->parent = node;
-        open->parentNavmesh = edge->pNavMesh;
-        open->parentTriangle = edge->usTriangle;
-        open->parentEdge = edge->iEdgeIndex;
+        open->parent = apParentNode;
+        open->parentNavmesh = arLink->pNavMesh;
+        open->parentTriangle = arLink->usTriangle;
+        open->parentEdge = arLink->iEdgeIndex;
     }
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
@@ -877,20 +877,20 @@ void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(Comb
 
 // Initializes a navmesh search start node and records it when the slot is empty.
 // src: RTTI
-void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
+void CombatNavmeshSearchT::InitStartNode(Src* arStartNode, float afCost)
 {
     Sub* sub = this->p170;
-    uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, &src->pos, sub->fC0)) ? 1 : 0;
+    uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, &arStartNode->pos, sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
-    Obj* obj = src->q00;
-    uint16_t w = src->w08;
-    State st;
-    float x = src->pos.x; float y = src->pos.y; float z = src->pos.z;
-    st.w24 = 0; st.b26 = 0;
-    st.pos.x = x; st.pos.y = y; st.pos.z = z;
-    st.q00 = obj; st.w08 = w;
-    st.f20 = 0.0f;
-    st.b27 = fl;
+    Obj* obj = arStartNode->q00;
+    uint16_t w = arStartNode->w08;
+    State node;
+    float x = arStartNode->pos.x; float y = arStartNode->pos.y; float z = arStartNode->pos.z;
+    node.w24 = 0; node.b26 = 0;
+    node.pos.x = x; node.pos.y = y; node.pos.z = z;
+    node.q00 = obj; node.w08 = w;
+    node.f20 = 0.0f;
+    node.b27 = fl;
     uint32_t hi = obj->vtbl->GetType(obj);
     uint32_t p = hi << 16;
     float dy = y - this->target.y;
@@ -898,7 +898,7 @@ void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
     float dz = z - this->target.z;
     float dist = sqrtf(dx * dx + dy * dy + dz * dz);
     uint32_t packed = w | p;
-    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
+    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &node, afCost, dist);
     if (!this->p120) this->p120 = res;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
@@ -936,20 +936,20 @@ void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(Comb
 
 // Initializes a navmesh search start node and records it when the slot is empty.
 // src: RTTI
-void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
+void CombatNavmeshSearchT::InitStartNode(Src* arStartNode, float afCost)
 {
     Sub* sub = this->p170;
-    uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, &src->pos, sub->fC0)) ? 1 : 0;
+    uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, &arStartNode->pos, sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
-    Obj* obj = src->q00;
-    uint16_t w = src->w08;
-    State st;
-    float x = src->pos.x; float y = src->pos.y; float z = src->pos.z;
-    st.w24 = 0; st.b26 = 0;
-    st.pos.x = x; st.pos.y = y; st.pos.z = z;
-    st.q00 = obj; st.w08 = w;
-    st.f20 = 0.0f;
-    st.b27 = fl;
+    Obj* obj = arStartNode->q00;
+    uint16_t w = arStartNode->w08;
+    State node;
+    float x = arStartNode->pos.x; float y = arStartNode->pos.y; float z = arStartNode->pos.z;
+    node.w24 = 0; node.b26 = 0;
+    node.pos.x = x; node.pos.y = y; node.pos.z = z;
+    node.q00 = obj; node.w08 = w;
+    node.f20 = 0.0f;
+    node.b27 = fl;
     uint32_t hi = obj->vtbl->GetType(obj);
     uint32_t p = hi << 16;
     float dy = y - this->target.y;
@@ -957,7 +957,7 @@ void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
     float dz = z - this->target.z;
     float dist = sqrtf(dx * dx + dy * dy + dz * dz);
     uint32_t packed = w | p;
-    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
+    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &node, afCost, dist);
     if (!this->p120) this->p120 = res;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
@@ -1091,24 +1091,24 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
 }
 // src: RTTI identifies the calling tunnel search specialization.
 SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(TunnelSearchFollow *search, SearchNode *source,
-                          const CombatNavmeshSearchNode &dest, const BSFastNavmeshEdgeHandle &edge) {
+                          const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink) {
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
     if (limits->radius >= real_7f7fffff ||
-        dest.position.squaredDistance(limits->center) <=
+        arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
-          sqrtf(dest.position.squaredDistance(source->location.position));
+          sqrtf(arNode.position.squaredDistance(source->location.position));
       float distance = length + source->location.distance;
       if (distance <= limits->distance) {
         float cost =
-            search->policy.evaluateCost(source->location, dest, edge, length);
+            search->policy.evaluateCost(source->location, arNode, arLink, length);
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->cost;
-          PathKey key = (dest.surface.mesh->GetID() << 16) |
-                        static_cast<PathKey>(dest.surface.triangle);
+          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+                        static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (frontier.index.find(key, node)) {
             status = improve(node, cost);
@@ -1122,15 +1122,15 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFollow_Combat
           }
           switch (status) {
           case Created:
-            node->location = dest;
+            node->location = arNode;
             node->location.distance = distance;
             node->heuristic =
-                sqrtf(dest.position.squaredDistance(search->goal));
-            node->entry = edge;
+                sqrtf(arNode.position.squaredDistance(search->goal));
+            node->entry = arLink;
             break;
           case Improved:
-            node->entry = edge;
-            node->location.position = dest.position;
+            node->entry = arLink;
+            node->location.position = arNode.position;
             node->location.distance = distance;
             break;
           default:
@@ -1264,24 +1264,24 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
   }
 }
 SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(CombatNavmeshSearchFollow *search, SearchNode *source,
-                          const CombatNavmeshSearchNode &dest, const BSFastNavmeshEdgeHandle &edge) {
+                          const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink) {
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
     if (limits->radius >= real_7f7fffff ||
-        dest.position.squaredDistance(limits->center) <=
+        arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
-          sqrtf(dest.position.squaredDistance(source->location.position));
+          sqrtf(arNode.position.squaredDistance(source->location.position));
       float distance = length + source->location.distance;
       if (distance <= limits->distance) {
         float cost =
-            CombatPathingSearchPolicyStandard_CalculateCost(search->policy, source->location, dest, edge, length);
+            CombatPathingSearchPolicyStandard_CalculateCost(search->policy, source->location, arNode, arLink, length);
         if (cost < real_7f7fffff) {
           SearchIndex &index = search->frontierState.index;
           cost += source->cost;
-          PathKey key = (dest.surface.mesh->GetID() << 16) |
-                        static_cast<PathKey>(dest.surface.triangle);
+          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+                        static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (index.find(key, node)) {
             status = improve(node, cost);
@@ -1298,15 +1298,15 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFollow_Combat
           }
           switch (status) {
           case Created:
-            node->location = dest;
+            node->location = arNode;
             node->location.distance = distance;
             node->heuristic =
-                sqrtf(dest.position.squaredDistance(search->goal));
-            node->entry = edge;
+                sqrtf(arNode.position.squaredDistance(search->goal));
+            node->entry = arLink;
             break;
           case Improved:
-            node->entry = edge;
-            node->location.position = dest.position;
+            node->entry = arLink;
+            node->location.position = arNode.position;
             node->location.distance = distance;
             break;
           default:

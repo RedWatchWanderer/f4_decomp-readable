@@ -87,9 +87,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LooksMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool LooksMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -102,10 +102,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LooksMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool LooksMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -420,13 +420,13 @@ struct LooksInputRepeatHandler {
     uint8_t SculptMode;
 };
 
-extern "C" void LooksInputRepeatHandler_SetSculptMode(LooksInputRepeatHandler* self, bool value)
+extern "C" void LooksInputRepeatHandler_SetSculptMode(LooksInputRepeatHandler* self, bool abVal)
 {
-    if (self->SculptMode == value) {
+    if (self->SculptMode == abVal) {
         return;
     }
-    self->SculptMode = value;
-    if (value != 0) {
+    self->SculptMode = abVal;
+    if (abVal != 0) {
         return;
     }
     if (self->ptr28 == UserEvents_QLTrigger() || self->ptr28 == UserEvents_QRTrigger()) {
@@ -446,13 +446,13 @@ extern "C" uint64_t UserEvents_QLTrigger();
 extern "C" uint64_t UserEvents_QRTrigger();
 extern "C" uint64_t BSFixedString_QEmptyString();
 
-extern "C" void LooksInputRepeatHandler_SetFeatureMode(uint8_t* self, bool value)
+extern "C" void LooksInputRepeatHandler_SetFeatureMode(uint8_t* self, bool abVal)
 {
-    if (self[0x44] == value) {
+    if (self[0x44] == abVal) {
         return;
     }
-    self[0x44] = value;
-    if (value != 0) {
+    self[0x44] = abVal;
+    if (abVal != 0) {
         return;
     }
     uint64_t a = UserEvents_QLTrigger();
@@ -788,16 +788,16 @@ const unsigned int kNoRegion = UINT32_MAX;
 void LooksMenu::ThrowPick()
 {
     NiPoint3 origin;
-    NiPoint3 direction;
+    NiPoint3 dir;
     Main_spWorldRoot->camera->WindowPointToRay(static_cast<long>(LooksMenu_CursorLocation), static_cast<long>(LooksMenu_CursorLocation_y),
-        origin, direction, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
+        origin, dir, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 
     TESObjectREFR* reference = LooksMenu_uiSelectedCharacter && LooksMenuUtils_pTarget2 ? LooksMenuUtils_pTarget2 : LooksMenuUtils_pTarget1;
 
     if (reference && reference->AsActor()) {
         const SEX sex = static_cast<Actor*>(reference)->GetSex();
         LooksMenu_uiPickedRegionMask = 0;
-        LooksMenuUtils_eType = BSFaceGenUtils::PickFaceRegion(reference, origin, direction, LooksMenu_uiPickedRegionMask,
+        LooksMenuUtils_eType = BSFaceGenUtils::PickFaceRegion(reference, origin, dir, LooksMenu_uiPickedRegionMask,
             LooksMenuUtils_FaceRegionPickMask[sex], LooksMenuUtils_uiMaskWidth[sex], LooksMenuUtils_EditMode != kEyeRegionMode);
     }
 
@@ -958,10 +958,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x140b420b0
-bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType type, const uint32_t partIndex)
+bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType aeType, const uint32_t aNewIndex)
 {
-    const BGSHeadPart::HeadPartType requestedType = type;
-    const uint32_t requestedIndex = partIndex;
+    const BGSHeadPart::HeadPartType requestedType = aeType;
+    const uint32_t requestedIndex = aNewIndex;
     const uint32_t previousPart = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(requestedType);
     if (requestedIndex != previousPart) {
         const AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->editedActor->currentProcess;
@@ -970,7 +970,7 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType type, const uint3
             typedef BSTScatterTableBase<HeadPartTraits> Queue;
             Queue& queue = pendingHeadParts[pendingQueue];
             const uint32_t hash = Queue::GetHash(requestedType);
-            queue.SetAt(type, partIndex, hash);
+            queue.SetAt(aeType, aNewIndex, hash);
         } else {
             LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetHeadPart(requestedType, requestedIndex);
         }
@@ -1249,9 +1249,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LooksMenu_lambda_0f156e64_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool LooksMenu_lambda_0f156e64_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1263,9 +1263,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LooksMenu_lambda_d276795f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool LooksMenu_lambda_d276795f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1284,10 +1284,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LooksMenu_lambda_6932865c_operator_call(void* context, Entry** item)
+bool LooksMenu_lambda_6932865c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1305,10 +1305,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LooksMenu_lambda_6932865c_helper_func_cdecl(ManagedObject* const& object)
+bool LooksMenu_lambda_6932865c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1324,9 +1324,9 @@ namespace ns_LooksMenu_lambda_3e5461be_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool LooksMenu_lambda_3e5461be_operator_call(void*, void** handle)
+bool LooksMenu_lambda_3e5461be_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LooksMenu_lambda_3e5461be_operator_call
@@ -1358,10 +1358,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int LooksMenu_lambda_8f9db9e7_operator_call(TypeMatcher* matcher, Form** slot)
+int LooksMenu_lambda_8f9db9e7_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_LooksMenu_lambda_8f9db9e7_operator_call
@@ -1391,10 +1391,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int LooksMenu_lambda_54cd5d97_operator_call(TypeMatcher* matcher, Form** slot)
+int LooksMenu_lambda_54cd5d97_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_LooksMenu_lambda_54cd5d97_operator_call
@@ -1409,10 +1409,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_2(Handle* handle, uint32_t id, int flags);
 
 // The handle for the id.
-uint32_t BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu(const uint32_t* id, int flags)
+uint32_t BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu(const uint32_t* aData, int aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_2(&handle, *id, flags);
+    BSCRC32_GenerateCRC_2(&handle, *aData, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu
@@ -1421,11 +1421,11 @@ uint32_t BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu(const uint32_t* id, int 
 namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType(int* apThis, int aiValue, void* apUnused)
+int BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType(int* aData, int aInitialValue, void* apUnused)
 {
-	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apThis, aiValue);
-	return iResult;
+	int uiCRC;
+	BSCRC32_GenerateCRC_2(&uiCRC, *aData, aInitialValue);
+	return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType
 
@@ -1457,14 +1457,14 @@ struct Container {
 extern void BSTScatterTableKernel_NoOpFunctor_HeadPartType(void* object, void* field);
 extern void BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(Inner* inner, Container** source);
 
-void BSTHashMapBase_CopyTo_BGSHeadPart(Container* self, Container* source)
+void BSTHashMapBase_CopyTo_BGSHeadPart(Container* self, Container* arRhs)
 {
-    if (self == source)
+    if (self == arRhs)
         return;
 
-    Entry* entry = source->inner.data;
+    Entry* entry = arRhs->inner.data;
     if (entry != 0) {
-        uint32_t count = source->inner.count;
+        uint32_t count = arRhs->inner.count;
         while (count != 0) {
             --count;
             if (entry->field08 != 0) {
@@ -1474,13 +1474,13 @@ void BSTHashMapBase_CopyTo_BGSHeadPart(Container* self, Container* source)
             ++entry;
         }
     } else {
-        source->inner.count = 0;
+        arRhs->inner.count = 0;
     }
 
-    uint32_t count = source->inner.count;
-    source->inner.count10 = count;
-    source->inner.count14 = count;
-    Container* temp = source;
+    uint32_t count = arRhs->inner.count;
+    arRhs->inner.count10 = count;
+    arRhs->inner.count14 = count;
+    Container* temp = arRhs;
     BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(&self->inner, &temp);
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_BGSHeadPart
@@ -1492,10 +1492,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1511,11 +1511,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ChargenCharacterUpdateEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ChargenCharacterUpdateEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1530,10 +1530,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LooksMenuEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_LooksMenuEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1549,11 +1549,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_LooksMenuEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_LooksMenuEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1604,7 +1604,7 @@ inline bool Skip(PendingEntry* p, const PendingEntry* end)
 // Inserts every live record of the pending list into the entry table, growing the
 // table and retrying when the insert cannot complete.
 // src: reasoned name
-void InsertPendingEntries(PendingList* list, void** holder)
+void InsertPendingEntries(PendingList* list, void** aFunctor)
 {
     PendingEntry* it = 0;
     PendingEntry* end1 = 0;
@@ -1620,7 +1620,7 @@ void InsertPendingEntries(PendingList* list, void** holder)
         end2 = list->entries + list->count;
 
     for (; it != end2; ) {
-        EntryTable* table = (EntryTable*)((char*)*holder + 8);
+        EntryTable* table = (EntryTable*)((char*)*aFunctor + 8);
         uint32_t* value = &it->value;
         HashSlot hash;
         uint32_t extra;
@@ -1764,15 +1764,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_ChargenCharacterUpdateEvent(PointerArray* self, void* const* candidate)
+bool IsInArray_ChargenCharacterUpdateEvent(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -1791,11 +1791,11 @@ struct BSTEventSinkChargenCharacterUpdateEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkChargenCharacterUpdateEventPtrArray& array, BSTEventSinkChargenCharacterUpdateEvent*& key)
+bool IsInArray(BSTEventSinkChargenCharacterUpdateEventPtrArray& arArray, BSTEventSinkChargenCharacterUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkChargenCharacterUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkChargenCharacterUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1818,11 +1818,11 @@ struct BSTEventSinkLooksMenuEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkLooksMenuEventPtrArray& array, BSTEventSinkLooksMenuEvent*& key, BSTEventSinkLooksMenuEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkLooksMenuEventPtrArray& arArray, BSTEventSinkLooksMenuEvent*& arValue, BSTEventSinkLooksMenuEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkLooksMenuEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkLooksMenuEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1841,10 +1841,10 @@ struct PointerArray {
 };
 
 // Returns whether the array contains the pointer value pointed to by key.
-bool IsInArray_LooksMenuEvent(PointerArray* self, void** key) {
+bool IsInArray_LooksMenuEvent(PointerArray* arArray, void** arValue) {
     uint32_t found = (uint32_t)-1;
-    for (uint32_t i = 0; i < self->count && found == (uint32_t)-1; ++i) {
-        if (self->data[i] == *key) {
+    for (uint32_t i = 0; i < arArray->count && found == (uint32_t)-1; ++i) {
+        if (arArray->data[i] == *arValue) {
             found = i;
         }
     }
@@ -1880,7 +1880,7 @@ struct OwnerStub
 };
 
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void OwnerStub::BSTScatterTableBase_KillTable_HeadPartType(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag)
+void OwnerStub::BSTScatterTableBase_KillTable_HeadPartType(void (*aFunctor)(NodeStub *, unsigned int *), unsigned char abFreeMemory)
 {
     NodeStub *node = this->list;
 
@@ -1889,13 +1889,13 @@ void OwnerStub::BSTScatterTableBase_KillTable_HeadPartType(void (*callback)(Node
         while (count != 0) {
             --count;
             if (node->field8 != 0) {
-                callback(node, &node->field4);
+                aFunctor(node, &node->field4);
                 node->field8 = 0;
             }
             ++node;
         }
 
-        if (freeFlag) {
+        if (abFreeMemory) {
             void *block = this->list;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1954,19 +1954,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HeadPartType(table, entries);
@@ -1975,7 +1975,7 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunct
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -1983,7 +1983,7 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunct
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2010,12 +2010,12 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunct
 void BSTScatterTableBase_Rehash_HeadPartType(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_HeadPartType(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel
@@ -2036,7 +2036,7 @@ struct CollisionNodeChildren {
 void bhkNPCollisionObject_GetCollisionFilterInfo(CollisionObject* object, uint32_t* filterInfo);
 
 // src: reasoned name from setting collision filter bit 19 on the scene object and its descendants.
-uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalState* traversal)
+uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalState* visitor)
 {
     uint32_t index = 0;
     uint32_t result = 0;
@@ -2069,7 +2069,7 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
                         break;
                     }
                     NiAVObject* child = children->entries[index];
-                    result = SetSceneCollisionFilterBit19(child, traversal);
+                    result = SetSceneCollisionFilterBit19(child, visitor);
                     ++index;
                 } while (index < count);
             }
@@ -2112,12 +2112,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_46(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_46(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_46
 
@@ -2150,11 +2150,11 @@ Menu* TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu(Argument* argument);
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the LooksMenu creator with the UI, creating the UI on first use.  src: STRING "LooksMenu"
-Registration* TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LooksMenu", TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LooksMenu", TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor
@@ -2693,14 +2693,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ChargenCharacterUpdateEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ChargenCharacterUpdateEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2716,14 +2716,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2777,13 +2777,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType
 
@@ -2797,10 +2797,10 @@ struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UcharArray::Clear(bool freeMemory)
+void UcharArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2818,10 +2818,10 @@ struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLooksMenuEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkLooksMenuEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2839,12 +2839,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_HeadPartType(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_HeadPartType(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType
 
@@ -2930,9 +2930,9 @@ struct BGSChargenUtils {
     void* BGSChargenUtils_GetHairColor(uint32_t a_index);
 };
 
-void* BGSChargenUtils::BGSChargenUtils_GetHairColor(uint32_t a_index)
+void* BGSChargenUtils::BGSChargenUtils_GetHairColor(uint32_t auiIndex)
 {
-    return a_index < HairColorsA_iSize ? HairColorsA_pBuffer[a_index] : 0;
+    return auiIndex < HairColorsA_iSize ? HairColorsA_pBuffer[auiIndex] : 0;
 }
 }   // namespace ns_BGSChargenUtils_GetHairColor
 
@@ -2955,10 +2955,10 @@ struct BGSChargenUtils {
 };
 
 // The entry at the index in the bucket, or null when out of range.
-Entry* BGSChargenUtils::BGSChargenUtils_GetHeadPart(int bucket, uint32_t index)
+Entry* BGSChargenUtils::BGSChargenUtils_GetHeadPart(int aeType, uint32_t auiIndex)
 {
-    if (index < buckets[bucket].count)
-        return buckets[bucket].data[index];
+    if (auiIndex < buckets[aeType].count)
+        return buckets[aeType].data[auiIndex];
     return 0;
 }
 }   // namespace ns_BGSChargenUtils_GetHeadPart
@@ -2980,14 +2980,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* apTable)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
+            HashEntry* entry = &apTable[table->freeOffset];
             if (entry->next == 0) {
                 result = entry;
             }
@@ -3013,12 +3013,12 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BGSHeadPart(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_BGSHeadPart(Entry* apStart, Entry* apEnd)
 {
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
+    while (IsEmpty(apStart, apEnd)) {
+        ++apStart;
     }
-    return a_begin;
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSHeadPart
 
@@ -3044,10 +3044,10 @@ bool InputEvent_HasIDCode(const InputEvent*)
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash(void* apThis, int* apValue)
+int BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash(void* apThis, int* aKey)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apValue, 0);
+	BSCRC32_GenerateCRC_2(&iResult, *aKey, 0);
 	return iResult;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash
@@ -3059,9 +3059,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_ChargenCharacterUpdateEvent(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_ChargenCharacterUpdateEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent
 
@@ -3075,9 +3075,9 @@ struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLooksMenuEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkLooksMenuEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkLooksMenuEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLooksMenuEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3197,7 +3197,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3211,7 +3211,7 @@ void Unknown::BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3496,24 +3496,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -3602,18 +3602,18 @@ void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_He
 
 // @f4 0x140b45990
 namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent {
-void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent
 
@@ -3639,9 +3639,9 @@ void BSTEventSource_LooksMenuEvent_Notify(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void LooksMenuEventHelper_SendEvent(char* self, uint32_t aeType)
 {
-    uint32_t out1;
-    out1 = aeType;
-    BSTEventSource_LooksMenuEvent_Notify((self + 0x8), &out1);
+    uint32_t event;
+    event = aeType;
+    BSTEventSource_LooksMenuEvent_Notify((self + 0x8), &event);
 }
 }   // namespace ns_LooksMenuEventHelper_SendEvent
 
@@ -3666,12 +3666,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -3681,7 +3681,7 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAll
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -3690,7 +3690,7 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAll
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -3712,11 +3712,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_HeadPartType(map);
     }
@@ -3738,24 +3738,24 @@ struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool UcharArray::SetSize(uint32_t newSize)
+bool UcharArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 1  /* sizeof(uchar) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 1  /* sizeof(uchar) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -3836,25 +3836,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ChargenCharacterUpdateEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

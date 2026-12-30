@@ -233,40 +233,40 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23
 void BSScript::Internal::CodeTasklet::HandleStructGet(BSBitReader& arArgStream)
 {
     Variable* pmemberVar;
-    ScrapFrame f;
+    ScrapFrame svarName;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(f.args.destVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(f.args.structVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    if ((ByteCode::Argument::ReadBitStream(f.args.memberArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead) {
-        f.pstructVar = 0;
-        bool bisState;
+    bool bRead = (ByteCode::Argument::ReadBitStream(svarName.args.destVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bRead = (ByteCode::Argument::ReadBitStream(svarName.args.structVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    if ((ByteCode::Argument::ReadBitStream(svarName.args.memberArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead) {
+        svarName.pstructVar = 0;
         bool bisSelf;
-        if (GetVarForArgument(f.args.structVarArg, bisState, bisSelf, f.pstructVar)) {
-            Variable* pStruct = f.pstructVar;
+        bool bisState;
+        if (GetVarForArgument(svarName.args.structVarArg, bisSelf, bisState, svarName.pstructVar)) {
+            Variable* pStruct = svarName.pstructVar;
             if (pStruct != 0 && pStruct->VarType.GetRawType() == TypeInfo::kStruct) {
-                ::new (&f.svarNameBuf) BSFixedString();
-                f.args.memberArg.GetStringLiteral(*reinterpret_cast<BSFixedString*>(&f.svarNameBuf));
+                ::new (&svarName.svarNameBuf) BSFixedString();
+                svarName.args.memberArg.GetStringLiteral(*reinterpret_cast<BSFixedString*>(&svarName.svarNameBuf));
                 pmemberVar = 0;
-                if (GetStructVariable(*pStruct, *reinterpret_cast<BSFixedString*>(&f.svarNameBuf), pmemberVar)) {
+                if (GetStructVariable(*pStruct, *reinterpret_cast<BSFixedString*>(&svarName.svarNameBuf), pmemberVar)) {
                     if (pmemberVar != 0) {
                         ::BSTSmartPointer<Struct> pstruct(pStruct->AsStructReference());
                         pstruct.m_ptr->kLock.Lock();
-                        CastAndSetVariable(f.args.destVarArg, *pmemberVar);
+                        CastAndSetVariable(svarName.args.destVarArg, *pmemberVar);
                         if (pstruct.m_ptr != 0)
                             pstruct.m_ptr->kLock.Unlock();
                     }
                 }
-                reinterpret_cast<BSFixedString*>(&f.svarNameBuf)->~BSFixedString();
+                reinterpret_cast<BSFixedString*>(&svarName.svarNameBuf)->~BSFixedString();
             } else {
                 ErrorLogger* pLogger = pkErrorLogger;
-                f.pCap = this;
-                ::new (&f.kMsg) ICachedErrorMessage();
-                f.kMsg.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_vftable;
-                f.kMsg.captured = &f.pCap;
-                ::new (f.kMsg.textBuf) BSFixedString();
-                pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&f.kMsg), ErrorLogger::kSeverityError);
-                reinterpret_cast<BSFixedString*>(f.kMsg.textBuf)->~BSFixedString();
-                reinterpret_cast<ICachedErrorMessage*>(&f.kMsg)->ICachedErrorMessage::~ICachedErrorMessage();
+                svarName.pCap = this;
+                ::new (&svarName.kMsg) ICachedErrorMessage();
+                svarName.kMsg.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_vftable;
+                svarName.kMsg.captured = &svarName.pCap;
+                ::new (svarName.kMsg.textBuf) BSFixedString();
+                pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&svarName.kMsg), ErrorLogger::kSeverityError);
+                reinterpret_cast<BSFixedString*>(svarName.kMsg.textBuf)->~BSFixedString();
+                reinterpret_cast<ICachedErrorMessage*>(&svarName.kMsg)->ICachedErrorMessage::~ICachedErrorMessage();
             }
         }
     }

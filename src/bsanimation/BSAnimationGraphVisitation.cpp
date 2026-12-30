@@ -117,9 +117,9 @@ struct hkMemoryRouter {
 
 struct hkbNodeChildInfo { uint64_t d[3]; };
 
-hkbNodeChildInfo* hkAllocateStack_hkbNodeChildInfo(int numElems) {
+hkbNodeChildInfo* hkAllocateStack_hkbNodeChildInfo(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(hkbNodeChildInfo)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(hkbNodeChildInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -147,14 +147,14 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 void hkLifoAllocator_slowBlockFree(LifoAllocator* allocator, void* block, int32_t size);
 
 // Frees a block of count 24-byte items (rounded to 128 bytes) back to the thread's LIFO allocator.
-void hkDeallocateStack_hkbNodeChildInfo(void* block, int32_t count) {
-    int32_t size = (count * 24 + 127) & ~127;
+void hkDeallocateStack_hkbNodeChildInfo(void* ptr, int32_t n) {
+    int32_t size = (n * 24 + 127) & ~127;
     LifoAllocator* allocator = static_cast<LifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t aligned = (size + 15) & ~15;
-    if (size <= allocator->slabSize && static_cast<char*>(block) + aligned == allocator->current && allocator->firstNonLifoEnd != block) {
-        allocator->current = static_cast<char*>(block);
+    if (size <= allocator->slabSize && static_cast<char*>(ptr) + aligned == allocator->current && allocator->firstNonLifoEnd != ptr) {
+        allocator->current = static_cast<char*>(ptr);
     } else {
-        hkLifoAllocator_slowBlockFree(allocator, block, aligned);
+        hkLifoAllocator_slowBlockFree(allocator, ptr, aligned);
     }
 }
 }   // namespace ns_hkDeallocateStack_hkbNodeChildInfo

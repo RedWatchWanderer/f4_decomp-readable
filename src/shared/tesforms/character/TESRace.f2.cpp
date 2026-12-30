@@ -209,11 +209,11 @@ struct IdleChatterTimeMap {
 };
 extern IdleChatterTimeMap TESRace_AllIdleChatterMinMaxMap_at_8;
 
-void TESRace_SetChatterMinValue(TESRace *key, float amount) {
-  IdleChatterTime value = {0.0f, 0.0f};
+void TESRace_SetChatterMinValue(TESRace *key, float afMin) {
+  IdleChatterTime chatterdata = {0.0f, 0.0f};
   TESRace *target = key;
-  bool found = TESRace_AllIdleChatterMinMaxMap_at_8.find(target, value);
-  if ((!found || value.maximum == 0.0f) && amount == 0.0f) {
+  bool found = TESRace_AllIdleChatterMinMaxMap_at_8.find(target, chatterdata);
+  if ((!found || chatterdata.maximum == 0.0f) && afMin == 0.0f) {
     size_t index = TESRace_AllIdleChatterMinMaxMap_at_8.hash(key);
     if (!TESRace_AllIdleChatterMinMaxMap_at_8.entries)
       return;
@@ -241,8 +241,8 @@ void TESRace_SetChatterMinValue(TESRace *key, float amount) {
       entry = entry->next;
     } while (entry != TESRace_AllIdleChatterMinMaxMap_at_8.end);
   } else {
-    value.minimum = amount;
-    TESRace_AllIdleChatterMinMaxMap_at_8.insert(key, value);
+    chatterdata.minimum = afMin;
+    TESRace_AllIdleChatterMinMaxMap_at_8.insert(key, chatterdata);
   }
 }
 }   // namespace ns_TESRace_SetChatterMinValue

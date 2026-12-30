@@ -154,14 +154,14 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
-void NiBoolInterpController_CreateBlendInterpolator(const NiBoolInterpController* object, uint32_t index, bool flag, void* context, float value, uint8_t extra)
+void NiBoolInterpController_CreateBlendInterpolator(const NiBoolInterpController* object, uint32_t usIndex, bool bManagerControlled, void* bAccumulateAnimations, float fWeightThreshold, uint8_t ucArraySize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     if (slot != NULL)
-        NiBlendBoolInterpolator_ctor_bool(slot, flag, value, extra);
+        NiBlendBoolInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
 }   // namespace ns_NiBoolInterpController_CreateBlendInterpolator
 

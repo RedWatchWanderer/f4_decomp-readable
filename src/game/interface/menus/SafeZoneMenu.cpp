@@ -50,11 +50,11 @@ Menu* TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu(Argument* argume
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the SafeZoneMenu creator with the UI, creating the UI on first use.  src: STRING "SafeZoneMenu"
-Registration* TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SafeZoneMenu", TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SafeZoneMenu", TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor

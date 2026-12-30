@@ -82,9 +82,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorEquip_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool CombatBehaviorEquip_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -100,10 +100,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorEquip_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorEquip_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -171,7 +171,7 @@ public:
     CombatBehaviorEquipContext(unsigned int slot);
 };
 // src: PC_PDB_2019 0x141105f50
-CombatBehaviorEquipContext::CombatBehaviorEquipContext(unsigned int slot):uiSlot(slot),bEquipped(false) {
+CombatBehaviorEquipContext::CombatBehaviorEquipContext(unsigned int auiSlot):uiSlot(auiSlot),bEquipped(false) {
     CombatInventory* inventory=CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory;
     unsigned short mask=1;
     mask=static_cast<unsigned short>(mask<<uiSlot);
@@ -413,12 +413,12 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(CombatBehaviorEq
 void CombatObjectT_Save_CombatFormObject(OutputStream* stream, void* target) throw();
 
 // Writes the record: its target, then its id and its flag.
-void CombatBehaviorEquipContext::CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw()
+void CombatBehaviorEquipContext::CombatBehaviorEquipContext_SaveGame(OutputStream* apSaveGameBuffer) throw()
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(this);
-    CombatObjectT_Save_CombatFormObject(stream, spItem);
-    Append(stream, uiSlot);
-    Append(stream, bEquipped);
+    CombatObjectT_Save_CombatFormObject(apSaveGameBuffer, spItem);
+    Append(apSaveGameBuffer, uiSlot);
+    Append(apSaveGameBuffer, bEquipped);
 }
 }   // namespace ns_CombatBehaviorEquipContext_SaveGame
 
@@ -444,12 +444,12 @@ struct CombatBehaviorEquipContext
 	void CombatBehaviorEquipContext_LoadGame(LoadSource* a_source);
 };
 
-void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource* a_source)
+void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource* apLoadGameBuffer)
 {
-	CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(this, a_source);
-	m_object = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(a_source);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &uiSlot, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &bEquipped, 1, 1);
+	CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(this, apLoadGameBuffer);
+	m_object = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiSlot, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bEquipped, 1, 1);
 }
 }   // namespace ns_CombatBehaviorEquipContext_LoadGame
 
@@ -558,10 +558,10 @@ void CombatBehaviorEquipSpell::Update()
         selected = &iBitsLocal;
     unsigned iBits = *selected;
 
-    CombatHandlePtr attackerPtr;
-    attackerPtr.savedAttacker = attacker;
-    attackerPtr.spObject = nullptr;
-    ActorHandle* handle = (ActorHandle*)&attackerPtr.handleBits;
+    CombatHandlePtr spattacker;
+    spattacker.savedAttacker = attacker;
+    spattacker.spObject = nullptr;
+    ActorHandle* handle = (ActorHandle*)&spattacker.handleBits;
     handle->iBits = iBits;
 
     Actor* heldActor = nullptr;
@@ -569,14 +569,14 @@ void CombatBehaviorEquipSpell::Update()
 
     if (iBits != 0)
     {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, &attackerPtr);
-        heldActor = attackerPtr.spObject;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, &spattacker);
+        heldActor = spattacker.spObject;
         current = heldActor;
-        attackerPtr.pObject = heldActor;
+        spattacker.pObject = heldActor;
     }
     else
     {
-        attackerPtr.pObject = current;
+        spattacker.pObject = current;
     }
 
     int weaponState = (int)((current->weaponStateBits >> 1) & 7);
@@ -623,10 +623,10 @@ namespace ns_CombatBehaviorEquip_lambda_06d12051_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorEquip_lambda_06d12051_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorEquip_lambda_06d12051_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_06d12051_operator_call
@@ -647,10 +647,10 @@ namespace ns_CombatBehaviorEquip_lambda_26478e74_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorEquip_lambda_26478e74_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorEquip_lambda_26478e74_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_26478e74_operator_call
@@ -661,9 +661,9 @@ namespace ns_CombatBehaviorEquip_lambda_f0e344a3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatBehaviorEquip_lambda_f0e344a3_operator_call(void*, void** handle)
+bool CombatBehaviorEquip_lambda_f0e344a3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_f0e344a3_operator_call
@@ -673,9 +673,9 @@ namespace ns_CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl(void* entry)
+bool CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl
@@ -687,10 +687,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorEquip_lambda_0e826e2d_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorEquip_lambda_0e826e2d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -707,10 +707,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorEquip_lambda_0e826e2d_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorEquip_lambda_0e826e2d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -733,10 +733,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatBehaviorEquip_lambda_9c64fc20_operator_call(void* context, Entry** item)
+bool CombatBehaviorEquip_lambda_9c64fc20_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -754,10 +754,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -771,13 +771,13 @@ bool CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl(ManagedObject* const&
 namespace ns_CombatBehaviorEquip_lambda_dc8e353c_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int CombatBehaviorEquip_lambda_dc8e353c_operator_call(const EntryFilter* self, const void* const* entry)
+int CombatBehaviorEquip_lambda_dc8e353c_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -811,9 +811,9 @@ struct Functor
     }
 };
 
-uint32_t CombatBehaviorEquip_lambda_5c2196ff_operator_call(Functor* self, Form** form)
+uint32_t CombatBehaviorEquip_lambda_5c2196ff_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_5c2196ff_operator_call
 
@@ -823,10 +823,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5
 int BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -859,13 +859,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -873,7 +873,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1
 
@@ -890,13 +890,13 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Returns the first item that matches the key; null when none does.
-Item* Array::CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorEquipContext(const Key* key)
+Item* Array::CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorEquipContext(const Key* arName)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = size;
     for (uint32_t i = 0; i < count && found == 0xFFFFFFFF; ++i)
     {
-        if (FindCombatBlackboardMember(static_cast<Item**>(data)[i], key))
+        if (FindCombatBlackboardMember(static_cast<Item**>(data)[i], arName))
         {
             found = i;
         }
@@ -935,23 +935,23 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* self)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* apLoadGameBuffer)
 {
     void* arg1 = this;
-    uint64_t local;
+    uint64_t memberName;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
-        BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
+        BSFixedString_ctor(&memberName);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &local))
+            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
@@ -961,18 +961,18 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* s
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
-        uint32_t oldVal = ((ShapeOwner*)self)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)self)->value < total)
-            ((ShapeOwner*)self)->value = total;
+        if (((ShapeOwner*)apLoadGameBuffer)->value < total)
+            ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
-        BSFixedString_dtor(&local);
+        BSFixedString_dtor(&memberName);
     } while (--count != 0);
 }
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext
@@ -1010,17 +1010,17 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_
 void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint32_t size, uint32_t mark);
 
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
-void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, BGSSaveGameBuffer* stream)
+void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(stream, list->base.size);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(stream, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(stream);
-        uint32_t start = stream->iBufferPosition;
-        entry->vtable->write(entry, stream, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t start = apSaveGameBuffer->iBufferPosition;
+        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext

@@ -491,11 +491,11 @@ namespace GameScript
                 BSAutoLock<BSSpinLock> kLock(kAliasDumpLogLock);
                 if (!pAliasDumpLog)
                     pAliasDumpLog = new BSLog("AliasDump", "Logs/Script/AliasDump", false, 4, 0x800);
-                char acBuffer[0x400];
-                FormatTextBuffer(acBuffer, sizeof(acBuffer), "QUEST '%s' (%08X)", arg1->GetFormEditorID(), arg1->GetFormID());
-                pAliasDumpLog->WriteEntry(acBuffer, false);
-                AliasDumpFunctor kFunctor = { arg1, pAliasDumpLog };
-                arg1->pAliasesA.ForEach(kFunctor);
+                char sbuffer[0x400];
+                FormatTextBuffer(sbuffer, sizeof(sbuffer), "QUEST '%s' (%08X)", arg1->GetFormEditorID(), arg1->GetFormID());
+                pAliasDumpLog->WriteEntry(sbuffer, false);
+                AliasDumpFunctor kdumpFunctor = { arg1, pAliasDumpLog };
+                arg1->pAliasesA.ForEach(kdumpFunctor);
             }
             else
             {
@@ -641,20 +641,20 @@ void DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, StaticFunction
 }
 
 // Debug.DumpEventRegistrations: logs the event registrations of a script.
-void PapyrusDebug::DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, StaticFunctionTag* base,
-                                          Object* script)  // src: STRING "DumpEventRegistrations"
+void PapyrusDebug::DumpEventRegistrations(VirtualMachine* apVM, uint32_t auiStackID, StaticFunctionTag* base,
+                                          Object* arg1)  // src: STRING "DumpEventRegistrations"
 {
-    if (script) {
-        TypeInfoPtr type(script->pType);
+    if (arg1) {
+        TypeInfoPtr type(arg1->pType);
         EventRegistrationLog* log = BSTSingletonSDMBase_pinstanceS_GameVM;
-        log->GameVM_DumpEventRegistrationsToLog(BSScript_Object_GetHandle(script), &type.object->name);
+        log->GameVM_DumpEventRegistrationsToLog(BSScript_Object_GetHandle(arg1), &type.object->name);
     } else {
         CachedStringMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
         error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         error.text = "Cannot dump a None script's event registrations to the log";
         BSFixedString_ctor(&error.message);
-        vm->PostError(&error, stackID, 2);
+        apVM->PostError(&error, auiStackID, 2);
         BSFixedString_dtor(&error.message);
         BSScript_ICachedErrorMessage_dtor(&error);
     }
@@ -1108,14 +1108,14 @@ Profiler* GameVM_GetProfiler(ObjectManager* a_manager);
 
 extern const char str_Script_profiling_is_disabled_profiling_r[];  // error text
 
-void GameScript_st_Debug_StopScriptProfiling(VirtualMachine* a_vm, uint32_t a_stackID, void* a_unused, void* a_argument)
+void GameScript_st_Debug_StopScriptProfiling(VirtualMachine* apVM, uint32_t auiStackID, void* a_unused, void* arg1)
 {
 	Profiler* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (object) {
-		object->GameScript_Profiler_UnregisterScriptForProfile(a_argument);
+		object->GameScript_Profiler_UnregisterScriptForProfile(arg1);
 	} else {
 		BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Script_profiling_is_disabled_profiling_r);
-		a_vm->PostError(message, a_stackID, 1);
+		apVM->PostError(message, auiStackID, 1);
 	}
 }
 }   // namespace ns_GameScript_st_Debug_StopScriptProfiling
@@ -1661,10 +1661,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_52
 
@@ -1770,10 +1770,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint
 
@@ -1879,10 +1879,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_128
 
@@ -1988,10 +1988,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_32cb6b89
 
@@ -2097,10 +2097,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319
 
@@ -3300,8 +3300,8 @@ private:
 typedef bool (*NativeBoolFunction)(BSScript::IVirtualMachine*, uint32_t, void*, const BSFixedString&);
 
 // Calls a static Papyrus native taking one string and packs its bool result into the return variable.
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1(BSScript::Variable&, NativeBoolFunction apFunction, const BSFixedString& p1, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable& arRetValue) {
-    bool bResult = apFunction(apVM, auiStackID, 0, p1);
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1(BSScript::Variable&, NativeBoolFunction apStub, const BSFixedString& p1, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable& arRetValue) {
+    bool bResult = apStub(apVM, auiStackID, 0, p1);
     BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
     kResult.SetBool(bResult);
     arRetValue = static_cast<BSScript::Variable&&>(kResult);

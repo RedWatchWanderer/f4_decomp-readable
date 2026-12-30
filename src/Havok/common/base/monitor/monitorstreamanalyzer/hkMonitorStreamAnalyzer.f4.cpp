@@ -482,7 +482,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 
 	hkInplaceArray<hkMonitorStream::TimerCommand, 16> timerStack;
 	hkInplaceArray<Node*, 16> nodeStack;
-	hkInplaceArray<hkMonitorStream::TimerCommand, 16> listStack;
+	hkInplaceArray<hkMonitorStream::TimerCommand, 16> debugMismatchCheckerTimerStack;
 
 	const char* current = frameStart;
 	while ( current < frameEnd )
@@ -504,7 +504,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 				nodeStack.pushBack( currentNode );
 				currentNode = createNewNode( rootNode, currentNode, string + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 				timerStack.pushBack( *com );
-				listStack.pushBack( *com );
+				debugMismatchCheckerTimerStack.pushBack( *com );
 				current += sizeof(hkMonitorStream::TimerCommand);
 				if ( string[0] == 'R' )
 				{
@@ -532,7 +532,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 				currentNode = nodeStack.back();
 				nodeStack.popBack();
 				timerStack.popBack();
-				listStack.popBack();
+				debugMismatchCheckerTimerStack.popBack();
 				current += sizeof(hkMonitorStream::TimerCommand);
 				break;
 			}
@@ -559,7 +559,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 				timerStack.pushBack( *com );
 				nodeStack.pushBack( currentNode );
 				currentNode = createNewNode( rootNode, currentNode, com->m_objectName, Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
-				listStack.pushBack( *com );
+				debugMismatchCheckerTimerStack.pushBack( *com );
 				current += sizeof(hkMonitorStream::TimerBeginObjectNameCommand);
 				break;
 			}
@@ -567,16 +567,16 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 			{
 				const hkMonitorStream::TimerBeginListCommand* com = reinterpret_cast<const hkMonitorStream::TimerBeginListCommand*>( current );
 				timerStack.pushBack( *com );
-				listStack.pushBack( *com );
+				debugMismatchCheckerTimerStack.pushBack( *com );
 				nodeStack.pushBack( currentNode );
 				currentNode = createNewNode( rootNode, currentNode, string + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 
-				hkMonitorStream::TimerCommand split = *com;
-				split.m_commandAndMonitor = com->m_nameOfFirstSplit;
-				timerStack.pushBack( split );
-				listStack.pushBack( split );
+				hkMonitorStream::TimerCommand com2 = *com;
+				com2.m_commandAndMonitor = com->m_nameOfFirstSplit;
+				timerStack.pushBack( com2 );
+				debugMismatchCheckerTimerStack.pushBack( com2 );
 				nodeStack.pushBack( currentNode );
-				currentNode = createNewNode( rootNode, currentNode, split.m_commandAndMonitor + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
+				currentNode = createNewNode( rootNode, currentNode, com2.m_commandAndMonitor + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 				current += sizeof(hkMonitorStream::TimerBeginListCommand);
 				break;
 			}
@@ -600,24 +600,24 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 				{
 					return rootNode;
 				}
-				const hkMonitorStream::TimerCommand& split = timerStack.back();
-				if ( split.m_commandAndMonitor[0] != 'S' )
+				const hkMonitorStream::TimerCommand& com2 = timerStack.back();
+				if ( com2.m_commandAndMonitor[0] != 'S' )
 				{
 					return rootNode;
 				}
 				const hkMonitorStream::TimerCommand* com = reinterpret_cast<const hkMonitorStream::TimerCommand*>( current );
 
-				currentNode->setTimers( frameInfo, split, *com );
+				currentNode->setTimers( frameInfo, com2, *com );
 				currentNode = nodeStack.back();
 				nodeStack.popBack();
 				timerStack.popBack();
-				listStack.setSize( listStack.getSize() - 1 );
+				debugMismatchCheckerTimerStack.setSize( debugMismatchCheckerTimerStack.getSize() - 1 );
 
 				currentNode->setTimers( frameInfo, timerStack.back(), *com );
 				currentNode = nodeStack.back();
 				nodeStack.popBack();
 				timerStack.popBack();
-				listStack.setSize( listStack.getSize() - 1 );
+				debugMismatchCheckerTimerStack.setSize( debugMismatchCheckerTimerStack.getSize() - 1 );
 
 				current += sizeof(hkMonitorStream::TimerCommand);
 				break;
@@ -1377,11 +1377,11 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSa
     int threadIndex = (flippedY % frameHeight) / threadHeight;
 
     float maxFrameTime = -1.0f;
-    hkArray<float, hkContainerHeapAllocator> frameTimes;
-    getTimerLimits(nodeList, input, frameInfos, maxFrameTime, frameTimes);
+    hkArray<float, hkContainerHeapAllocator> startTimes;
+    getTimerLimits(nodeList, input, frameInfos, maxFrameTime, startTimes);
 
     return getNodeSampledAtTick(frameInfos[threadIndex].begin(), frameIndex, x - frameGap, nodeList[threadIndex]->m_children, pixelWidth,
-                         maxFrameTime, frameTimes[frameIndex]);
+                         maxFrameTime, startTimes[frameIndex]);
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_reverseLookupNodeAtTgaSample
 
@@ -1491,7 +1491,7 @@ struct RawTimerInfo
 
 // Q14: the loop bounds (numTimers or timers.getSize()) and where a reference to the element is taken follow the game's code.
 // src: PC_PDB_2019 0x141aa2f10
-void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* frameStart, const char* frameEnd, const hkMonitorStreamFrameInfo& info,
+void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* frameStart, const char* frameEnd, const hkMonitorStreamFrameInfo& frameInfo,
 																  const char** timerNames, int numTimers, hkReal* valuesOut )
 {
 	if ( numTimers <= 0 )
@@ -1549,7 +1549,7 @@ void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* fr
 					{
 						if ( timers[i].m_depth == 0 )
 						{
-							timers[i].m_node.setTimers( info, *static_cast<const hkMonitorStream::TimerCommand*>( timers[i].m_start ), *static_cast<const hkMonitorStream::TimerCommand*>( command ) );
+							timers[i].m_node.setTimers( frameInfo, *static_cast<const hkMonitorStream::TimerCommand*>( timers[i].m_start ), *static_cast<const hkMonitorStream::TimerCommand*>( command ) );
 							timers[i].m_start = 0;
 						}
 						else
@@ -1586,7 +1586,7 @@ void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* fr
 					{
 						if ( timers[i].m_depth == 0 )
 						{
-							timers[i].m_node.setTimers( info, *reinterpret_cast<const hkMonitorStream::MultiTimerCommand*>( command ) );
+							timers[i].m_node.setTimers( frameInfo, *reinterpret_cast<const hkMonitorStream::MultiTimerCommand*>( command ) );
 							timers[i].m_start = 0;
 						}
 						else
@@ -1628,7 +1628,7 @@ void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* fr
 					{
 						if ( timers[i].m_depth == 0 )
 						{
-							timers[i].m_node.setTimers( info, *static_cast<const hkMonitorStream::TimerCommand*>( timers[i].m_start ), *static_cast<const hkMonitorStream::TimerCommand*>( command ) );
+							timers[i].m_node.setTimers( frameInfo, *static_cast<const hkMonitorStream::TimerCommand*>( timers[i].m_start ), *static_cast<const hkMonitorStream::TimerCommand*>( command ) );
 							timers[i].m_start = 0;
 						}
 					}
@@ -1649,7 +1649,7 @@ void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* fr
 					{
 						if ( timers[i].m_depth <= 1 )
 						{
-							timers[i].m_node.setTimers( info, *static_cast<const hkMonitorStream::TimerCommand*>( timers[i].m_start ), *static_cast<const hkMonitorStream::TimerCommand*>( command ) );
+							timers[i].m_node.setTimers( frameInfo, *static_cast<const hkMonitorStream::TimerCommand*>( timers[i].m_start ), *static_cast<const hkMonitorStream::TimerCommand*>( command ) );
 							timers[i].m_start = 0;
 						}
 						timers[i].m_depth -= 2;
@@ -1666,8 +1666,8 @@ void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* fr
 					if ( hkString_memCmp( string + 2, timers[i].m_node.m_name, timers[i].m_nameLength ) == 0 )
 					{
 						timers[i].m_node.m_type = Node::NODE_TYPE_SINGLE;
-						timers[i].m_node.m_value[info.m_indexOfTimer0] = addValue->m_value;
-						timers[i].m_node.m_count[info.m_indexOfTimer0]++;
+						timers[i].m_node.m_value[frameInfo.m_indexOfTimer0] = addValue->m_value;
+						timers[i].m_node.m_count[frameInfo.m_indexOfTimer0]++;
 					}
 				}
 				current += sizeof(hkMonitorStream::AddValueCommand);

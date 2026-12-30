@@ -4006,7 +4006,7 @@ public:
 
 template <>
 uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add(
-    BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry&& item) {
+    BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry&& amValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
@@ -4014,7 +4014,7 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DB
     }
     ::new (static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry*>(GetData()) + idx)
         BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry(
-            static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry&&>(item));
+            static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry&&>(amValue));
     return idx;
 }
 }   // namespace ns_BSTArray_Add_BSTextureDB_24
@@ -4201,14 +4201,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 
 
 // src: PC_PDB_2019 0x141294ab0
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;
@@ -4307,14 +4307,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1
 
 // src: PC_PDB_2019 0x141294b80
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;

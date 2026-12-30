@@ -111,14 +111,14 @@ struct TESRegionDataSound {
     SoundArray SoundsA;  // +0x18
 };
 
-TESRegionDataSound* TESRegionDataSound_ctor_2(TESRegionDataSound* self, const TESRegionDataSound& src) {
-    TESRegionData_ctor_2(self, &src);
+TESRegionDataSound* TESRegionDataSound_ctor_2(TESRegionDataSound* self, const TESRegionDataSound& arData) {
+    TESRegionData_ctor_2(self, &arData);
     self->vtable = TESRegionDataSound_vftable;
     SoundArray* pSounds = &self->SoundsA;
     BSTArrayHeapAllocator_ctor(&pSounds->alloc);
     BSTArrayBase_ctor(&pSounds->base);
-    if (src.pMusicType != self->pMusicType) {
-        self->pMusicType = src.pMusicType;
+    if (arData.pMusicType != self->pMusicType) {
+        self->pMusicType = arData.pMusicType;
     }
     return self;
 }
@@ -173,11 +173,11 @@ bool TESRegionDataSound::LoadRegionDataSound(TESFile* apFile)
             break;
         case kChunkRDMO:
             {
-                uint32_t value = 0;
-                apFile->GetChunkData(&value, 4);
-                if (value != this->pMusicType)
+                uint32_t tempint = 0;
+                apFile->GetChunkData(&tempint, 4);
+                if (tempint != this->pMusicType)
                 {
-                    this->pMusicType = value;
+                    this->pMusicType = tempint;
                     return true;
                 }
             }
@@ -254,10 +254,10 @@ inline void ResolveFormID(T*& form, TESForm* owner)
 }
 
 // src: reasoned name (vtable slot 2 of TESRegionData: resolves the form IDs loaded from the region's file)
-void TESRegionDataSound::InitItem(TESForm* region)
+void TESRegionDataSound::InitItem(TESForm* apRegion)
 {
-    ResolveFormID(music, region);
-    BSTArray_ConditionalRemove_TESRegionSound(&sounds, TESRegionDataSoundInitFunctor(region), false);
+    ResolveFormID(music, apRegion);
+    BSTArray_ConditionalRemove_TESRegionSound(&sounds, TESRegionDataSoundInitFunctor(apRegion), false);
 }
 }   // namespace ns_TESRegionDataSound_Initialize
 
@@ -502,7 +502,7 @@ struct EndIter {
 
 // Resolves stored handle pointers and removes entries that fail to resolve.
 // src: reasoned name
-void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx* aFunctor, bool abRemoveFast) {
     Elem** it;
     if (size == 0) {
         it = 0;
@@ -512,7 +512,7 @@ void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
     int result = 1;
     while (it != EndIter(this).ptr && result == 1) {
         Elem* entry = *it;
-        void* obj = ctx->obj;
+        void* obj = aFunctor->obj;
         uint32_t formId = 0;
         formId = entry->id;
         bool removeItem = false;
@@ -527,7 +527,7 @@ void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
         }
         if (removeItem) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -561,15 +561,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSMusicType(FormReference<BGSMusicType>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSMusicType(FormReference<BGSMusicType>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSMusicType*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSMusicType*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -623,9 +623,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSMusicType.
-BGSMusicType* TESForm_DefaultFormIDResolver_BGSMusicType_operator_call(Context* context, const uint32_t* formID)
+BGSMusicType* TESForm_DefaultFormIDResolver_BGSMusicType_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMusicType_operator_call
 
@@ -691,12 +691,12 @@ struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add(TESRegionSound* const& item)
+uint32_t TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add(TESRegionSound* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(TESRegionSound*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<TESRegionSound**>(data)[index]) TESRegionSound*(item);
+        new (&static_cast<TESRegionSound**>(data)[index]) TESRegionSound*(aValue);
     }
     return index;
 }
@@ -730,10 +730,10 @@ struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESRegionSoundPtrArray::Clear(bool freeMemory)
+void TESRegionSoundPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -751,9 +751,9 @@ struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void TESRegionSoundPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void TESRegionSoundPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(TESRegionSound*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESRegionSound*));
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_MoveItems
 
@@ -813,9 +813,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -844,9 +844,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -870,12 +870,12 @@ struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count)
+void TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(TESRegionSound*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(TESRegionSound*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -890,10 +890,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize

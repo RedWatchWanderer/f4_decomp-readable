@@ -587,10 +587,10 @@ void hkbCharacter::getNearbyRigidBodies(const hkVector4f &sensorPosWS, float max
         hkMonitorStream::getInstance().timer(str_Et);
         return;
     }
-    char text[512];
-    hkErrStream stream(text, sizeof(text));
-    stream << str_Can_t_get_nearby_bodies_without_a_spatia;
-    hkError_messageWarning(0xabbabf12, text, "Character\\hkbCharacter.cpp", 102);
+    char assertBuf[512];
+    hkErrStream ostr(assertBuf, sizeof(assertBuf));
+    ostr << str_Can_t_get_nearby_bodies_without_a_spatia;
+    hkError_messageWarning(0xabbabf12, assertBuf, "Character\\hkbCharacter.cpp", 102);
 }
 }   // namespace ns_hkbCharacter_getNearbyRigidBodies
 

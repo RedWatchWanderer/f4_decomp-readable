@@ -42,9 +42,9 @@ struct TextureArrayDescription {
 };
 
 // Resets the table and zeroes the first count entries.
-void TextureArrayDescription::BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count) {
+void TextureArrayDescription::BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t auiObjectCount) {
     BSStaticArray_unsigned_int_SetSize();
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < auiObjectCount; ++i) {
         counts[i] = 0;
     }
     total = 0;
@@ -433,9 +433,9 @@ struct BSCombinedTriShape
 
 void BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* source) throw();
 
-void BSCombinedTriShape::SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString& source)
+void BSCombinedTriShape::SetTextureFileName(uint32_t aType, uint32_t aIndex, const BSFixedString& arFileName)
 {
-    BSFixedString_operator_assign(&buckets[bucket]->items[index], &source);
+    BSFixedString_operator_assign(&buckets[aType]->items[aIndex], &arFileName);
 }
 }   // namespace ns_BSCombinedTriShape_SetTextureFileName
 
@@ -730,12 +730,12 @@ struct CombineObjectsMaterialHandle
     void* Data;
 };
 
-CombineObjectsMaterialHandle* BSCombinedTriShapeUtil_CreateLocalMaterialData(uint32_t a_count)
+CombineObjectsMaterialHandle* BSCombinedTriShapeUtil_CreateLocalMaterialData(uint32_t auiNumObjects)
 {
     if (MemoryManager_Instance_uiinitFence.state != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    uint64_t count = a_count;
+    uint64_t count = auiNumObjects;
     Record5C* records = static_cast<Record5C*>(
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(Record5C) + sizeof(CombineObjectsMaterialHandle), 0x10, true));
     CombineObjectsMaterialHandle* trailer = reinterpret_cast<CombineObjectsMaterialHandle*>(&records[count]);
@@ -760,11 +760,11 @@ struct CombineObjectsMaterialHandle
     void* Data;
 };
 
-void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* self)
+void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* apHandle)
 {
-    if (_InterlockedDecrement(&self->refCount) == 0)
+    if (_InterlockedDecrement(&apHandle->refCount) == 0)
     {
-        void* data = self->Data;
+        void* data = apHandle->Data;
         if (data)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -798,9 +798,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSCombinedTriShape_lambda_810dcafc_operator_call(HandleOwner* owner, void** handle)
+bool BSCombinedTriShape_lambda_810dcafc_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -815,9 +815,9 @@ namespace ns_BSCombinedTriShape_lambda_6c58e5f7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSCombinedTriShape_lambda_6c58e5f7_operator_call(void*, void** handle)
+bool BSCombinedTriShape_lambda_6c58e5f7_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSCombinedTriShape_lambda_6c58e5f7_operator_call
@@ -1060,14 +1060,14 @@ void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);
 
-Object* BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint(Object* apThis, unsigned int auiArg1)
+Object* BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint(Object* apThis, unsigned int aiReserveSize)
 {
 	Localm18 kLocalm18;
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)auiArg1, 8);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 8);
 	return apThis;
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint
@@ -1109,11 +1109,11 @@ struct Array
 };
 
 // Constructor: an empty array, then filled.
-Array* Array::BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_uint(uint32_t count, uint32_t unk)
+Array* Array::BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_uint(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
-    BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup(count, unk);
+    BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup(aiReserveSize, aiInitialSize);
     return this;
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_uint
@@ -1303,9 +1303,9 @@ void BSCombinedTriShape_TextureFileNameArray_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSCombinedTriShape(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_BSCombinedTriShape(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -1387,18 +1387,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1472,9 +1472,9 @@ public:
     void* vtable;
 };
 
-bool NiObject::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(const NiObject* other)
+bool NiObject::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(const NiObject* aCIt)
 {
-    return vtable != other->vtable;
+    return vtable != aCIt->vtable;
 }
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne
 
@@ -1608,12 +1608,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -1711,10 +1711,10 @@ struct BSGraphics_TexturePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGraphics_TexturePtrArray::Clear(bool freeMemory)
+void BSGraphics_TexturePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1732,10 +1732,10 @@ struct BSCombinedTriShape_WorldDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSCombinedTriShape_WorldDataArray::Clear(bool freeMemory)
+void BSCombinedTriShape_WorldDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1847,10 +1847,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve
 
@@ -1869,10 +1869,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_InitialReserve_BSCombinedTriShape(uint32_t a_count)
+void Array::BSTArray_InitialReserve_BSCombinedTriShape(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 240);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 240);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSCombinedTriShape
 
@@ -1890,19 +1890,19 @@ void BSTArray_ConstructDefaultItems_BSCombinedTriShape(PhysicsRecordArray* array
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
                    uint32_t count, uint32_t itemSize);
 
-bool BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup(PhysicsRecordArray* array, uint32_t capacity, uint32_t size)
+bool BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup(PhysicsRecordArray* array, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
-    uint32_t reserveSize = size;
-    if (capacity > size)
-        reserveSize = capacity;
+    uint32_t reserveSize = aiInitialSize;
+    if (aiReserveSize > aiInitialSize)
+        reserveSize = aiReserveSize;
 
     array->base.size = 0;
     HeapAllocatorFunctor allocator(array);
     bool allocated = BSTArrayBase_InitialReserve(&array->base, allocator, reserveSize, 240);
-    if (allocated && size)
+    if (allocated && aiInitialSize)
     {
-        BSTArray_ConstructDefaultItems_BSCombinedTriShape(array, 0, size);
-        array->base.size = size;
+        BSTArray_ConstructDefaultItems_BSCombinedTriShape(array, 0, aiInitialSize);
+        array->base.size = aiInitialSize;
     }
     return allocated;
 }
@@ -1948,14 +1948,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(TextureFileNameArray* resource)
+void ReleaseReferencedResourceStorage(TextureFileNameArray* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        BSCombinedTriShape_TextureFileNameArray_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        BSCombinedTriShape_TextureFileNameArray_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BSCombinedTriShape
@@ -1972,11 +1972,11 @@ struct BSCombinedTriShape_WorldDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSCombinedTriShape_WorldDataArray::SetAllocSize(uint32_t newSize)
+void BSCombinedTriShape_WorldDataArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 240  /* sizeof(BSCombinedTriShape::WorldData) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 240  /* sizeof(BSCombinedTriShape::WorldData) */);
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetAllocSize
 
@@ -1995,9 +1995,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 void BSStaticArray_unsigned_int_AllocateElements(Object*);
 
-void BSStaticArray_unsigned_int_SetSize(Object* apThis, unsigned int auiArg1)
+void BSStaticArray_unsigned_int_SetSize(Object* apThis, unsigned int aiNumElements)
 {
-	if ((unsigned int)auiArg1 != apThis->u8)
+	if ((unsigned int)aiNumElements != apThis->u8)
 	{
 	unsigned __int64 v0 = apThis->u0;
 	if (v0)
@@ -2009,7 +2009,7 @@ void BSStaticArray_unsigned_int_SetSize(Object* apThis, unsigned int auiArg1)
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
 	apThis->u0 = 0;
 	}
-	apThis->u8 = (unsigned int)auiArg1;
+	apThis->u8 = (unsigned int)aiNumElements;
 	BSStaticArray_unsigned_int_AllocateElements(apThis);
 	}
 }
@@ -2076,10 +2076,10 @@ private:
 // Sets the element count, growing the block and building or destroying elements as needed.
 // src: PC_PDB_2019 0x141d024a0
 template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t newSize)
+bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
             uint32_t count = size;
@@ -2088,22 +2088,22 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t newSize)
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > this->capacity) {
+    } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(T));
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(T));
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
         if (result) {
-            ConstructDefaultItems(size, newSize - size);
+            ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        ConstructDefaultItems(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        ConstructDefaultItems(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

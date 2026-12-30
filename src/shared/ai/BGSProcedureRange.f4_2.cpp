@@ -393,13 +393,13 @@ public:
 // src: PC_PDB_2019 0x1400189c0
 void BGSProcedureRangeExecState::UpdateInvalidWaypoints(float afCurrentTime)
 {
-    WaypointArray stillInvalid(InvalidWaypoints.base.size);
+    WaypointArray temp(InvalidWaypoints.base.size);
     for (auto& record : InvalidWaypoints) {
         if (!(afCurrentTime - record.fTime >= real_41700000)) {
-            stillInvalid.Add(record);
+            temp.Add(record);
         }
     }
-    stillInvalid.BSTArray_CopyTo_BGSProcedureRangeExecState(InvalidWaypoints);
+    temp.BSTArray_CopyTo_BGSProcedureRangeExecState(InvalidWaypoints);
 }
 }   // namespace ns_BGSProcedureRangeExecState_UpdateInvalidWaypoints
 

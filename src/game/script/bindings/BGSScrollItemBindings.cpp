@@ -26,9 +26,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSScrollItemBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool BGSScrollItemBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -44,10 +44,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSScrollItemBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -193,9 +193,9 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
         && GameScript_LoadObjectReferenceHandle(reader, &target, resolved);
 }
 
-bool ScrollCastFunctor::LoadImpl(SaveReader* reader, LoadContext*, bool& resolved)
+bool ScrollCastFunctor::LoadImpl(SaveReader* aStorage, LoadContext*, bool& arDataValid)
 {
-    const bool loaded = ReadPayload(reader, &resolved);
+    const bool loaded = ReadPayload(aStorage, &arDataValid);
     ScriptState* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
     ScriptState* previous = state;
     if (replacement != previous)
@@ -319,10 +319,10 @@ namespace ns_BGSScrollItemBindings_lambda_ccca18c6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSScrollItemBindings_lambda_ccca18c6_operator_call(unsigned int* apValue, void** appObject)
+bool BGSScrollItemBindings_lambda_ccca18c6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSScrollItemBindings_lambda_ccca18c6_operator_call
@@ -332,10 +332,10 @@ namespace ns_BGSScrollItemBindings_lambda_e92952df_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSScrollItemBindings_lambda_e92952df_operator_call(unsigned int* apValue, void** appObject)
+bool BGSScrollItemBindings_lambda_e92952df_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSScrollItemBindings_lambda_e92952df_operator_call
@@ -345,10 +345,10 @@ namespace ns_BGSScrollItemBindings_lambda_4ed0ab24_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSScrollItemBindings_lambda_4ed0ab24_operator_call(unsigned int* apValue, void** appObject)
+bool BGSScrollItemBindings_lambda_4ed0ab24_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSScrollItemBindings_lambda_4ed0ab24_operator_call
@@ -359,9 +359,9 @@ namespace ns_BGSScrollItemBindings_lambda_81fbc47e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSScrollItemBindings_lambda_81fbc47e_operator_call(void*, void** handle)
+bool BGSScrollItemBindings_lambda_81fbc47e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSScrollItemBindings_lambda_81fbc47e_operator_call
@@ -371,9 +371,9 @@ namespace ns_BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl(void* entry)
+bool BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl
@@ -385,10 +385,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSScrollItemBindings_lambda_5548f41d_operator_call(void* context, ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_5548f41d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -405,10 +405,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSScrollItemBindings_lambda_5548f41d_helper_func_cdecl(ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_5548f41d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -425,10 +425,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSScrollItemBindings_lambda_fd5e0d97_operator_call(void* context, ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_fd5e0d97_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -445,10 +445,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSScrollItemBindings_lambda_fd5e0d97_helper_func_cdecl(ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_fd5e0d97_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -526,12 +526,12 @@ void BSScript_NativeFunction2_ctor_ScrollItem(BSScript::ScrollItemLatentNativeFu
 namespace BSScript {
 
 // src: RTTI (BSScript::NativeLatentFunction2<ScrollItem, void, ...> vtable); void is script type 0
-ScrollItemLatentNativeFunction2::ScrollItemLatentNativeFunction2(const char* name, const char* className, Callback callback, TypeInfo extra)
+ScrollItemLatentNativeFunction2::ScrollItemLatentNativeFunction2(const char* asName, const char* asObjName, Callback apStub, TypeInfo apVM)
 {
-    BSScript_NativeFunction2_ctor_ScrollItem(this, name, className, callback, extra);
+    BSScript_NativeFunction2_ctor_ScrollItem(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction2_vftable_ScrollItem;
-    extra = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = extra;
+    apVM = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = apVM;
     isLatent = true;
 }
 }
@@ -959,11 +959,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x1a)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x1au, BSScript_Object_GetHandle(obj));
         } else {
@@ -971,7 +971,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -1116,16 +1116,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<ScrollItem, bool, TESObjectREFR*, TESObjectREFR*>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESObjectREFR* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    TESObjectREFR* arg2 = 1 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    TESObjectREFR* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_ScrollItem
 
@@ -1146,11 +1146,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x1a, BSScript_Object_GetHandle(sub))) {
             return true;
         }

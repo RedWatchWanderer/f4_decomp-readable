@@ -323,8 +323,8 @@ unsigned int LoadFilters(T* ps, Render::FilterSet* filters) {
     StreamContext& s = *ps;
     unsigned char numFilters = s.ReadU8();
     unsigned int count = 0;
-    float distance = 0.0f;
     float angle = 0.0f;
+    float distance = 0.0f;
     MemoryHeap* pheap = filters ? Memory::pGlobalHeap->GetAllocHeap(filters) : Memory::pGlobalHeap;
 
     while (numFilters--) {
@@ -335,8 +335,8 @@ unsigned int LoadFilters(T* ps, Render::FilterSet* filters) {
 
         switch (filterType) {
         case 0:
-            ReadBlurFilter(ps, &params, &distance, &angle, 0xD, Render::Filter_Shadow, 0x1F);
-            filter.SetRaw(new (pheap) Render::ShadowFilter(params, distance, angle));
+            ReadBlurFilter(ps, &params, &angle, &distance, 0xD, Render::Filter_Shadow, 0x1F);
+            filter.SetRaw(new (pheap) Render::ShadowFilter(params, angle, distance));
             break;
         case 1:
             ReadBlurFilter(ps, &params, 0, 0, 0, Render::Filter_Blur, 0xF8);
@@ -347,8 +347,8 @@ unsigned int LoadFilters(T* ps, Render::FilterSet* filters) {
             filter.SetRaw(new (pheap) Render::GlowFilter(params));
             break;
         case 3:
-            ReadBlurFilter(ps, &params, &distance, &angle, 0xF, Render::Filter_Bevel, 0xF);
-            filter.SetRaw(new (pheap) Render::BevelFilter(params, distance, angle));
+            ReadBlurFilter(ps, &params, &angle, &distance, 0xF, Render::Filter_Bevel, 0xF);
+            filter.SetRaw(new (pheap) Render::BevelFilter(params, angle, distance));
             break;
         case 5:
             {

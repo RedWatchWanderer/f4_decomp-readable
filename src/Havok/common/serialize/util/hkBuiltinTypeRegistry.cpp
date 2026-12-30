@@ -330,10 +330,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkBuiltinTypeRegistry_operator_new(unsigned long long value)
+void hkBuiltinTypeRegistry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkBuiltinTypeRegistry_operator_new
 
@@ -360,10 +360,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDefaultClassNameRegistry_operator_new(unsigned long long value)
+void hkDefaultClassNameRegistry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDefaultClassNameRegistry_operator_new
 
@@ -390,10 +390,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTypeInfoRegistry_operator_new(unsigned long long value)
+void hkTypeInfoRegistry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTypeInfoRegistry_operator_new
 
@@ -420,10 +420,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkVtableClassRegistry_operator_new(unsigned long long value)
+void hkVtableClassRegistry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkVtableClassRegistry_operator_new
 
@@ -433,14 +433,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkBuiltinTypeRegistry_operator_delete(GameObject* object, uint64_t index)
+void hkBuiltinTypeRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkBuiltinTypeRegistry_operator_delete
 
@@ -450,14 +450,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkClassNameRegistry_operator_delete(GameObject* object, uint64_t index)
+void hkClassNameRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkClassNameRegistry_operator_delete
 
@@ -482,14 +482,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDynamicClassNameRegistry_operator_delete(GameObject* object, uint64_t index)
+void hkDynamicClassNameRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkDynamicClassNameRegistry_operator_delete
 
@@ -499,14 +499,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkVtableClassRegistry_operator_delete(GameObject* object, uint64_t index)
+void hkVtableClassRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkVtableClassRegistry_operator_delete
 
@@ -759,14 +759,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -905,9 +905,9 @@ struct hkDynamicClassNameRegistry
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkDynamicClassNameRegistry_getClassByName(hkDynamicClassNameRegistry* apArg1, void* apArg2)
+void hkDynamicClassNameRegistry_getClassByName(hkDynamicClassNameRegistry* apArg1, void* className)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m18, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m18, className, 0);
 }
 }   // namespace ns_hkDynamicClassNameRegistry_getClassByName
 
@@ -929,9 +929,9 @@ struct hkVtableClassRegistry
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkVtableClassRegistry_getClassFromVirtualInstance(hkVtableClassRegistry* apArg1, Object* apArg2)
+void hkVtableClassRegistry_getClassFromVirtualInstance(hkVtableClassRegistry* apArg1, Object* obj)
 {
-    hkMapBase_getWithDefault_uint64(&apArg1->m10, apArg2->m0, 0);
+    hkMapBase_getWithDefault_uint64(&apArg1->m10, obj->m0, 0);
 }
 }   // namespace ns_hkVtableClassRegistry_getClassFromVirtualInstance
 
@@ -947,9 +947,9 @@ struct hkVtableClassRegistry
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkVtableClassRegistry_getClassFromVtable(hkVtableClassRegistry* apArg1, void* apArg2)
+void hkVtableClassRegistry_getClassFromVtable(hkVtableClassRegistry* apArg1, void* vtable)
 {
-    hkMapBase_getWithDefault_uint64(&apArg1->m10, apArg2, 0);
+    hkMapBase_getWithDefault_uint64(&apArg1->m10, vtable, 0);
 }
 }   // namespace ns_hkVtableClassRegistry_getClassFromVtable
 
@@ -1100,10 +1100,10 @@ struct Container
     int32_t count;
 };
 
-int64_t hkMapBase_getNext(Container* object, int32_t startIndex)
+int64_t hkMapBase_getNext(Container* object, int32_t it)
 {
     int64_t count = object->count;
-    int32_t nextIndex = startIndex + 1;
+    int32_t nextIndex = it + 1;
     int64_t index = nextIndex;
     if (index <= count)
     {
@@ -1136,10 +1136,10 @@ struct Container
     int32_t count;
 };
 
-int64_t hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext(Container* object, int32_t startIndex)
+int64_t hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext(Container* object, int32_t i)
 {
     int64_t count = object->count;
-    int32_t nextIndex = startIndex + 1;
+    int32_t nextIndex = i + 1;
     int64_t index = nextIndex;
     if (index <= count)
     {
@@ -1199,9 +1199,9 @@ struct Table
     void** entries;
 };
 
-void* hkMapBase_getValue(Table* table, int index)
+void* hkMapBase_getValue(Table* table, int it)
 {
-    return table->entries[index * 2 + 1];
+    return table->entries[it * 2 + 1];
 }
 }   // namespace ns_hkMapBase_getValue
 
@@ -1212,9 +1212,9 @@ struct Table
     void** entries;
 };
 
-void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue(Table* table, int index)
+void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue(Table* table, int i)
 {
-    return table->entries[index * 2 + 1];
+    return table->entries[i * 2 + 1];
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue
 
@@ -1504,25 +1504,25 @@ struct PtrArray {
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-void hkDynamicClassNameRegistry_merge(hkDynamicClassNameRegistry* target, hkClassNameRegistry* source)
+void hkDynamicClassNameRegistry_merge(hkDynamicClassNameRegistry* target, hkClassNameRegistry* mergeFrom)
 {
-    PtrArray collected;
-    collected.data = 0;
-    collected.size = 0;
-    collected.capacity = 0x80000000;
+    PtrArray classes;
+    classes.data = 0;
+    classes.size = 0;
+    classes.capacity = 0x80000000;
 
-    source->getClasses(&collected);
+    mergeFrom->getClasses(&classes);
 
-    for (int index = 0; index < (int)collected.size; ++index) {
-        void* item = collected.data[index];
+    for (int index = 0; index < (int)classes.size; ++index) {
+        void* item = classes.data[index];
         target->registerClass(item, 0);
     }
 
-    uint32_t capacity = collected.capacity;
-    collected.size = 0;
+    uint32_t capacity = classes.capacity;
+    classes.size = 0;
     if ((int)capacity >= 0) {
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(collected.data, (capacity & 0x3fffffff) * 8);
+        allocator->unk20(classes.data, (capacity & 0x3fffffff) * 8);
     }
 }
 }   // namespace ns_hkDynamicClassNameRegistry_merge_hkClassNameRegistry
@@ -1580,11 +1580,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1630,9 +1630,9 @@ struct hkDynamicClassNameRegistry
     virtual void registerClass(Object* entry, int flags);
 };
 
-void hkDynamicClassNameRegistry_registerList(hkDynamicClassNameRegistry* processor, Object** entries)
+void hkDynamicClassNameRegistry_registerList(hkDynamicClassNameRegistry* processor, Object** classes)
 {
-    Object** current = entries;
+    Object** current = classes;
     Object* entry = *current;
     while (entry != 0) {
         processor->registerClass(entry, 0);
@@ -1731,9 +1731,9 @@ public:
     virtual void setName(char const *);
 };
 
-void hkDynamicClassNameRegistry::setName(char const * value)
+void hkDynamicClassNameRegistry::setName(char const * name)
 {
-    *reinterpret_cast<char const **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = value;
+    *reinterpret_cast<char const **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = name;
 }
 }   // namespace ns_hkDynamicClassNameRegistry_setName
 

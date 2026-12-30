@@ -70,12 +70,12 @@ void* hkDataWorldDict_ObjectTracker_ctor(void*, void*);
 void hkTypeManager_ctor(void*, void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, hkMemoryAllocator* apArg2)
+void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, hkMemoryAllocator* mall)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkDataWorldDict_vftable;
-    hkTypeManager_ctor(&apArg1->m20, apArg2);
-    apArg1->m_allocator = apArg2;
+    hkTypeManager_ctor(&apArg1->m20, mall);
+    apArg1->m_allocator = mall;
     Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0xb8);
     if (result3 != 0)
@@ -672,16 +672,16 @@ void hkDataWorldDict_ObjectTracker_untrackClass(void*, void*);
 void hkTypeManager_removeClass(void*, void*);
 void* hkTypeManager_getClass(void*, void*);
 
-void hkDataWorldDict_removeClass(hkDataWorldDict* apArg1, hkDataClass& apArg2)
+void hkDataWorldDict_removeClass(hkDataWorldDict* apArg1, hkDataClass& klass)
 {
-    void* result = apArg2.m_impl->getName(&apArg2);
+    void* result = klass.m_impl->getName(&klass);
     void* result2 = hkTypeManager_getClass(&apArg1->m20, result);
     if (result2 != 0)
     {
         hkTypeManager_removeClass(&apArg1->m20, result2);
     }
-    hkDataClassImpl* value4 = apArg2.m_impl;
-    apArg2.m_impl = 0;
+    hkDataClassImpl* value4 = klass.m_impl;
+    klass.m_impl = 0;
     hkDataWorldDict_ObjectTracker_untrackClass(apArg1->m_tracker, value4);
     if (--value4->m_count == 0)
     {
@@ -708,10 +708,10 @@ struct Object2
 };
 
 
-void* hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& apArg2, int apArg3)
+void* hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& klass, int newVersion)
 {
-    void* value = apArg2.m_impl;
-    apArg2.m_impl->m20 = apArg3;
+    void* value = klass.m_impl;
+    klass.m_impl->m20 = newVersion;
     return value;
 }
 }   // namespace ns_hkDataWorldDict_setClassVersion
@@ -755,16 +755,16 @@ struct Object5
 
 void hkDataWorldDict_ObjectTracker_retrackDerivedClass(void*, void*, void*);
 
-void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& apArg2, Object3* apArg3)
+void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& klass, Object3* parent)
 {
-    void* result = apArg2.m_impl->vf4(&apArg2, apArg3);
-    void* value4 = apArg3->m0;
-    Object2* value5 = apArg2.m_impl;
-    if (apArg3->m0 != 0)
+    void* result = klass.m_impl->vf4(&klass, parent);
+    void* value4 = parent->m0;
+    Object2* value5 = klass.m_impl;
+    if (parent->m0 != 0)
     {
-        void* value2 = apArg3->m0;
-        void* value3 = apArg2.m_impl;
-        ++apArg3->m0->m_count;
+        void* value2 = parent->m0;
+        void* value3 = klass.m_impl;
+        ++parent->m0->m_count;
         value4 = value2;
         value5 = (Object2*)value3;
     }
@@ -777,7 +777,7 @@ void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& apArg2
         }
     }
     value5->m28 = (Object5*)value4;
-    hkDataWorldDict_ObjectTracker_retrackDerivedClass(apArg1->m_tracker, result, apArg2.m_impl);
+    hkDataWorldDict_ObjectTracker_retrackDerivedClass(apArg1->m_tracker, result, klass.m_impl);
 }
 }   // namespace ns_hkDataWorldDict_setClassParent
 
@@ -839,9 +839,9 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(uint6
 void hkDataClassDict_removeMember(hkDataClassDict* object, LocalValue* local, Result* result);
 void hkDataClassDict_addMember(hkDataClassDict* object, Result* result, void* arg4, void* arg5);
 
-void hkDataWorldDict_addClassMember(hkDataWorldDict* outer, hkDataClassDict** objectHolder, void* name, void* type, void* valuePtr)
+void hkDataWorldDict_addClassMember(hkDataWorldDict* outer, hkDataClassDict** klass, void* name, void* type, void* valuePtr)
 {
-    hkDataClassDict* object = *objectHolder;
+    hkDataClassDict* object = *klass;
     ObjectTracker* container = outer->m_tracker;
     Result* result;
 
@@ -905,26 +905,26 @@ void* hkString_strDup(void*);
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int, void*);
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void* hkDataWorldDict_setClassMemberDefault(hkDataWorldDict* apArg1, hkDataClass& apArg2, void* apArg3, void* apArg4)
+void* hkDataWorldDict_setClassMemberDefault(hkDataWorldDict* apArg1, hkDataClass& klass, void* name, void* valuePtr)
 {
     ObjectTracker* tracker = apArg1->m_tracker;
-    void* arg2Value = (&apArg2.m_impl)[0];
+    void* arg2Value = (&klass.m_impl)[0];
     void* result2;
     void* value7;
     void* result;
     Object4* value11;
     void* value19;
     void* value10;
-    if (apArg3)
+    if (name)
     {
-        result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&tracker->m78, apArg3, 0, apArg4);
+        result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&tracker->m78, name, 0, valuePtr);
         if (result != 0)
         {
             value10 = result;
             value11 = (Object4*)arg2Value;
             goto L_61;
         }
-        result2 = hkString_strDup(apArg3);
+        result2 = hkString_strDup(name);
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&tracker->m78, result2, result2);
         value7 = result2;
     }
@@ -944,7 +944,7 @@ void* hkDataWorldDict_setClassMemberDefault(hkDataWorldDict* apArg1, hkDataClass
     value18 = -1;
     L_93: ;
     value19 = (&value11->m40)[0];
-    (*(void**)((uint8_t*)value11->m40 + ((__int64)value18 << 5) + 0x18)) = apArg4;
+    (*(void**)((uint8_t*)value11->m40 + ((__int64)value18 << 5) + 0x18)) = valuePtr;
     return value19;
 }
 }   // namespace ns_hkDataWorldDict_setClassMemberDefault
@@ -981,9 +981,9 @@ struct hkDataObject
 
 void hkDataWorldDict_ObjectTracker_retractCastedObject(void*, void*, void*);
 
-void hkDataWorldDict_castObject(hkDataWorldDict* apArg1, hkDataObject& apArg2, const hkDataClass& apArg3)
+void hkDataWorldDict_castObject(hkDataWorldDict* apArg1, hkDataObject& obj, const hkDataClass& castClass)
 {
-    hkDataWorldDict_ObjectTracker_retractCastedObject(apArg1->m_tracker, apArg2.m_impl, apArg3.m_impl);
+    hkDataWorldDict_ObjectTracker_retractCastedObject(apArg1->m_tracker, obj.m_impl, castClass.m_impl);
 }
 }   // namespace ns_hkDataWorldDict_castObject
 
@@ -999,11 +999,11 @@ struct OutArray {
 // src: PC_PDB_2019 0x1417cbaf0 (hkDataWorldDict::findObjectsByExactClass; name unverified)
 extern "C" void hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(void* tracker, const char* className, int a, int b, OutArray* out);
 
-void hkDataWorldDict_findObjectsByBaseClass(const hkDataWorldDict* self, const char* className, OutArray* out)
+void hkDataWorldDict_findObjectsByBaseClass(const hkDataWorldDict* self, const char* className, OutArray* objectsOut)
 {
     void* tracker = *(void* *)&((fields::hkDataWorldDict *)self)->m_tracker;
-    out->size = 0;
-    hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(tracker, className, 1, 1, out);
+    objectsOut->size = 0;
+    hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(tracker, className, 1, 1, objectsOut);
 }
 }   // namespace ns_hkDataWorldDict_findObjectsByBaseClass
 
@@ -1206,33 +1206,33 @@ hkDataArrayImpl* ArrayOfTuplesImplementation_ctor(void* memory, hkDataWorldDict*
 hkDataArrayImpl* StructArrayImplementation_ctor(void* memory, hkDataWorldDict* world, const Type* type, hkDataClassImpl* klass,
                                int32_t size);
 
-hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* type, int32_t size)
+hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* t, int32_t size)
 {
-    switch (type->subType)
+    switch (t->subType)
     {
     case kSubType_Array:
     {
         void* memory = AllocateBlock(sizeof(ArrayArrayImplementation));
-        ArrayArrayImplementation* arrays = memory ? new (memory) ArrayArrayImplementation(world, type) : 0;
+        ArrayArrayImplementation* arrays = memory ? new (memory) ArrayArrayImplementation(world, t) : 0;
         arrays->SetSize(size);
         for (int32_t i = 0; i < size; ++i)
         {
-            hkDataArrayImpl* element = hkDataArrayDict_create(world, type->parent, 0);
+            hkDataArrayImpl* element = hkDataArrayDict_create(world, t->parent, 0);
             arrays->SetArray(i, element);
         }
         return arrays;
     }
     case kSubType_Tuple:
     {
-        const Type* elementType = type->parent;
+        const Type* elementType = t->parent;
         if (elementType->subType == kSubType_Real)
         {
             void* memory = AllocateBlock(sizeof(VecArrayImplementation));
-            return memory ? new (memory) VecArrayImplementation(world, type) : 0;
+            return memory ? new (memory) VecArrayImplementation(world, t) : 0;
         }
         hkDataArrayImpl* elements = hkDataArrayDict_create(world, elementType, 0);
         void* memory = AllocateBlock(0x30);
-        return memory ? ArrayOfTuplesImplementation_ctor(memory, world, elements, hkTypeManager_Type_getTupleSize(type)) : 0;
+        return memory ? ArrayOfTuplesImplementation_ctor(memory, world, elements, hkTypeManager_Type_getTupleSize(t)) : 0;
     }
     case kSubType_Int:
     {
@@ -1242,33 +1242,33 @@ hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* type
     case kSubType_Cstring:
     {
         void* memory = AllocateBlock(sizeof(CstringArrayImplementation));
-        return memory ? new (memory) CstringArrayImplementation(world, type) : 0;
+        return memory ? new (memory) CstringArrayImplementation(world, t) : 0;
     }
     case kSubType_Real:
     {
         void* memory = AllocateBlock(sizeof(RealArrayImplementation));
-        return memory ? new (memory) RealArrayImplementation(world, type) : 0;
+        return memory ? new (memory) RealArrayImplementation(world, t) : 0;
     }
     case kSubType_Byte:
     {
         void* memory = AllocateBlock(sizeof(ByteArrayImplementation));
-        return memory ? new (memory) ByteArrayImplementation(world, type) : 0;
+        return memory ? new (memory) ByteArrayImplementation(world, t) : 0;
     }
     case kSubType_Pointer:
     {
-        const Type* targetType = type->parent;
+        const Type* targetType = t->parent;
         if (hkTypeManager_Type_getTypeName(targetType) && !world->FindClass(hkTypeManager_Type_getTypeName(targetType)))
             return 0;
         void* memory = AllocateBlock(sizeof(PointerArrayImplementation));
-        return memory ? new (memory) PointerArrayImplementation(world, type) : 0;
+        return memory ? new (memory) PointerArrayImplementation(world, t) : 0;
     }
     case kSubType_Class:
     {
-        hkDataClassImpl* klass = world->FindClass(hkTypeManager_Type_getTypeName(type));
+        hkDataClassImpl* klass = world->FindClass(hkTypeManager_Type_getTypeName(t));
         if (!klass)
             return 0;
         void* memory = AllocateBlock(0x40);
-        return memory ? StructArrayImplementation_ctor(memory, world, type, klass, size) : 0;
+        return memory ? StructArrayImplementation_ctor(memory, world, t, klass, size) : 0;
     }
     }
     return 0;
@@ -1295,11 +1295,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkDataClass_MemberInfo(hkMemoryAllocator* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_hkDataClass_MemberInfo(hkMemoryAllocator* object, uint32_t& reqNumInOut)
 {
-    int scaled = value << 5;
+    int scaled = reqNumInOut << 5;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 32;
+    reqNumInOut = scaled / 32;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkDataClass_MemberInfo
@@ -1645,15 +1645,15 @@ struct ScratchArray {
     int count;
 };
 
-ScratchArray* hkLocalArray_hkDataObjectDict_ctor(ScratchArray* t, int n) {
+ScratchArray* hkLocalArray_hkDataObjectDict_ctor(ScratchArray* t, int capacity) {
     t->capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    t->count = n;
+    t->count = capacity;
     t->data = 0;
     t->size = 0;
     void* mem = 0;
-    if (n != 0) {
+    if (capacity != 0) {
         ScratchHeap* heap = (ScratchHeap*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int bytes = (n * 8 + 0x7f) & ~0x7f;
+        int bytes = (capacity * 8 + 0x7f) & ~0x7f;
         char* newCursor = heap->cursor + bytes;
         if (bytes <= heap->limit && newCursor <= heap->end) {
             mem = heap->cursor;
@@ -1664,7 +1664,7 @@ ScratchArray* hkLocalArray_hkDataObjectDict_ctor(ScratchArray* t, int n) {
     }
     t->data = mem;
     t->data2 = mem;
-    t->capacityAndFlags = n | DONT_DEALLOCATE_FLAG;
+    t->capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
     return t;
 }
 }   // namespace ns_hkLocalArray_hkDataObjectDict_ctor
@@ -1791,16 +1791,16 @@ struct ByteArrayImplementation
 
 extern unsigned char ByteArrayImplementation_vftable[];
 
-ByteArrayImplementation* ByteArrayImplementation_ctor(ByteArrayImplementation* apThis, hkDataWorldDict* apArg1, void* apArg2)
+ByteArrayImplementation* ByteArrayImplementation_ctor(ByteArrayImplementation* apThis, hkDataWorldDict* world, void* type)
 {
     apThis->m_memSizeAndExternalCount = 0xffff0000;
     apThis->m_count = 0;
     apThis->m_data_m_data = 0;
     apThis->m_data_m_size = 0;
     (&apThis->m_data_m_capacityAndFlags)[0] = 0x80000000;
-    apThis->m_world = apArg1;
+    apThis->m_world = world;
     apThis->m0 = ByteArrayImplementation_vftable;
-    apThis->m_type = apArg2;
+    apThis->m_type = type;
     return apThis;
 }
 }   // namespace ns_ByteArrayImplementation_ctor
@@ -1991,15 +1991,15 @@ struct hkDataWorldDict
 
 extern unsigned char hkDataClassDict_vftable[];
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void*, void*, void*, int) throw();
-void* hkDataClassDict_ctor(hkDataClassDict* apArg1, hkDataWorldDict* apArg2, void* apArg3, int apArg4)
+void* hkDataClassDict_ctor(hkDataClassDict* apArg1, hkDataWorldDict* root, void* name, int version)
 {
     apArg1->m_memSizeAndExternalCount = 0xffff0000;
     apArg1->m_count = 0;
     apArg1->m0 = hkDataClassDict_vftable;
-    apArg1->m_world = apArg2;
-    auto t1 = apArg2->m10;
-    hkDataWorldDict_ObjectTracker_internClassNameHandle(((t1)), &apArg1->m18, apArg3, apArg4);
-    apArg1->m_version = apArg4;
+    apArg1->m_world = root;
+    auto t1 = root->m10;
+    hkDataWorldDict_ObjectTracker_internClassNameHandle(((t1)), &apArg1->m18, name, version);
+    apArg1->m_version = version;
     apArg1->m_parent = 0;
     apArg1->m_enums_m_data = 0;
     apArg1->m_enums_m_size = 0;
@@ -5401,10 +5401,10 @@ struct Array {
     void hkArrayBase_hkDataClassDict_Enum_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataClassDict_Enum_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataClassDict_Enum_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5455,10 +5455,10 @@ struct Array {
     void hkArrayBase_hkDataClassDict_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataClassDict_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataClassDict_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5481,10 +5481,10 @@ struct Array {
     void hkArrayBase_hkDataObjectDict_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataObjectDict_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataObjectDict_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5507,10 +5507,10 @@ struct Array {
     void hkArrayBase_hkDataObjectImpl_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataObjectImpl_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataObjectImpl_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5533,10 +5533,10 @@ struct Array {
     void hkArrayBase_hkDataClassDict_Enum_Item_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataClassDict_Enum_Item_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataClassDict_Enum_Item_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Item));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Item));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5575,10 +5575,10 @@ struct Array {
     void hkArrayBase_StructArrayImplementation_MemberData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_StructArrayImplementation_MemberData_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_StructArrayImplementation_MemberData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5601,10 +5601,10 @@ struct Array {
     void hkArrayBase_hkDataObjectDict_MemberData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataObjectDict_MemberData_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataObjectDict_MemberData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5627,10 +5627,10 @@ struct Array {
     void hkArrayBase_hkDataClassDict_MemberInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataClassDict_MemberInfo_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataClassDict_MemberInfo_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberInfo));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5653,10 +5653,10 @@ struct Array {
     void hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5679,10 +5679,10 @@ struct Array {
     void hkArrayBase_clearAndDeallocate_hkDataObjectDict(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_clearAndDeallocate_hkDataObjectDict(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_clearAndDeallocate_hkDataObjectDict(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5704,10 +5704,10 @@ struct Array {
     void hkArrayBase_hkDataClass_MemberInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkDataClass_MemberInfo_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkDataClass_MemberInfo_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkDataClass_MemberInfo));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkDataClass_MemberInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5730,10 +5730,10 @@ struct Array {
     void hkArrayBase_int64_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_int64_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_int64_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5757,14 +5757,14 @@ struct PodArray {
 };
 
 // Makes room for count more elements (at least doubling) and returns the first new one.
-void** PodArray::hkArrayBase_hkDataArrayImpl_expandBy(void* heap, int32_t count) {
+void** PodArray::hkArrayBase_hkDataArrayImpl_expandBy(void* alloc, int32_t count) {
     int32_t oldSize = size;
     int32_t capacity = capacityAndFlags & 0x3FFFFFFF;
     int32_t needed = oldSize + count;
     if (capacity < needed) {
         int32_t doubled = capacity * 2;
         ArrayAllocator allocator;
-        allocator.hkArrayUtil_reserve(heap, this, needed < doubled ? doubled : needed, 8);
+        allocator.hkArrayUtil_reserve(alloc, this, needed < doubled ? doubled : needed, 8);
     }
     size += count;
     return data + oldSize;
@@ -5788,10 +5788,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* source, Array* array, int entrySize);
 
-MemberData* hkArrayBase_StructArrayImplementation_MemberData_expandOne(Array* array, void* source)
+MemberData* hkArrayBase_StructArrayImplementation_MemberData_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(source, array, sizeof(MemberData));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(MemberData));
     MemberData* entry = array->entries + array->count;
     if (entry != nullptr)
         entry->unknown000 = 0;
@@ -5821,10 +5821,10 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(ArrayAllocator* allocator, EntryArray* array, int32_t entrySize);
 
-MemberData* EntryArray::hkArrayBase_hkDataObjectDict_MemberData_expandOne(ArrayAllocator* allocator)
+MemberData* EntryArray::hkArrayBase_hkDataObjectDict_MemberData_expandOne(ArrayAllocator* alloc)
 {
     if (count == (capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, this, sizeof(MemberData));
+        hkArrayUtil_reserveMore(alloc, this, sizeof(MemberData));
 
     new (&entries[count]) MemberData;
     return &entries[count++];
@@ -5847,10 +5847,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* source, Array* array, int entrySize);
 
-Entry* hkArrayBase_expandOne_hkDataClassDict_hkPointerMap(Array* array, void* source)
+Entry* hkArrayBase_expandOne_hkDataClassDict_hkPointerMap(Array* array, void* alloc)
 {
     if (array->count == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(source, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
     return array->entries + array->count++;
 }
 }   // namespace ns_hkArrayBase_expandOne_hkDataClassDict_hkPointerMap
@@ -5870,10 +5870,10 @@ struct Array
 };
 
 // src: New Vegas Havok array expansion reference.
-Element& Array::hkArrayBase_expandOne_hkDataObjectDict(Allocator& allocator)
+Element& Array::hkArrayBase_expandOne_hkDataObjectDict(Allocator& alloc)
 {
     if (count == (capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, this, sizeof(Element));
+        hkArrayUtil_reserveMore(alloc, this, sizeof(Element));
     return data[count++];
 }
 }   // namespace ns_hkArrayBase_expandOne_hkDataObjectDict
@@ -5914,12 +5914,12 @@ public:
     int count;                      // 0x18
 };
 
-int StructArrayImplementation::StructArrayImplementation_findOrAdd(void* const* item)
+int StructArrayImplementation::StructArrayImplementation_findOrAdd(void* const* handle)
 {
-    int index = Find(item);
+    int index = Find(handle);
     if (index != -1)
         return index;
-    return StructArrayImplementation_addMember_hkDataClassDict(item, GetNext());
+    return StructArrayImplementation_addMember_hkDataClassDict(handle, GetNext());
 }
 }   // namespace ns_StructArrayImplementation_findOrAdd
 
@@ -6025,9 +6025,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkDataClassDict_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkDataClassDict_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkDataClassDict_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkDataClassDict_pushBack
@@ -6045,9 +6045,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkDataObjectDict_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkDataObjectDict_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkDataObjectDict_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkDataObjectDict_pushBack
@@ -6065,9 +6065,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkDataObjectImpl_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkDataObjectImpl_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkDataObjectImpl_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkDataObjectImpl_pushBack
@@ -6091,16 +6091,16 @@ struct ItemArray {
 
 void hkArrayUtil_reserveMore(void* context, ItemArray* array, uint32_t elementSize);
 
-void ItemArray::hkArrayBase_hkDataClassDict_MemberInfo_pushBack(void* context, const MemberInfo* item)
+void ItemArray::hkArrayBase_hkDataClassDict_MemberInfo_pushBack(void* alloc, const MemberInfo* t)
 {
     if (size == (int32_t)(capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(context, this, 0x20);
+        hkArrayUtil_reserveMore(alloc, this, 0x20);
     MemberInfo* slot = data + size;
     if (slot) {
-        slot->a = item->a;
-        slot->b = item->b;
-        slot->c = item->c;
-        slot->d = item->d;
+        slot->a = t->a;
+        slot->b = t->b;
+        slot->c = t->c;
+        slot->d = t->d;
     }
     ++size;
 }
@@ -6322,13 +6322,13 @@ public:
 
 // Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArrayBase<float>::_reserve(hkMemoryAllocator& allocator, int n)
+hkResult hkArrayBase<float>::_reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = getCapacity();
     if (capacity < n) {
         int doubled = capacity * 2;
         int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::hkArrayUtil_reserve(allocator, this, newCapacity, sizeof(float));
+        return hkArrayUtil::hkArrayUtil_reserve(alloc, this, newCapacity, sizeof(float));
     }
     return HK_SUCCESS;
 }
@@ -6344,11 +6344,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_char_reserve_hkDataObjectDict(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_char_reserve_hkDataObjectDict(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 8);
         return res;
     }
     *res = 0;
@@ -6366,11 +6366,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkDataArrayImpl_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkDataArrayImpl_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 8);
         return res;
     }
     *res = 0;
@@ -6400,14 +6400,14 @@ struct PointerArray
 void hkArrayUtil_reserve(ArrayResult* result, ArrayAllocator* allocator, PointerArray* array,
                    int32_t capacity, int32_t elementSize);
 
-ArrayResult* PointerArray::hkArrayBase_hkDataClassImpl_reserve(ArrayResult* result, ArrayAllocator* allocator, int32_t requestedCapacity)
+ArrayResult* PointerArray::hkArrayBase_hkDataClassImpl_reserve(ArrayResult* result, ArrayAllocator* alloc, int32_t n)
 {
     const int32_t capacity = capacityAndFlags & 0x3fffffff;
-    if (capacity < requestedCapacity)
+    if (capacity < n)
     {
         const int32_t doubledCapacity = capacity * 2;
-        hkArrayUtil_reserve(result, allocator, this,
-            requestedCapacity < doubledCapacity ? doubledCapacity : requestedCapacity, sizeof(void*));
+        hkArrayUtil_reserve(result, alloc, this,
+            n < doubledCapacity ? doubledCapacity : n, sizeof(void*));
     }
     else
     {
@@ -6427,11 +6427,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkDataObjectImpl_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkDataObjectImpl_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 8);
         return res;
     }
     *res = 0;
@@ -6449,11 +6449,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkDataClass_Cinfo_Member_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkDataClass_Cinfo_Member_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x18);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x18);
         return res;
     }
     *res = 0;
@@ -6489,14 +6489,14 @@ struct DynamicArray
 };
 
 // Makes room for at least capacity elements, at least doubling when it has to grow.
-OperationResult DynamicArray::hkArrayBase_int64_reserve(MemoryAllocator* allocator, int capacity)
+OperationResult DynamicArray::hkArrayBase_int64_reserve(MemoryAllocator* alloc, int n)
 {
     int current = capacityAndFlags & 0x3fffffff;
-    if (current < capacity)
+    if (current < n)
     {
         int doubled = current * 2;
-        int newCapacity = capacity < doubled ? doubled : capacity;
-        return hkArrayUtil_reserve(allocator, this, newCapacity, 8);
+        int newCapacity = n < doubled ? doubled : n;
+        return hkArrayUtil_reserve(alloc, this, newCapacity, 8);
     }
     return OperationResult(0);
 }
@@ -6524,19 +6524,19 @@ struct IntList
 
 void hkArrayUtil_reserve(uint32_t* result, void* context, IntList* list, int32_t capacity, int32_t itemSize);
 
-void IntList::hkArrayBase_int_setSize(void* context, int32_t newSize, const int32_t* value)
+void IntList::hkArrayBase_int_setSize(void* alloc, int32_t newSize, const int32_t* fill)
 {
     int32_t capacity = capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
     {
         uint32_t result;
         int32_t doubled = capacity + capacity;
-        hkArrayUtil_reserve(&result, context, this, newSize < doubled ? doubled : newSize, 4);
+        hkArrayUtil_reserve(&result, alloc, this, newSize < doubled ? doubled : newSize, 4);
     }
     int32_t count = newSize - size;
     int32_t* slot = data + size;
     for (int32_t i = 0; i < count; ++i)
-        slot[i] = *value;
+        slot[i] = *fill;
     size = newSize;
 }
 }   // namespace ns_hkArrayBase_int_setSize_hkDataObjectDict
@@ -6557,7 +6557,7 @@ extern "C" void hkArrayUtil_reserve(uint32_t* context, void* owner, CountedStore
 
 // Sets the store's count, growing the backing block when needed.
 // src: reasoned name
-void hkArrayBase_float_setSize_hkDataObjectDict(CountedStore* self, void* owner, int count)
+void hkArrayBase_float_setSize_hkDataObjectDict(CountedStore* self, void* alloc, int count)
 {
     int capacity = static_cast<int>(self->packed & 0x3FFFFFFF);
     if (capacity < count)
@@ -6565,7 +6565,7 @@ void hkArrayBase_float_setSize_hkDataObjectDict(CountedStore* self, void* owner,
         int doubled = capacity + capacity;
         uint32_t context;
         int target = count < doubled ? doubled : count;
-        hkArrayUtil_reserve(&context, owner, self, static_cast<uint32_t>(target), 4);
+        hkArrayUtil_reserve(&context, alloc, self, static_cast<uint32_t>(target), 4);
     }
 
     self->count = static_cast<uint32_t>(count);
@@ -6594,21 +6594,21 @@ struct hkRealArray {
 
 // Sets the number of elements, growing the storage when needed (to at least double the capacity) and giving every
 // new element the fill value.
-void hkRealArray::hkArrayBase_float_setSize_hkDataObjectDict_2(hkMemoryAllocator& allocator, int newSize, const float& fill)
+void hkRealArray::hkArrayBase_float_setSize_hkDataObjectDict_2(hkMemoryAllocator& alloc, int n, const float& fill)
 {
     int capacity = getCapacity();
-    if (capacity < newSize) {
+    if (capacity < n) {
         int doubled = 2 * capacity;
-        int newCapacity = (newSize < doubled) ? doubled : newSize;
-        hkArrayUtil_reserve(allocator, this, newCapacity, sizeof(float));
+        int newCapacity = (n < doubled) ? doubled : n;
+        hkArrayUtil_reserve(alloc, this, newCapacity, sizeof(float));
     }
 
     float* added = m_data + m_size;
-    int count = newSize - m_size;
+    int count = n - m_size;
     for (int i = 0; i < count; ++i) {
         added[i] = fill;
     }
-    m_size = newSize;
+    m_size = n;
 }
 }   // namespace ns_hkArrayBase_float_setSize_hkDataObjectDict_2
 
@@ -6689,7 +6689,7 @@ hkResult* hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, Ha
                       int capacity, int elementSize);
 
 // src: reasoned name from growing the Havok array and setting its logical size.
-void ResizeHavokPointerArray(HavokPointerArray* array, hkMemoryAllocator* allocator, int size)
+void ResizeHavokPointerArray(HavokPointerArray* array, hkMemoryAllocator* alloc, int size)
 {
     const int capacityMask = 0x3fffffff;
     const int capacity = array->capacityAndFlags & capacityMask;
@@ -6697,7 +6697,7 @@ void ResizeHavokPointerArray(HavokPointerArray* array, hkMemoryAllocator* alloca
         const int doubledCapacity = capacity * 2;
         const int newCapacity = size < doubledCapacity ? doubledCapacity : size;
         hkResult result;
-        hkArrayUtil_reserve(&result, allocator, array, newCapacity, sizeof(*array->data));
+        hkArrayUtil_reserve(&result, alloc, array, newCapacity, sizeof(*array->data));
     }
     array->size = size;
 }
@@ -7153,11 +7153,11 @@ public:
     uint32_t stride;                    // 0x20
 };
 
-ArrayOfTuplesImplementation::View* ArrayOfTuplesImplementation::asArray(int n)
+ArrayOfTuplesImplementation::View* ArrayOfTuplesImplementation::asArray(int idx)
 {
     void* memory = hkDataRefCounted::operator new(sizeof(View));
     if (memory)
-        return new (memory) View(this, stride * n);
+        return new (memory) View(this, stride * idx);
     return (View*)memory;
 }
 }   // namespace ns_ArrayOfTuplesImplementation_asArray
@@ -7217,7 +7217,7 @@ struct Alloc {
     uint32_t unk20;
 };
 
-extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* self, int count)
+extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* self, int index)
 {
     void* owner = self->m_type;
     int stride = hkTypeManager_Type_getTupleSize(owner);
@@ -7228,7 +7228,7 @@ extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* se
     Alloc* mem = static_cast<Alloc*>(
         reinterpret_cast<void*(*)(void*, uint32_t)>(vtbl[1])(obj, 0x28));
     if (mem != nullptr) {
-        int total = stride * count;
+        int total = stride * index;
         void* end = reinterpret_cast<uint8_t*>(self->m_data_m_data) + static_cast<int64_t>(total) * 4;
         void* src = self->m_world;
         mem->unk08 = 0xffff0000U;
@@ -7297,11 +7297,11 @@ struct hkDataObjectDict {
 
 void hkDataObjectDict_readAccess(hkDataObjectDict* self, SearchResult* result, void* arg, uint32_t count);
 
-void* hkDataObjectDict_asArray(hkDataObjectDict* self, void* arg)
+void* hkDataObjectDict_asArray(hkDataObjectDict* self, void* handle)
 {
-    SearchResult result;
-    hkDataObjectDict_readAccess(self, &result, arg, 8);
-    return self->m_memberData_m_data[result.index].unk08;
+    SearchResult mem;
+    hkDataObjectDict_readAccess(self, &mem, handle, 8);
+    return self->m_memberData_m_data[mem.index].unk08;
 }
 }   // namespace ns_hkDataObjectDict_asArray
 
@@ -7364,8 +7364,8 @@ struct Object {
 };
 
 // Reads the value from the source registered for id.
-Value Object::StructArrayImplementation_Object_asHalf(void* id) {
-    int32_t index = list->StructArrayImplementation_findOrAdd(id);
+Value Object::StructArrayImplementation_Object_asHalf(void* handle) {
+    int32_t index = list->StructArrayImplementation_findOrAdd(handle);
     return list->m_memberData_m_data[index].source->GetValue(key);
 }
 }   // namespace ns_StructArrayImplementation_Object_asHalf
@@ -7384,9 +7384,9 @@ struct Table {
 };
 
 // src: reasoned; writes entry i's id to *result and returns result. Name unknown.
-unsigned short* VariableIntArrayImplementation_asHalf(const Table* table, unsigned short* result, int i)
+unsigned short* VariableIntArrayImplementation_asHalf(const Table* table, unsigned short* result, int index)
 {
-    *result = table->entries[i].id;
+    *result = table->entries[index].id;
     return result;
 }
 }   // namespace ns_VariableIntArrayImplementation_asHalf
@@ -7670,9 +7670,9 @@ private:
 // src: PC_PDB_2019 0x1417d1fb0
 hkInt64 hkDataObjectDict::asInt(const _hkDataObject_MemberHandle* handle)
 {
-    const MemberAccess access = _readAccess(handle, hkTypeManager::SUB_TYPE_VOID);
-    const hkInt64& integer = m_members[access.m_index].m_int;
-    switch (access.m_member->m_type->m_subType) {
+    const MemberAccess mem = _readAccess(handle, hkTypeManager::SUB_TYPE_VOID);
+    const hkInt64& integer = m_members[mem.m_index].m_int;
+    switch (mem.m_member->m_type->m_subType) {
     case hkTypeManager::SUB_TYPE_BYTE:
     case hkTypeManager::SUB_TYPE_INT:
         return integer;
@@ -7866,11 +7866,11 @@ struct hkDataObjectDict {
 
 void hkDataObjectDict_readAccess(hkDataObjectDict* owner, LookupResult* result, void* key, int count);
 
-void* hkDataObjectDict_asObject(hkDataObjectDict* owner, void* key)
+void* hkDataObjectDict_asObject(hkDataObjectDict* owner, void* handle)
 {
-    LookupResult result;
-    hkDataObjectDict_readAccess(owner, &result, key, 6);
-    int64_t index = result.index;
+    LookupResult mem;
+    hkDataObjectDict_readAccess(owner, &mem, handle, 6);
+    int64_t index = mem.index;
     return owner->m_memberData_m_data[index * 2 + 1];
 }
 }   // namespace ns_hkDataObjectDict_asObject
@@ -7916,9 +7916,9 @@ struct Object
 
 int32_t StructArrayImplementation_findOrAdd(StructArrayImplementation* array, const PropertyName& name);
 
-void StructArrayImplementation_Object_asReal(Object* object, const PropertyName& name)
+void StructArrayImplementation_Object_asReal(Object* object, const PropertyName& handle)
 {
-    const int32_t property = StructArrayImplementation_findOrAdd(object->m_impl, name);
+    const int32_t property = StructArrayImplementation_findOrAdd(object->m_impl, handle);
     return object->m_impl->m_memberData_m_data[property].m_values->AccessValue(object->m_index);
 }
 }   // namespace ns_StructArrayImplementation_Object_asReal
@@ -8036,11 +8036,11 @@ struct hkDataObjectDict {
 };
 void hkDataObjectDict_readAccess(Owner*,LookupResult*,void*,int);
 
-float hkDataObjectDict_asReal(hkDataObjectDict* self, void* arg)
+float hkDataObjectDict_asReal(hkDataObjectDict* self, void* handle)
 {
-    MatchResult result;
-    hkDataObjectDict_readAccess((Owner*)self, (LookupResult*)&result, arg, 3);
-    int64_t index = result.index;
+    MatchResult mem;
+    hkDataObjectDict_readAccess((Owner*)self, (LookupResult*)&mem, handle, 3);
+    int64_t index = mem.index;
     return self->m_memberData_m_data[index].value;
 }
 }   // namespace ns_hkDataObjectDict_asReal
@@ -8116,16 +8116,16 @@ struct Arg1
 	unsigned int u0;
 };
 
-Arg1* ByteArrayImplementation_asStridedBasicArray(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+Arg1* ByteArrayImplementation_asStridedBasicArray(Object* apThis, Arg1* apArg1, Arg2* arrOut)
 {
-	apArg2->u0 = 4;
+	arrOut->u0 = 4;
 	unsigned int u182 = apThis->u18;
 	apArg1->u0 = 0;
-	apArg2->u10 = u182;
+	arrOut->u10 = u182;
 	unsigned __int64 u102 = apThis->u10;
-	apArg2->u4 = 1;
-	apArg2->u8 = u102;
-	apArg2->u14 = 1;
+	arrOut->u4 = 1;
+	arrOut->u8 = u102;
+	arrOut->u14 = 1;
 	return apArg1;
 }
 }   // namespace ns_ByteArrayImplementation_asStridedBasicArray
@@ -8201,16 +8201,16 @@ struct Arg2
 	unsigned int u14;
 };
 
-Arg1* RealArrayImplementation_asStridedBasicArray(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+Arg1* RealArrayImplementation_asStridedBasicArray(Object* apThis, Arg1* apArg1, Arg2* arrOut)
 {
 	unsigned __int64 u102 = apThis->u10;
 	apArg1->u0 = 0;
-	apArg2->u8 = u102;
+	arrOut->u8 = u102;
 	unsigned int u182 = apThis->u18;
-	apArg2->u14 = 4;
-	apArg2->u10 = u182;
-	apArg2->u0 = 0xb;
-	apArg2->u4 = 1;
+	arrOut->u14 = 4;
+	arrOut->u10 = u182;
+	arrOut->u0 = 0xb;
+	arrOut->u4 = 1;
 	return apArg1;
 }
 }   // namespace ns_RealArrayImplementation_asStridedBasicArray
@@ -8242,16 +8242,16 @@ struct Arg2
 	unsigned int u14;
 };
 
-Arg1* RealArrayView_asStridedBasicArray(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+Arg1* RealArrayView_asStridedBasicArray(Object* apThis, Arg1* apArg1, Arg2* arrOut)
 {
 	unsigned __int64 u182 = apThis->u18;
 	apArg1->u0 = 0;
-	apArg2->u8 = u182;
+	arrOut->u8 = u182;
 	unsigned int u202 = apThis->u20;
-	apArg2->u14 = 4;
-	apArg2->u10 = u202;
-	apArg2->u4 = 1;
-	apArg2->u0 = 0xb;
+	arrOut->u14 = 4;
+	arrOut->u10 = u202;
+	arrOut->u4 = 1;
+	arrOut->u0 = 0xb;
 	return apArg1;
 }
 }   // namespace ns_RealArrayView_asStridedBasicArray
@@ -8301,20 +8301,20 @@ struct Result {
     uint32_t unk14;
 };
 
-Result* VariableIntArrayImplementation_asStridedBasicArray(Source* source, Result* out, Result* result)
+Result* VariableIntArrayImplementation_asStridedBasicArray(Source* source, Result* out, Result* arrOut)
 {
     if (source->unk18 == 0) {
-        result->unk00 = 7;
-        result->unk10 = source->unk28;
-        result->value = source->unk20;
-        result->unk14 = 4;
+        arrOut->unk00 = 7;
+        arrOut->unk10 = source->unk28;
+        arrOut->value = source->unk20;
+        arrOut->unk14 = 4;
     } else {
-        result->unk00 = 9;
-        result->unk10 = source->unk38;
-        result->value = source->unk30;
-        result->unk14 = 8;
+        arrOut->unk00 = 9;
+        arrOut->unk10 = source->unk38;
+        arrOut->value = source->unk30;
+        arrOut->unk14 = 8;
     }
-    result->unk04 = 1;
+    arrOut->unk04 = 1;
     out->unk00 = 0;
     return out;
 }
@@ -8342,14 +8342,14 @@ struct Info_VecArrayImplementation_asStridedBasicArray {
 
 int32_t hkTypeManager_Type_getTupleSize(void* group) throw();
 
-uint32_t* VecArrayImplementation_asStridedBasicArray(Source_VecArrayImplementation_asStridedBasicArray* self, uint32_t* result, Info_VecArrayImplementation_asStridedBasicArray* info)
+uint32_t* VecArrayImplementation_asStridedBasicArray(Source_VecArrayImplementation_asStridedBasicArray* self, uint32_t* result, Info_VecArrayImplementation_asStridedBasicArray* arrOut)
 {
-    info->data08 = self->data10;
+    arrOut->data08 = self->data10;
     int32_t total = self->total18;
-    info->perItem10 = total / hkTypeManager_Type_getTupleSize(self->group28);
-    info->bytes14 = hkTypeManager_Type_getTupleSize(self->group28) << 2;
-    info->kind00 = 0xb;
-    info->count04 = hkTypeManager_Type_getTupleSize(self->group28);
+    arrOut->perItem10 = total / hkTypeManager_Type_getTupleSize(self->group28);
+    arrOut->bytes14 = hkTypeManager_Type_getTupleSize(self->group28) << 2;
+    arrOut->kind00 = 0xb;
+    arrOut->count04 = hkTypeManager_Type_getTupleSize(self->group28);
     *result = 0;
     return result;
 }
@@ -8434,9 +8434,9 @@ struct Object
 
 int32_t StructArrayImplementation_findOrAdd(StructArrayImplementation* array, const PropertyName& name);
 
-void StructArrayImplementation_Object_asString(Object* object, const PropertyName& name)
+void StructArrayImplementation_Object_asString(Object* object, const PropertyName& handle)
 {
-    const int32_t property = StructArrayImplementation_findOrAdd(object->m_impl, name);
+    const int32_t property = StructArrayImplementation_findOrAdd(object->m_impl, handle);
     return object->m_impl->m_memberData_m_data[property].column->AccessValue(object->m_index);
 }
 }   // namespace ns_StructArrayImplementation_Object_asString
@@ -8521,11 +8521,11 @@ struct hkDataObjectDict {
 
 void hkDataObjectDict_readAccess(hkDataObjectDict* self, Result* result, void* arg, int count);
 
-uint64_t hkDataObjectDict_asString(hkDataObjectDict* self, void* arg)
+uint64_t hkDataObjectDict_asString(hkDataObjectDict* self, void* handle)
 {
-    Result result;
-    hkDataObjectDict_readAccess(self, &result, arg, 5);
-    int64_t index = result.index;
+    Result mem;
+    hkDataObjectDict_readAccess(self, &mem, handle, 5);
+    int64_t index = mem.index;
     uint64_t* entries = self->m_memberData_m_data;
     return entries[index * 2 + 1];
 }
@@ -8683,11 +8683,11 @@ struct hkDataObjectDict
 extern "C" void hkDataObjectDict_readAccess(hkDataObjectDict* self, MemberAccess* out, const void* handle, int32_t subType);
 extern "C" __declspec(noalias) const float* hkRealArrayImplementation_getReals(uintptr_t value, int32_t count);
 
-const float* hkDataObjectDict_asVec(hkDataObjectDict* self, const void* handle, int32_t count)
+const float* hkDataObjectDict_asVec(hkDataObjectDict* self, const void* handle, int32_t nreal)
 {
-    MemberAccess access;
-    hkDataObjectDict_readAccess(self, &access, handle, 9);
-    return hkRealArrayImplementation_getReals(self->m_memberData_m_data[access.index].value, count);
+    MemberAccess mem;
+    hkDataObjectDict_readAccess(self, &mem, handle, 9);
+    return hkRealArrayImplementation_getReals(self->m_memberData_m_data[mem.index].value, nreal);
 }
 }   // namespace ns_hkDataObjectDict_asVec
 
@@ -8704,13 +8704,13 @@ struct Object {
     uint32_t unk1c;
 };
 
-extern "C" void StructArrayImplementation_Object_assign_hkDataObject_Value(Object* self, void* unused, void* out)
+extern "C" void StructArrayImplementation_Object_assign_hkDataObject_Value(Object* self, void* handle, void* valueIn)
 {
     int32_t index = StructArrayImplementation_findOrAdd(self->m_impl);
     uint32_t count = self->m_index;
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->m_impl) + 0x10);
     void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(target) + (static_cast<int64_t>(index) * 2) * 8 + 8);
-    hkDataArrayImpl_set(entry, count, out);
+    hkDataArrayImpl_set(entry, count, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_hkDataObject_Value
 
@@ -8726,7 +8726,7 @@ struct Object {
     uint32_t unk1c;
 };
 
-extern "C" void StructArrayImplementation_Object_assign_signed(Object* self, int32_t unused, int8_t flag)
+extern "C" void StructArrayImplementation_Object_assign_signed(Object* self, int32_t handle, int8_t valueIn)
 {
     int32_t index = StructArrayImplementation_findOrAdd(self->m_impl);
     uint8_t* table = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self->m_impl) + 0x10);
@@ -8735,7 +8735,7 @@ extern "C" void StructArrayImplementation_Object_assign_signed(Object* self, int
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Func)(void*, int32_t, int32_t);
     Func func = reinterpret_cast<Func>(vtable[0x90 / 8]);
-    func(obj, self->m_index, flag);
+    func(obj, self->m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_signed
 
@@ -8814,10 +8814,10 @@ struct Object {
     virtual void StructArrayImplementation_Object_assign_float(uint64_t unused, float x);
 };
 
-void Object::StructArrayImplementation_Object_assign_float(uint64_t unused, float x)
+void Object::StructArrayImplementation_Object_assign_float(uint64_t handle, float valueIn)
 {
     int idx = StructArrayImplementation_findOrAdd(m_impl);
-    m_impl->items[idx].e->Apply(m_index, x);
+    m_impl->items[idx].e->Apply(m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_float
 
@@ -8919,10 +8919,10 @@ struct Object
 int StructArrayImplementation_findOrAdd(StructArrayImplementation* array, const char* name);
 
 // Sets the named member of this element.
-bool Object::StructArrayImplementation_Object_assign_char(const char* name, MemberValue* value)
+bool Object::StructArrayImplementation_Object_assign_char(const char* handle, MemberValue* valueIn)
 {
-    int column = StructArrayImplementation_findOrAdd(m_impl, name);
-    return m_impl->columns[column].column->SetElementValue(m_index, value);
+    int column = StructArrayImplementation_findOrAdd(m_impl, handle);
+    return m_impl->columns[column].column->SetElementValue(m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_char
 
@@ -9002,10 +9002,10 @@ public:
     void StructArrayImplementation_Object_assign_hkHalf(void* unused, hkHalf options);
 };
 
-void Object::StructArrayImplementation_Object_assign_hkHalf(void* unused, hkHalf options)
+void Object::StructArrayImplementation_Object_assign_hkHalf(void* handle, hkHalf valueIn)
 {
     int slot = StructArrayImplementation_findOrAdd(table);
-    table->m_memberData_m_data[slot].element->Apply(index, options);
+    table->m_memberData_m_data[slot].element->Apply(index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_hkHalf
 
@@ -9043,14 +9043,14 @@ struct Object
 
 int StructArrayImplementation_findOrAdd(void* table, void* key);
 
-void* StructArrayImplementation_Object_assign_int64(Object* self, void* key, void* arg)
+void* StructArrayImplementation_Object_assign_int64(Object* self, void* handle, void* valueIn)
 {
-    int index = StructArrayImplementation_findOrAdd(self->m_impl, key);
+    int index = StructArrayImplementation_findOrAdd(self->m_impl, handle);
 
     DispatchEntry* entries = (DispatchEntry*)self->m_impl->m_memberData_m_data;
     DispatchObject* object = (DispatchObject*)entries[index].object;
 
-    return object->vtbl->dispatch(object, self->m_index, arg);
+    return object->vtbl->dispatch(object, self->m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_int64
 
@@ -9289,10 +9289,10 @@ public:
     void assign(const _hkDataObject_MemberHandle* handle, float value);
 };
 
-void hkDataObjectDict_assign_float(hkDataObjectDict* object, const _hkDataObject_MemberHandle* handle, float value)
+void hkDataObjectDict_assign_float(hkDataObjectDict* object, const _hkDataObject_MemberHandle* handle, float r)
 {
-    hkDataObjectDict::MemberAccess access = object->_writeAccess(handle, hkTypeManager::TYPE_FLOAT);
-    object->m_memberData_m_data[access.index].value = value;
+    hkDataObjectDict::MemberAccess mem = object->_writeAccess(handle, hkTypeManager::TYPE_FLOAT);
+    object->m_memberData_m_data[mem.index].value = r;
 }
 }   // namespace ns_hkDataObjectDict_assign_float
 
@@ -9369,16 +9369,16 @@ struct hkDataObjectDict
 
 void hkDataObjectDict_writeAccess(hkDataObjectDict* self, MatchResult* result, void* value, int mode);
 
-void hkDataObjectDict_assign_hkDataObjectImpl(hkDataObjectDict* self, void* value, hkDataObjectImpl* counted)
+void hkDataObjectDict_assign_hkDataObjectImpl(hkDataObjectDict* self, void* handle, hkDataObjectImpl* value)
 {
-    if (counted != 0)
-        ++counted->m_count;
+    if (value != 0)
+        ++value->m_count;
 
-    MatchResult result;
-    hkDataObjectDict_writeAccess(self, &result, value, 6);
+    MatchResult mem;
+    hkDataObjectDict_writeAccess(self, &mem, handle, 6);
 
-    int index = result.index;
-    self->m_memberData_m_data[index * 2 + 1] = counted;
+    int index = mem.index;
+    self->m_memberData_m_data[index * 2 + 1] = value;
 }
 }   // namespace ns_hkDataObjectDict_assign_hkDataObjectImpl
 
@@ -9574,12 +9574,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1417d2cb0
-void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, hkHalf value)
+void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, hkHalf r)
 {
-    const MemberAccess access = _writeAccess(handle, hkTypeManager::SUB_TYPE_REAL);
+    const MemberAccess mem = _writeAccess(handle, hkTypeManager::SUB_TYPE_REAL);
     hkReal real;
-    value.store(&real);
-    m_members[access.m_index].m_real = real;
+    r.store(&real);
+    m_members[mem.m_index].m_real = real;
 }
 }   // namespace ns_hkDataObjectDict_assign_hkHalf
 
@@ -9621,22 +9621,22 @@ struct hkDataObjectDict
 };
 void hkDataObjectDict_writeAccess(Owner*,MatchResult*,void*,int);
 
-void hkDataObjectDict_assign_int64(hkDataObjectDict* owner, void* arg, int64_t value)
+void hkDataObjectDict_assign_int64(hkDataObjectDict* owner, void* handle, int64_t valueIn)
 {
-    LookupResult result;
-    hkDataObjectDict_writeAccess((Owner*)owner, (MatchResult*)&result, arg, 1);
+    LookupResult mem;
+    hkDataObjectDict_writeAccess((Owner*)owner, (MatchResult*)&mem, handle, 1);
 
-    int32_t type = result.node->typeInfo->type;
-    MemberData* entry = &owner->m_memberData_m_data[result.index];
+    int32_t type = mem.node->typeInfo->type;
+    MemberData* entry = &owner->m_memberData_m_data[mem.index];
 
     switch (type)
     {
     case 2:
     case 4:
-        entry->value = (uint64_t)value;
+        entry->value = (uint64_t)valueIn;
         break;
     case 3:
-        *(float*)&entry->value = (float)value;
+        *(float*)&entry->value = (float)valueIn;
         break;
     }
 }
@@ -11116,17 +11116,17 @@ void* hkString_strDup(void* key);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(Container*,void*,void*);
 void hkDataObjectDict_removeMember(hkDataObjectDict* self, void* entry, bool flag);
 
-void hkDataObjectDict_destroyMember(hkDataObjectDict* self, void* key)
+void hkDataObjectDict_destroyMember(hkDataObjectDict* self, void* name)
 {
     ObjectTracker* inner = self->m_class->m_world->m_tracker;
     void* entry;
 
-    if (key != 0)
+    if (name != 0)
     {
-        entry = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((Container*)&inner->unk78, key, (void*)0);
+        entry = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((Container*)&inner->unk78, name, (void*)0);
         if (entry == 0)
         {
-            void* created = hkString_strDup(key);
+            void* created = hkString_strDup(name);
             entry = created;
             hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((Container*)&inner->unk78, created, created);
         }
@@ -11740,9 +11740,9 @@ struct Context
     int32_t index;
 };
 
-void hkDataClassDict_getAllMemberInfo(hkDataClassDict* head, Context* context)
+void hkDataClassDict_getAllMemberInfo(hkDataClassDict* head, Context* infos)
 {
-    Record* dest = context->records + context->index;
+    Record* dest = infos->records + infos->index;
     hkDataClassDict* current = head;
     while (current != 0)
     {
@@ -12573,9 +12573,9 @@ struct Owner {
 };
 
 // src: reasoned; hkMapBase_getWithDefault_uint64 on the +0x10 member with the whole text (length -1). Name unknown.
-void* hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(Owner* owner, const char* text)
+void* hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(Owner* owner, const char* k)
 {
-    return hkMapBase_getWithDefault_uint64(owner->text, text, (unsigned long long)-1);
+    return hkMapBase_getWithDefault_uint64(owner->text, k, (unsigned long long)-1);
 }
 }   // namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap
 
@@ -12591,9 +12591,9 @@ struct Owner {
 };
 
 // src: reasoned; hkMapBase_getWithDefault_uint64 on the +0x10 member with the whole text (length -1), a second copy. Name unknown.
-void* hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(Owner* owner, const char* text)
+void* hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(Owner* owner, const char* k)
 {
-    return hkMapBase_getWithDefault_uint64(owner->text, text, (unsigned long long)-1);
+    return hkMapBase_getWithDefault_uint64(owner->text, k, (unsigned long long)-1);
 }
 }   // namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataObjectDict
 
@@ -13017,11 +13017,11 @@ struct StructArrayObject {
 };
 
 // Copy the object's fields into the destination, leaving the second field clear.
-void StructArrayObject::copyInto(const StructArrayObject* src, StructArrayObject* dst) const {
-    dst->data0 = src->data0;
-    dst->data1 = 0;
-    dst->data2 = src->data2;
-    dst->data3 = src->data3;
+void StructArrayObject::copyInto(const StructArrayObject* handle, StructArrayObject* infoOut) const {
+    infoOut->data0 = handle->data0;
+    infoOut->data1 = 0;
+    infoOut->data2 = handle->data2;
+    infoOut->data3 = handle->data3;
 }
 }   // namespace ns_StructArrayImplementation_Object_getMemberInfo
 
@@ -13141,8 +13141,8 @@ struct StructArrayObject {
     uint64_t getElement(int index) const;
 };
 
-uint64_t StructArrayObject::getElement(int index) const {
-    return storage->elements[index].value;
+uint64_t StructArrayObject::getElement(int it) const {
+    return storage->elements[it].value;
 }
 }   // namespace ns_StructArrayImplementation_Object_getMemberName
 
@@ -13210,9 +13210,9 @@ struct ElementHandle
     StructInstance* value;
 };
 
-ElementHandle Object::StructArrayImplementation_Object_getMemberValue(int32_t index) const
+ElementHandle Object::StructArrayImplementation_Object_getMemberValue(int32_t it) const
 {
-    ElementHandle result = { this, m_impl->entries[index].m_memberName };
+    ElementHandle result = { this, m_impl->entries[it].m_memberName };
     return result;
 }
 }   // namespace ns_StructArrayImplementation_Object_getMemberValue
@@ -13230,8 +13230,8 @@ struct hkDataObjectDict {
     Pair hkDataObjectDict_getMemberValue(int index);
 };
 
-Pair hkDataObjectDict::hkDataObjectDict_getMemberValue(int index) {
-    Pair result = {this, m_memberData_m_data[index * 2]};
+Pair hkDataObjectDict::hkDataObjectDict_getMemberValue(int it) {
+    Pair result = {this, m_memberData_m_data[it * 2]};
     return result;
 }
 }   // namespace ns_hkDataObjectDict_getMemberValue
@@ -13275,10 +13275,10 @@ struct Container
     int32_t count;
 };
 
-int64_t hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getNext(Container* object, int32_t startIndex)
+int64_t hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getNext(Container* object, int32_t i)
 {
     int64_t count = object->count;
-    int32_t nextIndex = startIndex + 1;
+    int32_t nextIndex = i + 1;
     int64_t index = nextIndex;
     if (index <= count)
     {
@@ -13311,10 +13311,10 @@ struct Container
     int32_t count;
 };
 
-int64_t hkPointerMap_getNext(Container* object, int32_t startIndex)
+int64_t hkPointerMap_getNext(Container* object, int32_t i)
 {
     int64_t count = object->count;
-    int32_t nextIndex = startIndex + 1;
+    int32_t nextIndex = i + 1;
     int64_t index = nextIndex;
     if (index <= count)
     {

@@ -42,7 +42,7 @@ struct Crime {
     BSReadWriteLock lock;
 };
 
-void AddtoActorKnowList(Crime* registry, const ActorHandle& handle)
+void AddtoActorKnowList(Crime* registry, const ActorHandle& ahActor)
 {
     BSWriteLocker locker(&registry->lock);
 
@@ -53,7 +53,7 @@ void AddtoActorKnowList(Crime* registry, const ActorHandle& handle)
     {
         if (found != UINT32_MAX)
             break;
-        if (static_cast<ActorHandle*>(array->data)[index].bits == handle.bits)
+        if (static_cast<ActorHandle*>(array->data)[index].bits == ahActor.bits)
             found = index;
     }
 
@@ -65,7 +65,7 @@ void AddtoActorKnowList(Crime* registry, const ActorHandle& handle)
         {
             ActorHandle* slot = static_cast<ActorHandle*>(array->data) + index;
             if (slot)
-                slot->bits = handle.bits;
+                slot->bits = ahActor.bits;
         }
         ++registry->iRefCount;
     }
@@ -153,10 +153,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140f504f0
-void Crime::RemoveActorKnowList(BSPointerHandle<Actor> actor)
+void Crime::RemoveActorKnowList(BSPointerHandle<Actor> ahActor)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(lock);
-    uint32_t found = actorKnowList.Find(actor);
+    uint32_t found = actorKnowList.Find(ahActor);
     if (found != 0xFFFFFFFF) {
         actorKnowList.RemoveAt(found);
         --knowCount;

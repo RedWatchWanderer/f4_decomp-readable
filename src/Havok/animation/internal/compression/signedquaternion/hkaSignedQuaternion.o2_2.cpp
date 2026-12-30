@@ -17,7 +17,7 @@ extern const hkIntVector xmm_0000003f0000003f0000003f0000003f; // Broadcast quan
 
 
 // src: PC_PDB_2019 0x141fbec60
-void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion, unsigned char* output)
+void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion, unsigned char* out)
 {
     const hkVector4f& components = quaternion->getImag();
     const int dropped = components.getIndexOfMaxAbsComponent<4>();
@@ -32,23 +32,23 @@ void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion
     packed.setConvertSaturateS32ToS16(packed, packed);
     packed.setConvertSaturateS16ToU8(packed, packed);
 
-    __declspec(align(16)) hkUint32 storage[4];
-    packed.store<4>(storage);
-    const unsigned char* bytes = reinterpret_cast<const unsigned char*>(storage);
+    __declspec(align(16)) hkUint32 intQuat[4];
+    packed.store<4>(intQuat);
+    const unsigned char* bytes = reinterpret_cast<const unsigned char*>(intQuat);
 
     int index = dropped == 0;
-    output[0] = bytes[index++];
+    out[0] = bytes[index++];
     index += index == dropped;
-    output[1] = bytes[index++];
+    out[1] = bytes[index++];
     index += index == dropped;
     const unsigned char third = bytes[index];
-    output[2] = third;
+    out[2] = third;
 
     const hkSimdFloat32 droppedComponent = components.getComponent(dropped);
-    output[0] |= static_cast<unsigned char>(dropped << 7);
-    output[1] |= static_cast<unsigned char>((dropped & ~1) << 6);
+    out[0] |= static_cast<unsigned char>(dropped << 7);
+    out[1] |= static_cast<unsigned char>((dropped & ~1) << 6);
     const bool negative = droppedComponent.isLessZero() != 0;
-    output[2] = static_cast<unsigned char>(third | (negative << 7));
+    out[2] = static_cast<unsigned char>(third | (negative << 7));
 }
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")

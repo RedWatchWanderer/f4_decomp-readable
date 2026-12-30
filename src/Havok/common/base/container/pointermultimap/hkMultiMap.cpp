@@ -445,7 +445,7 @@ struct MultiMap {
 
 // public: class Dummy * __ptr64 __cdecl hkMultiMap<unsigned __int64,unsigned __int64,struct hkMultiMapOperations<unsigned __int64>,struct hkContainerHeapAllocator>::findKeyWithValue(unsigned __int64,unsigned __int64)const __ptr64
 // src: PC_PDB_2019 0x1419ea6d0
-Dummy *findKeyWithValue(const MultiMap *self, unsigned __int64 key, unsigned __int64 value)
+Dummy *findKeyWithValue(const MultiMap *self, unsigned __int64 key, unsigned __int64 val)
 {
     unsigned int idx = (unsigned int)(key >> 4) * 0x9e3779b1u;
     idx &= self->mask;
@@ -455,7 +455,7 @@ Dummy *findKeyWithValue(const MultiMap *self, unsigned __int64 key, unsigned __i
             int n = self->mask + 1;
             return (Dummy *)(__int64)n;
         }
-        if (e[-1] == key && e[0] == value)
+        if (e[-1] == key && e[0] == val)
             return (Dummy *)(unsigned __int64)idx;
         idx = (idx + 1) & self->mask;
     }
@@ -533,7 +533,7 @@ struct MultiMap
     uint32_t mask;
 };
 
-int hkMultiMap_findNumEntries(const MultiMap* object, uint64_t firstKey, uint64_t secondKey)
+int hkMultiMap_findNumEntries(const MultiMap* object, uint64_t firstKey, uint64_t val)
 {
     uint32_t mask = object->mask;
     MultiMapEntry* entries = object->entries;
@@ -541,7 +541,7 @@ int hkMultiMap_findNumEntries(const MultiMap* object, uint64_t firstKey, uint64_
     uint32_t index = ((uint32_t)(firstKey >> 4) * 0x9e3779b1u) & mask;
     while (entries[index].key != -1)
     {
-        if (entries[index].key == firstKey && entries[index].value == secondKey)
+        if (entries[index].key == firstKey && entries[index].value == val)
             ++count;
         index = (index + 1) & mask;
     }
@@ -1049,10 +1049,10 @@ struct Container
     int32_t count;
 };
 
-int64_t hkMultiMap_getNext(Container* object, int32_t startIndex)
+int64_t hkMultiMap_getNext(Container* object, int32_t it)
 {
     int64_t count = object->count;
-    int32_t nextIndex = startIndex + 1;
+    int32_t nextIndex = it + 1;
     int64_t index = nextIndex;
     if (index <= count)
     {
@@ -1088,9 +1088,9 @@ struct Object2
 
 int hkMultiMap_findKey_hkMultiMapOperations(void*, void*, void*);
 
-void* hkMultiMap_hasKey_hkMultiMapOperations(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkMultiMap_hasKey_hkMultiMapOperations(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkMultiMap_hasKey_hkMultiMapOperations
@@ -1113,9 +1113,9 @@ struct Object2
 
 int hkMultiMap_findKey_hkMultiMapIntegralOperations(void*, void*, void*);
 
-void* hkMultiMap_hasKey_hkMultiMapIntegralOperations(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkMultiMap_hasKey_hkMultiMapIntegralOperations(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapIntegralOperations(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapIntegralOperations(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkMultiMap_hasKey_hkMultiMapIntegralOperations
@@ -1376,9 +1376,9 @@ struct Context
 uint64_t hkMultiMap_findKeyWithValue_hkMultiMapOperations(Context* context, void* arg2, void* arg3);
 void hkMultiMap_remove_uint64_Dummy(Context* context, uint64_t value);
 
-int* hkMultiMap_remove_uint64_hkMultiMapOperations(Context* context, int* outFlag, void* arg3, void* arg4)
+int* hkMultiMap_remove_uint64_hkMultiMapOperations(Context* context, int* outFlag, void* key, void* val)
 {
-    uint64_t result = hkMultiMap_findKeyWithValue_hkMultiMapOperations(context, arg3, arg4);
+    uint64_t result = hkMultiMap_findKeyWithValue_hkMultiMapOperations(context, key, val);
     if ((int32_t)result <= context->limit)
     {
         hkMultiMap_remove_uint64_Dummy(context, result);

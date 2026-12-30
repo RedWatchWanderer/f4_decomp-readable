@@ -194,7 +194,7 @@ struct WorldLock {
 };
 
 // src: PC_PDB_2019 0x140fb9010
-void GrenadeProjectile::UpdateImpl(float delta)
+void GrenadeProjectile::UpdateImpl(float afDelta)
 {
     if (IsDeleted())
         return;
@@ -219,15 +219,15 @@ void GrenadeProjectile::UpdateImpl(float delta)
 
     if (FollowsTarget() && target.IsSet()) {
         Projectile_UpdateInInventory(this);
-        TargetReference followed(target);
-        TESObjectREFR* reference = followed.get();
+        TargetReference sptarget(target);
+        TESObjectREFR* reference = sptarget.get();
         if (reference) {
             TESObjectREFR_SetLocationOnReference(this, reference->position);
             reference->handleObject.Release();
         }
     }
 
-    Explosion* explosion = Projectile_CheckExplosion(this, delta);
+    Explosion* explosion = Projectile_CheckExplosion(this, afDelta);
     if (explosion) {
         MagicCaster* caster = Projectile_DetermineMagicCaster(this);
         if (caster)

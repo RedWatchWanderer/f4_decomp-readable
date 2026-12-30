@@ -23,10 +23,10 @@ struct SourceFile {
 };
 
 // src: reasoned; copies the source into both halves (BSFixedString_ctor_2) and returns the pair. Name unknown.
-SourceFile* BTar_SourceFile_ctor_BSBTar(SourceFile* pair, void* source)
+SourceFile* BTar_SourceFile_ctor_BSBTar(SourceFile* pair, void* aFileOnDisk)
 {
-    BSFixedString_ctor_2(pair, source);
-    BSFixedString_ctor_2(pair->second, source);
+    BSFixedString_ctor_2(pair, aFileOnDisk);
+    BSFixedString_ctor_2(pair->second, aFileOnDisk);
     return pair;
 }
 }   // namespace ns_BTar_SourceFile_ctor_BSBTar
@@ -35,10 +35,10 @@ SourceFile* BTar_SourceFile_ctor_BSBTar(SourceFile* pair, void* source)
 namespace ns_BTar_SourceFile_ctor_BSBTar_2 {
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
-NiObject* BTar_SourceFile_ctor_BSBTar_2(NiObject* object1, NiObject* object2, NiObject* object3)
+NiObject* BTar_SourceFile_ctor_BSBTar_2(NiObject* object1, NiObject* aFileOnDisk, NiObject* aTarName)
 {
-    BSFixedString_ctor_2(object1, object2);
-    BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8), object3);
+    BSFixedString_ctor_2(object1, aFileOnDisk);
+    BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8), aTarName);
     return object1;
 }
 }   // namespace ns_BTar_SourceFile_ctor_BSBTar_2
@@ -502,8 +502,8 @@ public:
 
 // Stores a copy of the name and the payload.
 // src: reasoned name
-NamedValue::NamedValue(const BSFixedString& a_name, void* a_value)
-    : name(a_name), value(a_value)
+NamedValue::NamedValue(const BSFixedString& aName, void* aSize)
+    : name(aName), value(aSize)
 {
 }
 }   // namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString
@@ -537,12 +537,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_default_delete_unsigned_char_0_operator_call(void*, void* block)
+void std_default_delete_unsigned_char_0_operator_call(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_default_delete_unsigned_char_0_operator_call
 
@@ -628,7 +628,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -640,7 +640,7 @@ void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bo
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -663,10 +663,10 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor(entry);
         ++entry;

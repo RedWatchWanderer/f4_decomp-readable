@@ -104,10 +104,10 @@ extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataMan
 namespace nsPipboyMenu {
 
 // src: PC_PDB_2019 0x140b969b0
-bool CheckHardcoreFastTravel(unsigned int locationIndex)
+bool CheckHardcoreFastTravel(unsigned int markerID)
 {
     bool allowFastTravel = true;
-    if (pPlayer_2->GetDifficultyLevel() == kSurvival && locationIndex != UINT32_MAX) {
+    if (pPlayer_2->GetDifficultyLevel() == kSurvival && markerID != UINT32_MAX) {
         const TESGlobal* restriction = HardcoreAllowFastTravelGlobal_DO_pForm;
         const BGSListForm* travelLocations = HardcoreAllowFastTravelList_DO_pForm;
         bool allowedLocation = false;
@@ -115,7 +115,7 @@ bool CheckHardcoreFastTravel(unsigned int locationIndex)
             allowedLocation = 0.0f == restriction->value;
         if (!allowedLocation && travelLocations) {
             NiPointer<TESObjectREFR> location;
-            location = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetTravelLocationRefr(locationIndex).get();
+            location = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetTravelLocationRefr(markerID).get();
             allowedLocation = travelLocations->GetItemIndex(location.get()) >= 0;
         }
         if (!pPlayer_2->IsOnMount() && !allowedLocation)

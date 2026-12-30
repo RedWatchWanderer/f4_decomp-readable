@@ -48,9 +48,9 @@ void hknpMotion::getInertiaWorld(hkMatrix3f& inertiaOut) const {
  hkVector4f inverseInertia,inertia;
  inverseInertia.load<4,HK_IO_SIMD_ALIGNED>(m_inverseInertia);
  inertia.setReciprocal<HK_ACC_23_BIT,HK_DIV_SET_HIGH>(inverseInertia);
- hkMatrix3f scaled;
- scaled.getColumn<0>().setMul(inertia.getComponent<0>(),rotation.getColumn<0>());
- scaled.getColumn<1>().setMul(inertia.getComponent<1>(),rotation.getColumn<1>());
- scaled.getColumn<2>().setMul(inertia.getComponent<2>(),rotation.getColumn<2>());
- inertiaOut.setMulInverse(scaled,rotation);
+ hkMatrix3f in;
+ in.getColumn<0>().setMul(inertia.getComponent<0>(),rotation.getColumn<0>());
+ in.getColumn<1>().setMul(inertia.getComponent<1>(),rotation.getColumn<1>());
+ in.getColumn<2>().setMul(inertia.getComponent<2>(),rotation.getColumn<2>());
+ inertiaOut.setMulInverse(in,rotation);
 }

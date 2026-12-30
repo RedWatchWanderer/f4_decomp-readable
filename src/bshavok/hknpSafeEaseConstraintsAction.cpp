@@ -45,12 +45,12 @@ void hknpEaseConstraintsAction_ctor();
 void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal();
 void hkSignal2_subscribe_hknpSafeEaseConstraintsAction(void*, hknpSafeEaseConstraintsAction*, void*, void*);
 
-hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_ctor(hknpSafeEaseConstraintsAction* apThis, hknpBSWorld* apArg1)
+hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_ctor(hknpSafeEaseConstraintsAction* apThis, hknpBSWorld* apWorld)
 {
 	hknpEaseConstraintsAction_ctor();
-	apThis->pWorld = apArg1;
+	apThis->pWorld = apWorld;
 	apThis->pVtable = hknpSafeEaseConstraintsAction_vftable;
-	hkSignal2_subscribe_hknpSafeEaseConstraintsAction(&apArg1->m_signals_m_constraintDestroyed, apThis, hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal, str_hknpSafeEaseConstraintsAction);
+	hkSignal2_subscribe_hknpSafeEaseConstraintsAction(&apWorld->m_signals_m_constraintDestroyed, apThis, hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal, str_hknpSafeEaseConstraintsAction);
 	return apThis;
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_ctor
@@ -109,7 +109,7 @@ void* hknpActionManager_removeAction(void*, void*, hknpSafeEaseConstraintsAction
 void* hknpEaseConstraintsAction_restoreConstraints(hknpSafeEaseConstraintsAction*, void*, float, int);
 void* hknpBSWorld_getActionManager(void*);
 
-void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg2, int apArg3)
+void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg2, int aConstraintId)
 {
     __int64 tmp;
     __int64 value;
@@ -129,7 +129,7 @@ void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg
         cur2 = (Object2*)value2;
         do
         {
-            if (cur2->m0 == apArg3)
+            if (cur2->m0 == aConstraintId)
             {
                 goto L_3a;
             }

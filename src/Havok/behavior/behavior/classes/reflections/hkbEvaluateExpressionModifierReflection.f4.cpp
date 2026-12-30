@@ -18,10 +18,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141de1d80
-void finishLoadedObjecthkbEvaluateExpressionModifier(hkbEvaluateExpressionModifier* object, int flags)
+void finishLoadedObjecthkbEvaluateExpressionModifier(hkbEvaluateExpressionModifier* p, int finishing)
 {
-    if (object)
-        new (object) hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag(flags));
+    if (p)
+        new (p) hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag(finishing));
 }
 }   // namespace ns_finishLoadedObjecthkbEvaluateExpressionModifier
 

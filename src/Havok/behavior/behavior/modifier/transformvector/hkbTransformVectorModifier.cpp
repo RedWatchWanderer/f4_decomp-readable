@@ -91,13 +91,13 @@ struct hkbTransformVectorModifier {
     Data data;
 };
 
-void* hkbTransformVectorModifier_ctor_2(hkbTransformVectorModifier* dest, const hkbTransformVectorModifier& source)
+void* hkbTransformVectorModifier_ctor_2(hkbTransformVectorModifier* dest, const hkbTransformVectorModifier& that)
 {
-    hkbNode_ctor(dest, &source);
+    hkbNode_ctor(dest, &that);
     dest->vtable = &hkbModifier_vftable;
-    dest->flag = source.flag;
+    dest->flag = that.flag;
     dest->vtable = &hkbTransformVectorModifier_vftable;
-    hkString_memCpy(&dest->data, &source.data, 0x44);
+    hkString_memCpy(&dest->data, &that.data, 0x44);
     dest->data.vec = _mm_setzero_ps();
     return dest;
 }

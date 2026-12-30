@@ -64,7 +64,7 @@ extern char TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeOut[];void TESAudio_D
 extern char TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeIn[];void TESAudio_DuckingMgmt_HandleDuckingFadeInIniChange();
 struct Settings{void TESAudio_DuckingMgmt_DuckingAttenSettings_InstallSettingHandlers();};extern Settings TESAudio_DuckingMgmt_DialogueAttenSettings,TESAudio_DuckingMgmt_InterestingAttenSettings,TESAudio_DuckingMgmt_HolotapeAttenSettings,TESAudio_DuckingMgmt_HighlightAttenSettings;
 // src: PC_PDB_2019 0x140c8be90
-void TESAudio_InitSDM(Events* events){pPlayerEventSource=events;Tag tag(0x2f);events->BSTEventSource_BGSActorCellEvent_RegisterSink(CellSpaceListener);BSAudioManager_QInstance()->BSAudioManager_SetAudioThreadSleepTime(uAudioThreadSleepTimeGameMode_uValue_str);if(!BSTSingletonSDMBase_pinstanceS_TESAudio){BSTSingletonSDMBase_pinstanceS_TESAudio=&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.capacity=0x80000000;BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.vtable=TESAudio_ScriptedMusicState_vftable;BSTArrayBase_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.base);BSTSingletonSDMBase_pinstanceS_TESAudio=&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;}BGSSoundDescriptorForm_InitSDM();MainStatus_RegisterForStageEvents(InitialLoadListener);BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(CatPrefApplier,true);
+void TESAudio_InitSDM(Events* apPlayerEventSource){pPlayerEventSource=apPlayerEventSource;Tag tag(0x2f);apPlayerEventSource->BSTEventSource_BGSActorCellEvent_RegisterSink(CellSpaceListener);BSAudioManager_QInstance()->BSAudioManager_SetAudioThreadSleepTime(uAudioThreadSleepTimeGameMode_uValue_str);if(!BSTSingletonSDMBase_pinstanceS_TESAudio){BSTSingletonSDMBase_pinstanceS_TESAudio=&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.capacity=0x80000000;BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.vtable=TESAudio_ScriptedMusicState_vftable;BSTArrayBase_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.base);BSTSingletonSDMBase_pinstanceS_TESAudio=&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;}BGSSoundDescriptorForm_InitSDM();MainStatus_RegisterForStageEvents(InitialLoadListener);BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(CatPrefApplier,true);
 SettingHandlerMap_InstallSettingHandler(fASWeatherFadeOutSecs,HandleWeatherFadeOutIniChange);
 SettingHandlerMap_InstallSettingHandler(fASWeatherFadeInSecs,HandleWeatherFadeInIniChange);
 SettingHandlerMap_InstallSettingHandler(TESAudio_VoiceCategoryMgmt_fVoiceCategoryChangeFadeSecs,TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI);
@@ -835,10 +835,10 @@ extern SnapshotEntryArray TESAudio_SnapQueue;
 
 namespace TESAudio {
     // src: PC_PDB_2019 0x140c8dcc0
-    void RemoveCategorySnapshot(const BGSSoundCategorySnapshot* snapshot) {
+    void RemoveCategorySnapshot(const BGSSoundCategorySnapshot* apSnapshot) {
         BSAutoLock<BSSpinLock> lock(TESAudio_SnapshotLock);
         for (unsigned int index = 0; index < TESAudio_SnapQueue.size; ++index) {
-            if (TESAudio_SnapQueue[index].snapshot == snapshot) {
+            if (TESAudio_SnapQueue[index].snapshot == apSnapshot) {
                 TESAudio_SnapQueue.Remove(index);
                 index = TESAudio_SnapQueue.size;
             }

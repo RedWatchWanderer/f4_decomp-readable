@@ -4310,9 +4310,9 @@ void NetStatusEvent::toString(ASString& result) {
         Value(sm.CreateConstString("info")),
         Value(sm.CreateConstString("target"))
     };
-    Value res;
-    formatToString(res, sizeof(params) / sizeof(params[0]), params);
-    res.Convert2String(result).DoNotCheck();
+    Value v;
+    formatToString(v, sizeof(params) / sizeof(params[0]), params);
+    v.Convert2String(result).DoNotCheck();
 }
 
 } // namespace fl_events

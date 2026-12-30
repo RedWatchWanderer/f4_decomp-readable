@@ -52,12 +52,12 @@ struct Arg1
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkRefCountedProperties_Entry_append(hkRefCountedProperties*, void*, unsigned __int64, unsigned int);
 
-hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, Arg1* apArg1)
+hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, Arg1* other)
 {
 	apThis->m_entries_m_capacityAndFlags = 0x80000000;
 	apThis->m_entries_m_data = 0;
 	apThis->m_entries_m_size = 0;
-	hkArrayBase_hkRefCountedProperties_Entry_append(apThis, hkContainerHeapAllocator_s_alloc, apArg1->u0, apArg1->u8);
+	hkArrayBase_hkRefCountedProperties_Entry_append(apThis, hkContainerHeapAllocator_s_alloc, other->u0, other->u8);
 	return apThis;
 }
 }   // namespace ns_hkRefCountedProperties_ctor_2
@@ -185,10 +185,10 @@ public:
     hkArray<Entry> m_entries;  // 00
 };
 
-void hkRefCountedProperties::removeProperty(PropertyKey key)
+void hkRefCountedProperties::removeProperty(PropertyKey propertyKey)
 {
     for (int i = m_entries.getSize() - 1; i >= 0; --i) {
-        if (m_entries[i].m_key == key) {
+        if (m_entries[i].m_key == propertyKey) {
             m_entries.removeAt(i);
             return;
         }

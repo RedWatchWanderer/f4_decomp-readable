@@ -104,9 +104,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESFaction_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESFaction_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -128,8 +128,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESFaction_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESFaction_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -543,29 +543,29 @@ void    TESTexture_ctor(void* insignia);
 void    TESFile_GetChunkDataStructStream_GROUP_REACTION(TESFile* file, void* reaction);
 void    TESForm_LoadSoundTagComponent(TESFaction* form, TESFile* file);
 
-bool TESFaction::Load(TESFile* file)
+bool TESFaction::Load(TESFile* apFile)
 {
     FactionRank* rank = 0;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     do {
-        switch (TESFile_GetTESChunk(file)) {
+        switch (TESFile_GetTESChunk(apFile)) {
         case 'CNEV':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                vendorChest = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                vendorChest = dataOld;
             }
             break;
         case 'AVRC':
-            TESFile_GetChunkData_uint(file, crimeValues, 0x14);
+            TESFile_GetChunkData_uint(apFile, crimeValues, 0x14);
             break;
         case 'ATAD':
-            if (file->version < 9) {
-                char value;
-                TESForm_LoadData(this, file, &value, 1);
-                data = value;
+            if (apFile->version < 9) {
+                char dataOld;
+                TESForm_LoadData(this, apFile, &dataOld, 1);
+                data = dataOld;
             } else {
-                TESForm_LoadData(this, file, &data, 4);
+                TESForm_LoadData(this, apFile, &data, 4);
             }
             break;
         case 'CTIC':
@@ -578,26 +578,26 @@ bool TESFaction::Load(TESFile* file)
                 else
                     conditions = 0;
                 vendorConditions = conditions;
-                TESCondition_LoadCompact(conditions, file);
+                TESCondition_LoadCompact(conditions, apFile);
             }
             break;
         case 'DAMV':
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 'DIDE':
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 'DNBO':
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 'ETBO':
         case 'LMBO':
@@ -605,17 +605,17 @@ bool TESFaction::Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 'DVLP':
             {
-                PACK_LOC_FILE location;
-                memset(&location, 0, 0x10);
-                TESFile_GetChunkData_uint(file, &location, 0x10);
+                PACK_LOC_FILE PLData;
+                memset(&PLData, 0, 0x10);
+                TESFile_GetChunkData_uint(apFile, &PLData, 0x10);
                 void* p = AllocateDefaultAlignedBytes(0x20);
                 if (p)
-                    p = PackageLocation_ctor_PACK_LOC_FILE(p, &location);
+                    p = PackageLocation_ctor_PACK_LOC_FILE(p, &PLData);
                 else
                     p = 0;
                 vendorLocation = p;
@@ -623,45 +623,45 @@ bool TESFaction::Load(TESFile* file)
             break;
         case 'DNEV':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                vendorList = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                vendorList = dataOld;
             }
             break;
         case 'LIAJ':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                jailMarker = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                jailMarker = dataOld;
             }
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 'LOTS':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                stolenGoods = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                stolenGoods = dataOld;
             }
             break;
         case 'MANF':
             if (rank)
-                BGSLocalizedString_LoadChunk(&rank->femaleTitle, file);
+                BGSLocalizedString_LoadChunk(&rank->femaleTitle, apFile);
             break;
         case 'MANI':
             if (rank) {
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_char(file, text);
+                TESFile_GetChunkData_char(apFile, text);
                 TESTexture_SetTextureName(&rank->insignia, text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
             }
             break;
         case 'MANM':
             if (rank)
-                BGSLocalizedString_LoadChunk(&rank->maleTitle, file);
+                BGSLocalizedString_LoadChunk(&rank->maleTitle, apFile);
             break;
         case 'MANR':
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -700,7 +700,7 @@ bool TESFaction::Load(TESFile* file)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void* reaction = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
-                TESFile_GetChunkDataStructStream_GROUP_REACTION(file, reaction);
+                TESFile_GetChunkDataStructStream_GROUP_REACTION(apFile, reaction);
                 if (reaction)
                     {
                     ListNode* tail = &reactions;
@@ -726,43 +726,43 @@ bool TESFaction::Load(TESFile* file)
             break;
         case 'NCLP':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                playerInventory = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                playerInventory = dataOld;
             }
             break;
         case 'NRTP':
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 'PCTS':
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 'RGRC':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                crimeGroup = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                crimeGroup = dataOld;
             }
             break;
         case 'TIAW':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                waitMarker = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                waitMarker = dataOld;
             }
             break;
         case 'TUOJ':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                jailOutfit = value;
+                uint32_t dataOld = 0;
+                TESFile_GetChunkData_uint(apFile, &dataOld, 4);
+                jailOutfit = dataOld;
             }
             break;
         case 'VNEV':
-            TESFile_GetChunkData_uint(file, vendorValues, 0x0c);
+            TESFile_GetChunkData_uint(apFile, vendorValues, 0x0c);
             break;
         }
-    } while (TESFile_NextChunk(file));
+    } while (TESFile_NextChunk(apFile));
     return true;
 }
 }   // namespace ns_TESFaction_Load
@@ -775,18 +775,18 @@ TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsig
 extern unsigned short iCrimeGoldMurder_uValue_str,iCrimeGoldAttack_uValue_str,iCrimeGoldTrespass_uValue_str,iCrimeGoldPickpocket_uValue_str,iCrimeGoldEscape_uValue_str;extern float fCrimeGoldSteal_uValue_str;
 struct TESFaction;struct Location{void PackageLocation_InitItem(TESFaction*);};struct Condition{void TESCondition_InitItem(TESFaction*);};
 struct TESFaction:TESForm{char fields18[0x40];unsigned factionFlags;TESObjectREFR* jail;TESObjectREFR* wait;TESObjectREFR* stolen;TESObjectREFR* inventory;BGSListForm* group;BGSOutfit* outfit;char arrest,attack;unsigned short murder,assault,trespass,pickpocket;float steal;unsigned short escape,pada2;char fieldsa4[0x14];Location* location;Condition* condition;BGSListForm* vendor;TESObjectREFR* merchant;bool DefaultCrime()const{return (factionFlags>>12)&1;}void TESFaction_InitItemImpl();};
-void TESFaction::TESFaction_InitItemImpl(){if(IsDeleted())return;unsigned id;
-id=(unsigned)(size_t)jail;if(id){TESForm_AddCompileIndex(id,GetFile(-1));jail=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
-id=(unsigned)(size_t)wait;if(id){TESForm_AddCompileIndex(id,GetFile(-1));wait=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
-id=(unsigned)(size_t)stolen;if(id){TESForm_AddCompileIndex(id,GetFile(-1));stolen=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
-id=(unsigned)(size_t)inventory;if(id){TESForm_AddCompileIndex(id,GetFile(-1));inventory=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
-id=(unsigned)(size_t)group;if(id){TESForm_AddCompileIndex(id,GetFile(-1));group=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(id));}
-if(outfit){id=(unsigned)(size_t)outfit;if(id){TESForm_AddCompileIndex(id,GetFile(-1));outfit=dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(id));}
+void TESFaction::TESFaction_InitItemImpl(){if(IsDeleted())return;unsigned uitempint;
+uitempint=(unsigned)(size_t)jail;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));jail=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uitempint));}
+uitempint=(unsigned)(size_t)wait;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));wait=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uitempint));}
+uitempint=(unsigned)(size_t)stolen;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));stolen=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uitempint));}
+uitempint=(unsigned)(size_t)inventory;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));inventory=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uitempint));}
+uitempint=(unsigned)(size_t)group;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));group=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(uitempint));}
+if(outfit){uitempint=(unsigned)(size_t)outfit;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));outfit=dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(uitempint));}
 }
 if(DefaultCrime()){murder=iCrimeGoldMurder_uValue_str;assault=iCrimeGoldAttack_uValue_str;steal=fCrimeGoldSteal_uValue_str;trespass=iCrimeGoldTrespass_uValue_str;pickpocket=iCrimeGoldPickpocket_uValue_str;escape=iCrimeGoldEscape_uValue_str;}
 if(location)location->PackageLocation_InitItem(this);if(condition)condition->TESCondition_InitItem(this);
-if(vendor){id=(unsigned)(size_t)vendor;if(id){TESForm_AddCompileIndex(id,GetFile(-1));vendor=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(id));}}
-if(merchant){id=(unsigned)(size_t)merchant;if(id){TESForm_AddCompileIndex(id,GetFile(-1));merchant=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}}
+if(vendor){uitempint=(unsigned)(size_t)vendor;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));vendor=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(uitempint));}}
+if(merchant){uitempint=(unsigned)(size_t)merchant;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));merchant=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uitempint));}}
 SetInitialized(true);}
 }   // namespace ns_TESFaction_InitItemImpl
 
@@ -1009,9 +1009,9 @@ float Calendar_GetDaysPassedExact(unsigned __int64);
 void ProcessLists_RemoveCrimeFactionCrime(unsigned __int64, TESFaction*);
 void Actor_ClearCachedFactionFightReaction_bool(unsigned __int64, unsigned char);
 
-void TESFaction::SetPCAnEnemy(bool auiArg1, bool auiArg2)
+void TESFaction::SetPCAnEnemy(bool abVal, bool abClearCrime)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abVal)
 	{
 	u58 = u58 | 8;
 	}
@@ -1020,7 +1020,7 @@ void TESFaction::SetPCAnEnemy(bool auiArg1, bool auiArg2)
 	u58 = u58 & 0xfffffff7;
 	}
 	V13(2);
-	if ((unsigned char)((unsigned char)auiArg1))
+	if ((unsigned char)((unsigned char)abVal))
 	{
 	float daysPassedExact = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
 	ffc = daysPassedExact * 24.0f;
@@ -1028,7 +1028,7 @@ void TESFaction::SetPCAnEnemy(bool auiArg1, bool auiArg2)
 	}
 	else
 	{
-	if ((unsigned char)((unsigned char)auiArg2))
+	if ((unsigned char)((unsigned char)abClearCrime))
 	{
 	ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
 	}
@@ -1056,11 +1056,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x1405a5690
-bool TESFaction::GetIgnoringCrimeType(PackageNS::CRIME_TYPE type) const
+bool TESFaction::GetIgnoringCrimeType(PackageNS::CRIME_TYPE aeType) const
 {
     using namespace PackageNS;
     bool ignored = false;
-    switch (type) {
+    switch (aeType) {
     case kSteal: ignored = (GetFactionFlags() & (1u << 9)) != 0; break;
     case kPickpocket: ignored = (GetFactionFlags() & (1u << 13)) != 0; break;
     case kTrespass: ignored = (GetFactionFlags() & (1u << 10)) != 0; break;
@@ -1122,9 +1122,9 @@ public:
     void AddMinorCrime(int auiArg1);
 };
 
-void TESFaction::AddMinorCrime(int auiArg1)
+void TESFaction::AddMinorCrime(int aiCount)
 {
-	iMinorCrime = iMinorCrime + (unsigned int)auiArg1;
+	iMinorCrime = iMinorCrime + (unsigned int)aiCount;
 	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMinorCrime
@@ -1157,9 +1157,9 @@ public:
     void SetMinorCrime(int auiArg1);
 };
 
-void TESFaction::SetMinorCrime(int auiArg1)
+void TESFaction::SetMinorCrime(int aiCount)
 {
-	uf4 = (unsigned int)auiArg1;
+	uf4 = (unsigned int)aiCount;
 	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_SetMinorCrime
@@ -1192,9 +1192,9 @@ public:
     void AddMajorCrime(int auiArg1);
 };
 
-void TESFaction::AddMajorCrime(int auiArg1)
+void TESFaction::AddMajorCrime(int aiCount)
 {
-	iMajorCrime = iMajorCrime + (unsigned int)auiArg1;
+	iMajorCrime = iMajorCrime + (unsigned int)aiCount;
 	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMajorCrime
@@ -1227,9 +1227,9 @@ public:
     void SetMajorCrime(int auiArg1);
 };
 
-void TESFaction::SetMajorCrime(int auiArg1)
+void TESFaction::SetMajorCrime(int aiCount)
 {
-	uf0 = (unsigned int)auiArg1;
+	uf0 = (unsigned int)aiCount;
 	V13(0x80000000);
 }
 }   // namespace ns_TESFaction_SetMajorCrime
@@ -1387,22 +1387,22 @@ inline void FactionSaveWrite(BGSSaveFormBuffer* buffer, T value)
 // src: RTTI .?AVTESFaction@@, virtual function slot 17 (the form's save-game slot); the real name is not known yet.
 // Saves the faction's changed state: the form and its reactions, then, by change flag, its flags (bit 1), its crime
 // values and gold (bit 31) and its other value (bit 30).
-void TESFaction_SaveGame(TESFaction* faction, BGSSaveFormBuffer* buffer)
+void TESFaction_SaveGame(TESFaction* faction, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     char* self = reinterpret_cast<char*>(faction);
-    TESForm_SaveGame(faction, buffer);
-    TESReactionForm_SaveGame(self + 0x30, buffer);
-    if (FactionChanged(buffer, 1)) {
-        FactionSaveWrite(buffer, *reinterpret_cast<uint32_t*>(self + 0x58));
+    TESForm_SaveGame(faction, apSaveGameBuffer);
+    TESReactionForm_SaveGame(self + 0x30, apSaveGameBuffer);
+    if (FactionChanged(apSaveGameBuffer, 1)) {
+        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0x58));
     }
-    if (FactionChangeFlags(buffer) & 0x80000000) {
-        FactionSaveWrite(buffer, *reinterpret_cast<uint32_t*>(self + 0xF0));
-        FactionSaveWrite(buffer, *reinterpret_cast<uint32_t*>(self + 0xF4));
-        AITimeStamp_SaveGame(self + 0xF8, buffer);
-        FactionSaveWrite(buffer, *reinterpret_cast<float*>(self + 0xFC));
+    if (FactionChangeFlags(apSaveGameBuffer) & 0x80000000) {
+        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0xF0));
+        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0xF4));
+        AITimeStamp_SaveGame(self + 0xF8, apSaveGameBuffer);
+        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<float*>(self + 0xFC));
     }
-    if (FactionChanged(buffer, 30)) {
-        FactionSaveWrite(buffer, *reinterpret_cast<uint32_t*>(self + 0xD8));
+    if (FactionChanged(apSaveGameBuffer, 30)) {
+        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0xD8));
     }
 }
 }   // namespace ns_TESFaction_SaveGame
@@ -1466,24 +1466,24 @@ void TESReactionForm_LoadGame(void*, BGSLoadFormBuffer*);
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer*, void*, unsigned int, unsigned int);
 void AITimeStamp_LoadGame(void*, BGSLoadFormBuffer*);
 
-void TESFaction_LoadGame(TESFaction* apThis, BGSLoadFormBuffer* apArg1)
+void TESFaction_LoadGame(TESFaction* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	TESForm_LoadGame();
-	TESReactionForm_LoadGame(&apThis->k30, apArg1);
-	if (((unsigned char)(apArg1->iChangeFlags >> 1) & 1))
+	TESReactionForm_LoadGame(&apThis->k30, apLoadGameBuffer);
+	if (((unsigned char)(apLoadGameBuffer->iChangeFlags >> 1) & 1))
 	{
-	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->k58, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k58, 4, 4);
 	}
-	if ((apArg1->iChangeFlags & 0x80000000))
+	if ((apLoadGameBuffer->iChangeFlags & 0x80000000))
 	{
-	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kf0, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kf4, 4, 4);
-	AITimeStamp_LoadGame(&apThis->kf8, apArg1);
-	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kfc, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kf0, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kf4, 4, 4);
+	AITimeStamp_LoadGame(&apThis->kf8, apLoadGameBuffer);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kfc, 4, 4);
 	}
-	if (((unsigned char)(apArg1->iChangeFlags >> 0x1e) & 1))
+	if (((unsigned char)(apLoadGameBuffer->iChangeFlags >> 0x1e) & 1))
 	{
-	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kd8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kd8, 4, 4);
 	}
 }
 }   // namespace ns_TESFaction_LoadGame
@@ -1898,9 +1898,9 @@ __forceinline A5EB0Entry* A5EB0Find(A5EB0Map* map, const void* key)
 
 // src: reasoned name (changes a key's count; the real name is not known yet).
 // Makes the count map on first use, then sets the key's count to its current count plus the change (never below 0).
-void TESFaction::ModCrimeGoldValue(TESNPC* key, int32_t change)
+void TESFaction::ModCrimeGoldValue(TESNPC* apNPC, int32_t aiValue)
 {
-    if (!key) {
+    if (!apNPC) {
         return;
     }
     if (!counts) {
@@ -1912,16 +1912,16 @@ void TESFaction::ModCrimeGoldValue(TESNPC* key, int32_t change)
     }
     A5EB0Map* map = counts;
     uint32_t count = 0;
-    A5EB0Entry* entry = A5EB0Find(map, key);
+    A5EB0Entry* entry = A5EB0Find(map, apNPC);
     if (entry) {
         count = entry->count;
     }
-    if (change < 0 && count < static_cast<uint32_t>(-change)) {
+    if (aiValue < 0 && count < static_cast<uint32_t>(-aiValue)) {
         count = 0;
     } else {
-        count += change;
+        count += aiValue;
     }
-    TESFaction_SetCrimeGoldValue(this, key, count);
+    TESFaction_SetCrimeGoldValue(this, apNPC, count);
 }
 }   // namespace ns_TESFaction_ModCrimeGoldValue
 
@@ -1986,13 +1986,13 @@ public:
 };
 
 // The crime gold this faction holds against an actor base, or 0.  src: modding community (Buffout 4 PDB)
-uint32_t TESFaction::GetCrimeGoldValue(const TESNPC* npc) const
+uint32_t TESFaction::GetCrimeGoldValue(const TESNPC* apNPC) const
 {
     uint32_t result = 0;
-    if (npc) {
+    if (apNPC) {
         CrimeGoldMap* map = crimeGold;
         if (map) {
-            CrimeGoldEntry* entry = map->Find(npc);
+            CrimeGoldEntry* entry = map->Find(apNPC);
             if (entry) {
                 result = entry->value;
             }
@@ -2464,10 +2464,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESFaction_lambda_85e97dfd_operator_call(const uint32_t& key, void* const& item)
+bool TESFaction_lambda_85e97dfd_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2479,9 +2479,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESFaction_lambda_5650a377_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESFaction_lambda_5650a377_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2492,9 +2492,9 @@ namespace ns_TESFaction_lambda_6ab562b1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESFaction_lambda_6ab562b1_operator_call(void*, void* entry)
+bool TESFaction_lambda_6ab562b1_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESFaction_lambda_6ab562b1_operator_call
@@ -2506,9 +2506,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESFaction_lambda_6ab562b1_helper_func_cdecl(void* const& item)
+bool TESFaction_lambda_6ab562b1_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESFaction_lambda_6ab562b1_helper_func_cdecl
@@ -2529,8 +2529,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESFaction_lambda_b10d39e0_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESFaction_lambda_b10d39e0_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -2548,10 +2548,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESFaction_lambda_b10d39e0_helper_func_cdecl(ManagedObject* const& object)
+bool TESFaction_lambda_b10d39e0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2578,11 +2578,11 @@ uint32_t BSCRC32_CRC_TESNPC_TESFaction(uint64_t* value, uint32_t seed)
 namespace ns_BSCRC32_CRC_TESNPC_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_TESNPC_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_TESNPC_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_TESNPC_BSIntToType
 
@@ -2663,14 +2663,14 @@ struct TESReactionForm
 };
 
 // Visits every item of the list in order until the visitor asks to stop.
-void TESReactionForm::TESReactionForm_ForEachReaction_ReactionsFunctor(ReactionsFunctor* a_visitor)
+void TESReactionForm::TESReactionForm_ForEachReaction_ReactionsFunctor(ReactionsFunctor* arFunc)
 {
 	ListNode* node = &m_reactionList;
 	if (node->m_next == 0 && node->m_item == 0)
 		return;
 	do
 	{
-		if (a_visitor->ReactionsFunctor_operator_call(node->m_item) != 1)
+		if (arFunc->ReactionsFunctor_operator_call(node->m_item) != 1)
 			return;
 		node = node->m_next;
 	} while (node);
@@ -2691,12 +2691,12 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_TESFaction(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableKernel_GetAt_TESFaction(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
     Entry* found = 0;
-    if (entries) {
-        Entry* e = &entries[hash & (t->cap - 1)];
+    if (apTable) {
+        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
         if (e && e->next) {
-            uint64_t k = *keyPtr;
+            uint64_t k = *aKey;
             do {
                 if (e->key == k) {
                     found = e;
@@ -2708,7 +2708,7 @@ bool BSTScatterTableKernel_GetAt_TESFaction(Table* t, Entry* entries, uint32_t h
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->value;
+        *aValue = found->value;
     }
     return ok;
 }
@@ -2758,7 +2758,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_TESNPC_uint(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TESNPC_uint(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -2766,12 +2766,12 @@ void BSTScatterTableBase_KillTable_TESNPC_uint(PoolOwner* owner, void (*release)
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2829,19 +2829,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Construct(bucket, key, value, table->chainEnd);
+            Construct(bucket, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESNPC_uint(table, entries);
@@ -2850,7 +2850,7 @@ bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashTable* tabl
                     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Construct(freeEntry, key, value, bucket->next);
+                        Construct(freeEntry, aKey, aValue, bucket->next);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -2858,7 +2858,7 @@ bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashTable* tabl
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Construct(bucket, key, value, table->chainEnd);
+                        Construct(bucket, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -2876,12 +2876,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESNPC_uint(table);
     }
 }
@@ -3063,9 +3063,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSOutfit.
-BGSOutfit* TESForm_DefaultFormIDResolver_BGSOutfit_operator_call(Context* context, const uint32_t* formID)
+BGSOutfit* TESForm_DefaultFormIDResolver_BGSOutfit_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSOutfit_operator_call
 
@@ -3109,12 +3109,12 @@ struct FormStateListener
 uint32_t TESReactionForm_GetFactionCombatRelation(FormStates* states, const StateKey* key);
 void TESReactionForm_SetFightReaction(FormStates* states, const StateKey* key, uint32_t state);
 
-uint32_t ReactionsFunctor_operator_call(const FormStateListener* listener, const FormEvent* event)
+uint32_t ReactionsFunctor_operator_call(const FormStateListener* listener, const FormEvent* apReaction)
 {
-    if (event)
+    if (apReaction)
     {
-        TrackedForm* form = event->form;
-        if (form && form->type == 0x0e && event->newState - 2 <= 1)
+        TrackedForm* form = apReaction->form;
+        if (form && form->type == 0x0e && apReaction->newState - 2 <= 1)
         {
             FormStates* states = reinterpret_cast<FormStates*>(&form->states);
             const uint32_t state = TESReactionForm_GetFactionCombatRelation(states, listener->key);
@@ -3361,10 +3361,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_RANK_DATA_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_RANK_DATA_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -3373,8 +3373,8 @@ void BSSimpleList_RANK_DATA_AddHead(ValueChainNode* head, void** source, ValueCh
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3384,7 +3384,7 @@ void BSSimpleList_RANK_DATA_AddHead(ValueChainNode* head, void** source, ValueCh
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_RANK_DATA_AddHead
 
@@ -3425,7 +3425,7 @@ inline ListNode* ConstructNode(void* memory, void* item)
 }
 
 // Appends the item to the end of the list; an empty first node is filled instead of linking a new one.
-void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** itemSlot, NodeFactory factory, void* context)
+void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** itemSlot, NodeFactory apAllocateFn, void* apArg)
 {
     if (!*itemSlot)
     {
@@ -3438,9 +3438,9 @@ void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** itemSlot, NodeFactory
     }
     if (last->item)
     {
-        if (factory)
+        if (apAllocateFn)
         {
-            last->next = factory(*itemSlot, context);
+            last->next = apAllocateFn(*itemSlot, apArg);
         }
         else
         {
@@ -3466,13 +3466,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESNPC_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TESNPC_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESNPC_BSTScatterTableDefaultKVStorage
 
@@ -3534,12 +3534,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESNPC_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESNPC_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESNPC_uint
 
@@ -3568,14 +3568,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESFaction_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_TESFaction_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     ScatterEntry24* result = NULL;
-    if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     result = entry;
                     break;
                 }
@@ -3669,7 +3669,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESNPC_uint(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESNPC_uint(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -3677,7 +3677,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESNPC_uint(ScatterTable24* ta
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -3750,10 +3750,10 @@ Obj* TESFaction_GetRankDataList(Obj* self) { return (Obj*)(self + 0xe0); }
 namespace ns_BSTScatterTableDefaultHashPolicy_TESNPC_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_TESNPC_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_TESNPC_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESNPC_Hash
@@ -4111,7 +4111,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_RANK_DATA_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_RANK_DATA_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_RANK_DATA_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -4134,8 +4134,8 @@ void BSSimpleList_RANK_DATA_Remove(ListNode* list, void* const* item, NodeDelete
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_RANK_DATA_RemoveAll(second, 0);
@@ -4149,8 +4149,8 @@ void BSSimpleList_RANK_DATA_Remove(ListNode* list, void* const* item, NodeDelete
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_RANK_DATA_RemoveAll(node, 0);
@@ -4182,13 +4182,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_TESNPC_uint(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_TESNPC_uint(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESNPC_uint
 
@@ -4196,10 +4196,10 @@ void BSTHashMapBase_Remove_TESNPC_uint(UnkOwner* owner, uint64_t* key)
 namespace ns_BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage
 
@@ -4219,15 +4219,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_RANK_DATA_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_RANK_DATA_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
         void* next;
         do {
             void** node = static_cast<void**>(self[1]);
             next = node[1];
             node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self[1], apArg);
             } else {
                 void* p = self[1];
                 if (p != nullptr) {
@@ -4268,7 +4268,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_RANK_DATA_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_RANK_DATA_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -4277,9 +4277,9 @@ void BSSimpleList_RANK_DATA_RemoveHead(ItemList* list, NodeCallback callback, vo
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {
@@ -4327,13 +4327,13 @@ namespace ns_BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESNPC_uint(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -4342,7 +4342,7 @@ bool BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(HashTable* 
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -4350,7 +4350,7 @@ bool BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(HashTable* 
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -4366,13 +4366,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESNPC_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_TESNPC_uint(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator

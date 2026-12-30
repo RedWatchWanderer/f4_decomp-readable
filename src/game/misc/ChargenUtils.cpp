@@ -75,10 +75,10 @@ namespace ns_ChargenUtils_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChargenUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ChargenUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ChargenUtils_lambda_3917b636_operator_call
@@ -90,10 +90,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ChargenUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ChargenUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -187,13 +187,13 @@ struct AppearanceEditor : EditEventSource {
   void *pending;
   AppearanceEditor(void *actor, bool editable);
 };
-AppearanceEditor::AppearanceEditor(void *target, bool edit)
-    : actor(target), source(0), preview(0), previous(0),
+AppearanceEditor::AppearanceEditor(void *arTargetActor, bool abPlayableOnly)
+    : actor(arTargetActor), source(0), preview(0), previous(0),
       features(&BSTScatterTableKernel_deadbeef_BGSChargenUtils), presets(&BSTScatterTableKernel_deadbeef), colors(&BSTScatterTableKernel_deadbeef_uint_int),
       shapes(&BSTScatterTableKernel_deadbeef_BGSCharacterMorph_Group), textures(&BSTScatterTableKernel_deadbeef_BGSCharacterTint_Template_Group), tints(&BSTScatterTableKernel_deadbeef_BGSHeadPart),
       details(&BSTScatterTableKernel_deadbeef_LooksMenuEvent), choicesById(&BSTScatterTableKernel_deadbeef_Preset), currentSelection(0),
       activeIndex(-1), edits(&BSTScatterTableKernel_deadbeef_BSFixedString_float), currentEdit(0), dirty(false),
-      editable(edit), undo(0), redo(0), editing(0), saved(0), pending(0) {
+      editable(abPlayableOnly), undo(0), redo(0), editing(0), saved(0), pending(0) {
   preview = TESDataHandler_CreateFormOfType(45);
   TESForm_SetTemporary(preview);
 }
@@ -471,13 +471,13 @@ struct Global
 
 extern "C" Global* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-void BGSChargenUtils::CopyFromCharacterPreset(uint32_t index)
+void BGSChargenUtils::CopyFromCharacterPreset(uint32_t auiIndex)
 {
     List* list = pCharacterPresetsA;
     int result;
-    if (list != NULL && index < list->count)
+    if (list != NULL && auiIndex < list->count)
     {
-        void* entry = list->entries[index];
+        void* entry = list->entries[auiIndex];
         if (entry != NULL && CopyNPCFaceDataToActor(rTargetActor, entry))
             result = 1;
         else
@@ -486,9 +486,9 @@ void BGSChargenUtils::CopyFromCharacterPreset(uint32_t index)
     else
         result = 0;
 
-    uiLastCharacterPreset = index;
+    uiLastCharacterPreset = auiIndex;
     bNeedsFullUpdate = (uint8_t)result;
-    BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->field349c = index;
+    BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->field349c = auiIndex;
 }
 }   // namespace ns_BGSChargenUtils_CopyFromCharacterPreset
 
@@ -502,7 +502,7 @@ struct BGSChargenUtils {
 };
 
 extern "C" void CopyNPCFaceDataToActor(unsigned __int64, void*);
-void BGSChargenUtils::CopyToActor(unsigned __int64 a) { CopyNPCFaceDataToActor(a, pTargetNPC); }
+void BGSChargenUtils::CopyToActor(unsigned __int64 arCopyTo) { CopyNPCFaceDataToActor(arCopyTo, pTargetNPC); }
 }   // namespace ns_BGSChargenUtils_CopyToActor
 
 // @f4 0x140cacdd0
@@ -1232,11 +1232,11 @@ struct FaceDetailsEditor {
 
 // src: reasoned name. Gives the NPC the face details preset at index (if there is one), marks the NPC's face as
 // changed (change flag 0x800) and remembers that something was edited.
-void FaceDetailsEditor::ApplyFaceDetails(uint32_t index)
+void FaceDetailsEditor::ApplyFaceDetails(uint32_t auiIndex)
 {
     FaceDetailsArray* presets = faceDetails;
-    if (index < presets->base.size) {
-        void* preset = ((void**)presets->heap.data)[index];
+    if (auiIndex < presets->base.size) {
+        void* preset = ((void**)presets->heap.data)[auiIndex];
         if (preset) {
             npc->SetFaceDetails(preset);
             npc->AddChange(0x800);
@@ -1330,10 +1330,10 @@ struct BGSChargenUtils {
 
 void* TESNPC_GetHeadPart_2(void* owner, int index);
 
-uint32_t BGSChargenUtils::GetHeadPartIndex(int index) const
+uint32_t BGSChargenUtils::GetHeadPartIndex(int aeType) const
 {
-    void* target = TESNPC_GetHeadPart_2(pTargetNPC, index);
-    ContainerEntry* entry = (ContainerEntry*)((char*)this + (int64_t)index * 24);
+    void* target = TESNPC_GetHeadPart_2(pTargetNPC, aeType);
+    ContainerEntry* entry = (ContainerEntry*)((char*)this + (int64_t)aeType * 24);
     uint32_t found = UINT32_MAX;
     for (uint32_t i = 0; i < entry->count && found == UINT32_MAX; ++i) {
         if (((void**)entry->items)[i] == target)
@@ -1408,7 +1408,7 @@ struct BGSChargenUtils {
 };
 
 // Put choice `index` of the slot's list on the NPC (or the race default), and record the change.
-void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t index)
+void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t auiIndex)
 {
     LocalItem* oldItem = TESNPC_GetHeadPart_2(npc, slot);
     if (oldItem != NULL)
@@ -1416,9 +1416,9 @@ void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t index)
         TESNPC_RemoveHeadPart(npc, oldItem, true);
     }
     LocalItem* newItem = NULL;
-    if (index < choices[slot].size)
+    if (auiIndex < choices[slot].size)
     {
-        newItem = choices[slot].data[index];
+        newItem = choices[slot].data[auiIndex];
     }
     if (newItem == NULL)
     {
@@ -1822,12 +1822,12 @@ namespace ns_BGSChargenUtils_GetFacialBoneRegionID {
 extern "C" uint32_t TESActorBase_GetSex(void* self);
 extern "C" void* TESRace_GetFacialBoneRegionByIndex(void* self, uint32_t a, uint32_t b);
 
-extern "C" int BGSChargenUtils_GetFacialBoneRegionID(const BGSChargenUtils* self, uint32_t arg)
+extern "C" int BGSChargenUtils_GetFacialBoneRegionID(const BGSChargenUtils* self, uint32_t auiIndex)
 {
     void* p = self->pTargetNPC;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x1b8);
     uint32_t v = TESActorBase_GetSex(p);
-    void* r = TESRace_GetFacialBoneRegionByIndex(q, v, arg);
+    void* r = TESRace_GetFacialBoneRegionByIndex(q, v, auiIndex);
     if (r != nullptr) {
         return *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(r) + 0x88);
     }
@@ -1962,44 +1962,44 @@ void* TESRace_GetFacialBoneRegion_uint(ChannelCatalog* catalog, uint32_t key);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void TESNPC_GetFacialBoneRegionTransform(AnimationGraph* graph, uint32_t key, ChannelValues* values);
 
-float BGSChargenUtils::BGSChargenUtils_GetFacialBoneRegionValue(uint32_t key, int32_t channel)
+float BGSChargenUtils::BGSChargenUtils_GetFacialBoneRegionValue(uint32_t auiID, int32_t aeAxis)
 {
     float result = 0.0f;
-    if (TESRace_GetFacialBoneRegion_uint(this->Graph()->Catalog(), key))
+    if (TESRace_GetFacialBoneRegion_uint(this->Graph()->Catalog(), auiID))
     {
         bool negate = false;
         uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ChannelOverrides mapping;
-        if (this->Overrides().Lookup(key, hash, mapping))
+        BSCRC32_GenerateCRC_2(&hash, auiID, 0);
+        ChannelOverrides kaxisMap;
+        if (this->Overrides().Lookup(auiID, hash, kaxisMap))
         {
-            if (channel <= 5)
+            if (aeAxis <= 5)
             {
-                const int32_t selection = mapping.channel[channel];
-                channel = abs(selection) - 1;
+                const int32_t selection = kaxisMap.channel[aeAxis];
+                aeAxis = abs(selection) - 1;
                 if (selection < 0)
                     negate = true;
             }
         }
 
-        ChannelValues values =
+        ChannelValues ktransform =
         {
             { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z },
             { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z },
             { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z }
         };
-        TESNPC_GetFacialBoneRegionTransform(this->Graph(), key, &values);
-        switch (channel)
+        TESNPC_GetFacialBoneRegionTransform(this->Graph(), auiID, &ktransform);
+        switch (aeAxis)
         {
-        case 0: result = values.translation.x; break;
-        case 1: result = values.translation.y; break;
-        case 2: result = values.translation.z; break;
-        case 3: result = values.rotation.x; break;
-        case 4: result = values.rotation.y; break;
-        case 5: result = values.rotation.z; break;
-        case 6: result = values.scale.x; break;
-        case 7: result = values.scale.y; break;
-        case 8: result = values.scale.z; break;
+        case 0: result = ktransform.translation.x; break;
+        case 1: result = ktransform.translation.y; break;
+        case 2: result = ktransform.translation.z; break;
+        case 3: result = ktransform.rotation.x; break;
+        case 4: result = ktransform.rotation.y; break;
+        case 5: result = ktransform.rotation.z; break;
+        case 6: result = ktransform.scale.x; break;
+        case 7: result = ktransform.scale.y; break;
+        case 8: result = ktransform.scale.z; break;
         }
         if (negate)
             result *= -1.0f;
@@ -2335,11 +2335,11 @@ bool BGSChargenUtils::GetValidBoneRegionScalingAxis(unsigned int auiID, BGSChara
         const AxisRemapMap::Entry* pEntry = kAxisRemaps.Find(auiID, uiHash);
         const bool bFound = pEntry != 0;
         int iAxis = aeAxis;
-        AxisRemap kRemap;
+        AxisRemap kaxisMap;
         if (bFound)
-            kRemap = pEntry->kValue;
+            kaxisMap = pEntry->kValue;
         if (bFound && iAxis <= 5)
-            iAxis = abs(kRemap.iAxis[iAxis]) - 1;
+            iAxis = abs(kaxisMap.iAxis[iAxis]) - 1;
         bValid = (pRegion->GetEffectiveAxes() & (1 << iAxis)) > 0;
     }
     return bValid;
@@ -3444,10 +3444,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, uint32_t key)
+void* ScatterTableFindValue(Owner* table, uint32_t auiRegionID)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(auiRegionID);
     if (e)
         value = e->value;
     return value;
@@ -3505,20 +3505,20 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void BGSChargenUtils::ResetFacialBoneRegion(unsigned int region)
+void BGSChargenUtils::ResetFacialBoneRegion(unsigned int auiID)
 {
-    BGSCharacterMorph::Transform transform;
-    transform.unknown000[0] = NiPoint3_ZERO;
-    transform.unknown000[1] = NiPoint3_ZERO_y;
-    transform.unknown000[2] = NiPoint3_ZERO_z;
-    transform.unknown00c[0] = NiPoint3_ZERO;
-    transform.unknown00c[1] = NiPoint3_ZERO_y;
-    transform.unknown00c[2] = NiPoint3_ZERO_z;
-    transform.ClearDataComponent[0] = NiPoint3_ZERO;
-    transform.ClearDataComponent[1] = NiPoint3_ZERO_y;
-    transform.ClearDataComponent[2] = NiPoint3_ZERO_z;
+    BGSCharacterMorph::Transform kidentity;
+    kidentity.unknown000[0] = NiPoint3_ZERO;
+    kidentity.unknown000[1] = NiPoint3_ZERO_y;
+    kidentity.unknown000[2] = NiPoint3_ZERO_z;
+    kidentity.unknown00c[0] = NiPoint3_ZERO;
+    kidentity.unknown00c[1] = NiPoint3_ZERO_y;
+    kidentity.unknown00c[2] = NiPoint3_ZERO_z;
+    kidentity.ClearDataComponent[0] = NiPoint3_ZERO;
+    kidentity.ClearDataComponent[1] = NiPoint3_ZERO_y;
+    kidentity.ClearDataComponent[2] = NiPoint3_ZERO_z;
 
-    npc->SetFacialBoneRegionTransform(region, transform);
+    npc->SetFacialBoneRegionTransform(auiID, kidentity);
     bNeedsFaceUpdate = 1;
     npc->AddChange(0x800);
 }
@@ -3651,7 +3651,7 @@ public:
 
 void BGSChargenUtils::ResetFacialBoneRegions()
 {
-    BGSCharacterMorph::Transform kIdentity;
+    BGSCharacterMorph::Transform ktransform;
     TESRace* pRace = pTargetNPC->pRace;
     FaceRelatedData* pFaceData = pRace->pFaceRelatedData[pTargetNPC->GetSex()];
     if (pFaceData && pFaceData->pFacialBoneRegionsA)
@@ -3659,7 +3659,7 @@ void BGSChargenUtils::ResetFacialBoneRegions()
         BSTArray<BGSFacialBoneRegion*>& rRegions = *pFaceData->pFacialBoneRegionsA;
         for (BGSFacialBoneRegion** pIter = rRegions.begin(), **pLast = rRegions.end(); pIter != pLast; ++pIter)
         {
-            pTargetNPC->SetFacialBoneRegionTransform((*pIter)->uiID, kIdentity);
+            pTargetNPC->SetFacialBoneRegionTransform((*pIter)->uiID, ktransform);
         }
     }
     pTargetNPC->AddChange(TESNPC::CHANGE_NPC_FACE);
@@ -4432,11 +4432,11 @@ struct BGSChargenUtils {
 };
 const char* BGSLocalizedString_QString(const void* id);
 
-const char* BGSChargenUtils::GetFacePartCustomizationEntryName(uint32_t rowIndex, uint32_t entryIndex) {
-    if (rowIndex < FacePartCustomizationGroupEntriesA_iSize) {
-        TextRow* row = FacePartCustomizationGroupEntriesA_pBuffer[rowIndex];
-        if (entryIndex < row->count) {
-            TextEntry* entry = row->entries[entryIndex];
+const char* BGSChargenUtils::GetFacePartCustomizationEntryName(uint32_t auiGroupIndex, uint32_t auiEntryIndex) {
+    if (auiGroupIndex < FacePartCustomizationGroupEntriesA_iSize) {
+        TextRow* row = FacePartCustomizationGroupEntriesA_pBuffer[auiGroupIndex];
+        if (auiEntryIndex < row->count) {
+            TextEntry* entry = row->entries[auiEntryIndex];
             if (entry != nullptr) {
                 return BGSLocalizedString_QString(&entry->id);
             }
@@ -4737,14 +4737,14 @@ extern "C" void* BGSCharacterTint_Entries_GetEntryByID(void* pTable, uint16_t ui
 extern "C" float real_3c23d70a;
 
 // Returns the element's scaled value or its virtual fallback.  src: reasoned name
-float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t iLevel, uint32_t iIndex)
+float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex, uint32_t auiEntryIndex)
 {
-    if (iLevel >= FacePartCustomizationGroupEntriesA_iSize ||
-        iIndex >= FacePartCustomizationGroupEntriesA_pBuffer[iLevel]->m_uiCount)
+    if (auiGroupIndex >= FacePartCustomizationGroupEntriesA_iSize ||
+        auiEntryIndex >= FacePartCustomizationGroupEntriesA_pBuffer[auiGroupIndex]->m_uiCount)
         return 0.0f;
 
-    ElementLevel* pLevel = FacePartCustomizationGroupEntriesA_pBuffer[iLevel];
-    Element* pElement = pLevel->m_apElements[iIndex];
+    ElementLevel* pLevel = FacePartCustomizationGroupEntriesA_pBuffer[auiGroupIndex];
+    Element* pElement = pLevel->m_apElements[auiEntryIndex];
     if (pElement != NULL)
     {
         void* pTable = pTargetNPC->pTintingData;
@@ -5252,11 +5252,11 @@ extern "C" {
     extern const char* BGSLocalizedString_QString(const void* str);
 }
 
-extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(const BGSChargenUtils* self, uint32_t index)
+extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(const BGSChargenUtils* self, uint32_t aGroupIndex)
 {
-    if (index < self->FaceExtraGroupsA_iSize)
+    if (aGroupIndex < self->FaceExtraGroupsA_iSize)
     {
-        void* item = (void*)self->FaceExtraGroupsA_pBuffer[index];
+        void* item = (void*)self->FaceExtraGroupsA_pBuffer[aGroupIndex];
         return BGSLocalizedString_QString(item);
     }
 
@@ -5280,11 +5280,11 @@ struct DataItem
     uint32_t value;
 };
 
-extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(const BGSChargenUtils* self, uint32_t index)
+extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(const BGSChargenUtils* self, uint32_t aGroupIndex)
 {
-    if (index < self->FaceExtraGroupsA_iSize)
+    if (aGroupIndex < self->FaceExtraGroupsA_iSize)
     {
-        DataItem* item = (DataItem*)self->FaceExtraEntriesA_pBuffer[index];
+        DataItem* item = (DataItem*)self->FaceExtraEntriesA_pBuffer[aGroupIndex];
         return item->value;
     }
 
@@ -5446,17 +5446,17 @@ TintEntry* BGSCharacterTint_Entries_GetEntryByID(TintEntries* entries, uint16_t 
 Entry* TESRace_GetTintingTemplateEntryByID(Race* race, uint16_t id);
 
 // src: PC_PDB_2019 0x140cb00d0
-float BGSChargenUtils::GetFaceExtraIntensity(uint32_t groupIndex, uint32_t entryIndex, bool includeTemp)
+float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntryIndex, bool abIncludeTempDetail)
 {
     float intensity = 0.0f;
 
-    if (groupIndex < FaceExtraEntriesA.count &&
-        (includeTemp || entryIndex != uiTempFaceExtra))
+    if (aGroupIndex < FaceExtraEntriesA.count &&
+        (abIncludeTempDetail || aEntryIndex != uiTempFaceExtra))
     {
-        FaceExtraGroup* group = FaceExtraEntriesA.entries[groupIndex];
-        if (group != 0 && entryIndex < group->count)
+        FaceExtraGroup* group = FaceExtraEntriesA.entries[aGroupIndex];
+        if (group != 0 && aEntryIndex < group->count)
         {
-            TemplateEntry* entry = group->entries[entryIndex];
+            TemplateEntry* entry = group->entries[aEntryIndex];
             if (entry != 0)
             {
                 TintEntries* extraEntries;
@@ -5525,15 +5525,15 @@ struct BGSChargenUtils
     uint32_t GetFaceExtraColorCount(uint32_t row, uint32_t column);
 };
 
-uint32_t BGSChargenUtils::GetFaceExtraColorCount(uint32_t row, uint32_t column)
+uint32_t BGSChargenUtils::GetFaceExtraColorCount(uint32_t aGroupIndex, uint32_t aEntryIndex)
 {
     uint32_t result = 0;
-    if (row < FaceExtraEntriesA_iSize)
+    if (aGroupIndex < FaceExtraEntriesA_iSize)
     {
-        Row* r = FaceExtraEntriesA_pBuffer[row];
+        Row* r = FaceExtraEntriesA_pBuffer[aGroupIndex];
         if (r)
         {
-            Entry* e = r->Get(column);
+            Entry* e = r->Get(aEntryIndex);
             if (e)
             {
                 uint32_t kind = e->kind;
@@ -5581,14 +5581,14 @@ struct BGSChargenUtils
 };
 
 // The localised text of entry [group][index], or null.
-const char* BGSChargenUtils::BGSChargenUtils_GetFaceExtraName(uint32_t group, uint32_t index) const
+const char* BGSChargenUtils::BGSChargenUtils_GetFaceExtraName(uint32_t aGroupIndex, uint32_t aEntryIndex) const
 {
-    if (group < FaceExtraEntriesA_iSize)
+    if (aGroupIndex < FaceExtraEntriesA_iSize)
     {
-        Array<char*>* entries = FaceExtraEntriesA_pBuffer[group];
-        if (entries && index < entries->count)
+        Array<char*>* entries = FaceExtraEntriesA_pBuffer[aGroupIndex];
+        if (entries && aEntryIndex < entries->count)
         {
-            char* entry = entries->data[index];
+            char* entry = entries->data[aEntryIndex];
             if (entry)
             {
                 return GetTextAfterLocalizationId(*(const detail::BSFixedString<char, true>*)(entry + 8));
@@ -5820,20 +5820,20 @@ extern void TESNPC_SetTintingData(void* a, unsigned short b, float c, unsigned i
 extern void* Actor_GetNPC(void* mgr);
 extern void PlayerCharacter_SetTintingData(void* mgr, unsigned short b, float c, unsigned int d);
 
-void Host::Apply(unsigned int bIdx, unsigned int nIdx, unsigned int eIdx) {
-    if (bIdx < bucketCount) {
-        Bucket* b = buckets[bIdx];
-        if (b && nIdx < b->count) {
+void Host::Apply(unsigned int aGroupIndex, unsigned int aEntryIndex, unsigned int aColorIndex) {
+    if (aGroupIndex < bucketCount) {
+        Bucket* b = buckets[aGroupIndex];
+        if (b && aEntryIndex < b->count) {
             BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->lock.Lock();
-            Node* n = b->nodes[nIdx];
+            Node* n = b->nodes[aEntryIndex];
             if (n && ((unsigned int)(n->type - 7) <= 6 || n->type == 0xf)) {
-                Entry* e = &n->entries[eIdx];
+                Entry* e = &n->entries[aColorIndex];
                 SubItem* it = e->item;
                 float f = e->f;
                 unsigned int val = (it->flags & 2) ? 0 : it->unk30;
                 TESNPC_SetTintingData(unk60, n->unk1c, f, val);
                 if (Actor_GetNPC(pPlayer_2) == unk60) {
-                    SubItem* it2 = n->entries[eIdx].item;
+                    SubItem* it2 = n->entries[aColorIndex].item;
                     unsigned int val2 = (it2->flags & 2) ? 0 : it2->unk30;
                     PlayerCharacter_SetTintingData(pPlayer_2, n->unk1c, f, val2);
                 }
@@ -5956,11 +5956,11 @@ void TESNPC_SetTintingData(void*, int, float, int);
 void* Actor_GetNPC(void*);
 void PlayerCharacter_SetTintingData(void*, int, float, int);
 
-void BGSChargenUtils::RemoveTemporaryFaceExtra(unsigned int apArg2)
+void BGSChargenUtils::RemoveTemporaryFaceExtra(unsigned int aCurrentGroupIndex)
 {
-    if ((unsigned int)apArg2 < FaceExtraEntriesA_iSize && (((void**)FaceExtraEntriesA_pBuffer)[(unsigned int)apArg2]) != 0)
+    if ((unsigned int)aCurrentGroupIndex < FaceExtraEntriesA_iSize && (((void**)FaceExtraEntriesA_pBuffer)[(unsigned int)aCurrentGroupIndex]) != 0)
     {
-        Object2* sub = (Object2*)(((void**)FaceExtraEntriesA_pBuffer)[(unsigned int)apArg2]);
+        Object2* sub = (Object2*)(((void**)FaceExtraEntriesA_pBuffer)[(unsigned int)aCurrentGroupIndex]);
         if (uiTempFaceExtra < sub->m10)
         {
             Object3* sub2 = (Object3*)(((void**)sub->m0)[(unsigned int)uiTempFaceExtra]);
@@ -6833,9 +6833,9 @@ struct Object;
 void Actor_Reset3D(Object* object, void* a, void* b, bool c, uint32_t d);
 
 // Calls the worker with defaults.
-void ForceFullUpdateHelper(Object* object)
+void ForceFullUpdateHelper(Object* arActor)
 {
-    Actor_Reset3D(object, 0, 0, true, 0);
+    Actor_Reset3D(arActor, 0, 0, true, 0);
 }
 }   // namespace ns_ForceFullUpdateHelper
 
@@ -6915,7 +6915,7 @@ struct Type3_8
 float BSRandom_FloatNeg1To1();
 void TESNPC_SetFacialBoneRegionTransform(unsigned __int64, unsigned int, Type2_0*);
 
-unsigned int ChargenUtils_lambda_3a03efb2_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int ChargenUtils_lambda_3a03efb2_operator_call(Object* apThis, Arg1* apRegion)
 {
 	float floatNeg1To = BSRandom_FloatNeg1To1();
 	apThis->p0->f0 = floatNeg1To;
@@ -6933,7 +6933,7 @@ unsigned int ChargenUtils_lambda_3a03efb2_operator_call(Object* apThis, Arg1* ap
 	apThis->p0->f20 = floatNeg1To7;
 	apThis->p0->f1c = floatNeg1To7;
 	apThis->p0->f18 = floatNeg1To7;
-	TESNPC_SetFacialBoneRegionTransform(apThis->p8->u60, apArg1->u88, apThis->p0);
+	TESNPC_SetFacialBoneRegionTransform(apThis->p8->u60, apRegion->u88, apThis->p0);
 	return 1;
 }
 }   // namespace ns_ChargenUtils_lambda_3a03efb2_operator_call
@@ -6956,10 +6956,10 @@ struct FormOrderCompare
     int ChargenUtils_lambda_842d50aa_operator_call(const TESForm* first, const TESForm* second) const;
 };
 
-int FormOrderCompare::ChargenUtils_lambda_842d50aa_operator_call(const TESForm* first, const TESForm* second) const
+int FormOrderCompare::ChargenUtils_lambda_842d50aa_operator_call(const TESForm* apForm1, const TESForm* apForm2) const
 {
-    int firstIndex = first ? (*order)->BGSListForm_GetItemIndex(first) : -2;
-    int secondIndex = second ? (*order)->BGSListForm_GetItemIndex(second) : -2;
+    int firstIndex = apForm1 ? (*order)->BGSListForm_GetItemIndex(apForm1) : -2;
+    int secondIndex = apForm2 ? (*order)->BGSListForm_GetItemIndex(apForm2) : -2;
     if (firstIndex < secondIndex)
         return -1;
     return firstIndex > secondIndex;
@@ -7046,19 +7046,19 @@ static inline bool AddPartX(HeadPartList& kList, BGSHeadPart* apPart)
     return true;
 }
 
-int Functor::ChargenUtils_lambda_ba2194f8_operator_call(BGSHeadPart* apPart)
+int Functor::ChargenUtils_lambda_ba2194f8_operator_call(BGSHeadPart* apForm)
 {
     int bResult = 1;
-    if (BGSHeadPart_GetMustHeadPartBeUnique(apPart->iType) && apPart->BGSHeadPart_GetIsValidForRace(m_race))
+    if (BGSHeadPart_GetMustHeadPartBeUnique(apForm->iType) && apForm->BGSHeadPart_GetIsValidForRace(m_race))
     {
         bool bFits;
         if (!m_gender)
-            bFits = !(((unsigned int)apPart->cFlags >> 2) & 1);
+            bFits = !(((unsigned int)apForm->cFlags >> 2) & 1);
         else
-            bFits = !(((unsigned int)apPart->cFlags >> 1) & 1);
-        if (bFits && (!m_store->bTestConditions || (apPart->BGSHeadPart_IsPlayable() && apPart->kCondition.TESCondition_IsTrue_TESObjectREFR(m_store->pRef, m_ref))))
+            bFits = !(((unsigned int)apForm->cFlags >> 1) & 1);
+        if (bFits && (!m_store->bTestConditions || (apForm->BGSHeadPart_IsPlayable() && apForm->kCondition.TESCondition_IsTrue_TESObjectREFR(m_store->pRef, m_ref))))
         {
-            HeadPartList& kList = m_store->kParts[apPart->iType];
+            HeadPartList& kList = m_store->kParts[apForm->iType];
             const uint32_t uiCapacity = kList.allocator.capacity;
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(&kList.allocator);
             const uint32_t uiIndex = kList.base.AddUninitialized(kFunctor, uiCapacity, sizeof(BGSHeadPart*));
@@ -7066,7 +7066,7 @@ int Functor::ChargenUtils_lambda_ba2194f8_operator_call(BGSHeadPart* apPart)
             {
                 BGSHeadPart** ppSlot = reinterpret_cast<BGSHeadPart**>(kList.allocator.data) + uiIndex;
                 if (ppSlot)
-                    *ppSlot = apPart;
+                    *ppSlot = apForm;
             }
         }
     }
@@ -7417,13 +7417,13 @@ static inline uint32_t Hash(int32_t value)
 }
 
 // Inserts the request's value into the context's hash set.  src: reasoned name
-int ChargenUtils_lambda_00ea0c62_operator_call(Params* params, Ctx* ctx)
+int ChargenUtils_lambda_00ea0c62_operator_call(Params* params, Ctx* apGroup)
 {
-    if (ctx->count <= 0u)
+    if (apGroup->count <= 0u)
         goto fail;
 
     Inner* inner = *params->inner;
-    Other* other = *ctx->other;
+    Other* other = *apGroup->other;
     if (other->key != inner->key)
         goto fail;
 
@@ -7432,7 +7432,7 @@ int ChargenUtils_lambda_00ea0c62_operator_call(Params* params, Ctx* ctx)
     uint32_t hash = Hash(value);
 
     uint8_t inserted;
-    while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(set, set->table, hash, &value, &ctx, &inserted))
+    while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(set, set->table, hash, &value, &apGroup, &inserted))
         BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(set);
 
     return 0;
@@ -7486,14 +7486,14 @@ struct Request {
     int mode;
 };
 
-void ChargenUtils_lambda_baecf9f4_operator_call(Request* request, Object_BSTextureArray_StaticTextureIndexed_ctor** out)
+void ChargenUtils_lambda_baecf9f4_operator_call(Request* request, Object_BSTextureArray_StaticTextureIndexed_ctor** aspTexture)
 {
     Object_BSTextureArray_StaticTextureIndexed_ctor* object = new Object_BSTextureArray_StaticTextureIndexed_ctor(uiMaxNumberFaceGenDetailsTextures_uValue_str, 1, request->mode == 1);
-    Object_BSTextureArray_StaticTextureIndexed_ctor* old = *out;
+    Object_BSTextureArray_StaticTextureIndexed_ctor* old = *aspTexture;
     if (old != object) {
         if (object)
             _InterlockedIncrement(&object->refCount);
-        *out = object;
+        *aspTexture = object;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -7511,9 +7511,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ChargenUtils_lambda_59ca4cf5_operator_call(HandleOwner* owner, void** handle)
+bool ChargenUtils_lambda_59ca4cf5_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -7527,10 +7527,10 @@ namespace ns_ChargenUtils_lambda_a5562af7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChargenUtils_lambda_a5562af7_operator_call(unsigned int* apValue, void** appObject)
+bool ChargenUtils_lambda_a5562af7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ChargenUtils_lambda_a5562af7_operator_call
@@ -7541,9 +7541,9 @@ namespace ns_ChargenUtils_lambda_30ad0095_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ChargenUtils_lambda_30ad0095_operator_call(void*, void** handle)
+bool ChargenUtils_lambda_30ad0095_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ChargenUtils_lambda_30ad0095_operator_call
@@ -7553,9 +7553,9 @@ namespace ns_ChargenUtils_lambda_30ad0095_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ChargenUtils_lambda_30ad0095_helper_func_cdecl(void* apArg)
+bool ChargenUtils_lambda_30ad0095_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ChargenUtils_lambda_30ad0095_helper_func_cdecl
@@ -7567,10 +7567,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ChargenUtils_lambda_972f113a_operator_call(void* context, ManagedObject* const& object)
+bool ChargenUtils_lambda_972f113a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -7587,10 +7587,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ChargenUtils_lambda_972f113a_helper_func_cdecl(ManagedObject* const& object)
+bool ChargenUtils_lambda_972f113a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -7613,10 +7613,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ChargenUtils_lambda_c9d60f97_operator_call(TypeMatcher* matcher, Form** slot)
+int ChargenUtils_lambda_c9d60f97_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ChargenUtils_lambda_c9d60f97_operator_call
@@ -7649,9 +7649,9 @@ struct Functor
     }
 };
 
-uint32_t ChargenUtils_lambda_00ef01ce_operator_call(Functor* self, Form** form)
+uint32_t ChargenUtils_lambda_00ef01ce_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ChargenUtils_lambda_00ef01ce_operator_call
 
@@ -8208,13 +8208,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils
@@ -8439,24 +8439,24 @@ inline void Swap(T& a, T& b)
 }
 
 // Quicksort partition step around the item at `lo`; returns the pivot's final index.
-uint32_t ArrayPartitionRecursive_Group(ItemArray& items, ItemCompare compare, uint32_t lo, uint32_t hi)
+uint32_t ArrayPartitionRecursive_Group(ItemArray& arArray, ItemCompare arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    uint64_t first = lo;
-    Item*& pivot = items.data[first];
-    while (lo < hi) {
-        while (lo < hi && compare(items.data[hi], pivot) > 0)
-            --hi;
-        while (lo < hi && compare(items.data[lo], pivot) <= 0)
-            ++lo;
-        if (lo < hi)
-            Swap(items.data[lo], items.data[hi]);
+    uint64_t first = aiLowIndex;
+    Item*& pivot = arArray.data[first];
+    while (aiLowIndex < aiHighIndex) {
+        while (aiLowIndex < aiHighIndex && arFunctor(arArray.data[aiHighIndex], pivot) > 0)
+            --aiHighIndex;
+        while (aiLowIndex < aiHighIndex && arFunctor(arArray.data[aiLowIndex], pivot) <= 0)
+            ++aiLowIndex;
+        if (aiLowIndex < aiHighIndex)
+            Swap(arArray.data[aiLowIndex], arArray.data[aiHighIndex]);
     }
-    Item** a = &items.data[first];
-    Item** b = &items.data[hi];
+    Item** a = &arArray.data[first];
+    Item** b = &arArray.data[aiHighIndex];
     Item* tmp = *a;
     *a = *b;
     *b = tmp;
-    return hi;
+    return aiHighIndex;
 }
 }   // namespace ns_ArrayPartitionRecursive_Group
 
@@ -8464,17 +8464,17 @@ uint32_t ArrayPartitionRecursive_Group(ItemArray& items, ItemCompare compare, ui
 namespace ns_ArrayQuickSortRecursive_lambda_1d5dc46a {
 unsigned int ArrayPartitionRecursive_lambda_1d5dc46a(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_1d5dc46a(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_1d5dc46a(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_1d5dc46a(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_1d5dc46a(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_1d5dc46a(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_1d5dc46a(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_1d5dc46a
@@ -8483,17 +8483,17 @@ void ArrayQuickSortRecursive_lambda_1d5dc46a(SortedRange* range, void* items, un
 namespace ns_ArrayQuickSortRecursive_BGSColorForm {
 unsigned int ArrayPartitionRecursive_BGSColorForm(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BGSColorForm(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_BGSColorForm(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BGSColorForm(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_BGSColorForm(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_BGSColorForm(range, items, low, split - 1);
+            ArrayQuickSortRecursive_BGSColorForm(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSColorForm
@@ -8502,17 +8502,17 @@ void ArrayQuickSortRecursive_BGSColorForm(SortedRange* range, void* items, unsig
 namespace ns_ArrayQuickSortRecursive_BGSHeadPart {
 unsigned int ArrayPartitionRecursive_BGSHeadPart(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BGSHeadPart(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_BGSHeadPart(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BGSHeadPart(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_BGSHeadPart(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_BGSHeadPart(range, items, low, split - 1);
+            ArrayQuickSortRecursive_BGSHeadPart(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSHeadPart
@@ -8521,17 +8521,17 @@ void ArrayQuickSortRecursive_BGSHeadPart(SortedRange* range, void* items, unsign
 namespace ns_ArrayQuickSortRecursive_Group {
 unsigned int ArrayPartitionRecursive_Group(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_Group(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_Group(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_Group(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_Group(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_Group(range, items, low, split - 1);
+            ArrayQuickSortRecursive_Group(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_Group
@@ -8562,11 +8562,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_BGSCharacterMorph_Group_BSIntToType(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_BGSCharacterMorph_Group_BSIntToType(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_BGSCharacterMorph_Group_BSIntToType
 
@@ -8596,11 +8596,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_BSTArray_BGSCharacterTint_Template_Entry_uint_BSIntToType(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_BSTArray_BGSCharacterTint_Template_Entry_uint_BSIntToType(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSTArray_BGSCharacterTint_Template_Entry_uint_BSIntToType
 
@@ -8626,13 +8626,13 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-void ItemArray::ClearArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator(bool release)
+void ItemArray::ClearArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (Item* item : *this)
         delete item;
     if (allocator.data)
     {
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -8647,8 +8647,8 @@ void BSTArrayHeapAllocator_Deallocate(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ClearArray_BGSCharacterTint(char* arArray, uint8_t abFreeMemory)
 {
-    uint64_t out1;
-    BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(arArray, &out1);
+    uint64_t deleter;
+    BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(arArray, &deleter);
     char* value2 = *reinterpret_cast<char**>(arArray);
     if (value2 != 0) {
         if (abFreeMemory != 0) {
@@ -8666,10 +8666,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSColorForm_ArrayEqualFunctor_BSTArray_ChargenUtils(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSColorForm_ArrayEqualFunctor_BSTArray_ChargenUtils(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -8684,10 +8684,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSColorForm_ArrayEqualFunctor_BSTArray_ChargenUtils_2(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSColorForm_ArrayEqualFunctor_BSTArray_ChargenUtils_2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -8703,11 +8703,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSColorForm_BSTArrayHeapAllocator_BGSColorForm_ChargenUtils(PointerArray* array, void* const& item)
+int32_t Find_BGSColorForm_BSTArrayHeapAllocator_BGSColorForm_ChargenUtils(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8723,11 +8723,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSColorForm_BSTArrayHeapAllocator_BGSColorForm_ChargenUtils_2(PointerArray* array, void* const& item)
+int32_t Find_BGSColorForm_BSTArrayHeapAllocator_BGSColorForm_ChargenUtils_2(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8742,10 +8742,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSCharacterTint_Template_Group_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSCharacterTint_Template_Group_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -8761,11 +8761,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSCharacterTint_Template_Group_BSTArray(PointerArray* array, void* const& item)
+int32_t Find_BGSCharacterTint_Template_Group_BSTArray(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8911,13 +8911,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_lambda_00ea0c62(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_lambda_00ea0c62(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = ChargenUtils_lambda_00ea0c62_operator_call(context, *it);
+        result = ChargenUtils_lambda_00ea0c62_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -8943,13 +8943,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_lambda_3a03efb2(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_lambda_3a03efb2(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = ChargenUtils_lambda_3a03efb2_operator_call(context, *it);
+        result = ChargenUtils_lambda_3a03efb2_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -8975,13 +8975,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_lambda_5214f09a(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_lambda_5214f09a(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = ChargenUtils_lambda_5214f09a_operator_call(context, *it);
+        result = ChargenUtils_lambda_5214f09a_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -9007,13 +9007,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_lambda_8c000339(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_lambda_8c000339(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = ChargenUtils_lambda_8c000339_operator_call(context, *it);
+        result = ChargenUtils_lambda_8c000339_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -9060,13 +9060,13 @@ struct BoneRegionArray
     uint32_t count;
 };
 
-uint32_t BSTArray_ForEach_lambda_c78a9c10(BoneRegionArray* regionArray, FacialData* source)
+uint32_t BSTArray_ForEach_lambda_c78a9c10(BoneRegionArray* regionArray, FacialData* functor)
 {
     BoneRegion** current = regionArray->count == 0 ? 0 : regionArray->items;
     BoneRegion** end = regionArray->count == 0 ? 0 : regionArray->items + regionArray->count;
     for (; current != end; ++current)
     {
-        source->holder->pTargetNPC->SetFacialBoneRegionTransform((*current)->unknown088, *source->transform);
+        functor->holder->pTargetNPC->SetFacialBoneRegionTransform((*current)->unknown088, *functor->transform);
     }
     return 1;
 }
@@ -9088,10 +9088,10 @@ struct TESDataHandler {
 
 int ChargenUtils_lambda_ba2194f8_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && ChargenUtils_lambda_ba2194f8_operator_call(context, item) == 0) {
+        if (item != nullptr && ChargenUtils_lambda_ba2194f8_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -9441,13 +9441,13 @@ struct Map {
     bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -9457,7 +9457,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Gr
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -9481,17 +9481,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -9502,7 +9502,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_C
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2
@@ -9525,17 +9525,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template_ChargenUtils(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template_ChargenUtils(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -9546,7 +9546,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template_ChargenUtils
@@ -9568,13 +9568,13 @@ struct Map {
     bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -9584,7 +9584,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacte
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -9682,7 +9682,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BGSCharacterMorph_Group(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSCharacterMorph_Group(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -9690,12 +9690,12 @@ void BSTScatterTableBase_KillTable_BGSCharacterMorph_Group(PoolOwner* owner, voi
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9722,7 +9722,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Group(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Group(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -9730,12 +9730,12 @@ void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Group(PoolOwner* ow
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9801,7 +9801,7 @@ struct ScatterTable {
 };
 
 // Passes every used entry to visit and empties it, then optionally frees the entry block.
-void ScatterTable::BSTScatterTableBase_KillTable_BGSChargenUtils(ScatterEntryVisitor visit, bool freeMemory)
+void ScatterTable::BSTScatterTableBase_KillTable_BGSChargenUtils(ScatterEntryVisitor aFunctor, bool abFreeMemory)
 {
     ScatterEntry* entry = entries;
     if (entry) {
@@ -9809,12 +9809,12 @@ void ScatterTable::BSTScatterTableBase_KillTable_BGSChargenUtils(ScatterEntryVis
         while (remaining) {
             --remaining;
             if (entry->next) {
-                visit(&entry->key, &entry->value);
+                aFunctor(&entry->key, &entry->value);
                 entry->next = 0;
             }
             ++entry;
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             FreeMemory(entries);
             capacity = 0;
             entries = 0;
@@ -9855,7 +9855,7 @@ struct OwnerStub
 };
 
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void OwnerStub::BSTScatterTableBase_KillTable_LooksMenuEvent(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag)
+void OwnerStub::BSTScatterTableBase_KillTable_LooksMenuEvent(void (*aFunctor)(NodeStub *, unsigned int *), unsigned char abFreeMemory)
 {
     NodeStub *node = this->list;
 
@@ -9864,13 +9864,13 @@ void OwnerStub::BSTScatterTableBase_KillTable_LooksMenuEvent(void (*callback)(No
         while (count != 0) {
             --count;
             if (node->field8 != 0) {
-                callback(node, &node->field4);
+                aFunctor(node, &node->field4);
                 node->field8 = 0;
             }
             ++node;
         }
 
-        if (freeFlag) {
+        if (abFreeMemory) {
             void *block = this->list;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9898,7 +9898,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -9906,12 +9906,12 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9938,7 +9938,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Entry(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Entry(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -9946,12 +9946,12 @@ void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Entry(PoolOwner* ow
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9998,7 +9998,7 @@ void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
 struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
-void BSTScatterTableBase_KillTable_BSFixedString_float(HashMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_BSFixedString_float(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -10007,13 +10007,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_float(HashMap* map, EntryCallba
             do {
                 --remaining;
                 if (entry->next != 0) {
-                    callback(entry->key, &entry->value);
+                    aFunctor(entry->key, &entry->value);
                     entry->next = 0;
                 }
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeBuckets) {
+        if (abFreeMemory) {
             entry = map->buckets;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10054,7 +10054,7 @@ extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(Container* container, int unused, bool freeStorage)
+void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(Container* container, int aFunctor, bool abFreeMemory)
 {
     Entry* entries = container->entries;
     if (entries) {
@@ -10076,7 +10076,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage) {
+        if (abFreeMemory) {
             void* storage = container->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10097,17 +10097,17 @@ namespace ns_QuickSort_Entry {
 uint32_t ArrayPartitionRecursive_lambda_1d5dc46a(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_1d5dc46a(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_Entry(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_Entry(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_1d5dc46a(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_1d5dc46a(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_1d5dc46a(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_1d5dc46a(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_1d5dc46a(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_1d5dc46a(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -10119,17 +10119,17 @@ namespace ns_QuickSort_BGSColorForm_lambda_842d50aa_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_BGSColorForm(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BGSColorForm(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BGSColorForm_lambda_842d50aa_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_BGSColorForm_lambda_842d50aa_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BGSColorForm(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_BGSColorForm(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BGSColorForm(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_BGSColorForm(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BGSColorForm(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_BGSColorForm(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -10141,17 +10141,17 @@ namespace ns_QuickSort_BGSHeadPart_lambda_842d50aa_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_BGSHeadPart(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BGSHeadPart(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BGSHeadPart_lambda_842d50aa_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_BGSHeadPart_lambda_842d50aa_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BGSHeadPart(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_BGSHeadPart(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BGSHeadPart(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_BGSHeadPart(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BGSHeadPart(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_BGSHeadPart(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -10163,17 +10163,17 @@ namespace ns_QuickSort_Group {
 uint32_t ArrayPartitionRecursive_Group(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_Group(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_Group(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_Group(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_Group(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_Group(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_Group(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_Group(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_Group(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_Group(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -10221,19 +10221,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCharacterMorph_Group(table, entries);
@@ -10242,7 +10242,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFuncto
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -10250,7 +10250,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFuncto
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -10302,19 +10302,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Template_Group(table, entries);
@@ -10323,7 +10323,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousVal
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -10331,7 +10331,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousVal
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -10384,19 +10384,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_LooksMenuEvent(table, entries);
@@ -10405,7 +10405,7 @@ bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunct
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -10413,7 +10413,7 @@ bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunct
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -10449,21 +10449,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -10477,7 +10477,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSChara
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -10489,7 +10489,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSChara
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -10524,21 +10524,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -10552,7 +10552,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -10564,7 +10564,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -10607,12 +10607,12 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFuncto
 void BSTScatterTableBase_Rehash_BGSCharacterMorph_Group(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSCharacterMorph_Group(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableKernel
@@ -10633,12 +10633,12 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousVal
 void BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSCharacterTint_ChargenUtils(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSCharacterTint_ChargenUtils(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSCharacterTint_ChargenUtils
@@ -10659,12 +10659,12 @@ bool BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousV
 void BSTScatterTableBase_Rehash_BGSChargenUtils(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSChargenUtils_AxisRemappingData_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSChargenUtils_AxisRemappingData_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSChargenUtils(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSChargenUtils_AxisRemappingData_BSTScatterTableKernel
@@ -10685,12 +10685,12 @@ bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunct
 void BSTScatterTableBase_Rehash_LooksMenuEvent(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_LooksMenuEvent_EventType_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_LooksMenuEvent_EventType_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_LooksMenuEvent(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_LooksMenuEvent_EventType_BSTScatterTableKernel
@@ -10702,12 +10702,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_Preset(table);
     }
 }
@@ -10720,12 +10720,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Entry(table);
     }
 }
@@ -10816,12 +10816,12 @@ public:
 };
 
 // Builds the array with room for the requested number of records and returns it.
-RecordArray* BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_ctor_uint(RecordArray* array, uint32_t initialCapacity)
+RecordArray* BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_ctor_uint(RecordArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->base, &reserve, initialCapacity, 32);
+    BSTArrayBase_InitialReserve(&array->base, &reserve, aiReserveSize, 32);
     return array;
 }
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_ctor_uint
@@ -11656,23 +11656,23 @@ struct GuardedArray {
 };
 
 // src: reasoned name - clears the guarded array and registers the change.
-int ClearAndNotifyGuardedArray(void*, GuardedArray* obj)
+int ClearAndNotifyGuardedArray(void*, GuardedArray* apThing)
 {
-    if (!obj)
+    if (!apThing)
         return 1;
 
-    if (obj->allocator.data) {
-        obj->allocator.Deallocate();
-        obj->count = 0;
+    if (apThing->allocator.data) {
+        apThing->allocator.Deallocate();
+        apThing->count = 0;
     }
 
-    BSTArrayBase_dtor(&obj->count);
-    BSTArrayHeapAllocator_dtor(obj);
+    BSTArrayBase_dtor(&apThing->count);
+    BSTArrayHeapAllocator_dtor(apThing);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, 0);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apThing, 0);
 
     return 1;
 }
@@ -11686,16 +11686,16 @@ void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor(void*, void*, 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-int BSContainer_HashMapDeleter_operator_call_Group(void* apArg1, void* apArg2, void* apArg3)
+int BSContainer_HashMapDeleter_operator_call_Group(void* apArg1, void* apArg2, void* apItem)
 {
-    if (apArg3 != 0)
+    if (apItem != 0)
     {
-        BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor(apArg3, apArg2, apArg3);
+        BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor(apItem, apArg2, apItem);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg3, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
     return 1;
 }
@@ -11979,9 +11979,9 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arg) {
+void Lock::WithReadLock(void* arID) {
     LockRead();
-    BSResource_REntryCache_AcquireIfExistImpl_NiTexture(this, arg);
+    BSResource_REntryCache_AcquireIfExistImpl_NiTexture(this, arID);
     _InterlockedDecrement(&lock.v);
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_NiTexture
@@ -12008,13 +12008,13 @@ extern Entry BSResource_REntryCache_deadbeef_NiTexture;
 
 Entry** BSResource_REntryCache_Search_NiTexture(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_NiTexture(void* a_map, const ID* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_NiTexture(void* a_map, const ID* arID)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_NiTexture(a_map, a_key, &BSResource_REntryCache_deadbeef_NiTexture);
+    Entry** slot = BSResource_REntryCache_Search_NiTexture(a_map, arID, &BSResource_REntryCache_deadbeef_NiTexture);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_NiTexture && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_NiTexture && entry->key == *arID) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -12044,7 +12044,7 @@ struct BSSafeSleep
 	}
 };
 
-void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep& arSleep)
+void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
 	long iExpected = apCtrl->iValue & 0x7fffffff;
 	long iOld;
@@ -12052,7 +12052,7 @@ void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep&
 	{
 		if (iOld < 0)
 		{
-			arSleep.Wait();
+			arSleeper.Wait();
 			iExpected = apCtrl->iValue;
 		}
 		else
@@ -12071,14 +12071,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -12094,14 +12094,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -12117,14 +12117,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -12136,11 +12136,11 @@ namespace ns_BSTObjectArena_Add_NiTexture {
 void** BSTObjectArena_Reserve_NiTexture(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_NiTexture(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_Add_NiTexture(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_Reserve_NiTexture(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_NiTexture
@@ -12234,13 +12234,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_float(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_float(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_float
 
@@ -12274,13 +12274,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Group(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Group(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Group
 
@@ -12295,13 +12295,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSChargenUtils(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSChargenUtils(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 40;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSChargenUtils
 
@@ -12316,13 +12316,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_LooksMenuEvent(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_LooksMenuEvent(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_LooksMenuEvent
 
@@ -12337,13 +12337,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_Preset(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_Preset(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Preset
 
@@ -12358,13 +12358,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry
 
@@ -12407,10 +12407,10 @@ struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray : BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::Clear(bool freeMemory)
+void BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12428,10 +12428,10 @@ struct BSTEventSinkChargenCharacterUpdateEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkChargenCharacterUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkChargenCharacterUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12447,10 +12447,10 @@ struct BSTArrayOfPointers : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfPointers* self, bool freeMemory)
+void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfPointers* self, bool abFreeMemory)
 {
     if (self->data != nullptr) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -12466,10 +12466,10 @@ struct BSTArrayOfIdPointers : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear(BSTArrayOfIdPointers* self, bool freeMemory)
+void BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear(BSTArrayOfIdPointers* self, bool abFreeMemory)
 {
     if (self->data != nullptr) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -12485,10 +12485,10 @@ struct BSTArrayOfFormPointers : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfFormPointers* self, bool freeMemory)
+void BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfFormPointers* self, bool abFreeMemory)
 {
     if (self->data != nullptr) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -12539,26 +12539,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_NiTexture(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_NiTexture(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 128) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -12590,7 +12590,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_NiTexture(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_NiTexture(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 128)
@@ -12607,7 +12607,7 @@ void SlotPool::BSTObjectArena_ClearFront_NiTexture(bool releaseBlock)
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -12830,11 +12830,11 @@ struct TESNPC {
 void BSTScatterTableKernel_NoOpFunctor_uint_float(SlotEntry* entry, uint32_t* key);
 void BSTHashMapBase_CopyTo_float(void* tracker, SlotArray* array);
 
-void TESNPC::CopyMorphSlidersTo(SlotArray* array) const
+void TESNPC::CopyMorphSlidersTo(SlotArray* arCopyTo) const
 {
-    SlotEntry* e = array->entries;
+    SlotEntry* e = arCopyTo->entries;
     if (e) {
-        uint32_t n = array->count;
+        uint32_t n = arCopyTo->count;
         if (n) {
             do {
                 --n;
@@ -12846,12 +12846,12 @@ void TESNPC::CopyMorphSlidersTo(SlotArray* array) const
             } while (n);
         }
     } else {
-        array->count = 0;
+        arCopyTo->count = 0;
     }
-    array->used = array->count;
-    array->peak = array->count;
+    arCopyTo->used = arCopyTo->count;
+    arCopyTo->peak = arCopyTo->count;
     if (pMorphSliderValues) {
-        BSTHashMapBase_CopyTo_float(pMorphSliderValues, array);
+        BSTHashMapBase_CopyTo_float(pMorphSliderValues, arCopyTo);
     }
 }
 }   // namespace ns_TESNPC_CopyMorphSlidersTo
@@ -12872,13 +12872,13 @@ void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool f
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_NiPointer_NiTexture_BSTextureDB(void* owner, void* argument)
+HeapObject* BSResource_REntryCache_Create_NiPointer_NiTexture_BSTextureDB(void* owner, void* arID)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
-        BSResource_EntryBase_ctor_BSResourceEntryDB(object, argument);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
         object->field_20 = 0;
         object->field_28 = 0;
@@ -12898,12 +12898,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_float(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_float(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_float
 
@@ -12917,12 +12917,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSCharacterMorph_Group(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSCharacterMorph_Group(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCharacterMorph_Group
 
@@ -12936,12 +12936,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Group(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Group(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Group
 
@@ -12955,12 +12955,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSChargenUtils(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSChargenUtils(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSChargenUtils
 
@@ -12974,12 +12974,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_LooksMenuEvent(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_LooksMenuEvent(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LooksMenuEvent
 
@@ -13010,12 +13010,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Entry(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Entry(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Entry
 
@@ -13044,12 +13044,12 @@ struct Owner
 
 	void BSTHashMapBase_GetAt_BGSChargenUtils(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_BGSChargenUtils(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_BGSChargenUtils(const uint32_t& aKey, void* aValue)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_ChargenUtils(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_ChargenUtils(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSChargenUtils
 
@@ -13069,13 +13069,13 @@ struct HashTable {
     HashEntry* end;
 };
 
-HashEntry* BSTScatterTableKernel_GetAt_BSFixedString_float(HashTable* table, HashEntry* buckets, uint32_t hash, void** key)
+HashEntry* BSTScatterTableKernel_GetAt_BSFixedString_float(HashTable* table, HashEntry* apTable, uint32_t aHashValue, void** aKey)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & aHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = *aKey;
             do {
                 if (*entry->key == wanted) {
                     found = entry;
@@ -13109,17 +13109,17 @@ struct ScatterTable {
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_3(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_3(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
     Entry* result = NULL;
-    if (entries != NULL)
+    if (apTable != NULL)
     {
-        Entry* entry = &entries[hash & (capacity - 1)];
+        Entry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry != NULL && entry->next != NULL)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -13150,12 +13150,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template_ChargenUtils_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template_ChargenUtils_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Template_ChargenUtils_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -13186,16 +13186,16 @@ struct Entry
     void* next;
 };
 
-Entry* BSTScatterTableKernel_GetAt_ChargenUtils_2(Table* table, Entry* buckets, uint32_t hash, uint32_t* key)
+Entry* BSTScatterTableKernel_GetAt_ChargenUtils_2(Table* table, Entry* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
     Entry* result = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint32_t index = (table->mask - 1) & hash;
-        Entry* entry = &buckets[index];
+        uint32_t index = (table->mask - 1) & aHashValue;
+        Entry* entry = &apTable[index];
         if (entry != NULL && entry->next != NULL)
         {
-            uint32_t target = *key;
+            uint32_t target = *aKey;
             do
             {
                 if (entry->key == target)
@@ -13223,12 +13223,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_4(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_4(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -13253,12 +13253,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -13340,17 +13340,17 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSCharacterMorph_Group(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSCharacterMorph_Group(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
         const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -13361,7 +13361,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSCharacterMorph_Group(const HashMap* a_map,
 
     bool result = found != 0;
     if (result) {
-        a_value = found->value;
+        aValue = found->value;
     }
     return result;
 }
@@ -13382,17 +13382,17 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Group(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Group(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
         const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -13403,7 +13403,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Group(const HashMap
 
     bool result = found != 0;
     if (result) {
-        a_value = found->value;
+        aValue = found->value;
     }
     return result;
 }
@@ -13428,12 +13428,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_BGSChargenUtils(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_BGSChargenUtils(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_BGSChargenUtils(const uint32_t& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_ChargenUtils(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_ChargenUtils(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSChargenUtils
 
@@ -13441,10 +13441,10 @@ void Table::BSTScatterTableBase_GetAtImpl_BGSChargenUtils(const uint32_t& a_key,
 namespace ns_BSTScatterTableBase_GetAtImpl_LooksMenuEvent {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_LooksMenuEvent(const void* table, const uint32_t* key, uint32_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_LooksMenuEvent(const void* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
@@ -13455,7 +13455,7 @@ bool BSTScatterTableBase_GetAtImpl_LooksMenuEvent(const void* table, const uint3
         const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -13466,7 +13466,7 @@ bool BSTScatterTableBase_GetAtImpl_LooksMenuEvent(const void* table, const uint3
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
     }
     return ok;
 }
@@ -13494,10 +13494,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_Preset(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_Preset(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -13506,7 +13506,7 @@ bool BSTScatterTableBase_GetAtImpl_Preset(HashTable *table, const void **key, ui
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -13519,7 +13519,7 @@ bool BSTScatterTableBase_GetAtImpl_Preset(HashTable *table, const void **key, ui
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -13540,16 +13540,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Entry(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Entry(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -13559,7 +13559,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Entry(HashMap* map,
     }
     bool result = found != nullptr;
     if (result) {
-        *value = found->value;
+        *aValue = found->value;
     }
     return result;
 }
@@ -13569,10 +13569,10 @@ bool BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Template_Entry(HashMap* map,
 namespace ns_BSTScatterTableBase_GetAtImpl_HeadPartType {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_HeadPartType(const void* table, const uint32_t* key, uint32_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_HeadPartType(const void* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
@@ -13583,7 +13583,7 @@ bool BSTScatterTableBase_GetAtImpl_HeadPartType(const void* table, const uint32_
         const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -13594,7 +13594,7 @@ bool BSTScatterTableBase_GetAtImpl_HeadPartType(const void* table, const uint32_
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
     }
     return ok;
 }
@@ -13620,19 +13620,19 @@ extern void* BSResource_REntryCache_Acquire_lambda_bca97883(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BSTextureDB(Owner* owner, void* key, void** output, bool create)
+bool BSResource_EntryDBBase_GetEntry_BSTextureDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
     void* entry;
-    if (create) {
-        entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_NiTexture);
+    if (abCreateIfNotExist) {
+        entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_NiTexture);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_NiTexture(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_NiTexture(&owner->table, arNameID);
         if (!entry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle.value, key)) {
-                Handle* pointer = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_bca97883(&owner->table, key, &pointer);
+            if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
+                Handle* createStream = &handle;
+                entry = BSResource_REntryCache_Acquire_lambda_bca97883(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
@@ -13658,15 +13658,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSFixedString_float(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSFixedString_float(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -13696,15 +13696,15 @@ struct UintBGSCharacterMorph_GroupEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSCharacterMorph_GroupEntry* UintBGSCharacterMorph_GroupEntryKernel::GetNewEntry(UintBGSCharacterMorph_GroupEntry* entries)
+UintBGSCharacterMorph_GroupEntry* UintBGSCharacterMorph_GroupEntryKernel::GetNewEntry(UintBGSCharacterMorph_GroupEntry* apTable)
 {
     UintBGSCharacterMorph_GroupEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -13734,15 +13734,15 @@ struct UintBGSCharacterTint_Template_GroupEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSCharacterTint_Template_GroupEntry* UintBGSCharacterTint_Template_GroupEntryKernel::GetNewEntry(UintBGSCharacterTint_Template_GroupEntry* entries)
+UintBGSCharacterTint_Template_GroupEntry* UintBGSCharacterTint_Template_GroupEntryKernel::GetNewEntry(UintBGSCharacterTint_Template_GroupEntry* apTable)
 {
     UintBGSCharacterTint_Template_GroupEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -13770,7 +13770,7 @@ public:
     uint32_t freeIndex;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSChargenUtils(Entry* entries)
+ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSChargenUtils(Entry* apTable)
 {
     Entry* entry = 0;
     if (freeCount != 0)
@@ -13779,7 +13779,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSChargenU
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &entries[freeIndex];
+            Entry* candidate = &apTable[freeIndex];
             if (candidate->next == 0)
                 entry = candidate;
         } while (entry == 0);
@@ -13806,14 +13806,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_LooksMenuEvent(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_LooksMenuEvent(HashTable* table, HashEntry* apTable)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
+            HashEntry* entry = &apTable[table->freeOffset];
             if (entry->next == 0) {
                 result = entry;
             }
@@ -13845,15 +13845,15 @@ struct BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAlloca
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntryKernel::GetNewEntry(BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* entries)
+BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntryKernel::GetNewEntry(BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* apTable)
 {
     BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -13883,15 +13883,15 @@ struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterT
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntryKernel::GetNewEntry(BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* entries)
+BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntryKernel::GetNewEntry(BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* apTable)
 {
     BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -13913,10 +13913,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_ChargenUtils(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_ChargenUtils(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_ChargenUtils
@@ -13934,10 +13934,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSCharacterMorph_Group_Hash(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_BGSCharacterMorph_Group_Hash(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSCharacterMorph_Group_Hash
@@ -13972,10 +13972,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 32);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
 }
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve
 
@@ -15467,7 +15467,7 @@ struct List
 
 void BSTObjectArenaScrapAlloc_Deallocate(List* list, Entry* entry);
 
-void BSTObjectArena_RemoveHeadPage_NiTexture(List* list, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_NiTexture(List* list, bool abFreeMemory)
 {
     Entry** headLink = &list->head;
     Entry* head = *headLink;
@@ -15483,7 +15483,7 @@ void BSTObjectArena_RemoveHeadPage_NiTexture(List* list, bool removeNow)
     {
         list->unknown030 = parent;
     }
-    if (removeNow)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(list, head);
         *headLink = parent;
@@ -15620,12 +15620,12 @@ struct ChunkQueue {
 // src: reasoned name
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        ChunkQueue queue;
+        ChunkQueue arena;
         for (uint32_t i = 0; i < bucketCount; ++i) {
             Entry* const* slot = &buckets[i];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_NiTexture) {
-                Entry** dst = queue.AllocSlot();
+                Entry** dst = arena.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -15635,8 +15635,8 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        Iter it = queue.Begin();
-        Iter end = queue.End();
+        Iter it = arena.Begin();
+        Iter end = arena.End();
         while (it != end) {
             Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
@@ -15696,17 +15696,17 @@ struct TableOwner
     ObjectTable table;
 };
 
-uint32_t TableOwner::BSResource_EntryDB_BSTextureDB_DBTraits_RequestUserCreate(void* key, ObjectHolder& holder)
+uint32_t TableOwner::BSResource_EntryDB_BSTextureDB_DBTraits_RequestUserCreate(void* arID, ObjectHolder& arResult)
 {
     uint32_t result = 8;
-    FoundObject* found = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(&table, key, BSResource_REntryCache_NoOpFunctor_NiTexture);
+    FoundObject* found = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(&table, arID, BSResource_REntryCache_NoOpFunctor_NiTexture);
     if (found)
     {
-        if (holder.object == found)
-            holder.BSResource_RHandleType_operator_assign_TESDataHandler(0);
+        if (arResult.object == found)
+            arResult.BSResource_RHandleType_operator_assign_TESDataHandler(0);
         result = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(found);
     }
-    holder.BSResource_RHandleType_operator_assign_TESDataHandler(found);
+    arResult.BSResource_RHandleType_operator_assign_TESDataHandler(found);
     return result;
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_RequestUserCreate
@@ -15773,12 +15773,12 @@ static unsigned long long CombineKey(const HashKey* key)
     return ((unsigned long long)key->high << 32) | key->low;
 }
 
-HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKey* key, HashKey* removed)
+HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
     unsigned int probes = table->capacity;
     unsigned int mask = probes - 1;
     HashKey** result = 0;
-    unsigned int index = key->low & mask;
+    unsigned int index = arID->low & mask;
     do {
         HashKey** slot = &table->entries[index];
         HashKey* entry = *slot;
@@ -15787,14 +15787,14 @@ HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKe
                 result = slot;
             }
             probes = 1;
-        } else if (entry == removed) {
+        } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
             }
             index = (index * 5 + 1) & mask;
         } else {
-            bool sameId = CombineKey(entry) == CombineKey(key);
-            bool sameExtra = entry->extra == key->extra;
+            bool sameId = CombineKey(entry) == CombineKey(arID);
+            bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
                 probes = 1;
@@ -15830,12 +15830,12 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140cbae90
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* srcEntry) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            memcpy_s(entry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
+            memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
             entry->next = sentinel;
             --freeCount;
             result = true;
@@ -15845,7 +15845,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* src
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key->pData, 0);
             ScatterEntry* home = &entries[existingHash & (capacity - 1)];
             if (entry == home) {
-                memcpy_s(freeEntry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
+                memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
                 freeEntry->next = entry->next;
                 entry->next = freeEntry;
             } else {
@@ -15854,7 +15854,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* src
                 }
                 memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                 home->next = freeEntry;
-                memcpy_s(entry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
+                memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
                 entry->next = sentinel;
             }
             result = true;
@@ -15880,13 +15880,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSCharacterMorph_Group(S
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -15896,7 +15896,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_BSTScatterTableHeapAllo
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -15905,7 +15905,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_BSTScatterTableHeapAllo
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -15931,13 +15931,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Template
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -15947,7 +15947,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_BSTScatterTable
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -15956,7 +15956,7 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_BSTScatterTable
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -15989,12 +15989,12 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[hash & (capacity - 1)];
+        ScatterEntry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+            memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -16003,7 +16003,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
             BSCRC32_GenerateCRC_2(&existingHash, bucket->key, 0);
             ScatterEntry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                memcpy_s(freeSlot, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -16012,7 +16012,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
                 }
                 memcpy_s(freeSlot, sizeof(ScatterEntry), bucket, sizeof(ScatterEntry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
                 bucket->next = sentinel;
             }
         }
@@ -16043,12 +16043,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -16058,7 +16058,7 @@ bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_BSTScatterTableHeapAll
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -16067,7 +16067,7 @@ bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_BSTScatterTableHeapAll
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -16105,12 +16105,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_Preset(BSTScatterTable
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -16119,7 +16119,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSChara
             BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -16128,7 +16128,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSChara
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -16167,12 +16167,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Templ
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -16181,7 +16181,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray
             BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -16190,7 +16190,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -16206,13 +16206,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_float(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_float_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_float_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSFixedString_float(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_float_BSTScatterTableHeapAllocator
@@ -16230,11 +16230,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BGSCharacterMorph_Group(map);
     }
@@ -16276,11 +16276,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_BGSChargenUtils_AxisRemappingData_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_BGSChargenUtils_AxisRemappingData_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BGSChargenUtils(map);
     }
@@ -16300,11 +16300,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_LooksMenuEvent_EventType_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_LooksMenuEvent_EventType_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_LooksMenuEvent(map);
     }
@@ -16317,13 +16317,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_Preset(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_Preset(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterMorph_Group_ChargenUtils_2
@@ -16334,13 +16334,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Entry(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Entry(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils_2
@@ -16353,7 +16353,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiTexture(LockVal* lockVal, uint32_t* spinCount) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiTexture(LockVal* lockVal, uint32_t* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -16361,8 +16361,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiTexture(LockVal* lockVa
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*spinCount < 10000) {
-            ++(*spinCount);
+        if (*arSleeper < 10000) {
+            ++(*arSleeper);
             Sleep(0);
         } else {
             Sleep(1);

@@ -683,22 +683,22 @@ namespace GameScript
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* ref);
 bool GameScript_FindInventoryObj(TESObjectREFR* ref, uint16_t itemIndex, TESBoundObject** object, uint32_t* count);
 
-void GameScript_AddInventoryRefItem(TESObjectREFR* container, TESObjectREFR* source, uint16_t itemIndex, bool unk2, uint32_t stackID,
-    BSScript::IVirtualMachine* vm)
+void GameScript_AddInventoryRefItem(TESObjectREFR* apTarget, TESObjectREFR* apSourceContainer, uint16_t ausSourceUniqueID, bool abSilent, uint32_t auiStackID,
+    BSScript::IVirtualMachine* apVM)
 {
-    if (TESObjectREFR_HasContainer(container)) {
-        PlayerCharacter::ScopedInventoryChangeMessageContext context(unk2, false);
-        if (source != container) {
-            TESBoundObject* object = 0;
-            uint32_t count = 0;
-            if (GameScript_FindInventoryObj(source, itemIndex, &object, &count)) {
-                TESObjectREFR::RemoveItemData data(object, 1, kItemRemoveReason_Unk4, count, container, 0, 0);
-                source->RemoveItem(data);
-                SendUIMessage::SendInventoryUpdateMessage(container->GetHandle(), 0);
+    if (TESObjectREFR_HasContainer(apTarget)) {
+        PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(abSilent, false);
+        if (apSourceContainer != apTarget) {
+            TESBoundObject* pboundObj = 0;
+            uint32_t uistackID = 0;
+            if (GameScript_FindInventoryObj(apSourceContainer, ausSourceUniqueID, &pboundObj, &uistackID)) {
+                TESObjectREFR::RemoveItemData data(pboundObj, 1, kItemRemoveReason_Unk4, uistackID, apTarget, 0, 0);
+                apSourceContainer->RemoveItem(data);
+                SendUIMessage::SendInventoryUpdateMessage(apTarget->GetHandle(), 0);
             }
         }
     } else {
-        GameScript::LogFormError(container, "is not a container", vm, stackID, BSScript::ErrorLogger::kError);
+        GameScript::LogFormError(apTarget, "is not a container", apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
 }
 }   // namespace ns_GameScript_AddInventoryRefItem

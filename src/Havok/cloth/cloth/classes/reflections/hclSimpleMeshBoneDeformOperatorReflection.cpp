@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator(Object* apArg1)
+void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperator
 
@@ -169,11 +169,11 @@ struct Array
     void hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }

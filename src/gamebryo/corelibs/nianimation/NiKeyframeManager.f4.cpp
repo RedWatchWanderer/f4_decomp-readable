@@ -197,18 +197,18 @@ void NiKeyframeManager::LoadBinary(NiStream& kStream)
     unsigned int uiNumSequences;
     NiStreamLoadBinary(kStream, uiNumSequences);
     while (uiNumSequences--) {
-        bool bExternal;
-        NiStreamLoadBinary(kStream, bExternal);
-        if (bExternal) {
+        bool bSaveURL;
+        NiStreamLoadBinary(kStream, bSaveURL);
+        if (bSaveURL) {
             char* pcName = 0;
             kStream.LoadCString(pcName);
-            char* pcFilename = 0;
-            kStream.LoadCString(pcFilename);
-            unsigned int uiFileIndex;
-            NiStreamLoadBinary(kStream, uiFileIndex);
-            Add(pcName, pcFilename, uiFileIndex);
+            char* pcFileName = 0;
+            kStream.LoadCString(pcFileName);
+            unsigned int uiFileNum;
+            NiStreamLoadBinary(kStream, uiFileNum);
+            Add(pcName, pcFileName, uiFileNum);
             NiFree(pcName);
-            NiFree(pcFilename);
+            NiFree(pcFileName);
         } else {
             kStream.ReadLinkID();
             uiNumLinkIDs++;

@@ -33,20 +33,20 @@ inline int IsLittle(uint8_t *self)
 void hkbInternal::hks::BytecodeWriter::dumpHeader()
 {
     uint8_t *self = (uint8_t *)this;
-    char h[14];
+    char headerBuffer[14];
 
-    memcpy(h, HKS_DUMP_SIGNATURE, 4);
-    h[4] = 0x51;
-    h[5] = 0x0e;
-    h[6] = IsLittle(self);
-    h[7] = 4;
-    h[8] = 8;
-    h[9] = 4;
-    h[10] = 4;
-    h[11] = 0;
-    h[12] = 3;
-    h[13] = *(int *)(*(int64_t *)(*(int64_t *)self + 0x10) + 0x1c0) != 0;
-    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(h), 0xe);
+    memcpy(headerBuffer, HKS_DUMP_SIGNATURE, 4);
+    headerBuffer[4] = 0x51;
+    headerBuffer[5] = 0x0e;
+    headerBuffer[6] = IsLittle(self);
+    headerBuffer[7] = 4;
+    headerBuffer[8] = 8;
+    headerBuffer[9] = 4;
+    headerBuffer[10] = 4;
+    headerBuffer[11] = 0;
+    headerBuffer[12] = 3;
+    headerBuffer[13] = *(int *)(*(int64_t *)(*(int64_t *)self + 0x10) + 0x1c0) != 0;
+    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(headerBuffer), 0xe);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0xd);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(5);

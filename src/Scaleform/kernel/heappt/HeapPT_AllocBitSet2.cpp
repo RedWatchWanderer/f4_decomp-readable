@@ -203,13 +203,13 @@ extern "C" {
     void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* bitset, ptrdiff_t idx, size_t blocks, int val);
 }
 
-uint8_t* AllocBitSet2::Alloc(size_t size, HeapSegment** outSeg) {
-    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&bin, size >> minAlignShift);
+uint8_t* AllocBitSet2::Alloc(size_t bytes, HeapSegment** allocSeg) {
+    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&bin, bytes >> minAlignShift);
     if (node) {
         size_t shift = minAlignShift;
         HeapSegment* seg = node->seg;
         uint8_t* pData = seg->pData;
-        size_t blocks = size >> shift;
+        size_t blocks = bytes >> shift;
         uint32_t* bitset = seg->bitset;
         size_t nodeBlocks = node->shortSize;
         if (nodeBlocks >= 0x41) {
@@ -218,7 +218,7 @@ uint8_t* AllocBitSet2::Alloc(size_t size, HeapSegment** outSeg) {
         size_t remBlocks = nodeBlocks - blocks;
         size_t remBytes = remBlocks << shift;
         if (remBytes >= 0x20) {
-            uint8_t* remPtr = (uint8_t*)node + size;
+            uint8_t* remPtr = (uint8_t*)node + bytes;
             TreeNode* remNode = (TreeNode*)remPtr;
             if (remBlocks < 0x41) {
                 *(uint32_t*)(remPtr + remBytes - 4) = (uint32_t)remBlocks;
@@ -231,15 +231,15 @@ uint8_t* AllocBitSet2::Alloc(size_t size, HeapSegment** outSeg) {
             }
             remNode->seg = seg;
             Scaleform_HeapPT_FreeBin_Push(&bin, remNode);
-            ptrdiff_t idx = ((uint8_t*)node - pData + (ptrdiff_t)size) >> shift;
+            ptrdiff_t idx = ((uint8_t*)node - pData + (ptrdiff_t)bytes) >> shift;
             bitset[(size_t)idx >> 4] &= ~(3U << ((idx * 2) & 0x1e));
             size_t endIdx = (size_t)idx - 1 + remBlocks;
             bitset[endIdx >> 4] &= ~(3U << ((endIdx * 2) & 0x1e));
         } else {
-            size += remBytes;
+            bytes += remBytes;
         }
-        Scaleform_Heap_BitSet2_MarkBusy(bitset, ((uint8_t*)node - pData) >> shift, size >> shift, 0);
-        *outSeg = seg;
+        Scaleform_Heap_BitSet2_MarkBusy(bitset, ((uint8_t*)node - pData) >> shift, bytes >> shift, 0);
+        *allocSeg = seg;
     }
     return (uint8_t*)node;
 }
@@ -414,10 +414,10 @@ __int64 Scaleform_Heap_BitSet2_GetBlockSize(void* table, __int64 page);
 
 // Converts an address inside a block to a page index (by the shift held in
 // the first member), looks the page up and returns the result as a byte offset.
-__int64 Scaleform_HeapPT_AllocBitSet2_GetUsableSize(__int64* shift, PageBlock* block, __int64 address)
+__int64 Scaleform_HeapPT_AllocBitSet2_GetUsableSize(__int64* shift, PageBlock* seg, __int64 ptr)
 {
     __int64 s = *shift;
-    return Scaleform_Heap_BitSet2_GetBlockSize(block->table, (address - block->base) >> s) << s;
+    return Scaleform_Heap_BitSet2_GetBlockSize(seg->table, (ptr - seg->base) >> s) << s;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_GetUsableSize
 

@@ -126,8 +126,8 @@ struct CollisionGeometryCache {
 
 // src: STRING "NVFlex::CollisionGeometryCache::PushToDevice"
 void CollisionGeometryCache::PushToDevice(FlexSolver *solver) {
-  ProfileRange operation;
-  NVFlex_Timer_NVFlex_timer_CPU_ctor(&operation, "NVFlex::CollisionGeometryCache::PushToDevice");
+  ProfileRange t;
+  NVFlex_Timer_NVFlex_timer_CPU_ctor(&t, "NVFlex::CollisionGeometryCache::PushToDevice");
   if (flags.size) {
     for (unsigned i = 0; i < flags.size; ++i) {
       if (shapeType(flags[i]) == Convex) {
@@ -165,7 +165,7 @@ void CollisionGeometryCache::PushToDevice(FlexSolver *solver) {
     NVFlex_Timer_NVFlex_timer_CPU_dtor(&clear);
   }
   ++generation;
-  NVFlex_Timer_NVFlex_timer_CPU_dtor(&operation);
+  NVFlex_Timer_NVFlex_timer_CPU_dtor(&t);
 }
 } // namespace NVFlex
 }   // namespace ns_NVFlex_CollisionGeometryCache_PushToDevice
@@ -208,10 +208,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, uint64_t key)
+void* ScatterTableFindValue(Owner* table, uint64_t parent)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(parent);
     if (e)
         value = e->value;
     return value;
@@ -231,8 +231,8 @@ struct CollisionGeometryCache {
 
 extern "C" void NVFlex_CollisionGeometryCache_TrimTriangleMeshes(CollisionGeometryCache* self)
 {
-    uint8_t buf30[0x20];
-    NVFlex_Timer_NVFlex_timer_CPU_ctor(buf30, "TrimTriangleMeshes");
+    uint8_t t[0x20];
+    NVFlex_Timer_NVFlex_timer_CPU_ctor(t, "TrimTriangleMeshes");
     struct {
         CollisionGeometryCache* obj;
         uint32_t* value;
@@ -241,7 +241,7 @@ extern "C" void NVFlex_CollisionGeometryCache_TrimTriangleMeshes(CollisionGeomet
     desc.obj = self;
     desc.value = &value;
     BSTScatterTableBase_ConditionalRemoveImpl_FlexTriangleMesh(&self->unk80, &desc);
-    NVFlex_Timer_NVFlex_timer_CPU_dtor(buf30);
+    NVFlex_Timer_NVFlex_timer_CPU_dtor(t);
 }
 }   // namespace ns_NVFlex_CollisionGeometryCache_TrimTriangleMeshes
 
@@ -263,9 +263,9 @@ namespace ns_CollisionGeometryCache_lambda_a6001c0d_helper_func_cdecl {
 uint32_t flexDestroyTriangleMesh_2(void* first, void* second, void* third, void* fourth);
 
 // Forward the incoming arguments to the queued worker and report success.
-uint32_t CollisionGeometryCache_lambda_a6001c0d_helper_func_cdecl(void* first, void* second, void* third, void* fourth)
+uint32_t CollisionGeometryCache_lambda_a6001c0d_helper_func_cdecl(void* m, void* c, void* third, void* fourth)
 {
-    flexDestroyTriangleMesh_2(first, second, third, fourth);
+    flexDestroyTriangleMesh_2(m, c, third, fourth);
     return 1;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_a6001c0d_helper_func_cdecl
@@ -532,10 +532,10 @@ struct GenerationManager {
 
 // Reasoned name: it checks the triangle budget before releasing a Flex triangle mesh and its parameters.
 // src: reasoned name from the flexDestroyTriangleMesh call and the generation-state layout
-int32_t ReleaseFlexTriangles(GenerationManager* manager, void* mesh, TriangleOwner* owner, bool* succeeded)
+int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, TriangleOwner* owner, bool* remove)
 {
     if ((int32_t)(manager->state->triangleLimit - owner->refCount) > manager->counter->value) {
-        flexDestroyTriangleMesh(mesh);
+        flexDestroyTriangleMesh(m);
 
         {
             RefObject* const ref = owner->ref;
@@ -560,9 +560,9 @@ int32_t ReleaseFlexTriangles(GenerationManager* manager, void* mesh, TriangleOwn
 
         BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(&state->params, state->neighbor, resultCount, owner, &outParams);
 
-        *succeeded = true;
+        *remove = true;
     } else {
-        *succeeded = false;
+        *remove = false;
     }
     return 1;
 }
@@ -575,10 +575,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool CollisionGeometryCache_lambda_08fdaa6e_operator_call(const uint32_t& key, void* const& item)
+bool CollisionGeometryCache_lambda_08fdaa6e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -591,10 +591,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool CollisionGeometryCache_lambda_d72f437b_operator_call(const uint32_t& key, void* const& item)
+bool CollisionGeometryCache_lambda_d72f437b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -607,10 +607,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CollisionGeometryCache_lambda_5ce80261_operator_call(void* context, ManagedObject* const& object)
+bool CollisionGeometryCache_lambda_5ce80261_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -627,10 +627,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CollisionGeometryCache_lambda_5ce80261_helper_func_cdecl(ManagedObject* const& object)
+bool CollisionGeometryCache_lambda_5ce80261_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -645,9 +645,9 @@ namespace ns_CollisionGeometryCache_lambda_54ab8432_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CollisionGeometryCache_lambda_54ab8432_operator_call(void*, void* entry)
+bool CollisionGeometryCache_lambda_54ab8432_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_54ab8432_operator_call
@@ -658,9 +658,9 @@ namespace ns_CollisionGeometryCache_lambda_54ab8432_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CollisionGeometryCache_lambda_54ab8432_helper_func_cdecl(void** handle)
+bool CollisionGeometryCache_lambda_54ab8432_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_54ab8432_helper_func_cdecl
@@ -691,11 +691,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_FlexTriangleMesh_BSIntToType(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_FlexTriangleMesh_BSIntToType(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_FlexTriangleMesh_BSIntToType
 
@@ -725,11 +725,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef_BSIntToType(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef_BSIntToType(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef_BSIntToType
 
@@ -743,10 +743,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_2(Handle* handle, uint32_t id, int flags);
 
 // The handle for the id.
-uint32_t BSCRC32_CRC_hknpBodyId_CollisionGeometryCache(const uint32_t* id, int flags)
+uint32_t BSCRC32_CRC_hknpBodyId_CollisionGeometryCache(const uint32_t* aData, int aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_2(&handle, *id, flags);
+    BSCRC32_GenerateCRC_2(&handle, *aData, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_hknpBodyId_CollisionGeometryCache
@@ -755,11 +755,11 @@ uint32_t BSCRC32_CRC_hknpBodyId_CollisionGeometryCache(const uint32_t* id, int f
 namespace ns_BSCRC32_CRC_hknpBodyId_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSCRC32_CRC_hknpBodyId_BSIntToType(int* apThis, int aiValue, void* apUnused)
+int BSCRC32_CRC_hknpBodyId_BSIntToType(int* aData, int aInitialValue, void* apUnused)
 {
-	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apThis, aiValue);
-	return iResult;
+	int uiCRC;
+	BSCRC32_GenerateCRC_2(&uiCRC, *aData, aInitialValue);
+	return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_hknpBodyId_BSIntToType
 
@@ -1003,7 +1003,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_hknpBodyId_BSTArrayHeapAllocator_ForEach_lambda_cefb9f69(Visitor* visitor)
+uint32_t ValueArray::BSTArray_hknpBodyId_BSTArrayHeapAllocator_ForEach_lambda_cefb9f69(Visitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -1011,7 +1011,7 @@ uint32_t ValueArray::BSTArray_hknpBodyId_BSTArrayHeapAllocator_ForEach_lambda_ce
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->CollisionGeometryCache_lambda_cefb9f69_operator_call(value);
+        result = functor->CollisionGeometryCache_lambda_cefb9f69_operator_call(value);
         if (result != 1)
             break;
     }
@@ -1125,13 +1125,13 @@ struct HashTable
     }
 };
 
-bool BSTScatterTableKernel_GetAt_CollisionGeometryCache(const HashTable* table, const HashEntry* entries, uint32_t hash,
-                  const Key* const& key, Value*& value)
+bool BSTScatterTableKernel_GetAt_CollisionGeometryCache(const HashTable* table, const HashEntry* apTable, uint32_t auiHashValue,
+                  const Key* const& aKey, Value*& aValue)
 {
-    const HashEntry* entry = table->Find(entries, hash, key);
+    const HashEntry* entry = table->Find(apTable, auiHashValue, aKey);
     const bool found = entry != 0;
     if (found)
-        value = entry->value;
+        aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CollisionGeometryCache
@@ -1176,19 +1176,19 @@ struct ScatterTable {  // src: reasoned
     void BSTScatterTableBase_KillTable_CachedShape(EntryCallback callback, bool deallocate);  // src: reasoned
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_CachedShape(EntryCallback callback, bool deallocate) {
+void ScatterTable::BSTScatterTableBase_KillTable_CachedShape(EntryCallback aFunctor, bool abFreeMemory) {
     ScatterEntry* cur = entries;
     if (cur) {
         uint32_t remaining = capacity;
         while (remaining != 0) {
             --remaining;
             if (cur->next) {
-                callback(&cur->key, &cur->value);
+                aFunctor(&cur->key, &cur->value);
                 cur->next = nullptr;
             }
             ++cur;
         }
-        if (deallocate) {
+        if (abFreeMemory) {
             FreeBuffer(entries);
             capacity = 0;
             entries = nullptr;
@@ -1234,7 +1234,7 @@ inline void FreeEntries(void* entries)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
 }
 
-void BSTScatterTableBase_KillTable_ShapeRef(EntryTable* table, void (*release)(Entry*, uint64_t*), bool freeStorage)
+void BSTScatterTableBase_KillTable_ShapeRef(EntryTable* table, void (*aFunctor)(Entry*, uint64_t*), bool abFreeMemory)
 {
     Entry* entry = table->entries;
     if (entry)
@@ -1245,12 +1245,12 @@ void BSTScatterTableBase_KillTable_ShapeRef(EntryTable* table, void (*release)(E
             --remaining;
             if (entry->resource)
             {
-                release(entry, &entry->value);
+                aFunctor(entry, &entry->value);
                 entry->resource = 0;
             }
             ++entry;
         }
-        if (freeStorage)
+        if (abFreeMemory)
         {
             FreeEntries(table->entries);
             table->count = 0;
@@ -1278,7 +1278,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_hknpBodyId_uint(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_hknpBodyId_uint(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -1287,11 +1287,11 @@ void BSTScatterTableBase_KillTable_hknpBodyId_uint(unsigned char* table, void (*
         for (uint32_t remaining = counts.capacity; remaining--; entry += 16) {
             void*& next = *reinterpret_cast<void**>(entry + 8);
             if (next) {
-                destroy(entry, entry + 4);
+                aFunctor(entry, entry + 4);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1338,13 +1338,13 @@ struct Table {
     bool Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val);
 };
 
-bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val) {
+bool Table::Insert(Entry* entries, uint32_t auiHashValue, const Key& aKey, const Val& aValue) {
     bool inserted = false;
     if (entries) {
-        Entry* slot = &entries[(capacity - 1) & hash];
-        Key k = key;
+        Entry* slot = &entries[(capacity - 1) & auiHashValue];
+        Key k = aKey;
         if (!slot->next) {
-            FillEntry(slot, k, val, sentinel);
+            FillEntry(slot, k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
@@ -1352,7 +1352,7 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -1367,7 +1367,7 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
                     BSCRC32_GenerateCRC_uint64(&homeHash, slot->key, 0);
                     Entry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        FillEntry(spare, key, val, slot->next);
+                        FillEntry(spare, aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         Entry* prev = home;
@@ -1376,7 +1376,7 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
                         }
                         memcpy_s(spare, sizeof(Entry), slot, sizeof(Entry));
                         prev->next = spare;
-                        FillEntry(slot, key, val, sentinel);
+                        FillEntry(slot, aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }
@@ -1411,21 +1411,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -1439,7 +1439,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1451,7 +1451,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1503,19 +1503,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint(table, entries);
@@ -1524,7 +1524,7 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(HashTable* 
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -1532,7 +1532,7 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(HashTable* 
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1550,12 +1550,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_CachedShape(table);
     }
 }
@@ -1568,12 +1568,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_CollisionGeometryCache(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_CollisionGeometryCache(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_CollisionGeometryCache(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CollisionGeometryCache(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_CollisionGeometryCache(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_ShapeRef(table);
     }
 }
@@ -1595,12 +1595,12 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(Object* obj
 void BSTScatterTableBase_Rehash_hknpBodyId_uint(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_hknpBodyId_uint(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableKernel
@@ -1630,12 +1630,12 @@ struct Element32
 };
 
 // Allocator storage for count elements on the game heap (std::_Allocate shape); throws bad_alloc on overflow or failure.
-Element32* std_Allocate_std_List_node_std_pair_double_double_void(size_t count)
+Element32* std_Allocate_std_List_node_std_pair_double_double_void(size_t _Count)
 {
     void* memory = 0;
-    if (count == 0)
+    if (_Count == 0)
         ;
-    else if (((size_t)-1 / sizeof(Element32) < count) || (memory = GameHeapAllocate(count * sizeof(Element32))) == 0)
+    else if (((size_t)-1 / sizeof(Element32) < _Count) || (memory = GameHeapAllocate(_Count * sizeof(Element32))) == 0)
         std::_Xbad_alloc();
     return static_cast<Element32*>(memory);
 }
@@ -1669,12 +1669,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_std_Tree_node_std_pair_char_double_void(size_t a_count)
+Item* std_Allocate_std_Tree_node_std_pair_char_double_void(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -1710,12 +1710,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_std_Tree_node_std_pair_char_std_pair_long_double_void(size_t a_count)
+Item* std_Allocate_std_Tree_node_std_pair_char_std_pair_long_double_void(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -1731,10 +1731,10 @@ struct PairedPointers {
 extern uint8_t *std_List_alloc_Buynode0(void *owner, const void *key, uint64_t flags);
 
 // src: reasoned append of a record containing a captured pointer pair.
-void *AppendCapturedPointerPair(void *owner, const void *key, uint64_t flags,
-                                const PairedPointers &value) {
-  uint8_t *record = std_List_alloc_Buynode0(owner, key, flags);
-  new (record + 0x10) PairedPointers(value);
+void *AppendCapturedPointerPair(void *owner, const void *_Next, uint64_t _Prev,
+                                const PairedPointers &_V0) {
+  uint8_t *record = std_List_alloc_Buynode0(owner, _Next, _Prev);
+  new (record + 0x10) PairedPointers(_V0);
   return record;
 }
 }   // namespace ns_std_List_buy_Buynode
@@ -1748,12 +1748,12 @@ struct PairedPointers {
 extern uint8_t *std_Tree_buy_Buynode0_char_double(void *owner);
 
 // src: reasoned append of a reset record containing a pointer pair.
-void *AppendResetPointerPair(void *owner, const PairedPointers &value) {
+void *AppendResetPointerPair(void *owner, const PairedPointers &_V0) {
   uint8_t *record = std_Tree_buy_Buynode0_char_double(owner);
   PairedPointers *pair = reinterpret_cast<PairedPointers *>(record + 0x20);
   *(record + 0x18) = false;
   *(record + 0x19) = false;
-  new (pair) PairedPointers(value);
+  new (pair) PairedPointers(_V0);
   return record;
 }
 }   // namespace ns_std_Tree_buy_Buynode_char_double
@@ -1777,11 +1777,11 @@ struct AllocatedPointerIndexEntry {
 extern AllocatedPointerIndexEntry *std_Tree_buy_Buynode0_long(void *owner);
 // src: reasoned append of a copied pointer-index entry with reset flags.
 AllocatedPointerIndexEntry *
-AppendPointerIndexEntry(void *owner, const PointerIndexEntry &value) {
+AppendPointerIndexEntry(void *owner, const PointerIndexEntry &_V0) {
   AllocatedPointerIndexEntry *entry = std_Tree_buy_Buynode0_long(owner);
   entry->firstFlag = false;
   entry->secondFlag = false;
-  new (&entry->value) PointerIndexEntry(value);
+  new (&entry->value) PointerIndexEntry(_V0);
   return entry;
 }
 }   // namespace ns_std_Tree_buy_Buynode_long
@@ -1868,40 +1868,40 @@ public:
     RBTreeIterator std_Tree_Insert_at_long(bool addLeft, RBTreeNode* whereNode, const void* valueRef, RBTreeNode* newNode);
 };
 
-RBTreeIterator RBTree::std_Tree_Insert_at_long(bool addLeft, RBTreeNode* whereNode, const void* valueRef, RBTreeNode* newNode) {
+RBTreeIterator RBTree::std_Tree_Insert_at_long(bool _Addleft, RBTreeNode* _Wherenode, const void* _Val, RBTreeNode* _Node) {
     if (MaxSize() - 1 <= count) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, newNode, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Node, false);
         imp_Xlength_error_std_YAXPEBD_Z("map/set<T> too long");
     }
 
     ++count;
-    newNode->parent = whereNode;
+    _Node->parent = _Wherenode;
 
-    if (whereNode == head) {
-        head->parent = newNode;
-        head->left = newNode;
-        head->right = newNode;
-    } else if (addLeft) {
-        whereNode->left = newNode;
-        if (whereNode == head->left) {
-            head->left = newNode;
+    if (_Wherenode == head) {
+        head->parent = _Node;
+        head->left = _Node;
+        head->right = _Node;
+    } else if (_Addleft) {
+        _Wherenode->left = _Node;
+        if (_Wherenode == head->left) {
+            head->left = _Node;
         }
     } else {
-        whereNode->right = newNode;
-        if (whereNode == head->right) {
-            head->right = newNode;
+        _Wherenode->right = _Node;
+        if (_Wherenode == head->right) {
+            head->right = _Node;
         }
     }
 
-    for (RBTreeNode* cur = newNode; cur->parent->color == RED;) {
+    for (RBTreeNode* cur = _Node; cur->parent->color == RED;) {
         if (cur->parent == cur->parent->parent->left) {
-            whereNode = cur->parent->parent->right;
-            if (whereNode->color == RED) {
+            _Wherenode = cur->parent->parent->right;
+            if (_Wherenode->color == RED) {
                 cur->parent->color = BLACK;
-                whereNode->color = BLACK;
+                _Wherenode->color = BLACK;
                 cur->parent->parent->color = RED;
                 cur = cur->parent->parent;
             } else {
@@ -1914,10 +1914,10 @@ RBTreeIterator RBTree::std_Tree_Insert_at_long(bool addLeft, RBTreeNode* whereNo
                 RotateRight(cur->parent->parent);
             }
         } else {
-            whereNode = cur->parent->parent->left;
-            if (whereNode->color == RED) {
+            _Wherenode = cur->parent->parent->left;
+            if (_Wherenode->color == RED) {
                 cur->parent->color = BLACK;
-                whereNode->color = BLACK;
+                _Wherenode->color = BLACK;
                 cur->parent->parent->color = RED;
                 cur = cur->parent->parent;
             } else {
@@ -1933,7 +1933,7 @@ RBTreeIterator RBTree::std_Tree_Insert_at_long(bool addLeft, RBTreeNode* whereNo
     }
 
     head->parent->color = BLACK;
-    return RBTreeIterator(newNode);
+    return RBTreeIterator(_Node);
 }
 }   // namespace ns_std_Tree_Insert_at_long
 
@@ -2019,8 +2019,8 @@ struct Tree
 
 // Inserts a node unless its key is already present (std::_Tree::_Insert_nohint of a unique-key tree); a duplicate's
 // node is freed through the memory manager.
-TreeInsertResult Tree::std_Tree_Insert_nohint_Tmap_traits_double(bool a_leftish, TreeValue& a_value,
-	TreeNode* a_node)
+TreeInsertResult Tree::std_Tree_Insert_nohint_Tmap_traits_double(bool _Leftish, TreeValue& _Val,
+	TreeNode* _Newnode)
 {
 	TreeNode* tryNode = m_head->m_parent;
 	TreeNode* whereNode = m_head;
@@ -2029,10 +2029,10 @@ TreeInsertResult Tree::std_Tree_Insert_nohint_Tmap_traits_double(bool a_leftish,
 	while (!tryNode->m_isNil)
 	{
 		whereNode = tryNode;
-		if (a_leftish)
-			addLeft = !(tryNode->m_value.m_key < a_value.m_key);
+		if (_Leftish)
+			addLeft = !(tryNode->m_value.m_key < _Val.m_key);
 		else
-			addLeft = a_value.m_key < tryNode->m_value.m_key;
+			addLeft = _Val.m_key < tryNode->m_value.m_key;
 		tryNode = addLeft ? tryNode->m_left : tryNode->m_right;
 	}
 
@@ -2040,14 +2040,14 @@ TreeInsertResult Tree::std_Tree_Insert_nohint_Tmap_traits_double(bool a_leftish,
 	if (!addLeft)
 		;
 	else if (where.m_node == m_head->m_left)
-		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(true, whereNode, a_value, a_node), true);
+		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(true, whereNode, _Val, _Newnode), true);
 	else
 		where.Decrement();
 
-	if (where.m_node->m_value.m_key < a_value.m_key)
-		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(addLeft, whereNode, a_value, a_node), true);
+	if (where.m_node->m_value.m_key < _Val.m_key)
+		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(addLeft, whereNode, _Val, _Newnode), true);
 
-	FreeNode(a_node);
+	FreeNode(_Newnode);
 	return TreeInsertResult(where, false);
 }
 }   // namespace ns_std_Tree_Insert_nohint_char_double
@@ -2134,8 +2134,8 @@ struct Tree
 
 // Inserts a node unless its key is already present (std::_Tree::_Insert_nohint of a unique-key tree); a duplicate's
 // node is freed through the memory manager.
-TreeInsertResult Tree::std_Tree_Insert_nohint_long(bool a_leftish, TreeValue& a_value,
-	TreeNode* a_node)
+TreeInsertResult Tree::std_Tree_Insert_nohint_long(bool _Leftish, TreeValue& _Val,
+	TreeNode* _Newnode)
 {
 	TreeNode* tryNode = m_head->m_parent;
 	TreeNode* whereNode = m_head;
@@ -2144,10 +2144,10 @@ TreeInsertResult Tree::std_Tree_Insert_nohint_long(bool a_leftish, TreeValue& a_
 	while (!tryNode->m_isNil)
 	{
 		whereNode = tryNode;
-		if (a_leftish)
-			addLeft = !(tryNode->m_value.m_key < a_value.m_key);
+		if (_Leftish)
+			addLeft = !(tryNode->m_value.m_key < _Val.m_key);
 		else
-			addLeft = a_value.m_key < tryNode->m_value.m_key;
+			addLeft = _Val.m_key < tryNode->m_value.m_key;
 		tryNode = addLeft ? tryNode->m_left : tryNode->m_right;
 	}
 
@@ -2155,14 +2155,14 @@ TreeInsertResult Tree::std_Tree_Insert_nohint_long(bool a_leftish, TreeValue& a_
 	if (!addLeft)
 		;
 	else if (where.m_node == m_head->m_left)
-		return TreeInsertResult(std_Tree_Insert_at_long(true, whereNode, a_value, a_node), true);
+		return TreeInsertResult(std_Tree_Insert_at_long(true, whereNode, _Val, _Newnode), true);
 	else
 		where.Decrement();
 
-	if (where.m_node->m_value.m_key < a_value.m_key)
-		return TreeInsertResult(std_Tree_Insert_at_long(addLeft, whereNode, a_value, a_node), true);
+	if (where.m_node->m_value.m_key < _Val.m_key)
+		return TreeInsertResult(std_Tree_Insert_at_long(addLeft, whereNode, _Val, _Newnode), true);
 
-	FreeNode(a_node);
+	FreeNode(_Newnode);
 	return TreeInsertResult(where, false);
 }
 }   // namespace ns_std_Tree_Insert_nohint_long
@@ -2291,7 +2291,7 @@ void hkArrayUtil_destruct_hkHandle()
 // @f4 0x140259930
 namespace ns_std_forward_double_CollisionGeometryCache {
 // Returns the object itself.
-void* std_forward_double_CollisionGeometryCache(void* self) { return self; }
+void* std_forward_double_CollisionGeometryCache(void* _Arg) { return _Arg; }
 }   // namespace ns_std_forward_double_CollisionGeometryCache
 
 // @f4 0x140259940
@@ -2308,9 +2308,9 @@ void* std_forward_std_Tree_node_std_pair_char_std_pair_long_double_void(void* se
 
 // @f4 0x140259970
 namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache {
-void *std_forward_std_pair_char_double_CollisionGeometryCache(void *self)
+void *std_forward_std_pair_char_double_CollisionGeometryCache(void *_Arg)
 {
-    return self;
+    return _Arg;
 }
 }   // namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache
 
@@ -2333,7 +2333,7 @@ void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCach
 // @f4 0x1402599b0
 namespace ns_std_forward_char {
 // Returns the object itself.
-void* std_forward_char(void* self) { return self; }
+void* std_forward_char(void* _Arg) { return _Arg; }
 }   // namespace ns_std_forward_char
 
 // @f4 0x1402599c0
@@ -2351,7 +2351,7 @@ void* std_forward_std_pair_long_double(void* self) { return self; }
 // @f4 0x1402599f0
 namespace ns_std_forward_std_pair_double_double {
 // Returns the object itself.
-void* std_forward_std_pair_double_double(void* self) { return self; }
+void* std_forward_std_pair_double_double(void* _Arg) { return _Arg; }
 }   // namespace ns_std_forward_std_pair_double_double
 
 // @f4 0x140259a00
@@ -2369,7 +2369,7 @@ void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCach
 // @f4 0x140259a30
 namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4 {
 // Returns the object itself.
-void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4(void* self) { return self; }
+void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4(void* _Arg) { return _Arg; }
 }   // namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4
 
 // @f4 0x140259a40
@@ -2396,9 +2396,9 @@ struct hkMemoryRouter {
 
 typedef uint16_t Elem;
 
-Elem* hkAllocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant(int numElems) {
+Elem* hkAllocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -2441,12 +2441,12 @@ struct ThreadScratchAllocator
 };
 
 // src: reasoned name; returns the latest rounded wide-character allocation to thread scratch storage.
-void ReleaseWideCharacterScratch(void* memory, int characterCount)
+void ReleaseWideCharacterScratch(void* ptr, int n)
 {
-    int bytes = (characterCount * 2 + 127) & ~127;
+    int bytes = (n * 2 + 127) & ~127;
     ThreadScratchAllocator* allocator = static_cast<ThreadScratchAllocator*>(
         TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator->Release(memory, bytes);
+    allocator->Release(ptr, bytes);
 }
 }   // namespace ns_hkDeallocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant
 
@@ -2480,19 +2480,19 @@ void std_Tree_Insert_hint_long(void* a, void* b, SourceEntry c, void* d, void* e
 
 // Creates a node, fills in its copied value and links it through the helper.
 // src: reasoned name - the table it builds is not identified yet
-void* LinkNode(void* a, void* b, SourceEntry c, NodeBlock* d)
+void* LinkNode(void* a, void* b, SourceEntry _Where, NodeBlock* _Val)
 {
-    Node* node = (Node*)std_Tree_buy_Buynode0_long(a, b, c);
+    Node* node = (Node*)std_Tree_buy_Buynode0_long(a, b, _Where);
     node->flag18 = 0;
     node->flag19 = 0;
     NodeBlock* blk = &node->block;
     if (blk != 0)
     {
-        blk->p0 = d->p0;
-        blk->v8 = d->v8;
-        blk->p10 = d->p10;
+        blk->p0 = _Val->p0;
+        blk->v8 = _Val->v8;
+        blk->p10 = _Val->p10;
     }
-    std_Tree_Insert_hint_long(a, b, c, blk, node);
+    std_Tree_Insert_hint_long(a, b, _Where, blk, node);
     return b;
 }
 }   // namespace ns_std_Tree_insert_long
@@ -2534,11 +2534,11 @@ struct Scope {
 };
 
 // src: PC_PDB_2019 0x140259cd0
-Scope* NVFlex_Timer_NVFlex_timer_CPU_ctor(Scope* scope, const char* name)
+Scope* NVFlex_Timer_NVFlex_timer_CPU_ctor(Scope* scope, const char* _name)
 {
-    scope->name = name;
+    scope->name = _name;
     scope->flag = NVFlex_timerOff;
-    nvtxRangePushA(name);
+    nvtxRangePushA(_name);
 
     if (scope->flag == 0)
     {
@@ -3190,15 +3190,15 @@ inline MapIterator OrderedMap::LowerBound(const uint64_t& key) const
     return MapIterator(candidate);
 }
 
-void*& std_map_operator_index(OrderedMap* map, const uint64_t& key)
+void*& std_map_operator_index(OrderedMap* map, const uint64_t& _Keyval)
 {
-    MapIterator hint = map->LowerBound(key);
-    if (hint.node != map->header && !(key < hint.Key()))
+    MapIterator hint = map->LowerBound(_Keyval);
+    if (hint.node != map->header && !(_Keyval < hint.Key()))
     {
         return hint.Value();
     }
 
-    uint64_t newKey = key;
+    uint64_t newKey = _Keyval;
     MapNode* node = std_Tree_buy_Buynode0_char_double(map);
     node->color = 0;
     node->sentinel = false;
@@ -3447,12 +3447,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_FlexTriangleMesh(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_FlexTriangleMesh(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 32, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CachedShape
 
@@ -3465,11 +3465,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool alignmentRequired);
 
 // src: memory manager allocation with a 24-byte element stride.
-void* Allocate24ByteEntries(void*, uint32_t count)
+void* Allocate24ByteEntries(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(count) * 24, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(auiCount) * 24, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ShapeRef
 
@@ -3480,12 +3480,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVStorage(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVStorage(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 16, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVStorage
 
@@ -3494,9 +3494,9 @@ namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_int_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_int_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3510,9 +3510,9 @@ namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3531,10 +3531,10 @@ struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_CollisionObjectInfoArray::Clear(bool freeMemory)
+void NVFlex_CollisionObjectInfoArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3547,9 +3547,9 @@ namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3563,9 +3563,9 @@ namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3579,9 +3579,9 @@ namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3595,9 +3595,9 @@ namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3616,12 +3616,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CachedShape(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CachedShape(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CachedShape
 
@@ -3635,12 +3635,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_ShapeRef(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_ShapeRef(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ShapeRef
 
@@ -3654,12 +3654,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_uint
 
@@ -3674,12 +3674,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_CollisionGeometryCache_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_CollisionGeometryCache_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_CollisionGeometryCache_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3723,16 +3723,16 @@ struct BSTScatterTableBase_GetAtImpl_CachedShape_Hash {
 void BSCRC32_GenerateCRC_uint64(BSTScatterTableBase_GetAtImpl_CachedShape_Hash* result, uint64_t key, int seed);
 
 // Hashes the key, finds its entry in the table and copies the stored pair to the output; false when absent.
-bool BSTScatterTableBase_GetAtImpl_CachedShape(BSTScatterTableBase_GetAtImpl_CachedShape_Table* table, const uint64_t* key, CachedShape* value)
+bool BSTScatterTableBase_GetAtImpl_CachedShape(BSTScatterTableBase_GetAtImpl_CachedShape_Table* table, const uint64_t* aKey, CachedShape* aValue)
 {
     BSTScatterTableBase_GetAtImpl_CachedShape_Hash hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     BSTScatterTableBase_GetAtImpl_CachedShape_Entry* result = 0;
     if (table->entries) {
         BSTScatterTableBase_GetAtImpl_CachedShape_Entry* entry = &table->entries[(table->capacity - 1) & hash.value];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     result = entry;
                     break;
                 }
@@ -3742,8 +3742,8 @@ bool BSTScatterTableBase_GetAtImpl_CachedShape(BSTScatterTableBase_GetAtImpl_Cac
     }
     bool found = result != 0;
     if (found) {
-        value->ref = result->first;
-        value->second = result->second;
+        aValue->ref = result->first;
+        aValue->second = result->second;
     }
     return found;
 }
@@ -3771,10 +3771,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3783,7 +3783,7 @@ bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **key, 
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3796,7 +3796,7 @@ bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **key, 
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -3806,10 +3806,10 @@ bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **key, 
 namespace ns_BSTScatterTableBase_GetAtImpl_hknpBodyId_uint {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_hknpBodyId_uint(const void* table, const uint32_t* key, uint32_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_hknpBodyId_uint(const void* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
@@ -3820,7 +3820,7 @@ bool BSTScatterTableBase_GetAtImpl_hknpBodyId_uint(const void* table, const uint
         const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3831,7 +3831,7 @@ bool BSTScatterTableBase_GetAtImpl_hknpBodyId_uint(const void* table, const uint
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
     }
     return ok;
 }
@@ -3849,13 +3849,13 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_CachedShape(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_CachedShape(Table* t, Entry* apTable) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &entries[t->cursor];
+            Entry* e = &apTable[t->cursor];
             if (!e->next) {
                 found = e;
             }
@@ -3870,7 +3870,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_CachedShape(Table* t, Entry* entries) {
 namespace ns_BSTScatterTableKernel_GetNewEntry_ShapeRef {
 
 
-HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntry* apTable)
 {
     HashEntry* freeEntry = nullptr;
     if (table->freeCount != 0)
@@ -3882,7 +3882,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntr
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &entries[index];
+            HashEntry* entry = &apTable[index];
             freeEntry = entry->next == nullptr ? entry : freeEntry;
         }
         while (freeEntry == nullptr);
@@ -3909,14 +3909,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint(HashTable* table, HashEntry* apTable)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
+            HashEntry* entry = &apTable[table->freeOffset];
             if (entry->next == 0) {
                 result = entry;
             }
@@ -3944,12 +3944,12 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_FlexTriangleMesh(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_FlexTriangleMesh(Entry* apStart, Entry* apEnd)
 {
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
+    while (IsEmpty(apStart, apEnd)) {
+        ++apStart;
     }
-    return a_begin;
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_FlexTriangleMesh
 
@@ -3966,10 +3966,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_FlexTriangleMesh_Hash(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_FlexTriangleMesh_Hash(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_FlexTriangleMesh_Hash
@@ -3987,10 +3987,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_Hash_NVFlex(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_Hash_NVFlex(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_NVFlex
@@ -3999,10 +3999,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_NVFlex(Context* context, Key** ke
 namespace ns_BSTScatterTableDefaultHashPolicy_hknpBodyId_Hash {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSTScatterTableDefaultHashPolicy_hknpBodyId_Hash(void* apThis, int* apValue)
+int BSTScatterTableDefaultHashPolicy_hknpBodyId_Hash(void* apThis, int* aKey)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *apValue, 0);
+	BSCRC32_GenerateCRC_2(&iResult, *aKey, 0);
 	return iResult;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hknpBodyId_Hash
@@ -4360,13 +4360,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_CollisionGeometryCache(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_CollisionGeometryCache(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_CollisionGeometryCache
 
@@ -4400,8 +4400,8 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(ShapeRefTa
 bool BSTScatterTableKernel_Remove_CollisionGeometryCache(ShapeRefTableKernel* aThis, ShapeRefTableEntry* apTable, unsigned int auiHashValue,
                    const NVFlex::CollisionGeometryCache::ShapeRef& aKey)
 {
-	AlwaysMatchFunctor matchFunctor;
-	return BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(aThis, apTable, auiHashValue, aKey, matchFunctor);
+	AlwaysMatchFunctor functor;
+	return BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(aThis, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CollisionGeometryCache
 
@@ -4438,8 +4438,8 @@ struct Table {
     Iter RemoveAtImpl(const Iter& it);
 };
 
-Iter Table::RemoveAtImpl(const Iter& it) {
-    Entry* cur = it.cur;
+Iter Table::RemoveAtImpl(const Iter& aWhere) {
+    Entry* cur = aWhere.cur;
     if (cur) {
         Entry* next = cur->next;
         if (next) {
@@ -4469,7 +4469,7 @@ Iter Table::RemoveAtImpl(const Iter& it) {
             toFree->next = 0;
             ++freeCount;
         }
-        Entry* end = it.end;
+        Entry* end = aWhere.end;
         bool go = true;
         while (go) {
             if (cur >= end || cur->next) {
@@ -4479,7 +4479,7 @@ Iter Table::RemoveAtImpl(const Iter& it) {
             }
         }
     }
-    return Iter(cur, it.end);
+    return Iter(cur, aWhere.end);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_FlexTriangleMesh
 
@@ -4495,12 +4495,12 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int 
 extern void BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(HashedNameTable* table, const char** name)
+void InsertHashedName(HashedNameTable* table, const char** aKey)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(table, table->buckets, hash, name, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(table, table->buckets, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CollisionGeometryCache
 
@@ -4541,12 +4541,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -4556,7 +4556,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_C
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -4565,7 +4565,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_C
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -4579,13 +4579,13 @@ namespace ns_BSTScatterTableKernel_SetAt_CollisionGeometryCache_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -4594,7 +4594,7 @@ bool BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(HashTable* table, Hash
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -4602,7 +4602,7 @@ bool BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(HashTable* table, Hash
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -4633,12 +4633,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -4648,7 +4648,7 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(SetTabl
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -4657,7 +4657,7 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(SetTabl
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -4672,13 +4672,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CachedShape(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_CachedShape(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2
@@ -4739,11 +4739,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_hknpBodyId_uint(map);
     }
@@ -4764,31 +4764,31 @@ bool NVFlex_PinnedArrayAllocator_Allocate(EntryArray* array, uint32_t capacity, 
 bool NVFlex_PinnedArrayAllocator_Reallocate(EntryArray* array, uint32_t capacity, uint32_t oldSize,
                     uint32_t firstEntry, uint32_t flags, uint32_t entrySize);
 
-bool BSTArray_int_NVFlex_PinnedArrayAllocator_SetSize(EntryArray* array, uint32_t size)
+bool BSTArray_int_NVFlex_PinnedArrayAllocator_SetSize(EntryArray* array, uint32_t aiNewSize)
 {
     bool resized = true;
-    if (size == 0)
+    if (aiNewSize == 0)
     {
         if (array->entries)
             array->size = 0;
     }
-    else if (size == array->size)
+    else if (aiNewSize == array->size)
     {
         resized = true;
         goto commit;
     }
-    else if (size > array->capacity)
+    else if (aiNewSize > array->capacity)
     {
         if (array->capacity == 0)
-            resized = NVFlex_PinnedArrayAllocator_Allocate(array, size, sizeof(*array->entries));
+            resized = NVFlex_PinnedArrayAllocator_Allocate(array, aiNewSize, sizeof(*array->entries));
         else
-            resized = NVFlex_PinnedArrayAllocator_Reallocate(array, size, array->size, 0, 0, sizeof(*array->entries));
+            resized = NVFlex_PinnedArrayAllocator_Reallocate(array, aiNewSize, array->size, 0, 0, sizeof(*array->entries));
     }
 
     if (resized)
     {
     commit:
-        array->size = size;
+        array->size = aiNewSize;
     }
 
     return resized;
@@ -4802,25 +4802,25 @@ extern bool NVFlex_PinnedArrayAllocator_Allocate(RecordArrayStorage* array, unsi
 extern bool NVFlex_PinnedArrayAllocator_Reallocate(RecordArrayStorage* array, unsigned int count, unsigned int oldCount,
     unsigned int frontCount, unsigned int backCount, unsigned int itemSize);
 // src: reasoned name; resizes storage for sixteen-byte records while retaining its allocation.
-bool ResizeSixteenByteRecordArray(RecordArrayStorage* array, unsigned int count)
+bool ResizeSixteenByteRecordArray(RecordArrayStorage* array, unsigned int aiNewSize)
 {
     bool success = true;
-    if (!count) {
+    if (!aiNewSize) {
         if (array->allocator.data)
             array->base.size = 0;
     } else {
-        if (count == array->base.size) {
+        if (aiNewSize == array->base.size) {
             success = true;
         }
-        else if (count > array->allocator.capacity) {
+        else if (aiNewSize > array->allocator.capacity) {
         if (!array->allocator.capacity)
-            success = NVFlex_PinnedArrayAllocator_Allocate(array, count, 16);
+            success = NVFlex_PinnedArrayAllocator_Allocate(array, aiNewSize, 16);
         else
-            success = NVFlex_PinnedArrayAllocator_Reallocate(array, count, array->base.size, 0, 0, 16);
+            success = NVFlex_PinnedArrayAllocator_Reallocate(array, aiNewSize, array->base.size, 0, 0, 16);
     }
     }
     if (success)
-        array->base.size = count;
+        array->base.size = aiNewSize;
     return success;
 }
 }   // namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_SetSize
@@ -4840,24 +4840,24 @@ struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool NVFlex_CollisionObjectInfoArray::SetSize(uint32_t newSize)
+bool NVFlex_CollisionObjectInfoArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -4974,30 +4974,30 @@ struct Array
 bool NVFlex_PinnedArrayAllocator_Allocate(Array* a, uint32_t count, uint32_t itemSize);
 bool NVFlex_PinnedArrayAllocator_Reallocate(Array* a, uint32_t count, uint32_t oldSize, uint32_t front, uint32_t back, uint32_t itemSize);
 
-bool BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_SetSize(Array* a, uint32_t n)
+bool BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_SetSize(Array* a, uint32_t aiNewSize)
 {
 	bool ok = true;
-	if (n == 0) {
+	if (aiNewSize == 0) {
 		if (a->data)
 			a->size = 0;
 	}
 	else {
 		uint32_t size = a->size;
-		if (n == size) {
+		if (aiNewSize == size) {
 			ok = true;
 		}
 		else {
 			uint32_t capacity = a->capacity;
-			if (n > capacity) {
+			if (aiNewSize > capacity) {
 				if (capacity == 0)
-					ok = NVFlex_PinnedArrayAllocator_Allocate(a, n, 0x10);
+					ok = NVFlex_PinnedArrayAllocator_Allocate(a, aiNewSize, 0x10);
 				else
-					ok = NVFlex_PinnedArrayAllocator_Reallocate(a, n, size, 0, 0, 0x10);
+					ok = NVFlex_PinnedArrayAllocator_Reallocate(a, aiNewSize, size, 0, 0, 0x10);
 			}
 		}
 	}
 	if (ok)
-		a->size = n;
+		a->size = aiNewSize;
 	return ok;
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_SetSize
@@ -5096,12 +5096,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_Destroy_if_not_nil_char_double(void*, void* block)
+void std_Tree_Destroy_if_not_nil_char_double(void*, void* _Newnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Newnode, false);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_char_double
 
@@ -5115,12 +5115,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_Destroy_if_not_nil_long(void*, void* block)
+void std_Tree_Destroy_if_not_nil_long(void*, void* _Newnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Newnode, false);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_long
 
@@ -5134,12 +5134,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_buy_Freenode0_char_double(void*, void* block)
+void std_Tree_buy_Freenode0_char_double(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_char_double
 
@@ -5153,12 +5153,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_buy_Freenode0_long(void*, void* block)
+void std_Tree_buy_Freenode0_long(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_long
 
@@ -5172,12 +5172,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_List_buy_Freenode(void*, void* block)
+void std_List_buy_Freenode(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_List_buy_Freenode
 
@@ -5210,32 +5210,32 @@ struct Tree {
     Node* root;
 };
 
-extern "C" void std_Tree_Lrotate_char_double(Tree* self, Node* node)
+extern "C" void std_Tree_Lrotate_char_double(Tree* self, Node* _Wherenode)
 {
-    Node* successor = node->right;
-    node->right = successor->left;
+    Node* successor = _Wherenode->right;
+    _Wherenode->right = successor->left;
     Node* child = successor->left;
     if (child->color == 0) {
-        child->parent = node;
+        child->parent = _Wherenode;
     }
-    successor->parent = node->parent;
+    successor->parent = _Wherenode->parent;
     Node* root = self->root;
-    if (node == root->parent) {
+    if (_Wherenode == root->parent) {
         root->parent = successor;
-        successor->left = node;
-        node->parent = successor;
+        successor->left = _Wherenode;
+        _Wherenode->parent = successor;
         return;
     }
-    Node* parent = node->parent;
-    if (node == parent->left) {
+    Node* parent = _Wherenode->parent;
+    if (_Wherenode == parent->left) {
         parent->left = successor;
-        successor->left = node;
-        node->parent = successor;
+        successor->left = _Wherenode;
+        _Wherenode->parent = successor;
         return;
     }
     parent->right = successor;
-    successor->left = node;
-    node->parent = successor;
+    successor->left = _Wherenode;
+    _Wherenode->parent = successor;
 }
 }   // namespace ns_std_Tree_Lrotate_char_double
 
@@ -5253,32 +5253,32 @@ struct Tree {
     Node* root;
 };
 
-extern "C" void std_Tree_Lrotate_long(Tree* self, Node* node)
+extern "C" void std_Tree_Lrotate_long(Tree* self, Node* _Wherenode)
 {
-    Node* successor = node->right;
-    node->right = successor->left;
+    Node* successor = _Wherenode->right;
+    _Wherenode->right = successor->left;
     Node* child = successor->left;
     if (child->color == 0) {
-        child->parent = node;
+        child->parent = _Wherenode;
     }
-    successor->parent = node->parent;
+    successor->parent = _Wherenode->parent;
     Node* root = self->root;
-    if (node == root->parent) {
+    if (_Wherenode == root->parent) {
         root->parent = successor;
-        successor->left = node;
-        node->parent = successor;
+        successor->left = _Wherenode;
+        _Wherenode->parent = successor;
         return;
     }
-    Node* parent = node->parent;
-    if (node == parent->left) {
+    Node* parent = _Wherenode->parent;
+    if (_Wherenode == parent->left) {
         parent->left = successor;
-        successor->left = node;
-        node->parent = successor;
+        successor->left = _Wherenode;
+        _Wherenode->parent = successor;
         return;
     }
     parent->right = successor;
-    successor->left = node;
-    node->parent = successor;
+    successor->left = _Wherenode;
+    _Wherenode->parent = successor;
 }
 }   // namespace ns_std_Tree_Lrotate_long
 
@@ -5299,10 +5299,10 @@ struct Node
     uint8_t unknown019;
 };
 
-Node* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Max(Node* object)
+Node* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Max(Node* _Pnode)
 {
-    Node* result = object;
-    Node* node = object->unknown010;
+    Node* result = _Pnode;
+    Node* node = _Pnode->unknown010;
     if (node->unknown019 == 0)
     {
         do
@@ -5325,10 +5325,10 @@ struct Node
     uint8_t unknown019;
 };
 
-Node* std_Tree_val_Max_char(Node* object)
+Node* std_Tree_val_Max_char(Node* _Pnode)
 {
-    Node* result = object;
-    Node* node = object->unknown010;
+    Node* result = _Pnode;
+    Node* node = _Pnode->unknown010;
     if (node->unknown019 == 0)
     {
         do
@@ -5350,11 +5350,11 @@ struct Node
     uint8_t unknown019;
 };
 
-Node* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Min(Node* object)
+Node* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Min(Node* _Pnode)
 {
-    while (object->unknown000->unknown019 == 0)
-        object = object->unknown000;
-    return object;
+    while (_Pnode->unknown000->unknown019 == 0)
+        _Pnode = _Pnode->unknown000;
+    return _Pnode;
 }
 }   // namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Min
 
@@ -5376,9 +5376,9 @@ struct TreeContainer {
 
 // Returns the leftmost (smallest) element of the tree, or the head node when the
 // tree is empty.  src: reasoned name (leftmost lookup of an ordered tree)
-TreeNode* std_Tree_val_Min_char(TreeContainer* self) {
-    TreeNode* result = (TreeNode*)self;
-    TreeNode* node = self->root;
+TreeNode* std_Tree_val_Min_char(TreeContainer* _Pnode) {
+    TreeNode* result = (TreeNode*)_Pnode;
+    TreeNode* node = _Pnode->root;
     if (!node->isNil) {
         do {
             result = node;
@@ -5438,8 +5438,8 @@ struct UnkObject {
     uint8_t unk20;
 };
 
-void* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Myval(UnkObject* self) {
-    return &self->unk20;
+void* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Myval(UnkObject* _Pnode) {
+    return &_Pnode->unk20;
 }
 }   // namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Myval
 
@@ -5453,8 +5453,8 @@ struct UnkObject {
     uint8_t unk20;
 };
 
-void* std_Tree_val_Myval_char(UnkObject* self) {
-    return &self->unk20;
+void* std_Tree_val_Myval_char(UnkObject* _Pnode) {
+    return &_Pnode->unk20;
 }
 }   // namespace ns_std_Tree_val_Myval_char
 
@@ -5469,8 +5469,8 @@ struct UnkObject {
     uint8_t unk08;
 };
 
-void* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Parent(UnkObject* self) {
-    return &self->unk08;
+void* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Parent(UnkObject* _Pnode) {
+    return &_Pnode->unk08;
 }
 }   // namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Parent
 
@@ -5481,8 +5481,8 @@ struct UnkObject {
     uint8_t unk08;
 };
 
-void* std_Tree_val_Parent_char(UnkObject* self) {
-    return &self->unk08;
+void* std_Tree_val_Parent_char(UnkObject* _Pnode) {
+    return &_Pnode->unk08;
 }
 }   // namespace ns_std_Tree_val_Parent_char
 
@@ -5493,8 +5493,8 @@ struct UnkObject {
     uint8_t unk08;
 };
 
-void* std_List_val_std_List_simple_types_std_pair_double_double_Prevnode(UnkObject* self) {
-    return &self->unk08;
+void* std_List_val_std_List_simple_types_std_pair_double_double_Prevnode(UnkObject* _Pnode) {
+    return &_Pnode->unk08;
 }
 }   // namespace ns_std_List_val_std_List_simple_types_std_pair_double_double_Prevnode
 
@@ -5506,8 +5506,8 @@ struct UnkObject {
     uint8_t unk10;
 };
 
-void* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Right(UnkObject* self) {
-    return &self->unk10;
+void* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Right(UnkObject* _Pnode) {
+    return &_Pnode->unk10;
 }
 }   // namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Right
 
@@ -5519,8 +5519,8 @@ struct UnkObject {
     uint8_t unk10;
 };
 
-void* std_Tree_val_Right_pair(UnkObject* self) {
-    return &self->unk10;
+void* std_Tree_val_Right_pair(UnkObject* _Pnode) {
+    return &_Pnode->unk10;
 }
 }   // namespace ns_std_Tree_val_Right_pair
 
@@ -5628,31 +5628,31 @@ struct List
     Node* unknown000;
 };
 
-void std_Tree_Rrotate_char_double(List* list, Node* entry)
+void std_Tree_Rrotate_char_double(List* list, Node* _Wherenode)
 {
-    Node* node = entry->unknown000;
-    entry->unknown000 = node->unknown010;
+    Node* node = _Wherenode->unknown000;
+    _Wherenode->unknown000 = node->unknown010;
     if (node->unknown010->unknown019 == 0)
-        node->unknown010->unknown008 = entry;
-    node->unknown008 = entry->unknown008;
+        node->unknown010->unknown008 = _Wherenode;
+    node->unknown008 = _Wherenode->unknown008;
     Node* head = list->unknown000;
-    if (entry == head->unknown008)
+    if (_Wherenode == head->unknown008)
     {
         head->unknown008 = node;
-        node->unknown010 = entry;
-        entry->unknown008 = node;
+        node->unknown010 = _Wherenode;
+        _Wherenode->unknown008 = node;
         return;
     }
-    if (entry == entry->unknown008->unknown010)
+    if (_Wherenode == _Wherenode->unknown008->unknown010)
     {
-        entry->unknown008->unknown010 = node;
-        node->unknown010 = entry;
-        entry->unknown008 = node;
+        _Wherenode->unknown008->unknown010 = node;
+        node->unknown010 = _Wherenode;
+        _Wherenode->unknown008 = node;
         return;
     }
-    entry->unknown008->unknown000 = node;
-    node->unknown010 = entry;
-    entry->unknown008 = node;
+    _Wherenode->unknown008->unknown000 = node;
+    node->unknown010 = _Wherenode;
+    _Wherenode->unknown008 = node;
 }
 }   // namespace ns_std_Tree_Rrotate_char_double
 
@@ -5672,31 +5672,31 @@ struct List
     Node* unknown000;
 };
 
-void std_Tree_Rrotate_long(List* list, Node* entry)
+void std_Tree_Rrotate_long(List* list, Node* _Wherenode)
 {
-    Node* node = entry->unknown000;
-    entry->unknown000 = node->unknown010;
+    Node* node = _Wherenode->unknown000;
+    _Wherenode->unknown000 = node->unknown010;
     if (node->unknown010->unknown019 == 0)
-        node->unknown010->unknown008 = entry;
-    node->unknown008 = entry->unknown008;
+        node->unknown010->unknown008 = _Wherenode;
+    node->unknown008 = _Wherenode->unknown008;
     Node* head = list->unknown000;
-    if (entry == head->unknown008)
+    if (_Wherenode == head->unknown008)
     {
         head->unknown008 = node;
-        node->unknown010 = entry;
-        entry->unknown008 = node;
+        node->unknown010 = _Wherenode;
+        _Wherenode->unknown008 = node;
         return;
     }
-    if (entry == entry->unknown008->unknown010)
+    if (_Wherenode == _Wherenode->unknown008->unknown010)
     {
-        entry->unknown008->unknown010 = node;
-        node->unknown010 = entry;
-        entry->unknown008 = node;
+        _Wherenode->unknown008->unknown010 = node;
+        node->unknown010 = _Wherenode;
+        _Wherenode->unknown008 = node;
         return;
     }
-    entry->unknown008->unknown000 = node;
-    node->unknown010 = entry;
-    entry->unknown008 = node;
+    _Wherenode->unknown008->unknown000 = node;
+    node->unknown010 = _Wherenode;
+    _Wherenode->unknown008 = node;
 }
 }   // namespace ns_std_Tree_Rrotate_long
 
@@ -5729,11 +5729,11 @@ struct Array
     void hkArrayBase_clearAndDeallocate_short(hkMemoryAllocator* allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_short(hkMemoryAllocator* allocator)
+void Array::hkArrayBase_clearAndDeallocate_short(hkMemoryAllocator* alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator->ReturnMemory(data, (capacity & 0x3fffffff) * 2);
+        alloc->ReturnMemory(data, (capacity & 0x3fffffff) * 2);
     data = 0;
     capacity = 0x80000000;
 }
@@ -5750,17 +5750,17 @@ struct hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_
     uint32_t unk0c;
 };
 
-extern "C" hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve(hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* self, hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* out, void* param_r8, uint32_t param_r9)
+extern "C" hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve(hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* self, hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* out, void* alloc, uint32_t n)
 {
     uint32_t capacity = self->unk0c & 0x3fffffff;
-    if ((int32_t)capacity < (int32_t)param_r9)
+    if ((int32_t)capacity < (int32_t)n)
     {
         uint32_t doubled = capacity + capacity;
-        if ((int32_t)param_r9 < (int32_t)doubled)
+        if ((int32_t)n < (int32_t)doubled)
         {
-            param_r9 = doubled;
+            n = doubled;
         }
-        hkArrayUtil_reserve(out, param_r8, self, param_r9, 2);
+        hkArrayUtil_reserve(out, alloc, self, n, 2);
         return out;
     }
     *(uint32_t*)out = 0;
@@ -5799,12 +5799,12 @@ struct Allocator {
     Item* std_Wrap_alloc_allocate_List_node(size_t a_count);
 };
 
-Item* Allocator::std_Wrap_alloc_allocate_List_node(size_t a_count)
+Item* Allocator::std_Wrap_alloc_allocate_List_node(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -5826,15 +5826,15 @@ extern "C" {
     extern char MemoryManager_Instance_cbuffer;
 }
 
-void* std_Wrap_alloc_allocate_char_double(void* owner, size_t count) {
+void* std_Wrap_alloc_allocate_char_double(void* owner, size_t _Count) {
     (void)owner;
     void* block = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / 48) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / 48) {
             if (MemoryManager_Instance_uiinitFence.owningThread != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * 48, 0, 0);
+            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 48, 0, 0);
         }
         if (block == nullptr) {
             std::_Xbad_alloc();
@@ -5864,12 +5864,12 @@ inline void* AllocateRecords(size_t count)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * recordSize, 0, false);
 }
 
-void* std_Wrap_alloc_allocate_long(RecordAllocator* allocator, size_t count)
+void* std_Wrap_alloc_allocate_long(RecordAllocator* allocator, size_t _Count)
 {
     void* records = 0;
-    if (count)
+    if (_Count)
     {
-        if (count > static_cast<size_t>(-1) / recordSize || !(records = AllocateRecords(count)))
+        if (_Count > static_cast<size_t>(-1) / recordSize || !(records = AllocateRecords(_Count)))
             std::_Xbad_alloc();
     }
     return records;
@@ -5907,12 +5907,12 @@ struct Allocator {
     Item* std_allocator_std_List_node_std_pair_double_double_void_allocate(size_t a_count);
 };
 
-Item* Allocator::std_allocator_std_List_node_std_pair_double_double_void_allocate(size_t a_count)
+Item* Allocator::std_allocator_std_List_node_std_pair_double_double_void_allocate(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -5932,15 +5932,15 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Allocates storage for the given number of 48-byte elements; throws std::bad_alloc when too large or out of memory.
-void* std_allocator_std_Tree_node_std_pair_char_double_void_allocate(void* unused, size_t count)
+void* std_allocator_std_Tree_node_std_pair_char_double_void_allocate(void* unused, size_t _Count)
 {
     void* result = 0;
-    if (count) {
-        if (count <= 0x555555555555555) {
+    if (_Count) {
+        if (_Count <= 0x555555555555555) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * 48, 0, 0);
+            result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 48, 0, 0);
         }
         if (!result) {
             std::_Xbad_alloc();
@@ -5984,12 +5984,12 @@ struct Allocator {
     Item* std_allocator_allocate_long(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_long(size_t a_count)
+Item* Allocator::std_allocator_allocate_long(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -6045,12 +6045,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_deallocate_List_node(void*, void* block)
+void std_Wrap_alloc_deallocate_List_node(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_List_node
 
@@ -6064,12 +6064,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_deallocate_Tree_node_char(void*, void* block)
+void std_Wrap_alloc_deallocate_Tree_node_char(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_Tree_node_char
 
@@ -6083,12 +6083,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_deallocate_long(void*, void* block)
+void std_Wrap_alloc_deallocate_long(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_long
 
@@ -6102,12 +6102,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_std_List_node_std_pair_double_double_void_deallocate(void*, void* block)
+void std_allocator_std_List_node_std_pair_double_double_void_deallocate(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_std_List_node_std_pair_double_double_void_deallocate
 
@@ -6121,12 +6121,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_std_Tree_node_std_pair_char_double_void_deallocate(void*, void* block)
+void std_allocator_std_Tree_node_std_pair_char_double_void_deallocate(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_deallocate
 
@@ -6140,12 +6140,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_long(void*, void* block)
+void std_allocator_deallocate_long(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_long
 
@@ -6189,9 +6189,9 @@ struct NodeList
 };
 
 // Unlinks and frees the node at where, returning the node after it.
-ListIterator NodeList::std_list_erase(ListIterator where)
+ListIterator NodeList::std_list_erase(ListIterator _Where)
 {
-    ListNode* node = (where++).node;
+    ListNode* node = (_Where++).node;
     if (node != head)
     {
         node->prev->next = node->next;
@@ -6201,7 +6201,7 @@ ListIterator NodeList::std_list_erase(ListIterator where)
         MemoryManager_Instance_cbuffer.Deallocate(node, false);
         --size;
     }
-    return where;
+    return _Where;
 }
 }   // namespace ns_std_list_erase
 
@@ -6233,10 +6233,10 @@ struct hknpCompoundShape
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(void* result, void* info, Int16Array* self, int newCapacity, int mode);
 
-void hknpCompoundShape::hknpCompoundShape_getAllInstanceIds(Int16Array* out)
+void hknpCompoundShape::hknpCompoundShape_getAllInstanceIds(Int16Array* instanceIdsOut)
 {
     int n = m_instances_m_elements_m_size;
-    int capacity = out->capacityAndFlags & 0x3fffffff;
+    int capacity = instanceIdsOut->capacityAndFlags & 0x3fffffff;
     if (capacity < n)
     {
         int grown = capacity * 2;
@@ -6244,12 +6244,12 @@ void hknpCompoundShape::hknpCompoundShape_getAllInstanceIds(Int16Array* out)
         if (n < grown)
             wanted = grown;
         char result[8];
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, out, wanted, 2);
+        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, instanceIdsOut, wanted, 2);
     }
     for (int i = 0; i < n; ++i)
     {
         if (elements[(int16_t)i].flag == 0)
-            out->data[out->size++] = (int16_t)i;
+            instanceIdsOut->data[instanceIdsOut->size++] = (int16_t)i;
     }
 }
 }   // namespace ns_hknpCompoundShape_getAllInstanceIds
@@ -6312,7 +6312,7 @@ struct ListHead {
 ListNode* std_List_alloc_Buynode0(void* owner, ListNode* next, ListNode* prev);
 
 // src: reasoned name - the body is an inlined push_back of a std::list whose nodes hold a two-word element.
-void ListPushBack(ListHead* self, const ListValue* value)
+void ListPushBack(ListHead* self, const ListValue* _Val)
 {
     ListNode* head = self->head;
     ListNode* prev = head->prev;
@@ -6320,8 +6320,8 @@ void ListPushBack(ListHead* self, const ListValue* value)
 
     ListValue* slot = &node->value;
     if (slot) {
-        slot->first = value->first;
-        slot->second = value->second;
+        slot->first = _Val->first;
+        slot->second = _Val->second;
     }
 
     const uint64_t maxSize = 0x07FFFFFFFFFFFFFFULL;
@@ -6345,15 +6345,15 @@ struct Container {
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(uint32_t* result, void* info, Container* self, int newCapacity, int mode);
 
-uint32_t* hkArray_reserve_short(Container* self, uint32_t* result, int wanted)
+uint32_t* hkArray_reserve_short(Container* self, uint32_t* result, int size)
 {
     int capacity = self->capacityAndFlags & 0x3fffffff;
-    if (capacity < wanted)
+    if (capacity < size)
     {
         int grown = capacity * 2;
-        if (wanted < grown)
-            wanted = grown;
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, self, wanted, 2);
+        if (size < grown)
+            size = grown;
+        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, self, size, 2);
         return result;
     }
     *result = 0;

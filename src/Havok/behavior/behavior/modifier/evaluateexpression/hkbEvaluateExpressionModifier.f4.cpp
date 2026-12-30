@@ -313,25 +313,25 @@ extern const char str_Evaluating_Expression_at_index_d[];
 bool hkbEvaluateExpressionModifier::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
 {
     if (m_expressions && m_expressions->m_expressionsData.getSize() != 0) {
-        hkStringBuf errorBuf;
+        hkStringBuf errorStringForAllExpressions;
         bool valid = true;
-        hkbCompiledExpressionSet compiledSet;
+        hkbCompiledExpressionSet compiledExpressionSet;
         for (int i = 0; i < m_expressions->m_expressionsData.getSize(); i++) {
-            char prefix[100];
-            hkString::sprintf(prefix, str_Evaluating_Expression_at_index_d, i);
-            hkStringBuf message;
-            message += prefix;
+            char temp[100];
+            hkString::sprintf(temp, str_Evaluating_Expression_at_index_d, i);
+            hkStringBuf errorStringForEachExpression;
+            errorStringForEachExpression += temp;
             hkStringBuf expression(m_expressions->m_expressionsData[i].m_expression);
             hkbExpressionData& data = m_expressions->m_expressionsData[i];
-            bool ok = parseLHS(expression, message, data.m_assignmentEventIndex, data.m_assignmentVariableIndex, 0, 0);
-            ok &= compiledSet.addExpression(expression.cString(), 0, 0, message);
+            bool ok = parseLHS(expression, errorStringForEachExpression, data.m_assignmentEventIndex, data.m_assignmentVariableIndex, 0, 0);
+            ok &= compiledExpressionSet.addExpression(expression.cString(), 0, 0, errorStringForEachExpression);
             if (!ok) {
-                errorBuf += message.cString();
+                errorStringForAllExpressions += errorStringForEachExpression.cString();
                 valid = false;
             }
         }
         if (!valid) {
-            errorString = errorBuf.cString();
+            errorString = errorStringForAllExpressions.cString();
         }
         return valid;
     }
@@ -477,22 +477,22 @@ struct hkbExpressionData {
 template <>
 hkArrayBase<hkbExpressionData>&
 hkArrayBase<hkbExpressionData>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkbExpressionData>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkbExpressionData>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbExpressionData));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbExpressionData));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

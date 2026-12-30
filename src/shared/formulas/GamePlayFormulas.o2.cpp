@@ -18,9 +18,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GamePlayFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool GamePlayFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -42,8 +42,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool GamePlayFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool GamePlayFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -135,16 +135,16 @@ extern float fMoveWeightMin_uValue_str;
 extern float fMoveEncumEffect_uValue_str;
 ActorValueCatalog* BSTSingletonImplicit_ActorValue_QInstance();
 
-float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* owner, float baseAmount, float rating)
+float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* apActor, float afMovementBase, float afEquippedWeight)
 {
     const float maximum = fMoveWeightMax_uValue_str;
-    const float clampedRating = rating > maximum ? maximum : rating;
+    const float clampedRating = afEquippedWeight > maximum ? maximum : afEquippedWeight;
 
     const float adjustment = fMoveWeightMin_uValue_str;
-    float amount = (1.0f - ((adjustment + clampedRating) / (maximum - adjustment)) * fMoveEncumEffect_uValue_str) * baseAmount;
+    float amount = (1.0f - ((adjustment + clampedRating) / (maximum - adjustment)) * fMoveEncumEffect_uValue_str) * afMovementBase;
     ActorValueCatalog* catalog = BSTSingletonImplicit_ActorValue_QInstance();
-    const ValueOwnerDispatch* dispatch = owner->dispatch;
-    const float multiplier = dispatch->readValue(owner, catalog->entries[0x238 / sizeof(void*)]) * 0.01f;
+    const ValueOwnerDispatch* dispatch = apActor->dispatch;
+    const float multiplier = dispatch->readValue(apActor, catalog->entries[0x238 / sizeof(void*)]) * 0.01f;
     if (multiplier > 0.0f)
         amount *= multiplier;
     return amount;
@@ -359,49 +359,49 @@ extern float fPotionT1CalMagMult_uValue_str;  // fPotionT1CalMagMult
 
 enum ApparatusMode { Retort = 1, Alembic, Calcinator, RetortAndCalcinator, AlembicAndCalcinator };
 
-void GamePlayFormulas_CalculatePotionDurationMagnitude(float& magnitude, float& duration, float baseCost, float potionValue,
-    int apparatus, bool harmful, float retort, float alembic, float calcinator, bool suppress)
+void GamePlayFormulas_CalculatePotionDurationMagnitude(float& aiMagnitude, float& aiDuration, float afEffectCost, float afPotionStrength,
+    int aiEquipment, bool bhostile, float afRetortQuality, float afAlembicQuality, float afCalcinatorQuality, bool abPoison)
 {
-    magnitude = powf(fPotionT1MagMult_uValue_str * potionValue / baseCost, 1.0f / (fMagicCostScale_uValue_str + 1.0f));
-    duration = magnitude / fPotionT1MagMult_uValue_str / fMagicDurMagBaseCostMult_uValue_str;
-    switch (apparatus) {
+    aiMagnitude = powf(fPotionT1MagMult_uValue_str * afPotionStrength / afEffectCost, 1.0f / (fMagicCostScale_uValue_str + 1.0f));
+    aiDuration = aiMagnitude / fPotionT1MagMult_uValue_str / fMagicDurMagBaseCostMult_uValue_str;
+    switch (aiEquipment) {
     case RetortAndCalcinator:
-        if (!harmful && !suppress) {
-            magnitude += magnitude * retort * fPotionT1RetMagMult_uValue_str + duration * calcinator * fPotionT1CalMagMult_uValue_str;
-            duration += duration * retort * fPotionT1RetDurMult_uValue_str + duration * calcinator * fPotionT1CalMagMult_uValue_str;
+        if (!bhostile && !abPoison) {
+            aiMagnitude += aiMagnitude * afRetortQuality * fPotionT1RetMagMult_uValue_str + aiDuration * afCalcinatorQuality * fPotionT1CalMagMult_uValue_str;
+            aiDuration += aiDuration * afRetortQuality * fPotionT1RetDurMult_uValue_str + aiDuration * afCalcinatorQuality * fPotionT1CalMagMult_uValue_str;
         } else {
-            magnitude += fPotionT1CalMagMult_uValue_str * calcinator * magnitude;
-            duration += fPotionT1CalMagMult_uValue_str * calcinator * duration;
+            aiMagnitude += fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiMagnitude;
+            aiDuration += fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiDuration;
         }
         break;
     case Retort:
-        if (!harmful && !suppress) {
-            magnitude *= fPotionT1RetMagMult_uValue_str * retort + 1.0f;
-            duration *= fPotionT1RetDurMult_uValue_str * retort + 1.0f;
+        if (!bhostile && !abPoison) {
+            aiMagnitude *= fPotionT1RetMagMult_uValue_str * afRetortQuality + 1.0f;
+            aiDuration *= fPotionT1RetDurMult_uValue_str * afRetortQuality + 1.0f;
         }
         // A harmful effect also receives the alembic adjustment.
     case Alembic:
-        if (harmful && !suppress) {
-            magnitude *= fPotionT1AleMagMult_uValue_str * alembic + 1.0f;
-            duration *= fPotionT1AleDurMult_uValue_str * alembic + 1.0f;
+        if (bhostile && !abPoison) {
+            aiMagnitude *= fPotionT1AleMagMult_uValue_str * afAlembicQuality + 1.0f;
+            aiDuration *= fPotionT1AleDurMult_uValue_str * afAlembicQuality + 1.0f;
         }
         break;
     case AlembicAndCalcinator:
-        if (harmful && !suppress) {
-            float magnitudeAdjustment = fPotionT1CalMagMult_uValue_str * calcinator * magnitude;
-            magnitudeAdjustment += fPotionT1AleMagMult_uValue_str * alembic * magnitude;
-            magnitude += magnitudeAdjustment;
-            float durationAdjustment = fPotionT1CalMagMult_uValue_str * calcinator * duration;
-            durationAdjustment += fPotionT1AleDurMult_uValue_str * alembic * duration;
-            duration += durationAdjustment;
+        if (bhostile && !abPoison) {
+            float magnitudeAdjustment = fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiMagnitude;
+            magnitudeAdjustment += fPotionT1AleMagMult_uValue_str * afAlembicQuality * aiMagnitude;
+            aiMagnitude += magnitudeAdjustment;
+            float durationAdjustment = fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiDuration;
+            durationAdjustment += fPotionT1AleDurMult_uValue_str * afAlembicQuality * aiDuration;
+            aiDuration += durationAdjustment;
         } else {
-            magnitude += fPotionT1CalMagMult_uValue_str * calcinator * magnitude;
-            duration += fPotionT1CalMagMult_uValue_str * calcinator * duration;
+            aiMagnitude += fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiMagnitude;
+            aiDuration += fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiDuration;
         }
         // Apply the standalone calcinator adjustment after the combined one.
     case Calcinator:
-        magnitude += fPotionT1CalMagMult_uValue_str * calcinator * magnitude;
-        duration += fPotionT1CalMagMult_uValue_str * calcinator * duration;
+        aiMagnitude += fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiMagnitude;
+        aiDuration += fPotionT1CalMagMult_uValue_str * afCalcinatorQuality * aiDuration;
         break;
     }
 }
@@ -418,39 +418,39 @@ extern float fPotionT3AleMagMult_uValue_str;   // the second bonus factor settin
 // src: reasoned name (a scaled chance; the real name is not known yet).
 // The base value is (value / scale / divisor) ^ (1 / exponent); kinds 1-5 add bonuses from the given factors
 // unless excluded.
-void GamePlayFormulas_CalculatePotionMagnitude(float* result, float scale, float value, int32_t kind, bool second, float first, float secondValue,
-                   float extra, bool excluded)
+void GamePlayFormulas_CalculatePotionMagnitude(float* aiMagnitude, float afEffectCost, float afPotionStrength, int32_t aiEquipment, bool bhostile, float afRetortQuality, float afAlembicQuality,
+                   float afCalcinatorQuality, bool abPoison)
 {
-    const float base = powf(value / scale / fMagicDurMagBaseCostMult_uValue_str, 1.0f / fMagicCostScale_uValue_str);
-    *result = base;
-    switch (kind) {
+    const float base = powf(afPotionStrength / afEffectCost / fMagicDurMagBaseCostMult_uValue_str, 1.0f / fMagicCostScale_uValue_str);
+    *aiMagnitude = base;
+    switch (aiEquipment) {
     case 1:
-        if (!second) {
-            if (!excluded) {
-                *result = base * first * fPotionT3RetMagMult_uValue_str + base;
+        if (!bhostile) {
+            if (!abPoison) {
+                *aiMagnitude = base * afRetortQuality * fPotionT3RetMagMult_uValue_str + base;
             }
             break;
         }
         // fall through
     case 2:
-        if (second && !excluded) {
-            *result = base * secondValue * fPotionT3AleMagMult_uValue_str + base;
+        if (bhostile && !abPoison) {
+            *aiMagnitude = base * afAlembicQuality * fPotionT3AleMagMult_uValue_str + base;
         }
         break;
     case 4:
-        if (!second && !excluded) {
-            *result = base * first * fPotionT3RetMagMult_uValue_str * extra * fPotionT3CalMagMult_uValue_str + base;
+        if (!bhostile && !abPoison) {
+            *aiMagnitude = base * afRetortQuality * fPotionT3RetMagMult_uValue_str * afCalcinatorQuality * fPotionT3CalMagMult_uValue_str + base;
             break;
         }
         // fall through
     case 3:
-        *result = base * extra * fPotionT3CalMagMult_uValue_str + base;
+        *aiMagnitude = base * afCalcinatorQuality * fPotionT3CalMagMult_uValue_str + base;
         break;
     case 5:
-        if (second && !excluded) {
-            *result = base * secondValue * fPotionT3AleMagMult_uValue_str * extra * fPotionT3CalMagMult_uValue_str + base;
+        if (bhostile && !abPoison) {
+            *aiMagnitude = base * afAlembicQuality * fPotionT3AleMagMult_uValue_str * afCalcinatorQuality * fPotionT3CalMagMult_uValue_str + base;
         } else {
-            *result = base * extra * fPotionT3CalMagMult_uValue_str + base;
+            *aiMagnitude = base * afCalcinatorQuality * fPotionT3CalMagMult_uValue_str + base;
         }
         break;
     }
@@ -496,13 +496,13 @@ extern "C" float real_3f800000;
 extern "C" float fImpactShaderMaxMagnitude_uValue_str;
 extern "C" float fImpactShaderMinMagnitude_uValue_str;
 
-extern "C" float GamePlayFormulas_CalcImpactShaderAmount(float x)
+extern "C" float GamePlayFormulas_CalcImpactShaderAmount(float afDistance)
 {
     float limit = fImpactShaderMaxDistance_uValue_str;
-    if (x > limit) {
+    if (afDistance > limit) {
         return 0.0f;
     }
-    float t = x / limit;
+    float t = afDistance / limit;
     float result = (real_3f800000 - t) * (fImpactShaderMaxMagnitude_uValue_str - fImpactShaderMinMagnitude_uValue_str) + fImpactShaderMinMagnitude_uValue_str;
     return result;
 }
@@ -610,9 +610,9 @@ namespace ns_GamePlayFormulas_SetBarterRef {
 extern uint32_t nsCalculateItemValue_hBarterRef;
 
 // Stores the value globally.
-void GamePlayFormulas_SetBarterRef(const uint32_t* value)
+void GamePlayFormulas_SetBarterRef(const uint32_t* ahBarterRef)
 {
-    nsCalculateItemValue_hBarterRef = *value;
+    nsCalculateItemValue_hBarterRef = *ahBarterRef;
 }
 }   // namespace ns_GamePlayFormulas_SetBarterRef
 
@@ -649,15 +649,15 @@ extern Setting* pDiffMultHPByPC[];
 extern Setting* pDiffMultXP[];
 extern float real_3f800000;
 
-float GamePlayFormulas_GetDifficultyMultiplier(int index, void* key, bool flag)
+float GamePlayFormulas_GetDifficultyMultiplier(int aeDifficulty, void* arInfo, bool abToPC)
 {
-    if (key == BSTSingletonImplicit_ActorValue_QInstance()[27]) {
-        if (flag)
-            return pDiffMultHPToPC[index]->uValue.f;
-        return pDiffMultHPByPC[index]->uValue.f;
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()[27]) {
+        if (abToPC)
+            return pDiffMultHPToPC[aeDifficulty]->uValue.f;
+        return pDiffMultHPByPC[aeDifficulty]->uValue.f;
     }
-    if (key == BSTSingletonImplicit_ActorValue_QInstance()[26])
-        return pDiffMultXP[index]->uValue.f;
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()[26])
+        return pDiffMultXP[aeDifficulty]->uValue.f;
     return real_3f800000;
 }
 }   // namespace ns_GamePlayFormulas_GetDifficultyMultiplier
@@ -678,10 +678,10 @@ struct Table
 
 extern Table lambda_1472f570_operator_call_helper;
 
-void GamePlayFormulas_GetDifficultyLegendaryMultipliers(int index, uint32_t* firstOut, uint32_t* secondOut)
+void GamePlayFormulas_GetDifficultyLegendaryMultipliers(int aDifficulty, uint32_t* arChanceMult, uint32_t* arRarityMult)
 {
-    firstOut[0] = lambda_1472f570_operator_call_helper.entries[index]->value;
-    secondOut[0] = lambda_1472f570_operator_call_helper.entries[index + 10]->value;
+    arChanceMult[0] = lambda_1472f570_operator_call_helper.entries[aDifficulty]->value;
+    arRarityMult[0] = lambda_1472f570_operator_call_helper.entries[aDifficulty + 10]->value;
 }
 }   // namespace ns_GamePlayFormulas_GetDifficultyLegendaryMultipliers
 
@@ -841,12 +841,12 @@ namespace ns_GamePlayFormulas_CalculateEnchantingPower {
 extern SettingT<GameSettingCollection> fEnchantingSkillFactor;
 
 namespace GamePlayFormulas {
-float CalculateEnchantingPower(float basePower, float skill)  // src: PC_PDB_2019 0x140664fd0
+float CalculateEnchantingPower(float afBasePower, float afEnchantingSkill)  // src: PC_PDB_2019 0x140664fd0
 {
-    const float skillPower = (skill * 0.01f) * (fEnchantingSkillFactor.uValue.f - 1.0f) + 1.0f;
-    const float skillScale = (skill - 14.0f) * (1.0f / 85.0f);
+    const float skillPower = (afEnchantingSkill * 0.01f) * (fEnchantingSkillFactor.uValue.f - 1.0f) + 1.0f;
+    const float skillScale = (afEnchantingSkill - 14.0f) * (1.0f / 85.0f);
     const float scale = skillScale > 0.01f ? skillScale : 0.01f;
-    return ((skillPower - 1.0f) * scale + 1.0f) * basePower;
+    return ((skillPower - 1.0f) * scale + 1.0f) * afBasePower;
 }
 }
 }   // namespace ns_GamePlayFormulas_CalculateEnchantingPower
@@ -912,15 +912,15 @@ GameSettings* BSTSingletonImplicit_ActorValue_QInstance();
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, Actor* actor, float* value);
 
 // Computes the value from the owner's actor value plus the item's weight, then applies perk entry point 0x77.
-float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner, ItemData* item)
+float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner, ItemData* arWeapon)
 {
     float scale = fVATSCriticalChargeMult_uValue_str;
     float offset = fVATSCriticalChargeBase_uValue_str;
     ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->actorValue;
     float value = owner->GetActorValue(info) * scale + offset;
-    if (item->base)
+    if (arWeapon->base)
     {
-        value += (item->extra ? item->extra->weight : item->base->weight) * fVATSCriticalChargeBonusMult_uValue_str;
+        value += (arWeapon->extra ? arWeapon->extra->weight : arWeapon->base->weight) * fVATSCriticalChargeBonusMult_uValue_str;
     }
     BGSEntryPoint_HandleEntryPoint(0x77, pPlayer_2, &value);
     return value;
@@ -933,9 +933,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GamePlayFormulas_lambda_ee28a736_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool GamePlayFormulas_lambda_ee28a736_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -947,9 +947,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GamePlayFormulas_lambda_8add289a_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool GamePlayFormulas_lambda_8add289a_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -961,9 +961,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GamePlayFormulas_lambda_a70f166c_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool GamePlayFormulas_lambda_a70f166c_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -975,9 +975,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GamePlayFormulas_lambda_3397413c_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *value, *key);
+bool GamePlayFormulas_lambda_3397413c_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -989,9 +989,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool GamePlayFormulas_lambda_22602310_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
+bool GamePlayFormulas_lambda_22602310_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1002,9 +1002,9 @@ namespace ns_GamePlayFormulas_lambda_e0316cb8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool GamePlayFormulas_lambda_e0316cb8_operator_call(void*, void* entry)
+bool GamePlayFormulas_lambda_e0316cb8_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GamePlayFormulas_lambda_e0316cb8_operator_call
@@ -1016,9 +1016,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool GamePlayFormulas_lambda_e0316cb8_helper_func_cdecl(void* const& item)
+bool GamePlayFormulas_lambda_e0316cb8_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GamePlayFormulas_lambda_e0316cb8_helper_func_cdecl
@@ -1039,8 +1039,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool GamePlayFormulas_lambda_ec161006_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool GamePlayFormulas_lambda_ec161006_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1085,8 +1085,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool GamePlayFormulas_lambda_8c3fbd09_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool GamePlayFormulas_lambda_8c3fbd09_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1104,10 +1104,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GamePlayFormulas_lambda_8c3fbd09_helper_func_cdecl(ManagedObject* const& object)
+bool GamePlayFormulas_lambda_8c3fbd09_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1123,9 +1123,9 @@ namespace ns_GamePlayFormulas_lambda_1e7dba1c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool GamePlayFormulas_lambda_1e7dba1c_operator_call(void*, void** handle)
+bool GamePlayFormulas_lambda_1e7dba1c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_GamePlayFormulas_lambda_1e7dba1c_operator_call
@@ -1136,8 +1136,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool GamePlayFormulas_lambda_1e7dba1c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
+bool GamePlayFormulas_lambda_1e7dba1c_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_GamePlayFormulas_lambda_1e7dba1c_helper_func_cdecl
@@ -1148,9 +1148,9 @@ namespace ns_GamePlayFormulas_lambda_2810fcd9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool GamePlayFormulas_lambda_2810fcd9_operator_call(void*, void** handle)
+bool GamePlayFormulas_lambda_2810fcd9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_GamePlayFormulas_lambda_2810fcd9_operator_call
@@ -1161,8 +1161,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
+bool GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl

@@ -20,9 +20,9 @@ struct Object
     uint8_t check;
 };
 
-ResultFlag* hkMemoryTracker_isBasicType(void* a1, ResultFlag* flag, void* a2)
+ResultFlag* hkMemoryTracker_isBasicType(void* a1, ResultFlag* flag, void* name)
 {
-    Object* entry = (Object*)hkMemoryTracker_findTypeDefinition(a1, a2);
+    Object* entry = (Object*)hkMemoryTracker_findTypeDefinition(a1, name);
     if (entry == 0) {
         flag->value = 0;
     } else {

@@ -556,11 +556,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x140caebe0
-float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int regionID, unsigned int& activePreset) const
+float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int& aruiActivePresetIndex) const
 {
-    activePreset = 0;
+    aruiActivePresetIndex = 0;
     float value = 0.0f;
-    const void* region = FindRegion(regionID);
+    const void* region = FindRegion(auiRegionID);
     if (region) {
         const FacialMorphPresetArray* presets;
         if (facialMorphPresets.GetAt(region, presets)) {
@@ -569,7 +569,7 @@ float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int regionID, unsigned
                 const unsigned int sliderID = (*presets)[index].sliderID;
                 value = npc->GetMorphSliderValue(sliderID);
                 if (value != 0.0f) {
-                    activePreset = index;
+                    aruiActivePresetIndex = index;
                     break;
                 }
             }
@@ -895,31 +895,31 @@ uint32_t BGSChargenUtils_GetFaceExtraColorIndex(BGSChargenUtils* self, uint32_t 
 }
 
 // Sets the intensity of one face-extra tint entry.  // src: PDB 1.10.155
-void BGSChargenUtils::SetFaceExtraIntensity(uint32_t groupIndex, uint32_t entryIndex, float intensity, bool temporary)
+void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntryIndex, float afIntensity, bool abTemporary)
 {
-    if (groupIndex >= FaceExtraEntriesA.size)
+    if (aGroupIndex >= FaceExtraEntriesA.size)
         return;
 
     BSSpinLock_Lock(&BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->pendingTextureUpdateLock, nullptr);
 
-    BSTArray<Palette*>* entries = FaceExtraEntriesA[groupIndex];
-    if (entries != nullptr && entryIndex < entries->size)
+    BSTArray<Palette*>* entries = FaceExtraEntriesA[aGroupIndex];
+    if (entries != nullptr && aEntryIndex < entries->size)
     {
-        Palette* entry = (*entries)[entryIndex];
+        Palette* entry = (*entries)[aEntryIndex];
         if (entry != nullptr)
         {
             float zero = 0.0f;
             uint32_t defaultColor = 0xFFFFFFFF;
 
-            if (intensity > zero)
+            if (afIntensity > zero)
             {
-                if (entryIndex == uiTempFaceExtra)
+                if (aEntryIndex == uiTempFaceExtra)
                     uiTempFaceExtra = defaultColor;
 
-                if (temporary)
+                if (abTemporary)
                 {
                     uint32_t tempIndex = uiTempFaceExtra;
-                    if (tempIndex < 0xFFFFFFFFu && entryIndex != tempIndex)
+                    if (tempIndex < 0xFFFFFFFFu && aEntryIndex != tempIndex)
                     {
                         Palette* tempEntry = (*entries)[tempIndex];
                         TESNPC_SetTintingData(pTargetNPC, tempEntry->usUniqueID, zero, defaultColor);
@@ -930,12 +930,12 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t groupIndex, uint32_t entryI
                 }
             }
 
-            if (intensity <= zero)
+            if (afIntensity <= zero)
                 goto applyTint;
 
             if (BGSCharacterTint_GetEntryType(entry->eSlot) == 1)
             {
-                uint32_t colorIndex = BGSChargenUtils_GetFaceExtraColorIndex(this, groupIndex, entryIndex);
+                uint32_t colorIndex = BGSChargenUtils_GetFaceExtraColorIndex(this, aGroupIndex, aEntryIndex);
                 float paletteIntensity;
                 if (colorIndex == 0xFFFFFFFF)
                 {
@@ -952,16 +952,16 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t groupIndex, uint32_t entryI
                     paletteIntensity = palette.intensity;
                 }
                 if (paletteIntensity > zero)
-                    intensity = paletteIntensity;
+                    afIntensity = paletteIntensity;
             }
 
         applyTint:
-            TESNPC_SetTintingData(pTargetNPC, entry->usUniqueID, intensity, defaultColor);
+            TESNPC_SetTintingData(pTargetNPC, entry->usUniqueID, afIntensity, defaultColor);
             if (Actor_GetNPC(pPlayer_2) == pTargetNPC)
-                PlayerCharacter_SetTintingData(pPlayer_2, entry->usUniqueID, intensity, defaultColor);
+                PlayerCharacter_SetTintingData(pPlayer_2, entry->usUniqueID, afIntensity, defaultColor);
 
-            if (temporary)
-                uiTempFaceExtra = entryIndex;
+            if (abTemporary)
+                uiTempFaceExtra = aEntryIndex;
             else
                 pTargetNPC->AddChange(0x800);
 

@@ -126,16 +126,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x140bca870
-bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
+bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
   UI *pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
   bool bHandled = false;
   if (pUI->GetMenuOpen(InterfaceStrings::QMessageBoxMenu())) {
-    if (arUserEvent == QCancel()) {
+    if (arEventName == QCancel()) {
       UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
       pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UI_MESSAGE_HIDE);
       bHandled = true;
     }
-  } else if (arUserEvent == QCancel()) {
+  } else if (arEventName == QCancel()) {
     if (bActive) {
       if (eMode == MODE_4) {
         menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
@@ -154,7 +154,7 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
       }
     }
   } else if (eMode != MODE_7) {
-    if (arUserEvent == UserEvents::QAccept() || arUserEvent == UserEvents::QActivate()) {
+    if (arEventName == UserEvents::QAccept() || arEventName == UserEvents::QActivate()) {
       if (eMode == MODE_1) {
         if (IsTextAnimating()) {
           menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
@@ -167,9 +167,9 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
           }
         }
       } else if (eMode == MODE_2 || eMode == MODE_4) {
-        Value result;
-        menuObj.Invoke("IsDisplayTextDone", &result, 0, 0);
-        if (result.GetBool())
+        Value isDone;
+        menuObj.Invoke("IsDisplayTextDone", &isDone, 0, 0);
+        if (isDone.GetBool())
           SetMode(MODE_3);
         else
           menuObj.Invoke("DisplayTextNextPage", 0, 0, 0);
@@ -178,7 +178,7 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
         SetMode(MODE_3);
         bHandled = true;
       }
-    } else if (arUserEvent == UserEvents::QXButton()) {
+    } else if (arEventName == UserEvents::QXButton()) {
       if (TerminalMenuUtils_bHolotapeButtonVisible && TerminalMenuUtils_bHolotapeButtonEnabled)
         bHandled = OnHolotapeActivate();
     }

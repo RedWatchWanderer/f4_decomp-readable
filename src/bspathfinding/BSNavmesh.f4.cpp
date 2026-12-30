@@ -454,19 +454,19 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424ad350
-void BSNavmesh::CreatePortal(uint16_t sourceTriangleIndex, uint32_t sourceEdgeIndex, BSNavmesh* destNavmesh,
-    uint16_t destTriangleIndex, uint32_t destEdgeIndex)
+void BSNavmesh::CreatePortal(uint16_t ausSourceTriangleIndex, uint32_t auiSourceEdgeIndex, BSNavmesh* apDestNavmesh,
+    uint16_t ausDestTriangleIndex, uint32_t auiDestEdgeIndex)
 {
-    if (!destNavmesh || destNavmesh == this)
+    if (!apDestNavmesh || apDestNavmesh == this)
         return;
 
-    const BSNavmeshEdgeExtraInfo destPortal(destNavmesh->GetNavmeshID(), destTriangleIndex, static_cast<uint8_t>(destEdgeIndex));
+    const BSNavmeshEdgeExtraInfo destPortal(apDestNavmesh->GetNavmeshID(), ausDestTriangleIndex, static_cast<uint8_t>(auiDestEdgeIndex));
     const uint32_t sourcePortalIndex = AddPortal(destPortal);
-    Triangles[sourceTriangleIndex].SetPortal(sourceEdgeIndex, static_cast<uint16_t>(sourcePortalIndex));
+    Triangles[ausSourceTriangleIndex].SetPortal(auiSourceEdgeIndex, static_cast<uint16_t>(sourcePortalIndex));
 
-    const BSNavmeshEdgeExtraInfo sourcePortal(GetNavmeshID(), sourceTriangleIndex, static_cast<uint8_t>(sourceEdgeIndex));
-    const uint32_t destPortalIndex = destNavmesh->AddPortal(sourcePortal);
-    destNavmesh->Triangles[destTriangleIndex].SetPortal(destEdgeIndex, static_cast<uint16_t>(destPortalIndex));
+    const BSNavmeshEdgeExtraInfo sourcePortal(GetNavmeshID(), ausSourceTriangleIndex, static_cast<uint8_t>(auiSourceEdgeIndex));
+    const uint32_t destPortalIndex = apDestNavmesh->AddPortal(sourcePortal);
+    apDestNavmesh->Triangles[ausDestTriangleIndex].SetPortal(auiDestEdgeIndex, static_cast<uint16_t>(destPortalIndex));
 }
 }   // namespace ns_BSNavmesh_CreatePortal
 
@@ -509,10 +509,10 @@ public:
 };
 
 // Forwards to the items in memory context 72.  src: modding community (Buffout 4 PDB)
-void BSNavmesh::AddTriangle(BSNavmeshTriangle& value)
+void BSNavmesh::AddTriangle(BSNavmeshTriangle& aTriangle)
 {
     MemoryContextScope context(72);
-    items.Add(value);
+    items.Add(aTriangle);
 }
 }   // namespace ns_BSNavmesh_AddTriangle
 
@@ -555,10 +555,10 @@ public:
 };
 
 // Forwards to the items in memory context 72.  src: modding community (Buffout 4 PDB)
-void BSNavmesh::AddExtraEdgeInfo(BSNavmeshEdgeExtraInfo& value)
+void BSNavmesh::AddExtraEdgeInfo(BSNavmeshEdgeExtraInfo& aExtraInfo)
 {
     MemoryContextScope context(72);
-    items.Add(value);
+    items.Add(aExtraInfo);
 }
 }   // namespace ns_BSNavmesh_AddExtraEdgeInfo
 
@@ -601,10 +601,10 @@ public:
 };
 
 // Forwards to the items in memory context 72.  src: modding community (Buffout 4 PDB)
-void BSNavmesh::AddDoorPortal(BSNavmeshTriangleDoorPortal& value)
+void BSNavmesh::AddDoorPortal(BSNavmeshTriangleDoorPortal& aDoorPortal)
 {
     MemoryContextScope context(72);
-    items.Add(value);
+    items.Add(aDoorPortal);
 }
 }   // namespace ns_BSNavmesh_AddDoorPortal
 
@@ -665,25 +665,25 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424ad680
-uint16_t BSNavmesh::GetOrCreateVertexAt(const NiPoint3& position, float tolerance)
+uint16_t BSNavmesh::GetOrCreateVertexAt(const NiPoint3& arPosition, float afMaxError)
 {
     AutoMemContext context(kNavmesh);
     uint16_t index = 0xffff;
-    if (tolerance > 0.0f) {
+    if (afMaxError > 0.0f) {
         const int count = static_cast<uint16_t>(vertices.size);
-        const float squaredTolerance = tolerance * tolerance;
+        const float squaredTolerance = afMaxError * afMaxError;
         for (uint16_t i = 0; i < count; ++i) {
             const NiPoint3& vertex = vertices[i].position;
-            const float x = vertex.x - position.x;
-            const float y = vertex.y - position.y;
-            const float z = vertex.z - position.z;
+            const float x = vertex.x - arPosition.x;
+            const float y = vertex.y - arPosition.y;
+            const float z = vertex.z - arPosition.z;
             if (y * y + x * x + z * z <= squaredTolerance)
                 index = i;
         }
         if (index != 0xffff)
             return index;
     }
-    return AddVertex(BSNavmeshVertex(position));
+    return AddVertex(BSNavmeshVertex(arPosition));
 }
 }   // namespace ns_BSNavmesh_GetOrCreateVertexAt
 
@@ -2020,15 +2020,15 @@ public:
     BSTArrayBase base;              // 0x110
 };
 
-void BSNavmesh::BSNavmesh_RemoveObstacleUndoData(uint32_t index)
+void BSNavmesh::BSNavmesh_RemoveObstacleUndoData(uint32_t aiUndoDataIndex)
 {
     ScopedMemoryContext context(0x48);
-    uint32_t remaining = base.size - index - 1;
+    uint32_t remaining = base.size - aiUndoDataIndex - 1;
     uint32_t count = remaining < 1 ? remaining : 1;
-    NiRefObject* object = Obstacles_pBuffer[index];
+    NiRefObject* object = Obstacles_pBuffer[aiUndoDataIndex];
     if (object && AtomicDecrement(&object->refCount) == 0)
         object->DeleteThis();
-    base.MoveItems(Obstacles_pBuffer, index, base.size - count, count, sizeof(NiRefObject*));
+    base.MoveItems(Obstacles_pBuffer, aiUndoDataIndex, base.size - count, count, sizeof(NiRefObject*));
     --base.size;
 }
 }   // namespace ns_BSNavmesh_RemoveObstacleUndoData

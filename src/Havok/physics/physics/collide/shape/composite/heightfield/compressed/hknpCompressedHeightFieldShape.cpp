@@ -134,15 +134,15 @@ struct hknpCompressedHeightFieldShape
 
 // Shape tag of the cell at the given column and row, clamped to the grid.
 unsigned short hknpCompressedHeightFieldShape_getShapeTagAt(
-    const hknpCompressedHeightFieldShape* shape, int x, int y)
+    const hknpCompressedHeightFieldShape* self, int x, int z)
 {
-    if (shape->m_numShapeTags == 0)
+    if (self->m_numShapeTags == 0)
         return 0xffff;
 
-    const int ix = hkMath::clamp(x, 0, shape->m_numColumns);
-    const int iy = hkMath::clamp(y, 0, shape->m_numRows);
+    const int ix = hkMath::clamp(x, 0, self->m_numColumns);
+    const int iy = hkMath::clamp(z, 0, self->m_numRows);
 
-    return shape->m_shapeTags[ix + (shape->m_numColumns + 1) * iy];
+    return self->m_shapeTags[ix + (self->m_numColumns + 1) * iy];
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getShapeTagAt
 
@@ -226,8 +226,8 @@ inline hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
     if (flag.value) flags |= 4;
 }
 
-hknpHeightFieldShape::hknpHeightFieldShape(hkFinishLoadedObjectFlag flag)
-    : hknpCompositeShape(flag) {
+hknpHeightFieldShape::hknpHeightFieldShape(hkFinishLoadedObjectFlag f)
+    : hknpCompositeShape(f) {
 }
 }   // namespace ns_hknpHeightFieldShape_ctor_hkFinishLoadedObjectFlag
 
@@ -634,13 +634,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x1414ff0a0
-void hknpCompressedHeightFieldShape::getQuadInfoAt(int x, int z, hkVector4f* heightsOut, hkUint16* infoOut, hkBool32* flipOut) const
+void hknpCompressedHeightFieldShape::getQuadInfoAt(int x, int z, hkVector4f* heightOut, hkUint16* shapeTagOut, hkBool32* triangleFlipOut) const
 {
-    *flipOut = m_triangleFlip;
+    *triangleFlipOut = m_triangleFlip;
     if (m_shapeTags.isEmpty()) {
-        *infoOut = 0xffff;
+        *shapeTagOut = 0xffff;
     } else {
-        *infoOut = m_shapeTags[index(x, z)];
+        *shapeTagOut = m_shapeTags[index(x, z)];
     }
     const int x1 = x + 1;
     const int z1 = z + 1;
@@ -648,7 +648,7 @@ void hknpCompressedHeightFieldShape::getQuadInfoAt(int x, int z, hkVector4f* hei
     hkUint16 h01 = m_heights[index(x, z + 1)];
     hkUint16 h10 = m_heights[index(x + 1, z)];
     hkUint16 h00 = m_heights[index(x, z)];
-    heightsOut->set(toFloat(h00), toFloat(h10), toFloat(h01), toFloat(h11));
+    heightOut->set(toFloat(h00), toFloat(h10), toFloat(h01), toFloat(h11));
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getQuadInfoAt
 
@@ -714,14 +714,14 @@ public:
 
 // Sets the item count, growing the block when needed.  src: modding community (Buffout 4 PDB)
 template <>
-void hkArray<uint16_t, hkContainerHeapAllocator>::setSize(int n)
+void hkArray<uint16_t, hkContainerHeapAllocator>::setSize(int size)
 {
     int capacity = getCapacity();
-    if (capacity < n) {
+    if (capacity < size) {
         int doubled = capacity * 2;
-        int newCapacity = n < doubled ? doubled : n;
+        int newCapacity = size < doubled ? doubled : size;
         hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, newCapacity, sizeof(uint16_t));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_setSize_hknpCompressedHeightFieldShape

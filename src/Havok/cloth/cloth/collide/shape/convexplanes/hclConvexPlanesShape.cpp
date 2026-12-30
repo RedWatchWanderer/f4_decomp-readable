@@ -64,7 +64,7 @@ struct hclConvexPlanesShape {
     Plane4 m_geomCentroid;
 };
 
-hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* object, Source* source, const __m128* first, const __m128* second)
+hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* object, Source* planeEquations, const __m128* aabb, const __m128* centroid)
 {
     object->m_memSizeAndRefCount = 0xffff0001;
     object->m_type = 0xb;
@@ -73,25 +73,25 @@ hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* ob
     object->m_planeEquations_m_data = 0;
     object->m_planeEquations_m_size = 0;
 
-    _mm_storeu_ps(&object->m_objAabb.unk00, first[0]);
-    _mm_storeu_ps(&object->m_objAabb_m_max.unk00, first[1]);
-    _mm_storeu_ps(&object->m_geomCentroid.unk00, second[0]);
+    _mm_storeu_ps(&object->m_objAabb.unk00, aabb[0]);
+    _mm_storeu_ps(&object->m_objAabb_m_max.unk00, aabb[1]);
+    _mm_storeu_ps(&object->m_geomCentroid.unk00, centroid[0]);
 
     Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
     uint32_t cap = (uint32_t)object->m_planeEquations_m_capacityAndFlags & 0x3fffffff;
-    if ((int32_t)cap < source->count)
+    if ((int32_t)cap < planeEquations->count)
     {
         if (object->m_planeEquations_m_capacityAndFlags >= 0)
             allocator->unk20(object->m_planeEquations_m_data, cap * 16);
-        int32_t byteCount = source->count * 16;
+        int32_t byteCount = planeEquations->count * 16;
         object->m_planeEquations_m_data = static_cast<__m128*>(allocator->unk18(byteCount));
         object->m_planeEquations_m_capacityAndFlags = byteCount / 16;
     }
 
-    int32_t count = source->count;
+    int32_t count = planeEquations->count;
     __m128* destination = object->m_planeEquations_m_data;
     object->m_planeEquations_m_size = count;
-    __m128* origin = source->data;
+    __m128* origin = planeEquations->data;
     for (int i = 0; i < count; ++i)
         destination[i] = origin[i];
 

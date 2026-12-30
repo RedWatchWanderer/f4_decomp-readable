@@ -69,9 +69,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStretchLinkConstraintSetMx(Object* apArg1)
+void cleanupLoadedObjecthclStretchLinkConstraintSetMx(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMx
 
@@ -94,9 +94,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclStretchLinkConstraintSetMx()
 {
-    ConstraintSet object;
-    object.vftable = hclConstraintSet_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclConstraintSet_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclStretchLinkConstraintSetMx_vftable;
 }
 }   // namespace ns_getVtablehclStretchLinkConstraintSetMx
@@ -304,11 +304,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclStretchLinkConstraintSetMx::Batch>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclStretchLinkConstraintSetMx::Batch>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclStretchLinkConstraintSetMx::Batch)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclStretchLinkConstraintSetMx::Batch)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;

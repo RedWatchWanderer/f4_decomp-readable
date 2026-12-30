@@ -169,11 +169,11 @@ struct ThreadData
     Allocator* allocator;
 };
 
-void hkDeallocateChunk_unsigned_int(int* address, int count, int alignment)
+void hkDeallocateChunk_unsigned_int(int* ptr, int numberOfObjects, int cl)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = data->allocator;
-    allocator->unknown010(address, count * 4);
+    allocator->unknown010(ptr, numberOfObjects * 4);
 }
 }   // namespace ns_hkDeallocateChunk_unsigned_int
 
@@ -204,12 +204,12 @@ struct Vtable
     void (*handler)(void* table, void* arg, uint32_t size);
 };
 
-void hkDeallocateChunk_hknpSpaceSplitterData(void* arg, uint32_t index)
+void hkDeallocateChunk_hknpSpaceSplitterData(void* ptr, uint32_t numberOfObjects)
 {
     ThreadState* state = (ThreadState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    uint32_t size = index << 9;
+    uint32_t size = numberOfObjects << 9;
     Vtable* vtable = *(Vtable**)state->table;
-    vtable->handler(state->table, arg, size);
+    vtable->handler(state->table, ptr, size);
 }
 }   // namespace ns_hkDeallocateChunk_hknpSpaceSplitterData
 
@@ -509,13 +509,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpSolverStepInfo_operator_delete(int64_t argument1)
+void hknpSolverStepInfo_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0xd0));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0xd0));
   }
   return;
 }
@@ -527,14 +527,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpSolverTask_operator_delete(GameObject* object, uint64_t index)
+void hknpSolverTask_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpSolverTask_operator_delete
 
@@ -581,14 +581,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpIdxRange_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpIdxRange_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1012,11 +1012,11 @@ public:
 
 // src: PC_PDB_2019 0x1418ff3d0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1114,9 +1114,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1418ff460
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 

@@ -308,14 +308,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSScript_VariableScrapArray* BSScript_VariableScrapArray::BSScrapArray(uint32_t count)
+BSScript_VariableScrapArray* BSScript_VariableScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 16  /* sizeof(BSScript::Variable) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 16  /* sizeof(BSScript::Variable) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalIFuncCallQuery
@@ -337,14 +337,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSScript_VariableScrapBSTArray* BSScript_VariableScrapBSTArray::BSTArray(uint32_t count)
+BSScript_VariableScrapBSTArray* BSScript_VariableScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 16  /* sizeof(BSScript::Variable) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 16  /* sizeof(BSScript::Variable) */);
     return this;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BSScriptInternalIFuncCallQuery

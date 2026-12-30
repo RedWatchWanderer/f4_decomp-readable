@@ -100,7 +100,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d815a0
-void bhkNPCollisionObject::ForceNewDynamicMotion(float afMassOrDensity)
+void bhkNPCollisionObject::ForceNewDynamicMotion(float afMass)
 {
     if (!spSystem || !spSystem->GetBodyId(uiSystemBodyIdx).isValid()) {
         return;
@@ -108,22 +108,22 @@ void bhkNPCollisionObject::ForceNewDynamicMotion(float afMassOrDensity)
 
     const hknpBody& kBody = spSystem->getWorld()->getBody(GetBodyId());
 
-    hknpMotionCinfo kMotionCinfo;
+    hknpMotionCinfo motionCInfo;
     {
         hknpBodyCinfo kBodyCinfo;
         kBodyCinfo.m_shape = kBody.m_shape;
         kBodyCinfo.m_position = kBody.m_transform.getTranslation();
         kBodyCinfo.m_orientation.set(kBody.m_transform.getRotation());
 
-        if (afMassOrDensity > 0.0f) {
-            kMotionCinfo.initializeWithMass(&kBodyCinfo, 1, afMassOrDensity);
-        } else if (afMassOrDensity < 0.0f) {
-            kMotionCinfo.initializeWithDensity(&kBodyCinfo, 1, -afMassOrDensity);
+        if (afMass > 0.0f) {
+            motionCInfo.initializeWithMass(&kBodyCinfo, 1, afMass);
+        } else if (afMass < 0.0f) {
+            motionCInfo.initializeWithDensity(&kBodyCinfo, 1, -afMass);
         } else {
-            kMotionCinfo.initializeAsKeyFramed(&kBodyCinfo, 1);
+            motionCInfo.initializeAsKeyFramed(&kBodyCinfo, 1);
         }
     }
 
-    hknpMotionId kMotionId = spSystem->accessWorld()->createMotion(kMotionCinfo);
-    spSystem->accessWorld()->setBodyMotion(GetBodyId(), kMotionId, hknpWorld::REBUILD_CACHES);
+    hknpMotionId newMotionId = spSystem->accessWorld()->createMotion(motionCInfo);
+    spSystem->accessWorld()->setBodyMotion(GetBodyId(), newMotionId, hknpWorld::REBUILD_CACHES);
 }

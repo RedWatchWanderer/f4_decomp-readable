@@ -63,11 +63,11 @@ static inline unsigned __int64 NetworkToHost64(unsigned __int64 value) {
 
 // src: PC_PDB_2019 0x141a143a0
 int netTransportTCPIP::Receive(unsigned __int64 &len, char *&data) {
-  PacketHeader header;
-  if (recv(m_sock, reinterpret_cast<char *>(&header), sizeof(header), 0) <
+  PacketHeader packHeader;
+  if (recv(m_sock, reinterpret_cast<char *>(&packHeader), sizeof(packHeader), 0) <
       static_cast<int>(sizeof(PacketHeader)))
     return Disconnect();
-  const unsigned __int64 size = NetworkToHost64(header.length);
+  const unsigned __int64 size = NetworkToHost64(packHeader.length);
   testBufferOverFlow(size, false);
   unsigned __int64 received = 0;
   while (received < size) {

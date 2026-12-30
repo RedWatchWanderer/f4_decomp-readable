@@ -1899,10 +1899,10 @@ public:
 void hknpWorld::applyHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation, float deltaTime)
 {
     hknpWriteAccessGuard guard(m_threadSafetyCheck);
-    hkVector4f angularVelocity;
     hkVector4f linearVelocity;
-    computeHardKeyFrame(bodyId, targetPosition, targetOrientation, deltaTime, angularVelocity, linearVelocity);
-    setBodyVelocity(bodyId, angularVelocity, linearVelocity);
+    hkVector4f angularVelocity;
+    computeHardKeyFrame(bodyId, targetPosition, targetOrientation, deltaTime, linearVelocity, angularVelocity);
+    setBodyVelocity(bodyId, linearVelocity, angularVelocity);
 }
 }   // namespace ns_hknpWorld_applyHardKeyFrame
 
@@ -5714,17 +5714,17 @@ public:
                                                hknpBodyId bodyId);
 };
 
-void hknpWorld::synchronizeBodiesFromMotion(hknpBodyId bodyId,
-                                            const hkSimdFloat32 &distance,
-                                            const hkSimdFloat32 &angle) {
+void hknpWorld::synchronizeBodiesFromMotion(hknpBodyId firstBodyId,
+                                            const hkSimdFloat32 &movedDistance,
+                                            const hkSimdFloat32 &rotatedAngle) {
   WorldWriteAccess access(m_threadSafetyCheck);
   const hknpSolverInfo &info = getSolverInfo();
   hkUint16 linearTim, angularTim;
-  (info.m_distanceToLinearTim * distance).storeSaturateUint16(&linearTim);
-  (hkSimdFloat32::fromFloat(510.0f / 3.14159265f) * angle +
+  (info.m_distanceToLinearTim * movedDistance).storeSaturateUint16(&linearTim);
+  (hkSimdFloat32::fromFloat(510.0f / 3.14159265f) * rotatedAngle +
    hkSimdFloat32::fromFloat(0.999f))
       .storeSaturateUint16(&angularTim);
-  hknpBodyId current = bodyId;
+  hknpBodyId current = firstBodyId;
   do {
     hknpMotionUtil::updateBodyAfterMotionIntegration(this, current);
     hknpBody &body = m_bodyManager.m_bodies[int(current.value())];
@@ -5733,6 +5733,6 @@ void hknpWorld::synchronizeBodiesFromMotion(hknpBodyId bodyId,
         hkUint16(body.m_maxTimDistance + linearTim), 0xffffu);
     body.m_timAngle =
         hkUint8(hkMath::min2<unsigned>(body.m_timAngle + angularTim, 255u));
-  } while (current != bodyId);
+  } while (current != firstBodyId);
 }
 }   // namespace ns_hknpWorld_synchronizeBodiesFromMotion

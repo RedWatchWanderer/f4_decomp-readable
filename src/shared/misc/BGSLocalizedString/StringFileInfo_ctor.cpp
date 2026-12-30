@@ -140,15 +140,15 @@ namespace
             pFileName = acFileName;
         }
 
-        char acStringsFilePath[272];
-        BSsprintf_char_uint64(acStringsFilePath, 0x104, "%s/%s_%s%s", pStringsFileDirPathC, pFileName, pLanguage, apStringsFileExt);
-        BSFixedString_operator_shl(&this->FilePath, acStringsFilePath);
+        char stringsFilePath[272];
+        BSsprintf_char_uint64(stringsFilePath, 0x104, "%s/%s_%s%s", pStringsFileDirPathC, pFileName, pLanguage, apStringsFileExt);
+        BSFixedString_operator_shl(&this->FilePath, stringsFilePath);
 
         uint32_t uinumEntries = 0;
         uint32_t uistringBlockSize = 0;
         uint64_t ui64read = 0;
 
-        const uint32_t uiStreamResult = BSResource_GetOrCreateStream(acStringsFilePath, &this->spStream, false, 0);
+        const uint32_t uiStreamResult = BSResource_GetOrCreateStream(stringsFilePath, &this->spStream, false, 0);
         bool bReadOK;
         if (uiStreamResult != 0)
         {

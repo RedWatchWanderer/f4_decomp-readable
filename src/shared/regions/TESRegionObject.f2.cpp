@@ -266,39 +266,39 @@ static void setAngles(TESRegionObject *dest, short x, short y, short z) {
 }
 // src: TESRegionObject constructor and its child list
 TESRegionObject *TESRegionObject::Copy(
-                               bool copyChildren,
-                               TESRegionObject *dest) {
-  if (!dest) {
+                               bool abCopyChildren,
+                               TESRegionObject *apCopyInto) {
+  if (!apCopyInto) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionObject), 0, false);
-    dest = storage ? TESRegionObject_ctor_TESForm(storage, parent, form,
+    apCopyInto = storage ? TESRegionObject_ctor_TESForm(storage, parent, form,
                                    parentRadius)
                    : 0;
   }
   float density = this->density;
-  if (density >= 0 && density <= 100 && density != dest->density) {
-    dest->density = density;
-    TESRegionObject_ConstrainData(dest);
+  if (density >= 0 && density <= 100 && density != apCopyInto->density) {
+    apCopyInto->density = density;
+    TESRegionObject_ConstrainData(apCopyInto);
   }
   unsigned char clustering = this->clustering;
-  if (clustering <= 100 && clustering != dest->clustering) {
-    dest->clustering = clustering;
-    TESRegionObject_ConstrainData(dest);
+  if (clustering <= 100 && clustering != apCopyInto->clustering) {
+    apCopyInto->clustering = clustering;
+    TESRegionObject_ConstrainData(apCopyInto);
   }
   {
     unsigned char value = minSlope;
-    if (dest->parent)
-      value = dest->parent->minSlope > value ? dest->parent->minSlope : value;
-    if (value <= 90 && value <= dest->maxSlope && value != dest->minSlope) {
-      dest->minSlope = value;
-      RegionLink *link = dest->children ? &dest->children->head : 0;
-      if (dest->parent) {
-        if (dest->minSlope < dest->parent->minSlope)
-          dest->minSlope = dest->parent->minSlope;
-        if (dest->maxSlope > dest->parent->maxSlope)
-          dest->maxSlope = dest->parent->maxSlope;
+    if (apCopyInto->parent)
+      value = apCopyInto->parent->minSlope > value ? apCopyInto->parent->minSlope : value;
+    if (value <= 90 && value <= apCopyInto->maxSlope && value != apCopyInto->minSlope) {
+      apCopyInto->minSlope = value;
+      RegionLink *link = apCopyInto->children ? &apCopyInto->children->head : 0;
+      if (apCopyInto->parent) {
+        if (apCopyInto->minSlope < apCopyInto->parent->minSlope)
+          apCopyInto->minSlope = apCopyInto->parent->minSlope;
+        if (apCopyInto->maxSlope > apCopyInto->parent->maxSlope)
+          apCopyInto->maxSlope = apCopyInto->parent->maxSlope;
       }
       while (link && link->item) {
         TESRegionObject_ConstrainData(link->item);
@@ -308,16 +308,16 @@ TESRegionObject *TESRegionObject::Copy(
   }
   {
     unsigned char value = maxSlope;
-    if (dest->parent)
-      value = dest->parent->maxSlope < value ? dest->parent->maxSlope : value;
-    if (value <= 90 && value >= dest->minSlope && value != dest->maxSlope) {
-      dest->maxSlope = value;
-      RegionLink *link = dest->children ? &dest->children->head : 0;
-      if (dest->parent) {
-        if (dest->minSlope < dest->parent->minSlope)
-          dest->minSlope = dest->parent->minSlope;
-        if (dest->maxSlope > dest->parent->maxSlope)
-          dest->maxSlope = dest->parent->maxSlope;
+    if (apCopyInto->parent)
+      value = apCopyInto->parent->maxSlope < value ? apCopyInto->parent->maxSlope : value;
+    if (value <= 90 && value >= apCopyInto->minSlope && value != apCopyInto->maxSlope) {
+      apCopyInto->maxSlope = value;
+      RegionLink *link = apCopyInto->children ? &apCopyInto->children->head : 0;
+      if (apCopyInto->parent) {
+        if (apCopyInto->minSlope < apCopyInto->parent->minSlope)
+          apCopyInto->minSlope = apCopyInto->parent->minSlope;
+        if (apCopyInto->maxSlope > apCopyInto->parent->maxSlope)
+          apCopyInto->maxSlope = apCopyInto->parent->maxSlope;
       }
       while (link && link->item) {
         TESRegionObject_ConstrainData(link->item);
@@ -325,42 +325,42 @@ TESRegionObject *TESRegionObject::Copy(
       }
     }
   }
-  if (parentRadius != dest->parentRadius) {
-    dest->parentRadius = parentRadius;
-    TESRegionObject_ConstrainData(dest);
+  if (parentRadius != apCopyInto->parentRadius) {
+    apCopyInto->parentRadius = parentRadius;
+    TESRegionObject_ConstrainData(apCopyInto);
   }
-  if (radius >= dest->parentRadius && radius != dest->radius) {
-    dest->radius = radius;
-    TESRegionObject_ConstrainData(dest);
+  if (radius >= apCopyInto->parentRadius && radius != apCopyInto->radius) {
+    apCopyInto->radius = radius;
+    TESRegionObject_ConstrainData(apCopyInto);
   }
-  if (minHeight != dest->minHeight &&
-      minHeight <= dest->maxHeight) {
-    dest->minHeight = minHeight;
-    TESRegionObject_ConstrainData(dest);
+  if (minHeight != apCopyInto->minHeight &&
+      minHeight <= apCopyInto->maxHeight) {
+    apCopyInto->minHeight = minHeight;
+    TESRegionObject_ConstrainData(apCopyInto);
   }
-  if (maxHeight != dest->maxHeight &&
-      maxHeight >= dest->minHeight) {
-    dest->maxHeight = maxHeight;
-    TESRegionObject_ConstrainData(dest);
+  if (maxHeight != apCopyInto->maxHeight &&
+      maxHeight >= apCopyInto->minHeight) {
+    apCopyInto->maxHeight = maxHeight;
+    TESRegionObject_ConstrainData(apCopyInto);
   }
-  dest->sink = sink;
+  apCopyInto->sink = sink;
   float variance = sizeVariance;
   if (variance > 100)
     variance = 100;
   else if (variance < -100)
     variance = -100;
-  dest->sizeVariance = variance;
-  dest->sinkVariance = fabsf(sinkVariance);
-  dest->flags = flags;
-  dest->setRGB(rgb());
-  dest->setAlpha(alpha());
-  setAngles(dest, angleX, angleY, angleZ);
-  if (copyChildren == 1)
-    TESRegionObjectList_Copy(children, dest->children);
-  RegionLink *link = dest->children ? &dest->children->head : 0;
+  apCopyInto->sizeVariance = variance;
+  apCopyInto->sinkVariance = fabsf(sinkVariance);
+  apCopyInto->flags = flags;
+  apCopyInto->setRGB(rgb());
+  apCopyInto->setAlpha(alpha());
+  setAngles(apCopyInto, angleX, angleY, angleZ);
+  if (abCopyChildren == 1)
+    TESRegionObjectList_Copy(children, apCopyInto->children);
+  RegionLink *link = apCopyInto->children ? &apCopyInto->children->head : 0;
   for (; link && link->item; link = link->next)
-    link->item->parent = dest;
-  return dest;
+    link->item->parent = apCopyInto;
+  return apCopyInto;
 }
 }   // namespace ns_TESRegionObject_Copy
 

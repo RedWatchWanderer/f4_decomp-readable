@@ -171,29 +171,29 @@ struct FreeLists
     void bhkThreadMemorySource_AddFreeBlock(FreeNode* node, uint64_t size);
 };
 
-void FreeLists::bhkThreadMemorySource_AddFreeBlock(FreeNode* node, uint64_t size)
+void FreeLists::bhkThreadMemorySource_AddFreeBlock(FreeNode* apBlock, uint64_t ainBytes)
 {
-    node->next = 0;
-    node->prev = 0;
-    int units = (int)((size + 15) >> 4);
+    apBlock->next = 0;
+    apBlock->prev = 0;
+    int units = (int)((ainBytes + 15) >> 4);
     if (units < 41)
     {
         FreeNode* head = small[units];
         if (head)
         {
-            node->next = head;
-            node->prev = head->prev;
-            if (node->prev)
-                node->prev->next = node;
-            head->prev = node;
+            apBlock->next = head;
+            apBlock->prev = head->prev;
+            if (apBlock->prev)
+                apBlock->prev->next = apBlock;
+            head->prev = apBlock;
         }
-        small[units] = node;
+        small[units] = apBlock;
     }
     else
     {
         unsigned long index = 0;
-        _BitScanReverse(&index, (unsigned long)((size + 1023) >> 10));
-        HeapBlockFreeHead_TreeInsert((FreeBucket*)((char*)large + (int64_t)(int)index * 8), node);
+        _BitScanReverse(&index, (unsigned long)((ainBytes + 1023) >> 10));
+        HeapBlockFreeHead_TreeInsert((FreeBucket*)((char*)large + (int64_t)(int)index * 8), apBlock);
     }
     ++count;
 }

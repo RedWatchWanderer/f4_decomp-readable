@@ -47,19 +47,19 @@ struct BGSBodyPartData
     void BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor);
 };
 
-void BGSBodyPartData::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor)
+void BGSBodyPartData::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& arFunctor)
 {
     for (int i = 0; i < 26; ++i)
     {
         BGSBodyPart* item = slots[i];
         if (item && item->Data_pActorValue)
         {
-            float value = (*visitor.subject)->values.Unk01(item->Data_pActorValue);
-            if (value < 100.0f || *visitor.force)
+            float value = (*arFunctor.subject)->values.Unk01(item->Data_pActorValue);
+            if (value < 100.0f || *arFunctor.force)
             {
-                DoUpdate_BSScrapArray(visitor.list, *visitor.source, item, value);
-                if (visitor.list->unk08)
-                    visitor.list->unk18 = 0;
+                DoUpdate_BSScrapArray(arFunctor.list, *arFunctor.source, item, value);
+                if (arFunctor.list->unk08)
+                    arFunctor.list->unk18 = 0;
             }
         }
     }

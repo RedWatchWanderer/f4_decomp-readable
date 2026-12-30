@@ -18,9 +18,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool VertibirdMenu_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool VertibirdMenu_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -36,10 +36,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool VertibirdMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool VertibirdMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -133,10 +133,10 @@ namespace ns_VertibirdMenu_lambda_ab43bddc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool VertibirdMenu_lambda_ab43bddc_operator_call(unsigned int* apValue, void** appObject)
+bool VertibirdMenu_lambda_ab43bddc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_VertibirdMenu_lambda_ab43bddc_operator_call
@@ -147,9 +147,9 @@ namespace ns_VertibirdMenu_lambda_abbd7bd9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool VertibirdMenu_lambda_abbd7bd9_operator_call(void*, void** handle)
+bool VertibirdMenu_lambda_abbd7bd9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_VertibirdMenu_lambda_abbd7bd9_operator_call
@@ -160,8 +160,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl
@@ -173,10 +173,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool VertibirdMenu_lambda_a0ab6bad_operator_call(void* context, ManagedObject* const& object)
+bool VertibirdMenu_lambda_a0ab6bad_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -193,10 +193,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool VertibirdMenu_lambda_a0ab6bad_helper_func_cdecl(ManagedObject* const& object)
+bool VertibirdMenu_lambda_a0ab6bad_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -227,11 +227,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t VertibirdMenu_lambda_5513b457_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t VertibirdMenu_lambda_5513b457_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -267,9 +267,9 @@ struct Functor
     }
 };
 
-uint32_t VertibirdMenu_lambda_9f98d7c0_operator_call(Functor* self, Form** form)
+uint32_t VertibirdMenu_lambda_9f98d7c0_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_VertibirdMenu_lambda_9f98d7c0_operator_call
 
@@ -283,12 +283,12 @@ void TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_CreateMenu();
 void* UI_ctor(void*);
 void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
-void* TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_ctor(void* object, void* object2)
+void* TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_ctor(void* object, void* apfStaticUpdate)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pVertibirdMenuNameA, TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pVertibirdMenuNameA, TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_CreateMenu, apfStaticUpdate);
     return object;
 }
 }   // namespace ns_TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_ctor

@@ -16,8 +16,8 @@ inline void operator delete(void* pointer) { GetHeap().Deallocate(pointer, false
 struct ByteVector : std::vector<unsigned char> {
     void std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(size_type count);
 };
-void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(size_type count) {
-    pointer buffer = _Getal().allocate(count);
+void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(size_type _Count) {
+    pointer buffer = _Getal().allocate(_Count);
     _Umove(_Myfirst, _Mylast, buffer);
     size_type oldSize = size();
     if (_Myfirst) {
@@ -25,7 +25,7 @@ void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate
         _Getal().deallocate(_Myfirst, _Myend - _Myfirst);
     }
     _Orphan_all();
-    _Myend = buffer + count;
+    _Myend = buffer + _Count;
     _Mylast = buffer + oldSize;
     _Myfirst = buffer;
 }

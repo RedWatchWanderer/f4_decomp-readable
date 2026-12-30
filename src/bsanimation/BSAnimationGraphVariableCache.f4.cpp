@@ -172,10 +172,10 @@ private:
 };
 
 // src: shared 1.10.163 symbol map
-void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph>& newGraph) {
+void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph>& aspGraphToCacheFor) {
     AutoMemoryContext memoryContext(0x73);
     BSAutoLock<BSSpinLock> lock(*updateLock);
-    graph = newGraph;
+    graph = aspGraphToCacheFor;
     indexedSlots.SetSize(NumVarIds);
 
     if (!graph.get()) {
@@ -184,15 +184,15 @@ void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShk
             indexedSlots[i] = nullptr;
         }
     } else {
-        BSTArray<AnimVariableCacheInfo> previous(cachedVariables.GetCapacity());
-        cachedVariables.Swap(previous);
-        for (uint32_t i = 0; i < previous.GetSize(); ++i) {
-            const AnimVariableCacheInfo* previousEntries = previous.GetData();
+        BSTArray<AnimVariableCacheInfo> oldCache(cachedVariables.GetCapacity());
+        cachedVariables.Swap(oldCache);
+        for (uint32_t i = 0; i < oldCache.GetSize(); ++i) {
+            const AnimVariableCacheInfo* previousEntries = oldCache.GetData();
             BShkbAnimationGraph* activeGraph = graph.get();
             hkbVariableValue* slot = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
                 ? activeGraph->GetVariableSlot(previousEntries[i].name)
                 : nullptr;
-            cachedVariables.Add<const BSFixedString&, hkbVariableValue*>(previous[i].name, slot);
+            cachedVariables.Add<const BSFixedString&, hkbVariableValue*>(oldCache[i].name, slot);
         }
         for (uint32_t i = 0; i < NumVarIds; ++i) {
             BShkbAnimationGraph* activeGraph = graph.get();

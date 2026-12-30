@@ -203,11 +203,11 @@ struct BoundObject {
     uint32_t id80;
 };
 
-bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInterface* vm, IVirtualMachine* log)
+bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* akVM)
 {
-    char buffer[1024];
+    char serrorText[1024];
     uint32_t* bound = (uint32_t*)(boundBits & ~(uint64_t)1);
-    bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(vm->GetTypeTable(), &stream, &typeRef);
+    bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetTypeTable(), &stream, &typeRef);
     ok = ok && stream.Write((uint32_t)(flags >> 3));
     if (bound)
         ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == 0;
@@ -216,9 +216,9 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
         {
             CachedString_BSFixedString_ctor typeName;
             BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
-            FormatTextBuffer(buffer, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
-            ErrorText error(buffer);
-            log->PostError(error, 2);
+            FormatTextBuffer(serrorText, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
+            ErrorText error(serrorText);
+            akVM->PostError(error, 2);
         }
         context.Restore();
     }
@@ -227,15 +227,15 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
         uint32_t count = BSScript_ObjectTypeInfo_GetVariableCount(type);
         result = ok && BSStorage_Write_unsigned_int(&stream, count) == 0;
         for (uint32_t i = 0; result && i < count; ++i) {
-            result = result && BSScript_Variable_WriteVariable(&variables[i], &stream, vm);
+            result = result && BSScript_Variable_WriteVariable(&variables[i], &stream, akSaveLoadInterface);
             if (!result) {
                 CachedString_BSFixedString_ctor typeName;
                 BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
                 BSFixedString varName(str_unknown_variable);
                 BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, i);
-                FormatTextBuffer(buffer, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
-                ErrorText error(buffer);
-                log->PostError(error, 2);
+                FormatTextBuffer(serrorText, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
+                ErrorText error(serrorText);
+                akVM->PostError(error, 2);
             }
         }
     }

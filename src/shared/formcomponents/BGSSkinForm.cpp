@@ -92,9 +92,9 @@ extern "C" void* BGSSkinForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" uint8_t str_empty;
 
-extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* self)
+extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
 {
-    void* result = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
+    void* result = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
     if (result != nullptr) {
         void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 8);
         if (inner != nullptr) {

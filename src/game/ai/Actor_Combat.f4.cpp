@@ -1658,9 +1658,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140dff9a0
-BGSObjectInstance Actor::GetEquippedItem(BGSEquipIndex index) const {
+BGSObjectInstance Actor::GetEquippedItem(BGSEquipIndex aEquipIndex) const {
     EquippedItem equipped;
-    return pCurrentProcess && pCurrentProcess->GetEquippedItem(index, equipped) ? equipped.item : BGSObjectInstance();
+    return pCurrentProcess && pCurrentProcess->GetEquippedItem(aEquipIndex, equipped) ? equipped.item : BGSObjectInstance();
 }
 }   // namespace ns_Actor_GetEquippedItem
 
@@ -2441,10 +2441,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e00590
-void Actor::AnticipateHit(Actor* attacker)
+void Actor::AnticipateHit(Actor* apAttacker)
 {
-    if (attacker && GetBlocking() &&
-        CombatUtilities::IsTargetWithinStrikeAngle(this, attacker, nullptr, real_3f800000, nullptr, false)) {
+    if (apAttacker && GetBlocking() &&
+        CombatUtilities::IsTargetWithinStrikeAngle(this, apAttacker, nullptr, real_3f800000, nullptr, false)) {
         const BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
         const TESActionData::Data data;
         BGSAction* action = static_cast<BGSAction*>(defaults.objects[kActionBlockAnticipate]);
@@ -2620,14 +2620,14 @@ public:
 extern const NiPointer<BGSAttackData> BGSAttackData_spNull;
 
 // src: PC_PDB_2019 0x140e014e0
-Actor* Actor::FindMeleeTarget(const BGSObjectInstanceT<TESObjectWEAP>& weapon) {
+Actor* Actor::FindMeleeTarget(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) {
     const NiPointer<TESObjectREFR>& forcedTarget = extraList->GetForcedTarget().get();
     Actor* target = !IsInCombat() && forcedTarget
                         ? (forcedTarget->IsActorReference() ? static_cast<Actor*>(forcedTarget.get()) : nullptr)
                         : ActorUtils::GetSynchronizedAnimationPartner(*this);
     if (!target) {
         BGSAttackData* attackData = (currentProcess ? currentProcess->GetAttackData() : BGSAttackData_spNull).get();
-        target = CombatUtilities::GetFacingTarget(this, GetAttackReach(weapon), attackData);
+        target = CombatUtilities::GetFacingTarget(this, GetAttackReach(arWeapon), attackData);
     }
     return target;
 }
@@ -3144,9 +3144,9 @@ public:TESActionData(ACTIONPRIORITY priority,TESObjectREFR* ref,BGSAction* actio
 };
 class Actor:public TESObjectREFR {public:bool PerformAction(BGSAction*,TESObjectREFR*);};
 // src: PC_PDB_2019 0x140e04fb0
-bool Actor::PerformAction(BGSAction* apAction,TESObjectREFR* apTargetRef) {
- TESActionData action(ActionInput::kNormal,this,apAction,apTargetRef,ActionInput::Data());
- return action.DoIt();
+bool Actor::PerformAction(BGSAction* apAction,TESObjectREFR* apTarget) {
+ TESActionData actionData(ActionInput::kNormal,this,apAction,apTarget,ActionInput::Data());
+ return actionData.DoIt();
 }
 }   // namespace ns_Actor_PerformAction_BGSAction
 
@@ -4213,8 +4213,8 @@ struct Actor {
 uint32_t Actor::ForEachAttackState(void* target)
 {
     void* table = pCurrentProcess;
-    bool found = false;
-    EntryFilter filter = { &found, target };
+    bool bfoundMeleeAttackState = false;
+    EntryFilter filter = { &bfoundMeleeAttackState, target };
     uint8_t kind = 0x2b;
     EntryFilter* filterRef = &filter;
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(table);
@@ -4232,7 +4232,7 @@ uint32_t Actor::ForEachAttackState(void* target)
     if (lock) {
         lock->Unlock();
     }
-    if (result == 1 && !found && (flags & 0xe000000)) {
+    if (result == 1 && !bfoundMeleeAttackState && (flags & 0xe000000)) {
         TypeHandle_BGSObjectInstance_ctor_TESForm handle(0, 0);
         switch ((flags >> 25) & 7) {
         case 8: case 9: case 10: case 11: case 12:
@@ -4441,14 +4441,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(container, arFunctor);
     }
     else
     {
@@ -4539,14 +4539,14 @@ public:
 // AIProcess::ForEachEquippedItem<lambda> in the 2019 build's symbols (a lambda instantiation has no name to give
 // it here). Runs the functor on every equipped item of that form type until it says stop, under the process lock;
 // the functor notes whether any such item is in states 1-6 and stops at the first item in a state other than 0.
-uint32_t AIProcess::ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor)
+uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFunctor)
 {
     BSAutoLock<BSSpinLock> guard(AIProcess_GetEquippedItemArrayLock());
     EntryArray* entries = AIProcess_GetEquippedItemArray();
     uint32_t result = 1;
     if (entries) {
         for (Entry& entry : *entries) {
-            if (entry.owner->kind == a_kind && a_functor(entry) != 1) {
+            if (entry.owner->kind == aeFormType && arFunctor(entry) != 1) {
                 result = 0;
                 break;
             }
@@ -4996,14 +4996,14 @@ private:
 
 // src: PC_PDB_2019 0x140e0c550
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor& visitor) const
+BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     const Stack* stack = stacks;
     do {
         if (!stack)
             break;
-        result = visitor(*stack);
+        result = arFunctor(*stack);
         stack = stack->GetNext();
     } while (result == BSContainer::kContinue);
     return result;
@@ -5282,11 +5282,11 @@ public:
 
 // src: shared symbol map, 0x140e0c880
 template <class T, ENUM_FORM_ID FormType>
-BGSObjectInstanceT<T> Actor::GetCurrentItem(BGSEquipIndex index) const {
-    const BGSObjectInstance equipped = GetEquippedItem(index);
-    TESForm* object = equipped.GetObject();
+BGSObjectInstanceT<T> Actor::GetCurrentItem(BGSEquipIndex aEquipIndex) const {
+    const BGSObjectInstance equippedObj = GetEquippedItem(aEquipIndex);
+    TESForm* object = equippedObj.GetObject();
     return object && object->GetFormType() == FormType
-               ? BGSObjectInstanceT<T>(static_cast<T*>(object), equipped.GetInstanceData())
+               ? BGSObjectInstanceT<T>(static_cast<T*>(object), equippedObj.GetInstanceData())
                : BGSObjectInstanceT<T>(nullptr, nullptr);
 }
 

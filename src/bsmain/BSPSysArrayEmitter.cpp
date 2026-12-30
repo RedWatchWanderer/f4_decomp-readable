@@ -329,9 +329,9 @@ struct BSPSysArrayEmitter
 };
 extern void BSPSysArrayEmitter_SetupArray(BSPSysArrayEmitter* record);
 
-void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, NiAVObject* object)
+void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, NiAVObject* apEmitter)
 {
-    record->m_pkEmitterObj = object;
+    record->m_pkEmitterObj = apEmitter;
     BSPSysArrayEmitter_SetupArray(record);
 }
 }   // namespace ns_BSPSysArrayEmitter_SetEmitterObj
@@ -414,12 +414,12 @@ void BSPSysArrayEmitter::SetupArray()
     if (node == 0)
         return;
 
-    NiUpdateData context;
-    context.fTime = 0.0f;
-    context.pCamera = 0;
-    context.unk10 = 0;
-    context.FadeNodeDepth = 0;
-    NiAVObject_Update(node, &context);
+    NiUpdateData UpdateData;
+    UpdateData.fTime = 0.0f;
+    UpdateData.pCamera = 0;
+    UpdateData.unk10 = 0;
+    UpdateData.FadeNodeDepth = 0;
+    NiAVObject_Update(node, &UpdateData);
 
     unsigned int outer = node->count;
     while (outer != 0) {
@@ -631,10 +631,10 @@ class BSPSysArrayEmitter;
 void NiObject_PostLinkObject(void*, void*);
 void BSPSysArrayEmitter_SetupArray(void*, void*);
 
-void BSPSysArrayEmitter_PostLinkObject(BSPSysArrayEmitter* apArg1, void* apArg2)
+void BSPSysArrayEmitter_PostLinkObject(BSPSysArrayEmitter* apArg1, void* arStream)
 {
-    BSPSysArrayEmitter_SetupArray(apArg1, apArg2);
-    NiObject_PostLinkObject(apArg1, apArg2);
+    BSPSysArrayEmitter_SetupArray(apArg1, arStream);
+    NiObject_PostLinkObject(apArg1, arStream);
 }
 }   // namespace ns_BSPSysArrayEmitter_PostLinkObject
 
@@ -649,7 +649,7 @@ struct Cls {
     uint16_t count132;
 };
 
-extern "C" void BSPSysArrayEmitter_SetObjectPointers(void* self, void* item)
+extern "C" void BSPSysArrayEmitter_SetObjectPointers(void* self, void* apObject)
 {
     Cls* obj = static_cast<Cls*>(BSPSysArrayEmitter_Add(self));
     if (obj != nullptr) {
@@ -690,7 +690,7 @@ struct BSPSysArrayEmitter {
     void GetAPoint(float* out, void* arVel);
 };
 
-void BSPSysArrayEmitter::GetAPoint(float* out, void* arVel)
+void BSPSysArrayEmitter::GetAPoint(float* arPos, void* arVel)
 {
     uint32_t count = aObjects_m_usSize;
     void* item;
@@ -705,11 +705,11 @@ void BSPSysArrayEmitter::GetAPoint(float* out, void* arVel)
     }
 
     if (eType != 0) {
-        BSPSysArrayEmitter_GetPointFromObject(this, item, out, arVel);
+        BSPSysArrayEmitter_GetPointFromObject(this, item, arPos, arVel);
     } else {
-        out[0] = NiPoint3_ZERO;
-        out[1] = NiPoint3_ZERO_y;
-        out[2] = NiPoint3_ZERO_z;
+        arPos[0] = NiPoint3_ZERO;
+        arPos[1] = NiPoint3_ZERO_y;
+        arPos[2] = NiPoint3_ZERO_z;
     }
 }
 }   // namespace ns_BSPSysArrayEmitter_GetAPoint
@@ -742,15 +742,15 @@ extern const void* const NiTArray_vftable_NiPointer_NiAVObject[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>(maxSize, growBy)
-NiTArray_NiPointer_NiAVObject* ConstructNiTArray_NiPointer_NiAVObject(NiTArray_NiPointer_NiAVObject* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_NiPointer_NiAVObject* ConstructNiTArray_NiPointer_NiAVObject(NiTArray_NiPointer_NiAVObject* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiPointer_NiAVObject;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -778,15 +778,15 @@ extern const void* const NiTPrimitiveArray_NiPointer_NiAVObject_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<NiPointer<NiAVObject>>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_NiPointer_NiAVObject* ConstructNiTPrimitiveArray_NiPointer_NiAVObject(NiTPrimitiveArray_NiPointer_NiAVObject* array, uint16_t maxSize, uint16_t growBy)
+NiTPrimitiveArray_NiPointer_NiAVObject* ConstructNiTPrimitiveArray_NiPointer_NiAVObject(NiTPrimitiveArray_NiPointer_NiAVObject* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiPointer_NiAVObject;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -1235,18 +1235,18 @@ public:
     uint16_t growBy;     // 0x16
 };
 
-NiPointer NiTArrayAV::NiTArray_RemoveAt_NiTMallocInterface(uint32_t index) throw()
+NiPointer NiTArrayAV::NiTArray_RemoveAt_NiTMallocInterface(uint32_t uiIndex) throw()
 {
-    if (index >= size)
+    if (uiIndex >= size)
         return NiPointer();
 
-    NiPointer element = base[index];
-    base[index].Reset();
+    NiPointer element = base[uiIndex];
+    base[uiIndex].Reset();
     if (element.object)
         --usedSize;
 
     uint32_t last = (uint16_t)(size - 1);
-    if (index == last)
+    if (uiIndex == last)
         size = (uint16_t)last;
 
     return element;
@@ -1348,12 +1348,12 @@ struct StringArray
 };
 
 // src: New Vegas growable array reference.
-unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTMallocInterface(unsigned int index, char* const& element)
+unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTMallocInterface(unsigned int uiIndex, char* const& element)
 {
-    if (index >= capacity)
-        NiTArray_SetSize_NiAVObject_NiTMallocInterface(index + growth);
-    NiTArray_SetAt_NiPointer_NiAVObject(index, element);
-    return index;
+    if (uiIndex >= capacity)
+        NiTArray_SetSize_NiAVObject_NiTMallocInterface(uiIndex + growth);
+    NiTArray_SetAt_NiPointer_NiAVObject(uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTMallocInterface
 

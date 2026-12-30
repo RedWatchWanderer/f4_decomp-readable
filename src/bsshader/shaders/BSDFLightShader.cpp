@@ -111,10 +111,10 @@ BSDFLightShader *BSDFLightShader_ctor(BSDFLightShader *shader) {
   MemoryContext context(26);
   shader->header.type = 4;
   BSDFLightShader_pInstance = shader;
-  NiPoint3 vertices[4] = {{-1, 1, 0}, {-1, -1, 0}, {1, -1, 0}, {1, 1, 0}};
-  NiPoint2 uv[4] = {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
-  unsigned short indices[6] = {0, 1, 2, 0, 2, 3};
-  shader->quad = BSGraphics_Utility_CreateTriShape(2, indices, 4, vertices, uv, 0, 0, 0, 0, 0, 0, 0,
+  NiPoint3 pos[4] = {{-1, 1, 0}, {-1, -1, 0}, {1, -1, 0}, {1, 1, 0}};
+  NiPoint2 texcoord[4] = {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
+  unsigned short pindices[6] = {0, 1, 2, 0, 2, 3};
+  shader->quad = BSGraphics_Utility_CreateTriShape(2, pindices, 4, pos, texcoord, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0, false);
   GeneratedMesh *mesh =
       BSShaderUtil_GenerateSphere(1.22077f, NiColorA_BLACK, NiColorA_BLACK, 18, 18);
@@ -256,7 +256,7 @@ struct BSDFLightShader {
 
 void BSShader_EndTechnique(BSDFLightShader* shader);
 
-void BSDFLightShader::RestoreTechnique(uint32_t technique)
+void BSDFLightShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     uint32_t flags = Flags();
     if (!((flags >> 8) & 1) && !(flags & 1) && !(flags & 2) && flags != 0x20000) {
@@ -308,19 +308,19 @@ bool BSShader_BeginTechnique(BSDFLightShader* shader, uint32_t vertexTechnique, 
                    uint32_t hullTechnique, uint32_t pixelTechnique);
 
 // src: RTTI (owning class); reasoned name from selecting shaders and recording the active technique.
-bool BSDFLightShader::SetupTechnique(uint32_t technique)
+bool BSDFLightShader::SetupTechnique(uint32_t auiCurrentPass)
 {
-    const uint32_t vertexTechnique = BSDFLightShaderMacros_GetVertexShaderID(technique);
-    const uint32_t pixelTechnique = BSDFLightShaderMacros_GetPixelShaderID(technique);
+    const uint32_t vertexTechnique = BSDFLightShaderMacros_GetVertexShaderID(auiCurrentPass);
+    const uint32_t pixelTechnique = BSDFLightShaderMacros_GetPixelShaderID(auiCurrentPass);
     const bool configured = BSShader_BeginTechnique(this, vertexTechnique, 0, 0, pixelTechnique);
     if (configured) {
         ActiveTechnique* activeTechnique = reinterpret_cast<ActiveTechnique*>(
             this + 0x118);
-        activeTechnique->technique = technique;
+        activeTechnique->technique = auiCurrentPass;
         activeTechnique->passIndex = 0;
 
         const uint32_t techniqueKeepsRenderMode = 1u << 8;
-        if ((technique & techniqueKeepsRenderMode) == 0) {
+        if ((auiCurrentPass & techniqueKeepsRenderMode) == 0) {
             RenderContext* context = BSGraphics_pCurContext;
             unsigned char* state;
             if (context) {
@@ -1144,14 +1144,14 @@ struct BSDFLightShader {
     void GetTechniqueName(uint32_t flags, char* output, uint32_t size) const;
 };
 
-void BSDFLightShader::GetTechniqueName(uint32_t flags, char* output, uint32_t size) const
+void BSDFLightShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBuffer, uint32_t auiBufferSize) const
 {
-    FormatTextBuffer(output, size, str_BSDFLight);
-    if (flags & 1) {
-        strcat_s(output, size, str_Dir);
+    FormatTextBuffer(apBuffer, auiBufferSize, str_BSDFLight);
+    if (auiTechniqueID & 1) {
+        strcat_s(apBuffer, auiBufferSize, str_Dir);
     }
-    if (flags & 4) {
-        strcat_s(output, size, str_Pointomni);
+    if (auiTechniqueID & 4) {
+        strcat_s(apBuffer, auiBufferSize, str_Pointomni);
     }
 }
 }   // namespace ns_BSDFLightShader_GetTechniqueName
@@ -1167,9 +1167,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSDFLightShader_lambda_c9393e93_operator_call(HandleOwner* owner, void** handle)
+bool BSDFLightShader_lambda_c9393e93_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1184,9 +1184,9 @@ namespace ns_BSDFLightShader_lambda_f3711cc4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDFLightShader_lambda_f3711cc4_operator_call(void*, void** handle)
+bool BSDFLightShader_lambda_f3711cc4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSDFLightShader_lambda_f3711cc4_operator_call

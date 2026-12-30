@@ -646,11 +646,11 @@ struct BSTEventSinkSFRendererInitializedEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSinkSFRendererInitializedEvent*& key)
+uint32_t Find(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEventSinkSFRendererInitializedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkSFRendererInitializedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkSFRendererInitializedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -673,11 +673,11 @@ struct BSTEventSinkSFRendererInitializedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSinkSFRendererInitializedEvent*& key, BSTEventSinkSFRendererInitializedEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEventSinkSFRendererInitializedEvent*& arValue, BSTEventSinkSFRendererInitializedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkSFRendererInitializedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkSFRendererInitializedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -695,11 +695,11 @@ struct BSTEventSinkSFRendererInitializedEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSinkSFRendererInitializedEvent*& key)
+bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEventSinkSFRendererInitializedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkSFRendererInitializedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkSFRendererInitializedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -773,11 +773,11 @@ struct DepthStencilBuffer
 };
 
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* slot, DepthStencilBuffer* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* slot, DepthStencilBuffer* pobj)
 {
-    if (object)
-        object->unknown008();
-    slot->object = object;
+    if (pobj)
+        pobj->unknown008();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor
@@ -795,11 +795,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor
@@ -817,11 +817,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_ctor
@@ -1143,8 +1143,8 @@ public:
 };
 
 // src: RTTI
-RenderBuffer::RenderTargetData::RenderTargetData(RenderBuffer* buffer, DepthStencilBuffer* depthStencil)
-    : pBuffer(buffer), pDepthStencilBuffer(depthStencil), CacheID(0)
+RenderBuffer::RenderTargetData::RenderTargetData(RenderBuffer* buffer, DepthStencilBuffer* pdsb)
+    : pBuffer(buffer), pDepthStencilBuffer(pdsb), CacheID(0)
 {
 }
 }
@@ -1514,14 +1514,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32
@@ -1539,11 +1539,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32
@@ -1561,13 +1561,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2
@@ -1585,11 +1585,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32
@@ -1607,13 +1607,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2
@@ -1631,11 +1631,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32
@@ -1653,13 +1653,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2
@@ -2021,10 +2021,10 @@ struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTArray_Clear_SFRendererInitializedEvent(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTArray_Clear_SFRendererInitializedEvent(BGSKeywordPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -2245,9 +2245,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_SFRendererInitializedEvent(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_SFRendererInitializedEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent
 
@@ -2361,7 +2361,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2375,7 +2375,7 @@ void Unknown::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2470,17 +2470,17 @@ struct HALInitParams
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void HALInitParams::SetTextureManager(void* apArg2)
+void HALInitParams::SetTextureManager(void* manager)
 {
-    if (apArg2 != 0)
+    if (manager != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(manager, manager);
     }
     if (pTextureManager != 0)
     {
         Scaleform_RefCountImpl_Release(pTextureManager);
     }
-    pTextureManager = apArg2;
+    pTextureManager = manager;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager
 
@@ -2595,9 +2595,9 @@ struct Texture
 };
 
 
-void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(TextureManager* apArg1, Texture* apArg2)
+void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(TextureManager* apArg1, Texture* p)
 {
-    apArg1->vf21(apArg2, 0, apArg2->MipLevels);
+    apArg1->vf21(p, 0, p->MipLevels);
 }
 }   // namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32
 
@@ -2609,10 +2609,10 @@ void BSGraphics_Renderer_Lock(void* state);
 void Scaleform_Render_TextureManager_unmapTexture(void* self, void* arg, uint8_t flag);
 void BSGraphics_Renderer_Unlock(void* state);
 
-void BSScaleformTextureManager_unmapTexture(void* self, void* arg, bool flag)
+void BSScaleformTextureManager_unmapTexture(void* self, void* ptexture, bool applyUpdate)
 {
-    uint8_t savedFlag = flag;
-    void* savedArg = arg;
+    uint8_t savedFlag = applyUpdate;
+    void* savedArg = ptexture;
 
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
     Scaleform_Render_TextureManager_unmapTexture(self, savedArg, savedFlag);

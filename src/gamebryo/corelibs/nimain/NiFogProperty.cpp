@@ -62,13 +62,13 @@ inline void* AllocateFogProperty()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFogProperty), 0, false);
 }
 
-NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* process)
+NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* kCloning)
 {
     if (m_spControllers)
     {
         void* storage = AllocateFogProperty();
         NiFogProperty* copy = storage ? NiFogProperty_ctor(storage) : 0;
-        NiProperty_CopyMembers(this, copy, process);
+        NiProperty_CopyMembers(this, copy, kCloning);
         copy->m_uFlags = m_uFlags;
         copy->m_fDepth = m_fDepth;
         copy->m_kNearColor_r = m_kNearColor_r;
@@ -79,7 +79,7 @@ NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* process)
         copy->m_kFarColor_b = m_kFarColor_b;
         return copy;
     }
-    NiObject_CopyMembers(this, this, process);
+    NiObject_CopyMembers(this, this, kCloning);
     return this;
 }
 }   // namespace ns_NiFogProperty_CreateClone
@@ -120,18 +120,18 @@ struct Arg1
 
 void NiProperty_CopyMembers();
 
-void NiFogProperty::CopyMembers(Arg1* apArg1)
+void NiFogProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	apArg1->u28 = (unsigned short)u28;
-	apArg1->u2c = u2c;
-	apArg1->u30 = u30;
-	apArg1->u34 = u34;
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u40 = u40;
+	pkDest->u28 = (unsigned short)u28;
+	pkDest->u2c = u2c;
+	pkDest->u30 = u30;
+	pkDest->u34 = u34;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u40 = u40;
 	unsigned int u442 = m_kFarColor_b;
-	apArg1->u44 = u442;
+	pkDest->u44 = u442;
 }
 }   // namespace ns_NiFogProperty_CopyMembers
 
@@ -169,14 +169,14 @@ struct NiFogProperty {
 void NiProperty_LoadBinary(NiFogProperty* self, NiStream* source);
 void NiColor_LoadBinary(void* dst, NiStream* source);
 
-void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream& source)
+void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream& kStream)
 {
-    NiProperty_LoadBinary(self, &source);
-    NiBinaryStream* stream = source.m_pkIstr;
+    NiProperty_LoadBinary(self, &kStream);
+    NiBinaryStream* stream = kStream.m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogMode, 2);
-    stream = source.m_pkIstr;
+    stream = kStream.m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogDensity, 4);
-    NiColor_LoadBinary(&self->color, &source);
+    NiColor_LoadBinary(&self->color, &kStream);
 }
 }   // namespace ns_NiFogProperty_LoadBinary
 
@@ -303,9 +303,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty
 
@@ -318,10 +318,10 @@ class NiFogProperty;
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
-void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamSave(NiBinaryStream& os, T* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(T);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 template <class T>
@@ -385,10 +385,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty
 
@@ -415,10 +415,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty
 
@@ -569,10 +569,10 @@ struct Object {
     void NiPointer_NiFogProperty_Release(NiFogProperty* a_object);
 };
 
-void Object::NiPointer_NiFogProperty_Release(NiFogProperty* a_object)
+void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiFogProperty_Release
@@ -606,9 +606,9 @@ struct NiFogProperty {
 };
 
 // src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
-NiFogProperty* NiFogProperty::SetField(unsigned short value, unsigned short mask, unsigned char shift)
+NiFogProperty* NiFogProperty::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
-    m_uFlags = (value << shift) | (m_uFlags & ~mask);
+    m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);
     return this;
 }
 }   // namespace ns_NiFogProperty_SetField
@@ -623,10 +623,10 @@ struct NiFogProperty {
 };
 
 // src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
-void NiFogProperty::SetFogFunction(unsigned short value)
+void NiFogProperty::SetFogFunction(unsigned short eFunc)
 {
     m_uFlags &= 0xfff9;
-    m_uFlags |= value << 1;
+    m_uFlags |= eFunc << 1;
 }
 }   // namespace ns_NiFogProperty_SetFogFunction
 

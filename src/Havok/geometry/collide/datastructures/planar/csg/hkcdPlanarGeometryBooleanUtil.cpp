@@ -168,13 +168,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkcdBspBooleanImpl::finalizeInPlaceMerge(void* apArg2, bool apArg3)
+void hkcdBspBooleanImpl::finalizeInPlaceMerge(void* operandInOut, bool collapse)
 {
     void* value5 = m20->m20;
-    if (apArg3 != 0)
+    if (collapse != 0)
     {
         void* value = value5;
-        hkcdPlanarSolid_collapseUnknownLabels(value5, apArg2, apArg3);
+        hkcdPlanarSolid_collapseUnknownLabels(value5, operandInOut, collapse);
         hkcdPlanarSolid_collapseIdenticalLabels(value);
         hkcdPlanarSolid_optimizeStorage(value);
         value5 = value;
@@ -185,7 +185,7 @@ void hkcdBspBooleanImpl::finalizeInPlaceMerge(void* apArg2, bool apArg3)
         HkRemoveReference(m_regions);
         m_regions = 0;
     }
-    hkcdPlanarCsgOperand_operator_assign(apArg2, m20);
+    hkcdPlanarCsgOperand_operator_assign(operandInOut, m20);
 }
 }   // namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge
 
@@ -670,10 +670,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdConvexCellsTree2D_operator_new(unsigned long long value)
+void hkcdConvexCellsTree2D_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdConvexCellsTree2D_operator_new
 
@@ -698,14 +698,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkcdBspBooleanImpl_operator_delete(void* object)
+void hkcdBspBooleanImpl_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkcdBspBooleanImpl_operator_delete
@@ -1372,22 +1372,22 @@ struct hkcdPlanarCsgOperand {
 template <>
 hkArrayBase<hkcdPlanarCsgOperand::GeomSource>&
 hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkcdPlanarCsgOperand::GeomSource>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkcdPlanarCsgOperand::GeomSource>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkcdPlanarCsgOperand::GeomSource));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkcdPlanarCsgOperand::GeomSource));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }
@@ -1652,10 +1652,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x141fee770
-void hkcdBspBooleanImpl::mergeInPlace2d(const hkcdPlanarCsgOperand* operand, hkcdPlanarGeometryBooleanUtil::Operation op,
-                                       bool flag)
+void hkcdBspBooleanImpl::mergeInPlace2d(const hkcdPlanarCsgOperand* operandToMergeWith, hkcdPlanarGeometryBooleanUtil::Operation op,
+                                       bool collapse)
 {
-    mergeInPlace<hkcdConvexCellsTree2D>(m_pTree, operand, op, flag);
+    mergeInPlace<hkcdConvexCellsTree2D>(m_pTree, operandToMergeWith, op, collapse);
 }
 }   // namespace ns_hkcdBspBooleanImpl_mergeInPlace2d
 
@@ -1721,11 +1721,11 @@ public:
 
 // src: PC_PDB_2019 0x141fee800
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

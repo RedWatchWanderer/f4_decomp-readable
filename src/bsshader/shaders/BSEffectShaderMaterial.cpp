@@ -485,10 +485,10 @@ void BSCRC32_GenerateCRC(void*, void*, int, int);
 const char* BSFixedString_QString(void*);
 uint32_t BSShaderMaterial_ComputeCRC32(void*);
 
-uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uint32_t apArg2, bool apArg3)
+uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uint32_t auiUnique, bool aCombining)
 {
     uint32_t crc;
-    StackObj20 data;
+    StackObj20 db;
     crc = BSShaderMaterial_ComputeCRC32(apArg1);
     const char* text = BSFixedString_QString(&apArg1->m88);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
@@ -502,34 +502,34 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
     BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
     uint8_t b4 = apArg1->ucTextureClampMode;
     float f3c = apArg1->kFalloffData_g;
-    data.m0 = apArg1->kFalloffData_r;
+    db.m0 = apArg1->kFalloffData_r;
     float f40 = apArg1->kFalloffData_b;
-    data.m4 = f3c;
-    data.m2c = b4;
+    db.m4 = f3c;
+    db.m2c = b4;
     uint8_t b5 = apArg1->ucLightingInfluence;
     float f44 = apArg1->kFalloffData_a;
-    data.m8 = f40;
+    db.m8 = f40;
     float f80 = apArg1->fSoftFalloffDepth;
-    data.m2d = b5;
+    db.m2d = b5;
     uint8_t b6 = apArg1->ucEnvmapMinLOD;
-    data.m10 = f80;
+    db.m10 = f80;
     float f48 = apArg1->kBaseColor_r;
-    data.mc = f44;
-    data.m2f = 0;
-    data.m2e = b6;
+    db.mc = f44;
+    db.m2f = 0;
+    db.m2e = b6;
     float f4c = apArg1->kBaseColor_g;
-    data.m14 = f48;
+    db.m14 = f48;
     float f50 = apArg1->kBaseColor_b;
-    data.m18 = f4c;
+    db.m18 = f4c;
     float f54 = apArg1->kBaseColor_a;
-    data.m1c = f50;
+    db.m1c = f50;
     float f84 = apArg1->fBaseColorScale;
-    data.m20 = f54;
+    db.m20 = f54;
     float fb0 = apArg1->fEnvmapScale;
-    data.m24 = f84;
-    data.m28 = fb0;
+    db.m24 = f84;
+    db.m28 = fb0;
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, &data, 0x30, crc);
+    BSCRC32_GenerateCRC(&result, &db, 0x30, crc);
     return result;
 }
 }   // namespace ns_BSEffectShaderMaterial_ComputeCRC32
@@ -567,10 +567,10 @@ void* BSMaterialManager_RegisterMaterial(void* factory, BSShaderMaterial* descri
 void BSEffectShaderMaterial_CreateDefault()
 {
     if (!BSEffectShaderMaterial_pEffectDefault) {
-        BSShaderMaterial description;
-        BSEffectShaderMaterial_ctor(&description);
-        BSEffectShaderMaterial_pEffectDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, &description, 0, 0);
-        BSEffectShaderMaterial_dtor(&description);
+        BSShaderMaterial def;
+        BSEffectShaderMaterial_ctor(&def);
+        BSEffectShaderMaterial_pEffectDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, &def, 0, 0);
+        BSEffectShaderMaterial_dtor(&def);
     }
 }
 }   // namespace ns_BSEffectShaderMaterial_CreateDefault
@@ -601,10 +601,10 @@ namespace ns_BSEffectShaderMaterial_lambda_96a68235_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSEffectShaderMaterial_lambda_96a68235_operator_call(unsigned int* apValue, void** appObject)
+bool BSEffectShaderMaterial_lambda_96a68235_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSEffectShaderMaterial_lambda_96a68235_operator_call
@@ -625,9 +625,9 @@ namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl(void* apArg)
+bool BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl
@@ -643,10 +643,10 @@ struct Object;
 void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-48 handle for the object and value.
-uint32_t BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
+uint32_t BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer(Object* aData, uint32_t aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC(&handle, object, 48, value);
+    BSCRC32_GenerateCRC(&handle, aData, 48, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer

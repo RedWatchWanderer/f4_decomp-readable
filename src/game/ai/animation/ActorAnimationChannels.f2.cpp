@@ -524,13 +524,13 @@ extern FrameTimer* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // Drains the value over the frame while the graph flag is set (faster in states 6 and 8), clamps it to
 // +/- the limit, clears it otherwise, and writes the offset value to result.
-void PlayerControllerYSumChannel_Actor_float_operator_call(float* value, void*, void*, Actor* actor, float* result)
+void PlayerControllerYSumChannel_Actor_float_operator_call(float* value, void*, void*, Actor* arActorC, float* arfVariableToSet)
 {
     bool active = false;
-    actor->GetGraphHolder()->GetGraphVariableBool(0xF, active);
+    arActorC->GetGraphHolder()->GetGraphVariableBool(0xF, active);
     if (active) {
         float rate = appTimer_fDelta * fControllerYSpeedSC_uValue_str * fPitchSpeedRatioSC_uValue_str;
-        if (actor->GetState() == 6 || actor->GetState() == 8)
+        if (arActorC->GetState() == 6 || arActorC->GetState() == 8)
             rate *= fControllerIronSightMultSC_uValue_str;
         *value -= rate * BSTSingletonSDMBase_pinstanceS_PlayerControls->GetDelta();
         float maximum = fControllerYMaxSC_uValue_str;
@@ -542,6 +542,6 @@ void PlayerControllerYSumChannel_Actor_float_operator_call(float* value, void*, 
     } else {
         *value = 0.0f;
     }
-    *result = fControllerYOffsetSC_uValue_str + *value;
+    *arfVariableToSet = fControllerYOffsetSC_uValue_str + *value;
 }
 }   // namespace ns_PlayerControllerYSumChannel_Actor_float_operator_call

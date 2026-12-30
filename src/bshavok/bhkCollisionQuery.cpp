@@ -138,7 +138,7 @@ void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 uint64_t* bhkCollisionQueryRequest_operator_assign(void*, void*);
 
-uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t a2)
+uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t arRequest)
 {
   uint64_t u1;
   int i3;
@@ -146,18 +146,18 @@ uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t a2)
   BSReadWriteLock_LockForWrite(RequestBufferALock);
   i3 = 7;
   u1 = 0xffffffffffffffff;
-  if (((uint32_t)(*(uint32_t*)(a2 + 0x44) & 7) == 0) && (ullRayCastRequestedEnd - ullRayCastRequestedBegin < 0x100)) {
-    bhkCollisionQueryRequest_operator_assign(RayCastRequestA + (ullRayCastRequestedEnd & 0xff) * 0x50, (void*)a2);
+  if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 0) && (ullRayCastRequestedEnd - ullRayCastRequestedBegin < 0x100)) {
+    bhkCollisionQueryRequest_operator_assign(RayCastRequestA + (ullRayCastRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullRayCastRequestedEnd++;
     i3 = 0;
   }
-  else if (((uint32_t)(*(uint32_t*)(a2 + 0x44) & 7) == 1) && (ullShapeCastRequestedEnd - ullShapeCastRequestedBegin < 0x100)) {
-    bhkCollisionQueryRequest_operator_assign(ShapeCastRequestA + (ullShapeCastRequestedEnd & 0xff) * 0x50, (void*)a2);
+  else if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 1) && (ullShapeCastRequestedEnd - ullShapeCastRequestedBegin < 0x100)) {
+    bhkCollisionQueryRequest_operator_assign(ShapeCastRequestA + (ullShapeCastRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullShapeCastRequestedEnd++;
     i3 = 1;
   }
-  else if (((uint32_t)(*(uint32_t*)(a2 + 0x44) & 7) == 2) && (ullClosestRequestedEnd - ullClosestRequestedBegin < 0x100)) {
-    bhkCollisionQueryRequest_operator_assign(ClosestRequestA + (ullClosestRequestedEnd & 0xff) * 0x50, (void*)a2);
+  else if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 2) && (ullClosestRequestedEnd - ullClosestRequestedBegin < 0x100)) {
+    bhkCollisionQueryRequest_operator_assign(ClosestRequestA + (ullClosestRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullClosestRequestedEnd++;
     i3 = 2;
   }
@@ -179,9 +179,9 @@ extern uint8_t ShapeCastRequestA;
 
 void bhkCollisionQueryRequest_Cancel(void* entry);
 
-bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& handle)
+bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& arRequestHandle)
 {
-    uint64_t value = handle.ullData;
+    uint64_t value = arRequestHandle.ullData;
     uint64_t index = value & 0x1fffffffffffffffULL;
     uint8_t type = (uint8_t)((value >> 0x3d) & 7);
     bool result = false;
@@ -194,7 +194,7 @@ bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& handle)
         result = true;
     }
 
-    uint64_t value3 = handle.ullData;
+    uint64_t value3 = arRequestHandle.ullData;
     uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
     if (type2 == 1 && index >= ullShapeCastRequestedBegin && index <= ullShapeCastRequestedEnd)
     {
@@ -645,16 +645,16 @@ public:
     bhkCollisionQueryRequest(const hkVector4f&, const hkVector4f&, float, unsigned, unsigned char);
 };
 // src: PC_PDB_2019 0x141dbf010
-bhkCollisionQueryRequest::bhkCollisionQueryRequest(const hkVector4f& start, const hkVector4f& end, float radius, unsigned filter, unsigned char resultCount)
-    : From(start), To(end), CustomCollideLayers(0), spShape(0), uiFilter(filter), uiFlags(2), uiResultIdx(~0u)
+bhkCollisionQueryRequest::bhkCollisionQueryRequest(const hkVector4f& arCapsuleVertex1, const hkVector4f& arCapsuleVertex2, float afRadius, unsigned auiFilter, unsigned char aucResultCount)
+    : From(arCapsuleVertex1), To(arCapsuleVertex2), CustomCollideLayers(0), spShape(0), uiFilter(auiFilter), uiFlags(2), uiResultIdx(~0u)
 {
     uiFlags &= ~0xff00u;
-    uiFlags |= (unsigned(resultCount) | 0x100u) << 8;
-    if (_mm_movemask_ps(_mm_cmpneq_ps(start.m_quad, end.m_quad)) & 7) {
-        __m128 radii = _mm_set1_ps(radius);
+    uiFlags |= (unsigned(aucResultCount) | 0x100u) << 8;
+    if (_mm_movemask_ps(_mm_cmpneq_ps(arCapsuleVertex1.m_quad, arCapsuleVertex2.m_quad)) & 7) {
+        __m128 radii = _mm_set1_ps(afRadius);
         To.m_quad = _mm_shuffle_ps(To.m_quad, _mm_unpackhi_ps(To.m_quad, radii), 0xc4);
     } else {
-        To.m_quad = _mm_set_ps(0, 0, 0, radius);
+        To.m_quad = _mm_set_ps(0, 0, 0, afRadius);
     }
 }
 }   // namespace ns_bhkCollisionQueryRequest_ctor_hkVector4f_float_uint_2
@@ -825,9 +825,9 @@ bool bhkCollisionQueryRequest::InitializeCommand(hknpShapeCastQuery& arQuery, hk
 		arQuery.m_ray.setEndPoints(From, To);
 		arQuery.m_filterData = uiFilter;
 		arQuery.m_shape = spShape;
-		hkQuaternionf rotation;
-		rotation.m_vec = Vec;
-		arQueryShapeOrientation.set(rotation);
+		hkQuaternionf rot;
+		rot.m_vec = Vec;
+		arQueryShapeOrientation.set(rot);
 		return true;
 	}
 	return false;
@@ -1236,10 +1236,10 @@ struct ScratchHeap
 
 void* hkLifoAllocator_allocateFromNewSlab(ScratchHeap* heap, int size);
 
-void* hkAllocateStack_hknpClosestPointsQuery(int count)
+void* hkAllocateStack_hknpClosestPointsQuery(int n)
 {
     ScratchHeap* heap = (ScratchHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = (count * 0x38 + 0x7f) & ~0x7f;
+    int bytes = (n * 0x38 + 0x7f) & ~0x7f;
     char* mem = heap->cursor;
     char* newCursor = mem + bytes;
     if (bytes <= heap->limit && newCursor <= heap->end)
@@ -1352,11 +1352,11 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(ScrapHeap* heap, int32_t si
 
 // Allocates a run of 128-byte units from the thread's scrap heap; asks the
 // heap to grow when the run is too large or does not fit.  src: reasoned name
-void* ScrapHeap_Allocate(int32_t aCount)
+void* ScrapHeap_Allocate(int32_t n)
 {
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 
-    int32_t size = (aCount * 128 + 0x7f) & ~0x7f;
+    int32_t size = (n * 128 + 0x7f) & ~0x7f;
 
     char* pOld = heap->m_pBump;
     char* pNew = pOld + size;
@@ -1473,10 +1473,10 @@ struct ThreadScratchArena {
 };
 
 // Allocates a scratch block from the caller's thread-local arena.  src: reasoned name.
-void* hkAllocateStack_hkTransformf(int count)
+void* hkAllocateStack_hkTransformf(int n)
 {
     ThreadScratchArena* arena = (ThreadScratchArena*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = count * 64;
+    int bytes = n * 64;
     bytes += 0x7f;
     bytes &= ~0x7f;
     char* old = arena->cur;
@@ -1872,15 +1872,15 @@ struct hkLifoAllocatorState {
 void hkLifoAllocator_slowBlockFree(hkLifoAllocatorState* allocator, void* p, int numBytes);
 
 // src: reasoned name (frees a stack block of 40-byte elements, rounded to 128 bytes, from the thread's LIFO allocator)
-void hkDeallocateStack40(void* p, int numElements)
+void hkDeallocateStack40(void* ptr, int n)
 {
-    int numBytes = (numElements * 40 + 127) & ~127;
+    int numBytes = (n * 40 + 127) & ~127;
     hkLifoAllocatorState* lifo = static_cast<hkLifoAllocatorState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedBytes = (numBytes + 15) & ~15;
-    if (numBytes <= lifo->m_slabSize && static_cast<char*>(p) + alignedBytes == lifo->m_cur && lifo->m_firstNonLifoEnd != p) {
-        lifo->m_cur = p;
+    if (numBytes <= lifo->m_slabSize && static_cast<char*>(ptr) + alignedBytes == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
+        lifo->m_cur = ptr;
     } else {
-        hkLifoAllocator_slowBlockFree(lifo, p, alignedBytes);
+        hkLifoAllocator_slowBlockFree(lifo, ptr, alignedBytes);
     }
 }
 }   // namespace ns_hkDeallocateStack_hknpBSCustomCollisionFilter
@@ -2893,14 +2893,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2924,14 +2924,14 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->field08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
-        allocator->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -3150,11 +3150,11 @@ struct Object2
 extern unsigned char hknpBSCustomCollisionFilter_vftable[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(Object* apArg1, void* apArg2)
+void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(Object* apArg1, void* alloc)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x28);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
@@ -3283,16 +3283,16 @@ struct Array {
     uint32_t flags;
 };
 
-void PushBack(Array* self, hkMemoryAllocator& alloc, const Query& value)
+void PushBack(Array* self, hkMemoryAllocator& alloc, const Query& t)
 {
     uint32_t cap = self->flags & 0x3fffffff;
     if (self->size == cap) hkArrayUtil_reserveMore(alloc, self, 0x60);
     int32_t idx = (int32_t)self->size;
     Query* dst = (Query*)((uint8_t*)self->data + (int64_t)idx * 0x60);
     if (dst) {
-        dst->a = value.a; dst->b = value.b; dst->c = value.c; dst->d = value.d;
-        dst->e = value.e; dst->f = value.f; dst->g = value.g;
-        dst->tail = value.tail;
+        dst->a = t.a; dst->b = t.b; dst->c = t.c; dst->d = t.d;
+        dst->e = t.e; dst->f = t.f; dst->g = t.g;
+        dst->tail = t.tail;
     }
     ++self->size;
 }
@@ -3347,13 +3347,13 @@ public:
 
 // src: PC_PDB_2019 0x141dc1620
 template <typename T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
     if (m_size == getCapacity())
         hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
     T* p = m_data;
     p += m_size;
-    new (p) T(e);
+    new (p) T(t);
     m_size++;
 }
 
@@ -3381,15 +3381,15 @@ struct EntryArray
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArrayBase_hkRotationf_pushBack(EntryArray* array, void* allocator, const hkRotationf* entry)
+void hkArrayBase_hkRotationf_pushBack(EntryArray* array, void* alloc, const hkRotationf* t)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, 0x30);
+        hkArrayUtil_reserveMore(alloc, array, 0x30);
 
     hkRotationf* slot = array->data + array->size;
-    slot->unk00 = entry->unk00;
-    slot->unk10 = entry->unk10;
-    slot->unk20 = entry->unk20;
+    slot->unk00 = t->unk00;
+    slot->unk10 = t->unk10;
+    slot->unk20 = t->unk20;
 
     ++array->size;
 }
@@ -3865,11 +3865,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -3944,7 +3944,7 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpRayCastQuery* entry)
+void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpRayCastQuery* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
@@ -3952,14 +3952,14 @@ void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* arra
     hknpRayCastQuery* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->m_filter = entry->m_filter;
-        slot->unk08 = entry->unk08;
-        slot->m_filterData_m_userData = entry->m_filterData_m_userData;
-        slot->unk18 = entry->unk18;
-        slot->unk20 = entry->unk20;
-        slot->unk30 = entry->unk30;
-        slot->unk40 = entry->unk40;
-        slot->m_flags = entry->m_flags;
+        slot->m_filter = e->m_filter;
+        slot->unk08 = e->unk08;
+        slot->m_filterData_m_userData = e->m_filterData_m_userData;
+        slot->unk18 = e->unk18;
+        slot->unk20 = e->unk20;
+        slot->unk30 = e->unk30;
+        slot->unk40 = e->unk40;
+        slot->m_flags = e->m_flags;
     }
 
     array->size++;
@@ -3999,7 +3999,7 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpShapeCastQuery* entry)
+void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpShapeCastQuery* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x80);
@@ -4007,18 +4007,18 @@ void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* ar
     hknpShapeCastQuery* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->m_filter = entry->m_filter;
-        slot->unk08 = entry->unk08;
-        slot->m_filterData_m_userData = entry->m_filterData_m_userData;
-        slot->unk18 = entry->unk18;
-        slot->m_shape = entry->m_shape;
-        slot->unk30 = entry->unk30;
-        slot->unk40 = entry->unk40;
-        slot->unk50 = entry->unk50;
-        slot->m_accuracy = entry->m_accuracy;
-        slot->m_startTolerance = entry->m_startTolerance;
-        slot->m_hitTolerance = entry->m_hitTolerance;
-        slot->m_body = entry->m_body;
+        slot->m_filter = e->m_filter;
+        slot->unk08 = e->unk08;
+        slot->m_filterData_m_userData = e->m_filterData_m_userData;
+        slot->unk18 = e->unk18;
+        slot->m_shape = e->m_shape;
+        slot->unk30 = e->unk30;
+        slot->unk40 = e->unk40;
+        slot->unk50 = e->unk50;
+        slot->m_accuracy = e->m_accuracy;
+        slot->m_startTolerance = e->m_startTolerance;
+        slot->m_hitTolerance = e->m_hitTolerance;
+        slot->m_body = e->m_body;
     }
 
     array->size++;

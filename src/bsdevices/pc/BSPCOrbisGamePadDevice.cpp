@@ -588,13 +588,13 @@ public:
     int32_t deviceID;   // 0C
 };
 
-void BSPCOrbisGamepadDevice::SetDeviceLight(const ColorInput* color)
+void BSPCOrbisGamepadDevice::SetDeviceLight(const ColorInput* aiColorA)
 {
-    PadColor padColor = {};
-    padColor.red = static_cast<uint8_t>(color->red);
-    padColor.green = static_cast<uint8_t>(color->green);
-    padColor.blue = static_cast<uint8_t>(color->blue);
-    scePadSetLightBar(deviceID, &padColor);
+    PadColor lightColor = {};
+    lightColor.red = static_cast<uint8_t>(aiColorA->red);
+    lightColor.green = static_cast<uint8_t>(aiColorA->green);
+    lightColor.blue = static_cast<uint8_t>(aiColorA->blue);
+    scePadSetLightBar(deviceID, &lightColor);
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_SetDeviceLight
 
@@ -639,10 +639,10 @@ inline float ClampStick(float value, float low, float high)
 
 // src: RTTI (slot 12 of BSPCOrbisGamepadDevice's vtable); the function's name is not known. Turns the raw stick
 // position (0..255 per axis) into [-1, 1] on both axes; the vertical axis is flipped.
-void BSPCOrbisGamepadDevice_NormalizeThumbstickValue(const BSPCOrbisGamepadDevice* device, int x, int y, float* outX, float* outY)
+void BSPCOrbisGamepadDevice_NormalizeThumbstickValue(const BSPCOrbisGamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
 {
-    *outX = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 0.0f, 255.0f, (float)x), -1.0f, 1.0f);
-    *outY = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 255.0f, 0.0f, (float)y), -1.0f, 1.0f);
+    *arfXOut = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 0.0f, 255.0f, (float)aiXHardware), -1.0f, 1.0f);
+    *arfYOut = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 255.0f, 0.0f, (float)aiYHardware), -1.0f, 1.0f);
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_NormalizeThumbstickValue
 

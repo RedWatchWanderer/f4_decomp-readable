@@ -92,9 +92,9 @@ public:
 // src: PC_PDB_2019 0x141891a10
 int hkHardwareInfo::calcNumHardwareThreads()
 {
-    _SYSTEM_INFO sysInfo;
-    GetSystemInfo(&sysInfo);
-    int numThreads = (int)sysInfo.dwNumberOfProcessors < 12 ? (int)sysInfo.dwNumberOfProcessors : 12;
+    _SYSTEM_INFO lpSystemInfo;
+    GetSystemInfo(&lpSystemInfo);
+    int numThreads = (int)lpSystemInfo.dwNumberOfProcessors < 12 ? (int)lpSystemInfo.dwNumberOfProcessors : 12;
 
     HINSTANCE__* kernel = LoadLibraryA("kernel32.dll");
     if (kernel)
@@ -200,10 +200,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkHardwareInfo_operator_new(unsigned long long value)
+void hkHardwareInfo_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkHardwareInfo_operator_new
 

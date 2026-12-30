@@ -208,7 +208,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
   FreeTreeNode *replacement = block;
   bool removedBlack = block->black();
   FreeTreeNode *child, *parent;
-  FreeTreeNode *nextChild, *nextParent;
+  FreeTreeNode *nextChild, *pparent;
   FreeTreeNode *left = block->left, *right;
   if (!left)
     nextChild = child = block->right;
@@ -221,7 +221,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     nextChild = child = replacement->right;
   }
   if (replacement == block) {
-    nextParent = parent = block->parent();
+    pparent = parent = block->parent();
     if (child)
       child->parent(parent);
     if (parent) {
@@ -235,9 +235,9 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     left->parent(replacement);
     replacement->left = left;
     if (right == replacement)
-      nextParent = parent = replacement;
+      pparent = parent = replacement;
     else {
-      nextParent = parent = replacement->parent();
+      pparent = parent = replacement->parent();
       if (child)
         child->parent(parent);
       parent->left = child;
@@ -264,13 +264,13 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     bool done = false;
     while (!done && child != *rootSlot && (!child || child->black())) {
       if (child == parent->left)
-        done = RebalanceAfterRemove_LeftRight(rootSlot, nextChild, nextParent);
+        done = RebalanceAfterRemove_LeftRight(rootSlot, nextChild, pparent);
       else
-        done = RebalanceAfterRemove_RightLeft(rootSlot, nextChild, nextParent);
+        done = RebalanceAfterRemove_RightLeft(rootSlot, nextChild, pparent);
       if (done)
         child = nextChild;
       else {
-        parent = nextParent;
+        parent = pparent;
         child = nextChild;
       }
     }
@@ -363,26 +363,26 @@ struct Tree_141b1fa70
     Node_141b1fa70* root;
 };
 
-void ReplaceTreeNode(Tree_141b1fa70* tree, Node_141b1fa70* oldNode, Node_141b1fa70* newNode)
+void ReplaceTreeNode(Tree_141b1fa70* arpTreeRoot, Node_141b1fa70* apOldNode, Node_141b1fa70* apNewBlock)
 {
-    newNode->header |= 0x8000000000000000ULL;
-    newNode->SetColor(oldNode->IsRed());
-    Node_141b1fa70* parent = oldNode->Parent();
-    newNode->SetParent(parent);
+    apNewBlock->header |= 0x8000000000000000ULL;
+    apNewBlock->SetColor(apOldNode->IsRed());
+    Node_141b1fa70* parent = apOldNode->Parent();
+    apNewBlock->SetParent(parent);
     if (!parent)
-        tree->root = newNode;
-    else if (parent->left == oldNode)
-        parent->left = newNode;
+        arpTreeRoot->root = apNewBlock;
+    else if (parent->left == apOldNode)
+        parent->left = apNewBlock;
     else
-        parent->right = newNode;
-    newNode->left = oldNode->left;
-    if (newNode->left)
-        newNode->left->SetParent(newNode);
-    newNode->right = oldNode->right;
-    if (newNode->right)
-        newNode->right->SetParent(newNode);
-    newNode->tree = tree;
-    oldNode->header &= 0x7fffffffffffffffULL;
+        parent->right = apNewBlock;
+    apNewBlock->left = apOldNode->left;
+    if (apNewBlock->left)
+        apNewBlock->left->SetParent(apNewBlock);
+    apNewBlock->right = apOldNode->right;
+    if (apNewBlock->right)
+        apNewBlock->right->SetParent(apNewBlock);
+    apNewBlock->tree = arpTreeRoot;
+    apOldNode->header &= 0x7fffffffffffffffULL;
 }
 }   // namespace ns_ReplaceTreeNode
 
@@ -443,12 +443,12 @@ struct TreeNode
 
 // Returns the node that comes just before this one in order: the rightmost node of the left subtree, or else the
 // nearest ancestor reached from its right side.
-TreeNode* Iterate_RightLeft(TreeNode* node)
+TreeNode* Iterate_RightLeft(TreeNode* apNode)
 {
     TreeNode* result = 0;
-    if (node)
+    if (apNode)
     {
-        TreeNode* child = node->left;
+        TreeNode* child = apNode->left;
         if (child)
         {
             TreeNode* next = child->right;
@@ -464,16 +464,16 @@ TreeNode* Iterate_RightLeft(TreeNode* node)
             return child;
         }
 
-        TreeNode* parent = node->GetParent();
+        TreeNode* parent = apNode->GetParent();
         while (parent && result == 0)
         {
-            if (parent->right == node)
+            if (parent->right == apNode)
             {
                 result = parent;
             }
             else
             {
-                node = parent;
+                apNode = parent;
                 parent = parent->GetParent();
             }
         }
@@ -791,28 +791,28 @@ static inline void RotateOuter(TaggedRBNode_141b1ffe0*& root, TaggedRBNode_141b1
 }
 
 // src: reasoned name (intrusive red-black tree insert fixup, left case)
-bool FixupTaggedRBInsertLeft_141b1ffe0(TaggedRBNode_141b1ffe0*& root, TaggedRBNode_141b1ffe0*& x, TaggedRBNode_141b1ffe0*& xParent, TaggedRBNode_141b1ffe0* grandParent) {
-    TaggedRBNode_141b1ffe0* uncle = grandParent->right;
+bool FixupTaggedRBInsertLeft_141b1ffe0(TaggedRBNode_141b1ffe0*& arpTreeRoot, TaggedRBNode_141b1ffe0*& apNode, TaggedRBNode_141b1ffe0*& apParent, TaggedRBNode_141b1ffe0* apGrandparent) {
+    TaggedRBNode_141b1ffe0* uncle = apGrandparent->right;
     if (uncle != 0 && uncle->IsRed()) {
-        xParent->parentAndColor |= 1;
+        apParent->parentAndColor |= 1;
         uncle->parentAndColor |= 1;
-        xParent = grandParent->GetParent();
-        if (xParent == 0) {
+        apParent = apGrandparent->GetParent();
+        if (apParent == 0) {
             return true;
         }
-        x = grandParent;
-        grandParent->parentAndColor &= ~static_cast<uintptr_t>(1);
-        return (xParent->parentAndColor & 1) ? true : false;
+        apNode = apGrandparent;
+        apGrandparent->parentAndColor &= ~static_cast<uintptr_t>(1);
+        return (apParent->parentAndColor & 1) ? true : false;
     } else {
-        if (x == xParent->right) {
-            RotateInner(root, xParent);
-            TaggedRBNode_141b1ffe0* tmp = xParent;
-            xParent = x;
-            x = tmp;
+        if (apNode == apParent->right) {
+            RotateInner(arpTreeRoot, apParent);
+            TaggedRBNode_141b1ffe0* tmp = apParent;
+            apParent = apNode;
+            apNode = tmp;
         }
-        xParent->parentAndColor |= 1;
-        grandParent->SetBlackMasked(false);
-        RotateOuter(root, grandParent);
+        apParent->parentAndColor |= 1;
+        apGrandparent->SetBlackMasked(false);
+        RotateOuter(arpTreeRoot, apGrandparent);
         return true;
     }
 }
@@ -891,28 +891,28 @@ static inline void RotateOuter(TaggedRBNode*& root, TaggedRBNode* node) {
 }
 
 // src: reasoned name (intrusive red-black tree insert fixup, right case)
-bool FixupTaggedRBInsertRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode*& xParent, TaggedRBNode* grandParent) {
-    TaggedRBNode* uncle = grandParent->left;
+bool FixupTaggedRBInsertRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode, TaggedRBNode*& apParent, TaggedRBNode* apGrandparent) {
+    TaggedRBNode* uncle = apGrandparent->left;
     if (uncle != 0 && uncle->IsRed()) {
-        xParent->parentAndColor |= 1;
+        apParent->parentAndColor |= 1;
         uncle->parentAndColor |= 1;
-        xParent = grandParent->GetParent();
-        if (xParent == 0) {
+        apParent = apGrandparent->GetParent();
+        if (apParent == 0) {
             return true;
         }
-        x = grandParent;
-        grandParent->parentAndColor &= ~static_cast<uintptr_t>(1);
-        return (xParent->parentAndColor & 1) ? true : false;
+        apNode = apGrandparent;
+        apGrandparent->parentAndColor &= ~static_cast<uintptr_t>(1);
+        return (apParent->parentAndColor & 1) ? true : false;
     } else {
-        if (x == xParent->left) {
-            RotateInner(root, xParent);
-            TaggedRBNode* tmp = xParent;
-            xParent = x;
-            x = tmp;
+        if (apNode == apParent->left) {
+            RotateInner(arpTreeRoot, apParent);
+            TaggedRBNode* tmp = apParent;
+            apParent = apNode;
+            apNode = tmp;
         }
-        xParent->parentAndColor |= 1;
-        grandParent->SetBlackMasked(false);
-        RotateOuter(root, grandParent);
+        apParent->parentAndColor |= 1;
+        apGrandparent->SetBlackMasked(false);
+        RotateOuter(arpTreeRoot, apGrandparent);
         return true;
     }
 }

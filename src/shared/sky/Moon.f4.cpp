@@ -281,10 +281,10 @@ public:
 void Moon::RecreateGeometry() {
     MemoryContext context;
     NiGeometryData::TPtrAllocation<NiPoint3> vertexAllocMoon = NiGeometryData::AllocateVertices(4, 4, true);
-    NiGeometryData::TPtrAllocation<NiColorA> colorAllocShadow = NiGeometryData::AllocateColors(4, 4, true);
+    NiGeometryData::TPtrAllocation<NiColorA> colorAllocMoon = NiGeometryData::AllocateColors(4, 4, true);
     NiGeometryData::TPtrAllocation<NiPoint2> textureAllocMoon = NiGeometryData::AllocateTextures(4, 4, true);
     NiGeometryData::TPtrAllocation<NiPoint3> vertexAllocShadow = NiGeometryData::AllocateVertices(4, 4, true);
-    NiGeometryData::TPtrAllocation<NiColorA> colorAllocMoon = NiGeometryData::AllocateColors(4, 4, true);
+    NiGeometryData::TPtrAllocation<NiColorA> colorAllocShadow = NiGeometryData::AllocateColors(4, 4, true);
     NiGeometryData::TPtrAllocation<NiPoint2> textureAllocShadow = NiGeometryData::AllocateTextures(4, 4, true);
     NiPoint3 *vMoon = vertexAllocMoon.Ptr;
     float s = static_cast<float>(iSize);
@@ -307,8 +307,8 @@ void Moon::RecreateGeometry() {
     tShadow.Ptr[1] = NiPoint2(0.0f, 1.0f);
     tShadow.Ptr[2] = NiPoint2(1.0f, 0.0f);
     tShadow.Ptr[3] = NiPoint2(1.0f, 1.0f);
-    NiColorA *colors = colorAllocShadow.Ptr;
-    NiColorA *shadowColors = colorAllocMoon.Ptr;
+    NiColorA *colors = colorAllocMoon.Ptr;
+    NiColorA *shadowColors = colorAllocShadow.Ptr;
     for (int i = 0; i < 4; ++i)
         colors[i] = NiColorA(1.0f, 0.0f, 0.0f, 1.0f);
 
@@ -329,7 +329,7 @@ void Moon::RecreateGeometry() {
     shadowIdx[4] = 1;
     shadowIdx[5] = 3;
     spMoonMesh = BSGraphics::Utility::CreateTriShape(2, moonIdx, 4, vertexAllocMoon.Ptr, textureAllocMoon.Ptr, 0, 0,
-                                                     0, 0, colorAllocShadow.Ptr, 0, 0, 0, 0, 0, false);
+                                                     0, 0, colorAllocMoon.Ptr, 0, 0, 0, 0, 0, false);
     spMoonMesh->flags |= 2;
     void *mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSSkyShaderProperty *prop = mem ? BSSkyShaderProperty_ctor(mem) : 0;
@@ -340,7 +340,7 @@ void Moon::RecreateGeometry() {
 
     spShadowMesh =
         BSGraphics::Utility::CreateTriShape(2, shadowIdx, 4, vertexAllocShadow.Ptr, textureAllocShadow.Ptr, 0, 0, 0,
-                                            0, colorAllocMoon.Ptr, 0, 0, 0, 0, 0, false);
+                                            0, colorAllocShadow.Ptr, 0, 0, 0, 0, 0, false);
     spShadowMesh->flags |= 2;
     mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
     prop = mem ? BSSkyShaderProperty_ctor(mem) : 0;

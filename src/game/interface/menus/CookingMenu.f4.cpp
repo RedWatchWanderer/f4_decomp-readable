@@ -1569,38 +1569,38 @@ static inline bool ConditionsPass(BGSConstructibleObject* instance)
 }
 
 // Builds one perk's display object and appends it to the menu's list.
-int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceData* entry)
+int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceData* arObj)
 {
-    Value perk;
-    Scaleform_GFx_Movie_CreateObject(context->menu->pUIMovie, &perk, 0, 0, 0);
+    Value tmpObj;
+    Scaleform_GFx_Movie_CreateObject(context->menu->pUIMovie, &tmpObj, 0, 0, 0);
 
-    Value text;
+    Value str;
     void* view = context->menu->pUIMovie;
-    UIUtils_CreateManagedString(view, &text, TESFullName_GetFullName_TESForm(entry->form));
-    perk.SetMember("text", text);
-    perk.SetMember("noScroll", Value(true));
+    UIUtils_CreateManagedString(view, &str, TESFullName_GetFullName_TESForm(arObj->form));
+    tmpObj.SetMember("text", str);
+    tmpObj.SetMember("noScroll", Value(true));
 
-    TESDescription* source = dynamic_cast<TESDescription*>(entry->form);
-    StringBuffer description;
+    TESDescription* source = dynamic_cast<TESDescription*>(arObj->form);
+    StringBuffer cdescription;
     if (source)
-        source->Get((BSString*)&description, 0);
-    perk.SetMember("description", Value(description.c_str()));
+        source->Get((BSString*)&cdescription, 0);
+    tmpObj.SetMember("description", Value(cdescription.c_str()));
 
-    const bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(entry->requirement, context->menu->requirementContext, 0, 0)
-        && ConditionsPass(entry->instance);
-    perk.SetMember("hasRequired", Value(hasRequired));
+    const bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(arObj->requirement, context->menu->requirementContext, 0, 0)
+        && ConditionsPass(arObj->instance);
+    tmpObj.SetMember("hasRequired", Value(hasRequired));
 
-    Value tagged;
-    tagged.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, entry->instance));
-    perk.SetMember("modTaggedForSearch", tagged);
+    Value tmpVal;
+    tmpVal.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arObj->instance));
+    tmpObj.SetMember("modTaggedForSearch", tmpVal);
 
-    Value perkData;
-    Scaleform_GFx_Movie_CreateArray(context->menu->pUIMovie, &perkData);
-    ExamineMenu_FillPerkArrayForRecipe(context->menu, entry, &perkData);
-    perk.SetMember("perkData", perkData);
+    Value tmpArray;
+    Scaleform_GFx_Movie_CreateArray(context->menu->pUIMovie, &tmpArray);
+    ExamineMenu_FillPerkArrayForRecipe(context->menu, arObj, &tmpArray);
+    tmpObj.SetMember("perkData", tmpArray);
 
-    context->list->PushBack(perk);
-    if (entry->form == *context->selected)
+    context->list->PushBack(tmpObj);
+    if (arObj->form == *context->selected)
         context->menu->uiModChoiceIndex = *context->index;
     ++*context->index;
     return 1;
@@ -1711,9 +1711,9 @@ struct AddKeywordLambda
     Scaleform::GFx::Value* pArray;     // 08
 };
 
-BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arEntry) const
+BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arTuple) const
 {
-    BGSKeyword* pKeyword = arEntry.pKeyword;
+    BGSKeyword* pKeyword = arTuple.pKeyword;
     Scaleform::GFx::Value tmpObj;
     pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&tmpObj);
     tmpObj.SetMember(str_text, Scaleform::GFx::Value(pKeyword->GetDisplayName()));

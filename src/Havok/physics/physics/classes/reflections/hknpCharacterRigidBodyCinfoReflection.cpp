@@ -35,9 +35,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpCharacterRigidBodyCinfo(Object* apArg1)
+void cleanupLoadedObjecthknpCharacterRigidBodyCinfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpCharacterRigidBodyCinfo
 

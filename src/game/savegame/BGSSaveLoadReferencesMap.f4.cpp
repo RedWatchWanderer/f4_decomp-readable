@@ -659,11 +659,11 @@ public:
     void Remove(uint32_t a_key, uint32_t a_refId, const NiPoint3& a_coord);
 };
 
-void Target::Remove(uint32_t a_key, uint32_t a_refId, const NiPoint3& a_coord) {
+void Target::Remove(uint32_t aiWorldSpaceID, uint32_t aiReferenceID, const NiPoint3& arReferenceLocation) {
     LockGuard guard(&m_lock);
     BGSCellNumericIDArrayMap* map;
-    if (m_table.Find(a_key, map)) {
-        map->RemoveReference(TESWorldSpace::GetKeyForWorldCoord(a_coord), a_refId);
+    if (m_table.Find(aiWorldSpaceID, map)) {
+        map->RemoveReference(TESWorldSpace::GetKeyForWorldCoord(arReferenceLocation), aiReferenceID);
     }
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_RemoveReference_NiPoint3

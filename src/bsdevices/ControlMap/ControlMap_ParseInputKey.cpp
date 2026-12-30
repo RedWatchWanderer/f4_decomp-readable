@@ -42,26 +42,26 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b28f50
-void ControlMap::ParseInputKey(const char *apKeys, KeyArray &arKeys, INPUT_DEVICE aeDevice) const {
-  std::string keys(apKeys);
-  std::string token;
-  while (!keys.empty()) {
-    size_t pos = keys.find(',');
+void ControlMap::ParseInputKey(const char *apKeys, KeyArray &arInputKeyArray, INPUT_DEVICE aeDevice) const {
+  std::string parseString(apKeys);
+  std::string inputKeyEntry;
+  while (!parseString.empty()) {
+    size_t pos = parseString.find(',');
     int value = 0xff;
-    token = keys.substr(0, pos);
+    inputKeyEntry = parseString.substr(0, pos);
     if (pos != std::string::npos)
-      keys = keys.substr(pos + 1);
+      parseString = parseString.substr(pos + 1);
     else
-      keys.clear();
-    sscanf_s(token.c_str(), str_x_2, &value);
+      parseString.clear();
+    sscanf_s(inputKeyEntry.c_str(), str_x_2, &value);
     KeyFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.allocator = &arKeys.allocator;
-    unsigned index = arKeys.base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-                                                   arKeys.allocator.capacity, 4);
+    functor.allocator = &arInputKeyArray.allocator;
+    unsigned index = arInputKeyArray.base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
+                                                   arInputKeyArray.allocator.capacity, 4);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-      int *slot = static_cast<int *>(arKeys.allocator.data) + index;
+      int *slot = static_cast<int *>(arInputKeyArray.allocator.data) + index;
       if (slot)
         *slot = value;
     }

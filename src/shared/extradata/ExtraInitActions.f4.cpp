@@ -324,10 +324,10 @@ struct TESObjectREFR {
 };
 
 // Looks up the entry under the table's read lock.
-TableEntry* TESObjectREFR::TESObjectREFR_GetExtraData(bool create) {
+TableEntry* TESObjectREFR::TESObjectREFR_GetExtraData(bool aType) {
     ExtraDataList* locked = spExtraList;
     BSAutoReadLock guard(reinterpret_cast<BSReadWriteLock*>(locked->lock));
-    return BaseExtraList_GetExtraData(locked->table, create);
+    return BaseExtraList_GetExtraData(locked->table, aType);
 }
 }   // namespace ns_TESObjectREFR_GetExtraData
 

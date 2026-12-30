@@ -32,17 +32,17 @@ struct Data
     void BSNavmeshTriangle_Write(Stream* stream);
 };
 
-void Data::BSNavmeshTriangle_Write(Stream* stream)
+void Data::BSNavmeshTriangle_Write(Stream* aStream)
 {
     const uint16_t* p = first;
     size_t n = 3;
-    do { stream->WriteUInt16(*p); ++p; --n; } while (n != 0);
+    do { aStream->WriteUInt16(*p); ++p; --n; } while (n != 0);
     p = second;
     n = 3;
-    do { stream->WriteUInt16(*p); ++p; --n; } while (n != 0);
-    stream->WriteFloat(scale);
-    stream->WriteUInt8(flag);
-    stream->WriteUInt32(id);
+    do { aStream->WriteUInt16(*p); ++p; --n; } while (n != 0);
+    aStream->WriteFloat(scale);
+    aStream->WriteUInt8(flag);
+    aStream->WriteUInt32(id);
 }
 
 // @f4 0x14250fcd0
@@ -81,18 +81,18 @@ struct LoadedEntry {
 
 // Reads the entry; data older than version 0x3a has no value or options, so the value gets the default and the
 // options are derived from the flags.
-void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& stream)
+void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& aStream)
 {
     for (int i = 0; i < 3; ++i)
-        stream.ReadUInt16(&entry->first[i]);
+        aStream.ReadUInt16(&entry->first[i]);
     for (int i = 0; i < 3; ++i)
-        stream.ReadUInt16(&entry->second[i]);
-    if (stream.GetVersion() >= 0x3a) {
-        stream.ReadFloat(&entry->value);
-        stream.ReadUInt8(&entry->options);
+        aStream.ReadUInt16(&entry->second[i]);
+    if (aStream.GetVersion() >= 0x3a) {
+        aStream.ReadFloat(&entry->value);
+        aStream.ReadUInt8(&entry->options);
     }
-    stream.ReadUInt32(&entry->flags);
-    if (stream.GetVersion() < 0x3a) {
+    aStream.ReadUInt32(&entry->flags);
+    if (aStream.GetVersion() < 0x3a) {
         entry->value = BSNavmeshTriangle_fMinHeightS;
         entry->options = 0;
         if (entry->flags & 0x10)

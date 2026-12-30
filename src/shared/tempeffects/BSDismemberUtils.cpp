@@ -51,10 +51,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSDismemberUtils_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BSDismemberUtils_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -67,10 +67,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSDismemberUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BSDismemberUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -371,11 +371,11 @@ void BSDismember_CalculateBoneOriginOffset_BSGeometry(TESObjectREFR* reference, 
 VisitResult BSVisit_TraverseScenegraphGeometries_lambda_96ea360c(NiAVObject* object, ReferenceGeometryVisitor& visitor);
 
 // src: reasoned name from the reference's scene geometry traversal.
-void VisitReferenceGeometry(TESObjectREFR* reference)
+void VisitReferenceGeometry(TESObjectREFR* apActor)
 {
-    NiAVObject* root = reference->Get3D(false);
+    NiAVObject* root = apActor->Get3D(false);
     VisitResult result = kContinue;
-    ReferenceGeometryVisitor visitor = {reference};
+    ReferenceGeometryVisitor visitor = {apActor};
 
     if (!root)
         return;
@@ -659,10 +659,10 @@ struct Capture
 void BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8(void* target, ChunkQueue** queue) throw();
 void BSTObjectArena_ForEach_lambda_c15769e4(ChunkQueue* queue, const Capture& capture) throw();
 
-void BSDismember_CalculateValidDismembermentLocations_bool(Actor* context, bool flag)
+void BSDismember_CalculateValidDismembermentLocations_bool(Actor* apActor, bool abRecalculate)
 {
-    uint64_t storage[8];
-    ChunkQueue* queue = (ChunkQueue*)storage;
+    uint64_t shapeA[8];
+    ChunkQueue* queue = (ChunkQueue*)shapeA;
     BSTObjectArenaScrapAllocBase_ctor(queue->head);
     queue->first = 0;
     queue->cursor = &queue->first;
@@ -671,8 +671,8 @@ void BSDismember_CalculateValidDismembermentLocations_bool(Actor* context, bool 
     queue->tail = 0;
     queue->count = 0;
     ChunkQueue* pointer = queue;
-    BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8(context->GetTarget(), &pointer);
-    BSTObjectArena_ForEach_lambda_c15769e4(queue, Capture(&flag, &context));
+    BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8(apActor->GetTarget(), &pointer);
+    BSTObjectArena_ForEach_lambda_c15769e4(queue, Capture(&abRecalculate, &apActor));
     queue->ChunkQueue::~ChunkQueue();
 }
 }   // namespace ns_BSDismember_CalculateValidDismembermentLocations_bool
@@ -705,31 +705,31 @@ extern "C" void BSDismember_CalculateValidDismembermentLocations_BSGeometry(void
 extern "C" void BSTObjectArena_dtor_BSSubIndexTriShape(Collection* collection);
 
 // src: PC_PDB_2019 0x1402996e0
-void BSDismember_CalculateValidDismembermentLocations_NiAVObject(Actor* context, NiAVObject* source)
+void BSDismember_CalculateValidDismembermentLocations_NiAVObject(Actor* apActor, NiAVObject* apScene)
 {
-    Collection collection;
-    BSTObjectArenaScrapAllocBase_ctor(&collection);
-    collection.head = nullptr;
-    collection.headRef = &collection.head;
-    collection.unk18 = nullptr;
-    collection.unk20 = nullptr;
-    collection.unk28 = nullptr;
-    collection.current = nullptr;
-    collection.count = 0;
+    Collection shapeA;
+    BSTObjectArenaScrapAllocBase_ctor(&shapeA);
+    shapeA.head = nullptr;
+    shapeA.headRef = &shapeA.head;
+    shapeA.unk18 = nullptr;
+    shapeA.unk20 = nullptr;
+    shapeA.unk28 = nullptr;
+    shapeA.current = nullptr;
+    shapeA.count = 0;
 
-    Collection* result = &collection;
-    BSVisit_TraverseScenegraphGeometries_lambda_40041bb6(source, &result);
+    Collection* result = &shapeA;
+    BSVisit_TraverseScenegraphGeometries_lambda_40041bb6(apScene, &result);
 
-    ItemBlock* block = collection.head;
-    uint32_t remaining = collection.count;
-    void** it = collection.current;
+    ItemBlock* block = shapeA.head;
+    uint32_t remaining = shapeA.count;
+    void** it = shapeA.current;
     void** end = (void**)((char*)block + 0x100);
 
     while (remaining != 0)
     {
         void* item = *it;
         --remaining;
-        BSDismember_CalculateValidDismembermentLocations_BSGeometry(context, item);
+        BSDismember_CalculateValidDismembermentLocations_BSGeometry(apActor, item);
         ++it;
         if (it >= end)
         {
@@ -742,7 +742,7 @@ void BSDismember_CalculateValidDismembermentLocations_NiAVObject(Actor* context,
         }
     }
 
-    BSTObjectArena_dtor_BSSubIndexTriShape(&collection);
+    BSTObjectArena_dtor_BSSubIndexTriShape(&shapeA);
 }
 }   // namespace ns_BSDismember_CalculateValidDismembermentLocations_NiAVObject
 
@@ -864,18 +864,18 @@ struct Type6_10
 unsigned __int64 Actor_GetBodyPartData(unsigned __int64);
 void BGSBodyPartData_ForEachPart_lambda_fd9da5dd(unsigned __int64, void*);
 
-Type3_0* BSDismember_CalculateValidDismembermentLocations_BSGeometry(unsigned __int64 auiArg0, BSGeometry* apArg1)
+Type3_0* BSDismember_CalculateValidDismembermentLocations_BSGeometry(unsigned __int64 apActor, BSGeometry* apGeometry)
 {
-	Localm38 kLocalm38;
-	Local18 kLocal18;
-	Result0* r0 = apArg1->GetSegmentData();
-	kLocalm38.p0 = &kLocal18;
-	kLocal18.p0 = (Type3_0*)r0;
-	kLocalm38.p8 = &auiArg0;
-	kLocalm38.p10 = &apArg1;
-	kLocalm38.p18 = &auiArg0;
-	kLocalm38.p20 = &kLocal18;
-	kLocalm38.p28 = &kLocalm38;
+	Localm38 processBone;
+	Local18 psegdata;
+	Result0* r0 = apGeometry->GetSegmentData();
+	processBone.p0 = &psegdata;
+	psegdata.p0 = (Type3_0*)r0;
+	processBone.p8 = &apActor;
+	processBone.p10 = &apGeometry;
+	processBone.p18 = &apActor;
+	processBone.p20 = &psegdata;
+	processBone.p28 = &processBone;
 	Type3_0* v4;
 	v4 = (Type3_0*)r0;
 	if (r0)
@@ -885,9 +885,9 @@ Type3_0* BSDismember_CalculateValidDismembermentLocations_BSGeometry(unsigned __
 	v3 = (Type3_0*)p102;
 	if (!p102 || !p102->u60)
 	{
-	unsigned __int64 bodyPartData = Actor_GetBodyPartData(auiArg0);
-	BGSBodyPartData_ForEachPart_lambda_fd9da5dd(bodyPartData, &kLocalm38.p18);
-	Type3_0* v1 = kLocal18.p0;
+	unsigned __int64 bodyPartData = Actor_GetBodyPartData(apActor);
+	BGSBodyPartData_ForEachPart_lambda_fd9da5dd(bodyPartData, &processBone.p18);
+	Type3_0* v1 = psegdata.p0;
 	Type6_10* p103 = v1->p10;
 	if (p103)
 	{
@@ -1031,25 +1031,25 @@ extern "C" void BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(char*
 extern "C" void* BSFixedString_ctor_char(String* self, const char* text);
 extern "C" void BSFixedString_dtor(String* self);
 
-int BSDismember_FindSkinnedBoneIndex(Instance* object, const char* name)
+int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDismemberBoneName)
 {
     String value;
-    void* result = BSFlattenedBoneTree_Find(object->pRootParent, 1);
-    Context context;
-    context.result = &result;
-    context.object = &object;
-    int status = BSDismemberUtils_lambda_8f881acc_operator_call(&context, name);
+    void* pbonetree = BSFlattenedBoneTree_Find(apSkinInstance->pRootParent, 1);
+    Context findboneid;
+    findboneid.result = &pbonetree;
+    findboneid.object = &apSkinInstance;
+    int status = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
     if (status != -1)
         return status;
 
-    Scratch scratch;
-    scratch.info.name = 0;
-    scratch.info.unk08 = 0;
-    const char* source = BSFixedString_QString(name);
-    BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(scratch.buffer, "%s_skin", source);
-    const char* chosen = scratch.info.name != 0 ? scratch.info.name : &str_empty;
+    Scratch strSkinBone;
+    strSkinBone.info.name = 0;
+    strSkinBone.info.unk08 = 0;
+    const char* source = BSFixedString_QString(arDismemberBoneName);
+    BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(strSkinBone.buffer, "%s_skin", source);
+    const char* chosen = strSkinBone.info.name != 0 ? strSkinBone.info.name : &str_empty;
     void* built = BSFixedString_ctor_char(&value, chosen);
-    int outcome = BSDismemberUtils_lambda_8f881acc_operator_call(&context, built);
+    int outcome = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, built);
     BSFixedString_dtor(&value);
     return outcome;
 }
@@ -1083,10 +1083,10 @@ namespace BSDismember {
 }
 
 // src: PDB 1.10.155 (function name, parameter names)
-void BSDismember::ExtractVertexData(void* vertices, uint16_t index, uint64_t vertexDesc, Object* vD)
+void BSDismember::ExtractVertexData(void* apVertices, uint16_t auiIndex, uint64_t auiVertexDesc, Object* arVD)
 {
-    vD->unknown090 = index;
-    BSGraphics_Utility_UnpackVertexData(vertices, index, vertexDesc, vD->unknown020, vD->unknown060, vD->unknown070, vD->unknown030, vD->unknown040, vD->unknown050, vD, vD->unknown010, vD->unknown080, vD->unknown081, vD->unknown082, vD->unknown083);
+    arVD->unknown090 = auiIndex;
+    BSGraphics_Utility_UnpackVertexData(apVertices, auiIndex, auiVertexDesc, arVD->unknown020, arVD->unknown060, arVD->unknown070, arVD->unknown030, arVD->unknown040, arVD->unknown050, arVD, arVD->unknown010, arVD->unknown080, arVD->unknown081, arVD->unknown082, arVD->unknown083);
 }
 }   // namespace ns_BSDismember_ExtractVertexData
 
@@ -1149,106 +1149,106 @@ struct MeatCapData
     unsigned short vertexCount;         // 0x347002
 };
 
-void BSDismember_StoreTriData(VertexData* first, VertexData* second, VertexData* third,
-                   MeatCapData* batch, unsigned char tag)
+void BSDismember_StoreTriData(VertexData* arV0, VertexData* arV1, VertexData* arV2,
+                   MeatCapData* apMeatCap, unsigned char acFlags)
 {
     unsigned short foundThird = 0xFFFF;
     unsigned short foundSecond = 0xFFFF;
     unsigned short foundFirst = 0xFFFF;
-    for (unsigned short i = 0; i < batch->vertexCount; ++i)
+    for (unsigned short i = 0; i < apMeatCap->vertexCount; ++i)
     {
-        if (first->key != 0xFFFF && batch->keys[i] == first->key)
+        if (arV0->key != 0xFFFF && apMeatCap->keys[i] == arV0->key)
             foundFirst = i;
-        else if (first->slot != 0xFFFF)
-            foundFirst = first->slot;
+        else if (arV0->slot != 0xFFFF)
+            foundFirst = arV0->slot;
 
-        if (second->key != 0xFFFF && batch->keys[i] == second->key)
+        if (arV1->key != 0xFFFF && apMeatCap->keys[i] == arV1->key)
             foundSecond = i;
-        else if (second->slot != 0xFFFF)
-            foundSecond = second->slot;
+        else if (arV1->slot != 0xFFFF)
+            foundSecond = arV1->slot;
 
-        if (third->key != 0xFFFF && batch->keys[i] == third->key)
+        if (arV2->key != 0xFFFF && apMeatCap->keys[i] == arV2->key)
             foundThird = i;
-        else if (third->slot != 0xFFFF)
-            foundThird = third->slot;
+        else if (arV2->slot != 0xFFFF)
+            foundThird = arV2->slot;
     }
 
     if (foundFirst != 0xFFFF)
     {
-        batch->indices[batch->indexCount] = foundFirst;
+        apMeatCap->indices[apMeatCap->indexCount] = foundFirst;
     }
-    else if (batch->vertexCount < 0x800)
+    else if (apMeatCap->vertexCount < 0x800)
     {
-        batch->points[0][batch->vertexCount] = first->point0;
-        batch->points[1][batch->vertexCount] = first->point1;
-        batch->points[2][batch->vertexCount] = first->point2;
-        batch->points[3][batch->vertexCount] = first->point3;
-        batch->vectors[0][batch->vertexCount] = first->vectorA;
-        batch->values[batch->vertexCount] = first->value60;
-        batch->vectors[1][batch->vertexCount] = first->vectorB;
-        batch->colors[batch->vertexCount][0] = first->color[0];
-        batch->colors[batch->vertexCount][1] = first->color[1];
-        batch->colors[batch->vertexCount][2] = first->color[2];
-        batch->colors[batch->vertexCount][3] = first->color[3];
-        batch->extras[batch->vertexCount] = first->valueB0;
-        batch->keys[batch->vertexCount] = first->key;
-        first->slot = batch->vertexCount;
-        batch->indices[batch->indexCount] = first->slot;
-        ++batch->vertexCount;
+        apMeatCap->points[0][apMeatCap->vertexCount] = arV0->point0;
+        apMeatCap->points[1][apMeatCap->vertexCount] = arV0->point1;
+        apMeatCap->points[2][apMeatCap->vertexCount] = arV0->point2;
+        apMeatCap->points[3][apMeatCap->vertexCount] = arV0->point3;
+        apMeatCap->vectors[0][apMeatCap->vertexCount] = arV0->vectorA;
+        apMeatCap->values[apMeatCap->vertexCount] = arV0->value60;
+        apMeatCap->vectors[1][apMeatCap->vertexCount] = arV0->vectorB;
+        apMeatCap->colors[apMeatCap->vertexCount][0] = arV0->color[0];
+        apMeatCap->colors[apMeatCap->vertexCount][1] = arV0->color[1];
+        apMeatCap->colors[apMeatCap->vertexCount][2] = arV0->color[2];
+        apMeatCap->colors[apMeatCap->vertexCount][3] = arV0->color[3];
+        apMeatCap->extras[apMeatCap->vertexCount] = arV0->valueB0;
+        apMeatCap->keys[apMeatCap->vertexCount] = arV0->key;
+        arV0->slot = apMeatCap->vertexCount;
+        apMeatCap->indices[apMeatCap->indexCount] = arV0->slot;
+        ++apMeatCap->vertexCount;
     }
-    ++batch->indexCount;
+    ++apMeatCap->indexCount;
 
     if (foundSecond != 0xFFFF)
     {
-        batch->indices[batch->indexCount] = foundSecond;
+        apMeatCap->indices[apMeatCap->indexCount] = foundSecond;
     }
-    else if (batch->vertexCount < 0x800)
+    else if (apMeatCap->vertexCount < 0x800)
     {
-        batch->points[0][batch->vertexCount] = second->point0;
-        batch->points[1][batch->vertexCount] = second->point1;
-        batch->points[2][batch->vertexCount] = second->point2;
-        batch->points[3][batch->vertexCount] = second->point3;
-        batch->vectors[0][batch->vertexCount] = second->vectorA;
-        batch->values[batch->vertexCount] = second->value60;
-        batch->vectors[1][batch->vertexCount] = second->vectorB;
-        batch->colors[batch->vertexCount][0] = second->color[0];
-        batch->colors[batch->vertexCount][1] = second->color[1];
-        batch->colors[batch->vertexCount][2] = second->color[2];
-        batch->colors[batch->vertexCount][3] = second->color[3];
-        batch->extras[batch->vertexCount] = second->valueB0;
-        batch->keys[batch->vertexCount] = second->key;
-        second->slot = batch->vertexCount;
-        batch->indices[batch->indexCount] = second->slot;
-        ++batch->vertexCount;
+        apMeatCap->points[0][apMeatCap->vertexCount] = arV1->point0;
+        apMeatCap->points[1][apMeatCap->vertexCount] = arV1->point1;
+        apMeatCap->points[2][apMeatCap->vertexCount] = arV1->point2;
+        apMeatCap->points[3][apMeatCap->vertexCount] = arV1->point3;
+        apMeatCap->vectors[0][apMeatCap->vertexCount] = arV1->vectorA;
+        apMeatCap->values[apMeatCap->vertexCount] = arV1->value60;
+        apMeatCap->vectors[1][apMeatCap->vertexCount] = arV1->vectorB;
+        apMeatCap->colors[apMeatCap->vertexCount][0] = arV1->color[0];
+        apMeatCap->colors[apMeatCap->vertexCount][1] = arV1->color[1];
+        apMeatCap->colors[apMeatCap->vertexCount][2] = arV1->color[2];
+        apMeatCap->colors[apMeatCap->vertexCount][3] = arV1->color[3];
+        apMeatCap->extras[apMeatCap->vertexCount] = arV1->valueB0;
+        apMeatCap->keys[apMeatCap->vertexCount] = arV1->key;
+        arV1->slot = apMeatCap->vertexCount;
+        apMeatCap->indices[apMeatCap->indexCount] = arV1->slot;
+        ++apMeatCap->vertexCount;
     }
-    ++batch->indexCount;
+    ++apMeatCap->indexCount;
 
     if (foundThird != 0xFFFF)
     {
-        batch->indices[batch->indexCount] = foundThird;
+        apMeatCap->indices[apMeatCap->indexCount] = foundThird;
     }
-    else if (batch->vertexCount < 0x800)
+    else if (apMeatCap->vertexCount < 0x800)
     {
-        batch->points[0][batch->vertexCount] = third->point0;
-        batch->points[1][batch->vertexCount] = third->point1;
-        batch->points[2][batch->vertexCount] = third->point2;
-        batch->points[3][batch->vertexCount] = third->point3;
-        batch->vectors[0][batch->vertexCount] = third->vectorA;
-        batch->values[batch->vertexCount] = third->value60;
-        batch->vectors[1][batch->vertexCount] = third->vectorB;
-        batch->colors[batch->vertexCount][0] = third->color[0];
-        batch->colors[batch->vertexCount][1] = third->color[1];
-        batch->colors[batch->vertexCount][2] = third->color[2];
-        batch->colors[batch->vertexCount][3] = third->color[3];
-        batch->extras[batch->vertexCount] = third->valueB0;
-        batch->keys[batch->vertexCount] = third->key;
-        third->slot = batch->vertexCount;
-        batch->indices[batch->indexCount] = third->slot;
-        ++batch->vertexCount;
+        apMeatCap->points[0][apMeatCap->vertexCount] = arV2->point0;
+        apMeatCap->points[1][apMeatCap->vertexCount] = arV2->point1;
+        apMeatCap->points[2][apMeatCap->vertexCount] = arV2->point2;
+        apMeatCap->points[3][apMeatCap->vertexCount] = arV2->point3;
+        apMeatCap->vectors[0][apMeatCap->vertexCount] = arV2->vectorA;
+        apMeatCap->values[apMeatCap->vertexCount] = arV2->value60;
+        apMeatCap->vectors[1][apMeatCap->vertexCount] = arV2->vectorB;
+        apMeatCap->colors[apMeatCap->vertexCount][0] = arV2->color[0];
+        apMeatCap->colors[apMeatCap->vertexCount][1] = arV2->color[1];
+        apMeatCap->colors[apMeatCap->vertexCount][2] = arV2->color[2];
+        apMeatCap->colors[apMeatCap->vertexCount][3] = arV2->color[3];
+        apMeatCap->extras[apMeatCap->vertexCount] = arV2->valueB0;
+        apMeatCap->keys[apMeatCap->vertexCount] = arV2->key;
+        arV2->slot = apMeatCap->vertexCount;
+        apMeatCap->indices[apMeatCap->indexCount] = arV2->slot;
+        ++apMeatCap->vertexCount;
     }
-    ++batch->indexCount;
+    ++apMeatCap->indexCount;
 
-    batch->triangleTags[batch->indexCount / 3 - 1] = tag;
+    apMeatCap->triangleTags[apMeatCap->indexCount / 3 - 1] = acFlags;
 }
 }   // namespace ns_BSDismember_StoreTriData
 
@@ -1531,14 +1531,14 @@ struct TransformSearch {
   TransformTarget *const &target;
   unsigned int &index;
 };
-int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search, SourceRecord *const &record) {
-  NiTransform found;
-  if (record && BSDismember_GetReferencePoseForBone_TESRace(search.lookup, record->name, found, search.key)) {
+int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search, SourceRecord *const &apBone) {
+  NiTransform referencePoseTransform;
+  if (apBone && BSDismember_GetReferencePoseForBone_TESRace(search.lookup, apBone->name, referencePoseTransform, search.key)) {
     TransformTarget *target = search.target;
     const NiTransform &rhs = target->list->entries[search.index].transform;
     AffineMatrix product;
     const AffineMatrix right = rhs.load();
-    const AffineMatrix left = found.load();
+    const AffineMatrix left = referencePoseTransform.load();
     const PackedRotation &basis = left.rotation;
     product.rotation.row[0] = basis.rotate(right.rotation.row[0]);
     product.rotation.row[1] = basis.rotate(right.rotation.row[1]);
@@ -1554,11 +1554,11 @@ int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search
     __m128 xyz = _mm_and_ps(rotated, DirectX_g_XMMask3);
     __m128 composed = _mm_or_ps(w, xyz);
     product.setVector(_mm_add_ps(_mm_mul_ps(composed, factor), translation));
-    NiTransform result;
-    result = NiTransform(product);
-    target->transform.rotation = result.rotation;
-    target->transform.translation = result.translation;
-    target->transform.scale = result.scale;
+    NiTransform kbonedataxform;
+    kbonedataxform = NiTransform(product);
+    target->transform.rotation = kbonedataxform.rotation;
+    target->transform.translation = kbonedataxform.translation;
+    target->transform.scale = kbonedataxform.scale;
     return 0;
   }
   ++search.index;
@@ -1685,14 +1685,14 @@ struct TransformSearch {
   TransformTarget *const &target;
   unsigned int &index;
 };
-int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search, SourceRecord *const &record) {
-  NiTransform found;
-  if (record && BSDismember_GetReferencePoseForBone_Actor(search.lookup, record->name, found)) {
+int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search, SourceRecord *const &apBone) {
+  NiTransform referencePoseTransform;
+  if (apBone && BSDismember_GetReferencePoseForBone_Actor(search.lookup, apBone->name, referencePoseTransform)) {
     TransformTarget *target = search.target;
     const NiTransform &rhs = target->list->entries[search.index].transform;
     AffineMatrix product;
     const AffineMatrix right = rhs.load();
-    const AffineMatrix left = found.load();
+    const AffineMatrix left = referencePoseTransform.load();
     const PackedRotation &basis = left.rotation;
     product.rotation.row[0] = basis.rotate(right.rotation.row[0]);
     product.rotation.row[1] = basis.rotate(right.rotation.row[1]);
@@ -1708,11 +1708,11 @@ int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search
     __m128 xyz = _mm_and_ps(rotated, DirectX_g_XMMask3);
     __m128 composed = _mm_or_ps(w, xyz);
     product.setVector(_mm_add_ps(_mm_mul_ps(composed, factor), translation));
-    NiTransform result;
-    result = NiTransform(product);
-    target->transform.rotation = result.rotation;
-    target->transform.translation = result.translation;
-    target->transform.scale = result.scale;
+    NiTransform kbonedataxform;
+    kbonedataxform = NiTransform(product);
+    target->transform.rotation = kbonedataxform.rotation;
+    target->transform.translation = kbonedataxform.translation;
+    target->transform.scale = kbonedataxform.scale;
     return 0;
   }
   ++search.index;
@@ -1879,13 +1879,13 @@ struct BoneVisitorTarget : BoneVisitorTargetHeader
 // Checks one body part for dismemberment: finds the bone it hangs from and walks
 // that bone's children with the segment the part's geometry uses.
 // src: PC_PDB_2019 0x14029d840 (<lambda_fd9da5dd8443d2262bef46937ec3954a>::operator())
-char BSDismemberUtils_lambda_fd9da5dd_operator_call(BonePartVisitor* this_, const BGSBodyPart* apBodyPart)
+char BSDismemberUtils_lambda_fd9da5dd_operator_call(BonePartVisitor* this_, const BGSBodyPart* arBodyPart)
 {
-    unsigned char cFlags = apBodyPart->Data.cFlags;
+    unsigned char cFlags = arBodyPart->Data.cFlags;
     if ((cFlags & 1) != 0 && (cFlags & 0x10) == 0)
     {
-        unsigned int segmentid = apBodyPart->Data.cGeometrySegmentIndex;
-        NiNode* pNode = Actor_GetNodeFromBodyPart(*this_->apActor, apBodyPart->Data.cType);
+        unsigned int segmentid = arBodyPart->Data.cGeometrySegmentIndex;
+        NiNode* pNode = Actor_GetNodeFromBodyPart(*this_->apActor, arBodyPart->Data.cType);
         if (pNode != nullptr)
         {
             BSGeometrySegmentData* psegdata = *this_->psegdata;
@@ -1995,13 +1995,13 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" void BSDismemberUtils_lambda_df3f751e_operator_call(Cls* self, void* a, uint32_t id)
+extern "C" void BSDismemberUtils_lambda_df3f751e_operator_call(Cls* self, void* arTree, uint32_t aBone)
 {
-    void* p = BSFlattenedBoneTree_GetBoneNode_int(a, id);
+    void* p = BSFlattenedBoneTree_GetBoneNode_int(arTree, aBone);
     if (p != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x100) != nullptr) {
         BSDismemberUtils_lambda_2a0e6c0b_operator_call(self->unk00, p, *self->unk08);
     }
-    BSFlattenedBoneTree_ForEachChild(a, id, self->unk10);
+    BSFlattenedBoneTree_ForEachChild(arTree, aBone, self->unk10);
 }
 }   // namespace ns_BSDismemberUtils_lambda_df3f751e_operator_call
 
@@ -2180,10 +2180,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSDismemberUtils_lambda_ddd42e68_operator_call(const uint32_t& key, void* const& item)
+bool BSDismemberUtils_lambda_ddd42e68_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2196,10 +2196,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSDismemberUtils_lambda_36ad7138_operator_call(const uint32_t& key, void* const& item)
+bool BSDismemberUtils_lambda_36ad7138_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2210,9 +2210,9 @@ namespace ns_BSDismemberUtils_lambda_a509bc0d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BSDismemberUtils_lambda_a509bc0d_operator_call(void*, void* entry)
+bool BSDismemberUtils_lambda_a509bc0d_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSDismemberUtils_lambda_a509bc0d_operator_call
@@ -2235,10 +2235,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSDismemberUtils_lambda_388f7aff_operator_call(void* context, ManagedObject* const& object)
+bool BSDismemberUtils_lambda_388f7aff_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2255,10 +2255,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSDismemberUtils_lambda_388f7aff_helper_func_cdecl(ManagedObject* const& object)
+bool BSDismemberUtils_lambda_388f7aff_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2282,13 +2282,13 @@ struct BSTObjectArena_Add_BSSubIndexTriShape_Ref {
     volatile long refCount;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSSubIndexTriShape(BSTObjectArena_Add_BSSubIndexTriShape_Struct* self, void* value)
+extern "C" uint32_t BSTObjectArena_Add_BSSubIndexTriShape(BSTObjectArena_Add_BSSubIndexTriShape_Struct* self, void* aP0)
 {
     void** slot = reinterpret_cast<void**>(BSTObjectArena_Reserve_BSSubIndexTriShape(self));
     if (slot != nullptr) {
-        *slot = value;
-        if (value != nullptr) {
-            _InterlockedIncrement(&reinterpret_cast<BSTObjectArena_Add_BSSubIndexTriShape_Ref*>(value)->refCount);
+        *slot = aP0;
+        if (aP0 != nullptr) {
+            _InterlockedIncrement(&reinterpret_cast<BSTObjectArena_Add_BSSubIndexTriShape_Ref*>(aP0)->refCount);
         }
     }
     return self->unk38 - 1;
@@ -2300,11 +2300,11 @@ namespace ns_BSTObjectArena_Allocate_BSDismember {
 void* BSTObjectArena_Reserve_BSDismember();
 void BSDismember_DismembermentData_ctor(void*, void*);
 
-void BSTObjectArena_Allocate_BSDismember(void*, void* object)
+void BSTObjectArena_Allocate_BSDismember(void*, void* arU0)
 {
     void* result = BSTObjectArena_Reserve_BSDismember();
     if (result != 0) {
-        BSDismember_DismembermentData_ctor(result, object);
+        BSDismember_DismembermentData_ctor(result, arU0);
     }
 }
 }   // namespace ns_BSTObjectArena_Allocate_BSDismember
@@ -2369,17 +2369,17 @@ namespace ns_ArrayQuickSortRecursive_BSDismember {
 uint32_t ArrayPartitionRecursive_BSDismember(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_BSDismember(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_BSDismember(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_BSDismember(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_BSDismember(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivot != 0)
-                ArrayQuickSortRecursive_BSDismember(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+                ArrayQuickSortRecursive_BSDismember(arArray, arFunctor, aiLowIndex, pivot - 1);
+            if (pivot >= arArray->count - 1)
                 break;
-            low = pivot + 1;
-        } while (low < high);
+            aiLowIndex = pivot + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSDismember
@@ -2402,16 +2402,16 @@ struct ConnectedTRIArray {
     ConnectedTRI* pBuffer;
 };
 
-void __fastcall BSTArray_ConstructItems_ConnectedTRI(ConnectedTRIArray* pArray, uint32_t aiStartIndex, uint32_t aiCount, const ConnectedTRI* apItem)
+void __fastcall BSTArray_ConstructItems_ConnectedTRI(ConnectedTRIArray* pArray, uint32_t aiStartIndex, uint32_t aiCount, const ConnectedTRI* aP0)
 {
     ConnectedTRI* pCurrent = &pArray->pBuffer[aiStartIndex];
     if (aiCount != 0) {
         uint64_t count = aiCount;
         do {
             if (pCurrent != nullptr) {
-                pCurrent->uiMyTriID = apItem->uiMyTriID;
-                BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(pCurrent->data8, apItem->data8);
-                pCurrent->bVisited = apItem->bVisited;
+                pCurrent->uiMyTriID = aP0->uiMyTriID;
+                BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(pCurrent->data8, aP0->data8);
+                pCurrent->bVisited = aP0->bVisited;
             }
             ++pCurrent;
             --count;
@@ -2433,11 +2433,11 @@ struct ElementList {
 int BSDismemberUtils_lambda_2964c14f_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_NiTransform_BSTArrayHeapAllocator_ForEach_lambda_2964c14f(ElementList* list, void* context)
+int BSTArray_NiTransform_BSTArrayHeapAllocator_ForEach_lambda_2964c14f(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = BSDismemberUtils_lambda_2964c14f_operator_call(context, &element);
+        result = BSDismemberUtils_lambda_2964c14f_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -2591,14 +2591,14 @@ struct ChunkQueue {
 
 // Iterates over queued items across 256-byte pages and invokes BSDismember_CalculateValidDismembermentLocations_BSGeometry for each.
 // src: reasoned name
-uint32_t ChunkQueue::BSTObjectArena_ForEach_lambda_97616fed(void*** visitor) {
+uint32_t ChunkQueue::BSTObjectArena_ForEach_lambda_97616fed(void*** aFunctor) {
     ChunkPage* page = headPage;
     uint32_t rem = count;
     uint64_t* cur = headPtr;
     uint64_t* pageEnd = page->items + 32;
     while (rem) {
         --rem;
-        BSDismember_CalculateValidDismembermentLocations_BSGeometry(**visitor, *cur);
+        BSDismember_CalculateValidDismembermentLocations_BSGeometry(**aFunctor, *cur);
         ++cur;
         if (cur >= pageEnd) {
             page = page->next;
@@ -2625,11 +2625,11 @@ struct ElementList {
 int BSDismemberUtils_lambda_aae1f05c_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_aae1f05c(ElementList* list, void* context)
+int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_aae1f05c(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = BSDismemberUtils_lambda_aae1f05c_operator_call(context, &element);
+        result = BSDismemberUtils_lambda_aae1f05c_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -2745,7 +2745,7 @@ struct Arena
     uint32_t uiSize;
 };
 
-int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* f) throw()
+int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) throw()
 {
     Block* pBlock = self->pHead;
     uint32_t n = self->uiSize;
@@ -2754,7 +2754,7 @@ int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* f) throw()
     while (n != 0)
     {
         n--;
-        if (*f->pFlag)
+        if (*aFunctor->pFlag)
         {
             if ((*p)->GetSegments())
             {
@@ -2766,8 +2766,8 @@ int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* f) throw()
                     s->pShared->bFlag = 0;
             }
         }
-        BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(*f->ppActor);
-        BSDismember_CalculateValidDismembermentLocations_BSGeometry((Actor*)*f->ppActor, *p);
+        BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(*aFunctor->ppActor);
+        BSDismember_CalculateValidDismembermentLocations_BSGeometry((Actor*)*aFunctor->ppActor, *p);
         p++;
         if (p >= pEnd)
         {
@@ -2806,13 +2806,13 @@ struct EntryArray {
 int32_t BSDismemberUtils_lambda_db6fec29_operator_call(Visitor* visitor, Entry** entry);
 
 // Visits every entry; stops and returns the result as soon as one is not 1 (continue).
-int32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_db6fec29(EntryArray* array, Visitor* visitor)
+int32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_db6fec29(EntryArray* array, Visitor* functor)
 {
     int32_t result = 1;
     Entry** it = array->At(0);
     Entry** end = array->At(array->size);
     for (; it != end; ++it) {
-        result = BSDismemberUtils_lambda_db6fec29_operator_call(visitor, it);
+        result = BSDismemberUtils_lambda_db6fec29_operator_call(functor, it);
         if (result != 1)
             break;
     }
@@ -3073,19 +3073,19 @@ uint32_t ArrayPartitionRecursive_BSDismember(SortList* list, void* context, uint
 void ArrayQuickSortRecursive_BSDismember(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_BSDismember(SortList* list, void* context)
+void QuickSort_BSDismember(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_BSDismember(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_BSDismember(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_BSDismember(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_BSDismember(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_BSDismember(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_BSDismember(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -3287,19 +3287,19 @@ struct Functor {
 
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x14029f060
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        BSGeom* geom = obj->IsGeometry();
+    if (apAVObject) {
+        BSGeom* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = fn(geom);
+            res = visitor(geom);
         } else {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
-                    res = Traverse(child, fn);
+                    res = Traverse(child, visitor);
                 }
             }
         }
@@ -3343,19 +3343,19 @@ struct Functor {
 
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x14029f140
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        BSGeom* geom = obj->IsGeometry();
+    if (apAVObject) {
+        BSGeom* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = fn(geom);
+            res = visitor(geom);
         } else {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
-                    res = Traverse(child, fn);
+                    res = Traverse(child, visitor);
                 }
             }
         }
@@ -3368,15 +3368,15 @@ uint32_t Traverse(NiAVObject* obj, Functor& fn) {
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7 {
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(void* arg1, void* arg2, uint32_t arg3);
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* object, void* context)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visitor)
 {
     uint32_t result = 0;
 
-    if (object != 0) {
-        void* node = ((void* (__fastcall**)(void*))*(void**)object)[4](object);
+    if (ap3D != 0) {
+        void* node = ((void* (__fastcall**)(void*))*(void**)ap3D)[4](ap3D);
         if (node != 0) {
             if (*(void**)((char*)node + 0x100) != 0) {
-                BSDismemberUtils_lambda_2a0e6c0b_operator_call(*(void**)context, node, **(uint32_t**)((char*)context + 8));
+                BSDismemberUtils_lambda_2a0e6c0b_operator_call(*(void**)visitor, node, **(uint32_t**)((char*)visitor + 8));
             }
 
             uint32_t count = *(uint16_t*)((char*)node + 0x132);
@@ -3389,7 +3389,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* object, void* con
                     }
                     void* child = *(void**)(*(char**)((char*)node + 0x128) + offset);
                     if (child != 0) {
-                        result = BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(child, context);
+                        result = BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(child, visitor);
                     }
                     ++index;
                     offset += 8;
@@ -3423,12 +3423,12 @@ inline void* ScrapAllocate(size_t size)
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void* std_Allocate_BSFlattenedBoneTree(size_t count)
+void* std_Allocate_BSFlattenedBoneTree(size_t _Count)
 {
     void* ptr = 0;
-    if (count == 0)
+    if (_Count == 0)
         ;
-    else if (((size_t)(-1) / 40 < count) || (ptr = ScrapAllocate(count * 40)) == 0)
+    else if (((size_t)(-1) / 40 < _Count) || (ptr = ScrapAllocate(_Count * 40)) == 0)
         std::_Xbad_alloc();
     return ptr;
 }
@@ -3468,10 +3468,10 @@ Result0* BSFlattenedBoneTree_GetBoneNode_int(unsigned __int64, unsigned int);
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(unsigned __int64, Result0*, unsigned int);
 void BSFlattenedBoneTree_ForEachChild(unsigned __int64, unsigned int, unsigned __int64);
 
-void std_Callable_obj_ApplyX_BSFlattenedBoneTree(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+void std_Callable_obj_ApplyX_BSFlattenedBoneTree(Object* apThis, unsigned __int64 _V0, Arg2* _V1)
 {
-	unsigned int v0 = apArg2->u0;
-	Result0* r0 = BSFlattenedBoneTree_GetBoneNode_int(auiArg1, v0);
+	unsigned int v0 = _V1->u0;
+	Result0* r0 = BSFlattenedBoneTree_GetBoneNode_int(_V0, v0);
 	Result0* v1 = r0;
 	if (v1)
 	{
@@ -3480,7 +3480,7 @@ void std_Callable_obj_ApplyX_BSFlattenedBoneTree(Object* apThis, unsigned __int6
 	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->u0, v1, apThis->p8->u0);
 	}
 	}
-	BSFlattenedBoneTree_ForEachChild(auiArg1, v0, apThis->u10);
+	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->u10);
 }
 }   // namespace ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree
 
@@ -3835,11 +3835,11 @@ RefPointer::RefPointer(RefCounted* object) : object(object)
 // @f4 0x14029f940
 namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils {
 struct Copy3 { uint64_t a; uint64_t b; uint64_t c; };
-Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils(Copy3* self, Copy3* src)
+Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils(Copy3* self, Copy3* _Right)
 {
-    self->a = src->a;
-    self->b = src->b;
-    self->c = src->c;
+    self->a = _Right->a;
+    self->b = _Right->b;
+    self->c = _Right->c;
     return self;
 }
 }   // namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils
@@ -3847,11 +3847,11 @@ Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils(Copy3* self, Cop
 // @f4 0x14029f960
 namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2 {
 struct Copy3 { uint64_t a; uint64_t b; uint64_t c; };
-Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2(Copy3* self, Copy3* src)
+Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2(Copy3* self, Copy3* _Right)
 {
-    self->a = src->a;
-    self->b = src->b;
-    self->c = src->c;
+    self->a = _Right->a;
+    self->b = _Right->b;
+    self->c = _Right->c;
     return self;
 }
 }   // namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2
@@ -3872,12 +3872,12 @@ namespace ns_std_Func_impl_ctor_BSFlattenedBoneTree {
 extern char std_Func_impl_vftable_BSFlattenedBoneTree;
 struct Src { uint64_t a, b, c; };
 struct Dst { void* vtbl; uint64_t a, b, c; };
-Dst* std_Func_impl_ctor_BSFlattenedBoneTree(Dst* self, Src* src)
+Dst* std_Func_impl_ctor_BSFlattenedBoneTree(Dst* self, Src* _Val)
 {
     self->vtbl = &std_Func_impl_vftable_BSFlattenedBoneTree;
-    self->a = src->a;
-    self->b = src->b;
-    self->c = src->c;
+    self->a = _Val->a;
+    self->b = _Val->b;
+    self->c = _Val->c;
     return self;
 }
 }   // namespace ns_std_Func_impl_ctor_BSFlattenedBoneTree
@@ -4837,13 +4837,13 @@ uint64_t NiPointer_BSSkin_BoneData_operator_mul(Owner* p) { return p->value; }
 // @f4 0x1402a05d0
 namespace ns_operator_mul_NiColorA {
 struct LocalV4 { float x, y, z, w; };
-LocalV4* operator_mul_NiColorA(LocalV4* self, float s, LocalV4* src)
+LocalV4* operator_mul_NiColorA(LocalV4* self, float fScalar, LocalV4* c)
 {
-    *self = *src;
-    self->x *= s;
-    self->y *= s;
-    self->z *= s;
-    self->w *= s;
+    *self = *c;
+    self->x *= fScalar;
+    self->y *= fScalar;
+    self->z *= fScalar;
+    self->w *= fScalar;
     return self;
 }
 }   // namespace ns_operator_mul_NiColorA
@@ -4861,10 +4861,10 @@ LocalV2* operator_mul_NiPoint2(LocalV2* self, float s, LocalV2* src)
 // @f4 0x1402a0640
 namespace ns_operator_mul_NiPoint3A {
 struct __declspec(align(16)) V4a { float x, y, z, w; };
-V4a* operator_mul_NiPoint3A(V4a* self, float s, V4a* src)
+V4a* operator_mul_NiPoint3A(V4a* self, float fScalar, V4a* pt)
 {
-    __m128 sc = _mm_set1_ps(s);
-    __m128 v = _mm_load_ps(&src->x);
+    __m128 sc = _mm_set1_ps(fScalar);
+    __m128 v = _mm_load_ps(&pt->x);
     __m128 r = _mm_mul_ps(v, sc);
     _mm_store_ps(&self->x, r);
     return self;
@@ -4874,13 +4874,13 @@ V4a* operator_mul_NiPoint3A(V4a* self, float s, V4a* src)
 // @f4 0x1402a0660
 namespace ns_NiColorA_operator_mul {
 struct LocalV4 { float x, y, z, w; };
-LocalV4* NiColorA_operator_mul(LocalV4* src, LocalV4* out, float s)
+LocalV4* NiColorA_operator_mul(LocalV4* src, LocalV4* out, float fScalar)
 {
     *out = *src;
-    out->x *= s;
-    out->y *= s;
-    out->z *= s;
-    out->w *= s;
+    out->x *= fScalar;
+    out->y *= fScalar;
+    out->z *= fScalar;
+    out->w *= fScalar;
     return out;
 }
 }   // namespace ns_NiColorA_operator_mul
@@ -4889,9 +4889,9 @@ LocalV4* NiColorA_operator_mul(LocalV4* src, LocalV4* out, float s)
 namespace ns_NiMatrix3_operator_mul_NiPoint3A {
 struct __declspec(align(16)) V4a { float x, y, z, w; };
 struct __declspec(align(16)) LocalM3 { V4a c0, c1, c2; };
-V4a* NiMatrix3_operator_mul(LocalM3* m, V4a* out, V4a* v)
+V4a* NiMatrix3_operator_mul(LocalM3* m, V4a* out, V4a* pt)
 {
-    __m128 vv = _mm_load_ps(&v->x);
+    __m128 vv = _mm_load_ps(&pt->x);
     __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
     __m128 vx = _mm_shuffle_ps(vv, vv, 0x00);
     __m128 vz = _mm_shuffle_ps(vv, vv, 0xaa);
@@ -4909,9 +4909,9 @@ V4a* NiMatrix3_operator_mul(LocalM3* m, V4a* out, V4a* v)
 namespace ns_NiTransform_operator_mul_NiPoint3A {
 struct __declspec(align(16)) V4a { float x, y, z, w; };
 struct __declspec(align(16)) LocalM4 { V4a c0, c1, c2, c3; };
-V4a* NiTransform_operator_mul_NiPoint3A(LocalM4* m, V4a* out, V4a* v)
+V4a* NiTransform_operator_mul_NiPoint3A(LocalM4* m, V4a* out, V4a* arPoint)
 {
-    __m128 vv = _mm_load_ps(&v->x);
+    __m128 vv = _mm_load_ps(&arPoint->x);
     __m128 c3 = _mm_load_ps(&m->c3.x);
     __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
     __m128 vx = _mm_shuffle_ps(vv, vv, 0x00);
@@ -4973,10 +4973,10 @@ struct Float4
     float w;
 };
 
-Float4 Float4::NiColorA_operator_sub(const Float4& a_rhs) const
+Float4 Float4::NiColorA_operator_sub(const Float4& c) const
 {
     Float4 result(*this);
-    result -= a_rhs;
+    result -= c;
     return result;
 }
 }   // namespace ns_NiColorA_operator_sub
@@ -4992,11 +4992,11 @@ struct Point2 {
 };
 
 // NiPoint2_operator_sub: the difference of two points (this minus other).  src: reasoned name (placeholder kept)
-Point2 Point2::NiPoint2_operator_sub(const Point2& other) const
+Point2 Point2::NiPoint2_operator_sub(const Point2& pt) const
 {
     Point2 result = *this;
-    result.x -= other.x;
-    result.y -= other.y;
+    result.x -= pt.x;
+    result.y -= pt.y;
     return result;
 }
 }   // namespace ns_NiPoint2_operator_sub
@@ -5261,14 +5261,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -5346,7 +5346,7 @@ inline void ClearValues(ScrapArray<EntryData>& values)
     BSTArrayBase_dtor(&values.count);
 }
 
-void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear(ScrapArray<ArrayEntry>* array, bool freeStorage)
+void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear(ScrapArray<ArrayEntry>* array, bool abFreeMemory)
 {
     ArrayEntry* entry = array->entries;
     if (entry)
@@ -5361,7 +5361,7 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear(ScrapArray<Ar
                 ++entry;
             } while (--remaining);
         }
-        if (freeStorage)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(array);
         array->count = 0;
     }
@@ -5383,10 +5383,10 @@ public:
     void BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -5436,23 +5436,23 @@ struct ChunkQueue {
 
 // Clears queued 32-bit items and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             ScrapHeap_Deallocate(alloc, freeList);
@@ -5626,24 +5626,24 @@ struct Arena {
 
 // Destroys all arena objects and optionally frees active and free-list pages.
 // src: PC_PDB_2019 0x1402a0fa0
-void Arena::Clear(bool freePages) {
+void Arena::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[1]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != 0) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = 0;
     headPtr = 0;
     curItem = 0;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != 0) {
             Page* next = freeList->next;
             ScrapHeap_Deallocate(pHeap, freeList);
@@ -5773,13 +5773,13 @@ struct WorkRecordPool
 void BSDismember_DismembermentData_dtor(WorkRecord* record);
 void BSTObjectArena_RemoveHeadPage_BSDismember(WorkRecordPool* pool, bool releaseBlock);
 
-void WorkRecordPool::BSTObjectArena_ClearFront_BSDismember(bool releaseBlock)
+void WorkRecordPool::BSTObjectArena_ClearFront_BSDismember(bool abFreeMemory)
 {
     BSDismember_DismembermentData_dtor(firstRecord);
     WorkRecord* firstBlockRecord = reinterpret_cast<WorkRecord*>(firstBlock);
     ++firstRecord;
     if (firstRecord >= firstBlockRecord + 1)
-        BSTObjectArena_RemoveHeadPage_BSDismember(this, releaseBlock);
+        BSTObjectArena_RemoveHeadPage_BSDismember(this, abFreeMemory);
     --recordCount;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSDismember
@@ -5823,13 +5823,13 @@ class NiPoint3A;
     struct __declspec(align(16)) NiPoint3A { float x, y, z, w;
     bool CloseEnough(const NiPoint3A& b, float eps);
 };
-bool NiPoint3A::CloseEnough(const NiPoint3A& b, float eps)
+bool NiPoint3A::CloseEnough(const NiPoint3A& aptOther, float afDelta)
 {
     __m128 av = _mm_load_ps(&x);
     __m128 z = _mm_setzero_ps();
-    __m128 d = _mm_sub_ps(av, _mm_load_ps(&b.x));
+    __m128 d = _mm_sub_ps(av, _mm_load_ps(&aptOther.x));
     __m128 ad = _mm_max_ps(_mm_sub_ps(z, d), d);
-    __m128 e = _mm_set1_ps(eps);
+    __m128 e = _mm_set1_ps(afDelta);
     __m128 c = _mm_cmple_ps(ad, e);
     return (_mm_movemask_ps(c) & 7) == 7;
 }
@@ -5838,15 +5838,15 @@ bool NiPoint3A::CloseEnough(const NiPoint3A& b, float eps)
 // @f4 0x1402a1370
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom {
 struct LocalS { char pad0[0x1000]; char* buf; char pad1008[2]; uint16_t size; };
-void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(LocalS* self, size_t off, char* dst, size_t dstSize)
+void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(LocalS* self, size_t auiDestOffset, char* apSrcStart, size_t auiElemCount)
 {
-    uint64_t avail = (uint64_t)self->size - off;
-    uint64_t n = avail < dstSize ? avail : dstSize;
-    char* src = self->buf + off;
-    if (dst + dstSize > src && self->buf + n > dst)
-        memmove_s(src, n, dst, dstSize);
+    uint64_t avail = (uint64_t)self->size - auiDestOffset;
+    uint64_t n = avail < auiElemCount ? avail : auiElemCount;
+    char* src = self->buf + auiDestOffset;
+    if (apSrcStart + auiElemCount > src && self->buf + n > apSrcStart)
+        memmove_s(src, n, apSrcStart, auiElemCount);
     else
-        memcpy_s(src, n, dst, dstSize);
+        memcpy_s(src, n, apSrcStart, auiElemCount);
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom
 
@@ -5868,9 +5868,9 @@ struct Object {
 };
 
 // Clears the caller's pointer: this object has nothing to return.
-void Object::FixedLengthMemoryManagementPol_char_4096_Deallocate(void** out)
+void Object::FixedLengthMemoryManagementPol_char_4096_Deallocate(void** arpArray)
 {
-    *out = nullptr;
+    *arpArray = nullptr;
 }
 }   // namespace ns_FixedLengthMemoryManagementPol_char_4096_Deallocate
 
@@ -6031,15 +6031,15 @@ bool BGSBodyPart::BGSBodyPart_IsSeverablePart() const
 namespace ns_NiMatrix3ApplyToV4 {
 struct __declspec(align(16)) V4a { float x, y, z, w; };
 struct __declspec(align(16)) LocalM3 { V4a c0, c1, c2; };
-__m128 NiMatrix3ApplyToV4(LocalM3* m, V4a* v)
+__m128 NiMatrix3ApplyToV4(LocalM3* arM, V4a* aV)
 {
-    __m128 vv = _mm_load_ps(&v->x);
+    __m128 vv = _mm_load_ps(&aV->x);
     __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
     __m128 vx = _mm_shuffle_ps(vv, vv, 0x00);
     __m128 vz = _mm_shuffle_ps(vv, vv, 0xaa);
-    __m128 p1 = _mm_mul_ps(vy, _mm_load_ps(&m->c1.x));
-    __m128 p0 = _mm_mul_ps(vx, _mm_load_ps(&m->c0.x));
-    __m128 p2 = _mm_mul_ps(vz, _mm_load_ps(&m->c2.x));
+    __m128 p1 = _mm_mul_ps(vy, _mm_load_ps(&arM->c1.x));
+    __m128 p0 = _mm_mul_ps(vx, _mm_load_ps(&arM->c0.x));
+    __m128 p2 = _mm_mul_ps(vz, _mm_load_ps(&arM->c2.x));
     __m128 r = _mm_add_ps(p1, p0);
     r = _mm_add_ps(r, p2);
     return r;
@@ -6049,7 +6049,7 @@ __m128 NiMatrix3ApplyToV4(LocalM3* m, V4a* v)
 // @f4 0x1402a1850
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* self) { return (Obj*)(self + 0x80); }
+Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x80); }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1402a1860
@@ -6061,20 +6061,20 @@ void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* rcx)
 // @f4 0x1402a1870
 namespace ns_BSTObjectArena_PageEnd_BSDismember {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSDismember(Obj* self) { return (Obj*)(self + 0x347170); }
+Obj* BSTObjectArena_PageEnd_BSDismember(Obj* apPage) { return (Obj*)(apPage + 0x347170); }
 }   // namespace ns_BSTObjectArena_PageEnd_BSDismember
 
 // @f4 0x1402a1880
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* self) { return (Obj*)(self + 0x80); }
+Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x80); }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT
 
 // @f4 0x1402a1890
 namespace ns_BSTObjectArena_PageEndT_BSSubIndexTriShape {
-void* BSTObjectArena_PageEndT_BSSubIndexTriShape(void* rcx)
+void* BSTObjectArena_PageEndT_BSSubIndexTriShape(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 }   // namespace ns_BSTObjectArena_PageEndT_BSSubIndexTriShape
 
@@ -6089,10 +6089,10 @@ __m128 DirectX_Internal_PermuteHelper_68_0_0_1_1_Permute(const __m128* left, con
 namespace ns_DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute {
 extern __m128 DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute_selectMask;
 struct __declspec(align(16)) V4a { float x, y, z, w; };
-__m128 DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute(V4a* a, V4a* b)
+__m128 DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute(V4a* v1, V4a* v2)
 {
-    __m128 vb0 = _mm_load_ps(&b->x);
-    __m128 va0 = _mm_load_ps(&a->x);
+    __m128 vb0 = _mm_load_ps(&v2->x);
+    __m128 va0 = _mm_load_ps(&v1->x);
     __m128 vb = _mm_shuffle_ps(vb0, vb0, 0xe0);
     __m128 va = _mm_shuffle_ps(va0, va0, 0xe0);
     __m128 m = DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute_selectMask;
@@ -6204,9 +6204,9 @@ struct DismembermentData
     uint16_t* pIndices; // 0x347130
 };
 
-uint16_t DismembermentData::BSDismember_DismembermentData_QIndex(uint32_t index) const
+uint16_t DismembermentData::BSDismember_DismembermentData_QIndex(uint32_t auiIndex) const
 {
-    return pIndices[index];
+    return pIndices[auiIndex];
 }
 }   // namespace ns_BSDismember_DismembermentData_QIndex
 
@@ -6394,10 +6394,10 @@ void* DismembermentData::QVertices() { return pVerts; }
 // @f4 0x1402a1a60
 namespace ns_NiPointer_BSSubIndexTriShape_Release {
 struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long ref; };
-void NiPointer_BSSubIndexTriShape_Release(void* self, BSSubIndexTriShape* o)
+void NiPointer_BSSubIndexTriShape_Release(void* self, BSSubIndexTriShape* apObject)
 {
-    if (o && _InterlockedDecrement(&o->ref) == 0)
-        o->vt[1](o);
+    if (apObject && _InterlockedDecrement(&apObject->ref) == 0)
+        apObject->vt[1](apObject);
 }
 }   // namespace ns_NiPointer_BSSubIndexTriShape_Release
 
@@ -6426,7 +6426,7 @@ struct BlockQueue
 
 void ScrapHeap_Deallocate(Pool* pool, Block* block);
 
-void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BlockQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BlockQueue* queue, bool abFreeMemory)
 {
     Block*& head = queue->head;
     Block* removed = head;
@@ -6441,7 +6441,7 @@ void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BlockQueue
     else
         queue->nextReadBlock = next;
 
-    if (release)
+    if (abFreeMemory)
     {
         ScrapHeap_Deallocate(queue->pool, removed);
         head = next;
@@ -6503,7 +6503,7 @@ public:
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<NiPointerBSSubIndexTriShapeItem, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool freePage)
+void BSTObjectArena<NiPointerBSSubIndexTriShapeItem, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
     Page* next = page->next;
@@ -6515,7 +6515,7 @@ void BSTObjectArena<NiPointerBSSubIndexTriShapeItem, BSTObjectArenaScrapAlignAll
     } else {
         front = next->items;
     }
-    if (freePage) {
+    if (abFreeMemory) {
         Deallocate(page);
         head = next;
     } else {
@@ -6574,7 +6574,7 @@ public:
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<BSDismember_DismembermentDataItem, BSTObjectArenaScrapAlignAlloc<16>, 1>::RemoveHeadPage(bool freePage)
+void BSTObjectArena<BSDismember_DismembermentDataItem, BSTObjectArenaScrapAlignAlloc<16>, 1>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
     Page* next = page->next;
@@ -6586,7 +6586,7 @@ void BSTObjectArena<BSDismember_DismembermentDataItem, BSTObjectArenaScrapAlignA
     } else {
         front = next->items;
     }
-    if (freePage) {
+    if (abFreeMemory) {
         Deallocate(page);
         head = next;
     } else {
@@ -6739,38 +6739,38 @@ struct StaticString {
 };
 
 
-bool StaticString::Set(const char* src, size_t maxLen) {
-    size_t slen = src ? strlen(src) : 0;
-    if (!maxLen) {
-        maxLen = slen + 1;
+bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+    size_t slen = apString ? strlen(apString) : 0;
+    if (!auiMaxLen) {
+        auiMaxLen = slen + 1;
     } else {
-        ++maxLen;
+        ++auiMaxLen;
     }
-    if (maxLen > cap) {
+    if (auiMaxLen > cap) {
         data = buf;
         cap = 0x1000;
-        if (maxLen > 0x1000) {
-            maxLen = 0x1000;
+        if (auiMaxLen > 0x1000) {
+            auiMaxLen = 0x1000;
         }
     }
-    if (maxLen <= slen) {
-        slen = maxLen - 1;
+    if (auiMaxLen <= slen) {
+        slen = auiMaxLen - 1;
     }
     if (data) {
-        if (src) {
+        if (apString) {
             if (cap >= 1) {
                 size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap, src, slen);
+                if (apString + slen > data && data + copyCap > apString) {
+                    memmove_s(data, copyCap, apString, slen);
                 } else {
-                    memcpy_s(data, copyCap, src, slen);
+                    memcpy_s(data, copyCap, apString, slen);
                 }
                 data[slen] = '\0';
                 len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
                 len = 0;
             }
-        } else if (maxLen) {
+        } else if (auiMaxLen) {
             *data = '\0';
             len = 0;
         } else {
@@ -6841,13 +6841,13 @@ public:
 };
 
 // Formats into a scratch buffer, then hands the text to the inline string.
-int BSString::Format(char* format, va_list args)
+int BSString::Format(char* apFormat, va_list aList)
 {
-    char buffer[0x1000];
-    if (strlen(format) > 0x1000)
-        format[0xFFF] = 0;
-    int result = vsprintf_s(buffer, 0x1000, format, args);
-    Set(buffer);
+    char pstring[0x1000];
+    if (strlen(apFormat) > 0x1000)
+        apFormat[0xFFF] = 0;
+    int result = vsprintf_s(pstring, 0x1000, apFormat, aList);
+    Set(pstring);
     return result;
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_VSPrintF
@@ -6872,17 +6872,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSFlattenedBoneTree[];
 
-Object* std_Func_impl_Copy_BSFlattenedBoneTree(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_BSFlattenedBoneTree(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSFlattenedBoneTree;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -6926,11 +6926,11 @@ struct Lambdadf3f751eFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdadf3f751eFuncImpl::_Delete_this(bool deallocate)
+void Lambdadf3f751eFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_BSFlattenedBoneTree
@@ -6970,10 +6970,10 @@ Result0* BSFlattenedBoneTree_GetBoneNode_int(unsigned __int64, unsigned int);
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(unsigned __int64, Result0*, unsigned int);
 void BSFlattenedBoneTree_ForEachChild(unsigned __int64, unsigned int, unsigned __int64);
 
-void std_Func_impl_Do_call_BSFlattenedBoneTree(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+void std_Func_impl_Do_call_BSFlattenedBoneTree(Object* apThis, unsigned __int64 _V0, Arg2* _V1)
 {
-	unsigned int v0 = apArg2->u0;
-	Result0* r0 = BSFlattenedBoneTree_GetBoneNode_int(auiArg1, v0);
+	unsigned int v0 = _V1->u0;
+	Result0* r0 = BSFlattenedBoneTree_GetBoneNode_int(_V0, v0);
 	Result0* v1 = r0;
 	if (v1)
 	{
@@ -6982,7 +6982,7 @@ void std_Func_impl_Do_call_BSFlattenedBoneTree(Object* apThis, unsigned __int64 
 	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->u8, v1, apThis->p10->u0);
 	}
 	}
-	BSFlattenedBoneTree_ForEachChild(auiArg1, v0, apThis->u18);
+	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->u18);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSFlattenedBoneTree
 
@@ -7035,17 +7035,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSFlattenedBoneTree[];
 
-Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSFlattenedBoneTree;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -7129,12 +7129,12 @@ struct Allocator {
     Item* std_allocator_allocate_BSFlattenedBoneTree(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_BSFlattenedBoneTree(size_t a_count)
+Item* Allocator::std_allocator_allocate_BSFlattenedBoneTree(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);

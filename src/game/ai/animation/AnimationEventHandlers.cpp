@@ -71,11 +71,11 @@ struct LocalVisitor {
     bool AnimationEventHandlers_lambda_3917b636_operator_call(void* const* object);
 };
 
-bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(void* const* object)
+bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -88,10 +88,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationEventHandlers_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -150,10 +150,10 @@ struct Callback {
     uint32_t AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
+uint32_t Callback::AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
+    if (apSetting) {
+        *result &= checker->Unk04(apSetting);
     }
     return 1;
 }
@@ -1301,9 +1301,9 @@ struct RecoilStopHandlerActorView {
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (RecoilStopHandler). It
 // clears bits 0x40 and 0x80 of the actor's +0x134 flags and reports the event handled.
-bool ExecuteHandler(RecoilStopHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(RecoilStopHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    reinterpret_cast<RecoilStopHandlerActorView*>(&actor)->flags134 &= ~0xC0u;
+    reinterpret_cast<RecoilStopHandlerActorView*>(&arActor)->flags134 &= ~0xC0u;
     return true;
 }
 }   // namespace ns_RecoilStopHandler_executeHandler
@@ -1452,9 +1452,9 @@ struct Result0
 
 unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 
-unsigned char LeftHandSpellFireHandler_executeHandler(void*, Arg1* apArg1)
+unsigned char LeftHandSpellFireHandler_executeHandler(void*, Arg1* arActor)
 {
-	Result0* r0 = apArg1->V124(0);
+	Result0* r0 = arActor->V124(0);
 	Result0* v0 = r0;
 	if (v0)
 	{
@@ -1616,9 +1616,9 @@ struct Result0
 
 unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 
-unsigned char RightHandSpellFireHandler_executeHandler(void*, Arg1* apArg1)
+unsigned char RightHandSpellFireHandler_executeHandler(void*, Arg1* arActor)
 {
-	Result0* r0 = apArg1->V124(1);
+	Result0* r0 = arActor->V124(1);
 	Result0* v0 = r0;
 	if (v0)
 	{
@@ -2055,9 +2055,9 @@ struct ResolvedNode {
 
 void MagicCaster_StartCharge(ResolvedNode* node);
 
-bool RightHandSpellCastHandler_executeHandler(void* unused, Actor* owner)
+bool RightHandSpellCastHandler_executeHandler(void* unused, Actor* arActor)
 {
-    ResolvedNode* node = owner->GetMagicCaster(1);
+    ResolvedNode* node = arActor->GetMagicCaster(1);
     bool result = false;
     if (node != 0 && node->kind == 1) {
         MagicCaster_StartCharge(node);
@@ -2214,10 +2214,10 @@ struct Object2
 void MagicCaster_StartCharge(Object2*);
 void AIProcess_SetCurrentVoiceState(void*, int);
 
-bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* apArg2)
+bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* arActor)
 {
     bool value4 = 0;
-    Object2* result = apArg2->GetMagicCaster(2);
+    Object2* result = arActor->GetMagicCaster(2);
     if (result != 0)
     {
         bool value3 = 0;
@@ -2228,11 +2228,11 @@ bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* apArg2)
         }
         value4 = value3;
     }
-    if (apArg2->pCurrentProcess != 0)
+    if (arActor->pCurrentProcess != 0)
     {
         if (value4 != 0)
         {
-            AIProcess_SetCurrentVoiceState(apArg2->pCurrentProcess, 2);
+            AIProcess_SetCurrentVoiceState(arActor->pCurrentProcess, 2);
         }
         return value4;
     }
@@ -2318,9 +2318,9 @@ void WeaponHandlerHelper_WeaponDrawHandler(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (WeaponDrawHandler). The animation-event handler calls WeaponHandlerHelper_WeaponDrawHandler on the actor and reports the event handled.
-bool ExecuteHandler(WeaponDrawHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(WeaponDrawHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    WeaponHandlerHelper_WeaponDrawHandler(&actor);
+    WeaponHandlerHelper_WeaponDrawHandler(&arActor);
     return true;
 }
 }   // namespace ns_WeaponDrawHandler_executeHandler
@@ -2337,9 +2337,9 @@ void WeaponHandlerHelper_WeaponSheatheHandler(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (WeaponSheatheHandler). The animation-event handler calls WeaponHandlerHelper_WeaponSheatheHandler on the actor and reports the event handled.
-bool ExecuteHandler(WeaponSheatheHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(WeaponSheatheHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    WeaponHandlerHelper_WeaponSheatheHandler(&actor);
+    WeaponHandlerHelper_WeaponSheatheHandler(&arActor);
     return true;
 }
 }   // namespace ns_WeaponSheatheHandler_executeHandler
@@ -2356,11 +2356,11 @@ extern CameraOverrideState* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const unsigned int* Actor_GetActorHandle(const CameraStartEvent*, unsigned int*);
 extern void UpdateManagedByteProperty(void*, unsigned char);
 
-bool CameraOverrideStartHandler_executeHandler(void*, const CameraStartEvent* event, void*)
+bool CameraOverrideStartHandler_executeHandler(void*, const CameraStartEvent* arActor, void*)
 {
     CameraOverrideState* state = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     unsigned int id;
-    if (*Actor_GetActorHandle(event, &id) == state->trackedId)
+    if (*Actor_GetActorHandle(arActor, &id) == state->trackedId)
         UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 
     return true;
@@ -2389,11 +2389,11 @@ public:
 };
 
 // Virtual slot 1: stops the camera override when the event comes from its owner. Always handled.
-bool CameraOverrideStopHandler::executeHandler(void* event, void* source)
+bool CameraOverrideStopHandler::executeHandler(void* arActor, void* source)
 {
     PlayerCamera* active = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     uint32_t buffer;
-    if (*Actor_GetActorHandle(event, &buffer) == active->hCameraTarget)
+    if (*Actor_GetActorHandle(arActor, &buffer) == active->hCameraTarget)
         PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, NULL);
     return true;
 }
@@ -2679,13 +2679,13 @@ extern "C" void Actor_AnticipateMeleeAttack(void* pTarget, uint32_t uValue);
 
 // Starts the handler with the looked-up value.
 // src: RTTI (AnticipateAttackHandler, virtual function slot 1)
-bool AnticipateAttackHandler_executeHandler(AnticipateAttackHandler* self, void* pTarget, void* pArg)
+bool AnticipateAttackHandler_executeHandler(AnticipateAttackHandler* self, void* arActor, void* arPayload)
 {
     (void)self;
 
     AttackInfo info;
-    AttackInfo* pInfo = GetMeleeEquipIndexFromPayload(&info, pTarget, pArg);
-    Actor_AnticipateMeleeAttack(pTarget, *(uint32_t*)pInfo);
+    AttackInfo* pInfo = GetMeleeEquipIndexFromPayload(&info, arActor, arPayload);
+    Actor_AnticipateMeleeAttack(arActor, *(uint32_t*)pInfo);
     return true;
 }
 }   // namespace ns_AnticipateAttackHandler_executeHandler
@@ -2706,9 +2706,9 @@ struct StaggeredStopHandlerActorView {
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (StaggeredStopHandler). It
 // clears bit 0x200 of the actor's +0x134 flags and reports the event handled.
-bool ExecuteHandler(StaggeredStopHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(StaggeredStopHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    reinterpret_cast<StaggeredStopHandlerActorView*>(&actor)->flags134 &= ~0x200u;
+    reinterpret_cast<StaggeredStopHandlerActorView*>(&arActor)->flags134 &= ~0x200u;
     return true;
 }
 }   // namespace ns_StaggeredStopHandler_executeHandler
@@ -3061,13 +3061,13 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_StopFurnitureMode(unsigned __int64, unsigned char);
 void BedEnterHandler_executeHandler(unsigned __int64, Actor*, unsigned __int64);
 
-void PlayerBedEnterHandler_executeHandler(unsigned __int64 auiArg0, Actor& apArg1, unsigned __int64 auiArg2)
+void PlayerBedEnterHandler_executeHandler(unsigned __int64 auiArg0, Actor& arActor, unsigned __int64 arPayload)
 {
-	if ((apArg1.u134 & 0xc0000) == 0x40000)
+	if ((arActor.u134 & 0xc0000) == 0x40000)
 	{
 	PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 	}
-	BedEnterHandler_executeHandler(auiArg0, &apArg1, auiArg2);
+	BedEnterHandler_executeHandler(auiArg0, &arActor, arPayload);
 }
 }   // namespace ns_PlayerBedEnterHandler_executeHandler
 
@@ -3126,17 +3126,17 @@ uint32_t FurnitureExitHelper(Actor* actor);
 int Actor_GetProcessLevel(Actor* actor);
 void AIProcess_SetSitSleepState(Owner* owner, Actor* actor, uint32_t flags);
 
-bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* actor)
+bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* arActor)
 {
-	uint32_t mode = actor->source.Unk24();
-	FurnitureExitHelper(actor);
+	uint32_t mode = arActor->source.Unk24();
+	FurnitureExitHelper(arActor);
 	if (mode - 1 <= 7) {
 		bool result = true;
-		Owner* owner = actor->owner;
-		if (owner && Actor_GetProcessLevel(actor) <= 1)
-			AIProcess_SetSitSleepState(owner, actor, 0);
+		Owner* owner = arActor->owner;
+		if (owner && Actor_GetProcessLevel(arActor) <= 1)
+			AIProcess_SetSitSleepState(owner, arActor, 0);
 		else
-			result = actor->source.Unk23(0);
+			result = arActor->source.Unk23(0);
 		return result;
 	}
 	return false;
@@ -3518,9 +3518,9 @@ bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedStrin
 
     BSPointerHandle pointerHandle;
     pointerHandle.handle = *selectedHandle;
-    RefWrap refrOut = { 0 };
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pointerHandle, (TESObjectREFR*&)refrOut.p);
-    RefWrap refr = refrOut;
+    RefWrap spref = { 0 };
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pointerHandle, (TESObjectREFR*&)spref.p);
+    RefWrap refr = spref;
 
     if (refr.p != 0) {
         TESObjectREFR_ReenableInputForPlayer(refr.p);
@@ -3576,15 +3576,15 @@ struct KillActorHandler {
 };
 
 // Resets the actor's current target.
-bool KillActorHandler::KillActorHandler_executeHandler(Actor* actor) {
-    void* target = ActorUtils_GetSynchronizedAnimationPartner(actor);
-    if (Actor_IsDeferredKill(actor)) {
-        Process* process = reinterpret_cast<ActorAccess*>(actor)->process;
+bool KillActorHandler::KillActorHandler_executeHandler(Actor* arActor) {
+    void* target = ActorUtils_GetSynchronizedAnimationPartner(arActor);
+    if (Actor_IsDeferredKill(arActor)) {
+        Process* process = reinterpret_cast<ActorAccess*>(arActor)->process;
         if (process) {
             AIProcess_ResetDeferredKillStatus(process);
         }
     }
-    Actor_Kill(actor, target, 0.0f, true, target != 0);
+    Actor_Kill(arActor, target, 0.0f, true, target != 0);
     return true;
 }
 }   // namespace ns_KillActorHandler_executeHandler
@@ -3605,9 +3605,9 @@ struct HeadTrackingOnHandlerActorView {
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (HeadTrackingOnHandler). It
 // sets bit 0x80000000 of the actor's +0x130 flags and reports the event handled.
-bool ExecuteHandler(HeadTrackingOnHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(HeadTrackingOnHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    reinterpret_cast<HeadTrackingOnHandlerActorView*>(&actor)->flags130 |= 0x80000000u;
+    reinterpret_cast<HeadTrackingOnHandlerActorView*>(&arActor)->flags130 |= 0x80000000u;
     return true;
 }
 }   // namespace ns_HeadTrackingOnHandler_executeHandler
@@ -3624,9 +3624,9 @@ void Actor_TurnOffHeadtracking(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (HeadTrackingOffHandler). The animation-event handler calls Actor_TurnOffHeadtracking on the actor and reports the event handled.
-bool ExecuteHandler(HeadTrackingOffHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(HeadTrackingOffHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_TurnOffHeadtracking(&actor);
+    Actor_TurnOffHeadtracking(&arActor);
     return true;
 }
 }   // namespace ns_HeadTrackingOffHandler_executeHandler
@@ -3647,9 +3647,9 @@ struct HeadTrackingRotationOnHandlerActorView {
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (HeadTrackingRotationOnHandler). It
 // sets bit 0x100000 of the actor's +0x134 flags and reports the event handled.
-bool ExecuteHandler(HeadTrackingRotationOnHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(HeadTrackingRotationOnHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    reinterpret_cast<HeadTrackingRotationOnHandlerActorView*>(&actor)->flags134 |= 0x100000u;
+    reinterpret_cast<HeadTrackingRotationOnHandlerActorView*>(&arActor)->flags134 |= 0x100000u;
     return true;
 }
 }   // namespace ns_HeadTrackingRotationOnHandler_executeHandler
@@ -3670,9 +3670,9 @@ struct HeadTrackingRotationOffHandlerActorView {
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (HeadTrackingRotationOffHandler). It
 // clears bit 0x100000 of the actor's +0x134 flags and reports the event handled.
-bool ExecuteHandler(HeadTrackingRotationOffHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(HeadTrackingRotationOffHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    reinterpret_cast<HeadTrackingRotationOffHandlerActorView*>(&actor)->flags134 &= ~0x100000u;
+    reinterpret_cast<HeadTrackingRotationOffHandlerActorView*>(&arActor)->flags134 &= ~0x100000u;
     return true;
 }
 }   // namespace ns_HeadTrackingRotationOffHandler_executeHandler
@@ -3759,9 +3759,9 @@ void TaskQueueInterface_QueueActorSetFlyState(HandlerTargetManager* manager, Act
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (FlightLandHandler). Hands
 // the actor to TaskQueueInterface_pInstance through TaskQueueInterface_QueueActorSetFlyState and reports the event handled.
-bool ExecuteHandler(FlightLandHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(FlightLandHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, &actor, 0);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, &arActor, 0);
     return true;
 }
 }   // namespace ns_FlightLandHandler_executeHandler
@@ -3770,9 +3770,9 @@ bool ExecuteHandler(FlightLandHandler* handler, Actor& actor, const BSFixedStrin
 namespace ns_FlightLandEndHandler_executeHandler {
 void Actor_EndDeferredKill(void*, int);
 
-bool FlightLandEndHandler_executeHandler(void*, void* object)
+bool FlightLandEndHandler_executeHandler(void*, void* arActor)
 {
-    Actor_EndDeferredKill(object, 0);
+    Actor_EndDeferredKill(arActor, 0);
     return true;
 }
 }   // namespace ns_FlightLandEndHandler_executeHandler
@@ -3806,9 +3806,9 @@ void Actor_StartFlightAction(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (FlightActionEntryEndHandler). The animation-event handler calls Actor_StartFlightAction on the actor and reports the event handled.
-bool ExecuteHandler(FlightActionEntryEndHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(FlightActionEntryEndHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_StartFlightAction(&actor);
+    Actor_StartFlightAction(&arActor);
     return true;
 }
 }   // namespace ns_FlightActionEntryEndHandler_executeHandler
@@ -3827,9 +3827,9 @@ void TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(Handle
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (FlightActionEndHandler). Hands
 // the actor to TaskQueueInterface_pInstance through TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest and reports the event handled.
-bool ExecuteHandler(FlightActionEndHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(FlightActionEndHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(TaskQueueInterface_pInstance, &actor, 0);
+    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(TaskQueueInterface_pInstance, &arActor, 0);
     return true;
 }
 }   // namespace ns_FlightActionEndHandler_executeHandler
@@ -3839,9 +3839,9 @@ namespace ns_FlightActionGrabHandler_executeHandler {
 class FlightActionGrabHandler;
 void FlightActionHelper_ConfigureConstraint(void*, void*, unsigned char);
 
-void FlightActionGrabHandler_executeHandler(FlightActionGrabHandler* apArg1, void* apArg2, void* apArg3)
+void FlightActionGrabHandler_executeHandler(FlightActionGrabHandler* apArg1, void* arActor, void* arPayload)
 {
-    FlightActionHelper_ConfigureConstraint(apArg2, apArg3, 1);
+    FlightActionHelper_ConfigureConstraint(arActor, arPayload, 1);
 }
 }   // namespace ns_FlightActionGrabHandler_executeHandler
 
@@ -3850,9 +3850,9 @@ namespace ns_FlightActionReleaseHandler_executeHandler {
 class FlightActionReleaseHandler;
 void FlightActionHelper_ConfigureConstraint(void*, void*, int);
 
-void FlightActionReleaseHandler_executeHandler(FlightActionReleaseHandler* apArg1, void* apArg2, void* apArg3)
+void FlightActionReleaseHandler_executeHandler(FlightActionReleaseHandler* apArg1, void* arActor, void* arPayload)
 {
-    FlightActionHelper_ConfigureConstraint(apArg2, apArg3, 0);
+    FlightActionHelper_ConfigureConstraint(arActor, arPayload, 0);
 }
 }   // namespace ns_FlightActionReleaseHandler_executeHandler
 
@@ -4776,9 +4776,9 @@ void Actor_BeginSummonBehavior(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (EndSummonAnimationHandler). The animation-event handler calls Actor_BeginSummonBehavior on the actor and reports the event handled.
-bool ExecuteHandler(EndSummonAnimationHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(EndSummonAnimationHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_BeginSummonBehavior(&actor);
+    Actor_BeginSummonBehavior(&arActor);
     return true;
 }
 }   // namespace ns_EndSummonAnimationHandler_executeHandler
@@ -4803,11 +4803,11 @@ struct DoNotInterruptAnimationHandler {
     bool executeHandler(const Actor& source);
 };
 
-bool DoNotInterruptAnimationHandler::executeHandler(const Actor& source)
+bool DoNotInterruptAnimationHandler::executeHandler(const Actor& arActor)
 {
-    if (source.pCurrentProcess) {
-        AIProcess_ToggleDonotInterruptAnimation(source.pCurrentProcess);
-        if (!AIProcess_GetDonotInterruptAnimation(source.pCurrentProcess) && AIProcess_IsQueueDialogueInterrupt(source.pCurrentProcess)) {
+    if (arActor.pCurrentProcess) {
+        AIProcess_ToggleDonotInterruptAnimation(arActor.pCurrentProcess);
+        if (!AIProcess_GetDonotInterruptAnimation(arActor.pCurrentProcess) && AIProcess_IsQueueDialogueInterrupt(arActor.pCurrentProcess)) {
             MenuTopicManager_TryToInterruptDialogueLine(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0x71);
         }
     }
@@ -5029,9 +5029,9 @@ public:
 	virtual void V203();
 };
 
-unsigned char DeathStopHandler_executeHandler(void*, Arg1* apArg1)
+unsigned char DeathStopHandler_executeHandler(void*, Arg1* arActor)
 {
-	apArg1->V203();
+	arActor->V203();
 	return 1;
 }
 }   // namespace ns_DeathStopHandler_executeHandler
@@ -5101,18 +5101,18 @@ void RefrInteraction_EndInteractionFinalize(Actor* actor);                      
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (StopMountCameraHandler). For an actor in state 4, stops the mount (with at most one of the counted things) or
 // sets state 0; then runs the final update and reports the event handled.
-bool ExecuteHandler(StopMountCameraHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(StopMountCameraHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    MountCameraActorView* view = reinterpret_cast<MountCameraActorView*>(&actor);
+    MountCameraActorView* view = reinterpret_cast<MountCameraActorView*>(&arActor);
     if (view->state.v36() == 4) {
         void* mount = view->unk300;
-        if (mount && Actor_GetProcessLevel(&actor) <= 1) {
-            AIProcess_SetSitSleepState(mount, &actor, 0);
+        if (mount && Actor_GetProcessLevel(&arActor) <= 1) {
+            AIProcess_SetSitSleepState(mount, &arActor, 0);
         } else {
             view->state.v35(0);
         }
     }
-    RefrInteraction_EndInteractionFinalize(&actor);
+    RefrInteraction_EndInteractionFinalize(&arActor);
     return true;
 }
 }   // namespace ns_StopMountCameraHandler_executeHandler
@@ -5227,9 +5227,9 @@ void Actor_EndKillMove(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (KillMoveEndHandler). The animation-event handler calls Actor_EndKillMove on the actor and reports the event handled.
-bool ExecuteHandler(KillMoveEndHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(KillMoveEndHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_EndKillMove(&actor);
+    Actor_EndKillMove(&arActor);
     return true;
 }
 }   // namespace ns_KillMoveEndHandler_executeHandler
@@ -5252,9 +5252,9 @@ void AIProcess_QueueDeathDialogue(void* value);   // the handling of the actor's
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (DeathEmoteHandler). Runs
 // AIProcess_QueueDeathDialogue on the actor's +0x300 object when it has one and reports the event handled.
-bool ExecuteHandler(DeathEmoteHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(DeathEmoteHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    void* value = reinterpret_cast<DeathEmoteHandlerActorView*>(&actor)->unk300;
+    void* value = reinterpret_cast<DeathEmoteHandlerActorView*>(&arActor)->unk300;
     if (value) {
         AIProcess_QueueDeathDialogue(value);
     }
@@ -5292,11 +5292,11 @@ public:
     virtual bool executeHandler(Actor* ref);
 };
 
-bool RemoveRagdollHandler::executeHandler(Actor* ref)
+bool RemoveRagdollHandler::executeHandler(Actor* arActor)
 {
-    TESObjectCELL* cell = ref->pParentCell;
+    TESObjectCELL* cell = arActor->pParentCell;
     bhkWorld* world = cell ? cell->GetHavokWorld() : 0;
-    Ragdoll* ragdoll = Actor_GetRoot3D(ref);
+    Ragdoll* ragdoll = Actor_GetRoot3D(arActor);
     if (world && ragdoll)
         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, ragdoll);
     return true;
@@ -5331,9 +5331,9 @@ bool GetUpEndImpl(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (GetUpEndHandler). The animation-event handler returns what GetUpEndImpl reports for the actor.
-bool ExecuteHandler(GetUpEndHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(GetUpEndHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    return GetUpEndImpl(&actor);
+    return GetUpEndImpl(&arActor);
 }
 }   // namespace ns_GetUpEndHandler_executeHandler
 
@@ -5355,12 +5355,12 @@ struct Arg2
 Result0* BSAnimationGraphEventUtils_QStateExitPayload();
 unsigned char GetUpEndImpl(unsigned __int64);
 
-unsigned char RagdollAndGetUpHandler_executeHandler(void*, unsigned __int64 auiArg1, Arg2* apArg2)
+unsigned char RagdollAndGetUpHandler_executeHandler(void*, unsigned __int64 arActor, Arg2* arPayload)
 {
 	Result0* stateExitPayload = BSAnimationGraphEventUtils_QStateExitPayload();
-	if (apArg2->u0 == stateExitPayload->u0)
+	if (arPayload->u0 == stateExitPayload->u0)
 	{
-	return GetUpEndImpl(auiArg1);
+	return GetUpEndImpl(arActor);
 
 	}
 	return 1;
@@ -5587,9 +5587,9 @@ void TESObjectREFRSync_Remove(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (NPCDetachHandler). The animation-event handler calls TESObjectREFRSync_Remove on the actor and reports the event handled.
-bool ExecuteHandler(NPCDetachHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(NPCDetachHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    TESObjectREFRSync_Remove(&actor);
+    TESObjectREFRSync_Remove(&arActor);
     return true;
 }
 }   // namespace ns_NPCDetachHandler_executeHandler
@@ -5599,9 +5599,9 @@ namespace ns_EnableCharacterBumperHandler_executeHandler {
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueCharConBumperState(void* manager, void* argument, bool flag);
 
-bool EnableCharacterBumperHandler_executeHandler(void* unused, void* argument)
+bool EnableCharacterBumperHandler_executeHandler(void* unused, void* arActor)
 {
-    TaskQueueInterface_QueueCharConBumperState(TaskQueueInterface_pInstance, argument, true);
+    TaskQueueInterface_QueueCharConBumperState(TaskQueueInterface_pInstance, arActor, true);
     return true;
 }
 }   // namespace ns_EnableCharacterBumperHandler_executeHandler
@@ -5620,9 +5620,9 @@ void TaskQueueInterface_QueueCharConBumperState(HandlerTargetManager* manager, A
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (DisableCharacterBumperHandler). Hands
 // the actor to TaskQueueInterface_pInstance through TaskQueueInterface_QueueCharConBumperState and reports the event handled.
-bool ExecuteHandler(DisableCharacterBumperHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(DisableCharacterBumperHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    TaskQueueInterface_QueueCharConBumperState(TaskQueueInterface_pInstance, &actor, 0);
+    TaskQueueInterface_QueueCharConBumperState(TaskQueueInterface_pInstance, &arActor, 0);
     return true;
 }
 }   // namespace ns_DisableCharacterBumperHandler_executeHandler
@@ -5639,9 +5639,9 @@ void Actor_EnableCollision(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (EnableCollisionHandler). The animation-event handler calls Actor_EnableCollision on the actor and reports the event handled.
-bool ExecuteHandler(EnableCollisionHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(EnableCollisionHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_EnableCollision(&actor);
+    Actor_EnableCollision(&arActor);
     return true;
 }
 }   // namespace ns_EnableCollisionHandler_executeHandler
@@ -5658,9 +5658,9 @@ void Actor_DisableCollision(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (DisableCollisionHandler). The animation-event handler calls Actor_DisableCollision on the actor and reports the event handled.
-bool ExecuteHandler(DisableCollisionHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(DisableCollisionHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_DisableCollision(&actor);
+    Actor_DisableCollision(&arActor);
     return true;
 }
 }   // namespace ns_DisableCollisionHandler_executeHandler
@@ -5677,9 +5677,9 @@ void Actor_StartFloating(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (StartFloatingHandler). The animation-event handler calls Actor_StartFloating on the actor and reports the event handled.
-bool ExecuteHandler(StartFloatingHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(StartFloatingHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_StartFloating(&actor);
+    Actor_StartFloating(&arActor);
     return true;
 }
 }   // namespace ns_StartFloatingHandler_executeHandler
@@ -5696,9 +5696,9 @@ void Actor_StopFloating(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (StopFloatingHandler). The animation-event handler calls Actor_StopFloating on the actor and reports the event handled.
-bool ExecuteHandler(StopFloatingHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(StopFloatingHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    Actor_StopFloating(&actor);
+    Actor_StopFloating(&arActor);
     return true;
 }
 }   // namespace ns_StopFloatingHandler_executeHandler
@@ -5721,16 +5721,16 @@ public:
 
 // Resolves an animation object by name and, when it is one, registers it with
 // the object database. The handler reports success in every case.
-bool AnimationObjectLoadHandler::executeHandler(void* actor, void* name)
+bool AnimationObjectLoadHandler::executeHandler(void* arActor, void* arPayload)
 {
-    TESObjectANIO* entry = TESForm_GetFormByEditorID_BSFixedString(name);
+    TESObjectANIO* entry = TESForm_GetFormByEditorID_BSFixedString(arPayload);
     if (entry && entry->cFormType == 0x56) {
         uint32_t id;
         void* database = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
-        AnimationObjects_QueueAnimationObject(database, TESObjectREFR_GetHandle(actor, &id), entry);
+        AnimationObjects_QueueAnimationObject(database, TESObjectREFR_GetHandle(arActor, &id), entry);
         return true;
     }
-    BSFixedString_QLength(name);
+    BSFixedString_QLength(arPayload);
     return true;
 }
 }   // namespace ns_AnimationObjectLoadHandler_executeHandler
@@ -5773,14 +5773,14 @@ void BSFixedString_QLength(const BSFixedString& text);                // reports
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (AnimationObjectDrawHandler). Draws the animation object named by the event's tag for the actor, or reports it.
-bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& arActor, const BSFixedString& arPayload)
 {
-    AnimObjectForm* object = TESForm_GetFormByEditorID_BSFixedString(tag);
+    AnimObjectForm* object = TESForm_GetFormByEditorID_BSFixedString(arPayload);
     if (object && object->formType == 0x56) {
         AnimObjectManager* manager = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
-        manager->AnimationObjects_DrawAnimationObject(reinterpret_cast<AnimObjectActorView&>(actor).TESObjectREFR_GetHandle(), object);
+        manager->AnimationObjects_DrawAnimationObject(reinterpret_cast<AnimObjectActorView&>(arActor).TESObjectREFR_GetHandle(), object);
     } else {
-        BSFixedString_QLength(tag);
+        BSFixedString_QLength(arPayload);
     }
     return true;
 }
@@ -5917,13 +5917,13 @@ void bhkCharacterController_Jump(bhkCharacterController* controller, float value
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (JumpAnimEventHandler). Starts the jump on the actor's character controller with the scaled jump value (scaled again
 // in state 5 without flag bit 1) and reports the event handled.
-bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    bhkCharacterController* controller = Actor_GetCharController(&actor);
-    if (controller && controller->GetWorldImpl() && !Actor_IsOnMount(&actor)) {
+    bhkCharacterController* controller = Actor_GetCharController(&arActor);
+    if (controller && controller->GetWorldImpl() && !Actor_IsOnMount(&arActor)) {
         float scale = fJumpHeightMin_uValue_str;
-        float value = TESObjectREFR_GetScale(&actor) * scale;
-        if (hknpCharacterContext_getState(controller->unk2A0) == 5 && !reinterpret_cast<JumpActorView*>(&actor)->TestFlag(1)) {
+        float value = TESObjectREFR_GetScale(&arActor) * scale;
+        if (hknpCharacterContext_getState(controller->unk2A0) == 5 && !reinterpret_cast<JumpActorView*>(&arActor)->TestFlag(1)) {
             value *= fJumpSwimmingMult_uValue_str;
         }
         bhkCharacterController_Jump(controller, value);
@@ -6017,9 +6017,9 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& acto
         ReferenceHandle returnedHandle;
         const ReferenceHandle* handle = process->AIProcess_GetCurrentProcessIdleTarget(&returnedHandle);
 
-        ReferenceLookup lookup;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &lookup.reference);
-        const ReferenceLookup target = lookup;
+        ReferenceLookup sptarget;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &sptarget.reference);
+        const ReferenceLookup target = sptarget;
         if (package)
             AIProcess_SetupSpecialIdle(process, &actor, 0x35, package, true, target.reference);
         target.Release();
@@ -6034,9 +6034,9 @@ extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueStartAnimatedCamera(void*, void*, int);
 
-bool AnimatedCameraStartHandler_executeHandler(void*, void*, void* object)
+bool AnimatedCameraStartHandler_executeHandler(void*, void*, void* arPayload)
 {
-    TaskQueueInterface_QueueStartAnimatedCamera(TaskQueueInterface_pInstance, object, 0);
+    TaskQueueInterface_QueueStartAnimatedCamera(TaskQueueInterface_pInstance, arPayload, 0);
     return true;
 }
 }   // namespace ns_AnimatedCameraStartHandler_executeHandler
@@ -6047,9 +6047,9 @@ extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueStartAnimatedCamera(void*, void*, bool);
 
-bool AnimatedCameraDeltaStartHandler_executeHandler(void*, void*, void* object)
+bool AnimatedCameraDeltaStartHandler_executeHandler(void*, void*, void* arPayload)
 {
-    TaskQueueInterface_QueueStartAnimatedCamera(TaskQueueInterface_pInstance, object, true);
+    TaskQueueInterface_QueueStartAnimatedCamera(TaskQueueInterface_pInstance, arPayload, true);
     return true;
 }
 }   // namespace ns_AnimatedCameraDeltaStartHandler_executeHandler
@@ -6347,13 +6347,13 @@ void ActorState_SetGunState(ActorState* state, uint32_t kind, bool on);  // sets
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (ReloadStateChangeHandler). Sets or clears reload state 4 for the two reload tags and reports the event handled.
-bool ExecuteHandler(ReloadStateChangeHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(ReloadStateChangeHandler* handler, Actor& arActor, const BSFixedString& arPayload)
 {
-    ReloadActorView* view = reinterpret_cast<ReloadActorView*>(&actor);
-    if (SameReloadTag(tag, *BSAnimationGraphEventUtils_QStateEnterPayload())) {
+    ReloadActorView* view = reinterpret_cast<ReloadActorView*>(&arActor);
+    if (SameReloadTag(arPayload, *BSAnimationGraphEventUtils_QStateEnterPayload())) {
         ActorState_SetGunState(&view->state, 4, true);
         view->state.SetReloadingImpl(true);
-    } else if (SameReloadTag(tag, *BSAnimationGraphEventUtils_QStateExitPayload())) {
+    } else if (SameReloadTag(arPayload, *BSAnimationGraphEventUtils_QStateExitPayload())) {
         ActorState_SetGunState(&view->state, 4, false);
         view->state.SetReloadingImpl(false);
     }
@@ -6698,9 +6698,9 @@ bool ReloadCompleteHandler::executeHandler(Actor& arActor, const BSFixedString& 
 namespace ns_SightedStateChangeHandler_executeHandler {
 void HandleSightedStageChangeEvent(void*, void*);
 
-bool SightedStateChangeHandler_executeHandler(void*, void* object, void* object2)
+bool SightedStateChangeHandler_executeHandler(void*, void* arActor, void* arPayload)
 {
-    HandleSightedStageChangeEvent(object, object2);
+    HandleSightedStageChangeEvent(arActor, arPayload);
     return true;
 }
 }   // namespace ns_SightedStateChangeHandler_executeHandler
@@ -6870,10 +6870,10 @@ struct PlayerSightedStateChangeHandler {
 };
 
 // Adds the form unless the player is in the special state and it is the current form.
-bool PlayerSightedStateChangeHandler::PlayerSightedStateChangeHandler_executeHandler(TargetList* list, TESForm** form) {
+bool PlayerSightedStateChangeHandler::PlayerSightedStateChangeHandler_executeHandler(TargetList* arActor, TESForm** arPayload) {
     PlayerCharacter* player = pPlayer_2;
-    if (!(player->playerFlags & 2) || player->IsInCombatState() || *form != *BSAnimationGraphEventUtils_QStateExitPayload()) {
-        HandleSightedStageChangeEvent(list, form);
+    if (!(player->playerFlags & 2) || player->IsInCombatState() || *arPayload != *BSAnimationGraphEventUtils_QStateExitPayload()) {
+        HandleSightedStageChangeEvent(arActor, arPayload);
     }
     return true;
 }
@@ -6992,12 +6992,12 @@ void AttackStateChangeHandler_HandleAttackStateChange(AttackStateChangeHandler* 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (AttackStateChangeHandler). Applies the attack-state change for the actor's current state and reports the event
 // handled.
-bool ExecuteHandler(AttackStateChangeHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(AttackStateChangeHandler* handler, Actor& arActor, const BSFixedString& arPayload)
 {
     AttackStateValue value;
     BGSObjectInstance_ctor_TESForm(&value, 0, 0);
     uint32_t state;
-    AttackStateChangeHandler_HandleAttackStateChange(handler, &actor, tag, *Actor_GetWeaponEquipIndex(&actor, &state, &value));
+    AttackStateChangeHandler_HandleAttackStateChange(handler, &arActor, arPayload, *Actor_GetWeaponEquipIndex(&arActor, &state, &value));
     AttackStateRefCounted* owner = value.owner;
     if (owner && _InterlockedDecrement(&owner->refCount) == 0) {
         owner->DeletingDestructor(1);
@@ -7018,9 +7018,9 @@ void AttackStateChangeHandler_HandleAttackStateChange(AttackStateChangeHandler0*
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (AttackStateChangeHandler0). Runs the shared attack-state handling for state 0 and reports the event handled.
-bool ExecuteHandler(AttackStateChangeHandler0* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(AttackStateChangeHandler0* handler, Actor& arActor, const BSFixedString& arPayload)
 {
-    AttackStateChangeHandler_HandleAttackStateChange(handler, actor, tag, 0);
+    AttackStateChangeHandler_HandleAttackStateChange(handler, arActor, arPayload, 0);
     return true;
 }
 }   // namespace ns_AttackStateChangeHandler0_executeHandler
@@ -7030,9 +7030,9 @@ namespace ns_AttackStateChangeHandler1_executeHandler {
 class AttackStateChangeHandler1;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler1_executeHandler(AttackStateChangeHandler1* a, void* b, void* c)
+bool AttackStateChangeHandler1_executeHandler(AttackStateChangeHandler1* a, void* arActor, void* arPayload)
 {
-    AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 1);
+    AttackStateChangeHandler_HandleAttackStateChange(a, arActor, arPayload, 1);
     return true;
 }
 }   // namespace ns_AttackStateChangeHandler1_executeHandler
@@ -7042,9 +7042,9 @@ namespace ns_AttackStateChangeHandler2_executeHandler {
 class AttackStateChangeHandler2;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler2_executeHandler(AttackStateChangeHandler2* a, void* b, void* c)
+bool AttackStateChangeHandler2_executeHandler(AttackStateChangeHandler2* a, void* arActor, void* arPayload)
 {
-    AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 2);
+    AttackStateChangeHandler_HandleAttackStateChange(a, arActor, arPayload, 2);
     return true;
 }
 }   // namespace ns_AttackStateChangeHandler2_executeHandler
@@ -7054,9 +7054,9 @@ namespace ns_AttackStateChangeHandler3_executeHandler {
 class AttackStateChangeHandler3;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler3_executeHandler(AttackStateChangeHandler3* a, void* b, void* c)
+bool AttackStateChangeHandler3_executeHandler(AttackStateChangeHandler3* a, void* arActor, void* arPayload)
 {
-    AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 3);
+    AttackStateChangeHandler_HandleAttackStateChange(a, arActor, arPayload, 3);
     return true;
 }
 }   // namespace ns_AttackStateChangeHandler3_executeHandler
@@ -7066,9 +7066,9 @@ namespace ns_AttackStateChangeHandler4_executeHandler {
 class AttackStateChangeHandler4;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler4_executeHandler(AttackStateChangeHandler4* a, void* b, void* c)
+bool AttackStateChangeHandler4_executeHandler(AttackStateChangeHandler4* a, void* arActor, void* arPayload)
 {
-    AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 4);
+    AttackStateChangeHandler_HandleAttackStateChange(a, arActor, arPayload, 4);
     return true;
 }
 }   // namespace ns_AttackStateChangeHandler4_executeHandler
@@ -7110,12 +7110,12 @@ public:
     virtual bool executeHandler(Actor& actor, const BSFixedString& event);
 };
 
-bool AlertStateChangeHandler::executeHandler(Actor& actor, const BSFixedString& event)
+bool AlertStateChangeHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
-    if (event.pData == *BSAnimationGraphEventUtils_QStateEnterPayload())
-        Actor_SetGunState(&actor, 3, true);
-    else if (event.pData == *BSAnimationGraphEventUtils_QStateExitPayload())
-        Actor_SetGunState(&actor, 3, false);
+    if (arPayload.pData == *BSAnimationGraphEventUtils_QStateEnterPayload())
+        Actor_SetGunState(&arActor, 3, true);
+    else if (arPayload.pData == *BSAnimationGraphEventUtils_QStateExitPayload())
+        Actor_SetGunState(&arActor, 3, false);
     return true;
 }
 }   // namespace ns_AlertStateChangeHandler_executeHandler
@@ -7126,12 +7126,12 @@ extern void** BSAnimationGraphEventUtils_QStateEnterPayload();
 extern void** BSAnimationGraphEventUtils_QStateExitPayload();
 extern void Actor_SetGunState(void* object, unsigned int flag, bool enabled);
 // src: reasoned name; toggles object flag 5 for paired interned-string events.
-bool HandlePairedObjectFlagEvent(void* handler, void* object, void* const* event)
+bool HandlePairedObjectFlagEvent(void* handler, void* arActor, void* const* arPayload)
 {
-    if (*event == *BSAnimationGraphEventUtils_QStateEnterPayload())
-        Actor_SetGunState(object, 5, true);
-    else if (*event == *BSAnimationGraphEventUtils_QStateExitPayload())
-        Actor_SetGunState(object, 5, false);
+    if (*arPayload == *BSAnimationGraphEventUtils_QStateEnterPayload())
+        Actor_SetGunState(arActor, 5, true);
+    else if (*arPayload == *BSAnimationGraphEventUtils_QStateExitPayload())
+        Actor_SetGunState(arActor, 5, false);
     return true;
 }
 }   // namespace ns_ReadyStateChangeHandler_executeHandler
@@ -7143,21 +7143,21 @@ void* BSAnimationGraphEventUtils_QStateEnterPayload();
 void* BSAnimationGraphEventUtils_QStateExitPayload();
 void Actor_SetGunState(void* object, int flags, bool value);
 
-bool GunDownStateChangeHandler_executeHandler(GunDownStateChangeHandler* unused, void* object, uint64_t* expected)
+bool GunDownStateChangeHandler_executeHandler(GunDownStateChangeHandler* unused, void* arActor, uint64_t* arPayload)
 {
     (void)unused;
     uint64_t* first = (uint64_t*)BSAnimationGraphEventUtils_QStateEnterPayload();
     uint64_t value = *first;
-    if (*expected == value)
+    if (*arPayload == value)
     {
-        Actor_SetGunState(object, 2, true);
+        Actor_SetGunState(arActor, 2, true);
     }
     else
     {
         uint64_t* second = (uint64_t*)BSAnimationGraphEventUtils_QStateExitPayload();
-        if (*expected == *second)
+        if (*arPayload == *second)
         {
-            Actor_SetGunState(object, 2, false);
+            Actor_SetGunState(arActor, 2, false);
         }
     }
     return true;
@@ -7516,13 +7516,13 @@ struct PlayerSneakStateChangeHandler {
     virtual bool PlayerSneakStateChangeHandler_executeHandler(Actor& actor, const BSFixedString& event);
 };
 
-bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler(Actor& actor, const BSFixedString& event)
+bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
     if (!(pPlayer_2->flags & 2)) {
-        if (event.pData == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
-            actor.SetSneaking(true);
-        else if (event.pData == BSAnimationGraphEventUtils_QStateExitPayload()->value)
-            actor.SetSneaking(false);
+        if (arPayload.pData == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
+            arActor.SetSneaking(true);
+        else if (arPayload.pData == BSAnimationGraphEventUtils_QStateExitPayload()->value)
+            arActor.SetSneaking(false);
     }
     return true;
 }
@@ -7535,9 +7535,9 @@ extern void* pPlayer_2;
 
 void PlayerCharacter_DoLoopingActivate(void*);
 
-bool LoopingActivateHandler_executeHandler(void*, void* value2)
+bool LoopingActivateHandler_executeHandler(void*, void* arActor)
 {
-    if (value2 == TESObjectREFR_pPlayerRefr) {
+    if (arActor == TESObjectREFR_pPlayerRefr) {
         PlayerCharacter_DoLoopingActivate(pPlayer_2);
     }
     return true;
@@ -7549,9 +7549,9 @@ namespace ns_UncullBoneHandler_executeHandler {
 class UncullBoneHandler;
 void TESObjectREFR_SetBoneCulled(void*, void*, int);
 
-void UncullBoneHandler_executeHandler(UncullBoneHandler* apArg1, void* apArg2, void* apArg3)
+void UncullBoneHandler_executeHandler(UncullBoneHandler* apArg1, void* arActor, void* arPayload)
 {
-    TESObjectREFR_SetBoneCulled(apArg2, apArg3, 0);
+    TESObjectREFR_SetBoneCulled(arActor, arPayload, 0);
 }
 }   // namespace ns_UncullBoneHandler_executeHandler
 
@@ -7584,7 +7584,7 @@ struct CullFurnitureBoneHandler {
     virtual bool executeHandler(Actor& actor, void* arg);
 };
 
-bool CullFurnitureBoneHandler::executeHandler(Actor& actor, void* arg)
+bool CullFurnitureBoneHandler::executeHandler(Actor& actor, void* arPayload)
 {
     uint32_t tmp;
     uint32_t a, b;
@@ -7596,12 +7596,12 @@ bool CullFurnitureBoneHandler::executeHandler(Actor& actor, void* arg)
         b = BSUntypedPointerHandle_21_5_hNull;
         src = &b;
     }
-    uint32_t handle = *src;
-    Reference* held = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &held);
-    Reference* ref = held;
+    uint32_t curFur = *src;
+    Reference* spfurptr = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&curFur, &spfurptr);
+    Reference* ref = spfurptr;
     if (ref) {
-        bool result = TESObjectREFR_SetBoneCulled(ref, arg, true);
+        bool result = TESObjectREFR_SetBoneCulled(ref, arPayload, true);
         RefCounted* c = &ref->handleRef;
         if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
             c->DeleteThis();
@@ -7640,7 +7640,7 @@ struct UncullFurnitureBoneHandler {
     virtual bool executeHandler(Actor& actor, void* arg);
 };
 
-bool UncullFurnitureBoneHandler::executeHandler(Actor& actor, void* arg)
+bool UncullFurnitureBoneHandler::executeHandler(Actor& actor, void* arPayload)
 {
     uint32_t tmp;
     uint32_t a, b;
@@ -7652,12 +7652,12 @@ bool UncullFurnitureBoneHandler::executeHandler(Actor& actor, void* arg)
         b = BSUntypedPointerHandle_21_5_hNull;
         src = &b;
     }
-    uint32_t handle = *src;
-    Reference* held = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &held);
-    Reference* ref = held;
+    uint32_t curFur = *src;
+    Reference* spfurptr = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&curFur, &spfurptr);
+    Reference* ref = spfurptr;
     if (ref) {
-        bool result = TESObjectREFR_SetBoneCulled(ref, arg, 0);
+        bool result = TESObjectREFR_SetBoneCulled(ref, arPayload, 0);
         RefCounted* c = &ref->handleRef;
         if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
             c->DeleteThis();
@@ -7676,10 +7676,10 @@ struct Actor
     AIProcess*   pCurrentProcess;
 };
 extern "C" bool AIProcess_SetWeaponBonesCulled(void* a1, void* a2, bool a3, int a4);
-bool CullWeaponsHandler_executeHandler(void* self, Actor* obj)
+bool CullWeaponsHandler_executeHandler(void* self, Actor* arActor)
 {
-    void* p = obj->pCurrentProcess;
-    if (p && AIProcess_SetWeaponBonesCulled(p, obj, true, 1))
+    void* p = arActor->pCurrentProcess;
+    if (p && AIProcess_SetWeaponBonesCulled(p, arActor, true, 1))
         return true;
     return false;
 }
@@ -7697,12 +7697,12 @@ struct Arg1
 
 unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64, Arg1*, unsigned int, unsigned int);
 
-unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* apArg1)
+unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* arActor)
 {
-	unsigned __int64 u3002 = apArg1->u300;
+	unsigned __int64 u3002 = arActor->u300;
 	if (u3002)
 	{
-	unsigned char setWeaponBonesCulled = AIProcess_SetWeaponBonesCulled(u3002, apArg1, 0, 1);
+	unsigned char setWeaponBonesCulled = AIProcess_SetWeaponBonesCulled(u3002, arActor, 0, 1);
 	unsigned __int64 v1 = setWeaponBonesCulled;
 	if ((unsigned char)v1)
 	{
@@ -7812,10 +7812,10 @@ struct Actor
 extern "C" void AIProcess_SetActivateReady(void* pTarget, bool bFlag);
 
 // Runs the holder's target when it is present.  src: reasoned name
-bool PerformActivationHandler_executeHandler(void* pUnused, Actor* pHolder)
+bool PerformActivationHandler_executeHandler(void* pUnused, Actor* arActor)
 {
-    if (pHolder->pCurrentProcess != NULL)
-        AIProcess_SetActivateReady(pHolder->pCurrentProcess, true);
+    if (arActor->pCurrentProcess != NULL)
+        AIProcess_SetActivateReady(arActor->pCurrentProcess, true);
     return true;
 }
 }   // namespace ns_PerformActivationHandler_executeHandler
@@ -7877,7 +7877,7 @@ int ActorEquipManager_EquipObject(__int64, __int64, __int64, int, int, __int64, 
 __int64 PlayerCharacter_GetActorDoingPlayerCommand(__int64);
 unsigned char PlayerCharacter_SetActorDoingPlayerCommand(__int64, int);
 
-unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
+unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActor)
 {
     struct Locals {
         __int64 first;
@@ -7894,7 +7894,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
     __int64 ptr3;
     __int64 ptr4;
     ptr = StealthBoyObject_pForm;
-    if (value == TESObjectREFR_pPlayerRefr) {
+    if (arActor == TESObjectREFR_pPlayerRefr) {
         value2 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
         value3 = value2;
     } else {
@@ -7918,10 +7918,10 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
                     return result;
                 }
             }
-            ptr3 = TESObjectREFR_HasObjectId(value, (unsigned int)*(int*)(ptr + 0x14), 0);
+            ptr3 = TESObjectREFR_HasObjectId(arActor, (unsigned int)*(int*)(ptr + 0x14), 0);
             if ((unsigned char)ptr3 != 0) {
                 BGSObjectInstance_ctor_TESForm((__int64)&locals.third, ptr, 0);
-                ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);
+                ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arActor, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);
                 ptr4 = locals.fourth;
                 if (ptr4 != 0) {
                     ptr3 = (unsigned int)(int)_InterlockedExchangeAdd((long*)(ptr4 + 8), (long)(int)((unsigned int)ptr3 | -1)) - 1;
@@ -7930,7 +7930,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
                     }
                 }
             }
-            if (value == TESObjectREFR_pPlayerRefr) {
+            if (arActor == TESObjectREFR_pPlayerRefr) {
                 ptr3 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
                 *(__int64*)(ptr3 + 0x1b0) = 0;
             }
@@ -7985,7 +7985,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
         const char* pCur = arPayload.QString();
         const char* pTok = arPayload.QString();
         iField = 0;
-        char buf[260];
+        char ptmpBuf[260];
 
         do {
             if (pCur == nullptr)
@@ -7996,14 +7996,14 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
                 unsigned int uiLen = (unsigned int)(pCur - pTok);
                 if (uiLen > 0x103)
                     uiLen = 0x103;
-                strncpy_s(buf, (size_t)uiLen + 1, pTok, uiLen);
-                buf[uiLen] = 0;
+                strncpy_s(ptmpBuf, (size_t)uiLen + 1, pTok, uiLen);
+                ptmpBuf[uiLen] = 0;
                 if (iField == 0) {
-                    fFade = (float)atof(buf);
+                    fFade = (float)atof(ptmpBuf);
                     iField = 1;
                 } else {
                     bFaded = true;
-                    uFadeTime = (unsigned short)atoi(buf);
+                    uFadeTime = (unsigned short)atoi(ptmpBuf);
                 }
                 pTok = pCur;
             }
@@ -8031,9 +8031,9 @@ void ActorSounds_StopAwakeSound(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (AwakeSoundStopHandler). The animation-event handler calls ActorSounds_StopAwakeSound on the actor and reports the event handled.
-bool ExecuteHandler(AwakeSoundStopHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(AwakeSoundStopHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    ActorSounds_StopAwakeSound(&actor);
+    ActorSounds_StopAwakeSound(&arActor);
     return true;
 }
 }   // namespace ns_AwakeSoundStopHandler_executeHandler
@@ -8050,9 +8050,9 @@ void ActorSounds_PauseAwakeSound(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (AwakeSoundPauseHandler). The animation-event handler calls ActorSounds_PauseAwakeSound on the actor and reports the event handled.
-bool ExecuteHandler(AwakeSoundPauseHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(AwakeSoundPauseHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    ActorSounds_PauseAwakeSound(&actor);
+    ActorSounds_PauseAwakeSound(&arActor);
     return true;
 }
 }   // namespace ns_AwakeSoundPauseHandler_executeHandler
@@ -8069,9 +8069,9 @@ void ActorSounds_ResumeAwakeSound(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (AwakeSoundResumeHandler). The animation-event handler calls ActorSounds_ResumeAwakeSound on the actor and reports the event handled.
-bool ExecuteHandler(AwakeSoundResumeHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(AwakeSoundResumeHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    ActorSounds_ResumeAwakeSound(&actor);
+    ActorSounds_ResumeAwakeSound(&arActor);
     return true;
 }
 }   // namespace ns_AwakeSoundResumeHandler_executeHandler
@@ -8170,22 +8170,22 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
     BSPointerHandle actorHandle;
     TESObjectREFR_GetHandle(&actor, &actorHandle);
 
-    BSScrapArray array;
-    array.unk00 = 0;
-    array.data = 0;
-    array.capacity = 0;
-    BSTArrayBase_ctor(&array.base);
+    BSScrapArray sceneCharacterArray;
+    sceneCharacterArray.unk00 = 0;
+    sceneCharacterArray.data = 0;
+    sceneCharacterArray.capacity = 0;
+    BSTArrayBase_ctor(&sceneCharacterArray.base);
 
     BSPointerHandle handleCopy = actorHandle;
     TESObjectREFR* greeter = 0;
-    if (BGSSynchronizedAnimationManager_FindSceneCharacters(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, &handleCopy, &array)) {
-        for (uint32_t index = 0; index < array.base.size; ++index) {
+    if (BGSSynchronizedAnimationManager_FindSceneCharacters(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, &handleCopy, &sceneCharacterArray)) {
+        for (uint32_t index = 0; index < sceneCharacterArray.base.size; ++index) {
             if (greeter) break;
-            BSPointerHandle& handle = array.data[index];
+            BSPointerHandle& handle = sceneCharacterArray.data[index];
             if (handle.value == actorHandle.value) continue;
-            TESObjectREFR* smartPointer = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &smartPointer);
-            TESObjectREFR* target = smartPointer;
+            TESObjectREFR* spattacker = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &spattacker);
+            TESObjectREFR* target = spattacker;
             if (!target) continue;
             RefCounted* refObj = &target->refObj;
             greeter = (target->cFormType == 0x41) ? target : 0;
@@ -8196,11 +8196,11 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
 
     AIProcess_ProcessGreet_DIALOGUE_TYPE(actor.aiProcess, &actor, 3, 45, greeter, 0, false, false, false, false);
 
-    if (array.data) {
-        BSScrapArrayAllocator_Deallocate(&array);
-        array.base.size = 0;
+    if (sceneCharacterArray.data) {
+        BSScrapArrayAllocator_Deallocate(&sceneCharacterArray);
+        sceneCharacterArray.base.size = 0;
     }
-    BSTArrayBase_dtor(&array.base);
+    BSTArrayBase_dtor(&sceneCharacterArray.base);
     return true;
 }
 }   // namespace ns_PairedAttackDialogueHandler_executeHandler
@@ -8546,9 +8546,9 @@ void AIProcess_CallVampireFeedAttack(void* value);   // the handling of the acto
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI (SandManKillHandler). Runs
 // AIProcess_CallVampireFeedAttack on the actor's +0x300 object when it has one and reports the event handled.
-bool ExecuteHandler(SandManKillHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(SandManKillHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    void* value = reinterpret_cast<SandManKillHandlerActorView*>(&actor)->unk300;
+    void* value = reinterpret_cast<SandManKillHandlerActorView*>(&arActor)->unk300;
     if (value) {
         AIProcess_CallVampireFeedAttack(value);
     }
@@ -8795,12 +8795,12 @@ public:
 };
 
 // Clears the matching deferred-death state on the actor for either of the two sync events.
-bool SyncDeferDeathHandler::executeHandler(Actor& actor, const FixedString* eventName)
+bool SyncDeferDeathHandler::executeHandler(Actor& arActor, const FixedString* arPayload)
 {
-    if (eventName->data == BSAnimationGraphEventUtils_QStateEnterPayload()->data)
-        Actor_StartDeferredKill(&actor, false);
-    else if (eventName->data == BSAnimationGraphEventUtils_QStateExitPayload()->data)
-        Actor_EndDeferredKill(&actor, false);
+    if (arPayload->data == BSAnimationGraphEventUtils_QStateEnterPayload()->data)
+        Actor_StartDeferredKill(&arActor, false);
+    else if (arPayload->data == BSAnimationGraphEventUtils_QStateExitPayload()->data)
+        Actor_EndDeferredKill(&arActor, false);
     return true;
 }
 }   // namespace ns_SyncDeferDeathHandler_executeHandler
@@ -8812,9 +8812,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 void BGSSynchronizedAnimationManager_FlagActorForEarlyExit(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool SyncEarlyExitHandler_executeHandler(void* context, void* const& item)
+bool SyncEarlyExitHandler_executeHandler(void* context, void* const& arActor)
 {
-    BGSSynchronizedAnimationManager_FlagActorForEarlyExit(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, item);
+    BGSSynchronizedAnimationManager_FlagActorForEarlyExit(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, arActor);
     return true;
 }
 }   // namespace ns_SyncEarlyExitHandler_executeHandler
@@ -9006,18 +9006,18 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* sound, uint32_t flags, vo
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (PlayerFastEquipSoundHandler). Plays the equipped item's sound (the owner's, else the item's own) at the actor and
 // reports the event handled.
-bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    FastEquipResult result;
-    Actor_GetCurrentWeapon(&actor, &result, BGSEquipIndex_DEFAULT);
-    if (result.item) {
-        void* sound = result.owner ? result.owner->sound : result.item->sound;
+    FastEquipResult weapon;
+    Actor_GetCurrentWeapon(&arActor, &weapon, BGSEquipIndex_DEFAULT);
+    if (weapon.item) {
+        void* sound = weapon.owner ? weapon.owner->sound : weapon.item->sound;
         if (sound) {
-            FastEquipActorView* view = reinterpret_cast<FastEquipActorView*>(&actor);
+            FastEquipActorView* view = reinterpret_cast<FastEquipActorView*>(&arActor);
             BGSAudio_PlayOneShot_BGSSoundDescriptorForm(sound, 0, view->unk0D0, view->v140());
         }
     }
-    FastEquipRefCounted* owner = result.owner;
+    FastEquipRefCounted* owner = weapon.owner;
     if (owner && _InterlockedDecrement(&owner->refCount) == 0) {
         owner->DeletingDestructor(1);
     }
@@ -9039,10 +9039,10 @@ struct DesyncInteractionHandler
 };
 
 // src: PDB 1.10.155
-bool DesyncInteractionHandler::executeHandler(Actor& actor, const BSFixedString& formal)
+bool DesyncInteractionHandler::executeHandler(Actor& arActor, const BSFixedString& formal)
 {
     (void)formal;
-    RefrInteraction_Desync(&actor, true);
+    RefrInteraction_Desync(&arActor, true);
     return true;
 }
 }   // namespace ns_DesyncInteractionHandler_executeHandler
@@ -9156,24 +9156,24 @@ extern "C" void* BSFixedString_QString(void*);
 extern "C" int BSFixedString_QLength(void*, void*, void*);
 extern "C" int (*imp_atoi)(void*);
 
-void* GetEquipIndexFromPayload(Object2* apArg1, void* apArg2, void* apArg3)
+void* GetEquipIndexFromPayload(Object2* apArg1, void* arActor, void* arPayload)
 {
     int tmp;
     StackObj20 tmp2;
     int tmp3;
     tmp = 0;
-    int result = BSFixedString_QLength(apArg3, apArg2, apArg3);
+    int result = BSFixedString_QLength(arPayload, arActor, arPayload);
     void* value6;
     int value7;
     if (result == 0)
     {
         BGSObjectInstance_ctor_TESForm(&tmp2, 0, 0);
         value7 = 1;
-        value6 = Actor_GetWeaponEquipIndex(apArg2, &tmp3, &tmp2);
+        value6 = Actor_GetWeaponEquipIndex(arActor, &tmp3, &tmp2);
     }
     else
     {
-        void* result4 = BSFixedString_QString(apArg3);
+        void* result4 = BSFixedString_QString(arPayload);
         int result5 = imp_atoi(result4);
         tmp = result5;
         value6 = &tmp;
@@ -9222,7 +9222,7 @@ extern "C" int* Actor_GetCurrentMeleeAttackEquipIndex(void* context, int* out);
 extern "C" void BGSObjectInstance_ctor_TESForm(Temporary* object, int first, int second);
 extern "C" int* Actor_GetWeaponEquipIndex(void* context, int* out, Temporary* object);
 
-Result* GetMeleeEquipIndexFromPayload(Result* result, void* context, const char* text)
+Result* GetMeleeEquipIndexFromPayload(Result* result, void* arActor, const char* arPayload)
 {
     int flag = 0;
     int numeric = flag;
@@ -9232,10 +9232,10 @@ Result* GetMeleeEquipIndexFromPayload(Result* result, void* context, const char*
     int fallback;
     int* valuePtr;
 
-    if (BSFixedString_QLength(text) == 0)
-        valuePtr = Actor_GetCurrentMeleeAttackEquipIndex(context, &lookupOut);
+    if (BSFixedString_QLength(arPayload) == 0)
+        valuePtr = Actor_GetCurrentMeleeAttackEquipIndex(arActor, &lookupOut);
     else {
-        numeric = atoi(BSFixedString_QString(text));
+        numeric = atoi(BSFixedString_QString(arPayload));
         valuePtr = &numeric;
     }
 
@@ -9246,7 +9246,7 @@ Result* GetMeleeEquipIndexFromPayload(Result* result, void* context, const char*
     } else {
         BGSObjectInstance_ctor_TESForm(&temp, 0, 0);
         flag = 1;
-        valuePtr = Actor_GetWeaponEquipIndex(context, &parseOut, &temp);
+        valuePtr = Actor_GetWeaponEquipIndex(arActor, &parseOut, &temp);
     }
 
     result->value = *valuePtr;
@@ -9411,9 +9411,9 @@ struct Result0
 
 unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 
-unsigned char MagicEventHelper_ReleaseCastForActor(Actor& apThis, Arg1* apArg1)
+unsigned char MagicEventHelper_ReleaseCastForActor(Actor& arActor, Arg1* areSource)
 {
-	Result0* r0 = apThis.GetMagicCaster(apArg1->u0);
+	Result0* r0 = arActor.GetMagicCaster(areSource->u0);
 	Result0* v0 = r0;
 	if (v0)
 	{
@@ -9571,9 +9571,9 @@ public:
     bool MagicEventHelper_StartCastForActor(const uint32_t* id);
 };
 
-bool Actor::MagicEventHelper_StartCastForActor(const uint32_t* id)
+bool Actor::MagicEventHelper_StartCastForActor(const uint32_t* areSource)
 {
-    Obj* obj = Lookup(*id);
+    Obj* obj = Lookup(*areSource);
     if (obj && obj->type == 1) {
         MagicCaster_StartCharge(obj);
         return obj->field28 != 0 ? true : false;
@@ -9849,13 +9849,13 @@ static inline void* GetHandle(Pair* pair)
     return pair->actor->handle;
 }
 
-int32_t AnimationEventHandlers_lambda_88f31714_operator_call(Holder* self, Pair* pair)
+int32_t AnimationEventHandlers_lambda_88f31714_operator_call(Holder* self, Pair* arEquippedWeapon)
 {
-    if (pair->actor) {
-        if (GetHandle(pair)) {
+    if (arEquippedWeapon->actor) {
+        if (GetHandle(arEquippedWeapon)) {
             Owner* owner = self->owner;
             Sub* sub = &owner->sub;
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(GetHandle(pair), 0, sub, owner->GetContext());
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(GetHandle(arEquippedWeapon), 0, sub, owner->GetContext());
         }
     }
     return 1;
@@ -9889,11 +9889,11 @@ struct Cls_obj {
     Cls_vtbl* vtable;
 };
 
-extern "C" int AnimationEventHandlers_lambda_4ba64de5_operator_call(Cls_outer* self, Cls_arg* arg)
+extern "C" int AnimationEventHandlers_lambda_4ba64de5_operator_call(Cls_outer* self, Cls_arg* arEquippedWeapon)
 {
-    Cls_inner* r8 = arg->unk00;
+    Cls_inner* r8 = arEquippedWeapon->unk00;
     if (r8 != nullptr) {
-        Cls_inner* rax = arg->unk08;
+        Cls_inner* rax = arEquippedWeapon->unk08;
         void* rdx;
         if (rax != nullptr) {
             rdx = rax->unk40;
@@ -10017,7 +10017,7 @@ void bhkCharacterController_SetPosition_NiPoint3A(uint8_t*, uint8_t*);
 
 bool GetUpEndImpl(uint64_t arActor)
 {
-    uint32_t h10;
+    uint32_t igetupType;
     uint64_t t0;
     uint64_t r1;
     uint8_t* charController;
@@ -10028,7 +10028,7 @@ bool GetUpEndImpl(uint64_t arActor)
                 GetUpStartImpl(arActor);
             }
         }
-        ((void (*)(uint64_t, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)arActor + 0x48) + 0xa0))((arActor + (uint64_t)0x48), FixedStrings_strGetUpType, (uint8_t*)&h10);
+        ((void (*)(uint64_t, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)arActor + 0x48) + 0xa0))((arActor + (uint64_t)0x48), FixedStrings_strGetUpType, (uint8_t*)&igetupType);
         t0 = *(uint64_t*)((uint8_t*)(uint8_t*)arActor);
         r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x2d0))(arActor);
         if (((uint8_t)r1 != (uint8_t)0x0)) {
@@ -10039,8 +10039,8 @@ bool GetUpEndImpl(uint64_t arActor)
         }
         root3D = Actor_GetRoot3D((uint8_t*)arActor);
         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, root3D);
-        if ((h10 != 0)) {
-            if (((h10 - 1) <= 1)) {
+        if ((igetupType != 0)) {
+            if (((igetupType - 1) <= 1)) {
                 TaskQueueInterface_QueueActorClearKnock(TaskQueueInterface_pInstance, arActor, (uint8_t)0x1);
                 return true;
             } else {
@@ -10364,11 +10364,11 @@ public:
     void HandleSneakingEvent(LocalId* id);
 };
 
-void Object::HandleSneakingEvent(LocalId* id)
+void Object::HandleSneakingEvent(LocalId* arPayload)
 {
-    if (id->value == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
+    if (arPayload->value == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
         SetFlag(true);
-    else if (id->value == BSAnimationGraphEventUtils_QStateExitPayload()->value)
+    else if (arPayload->value == BSAnimationGraphEventUtils_QStateExitPayload()->value)
         SetFlag(false);
 }
 }   // namespace ns_HandleSneakingEvent
@@ -10384,9 +10384,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationEventHandlers_lambda_4357d07f_operator_call(HandleOwner* owner, void** handle)
+bool AnimationEventHandlers_lambda_4357d07f_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -10400,10 +10400,10 @@ namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_a2367a4c_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_a2367a4c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call
@@ -10413,10 +10413,10 @@ namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call
@@ -10437,10 +10437,10 @@ namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_37bc8f00_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_37bc8f00_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call
@@ -10451,9 +10451,9 @@ namespace ns_AnimationEventHandlers_lambda_4a618095_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AnimationEventHandlers_lambda_4a618095_operator_call(void*, void** handle)
+bool AnimationEventHandlers_lambda_4a618095_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4a618095_operator_call
@@ -10463,9 +10463,9 @@ namespace ns_AnimationEventHandlers_lambda_4a618095_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool AnimationEventHandlers_lambda_4a618095_helper_func_cdecl(void* entry)
+bool AnimationEventHandlers_lambda_4a618095_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4a618095_helper_func_cdecl
@@ -10477,10 +10477,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationEventHandlers_lambda_ec7c26de_operator_call(void* context, ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_ec7c26de_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -10497,10 +10497,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -10517,10 +10517,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationEventHandlers_lambda_b9970e79_operator_call(void* context, ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_b9970e79_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -10537,10 +10537,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -10566,9 +10566,9 @@ namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl(void* entry)
+bool AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl
@@ -10579,9 +10579,9 @@ namespace ns_AnimationEventHandlers_lambda_dbfea667_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool AnimationEventHandlers_lambda_dbfea667_operator_call(void*, void** handle)
+bool AnimationEventHandlers_lambda_dbfea667_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_dbfea667_operator_call
@@ -10591,9 +10591,9 @@ namespace ns_AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl(void* entry)
+bool AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl
@@ -10611,10 +10611,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int AnimationEventHandlers_lambda_3428d281_operator_call(TypeMatcher* matcher, Form** slot)
+int AnimationEventHandlers_lambda_3428d281_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call
@@ -10649,9 +10649,9 @@ struct Functor
     }
 };
 
-uint32_t AnimationEventHandlers_lambda_8edccceb_operator_call(Functor* self, Form** form)
+uint32_t AnimationEventHandlers_lambda_8edccceb_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_AnimationEventHandlers_lambda_8edccceb_operator_call
 
@@ -10731,16 +10731,16 @@ struct EntryArray
 
 void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(Resource* resource, uint32_t flags, uint64_t* state, void* result);
 
-int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(const Context& context) const
+int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(const Context& functor) const
 {
     Entry* it = this->begin();
     Entry* end = this->end();
     for (; it != end; ++it)
     {
-        if (it->primary->code != context.key->code)
+        if (it->primary->code != functor.key->code)
             continue;
 
-        Holder* holder = *context.holder;
+        Holder* holder = *functor.holder;
         if (!it->primary)
             continue;
 
@@ -10764,10 +10764,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907
 int BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -10953,7 +10953,7 @@ struct BSAnimationGraphManager
 struct Visitor;
 uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(Visitor* visitor, Entry* const& entry);
 
-void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(BSAnimationGraphManager* collection, Visitor* visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(BSAnimationGraphManager* collection, Visitor* arFunctor)
 {
     AllocationContextScope context;
     context.Enter(0x73);
@@ -10965,7 +10965,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(BSAn
     {
         if (result != 1)
             break;
-        result = RagdollSystemUtils_EaseInRagdollConstraints_operator_call(visitor, collection->Entries().Data()[index]);
+        result = RagdollSystemUtils_EaseInRagdollConstraints_operator_call(arFunctor, collection->Entries().Data()[index]);
     }
 
     hold.Leave();
@@ -10999,13 +10999,13 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints(void* a_arg);
 };
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints(void* arFunctor)
 {
-    Result* result = 0;
-    if (GetAnimationGraphManagerImpl(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(result, a_arg);
+    Result* spmanager = 0;
+    if (GetAnimationGraphManagerImpl(&spmanager)) {
+        BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(spmanager, arFunctor);
     }
-    Result* held = result;
+    Result* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -11038,13 +11038,13 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(void* a_arg);
 };
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(void* arFunctor)
 {
-    Result* result = 0;
-    if (GetAnimationGraphManagerImpl(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(result, a_arg);
+    Result* spmanager = 0;
+    if (GetAnimationGraphManagerImpl(&spmanager)) {
+        BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(spmanager, arFunctor);
     }
-    Result* held = result;
+    Result* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -11182,15 +11182,15 @@ void BGSObjectInstance_ctor_TESForm(uint64_t* subobject, int first, int second);
 inline int NotRange(uint32_t k) { switch (k) { case 15: case 16: case 17: return 0; } return 1; }
 int Actor::ForEachAttackState(void* value)
 {
-    bool flag = false;
+    bool bfoundMeleeAttackState = false;
     ParseResult result;
-    result.flag = &flag;
+    result.flag = &bfoundMeleeAttackState;
     result.value = value;
     ParseContext context;
     context.result = &result;
 
     int status = AIProcess_ForEachEquippedItem_lambda_75e11f0a(pCurrentProcess, 0x2b, &context);
-    if (status != 1 || flag || (flags & 0xe000000) == 0)
+    if (status != 1 || bfoundMeleeAttackState || (flags & 0xe000000) == 0)
         return status;
 
     BGSObjectInstance_ctor_TESForm(&result.unk10, 0, 0);
@@ -11231,13 +11231,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -11245,7 +11245,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9
 
@@ -11256,7 +11256,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_a3010043(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_a3010043(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -11265,7 +11265,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_a3010043(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e(target, &pair);
     } else {
         result = 1;
@@ -11291,7 +11291,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -11300,7 +11300,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(target, &pair);
     } else {
         result = 1;
@@ -11508,19 +11508,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(a_entries);
@@ -11529,7 +11529,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -11538,7 +11538,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -11750,11 +11750,11 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const FixedString& name,
                    AlertStateChangeRegistration* const* creator);
 
-AlertStateChangeRegistration* AlertStateChangeRegistration::AutoRegisterCreator_ctor_AlertStateChangeHandler(const FixedString& name)
+AlertStateChangeRegistration* AlertStateChangeRegistration::AutoRegisterCreator_ctor_AlertStateChangeHandler(const FixedString& arIdentifier)
 {
     vtable = AutoRegisterFactory_vftable_AlertStateChangeHandler;
     AlertStateChangeRegistration* creator = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, &creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, arIdentifier, &creator);
     vtable = AutoRegisterCreator_vftable_AlertStateChangeHandler;
     return this;
 }
@@ -13171,11 +13171,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_AttackWinStartHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_AttackWinStartHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_AttackWinStartHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_AttackWinStartHandler;
     return this;
 }
@@ -13720,11 +13720,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BowReleaseHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BowReleaseHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BowReleaseHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_BowReleaseHandler;
     return this;
 }
@@ -14195,11 +14195,11 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    ChairExitRegistration* const& creator);
 
-ChairExitRegistration* ChairExitRegistration::AutoRegisterCreator_ctor_ChairFurnitureExitHandler(const BSFixedString& name)
+ChairExitRegistration* ChairExitRegistration::AutoRegisterCreator_ctor_ChairFurnitureExitHandler(const BSFixedString& arIdentifier)
 {
     dispatch = AutoRegisterFactory_vftable_ChairFurnitureExitHandler;
     ChairExitRegistration* creator = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->Registry(), name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->Registry(), arIdentifier, creator);
     dispatch = AutoRegisterCreator_vftable_ChairFurnitureExitHandler;
     return this;
 }
@@ -15103,11 +15103,11 @@ extern const void* AutoRegisterFactory_vftable_EnableCollisionHandler[];
 extern const void* AutoRegisterCreator_vftable_EnableCollisionHandler[];
 
 // Registers the EnableCollisionHandler creator under its name with the actor handler factory manager.
-const void** AutoRegisterCreator_EnableCollisionHandler(const void** self, const BSFixedString& name)  // src: RTTI
+const void** AutoRegisterCreator_EnableCollisionHandler(const void** self, const BSFixedString& arIdentifier)  // src: RTTI
 {
     *self = AutoRegisterFactory_vftable_EnableCollisionHandler;
     const void* creator = self;
-    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(name, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(arIdentifier, creator);
     *self = AutoRegisterCreator_vftable_EnableCollisionHandler;
     return self;
 }
@@ -15137,11 +15137,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_EndSummonAnimationHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_EndSummonAnimationHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_EndSummonAnimationHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_EndSummonAnimationHandler;
     return this;
 }
@@ -15159,11 +15159,11 @@ extern char AutoRegisterCreator_vftable_FaceEmotionalIdleHandler[];  // vtable o
 void* BSTSingletonImplicit_QInstance_IHandlerFunctor(void* self);
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, const void* key, void** slot);
 
-void* AutoRegisterCreator_FaceEmotionalIdleHandler_Init(void* self, const void* key) {
+void* AutoRegisterCreator_FaceEmotionalIdleHandler_Init(void* self, const void* arIdentifier) {
     *static_cast<void**>(self) = AutoRegisterFactory_vftable_FaceEmotionalIdleHandler;
     void* owner = self;
     char* registry = static_cast<char*>(BSTSingletonImplicit_QInstance_IHandlerFunctor(self));
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(registry + 8, key, &owner);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(registry + 8, arIdentifier, &owner);
     *static_cast<void**>(self) = AutoRegisterCreator_vftable_FaceEmotionalIdleHandler;
     return self;
 }
@@ -15592,12 +15592,12 @@ extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factory,
 
 // Installs the factory vtable, registers the creator with the factory manager and
 // then switches to the creator vtable.  src: reasoned name
-AutoRegister* RegisterFlightCruisingHandler(AutoRegister* self, void* name)
+AutoRegister* RegisterFlightCruisingHandler(AutoRegister* self, void* arIdentifier)
 {
     self->vtbl = &AutoRegisterFactory_vftable_FlightCruisingHandler;
     AutoRegister* owner = self;
     FactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->factory, name, (void**)&owner);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->factory, arIdentifier, (void**)&owner);
     self->vtbl = &AutoRegisterCreator_vftable_FlightCruisingHandler;
     return self;
 }
@@ -16168,9 +16168,9 @@ typedef AutoRegisterCreator<GetUpStartHandler, BSTCreateFactoryManager<BSFixedSt
     GetUpStartCreator;
 
 template <>
-GetUpStartCreator* GetUpStartCreator::AutoRegisterCreator_ctor_GetUpStartHandler(const BSFixedString& key)
+GetUpStartCreator* GetUpStartCreator::AutoRegisterCreator_ctor_GetUpStartHandler(const BSFixedString& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_GetUpStartHandler
@@ -16372,11 +16372,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_HeadTrackingRotationOffHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_HeadTrackingRotationOffHandler;
     return this;
 }
@@ -17895,9 +17895,9 @@ typedef AutoRegisterCreator<PairedAttackDialogueHandler,
     BSTCreateFactoryManager<BSFixedString, Handler, 256> > PairedAttackDialogueCreator;
 
 template <>
-PairedAttackDialogueCreator* PairedAttackDialogueCreator::AutoRegisterCreator_ctor_PairedAttackDialogueHandler(const BSFixedString& key)
+PairedAttackDialogueCreator* PairedAttackDialogueCreator::AutoRegisterCreator_ctor_PairedAttackDialogueHandler(const BSFixedString& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PairedAttackDialogueHandler
@@ -17956,9 +17956,9 @@ typedef AutoRegisterCreator<PairedStopHandler, BSTCreateFactoryManager<BSFixedSt
     PairedStopCreator;
 
 template <>
-PairedStopCreator* PairedStopCreator::AutoRegisterCreator_ctor_PairedStopHandler(const BSFixedString& key)
+PairedStopCreator* PairedStopCreator::AutoRegisterCreator_ctor_PairedStopHandler(const BSFixedString& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PairedStopHandler
@@ -18867,11 +18867,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_RagdollStartHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_RagdollStartHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_RagdollStartHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_RagdollStartHandler;
     return this;
 }
@@ -19850,11 +19850,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_StartFloatingHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_StartFloatingHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_StartFloatingHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_StartFloatingHandler;
     return this;
 }
@@ -20322,11 +20322,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_UncullFurnitureBoneHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_UncullFurnitureBoneHandler;
     return this;
 }
@@ -21159,11 +21159,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponFireHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponFireHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_WeaponFireHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_WeaponFireHandler;
     return this;
 }
@@ -21266,11 +21266,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponSwingHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponSwingHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_WeaponSwingHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_WeaponSwingHandler;
     return this;
 }
@@ -21300,11 +21300,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ZeroPitchHandler(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ZeroPitchHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_ZeroPitchHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_ZeroPitchHandler;
     return this;
 }
@@ -21391,11 +21391,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_AddRagdollHandler(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_AddRagdollHandler(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_AddRagdollHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AddRagdollHandler
@@ -22261,12 +22261,12 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerFactoryTable* table, const BSFixedString& name,
                    HandlerFactoryRegistration* const& creator);
 
-HandlerFactoryRegistration* AutoRegisterFactory_ctor_AttackStateChangeHandler3(HandlerFactoryRegistration* registration, const BSFixedString& name)
+HandlerFactoryRegistration* AutoRegisterFactory_ctor_AttackStateChangeHandler3(HandlerFactoryRegistration* registration, const BSFixedString& aIdentifier)
 {
     registration->vtable = &AutoRegisterFactory_vftable_AttackStateChangeHandler3;
     HandlerFactoryRegistration* creator = registration;
     HandlerFactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->table, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->table, aIdentifier, creator);
     return registration;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler3
@@ -22711,9 +22711,9 @@ public:
 };
 
 template<>
-AwakeSoundResumeFactory* AwakeSoundResumeFactory::AutoRegisterFactory_ctor_AwakeSoundResumeHandler(const BSFixedString& name)
+AwakeSoundResumeFactory* AwakeSoundResumeFactory::AutoRegisterFactory_ctor_AwakeSoundResumeHandler(const BSFixedString& aIdentifier)
 {
-    this->AutoRegisterFactory::AutoRegisterFactory(name);
+    this->AutoRegisterFactory::AutoRegisterFactory(aIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundResumeHandler
@@ -22737,11 +22737,11 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    AwakeSoundStopRegistration* const& creator);
 
-AwakeSoundStopRegistration* AutoRegisterFactory_ctor_AwakeSoundStopHandler(AwakeSoundStopRegistration* registration, const BSFixedString& name)
+AwakeSoundStopRegistration* AutoRegisterFactory_ctor_AwakeSoundStopHandler(AwakeSoundStopRegistration* registration, const BSFixedString& aIdentifier)
 {
     registration->vtable = AutoRegisterFactory_vftable_AwakeSoundStopHandler;
     AwakeSoundStopRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, aIdentifier, creator);
     return registration;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundStopHandler
@@ -23041,12 +23041,12 @@ extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, vo
 
 // src: RTTI AutoRegisterFactory for BowZoomStopHandler; reasoned registration name.
 BowZoomStopFactoryStorage* RegisterBowZoomStopHandlerFactory(
-    BowZoomStopFactoryStorage* factory, void* name)
+    BowZoomStopFactoryStorage* factory, void* aIdentifier)
 {
     factory->vtable = AutoRegisterFactory_vftable_BowZoomStopHandler;
     BowZoomStopFactoryStorage* registeredFactory = factory;
     HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, name, &registeredFactory);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, aIdentifier, &registeredFactory);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BowZoomStopHandler
@@ -23225,11 +23225,11 @@ extern void* BSTSingletonImplicit_QInstance_IHandlerFunctor(void* self);
 extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, void* key, void** owner);
 
 // Installs the vtable, runs the base initializer and registers the instance.
-void* AutoRegisterFactory_ctor_ChairEnterHandler(void* self, void* key) {
+void* AutoRegisterFactory_ctor_ChairEnterHandler(void* self, void* aIdentifier) {
     *(void**)self = AutoRegisterFactory_vftable_ChairEnterHandler;
     void* owner = self;
     void* base = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)base + 8, key, &owner);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)base + 8, aIdentifier, &owner);
     return self;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_ChairEnterHandler
@@ -23370,11 +23370,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CullWeaponsHandler(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CullWeaponsHandler(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CullWeaponsHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CullWeaponsHandler
@@ -23509,12 +23509,12 @@ extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, vo
 
 // src: RTTI AutoRegisterFactory for DesyncInteractionHandler; reasoned registration name.
 DesyncInteractionFactoryStorage* RegisterDesyncInteractionHandlerFactory(
-    DesyncInteractionFactoryStorage* factory, void* name)
+    DesyncInteractionFactoryStorage* factory, void* aIdentifier)
 {
     factory->vtable = AutoRegisterFactory_vftable_DesyncInteractionHandler;
     DesyncInteractionFactoryStorage* registeredFactory = factory;
     HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, name, &registeredFactory);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, aIdentifier, &registeredFactory);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DesyncInteractionHandler
@@ -23620,9 +23620,9 @@ typedef AutoRegisterFactory<BSTDerivedCreator<DisableCharacterPitchHandler, Acto
                             ActorHandlerRegistry> DisablePitchFactory;
 
 template <>
-DisablePitchFactory* DisablePitchFactory::AutoRegisterFactory_ctor_DisableCharacterPitchHandler(const BSFixedString& key)
+DisablePitchFactory* DisablePitchFactory::AutoRegisterFactory_ctor_DisableCharacterPitchHandler(const BSFixedString& aIdentifier)
 {
-    this->AutoRegisterFactory::AutoRegisterFactory(key);
+    this->AutoRegisterFactory::AutoRegisterFactory(aIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DisableCharacterPitchHandler
@@ -23745,13 +23745,13 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const BS
                    EjectShellCasingCreator** creator);
 
 EjectShellCasingCreator* AutoRegisterFactory_ctor_EjectShellCasingHandler(EjectShellCasingCreator* creator,
-                                       const BSFixedString* identifier)
+                                       const BSFixedString* aIdentifier)
 {
     creator->vftable = AutoRegisterFactory_vftable_EjectShellCasingHandler;
 
     EjectShellCasingCreator* registered = creator;
     AnimationEventFactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->Factories, identifier, &registered);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->Factories, aIdentifier, &registered);
     return creator;
 }
 
@@ -23771,11 +23771,11 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* creators, const BSF
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<EnableCharacterBumperHandler, ...>, ...> (constructor):
 // registers the creator under its name with the handler factory manager.
-const void** AutoRegisterFactory_EnableCharacterBumperHandler(const void** creator, const BSFixedString* name)
+const void** AutoRegisterFactory_EnableCharacterBumperHandler(const void** creator, const BSFixedString* aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_EnableCharacterBumperHandler;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(static_cast<char*>(BSTSingletonImplicit_QInstance_IHandlerFunctor()) + 8, name, &self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(static_cast<char*>(BSTSingletonImplicit_QInstance_IHandlerFunctor()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_EnableCharacterBumperHandler
@@ -23800,12 +23800,12 @@ extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, vo
 
 // src: RTTI AutoRegisterFactory for EnableCharacterPitchHandler; reasoned registration name.
 PitchHandlerFactoryStorage* RegisterCharacterPitchHandlerFactory(
-    PitchHandlerFactoryStorage* factory, void* name)
+    PitchHandlerFactoryStorage* factory, void* aIdentifier)
 {
     factory->vtable = AutoRegisterFactory_vftable_EnableCharacterPitchHandler;
     PitchHandlerFactoryStorage* registeredFactory = factory;
     HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, name, &registeredFactory);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, aIdentifier, &registeredFactory);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_EnableCharacterPitchHandler
@@ -24255,11 +24255,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_FlightCrashLandStartHandler(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_FlightCrashLandStartHandler(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_FlightCrashLandStartHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightCrashLandStartHandler
@@ -24510,11 +24510,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_FlightLandingHandler(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_FlightLandingHandler(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_FlightLandingHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightLandingHandler

@@ -412,9 +412,9 @@ extern void* NiPSysMeshUpdateModifier_vftable[];
 extern void* NiTObjectArray_NiPointer_NiAVObject_vftable[];
 void NiPSysModifier_ctor_BSFixedString(NiPSysMeshUpdateModifier*, const BSFixedString&, unsigned int);
 
-NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_ctor(NiPSysMeshUpdateModifier* apThis, const char* apArg1)
+NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_ctor(NiPSysMeshUpdateModifier* apThis, const char* pcName)
 {
-	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0x1964);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(pcName), 0x1964);
 	apThis->pVtable = NiPSysMeshUpdateModifier_vftable;
 	apThis->u40 = 0;
 	apThis->pVtable30 = NiTObjectArray_NiPointer_NiAVObject_vftable;

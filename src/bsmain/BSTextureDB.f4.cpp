@@ -98,17 +98,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c95ac0
-void DBTraits::Create(TextureStreamPtr& stream, const char* path, const ArgsType& args, NiPointer<NiTexture>& texture)
+void DBTraits::Create(TextureStreamPtr& arpStream, const char* path, const ArgsType& aArgs, NiPointer<NiTexture>& arpTexture)
 {
     AutoMemContext context(kTextureContext, false, __FILE__, __LINE__);
     const unsigned int previousLevel = NiTexture::QLoadLevel();
-    NiTexture::SetLoadLevel(args.GetLoadLevel());
+    NiTexture::SetLoadLevel(aArgs.GetLoadLevel());
     if (!path || !*path) {
         BSFixedString streamName;
-        if (stream->DoGetName(streamName))
+        if (arpStream->DoGetName(streamName))
             path = streamName.QString();
     }
-    texture = NiTexture::Create(stream, path, args.IsDefaultFormat(), args.IsStreamable(), args.IsDeferredLoadingAllowed());
+    arpTexture = NiTexture::Create(arpStream, path, aArgs.IsDefaultFormat(), aArgs.IsStreamable(), aArgs.IsDeferredLoadingAllowed());
     NiTexture::SetLoadLevel(previousLevel);
 }
 }
@@ -329,15 +329,15 @@ void BSTextureDB::InitSDM()
 {
     uint8_t *v2;
     uint8_t *instance;
-    uint8_t *home_8;
+    uint8_t *proot;
 
-    home_8 = (uint8_t *)0x0;
+    proot = (uint8_t *)0x0;
     MemoryContextScope ctx0(0x11);
-    BSResource::GetLocationRoot(*(BSResource::Location * *)(&home_8), false);
+    BSResource::GetLocationRoot(*(BSResource::Location * *)(&proot), false);
     if (BSTSingletonSDMBase_pinstanceS_BSTextureDB == (uint8_t *)0x0) {
         BSTSingletonSDMBase_pinstanceS_BSTextureDB = (uint8_t *)BSResource_EntryDB_BSTextureDB_DBTraits_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB);
     }
-    *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = home_8;
+    *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = proot;
     BSTextureDB::InitNullTextures();
     v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
@@ -1444,15 +1444,15 @@ public:
 };
 }
 
-void BSTextureDB::QueuedHandles::AddRequest(const char* apName, bool ab1, bool ab2, uint32_t aui3, bool ab4, bool ab5, bool ab6) {
-    BSResource::TargetHandle hEntry;
-    BSResource::ErrorCode eErr = BSTextureDB::Request(apName, hEntry, ab1, ab2, aui3, ucPriority, ab4, ab5, ab6);
+void BSTextureDB::QueuedHandles::AddRequest(const char* apNameText, bool abAllowSearch, bool abIsCubeMap, uint32_t auiLoadLevel, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade) {
+    BSResource::TargetHandle handle;
+    BSResource::ErrorCode eErr = BSTextureDB::Request(apNameText, handle, abAllowSearch, abIsCubeMap, auiLoadLevel, ucPriority, abReplicateCubeMap, abIsSRGB, aAllowDegrade);
     switch (eErr) {
     case BSResource::E_ERROR_NONE:
-        Add(static_cast<BSResource::TargetHandle&&>(hEntry), false, BSFixedString(apName));
+        Add(static_cast<BSResource::TargetHandle&&>(handle), false, BSFixedString(apNameText));
         break;
     case BSResource::E_ERROR_BUSY:
-        Add(static_cast<BSResource::TargetHandle&&>(hEntry), true, BSFixedString(apName));
+        Add(static_cast<BSResource::TargetHandle&&>(handle), true, BSFixedString(apNameText));
         break;
     default:
         break;
@@ -1831,8 +1831,8 @@ public:
 template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BSTextureDB::DBTraits, EntryDB<BSTextureDB::DBTraits>>::CArgs ArgsT;
-    ArgsT args;
-    while (EntryT* entry = streamer.PopBestRequest(args)) {
+    ArgsT cargs;
+    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
         if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
             loadQueue.Push(entry);
         }
@@ -1942,18 +1942,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x141c9b4f0
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiTexture(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiTexture(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -1980,16 +1980,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_NiTexture(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_NiTexture(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_NiTexture(this, pdead);
     return pResult;
 }
 
@@ -2033,16 +2033,16 @@ public:
     char list[8];          // 100
 };
 
-bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t id, bool flag)
+bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t aPriority, bool abSkipIfBusy)
 {
-    SearchState state;
-    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, id, &state);
+    SearchState cargs;
+    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs);
     bool found = entry != NULL;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &state, flag))
+    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &cargs, abSkipIfBusy))
     {
-        while ((entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, id, &state)) != NULL)
+        while ((entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs)) != NULL)
         {
-            if (BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &state, flag))
+            if (BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &cargs, abSkipIfBusy))
                 break;
         }
     }

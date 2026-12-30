@@ -42,9 +42,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpWheelConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpWheelConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpWheelConstraintData
 

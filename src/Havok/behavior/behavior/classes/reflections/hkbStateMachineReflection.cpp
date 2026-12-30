@@ -158,9 +158,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbStateMachineTransitionInfoArray(Object* apArg1)
+void cleanupLoadedObjecthkbStateMachineTransitionInfoArray(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoArray
 
@@ -183,8 +183,8 @@ struct TransitionInfoArray
 void* getVtablehkbStateMachineTransitionInfoArray()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    hkbStateMachine::TransitionInfoArray obj(flag);
-    return obj.vtable;
+    hkbStateMachine::TransitionInfoArray u(flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkbStateMachineTransitionInfoArray
 
@@ -212,9 +212,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbStateMachineEventPropertyArray(Object* apArg1)
+void cleanupLoadedObjecthkbStateMachineEventPropertyArray(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineEventPropertyArray
 
@@ -238,9 +238,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbStateMachineStateInfo(Object* apArg1)
+void cleanupLoadedObjecthkbStateMachineStateInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineStateInfo
 
@@ -299,10 +299,10 @@ void cleanupLoadedObjecthkbStateMachineDelayedTransitionInfo() {
 namespace ns_finishLoadedObjecthkbStateMachine {
 void hkbStateMachine_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkbStateMachine(void* object)
+void finishLoadedObjecthkbStateMachine(void* p)
 {
-    if (object != 0)
-        hkbStateMachine_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkbStateMachine_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbStateMachine
 
@@ -316,9 +316,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbStateMachine(Object* apArg1)
+void cleanupLoadedObjecthkbStateMachine(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachine
 

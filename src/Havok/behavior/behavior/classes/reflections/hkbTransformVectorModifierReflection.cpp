@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTransformVectorModifier(Object* apArg1)
+void cleanupLoadedObjecthkbTransformVectorModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbTransformVectorModifier
 
@@ -57,8 +57,8 @@ public:
 // Builds the modifier and yields its first word.
 void* getVtablehkbTransformVectorModifier()
 {
-    hkbTransformVectorModifier modifier(hkFinishLoadedObjectFlag(0));
-    return modifier.m_pFirst;
+    hkbTransformVectorModifier u(hkFinishLoadedObjectFlag(0));
+    return u.m_pFirst;
 }
 }   // namespace ns_getVtablehkbTransformVectorModifier
 

@@ -200,7 +200,7 @@ struct hclUpdateSomeVertexFramesOperator
 void* hclBufferUsageTracker_flagVertexRead(void*, int, int, int);
 void* hclBufferUsageTracker_flagVertexWritten(void*, int, int, int);
 
-void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexFramesOperator* apArg1, void* apArg2)
+void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexFramesOperator* apArg1, void* tracker)
 {
     if (apArg1->m_updateNormals != 0)
     {
@@ -214,7 +214,7 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexF
                 __int64 cur3 = 0;
                 do
                 {
-                    hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, ((unsigned short*)value3)[cur3], 0);
+                    hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, ((unsigned short*)value3)[cur3], 0);
                     cur3 = cur3 + 1;
                 } while (cur3 < 3);
                 cur = cur + 6;
@@ -234,20 +234,20 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexF
             if (apArg1->m_updateNormals != 0)
             {
                 int value9 = ((unsigned short*)apArg1->m_involvedVertices_m_data)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m_selectionVertexToInvolvedVertex_m_data + cur5))];
-                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->m_bufferIdx, ((unsigned short*)apArg1->m_involvedVertices_m_data)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m_selectionVertexToInvolvedVertex_m_data + cur5))], 1);
+                hclBufferUsageTracker_flagVertexWritten(tracker, apArg1->m_bufferIdx, ((unsigned short*)apArg1->m_involvedVertices_m_data)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m_selectionVertexToInvolvedVertex_m_data + cur5))], 1);
                 value11 = value9;
             }
             if (apArg1->m_updateTangents != 0)
             {
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 0);
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 1);
-                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->m_bufferIdx, value11, 2);
+                hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, value11, 0);
+                hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, value11, 1);
+                hclBufferUsageTracker_flagVertexWritten(tracker, apArg1->m_bufferIdx, value11, 2);
             }
             if (apArg1->m_updateBiTangents != 0)
             {
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 0);
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 1);
-                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->m_bufferIdx, value11, 3);
+                hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, value11, 0);
+                hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, value11, 1);
+                hclBufferUsageTracker_flagVertexWritten(tracker, apArg1->m_bufferIdx, value11, 3);
             }
             cur4 = cur4 + 1;
             cur5 = cur5 + 2;
@@ -309,50 +309,50 @@ static inline uint8_t AppendFlag(uint8_t index, uint8_t flag)
     return static_cast<uint8_t>(index * 2 + flag);
 }
 
-void hclUpdateSomeVertexFramesOperator::executeCpu(hclBuffer& buffer)
+void hclUpdateSomeVertexFramesOperator::executeCpu(hclBuffer& meshInOut)
 {
-    uint8_t simdA = buffer.inputAIsSimd & 1;
-    uint8_t simdB = buffer.inputBIsSimd & 1;
+    uint8_t simdA = meshInOut.inputAIsSimd & 1;
+    uint8_t simdB = meshInOut.inputBIsSimd & 1;
 
     if (m_updateNormals)
     {
         uint8_t index = AppendFlag(simdA, simdB);
         switch (index)
         {
-        case 0: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(this, &buffer); break;
-        case 1: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(this, &buffer); break;
-        case 2: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(this, &buffer); break;
-        case 3: hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput(this, &buffer); break;
+        case 0: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(this, &meshInOut); break;
+        case 1: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(this, &meshInOut); break;
+        case 2: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(this, &meshInOut); break;
+        case 3: hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput(this, &meshInOut); break;
         }
     }
 
-    if (!m_updateTangents || !buffer.m_tangents_m_bufferStart)
+    if (!m_updateTangents || !meshInOut.m_tangents_m_bufferStart)
         return;
 
-    uint8_t simdC = buffer.outputAIsSimd & 1;
+    uint8_t simdC = meshInOut.outputAIsSimd & 1;
 
-    if (m_updateBiTangents && buffer.m_biTangents_m_bufferStart)
+    if (m_updateBiTangents && meshInOut.m_biTangents_m_bufferStart)
     {
         uint8_t index = simdA;
         index = AppendFlag(index, simdB);
         index = AppendFlag(index, simdC);
-        index = AppendFlag(index, buffer.outputBIsSimd & 1);
+        index = AppendFlag(index, meshInOut.outputBIsSimd & 1);
         switch (index)
         {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
-            hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput(this, &meshInOut);
             break;
         case 8: case 9: case 10:
-            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput(this, &meshInOut);
             break;
         case 11:
-            hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(this, &meshInOut);
             break;
         case 12: case 13: case 14:
-            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(this, &meshInOut);
             break;
         case 15:
-            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(this, &meshInOut);
             break;
         }
     }
@@ -364,16 +364,16 @@ void hclUpdateSomeVertexFramesOperator::executeCpu(hclBuffer& buffer)
         switch (index)
         {
         case 0: case 1: case 2: case 3:
-            hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(this, &meshInOut);
             break;
         case 4: case 5:
-            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput(this, &meshInOut);
             break;
         case 6:
-            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(this, &meshInOut);
             break;
         case 7:
-            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput(this, &buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput(this, &meshInOut);
             break;
         }
     }

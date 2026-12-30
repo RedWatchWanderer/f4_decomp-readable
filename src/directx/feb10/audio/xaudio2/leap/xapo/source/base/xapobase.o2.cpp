@@ -12,14 +12,14 @@ extern "C" void* (*imp_CoTaskMemAlloc)(uint64_t size);
 extern "C" void memcpy_2(void* dest, const void* src, uint64_t size);
 
 // src: PC_PDB_2019 0x141b00f54
-int32_t CXAPOBase_GetRegistrationProperties(CXAPOBase* self, XAPO_REGISTRATION_PROPERTIES** result)
+int32_t CXAPOBase_GetRegistrationProperties(CXAPOBase* self, XAPO_REGISTRATION_PROPERTIES** ppRegistrationProperties)
 {
     XAPO_REGISTRATION_PROPERTIES* copy = (XAPO_REGISTRATION_PROPERTIES*)imp_CoTaskMemAlloc(0x42c);
     int32_t mask = ~(copy != 0 ? -1 : 0);
     int32_t status = mask & (int32_t)0x8007000E;
     if (status >= 0) {
         memcpy_2(copy, self->m_pRegistrationProperties, 0x42c);
-        *result = copy;
+        *ppRegistrationProperties = copy;
     }
     return status;
 }
@@ -27,9 +27,9 @@ int32_t CXAPOBase_GetRegistrationProperties(CXAPOBase* self, XAPO_REGISTRATION_P
 // @f4 0x141b00fe8
 extern "C" float (__stdcall *imp_floorf)(float);
 
-float NORMANG(float angle)
+float NORMANG(float ang)
 {
-    return angle - imp_floorf(angle / 360.0f) * 360.0f;
+    return ang - imp_floorf(ang / 360.0f) * 360.0f;
 }
 
 // @f4 0x141b01690

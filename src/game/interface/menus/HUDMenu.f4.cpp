@@ -577,11 +577,11 @@ private:
 // src: PC_PDB_2019 0x141279160
 void HUDMenu::OnHUDMessage_SetMode(const HUDData& arHUDData)
 {
-    HUDModeType mode(arHUDData.FixedStringData.QString());
+    HUDModeType newMode(arHUDData.FixedStringData.QString());
     Unknown_EqualFunctor equal;
-    uint32_t removed = RemoveAllEqual_HUDModeType(HUDModesA, mode, equal);
+    uint32_t removed = RemoveAllEqual_HUDModeType(HUDModesA, newMode, equal);
     if (arHUDData.bFlag) {
-        HUDModesA.Add(mode);
+        HUDModesA.Add(newMode);
     }
     if (removed != 0 || arHUDData.bFlag) {
         OnHUDModeChanged();
@@ -886,10 +886,10 @@ void HUDMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
     switch (static_cast<int>(reinterpret_cast<intptr_t>(params.pUserData))) {
     case 0:
         if (params.ArgCount == 1) {
-            BSFixedStringCS userEvent(params.pArgs[0].GetString());
-            BSString html;
-            UIUtils::GetButtonHTMLFromUserEvent(userEvent, html, 14);
-            UIUtils::CreateManagedString(*uiMovie, params.pRetVal, html.c_str());
+            BSFixedStringCS arg1(params.pArgs[0].GetString());
+            BSString arg2;
+            UIUtils::GetButtonHTMLFromUserEvent(arg1, arg2, 14);
+            UIUtils::CreateManagedString(*uiMovie, params.pRetVal, arg2.c_str());
         }
         break;
     case 1:
@@ -2932,25 +2932,25 @@ struct DirectionalHitUpdate {
 // src: PC_PDB_2019 0x14127cc30
 void DirectionalHitIndicators::UpdateDisplayObject()
 {
-	DirectionalHitUpdate update;
+	DirectionalHitUpdate currentData;
 
 	{
 		BSAutoLock<BSSpinLock> lock(m_lock);
 
-		update.bHaveData = false;
+		currentData.bHaveData = false;
 		if (m_bIndicatorsChanged) {
-			new (&update.data) HUDDirectionalHitIndicatorDataArray(m_indicatorData);
-			update.bHaveData = true;
+			new (&currentData.data) HUDDirectionalHitIndicatorDataArray(m_indicatorData);
+			currentData.bHaveData = true;
 		}
 
-		update.bShow = m_bShowIndicators;
+		currentData.bShow = m_bShowIndicators;
 		m_bShowIndicators = false;
 	}
 
-	if (update.bShow) {
-		if (update.bHaveData) {
+	if (currentData.bShow) {
+		if (currentData.bHaveData) {
 			HUDComponentBase_EnableWidgetDisplay(this);
-			ProcessActiveDirectionalHits(update.data);
+			ProcessActiveDirectionalHits(currentData.data);
 		} else {
 			HUDComponentBase_DisableWidgetDisplay(this);
 		}
@@ -2958,13 +2958,13 @@ void DirectionalHitIndicators::UpdateDisplayObject()
 
 	HUDComponentBase::UpdateDisplayObject();
 
-	if (update.bHaveData) {
-		if (update.data.data) {
-			update.data.Deallocate();
-			update.data.size = 0;
+	if (currentData.bHaveData) {
+		if (currentData.data.data) {
+			currentData.data.Deallocate();
+			currentData.data.size = 0;
 		}
-		BSTArrayBase_dtor(&update.data);
-		BSTArrayHeapAllocator_dtor(&update.data);
+		BSTArrayBase_dtor(&currentData.data);
+		BSTArrayHeapAllocator_dtor(&currentData.data);
 	}
 }
 }   // namespace ns_DirectionalHitIndicators_UpdateDisplayObject
@@ -3759,13 +3759,13 @@ public:
 
 // src: shared symbols (mangled name)
 template <>
-BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<DirectionalHitIndicatorResultEvent>::CopyEventData(CopyEventDataAction aeAction)
+BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<DirectionalHitIndicatorResultEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
     BSTEventValueData kData(kEventData);
-    if (0 != (aeAction & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
         kEventData.bChanged = false;
-    if (0 != (aeAction & kCopyEventData_ClearEvent))
+    if (0 != (eActionFlag & kCopyEventData_ClearEvent))
         kEventData.optEvent.Reset();
     return kData;
 }
@@ -3847,13 +3847,13 @@ public:
 
 // src: shared symbols (mangled name)
 template <>
-BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<ExplosiveIndicatorResultEvent>::CopyEventData(CopyEventDataAction aeAction)
+BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<ExplosiveIndicatorResultEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
     BSTEventValueData kData(kEventData);
-    if (0 != (aeAction & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
         kEventData.bChanged = false;
-    if (0 != (aeAction & kCopyEventData_ClearEvent))
+    if (0 != (eActionFlag & kCopyEventData_ClearEvent))
         kEventData.optEvent.Reset();
     return kData;
 }
@@ -3923,12 +3923,12 @@ public:
 
 // Allocates and constructs a HUDMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<HUDMenu, &g_pHUDMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<HUDMenu, &g_pHUDMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x220);  // sizeof(HUDMenu)
     if (memory) {
-        return static_cast<HUDMenu*>(memory)->HUDMenu_ctor(message);
+        return static_cast<HUDMenu*>(memory)->HUDMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -3995,10 +3995,10 @@ public:
 
 // Keeps the value that came with an event and notes that one came.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTValueEventSink<DirectionalHitIndicatorResultEvent>::OnEventReceived(BSTOptional<HUDDirectionalHitIndicatorDataArray>& value)
+void BSTValueEventSink<DirectionalHitIndicatorResultEvent>::OnEventReceived(BSTOptional<HUDDirectionalHitIndicatorDataArray>& arRHS)
 {
     BSAutoLock locker(dataLock);
-    eventData.optionalValue = value;
+    eventData.optionalValue = arRHS;
     eventData.eventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived
@@ -4045,9 +4045,9 @@ struct PendingQueue {
 };
 
 // Queues the item under the lock and marks the queue dirty.
-void PendingQueue::BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived(void* item) {
+void PendingQueue::BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived(void* arRHS) {
     BSAutoLock guard(&lock);
-    BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign(reinterpret_cast<PendingSet*>(pending), item);
+    BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign(reinterpret_cast<PendingSet*>(pending), arRHS);
     dirty = true;
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived

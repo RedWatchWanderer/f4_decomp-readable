@@ -76,15 +76,15 @@ extern void* NiAnimationKey_ms_fillderived[];
 extern char NiPosKey_FillDerivedVals_address[];
 void NiPosKey_Equal();
 
-void NiPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_Equal;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_Equal;
+	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
 }
 }   // namespace ns_NiPosKey_RegisterSupportedFunctions
 
@@ -169,28 +169,28 @@ extern float NiPosKey_ms_kDefault_z;
 
 Vec3_141c2ebf0* NiPosKey_GenInterp(Vec3_141c2ebf0* out, float t, const char* keys, uint32_t a, uint32_t count, uint32_t* index, uint8_t stride);
 
-Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float t, const char* keys, uint32_t a, uint32_t count, uint8_t stride)
+Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, const char* pkKeys, uint32_t eType, uint32_t count, uint8_t ucSize)
 {
     if (count != 0)
     {
-        const Key_141c2ebf0* first = (const Key_141c2ebf0*)keys;
-        if (!(t >= first->time))
+        const Key_141c2ebf0* first = (const Key_141c2ebf0*)pkKeys;
+        if (!(fTime >= first->time))
         {
             out->x = first->x;
             out->y = first->y;
             out->z = first->z;
             return out;
         }
-        uint32_t offset = (count - 1) * stride;
-        if (t > ((const Key_141c2ebf0*)(keys + offset))->time)
+        uint32_t offset = (count - 1) * ucSize;
+        if (fTime > ((const Key_141c2ebf0*)(pkKeys + offset))->time)
         {
-            out->x = ((const Key_141c2ebf0*)(keys + offset))->x;
-            out->y = ((const Key_141c2ebf0*)(keys + offset))->y;
-            out->z = ((const Key_141c2ebf0*)(keys + offset))->z;
+            out->x = ((const Key_141c2ebf0*)(pkKeys + offset))->x;
+            out->y = ((const Key_141c2ebf0*)(pkKeys + offset))->y;
+            out->z = ((const Key_141c2ebf0*)(pkKeys + offset))->z;
             return out;
         }
         uint32_t index = 0;
-        NiPosKey_GenInterp(out, t, keys, a, count, &index, stride);
+        NiPosKey_GenInterp(out, fTime, pkKeys, eType, count, &index, ucSize);
         return out;
     }
     out->x = NiPosKey_ms_kDefault;

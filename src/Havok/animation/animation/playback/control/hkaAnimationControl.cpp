@@ -43,9 +43,9 @@ struct hkaAnimation
 };
 
 
-void hkaAnimationControl_sampleTracks(const hkaAnimationControl* apArg1, hkQsTransformf* apArg2, void* apArg3)
+void hkaAnimationControl_sampleTracks(const hkaAnimationControl* apArg1, hkQsTransformf* transformTracksOut, void* floatTracksOut)
 {
-    apArg1->m_binding->m_animation->sampleTracks(apArg1->m_localTime, apArg2, apArg3);
+    apArg1->m_binding->m_animation->sampleTracks(apArg1->m_localTime, transformTracksOut, floatTracksOut);
 }
 }   // namespace ns_hkaAnimationControl_sampleTracks
 
@@ -76,10 +76,10 @@ struct hkaDefaultAnimationControl {
     hkaAnimationBinding* m_binding_m_pntr;
 };
 
-void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
+void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int maxNumTransformTracks, hkQsTransformf* transformTracksOut, unsigned int maxNumFloatTracks, float* floatTracksOut)
 {
     hkaAnimation* dispatcher = object->m_binding_m_pntr->m_animation;
-    dispatcher->samplePartialTracks(object->m_localTime, trackCount, transforms, count, weights);
+    dispatcher->samplePartialTracks(object->m_localTime, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut);
 }
 }   // namespace ns_hkaAnimationControl_samplePartialTracks
 
@@ -141,17 +141,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaAnimationControl::setAnimationBinding(void* apArg2)
+void hkaAnimationControl::setAnimationBinding(void* binding)
 {
-    if (apArg2 != 0)
+    if (binding != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(binding);
     }
     if ((&m_binding)[0] != 0)
     {
         HkRemoveReference((m_binding));
     }
-    m_binding = apArg2;
+    m_binding = binding;
     hkaAnimationControl_initWeights(this);
 }
 }   // namespace ns_hkaAnimationControl_setAnimationBinding
@@ -742,14 +742,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkaAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkaAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -887,11 +887,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

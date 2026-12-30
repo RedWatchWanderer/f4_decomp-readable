@@ -73,24 +73,24 @@ static inline float Floor(float value)
     return floorf(value);
 }
 
-bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateData& state, PathFollowerActionExecuteData& output)
+bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateData& arUpdateData, PathFollowerActionExecuteData& arOutPrepareData)
 {
     __m128 one = _mm_load_ss(&real_3f800000);
     bool useFallback = true;
 
     if (self->unk0c != 0) {
-        float nextParameter = Floor(_mm_cvtss_f32(_mm_add_ss(_mm_load_ss(&state.fCurrentParameter), one)));
-        Point point;
-        if (BSPathingSolution_ComputeLocationFromParameter(state.spPath, nextParameter, point)) {
+        float nextParameter = Floor(_mm_cvtss_f32(_mm_add_ss(_mm_load_ss(&arUpdateData.fCurrentParameter), one)));
+        Point goalLoc;
+        if (BSPathingSolution_ComputeLocationFromParameter(arUpdateData.spPath, nextParameter, goalLoc)) {
             float radius = fDropDownLedgeMaxXYJumpDistance_uValue_str;
             Delta delta;
-            _mm_store_ps(reinterpret_cast<float*>(&delta), _mm_sub_ps(state.unk00, point.coords));
+            _mm_store_ps(reinterpret_cast<float*>(&delta), _mm_sub_ps(arUpdateData.unk00, goalLoc.coords));
             if (radius > 0.0f) {
                 float dy = delta.y, dx = delta.x;
                 float distance = sqrtf(dx * dx + dy * dy);
                 if (distance > radius) {
-                    const bool found = BSPathingSolution_FindPointOnPath(state.spPath, state.fCurrentParameter, radius, true,
-                                                     output.fNextParameter, point, _mm_cvtss_f32(one));
+                    const bool found = BSPathingSolution_FindPointOnPath(arUpdateData.spPath, arUpdateData.fCurrentParameter, radius, true,
+                                                     arOutPrepareData.fNextParameter, goalLoc, _mm_cvtss_f32(one));
                     useFallback = !found;
                 }
             }
@@ -98,18 +98,18 @@ bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateDat
     }
 
     if (useFallback) {
-        float fallback = Floor(_mm_cvtss_f32(_mm_add_ss(_mm_load_ss(&state.fCurrentParameter), one)));
-        (&output.fNextParameter)[0] = fallback;
+        float fallback = Floor(_mm_cvtss_f32(_mm_add_ss(_mm_load_ss(&arUpdateData.fCurrentParameter), one)));
+        (&arOutPrepareData.fNextParameter)[0] = fallback;
     }
 
-    BSPathingSolution* path = state.spPath;
-    const float current = output.fNextParameter;
-    const float minimum = state.fCurrentParameter;
+    BSPathingSolution* path = arUpdateData.spPath;
+    const float current = arOutPrepareData.fNextParameter;
+    const float minimum = arUpdateData.fCurrentParameter;
     const float maximum = (float)((&path->CurrentPathingNodes_iSize)[0] - 1);
     if (current > maximum)
-        output.fNextParameter = maximum;
+        arOutPrepareData.fNextParameter = maximum;
     else if (!(current >= minimum))
-        (&output.fNextParameter)[0] = minimum;
+        (&arOutPrepareData.fNextParameter)[0] = minimum;
 
     return true;
 }

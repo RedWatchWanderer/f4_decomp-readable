@@ -22,12 +22,12 @@ struct hkStdioStreamReader
 
 extern unsigned char hkStdioStreamReader_vftable[];
 
-hkStdioStreamReader* hkStdioStreamReader_ctor(hkStdioStreamReader* apArg1, void* apArg2)
+hkStdioStreamReader* hkStdioStreamReader_ctor(hkStdioStreamReader* apArg1, void* handle)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkStdioStreamReader_vftable;
-    apArg1->m_handle = apArg2;
-    apArg1->m_isOk = (apArg2 != 0);
+    apArg1->m_handle = handle;
+    apArg1->m_isOk = (handle != 0);
     return apArg1;
 }
 }   // namespace ns_hkStdioStreamReader_ctor
@@ -173,10 +173,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkSeekableStreamReader_operator_new(unsigned long long value)
+void hkSeekableStreamReader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkSeekableStreamReader_operator_new
 

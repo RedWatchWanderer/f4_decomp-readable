@@ -463,10 +463,10 @@ struct PathLocations : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: REASONED from the combat path caller and the location equality test.
-unsigned Find_CombatNavmeshSearchNode(const PathLocations &locations, const CombatNavmeshSearchNode &key, unsigned start) {
+unsigned Find_CombatNavmeshSearchNode(const PathLocations &arArray, const CombatNavmeshSearchNode &arValue, unsigned aiStartIndex) {
     unsigned result = unsigned(-1);
-    for (unsigned i = start; i < locations.size && result == unsigned(-1); ++i)
-        if (locations[i] == key)
+    for (unsigned i = aiStartIndex; i < arArray.size && result == unsigned(-1); ++i)
+        if (arArray[i] == arValue)
             result = i;
     return result;
 }

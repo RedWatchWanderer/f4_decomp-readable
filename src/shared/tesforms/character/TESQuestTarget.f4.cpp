@@ -544,9 +544,9 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
     while (it != end() && eResult == BSContainer::Continue)
     {
         T kItem = *it;
-        bool bRemove = false;
-        eResult = aFunctor(kItem, bRemove);
-        if (bRemove)
+        bool bshouldDelete = false;
+        eResult = aFunctor(kItem, bshouldDelete);
+        if (bshouldDelete)
         {
             if (abRemoveFast)
                 it = RemoveFastAt(it);

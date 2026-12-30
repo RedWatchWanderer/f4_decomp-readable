@@ -424,7 +424,7 @@ struct BSInputDeviceManager {
     void SetInputDeviceLightState(int index, bool value);
 };
 
-void BSInputDeviceManager::SetInputDeviceLightState(int index, bool value)
+void BSInputDeviceManager::SetInputDeviceLightState(int aeLightState, bool abBeginState)
 {
     if (iface == 0)
         return;
@@ -432,30 +432,30 @@ void BSInputDeviceManager::SetInputDeviceLightState(int index, bool value)
     if (!iface->unk18())
         return;
 
-    flags[index] = value;
+    flags[aeLightState] = abBeginState;
 
     int count = 0;
     for (int i = 0; i < 3; ++i) {
         if (flags[i] != 0) {
-            ConfigTriple config = {};
+            ConfigTriple aiColorA = {};
             switch (count) {
             case 0:
-                config.first = iGamepadLight_PowerArmorLightR_uValue_str;
-                config.second = iGamepadLight_PowerArmorLightG_uValue_str;
-                config.third = iGamepadLight_PowerArmorLightB_uValue_str;
+                aiColorA.first = iGamepadLight_PowerArmorLightR_uValue_str;
+                aiColorA.second = iGamepadLight_PowerArmorLightG_uValue_str;
+                aiColorA.third = iGamepadLight_PowerArmorLightB_uValue_str;
                 break;
             case 1:
-                config.first = iGamepadLight_PowerArmorR_uValue_str;
-                config.second = iGamepadLight_PowerArmorG_uValue_str;
-                config.third = iGamepadLight_PowerArmorB_uValue_str;
+                aiColorA.first = iGamepadLight_PowerArmorR_uValue_str;
+                aiColorA.second = iGamepadLight_PowerArmorG_uValue_str;
+                aiColorA.third = iGamepadLight_PowerArmorB_uValue_str;
                 break;
             case 2:
-                config.first = iGamepadLight_PipboyLightR_uValue_str;
-                config.second = iGamepadLight_PipboyLightG_uValue_str;
-                config.third = iGamepadLight_PipboyLightB_uValue_str;
+                aiColorA.first = iGamepadLight_PipboyLightR_uValue_str;
+                aiColorA.second = iGamepadLight_PipboyLightG_uValue_str;
+                aiColorA.third = iGamepadLight_PipboyLightB_uValue_str;
                 break;
             }
-            iface->unk48(&config);
+            iface->unk48(&aiColorA);
             return;
         }
         ++count;

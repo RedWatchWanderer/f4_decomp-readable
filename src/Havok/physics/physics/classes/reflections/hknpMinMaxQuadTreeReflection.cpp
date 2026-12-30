@@ -79,7 +79,7 @@ void finishLoadedObjecthknpMinMaxQuadTree() {
 namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree {
 extern "C" void hknpMinMaxQuadTree_dtor(void* self);
 // src: PC_PDB_2019 0x141e0a270
-void cleanupLoadedObjecthknpMinMaxQuadTree(void* self) { hknpMinMaxQuadTree_dtor(self); }
+void cleanupLoadedObjecthknpMinMaxQuadTree(void* p) { hknpMinMaxQuadTree_dtor(p); }
 }   // namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree
 
 // @f4 0x141e0a280
@@ -131,13 +131,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpMinMaxQuadTree_operator_delete(int64_t argument1)
+void hknpMinMaxQuadTree_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x30));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x30));
   }
   return;
 }

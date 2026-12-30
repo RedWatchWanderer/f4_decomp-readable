@@ -133,11 +133,11 @@ public:
     bool PopMessage(BSActorPathingMessage& a_out);
 };
 
-bool BSActorPathingMessageQueue::PopMessage(BSActorPathingMessage& a_out) {
+bool BSActorPathingMessageQueue::PopMessage(BSActorPathingMessage& arMessage) {
     LockGuard guard(&m_lock);
     bool has = (m_messages.size != 0);
     if (has) {
-        a_out = m_messages[0];
+        arMessage = m_messages[0];
         m_messages.Remove(0, 1);
     }
     return has;
@@ -2163,15 +2163,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424a75f0
-RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathingRequest>& request,
-    const BSPathingLocation& start, const BSPathingLocation& goal, BSScrapArray<BSPathingNode>& path)
+RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
+    const BSPathingLocation& aStartLocation, const BSPathingLocation& aGoalLocation, BSScrapArray<BSPathingNode>& aRetPath)
 {
     BSTSmartPointer<PathingTaskData> task;
     RAYCASTPATH_RESULT result = kRayCastPathFailed;
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(taskLock);
-        if (activeTasks.GetAt(request.get(), task))
-            result = task->GetRayCastPath(start, goal, path);
+        if (activeTasks.GetAt(aspRequest.get(), task))
+            result = task->GetRayCastPath(aStartLocation, aGoalLocation, aRetPath);
     }
     return result;
 }
@@ -2324,16 +2324,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424a7730
-RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointer<BSPathingRequest>& request,
-    const BSScrapArray<BSNavmeshEdgeLocation>& edges, const BSPathingLocation& goal,
-    BSScrapArray<BSPathingNode>& path, bool allowPartialPath)
+RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointer<BSPathingRequest>& aspRequest,
+    const BSScrapArray<BSNavmeshEdgeLocation>& aEdges, const BSPathingLocation& aGoalLocation,
+    BSScrapArray<BSPathingNode>& aRetPath, bool abStart)
 {
     BSTSmartPointer<PathingTaskData> task;
     RAYCASTPATH_RESULT result = kRayCastPathFailed;
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(taskLock);
-        if (activeTasks.GetAt(request.get(), task))
-            result = task->GetRayCastPathToNavmesh(edges, goal, path, allowPartialPath);
+        if (activeTasks.GetAt(aspRequest.get(), task))
+            result = task->GetRayCastPathToNavmesh(aEdges, aGoalLocation, aRetPath, abStart);
     }
     return result;
 }
@@ -2480,11 +2480,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424a7880
-bool PathManagerImpl::QueueHavokPathRequest(const BSTSmartPointer<BSPathingRequest>& request)
+bool PathManagerImpl::QueueHavokPathRequest(const BSTSmartPointer<BSPathingRequest>& arspRequest)
 {
     BSTSmartPointer<PathingTaskData> task;
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(taskLock);
-    if (activeTasks.GetAt(request.get(), task))
+    if (activeTasks.GetAt(arspRequest.get(), task))
         task->havokPathQueued = true;
     return task.get() != nullptr;
 }
@@ -3203,12 +3203,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424a8170
-IPathBuilder* PathManagerImpl::GetRequestPathBuilder(const BSTSmartPointer<BSPathingRequest>& request)
+IPathBuilder* PathManagerImpl::GetRequestPathBuilder(const BSTSmartPointer<BSPathingRequest>& aspRequest)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(taskLock);
     IPathBuilder* builder = 0;
     BSTSmartPointer<PathingTaskData> task;
-    if (activeTasks.GetAt(request.get(), task))
+    if (activeTasks.GetAt(aspRequest.get(), task))
         builder = task->pathBuilder;
     return builder;
 }

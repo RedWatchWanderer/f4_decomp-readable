@@ -52,23 +52,23 @@ struct BlurWeights : BSTArrayHeapAllocator, BSTArrayBase {
 extern BlurWeights BlurKernel;
 
 // src: STRING "Computing AO blur kernel"
-bool ComputeAOBlurKernel(float sigma) {
-  unsigned width = static_cast<unsigned>(ceilf(sigma * 6.0f));
+bool ComputeAOBlurKernel(float afSigma) {
+  unsigned width = static_cast<unsigned>(ceilf(afSigma * 6.0f));
   if (!(width & 1))
     ++width;
-  BSCoreMessage_DebugString("Computing AO blur kernel with sigma=%f (width=%u)...", sigma,
+  BSCoreMessage_DebugString("Computing AO blur kernel with sigma=%f (width=%u)...", afSigma,
                 width);
   if (width > 16)
     return false;
 
   BlurKernel.resize(width);
   float sum = 0.0f;
-  float upper = 3.0f * sigma;
+  float upper = 3.0f * afSigma;
   float lower = -upper;
   for (unsigned i = 0; i < width; ++i) {
     float t = static_cast<float>(i) / (width - 1);
     double x = lower + t * (upper - lower);
-    double deviation = sigma;
+    double deviation = afSigma;
     float weight =
         static_cast<float>(exp(-(x * x / (2.0 * deviation * deviation))) /
                            sqrt((2.0 * 3.1415927f) * deviation * deviation));

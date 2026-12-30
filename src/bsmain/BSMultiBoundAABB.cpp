@@ -73,7 +73,7 @@ virtual void CompletelyWithinFrustum();
 virtual void GetNiBound();
 virtual void GetPointWithin();
 virtual void SetTransform(const Transform*);void* field8;void* field10;void* field18;Transform transform;unsigned field30,field34,field38;BSMultiBoundAABB* BSMultiBoundAABB_ctor();void BSMultiBoundShape_CopyMembers(BSMultiBoundAABB*,Clone*);BSMultiBoundAABB* BSMultiBoundAABB_CreateClone(Clone*);};
-BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(Clone* clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,clone);result->SetTransform(&transform);result->field30=field30;result->field34=field34;result->field38=field38;return result;}
+BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetTransform(&transform);result->field30=field30;result->field34=field34;result->field38=field38;return result;}
 }   // namespace ns_BSMultiBoundAABB_CreateClone
 
 // @f4 0x141caba20
@@ -92,12 +92,12 @@ struct BSMultiBoundAABB {
     uint32_t HalfExtents_z;
 };
 
-extern "C" void BSMultiBoundAABB_CopyMembers(BSMultiBoundAABB* self, void* other)
+extern "C" void BSMultiBoundAABB_CopyMembers(BSMultiBoundAABB* self, void* pDest)
 {
     BSMultiBoundShape_CopyMembers(self);
-    VTable* vt = *reinterpret_cast<VTable**>(other);
-    vt->func180(other, reinterpret_cast<uint8_t*>(self) + 0x20);
-    BSMultiBoundAABB* o = reinterpret_cast<BSMultiBoundAABB*>(other);
+    VTable* vt = *reinterpret_cast<VTable**>(pDest);
+    vt->func180(pDest, reinterpret_cast<uint8_t*>(self) + 0x20);
+    BSMultiBoundAABB* o = reinterpret_cast<BSMultiBoundAABB*>(pDest);
     o->HalfExtents_x = self->HalfExtents_x;
     o->HalfExtents_y = self->HalfExtents_y;
     o->HalfExtents_z = self->HalfExtents_z;
@@ -133,11 +133,11 @@ public:
     NiPoint3 extent;
 };
 
-void BSMultiBoundAABB::LoadBinary(NiStream& stream)
+void BSMultiBoundAABB::LoadBinary(NiStream& arStream)
 {
-    BSMultiBoundShape::LoadBinary(stream);
-    position.LoadBinary(stream);
-    extent.LoadBinary(stream);
+    BSMultiBoundShape::LoadBinary(arStream);
+    position.LoadBinary(arStream);
+    extent.LoadBinary(arStream);
 }
 }   // namespace ns_BSMultiBoundAABB_LoadBinary
 
@@ -179,11 +179,11 @@ struct BSMultiBoundAABB
 void BSMultiBoundShape_SaveBinary();
 void NiPoint3_SaveBinary(void*, unsigned __int64);
 
-void BSMultiBoundAABB_SaveBinary(BSMultiBoundAABB* apThis, unsigned __int64 auiArg1)
+void BSMultiBoundAABB_SaveBinary(BSMultiBoundAABB* apThis, unsigned __int64 arStream)
 {
 	BSMultiBoundShape_SaveBinary();
-	NiPoint3_SaveBinary(&apThis->Center, auiArg1);
-	NiPoint3_SaveBinary(&apThis->HalfExtents, auiArg1);
+	NiPoint3_SaveBinary(&apThis->Center, arStream);
+	NiPoint3_SaveBinary(&apThis->HalfExtents, arStream);
 }
 }   // namespace ns_BSMultiBoundAABB_SaveBinary
 
@@ -571,7 +571,7 @@ struct NiBound
 
 extern __m128 DirectX_g_XMInfinity;
 
-void BSMultiBoundAABB_GetNiBound(const BSMultiBoundAABB* object, NiBound& result)
+void BSMultiBoundAABB_GetNiBound(const BSMultiBoundAABB* object, NiBound& aBound)
 {
     __m128 sum = object->vector030;
     sum = _mm_mul_ps(sum, sum);
@@ -582,10 +582,10 @@ void BSMultiBoundAABB_GetNiBound(const BSMultiBoundAABB* object, NiBound& result
     sum = _mm_shuffle_ps(sum, sum, 0);
     scratch = _mm_sqrt_ps(sum);
     __m128 mask = _mm_load_ps((const float*)&DirectX_g_XMInfinity);
-    result.m_kCenter_x = object->Center_x;
-    result.m_kCenter_y = object->Center_y;
-    result.m_kCenter_z = object->Center_z;
-    _mm_store_ss(&result.m_fRadius, _mm_and_ps(_mm_cmpneq_ps(mask, scratch), scratch));
+    aBound.m_kCenter_x = object->Center_x;
+    aBound.m_kCenter_y = object->Center_y;
+    aBound.m_kCenter_z = object->Center_z;
+    _mm_store_ss(&aBound.m_fRadius, _mm_and_ps(_mm_cmpneq_ps(mask, scratch), scratch));
 }
 }   // namespace ns_BSMultiBoundAABB_GetNiBound
 

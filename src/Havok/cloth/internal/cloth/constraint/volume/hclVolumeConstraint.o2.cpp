@@ -83,15 +83,15 @@ void hclVolumeConstraint::_calculateFrameRotation(hkTransformf& instanceTransfor
         ++frameData;
     }
 
-    hkMatrix3f rotation;
-    rotation.setCols(accX, accY, accZ);
+    hkMatrix3f rigidTransform;
+    rigidTransform.setCols(accX, accY, accZ);
 
     hkMatrix3f rigidTransformTrans;
-    rigidTransformTrans = rotation;
+    rigidTransformTrans = rigidTransform;
     rigidTransformTrans.transpose();
 
     hkMatrix3f M;
-    M.setMul(rigidTransformTrans, rotation);
+    M.setMul(rigidTransformTrans, rigidTransform);
 
     hkVector4f eigenVal;
     M.diagonalizeSymmetricWarmStart(cachedEigenVec, eigenVal, 20, real_34000000);
@@ -113,11 +113,11 @@ void hclVolumeConstraint::_calculateFrameRotation(hkTransformf& instanceTransfor
     symmetricInv.setMul(cachedEigenVec, symmetricInv);
     symmetricInv.invertSymmetric();
 
-    hkMatrix3f frameRotation;
-    frameRotation.setMul(rotation, symmetricInv);
+    hkMatrix3f rotation;
+    rotation.setMul(rigidTransform, symmetricInv);
 
     hkMatrix3f& outRotation = instanceTransform.getRotation();
-    outRotation = frameRotation;
+    outRotation = rotation;
 }
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkSse_floatHalf")

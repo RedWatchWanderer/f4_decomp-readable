@@ -63,11 +63,11 @@ static inline void* GetContext(hkbContext* target)
     return context;
 }
 
-void hkbExtrapolatingTransitionEffect_update(hkbExtrapolatingTransitionEffect* source, hkbContext* target)
+void hkbExtrapolatingTransitionEffect_update(hkbExtrapolatingTransitionEffect* source, hkbContext* context)
 {
-    hkbBlendingTransitionEffect_update(source, target);
+    hkbBlendingTransitionEffect_update(source, context);
 
-    hkbBehaviorGraph_requestUpdateActiveNodes(GetContext(target), target, source,
+    hkbBehaviorGraph_requestUpdateActiveNodes(GetContext(context), context, source,
                   source->unk2a4 != 0 && (source->unk288 > 0 || 0.0f > source->unk130));
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_update
@@ -113,11 +113,11 @@ struct hkbExtrapolatingTransitionEffect {
     void hkbExtrapolatingTransitionEffect_deactivate(void* ctx);
 };
 
-void hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect_deactivate(void* ctx)
+void hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect_deactivate(void* context)
 {
     arr1.clear();
     arr2.clear();
-    hkbBlendingTransitionEffect_deactivate(this, ctx);
+    hkbBlendingTransitionEffect_deactivate(this, context);
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_deactivate
 
@@ -183,14 +183,14 @@ struct hkbCharacterSetup
 void hkbGeneratorPartitionInfo_mergePartitionInfos(void*, void*, void*);
 void hkbGenerator_computePartitionInfo(void*, void*, void*);
 
-void hkbExtrapolatingTransitionEffect_computePartitionInfo(hkbExtrapolatingTransitionEffect* apArg1, void* apArg2, hkbContext* apArg3)
+void hkbExtrapolatingTransitionEffect_computePartitionInfo(hkbExtrapolatingTransitionEffect* apArg1, void* activeChildren, hkbContext* context)
 {
-    hkbGenerator_computePartitionInfo(apArg1, apArg2, apArg3);
+    hkbGenerator_computePartitionInfo(apArg1, activeChildren, context);
     if (apArg1->m98 != apArg1->ma0)
     {
         if (apArg1->m288 > 0)
         {
-            hkbGeneratorPartitionInfo_mergePartitionInfos(&apArg1->m50, apArg3->m_character->m_setup->m_animationSkeleton, &apArg1->m1e8);
+            hkbGeneratorPartitionInfo_mergePartitionInfos(&apArg1->m50, context->m_character->m_setup->m_animationSkeleton, &apArg1->m1e8);
         }
     }
 }
@@ -394,9 +394,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbExtrapolatingTransitionEffect_operator_new(unsigned long long value)
+void hkbExtrapolatingTransitionEffect_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_operator_new

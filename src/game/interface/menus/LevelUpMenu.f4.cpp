@@ -497,9 +497,9 @@ void LevelUpMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         }
         break;
     case 2: {
-        BSSoundHandle handle;
-        BSAudioManager_QInstance()->GetSoundHandleByName(handle, "UIPipBoyMapZoom", 0.0f, 0x10, 0);
-        handle.Play();
+        BSSoundHandle hZoomSound;
+        BSAudioManager_QInstance()->GetSoundHandleByName(hZoomSound, "UIPipBoyMapZoom", 0.0f, 0x10, 0);
+        hZoomSound.Play();
         break;
     }
     case 3:
@@ -695,11 +695,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x140b39660
-void LevelUpMenu::OnLeftStickInput(float x, float y) {
+void LevelUpMenu::OnLeftStickInput(float afXVal, float afYVal) {
     AutoMemContext context(kMenuMemoryContext);
     if (perkGrid.IsDisplayObject()) {
-        Scaleform::GFx::Value args[2] = {x, y};
-        perkGrid.Invoke("onLeftStickInput", nullptr, args, 2);
+        Scaleform::GFx::Value params[2] = {afXVal, afYVal};
+        perkGrid.Invoke("onLeftStickInput", nullptr, params, 2);
     }
 }
 }   // namespace ns_LevelUpMenu_OnLeftStickInput
@@ -775,13 +775,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x140b397a0
-void LevelUpMenu::ZoomGrid(float amount) {
+void LevelUpMenu::ZoomGrid(float afZoomVal) {
     AutoMemContext context(kMenuMemoryContext);
     float inputScale = 1.0f;
     if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
         inputScale = fPipboyGridZoomWheelSpeed_uValue_str;
-    Scaleform::GFx::Value args[1] = {inputScale * amount * fPipboyGridZoomSpeed_uValue_str * appTimer_fDelta};
-    perkGrid.Invoke("ZoomGrid", nullptr, args, 1);
+    Scaleform::GFx::Value zoomVal[1] = {inputScale * afZoomVal * fPipboyGridZoomSpeed_uValue_str * appTimer_fDelta};
+    perkGrid.Invoke("ZoomGrid", nullptr, zoomVal, 1);
 }
 }   // namespace ns_LevelUpMenu_ZoomGrid
 
@@ -1145,12 +1145,12 @@ public:
 
 // Allocates and constructs a LevelUpMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<LevelUpMenu, &g_pLevelUpMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<LevelUpMenu, &g_pLevelUpMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x198);  // sizeof(LevelUpMenu)
     if (memory) {
-        return static_cast<LevelUpMenu*>(memory)->LevelUpMenu_ctor(message);
+        return static_cast<LevelUpMenu*>(memory)->LevelUpMenu_ctor(arMessage);
     }
     return 0;
 }

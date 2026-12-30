@@ -3792,17 +3792,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x1411dc6f0
-void CombatPathRequestWeightedMultiGoal::SaveGame(BGSSaveGameBuffer* buffer) const {
+void CombatPathRequestWeightedMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
-        PathingStreamSaveGame stream(buffer);
+        PathingStreamSaveGame stream(apSaveGameBuffer);
         BSPathingStreamWrite& writer = stream;
         writer.WritePathingRequest(BSTSmartPointer<BSPathingRequest>(spRequest.get()));
     }
     const BSTArray<float>* costs = &CostArray;
     const unsigned int count = costs ? CostArray.size : 0;
-    buffer->SaveVariableSizedValue(count);
+    apSaveGameBuffer->SaveVariableSizedValue(count);
     for (unsigned int index = 0; index < count; ++index)
-        buffer->SaveData((*costs)[index]);
+        apSaveGameBuffer->SaveData((*costs)[index]);
 }
 }   // namespace ns_CombatPathRequestWeightedMultiGoal_SaveGame
 
@@ -4660,13 +4660,13 @@ void CombatPathDestinationRef::SetupRequest(CombatPath* apPath)
     BSPathingRequest* pRequest = apPath->GetPathingRequest();
     if (apPath->eState == CombatPath::STATE_NONE)
     {
-        ActorPtr spActor(apPath->hActor);
-        NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
-        if (spActor && spRef)
+        ActorPtr spactor(apPath->hActor);
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
+        if (spactor && spref)
         {
-            UpdateLocation(spActor, spRef, Location);
-            TESObjectREFR* pRef = spRef;
+            UpdateLocation(spactor, spref, Location);
+            TESObjectREFR* pRef = spref;
             Actor* pRefActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
             if (pRefActor)
                 pRequest->SetActorAvoidanceParametersIgnoreOneActor(pRef->uiFormID);
@@ -5307,13 +5307,13 @@ extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* output, Reso
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* output, uint32_t size);
 
 // src: reasoned name, writes the record's resolved values and weights.
-void CombatPathDestinationRefs::CombatPathDestinationRefs_SaveGame(BGSSaveGameBuffer* output)
+void CombatPathDestinationRefs::CombatPathDestinationRefs_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathDestinationRefs* record = this;
-    CombatPathDestinationRef_SaveGame(record, output);
+    CombatPathDestinationRef_SaveGame(record, apSaveGameBuffer);
     BSTArrayHeapAllocator* values = &record->values;
     uint32_t count = values ? record->valueCount.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(output, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
     for (uint32_t index = 0; index < count; ++index) {
         ValueEntry* entries = static_cast<ValueEntry*>(values->data);
         uint32_t identifier = entries[index].identifier;
@@ -5321,9 +5321,9 @@ void CombatPathDestinationRefs::CombatPathDestinationRefs_SaveGame(BGSSaveGameBu
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&identifier, &resolved);
         {
             ValueOwner owned(resolved);
-            BGSSaveGameBuffer_SaveFormID_TESForm(output, owned.value, 0);
+            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, owned.value, 0);
         }
-        output->WriteFloat(entries[index].value);
+        apSaveGameBuffer->WriteFloat(entries[index].value);
     }
 }
 }   // namespace ns_CombatPathDestinationRefs_SaveGame
@@ -6079,9 +6079,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -6162,9 +6162,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 

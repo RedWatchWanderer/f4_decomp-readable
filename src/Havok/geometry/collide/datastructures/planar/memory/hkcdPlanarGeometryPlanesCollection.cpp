@@ -191,18 +191,18 @@ void* hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(v
 void* hkcdPlanarGeometryWeldUtil_weldPlanes(void*, void*, void*);
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* apArg2)
+void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
 {
-    StackObj20 tmp;
-    StackObj30 tmp2;
-    tmp2.m0 = 0;
-    tmp2.m8 = 0;
-    tmp2.mc = 0x80000000;
-    tmp.m0 = 0;
-    tmp.m8 = 0;
-    tmp.mc = 0x80000000;
-    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &tmp2, (apArg2 != 0 ? (void*)(apArg2) : (void*)(&tmp)));
-    hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&m20, &tmp2);
+    StackObj20 remapTable;
+    StackObj30 weldedPlanes;
+    weldedPlanes.m0 = 0;
+    weldedPlanes.m8 = 0;
+    weldedPlanes.mc = 0x80000000;
+    remapTable.m0 = 0;
+    remapTable.m8 = 0;
+    remapTable.mc = 0x80000000;
+    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &weldedPlanes, (planesRemapTableOut != 0 ? (void*)(planesRemapTableOut) : (void*)(&remapTable)));
+    hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&m20, &weldedPlanes);
     Object2* value8 = m_cache;
     if (value8 != 0)
     {
@@ -221,23 +221,23 @@ void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* apArg2)
         result4->m58->vf2(value8, 0x30);
         (&m_cache)[0] = 0;
     }
-    int remapCount = tmp.mc;
-    (&tmp.m8)[0] = 0;
+    int remapCount = remapTable.mc;
+    (&remapTable.m8)[0] = 0;
     if (remapCount >= 0)
     {
         Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
-        void* data = tmp.m0;
+        void* data = remapTable.m0;
         int bytes = (remapCount & 0x3fffffff) * 4;
         allocator->vf4(data, bytes);
     }
-    (&tmp.m0)[0] = 0;
-    (&tmp.mc)[0] = 0x80000000;
-    int weldedCount = tmp2.mc;
-    (&tmp2.m8)[0] = 0;
+    (&remapTable.m0)[0] = 0;
+    (&remapTable.mc)[0] = 0x80000000;
+    int weldedCount = weldedPlanes.mc;
+    (&weldedPlanes.m8)[0] = 0;
     if (weldedCount >= 0)
     {
         Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
-        void* data = tmp2.m0;
+        void* data = weldedPlanes.m0;
         int bytes = (weldedCount & 0x3fffffff) * 0x40;
         allocator->vf4(data, bytes);
     }
@@ -263,9 +263,9 @@ struct Object2
 
 void hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(void*, void*, void*, int);
 
-void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* apArg1, hkcdPlanarGeometryPlanesCollection* apArg2, void* apArg3)
+void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* planedIncluded, hkcdPlanarGeometryPlanesCollection* planesGlobal, void* remapTableOut)
 {
-    hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(&apArg1->m20, &apArg2->m20, apArg3, 0xfffffff);
+    hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(&planedIncluded->m20, &planesGlobal->m20, remapTableOut, 0xfffffff);
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets
 
@@ -928,14 +928,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete(void* object)
+void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete
@@ -1041,7 +1041,7 @@ struct hkArrayBasePlane
 
 extern "C" void hkArrayUtil_reserve(int* result, void* alloc, void** data, int capacity, int alignment);
 
-void hkArrayBasePlane::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append(void* alloc, const Plane* items, int count)
+void hkArrayBasePlane::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append(void* alloc, const Plane* a, int count)
 {
     int newSize = m_size + count;
     int capacity = m_capacityAndFlags & 0x3fffffff;
@@ -1065,7 +1065,7 @@ void hkArrayBasePlane::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append(voi
     {
         Plane* current = dest + i;
         if (current)
-            *current = items[i];
+            *current = a[i];
     }
     m_size = newSize;
 }
@@ -1093,10 +1093,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1558,16 +1558,16 @@ struct HashTable
     uint32_t capacityBits;
 };
 
-void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(HashTable* table, uint32_t count, uint32_t grow)
+void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(HashTable* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t newCapacity;
-    if (grow != 0)
+    if (shrinkExact != 0)
     {
-        newCapacity = count + table->count;
+        newCapacity = numFreeElemsLeft + table->count;
     }
     else
     {
-        uint32_t v = count - 1 + table->count;
+        uint32_t v = numFreeElemsLeft - 1 + table->count;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -1608,11 +1608,11 @@ public:
 
 // src: PC_PDB_2019 0x141f29210
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1665,14 +1665,14 @@ public:
 
 // src: PC_PDB_2019 0x141f29e70
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_Plane
 

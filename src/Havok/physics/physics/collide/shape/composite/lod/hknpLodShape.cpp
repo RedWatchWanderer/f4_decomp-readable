@@ -147,9 +147,9 @@ struct hknpLodShape
 
 void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
 
-void hknpLodShape_calcAabb(hknpLodShape* apArg1, void* apArg2)
+void hknpLodShape_calcAabb(hknpLodShape* apArg1, void* transform)
 {
-    hkAabbUtil_calcAabb_hkTransformf(apArg2, &apArg1->m120);
+    hkAabbUtil_calcAabb_hkTransformf(transform, &apArg1->m120);
 }
 }   // namespace ns_hknpLodShape_calcAabb
 

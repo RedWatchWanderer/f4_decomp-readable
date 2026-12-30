@@ -48,10 +48,10 @@ struct LocalItem {
     uint64_t unk10;
 };
 
-void TESContainer_CopyComponent(TESContainer* output, void* source)
+void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
 {
     LocalSource* container = (LocalSource*)RTDynamicCast(
-        source, 0, &BaseFormComponent_RTTI_Type_Descriptor, &TESContainer_RTTI_Type_Descriptor, 0);
+        apCopyFC, 0, &BaseFormComponent_RTTI_Type_Descriptor, &TESContainer_RTTI_Type_Descriptor, 0);
 
     if (container == 0)
         return;

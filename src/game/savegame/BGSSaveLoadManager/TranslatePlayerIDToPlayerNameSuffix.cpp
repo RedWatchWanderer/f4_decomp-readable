@@ -42,25 +42,25 @@ void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedStri
     if (!highFlags)
         return;
 
-    char buffer[0x104];
-    memset(buffer, 0, 0x104);
-    strcat_s(buffer, 0x104, str_empty_34);
+    char ptemp[0x104];
+    memset(ptemp, 0, 0x104);
+    strcat_s(ptemp, 0x104, str_empty_34);
 
     bool hasFirst = false;
     if (highFlags & ModdedSaveFlag)
     {
-        strcat_s(buffer, 0x104, sModdedString_uValue_str);
+        strcat_s(ptemp, 0x104, sModdedString_uValue_str);
         hasFirst = true;
     }
 
     if (highFlags & SurvivalSaveFlag)
     {
         if (hasFirst)
-            strcat_s(buffer, 0x104, str_empty_11);
-        strcat_s(buffer, 0x104, sSurvivalString_uValue_str);
+            strcat_s(ptemp, 0x104, str_empty_11);
+        strcat_s(ptemp, 0x104, sSurvivalString_uValue_str);
     }
 
-    strcat_s(buffer, 0x104, str_empty_35);
-    arNameSuffix = buffer;
+    strcat_s(ptemp, 0x104, str_empty_35);
+    arNameSuffix = ptemp;
 }
 } // namespace

@@ -163,11 +163,11 @@ struct BSDecalStructuredBufferManager {
 void BSGraphics_Renderer_UpdateStructuredBuffer(void* renderer, void* target, void* data, uint32_t a, uint32_t b);
 
 // Hands the data to the renderer at 0x1461e0900 for the current target, when both exist.
-void BSDecalStructuredBufferManager::UpdateInputBuffer(uint32_t a, uint32_t b, void* data)
+void BSDecalStructuredBufferManager::UpdateInputBuffer(uint32_t aElementSize, uint32_t aElementCount, void* apSrc)
 {
     void* target = targets[BufferIndex];
-    if (target && data) {
-        BSGraphics_Renderer_UpdateStructuredBuffer(BSGraphics_gRenderer, target, data, a, b);
+    if (target && apSrc) {
+        BSGraphics_Renderer_UpdateStructuredBuffer(BSGraphics_gRenderer, target, apSrc, aElementSize, aElementCount);
     }
 }
 }   // namespace ns_BSDecalStructuredBufferManager_UpdateInputBuffer
@@ -205,10 +205,10 @@ namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDecalStructuredBufferManager_lambda_fce800ae_operator_call(unsigned int* apValue, void** appObject)
+bool BSDecalStructuredBufferManager_lambda_fce800ae_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call
@@ -229,9 +229,9 @@ namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl(void* apArg)
+bool BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl

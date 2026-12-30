@@ -305,30 +305,30 @@ inline RegionDataNode* InitNode(RegionDataNode* node, TESRegionData* item)
     return node;
 }
 
-bool TESRegion::Load(TESFile* file)
+bool TESRegion::Load(TESFile* apFile)
 {
     TESRegionData* current = 0;
-    if (TESFile_GetTESForm(file) != 0x3d)
+    if (TESFile_GetTESForm(apFile) != 0x3d)
         return false;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 0x44534452: case 0x41534452: case 0x424f4452: case 0x4a4f4452: case 0x4e4c4452: case 0x4e4f4349:
         case 0x504d4452: case 0x4f4d4452: case 0x53474452: case 0x54414452: case 0x544f4452: case 0x54574452:
-            BSTSingletonSDMBase_pinstanceS_TESDataHandler->regionManager->LoadChunk(file, this);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->regionManager->LoadChunk(apFile, this);
             break;
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x44494445:
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -336,10 +336,10 @@ bool TESRegion::Load(TESFile* file)
             break;
         case 0x444c5052:
             if (current)
-                TESRegionPointList_LoadPoints(current, file);
+                TESRegionPointList_LoadPoints(current, apFile);
             break;
         case 0x444e424f:
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -347,21 +347,21 @@ bool TESRegion::Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 0x4d414e41:
-            TESFile_GetChunkData_uint(file, &distance, 4);
+            TESFile_GetChunkData_uint(apFile, &distance, 4);
             break;
         case 0x494c5052:
             {
-                uint32_t type = 0;
-                TESFile_GetChunkData_uint(file, &type, 4);
+                uint32_t itemp = 0;
+                TESFile_GetChunkData_uint(apFile, &itemp, 4);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void* mem = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
                 current = mem ? TESRegionPointList_ctor(mem, true) : 0;
-                TESRegionPointList_SetDistanceInsideAtMax(current, type);
+                TESRegionPointList_SetDistanceInsideAtMax(current, itemp);
                 if (current) {
                     RegionDataNode* node = dataList;
                     while (node->next)
@@ -379,26 +379,26 @@ bool TESRegion::Load(TESFile* file)
             break;
         case 0x4d414e57:
             {
-                uint32_t id = 0;
-                TESFile_GetChunkData_uint(file, &id, 4);
-                worldSpace = id;
+                uint32_t itempint = 0;
+                TESFile_GetChunkData_uint(apFile, &itempint, 4);
+                worldSpace = itempint;
                 if (worldSpace && (bool)((flags >> 6) & 1) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->loading)
                     TESWorldSpace_SetHasBorderRegion(worldSpace, true);
             }
             break;
         case 0x4d444c52:
-            TESFile_GetChunkData_uint(file, &mapColor, 4);
+            TESFile_GetChunkData_uint(apFile, &mapColor, 4);
             break;
         case 0x4e525450:
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
 
     RegionDataNode* node = dataList;
@@ -1112,9 +1112,9 @@ void TESRegion::TESRegion_InitItemImpl()
 {
 	if (IsDeleted())
 		return;
-	uint32_t formID = worldSpaceID;
-	TESForm_AddCompileIndex(&formID, TESForm_GetFile(-1));
-	TESWorldSpace* resolved = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(formID));
+	uint32_t itempint = worldSpaceID;
+	TESForm_AddCompileIndex(&itempint, TESForm_GetFile(-1));
+	TESWorldSpace* resolved = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(itempint));
 	if (resolved) {
 		pWorldSpace = resolved;
 		if (IsFlag6() && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->shuttingDown)
@@ -1136,14 +1136,14 @@ extern "C" void* TESWeatherList_GetWeatherOfType(void* self, int value);
 
 class TESRegionDataList;
 
-extern "C" void* TESRegion_GetWeatherOfType(const TESRegion* self, unsigned int value)
+extern "C" void* TESRegion_GetWeatherOfType(const TESRegion* self, unsigned int auiFlagNum)
 {
     void* p = self->pDataList;
     if (p != nullptr) {
         void* obj = TESRegionDataList_Find(p, 3);
         void* result = RTDynamicCast(obj, nullptr, &TESRegionData_RTTI_Type_Descriptor, &TESRegionDataWeather_RTTI_Type_Descriptor, 0);
         if (result != nullptr) {
-            return TESWeatherList_GetWeatherOfType(reinterpret_cast<uint8_t*>(result) + 0x10, value);
+            return TESWeatherList_GetWeatherOfType(reinterpret_cast<uint8_t*>(result) + 0x10, auiFlagNum);
         }
     }
     return nullptr;
@@ -1173,11 +1173,11 @@ struct TESRegion {
 };
 
 // Selects the candidate when the type-3 entry accepts it, else that entry's default.
-void TESRegion::TESRegion_SetCurrentWeather(TESWeather* candidate) {
+void TESRegion::TESRegion_SetCurrentWeather(TESWeather* apWeather) {
     if (pDataList) {
         ListEntry* entry = TESRegionDataList_Find(pDataList, 3);
-        if (entry && TESWeatherList_UsesWeather(entry->data, candidate)) {
-            pCurrentWeather = candidate;
+        if (entry && TESWeatherList_UsesWeather(entry->data, apWeather)) {
+            pCurrentWeather = apWeather;
             return;
         }
     }
@@ -1230,13 +1230,13 @@ class TESWeather;
 extern "C" void* TESRegionDataList_Find(void* self, uint32_t type);
 extern "C" bool TESWeatherList_UsesWeather(void* self, void* arg);
 
-extern "C" bool TESRegion_UsesWeather(const TESRegion* self, void* arg)
+extern "C" bool TESRegion_UsesWeather(const TESRegion* self, void* apWeather)
 {
     void* obj = self->pDataList;
     if (obj != nullptr) {
         void* result = TESRegionDataList_Find(obj, 3);
         if (result != nullptr) {
-            return TESWeatherList_UsesWeather(reinterpret_cast<uint8_t*>(result) + 0x10, arg);
+            return TESWeatherList_UsesWeather(reinterpret_cast<uint8_t*>(result) + 0x10, apWeather);
         }
     }
     return false;
@@ -1383,10 +1383,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegion_lambda_ac933e09_operator_call(const uint32_t& key, void* const& item)
+bool TESRegion_lambda_ac933e09_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1399,10 +1399,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegion_lambda_6395b959_operator_call(const uint32_t& key, void* const& item)
+bool TESRegion_lambda_6395b959_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1413,9 +1413,9 @@ namespace ns_TESRegion_lambda_13ffb26a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESRegion_lambda_13ffb26a_operator_call(void*, void* entry)
+bool TESRegion_lambda_13ffb26a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegion_lambda_13ffb26a_operator_call
@@ -1426,9 +1426,9 @@ namespace ns_TESRegion_lambda_13ffb26a_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESRegion_lambda_13ffb26a_helper_func_cdecl(void** handle)
+bool TESRegion_lambda_13ffb26a_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegion_lambda_13ffb26a_helper_func_cdecl
@@ -1440,10 +1440,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESRegion_lambda_14e14262_operator_call(void* context, ManagedObject* const& object)
+bool TESRegion_lambda_14e14262_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1460,10 +1460,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESRegion_lambda_14e14262_helper_func_cdecl(ManagedObject* const& object)
+bool TESRegion_lambda_14e14262_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1732,7 +1732,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESRegionPointList_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_TESRegionPointList_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -1745,9 +1745,9 @@ void ListNode::BSSimpleList_TESRegionPointList_AddTail(void* const& value, ListN
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1965,7 +1965,7 @@ extern int MemoryManager_Instance_uiinitFence;
 typedef void (*NodeCallback)(ListNode* node, void* context);
 
 // Removes the first node holding the given item from a singly linked list whose head node is embedded.
-void BSSimpleList_TESRegionPointList_Remove(ListNode* list, void** itemPointer, NodeCallback callback, void* context)
+void BSSimpleList_TESRegionPointList_Remove(ListNode* list, void** itemPointer, NodeCallback apDeallocateFn, void* apArg)
 {
     void* item = *itemPointer;
     if (item == 0)
@@ -1988,8 +1988,8 @@ void BSSimpleList_TESRegionPointList_Remove(ListNode* list, void** itemPointer, 
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (callback) {
-                callback(second, context);
+            if (apDeallocateFn) {
+                apDeallocateFn(second, apArg);
                 return;
             }
             BSSimpleList_TESRegionPointList_dtor(second);
@@ -2001,8 +2001,8 @@ void BSSimpleList_TESRegionPointList_Remove(ListNode* list, void** itemPointer, 
         }    } else {
         previous->next = node->next;
         node->next = 0;
-        if (callback) {
-            callback(node, context);
+        if (apDeallocateFn) {
+            apDeallocateFn(node, apArg);
             return;
         }
         BSSimpleList_TESRegionPointList_dtor(node);
@@ -2027,14 +2027,14 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_TESRegionPointList_scalar_deleting_dtor(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_TESRegionPointList_RemoveAll(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_TESRegionPointList_RemoveAll(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     while (list->head != NULL)
     {
         ListNode* next = list->head->next;
         list->head->next = NULL;
-        if (callback != NULL)
-            callback(list->head, context);
+        if (apDeallocateFn != NULL)
+            apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_TESRegionPointList_scalar_deleting_dtor(list->head, 1);
         list->head = next;
@@ -2061,15 +2061,15 @@ struct List {
     Node* tail;
 };
 
-extern "C" void BSSimpleList_TESRegionPointList_RemoveHead(List* self, void (*callback)(void*, void*), void* arg)
+extern "C" void BSSimpleList_TESRegionPointList_RemoveHead(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
     Node* node = self->tail;
     if (node != nullptr) {
         self->tail = node->prev;
         self->head = node->next;
         node->prev = nullptr;
-        if (callback != nullptr) {
-            callback(node, arg);
+        if (apDeallocateFn != nullptr) {
+            apDeallocateFn(node, apArg);
             return;
         }
         BSSimpleList_TESRegionPointList_dtor(node);

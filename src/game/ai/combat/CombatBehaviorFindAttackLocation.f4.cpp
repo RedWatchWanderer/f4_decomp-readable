@@ -1118,12 +1118,12 @@ void CombatBehaviorFindAttackLocation::Update()
 	else if (Timer.IsExpired())
 	{
 		CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
-		NiPoint3 kLocation;
-		if (pController->pState->GetTargetLastSuspectedLocation(kLocation))
+		NiPoint3 targetLocation;
+		if (pController->pState->GetTargetLastSuspectedLocation(targetLocation))
 		{
 			float fRange = Min(pController->pInventory->fMaxRange1b0, pController->pInventory->fRange1dc);
 			Actor* pAttacker = ActorSmartPtr<Actor>(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-			if (!(CombatUtilities::CalculateDistanceSquared(pAttacker, kLocation) >= fRange * fRange) && CombatBehaviorContextFindAttackLocation::CheckTargetVisible())
+			if (!(CombatUtilities::CalculateDistanceSquared(pAttacker, targetLocation) >= fRange * fRange) && CombatBehaviorContextFindAttackLocation::CheckTargetVisible())
 				spPath->Stop();
 		}
 		Timer.Start(fCombatFindAttackLocationCheckLOSUpdateTime_uValue_str);
@@ -1277,9 +1277,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation
 
@@ -1314,9 +1314,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2
 
@@ -1708,14 +1708,14 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation(Source* source, void* argument)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation(Source* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, argument, source->target, request) : false;
+    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation
 
@@ -1792,16 +1792,16 @@ struct Owner {
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation()) {
-        CountedPointer local(holder);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
+    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation()) {
+        CountedPointer local(aspRequest);
+        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
         result = false;
     }
-    shared.Release();
+    aspRetSolution.Release();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation
@@ -1988,9 +1988,9 @@ public:
 
 // Leaves the current T and pops its data.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit(CombatBehaviorThread* apThread)
 {
-    CombatBehaviorStack& stack = thread->stack;
+    CombatBehaviorStack& stack = apThread->stack;
     const uint32_t popped = (sizeof(CombatBehaviorFindAttackLocation::Context) + 3) & ~3u;
     CombatBehaviorFindAttackLocation::Context* context = reinterpret_cast<CombatBehaviorFindAttackLocation::Context*>(stack.buffer + (stack.size - popped));
     context->~Context();
@@ -2042,9 +2042,9 @@ public:
 
 // Leaves the current T and pops its data.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::Exit(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::Exit(CombatBehaviorThread* apThread)
 {
-    CombatBehaviorStack& stack = thread->stack;
+    CombatBehaviorStack& stack = apThread->stack;
     const uint32_t popped = (sizeof(CombatBehaviorFindLateralAttackLocation::Context) + 3) & ~3u;
     CombatBehaviorFindLateralAttackLocation::Context* context = reinterpret_cast<CombatBehaviorFindLateralAttackLocation::Context*>(stack.buffer + (stack.size - popped));
     context->~Context();
@@ -2515,9 +2515,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation
@@ -2629,19 +2629,19 @@ struct SavedRecord
 	CombatPathingSearchPolicyStandard                   block;   // A0
 };
 
-void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(BGSSaveGameBuffer* a_buffer)
+void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(BGSSaveGameBuffer* apSaveGameBuffer)
 {
 	{
 		PathingStreamStorage storage;
 		PathingStreamSaveGame* stream = reinterpret_cast<PathingStreamSaveGame*>(&storage);
-		stream->PathingStreamSaveGame_ctor(a_buffer);
+		stream->PathingStreamSaveGame_ctor(apSaveGameBuffer);
 		stream->Visit(object);
 		stream->PathingStreamSaveGame_dtor();
 	}
-	a_buffer->CombatObjectT_Save_CombatObject(value);
-	fieldA.CombatRange_SaveGame(a_buffer);
-	fieldB.CombatRange_SaveGame(a_buffer);
-	block.CombatPathingSearchPolicyStandard_SaveGame(a_buffer);
+	apSaveGameBuffer->CombatObjectT_Save_CombatObject(value);
+	fieldA.CombatRange_SaveGame(apSaveGameBuffer);
+	fieldB.CombatRange_SaveGame(apSaveGameBuffer);
+	block.CombatPathingSearchPolicyStandard_SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation
 

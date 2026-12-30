@@ -238,13 +238,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x140da8700
-bool Actor::ShouldReset(unsigned int auiCurrent, bool abIgnoreProcess) const {
+bool Actor::ShouldReset(unsigned int auiCurrentTime, bool abAllowHigh) const {
     bool bResult = false;
-    if (abIgnoreProcess || GetProcessLevel() > 1) {
+    if (abAllowHigh || GetProcessLevel() > 1) {
         if (!((unsigned char)(sInGameFormFlags >> 7) & 1) && !HasNonStartsEnabledAlias() && !((unsigned char)(uiMoreFlags >> 12) & 1)) {   // Q14: byte-truncated shifts, as the disassembly reads them
             BGSEncounterZone* pZone = GetEncounterZone();
             if (!pZone || !(pZone->Data.cFlags & 1))
-                bResult = TESObjectCELL::CheckShouldReset(auiCurrent, iLastSeenTime, pEditorLocation ? pEditorLocation->bCleared : false);
+                bResult = TESObjectCELL::CheckShouldReset(auiCurrentTime, iLastSeenTime, pEditorLocation ? pEditorLocation->bCleared : false);
         }
     }
     return bResult;

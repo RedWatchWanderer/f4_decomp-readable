@@ -360,24 +360,24 @@ static inline Object makeIterator(FenceArray* array)
 void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
 {
     FenceArray* fences = &frame->fences;
-    Object iter = makeIterator(fences);
+    Object item = makeIterator(fences);
 
-    while (iter.array != fences || iter.index != fences->count)
+    while (item.array != fences || item.index != fences->count)
     {
-        if (iter.array->data[iter.index]->flag != 0)
+        if (item.array->data[item.index]->flag != 0)
         {
-            iter.array->data[iter.index]->flag = 0;
+            item.array->data[item.index]->flag = 0;
             frame->context->unk00->unk40(frame->context,
-                iter.array->data[iter.index]->unk00->unk10);
-            Node* released = iter.array->data[iter.index]->unk00;
+                item.array->data[item.index]->unk00->unk10);
+            Node* released = item.array->data[item.index]->unk00;
             Node* ctx2 = frame->context;
             released->unk00 = ctx2->unk60;
             ctx2->unk60 = released;
-            iter.array->data[iter.index]->unk00 = frame->context;
+            item.array->data[item.index]->unk00 = frame->context;
         }
-        if (iter.index >= iter.array->count)
+        if (item.index >= item.array->count)
             continue;
-        ++iter.index;
+        ++item.index;
     }
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(fences, fences, 0);
@@ -1048,16 +1048,16 @@ struct Cls {
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_Fence(Cls* self, void** value)
+extern "C" void Scaleform_ArrayBase_PushBack_Fence(Cls* self, void** val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->size + 1);
     void** slot = self->data + (self->size - 1);
     if (slot != nullptr) {
-        void* p = *value;
+        void* p = *val;
         if (p != nullptr) {
             ++*reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 8);
         }
-        *slot = *value;
+        *slot = *val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Fence
@@ -1071,16 +1071,16 @@ struct Cls {
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_Fence(Cls* self, void** value)
+extern "C" void Scaleform_ArrayData_PushBack_Fence(Cls* self, void** val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->size + 1);
     void** slot = self->data + (self->size - 1);
     if (slot != nullptr) {
-        void* p = *value;
+        void* p = *val;
         if (p != nullptr) {
             ++*reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 8);
         }
-        *slot = *value;
+        *slot = *val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Fence
@@ -1338,14 +1338,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Fence(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_Fence(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)

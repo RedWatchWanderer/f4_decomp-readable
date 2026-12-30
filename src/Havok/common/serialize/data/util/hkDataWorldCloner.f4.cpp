@@ -312,9 +312,9 @@ void hkDataWorldCloner::copyArray( hkDataArray& dst, const hkDataArray& src, int
 				for( int i = 0; i < arraySize; ++i )
 				{
 					hkDataArray srcChild = src[i].asArray();
-					hkDataArray dstChild = dst[i].asArray();
-					dstChild.setSize(tupleSize);
-					copyArray(dstChild, srcChild, tupleSize);
+					hkDataArray da = dst[i].asArray();
+					da.setSize(tupleSize);
+					copyArray(da, srcChild, tupleSize);
 				}
 			}
 			break;
@@ -324,10 +324,10 @@ void hkDataWorldCloner::copyArray( hkDataArray& dst, const hkDataArray& src, int
 			dst.setSize(arraySize);
 			for( int i = 0; i < arraySize; ++i )
 			{
-				hkDataArray dstChild = dst[i].asArray();
+				hkDataArray da = dst[i].asArray();
 				hkDataArray srcChild = src[i].asArray();
-				dstChild.setSize(srcChild.getSize());
-				copyArray(dstChild, srcChild, srcChild.getSize());
+				da.setSize(srcChild.getSize());
+				copyArray(da, srcChild, srcChild.getSize());
 			}
 			break;
 		}
@@ -355,18 +355,18 @@ void hkDataWorldCloner::copyArray( hkDataArray& dst, const hkDataArray& src, int
 				if( mtype->getSubType() == hkTypeManager::SUB_TYPE_ARRAY ||
 					(mtype->getSubType() == hkTypeManager::SUB_TYPE_TUPLE && mtype->getParent()->getSubType() != hkTypeManager::SUB_TYPE_REAL) )
 				{
-					hkDataArray dstChild = dst.swizzleObjectMember(mi.m_name);
+					hkDataArray da = dst.swizzleObjectMember(mi.m_name);
 					hkDataArray srcChild = src.swizzleObjectMember(mi.m_name);
-					dstChild.setSize(srcChild.getSize());
-					copyArray(dstChild, srcChild, srcChild.getSize());
+					da.setSize(srcChild.getSize());
+					copyArray(da, srcChild, srcChild.getSize());
 				}
 				else if( mtype->getSubType() != hkTypeManager::SUB_TYPE_VOID )
 				{
-					hkDataArray dstChild = dst.swizzleObjectMember(mi.m_name);
+					hkDataArray da = dst.swizzleObjectMember(mi.m_name);
 					hkDataArray srcChild = src.swizzleObjectMember(mi.m_name);
 					for( int i = 0; i < arraySize; ++i )
 					{
-						copySimpleValue(dstChild[i], srcChild[i]);
+						copySimpleValue(da[i], srcChild[i]);
 					}
 				}
 			}
@@ -829,17 +829,17 @@ void hkDataWorldCloner::copyValue(hkDataObject& dstObj, const hkDataObject& srcO
 	hkTypeManager::Type* type = minfo.m_type;
 	if (type->isTuple() && !type->getParent()->isReal())
 	{
-		hkDataArray srcArray = srcObj[minfo.m_name].asArray();
-		hkDataArray dstArray = dstObj[minfo.m_name].asArray();
-		dstArray.setSize(hkTypeManager_Type_getTupleSize(minfo.m_type));
-		copyArray(dstArray, srcArray, hkTypeManager_Type_getTupleSize(minfo.m_type));
+		hkDataArray src = srcObj[minfo.m_name].asArray();
+		hkDataArray dst = dstObj[minfo.m_name].asArray();
+		dst.setSize(hkTypeManager_Type_getTupleSize(minfo.m_type));
+		copyArray(dst, src, hkTypeManager_Type_getTupleSize(minfo.m_type));
 	}
 	else if (type->isArray())
 	{
-		hkDataArray srcArray = srcObj[minfo.m_name].asArray();
-		hkDataArray dstArray = dstObj[minfo.m_name].asArray();
-		dstArray.setSize(srcArray.getSize());
-		copyArray(dstArray, srcArray, srcArray.getSize());
+		hkDataArray src = srcObj[minfo.m_name].asArray();
+		hkDataArray dst = dstObj[minfo.m_name].asArray();
+		dst.setSize(src.getSize());
+		copyArray(dst, src, src.getSize());
 	}
 	else
 	{

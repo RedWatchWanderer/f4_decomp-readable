@@ -78,9 +78,9 @@ struct AllocLite
     uint64_t field028;
 };
 
-AllocLite* Scaleform_HeapPT_AllocLite_ctor(AllocLite* object, uint64_t size)
+AllocLite* Scaleform_HeapPT_AllocLite_ctor(AllocLite* object, uint64_t minSize)
 {
-    uint64_t upper = Scaleform::Alg::UpperBit(size);
+    uint64_t upper = Scaleform::Alg::UpperBit(minSize);
     uint64_t power = 1ull << upper;
     object->field000 = upper;
     object->field008 = power;
@@ -1880,12 +1880,12 @@ struct AllocLite
     void pullNode(DualTNode* source);
 };
 
-void AllocLite::pullNode(DualTNode* source)
+void AllocLite::pullNode(DualTNode* node)
 {
-    uint64_t delta = source->unk48;
+    uint64_t delta = node->unk48;
     unk28 -= delta;
     Scaleform_RadixTreeMulti_Remove_HeapPT(&unk18);
-    Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(&unk20, source);
+    Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(&unk20, node);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_pullNode
 

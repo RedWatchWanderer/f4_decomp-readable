@@ -58,12 +58,12 @@ struct Array64
 	Array64* BSTArray_ctor_BSClothUtils(uint32_t a_capacity);
 };
 
-Array64* Array64::BSTArray_ctor_BSClothUtils(uint32_t a_capacity)
+Array64* Array64::BSTArray_ctor_BSClothUtils(uint32_t aiReserveSize)
 {
 	BSTArrayHeapAllocator_ctor(&allocator);
 	BSTArrayBase_ctor(&base);
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-	BSTArrayBase_InitialReserve(&base, functor, a_capacity, 0x40);
+	BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 0x40);
 	return this;
 }
 }   // namespace ns_BSTArray_ctor_BSClothUtils

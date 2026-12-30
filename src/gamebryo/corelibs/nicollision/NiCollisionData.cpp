@@ -93,15 +93,15 @@ NiBoundingVolume* NiBoundingVolume_CreateFromStream(NiStream& stream);          
 
 // src: RTTI (slot 27 of NiCollisionData's vtable) and Gamebryo (NiCollisionData::LoadBinary): the base object, the
 // propagation and collision modes, then (when flagged) the bounding volume.
-void LoadBinary(NiCollisionData* data, NiStream& stream)
+void LoadBinary(NiCollisionData* data, NiStream& kStream)
 {
-    NiCollisionObject_LoadBinary(data, stream);
-    CollisionLoadBinary(stream, data->m_ePropagationMode);
-    CollisionLoadBinary(stream, data->m_eCollisionMode);
+    NiCollisionObject_LoadBinary(data, kStream);
+    CollisionLoadBinary(kStream, data->m_ePropagationMode);
+    CollisionLoadBinary(kStream, data->m_eCollisionMode);
     bool hasBound;
-    CollisionLoadBinary(stream, hasBound);
+    CollisionLoadBinary(kStream, hasBound);
     if (hasBound) {
-        data->m_pkModelABV = NiBoundingVolume_CreateFromStream(stream);
+        data->m_pkModelABV = NiBoundingVolume_CreateFromStream(kStream);
         data->m_pkWorldABV = data->m_pkModelABV->Create();
     }
 }
@@ -200,15 +200,15 @@ public:
     void SaveBinary(NiStream& stream);
 };
 
-void NiCollisionData::SaveBinary(NiStream& stream)
+void NiCollisionData::SaveBinary(NiStream& kStream)
 {
-    NiCollisionObject_SaveBinary(this, &stream);
-    WriteBytes(&stream, &first, 4);
-    WriteBytes(&stream, &second, 4);
+    NiCollisionObject_SaveBinary(this, &kStream);
+    WriteBytes(&kStream, &first, 4);
+    WriteBytes(&kStream, &second, 4);
     if (child) {
-        { uint8_t present = 1; WriteBytes(&stream, &present, 1); }
-        child->Save(&stream);
-    } else { uint8_t present = 0; WriteBytes(&stream, &present, 1); }
+        { uint8_t present = 1; WriteBytes(&kStream, &present, 1); }
+        child->Save(&kStream);
+    } else { uint8_t present = 0; WriteBytes(&kStream, &present, 1); }
 }
 }   // namespace ns_NiCollisionData_SaveBinary
 
@@ -249,12 +249,12 @@ static CollisionData* AsCollisionData(CollisionData* other) {
  while(node){if(node==(TypeInfo*)&NiCollisionData_ms_RTTI)return other;node=node->m_04;}
  return 0;
 }
-bool CollisionData::NiCollisionData_IsEqual(CollisionData* other) {
- if(!NiCollisionObject_IsEqual(other))return false;
- if(!AsCollisionData(other))return false;
- if(other->m_28!=m_28)return false;
- if(other->m_24!=m_24)return false;
- CollisionData* a=other->m_2c;
+bool CollisionData::NiCollisionData_IsEqual(CollisionData* pkObject) {
+ if(!NiCollisionObject_IsEqual(pkObject))return false;
+ if(!AsCollisionData(pkObject))return false;
+ if(pkObject->m_28!=m_28)return false;
+ if(pkObject->m_24!=m_24)return false;
+ CollisionData* a=pkObject->m_2c;
  if(a && m_2c){int b=m_2c->unk0c();if(a->unk0c()!=b)return false;}
  else if(a!=m_2c)return false;
  return true;
@@ -312,9 +312,9 @@ struct NiCollisionData
     NiCollisionData* NiCollisionData_ctor_NiAVObject(NiAVObject* object);
 };
 
-NiCollisionData* NiCollisionData::NiCollisionData_ctor_NiAVObject(NiAVObject* object)
+NiCollisionData* NiCollisionData::NiCollisionData_ctor_NiAVObject(NiAVObject* pkSceneObject)
 {
-    NiCollisionObject_ctor_NiAVObject(this, object);
+    NiCollisionObject_ctor_NiAVObject(this, pkSceneObject);
     vtable = NiCollisionData_vftable;
     m_pkWorldVertex = 0;
     m_pkWorldNormal = 0;
@@ -471,16 +471,16 @@ struct Param {
     void* unk18;
 };
 
-extern "C" void NiCollisionData_Initialize(NiCollisionData* self, Param* param)
+extern "C" void NiCollisionData_Initialize(NiCollisionData* self, Param* pkData)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* arg = param->unk00;
+    void* arg = pkData->unk00;
     typedef void (*Fn)(void*, void*);
     Fn fn = reinterpret_cast<Fn>(vtbl[0x140 / 8]);
     fn(self, arg);
-    self->m_ePropagationMode = param->unk08;
-    if (param->unk10 > 0) {
-        void* p = NiBoundingVolume_CreateFromStream(param->unk18);
+    self->m_ePropagationMode = pkData->unk08;
+    if (pkData->unk10 > 0) {
+        void* p = NiBoundingVolume_CreateFromStream(pkData->unk18);
         NiCollisionData_SetModelSpaceABV(self, p);
     }
 }
@@ -507,9 +507,9 @@ struct NiCollisionData
     }
 };
 
-void NiCollisionData::Convert(uint32_t version)
+void NiCollisionData::Convert(uint32_t uiVersion)
 {
-    if (version < 0x0a000106)
+    if (uiVersion < 0x0a000106)
     {
         switch (propagationMode)
         {
@@ -565,16 +565,16 @@ struct NiCollisionData
 };
 
 // src: Fallout New Vegas NiCollisionData::SetBoundingVolume twin.
-void NiCollisionData::SetBoundingVolume(NiBoundingVolume* volume)
+void NiCollisionData::SetBoundingVolume(NiBoundingVolume* pkBV)
 {
     if (modelVolume)
         modelVolume->v2(1);
     if (worldVolume)
         worldVolume->v2(1);
-    modelVolume = volume;
-    if (volume)
+    modelVolume = pkBV;
+    if (pkBV)
     {
-        worldVolume = volume->Create();
+        worldVolume = pkBV->Create();
         if (target)
             worldVolume->UpdateWorldData(modelVolume, &target->unk70);
     }
@@ -631,27 +631,27 @@ public:
     uint8_t m_bAuxCallbacks;
 };
 
-int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* pair, uint32_t a, uint32_t b)
+int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* kIntr, uint32_t ePropagationMode1, uint32_t ePropagationMode2)
 {
     int res1 = 0;
     int res2 = 0;
     bool run = true;
 
-    if (!m_bAuxCallbacks && (a <= 1 || b <= 1)) {
+    if (!m_bAuxCallbacks && (ePropagationMode1 <= 1 || ePropagationMode2 <= 1)) {
         run = false;
     } else {
-        if (pair->pkObj0) {
-            SubObj* sub = pair->pkObj0->m_spCollisionObject;
+        if (kIntr->pkObj0) {
+            SubObj* sub = kIntr->pkObj0->m_spCollisionObject;
             if (sub) {
                 CallbackFn fn = sub->fn;
                 if (fn) {
-                    res1 = fn(pair);
-                } else if (pair->pkRoot0) {
-                    SubObj* objSub = pair->pkRoot0->m_spCollisionObject;
+                    res1 = fn(kIntr);
+                } else if (kIntr->pkRoot0) {
+                    SubObj* objSub = kIntr->pkRoot0->m_spCollisionObject;
                     if (objSub) {
                         CallbackFn objFn = objSub->fn;
                         if (objFn) {
-                            res1 = objFn(pair);
+                            res1 = objFn(kIntr);
                         }
                     }
                 }
@@ -659,37 +659,37 @@ int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* pair, ui
         }
     }
 
-    NiAVObject* oldObjA = pair->pkRoot0;
-    NiAVObject* oldObjB = pair->pkRoot1;
-    NiAVObject* oldColA = pair->pkObj0;
-    NiAVObject* oldColB = pair->pkObj1;
-    NiPoint3 oldVecA = pair->kNormal0;
-    NiPoint3 oldVecB = pair->kNormal1;
-    void* oldPtrA = pair->appkTri1;
-    void* oldPtrB = pair->appkTri2;
+    NiAVObject* oldObjA = kIntr->pkRoot0;
+    NiAVObject* oldObjB = kIntr->pkRoot1;
+    NiAVObject* oldColA = kIntr->pkObj0;
+    NiAVObject* oldColB = kIntr->pkObj1;
+    NiPoint3 oldVecA = kIntr->kNormal0;
+    NiPoint3 oldVecB = kIntr->kNormal1;
+    void* oldPtrA = kIntr->appkTri1;
+    void* oldPtrB = kIntr->appkTri2;
 
-    pair->appkTri1 = oldPtrB;
-    pair->appkTri2 = oldPtrA;
-    pair->kNormal0 = oldVecB;
-    pair->kNormal1 = oldVecA;
-    pair->pkObj0 = oldColB;
-    pair->pkObj1 = oldColA;
-    pair->pkRoot0 = oldObjB;
-    pair->pkRoot1 = oldObjA;
+    kIntr->appkTri1 = oldPtrB;
+    kIntr->appkTri2 = oldPtrA;
+    kIntr->kNormal0 = oldVecB;
+    kIntr->kNormal1 = oldVecA;
+    kIntr->pkObj0 = oldColB;
+    kIntr->pkObj1 = oldColA;
+    kIntr->pkRoot0 = oldObjB;
+    kIntr->pkRoot1 = oldObjA;
 
     if (run) {
-        if (pair->pkObj0) {
-            SubObj* sub = pair->pkObj0->m_spCollisionObject;
+        if (kIntr->pkObj0) {
+            SubObj* sub = kIntr->pkObj0->m_spCollisionObject;
             if (sub) {
                 CallbackFn fn = sub->fn;
                 if (fn) {
-                    res2 = fn(pair);
-                } else if (pair->pkRoot0) {
-                    SubObj* objSub = pair->pkRoot0->m_spCollisionObject;
+                    res2 = fn(kIntr);
+                } else if (kIntr->pkRoot0) {
+                    SubObj* objSub = kIntr->pkRoot0->m_spCollisionObject;
                     if (objSub) {
                         CallbackFn objFn = objSub->fn;
                         if (objFn) {
-                            res2 = objFn(pair);
+                            res2 = objFn(kIntr);
                         }
                     }
                 }
@@ -697,14 +697,14 @@ int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* pair, ui
         }
     }
 
-    pair->appkTri1 = oldPtrA;
-    pair->appkTri2 = oldPtrB;
-    pair->kNormal0 = oldVecA;
-    pair->kNormal1 = oldVecB;
-    pair->pkObj0 = oldColA;
-    pair->pkObj1 = oldColB;
-    pair->pkRoot0 = oldObjA;
-    pair->pkRoot1 = oldObjB;
+    kIntr->appkTri1 = oldPtrA;
+    kIntr->appkTri2 = oldPtrB;
+    kIntr->kNormal0 = oldVecA;
+    kIntr->kNormal1 = oldVecB;
+    kIntr->pkObj0 = oldColA;
+    kIntr->pkObj1 = oldColB;
+    kIntr->pkRoot0 = oldObjA;
+    kIntr->pkRoot1 = oldObjB;
 
     if (res1 == 0 && res2 == 0) {
         return 0;
@@ -725,9 +725,9 @@ struct NiCollisionData {
 };
 
 // src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
-int NiCollisionData::TestCollisionProcessing(unsigned int width, unsigned int height) const
+int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, unsigned int ePropagationMode2) const
 {
-    return m_bAuxCallbacks || (width > 1 && height > 1);
+    return m_bAuxCallbacks || (ePropagationMode1 > 1 && ePropagationMode2 > 1);
 }
 }   // namespace ns_NiCollisionData_TestCollisionProcessing
 
@@ -805,19 +805,19 @@ struct NiCollisionData
 
 void NiOBBRoot_Transform(NiOBBRoot* shape, void* xform);
 
-void NiCollisionData::NiCollisionData_TestOBBCollisions(float s, NiCollisionData* other, NiAVObject* pkTestData, char* xform2, int a, int b)
+void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisObj, char* pOtherObj, int iMaxDepth, int iTestMaxDepth)
 {
     NiOBBRoot* shapeA = shape;
     char* worldA = m_pkSceneObject + 0x70;
-    shapeA->m_fDeltaTime = s;
+    shapeA->m_fDeltaTime = fDeltaTime;
     shapeA->dir = dir;
     NiOBBRoot_Transform(shapeA, worldA);
-    NiOBBRoot* shapeB = other->shape;
-    char* worldB = xform2 + 0x70;
-    shapeB->m_fDeltaTime = s;
-    shapeB->dir = other->dir;
+    NiOBBRoot* shapeB = pkTestData->shape;
+    char* worldB = pOtherObj + 0x70;
+    shapeB->m_fDeltaTime = fDeltaTime;
+    shapeB->dir = pkTestData->dir;
     NiOBBRoot_Transform(shapeB, worldB);
-    shape->Process(other->shape, pkTestData, xform2, a, b);
+    shape->Process(pkTestData->shape, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
 }
 }   // namespace ns_NiCollisionData_TestOBBCollisions
 
@@ -859,21 +859,21 @@ struct NiCollisionData {
 };
 
 // Prepares both shapes and runs the collector.
-void NiCollisionData::FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i) {
+void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisRoot, NiAVObject* pOtherRoot, NiAVObject* pThisObj, NiAVObject* pOtherObj, int iMaxDepth, int iTestMaxDepth, void* bCollision) {
     NiOBBRoot* shape = m_pkOBBRoot;
     void* transform = m_pkSceneObject->transform;
-    shape->m_fDeltaTime = radius;
+    shape->m_fDeltaTime = fDeltaTime;
     shape->x = x;
     shape->y = y;
     shape->z = z;
     NiOBBRoot_Transform(shape, transform);
-    shape = second->m_pkOBBRoot;
-    shape->m_fDeltaTime = radius;
-    shape->x = second->x;
-    shape->y = second->y;
-    shape->z = second->z;
-    NiOBBRoot_Transform(shape, body->transform);
-    reinterpret_cast<Collector*>(m_pkOBBRoot)->Collide(second->m_pkOBBRoot, c, d, e, body, g, h, i);
+    shape = pkTestData->m_pkOBBRoot;
+    shape->m_fDeltaTime = fDeltaTime;
+    shape->x = pkTestData->x;
+    shape->y = pkTestData->y;
+    shape->z = pkTestData->z;
+    NiOBBRoot_Transform(shape, pOtherObj->transform);
+    reinterpret_cast<Collector*>(m_pkOBBRoot)->Collide(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
 }
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 
@@ -1039,17 +1039,17 @@ struct NiAVObject
     NiCollisionObject* m_spCollisionObject;
 };
 
-NiAVObject* NiCollisionData_FindAncestorWithCollisionData(NiCollisionData* context, NiAVObject* object)
+NiAVObject* NiCollisionData_FindAncestorWithCollisionData(NiCollisionData* context, NiAVObject* pkObj)
 {
-    if (object == nullptr)
+    if (pkObj == nullptr)
         return nullptr;
     do
     {
-        object = object->m_pkParent;
-        if (object == nullptr)
+        pkObj = pkObj->m_pkParent;
+        if (pkObj == nullptr)
             return nullptr;
-    } while (object->m_spCollisionObject == nullptr);
-    return object;
+    } while (pkObj->m_spCollisionObject == nullptr);
+    return pkObj;
 }
 }   // namespace ns_NiCollisionData_FindAncestorWithCollisionData
 
@@ -1082,9 +1082,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode
 
@@ -1102,9 +1102,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode
 
@@ -1118,10 +1118,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiCollisionData_CollisionMode
 
@@ -1135,10 +1135,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiCollisionData_PropagationMode
 
@@ -1164,10 +1164,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* buffer)
+void Reader::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode
 
@@ -1193,10 +1193,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* buffer)
+void Reader::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode
 
@@ -1223,10 +1223,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* buffer)
+void Reader::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode
 
@@ -1253,10 +1253,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveEnum_NiCollisionData_PropagationMode(void* buffer)
+void Reader::NiStreamSaveEnum_NiCollisionData_PropagationMode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode
 
@@ -1400,9 +1400,9 @@ struct NiCollisionData
 };
 
 // Sets the 32-bit field at offset 0x34.
-void NiCollisionData::SetCollisionMode(uint32_t value)
+void NiCollisionData::SetCollisionMode(uint32_t eCollision)
 {
-    m_eCollisionMode = value;
+    m_eCollisionMode = eCollision;
 }
 }   // namespace ns_NiCollisionData_SetCollisionMode
 
@@ -1428,9 +1428,9 @@ struct NiCollisionData
 };
 
 // Sets the 32-bit field at offset 0x30.
-void NiCollisionData::SetPropagationMode(uint32_t value)
+void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 {
-    m_ePropagationMode = value;
+    m_ePropagationMode = ePropagation;
 }
 }   // namespace ns_NiCollisionData_SetPropagationMode
 

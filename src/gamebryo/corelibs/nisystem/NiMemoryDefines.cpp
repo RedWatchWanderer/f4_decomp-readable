@@ -2409,19 +2409,19 @@ extern NiMemManager* NiMemManager_ms_pkMemManager;
 
 void* NiMalloc(size_t a_size);
 
-void* _NiRealloc(void* a_memory, size_t a_size)
+void* _NiRealloc(void* pvMem, size_t a_size)
 {
-	if (a_size == 0 && a_memory) {
-		NiMemManager_ms_pkMemManager->allocator->Deallocate(a_memory, kNiMemEvent_Free, static_cast<size_t>(-1));
+	if (a_size == 0 && pvMem) {
+		NiMemManager_ms_pkMemManager->allocator->Deallocate(pvMem, kNiMemEvent_Free, static_cast<size_t>(-1));
 		return 0;
 	}
-	if (!a_memory)
+	if (!pvMem)
 		return NiMalloc(a_size);
 	{
 		size_t size = a_size;
 		NiAllocator* allocator = NiMemManager_ms_pkMemManager->allocator;
 		size_t alignment = 8;
-		return allocator->Reallocate(a_memory, size, alignment, kNiMemEvent_Reallocate, false, static_cast<size_t>(-1), 0, -1, 0);
+		return allocator->Reallocate(pvMem, size, alignment, kNiMemEvent_Reallocate, false, static_cast<size_t>(-1), 0, -1, 0);
 	}
 }
 }   // namespace ns_NiRealloc
@@ -2490,10 +2490,10 @@ public:
 extern NiMemManager* NiMemManager_ms_pkMemManager;
 
 // Releases memory from NiMalloc through the Gamebryo allocator (size unknown).  src: modding community (CommonLibF4 + Address Library)
-void NiFree(void* memory)
+void NiFree(void* pvMem)
 {
-    if (memory) {
-        NiMemManager_ms_pkMemManager->m_pkAllocator->Deallocate(memory, NI_FREE, static_cast<size_t>(-1));
+    if (pvMem) {
+        NiMemManager_ms_pkMemManager->m_pkAllocator->Deallocate(pvMem, NI_FREE, static_cast<size_t>(-1));
     }
 }
 }   // namespace ns_NiFree
@@ -2514,10 +2514,10 @@ public:
 extern Allocator** NiMemManager_ms_pkMemManager;
 
 // src: reasoned; frees the memory through slot 2 of the global allocator (tag 10, unknown size). Name unknown.
-void _NiAlignedFree(void* memory)
+void _NiAlignedFree(void* pvMem)
 {
-    if (memory) {
-        (*NiMemManager_ms_pkMemManager)->Slot02(memory, 10, -1);
+    if (pvMem) {
+        (*NiMemManager_ms_pkMemManager)->Slot02(pvMem, 10, -1);
     }
 }
 }   // namespace ns_NiAlignedFree
@@ -2777,10 +2777,10 @@ public:
 extern Allocator** NiMemManager_ms_pkMemManager;
 
 // src: reasoned; frees the memory through slot 5 of the global allocator (tag 15, unknown size). Name unknown.
-void _NiExternalAlignedFree(void* memory)
+void _NiExternalAlignedFree(void* pvMem)
 {
-    if (memory) {
-        (*NiMemManager_ms_pkMemManager)->Slot05(memory, 15, -1);
+    if (pvMem) {
+        (*NiMemManager_ms_pkMemManager)->Slot05(pvMem, 15, -1);
     }
 }
 }   // namespace ns_NiExternalFree
@@ -2801,10 +2801,10 @@ public:
 extern Allocator** NiMemManager_ms_pkMemManager;
 
 // src: reasoned; frees the memory through slot 5 of the global allocator (tag 16, unknown size). Name unknown.
-void _NiExternalAlignedFree(void* memory)
+void _NiExternalAlignedFree(void* pvMem)
 {
-    if (memory) {
-        (*NiMemManager_ms_pkMemManager)->Slot05(memory, 16, -1);
+    if (pvMem) {
+        (*NiMemManager_ms_pkMemManager)->Slot05(pvMem, 16, -1);
     }
 }
 }   // namespace ns_NiExternalAlignedFree
@@ -2828,9 +2828,9 @@ public:
 	virtual void Allocate(void*, void*, unsigned __int64, unsigned char, unsigned __int64, unsigned int, unsigned __int64);
 };
 
-void NiMemManager::Allocate(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned __int64 auiArg5, unsigned int auiArg6, unsigned __int64 auiArg7)
+void NiMemManager::Allocate(unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment, unsigned __int64 eEventType, unsigned char bProvideAccurateSizeOnDeallocate, unsigned __int64 pcSourceFile, unsigned int iSourceLine, unsigned __int64 pcFunction)
 {
-	m_pkAllocator->Allocate(&auiArg1, &auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), auiArg5, (unsigned int)auiArg6, auiArg7);
+	m_pkAllocator->Allocate(&stSizeInBytes, &stAlignment, eEventType, (unsigned char)((unsigned char)bProvideAccurateSizeOnDeallocate), pcSourceFile, (unsigned int)iSourceLine, pcFunction);
 }
 }   // namespace ns_NiMemManager_Allocate
 
@@ -2878,9 +2878,9 @@ public:
 	virtual void Reallocate(unsigned __int64, void*, void*, unsigned int, unsigned char, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 };
 
-void NiMemManager::Reallocate(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9)
+void NiMemManager::Reallocate(unsigned __int64 pvMem, unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment, unsigned int eEventType, unsigned char bProvideAccurateSizeOnDeallocate, unsigned __int64 stSizeCurrent, unsigned __int64 pcSourceFile, unsigned int iSourceLine, unsigned __int64 pcFunction)
 {
-	m_pkAllocator->Reallocate(auiArg1, &auiArg2, &auiArg3, (unsigned int)auiArg4, (unsigned char)((unsigned char)auiArg5), auiArg6, auiArg7, (unsigned int)auiArg8, auiArg9);
+	m_pkAllocator->Reallocate(pvMem, &stSizeInBytes, &stAlignment, (unsigned int)eEventType, (unsigned char)((unsigned char)bProvideAccurateSizeOnDeallocate), stSizeCurrent, pcSourceFile, (unsigned int)iSourceLine, pcFunction);
 }
 }   // namespace ns_NiMemManager_Reallocate
 
@@ -2908,8 +2908,8 @@ public:
 	virtual void ReallocateExternal(unsigned __int64, void*, void*, unsigned int, unsigned char, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 };
 
-void NiMemManager::ReallocateExternal(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9)
+void NiMemManager::ReallocateExternal(unsigned __int64 pvMem, unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment, unsigned int eEventType, unsigned char bProvideAccurateSizeOnDeallocate, unsigned __int64 stSizeCurrent, unsigned __int64 pcSourceFile, unsigned int iSourceLine, unsigned __int64 pcFunction)
 {
-	m_pkAllocator->ReallocateExternal(auiArg1, &auiArg2, &auiArg3, (unsigned int)auiArg4, (unsigned char)((unsigned char)auiArg5), auiArg6, auiArg7, (unsigned int)auiArg8, auiArg9);
+	m_pkAllocator->ReallocateExternal(pvMem, &stSizeInBytes, &stAlignment, (unsigned int)eEventType, (unsigned char)((unsigned char)bProvideAccurateSizeOnDeallocate), stSizeCurrent, pcSourceFile, (unsigned int)iSourceLine, pcFunction);
 }
 }   // namespace ns_NiMemManager_ReallocateExternal

@@ -35,9 +35,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActionPointMeter_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActionPointMeter_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -52,10 +52,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActionPointMeter_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HUDActionPointMeter_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -367,9 +367,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActionPointMeter_lambda_19ec1712_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActionPointMeter_lambda_19ec1712_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -387,9 +387,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActionPointMeter_lambda_6bd266e7_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActionPointMeter_lambda_6bd266e7_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -404,10 +404,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDActionPointMeter_lambda_ed686e09_operator_call(void* context, ManagedObject* const& object)
+bool HUDActionPointMeter_lambda_ed686e09_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -441,9 +441,9 @@ namespace ns_HUDActionPointMeter_lambda_7fc5fe64_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDActionPointMeter_lambda_7fc5fe64_operator_call(void*, void** handle)
+bool HUDActionPointMeter_lambda_7fc5fe64_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDActionPointMeter_lambda_7fc5fe64_operator_call
@@ -454,8 +454,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDActionPointMeter_lambda_7fc5fe64_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDActionPointMeter_lambda_7fc5fe64_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDActionPointMeter_lambda_7fc5fe64_helper_func_cdecl
@@ -468,11 +468,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_MeleeAttackJustReleasedEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_MeleeAttackJustReleasedEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -488,11 +488,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_MeleeAttackJustReleasedEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_MeleeAttackJustReleasedEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -508,11 +508,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -528,11 +528,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -548,11 +548,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -568,11 +568,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -593,10 +593,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent; 
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
-        BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent
@@ -614,10 +614,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWi
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
@@ -635,10 +635,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitl
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent
@@ -656,10 +656,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent; 
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
-        BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent
@@ -677,10 +677,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWi
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
@@ -711,11 +711,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_MeleeAttackJustReleasedEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_MeleeAttackJustReleasedEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -730,11 +730,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_MeleeAttackJustReleasedEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_MeleeAttackJustReleasedEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -749,11 +749,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -768,11 +768,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -787,11 +787,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -806,11 +806,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -827,13 +827,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(void*, void*);
 extern "C" void BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify(void*, void*);
 
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* self) {
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* arEvent) {
     void* p = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;
     if (!p) {
         p = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = p;
     }
-    BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify((char*)p + 0x10, self);
+    BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify((char*)p + 0x10, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
@@ -1848,14 +1848,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_MeleeAttackJustReleasedEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_MeleeAttackJustReleasedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1871,14 +1871,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ShowingWideSubtitleEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ShowingWideSubtitleEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1912,7 +1912,7 @@ struct AllocatorFunctorStorage {
 }  // namespace
 
 // BSTArray<BSTEventSink<ShowingWideSubtitleEvent> *,BSTArrayHeapAllocator>::Add  src: PDB 1.10.155
-uint32_t BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Add(ShowingWideSubtitleSinkArray* this_, BSTEventSink<ShowingWideSubtitleEvent>** apValue)
+uint32_t BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Add(ShowingWideSubtitleSinkArray* this_, BSTEventSink<ShowingWideSubtitleEvent>** aValue)
 {
     AllocatorFunctorStorage arFunctor;
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1924,7 +1924,7 @@ uint32_t BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Ad
         BSTEventSink<ShowingWideSubtitleEvent>** slot =
             reinterpret_cast<BSTEventSink<ShowingWideSubtitleEvent>**>(this_->data) + index;
         if (slot != nullptr)
-            *slot = *apValue;
+            *slot = *aValue;
     }
     return index;
 }
@@ -2025,10 +2025,10 @@ struct BSTEventSinkMeleeAttackJustReleasedEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMeleeAttackJustReleasedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkMeleeAttackJustReleasedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2046,10 +2046,10 @@ struct BSTEventSinkBSTValueRequestEventShowingWideSubtitleEventPtrArray : BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventShowingWideSubtitleEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventShowingWideSubtitleEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2067,10 +2067,10 @@ struct BSTEventSinkShowingWideSubtitleEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkShowingWideSubtitleEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkShowingWideSubtitleEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2092,7 +2092,7 @@ struct StringArray
 void BSFixedString_dtor(FixedString* value);
 void BSTArrayHeapAllocator_Deallocate(StringArray* array);
 
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear(StringArray* array, bool releaseStorage)
+void BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear(StringArray* array, bool abFreeMemory)
 {
     FixedString* current = array->entries;
     if (current)
@@ -2108,7 +2108,7 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear(StringArray* array, bool r
             } while (--remaining);
         }
 
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(array);
         array->count = 0;
     }
@@ -2149,11 +2149,11 @@ struct StringElementArray {
 };
 
 // src: reasoned name (one instance of an array template). Destroys count elements from the index.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems(StringElementArray* array, uint32_t index, uint32_t count)
+void BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems(StringElementArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    StringElement* element = array->data + index;
-    if (count) {
-        uint64_t left = count;
+    StringElement* element = array->data + aiStartIndex;
+    if (aiCount) {
+        uint64_t left = aiCount;
         do {
             BSFixedString_dtor(element);
             ++element;
@@ -2212,12 +2212,12 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Whether the sink holds a value equal to the given
 // one, checked under the sink's lock.
-bool BSTValueEventSink_ShowingWideSubtitleEvent_HasValueAndValueIs(ValueEventSinkFields<uint8_t>* sink, const uint8_t* value)
+bool BSTValueEventSink_ShowingWideSubtitleEvent_HasValueAndValueIs(ValueEventSinkFields<uint8_t>* sink, const uint8_t* arVal)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool same = false;
     if (sink->value.present) {
-        same = sink->value.value == *value;
+        same = sink->value.value == *arVal;
     }
     return same;
 }
@@ -2387,9 +2387,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_MeleeAttackJustReleasedEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_MeleeAttackJustReleasedEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_MeleeAttackJustReleasedEvent
 
@@ -2401,9 +2401,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_BSTValueRequestEvent_ShowingWideSubtitleEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_ShowingWideSubtitleEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
@@ -2415,9 +2415,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_BSTEventSink_ShowingWideSubtitleEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_ShowingWideSubtitleEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingWideSubtitleEvent
 
@@ -2531,7 +2531,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2545,7 +2545,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notif
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2602,10 +2602,10 @@ struct ValueEventSinkFields {
 
 // src: reasoned name (BSTValueEventSink<ShowingWideSubtitleEvent>, called from its ProcessEvent at 0x140a05fc0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived(ValueEventSinkFields<ShowingWideSubtitleEvent>* sink, const OptionalEventValue<ShowingWideSubtitleEvent>* value)
+void BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived(ValueEventSinkFields<ShowingWideSubtitleEvent>* sink, const OptionalEventValue<ShowingWideSubtitleEvent>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived
@@ -2631,8 +2631,8 @@ extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustRe
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent(void* source, void*, void* target) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
+int BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent(void* source, void*, void* apEventSource) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(apEventSource, source);
     if (BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = nullptr;
@@ -2688,10 +2688,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = nullptr;
@@ -2748,10 +2748,10 @@ extern BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent >* BSTSingletonSDMBa
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = nullptr;
@@ -2814,16 +2814,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_MeleeAttackJustReleasedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_MeleeAttackJustReleasedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -2868,15 +2868,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ShowingWideSubtitleEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_ShowingWideSubtitleEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2884,14 +2884,14 @@ void BSTEventSource_ShowingWideSubtitleEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2899,11 +2899,11 @@ void BSTEventSource_ShowingWideSubtitleEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -2918,18 +2918,18 @@ void HUDComponentBase_Reinitialize()
 
 // @f4 0x140a06590
 namespace ns_BSTArray_RemoveFast_MeleeAttackJustReleasedEvent {
-void BSTArray_RemoveFast_MeleeAttackJustReleasedEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_MeleeAttackJustReleasedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_MeleeAttackJustReleasedEvent
 
@@ -2950,18 +2950,18 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* sto
 
 // @f4 0x140a06650
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent {
-void BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent
 
@@ -3052,25 +3052,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_MeleeAttackJustReleasedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -3153,25 +3153,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

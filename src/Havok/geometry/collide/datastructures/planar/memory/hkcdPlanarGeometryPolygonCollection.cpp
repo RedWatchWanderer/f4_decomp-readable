@@ -297,16 +297,16 @@ struct GrowableArray
     uint32_t capacityBits;
 };
 
-void hkArray_int_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t extra, uint32_t exact)
+void hkArray_int_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
-    if (exact != 0)
+    if (shrinkExact != 0)
     {
-        required = extra + array->size;
+        required = numFreeElemsLeft + array->size;
     }
     else
     {
-        uint32_t v = extra - 1 + array->size;
+        uint32_t v = numFreeElemsLeft - 1 + array->size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;

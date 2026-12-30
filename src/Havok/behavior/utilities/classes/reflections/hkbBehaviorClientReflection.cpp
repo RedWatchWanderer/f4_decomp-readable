@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbClientCharacterState(Object* apArg1)
+void cleanupLoadedObjecthkbClientCharacterState(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbClientCharacterState
 
@@ -59,8 +59,8 @@ void* getVtablehkbClientCharacterState()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbClientCharacterState obj(flag);
-	return *(void**)(&obj);
+	hkbClientCharacterState u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbClientCharacterState
 

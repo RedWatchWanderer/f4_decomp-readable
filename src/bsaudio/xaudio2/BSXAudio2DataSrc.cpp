@@ -554,21 +554,21 @@ struct Ranged
     uint32_t flags;           // 90
 };
 
-void Ranged::GetRange(uint32_t& start, uint32_t& end)
+void Ranged::GetRange(uint32_t& arLoopStart, uint32_t& arLoopEnd)
 {
     switch (type) {
     case 1:
         if (HasExplicitRange()) {
-            start = rangeStart;
-            end = rangeEnd;
+            arLoopStart = rangeStart;
+            arLoopEnd = rangeEnd;
         } else {
-            start = 0;
-            end = BSXAudio2DataSrc_GetTotalSamples();
+            arLoopStart = 0;
+            arLoopEnd = BSXAudio2DataSrc_GetTotalSamples();
         }
         break;
     case 0x166:
-        start = offset;
-        end = length + offset;
+        arLoopStart = offset;
+        arLoopEnd = length + offset;
         break;
     }
 }
@@ -670,17 +670,17 @@ struct BSXAudio2DataSrc
     uint32_t GetDataOffsetForSample(uint32_t value);
 };
 
-uint32_t BSXAudio2DataSrc::GetDataOffsetForSample(uint32_t value)
+uint32_t BSXAudio2DataSrc::GetDataOffsetForSample(uint32_t auiSampleIndex)
 {
     uint32_t result = 0;
     switch (XA2Format_WavFmt_Format_wFormatTag)
     {
     case 1:
-        result = XA2Format_WavFmt_Format_nBlockAlign * value;
+        result = XA2Format_WavFmt_Format_nBlockAlign * auiSampleIndex;
         break;
     case 0x161:
         {
-            uint32_t scaled = (XA2Format_WavFmt_Format_wBitsPerSample * XA2Format_WavFmt_Format_nChannels >> 3) * value;
+            uint32_t scaled = (XA2Format_WavFmt_Format_wBitsPerSample * XA2Format_WavFmt_Format_nChannels >> 3) * auiSampleIndex;
             uint32_t count = RiffData_uiDPDSPackets - 1;
             uint32_t index = 0;
             if (count != 0)
@@ -761,9 +761,9 @@ struct Format {
 };
 
 // src: reasoned; converts a sample count to milliseconds at the format rate. Name unknown.
-unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int samples)
+unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int auiSamples)
 {
-    return (unsigned int)(1000.0f / (float)static_cast<Format*>(format)->rate * (float)samples);
+    return (unsigned int)(1000.0f / (float)static_cast<Format*>(format)->rate * (float)auiSamples);
 }
 }   // namespace ns_BSXAudio2DataSrc_SamplesToMilliseconds
 
@@ -787,8 +787,8 @@ struct BSXAudio2DataSrc {
     int64_t BSXAudio2DataSrc_MillisecondsToSamples(uint32_t a2);
 };
 
-int64_t BSXAudio2DataSrc::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t self) {
-    return (int64_t)(XA2Format_WavFmt_Format_nSamplesPerSec * fSecondsPerMillisecondC_BSXAudio2DataSrc * self);
+int64_t BSXAudio2DataSrc::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t auiMilliseconds) {
+    return (int64_t)(XA2Format_WavFmt_Format_nSamplesPerSec * fSecondsPerMillisecondC_BSXAudio2DataSrc * auiMilliseconds);
 }
 }   // namespace ns_BSXAudio2DataSrc_MillisecondsToSamples
 
@@ -801,7 +801,7 @@ struct BSXAudio2DataSrc
     void AlignForFormat(uint32_t* value, bool roundUp);
 };
 
-void BSXAudio2DataSrc::AlignForFormat(uint32_t* value, bool roundUp)
+void BSXAudio2DataSrc::AlignForFormat(uint32_t* auirBufferPosition, bool abPad)
 {
     uint32_t alignment = 0;
     switch (XA2Format_WavFmt_Format_wFormatTag)
@@ -819,12 +819,12 @@ void BSXAudio2DataSrc::AlignForFormat(uint32_t* value, bool roundUp)
 
     if (alignment != 0)
     {
-        uint32_t aligned = *value - (*value & (alignment - 1));
-        if (roundUp)
+        uint32_t aligned = *auirBufferPosition - (*auirBufferPosition & (alignment - 1));
+        if (abPad)
         {
             aligned += alignment;
         }
-        *value = aligned;
+        *auirBufferPosition = aligned;
     }
 }
 }   // namespace ns_BSXAudio2DataSrc_AlignForFormat
@@ -1002,10 +1002,10 @@ extern __declspec(thread) unsigned int etMemContextS;
 
 unsigned char BSXAudio2DataSrc::TestReadFromStream()
 {
-	Local8 kLocal8;
+	Local8 uidummy;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x30;
-	unsigned int r0 = spAsyncStream->V11(&kLocal8, 0);
+	unsigned int r0 = spAsyncStream->V11(&uidummy, 0);
 	etMemContextS = v0;
 	return !(unsigned int)r0;
 }
@@ -1029,9 +1029,9 @@ struct BSXAudio2DataSrc {
 };
 
 // src: reasoned; true when the buffer has data and the range ends at or past the limit. Name unknown.
-bool BSXAudio2DataSrc::IsLastStreamPacket(const StreamPacket* range) const
+bool BSXAudio2DataSrc::IsLastStreamPacket(const StreamPacket* arPacket) const
 {
-    return spAsyncStream && range->start + range->count >= RiffData_uiDataSize;
+    return spAsyncStream && arPacket->start + arPacket->count >= RiffData_uiDataSize;
 }
 }   // namespace ns_BSXAudio2DataSrc_IsLastStreamPacket
 
@@ -1057,20 +1057,20 @@ struct StreamPacket {
     uint32_t unk14;
 };
 
-extern "C" void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState* self, StreamPacket* arg)
+extern "C" void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState* self, StreamPacket* arPacket)
 {
     _InterlockedIncrement(&self->refCount);
     uint32_t eax = static_cast<uint32_t>(self->refCount);
-    arg->unk14 = eax;
+    arPacket->unk14 = eax;
     struct Local {
         StreamPacket* ptr;
         uint32_t count;
     } local;
-    local.ptr = arg;
+    local.ptr = arPacket;
     local.count = 1;
     BSTEventSource_BSXAudio2StreamEvent_Notify(&self->unk08, &local);
     uint32_t edx = self->uiCurrentDataOffset;
-    uint32_t ecx = arg->uiPlaybackBufferUtilization + edx;
+    uint32_t ecx = arPacket->uiPlaybackBufferUtilization + edx;
     if (self->LoopState == 0) {
         uint32_t eax2 = self->uiLoopStartDataOffset;
         if (edx <= eax2 && ecx > eax2) {
@@ -1185,13 +1185,13 @@ struct BSXAudio2DataSrc {
   BSXAudio2DataSrc(WaveData *source, bool useLoop);
 };
 
-BSXAudio2DataSrc::BSXAudio2DataSrc(WaveData *source, bool useLoop)
-    : refs(0), wave(source), streamOffset(0), packetIndex(-1), loopStart(-1),
+BSXAudio2DataSrc::BSXAudio2DataSrc(WaveData *arDataSrc, bool abIsLooping)
+    : refs(0), wave(arDataSrc), streamOffset(0), packetIndex(-1), loopStart(-1),
       loopEnd(-1), bytesRead(0), current(0), previous(255), finished(0),
       enabled(1) {
   for (unsigned i = 0; i < 3; ++i)
     buffers[i] = BSXAudio2DataSrc_GetStreamPacket();
-  if (useLoop) {
+  if (abIsLooping) {
     unsigned begin, end;
     wave->loop(begin, end);
     loopStart = wave->byteOffset(begin);
@@ -1551,12 +1551,12 @@ public:
     uint8_t bResetQueued;
 };
 
-void BSXAudio2StreamState::BSXAudio2StreamState_Seek(uint32_t index)
+void BSXAudio2StreamState::BSXAudio2StreamState_Seek(uint32_t auiDataOffset)
 {
-    if (index >= rDataSrc->count)
+    if (auiDataOffset >= rDataSrc->count)
         return;
     StreamPacket** begin = items;
-    iDesiredDataOffset = index;
+    iDesiredDataOffset = auiDataOffset;
     bResetQueued = 0;
     StreamPacket** end = begin + 3;
     for (; begin != end; ++begin)
@@ -1592,11 +1592,11 @@ struct Block
     void* data;     // 0x10
 };
 
-void BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call(void* a, void* b, Block* block)
+void BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call(void* a, void* b, Block* apBuf)
 {
-    void* data = block->data;
+    void* data = apBuf->data;
     Free(data);
-    Free(block);
+    Free(apBuf);
 }
 }   // namespace ns_BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call
 
@@ -1618,11 +1618,11 @@ namespace ns_BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*source), scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, (const void*)(*aData), aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType
 
@@ -1645,15 +1645,15 @@ struct ScatterTable64 {
 };
 
 // src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry64* prev = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     ScatterTableEntry64* next = entry->next;
                     removed = true;
                     if (next == table->sentinel) {
@@ -1702,11 +1702,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSXAudio2StreamEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSXAudio2StreamEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1730,7 +1730,7 @@ struct SortedRecords {
     int32_t FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket* const& target) const;
 };
 
-int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket* const& target) const
+int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket* const& arValue) const
 {
     int32_t found = -1;
     int32_t lower = 0;
@@ -1740,7 +1740,7 @@ int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket
             if (found != -1)
                 return found;
             int32_t middle = lower + ((upper - lower) >> 1);
-            int32_t order = static_cast<int32_t>(target->key - entries[static_cast<uint32_t>(middle)]->key);
+            int32_t order = static_cast<int32_t>(arValue->key - entries[static_cast<uint32_t>(middle)]->key);
             if (order > 0)
                 lower = middle + 1;
             else if (order < 0)
@@ -2077,16 +2077,16 @@ BSContainer::ForEachResult BSTArray<BSResource::ID, BSTSmallArrayHeapAllocator<3
 
 // @f4 0x141af8060
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc {
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
+                   const unsigned long long* aKey, unsigned long long* aValue)
 {
     BucketNode* hit = NULL;
-    if (table != NULL) {
+    if (apTable != NULL) {
         unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
+        unsigned long long idx = (unsigned long long)(m & auiHashValue);
+        BucketNode* nd = (BucketNode*)((unsigned char*)apTable + idx * 3ULL * 8ULL);
         if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
+            unsigned long long key = *aKey;
             do {
                 if (nd->key == key) {
                     hit = nd;
@@ -2098,7 +2098,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResour
     }
     bool found = (hit != NULL);
     if (found) {
-        *outValue = hit->value;
+        *aValue = hit->value;
     }
     return found;
 }
@@ -2119,11 +2119,11 @@ struct BSTEventSinkBSXAudio2StreamEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSXAudio2StreamEventPtrArray& array, BSTEventSinkBSXAudio2StreamEvent*& key, BSTEventSinkBSXAudio2StreamEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSXAudio2StreamEventPtrArray& arArray, BSTEventSinkBSXAudio2StreamEvent*& arValue, BSTEventSinkBSXAudio2StreamEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSXAudio2StreamEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSXAudio2StreamEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2141,11 +2141,11 @@ struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSXAudio2StreamEventPtrArray& array, BSTEventSinkBSXAudio2StreamEvent*& key)
+bool IsInArray(BSTEventSinkBSXAudio2StreamEventPtrArray& arArray, BSTEventSinkBSXAudio2StreamEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSXAudio2StreamEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSXAudio2StreamEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2163,7 +2163,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BSXAudio2DataSrc_AsyncStream(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSXAudio2DataSrc_AsyncStream(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -2171,12 +2171,12 @@ void BSTScatterTableBase_KillTable_BSXAudio2DataSrc_AsyncStream(PoolOwner* owner
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2224,7 +2224,7 @@ struct PairTable {
     PairEntry* entries;
 };
 
-int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(PairTable* self, void* unused, bool freeAll)
+int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(PairTable* self, void* aFunctor, bool abFreeMemory)
 {
     PairEntry* entry = self->entries;
     if (entry != nullptr)
@@ -2250,7 +2250,7 @@ int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(PairTable* self, void* unused,
             }
             ++entry;
         }
-        if (freeAll)
+        if (abFreeMemory)
         {
             PairEntry* released = self->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2296,21 +2296,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -2324,7 +2324,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2336,7 +2336,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2354,12 +2354,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSXAudio2DataSrc(table);
     }
 }
@@ -2370,11 +2370,11 @@ namespace ns_SortedInsert_BSXAudio2DataSrc {
 int FindFirstGreaterEqualSorted_BSXAudio2DataSrc(void* object, void* value);
 void BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert(void* object, int index, void* value);
 
-int SortedInsert_BSXAudio2DataSrc(void* object, void* value)
+int SortedInsert_BSXAudio2DataSrc(void* arArray, void* arValue)
 {
-    int index = FindFirstGreaterEqualSorted_BSXAudio2DataSrc(object, value);
+    int index = FindFirstGreaterEqualSorted_BSXAudio2DataSrc(arArray, arValue);
     if (index != -1)
-        BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert(object, index, value);
+        BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_BSXAudio2DataSrc
@@ -2590,7 +2590,7 @@ public:
 	RegisteredId(const char* a_name);
 };
 
-RegisteredId::RegisteredId(const char* a_name) : BSResource::ID(a_name)
+RegisteredId::RegisteredId(const char* apExtString) : BSResource::ID(apExtString)
 {
 	BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<36> > functor(&BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA.allocator);
 	uint32_t index = BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA.base.AddUninitialized(functor, BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA.allocator.capacity, sizeof(BSResource::ID));
@@ -2985,23 +2985,23 @@ struct Arg {
     uint32_t unk04;
 };
 
-extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder(Obj* self, Arg* arg)
+extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder(Obj* self, Arg* arExtID)
 {
     uint64_t* p = reinterpret_cast<uint64_t*>(self->unk08);
     uint32_t a = *p;
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
-    uint32_t c = arg->unk04;
+    uint32_t c = arExtID->unk04;
 
-    uint8_t local[16];
-    BSResource_FileID_ctor_uint(local, a, c);
-    *reinterpret_cast<uint32_t*>(local + 8) = b;
-    int32_t result = BSResource_GetAsyncStream(local, self->unk10);
+    uint8_t curName[16];
+    BSResource_FileID_ctor_uint(curName, a, c);
+    *reinterpret_cast<uint32_t*>(curName + 8) = b;
+    int32_t result = BSResource_GetAsyncStream(curName, self->unk10);
     self->unk00 = result;
 
     if (result == 0) {
         uint64_t* q = reinterpret_cast<uint64_t*>(self->unk10);
         if (*q != 0) {
-            self->unk18 = arg->unk04;
+            self->unk18 = arExtID->unk04;
             return 0;
         }
     }
@@ -3027,23 +3027,23 @@ struct Arg {
     uint32_t unk04;
 };
 
-extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder(Obj* self, Arg* arg)
+extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder(Obj* self, Arg* arExtID)
 {
     uint64_t* p = reinterpret_cast<uint64_t*>(self->unk08);
     uint32_t a = *p;
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
-    uint32_t c = arg->unk04;
+    uint32_t c = arExtID->unk04;
 
-    uint8_t local[16];
-    BSResource_FileID_ctor_uint(local, a, c);
-    *reinterpret_cast<uint32_t*>(local + 8) = b;
-    int32_t result = BSResource_GetStream(local, self->unk10);
+    uint8_t curName[16];
+    BSResource_FileID_ctor_uint(curName, a, c);
+    *reinterpret_cast<uint32_t*>(curName + 8) = b;
+    int32_t result = BSResource_GetStream(curName, self->unk10);
     self->unk00 = result;
 
     if (result == 0) {
         uint64_t* q = reinterpret_cast<uint64_t*>(self->unk10);
         if (*q != 0) {
-            self->unk18 = arg->unk04;
+            self->unk18 = arExtID->unk04;
             return 0;
         }
     }
@@ -3203,7 +3203,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& entry)
+uint32_t BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
@@ -3211,7 +3211,7 @@ uint32_t BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Ad
     if (index != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
+        new (entries + index) void*(aValue);
     }
     return index;
 }
@@ -3227,12 +3227,12 @@ struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSXAudio2StreamEventPtrArray::Add(BSTEventSinkBSXAudio2StreamEvent* const& item)
+uint32_t BSTEventSinkBSXAudio2StreamEventPtrArray::Add(BSTEventSinkBSXAudio2StreamEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSXAudio2StreamEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSXAudio2StreamEvent**>(data)[index]) BSTEventSinkBSXAudio2StreamEvent*(item);
+        new (&static_cast<BSTEventSinkBSXAudio2StreamEvent**>(data)[index]) BSTEventSinkBSXAudio2StreamEvent*(aValue);
     }
     return index;
 }
@@ -3263,7 +3263,7 @@ struct Array {
     };
 };
 
-uint32_t BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add(Array* self, const ID* item) {
+uint32_t BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add(Array* self, const ID* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
     functor.allocator = self;
@@ -3273,9 +3273,9 @@ uint32_t BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add(Array* self, c
         ID* data = (self->m_o0 & 0x80000000) ? self->m_o8_inline : self->m_o8_heap;
         ID* elem = &data[idx];
         if (elem) {
-            elem->a = item->a;
-            elem->b = item->b;
-            elem->c = item->c;
+            elem->a = aValue->a;
+            elem->b = aValue->b;
+            elem->c = aValue->c;
         }
     }
     return idx;
@@ -3348,7 +3348,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 36); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 36); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate
 
 // @f4 0x141af9690
@@ -3362,13 +3362,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc
 
@@ -3400,10 +3400,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 28
 };
 
-void SmallArray::BSTArray_Clear_BSXAudio2DataSrc(bool a_freeMemory)
+void SmallArray::BSTArray_Clear_BSXAudio2DataSrc(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -3445,10 +3445,10 @@ struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSXAudio2StreamEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSXAudio2StreamEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3485,10 +3485,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 30
 };
 
-void SmallArray::BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -3527,12 +3527,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc
 
@@ -3599,19 +3599,19 @@ struct RegistryBuckets
     RegistryEntry* sentinel;
 };
 
-RegistryEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2(const RegistryBuckets* table, RegistryEntry* entries,
-                             uint32_t hash, const void* const& key)
+RegistryEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2(const RegistryBuckets* table, RegistryEntry* apTable,
+                             uint32_t aHashValue, const void* const& aKey)
 {
     RegistryEntry* match = 0;
-    if (entries)
+    if (apTable)
     {
         size_t mask = table->capacity - 1;
-        RegistryEntry* entry = entries + (mask & static_cast<size_t>(hash));
+        RegistryEntry* entry = apTable + (mask & static_cast<size_t>(aHashValue));
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     match = entry;
                     break;
@@ -3646,10 +3646,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3658,7 +3658,7 @@ bool BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc(HashTable *table, const void
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3671,7 +3671,7 @@ bool BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc(HashTable *table, const void
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -3698,15 +3698,15 @@ struct BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntryKernel::GetNewEntry(BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* entries)
+BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntryKernel::GetNewEntry(BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* apTable)
 {
     BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -3728,10 +3728,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash
@@ -3754,15 +3754,15 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* array, BSTArrayBase::IAlloca
                    void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
 // src: RTTI BSScrapArrayAllocator; REASONED inserts a pointer into the scrap-allocated array.
-bool ScrapPointerArray::InsertPointer(uint32_t index, void* const& value) {
+bool ScrapPointerArray::InsertPointer(uint32_t aiIndex, void* const& aValue) {
     const uint32_t currentCapacity = capacity;
     void** entries = data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    const bool inserted = BSTArrayBase_InsertUninitialized(this, allocator, entries, currentCapacity, index, sizeof(void*));
+    const bool inserted = BSTArrayBase_InsertUninitialized(this, allocator, entries, currentCapacity, aiIndex, sizeof(void*));
     if (inserted) {
-        void** destination = data + index;
+        void** destination = data + aiIndex;
         if (destination) {
-            *destination = value;
+            *destination = aValue;
         }
     }
     return inserted;
@@ -3801,9 +3801,9 @@ struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSXAudio2StreamEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSXAudio2StreamEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSXAudio2StreamEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSXAudio2StreamEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSXAudio2StreamEvent
 
@@ -3925,7 +3925,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSXAudio2StreamEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSXAudio2StreamEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3939,7 +3939,7 @@ void Unknown::BSTEventSource_BSXAudio2StreamEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4011,16 +4011,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSXAudio2StreamEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSXAudio2StreamEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -4121,13 +4121,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BSXAudio2DataSrc(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BSXAudio2DataSrc(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSXAudio2DataSrc
 
@@ -4135,27 +4135,27 @@ void BSTHashMapBase_Remove_BSXAudio2DataSrc(UnkOwner* owner, uint64_t* key)
 namespace ns_BSTScatterTableKernel_Remove_BSXAudio2DataSrc {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSXAudio2DataSrc(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSXAudio2DataSrc(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSXAudio2DataSrc
 
 // @f4 0x141afa520
 namespace ns_BSTArray_RemoveFast_BSXAudio2StreamEvent {
-void BSTArray_RemoveFast_BSXAudio2StreamEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSXAudio2StreamEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSXAudio2StreamEvent
 
@@ -4164,12 +4164,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc
 
@@ -4185,11 +4185,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSXAudio2DataSrc(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSXAudio2DataSrc(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc
 
@@ -4208,13 +4208,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSXAudio2DataSrc(ScatterT
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -4224,7 +4224,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResour
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -4233,7 +4233,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResour
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -4249,13 +4249,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSXAudio2DataSrc(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSXAudio2DataSrc(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2
@@ -4300,15 +4300,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_BSXAudio2StreamEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4316,18 +4316,18 @@ void BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSXAudio2StreamEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

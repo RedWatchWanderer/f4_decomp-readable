@@ -199,16 +199,16 @@ void NiMatrix3_SaveBinary(void* value, NiBlendStream& stream);                  
 
 // src: RTTI (slot 30 of NiBlendAccumTransformInterpolator's vtable); the function's name is not known. Runs the base
 // step, streams the two transform values and the matrix of each blend item, then the accumulated value at +0x48.
-void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& stream)
+void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& kStream)
 {
-    NiBlendInterpolator_SaveBinary(interpolator, stream);
+    NiBlendInterpolator_SaveBinary(interpolator, kStream);
     for (uint8_t i = 0; i < interpolator->m_ucArraySize; ++i) {
         AccumArrayItem* item = &interpolator->m_pkAccumArray[i];
-        NiQuatTransform_SaveBinary(item->unk04, stream);
-        NiQuatTransform_SaveBinary(item->unk24, stream);
-        NiMatrix3_SaveBinary(item->unk50, stream);
+        NiQuatTransform_SaveBinary(item->unk04, kStream);
+        NiQuatTransform_SaveBinary(item->unk24, kStream);
+        NiMatrix3_SaveBinary(item->unk50, kStream);
     }
-    NiQuatTransform_SaveBinary(interpolator->unk48, stream);
+    NiQuatTransform_SaveBinary(interpolator->unk48, kStream);
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_SaveBinary
 
@@ -309,9 +309,9 @@ struct NiBlendAccumTransformInterpolator {
     void NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    a_object->IsTransformValueSupported();
+    pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType
 

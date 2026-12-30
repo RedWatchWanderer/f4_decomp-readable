@@ -185,10 +185,10 @@ namespace ns_Json_throwLogicError {
 
 namespace Json
 {
-	void throwLogicError(const std::string& asMessage)
+	void throwLogicError(const std::string& msg)
 	{
 		std::ostringstream oss;
-		oss << asMessage;
+		oss << msg;
 		_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 2578);
 		abort();
 	}
@@ -201,10 +201,10 @@ namespace ns_Json_throwRuntimeError {
 
 namespace Json
 {
-	void throwRuntimeError(const std::string& asMessage)
+	void throwRuntimeError(const std::string& msg)
 	{
 		std::ostringstream oss;
-		oss << asMessage;
+		oss << msg;
 		_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 2570);
 		abort();
 	}

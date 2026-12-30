@@ -20,22 +20,22 @@ struct Mod
     float StepValue(float a, float b, uint8_t index) const;
 };
 
-float Mod::StepValue(float a, float b, uint8_t index) const
+float Mod::StepValue(float afValue, float afBaseValue, uint8_t acRank) const
 {
-    float value = (float)step * 0.01f * (float)(index ? index - 1 : 0) + base;
+    float value = (float)step * 0.01f * (float)(acRank ? acRank - 1 : 0) + base;
     switch ((uint8_t)(flags >> 11) & 3)
     {
     case 0:
-        a = value;
+        afValue = value;
         break;
     case 1:
-        a += value * b;
+        afValue += value * afBaseValue;
         break;
     case 2:
-        a += value;
+        afValue += value;
         break;
     }
-    return a;
+    return afValue;
 }
 }   // namespace ns_BGSMod_Property_Mod_StepValue_float
 
@@ -155,11 +155,11 @@ struct Mod
 
 void BGSMod_Property_Mod_ClearData(Mod* self);
 
-void Mod::BGSMod_Property_Mod_Set(const char* string, uint32_t type)
+void Mod::BGSMod_Property_Mod_Set(const char* apValue, uint32_t aeOP)
 {
     BGSMod_Property_Mod_ClearData(this);
-    name = string;
-    flags = (flags & 0xffff67ff) | (((type & 3) | 0xc) << 11);
+    name = apValue;
+    flags = (flags & 0xffff67ff) | (((aeOP & 3) | 0xc) << 11);
 }
 }   // namespace ns_BGSMod_Property_Mod_Set
 

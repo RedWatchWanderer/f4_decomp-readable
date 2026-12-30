@@ -61,12 +61,12 @@ public:
 
 // Dispatches VerifyCode synchronously and flushes the platform request.
 // src: PC_PDB_2019 0x1425b5380
-BNetResult BSBNetAccountManager::VerifyCode(const char* apCode) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSBNetAccountManager::VerifyCode(const char* apOTPCode) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = VerifyCodeAsync(apCode, std::bind(&BSBNetAccountManager::VerifyCodeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = VerifyCodeAsync(apOTPCode, std::bind(&BSBNetAccountManager::VerifyCodeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(6);
 }

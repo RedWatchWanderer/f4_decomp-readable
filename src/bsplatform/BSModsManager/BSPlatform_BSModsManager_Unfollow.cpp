@@ -75,12 +75,12 @@ public:
 
 // Dispatches Unfollow synchronously via UnfollowAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257fbb0
-BNetResult BSModsManager::Unfollow(const char* apId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::Unfollow(const char* apContentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = UnfollowAsync(apId, std::bind(&BSModsManager::UnfollowSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = UnfollowAsync(apContentId, std::bind(&BSModsManager::UnfollowSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

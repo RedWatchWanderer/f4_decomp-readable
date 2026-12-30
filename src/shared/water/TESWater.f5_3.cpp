@@ -835,12 +835,12 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
 
         pWaterObj->pWaterType = apWaterType;
         // Q14: declared first and assigned after
-        NiPoint3 tmp;
-        tmp = apWaterObj->m_kWorld.m_Rotate * NiPoint3(0.0f, 0.0f, 1.0f);
+        NiPoint3 n;
+        n = apWaterObj->m_kWorld.m_Rotate * NiPoint3(0.0f, 0.0f, 1.0f);
         if (afForcedHeight != FLT_MAX)
-            pWaterObj->kPlane = NiPlane(tmp, afForcedHeight);
+            pWaterObj->kPlane = NiPlane(n, afForcedHeight);
         else
-            pWaterObj->kPlane = NiPlane(tmp, apWaterObj->m_kWorld.m_Translate);
+            pWaterObj->kPlane = NiPlane(n, apWaterObj->m_kWorld.m_Translate);
 
         const NiPlane& rkPlane = pWaterObj->kPlane;
         if (!abNoDisplacements)

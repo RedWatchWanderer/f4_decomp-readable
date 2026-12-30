@@ -1167,18 +1167,18 @@ struct Object3
 
 void Scaleform_GFx_DisplayObjContainer_CreateAndReplaceDisplayObject(void*, void*, void*, Object*);
 
-void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Sprite* apArg1, void* apArg2, void* apArg3, Object* apArg4)
+void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Sprite* apArg1, void* pos, void* name, Object* newChar)
 {
-    if (apArg4 != 0)
+    if (newChar != 0)
     {
-        apArg4->m0 = 0;
+        newChar->m0 = 0;
     }
-    Scaleform_GFx_DisplayObjContainer_CreateAndReplaceDisplayObject(apArg1, apArg2, apArg3, apArg4);
-    if (apArg4 != 0)
+    Scaleform_GFx_DisplayObjContainer_CreateAndReplaceDisplayObject(apArg1, pos, name, newChar);
+    if (newChar != 0)
     {
-        if (apArg4->m0 != 0)
+        if (newChar->m0 != 0)
         {
-            apArg4->m0->m30 = apArg1->m11c;
+            newChar->m0->m30 = apArg1->m11c;
         }
     }
 }
@@ -1310,15 +1310,15 @@ void Scaleform::GFx::Sprite::ExecuteFrameTags(unsigned int frame)
     uint8_t SVar1;
     uint32_t v2;
     int64_t *v3;
-    struct { int64_t f0; uint32_t f1; } m_s18;
+    struct { int64_t f0; uint32_t f1; } playlist;
 
     if ((bit_11(*(uint16_t *)(self + 0x6a))) || (frame == 0)) {
         *(int *)(self + 8) = *(int *)(self + 8) + 1;
         v2 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x378)))(self));
         if (frame < v2) {
-            (*(void (**)(int64_t *, int64_t *, uint32_t))(**(int64_t **)(self + 0x110) + 0x58))(*(int64_t **)(self + 0x110),&m_s18.f0,frame);
-            for (v2 = 0; v2 < m_s18.f1; v2 = v2 + 1) {
-                v3 = *(int64_t **)(m_s18.f0 + (uint64_t)v2 * 8);
+            (*(void (**)(int64_t *, int64_t *, uint32_t))(**(int64_t **)(self + 0x110) + 0x58))(*(int64_t **)(self + 0x110),&playlist.f0,frame);
+            for (v2 = 0; v2 < playlist.f1; v2 = v2 + 1) {
+                v3 = *(int64_t **)(playlist.f0 + (uint64_t)v2 * 8);
                 (*(void (**)(int64_t *, uint8_t *, uint64_t))(*v3 + 0x10))(v3,self,4);
             }
             SVar1 = self[0x6d];
@@ -1341,13 +1341,13 @@ typedef void (*Callback3)(__int64, __int64, int);
 void Scaleform_GFx_GFxInitImportActions_ExecuteInContext(__int64, __int64, __int64, unsigned char);
 __int64 Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(__int64);
 
-void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 obj)
+void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psourceMovie)
 {
     struct Locals {
         __int64 first;
         int second;
         int third;
-    } locals;
+    } actionsList;
     __int64 ptr2;
     __int64 value4;
     unsigned int value5;
@@ -1356,32 +1356,32 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 obj)
     __int64 ptr3;
     unsigned char flag;
     __int64 value7;
-    __int64 ptr = *(__int64*)((char*)*(__int64*)(obj + 0x38) + 0x18);
+    __int64 ptr = *(__int64*)((char*)*(__int64*)(psourceMovie + 0x38) + 0x18);
     __int64 index = 0;
     __int64 initActionListSize = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)(ptr + 0x40));
     __int64 value3 = (unsigned int)initActionListSize;
     if ((unsigned int)initActionListSize != 0) {
         do {
             ptr2 = *(__int64*)ptr;
-            value4 = (__int64)&locals;
+            value4 = (__int64)&actionsList;
             value5 = (unsigned int)index;
             value6 = ptr;
-            locals.first = 0;
-            locals.second = (unsigned int)0;
+            actionsList.first = 0;
+            actionsList.second = (unsigned int)0;
             if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
                 index2 = 0;
-                if ((unsigned int)locals.second > index2) {
+                if ((unsigned int)actionsList.second > index2) {
                     do {
-                        ptr3 = *(__int64*)((char*)(__int64)locals.first + (__int64)index2 * 8);
+                        ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
                         flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
                         value7 = ptr3;
                         if (flag != 0) {
-                            Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, obj, 1);
+                            Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
                         } else {
                             ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
                         }
                         ++index2;
-                    } while (index2 < (unsigned int)locals.second);
+                    } while (index2 < (unsigned int)actionsList.second);
                 }
             }
             ++index;
@@ -3249,17 +3249,17 @@ struct TimelineDef
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(void*, const char*, void*);
 
-bool Sprite::GotoLabeledFrame(void* apArg2, int apArg3)
+bool Sprite::GotoLabeledFrame(void* label, int offset)
 {
-    unsigned int tmp;
+    unsigned int targetFrame;
     TimelineDef* value = m110;
-    tmp = 0xffffffff;
-    if ((value->vf13(apArg2, &tmp, 0)) != 0)
+    targetFrame = 0xffffffff;
+    if ((value->vf13(label, &targetFrame, 0)) != 0)
     {
-        vf110(tmp + apArg3);
+        vf110(targetFrame + offset);
         return true;
     }
-    Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(&m18, "MovieImpl::GotoLabeledFrame('%s') unknown label", apArg2);
+    Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(&m18, "MovieImpl::GotoLabeledFrame('%s') unknown label", label);
     return false;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame
@@ -3500,10 +3500,10 @@ struct Sprite {
 
 bool Scaleform_GFx_InteractiveObject_IsFocusEnabled(Sprite* state, int action);
 
-bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int action)
+bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
 {
-    if (action == 1)
-        return Scaleform_GFx_InteractiveObject_IsFocusEnabled(state, action);
+    if (fmt == 1)
+        return Scaleform_GFx_InteractiveObject_IsFocusEnabled(state, fmt);
 
     if (state->mode == 0)
     {
@@ -3512,7 +3512,7 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int action)
         {
             Handler* handler = reinterpret_cast<Handler*>(&state->slots[index]);
             Result* result = handler->unk10();
-            return result->unka0(action);
+            return result->unka0(fmt);
         }
     }
     if (state->mode == 2)
@@ -5519,9 +5519,9 @@ public:
 }
 }
 
-void Scaleform_GFx_Sprite_SetHasLoopedPriv(Scaleform::GFx::Sprite* object, bool value)
+void Scaleform_GFx_Sprite_SetHasLoopedPriv(Scaleform::GFx::Sprite* object, bool v)
 {
-    if (value)
+    if (v)
         object->Flags |= 2;
     else
         object->Flags &= 0xfd;
@@ -5897,16 +5897,16 @@ struct Sprite
 
 void Scaleform_GFx_DisplayObjContainer_AssignRootNode(Sprite* object, uint8_t value);
 
-void Sprite::SetLoadedSeparately(bool enable)
+void Sprite::SetLoadedSeparately(bool v)
 {
     uint32_t flags = this->flags;
-    if (enable)
+    if (v)
         flags |= 0x10;
     else
         flags &= 0xffffffef;
     this->flags = (uint8_t)flags;
 
-    if (enable)
+    if (v)
         Scaleform_GFx_DisplayObjContainer_AssignRootNode(this, 0);
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately
@@ -5929,9 +5929,9 @@ public:
 }
 }
 
-void Scaleform_GFx_Sprite_SetLoadedSeparatelyFlag(Scaleform::GFx::Sprite* object, bool value)
+void Scaleform_GFx_Sprite_SetLoadedSeparatelyFlag(Scaleform::GFx::Sprite* object, bool v)
 {
-    if (value)
+    if (v)
         object->Flags |= 0x10;
     else
         object->Flags &= 0xef;
@@ -5989,10 +5989,10 @@ struct Sprite
 
 void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(Sprite* object);
 
-void Scaleform_GFx_Sprite_SetPlayState(Sprite* object, uint32_t value)
+void Scaleform_GFx_Sprite_SetPlayState(Sprite* object, uint32_t s)
 {
     uint16_t flags = object->flags6a;
-    object->unk118 = value;
+    object->unk118 = s;
 
     if ((flags & 0x1000) != 0)
         return;
@@ -6043,9 +6043,9 @@ struct SpriteMember
 
 }
 
-void Scaleform_GFx_Sprite_SetUpdateFrame(GFx::SpriteMember* object, bool update)
+void Scaleform_GFx_Sprite_SetUpdateFrame(GFx::SpriteMember* object, bool v)
 {
-    if (update)
+    if (v)
         object->Flags |= 1;
     else
         object->Flags &= 0xfe;

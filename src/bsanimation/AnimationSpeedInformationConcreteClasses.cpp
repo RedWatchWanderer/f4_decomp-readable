@@ -143,12 +143,12 @@ public:
 };
 
 // Loads the contour's three values, its curve and its last value from stream.
-void IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream* stream) {
-    stream->Read(&MovementDirection_x, 4);
-    stream->Read(&MovementDirection_y, 4);
-    stream->Read(&MovementDirection_z, 4);
-    SaveLoadBinaryHelpers_LoadFixedString(stream, &PlaybackSpeedVariable_pData);
-    stream->Read(&fSpeed, 4);
+void IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream* arStream) {
+    arStream->Read(&MovementDirection_x, 4);
+    arStream->Read(&MovementDirection_y, 4);
+    arStream->Read(&MovementDirection_z, 4);
+    SaveLoadBinaryHelpers_LoadFixedString(arStream, &PlaybackSpeedVariable_pData);
+    arStream->Read(&fSpeed, 4);
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_LoadBinaryImpl
 
@@ -503,7 +503,7 @@ public:
 
 // src: RTTI (slot 2 of CollectionAnimationSpeedContour's vtable) and a reasoned name. Evaluates the child contours in
 // order (stopping after the first success when asked to) and reports whether any succeeded.
-bool Evaluate(CollectionAnimationSpeedContour* collection, float time, void* context)
+bool Evaluate(CollectionAnimationSpeedContour* collection, float afDirectionC, void* arOptimalSpeedA)
 {
     bool result = false;
     for (uint32_t i = 0; i < collection->contourCount; ++i) {
@@ -512,7 +512,7 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float time, void* con
         }
         AnimationSpeedContour* contour = collection->contours[i];
         if (contour) {
-            if (contour->Evaluate(time, context) || result) {
+            if (contour->Evaluate(afDirectionC, arOptimalSpeedA) || result) {
                 result = true;
             }
         }
@@ -566,11 +566,11 @@ struct CollectionAnimationSpeedContour {
 void SaveLoadBinaryHelpers_LoadContourArray(NiBinaryStream* stream, uint32_t version,
                    SpeedContourArray* contours);
 
-void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& stream, uint32_t version)
+void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, uint32_t auiStreamVersionC)
 {
-    SaveLoadBinaryHelpers_LoadContourArray(&stream, version, &contours);
-    if (version >= 2) {
-        stream.m_uiAbsoluteCurrentPos += stream.Read(&option, sizeof(option));
+    SaveLoadBinaryHelpers_LoadContourArray(&arStream, auiStreamVersionC, &contours);
+    if (auiStreamVersionC >= 2) {
+        arStream.m_uiAbsoluteCurrentPos += arStream.Read(&option, sizeof(option));
     }
 }
 }   // namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl
@@ -652,16 +652,16 @@ struct ArrayObject {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_AnimationSpeedInformationConcreteClasses(ArrayObject* object, float value, RequestedSpeed extra)
+uint32_t BSTArray_Add_AnimationSpeedInformationConcreteClasses(ArrayObject* object, float aP0, RequestedSpeed aP1)
 {
     uint32_t capacity = object->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&object->allocator);
     uint32_t index = object->base.AddUninitialized(functor, capacity, sizeof(SpeedEntry));
     if (index != 0xFFFFFFFF) {
-        RequestedSpeed copy = extra;
+        RequestedSpeed copy = aP1;
         SpeedEntry* slot = static_cast<SpeedEntry*>(object->allocator.data) + index;
         if (slot) {
-            slot->speed = value;
+            slot->speed = aP0;
             slot->requested = copy;
         }
     }
@@ -847,31 +847,31 @@ public:
 };
 
 // Copies this array into the other one, growing the other one when it is shorter.
-bool Unknown_Array::CopyTo(Unknown_Array& other) const
+bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 {
-    if (other.base.size >= base.size) {
+    if (arDestArray.base.size >= base.size) {
         uint32_t i = 0;
         for (auto& item : *this) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         }
-        BSTArray_SetSize_AnimationSpeedInformationTypes(&other, base.size);
+        BSTArray_SetSize_AnimationSpeedInformationTypes(&arDestArray, base.size);
         return true;
     }
-    if (other.allocator.capacity < base.size) {
+    if (arDestArray.allocator.capacity < base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &other.allocator;
-        if (!BSTArrayBase_SetAllocSize(&other.base, functor, other.allocator.capacity, base.size, 8)) {
+        functor.allocator = &arDestArray.allocator;
+        if (!BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.capacity, base.size, 8)) {
             return false;
         }
     }
     uint32_t i = 0;
-    uint32_t count = other.base.size;
+    uint32_t count = arDestArray.base.size;
     for (auto& item : *this) {
         if (i < count) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         } else {
-            other.Push(item);
+            arDestArray.Push(item);
         }
     }
     return true;
@@ -888,12 +888,12 @@ typedef bool (*BSTArrayItemCompare)(void* const& item, const void* key);
 
 // Returns the index of the first item from startIndex on that the compare function matches against key, or -1.
 // src: reasoned name (linear search with a caller-supplied compare function)
-uint32_t BSTPointerArray_FindWith(BSTPointerArray* array, const void* key, uint32_t startIndex, BSTArrayItemCompare compare)
+uint32_t BSTPointerArray_FindWith(BSTPointerArray* arArray, const void* arValue, uint32_t aiStartIndex, BSTArrayItemCompare arFunctor)
 {
-    uint32_t count = array->size;
+    uint32_t count = arArray->size;
     uint32_t found = 0xFFFFFFFF;
-    for (uint32_t i = startIndex; i < count && found == 0xFFFFFFFF; ++i) {
-        if (compare(((void**)array->data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < count && found == 0xFFFFFFFF; ++i) {
+        if (arFunctor(((void**)arArray->data)[i], arValue)) {
             found = i;
         }
     }
@@ -1259,19 +1259,19 @@ struct ScatterTablef1660
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
 // src: PC_PDB_2019 0x1416f1660
-bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(ScatterEntryf1660* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(ScatterEntryf1660* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntryf1660* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntryf1660* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntryf1660(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntryf1660(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntryf1660* found = Find(entry, a_key);
+			ScatterEntryf1660* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntryf1660* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(a_entries);
@@ -1280,7 +1280,7 @@ bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntryf1660* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntryf1660* prev = home;
@@ -1289,7 +1289,7 @@ bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntryf1660), entry, sizeof(ScatterEntryf1660));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -1315,19 +1315,19 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     while (result == 0)
     {
         BSTScatterTableBase_Rehash_AnimationSpeedContour_32(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, item, arg3, arg4);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     }
     return result;
 }
@@ -1342,11 +1342,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_AnimationSpeedInformationTypes_RequestedSpeed(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_Insert_AnimationSpeedInformationTypes(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_AnimationSpeedInformationTypes(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_AnimationSpeedInformationTypes(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_AnimationSpeedInformationTypes_RequestedSpeed(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_AnimationSpeedInformationTypes_RequestedSpeed(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_Insert_AnimationSpeedInformationTypes(entries, index, entry);
+        BSTArray_Insert_AnimationSpeedInformationTypes(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_AnimationSpeedInformationTypes
@@ -1375,11 +1375,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CollectionAnimationSpeedContour(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CollectionAnimationSpeedContour(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CollectionAnimationSpeedContour;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTSingletonImplicit_QInstance_AnimationSpeedContour()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTSingletonImplicit_QInstance_AnimationSpeedContour()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_CollectionAnimationSpeedContour;
     return this;
 }
@@ -1659,11 +1659,11 @@ struct AnimationContourRegistration
     AnimationContourRegistration* AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour(const FixedString& name);
 };
 
-AnimationContourRegistration* AnimationContourRegistration::AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour(const FixedString& name)
+AnimationContourRegistration* AnimationContourRegistration::AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour(const FixedString& aIdentifier)
 {
     dispatch = AutoRegisterFactory_vftable_SpeedSampledAnimationSpeedContour;
     AnimationContourRegistration* creator = this;
-    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTSingletonImplicit_QInstance_AnimationSpeedContour()->Registry(), name, creator);
+    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTSingletonImplicit_QInstance_AnimationSpeedContour()->Registry(), aIdentifier, creator);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour
@@ -1708,10 +1708,10 @@ void* BSTArray_ctor_AnimationSpeedContour(void* array)
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour
@@ -1734,10 +1734,10 @@ struct BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour
 	BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour(void* apA, const BSFixedString& aName, void* const& apB);
 };
 
-BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour::BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour(void* apA, const BSFixedString& aName, void* const& apB) :
-	kName(aName),
-	pB(apB),
-	pA(apA)
+BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour::BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour(void* apNext, const BSFixedString& aKey, void* const& aValue) :
+	kName(aKey),
+	pB(aValue),
+	pA(apNext)
 {
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour
@@ -1792,10 +1792,10 @@ struct Self : BSFixedString
 
 // Initialises the record from the name and value.
 // src: reasoned name
-Self::Self(const BSFixedString& aName, float aValue)
-    : BSFixedString(aName)
+Self::Self(const BSFixedString& arVariableNameC, float afVariableValueC)
+    : BSFixedString(arVariableNameC)
 {
-    m_f8 = aValue;
+    m_f8 = afVariableValueC;
     unsigned char* p = &m_b0c;
     p[0] = 1;
     p[1] = 1;
@@ -2455,13 +2455,13 @@ struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray : BSTArra
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Add(const BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed& item)
+uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Add(const BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed*>(data)[index]) BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed(item);
+        new (&static_cast<BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed*>(data)[index]) BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed(aValue);
     }
     return index;
 }
@@ -2486,13 +2486,13 @@ struct AnimationSpeedInformationTypes_RequestedSpeedArrayScrap : BSScrapArrayAll
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const RequestedSpeed& item)
+uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const RequestedSpeed& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RequestedSpeed));
     if (index != (uint32_t)-1) {
-        new (&static_cast<RequestedSpeed*>(data)[index]) RequestedSpeed(item);
+        new (&static_cast<RequestedSpeed*>(data)[index]) RequestedSpeed(aValue);
     }
     return index;
 }
@@ -2545,10 +2545,10 @@ struct BSTTupleFloatFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatFloatArray::Clear(bool freeMemory)
+void BSTTupleFloatFloatArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2602,10 +2602,10 @@ struct NiPoint2Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPoint2Array::Clear(bool freeMemory)
+void NiPoint2Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2622,10 +2622,10 @@ struct Owner
     uint64_t* items;
 };
 
-void BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(Owner* owner, uint32_t start, uint32_t count)
+void BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* item = (uint8_t*)&owner->items[start];
-    for (uint32_t i = 0; i < count; ++i)
+    uint8_t* item = (uint8_t*)&owner->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (item != 0)
             AnimationSpeedInformationTypes_RequestedSpeed_ctor(item + 4);
@@ -2900,10 +2900,10 @@ struct EntryOwner
     Entry32* entries;
 };
 
-void BSTArray_DestructItems_BSSpeedSampleStateData(EntryOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BSSpeedSampleStateData(EntryOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry32* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry32* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry->allocator.data != nullptr)
         {
@@ -3025,12 +3025,12 @@ struct PairArray : public BSTArrayHeapAllocator
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
 // Inserts a copy of the value at the index; true on success.
-bool BSTArray_Insert_AnimationSpeedInformationTypes(PairArray* array, uint32_t index, const Pair* value)
+bool BSTArray_Insert_AnimationSpeedInformationTypes(PairArray* array, uint32_t aiIndex, const Pair* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, index, sizeof(Pair));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(Pair));
     if (inserted)
-        new (&((Pair*)array->data)[index]) Pair(*value);
+        new (&((Pair*)array->data)[aiIndex]) Pair(*aValue);
     return inserted;
 }
 }   // namespace ns_BSTArray_Insert_AnimationSpeedInformationTypes
@@ -3059,9 +3059,9 @@ uint64_t BSTArray_InsertUninitialized_AnimationSpeedInformationTypes(uint64_t se
 namespace ns_BSTFactoryManager_RegisterFactory_AnimationSpeedContour {
 void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(uint64_t* next, uint64_t value, uint64_t* count);
 
-bool BSTFactoryManager_RegisterFactory_AnimationSpeedContour(uint64_t* object, uint64_t source, uint64_t count)
+bool BSTFactoryManager_RegisterFactory_AnimationSpeedContour(uint64_t* object, uint64_t arName, uint64_t apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(object + 1, source, &count);
+    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(object + 1, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_AnimationSpeedContour
@@ -3126,11 +3126,11 @@ struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray : BSTArra
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetAllocSize(uint32_t newSize)
+void BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
 }
 }   // namespace ns_BSTArray_SetAllocSize_RequestedSpeed
 
@@ -3206,24 +3206,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -3246,29 +3246,29 @@ struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray : BSTArra
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetSize(uint32_t newSize)
+bool BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(size, newSize - size);
+            BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

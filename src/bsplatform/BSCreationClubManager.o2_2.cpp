@@ -162,13 +162,13 @@ struct BSCreationClubManager {
     uint64_t GetCreationAsync(const char* apId, Fn_t aCallback);
 };
 
-uint64_t BSCreationClubManager::GetCreationAsync(const char* apId, Fn_t aCallback) {
+uint64_t BSCreationClubManager::GetCreationAsync(const char* apContentId, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apId && *apId) {
-        AsyncOp op = bnet_Ugc_GetDetailedContent(pAccountMgr->GetSession(), apId, CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCreation));
-        uiReqId = op.uiRequestId;
+    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_GetDetailedContent(pAccountMgr->GetSession(), apContentId, CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCreation));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::GetDetailedContent");
         }
@@ -457,9 +457,9 @@ uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreati
   uint64_t uiRequest = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) &&
       arCreation.uiPrice > 0) {
-    const char* pCurrency = BSPlatform_GetProductName();
+    const char* products = BSPlatform_GetProductName();
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_VCCS_Wallet_UgcPurchase(
-        pAccountManager->GetAccount(), arCreation.uiPrice, bnet::ArrayView<const char*>(&pCurrency, 1),
+        pAccountManager->GetAccount(), arCreation.uiPrice, bnet::ArrayView<const char*>(&products, 1),
         bnet::CallbackBind<bnet::Callback<ResultPtr, bnet::HttpResponseInfo>, BSCreationClubManager>(
             this, &BSCreationClubManager::OnPurchaseCreation));
     uiRequest = asyncProxy.uiId;
@@ -968,9 +968,9 @@ private:
 uint64_t BSCreationClubManager::RefreshBNetEntitlementsAsync(RefreshCallback aCallback) {
   uint64_t uiRequest = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true)) {
-    const char* pCurrency = BSPlatform_GetProductName();
+    const char* products = BSPlatform_GetProductName();
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Ugc_RefreshEntitlement(
-        pAccountManager->GetAccount(), bnet::ArrayView<const char*>(&pCurrency, 1),
+        pAccountManager->GetAccount(), bnet::ArrayView<const char*>(&products, 1),
         bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, BSCreationClubManager>(
             this, &BSCreationClubManager::OnRefreshBNetEntitlements));
     uiRequest = asyncProxy.uiId;
@@ -1295,19 +1295,19 @@ struct Holder
     VirtualObject* object;
 };
 
-int64_t BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync(void* context, Holder* holder)
+int64_t BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync(void* context, Holder* aCallback)
 {
-    VirtualObject* object = holder->object;
+    VirtualObject* object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != holder);
-        holder->object = NULL;
+        object->unknown020((void*)object != aCallback);
+        aCallback->object = NULL;
     }
-    object = holder->object;
+    object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != holder);
-        holder->object = NULL;
+        object->unknown020((void*)object != aCallback);
+        aCallback->object = NULL;
     }
     return -1;
 }
@@ -1373,19 +1373,19 @@ struct Holder
     VirtualObject* object;
 };
 
-int64_t BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync(void* context, Holder* holder)
+int64_t BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync(void* context, Holder* aCallback)
 {
-    VirtualObject* object = holder->object;
+    VirtualObject* object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != holder);
-        holder->object = NULL;
+        object->unknown020((void*)object != aCallback);
+        aCallback->object = NULL;
     }
-    object = holder->object;
+    object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != holder);
-        holder->object = NULL;
+        object->unknown020((void*)object != aCallback);
+        aCallback->object = NULL;
     }
     return -1;
 }
@@ -1523,10 +1523,10 @@ struct BSCreationClubManager {
 uint64_t BSCreationClubManager::GetFeaturedCreationsListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
-        AsyncOp op = bnet_Ugc_ListFeaturedCreationClub_User(pAccountMgr->GetSession(), CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_ListFeaturedCreationClub_User(pAccountMgr->GetSession(), CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListFeaturedCreationClub");
         }
@@ -1891,10 +1891,10 @@ struct BSModsManager {
 uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized) {
-        AsyncOp op = bnet_Ugc_ListCreationClubCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCategoriesList));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_ListCreationClubCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCategoriesList));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListCreationClubCategories");
         }
@@ -2357,22 +2357,22 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
     arCreationsOut.Clear();
     if (!pParent || !pParent->bReady || !apCatalogItemId || !*apCatalogItemId)
         return BSPlatform::BNET_RESULT_INVALID_PARAMETER;
-    UIntArray kEntitlements;
-    BSPlatform::BNetResult eResult = GetVccsCatalogItemEntitlementList(apCatalogItemId, &kEntitlements);
-    if (eResult == BSPlatform::BNET_RESULT_SUCCESS && kEntitlements.size > 0) {
-        CreationArray kAll;
-        eResult = GetCreationsListFromVccsEntitlements(&kEntitlements, &kAll);
+    UIntArray entitlementIdList;
+    BSPlatform::BNetResult eResult = GetVccsCatalogItemEntitlementList(apCatalogItemId, &entitlementIdList);
+    if (eResult == BSPlatform::BNET_RESULT_SUCCESS && entitlementIdList.size > 0) {
+        CreationArray creations;
+        eResult = GetCreationsListFromVccsEntitlements(&entitlementIdList, &creations);
         if (eResult == BSPlatform::BNET_RESULT_SUCCESS) {
-            CreationIter kBegin;
-            BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu(&kAll, &kBegin);
+            CreationIter it;
+            BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu(&creations, &it);
             CreationIter kEnd;
-            bool bMore = IterNotEqual(kBegin.p, BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu(&kAll, &kEnd));
-            BSPlatform::BSCreation* pItem = kBegin.p;
+            bool bMore = IterNotEqual(it.p, BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu(&creations, &kEnd));
+            BSPlatform::BSCreation* pItem = it.p;
             while (bMore) {
                 if (!pItem->bHidden)
                     BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationClubMenu(&arCreationsOut, pItem);
                 ++pItem;
-                bMore = IterNotEqual(pItem, BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu(&kAll, &kEnd));
+                bMore = IterNotEqual(pItem, BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu(&creations, &kEnd));
             }
         }
     }
@@ -3023,16 +3023,16 @@ void BSCreationClubManager::OnGetCreation(unsigned __int64 aOperationId, bnet::U
         if (pRequest)
         {
             BNetResult eResult = GetBNetResult(aeErrorCode);
-            BSCreation kCreation;
+            BSCreation creation;
             if (eResult == BNET_RESULT_OK && aupResult.get())
             {
                 if (_stricmp(aupResult.get()->GetCurrencyId(), BSPlatform_GetProductName()) == 0)
-                    kCreation.SetCreation(*aupResult.get());
+                    creation.SetCreation(*aupResult.get());
                 else
                     eResult = BNET_RESULT_WRONG_CURRENCY;
             }
             if (pRequest->kCallback)
-                pRequest->kCallback(eResult, aOperationId, kCreation);
+                pRequest->kCallback(eResult, aOperationId, creation);
         }
         pParent->DeleteRequest(aOperationId);
     }
@@ -3083,21 +3083,21 @@ struct BSCreationClubManager
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSCreationClubManager::OnPurchaseCreation(unsigned long long a_id, void* a_unused,
-                 void* a_response, void* a_extra)
+void BSCreationClubManager::OnPurchaseCreation(unsigned long long aOperationId, void* aupResult,
+                 void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
+            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
             if (request->callback) {
-                request->callback(result, a_id);
+                request->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnPurchaseCreation
@@ -3158,21 +3158,21 @@ struct BSCreationClubManager {
     void OnGetWalletBalance(uint64_t id, Pending** pending, void* a, void* b);
 };
 
-void BSCreationClubManager::OnGetWalletBalance(uint64_t id, Pending** pending, void* a, void* b)
+void BSCreationClubManager::OnGetWalletBalance(uint64_t aOperationId, Pending** aupResult, void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(id, a, b);
-    BSPlatform::BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    BSPlatform::BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (base) {
         BSPlatform::BSAsyncRequest<NetCallback>* req = dynamic_cast<BSPlatform::BSAsyncRequest<NetCallback>*>(base);
         if (req) {
-            int result = BSPlatform_GetBNetResult(a);
+            int result = BSPlatform_GetBNetResult(aeErrorCode);
             int code = 0;
-            if (result == 0 && *pending)
-                code = (*pending)->code;
+            if (result == 0 && *aupResult)
+                code = (*aupResult)->code;
             if (req->callback)
-                req->callback((BSPlatform::BNetResult)result, id, code);
+                req->callback((BSPlatform::BNetResult)result, aOperationId, code);
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetWalletBalance
@@ -3220,21 +3220,21 @@ struct BSCreationClubManager
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSCreationClubManager::OnRefreshBNetEntitlements(unsigned long long a_id, void* a_unused,
-                 void* a_response, void* a_extra)
+void BSCreationClubManager::OnRefreshBNetEntitlements(unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
+            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
             if (request->callback) {
-                request->callback(result, a_id);
+                request->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements
@@ -3282,21 +3282,21 @@ struct BSCreationClubManager
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSCreationClubManager::OnRefreshFirstPartyEntitlements(unsigned long long a_id, void* a_unused,
-                 void* a_response, void* a_extra)
+void BSCreationClubManager::OnRefreshFirstPartyEntitlements(unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
+            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
             if (request->callback) {
-                request->callback(result, a_id);
+                request->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements
@@ -3781,12 +3781,12 @@ struct Source
 void bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_ctor(Object* apThis, Source* apOther);
 extern void* bnet_CallbackBind_vftable_bnet_std_BSCreationClubManager[];
 
-Object* bnet_CallbackBind_ctor_bnet_std_void_t_BSCreationClubManager(Object* apThis, Source* apOther)
+Object* bnet_CallbackBind_ctor_bnet_std_void_t_BSCreationClubManager(Object* apThis, Source* other)
 {
-	bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_ctor(apThis, apOther);
+	bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_ctor(apThis, other);
 	apThis->pVtable = bnet_CallbackBind_vftable_bnet_std_BSCreationClubManager;
-	apThis->u448 = apOther->u448;
-	apThis->u450 = apOther->u450;
+	apThis->u448 = other->u448;
+	apThis->u450 = other->u450;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackBind_ctor_bnet_std_void_t_BSCreationClubManager

@@ -8,9 +8,9 @@
 extern const char str_Add_your_constant_to_BSFaceCustomization[];
 
 // The name of constant index (0 "World", 1 "QuadTransform").
-const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t index)
+const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "World";
     case 1:
@@ -21,9 +21,9 @@ const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t index)
 
 // @f4 0x1428deff0
 // 4 for 0, 1 for 1, 0 otherwise.
-uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t value)
+uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t auiIndex)
 {
-    switch (value) {
+    switch (auiIndex) {
     case 0:
         return 4;
     case 1:
@@ -35,9 +35,9 @@ uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t value)
 // @f4 0x1428df010
 extern const char str_Add_your_constant_to_BSDFLightShaderPixe[];
 
-const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t index)
+const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "Params";
     case 1:
@@ -54,9 +54,9 @@ const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t index)
 }
 
 // @f4 0x1428df060
-int BSFaceCustomizationShaderPixelConstants_GetSize(int type)
+int BSFaceCustomizationShaderPixelConstants_GetSize(int auiIndex)
 {
-    switch (type) {
+    switch (auiIndex) {
     case 0:
         return 1;
     case 1:
@@ -75,9 +75,9 @@ int BSFaceCustomizationShaderPixelConstants_GetSize(int type)
 // @f4 0x1428df080
 extern const char str_Add_your_constant_to_BSFaceCustomization_2[];
 
-const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
+const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "MaskSampler";
@@ -98,20 +98,20 @@ const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
 struct Obj {
     char m_pad[1];
 };
-void* BSFaceCustomizationShaderMacros_Get(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSFaceCustomizationShaderMacros_Get(Obj* auiTechniqueID, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x1428df0f0
 // Returns the value it was given unchanged.
-int BSFaceCustomizationShaderMacros_GetVertexShaderID(unsigned int value)
+int BSFaceCustomizationShaderMacros_GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428df100
 // Returns the value it was given unchanged.
-int BSFaceCustomizationShaderMacros_GetPixelShaderID(unsigned int value)
+int BSFaceCustomizationShaderMacros_GetPixelShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428df110

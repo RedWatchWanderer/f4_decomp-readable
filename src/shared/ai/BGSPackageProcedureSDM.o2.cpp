@@ -242,20 +242,20 @@ class IProcedureTreeExecState;
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self, void* arg);
 
-extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(IProcedureTreeExecState* self)
+extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(IProcedureTreeExecState* apExecState)
 {
-    if (self == nullptr) {
+    if (apExecState == nullptr) {
         return;
     }
-    void** vtable = *reinterpret_cast<void***>(self);
+    void** vtable = *reinterpret_cast<void***>(apExecState);
     typedef void* (__fastcall *Fn28)(void*);
-    void* rbx = reinterpret_cast<Fn28>(vtable[5])(self);
+    void* rbx = reinterpret_cast<Fn28>(vtable[5])(apExecState);
     void* rax = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     void* obj = BSTFactoryManager_GetFactory_IProcedureTreeExecState(rax, rbx);
     if (obj != nullptr) {
         void** vt = *reinterpret_cast<void***>(obj);
         typedef void (__fastcall *Fn10)(void*, void*);
-        reinterpret_cast<Fn10>(vt[2])(obj, self);
+        reinterpret_cast<Fn10>(vt[2])(obj, apExecState);
     }
 }
 }   // namespace ns_BGSProcedureTreeExecStateFactory_DestroySafe
@@ -313,14 +313,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     ScatterEntry24* result = NULL;
-    if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     result = entry;
                     break;
                 }
@@ -372,9 +372,9 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(const uint64_t& key, uint64_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(const uint64_t& aKey, uint64_t& aValue) const
 {
-    uint32_t hash = HashKey(key);
+    uint32_t hash = HashKey(aKey);
     Entry* result = 0;
     if (entries)
     {
@@ -383,7 +383,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(const u
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -395,7 +395,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(const u
 
     bool found = result != 0;
     if (found)
-        value = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState
@@ -536,10 +536,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -677,7 +677,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -685,7 +685,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(ScatterTable2
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -715,7 +715,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -723,7 +723,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(Scatte
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -753,7 +753,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -761,7 +761,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(ScatterTabl
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -851,9 +851,9 @@ namespace ns_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_Init
 extern unsigned char BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_InitSDM(char* rcx)
+void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_InitSDM
 
@@ -864,9 +864,9 @@ namespace ns_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_InitS
 extern unsigned char BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_InitSDM(char* rcx)
+void* BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_InitSDM
 
@@ -877,9 +877,9 @@ namespace ns_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_InitSDM
 extern unsigned char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_InitSDM(char* rcx)
+void* BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_InitSDM
 
@@ -890,9 +890,9 @@ namespace ns_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_InitSDM
 extern unsigned char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_InitSDM(char* rcx)
+void* BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_InitSDM
 
@@ -903,9 +903,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureAcquireExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureAcquireExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureAcquireExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureAcquireExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureAcquireExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureAcquireExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureAcquireExecState
 
@@ -916,9 +916,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureActivateExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureActivateExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureActivateExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureActivateExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureActivateExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureActivateExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureActivateExecState
 
@@ -929,9 +929,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureDialogueActivateExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureDialogueActivateExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureDialogueActivateExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureDialogueActivateExecState
 
@@ -942,9 +942,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureDialogueExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureDialogueExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureDialogueExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureDialogueExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureDialogueExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureDialogueExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureDialogueExecState
 
@@ -955,9 +955,9 @@ namespace ns_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_Init
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_InitSDM
 
@@ -968,9 +968,9 @@ namespace ns_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_InitS
 extern unsigned char BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_InitSDM
 
@@ -981,9 +981,9 @@ namespace ns_BGSTypedItem_BGSProcedureEscortExecState_IProcedureTreeExecState_In
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureEscortExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureEscortExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureEscortExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureEscortExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureEscortExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureEscortExecState_IProcedureTreeExecState_InitSDM
 
@@ -994,9 +994,9 @@ namespace ns_BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_Init
 extern unsigned char BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureFindExecState_IProcedureTreeExecState_InitSDM
 
@@ -1007,9 +1007,9 @@ namespace ns_BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_Init
 extern unsigned char BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureFleeExecState_IProcedureTreeExecState_InitSDM
 
@@ -1020,9 +1020,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureFlightGrabExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureFlightGrabExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureFlightGrabExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureFlightGrabExecState
 
@@ -1033,9 +1033,9 @@ namespace ns_BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_In
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureFollowExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureFollowExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureFollowExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_InitSDM
 
@@ -1046,9 +1046,9 @@ namespace ns_BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_Ini
 extern unsigned char BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_InitSDM
 
@@ -1059,9 +1059,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureHeadtrackExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureHeadtrackExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureHeadtrackExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureHeadtrackExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureHeadtrackExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureHeadtrackExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureHeadtrackExecState
 
@@ -1072,9 +1072,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureHoldPositionExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureHoldPositionExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureHoldPositionExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureHoldPositionExecState
 
@@ -1085,9 +1085,9 @@ namespace ns_BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_Ini
 extern unsigned char BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_InitSDM
 
@@ -1098,9 +1098,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureKeepAnEyeOnExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureKeepAnEyeOnExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureKeepAnEyeOnExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureKeepAnEyeOnExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureKeepAnEyeOnExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureKeepAnEyeOnExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureKeepAnEyeOnExecState
 
@@ -1111,9 +1111,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureLockUnlockExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureLockUnlockExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureLockUnlockExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureLockUnlockExecState
 
@@ -1124,9 +1124,9 @@ namespace ns_BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_Ini
 extern unsigned char BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_InitSDM
 
@@ -1137,9 +1137,9 @@ namespace ns_BGSTypedItem_BGSProcedurePatrolExecState_IProcedureTreeExecState_In
 extern unsigned char BGSTypedItem_TypeName_BGSProcedurePatrolExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedurePatrolExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedurePatrolExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedurePatrolExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedurePatrolExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedurePatrolExecState_IProcedureTreeExecState_InitSDM
 
@@ -1150,9 +1150,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedurePlayIdleExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedurePlayIdleExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedurePlayIdleExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedurePlayIdleExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedurePlayIdleExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedurePlayIdleExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedurePlayIdleExecState
 
@@ -1163,9 +1163,9 @@ namespace ns_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_Ini
 extern unsigned char BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_InitSDM
 
@@ -1176,9 +1176,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureSandboxExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureSandboxExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureSandboxExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureSandboxExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureSandboxExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureSandboxExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureSandboxExecState
 
@@ -1189,9 +1189,9 @@ namespace ns_BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_InitS
 extern unsigned char BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureSayExecState_IProcedureTreeExecState_InitSDM
 
@@ -1202,9 +1202,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureSitSleepExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureSitSleepExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureSitSleepExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureSitSleepExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureSitSleepExecState
 
@@ -1215,9 +1215,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureStayAwayExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureStayAwayExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureStayAwayExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureStayAwayExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureStayAwayExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureStayAwayExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureStayAwayExecState
 
@@ -1228,9 +1228,9 @@ namespace ns_BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_In
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTravelExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTravelExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTravelExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_InitSDM
 
@@ -1241,9 +1241,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeProcedure {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeProcedure[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureTreeProcedure(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureTreeProcedure(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeProcedure, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeProcedure, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeProcedure
 
@@ -1254,9 +1254,9 @@ namespace ns_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_InitSDM 
 extern unsigned char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_InitSDM
 
@@ -1267,9 +1267,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeRandomExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureTreeRandomExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureTreeRandomExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeRandomExecState
 
@@ -1280,9 +1280,9 @@ namespace ns_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_InitSD
 extern unsigned char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_InitSDM
 
@@ -1293,9 +1293,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeSequenceExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureTreeSequenceExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureTreeSequenceExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeSequenceExecState
 
@@ -1306,9 +1306,9 @@ namespace ns_BGSTypedItem_BGSProcedureTreeSimultaneous_BGSProcedureTreeBranch_In
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureTreeSimultaneous_BGSProcedureTreeBranch_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureTreeSimultaneous_BGSProcedureTreeBranch_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureTreeSimultaneous_BGSProcedureTreeBranch_InitSDM
 
@@ -1319,9 +1319,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeSimultaneousExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureTreeSimultaneousExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureTreeSimultaneousExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeSimultaneousExecState
 
@@ -1332,9 +1332,9 @@ namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_InitSDM
 extern unsigned char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_InitSDM
 
@@ -1356,9 +1356,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseIdleMarkerExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureUseIdleMarkerExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureUseIdleMarkerExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseIdleMarkerExecState
 
@@ -1369,9 +1369,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseMagicExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureUseMagicExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureUseMagicExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureUseMagicExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureUseMagicExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureUseMagicExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseMagicExecState
 
@@ -1382,9 +1382,9 @@ namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseWeaponExecState {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_InitSDM_BGSProcedureUseWeaponExecState(char* rcx)
+void* BGSTypedItem_InitSDM_BGSProcedureUseWeaponExecState(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseWeaponExecState
 
@@ -1395,9 +1395,9 @@ namespace ns_BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_Init
 extern unsigned char BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_TypeName[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_TypeName, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_TypeName, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_InitSDM
 
@@ -1408,9 +1408,9 @@ namespace ns_BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_In
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureWanderExecState[];
 void* BSFixedString_operator_assign(void*, void*);
 
-void* BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_InitSDM(char* rcx)
+void* BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_InitSDM(char* DataTypeName)
 {
-    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureWanderExecState, rcx);
+    return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureWanderExecState, DataTypeName);
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_InitSDM
 
@@ -1454,11 +1454,11 @@ struct Table {
     void BSTScatterTableKernel_InitializeTable_IProcedureTreeExecState(Entry* a_entries);
 };
 
-void Table::BSTScatterTableKernel_InitializeTable_IProcedureTreeExecState(Entry* a_entries)
+void Table::BSTScatterTableKernel_InitializeTable_IProcedureTreeExecState(Entry* apTable)
 {
-    if (a_entries) {
-        for (uint32_t n = count; n; --n, ++a_entries) {
-            a_entries->value = 0;
+    if (apTable) {
+        for (uint32_t n = count; n; --n, ++apTable) {
+            apTable->value = 0;
         }
     }
 }
@@ -1481,11 +1481,11 @@ struct Table {
     void BSTScatterTableKernel_InitializeTable_IProcedureTreeItem(Entry* a_entries);
 };
 
-void Table::BSTScatterTableKernel_InitializeTable_IProcedureTreeItem(Entry* a_entries)
+void Table::BSTScatterTableKernel_InitializeTable_IProcedureTreeItem(Entry* apTable)
 {
-    if (a_entries) {
-        for (uint32_t n = count; n; --n, ++a_entries) {
-            a_entries->value = 0;
+    if (apTable) {
+        for (uint32_t n = count; n; --n, ++apTable) {
+            apTable->value = 0;
         }
     }
 }
@@ -2811,9 +2811,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_IAIWorldLocation(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_IAIWorldLocation(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IAIWorldLocation
@@ -2837,9 +2837,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_IProcedureTreeExecState(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_IProcedureTreeExecState(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IProcedureTreeExecState
@@ -2863,9 +2863,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_IProcedureTreeItem(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_IProcedureTreeItem(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IProcedureTreeItem
@@ -2995,13 +2995,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_4(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_4(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -3010,7 +3010,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -3018,7 +3018,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -3033,13 +3033,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_5(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_5(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -3048,7 +3048,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -3056,7 +3056,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -3071,13 +3071,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_6(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_6(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -3086,7 +3086,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -3094,7 +3094,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -3120,15 +3120,15 @@ struct ScatterBaseNode {
     bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(const uint64_t* key, const void* val);
 };
 
-bool ScatterBaseNode::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(const uint64_t* key, const void* val) {
+bool ScatterBaseNode::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(const uint64_t* aKey, const void* aValue) {
     uint32_t hash;
     uint8_t functor;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     uint32_t h = hash;
-    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(this, entries, h, key, val, &functor);
+    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(this, entries, h, aKey, aValue, &functor);
     while (!ok) {
         BSTScatterTableBase_Rehash_IAIWorldLocation(this);
-        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(this, entries, h, key, val, &functor);
+        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(this, entries, h, aKey, aValue, &functor);
     }
     return ok;
 }
@@ -3153,13 +3153,13 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 void BSTScatterTableBase_Rehash_IProcedureTreeExecState(FixedScatterTable* table);
 
 // Inserts key/value, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(FixedScatterTable* table, void** key, void* value)
+void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(FixedScatterTable* table, void** aKey, void* aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(table, table->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(table, table->entries, keyHash, aKey, aValue, &result))
     {
         BSTScatterTableBase_Rehash_IProcedureTreeExecState(table);
     }
@@ -3216,11 +3216,11 @@ struct ThreeInts {
     int fourth;
 };
 
-void BSTScatterTableKernel_SetTableCounters_IAIWorldLocation(ThreeInts* ptr, int value)
+void BSTScatterTableKernel_SetTableCounters_IAIWorldLocation(ThreeInts* ptr, int auiSize)
 {
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
+    ptr->second = auiSize;
+    ptr->third = auiSize;
+    ptr->fourth = auiSize;
 }
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_IAIWorldLocation
 
@@ -3233,11 +3233,11 @@ struct ThreeInts {
     int fourth;
 };
 
-void BSTScatterTableKernel_SetTableCounters_IProcedureTreeExecState(ThreeInts* ptr, int value)
+void BSTScatterTableKernel_SetTableCounters_IProcedureTreeExecState(ThreeInts* ptr, int auiSize)
 {
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
+    ptr->second = auiSize;
+    ptr->third = auiSize;
+    ptr->fourth = auiSize;
 }
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_IProcedureTreeExecState
 
@@ -3250,11 +3250,11 @@ struct ThreeInts {
     int fourth;
 };
 
-void BSTScatterTableKernel_SetTableCounters_IProcedureTreeItem(ThreeInts* ptr, int value)
+void BSTScatterTableKernel_SetTableCounters_IProcedureTreeItem(ThreeInts* ptr, int auiSize)
 {
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
+    ptr->second = auiSize;
+    ptr->third = auiSize;
+    ptr->fourth = auiSize;
 }
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_IProcedureTreeItem
 
@@ -3265,9 +3265,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_IAIWorldLocation(Object* obj, void** ptr)
+void BSTScatterTableDefaultKVStorage_SetValue_IAIWorldLocation(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IAIWorldLocation
 
@@ -3278,9 +3278,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeExecState(Object* obj, void** ptr)
+void BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeExecState(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeExecState
 
@@ -3291,9 +3291,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeItem(Object* obj, void** ptr)
+void BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeItem(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeItem
 
@@ -3304,9 +3304,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableEntry_SetValue_IAIWorldLocation(Object* obj, void** ptr)
+void BSTScatterTableEntry_SetValue_IAIWorldLocation(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_IAIWorldLocation
 
@@ -3317,9 +3317,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableEntry_SetValue_IProcedureTreeExecState(Object* obj, void** ptr)
+void BSTScatterTableEntry_SetValue_IProcedureTreeExecState(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_IProcedureTreeExecState
 
@@ -3330,9 +3330,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableEntry_SetValue_IProcedureTreeItem(Object* obj, void** ptr)
+void BSTScatterTableEntry_SetValue_IProcedureTreeItem(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_IProcedureTreeItem
 

@@ -7,10 +7,10 @@
 // @f4 0x141a5e700
 void hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthknpMotionProperties(void* object)
+void finishLoadedObjecthknpMotionProperties(void* p)
 {
-    if (object != 0)
-        hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141a5e720

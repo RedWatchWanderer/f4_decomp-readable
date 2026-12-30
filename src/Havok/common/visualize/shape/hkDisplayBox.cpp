@@ -42,7 +42,7 @@ struct hkDisplayBox
     float extents[4];
 };
 
-hkDisplayBox* hkDisplayBox_ctor(hkDisplayBox* self, const float* extents)
+hkDisplayBox* hkDisplayBox_ctor(hkDisplayBox* self, const float* halfExtents)
 {
     self->flags = 0xffff0001u;
     self->unk10 = 0;
@@ -55,8 +55,8 @@ hkDisplayBox* hkDisplayBox_ctor(hkDisplayBox* self, const float* extents)
     self->vec50 = _mm_setzero_ps();
     self->vtbl.derived = derivedVtable;
     hkDisplayBox* result = self;
-    _mm_storeu_ps(self->extents, _mm_load_ps(extents));
-    _mm_store_ps(self->extents, _mm_load_ps(extents));
+    _mm_storeu_ps(self->extents, _mm_load_ps(halfExtents));
+    _mm_store_ps(self->extents, _mm_load_ps(halfExtents));
     return result;
 }
 }   // namespace ns_hkDisplayBox_ctor_hkVector4f

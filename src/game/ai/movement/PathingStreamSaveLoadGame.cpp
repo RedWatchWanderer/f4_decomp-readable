@@ -31,7 +31,7 @@ struct PathingStreamLoadGame {
 };
 
 extern "C" char PathingStreamLoadGame_vftable;
-PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* self, BGSLoadGameBuffer* v) { self->apLoadGameBuffer = v; self->m_vt = &PathingStreamLoadGame_vftable; return self; }
+PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* self, BGSLoadGameBuffer* apBuffer) { self->apLoadGameBuffer = apBuffer; self->m_vt = &PathingStreamLoadGame_vftable; return self; }
 }   // namespace ns_PathingStreamLoadGame_ctor
 
 // @f4 0x140f3fa40
@@ -130,9 +130,9 @@ struct PathingStreamLoadGame {
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_bool(void* buffer)
+bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_bool(void* arRetBool)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, buffer, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arRetBool, 1, 1);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_bool
@@ -152,9 +152,9 @@ struct PathingStreamLoadGame {
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_char(void* buffer)
+bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_char(void* arRetChar)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, buffer, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arRetChar, 1, 1);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_char
@@ -174,9 +174,9 @@ struct PathingStreamLoadGame {
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* buffer)
+bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* arRetByte)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, buffer, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arRetByte, 1, 1);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_uchar
@@ -195,8 +195,8 @@ namespace ns_PathingStreamLoadGame_DoRead_ushort {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read2BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 2, 2);
+bool Read2BytesFromBoundStream(void* const* stream, void* arRetShort) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetShort, 2, 2);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_ushort
@@ -206,8 +206,8 @@ namespace ns_PathingStreamLoadGame_DoRead_int {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 4, 4);
+bool Read4BytesFromBoundStream(void* const* stream, void* arRetInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetInt, 4, 4);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_int
@@ -217,8 +217,8 @@ namespace ns_PathingStreamLoadGame_DoRead_uint {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 4, 4);
+bool Read4BytesFromBoundStream(void* const* stream, void* arRetInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetInt, 4, 4);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_uint
@@ -237,8 +237,8 @@ namespace ns_PathingStreamLoadGame_DoRead_uint64 {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read8BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 8, 8);
+bool Read8BytesFromBoundStream(void* const* stream, void* arRetInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetInt, 8, 8);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_uint64
@@ -248,8 +248,8 @@ namespace ns_PathingStreamLoadGame_DoRead_float {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 4, 4);
+bool Read4BytesFromBoundStream(void* const* stream, void* arRetFloat) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetFloat, 4, 4);
     return true;
 }
 }   // namespace ns_PathingStreamLoadGame_DoRead_float
@@ -365,10 +365,10 @@ struct PathingManagerData {
 extern __declspec(thread) PathingManagerData* PathingStreamScrapMaps_pInstance;
 
 bool PathingStreamLoadGame_DoReadPathingSolution(BSPathingStreamRead* self,
-                   BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& solution)
+                   BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspRetSolution)
 {
     PathingManagerData* manager = PathingStreamScrapMaps_pInstance;
-    return manager->solutions.Read(*self, solution);
+    return manager->solutions.Read(*self, aspRetSolution);
 }
 }   // namespace ns_PathingStreamLoadGame_DoReadPathingSolution
 
@@ -405,10 +405,10 @@ public:
 };
 
 // PathingStreamLoadGame::DoReadPlayIdleResult  // src: PDB 1.10.155
-bool PathingStreamLoadGame::DoReadPlayIdleResult(BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount>& result)
+bool PathingStreamLoadGame::DoReadPlayIdleResult(BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount>& aspRetPlayIdleResult)
 {
     PathingThreadData* threadData = PathingStreamScrapMaps_pInstance;
-    return threadData->playIdleMap.Read(*this, result);
+    return threadData->playIdleMap.Read(*this, aspRetPlayIdleResult);
 }
 }   // namespace ns_PathingStreamLoadGame_DoReadPlayIdleResult
 
@@ -420,7 +420,7 @@ struct PathingStreamSaveGame {
 };
 
 extern "C" char PathingStreamSaveGame_vftable;
-PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGame* self, BGSSaveGameBuffer* v) { self->apSaveGameBuffer = v; self->m_vt = &PathingStreamSaveGame_vftable; return self; }
+PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGame* self, BGSSaveGameBuffer* apBuffer) { self->apSaveGameBuffer = apBuffer; self->m_vt = &PathingStreamSaveGame_vftable; return self; }
 }   // namespace ns_PathingStreamSaveGame_ctor
 
 // @f4 0x140f3fe30
@@ -486,14 +486,14 @@ struct Inner {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, bool value)
+extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, bool aBool)
 {
     Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
     uint32_t newSize = inner->size + 1;
     if (newSize > inner->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(inner, newSize);
     }
-    inner->data[inner->size] = value;
+    inner->data[inner->size] = aBool;
     inner->size = newSize;
     return true;
 }
@@ -515,14 +515,14 @@ struct Inner {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_char(PathingStreamSaveGame* self, char value)
+extern "C" bool PathingStreamSaveGame_DoWrite_char(PathingStreamSaveGame* self, char aChar)
 {
     Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
     uint32_t newSize = inner->size + 1;
     if (newSize > inner->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(inner, newSize);
     }
-    inner->data[inner->size] = value;
+    inner->data[inner->size] = aChar;
     inner->size = newSize;
     return true;
 }
@@ -542,14 +542,14 @@ struct Buffer
 };
 struct PathingStreamSaveGame { uint8_t pad[8]; Buffer* buf; };
 
-bool PathingStreamSaveGame_DoWrite_uchar(PathingStreamSaveGame* self, unsigned char value)
+bool PathingStreamSaveGame_DoWrite_uchar(PathingStreamSaveGame* self, unsigned char aByte)
 {
     Buffer* b = self->buf;
     uint32_t n = b->count + 1;
     if (n > b->capacity)
         BGSSaveGameBuffer_ExpandBuffer(b, n);
     uint32_t pos = b->count;
-    b->data[pos] = value;
+    b->data[pos] = aByte;
     b->count = n;
     return true;
 }
@@ -571,7 +571,7 @@ struct Inner {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_short(PathingStreamSaveGame* self, short value)
+extern "C" bool PathingStreamSaveGame_DoWrite_short(PathingStreamSaveGame* self, short aShort)
 {
     Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
     uint32_t newSize = inner->size + 2;
@@ -580,7 +580,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_short(PathingStreamSaveGame* self,
     }
     uint32_t size = inner->size;
     uint16_t* data = inner->data;
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + size) = value;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + size) = aShort;
     inner->size = newSize;
     return true;
 }
@@ -606,13 +606,13 @@ struct PathingStreamSaveGame {
 // Grows the array block to hold at least the given number of bytes.
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* array, uint32_t minBytes);
 
-bool PathingStreamSaveGame_DoWrite_ushort(PathingStreamSaveGame* self, uint16_t value) {
+bool PathingStreamSaveGame_DoWrite_ushort(PathingStreamSaveGame* self, uint16_t aShort) {
     BGSSaveGameBuffer* a = self->array;
     uint32_t newUsed = a->iBufferPosition + 2;
     if (newUsed > a->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(a, newUsed);
     }
-    *(uint16_t*)((char*)a->Buffer + a->iBufferPosition) = value;
+    *(uint16_t*)((char*)a->Buffer + a->iBufferPosition) = aShort;
     a->iBufferPosition = newUsed;
     return true;
 }
@@ -634,7 +634,7 @@ struct PathingStreamSaveGame {
     BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_int(PathingStreamSaveGame* self, int value)
+extern "C" bool PathingStreamSaveGame_DoWrite_int(PathingStreamSaveGame* self, int aInt)
 {
     BGSSaveGameBuffer* buf = self->apSaveGameBuffer;
     uint32_t newSize = buf->iBufferPosition + 4;
@@ -643,7 +643,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_int(PathingStreamSaveGame* self, i
     }
     uint32_t offset = buf->iBufferPosition;
     uint32_t* data = buf->Buffer;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(data) + offset) = value;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(data) + offset) = aInt;
     buf->iBufferPosition = newSize;
     return true;
 }
@@ -665,7 +665,7 @@ struct PathingStreamSaveGame {
     BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_uint(PathingStreamSaveGame* self, uint32_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_uint(PathingStreamSaveGame* self, uint32_t aInt)
 {
     BGSSaveGameBuffer* buf = self->apSaveGameBuffer;
     uint32_t newSize = buf->iBufferPosition + 4;
@@ -674,7 +674,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_uint(PathingStreamSaveGame* self, 
     }
     uint32_t offset = buf->iBufferPosition;
     uint32_t* data = buf->Buffer;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(data) + offset) = value;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(data) + offset) = aInt;
     buf->iBufferPosition = newSize;
     return true;
 }
@@ -691,14 +691,14 @@ struct Buffer {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_int64(Buffer* self, __int64 value)
+extern "C" bool PathingStreamSaveGame_DoWrite_int64(Buffer* self, __int64 aInt)
 {
     Buffer* buf = reinterpret_cast<Buffer*>(self->data);
     uint32_t newSize = buf->size + 8;
     if (newSize > buf->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
     }
-    *reinterpret_cast<uint64_t*>(buf->data + buf->size) = value;
+    *reinterpret_cast<uint64_t*>(buf->data + buf->size) = aInt;
     buf->size = newSize;
     return true;
 }
@@ -715,14 +715,14 @@ struct Buffer {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_uint64(Buffer* self, uint64_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_uint64(Buffer* self, uint64_t aInt)
 {
     Buffer* buf = reinterpret_cast<Buffer*>(self->data);
     uint32_t newSize = buf->size + 8;
     if (newSize > buf->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
     }
-    *reinterpret_cast<uint64_t*>(buf->data + buf->size) = value;
+    *reinterpret_cast<uint64_t*>(buf->data + buf->size) = aInt;
     buf->size = newSize;
     return true;
 }
@@ -749,7 +749,7 @@ public:
 
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, uint32_t);
 
-bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float v)
+bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float aFloat)
 {
     BGSSaveGameBuffer* c = apSaveGameBuffer;
     uint32_t newlen = c->iBufferPosition + 4;
@@ -757,7 +757,7 @@ bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float v)
         BGSSaveGameBuffer_ExpandBuffer(c, newlen);
     }
     uint32_t off = c->iBufferPosition;
-    *(float*)((char*)c->Buffer_pBuffer + off) = v;
+    *(float*)((char*)c->Buffer_pBuffer + off) = aFloat;
     c->iBufferPosition = newlen;
     return true;
 }
@@ -853,10 +853,10 @@ extern __declspec(thread) PathingStreamSaveGame* PathingStreamScrapMaps_pInstanc
 
 bool PathingStreamSaveGame::DoWritePathingSolution(
     BSPathingStreamWrite& aWrite,
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aSolution)
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution)
 {
     PathingStreamSaveGame* saveGame = PathingStreamScrapMaps_pInstance;
-    return saveGame->pathingSolutionMap.Write(aWrite, aSolution);
+    return saveGame->pathingSolutionMap.Write(aWrite, aspSolution);
 }
 }   // namespace ns_PathingStreamSaveGame_DoWritePathingSolution
 
@@ -897,8 +897,8 @@ extern __declspec(thread) PlayIdleThreadContext* PathingStreamScrapMaps_pInstanc
 // src: PDB 1.10.155 PathingStreamSaveGame::DoWritePlayIdleResult
 bool PathingStreamSaveGame_DoWritePlayIdleResult(BSPathingStreamWrite* self,
                    const BSTSmartPointer<IMovementPlayIdleResult,
-                                         BSTSmartPointerIntrusiveRefCount>& value) {
-    return PathingStreamScrapMaps_pInstance->GetMap().Write(*self, value);
+                                         BSTSmartPointerIntrusiveRefCount>& aspPlayIdleResult) {
+    return PathingStreamScrapMaps_pInstance->GetMap().Write(*self, aspPlayIdleResult);
 }
 }   // namespace ns_PathingStreamSaveGame_DoWritePlayIdleResult
 
@@ -921,11 +921,11 @@ public:
 };
 
 // src: reasoned name (copy constructor of a smart pointer whose object counts references through virtuals)
-VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& other)
+VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& aRhs)
 {
-    ptr = other.ptr;
-    if (other.ptr)
-        other.ptr->IncRef();
+    ptr = aRhs.ptr;
+    if (aRhs.ptr)
+        aRhs.ptr->IncRef();
 }
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame
 
@@ -1057,13 +1057,13 @@ struct ElementArray
 };
 
 // src: reasoned name — fills the array with element copies.
-void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t index, uint32_t count,
-                   void* value, SmartPointer pointer)
+void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t aiStartIndex, uint32_t aiCount,
+                   void* aP0, SmartPointer aP1)
 {
-    Element* element = &self->m_pData[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element* element = &self->m_pData[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (element) Element(value, pointer);
+        new (element) Element(aP0, aP1);
         ++element;
     }
 }
@@ -1159,11 +1159,11 @@ public:
 };
 
 // src: reasoned name (copy constructor of a smart pointer whose object counts references through virtuals)
-VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& other)
+VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& aRhs)
 {
-    ptr = other.ptr;
-    if (other.ptr)
-        other.ptr->IncRef();
+    ptr = aRhs.ptr;
+    if (aRhs.ptr)
+        aRhs.ptr->IncRef();
 }
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2
 
@@ -1424,10 +1424,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSPathingSolution();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingSolution(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingSolution(BSTSingletonImplicit_QInstance_BSPathingSolution(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingSolution(BSTSingletonImplicit_QInstance_BSPathingSolution(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -1591,12 +1591,12 @@ struct EntryArray
     }
 };
 
-bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const EntryArray* array, const void* const& key, Reference& result)
+bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const EntryArray* array, const void* const& arpPtr1, Reference& aspPtr2)
 {
     uint32_t index;
-    const bool found = array->Find(key, index);
+    const bool found = array->Find(arpPtr1, index);
     if (found)
-        result.Assign(array->entries[index].value.object);
+        aspPtr2.Assign(array->entries[index].value.object);
     return found;
 }
 }   // namespace ns_BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult
@@ -1621,17 +1621,17 @@ struct ScatterTable {
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
     Entry* result = NULL;
-    if (entries != NULL)
+    if (apTable != NULL)
     {
-        Entry* entry = &entries[hash & (capacity - 1)];
+        Entry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry != NULL && entry->next != NULL)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -1715,10 +1715,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint32_t& key)
+void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -1902,7 +1902,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x140f414f0
-bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
+bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -1914,10 +1914,10 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
         if (e != 0 && e->creator != 0) {
             created = e->creator->Create();
         }
-        outPtr.Assign(created);
-        outPtr.ptr->Read(stream);
+        aspRetObject.Assign(created);
+        aspRetObject.ptr->Read(stream);
     } else {
-        outPtr.Clear();
+        aspRetObject.Clear();
     }
     return true;
 }
@@ -1990,15 +1990,15 @@ void MemoryManager_Deallocate(uint64_t* allocator, BSPathingSolution* object, in
 // src: PC_PDB_2019 0x140f41610
 bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStream, SmartPointer* aspRetObject)
 {
-    uint32_t type;
-    arStream->unk20(type);
+    uint32_t itype;
+    arStream->unk20(itype);
 
-    if (type != 0)
+    if (itype != 0)
     {
         BSPathingSolution* found = nullptr;
         Manager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution();
         uint32_t crc;
-        BSCRC32_GenerateCRC_2(crc, type, 0);
+        BSCRC32_GenerateCRC_2(crc, itype, 0);
 
         if (manager->entries != nullptr)
         {
@@ -2010,7 +2010,7 @@ bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStre
                 Entry* current = entry;
                 while (true)
                 {
-                    if (current->type == type)
+                    if (current->type == itype)
                     {
                         matched = current;
                         break;
@@ -2113,23 +2113,23 @@ struct Map
 };
 
 // src: reasoned name — sets the value for a key, appending when absent.
-void BSTPathingSmartPointerMap_SetAt_BSPathingRequest(Map* self, BSPathingRequest** key, RefPtr* value)
+void BSTPathingSmartPointerMap_SetAt_BSPathingRequest(Map* self, BSPathingRequest** arpPtr1, RefPtr* aspPtr2)
 {
     uint32_t found = (uint32_t)-1;
     for (uint32_t i = 0; i < self->m_uSize && found == (uint32_t)-1; ++i)
     {
-        if (*key == self->m_pData[i].m_pKey)
+        if (*arpPtr1 == self->m_pData[i].m_pKey)
             found = i;
     }
 
     if (found != (uint32_t)-1)
     {
-        self->m_pData[found].m_pValue = *value;
+        self->m_pData[found].m_pValue = *aspPtr2;
     }
     else
     {
-        RefPtr temp = *value;
-        BSTArray_Add_BSPathingRequest(self, *key, &temp);
+        RefPtr temp = *aspPtr2;
+        BSTArray_Add_BSPathingRequest(self, *arpPtr1, &temp);
     }
 }
 }   // namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingRequest
@@ -2156,7 +2156,7 @@ extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPat
 extern "C" void BSTArray_Add_BSPathingSolution(Container* container, uint64_t key, RefObject** value);
 
 // src: PC_PDB_2019 0x140f41bf0
-void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(Container* container, uint64_t* key, RefObject** value)
+void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(Container* container, uint64_t* arpPtr1, RefObject** aspPtr2)
 {
     uint32_t count = container->count;
     uint32_t found = UINT32_MAX;
@@ -2165,18 +2165,18 @@ void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(Container* container, uin
         if (found != UINT32_MAX)
             break;
         uint64_t currentKey = container->entries[index].key;
-        if (*key == currentKey)
+        if (*arpPtr1 == currentKey)
             found = index;
         ++index;
     }
     if (found == UINT32_MAX) {
-        RefObject* object = *value;
+        RefObject* object = *aspPtr2;
         if (object)
             _InterlockedIncrement(&object->refCount);
-        BSTArray_Add_BSPathingSolution(container, *key, &object);
+        BSTArray_Add_BSPathingSolution(container, *arpPtr1, &object);
         return;
     }
-    return BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&container->entries[found].value, value);
+    return BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&container->entries[found].value, aspPtr2);
 }
 }   // namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingSolution
 
@@ -2248,13 +2248,13 @@ struct ValueTable
     void BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& key, const ValuePointer& value);
 };
 
-void ValueTable::BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& key, const ValuePointer& value)
+void ValueTable::BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& arpPtr1, const ValuePointer& aspPtr2)
 {
-    const uint32_t position = Find(key);
+    const uint32_t position = Find(arpPtr1);
     if (position != UINT32_MAX)
-        entries[position].value.Assign(value.object);
+        entries[position].value.Assign(aspPtr2.object);
     else
-        BSTArray_Add_IMovementPlayIdleResult(key, value);
+        BSTArray_Add_IMovementPlayIdleResult(arpPtr1, aspPtr2);
 }
 }   // namespace ns_BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult
 
@@ -2314,13 +2314,13 @@ struct BSPathingStreamWrite
 uint32_t BSPathingSolution_GetType(Obj* o);
 void BSPathingSolution_Write(Obj* o, BSPathingStreamWrite* s);
 
-bool BSPathingStreamWrite::BSTPathingFactoryManager_Write_BSPathingSolution(Obj** pp)
+bool BSPathingStreamWrite::BSTPathingFactoryManager_Write_BSPathingSolution(Obj** aspObject)
 {
-    if (*pp)
+    if (*aspObject)
     {
-        uint32_t id = BSPathingSolution_GetType(*pp);
+        uint32_t id = BSPathingSolution_GetType(*aspObject);
         Write(id);
-        BSPathingSolution_Write(*pp, this);
+        BSPathingSolution_Write(*aspObject, this);
     }
     else
     {

@@ -1212,31 +1212,31 @@ BSFadeNode* BGSStaticCollection::Build3D(bool abLOD, bool abMergeShapes) const
         NiObjectNET_SetName_2(proot, BSFixedString(GetFormEditorID()));
         static_cast<BSXFlags*>(proot->GetOrCreateExtraData(BSXFlags_TagS, CreateBSXFlags()))->m_iValue |= 2;
 
-        BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32> spattachA;
+        BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32> havoklist;
         NiTransform identtrans;
         identtrans.m_fScale = 1.0f;   // Q14: the unit scale the transform's constructor sets
         identtrans.MakeIdentity();
-        BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> havoklist;
+        BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> staticObjMergeListA;
         BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32> collisionLayersA;
-        BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32> staticObjMergeListA;
+        BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32> spattachA;
 
-        pDataMap->ForEach(lambda_f59c794cfdc9024edeac6cb1065b3371(&abLOD, this, &staticObjMergeListA, &abMergeShapes,
-                                                                  &shapemerger, &proot, &spattachA, &havoklist,
+        pDataMap->ForEach(lambda_f59c794cfdc9024edeac6cb1065b3371(&abLOD, this, &spattachA, &abMergeShapes,
+                                                                  &shapemerger, &proot, &havoklist, &staticObjMergeListA,
                                                                   &collisionLayersA));
 
-        if (!havoklist.empty())
+        if (!staticObjMergeListA.empty())
         {
             hknpMaterial defaultPhysicsStaticMaterial;
             defaultPhysicsStaticMaterial.m_restitution.setReal<true>(0.4f);
-            CollisionLayerClosure attach = { &havoklist, &spattachA, &defaultPhysicsStaticMaterial };
+            CollisionLayerClosure attach = { &staticObjMergeListA, &havoklist, &defaultPhysicsStaticMaterial };
             collisionLayersA.ForEach(attach);
         }
 
         // Q14: the merge list emptied front to back, then its used and spare pages released
-        while (!staticObjMergeListA.empty())
-            staticObjMergeListA.pop_front();
-        staticObjMergeListA.FreeUsedPages();
-        staticObjMergeListA.FreeSparePages();
+        while (!spattachA.empty())
+            spattachA.pop_front();
+        spattachA.FreeUsedPages();
+        spattachA.FreeSparePages();
 
         if (abMergeShapes)
         {
@@ -1246,12 +1246,12 @@ BSFadeNode* BGSStaticCollection::Build3D(bool abLOD, bool abMergeShapes) const
                 proot->SetFlags(0x1000);
         }
 
-        if (!spattachA.empty())
+        if (!havoklist.empty())
         {
             NiPointer<NiNode> spnode = new NiNode(0);
             // Q14: the end iterator taken once, after the begin iterator
-            for (BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::const_iterator it = spattachA.begin(),
-                 itEnd = spattachA.end(); it != itEnd; ++it)
+            for (BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::const_iterator it = havoklist.begin(),
+                 itEnd = havoklist.end(); it != itEnd; ++it)
                 spnode->AttachChild(*it, true);
             proot->AttachChild(spnode, true);
         }
@@ -1442,9 +1442,9 @@ public:
     };
 };
 
-BGSStaticCollection::RootFacade::RootFacade(uint32_t count)
+BGSStaticCollection::RootFacade::RootFacade(uint32_t auiHandleCount)
 {
-    HandleArray* array = new HandleArray(count);
+    HandleArray* array = new HandleArray(auiHandleCount);
     handles = array;
     if (array)
         _InterlockedIncrement((long*)&array->refCount);

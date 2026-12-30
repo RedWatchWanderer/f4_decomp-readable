@@ -250,21 +250,21 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
     bool available = false;
     bool wait = false;
     TESPackage *package = arContext.rParams.pActorPackage->pPackage;
-    BSPathingLocation escort, escorted;
-    BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escort, apActor);
-    BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escorted, apEscortedActor);
+    BSPathingLocation myLoc, escortedActorLoc;
+    BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(myLoc, apActor);
+    BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escortedActorLoc, apEscortedActor);
     PathingPtr<BSPathingRequest> &escortedRequest = state.spEscortedRequest;
     if (state.spEscortRequest.pPtr && escortedRequest.pPtr) {
-        BSActorPathingMessage first, second;
-        if (state.spEscortQueue->TryPop(first)) {
-            if (state.spEscortedQueue->TryPop(second)) {
+        BSActorPathingMessage meMsg, escortedMsg;
+        if (state.spEscortQueue->TryPop(meMsg)) {
+            if (state.spEscortedQueue->TryPop(escortedMsg)) {
                 available = true;
                 state.spEscortRequest.Clear();
                 escortedRequest.Clear();
                 state.spEscortQueue.Clear();
                 state.spEscortedQueue.Clear();
-                PathingPtr<BSPathingSolution> escortPath = first.spSolution;
-                PathingPtr<BSPathingSolution> escortedPath = second.spSolution;
+                PathingPtr<BSPathingSolution> escortPath = meMsg.spSolution;
+                PathingPtr<BSPathingSolution> escortedPath = escortedMsg.spSolution;
                 if (escortPath.pPtr && escortedPath.pPtr) {
                     if (!escortPath->IsValid()) {
                         available = false;
@@ -272,8 +272,8 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
                     } else if (!escortedPath->IsValid()) {
                         wait = true;
                     } else {
-                        float distance = first.spSolution->ComputeTotalPathLength();
-                        float targetDistance = second.spSolution->ComputeTotalPathLength();
+                        float distance = meMsg.spSolution->ComputeTotalPathLength();
+                        float targetDistance = escortedMsg.spSolution->ComputeTotalPathLength();
                         if (apfDistEscortedToGoal) *apfDistEscortedToGoal = targetDistance;
                         if (apfDistEscorterToGoal) *apfDistEscorterToGoal = distance;
                         if (distance < targetDistance) {
@@ -302,7 +302,7 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
                     }
                 }
             } else {
-                state.spEscortQueue->Push(first);
+                state.spEscortQueue->Push(meMsg);
             }
         }
     } else {
@@ -319,7 +319,7 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
     }
     if (!available) wait = !Actor_IsPathing(apActor);
     if (apbResultAvailable) *apbResultAvailable = available;
-    BSPathingLocation_dtor(&escorted);
-    BSPathingLocation_dtor(&escort);
+    BSPathingLocation_dtor(&escortedActorLoc);
+    BSPathingLocation_dtor(&myLoc);
     return wait;
 }

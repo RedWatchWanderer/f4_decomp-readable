@@ -886,9 +886,9 @@ public:
     hkaAnimationBinding* m_binding;                           // e8
 };
 
-void hkbClipGenerator::resetBindingPointers(const hkbContext& context)
+void hkbClipGenerator::resetBindingPointers(const hkbContext& arContext)
 {
-    hkbAnimationBindingSet* bindingSet = context.getCharacter() ? context.getCharacter()->getAnimationBindingSet() : 0;
+    hkbAnimationBindingSet* bindingSet = arContext.getCharacter() ? arContext.getCharacter()->getAnimationBindingSet() : 0;
     hkaAnimationBinding* binding =
         (bindingSet && m_animationBindingIndex < bindingSet->m_bindings.getSize() &&
             bindingSet->m_bindings[m_animationBindingIndex])
@@ -1162,20 +1162,20 @@ extern hkError* hkSingleton_hkError_s_instance;
 
 // src: PC_PDB_2019 0x1418ae0f0
 void hkbClipGenerator::addTriggersFromBindingSet(const hkbContext& context,
-                                                hkbAnimationBindingWithTriggers* binding)
+                                                hkbAnimationBindingWithTriggers* bwt)
 {
-    if (!binding || m_flags.anyIsSet(FLAG_DONT_CONVERT_ANNOTATIONS_TO_TRIGGERS)) {
+    if (!bwt || m_flags.anyIsSet(FLAG_DONT_CONVERT_ANNOTATIONS_TO_TRIGGERS)) {
         return;
     }
 
-    const int triggerCount = binding->m_triggers.getSize();
+    const int triggerCount = bwt->m_triggers.getSize();
     if (triggerCount <= 0) {
         return;
     }
 
     const float duration = getDurationLocalTime();
     for (int i = 0; i < triggerCount; ++i) {
-        const hkbAnimationBindingWithTriggers::Trigger* trigger = &binding->m_triggers[i];
+        const hkbAnimationBindingWithTriggers::Trigger* trigger = &bwt->m_triggers[i];
         const float localTime = trigger->m_time - m_cropStartAmountLocalTime;
         if (!(localTime >= 0.0f) || localTime > duration) {
             continue;
@@ -1193,19 +1193,19 @@ void hkbClipGenerator::addTriggersFromBindingSet(const hkbContext& context,
 
         const int eventId = behavior ? behavior->getInternalEventId(externalId) : -1;
         if (eventId == -1) {
-            hkStringBuf warning;
+            hkStringBuf errStr;
             const hkbBehaviorGraphStringData* stringData = context.getRootStringData();
             const int eventCount = stringData ? stringData->m_eventNames.getSize() : 0;
-            warning.printf("%s: Could not find event %d (%s) in graph %s ", m_name.cString(), externalId,
+            errStr.printf("%s: Could not find event %d (%s) in graph %s ", m_name.cString(), externalId,
                            externalId >= 0 && externalId < eventCount
                                ? stringData->m_eventNames[externalId].cString()
                                : "unknown",
                            context.getBehavior() ? context.getBehavior()->m_name.cString() : "null");
-            hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0, warning.cString(),
+            hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0, errStr.cString(),
                                   "Generator\\Clip\\hkbClipGenerator.cpp", 259);
         } else {
-            const hkbEvent event(eventId, payload, 0);
-            addTrigger(localTime, event, false, false, true);
+            const hkbEvent internalEvent(eventId, payload, 0);
+            addTrigger(localTime, internalEvent, false, false, true);
         }
     }
 }

@@ -517,7 +517,7 @@ public:
     }
 };
 
-void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& arLocation, float afForce)
+void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation, float afMagnitude)
 {
     if (!pMiddleHigh)
     {
@@ -528,19 +528,19 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& arLocation, flo
     {
         ClearMuzzleFlashes();
 
-        RagdollSystemUtils::HasRagdollFunctor hasRagdoll;
-        apActor->ForEachAnimationGraph(hasRagdoll);
-        if (!hasRagdoll.bSuccess)
+        RagdollSystemUtils::HasRagdollFunctor hasRagdollFunc;
+        apActor->ForEachAnimationGraph(hasRagdollFunc);
+        if (!hasRagdollFunc.bSuccess)
         {
             bhkCharacterController* pCharController = apActor->GetCharController();
             if (pCharController)
             {
-                NiPoint3 pos;
-                pCharController->GetPosition(pos);
-                NiPoint3 dir = pos - arLocation;
+                NiPoint3 targetLocation;
+                pCharController->GetPosition(targetLocation);
+                NiPoint3 dir = targetLocation - aSourceLocation;
                 dir.z = 0.0f;
                 dir.Unitize();
-                float fScale = afForce / fMagicExplosionPowerMax.Float();
+                float fScale = afMagnitude / fMagicExplosionPowerMax.Float();
                 dir *= fMagicExplosionIncorporealMult.Float() * fScale;
                 NiPoint3A vel(dir);
                 pCharController->SetVelocityModifier(vel, fMagicExplosionIncorporealTime.Float() * fScale);
@@ -569,18 +569,18 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& arLocation, flo
         bhkWorld* pWorld = apActor->pParentCell ? apActor->pParentCell->GetHavokWorld() : 0;
         bhkAutoWorldMark worldMark(pWorld, bhkAutoWorldMark::Write);
 
-        if (hasRagdoll.bSuccess)
+        if (hasRagdollFunc.bSuccess)
         {
             bhkUtilFunctions::SetLayer(apActor->TESObjectREFR::Get3D(), L_BIPED);
 
-            RagdollSystemUtils::SetPhysicsWorldFunctor setWorldFunctor(pWorld);
-            apActor->ForEachAnimationGraph(setWorldFunctor);
+            RagdollSystemUtils::SetPhysicsWorldFunctor setWorldFunc(pWorld);
+            apActor->ForEachAnimationGraph(setWorldFunc);
 
-            RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor removeAttachmentsFunctor;
-            apActor->ForEachAnimationGraph(removeAttachmentsFunctor);
+            RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor removeAttachmentsFunc;
+            apActor->ForEachAnimationGraph(removeAttachmentsFunc);
 
-            RagdollSystemUtils::AddRagdollToWorldFunctor addRagdollFunctor;
-            apActor->ForEachAnimationGraph(addRagdollFunctor);
+            RagdollSystemUtils::AddRagdollToWorldFunctor addRagdollFunc;
+            apActor->ForEachAnimationGraph(addRagdollFunc);
 
             IAnimationGraphManagerHolder_SetGraphVariable_int(apActor, FixedStrings_strGetUpType, 1);
             DoKnockAction(*apActor);
@@ -590,24 +590,24 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& arLocation, flo
             bhkWorld::SetMotion(pRoot3D, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
         }
 
-        NiUpdateData updateData;
-        ProcessForwardableRequest(pRoot3D, &updateData);
+        NiUpdateData UpdateData;
+        ProcessForwardableRequest(pRoot3D, &UpdateData);
 
-        hkVector4f hkLocation;
-        hkLocation.m_quad.m128_f32[0] = fBS2HkScaleSC_AIProcess_MiddleHigh * arLocation.x;
-        hkLocation.m_quad.m128_f32[1] = fBS2HkScaleSC_AIProcess_MiddleHigh * arLocation.y;
-        hkLocation.m_quad.m128_f32[2] = fBS2HkScaleSC_AIProcess_MiddleHigh * arLocation.z;
-        hkLocation.m_quad.m128_f32[3] = 0.0f;
+        hkVector4f loc;
+        loc.m_quad.m128_f32[0] = fBS2HkScaleSC_AIProcess_MiddleHigh * aSourceLocation.x;
+        loc.m_quad.m128_f32[1] = fBS2HkScaleSC_AIProcess_MiddleHigh * aSourceLocation.y;
+        loc.m_quad.m128_f32[2] = fBS2HkScaleSC_AIProcess_MiddleHigh * aSourceLocation.z;
+        loc.m_quad.m128_f32[3] = 0.0f;
 
-        if (afForce > 0.0f)
+        if (afMagnitude > 0.0f)
         {
-            TESHavokUtilities::AddExplosionImpulse(pRoot3D, hkLocation, afForce, 0);
+            TESHavokUtilities::AddExplosionImpulse(pRoot3D, loc, afMagnitude, 0);
         }
     }
     else if (apActor->pRace && apActor->pRace->GetNoKnockdowns() && !apActor->IsDead(true) && !apActor->IsImmobile())
     {
         apActor->Stagger(
-            CombatFormulas::CalcStagger(0, apActor, static_cast<int>(afForce)),
+            CombatFormulas::CalcStagger(0, apActor, static_cast<int>(afMagnitude)),
             reinterpret_cast<BGSAction*>(BGSDefaultObjectManager::QInstance().QDefaultObject(DO_ACTION_STAGGER_START)),
             0);
     }
@@ -648,12 +648,12 @@ public:
 
     // Calls the functor on every element until it says stop.
     template <class F>
-    BSContainer::ForEachResult ForEach(F& arFunctor)
+    BSContainer::ForEachResult ForEach(F& functor)
     {
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            eResult = arFunctor(*it);
+            eResult = functor(*it);
             if (eResult != BSContainer::kContinue)
                 break;
         }

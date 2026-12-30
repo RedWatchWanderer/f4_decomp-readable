@@ -125,11 +125,11 @@ public:
 };
 
 // Creates a runtime instance of this set in a 0x48-byte block from the thread's heap.
-hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_createInstanceData(void* context) const
+hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_createInstanceData(void* simClothInstance) const
 {
     ThreadState* state = static_cast<ThreadState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = state->heap->Allocate(0x48);
-    return memory ? hclAntiPinchConstraintInstanceData_ctor(memory, context, this) : 0;
+    return memory ? hclAntiPinchConstraintInstanceData_ctor(memory, simClothInstance, this) : 0;
 }
 }   // namespace ns_hclAntiPinchConstraintSet_createInstanceData
 
@@ -181,10 +181,10 @@ public:
     int value;
 };
 
-void hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_getBufferUsage(void* target)
+void hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_getBufferUsage(void* tracker)
 {
     for (int i = 0; i < count; ++i) {
-        hclBufferUsageTracker_flagVertexRead(target, value, entries[i].index, 0);
+        hclBufferUsageTracker_flagVertexRead(tracker, value, entries[i].index, 0);
     }
 }
 }   // namespace ns_hclAntiPinchConstraintSet_getBufferUsage
@@ -1209,11 +1209,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_reserve_hkEnum(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_reserve_hkEnum(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 1);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 1);
         return res;
     }
     *res = 0;
@@ -1238,14 +1238,14 @@ void hkArrayUtil_reserve(int* result, void* allocator, void* array, int capacity
 
 // src: reasoned name unknown; kept as the placeholder.
 // Resizes the array to n elements, filling every newly added element with the given byte.
-void ByteArray::hkArrayBase_setSize_hkEnum(void* allocator, int n, const uint8_t& fill)
+void ByteArray::hkArrayBase_setSize_hkEnum(void* alloc, int n, const uint8_t& fill)
 {
     int capacity = capacityAndFlags & 0x3fffffff;
     if (capacity < n)
     {
         int doubled = capacity * 2;
         int result;
-        hkArrayUtil_reserve(&result, allocator, this, n < doubled ? doubled : n, 1);
+        hkArrayUtil_reserve(&result, alloc, this, n < doubled ? doubled : n, 1);
     }
     int count = n - size;
     uint8_t* p = data + size;

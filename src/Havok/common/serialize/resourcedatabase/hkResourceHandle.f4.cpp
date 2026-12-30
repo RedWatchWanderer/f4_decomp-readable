@@ -409,10 +409,10 @@ struct ResContainer_ef8500 {
     hkMemoryResourceHandle* addObject(const char* name, void* obj, const hkClass* klass);
 };
 
-hkMemoryResourceHandle* ResContainer_ef8500::addObject(const char* name, void* obj, const hkClass* klass) {
+hkMemoryResourceHandle* ResContainer_ef8500::addObject(const char* name, void* object, const hkClass* klass) {
     hkMemoryResourceHandle* h = new hkMemoryResourceHandle();
     h->setName(name);
-    h->setObject(obj, klass);
+    h->setObject(object, klass);
     m_handles.pushBack(hkRefPtr<hkMemoryResourceHandle>(h));
     h->removeReference();
     return h;
@@ -604,8 +604,8 @@ hkContainerResourceMap::hkContainerResourceMap(hkResourceContainer* container)
     container->findAllResourceRecursively(handles);
     for (int i = 0; i < handles.m_size; ++i) {
         hkResourceHandle* h = handles.m_data[i];
-        hkStringBuf buf;
-        const char* name = h->getName(buf);
+        hkStringBuf buffer;
+        const char* name = h->getName(buffer);
         m_map.insert((unsigned long long)name, (unsigned long long)h);
     }
 }
@@ -636,10 +636,10 @@ public:
 
 // src: PC_PDB_2019 0x0x
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 struct Elem

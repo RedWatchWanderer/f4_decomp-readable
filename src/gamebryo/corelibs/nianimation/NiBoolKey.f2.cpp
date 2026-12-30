@@ -68,8 +68,8 @@ bool NiBoolKey::GenInterp(float fTime, NiBoolKey* pkKeys, KeyType eType, unsigne
 	if (fNextTime != fPrevTime)
 		fRatio = (fTime - fPrevTime) / (fNextTime - fPrevTime);
 
-	bool bResult;
-	pfnInterp(fRatio, GetKeyAt(pkKeys, uiIndex, ucSize), GetKeyAt(pkKeys, uiNext, ucSize), &bResult);
+	bool kResult;
+	pfnInterp(fRatio, GetKeyAt(pkKeys, uiIndex, ucSize), GetKeyAt(pkKeys, uiNext, ucSize), &kResult);
 	uiLastIdx = uiIndex;
-	return bResult;
+	return kResult;
 }

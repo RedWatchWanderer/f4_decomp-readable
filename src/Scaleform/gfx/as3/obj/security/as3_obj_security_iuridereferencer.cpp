@@ -54,13 +54,13 @@ struct VM
     VM* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context);
 };
 
-VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context)
+VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* vm)
 {
-    MovieHeap* heap = context->heap;
+    MovieHeap* heap = vm->heap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
     if (newRoot)
     {
-        Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(newRoot, context, &Scaleform_GFx_AS3_fl_security_XMLSignatureValidatorCI);
+        Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(newRoot, vm, &Scaleform_GFx_AS3_fl_security_XMLSignatureValidatorCI);
         newRoot->dispatch = Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_vftable;
     }
     else
@@ -70,7 +70,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClas
     MovieChild* child = static_cast<MovieChild*>(dispatch->allocate(heap, 0xf0, nullptr));
     if (child)
     {
-        child = Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(child, context, &Scaleform_GFx_AS3_fl_security_XMLSignatureValidatorCI);
+        child = Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(child, vm, &Scaleform_GFx_AS3_fl_security_XMLSignatureValidatorCI);
     }
     else
         child = nullptr;
@@ -131,13 +131,13 @@ struct VM
     VM* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context);
 };
 
-VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context)
+VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* vm)
 {
-    MovieHeap* heap = context->heap;
+    MovieHeap* heap = vm->heap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
     if (newRoot)
     {
-        Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(newRoot, context, &Scaleform_GFx_AS3_fl_security_IURIDereferencerCI);
+        Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(newRoot, vm, &Scaleform_GFx_AS3_fl_security_IURIDereferencerCI);
         newRoot->dispatch = Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_vftable;
     }
     else
@@ -147,7 +147,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTrai
     MovieChild* child = static_cast<MovieChild*>(dispatch->allocate(heap, 0xf0, nullptr));
     if (child)
     {
-        child = Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(child, context, &Scaleform_GFx_AS3_fl_security_IURIDereferencerCI);
+        child = Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(child, vm, &Scaleform_GFx_AS3_fl_security_IURIDereferencerCI);
     }
     else
         child = nullptr;

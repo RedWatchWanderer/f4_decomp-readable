@@ -241,7 +241,7 @@ public:
     virtual void SetUpDependencies();
 };
 
-NiInterpolator* NiInterpolator::GetSequenceInterpolator(float start, float end)
+NiInterpolator* NiInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
 {
     NiInterpolator* clone = static_cast<NiInterpolator*>(Clone());
     clone->SetUpDependencies();

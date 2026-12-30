@@ -32,14 +32,14 @@ MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder*, void*);
 void hkError_messageWarning(uint32_t, const char*, const char*, uint32_t);
 void hkErrStream_dtor(MessageBuilder*);
 
-int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const char* name, bool reportError, bool* result)
+int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const char* name, bool warnIfNotFound, bool* boolOut)
 {
     hkxSparselyAnimatedBool* boolAttribute = hkxAttributeGroup_findBoolAttributeByName(group, name);
     if (boolAttribute != 0)
     {
         bool* boolValue = boolAttribute->m_bools_m_data;
         *status = 0;
-        *result = *boolValue;
+        *boolOut = *boolValue;
         return status;
     }
 
@@ -48,22 +48,22 @@ int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const ch
     {
         int* intValue = intAttribute->m_ints_m_data;
         *status = 0;
-        *result = *intValue != 0;
+        *boolOut = *intValue != 0;
         return status;
     }
 
-    if (reportError)
+    if (warnIfNotFound)
     {
-        char message[0x20];
-        char textBuffer[0x200];
-        hkErrStream_ctor(reinterpret_cast<MessageBuilder*>(message), textBuffer, 0x200);
-        char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(message, "Bool attribute "));
+        char ostr[0x20];
+        char assertBuf[0x200];
+        hkErrStream_ctor(reinterpret_cast<MessageBuilder*>(ostr), assertBuf, 0x200);
+        char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(ostr, "Bool attribute "));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, name));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, " not found in "));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_hkStringPtr(reinterpret_cast<MessageBuilder*>(text), group));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, " attribute group"));
-        hkError_messageWarning(0xabbaab81, textBuffer, "Attributes\\hkxAttributeGroup.cpp", 47);
-        hkErrStream_dtor(reinterpret_cast<MessageBuilder*>(message));
+        hkError_messageWarning(0xabbaab81, assertBuf, "Attributes\\hkxAttributeGroup.cpp", 47);
+        hkErrStream_dtor(reinterpret_cast<MessageBuilder*>(ostr));
     }
 
     *status = 1;
@@ -132,29 +132,29 @@ MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder* builder, void
 void hkError_messageWarning(uint32_t code, const char* message, const char* file, uint32_t line);
 void hkErrStream_dtor(MessageBuilder* builder);
 
-int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name, bool warn, void* context)
+int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name, bool warnIfNotFound, void* matrixOut)
 {
     hkxAnimatedMatrix* found = hkxAttributeGroup_findMatrixAttributeByName(group, name);
     if (found != 0)
     {
-        hkMatrix4f_set4x4ColumnMajor(context, found->m_matrices_m_data);
+        hkMatrix4f_set4x4ColumnMajor(matrixOut, found->m_matrices_m_data);
         *result = 0;
     }
     else
     {
-        if (warn)
+        if (warnIfNotFound)
         {
-            LocalFrame frame;
-            hkErrStream_ctor(&frame.message, frame.buffer, 0x200);
+            LocalFrame ostr;
+            hkErrStream_ctor(&ostr.message, ostr.buffer, 0x200);
 
-            MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&frame.message, str_Matrix_attribute));
+            MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&ostr.message, str_Matrix_attribute));
             builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, name));
             builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, str_not_found_in));
             builder = hkOstream_operator_shl_hkStringPtr(builder, group);
             hkOstream_operator_shl_char_2(builder, str_attribute_group);
 
-            hkError_messageWarning(0xabbaab81, frame.buffer, str_Attributes_hkxAttributeGroup_cpp, 0xc1);
-            hkErrStream_dtor(&frame.message);
+            hkError_messageWarning(0xabbaab81, ostr.buffer, str_Attributes_hkxAttributeGroup_cpp, 0xc1);
+            hkErrStream_dtor(&ostr.message);
         }
         *result = 1;
     }
@@ -356,9 +356,9 @@ public:
 };
 
 template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
 {
-	_spliceInto(alloc, i, 0, t, count);
+	_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 
 template void hkArrayBase<hkxAttribute>::_insertAt(hkMemoryAllocator& alloc, int i, hkxAttribute const* t, int count);
@@ -432,9 +432,9 @@ public:
 };
 
 template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
+void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 {
-	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
+	_insertAt(hkContainerHeapAllocator_s_alloc, i, a, numElems);
 }
 
 template void hkArray<hkxAttribute, hkContainerHeapAllocator>::insertAt(int i, hkxAttribute const* t, int count);

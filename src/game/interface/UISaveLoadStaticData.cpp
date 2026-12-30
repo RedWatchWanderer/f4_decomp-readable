@@ -39,10 +39,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool UISaveLoadStaticData_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool UISaveLoadStaticData_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -157,11 +157,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void UISaveLoadStaticData_LoadGame(char* apLoadGameBuffer)
 {
-    uint8_t out1;
+    uint8_t bmisc;
     if (apLoadGameBuffer != 0) {
-        out1 = 0x0;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out1, 1, 1);
-        uint8_t value2 = out1;
+        bmisc = 0x0;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bmisc, 1, 1);
+        uint8_t value2 = bmisc;
         QuestMenuUtils_SetDisplayingMiscObjectives(value2);
         char* value4 = BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
         HelpMessageManager_LoadGame(value4, apLoadGameBuffer);
@@ -185,11 +185,11 @@ void PipboyManager_Revert(void*, void*);
 void FavoritesManager_Revert(void*, void*);
 void HelpMessageManager_Revert(void*, void*);
 
-void UISaveLoadStaticData_Revert(BGSLoadGameBuffer* apArg1)
+void UISaveLoadStaticData_Revert(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    HelpMessageManager_Revert(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apArg1);
-    FavoritesManager_Revert(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apArg1);
-    PipboyManager_Revert(BSTSingletonSDMBase_pinstanceS_PipboyManager, apArg1);
+    HelpMessageManager_Revert(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apLoadGameBuffer);
+    FavoritesManager_Revert(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apLoadGameBuffer);
+    PipboyManager_Revert(BSTSingletonSDMBase_pinstanceS_PipboyManager, apLoadGameBuffer);
     HolotapeDataManager_Revert(BSTSingletonSDMBase_pinstanceS_HolotapeDataManager);
 }
 }   // namespace ns_UISaveLoadStaticData_Revert
@@ -202,10 +202,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 void FavoritesManager_FinishLoadGame(void*, void*);
 void HelpMessageManager_FinishLoadGame(void*, void*);
 
-void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* apArg1)
+void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    HelpMessageManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apArg1);
-    FavoritesManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apArg1);
+    HelpMessageManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apLoadGameBuffer);
+    FavoritesManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apLoadGameBuffer);
 }
 }   // namespace ns_UISaveLoadStaticData_FinishLoadGame
 
@@ -256,10 +256,10 @@ namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadStaticData_lambda_b064fc8d_operator_call(unsigned int* apValue, void** appObject)
+bool UISaveLoadStaticData_lambda_b064fc8d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call
@@ -314,9 +314,9 @@ struct ReleaseVisitor
     bool UISaveLoadStaticData_lambda_0d2b5add_operator_call(QueuedObject* const& object) const;
 };
 
-bool ReleaseVisitor::UISaveLoadStaticData_lambda_0d2b5add_operator_call(QueuedObject* const& object) const
+bool ReleaseVisitor::UISaveLoadStaticData_lambda_0d2b5add_operator_call(QueuedObject* const& aHandle) const
 {
-    QueuedObject* current = object;
+    QueuedObject* current = aHandle;
     if (current)
         BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB->GetReleaseQueue(), current, reason);
     return false;
@@ -328,10 +328,10 @@ namespace ns_UISaveLoadStaticData_lambda_3b2bfefd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadStaticData_lambda_3b2bfefd_operator_call(unsigned int* apValue, void** appObject)
+bool UISaveLoadStaticData_lambda_3b2bfefd_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_3b2bfefd_operator_call
@@ -341,10 +341,10 @@ namespace ns_UISaveLoadStaticData_lambda_12964331_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadStaticData_lambda_12964331_operator_call(unsigned int* apValue, void** appObject)
+bool UISaveLoadStaticData_lambda_12964331_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_12964331_operator_call
@@ -362,10 +362,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool UISaveLoadStaticData_lambda_a2aa8df5_operator_call(void* context, Entry** item)
+bool UISaveLoadStaticData_lambda_a2aa8df5_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -383,10 +383,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool UISaveLoadStaticData_lambda_a2aa8df5_helper_func_cdecl(ManagedObject* const& object)
+bool UISaveLoadStaticData_lambda_a2aa8df5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -402,9 +402,9 @@ namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool UISaveLoadStaticData_lambda_e6f52dd9_operator_call(void*, void** handle)
+bool UISaveLoadStaticData_lambda_e6f52dd9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_operator_call
@@ -414,9 +414,9 @@ namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl(void* entry)
+bool UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl
@@ -427,9 +427,9 @@ namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool UISaveLoadStaticData_lambda_6b06fcbc_operator_call(void*, void** handle)
+bool UISaveLoadStaticData_lambda_6b06fcbc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_operator_call
@@ -439,9 +439,9 @@ namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl(void* entry)
+bool UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl
@@ -453,10 +453,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool UISaveLoadStaticData_lambda_806926fc_operator_call(void* context, ManagedObject* const& object)
+bool UISaveLoadStaticData_lambda_806926fc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -473,10 +473,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl(ManagedObject* const& object)
+bool UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -503,9 +503,9 @@ namespace ns_UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl(void* entry)
+bool UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl

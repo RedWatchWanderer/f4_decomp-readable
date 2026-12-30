@@ -272,11 +272,11 @@ public:
 // src: PC_PDB_2019 0x141762160
 void hkTaskQueue::processTasks(WaitingMode waitingMode)
 {
-    TaskId taskId;
-    GetNextTaskResult result = hkTaskQueue_finishTaskAndGetNext(&taskId, waitingMode, 0);
+    TaskId prioritizedTask;
+    GetNextTaskResult result = hkTaskQueue_finishTaskAndGetNext(&prioritizedTask, waitingMode, 0);
     while (result == TASK_OBTAINED) {
-        getTask(taskId)->process();
-        result = hkTaskQueue_finishTaskAndGetNext(&taskId, waitingMode, &taskId);
+        getTask(prioritizedTask)->process();
+        result = hkTaskQueue_finishTaskAndGetNext(&prioritizedTask, waitingMode, &prioritizedTask);
     }
 }
 }   // namespace ns_hkTaskQueue_processTasks
@@ -465,12 +465,12 @@ __forceinline hkTask* hkTaskQueue::getTask(const hkTaskQueue::PrioritizedTask& p
 // src: PC_PDB_2019 0x141762200
 void hkTaskQueue::processGraph(GraphId graphId, WaitingMode waitingMode)
 {
-	PrioritizedTask task;
-	GetNextTaskResult result = finishTaskAndGetNextInGraph(&task, waitingMode, graphId);
+	PrioritizedTask prioritizedTask;
+	GetNextTaskResult result = finishTaskAndGetNextInGraph(&prioritizedTask, waitingMode, graphId);
 	while (result == TASK_OBTAINED)
 	{
-		getTask(task)->process();
-		result = finishTaskAndGetNextInGraph(&task, waitingMode, graphId, &task);
+		getTask(prioritizedTask)->process();
+		result = finishTaskAndGetNextInGraph(&prioritizedTask, waitingMode, graphId, &prioritizedTask);
 	}
 }
 }   // namespace ns_hkTaskQueue_processGraph
@@ -750,10 +750,10 @@ void hkTaskQueueEx_addAvailableTasksInGraph(void*, unsigned char, int);
 uint32_t hkTaskScheduler_finishTask(void*, uint16_t);
 void hkSemaphore_release_hkWin32Semaphore(void*, int);
 
-void hkTaskQueue::finishTask(PrioritizedTask* apArg2)
+void hkTaskQueue::finishTask(PrioritizedTask* finishedTask)
 {
-    unsigned char graphId = apArg2->m4;
-    uint16_t taskId = apArg2->m0;
+    unsigned char graphId = finishedTask->m4;
+    uint16_t taskId = finishedTask->m0;
     Object3* task = (Object3*)((uint8_t*)m_graphInfos_m_elements_m_data + ((uint64_t)graphId * 0x58));
     ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&m88);
     if (hkTaskScheduler_finishTask(task, taskId) != 0)
@@ -764,11 +764,11 @@ void hkTaskQueue::finishTask(PrioritizedTask* apArg2)
             return;
         }
         task->m48 = 3;
-        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&m28 + ((uint64_t)apArg2->m4) * 8, 1);
+        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&m28 + ((uint64_t)finishedTask->m4) * 8, 1);
     }
     else
     {
-        hkTaskQueueEx_addAvailableTasksInGraph(this, apArg2->m4, 0);
+        hkTaskQueueEx_addAvailableTasksInGraph(this, finishedTask->m4, 0);
     }
     ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&m88);
 }
@@ -1578,13 +1578,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkTaskQueue_GraphInfo_operator_delete(int64_t argument1)
+void hkTaskQueue_GraphInfo_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x58));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x58));
   }
   return;
 }
@@ -1737,14 +1737,14 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_clearAndDeallocate_hkTaskQueue(Object2* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkTaskQueue(Object2* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x58;
-        allocator->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1811,14 +1811,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1897,14 +1897,14 @@ struct PtrArray {
 };
 void hkArrayUtil_reserveMore(void*,EntryArray*,int32_t);
 
-void hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack(PtrArray* array, void* lock, void** value)
+void hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack(PtrArray* array, void* alloc, void** t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (EntryArray*)array, 8);
+        hkArrayUtil_reserveMore(alloc, (EntryArray*)array, 8);
 
     void** slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *t;
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack
@@ -1921,12 +1921,12 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x58);
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x58);
     }
     else
     {
@@ -2615,14 +2615,14 @@ struct EntryArray {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
 
-void hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* value)
+void hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *e;
     ++array->size;
 }
 }   // namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack
@@ -2681,15 +2681,15 @@ struct Object {
 void hkMinHeap_upHeap(Object* array, int index);
 void hkMinHeap_downHeap(Object* array, int index);
 
-void hkMinHeap_removeEntry(Object* array, int index)
+void hkMinHeap_removeEntry(Object* array, int removeIndex)
 {
     int lastIndex = (int)(array->count - 1);
-    if (index == lastIndex) {
+    if (removeIndex == lastIndex) {
         array->count = lastIndex;
         return;
     }
     PrioritizedTask* last = &array->elements[lastIndex];
-    PrioritizedTask* slot = &array->elements[index];
+    PrioritizedTask* slot = &array->elements[removeIndex];
     uint32_t lastKey = last->key;
     uint32_t moveUp = lastKey < slot->key;
     slot->key = lastKey;
@@ -2697,8 +2697,8 @@ void hkMinHeap_removeEntry(Object* array, int index)
     slot->flag5 = last->flag5;
     array->count--;
     if (moveUp)
-        return hkMinHeap_upHeap(array, index);
-    return hkMinHeap_downHeap(array, index);
+        return hkMinHeap_upHeap(array, removeIndex);
+    return hkMinHeap_downHeap(array, removeIndex);
 }
 }   // namespace ns_hkMinHeap_removeEntry
 
@@ -2720,11 +2720,11 @@ struct Target {
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-Target* hkArray_reserveExactly_hkTaskQueue(Source* source, Target* target, int limit)
+Target* hkArray_reserveExactly_hkTaskQueue(Source* source, Target* target, int size)
 {
     uint32_t index = source->index;
-    if ((int)(index & 0x3fffffff) < limit) {
-        hkArrayUtil_reserve((HashSlot*)target, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)source, limit, 0x58);
+    if ((int)(index & 0x3fffffff) < size) {
+        hkArrayUtil_reserve((HashSlot*)target, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)source, size, 0x58);
         return target;
     }
     target->result = 0;

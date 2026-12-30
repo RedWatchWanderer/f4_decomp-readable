@@ -36,7 +36,7 @@ struct NiPSysInitialRotAngleVarCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysInitialRotAngleVarCtlr_CreateClone(NiPSysInitialRotAngleVarCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysInitialRotAngleVarCtlr_CreateClone(NiPSysInitialRotAngleVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysInitialRotAngleVarCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -49,7 +49,7 @@ NiObject* NiPSysInitialRotAngleVarCtlr_CreateClone(NiPSysInitialRotAngleVarCtlr*
 		clone->vtbl = &NiPSysInitialRotAngleVarCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -193,9 +193,9 @@ struct NiPSysInitialRotAngleVarCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysInitialRotAngleVarCtlr_GetTargetFloatValue
 
@@ -232,9 +232,9 @@ struct NiPSysInitialRotAngleVarCtlr {
     void NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue(float a_value)
+void NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue
 

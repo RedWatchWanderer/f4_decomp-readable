@@ -28,10 +28,10 @@ namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorKnowledge_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ActorKnowledge_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorKnowledge_lambda_3917b636_operator_call
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorKnowledge_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ActorKnowledge_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -138,7 +138,7 @@ struct LockRef
     BSSpinLock* m_pLock;
 };
 
-void ActorKnowledge::RemoveDetectionListener(DetectionListener* pObject)
+void ActorKnowledge::RemoveDetectionListener(DetectionListener* apListener)
 {
     {
         LockRef kLock = { &m_kLock };
@@ -147,12 +147,12 @@ void ActorKnowledge::RemoveDetectionListener(DetectionListener* pObject)
         uint32_t uiIndex = 0xFFFFFFFF;
         for (uint32_t i = 0; i < pArray->m_uiSize && uiIndex == 0xFFFFFFFF; ++i)
         {
-            if (pArray->m_ppData[i] == pObject)
+            if (pArray->m_ppData[i] == apListener)
                 uiIndex = i;
         }
         if (uiIndex != 0xFFFFFFFF)
         {
-            pObject->OnRemoved(this);
+            apListener->OnRemoved(this);
             BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(pArray, uiIndex, 1);
         }
         if (kLock.m_pLock != NULL)
@@ -213,14 +213,14 @@ struct ActorKnowledge {
     uint32_t fDetectionQueuedTimeStamp;
 };
 
-extern "C" void ActorKnowledge_UpdateDetectionState(ActorKnowledge* self, DetectionState* ptr)
+extern "C" void ActorKnowledge_UpdateDetectionState(ActorKnowledge* self, DetectionState* apState)
 {
     DetectionState* old = self->spDetectionState;
-    if (old != ptr) {
-        if (ptr != nullptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    if (old != apState) {
+        if (apState != nullptr) {
+            _InterlockedIncrement(&apState->refCount);
         }
-        self->spDetectionState = ptr;
+        self->spDetectionState = apState;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 reinterpret_cast<void(*)(DetectionState*)>(old->vtable[1])(old);
@@ -260,14 +260,14 @@ void ActorKnowledge_QueueDetectionListenerUpdate(ActorKnowledge* owner);
 
 // Replaces the owned reference, disposing the old object when its last
 // reference goes away, and refreshes the owner when requested.
-void ActorKnowledge::SetDetectionState(DetectionState* newValue)
+void ActorKnowledge::SetDetectionState(DetectionState* apState)
 {
     DetectionState* oldValue = spDetectionState;
-    if (oldValue != newValue) {
-        if (newValue) {
-            _InterlockedIncrement(&newValue->refCount);
+    if (oldValue != apState) {
+        if (apState) {
+            _InterlockedIncrement(&apState->refCount);
         }
-        spDetectionState = newValue;
+        spDetectionState = apState;
         if (oldValue) {
             if (_InterlockedDecrement(&oldValue->refCount) == 0) {
                 oldValue->Dispose();
@@ -385,19 +385,19 @@ struct ActorKnowledge
 };
 
 // Loads the record's ids, value and state, then the optional sub-record.
-void ActorKnowledge::ActorKnowledge_LoadGame(SaveStream* stream)
+void ActorKnowledge::ActorKnowledge_LoadGame(SaveStream* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &hOwner);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &hTarget);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &iFlags, 4, 4);
-    AITimeStamp_LoadGame(&fDetectionQueuedTimeStamp, stream);
-    bool hasSub = false;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &hasSub, 1, 1);
-    if (hasSub)
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hOwner);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iFlags, 4, 4);
+    AITimeStamp_LoadGame(&fDetectionQueuedTimeStamp, apLoadGameBuffer);
+    bool bdetectionState = false;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bdetectionState, 1, 1);
+    if (bdetectionState)
     {
         DetectionState* memory = (DetectionState*)GameHeapAllocate(sizeof(DetectionState));
         sub = memory ? DetectionState_ctor(memory) : 0;
-        DetectionState_LoadGame(sub.object, stream);
+        DetectionState_LoadGame(sub.object, apLoadGameBuffer);
     }
 }
 }   // namespace ns_ActorKnowledge_LoadGame
@@ -516,10 +516,10 @@ namespace ns_ActorKnowledge_lambda_d59aa836_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorKnowledge_lambda_d59aa836_operator_call(unsigned int* apValue, void** appObject)
+bool ActorKnowledge_lambda_d59aa836_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorKnowledge_lambda_d59aa836_operator_call
@@ -529,10 +529,10 @@ namespace ns_ActorKnowledge_lambda_17705738_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorKnowledge_lambda_17705738_operator_call(unsigned int* apValue, void** appObject)
+bool ActorKnowledge_lambda_17705738_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorKnowledge_lambda_17705738_operator_call
@@ -543,9 +543,9 @@ namespace ns_ActorKnowledge_lambda_583890d7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorKnowledge_lambda_583890d7_operator_call(void*, void** handle)
+bool ActorKnowledge_lambda_583890d7_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorKnowledge_lambda_583890d7_operator_call
@@ -567,10 +567,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorKnowledge_lambda_0271a65b_operator_call(void* context, ManagedObject* const& object)
+bool ActorKnowledge_lambda_0271a65b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -587,10 +587,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorKnowledge_lambda_0271a65b_helper_func_cdecl(ManagedObject* const& object)
+bool ActorKnowledge_lambda_0271a65b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -613,10 +613,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ActorKnowledge_lambda_1bc1e0fb_operator_call(TypeMatcher* matcher, Form** slot)
+int ActorKnowledge_lambda_1bc1e0fb_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ActorKnowledge_lambda_1bc1e0fb_operator_call
@@ -651,9 +651,9 @@ struct Functor
     }
 };
 
-uint32_t ActorKnowledge_lambda_d55cf89d_operator_call(Functor* self, Form** form)
+uint32_t ActorKnowledge_lambda_d55cf89d_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ActorKnowledge_lambda_d55cf89d_operator_call
 
@@ -676,12 +676,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_ActorKnowledge(RefArray* array, ActorKnowledge* item)
+unsigned int BSTArray_Add_ActorKnowledge(RefArray* array, ActorKnowledge* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -714,7 +714,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 extern unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int allocSize, unsigned int elemSize);
 
 // BSTArray<NiPointer<DetectionListener>,BSTArrayHeapAllocator>::Add<DetectionListener *>  // src: PDB 1.10.155
-unsigned int BSTArray_Add_DetectionListener(DetectionListenerArray* array, DetectionListener* value)
+unsigned int BSTArray_Add_DetectionListener(DetectionListenerArray* array, DetectionListener* aP0)
 {
     DetectionListenerAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -723,9 +723,9 @@ unsigned int BSTArray_Add_DetectionListener(DetectionListenerArray* array, Detec
     if (index != 0xFFFFFFFFu) {
         DetectionListener** slot = &array->buffer[index];
         if (slot != nullptr) {
-            *slot = value;
-            if (value != nullptr)
-                _InterlockedIncrement(&value->refCount);
+            *slot = aP0;
+            if (aP0 != nullptr)
+                _InterlockedIncrement(&aP0->refCount);
         }
     }
     return index;
@@ -736,12 +736,12 @@ unsigned int BSTArray_Add_DetectionListener(DetectionListenerArray* array, Detec
 namespace ns_Find_ActorKnowledge {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ActorKnowledge(Arr* arr, void* key, uint32_t start)
+int Find_ActorKnowledge(Arr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -752,12 +752,12 @@ int Find_ActorKnowledge(Arr* arr, void* key, uint32_t start)
 namespace ns_Find_DetectionListener {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_DetectionListener(Arr* arr, void* key, uint32_t start)
+int Find_DetectionListener(Arr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -772,11 +772,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_NiPointer_DetectionListener_BSTArrayHeapAllocator_DetectionListener(PointerArray* array, void* const& item)
+int32_t Find_NiPointer_DetectionListener_BSTArrayHeapAllocator_DetectionListener(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -796,7 +796,7 @@ struct PointerArray
     bool IsInArray_ActorKnowledge(void* const& value) const;
 };
 
-bool PointerArray::IsInArray_ActorKnowledge(void* const& value) const
+bool PointerArray::IsInArray_ActorKnowledge(void* const& arValue) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -808,7 +808,7 @@ bool PointerArray::IsInArray_ActorKnowledge(void* const& value) const
             if (foundIndex != -1)
                 break;
             const uint8_t* data = reinterpret_cast<const uint8_t*>(entries);
-            if (*reinterpret_cast<void* const*>(data + byteOffset) == value)
+            if (*reinterpret_cast<void* const*>(data + byteOffset) == arValue)
                 foundIndex = index;
             ++index;
             byteOffset += sizeof(void*);
@@ -829,15 +829,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ActorKnowledge(PointerArray* self, void* const* candidate)
+bool IsInArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ActorKnowledge(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -863,11 +863,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_NiPointer_DetectionListener_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_NiPointer_DetectionListener_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -892,11 +892,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_NiPointer_DetectionListener(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_NiPointer_DetectionListener(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1244,7 +1244,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -1257,7 +1257,7 @@ void ScrapArr::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear(boo
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -1285,7 +1285,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -1298,7 +1298,7 @@ void ScrapArr::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear(
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -1330,10 +1330,10 @@ struct RefArray
 };
 
 // Drops the references held by count entries starting at first.
-void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems(RefArray* array, uint32_t first, uint32_t count)
+void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems(RefArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefCounted** item = &array->items[first];
-    for (uint32_t i = 0; i < count; ++i, ++item) {
+    RefCounted** item = &array->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++item) {
         if (*item)
             (*item)->DecRef();
     }
@@ -1349,10 +1349,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -1371,9 +1371,9 @@ struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerDetectionListenerArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerDetectionListenerArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<DetectionListener>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<DetectionListener>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_MoveItems
 
@@ -1389,9 +1389,9 @@ struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x140f5f140
 // Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerDetectionListenerArray::Remove(uint32_t index, uint32_t count)
+void NiPointerDetectionListenerArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         if (data) {
             NiPointer<DetectionListener>* items = (NiPointer<DetectionListener>*)data;
             uint32_t total = size;
@@ -1401,12 +1401,12 @@ void NiPointerDetectionListenerArray::Remove(uint32_t index, uint32_t count)
             size = 0;
         }
     } else {
-        NiPointer<DetectionListener>* items = (NiPointer<DetectionListener>*)data + index;
-        for (uint32_t i = 0; i < count; i++) {
+        NiPointer<DetectionListener>* items = (NiPointer<DetectionListener>*)data + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; i++) {
             items[i].~NiPointer<DetectionListener>();
         }
-        MoveItems(data, index, index + count, size - index - count, sizeof(NiPointer<DetectionListener>));
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<DetectionListener>));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Remove
@@ -1444,9 +1444,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x140f5f220
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -1533,15 +1533,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint
 

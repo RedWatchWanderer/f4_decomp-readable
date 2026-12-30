@@ -47,19 +47,19 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysRotationModifier::CopyMembers(Arg1* apArg1)
+void NiPSysRotationModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = u30;
-	apArg1->u34 = u34;
-	apArg1->u4d = (unsigned char)u4d;
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u4c = (unsigned char)u4c;
-	apArg1->u40 = u40;
-	apArg1->u44 = u44;
+	pkDest->u30 = u30;
+	pkDest->u34 = u34;
+	pkDest->u4d = (unsigned char)u4d;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u4c = (unsigned char)u4c;
+	pkDest->u40 = u40;
+	pkDest->u44 = u44;
 	unsigned int u482 = m_kInitialAxis_z;
-	apArg1->u48 = u482;
+	pkDest->u48 = u482;
 }
 }   // namespace ns_NiPSysRotationModifier_CopyMembers
 
@@ -142,9 +142,9 @@ void NiPSysRotationModifier::LoadBinary(NiStream& stream)
         stream.ReadBytes(&initialRotSpeedVar, 4);
         stream.ReadBytes(&initialRotAngle, 4);
         stream.ReadBytes(&initialRotAngleVar, 4);
-        uint8_t flag;
-        stream.ReadBytes(&flag, 1);
-        randomInitialAxis = flag != 0;
+        uint8_t bRandomRotSpeedSign;
+        stream.ReadBytes(&bRandomRotSpeedSign, 1);
+        randomInitialAxis = bRandomRotSpeedSign != 0;
     }
     uint8_t signFlag;
     stream.ReadBytes(&signFlag, 1);
@@ -251,16 +251,16 @@ struct NiPSysRotationModifier {
 void NiPSysModifier_SaveBinary(NiPSysRotationModifier* self, NiStream* stream);
 void NiPoint3_SaveBinary(Record*,LocalStream*);
 
-void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream& stream)
+void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream& kStream)
 {
-    NiPSysModifier_SaveBinary(self, &stream);
-    WriteBytes(&stream, &self->m_fInitialRotSpeed, 4);
-    WriteBytes(&stream, &self->m_fInitialRotSpeedVar, 4);
-    WriteBytes(&stream, &self->m_fInitialRotAngle, 4);
-    WriteBytes(&stream, &self->m_fInitialRotAngleVar, 4);
-    WriteByte(&stream, self->m_bRandomRotSpeedSign);
-    WriteByte(&stream, self->m_bRandomInitialAxis);
-    NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)&stream);
+    NiPSysModifier_SaveBinary(self, &kStream);
+    WriteBytes(&kStream, &self->m_fInitialRotSpeed, 4);
+    WriteBytes(&kStream, &self->m_fInitialRotSpeedVar, 4);
+    WriteBytes(&kStream, &self->m_fInitialRotAngle, 4);
+    WriteBytes(&kStream, &self->m_fInitialRotAngleVar, 4);
+    WriteByte(&kStream, self->m_bRandomRotSpeedSign);
+    WriteByte(&kStream, self->m_bRandomInitialAxis);
+    NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)&kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_SaveBinary
 
@@ -427,10 +427,10 @@ void NiObject_PostLinkObject(NiPSysRotationModifier* modifier, NiStream& stream)
 
 // src: modding community (NiObject::PostLinkObject, slot 33, overridden by NiPSysRotationModifier) and RTTI. Files
 // older than 20.0.0.2 have no per-particle rotation speeds, so every particle gets the initial speed.
-void PostLinkObject(NiPSysRotationModifier* modifier, NiStream& stream)
+void PostLinkObject(NiPSysRotationModifier* modifier, NiStream& kStream)
 {
-    NiObject_PostLinkObject(modifier, stream);
-    if (stream.fileVersion < 0x14000002) {
+    NiObject_PostLinkObject(modifier, kStream);
+    if (kStream.fileVersion < 0x14000002) {
         float* speeds = modifier->target->data->rotationSpeeds;
         if (speeds) {
             for (uint16_t i = 0; i < modifier->target->data->activeCount; ++i) {

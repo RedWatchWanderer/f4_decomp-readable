@@ -78,12 +78,12 @@ struct Owner;
 void BSScript_ObjectBindPolicy_GetBoundInfoImpl(Owner* owner, void* key, void* filter, EntryArray* entries);
 void GameScript_ObjectBindPolicy_InitScriptsImpl(Owner* owner, void* key, EntryArray* entries, bool flag);
 
-void GameScript_ObjectBindPolicy_InitScripts(Owner* owner, void* key)
+void GameScript_ObjectBindPolicy_InitScripts(Owner* owner, void* auiCObjHandle)
 {
     ContextScope context(22);
-    EntryArray entries;
-    BSScript_ObjectBindPolicy_GetBoundInfoImpl(owner, key, 0, &entries);
-    GameScript_ObjectBindPolicy_InitScriptsImpl(owner, key, &entries, true);
+    EntryArray kboundInfo;
+    BSScript_ObjectBindPolicy_GetBoundInfoImpl(owner, auiCObjHandle, 0, &kboundInfo);
+    GameScript_ObjectBindPolicy_InitScriptsImpl(owner, auiCObjHandle, &kboundInfo, true);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_InitScripts
 
@@ -472,8 +472,8 @@ void GameScript::ObjectBindPolicy::DropAllRunningData()
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(queueLock);
-    ClearQueuedObjects clear;
-    queuedObjects.KillTable(clear, true);
+    ClearQueuedObjects kclearFunctor;
+    queuedObjects.KillTable(kclearFunctor, true);
     pending.Free();
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_DropAllRunningData
@@ -523,23 +523,23 @@ struct ObjectBindPolicy {
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 extern void BSScript_ObjectBindPolicy_ClearBoundInfo(ObjectBindPolicy* self, void* key);
 
-void ObjectBindPolicy::HandleObjectDeletion(void* key) {
+void ObjectBindPolicy::HandleObjectDeletion(void* auiCObjHandle) {
     p10->vf38();
     LockGuard guard(&lock);
     uint32_t h;
-    BSCRC32_GenerateCRC_uint64(&h, key, 0);
+    BSCRC32_GenerateCRC_uint64(&h, auiCObjHandle, 0);
     if (entries) {
         Entry* e = &entries[h & (capacity - 1)];
         if (e && e->next) {
             do {
-                if (e->key == key) {
+                if (e->key == auiCObjHandle) {
                     return;
                 }
                 e = e->next;
             } while (e && e != sentinel);
         }
     }
-    BSScript_ObjectBindPolicy_ClearBoundInfo(this, key);
+    BSScript_ObjectBindPolicy_ClearBoundInfo(this, auiCObjHandle);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_HandleObjectDeletion
 
@@ -1228,8 +1228,8 @@ void GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl()
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(queueLock);
-    ClearQueuedObjects clear;
-    queuedObjects.KillTable(clear, true);
+    ClearQueuedObjects kclearFunctor;
+    queuedObjects.KillTable(kclearFunctor, true);
     pending.Free();
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ClearAllBoundInfoImpl
@@ -3102,15 +3102,15 @@ struct StructBindError
 };
 
 // Builds the error text for a struct property that could not be bound.
-void StructBindError::BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& message) const
+void StructBindError::BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& arsError) const
 {
-    BSFixedString attachedTo;
-    target->provider->GetTypeNameSource()->GetTypeName(target->type, attachedTo);
-    char text[512];
-    FormatTextBuffer(text, sizeof(text), "%s %s on script %s attached to %s cannot be bound because a struct of type %s could not be created",
-        *kind, propertyName->QString(), target->script->name.QString(), attachedTo.QString(),
+    BSFixedString sobjAttachedToString;
+    target->provider->GetTypeNameSource()->GetTypeName(target->type, sobjAttachedToString);
+    char smsg[512];
+    FormatTextBuffer(smsg, sizeof(smsg), "%s %s on script %s attached to %s cannot be bound because a struct of type %s could not be created",
+        *kind, propertyName->QString(), target->script->name.QString(), sobjAttachedToString.QString(),
         (*structType)->name.QString());
-    message = text;
+    arsError = smsg;
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call
 
@@ -3240,7 +3240,7 @@ struct BindState {
     NamedObject** objectName;      // +0x20
 };
 
-void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* result)
+void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* arsError)
 {
     BSFixedString sobjAttachedToString;
     char smsg[0x200];
@@ -3256,7 +3256,7 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
                      state->targetName->QString(),
                      (*state->objectName)->name.QString());
 
-    *result = smsg;
+    *arsError = smsg;
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call
 
@@ -3534,13 +3534,13 @@ struct TypeTraits<BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> >
 // src: PC_PDB_2019 0x141324f70
 Variable TypeTraits<BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> >::CreateVarFromValue(const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount>& aValue, IVirtualMachine& arVM)
 {
-	TypeInfo ptype(TypeInfo::kStruct);
+	TypeInfo structType(TypeInfo::kStruct);
 	if (aValue)
 	{
-		BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> structType(aValue->GetType());
-		ptype = TypeInfo(structType, false);
+		BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> ptype(aValue->GetType());
+		structType = TypeInfo(ptype, false);
 	}
-	Variable kResult(ptype);
+	Variable kResult(structType);
 	kResult.FromStruct(aValue);
 	return kResult;
 }
@@ -3737,8 +3737,8 @@ namespace GameScript
             }
             if (bHasOriginal)
             {
-                NiPointer<TESObjectREFR> spOriginal = GetSmartPointer(pExtra->GetOriginalReferenceHandle());
-                if (ShouldRemoveOriginal(spOriginal))
+                NiPointer<TESObjectREFR> sprefr = GetSmartPointer(pExtra->GetOriginalReferenceHandle());
+                if (ShouldRemoveOriginal(sprefr))
                 {
                     BSAutoWriteLock kLock(&pExtra->kExtraRWLock);
                     pExtra->kExtraData.RemoveExtra(0x1c);

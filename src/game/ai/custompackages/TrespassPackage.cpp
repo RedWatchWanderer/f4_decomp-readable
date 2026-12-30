@@ -22,10 +22,10 @@ namespace ns_TrespassPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TrespassPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool TrespassPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TrespassPackage_lambda_3917b636_operator_call
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TrespassPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TrespassPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -58,9 +58,9 @@ Owner* Trespass_QEventSource(Object* object);
 void BSTEventSource_Trespass_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Trespass_RegisterSink(Object* object)
+void Trespass_RegisterSink(Object* apSink)
 {
-    BSTEventSource_Trespass_Event_RegisterSink(Trespass_QEventSource(object), object);
+    BSTEventSource_Trespass_Event_RegisterSink(Trespass_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Trespass_RegisterSink
 
@@ -72,9 +72,9 @@ Owner* Trespass_QEventSource(Object* object);
 void BSTEventSource_Trespass_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Trespass_UnregisterSink(Object* object)
+void Trespass_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_Trespass_Event_UnregisterSink(Trespass_QEventSource(object), object);
+    BSTEventSource_Trespass_Event_UnregisterSink(Trespass_QEventSource(apSink), apSink);
 }
 }   // namespace ns_Trespass_UnregisterSink
 
@@ -137,8 +137,8 @@ uint64_t *
 TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,uint32_t aiwarninglevel)
 
 {
-  uint8_t value1 [24];
-  uint8_t value2 [40];
+  uint8_t newtarget [24];
+  uint8_t loc [40];
 
   TESPackage_ctor();
   self[0x19] = 0;
@@ -146,11 +146,11 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
   self[0x1a] = apOwner;
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
   *(uint32_t *)(self + 4) = *(uint32_t *)(self + 4) | 6;
-  PackageLocation_ctor((uint64_t)(value2));
-  PackageLocation_SetLocReference((uint64_t)(value2),(uint64_t)(apCriminal));
-  TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(value2));
-  PackageTarget_ctor((uint64_t)(value1));
-  TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(value1));
+  PackageLocation_ctor((uint64_t)(loc));
+  PackageLocation_SetLocReference((uint64_t)(loc),(uint64_t)(apCriminal));
+  TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));
+  PackageTarget_ctor((uint64_t)(newtarget));
+  TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(newtarget));
   *(uint32_t *)(self + 0x18) = 0x12;
   PackageTarget_SetTargType((uint64_t)(self[8]),(uint64_t)(0));
   PackageTarget_SetTargReference((uint64_t)(self[8]),(uint64_t)(apCriminal));
@@ -158,8 +158,8 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
   *(uint32_t *)(self + 0x1b) = 0xffffffff;
   *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
   *(uint32_t *)(self + 0x1c) = 0;
-  PackageTarget_dtor((uint64_t)(value1));
-  PackageLocation_dtor((uint64_t)(value2));
+  PackageTarget_dtor((uint64_t)(newtarget));
+  PackageLocation_dtor((uint64_t)(loc));
   return self;
 }
 }   // namespace ns_TrespassPackage_ctor_Actor
@@ -418,10 +418,10 @@ namespace ns_TrespassPackage_lambda_e82d032a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TrespassPackage_lambda_e82d032a_operator_call(unsigned int* apValue, void** appObject)
+bool TrespassPackage_lambda_e82d032a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TrespassPackage_lambda_e82d032a_operator_call
@@ -431,10 +431,10 @@ namespace ns_TrespassPackage_lambda_dce50053_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TrespassPackage_lambda_dce50053_operator_call(unsigned int* apValue, void** appObject)
+bool TrespassPackage_lambda_dce50053_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TrespassPackage_lambda_dce50053_operator_call
@@ -445,9 +445,9 @@ namespace ns_TrespassPackage_lambda_bb4fedf1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TrespassPackage_lambda_bb4fedf1_operator_call(void*, void** handle)
+bool TrespassPackage_lambda_bb4fedf1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TrespassPackage_lambda_bb4fedf1_operator_call
@@ -457,9 +457,9 @@ namespace ns_TrespassPackage_lambda_bb4fedf1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool TrespassPackage_lambda_bb4fedf1_helper_func_cdecl(void* entry)
+bool TrespassPackage_lambda_bb4fedf1_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TrespassPackage_lambda_bb4fedf1_helper_func_cdecl
@@ -471,10 +471,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TrespassPackage_lambda_7e657b3c_operator_call(void* context, ManagedObject* const& object)
+bool TrespassPackage_lambda_7e657b3c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -491,10 +491,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TrespassPackage_lambda_7e657b3c_helper_func_cdecl(ManagedObject* const& object)
+bool TrespassPackage_lambda_7e657b3c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -517,10 +517,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TrespassPackage_lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** slot)
+int TrespassPackage_lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call
@@ -553,9 +553,9 @@ struct Functor
     }
 };
 
-uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** form)
+uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call
 
@@ -606,11 +606,11 @@ struct BSTEventSinkTrespass_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkTrespass_EventPtrArray& array, BSTEventSinkTrespass_Event*& key, BSTEventSinkTrespass_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkTrespass_EventPtrArray& arArray, BSTEventSinkTrespass_Event*& arValue, BSTEventSinkTrespass_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTrespass_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTrespass_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -628,11 +628,11 @@ struct BSTEventSinkTrespass_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkTrespass_EventPtrArray& array, BSTEventSinkTrespass_Event*& key)
+bool IsInArray(BSTEventSinkTrespass_EventPtrArray& arArray, BSTEventSinkTrespass_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTrespass_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTrespass_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -830,12 +830,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -869,10 +869,10 @@ struct BSTEventSinkTrespass_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTrespass_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTrespass_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -908,9 +908,9 @@ struct BSTEventSinkTrespass_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTrespass_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTrespass_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTrespass_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTrespass_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -1024,7 +1024,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1038,7 +1038,7 @@ void Unknown::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1132,24 +1132,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -1160,18 +1160,18 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 
 // @f4 0x140f5ce60
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast
 
@@ -1197,9 +1197,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -1208,7 +1208,7 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1218,14 +1218,14 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1237,7 +1237,7 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

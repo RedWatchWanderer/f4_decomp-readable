@@ -24,9 +24,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatDebugManager_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool CombatDebugManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -42,10 +42,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDebugManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatDebugManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -72,13 +72,13 @@ struct ConditionContext
 typedef bool (*ConditionTest)(const ConditionOperand* condition, const ConditionOperand* operand);
 extern const ConditionTest* const* CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int32_t CombatDebugManager_lambda_312c6c38_operator_call(const ConditionContext* context, const ConditionOperand* condition)
+int32_t CombatDebugManager_lambda_312c6c38_operator_call(const ConditionContext* context, const ConditionOperand* arShape)
 {
-    if (!(condition->flags & 0x80))
+    if (!(arShape->flags & 0x80))
     {
         const ConditionOperand* operand = context->operand;
-        const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[condition->type][operand->type](condition, operand);
-        const bool expected = (condition->flags & 1) != 0;
+        const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][operand->type](arShape, operand);
+        const bool expected = (arShape->flags & 1) != 0;
         if (result == expected)
         {
             return 0;
@@ -107,10 +107,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatDebugManager_lambda_7c2605e3_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatDebugManager_lambda_7c2605e3_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -131,10 +131,10 @@ typedef bool (*PredFn)(Node*, Node*);
 extern PredFn** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
 // src: reasoned name (evaluate node predicate via 2D dispatch table)
-int CombatDebugManager_lambda_28df5d8c_operator_call(Node** a, Node* b) {
-    if ((b->flags & 0x80) != 0) {
+int CombatDebugManager_lambda_28df5d8c_operator_call(Node** a, Node* arShape) {
+    if ((arShape->flags & 0x80) != 0) {
         Node* n = *a;
-        if (CombatMathUtilities_pCheckIntersectionFunctionArray[b->type][n->type](b, n) != ((b->flags & 1) != 0)) {
+        if (CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][n->type](arShape, n) != ((arShape->flags & 1) != 0)) {
             return false;
         }
     }
@@ -171,10 +171,10 @@ namespace ns_CombatDebugManager_lambda_9dbcc149_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatDebugManager_lambda_9dbcc149_operator_call(unsigned int* apValue, void** appObject)
+bool CombatDebugManager_lambda_9dbcc149_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatDebugManager_lambda_9dbcc149_operator_call
@@ -184,10 +184,10 @@ namespace ns_CombatDebugManager_lambda_35b237c6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatDebugManager_lambda_35b237c6_operator_call(unsigned int* apValue, void** appObject)
+bool CombatDebugManager_lambda_35b237c6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatDebugManager_lambda_35b237c6_operator_call
@@ -198,9 +198,9 @@ namespace ns_CombatDebugManager_lambda_43f0f261_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatDebugManager_lambda_43f0f261_operator_call(void*, void** handle)
+bool CombatDebugManager_lambda_43f0f261_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatDebugManager_lambda_43f0f261_operator_call
@@ -222,10 +222,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDebugManager_lambda_94641e86_operator_call(void* context, ManagedObject* const& object)
+bool CombatDebugManager_lambda_94641e86_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -242,10 +242,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDebugManager_lambda_94641e86_helper_func_cdecl(ManagedObject* const& object)
+bool CombatDebugManager_lambda_94641e86_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -259,13 +259,13 @@ bool CombatDebugManager_lambda_94641e86_helper_func_cdecl(ManagedObject* const& 
 namespace ns_CombatDebugManager_lambda_c3e357c4_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int CombatDebugManager_lambda_c3e357c4_operator_call(const EntryFilter* self, const void* const* entry)
+int CombatDebugManager_lambda_c3e357c4_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -299,9 +299,9 @@ struct Functor
     }
 };
 
-uint32_t CombatDebugManager_lambda_6450b3a1_operator_call(Functor* self, Form** form)
+uint32_t CombatDebugManager_lambda_6450b3a1_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_CombatDebugManager_lambda_6450b3a1_operator_call
 

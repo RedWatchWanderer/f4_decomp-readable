@@ -66,7 +66,7 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141bf45c0
-bool NiTriIntersect::Find(float fTime, float& rfTime, NiPoint3& kIntersect, bool bComputeNormals,
+bool NiTriIntersect::Find(float fTime, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
     NiPoint3* pkNormal0, NiPoint3* pkNormal1)
 {
     m_fTime = fTime;
@@ -128,9 +128,9 @@ bool NiTriIntersect::Find(float fTime, float& rfTime, NiPoint3& kIntersect, bool
     }
 
     LocateIntersection();
-    rfTime = m_fContactTime;
-    kIntersect = m_kContactPoint;
-    if (bComputeNormals) {
+    fIntrTime = m_fContactTime;
+    kIntrPt = m_kContactPoint;
+    if (bCalcNormals) {
         *pkNormal0 = m_kNormal;
         pkNormal0->Unitize();
         *pkNormal1 = m_kAxis;

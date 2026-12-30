@@ -357,15 +357,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep(FormReference<BGSFootstep>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep(FormReference<BGSFootstep>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSFootstep*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSFootstep*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -387,12 +387,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint
@@ -537,9 +537,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSFootstep.
-BGSFootstep* TESForm_DefaultFormIDResolver_BGSFootstep_operator_call(Context* context, const uint32_t* formID)
+BGSFootstep* TESForm_DefaultFormIDResolver_BGSFootstep_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSFootstep*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSFootstep*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSFootstep_operator_call
 
@@ -653,12 +653,12 @@ struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add(BGSFootstep* const& item)
+uint32_t BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add(BGSFootstep* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSFootstep*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSFootstep**>(data)[index]) BGSFootstep*(item);
+        new (&static_cast<BGSFootstep**>(data)[index]) BGSFootstep*(aValue);
     }
     return index;
 }
@@ -692,10 +692,10 @@ struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSFootstepPtrArray::Clear(bool freeMemory)
+void BGSFootstepPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -823,11 +823,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize
 

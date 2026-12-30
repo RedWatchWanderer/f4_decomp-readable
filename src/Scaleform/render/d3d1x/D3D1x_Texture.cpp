@@ -202,11 +202,11 @@ struct ID3D11Device
 };
 
 
-ObjectSlot* Scaleform_Ptr_ID3D11Device_ctor(ObjectSlot* slot, ID3D11Device* object)
+ObjectSlot* Scaleform_Ptr_ID3D11Device_ctor(ObjectSlot* slot, ID3D11Device* pobj)
 {
-    if (object)
-        object->AddRef();
-    slot->object = object;
+    if (pobj)
+        pobj->AddRef();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Device_ctor
@@ -268,19 +268,19 @@ extern "C" unsigned char Scaleform_Render_DepthStencilSurface_vftable[];
 extern "C" unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 extern "C" void Scaleform_RefCountImpl_AddRef(void*, void*);
 
-DepthStencilSurface* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(DepthStencilSurface* apArg1, void* apArg2, Object2* apArg3)
+DepthStencilSurface* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(DepthStencilSurface* apArg1, void* pmanagerLocks, Object2* size)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m0 = Scaleform_Render_DepthStencilSurface_vftable;
     apArg1->m8 = 1;
-    if (apArg2 != 0)
+    if (pmanagerLocks != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(pmanagerLocks, pmanagerLocks);
     }
-    apArg1->pManagerLocks = apArg2;
+    apArg1->pManagerLocks = pmanagerLocks;
     apArg1->m28 = 0;
-    int value = apArg3->m4;
-    apArg1->m2c = apArg3->m0;
+    int value = size->m4;
+    apArg1->m2c = size->m0;
     (&apArg1->m30)[0] = value;
     apArg1->pDepthStencilSurface = 0;
     apArg1->pDepthStencilSurfaceView = 0;
@@ -339,23 +339,23 @@ extern "C" char str_Texture_CTOR_user_alloc[];
 extern "C" void Scaleform_Render_Texture_BGS_OnTextureConstructed(void*, const char*);
 extern "C" void Scaleform_Render_Texture_ctor(void*, void*, void*, uint32_t, unsigned short, void*, __int64);
 
-void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict apArg2, ID3D11Texture2D* apArg3, Object5* apArg4, void* apArg5)
+void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pmanagerLocks, ID3D11Texture2D* ptexture, Object5* size, void* image)
 {
-    Scaleform_Render_Texture_ctor(apArg1, apArg2, apArg4, 0, 0, apArg5, 0);
+    Scaleform_Render_Texture_ctor(apArg1, pmanagerLocks, size, 0, 0, image, 0);
     apArg1->m0 = Scaleform_Render_D3D1x_Texture_vftable;
     Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, str_Texture_CTOR_user_alloc);
     apArg1->m40 |= 4;
-    apArg3->AddRef();
+    ptexture->AddRef();
     unsigned char* hoist0;
     hoist0 = &apArg1->m60;
     apArg1->m58 = (HWTextureDesc*)hoist0;
     Object3* sub;
     sub = (Object3*)hoist0;
-    (&sub->m8)[0] = apArg3;
+    (&sub->m8)[0] = ptexture;
     apArg1->m58->m10 = 0;
     auto t1 = apArg1->m58;
-    int value3 = apArg4->m4;
-    apArg1->m58->m0 = apArg4->m0;
+    int value3 = size->m4;
+    apArg1->m58->m0 = size->m0;
     (t1)->m4 = value3;
     (&apArg1->m58->m18)[0] = 0;
     return apArg1;
@@ -1259,7 +1259,7 @@ typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
 {
-  uint64_t frame48[8];
+  uint64_t states[8];
 
   *(uint64_t *)(self + 0x1e8) = 0;
   *(uint64_t *)(self + 0x1f0) = 0;
@@ -1269,16 +1269,16 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
   *(uint64_t *)(self + 0x210) = 0;
   *(uint64_t *)(self + 0x218) = 0;
   *(uint64_t *)(self + 0x220) = 0;
-  frame48[4] = 0;
-  frame48[5] = 0;
-  frame48[6] = 0;
-  frame48[7] = 0;
-  frame48[0] = 0;
-  frame48[1] = 0;
-  frame48[2] = 0;
-  frame48[3] = 0;
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x50)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(frame48));
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x40)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(&frame48[4]));
+  states[4] = 0;
+  states[5] = 0;
+  states[6] = 0;
+  states[7] = 0;
+  states[0] = 0;
+  states[1] = 0;
+  states[2] = 0;
+  states[3] = 0;
+  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x50)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(states));
+  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x40)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(&states[4]));
   return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
@@ -1752,7 +1752,7 @@ extern Object2* Scaleform_Memory_pGlobalHeap;
 int Scaleform_Render_TextureManager_postCreateDepthStencilSurface(TextureManager*, void*);
 void* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(void*, void*, void*);
 
-int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureManager* apArg1, void* apArg2)
+int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureManager* apArg1, void* size)
 {
     if (apArg1->mb0 == 0)
     {
@@ -1768,7 +1768,7 @@ int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureM
     value3 = result;
     if (result)
     {
-        value3 = (Scaleform_Render_D3D1x_DepthStencilSurface_ctor(result, apArg1->m48, apArg2));
+        value3 = (Scaleform_Render_D3D1x_DepthStencilSurface_ctor(result, apArg1->m48, size));
     }
     return Scaleform_Render_TextureManager_postCreateDepthStencilSurface(apArg1, value3);
 }
@@ -2442,9 +2442,9 @@ void Scaleform_Render_Texture_ImageLost(int64_t self)
 
 // @f4 0x1421442b0
 namespace ns_Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible {
-bool Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible(int a_code)
+bool Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible(int format)
 {
-    switch (a_code)
+    switch (format)
     {
     case 2: case 10: case 11: case 13: case 16: case 24: case 26: case 28:
     case 29: case 31: case 34: case 35: case 37: case 41: case 49: case 51:
@@ -2467,18 +2467,18 @@ namespace ns_Scaleform_Render_D3D1x_IsD3DFormatRescaleCompatible {
 // addr: 0x142144330
 // src: reasoned from disassembly
 
-bool Scaleform_Render_D3D1x_IsD3DFormatRescaleCompatible(int key, int* first, int* second)
+bool Scaleform_Render_D3D1x_IsD3DFormatRescaleCompatible(int format, int* ptargetImageFormat, int* presizeType)
 {
-    switch (key)
+    switch (format)
     {
     case 0x1c:
     case 0x57:
-        *first = 1;
-        *second = 2;
+        *ptargetImageFormat = 1;
+        *presizeType = 2;
         return true;
     case 0x41:
-        *first = 9;
-        *second = 4;
+        *ptargetImageFormat = 9;
+        *presizeType = 4;
         return true;
     default:
         return false;
@@ -3374,13 +3374,13 @@ void ViewData::Resize(size_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11Resource {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ID3D11Resource(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ID3D11Resource(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ID3D11Resource(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ID3D11Resource(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ID3D11Resource(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3390,13 +3390,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11View {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ID3D11View(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ID3D11View(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ID3D11View(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ID3D11View(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ID3D11View(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3879,9 +3879,9 @@ void Scaleform::Render::D3D1x::TextureManager::initTextureFormats()
     D3D_FEATURE_LEVEL level = Device()->GetFeatureLevel();
     for (FormatMapping* mapping = Scaleform_Render_D3D1x_TextureFormatMapping; mapping->Format; ++mapping) {
         if (level < mapping->FeatureLevel) continue;
-        unsigned int support;
-        if (FAILED(Device()->CheckFormatSupport(mapping->D3DFormat, &support))) continue;
-        if (!(support & D3D11_FORMAT_SUPPORT_TEXTURE2D)) continue;
+        unsigned int formatSupport;
+        if (FAILED(Device()->CheckFormatSupport(mapping->D3DFormat, &formatSupport))) continue;
+        if (!(formatSupport & D3D11_FORMAT_SUPPORT_TEXTURE2D)) continue;
         unsigned int stat = 72;
         void* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, sizeof(NativeTextureFormat), &stat);
         NativeTextureFormat* format = new (memory) NativeTextureFormat(mapping);

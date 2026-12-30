@@ -72,10 +72,10 @@ public:
     ValueData data;
 };
 
-BSValueNode* BSValueNode::CreateClone(NiCloningProcess& process)
+BSValueNode* BSValueNode::CreateClone(NiCloningProcess& arCloneData)
 {
     BSValueNode* clone = new BSValueNode();
-    CopyMembers(clone, &process);
+    CopyMembers(clone, &arCloneData);
     return clone;
 }
 }   // namespace ns_BSValueNode_CreateClone
@@ -111,12 +111,12 @@ public:
 
 // src: PC_PDB_2019 0x141cae0b0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void BSValueNode::CopyMembers(BSValueNode* dest, NiCloningProcess& cloneData)
+void BSValueNode::CopyMembers(BSValueNode* pDest, NiCloningProcess& arCloneData)
 {
-    BSNiNode::CopyMembers(dest, cloneData);
-    dest->iValue = this->iValue;
-    dest->m_uFlags_Flags = this->m_uFlags_Flags;
-    dest->spReservedObject = this->spReservedObject;
+    BSNiNode::CopyMembers(pDest, arCloneData);
+    pDest->iValue = this->iValue;
+    pDest->m_uFlags_Flags = this->m_uFlags_Flags;
+    pDest->spReservedObject = this->spReservedObject;
 }
 }   // namespace ns_BSValueNode_CopyMembers
 
@@ -300,13 +300,13 @@ public:
     uint32_t value;                 // 0x144
 };
 
-void BSValueNode::BSValueNode_SaveBinary(NiStream& stream)
+void BSValueNode::BSValueNode_SaveBinary(NiStream& arStream)
 {
-    NiNode_SaveBinary(&stream);
-    uint32_t local = value;
-    NiBinaryStream* out = stream.m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&local, 4);
-    out = stream.m_pkOstr;
+    NiNode_SaveBinary(&arStream);
+    uint32_t ival = value;
+    NiBinaryStream* out = arStream.m_pkOstr;
+    out->m_uiAbsoluteCurrentPos += out->Write(&ival, 4);
+    out = arStream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&flag, 1);
 }
 }   // namespace ns_BSValueNode_SaveBinary
@@ -462,9 +462,9 @@ extern "C" void BSNiNode_ctor_NiNode(void* pNode, ValueObject* pValue, uint32_t 
 
 // Builds a value node and copies the "is special" flag from the source value.
 // src: reasoned name
-BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* pValue)
+BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 {
-    BSNiNode_ctor_NiNode(pNode, pValue, 0);
+    BSNiNode_ctor_NiNode(pNode, apNode, 0);
     pNode->m_pVtable = BSValueNode_vftable;
 
     pNode->m_ucVolatile = 0;
@@ -472,16 +472,16 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* pValue)
     pNode->m_uFlags = 0;
     pNode->iValue = 0;
 
-    if (pValue != NULL)
+    if (apNode != NULL)
     {
-        ValueObject* pInfo = pValue->GetBase();
+        ValueObject* pInfo = apNode->GetBase();
         if (pInfo != NULL)
         {
             while (pInfo != NULL)
             {
                 if (pInfo == (ValueObject*)NiBillboardNode_ms_RTTI)
                 {
-                    if ((pValue->m_ucFlags140 & 7) == 5)
+                    if ((apNode->m_ucFlags140 & 7) == 5)
                         pNode->m_uFlags |= 1;
                     break;
                 }
@@ -656,10 +656,10 @@ struct BSValueNode {
 void NiAVObject_SetAppCulled(BSValueNode* node);
 void BSParticleSystemManager_AddEmitter(Manager* mgr, uint32_t id, BSValueNode* node);
 
-void BSValueNode::BSValueNode_SetAppCulled(bool flag)
+void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 {
     NiAVObject_SetAppCulled(this);
-    if (!flag)
+    if (!bAppCulled)
         BSParticleSystemManager_AddEmitter(BSParticleSystemManager_spInstance, iValue, this);
     uint32_t i = 0;
     bool done = false;
@@ -669,7 +669,7 @@ void BSValueNode::BSValueNode_SetAppCulled(bool flag)
         } else {
             Child* child = m_kChildren_m_pBase[i];
             if (child && child->GetObject())
-                child->SetFlag(flag);
+                child->SetFlag(bAppCulled);
             i++;
         }
     }
@@ -694,13 +694,13 @@ struct BSValueNode {
 };
 
 // Takes a reference to the new object and releases the old one.
-void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* other)
+void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* apObject)
 {
     NiObject* old = spReservedObject;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        spReservedObject = other;
+    if (old != apObject) {
+        if (apObject)
+            _InterlockedIncrement(&apObject->refCount);
+        spReservedObject = apObject;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -797,10 +797,10 @@ namespace ns_BSValueNode_lambda_b90ae9b8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, void** appObject)
+bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSValueNode_lambda_b90ae9b8_operator_call
@@ -812,10 +812,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSValueNode_lambda_bdb518c9_operator_call(void* context, ManagedObject* const& object)
+bool BSValueNode_lambda_bdb518c9_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -832,10 +832,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSValueNode_lambda_bdb518c9_helper_func_cdecl(ManagedObject* const& object)
+bool BSValueNode_lambda_bdb518c9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -925,9 +925,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode
 
@@ -945,9 +945,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
+	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode
 
@@ -973,10 +973,10 @@ struct Reader {
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode
 
@@ -1003,10 +1003,10 @@ struct Reader {
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode
 

@@ -70,10 +70,10 @@ inline void* AllocateProperty(uint32_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* context) const
+NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* kCloning) const
 {
     NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
-    NiProperty_CopyMembers(this, copy, context);
+    NiProperty_CopyMembers(this, copy, kCloning);
     copy->blendFlags.bits = blendFlags.bits;
     copy->alphaThreshold = alphaThreshold;
     return copy;
@@ -102,12 +102,12 @@ struct Arg1
 
 void NiProperty_CopyMembers();
 
-void NiAlphaProperty::CopyMembers(Arg1* apArg1)
+void NiAlphaProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	apArg1->u28 = (unsigned short)u28;
+	pkDest->u28 = (unsigned short)u28;
 	unsigned char u2a2 = m_ucAlphaTestRef;
-	apArg1->u2a = (unsigned char)u2a2;
+	pkDest->u2a = (unsigned char)u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
 
@@ -164,11 +164,11 @@ void NiProperty_LoadBinary(NiAlphaProperty* property, NiStream& stream);  // NiP
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiAlphaProperty) and RTTI. Loads the base
 // property, then the flags and the alpha test reference.
-void LoadBinary(NiAlphaProperty* property, NiStream& stream)
+void LoadBinary(NiAlphaProperty* property, NiStream& kStream)
 {
-    NiProperty_LoadBinary(property, stream);
-    LoadBinaryValue(stream, property->flags);
-    LoadBinaryValue(stream, property->testRef);
+    NiProperty_LoadBinary(property, kStream);
+    LoadBinaryValue(kStream, property->flags);
+    LoadBinaryValue(kStream, property->testRef);
 }
 }   // namespace ns_NiAlphaProperty_LoadBinary
 
@@ -260,18 +260,18 @@ bool NiProperty_IsEqual(NiAlphaProperty* property, NiAlphaProperty* other);  // 
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiAlphaProperty) and RTTI. Equal when the property
 // base is equal and every alpha setting matches.
-bool IsEqual(NiAlphaProperty* property, NiAlphaProperty* other)
+bool IsEqual(NiAlphaProperty* property, NiAlphaProperty* pkObject)
 {
-    if (!NiProperty_IsEqual(property, other)) {
+    if (!NiProperty_IsEqual(property, pkObject)) {
         return false;
     }
-    if (property->GetAlphaBlending() != other->GetAlphaBlending() ||
-        property->GetSrcBlendMode() != other->GetSrcBlendMode() ||
-        property->GetDestBlendMode() != other->GetDestBlendMode() ||
-        property->GetAlphaTesting() != other->GetAlphaTesting() ||
-        property->GetTestMode() != other->GetTestMode() ||
-        property->testRef != other->testRef ||
-        property->GetNoSorter() != other->GetNoSorter()) {
+    if (property->GetAlphaBlending() != pkObject->GetAlphaBlending() ||
+        property->GetSrcBlendMode() != pkObject->GetSrcBlendMode() ||
+        property->GetDestBlendMode() != pkObject->GetDestBlendMode() ||
+        property->GetAlphaTesting() != pkObject->GetAlphaTesting() ||
+        property->GetTestMode() != pkObject->GetTestMode() ||
+        property->testRef != pkObject->testRef ||
+        property->GetNoSorter() != pkObject->GetNoSorter()) {
         return false;
     }
     return true;
@@ -442,9 +442,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty
 
@@ -521,10 +521,10 @@ struct Reader {
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_unsigned_char_NiStream(void* buffer)
+void Reader::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream
 
@@ -550,10 +550,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty
 
@@ -580,10 +580,10 @@ struct Reader {
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_unsigned_char_NiStream(void* buffer)
+void Reader::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream
 
@@ -610,10 +610,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty
 

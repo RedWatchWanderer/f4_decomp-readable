@@ -103,10 +103,10 @@ void HolotapeDataManager::SetHolotapeData(const BSFixedString& astrKey, BSFixedS
         }
     }
     if (!found) {
-        HolotapeSaveData saveData;
-        saveData.key = astrKey;
-        saveData.value = val;
-        HolotapesDataA.Add(saveData);
+        HolotapeSaveData tobeAdded;
+        tobeAdded.key = astrKey;
+        tobeAdded.value = val;
+        HolotapesDataA.Add(tobeAdded);
     }
 }
 }   // namespace ns_HolotapeDataManager_SetHolotapeData
@@ -1070,11 +1070,11 @@ public:
 extern float appTimer_fRealTimeDelta;
 
 // src: PC_PDB_2019 0x140b832b0
-void HolotapeMenu::HandleEvent(const ThumbstickEvent* event) {
-    Scaleform::GFx::Value args[] = {event->x, -event->y, appTimer_fRealTimeDelta};
-    menuObj.Invoke(event->thumbstick == ThumbstickEvent::kLeft ? "OnLeftStickInput" : "OnRightStickInput", nullptr,
-                   args, 3);
-    event->SetHandled();
+void HolotapeMenu::HandleEvent(const ThumbstickEvent* apEvent) {
+    Scaleform::GFx::Value params[] = {apEvent->x, -apEvent->y, appTimer_fRealTimeDelta};
+    menuObj.Invoke(apEvent->thumbstick == ThumbstickEvent::kLeft ? "OnLeftStickInput" : "OnRightStickInput", nullptr,
+                   params, 3);
+    apEvent->SetHandled();
 }
 }   // namespace ns_HolotapeMenu_HandleEvent
 
@@ -1239,8 +1239,8 @@ static_assert(sizeof(HolotapeMenu) == 264, "HolotapeMenu");
 BSEventNotifyControl HolotapeMenu::ProcessEvent(const MenuOpenCloseEvent& arEvent, BSTEventSource<MenuOpenCloseEvent>*)
 {
     if (bIsMinigame && arEvent.MenuName == InterfaceStrings::QPauseMenu()) {
-        Scaleform::GFx::Value pauseArg(arEvent.bOpening);
-        MenuObj.Invoke("Pause", nullptr, &pauseArg, 1);
+        Scaleform::GFx::Value bPauseVal(arEvent.bOpening);
+        MenuObj.Invoke("Pause", nullptr, &bPauseVal, 1);
     }
     return BSEventNotify_Continue;
 }
@@ -1499,11 +1499,11 @@ struct StringPairArray
     HolotapeSaveData* entries;
 };
 
-void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, uint32_t count, const HolotapeSaveData& value)
+void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t aiStartIndex, uint32_t aiCount, const HolotapeSaveData& aP0)
 {
-    HolotapeSaveData* slot = entries + start;
-    for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) HolotapeSaveData(value);
+    HolotapeSaveData* slot = entries + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
+        new (&slot[i]) HolotapeSaveData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_HolotapeSaveData
 
@@ -1637,7 +1637,7 @@ namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair { BSFixedString key; BSFixedString value; };
 struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray::DestroyRange(uint32_t index, uint32_t count) { StringPair* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair(); }
+void StringPairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140b84b20

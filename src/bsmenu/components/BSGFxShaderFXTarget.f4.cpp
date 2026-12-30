@@ -294,8 +294,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x1420f1890
-BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& parent, const char* name)
-    : BSGFxDisplayObject(parent, name), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObject, const char* pMemberName)
+    : BSGFxDisplayObject(arFlashObject, pMemberName), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(kShadedBackground, 1.0f);
@@ -444,8 +444,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x1420f19b0
-BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Movie& movie, const char* name)
-    : BSGFxDisplayObject(movie, name), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Movie& arParentMovie, const char* apPathToObject)
+    : BSGFxDisplayObject(arParentMovie, apPathToObject), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(kShadedBackground, 1.0f);
@@ -594,8 +594,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x1420f1ad0
-BSGFxShaderFXTarget::BSGFxShaderFXTarget(BSGFxDisplayObject& parent, const DisplayObjectInit& init)
-    : BSGFxDisplayObject(parent, init), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+BSGFxShaderFXTarget::BSGFxShaderFXTarget(BSGFxDisplayObject& arParentObject, const DisplayObjectInit& arObjectInit)
+    : BSGFxDisplayObject(arParentObject, arObjectInit), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(kShadedBackground, 1.0f);

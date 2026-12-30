@@ -77,10 +77,10 @@ public:
     float value;
 };
 
-void NiBlendFloatInterpolator::LoadBinary(NiStream& stream)
+void NiBlendFloatInterpolator::LoadBinary(NiStream& kStream)
 {
-    NiBlendInterpolator::LoadBinary(stream);
-    stream.istr->Read(&value, sizeof(value));
+    NiBlendInterpolator::LoadBinary(kStream);
+    kStream.istr->Read(&value, sizeof(value));
 }
 }   // namespace ns_NiBlendFloatInterpolator_LoadBinary
 
@@ -152,10 +152,10 @@ public:
     float value;
 };
 
-void NiBlendFloatInterpolator::SaveBinary(NiStream& stream)
+void NiBlendFloatInterpolator::SaveBinary(NiStream& kStream)
 {
-    NiBlendInterpolator::SaveBinary(stream);
-    stream.ostr->Write(&value, sizeof(value));
+    NiBlendInterpolator::SaveBinary(kStream);
+    kStream.ostr->Write(&value, sizeof(value));
 }
 }   // namespace ns_NiBlendFloatInterpolator_SaveBinary
 

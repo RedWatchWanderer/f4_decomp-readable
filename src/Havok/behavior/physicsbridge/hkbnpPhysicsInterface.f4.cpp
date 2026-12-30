@@ -1322,13 +1322,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x1418d61e0
-void hkbnpPhysicsInterface::getRigidBodyTransformImpl(hkReferencedObject* rigidBody, hkQsTransformf& transform) const
+void hkbnpPhysicsInterface::getRigidBodyTransformImpl(hkReferencedObject* handle, hkQsTransformf& transformOut) const
 {
-    transform.setIdentity();
+    transformOut.setIdentity();
     if (m_world) {
-        const hknpBodyId bodyId = static_cast<hkbnpRefCountedId<hknpBodyId>*>(rigidBody)->m_id;
+        const hknpBodyId bodyId = static_cast<hkbnpRefCountedId<hknpBodyId>*>(handle)->m_id;
         if (bodyId.isValid() && m_world->isBodyValid(bodyId))
-            transform.setFromTransformNoScale(m_world->getBodyTransform(bodyId));
+            transformOut.setFromTransformNoScale(m_world->getBodyTransform(bodyId));
     }
 }
 }   // namespace ns_hkbnpPhysicsInterface_getRigidBodyTransformImpl

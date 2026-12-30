@@ -29,69 +29,69 @@ struct ShaderMacro {
     const char* Name;
     const char* Definition;
 };
-ShaderMacro* BSGrassShaderMacros_Get(unsigned technique, ShaderMacro* defines)
+ShaderMacro* BSGrassShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMacros)
 {
     unsigned count = 0;
-    switch (technique) {
+    switch (auiTechniqueID) {
     case 0:
-        defines[count].Name = "VERTLIT";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "VERTLIT";
+        apMacros[count++].Definition = "";
         break;
     case 2:
-        defines[count].Name = "SLOPE";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "SLOPE";
+        apMacros[count++].Definition = "";
         break;
     case 3:
-        defines[count].Name = "VERTLIT";
-        defines[count++].Definition = "";
-        defines[count].Name = "SLOPE";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "VERTLIT";
+        apMacros[count++].Definition = "";
+        apMacros[count].Name = "SLOPE";
+        apMacros[count++].Definition = "";
         break;
     case 4:
-        defines[count].Name = "VERTLIT";
-        defines[count++].Definition = "";
-        defines[count].Name = "SLOPE";
-        defines[count++].Definition = "";
-        defines[count].Name = "BILLBOARD";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "VERTLIT";
+        apMacros[count++].Definition = "";
+        apMacros[count].Name = "SLOPE";
+        apMacros[count++].Definition = "";
+        apMacros[count].Name = "BILLBOARD";
+        apMacros[count++].Definition = "";
         break;
     case 5:
-        defines[count].Name = "BILLBOARD";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "BILLBOARD";
+        apMacros[count++].Definition = "";
         break;
     case 6:
-        defines[count].Name = "SLOPE";
-        defines[count++].Definition = "";
-        defines[count].Name = "BILLBOARD";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "SLOPE";
+        apMacros[count++].Definition = "";
+        apMacros[count].Name = "BILLBOARD";
+        apMacros[count++].Definition = "";
         break;
     case 7:
-        defines[count].Name = "VERTLIT";
-        defines[count++].Definition = "";
-        defines[count].Name = "SLOPE";
-        defines[count++].Definition = "";
-        defines[count].Name = "BILLBOARD";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "VERTLIT";
+        apMacros[count++].Definition = "";
+        apMacros[count].Name = "SLOPE";
+        apMacros[count++].Definition = "";
+        apMacros[count].Name = "BILLBOARD";
+        apMacros[count++].Definition = "";
     case 8:
-        defines[count].Name = "RENDER_DEPTH";
-        defines[count++].Definition = "";
+        apMacros[count].Name = "RENDER_DEPTH";
+        apMacros[count++].Definition = "";
         break;
     }
-    defines[count].Name = 0;
-    defines[count].Definition = 0;
-    return defines;
+    apMacros[count].Name = 0;
+    apMacros[count].Definition = 0;
+    return apMacros;
 }
 
 // @f4 0x142825470
-int BSGrassShaderMacros_GetVertexShaderID(unsigned int value)
+int BSGrassShaderMacros_GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x142825480
-int BSGrassShaderMacros_GetPixelShaderID(unsigned int value)
+int BSGrassShaderMacros_GetPixelShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x142825490

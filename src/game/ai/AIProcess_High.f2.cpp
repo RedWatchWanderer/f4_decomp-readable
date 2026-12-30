@@ -98,7 +98,7 @@ struct AIProcess {
 
 void Actor_InitiateBumpReactionPackage(void* a, void* b, uint64_t c, uint64_t d);
 
-void AIProcess::RespondToSmallBump(Actor* a, Actor* b)
+void AIProcess::RespondToSmallBump(Actor* apActor, Actor* apBumper)
 {
     HighProcessData* inner = pHigh;
     if (inner) {
@@ -110,7 +110,7 @@ void AIProcess::RespondToSmallBump(Actor* a, Actor* b)
                 return;
             }
             if (now - last >= fBumpReactionSmallDelayTime_uValue_str)
-                Actor_InitiateBumpReactionPackage(a, b, 0, 0);
+                Actor_InitiateBumpReactionPackage(apActor, apBumper, 0, 0);
         } else {
             FloatBits bits;
             bits.f = real_ff7fffff;
@@ -141,7 +141,7 @@ struct ActorState {
 
 // Updates the actor's mode and its target, clamping the value.
 // src: reasoned name
-void AIProcess::FadeOut(Actor* unused, TESObjectREFR* target, bool alternate)
+void AIProcess::FadeOut(Actor* unused, TESObjectREFR* apRef, bool abTeleport)
 {
     if (pHigh == NULL)
         return;
@@ -150,10 +150,10 @@ void AIProcess::FadeOut(Actor* unused, TESObjectREFR* target, bool alternate)
     if (mode - 5 <= 1)
         return;
 
-    static_cast<ActorState*>(pHigh)->mode = alternate ? 4 : 2;
+    static_cast<ActorState*>(pHigh)->mode = abTeleport ? 4 : 2;
 
-    if (target != NULL)
-        static_cast<ActorState*>(pHigh)->target = target;
+    if (apRef != NULL)
+        static_cast<ActorState*>(pHigh)->target = apRef;
 
     if (!(0.0F < static_cast<ActorState*>(pHigh)->value))
         static_cast<ActorState*>(pHigh)->value = 1.0F;
@@ -177,7 +177,7 @@ struct Sub {
     uint64_t field228;
 };
 
-extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* arg)
+extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
 {
     uint8_t* p = self->pHigh;
     if (p == nullptr) {
@@ -191,7 +191,7 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* arg)
     if (!(0.0f < sub->field224)) {
         sub->field224 = 1.0f;
     }
-    Actor_StopMoving(arg, real_3f800000);
+    Actor_StopMoving(apActor, real_3f800000);
 }
 }   // namespace ns_AIProcess_FadeAndDisable
 
@@ -212,7 +212,7 @@ struct Obj {
     uint64_t unk228;
 };
 
-extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* obj)
+extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
 {
     Obj* p = static_cast<Obj*>(self->pHigh);
     if (p != nullptr) {
@@ -223,9 +223,9 @@ extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* obj)
         if (!(0.0f < p->unk224)) {
             p->unk224 = 1.0f;
         }
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*)>(vtbl[0x100])(obj);
-        Actor_StopMoving(obj, real_3f800000);
+        void** vtbl = *reinterpret_cast<void***>(apActor);
+        reinterpret_cast<void(*)(void*)>(vtbl[0x100])(apActor);
+        Actor_StopMoving(apActor, real_3f800000);
     }
 }
 }   // namespace ns_AIProcess_FadeAndDelete
@@ -326,25 +326,25 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e44cd0
-bool AIProcess::FadeUpdate(Actor* actor, float fadeSeconds)
+bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
 {
     if (middleHigh) {
         if (middleHigh->fadeState == kNoFade) {
             if (middleHigh->fadeAlpha >= 1.0f) {
                 if (middleHigh->renderedAlpha != 1.0f) {
-                    actor->virtualFunctions->UpdateAlpha(actor);
+                    apActor->virtualFunctions->UpdateAlpha(apActor);
                 }
                 return false;
             }
             middleHigh->fadeAlpha = 1.0f;
-            actor->virtualFunctions->UpdateAlpha(actor);
+            apActor->virtualFunctions->UpdateAlpha(apActor);
             return false;
         }
 
         float alphaStep;
-        if (fadeSeconds != 0.0f) {
-            alphaStep = appTimer_fDelta / fadeSeconds;
-        } else if (actor == pPlayer_2) {
+        if (afFadeDuration != 0.0f) {
+            alphaStep = appTimer_fDelta / afFadeDuration;
+        } else if (apActor == pPlayer_2) {
             alphaStep = appTimer_fDelta / fPlayerTeleportFadeSeconds.uValue.f;
         } else if (HasOptionalByteAt8Offset4A1(reinterpret_cast<const unsigned char* const*>(this)) &&
                    middleHigh->fadeState == kFadeAndDelete) {
@@ -369,12 +369,12 @@ bool AIProcess::FadeUpdate(Actor* actor, float fadeSeconds)
                 }
             }
         } else if (fadeState == kTeleportFadeOut) {
-            if (actor == pPlayer_2) {
+            if (apActor == pPlayer_2) {
                 middleHigh->fadeAlpha = 1.0f;
                 TESObjectREFR* reference = middleHigh->fadeActivateRef;
                 middleHigh->fadeActivateRef = nullptr;
                 if (reference) {
-                    reference->ActivateRef(actor, nullptr, 1, false, false, false);
+                    reference->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
                 middleHigh->fadeState = kNoFade;
                 return true;
@@ -386,10 +386,10 @@ bool AIProcess::FadeUpdate(Actor* actor, float fadeSeconds)
                 middleHigh->fadeActivateRef = nullptr;
                 if (reference) {
                     middleHigh->activationTimestamp = BSUntypedPointerHandle_21_5_hNull;
-                    actor->ClearMovementBlockedPackage();
-                    reference->ActivateRef(actor, nullptr, 1, false, false, false);
+                    apActor->ClearMovementBlockedPackage();
+                    reference->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
-                if (actor != pPlayer_2 && actor->GetDesiredProcessLevel() != kHighProcess) {
+                if (apActor != pPlayer_2 && apActor->GetDesiredProcessLevel() != kHighProcess) {
                     if (middleHigh) {
                         middleHigh->fadeState = kNoFade;
                     }
@@ -406,22 +406,22 @@ bool AIProcess::FadeUpdate(Actor* actor, float fadeSeconds)
             }
         } else if (fadeState == kFadeAndDelete) {
             middleHigh->fadeAlpha -= alphaStep;
-            if (middleHigh->fadeAlpha < 0.0f && actor->virtualFunctions->Get3D(actor)) {
+            if (middleHigh->fadeAlpha < 0.0f && apActor->virtualFunctions->Get3D(apActor)) {
                 middleHigh->fadeAlpha = 0.0f;
-                actor->virtualFunctions->Set3D(actor, nullptr, true);
-                actor->virtualFunctions->SetDelete(actor, true);
-                if (TESObjectREFR_GetRefPersists(actor)) {
-                    SetReferenceWantsDelete(actor, true);
+                apActor->virtualFunctions->Set3D(apActor, nullptr, true);
+                apActor->virtualFunctions->SetDelete(apActor, true);
+                if (TESObjectREFR_GetRefPersists(apActor)) {
+                    SetReferenceWantsDelete(apActor, true);
                 }
             }
         } else if (fadeState == kFadeAndDisable) {
             middleHigh->fadeAlpha -= alphaStep;
             if (middleHigh->fadeAlpha < 0.0f) {
                 middleHigh->fadeAlpha = 0.0f;
-                Script::AddPendingDisabledReference(actor, false);
+                Script::AddPendingDisabledReference(apActor, false);
             }
         }
-        actor->virtualFunctions->UpdateAlpha(actor);
+        apActor->virtualFunctions->UpdateAlpha(apActor);
     }
     return DoesFadeProhibitAction();
 }

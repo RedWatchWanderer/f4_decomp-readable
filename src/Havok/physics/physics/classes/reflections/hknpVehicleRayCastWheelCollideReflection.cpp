@@ -48,9 +48,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpVehicleRayCastWheelCollide(Object* apArg1)
+void cleanupLoadedObjecthknpVehicleRayCastWheelCollide(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleRayCastWheelCollide
 
@@ -101,14 +101,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpVehicleRayCastWheelCollide_operator_delete(GameObject* object, uint64_t index)
+void hknpVehicleRayCastWheelCollide_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_operator_delete
 

@@ -197,33 +197,33 @@ public:
 };
 
 // src: PC_PDB_2019 0x140402d50
-void TESObjectREFR::InitModHavok(bhkWorld* world, NiAVObject* scene, const BGSObjectInstanceExtra* mods, bool)
+void TESObjectREFR::InitModHavok(bhkWorld* apWorld, NiAVObject* apRoot, const BGSObjectInstanceExtra* apExtra, bool)
 {
-    if (!scene) {
+    if (!apRoot) {
         return;
     }
-    if (!mods || !mods->GetNumMods(false) || !world || !DoAttachedModsHavePhysicsRec(scene, false)) {
+    if (!apExtra || !apExtra->GetNumMods(false) || !apWorld || !DoAttachedModsHavePhysicsRec(apRoot, false)) {
         return;
     }
 
     WorldLockMode mode = WriteLock;
-    bhkNPWorld* lockedWorld = LockWorld(world, mode);
-    NiUpdateData update;
-    scene->UpdateTransforms(update);
+    bhkNPWorld* lockedWorld = LockWorld(apWorld, mode);
+    NiUpdateData updateData;
+    apRoot->UpdateTransforms(updateData);
 
-    unsigned int count = 0;
-    bhkNPCollisionObject* firstCollision = 0;
-    BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(scene, CollisionCountVisitor(firstCollision, count, world));
-    if (firstCollision) {
-        hknpBSWorld* physicsWorld = bhkNPCollisionObject_AccessWorld(firstCollision);
+    unsigned int uibodyCount = 0;
+    bhkNPCollisionObject* prootColObj = 0;
+    BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(apRoot, CollisionCountVisitor(prootColObj, uibodyCount, apWorld));
+    if (prootColObj) {
+        hknpBSWorld* physicsWorld = bhkNPCollisionObject_AccessWorld(prootColObj);
         if (physicsWorld) {
-            CollisionPairArray pairs(count);
-            BSVisit_TraverseScenegraphNPCollision_lambda_4bdac7d4(scene, CollisionPairVisitor(world, firstCollision, scene, pairs));
+            CollisionPairArray parentAndChildA(uibodyCount);
+            BSVisit_TraverseScenegraphNPCollision_lambda_4bdac7d4(apRoot, CollisionPairVisitor(apWorld, prootColObj, apRoot, parentAndChildA));
 
-            hkLocalArray<hknpBodyId> attachments(pairs.GetSize());
-            for (unsigned int i = 0; i < pairs.GetSize(); ++i) {
-                attachments.clear();
-                bhkNPCollisionObject* root = pairs[i].parent;
+            hkLocalArray<hknpBodyId> attachBodiesA(parentAndChildA.GetSize());
+            for (unsigned int i = 0; i < parentAndChildA.GetSize(); ++i) {
+                attachBodiesA.clear();
+                bhkNPCollisionObject* root = parentAndChildA[i].parent;
                 if (!root) {
                     continue;
                 }
@@ -233,8 +233,8 @@ void TESObjectREFR::InitModHavok(bhkWorld* world, NiAVObject* scene, const BGSOb
                 do {
                     foundParent = false;
                     unsigned int j = 0;
-                    if (j < pairs.GetSize()) {
-                        const CollisionPair* entry = pairs.begin();
+                    if (j < parentAndChildA.GetSize()) {
+                        const CollisionPair* entry = parentAndChildA.begin();
                         do {
                             if (foundParent) {
                                 break;
@@ -245,15 +245,15 @@ void TESObjectREFR::InitModHavok(bhkWorld* world, NiAVObject* scene, const BGSOb
                             }
                             ++j;
                             ++entry;
-                        } while (j < pairs.GetSize());
+                        } while (j < parentAndChildA.GetSize());
                     }
                 } while (foundParent);
 
                 if (!root) {
                     continue;
                 }
-                const hknpBodyId rootId = root->GetBodyId();
-                if (root->IsBodyStatic() || !rootId.isValid()) {
+                const hknpBodyId parentAttachBodyId = root->GetBodyId();
+                if (root->IsBodyStatic() || !parentAttachBodyId.isValid()) {
                     continue;
                 }
 
@@ -261,18 +261,18 @@ void TESObjectREFR::InitModHavok(bhkWorld* world, NiAVObject* scene, const BGSOb
                 bool addedBody;
                 do {
                     addedBody = false;
-                    for (unsigned int j = 0; j < pairs.GetSize(); ++j) {
-                        bhkNPCollisionObject* parent = pairs[j].parent;
-                        if (parent && (parent == root || attachments.indexOf(parent->GetBodyId()) != -1)) {
-                            if (!pairs[j].child->IsBodyStatic()) {
-                                attachments.pushBack(pairs[j].child->GetBodyId());
+                    for (unsigned int j = 0; j < parentAndChildA.GetSize(); ++j) {
+                        bhkNPCollisionObject* parent = parentAndChildA[j].parent;
+                        if (parent && (parent == root || attachBodiesA.indexOf(parent->GetBodyId()) != -1)) {
+                            if (!parentAndChildA[j].child->IsBodyStatic()) {
+                                attachBodiesA.pushBack(parentAndChildA[j].child->GetBodyId());
                                 addedBody = true;
                             }
-                            pairs[j].parent = 0;
+                            parentAndChildA[j].parent = 0;
                         }
                     }
                 } while (addedBody);
-                bhkUtilFunctions::AttachBodies(*physicsWorld, rootId, attachments);
+                bhkUtilFunctions::AttachBodies(*physicsWorld, parentAttachBodyId, attachBodiesA);
             }
         }
     }

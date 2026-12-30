@@ -76,13 +76,13 @@ public:
 
 // Dispatches GetLegalDocumentsList synchronously via GetLegalDocumentsListAsync and flushes the platform request.
 // src: PC_PDB_2019 0x1425b5680
-BNetResult BSBNetAccountManager::GetLegalDocumentsList(bool abForce, BSTArray<BSLegalDocument, BSTArrayHeapAllocator>& arOut) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSBNetAccountManager::GetLegalDocumentsList(bool abDownloadContent, BSTArray<BSLegalDocument, BSTArrayHeapAllocator>& arDocumentList) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arDocumentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetLegalDocumentsListAsync(abForce, std::bind(&BSBNetAccountManager::GetLegalDocumentsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        uint64_t reqId = GetLegalDocumentsListAsync(abDownloadContent, std::bind(&BSBNetAccountManager::GetLegalDocumentsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arDocumentList));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(6);
 }

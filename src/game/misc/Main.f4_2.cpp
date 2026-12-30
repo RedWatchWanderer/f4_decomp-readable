@@ -149,32 +149,32 @@ void PreloadCellAtLocation(const float* point, CellList* list);
 void BGSCombinedCellGeometryDB_RequestPreload(uint32_t id, uint32_t cellX, uint32_t cellY, Context* context, RefObject** result, uint32_t flags);
 
 // src: PC_PDB_2019 0x140d41170
-void PreloadCellsOnPath(Walker* walker, RegionSet** regionsRef, Shape** shapeRef, Context* context)
+void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, Shape** aspRequest, Context* apWorldSpace)
 {
-    if (!walker) {
+    if (!apQueryPathFollowing) {
         return;
     }
-    if (!*regionsRef || !*shapeRef) {
+    if (!*aspSolution || !*aspRequest) {
         return;
     }
     uint32_t limit = iPreloadPlayerFlyMountPathCellsMax_uValue_str;
-    Combo combo;
-    for (uint32_t index = walker->GetStartIndex(); index < (*regionsRef)->entryCount && combo.cells.base.size < limit; ++index) {
-        PreloadCellAtLocation(&(*regionsRef)->entries[index].x, &combo.cells);
+    Combo spdummy;
+    for (uint32_t index = apQueryPathFollowing->GetStartIndex(); index < (*aspSolution)->entryCount && spdummy.cells.base.size < limit; ++index) {
+        PreloadCellAtLocation(&(*aspSolution)->entries[index].x, &spdummy.cells);
     }
-    if ((*shapeRef)->GetKind() == PathingRequestFlyOrbit_GetClassType()) {
-        PreloadCellAtLocation(&(*shapeRef)->firstPoint, &combo.cells);
-    } else if ((*shapeRef)->GetKind() == PathingRequestFlyHover_GetClassType()) {
-        PreloadCellAtLocation(&(*shapeRef)->secondPoint, &combo.cells);
-    } else if ((*shapeRef)->GetKind() == PathingRequestFlyLand_GetClassType()) {
-        PreloadCellAtLocation(&(*shapeRef)->thirdPoint, &combo.cells);
+    if ((*aspRequest)->GetKind() == PathingRequestFlyOrbit_GetClassType()) {
+        PreloadCellAtLocation(&(*aspRequest)->firstPoint, &spdummy.cells);
+    } else if ((*aspRequest)->GetKind() == PathingRequestFlyHover_GetClassType()) {
+        PreloadCellAtLocation(&(*aspRequest)->secondPoint, &spdummy.cells);
+    } else if ((*aspRequest)->GetKind() == PathingRequestFlyLand_GetClassType()) {
+        PreloadCellAtLocation(&(*aspRequest)->thirdPoint, &spdummy.cells);
     }
-    for (uint32_t index = 0; index < combo.cells.base.size; ++index) {
-        combo.file = 0;
-        const CellKey* keys = static_cast<const CellKey*>(combo.cells.allocator.data);
-        BGSCombinedCellGeometryDB_RequestPreload(context->id, keys[index].cellX, keys[index].cellY, context, &combo.file, 5);
-        if (combo.file) {
-            combo.file->DecRef();
+    for (uint32_t index = 0; index < spdummy.cells.base.size; ++index) {
+        spdummy.file = 0;
+        const CellKey* keys = static_cast<const CellKey*>(spdummy.cells.allocator.data);
+        BGSCombinedCellGeometryDB_RequestPreload(apWorldSpace->id, keys[index].cellX, keys[index].cellY, apWorldSpace, &spdummy.file, 5);
+        if (spdummy.file) {
+            spdummy.file->DecRef();
         }
     }
 }
@@ -253,9 +253,9 @@ public:
 // Registers the base archives of every plugin file.
 void RegisterBSAsFromPluginFile()
 {
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> files(32);
-    PluginsFile::CollectFiles(files, true);
-    for (BSFixedString& file : files) {
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> filenameA(32);
+    PluginsFile::CollectFiles(filenameA, true);
+    for (BSFixedString& file : filenameA) {
         TESDataHandler::RegisterBaseArchivesForFile(file.QString());
     }
 }

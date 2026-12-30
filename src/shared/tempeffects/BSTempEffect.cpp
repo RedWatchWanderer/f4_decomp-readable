@@ -18,14 +18,14 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bTempEffectFactoriesInitialized;
 extern "C" uint64_t pTempEffectFactoriesA[12];
 
-extern "C" void* ITempEffectFactory_GetFactory(uint8_t index)
+extern "C" void* ITempEffectFactory_GetFactory(uint8_t aucType)
 {
     if (bTempEffectFactoriesInitialized == 0) {
         memset_2(pTempEffectFactoriesA, 0, 0x60);
         bTempEffectFactoriesInitialized = 1;
     }
-    if (index < 0xC) {
-        return reinterpret_cast<void*>(pTempEffectFactoriesA[index]);
+    if (aucType < 0xC) {
+        return reinterpret_cast<void*>(pTempEffectFactoriesA[aucType]);
     }
     return nullptr;
 }
@@ -38,14 +38,14 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bTempEffectFactoriesInitialized;
 extern "C" void* pTempEffectFactoriesA;
 
-extern "C" void ITempEffectFactory_RegisterFactory(uint8_t index, ITempEffectFactory* value)
+extern "C" void ITempEffectFactory_RegisterFactory(uint8_t aucType, ITempEffectFactory* apFactory)
 {
     if (bTempEffectFactoriesInitialized == 0) {
         memset_2(&pTempEffectFactoriesA, 0, 0x60);
         bTempEffectFactoriesInitialized = 1;
     }
-    if (index < 0xC) {
-        reinterpret_cast<void**>(&pTempEffectFactoriesA)[index] = value;
+    if (aucType < 0xC) {
+        reinterpret_cast<void**>(&pTempEffectFactoriesA)[aucType] = apFactory;
     }
 }
 }   // namespace ns_ITempEffectFactory_RegisterFactory
@@ -56,14 +56,14 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bTempEffectFactoriesInitialized;
 extern "C" uint8_t pTempEffectFactoriesA;
 
-extern "C" void ITempEffectFactory_UnregisterFactory(uint8_t index)
+extern "C" void ITempEffectFactory_UnregisterFactory(uint8_t aucType)
 {
     if (bTempEffectFactoriesInitialized == 0) {
         memset_2(&pTempEffectFactoriesA, 0, 0x60);
         bTempEffectFactoriesInitialized = 1;
     }
-    if (index < 0xC) {
-        *reinterpret_cast<uint64_t*>(&pTempEffectFactoriesA + index * 8) = 0;
+    if (aucType < 0xC) {
+        *reinterpret_cast<uint64_t*>(&pTempEffectFactoriesA + aucType * 8) = 0;
     }
 }
 }   // namespace ns_ITempEffectFactory_UnregisterFactory
@@ -119,11 +119,11 @@ extern unsigned int BSTempEffect_uiNextID;
 extern void* BSTempEffect_vftable[];
 void NiObject_ctor();
 
-BSTempEffect* BSTempEffect_ctor_TESObjectCELL(BSTempEffect* apThis, unsigned __int64 auiArg1, float afArg2)
+BSTempEffect* BSTempEffect_ctor_TESObjectCELL(BSTempEffect* apThis, unsigned __int64 apCell, float afLifetime)
 {
 	NiObject_ctor();
-	apThis->pCell = auiArg1;
-	apThis->fLifetime = afArg2;
+	apThis->pCell = apCell;
+	apThis->fLifetime = afLifetime;
 	apThis->fAge = 0;
 	apThis->bInitialized = 0;
 	apThis->pVtable = BSTempEffect_vftable;
@@ -179,9 +179,9 @@ public:
     float age;        // 020
 };
 
-bool BSTempEffect::Update(float elapsed)
+bool BSTempEffect::Update(float afTimeDelta)
 {
-    age += elapsed;
+    age += afTimeDelta;
     return !(age > lifetime);
 }
 }   // namespace ns_BSTempEffect_Update
@@ -241,12 +241,12 @@ static inline void WriterUInt32(Writer* writer, uint32_t value)
     writer->used = end;
 }
 
-void BSTempEffect_SaveGame(BSTempEffect* location, Writer* writer)
+void BSTempEffect_SaveGame(BSTempEffect* location, Writer* apSaveGameBuffer)
 {
-    WriterFloat(writer, location->fLifetime);
-    WriterFloat(writer, location->fAge);
-    WriterByte(writer, location->bInitialized);
-    WriterUInt32(writer, location->uiEffectID);
+    WriterFloat(apSaveGameBuffer, location->fLifetime);
+    WriterFloat(apSaveGameBuffer, location->fAge);
+    WriterByte(apSaveGameBuffer, location->bInitialized);
+    WriterUInt32(apSaveGameBuffer, location->uiEffectID);
 }
 }   // namespace ns_BSTempEffect_SaveGame
 
@@ -280,12 +280,12 @@ struct BSTempEffect
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BSTempEffect_LoadGame(BSTempEffect* apThis, unsigned __int64 auiArg1)
+void BSTempEffect_LoadGame(BSTempEffect* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k20, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k24, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k28, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k10, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k20, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k24, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k28, 4, 4);
 }
 }   // namespace ns_BSTempEffect_LoadGame
 

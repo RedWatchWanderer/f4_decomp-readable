@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkIndexedTransformSet(Object* apArg1)
+void cleanupLoadedObjecthkIndexedTransformSet(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkIndexedTransformSet
 
@@ -55,8 +55,8 @@ private:
 void* getVtablehkIndexedTransformSet()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkIndexedTransformSet shape(flag);
-    return *(void**)&shape;
+    hkIndexedTransformSet u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkIndexedTransformSet
 

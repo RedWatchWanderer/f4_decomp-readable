@@ -315,13 +315,13 @@ BSStorageDefs::ErrorCode GameScript::Store::Read(size_t auiNumBytes, uint8_t *au
             size_t bytesReadTotal = 0;
             do {
                 BSResource::Stream* stream = this->spStream;
-                uint64_t bytesRead = 0;
-                if ((stream->uiFlags & 1) != 0 || stream->DoRead(&aucBytes[bytesReadTotal], auiNumBytes, &bytesRead) != 0) {
+                uint64_t ulbytesRead = 0;
+                if ((stream->uiFlags & 1) != 0 || stream->DoRead(&aucBytes[bytesReadTotal], auiNumBytes, &ulbytesRead) != 0) {
                     this->bGood = false;
                 }
-                this->ulCurPos += bytesRead;
-                bytesReadTotal += bytesRead;
-                auiNumBytes -= bytesRead;
+                this->ulCurPos += ulbytesRead;
+                bytesReadTotal += ulbytesRead;
+                auiNumBytes -= ulbytesRead;
             } while (auiNumBytes != 0 && !this->GetIsEOS());
 
             if (!this->GetIsGood() || auiNumBytes != 0) {
@@ -402,17 +402,17 @@ struct RefObject {
     uint32_t pad;
 };
 
-void GameScript_LoadScriptFromFullFilename(void* self, void* other)
+void GameScript_LoadScriptFromFullFilename(void* asFilename, void* arkVM)
 {
-    uint64_t name;
-    RefObject* out;
-    BSFixedString_ctor(&name);
-    GameScript_ConvertObjPathToName(self, &name);
-    if (_stricmp(BSFixedString_QString(&name), "ScriptArchiveOrder") != 0)
+    uint64_t sobjectName;
+    RefObject* pobjType;
+    BSFixedString_ctor(&sobjectName);
+    GameScript_ConvertObjPathToName(asFilename, &sobjectName);
+    if (_stricmp(BSFixedString_QString(&sobjectName), "ScriptArchiveOrder") != 0)
     {
-        out = 0;
-        (*(void(***)(void*, void*, RefObject**))other)[8](other, &name, &out);
-        RefObject* obj = out;
+        pobjType = 0;
+        (*(void(***)(void*, void*, RefObject**))arkVM)[8](arkVM, &sobjectName, &pobjType);
+        RefObject* obj = pobjType;
         if (obj)
         {
             if (_InterlockedDecrement((long*)((uint8_t*)obj + 8)) == 0)
@@ -421,7 +421,7 @@ void GameScript_LoadScriptFromFullFilename(void* self, void* other)
             }
         }
     }
-    BSFixedString_dtor(&name);
+    BSFixedString_dtor(&sobjectName);
 }
 }   // namespace ns_GameScript_LoadScriptFromFullFilename
 
@@ -508,14 +508,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

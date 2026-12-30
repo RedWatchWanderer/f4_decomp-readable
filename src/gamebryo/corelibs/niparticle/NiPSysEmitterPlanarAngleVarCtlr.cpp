@@ -37,7 +37,7 @@ struct NiPSysEmitterPlanarAngleVarCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterPlanarAngleVarCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -50,7 +50,7 @@ NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVa
 		clone->vtbl = &NiPSysEmitterPlanarAngleVarCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -194,9 +194,9 @@ struct NiPSysEmitterPlanarAngleVarCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_GetTargetFloatValue
 
@@ -234,9 +234,9 @@ struct NiPSysEmitterPlanarAngleVarCtlr {
     void NiPSysEmitterPlanarAngleVarCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_SetTargetFloatValue
 

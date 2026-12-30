@@ -28,18 +28,18 @@ struct BSMultiIndexTriShape
     void BSMultiIndexTriShape_CopyMembers(BSMultiIndexTriShape* dest);
 };
 
-void BSMultiIndexTriShape::BSMultiIndexTriShape_CopyMembers(BSMultiIndexTriShape* dest)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_CopyMembers(BSMultiIndexTriShape* pkDest)
 {
-    BSTriShape_CopyMembers(this, dest);
-    if (dest->pAltIndexBuffer)
-        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, dest->pAltIndexBuffer);
+    BSTriShape_CopyMembers(this, pkDest);
+    if (pkDest->pAltIndexBuffer)
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, pkDest->pAltIndexBuffer);
     if (pAltIndexBuffer)
         BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, pAltIndexBuffer);
-    dest->pAltIndexBuffer = pAltIndexBuffer;
-    dest->fMaterialParams_r = fMaterialParams_r;
-    dest->fMaterialParams_g = fMaterialParams_g;
-    dest->fMaterialParams_b = fMaterialParams_b;
-    dest->fMaterialParams_a = fMaterialParams_a;
+    pkDest->pAltIndexBuffer = pAltIndexBuffer;
+    pkDest->fMaterialParams_r = fMaterialParams_r;
+    pkDest->fMaterialParams_g = fMaterialParams_g;
+    pkDest->fMaterialParams_b = fMaterialParams_b;
+    pkDest->fMaterialParams_a = fMaterialParams_a;
 }
 }   // namespace ns_BSMultiIndexTriShape_CopyMembers
 
@@ -129,13 +129,13 @@ struct BSMultiIndexTriShape {
     void AddAdditionalTriList(uint32_t value, void* object);
 };
 
-void BSMultiIndexTriShape::AddAdditionalTriList(uint32_t value, void* object)
+void BSMultiIndexTriShape::AddAdditionalTriList(uint32_t aiPrimitiveCount, void* apIndexBuffer)
 {
     if (pAltIndexBuffer)
         BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, pAltIndexBuffer);
-    BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, object);
-    uiAltPrimCount = value;
-    pAltIndexBuffer = object;
+    BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, apIndexBuffer);
+    uiAltPrimCount = aiPrimitiveCount;
+    pAltIndexBuffer = apIndexBuffer;
 }
 }   // namespace ns_BSMultiIndexTriShape_AddAdditionalTriList
 
@@ -373,13 +373,13 @@ struct BSMultiIndexTriShape {
 };
 
 // Takes a reference to the new object and releases the old one.
-void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSShaderProperty* other)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSShaderProperty* apProperty)
 {
     BSShaderProperty* old = spAdditionalShaderProperty;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        spAdditionalShaderProperty = other;
+    if (old != apProperty) {
+        if (apProperty)
+            _InterlockedIncrement(&apProperty->refCount);
+        spAdditionalShaderProperty = apProperty;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -403,10 +403,10 @@ struct BSMultiIndexTriShape {
 };
 
 // Sets the part's setting, if there is a part.
-void BSMultiIndexTriShape::BSMultiIndexTriShape_SetFadeNode(BSFadeNode* value)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_SetFadeNode(BSFadeNode* apFadeNode)
 {
     if (spAdditionalShaderProperty)
-        spAdditionalShaderProperty->setting = value;
+        spAdditionalShaderProperty->setting = apFadeNode;
 }
 }   // namespace ns_BSMultiIndexTriShape_SetFadeNode
 
@@ -435,9 +435,9 @@ namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSMultiIndexTriShape_lambda_201c0a4f_operator_call(void*, void** handle)
+bool BSMultiIndexTriShape_lambda_201c0a4f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_operator_call
@@ -447,9 +447,9 @@ namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl(void* apArg)
+bool BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl
@@ -520,10 +520,10 @@ struct Object {
     void NiPointer_BSShaderProperty_Release(BSShaderProperty* a_object);
 };
 
-void Object::NiPointer_BSShaderProperty_Release(BSShaderProperty* a_object)
+void Object::NiPointer_BSShaderProperty_Release(BSShaderProperty* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSShaderProperty_Release

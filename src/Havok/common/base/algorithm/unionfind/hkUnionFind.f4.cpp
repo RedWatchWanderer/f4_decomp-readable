@@ -11,25 +11,25 @@ struct BucketSorter {
     hkResult sort(const hkArray<int>& counts, hkArray<int>& out);
 };
 
-hkResult BucketSorter::sort(const hkArray<int>& counts, hkArray<int>& out) {
-    hkResult r1 = out.trySetSize(m_numKeys);
-    if (r1 != HK_SUCCESS) {
+hkResult BucketSorter::sort(const hkArray<int>& elementsPerGroup, hkArray<int>& out) {
+    hkResult groupsRes = out.trySetSize(m_numKeys);
+    if (groupsRes != HK_SUCCESS) {
         return HK_FAILURE;
     }
-    int numBuckets = counts.getSize();
+    int numBuckets = elementsPerGroup.getSize();
     if (numBuckets <= 0) {
         return HK_SUCCESS;
     }
-    hkArray<int, hkContainerTempAllocator> offsets;
-    hkResult r2 = offsets.trySetSize(numBuckets);
+    hkArray<int, hkContainerTempAllocator> currentGroupIndexArray;
+    hkResult r2 = currentGroupIndexArray.trySetSize(numBuckets);
     if (r2 != HK_SUCCESS) {
         return HK_FAILURE;
     }
-    int* offsetsPtr = offsets.begin();
+    int* offsetsPtr = currentGroupIndexArray.begin();
     int sum = 0;
     for (int i = 0; i < numBuckets; ++i) {
         offsetsPtr[i] = sum;
-        sum += counts[i];
+        sum += elementsPerGroup[i];
     }
     const int* keys = m_keys->begin();
     int* dst = out.begin();
@@ -50,17 +50,17 @@ struct BucketSorter {
     void remapBuckets(const hkArray<int>& remap, int newNumBuckets, hkArray<int>& counts);
 };
 
-void BucketSorter::remapBuckets(const hkArray<int>& remap, int newNumBuckets, hkArray<int>& counts) {
+void BucketSorter::remapBuckets(const hkArray<int>& rindex, int numNewGroups, hkArray<int>& elementsPerGroup) {
     for (int i = 0; i < m_numKeys; ++i) {
-        (*m_keys)[i] = remap[(*m_keys)[i]];
+        (*m_keys)[i] = rindex[(*m_keys)[i]];
     }
-    hkArray<int, hkContainerTempAllocator> newCounts(newNumBuckets, 0);
-    for (int i = 0; i < counts.getSize(); ++i) {
-        newCounts[remap[i]] += counts[i];
+    hkArray<int, hkContainerTempAllocator> newCounts(numNewGroups, 0);
+    for (int i = 0; i < elementsPerGroup.getSize(); ++i) {
+        newCounts[rindex[i]] += elementsPerGroup[i];
     }
-    counts.setSize(newNumBuckets);
-    for (int i = 0; i < newNumBuckets; ++i) {
-        counts[i] = newCounts[i];
+    elementsPerGroup.setSize(numNewGroups);
+    for (int i = 0; i < numNewGroups; ++i) {
+        elementsPerGroup[i] = newCounts[i];
     }
 }
 }   // namespace ns_hkUnionFind_reindex

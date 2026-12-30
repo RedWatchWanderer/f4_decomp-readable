@@ -370,46 +370,46 @@ extern char *hkString_strDup(const char *src);
 template <>
 hkResult hkDataObjectToNative::fillNativeSimpleMember(
     void *address, hkClassMember::Type mtype,
-    const hkDataObject_Value &srcValue, const hkClass *klass,
-    hkBool32 owningReference, CopyInfoOut &infoOut) {
+    const hkDataObject_Value &value, const hkClass *structClass,
+    hkBool32 owningReference, CopyInfoOut &copyInfoOut) {
   switch (mtype) {
   case hkClassMember::TYPE_BOOL:
-    *static_cast<hkBool *>(address) = static_cast<int>(srcValue.asInt64()) != 0;
+    *static_cast<hkBool *>(address) = static_cast<int>(value.asInt64()) != 0;
     break;
   case hkClassMember::TYPE_CHAR:
   case hkClassMember::TYPE_INT8:
   case hkClassMember::TYPE_UINT8:
-    *static_cast<hkUint8 *>(address) = static_cast<hkUint8>(srcValue.asInt64());
+    *static_cast<hkUint8 *>(address) = static_cast<hkUint8>(value.asInt64());
     break;
   case hkClassMember::TYPE_INT16:
   case hkClassMember::TYPE_UINT16:
     *static_cast<hkUint16 *>(address) =
-        static_cast<hkUint16>(srcValue.asInt64());
+        static_cast<hkUint16>(value.asInt64());
     break;
   case hkClassMember::TYPE_INT32:
   case hkClassMember::TYPE_UINT32:
     *static_cast<hkUint32 *>(address) =
-        static_cast<hkUint32>(srcValue.asInt64());
+        static_cast<hkUint32>(value.asInt64());
     break;
   case hkClassMember::TYPE_ULONG:
   case hkClassMember::TYPE_INT64:
   case hkClassMember::TYPE_UINT64:
-    *static_cast<hkInt64 *>(address) = srcValue.asInt64();
+    *static_cast<hkInt64 *>(address) = value.asInt64();
     break;
   case hkClassMember::TYPE_REAL:
-    *static_cast<hkReal *>(address) = srcValue.asReal();
+    *static_cast<hkReal *>(address) = value.asReal();
     break;
   case hkClassMember::TYPE_HALF:
-    static_cast<hkHalf *>(address)->set<false>(srcValue.asReal());
+    static_cast<hkHalf *>(address)->set<false>(value.asReal());
     break;
   case hkClassMember::TYPE_POINTER:
-    if (klass) {
-      hkDataObjectToNative_CopyInfoOut_addPointer(&infoOut, srcValue.asObject(), address, owningReference);
+    if (structClass) {
+      hkDataObjectToNative_CopyInfoOut_addPointer(&copyInfoOut, value.asObject(), address, owningReference);
     }
     break;
   case hkClassMember::TYPE_STRUCT:
-    if (klass) {
-      if (fillNativeMembers(address, srcValue.asObject(), infoOut) ==
+    if (structClass) {
+      if (fillNativeMembers(address, value.asObject(), copyInfoOut) ==
           HK_FAILURE)
         return HK_FAILURE;
     }
@@ -417,13 +417,13 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(
   case hkClassMember::TYPE_VECTOR4:
   case hkClassMember::TYPE_QUATERNION:
     *static_cast<__m128 *>(address) =
-        *reinterpret_cast<const __m128 *>(srcValue.asVec(4));
+        *reinterpret_cast<const __m128 *>(value.asVec(4));
     break;
   case hkClassMember::TYPE_MATRIX3:
   case hkClassMember::TYPE_ROTATION:
   case hkClassMember::TYPE_QSTRANSFORM: {
     const __m128 *vectors =
-        reinterpret_cast<const __m128 *>(srcValue.asVec(12));
+        reinterpret_cast<const __m128 *>(value.asVec(12));
     for (int row = 0; row < 3; ++row)
       static_cast<__m128 *>(address)[row] = vectors[row];
     break;
@@ -431,7 +431,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(
   case hkClassMember::TYPE_MATRIX4:
   case hkClassMember::TYPE_TRANSFORM: {
     const __m128 *vectors =
-        reinterpret_cast<const __m128 *>(srcValue.asVec(16));
+        reinterpret_cast<const __m128 *>(value.asVec(16));
     for (int row = 0; row < 4; ++row)
       static_cast<__m128 *>(address)[row] = vectors[row];
     break;
@@ -439,17 +439,17 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(
   case hkClassMember::TYPE_CSTRING: {
     if (m_allocatedOnHeap)
       return HK_FAILURE;
-    char *copy = srcValue.asString() ? hkString_strDup(srcValue.asString()) : 0;
+    char *copy = value.asString() ? hkString_strDup(value.asString()) : 0;
     if (copy)
-      infoOut.addAlloc(copy, -1);
+      copyInfoOut.addAlloc(copy, -1);
     *static_cast<char **>(address) = copy;
     break;
   }
   case hkClassMember::TYPE_STRINGPTR: {
-    char *copy = srcValue.asString() ? hkString_strDup(srcValue.asString()) : 0;
+    char *copy = value.asString() ? hkString_strDup(value.asString()) : 0;
     if (copy) {
       if (!m_allocatedOnHeap)
-        infoOut.addAlloc(copy, -1);
+        copyInfoOut.addAlloc(copy, -1);
       else
         copy += hkStringPtr::OWNED_FLAG;
     }
@@ -460,7 +460,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(
     if (m_allocatedOnHeap)
       return HK_FAILURE;
     {
-      hkDataObjectToNative_CopyInfoOut_addVariant(&infoOut, srcValue.asObject(),
+      hkDataObjectToNative_CopyInfoOut_addVariant(&copyInfoOut, value.asObject(),
                     static_cast<hkVariant *>(address), owningReference);
     }
     break;

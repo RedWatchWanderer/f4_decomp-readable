@@ -36,21 +36,21 @@ void NiExtraData_CopyMembers();
 unsigned __int64 NiMalloc_uint64(unsigned __int64);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void NiBinaryExtraData::CopyMembers(Arg1* apArg1)
+void NiBinaryExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned int u202 = m_uiSize;
 	if (u202)
 	{
 	unsigned __int64 uint = NiMalloc_uint64(u202);
-	apArg1->u18 = uint;
+	pDest->u18 = uint;
 	memcpy_s((void*)uint, m_uiSize, (const void*)m_pcBinaryData, m_uiSize);
 	unsigned int u203 = m_uiSize;
-	apArg1->u20 = u203;
+	pDest->u20 = u203;
 	return;
 	}
-	apArg1->u18 = 0;
-	apArg1->u20 = 0;
+	pDest->u18 = 0;
+	pDest->u20 = 0;
 }
 }   // namespace ns_NiBinaryExtraData_CopyMembers
 

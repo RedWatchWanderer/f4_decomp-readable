@@ -85,9 +85,9 @@ struct hkDisplaySerializeOStream
 extern unsigned char hkDisplaySerializeOStream_vftable[];
 void hkOArchive_ctor_hkArray(void*, void*, int);
 
-void* hkDisplaySerializeOStream_ctor_hkArray(hkDisplaySerializeOStream* apArg1, void* apArg2)
+void* hkDisplaySerializeOStream_ctor_hkArray(hkDisplaySerializeOStream* apArg1, void* buf)
 {
-    hkOArchive_ctor_hkArray(apArg1, apArg2, 0);
+    hkOArchive_ctor_hkArray(apArg1, buf, 0);
     apArg1->m0 = hkDisplaySerializeOStream_vftable;
     return apArg1;
 }
@@ -173,11 +173,11 @@ struct Triangle
 
 void hkOArchive_write32(void*, int);
 
-void hkDisplaySerializeOStream_writeTriangle(hkDisplaySerializeOStream* apArg1, Triangle* apArg2)
+void hkDisplaySerializeOStream_writeTriangle(hkDisplaySerializeOStream* apArg1, Triangle* ti)
 {
-    hkOArchive_write32(apArg1, apArg2->m_a);
-    hkOArchive_write32(apArg1, apArg2->m_b);
-    hkOArchive_write32(apArg1, apArg2->m_c);
+    hkOArchive_write32(apArg1, ti->m_a);
+    hkOArchive_write32(apArg1, ti->m_b);
+    hkOArchive_write32(apArg1, ti->m_c);
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeTriangle
 
@@ -199,13 +199,13 @@ void hkDisplaySerializeOStream_writeVectorArray(void* dest, void* source);
 void hkOArchive_write32(void* dest, uint32_t count);
 void hkDisplaySerializeOStream_writeTriangle(void* dest, Triangle* element);
 
-void hkDisplaySerializeOStream_writeGeometry(hkDisplaySerializeOStream* dest, hkGeometry* source)
+void hkDisplaySerializeOStream_writeGeometry(hkDisplaySerializeOStream* dest, hkGeometry* g)
 {
-    hkDisplaySerializeOStream_writeVectorArray(dest, &source->unk10);
-    int count = source->m_triangles_m_size;
+    hkDisplaySerializeOStream_writeVectorArray(dest, &g->unk10);
+    int count = g->m_triangles_m_size;
     hkOArchive_write32(dest, count);
     for (int i = 0; i < count; i++)
-        hkDisplaySerializeOStream_writeTriangle(dest, &source->m_triangles_m_data[i]);
+        hkDisplaySerializeOStream_writeTriangle(dest, &g->m_triangles_m_data[i]);
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeGeometry
 
@@ -470,10 +470,10 @@ struct hkAabb
 
 void hkDisplaySerializeOStream_writeQuadVector4(void*, void*);
 
-void hkDisplaySerializeOStream_writeAabb(void* apArg1, hkAabb* apArg2)
+void hkDisplaySerializeOStream_writeAabb(void* apArg1, hkAabb* aabb)
 {
-    hkDisplaySerializeOStream_writeQuadVector4(apArg1, apArg2);
-    hkDisplaySerializeOStream_writeQuadVector4(apArg1, &apArg2->m10);
+    hkDisplaySerializeOStream_writeQuadVector4(apArg1, aabb);
+    hkDisplaySerializeOStream_writeQuadVector4(apArg1, &aabb->m10);
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeAabb
 
@@ -497,9 +497,9 @@ struct Container
     uint32_t count;
 };
 
-uint32_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(const Container* container)
+uint32_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(const Container* v)
 {
-    return container->count * 12 + 4;
+    return v->count * 12 + 4;
 }
 }   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase
 

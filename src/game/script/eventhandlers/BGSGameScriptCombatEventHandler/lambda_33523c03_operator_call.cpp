@@ -267,9 +267,9 @@ struct EventClosure
 };
 
 // src: PC_PDB_2019 0x1412ef700
-BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, MagicEffectApplyFilterSet* const& arpTarget, bool& arbOut) const
+BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apRegisteredObj, MagicEffectApplyFilterSet* const& arpTarget, bool& arbRemove) const
 {
-	arbOut = true;
+	arbRemove = true;
 	MagicEffectApplyFilterSet* pTarget = arpTarget;
 	if (pTarget)
 	{
@@ -279,10 +279,10 @@ BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_
 			ArgsClosure kArgs = { pCapture3, pVM, pCapture0, ppCapture1 };
 			ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 			BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-			pVM->DispatchMethodCall(apSelf, sOnMagicEffectApplyEventC, kFunc, spCallback);
+			pVM->DispatchMethodCall(apRegisteredObj, sOnMagicEffectApplyEventC, kFunc, spCallback);
 			}
 		}
-		arbOut = arpTarget->Filters_iSize == 0;
+		arbRemove = arpTarget->Filters_iSize == 0;
 	}
 	return BSContainer::Continue;
 }

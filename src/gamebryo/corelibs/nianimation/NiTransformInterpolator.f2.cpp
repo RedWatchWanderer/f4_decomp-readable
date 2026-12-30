@@ -48,10 +48,10 @@ void NiKeyBasedInterpolator_LoadBinary(NiTransformInterpolator* transform, Trans
 void NiQuatTransform_LoadBinary(NiQuatTransform* pose, TransformStream* stream);
 NiObject* NiStream_ResolveLinkID(TransformStream* stream);
 
-void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* stream) {
-    NiKeyBasedInterpolator_LoadBinary(transform, stream);
-    NiQuatTransform_LoadBinary(&transform->pose, stream);
-    NiObject* next = NiStream_ResolveLinkID(stream);
+void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* kStream) {
+    NiKeyBasedInterpolator_LoadBinary(transform, kStream);
+    NiQuatTransform_LoadBinary(&transform->pose, kStream);
+    NiObject* next = NiStream_ResolveLinkID(kStream);
     NiObject* previous = transform->keyData;
     if (previous != next) {
         if (next) {
@@ -133,14 +133,14 @@ Position NiPosKey_GenInterp(float time, const void* keys, unsigned kind, unsigne
 Rotation NiRotKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
 float NiFloatKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
 
-bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float time, void*, Transform& result) {
+bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fTime, void*, Transform& kValue) {
     if (self->posed) {
-        self->lastTime = time;
-        result = self->value;
+        self->lastTime = fTime;
+        kValue = self->value;
         return true;
     }
-    if (time == self->lastTime) {
-        result = self->value;
+    if (fTime == self->lastTime) {
+        kValue = self->value;
         if (!self->value.invalid())
             return true;
         return false;
@@ -152,7 +152,7 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float ti
         const void* keys = self->data->translationKeys;
         if (count) {
             unsigned index = self->translationIndex;
-            self->value.translation = NiPosKey_GenInterp(time, keys, kind, count, index, stride);
+            self->value.translation = NiPosKey_GenInterp(fTime, keys, kind, count, index, stride);
             self->translationIndex = static_cast<unsigned short>(index);
         }
     }
@@ -163,7 +163,7 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float ti
         const void* keys = self->data->rotationKeys;
         if (count) {
             unsigned index = self->rotationIndex;
-            self->value.rotation = NiRotKey_GenInterp(time, keys, kind, count, index, stride);
+            self->value.rotation = NiRotKey_GenInterp(fTime, keys, kind, count, index, stride);
             self->rotationIndex = static_cast<unsigned short>(index);
         }
     }
@@ -175,15 +175,15 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float ti
         if (count) {
             unsigned short& last = self->scaleIndex;
             unsigned index = last;
-            float scale = NiFloatKey_GenInterp(time, keys, kind, count, index, stride);
+            float scale = NiFloatKey_GenInterp(fTime, keys, kind, count, index, stride);
             self->value.scale = scale;
             last = static_cast<unsigned short>(index);
         }
     }
-    result = self->value;
+    kValue = self->value;
     if (self->value.invalid())
         return false;
-    self->lastTime = time;
+    self->lastTime = fTime;
     return true;
 }
 }   // namespace ns_NiTransformInterpolator_Update_NiQuatTransform

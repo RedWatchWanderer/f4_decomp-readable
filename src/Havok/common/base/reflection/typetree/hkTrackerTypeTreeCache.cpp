@@ -26,21 +26,21 @@ void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(voi
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void* table, uint8_t* found, void* entry);
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(void* table, void* entry);
 
-uint8_t* hkTrackerTypeTreeCache_getTypeExpressionTree(LookupTable* self, uint8_t* found, const void* key, void** result)
+uint8_t* hkTrackerTypeTreeCache_getTypeExpressionTree(LookupTable* self, uint8_t* found, const void* name, void** nodeOut)
 {
     void* table = &self->table;
-    void* entry = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(table, key);
+    void* entry = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(table, name);
     uint8_t local;
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(table, &local, entry);
     if (local != 0)
     {
         void* value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(table, entry);
         *found = 1;
-        *result = value;
+        *nodeOut = value;
     }
     else
     {
-        *result = 0;
+        *nodeOut = 0;
         *found = 0;
     }
     return found;

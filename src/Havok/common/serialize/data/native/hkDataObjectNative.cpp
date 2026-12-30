@@ -198,27 +198,27 @@ void hkTypeInfo_finishLoadedObject(void* target, void* context, uint32_t flags);
 void hkNativeDataObjectImplCreate(Local* out, hkDataWorldNative* context, uint32_t flags);
 }
 
-void hkDataWorldNative_newObject(hkDataWorldNative* context, hkDataClass* source)
+void hkDataWorldNative_newObject(hkDataWorldNative* context, hkDataClass* klass)
 {
     hkClassNameRegistry* target = context->m_reg_m_pntr;
-    void* value = source->m_impl->getName();
+    void* value = klass->m_impl->getName();
     hkClass* item = target->getClassByName(value);
     uint32_t key = hkClass_getObjectSize(item);
     TlsBlock* tls = static_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* result = tls->unk58->unk08(key);
-    Local local;
-    local.unk08 = item;
-    local.unk00 = result;
+    Local v;
+    v.unk08 = item;
+    v.unk00 = result;
     if (result != 0) {
         uint32_t code = hkClass_getObjectSize(item);
-        hkString_memSet(local.unk00, nullptr, code);
+        hkString_memSet(v.unk00, nullptr, code);
         Factory* factory = (*reinterpret_cast<GlobalObject**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->unk20();
-        void* value2 = source->m_impl->getName();
+        void* value2 = klass->m_impl->getName();
         void* derived = factory->unk40(value2);
         if (derived != 0)
-            hkTypeInfo_finishLoadedObject(derived, local.unk00, 0);
+            hkTypeInfo_finishLoadedObject(derived, v.unk00, 0);
     }
-    hkNativeDataObjectImplCreate(&local, context, 0);
+    hkNativeDataObjectImplCreate(&v, context, 0);
 }
 }   // namespace ns_hkDataWorldNative_newObject
 
@@ -321,35 +321,35 @@ extern "C" uint8_t* hkClass_getFlags(void* element);
 extern "C" void* hkClass_getName(void* element);
 extern "C" void hkArrayUtil_reserveMore(void* manager, Output* output, uint32_t itemSize);
 
-void hkDataWorldNative_findAllClasses(hkDataWorldNative* object, Output* output)
+void hkDataWorldNative_findAllClasses(hkDataWorldNative* object, Output* classesOut)
 {
     hkClassNameRegistry* source = object->m_reg;
     if (source == 0)
         return;
 
-    LocalArray local;
-    local.data = 0;
-    local.count = 0;
-    local.capacity = (int32_t)0x80000000;
-    source->getClasses(&local);
+    LocalArray classes;
+    classes.data = 0;
+    classes.count = 0;
+    classes.capacity = (int32_t)0x80000000;
+    source->getClasses(&classes);
 
-    for (int i = 0; i < local.getSize(); i++) {
-        if (*hkClass_getFlags(local[i]) & 1)
+    for (int i = 0; i < classes.getSize(); i++) {
+        if (*hkClass_getFlags(classes[i]) & 1)
             continue;
-        void* result = object->findClass(hkClass_getName(local[i]));
-        int32_t maxCount = output->capacity & 0x3fffffff;
-        if (output->count == maxCount)
-            hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, output, 8);
-        output->data[output->count] = result;
-        output->count++;
+        void* result = object->findClass(hkClass_getName(classes[i]));
+        int32_t maxCount = classesOut->capacity & 0x3fffffff;
+        if (classesOut->count == maxCount)
+            hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, classesOut, 8);
+        classesOut->data[classesOut->count] = result;
+        classesOut->count++;
     }
 
-    int32_t capacity = local.capacity;
-    local.count = 0;
+    int32_t capacity = classes.capacity;
+    classes.count = 0;
     if (capacity >= 0) {
         AllocatorVtable* vtable = hkContainerHeapAllocator_s_alloc.vtable;
         int numBytes = (capacity & 0x3fffffff) * 8;
-        vtable->unk20(&hkContainerHeapAllocator_s_alloc, local.data, numBytes);
+        vtable->unk20(&hkContainerHeapAllocator_s_alloc, classes.data, numBytes);
     }
 }
 }   // namespace ns_hkDataWorldNative_findAllClasses
@@ -407,17 +407,17 @@ void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int)
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, Object5*);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* apArg2)
+void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* name)
 {
     void* value3;
-    if (apArg2 != 0)
+    if (name != 0)
     {
-        void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m28, apArg2, 0);
+        void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m28, name, 0);
         if (result != 0)
         {
             return result;
         }
-        void* result2 = apArg1->m_reg_m_pntr->getClassByName(apArg2);
+        void* result2 = apArg1->m_reg_m_pntr->getClassByName(name);
         value3 = result2;
     }
     else
@@ -440,7 +440,7 @@ void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* apArg2)
     {
         value7 = 0;
     }
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m28, apArg2, value7);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m28, name, value7);
     return value7;
 }
 }   // namespace ns_hkDataWorldNative_findClass
@@ -481,14 +481,14 @@ extern int hkMemoryRouter_s_memoryRouter;
 Object4* hkDataObjectNative_ctor(void*, void*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*, void*);
 
-void* hkDataWorldNative_findObject(void* apArg1, Object3* apArg2, void* apArg3)
+void* hkDataWorldNative_findObject(void* apArg1, Object3* apArg2, void* handle)
 {
-    Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, apArg3));
+    Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, handle));
     void* result2 = result->m58->vf1(0x30);
     Object4* value4 = (Object4*)result2;
     if (result2 != 0)
     {
-        Object4* result3 = (Object4*)(hkDataObjectNative_ctor(result2, apArg3, apArg1));
+        Object4* result3 = (Object4*)(hkDataObjectNative_ctor(result2, handle, apArg1));
         value4 = result3;
     }
     apArg2->m0 = value4;
@@ -512,12 +512,12 @@ struct StackObj20
 
 void hkNativeDataObjectImplCreate(void*, void*, int);
 
-void hkDataWorldNative_wrapObject(void* apArg1, void* apArg2, void* apArg3)
+void hkDataWorldNative_wrapObject(void* apArg1, void* object, void* klass)
 {
-    StackObj20 tmp;
-    tmp.m0 = apArg2;
-    tmp.m8 = apArg3;
-    hkNativeDataObjectImplCreate(&tmp, apArg1, 0);
+    StackObj20 v;
+    v.m0 = object;
+    v.m8 = klass;
+    hkNativeDataObjectImplCreate(&v, apArg1, 0);
 }
 }   // namespace ns_hkDataWorldNative_wrapObject
 
@@ -632,17 +632,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkDataWorldNative::setClassRegistry(void* apArg2)
+void hkDataWorldNative::setClassRegistry(void* r)
 {
-    if (0 != apArg2)
+    if (0 != r)
     {
-        HkAddReference(apArg2);
+        HkAddReference(r);
     }
     if (0 != (&m_reg)[0])
     {
         HkRemoveReference((&m_reg)[0]);
     }
-    (&m_reg)[0] = apArg2;
+    (&m_reg)[0] = r;
 }
 }   // namespace ns_hkDataWorldNative_setClassRegistry
 
@@ -701,17 +701,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkDataWorldNative::setVtableRegistry(void* apArg2)
+void hkDataWorldNative::setVtableRegistry(void* vt)
 {
-    if (apArg2 != 0)
+    if (vt != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(vt);
     }
     if (m_vtable)
     {
         HkRemoveReference(m_vtable);
     }
-    m_vtable = apArg2;
+    m_vtable = vt;
 }
 }   // namespace ns_hkDataWorldNative_setVtableRegistry
 
@@ -902,21 +902,21 @@ struct hkDataWorldNative
 
 extern unsigned char hkDataArrayNative_vftable[];
 
-hkDataArrayNative* hkDataArrayNative_ctor(hkDataArrayNative* apArg1, hkDataWorldNative* apArg2, void* apArg3, int apArg4, int apArg5, int apArg6, int apArg7, void* apArg8, int apArg9, void* apArg10)
+hkDataArrayNative* hkDataArrayNative_ctor(hkDataArrayNative* apArg1, hkDataWorldNative* world, void* address, int arraySize, int elementStride, int type, int subType, void* klass, int tupleCount, void* arrayObject)
 {
-    apArg1->m_world = apArg2;
-    apArg1->m_address = apArg3;
-    apArg1->m_arraySize = apArg4;
+    apArg1->m_world = world;
+    apArg1->m_address = address;
+    apArg1->m_arraySize = arraySize;
     apArg1->m_memSizeAndExternalCount = 0xffff0000;
     apArg1->m_count = 0;
-    apArg1->m_nativeSubType = apArg7;
-    apArg1->m_class = apArg8;
-    apArg1->m_nativeType = apArg6;
+    apArg1->m_nativeSubType = subType;
+    apArg1->m_class = klass;
+    apArg1->m_nativeType = type;
     apArg1->m0 = hkDataArrayNative_vftable;
-    apArg1->m_elementStride = apArg5;
-    apArg1->m_tupleCount = apArg9;
-    apArg1->m_arrayObject = apArg10;
-    apArg1->m_dataType = apArg2->getTypeFromMemberType(apArg6, apArg7, apArg8, apArg9);
+    apArg1->m_elementStride = elementStride;
+    apArg1->m_tupleCount = tupleCount;
+    apArg1->m_arrayObject = arrayObject;
+    apArg1->m_dataType = world->getTypeFromMemberType(type, subType, klass, tupleCount);
     return apArg1;
 }
 }   // namespace ns_hkDataArrayNative_ctor
@@ -1403,11 +1403,11 @@ void* hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldN
             void* found = hkClassMember_getAttribute(mem, s_hkDataObjectTupeAttributeID);
             if (found != nullptr)
             {
-                LocalKey key;
-                hkClassMemberAccessor_ctor_hkVariant(&key, found, "typeName");
+                LocalKey attrTypeName;
+                hkClassMemberAccessor_ctor_hkVariant(&attrTypeName, found, "typeName");
                 hkClassNameRegistry* factory = world->m_reg;
                 void** vtable = *(void***)factory;
-                void* entry = hkClassMemberAccessor_asCstring(&key, 0);
+                void* entry = hkClassMemberAccessor_asCstring(&attrTypeName, 0);
                 target = ((void* (*)(void*, void*))vtable[5])(factory, *(void**)entry);
             }
             else
@@ -1447,9 +1447,9 @@ int hkClass_getNumDeclaredMembers(void* node);
 void* hkClass_getMember(void*,uint32_t);
 void* hkClass_getParent(void* node);
 
-void hkDataClassNative_getAllMemberHandles(const hkDataClassNative* container, NodeList* list)
+void hkDataClassNative_getAllMemberHandles(const hkDataClassNative* container, NodeList* handles)
 {
-    void** end = list->items + list->count;
+    void** end = handles->items + handles->count;
     void* node = container->m_class;
     while (node != 0)
     {
@@ -1533,10 +1533,10 @@ struct hkDataArrayNative {
 uint16_t* hkClassMember_getClassMemberTypeProperties(uint32_t);
 void hkString_memCpy(void*, const uint16_t*, int32_t);
 
-void hkDataArrayNative_setAll_hkClassMember(hkDataArrayNative* object, int mode, void* data, int count)
+void hkDataArrayNative_setAll_hkClassMember(hkDataArrayNative* object, int type, void* v, int n)
 {
-    int effectiveMode = mode;
-    if (mode == 4)
+    int effectiveMode = type;
+    if (type == 4)
     {
         uint32_t current = object->m_nativeType;
         if (current == 1)
@@ -1547,9 +1547,9 @@ void hkDataArrayNative_setAll_hkClassMember(hkDataArrayNative* object, int mode,
 
     if (effectiveMode == object->m_nativeType)
     {
-        object->getInfo(count);
+        object->getInfo(n);
         Info* info = reinterpret_cast<Info*>(hkClassMember_getClassMemberTypeProperties(effectiveMode));
-        hkString_memCpy(object->m_address, reinterpret_cast<const uint16_t*>(data), info->value * count);
+        hkString_memCpy(object->m_address, reinterpret_cast<const uint16_t*>(v), info->value * n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_hkClassMember
@@ -1950,12 +1950,12 @@ void hkClassMemberAccessor_ctor_hkClassMember(LockGuard* guard, void* value, voi
 void* hkClassMemberAccessor_getAddress(LockGuard* guard);
 void hkVariantDataUtil_getReal(uint32_t flag, void* result);
 
-void hkDataObjectNative_asReal(hkDataObjectNative* owner, hkDataObjectNative* config)
+void hkDataObjectNative_asReal(hkDataObjectNative* owner, hkDataObjectNative* handle)
 {
-    LockGuard guard;
-    hkClassMemberAccessor_ctor_hkClassMember(&guard, owner->value, config);
-    uint8_t flag = config->flag;
-    void* result = hkClassMemberAccessor_getAddress(&guard);
+    LockGuard acc;
+    hkClassMemberAccessor_ctor_hkClassMember(&acc, owner->value, handle);
+    uint8_t flag = handle->flag;
+    void* result = hkClassMemberAccessor_getAddress(&acc);
     hkVariantDataUtil_getReal(flag, result);
 }
 }   // namespace ns_hkDataObjectNative_asReal
@@ -2110,14 +2110,14 @@ void hkVariantDataUtil_getReals(int, int, void*, void*);
 void hkClassMemberAccessor_ctor_hkClassMember(void*, void*, void*);
 void* hkClassMemberAccessor_getAddress(void*);
 
-void hkDataObjectNative_asVec(hkDataObjectNative* apArg1, Object2* apArg2)
+void hkDataObjectNative_asVec(hkDataObjectNative* apArg1, Object2* handle)
 {
-    unsigned char tmp[16];
-    hkClassMemberAccessor_ctor_hkClassMember(tmp, apArg1->m_object_m_variant_m_object, apArg2);
-    int value2 = apArg2->m18;
+    unsigned char acc[16];
+    hkClassMemberAccessor_ctor_hkClassMember(acc, apArg1->m_object_m_variant_m_object, handle);
+    int value2 = handle->m18;
     hkDataWorldNative* value3 = apArg1->m20;
-    void* result2 = hkClassMemberAccessor_getAddress(tmp);
-    int result3 = hkClassMember_getCstyleArraySize(apArg2);
+    void* result2 = hkClassMemberAccessor_getAddress(acc);
+    int result3 = hkClassMember_getCstyleArraySize(handle);
     hkVariantDataUtil_getReals(value2, result3, result2, &value3->m158);
 }
 }   // namespace ns_hkDataObjectNative_asVec
@@ -2153,13 +2153,13 @@ void* hkVariantDataUtil_setInt_2(int, int, void*, __int64);
 void* hkClassMemberAccessor_ctor_hkClassMember(void*, void*, void*);
 void* hkClassMemberAccessor_getAddress(void*);
 
-void hkDataObjectNative_assign_int(hkDataObjectNative* apArg1, Object2* apArg2, int apArg3)
+void hkDataObjectNative_assign_int(hkDataObjectNative* apArg1, Object2* handle, int valueIn)
 {
-    unsigned char tmp[16];
-    hkClassMemberAccessor_ctor_hkClassMember(tmp, apArg1->m10, apArg2);
-    int value2 = apArg2->m19;
-    int value3 = apArg2->m18;
-    hkVariantDataUtil_setInt_2(value3, value2, (hkClassMemberAccessor_getAddress(tmp)), (__int64)apArg3);
+    unsigned char acc[16];
+    hkClassMemberAccessor_ctor_hkClassMember(acc, apArg1->m10, handle);
+    int value2 = handle->m19;
+    int value3 = handle->m18;
+    hkVariantDataUtil_setInt_2(value3, value2, (hkClassMemberAccessor_getAddress(acc)), (__int64)valueIn);
 }
 }   // namespace ns_hkDataObjectNative_assign_int
 
@@ -2187,13 +2187,13 @@ void hkClassMemberAccessor_ctor_hkClassMember(Local* local, void* data, Arg* arg
 void* hkClassMemberAccessor_getAddress(Local* local);
 void hkVariantDataUtil_setReal(int flag, void* result, float value);
 
-void hkDataObjectNative_assign_float(hkDataObjectNative* self, Arg* arg, float value)
+void hkDataObjectNative_assign_float(hkDataObjectNative* self, Arg* handle, float r)
 {
-    Local local;
-    hkClassMemberAccessor_ctor_hkClassMember(&local, self->unk10, arg);
-    uint8_t flag = arg->unk18;
-    void* result = hkClassMemberAccessor_getAddress(&local);
-    hkVariantDataUtil_setReal(flag, result, value);
+    Local acc;
+    hkClassMemberAccessor_ctor_hkClassMember(&acc, self->unk10, handle);
+    uint8_t flag = handle->unk18;
+    void* result = hkClassMemberAccessor_getAddress(&acc);
+    hkVariantDataUtil_setReal(flag, result, r);
 }
 }   // namespace ns_hkDataObjectNative_assign_float
 
@@ -2241,25 +2241,25 @@ void* hkClassMemberAccessor_getAddress(Local* local);
 void* hkClassMember_getClass(Item* item);
 void* hkVariantDataUtil_setPointer(void* first, void* second, void* value, bool flag);
 
-void* hkDataObjectNative_assign_hkDataObjectImpl(hkDataObjectNative* context, Item* item, Holder* holder)
+void* hkDataObjectNative_assign_hkDataObjectImpl(hkDataObjectNative* context, Item* handle, Holder* val)
 {
-    bool flag = ((item->flags >> 9) & 1) == 0;
-    Local local;
-    hkClassMemberAccessor_ctor_hkClassMember(&local, context->source, item);
+    bool flag = ((handle->flags >> 9) & 1) == 0;
+    Local mem;
+    hkClassMemberAccessor_ctor_hkClassMember(&mem, context->source, handle);
 
-    if (holder != 0) {
-        void* first = holder->first;
-        void* second = holder->second;
-        void* value = hkClassMemberAccessor_getAddress(&local);
+    if (val != 0) {
+        void* first = val->first;
+        void* second = val->second;
+        void* value = hkClassMemberAccessor_getAddress(&mem);
         return hkVariantDataUtil_setPointer(second, first, value, flag);
     }
 
-    void* found = hkClassMember_getClass(item);
+    void* found = hkClassMember_getClass(handle);
     if (found == 0)
         return 0;
 
-    void* value = hkClassMemberAccessor_getAddress(&local);
-    void* owner = hkClassMember_getClass(item);
+    void* value = hkClassMemberAccessor_getAddress(&mem);
+    void* owner = hkClassMember_getClass(handle);
     return hkVariantDataUtil_setPointer(owner, 0, value, flag);
 }
 }   // namespace ns_hkDataObjectNative_assign_hkDataObjectImpl
@@ -2285,12 +2285,12 @@ void hkClassMemberAccessor_ctor_hkClassMember(void* local, void* text, void* sou
 uint64_t hkClassMemberAccessor_getAddress(void* local);
 void hkVariantDataUtil_setString(uint32_t flag, uint64_t value, void* output);
 
-void hkDataObjectNative_assign_char(hkDataObjectNative* holder, ByteRecord* record, void* output)
+void hkDataObjectNative_assign_char(hkDataObjectNative* holder, ByteRecord* handle, void* output)
 {
-    uint64_t local[2];
-    hkClassMemberAccessor_ctor_hkClassMember(local, holder->text, record);
-    uint32_t flag = record->flag;
-    uint64_t value = hkClassMemberAccessor_getAddress(local);
+    uint64_t acc[2];
+    hkClassMemberAccessor_ctor_hkClassMember(acc, holder->text, handle);
+    uint32_t flag = handle->flag;
+    uint64_t value = hkClassMemberAccessor_getAddress(acc);
     hkVariantDataUtil_setString(flag, value, output);
 }
 }   // namespace ns_hkDataObjectNative_assign_char
@@ -2317,14 +2317,14 @@ void hkVariantDataUtil_setReals(int, int, void*, void*, int);
 void hkClassMemberAccessor_ctor_hkClassMember(void*, void*, void*, int);
 void* hkClassMemberAccessor_getAddress(void*);
 
-void hkDataObjectNative_assign_float_int(hkDataObjectNative* apArg1, Object2* apArg2, void* apArg3, int apArg4)
+void hkDataObjectNative_assign_float_int(hkDataObjectNative* apArg1, Object2* handle, void* r, int nreal)
 {
-    unsigned char tmp[16];
-    hkClassMemberAccessor_ctor_hkClassMember(tmp, apArg1->m_object_m_variant_m_object, apArg2, apArg4);
-    int value2 = apArg2->m18;
-    void* result2 = hkClassMemberAccessor_getAddress(tmp);
-    int result3 = hkClassMember_getCstyleArraySize(apArg2);
-    hkVariantDataUtil_setReals(value2, result3, apArg3, result2, apArg4);
+    unsigned char acc[16];
+    hkClassMemberAccessor_ctor_hkClassMember(acc, apArg1->m_object_m_variant_m_object, handle, nreal);
+    int value2 = handle->m18;
+    void* result2 = hkClassMemberAccessor_getAddress(acc);
+    int result3 = hkClassMember_getCstyleArraySize(handle);
+    hkVariantDataUtil_setReals(value2, result3, r, result2, nreal);
 }
 }   // namespace ns_hkDataObjectNative_assign_float_int
 
@@ -2401,15 +2401,15 @@ void hkVariantDataUtil_setInt_2(int, int, void*, void*);
 void hkClassMemberAccessor_ctor_hkClassMember(void*, void*, void*);
 void* hkClassMemberAccessor_getAddress(void*);
 
-void hkDataObjectNative_assign_int64(hkDataObjectNative* apArg1, Object2* apArg2, void* apArg3)
+void hkDataObjectNative_assign_int64(hkDataObjectNative* apArg1, Object2* handle, void* valueIn)
 {
-    unsigned char tmp[16];
+    unsigned char acc[16];
     auto t1 = apArg1->m10;
-    hkClassMemberAccessor_ctor_hkClassMember(tmp, t1, apArg2);
-    int value3 = apArg2->m19;
-    int value2 = apArg2->m18;
-    void* result2 = hkClassMemberAccessor_getAddress(tmp);
-    hkVariantDataUtil_setInt_2(value2, value3, result2, apArg3);
+    hkClassMemberAccessor_ctor_hkClassMember(acc, t1, handle);
+    int value3 = handle->m19;
+    int value2 = handle->m18;
+    void* result2 = hkClassMemberAccessor_getAddress(acc);
+    hkVariantDataUtil_setInt_2(value2, value3, result2, valueIn);
 }
 }   // namespace ns_hkDataObjectNative_assign_int64
 
@@ -2491,9 +2491,9 @@ struct hkDataClassNative
 
 void hkDataClassNative_fillMemberInfo_hkDataClassImpl(hkDataClassNative*, void*, void*, void*);
 
-void hkDataClassNative::fillMemberInfo(void* apArg2, void* apArg3)
+void hkDataClassNative::fillMemberInfo(void* mem, void* info)
 {
-    hkDataClassNative_fillMemberInfo_hkDataClassImpl(this, m_world, apArg2, apArg3);
+    hkDataClassNative_fillMemberInfo_hkDataClassImpl(this, m_world, mem, info);
 }
 }   // namespace ns_hkDataClassNative_fillMemberInfo_hkDataObjectNative
 
@@ -2557,9 +2557,9 @@ void hkDataClassNative_fillMemberInfo_hkDataClassImpl(hkDataClassNative* context
 void* hkClass_getDeclaredDefault(Worker* worker, int index);
 void* hkClass_getParent(void*);
 
-void hkDataClassNative_getAllMemberInfo(hkDataClassNative* context, OutputArray* output)
+void hkDataClassNative_getAllMemberInfo(hkDataClassNative* context, OutputArray* infos)
 {
-    hkDataClass_MemberInfo* end = output->elements + output->count;
+    hkDataClass_MemberInfo* end = infos->elements + infos->count;
     Worker* worker = context->m_class;
     if (!worker)
         return;
@@ -2783,9 +2783,9 @@ struct hkDataObjectNative
 
 void hkDataClassNative_fillMemberInfo_hkDataClassImpl(int, void*, void*, void*);
 
-void hkDataObjectNative_getMemberInfo(hkDataObjectNative* apArg1, void* apArg2, void* apArg3)
+void hkDataObjectNative_getMemberInfo(hkDataObjectNative* apArg1, void* handle, void* infoOut)
 {
-    hkDataClassNative_fillMemberInfo_hkDataClassImpl(0, apArg1->m20, apArg2, apArg3);
+    hkDataClassNative_fillMemberInfo_hkDataClassImpl(0, apArg1->m20, handle, infoOut);
 }
 }   // namespace ns_hkDataObjectNative_getMemberInfo
 
@@ -2845,9 +2845,9 @@ struct ResultPair {
 
 void* hkClass_getMember(void* arg, uint32_t flags);
 
-ResultPair* hkDataObjectNative_getMemberValue(SourceObject* self, ResultPair* result, uint32_t flags)
+ResultPair* hkDataObjectNative_getMemberValue(SourceObject* self, ResultPair* result, uint32_t it)
 {
-    void* value = hkClass_getMember(self->field18, flags);
+    void* value = hkClass_getMember(self->field18, it);
     result->owner = self;
     result->value = value;
     return result;
@@ -3143,12 +3143,12 @@ struct Work
 void hkClassMemberAccessor_ctor_hkVariant(void* output, void* input, void* arg);
 uint8_t* hkClassMemberAccessor_isOk(LookupKey*,LookupResult*);
 
-int hkDataObjectNative_hasMember(hkDataObjectNative* source, void* arg)
+int hkDataObjectNative_hasMember(hkDataObjectNative* source, void* name)
 {
-    Work work;
+    Work mem;
     Scratch scratch;
-    hkClassMemberAccessor_ctor_hkVariant(&work, &source->m_object_m_variant_m_object, arg);
-    uint8_t* result = hkClassMemberAccessor_isOk((LookupKey*)&work, (LookupResult*)&scratch);
+    hkClassMemberAccessor_ctor_hkVariant(&mem, &source->m_object_m_variant_m_object, name);
+    uint8_t* result = hkClassMemberAccessor_isOk((LookupKey*)&mem, (LookupResult*)&scratch);
     return *result != 0;
 }
 }   // namespace ns_hkDataObjectNative_hasMember
@@ -3173,12 +3173,12 @@ struct LookupResult {
 void hkClassMemberAccessor_ctor_hkClassMember(LookupKey* key, uint64_t value, void* auxiliary);
 uint8_t* hkClassMemberAccessor_isOk(LookupKey* key, LookupResult* result);
 
-uint32_t hkDataObjectNative_isSet(hkDataObjectNative* source, void* auxiliary)
+uint32_t hkDataObjectNative_isSet(hkDataObjectNative* source, void* handle)
 {
-    LookupKey key;
+    LookupKey acc;
     LookupResult result;
-    hkClassMemberAccessor_ctor_hkClassMember(&key, source->unk10, auxiliary);
-    return *hkClassMemberAccessor_isOk(&key, &result) != 0;
+    hkClassMemberAccessor_ctor_hkClassMember(&acc, source->unk10, handle);
+    return *hkClassMemberAccessor_isOk(&acc, &result) != 0;
 }
 }   // namespace ns_hkDataObjectNative_isSet
 
@@ -3187,22 +3187,22 @@ namespace ns_hkDataClassNative_isSuperClass {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
-uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,int64_t *argument3)
+uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,int64_t *k)
 {
   int strCmp;
   uint64_t value2;
   uint64_t value3;
 
   while( true ) {
-    if (argument3 == (int64_t *)0x0) {
+    if (k == (int64_t *)0x0) {
       *argument2 = 0;
       return argument2;
     }
     value2 = ((Callback1R)(*(uint64_t *)(*argument1 + 0x10)))((uint64_t)(argument1));
-    value3 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x10)))((uint64_t)(argument3));
+    value3 = ((Callback1R)(*(uint64_t *)(*k + 0x10)))((uint64_t)(k));
     strCmp = (int)hkString_strCmp((uint64_t)(value3), (uint64_t)(value2));
     if (strCmp == 0) break;
-    argument3 = (int64_t *)((Callback1R)(*(uint64_t *)(*argument3 + 0x20)))((uint64_t)(argument3));
+    k = (int64_t *)((Callback1R)(*(uint64_t *)(*k + 0x20)))((uint64_t)(k));
   }
   *argument2 = 1;
   return argument2;
@@ -3317,11 +3317,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -3347,9 +3347,9 @@ struct hkDataArrayNative
 
 void* hkVariantDataUtil_reserveArray(void*, int, void*, int);
 
-void hkDataArrayNative_reserve(hkDataArrayNative* apArg1, int apArg2)
+void hkDataArrayNative_reserve(hkDataArrayNative* apArg1, int n)
 {
-    apArg1->m_address = hkVariantDataUtil_reserveArray(apArg1->m_arrayObject, apArg1->m_nativeType, apArg1->m_class, apArg2);
+    apArg1->m_address = hkVariantDataUtil_reserveArray(apArg1->m_arrayObject, apArg1->m_nativeType, apArg1->m_class, n);
 }
 }   // namespace ns_hkDataArrayNative_reserve
 
@@ -3381,12 +3381,12 @@ struct hkDataArrayNative {
 uint16_t* hkClassMember_getClassMemberTypeProperties(uint32_t);
 void hkString_memCpy(void*, const uint16_t*, int32_t);
 
-void hkDataArrayNative_setAll_signed(hkDataArrayNative* object, void* source, int count)
+void hkDataArrayNative_setAll_signed(hkDataArrayNative* object, void* v, int n)
 {
     if (object->m_nativeType == 3) {
-        object->setSize(count);
+        object->setSize(n);
         FormatInfo* info = reinterpret_cast<FormatInfo*>(hkClassMember_getClassMemberTypeProperties(3));
-        hkString_memCpy(object->m_address, reinterpret_cast<const uint16_t*>(source), info->elementSize * count);
+        hkString_memCpy(object->m_address, reinterpret_cast<const uint16_t*>(v), info->elementSize * n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_signed
@@ -3555,13 +3555,13 @@ struct ScaleData {
 uint16_t* hkClassMember_getClassMemberTypeProperties(uint32_t index);
 void hkString_memCpy(void* receiver, const uint16_t* source, int32_t scale);
 
-void hkDataArrayNative_setAll_short(hkDataArrayNative* context, const uint16_t* source, int factor)
+void hkDataArrayNative_setAll_short(hkDataArrayNative* context, const uint16_t* v, int n)
 {
     if (context->m_nativeType == 5)
     {
-        uint16_t* base = context->setSize(factor);
+        uint16_t* base = context->setSize(n);
         uint16_t* scaled = hkClassMember_getClassMemberTypeProperties(5);
-        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)context)->m_address, source, (int32_t)*(int16_t*)((char*)scaled + 0x10) * (int32_t)factor);
+        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)context)->m_address, v, (int32_t)*(int16_t*)((char*)scaled + 0x10) * (int32_t)n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_short
@@ -3593,12 +3593,12 @@ struct Object2
 void hkString_memCpy(void*, void*, int);
 Object2* hkClassMember_getClassMemberTypeProperties(int);
 
-void hkDataArrayNative_setAll_ushort(hkDataArrayNative* apArg1, void* apArg2, int apArg3)
+void hkDataArrayNative_setAll_ushort(hkDataArrayNative* apArg1, void* v, int n)
 {
     if (apArg1->m_nativeType == 6)
     {
-        apArg1->setSize(apArg3, apArg3);
-        hkString_memCpy(apArg1->m_address, apArg2, hkClassMember_getClassMemberTypeProperties(6)->m10 * apArg3);
+        apArg1->setSize(n, n);
+        hkString_memCpy(apArg1->m_address, v, hkClassMember_getClassMemberTypeProperties(6)->m10 * n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_ushort
@@ -3628,17 +3628,17 @@ struct hkDataArrayNative {
 uint16_t* hkClassMember_getClassMemberTypeProperties(uint32_t);
 void hkString_memCpy(void*,const uint16_t*,int32_t);
 
-void hkDataArrayNative_setAll_hkDataObjectNative(hkDataArrayNative* object, void* src, int count)
+void hkDataArrayNative_setAll_hkDataObjectNative(hkDataArrayNative* object, void* v, int n)
 {
     if (object->m_nativeType != 7)
         return;
 
     Vtable* vtable = object->vtable;
-    vtable->unk20(object, count);
+    vtable->unk20(object, n);
 
     FormatInfo* info = (FormatInfo*)hkClassMember_getClassMemberTypeProperties(7);
-    int size = info->elementSize * count;
-    hkString_memCpy(object->m_address, (const uint16_t*)src, size);
+    int size = info->elementSize * n;
+    hkString_memCpy(object->m_address, (const uint16_t*)v, size);
 }
 }   // namespace ns_hkDataArrayNative_setAll_hkDataObjectNative
 
@@ -3673,12 +3673,12 @@ Object2* hkClassMember_getClassMemberTypeProperties(int);
 
 // src: PC_PDB_2019 names this hkDataArrayNative::setAll(const unsigned int*, int); that member name is already bound to
 // another overload's address in the shared map, so the placeholder stays
-void hkDataArrayNative_setAll_uint(hkDataArrayNative* apArg1, void* apArg2, int apArg3)
+void hkDataArrayNative_setAll_uint(hkDataArrayNative* apArg1, void* v, int n)
 {
     if (apArg1->m_nativeType == 8)
     {
-        apArg1->setSize(apArg3);
-        hkString_memCpy(apArg1->m_address, apArg2, hkClassMember_getClassMemberTypeProperties(8)->m10 * apArg3);
+        apArg1->setSize(n);
+        hkString_memCpy(apArg1->m_address, v, hkClassMember_getClassMemberTypeProperties(8)->m10 * n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_uint
@@ -3712,13 +3712,13 @@ struct Mesh {
 void hkString_memCpy(void*,const uint16_t*,int32_t);
 uint16_t* hkClassMember_getClassMemberTypeProperties(uint32_t);
 
-void hkDataArrayNative_setAll_float(hkDataArrayNative* source, void* target, int scale)
+void hkDataArrayNative_setAll_float(hkDataArrayNative* source, void* v, int n)
 {
     Mesh* mesh = (Mesh*)source;
     if (mesh->kind == 0xb) {
-        uint16_t* table = source->setSize(scale);
+        uint16_t* table = source->setSize(n);
         void* lookup = hkClassMember_getClassMemberTypeProperties(0xb);
-        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)source)->m_address, (const uint16_t*)target, (int16_t)((uint16_t*)lookup)[8] * (int)scale);
+        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)source)->m_address, (const uint16_t*)v, (int16_t)((uint16_t*)lookup)[8] * (int)n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_float
@@ -3774,12 +3774,12 @@ Object2* hkClassMember_getClassMemberTypeProperties(int);
 
 // src: PC_PDB_2019 names this hkDataArrayNative::setAll(const hkHalf*, int); that member name is already bound to
 // another overload's address in the shared map, so the placeholder stays
-void hkDataArrayNative_setAll_hkHalf(hkDataArrayNative* apArg1, void* apArg2, int apArg3)
+void hkDataArrayNative_setAll_hkHalf(hkDataArrayNative* apArg1, void* v, int n)
 {
     if (apArg1->m_nativeType == 0x20)
     {
-        apArg1->setSize(apArg3);
-        hkString_memCpy(apArg1->m_address, apArg2, hkClassMember_getClassMemberTypeProperties(0x20)->m10 * apArg3);
+        apArg1->setSize(n);
+        hkString_memCpy(apArg1->m_address, v, hkClassMember_getClassMemberTypeProperties(0x20)->m10 * n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_hkHalf
@@ -3805,12 +3805,12 @@ struct TypeInfo {
 uint16_t* hkClassMember_getClassMemberTypeProperties(uint32_t);
 void hkString_memCpy(void*, const uint16_t*, int32_t);
 
-void hkDataArrayNative_setAll_int64(hkDataArrayNative* obj, void* context, int multiplier)
+void hkDataArrayNative_setAll_int64(hkDataArrayNative* obj, void* v, int n)
 {
     if (obj->m_nativeType == 9) {
-        obj->setSize(multiplier);
+        obj->setSize(n);
         TypeInfo* info = reinterpret_cast<TypeInfo*>(hkClassMember_getClassMemberTypeProperties(9));
-        hkString_memCpy(obj->m_address, reinterpret_cast<const uint16_t*>(context), (int32_t)info->scale * (int32_t)multiplier);
+        hkString_memCpy(obj->m_address, reinterpret_cast<const uint16_t*>(v), (int32_t)info->scale * (int32_t)n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_int64
@@ -3842,12 +3842,12 @@ struct Object2
 void hkString_memCpy(void*, void*, int);
 Object2* hkClassMember_getClassMemberTypeProperties(int);
 
-void hkDataArrayNative_setAll_uint64(hkDataArrayNative* apArg1, void* apArg2, int apArg3)
+void hkDataArrayNative_setAll_uint64(hkDataArrayNative* apArg1, void* v, int n)
 {
     if (apArg1->m_nativeType == 0xa)
     {
-        apArg1->setSize(apArg3, apArg3);
-        hkString_memCpy(apArg1->m_address, apArg2, hkClassMember_getClassMemberTypeProperties(0xa)->m10 * apArg3);
+        apArg1->setSize(n, n);
+        hkString_memCpy(apArg1->m_address, v, hkClassMember_getClassMemberTypeProperties(0xa)->m10 * n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_uint64
@@ -3985,12 +3985,12 @@ public:
     void* m_arrayObject;
 };
 
-void hkDataArrayNative_setSize(hkDataArrayNative* self, int size)
+void hkDataArrayNative_setSize(hkDataArrayNative* self, int n)
 {
-    if (size != self->getSize())
+    if (n != self->getSize())
     {
         const Registry* reg = self->m_world->m_infoReg;
-        self->m_address = hkVariantDataUtil_setArraySize(reg, self->m_arrayObject, self->type, self->m_class, size);
+        self->m_address = hkVariantDataUtil_setArraySize(reg, self->m_arrayObject, self->type, self->m_class, n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setSize

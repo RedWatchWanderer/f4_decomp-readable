@@ -933,34 +933,34 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
     if (pCandidateRef->IsFurniture() && pCandidateRef->GetFirstFreeMarkerIndex(&rActor, false) == (uint32_t)-1) {
         bValid = false;
     } else if (bValid && pCandidateRef) {
-        ObjectListItem item;
-        item.pObj = apObj;
-        item.hRef = MakeRefHandle(pCandidateRef);
-        item.fDistance = rActor.GetDistanceFromReference(pCandidateRef, false, false);
+        ObjectListItem tempItem;
+        tempItem.pObj = apObj;
+        tempItem.hRef = MakeRefHandle(pCandidateRef);
+        tempItem.fDistance = rActor.GetDistanceFromReference(pCandidateRef, false, false);
         if (TESObjectREFR_HasContainer(pCandidateRef)) {
-            item.eLocation = 2;
-            item.iCount = pCandidateRef->GetInventoryObjectCount(item.pObj);
+            tempItem.eLocation = 2;
+            tempItem.iCount = pCandidateRef->GetInventoryObjectCount(tempItem.pObj);
         } else {
-            item.eLocation = 1;
-            item.iCount = 1;
+            tempItem.eLocation = 1;
+            tempItem.iCount = 1;
         }
         if (pCandidateRef == &rActor) {
-            item.eLocation = 0;
-            item.fDistance = 0.0f;
+            tempItem.eLocation = 0;
+            tempItem.fDistance = 0.0f;
         } else if (pCandidateRef->AsActor()) {
             if (pCandidateRef->QueryActorState(false)) {
-                item.eLocation = 2;
+                tempItem.eLocation = 2;
             } else {
-                item.eLocation = abWorn ? 5 : 4;
+                tempItem.eLocation = abWorn ? 5 : 4;
             }
         } else if (TESFaction* pFaction = TESObjectREFR_GetOwnerAsFaction(pCandidateRef)) {
             if (abWorn) {
-                item.eLocation = 5;
+                tempItem.eLocation = 5;
             } else {
-                item.eLocation = rActor.IsInFaction(pFaction) ? 2 : 4;
+                tempItem.eLocation = rActor.IsInFaction(pFaction) ? 2 : 4;
             }
         }
-        rObjectList.SortedInsert(item);
+        rObjectList.SortedInsert(tempItem);
     }
     return bValid;
 }
@@ -1007,17 +1007,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_ValidateAndAddToObjectListFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_ValidateAndAddToObjectListFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_c4051fff(manager, &pair);
         }
     }

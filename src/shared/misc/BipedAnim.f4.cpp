@@ -4136,12 +4136,12 @@ void BipedAnim::SetBipedAmmo(TESAmmo* apAmmo)
     {
         if (!bSkipRemovePart)
             RemovePart(&object[BIPED_OBJECT_AMMO], true);
-        NiPointer<TESObjectREFR> spActor;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spActor);
+        NiPointer<TESObjectREFR> spactorRef;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spactorRef);
         BGSKeyword* pKeyword = AmmoWornKeyword_pForm;
-        if (pKeyword && spActor)
+        if (pKeyword && spactorRef)
         {
-            TBO_InstanceData* pInstanceData = spActor->pExtraList->GetInstanceData();
+            TBO_InstanceData* pInstanceData = spactorRef->pExtraList->GetInstanceData();
             if (apAmmo->kKeywordForm.HasKeyword(pKeyword, pInstanceData))
             {
                 {
@@ -6807,11 +6807,11 @@ struct Object
     int BipedAnim_lambda_46f8217d_operator_call(Ref* ref);
 };
 
-int Object::BipedAnim_lambda_46f8217d_operator_call(Ref* ref)
+int Object::BipedAnim_lambda_46f8217d_operator_call(Ref* apGeom)
 {
-    if (ref && ref->unk140)
+    if (apGeom && apGeom->unk140)
     {
-        NiObjectNET_SetName_2(ref, StripFaceBonesName(ref->name));
+        NiObjectNET_SetName_2(apGeom, StripFaceBonesName(apGeom->name));
     }
     return 0;
 }
@@ -6830,11 +6830,11 @@ struct BSGeometry
 BSFixedString StripFaceBonesName(const void* name);
 void          NiObjectNET_SetName_2(BSGeometry* ref, const BSFixedString& name);
 
-int BipedAnim_lambda_46f8217d_helper_func_cdecl(BSGeometry* ref)
+int BipedAnim_lambda_46f8217d_helper_func_cdecl(BSGeometry* apGeom)
 {
-    if (ref && ref->spSkinInstance)
+    if (apGeom && apGeom->spSkinInstance)
     {
-        NiObjectNET_SetName_2(ref, StripFaceBonesName(ref->name));
+        NiObjectNET_SetName_2(apGeom, StripFaceBonesName(apGeom->name));
     }
     return 0;
 }
@@ -8062,7 +8062,7 @@ public:
 
 // src: PC_PDB_2019 0x1401c80e0
 template <>
-uint32_t BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(const BGSObjectInstance& value)
+uint32_t BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(const BGSObjectInstance& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -8070,7 +8070,7 @@ uint32_t BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(const BGSObject
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSObjectInstance));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSObjectInstance*>(data) + index) BGSObjectInstance(value);
+        new (static_cast<BGSObjectInstance*>(data) + index) BGSObjectInstance(aValue);
     }
     return index;
 }

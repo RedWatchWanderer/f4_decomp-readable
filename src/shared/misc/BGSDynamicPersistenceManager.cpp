@@ -35,10 +35,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDynamicPersistenceManager_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSDynamicPersistenceManager_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -51,10 +51,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDynamicPersistenceManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSDynamicPersistenceManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -207,9 +207,9 @@ public:
     void Cancel(int32_t state, void* data);   // IOTask slot 04 of the symbol map's QueuedPromoteReferencesTask vtable
 };
 
-void QueuedPromoteReferencesTask::Cancel(int32_t state, void*)
+void QueuedPromoteReferencesTask::Cancel(int32_t aePreviousState, void*)
 {
-    if (state != 5)
+    if (aePreviousState != 5)
         BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->BGSDynamicPersistenceManager_RemoveTask(this);
 }
 }   // namespace ns_QueuedPromoteReferencesTask_Cancel
@@ -524,12 +524,12 @@ struct BGSDynamicPersistenceManager
     BSSpinLock lock;
 };
 
-void BGSDynamicPersistenceManager::BGSDynamicPersistenceManager_RemoveTask(QueuedPromoteReferencesTask* a_item)
+void BGSDynamicPersistenceManager::BGSDynamicPersistenceManager_RemoveTask(QueuedPromoteReferencesTask* apTask)
 {
     ScopedSpinLock guard(&lock);
     int found = -1;
     for (uint32_t i = 0; i < base.size && found == -1; ++i) {
-        if (static_cast<void**>(allocator.data)[i] == a_item) {
+        if (static_cast<void**>(allocator.data)[i] == apTask) {
             found = i;
         }
     }
@@ -652,12 +652,12 @@ void BGSDynamicPersistenceManager::RunQueuedTasks()
 {
     BGSDynamicPersistenceManager_Pause(this);
     lock.Lock(0);
-    ScrapPtrArray items;
-    BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(&items, this);
+    ScrapPtrArray currentTaskArray;
+    BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(&currentTaskArray, this);
     lock.Unlock();
 
-    for (uint32_t i = 0; i < items.base.size; ++i) {
-        Item** data = (Item**)items.data;
+    for (uint32_t i = 0; i < currentTaskArray.base.size; ++i) {
+        Item** data = (Item**)currentTaskArray.data;
         Item* item = data[i];
         if (item->state != 6) {
             item->Start();
@@ -667,9 +667,9 @@ void BGSDynamicPersistenceManager::RunQueuedTasks()
     if (AtomicDecrement(&refCount) == 0)
         BGSDynamicPersistenceManager_QueuePausedTasks(this);
 
-    if (items.data) {
-        Item** p = (Item**)items.data;
-        uint32_t count = items.base.size;
+    if (currentTaskArray.data) {
+        Item** p = (Item**)currentTaskArray.data;
+        uint32_t count = currentTaskArray.base.size;
         if (count) {
         for (uint64_t n = count; n; --n, ++p) {
             Item* item = *p;
@@ -677,10 +677,10 @@ void BGSDynamicPersistenceManager::RunQueuedTasks()
                 item->Release0(1);
         }
         }
-        items.Deallocate();
-        items.base.size = 0;
+        currentTaskArray.Deallocate();
+        currentTaskArray.base.size = 0;
     }
-    BSTArrayBase_dtor(&items.base);
+    BSTArrayBase_dtor(&currentTaskArray.base);
 }
 }   // namespace ns_BGSDynamicPersistenceManager_RunQueuedTasks
 
@@ -781,10 +781,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDynamicPersistenceManager_lambda_bc1ff12e_operator_call(const uint32_t& key, void* const& item)
+bool BGSDynamicPersistenceManager_lambda_bc1ff12e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -797,10 +797,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDynamicPersistenceManager_lambda_f8b0ce1b_operator_call(const uint32_t& key, void* const& item)
+bool BGSDynamicPersistenceManager_lambda_f8b0ce1b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -813,10 +813,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDynamicPersistenceManager_lambda_030f33e1_operator_call(void* context, ManagedObject* const& object)
+bool BGSDynamicPersistenceManager_lambda_030f33e1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -833,10 +833,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDynamicPersistenceManager_lambda_030f33e1_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDynamicPersistenceManager_lambda_030f33e1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -851,9 +851,9 @@ namespace ns_BGSDynamicPersistenceManager_lambda_b2c00633_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSDynamicPersistenceManager_lambda_b2c00633_operator_call(void*, void* entry)
+bool BGSDynamicPersistenceManager_lambda_b2c00633_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDynamicPersistenceManager_lambda_b2c00633_operator_call
@@ -875,12 +875,12 @@ namespace ns_BGSDynamicPersistenceManager_lambda_94d1aa38_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -911,10 +911,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSDynamicPersistenceManager_lambda_9bd1df53_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSDynamicPersistenceManager_lambda_9bd1df53_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSDynamicPersistenceManager_lambda_9bd1df53_operator_call
@@ -1077,12 +1077,12 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_QueuedPromoteReferencesTask(ObjectPointerArray* array, QueuedPromoteReferencesTask* object)
+uint32_t BSTArray_Add_QueuedPromoteReferencesTask(ObjectPointerArray* array, QueuedPromoteReferencesTask* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
     if (index != uint32_t(-1))
-        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(object);
+        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_QueuedPromoteReferencesTask
@@ -1145,10 +1145,10 @@ void BSTBTreePolicy_ClearNode_uint_BSTScrapSet(NodeContainer* container, TreeNod
 void BSTObjectArenaScrapAlloc_Deallocate(NodeContainer* container, ListNode* node);
 
 // Clears the tree, optionally releases the pending node list, then resets the count.
-void BSTBTreePolicy_ClearEachImpl_uint_BSTScrapSet(NodeContainer* container, void* context, bool releaseNodes)
+void BSTBTreePolicy_ClearEachImpl_uint_BSTScrapSet(NodeContainer* container, void* arFunctor, bool abFreeMemory)
 {
-	BSTBTreePolicy_ClearNode_uint_BSTScrapSet(container, &container->root, context, releaseNodes);
-	if (releaseNodes)
+	BSTBTreePolicy_ClearNode_uint_BSTScrapSet(container, &container->root, arFunctor, abFreeMemory);
+	if (abFreeMemory)
 	{
 		ListNode* node = container->pending;
 		while (node)
@@ -1187,31 +1187,31 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_uint_BSTScrapSet(Pool* pool, Node** slot, void* context, bool release) {
-  Node* node = *slot;
+int BSTBTreePolicy_ClearNode_uint_BSTScrapSet(Pool* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
+  Node* node = *appNode;
   if (node != nullptr) {
     unsigned int count = node->count_0x68;
     if (count != 0) {
       Node** cursor = node->children_0x20;
       do {
-        BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, cursor, context, release);
+        BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, cursor, arFunctor, abFreeMemory);
         ++cursor;
       } while (--count != 0);
-      BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, cursor, context, release);
+      BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, cursor, arFunctor, abFreeMemory);
     }
-    if (release) {
+    if (abFreeMemory) {
       BSTObjectArenaScrapAlloc_Deallocate(pool, node);
       pool->used_bytes_0x0c -= 8;
-      *slot = nullptr;
+      *appNode = nullptr;
       return 0;
     }
     node->children_0x20[0] = pool->free_head_0x18;
     node->count_0x68 = 0;
     pool->free_head_0x18 = node;
-    *slot = nullptr;
+    *appNode = nullptr;
     return 0;
   }
-  *slot = nullptr;
+  *appNode = nullptr;
   return 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_uint_BSTScrapSet
@@ -1224,11 +1224,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_QueuedPromoteReferencesTask(PointerArray* array, void* const& item)
+int32_t Find_QueuedPromoteReferencesTask(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1288,82 +1288,82 @@ class BSTBTreePolicy<unsigned int, unsigned int,
 // src: PDB, BSTBTreePolicy::InsertEntry for the unsigned int scrap set.
 template <>
 bool UInt32ScrapTree::InsertEntry(
-    Node *node, unsigned &split, EntryAccum &result, const Key &key,
-    const Key &value, PreviousValueInvokedDetect<NoOpFunctor> &existing,
-    bool unique) {
-  const unsigned size = node->size;
+    Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
+    const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
+    bool abRequireUnique) {
+  const unsigned size = apNode->size;
   unsigned lo = 0, hi = size;
   while (lo < hi) {
     const unsigned mid = (lo + hi) >> 1;
-    if (key <= node->keys[mid].key)
+    if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
       lo = mid + 1;
   }
-  if (hi < size && node->keys[hi].key == key) {
-    if (!unique) {
-      existing.countAdded = 0;
+  if (hi < size && apNode->keys[hi].key == arKey) {
+    if (!abRequireUnique) {
+      arPreviousValue.countAdded = 0;
       return true;
     }
-    existing.countAdded = 0;
+    arPreviousValue.countAdded = 0;
     return false;
   }
-  EntryAccum incoming;
-  incoming.right = 0;
-  Node *child = node->children[hi];
+  EntryAccum accum;
+  accum.right = 0;
+  Node *child = apNode->children[hi];
   if (child) {
-    bool ok = InsertEntry(child, split, incoming, key, value, existing, unique);
-    if (!split)
+    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return ok;
   } else {
-    incoming.entry.key = key;
-    split = 1;
+    accum.entry.key = arKey;
+    aruiHeightModified = 1;
   }
   if (size < Capacity) {
-    node->BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(hi, size);
-    new (node->keys + hi) Entry(incoming.entry);
-    node->children[hi + 1] = incoming.right;
-    node->size = size + 1;
-    split = 0;
+    apNode->BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(hi, size);
+    new (apNode->keys + hi) Entry(accum.entry);
+    apNode->children[hi + 1] = accum.right;
+    apNode->size = size + 1;
+    aruiHeightModified = 0;
     return true;
   }
   Node *right = NewNode();
   if (hi < Half) {
-    result.AdoptNodeEntry(node, Half - 1);
+    arAccum.AdoptNodeEntry(apNode, Half - 1);
     const unsigned moveCount = Half - 1 - hi;
     if (moveCount) {
       size_t bytes = moveCount * sizeof(Entry);
-      memmove_s(node->keys + hi + 1, bytes, node->keys + hi, bytes);
+      memmove_s(apNode->keys + hi + 1, bytes, apNode->keys + hi, bytes);
       bytes = moveCount * sizeof(Node *);
-      memmove_s(node->children + 2 + hi, bytes, node->children + 1 + hi, bytes);
+      memmove_s(apNode->children + 2 + hi, bytes, apNode->children + 1 + hi, bytes);
     }
-    new (node->keys + hi) Entry(incoming.entry);
-    node->children[hi + 1] = incoming.right;
-    memcpy_s(right->keys, Half * sizeof(Entry), node->keys + Half,
+    new (apNode->keys + hi) Entry(accum.entry);
+    apNode->children[hi + 1] = accum.right;
+    memcpy_s(right->keys, Half * sizeof(Entry), apNode->keys + Half,
              Half * sizeof(Entry));
     memcpy_s(right->children + 1, Half * sizeof(Node *),
-             node->children + Half + 1, Half * sizeof(Node *));
+             apNode->children + Half + 1, Half * sizeof(Node *));
   } else {
     unsigned dest = 0;
     const unsigned shift = hi - Half;
     if (shift) {
-      result.AdoptNodeEntry(node, Half);
+      arAccum.AdoptNodeEntry(apNode, Half);
       const unsigned prefix = shift - 1;
-      right->BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry(0, node, Half + 1, prefix);
-      new (right->keys + prefix) Entry(incoming.entry);
-      right->children[prefix + 1] = incoming.right;
+      right->BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry(0, apNode, Half + 1, prefix);
+      new (right->keys + prefix) Entry(accum.entry);
+      right->children[prefix + 1] = accum.right;
       dest = shift;
     } else {
-      result.entry.key = incoming.entry.key;
-      result.right = incoming.right;
+      arAccum.entry.key = accum.entry.key;
+      arAccum.right = accum.right;
     }
     if (dest < Half)
-      right->BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry(dest, node, Half + dest, Half - dest);
+      right->BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry(dest, apNode, Half + dest, Half - dest);
   }
-  node->size = Half;
+  apNode->size = Half;
   right->size = Half;
-  right->children[0] = result.right;
-  result.right = right;
+  right->children[0] = arAccum.right;
+  arAccum.right = right;
   return true;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum
@@ -1463,8 +1463,8 @@ struct SlotPool {
 // Acquires the pool slot from the free list or a fresh allocation,
 // then forwards the arguments to the per-type handler.
 // src: reasoned name
-void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
-                             unsigned long long a3, unsigned long long a4, bool a5) {
+void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
+                             unsigned long long arValue, unsigned long long arPreviousValue, bool abRequireUnique) {
     if (pool->slot == 0) {
         PoolNode *node = pool->free_list;
         if (node != 0) {
@@ -1477,7 +1477,7 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
         pool->slot = node;
         node->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_uint_BSTScrapSet(pool, (void *)&pool->slot, a2, a3, a4, a5);
+    BSTBTreePolicy_InsertEntry_uint_BSTScrapSet(pool, (void *)&pool->slot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet
 
@@ -1514,14 +1514,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_uint
@@ -1566,7 +1566,7 @@ struct ScrapArrayOwner {
     ScrapArrayOwner* BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_uint(unsigned int count);
 };
 
-ScrapArrayOwner* ScrapArrayOwner::BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_uint(unsigned int count)
+ScrapArrayOwner* ScrapArrayOwner::BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_uint(unsigned int aiReserveSize)
 {
     this->field00 = 0;
     this->field08 = 0;
@@ -1574,7 +1574,7 @@ ScrapArrayOwner* ScrapArrayOwner::BSTArray_ctor_NiPointer_QueuedPromoteReference
     BSTArrayBase_ctor(&this->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor;
     functor.owner = this;
-    BSTArrayBase_InitialReserve(&this->array, &functor, count, 8);
+    BSTArrayBase_InitialReserve(&this->array, &functor, aiReserveSize, 8);
     return this;
 }
 }   // namespace ns_BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_uint
@@ -2179,13 +2179,13 @@ struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UnloadedRefDataArray::Add(const UnloadedRefData& item)
+uint32_t UnloadedRefDataArray::Add(const UnloadedRefData& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(UnloadedRefData));
     if (index != (uint32_t)-1) {
-        new (&static_cast<UnloadedRefData*>(data)[index]) UnloadedRefData(item);
+        new (&static_cast<UnloadedRefData*>(data)[index]) UnloadedRefData(aValue);
     }
     return index;
 }
@@ -2240,12 +2240,12 @@ struct ObjectArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends a copy of value, sharing its object, and hands back its index or -1.
-uint32_t BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add(ObjectArray* array, const ObjectPointer& value)
+uint32_t BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add(ObjectArray* array, const ObjectPointer& aValue)
 {
     ScrapAllocatorFunctor allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(ObjectPointer));
     if (index != uint32_t(-1))
-        ::new (array->entries + index) ObjectPointer(value);
+        ::new (array->entries + index) ObjectPointer(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add
@@ -2318,11 +2318,11 @@ struct DestinationObject
 
 DestinationObject* BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(TargetObject* object, SourceObject* source);
 
-uint32_t BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Add(TargetObject* object, SourceObject* source)
+uint32_t BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Add(TargetObject* object, SourceObject* amValue)
 {
-    DestinationObject* result = BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(object, source);
+    DestinationObject* result = BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(object, amValue);
     if (result != NULL)
-        result->unknown000 = source->unknown000;
+        result->unknown000 = amValue->unknown000;
     return object->unknown038 - 1;
 }
 }   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Add
@@ -2497,10 +2497,10 @@ struct Anonymous_namespace_QueuedDemoteArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_QueuedDemoteArray::Clear(bool freeMemory)
+void Anonymous_namespace_QueuedDemoteArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2518,10 +2518,10 @@ struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UnloadedRefDataArray::Clear(bool freeMemory)
+void UnloadedRefDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2562,7 +2562,7 @@ public:
 // Destroys every element, optionally frees the block, and empties the array.
 // src: PC_PDB_2019 0x14018ea50
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool freeMemory)
+void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 {
     T* items = static_cast<T*>(this->data);
     if (items) {
@@ -2570,7 +2570,7 @@ void BSTArray<T, Allocator>::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; ++i) {
             items[i].~T();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             this->Deallocate();
         }
         size = 0;
@@ -2612,7 +2612,7 @@ public:
 // Destroys every element, optionally frees the block, and empties the array.
 // src: PC_PDB_2019 0x14018ead0
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool freeMemory)
+void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 {
     T* items = static_cast<T*>(this->data);
     if (items) {
@@ -2620,7 +2620,7 @@ void BSTArray<T, Allocator>::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; ++i) {
             items[i].~T();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             this->Deallocate();
         }
         size = 0;
@@ -2654,26 +2654,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* arena, bool release)
+void BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 32) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -2711,7 +2711,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock)
+void SlotPool::BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -2728,7 +2728,7 @@ void SlotPool::BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ClearF
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -2783,17 +2783,17 @@ struct List {
     Node* head;
 };
 
-extern "C" void BSTBTreePolicy_DeleteNode_uint_BSTScrapSet(List* self, Node* node, uint8_t flag)
+extern "C" void BSTBTreePolicy_DeleteNode_uint_BSTScrapSet(List* self, Node* apNode, uint8_t abFreeMemory)
 {
-    if (flag) {
+    if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(self);
         self->unk0c += 0xFFFFFFF8;
         return;
     }
     Node* head = self->head;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node) + 0x68) = 0;
-    *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(node) + 0x20) = head;
-    self->head = node;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apNode) + 0x68) = 0;
+    *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(apNode) + 0x20) = head;
+    self->head = apNode;
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_uint_BSTScrapSet
 
@@ -2866,10 +2866,10 @@ struct PointerArray
 	RefCounted30** data;  // 00
 };
 
-void PointerArray::BSTArray_DestructItems_NiPointer(uint32_t a_start, uint32_t a_count)
+void PointerArray::BSTArray_DestructItems_NiPointer(uint32_t aiStartIndex, uint32_t aiCount)
 {
-	RefCounted30** entry = data + a_start;
-	for (uint32_t i = 0; i < a_count; ++i) {
+	RefCounted30** entry = data + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i) {
 		RefCounted30* object = entry[i];
 		if (object && _InterlockedDecrement(&object->refCount) == 0)
 			object->DeleteThis(1);
@@ -2882,10 +2882,10 @@ namespace ns_BSTArray_InitialReserve_QueuedPromoteReferencesTask {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_QueuedPromoteReferencesTask(void* self, uint32_t index)
+void BSTArray_InitialReserve_QueuedPromoteReferencesTask(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_InitialReserve_QueuedPromoteReferencesTask
 
@@ -2899,9 +2899,9 @@ struct Anonymous_namespace_QueuedDemoteArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_QueuedDemoteArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Anonymous_namespace_QueuedDemoteArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(`anonymous_namespace'::QueuedDemote) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(`anonymous_namespace'::QueuedDemote) */);
 }
 }   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_MoveItems
 
@@ -2915,9 +2915,9 @@ struct NiPointerQueuedPromoteReferencesTaskArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerQueuedPromoteReferencesTaskArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerQueuedPromoteReferencesTaskArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<QueuedPromoteReferencesTask>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<QueuedPromoteReferencesTask>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_QueuedPromoteReferencesTask
 
@@ -2932,12 +2932,12 @@ struct ParallelTable
 };
 
 // Copies a run of words and a run of 64-bit entries between two tables.
-void BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry(ParallelTable* dest, uint32_t destIndex, ParallelTable* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry(ParallelTable* apDestNode, uint32_t auiDestIndex, ParallelTable* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0)
+    if (auiCount != 0)
     {
-        memcpy_s(&dest->words[destIndex], count * sizeof(uint32_t), &source->words[sourceIndex], count * sizeof(uint32_t));
-        memcpy_s(&dest->entries[destIndex], count * sizeof(uint64_t), &source->entries[sourceIndex], count * sizeof(uint64_t));
+        memcpy_s(&apDestNode->words[auiDestIndex], auiCount * sizeof(uint32_t), &apSourceNode->words[auiSourceIndex], auiCount * sizeof(uint32_t));
+        memcpy_s(&apDestNode->entries[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->entries[auiSourceIndex], auiCount * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSTScrapSet_Entry
@@ -3072,7 +3072,7 @@ struct PagedQueue {
 
 void BSTObjectArenaScrapAlloc_Deallocate(PagedQueue*, QueuePage*);
 
-void PagedQueue::BSTObjectArena_RemoveHeadPage_UnloadedRefData(bool releasePage)
+void PagedQueue::BSTObjectArena_RemoveHeadPage_UnloadedRefData(bool abFreeMemory)
 {
     QueuePage*& head = first;
     QueuePage* page = head;
@@ -3086,7 +3086,7 @@ void PagedQueue::BSTObjectArena_RemoveHeadPage_UnloadedRefData(bool releasePage)
         readPage = next;
     }
 
-    if (releasePage) {
+    if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(this, page);
         head = next;
     } else {
@@ -3252,15 +3252,15 @@ struct Object
 
 extern void (*imp_memmove_s)(void*, uint64_t, const void*, uint64_t);
 
-void BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(Object* object, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(Object* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - first;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
     uint64_t bytes = (uint64_t)count * 4;
-    imp_memmove_s(object->unknown000 + first + 1, bytes, object->unknown000 + first, bytes);
+    imp_memmove_s(apNode->unknown000 + auiStart + 1, bytes, apNode->unknown000 + auiStart, bytes);
     uint64_t otherBytes = (uint64_t)count * 8;
-    imp_memmove_s(object->unknown028 + first + 1, otherBytes, object->unknown028 + first, otherBytes);
+    imp_memmove_s(apNode->unknown028 + auiStart + 1, otherBytes, apNode->unknown028 + auiStart, otherBytes);
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry
 

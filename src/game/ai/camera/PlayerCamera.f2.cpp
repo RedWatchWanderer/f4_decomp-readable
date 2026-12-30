@@ -9,21 +9,21 @@
 // the rate, or snap to the target when the rate is not positive.
 // src: reasoned name
 
-void PlayerCamera::SetFOVAdjust(float target, float rate)
+void PlayerCamera::SetFOVAdjust(float afAdjust, float afAnimSeconds)
 {
     char* self = (char*)this;
     float* base = (float*)(self + 0x170);
     float* current = (float*)(self + 0x174);
     float* timeLeft = (float*)(self + 0x178);
 
-    if (target == *current)
+    if (afAdjust == *current)
         return;
 
-    *current = target;
-    if (rate <= 0.0f) {
-        *base = target;
+    *current = afAdjust;
+    if (afAnimSeconds <= 0.0f) {
+        *base = afAdjust;
         *timeLeft = 0.0f;
     } else {
-        *timeLeft = (target - *base) / rate;
+        *timeLeft = (afAdjust - *base) / afAnimSeconds;
     }
 }

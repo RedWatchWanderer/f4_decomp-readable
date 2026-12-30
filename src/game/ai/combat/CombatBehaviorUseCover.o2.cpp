@@ -447,22 +447,22 @@ void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buffer, uint32_t size
 void CombatStaticBlackboard_ctor_CombatBehaviorContextCover(Element_1411d04d0* element);
 void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextCover(void* context, CombatBehaviorThread* buffer, ObjectPtr location);
 
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Enter(void* context, CombatBehaviorThread* buffer)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Enter(void* context, CombatBehaviorThread* apThread)
 {
-    Info_1411d04d0* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(context, buffer);
+    Info_1411d04d0* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(context, apThread);
     uint32_t alignedSize = (info->size + 3) & ~3u;
     uint32_t increment = (alignedSize + 0x28) & ~3u;
-    uint32_t newSize = buffer->Stack_uiSize + increment;
-    CombatBehaviorStack_CheckBuffer(buffer, newSize);
+    uint32_t newSize = apThread->Stack_uiSize + increment;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
 
-    uint32_t oldSize = buffer->Stack_uiSize;
-    buffer->Stack_uiSize = newSize;
+    uint32_t oldSize = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newSize;
 
-    ObjectPtr location;
-    location.buffer = buffer;
-    location.offset = oldSize;
+    ObjectPtr pcontextPtr;
+    pcontextPtr.buffer = apThread;
+    pcontextPtr.offset = oldSize;
 
-    Element_1411d04d0* element = reinterpret_cast<Element_1411d04d0*>(buffer->Stack_pBuffer + oldSize);
+    Element_1411d04d0* element = reinterpret_cast<Element_1411d04d0*>(apThread->Stack_pBuffer + oldSize);
     if (element != 0)
     {
         CombatStaticBlackboard_ctor_CombatBehaviorContextCover(element);
@@ -478,7 +478,7 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Enter(void* 
         element->unk22 = 0;
     }
 
-    CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextCover(context, buffer, location);
+    CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextCover(context, apThread, pcontextPtr);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Enter
 
@@ -525,15 +525,15 @@ struct BehaviorNode {
     void*      setting;                     // +0x30
 };
 
-void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorWaitBehindCover(BehaviorNode* self, CombatBehaviorThread* buffer)
+void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorWaitBehindCover(BehaviorNode* self, CombatBehaviorThread* apThread)
 {
-    const uint32_t newUsed = buffer->Stack_uiSize + 0x20;
-    CombatBehaviorStack_CheckBuffer(buffer, newUsed);
+    const uint32_t newUsed = apThread->Stack_uiSize + 0x20;
+    CombatBehaviorStack_CheckBuffer(apThread, newUsed);
 
-    const uint32_t oldUsed = buffer->Stack_uiSize;
-    buffer->Stack_uiSize = newUsed;
+    const uint32_t oldUsed = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newUsed;
 
-    char* const slot = buffer->Stack_pBuffer + oldUsed;
+    char* const slot = apThread->Stack_pBuffer + oldUsed;
     if (slot != 0) {
         const float value = self->evaluate(self->setting);
 
@@ -547,7 +547,7 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorWaitBehindCover(BehaviorN
         node->waitTime = defaultWait;
     }
 
-    CombatBehaviorWaitBehindCover_Enter(buffer->Stack_pBuffer + buffer->uiStackPosition);
+    CombatBehaviorWaitBehindCover_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorWaitBehindCover
 
@@ -660,18 +660,18 @@ struct Cls_1411d0720 {
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_RandomChanceChildSelector(Cls_1411d0720* self, Cls_1411d0720* self2)
+extern "C" void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_RandomChanceChildSelector(Cls_1411d0720* self, Cls_1411d0720* apThread)
 {
-    uint32_t newSize = self2->size + 0xC;
-    CombatBehaviorStack_CheckBuffer(self2, newSize);
-    uint32_t oldSize = self2->size;
-    self2->size = newSize;
-    uint8_t* p = self2->data + oldSize;
+    uint32_t newSize = apThread->size + 0xC;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->size;
+    apThread->size = newSize;
+    uint8_t* p = apThread->data + oldSize;
     if (p != nullptr) {
         *reinterpret_cast<uint32_t*>(p + 4) = 0;
         *reinterpret_cast<uint32_t*>(p + 8) = 0xFFFFFFFF;
     }
-    CombatBehaviorFallbackSelector_RandomChanceChildSelector_Enter(self2->data + self2->unk120);
+    CombatBehaviorFallbackSelector_RandomChanceChildSelector_Enter(apThread->data + apThread->unk120);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
@@ -690,13 +690,13 @@ struct Container_1411d0770 {
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_Enter(Container_1411d0770* self, Container_1411d0770* other)
+extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_Enter(Container_1411d0770* self, Container_1411d0770* apThread)
 {
-    uint32_t newSize = other->size + 0x20;
-    CombatBehaviorStack_CheckBuffer(other, newSize);
-    uint32_t oldSize = other->size;
-    other->size = newSize;
-    uint8_t* p = other->data + oldSize;
+    uint32_t newSize = apThread->size + 0x20;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->size;
+    apThread->size = newSize;
+    uint8_t* p = apThread->data + oldSize;
     if (p != nullptr) {
         CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(p + 1);
         CombatBehaviorEventSink_ctor_CombatActorHitEvent(p + 2);
@@ -706,7 +706,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_Enter
         *reinterpret_cast<uint32_t*>(p + 0x10) = 0xff7fffff;
         *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     }
-    CombatBehaviorAttackFromCover_Enter(other->data + other->unk120);
+    CombatBehaviorAttackFromCover_Enter(apThread->data + apThread->unk120);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_Enter
 
@@ -725,13 +725,13 @@ struct Container_1411d0770 {
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_Enter(Container_1411d0770* self, Container_1411d0770* other)
+extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_Enter(Container_1411d0770* self, Container_1411d0770* apThread)
 {
-    uint32_t newSize = other->size + 0x20;
-    CombatBehaviorStack_CheckBuffer(other, newSize);
-    uint32_t oldSize = other->size;
-    other->size = newSize;
-    uint8_t* p = other->data + oldSize;
+    uint32_t newSize = apThread->size + 0x20;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->size;
+    apThread->size = newSize;
+    uint8_t* p = apThread->data + oldSize;
     if (p != nullptr) {
         CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(p + 1);
         CombatBehaviorEventSink_ctor_CombatActorHitEvent(p + 2);
@@ -741,7 +741,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_En
         *reinterpret_cast<uint32_t*>(p + 0x10) = 0xff7fffff;
         *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     }
-    CombatBehaviorBlindFireFromCover_Enter(other->data + other->unk120);
+    CombatBehaviorBlindFireFromCover_Enter(apThread->data + apThread->unk120);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_Enter
 
@@ -765,19 +765,19 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_Enter(void* context, CombatBehaviorThread* object)
+void CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_Enter(void* context, CombatBehaviorThread* apThread)
 {
-    uint32_t nextOffset = object->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->Stack_uiSize;
-    object->Stack_uiSize = nextOffset;
-    Element* element = (Element*)(object->Stack_pBuffer + currentOffset);
+    uint32_t nextOffset = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, nextOffset);
+    uint32_t currentOffset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = nextOffset;
+    Element* element = (Element*)(apThread->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
         element->unknown000 = 0xff7fffff;
         element->unknown004 = 0xff7fffff;
     }
-    CombatBehaviorChangeCoverDirection_Enter(object->Stack_pBuffer + object->uiStackPosition);
+    CombatBehaviorChangeCoverDirection_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_Enter
 
@@ -804,12 +804,12 @@ struct BehaviorRecord {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* node, uint32_t count);
 extern "C" void CombatBehaviorChangeCoverPosition_Enter(void* record);
 
-void CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_Enter(void* context, CombatBehaviorThread* node) {
-    uint32_t newCount = node->Stack_uiSize + 0x20;
-    CombatBehaviorStack_CheckBuffer(node, newCount);
-    uint32_t oldCount = node->Stack_uiSize;
-    node->Stack_uiSize = newCount;
-    uint8_t* fresh = node->Stack_pBuffer + oldCount;
+void CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_Enter(void* context, CombatBehaviorThread* apThread) {
+    uint32_t newCount = apThread->Stack_uiSize + 0x20;
+    CombatBehaviorStack_CheckBuffer(apThread, newCount);
+    uint32_t oldCount = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newCount;
+    uint8_t* fresh = apThread->Stack_pBuffer + oldCount;
     if (fresh) {
         BehaviorRecord* record = (BehaviorRecord*)fresh;
         record->minRadius = 0xff7fffff;
@@ -817,7 +817,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_Enter(void* 
         record->first = 0;
         record->second = 0;
     }
-    CombatBehaviorChangeCoverPosition_Enter((void*)(node->Stack_pBuffer + node->uiStackPosition));
+    CombatBehaviorChangeCoverPosition_Enter((void*)(apThread->Stack_pBuffer + apThread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_Enter
 
@@ -880,10 +880,10 @@ public:
 
 // Pushes T's data and enters the current T.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverStance>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverStance>::Enter(CombatBehaviorThread* apThread)
 {
-    thread->stack.Allocate<CombatBehaviorChangeCoverStance::Context>();
-    thread->GetObject<CombatBehaviorChangeCoverStance>()->CombatBehaviorChangeCoverStance_Enter();
+    apThread->stack.Allocate<CombatBehaviorChangeCoverStance::Context>();
+    apThread->GetObject<CombatBehaviorChangeCoverStance>()->CombatBehaviorChangeCoverStance_Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_Enter
 
@@ -1164,10 +1164,10 @@ struct BehaviorNode
     void CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_Enter(CombatBehaviorThread* arena);
 };
 
-void BehaviorNode::CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_Enter(CombatBehaviorThread* arena)
+void BehaviorNode::CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_Enter(CombatBehaviorThread* apThread)
 {
-    new (arena->Reserve(sizeof(CombatBehaviorCoverRush))) CombatBehaviorCoverRush;
-    return CombatBehaviorCoverRush_Enter(arena->CurrentState());
+    new (apThread->Reserve(sizeof(CombatBehaviorCoverRush))) CombatBehaviorCoverRush;
+    return CombatBehaviorCoverRush_Enter(apThread->CurrentState());
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_Enter
 
@@ -1352,17 +1352,17 @@ struct CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter_Struct {
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter(CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter_Struct* self, CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter_Struct* other)
+extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter(CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter_Struct* self, CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter_Struct* apThread)
 {
-    uint32_t newSize = other->unk0c + 4;
-    CombatBehaviorStack_CheckBuffer(other, newSize);
-    uint32_t oldOffset = other->unk0c;
-    other->unk0c = newSize;
-    uint32_t* slot = reinterpret_cast<uint32_t*>(other->data + oldOffset);
+    uint32_t newSize = apThread->unk0c + 4;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldOffset = apThread->unk0c;
+    apThread->unk0c = newSize;
+    uint32_t* slot = reinterpret_cast<uint32_t*>(apThread->data + oldOffset);
     if (slot != nullptr) {
         *slot = 0;
     }
-    void* target = other->data + other->unk120;
+    void* target = apThread->data + apThread->unk120;
     CombatBehaviorSequence_Enter(target);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLoop_Enter
@@ -1441,18 +1441,18 @@ public:
 // Saves the thread's context and makes the newest stack object the context. The context starts; unless that changed
 // the thread's node, it updates once and the thread enters the first child.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>::EnterContext(CombatBehaviorThread* thread, CombatBehaviorStack::ObjectPtr object)
+void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>::EnterContext(CombatBehaviorThread* apThread, CombatBehaviorStack::ObjectPtr apContextPtr)
 {
-    thread->stack.Push(thread->context);
-    CombatBehaviorStack::ObjectPtr newContext = { &thread->stack, thread->lastObjectOffset - 1 };
-    thread->context = newContext;
-    void* node = thread->activeNode;
-    CombatBehaviorContextCover* context = object.Get<CombatBehaviorContextCover>();
+    apThread->stack.Push(apThread->context);
+    CombatBehaviorStack::ObjectPtr newContext = { &apThread->stack, apThread->lastObjectOffset - 1 };
+    apThread->context = newContext;
+    void* node = apThread->activeNode;
+    CombatBehaviorContextCover* context = apContextPtr.Get<CombatBehaviorContextCover>();
     context->Enter();
-    if (node == thread->activeNode) {
+    if (node == apThread->activeNode) {
         context->Update();
-        if (thread->state != 1) {
-            thread->CombatBehaviorThread_Descend_uint(0);
+        if (apThread->state != 1) {
+            apThread->CombatBehaviorThread_Descend_uint(0);
         }
     }
 }
@@ -1465,13 +1465,13 @@ extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent(void* self, void* arg);
 extern "C" void AutoSetCurrentCombatBehaviorThread_dtor(void* self);
 
-extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover_CombatActorHitEvent(void* self, void* arg)
+extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover_CombatActorHitEvent(void* self, void* arEvent)
 {
     void* key = *reinterpret_cast<void**>(self);
     void* local;
     AutoSetCurrentCombatBehaviorThread_ctor(&local, key);
     void* obj = CombatPtr_GetObjectA(self);
-    CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent(obj, arg);
+    CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent(obj, arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&local);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover_CombatActorHitEvent
@@ -1483,13 +1483,13 @@ extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void CombatBehaviorAttackFromCover_ProcessEvent_CombatSuppressiveFireRequest(void* self, void* arg);
 extern "C" void AutoSetCurrentCombatBehaviorThread_dtor(void* self);
 
-extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover(void* self, void* arg)
+extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover(void* self, void* arEvent)
 {
     void* key = *reinterpret_cast<void**>(self);
     void* local;
     AutoSetCurrentCombatBehaviorThread_ctor(&local, key);
     void* obj = CombatPtr_GetObjectA(self);
-    CombatBehaviorAttackFromCover_ProcessEvent_CombatSuppressiveFireRequest(obj, arg);
+    CombatBehaviorAttackFromCover_ProcessEvent_CombatSuppressiveFireRequest(obj, arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&local);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover
@@ -1501,13 +1501,13 @@ extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void CombatBehaviorWaitBehindCover_ProcessEvent(void* self, void* arg);
 extern "C" void AutoSetCurrentCombatBehaviorThread_dtor(void* self);
 
-extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitBehindCover(void* self, void* arg)
+extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitBehindCover(void* self, void* arEvent)
 {
     void* key = *reinterpret_cast<void**>(self);
     void* local;
     AutoSetCurrentCombatBehaviorThread_ctor(&local, key);
     void* obj = CombatPtr_GetObjectA(self);
-    CombatBehaviorWaitBehindCover_ProcessEvent(obj, arg);
+    CombatBehaviorWaitBehindCover_ProcessEvent(obj, arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&local);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitBehindCover
@@ -1554,35 +1554,35 @@ extern "C" void CombatBehaviorContextCover_Exit(void*, void*);
 extern "C" Object4* BSTSingletonImplicit_QInstance_CombatBehaviorContextCover();
 extern "C" void CombatBehaviorContextCover_dtor(void*);
 
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Exit(void* apArg1, CombatBehaviorThread* apArg2)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Exit(void* apArg1, CombatBehaviorThread* apThread)
 {
-    auto t2 = apArg2->mc;
+    auto t2 = apThread->mc;
     int offset = t2 + -0x10;
-    Object2* sub = (Object2*)((uint8_t*)apArg2->Stack_pBuffer + (int64_t)(uint32_t)offset);
+    Object2* sub = (Object2*)((uint8_t*)apThread->Stack_pBuffer + (int64_t)(uint32_t)offset);
     void* value2 = sub->m0;
     void* value3 = sub->m8;
-    apArg2->mc = offset;
+    apThread->mc = offset;
 
-    void* value4 = &apArg2->ContextPtr_pThread->m18;
-    if ((apArg2->ContextPtr_pThread->m10 & 0x80000000) != 0)
+    void* value4 = &apThread->ContextPtr_pThread->m18;
+    if ((apThread->ContextPtr_pThread->m10 & 0x80000000) != 0)
     {
-        value4 = &apArg2->ContextPtr_pThread->m18;
+        value4 = &apThread->ContextPtr_pThread->m18;
     }
     else
     {
-        value4 = *(void**)&apArg2->ContextPtr_pThread->m18;
+        value4 = *(void**)&apThread->ContextPtr_pThread->m18;
     }
 
-    CombatBehaviorContextCover_Exit((uint8_t*)apArg2->ContextPtr_pThread->m0 + ((uint64_t)(uint32_t)(*(int*)((uint8_t*)value4 + (((uint64_t)(uint32_t)apArg2->ContextPtr_uiStackIndex) + ((uint64_t)(uint32_t)apArg2->ContextPtr_uiStackIndex)) * 8 + 0x8))), apArg2->ContextPtr_pThread);
+    CombatBehaviorContextCover_Exit((uint8_t*)apThread->ContextPtr_pThread->m0 + ((uint64_t)(uint32_t)(*(int*)((uint8_t*)value4 + (((uint64_t)(uint32_t)apThread->ContextPtr_uiStackIndex) + ((uint64_t)(uint32_t)apThread->ContextPtr_uiStackIndex)) * 8 + 0x8))), apThread->ContextPtr_pThread);
 
     Object4* singleton = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover();
     int aligned = (singleton->m18 + 3) & 0xfffffffc;
     int size = aligned + 0x28;
-    int current = apArg2->mc;
-    CombatBehaviorContextCover_dtor((uint8_t*)apArg2->Stack_pBuffer + (uint64_t)(uint32_t)(current - size));
-    (&apArg2->mc)[0] -= (size + 3) & 0xfffffffc;
-    apArg2->ContextPtr_pThread = (Object3*)value2;
-    *(void**)&apArg2->ContextPtr_uiStackIndex = value3;
+    int current = apThread->mc;
+    CombatBehaviorContextCover_dtor((uint8_t*)apThread->Stack_pBuffer + (uint64_t)(uint32_t)(current - size));
+    (&apThread->mc)[0] -= (size + 3) & 0xfffffffc;
+    apThread->ContextPtr_pThread = (Object3*)value2;
+    *(void**)&apThread->ContextPtr_uiStackIndex = value3;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Exit
 
@@ -1597,9 +1597,9 @@ public:
     virtual void CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(void* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(void* node)
+void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(void* apThread)
 {
-    int* counter = static_cast<int*>(node);
+    int* counter = static_cast<int*>(apThread);
     counter[3] += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector
@@ -1623,9 +1623,9 @@ public:
 };
 
 // src: RTTI (virtual slot 3). Drops this node's bytes from the stack's byte offset.
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>::CombatBehaviorTreeNodeObjectBase_Exit_RandomChanceChildSelector(CombatBehaviorNodeStack* stack)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>::CombatBehaviorTreeNodeObjectBase_Exit_RandomChanceChildSelector(CombatBehaviorNodeStack* apThread)
 {
-    stack->unk0C -= 12;
+    apThread->unk0C -= 12;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
@@ -1658,9 +1658,9 @@ static_assert(offsetof(CombatBehaviorNodeData, childCount) == 0x0C, "child count
 // src: RTTI
 // Virtual slot 3 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>:
 // shrinks the child counter of the given node data by 8.
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>::AdjustChildCount(void* node)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>::AdjustChildCount(void* apThread)
 {
-    static_cast<CombatBehaviorNodeData*>(node)->childCount -= 8;
+    static_cast<CombatBehaviorNodeData*>(apThread)->childCount -= 8;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_Exit
 
@@ -1745,11 +1745,11 @@ void CombatBehaviorFindCover_dtor(void* entry);     // destroys the 0x38-byte to
 
 // src: the function's name is not known. Finishes the current frame, then destroys and pops the stack's top 0x38-byte
 // element.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Exit(void* owner, CombatBehaviorThread* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorFindCover_Exit(stack->Stack_pBuffer + stack->uiStackPosition);
-    CombatBehaviorFindCover_dtor(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - 0x38));
-    stack->Stack_uiSize -= 0x38;
+    CombatBehaviorFindCover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x38));
+    apThread->Stack_uiSize -= 0x38;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Exit
 
@@ -1769,11 +1769,11 @@ void CombatBehaviorFindCover_dtor(void* entry);     // destroys the 0x38-byte to
 
 // src: the function's name is not known. Finishes the current frame, then destroys and pops the stack's top 0x38-byte
 // element.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Exit(void* owner, CombatBehaviorThread* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorFindCover_Exit(stack->Stack_pBuffer + stack->uiStackPosition);
-    CombatBehaviorFindCover_dtor(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - 0x38));
-    stack->Stack_uiSize -= 0x38;
+    CombatBehaviorFindCover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x38));
+    apThread->Stack_uiSize -= 0x38;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Exit
 
@@ -1823,11 +1823,11 @@ void CombatBehaviorFindCover_dtor(void* entry);     // destroys the 0x38-byte to
 
 // src: the function's name is not known. Finishes the current frame, then destroys and pops the stack's top 0x38-byte
 // element.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Exit(void* owner, CombatBehaviorThread* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorFindCover_Exit(stack->Stack_pBuffer + stack->uiStackPosition);
-    CombatBehaviorFindCover_dtor(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - 0x38));
-    stack->Stack_uiSize -= 0x38;
+    CombatBehaviorFindCover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x38));
+    apThread->Stack_uiSize -= 0x38;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Exit
 
@@ -1860,9 +1860,9 @@ static_assert(offsetof(CombatBehaviorNodeData, childCount) == 0x0C, "child count
 // src: RTTI
 // Virtual slot 3 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>:
 // shrinks the child counter of the given node data by four.
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::AdjustChildCount(void* node)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::AdjustChildCount(void* apThread)
 {
-    static_cast<CombatBehaviorNodeData*>(node)->childCount -= 4;
+    static_cast<CombatBehaviorNodeData*>(apThread)->childCount -= 4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Exit
 
@@ -1878,9 +1878,9 @@ public:
     virtual void Exit(void* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::Exit(void* node)
+void CombatBehaviorTreeNodeObjectBase::Exit(void* apThread)
 {
-    int* counter = static_cast<int*>(node);
+    int* counter = static_cast<int*>(apThread);
     counter[3] += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Exit
@@ -1967,13 +1967,13 @@ struct EntryArray
 
 bool FindCombatBlackboardMember(Entry* entry, void* key);
 
-Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextCover(EntryArray* array, void* key)
+Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextCover(EntryArray* array, void* arName)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = array->base.size;
     for (uint32_t i = 0; i < count && found == 0xFFFFFFFF; ++i) {
         Entry** entries = static_cast<Entry**>(array->storage.data);
-        if (FindCombatBlackboardMember(entries[i], key)) {
+        if (FindCombatBlackboardMember(entries[i], arName)) {
             found = i;
         }
     }
@@ -3151,9 +3151,9 @@ struct SomeObject
 uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(SomeObject* object);
 
 // Hands out the sub-object when the object reports the wanted kind.
-SubObject* CombatPathT_GetPathRequest_CombatBehaviorUseCover(SomeObject* object, uint32_t kind)
+SubObject* CombatPathT_GetPathRequest_CombatBehaviorUseCover(SomeObject* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(object) == kind && object != 0)
+    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(object) == auiType && object != 0)
         return &object->target;
     return 0;
 }
@@ -4023,11 +4023,11 @@ namespace ns_CombatBehaviorFallbackSelector_RandomChanceChildSelector_LoadGame {
 extern "C" void RandomChanceChildSelector_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* dst, void* src, uint32_t size, uint32_t count);
 
-extern "C" void CombatBehaviorFallbackSelector_RandomChanceChildSelector_LoadGame(void* self, void* dst)
+extern "C" void CombatBehaviorFallbackSelector_RandomChanceChildSelector_LoadGame(void* self, void* apLoadGameBuffer)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     RandomChanceChildSelector_LoadGame(p + 4);
-    BGSLoadGameBuffer_LoadDataEndian(dst, p + 8, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, p + 8, 4, 4);
 }
 }   // namespace ns_CombatBehaviorFallbackSelector_RandomChanceChildSelector_LoadGame
 
@@ -4035,12 +4035,12 @@ extern "C" void CombatBehaviorFallbackSelector_RandomChanceChildSelector_LoadGam
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_RandomChoiceChildSelector {
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_RandomChoiceChildSelector(void* apArg1, void* apArg2)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_RandomChoiceChildSelector(void* apArg1, void* apThread)
 {
-    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     offset += 4;
-    CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
+    CombatBehaviorStack_CheckBuffer(apThread, offset);
+    *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_RandomChoiceChildSelector
 
@@ -4058,20 +4058,20 @@ struct Buffer {
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFallbackSelector_RandomChanceChildSelector(Buffer* self, Buffer* src, void* value)
+extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFallbackSelector_RandomChanceChildSelector(Buffer* self, Buffer* apThread, void* apLoadGameBuffer)
 {
-    uint32_t newSize = src->size + 0xc;
-    CombatBehaviorStack_CheckBuffer(src, newSize);
-    uint32_t oldSize = src->size;
-    src->size = newSize;
-    uint8_t* slot = src->data + oldSize;
+    uint32_t newSize = apThread->size + 0xc;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->size;
+    apThread->size = newSize;
+    uint8_t* slot = apThread->data + oldSize;
     if (slot != nullptr) {
         *(uint32_t*)(slot + 4) = 0;
         *(uint32_t*)(slot + 8) = 0xFFFFFFFF;
     }
-    uint8_t* entry = src->data + src->unk120;
-    RandomChanceChildSelector_LoadGame(entry + 4, value);
-    BGSLoadGameBuffer_LoadDataEndian(value, entry + 8, 4, 4);
+    uint8_t* entry = apThread->data + apThread->unk120;
+    RandomChanceChildSelector_LoadGame(entry + 4, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, entry + 8, 4, 4);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
@@ -4228,19 +4228,19 @@ struct CombatBehaviorThread {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverDirection(void* self, CombatBehaviorThread* buf, void* src)
+extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverDirection(void* self, CombatBehaviorThread* apThread, void* apLoadGameBuffer)
 {
-    uint32_t newSize = buf->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(buf, newSize);
-    uint32_t oldSize = buf->Stack_uiSize;
-    buf->Stack_uiSize = newSize;
-    uint8_t* p = buf->Stack_pBuffer + oldSize;
+    uint32_t newSize = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newSize;
+    uint8_t* p = apThread->Stack_pBuffer + oldSize;
     if (p != nullptr) {
         *(uint32_t*)p = 0xff7fffff;
         *(uint32_t*)(p + 4) = 0xff7fffff;
     }
-    void* dst = buf->Stack_pBuffer + buf->uiStackPosition;
-    AITimer_LoadGame(dst, src);
+    void* dst = apThread->Stack_pBuffer + apThread->uiStackPosition;
+    AITimer_LoadGame(dst, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverDirection
 
@@ -4291,12 +4291,12 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverPosition
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverStance {
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverStance(void* apArg1, void* apArg2)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverStance(void* apArg1, void* apThread)
 {
-    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     offset += 4;
-    CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
+    CombatBehaviorStack_CheckBuffer(apThread, offset);
+    *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChangeCoverStance
 
@@ -4326,13 +4326,13 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_LoadGame(void* context, CombatBehaviorThread* object, void* source)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_LoadGame(void* context, CombatBehaviorThread* apThread, void* apLoadGameBuffer)
 {
-    uint32_t nextOffset = object->Stack_uiSize + 0x38;
-    CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->Stack_uiSize;
-    object->Stack_uiSize = nextOffset;
-    Element* element = (Element*)(object->Stack_pBuffer + currentOffset);
+    uint32_t nextOffset = apThread->Stack_uiSize + 0x38;
+    CombatBehaviorStack_CheckBuffer(apThread, nextOffset);
+    uint32_t currentOffset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = nextOffset;
+    Element* element = (Element*)(apThread->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
         element->unknown028 = 0xff7fffff;
@@ -4351,7 +4351,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_LoadGame(void* 
         element->unknown020[6] = 0;
         element->unknown020[7] = 0;
     }
-    CombatBehaviorFindCover_LoadGame(object->Stack_pBuffer + object->uiStackPosition, source);
+    CombatBehaviorFindCover_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_LoadGame
 
@@ -4381,13 +4381,13 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_LoadGame(void* context, CombatBehaviorThread* object, void* source)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_LoadGame(void* context, CombatBehaviorThread* apThread, void* apLoadGameBuffer)
 {
-    uint32_t nextOffset = object->Stack_uiSize + 0x38;
-    CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->Stack_uiSize;
-    object->Stack_uiSize = nextOffset;
-    Element* element = (Element*)(object->Stack_pBuffer + currentOffset);
+    uint32_t nextOffset = apThread->Stack_uiSize + 0x38;
+    CombatBehaviorStack_CheckBuffer(apThread, nextOffset);
+    uint32_t currentOffset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = nextOffset;
+    Element* element = (Element*)(apThread->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
         element->unknown028 = 0xff7fffff;
@@ -4406,7 +4406,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_LoadGame(void* co
         element->unknown020[6] = 0;
         element->unknown020[7] = 0;
     }
-    CombatBehaviorFindCover_LoadGame(object->Stack_pBuffer + object->uiStackPosition, source);
+    CombatBehaviorFindCover_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_LoadGame
 
@@ -4467,13 +4467,13 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_LoadGame(void* context, CombatBehaviorThread* object, void* source)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_LoadGame(void* context, CombatBehaviorThread* apThread, void* apLoadGameBuffer)
 {
-    uint32_t nextOffset = object->Stack_uiSize + 0x38;
-    CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->Stack_uiSize;
-    object->Stack_uiSize = nextOffset;
-    Element* element = (Element*)(object->Stack_pBuffer + currentOffset);
+    uint32_t nextOffset = apThread->Stack_uiSize + 0x38;
+    CombatBehaviorStack_CheckBuffer(apThread, nextOffset);
+    uint32_t currentOffset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = nextOffset;
+    Element* element = (Element*)(apThread->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
         element->unknown028 = 0xff7fffff;
@@ -4492,7 +4492,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_LoadGame(void* con
         element->unknown020[6] = 0;
         element->unknown020[7] = 0;
     }
-    CombatBehaviorFindCover_LoadGame(object->Stack_pBuffer + object->uiStackPosition, source);
+    CombatBehaviorFindCover_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_LoadGame
 
@@ -4500,12 +4500,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_LoadGame(void* con
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_LoadGame {
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_LoadGame(void* apArg1, void* apArg2)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_LoadGame(void* apArg1, void* apThread)
 {
-    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     offset += 4;
-    CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
+    CombatBehaviorStack_CheckBuffer(apThread, offset);
+    *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_LoadGame
 
@@ -4522,18 +4522,18 @@ struct Cls {
     uint32_t offset120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_LoadGame(Cls* self, Cls* other, void* arg)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_LoadGame(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t newSize = other->size + 4;
-    CombatBehaviorStack_CheckBuffer(other, newSize);
-    uint32_t oldSize = other->size;
-    other->size = newSize;
-    uint32_t* slot = reinterpret_cast<uint32_t*>(other->data + oldSize);
+    uint32_t newSize = apThread->size + 4;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->size;
+    apThread->size = newSize;
+    uint32_t* slot = reinterpret_cast<uint32_t*>(apThread->data + oldSize);
     if (slot != nullptr) {
         *slot = 0;
     }
-    void* target = other->data + other->offset120;
-    CombatBehaviorSequence_LoadGame(target, arg);
+    void* target = apThread->data + apThread->offset120;
+    CombatBehaviorSequence_LoadGame(target, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_LoadGame
 
@@ -5815,23 +5815,23 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorContextCover(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextCover(void* self)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextCover(void* apLoadGameBuffer)
 {
     void* arg1 = this;
-    uint64_t local;
+    uint64_t memberName;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
-        BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
+        BSFixedString_ctor(&memberName);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &local))
+            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
@@ -5841,18 +5841,18 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextCover(void* s
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
-        uint32_t oldVal = ((ShapeOwner*)self)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)self)->value < total)
-            ((ShapeOwner*)self)->value = total;
+        if (((ShapeOwner*)apLoadGameBuffer)->value < total)
+            ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
-        BSFixedString_dtor(&local);
+        BSFixedString_dtor(&memberName);
     } while (--count != 0);
 }
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextCover
@@ -5878,10 +5878,10 @@ public:
 void CombatPathController_LoadGame(CombatChangePositionPathController* self, Stream* stream);
 void BGSLoadGameBuffer_LoadDataEndian(Stream* stream, void* data, uint32_t size, uint32_t count);
 
-void CombatChangePositionPathController::LoadGame(Stream* stream)
+void CombatChangePositionPathController::LoadGame(Stream* apLoadGameBuffer)
 {
-    CombatPathController_LoadGame(this, stream);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, 4, 4);
+    CombatPathController_LoadGame(this, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value, 4, 4);
 }
 }   // namespace ns_CombatChangePositionPathController_LoadGame
 
@@ -6079,18 +6079,18 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorFallbackSelector_RandomChanceChildSelector_SaveGame(Cls* self, BGSSaveFormBuffer* buf)
+extern "C" void CombatBehaviorFallbackSelector_RandomChanceChildSelector_SaveGame(Cls* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     RandomChanceChildSelector_SaveGame(&self->unk04);
     uint32_t value = self->unk08;
-    uint32_t newCount = buf->iBufferPosition + 4;
-    if (newCount > buf->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, newCount);
+    uint32_t newCount = apSaveGameBuffer->iBufferPosition + 4;
+    if (newCount > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newCount);
     }
-    uint32_t pos = buf->iBufferPosition;
-    uint8_t* data = buf->Buffer;
+    uint32_t pos = apSaveGameBuffer->iBufferPosition;
+    uint8_t* data = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint32_t*>(data + pos) = value;
-    buf->iBufferPosition = newCount;
+    apSaveGameBuffer->iBufferPosition = newCount;
 }
 }   // namespace ns_CombatBehaviorFallbackSelector_RandomChanceChildSelector_SaveGame
 
@@ -6164,19 +6164,19 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallbackSelector_RandomChanceChildSelector(void* self, Cls* src, Cls* dst)
+extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallbackSelector_RandomChanceChildSelector(void* self, Cls* apThread, Cls* apSaveGameBuffer)
 {
-    uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 0x120);
-    uint8_t* base = static_cast<uint8_t*>(*reinterpret_cast<void**>(src)) + offset;
-    RandomChanceChildSelector_SaveGame(base + 4, dst);
+    uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
+    uint8_t* base = static_cast<uint8_t*>(*reinterpret_cast<void**>(apThread)) + offset;
+    RandomChanceChildSelector_SaveGame(base + 4, apSaveGameBuffer);
     uint32_t value = *reinterpret_cast<uint32_t*>(base + 8);
-    uint32_t newSize = dst->size + 4;
-    if (newSize > dst->unk10) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, newSize);
+    uint32_t newSize = apSaveGameBuffer->size + 4;
+    if (newSize > apSaveGameBuffer->unk10) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t pos = dst->size;
-    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(dst->data) + pos) = value;
-    dst->size = newSize;
+    uint32_t pos = apSaveGameBuffer->size;
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(apSaveGameBuffer->data) + pos) = value;
+    apSaveGameBuffer->size = newSize;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
@@ -6222,9 +6222,9 @@ struct Arg;
 void AITimer_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirection(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirection(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
 {
-    AITimer_SaveGame(blob->base + blob->offset, arg);
+    AITimer_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirection
 
@@ -6236,9 +6236,9 @@ struct Arg;
 void CombatBehaviorChangeCoverPosition_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverPosition(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverPosition(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
 {
-    CombatBehaviorChangeCoverPosition_SaveGame(blob->base + blob->offset, arg);
+    CombatBehaviorChangeCoverPosition_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverPosition
 
@@ -6268,9 +6268,9 @@ struct Arg;
 void CombatBehaviorFindCover_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_SaveGame(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
 {
-    CombatBehaviorFindCover_SaveGame(blob->base + blob->offset, arg);
+    CombatBehaviorFindCover_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_SaveGame
 
@@ -6342,11 +6342,11 @@ public:
 
 // Saves the current CombatBehaviorCoverPairedRush's state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::SaveGame(CombatBehaviorThread* thread, BGSSaveFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    CombatBehaviorCoverPairedRush* object = thread->GetObject<CombatBehaviorCoverPairedRush>();
-    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT_Save_CombatObject(buffer, object->combatObject00);
-    object->aiTimer08.AITimer_SaveGame(buffer);
+    CombatBehaviorCoverPairedRush* object = apThread->GetObject<CombatBehaviorCoverPairedRush>();
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->combatObject00);
+    object->aiTimer08.AITimer_SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_SaveGame
 
@@ -6429,12 +6429,12 @@ public:
 
 // Saves the current CombatBehaviorCoverRush's state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>::SaveGame(CombatBehaviorThread* thread, BGSSaveFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>::SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    CombatBehaviorCoverRush* object = thread->GetObject<CombatBehaviorCoverRush>();
-    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT_Save_CombatObject(buffer, object->combatObject00);
-    CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(buffer, object->combatSharedObject08);
-    object->aiTimer10.AITimer_SaveGame(buffer);
+    CombatBehaviorCoverRush* object = apThread->GetObject<CombatBehaviorCoverRush>();
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->combatObject00);
+    CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, object->combatSharedObject08);
+    object->aiTimer10.AITimer_SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_SaveGame
 
@@ -6446,9 +6446,9 @@ struct Arg;
 void CombatBehaviorFindCover_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_SaveGame(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
 {
-    CombatBehaviorFindCover_SaveGame(blob->base + blob->offset, arg);
+    CombatBehaviorFindCover_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_SaveGame
 
@@ -6466,9 +6466,9 @@ struct Arg;
 void CombatBehaviorSequence_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_SaveGame(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
 {
-    CombatBehaviorSequence_SaveGame(blob->base + blob->offset, arg);
+    CombatBehaviorSequence_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_SaveGame
 
@@ -6518,18 +6518,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover
 
@@ -6692,26 +6692,26 @@ extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 typedef void (*PathingSaveGameWrite)(PathingStreamSaveGame* saveGame, PathingObject** object);
 
-void CombatPathT::Save(BSPathingStreamWrite* stream)
+void CombatPathT::Save(BSPathingStreamWrite* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover(&this->destination, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover(&this->destination, apSaveGameBuffer);
 
     if (this->mode != 8)
         return;
 
-    PathingStreamSaveGame saveGame;
-    PathingStreamSaveGame_ctor(&saveGame, stream);
+    PathingStreamSaveGame stream;
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
 
-    PathingObject* object = 0;
-    CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &object);
+    PathingObject* sppath = 0;
+    CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
     // Slot 13 (+0x68) of the save-game stream hands the pathing object to the stream.
-    ((PathingSaveGameWrite)saveGame.vtable[13])(&saveGame, &object);
+    ((PathingSaveGameWrite)stream.vtable[13])(&stream, &sppath);
 
-    if (object)
-        object->Release();
+    if (sppath)
+        sppath->Release();
 
-    PathingStreamSaveGame_dtor(&saveGame);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
@@ -6809,10 +6809,10 @@ public:
 };
 
 template <>
-void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::LocalSaveGame(BGSSaveGameBuffer* buf) const {
-    CombatPathingRequest_SaveGame(this, buf);
-    goalPolicy.SaveGame(buf);
-    searchPolicy.SaveGame(buf);
+void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
+    CombatPathingRequest_SaveGame(this, apSaveGameBuffer);
+    goalPolicy.SaveGame(apSaveGameBuffer);
+    searchPolicy.SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover
 
@@ -6853,17 +6853,17 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_
 void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint32_t size, uint32_t mark);
 
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCover(Owner* owner, BGSSaveGameBuffer* stream)
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCover(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(stream, list->base.size);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(stream, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(stream);
-        uint32_t start = stream->iBufferPosition;
-        entry->vtable->write(entry, stream, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t start = apSaveGameBuffer->iBufferPosition;
+        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextCover
@@ -7537,14 +7537,14 @@ struct SetupReq {
     bool SetupSearch(CombatNavmeshSearch* search);
 };
 
-bool SetupReq::SetupSearch(CombatNavmeshSearch* search) {
-    bool ok = CombatPathingRequest_SetupSearch(this, search);
+bool SetupReq::SetupSearch(CombatNavmeshSearch* apSearch) {
+    bool ok = CombatPathingRequest_SetupSearch(this, apSearch);
     if (ok) {
-        CombatPathingGoalPolicyFindFlankCover* dstGoal = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover(search);
+        CombatPathingGoalPolicyFindFlankCover* dstGoal = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover(apSearch);
         if (dstGoal) {
             *dstGoal = goal;
         }
-        CombatPathingSearchPolicyStandard* dstSearch = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(search);
+        CombatPathingSearchPolicyStandard* dstSearch = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (dstSearch) {
             *dstSearch = searchPol;
         }
@@ -7735,10 +7735,10 @@ public:
 
 // src: PC_PDB_2019 0x1411d6900
 template <>
-void BSTArray<CombatConnectedCoverLocation, BSTSmallArrayHeapAllocator<256> >::Swap(uint32_t first, uint32_t second)
+void BSTArray<CombatConnectedCoverLocation, BSTSmallArrayHeapAllocator<256> >::Swap(uint32_t aiIndex1, uint32_t aiIndex2)
 {
     unsigned char scratch[sizeof(CombatConnectedCoverLocation)];
-    BSTArrayInternal::SwapElements(&(*this)[first], &(*this)[second], scratch, sizeof(scratch));
+    BSTArrayInternal::SwapElements(&(*this)[aiIndex1], &(*this)[aiIndex2], scratch, sizeof(scratch));
 }
 }   // namespace ns_BSTArray_Swap_CombatConnectedCoverLocation
 
@@ -7755,10 +7755,10 @@ struct Scratch {
 void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_CombatConnectedCoverLocation_16_Swap(Arg* a, Arg* b)
+void BSTArrayInternal_SwapItems_CombatConnectedCoverLocation_16_Swap(Arg* apItem1, Arg* apItem2)
 {
-    Scratch scratch;
-    BSTArrayInternal_SwapElements(a, b, &scratch, 16);
+    Scratch tempBuffer;
+    BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_CombatConnectedCoverLocation_16_Swap
 
@@ -7940,9 +7940,9 @@ struct RecordVisitor
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_RandomChanceChildSelector(CombatBehaviorThread* buffer);
 };
 
-void RecordVisitor::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_RandomChanceChildSelector(CombatBehaviorThread* buffer)
+void RecordVisitor::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_RandomChanceChildSelector(CombatBehaviorThread* apThread)
 {
-    void* record = buffer->Stack_pBuffer + buffer->uiStackPosition;
+    void* record = apThread->Stack_pBuffer + apThread->uiStackPosition;
     ThreadContext* context = CombatBehaviorController_pCurrentThread;
     if (context->state != 1)
     {
@@ -7968,9 +7968,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorAttackFromCover_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorAttackFromCover_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Update
 
@@ -7986,9 +7986,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorBlindFireFromCover_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorBlindFireFromCover_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Update
 
@@ -8004,9 +8004,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeCoverDirection(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeCoverDirection(BehaviorThread* apThread)
 {
-    CombatBehaviorChangeCoverDirection_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorChangeCoverDirection_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeCoverDirection
 
@@ -8022,9 +8022,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeCoverPosition(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeCoverPosition(BehaviorThread* apThread)
 {
-    CombatBehaviorChangeCoverPosition_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorChangeCoverPosition_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeCoverPosition
 
@@ -8040,9 +8040,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorChangeCoverStance_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorChangeCoverStance_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_Update
 
@@ -8058,9 +8058,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorFindCover_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorFindCover_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Update
 
@@ -8076,9 +8076,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorCoverFlank_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorCoverFlank_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Update
 
@@ -8094,9 +8094,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorCoverPairedRush_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorCoverPairedRush_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Update
 
@@ -8112,9 +8112,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorCoverRush_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorCoverRush_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Update
 
@@ -8130,9 +8130,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorFindCover_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorFindCover_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Update
 
@@ -8173,9 +8173,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorWaitBehindCover_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorWaitBehindCover_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Update
 
@@ -8207,11 +8207,11 @@ struct CreateCoverContextNode
 };
 
 // Virtual slot 10: runs the context update with the node as the thread's current node.
-void CreateCoverContextNode::CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextCover(void* node, void* context)
+void CreateCoverContextNode::CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextCover(void* apThread, void* apContext)
 {
     void* previous = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorController_pCurrentThread = node;
-    CombatBehaviorContextCover_Update(context);
+    CombatBehaviorController_pCurrentThread = apThread;
+    CombatBehaviorContextCover_Update(apContext);
     CombatBehaviorController_pCurrentThread = previous;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextCover
@@ -8369,10 +8369,10 @@ namespace ns_CombatBehaviorChildSelector_RandomChoiceChildSelector_Validate {
 bool CombatBehaviorNode_Validate(void* apThis);
 bool RandomChoiceChildSelector_Validate(void* apThis);
 
-bool CombatBehaviorChildSelector_RandomChoiceChildSelector_Validate(void* apThis)
+bool CombatBehaviorChildSelector_RandomChoiceChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!RandomChoiceChildSelector_Validate(apThis))
+	bool bA = CombatBehaviorNode_Validate(apNode);
+	if (!RandomChoiceChildSelector_Validate(apNode))
 		bA = false;
 	return bA;
 }
@@ -8383,10 +8383,10 @@ namespace ns_CombatBehaviorFallbackSelector_RandomChanceChildSelector_Validate {
 bool CombatBehaviorNode_Validate(void* apThis);
 bool RandomChanceChildSelector_Validate(void* apThis);
 
-bool CombatBehaviorFallbackSelector_RandomChanceChildSelector_Validate(void* apThis)
+bool CombatBehaviorFallbackSelector_RandomChanceChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!RandomChanceChildSelector_Validate(apThis))
+	bool bA = CombatBehaviorNode_Validate(apNode);
+	if (!RandomChanceChildSelector_Validate(apNode))
 		bA = false;
 	return bA;
 }
@@ -8401,9 +8401,9 @@ struct Object {
     bool CombatBehaviorTreeConditionalNode_Validate_OpLessThan(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeConditionalNode_Validate_OpLessThan(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeConditionalNode_Validate_OpLessThan(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_OpLessThan
 
@@ -8416,9 +8416,9 @@ struct Object {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_CombatBehaviorContextCover(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_CombatBehaviorContextCover(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_CombatBehaviorContextCover(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_CombatBehaviorContextCover
 
@@ -8431,9 +8431,9 @@ struct Object {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorContextCover(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorContextCover(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorContextCover(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorContextCover
 
@@ -8446,9 +8446,9 @@ struct Object {
     bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Validate(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Validate(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Validate(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Validate
 
@@ -8486,10 +8486,10 @@ struct ObjectFilter
     bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(TestedObject* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(TestedObject* object)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(TestedObject* apNode)
 {
-    bool accepted = CombatBehaviorNode_Validate(object);
-    if (!RandomChanceChildSelector_Validate(object))
+    bool accepted = CombatBehaviorNode_Validate(apNode);
+    if (!RandomChanceChildSelector_Validate(apNode))
         accepted = false;
     return accepted;
 }
@@ -8506,9 +8506,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Validate
 
@@ -8523,9 +8523,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorBlindFireFromCover(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorBlindFireFromCover(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorBlindFireFromCover
 
@@ -8540,9 +8540,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverDirection(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverDirection(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverDirection
 
@@ -8557,9 +8557,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverPosition(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverPosition(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverPosition
 
@@ -8574,9 +8574,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverStance(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverStance(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverStance
 
@@ -8606,9 +8606,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Validate
 
@@ -8623,9 +8623,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Validate
 
@@ -8640,9 +8640,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Validate
 
@@ -8657,9 +8657,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Validate
 
@@ -8674,9 +8674,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorBranch_Validate(thread);
+    return CombatBehaviorBranch_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Validate
 
@@ -8691,9 +8691,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorNode_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is above 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is above 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorNode_Validate(thread);
+    return CombatBehaviorNode_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Validate
 
@@ -8708,9 +8708,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Validate
 

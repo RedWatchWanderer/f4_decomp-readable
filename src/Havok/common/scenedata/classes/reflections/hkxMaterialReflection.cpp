@@ -92,9 +92,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxMaterial(Object* apArg1)
+void cleanupLoadedObjecthkxMaterial(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxMaterial
 
@@ -113,10 +113,10 @@ struct hkObj
 // src: PC_PDB_2019 0x141a97cc0
 void* getVtablehkxMaterial()
 {
-    hkObj obj;
-    obj.m_vtable = &hkxMaterial_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)&obj + 0x20, 0);
-    return obj.m_vtable;
+    hkObj u;
+    u.m_vtable = &hkxMaterial_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)&u + 0x20, 0);
+    return u.m_vtable;
 }
 }   // namespace ns_getVtablehkxMaterial
 
@@ -596,14 +596,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkxMaterial_Property_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkxMaterial_Property_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -741,14 +741,14 @@ protected:
 };
 
 template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     clear();
 
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
     {
         int numBytes = getCapacity() * (int)sizeof(T);
-        allocator.bufFree(m_data, numBytes);
+        alloc.bufFree(m_data, numBytes);
     }
 
     m_data = 0;

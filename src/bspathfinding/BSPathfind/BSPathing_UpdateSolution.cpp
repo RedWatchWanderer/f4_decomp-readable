@@ -20,11 +20,11 @@ public:
 uint32_t BSPathing_UpdateSolution(uint8_t *self, uint8_t *aspRequest, uint8_t *aspSolution, uint32_t aiCurrentVirtualNodeIndex,uint8_t *aCurrentActorLocation)
 {
     uint32_t UVar2;
-    uint8_t s68[96];
+    uint8_t builder[96];
 
     MemoryContextScope ctx0(0x4a);
-    BSPathBuilder_ctor(s68,aspRequest,aspSolution);
-    UVar2 = ((uint32_t)(((::BSPathBuilder *)(s68))->UpdateDetailedPath(aiCurrentVirtualNodeIndex, *(::NiPoint3 const *)(aCurrentActorLocation))));
-    BSPathBuilder_dtor(s68);
+    BSPathBuilder_ctor(builder,aspRequest,aspSolution);
+    UVar2 = ((uint32_t)(((::BSPathBuilder *)(builder))->UpdateDetailedPath(aiCurrentVirtualNodeIndex, *(::NiPoint3 const *)(aCurrentActorLocation))));
+    BSPathBuilder_dtor(builder);
     return UVar2;
 }

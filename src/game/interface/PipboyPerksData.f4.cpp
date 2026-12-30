@@ -183,9 +183,9 @@ void PipboyPerksData::Populate(bool)
     pPerksArray->Clear();
     PerkA.Clear();
     RankA.Clear();
-    BSTScrapSet<const BGSPerk*> kAdded;
+    BSTScrapSet<const BGSPerk*> processedPerkChainRoots;
     {
-        AddPerkFunctor kFunctor(kAdded, this);
+        AddPerkFunctor kFunctor(processedPerkChainRoots, this);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->Perks.ForEach(kFunctor);
     }
 }

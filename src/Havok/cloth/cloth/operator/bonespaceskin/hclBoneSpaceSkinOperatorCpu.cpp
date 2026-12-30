@@ -184,14 +184,14 @@ public:
     hclBoneSpaceDeformer m_skinning;                  // 38
 };
 
-void hclBoneSpaceSkinOperator::UpdateTransformUsage(hclTransformSetUsage* usage)
+void hclBoneSpaceSkinOperator::UpdateTransformUsage(hclTransformSetUsage* tracker)
 {
     const int numTransforms = m_transformSubset.getSize();
     if (numTransforms > 0) {
         for (int i = 0; i < numTransforms; i++)
-            hclTransformSetUsageTracker_flagTransformRead(usage, m_transformSetIndex, m_transformSubset[i], 0);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, m_transformSetIndex, m_transformSubset[i], 0);
     } else {
-        m_skinning.hclBoneSpaceDeformer_flagTransformsRead(usage, m_transformSetIndex);
+        m_skinning.hclBoneSpaceDeformer_flagTransformsRead(tracker, m_transformSetIndex);
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_getTransformSetUsage

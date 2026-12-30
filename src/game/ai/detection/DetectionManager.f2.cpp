@@ -136,10 +136,10 @@ void DetectionManager::QueueDetectionRequest(ActorKnowledge *apActorKnowledge, A
             }
         }
         const ActorHandle handle = apActorKnowledge->hTarget;
-        NiPointer<Actor> spTarget;
-        ActorManager::GetSmartPointer(handle, spTarget);
-        if (spTarget.m_pObject && spTarget.m_pObject->pCurrentProcess)
-            spTarget.m_pObject->pCurrentProcess->SetShouldCalculateLight();
+        NiPointer<Actor> sptarget;
+        ActorManager::GetSmartPointer(handle, sptarget);
+        if (sptarget.m_pObject && sptarget.m_pObject->pCurrentProcess)
+            sptarget.m_pObject->pCurrentProcess->SetShouldCalculateLight();
     } else if (afTimeStamp < apActorKnowledge->fDetectionQueuedTimeStamp) {
         apActorKnowledge->fDetectionQueuedTimeStamp = afTimeStamp;
         NiPointer<ActorKnowledge> knowledge(apActorKnowledge);

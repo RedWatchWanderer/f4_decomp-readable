@@ -34,9 +34,9 @@ extern const char str_empty[];
 
 using namespace BGSCharacterTint;
 BGSCharacterTint::Template::Entry* BGSCharacterTint::Template::Group::AddEntry(
-    EntrySlot slot, unsigned short id, TESForm* owner, const char* name)
+    EntrySlot aeSlot, unsigned short ausID, TESForm* apOwner, const char* apName)
 {
-    Entry* e = Entry::Create(slot, id, owner);
+    Entry* e = Entry::Create(aeSlot, ausID, apOwner);
     if (e != nullptr) {
         EntriesArray* arr = &EntriesA;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)arr);
@@ -45,7 +45,7 @@ BGSCharacterTint::Template::Entry* BGSCharacterTint::Template::Group::AddEntry(
             Entry** dst = (Entry**)arr->data + idx;
             if (dst != nullptr) *dst = e;
         }
-        if (name != nullptr) e->Name.SetString(name);
+        if (apName != nullptr) e->Name.SetString(apName);
         else e->Name.SetString(str_empty);
     }
     return e;

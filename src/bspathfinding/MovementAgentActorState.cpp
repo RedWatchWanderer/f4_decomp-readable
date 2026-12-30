@@ -210,11 +210,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentActorState's vtable); the function's name is not known. Keeps the registry at
 // +0x50 and asks it for its two interfaces, stored at +0x20 and +0x28.
-void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, IMovementControllerRegisterInterface& registry)
+void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50) = &registry;
-    registry.Find(&IMovementSetState_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementSetState_TypeString, bytes + 0x20);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50))->Find(&IMovementQueryState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorState_RegisterWithController
@@ -380,9 +380,9 @@ struct MovementAgentActorState {
 
 // src: RTTI (slot 2 of MovementAgentActorState's vtable); the function's name is not known. Calls the object's second
 // virtual function with the context it is given, DefaultRotationSpeedMultS_z_MovementAgentActorState and real_3f800000.
-void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void* context)
+void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void* arNewFaceTargetC)
 {
-    object->Update(context, DefaultRotationSpeedMultS_z_MovementAgentActorState, real_3f800000);
+    object->Update(arNewFaceTargetC, DefaultRotationSpeedMultS_z_MovementAgentActorState, real_3f800000);
 }
 }   // namespace ns_MovementAgentActorState_SetFaceTarget
 
@@ -480,11 +480,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState
@@ -502,11 +502,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE
@@ -644,14 +644,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementAgentActorState;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementAgentActorState_vftable;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor
@@ -672,10 +672,10 @@ struct Obj {
 
 typedef void (*FUN_VTABLE_DTOR)(RefCounted*, int);
 
-extern "C" Obj* WeightedModifier_operator_assign(Obj* self, Obj* src)
+extern "C" Obj* WeightedModifier_operator_assign(Obj* self, Obj* aModifier)
 {
-    self->unk00 = src->unk00;
-    RefCounted* newPtr = src->ptr;
+    self->unk00 = aModifier->unk00;
+    RefCounted* newPtr = aModifier->ptr;
     RefCounted* oldPtr = self->ptr;
     if (newPtr != oldPtr) {
         if (newPtr != nullptr) {

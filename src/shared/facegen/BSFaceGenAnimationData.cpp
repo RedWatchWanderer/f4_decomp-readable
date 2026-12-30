@@ -28,9 +28,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenAnimationData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSFaceGenAnimationData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -52,8 +52,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BSFaceGenAnimationData_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenAnimationData_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -355,8 +355,8 @@ struct BSFaceGenAnimationData {
     void UpdateBlinking(float delta);
 };
 // src: settings fBlinkDownTime, fBlinkUpTime, bAllowBlinksDuringSpeech
-void BSFaceGenAnimationData::UpdateBlinking(float delta) {
-  if (delta > 0.0f && BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->enabled && bConstantsAllowForBlinking) {
+void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
+  if (afDeltaTime > 0.0f && BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->enabled && bConstantsAllowForBlinking) {
     float timer = blinkTimer;
     switch (blinkState) {
     case BSFaceGenAnimationData::Waiting:
@@ -365,8 +365,8 @@ void BSFaceGenAnimationData::UpdateBlinking(float delta) {
         if ((state == 0x30000000 || state == 0x40000000) && !bAllowBlinksDuringSpeech_uValue_str)
           break;
       }
-      if (timer > delta)
-        timer -= delta;
+      if (timer > afDeltaTime)
+        timer -= afDeltaTime;
       else {
         blinkState = BSFaceGenAnimationData::Closing;
         timer = fBlinkDownTime_uValue_str;
@@ -381,8 +381,8 @@ void BSFaceGenAnimationData::UpdateBlinking(float delta) {
       break;
     case BSFaceGenAnimationData::Closing: {
       float amount = 1.0f;
-      if (timer > delta) {
-        timer -= delta;
+      if (timer > afDeltaTime) {
+        timer -= afDeltaTime;
         amount -= fBlinkDownTimeRecip * timer;
       } else {
         timer = fBlinkUpTime_uValue_str;
@@ -399,8 +399,8 @@ void BSFaceGenAnimationData::UpdateBlinking(float delta) {
     }
     case BSFaceGenAnimationData::Opening: {
       float amount = 0.0f;
-      if (timer > delta) {
-        timer -= delta;
+      if (timer > afDeltaTime) {
+        timer -= afDeltaTime;
         amount = fBlinkUpTimeRecip * timer;
       } else {
         timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
@@ -416,8 +416,8 @@ void BSFaceGenAnimationData::UpdateBlinking(float delta) {
     case BSFaceGenAnimationData::Forced:
       if (forceClosed) {
         float amount = 1.0f;
-        if (timer > delta) {
-          timer -= delta;
+        if (timer > afDeltaTime) {
+          timer -= afDeltaTime;
           amount -= fBlinkDownTimeRecip * timer;
         }
         BlinkEyes(amount);
@@ -556,12 +556,12 @@ struct BSFaceGenAnimationData
 
 unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
 
-void BSFaceGenAnimationData::ResetCurrentMorphsForDeath(float afArg1)
+void BSFaceGenAnimationData::ResetCurrentMorphsForDeath(float afTime)
 {
 	unsigned __int64 resetCurrentMorphs = BSFaceGenAnimationData_ResetCurrentMorphs();
 	unsigned __int64 v0 = resetCurrentMorphs;
 	eBlinkState = 5;
-	fBlinkTime = afArg1;
+	fBlinkTime = afTime;
 }
 }   // namespace ns_BSFaceGenAnimationData_ResetCurrentMorphsForDeath
 
@@ -583,18 +583,18 @@ struct BSFaceGenAnimationData
     bool TransitionToExpression(void* arg);
 };
 
-bool BSFaceGenAnimationData::TransitionToExpression(void* arg)
+bool BSFaceGenAnimationData::TransitionToExpression(void* arExpression)
 {
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
     float tolerance = fDefaultEmotionTransitionTime_uValue_str;
     if (*(int*)((uint8_t*)global + 0x40) != 0)
         tolerance = fVATSEmotionTransitionTime_uValue_str;
 
-    int result = FaceEmotionalIdles_TransitionToState(arg, &field2a4, tolerance);
+    int result = FaceEmotionalIdles_TransitionToState(arExpression, &field2a4, tolerance);
     if (result == -1)
         return true;
     if (result == 0)
-        BSFixedString_operator_assign(&target2d0, arg);
+        BSFixedString_operator_assign(&target2d0, arExpression);
     else
         return false;
     return true;
@@ -701,14 +701,14 @@ struct UpdateChannelsFromLipFile
     uint32_t unknown030;
 };
 
-UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData(UpdateChannelsFromLipFile* object, uint64_t first, uint64_t second, uint64_t third, uint32_t value, float number)
+UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData(UpdateChannelsFromLipFile* object, uint64_t arhLip, uint64_t ahSound, uint64_t apSpeechChannelData, uint32_t auiNumChannels, float afCurrentSpeechTime)
 {
-    object->unknown000 = first;
-    object->unknown008 = second;
-    object->unknown010 = third;
+    object->unknown000 = arhLip;
+    object->unknown008 = ahSound;
+    object->unknown010 = apSpeechChannelData;
     object->unknown018 = 0;
-    object->unknown020 = value;
-    object->unknown024 = number;
+    object->unknown020 = auiNumChannels;
+    object->unknown024 = afCurrentSpeechTime;
     object->unknown028 = fBlendInTimeAtStartOfLine_uValue_str;
     object->unknown02c = fBlendOutTimeAtEndOfLine_uValue_str;
     object->unknown030 = 0;
@@ -734,17 +734,17 @@ struct UpdateChannelsFromLipFile
     uint32_t field030;
 };
 
-UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX(UpdateChannelsFromLipFile* object, uint64_t value000, uint64_t value008, uint64_t value010, uint32_t value020, float value024, uint64_t value018, uint32_t value030)
+UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX(UpdateChannelsFromLipFile* object, uint64_t arhLip, uint64_t ahSound, uint64_t apSpeechChannelData, uint32_t auiNumChannels, float afCurrentSpeechTime, uint64_t apEmotionalData, uint32_t aeSex)
 {
-    object->field000 = value000;
-    object->field008 = value008;
-    object->field010 = value010;
-    object->field018 = value018;
-    object->field020 = value020;
-    object->field024 = value024;
+    object->field000 = arhLip;
+    object->field008 = ahSound;
+    object->field010 = apSpeechChannelData;
+    object->field018 = apEmotionalData;
+    object->field020 = auiNumChannels;
+    object->field024 = afCurrentSpeechTime;
     object->field028 = fBlendInTimeAtStartOfLine_uValue_str;
     object->field02c = fBlendOutTimeAtEndOfLine_uValue_str;
-    object->field030 = value030;
+    object->field030 = aeSex;
     return object;
 }
 }   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX
@@ -940,9 +940,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenAnimationData_lambda_e76ed0ee_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BSFaceGenAnimationData_lambda_e76ed0ee_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -965,9 +965,9 @@ namespace ns_BSFaceGenAnimationData_lambda_b6d06c61_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BSFaceGenAnimationData_lambda_b6d06c61_operator_call(void*, void* entry)
+bool BSFaceGenAnimationData_lambda_b6d06c61_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_b6d06c61_operator_call
@@ -979,9 +979,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BSFaceGenAnimationData_lambda_b6d06c61_helper_func_cdecl(void* const& item)
+bool BSFaceGenAnimationData_lambda_b6d06c61_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_b6d06c61_helper_func_cdecl
@@ -1002,8 +1002,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BSFaceGenAnimationData_lambda_10572e4a_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenAnimationData_lambda_10572e4a_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1021,10 +1021,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSFaceGenAnimationData_lambda_10572e4a_helper_func_cdecl(ManagedObject* const& object)
+bool BSFaceGenAnimationData_lambda_10572e4a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1065,8 +1065,8 @@ struct OwnerRoot {
 };
 
 // src: reasoned name -- forwards an item to the array held by a nested owner.
-int AppendViaOwner(OwnerRoot* root, const AppendedItem* item) {
-    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(root->holder->array, item);
+int AppendViaOwner(OwnerRoot* root, const AppendedItem* arEquippedItem) {
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(root->holder->array, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_0aceac51_operator_call
@@ -1084,10 +1084,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BSFaceGenAnimationData_lambda_3cef1b28_operator_call(TypeMatcher* matcher, Form** slot)
+int BSFaceGenAnimationData_lambda_3cef1b28_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BSFaceGenAnimationData_lambda_3cef1b28_operator_call

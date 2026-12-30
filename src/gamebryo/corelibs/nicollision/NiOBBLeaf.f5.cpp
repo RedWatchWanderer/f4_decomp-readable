@@ -58,23 +58,23 @@ public:
 };
 
 // src: fnv_decomp (CC0) src\gamebryo2.2\corelibs\nicollision\niobbleaf.cpp:1184
-NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pkRoot, const unsigned short* pusTriList, const NiPoint3* pkVertex,
-    const NiPoint3* pkWorldVertex, unsigned short usTriangle)
+NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pRoot, const unsigned short* pTriList, const NiPoint3* pVertex,
+    const NiPoint3* pWVertex, unsigned short usTriangle)
 {
     m_pLeft = 0;
     m_pRight = 0;
     unsigned short usStart = 3 * usTriangle;
-    unsigned short usIndex = pusTriList[usStart];
-    m_pWorldVertex[0] = &pkWorldVertex[usIndex];
-    const NiPoint3& kV0 = pkVertex[usIndex];
+    unsigned short usIndex = pTriList[usStart];
+    m_pWorldVertex[0] = &pWVertex[usIndex];
+    const NiPoint3& kV0 = pVertex[usIndex];
     usStart++;
-    usIndex = pusTriList[usStart];
-    m_pWorldVertex[1] = &pkWorldVertex[usIndex];
-    const NiPoint3& kV1 = pkVertex[usIndex];
+    usIndex = pTriList[usStart];
+    m_pWorldVertex[1] = &pWVertex[usIndex];
+    const NiPoint3& kV1 = pVertex[usIndex];
     usStart++;
-    usIndex = pusTriList[usStart];
-    m_pWorldVertex[2] = &pkWorldVertex[usIndex];
-    const NiPoint3& kV2 = pkVertex[usIndex];
+    usIndex = pTriList[usStart];
+    m_pWorldVertex[2] = &pWVertex[usIndex];
+    const NiPoint3& kV2 = pVertex[usIndex];
 
     NiPoint3& kCenter = m_box.GetCenter();
     NiPoint3* akAxis = m_box.GetBasis();
@@ -147,12 +147,12 @@ NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pkRoot, const unsigned short* pusTriList, const 
     kProj *= kMid.z;
     kCenter += kProj;
 
-    NiTransform kTransform;
+    NiTransform I;
     // Q14: NiTransform default constructor 0x14001f640, not declared by the shared header.
-    kTransform.m_fScale = 1.0f;
-    kTransform.MakeIdentity();
-    m_box.Transform(kTransform);
-    m_box.SetRoot(pkRoot);
+    I.m_fScale = 1.0f;
+    I.MakeIdentity();
+    m_box.Transform(I);
+    m_box.SetRoot(pRoot);
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

@@ -150,18 +150,18 @@ public:
 
 // src: PC_PDB_2019 0x141891ee0 (function name)
 // src: PDB 1.10.155 (parameter names)
-void hkPseudoRandomGenerator::getRandomVector11(hkVector4f& out)
+void hkPseudoRandomGenerator::getRandomVector11(hkVector4f& vecOut)
 {
     float amount;
 
     amount = getRandReal01();
-    out.unknown000 = amount * 2.0f - 1.0f;
+    vecOut.unknown000 = amount * 2.0f - 1.0f;
     amount = getRandReal01();
-    out.unknown004 = amount * 2.0f - 1.0f;
+    vecOut.unknown004 = amount * 2.0f - 1.0f;
     amount = getRandReal01();
-    out.unknown008 = amount * 2.0f - 1.0f;
+    vecOut.unknown008 = amount * 2.0f - 1.0f;
     amount = getRandReal01();
-    out.unknown00c = amount * 2.0f - 1.0f;
+    vecOut.unknown00c = amount * 2.0f - 1.0f;
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVector11
 
@@ -191,18 +191,18 @@ public:
 
 // src: PC_PDB_2019 0x141891f80 (function name)
 // src: PDB 1.10.155 (parameter names)
-void hkPseudoRandomGenerator::getRandomVectorRange(float value, hkVector4f& out)
+void hkPseudoRandomGenerator::getRandomVectorRange(float maxValue, hkVector4f& vecOut)
 {
     float scale;
 
     scale = getRandReal01();
-    out.unknown000 = (scale * 2.0f - 1.0f) * value;
+    vecOut.unknown000 = (scale * 2.0f - 1.0f) * maxValue;
     scale = getRandReal01();
-    out.unknown004 = (scale * 2.0f - 1.0f) * value;
+    vecOut.unknown004 = (scale * 2.0f - 1.0f) * maxValue;
     scale = getRandReal01();
-    out.unknown008 = (scale * 2.0f - 1.0f) * value;
+    vecOut.unknown008 = (scale * 2.0f - 1.0f) * maxValue;
     scale = getRandReal01();
-    out.unknown00c = (scale * 2.0f - 1.0f) * value;
+    vecOut.unknown00c = (scale * 2.0f - 1.0f) * maxValue;
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVectorRange_float
 
@@ -218,12 +218,12 @@ struct hkVector4f
     float w;
 };
 
-void hkPseudoRandomGenerator_getRandomVector01(hkPseudoRandomGenerator* generator, hkVector4f& out)
+void hkPseudoRandomGenerator_getRandomVector01(hkPseudoRandomGenerator* generator, hkVector4f& vecOut)
 {
-    out.x = hkPseudoRandomGenerator_getRandReal01(generator);
-    out.y = hkPseudoRandomGenerator_getRandReal01(generator);
-    out.z = hkPseudoRandomGenerator_getRandReal01(generator);
-    out.w = hkPseudoRandomGenerator_getRandReal01(generator);
+    vecOut.x = hkPseudoRandomGenerator_getRandReal01(generator);
+    vecOut.y = hkPseudoRandomGenerator_getRandReal01(generator);
+    vecOut.z = hkPseudoRandomGenerator_getRandReal01(generator);
+    vecOut.w = hkPseudoRandomGenerator_getRandReal01(generator);
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVector01
 
@@ -244,11 +244,11 @@ public:
     void getRandomVectorRange(const hkVector4f &minimum, const hkVector4f &maximum, hkVector4f &result);
 };
 
-void hkPseudoRandomGenerator::getRandomVectorRange(const hkVector4f &minimum, const hkVector4f &maximum, hkVector4f &result)
+void hkPseudoRandomGenerator::getRandomVectorRange(const hkVector4f &min, const hkVector4f &max, hkVector4f &vecOut)
 {
-    hkVector4f random;
-    getRandomVector01(random);
-    result.unknown000 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(maximum.unknown000, minimum.unknown000), random.unknown000), minimum.unknown000);
+    hkVector4f t;
+    getRandomVector01(t);
+    vecOut.unknown000 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(max.unknown000, min.unknown000), t.unknown000), min.unknown000);
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVectorRange
 

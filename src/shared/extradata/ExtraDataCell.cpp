@@ -131,10 +131,10 @@ struct ExtraRegionList {
     ExtraRegionList() {}
 };
 
-ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, TESRegionList* p)
+ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, TESRegionList* apList)
 {
     self->type = 4;
-    self->pList = p;
+    self->pList = apList;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->ExtraRegionList::ExtraRegionList();
@@ -165,10 +165,10 @@ struct ExtraCellMusicType {
     ExtraCellMusicType() {}
 };
 
-ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicType* p)
+ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicType* apType)
 {
     self->type = 7;
-    self->pType = p;
+    self->pType = apType;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->ExtraCellMusicType::ExtraCellMusicType();
@@ -189,9 +189,9 @@ private:
     BGSGodRays* godRays;
 };
 
-bool ExtraCellGodRays::ExtraCellMusicType_CompareImpl(const BSExtraData& other) const
+bool ExtraCellGodRays::ExtraCellMusicType_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
+    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
 }
 }   // namespace ns_ExtraCellMusicType_CompareImpl
 
@@ -209,10 +209,10 @@ struct ExtraCellAcousticSpace {
     ExtraCellAcousticSpace() {}
 };
 
-ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self, BGSAcousticSpace* p)
+ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self, BGSAcousticSpace* apSpace)
 {
     self->type = 0x7d;
-    self->pSpace = p;
+    self->pSpace = apSpace;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->ExtraCellAcousticSpace::ExtraCellAcousticSpace();
@@ -233,9 +233,9 @@ private:
     BGSGodRays* godRays;
 };
 
-bool ExtraCellGodRays::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& other) const
+bool ExtraCellGodRays::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
+    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
 }
 }   // namespace ns_ExtraCellAcousticSpace_CompareImpl
 
@@ -253,10 +253,10 @@ struct ExtraCellSkyRegion {
     ExtraCellSkyRegion() {}
 };
 
-ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion* p)
+ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion* apRegion)
 {
     self->type = 8;
-    self->pSkyRegion = p;
+    self->pSkyRegion = apRegion;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->ExtraCellSkyRegion::ExtraCellSkyRegion();
@@ -277,9 +277,9 @@ private:
     BGSGodRays* godRays;
 };
 
-bool ExtraCellGodRays::ExtraCellSkyRegion_CompareImpl(const BSExtraData& other) const
+bool ExtraCellGodRays::ExtraCellSkyRegion_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
+    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
 }
 }   // namespace ns_ExtraCellSkyRegion_CompareImpl
 
@@ -297,10 +297,10 @@ struct ExtraCellImageSpace {
     ExtraCellImageSpace() {}
 };
 
-ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImageSpace* p)
+ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImageSpace* apImageSpace)
 {
     self->type = 0x56;
-    self->pImageSpace = p;
+    self->pImageSpace = apImageSpace;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->ExtraCellImageSpace::ExtraCellImageSpace();
@@ -321,9 +321,9 @@ private:
     BGSGodRays* godRays;
 };
 
-bool ExtraCellGodRays::ExtraCellImageSpace_CompareImpl(const BSExtraData& other) const
+bool ExtraCellGodRays::ExtraCellImageSpace_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
+    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
 }
 }   // namespace ns_ExtraCellImageSpace_CompareImpl
 
@@ -361,9 +361,9 @@ private:
     BGSGodRays* godRays;
 };
 
-bool ExtraCellGodRays::ExtraCellWaterType_CompareImpl(const BSExtraData& other) const
+bool ExtraCellGodRays::ExtraCellWaterType_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
+    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
 }
 }   // namespace ns_ExtraCellWaterType_CompareImpl
 
@@ -470,10 +470,10 @@ struct ExtraCellGodRays : BSExtraData {
     uint64_t pGodRays;
 };
 
-ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t p)
+ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t apGodRays)
 {
     self->cEtype = 0x76;
-    self->pGodRays = p;
+    self->pGodRays = apGodRays;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->ExtraCellGodRays::ExtraCellGodRays();
@@ -526,11 +526,11 @@ struct RefPtr {
     bhkWorld* ptr;
 };
 
-RefPtr* NiPointer_bhkWorld_ctor_ExtraDataCell(RefPtr* self, bhkWorld* p)
+RefPtr* NiPointer_bhkWorld_ctor_ExtraDataCell(RefPtr* self, bhkWorld* apObject)
 {
-    self->ptr = p;
-    if (p)
-        _InterlockedIncrement(&p->m_uiRefCount);
+    self->ptr = apObject;
+    if (apObject)
+        _InterlockedIncrement(&apObject->m_uiRefCount);
     return self;
 }
 }   // namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell
@@ -765,18 +765,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CellHfCollision_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CellHfCollision_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -802,18 +802,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkWorld_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_bhkWorld_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

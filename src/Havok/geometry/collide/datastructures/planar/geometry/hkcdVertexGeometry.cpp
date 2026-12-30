@@ -77,23 +77,23 @@ struct TempBuffer {
 void hkcdPlanarGeometry_getAllPolygons(void* self, TempBuffer* buffer);
 void* hkcdVertexGeometry_createFromPlanarGeometry_hkArray(void* self, TempBuffer* buffer);
 
-void* hkcdVertexGeometry_createFromPlanarGeometry(void* self)
+void* hkcdVertexGeometry_createFromPlanarGeometry(void* srcGeom)
 {
-    TempBuffer buffer;
-    buffer.data = 0;
-    buffer.unk08 = 0;
-    buffer.count = static_cast<int32_t>(0x80000000u);
+    TempBuffer allPolys;
+    allPolys.data = 0;
+    allPolys.unk08 = 0;
+    allPolys.count = static_cast<int32_t>(0x80000000u);
 
-    hkcdPlanarGeometry_getAllPolygons(self, &buffer);
-    void* result = hkcdVertexGeometry_createFromPlanarGeometry_hkArray(self, &buffer);
+    hkcdPlanarGeometry_getAllPolygons(srcGeom, &allPolys);
+    void* result = hkcdVertexGeometry_createFromPlanarGeometry_hkArray(srcGeom, &allPolys);
 
-    int32_t count = buffer.count;
-    buffer.unk08 = 0;
+    int32_t count = allPolys.count;
+    allPolys.unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer.data, bytes);
+        allocator->unk20(allPolys.data, bytes);
     }
     return result;
 }
@@ -239,10 +239,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141fe1f70
-void hkcdVertexGeometry::getAllPolygonIds(hkArray<VPolygonId>& polygonIdsOut)
+void hkcdVertexGeometry::getAllPolygonIds(hkArray<VPolygonId>& vPolyIdsOut)
 {
     for (VPolygonId polyId = m_polys.getFirstPolygonId(); polyId.isValid(); polyId = m_polys.getNextPolygonId(polyId)) {
-        polygonIdsOut.pushBack(polyId);
+        vPolyIdsOut.pushBack(polyId);
     }
 }
 }   // namespace ns_hkcdVertexGeometry_getAllPolygonIds
@@ -287,10 +287,10 @@ struct Line
 };
 
 // Sort order of hkcdVertexGeometry::weldIdenticalLines: by the third coordinate, then the second, then the first.
-unsigned int hkcdVertexGeometryImpl_lineLess(const Line& left, const Line& right)
+unsigned int hkcdVertexGeometryImpl_lineLess(const Line& lA, const Line& lB)
 {
-    const __m128i leftValues = left.values;
-    const __m128i rightValues = right.values;
+    const __m128i leftValues = lA.values;
+    const __m128i rightValues = lB.values;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
@@ -305,10 +305,10 @@ struct Edge
 };
 
 // Sort order of hkcdVertexGeometry::weldIdenticalEdges: by the third coordinate, then the second, then the first.
-unsigned int hkcdVertexGeometryImpl_edgeLess(const Edge& left, const Edge& right)
+unsigned int hkcdVertexGeometryImpl_edgeLess(const Edge& eA, const Edge& eB)
 {
-    const __m128i leftValues = left.values;
-    const __m128i rightValues = right.values;
+    const __m128i leftValues = eA.values;
+    const __m128i rightValues = eB.values;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
@@ -896,7 +896,7 @@ namespace hkAlgorithm
     // Keeps the first of each run of equal elements; returns the new count.
     // src: PC_PDB_2019 0x141fe62b0
     template<typename T, typename EQUAL>
-    int removeDuplicatesFromSortedList(T* __restrict elements, int numElements, EQUAL equal)
+    int removeDuplicatesFromSortedList(T* __restrict elements, int numElements, EQUAL eq)
     {
         if (numElements == 0)
         {
@@ -905,7 +905,7 @@ namespace hkAlgorithm
         int unique = 0;
         for (int i = 1; i < numElements; i++)
         {
-            if (!equal(elements[unique], elements[i]))
+            if (!eq(elements[unique], elements[i]))
             {
                 unique++;
                 elements[unique] = elements[i];
@@ -1371,10 +1371,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkcdVertexGeometry_operator_new(unsigned long long value)
+void hkcdVertexGeometry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkcdVertexGeometry_operator_new
 
@@ -1426,14 +1426,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdVertexGeometry_operator_delete(GameObject* object, uint64_t index)
+void hkcdVertexGeometry_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkcdVertexGeometry_operator_delete
 
@@ -1617,10 +1617,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1652,10 +1652,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1687,10 +1687,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1766,14 +1766,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1794,14 +1794,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkKeyPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkKeyPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1830,10 +1830,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1907,7 +1907,7 @@ struct Buffer {
 
 extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, Buffer* buffer, int32_t requiredCapacity, int32_t elementSize);
 
-uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(Buffer* object, void* source, uint32_t count)
+uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(Buffer* object, void* alloc, uint32_t count)
 {
     int64_t index = object->count;
     int32_t capacity = object->capacity & 0x3fffffff;
@@ -1916,7 +1916,7 @@ uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(Buffer* obj
         capacity += capacity;
         if (required < capacity) required = capacity;
         uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, source, object, required, 8);
+        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
     }
     uint64_t* data = object->data;
     object->count += (int32_t)count;
@@ -1964,12 +1964,12 @@ public:
 
 
 template<>
-void hkArrayBase<hkHandle<unsigned int, 0u, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::_pushBack(hkMemoryAllocator& allocator, const hkHandle<unsigned int, 0u, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>& item)
+void hkArrayBase<hkHandle<unsigned int, 0u, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::_pushBack(hkMemoryAllocator& alloc, const hkHandle<unsigned int, 0u, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>& t)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil::_reserveMore(allocator, this, sizeof(hkHandle<unsigned int, 0u, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>));
+        hkArrayUtil::_reserveMore(alloc, this, sizeof(hkHandle<unsigned int, 0u, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&t, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArrayBase_pushBack_VPolygonCollectionBase
@@ -2202,16 +2202,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkcdIntAabb_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const hkcdIntAabb* entry)
+void hkArrayBase_hkcdIntAabb_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const hkcdIntAabb* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     hkcdIntAabb* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -2230,15 +2230,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 4);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 4);
     }
     else
     {
@@ -2337,15 +2337,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdVertexGeometry_Vertex_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkcdVertexGeometry_Vertex_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
     }
     else
     {
@@ -2374,15 +2374,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -3180,9 +3180,9 @@ template hkcdVertexGeometryImpl::VertexLinePair* hkArray<hkcdVertexGeometryImpl:
 namespace ns_hkcdVertexGeometryImpl_VertexLinePair_less {
 struct VertexLinePair { unsigned char unknown[4]; unsigned key; };
 
-bool hkcdVertexGeometryImpl_VertexLinePair_less(const VertexLinePair* left, const VertexLinePair* right)
+bool hkcdVertexGeometryImpl_VertexLinePair_less(const VertexLinePair* vA, const VertexLinePair* vB)
 {
-    return left->key < right->key;
+    return vA->key < vB->key;
 }
 }   // namespace ns_hkcdVertexGeometryImpl_VertexLinePair_less
 
@@ -3340,12 +3340,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template<>
-void hkArray<hkHandle<unsigned int, 4294967295u, hkcdVertexGeometry::EdgeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 4294967295u, hkcdVertexGeometry::EdgeIdDiscriminant>& item)
+void hkArray<hkHandle<unsigned int, 4294967295u, hkcdVertexGeometry::EdgeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 4294967295u, hkcdVertexGeometry::EdgeIdDiscriminant>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 4294967295u, hkcdVertexGeometry::EdgeIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&e, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_EdgeIdDiscriminant
@@ -3626,11 +3626,11 @@ public:
 
 // src: PC_PDB_2019 0x141fe9220
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -3658,14 +3658,14 @@ public:
 
 // src: PC_PDB_2019 0x141fe94b0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_EdgeIdDiscriminant
 
@@ -3690,14 +3690,14 @@ public:
 
 // src: PC_PDB_2019 0x141fe9510
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_setSize
 
@@ -3722,14 +3722,14 @@ public:
 
 // src: PC_PDB_2019 0x141fe9570
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_setSize
 
@@ -3754,14 +3754,14 @@ public:
 
 // src: PC_PDB_2019 0x141fe95d0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_setSize
 
@@ -3786,14 +3786,14 @@ public:
 
 // src: PC_PDB_2019 0x141fe9630
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkcdVertexGeometryImpl
 

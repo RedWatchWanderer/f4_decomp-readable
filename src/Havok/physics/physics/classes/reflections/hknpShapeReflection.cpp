@@ -68,9 +68,9 @@ void hknpShape_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehknpShape()
 {
-    Result result;
-    hknpShape_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hknpShape_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpShape
 
@@ -80,10 +80,10 @@ namespace ns_finishLoadedObjecthknpShapeMassProperties {
 
 void hknpShapeMassProperties_ctor(void* apThis);
 
-void finishLoadedObjecthknpShapeMassProperties(void* apThis)
+void finishLoadedObjecthknpShapeMassProperties(void* p)
 {
-	if (apThis)
-		hknpShapeMassProperties_ctor(apThis);
+	if (p)
+		hknpShapeMassProperties_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthknpShapeMassProperties
 
@@ -98,9 +98,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpShapeMassProperties(Object* apArg1)
+void cleanupLoadedObjecthknpShapeMassProperties(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpShapeMassProperties
 
@@ -117,9 +117,9 @@ void hknpShapeMassProperties_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehknpShapeMassProperties()
 {
-    Result result;
-    hknpShapeMassProperties_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hknpShapeMassProperties_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpShapeMassProperties
 

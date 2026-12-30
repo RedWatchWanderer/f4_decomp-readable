@@ -215,10 +215,10 @@ inline bool IsBlurEffect(int aiEffect)
 // src: PC_PDB_2019 0x142869130
 void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam)
 {
+    ImageSpaceTexture psrc;
     ImageSpaceTexture pdst;
     ImageSpaceTexture pblursrc;
     ImageSpaceTexture blurswap;
-    ImageSpaceTexture psrc;
     ImageSpaceTexture bloom;
 
     if (bParamsChanged)
@@ -230,27 +230,27 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     }
     ImageSpaceTexture_SetTextureRenderTarget(&bloom, 0x45);
     bloom.AcquireTarget();
-    ImageSpaceTexture_SetTextureRenderTarget(&pblursrc, 0x46);
-    ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(pTextures.GetAt(1)));
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x46);
+    ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(pTextures.GetAt(1)));
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
 
     int iwidth, iheight;
-    pdst.GetDimensions(iwidth, iheight);
+    psrc.GetDimensions(iwidth, iheight);
     float fwidth = static_cast<float>(iwidth);
     float fheight = static_cast<float>(iheight);
-    pblursrc.GetDimensions(iwidth, iheight);
+    pdst.GetDimensions(iwidth, iheight);
 
     BSTriShape* pgeometry = ImageSpaceManager_pInstance->pScreenTriShape;
     ImageSpaceEffect* peffect = pEffectList.GetAt(4);
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.GetAt(4));
     pparam->SetBlurClearMode();
-    peffect->SetTexture(0, &pblursrc, BSGraphics::TEXTURE_FILTER_NEAREST);
-    peffect->SetTexture(1, &pdst, BSGraphics::TEXTURE_FILTER_BILERP);
+    peffect->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_NEAREST);
+    peffect->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_BILERP);
     pparam->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, 0.0f, 0.0f);
     pparam->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
                              2.0f / (static_cast<float>(iheight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     peffect->Render(pgeometry, pparam);
-    blurswap = pdst = pblursrc;
+    pblursrc = psrc = pdst;
 
     int itarget = 0x47;
     bool bfirst = true;
@@ -271,7 +271,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
             s_ipingpong_ImageSpaceEffectHDR = 1 - s_ipingpong_ImageSpaceEffectHDR;
             itarget += s_ipingpong_ImageSpaceEffectHDR;
         }
-        ImageSpaceTexture_SetTextureRenderTarget(&pblursrc, itarget);
+        ImageSpaceTexture_SetTextureRenderTarget(&pdst, itarget);
         BSGraphics_gRenderTargetManager.AcquireRenderTarget(itarget);
         BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
         itarget++;
@@ -280,47 +280,47 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
                 peffect = pEffectList.GetAt(5);
                 pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.GetAt(5));
                 pparam->SetBlurClearMode();
-                peffect->SetTexture(1, &pdst, BSGraphics::TEXTURE_FILTER_BILERP);
+                peffect->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_BILERP);
             } else {
                 peffect = pEffectList.GetAt(6);
                 pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.GetAt(6));
                 pparam->SetBlurClearMode();
-                peffect->SetTexture(1, &pdst, BSGraphics::TEXTURE_FILTER_NEAREST);
+                peffect->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_NEAREST);
             }
             int iw, ih;
-            pdst.GetDimensions(iw, ih);
+            psrc.GetDimensions(iw, ih);
             float fw = static_cast<float>(iw);
             float fh = static_cast<float>(ih);
-            peffect->SetTexture(0, &pblursrc, BSGraphics::TEXTURE_FILTER_NEAREST);
+            peffect->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_NEAREST);
             BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
             pparam->SetPixelConstant(1, 1.0f / fw, 1.0f / fh, 0.0f, 0.0f);
             pparam->SetPixelConstant(0, 1.0f, 1.0f, 1.0f, 1.0f);
             peffect->Render(pgeometry, pparam);
-            pdst = pblursrc;
+            psrc = pdst;
         }
         bfirst = false;
     }
 
     if (ImageSpaceEffectHDR_spAdaptedLight.iRenderTarget < 0) {
-        ImageSpaceEffectHDR_spAdaptedLight = pdst;
+        ImageSpaceEffectHDR_spAdaptedLight = psrc;
     } else {
         int iw, ih;
-        pdst.GetDimensions(iw, ih);
+        psrc.GetDimensions(iw, ih);
         float fw = static_cast<float>(iw);
         float fh = static_cast<float>(ih);
         peffect = pEffectList.GetAt(8);
         pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.GetAt(8));
         pparam->SetBlurClearMode();
-        peffect->SetTexture(0, &pblursrc, BSGraphics::TEXTURE_FILTER_NEAREST);
-        peffect->SetTexture(1, &pdst, BSGraphics::TEXTURE_FILTER_BILERP);
+        peffect->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_NEAREST);
+        peffect->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_BILERP);
         peffect->SetTexture(2, &ImageSpaceEffectHDR_spAdaptedLight, BSGraphics::TEXTURE_FILTER_NEAREST);
         BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
         pparam->SetPixelConstant(2, 1.0f / fw, 1.0f / fh, 0.0f, 0.0f);
         peffect->Render(pgeometry, pparam);
-        ImageSpaceEffectHDR_spAdaptedLight = pblursrc;
+        ImageSpaceEffectHDR_spAdaptedLight = pdst;
     }
 
-    ImageSpaceTexture_SetTextureRenderTarget(&psrc, 0x44);
+    ImageSpaceTexture_SetTextureRenderTarget(&blurswap, 0x44);
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
     ImageSpaceManager* pmanager = ImageSpaceManager_pInstance;
     ImageSpaceEffectBlur_fBrightPassThresh = pmanager->fBloomScale0;
@@ -334,8 +334,8 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     int ieffect = GetFirstBlurEffect() + itype;
     peffect = pmanager->kEffects.GetAt(ieffect);
     peffect->SetTexture(0, &bloom, BSGraphics::TEXTURE_FILTER_NEAREST);
-    peffect->SetTexture(1, &blurswap, BSGraphics::TEXTURE_FILTER_NEAREST);
-    peffect->SetTexture(2, &psrc, BSGraphics::TEXTURE_FILTER_NEAREST);
+    peffect->SetTexture(1, &pblursrc, BSGraphics::TEXTURE_FILTER_NEAREST);
+    peffect->SetTexture(2, &blurswap, BSGraphics::TEXTURE_FILTER_NEAREST);
     if (IsBlurEffect(ieffect))
         peffect->SetTexture(3, &ImageSpaceEffectHDR_spAdaptedLight, BSGraphics::TEXTURE_FILTER_NEAREST);
     for (unsigned int i = 0; i < peffect->pEffectList.GetSize(); i++)

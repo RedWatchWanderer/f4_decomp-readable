@@ -429,7 +429,7 @@ extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(AccountIdString*
 extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t eventType, BSBizIntEventManager* manager, const char* label);
 
 // src: PC_PDB_2019 0x1425b0fa0
-void BSBizIntEventManager::HandleBNetLogin(const char* accountId)
+void BSBizIntEventManager::HandleBNetLogin(const char* apAccountId)
 {
     if (session.length == 0)
         GenerateUuid(this, 0);
@@ -442,8 +442,8 @@ void BSBizIntEventManager::HandleBNetLogin(const char* accountId)
     if (raw)
         current = raw;
 
-    if (accountId) {
-        if (((int (__stdcall *)(const char*, const char*))imp_stricmp)(current, accountId) == 0)
+    if (apAccountId) {
+        if (((int (__stdcall *)(const char*, const char*))imp_stricmp)(current, apAccountId) == 0)
             goto skipReset;
     } else if (raw == nullptr) {
         goto skipReset;
@@ -455,7 +455,7 @@ skipReset:
     uint32_t eventType;
     const char* label;
     if (this->accountId.length == 0) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, accountId, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, apAccountId, 0);
         label = str_BI_Event_Login_Initial;
         eventType = 2;
     } else {
@@ -483,10 +483,10 @@ struct BSBizIntEventManager {
 };
 
 // Sets the mode from a three-entry table.
-void BSBizIntEventManager::BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t index)
+void BSBizIntEventManager::BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t aeClientEvent)
 {
     uint32_t modes[3] = { 1, 2, 3 };
-    mode = modes[index];
+    mode = modes[aeClientEvent];
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent
 
@@ -555,9 +555,9 @@ struct BSBizIntEventManager {
     uint8_t f84;
 };
 
-extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEventManager* self, bool flag)
+extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEventManager* self, bool aIsConstrained)
 {
-    if (self->f84 == 0 || flag != 0) {
+    if (self->f84 == 0 || aIsConstrained != 0) {
         return;
     }
     if (self->f30 == 0) {
@@ -645,7 +645,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 void SettingHandlerMap_SettingUpdated(__int64);
 __int64 BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(__int64, __int64, int, int, int, int, int, int);
 
-__int64 GenerateUuid(__int64 value, unsigned char flag)
+__int64 GenerateUuid(__int64 asUuidStringOut, unsigned char abWriteToPrefs)
 {
     struct Locals {
         int first;
@@ -663,38 +663,38 @@ __int64 GenerateUuid(__int64 value, unsigned char flag)
         int item13;
         int item14;
         int item15;
-    } locals;
+    } uuid;
     __int64 ptr;
-    ((Callback)imp_CoCreateGuid)((__int64)&locals);
-    unsigned int third2 = locals.third;
-    unsigned int second2 = locals.second;
-    unsigned int fourth2 = locals.fourth;
-    unsigned int eighth2 = locals.eighth;
-    unsigned int first2 = locals.first;
+    ((Callback)imp_CoCreateGuid)((__int64)&uuid);
+    unsigned int third2 = uuid.third;
+    unsigned int second2 = uuid.second;
+    unsigned int fourth2 = uuid.fourth;
+    unsigned int eighth2 = uuid.eighth;
+    unsigned int first2 = uuid.first;
     unsigned int value7 = fourth2 << 8;
     unsigned int value8 = eighth2 << 8;
     unsigned int value9 = (second2 << 16) | third2;
-    unsigned int fifth2 = locals.fifth;
+    unsigned int fifth2 = uuid.fifth;
     unsigned int value11 = first2;
     unsigned int value12 = value7 | fifth2;
-    unsigned int sixth2 = locals.sixth;
+    unsigned int sixth2 = uuid.sixth;
     unsigned int value14 = value9;
     unsigned int value15 = value12 << 8;
     unsigned int value16 = value14 >> 16;
-    locals.item13 = value9;
-    unsigned int seventh2 = ((value15 | sixth2) << 8) | (unsigned int)locals.seventh;
-    unsigned int ninth2 = value8 | (unsigned int)locals.ninth;
-    unsigned int tenth2 = locals.tenth;
+    uuid.item13 = value9;
+    unsigned int seventh2 = ((value15 | sixth2) << 8) | (unsigned int)uuid.seventh;
+    unsigned int ninth2 = value8 | (unsigned int)uuid.ninth;
+    unsigned int tenth2 = uuid.tenth;
     unsigned int value20 = seventh2;
     unsigned int value21 = ninth2 << 8;
     unsigned int value22 = value20 >> 16;
     unsigned int value23 = (unsigned short)seventh2;
     unsigned int value24 = value21 | tenth2;
-    unsigned int eleventh2 = locals.eleventh;
-    locals.item14 = seventh2;
+    unsigned int eleventh2 = uuid.eleventh;
+    uuid.item14 = seventh2;
     unsigned int value26 = (value24 << 8) | eleventh2;
-    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(value, (__int64)str_08x_04hx_04hx_04hx_04hx_08x, value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
-    if ((unsigned char)(unsigned int)flag != 0) {
+    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)str_08x_04hx_04hx_04hx_04hx_08x, value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
+    if ((unsigned char)(unsigned int)abWriteToPrefs != 0) {
         uPersistentUuidData0_uValue_str = first2;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData0);
         uPersistentUuidData1_uValue_str = value9;
@@ -912,10 +912,10 @@ struct BSEventLogInfo
 	unsigned int u38;
 };
 
-BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int auiArg1, __int64 auiArg2)
+BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int aeEventType, __int64 aiTimestamp)
 {
-	apThis->u0 = (unsigned int)auiArg1;
-	apThis->u8 = auiArg2;
+	apThis->u0 = (unsigned int)aeEventType;
+	apThis->u8 = aiTimestamp;
 	apThis->u10 = 0;
 	apThis->u18 = 0;
 	apThis->u20 = 0;
@@ -1001,11 +1001,11 @@ namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF: it packs its arguments into a va_list and forwards them).
-void BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(target, format, args);
+    va_start(args, apFormat);
+    BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
     va_end(args);
 }
 }   // namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF
@@ -1024,38 +1024,38 @@ struct StaticString {
 };
 
 
-bool StaticString::Set(const char* src, size_t maxLen) {
-    size_t slen = src ? strlen(src) : 0;
-    if (!maxLen) {
-        maxLen = slen + 1;
+bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+    size_t slen = apString ? strlen(apString) : 0;
+    if (!auiMaxLen) {
+        auiMaxLen = slen + 1;
     } else {
-        ++maxLen;
+        ++auiMaxLen;
     }
-    if (maxLen > cap) {
+    if (auiMaxLen > cap) {
         data = buf;
         cap = 0x28;
-        if (maxLen > 0x28) {
-            maxLen = 0x28;
+        if (auiMaxLen > 0x28) {
+            auiMaxLen = 0x28;
         }
     }
-    if (maxLen <= slen) {
-        slen = maxLen - 1;
+    if (auiMaxLen <= slen) {
+        slen = auiMaxLen - 1;
     }
     if (data) {
-        if (src) {
+        if (apString) {
             if (cap >= 1) {
                 size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap, src, slen);
+                if (apString + slen > data && data + copyCap > apString) {
+                    memmove_s(data, copyCap, apString, slen);
                 } else {
-                    memcpy_s(data, copyCap, src, slen);
+                    memcpy_s(data, copyCap, apString, slen);
                 }
                 data[slen] = '\0';
                 len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
                 len = 0;
             }
-        } else if (maxLen) {
+        } else if (auiMaxLen) {
             *data = '\0';
             len = 0;
         } else {
@@ -1085,13 +1085,13 @@ struct FixedString {
 
 // Formats a va_list string into a 4KB stack buffer and assigns it to the fixed-capacity string.
 // src: reasoned name
-int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char* fmt, va_list args) {
-    char buf[4096];
-    if (strlen(fmt) > 4096) {
-        fmt[4095] = '\0';
+int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
+    char pstring[4096];
+    if (strlen(apFormat) > 4096) {
+        apFormat[4095] = '\0';
     }
-    int res = vsprintf_s(buf, sizeof(buf), fmt, args);
-    size_t len = strlen(buf);
+    int res = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
+    size_t len = strlen(pstring);
     size_t needed = len + 1;
     size_t curCap = capacity;
     if (needed > curCap) {
@@ -1109,10 +1109,10 @@ int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char*
         if (cap16 >= 1) {
             size_t capSz = cap16;
             size_t copyLen = (capSz < len) ? capSz : len;
-            if (buf + len > data && data + copyLen > buf) {
-                memmove_s(data, copyLen, buf, len);
+            if (pstring + len > data && data + copyLen > pstring) {
+                memmove_s(data, copyLen, pstring, len);
             } else {
-                memcpy_s(data, copyLen, buf, len);
+                memcpy_s(data, copyLen, pstring, len);
             }
             data[len] = '\0';
             size = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);

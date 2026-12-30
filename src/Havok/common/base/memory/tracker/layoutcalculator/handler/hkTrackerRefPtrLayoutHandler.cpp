@@ -27,13 +27,13 @@ struct Owner {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-void hkTrackerRefPtrLayoutHandler_getReferences(Owner* unused, Owner* owner, uint64_t* source)
+void hkTrackerRefPtrLayoutHandler_getReferences(Owner* unused, Owner* curBlock, uint64_t* curData)
 {
-    if (source == 0)
+    if (curData == 0)
         return;
 
-    PtrArray* array = &owner->array;
-    uint64_t value = *source;
+    PtrArray* array = &curBlock->array;
+    uint64_t value = *curData;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 8);

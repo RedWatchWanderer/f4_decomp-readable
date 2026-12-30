@@ -209,7 +209,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x142299390
-bool TextField::SetShadowStyle(const char* style)
+bool TextField::SetShadowStyle(const char* pstr)
 {
     if (!pShadowParams) {
         const AllocInfo info = { 323 };
@@ -225,12 +225,12 @@ bool TextField::SetShadowStyle(const char* style)
     pShadowParams->ShadowColor.Channels.Red = static_cast<uint8_t>(rgb >> 16);
     pDocument->Filter.ShadowFlags |= Render::Text::TextFilter::ShadowEnabled;
 
-    char coordinate[24];
+    char pn[24];
     for (;;) {
         pShadowParams->Shadow.Clear();
         pShadowParams->Text.Clear();
 
-        const char* cursor = style;
+        const char* cursor = pstr;
         ShadowPoints* points = NULL;
         for (;;) {
             const char token = *cursor;
@@ -254,9 +254,9 @@ bool TextField::SetShadowStyle(const char* style)
                 ptrdiff_t length = end - cursor;
                 if (length > 23)
                     break;
-                memcpy(coordinate, cursor, length);
-                coordinate[length] = '\0';
-                const float x = static_cast<float>(SFstrtod(coordinate, NULL) * 20.0);
+                memcpy(pn, cursor, length);
+                pn[length] = '\0';
+                const float x = static_cast<float>(SFstrtod(pn, NULL) * 20.0);
 
                 const char* yStart = ++end;
                 while (*end && *end != '}')
@@ -267,10 +267,10 @@ bool TextField::SetShadowStyle(const char* style)
                 length = end - yStart;
                 if (length > 23)
                     break;
-                memcpy(coordinate, yStart, length);
-                coordinate[length] = '\0';
+                memcpy(pn, yStart, length);
+                pn[length] = '\0';
                 cursor = end + 1;
-                const float y = static_cast<float>(SFstrtod(coordinate, NULL) * 20.0);
+                const float y = static_cast<float>(SFstrtod(pn, NULL) * 20.0);
 
                 const size_t newSize = points->Size + 1;
                 if (newSize < points->Size) {
@@ -285,12 +285,12 @@ bool TextField::SetShadowStyle(const char* style)
                 break;
             }
         }
-        style = pShadowParams->Style.ToCStr();
+        pstr = pShadowParams->Style.ToCStr();
     }
 
 parsed:
-    if (*style)
-        pShadowParams->Style = ASString(GetStringManager()->CreateStringNode(style));
+    if (*pstr)
+        pShadowParams->Style = ASString(GetStringManager()->CreateStringNode(pstr));
 
     static_cast<Render::TreeText*>(GetRenderNode())->NotifyLayoutChanged();
     return true;

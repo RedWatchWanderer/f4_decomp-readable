@@ -25,7 +25,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NVFlex_DebrisNode_ctor(unsigned __int64);
 void BSNiNode_CopyMembers(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigned __int64 cloneData)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -42,7 +42,7 @@ unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigne
 	{
 	v0 = 0;
 	}
-	BSNiNode_CopyMembers(auiArg0, v0, auiArg1);
+	BSNiNode_CopyMembers(auiArg0, v0, cloneData);
 	return v0;
 }
 }   // namespace ns_NVFlex_DebrisNode_CreateClone
@@ -88,7 +88,7 @@ namespace NVFlex
         virtual ~DebrisNode();
     };
 
-    DebrisNode::DebrisNode(void* arg) : NodeBase_BSNiNode_ctor_NiNode(arg, true)
+    DebrisNode::DebrisNode(void* node) : NodeBase_BSNiNode_ctor_NiNode(node, true)
     {
         shared = BSTSingletonSDMBase_pinstanceS_NVFlex;
         if (shared)
@@ -209,9 +209,9 @@ struct Holder {
 };
 
 // Marks the referenced object when it is of the expected kind.  src: reasoned name
-int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* holder)
+int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
 {
-    Object* object = holder->object;
+    Object* object = geom->object;
     if (object != NULL) {
         if (object->vtable->kind(object) == &BSLightingShaderProperty_ms_RTTI)
             object->flags = 1;
@@ -468,10 +468,10 @@ struct Object {
     void NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManager* a_object);
 };
 
-void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManager* a_object)
+void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManager* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release

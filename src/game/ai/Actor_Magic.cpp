@@ -34,10 +34,10 @@ namespace ns_Actor_Magic_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Magic_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Magic_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Magic_lambda_3917b636_operator_call
@@ -49,10 +49,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Magic_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Actor_Magic_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -70,9 +70,9 @@ Owner* SoulsTrapped_QEventSource(Object* object);
 void BSTEventSource_SoulsTrapped_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SoulsTrapped_RegisterSink(Object* object)
+void SoulsTrapped_RegisterSink(Object* apSink)
 {
-    BSTEventSource_SoulsTrapped_Event_RegisterSink(SoulsTrapped_QEventSource(object), object);
+    BSTEventSource_SoulsTrapped_Event_RegisterSink(SoulsTrapped_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SoulsTrapped_RegisterSink
 
@@ -84,9 +84,9 @@ Owner* SoulsTrapped_QEventSource(Object* object);
 void BSTEventSource_SoulsTrapped_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SoulsTrapped_UnregisterSink(Object* object)
+void SoulsTrapped_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_SoulsTrapped_Event_UnregisterSink(SoulsTrapped_QEventSource(object), object);
+    BSTEventSource_SoulsTrapped_Event_UnregisterSink(SoulsTrapped_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SoulsTrapped_UnregisterSink
 
@@ -98,9 +98,9 @@ Owner* SpellsLearned_QEventSource(Object* object);
 void BSTEventSource_SpellsLearned_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SpellsLearned_RegisterSink(Object* object)
+void SpellsLearned_RegisterSink(Object* apSink)
 {
-    BSTEventSource_SpellsLearned_Event_RegisterSink(SpellsLearned_QEventSource(object), object);
+    BSTEventSource_SpellsLearned_Event_RegisterSink(SpellsLearned_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SpellsLearned_RegisterSink
 
@@ -112,9 +112,9 @@ Owner* SpellsLearned_QEventSource(Object* object);
 void BSTEventSource_SpellsLearned_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SpellsLearned_UnregisterSink(Object* object)
+void SpellsLearned_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_SpellsLearned_Event_UnregisterSink(SpellsLearned_QEventSource(object), object);
+    BSTEventSource_SpellsLearned_Event_UnregisterSink(SpellsLearned_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SpellsLearned_UnregisterSink
 
@@ -274,19 +274,19 @@ struct Actor {
     const float* const* pCurrentProcess;
 };
 
-void Actor_SetRefraction(Actor* self, bool flag, float value)
+void Actor_SetRefraction(Actor* self, bool abEnable, float afRefractionPower)
 {
-    float chosen = value;
-    if (flag && !(value > 0.0f) && self->pCurrentProcess != 0)
+    float chosen = afRefractionPower;
+    if (abEnable && !(afRefractionPower > 0.0f) && self->pCurrentProcess != 0)
         chosen = ReadOptionalFloatAt8Offset44C(self->pCurrentProcess);
 
-    uint8_t useFlag = flag;
-    if (flag && !(chosen > 0.0f))
+    uint8_t useFlag = abEnable;
+    if (abEnable && !(chosen > 0.0f))
         useFlag = 0;
 
     void* target = self->getTarget460();
     BSLightingShaderProperty_SetRefractionRecurse(target, useFlag, chosen, 0);
-    ExtraDataList_SetRefractionPropertyExtra(self->spExtraList, useFlag, value);
+    ExtraDataList_SetRefractionPropertyExtra(self->spExtraList, useFlag, afRefractionPower);
 }
 }   // namespace ns_Actor_SetRefraction
 
@@ -644,23 +644,23 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void AIProcess_SetMaxAlpha(void* target, float value);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-void Actor_SetAlpha(Actor* self, float value) {
+void Actor_SetAlpha(Actor* self, float afNewAlpha) {
     if (Actor_GetProcessLevel(self))
         return;
 
-    AIProcess_SetMaxAlpha(self->pCurrentProcess, value);
+    AIProcess_SetMaxAlpha(self->pCurrentProcess, afNewAlpha);
 
     if (self == TESObjectREFR_pPlayerRefr) {
         Float118* result = self->vtable->slot458(self, false);
         if (result)
-            result->value = value;
+            result->value = afNewAlpha;
         result = self->vtable->slot458(self, true);
         if (result)
-            result->value = value;
+            result->value = afNewAlpha;
     } else {
         Float118* result = self->vtable->slot460(self);
         if (result)
-            result->value = value;
+            result->value = afNewAlpha;
     }
 }
 }   // namespace ns_Actor_SetAlpha
@@ -770,13 +770,13 @@ public:
 Result0* Actor_GetCurrentWeapon(Actor*, void*);
 unsigned __int64 BGSInventoryList_EnchantObject(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Actor::SetCurrentWeaponEnchantment(unsigned __int64 auiArg1)
+void Actor::SetCurrentWeaponEnchantment(unsigned __int64 apEnchantment)
 {
 	Localm18 kLocalm18;
 	if (pInventoryList)
 	{
 	Result0* currentWeapon = Actor_GetCurrentWeapon(this, &kLocalm18);
-	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(pInventoryList, currentWeapon->u0, auiArg1);
+	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(pInventoryList, currentWeapon->u0, apEnchantment);
 	Type3_8* v0 = kLocalm18.p8;
 	unsigned __int64 v2;
 	v2 = enchantObject;
@@ -845,16 +845,16 @@ struct SpellItem {
     void* vtable;
 };
 
-extern "C" void Actor_AddCastPower_Actor_Magic(Actor* self, SpellItem* other)
+extern "C" void Actor_AddCastPower_Actor_Magic(Actor* self, SpellItem* apPower)
 {
-    if (other == nullptr) {
+    if (apPower == nullptr) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(other);
-    int type = reinterpret_cast<int (*)(void*)>(vtbl[0x338 / 8])(other);
+    void** vtbl = *reinterpret_cast<void***>(apPower);
+    int type = reinterpret_cast<int (*)(void*)>(vtbl[0x338 / 8])(apPower);
     if (type == 2 || self == TESObjectREFR_pPlayerRefr) {
-        float f = MagicUtilities_GetCooldownTimer(other);
-        Actor_AddCastPower_float(self, other, f);
+        float f = MagicUtilities_GetCooldownTimer(apPower);
+        Actor_AddCastPower_float(self, apPower, f);
     }
 }
 }   // namespace ns_Actor_AddCastPower_Actor_Magic
@@ -1314,21 +1314,21 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e11bd0
-void Actor::EffectAdded(ActiveEffect* effect)
+void Actor::EffectAdded(ActiveEffect* apEffect)
 {
-    if (!effect || !currentProcess) {
+    if (!apEffect || !currentProcess) {
         return;
     }
-    MagicSystem::FlareType flare = MagicSystem::CheckEffectFlares(effect->QEffectSetting());
+    MagicSystem::FlareType flare = MagicSystem::CheckEffectFlares(apEffect->QEffectSetting());
     if (flare && !currentProcess->ShouldCheckFlare(GetActiveEffectList(), flare)) {
         currentProcess->SetRefreshFlareFlags();
     }
-    flare = MagicSystem::CheckEffectTriggersFlare(effect->QEffectSetting());
+    flare = MagicSystem::CheckEffectTriggersFlare(apEffect->QEffectSetting());
     if (flare) {
         currentProcess->ShouldCheckFlare(GetActiveEffectList(), flare);
     }
-    if (static_cast<uint8_t>(effect->effect->GetHostileFlag()) && effect->spell->GetSpellType() != 4 && !effect->QEffectSetting()->IsPainless()
-        && !effect->spell->IsFood()) {
+    if (static_cast<uint8_t>(apEffect->effect->GetHostileFlag()) && apEffect->spell->GetSpellType() != 4 && !apEffect->QEffectSetting()->IsPainless()
+        && !apEffect->spell->IsFood()) {
         TriggerPain(true, true);
     }
 }
@@ -1346,13 +1346,13 @@ struct Actor {
     void* ptr1f0;
 };
 
-extern "C" void Actor_EffectRemoved(Actor* self, ActiveEffect* arg)
+extern "C" void Actor_EffectRemoved(Actor* self, ActiveEffect* apEffect)
 {
-    if (arg == nullptr) {
+    if (apEffect == nullptr) {
         return;
     }
     if (self->ptr1f0 != nullptr) {
-        void* p = ActiveEffect_QEffectSetting(arg);
+        void* p = ActiveEffect_QEffectSetting(apEffect);
         if (MagicSystem_CheckEffectFlares(p) != 0) {
             AIProcess_SetRefreshFlareFlags(self->ptr1f0);
         }
@@ -1469,19 +1469,19 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e11d30
-bool Actor::CheckAbsorb(Actor* caster, MagicItem*, const EffectItem* effect) {
+bool Actor::CheckAbsorb(Actor* apCaster, MagicItem*, const EffectItem* apEffectItem) {
     const int roll = static_cast<int>(BSRandom::UnsignedInt(0xffffffff) % 100);
     const ActorValueInfo& absorbChance = *ActorValue::QInstance().absorbChance;
     const int chance = static_cast<int>(GetActorValue(absorbChance));
     if (roll < chance) {
         const ActorValueInfo& actionPoints = *ActorValue::QInstance().actionPoints;
-        ModActorValue(kDamageModifier, actionPoints, GetAdjustedNonnegativeAmount(effect, 0));
+        ModActorValue(kDamageModifier, actionPoints, GetAdjustedNonnegativeAmount(apEffectItem, 0));
         if (Actor_GetProcessLevel(this) == kHighProcess && !(currentProcess->GetAbsorbTimer() > 0.0f)) {
             TESForm* form = BGSDefaultObjectManager::QInstance().absorbArt;
             if (form && form->IsArtObject()) {
                 const float duration = fMagicAbsorbVisualTimer.uValue.f;
                 ReferenceEffect::InstantiateTransientHitEffect<BGSArtObject, ModelReferenceEffect>(
-                    this, static_cast<BGSArtObject*>(form), duration, caster, false, true, 0, false);
+                    this, static_cast<BGSArtObject*>(form), duration, apCaster, false, true, 0, false);
                 currentProcess->SetAbsorbTimer(duration);
                 return true;
             }
@@ -1632,24 +1632,24 @@ void Actor_AddCastPower_float(void* target, Object* spell, float magnitude);
 extern void* SpellItem_RTTI_Type_Descriptor;
 extern void* TESForm_RTTI_Type_Descriptor;
 
-void Actor_LoadCastPowers(Actor* target, BGSLoadFormBuffer* reader)
+void Actor_LoadCastPowers(Actor* target, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t count;
-    BGSLoadGameBuffer_LoadDataEndian(reader, &count, 4, 4);
-    if (count != 0)
+    uint32_t icastPowerCount;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &icastPowerCount, 4, 4);
+    if (icastPowerCount != 0)
     {
         do
         {
-            --count;
+            --icastPowerCount;
             uint32_t formId = 0;
-            BGSLoadGameBuffer_LoadFormID(reader, &formId);
+            BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formId);
             Object2* form = TESForm_GetFormByNumericID(formId);
             Object* spell = (Object*)__RTDynamicCast(
                 form, 0, &TESForm_RTTI_Type_Descriptor, &SpellItem_RTTI_Type_Descriptor, 0);
-            float magnitude;
-            BGSLoadGameBuffer_LoadDataEndian(reader, (uint32_t*)&magnitude, 4, 4);
-            Actor_AddCastPower_float(target, spell, magnitude);
-        } while (count != 0);
+            float ftimeRemaining;
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint32_t*)&ftimeRemaining, 4, 4);
+            Actor_AddCastPower_float(target, spell, ftimeRemaining);
+        } while (icastPowerCount != 0);
     }
 }
 }   // namespace ns_Actor_LoadCastPowers
@@ -2307,15 +2307,15 @@ struct Localm18
 unsigned __int64 ExtraDataList_GetInstanceData(unsigned __int64);
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(unsigned __int64, unsigned __int64, unsigned __int64, void*);
 
-unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned __int64 apObject, unsigned __int64 apExtra)
 {
 	Localm18 kLocalm18;
 	Local8 kLocal8;
 	kLocal8.u0 = 1;
 	unsigned __int64 v0;
-	if (auiArg2)
+	if (apExtra)
 	{
-	unsigned __int64 instanceData = ExtraDataList_GetInstanceData(auiArg2);
+	unsigned __int64 instanceData = ExtraDataList_GetInstanceData(apExtra);
 	v0 = instanceData;
 	}
 	else
@@ -2324,7 +2324,7 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 	}
 	kLocalm18.p0 = &kLocal8;
 	kLocalm18.u8 = auiArg0;
-	TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(auiArg1, auiArg2, v0, &kLocalm18);
+	TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(apObject, apExtra, v0, &kLocalm18);
 	return kLocal8.u0;
 }
 }   // namespace ns_Actor_CanCastAllWornEnchantments
@@ -2362,13 +2362,13 @@ struct Actor
 };
 
 // Only forms of type 0x1d or 0x2b are passed on.
-void Actor::Actor_CheckEquipWornEnchantment(BGSObjectInstance* pair, void* value)
+void Actor::Actor_CheckEquipWornEnchantment(BGSObjectInstance* arObject, void* apExtra)
 {
-    uint32_t type = pair->pObject->cFormType;
+    uint32_t type = arObject->pObject->cFormType;
     if (type == 0x1d || type == 0x2b)
     {
-        Context context = { this, pair };
-        TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(pair->pObject, value, pair->spInstanceData, &context);
+        Context context = { this, arObject };
+        TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(arObject->pObject, apExtra, arObject->spInstanceData, &context);
     }
 }
 }   // namespace ns_Actor_CheckEquipWornEnchantment
@@ -3106,14 +3106,14 @@ namespace ns_Actor_InterruptCast {
 class Actor;
 extern "C" void MagicCaster_InterruptCast(void* self, uint8_t flag);
 
-extern "C" void Actor_InterruptCast(Actor* self, bool flag)
+extern "C" void Actor_InterruptCast(Actor* self, bool abRefund)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
     uint64_t count = 4;
     do {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
-            MagicCaster_InterruptCast(obj, flag);
+            MagicCaster_InterruptCast(obj, abRefund);
         }
         p += 8;
     } while (--count);
@@ -3214,7 +3214,7 @@ struct Actor
     bool IsCasting(Owner* target);
 };
 
-bool Actor::IsCasting(Owner* target)
+bool Actor::IsCasting(Owner* apSpell)
 {
     uint8_t mask = 0;
     bool keepGoing = true;
@@ -3223,7 +3223,7 @@ bool Actor::IsCasting(Owner* target)
         if (slot) {
             uint32_t index = slot->GetIndex();
             Owner* o = slot->pCurrentSpell;
-            if (o && (!target || o == target))
+            if (o && (!apSpell || o == apSpell))
                 mask |= (uint8_t)(1 << index);
         }
         keepGoing = mask == 0;
@@ -3519,7 +3519,7 @@ bool Actor_GetCanDualCast(Actor* self);
 void AIProcess_SetDualCasting(Target_AIProcess_SetDualCasting* target, uint8_t value);
 bool MagicCaster_CastSpell(void* a, MagicItem* b, void* c, int d);
 
-bool Actor::DualCastSpell(TESObjectREFR* arg)
+bool Actor::DualCastSpell(TESObjectREFR* apTarget)
 {
     if (Actor_GetCanDualCast(this)) {
         if (pCurrentProcess) {
@@ -3530,7 +3530,7 @@ bool Actor::DualCastSpell(TESObjectREFR* arg)
         }
         MagicItem* widget = this->widget;
         void* a = ((void* (*)(Actor*, int))vtable[0x3e0 / 8])(this, 0);
-        bool result = MagicCaster_CastSpell(a, widget, arg, 0);
+        bool result = MagicCaster_CastSpell(a, widget, apTarget, 0);
         if (pCurrentProcess) {
             if (this->widget) {
                 if (!((bool (*)(MagicItem*))this->widget->vtable[0x398 / 8])(this->widget))
@@ -3560,7 +3560,7 @@ struct Actor {
     void* ptr3e8;
 };
 
-extern "C" void Actor_SetDualCasting(Actor* self, bool flag)
+extern "C" void Actor_SetDualCasting(Actor* self, bool abVal)
 {
     if (self->pCurrentProcess == nullptr)
         return;
@@ -3570,7 +3570,7 @@ extern "C" void Actor_SetDualCasting(Actor* self, bool flag)
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
     if (vtbl->fn398(p))
         return;
-    AIProcess_SetDualCasting(self->pCurrentProcess, flag);
+    AIProcess_SetDualCasting(self->pCurrentProcess, abVal);
 }
 }   // namespace ns_Actor_SetDualCasting
 
@@ -3769,9 +3769,9 @@ public:
 	virtual unsigned int GetSpellType();
 };
 
-unsigned char Actor::HasCastableSpell(unsigned int auiArg1)
+unsigned char Actor::HasCastableSpell(unsigned int aeWhichHand)
 {
-	MagicItem* v0 = a3e8[(int)((unsigned int)auiArg1)];
+	MagicItem* v0 = a3e8[(int)((unsigned int)aeWhichHand)];
 	if (v0)
 	{
 	unsigned int r0 = v0->GetSpellType();
@@ -3796,16 +3796,16 @@ struct Actor {
     void* unk3e8[1];
 };
 
-extern "C" void Actor_SetSelectedSpell(Actor* self, int index, MagicItem* ptr)
+extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* apSelectedSpell)
 {
-    int idx = index;
+    int idx = aeWhichHand;
     if (idx == 2) {
-        Actor_SetSelectedPower(self, ptr);
+        Actor_SetSelectedPower(self, apSelectedSpell);
         return;
     }
     void* obj;
-    if (ptr != nullptr) {
-        obj = ptr;
+    if (apSelectedSpell != nullptr) {
+        obj = apSelectedSpell;
     } else {
         obj = self->unk3e8[idx];
     }
@@ -3815,13 +3815,13 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int index, MagicItem* ptr)
         void* r2 = reinterpret_cast<void*(*)(void*, int)>(vtbl[7])(r, 0);
         if (r2 != nullptr) {
             if ((*(reinterpret_cast<uint8_t*>(r2) + 0x38) & 1) != 0) {
-                Actor_DoSetSelectedSpell(self, 0, ptr);
-                Actor_DoSetSelectedSpell(self, 1, ptr);
+                Actor_DoSetSelectedSpell(self, 0, apSelectedSpell);
+                Actor_DoSetSelectedSpell(self, 1, apSelectedSpell);
                 return;
             }
         }
     }
-    Actor_DoSetSelectedSpell(self, idx, ptr);
+    Actor_DoSetSelectedSpell(self, idx, apSelectedSpell);
 }
 }   // namespace ns_Actor_SetSelectedSpell
 
@@ -3850,19 +3850,19 @@ extern "C" void MagicCaster_DeselectSpell(void* object);
 extern "C" void MagicItem_Unload(void* item, bool release);
 
 // Removes the item from the active slots and clears the current holder.
-extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* item)
+extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* apSpell)
 {
-    if (item == 0)
+    if (apSpell == 0)
         return;
 
     bool found = false;
     for (uint32_t i = 0; i < 4; ++i)
     {
-        if (self->slots[i] == item)
+        if (self->slots[i] == apSpell)
         {
             found = true;
             self->slots[i] = 0;
-            Actor_ClearFromEquippedItems(self, item);
+            Actor_ClearFromEquippedItems(self, apSpell);
 
             void** vtable = *(void***)self;
             void* result = reinterpret_cast<void*(__fastcall*)(Actor*, uint32_t)>(
@@ -3876,14 +3876,14 @@ extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* item)
     if (current == 0 || current->type != 0x19)
         current = 0;
 
-    if ((void*)current == item)
+    if ((void*)current == apSpell)
     {
         self->pSelectedPower = 0;
-        MagicItem_Unload(item, true);
+        MagicItem_Unload(apSpell, true);
     }
     else if (found)
     {
-        MagicItem_Unload(item, true);
+        MagicItem_Unload(apSpell, true);
     }
 }
 }   // namespace ns_Actor_DeselectSpell
@@ -3927,9 +3927,9 @@ struct Obj {
     uint8_t flags16f;
 };
 
-extern "C" int Actor_IsImmune(Actor* self, Obj* obj)
+extern "C" int Actor_IsImmune(Actor* self, Obj* arDamageType)
 {
-    Obj* rbx = *reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(obj) + 0x20);
+    Obj* rbx = *reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(arDamageType) + 0x20);
     if (rbx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(&self->vtable58);
         float result = reinterpret_cast<float(*)(void*, Obj*)>(vtbl[1])(&self->vtable58, rbx);
@@ -3974,23 +3974,23 @@ void Actor_HandleMustStopTrigger(Actor* this_)
     void* mgr = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     void* r9 = *(void**)((uint8_t*)mgr + 0x1c0);
     if (r9 == 0) return;
-    Frame frame;
+    Frame actionData;
     float zero = 0.0f;
     uint32_t eax = *(uint32_t*)&zero;
-    ActionInput_ctor(&frame, 2, this_, r9, 0, eax);
-    BSFixedString_ctor(&frame.bsFixed1);
-    BSFixedString_ctor(&frame.bsFixed2);
+    ActionInput_ctor(&actionData, 2, this_, r9, 0, eax);
+    BSFixedString_ctor(&actionData.bsFixed1);
+    BSFixedString_ctor(&actionData.bsFixed2);
     __m128i z = _mm_setzero_si128();
-    *(__m128i*)frame.xmm = z;
-    frame.vtable = (void*)&TESActionData_vftable;
-    frame.f38 = 0;
-    frame.f50 = 0;
-    frame.f58 = 0;
-    TESActionData_DoIt(&frame);
-    frame.vtable = (void*)&BGSActionData_vftable;
-    BSFixedString_dtor(&frame.bsFixed2);
-    BSFixedString_dtor(&frame.bsFixed1);
-    ActionInput_dtor(&frame);
+    *(__m128i*)actionData.xmm = z;
+    actionData.vtable = (void*)&TESActionData_vftable;
+    actionData.f38 = 0;
+    actionData.f50 = 0;
+    actionData.f58 = 0;
+    TESActionData_DoIt(&actionData);
+    actionData.vtable = (void*)&BGSActionData_vftable;
+    BSFixedString_dtor(&actionData.bsFixed2);
+    BSFixedString_dtor(&actionData.bsFixed1);
+    ActionInput_dtor(&actionData);
 }
 }   // namespace ns_Actor_HandleMustStopTrigger
 
@@ -4007,13 +4007,13 @@ struct Notifier {
 
 // Forwards the argument to every installed slot.
 // src: reasoned name
-void NotifyAll(Notifier* self, void* argument)
+void NotifyAll(Notifier* self, void* arShadowSceneNode)
 {
     void** slot = self->slots;
     uint64_t remaining = 4;
     do {
         if (*slot)
-            ActorMagicCaster_ReAddLight(*slot, argument);
+            ActorMagicCaster_ReAddLight(*slot, arShadowSceneNode);
         ++slot;
     } while (--remaining);
 }
@@ -4160,7 +4160,7 @@ struct Actor {
     void* unk_3e8;
 };
 
-extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int index, bool flag1, bool flag2)
+extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int aeSource, bool abAttach, bool abFresh)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
@@ -4171,16 +4171,16 @@ extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int index, bool fla
         return;
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);
-    void* rbx = reinterpret_cast<void*(*)(void*, int)>(vtbl2[0x7c])(self, index);
+    void* rbx = reinterpret_cast<void*(*)(void*, int)>(vtbl2[0x7c])(self, aeSource);
     if (rbx == nullptr) {
         return;
     }
-    if (flag1 != 0) {
-        void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3e8 + static_cast<int64_t>(index) * 8);
+    if (abAttach != 0) {
+        void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3e8 + static_cast<int64_t>(aeSource) * 8);
         if (rdi == nullptr) {
             return;
         }
-        if (flag2 != 0) {
+        if (abFresh != 0) {
             void* rax = MagicItem_GetAVEffect(rdi);
             if (rax != nullptr) {
                 void* rax2 = MagicItem_GetAVEffect(rdi);
@@ -4836,24 +4836,24 @@ void Actor::Actor_StartBeingSummoned()
     if (controller)
     {
         AIProcess_SetIsSummonedCreature(controller, true);
-        BGSActionData data;
+        BGSActionData actionData;
         BGSAction* action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->GetDefaultAction();
         ActionPriority priority = { 0.0f };
-        ActionInput_ctor(&data, 2, this, action, 0, priority);
-        BSFixedString_ctor(&data.AnimEvent);
-        BSFixedString_ctor(&data.TargetAnimEvent);
-        data.vtable = TESActionData_vftable;
-        data.pSequence = 0;
-        data.pAnimObjIdle = 0;
-        data.iResult = 0;
-        data.uiSequenceIndex = 0;
-        data.uiFlags = 0;
-        if (!ActorMediator_DoAction(BSTSingletonSDMBase_pinstanceS_ActorMediator, &data))
+        ActionInput_ctor(&actionData, 2, this, action, 0, priority);
+        BSFixedString_ctor(&actionData.AnimEvent);
+        BSFixedString_ctor(&actionData.TargetAnimEvent);
+        actionData.vtable = TESActionData_vftable;
+        actionData.pSequence = 0;
+        actionData.pAnimObjIdle = 0;
+        actionData.iResult = 0;
+        actionData.uiSequenceIndex = 0;
+        actionData.uiFlags = 0;
+        if (!ActorMediator_DoAction(BSTSingletonSDMBase_pinstanceS_ActorMediator, &actionData))
             Actor_BeginSummonBehavior();
-        data.vtable = BGSActionData_vftable;
-        reinterpret_cast<BSFixedString*>(&data.TargetAnimEvent)->~BSFixedString();
-        reinterpret_cast<BSFixedString*>(&data.AnimEvent)->~BSFixedString();
-        reinterpret_cast<ActionInput*>(&data)->ActionInput::~ActionInput();
+        actionData.vtable = BGSActionData_vftable;
+        reinterpret_cast<BSFixedString*>(&actionData.TargetAnimEvent)->~BSFixedString();
+        reinterpret_cast<BSFixedString*>(&actionData.AnimEvent)->~BSFixedString();
+        reinterpret_cast<ActionInput*>(&actionData)->ActionInput::~ActionInput();
     }
 }
 }   // namespace ns_Actor_StartBeingSummoned
@@ -4985,9 +4985,9 @@ void Actor_BeginSummonBehavior(Owner* self)
 {
     uint32_t scratch;
     Lookup* lookup = AIProcess_GetCommandingActor(self->source, &scratch);
-    Actor* entry = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(lookup, &entry);
-    Actor* current = entry;
+    Actor* spcommander = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(lookup, &spcommander);
+    Actor* current = spcommander;
     if (current) {
         Actor_InitCommandedActor(self, current, 0);
         RefPart* part = &current->part;
@@ -5106,20 +5106,20 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e14eb0
-void Actor::InitCommandedActor(Actor* commander, ActiveEffect* commandEffect)
+void Actor::InitCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffect)
 {
-    if (!currentProcess || !commander || Actor_GetProcessLevel() > kMiddleHigh)
+    if (!currentProcess || !apCommander || Actor_GetProcessLevel() > kMiddleHigh)
         return;
 
-    currentProcess->SetCommandingActor(commander->GetCommandingHandle(), this, commandEffect);
+    currentProcess->SetCommandingActor(apCommander->GetCommandingHandle(), this, apActiveEffect);
 
     TESForm* spell = BGSDefaultObjectManager::QInstance().commandedActorSpell;
     if (spell && spell->cFormType == TESForm::kSpell)
         AddSpell(static_cast<SpellItem*>(spell));
 
-    if (commander == TESObjectREFR_pPlayerRefr || !commander->currentProcess ||
-        !commander->currentProcess->GetPackageThatIsRunning() || commander->IsInCombat())
-        InitiateSummonCreatureDefendPackage(commander);
+    if (apCommander == TESObjectREFR_pPlayerRefr || !apCommander->currentProcess ||
+        !apCommander->currentProcess->GetPackageThatIsRunning() || apCommander->IsInCombat())
+        InitiateSummonCreatureDefendPackage(apCommander);
 }
 }   // namespace ns_Actor_InitCommandedActor
 
@@ -5159,12 +5159,12 @@ ReturnedObject* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void Actor_RemoveSpell(Actor* obj, SpellItem* field);
 void TESPackage_SetScriptPackage(void* target, int flags);
 
-void Actor::CleanupCommandedActor(ActiveEffect* arg)
+void Actor::CleanupCommandedActor(ActiveEffect* apActiveEffect)
 {
     AIProcess* first = pCurrentProcess;
     if (first != 0) {
         int value = BSUntypedPointerHandle_21_5_hNull;
-        AIProcess_SetCommandingActor(first, &value, this, arg);
+        AIProcess_SetCommandingActor(first, &value, this, apActiveEffect);
     }
 
     SpellItem* field = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->unkB8;
@@ -5290,11 +5290,11 @@ struct Actor
 void MagicTarget_Dispel_EffectArchetypes(void*, unsigned int, unsigned int);
 unsigned char Actor_GetGhost(Actor*);
 
-void Actor::DispelAlteredStates(unsigned int auiArg1)
+void Actor::DispelAlteredStates(unsigned int aeException)
 {
 	if ((ucFlags & 2))
 	{
-	if ((unsigned int)auiArg1 != 0xb)
+	if ((unsigned int)aeException != 0xb)
 	{
 	MagicTarget_Dispel_EffectArchetypes(&k110, 0xb, 0);
 	}
@@ -5302,7 +5302,7 @@ void Actor::DispelAlteredStates(unsigned int auiArg1)
 	unsigned char ghost = Actor_GetGhost(this);
 	if ((unsigned char)ghost)
 	{
-	if ((unsigned int)auiArg1 != 0x29)
+	if ((unsigned int)aeException != 0x29)
 	{
 	MagicTarget_Dispel_EffectArchetypes(&k110, 0x29, 0);
 	}
@@ -5688,9 +5688,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void Actor::PostReanimate()
 {
-    void* targetInstance;
+    void* pspell;
     StackObj40 spellInstance;
-    StackObj30 tmp3;
+    StackObj30 targetInstance;
     Object4* removeRagdollFunctor;
     unsigned char tmp5;
     if (pCurrentProcess != 0)
@@ -5715,15 +5715,15 @@ void Actor::PostReanimate()
             if (pCurrentProcess != 0)
             {
                 void* value7 = pCurrentProcess;
-                targetInstance = 0;
+                pspell = 0;
                 void* result5 = AIProcess_GetReanimateCaster(value7);
                 void* result6 = AIProcess_GetReanimateSpell(pCurrentProcess);
                 BGSObjectInstance_ctor_TESForm(&spellInstance, result6, 0);
-                BGSObjectInstance_ctor_TESForm(&tmp3, this, 0);
-                BGSEntryPoint_HandleEntryPoint(0x35, result5, &spellInstance, &tmp3, &targetInstance);
-                if (targetInstance != 0)
+                BGSObjectInstance_ctor_TESForm(&targetInstance, this, 0);
+                BGSEntryPoint_HandleEntryPoint(0x35, result5, &spellInstance, &targetInstance, &pspell);
+                if (pspell != 0)
                 {
-                    Actor_ApplySpell(this, targetInstance, result5, 0);
+                    Actor_ApplySpell(this, pspell, result5, 0);
                 }
                 AIProcess_InvalidateReanimateData(pCurrentProcess);
                 ResetHavokPhysics();
@@ -5742,7 +5742,7 @@ void Actor::PostReanimate()
                         pGraph->vf0(1);
                     }
                 }
-                Object5* pTmp3 = tmp3.m8;
+                Object5* pTmp3 = targetInstance.m8;
                 if (pTmp3 != 0)
                 {
                     if (_InterlockedDecrement((long*)&pTmp3->m8) == 0)
@@ -6009,7 +6009,7 @@ struct Actor
 };
 
 // src: reasoned name — advances the schedule times, dropping expired entries.
-void Actor::UpdateCastPowers(float amount)
+void Actor::UpdateCastPowers(float afElapsedTime)
 {
     ThreadFlagGuard guard;
     guard.m_saved = etMemContextS;
@@ -6035,7 +6035,7 @@ void Actor::UpdateCastPowers(float amount)
         }
         else
         {
-            entry->fTimeRemaining = time - amount;
+            entry->fTimeRemaining = time - afElapsedTime;
             prev = entry;
             entry = entry->pNext;
         }
@@ -6458,9 +6458,9 @@ public:
 };
 
 // Used by Actor::GetCurrentWeaponEnchantment for the equipped stack of the weapon.
-EnchantmentItem* GetEnchantmentFromInventoryItem(const ObjectInstance& weapon, const InventoryStack& stack)
+EnchantmentItem* GetEnchantmentFromInventoryItem(const ObjectInstance& arItem, const InventoryStack& arStack)
 {
-    return TESEnchantableForm::GetFormEnchanting(weapon.object, stack.extraData);
+    return TESEnchantableForm::GetFormEnchanting(arItem.object, arStack.extraData);
 }
 }   // namespace ns_GetEnchantmentFromInventoryItem
 
@@ -6471,9 +6471,9 @@ class ExtraDataList;
 AlchemyItem* GetAppliedPoison(const ExtraDataList*);
 struct Entry { unsigned char unknown[0x18]; ExtraDataList* extra; };
 
-AlchemyItem* GetPoisonFromInventoryItem(void*, const Entry* entry)
+AlchemyItem* GetPoisonFromInventoryItem(void*, const Entry* arStack)
 {
-    return GetAppliedPoison(entry->extra);
+    return GetAppliedPoison(arStack->extra);
 }
 }   // namespace ns_GetPoisonFromInventoryItem
 
@@ -6486,15 +6486,15 @@ struct Cls {
     void* unk08;
 };
 
-extern "C" int Actor_Magic_lambda_c33335fe_operator_call(Cls* self, void* arg)
+extern "C" int Actor_Magic_lambda_c33335fe_operator_call(Cls* self, void* apEnch)
 {
-    if (arg != nullptr) {
+    if (apEnch != nullptr) {
         void* p = self->unk00;
         void* vtable = *reinterpret_cast<void**>(p);
         typedef void* (*Fn)(void*, int);
         void* result = reinterpret_cast<Fn>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x3e0))(p, 3);
         void* r8 = *reinterpret_cast<void**>(self->unk08);
-        MagicCaster_CastWornEnchantment(result, arg, r8, 0);
+        MagicCaster_CastWornEnchantment(result, apEnch, r8, 0);
     }
     return 1;
 }
@@ -6742,8 +6742,8 @@ struct Caps {
     bool* found;
     bool Actor_Magic_lambda_91def568_operator_call(Actor* a);
 };
-bool Caps::Actor_Magic_lambda_91def568_operator_call(Actor* a) {
-    if (a && !a->IsDead() && !a->IsUnconscious()) *found = true;
+bool Caps::Actor_Magic_lambda_91def568_operator_call(Actor* apEnch) {
+    if (apEnch && !apEnch->IsDead() && !apEnch->IsUnconscious()) *found = true;
     return !*found;
 }
 }   // namespace ns_Actor_Magic_lambda_91def568_operator_call
@@ -6763,12 +6763,12 @@ struct Object {
     VTable* vtable;
 };
 
-extern "C" int32_t Actor_Magic_lambda_656e4340_operator_call(void* unused, Object* obj)
+extern "C" int32_t Actor_Magic_lambda_656e4340_operator_call(void* unused, Object* apEnch)
 {
-    if (obj != nullptr) {
-        if (obj->vtable->func348(obj) == 0) {
-            if (obj->vtable->func358(obj) == 0) {
-                MagicItem_Preload(obj);
+    if (apEnch != nullptr) {
+        if (apEnch->vtable->func348(apEnch) == 0) {
+            if (apEnch->vtable->func358(apEnch) == 0) {
+                MagicItem_Preload(apEnch);
             }
         }
     }
@@ -6787,14 +6787,14 @@ struct Cls {
     int (__fastcall* vfn358)(Cls*);
 };
 
-extern "C" int Actor_Magic_lambda_656e4340_helper_func_cdecl(Cls* self)
+extern "C" int Actor_Magic_lambda_656e4340_helper_func_cdecl(Cls* apEnch)
 {
-    if (self != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(self);
-        if (((int (__fastcall*)(Cls*))vtbl[0x348 / 8])(self) == 0) {
-            vtbl = *reinterpret_cast<void***>(self);
-            if (((int (__fastcall*)(Cls*))vtbl[0x358 / 8])(self) == 0) {
-                MagicItem_Preload(self);
+    if (apEnch != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(apEnch);
+        if (((int (__fastcall*)(Cls*))vtbl[0x348 / 8])(apEnch) == 0) {
+            vtbl = *reinterpret_cast<void***>(apEnch);
+            if (((int (__fastcall*)(Cls*))vtbl[0x358 / 8])(apEnch) == 0) {
+                MagicItem_Preload(apEnch);
             }
         }
     }
@@ -6817,12 +6817,12 @@ struct Object {
     VTable* vtable;
 };
 
-extern "C" int32_t Actor_Magic_lambda_d7f70a92_operator_call(void* self, Object* obj)
+extern "C" int32_t Actor_Magic_lambda_d7f70a92_operator_call(void* self, Object* apEnch)
 {
-    if (obj != nullptr) {
-        if (obj->vtable->func348(obj) == 0) {
-            if (obj->vtable->func358(obj) == 0) {
-                MagicItem_Unload(obj, 1);
+    if (apEnch != nullptr) {
+        if (apEnch->vtable->func348(apEnch) == 0) {
+            if (apEnch->vtable->func358(apEnch) == 0) {
+                MagicItem_Unload(apEnch, 1);
             }
         }
     }
@@ -6849,10 +6849,10 @@ struct EnchantmentItem {
     ObjectVTable* vtable;  // +0x00
 };
 
-int Actor_Magic_lambda_d7f70a92_helper_func_cdecl(EnchantmentItem* self)
+int Actor_Magic_lambda_d7f70a92_helper_func_cdecl(EnchantmentItem* apEnch)
 {
-    if (self && self->vtable->isBusy(self) == 0 && self->vtable->isLocked(self) == 0)
-        MagicItem_Unload(self, true);
+    if (apEnch && apEnch->vtable->isBusy(apEnch) == 0 && apEnch->vtable->isLocked(apEnch) == 0)
+        MagicItem_Unload(apEnch, true);
 
     return 1;
 }
@@ -6869,16 +6869,16 @@ struct Cls {
     void** vtable;
 };
 
-extern "C" void AddSpellPermanentMagicSuccessCallback(Cls* self, void* arg)
+extern "C" void AddSpellPermanentMagicSuccessCallback(Cls* arSpell, void* apTarget)
 {
-    void** vt = self->vtable;
+    void** vt = arSpell->vtable;
     typedef int (*Fn)(Cls*);
-    int result = reinterpret_cast<Fn>(vt[0x338 / 8])(self);
+    int result = reinterpret_cast<Fn>(vt[0x338 / 8])(arSpell);
     if (result == 1) {
-        uint8_t buf[0x10];
-        BGSInfectionEvent_ctor(buf, arg, self);
+        uint8_t infectionEvent[0x10];
+        BGSInfectionEvent_ctor(infectionEvent, apTarget, arSpell);
         void* mgr = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-        BGSStoryEventManager_AddEvent(mgr, BGSInfectionEvent_uiIndex, buf);
+        BGSStoryEventManager_AddEvent(mgr, BGSInfectionEvent_uiIndex, infectionEvent);
     }
 }
 }   // namespace ns_AddSpellPermanentMagicSuccessCallback
@@ -7001,29 +7001,29 @@ extern void* TESObjectREFR_pPlayerRefr;
 unsigned char MagicItem_IsPermanent(void*);
 unsigned char Actor_GetGhost(void*, void*);
 
-bool AddTarget_IfGhostIgnoreSpell(void* apArg1, Object* apArg2)
+bool AddTarget_IfGhostIgnoreSpell(void* arActor, Object* arSpell)
 {
-    unsigned char result = Actor_GetGhost(apArg1, apArg2);
+    unsigned char result = Actor_GetGhost(arActor, arSpell);
     if (result != 0)
     {
-        int result2 = apArg2->vf103();
+        int result2 = arSpell->vf103();
         if (result2 == 6)
         {
-            int result3 = apArg2->vf105();
+            int result3 = arSpell->vf105();
             if (result3 == 0)
             {
                 return false;
             }
         }
         uint32_t value7;
-        if (apArg1 == TESObjectREFR_pPlayerRefr)
+        if (arActor == TESObjectREFR_pPlayerRefr)
         {
-            unsigned char result4 = MagicItem_IsPermanent(apArg2);
+            unsigned char result4 = MagicItem_IsPermanent(arSpell);
             value7 = (result4 == 0);
         }
         else
         {
-            int result5 = apArg2->vf103();
+            int result5 = arSpell->vf103();
             value7 = (result5 != 4);
         }
         if (value7 != 0)
@@ -7232,17 +7232,17 @@ struct SlotOwner {
 };
 
 // Tells the manager about a slot that is in use and, unless it is kept or is slot 4, switches the slot's object on.
-bool SlotOwner::DrawSheathMagicHelper(int32_t slot, bool keep) throw()
+bool SlotOwner::DrawSheathMagicHelper(int32_t aeSource, bool abDrawn) throw()
 {
-    if (entries[slot]) {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, this, slot, keep, true);
-        if (!keep && slot != 4) {
-            SlotObject* object = objects[slot];
+    if (entries[aeSource]) {
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, this, aeSource, abDrawn, true);
+        if (!abDrawn && aeSource != 4) {
+            SlotObject* object = objects[aeSource];
             if (object) {
                 MagicCaster_InterruptCast(object, true);
             }
         }
-        return keep;
+        return abDrawn;
     }
     return false;
 }
@@ -7511,9 +7511,9 @@ public:
 	virtual void V239(Arg1*, unsigned int);
 };
 
-unsigned int Actor_Magic_lambda_de079bdf_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int Actor_Magic_lambda_de079bdf_operator_call(Object* apThis, Arg1* arEquippedWeapon)
 {
-	apThis->p0->V239(apArg1, apArg1->u18);
+	apThis->p0->V239(arEquippedWeapon, arEquippedWeapon->u18);
 	return 1;
 }
 }   // namespace ns_Actor_Magic_lambda_de079bdf_operator_call
@@ -7523,10 +7523,10 @@ namespace ns_Actor_Magic_lambda_513e1de4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Magic_lambda_513e1de4_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Magic_lambda_513e1de4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Magic_lambda_513e1de4_operator_call
@@ -7563,9 +7563,9 @@ namespace ns_Actor_Magic_lambda_1673c755_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Actor_Magic_lambda_1673c755_operator_call(void*, void** handle)
+bool Actor_Magic_lambda_1673c755_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Actor_Magic_lambda_1673c755_operator_call
@@ -7575,9 +7575,9 @@ namespace ns_Actor_Magic_lambda_1673c755_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool Actor_Magic_lambda_1673c755_helper_func_cdecl(void* apArg)
+bool Actor_Magic_lambda_1673c755_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_Actor_Magic_lambda_1673c755_helper_func_cdecl
@@ -7589,10 +7589,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Magic_lambda_b74b25ca_operator_call(void* context, ManagedObject* const& object)
+bool Actor_Magic_lambda_b74b25ca_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -7609,10 +7609,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Magic_lambda_b74b25ca_helper_func_cdecl(ManagedObject* const& object)
+bool Actor_Magic_lambda_b74b25ca_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -7629,10 +7629,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Magic_lambda_49054c6e_operator_call(void* context, ManagedObject* const& object)
+bool Actor_Magic_lambda_49054c6e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7649,10 +7649,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Magic_lambda_49054c6e_helper_func_cdecl(ManagedObject* const& object)
+bool Actor_Magic_lambda_49054c6e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -7675,10 +7675,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Actor_Magic_lambda_4a8c7ae9_operator_call(TypeMatcher* matcher, Form** slot)
+int Actor_Magic_lambda_4a8c7ae9_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Actor_Magic_lambda_4a8c7ae9_operator_call
@@ -7781,14 +7781,14 @@ public:
     FindEquippedExtraFunctor& rFunctor;
 };
 
-BSContainer::ForEachResult ContainerObjectLambda::Actor_Magic_lambda_8b17b3ff_operator_call(const ContainerObject* apObject) const
+BSContainer::ForEachResult ContainerObjectLambda::Actor_Magic_lambda_8b17b3ff_operator_call(const ContainerObject* apContObj) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    if (apObject)
+    if (apContObj)
     {
         BGSInventoryItem& rItem = rScratchItem;
-        const unsigned int uiCount = apObject->uiCount;
-        rItem.pObject = apObject->pObject;
+        const unsigned int uiCount = apContObj->uiCount;
+        rItem.pObject = apContObj->pObject;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         const FindEquippedExtraVisitor kVisitor = { rFunctor };
@@ -7844,11 +7844,11 @@ bool HasIndexedStackActivity(const void* object, unsigned int index);
 
 struct OuterLambda;
 
-int Actor_Magic_lambda_29703125_operator_call(OuterLambda* self, EnchantTarget* target) {
-    if (HasIndexedStackActivity(target, 0)) {
-        TBO_InstanceData* instance = target->GetExtraData()->GetInstanceData();
+int Actor_Magic_lambda_29703125_operator_call(OuterLambda* self, EnchantTarget* arItem) {
+    if (HasIndexedStackActivity(arItem, 0)) {
+        TBO_InstanceData* instance = arItem->GetExtraData()->GetInstanceData();
         EnchantingVisitor visitor;
-        TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(target->form, target->GetExtraData(), instance, &visitor);
+        TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(arItem->form, arItem->GetExtraData(), instance, &visitor);
     }
     return 1;
 }
@@ -7878,14 +7878,14 @@ struct Obj {
 };
 
 // Applies the enchantment when the owner holds the object.  src: reasoned name
-int Actor_Magic_lambda_434d2c2d_operator_call(void* self, Obj* obj)
+int Actor_Magic_lambda_434d2c2d_operator_call(void* self, Obj* arItem)
 {
-    if (BGSInventoryItem_IsEquipped_uint(obj, 0))
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0))
     {
-        void* arg = obj->m_pField8->m_pField18;
+        void* arg = arItem->m_pField8->m_pField18;
         void* r = ExtraDataList_GetInstanceData(arg);
         void* out;
-        TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(obj->m_pField0, obj->m_pField8->m_pField18, r, &out);
+        TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(arItem->m_pField0, arItem->m_pField8->m_pField18, r, &out);
     }
 
     return 1;
@@ -8161,9 +8161,9 @@ public:
 	virtual void V239(Arg1*, unsigned int);
 };
 
-unsigned int Actor_Magic_lambda_f9a0de36_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int Actor_Magic_lambda_f9a0de36_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
-	apThis->p0->p0->V239(apArg1, apArg1->u18);
+	apThis->p0->p0->V239(arEquippedItem, arEquippedItem->u18);
 	return 1;
 }
 }   // namespace ns_Actor_Magic_lambda_f9a0de36_operator_call
@@ -8173,13 +8173,13 @@ namespace ns_Actor_Magic_lambda_b99b719f_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void*** receiver; };
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int Actor_Magic_lambda_b99b719f_operator_call(const EntryFilter* self, const void* const* entry)
+int Actor_Magic_lambda_b99b719f_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**self->receiver, entry);
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -8475,12 +8475,12 @@ public:
 	virtual void V239(Arg1*, unsigned int, Type3_0*);
 };
 
-unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
-	Type3_0* v0 = apArg1->p0;
-	if (apArg1->p0->u1a == (unsigned char)apThis->p0->u0)
+	Type3_0* v0 = arEquippedItem->p0;
+	if (arEquippedItem->p0->u1a == (unsigned char)apThis->p0->u0)
 	{
-	apThis->p8->p0->p0->V239(apArg1, apArg1->u18, v0);
+	apThis->p8->p0->p0->V239(arEquippedItem, arEquippedItem->u18, v0);
 	}
 	return 1;
 }
@@ -8508,11 +8508,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_SoulsTrapped_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_SoulsTrapped_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8529,11 +8529,11 @@ public:
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::GetItemIndex(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::GetItemIndex(void* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<void**>(data)[i] == arValue) {
             index = i;
         }
     }
@@ -8549,11 +8549,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_SpellsLearned(PointerArray* array, void* const& item)
+int32_t Find_SpellsLearned(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -8734,11 +8734,11 @@ struct ElementList {
 int CheckSummonedActorEffect_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_CheckSummonedActorEffect(ElementList* list, void* context)
+int BSTArray_ForEach_CheckSummonedActorEffect(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = CheckSummonedActorEffect_operator_call(context, &element);
+        result = CheckSummonedActorEffect_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -9039,7 +9039,7 @@ struct List
     Ref** end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568(List* list, Visitor* visitor)
+int BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568(List* list, Visitor* functor)
 {
     Ref** it = list->begin();
     Ref** last = list->end();
@@ -9048,8 +9048,8 @@ int BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568(List*
     {
         Ref* ref = *it;
         if (ref && !ref->Check348() && !ref->Check358())
-            *visitor->found = true;
-        result = *visitor->found == false;
+            *functor->found = true;
+        result = *functor->found == false;
         if (result != 1)
             break;
     }
@@ -9129,10 +9129,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125 on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_29703125(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_29703125(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_29703125
 
@@ -9194,10 +9194,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f
 int BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -9257,14 +9257,14 @@ struct BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_A
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Visitor& visitor);
 };
 
-BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Visitor& visitor)
+BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Visitor& functor)
 {
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Entry* it = size == 0 ? NULL : data;
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Entry* end = size == 0 ? NULL : data + size;
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result result = kContinue;
     for (; it != end; ++it)
     {
-        result = visitor(it);
+        result = functor(it);
         if (result != kContinue)
             break;
     }
@@ -9295,10 +9295,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_b12e2cbe(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b12e2cbe(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b12e2cbe
 
@@ -9588,10 +9588,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_a16fca6a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_a16fca6a(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_a16fca6a
 
@@ -9784,10 +9784,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_434d2c2d(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_434d2c2d(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_434d2c2d
 
@@ -9809,13 +9809,13 @@ struct SmallArray {
 
 int CastPermanentMagicFunctor_operator_call(void* context, void* object);
 
-int BSTArray_ForEach_SpellItem_8_CastPermanentMagicFunctor(SmallArray* array, void* context)
+int BSTArray_ForEach_SpellItem_8_CastPermanentMagicFunctor(SmallArray* array, void* functor)
 {
     void** it = array->begin();
     void** last = array->end();
     int result = 1;
     for (; it != last; ++it) {
-        result = CastPermanentMagicFunctor_operator_call(context, *it);
+        result = CastPermanentMagicFunctor_operator_call(functor, *it);
         if (result != 1)
             break;
     }
@@ -9855,12 +9855,12 @@ int __fastcall CastPermanentMagicFunctor_operator_call(CastPermanentMagicFunctor
 
 // BSTArray<SpellItem*, BSTArrayHeapAllocator>::ForEach<CastPermanentMagicFunctor>  // src: PDB 1.10.155
 int __fastcall BSTArray_ForEach_SpellItem(SpellItemArray* pArray,
-                             CastPermanentMagicFunctor* pFunctor)
+                             CastPermanentMagicFunctor* functor)
 {
     int result = 1;
     for (SpellItem** it = pArray->begin(), **itEnd = pArray->end(); it != itEnd; ++it)
     {
-        result = CastPermanentMagicFunctor_operator_call(pFunctor, *it);
+        result = CastPermanentMagicFunctor_operator_call(functor, *it);
         if (result != 1)
             break;
     }
@@ -10015,10 +10015,10 @@ struct BGSInventoryList {
 void BSTArray_ForEach_FindEquippedExtraFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindEquippedExtraFunctor on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_FindEquippedExtraFunctor(items, argument);
+    BSTArray_ForEach_FindEquippedExtraFunctor(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_FindEquippedExtraFunctor
 
@@ -10047,11 +10047,11 @@ struct MagicTarget {
 void BSTArray_ForEach_CanCastWornEnchantmentVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_CanCastWornEnchantmentVisitor(node, arg);
+        BSTArray_ForEach_CanCastWornEnchantmentVisitor(node, arFunc);
         --node->busy;
     }
 }
@@ -10082,11 +10082,11 @@ struct MagicTarget {
 void BSTArray_ForEach_CheckSummonedActorEffect(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_CheckSummonedActorEffect(node, arg);
+        BSTArray_ForEach_CheckSummonedActorEffect(node, arFunc);
         --node->busy;
     }
 }
@@ -10117,13 +10117,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -10131,7 +10131,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975
 
@@ -10182,11 +10182,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_49856243(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_49856243(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -10542,13 +10542,13 @@ struct TESObjectREFR
     BGSInventoryList* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR* self, void* param)
+extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR* self, void* arFunctor)
 {
     void* p = self->pInventoryList;
     if (p != nullptr)
     {
         void* rbx = (uint8_t*)p + 0x78;
-        void* local = param;
+        void* local = arFunctor;
         BSReadWriteLock_LockForRead(rbx);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a((uint8_t*)p + 0x58, &local);
         if (rbx != nullptr)
@@ -10572,13 +10572,13 @@ struct TESObjectREFR
     BGSInventoryList* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR* self, void* param)
+extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR* self, void* arFunctor)
 {
     void* p = self->pInventoryList;
     if (p != nullptr)
     {
         void* rbx = (uint8_t*)p + 0x78;
-        void* local = param;
+        void* local = arFunctor;
         BSReadWriteLock_LockForRead(rbx);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe((uint8_t*)p + 0x58, &local);
         if (rbx != nullptr)
@@ -10636,7 +10636,7 @@ struct CheckCastMagicCasterVisitor
     uint64_t pReason;
 };
 
-void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCastMagicCasterVisitor* result)
+void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCastMagicCasterVisitor* visitor)
 {
     bool proceed = true;
     for (uint32_t index = 0; index < 4; ++index)
@@ -10646,11 +10646,11 @@ void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCa
         ActorMagicCaster* handler = object->handlers[index];
         if (handler)
         {
-            uint64_t value = result->pReason;
-            bool ok = handler->CheckCast(result->pSpell, result->bDualCast, 0, value, 0);
-            result->bCastOK = ok;
+            uint64_t value = visitor->pReason;
+            bool ok = handler->CheckCast(visitor->pSpell, visitor->bDualCast, 0, value, 0);
+            visitor->bCastOK = ok;
         }
-        proceed = (result->bCastOK == 0);
+        proceed = (visitor->bCastOK == 0);
     }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor
@@ -10659,14 +10659,14 @@ void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCa
 namespace ns_Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor {
 extern "C" void MagicCaster_InterruptCast(void* self, uint8_t value);
 
-extern "C" void Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor(void* self, uint8_t* value)
+extern "C" void Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor(void* self, uint8_t* visitor)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
     uint64_t count = 4;
     do {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
-            MagicCaster_InterruptCast(obj, *value);
+            MagicCaster_InterruptCast(obj, *visitor);
         }
         p += 8;
     } while (--count);
@@ -10768,14 +10768,14 @@ template void Actor::ForEachMagicCaster<IsCastingMagicCasterVisitor>(IsCastingMa
 namespace ns_Actor_ForEachMagicCaster_ReAddCasterLightsVisitor {
 extern "C" void ActorMagicCaster_ReAddLight(void* self, void* arg);
 
-extern "C" void Actor_ForEachMagicCaster_ReAddCasterLightsVisitor(void* self, void** arg)
+extern "C" void Actor_ForEachMagicCaster_ReAddCasterLightsVisitor(void* self, void** visitor)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
     uint64_t count = 4;
     do {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
-            ActorMagicCaster_ReAddLight(obj, *arg);
+            ActorMagicCaster_ReAddLight(obj, *visitor);
         }
         p += 8;
     } while (--count);
@@ -10800,12 +10800,12 @@ public:
     ActorMagicCaster* children[4];   // 0x3c8
 };
 
-void Actor::Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* value)
+void Actor::Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* visitor)
 {
     for (int i = 0; i < 4; ++i)
     {
         if (children[i])
-            children[i]->SetValue(*value);
+            children[i]->SetValue(*visitor);
     }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_UpdateMagicCasterVisitor
@@ -10835,7 +10835,7 @@ struct TESSpellList {
     void ForEachSpellItem(void* target);
 };
 
-void TESSpellList::ForEachSpellItem(void* target)
+void TESSpellList::ForEachSpellItem(void* arVisitor)
 {
     SpellData* list = pSpellData;
     if (list == 0)
@@ -10845,7 +10845,7 @@ void TESSpellList::ForEachSpellItem(void* target)
     uint32_t index = 0;
     if (count != 0) {
         do {
-            int result = CastPermanentMagicFunctor_operator_call(target, pSpellData->pSpellsA[index]);
+            int result = CastPermanentMagicFunctor_operator_call(arVisitor, pSpellData->pSpellsA[index]);
             index = (result != 1) ? count : index;
             ++index;
         } while (index < count);
@@ -11002,18 +11002,18 @@ struct BGSInventoryItem {
 
 void* ExtraDataList_GetInstanceData(void* p);
 
-int BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(BGSInventoryItem* self, FindEquippedWeaponMagicItemFunctor* v)
+int BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(BGSInventoryItem* self, FindEquippedWeaponMagicItemFunctor* arFunctor)
 {
     int result = 1;
     Stack* node = self->spStackData;
     do {
         if (!node)
             break;
-        void* target = v->Object_spInstanceData;
-        if (ExtraDataList_GetInstanceData(node->spExtra) == target && (node->usFlags & (1 << v->SlotIndex)))
-            v->pFoundMagic = v->fn(v, node);
+        void* target = arFunctor->Object_spInstanceData;
+        if (ExtraDataList_GetInstanceData(node->spExtra) == target && (node->usFlags & (1 << arFunctor->SlotIndex)))
+            arFunctor->pFoundMagic = arFunctor->fn(arFunctor, node);
         node = node->spNextStack;
-        result = v->pFoundMagic == 0;
+        result = arFunctor->pFoundMagic == 0;
     } while (result == 1);
     return result;
 }
@@ -11034,11 +11034,11 @@ struct BSTEventSinkSoulsTrapped_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkSoulsTrapped_EventPtrArray& array, BSTEventSinkSoulsTrapped_Event*& key, BSTEventSinkSoulsTrapped_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkSoulsTrapped_EventPtrArray& arArray, BSTEventSinkSoulsTrapped_Event*& arValue, BSTEventSinkSoulsTrapped_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkSoulsTrapped_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkSoulsTrapped_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11056,11 +11056,11 @@ struct BSTEventSinkSoulsTrapped_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkSoulsTrapped_EventPtrArray& array, BSTEventSinkSoulsTrapped_Event*& key)
+bool IsInArray(BSTEventSinkSoulsTrapped_EventPtrArray& arArray, BSTEventSinkSoulsTrapped_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkSoulsTrapped_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkSoulsTrapped_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11083,11 +11083,11 @@ struct BSTEventSinkSpellsLearned_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkSpellsLearned_EventPtrArray& array, BSTEventSinkSpellsLearned_Event*& key, BSTEventSinkSpellsLearned_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkSpellsLearned_EventPtrArray& arArray, BSTEventSinkSpellsLearned_Event*& arValue, BSTEventSinkSpellsLearned_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkSpellsLearned_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkSpellsLearned_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11105,11 +11105,11 @@ struct BSTEventSinkSpellsLearned_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkSpellsLearned_EventPtrArray& array, BSTEventSinkSpellsLearned_Event*& key)
+bool IsInArray(BSTEventSinkSpellsLearned_EventPtrArray& arArray, BSTEventSinkSpellsLearned_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkSpellsLearned_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkSpellsLearned_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11283,12 +11283,12 @@ struct FindEquippedWeaponMagicItemFunctor
     void*   CheckFn; // 0x20
 };
 
-FindEquippedWeaponMagicItemFunctor* FindEquippedWeaponMagicItemFunctor::FindEquippedWeaponMagicItemFunctor_ctor(void* a, BGSInventoryEquipSlotIndex b, void* c)
+FindEquippedWeaponMagicItemFunctor* FindEquippedWeaponMagicItemFunctor::FindEquippedWeaponMagicItemFunctor_ctor(void* arObject, BGSInventoryEquipSlotIndex aSlotIndex, void* apCheckFn)
 {
-    BGSObjectInstance_ctor(this, a, b, c);
+    BGSObjectInstance_ctor(this, arObject, aSlotIndex, apCheckFn);
     pFoundMagic = NULL;
-    CheckFn = c;
-    SlotIndex = b;
+    CheckFn = apCheckFn;
+    SlotIndex = aSlotIndex;
     return this;
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_ctor
@@ -11478,9 +11478,9 @@ struct LinkOwner {
     uint8_t cachedResult;
 };
 
-int CanCastWornEnchantmentVisitor_operator_call(LinkOwner* owner, FilterTarget** target)
+int CanCastWornEnchantmentVisitor_operator_call(LinkOwner* owner, FilterTarget** arspEffect)
 {
-    FilterTarget* p = *target;
+    FilterTarget* p = *arspEffect;
     int result = (p && ((bool)p->enabled) && MagicSystem_CheckBoundItemEffects(owner->entry, p->link)) ? 0 : 1;
     uint8_t answer = (uint8_t)result;
     owner->cachedResult = answer;
@@ -11844,9 +11844,9 @@ struct Type1_10
 
 void MagicTarget_Dispel_EffectItem(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned char);
 
-unsigned int DispelFirstOnlyFunctor_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int DispelFirstOnlyFunctor_operator_call(Object* apThis, unsigned __int64 apEffect)
 {
-	MagicTarget_Dispel_EffectItem(&apThis->p10->k110, auiArg1, apThis->u18, 0, 1);
+	MagicTarget_Dispel_EffectItem(&apThis->p10->k110, apEffect, apThis->u18, 0, 1);
 	return 1;
 }
 }   // namespace ns_DispelFirstOnlyFunctor_operator_call
@@ -11943,10 +11943,10 @@ struct OwnedFormFinder {
 };
 
 // Remembers item's form when it belongs to the owner and has the flag; continues while nothing is found.
-bool OwnedFormFinder::FindEquippedExtraFunctor_operator_call_Stack(FormItem* item) {
+bool OwnedFormFinder::FindEquippedExtraFunctor_operator_call_Stack(FormItem* arStack) {
     OwnerForm* expected = owner;
-    if (ExtraDataList_GetInstanceData(item->form) == expected && (item->flags & (1 << flag))) {
-        found = item->form;
+    if (ExtraDataList_GetInstanceData(arStack->form) == expected && (arStack->flags & (1 << flag))) {
+        found = arStack->form;
     }
     return found == 0;
 }
@@ -11965,10 +11965,10 @@ struct FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object {
 void BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object* other, FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object* owner);
 
 // Lets the other object merge when it shares the first pointer, then reports whether nothing is pending.
-bool FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object::FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic(FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object* other)
+bool FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object::FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic(FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object* arEquippedItem)
 {
-    if (other->first == first) {
-        BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(other, this);
+    if (arEquippedItem->first == first) {
+        BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(arEquippedItem, this);
     }
     return pending == 0;
 }
@@ -11994,15 +11994,15 @@ struct Cls_arg {
     uint16_t f24;
 };
 
-extern "C" bool FindEquippedWeaponMagicItemFunctor_operator_call_Stack(Cls* self, Cls_arg* arg)
+extern "C" bool FindEquippedWeaponMagicItemFunctor_operator_call_Stack(Cls* self, Cls_arg* arStack)
 {
     void* rbx = self->f08;
-    void* rax = ExtraDataList_GetInstanceData(arg->f18);
+    void* rax = ExtraDataList_GetInstanceData(arStack->f18);
     if (rax == rbx) {
         uint32_t r8d = self->f10;
-        uint16_t eax = arg->f24;
+        uint16_t eax = arStack->f24;
         if ((eax & (1U << r8d)) != 0) {
-            void* result = self->f20(self, arg);
+            void* result = self->f20(self, arStack);
             self->f18 = result;
         }
     }
@@ -12037,9 +12037,9 @@ struct TargetObject {
     uint8_t unk00;
 };
 
-uint8_t InterruptCastMagicCasterVisitor_operator_call(TargetObject* self, void* value) {
-    if (value != nullptr) {
-        MagicCaster_InterruptCast(value, self->unk00);
+uint8_t InterruptCastMagicCasterVisitor_operator_call(TargetObject* self, void* apCaster) {
+    if (apCaster != nullptr) {
+        MagicCaster_InterruptCast(apCaster, self->unk00);
     }
 
     return 1;
@@ -12089,15 +12089,15 @@ struct SlotState {
     uint8_t dirtyMask;
 };
 
-bool IsCastingMagicCasterVisitor_operator_call(SlotState* state, SlotOwner_Target* target)
+bool IsCastingMagicCasterVisitor_operator_call(SlotState* state, SlotOwner_Target* apCaster)
 {
-    if (target != 0) {
-        SlotOwner_Base* owner = (SlotOwner_Base*)target;
+    if (apCaster != 0) {
+        SlotOwner_Base* owner = (SlotOwner_Base*)apCaster;
         int index = owner->unkb0();
 
-        void* targetSlot = target->unk28;
+        void* targetSlot = apCaster->unk28;
         if (targetSlot != 0) {
-            if (state->flagA == 0 || target->unk30 != 3) {
+            if (state->flagA == 0 || apCaster->unk30 != 3) {
                 void* current = state->unk00;
                 if (current == 0 || targetSlot == current) {
                     state->dirtyMask |= (uint8_t)(1 << index);
@@ -12151,9 +12151,9 @@ struct TargetObject {
     void* unk00;
 };
 
-uint8_t ReAddCasterLightsVisitor_operator_call(TargetObject* self, void* value) {
-    if (value != nullptr) {
-        ActorMagicCaster_ReAddLight(value, self->unk00);
+uint8_t ReAddCasterLightsVisitor_operator_call(TargetObject* self, void* apCaster) {
+    if (apCaster != nullptr) {
+        ActorMagicCaster_ReAddLight(apCaster, self->unk00);
     }
 
     return 1;
@@ -12662,14 +12662,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -12685,14 +12685,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -12745,10 +12745,10 @@ struct BSTEventSinkSoulsTrapped_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSoulsTrapped_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkSoulsTrapped_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12766,10 +12766,10 @@ struct BSTEventSinkSpellsLearned_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSpellsLearned_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkSpellsLearned_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12999,9 +12999,9 @@ struct BSTEventSinkSoulsTrapped_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSoulsTrapped_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkSoulsTrapped_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkSoulsTrapped_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSoulsTrapped_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -13015,9 +13015,9 @@ struct BSTEventSinkSpellsLearned_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSpellsLearned_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkSpellsLearned_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkSpellsLearned_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSpellsLearned_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_SpellsLearned
 
@@ -13139,7 +13139,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ActorCPMEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ActorCPMEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13153,7 +13153,7 @@ void Unknown::BSTEventSource_ActorCPMEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13281,7 +13281,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SoulsTrapped_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_SoulsTrapped_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13295,7 +13295,7 @@ void Unknown::BSTEventSource_SoulsTrapped_Event_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13423,7 +13423,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13437,7 +13437,7 @@ void Unknown::BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13643,9 +13643,9 @@ struct IsCastingMagicCasterVisitor
     unsigned char ucCastersCasting;
     bool QIsCasting(unsigned char mask) const;
 };
-bool IsCastingMagicCasterVisitor::QIsCasting(unsigned char mask) const
+bool IsCastingMagicCasterVisitor::QIsCasting(unsigned char aucCasters) const
 {
-    return (ucCastersCasting & mask) != 0;
+    return (ucCastersCasting & aucCasters) != 0;
 }
 }   // namespace ns_IsCastingMagicCasterVisitor_QIsCasting
 
@@ -13778,15 +13778,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_SoulsTrapped_Event_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_SoulsTrapped_Event_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -13794,14 +13794,14 @@ void BSTEventSource_SoulsTrapped_Event_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -13809,11 +13809,11 @@ void BSTEventSource_SoulsTrapped_Event_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -13858,15 +13858,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_SpellsLearned_Event_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_SpellsLearned_Event_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -13874,14 +13874,14 @@ void BSTEventSource_SpellsLearned_Event_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -13889,11 +13889,11 @@ void BSTEventSource_SpellsLearned_Event_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -13902,51 +13902,51 @@ void BSTEventSource_SpellsLearned_Event_RegisterSink(EventSinkLists* source, voi
 
 // @f4 0x140e1b250
 namespace ns_BSTArray_RemoveFast_SoulsTrapped {
-void BSTArray_RemoveFast_SoulsTrapped(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_SoulsTrapped(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_SoulsTrapped
 
 // @f4 0x140e1b2b0
 namespace ns_BSTArray_RemoveFast_SpellsLearned {
-void BSTArray_RemoveFast_SpellsLearned(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_SpellsLearned(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_SpellsLearned
 
 // @f4 0x140e1b310
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
+void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t aiIndex, uint32_t aiHowMany) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
+    uint32_t remaining = oldCount - aiIndex - aiHowMany;
+    uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
     uint32_t from = oldCount - moved;
     void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
         ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x8);
-    entries->size -= count;
+    entries->MoveItems(items, aiIndex, from, moved, 0x8);
+    entries->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast
 
@@ -14083,25 +14083,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_SoulsTrapped(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -14185,25 +14185,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_SpellsLearned(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

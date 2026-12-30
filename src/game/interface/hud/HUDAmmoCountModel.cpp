@@ -33,9 +33,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDAmmoCountModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCountModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -56,10 +56,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDAmmoCountModel_lambda_4b841932_operator_call(void* context, Entry** item)
+bool HUDAmmoCountModel_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -263,9 +263,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDAmmoCountModel_lambda_261d0ee4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCountModel_lambda_261d0ee4_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -283,9 +283,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDAmmoCountModel_lambda_3256bca7_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCountModel_lambda_3256bca7_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -300,10 +300,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDAmmoCountModel_lambda_0e1b2de9_operator_call(void* context, ManagedObject* const& object)
+bool HUDAmmoCountModel_lambda_0e1b2de9_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -337,9 +337,9 @@ namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDAmmoCountModel_lambda_c2ccc60a_operator_call(void*, void** handle)
+bool HUDAmmoCountModel_lambda_c2ccc60a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call
@@ -350,8 +350,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl
@@ -369,10 +369,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int HUDAmmoCountModel_lambda_9a39de8e_operator_call(TypeMatcher* matcher, Form** slot)
+int HUDAmmoCountModel_lambda_9a39de8e_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_9a39de8e_operator_call
@@ -515,10 +515,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int HUDAmmoCountModel_lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form** slot)
+int HUDAmmoCountModel_lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_e7c9e8fe_operator_call
@@ -562,14 +562,14 @@ struct EquippedItemVisitor {
 };
 
 // <lambda_2c0bdafe68678cb3d8bdd5788888d4ce>::operator()  // src: PC_PDB_2019 0x140a1a520
-int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, const EquippedWeapon* weapon)
+int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, const EquippedWeapon* arEquippedItem)
 {
-    TESForm* object = weapon->pObject;
+    TESForm* object = arEquippedItem->pObject;
     if (object->formType == *self->formType)
     {
         InnerFunctor* inner = self->functor->inner;
         int result = 1;
-        unsigned char ammoType = *(unsigned char*)((char*)weapon->pObject + 0x2cf);
+        unsigned char ammoType = *(unsigned char*)((char*)arEquippedItem->pObject + 0x2cf);
         HUDExplosiveAmmoCounterData* data = inner->data;
         if ((unsigned char)(ammoType - 10) <= 1)
         {
@@ -577,7 +577,7 @@ int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, c
             bool isExplosive = (*(unsigned char*)((char*)object + 0x2cf) != 10);
             CallFunctor callFunctor;
             data->Type = isExplosive + 1;
-            callFunctor.weapon = weapon;
+            callFunctor.weapon = arEquippedItem;
             callFunctor.data = inner->data;
             TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((void*)pPlayer_2, &callFunctor);
         }
@@ -625,19 +625,19 @@ void BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(LockedReadyOwner_14_10*
 
 // src: reasoned name (one instance of a template). Unless checking is asked for and the ready flag (read under the
 // lock) is clear, does the work and returns true; otherwise returns false.
-bool ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent(LockedReadyOwner_14_10* owner, int32_t check)
+bool ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent(LockedReadyOwner_14_10* arContainer, int32_t aeCondition)
 {
-    if (check) {
+    if (aeCondition) {
         bool ready;
         {
-            BSAutoSpinLock locker(&owner->lock);
-            ready = owner->ready;
+            BSAutoSpinLock locker(&arContainer->lock);
+            ready = arContainer->ready;
         }
         if (!ready) {
             return false;
         }
     }
-    BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(owner);
+    BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(arContainer);
     return true;
 }
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent
@@ -834,7 +834,7 @@ struct ItemArray
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
 
-ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& arFunctor)
+ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& functor)
 {
     ForEachResult eResult = kContinue;
     LocalBGSInventoryItem* pIter = apArray->m_uiSize == 0 ? 0 : apArray->m_pData;
@@ -844,7 +844,7 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
         eResult = kContinue;
         if (HasIndexedStackActivity(pIter, 0))
         {
-            LocalCaptures& rCap = *arFunctor.m_pCaptures;
+            LocalCaptures& rCap = *functor.m_pCaptures;
             if (pIter->m_pObject == *rCap.m_ppAmmo)
             {
                 StackCounter kCounter = { rCap.m_pCount };
@@ -898,10 +898,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_a69386e2
 
@@ -912,7 +912,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_b44a3bb1(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_b44a3bb1(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -921,7 +921,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b44a3bb1(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(target, &pair);
     } else {
         result = 1;
@@ -1007,7 +1007,7 @@ Manager* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(void* stora
 void BSTEventSource_HUDExplosiveAmmoCounterData_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData(void* item)
+void BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
     if (manager == NULL)
@@ -1015,7 +1015,7 @@ void BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData(void* item)
         manager = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = manager;
     }
-    BSTEventSource_HUDExplosiveAmmoCounterData_Notify(manager->items, item);
+    BSTEventSource_HUDExplosiveAmmoCounterData_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData
 
@@ -1037,11 +1037,11 @@ Owner* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(Pool* pool, Part* pa
 void BSTEventSource_PlayerAmmoCountEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_PlayerAmmoCountEvent(Item* item)
+void BSTGlobalEvent_Notify_PlayerAmmoCountEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_PlayerAmmoCountEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->part, item);
+    BSTEventSource_PlayerAmmoCountEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerAmmoCountEvent
 
@@ -1205,7 +1205,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1219,7 +1219,7 @@ void Unknown::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1347,7 +1347,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1361,7 +1361,7 @@ void Unknown::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1461,13 +1461,13 @@ void BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(ValueSourceFields8*
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(ValueSourceFields8* source, const uint64_t* value)
+void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(ValueSourceFields8* source, const uint64_t* arValue)
 {
     BSAutoSpinLock locker(&source->lock);
     if (source->present) {
-        source->value = *value;
+        source->value = *arValue;
     } else {
-        source->value = *value;
+        source->value = *arValue;
         source->present = true;
     }
     BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(source);

@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSDecomposeVectorModifier(Object* apArg1)
+void cleanupLoadedObjectBSDecomposeVectorModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSDecomposeVectorModifier
 
@@ -44,9 +44,9 @@ void BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(Result* result, int
 // Builds the result with no flags and returns its value.
 void* getVtableBSDecomposeVectorModifier()
 {
-    Result result;
-    BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSDecomposeVectorModifier
 

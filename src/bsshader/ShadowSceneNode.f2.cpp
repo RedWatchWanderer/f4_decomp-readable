@@ -391,47 +391,47 @@ static inline bool inLightRange(const SourceLight *light,
   return inRange;
 }
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *geometry, ShadowSceneNode *scene, BSMultiBoundRoom *group,
-                   BSPortalSharedNode *region) {
-  if (geometry) {
-    BSShaderPropertyLightData_FenceAllLights(&geometry->kLightData);
-    SceneVector center(geometry->center);
-    float m_kWorldBound_m_fRadius = geometry->m_kWorldBound_m_fRadius;
-    SceneVector origin(scene->origin.x, scene->origin.y, scene->origin.z);
-    if (group) {
-      for (LightEntry *entry : group->lights) {
+bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, ShadowSceneNode *apSceneNode, BSMultiBoundRoom *apRoom,
+                   BSPortalSharedNode *apPortal) {
+  if (apFadeNode) {
+    BSShaderPropertyLightData_FenceAllLights(&apFadeNode->kLightData);
+    SceneVector boundCenter(apFadeNode->center);
+    float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
+    SceneVector lightingOffset(apSceneNode->origin.x, apSceneNode->origin.y, apSceneNode->origin.z);
+    if (apRoom) {
+      for (LightEntry *entry : apRoom->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
-            AddFadeNodeHelper_1(entry, geometry);
+          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+            AddFadeNodeHelper_1(entry, apFadeNode);
         }
       }
-    } else if (region) {
-      for (LightEntry *entry : region->lights) {
+    } else if (apPortal) {
+      for (LightEntry *entry : apPortal->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
-            AddFadeNodeHelper_1(entry, geometry);
+          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+            AddFadeNodeHelper_1(entry, apFadeNode);
         }
       }
     } else {
-      for (LightEntry *entry : scene->lights) {
+      for (LightEntry *entry : apSceneNode->lights) {
         if (entry) {
           entry->retain();
           if (!entry->disabled()) {
             SourceLight *light = entry->source;
-            if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
-              AddFadeNodeHelper_1(entry, geometry);
+            if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+              AddFadeNodeHelper_1(entry, apFadeNode);
           }
           entry->drop();
         }
       }
     }
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-      BSDynamicObjectQueryManager_RemoveFencedLights(geometry);
+      BSDynamicObjectQueryManager_RemoveFencedLights(apFadeNode);
     else
-      BSShaderPropertyLightData_RemoveFencedLights(&geometry->kLightData, geometry);
-    geometry->m_uFlags |= 0x40000000;
+      BSShaderPropertyLightData_RemoveFencedLights(&apFadeNode->kLightData, apFadeNode);
+    apFadeNode->m_uFlags |= 0x40000000;
   }
   return true;
 }
@@ -547,47 +547,47 @@ static inline bool inLightRange(const SourceLight *light,
   return inRange;
 }
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *geometry, ShadowSceneNode *scene, BSMultiBoundRoom *group,
-                   BSPortalSharedNode *region) {
-  if (geometry) {
-    BSShaderPropertyLightData_FenceAllLights(&geometry->kLightData);
-    SceneVector center(geometry->center);
-    float m_kWorldBound_m_fRadius = geometry->m_kWorldBound_m_fRadius;
-    SceneVector origin(scene->origin.x, scene->origin.y, scene->origin.z);
-    if (group) {
-      for (LightEntry *entry : group->lights) {
+bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, ShadowSceneNode *apSceneNode, BSMultiBoundRoom *apRoom,
+                   BSPortalSharedNode *apPortal) {
+  if (apFadeNode) {
+    BSShaderPropertyLightData_FenceAllLights(&apFadeNode->kLightData);
+    SceneVector boundCenter(apFadeNode->center);
+    float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
+    SceneVector lightingOffset(apSceneNode->origin.x, apSceneNode->origin.y, apSceneNode->origin.z);
+    if (apRoom) {
+      for (LightEntry *entry : apRoom->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
-            AddFadeNodeHelper_0(entry, geometry);
+          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+            AddFadeNodeHelper_0(entry, apFadeNode);
         }
       }
-    } else if (region) {
-      for (LightEntry *entry : region->lights) {
+    } else if (apPortal) {
+      for (LightEntry *entry : apPortal->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
-            AddFadeNodeHelper_0(entry, geometry);
+          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+            AddFadeNodeHelper_0(entry, apFadeNode);
         }
       }
     } else {
-      for (LightEntry *entry : scene->lights) {
+      for (LightEntry *entry : apSceneNode->lights) {
         if (entry) {
           entry->retain();
           if (!entry->disabled()) {
             SourceLight *light = entry->source;
-            if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
-              AddFadeNodeHelper_0(entry, geometry);
+            if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+              AddFadeNodeHelper_0(entry, apFadeNode);
           }
           entry->drop();
         }
       }
     }
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-      BSDynamicObjectQueryManager_RemoveFencedLights(geometry);
+      BSDynamicObjectQueryManager_RemoveFencedLights(apFadeNode);
     else
-      BSShaderPropertyLightData_RemoveFencedLights(&geometry->kLightData, geometry);
-    geometry->m_uFlags |= 0x40000000;
+      BSShaderPropertyLightData_RemoveFencedLights(&apFadeNode->kLightData, apFadeNode);
+    apFadeNode->m_uFlags |= 0x40000000;
   }
   return true;
 }

@@ -61,16 +61,16 @@ extern RecordList EffectSettingCollection_Instance;
 struct EffectFilter;
 bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, unsigned);
 
-RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *filter, bool matchAny,
-                          unsigned requiredFlags, bool sortByName) {
+RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilter, bool abAnyFlags,
+                          unsigned aiFlagsNotSet, bool abSortByEffectName) {
   RecordList *result = new RecordList;
   for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->next) {
     EffectSetting *entry = source->item;
     if (!entry)
       break;
-    if (filter && !EffectSetting_FilterCompare(entry, filter, matchAny, requiredFlags))
+    if (apFilter && !EffectSetting_FilterCompare(entry, apFilter, abAnyFlags, aiFlagsNotSet))
       continue;
-    if (sortByName) {
+    if (abSortByEffectName) {
       bool inserted = false;
       RecordList *node = result;
       RecordList *previous = 0;
@@ -240,14 +240,14 @@ extern BSSimpleList<EffectSetting*> EffectSettingCollection_Instance;
 }
 
 // src: PC_PDB_2019 0x140072710
-EffectSetting* LocalFn(const char* name) {
+EffectSetting* LocalFn(const char* apEffectID) {
     BSSimpleList<EffectSetting*>* node = &EffectSettingCollection_Instance;
     do {
         EffectSetting* item = node->m_item;
         if (!item) {
             break;
         }
-        if (strcmp(item->GetFormEditorID(), name) == 0) {
+        if (strcmp(item->GetFormEditorID(), apEffectID) == 0) {
             return item;
         }
         node = node->m_pkNext;
@@ -270,9 +270,9 @@ public:
 };
 extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
 
-bool EffectSettingCollection_IsEffectDisabled(const char* name)
+bool EffectSettingCollection_IsEffectDisabled(const char* apEffectID)
 {
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
+    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(apEffectID);
     if (setting)
         return setting->IsNamedStateEnabled();
     return false;
@@ -284,9 +284,9 @@ namespace ns_EffectSettingCollection_DisableEffect {
 class EffectSetting;
 extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
 
-void EffectSettingCollection_DisableEffect(const char* name)
+void EffectSettingCollection_DisableEffect(const char* apEffectID)
 {
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
+    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(apEffectID);
     if (setting)
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) |= 0x1000000;
 }
@@ -611,10 +611,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectSettingCollection_lambda_902cedc1_operator_call(const uint32_t& key, void* const& item)
+bool EffectSettingCollection_lambda_902cedc1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -639,9 +639,9 @@ namespace ns_EffectSettingCollection_lambda_88dd039d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool EffectSettingCollection_lambda_88dd039d_operator_call(void*, void* entry)
+bool EffectSettingCollection_lambda_88dd039d_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectSettingCollection_lambda_88dd039d_operator_call
@@ -664,10 +664,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectSettingCollection_lambda_949e8da3_operator_call(void* context, ManagedObject* const& object)
+bool EffectSettingCollection_lambda_949e8da3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -724,11 +724,11 @@ struct ListNode : BSSimpleList<void*> {
 
 } // namespace LocalSl
 
-extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, void* const item, CmpFn cmp, AllocFn alloc, void* userData) {
-    if (!item) {
+extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, void* const apNewItem, CmpFn apCompareFn, AllocFn apAllocateFn, void* apArg) {
+    if (!apNewItem) {
         return;
     }
-    void* val = item;
+    void* val = apNewItem;
     bool inserted = false;
     BSSimpleList<void*>* prev = 0;
     BSSimpleList<void*>* cur = self;
@@ -736,17 +736,17 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
         if (!cur->m_item) {
             cur->m_item = val;
             inserted = true;
-        } else if (cmp(val, cur->m_item) <= 0) {
+        } else if (apCompareFn(val, cur->m_item) <= 0) {
             if (!prev) {
-                BSSimpleList_EffectSetting_AddHead(self, &item, alloc, userData);
+                BSSimpleList_EffectSetting_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
-                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
+                BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
                 n->m_pkNext = cur;
             }
             inserted = true;
         } else if (!cur->m_pkNext) {
-            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
+            BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
             cur->m_pkNext = n;
             inserted = true;
         }
@@ -776,7 +776,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_EffectSetting_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -799,8 +799,8 @@ void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDe
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_EffectSetting_RemoveAll(second, 0);
@@ -814,8 +814,8 @@ void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDe
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_EffectSetting_RemoveAll(node, 0);

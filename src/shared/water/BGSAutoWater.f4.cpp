@@ -157,17 +157,17 @@ public:
 BGSAutoWater::BGSAutoWater()
 {
     MemoryContextScope context(34);
-    NiPointer<NiNode> spModel;
-    char pFilename[260]; // Windows mesh path buffer.
-    BSsprintf(pFilename, sizeof(pFilename), "%s\\Water\\DefaultProceduralWater.NIF", "Meshes");
-    BSModelDB::Demand(pFilename, spModel, BSModelDB::DBTraits::ArgsType());
-    spDefaultCellWaterObject = spModel && spModel->m_kChildren.m_usESize ?
-        spModel->m_kChildren.m_pBase[0].m_pObject : 0;
+    NiPointer<NiNode> spmodel;
+    char pfilename[260]; // Windows mesh path buffer.
+    BSsprintf(pfilename, sizeof(pfilename), "%s\\Water\\DefaultProceduralWater.NIF", "Meshes");
+    BSModelDB::Demand(pfilename, spmodel, BSModelDB::DBTraits::ArgsType());
+    spDefaultCellWaterObject = spmodel && spmodel->m_kChildren.m_usESize ?
+        spmodel->m_kChildren.m_pBase[0].m_pObject : 0;
 
-    BSsprintf(pFilename, sizeof(pFilename), "%s\\Water\\DefaultWaterRipples.NIF", "Meshes");
-    BSModelDB::Demand(pFilename, spModel, BSModelDB::DBTraits::ArgsType());
-    spDefaultCellWaterRipplesObject = spModel;
-    BSShaderUtil::SetTexturesCanDegrade(spModel, false);
+    BSsprintf(pfilename, sizeof(pfilename), "%s\\Water\\DefaultWaterRipples.NIF", "Meshes");
+    BSModelDB::Demand(pfilename, spmodel, BSModelDB::DBTraits::ArgsType());
+    spDefaultCellWaterRipplesObject = spmodel;
+    BSShaderUtil::SetTexturesCanDegrade(spmodel, false);
 }
 }   // namespace ns_BGSAutoWater_ctor
 

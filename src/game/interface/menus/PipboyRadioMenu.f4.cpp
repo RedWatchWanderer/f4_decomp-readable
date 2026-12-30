@@ -96,12 +96,12 @@ public:
 // Rebuilds the RadioList array of the page's data object from the known radio stations.
 void PipboyRadioMenu::UpdateData()
 {
-    Value list;
-    dataObject->GetMember("RadioList", &list);
-    if (list.IsArray()) {
-        list.ClearElements();
-        void* movieRoot = dataObject->objectInterface->movieRoot;
-        RadioListBuilder builder = {&movieRoot, &list};
+    Value radioEntryList;
+    dataObject->GetMember("RadioList", &radioEntryList);
+    if (radioEntryList.IsArray()) {
+        radioEntryList.ClearElements();
+        void* pmovie = dataObject->objectInterface->movieRoot;
+        RadioListBuilder builder = {&pmovie, &radioEntryList};
         PipboyRadioData_ForEachRadioStation_lambda_4e03de11(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0xA28, builder);
     }
 }
@@ -288,17 +288,17 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name
 PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* object, FixedText* name);
 PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, FixedText* name);
 
-int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* object)
+int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* arRadioStation)
 {
-    TextRef_BSFixedStringCS_ctor_3 text(FindMember<TextCopy_BSFixedStringCS_ctor_2>(object, PipboyRadioData_StationNameKeySC)->GetValue());
-    if (BSFixedStringCS_QLength(&text) != 0) {
-        GFxValue entry;
-        Scaleform_GFx_Movie_CreateObject(*ctx->movie, &entry, 0, 0, 0);
-        entry.SetMember("text", text.c_str());
-        entry.SetMember("frequency", (double)PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(object, &PipboyRadioData_StationFrequencyKeySC)->value);
-        entry.SetMember("active", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(object, &PipboyRadioData_StationActiveKeySC)->value);
-        entry.SetMember("enabled", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(object, &PipboyRadioData_StationInRangeKeySC)->value);
-        ctx->list->PushBack(entry);
+    TextRef_BSFixedStringCS_ctor_3 stationName(FindMember<TextCopy_BSFixedStringCS_ctor_2>(arRadioStation, PipboyRadioData_StationNameKeySC)->GetValue());
+    if (BSFixedStringCS_QLength(&stationName) != 0) {
+        GFxValue sfRadioStation;
+        Scaleform_GFx_Movie_CreateObject(*ctx->movie, &sfRadioStation, 0, 0, 0);
+        sfRadioStation.SetMember("text", stationName.c_str());
+        sfRadioStation.SetMember("frequency", (double)PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(arRadioStation, &PipboyRadioData_StationFrequencyKeySC)->value);
+        sfRadioStation.SetMember("active", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationActiveKeySC)->value);
+        sfRadioStation.SetMember("enabled", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationInRangeKeySC)->value);
+        ctx->list->PushBack(sfRadioStation);
     }
     return 1;
 }
@@ -488,19 +488,19 @@ struct PipboyRadioData
     PipboyArray* rRadioStations;  // A8
 };
 
-void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(PipboyRadioData* self, EntryContext* ctx)
+void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(PipboyRadioData* self, EntryContext* arFunc)
 {
     for (uint32_t i = 0; i < ReadValue28(self->rRadioStations); ++i) {
         PipboyObject* sub = self->rRadioStations->items[i];
         TextRef_BSFixedStringCS_ctor_3 text(FindMember<TextCopy_BSFixedStringCS_ctor_2>(sub, PipboyRadioData_StationNameKeySC)->GetValue());
         if (BSFixedStringCS_QLength(&text) != 0) {
             Value entry;
-            Scaleform_GFx_Movie_CreateObject(*ctx->movie, &entry, 0, 0, 0);
+            Scaleform_GFx_Movie_CreateObject(*arFunc->movie, &entry, 0, 0, 0);
             entry.SetMember("text", text.c_str());
             entry.SetMember("frequency", (double)FindMember<float>(sub, PipboyRadioData_StationFrequencyKeySC)->value);
             entry.SetMember("active", FindMember<bool>(sub, PipboyRadioData_StationActiveKeySC)->value);
             entry.SetMember("enabled", FindMember<bool>(sub, PipboyRadioData_StationInRangeKeySC)->value);
-            ctx->list->PushBack(entry);
+            arFunc->list->PushBack(entry);
         }
     }
 }

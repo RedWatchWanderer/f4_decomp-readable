@@ -96,31 +96,31 @@ public:
     char randomize;                    // +0x80
 };
 
-BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(const BSEventEveryNEventsModifier& o)
-    : hkbModifier(o)
+BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(const BSEventEveryNEventsModifier& arToCopy)
+    : hkbModifier(arToCopy)
 {
-    eventToCheckFor.id = o.eventToCheckFor.id;
+    eventToCheckFor.id = arToCopy.eventToCheckFor.id;
     eventToCheckFor.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.eventToCheckFor.payload.pntr;
+        hkReferencedObject* e = arToCopy.eventToCheckFor.payload.pntr;
         if (e)
             AddReference(e);
         if (eventToCheckFor.payload.pntr)
             RemoveReference(eventToCheckFor.payload.pntr);
         eventToCheckFor.payload.pntr = e;
-    }    eventToSend.id = o.eventToSend.id;
+    }    eventToSend.id = arToCopy.eventToSend.id;
     eventToSend.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.eventToSend.payload.pntr;
+        hkReferencedObject* e = arToCopy.eventToSend.payload.pntr;
         if (e)
             AddReference(e);
         if (eventToSend.payload.pntr)
             RemoveReference(eventToSend.payload.pntr);
         eventToSend.payload.pntr = e;
-    }    numEventsBeforeSend = o.numEventsBeforeSend;
-    minNumEventsBeforeSend = o.minNumEventsBeforeSend;
-    maxNumEventsBeforeSend = o.maxNumEventsBeforeSend;
-    numEventsSeen = o.numEventsSeen;
-    randomize = o.randomize;
+    }    numEventsBeforeSend = arToCopy.numEventsBeforeSend;
+    minNumEventsBeforeSend = arToCopy.minNumEventsBeforeSend;
+    maxNumEventsBeforeSend = arToCopy.maxNumEventsBeforeSend;
+    numEventsSeen = arToCopy.numEventsSeen;
+    randomize = arToCopy.randomize;
     flags.bits |= 3;
 }

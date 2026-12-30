@@ -565,9 +565,9 @@ void hkcdPlanarCsgOperand::buildGeometryFrom2GeomSources(PolyCollManager* polysC
 	hkRefPtr<hkcdPlanarGeometry> geom;
 	geom.setAndDontIncrementRefCount(new hkcdPlanarGeometry(accessPlanesCollection(), 0, 0));
 
-	hkArray<PolygonId> geomPolyIds;
-	hkArray<PolygonId> polyIdsA;
-	hkArray<PolygonId> polyIdsB;
+	hkArray<PolygonId> tmpPolyIds;
+	hkArray<PolygonId> srcPolyIds;
+	hkArray<PolygonId> cutoutPolyIds;
 	hkArray<PolygonId> insidePolyIds;
 	hkArray<PolygonId> boundaryPolyIds;
 	hkArray<PolygonId> outsidePolyIds;
@@ -579,15 +579,15 @@ void hkcdPlanarCsgOperand::buildGeometryFrom2GeomSources(PolyCollManager* polysC
 		hkRefPtr<hkcdPlanarGeometry> geomA;
 		hkRefPtr<hkcdPlanarGeometry> geomB;
 		{
-			hkRefPtr<hkcdPlanarGeometryPolygonCollection> polys;
+			hkRefPtr<hkcdPlanarGeometryPolygonCollection> polysColl;
 
-			polysCollManager->getUnusedCollection(polys);
-			geomA.setAndDontIncrementRefCount(new hkcdPlanarGeometry(accessPlanesCollection(), polys, 0));
-			createGeometryFromGeometrySource(0, geomA, maxPlaneId, polyIdsA, remapTable);
+			polysCollManager->getUnusedCollection(polysColl);
+			geomA.setAndDontIncrementRefCount(new hkcdPlanarGeometry(accessPlanesCollection(), polysColl, 0));
+			createGeometryFromGeometrySource(0, geomA, maxPlaneId, srcPolyIds, remapTable);
 
-			polysCollManager->getUnusedCollection(polys);
-			geomB.setAndDontIncrementRefCount(new hkcdPlanarGeometry(accessPlanesCollection(), polys, 0));
-			createGeometryFromGeometrySource(1, geomB, maxPlaneId, polyIdsB, remapTable);
+			polysCollManager->getUnusedCollection(polysColl);
+			geomB.setAndDontIncrementRefCount(new hkcdPlanarGeometry(accessPlanesCollection(), polysColl, 0));
+			createGeometryFromGeometrySource(1, geomB, maxPlaneId, cutoutPolyIds, remapTable);
 		}
 		HK_TIMER_END();
 
@@ -595,24 +595,24 @@ void hkcdPlanarCsgOperand::buildGeometryFrom2GeomSources(PolyCollManager* polysC
 		hkRefPtr<hkcdPlanarSolid::ArrayMgr> arrayMgr;
 		if ( cutoutSolid->computeNumNodesWithLabel(hkcdPlanarSolid::NODE_TYPE_IN) == 1 )
 		{
-			cutoutSolid->classifyInsideOrBoundaryPolygons(*geomA, polyIdsA, insidePolyIds, 0);
+			cutoutSolid->classifyInsideOrBoundaryPolygons(*geomA, srcPolyIds, insidePolyIds, 0);
 		}
 		else
 		{
 			arraysCollManager->getUnusedCollection(arrayMgr);
 			arrayMgr->reset();
-			cutoutSolid->classifyPolygons(*geomA, polyIdsA, insidePolyIds, boundaryPolyIds, outsidePolyIds, arrayMgr);
+			cutoutSolid->classifyPolygons(*geomA, srcPolyIds, insidePolyIds, boundaryPolyIds, outsidePolyIds, arrayMgr);
 		}
 		HK_TIMER_END();
 
 		HK_TIMER_BEGIN2(timerStream, "AppendPolys", 0);
-		geom->appendGeometryPolygons(*geomA, insidePolyIds, false, geomPolyIds, 0);
+		geom->appendGeometryPolygons(*geomA, insidePolyIds, false, tmpPolyIds, 0);
 		HK_TIMER_END();
 
 		HK_TIMER_BEGIN2(timerStream, "Classify2", 0);
 		if ( m_solid->computeNumNodesWithLabel(hkcdPlanarSolid::NODE_TYPE_IN) == 1 )
 		{
-			m_solid->classifyInsideOrBoundaryPolygons(*geomB, polyIdsB, boundaryPolyIds, 0);
+			m_solid->classifyInsideOrBoundaryPolygons(*geomB, cutoutPolyIds, boundaryPolyIds, 0);
 		}
 		else
 		{
@@ -621,19 +621,19 @@ void hkcdPlanarCsgOperand::buildGeometryFrom2GeomSources(PolyCollManager* polysC
 				arraysCollManager->getUnusedCollection(arrayMgr);
 			}
 			arrayMgr->reset();
-			m_solid->classifyPolygons(*geomB, polyIdsB, insidePolyIds, boundaryPolyIds, outsidePolyIds, arrayMgr);
+			m_solid->classifyPolygons(*geomB, cutoutPolyIds, insidePolyIds, boundaryPolyIds, outsidePolyIds, arrayMgr);
 		}
 		HK_TIMER_END();
 
 		HK_TIMER_BEGIN2(timerStream, "AppendPolys", 0);
-		geom->appendGeometryPolygons(*geomB, boundaryPolyIds, false, geomPolyIds, 0);
+		geom->appendGeometryPolygons(*geomB, boundaryPolyIds, false, tmpPolyIds, 0);
 		HK_TIMER_END();
 	}
 
 	m_geometry = geom;
 	removeGeometrySources();
-	GeomSource newSource(*this, numMat);
-	addGeometrySource(newSource);
+	GeomSource gSource(*this, numMat);
+	addGeometrySource(gSource);
 
 	HK_TIMER_END();
 }

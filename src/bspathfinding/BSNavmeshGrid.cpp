@@ -199,18 +199,18 @@ struct BSNavmeshGrid
     void* __restrict m28;
 };
 
-void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* apArg2)
+void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
 {
-    apArg2->vf4((&this->iGridSize)[0]);
-    apArg2->vf1((&this->fColumnSectionLen)[0]);
-    apArg2->vf1(this->fRowSectionLen);
-    apArg2->vf1(((&this->GridBoundsMin_x)[0]));
+    arStream->vf4((&this->iGridSize)[0]);
+    arStream->vf1((&this->fColumnSectionLen)[0]);
+    arStream->vf1(this->fRowSectionLen);
+    arStream->vf1(((&this->GridBoundsMin_x)[0]));
     auto t2 = this->GridBoundsMin_y;
-    apArg2->vf1(t2);
-    apArg2->vf1((&this->GridBoundsMin_z)[0]);
-    apArg2->vf1(this->GridBoundsMax_x);
-    apArg2->vf1(this->GridBoundsMax_y);
-    apArg2->vf1(this->GridBoundsMax_z);
+    arStream->vf1(t2);
+    arStream->vf1((&this->GridBoundsMin_z)[0]);
+    arStream->vf1(this->GridBoundsMax_x);
+    arStream->vf1(this->GridBoundsMax_y);
+    arStream->vf1(this->GridBoundsMax_z);
     if ((this->iGridSize * this->iGridSize) != 0)
     {
         int32_t r14;
@@ -223,7 +223,7 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* apArg2)
             uint32_t esi;
             esi = (*(int32_t*)(0x10u + ((uint8_t*)rbp) + r14));
             auto t1 = (uint8_t*)rbp;
-            apArg2->vf4((*(int*)(t1 + r14 + 0x10)));
+            arStream->vf4((*(int*)(t1 + r14 + 0x10)));
             if (esi)
             {
                 unsigned __int64 rsi;
@@ -231,7 +231,7 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* apArg2)
                 rsi = (unsigned int)esi;
                 do
                 {
-                    apArg2->vf6((*(uint16_t*)((uint8_t*)(*(void**)((uint8_t*)rbp + r14)) + rbx)));
+                    arStream->vf6((*(uint16_t*)((uint8_t*)(*(void**)((uint8_t*)rbp + r14)) + rbx)));
                     rbx = rbx + 0x2;
                     rsi = rsi - 1;
                 } while (0 != (rsi));
@@ -342,16 +342,16 @@ void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* hea
 
 static inline void Swap(uint16_t& a, uint16_t& b) { uint16_t t = a; a = b; b = t; }
 
-void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* heap, void* cmp)
+void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* arArray, void* arFunctor)
 {
-    uint32_t n = heap->count;
+    uint32_t n = arArray->count;
     if (n > 1) {
         for (int i = (int)(n >> 1) - 1; i >= 0; --i)
-            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(heap, i, heap->count, cmp);
-        for (int last = heap->count - 1; last > 0; --last) {
-            uint16_t* d = heap->items;
+            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(arArray, i, arArray->count, arFunctor);
+        for (int last = arArray->count - 1; last > 0; --last) {
+            uint16_t* d = arArray->items;
             Swap(d[0], d[last]);
-            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(heap, 0, last, cmp);
+            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(arArray, 0, last, arFunctor);
         }
     }
 }
@@ -411,54 +411,54 @@ static inline int CompareU16(const uint16_t& a, const uint16_t& b) {
     return 0;
 }
 
-void HeapSort_unsigned_short_BSScrapArrayAllocator(BSTArray<uint16_t, BSScrapArrayAllocator>& aArray) {
-    uint32_t count = aArray.size;
+void HeapSort_unsigned_short_BSScrapArrayAllocator(BSTArray<uint16_t, BSScrapArrayAllocator>& arArray) {
+    uint32_t count = arArray.size;
     if (count <= 1)
         return;
 
     for (int32_t i = static_cast<int32_t>(count >> 1) - 1; i >= 0; --i) {
-        uint32_t n = aArray.size;
+        uint32_t n = arArray.size;
         uint32_t hole = static_cast<uint32_t>(i);
-        uint16_t val = aArray[i];
+        uint16_t val = arArray[i];
         uint32_t child = static_cast<uint32_t>(i * 2 + 1);
         while (child < n) {
             if (child + 1 < n) {
-                if (CompareU16(aArray[child], aArray[child + 1]) < 0) {
+                if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
                     child = child + 1;
                 }
             }
-            if (CompareU16(aArray[child], val) < 0)
+            if (CompareU16(arArray[child], val) < 0)
                 break;
-            aArray[hole] = aArray[child];
+            arArray[hole] = arArray[child];
             hole = child;
             child = child * 2 + 1;
         }
-        aArray[hole] = val;
+        arArray[hole] = val;
     }
 
-    for (int32_t end = static_cast<int32_t>(aArray.size) - 1; end > 0; --end) {
-        uint16_t& last = aArray[end];
-        uint16_t& first = aArray[0];
+    for (int32_t end = static_cast<int32_t>(arArray.size) - 1; end > 0; --end) {
+        uint16_t& last = arArray[end];
+        uint16_t& first = arArray[0];
         uint16_t tmp = first;
         first = last;
         last = tmp;
 
         uint32_t hole = 0;
         uint32_t child = 1;
-        uint16_t val = aArray[0];
+        uint16_t val = arArray[0];
         while (child < static_cast<uint32_t>(end)) {
             if (child + 1 < static_cast<uint32_t>(end)) {
-                if (CompareU16(aArray[child], aArray[child + 1]) < 0) {
+                if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
                     child = child + 1;
                 }
             }
-            if (CompareU16(aArray[child], val) < 0)
+            if (CompareU16(arArray[child], val) < 0)
                 break;
-            aArray[hole] = aArray[child];
+            arArray[hole] = arArray[child];
             hole = child;
             child = child * 2 + 1;
         }
-        aArray[hole] = val;
+        arArray[hole] = val;
     }
 }
 }   // namespace ns_HeapSort_unsigned_short_BSScrapArrayAllocator
@@ -486,54 +486,54 @@ static inline int CompareU16(const uint16_t& a, const uint16_t& b) {
     return 0;
 }
 
-void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHeapAllocator>& aArray) {
-    uint32_t count = aArray.size;
+void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHeapAllocator>& arArray) {
+    uint32_t count = arArray.size;
     if (count <= 1)
         return;
 
     for (int32_t i = static_cast<int32_t>(count >> 1) - 1; i >= 0; --i) {
-        uint32_t n = aArray.size;
+        uint32_t n = arArray.size;
         uint32_t hole = static_cast<uint32_t>(i);
-        uint16_t val = aArray[i];
+        uint16_t val = arArray[i];
         uint32_t child = static_cast<uint32_t>(i * 2 + 1);
         while (child < n) {
             if (child + 1 < n) {
-                if (CompareU16(aArray[child], aArray[child + 1]) < 0) {
+                if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
                     child = child + 1;
                 }
             }
-            if (CompareU16(aArray[child], val) < 0)
+            if (CompareU16(arArray[child], val) < 0)
                 break;
-            aArray[hole] = aArray[child];
+            arArray[hole] = arArray[child];
             hole = child;
             child = child * 2 + 1;
         }
-        aArray[hole] = val;
+        arArray[hole] = val;
     }
 
-    for (int32_t end = static_cast<int32_t>(aArray.size) - 1; end > 0; --end) {
-        uint16_t& last = aArray[end];
-        uint16_t& first = aArray[0];
+    for (int32_t end = static_cast<int32_t>(arArray.size) - 1; end > 0; --end) {
+        uint16_t& last = arArray[end];
+        uint16_t& first = arArray[0];
         uint16_t tmp = first;
         first = last;
         last = tmp;
 
         uint32_t hole = 0;
         uint32_t child = 1;
-        uint16_t val = aArray[0];
+        uint16_t val = arArray[0];
         while (child < static_cast<uint32_t>(end)) {
             if (child + 1 < static_cast<uint32_t>(end)) {
-                if (CompareU16(aArray[child], aArray[child + 1]) < 0) {
+                if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
                     child = child + 1;
                 }
             }
-            if (CompareU16(aArray[child], val) < 0)
+            if (CompareU16(arArray[child], val) < 0)
                 break;
-            aArray[hole] = aArray[child];
+            arArray[hole] = arArray[child];
             hole = child;
             child = child * 2 + 1;
         }
-        aArray[hole] = val;
+        arArray[hole] = val;
     }
 }
 }   // namespace ns_HeapSort_unsigned_short_BSTArrayHeapAllocator
@@ -555,12 +555,12 @@ bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint1
 // @f4 0x14250de00
 namespace ns_IsInArray_unsigned_short_BSTArrayHeapAllocator_unsigned_short {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* arArray, const uint16_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint16_t* data = static_cast<const uint16_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -592,9 +592,9 @@ struct BSPathingStreamWrite
     bool Write(Object* apArg2);
 };
 
-bool BSPathingStreamWrite::Write(Object* apArg2)
+bool BSPathingStreamWrite::Write(Object* arVal)
 {
-    int value = apArg2->m10;
+    int value = arVal->m10;
     vf4(value);
     unsigned __int64 value6 = value;
     if (value != 0)
@@ -603,7 +603,7 @@ bool BSPathingStreamWrite::Write(Object* apArg2)
         unsigned __int64 cur2 = (unsigned int)value;
         do
         {
-            vf6((*(unsigned short*)((uint8_t*)apArg2->m0 + cur)));
+            vf6((*(unsigned short*)((uint8_t*)arVal->m0 + cur)));
             cur = cur + 2;
             cur2 = cur2 - 1;
         } while ((cur2) != 0);

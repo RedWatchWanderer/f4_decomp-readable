@@ -184,11 +184,11 @@ struct Palette
 };
 
 // src: reasoned name. Scanline converter in the Scaleform image format table (Image_P8 to Image_R8G8B8A8).
-void ConvertScanline_P8_R8G8B8A8(UByte* pd, const UByte* ps, UPInt size, Palette* pal, void*)
+void ConvertScanline_P8_R8G8B8A8(UByte* pd, const UByte* ps, UPInt size, Palette* colorMap, void*)
 {
     for (UPInt i = 0; i < size; i++, pd += 4, ps++)
     {
-        Color c = pal->Colors[*ps];
+        Color c = colorMap->Colors[*ps];
         pd[0] = c.GetBlue();
         pd[1] = c.GetGreen();
         pd[2] = c.GetRed();
@@ -231,11 +231,11 @@ struct Palette
 };
 
 // src: reasoned name. Scanline converter in the Scaleform image format table (Image_P8 to Image_B8G8R8A8).
-void ConvertScanline_P8_B8G8R8A8(UByte* pd, const UByte* ps, UPInt size, Palette* pal, void*)
+void ConvertScanline_P8_B8G8R8A8(UByte* pd, const UByte* ps, UPInt size, Palette* colorMap, void*)
 {
     for (UPInt i = 0; i < size; i++, pd += 4, ps++)
     {
-        Color c = pal->Colors[*ps];
+        Color c = colorMap->Colors[*ps];
         pd[0] = c.GetRed();
         pd[1] = c.GetGreen();
         pd[2] = c.GetBlue();
@@ -278,11 +278,11 @@ struct Palette
 };
 
 // src: reasoned name. Scanline converter in the Scaleform image format table (Image_P8 to Image_R8G8B8).
-void ConvertScanline_P8_R8G8B8(UByte* pd, const UByte* ps, UPInt size, Palette* pal, void*)
+void ConvertScanline_P8_R8G8B8(UByte* pd, const UByte* ps, UPInt size, Palette* colorMap, void*)
 {
     for (UPInt i = 0; i < size; i++, pd += 3, ps++)
     {
-        Color c = pal->Colors[*ps];
+        Color c = colorMap->Colors[*ps];
         pd[0] = c.GetBlue();
         pd[1] = c.GetGreen();
         pd[2] = c.GetRed();
@@ -324,11 +324,11 @@ struct Palette
 };
 
 // src: reasoned name. Scanline converter in the Scaleform image format table (Image_P8 to Image_B8G8R8).
-void ConvertScanline_P8_B8G8R8(UByte* pd, const UByte* ps, UPInt size, Palette* pal, void*)
+void ConvertScanline_P8_B8G8R8(UByte* pd, const UByte* ps, UPInt size, Palette* colorMap, void*)
 {
     for (UPInt i = 0; i < size; i++, pd += 3, ps++)
     {
-        Color c = pal->Colors[*ps];
+        Color c = colorMap->Colors[*ps];
         pd[0] = c.GetRed();
         pd[1] = c.GetGreen();
         pd[2] = c.GetBlue();
@@ -370,12 +370,12 @@ struct Palette
 };
 
 // src: reasoned name. Scanline converter in the Scaleform image format table (Image_P8 to Image_A8).
-void ConvertScanline_P8_A8(UByte* pd, const UByte* ps, UPInt size, Palette* pal, void*)
+void ConvertScanline_P8_A8(UByte* pd, const UByte* ps, UPInt size, Palette* colorMap, void*)
 {
     for (UPInt i = 0; i < size; i++, pd += 1, ps++)
     {
-        Color c = pal->Colors[*ps];
-        if (pal->HasAlpha)
+        Color c = colorMap->Colors[*ps];
+        if (colorMap->HasAlpha)
             *pd = c.GetAlpha();
         else
             *pd = (UByte)(((unsigned)c.GetRed() + c.GetGreen() + c.GetBlue()) / 3);
@@ -558,18 +558,18 @@ size_t Scaleform_Render_ImageData_GetFormatScanlineCount(uint32_t x, uint32_t he
 
 typedef void (*RowFunc)(unsigned char* dst, unsigned char* src, size_t bytes, void* arg1, void* arg2);
 
-void Scaleform_Render_ConvertImagePlane(ImagePlane* dest, ImagePlane* source, uint32_t x, uint32_t y,
-                   RowFunc func, void* pcolorMap, void* scanlineArg)
+void Scaleform_Render_ConvertImagePlane(ImagePlane* dplane, ImagePlane* splane, uint32_t format, uint32_t formatPlaneIndex,
+                   RowFunc copyScanline, void* pcolorMap, void* scanlineArg)
 {
-    uint64_t width = Scaleform_Render_ImageData_GetFormatBitsPerPixel(x, y);
-    size_t rows = Scaleform_Render_ImageData_GetFormatScanlineCount(x, source->height, y);
-    unsigned char* src = source->data;
-    unsigned char* dst = dest->data;
+    uint64_t width = Scaleform_Render_ImageData_GetFormatBitsPerPixel(format, formatPlaneIndex);
+    size_t rows = Scaleform_Render_ImageData_GetFormatScanlineCount(format, splane->height, formatPlaneIndex);
+    unsigned char* src = splane->data;
+    unsigned char* dst = dplane->data;
     for (; rows != 0; --rows)
     {
-        func(dst, src, (source->pixelBits * width) >> 3, pcolorMap, scanlineArg);
-        src += source->stride;
-        dst += dest->stride;
+        copyScanline(dst, src, (splane->pixelBits * width) >> 3, pcolorMap, scanlineArg);
+        src += splane->stride;
+        dst += dplane->stride;
     }
 }
 }   // namespace ns_Scaleform_Render_ConvertImagePlane

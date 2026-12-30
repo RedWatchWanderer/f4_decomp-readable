@@ -71,10 +71,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSEncounterZone_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSEncounterZone_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -96,8 +96,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSEncounterZone_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSEncounterZone_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -279,18 +279,18 @@ struct ZoneData{void* owner;void* location;unsigned char rank,minimum,flags,maxi
 struct BGSEncounterZone{void** dispatch;unsigned long long unk08,unk10,unk18;ZoneData data;bool BGSEncounterZone_Load(TESFile*);};
 unsigned char TESFile_GetTESForm(TESFile*);void TESForm_LoadForm(BGSEncounterZone*,TESFile*);void TESForm_SetInitialized(BGSEncounterZone*,bool);int TESFile_GetTESChunk(TESFile*);bool TESFile_NextChunk(TESFile*);bool TESFile_GetChunkData_uint(TESFile*,void*,unsigned);void TESForm_LoadVMData(BGSEncounterZone*,TESFile*);void TESForm_LoadSoundTagComponent(BGSEncounterZone*,TESFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(TESFile*,ZoneData*);void BGSMod_Template_Items_Load(void*,TESFile*);
 // src: PC_PDB_2019 0x1403729e0
-bool BGSEncounterZone::BGSEncounterZone_Load(TESFile* file){
- if(TESFile_GetTESForm(file)!=0x6a)return false;TESForm_LoadForm(this,file);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(file);
+bool BGSEncounterZone::BGSEncounterZone_Load(TESFile* apFile){
+ if(TESFile_GetTESForm(apFile)!=0x6a)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(apFile);
  typedef void(*Read)(BGSEncounterZone*,TESFile*);typedef void(*Name)(BGSEncounterZone*,const char*);typedef void*(*Template)(BGSEncounterZone*);
  while(chunk){switch(chunk){
- case 0x44414d56:TESForm_LoadVMData(this,file);break;
- case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
- case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->m_actualChunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_uint(file,name,file->m_actualChunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
- case 0x41544144:TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(file,&data);if(file->m_currentform_sFormVersion<39)data.maximum=0;break;
- case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<Template>(dispatch[68])(this);if(t)BGSMod_Template_Items_Load(t,file);break;}
- case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
- case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,file);break;
- }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}return true;
+ case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
+ case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,apFile);break;
+ case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk buffer;MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,apFile->m_actualChunkSize,8);char* name=(char*)buffer.data;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&buffer);context.Leave();break;}
+ case 0x41544144:TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(apFile,&data);if(apFile->m_currentform_sFormVersion<39)data.maximum=0;break;
+ case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<Template>(dispatch[68])(this);if(t)BGSMod_Template_Items_Load(t,apFile);break;}
+ case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
+ case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,apFile);break;
+ }if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}return true;
 }
 }   // namespace ns_BGSEncounterZone_Load
 
@@ -351,17 +351,17 @@ void BGSEncounterZone::InitItemImpl()
 {
     if (!TestFlag(3))
     {
-        uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.zoneOwner));
-        if (formID)
+        uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.zoneOwner));
+        if (uitempint)
         {
-            TESForm::AddCompileIndex(formID, GetFile(-1));
-            data.zoneOwner = TESForm::GetFormByNumericID(formID);
+            TESForm::AddCompileIndex(uitempint, GetFile(-1));
+            data.zoneOwner = TESForm::GetFormByNumericID(uitempint);
         }
-        formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.location));
-        if (formID)
+        uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.location));
+        if (uitempint)
         {
-            TESForm::AddCompileIndex(formID, GetFile(-1));
-            data.location = dynamic_cast<BGSLocation*>(TESForm::GetFormByNumericID(formID));
+            TESForm::AddCompileIndex(uitempint, GetFile(-1));
+            data.location = dynamic_cast<BGSLocation*>(TESForm::GetFormByNumericID(uitempint));
         }
         if (data.location)
             data.location->zone = this;
@@ -398,9 +398,9 @@ public:
     void SetDetachTime(unsigned int auiArg1);
 };
 
-void BGSEncounterZone::SetDetachTime(unsigned int auiArg1)
+void BGSEncounterZone::SetDetachTime(unsigned int aiVal)
 {
-	GameData_iDetachTime = (unsigned int)auiArg1;
+	GameData_iDetachTime = (unsigned int)aiVal;
 	AddChange(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetDetachTime
@@ -489,13 +489,13 @@ struct BGSEncounterZone
 
 bool TESObjectCELL_CheckShouldReset(uint32_t requested, uint32_t previous, uint32_t mode);
 
-void BGSEncounterZone::SetAttachTime(uint32_t value)
+void BGSEncounterZone::SetAttachTime(uint32_t aiVal)
 {
     BGSLocation* source = Data_pLocation;
-    GameData_iAttachTime = value;
-    if (TESObjectCELL_CheckShouldReset(value, GameData_iDetachTime, source ? source->bCleared : 0))
+    GameData_iAttachTime = aiVal;
+    if (TESObjectCELL_CheckShouldReset(aiVal, GameData_iDetachTime, source ? source->bCleared : 0))
     {
-        GameData_iResetTime = value;
+        GameData_iResetTime = aiVal;
     }
     return vtable->refresh(this, 0x80000000u);
 }
@@ -543,9 +543,9 @@ public:
     void SetZoneLevel(unsigned short auiArg1);
 };
 
-void BGSEncounterZone::SetZoneLevel(unsigned short auiArg1)
+void BGSEncounterZone::SetZoneLevel(unsigned short aiVal)
 {
-	GameData_sZoneLevel = (unsigned short)auiArg1;
+	GameData_sZoneLevel = (unsigned short)aiVal;
 	AddChange(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetZoneLevel
@@ -868,10 +868,10 @@ public:
     ENCOUNTER_ZONE_GAME_DATA gameData;
 };
 
-void BGSEncounterZone::Revert(BGSLoadFormBuffer* buffer)
+void BGSEncounterZone::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESForm::Revert(buffer);
-    if (buffer->revertedChangeFlags & kEncounterZoneGameData)
+    TESForm::Revert(apLoadGameBuffer);
+    if (apLoadGameBuffer->revertedChangeFlags & kEncounterZoneGameData)
         memset(&gameData, 0, sizeof(gameData));
 }
 }   // namespace ns_BGSEncounterZone_Revert
@@ -883,10 +883,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSEncounterZone_lambda_3daa95ec_operator_call(const uint32_t& key, void* const& item)
+bool BGSEncounterZone_lambda_3daa95ec_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -899,10 +899,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSEncounterZone_lambda_7a72c3aa_operator_call(const uint32_t& key, void* const& item)
+bool BGSEncounterZone_lambda_7a72c3aa_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -913,9 +913,9 @@ namespace ns_BGSEncounterZone_lambda_1ba51813_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSEncounterZone_lambda_1ba51813_operator_call(void*, void* entry)
+bool BGSEncounterZone_lambda_1ba51813_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSEncounterZone_lambda_1ba51813_operator_call
@@ -926,9 +926,9 @@ namespace ns_BGSEncounterZone_lambda_1ba51813_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSEncounterZone_lambda_1ba51813_helper_func_cdecl(void** handle)
+bool BGSEncounterZone_lambda_1ba51813_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSEncounterZone_lambda_1ba51813_helper_func_cdecl
@@ -949,8 +949,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSEncounterZone_lambda_a3d59ce8_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSEncounterZone_lambda_a3d59ce8_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1001,15 +1001,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation(FormReference<BGSLocation>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation(FormReference<BGSLocation>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSLocation*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSLocation*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1049,9 +1049,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSLocation.
-BGSLocation* TESForm_DefaultFormIDResolver_BGSLocation_operator_call(Context* context, const uint32_t* formID)
+BGSLocation* TESForm_DefaultFormIDResolver_BGSLocation_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSLocation*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSLocation*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSLocation_operator_call
 
@@ -1441,8 +1441,8 @@ struct BGSLocation {
     void SetEncounterZone(BGSEncounterZone* value);
 };
 
-void BGSLocation::SetEncounterZone(BGSEncounterZone* value) {
-    pZone = value;
+void BGSLocation::SetEncounterZone(BGSEncounterZone* apZone) {
+    pZone = apZone;
 }
 }   // namespace ns_BGSLocation_SetEncounterZone
 

@@ -14,7 +14,7 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void BSPlatform_BSAsyncRequest_operator_assign();
 void std_unique_ptr_operator_assign_uchar(uint64_t, uint64_t);
 
-int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t argument2)
+int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t rhs)
 
 {
 
@@ -26,11 +26,11 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t arg
 
   uint64_t *value4;
 
-  if (argument1 != argument2) {
+  if (argument1 != rhs) {
 
     BSPlatform_BSAsyncRequest_operator_assign();
 
-    destination1 = (int64_t *)(argument2 + 0x60);
+    destination1 = (int64_t *)(rhs + 0x60);
 
     destination2 = (int64_t *)(argument1 + 0x60);
 
@@ -56,27 +56,27 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t arg
 
     }
 
-    *(uint64_t *)(argument1 + 0x68) = *(uint64_t *)(argument2 + 0x68);
+    *(uint64_t *)(argument1 + 0x68) = *(uint64_t *)(rhs + 0x68);
 
-    *(uint64_t *)(argument2 + 0x68) = 0;
+    *(uint64_t *)(rhs + 0x68) = 0;
 
-    std_unique_ptr_operator_assign_uchar((uint64_t)(argument1 + 0x70),(uint64_t)(argument2 + 0x70));
+    std_unique_ptr_operator_assign_uchar((uint64_t)(argument1 + 0x70),(uint64_t)(rhs + 0x70));
 
-    *(uint64_t *)(argument1 + 0x78) = *(uint64_t *)(argument2 + 0x78);
+    *(uint64_t *)(argument1 + 0x78) = *(uint64_t *)(rhs + 0x78);
 
-    *(uint64_t *)(argument2 + 0x78) = 0;
+    *(uint64_t *)(rhs + 0x78) = 0;
 
-    *(uint64_t *)(argument1 + 0x80) = *(uint64_t *)(argument2 + 0x80);
+    *(uint64_t *)(argument1 + 0x80) = *(uint64_t *)(rhs + 0x80);
 
-    *(uint64_t *)(argument2 + 0x80) = 0;
+    *(uint64_t *)(rhs + 0x80) = 0;
 
-    *(uint64_t *)(argument1 + 0x88) = *(uint64_t *)(argument2 + 0x88);
+    *(uint64_t *)(argument1 + 0x88) = *(uint64_t *)(rhs + 0x88);
 
-    *(uint64_t *)(argument2 + 0x88) = 0;
+    *(uint64_t *)(rhs + 0x88) = 0;
 
-    *(uint64_t *)(argument1 + 0x90) = *(uint64_t *)(argument2 + 0x90);
+    *(uint64_t *)(argument1 + 0x90) = *(uint64_t *)(rhs + 0x90);
 
-    *(uint64_t *)(argument2 + 0x90) = 0;
+    *(uint64_t *)(rhs + 0x90) = 0;
 
   }
 
@@ -369,24 +369,24 @@ public:
     uint16_t flags2;
 };
 
-SwapTarget* SwapTarget::relocate(SwapTarget* other) {
-    if (this != other) {
-        BSPlatform_BSAsyncRequest_operator_assign_char(this, other);
-        std_unique_ptr_operator_assign_uchar(&this->lock, &other->lock);
+SwapTarget* SwapTarget::relocate(SwapTarget* rhs) {
+    if (this != rhs) {
+        BSPlatform_BSAsyncRequest_operator_assign_char(this, rhs);
+        std_unique_ptr_operator_assign_uchar(&this->lock, &rhs->lock);
 
-        this->first = other->first;
-        other->first = nullptr;
-        this->second = other->second;
-        other->second = nullptr;
+        this->first = rhs->first;
+        rhs->first = nullptr;
+        this->second = rhs->second;
+        rhs->second = nullptr;
 
-        this->counted.takeFrom(other->counted);
+        this->counted.takeFrom(rhs->counted);
 
-        void* savedLink = other->link;
-        other->link = this->link;
+        void* savedLink = rhs->link;
+        rhs->link = this->link;
         this->link = savedLink;
 
-        exchangeFlags(this->flags, other->flags);
-        exchangeFlags(this->flags2, other->flags2);
+        exchangeFlags(this->flags, rhs->flags);
+        exchangeFlags(this->flags2, rhs->flags2);
     }
     return this;
 }
@@ -503,9 +503,9 @@ protected:
     BSFixedString name;
     int state;
 };
-BSAsyncRequestBase::BSAsyncRequestBase(BSAsyncRequestBase&& other)
-    : operation(LocalMove(other.operation)), startTime(other.startTime), name(LocalMove(other.name)),
-      state(other.state)
+BSAsyncRequestBase::BSAsyncRequestBase(BSAsyncRequestBase&& rhs)
+    : operation(LocalMove(rhs.operation)), startTime(rhs.startTime), name(LocalMove(rhs.name)),
+      state(rhs.state)
 {
 }
 }
@@ -605,15 +605,15 @@ void BSFixedString_operator_assign_2(void*, void*);
 void std_Func_class_Resetm_BSPlatform_BNetResult(Object3*, void*);
 void bnet_AsyncOperationProxy_operator_assign(void*, void*);
 
-Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* apArg2)
+Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* rhs)
 {
-    if (apArg1 != (void*)apArg2)
+    if (apArg1 != (void*)rhs)
     {
-        bnet_AsyncOperationProxy_operator_assign(&apArg1->m8, &apArg2->m8);
-        apArg1->m28 = apArg2->m28;
-        BSFixedString_operator_assign_2(&apArg1->m30, &apArg2->m30);
-        apArg1->m38 = apArg2->m38;
-        Object3* rhsCallback = (Object3*)&apArg2->m40;
+        bnet_AsyncOperationProxy_operator_assign(&apArg1->m8, &rhs->m8);
+        apArg1->m28 = rhs->m28;
+        BSFixedString_operator_assign_2(&apArg1->m30, &rhs->m30);
+        apArg1->m38 = rhs->m38;
+        Object3* rhsCallback = (Object3*)&rhs->m40;
         Object3* lhsCallback = (Object3*)&apArg1->m40;
         if (lhsCallback != rhsCallback)
         {
@@ -661,14 +661,14 @@ struct Object
     Object* BSPlatform_BSAsyncRequest_operator_assign_char(const Object& other);
 };
 
-Object* Object::BSPlatform_BSAsyncRequest_operator_assign_char(const Object& other)
+Object* Object::BSPlatform_BSAsyncRequest_operator_assign_char(const Object& rhs)
 {
-    if (this != &other) {
-        bnet_AsyncOperationProxy_operator_assign(first, other.first);
-        field28 = other.field28;
-        BSFixedString_operator_assign_2(name, other.name);
-        field38 = other.field38;
-        const Function* src = &other.callable;
+    if (this != &rhs) {
+        bnet_AsyncOperationProxy_operator_assign(first, rhs.first);
+        field28 = rhs.field28;
+        BSFixedString_operator_assign_2(name, rhs.name);
+        field38 = rhs.field38;
+        const Function* src = &rhs.callable;
         Function* dst = &callable;
         if (dst != src) {
             if (dst->impl) {
@@ -691,9 +691,9 @@ struct Cls {
     void* ptr18;
 };
 
-extern "C" Cls* std_function_operator_assign_BSPlatform_BNetResult(Cls* self, Cls* other)
+extern "C" Cls* std_function_operator_assign_BSPlatform_BNetResult(Cls* self, Cls* _Right)
 {
-    if (self != other) {
+    if (self != _Right) {
         void* p = self->ptr18;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p);
@@ -701,7 +701,7 @@ extern "C" Cls* std_function_operator_assign_BSPlatform_BNetResult(Cls* self, Cl
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
             self->ptr18 = nullptr;
         }
-        std_Func_class_Resetm_BSPlatform_BNetResult(self, other);
+        std_Func_class_Resetm_BSPlatform_BNetResult(self, _Right);
     }
     return self;
 }
@@ -716,9 +716,9 @@ struct Cls {
     void* ptr18;
 };
 
-extern "C" Cls* std_function_operator_assign_char(Cls* self, Cls* other)
+extern "C" Cls* std_function_operator_assign_char(Cls* self, Cls* _Right)
 {
-    if (self != other) {
+    if (self != _Right) {
         void* p = self->ptr18;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p);
@@ -726,7 +726,7 @@ extern "C" Cls* std_function_operator_assign_char(Cls* self, Cls* other)
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
             self->ptr18 = nullptr;
         }
-        std_Func_class_Resetm_BSPlatform_char(self, other);
+        std_Func_class_Resetm_BSPlatform_char(self, _Right);
     }
     return self;
 }
@@ -744,13 +744,13 @@ struct Cls {
     uint32_t f38;
 };
 
-extern "C" Cls* BSPlatform_BSAsyncRequestBase_operator_assign(Cls* self, Cls* other)
+extern "C" Cls* BSPlatform_BSAsyncRequestBase_operator_assign(Cls* self, Cls* rhs)
 {
-    if (self != other) {
-        bnet_AsyncOperationProxy_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(other) + 8);
-        self->f28 = other->f28;
-        BSFixedString_operator_assign_2(&self->unk30, &other->unk30);
-        self->f38 = other->f38;
+    if (self != rhs) {
+        bnet_AsyncOperationProxy_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(rhs) + 8);
+        self->f28 = rhs->f28;
+        BSFixedString_operator_assign_2(&self->unk30, &rhs->unk30);
+        self->f38 = rhs->f38;
     }
     return self;
 }

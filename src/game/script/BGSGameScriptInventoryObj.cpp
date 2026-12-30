@@ -120,12 +120,12 @@ extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 void GameScript_HandlePolicy_GetInventoryObjFromHandle(HandlePolicy* policy, uint64_t handle, TESObjectREFR** owner, uint16_t* uniqueId, TESObjectREFR** refr);
 
 // Resolves a script object handle into the reference it stands for (all empty when it resolves to nothing).  src: modding community (F4SE 0.6.23)
-VMRefHandle* GetRefFromHandle(VMRefHandle* ref, uint64_t handle)
+VMRefHandle* GetRefFromHandle(VMRefHandle* ref, uint64_t ahObj)
 {
     ref->refr = 0;
     ref->owner = 0;
     ref->uniqueId = 0;
-    GameScript_HandlePolicy_GetInventoryObjFromHandle(&BSTSingletonSDMBase_pinstanceS_GameVM->handlePolicy, handle, &ref->owner, &ref->uniqueId, &ref->refr);
+    GameScript_HandlePolicy_GetInventoryObjFromHandle(&BSTSingletonSDMBase_pinstanceS_GameVM->handlePolicy, ahObj, &ref->owner, &ref->uniqueId, &ref->refr);
     return ref;
 }
 }   // namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64
@@ -199,15 +199,15 @@ public:
 	virtual unsigned __int64 V51();
 };
 
-unsigned char GameScript_IsInContainer_FormOrInventoryObj(FormOrInventoryObj* apThis)
+unsigned char GameScript_IsInContainer_FormOrInventoryObj(FormOrInventoryObj* aValue)
 {
-	if (apThis->usUniqueID)
+	if (aValue->usUniqueID)
 	{
-	unsigned __int64 r0 = apThis->pFormOrContainer->V51();
+	unsigned __int64 r0 = aValue->pFormOrContainer->V51();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
-	if (apThis->usUniqueID)
+	if (aValue->usUniqueID)
 	{
 	return 1;
 	}
@@ -258,10 +258,10 @@ extern ItemRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* item, uint32_t key);
 
 // Visitor: registers a present item under its key; always returns false.
-bool BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call(const uint32_t* key, void* const* item)
+bool BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call(const uint32_t* key, void* const* aHandle)
 {
-    if (*item)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *item, *key);
+    if (*aHandle)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *aHandle, *key);
     return false;
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call
@@ -271,10 +271,10 @@ namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call
@@ -343,7 +343,7 @@ struct IVirtualMachine : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owner, void* key, IObjectHandlePolicy* container, IVirtualMachine* registry)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
@@ -351,10 +351,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owne
         object = owner->data->pType;
         _InterlockedIncrement(&object->refCount);
     }
-    if (registry->Lookup(&object->name, &index)) {
-        void* item = container->Find(0, key);
-        if (container->IsValidIndex(index, item) || item == container->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(registry->GetManager(), owner, item);
+    if (arVM->Lookup(&object->name, &index)) {
+        void* item = akHandlePolicy->Find(0, akCObj);
+        if (akHandlePolicy->IsValidIndex(index, item) || item == akHandlePolicy->GetEnd()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetManager(), owner, item);
         }
     }
     if (object) {
@@ -460,7 +460,7 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
@@ -468,10 +468,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapp
         shared = wrapper->node->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (arVM->slot_60(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->slot_38(0x40, akCObj);
+        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
     if (shared) {
@@ -495,10 +495,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call(void* context, Entry** item)
+bool BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -516,10 +516,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -535,9 +535,9 @@ namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call(void*, void** handle)
+bool BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call
@@ -547,9 +547,9 @@ namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* apArg)
+bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl
@@ -646,11 +646,11 @@ public:
 };
 
 // Builds the type information for the source's complex type, or the plain object type when it has none.
-TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirtualMachine* source)
+TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirtualMachine* arVM)
 {
-    ComplexTypePointer type = {0};
-    TypeInfo result = source->GetComplexType(0, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);
-    IComplexType* object = type.object;
+    ComplexTypePointer pobjType = {0};
+    TypeInfo result = arVM->GetComplexType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
+    IComplexType* object = pobjType.object;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
     return result;

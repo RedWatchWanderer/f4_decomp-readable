@@ -151,18 +151,18 @@ public:
     void setCurrentState(hkUint32 stateIndex);
 };
 
-void hclClothInstance::setCurrentState(hkUint32 stateIndex) {
-    if (stateIndex != m_currentState) {
+void hclClothInstance::setCurrentState(hkUint32 state) {
+    if (state != m_currentState) {
         {
-            hkArray<hkUint32> oldIndices;
-            getActiveSimClothIndices(m_currentState, oldIndices);
-            hkArray<hkUint32> newIndices;
-            getActiveSimClothIndices(stateIndex, newIndices);
+            hkArray<hkUint32> previousStateSimCloths;
+            getActiveSimClothIndices(m_currentState, previousStateSimCloths);
+            hkArray<hkUint32> newStateSimCloths;
+            getActiveSimClothIndices(state, newStateSimCloths);
 
-            for (int i = 0; i < newIndices.getSize(); ++i) {
+            for (int i = 0; i < newStateSimCloths.getSize(); ++i) {
                 bool found = false;
-                for (int j = 0; j < oldIndices.getSize(); ++j) {
-                    if (newIndices[i] == oldIndices[j]) {
+                for (int j = 0; j < previousStateSimCloths.getSize(); ++j) {
+                    if (newStateSimCloths[i] == previousStateSimCloths[j]) {
                         found = true;
                         break;
                     }
@@ -174,7 +174,7 @@ void hclClothInstance::setCurrentState(hkUint32 stateIndex) {
                 }
             }
         }
-        m_currentState = stateIndex;
+        m_currentState = state;
     }
 }
 }   // namespace ns_hclClothInstance_setCurrentState
@@ -209,34 +209,34 @@ public:
     hkBool getAabb(hkAabb& outAabb, int mode) const;
 };
 
-hkBool hclClothInstance::getAabb(hkAabb& outAabb, int mode) const {
-    outAabb.setEmpty();
-    hkArray<hkUint32> activeIndices;
-    getActiveSimClothIndices(m_currentState, activeIndices);
-    if (activeIndices.getSize() == 0) {
+hkBool hclClothInstance::getAabb(hkAabb& aabbOut, int type) const {
+    aabbOut.setEmpty();
+    hkArray<hkUint32> activeSimCloths;
+    getActiveSimClothIndices(m_currentState, activeSimCloths);
+    if (activeSimCloths.getSize() == 0) {
         return false;
     }
-    for (int i = 0; i < activeIndices.getSize(); ++i) {
-        hclSimClothInstance* sci = m_simClothInstances[activeIndices[i]];
-        switch (mode) {
+    for (int i = 0; i < activeSimCloths.getSize(); ++i) {
+        hclSimClothInstance* sci = m_simClothInstances[activeSimCloths[i]];
+        switch (type) {
         case 0:
             if (!sci->m_particlesAabb.isValid()) {
                 sci->updateParticlesAabb();
             }
-            outAabb.includeAabb(sci->m_particlesAabb);
+            aabbOut.includeAabb(sci->m_particlesAabb);
             break;
         case 1:
             if (!sci->m_aabb1.isValid()) {
                 sci->updateAabbs();
             }
-            outAabb.includeAabb(sci->m_aabb1);
+            aabbOut.includeAabb(sci->m_aabb1);
             break;
         case 2:
             if (sci->m_data->m_numCollidables > 0) {
                 if (!sci->m_aabb2.isValid()) {
                     sci->updateAabbs();
                 }
-                outAabb.includeAabb(sci->m_aabb2);
+                aabbOut.includeAabb(sci->m_aabb2);
             }
             break;
         }

@@ -122,7 +122,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x2d and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -132,7 +132,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x2d, &tp.ptr)) {
+            if (arVM->ResolveType(0x2d, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -143,11 +143,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x2d, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x2d, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -261,7 +261,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0xe and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -271,7 +271,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0xe, &tp.ptr)) {
+            if (arVM->ResolveType(0xe, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -282,11 +282,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0xe, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0xe, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -687,14 +687,14 @@ struct ScriptNativeFunction1_1413f91a0 : ScriptNativeFunctionBase_1413f91a0
 	ScriptNativeFunction1_1413f91a0* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413f91a0** a_vm);
 };
 
-ScriptNativeFunction1_1413f91a0* ScriptNativeFunction1_1413f91a0::BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413f91a0** a_vm)
+ScriptNativeFunction1_1413f91a0* ScriptNativeFunction1_1413f91a0::BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_1413f91a0** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_vftable;
 	ScriptStateScope_1413f91a0 stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x2d);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x2d);
 	stateScope.Restore();
 	return this;
 }

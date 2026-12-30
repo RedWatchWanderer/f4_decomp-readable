@@ -237,12 +237,12 @@ struct LocalObject {
 void hclCharacterUtils_calculateWorldDelta(void* first, void* second, float value, float factor, LocalObject* out);
 void hclCharacterUtils_transferMotion_hclSimClothInstance(ElementPair*, void*);
 
-void hclCharacterUtils_transferMotion_hclClothInstance(hclClothInstance* holder, void* first, void* second, float value, float factor)
+void hclCharacterUtils_transferMotion_hclClothInstance(hclClothInstance* clothInstance, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation)
 {
-    LocalObject local;
-    hclCharacterUtils_calculateWorldDelta(first, second, value, factor, &local);
-    for (int i = 0; i < holder->m_simClothInstances_m_size; ++i) {
-        hclCharacterUtils_transferMotion_hclSimClothInstance(reinterpret_cast<ElementPair*>(holder->m_simClothInstances_m_data[i]), &local);
+    LocalObject worldDelta;
+    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, &worldDelta);
+    for (int i = 0; i < clothInstance->m_simClothInstances_m_size; ++i) {
+        hclCharacterUtils_transferMotion_hclSimClothInstance(reinterpret_cast<ElementPair*>(clothInstance->m_simClothInstances_m_data[i]), &worldDelta);
     }
 }
 }   // namespace ns_hclCharacterUtils_transferMotion_hclClothInstance
@@ -291,14 +291,14 @@ void hclCharacterUtils_calculateWorldDelta(void* a, void* b, float c, float d, T
 void hkVector4f_setTransformedPos_hkQsTransformf(hkVector4f* out, const Transform* transform, const hkVector4f* in);
 
 // hclCharacterUtils_transferMotionPrevBufferOnly: builds a transform once, then applies it to every element.
-void hclCharacterUtils_transferMotionPrevBufferOnly(hclSimClothInstance* context, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation) {
-    __declspec(align(16)) Transform local;
-    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, &local);
+void hclCharacterUtils_transferMotionPrevBufferOnly(hclSimClothInstance* simClothInstance, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation) {
+    __declspec(align(16)) Transform worldDelta;
+    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, &worldDelta);
 
-    uint32_t count = context->counts->m_particleDatas_m_size;
+    uint32_t count = simClothInstance->counts->m_particleDatas_m_size;
     for (int i = 0; (uint32_t)i < count; ++i) {
-        hkVector4f* element = &context->elements[i];
-        hkVector4f_setTransformedPos_hkQsTransformf(element, &local, element);
+        hkVector4f* element = &simClothInstance->elements[i];
+        hkVector4f_setTransformedPos_hkQsTransformf(element, &worldDelta, element);
     }
 }
 }   // namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly
@@ -338,18 +338,18 @@ void hkOstream_operator_shl_char_2(ErrorContext* context, const char* text);
 void hkError_messageWarning(uint32_t id, char* message, const char* file, uint32_t line);
 void hkErrStream_dtor(ErrorContext* context);
 
-void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(hclSimClothInstance* target, const hkTransformf* data)
+void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(hclSimClothInstance* simClothInstance, const hkTransformf* previousTransform)
 {
-    if (hclSimClothInstance_getSimulationInfo(target)->allowed) {
-        target->data = *data;
+    if (hclSimClothInstance_getSimulationInfo(simClothInstance)->allowed) {
+        simClothInstance->data = *previousTransform;
         return;
     }
 
-    ErrorContext context;
-    hkErrStream_ctor(&context, context.message, 0x200);
-    hkOstream_operator_shl_char_2(&context, str_Did_not_set_the_previous_transfer_motion);
-    hkError_messageWarning(0x763ab3b, context.message, "Utilities\\Character\\hclCharacterUtils.cpp", 0x122);
-    hkErrStream_dtor(&context);
+    ErrorContext ostr;
+    hkErrStream_ctor(&ostr, ostr.message, 0x200);
+    hkOstream_operator_shl_char_2(&ostr, str_Did_not_set_the_previous_transfer_motion);
+    hkError_messageWarning(0x763ab3b, ostr.message, "Utilities\\Character\\hclCharacterUtils.cpp", 0x122);
+    hkErrStream_dtor(&ostr);
 }
 }   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf
 
@@ -405,21 +405,21 @@ struct hclClothInstance
     void hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(hclSimClothInstance* input);
 };
 
-void hclClothInstance::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(hclSimClothInstance* input)
+void hclClothInstance::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(hclSimClothInstance* simClothInstance)
 {
-    if (hclSimClothInstance_getSimulationInfo(input)->flag)
+    if (hclSimClothInstance_getSimulationInfo(simClothInstance)->flag)
     {
-        hclSimClothData* node = input->node;
-        hkTransformf_set4x4ColumnMajor(input->target, m_transformSets_m_data[node->index]->items + (int64_t)node->subIndex * 64);
+        hclSimClothData* node = simClothInstance->node;
+        hkTransformf_set4x4ColumnMajor(simClothInstance->target, m_transformSets_m_data[node->index]->items + (int64_t)node->subIndex * 64);
     }
     else
     {
-        char buffer[0x200];
-        hkOstream stream;
-        hkErrStream_ctor(&stream, buffer, 0x200);
-        hkOstream_operator_shl_char_2(&stream, str_Did_not_set_the_previous_transfer_motion);
-        hkError_messageWarning(0x763ab3b, buffer, "Utilities\\Character\\hclCharacterUtils.cpp", 0x134);
-        hkErrStream_dtor(&stream);
+        char assertBuf[0x200];
+        hkOstream ostr;
+        hkErrStream_ctor(&ostr, assertBuf, 0x200);
+        hkOstream_operator_shl_char_2(&ostr, str_Did_not_set_the_previous_transfer_motion);
+        hkError_messageWarning(0x763ab3b, assertBuf, "Utilities\\Character\\hclCharacterUtils.cpp", 0x134);
+        hkErrStream_dtor(&ostr);
     }
 }
 }   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance
@@ -596,16 +596,16 @@ struct hclSimClothInstance {
 
 void hkVector4f_setTransformedPos_hkQsTransformf(void* entry, void* context, void* entryAgain);
 
-void hclCharacterUtils_transferMotion_hclSimClothInstance(hclSimClothInstance* self, void* context)
+void hclCharacterUtils_transferMotion_hclSimClothInstance(hclSimClothInstance* simClothInstance, void* worldDelta)
 {
-    uint32_t count = self->m_simClothData->m_particleDatas_m_size;
+    uint32_t count = simClothInstance->m_simClothData->m_particleDatas_m_size;
     for (uint32_t i = 0; i < count; i++)
     {
         int index = (int)i;
-        hkVector4f* first = &self->m_particlePositions_m_data[index];
-        hkVector4f_setTransformedPos_hkQsTransformf(first, context, first);
-        hkVector4f* second = &self->m_particlePositionsPrevious_m_data[index];
-        hkVector4f_setTransformedPos_hkQsTransformf(second, context, second);
+        hkVector4f* first = &simClothInstance->m_particlePositions_m_data[index];
+        hkVector4f_setTransformedPos_hkQsTransformf(first, worldDelta, first);
+        hkVector4f* second = &simClothInstance->m_particlePositionsPrevious_m_data[index];
+        hkVector4f_setTransformedPos_hkQsTransformf(second, worldDelta, second);
     }
 }
 }   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance
@@ -688,40 +688,40 @@ public:
     void hclCharacterUtils_teleport_hclSimClothInstance(const hkQsTransformf& xform, hkBool transformCollidables);
 };
 
-void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance(const hkQsTransformf& xform, hkBool transformCollidables) {
+void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance(const hkQsTransformf& worldDelta, hkBool repositionCollidables) {
     hkUint32 numParticles = m_data->m_numParticles;
     for (hkUint32 i = 0; i < numParticles; ++i) {
-        m_positions[i].setTransformedPos(xform, m_positions[i]);
-        m_prevPositions[i].setTransformedPos(xform, m_prevPositions[i]);
+        m_positions[i].setTransformedPos(worldDelta, m_positions[i]);
+        m_prevPositions[i].setTransformedPos(worldDelta, m_prevPositions[i]);
     }
-    m_worldFromSimCloth.setMul(xform, m_worldFromSimCloth);
+    m_worldFromSimCloth.setMul(worldDelta, m_worldFromSimCloth);
 
     for (int i = 0; i < m_data->m_constraintSets.getSize(); ++i) {
         const ConstraintSet* cs = m_data->m_constraintSets[i];
         if (cs->m_type == 6) {
             ConstraintEntry::State* st = findState(i);
-            st->m_transform.setMul(xform, st->m_transform);
+            st->m_transform.setMul(worldDelta, st->m_transform);
         } else if (cs->m_type == 0x11) {
             ConstraintEntry::State* st = findState(i);
-            st->m_transform.setMul(xform, st->m_transform);
+            st->m_transform.setMul(worldDelta, st->m_transform);
         }
     }
 
-    if (transformCollidables) {
-        hkTransformf xformT;
+    if (repositionCollidables) {
+        hkTransformf worldDeltaTransform;
         {
             hkFloat32 mat[16];
-            xform.get4x4ColumnMajor(mat);
-            xformT.set4x4ColumnMajor(mat);
+            worldDelta.get4x4ColumnMajor(mat);
+            worldDeltaTransform.set4x4ColumnMajor(mat);
         }
 
         for (int i = 0; i < m_collidables.getSize(); ++i) {
             Collidable* c = m_collidables[i];
             hkTransformf oldT;
             oldT = c->m_transform;
-            c->m_transform.setMul(xformT, oldT);
-            c->m_linearVel.setRotatedDir(xform.m_rotation, c->m_linearVel);
-            c->m_angularVel.setRotatedDir(xform.m_rotation, c->m_angularVel);
+            c->m_transform.setMul(worldDeltaTransform, oldT);
+            c->m_linearVel.setRotatedDir(worldDelta.m_rotation, c->m_linearVel);
+            c->m_angularVel.setRotatedDir(worldDelta.m_rotation, c->m_angularVel);
         }
     }
 }
@@ -741,11 +741,11 @@ struct IntArray
 
 typedef int (*IntBinaryOp)(int lhs, int rhs);
 
-void CombineIntArrays(IntArray& a, const IntArray& b, IntBinaryOp op)
+void CombineIntArrays(IntArray& ret, const IntArray& a, IntBinaryOp op)
 {
-    int* dst = a.m_data;
-    const int* src = b.m_data;
-    int i = b.m_size;
+    int* dst = ret.m_data;
+    const int* src = a.m_data;
+    int i = a.m_size;
     while (i != 0) {
         i--;
         dst[i] = op(dst[i], src[i]);

@@ -22,10 +22,10 @@ namespace ns_ActorPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ActorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorPackage_lambda_3917b636_operator_call
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ActorPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -126,14 +126,14 @@ static void Unlock(BSSpinLock* lock)
     lock->Unlock();
 }
 
-void ActorPackage::ActorPackage_Clear(void* arg)
+void ActorPackage::ActorPackage_Clear(void* arActor)
 {
     BSSpinLock_Lock(&lock, 0);
-    Context ctx;
-    ctx.arg = arg;
-    ctx.holder = this;
+    Context cleanUpContext;
+    cleanUpContext.arg = arActor;
+    cleanUpContext.holder = this;
     void* item = worker ? worker->Acquire() : 0;
-    ActorPackage_ClearPackage(this, item, &ctx);
+    ActorPackage_ClearPackage(this, item, &cleanUpContext);
     if (worker)
         worker->Finish();
     BSSpinLock_Lock(&lock, 0);
@@ -301,10 +301,10 @@ struct ActorPackage {
 };
 
 // Forwards the argument to the part, if there is one.
-void ActorPackage::ActorPackage_SetProcedureExecState(Arg* arg)
+void ActorPackage::ActorPackage_SetProcedureExecState(Arg* apProcedureExecState)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(apProcedureExecState);
 }
 }   // namespace ns_ActorPackage_SetProcedureExecState
 
@@ -352,19 +352,19 @@ void ActorPackage_NullOut();void ActorPackage_SetPackageData(Payload*);void Acto
 void ClearPayload(){BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
 };
 inline bool HasId(unsigned id){return id!=0;}
-void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* buffer){
- ActorPackage_NullOut();unsigned id=0;bool error=buffer->BGSLoadGameBuffer_LoadFormID(&id);
- if(HasId(id)||error){bool unresolved=false;
- if(BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_IsFormIDCreated(id)){
- signed char kind=0;buffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
- if(kind!=-1){form=TESPackage_CreatePackage(kind);pSaveLoadGame->BGSSaveLoadGame_AddChangedFormID(id,form->id);form->Load(buffer);_InterlockedIncrement(&form->refs);}
- else{unresolved=true;form=(TESPackage*)(size_t)id;}
- }else{TESPackage* p=TESForm_GetFormByNumericID(id);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
- signed char kind=-1;buffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
- if(kind!=-1){{BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);Payload* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext context;ActorPackageLoadFormBuffer_ctor_TESPackage(&context,buffer,form);p->Load(&context);}}
- else{Payload* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext context;ActorPackageLoadFormBuffer_ctor_TESPackage(&context,buffer,form);p->Load(&context);}ActorPackage_SetPackageData(0);}}
+void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
+ ActorPackage_NullOut();unsigned ipackageID=0;bool error=apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&ipackageID);
+ if(HasId(ipackageID)||error){bool unresolved=false;
+ if(BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_IsFormIDCreated(ipackageID)){
+ signed char kind=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
+ if(kind!=-1){form=TESPackage_CreatePackage(kind);pSaveLoadGame->BGSSaveLoadGame_AddChangedFormID(ipackageID,form->id);form->Load(apLoadGameBuffer);_InterlockedIncrement(&form->refs);}
+ else{unresolved=true;form=(TESPackage*)(size_t)ipackageID;}
+ }else{TESPackage* p=TESForm_GetFormByNumericID(ipackageID);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
+ signed char kind=-1;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
+ if(kind!=-1){{BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);Payload* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}}
+ else{Payload* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}ActorPackage_SetPackageData(0);}}
  else {BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
- buffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&f28,2,2);buffer->BGSLoadGameBuffer_LoadDataEndian(&f2a,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&f2b,1,1);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
+ apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,2,2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2a,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2b,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
  if(unresolved)f2a|=1;if(error)ActorPackage_NullOut();
  }
 }
@@ -424,7 +424,7 @@ struct ActorPackage {
 };
 
 // ActorPackage::InitLoadGame  // src: PDB 1.10.155
-void ActorPackage::InitLoadGame(BGSLoadFormBuffer* loadBuffer)
+void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     PackageLock.Lock();
 
@@ -440,7 +440,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* loadBuffer)
     } else {
         TESPackage* package = pPackage;
         if (package != nullptr && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, package->iFormID)) {
-            ((void (**)(TESPackage*, BGSLoadFormBuffer*))pPackage->vtable)[0x13](pPackage, loadBuffer);
+            ((void (**)(TESPackage*, BGSLoadFormBuffer*))pPackage->vtable)[0x13](pPackage, apLoadGameBuffer);
         }
     }
 
@@ -455,7 +455,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* loadBuffer)
 
     if (pData != nullptr) {
         ActorPackageLoadFormBuffer loadGameBuffer;
-        ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, loadBuffer, pPackage);
+        ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, apLoadGameBuffer, pPackage);
         ((void (**)(ActorPackageData*, ActorPackageLoadFormBuffer*))pData->vtable)[7](pData, &loadGameBuffer);
     }
 
@@ -635,9 +635,9 @@ struct ActorPackage_SetPackage_Ref {
     volatile long refCount;
 };
 
-extern "C" void ActorPackage_SetPackage(ActorPackage* self, IProcedureTreeExecState* rdx, void* r8, void* r9)
+extern "C" void ActorPackage_SetPackage(ActorPackage* self, IProcedureTreeExecState* apOldExecState, void* arContext, void* arNewPackage)
 {
-    ActorPackage_SetPackage_Ref* obj = static_cast<ActorPackage_SetPackage_Ref*>(r9);
+    ActorPackage_SetPackage_Ref* obj = static_cast<ActorPackage_SetPackage_Ref*>(arNewPackage);
     if (obj != self->pPackage) {
         ActorPackage_ClearPackage(self);
         _InterlockedIncrement(&obj->refCount);
@@ -676,10 +676,10 @@ struct ActorPackage {
     void ActorPackage_ClearPackage(IProcedureTreeExecState* owner, void* arg);
 };
 
-void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* owner, void* arg)
+void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecState, void* arOldContext)
 {
-    if (owner)
-        owner->Notify(arg);
+    if (apOldExecState)
+        apOldExecState->Notify(arOldContext);
     lock.Lock();
     if (pPackage) {
         if (pPlayer_2 && pPackage == pPlayer_2->pCurrentPackage)
@@ -707,13 +707,13 @@ struct ActorPackage {
     void* pData;
 };
 
-extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData* ptr)
+extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData* apNewData)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(self);
     BSSpinLock_Lock(lock, 0);
     void* old = self->pData;
-    if (ptr != old) {
-        self->pData = ptr;
+    if (apNewData != old) {
+        self->pData = apNewData;
         if (old != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(old);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(old, 1);
@@ -736,10 +736,10 @@ namespace ns_ActorPackage_lambda_9bfaca6e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackage_lambda_9bfaca6e_operator_call(unsigned int* apValue, void** appObject)
+bool ActorPackage_lambda_9bfaca6e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorPackage_lambda_9bfaca6e_operator_call
@@ -749,10 +749,10 @@ namespace ns_ActorPackage_lambda_e07cc133_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackage_lambda_e07cc133_operator_call(unsigned int* apValue, void** appObject)
+bool ActorPackage_lambda_e07cc133_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorPackage_lambda_e07cc133_operator_call
@@ -763,9 +763,9 @@ namespace ns_ActorPackage_lambda_97dfe37c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorPackage_lambda_97dfe37c_operator_call(void*, void** handle)
+bool ActorPackage_lambda_97dfe37c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorPackage_lambda_97dfe37c_operator_call
@@ -775,9 +775,9 @@ namespace ns_ActorPackage_lambda_97dfe37c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActorPackage_lambda_97dfe37c_helper_func_cdecl(void* apArg)
+bool ActorPackage_lambda_97dfe37c_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActorPackage_lambda_97dfe37c_helper_func_cdecl
@@ -789,10 +789,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorPackage_lambda_78c3d3c0_operator_call(void* context, ManagedObject* const& object)
+bool ActorPackage_lambda_78c3d3c0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -809,10 +809,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorPackage_lambda_78c3d3c0_helper_func_cdecl(ManagedObject* const& object)
+bool ActorPackage_lambda_78c3d3c0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

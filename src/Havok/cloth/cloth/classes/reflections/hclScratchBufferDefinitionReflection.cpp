@@ -49,9 +49,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclScratchBufferDefinition(Object* apArg1)
+void cleanupLoadedObjecthclScratchBufferDefinition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclScratchBufferDefinition
 
@@ -74,9 +74,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclScratchBufferDefinition()
 {
-    ConstraintSet object;
-    object.vftable = hclBufferDefinition_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclBufferDefinition_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclScratchBufferDefinition_vftable;
 }
 }   // namespace ns_getVtablehclScratchBufferDefinition

@@ -39,15 +39,15 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplineColorInterpolator::CopyMembers(Arg1* apArg1)
+void NiBSplineColorInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = u30;
-	apArg1->u34 = u34;
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
+	pkDest->u30 = u30;
+	pkDest->u34 = u34;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
 	unsigned int u402 = m_kColorACPHandle;
-	apArg1->u40 = u402;
+	pkDest->u40 = u402;
 }
 }   // namespace ns_NiBSplineColorInterpolator_CopyMembers
 
@@ -113,11 +113,11 @@ public:
     uint32_t handle;
 };
 
-void NiBSplineColorInterpolator::NiBSplineColorInterpolator_LoadBinary(NiStream& stream)
+void NiBSplineColorInterpolator::NiBSplineColorInterpolator_LoadBinary(NiStream& kStream)
 {
-    NiBSplineInterpolator::LoadBinary(stream);
-    value.LoadBinary(stream);
-    stream.istr->Read(&handle, sizeof(handle));
+    NiBSplineInterpolator::LoadBinary(kStream);
+    value.LoadBinary(kStream);
+    kStream.istr->Read(&handle, sizeof(handle));
 }
 }   // namespace ns_NiBSplineColorInterpolator_LoadBinary
 
@@ -201,11 +201,11 @@ public:
     uint32_t handle;
 };
 
-void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream& stream)
+void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream& kStream)
 {
-    NiBSplineInterpolator::SaveBinary(stream);
-    value.SaveBinary(stream);
-    stream.ostr->Write(&handle, sizeof(handle));
+    NiBSplineInterpolator::SaveBinary(kStream);
+    value.SaveBinary(kStream);
+    kStream.ostr->Write(&handle, sizeof(handle));
 }
 }   // namespace ns_NiBSplineColorInterpolator_SaveBinary
 
@@ -259,9 +259,9 @@ public:
 	uint32_t colorCPHandle;    // 40
 };
 
-NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& a_defaultValue) :
+NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& kPoseValue) :
 	NiBSplineInterpolator(0, 0),
-	defaultValue(a_defaultValue),
+	defaultValue(kPoseValue),
 	colorCPHandle(0xFFFF)
 {
 }
@@ -308,12 +308,12 @@ struct NiBSplineColorInterpolator {
     void NiBSplineColorInterpolator_SetPoseValue(const NiColorA& value);
 };
 
-void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const NiColorA& value)
+void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const NiColorA& rkPoseValue)
 {
-    m_kColorAValue.left = value.left;
-    m_kColorAValue.right = value.right;
-    m_kColorAValue.top = value.top;
-    m_kColorAValue.bottom = value.bottom;
+    m_kColorAValue.left = rkPoseValue.left;
+    m_kColorAValue.right = rkPoseValue.right;
+    m_kColorAValue.top = rkPoseValue.top;
+    m_kColorAValue.bottom = rkPoseValue.bottom;
     NiRefObject* current = m_spData;
     if (current) {
         m_kColorACPHandle = 0xFFFF;
@@ -347,9 +347,9 @@ public:
     uint32_t GetDimension(uint16_t channel) const;
 };
 
-uint32_t NiBSplineColorInterpolator::GetDimension(uint16_t channel) const
+uint32_t NiBSplineColorInterpolator::GetDimension(uint16_t usChannel) const
 {
-    if (0 == channel)
+    if (0 == usChannel)
         return 4;
     return 0;
 }
@@ -370,9 +370,9 @@ public:
     uint32_t GetDegree(uint16_t channel) const;
 };
 
-uint32_t NiBSplineColorInterpolator::GetDegree(uint16_t channel) const
+uint32_t NiBSplineColorInterpolator::GetDegree(uint16_t usChannel) const
 {
-    if (0 == channel)
+    if (0 == usChannel)
         return 3;
     return 0;
 }
@@ -419,9 +419,9 @@ public:
     uint32_t handle;    // 040
 };
 
-uint32_t NiBSplineColorInterpolator::GetControlHandle(uint16_t channel) const
+uint32_t NiBSplineColorInterpolator::GetControlHandle(uint16_t usChannel) const
 {
-    if (channel != 0)
+    if (usChannel != 0)
         return 0xFFFF;
     return handle;
 }
@@ -446,10 +446,10 @@ public:
     uint32_t handle;    // 040
 };
 
-void NiBSplineColorInterpolator::SetControlHandle(uint32_t newHandle, uint16_t channel)
+void NiBSplineColorInterpolator::SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
-    if (channel == 0)
-        handle = newHandle;
+    if (usChannel == 0)
+        handle = kControlHandle;
 }
 }   // namespace ns_NiBSplineColorInterpolator_SetControlHandle
 

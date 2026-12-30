@@ -300,14 +300,14 @@ struct PtrArray {
     uint32_t sizeAndFlags;
 };
 
-void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, const uint64_t* value)
+void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, const uint64_t* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *e;
     ++array->size;
 }
 }   // namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack
@@ -409,9 +409,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417f3c80
-unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(hkDataObject_Handle key, int value, hkResult& result)
+unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(hkDataObject_Handle key, int val, hkResult& res)
 {
-    return hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
+    return hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, val, res);
 }
 }   // namespace ns_hkMap_tryInsert_int_HandleOps
 
@@ -438,22 +438,22 @@ struct GrowResult
 extern GrowResult* hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(Table* table, GrowContext* context, void* allocator, int32_t newCapacity);
 extern int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_insert(Table* table, void* allocator, hkDataObject_Handle key, int32_t arg);
 
-int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* allocator, const hkDataObject_Handle* key, int32_t arg, uint32_t* out)
+int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* alloc, const hkDataObject_Handle* key, int32_t val, uint32_t* res)
 {
     if ((table->count & 0x7fffffff) * 2 > table->capacity)
     {
         GrowContext context;
-        GrowResult* result = hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(table, &context, allocator, table->capacity * 2 + 2);
+        GrowResult* result = hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(table, &context, alloc, table->capacity * 2 + 2);
         uint32_t status = result->status;
-        *out = status;
+        *res = status;
         if (status != 0)
             return 0;
     }
     else
     {
-        *out = 0;
+        *res = 0;
     }
-    return hkMapBase_hkDataObject_Handle_int_HandleOps_insert(table, allocator, *key, arg);
+    return hkMapBase_hkDataObject_Handle_int_HandleOps_insert(table, alloc, *key, val);
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert
 

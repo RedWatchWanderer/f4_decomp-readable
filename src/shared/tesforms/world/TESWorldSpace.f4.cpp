@@ -607,7 +607,7 @@ struct File{void* field0;void* field8;void* field10;void* field18;void* field20;
 struct Grid{unsigned* offsets;void* field8;float minX,minY,maxX,maxY;unsigned base;};struct FileList{void* data;unsigned count;};
 inline int Coordinate(float value){float integer=(float)(int)value;if(!(value-integer>=0.f))integer-=1.f;return (int)integer>>12;}
 struct TESWorldSpace{void* field0;FileList* sources;File* TESForm_GetFile(unsigned);Grid* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
-bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* name,int* outX,int* outY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned offset=grid->offsets[(unsigned)index];if(!offset)continue;file->TESFile_SetOffset(offset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,name)!=0){Free(buffer);continue;}*outX=x;*outY=y;Free(buffer);return true;}}}return false;}
+bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned offset=grid->offsets[(unsigned)index];if(!offset)continue;file->TESFile_SetOffset(offset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
 }   // namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID
 
 // @f4 0x140493070
@@ -1574,13 +1574,13 @@ struct EntryAdvance
 void TESWorldSpace::AttachMultiBoundNodes()
 {
     if (spMultiboundNode && spPortalGraph) {
-        MultiboundMap::const_iterator kIter = pMultiboundMap->begin();
-        MultiboundMap::Entry* const pLimit = kIter.pLimit;
+        MultiboundMap::const_iterator iter = pMultiboundMap->begin();
+        MultiboundMap::Entry* const pLimit = iter.pLimit;
         const MultiboundMap::const_iterator kEnd = pMultiboundMap->end();
-        while (kIter != kEnd) {
+        while (iter != kEnd) {
             NiPointer<BSMultiBoundNode> spNode;
-            spNode = kIter.GetValue();
-            EntryAdvance(kIter.pCurrent, pLimit)();
+            spNode = iter.GetValue();
+            EntryAdvance(iter.pCurrent, pLimit)();
             if (spNode && !spNode->pParent)
                 spMultiboundNode->AttachChild(spNode, true);
         }
@@ -2865,8 +2865,8 @@ public:
     OffsetData* CreateOffsetData(TESFile* file);
 };
 
-OffsetData* TESWorldSpace::CreateOffsetData(TESFile* file) {
-    TESFile* root = file;
+OffsetData* TESWorldSpace::CreateOffsetData(TESFile* apFile) {
+    TESFile* root = apFile;
     MemoryContextScope scope(0x68);
     while (root && TESFile_GetThreadSafeParent(root))
         root = TESFile_GetThreadSafeParent(root);
@@ -2912,19 +2912,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x14049a2a0
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value, uint64_t* prevVal) {
+int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
     int result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = 1;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    *prevVal = cur->value;
+                if (cur->key == *aKey) {
+                    *arPreviousValueHandler = cur->value;
                     result = -1;
                     break;
                 }
@@ -2937,7 +2937,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2945,7 +2945,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = 1;
                 }

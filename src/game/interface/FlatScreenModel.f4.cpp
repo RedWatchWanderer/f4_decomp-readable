@@ -168,12 +168,12 @@ FlatScreenModel::FlatScreenModel() : CustomRendererName(InterfaceStrings::QFlatS
     Interface3D::Renderer* pRenderer = Interface3D::Renderer::Create(InterfaceStrings::QFlatScreenModel(), UI_DEPTH_PRIORITY(16),
         0.0f, true);
     pRenderer->bUseFullPremultAlpha = true;
-    BSModelDB::DBTraits::ArgsType kArgs;
+    BSModelDB::DBTraits::ArgsType argstype;
     NiTexture::SetAllowDegrade(false);
     if (!(Abs(1.6f - (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight) > 0.0001f))
-        BSModelDB::Demand(sFlatModelNif16x10_uValue_str, hModel, kArgs);
+        BSModelDB::Demand(sFlatModelNif16x10_uValue_str, hModel, argstype);
     else
-        BSModelDB::Demand(sFlatModelNif_uValue_str, hModel, kArgs);
+        BSModelDB::Demand(sFlatModelNif_uValue_str, hModel, argstype);
     InitModel();
     NiTexture::SetAllowDegrade(true);
     pRenderer->Enable(false);

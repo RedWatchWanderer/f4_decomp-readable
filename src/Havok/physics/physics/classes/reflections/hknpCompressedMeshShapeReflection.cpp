@@ -23,9 +23,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedMeshShape(Object* apArg1)
+void cleanupLoadedObjecthknpCompressedMeshShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShape
 
@@ -42,9 +42,9 @@ void hknpCompressedMeshShape_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehknpCompressedMeshShape()
 {
-    Result result;
-    hknpCompressedMeshShape_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hknpCompressedMeshShape_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpCompressedMeshShape
 

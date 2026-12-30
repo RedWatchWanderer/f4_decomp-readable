@@ -44,14 +44,14 @@ struct State
     uint32_t unk04;
 };
 
-uint32_t* hkSerializeDeprecated_saveXmlPackfile(void* unused1, uint32_t* result, void* unused3,
-                        void* unused4, void* unused5, void* unused6,
-                        void* unused7, State* state)
+uint32_t* hkSerializeDeprecated_saveXmlPackfile(void* unused1, uint32_t* result, void* object,
+                        void* klass, void* writer, void* options,
+                        void* userListener, State* errorOut)
 {
-    if (state != 0 && state->status == 0)
+    if (errorOut != 0 && errorOut->status == 0)
     {
-        state->status = 7;
-        hkStringPtr_operator_assign_char(state + 1, &str_XML_packfile_support_is_not_linked_Perha);
+        errorOut->status = 7;
+        hkStringPtr_operator_assign_char(errorOut + 1, &str_XML_packfile_support_is_not_linked_Perha);
         *result = 1;
         return result;
     }
@@ -97,14 +97,14 @@ struct ErrorDetails
 extern unsigned char missingFeatureError[];
 void hkStringPtr_operator_assign_char(void*, void*, void*, ErrorDetails*);
 
-int hkSerializeDeprecated_loadOldPackfile(hkSerializeDeprecated* apArg1, void* apArg2, void* apArg3, ErrorDetails* apArg4)
+int hkSerializeDeprecated_loadOldPackfile(hkSerializeDeprecated* apArg1, void* sr, void* details, ErrorDetails* errorOut)
 {
-    if (apArg4 != 0)
+    if (errorOut != 0)
     {
-        if (apArg4->id == 0)
+        if (errorOut->id == 0)
         {
-            apArg4->id = 7;
-            hkStringPtr_operator_assign_char(&apArg4->m8, missingFeatureError, apArg3, apArg4);
+            errorOut->id = 7;
+            hkStringPtr_operator_assign_char(&errorOut->m8, missingFeatureError, details, errorOut);
         }
     }
     return 0;
@@ -126,14 +126,14 @@ struct ErrorDetails
 extern unsigned char missingFeatureError[];
 void hkStringPtr_operator_assign_char(void*, void*, void*, ErrorDetails*);
 
-int hkSerializeDeprecated_loadOldPackfileOnHeap(hkSerializeDeprecated* apArg1, void* apArg2, void* apArg3, ErrorDetails* apArg4)
+int hkSerializeDeprecated_loadOldPackfileOnHeap(hkSerializeDeprecated* apArg1, void* sr, void* details, ErrorDetails* errorOut)
 {
-    if (apArg4 != 0)
+    if (errorOut != 0)
     {
-        if (apArg4->id == 0)
+        if (errorOut->id == 0)
         {
-            apArg4->id = 7;
-            hkStringPtr_operator_assign_char(&apArg4->m8, missingFeatureError, apArg3, apArg4);
+            errorOut->id = 7;
+            hkStringPtr_operator_assign_char(&errorOut->m8, missingFeatureError, details, errorOut);
         }
     }
     return 0;

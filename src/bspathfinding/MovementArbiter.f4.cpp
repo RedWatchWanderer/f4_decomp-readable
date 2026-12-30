@@ -22,7 +22,7 @@ struct NamedEntry {
 };
 
 // Constructs a named entry (kind, a copy of the name, value) in the storage it is given, unless the storage is null.
-void BSTScatterTableKernel_ConstructEntry_uchar_6(void* storage, void* value, const uint8_t* kind, const BSFixedString* name)
+void BSTScatterTableKernel_ConstructEntry_uchar_6(void* apEntry, void* apNext, const uint8_t* aKey, const BSFixedString* aValue)
 {
-    new (storage) NamedEntry(*kind, *name, value);
+    new (apEntry) NamedEntry(*aKey, *aValue, apNext);
 }

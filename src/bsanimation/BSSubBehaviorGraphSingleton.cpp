@@ -737,11 +737,11 @@ void QueuedSubBehaviorHandles::DoOnCollectionFinished() {
     AutoMemContext memCtx(0x73);
     NiPointer<BSSubBehaviorGraphSingletonData> localData(spData);
     if (localData) {
-        BSAutoQueuedResourceCollection<QueuedSubBehaviorHandles> nextCollection(this, priority);
-        LoadAppropriateDataFunctor functor(localData, &nextCollection);
-        ForEachLoadedHandle(functor);
-        if (functor.bMore) {
-            nextCollection->spData = localData;
+        BSAutoQueuedResourceCollection<QueuedSubBehaviorHandles> autoQueue(this, priority);
+        LoadAppropriateDataFunctor loadFunctor(localData, &autoQueue);
+        ForEachLoadedHandle(loadFunctor);
+        if (loadFunctor.bMore) {
+            autoQueue->spData = localData;
         } else {
             localData->OnLoadFinished();
         }
@@ -778,10 +778,10 @@ const char* BSFixedString_QString(const FixedString& text);
 void BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(TextField* field, const char* text);
 
 // Puts the text into the menu's field when it has one and marks the menu for update.
-int SetTextCallback::BSSubBehaviorGraphSingleton_lambda_a86ae8b2_operator_call(const FixedString& text)
+int SetTextCallback::BSSubBehaviorGraphSingleton_lambda_a86ae8b2_operator_call(const FixedString& arFileToLoad)
 {
     if (menu->field)
-        BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(menu->field, BSFixedString_QString(text));
+        BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(menu->field, BSFixedString_QString(arFileToLoad));
     menu->needsUpdate = true;
     return 1;
 }
@@ -851,10 +851,10 @@ namespace ns_BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call(unsigned int* apValue, void** appObject)
+bool BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call
@@ -866,10 +866,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSSubBehaviorGraphSingleton_lambda_696994dc_operator_call(void* context, ManagedObject* const& object)
+bool BSSubBehaviorGraphSingleton_lambda_696994dc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -886,10 +886,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSSubBehaviorGraphSingleton_lambda_696994dc_helper_func_cdecl(ManagedObject* const& object)
+bool BSSubBehaviorGraphSingleton_lambda_696994dc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -913,7 +913,7 @@ struct Cls {
     uint32_t pad14;
 };
 
-extern "C" uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BSFixedString(Cls* self, void* item)
+extern "C" uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BSFixedString(Cls* self, void* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
@@ -923,7 +923,7 @@ extern "C" uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BSFixedStri
     if (index != 0xFFFFFFFFU) {
         void* slot = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 8;
         if (slot != nullptr) {
-            BSFixedString_ctor_2(slot, item);
+            BSFixedString_ctor_2(slot, aP0);
         }
     }
     return index;
@@ -961,7 +961,7 @@ void hkStringPtr_dtor(Object2*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void BSFixedString_ctor_char(void*, unsigned __int64);
 
-int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(Object* apArg1, void* apArg2)
+int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(Object* apArg1, void* aP0)
 {
     StackObj20 tmp;
     __int64 tmp2;
@@ -972,7 +972,7 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(Object* apArg1,
     tmp.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (result != -1)
     {
-        Object2* result2 = hkStringPtr_ctor_2(&tmp2, apArg2);
+        Object2* result2 = hkStringPtr_ctor_2(&tmp2, aP0);
         void** dest = apArg1->m0 + result;
         Object2* result3 = result2;
         if (dest)
@@ -981,7 +981,7 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(Object* apArg1,
         }
         hkStringPtr_dtor(result3);
     }
-    hkStringPtr_dtor((Object2*)apArg2);
+    hkStringPtr_dtor((Object2*)aP0);
     return result;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr
@@ -1087,11 +1087,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_SubgraphHandle_BSIntToType(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_SubgraphHandle_BSIntToType(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_SubgraphHandle_BSIntToType
 
@@ -1139,14 +1139,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141711bc0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -1207,14 +1207,14 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_hkStringPtr(Cls* self, uint64_t* key, uint32_t start)
+extern "C" uint32_t Find_hkStringPtr(Cls* arArray, uint64_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = self->count;
+    uint32_t count = arArray->count;
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = start;
+    uint32_t i = aiStartIndex;
     while (i < count && idx == 0xFFFFFFFF) {
-        void** data = self->data;
-        uint64_t k = *key & 0xFFFFFFFFFFFFFFFEULL;
+        void** data = arArray->data;
+        uint64_t k = *arValue & 0xFFFFFFFFFFFFFFFEULL;
         if (operator_eq_BSFixedString_char(&data[i], k)) {
             idx = i;
         }
@@ -1259,15 +1259,15 @@ struct NameArray
     int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae8b2(Visitor* visitor);
 };
 
-int NameArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae8b2(Visitor* visitor)
+int NameArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae8b2(Visitor* functor)
 {
     Name* it = begin();
     Name* last = end();
     for (; it != last; ++it)
     {
-        if (visitor->target->spSubBehaviorHandles)
-            BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(visitor->target->spSubBehaviorHandles, BSFixedString_QString(it));
-        visitor->target->bFoundSubgraphFilenames = 1;
+        if (functor->target->spSubBehaviorHandles)
+            BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(functor->target->spSubBehaviorHandles, BSFixedString_QString(it));
+        functor->target->bFoundSubgraphFilenames = 1;
     }
     return 1;
 }
@@ -1315,11 +1315,11 @@ public:
     int ForEachLoadedHandle(void* functor);
 };
 
-int QueuedHandles::ForEachLoadedHandle(void* functor)
+int QueuedHandles::ForEachLoadedHandle(void* arFunctor)
 {
     int result = 1;
     for (uint32_t i = 0; i < m_handles.GetSize() && result == 1; ++i) {
-        result = LoadAppropriateDataFunctor_operator_call(functor, &m_handles[i].field_08, &m_handles[i].field_00);
+        result = LoadAppropriateDataFunctor_operator_call(arFunctor, &m_handles[i].field_08, &m_handles[i].field_00);
     }
     return result;
 }
@@ -1445,10 +1445,10 @@ struct Object
 
 bool operator_eq_BSFixedString_char(void** entry, void* value);
 
-bool IsInArray_hkStringPtr(Object* object, void** target)
+bool IsInArray_hkStringPtr(Object* arArray, void** arValue)
 {
     uint32_t index = 0;
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int found = -1;
     if (count)
     {
@@ -1456,7 +1456,7 @@ bool IsInArray_hkStringPtr(Object* object, void** target)
         {
             if (found != -1)
                 break;
-            if (operator_eq_BSFixedString_char(&object->entries[index], (void*)((uintptr_t)*target & ~1)))
+            if (operator_eq_BSFixedString_char(&arArray->entries[index], (void*)((uintptr_t)*arValue & ~1)))
                 found = (int)index;
             ++index;
         } while (index < count);
@@ -1488,13 +1488,13 @@ struct NameArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Returns whether any name in the array equals the given string.
-bool NameArray::IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const hkStringPtr& name)
+bool NameArray::IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const hkStringPtr& arValue)
 {
     uint32_t count = size;
     int index = -1;
     for (uint32_t i = 0; i < count && index == -1; ++i)
     {
-        if (static_cast<BSFixedString*>(data)[i].operator_eq_BSFixedString_char(name.GetText()))
+        if (static_cast<BSFixedString*>(data)[i].operator_eq_BSFixedString_char(arValue.GetText()))
             index = static_cast<int>(i);
     }
     return index != -1;
@@ -1536,7 +1536,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
-void BSTScatterTableBase_KillTable_SubgraphHandle(Object* apArg1, void* apArg2, unsigned char apArg3)
+void BSTScatterTableBase_KillTable_SubgraphHandle(Object* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
     Object2* pTable = (Object2*)apArg1->m20;
     void* zero = nullptr;
@@ -1550,7 +1550,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(Object* apArg1, void* apArg2, 
                 --count;
                 if (pTable->m10 != zero)
                 {
-                    ((void (*)(void*, void*))apArg2)(pTable, (uint8_t*)pTable + 8);
+                    ((void (*)(void*, void*))aFunctor)(pTable, (uint8_t*)pTable + 8);
                     Object3* value = pTable->m8;
                     pTable->m10 = zero;
                     if (value != nullptr)
@@ -1565,7 +1565,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(Object* apArg1, void* apArg2, 
                 pTable = (Object2*)((uint8_t*)pTable + 0x18);
             } while (count != 0);
         }
-        if (apArg3 != 0)
+        if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->m20;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1608,7 +1608,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_506b6764(Group* self, uint32_t* value)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_506b6764(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -1624,7 +1624,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_506b6764(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -1766,19 +1766,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141712540
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -1791,7 +1791,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1799,7 +1799,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1843,12 +1843,12 @@ struct ResourceTable
     void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(const void* const& key, const ResourcePtr& value, bool* inserted);
 };
 
-void ResourceTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(const void* const& key, const ResourcePtr& value, bool* inserted)
+void ResourceTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(const void* const& aKey, const ResourcePtr& aValue, bool* arPreviousValue)
 {
     uint32_t hashValue;
-    BSCRC32_GenerateCRC_uint64(&hashValue, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hashValue, aKey, 0);
     const uint32_t hash = hashValue;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(entries, hash, key, value, inserted))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_SubgraphHandle();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton
@@ -1860,12 +1860,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(table);
     }
 }
@@ -1889,12 +1889,12 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayAllocatorFunctor<BS
                    uint32_t capacity, uint32_t itemSize);
 
 // Builds a byte array with the requested capacity.
-ByteArray* BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_uint(ByteArray* object, uint32_t capacity)
+ByteArray* BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_uint(ByteArray* object, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(&object->storage);
     BSTArrayBase_ctor(&object->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&object->storage);
-    BSTArrayBase_InitialReserve(&object->base, &allocator, capacity, sizeof(uint8_t));
+    BSTArrayBase_InitialReserve(&object->base, &allocator, aiReserveSize, sizeof(uint8_t));
     return object;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_uint
@@ -1952,10 +1952,10 @@ struct NamedHandle
 
 void BSFixedString_ctor_2(void** name, const char* text);
 
-NamedHandle* BSTScatterTableDefaultKVStorage_ctor_hkbAnimationBindingWithTriggers(NamedHandle* destination, const char* name, const HandleRef& source)
+NamedHandle* BSTScatterTableDefaultKVStorage_ctor_hkbAnimationBindingWithTriggers(NamedHandle* destination, const char* aKey, const HandleRef& aValue)
 {
-    BSFixedString_ctor_2(&destination->name, name);
-    destination->handle.CopyFrom(source);
+    BSFixedString_ctor_2(&destination->name, aKey);
+    destination->handle.CopyFrom(aValue);
     return destination;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_hkbAnimationBindingWithTriggers
@@ -2009,13 +2009,13 @@ struct NamedEntry {
     NamedEntry* BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(void* newValue, const BSFixedString& newName, const SharedHandle& handle);
 };
 
-NamedEntry* NamedEntry::BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(void* newValue, const BSFixedString& newName, const SharedHandle& handle)
+NamedEntry* NamedEntry::BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(void* apNext, const BSFixedString& aKey, const SharedHandle& aValue)
 {
-    name.BSFixedString_ctor_2(newName);
-    shared.entry = handle.entry;
-    if (handle.entry && handle.entry->GetFlags() != 0)
-        handle.entry->IncRef();
-    value = newValue;
+    name.BSFixedString_ctor_2(aKey);
+    shared.entry = aValue.entry;
+    if (aValue.entry && aValue.entry->GetFlags() != 0)
+        aValue.entry->IncRef();
+    value = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers
@@ -2228,13 +2228,13 @@ struct BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask {
     BSSubBehaviorGraphSingletonData* spDataToDelete;
 };
 
-extern "C" BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* self, BSSubBehaviorGraphSingletonData** src)
+extern "C" BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* self, BSSubBehaviorGraphSingletonData** aspDataToDelete)
 {
     IOTask_ctor(self, 2, 1);
     self->vtable = &BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vftable;
-    BSSubBehaviorGraphSingletonData* p = *src;
+    BSSubBehaviorGraphSingletonData* p = *aspDataToDelete;
     self->spDataToDelete = p;
-    p = *src;
+    p = *aspDataToDelete;
     if (p != nullptr) {
         _InterlockedIncrement(&p->refCount);
     }
@@ -2918,13 +2918,13 @@ struct RefPtr {
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles(RefObject* apRhs)
 {
     RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
+    if (apRhs != old) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        object = apRhs;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -2973,14 +2973,14 @@ struct Reference {
     Reference* BSTSmartPointer_operator_assign_BSSubBehaviorGraphSingleton(hkReferencedObject* incoming);
 };
 
-Reference* Reference::BSTSmartPointer_operator_assign_BSSubBehaviorGraphSingleton(hkReferencedObject* incoming)
+Reference* Reference::BSTSmartPointer_operator_assign_BSSubBehaviorGraphSingleton(hkReferencedObject* apRhs)
 {
     hkReferencedObject* old = object;
-    if (incoming != old)
+    if (apRhs != old)
     {
-        if (incoming)
-            incoming->AddReference();
-        object = incoming;
+        if (apRhs)
+            apRhs->AddReference();
+        object = apRhs;
         if (old)
             old->RemoveReference();
     }
@@ -2997,9 +2997,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(RefCounted** apThis, RefCounted* const* arPtr)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *arPtr;
 	RefCounted* pOld = *apThis;
 	if (pOld != pNew)
 	{
@@ -3527,13 +3527,13 @@ struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UcharArray::Add(const uint8_t& item)
+uint32_t UcharArray::Add(const uint8_t& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
     if (index != (uint32_t)-1) {
-        new (&static_cast<uint8_t*>(data)[index]) uint8_t(item);
+        new (&static_cast<uint8_t*>(data)[index]) uint8_t(aValue);
     }
     return index;
 }
@@ -3553,12 +3553,12 @@ struct RefArray {
 
 RefObject** BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData(RefArray* array);
 
-uint32_t BSTObjectArena_Add_BSSubBehaviorGraphSingletonData(RefArray* array, RefObject** source)
+uint32_t BSTObjectArena_Add_BSSubBehaviorGraphSingletonData(RefArray* array, RefObject** arElem)
 {
     RefObject** slot = BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData(array);
     if (slot) {
-        *slot = *source;
-        RefObject* object = *source;
+        *slot = *arElem;
+        RefObject* object = *arElem;
         if (object) {
             _InterlockedIncrement(&object->refCount);
         }
@@ -3576,11 +3576,11 @@ namespace ns_CleanupQueue_Add_BSSubBehaviorGraphSingletonDataQueuePolicy {
 void QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push(void* object, void* argument);
 extern __declspec(thread) int etMemContextS;
 
-void CleanupQueue_Add_BSSubBehaviorGraphSingletonDataQueuePolicy(char* object, void* argument)
+void CleanupQueue_Add_BSSubBehaviorGraphSingletonDataQueuePolicy(char* object, void* aItem)
 {
     int previous = etMemContextS;
     etMemContextS = 0x73;
-    QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push(object + 0x80, argument);
+    QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push(object + 0x80, aItem);
     etMemContextS = previous;
 }
 }   // namespace ns_CleanupQueue_Add_BSSubBehaviorGraphSingletonDataQueuePolicy
@@ -3647,7 +3647,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -3656,7 +3656,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSing
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -3704,14 +3704,14 @@ struct Cls {
     uint8_t unk200[0x600];
 };
 
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData(Cls* self, void** value)
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData(Cls* self, void** apObj)
 {
     void* item = BSTLocklessQueue_PtrMultiProdCons_Next_BSSubBehaviorGraphSingletonData(reinterpret_cast<uint8_t*>(self) + 0x800);
     if (item == nullptr) {
         return false;
     }
     void* old = *reinterpret_cast<void**>(item);
-    void* nw = *value;
+    void* nw = *apObj;
     if (old != nw) {
         if (nw != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
@@ -3741,13 +3741,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_SubgraphHandle(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_SubgraphHandle(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SubgraphHandle
 
@@ -3762,13 +3762,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_hkbAnimationBindingWithTriggers(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_hkbAnimationBindingWithTriggers(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbAnimationBindingWithTriggers
 
@@ -3841,10 +3841,10 @@ unsigned char QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop
 
 int CleanupQueue_CleanNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy(Object* apArg1)
 {
-    Holder tmp;
-    tmp.ptr = 0;
-    unsigned char result = QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(&apArg1->m80, &tmp);
-    tmp.Release();
+    Holder topItem;
+    topItem.ptr = 0;
+    unsigned char result = QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(&apArg1->m80, &topItem);
+    topItem.Release();
     return result;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy
@@ -3911,23 +3911,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -4016,12 +4016,12 @@ struct PointerQueueEB30
 	void BSTObjectArena_ClearFront_BSSubBehaviorGraphSingletonData(bool a_arg);
 };
 
-void PointerQueueEB30::BSTObjectArena_ClearFront_BSSubBehaviorGraphSingletonData(bool a_arg)
+void PointerQueueEB30::BSTObjectArena_ClearFront_BSSubBehaviorGraphSingletonData(bool abFreeMemory)
 {
 	m_front->Release();
 	++m_front;
 	if (m_front >= m_frontPage->m_items + 256) {
-		BSTObjectArena_RemoveHeadPage_BSSubBehaviorGraphSingletonData(this, a_arg);
+		BSTObjectArena_RemoveHeadPage_BSSubBehaviorGraphSingletonData(this, abFreeMemory);
 	}
 	--m_count;
 }
@@ -4037,12 +4037,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_SubgraphHandle(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_SubgraphHandle(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SubgraphHandle
 
@@ -4056,12 +4056,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_hkbAnimationBindingWithTriggers(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_hkbAnimationBindingWithTriggers(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbAnimationBindingWithTriggers
 
@@ -4334,9 +4334,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_SubgraphHandle(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_SubgraphHandle(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SubgraphHandle
 
@@ -4345,12 +4345,12 @@ namespace ns_BSTHashMapBase_GetAt_hkbAnimationBindingWithTriggers {
 extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* self, void* ptr);
 
-extern "C" void BSTHashMapBase_GetAt_hkbAnimationBindingWithTriggers(void* self, void** ptrPtr, void* r8, void* r9)
+extern "C" void BSTHashMapBase_GetAt_hkbAnimationBindingWithTriggers(void* self, void** aWhere, void* aKey, void* aValue)
 {
-    void* ptr = *ptrPtr;
+    void* ptr = *aWhere;
     if (ptr != nullptr) {
-        BSFixedString_operator_assign(r8, ptr);
-        BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(r9, reinterpret_cast<uint8_t*>(*ptrPtr) + 8);
+        BSFixedString_operator_assign(aKey, ptr);
+        BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(aValue, reinterpret_cast<uint8_t*>(*aWhere) + 8);
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_hkbAnimationBindingWithTriggers
@@ -4366,12 +4366,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -4404,12 +4404,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_SubgraphHandle(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_SubgraphHandle(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_SubgraphHandle(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphHandle
 
@@ -4449,15 +4449,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphHandle(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphHandle(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -4487,15 +4487,15 @@ struct BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointe
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* entries)
+BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -4569,10 +4569,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_SubgraphHandle_Hash(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_SubgraphHandle_Hash(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_SubgraphHandle_Hash
@@ -4650,10 +4650,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 1);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 1);
 }
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve
 
@@ -4837,15 +4837,15 @@ struct RefPointerSlot
     RefObject* pointer;
 };
 
-uint32_t DoNothingProcessPolicy_ProcessNow(RefPointerSlot* self, RefPointerSlot* source, RefPointerSlot* target)
+uint32_t DoNothingProcessPolicy_ProcessNow(RefPointerSlot* self, RefPointerSlot* aItem, RefPointerSlot* arProcessedItem)
 {
-    RefObject* oldPointer = target->pointer;
-    RefObject* newPointer = source->pointer;
+    RefObject* oldPointer = arProcessedItem->pointer;
+    RefObject* newPointer = aItem->pointer;
     if (oldPointer != newPointer)
     {
         if (newPointer != NULL)
             _InterlockedIncrement(&newPointer->refCount);
-        target->pointer = newPointer;
+        arProcessedItem->pointer = newPointer;
         if (oldPointer != NULL)
         {
             if (_InterlockedDecrement(&oldPointer->refCount) == 0)
@@ -4911,14 +4911,14 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonDa
 CountedPtr* BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData(PointerPool* pool) throw();
 
 // Queues a copy of the pointer unless the queue is shut down.
-void QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push(PointerQueue* queue, const CountedPtr* item)
+void QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push(PointerQueue* queue, const CountedPtr* aItem)
 {
     if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData(queue))
         return;
     AutoLock guard(&queue->lock);
     CountedPtr* slot = BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData(&queue->pool);
     if (slot)
-        new (slot) CountedPtr(*item);
+        new (slot) CountedPtr(*aItem);
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push
 
@@ -5102,13 +5102,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_SubgraphHandle(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_SubgraphHandle(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_SubgraphHandle
 
@@ -5116,10 +5116,10 @@ void BSTHashMapBase_Remove_SubgraphHandle(UnkOwner* owner, uint64_t* key)
 namespace ns_BSTScatterTableKernel_Remove_SubgraphHandle {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_SubgraphHandle(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_SubgraphHandle(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_SubgraphHandle
 
@@ -5142,7 +5142,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -5155,7 +5155,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -5187,12 +5187,12 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(ScatterTable* tabl
 
 // Adds the key to the table: hashes the key's id, then inserts it into the
 // bucket chain that the hash selects.
-void BSTScatterTableBase_RemoveImpl_SubgraphHandle(ScatterTable* self, void* key)
+void BSTScatterTableBase_RemoveImpl_SubgraphHandle(ScatterTable* self, void* aKey)
 {
     uint32_t entryIndex;
     uint64_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *(uint64_t*)key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(self, self->buckets, static_cast<uint32_t>(hash), key, entryIndex);
+    BSCRC32_GenerateCRC_uint64(&hash, *(uint64_t*)aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(self, self->buckets, static_cast<uint32_t>(hash), aKey, entryIndex);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_SubgraphHandle
 
@@ -5401,13 +5401,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SubgraphHandle(ScatterTab
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -5417,7 +5417,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -5426,7 +5426,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -5451,13 +5451,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTr
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -5467,7 +5467,7 @@ bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton_2(ScatterTable* tab
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -5476,7 +5476,7 @@ bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton_2(ScatterTable* tab
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -5492,13 +5492,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SubgraphHandle(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_SubgraphHandle(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2
@@ -5509,13 +5509,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton_2

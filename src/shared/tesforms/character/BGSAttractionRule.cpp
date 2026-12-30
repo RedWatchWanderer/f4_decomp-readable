@@ -241,63 +241,63 @@ public:
 };
 
 // src: RTTI (BGSAttractionRule vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSAttractionRule::Load(TESFile* file)
+bool BGSAttractionRule::Load(TESFile* apFile)
 {
     FormTypeScope scope(0x62);
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope editorScope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             editorScope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_AORD: {
-            OldAttractionRuleData old;
-            old.m_radius = 0.0f;
-            old.m_minDelay = 0.0f;
-            old.m_maxDelay = 0.0f;
-            file->GetChunkData(&old, sizeof(old));
-            m_data.fRadius = old.m_radius;
-            m_data.fMaxDelay = old.m_maxDelay;
+            OldAttractionRuleData oldData;
+            oldData.m_radius = 0.0f;
+            oldData.m_minDelay = 0.0f;
+            oldData.m_maxDelay = 0.0f;
+            apFile->GetChunkData(&oldData, sizeof(oldData));
+            m_data.fRadius = oldData.m_radius;
+            m_data.fMaxDelay = oldData.m_maxDelay;
             m_data.bRequiresLOS = false;
-            m_data.fMinDelay = old.m_minDelay;
+            m_data.fMinDelay = oldData.m_minDelay;
             break;
         }
         case CHUNK_AOR2:
-            file->GetChunkData(&m_data, sizeof(m_data));
+            apFile->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     TESForm_SetInitialized(true);
     scope.Restore();

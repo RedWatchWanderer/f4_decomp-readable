@@ -61,9 +61,9 @@ struct NiInitOptions {
 };
 
 // src: reasoned; holds the object without owning it and returns the holder. Name unknown.
-NiInitOptions* NiInitOptions_ctor(NiInitOptions* holder, NiAllocator* object)
+NiInitOptions* NiInitOptions_ctor(NiInitOptions* holder, NiAllocator* pkAllocator)
 {
-    holder->m_pkAllocator = object;
+    holder->m_pkAllocator = pkAllocator;
     holder->m_bAllocatedInternally = false;
     return holder;
 }

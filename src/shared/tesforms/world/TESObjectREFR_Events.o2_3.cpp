@@ -235,10 +235,10 @@ struct BSTEventSinkBGSEventProcessedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSEventProcessedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSEventProcessedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -256,10 +256,10 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSLocationLoadedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSLocationLoadedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -277,10 +277,10 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -298,10 +298,10 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -319,10 +319,10 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -340,10 +340,10 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -361,10 +361,10 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -382,10 +382,10 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -403,10 +403,10 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -424,10 +424,10 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -445,10 +445,10 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -466,10 +466,10 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -487,10 +487,10 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -508,10 +508,10 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSRadiationDamageEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSRadiationDamageEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -529,10 +529,10 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHolotapeChatterEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHolotapeChatterEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -550,10 +550,10 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHolotapePlayEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHolotapePlayEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -571,10 +571,10 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESActivateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESActivateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -592,10 +592,10 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -613,10 +613,10 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESActorLocationChangeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESActorLocationChangeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -634,10 +634,10 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESBookReadEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESBookReadEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -655,10 +655,10 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCellAttachDetachEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCellAttachDetachEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -676,10 +676,10 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCellFullyLoadedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCellFullyLoadedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -697,10 +697,10 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -718,10 +718,10 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCombatEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCombatEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -739,10 +739,10 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -760,10 +760,10 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCommandModeEnterEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCommandModeEnterEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -781,10 +781,10 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCommandModeExitEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCommandModeExitEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -802,10 +802,10 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -823,10 +823,10 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESConsciousnessEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESConsciousnessEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -844,10 +844,10 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESContainerChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESContainerChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -865,10 +865,10 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESDeathEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESDeathEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -886,10 +886,10 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESDeferredKillEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESDeferredKillEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -907,10 +907,10 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESDestructionStageChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESDestructionStageChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -928,10 +928,10 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESEnterBleedoutEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESEnterBleedoutEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -949,10 +949,10 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESEnterSneakingEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESEnterSneakingEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -970,10 +970,10 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESEquipEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESEquipEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -991,10 +991,10 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESEscortWaitStartEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESEscortWaitStartEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1012,10 +1012,10 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESEscortWaitStopEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESEscortWaitStopEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1033,10 +1033,10 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESExitFurnitureEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESExitFurnitureEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1054,10 +1054,10 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESFormDeleteEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESFormDeleteEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1075,10 +1075,10 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESFormIDRemapEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESFormIDRemapEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1096,10 +1096,10 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESFurnitureEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESFurnitureEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1117,10 +1117,10 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESGrabReleaseEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESGrabReleaseEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1138,10 +1138,10 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESInitScriptEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESInitScriptEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1159,10 +1159,10 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESLimbCrippleEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESLimbCrippleEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1180,10 +1180,10 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESLoadGameEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESLoadGameEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1201,10 +1201,10 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESLocationClearedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESLocationClearedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1222,10 +1222,10 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESLockChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESLockChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1243,10 +1243,10 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESMagicEffectApplyEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESMagicEffectApplyEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1264,10 +1264,10 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESMagicWardHitEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESMagicWardHitEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1285,10 +1285,10 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESObjectLoadedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESObjectLoadedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1306,10 +1306,10 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESObjectREFRTranslationEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESObjectREFRTranslationEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1327,10 +1327,10 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1348,10 +1348,10 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESOpenCloseEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESOpenCloseEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1369,10 +1369,10 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESPackageEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESPackageEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1390,10 +1390,10 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESPerkEntryRunEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESPerkEntryRunEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1411,10 +1411,10 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESPickNewIdleEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESPickNewIdleEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1432,10 +1432,10 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESPickpocketFailedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESPickpocketFailedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1453,10 +1453,10 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESQuestInitEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESQuestInitEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1474,10 +1474,10 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESQuestStageEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESQuestStageEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1495,10 +1495,10 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESQuestStageItemDoneEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESQuestStageItemDoneEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1516,10 +1516,10 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESQuestStartStopEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESQuestStartStopEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1537,10 +1537,10 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESResetEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESResetEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1558,10 +1558,10 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1579,10 +1579,10 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSceneActionEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSceneActionEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1600,10 +1600,10 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSceneEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSceneEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1621,10 +1621,10 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESScenePhaseEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESScenePhaseEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1642,10 +1642,10 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSellEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSellEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1663,10 +1663,10 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSleepStartEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSleepStartEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1684,10 +1684,10 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSleepStopEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSleepStopEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1705,10 +1705,10 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSpellCastEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSpellCastEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1726,10 +1726,10 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1747,10 +1747,10 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESTopicInfoEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESTopicInfoEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1768,10 +1768,10 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESTrackedStatsEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESTrackedStatsEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1789,10 +1789,10 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESTrapHitEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESTrapHitEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1810,10 +1810,10 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESTriggerEnterEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESTriggerEnterEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1831,10 +1831,10 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESTriggerEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESTriggerEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1852,10 +1852,10 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESTriggerLeaveEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESTriggerLeaveEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1873,10 +1873,10 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESUniqueIDChangeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESUniqueIDChangeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1894,10 +1894,10 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESWaitStartEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESWaitStartEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1915,10 +1915,10 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESWaitStopEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESWaitStopEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1936,10 +1936,10 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTerminalMenuItemRunEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTerminalMenuItemRunEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1957,10 +1957,10 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkWorkshopNPCTransferEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkWorkshopNPCTransferEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1978,10 +1978,10 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESHitEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESHitEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2043,9 +2043,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BGSEventProcessedEvent(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BGSEventProcessedEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSEventProcessedEvent
 
@@ -2059,9 +2059,9 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSLocationLoadedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSLocationLoadedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSLocationLoadedEvent
 
@@ -2075,9 +2075,9 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerCompanionDismiss
 
@@ -2091,9 +2091,9 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerCreateRobotEvent
 
@@ -2107,9 +2107,9 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerEnterVertibirdEvent
 
@@ -2123,9 +2123,9 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerFallLongDistances
 
@@ -2139,9 +2139,9 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerFireWeaponEvent
 
@@ -2155,9 +2155,9 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerHealTeammateEvent
 
@@ -2171,9 +2171,9 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerModArmorWeaponEvent
 
@@ -2187,9 +2187,9 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerModRobotEvent
 
@@ -2203,9 +2203,9 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerSwimmingEvent
 
@@ -2219,9 +2219,9 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerUseWorkBenchEvent
 
@@ -2235,9 +2235,9 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnSpeechChallengeAvailable
 
@@ -2251,9 +2251,9 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSRadiationDamageEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSRadiationDamageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSRadiationDamageEvent
 
@@ -2267,9 +2267,9 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHolotapeChatterEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHolotapeChatterEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHolotapeChatterEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHolotapeChatterEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_HolotapeChatterEvent
 
@@ -2283,9 +2283,9 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHolotapePlayEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHolotapePlayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHolotapePlayEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHolotapePlayEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2299,9 +2299,9 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESActivateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESActivateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESActivateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESActivateEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2315,9 +2315,9 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESActiveEffectApplyRemoveEvent
 
@@ -2331,9 +2331,9 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESActorLocationChangeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESActorLocationChangeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESActorLocationChangeEvent
 
@@ -2347,9 +2347,9 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESBookReadEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESBookReadEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESBookReadEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESBookReadEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2363,9 +2363,9 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCellAttachDetachEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCellAttachDetachEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCellAttachDetachEvent
 
@@ -2379,9 +2379,9 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCellFullyLoadedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCellFullyLoadedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCellFullyLoadedEvent
 
@@ -2395,9 +2395,9 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCellReadyToApplyDecalsEvent
 
@@ -2411,9 +2411,9 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCombatEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCombatEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCombatEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCombatEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2427,9 +2427,9 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeCompleteCommandEvent
 
@@ -2443,9 +2443,9 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCommandModeEnterEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCommandModeEnterEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeEnterEvent
 
@@ -2459,9 +2459,9 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCommandModeExitEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCommandModeExitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeExitEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCommandModeExitEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeExitEvent
 
@@ -2475,9 +2475,9 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeGiveCommandEvent
 
@@ -2491,9 +2491,9 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESConsciousnessEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESConsciousnessEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESConsciousnessEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESConsciousnessEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESConsciousnessEvent
 
@@ -2507,9 +2507,9 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESContainerChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESContainerChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESContainerChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESContainerChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESContainerChangedEvent
 
@@ -2523,9 +2523,9 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESDeathEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESDeathEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESDeathEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESDeathEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2539,9 +2539,9 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESDeferredKillEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESDeferredKillEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESDeferredKillEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESDeferredKillEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESDeferredKillEvent
 
@@ -2555,9 +2555,9 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESDestructionStageChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESDestructionStageChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESDestructionStageChangedEvent
 
@@ -2571,9 +2571,9 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESEnterBleedoutEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESEnterBleedoutEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESEnterBleedoutEvent
 
@@ -2587,9 +2587,9 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESEnterSneakingEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESEnterSneakingEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEnterSneakingEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESEnterSneakingEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESEnterSneakingEvent
 
@@ -2603,9 +2603,9 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESEquipEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESEquipEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEquipEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESEquipEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2619,9 +2619,9 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESEscortWaitStartEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESEscortWaitStartEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESEscortWaitStartEvent
 
@@ -2635,9 +2635,9 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESEscortWaitStopEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESEscortWaitStopEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESEscortWaitStopEvent
 
@@ -2651,9 +2651,9 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESExitFurnitureEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESExitFurnitureEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESExitFurnitureEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESExitFurnitureEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESExitFurnitureEvent
 
@@ -2667,9 +2667,9 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESFormDeleteEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESFormDeleteEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESFormDeleteEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESFormDeleteEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2683,9 +2683,9 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESFormIDRemapEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESFormIDRemapEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESFormIDRemapEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESFormIDRemapEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESFormIDRemapEvent
 
@@ -2699,9 +2699,9 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESFurnitureEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESFurnitureEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESFurnitureEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESFurnitureEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2715,9 +2715,9 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESGrabReleaseEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESGrabReleaseEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESGrabReleaseEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESGrabReleaseEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESGrabReleaseEvent
 
@@ -2731,9 +2731,9 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESInitScriptEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESInitScriptEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESInitScriptEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESInitScriptEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2747,9 +2747,9 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESLimbCrippleEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESLimbCrippleEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLimbCrippleEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESLimbCrippleEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESLimbCrippleEvent
 
@@ -2763,9 +2763,9 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESLoadGameEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESLoadGameEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLoadGameEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESLoadGameEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2779,9 +2779,9 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESLocationClearedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESLocationClearedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLocationClearedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESLocationClearedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESLocationClearedEvent
 
@@ -2795,9 +2795,9 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESLockChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESLockChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLockChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESLockChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESLockChangedEvent
 
@@ -2811,9 +2811,9 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESMagicEffectApplyEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESMagicEffectApplyEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESMagicEffectApplyEvent
 
@@ -2827,9 +2827,9 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESMagicWardHitEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESMagicWardHitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESMagicWardHitEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESMagicWardHitEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESMagicWardHitEvent
 
@@ -2843,9 +2843,9 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESObjectLoadedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESObjectLoadedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESObjectLoadedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESObjectLoadedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESObjectLoadedEvent
 
@@ -2859,9 +2859,9 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESObjectREFRTranslationEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESObjectREFRTranslationEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESObjectREFRTranslationEvent
 
@@ -2875,9 +2875,9 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESOnPCDialogueTargetEvent
 
@@ -2891,9 +2891,9 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESOpenCloseEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESOpenCloseEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESOpenCloseEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESOpenCloseEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2907,9 +2907,9 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESPackageEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESPackageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPackageEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESPackageEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2923,9 +2923,9 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESPerkEntryRunEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESPerkEntryRunEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESPerkEntryRunEvent
 
@@ -2939,9 +2939,9 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESPickNewIdleEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESPickNewIdleEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPickNewIdleEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESPickNewIdleEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESPickNewIdleEvent
 
@@ -2955,9 +2955,9 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESPickpocketFailedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESPickpocketFailedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESPickpocketFailedEvent
 
@@ -2971,9 +2971,9 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESQuestInitEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESQuestInitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESQuestInitEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESQuestInitEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2987,9 +2987,9 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESQuestStageEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESQuestStageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESQuestStageEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESQuestStageEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3003,9 +3003,9 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESQuestStageItemDoneEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESQuestStageItemDoneEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESQuestStageItemDoneEvent
 
@@ -3019,9 +3019,9 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESQuestStartStopEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESQuestStartStopEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESQuestStartStopEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESQuestStartStopEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESQuestStartStopEvent
 
@@ -3035,9 +3035,9 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESResetEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESResetEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESResetEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESResetEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3051,9 +3051,9 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESResolveNPCTemplatesEvent
 
@@ -3067,9 +3067,9 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSceneActionEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSceneActionEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSceneActionEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSceneActionEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESSceneActionEvent
 
@@ -3083,9 +3083,9 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSceneEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSceneEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSceneEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSceneEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3099,9 +3099,9 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESScenePhaseEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESScenePhaseEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESScenePhaseEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESScenePhaseEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3115,9 +3115,9 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSellEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSellEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSellEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSellEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3131,9 +3131,9 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSleepStartEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSleepStartEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSleepStartEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSleepStartEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3147,9 +3147,9 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSleepStopEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSleepStopEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSleepStopEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSleepStopEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3163,9 +3163,9 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSpellCastEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSpellCastEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSpellCastEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSpellCastEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3179,9 +3179,9 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESSwitchRaceCompleteEvent
 
@@ -3195,9 +3195,9 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESTopicInfoEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESTopicInfoEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTopicInfoEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESTopicInfoEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3211,9 +3211,9 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESTrackedStatsEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESTrackedStatsEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTrackedStatsEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESTrackedStatsEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESTrackedStatsEvent
 
@@ -3227,9 +3227,9 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESTrapHitEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESTrapHitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTrapHitEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESTrapHitEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3243,9 +3243,9 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESTriggerEnterEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESTriggerEnterEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTriggerEnterEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESTriggerEnterEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESTriggerEnterEvent
 
@@ -3259,9 +3259,9 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESTriggerEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESTriggerEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTriggerEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESTriggerEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3275,9 +3275,9 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESTriggerLeaveEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESTriggerLeaveEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESTriggerLeaveEvent
 
@@ -3291,9 +3291,9 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESUniqueIDChangeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESUniqueIDChangeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESUniqueIDChangeEvent
 
@@ -3307,9 +3307,9 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESWaitStartEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESWaitStartEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESWaitStartEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESWaitStartEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3323,9 +3323,9 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESWaitStopEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESWaitStopEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESWaitStopEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESWaitStopEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3339,9 +3339,9 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTerminalMenuItemRunEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTerminalMenuItemRunEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_TerminalMenuItemRunEvent
 
@@ -3355,9 +3355,9 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkWorkshopNPCTransferEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkWorkshopNPCTransferEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_WorkshopNPCTransferEvent
 
@@ -3371,9 +3371,9 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESHitEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESHitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESHitEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESHitEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -3487,7 +3487,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSEventProcessedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSEventProcessedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3501,7 +3501,7 @@ void Unknown::BSTEventSource_BGSEventProcessedEvent_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3629,7 +3629,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSLocationLoadedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSLocationLoadedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3643,7 +3643,7 @@ void Unknown::BSTEventSource_BGSLocationLoadedEvent_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3771,7 +3771,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerCompanionDismiss_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerCompanionDismiss_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3785,7 +3785,7 @@ void Unknown::BSTEventSource_BGSOnPlayerCompanionDismiss_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3913,7 +3913,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3927,7 +3927,7 @@ void Unknown::BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4055,7 +4055,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4069,7 +4069,7 @@ void Unknown::BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4197,7 +4197,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerFallLongDistances_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerFallLongDistances_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4211,7 +4211,7 @@ void Unknown::BSTEventSource_BGSOnPlayerFallLongDistances_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4339,7 +4339,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4353,7 +4353,7 @@ void Unknown::BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4481,7 +4481,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4495,7 +4495,7 @@ void Unknown::BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4623,7 +4623,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4637,7 +4637,7 @@ void Unknown::BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4765,7 +4765,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerModRobotEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerModRobotEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4779,7 +4779,7 @@ void Unknown::BSTEventSource_BGSOnPlayerModRobotEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4907,7 +4907,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerSwimmingEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerSwimmingEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4921,7 +4921,7 @@ void Unknown::BSTEventSource_BGSOnPlayerSwimmingEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5049,7 +5049,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5063,7 +5063,7 @@ void Unknown::BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5191,7 +5191,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSOnSpeechChallengeAvailable_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSOnSpeechChallengeAvailable_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5205,7 +5205,7 @@ void Unknown::BSTEventSource_BGSOnSpeechChallengeAvailable_Notify(const UnknownE
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5333,7 +5333,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSRadiationDamageEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSRadiationDamageEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5347,7 +5347,7 @@ void Unknown::BSTEventSource_BGSRadiationDamageEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5475,7 +5475,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HolotapeChatterEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HolotapeChatterEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5489,7 +5489,7 @@ void Unknown::BSTEventSource_HolotapeChatterEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5617,7 +5617,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HolotapePlayEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HolotapePlayEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5631,7 +5631,7 @@ void Unknown::BSTEventSource_HolotapePlayEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5759,7 +5759,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESActivateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESActivateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5773,7 +5773,7 @@ void Unknown::BSTEventSource_TESActivateEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5901,7 +5901,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5915,7 +5915,7 @@ void Unknown::BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(const Unknow
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6043,7 +6043,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESActorLocationChangeEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESActorLocationChangeEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6057,7 +6057,7 @@ void Unknown::BSTEventSource_TESActorLocationChangeEvent_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6185,7 +6185,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESBookReadEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESBookReadEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6199,7 +6199,7 @@ void Unknown::BSTEventSource_TESBookReadEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6327,7 +6327,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCellAttachDetachEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCellAttachDetachEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6341,7 +6341,7 @@ void Unknown::BSTEventSource_TESCellAttachDetachEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6469,7 +6469,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCellFullyLoadedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCellFullyLoadedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6483,7 +6483,7 @@ void Unknown::BSTEventSource_TESCellFullyLoadedEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6611,7 +6611,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6625,7 +6625,7 @@ void Unknown::BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6753,7 +6753,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCombatEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCombatEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6767,7 +6767,7 @@ void Unknown::BSTEventSource_TESCombatEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6895,7 +6895,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6909,7 +6909,7 @@ void Unknown::BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(const Unk
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7037,7 +7037,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCommandModeEnterEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCommandModeEnterEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7051,7 +7051,7 @@ void Unknown::BSTEventSource_TESCommandModeEnterEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7179,7 +7179,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCommandModeExitEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCommandModeExitEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7193,7 +7193,7 @@ void Unknown::BSTEventSource_TESCommandModeExitEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7321,7 +7321,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESCommandModeGiveCommandEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESCommandModeGiveCommandEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7335,7 +7335,7 @@ void Unknown::BSTEventSource_TESCommandModeGiveCommandEvent_Notify(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7463,7 +7463,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESConsciousnessEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESConsciousnessEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7477,7 +7477,7 @@ void Unknown::BSTEventSource_TESConsciousnessEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7605,7 +7605,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESContainerChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESContainerChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7619,7 +7619,7 @@ void Unknown::BSTEventSource_TESContainerChangedEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7747,7 +7747,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESDeathEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESDeathEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7761,7 +7761,7 @@ void Unknown::BSTEventSource_TESDeathEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7889,7 +7889,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESDeferredKillEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESDeferredKillEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7903,7 +7903,7 @@ void Unknown::BSTEventSource_TESDeferredKillEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8031,7 +8031,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESDestructionStageChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESDestructionStageChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8045,7 +8045,7 @@ void Unknown::BSTEventSource_TESDestructionStageChangedEvent_Notify(const Unknow
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8173,7 +8173,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESEnterBleedoutEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESEnterBleedoutEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8187,7 +8187,7 @@ void Unknown::BSTEventSource_TESEnterBleedoutEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8315,7 +8315,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESEnterSneakingEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESEnterSneakingEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8329,7 +8329,7 @@ void Unknown::BSTEventSource_TESEnterSneakingEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8457,7 +8457,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESEquipEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESEquipEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8471,7 +8471,7 @@ void Unknown::BSTEventSource_TESEquipEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8599,7 +8599,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESEscortWaitStartEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESEscortWaitStartEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8613,7 +8613,7 @@ void Unknown::BSTEventSource_TESEscortWaitStartEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8741,7 +8741,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESEscortWaitStopEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESEscortWaitStopEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8755,7 +8755,7 @@ void Unknown::BSTEventSource_TESEscortWaitStopEvent_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8883,7 +8883,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESExitFurnitureEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESExitFurnitureEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8897,7 +8897,7 @@ void Unknown::BSTEventSource_TESExitFurnitureEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9025,7 +9025,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESFormDeleteEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESFormDeleteEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9039,7 +9039,7 @@ void Unknown::BSTEventSource_TESFormDeleteEvent_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9167,7 +9167,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESFormIDRemapEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESFormIDRemapEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9181,7 +9181,7 @@ void Unknown::BSTEventSource_TESFormIDRemapEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9309,7 +9309,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESFurnitureEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESFurnitureEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9323,7 +9323,7 @@ void Unknown::BSTEventSource_TESFurnitureEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9451,7 +9451,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESGrabReleaseEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESGrabReleaseEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9465,7 +9465,7 @@ void Unknown::BSTEventSource_TESGrabReleaseEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9593,7 +9593,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESInitScriptEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESInitScriptEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9607,7 +9607,7 @@ void Unknown::BSTEventSource_TESInitScriptEvent_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9735,7 +9735,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESLimbCrippleEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESLimbCrippleEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9749,7 +9749,7 @@ void Unknown::BSTEventSource_TESLimbCrippleEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9877,7 +9877,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESLoadGameEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESLoadGameEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9891,7 +9891,7 @@ void Unknown::BSTEventSource_TESLoadGameEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10019,7 +10019,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESLocationClearedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESLocationClearedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10033,7 +10033,7 @@ void Unknown::BSTEventSource_TESLocationClearedEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10161,7 +10161,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESLockChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESLockChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10175,7 +10175,7 @@ void Unknown::BSTEventSource_TESLockChangedEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10303,7 +10303,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESMagicEffectApplyEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESMagicEffectApplyEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10317,7 +10317,7 @@ void Unknown::BSTEventSource_TESMagicEffectApplyEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10445,7 +10445,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESMagicWardHitEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESMagicWardHitEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10459,7 +10459,7 @@ void Unknown::BSTEventSource_TESMagicWardHitEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10587,7 +10587,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESObjectLoadedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESObjectLoadedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10601,7 +10601,7 @@ void Unknown::BSTEventSource_TESObjectLoadedEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10729,7 +10729,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESObjectREFRTranslationEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESObjectREFRTranslationEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10743,7 +10743,7 @@ void Unknown::BSTEventSource_TESObjectREFRTranslationEvent_Notify(const UnknownE
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -10871,7 +10871,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESOnPCDialogueTargetEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESOnPCDialogueTargetEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -10885,7 +10885,7 @@ void Unknown::BSTEventSource_TESOnPCDialogueTargetEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11013,7 +11013,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESOpenCloseEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESOpenCloseEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11027,7 +11027,7 @@ void Unknown::BSTEventSource_TESOpenCloseEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11155,7 +11155,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESPackageEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESPackageEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11169,7 +11169,7 @@ void Unknown::BSTEventSource_TESPackageEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11297,7 +11297,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESPerkEntryRunEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESPerkEntryRunEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11311,7 +11311,7 @@ void Unknown::BSTEventSource_TESPerkEntryRunEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11439,7 +11439,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESPickNewIdleEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESPickNewIdleEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11453,7 +11453,7 @@ void Unknown::BSTEventSource_TESPickNewIdleEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11581,7 +11581,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESPickpocketFailedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESPickpocketFailedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11595,7 +11595,7 @@ void Unknown::BSTEventSource_TESPickpocketFailedEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11723,7 +11723,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESQuestInitEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESQuestInitEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11737,7 +11737,7 @@ void Unknown::BSTEventSource_TESQuestInitEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -11865,7 +11865,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESQuestStageEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESQuestStageEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -11879,7 +11879,7 @@ void Unknown::BSTEventSource_TESQuestStageEvent_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12007,7 +12007,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESQuestStageItemDoneEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESQuestStageItemDoneEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12021,7 +12021,7 @@ void Unknown::BSTEventSource_TESQuestStageItemDoneEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12149,7 +12149,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESQuestStartStopEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESQuestStartStopEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12163,7 +12163,7 @@ void Unknown::BSTEventSource_TESQuestStartStopEvent_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12291,7 +12291,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESResetEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESResetEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12305,7 +12305,7 @@ void Unknown::BSTEventSource_TESResetEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12433,7 +12433,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESResolveNPCTemplatesEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESResolveNPCTemplatesEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12447,7 +12447,7 @@ void Unknown::BSTEventSource_TESResolveNPCTemplatesEvent_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12575,7 +12575,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSceneActionEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSceneActionEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12589,7 +12589,7 @@ void Unknown::BSTEventSource_TESSceneActionEvent_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12717,7 +12717,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSceneEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSceneEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12731,7 +12731,7 @@ void Unknown::BSTEventSource_TESSceneEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12859,7 +12859,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESScenePhaseEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESScenePhaseEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12873,7 +12873,7 @@ void Unknown::BSTEventSource_TESScenePhaseEvent_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13001,7 +13001,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSellEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSellEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13015,7 +13015,7 @@ void Unknown::BSTEventSource_TESSellEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13143,7 +13143,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSleepStartEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSleepStartEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13157,7 +13157,7 @@ void Unknown::BSTEventSource_TESSleepStartEvent_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13285,7 +13285,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSleepStopEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSleepStopEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13299,7 +13299,7 @@ void Unknown::BSTEventSource_TESSleepStopEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13427,7 +13427,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSpellCastEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSpellCastEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13441,7 +13441,7 @@ void Unknown::BSTEventSource_TESSpellCastEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13569,7 +13569,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESSwitchRaceCompleteEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESSwitchRaceCompleteEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13583,7 +13583,7 @@ void Unknown::BSTEventSource_TESSwitchRaceCompleteEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13711,7 +13711,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESTopicInfoEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESTopicInfoEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13725,7 +13725,7 @@ void Unknown::BSTEventSource_TESTopicInfoEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13853,7 +13853,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESTrackedStatsEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESTrackedStatsEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -13867,7 +13867,7 @@ void Unknown::BSTEventSource_TESTrackedStatsEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -13995,7 +13995,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESTrapHitEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESTrapHitEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14009,7 +14009,7 @@ void Unknown::BSTEventSource_TESTrapHitEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14137,7 +14137,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESTriggerEnterEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESTriggerEnterEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14151,7 +14151,7 @@ void Unknown::BSTEventSource_TESTriggerEnterEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14279,7 +14279,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESTriggerEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESTriggerEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14293,7 +14293,7 @@ void Unknown::BSTEventSource_TESTriggerEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14421,7 +14421,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESTriggerLeaveEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESTriggerLeaveEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14435,7 +14435,7 @@ void Unknown::BSTEventSource_TESTriggerLeaveEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14563,7 +14563,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESUniqueIDChangeEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESUniqueIDChangeEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14577,7 +14577,7 @@ void Unknown::BSTEventSource_TESUniqueIDChangeEvent_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14705,7 +14705,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESWaitStartEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESWaitStartEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14719,7 +14719,7 @@ void Unknown::BSTEventSource_TESWaitStartEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14847,7 +14847,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESWaitStopEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESWaitStopEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -14861,7 +14861,7 @@ void Unknown::BSTEventSource_TESWaitStopEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -14989,7 +14989,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TerminalMenuItemRunEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TerminalMenuItemRunEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -15003,7 +15003,7 @@ void Unknown::BSTEventSource_TerminalMenuItemRunEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -15131,7 +15131,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_WorkshopNPCTransferEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_WorkshopNPCTransferEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -15145,7 +15145,7 @@ void Unknown::BSTEventSource_WorkshopNPCTransferEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -15273,7 +15273,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESHitEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESHitEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -15287,7 +15287,7 @@ void Unknown::BSTEventSource_TESHitEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -15457,16 +15457,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSEventProcessedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BGSEventProcessedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -15511,15 +15511,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -15527,14 +15527,14 @@ void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -15542,11 +15542,11 @@ void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -15653,24 +15653,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     lock.Lock();
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -15733,16 +15733,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -15787,15 +15787,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -15803,14 +15803,14 @@ void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(EventSinkLists* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -15818,11 +15818,11 @@ void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(EventSinkLists* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -15883,16 +15883,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -15937,15 +15937,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -15953,14 +15953,14 @@ void BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -15968,11 +15968,11 @@ void BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16143,16 +16143,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -16197,15 +16197,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16213,14 +16213,14 @@ void BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16228,11 +16228,11 @@ void BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16322,16 +16322,16 @@ struct ObjectQueues
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(ObjectQueues* queues, WorldObject* object)
+void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(ObjectQueues* queues, WorldObject* pSink)
 {
-    if (!object)
+    if (!pSink)
         return;
 
     BSSpinLock_Lock(&queues->lock, 0);
     if (queues->useDeferred > 0)
     {
         WorldObjectArray* destination = &queues->deferred;
-        if (destination->Find(object) == uint32_t(-1))
+        if (destination->Find(pSink) == uint32_t(-1))
         {
             ArrayAllocation allocator(destination);
             uint32_t index = BSTArrayBase_AddUninitialized(&destination->count, &allocator, destination->capacity, sizeof(WorldObject*));
@@ -16339,14 +16339,14 @@ void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(ObjectQueues* queues, 
             {
                 WorldObject** slot = destination->entries + index;
                 if (slot)
-                    *slot = object;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         WorldObjectArray* destination = &queues->immediate;
-        if (destination->Find(object) == uint32_t(-1))
+        if (destination->Find(pSink) == uint32_t(-1))
         {
             ArrayAllocation allocator(destination);
             uint32_t index = BSTArrayBase_AddUninitialized(&destination->count, &allocator, destination->capacity, sizeof(WorldObject*));
@@ -16354,12 +16354,12 @@ void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(ObjectQueues* queues, 
             {
                 WorldObject** slot = destination->entries + index;
                 if (slot)
-                    *slot = object;
+                    *slot = pSink;
             }
         }
     }
 
-    uint32_t index = queues->removed.Find(object);
+    uint32_t index = queues->removed.Find(pSink);
     if (index != uint32_t(-1))
         queues->removed.EraseUnordered(index, 1);
 
@@ -16421,16 +16421,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -16475,15 +16475,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16491,14 +16491,14 @@ void BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16506,11 +16506,11 @@ void BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16555,15 +16555,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16571,14 +16571,14 @@ void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16586,11 +16586,11 @@ void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16675,9 +16675,9 @@ struct EntryRegistry
     void BSTEventSource_HolotapeChatterEvent_RegisterSink(Entry* entry);
 };
 
-void EntryRegistry::BSTEventSource_HolotapeChatterEvent_RegisterSink(Entry* entry)
+void EntryRegistry::BSTEventSource_HolotapeChatterEvent_RegisterSink(Entry* pSink)
 {
-    if (!entry)
+    if (!pSink)
     {
         return;
     }
@@ -16686,33 +16686,33 @@ void EntryRegistry::BSTEventSource_HolotapeChatterEvent_RegisterSink(Entry* entr
     if (activateImmediately > 0)
     {
         EntryArray& list = active;
-        if (list.Find(entry) == static_cast<uint32_t>(-1))
+        if (list.Find(pSink) == static_cast<uint32_t>(-1))
         {
             AllocatorFunctor reserve(&list);
             uint32_t index = BSTArrayBase_AddUninitialized(&list.size, &reserve, list.capacity, sizeof(Entry*));
             Entry** slot;
             if (index != static_cast<uint32_t>(-1) && (slot = list.entries + index))
             {
-                *slot = entry;
+                *slot = pSink;
             }
         }
     }
     else
     {
         EntryArray& list = pending;
-        if (list.Find(entry) == static_cast<uint32_t>(-1))
+        if (list.Find(pSink) == static_cast<uint32_t>(-1))
         {
             AllocatorFunctor reserve(&list);
             uint32_t index = BSTArrayBase_AddUninitialized(&list.size, &reserve, list.capacity, sizeof(Entry*));
             Entry** slot;
             if (index != static_cast<uint32_t>(-1) && (slot = list.entries + index))
             {
-                *slot = entry;
+                *slot = pSink;
             }
         }
     }
 
-    uint32_t index = retained.Find(entry);
+    uint32_t index = retained.Find(pSink);
     if (index != static_cast<uint32_t>(-1))
     {
         retained.RemoveFast(index, 1);
@@ -16775,16 +16775,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_HolotapePlayEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_HolotapePlayEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -16829,15 +16829,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESActivateEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESActivateEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16845,14 +16845,14 @@ void BSTEventSource_TESActivateEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16860,11 +16860,11 @@ void BSTEventSource_TESActivateEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16960,16 +16960,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	long count = lists->lock.lockCount;
@@ -17040,16 +17040,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESActorLocationChangeEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESActorLocationChangeEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17094,15 +17094,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESBookReadEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESBookReadEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17110,14 +17110,14 @@ void BSTEventSource_TESBookReadEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17125,11 +17125,11 @@ void BSTEventSource_TESBookReadEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17190,16 +17190,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESCellAttachDetachEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESCellAttachDetachEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17244,15 +17244,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESCellFullyLoadedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESCellFullyLoadedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17260,14 +17260,14 @@ void BSTEventSource_TESCellFullyLoadedEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17275,11 +17275,11 @@ void BSTEventSource_TESCellFullyLoadedEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17340,16 +17340,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESCellReadyToApplyDecalsEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESCellReadyToApplyDecalsEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17394,15 +17394,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESCombatEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESCombatEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17410,14 +17410,14 @@ void BSTEventSource_TESCombatEvent_RegisterSink(EventSinkLists* source, void* si
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17425,11 +17425,11 @@ void BSTEventSource_TESCombatEvent_RegisterSink(EventSinkLists* source, void* si
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17490,16 +17490,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17544,15 +17544,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESCommandModeEnterEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESCommandModeEnterEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17560,14 +17560,14 @@ void BSTEventSource_TESCommandModeEnterEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17575,11 +17575,11 @@ void BSTEventSource_TESCommandModeEnterEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17624,15 +17624,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESCommandModeExitEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESCommandModeExitEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17640,14 +17640,14 @@ void BSTEventSource_TESCommandModeExitEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17655,11 +17655,11 @@ void BSTEventSource_TESCommandModeExitEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17720,16 +17720,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17774,15 +17774,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESConsciousnessEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESConsciousnessEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17790,14 +17790,14 @@ void BSTEventSource_TESConsciousnessEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17805,11 +17805,11 @@ void BSTEventSource_TESConsciousnessEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17870,16 +17870,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESContainerChangedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESContainerChangedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17924,15 +17924,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESDeathEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESDeathEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17940,14 +17940,14 @@ void BSTEventSource_TESDeathEvent_RegisterSink(EventSinkLists* source, void* sin
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17955,11 +17955,11 @@ void BSTEventSource_TESDeathEvent_RegisterSink(EventSinkLists* source, void* sin
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18020,16 +18020,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESDeferredKillEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESDeferredKillEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -18074,15 +18074,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18090,14 +18090,14 @@ void BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(EventSinkLists*
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18105,11 +18105,11 @@ void BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(EventSinkLists*
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18154,15 +18154,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESEnterBleedoutEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESEnterBleedoutEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18170,14 +18170,14 @@ void BSTEventSource_TESEnterBleedoutEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18185,11 +18185,11 @@ void BSTEventSource_TESEnterBleedoutEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18250,16 +18250,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESEnterSneakingEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESEnterSneakingEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -18304,15 +18304,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESEquipEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESEquipEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18320,14 +18320,14 @@ void BSTEventSource_TESEquipEvent_RegisterSink(EventSinkLists* source, void* sin
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18335,11 +18335,11 @@ void BSTEventSource_TESEquipEvent_RegisterSink(EventSinkLists* source, void* sin
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18400,16 +18400,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESEscortWaitStartEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESEscortWaitStartEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -18454,15 +18454,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESEscortWaitStopEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESEscortWaitStopEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18470,14 +18470,14 @@ void BSTEventSource_TESEscortWaitStopEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18485,11 +18485,11 @@ void BSTEventSource_TESEscortWaitStopEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18550,16 +18550,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESExitFurnitureEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESExitFurnitureEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -18604,15 +18604,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESFormDeleteEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESFormDeleteEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18620,14 +18620,14 @@ void BSTEventSource_TESFormDeleteEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18635,11 +18635,11 @@ void BSTEventSource_TESFormDeleteEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18684,15 +18684,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESFormIDRemapEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESFormIDRemapEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18700,14 +18700,14 @@ void BSTEventSource_TESFormIDRemapEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18715,11 +18715,11 @@ void BSTEventSource_TESFormIDRemapEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18780,16 +18780,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESFurnitureEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESFurnitureEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -18834,15 +18834,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESGrabReleaseEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESGrabReleaseEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18850,14 +18850,14 @@ void BSTEventSource_TESGrabReleaseEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -18865,11 +18865,11 @@ void BSTEventSource_TESGrabReleaseEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -18930,16 +18930,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESInitScriptEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESInitScriptEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -19024,9 +19024,9 @@ struct EntryRegistry
     void BSTEventSource_TESLimbCrippleEvent_RegisterSink(Entry* entry);
 };
 
-void EntryRegistry::BSTEventSource_TESLimbCrippleEvent_RegisterSink(Entry* entry)
+void EntryRegistry::BSTEventSource_TESLimbCrippleEvent_RegisterSink(Entry* pSink)
 {
-    if (!entry)
+    if (!pSink)
     {
         return;
     }
@@ -19035,33 +19035,33 @@ void EntryRegistry::BSTEventSource_TESLimbCrippleEvent_RegisterSink(Entry* entry
     if (activateImmediately > 0)
     {
         EntryArray& list = active;
-        if (list.Find(entry) == static_cast<uint32_t>(-1))
+        if (list.Find(pSink) == static_cast<uint32_t>(-1))
         {
             AllocatorFunctor reserve(&list);
             uint32_t index = BSTArrayBase_AddUninitialized(&list.size, &reserve, list.capacity, sizeof(Entry*));
             Entry** slot;
             if (index != static_cast<uint32_t>(-1) && (slot = list.entries + index))
             {
-                *slot = entry;
+                *slot = pSink;
             }
         }
     }
     else
     {
         EntryArray& list = pending;
-        if (list.Find(entry) == static_cast<uint32_t>(-1))
+        if (list.Find(pSink) == static_cast<uint32_t>(-1))
         {
             AllocatorFunctor reserve(&list);
             uint32_t index = BSTArrayBase_AddUninitialized(&list.size, &reserve, list.capacity, sizeof(Entry*));
             Entry** slot;
             if (index != static_cast<uint32_t>(-1) && (slot = list.entries + index))
             {
-                *slot = entry;
+                *slot = pSink;
             }
         }
     }
 
-    uint32_t index = retained.Find(entry);
+    uint32_t index = retained.Find(pSink);
     if (index != static_cast<uint32_t>(-1))
     {
         retained.RemoveFast(index, 1);
@@ -19108,15 +19108,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESLoadGameEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESLoadGameEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19124,14 +19124,14 @@ void BSTEventSource_TESLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19139,11 +19139,11 @@ void BSTEventSource_TESLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -19204,16 +19204,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESLocationClearedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESLocationClearedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -19258,15 +19258,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESLockChangedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESLockChangedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19274,14 +19274,14 @@ void BSTEventSource_TESLockChangedEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19289,11 +19289,11 @@ void BSTEventSource_TESLockChangedEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -19354,16 +19354,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -19408,15 +19408,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESMagicWardHitEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESMagicWardHitEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19424,14 +19424,14 @@ void BSTEventSource_TESMagicWardHitEvent_RegisterSink(EventSinkLists* source, vo
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19439,11 +19439,11 @@ void BSTEventSource_TESMagicWardHitEvent_RegisterSink(EventSinkLists* source, vo
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -19488,15 +19488,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESObjectLoadedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESObjectLoadedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19504,14 +19504,14 @@ void BSTEventSource_TESObjectLoadedEvent_RegisterSink(EventSinkLists* source, vo
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19519,11 +19519,11 @@ void BSTEventSource_TESObjectLoadedEvent_RegisterSink(EventSinkLists* source, vo
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -19584,16 +19584,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -19638,15 +19638,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19654,14 +19654,14 @@ void BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19669,11 +19669,11 @@ void BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -19734,16 +19734,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESOpenCloseEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESOpenCloseEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -19788,15 +19788,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESPackageEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESPackageEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19804,14 +19804,14 @@ void BSTEventSource_TESPackageEvent_RegisterSink(EventSinkLists* source, void* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19819,11 +19819,11 @@ void BSTEventSource_TESPackageEvent_RegisterSink(EventSinkLists* source, void* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -19884,16 +19884,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESPerkEntryRunEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESPerkEntryRunEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -19938,15 +19938,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESPickNewIdleEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESPickNewIdleEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19954,14 +19954,14 @@ void BSTEventSource_TESPickNewIdleEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -19969,11 +19969,11 @@ void BSTEventSource_TESPickNewIdleEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20018,15 +20018,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESPickpocketFailedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESPickpocketFailedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20034,14 +20034,14 @@ void BSTEventSource_TESPickpocketFailedEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20049,11 +20049,11 @@ void BSTEventSource_TESPickpocketFailedEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20114,16 +20114,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESQuestInitEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESQuestInitEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -20168,15 +20168,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESQuestStageEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESQuestStageEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20184,14 +20184,14 @@ void BSTEventSource_TESQuestStageEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20199,11 +20199,11 @@ void BSTEventSource_TESQuestStageEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20264,16 +20264,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -20318,15 +20318,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESQuestStartStopEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESQuestStartStopEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20334,14 +20334,14 @@ void BSTEventSource_TESQuestStartStopEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20349,11 +20349,11 @@ void BSTEventSource_TESQuestStartStopEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20414,16 +20414,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESResetEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESResetEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -20468,15 +20468,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20484,14 +20484,14 @@ void BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20499,11 +20499,11 @@ void BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20548,15 +20548,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESSceneActionEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESSceneActionEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20564,14 +20564,14 @@ void BSTEventSource_TESSceneActionEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20579,11 +20579,11 @@ void BSTEventSource_TESSceneActionEvent_RegisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20644,16 +20644,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESSceneEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESSceneEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -20698,15 +20698,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESScenePhaseEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESScenePhaseEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20714,14 +20714,14 @@ void BSTEventSource_TESScenePhaseEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20729,11 +20729,11 @@ void BSTEventSource_TESScenePhaseEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20794,16 +20794,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESSellEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESSellEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -20848,15 +20848,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESSleepStartEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESSleepStartEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20864,14 +20864,14 @@ void BSTEventSource_TESSleepStartEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -20879,11 +20879,11 @@ void BSTEventSource_TESSleepStartEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -20944,16 +20944,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESSleepStopEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESSleepStopEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -20998,15 +20998,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESSpellCastEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESSpellCastEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21014,14 +21014,14 @@ void BSTEventSource_TESSpellCastEvent_RegisterSink(EventSinkLists* source, void*
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21029,11 +21029,11 @@ void BSTEventSource_TESSpellCastEvent_RegisterSink(EventSinkLists* source, void*
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -21078,15 +21078,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21094,14 +21094,14 @@ void BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21109,11 +21109,11 @@ void BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -21174,16 +21174,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESTopicInfoEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESTopicInfoEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21228,15 +21228,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESTrackedStatsEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESTrackedStatsEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21244,14 +21244,14 @@ void BSTEventSource_TESTrackedStatsEvent_RegisterSink(EventSinkLists* source, vo
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21259,11 +21259,11 @@ void BSTEventSource_TESTrackedStatsEvent_RegisterSink(EventSinkLists* source, vo
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -21324,16 +21324,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESTrapHitEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESTrapHitEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21383,36 +21383,36 @@ struct EntryRegistry
 
 // Drops the entry from the active list and files it in the retained list, or in
 // the inactive list when retaining is off. Runs under the registry lock.
-void BSTEventSource_TESTriggerEnterEvent_RegisterSink(EntryRegistry* registry, Entry* entry)
+void BSTEventSource_TESTriggerEnterEvent_RegisterSink(EntryRegistry* registry, Entry* pSink)
 {
-    if (!entry)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&registry->lock, 0);
     if (registry->retainMode > 0)
     {
         EntryArray* list = &registry->retained;
-        if (list->Find(entry) == static_cast<uint32_t>(-1))
+        if (list->Find(pSink) == static_cast<uint32_t>(-1))
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(list);
             uint32_t slotIndex = list->AddUninitialized(reserve, list->capacity, sizeof(Entry*));
             Entry** slot;
             if (slotIndex != static_cast<uint32_t>(-1) && (slot = list->Items() + slotIndex))
-                *slot = entry;
+                *slot = pSink;
         }
     }
     else
     {
         EntryArray* list = &registry->inactive;
-        if (list->Find(entry) == static_cast<uint32_t>(-1))
+        if (list->Find(pSink) == static_cast<uint32_t>(-1))
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(list);
             uint32_t slotIndex = list->AddUninitialized(reserve, list->capacity, sizeof(Entry*));
             Entry** slot;
             if (slotIndex != static_cast<uint32_t>(-1) && (slot = list->Items() + slotIndex))
-                *slot = entry;
+                *slot = pSink;
         }
     }
-    uint32_t index = registry->active.Find(entry);
+    uint32_t index = registry->active.Find(pSink);
     if (index != static_cast<uint32_t>(-1))
         registry->active.RemoveFast(index, 1);
 
@@ -21470,15 +21470,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESTriggerEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESTriggerEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21486,14 +21486,14 @@ void BSTEventSource_TESTriggerEvent_RegisterSink(EventSinkLists* source, void* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21501,11 +21501,11 @@ void BSTEventSource_TESTriggerEvent_RegisterSink(EventSinkLists* source, void* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -21566,16 +21566,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESTriggerLeaveEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESTriggerLeaveEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21620,15 +21620,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21636,14 +21636,14 @@ void BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -21651,11 +21651,11 @@ void BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -21716,16 +21716,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESWaitStartEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESWaitStartEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21786,16 +21786,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESWaitStopEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESWaitStopEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21856,16 +21856,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21926,16 +21926,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -21996,16 +21996,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESHitEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_TESHitEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -22022,12 +22022,12 @@ struct BSTEventSinkBGSEventProcessedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSEventProcessedEventPtrArray::BSTArray_RemoveFast_BGSEventProcessedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSEventProcessedEventPtrArray::BSTArray_RemoveFast_BGSEventProcessedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSEventProcessedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSEventProcessedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSEventProcessedEvent
 
@@ -22041,12 +22041,12 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_RemoveFast_BGSLocationLoadedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_RemoveFast_BGSLocationLoadedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSLocationLoadedEvent
 
@@ -22060,12 +22060,12 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss
 
@@ -22079,12 +22079,12 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent
 
@@ -22098,12 +22098,12 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent
 
@@ -22117,12 +22117,12 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_RemoveFast_BGSOnPlayerFallLongDistances(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_RemoveFast_BGSOnPlayerFallLongDistances(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerFallLongDistances
 
@@ -22136,12 +22136,12 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent
 
@@ -22155,12 +22155,12 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent
 
@@ -22174,12 +22174,12 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent
 
@@ -22193,12 +22193,12 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerModRobotEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerModRobotEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerModRobotEvent
 
@@ -22212,12 +22212,12 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent
 
@@ -22231,12 +22231,12 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent
 
@@ -22250,12 +22250,12 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable
 
@@ -22269,12 +22269,12 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_RemoveFast_BGSRadiationDamageEvent(uint32_t index, uint32_t count)
+void BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_RemoveFast_BGSRadiationDamageEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSRadiationDamageEvent
 
@@ -22288,12 +22288,12 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_RemoveFast_HolotapeChatterEvent(uint32_t index, uint32_t count)
+void BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_RemoveFast_HolotapeChatterEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkHolotapeChatterEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkHolotapeChatterEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_HolotapeChatterEvent
 
@@ -22307,12 +22307,12 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkHolotapePlayEventPtrArray::BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkHolotapePlayEventPtrArray::BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkHolotapePlayEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkHolotapePlayEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22326,12 +22326,12 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESActivateEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESActivateEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22345,12 +22345,12 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent
 
@@ -22364,12 +22364,12 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_RemoveFast_TESActorLocationChangeEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_RemoveFast_TESActorLocationChangeEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESActorLocationChangeEvent
 
@@ -22383,12 +22383,12 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESBookReadEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESBookReadEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22402,12 +22402,12 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_RemoveFast_TESCellAttachDetachEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_RemoveFast_TESCellAttachDetachEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCellAttachDetachEvent
 
@@ -22421,12 +22421,12 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_RemoveFast_TESCellFullyLoadedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_RemoveFast_TESCellFullyLoadedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCellFullyLoadedEvent
 
@@ -22440,12 +22440,12 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent
 
@@ -22459,12 +22459,12 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCombatEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCombatEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22478,12 +22478,12 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent
 
@@ -22497,12 +22497,12 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_RemoveFast_TESCommandModeEnterEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_RemoveFast_TESCommandModeEnterEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeEnterEvent
 
@@ -22516,12 +22516,12 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_RemoveFast_TESCommandModeExitEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_RemoveFast_TESCommandModeExitEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeExitEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeExitEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeExitEvent
 
@@ -22535,12 +22535,12 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_RemoveFast_TESCommandModeGiveCommandEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_RemoveFast_TESCommandModeGiveCommandEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeGiveCommandEvent
 
@@ -22554,12 +22554,12 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_RemoveFast_TESConsciousnessEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_RemoveFast_TESConsciousnessEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESConsciousnessEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESConsciousnessEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESConsciousnessEvent
 
@@ -22573,12 +22573,12 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_RemoveFast_TESContainerChangedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_RemoveFast_TESContainerChangedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESContainerChangedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESContainerChangedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESContainerChangedEvent
 
@@ -22592,12 +22592,12 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESDeathEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESDeathEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22611,12 +22611,12 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_RemoveFast_TESDeferredKillEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_RemoveFast_TESDeferredKillEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESDeferredKillEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESDeferredKillEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESDeferredKillEvent
 
@@ -22630,12 +22630,12 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_RemoveFast_TESDestructionStageChangedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_RemoveFast_TESDestructionStageChangedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESDestructionStageChangedEvent
 
@@ -22649,12 +22649,12 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_RemoveFast_TESEnterBleedoutEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_RemoveFast_TESEnterBleedoutEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEnterBleedoutEvent
 
@@ -22668,12 +22668,12 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_RemoveFast_TESEnterSneakingEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_RemoveFast_TESEnterSneakingEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEnterSneakingEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESEnterSneakingEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEnterSneakingEvent
 
@@ -22687,12 +22687,12 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEquipEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESEquipEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22706,12 +22706,12 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_RemoveFast_TESEscortWaitStartEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_RemoveFast_TESEscortWaitStartEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEscortWaitStartEvent
 
@@ -22725,12 +22725,12 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_RemoveFast_TESEscortWaitStopEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_RemoveFast_TESEscortWaitStopEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEscortWaitStopEvent
 
@@ -22744,12 +22744,12 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_RemoveFast_TESExitFurnitureEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_RemoveFast_TESExitFurnitureEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESExitFurnitureEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESExitFurnitureEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESExitFurnitureEvent
 
@@ -22763,12 +22763,12 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_RemoveFast_TESFormDeleteEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_RemoveFast_TESFormDeleteEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESFormDeleteEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESFormDeleteEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESFormDeleteEvent
 
@@ -22782,12 +22782,12 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_RemoveFast_TESFormIDRemapEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_RemoveFast_TESFormIDRemapEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESFormIDRemapEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESFormIDRemapEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESFormIDRemapEvent
 
@@ -22801,12 +22801,12 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESFurnitureEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESFurnitureEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22820,12 +22820,12 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_RemoveFast_TESGrabReleaseEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_RemoveFast_TESGrabReleaseEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESGrabReleaseEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESGrabReleaseEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESGrabReleaseEvent
 
@@ -22839,12 +22839,12 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESInitScriptEventPtrArray::BSTArray_RemoveFast_TESInitScriptEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESInitScriptEventPtrArray::BSTArray_RemoveFast_TESInitScriptEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESInitScriptEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESInitScriptEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESInitScriptEvent
 
@@ -22858,12 +22858,12 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_RemoveFast_TESLimbCrippleEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_RemoveFast_TESLimbCrippleEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLimbCrippleEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESLimbCrippleEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESLimbCrippleEvent
 
@@ -22877,12 +22877,12 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLoadGameEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESLoadGameEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -22896,12 +22896,12 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_RemoveFast_TESLocationClearedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_RemoveFast_TESLocationClearedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLocationClearedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESLocationClearedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESLocationClearedEvent
 
@@ -22915,12 +22915,12 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLockChangedEventPtrArray::BSTArray_RemoveFast_TESLockChangedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESLockChangedEventPtrArray::BSTArray_RemoveFast_TESLockChangedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLockChangedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESLockChangedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESLockChangedEvent
 
@@ -22934,11 +22934,11 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_RemoveFast_TESMagicEffectApplyEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_RemoveFast_TESMagicEffectApplyEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESMagicEffectApplyEvent

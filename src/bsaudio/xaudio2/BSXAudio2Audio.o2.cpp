@@ -82,7 +82,7 @@ struct ElementArray : public BSTSmallArrayHeapAllocator<0x80>
     uint32_t BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const XAudio2Monitor* source);
 };
 
-uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const XAudio2Monitor* source)
+uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const XAudio2Monitor* aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x80> > functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(XAudio2Monitor));
@@ -91,8 +91,8 @@ uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Ad
         XAudio2Monitor* element = &((XAudio2Monitor*)GetData())[index];
         if (element)
         {
-            element->pDSP = source->pDSP;
-            element->pSubmixVoice = source->pSubmixVoice;
+            element->pDSP = aValue->pDSP;
+            element->pSubmixVoice = aValue->pSubmixVoice;
         }
     }
     return index;
@@ -154,10 +154,10 @@ struct ScrapArray_141af4720 : public BSScrapArrayAllocator, public BSTArrayBase
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
 
-void ScrapArray_141af4720::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize(uint32_t newCapacity)
+void ScrapArray_141af4720::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, cap, newCapacity, 0xc);
+    BSTArrayBase_SetAllocSize(this, functor, cap, aiAllocSize, 0xc);
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize

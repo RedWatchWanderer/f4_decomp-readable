@@ -118,12 +118,12 @@ void PipboySpecialMenu::UpdateData()
 {
     PipboyDataManager* const manager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
     ScopedSpecialHeap heap;
-    Value list;
-    Value entry;
-    menuObject->GetMember("SPECIALList", &list);
-    if (list.GetType() == Value::kArray) {
-        unsigned movieIndex = 0;
-        UpdateSpecialEntry update = {list, movieIndex, entry};
+    Value SpecialArrayObj;
+    Value SpecialObj;
+    menuObject->GetMember("SPECIALList", &SpecialArrayObj);
+    if (SpecialArrayObj.GetType() == Value::kArray) {
+        unsigned uiindex = 0;
+        UpdateSpecialEntry update = {SpecialArrayObj, uiindex, SpecialObj};
         for (unsigned index = 0; index < manager->special.entries->GetSize(); ++index) {
             update.PipboySpecialMenu_lambda_6d65ffce_operator_call((*manager->special.entries)[index]);
         }
@@ -339,13 +339,13 @@ struct ElementContext
     Value* element;           // 10
 };
 
-int PipboySpecialMenu_lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyObject* object)
+int PipboySpecialMenu_lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyObject* arSpecial)
 {
     Scaleform_GFx_Value_ObjectInterface_GetElement(ctx->list->pObjectInterface, ctx->list->value.pData, *ctx->index, ctx->element);
-    ctx->element->SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(object, PipboySpecialData_SpecialNameKeySC)->GetValue()).c_str());
-    ctx->element->SetMember("value", FindMember<int32_t>(object, PipboySpecialData_SpecialValueKeySC)->value);
-    ctx->element->SetMember("modifier", FindMember<int32_t>(object, PipboySpecialData_SpecialModifierKeySC)->value);
-    ctx->element->SetMember("description", OwnedText(FindMember<TextBuffer>(object, PipboySpecialData_SpecialDescriptionKeySC)->value).c_str());
+    ctx->element->SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(arSpecial, PipboySpecialData_SpecialNameKeySC)->GetValue()).c_str());
+    ctx->element->SetMember("value", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialValueKeySC)->value);
+    ctx->element->SetMember("modifier", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialModifierKeySC)->value);
+    ctx->element->SetMember("description", OwnedText(FindMember<TextBuffer>(arSpecial, PipboySpecialData_SpecialDescriptionKeySC)->value).c_str());
     ++*ctx->index;
     return 1;
 }

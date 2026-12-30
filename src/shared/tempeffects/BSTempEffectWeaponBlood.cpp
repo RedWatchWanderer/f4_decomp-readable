@@ -35,10 +35,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -95,14 +95,14 @@ void ProcessLists_AddTempEffect(void*, void*);
 void BSShaderUtil_EnableBloodDecalGeometry(void*, unsigned char);
 void BSShaderUtil_SetWeaponBloodAmount(void*, float);
 
-void* BSTempEffectWeaponBlood_ctor(BSTempEffectWeaponBlood* apArg1, float apArg2, NiAVObject* apArg3)
+void* BSTempEffectWeaponBlood_ctor(BSTempEffectWeaponBlood* apArg1, float afLifetime, NiAVObject* apWeapon)
 {
-    BSTempEffect_ctor_TESObjectCELL(apArg1, 0, apArg2);
+    BSTempEffect_ctor_TESObjectCELL(apArg1, 0, afLifetime);
     apArg1->m0 = BSTempEffectWeaponBlood_vftable;
-    (&apArg1->spWeapon)[0] = apArg3;
-    if (apArg3 != 0)
+    (&apArg1->spWeapon)[0] = apWeapon;
+    if (apWeapon != 0)
     {
-        _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
+        _InterlockedIncrement((long*)&apWeapon->m_uiRefCount);
     }
     void* value = apArg1->spWeapon;
     apArg1->fBloodAmount = 0;
@@ -451,10 +451,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 }   // namespace ns_BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood
@@ -472,11 +472,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood
 
@@ -524,14 +524,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140739580
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -699,17 +699,17 @@ struct HashTable
     bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
 };
 
-bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out)
+bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
 {
     HashEntry* found = 0;
-    if (entries)
+    if (apTable)
     {
-        HashEntry* entry = &entries[hash & (capacity - 1)];
+        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     found = entry;
                     break;
@@ -720,7 +720,7 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
     }
     bool result = found != 0;
     if (result)
-        out = found->value;
+        aValue = found->value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood
@@ -793,7 +793,7 @@ struct HashMap
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap::BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries)
+void HashMap::BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood(void (*aFunctor)(HashMapEntry*, RefPointer*), bool abFreeMemory)
 {
 	if (m_entries)
 	{
@@ -803,14 +803,14 @@ void HashMap::BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood(void (*a_vis
 			--count;
 			if (entry->m_next)
 			{
-				a_visit(entry, &entry->m_value);
+				aFunctor(entry, &entry->m_value);
 				BSTempEffectWeaponBlood* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
 			}
 		}
-		if (a_freeEntries)
+		if (abFreeMemory)
 		{
 			HashMapEntry* entries = m_entries;
 			GetMemoryManager().Deallocate(entries, false);
@@ -879,19 +879,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1407398c0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -905,7 +905,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -913,7 +913,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -945,10 +945,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_NiAVObject_NiPointer_BSTempEffectWeaponBlood_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_NiAVObject_NiPointer_BSTempEffectWeaponBlood_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
 {
-    const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
+    const uint32_t hash = HashKey(*aKey);
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood(table);
     }
 }
@@ -1149,13 +1149,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood
 
@@ -1169,12 +1169,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSTempEffectWeaponBlood(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSTempEffectWeaponBlood(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTempEffectWeaponBlood
 
@@ -1205,9 +1205,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BSTempEffectWeaponBlood(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_BSTempEffectWeaponBlood(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSTempEffectWeaponBlood
 
@@ -1230,18 +1230,18 @@ struct ScatterTable
     ScatterEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood_2(ScatterEntry* buckets, uint32_t hash, const void* const& key);
 };
 
-ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood_2(ScatterEntry* buckets, uint32_t hash, const void* const& key)
+ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood_2(ScatterEntry* apTable, uint32_t aHashValue, const void* const& aKey)
 {
     ScatterEntry* result = 0;
-    if (buckets)
+    if (apTable)
     {
-        const size_t index = static_cast<size_t>(capacity - 1) & hash;
-        ScatterEntry* entry = buckets + index;
+        const size_t index = static_cast<size_t>(capacity - 1) & aHashValue;
+        ScatterEntry* entry = apTable + index;
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -1297,13 +1297,13 @@ struct ProbeCursor {
 
 // Walks the probe array backwards until it finds a vacant slot, then returns
 // that slot and consumes one from the remaining-free count.
-ProbeSlot* BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood(ProbeCursor* cursor, ProbeSlot* slots) {
+ProbeSlot* BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood(ProbeCursor* cursor, ProbeSlot* apTable) {
     ProbeSlot* found = nullptr;
     if (cursor->remaining != 0) {
         uint32_t mask = cursor->length - 1;
         while (found == nullptr) {
             cursor->index = (cursor->index - 1) & mask;
-            ProbeSlot* slot = &slots[cursor->index];
+            ProbeSlot* slot = &apTable[cursor->index];
             if (slot->key == nullptr)
                 found = slot;
         }
@@ -1326,10 +1326,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSTempEffectWeaponBlood(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSTempEffectWeaponBlood(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSTempEffectWeaponBlood
@@ -1505,13 +1505,13 @@ struct Registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(Table* table, Entry* entries, uint32_t hash, const uint64_t* key, bool* removedValue);
 
-bool BSTHashMapBase_Remove_BSTempEffectWeaponBlood(Registry* registry, const uint64_t* key)
+bool BSTHashMapBase_Remove_BSTempEffectWeaponBlood(Registry* registry, const uint64_t* aKey)
 {
     uint32_t hash;
     Table* table = &registry->table;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool removedValue;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(table, table->entries, hash, key, &removedValue);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(table, table->entries, hash, aKey, &removedValue);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSTempEffectWeaponBlood
 
@@ -1519,10 +1519,10 @@ bool BSTHashMapBase_Remove_BSTempEffectWeaponBlood(Registry* registry, const uin
 namespace ns_BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood
 
@@ -1567,12 +1567,12 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBloo
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObject(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObject(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[hash & (capacity - 1)];
+        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
             bucket->next = sentinel;
             --freeCount;
         } else {
@@ -1581,7 +1581,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObje
             BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
                 freeSlot->next = bucket->next;
                 bucket->next = freeSlot;
             } else {
@@ -1590,7 +1590,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObje
                 }
                 memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
                 home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
                 bucket->next = sentinel;
             }
         }
@@ -1606,13 +1606,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject

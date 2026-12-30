@@ -61,9 +61,9 @@ struct Sink {
     virtual void apply(__int64 target, float amount);
 };
 
-void Actor_RestoreHealth(__int64 obj, float x)
+void Actor_RestoreHealth(__int64 obj, float afSecondsElapsed)
 {
-    unsigned char flag = Actor_UpdateRegenDelay(obj, *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance(obj) + 0xd8), x);
+    unsigned char flag = Actor_UpdateRegenDelay(obj, *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance(obj) + 0xd8), afSecondsElapsed);
     __int64 ptr = *(__int64 *)&((fields::Actor *)obj)->pCurrentProcess;
     if (ptr != 0) {
         __int64 ptr2 = *(__int64*)(ptr + 0x58);
@@ -74,7 +74,7 @@ void Actor_RestoreHealth(__int64 obj, float x)
                     __int64 value2 = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
                     float f = Actor_GetRestoreActorValueRate(obj, value2);
                     if (!(f <= (float)0))
-                        ((Sink*)(obj + 0x58))->apply(value2, f * x);
+                        ((Sink*)(obj + 0x58))->apply(value2, f * afSecondsElapsed);
                 }
             }
         }
@@ -288,24 +288,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x140df7140
-void Actor::ModActorValue(ACTOR_VALUE_MODIFIER type, const ActorValueInfo& value, float amount, Actor* source)
+void Actor::ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo& arInfo, float afDelta, Actor* apSource)
 {
-    Modifiers* local = GetLocalModifiers(value);
-    Modifiers* modifiers = local ? local : const_cast<Modifiers*>(actorValues.GetModifiers(value));
-    if (!modifiers && amount != 0.0f) {
-        local = GetLocalModifiers(value);
-        modifiers = local ? local : actorValues.AddModifiers(value);
+    Modifiers* local = GetLocalModifiers(arInfo);
+    Modifiers* modifiers = local ? local : const_cast<Modifiers*>(actorValues.GetModifiers(arInfo));
+    if (!modifiers && afDelta != 0.0f) {
+        local = GetLocalModifiers(arInfo);
+        modifiers = local ? local : actorValues.AddModifiers(arInfo);
     }
     if (!modifiers) {
         return;
     }
 
-    if (type == AVM_DAMAGE) {
-        amount = vtable->AdjustDamageModifier(this, value, amount);
+    if (aeModifier == AVM_DAMAGE) {
+        afDelta = vtable->AdjustDamageModifier(this, arInfo, afDelta);
     }
-    float total = amount + modifiers->values[type];
-    if (type == AVM_DAMAGE) {
-        if (value.DamageCanBePositive()) {
+    float total = afDelta + modifiers->values[aeModifier];
+    if (aeModifier == AVM_DAMAGE) {
+        if (arInfo.DamageCanBePositive()) {
             if (total >= 0.0f) {
                 goto checkEpsilon;
             }
@@ -321,13 +321,13 @@ checkEpsilon:
         total = 0.0f;
     }
 
-    ModActorValueFunctor change = {modifiers, type, total};
-    AlterActorValue(value, change, source);
-    if (&value == ActorValue::QInstance().health && amount < 0.0f) {
-        vtable->OnHealthDamage(this, source, amount);
+    ModActorValueFunctor procedure = {modifiers, aeModifier, total};
+    AlterActorValue(arInfo, procedure, apSource);
+    if (&arInfo == ActorValue::QInstance().health && afDelta < 0.0f) {
+        vtable->OnHealthDamage(this, apSource, afDelta);
     }
-    if (modifiers->GetAllZero() && !GetLocalModifiers(value)) {
-        actorValues.DeleteModifiers(value);
+    if (modifiers->GetAllZero() && !GetLocalModifiers(arInfo)) {
+        actorValues.DeleteModifiers(arInfo);
     }
 }
 }   // namespace ns_Actor_ModActorValue_Actor_ActorValueOwner_2
@@ -779,29 +779,29 @@ extern "C" Actor* TESObjectREFR_pPlayerRefr;
 extern "C" PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x140df7e70
-void Actor::RadsModifiedCallback(Actor* actor, const ActorValueInfo& value, float oldValue, float delta, Actor* source)
+void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, float afOriginalValue, float delta, Actor* apActorSource)
 {
-    CheckActorValueDamaged(actor, value, oldValue, delta);
-    if (actor == TESObjectREFR_pPlayerRefr) {
+    CheckActorValueDamaged(apActor, arInfo, afOriginalValue, delta);
+    if (apActor == TESObjectREFR_pPlayerRefr) {
         pPlayer_2->UpdatePipboyRadNeedle();
     }
 
     if (delta > 0.0f) {
         float multiplier = 0.0f;
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kSetRadsToHealthMult, actor, &multiplier);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kSetRadsToHealthMult, apActor, &multiplier);
         if (multiplier != 0.0f) {
-            actor->ModActorValue(kDamage, ActorValue::GetHealth(), multiplier * delta, actor);
+            apActor->ModActorValue(kDamage, ActorValue::GetHealth(), multiplier * delta, apActor);
         }
     }
 
-    const float maximum = actor->actorValueOwner.GetActorValue(ActorValue::GetRadHealthMax());
-    const float health = actor->actorValueOwner.GetActorValue(ActorValue::GetHealth());
+    const float maximum = apActor->actorValueOwner.GetActorValue(ActorValue::GetRadHealthMax());
+    const float health = apActor->actorValueOwner.GetActorValue(ActorValue::GetHealth());
     if (health > maximum) {
         const ActorValueInfo& healthValue = ActorValue::GetHealth();
         const float adjustment = maximum - health;
-        actor->ModActorValue(kDamage, healthValue, adjustment, source);
+        apActor->ModActorValue(kDamage, healthValue, adjustment, apActorSource);
     } else if (health < 0.0f) {
-        actor->virtualFunctions->killIfHealthDepleted(actor, source, -health);
+        apActor->virtualFunctions->killIfHealthDepleted(apActor, apActorSource, -health);
     }
 }
 }   // namespace ns_Actor_RadsModifiedCallback
@@ -824,16 +824,16 @@ public:
 };
 
 // Actor value callback: sets the highest update flag of the actor when the value leaves zero, clears it when it returns.
-void Actor_ParalysisModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change)
+void Actor_ParalysisModifiedCallback(Actor* apActor, const ActorValueInfo&, float afOriginalValue, float afDelta)
 {
-    if (oldValue == 0.0f)
+    if (afOriginalValue == 0.0f)
     {
-        if (change != 0.0f)
-            actor->updateFlags |= 0x80000000;
+        if (afDelta != 0.0f)
+            apActor->updateFlags |= 0x80000000;
     }
-    else if (oldValue + change == 0.0f)
+    else if (afOriginalValue + afDelta == 0.0f)
     {
-        actor->updateFlags &= 0x7fffffff;
+        apActor->updateFlags &= 0x7fffffff;
     }
 }
 }   // namespace ns_Actor_ParalysisModifiedCallback
@@ -1121,26 +1121,26 @@ extern "C" PlayerCharacter* pPlayer_2;
 extern "C" void SetCachedValueFlag(Actor*, const ActorValueInfo&, bool);
 
 // src: PC_PDB_2019 0x140df9500
-void Actor::CheckActorValueDamaged(Actor* actor, const ActorValueInfo& info, float originalValue, float delta)
+void Actor::CheckActorValueDamaged(Actor* apActor, const ActorValueInfo& arInfo, float afOriginalValue, float afDelta)
 {
-    if (actor) {
-        if (actor->pCurrentProcess) {
-            const float newValue = originalValue + delta;
-            float undamagedValue = actor->GetActorValueModifier(kTemporaryModifier, info);
-            undamagedValue += actor->GetUncachedPermanentActorValue(info);
-            bool damaged = !(delta >= 0.0f) && !(newValue >= undamagedValue);
-            bool restored = delta > 0.0f && !(newValue < undamagedValue);
-            if (info.IsDamageInverted()) {
-                damaged = delta > 0.0f && newValue > undamagedValue;
-                restored = !(delta >= 0.0f) && newValue == undamagedValue;
+    if (apActor) {
+        if (apActor->pCurrentProcess) {
+            const float newValue = afOriginalValue + afDelta;
+            float undamagedValue = apActor->GetActorValueModifier(kTemporaryModifier, arInfo);
+            undamagedValue += apActor->GetUncachedPermanentActorValue(arInfo);
+            bool damaged = !(afDelta >= 0.0f) && !(newValue >= undamagedValue);
+            bool restored = afDelta > 0.0f && !(newValue < undamagedValue);
+            if (arInfo.IsDamageInverted()) {
+                damaged = afDelta > 0.0f && newValue > undamagedValue;
+                restored = !(afDelta >= 0.0f) && newValue == undamagedValue;
             }
             if (damaged) {
-                SetCachedValueFlag(actor, info, true);
-                if (actor == TESObjectREFR_pPlayerRefr && undamagedValue > 0.0f) {
-                    pPlayer_2->HandleAttributeDamaged(info, newValue / undamagedValue);
+                SetCachedValueFlag(apActor, arInfo, true);
+                if (apActor == TESObjectREFR_pPlayerRefr && undamagedValue > 0.0f) {
+                    pPlayer_2->HandleAttributeDamaged(arInfo, newValue / undamagedValue);
                 }
             } else if (restored) {
-                SetCachedValueFlag(actor, info, false);
+                SetCachedValueFlag(apActor, arInfo, false);
             }
         }
     }

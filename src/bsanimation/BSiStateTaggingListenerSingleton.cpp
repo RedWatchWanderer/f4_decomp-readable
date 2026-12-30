@@ -84,20 +84,20 @@ struct hkbContext
 
 void BShkbAnimationGraph_PushiState(BShkbAnimationGraph* node, uint32_t value, uint32_t index, void* data);
 
-void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& holder, void* data, int value, int index)
+void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& arContext, void* arStateMachine, int aiState, int aiPriority)
 {
-    BShkbAnimationGraph* node = holder.m_rootBehavior;
-    uint32_t saved = value;
+    BShkbAnimationGraph* node = arContext.m_rootBehavior;
+    uint32_t saved = aiState;
     if (node == 0)
     {
-        node = holder.m_character->m_behaviorGraph;
+        node = arContext.m_character->m_behaviorGraph;
         if (node == 0)
             return;
     }
     BShkbAnimationGraph* current = node->pPendingRegistersA_pBuffer;
     if (current == 0)
         return;
-    BShkbAnimationGraph_PushiState(current, saved, index, data);
+    BShkbAnimationGraph_PushiState(current, saved, aiPriority, arStateMachine);
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl
 
@@ -123,20 +123,20 @@ struct hkbContext
 
 void BShkbAnimationGraph_PopiState(BShkbAnimationGraph* node, uint32_t value, uint32_t index, void* data);
 
-void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& holder, void* data, int value, int index)
+void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& arContext, void* arStateMachine, int aiState, int aiPriority)
 {
-    BShkbAnimationGraph* node = holder.m_rootBehavior;
-    uint32_t saved = value;
+    BShkbAnimationGraph* node = arContext.m_rootBehavior;
+    uint32_t saved = aiState;
     if (node == 0)
     {
-        node = holder.m_character->m_behaviorGraph;
+        node = arContext.m_character->m_behaviorGraph;
         if (node == 0)
             return;
     }
     BShkbAnimationGraph* current = node->pPendingRegistersA_pBuffer;
     if (current == 0)
         return;
-    BShkbAnimationGraph_PopiState(current, saved, index, data);
+    BShkbAnimationGraph_PopiState(current, saved, aiPriority, arStateMachine);
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl
 
@@ -153,10 +153,10 @@ namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call(unsigned int* apValue, void** appObject)
+bool BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call
@@ -168,10 +168,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call(void* context, ManagedObject* const& object)
+bool BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

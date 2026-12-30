@@ -653,7 +653,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             pExecState->state = 3;
         } else {
             if (!pExecState->action) {
-                AttackAction* action = 0;
+                AttackAction* actionData = 0;
                 ActionTable* table = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
                 HashKey hashKey;
                 BSCRC32_GenerateCRC_uint64(&hashKey, BGSTypedItem_TypeName_BGSProcedureTravelExecState, 0);
@@ -668,11 +668,11 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                         } while (entry && entry != table->sentinel);
                         entry = found;
                         if (entry && entry->value)
-                            action = entry->value->Create();
+                            actionData = entry->value->Create();
                     }
                 }
-                pExecState->action = action;
-                BGSProcedureTravelExecState_Init(action, pLocation);
+                pExecState->action = actionData;
+                BGSProcedureTravelExecState_Init(actionData, pLocation);
             }
             if (pExecState->action)
                 BGSProcedureTravelExecState_Process(pExecState->action, &arContext, 0);
@@ -716,11 +716,11 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 if (found && found->IsUsable()) {
                     pExecState->item = found;
                 } else {
-                    int failure = 0;
-                    Actor_FindASpellToUse(pActor, kind, bDualCast, &failure);
+                    int ereason = 0;
+                    Actor_FindASpellToUse(pActor, kind, bDualCast, &ereason);
                     pExecState->item = pProcess->GetCurrentPackageSpell();
-                    if (!pExecState->item || failure)
-                        pExecState->failure = failure;
+                    if (!pExecState->item || ereason)
+                        pExecState->failure = ereason;
                 }
             }
         }
@@ -828,12 +828,12 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     pExecState->state = 2;
             }
             if (useCover) {
-                float distance = TESObjectREFR_GetDistanceSqFromReference(pActor, spTargetRef, 0, 0, true);
+                float fdistSquaredToTarget = TESObjectREFR_GetDistanceSqFromReference(pActor, spTargetRef, 0, 0, true);
                 uint8_t* lock = pLoadedReferenceCollection + 0xe0;
                 CoverVisit visit;
                 visit.pActor = pActor;
                 visit.target = &spTargetRef;
-                visit.distance = &distance;
+                visit.distance = &fdistSquaredToTarget;
                 visit.pExecState = pExecState;
                 BSReadLockGuard guard(lock);
                 CoverVisitRef visitRef;
@@ -887,8 +887,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                             // Q14: pass zero-initialized Data through a const reference to match stack slot coloring and zero store
                             ActionInput::Data data0 = { 0 };
                             const ActionInput::Data& rd = data0;
-                            TESActionData action((ActionInput::ACTIONPRIORITY)(state - 1), pActor, globals->actions[iActionIndex], 0, rd);
-                            if (TESActionData_DoIt(&action))
+                            TESActionData actionData((ActionInput::ACTIONPRIORITY)(state - 1), pActor, globals->actions[iActionIndex], 0, rd);
+                            if (TESActionData_DoIt(&actionData))
                                 pExecState->phase = 6;
                         }
                     }
@@ -1199,17 +1199,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_53eb7f7a(manager, &pair);
         }
     }

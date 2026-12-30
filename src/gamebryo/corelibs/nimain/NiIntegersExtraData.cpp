@@ -25,17 +25,17 @@ struct NiIntegersExtraData {
 void NiExtraData_CopyMembers(NiIntegersExtraData* data, NiIntegersExtraData* copy);
 
 // Copies the base part, then duplicates the index array into copy.
-void NiIntegersExtraData::NiIntegersExtraData_CopyMembers(NiIntegersExtraData* copy) {
-    NiExtraData_CopyMembers(this, copy);
+void NiIntegersExtraData::NiIntegersExtraData_CopyMembers(NiIntegersExtraData* pDest) {
+    NiExtraData_CopyMembers(this, pDest);
     if (m_piValue && m_uiSize) {
-        copy->m_uiSize = m_uiSize;
-        copy->m_piValue = static_cast<uint32_t*>(NiMalloc_uint64(static_cast<size_t>(m_uiSize) * sizeof(uint32_t)));
+        pDest->m_uiSize = m_uiSize;
+        pDest->m_piValue = static_cast<uint32_t*>(NiMalloc_uint64(static_cast<size_t>(m_uiSize) * sizeof(uint32_t)));
         for (uint32_t i = 0; i < m_uiSize; ++i) {
-            copy->m_piValue[i] = m_piValue[i];
+            pDest->m_piValue[i] = m_piValue[i];
         }
     } else {
-        copy->m_piValue = 0;
-        copy->m_uiSize = 0;
+        pDest->m_piValue = 0;
+        pDest->m_uiSize = 0;
     }
 }
 }   // namespace ns_NiIntegersExtraData_CopyMembers
@@ -94,13 +94,13 @@ void NiExtraData_LoadBinary(NiIntegersExtraData* data, NiStream& stream);  // Ni
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiIntegersExtraData) and RTTI. Loads the base part and
 // the element count, then allocates and reads the elements (no block for an empty array).
-void LoadBinary(NiIntegersExtraData* data, NiStream& stream)
+void LoadBinary(NiIntegersExtraData* data, NiStream& kStream)
 {
-    NiExtraData_LoadBinary(data, stream);
-    PairLoadBinary(stream, data->m_uiSize);
+    NiExtraData_LoadBinary(data, kStream);
+    PairLoadBinary(kStream, data->m_uiSize);
     if (data->m_uiSize) {
         data->m_piValue = static_cast<int32_t*>(NiMalloc_uint64(data->m_uiSize * sizeof(int32_t)));
-        NiBinaryStream* input = stream.m_pkIstr;
+        NiBinaryStream* input = kStream.m_pkIstr;
         input->m_uiAbsoluteCurrentPos += input->Read(data->m_piValue, data->m_uiSize * sizeof(int32_t));
     } else {
         data->m_piValue = 0;
@@ -186,11 +186,11 @@ void NiExtraData_SaveBinary(NiIntegersExtraData* data, NiStream& stream);  // Ni
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiIntegersExtraData) and RTTI. Saves the base part, the
 // element count, then the elements in one block.
-void SaveBinary(NiIntegersExtraData* data, NiStream& stream)
+void SaveBinary(NiIntegersExtraData* data, NiStream& kStream)
 {
-    NiExtraData_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->m_uiSize);
-    PairSaveBinaryArray(stream, data->m_piValue, data->m_uiSize);
+    NiExtraData_SaveBinary(data, kStream);
+    PairSaveBinary(kStream, data->m_uiSize);
+    PairSaveBinaryArray(kStream, data->m_piValue, data->m_uiSize);
 }
 }   // namespace ns_NiIntegersExtraData_SaveBinary
 
@@ -342,12 +342,12 @@ extern void* NiIntegersExtraData_vftable[];
 void NiExtraData_ctor();
 void NiIntegersExtraData_SetArray(NiIntegersExtraData*, unsigned int, unsigned __int64);
 
-NiIntegersExtraData* NiIntegersExtraData_ctor_uint(NiIntegersExtraData* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+NiIntegersExtraData* NiIntegersExtraData_ctor_uint(NiIntegersExtraData* apThis, unsigned int uiSize, unsigned __int64 piValue)
 {
 	NiExtraData_ctor();
 	apThis->m_piValue = 0;
 	apThis->pVtable = NiIntegersExtraData_vftable;
-	NiIntegersExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
+	NiIntegersExtraData_SetArray(apThis, (unsigned int)uiSize, piValue);
 	return apThis;
 }
 }   // namespace ns_NiIntegersExtraData_ctor_uint
@@ -365,16 +365,16 @@ struct NiIntegersExtraData {
     void SetArray(uint32_t count, const int* src);
 };
 
-void NiIntegersExtraData::SetArray(uint32_t count, const int* src)
+void NiIntegersExtraData::SetArray(uint32_t uiSize, const int* piValue)
 {
     NiFree(m_piValue);
-    if (src != 0 && count != 0) {
-        uint32_t n = count;
-        m_uiSize = count;
-        m_piValue = NiMalloc_uint64((size_t)count * 4);
+    if (piValue != 0 && uiSize != 0) {
+        uint32_t n = uiSize;
+        m_uiSize = uiSize;
+        m_piValue = NiMalloc_uint64((size_t)uiSize * 4);
         if (n != 0) {
             for (uint32_t i = 0; i < n; ++i)
-                ((int*)m_piValue)[i] = src[i];
+                ((int*)m_piValue)[i] = piValue[i];
         }
     } else {
         m_uiSize = 0;

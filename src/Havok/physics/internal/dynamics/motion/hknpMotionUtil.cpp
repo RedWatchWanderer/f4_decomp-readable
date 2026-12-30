@@ -437,14 +437,14 @@ void hknpMotionUtil::gatherSolverVelocities(hknpSimulationThreadContext* tl, hkn
         {
             hkVector4f gravity;
             gravity.setMul(tl->m_world->m_solverInfo.m_subStepInvDeltaTime, gravityVel);
-            int k = 0;
+            int uniqueIterator = 0;
             do
             {
-                const ModifierEntry& entry = manager->m_entries[k];
+                const ModifierEntry& entry = manager->m_entries[uniqueIterator];
                 if (flags.anyIsSet(entry.m_flags))
                     entry.m_modifier->vtable->modifyMotionGravity(entry.m_modifier, *tl,
                                                                   hknpMotionId(motionIndex), gravity);
-            } while (++k < manager->m_numModifiers);
+            } while (++uniqueIterator < manager->m_numModifiers);
             gravityVel.setMul(tl->m_world->m_solverInfo.m_subStepDeltaTime, gravity);
         }
         linVel.add(gravityVel);
@@ -2425,14 +2425,14 @@ public:
 
 // src: PC_PDB_2019 0x141754bc0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize
 

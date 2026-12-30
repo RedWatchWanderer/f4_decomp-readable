@@ -52,9 +52,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(Object* apArg1)
+void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbReferencedGeneratorSyncInfo
 
@@ -84,8 +84,8 @@ void* getVtablehkbReferencedGeneratorSyncInfo()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbReferencedGeneratorSyncInfo obj(flag);
-	return *(void**)(&obj);
+	hkbReferencedGeneratorSyncInfo u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbReferencedGeneratorSyncInfo
 

@@ -41,6 +41,6 @@ class hknpMotion { public:
 
 namespace hkTrait { template<> struct IsPodType<hknpMotion> : public TypeIsPod {}; }
 // src: PC_PDB_2019 0x141dd93b0
-void hkArray_hknpMotion_hkContainerHeapAllocator_pushBack(hkArray<hknpMotion,hkContainerHeapAllocator>* self,hknpMotion const& t){ self->pushBack(t); }
+void hkArray_hknpMotion_hkContainerHeapAllocator_pushBack(hkArray<hknpMotion,hkContainerHeapAllocator>* self,hknpMotion const& e){ self->pushBack(e); }
 
 

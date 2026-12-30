@@ -523,16 +523,16 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
             FindObjectIterator batteryIterator(kAmmoForm, arSearchData.pAttacker, apArmorRef->data.Location, fCombatAcquireArmorFindBatteryDistance.uValue.f);
             uint32_t uiGatherFlags = 3 | (static_cast<uint32_t>(!UsesRestrictedOwnership(*arSearchData.pAttacker)) << 3);
             pLoadedReferenceCollection->GatherObjects(batteryIterator, uiGatherFlags);
-            ReferenceLookupResult resolved;
+            ReferenceLookupResult spbatteryRef;
             for (uint32_t uiIndex = 0; uiIndex < batteryIterator.Objects.size && !batteryItem.hObject.iBits; ++uiIndex)
             {
                 const TESBoundObject* pCandidate = reinterpret_cast<const TESBoundObject*>(
                     batteryIterator.Objects.QBuffer()[uiIndex].Object.pObject);
                 if (PowerArmor::IsPowerArmorBattery(pCandidate))
                 {
-                    resolved.Clear();
-                    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(batteryIterator.Objects.QBuffer()[uiIndex].hReference, resolved);
-                    if (TESObjectREFR* pBatteryRef = resolved.Get())
+                    spbatteryRef.Clear();
+                    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(batteryIterator.Objects.QBuffer()[uiIndex].hReference, spbatteryRef);
+                    if (TESObjectREFR* pBatteryRef = spbatteryRef.Get())
                     {
                         const ReferencePtr retained(pBatteryRef);
                         BGSWorldLocation batteryLocation;

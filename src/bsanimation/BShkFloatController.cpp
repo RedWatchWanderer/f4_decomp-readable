@@ -25,8 +25,8 @@ struct BShkFloatController {
     float GetRawValue(const FloatValueContext* context) const;
 };
 
-float BShkFloatController::GetRawValue(const FloatValueContext* context) const {
-    const FloatValueTable* table = context->table;
+float BShkFloatController::GetRawValue(const FloatValueContext* arOutput) const {
+    const FloatValueTable* table = arOutput->table;
     if (uiSource < static_cast<uint32_t>(table->count)) {
         const float* values = reinterpret_cast<const float*>(
             reinterpret_cast<const char*>(table) + table->valuesOffset);
@@ -47,9 +47,9 @@ struct hkbGeneratorOutput {
 };
 
 // src: reasoned; address of element i + 1 (the first element is a header). Name unknown.
-TrackHeader* hkbGeneratorOutput::accessTrackHeader(int i) const
+TrackHeader* hkbGeneratorOutput::accessTrackHeader(int trackId) const
 {
-    return m_tracks + i + 1;
+    return m_tracks + trackId + 1;
 }
 
 // @f4 0x1416e6f20
@@ -73,8 +73,8 @@ struct Handle {
 };
 
 // src: reasoned; the address entry i points at inside the block. Name unknown.
-char* hkbGeneratorOutput_getTrackDataReal(const Handle* handle, int i)
+char* hkbGeneratorOutput_getTrackDataReal(const Handle* handle, int trackId)
 {
     Tracks* block = handle->block;
-    return (char*)block + block->entries[i].offset;
+    return (char*)block + block->entries[trackId].offset;
 }

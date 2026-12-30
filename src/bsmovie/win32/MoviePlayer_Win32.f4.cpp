@@ -37,11 +37,11 @@ struct Renderer
 extern Renderer BSGraphics_gRenderer;
 
 // src: reasoned - creates a width x height texture (format 0x1C) whose pixels start zeroed.
-Texture* Create_texture(void* a_unused, uint32_t a_bytesPerPixel, uint32_t a_width, uint32_t a_height)
+Texture* Create_texture(void* a_unused, uint32_t pixel_size, uint32_t width, uint32_t height)
 {
-	TempBuffer buffer(a_bytesPerPixel * a_width * a_height, 8);
-	memset(buffer.data, 0, a_bytesPerPixel * a_width * a_height);
-	return BSGraphics_gRenderer.CreateTextureFromBuffer(a_width, a_height, buffer.data, false, false, 2, 0x1C, false);
+	TempBuffer buffer(pixel_size * width * height, 8);
+	memset(buffer.data, 0, pixel_size * width * height);
+	return BSGraphics_gRenderer.CreateTextureFromBuffer(width, height, buffer.data, false, false, 2, 0x1C, false);
 }
 }   // namespace ns_Create_texture
 

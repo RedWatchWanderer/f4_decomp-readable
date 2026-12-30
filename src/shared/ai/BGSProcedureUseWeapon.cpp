@@ -109,9 +109,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureUseWeapon_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureUseWeapon_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -130,10 +130,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureUseWeapon_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BGSProcedureUseWeapon_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -986,15 +986,15 @@ public:
     uint16_t counter;                       // 0x3e
 };
 
-int BGSProcedureUseWeaponExecState::ProcessEvent(WeaponFiredEvent* ctx)
+int BGSProcedureUseWeaponExecState::ProcessEvent(WeaponFiredEvent* arEvt)
 {
-    ActorSmartPointer sp;
-    sp.m_pObject = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &sp);
-    TESObjectREFR* refr = sp.m_pObject;
+    ActorSmartPointer spattacker;
+    spattacker.m_pObject = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &spattacker);
+    TESObjectREFR* refr = spattacker.m_pObject;
     if (refr)
     {
-        if (refr == ctx->spShooter)
+        if (refr == arEvt->spShooter)
             ++counter;
         refr->handleRefObject.DecRefHandle();
     }
@@ -1175,39 +1175,39 @@ public:
   unsigned char flags, mode;
 };
 // src: RTTI BGSProcedureUseWeaponExecState, virtual slot 6
-void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *out,
-                                              CustomActorPackageData* context) const {
+void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
+                                              CustomActorPackageData* apCustomData) const {
   {
     bool present = this->target != 0;
-    out->SaveData(&present, sizeof(present));
+    apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          out, BSFixedString_QString(this->target->methods->type(this->target)), false);
-      this->target->methods->save(this->target, out);
+          apSaveGameBuffer, BSFixedString_QString(this->target->methods->type(this->target)), false);
+      this->target->methods->save(this->target, apSaveGameBuffer);
     }
   }
   {
     bool present = this->location != 0;
-    out->SaveData(&present, sizeof(present));
+    apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          out, BSFixedString_QString(this->location->methods->type(this->location)),
+          apSaveGameBuffer, BSFixedString_QString(this->location->methods->type(this->location)),
           false);
-      this->location->methods->save(this->location, out);
+      this->location->methods->save(this->location, apSaveGameBuffer);
     }
   }
   bool present = this->child != 0;
-  out->SaveData(&present, sizeof(present));
+  apSaveGameBuffer->SaveData(&present, sizeof(present));
   if (present)
-    this->child->methods->save(this->child, out, context);
-  BGSSaveGameBuffer_SaveFormID_TESForm(out, this->weapon, false);
-  out->SaveData(&this->stage, sizeof(this->stage));
+    this->child->methods->save(this->child, apSaveGameBuffer, apCustomData);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->weapon, false);
+  apSaveGameBuffer->SaveData(&this->stage, sizeof(this->stage));
   {
     ReferenceHandle handle = this->targetHandle;
     ObjectReference *ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
     ResolvedReference resolved(ref);
-    BGSSaveGameBuffer_SaveFormID_TESForm(out, resolved.value, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, resolved.value, false);
     resolved.release();
   }
   {
@@ -1215,15 +1215,15 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *out,
     ObjectReference *ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
     ResolvedReference resolved(ref);
-    BGSSaveGameBuffer_SaveFormID_TESForm(out, resolved.value, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, resolved.value, false);
     resolved.release();
   }
-  out->SaveData(&this->shots, sizeof(this->shots));
-  out->SaveData(&this->volleys, sizeof(this->volleys));
-  out->SaveData(&this->remaining, sizeof(this->remaining));
-  out->SaveData(&this->delay, sizeof(this->delay));
-  out->SaveData(&this->mode, sizeof(this->mode));
-  out->SaveData(&this->flags, sizeof(this->flags));
+  apSaveGameBuffer->SaveData(&this->shots, sizeof(this->shots));
+  apSaveGameBuffer->SaveData(&this->volleys, sizeof(this->volleys));
+  apSaveGameBuffer->SaveData(&this->remaining, sizeof(this->remaining));
+  apSaveGameBuffer->SaveData(&this->delay, sizeof(this->delay));
+  apSaveGameBuffer->SaveData(&this->mode, sizeof(this->mode));
+  apSaveGameBuffer->SaveData(&this->flags, sizeof(this->flags));
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_SaveGame
 
@@ -1644,7 +1644,7 @@ public:
 	virtual void V26(unsigned __int64);
 };
 
-void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState* apThis, unsigned __int64 auiArg1)
+void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	IAIWorldLocation* p102 = apThis->pLocation;
 	if (p102)
@@ -1654,7 +1654,7 @@ void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState*
 	Type2_18* p182 = apThis->pTargetLocation;
 	if (p182)
 	{
-	p182->V26(auiArg1);
+	p182->V26(apLoadGameBuffer);
 	}
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_InitLoadGame
@@ -1835,11 +1835,11 @@ void* Actor_EquipAmmo(void*, int);
 Object4* Actor_GetEquippedItem(void*, void*, int);
 void* Actor_GetCurrentWeapon(void*, void*, int);
 
-bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2* apArg2)
+bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2* arEquippedWeapon)
 {
     StackObj20 tmp;
     StackObj30 tmp2;
-    apArg1->m0->m0 = apArg2->m18;
+    apArg1->m0->m0 = arEquippedWeapon->m18;
     Object4* result = (Object4*)(Actor_GetEquippedItem(apArg1->m10, &tmp, apArg1->m0->m0));
     apArg1->m8->m0 = result->m0;
     Object6* value = tmp.m8;
@@ -1973,9 +1973,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureUseWeapon_lambda_56e7361f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureUseWeapon_lambda_56e7361f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1987,9 +1987,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureUseWeapon_lambda_e27bd481_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureUseWeapon_lambda_e27bd481_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2001,9 +2001,9 @@ namespace ns_BGSProcedureUseWeapon_lambda_b9c0aa90_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureUseWeapon_lambda_b9c0aa90_operator_call(void*, void** handle)
+bool BGSProcedureUseWeapon_lambda_b9c0aa90_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_b9c0aa90_operator_call
@@ -2015,9 +2015,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureUseWeapon_lambda_b9c0aa90_helper_func_cdecl(void* const& item)
+bool BGSProcedureUseWeapon_lambda_b9c0aa90_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_b9c0aa90_helper_func_cdecl
@@ -2035,10 +2035,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureUseWeapon_lambda_48558cb6_operator_call(void* context, Entry** item)
+bool BGSProcedureUseWeapon_lambda_48558cb6_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2056,10 +2056,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureUseWeapon_lambda_48558cb6_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureUseWeapon_lambda_48558cb6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2090,11 +2090,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t BGSProcedureUseWeapon_lambda_e8f67e45_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t BGSProcedureUseWeapon_lambda_e8f67e45_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -2130,9 +2130,9 @@ struct Functor
     }
 };
 
-uint32_t BGSProcedureUseWeapon_lambda_447064fa_operator_call(Functor* self, Form** form)
+uint32_t BGSProcedureUseWeapon_lambda_447064fa_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_447064fa_operator_call
 
@@ -2246,15 +2246,15 @@ struct BSFixedString
     uint64_t key;
 };
 
-int Find_lambda_462fdddb(List* object, BSFixedString* target, uint32_t startIndex)
+int Find_lambda_462fdddb(List* arArray, BSFixedString* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    for (uint32_t index = startIndex; index < count; ++index)
+    for (uint32_t index = aiStartIndex; index < count; ++index)
     {
         if (result != -1)
             break;
-        if (object->items[index].key == target->key)
+        if (arArray->items[index].key == arValue->key)
             result = (int)index;
     }
     return result;
@@ -2306,12 +2306,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16(TypeFilter& filter)
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16(TypeFilter& functor)
 {
     uint32_t result = 1;
     for (Item& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -2356,11 +2356,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -2520,11 +2520,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BGSProcedureUseWeapon;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSTSingletonImplicit_QInstance_IProcedure()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSTSingletonImplicit_QInstance_IProcedure()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_BGSProcedureUseWeapon;
     return this;
 }
@@ -2653,13 +2653,13 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
 // Constructs an empty scrap array and reserves room for capacity items.
-BSScrapArray16* BSScrapArray_BSTTuple_NiPointer_BGSAttackData_float_ctor(BSScrapArray16* array, uint32_t capacity) {
+BSScrapArray16* BSScrapArray_BSTTuple_NiPointer_BGSAttackData_float_ctor(BSScrapArray16* array, uint32_t auiReserveSize) {
     array->allocator.heap = 0;
     array->allocator.data = 0;
     array->allocator.capacity = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, capacity, 16);
+    BSTArrayBase_InitialReserve(&array->base, functor, auiReserveSize, 16);
     return array;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_NiPointer_BGSAttackData_float_ctor
@@ -2697,10 +2697,10 @@ public:
 };
 
 // Constructs an empty scrap array of 16-byte items with room for initialCapacity items.
-ScrapArray::ScrapArray(uint32_t initialCapacity)
+ScrapArray::ScrapArray(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&base, functor, initialCapacity, 0x10);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_ctor_BGSAttackData
 
@@ -3337,7 +3337,7 @@ public:
 // Destroys every element, optionally frees the block, and empties the array.
 // src: PC_PDB_2019 0x140713a60
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool freeMemory)
+void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 {
     T* items = static_cast<T*>(this->data);
     if (items) {
@@ -3345,7 +3345,7 @@ void BSTArray<T, Allocator>::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; ++i) {
             items[i].~T();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             this->Deallocate();
         }
         size = 0;
@@ -3566,10 +3566,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_InitialReserve_BGSAttackData(uint32_t a_count)
+void Array::BSTArray_InitialReserve_BGSAttackData(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 16);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSAttackData
 
@@ -3581,10 +3581,10 @@ struct Array
 	BSTArrayBase kBase;
 };
 
-void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t auiDest, uint32_t auiSource, uint32_t auiCount)
+void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
 	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, auiDest, auiSource, auiCount, 0x10);
+	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 }   // namespace ns_BSTArray_MoveItems_BGSAttackData
 
@@ -3595,9 +3595,9 @@ extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes_2[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes(const void* object, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureUseWeaponParamTypes_2[index].name;
+    return kProcedureUseWeaponParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes
 
@@ -3605,7 +3605,7 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes(c
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes {
 extern "C" char kProcedureUseWeaponParamTypes_0_pTypeCheck[];
 
-void* BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes(void* self, unsigned i) { return *(void**)(kProcedureUseWeaponParamTypes_0_pTypeCheck + (unsigned __int64)i * 24); }
+void* BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes(void* self, unsigned iparamIndex) { return *(void**)(kProcedureUseWeaponParamTypes_0_pTypeCheck + (unsigned __int64)iparamIndex * 24); }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes
 
 // @f4 0x140713db0
@@ -3632,9 +3632,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes(uint32_t iparamIndex)
 {
-    kProcedureUseWeaponParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureUseWeaponParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes
 

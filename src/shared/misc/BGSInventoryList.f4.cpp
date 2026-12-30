@@ -1133,7 +1133,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSInventoryList::PoisonObject(TESBoundObject* key, AlchemyItem* arg, uint32_t flags)
+void BGSInventoryList::PoisonObject(TESBoundObject* apTargetObj, AlchemyItem* apPoison, uint32_t auiUses)
 {
     ReadGuard guard(&RWLock);
 
@@ -1146,8 +1146,8 @@ void BGSInventoryList::PoisonObject(TESBoundObject* key, AlchemyItem* arg, uint3
     }
 
     for (Object* entry = begin; entry != end; ++entry) {
-        if (entry->key == key) {
-            BGSInventoryItem_Poison(entry, arg, flags);
+        if (entry->key == apTargetObj) {
+            BGSInventoryItem_Poison(entry, apPoison, auiUses);
             break;
         }
     }
@@ -1215,11 +1215,11 @@ public:
 void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
                                                     BGSInventoryItem::StackDataCompareFunctor& arCompareFunc,
                                                     BGSInventoryItem::StackDataWriteFunctor& arWriteFunc,
-                                                    bool (*apfnCompare)(TESBoundObject*, TESBoundObject*),
+                                                    bool (*apfObjCompFn)(TESBoundObject*, TESBoundObject*),
                                                     bool abAlwaysContinue)
 {
     uint32_t heventSource = hOwner == hPlayer_2 ? hPlayer_2 : BSUntypedPointerHandle_21_5_hNull;
-    FindAndWrite kFunctor = { &apfnCompare, &apObject, &arCompareFunc, &arWriteFunc, &heventSource,
+    FindAndWrite kFunctor = { &apfObjCompFn, &apObject, &arCompareFunc, &arWriteFunc, &heventSource,
                                        &abAlwaysContinue };
     BSAutoReadLock kLock(&Lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2(reinterpret_cast<ItemArray*>(Items), kFunctor);
@@ -1593,14 +1593,14 @@ public:
     void RemoveItem(uint32_t index);
 };
 
-void BGSInventoryList::RemoveItem(uint32_t index) {
+void BGSInventoryList::RemoveItem(uint32_t auiIndex) {
     BSAutoWriteLock guard(&lock);
-    if (index < items.size) {
-        void* obj = static_cast<BGSInventoryItem*>(items.data)[index].object;
-        BGSInventoryListEvent::Event ev(3, ownerHandle, obj, 0, index);
+    if (auiIndex < items.size) {
+        void* obj = static_cast<BGSInventoryItem*>(items.data)[auiIndex].object;
+        BGSInventoryListEvent::Event ev(3, ownerHandle, obj, 0, auiIndex);
         Notify(ev);
-        items.RemoveFast(index, 1);
-        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(ownerHandle, index, items.size);
+        items.RemoveFast(auiIndex, 1);
+        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(ownerHandle, auiIndex, items.size);
     }
 }
 }   // namespace ns_BGSInventoryList_RemoveItem

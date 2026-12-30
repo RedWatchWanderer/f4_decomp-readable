@@ -163,22 +163,22 @@ public:
 };
 
 // src: reasoned name (virtual slot 7: declares which buffer components the operator reads and writes)
-void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsage* usage) const
+void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsage* tracker) const
 {
     if (updateNormals) {
-        hclBufferUsageTracker_flagTrianglesRead(usage, bufferIdx);
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 0);
-        hclBufferUsageTracker_flagAllVerticesWritten(usage, bufferIdx, 1);
+        hclBufferUsageTracker_flagTrianglesRead(tracker, bufferIdx);
+        hclBufferUsageTracker_flagAllVerticesRead(tracker, bufferIdx, 0);
+        hclBufferUsageTracker_flagAllVerticesWritten(tracker, bufferIdx, 1);
     }
     if (updateTangents) {
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 0);
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 1);
-        hclBufferUsageTracker_flagAllVerticesWritten(usage, bufferIdx, 2);
+        hclBufferUsageTracker_flagAllVerticesRead(tracker, bufferIdx, 0);
+        hclBufferUsageTracker_flagAllVerticesRead(tracker, bufferIdx, 1);
+        hclBufferUsageTracker_flagAllVerticesWritten(tracker, bufferIdx, 2);
     }
     if (updateBiTangents) {
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 0);
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 1);
-        hclBufferUsageTracker_flagAllVerticesWritten(usage, bufferIdx, 3);
+        hclBufferUsageTracker_flagAllVerticesRead(tracker, bufferIdx, 0);
+        hclBufferUsageTracker_flagAllVerticesRead(tracker, bufferIdx, 1);
+        hclBufferUsageTracker_flagAllVerticesWritten(tracker, bufferIdx, 3);
     }
 }
 }   // namespace ns_hclUpdateAllVertexFramesOperator_getBufferUsage

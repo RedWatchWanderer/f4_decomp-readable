@@ -43,12 +43,12 @@ extern "C" void PathingRequest_ctor(void* self, void* arg);
 extern "C" void BSPathingGoal_SetFaceTarget(void* self, void* arg);
 extern "C" void* PathingRequestRotate_vftable;
 
-extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(PathingRequestRotate* self, void* arg)
+extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(PathingRequestRotate* self, void* arFaceTarget)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    PathingRequest_ctor(self, arg);
+    PathingRequest_ctor(self, arFaceTarget);
     *reinterpret_cast<void**>(p) = &PathingRequestRotate_vftable;
-    BSPathingGoal_SetFaceTarget(p + 0x48, arg);
+    BSPathingGoal_SetFaceTarget(p + 0x48, arFaceTarget);
     return self;
 }
 }   // namespace ns_PathingRequestRotate_ctor_BSPathingFaceTarget
@@ -239,19 +239,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestRotate;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestRotate;

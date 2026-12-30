@@ -140,11 +140,11 @@ int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* arKey)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {

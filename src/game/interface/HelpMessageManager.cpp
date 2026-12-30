@@ -38,9 +38,9 @@ struct T
 extern "C" int HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(void* a, T* key);
 extern "C" void __declspec(noalias) HelpMessageManager_DeactivateMessageIndex(void* a, int32_t result);
 
-extern "C" void HelpMessageManager_DeactivateHelpMessage(HelpMessageManager* a, T key)
+extern "C" void HelpMessageManager_DeactivateHelpMessage(HelpMessageManager* a, T apMessage)
 {
-    int32_t result = HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(a, &key);
+    int32_t result = HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(a, &apMessage);
     HelpMessageManager_DeactivateMessageIndex(a, result);
 }
 }   // namespace ns_HelpMessageManager_DeactivateHelpMessage
@@ -312,17 +312,17 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buffer, uint32_
 void HelpMessageManager_Data_SaveGame(Entry141276e30* entry, BGSSaveGameBuffer* buffer) throw();
 
 // Writes the entry count, each entry and the two trailing values to the buffer, under the list's lock.
-void HelpMessageManager::SaveGame(BGSSaveGameBuffer* buffer)
+void HelpMessageManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     SpinLockGuard141276e30 guard(&lock);
     EntryArray141276e30* entries = &this->entries;
     uint32_t count = entries ? this->entries.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(buffer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
     for (uint32_t i = 0; i < count; ++i)
-        HelpMessageManager_Data_SaveGame(&((Entry141276e30*)entries->data)[i], buffer);
+        HelpMessageManager_Data_SaveGame(&((Entry141276e30*)entries->data)[i], apSaveGameBuffer);
 
-    buffer->WriteUInt32(value38);
-    buffer->WriteUInt32(value3C);
+    apSaveGameBuffer->WriteUInt32(value38);
+    apSaveGameBuffer->WriteUInt32(value3C);
 }
 }   // namespace ns_HelpMessageManager_SaveGame
 
@@ -594,7 +594,7 @@ namespace ns_HelpMessageManager_Data_LoadGame {
 TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 BGSMessage* ReadMessage(BGSLoadGameBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(id));}
 struct Data{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,f30,f34;unsigned char f38,f39;void HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*);};
-void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*b){b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p8);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p10);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p18);b->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(b);b->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
+void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p8);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p10);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p18);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
 }   // namespace ns_HelpMessageManager_Data_LoadGame
 
 // @f4 0x1412778c0
@@ -673,14 +673,14 @@ struct SearchValue
     uint64_t value;
 };
 
-int Find_BGSMessage(Container* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSMessage(Container* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    for (; startIndex < count && result == -1; ++startIndex)
+    for (; aiStartIndex < count && result == -1; ++aiStartIndex)
     {
-        if (object->entries[startIndex].value == target->value)
-            result = startIndex;
+        if (arArray->entries[aiStartIndex].value == arValue->value)
+            result = aiStartIndex;
     }
     return result;
 }
@@ -722,13 +722,13 @@ struct Array
     uint32_t size;
 };
 
-uint32_t Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage(Array* array, uint64_t* key)
+uint32_t Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage(Array* arArray, uint64_t* arValue)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t count = array->size;
+    uint32_t count = arArray->size;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
     {
-        if (array->data[index].unk00 == *key)
+        if (arArray->data[index].unk00 == *arValue)
             found = index;
     }
     return found;
@@ -751,9 +751,9 @@ class HelpMessageDataArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // Find<HelpMessageManager::Data, BSTArrayHeapAllocator, BSFixedString>  src: PDB 1.10.155
-int Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString(const HelpMessageDataArray* array, const BSFixedString* value)
+int Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString(const HelpMessageDataArray* arArray, const BSFixedString* arValue)
 {
-    unsigned int iSize = array->size;
+    unsigned int iSize = arArray->size;
     int result = -1;
     unsigned int i = 0;
     if (iSize != 0)
@@ -763,7 +763,7 @@ int Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString(const HelpM
         {
             if (result != -1)
                 break;
-            if (((HelpMessageData*)((char*)array->data + byteOffset))->message.pData == value->pData)
+            if (((HelpMessageData*)((char*)arArray->data + byteOffset))->message.pData == arValue->pData)
                 result = i;
             ++i;
             byteOffset += 64;
@@ -1075,10 +1075,10 @@ struct ElementArray
 	Element* data;
 };
 
-void ElementArray::BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t first, uint32_t count) throw()
+void ElementArray::BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t aiStartIndex, uint32_t aiCount) throw()
 {
-	Element* e = data + first;
-	for (uint32_t i = 0; i < count; ++i, ++e)
+	Element* e = data + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++e)
 		new (e) Element();
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager
@@ -1093,9 +1093,9 @@ struct HelpMessageManager_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void HelpMessageManager_DataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void HelpMessageManager_DataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 64  /* sizeof(HelpMessageManager::Data) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(HelpMessageManager::Data) */);
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_MoveItems
 

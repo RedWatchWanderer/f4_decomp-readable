@@ -24,11 +24,11 @@ extern void* BSCompanionDirectConnection_vftable[];
 void BSCompanionConnection_ctor();
 void BSCompanionSocket_ctor(void*, unsigned __int64);
 
-BSCompanionDirectConnection* BSCompanionDirectConnection_ctor(BSCompanionDirectConnection* apThis, unsigned __int64 auiArg1)
+BSCompanionDirectConnection* BSCompanionDirectConnection_ctor(BSCompanionDirectConnection* apThis, unsigned __int64 socket)
 {
 	BSCompanionConnection_ctor();
 	apThis->pVtable = BSCompanionDirectConnection_vftable;
-	BSCompanionSocket_ctor(&apThis->Socket, auiArg1);
+	BSCompanionSocket_ctor(&apThis->Socket, socket);
 	return apThis;
 }
 }   // namespace ns_BSCompanionDirectConnection_ctor
@@ -107,12 +107,12 @@ extern uint32_t BSSocketError_NONE;
 
 void BSCompanionDirectConnection_SendCore(uint64_t self, uint64_t apData, uint64_t aLength)
 {
-    uint32_t outputValue1;
+    uint32_t errorCode;
     if (!(apData == 0)) {
         if (!(aLength == 0)) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>((self + 0x98));
-            reinterpret_cast<DispatchInterface_27*>((self + 0x98))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength);
-            const uint32_t value411 = outputValue1;
+            reinterpret_cast<DispatchInterface_27*>((self + 0x98))->Invoke(reinterpret_cast<uintptr_t>(&errorCode), apData, aLength);
+            const uint32_t value411 = errorCode;
             const uint32_t value451 = BSSocketError_NONE;
             if (!(value451 == value411)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self);

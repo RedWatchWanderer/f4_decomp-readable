@@ -21,11 +21,11 @@ struct NiTextKey
 void BSFixedString_ctor(void*);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-NiTextKey* NiTextKey_ctor_float(NiTextKey* apThis, float afArg1, unsigned __int64 auiArg2)
+NiTextKey* NiTextKey_ctor_float(NiTextKey* apThis, float fTime, unsigned __int64 kText)
 {
 	BSFixedString_ctor(&apThis->k8);
-	apThis->m_fTime = afArg1;
-	BSFixedString_operator_assign(&apThis->k8, auiArg2);
+	apThis->m_fTime = fTime;
+	BSFixedString_operator_assign(&apThis->k8, kText);
 	return apThis;
 }
 }   // namespace ns_NiTextKey_ctor_float
@@ -182,12 +182,12 @@ struct NiStream
 
 void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 
-void NiTextKey_SaveBinary(NiTextKey* result, NiStream& source)
+void NiTextKey_SaveBinary(NiTextKey* result, NiStream& stream)
 {
-    NiBinaryStream* accumulator = source.m_pkOstr;
+    NiBinaryStream* accumulator = stream.m_pkOstr;
     uint64_t added = accumulator->DoWrite(result, 4);
     accumulator->m_uiAbsoluteCurrentPos += added;
-    NiStream_SaveFixedString(&source, &result->unknown008);
+    NiStream_SaveFixedString(&stream, &result->unknown008);
 }
 }   // namespace ns_NiTextKey_SaveBinary
 
@@ -213,8 +213,8 @@ struct NiTextKey
     void RegisterStreamables(NiStream& object);
 };
 
-void NiTextKey::RegisterStreamables(NiStream& object)
+void NiTextKey::RegisterStreamables(NiStream& stream)
 {
-    object.RegisterFixedString(&unknown008);
+    stream.RegisterFixedString(&unknown008);
 }
 }   // namespace ns_NiTextKey_RegisterStreamables

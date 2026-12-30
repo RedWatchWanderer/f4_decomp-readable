@@ -814,8 +814,8 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
         if (pPackage->pPackTarg != nullptr)
             iTargetCount = pPackage->GetInitialTargetCount();
         PackageTarget* pPackTarg = pPackage->pPackTarg;
-        NiPointer<TESObjectREFR> spTarget;
-        ObjectRefHandleManager::GetSmartPointer(this->hTarget, spTarget);
+        NiPointer<TESObjectREFR> sptarget;
+        ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
         if (pPackage->PackData.cPackType == 0 && pPackTarg != nullptr
             && pPackTarg->GetTargObjectType() == PACKAGE_OBJECT_WORN_ITEMS)
         {
@@ -862,17 +862,17 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
         }
         else
         {
-            if (spTarget == nullptr || TestFlag<5>(spTarget->iFormFlags) || TestFlag<11>(spTarget->iFormFlags))
+            if (sptarget == nullptr || TestFlag<5>(sptarget->iFormFlags) || TestFlag<11>(sptarget->iFormFlags))
             {
                 SetTargetForPackage(apActor);
-                ObjectRefHandleManager::GetSmartPointer(this->hTarget, spTarget);
+                ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
             }
-            if (spTarget == nullptr)
+            if (sptarget == nullptr)
             {
                 AddToProcedureIndexRunning(apActor, 1);
                 return;
             }
-            Actor* pTargetActor = AsActor(spTarget);
+            Actor* pTargetActor = AsActor(sptarget);
             if (pTargetActor != nullptr)
             {
                 if (this->pAcquireObject != nullptr)
@@ -892,9 +892,9 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                 PackageTarget* pTarget = pPackage->pPackTarg;
                 ObjectRefHandle result;
                 const ObjectRefHandle& hPackTarget = *pTarget->GetTargReference(&result);
-                NiPointer<TESObjectREFR> spPackTarget;
-                ObjectRefHandleManager::GetSmartPointer(hPackTarget, spPackTarget);
-                if (pTarget && spPackTarget && spPackTarget == spTarget)
+                NiPointer<TESObjectREFR> sppacktarget;
+                ObjectRefHandleManager::GetSmartPointer(hPackTarget, sppacktarget);
+                if (pTarget && sppacktarget && sppacktarget == sptarget)
                     ProcessActivate_MiddleHigh(apActor, true);
                 else
                 {

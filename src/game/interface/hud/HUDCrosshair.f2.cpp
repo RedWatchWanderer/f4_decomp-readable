@@ -133,10 +133,10 @@ void BSGFxDisplayObjectScopedUpdate_ctor(Timer* timer, FXCrosshairBase* fxBase);
 void BSGFxDisplayObjectScopedUpdate_SetAlpha(Timer* timer, float scale);
 void BSGFxDisplayObjectScopedUpdate_dtor(Timer* timer);
 
-HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& value, const char* name)
+HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, const char* apMemberName)
 {
-    const void* params = nsHUDModes_QCrosshairModesA(self, value, name);
-    HUDComponentBase_ctor(self, value, name, params);
+    const void* params = nsHUDModes_QCrosshairModesA(self, arFlashObject, apMemberName);
+    HUDComponentBase_ctor(self, arFlashObject, apMemberName, params);
 
     FXCrosshairBase* fxBase = &self->CrosshairBase_mc;
     self->unk00 = HUDCrosshair_vftable_BSGFxDisplayObject;
@@ -184,10 +184,10 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& value, const ch
     self->CrosshairSettingEnabled = bCrosshairEnabled_uValue_str;
 
     Movie* movie = BSGFxObject_GetParentMovie(&self->value);
-    DisplayInfo display;
-    movie->getDisplayInfo(&display);
-    NiPoint2 bottomRight = { display.unk08, display.unk0c };
-    NiPoint2 topLeft = { display.unk00, display.unk04 };
+    DisplayInfo visibleRect;
+    movie->getDisplayInfo(&visibleRect);
+    NiPoint2 bottomRight = { visibleRect.unk08, visibleRect.unk0c };
+    NiPoint2 topLeft = { visibleRect.unk00, visibleRect.unk04 };
     self->TopLeft = *reinterpret_cast<uint64_t*>(&topLeft);
     self->BottomRight = *reinterpret_cast<uint64_t*>(&bottomRight);
 
@@ -206,10 +206,10 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& value, const ch
         }
     }
 
-    Timer timer;
-    BSGFxDisplayObjectScopedUpdate_ctor(&timer, fxBase);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha(&timer, self->CrosshairAlphaPercent);
-    BSGFxDisplayObjectScopedUpdate_dtor(&timer);
+    Timer displayInfo;
+    BSGFxDisplayObjectScopedUpdate_ctor(&displayInfo, fxBase);
+    BSGFxDisplayObjectScopedUpdate_SetAlpha(&displayInfo, self->CrosshairAlphaPercent);
+    BSGFxDisplayObjectScopedUpdate_dtor(&displayInfo);
 
     return self;
 }
@@ -243,10 +243,10 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair* self)
         }
     }
     self->CrosshairAlphaPercent = xmm0;
-    uint8_t local[0x1d0];
-    BSGFxDisplayObjectScopedUpdate_ctor(local, &self->unk_f8);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha(local, self->CrosshairAlphaPercent);
-    BSGFxDisplayObjectScopedUpdate_dtor(local);
+    uint8_t displayInfo[0x1d0];
+    BSGFxDisplayObjectScopedUpdate_ctor(displayInfo, &self->unk_f8);
+    BSGFxDisplayObjectScopedUpdate_SetAlpha(displayInfo, self->CrosshairAlphaPercent);
+    BSGFxDisplayObjectScopedUpdate_dtor(displayInfo);
 }
 }   // namespace ns_HUDCrosshair_UpdateCrosshairAlpha
 

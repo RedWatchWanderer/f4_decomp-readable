@@ -25,10 +25,10 @@ namespace ns_CloakEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CloakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CloakEffect_lambda_3917b636_operator_call
@@ -46,10 +46,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CloakEffect_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CloakEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -100,7 +100,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-void* CloakEffect_Instantiate(Actor* actor, MagicItem* magicItem, EffectItem* effectItem)
+void* CloakEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextGuard guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -110,7 +110,7 @@ void* CloakEffect_Instantiate(Actor* actor, MagicItem* magicItem, EffectItem* ef
     void* obj = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
     if (obj)
     {
-        ActiveEffect_ctor(obj, actor, magicItem, effectItem);
+        ActiveEffect_ctor(obj, apCaster, apSpell, apEffect);
         *(void**)((uint8_t*)obj + 0x98) = 0;
         ((void**)obj)[0] = CloakEffect_vftable;
         return obj;
@@ -157,10 +157,10 @@ public:
     ULONGLONG nextCheckTick;   // 098
 };
 
-void CloakEffect::Update(float elapsed)
+void CloakEffect::Update(float afSecondsElapsed)
 {
     if (GetTickCount64() >= nextCheckTick)
-        FindTargets(elapsed);
+        FindTargets(afSecondsElapsed);
 }
 }   // namespace ns_CloakEffect_Update
 
@@ -169,10 +169,10 @@ namespace ns_CloakEffect_lambda_e91a370d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CloakEffect_lambda_e91a370d_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_e91a370d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CloakEffect_lambda_e91a370d_operator_call
@@ -182,10 +182,10 @@ namespace ns_CloakEffect_lambda_177cc764_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CloakEffect_lambda_177cc764_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_177cc764_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CloakEffect_lambda_177cc764_operator_call
@@ -195,10 +195,10 @@ namespace ns_CloakEffect_lambda_adf91ab5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CloakEffect_lambda_adf91ab5_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_adf91ab5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CloakEffect_lambda_adf91ab5_operator_call
@@ -209,9 +209,9 @@ namespace ns_CloakEffect_lambda_ec34e0b9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CloakEffect_lambda_ec34e0b9_operator_call(void*, void** handle)
+bool CloakEffect_lambda_ec34e0b9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CloakEffect_lambda_ec34e0b9_operator_call
@@ -221,9 +221,9 @@ namespace ns_CloakEffect_lambda_ec34e0b9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool CloakEffect_lambda_ec34e0b9_helper_func_cdecl(void* apArg)
+bool CloakEffect_lambda_ec34e0b9_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_CloakEffect_lambda_ec34e0b9_helper_func_cdecl
@@ -241,10 +241,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CloakEffect_lambda_77f1fb54_operator_call(void* context, Entry** item)
+bool CloakEffect_lambda_77f1fb54_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -280,10 +280,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CloakEffect_lambda_27489beb_operator_call(void* context, ManagedObject* const& object)
+bool CloakEffect_lambda_27489beb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -300,10 +300,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CloakEffect_lambda_27489beb_helper_func_cdecl(ManagedObject* const& object)
+bool CloakEffect_lambda_27489beb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -330,14 +330,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-NiPointerActorScrapArray* NiPointerActorScrapArray::BSScrapArray(uint32_t count)
+NiPointerActorScrapArray* NiPointerActorScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(NiPointer<Actor>) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 8  /* sizeof(NiPointer<Actor>) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint
@@ -359,14 +359,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-NiPointerActorScrapBSTArray* NiPointerActorScrapBSTArray::BSTArray(uint32_t count)
+NiPointerActorScrapBSTArray* NiPointerActorScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(NiPointer<Actor>) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(NiPointer<Actor>) */);
     return this;
 }
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint
@@ -609,10 +609,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialReserve
 

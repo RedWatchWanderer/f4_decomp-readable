@@ -50,28 +50,28 @@ struct EffectItemFields
 extern bool TESCondition_Compare(TESCondition* aCondition, const TESCondition* aOther);
 
 // EffectItem::Compare // src: PDB 1.10.155
-bool EffectItem_Compare(EffectItemFields* thisItem, const EffectItemFields* other)
+bool EffectItem_Compare(EffectItemFields* thisItem, const EffectItemFields* apCompare)
 {
-	EffectSettingFlags* otherSetting = other->pEffectSetting;
+	EffectSettingFlags* otherSetting = apCompare->pEffectSetting;
 	EffectSettingFlags* thisSetting = thisItem->pEffectSetting;
 	if (otherSetting == thisSetting)
 	{
-		float otherMagnitude = otherSetting->ignoresMagnitude() ? 0.0f : other->data.fMagnitude;
+		float otherMagnitude = otherSetting->ignoresMagnitude() ? 0.0f : apCompare->data.fMagnitude;
 		float thisMagnitude = thisSetting->ignoresMagnitude() ? 0.0f : thisItem->data.fMagnitude;
 		if (otherMagnitude != thisMagnitude)
 			goto different;
 
-		int otherArea = otherSetting->ignoresArea() ? 0 : other->data.iArea;
+		int otherArea = otherSetting->ignoresArea() ? 0 : apCompare->data.iArea;
 		int thisArea = thisSetting->ignoresArea() ? 0 : thisItem->data.iArea;
 		if (otherArea != thisArea)
 			goto different;
 
-		int otherDuration = otherSetting->ignoresDuration() ? 0 : other->data.iDuration;
+		int otherDuration = otherSetting->ignoresDuration() ? 0 : apCompare->data.iDuration;
 		int thisDuration = thisSetting->ignoresDuration() ? 0 : thisItem->data.iDuration;
 		if (otherDuration != thisDuration)
 			goto different;
 
-		bool result = TESCondition_Compare(&thisItem->Conditions, &other->Conditions);
+		bool result = TESCondition_Compare(&thisItem->Conditions, &apCompare->Conditions);
 		if (result)
 			goto different;
 		return result;

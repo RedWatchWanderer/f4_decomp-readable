@@ -46,13 +46,13 @@ static inline void EnsureInitState()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 }
 
-void* BSInputDeviceFactory_CreateInputDevice(uint32_t type)
+void* BSInputDeviceFactory_CreateInputDevice(uint32_t aeDeviceID)
 {
     AllocationContextScope scope;
     void* result = 0;
     scope.Enter(0x56);
 
-    switch (type)
+    switch (aeDeviceID)
     {
     case 4:
         EnsureInitState();

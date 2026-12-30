@@ -37,10 +37,10 @@ public:
     uint32_t uiDisplayTime;
 };
 
-void HUDMeter::HUDMeter_SetPercent(bool force)
+void HUDMeter::HUDMeter_SetPercent(bool abForce)
 {
     float percent = CalculatePercent();
-    if (percent != fOldPercent || force)
+    if (percent != fOldPercent || abForce)
     {
         fOldPercent = percent;
         clip.BSGFxObject_SetMemberFloat("Percent", percent / 100.0f);

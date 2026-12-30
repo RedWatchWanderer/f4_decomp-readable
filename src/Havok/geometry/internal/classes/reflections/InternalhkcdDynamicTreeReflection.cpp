@@ -679,13 +679,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete(void* object)
+void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete
@@ -700,13 +700,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete(void* object)
+void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete
@@ -721,13 +721,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete(void* object)
+void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete
@@ -742,13 +742,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_DefaultTree32Storage_operator_delete(void* object)
+void hkcdDynamicTree_DefaultTree32Storage_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree32Storage_operator_delete
@@ -763,13 +763,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_DefaultTree48Storage_operator_delete(void* object)
+void hkcdDynamicTree_DefaultTree48Storage_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree48Storage_operator_delete
@@ -784,13 +784,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete(void* object)
+void hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete
@@ -805,13 +805,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkcdDynamicTree_DefaultTreePtrStorage_operator_delete(void* object)
+void hkcdDynamicTree_DefaultTreePtrStorage_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTreePtrStorage_operator_delete
@@ -1204,10 +1204,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;

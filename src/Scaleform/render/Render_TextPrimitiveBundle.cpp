@@ -19,15 +19,15 @@ struct HandleSlot
     void* value;
 };
 
-HandleSlot* Scaleform_ConstructAlt_Ptr(HandleSlot* destination, HandleSlot* source)
+HandleSlot* Scaleform_ConstructAlt_Ptr(HandleSlot* p, HandleSlot* source)
 {
-    if (destination != nullptr)
+    if (p != nullptr)
     {
         if (source->value != nullptr)
             Scaleform_RefCountImpl_AddRef(source->value);
 
-        destination->value = source->value;
-        return destination;
+        p->value = source->value;
+        return p;
     }
 
     return nullptr;
@@ -74,11 +74,11 @@ struct ResourceReference
 
 void Scaleform_RefCountImpl_AddRef(Resource* resource);
 
-ResourceReference* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2(ResourceReference* result, Resource* resource)
+ResourceReference* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2(ResourceReference* result, Resource* pobj)
 {
-    if (resource)
-        Scaleform_RefCountImpl_AddRef(resource);
-    result->resource = resource;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    result->resource = pobj;
     return result;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2
@@ -397,10 +397,10 @@ struct VTableObject
 
 extern VTableObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new(uint64_t object, uint64_t source)
+void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new(uint64_t sz, uint64_t adr)
 {
     uint32_t code = 0x43;
-    Scaleform_Memory_pGlobalHeap->unknown070(source, object, &code);
+    Scaleform_Memory_pGlobalHeap->unknown070(adr, sz, &code);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new
 
@@ -744,9 +744,9 @@ struct HAL {
     virtual void Accept(Pair* pair);     // slot 33
 };
 
-void Scaleform_Render_TextPrimitiveBundle_Draw(TextPrimitiveBundle* source, HAL* sink) {
+void Scaleform_Render_TextPrimitiveBundle_Draw(TextPrimitiveBundle* source, HAL* hal) {
     Pair pair(source ? &source->member : 0);
-    sink->Accept(&pair);
+    hal->Accept(&pair);
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_Draw
 
@@ -840,14 +840,14 @@ typedef void (*CallbackMethod)(HAL* self);
 
 extern "C" void Scaleform_Render_Primitive_emitToHAL(Element* element, Element* owner, uint64_t* context, uint64_t* result, HAL* callback);
 
-void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPrepareBuffer* range, HAL* callback)
+void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPrepareBuffer* prepareBuffer, HAL* hal)
 {
     uint64_t bound;
     bool finished = true;
-    if (state->unk00 != range->unk00) {
+    if (state->unk00 != prepareBuffer->unk00) {
         bound = state->container->count;
     } else {
-        bound = range->position;
+        bound = prepareBuffer->position;
         if (bound < state->container->count) {
             ++bound;
             finished = false;
@@ -868,22 +868,22 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPr
             if (kind >= 11) {
                 if (kind == 11) {
                     if (state->phase == 0 && container->unk58 != 0) {
-                        ((CallbackStartMethod)callback->vtbl[0x24])(callback, container->unk58);
+                        ((CallbackStartMethod)hal->vtbl[0x24])(hal, container->unk58);
                         state->phase = 1;
                     }
                 } else if (state->phase == 1) {
-                    ((CallbackMethod)callback->vtbl[0x25])(callback);
+                    ((CallbackMethod)hal->vtbl[0x25])(hal);
                     state->phase = 2;
                 }
             }
-            Scaleform_Render_Primitive_emitToHAL(element, element, &range->PPBuffer_pItem, &state->PEBuffer_pItem, callback);
+            Scaleform_Render_Primitive_emitToHAL(element, element, &prepareBuffer->PPBuffer_pItem, &state->PEBuffer_pItem, hal);
             ++state->index;
         } while (state->index < bound);
     }
 
     if (finished) {
         if (state->phase != 0) {
-            ((CallbackMethod)callback->vtbl[0x26])(callback);
+            ((CallbackMethod)hal->vtbl[0x26])(hal);
             state->phase = 0;
         }
         state->unk00 = 0;
@@ -941,21 +941,21 @@ struct RenderQueueProcessor
 
 void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* cache, void* data, void* first);
 
-void TextPrimitiveBundle::Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, RenderQueueProcessor* context)
+void TextPrimitiveBundle::Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* item, RenderQueueProcessor* qp)
 {
-    if (context->skip != 0)
+    if (qp->skip != 0)
         return;
-    TextEmitBuffer& cache = context->cache;
-    void* data = context->unk48;
-    if (key != cache.key)
+    TextEmitBuffer& cache = qp->cache;
+    void* data = qp->unk48;
+    if (item != cache.key)
     {
-        cache.key = key;
+        cache.key = item;
         cache.owner = this;
         cache.unk10 = 0;
         cache.unk18 = 0;
         cache.unk20 = 0;
     }
-    Scaleform_Render_TextEmitBuffer_EmitPrimitive(&cache, data, context->unk00);
+    Scaleform_Render_TextEmitBuffer_EmitPrimitive(&cache, data, qp->unk00);
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_EmitToHAL
 
@@ -1025,13 +1025,13 @@ struct Obj { void* field; };
 Obj* Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(void* a, void* b) throw();
 void Scaleform_RefCountImpl_AddRef(void* p) throw();
 
-bool Scaleform_Render_ArrayReserveLH_Mov_InsertAt(void* a, void* b, void** value)
+bool Scaleform_Render_ArrayReserveLH_Mov_InsertAt(void* a, void* index, void** val)
 {
-    Obj* slot = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(a, b);
+    Obj* slot = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(a, index);
     if (slot) {
-        if (*value)
-            Scaleform_RefCountImpl_AddRef(*value);
-        slot->field = *value;
+        if (*val)
+            Scaleform_RefCountImpl_AddRef(*val);
+        slot->field = *val;
         return true;
     }
     return false;
@@ -1309,12 +1309,12 @@ static inline void Resize(GrowableArray* array, uint64_t newCount)
     array->count = newCount;
 }
 
-void Scaleform_ArrayData_PushBack_BundleEntry(GrowableArray* array, void** value)
+void Scaleform_ArrayData_PushBack_BundleEntry(GrowableArray* array, void** val)
 {
     Resize(array, array->count + 1);
     void** slot = &array->data[array->count - 1];
     if (slot != 0) {
-        *slot = *value;
+        *slot = *val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_BundleEntry
@@ -1732,16 +1732,16 @@ struct TextPrepareBuffer
 };
 
 // Sets up the request from the arguments and the source's data, then starts it.
-void TextPrepareBuffer::Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* a, void* c, void* d, void* b, HAL* source)
+void TextPrepareBuffer::Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* item, void* bundle, void* remainingTextFields, void* emitBuffer, HAL* hal)
 {
-    this->a = a;
-    this->b = b;
-    this->source = source;
-    data = source->GetData();
-    this->c = c;
+    this->a = item;
+    this->b = emitBuffer;
+    this->source = hal;
+    data = hal->GetData();
+    this->c = bundle;
     unk28 = 0;
     unk30 = 0;
-    this->d = d;
+    this->d = remainingTextFields;
     unk40 = 0;
     Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(true);
 }
@@ -1826,12 +1826,12 @@ void* Scaleform_Render_TextPrimitiveBundle_ctor(void* object);
 void Scaleform_Render_BundleEntry_SetBundle(BundleEntry* target, void* value, uint32_t flags);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 
-bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* arg, BundleEntry* target, void* param)
+bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* arg, BundleEntry* target, void* tr)
 {
     if (target->field28 == 0)
     {
         uint32_t type = 0x43;
-        void* created = Scaleform_Memory_pGlobalHeap->create(param, 0x60, &type);
+        void* created = Scaleform_Memory_pGlobalHeap->create(tr, 0x60, &type);
         void* value;
         if (created)
             value = Scaleform_Render_TextPrimitiveBundle_ctor(created);
@@ -1880,12 +1880,12 @@ LinkState* Scaleform_Render_TreeCacheText_GetMeshProvider(LinkData* data);
 void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(LinkManager* manager, LinkHandle** handle);
 
 // Releases the item's link if the manager knows the item and the link is still held.
-void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(LinkManager* manager, BundleEntry* item)
+void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(LinkManager* manager, BundleEntry* entry)
 {
-    LinkEntry* entry;
-    if (Scaleform_Render_Bundle_findEntryIndex(manager, &entry, item))
+    LinkEntry* index;
+    if (Scaleform_Render_Bundle_findEntryIndex(manager, &index, entry))
     {
-        LinkData* data = item->data;
+        LinkData* data = entry->data;
         LinkState* state = Scaleform_Render_TreeCacheText_GetMeshProvider(data);
         if (state && state->linkedObject)
         {
@@ -1947,7 +1947,7 @@ public:
     TreeCacheText* pCache;          // 0x38
 };
 
-void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool keep)
+void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool startFlag)
 {
     TreeCacheText* pStart = pCache;
     while (pCache)
@@ -1975,7 +1975,7 @@ void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool
         pCache->pNext = 0;
         pCache = pNext;
     }
-    if (!keep && pStart == pCache)
+    if (!startFlag && pStart == pCache)
         pCache = 0;
 }
 
@@ -2299,8 +2299,8 @@ class TextPrimitiveBundle {
 };
 
 // src: PC_PDB_2019 0x142479350
-void TextPrimitiveBundle::startPrimitive(RenderQueueItem& item, TextPrepareBuffer* prepare,
-                                         RenderQueueProcessor& processor)
+void TextPrimitiveBundle::startPrimitive(RenderQueueItem& item, TextPrepareBuffer* prepareBuffer,
+                                         RenderQueueProcessor& qp)
 {
     TreeCacheText* pending = nullptr;
     for (size_t index = 0; index < EntryCount; ++index) {
@@ -2314,19 +2314,19 @@ void TextPrimitiveBundle::startPrimitive(RenderQueueItem& item, TextPrepareBuffe
         }
     }
 
-    HAL* hal = processor.GetHAL();
-    prepare->pItem = &item;
-    prepare->pHAL = hal;
-    prepare->pEmitBuffer = &processor.GetEmitBuffer();
+    HAL* hal = qp.GetHAL();
+    prepareBuffer->pItem = &item;
+    prepareBuffer->pHAL = hal;
+    prepareBuffer->pEmitBuffer = &qp.GetEmitBuffer();
     MeshCache* meshCache = &hal->GetMeshCache();
-    prepare->pBundle = this;
-    prepare->pPendingText = pending;
-    prepare->LayerIndex = 0;
-    prepare->pMeshCache = meshCache;
-    prepare->LayersPinned = false;
-    prepare->LayersNeedRebuild = false;
-    prepare->pLayerPrepareBuffer = nullptr;
-    prepare->addTextFieldLayers(true);
+    prepareBuffer->pBundle = this;
+    prepareBuffer->pPendingText = pending;
+    prepareBuffer->LayerIndex = 0;
+    prepareBuffer->pMeshCache = meshCache;
+    prepareBuffer->LayersPinned = false;
+    prepareBuffer->LayersNeedRebuild = false;
+    prepareBuffer->pLayerPrepareBuffer = nullptr;
+    prepareBuffer->addTextFieldLayers(true);
 }
 
 }

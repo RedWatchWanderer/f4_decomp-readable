@@ -10,14 +10,14 @@
 // @f4 0x141b3e620
 namespace ns_NiPath_IsRelative {
 // src: reasoned classification of paths without a root or drive prefix.
-bool IsRelativeFilePath(const char *path) {
-  if (strlen(path) < 2)
+bool IsRelativeFilePath(const char *pcPath) {
+  if (strlen(pcPath) < 2)
     return true;
-  char first = path[0];
+  char first = pcPath[0];
   if (first == '\\' || first == '/')
     return false;
   int upper = toupper(first);
-  if (path[1] == ':' && static_cast<uint8_t>(upper - 'A') <= 'Z' - 'A')
+  if (pcPath[1] == ':' && static_cast<uint8_t>(upper - 'A') <= 'Z' - 'A')
     return false;
   return true;
 }
@@ -41,21 +41,21 @@ extern "C" __declspec(dllimport) unsigned long GetModuleFileNameA(void*, char*, 
 
 void NiPath_Standardize(char* path);
 
-bool GetExecutableDirectory(char* path, size_t capacity)
+bool GetExecutableDirectory(char* pcPath, size_t auiDestSize)
 {
     void* module = GetModuleHandleA(NULL);
-    size_t length = GetModuleFileNameA(module, path, (unsigned long)capacity);
-    if (length == 0 || length == capacity)
+    size_t length = GetModuleFileNameA(module, pcPath, (unsigned long)auiDestSize);
+    if (length == 0 || length == auiDestSize)
         return false;
 
-    char* separator = strrchr(path, '\\');
+    char* separator = strrchr(pcPath, '\\');
     if (separator == NULL)
-        separator = strrchr(path, '/');
+        separator = strrchr(pcPath, '/');
     if (separator == NULL)
         return false;
 
     separator[1] = '\0';
-    NiPath_Standardize(path);
+    NiPath_Standardize(pcPath);
     return true;
 }
 }   // namespace ns_NiPath_GetExecutableDirectory

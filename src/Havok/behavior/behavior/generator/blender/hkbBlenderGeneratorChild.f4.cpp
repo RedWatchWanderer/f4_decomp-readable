@@ -397,9 +397,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419b9d60
-hkbBoneWeightArray::hkbBoneWeightArray(const hkbBoneWeightArray& other) : hkbBindable(other)
+hkbBoneWeightArray::hkbBoneWeightArray(const hkbBoneWeightArray& boneWeightArray) : hkbBindable(boneWeightArray)
 {
-    m_boneWeights = other.m_boneWeights;
+    m_boneWeights = boneWeightArray.m_boneWeights;
 }
 }   // namespace ns_hkbBoneWeightArray_ctor_hkbBlenderGeneratorChild
 #pragma pop_macro("HK_FORCE_INLINE")

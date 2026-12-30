@@ -27,10 +27,10 @@ namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorThread_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorThread_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call
@@ -42,10 +42,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorThread_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorThread_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -721,11 +721,11 @@ struct CombatBehaviorThread
     void Ascend(unsigned __int64 auiArg1);
 };
 
-void CombatBehaviorThread::Ascend(unsigned __int64 auiArg1)
+void CombatBehaviorThread::Ascend(unsigned __int64 apNode)
 {
 	unsigned __int64 u1382 = pCurrentNode;
 	eState = 0;
-	pCurrentNode = auiArg1;
+	pCurrentNode = apNode;
 	pPreviousNode = u1382;
 }
 }   // namespace ns_CombatBehaviorThread_Ascend_CombatBehaviorTreeNode
@@ -766,11 +766,11 @@ struct CombatBehaviorThread
     void Descend(unsigned __int64 auiArg1);
 };
 
-void CombatBehaviorThread::Descend(unsigned __int64 auiArg1)
+void CombatBehaviorThread::Descend(unsigned __int64 apNode)
 {
 	unsigned __int64 u1382 = pCurrentNode;
 	eState = 2;
-	pCurrentNode = auiArg1;
+	pCurrentNode = apNode;
 	pPreviousNode = u1382;
 }
 }   // namespace ns_CombatBehaviorThread_Descend_CombatBehaviorTreeNode
@@ -870,19 +870,19 @@ struct CombatBehaviorThread
     bool CheckParent(const CombatBehaviorThread* target);
 };
 
-bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* target)
+bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* apThread)
 {
     CombatBehaviorThread* current = pParentThread;
     if (current != 0)
     {
         do
         {
-            if (current == target)
+            if (current == apThread)
                 break;
             current = current->pParentThread;
         } while (current != 0);
     }
-    return current == target;
+    return current == apThread;
 }
 }   // namespace ns_CombatBehaviorThread_CheckParent
 
@@ -1286,7 +1286,7 @@ struct CombatBehaviorThread {
     bool ContainsNode(const CombatBehaviorTreeNode* value);
 };
 
-bool CombatBehaviorThread::ContainsNode(const CombatBehaviorTreeNode* value)
+bool CombatBehaviorThread::ContainsNode(const CombatBehaviorTreeNode* apNode)
 {
     uint32_t count = StackFrameArray_iSize;
     uint32_t index = ~0u;
@@ -1296,7 +1296,7 @@ bool CombatBehaviorThread::ContainsNode(const CombatBehaviorTreeNode* value)
             entries = (Entry*)&StackFrameArray_ExtendedBuffer_Core_Buffer;
         else
             entries = StackFrameArray_ExtendedBuffer_Core_Buffer;
-        if ((uint64_t)value == entries[i].unk00)
+        if ((uint64_t)apNode == entries[i].unk00)
             index = i;
     }
     return index != ~0u;
@@ -1314,13 +1314,13 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* self, CombatBehaviorThread* arg)
+extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* apSaveGameBuffer, CombatBehaviorThread* apThread)
 {
-    int value = BGSSaveGameBuffer_StartVariableSizedValue(self);
-    uint32_t before = self->iBufferPosition;
-    CombatBehaviorThread_SaveGame(arg, self);
-    uint32_t delta = self->iBufferPosition - before;
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(self, delta, value);
+    int value = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    uint32_t before = apSaveGameBuffer->iBufferPosition;
+    CombatBehaviorThread_SaveGame(apThread, apSaveGameBuffer);
+    uint32_t delta = apSaveGameBuffer->iBufferPosition - before;
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, delta, value);
 }
 }   // namespace ns_CombatBehaviorThread_Save
 
@@ -1334,14 +1334,14 @@ struct BGSLoadFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* self, CombatBehaviorThread* other)
+extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* apLoadGameBuffer, CombatBehaviorThread* apThread)
 {
-    int n = BGSLoadGameBuffer_LoadVariableSizedValue(self);
-    uint32_t old = self->iBufferPosition;
-    CombatBehaviorThread_LoadGame(other, self);
+    int n = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    uint32_t old = apLoadGameBuffer->iBufferPosition;
+    CombatBehaviorThread_LoadGame(apThread, apLoadGameBuffer);
     uint32_t total = old + static_cast<uint32_t>(n);
-    if (self->iBufferPosition < total) {
-        self->iBufferPosition = total;
+    if (apLoadGameBuffer->iBufferPosition < total) {
+        apLoadGameBuffer->iBufferPosition = total;
     }
 }
 }   // namespace ns_CombatBehaviorThread_Load
@@ -1815,10 +1815,10 @@ namespace ns_CombatBehaviorThread_lambda_4e988318_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorThread_lambda_4e988318_operator_call
@@ -1840,9 +1840,9 @@ namespace ns_CombatBehaviorThread_lambda_647756bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatBehaviorThread_lambda_647756bc_operator_call(void*, void** handle)
+bool CombatBehaviorThread_lambda_647756bc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorThread_lambda_647756bc_operator_call
@@ -1852,9 +1852,9 @@ namespace ns_CombatBehaviorThread_lambda_647756bc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatBehaviorThread_lambda_647756bc_helper_func_cdecl(void* entry)
+bool CombatBehaviorThread_lambda_647756bc_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorThread_lambda_647756bc_helper_func_cdecl
@@ -1866,10 +1866,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorThread_lambda_024da037_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorThread_lambda_024da037_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1886,10 +1886,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorThread_lambda_024da037_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorThread_lambda_024da037_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1931,7 +1931,7 @@ struct EntryArray : public BSTSmallArrayHeapAllocator<0x100>
 };
 
 // Appends an entry; returns its index, or -1 if the array could not grow.
-uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* object, uint32_t value)
+uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x100> > functor(array);
     uint32_t index = array->base.AddUninitialized(functor, array->GetCapacity(), sizeof(Entry));
@@ -1940,8 +1940,8 @@ uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* object, ui
         Entry* entry = &((Entry*)array->GetData())[index];
         if (entry)
         {
-            entry->object = object;
-            entry->value = value;
+            entry->object = aP0;
+            entry->value = aP1;
         }
     }
     return index;
@@ -1971,11 +1971,11 @@ struct SmallArray {
     void** Data() { return (flags & 0x80000000) ? local : heap; }
     int Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& item);
 };
-int SmallArray::Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& item) {
+int SmallArray::Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& arValue) {
     int found = -1;
     for (unsigned int i = 0; i < size && found == -1; ++i) {
         void** d = (flags & 0x80000000) ? local : heap;
-        if (d[i] == item) found = i;
+        if (d[i] == arValue) found = i;
     }
     return found;
 }
@@ -2322,7 +2322,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& entry)
+uint32_t BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
@@ -2330,7 +2330,7 @@ uint32_t BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add(SmallPo
     if (index != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
+        new (entries + index) void*(aValue);
     }
     return index;
 }
@@ -2456,10 +2456,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 28
 };
 
-void SmallArray::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -2523,10 +2523,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 108
 };
 
-void SmallArray::BSTArray_Clear_CombatBehaviorTreeNode(bool a_freeMemory)
+void SmallArray::BSTArray_Clear_CombatBehaviorTreeNode(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;

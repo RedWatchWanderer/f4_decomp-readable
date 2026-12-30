@@ -43,14 +43,14 @@ void RobotModMenu_lambda_7a8aad27_operator_call(uint64_t *self,uint8_t *apMod)
     int64_t *v4;
     uint8_t *v5;
     uint32_t home_10 [2];
-    uint8_t se8[112];
-    uint8_t s78[112];
+    uint8_t params[112];
+    uint8_t robotParams[112];
 
     if (apMod != (uint8_t *)0x0) {
         v3 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(apMod))));
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)*self + 0x218)))(*self);
-        ConditionCheckParams_ctor_TESForm(se8,pPlayer_2,pPlayer_2,(uint8_t *)0x0);
-        v2 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(se8), 0x11c0);
+        ConditionCheckParams_ctor_TESForm(params,pPlayer_2,pPlayer_2,(uint8_t *)0x0);
+        v2 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(params), 0x11c0);
         if (v2) {
             ::BSCRC32::GenerateCRC(*(unsigned int *)(home_10), (uint64_t)apMod, 0);
             if (((BuildABot_SelectionDirectionalExcludedMods_pTable != 0) && (v4 = (int64_t *)((uint64_t)(BuildABot_SelectionDirectionalExcludedMods_uiSize - 1U & home_10[0]) * 0x10 + BuildABot_SelectionDirectionalExcludedMods_pTable), v4 != (int64_t *)0x0)) && (v4[1] != 0)) {
@@ -65,8 +65,8 @@ void RobotModMenu_lambda_7a8aad27_operator_call(uint64_t *self,uint8_t *apMod)
 LAB:
             v2 = false;
         }
-        ConditionCheckParams_ctor_TESForm (s78,*(uint8_t **)self[1],*(uint8_t **)self[1],(uint8_t *)0x0);
-        if ((v2) && (v2 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(s78), 0x11c0), v2)) {
+        ConditionCheckParams_ctor_TESForm (robotParams,*(uint8_t **)self[1],*(uint8_t **)self[1],(uint8_t *)0x0);
+        if ((v2) && (v2 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(robotParams), 0x11c0), v2)) {
             v2 = true;
         }
         else {

@@ -77,9 +77,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140766650
-ObstacleTaskData::ObstacleTaskData(BSNavmeshInfo* navmeshInfo)
+ObstacleTaskData::ObstacleTaskData(BSNavmeshInfo* apNavMesh)
 {
-    pNavmeshInfo = navmeshInfo;
+    pNavmeshInfo = apNavMesh;
 }
 }   // namespace ns_ObstacleTaskData_ctor
 

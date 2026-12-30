@@ -168,9 +168,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1407cb2f0
-bool BGSTerrainVisibilityData::QVisible(BGSTerrainNode* node) const {
+bool BGSTerrainVisibilityData::QVisible(BGSTerrainNode* apNode) const {
     if (visibleNodes)
-        return visibleNodes->Test(node->visibilityIndex);
+        return visibleNodes->Test(apNode->visibilityIndex);
     return true;
 }
 }   // namespace ns_BGSTerrainVisibilityData_QVisible
@@ -223,9 +223,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainVisibilityData_lambda_319456fe_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSTerrainVisibilityData_lambda_319456fe_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -237,9 +237,9 @@ namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTerrainVisibilityData_lambda_a57482d8_operator_call(void*, void** handle)
+bool BGSTerrainVisibilityData_lambda_a57482d8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call
@@ -269,21 +269,21 @@ struct ArrayCopy {
 
 void BSBitFieldHeapAllocator_Allocate(ArrayCopy* array, uint32_t count);
 
-ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(ArrayCopy* dest, const ArrayCopy* source)
+ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(ArrayCopy* dest, const ArrayCopy* aOther)
 {
     dest->unk00 = 0;
     dest->data = 0;
-    uint32_t count = source->count;
+    uint32_t count = aOther->count;
     dest->count = count;
     if (count > 1) {
         BSBitFieldHeapAllocator_Allocate(dest, count);
         void* buffer = dest->unk00;
         uint32_t byteCount = dest->count * 4;
         dest->data = buffer;
-        memcpy_s(buffer, byteCount, source->data, byteCount);
+        memcpy_s(buffer, byteCount, aOther->data, byteCount);
         return dest;
     }
-    dest->inlineValue = source->inlineValue;
+    dest->inlineValue = aOther->inlineValue;
     return dest;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData

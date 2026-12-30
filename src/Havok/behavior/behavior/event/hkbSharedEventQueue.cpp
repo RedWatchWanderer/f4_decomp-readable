@@ -72,12 +72,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419b6fc0
-void hkbSharedEventQueue::transferEvents(const hkbEventQueueMap &queues) {
+void hkbSharedEventQueue::transferEvents(const hkbEventQueueMap &characterToEventQueue) {
   EnterCriticalSection((CriticalSection *)&m_cs);
   const int n = m_entries.getSize();
   for (int i = 0; i < n; i++) {
     hkQueue<hkbEvent> *q = (hkQueue<hkbEvent> *)hkMapBase_getWithDefault_uint64(
-        &queues, (unsigned __int64)m_entries[i].m_character, 0);
+        &characterToEventQueue, (unsigned __int64)m_entries[i].m_character, 0);
     if (q) {
       hkbEvent e = m_entries[i].m_event;
       q->enqueue(e);
@@ -117,13 +117,13 @@ extern void hkAlgorithm_quickSortRecursive_hkbSharedEventQueue(hkbSharedEventQue
 extern char hkbSharedEventQueue_compareQueueEntries_address;
 
 // src: PC_PDB_2019 0x1419b7150
-void hkbSharedEventQueue::sortDeterministically(const hkbEventQueueMap& m)
+void hkbSharedEventQueue::sortDeterministically(const hkbEventQueueMap& characterToId)
 {
     EnterCriticalSection((CriticalSection*)&m_cs);
     const int n = m_size;
     for (int i = 0; i < n; i++) {
         const hkbCharacter* c = m_data[i].m_character;
-        int o = (int)hkMapBase_getWithDefault_uint64(&m, (unsigned __int64)c, (unsigned __int64)-1);
+        int o = (int)hkMapBase_getWithDefault_uint64(&characterToId, (unsigned __int64)c, (unsigned __int64)-1);
         m_data[i].m_order = o;
     }
     if (n > 1)

@@ -186,7 +186,7 @@ struct ImageSpaceModifierInstanceForm {
     TESImageSpaceModifier* pLastImageSpaceMod;
 };
 
-extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstanceForm* self, char* buffer)
+extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstanceForm* self, char* apBuffer)
 {
     const char* rdi;
     if (self->pLastImageSpaceMod != nullptr) {
@@ -199,7 +199,7 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstan
         void* p = self->pLastImageSpaceMod;
         void** vtbl2 = *reinterpret_cast<void***>(p);
         const char* r = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(p);
-        return BSsprintf_char_uint64(buffer, 0x800, "B %s %s", rdi, r);
+        return BSsprintf_char_uint64(apBuffer, 0x800, "B %s %s", rdi, r);
     }
     if (self->pImageSpaceMod != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(self->pImageSpaceMod);
@@ -208,7 +208,7 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstan
         rdi = "(nullptr)";
     }
     double d = static_cast<double>(self->fStrength);
-    return BSsprintf_char_uint64(buffer, 0x800, "%s Str: %1.3f ", rdi, d);
+    return BSsprintf_char_uint64(apBuffer, 0x800, "%s Str: %1.3f ", rdi, d);
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_PrintInfo
 
@@ -651,7 +651,7 @@ void BSSpinLock_Lock(__int64, int);
 __int64 ImageSpaceModifierInstanceForm_Trigger(__int64, float, int);
 void BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(__int64, __int64, int, int);
 
-__int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 value, float x, __int64 unused)
+__int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afFadeDuration, __int64 unused)
 {
     __int64 ptr2;
     __int64 ptr3;
@@ -677,13 +677,13 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 value, float x, 
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }
-    __int64 ptr5 = ImageSpaceModifierInstanceForm_Trigger(value, (float)0, 0);
+    __int64 ptr5 = ImageSpaceModifierInstanceForm_Trigger(apMod, (float)0, 0);
     __int64 result = ptr5;
     ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = ptr5;
     if (ptr5 != 0) {
         *(int*)(ptr5 + 0x24) |= 2;
         result = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
-        *(float*)ImageSpaceModifierInstanceForm_fCrossFadeDuration = x;
+        *(float*)ImageSpaceModifierInstanceForm_fCrossFadeDuration = afFadeDuration;
     } else {
         *(int*)ImageSpaceModifierInstanceForm_fCrossFadeDuration = 0;
     }
@@ -819,8 +819,8 @@ public:
     virtual ~ImageSpaceModifierInstanceTemp() throw();
 };
 
-ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp(float s, ImageSpaceModifierTarget* t, float v) throw()
-    : ImageSpaceModifierInstance(s, t, v)
+ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp(float afStrength, ImageSpaceModifierTarget* apTarget, float afDuration) throw()
+    : ImageSpaceModifierInstance(afStrength, apTarget, afDuration)
 {
 }
 }   // namespace ns_ImageSpaceModifierInstanceTemp_ctor
@@ -841,9 +841,9 @@ public:
     void PrintInfo(char* buffer);
 };
 
-void ImageSpaceModifierInstanceTemp::PrintInfo(char* buffer)
+void ImageSpaceModifierInstanceTemp::PrintInfo(char* apBuffer)
 {
-    FormatTextBuffer(buffer, 0x800, "  Temp");
+    FormatTextBuffer(apBuffer, 0x800, "  Temp");
 }
 }   // namespace ns_ImageSpaceModifierInstanceTemp_PrintInfo
 
@@ -949,9 +949,9 @@ public:
     void PrintInfo(char* buffer);
 };
 
-void ImageSpaceModifierInstanceDOF::PrintInfo(char* buffer)
+void ImageSpaceModifierInstanceDOF::PrintInfo(char* apBuffer)
 {
-    FormatTextBuffer(buffer, 0x800, "  DOF  Distance: %f  Range: %f  Str: %f  Vignette Radius: %f  Vignette Strength %f, ",
+    FormatTextBuffer(apBuffer, 0x800, "  DOF  Distance: %f  Range: %f  Str: %f  Vignette Radius: %f  Vignette Strength %f, ",
         distance, range, strength, vignetteRadius, vignetteStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_PrintInfo
@@ -1053,19 +1053,19 @@ struct ModifierRegistry {
 extern ModifierRegistry *tes_2;
 
 // src: RTTI ImageSpaceModifierInstanceDOF and its active modifier list.
-ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float distance, float range,
-                                             float nearRange, float farRange,
-                                             int mode, float strength,
-                                             float duration) {
+ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float afDistance, float afRange,
+                                             float afVignetteRadius, float afVignetteStrength,
+                                             int aMode, float afStrength,
+                                             float afDuration) {
   AllocationContext scope(31);
   ImageSpaceModifierInstanceDOF *result =
-      new ImageSpaceModifierInstanceDOF(strength, duration);
+      new ImageSpaceModifierInstanceDOF(afStrength, afDuration);
   if (result) {
-    result->params.mode = float(mode);
-    result->params.strength = strength;
-    result->params.focus.set(Point2(distance, range));
-    result->params.nearRange = nearRange;
-    result->params.farRange = farRange;
+    result->params.mode = float(aMode);
+    result->params.strength = afStrength;
+    result->params.focus.set(Point2(afDistance, afRange));
+    result->params.nearRange = afVignetteRadius;
+    result->params.farRange = afVignetteStrength;
     _InterlockedIncrement(&result->refCount);
     ModifierList *tail = &tes_2->modifiers;
     tail = tail->last();
@@ -1200,9 +1200,9 @@ struct ImageSpaceModifierInstanceRB {
     float x58;              // +0x58
 };
 
-int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* buffer)
+int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
 {
-    return FormatTextBuffer(buffer, 0x800, str_RB_Rampup_f_Start_f_Rampdown_f_DownStart, info->x4c, info->x50, info->x54, info->x58, info->fStrength);
+    return FormatTextBuffer(apBuffer, 0x800, str_RB_Rampup_f_Start_f_Rampdown_f_DownStart, info->x4c, info->x50, info->x54, info->x58, info->fStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 
@@ -1341,10 +1341,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ImageSpaceModifierInstance_lambda_0daa8d07_operator_call(const uint32_t& key, void* const& item)
+bool ImageSpaceModifierInstance_lambda_0daa8d07_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1355,9 +1355,9 @@ namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ImageSpaceModifierInstance_lambda_5c477bcd_operator_call(void*, void* entry)
+bool ImageSpaceModifierInstance_lambda_5c477bcd_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call
@@ -1495,13 +1495,13 @@ struct Cls {
     void* unk08;
 };
 
-extern "C" int ImageSpaceModifierFinder_operator_call(Cls* self, void* obj)
+extern "C" int ImageSpaceModifierFinder_operator_call(Cls* self, void* apModifierToCompare)
 {
-    if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        void* result = reinterpret_cast<void* (__fastcall*)(void*)>(vtable[0x1d0 / 8])(obj);
+    if (apModifierToCompare != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(apModifierToCompare);
+        void* result = reinterpret_cast<void* (__fastcall*)(void*)>(vtable[0x1d0 / 8])(apModifierToCompare);
         if (operator_eq_BSFixedString_char(self->unk08, result)) {
-            self->unk00 = obj;
+            self->unk00 = apModifierToCompare;
             return 0;
         }
     }
@@ -1681,7 +1681,7 @@ struct ObjectNode
 
 typedef ObjectNode* (*NodeFactory)(ObjectPointer* value, void* context);
 
-void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head, const ObjectPointer& value, NodeFactory factory, void* context)
+void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head, const ObjectPointer& value, NodeFactory apAllocateFn, void* apArg)
 {
     ImageSpaceModifierInstance* object = value.object;
     if (object)
@@ -1692,10 +1692,10 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head,
 
         if (tail->value.object)
         {
-            if (factory)
+            if (apAllocateFn)
             {
                 ObjectPointer retained(*object);
-                tail->next = factory(&retained, context);
+                tail->next = apAllocateFn(&retained, apArg);
             }
             else
             {

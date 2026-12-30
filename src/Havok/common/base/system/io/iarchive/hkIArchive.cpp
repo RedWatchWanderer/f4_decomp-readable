@@ -109,18 +109,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsigned char byteswap)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkIArchive_vftable;
     (&apArg1->m10)[0] = 0;
-    apArg1->m18 = apArg4;
+    apArg1->m18 = byteswap;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkMemoryStreamReader_ctor(result2, apArg2, apArg3, 0 + 2);
+        void* result3 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
         value4 = result3;
     }
     if (apArg1->m10 != 0 && apArg1->m10 != value4)

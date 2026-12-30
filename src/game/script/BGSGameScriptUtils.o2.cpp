@@ -147,9 +147,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_FormStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_FormStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -172,9 +172,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_KeywordStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_KeywordStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -197,9 +197,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -222,9 +222,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -247,9 +247,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -272,9 +272,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -297,9 +297,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -322,9 +322,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -347,9 +347,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -372,9 +372,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -397,9 +397,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -422,9 +422,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -447,9 +447,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -472,9 +472,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -497,9 +497,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -522,9 +522,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -570,9 +570,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -595,9 +595,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -643,9 +643,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 64;
+    const size_t bytes = aiCount * 64;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -668,9 +668,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -693,9 +693,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -718,9 +718,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -743,9 +743,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -768,9 +768,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 56;
+    const size_t bytes = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -793,13 +793,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_FormStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_FormStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_FormStoryEventArgConverter_EmptyStoryEventArgConverter
 
@@ -817,13 +817,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_KeywordStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_KeywordStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_KeywordStoryEventArgConverter
 
@@ -841,13 +841,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
 
@@ -865,13 +865,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils
 
@@ -889,13 +889,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2
 
@@ -913,13 +913,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3
 
@@ -936,11 +936,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 ThreadHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ThreadHeap* heap, void* allocation);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(ScriptAllocator*, void* allocation)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(ScriptAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), allocation);
+    return ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4
 
@@ -958,13 +958,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5
 
@@ -982,13 +982,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6
 
@@ -1005,13 +1005,13 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 ScratchHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ScratchHeap* heap, void* allocation);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(ScratchAllocator* allocator, void* allocation)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(ScratchAllocator* allocator, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScratchHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Deallocate(heap, allocation);
+    return ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7
 
@@ -1029,13 +1029,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_LocationStoryEventArgConverter_BoolStoryEventArgConverter
 
@@ -1053,13 +1053,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8
 
@@ -1077,13 +1077,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9
 
@@ -1101,13 +1101,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10
 
@@ -1125,13 +1125,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11
 
@@ -1149,13 +1149,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12
 
@@ -1173,13 +1173,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13
 
@@ -1197,13 +1197,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter
 
@@ -1221,13 +1221,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14
 
@@ -1245,13 +1245,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_FormStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_FormStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_FormStoryEventArgConverter
 
@@ -1269,13 +1269,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15
 
@@ -1293,13 +1293,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16
 
@@ -1317,13 +1317,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17
 
@@ -1341,13 +1341,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18
 
@@ -1365,13 +1365,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19
 

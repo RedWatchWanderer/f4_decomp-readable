@@ -595,18 +595,18 @@ struct hkFreeList
     void* second;
 };
 
-int32_t hkFreeList_getSortedBlockHeads(hkFreeList* holder, void** out)
+int32_t hkFreeList_getSortedBlockHeads(hkFreeList* holder, void** heads)
 {
     holder->first = hkAlgorithm_sortList_hkFreeList_Block(holder->first);
     holder->second = hkAlgorithm_sortList_hkFreeList_Block(holder->second);
 
     int32_t count = 0;
     if (holder->first != 0) {
-        out[0] = holder->first;
+        heads[0] = holder->first;
         count = 1;
     }
     if (holder->second != 0) {
-        out[count] = holder->second;
+        heads[count] = holder->second;
         ++count;
     }
     return count;
@@ -933,9 +933,9 @@ struct hkFreeList
     uint64_t unk68;
 };
 
-void hkFreeList_init(hkFreeList* allocator, uint64_t start, uint64_t end, uint64_t size, hkMemoryAllocator* tlsArg, uint64_t extra)
+void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, uint64_t blockSize, hkMemoryAllocator* elementAllocator, uint64_t blockAllocator)
 {
-    void* tls = tlsArg;
+    void* tls = elementAllocator;
     if (tls == 0) {
         tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tls = *(void**)((uint8_t*)tls + 0x58);
@@ -945,8 +945,8 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t start, uint64_t end, uint64
     allocator->unk00 = 0;
     allocator->unk18 = 0;
     allocator->unk20 = 0;
-    allocator->unk58 = extra;
-    allocator->unk28 = size;
+    allocator->unk58 = blockAllocator;
+    allocator->unk28 = blockSize;
     allocator->unk30 = end;
     allocator->unk40 = 0;
     allocator->unk48 = 0;
@@ -955,14 +955,14 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t start, uint64_t end, uint64
     allocator->unk10 = 0;
 
     uint64_t align = end;
-    if (start < end) {
+    if (elementSize < end) {
         align = end;
     } else {
-        align = (start + end - 1) & ~(end - 1);
+        align = (elementSize + end - 1) & ~(end - 1);
     }
 
     allocator->alignment = align;
-    allocator->unk38 = size / align;
+    allocator->unk38 = blockSize / align;
 }
 }   // namespace ns_hkFreeList_init_2
 

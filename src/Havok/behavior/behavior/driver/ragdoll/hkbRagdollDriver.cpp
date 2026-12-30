@@ -849,12 +849,12 @@ struct Local8
 
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 
-void hkbRagdollDriver::removeAttachedRigidBody(unsigned __int64 auiArg1)
+void hkbRagdollDriver::removeAttachedRigidBody(unsigned __int64 rb)
 {
 	Local8 kLocal8;
 	if (u70)
 	{
-	hkMapBase_remove_uint64_hkMapOperations(&k58, &kLocal8, auiArg1);
+	hkMapBase_remove_uint64_hkMapOperations(&k58, &kLocal8, rb);
 	}
 }
 }   // namespace ns_hkbRagdollDriver_removeAttachedRigidBody
@@ -883,15 +883,15 @@ namespace ns_hkbRagdollDriver_scaleTransf {
 extern const float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 extern const float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 
-void hkbRagdollDriver_scaleTransf(bool enabled, __m128* source, __m128* destination)
+void hkbRagdollDriver_scaleTransf(bool abToPhysics, __m128* arUnscaledTransfC, __m128* arScaledTransf)
 {
-    float scale = enabled != 0 ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
-    destination[0] = source[0];
-    destination[1] = source[1];
-    __m128 third = source[2];
-    __m128 scaled = _mm_mul_ps(_mm_set1_ps(scale), destination[0]);
-    destination[2] = third;
-    destination[0] = scaled;
+    float scale = abToPhysics != 0 ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
+    arScaledTransf[0] = arUnscaledTransfC[0];
+    arScaledTransf[1] = arUnscaledTransfC[1];
+    __m128 third = arUnscaledTransfC[2];
+    __m128 scaled = _mm_mul_ps(_mm_set1_ps(scale), arScaledTransf[0]);
+    arScaledTransf[2] = third;
+    arScaledTransf[0] = scaled;
 }
 }   // namespace ns_hkbRagdollDriver_scaleTransf
 
@@ -1173,10 +1173,10 @@ struct ThreadContext {
 void* hkMemoryRouter_easyAlloc(void* allocator, unsigned int size);
 
 // src: Windows import (TlsGetValue); hkMemoryRouter_easyAlloc for count 48-byte items on this thread allocator. Name unknown.
-void* hkAllocate_hkQsTransformf(unsigned int count)
+void* hkAllocate_hkQsTransformf(unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return hkMemoryRouter_easyAlloc(context->allocator, count * 48);
+    return hkMemoryRouter_easyAlloc(context->allocator, numberOfObjects * 48);
 }
 }   // namespace ns_hkAllocate_hkQsTransformf
 
@@ -1198,10 +1198,10 @@ struct ThreadContext {
 };
 
 // src: Windows import (TlsGetValue); allocates count 48-byte items from this thread allocator (slot 1). Name unknown.
-void* hkAllocateChunk_hkQsTransformf(unsigned int count)
+void* hkAllocateChunk_hkQsTransformf(unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(count * 48);
+    return context->allocator->Slot01(numberOfObjects * 48);
 }
 }   // namespace ns_hkAllocateChunk_hkQsTransformf
 
@@ -1225,9 +1225,9 @@ struct hkMemoryRouter {
 
 typedef uint32_t Elem;
 
-Elem* hkAllocateStack_float(int numElems) {
+Elem* hkAllocateStack_float(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1258,9 +1258,9 @@ struct hkMemoryRouter {
 
 struct KeyframeInfo { uint64_t d[6]; };
 
-KeyframeInfo* hkAllocateStack_hkbRagdollDriver_KeyframeInfo(int numElems) {
+KeyframeInfo* hkAllocateStack_hkbRagdollDriver_KeyframeInfo(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(KeyframeInfo)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(KeyframeInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1291,9 +1291,9 @@ struct hkMemoryRouter {
 
 struct hkQsTransformf { uint64_t d[6]; };
 
-hkQsTransformf* hkAllocateStack_hkQsTransformf(int numElems) {
+hkQsTransformf* hkAllocateStack_hkQsTransformf(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(hkQsTransformf)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(hkQsTransformf)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1315,9 +1315,9 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-void hkDeallocate_hkQsTransformf(void* p) {
+void hkDeallocate_hkQsTransformf(void* ptr) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_easyFree(r->m_heap, p);
+    hkMemoryRouter_easyFree(r->m_heap, ptr);
 }
 }   // namespace ns_hkDeallocate_hkQsTransformf
 
@@ -1340,10 +1340,10 @@ struct ThreadContext {
 };
 
 // src: Windows import (TlsGetValue); returns count 48-byte items to this thread allocator (slot 2). Name unknown.
-void hkDeallocateChunk_hkQsTransformf(void* block, unsigned int count)
+void hkDeallocateChunk_hkQsTransformf(void* ptr, unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->allocator->Slot02(block, count * 48);
+    context->allocator->Slot02(ptr, numberOfObjects * 48);
 }
 }   // namespace ns_hkDeallocateChunk_hkQsTransformf
 
@@ -1414,17 +1414,17 @@ public:
 
 void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
 
-void hkDeallocateStack_hkbRagdollDriver_KeyframeInfo(void* block, int count)
+void hkDeallocateStack_hkbRagdollDriver_KeyframeInfo(void* ptr, int n)
 {
-    int size = (count * 48 + 127) & ~127;
+    int size = (n * 48 + 127) & ~127;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (size + 15) & ~15;
-    if (size <= heap->maxSize && (char*)block + alignedSize == heap->top && heap->bottom != block)
+    if (size <= heap->maxSize && (char*)ptr + alignedSize == heap->top && heap->bottom != ptr)
     {
-        heap->top = (char*)block;
+        heap->top = (char*)ptr;
         return;
     }
-    hkLifoAllocator_slowBlockFree(heap, block, alignedSize);
+    hkLifoAllocator_slowBlockFree(heap, ptr, alignedSize);
 }
 }   // namespace ns_hkDeallocateStack_hkbRagdollDriver_KeyframeInfo
 
@@ -1497,10 +1497,10 @@ struct Allocation
     int count;
 };
 
-Allocation* hkLocalBuffer_int_ctor(Allocation* self, int n)
+Allocation* hkLocalBuffer_int_ctor(Allocation* self, int capacity)
 {
     ScratchHeap* heap = (ScratchHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = (n * 4 + 0x7f) & ~0x7f;
+    int bytes = (capacity * 4 + 0x7f) & ~0x7f;
     char* newCursor = heap->cursor + bytes;
     char* mem;
     if (bytes <= heap->limit && newCursor <= heap->end)
@@ -1513,7 +1513,7 @@ Allocation* hkLocalBuffer_int_ctor(Allocation* self, int n)
         mem = (char*)hkLifoAllocator_allocateFromNewSlab(heap, bytes);
     }
     self->data = mem;
-    self->count = n;
+    self->count = capacity;
     return self;
 }
 }   // namespace ns_hkLocalBuffer_int_ctor
@@ -1539,10 +1539,10 @@ struct hkLocalBuffer_int_ctor_Tls {
     void* unk20;
 };
 
-extern "C" hkLocalBuffer_int_ctor_Result* hkLocalBuffer_float_ctor(hkLocalBuffer_int_ctor_Result* result, uint32_t size)
+extern "C" hkLocalBuffer_int_ctor_Result* hkLocalBuffer_float_ctor(hkLocalBuffer_int_ctor_Result* result, uint32_t capacity)
 {
     hkLocalBuffer_int_ctor_Tls* tls = static_cast<hkLocalBuffer_int_ctor_Tls*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    uint32_t aligned = (size * 4 + 0x7f) & 0xffffff80;
+    uint32_t aligned = (capacity * 4 + 0x7f) & 0xffffff80;
     void* base = tls->unk18;
     void* newPtr = static_cast<uint8_t*>(base) + static_cast<int64_t>(static_cast<int32_t>(aligned));
     if (static_cast<int32_t>(aligned) <= static_cast<int32_t>(tls->unk10) && newPtr <= tls->unk20) {
@@ -1551,7 +1551,7 @@ extern "C" hkLocalBuffer_int_ctor_Result* hkLocalBuffer_float_ctor(hkLocalBuffer
         base = hkLifoAllocator_allocateFromNewSlab(tls, aligned);
     }
     result->ptr = base;
-    result->size = size;
+    result->size = capacity;
     return result;
 }
 }   // namespace ns_hkLocalBuffer_float_ctor
@@ -2406,11 +2406,11 @@ struct Array
     void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(CandidatePoseInfo));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(CandidatePoseInfo));
     data = 0;
     capacity = 0x80000000;
 }

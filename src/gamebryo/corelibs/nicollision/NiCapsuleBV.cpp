@@ -36,7 +36,7 @@ extern NiPoint3 NiPoint3_UNIT_X;
 extern NiPoint3 NiPoint3_ZERO;
 
 // src: reasoned name (allocates and constructs the object with unit scales, then initialises it with the owner)
-NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* owner)
+NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -50,7 +50,7 @@ NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* owner)
     } else {
         object = nullptr;
     }
-    object->Init(owner);
+    object->Init(stream);
     return object;
 }
 }   // namespace ns_NiCapsuleBV_CreateFromStream
@@ -136,13 +136,13 @@ inline void SaveWriter_Write(SaveWriter* apWriter, const void* apData, uint32_t 
 
 // Saves the capsule: the base record, the two capsule vectors and two scalars.
 // src: reasoned name
-void NiCapsuleBV_Save(NiCapsuleBV* self, SaveWriter* apWriter)
+void NiCapsuleBV_Save(NiCapsuleBV* self, SaveWriter* stream)
 {
-    NiBoundingVolume_SaveBinary(self, apWriter);
-    NiPoint3_SaveBinary(self->vector1, apWriter);
-    NiPoint3_SaveBinary(self->vector2, apWriter);
-    SaveWriter_Write(apWriter, &self->value20, 4);
-    SaveWriter_Write(apWriter, &self->value3c, 4);
+    NiBoundingVolume_SaveBinary(self, stream);
+    NiPoint3_SaveBinary(self->vector1, stream);
+    NiPoint3_SaveBinary(self->vector2, stream);
+    SaveWriter_Write(stream, &self->value20, 4);
+    SaveWriter_Write(stream, &self->value3c, 4);
 }
 }   // namespace ns_NiCapsuleBV_SaveBinary
 
@@ -252,16 +252,16 @@ struct NiCapsuleBV
 
 void NiCapsuleBV_CalculateCapsule();
 
-void NiCapsuleBV_Copy(NiCapsuleBV* apThis, Arg1* apArg1)
+void NiCapsuleBV_Copy(NiCapsuleBV* apThis, Arg1* kABV)
 {
-	apThis->m_kCenter_x = apArg1->u8;
-	apThis->m_kCenter_y = apArg1->uc;
-	apThis->m_kCenter_z = apArg1->u10;
-	apThis->m_kAxis_x = apArg1->u14;
-	apThis->m_kAxis_y = apArg1->u18;
-	apThis->m_kAxis_z = apArg1->u1c;
-	apThis->m_fExtent = apArg1->u20;
-	apThis->m_kCapsule_m_fRadius = apArg1->u3c;
+	apThis->m_kCenter_x = kABV->u8;
+	apThis->m_kCenter_y = kABV->uc;
+	apThis->m_kCenter_z = kABV->u10;
+	apThis->m_kAxis_x = kABV->u14;
+	apThis->m_kAxis_y = kABV->u18;
+	apThis->m_kAxis_z = kABV->u1c;
+	apThis->m_fExtent = kABV->u20;
+	apThis->m_kCapsule_m_fRadius = kABV->u3c;
 	NiCapsuleBV_CalculateCapsule();
 }
 }   // namespace ns_NiCapsuleBV_Copy
@@ -324,9 +324,9 @@ public:
     NiCapsule capsule;
 };
 
-bool NiCapsuleBV::NiCapsuleBV_operator_eq(const NiBoundingVolume& volume) const
+bool NiCapsuleBV::NiCapsuleBV_operator_eq(const NiBoundingVolume& kABV) const
 {
-    return volume.unknownVirtual018() == kCapsuleBV && static_cast<const NiCapsuleBV&>(volume).capsule.NiCapsule_operator_eq(capsule);
+    return kABV.unknownVirtual018() == kCapsuleBV && static_cast<const NiCapsuleBV&>(kABV).capsule.NiCapsule_operator_eq(capsule);
 }
 }   // namespace ns_NiCapsuleBV_operator_eq
 
@@ -377,17 +377,17 @@ public:
 };
 
 
-NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& other)
+NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& kABV)
 {
     m_kCapsule_m_fRadius = 0;
-    f08 = other.f08;
-    f0c = other.f0c;
-    f10 = other.f10;
-    f14 = other.f14;
-    f18 = other.f18;
-    f1c = other.f1c;
-    f20 = other.f20;
-    m_kCapsule_m_fRadius = other.m_kCapsule_m_fRadius;
+    f08 = kABV.f08;
+    f0c = kABV.f0c;
+    f10 = kABV.f10;
+    f14 = kABV.f14;
+    f18 = kABV.f18;
+    f1c = kABV.f1c;
+    f20 = kABV.f20;
+    m_kCapsule_m_fRadius = kABV.m_kCapsule_m_fRadius;
     this->CalculateCapsule();
 }
 }   // namespace ns_NiCapsuleBV_ctor

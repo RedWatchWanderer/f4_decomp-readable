@@ -22,10 +22,10 @@ struct hkLifoAllocator
 
 extern unsigned char hkLifoAllocator_vftable[];
 
-hkLifoAllocator* hkLifoAllocator_ctor(hkLifoAllocator* apArg1, int apArg2)
+hkLifoAllocator* hkLifoAllocator_ctor(hkLifoAllocator* apArg1, int slabSize)
 {
     apArg1->m_impl = 0;
-    apArg1->m_slabSize = apArg2;
+    apArg1->m_slabSize = slabSize;
     apArg1->m0 = hkLifoAllocator_vftable;
     return apArg1;
 }
@@ -73,9 +73,9 @@ struct hkLifoAllocator
     void init(uint64_t a, uint64_t b, hkMemoryAllocator* allocator);
 };
 
-void hkLifoAllocator::init(uint64_t a, uint64_t b, hkMemoryAllocator* allocator)
+void hkLifoAllocator::init(uint64_t slabAllocator, uint64_t largeAllocator, hkMemoryAllocator* internalAllocator)
 {
-    Implementation* buffer = (Implementation*)allocator->blockAlloc(0x28);
+    Implementation* buffer = (Implementation*)internalAllocator->blockAlloc(0x28);
 
     if (buffer != 0)
     {
@@ -92,14 +92,14 @@ void hkLifoAllocator::init(uint64_t a, uint64_t b, hkMemoryAllocator* allocator)
         buffer = 0;
     }
 
-    m_slabAllocator = a;
-    m_largeAllocator = b;
+    m_slabAllocator = slabAllocator;
+    m_largeAllocator = largeAllocator;
     m_impl = buffer;
     m_cur = 0;
     m_end = 0;
     m_firstNonLifoEnd = 0;
     m_cachedEmptySlab = 0;
-    m_internalAllocator = allocator;
+    m_internalAllocator = internalAllocator;
 }
 }   // namespace ns_hkLifoAllocator_init
 
@@ -219,20 +219,20 @@ struct hkLifoAllocator
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* ptr, uint32_t size);
 
-void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* ptr, int size)
+void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* p, int numBytesIn)
 {
-    int32_t alignedSize = (int32_t)((size + 0xF) & 0xFFFFFFF0);
+    int32_t alignedSize = (int32_t)((numBytesIn + 0xF) & 0xFFFFFFF0);
 
-    if ((int32_t)size <= allocator->m_slabSize)
+    if ((int32_t)numBytesIn <= allocator->m_slabSize)
     {
-        if ((char*)ptr + alignedSize == allocator->m_cur && allocator->m_firstNonLifoEnd != ptr)
+        if ((char*)p + alignedSize == allocator->m_cur && allocator->m_firstNonLifoEnd != p)
         {
-            allocator->m_cur = ptr;
+            allocator->m_cur = p;
             return;
         }
     }
 
-    hkLifoAllocator_slowBlockFree(allocator, ptr, (uint32_t)alignedSize);
+    hkLifoAllocator_slowBlockFree(allocator, p, (uint32_t)alignedSize);
 }
 }   // namespace ns_hkLifoAllocator_blockFree
 
@@ -330,27 +330,27 @@ public:
 
 void hkMemUtil_memCpy(void* destination, const void* source, uint32_t size);
 
-void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* base, int offset, uint32_t* used)
+void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* pold, int oldNumBytes, uint32_t* reqNumBytesInOut)
 {
-    uint32_t alignedOffset = (offset + 0xf) & 0xfffffff0;
-    uint32_t alignedUsed = (*used + 0xf) & 0xfffffff0;
+    uint32_t alignedOffset = (oldNumBytes + 0xf) & 0xfffffff0;
+    uint32_t alignedUsed = (*reqNumBytesInOut + 0xf) & 0xfffffff0;
 
-    *used = alignedUsed;
+    *reqNumBytesInOut = alignedUsed;
 
-    int64_t offsetEnd = (int64_t)(int)alignedOffset + (int64_t)base;
+    int64_t offsetEnd = (int64_t)(int)alignedOffset + (int64_t)pold;
     if ((uint64_t)offsetEnd == allocator->m_cur &&
-        (uint64_t)((int64_t)(int)alignedUsed + (int64_t)base) <= allocator->m_end)
+        (uint64_t)((int64_t)(int)alignedUsed + (int64_t)pold) <= allocator->m_end)
     {
-        allocator->m_cur = (uint64_t)((int64_t)(int)alignedUsed + (int64_t)base);
-        return base;
+        allocator->m_cur = (uint64_t)((int64_t)(int)alignedUsed + (int64_t)pold);
+        return pold;
     }
 
     void* block = allocator->blockAlloc(alignedUsed);
-    uint32_t copySize = *used;
+    uint32_t copySize = *reqNumBytesInOut;
     if ((int)alignedOffset < (int)copySize)
         copySize = alignedOffset;
-    hkMemUtil_memCpy(block, base, copySize);
-    allocator->blockFree(base, alignedOffset);
+    hkMemUtil_memCpy(block, pold, copySize);
+    allocator->blockFree(pold, alignedOffset);
     return block;
 }
 }   // namespace ns_hkLifoAllocator_bufRealloc

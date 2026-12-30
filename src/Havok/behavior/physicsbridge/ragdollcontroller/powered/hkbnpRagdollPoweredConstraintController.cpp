@@ -49,7 +49,7 @@ struct hkbnpRagdollPoweredConstraintController
     void* unk10;
 };
 
-hkbnpRagdollPoweredConstraintController* hkbnpRagdollPoweredConstraintController_ctor(hkbnpRagdollPoweredConstraintController* result, hkbnpRagdollInterface* source)
+hkbnpRagdollPoweredConstraintController* hkbnpRagdollPoweredConstraintController_ctor(hkbnpRagdollPoweredConstraintController* result, hkbnpRagdollInterface* ragdollInterface)
 {
     result->vtable = &hkbnpRagdollPoweredConstraintController_vftable;
     result->unk08 = 0xffff0001;
@@ -59,7 +59,7 @@ hkbnpRagdollPoweredConstraintController* hkbnpRagdollPoweredConstraintController
     void* memory = allocator->unk08(0x48);
 
     if (memory != 0)
-        result->unk10 = hknpRagdollMotorController_ctor(memory, source->m_ragdoll, 0);
+        result->unk10 = hknpRagdollMotorController_ctor(memory, ragdollInterface->m_ragdoll, 0);
     else
         result->unk10 = 0;
 
@@ -304,10 +304,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpRagdollMotorController_operator_new(unsigned long long value)
+void hknpRagdollMotorController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpRagdollMotorController_operator_new
 

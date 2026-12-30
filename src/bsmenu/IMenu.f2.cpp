@@ -26,7 +26,7 @@ public:
     virtual bool ShouldHandleEvent(const ButtonEvent* event);
 };
 
-bool IMenu::ShouldHandleEvent(const ButtonEvent* event)
+bool IMenu::ShouldHandleEvent(const ButtonEvent* apEvent)
 {
-    return event->eventType != 2 && event->handled == 0 && (event->IsDown() || event->IsUp());
+    return apEvent->eventType != 2 && apEvent->handled == 0 && (apEvent->IsDown() || apEvent->IsUp());
 }

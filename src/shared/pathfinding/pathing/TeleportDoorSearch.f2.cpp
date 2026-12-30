@@ -6,7 +6,7 @@ unsigned char BSTBTreePolicy_GetAtImpl_ParentSpaceNode(__int64, __int64, __int64
 __int64 BSTObjectArena_Reserve_ParentSpaceNode(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(__int64, __int64, __int64);
 
-int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(__int64 value, __int64 value2, float x, __int64 obj, __int64 obj2)
+int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(__int64 value, __int64 aiKey, float afCost, __int64 arHelper, __int64 arpRetNode)
 {
     __int64 value3;
     __int64 ptr;
@@ -20,9 +20,9 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     __int64 ptr6;
     __int64 value6;
     value3 = value + 80;
-    if (BSTBTreePolicy_GetAtImpl_ParentSpaceNode(value3, (__int64)&value2, obj2) != 0) {
-        ptr = *(__int64*)obj2;
-        if (!(x < *(float*)ptr)) {
+    if (BSTBTreePolicy_GetAtImpl_ParentSpaceNode(value3, (__int64)&aiKey, arpRetNode) != 0) {
+        ptr = *(__int64*)arpRetNode;
+        if (!(afCost < *(float*)ptr)) {
             result = 2;
             goto done;
         }
@@ -36,12 +36,12 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
         }
         *(__int64*)(ptr + 0x48) = 0;
         *(__int64*)(ptr + 0x50) = 0;
-        *(float*)*(__int64*)obj2 = x;
+        *(float*)*(__int64*)arpRetNode = afCost;
         result = (unsigned int)0 + 1;
         goto done;
     }
-    value4 = *(__int64*)obj;
-    ptr4 = *(__int64*)(obj + 8);
+    value4 = *(__int64*)arHelper;
+    ptr4 = *(__int64*)(arHelper + 8);
     ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(value4);
     if (ptr5 != 0) {
         *(__int64*)ptr5 = 0;
@@ -56,12 +56,12 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     } else {
         ptr5 = 0;
     }
-    *(__int64*)obj2 = ptr5;
-    *(__int64*)(ptr5 + 0x38) = value2;
-    ptr6 = *(__int64*)obj2;
+    *(__int64*)arpRetNode = ptr5;
+    *(__int64*)(ptr5 + 0x38) = aiKey;
+    ptr6 = *(__int64*)arpRetNode;
     value6 = value3;
-    *(float*)ptr6 = x;
-    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(value6, (__int64)&value2, obj2);
+    *(float*)ptr6 = afCost;
+    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(value6, (__int64)&aiKey, arpRetNode);
     result = 0;
     done:
     return result;

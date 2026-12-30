@@ -55,7 +55,7 @@ public:
     virtual void Poll(float dt);
 };
 
-void BSPCMouseDevice::Poll(float dt) {
+void BSPCMouseDevice::Poll(float afPollDelta) {
     if (m_dx != 0 || m_dy != 0) {
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddMouseMoveEvent(m_deviceId, m_dx, m_dy);
     }
@@ -64,13 +64,13 @@ void BSPCMouseDevice::Poll(float dt) {
         bool down = (m_prevButtons & mask) != 0;
         bool cur = (m_curButtons & mask) != 0;
         if (down || cur) {
-            CreateButtonEvent(i, dt, down, cur);
+            CreateButtonEvent(i, afPollDelta, down, cur);
         }
         mask = (mask << 1) | (mask >> 31);
     }
     if (m_wheel != 0) {
-        CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, dt, 0.0f, (float)m_wheel);
-        CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, dt, (float)m_wheel, 0.0f);
+        CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, afPollDelta, 0.0f, (float)m_wheel);
+        CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, afPollDelta, (float)m_wheel, 0.0f);
     }
     if (m_cursorX != -1 && m_cursorY != -1) {
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddCursorMoveEvent(m_deviceId, m_cursorX, m_cursorY);
@@ -197,10 +197,10 @@ struct BSPCMouseDevice {
 };
 
 // src: reasoned; widens and stores the two coordinates. Name unknown.
-void BSPCMouseDevice::ProcessWinPCStandardInput(void* unused, Point16 point)
+void BSPCMouseDevice::ProcessWinPCStandardInput(void* awParam, Point16 alParam)
 {
-    uiCurrCursorPosX = point.x;
-    uiCurrCursorPosY = point.y;
+    uiCurrCursorPosX = alParam.x;
+    uiCurrCursorPosY = alParam.y;
 }
 }   // namespace ns_BSPCMouseDevice_ProcessWinPCStandardInput
 

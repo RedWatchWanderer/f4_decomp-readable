@@ -389,7 +389,7 @@ void JetpackEffect_JetpackStop(JetpackEffect* effect);                  // the s
 
 // src: RTTI (slot 5 of JetpackEffect's vtable); the function's name is not known. Registers the effect's sink, then
 // runs the in-flight update in controller state 6, or (on the ground, state 0, with time left) ends the boost.
-void JetpackEffect_Update(JetpackEffect* effect, float time)
+void JetpackEffect_Update(JetpackEffect* effect, float afSecondsElapsed)
 {
     bhkCharacterController* controller = ValueModifierEffect_GetTarget(effect) ? Actor_GetCharController(ValueModifierEffect_GetTarget(effect)) : 0;
     BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, effect ? effect->sinkA8 : 0);
@@ -397,7 +397,7 @@ void JetpackEffect_Update(JetpackEffect* effect, float time)
         return;
     }
     if (hknpCharacterContext_getState(controller->state) == 6) {
-        JetpackEffect_UpdateJetpack(effect, &time);
+        JetpackEffect_UpdateJetpack(effect, &afSecondsElapsed);
         return;
     }
     if (hknpCharacterContext_getState(controller->state) == 0 && 0.0f < effect->fJetpackActiveTime) {

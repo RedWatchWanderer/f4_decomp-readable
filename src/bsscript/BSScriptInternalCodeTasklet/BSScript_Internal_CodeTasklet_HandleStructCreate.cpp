@@ -321,9 +321,9 @@ void BSScript::Internal::CodeTasklet::HandleStructCreate(BSBitReader& arArgStrea
 
     ScrapBot bot;
     bot.ptarget = 0;
-    bool bisState;
     bool bisSelf;
-    bool bSet = GetVarForArgument(destStructArg, bisState, bisSelf, bot.ptarget);
+    bool bisState;
+    bool bSet = GetVarForArgument(destStructArg, bisSelf, bisState, bot.ptarget);
     Variable newStructVar;
     if (bSet) {
         if (bot.ptarget != 0) {

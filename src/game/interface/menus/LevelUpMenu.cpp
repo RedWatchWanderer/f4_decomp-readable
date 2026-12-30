@@ -39,9 +39,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool LevelUpMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -60,10 +60,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LevelUpMenu_lambda_4b841932_operator_call(void* context, Entry** item)
+bool LevelUpMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -548,7 +548,7 @@ struct LevelUpMenu {
 
 // Selects the perk menu screen and publishes the perk count to it.
 // src: reasoned name ("perkCount", "UIPerkMenuChoosePerk")
-void LevelUpMenu::SelectPerk(void* unused, unsigned int firstRank)
+void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
 {
     PlayerCharacter_SelectPerk(pPlayer_2);
 
@@ -567,7 +567,7 @@ void LevelUpMenu::SelectPerk(void* unused, unsigned int firstRank)
     if ((flags & 1) != 0)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.first, &value, value.payload.value64);
 
-    const char* menu = firstRank == 0 ? str_UIPerkMenuChoosePerkFirstRank : str_UIPerkMenuChoosePerk;
+    const char* menu = auiRank == 0 ? str_UIPerkMenuChoosePerkFirstRank : str_UIPerkMenuChoosePerk;
     UIUtils_PlayMenuSound_char(menu);
 
     bPerkAdded = 1;
@@ -615,10 +615,10 @@ struct LevelUpMenu
     BSSoundHandle handle;   // 180
 };
 
-void LevelUpMenu::LevelUpMenu_PlayPerkSound(uint32_t formID)
+void LevelUpMenu::LevelUpMenu_PlayPerkSound(uint32_t auiFormID)
 {
     SoundData* sound = 0;
-    LocalTESForm* form = TESForm_GetFormByNumericID(formID);
+    LocalTESForm* form = TESForm_GetFormByNumericID(auiFormID);
     if (form && form->formType == 0x5f)
         sound = form->sound;
     handle.BSSoundHandle_Stop();
@@ -640,10 +640,10 @@ struct PerkAccumulatorFunc
 void BSTArrayHeapAllocator_ctor(Task* task);
 void BSTArrayBase_ctor(uint64_t* state);
 
-PerkAccumulatorFunc* PerkAccumulatorFunc_ctor(PerkAccumulatorFunc* object, void* source)
+PerkAccumulatorFunc* PerkAccumulatorFunc_ctor(PerkAccumulatorFunc* object, void* arPerkArray)
 {
     Task* task = &object->task;
-    object->rPerkObjArray = source;
+    object->rPerkObjArray = arPerkArray;
     BSTArrayHeapAllocator_ctor(task);
     BSTArrayBase_ctor(&task->state);
     return object;
@@ -702,14 +702,14 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
         }
         if (shouldAdd) {
             uint32_t curRank = 0;
-            uint32_t maxRank = 0;
-            const BGSPerk* outPerk = nullptr;
-            PipboyPerksData::GetPerkRankInfo(form, outPerk, curRank, maxRank);
+            uint32_t uimaxPerkRank = 0;
+            const BGSPerk* plowestPerkInChain = nullptr;
+            PipboyPerksData::GetPerkRankInfo(form, plowestPerkInChain, curRank, uimaxPerkRank);
             bool hasRank = (curRank != 0);
-            if (outPerk->GetIsPlayable()) {
-                CreatePerkObject(outPerk, curRank, maxRank, hasRank);
+            if (plowestPerkInChain->GetIsPlayable()) {
+                CreatePerkObject(plowestPerkInChain, curRank, uimaxPerkRank, hasRank);
             }
-            MarkPerkChainProcessed(outPerk);
+            MarkPerkChainProcessed(plowestPerkInChain);
         }
     }
     return 1;
@@ -950,43 +950,43 @@ inline void FreeText(char* data) {
     }
 }
 
-void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* movie, Value* display, BGSPerk* first, uint32_t rank, uint32_t maxRank, bool owned) {
-    if (!first) return;
-    BGSPerk* shown = first;
-    uint32_t displayRank = rank;
-    if (rank != maxRank && (!rank || pPlayer_2->previewNextRank)) ++displayRank;
-    for (uint32_t i=0; rank; ++i) {
+void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovie, Value* arItemObj, BGSPerk* apBasePerk, uint32_t auiCurrRank, uint32_t auiMaxRank, bool abPlayerOwned) {
+    if (!apBasePerk) return;
+    BGSPerk* shown = apBasePerk;
+    uint32_t displayRank = auiCurrRank;
+    if (auiCurrRank != auiMaxRank && (!auiCurrRank || pPlayer_2->previewNextRank)) ++displayRank;
+    for (uint32_t i=0; auiCurrRank; ++i) {
         BGSPerk* next = shown->pNextPerk;
-        if (!next || next == first || i >= displayRank - 1) break;
+        if (!next || next == apBasePerk || i >= displayRank - 1) break;
         shown = next;
     }
-    SetProperty(*display, "clipName", first->formID);
-    SetProperty(*display, "level", static_cast<uint32_t>(first->Data_cLevel));
-    SetProperty(*display, "hasRequirements", shown->PerkConditions.head != 0);
+    SetProperty(*arItemObj, "clipName", apBasePerk->formID);
+    SetProperty(*arItemObj, "level", static_cast<uint32_t>(apBasePerk->Data_cLevel));
+    SetProperty(*arItemObj, "hasRequirements", shown->PerkConditions.head != 0);
     bool available;
     if (!TESCondition_IsTrue_TESObjectREFR(&shown->PerkConditions, pPlayer_2, 0)) available = false;
     else {
         int8_t required = shown->Data_cLevel;
-        available = required <= Actor_GetLevel(pPlayer_2) && rank < maxRank;
+        available = required <= Actor_GetLevel(pPlayer_2) && auiCurrRank < auiMaxRank;
     }
-    SetProperty(*display, "available", available);
-    LocalString description;
-    BGSPerk_BuildDescriptionString(shown, &description);
-    if (description.Size()) {
-        Value text;
-        UIUtils_CreateManagedString(movie, &text, description.data ? description.data : "");
-        display->Set("description", text);
-        text.Release();
+    SetProperty(*arItemObj, "available", available);
+    LocalString tmp;
+    BGSPerk_BuildDescriptionString(shown, &tmp);
+    if (tmp.Size()) {
+        Value tempVal;
+        UIUtils_CreateManagedString(arMovie, &tempVal, tmp.data ? tmp.data : "");
+        arItemObj->Set("description", tempVal);
+        tempVal.Release();
     }
     const char* name = shown->name.methods->unk40(&shown->name);
     if (!name || !*name) name = shown->methods->unk1d0(shown);
-    SetProperty(*display, "text", name);
-    SetProperty(*display, "rank", static_cast<int32_t>(rank));
-    SetProperty(*display, "maxRank", static_cast<int32_t>(maxRank));
-    SetProperty(*display, "displayRank", static_cast<int32_t>(rank));
-    SetProperty(*display, "displayMaxRank", static_cast<int32_t>(maxRank));
-    SetProperty(*display, "owned", owned);
-    FreeText(description.data);
+    SetProperty(*arItemObj, "text", name);
+    SetProperty(*arItemObj, "rank", static_cast<int32_t>(auiCurrRank));
+    SetProperty(*arItemObj, "maxRank", static_cast<int32_t>(auiMaxRank));
+    SetProperty(*arItemObj, "displayRank", static_cast<int32_t>(auiCurrRank));
+    SetProperty(*arItemObj, "displayMaxRank", static_cast<int32_t>(auiMaxRank));
+    SetProperty(*arItemObj, "owned", abPlayerOwned);
+    FreeText(tmp.data);
 }
 }   // namespace ns_PerkAccumulatorFunc_PopulateItem
 
@@ -1119,9 +1119,9 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" uint8_t nsLevelUpMenu_ShouldPlayLevelUpSound;
 extern "C" uint8_t nsLevelUpMenu_LevelUpReminderTimer_IsActive;
 
-extern "C" void nsLevelUpMenu_ShowMenu(bool flag)
+extern "C" void nsLevelUpMenu_ShowMenu(bool abFromPipboy)
 {
-    if (flag == 0) {
+    if (abFromPipboy == 0) {
         void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rbx) + 0x1e0) > 0) {
             return;
@@ -1139,7 +1139,7 @@ extern "C" void nsLevelUpMenu_ShowMenu(bool flag)
     void* vignetteMenu = InterfaceStrings_QVignetteMenu();
     UIMessageQueue_AddMessage(rbx2, vignetteMenu, 1);
     void* levelUpMenu = InterfaceStrings_QLevelUpMenu();
-    BSUIMessageData_SendUIBoolMessage(levelUpMenu, 1, flag);
+    BSUIMessageData_SendUIBoolMessage(levelUpMenu, 1, abFromPipboy);
     if (nsLevelUpMenu_ShouldPlayLevelUpSound != 0) {
         UIUtils_PlayMenuSound_char("MUSSpecialSuccess");
         nsLevelUpMenu_ShouldPlayLevelUpSound = 0;
@@ -1229,9 +1229,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1243,9 +1243,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1257,9 +1257,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_fc6a6f84_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool LevelUpMenu_lambda_fc6a6f84_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1352,9 +1352,9 @@ struct ValueVisitor
 	uint32_t value;  // 00
 };
 
-bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** a_object)
+bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** aHandle)
 {
-	void* object = *a_object;
+	void* object = *aHandle;
 	if (object)
 		BSTSingletonSDMBase_pinstanceS_BSTextureDB->list.BSResource_Streamer_RescheduleEntry_NiTexture(object, value);
 	return false;
@@ -1367,9 +1367,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
+bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1382,10 +1382,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LevelUpMenu_lambda_dbae1818_operator_call(void* context, ManagedObject* const& object)
+bool LevelUpMenu_lambda_dbae1818_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1402,10 +1402,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LevelUpMenu_lambda_dbae1818_helper_func_cdecl(ManagedObject* const& object)
+bool LevelUpMenu_lambda_dbae1818_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1421,9 +1421,9 @@ namespace ns_LevelUpMenu_lambda_52eb583a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool LevelUpMenu_lambda_52eb583a_operator_call(void*, void** handle)
+bool LevelUpMenu_lambda_52eb583a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LevelUpMenu_lambda_52eb583a_operator_call
@@ -1437,9 +1437,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool LevelUpMenu_lambda_52eb583a_helper_func_cdecl(EventSink* sink)
+bool LevelUpMenu_lambda_52eb583a_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LevelUpMenu_lambda_52eb583a_helper_func_cdecl
@@ -1451,10 +1451,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LevelUpMenu_lambda_f0d8dbac_operator_call(void* context, ManagedObject* const& object)
+bool LevelUpMenu_lambda_f0d8dbac_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1471,10 +1471,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl(ManagedObject* const& object)
+bool LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1490,9 +1490,9 @@ namespace ns_LevelUpMenu_lambda_70654efe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool LevelUpMenu_lambda_70654efe_operator_call(void*, void** handle)
+bool LevelUpMenu_lambda_70654efe_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_LevelUpMenu_lambda_70654efe_operator_call
@@ -1506,9 +1506,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool LevelUpMenu_lambda_70654efe_helper_func_cdecl(EventSink* sink)
+bool LevelUpMenu_lambda_70654efe_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_LevelUpMenu_lambda_70654efe_helper_func_cdecl
@@ -1533,9 +1533,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool LevelUpMenu_lambda_318ec58a_helper_func_cdecl(EventSink* sink)
+bool LevelUpMenu_lambda_318ec58a_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_LevelUpMenu_lambda_318ec58a_helper_func_cdecl
@@ -1673,10 +1673,10 @@ struct TESDataHandler {
 
 int PerkAccumulatorFunc_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && PerkAccumulatorFunc_operator_call(context, item) == 0) {
+        if (item != nullptr && PerkAccumulatorFunc_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -1819,11 +1819,11 @@ class SortedArray;
 extern int32_t FindFirstGreaterEqualSorted_BGSPerk(const SortedArray* entries, const uint64_t& entry);
 extern void BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* entries, const uint64_t& entry)
+int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* arArray, const uint64_t& arValue)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(arArray, arValue);
     if (index != -1)
-        BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator
@@ -1905,12 +1905,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_26(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_26(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_26
 
@@ -1947,12 +1947,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_31(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_31(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_31
 
@@ -1989,12 +1989,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_43(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_43(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_43
 
@@ -2031,12 +2031,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_14(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_14(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
 
@@ -2069,11 +2069,11 @@ Menu* TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu(Argument* argument
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the LevelUpMenu creator with the UI, creating the UI on first use.  src: STRING "LevelUpMenu"
-Registration* TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LevelUpMenu", TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LevelUpMenu", TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor
@@ -2336,10 +2336,10 @@ struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array (its items need no destructor); frees the block too when
 // freeMemory is set.
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear(BGSPerkPtrArray* array, bool freeMemory)
+void BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear(BGSPerkPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -2357,14 +2357,14 @@ struct ItemArray {
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t index, void* const* value)
+bool BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, sizeof(void*));
+    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
     if (grown) {
-        void** element = static_cast<void**>(array->allocator.data) + index;
+        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
-            *element = *value;
+            *element = *aValue;
         }
     }
     return grown;
@@ -2382,12 +2382,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized
 

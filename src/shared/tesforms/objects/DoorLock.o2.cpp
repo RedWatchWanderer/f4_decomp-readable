@@ -207,7 +207,7 @@ public:
 
 // src: PC_PDB_2019 0x14030a610
 bool DoorLock::CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, bool& abOutMustPick) const {
-    PACKAGE_OBJECT_TYPE eFoundType = PACKAGE_OBJECT_TYPE_NONE;
+    PACKAGE_OBJECT_TYPE eUseItem = PACKAGE_OBJECT_TYPE_NONE;
     abOutMustPick = false;
     if (apActor) {
         if (!LockData.IsLocked())
@@ -232,9 +232,9 @@ bool DoorLock::CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, 
         }
         if (!LockData.IsLocked())
             return true;
-        if (LockData.pKey && apActor->HasObjects(LockData.pKey, PACKAGE_OBJECT_TYPE_NONE, 1, 0, eFoundType))
+        if (LockData.pKey && apActor->HasObjects(LockData.pKey, PACKAGE_OBJECT_TYPE_NONE, 1, 0, eUseItem))
             return true;
-        if (LockData.GetLockLevel(apDoorRef) != LOCK_LEVEL_REQUIRES_KEY && apActor->HasObjects(pLockpick, PACKAGE_OBJECT_TYPE_NONE, 1, 0, eFoundType)) {
+        if (LockData.GetLockLevel(apDoorRef) != LOCK_LEVEL_REQUIRES_KEY && apActor->HasObjects(pLockpick, PACKAGE_OBJECT_TYPE_NONE, 1, 0, eUseItem)) {
             abOutMustPick = true;
             return true;
         }

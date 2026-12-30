@@ -83,9 +83,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureOrbit_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureOrbit_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -108,9 +108,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureOrbit_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureOrbit_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -211,19 +211,19 @@ struct BGSProcedureOrbit {
 };
 
 // Starts the mover if needed and queues the equipment change.
-void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext& context) {
-    Inner* inner = context.rExecState;
+void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext& arContext) {
+    Inner* inner = arContext.rExecState;
     if (inner->mover && inner->mover->IsActive()) {
         return;
     }
-    BGSProcedureBase_AllocateLocation(&context, 0, &inner->mover);
+    BGSProcedureBase_AllocateLocation(&arContext, 0, &inner->mover);
     if (inner->mover && inner->mover->IsActive()) {
-        Actor* actor = context.rParams->rProcessingActor;
+        Actor* actor = arContext.rParams->rProcessingActor;
         int32_t state = Actor_GetProcessLevel(actor);
         if (state != 2 && state != 3) {
             return;
         }
-        ActorPackage* data = context.rParams->rActorPackage;
+        ActorPackage* data = arContext.rParams->rActorPackage;
         if (!data->IsQueued()) {
             return;
         }
@@ -232,7 +232,7 @@ void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext& conte
             actor->equipment.ActorState_DoSetMoveMode(index);
         }
     } else {
-        BGSProcessContext_SetNodeFailed(&context);
+        BGSProcessContext_SetNodeFailed(&arContext);
     }
 }
 }   // namespace ns_BGSProcedureOrbit_InitExecState
@@ -500,14 +500,14 @@ public:
     void Process(BGSProcessContext& context);
 };
 
-void BGSProcedureOrbit::Process(BGSProcessContext& context)
+void BGSProcedureOrbit::Process(BGSProcessContext& arContext)
 {
-    Actor* actor = context.rParams->rProcessingActor;
+    Actor* actor = arContext.rParams->rProcessingActor;
     ActorProcess* process = actor->pCurrentProcess;
-    OrbitController* controller = context.rExecState->controller;
+    OrbitController* controller = arContext.rExecState->controller;
 
     if (!controller || !controller->IsActive())
-        methods->initialize(this, context);
+        methods->initialize(this, arContext);
 
     if (process)
     {
@@ -515,11 +515,11 @@ void BGSProcedureOrbit::Process(BGSProcessContext& context)
         {
         case 0:
         case 1:
-            BGSProcedureOrbit_ProcessHigh(this, context);
+            BGSProcedureOrbit_ProcessHigh(this, arContext);
             break;
         case 2:
         case 3:
-            BGSProcedureOrbit_ProcessLow(this, context);
+            BGSProcedureOrbit_ProcessLow(this, arContext);
             break;
         }
     }
@@ -1343,9 +1343,9 @@ public:
 };
 
 // Virtual slot 1: ends the orbit for a ready actor: resets it (mode 2) and drops the target.
-void BGSProcedureOrbitExecState::CleanUp(Actor** actorRef)
+void BGSProcedureOrbitExecState::CleanUp(Actor** arCleanUpContext)
 {
-    Actor* actor = *actorRef;
+    Actor* actor = *arCleanUpContext;
     if (Actor_DoesFly(actor) && active && actor->GetPackageData())
     {
         active = false;
@@ -1393,9 +1393,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureOrbit_lambda_64031193_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureOrbit_lambda_64031193_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1407,9 +1407,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureOrbit_lambda_8eaf6859_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureOrbit_lambda_8eaf6859_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1421,9 +1421,9 @@ namespace ns_BGSProcedureOrbit_lambda_b3da45fe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureOrbit_lambda_b3da45fe_operator_call(void*, void** handle)
+bool BGSProcedureOrbit_lambda_b3da45fe_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_b3da45fe_operator_call
@@ -1435,9 +1435,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureOrbit_lambda_b3da45fe_helper_func_cdecl(void* const& item)
+bool BGSProcedureOrbit_lambda_b3da45fe_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_b3da45fe_helper_func_cdecl
@@ -1455,10 +1455,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureOrbit_lambda_3f6bf5c7_operator_call(void* context, Entry** item)
+bool BGSProcedureOrbit_lambda_3f6bf5c7_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1500,10 +1500,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureOrbit_lambda_4406c47f_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureOrbit_lambda_4406c47f_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_4406c47f_operator_call
@@ -1533,10 +1533,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureOrbit_lambda_627ec0b8_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureOrbit_lambda_627ec0b8_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureOrbit_lambda_627ec0b8_operator_call
@@ -1640,11 +1640,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureOrbit;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureOrbit(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureOrbit(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureOrbit;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureOrbit
@@ -2017,9 +2017,9 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureOrbitParamTypes(const void*
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes {
 extern const BGSProcedureParamInfo kProcedureOrbitParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureOrbitParamTypes_2[index].name;
+    return kProcedureOrbitParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes
 
@@ -2057,9 +2057,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes(uint32_t iparamIndex)
 {
-    kProcedureOrbitParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureOrbitParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes
 

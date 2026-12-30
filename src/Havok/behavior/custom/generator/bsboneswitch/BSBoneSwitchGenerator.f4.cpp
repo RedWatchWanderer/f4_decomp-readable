@@ -213,14 +213,14 @@ public:
 };
 
 // src: PDB 1.10.155
-BSBoneSwitchGenerator::BSBoneSwitchGenerator(const BSBoneSwitchGenerator& other)
-    : hkbGenerator(other), m_defaultGenerator(other.m_defaultGenerator)
+BSBoneSwitchGenerator::BSBoneSwitchGenerator(const BSBoneSwitchGenerator& arToCopy)
+    : hkbGenerator(arToCopy), m_defaultGenerator(arToCopy.m_defaultGenerator)
 {
     m_userData |= 1;
-    const int childCount = other.m_children.getSize();
+    const int childCount = arToCopy.m_children.getSize();
     m_children.reserveExactly(childCount);
     for (int i = 0; i < childCount; ++i) {
-        BSBoneSwitchGeneratorBoneData* child = new BSBoneSwitchGeneratorBoneData(*other.m_children[i]);
+        BSBoneSwitchGeneratorBoneData* child = new BSBoneSwitchGeneratorBoneData(*arToCopy.m_children[i]);
         m_children.pushBack(child);
     }
 }

@@ -119,14 +119,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x1411ece80
-void CombatPathingSearchPolicyStandard::SaveGame(BGSSaveGameBuffer* a_buffer) const
+void CombatPathingSearchPolicyStandard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
-    PathingStreamSaveGame stream(a_buffer);
-    BSTSmartPointer<BSPathingRequest> saved(object);
-    BSPathingStream::Trait<BSTSmartPointer<BSPathingRequest> >::Write(stream, saved);
-    a_buffer->WriteByte(bBackwardSearch);
-    a_buffer->WriteByte(bLargeActor);
-    a_buffer->WriteByte(bCanWalk);
-    a_buffer->WriteByte(bCanSwim);
-    a_buffer->WriteByte(bCanFloat);
+    PathingStreamSaveGame stream(apSaveGameBuffer);
+    BSTSmartPointer<BSPathingRequest> sprequest(object);
+    BSPathingStream::Trait<BSTSmartPointer<BSPathingRequest> >::Write(stream, sprequest);
+    apSaveGameBuffer->WriteByte(bBackwardSearch);
+    apSaveGameBuffer->WriteByte(bLargeActor);
+    apSaveGameBuffer->WriteByte(bCanWalk);
+    apSaveGameBuffer->WriteByte(bCanSwim);
+    apSaveGameBuffer->WriteByte(bCanFloat);
 }

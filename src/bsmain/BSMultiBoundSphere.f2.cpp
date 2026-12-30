@@ -30,12 +30,12 @@ bool BSMultiBoundShape_IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* o
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSMultiBoundSphere) and RTTI. Equal when the base
 // part is equal and the centre and radius match.
-bool IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* other)
+bool IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* apObject)
 {
-    bool equal = BSMultiBoundShape_IsEqual(sphere, other);
+    bool equal = BSMultiBoundShape_IsEqual(sphere, apObject);
     if (equal) {
-        equal = SamePoint(sphere->center, other->center);
-        equal &= sphere->radius == other->radius;
+        equal = SamePoint(sphere->center, apObject->center);
+        equal &= sphere->radius == apObject->radius;
     }
     return equal;
 }
@@ -60,17 +60,17 @@ struct BSMultiBoundSphere
 };
 
 // Classifies the sphere against this bound: 0 outside, 1 intersecting, 2 inside.
-uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere& other) const
+uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere& aTargetBound) const
 {
-    float dx = sphere.x - other.x;
-    float dy = sphere.y - other.y;
-    float dz = sphere.z - other.z;
+    float dx = sphere.x - aTargetBound.x;
+    float dy = sphere.y - aTargetBound.y;
+    float dz = sphere.z - aTargetBound.z;
     float distance = sqrtf(dx * dx + dy * dy + dz * dz);
-    if (distance - (sphere.radius - other.radius) <= 0.0f)
+    if (distance - (sphere.radius - aTargetBound.radius) <= 0.0f)
     {
         return 2;
     }
-    return distance - (other.radius + sphere.radius) <= 0.0f ? 1 : 0;
+    return distance - (aTargetBound.radius + sphere.radius) <= 0.0f ? 1 : 0;
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_NiBound
 
@@ -124,11 +124,11 @@ struct OBB:Shape {void BSMultiBoundOBB_GetVertices(BoundPoint*);};
 struct AABB:Shape {void BSMultiBoundAABB_GetVertices(BoundPoint*);};
 struct BSMultiBound {virtual void slot0();unsigned int field8,fieldc,field10,field14;Shape* shape;Shape* GetShape()const{return shape;}};
 struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
-int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* other){
- int type=other->GetShape()->GetShapeType();
- if(type==2){OBB* box=static_cast<OBB*>(other->GetShape());BoundPoint vertices[8];box->BSMultiBoundOBB_GetVertices(vertices);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(vertices[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
- else if(type==1){AABB* box=static_cast<AABB*>(other->GetShape());BoundPoint vertices[8];box->BSMultiBoundAABB_GetVertices(vertices);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(vertices[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
- else if(type==3){Sphere* sphere=static_cast<Sphere*>(other->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return 2;}
+int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBound){
+ int type=aTargetBound->GetShape()->GetShapeType();
+ if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
+ else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
+ else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return 2;}
  return 0;
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_BSMultiBound
@@ -160,13 +160,13 @@ public:
 
 // src: RTTI (slot 44 of BSMultiBoundSphere's vtable) and a reasoned name. True unless the sphere lies entirely behind
 // one of the active frustum planes.
-bool WithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& frustum)
+bool WithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& aPlanes)
 {
     NiPoint3 center = sphere->center;
     float radius = sphere->radius;
     for (uint32_t i = 0; i < 6; ++i) {
-        if (frustum.activePlanes & (1 << i)) {
-            const NiPlane& plane = frustum.planes[i];
+        if (aPlanes.activePlanes & (1 << i)) {
+            const NiPlane& plane = aPlanes.planes[i];
             float distance = center.x * plane.normal.x + center.y * plane.normal.y +
                              center.z * plane.normal.z - plane.constant;
             if (distance <= -radius) {
@@ -205,13 +205,13 @@ public:
 
 // src: RTTI (slot 45 of BSMultiBoundSphere's vtable) and a reasoned name. True when the whole sphere lies in front of
 // every active frustum plane.
-bool CompletelyWithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& frustum)
+bool CompletelyWithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& aPlanes)
 {
     NiPoint3 center = sphere->center;
     float radius = sphere->radius;
     for (uint32_t i = 0; i < 6; ++i) {
-        if (frustum.activePlanes & (1 << i)) {
-            const NiPlane& plane = frustum.planes[i];
+        if (aPlanes.activePlanes & (1 << i)) {
+            const NiPlane& plane = aPlanes.planes[i];
             float distance = center.x * plane.normal.x + center.y * plane.normal.y +
                              center.z * plane.normal.z - plane.constant;
             if (distance <= -radius || distance < radius) {
@@ -234,11 +234,11 @@ struct Sphere {
     float radius;
 };
 
-bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, const NiPoint3& point)
+bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, const NiPoint3& aPoint)
 {
-    float dx = point.x - sphere->center_x;
-    float dy = point.y - sphere->center_y;
-    float dz = point.z - sphere->center_z;
+    float dx = aPoint.x - sphere->center_x;
+    float dy = aPoint.y - sphere->center_y;
+    float dz = aPoint.z - sphere->center_z;
 
     float distance_squared = dx * dx + dy * dy + dz * dz;
     float distance = sqrtf(distance_squared);

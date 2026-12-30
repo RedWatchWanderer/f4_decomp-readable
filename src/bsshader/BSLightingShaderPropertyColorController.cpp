@@ -58,11 +58,11 @@ public: // members
 };
 
 // src: RTTI (vtable slot of BSLightingShaderPropertyColorController, NiObject clone)
-BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController::CreateClone(void* cloning)
+BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
     BSLightingShaderPropertyColorController* clone = new BSLightingShaderPropertyColorController;
-    NiPoint3InterpController_CopyMembers(this, clone, cloning);
+    NiPoint3InterpController_CopyMembers(this, clone, kCloning);
     clone->controlledVariable = controlledVariable;
     return clone;
 }
@@ -79,10 +79,10 @@ struct BSLightingShaderPropertyColorController
 
 void NiPoint3InterpController_CopyMembers(BSLightingShaderPropertyColorController* from, BSLightingShaderPropertyColorController* to);
 
-void BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderPropertyColorController* to)
+void BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderPropertyColorController* pkDest)
 {
-    NiPoint3InterpController_CopyMembers(this, to);
-    to->uiType = uiType;
+    NiPoint3InterpController_CopyMembers(this, pkDest);
+    pkDest->uiType = uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_CopyMembers
 
@@ -116,10 +116,10 @@ struct BSLightingShaderPropertyColorController {
 void NiPoint3InterpController_LoadBinary(BSLightingShaderPropertyColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_LoadBinary(NiStream& file)
+void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_LoadBinary(NiStream& kStream)
 {
-    NiPoint3InterpController_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiPoint3InterpController_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_LoadBinary
@@ -173,10 +173,10 @@ struct BSLightingShaderPropertyColorController {
 void NiPoint3InterpController_SaveBinary(BSLightingShaderPropertyColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_SaveBinary(NiStream& file)
+void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_SaveBinary(NiStream& kStream)
 {
-    NiPoint3InterpController_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiPoint3InterpController_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&value, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SaveBinary
@@ -361,31 +361,31 @@ extern float NiInterpController_INVALID_TIME;
 extern uint32_t BSLightingShaderPropertyColorController_uiOffsetTableA[];
 bool NiTimeController_DontDoUpdate(BSLightingShaderPropertyColorController* self, float time);
 
-void BSLightingShaderPropertyColorController::Update(NiUpdateData& data)
+void BSLightingShaderPropertyColorController::Update(NiUpdateData& UpdateData)
 {
     if ((bool)((flags >> 5) & 1))
     {
         scaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, data.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;
     }
     if (!interp)
         return;
-    NiColor color;
-    if (interp->vtbl->Update(interp, scaledTime, target, &color))
+    NiColor col;
+    if (interp->vtbl->Update(interp, scaledTime, target, &col))
     {
         uint32_t var = variable;
         if (var == 1)
         {
-            *target->emitColor = color;
+            *target->emitColor = col;
         }
         else
         {
             uint32_t offset = BSLightingShaderPropertyColorController_uiOffsetTableA[var];
-            *(NiColor*)&target->material->bytes[offset] = color;
+            *(NiColor*)&target->material->bytes[offset] = col;
         }
     }
 }
@@ -417,11 +417,11 @@ struct BSLightingShaderPropertyColorController
 {
     bool BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
-bool BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const
+bool BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const
 {
-    if (target)
+    if (pkTarget)
     {
-        const TypeInfo* type = target->GetType();
+        const TypeInfo* type = pkTarget->GetType();
         if (type)
         {
             do
@@ -455,13 +455,13 @@ struct BSLightingShaderPropertyColorController {
     void GetTargetPoint3Value(NiPoint3& color) const;
 };
 
-void BSLightingShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& color) const
+void BSLightingShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& kValue) const
 {
     const uint32_t offset = BSLightingShaderPropertyColorController_uiOffsetTableA[colorIndex];
     const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(property->material + offset);
-    color.x = source.x;
-    color.y = source.y;
-    color.z = source.z;
+    kValue.x = source.x;
+    kValue.y = source.y;
+    kValue.z = source.z;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value
 
@@ -487,10 +487,10 @@ namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call
@@ -501,9 +501,9 @@ namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLightingShaderPropertyColorController_lambda_8a775754_operator_call(void*, void** handle)
+bool BSLightingShaderPropertyColorController_lambda_8a775754_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_call
@@ -680,8 +680,8 @@ struct BSLightingShaderPropertyColorController {
     void SetType(unsigned int value);
 };
 
-void BSLightingShaderPropertyColorController::SetType(unsigned int value) {
-    uiType = value;
+void BSLightingShaderPropertyColorController::SetType(unsigned int auiType) {
+    uiType = auiType;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SetType
 

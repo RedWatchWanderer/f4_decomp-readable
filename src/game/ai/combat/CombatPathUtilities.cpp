@@ -104,9 +104,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatPathUtilities_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool CombatPathUtilities_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -122,10 +122,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatPathUtilities_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatPathUtilities_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -154,10 +154,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatPathUtilities_lambda_7bd23131_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPathUtilities_lambda_7bd23131_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -184,10 +184,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatPathUtilities_lambda_32c8a2a2_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPathUtilities_lambda_32c8a2a2_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -208,10 +208,10 @@ typedef bool (*PredFn)(Node*, Node*);
 extern PredFn** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
 // src: reasoned name (evaluate node predicate via 2D dispatch table)
-int CombatPathUtilities_lambda_8f076160_operator_call(Node** a, Node* b) {
-    if ((b->flags & 0x80) != 0) {
+int CombatPathUtilities_lambda_8f076160_operator_call(Node** a, Node* arShape) {
+    if ((arShape->flags & 0x80) != 0) {
         Node* n = *a;
-        if (CombatMathUtilities_pCheckIntersectionFunctionArray[b->type][n->type](b, n) != ((b->flags & 1) != 0)) {
+        if (CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][n->type](arShape, n) != ((arShape->flags & 1) != 0)) {
             return false;
         }
     }
@@ -951,16 +951,16 @@ struct CombatFlags
 void* TESObjectREFR_GetSpace(void*, void*, float, void*);
 void* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(void*, void*, uint64_t, float);
 
-void* CombatPathUtilities_CreateStraightPath(Actor* apActor, NiPoint3* apDestination, float afRadius, CombatFlags aParameters)
+void* CombatPathUtilities_CreateStraightPath(Actor* apActor, NiPoint3* arDestination, float afRadius, CombatFlags aParameters)
 {
     Location location;
-    void* space = TESObjectREFR_GetSpace(apActor, apDestination, afRadius, (void*)aParameters.value);
-    location.x = apDestination->x;
-    location.y = apDestination->y;
-    location.z = apDestination->z;
+    void* space = TESObjectREFR_GetSpace(apActor, arDestination, afRadius, (void*)aParameters.value);
+    location.x = arDestination->x;
+    location.y = arDestination->y;
+    location.z = arDestination->z;
     location.space = space;
     location.radius = afRadius;
-    return CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(apActor, &location, aParameters | 0x400400, apDestination->z);
+    return CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(apActor, &location, aParameters | 0x400400, arDestination->z);
 }
 }   // namespace ns_CombatPathUtilities_CreateStraightPath
 
@@ -1297,14 +1297,14 @@ void BSPathingLocation_ctor_NiPoint3(void*, unsigned __int64, void*);
 unsigned __int64 CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*, void*);
 void BSPathingLocation_dtor(void*);
 
-unsigned __int64 CombatPathUtilities_BuildStraightPath_Actor(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 CombatPathUtilities_BuildStraightPath_Actor(unsigned __int64 apActor, unsigned __int64 arDestination)
 {
-	Localm68 kLocalm68;
-	Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &kLocalm68, auiArg0);
-	BSPathingLocation_ctor_NiPoint3(&kLocalm68.k30, auiArg1, &kLocalm68);
-	unsigned __int64 k302 = CombatPathUtilities_BuildStraightPath_BSPathingLocation(&kLocalm68, &kLocalm68.k30);
-	BSPathingLocation_dtor(&kLocalm68.k30);
-	BSPathingLocation_dtor(&kLocalm68);
+	Localm68 startPathingLocation;
+	Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &startPathingLocation, apActor);
+	BSPathingLocation_ctor_NiPoint3(&startPathingLocation.k30, arDestination, &startPathingLocation);
+	unsigned __int64 k302 = CombatPathUtilities_BuildStraightPath_BSPathingLocation(&startPathingLocation, &startPathingLocation.k30);
+	BSPathingLocation_dtor(&startPathingLocation.k30);
+	BSPathingLocation_dtor(&startPathingLocation);
 	return k302;
 }
 }   // namespace ns_CombatPathUtilities_BuildStraightPath_Actor
@@ -1341,7 +1341,7 @@ void* BSPathingLocation_ctor_2(void*, void*);
 BSPathingSolution* BSPathingSolution_ctor(void*);
 void* BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution*, int, int);
 
-BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void* apArg1, void* apArg2)
+BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void* arStart, void* arDestination)
 {
     unsigned char tmp[48];
     StackObj20 tmp2;
@@ -1360,20 +1360,20 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
     {
         value5 = 0;
     }
-    void* result4 = BSPathingLocation_ctor_2(tmp, apArg1);
+    void* result4 = BSPathingLocation_ctor_2(tmp, arStart);
     BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, result4, 3);
-    void* result6 = BSPathingLocation_ctor_2(tmp, apArg2);
+    void* result6 = BSPathingLocation_ctor_2(tmp, arDestination);
     BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, result6, 3);
     BSPathingSolution_SetLoadedVirtualNodeIndices(value5, 0, 0 + 1);
     tmp2.m0 = NiPoint3_ZERO;
     tmp2.m4 = NiPoint3_ZERO_y;
     tmp2.m8 = NiPoint3_ZERO_z;
-    void* result9 = BSPathingLocation_ctor_2(tmp, apArg1);
+    void* result9 = BSPathingLocation_ctor_2(tmp, arStart);
     BSTArray_Add_BSPathingNode(&value5->m90, result9, &tmp2);
     tmp2.m0 = NiPoint3_ZERO;
     tmp2.m4 = NiPoint3_ZERO_y;
     tmp2.m8 = NiPoint3_ZERO_z;
-    void* result11 = BSPathingLocation_ctor_2(tmp, apArg2);
+    void* result11 = BSPathingLocation_ctor_2(tmp, arDestination);
     BSTArray_Add_BSPathingNode(&value5->m90, result11, &tmp2);
     return value5;
 }
@@ -1393,17 +1393,17 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,i
   int value1;
   uint64_t value2;
   char calculateMantleLocation;
-  uint8_t value4 [48];
+  uint8_t mantleLocation [48];
   uint8_t value5 [48];
 
-  BSPathingLocation_ctor((uint64_t)(value4));
-  calculateMantleLocation = (char)(CombatCoverActorUtilities_CalculateMantleLocation((uint64_t)(apActor),(uint64_t)(value4)));
+  BSPathingLocation_ctor((uint64_t)(mantleLocation));
+  calculateMantleLocation = (char)(CombatCoverActorUtilities_CalculateMantleLocation((uint64_t)(apActor),(uint64_t)(mantleLocation)));
   if (calculateMantleLocation != '\0') {
-    value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(value4));
+    value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(mantleLocation));
     BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),(uint64_t)(value2));
   }
   value1 = *(int *)(arPathStartArray + 0x18);
-  BSPathingLocation_dtor((uint64_t)(value4));
+  BSPathingLocation_dtor((uint64_t)(mantleLocation));
   return value1 != 0;
 }
 }   // namespace ns_CombatPathUtilities_CalculateAlternatePathStartLocations
@@ -1702,22 +1702,22 @@ extern "C" bool Actor_IsPathing(void* self);
 extern "C" bool Actor_GetCurrentPathingRequest(void* self, void** out);
 extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
-extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* self)
+extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
 {
     int result = 0;
-    if (Actor_GetWantSprinting(self)) {
+    if (Actor_GetWantSprinting(apActor)) {
         return 7;
     }
-    void* ptr = nullptr;
-    if (Actor_IsPathing(self)) {
-        if (Actor_GetCurrentPathingRequest(self, &ptr)) {
-            void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x100);
+    void* sprequest = nullptr;
+    if (Actor_IsPathing(apActor)) {
+        if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
+            void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
             void** vtbl = *reinterpret_cast<void***>(inner);
             result = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
         }
     }
-    if (ptr != nullptr) {
-        RefCounted* rc = reinterpret_cast<RefCounted*>(ptr);
+    if (sprequest != nullptr) {
+        RefCounted* rc = reinterpret_cast<RefCounted*>(sprequest);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
@@ -1878,23 +1878,23 @@ struct StoredValue {
 extern "C" Wrapper* Actor_QMovementControllerNPC(void* provider, CombatPathingSolution* dest);
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(CombatPathingSolution* dest, const StoredValue* value);
 
-bool CombatPathUtilities_GetCurrentPath(void* provider, CombatPathingSolution& dest)
+bool CombatPathUtilities_GetCurrentPath(void* arActor, CombatPathingSolution& arPath)
 {
     bool changed = false;
-    Request* request = 0;
-    Wrapper* wrapper = Actor_QMovementControllerNPC(provider, &dest);
+    Request* spcurrentPath = 0;
+    Wrapper* wrapper = Actor_QMovementControllerNPC(arActor, &arPath);
     Item* item = wrapper->inner->unk18(&IMovementQueryPathFollowing_TypeString);
-    if (item != 0 && item->unk38(&request))
+    if (item != 0 && item->unk38(&spcurrentPath))
     {
         float value = item->unk18();
         StoredValue stored;
-        stored.request = request;
+        stored.request = spcurrentPath;
         if (stored.request)
             _InterlockedIncrement(&stored.request->refCount);
         Request* held = stored.request;
         stored.value = value;
-        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&dest, &stored);
-        dest.fPosition = value;
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&arPath, &stored);
+        arPath.fPosition = value;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             Request* toRelease = stored.request;
             BSPathingSolution_dtor(toRelease);
@@ -1904,7 +1904,7 @@ bool CombatPathUtilities_GetCurrentPath(void* provider, CombatPathingSolution& d
         }
         changed = true;
     }
-    ReleaseRequest(request);
+    ReleaseRequest(spcurrentPath);
     return changed;
 }
 }   // namespace ns_CombatPathUtilities_GetCurrentPath
@@ -2121,9 +2121,9 @@ struct Actor
 bool TESObjectREFR_IsCellAttached(Actor* owner);
 
 // True when requested and either forced or the owner has more than one entry and passes its own check.
-bool Actor::CombatPathUtilities_CheckUseSharedPath(QueryFlags flags)
+bool Actor::CombatPathUtilities_CheckUseSharedPath(QueryFlags aParameters)
 {
-    if (flags.IsRequested() && (flags.IsForced() || (data && data->counts->count > 1 && TESObjectREFR_IsCellAttached(this))))
+    if (aParameters.IsRequested() && (aParameters.IsForced() || (data && data->counts->count > 1 && TESObjectREFR_IsCellAttached(this))))
         return true;
     return false;
 }
@@ -2253,16 +2253,16 @@ struct CombatApproachTargetPathController
     char f34[4];
 };
 
-void CombatApproachTargetPathController::LoadGame(BGSLoadGameBuffer* stream)
+void CombatApproachTargetPathController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    CombatPathController_LoadGame(this, stream);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, f18);
-    BGSLoadGameBuffer_LoadDataEndian(stream, f1c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, f20, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, f24, 4, 4);
-    CombatFlagsT_int_LoadGame(f34, stream);
-    BGSLoadGameBuffer_LoadDataEndian(stream, f28, 4, 4);
-    AITimer_LoadGame(f2c, stream);
+    CombatPathController_LoadGame(this, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, f18);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, f1c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, f20, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, f24, 4, 4);
+    CombatFlagsT_int_LoadGame(f34, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, f28, 4, 4);
+    AITimer_LoadGame(f2c, apLoadGameBuffer);
 }
 }   // namespace ns_CombatApproachTargetPathController_LoadGame
 
@@ -2398,14 +2398,14 @@ NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(SaveGam
 void CombatFlagsT_int_LoadGame(void* block, SaveGameBuffer* buffer);
 
 // Reads the record's fields back from the save buffer.
-void CombatFollowTargetPathController::CombatFollowTargetPathController_LoadGame(SaveGameBuffer* buffer)
+void CombatFollowTargetPathController::CombatFollowTargetPathController_LoadGame(SaveGameBuffer* apLoadGameBuffer)
 {
-    CombatPathController_LoadGame(this, buffer);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &hTarget);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &fDistance, 4, 4);
-    AITimer_LoadGame(block20, buffer);
-    object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(buffer);
-    CombatFlagsT_int_LoadGame(block30, buffer);
+    CombatPathController_LoadGame(this, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fDistance, 4, 4);
+    AITimer_LoadGame(block20, apLoadGameBuffer);
+    object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    CombatFlagsT_int_LoadGame(block30, apLoadGameBuffer);
 }
 }   // namespace ns_CombatFollowTargetPathController_LoadGame
 
@@ -2535,11 +2535,11 @@ class BGSLoadGameBuffer;
 class CombatPathingGoalPolicyRetreat;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t size, uint32_t count);
 
-extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(CombatPathingGoalPolicyRetreat* self, BGSLoadGameBuffer* reader)
+extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(CombatPathingGoalPolicyRetreat* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BGSLoadGameBuffer_LoadDataEndian(reader, p + 8, 0xC, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, p + 0x14, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, p + 8, 0xC, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, p + 0x14, 4, 4);
 }
 }   // namespace ns_CombatPathingGoalPolicyRetreat_LoadGame
 
@@ -2572,13 +2572,13 @@ void Actor_GetActorHandle(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_Actor(CombatPathingGoalPolicyFollow* apArg1, void* apArg2, float apArg3)
+CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_Actor(CombatPathingGoalPolicyFollow* apArg1, void* arTarget, float afDistance)
 {
     apArg1->pSearch = 0;
-    Actor_GetActorHandle(apArg2, &apArg1->m28);
+    Actor_GetActorHandle(arTarget, &apArg1->m28);
     apArg1->fTargetAimHeading = 0;
-    float result2 = Actor_GetPathingRadius(apArg2);
-    apArg1->fDistance = apArg3;
+    float result2 = Actor_GetPathingRadius(arTarget);
+    apArg1->fDistance = afDistance;
     apArg1->fTargetRadius = result2;
     BSTArrayHeapAllocator_ctor(&apArg1->m38);
     BSTArrayBase_ctor(&apArg1->m48);
@@ -2611,20 +2611,20 @@ struct Cls {
     uint32_t unk60;
 };
 
-extern "C" void CombatPathingGoalPolicyFollow_operator_assign(Cls* self, Cls* other)
+extern "C" void CombatPathingGoalPolicyFollow_operator_assign(Cls* self, Cls* arPolicy)
 {
-    uint64_t* src58 = &other->unk58;
+    uint64_t* src58 = &arPolicy->unk58;
     uint64_t* dst58 = &self->unk58;
-    self->unk00 = other->unk00;
-    self->unk08 = other->unk08;
-    self->unk10 = other->unk10;
-    self->unk18 = other->unk18;
-    self->unk1c = other->unk1c;
-    self->unk20 = other->unk20;
-    self->unk28 = other->unk28;
-    self->unk30 = other->unk30;
-    self->unk2c = other->unk2c;
-    self->unk34 = other->unk34;
+    self->unk00 = arPolicy->unk00;
+    self->unk08 = arPolicy->unk08;
+    self->unk10 = arPolicy->unk10;
+    self->unk18 = arPolicy->unk18;
+    self->unk1c = arPolicy->unk1c;
+    self->unk20 = arPolicy->unk20;
+    self->unk28 = arPolicy->unk28;
+    self->unk30 = arPolicy->unk30;
+    self->unk2c = arPolicy->unk2c;
+    self->unk34 = arPolicy->unk34;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(dst58, src58);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(dst58) + 8) =
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src58) + 8);
@@ -2684,10 +2684,10 @@ struct CombatPathingGoalPolicyFollow {
 void CombatPathingGoalPolicyFollow::Update()
 {
     uint32_t key = hTarget;
-    ObjectSlot found;
-    found.object = NULL;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&key, &found.object);
-    void* object = found.object;
+    ObjectSlot sptarget;
+    sptarget.object = NULL;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&key, &sptarget.object);
+    void* object = sptarget.object;
 
     fTargetAimHeading = object != NULL ? Actor_GetAimHeading(object) : real_7f7fffff;
 
@@ -2849,7 +2849,7 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatPathingTweener_vftable[];
 Object3* Actor_GetActorHandle(void*, void*, NiPoint3*);
 
-void* CombatPathingTweener_ctor(CombatPathingTweener* apArg1, Actor* apArg2, NiPoint3* apArg3, float apArg4, float apArg5, float apArg6)
+void* CombatPathingTweener_ctor(CombatPathingTweener* apArg1, Actor* apActor, NiPoint3* arTargetLocation, float apArg4, float afStartTime, float afEndTime)
 {
     StackObj48 tmp;
     apArg1->m0 = NiRefObject_vftable;
@@ -2857,14 +2857,14 @@ void* CombatPathingTweener_ctor(CombatPathingTweener* apArg1, Actor* apArg2, NiP
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatPathingTweener_vftable;
     (&apArg1->hActor)[0] = 0;
-    apArg1->TargetLocation_x = apArg3->x;
-    apArg1->TargetLocation_y = apArg3->y;
-    (&apArg1->TargetLocation_z)[0] = apArg3->z;
+    apArg1->TargetLocation_x = arTargetLocation->x;
+    apArg1->TargetLocation_y = arTargetLocation->y;
+    (&apArg1->TargetLocation_z)[0] = arTargetLocation->z;
     apArg1->fCurrentTime = 0;
     apArg1->fTargetAngle = apArg4;
-    apArg1->fStartTime = apArg5;
-    apArg1->fEndTime = apArg6;
-    apArg1->hActor = (Actor_GetActorHandle(apArg2, &tmp, apArg3))->m0;
+    apArg1->fStartTime = afStartTime;
+    apArg1->fEndTime = afEndTime;
+    apArg1->hActor = (Actor_GetActorHandle(apActor, &tmp, arTargetLocation))->m0;
     return apArg1;
 }
 }   // namespace ns_CombatPathingTweener_ctor
@@ -3201,10 +3201,10 @@ namespace ns_CombatPathUtilities_lambda_f43ef186_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathUtilities_lambda_f43ef186_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathUtilities_lambda_f43ef186_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathUtilities_lambda_f43ef186_operator_call
@@ -3214,10 +3214,10 @@ namespace ns_CombatPathUtilities_lambda_07067bb6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathUtilities_lambda_07067bb6_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathUtilities_lambda_07067bb6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathUtilities_lambda_07067bb6_operator_call
@@ -3228,9 +3228,9 @@ namespace ns_CombatPathUtilities_lambda_f46a5593_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatPathUtilities_lambda_f46a5593_operator_call(void*, void** handle)
+bool CombatPathUtilities_lambda_f46a5593_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatPathUtilities_lambda_f46a5593_operator_call
@@ -3240,9 +3240,9 @@ namespace ns_CombatPathUtilities_lambda_f46a5593_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatPathUtilities_lambda_f46a5593_helper_func_cdecl(void* entry)
+bool CombatPathUtilities_lambda_f46a5593_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatPathUtilities_lambda_f46a5593_helper_func_cdecl
@@ -3254,10 +3254,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatPathUtilities_lambda_ac34f989_operator_call(void* context, ManagedObject* const& object)
+bool CombatPathUtilities_lambda_ac34f989_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3274,10 +3274,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatPathUtilities_lambda_ac34f989_helper_func_cdecl(ManagedObject* const& object)
+bool CombatPathUtilities_lambda_ac34f989_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3726,7 +3726,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void* BSPathingLocation_ctor_2(void*, void*);
 void BSPathingLocation_dtor(void*);
 
-unsigned int BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation(Object* apArg1, void* apArg2)
+unsigned int BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation(Object* apArg1, void* aP0)
 {
     StackObj20 tmp;
     unsigned char tmp2[40];
@@ -3737,7 +3737,7 @@ unsigned int BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation
     tmp.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (result != -1)
     {
-        void* result2 = BSPathingLocation_ctor_2(tmp2, apArg2);
+        void* result2 = BSPathingLocation_ctor_2(tmp2, aP0);
         void* value6 = (uint8_t*)apArg1->m8 + ((__int64)result * 0x38);
         if (value6 != 0)
         {
@@ -3748,7 +3748,7 @@ unsigned int BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation
         }
         BSPathingLocation_dtor(result2);
     }
-    BSPathingLocation_dtor(apArg2);
+    BSPathingLocation_dtor(aP0);
     return result;
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation
@@ -3841,25 +3841,25 @@ template <unsigned RequestSize> struct ProximityVisitor {
   }
 };
 // src: actor handle lookup, squared-distance test and array removal.
-void BSTArray_ConditionalRemove_lambda_2d288505(HandleList &list, const ProximityVisitor<0x40> &visit,
-                   bool unordered) {
+void BSTArray_ConditionalRemove_lambda_2d288505(HandleList &list, const ProximityVisitor<0x40> &aFunctor,
+                   bool abRemoveFast) {
   VisitAction action = Continue;
-  HandleIterator it(list, 0u);
-  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+  HandleIterator curr(list, 0u);
+  while (curr != HandleIterator(list, list.count.size) && action == Continue) {
     bool remove;
-    action = visit(*it.entry, remove);
+    action = aFunctor(*curr.entry, remove);
     if (remove) {
-      if (unordered) {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+      if (abRemoveFast) {
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         unsigned remaining = list.count.size - index - 1;
         unsigned moved = remaining < 1u ? remaining : 1u;
         unsigned source = list.count.size - moved;
         list.count.MoveItems(list.entries(), index, source, moved,
                              sizeof(unsigned));
         --list.count.size;
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       } else {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         if (list.count.size == 1) {
           if (list.entries())
             list.count.size = 0;
@@ -3869,10 +3869,10 @@ void BSTArray_ConditionalRemove_lambda_2d288505(HandleList &list, const Proximit
                                sizeof(unsigned));
           --list.count.size;
         }
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       }
     } else {
-      ++it.entry;
+      ++curr.entry;
     }
   }
 }
@@ -3966,25 +3966,25 @@ template <unsigned RequestSize> struct ProximityVisitor {
   }
 };
 // src: actor handle lookup, squared-distance test and array removal.
-void BSTArray_ConditionalRemove_lambda_b995c300(HandleList &list, const ProximityVisitor<0x78> &visit,
-                   bool unordered) {
+void BSTArray_ConditionalRemove_lambda_b995c300(HandleList &list, const ProximityVisitor<0x78> &aFunctor,
+                   bool abRemoveFast) {
   VisitAction action = Continue;
-  HandleIterator it(list, 0u);
-  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+  HandleIterator curr(list, 0u);
+  while (curr != HandleIterator(list, list.count.size) && action == Continue) {
     bool remove;
-    action = visit(*it.entry, remove);
+    action = aFunctor(*curr.entry, remove);
     if (remove) {
-      if (unordered) {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+      if (abRemoveFast) {
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         unsigned remaining = list.count.size - index - 1;
         unsigned moved = remaining < 1u ? remaining : 1u;
         unsigned source = list.count.size - moved;
         list.count.MoveItems(list.entries(), index, source, moved,
                              sizeof(unsigned));
         --list.count.size;
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       } else {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         if (list.count.size == 1) {
           if (list.entries())
             list.count.size = 0;
@@ -3994,10 +3994,10 @@ void BSTArray_ConditionalRemove_lambda_b995c300(HandleList &list, const Proximit
                                sizeof(unsigned));
           --list.count.size;
         }
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       }
     } else {
-      ++it.entry;
+      ++curr.entry;
     }
   }
 }
@@ -4247,26 +4247,26 @@ void BSVirtualPathingNode_ctor_uchar(BSVirtualPathingNode* aElement, void* aCont
 void BSPathingLocation_dtor(void* aContext);
 
 // Destroys a run of elements starting at the index.  src: reasoned name
-void BSTArray_ConstructItems_BSVirtualPathingNode_uchar(RangeArray* self, unsigned int aIndex, unsigned int aCount, void* aContext, unsigned char aFlag)
+void BSTArray_ConstructItems_BSVirtualPathingNode_uchar(RangeArray* self, unsigned int aiStartIndex, unsigned int aiCount, void* aP0, unsigned char aP1)
 {
     BSVirtualPathingNode* data;
     if (self->m_uiFlags & 0x80000000)
         data = (BSVirtualPathingNode*)((char*)self + 8);
     else
         data = (BSVirtualPathingNode*)self->m_pData;
-    BSVirtualPathingNode* element = data + aIndex;
+    BSVirtualPathingNode* element = data + aiStartIndex;
 
-    if (aCount)
+    if (aiCount)
     {
-        uint64_t remaining = aCount;
+        uint64_t remaining = aiCount;
         do
         {
             if (element)
-                BSVirtualPathingNode_ctor_uchar(element, aContext, aFlag);
+                BSVirtualPathingNode_ctor_uchar(element, aP0, aP1);
             element = (BSVirtualPathingNode*)((char*)element + 0x38);
         } while (--remaining);
     }
-    BSPathingLocation_dtor(aContext);
+    BSPathingLocation_dtor(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_uchar
 
@@ -4331,36 +4331,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x1A0);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPathUtilities(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x148);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities_14(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPathUtilities_14(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x168);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities_10(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPathUtilities_10(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x110);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities_16(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPathUtilities_16(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow
@@ -4449,36 +4449,36 @@ inline bool UseLargeKind(Actor* owner, CreateFlags flags)
     return extra && extra->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(owner);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor(Actor* owner, void* source, CreateFlags flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor(Actor* apActor, void* arDestination, CreateFlags aParameters)
 {
     CombatPath* result;
-    if (CombatPathUtilities_CheckUseCoveredPath(owner, flags))
+    if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
     {
-        if (UseLargeKind(owner, flags))
+        if (UseLargeKind(apActor, aParameters))
         {
             void* memory = Allocate(0x118);
-            result = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, owner, source, flags) : 0;
+            result = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = Allocate(0xc0);
-            result = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, owner, source, flags) : 0;
+            result = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
     else
     {
-        if (UseLargeKind(owner, flags))
+        if (UseLargeKind(apActor, aParameters))
         {
             void* memory = Allocate(0xe0);
-            result = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, owner, source, flags) : 0;
+            result = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = Allocate(0x88);
-            result = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, owner, source, flags) : 0;
+            result = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    result->Setup(flags);
+    result->Setup(aParameters);
     return result;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor
@@ -4681,36 +4681,36 @@ static inline void* AllocateNode(size_t size)
 }
 
 // Creates the node type the owner and flags call for, and initialises it with the flags.
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Actor* owner, void* source, NodeFlags flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Actor* apActor, void* arDestination, NodeFlags aParameters)
 {
     CombatPath* node;
-    if (CombatPathUtilities_CheckUseCoveredPath(owner, flags))
+    if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
     {
-        if (UsesSharedNode(owner, flags))
+        if (UsesSharedNode(apActor, aParameters))
         {
             void* memory = AllocateNode(0xf8);
-            node = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, owner, source, flags) : 0;
+            node = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = AllocateNode(0xa0);
-            node = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, owner, source, flags) : 0;
+            node = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
     else
     {
-        if (UsesSharedNode(owner, flags))
+        if (UsesSharedNode(apActor, aParameters))
         {
             void* memory = AllocateNode(0xc0);
-            node = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, owner, source, flags) : 0;
+            node = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = AllocateNode(0x68);
-            node = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, owner, source, flags) : 0;
+            node = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    node->Initialize(flags);
+    node->Initialize(aParameters);
     return node;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
@@ -4772,36 +4772,36 @@ static void* AllocateObject(size_t size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Actor* owner, void* source, CreateFlags flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Actor* apActor, void* arDestination, CreateFlags aParameters)
 {
 	CombatPath* object;
-	if (CombatPathUtilities_CheckUseCoveredPath(owner, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (owner->pCombatController && owner->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(owner))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = AllocateObject(0x110);
-			object = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, owner, source, flags) : 0;
+			object = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = AllocateObject(0xB8);
-			object = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, owner, source, flags) : 0;
+			object = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (owner->pCombatController && owner->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(owner))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = AllocateObject(0xD8);
-			object = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, owner, source, flags) : 0;
+			object = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = AllocateObject(0x80);
-			object = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, owner, source, flags) : 0;
+			object = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	object->vtbl->Init(object, flags);
+	object->vtbl->Init(object, aParameters);
 	return object;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef
@@ -4901,36 +4901,36 @@ static CombatPath* ConstructPath(Path_CombatPathUtilities_CreateCombatPath_Comba
 	return (CombatPath*)path;
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack(Actor* source, CombatPathRequestFlyingAttack* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack(Actor* apActor, CombatPathRequestFlyingAttack* arRequest, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xE0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x88);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xA8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 		else
 		{
 			Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack*)HeapAllocate(0x50);
-			made = path ? ConstructPath(path, source, target, flags) : 0;
+			made = path ? ConstructPath(path, apActor, arRequest, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack
@@ -4996,36 +4996,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* source, void* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestHover flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* apActor, void* arRequest, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestHover aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x98);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xB8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x60);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestHover
@@ -5091,36 +5091,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding
@@ -5217,18 +5217,18 @@ static CombatPath* FinishPath(Path_CombatPathUtilities_CreateCombatPath_CombatPa
 	return (CombatPath*)path;
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(Actor* source, const void* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(Actor* apActor, const void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0xD0>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0xD0>*)HeapAllocate(0xF0);
 			if (path)
 			{
-				CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, source, flags);
-				made = FinishPath(path, target, &CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
+				CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, apActor, aParameters);
+				made = FinishPath(path, arDestination, &CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
 			}
 			else
 				made = 0;
@@ -5238,8 +5238,8 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Comb
 			Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0x78>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0x78>*)HeapAllocate(0x98);
 			if (path)
 			{
-				CombatCoveredPath_ctor_Actor(path, source, flags);
-				made = FinishPath(path, target, &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
+				CombatCoveredPath_ctor_Actor(path, apActor, aParameters);
+				made = FinishPath(path, arDestination, &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
 			}
 			else
 				made = 0;
@@ -5247,13 +5247,13 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Comb
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0x98>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0x98>*)HeapAllocate(0xB8);
 			if (path)
 			{
-				CombatSharedPathT_CombatPath_ctor_Actor(path, source, flags);
-				made = FinishPath(path, target, &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
+				CombatSharedPathT_CombatPath_ctor_Actor(path, apActor, aParameters);
+				made = FinishPath(path, arDestination, &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
 			}
 			else
 				made = 0;
@@ -5263,14 +5263,14 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Comb
 			Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0x40>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations<0x40>*)HeapAllocate(0x60);
 			if (path)
 			{
-				CombatPath_ctor(path, source, flags);
-				made = FinishPath(path, target, &CombatPathT_vftable_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
+				CombatPath_ctor(path, apActor, aParameters);
+				made = FinishPath(path, arDestination, &CombatPathT_vftable_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations);
 			}
 			else
 				made = 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -5336,36 +5336,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Actor* source, void* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x128);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x98);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
@@ -5431,36 +5431,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x100);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA8);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xC8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x70);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit
@@ -5641,36 +5641,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Actor* source, void* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Actor* apActor, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x118);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xE0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x88);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor
@@ -5736,36 +5736,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(Actor* source, void* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(Actor* apActor, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x68);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
@@ -5843,27 +5843,27 @@ inline bool Actor::UseFullHandler(HandlerFlags flags)
     return false;
 }
 
-CombatPath* Actor::CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef(void* data, HandlerFlags flags)
+CombatPath* Actor::CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef(void* arDestination, HandlerFlags aParameters)
 {
     CombatPath* handler;
-    if (CombatPathUtilities_CheckUseCoveredPath(this, flags)) {
-        if (UseFullHandler(flags)) {
+    if (CombatPathUtilities_CheckUseCoveredPath(this, aParameters)) {
+        if (UseFullHandler(aParameters)) {
             void* mem = HandlerAlloc(0x110);
-            handler = mem ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, data, flags) : 0;
+            handler = mem ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         } else {
             void* mem = HandlerAlloc(0xb8);
-            handler = mem ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, data, flags) : 0;
+            handler = mem ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         }
     } else {
-        if (UseFullHandler(flags)) {
+        if (UseFullHandler(aParameters)) {
             void* mem = HandlerAlloc(0xd8);
-            handler = mem ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, data, flags) : 0;
+            handler = mem ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         } else {
             void* mem = HandlerAlloc(0x80);
-            handler = mem ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, data, flags) : 0;
+            handler = mem ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         }
     }
-    handler->SetFlags(flags);
+    handler->SetFlags(aParameters);
     return handler;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -5929,36 +5929,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(Actor* source, void* target, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(Actor* apActor, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x68);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, source, target, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath
@@ -6024,36 +6024,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal(Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal
@@ -6119,36 +6119,36 @@ static void* HeapAllocate(unsigned int size)
 	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs flags)
+CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs aParameters)
 {
 	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x140);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xE8);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
 	{
-		if ((bool)((flags.bits >> 15) & 1) && ((bool)((flags.bits >> 34) & 1) || (source->pCombatController && source->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(source))))
+		if ((bool)((aParameters.bits >> 15) & 1) && ((bool)((aParameters.bits >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, source, target, extra, flags) : 0;
+			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, flags);
+	made->vtbl->Setup(made, aParameters);
 	return made;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
@@ -6212,22 +6212,22 @@ struct Actor {
 };
 
 // Runs the request with a fresh result pointer.
-void* Actor::CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFollow(void* unused, const CombatPathingSearchPolicyStandard* triple, void* arg, void* extra)
+void* Actor::CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFollow(void* arGoalPolicy, const CombatPathingSearchPolicyStandard* arSearchPolicy, void* arDestination, void* aParameters)
 {
-    PendingCall call(*triple);
-    return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(this, &call.result, arg, extra);
+    PendingCall call(*arSearchPolicy);
+    return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(this, &call.result, arDestination, aParameters);
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFollow
 
 // @f4 0x141200290
 namespace ns_Find_lambda_1b298e75 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* arArray, const uint16_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 12 + 4] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint16_t* data = static_cast<const uint16_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 12 + 4] == *arValue) {
             result = i;
         }
     }
@@ -6276,12 +6276,12 @@ uint32_t Find_lambda_a0445993(const EntryArray* array, const uint16_t& key, uint
 // @f4 0x141200330
 namespace ns_Find_lambda_cff40a0c {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* arArray, const uint16_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 12 + 4] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint16_t* data = static_cast<const uint16_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 12 + 4] == *arValue) {
             result = i;
         }
     }
@@ -7359,11 +7359,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_BSTTuple3(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_Insert_BSTTuple3(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_BSTTuple3(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_BSTTuple3(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BSTTuple3(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_BSTTuple3(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_Insert_BSTTuple3(entries, index, entry);
+        BSTArray_Insert_BSTTuple3(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_BSTTuple3
@@ -7377,11 +7377,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_NiPoint3_SecondObjectSortingFunctor(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_NiPoint3_SecondObjectSortingFunctor(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_NiPoint3_SecondObjectSortingFunctor(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_NiPoint3_SecondObjectSortingFunctor(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_NiPoint3_SecondObjectSortingFunctor(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert(entries, index, entry);
+        BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_NiPoint3_SecondObjectSortingFunctor
@@ -11538,12 +11538,12 @@ extern void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* registry, v
 
 // src: RTTI AutoRegisterCreator for shared CombatCoveredPath flight requests to a location.
 SharedCoveredFlightPathFactory* RegisterSharedCoveredFlightPathFactory(
-    SharedCoveredFlightPathFactory* factory, void* key)
+    SharedCoveredFlightPathFactory* factory, void* arIdentifier)
 {
     factory->vtable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_50;
     SharedCoveredFlightPathFactory* registeredFactory = factory;
     CombatFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->registry, key, &registeredFactory);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->registry, arIdentifier, &registeredFactory);
     factory->vtable = AutoRegisterCreator_vftable_CombatPathRequestFlight;
     return factory;
 }
@@ -12326,11 +12326,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_36;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_CombatPathT_CombatSharedPathT_CombatCoveredPath;
     return this;
 }
@@ -13636,11 +13636,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_35;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_CombatPathT_CombatSharedPathT_CombatPath;
     return this;
 }
@@ -13900,12 +13900,12 @@ extern const void* const AutoRegisterCreator_vftable_CombatPathT_CombatCoveredPa
 FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorRegistry* registry, const uint32_t& type, PathCreator* const& creator);
 
-PathCreator* AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath(PathCreator* creator, const uint32_t& type)
+PathCreator* AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath(PathCreator* creator, const uint32_t& arIdentifier)
 {
     creator->vtable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_19;
     PathCreator* registeredCreator = creator;
     FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(manager->GetRegistry(), type, registeredCreator);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(manager->GetRegistry(), arIdentifier, registeredCreator);
     creator->vtable = AutoRegisterCreator_vftable_CombatPathT_CombatCoveredPath;
     return creator;
 }
@@ -15149,9 +15149,9 @@ typedef AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestWeig
     BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> > CoveredPathCreator;
 
 template <>
-CoveredPathCreator* CoveredPathCreator::AutoRegisterCreator_ctor_CombatPathRequestWeightedMultiGoal(const uint32_t& key)
+CoveredPathCreator* CoveredPathCreator::AutoRegisterCreator_ctor_CombatPathRequestWeightedMultiGoal(const uint32_t& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
@@ -15179,12 +15179,12 @@ extern const void* const AutoRegisterCreator_vftable_CombatPathT_CombatPath[];
 FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorRegistry*, const uint32_t& type, PathCreator* const& creator);
 
-PathCreator* AutoRegisterCreator_ctor_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDestinationFollowActor(PathCreator* creator, const uint32_t& type)
+PathCreator* AutoRegisterCreator_ctor_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDestinationFollowActor(PathCreator* creator, const uint32_t& arIdentifier)
 {
     creator->dispatch = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_12;
     PathCreator* registeredCreator = creator;
     FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(manager->GetRegistry(), type, registeredCreator);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(manager->GetRegistry(), arIdentifier, registeredCreator);
     creator->dispatch = AutoRegisterCreator_vftable_CombatPathT_CombatPath;
     return creator;
 }
@@ -15505,12 +15505,12 @@ extern "C" void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creator
 // The inlined AutoRegisterFactory base stamps the factory vtable, builds the
 // creator in a local slot and registers it; the derived constructor then stamps
 // its own vtable.
-void* RegisterFlyingAttackPathFactory(void* self, void* arg)
+void* RegisterFlyingAttackPathFactory(void* self, void* arIdentifier)
 {
     *(void**)self = &AutoRegisterFactory_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
     void* local = self;
     void* creator = BSTSingletonImplicit_QInstance_CombatObjectBase(self);
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((void*)((uintptr_t)creator + 8), arg, &local);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((void*)((uintptr_t)creator + 8), arIdentifier, &local);
     *(void**)self = &AutoRegisterCreator_vftable_CombatPathRequestFlyingAttack;
     return self;
 }
@@ -16522,9 +16522,9 @@ typedef CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathin
 typedef BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64> PathingManager;
 typedef AutoRegisterCreator<RetreatRequest, PathingManager> RetreatCreator;
 
-RetreatCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyRetreat(RetreatCreator* creator, const uint32_t& type)
+RetreatCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyRetreat(RetreatCreator* creator, const uint32_t& arIdentifier)
 {
-    creator->RetreatCreator::AutoRegisterCreator(type);
+    creator->RetreatCreator::AutoRegisterCreator(arIdentifier);
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat
@@ -17033,11 +17033,11 @@ extern const void* AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_Com
 
 // Constructor: sets the vtable and registers this creator with the combat object factory manager under key.
 const void** AutoRegisterFactory_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(  // src: RTTI
-    const void** self, const uint32_t& key)
+    const void** self, const uint32_t& aIdentifier)
 {
     *self = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_52;
     const void* creator = self;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(aIdentifier, creator);
     return self;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_5
@@ -17562,11 +17562,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_36;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_10
@@ -17775,11 +17775,11 @@ void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const un
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<
 // CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, ...> (constructor):
 // registers the factory under its key with the combat object factory manager.
-const void** AutoRegisterFactory_CombatSharedPathRetreatDestinationNone(const void** factory, const unsigned int& key)
+const void** AutoRegisterFactory_CombatSharedPathRetreatDestinationNone(const void** factory, const unsigned int& aIdentifier)
 {
     *factory = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_56;
     const void* self = factory;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, aIdentifier, &self);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_14
@@ -17865,11 +17865,11 @@ struct FactoryManager
 FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorTable* table, const uint32_t& type, Creator* const& creator);
 
-Creator* AutoRegisterFactory_ctor_CombatPathRequestFlight_CombatPathDestinationLocation(Creator* factory, const uint32_t& type)
+Creator* AutoRegisterFactory_ctor_CombatPathRequestFlight_CombatPathDestinationLocation(Creator* factory, const uint32_t& aIdentifier)
 {
     factory->dispatch = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_49;
     Creator* creator = factory;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), type, creator);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), aIdentifier, creator);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_16
@@ -18313,12 +18313,12 @@ public:
 
 template<>
 AutoRegisterFactory<RotateCreator, CombatPathFactory>*
-AutoRegisterFactory<RotateCreator, CombatPathFactory>::AutoRegisterFactory_ctor_CombatPathRequestRotatePath(const uint32_t& key)
+AutoRegisterFactory<RotateCreator, CombatPathFactory>::AutoRegisterFactory_ctor_CombatPathRequestRotatePath(const uint32_t& aIdentifier)
 {
     this->AutoRegisterFactory::AutoRegisterFactory();
     void* creator = this;
     FactoryRegistry* registry = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->entries, key, creator);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->entries, aIdentifier, creator);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
@@ -19099,12 +19099,12 @@ extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPat
 FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(FactoryRegistry* registry, const uint32_t& key, FactoryRegistration* const& factory);
 
-FactoryRegistration* AutoRegisterFactory_ctor_CombatPathRequestMultiGoal(FactoryRegistration* factory, const uint32_t& key)
+FactoryRegistration* AutoRegisterFactory_ctor_CombatPathRequestMultiGoal(FactoryRegistration* factory, const uint32_t& aIdentifier)
 {
     factory->dispatchTable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatPathRequestMultiGoal;
     FactoryRegistration* registration = factory;
     FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->registry, key, registration);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->registry, aIdentifier, registration);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -19191,11 +19191,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
@@ -19287,12 +19287,12 @@ public:
 
 template<>
 AutoRegisterFactory<CoveredCreator, CombatPathFactory>*
-AutoRegisterFactory<CoveredCreator, CombatPathFactory>::AutoRegisterFactory_ctor_CombatPathRequestStandard_CombatPathDestinationActor(const uint32_t& key)
+AutoRegisterFactory<CoveredCreator, CombatPathFactory>::AutoRegisterFactory_ctor_CombatPathRequestStandard_CombatPathDestinationActor(const uint32_t& aIdentifier)
 {
     this->AutoRegisterFactory::AutoRegisterFactory();
     void* creator = this;
     FactoryRegistry* registry = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->entries, key, creator);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->entries, aIdentifier, creator);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
@@ -19476,11 +19476,11 @@ void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const un
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, ...>, CombatObjectBase>, ...>
 // (constructor): registers the creator under its key with the combat object factory manager.
-const void** AutoRegisterFactory_CombatCoveredPathWeightedMultiGoal(const void** creator, const unsigned int& key)
+const void** AutoRegisterFactory_CombatCoveredPathWeightedMultiGoal(const void** creator, const unsigned int& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_16;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatPathUtilities
@@ -19511,11 +19511,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatPathRequestWeightedMultiGoal(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatPathRequestWeightedMultiGoal(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_17;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatPathUtilities_2
@@ -20112,11 +20112,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
@@ -20539,11 +20539,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow
@@ -20839,19 +20839,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_CombatPathMovementMessageEvent(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_CombatPathMovementMessageEvent(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathMovementMessageEvent;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_CombatPathMovementMessageEvent;
@@ -20881,19 +20881,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFollow(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFollow(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyFollow;
@@ -20923,19 +20923,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyRetreat(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyRetreat(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyRetreat;
@@ -21028,12 +21028,12 @@ public:
 };
 
 // Copies another array: reserves its count, then adds its items one by one.
-Unknown::Unknown(const Unknown& other)
+Unknown::Unknown(const Unknown& aCopy)
 {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(&base);
-    Reserve(other.base.size);
-    for (auto& item : other) {
+    Reserve(aCopy.base.size);
+    for (auto& item : aCopy) {
         Push(item);
     }
 }
@@ -21593,13 +21593,13 @@ struct CombatPathRequestGeneric_ctor_CombatPathUtilities_2_Struct {
     uint64_t unk80;
 };
 
-extern "C" CombatPathRequestGeneric_ctor_CombatPathUtilities_2_Struct* CombatPathRequestGeneric_ctor_CombatPathUtilities_2(CombatPathRequestGeneric_ctor_CombatPathUtilities_2_Struct* self, uint64_t* unused, uint64_t* src)
+extern "C" CombatPathRequestGeneric_ctor_CombatPathUtilities_2_Struct* CombatPathRequestGeneric_ctor_CombatPathUtilities_2(CombatPathRequestGeneric_ctor_CombatPathUtilities_2_Struct* self, uint64_t* arGoalPolicy, uint64_t* arSearchPolicy)
 {
     self->unk00 = 0;
     CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(reinterpret_cast<uint8_t*>(self) + 8);
-    self->unk70 = src[0];
-    self->unk78 = src[1];
-    self->unk80 = src[2];
+    self->unk70 = arSearchPolicy[0];
+    self->unk78 = arSearchPolicy[1];
+    self->unk80 = arSearchPolicy[2];
     return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatPathUtilities_2
@@ -21701,19 +21701,19 @@ void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(void* goal, const vo
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(const void* const** destinationPart, void* destination);
 
 // src: RTTI - CombatPathT<CombatSharedPathT<CombatCoveredPath>, ...Follow..., CombatPathDestinationFollowActor> constructor.
-CombatPath* CombatPath::CombatPathT_ctor_CombatPathUtilities(void* actor, const Request& request, void* destination, void* parent)
+CombatPath* CombatPath::CombatPathT_ctor_CombatPathUtilities(void* apActor, const Request& arRequest, void* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(this, actor, parent);
-    owner = request.owner;
-    if (request.owner != NULL)
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(this, apActor, aParameters);
+    owner = arRequest.owner;
+    if (arRequest.owner != NULL)
     {
-        _InterlockedIncrement(&request.owner->uiRefCount);
+        _InterlockedIncrement(&arRequest.owner->uiRefCount);
     }
-    CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(goal, request.goal);
-    search[0] = request.search[0];
-    search[1] = request.search[1];
-    search[2] = request.search[2];
-    CombatPathDestinationFollowActor_ctor_CombatPathUtilities(&secondVftable, destination);
+    CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(goal, arRequest.goal);
+    search[0] = arRequest.search[0];
+    search[1] = arRequest.search[1];
+    search[2] = arRequest.search[2];
+    CombatPathDestinationFollowActor_ctor_CombatPathUtilities(&secondVftable, arDestination);
     vftable = CombatPathT_vftable_92;
     secondVftable = CombatPathT_vftable_93;
     return this;
@@ -22093,15 +22093,15 @@ void CombatSharedPathT_CombatCoveredPath_ctor_Actor(HoverPath* path, void* owner
 
 // Constructor: builds the shared path, then copies the request.
 template <>
-HoverPath* HoverPath::CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(void* owner, const CombatPathRequestHover& request, void* unk)
+HoverPath* HoverPath::CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(void* apActor, const CombatPathRequestHover& arRequest, void* aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(this, owner, unk);
-    target = request.spRequest;
-    if (request.spRequest)
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(this, apActor, aParameters);
+    target = arRequest.spRequest;
+    if (arRequest.spRequest)
     {
-        _InterlockedIncrement(&request.spRequest->refCount);
+        _InterlockedIncrement(&arRequest.spRequest->refCount);
     }
-    data.BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(request.DestinationArray);
+    data.BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(arRequest.DestinationArray);
     this->HoverPath::CombatPathT();
     return this;
 }

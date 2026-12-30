@@ -239,9 +239,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TeleportDoorSearch_lambda_befa13b2_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool TeleportDoorSearch_lambda_befa13b2_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -253,9 +253,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TeleportDoorSearch_lambda_00050e13_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TeleportDoorSearch_lambda_00050e13_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -267,9 +267,9 @@ namespace ns_TeleportDoorSearch_lambda_dcfaddf6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TeleportDoorSearch_lambda_dcfaddf6_operator_call(void*, void** handle)
+bool TeleportDoorSearch_lambda_dcfaddf6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TeleportDoorSearch_lambda_dcfaddf6_operator_call
@@ -293,10 +293,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TeleportDoorSearch_lambda_2db1b179_operator_call(void* context, ManagedObject* const& object)
+bool TeleportDoorSearch_lambda_2db1b179_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -313,10 +313,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TeleportDoorSearch_lambda_2db1b179_helper_func_cdecl(ManagedObject* const& object)
+bool TeleportDoorSearch_lambda_2db1b179_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -331,9 +331,9 @@ namespace ns_BSPathfindingTemporary_PathingDoor_ctor {
 extern "C" void PathingDoor_ctor(void* self, uint32_t val);
 extern "C" void* BSPathfindingTemporary_PathingDoor_vftable;
 
-extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_ctor(BSPathfindingTemporary* self, uint32_t* val_ptr)
+extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_ctor(BSPathfindingTemporary* self, uint32_t* aRhs)
 {
-    PathingDoor_ctor(self, *val_ptr);
+    PathingDoor_ctor(self, *aRhs);
     self->vtable = &BSPathfindingTemporary_PathingDoor_vftable;
     _InterlockedIncrement(&self->refCount);
     return self;
@@ -364,9 +364,9 @@ struct PooledListNode
 
 
 // src: reasoned name; takes a node from the block pool and constructs it in place around the key.
-PooledListNode* AllocatePooledListNode(NodeBlockPool* pool, const ParentSpaceNode& key)
+PooledListNode* AllocatePooledListNode(NodeBlockPool* pool, const ParentSpaceNode& arU0)
 {
-    return new (BSTObjectArena_Reserve_ParentSpaceNode(pool)) PooledListNode(key);
+    return new (BSTObjectArena_Reserve_ParentSpaceNode(pool)) PooledListNode(arU0);
 }
 }   // namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch
 
@@ -405,12 +405,12 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunct
                    uint32_t newCount, uint32_t itemSize);
 
 // Grows the array when the requested number of extra entries does not fit.
-void AllocateSufficient_TeleportLink_BSTArrayHeapAllocator(UnkEntryArray* array, uint32_t extra)
+void AllocateSufficient_TeleportLink_BSTArrayHeapAllocator(UnkEntryArray* arArray, uint32_t auiNumToAdd)
 {
-    if (array->size + extra > array->capacity)
+    if (arArray->size + auiNumToAdd > arArray->capacity)
     {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor(array);
-        BSTArrayBase_SetAllocSize(array, allocatorFunctor, array->capacity, array->size + extra, 0x18);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor(arArray);
+        BSTArrayBase_SetAllocSize(arArray, allocatorFunctor, arArray->capacity, arArray->size + auiNumToAdd, 0x18);
     }
 }
 }   // namespace ns_AllocateSufficient_TeleportLink_BSTArrayHeapAllocator
@@ -432,12 +432,12 @@ void SwapElements(void* first, void* second, void* temp, uint32_t itemSize);
 
 // src: PC_PDB_2019 0x14077d5b0
 template <class T, class Allocator>
-void ArrayReverse(BSTArray<T, Allocator>& array, uint32_t start, uint32_t end)
+void ArrayReverse(BSTArray<T, Allocator>& arArray, uint32_t auiStart, uint32_t auiEnd)
 {
-    for (uint32_t front = start, back = end; front < back; ++front, --back)
+    for (uint32_t front = auiStart, back = auiEnd; front < back; ++front, --back)
     {
         char temp[sizeof(T)];
-        BSTArrayInternal::SwapElements(&array[front], &array[back], temp, sizeof(T));
+        BSTArrayInternal::SwapElements(&arArray[front], &arArray[back], temp, sizeof(T));
     }
 }
 
@@ -476,11 +476,11 @@ namespace ns_BSTBTreePolicy_ClearEachImpl_ParentSpaceNode {
 extern void BSTBTreePolicy_ClearNode_ParentSpaceNode(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaHeapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearEachImpl_ParentSpaceNode(void* self, void* arg, bool freeNodes)
+void BSTBTreePolicy_ClearEachImpl_ParentSpaceNode(void* self, void* arFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_ParentSpaceNode(self, base + 0x8, arg, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_ParentSpaceNode(self, base + 0x8, arFunctor, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x10); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x540);
@@ -516,9 +516,9 @@ struct TreePool
 
 void BSTObjectArenaHeapAlloc_Deallocate(TreePool* pool, TreeNode* node);
 
-void BSTBTreePolicy_ClearNode_ParentSpaceNode(TreePool* pool, TreeNode** nodePtr, void* context, bool release)
+void BSTBTreePolicy_ClearNode_ParentSpaceNode(TreePool* pool, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-	TreeNode* node = *nodePtr;
+	TreeNode* node = *appNode;
 	if (node)
 	{
 		uint32_t count = node->count;
@@ -527,12 +527,12 @@ void BSTBTreePolicy_ClearNode_ParentSpaceNode(TreePool* pool, TreeNode** nodePtr
 			TreeNode** child = node->children;
 			do
 			{
-				BSTBTreePolicy_ClearNode_ParentSpaceNode(pool, child, context, release);
+				BSTBTreePolicy_ClearNode_ParentSpaceNode(pool, child, arFunctor, abFreeMemory);
 				++child;
 			} while (--count);
-			BSTBTreePolicy_ClearNode_ParentSpaceNode(pool, child, context, release);
+			BSTBTreePolicy_ClearNode_ParentSpaceNode(pool, child, arFunctor, abFreeMemory);
 		}
-		if (release)
+		if (abFreeMemory)
 		{
 			BSTObjectArenaHeapAlloc_Deallocate(pool, node);
 			pool->unk04 -= 84;
@@ -544,7 +544,7 @@ void BSTBTreePolicy_ClearNode_ParentSpaceNode(TreePool* pool, TreeNode** nodePtr
 			pool->freeList = node;
 		}
 	}
-	*nodePtr = 0;
+	*appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_ParentSpaceNode
 
@@ -823,71 +823,71 @@ struct BTree
 };
 
 // src: reasoned name from the recursive insert and node split.
-bool BTree::InsertIntoNode(BTreeNode* node, unsigned int& splitPending, BTreeSplit& split,
-                           const uintptr_t& key, const uintptr_t& value, BTreePosition& position,
-                           bool insertOnly)
+bool BTree::InsertIntoNode(BTreeNode* apNode, unsigned int& aruiHeightModified, BTreeSplit& arAccum,
+                           const uintptr_t& arKey, const uintptr_t& arValue, BTreePosition& arPreviousValue,
+                           bool abRequireUnique)
 {
     unsigned int copied = 0;
-    const unsigned int count = node->count;
+    const unsigned int count = apNode->count;
     unsigned int first = 0;
     unsigned int index = count;
     while (first < index)
     {
         const unsigned int middle = (index + first) / 2;
-        if (key <= node->entries[middle].key)
+        if (arKey <= apNode->entries[middle].key)
             index = middle;
         else
             first = middle + 1;
     }
 
-    if (index < count && node->entries[index].key == key)
+    if (index < count && apNode->entries[index].key == arKey)
     {
-        position.index = 0;
-        if (!insertOnly)
+        arPreviousValue.index = 0;
+        if (!abRequireUnique)
         {
-            node->entries[index].value = value;
+            apNode->entries[index].value = arValue;
             return true;
         }
         return false;
     }
 
-    BTreeSplit promoted;
-    promoted.right = 0;
-    BTreeNode* child = node->children[index];
+    BTreeSplit accum;
+    accum.right = 0;
+    BTreeNode* child = apNode->children[index];
     if (child)
     {
-        const bool inserted = InsertIntoNode(child, splitPending, promoted, key, value, position,
-                                             insertOnly);
-        if (splitPending == 0)
+        const bool inserted = InsertIntoNode(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue,
+                                             abRequireUnique);
+        if (aruiHeightModified == 0)
             return inserted;
     }
     else
     {
-        promoted.entry.key = key;
-        promoted.entry.value = value;
-        splitPending = 1;
+        accum.entry.key = arKey;
+        accum.entry.value = arValue;
+        aruiHeightModified = 1;
     }
 
     if (count < 84)
     {
-        node->BSTBTreePolicy_ShiftRight_ParentSpaceNode(index, count);
-        new (&node->entries[index]) BTreeEntry(promoted.entry);
-        node->children[index + 1] = promoted.right;
-        node->count = count + 1;
-        splitPending = 0;
+        apNode->BSTBTreePolicy_ShiftRight_ParentSpaceNode(index, count);
+        new (&apNode->entries[index]) BTreeEntry(accum.entry);
+        apNode->children[index + 1] = accum.right;
+        apNode->count = count + 1;
+        aruiHeightModified = 0;
         return true;
     }
 
     BTreeNode* right = BSTBTreePolicy_NewNode_ParentSpaceNode();
     if (index < 42)
     {
-        split.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(node, 41);
-        node->BSTBTreePolicy_ShiftRight_ParentSpaceNode(index, 41);
-        new (&node->entries[index]) BTreeEntry(promoted.entry);
-        node->children[index + 1] = promoted.right;
-        memcpy_s(right->entries, 42 * sizeof(BTreeEntry), &node->entries[42],
+        arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(apNode, 41);
+        apNode->BSTBTreePolicy_ShiftRight_ParentSpaceNode(index, 41);
+        new (&apNode->entries[index]) BTreeEntry(accum.entry);
+        apNode->children[index + 1] = accum.right;
+        memcpy_s(right->entries, 42 * sizeof(BTreeEntry), &apNode->entries[42],
                  42 * sizeof(BTreeEntry));
-        memcpy_s(&right->children[1], 42 * sizeof(BTreeNode*), &node->children[43],
+        memcpy_s(&right->children[1], 42 * sizeof(BTreeNode*), &apNode->children[43],
                  42 * sizeof(BTreeNode*));
     }
     else
@@ -895,26 +895,26 @@ bool BTree::InsertIntoNode(BTreeNode* node, unsigned int& splitPending, BTreeSpl
         index -= 42;
         if (index != 0)
         {
-            split.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(node, 42);
+            arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(apNode, 42);
             const unsigned int destination = index - 1;
-            right->BSTBTreePolicy_MoveToNode_ParentSpaceNode(0, node, 43, destination);
-            new (&right->entries[destination]) BTreeEntry(promoted.entry);
-            right->children[destination + 1] = promoted.right;
+            right->BSTBTreePolicy_MoveToNode_ParentSpaceNode(0, apNode, 43, destination);
+            new (&right->entries[destination]) BTreeEntry(accum.entry);
+            right->children[destination + 1] = accum.right;
             copied = index;
         }
         else
         {
-            split = promoted;
+            arAccum = accum;
         }
 
         if (copied < 42)
-            right->BSTBTreePolicy_MoveToNode_ParentSpaceNode(copied, node, copied + 42, 42 - copied);
+            right->BSTBTreePolicy_MoveToNode_ParentSpaceNode(copied, apNode, copied + 42, 42 - copied);
     }
 
-    node->count = 42;
+    apNode->count = 42;
     right->count = 42;
-    right->children[0] = split.right;
-    split.right = right;
+    right->children[0] = arAccum.right;
+    arAccum.right = right;
     return true;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch
@@ -965,20 +965,20 @@ extern "C" bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_Tele
 
 // Adds an entry to the pool's current block, starting a new block when the walk
 // fills the old one.  src: reasoned name
-bool Pool_AddEntry(Pool* self, PoolBlock** apBlock, void* a3, void* a4,
-                   void* a5, bool a6)
+bool Pool_AddEntry(Pool* self, PoolBlock** arpNode, void* arKey, void* arValue,
+                   void* arPreviousValue, bool abRequireUnique)
 {
-    PoolBlock* current = *apBlock;
+    PoolBlock* current = *arpNode;
 
-    Entry entry;
-    entry.third = NULL;
+    Entry accum;
+    accum.third = NULL;
     int32_t inserted = 0;
 
-    AddParams params;
-    params.value = a5;
-    params.count = 1;
+    AddParams pvhid;
+    pvhid.value = arPreviousValue;
+    pvhid.count = 1;
 
-    bool ok = BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(self, current, &inserted, &entry, a3, a4, &params, a6);
+    bool ok = BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(self, current, &inserted, &accum, arKey, arValue, &pvhid, abRequireUnique);
 
     if (inserted != 0) {
         PoolBlock* block;
@@ -992,13 +992,13 @@ bool Pool_AddEntry(Pool* self, PoolBlock** apBlock, void* a3, void* a4,
 
         block->state = 1;
         block->previous = current;
-        block->first = entry.first;
-        block->second = entry.second;
-        block->third = entry.third;
-        *apBlock = block;
+        block->first = accum.first;
+        block->second = accum.second;
+        block->third = accum.third;
+        *arpNode = block;
     }
 
-    self->field00 += params.count;
+    self->field00 += pvhid.count;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2
@@ -1029,7 +1029,7 @@ extern "C" bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_Tele
 
 // Makes sure the pool has a current block (taking one from the free list or
 // allocating a fresh one), then runs the block operation.  src: reasoned name
-bool Pool_Begin(Pool* self, void* a2, void* a3, void* a4, bool a5)
+bool Pool_Begin(Pool* self, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!self->m_pBlock)
     {
@@ -1047,7 +1047,7 @@ bool Pool_Begin(Pool* self, void* a2, void* a3, void* a4, bool a5)
         self->m_pBlock = block;
         block->m_pNext = 0;
     }
-    return BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(self, &self->m_pBlock, a2, a3, a4, a5);
+    return BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(self, &self->m_pBlock, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_ParentSpaceNode
 
@@ -1067,9 +1067,9 @@ struct Object
 
 void BSTArrayInternal_SwapElements(Element* first, Element* second, Element* result, uint32_t size);
 
-void Reverse_ParentSpaceNode_BSTArrayHeapAllocator(Object* object)
+void Reverse_ParentSpaceNode_BSTArrayHeapAllocator(Object* arArray)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     if (count <= 1)
         return;
     Element result;
@@ -1077,7 +1077,7 @@ void Reverse_ParentSpaceNode_BSTArrayHeapAllocator(Object* object)
     uint32_t high = count - 1;
     for (; low < high; ++low, --high)
     {
-        BSTArrayInternal_SwapElements(&object->elements[low], &object->elements[high], &result, sizeof(Element));
+        BSTArrayInternal_SwapElements(&arArray->elements[low], &arArray->elements[high], &result, sizeof(Element));
     }
 }
 }   // namespace ns_Reverse_ParentSpaceNode_BSTArrayHeapAllocator
@@ -1098,9 +1098,9 @@ struct Object
 
 void BSTArrayInternal_SwapElements(Element* first, Element* second, Element* result, uint32_t size);
 
-void Reverse_TeleportLink_BSTArrayHeapAllocator(Object* object)
+void Reverse_TeleportLink_BSTArrayHeapAllocator(Object* arArray)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     if (count <= 1)
         return;
     Element result;
@@ -1108,7 +1108,7 @@ void Reverse_TeleportLink_BSTArrayHeapAllocator(Object* object)
     uint32_t high = count - 1;
     for (; low < high; ++low, --high)
     {
-        BSTArrayInternal_SwapElements(&object->elements[low], &object->elements[high], &result, sizeof(Element));
+        BSTArrayInternal_SwapElements(&arArray->elements[low], &arArray->elements[high], &result, sizeof(Element));
     }
 }
 }   // namespace ns_Reverse_TeleportLink_BSTArrayHeapAllocator
@@ -1131,7 +1131,7 @@ struct BTreeNode
 };
 
 // src: PC_PDB_2019 0x14077e170
-bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
+bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** arFunctor)
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -1161,7 +1161,7 @@ bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
 
             if (high < count && node->Entries[high].First == searchKey)
             {
-                **out = node->Entries[high].Second;
+                **arFunctor = node->Entries[high].Second;
                 return true;
             }
         }
@@ -1242,9 +1242,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_ParentSpaceNode(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_ParentSpaceNode(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_ParentSpaceNode(a, arKey, arValue, arPreviousValue, false);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch
 
@@ -1939,7 +1939,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ParentSpaceNode(SmallPointerArray* array, void* const& entry)
+uint32_t BSTArray_Add_ParentSpaceNode(SmallPointerArray* array, void* const& aValue)
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
@@ -1947,7 +1947,7 @@ uint32_t BSTArray_Add_ParentSpaceNode(SmallPointerArray* array, void* const& ent
     if (index != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
+        new (entries + index) void*(aValue);
     }
     return index;
 }
@@ -1976,9 +1976,9 @@ struct Queue
 };
 
 // Inserts the item into its time bucket, keeping each bucket sorted by due time.
-void Queue::AStarQueue_ParentSpaceNode_TeleportLink_AddNode(Item* item)
+void Queue::AStarQueue_ParentSpaceNode_TeleportLink_AddNode(Item* apNode)
 {
-    float due = item->duration + item->start;
+    float due = apNode->duration + apNode->start;
     uint32_t index;
     if (due >= span)
         index = 19;
@@ -1993,10 +1993,10 @@ void Queue::AStarQueue_ParentSpaceNode_TeleportLink_AddNode(Item* item)
         link = &current->next;
     }
     if (*link)
-        (*link)->prevLink = &item->next;
-    item->next = *link;
-    item->prevLink = link;
-    *link = item;
+        (*link)->prevLink = &apNode->next;
+    apNode->next = *link;
+    apNode->prevLink = link;
+    *link = apNode;
 }
 }   // namespace ns_AStarQueue_ParentSpaceNode_TeleportLink_AddNode
 
@@ -2025,19 +2025,19 @@ struct Table {
 	Slot* AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode(void* a, void* b, float c, float d);
 };
 
-Slot* Table::AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode(void* a, void* b, float c, float d)
+Slot* Table::AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode(void* aiKey, void* aNodeData, float afCost, float afHeuristic)
 {
-	Slot* slot = 0;
+	Slot* pastarNode = 0;
 	Key k;
 	k.table = entries;
-	k.key = b;
-	switch (AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(a, c, &k, &slot)) {
+	k.key = aNodeData;
+	switch (AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(aiKey, afCost, &k, &pastarNode)) {
 	case 0:
-		slot->value = d;
-		index.AStarQueue_ParentSpaceNode_TeleportLink_AddNode(slot);
-		return slot;
+		pastarNode->value = afHeuristic;
+		index.AStarQueue_ParentSpaceNode_TeleportLink_AddNode(pastarNode);
+		return pastarNode;
 	case 1:
-		return slot;
+		return pastarNode;
 	case 2:
 		return 0;
 	}
@@ -2050,9 +2050,9 @@ namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoo
 void AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2(void* a, void* b, void* c, float start, float end);
 
 // Reasoned: AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2 starting from 0.
-void AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch(void* a, void* b, void* c, float end)
+void AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch(void* a, void* aiKey, void* aNodeData, float afHeuristic)
 {
-    AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2(a, b, c, 0.0f, end);
+    AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2(a, aiKey, aNodeData, 0.0f, afHeuristic);
 }
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch
 
@@ -2160,10 +2160,10 @@ struct SourceTable
     uint64_t unknown540[1];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(Dest* object, SourceTable* source, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(Dest* object, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(object, 16, &source->unknown000[index], 16);
-    object->unknown010 = source->unknown540[index + 1];
+    memcpy_s(object, 16, &apNode->unknown000[auiIndex], 16);
+    object->unknown010 = apNode->unknown540[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode
 
@@ -2261,9 +2261,9 @@ extern AllocatedTripleNode *BSTObjectArena_Reserve_ParentSpaceNode(void *owner);
 // src: reasoned — initializes a newly allocated node from three source
 // pointers.
 AllocatedTripleNode *
-CreateNodeFromPointerTriple(void *owner, const SourcePointerTriple *source) {
+CreateNodeFromPointerTriple(void *owner, const SourcePointerTriple *arNodeData) {
   AllocatedTripleNode *node = BSTObjectArena_Reserve_ParentSpaceNode(owner);
-  return new (node) AllocatedTripleNode(*source);
+  return new (node) AllocatedTripleNode(*arNodeData);
 }
 }   // namespace ns_AStarNodeHeap_ParentSpaceNode_TeleportLink_512_AllocateNode_TeleportDoorSearch
 
@@ -2480,10 +2480,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 10
 };
 
-void SmallArray::BSTArray_Clear_ParentSpaceNode(bool a_freeMemory)
+void SmallArray::BSTArray_Clear_ParentSpaceNode(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -2501,10 +2501,10 @@ struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ParentSpaceNodeArray::Clear(bool freeMemory)
+void ParentSpaceNodeArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2522,10 +2522,10 @@ struct TeleportLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TeleportLinkArray::Clear(bool freeMemory)
+void TeleportLinkArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2578,22 +2578,22 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 512) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -2840,11 +2840,11 @@ struct Entry
 
 void AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConstructNodeHelper(void* object, void* source, void* count, void** results, void* context);
 
-void AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch(Entry* object, void* source, void* count, void* context)
+void AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch(Entry* object, void* aiKey, void* afCost, void* arpRetNode)
 {
     void* results[1];
     results[0] = &object->unknown010;
-    AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConstructNodeHelper(object, source, count, results, context);
+    AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConstructNodeHelper(object, aiKey, afCost, results, arpRetNode);
 }
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch
 
@@ -2858,12 +2858,12 @@ struct Entry
 
 void AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(void* object, void* source, void* count, void** results, void* context);
 
-void AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch_2(Entry* object, void* source, void* count, void* context, void* result)
+void AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch_2(Entry* object, void* aiKey, void* afCost, void* arNodeData, void* arpRetNode)
 {
-    void* results[2];
-    results[0] = &object->unknown010;
-    results[1] = context;
-    AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(object, source, count, results, result);
+    void* constructNodeHelper[2];
+    constructNodeHelper[0] = &object->unknown010;
+    constructNodeHelper[1] = arNodeData;
+    AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(object, aiKey, afCost, constructNodeHelper, arpRetNode);
 }
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch_2
 
@@ -2885,15 +2885,15 @@ struct Store
     uint64_t values[84];
 };
 
-void BSTBTreePolicy_MoveToNode_ParentSpaceNode(Store* destination, uint32_t destinationIndex, const Store* source, uint32_t sourceIndex,
-                   uint32_t count)
+void BSTBTreePolicy_MoveToNode_ParentSpaceNode(Store* apDestNode, uint32_t auiDestIndex, const Store* apSourceNode, uint32_t auiSourceIndex,
+                   uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        memcpy_s(&destination->slots[destinationIndex], count * sizeof(Slot), &source->slots[sourceIndex],
-                 count * sizeof(Slot));
-        memcpy_s(&destination->values[destinationIndex], count * sizeof(uint64_t), &source->values[sourceIndex],
-                 count * sizeof(uint64_t));
+        memcpy_s(&apDestNode->slots[auiDestIndex], auiCount * sizeof(Slot), &apSourceNode->slots[auiSourceIndex],
+                 auiCount * sizeof(Slot));
+        memcpy_s(&apDestNode->values[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->values[auiSourceIndex],
+                 auiCount * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_ParentSpaceNode
@@ -2952,7 +2952,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_RemoveHeadPage_ParentSpaceNode(Queue* q, bool freeBlk) {
+void BSTObjectArena_RemoveHeadPage_ParentSpaceNode(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -2963,7 +2963,7 @@ void BSTObjectArena_RemoveHeadPage_ParentSpaceNode(Queue* q, bool freeBlk) {
     } else {
         q->first = (char*)next;
     }
-    if (freeBlk) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
         q->head = next;
     } else {
@@ -3066,7 +3066,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(Tree* tree, const TreeKey& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(Tree* tree, const TreeKey& arKey, const uint64_t& arValue) {
     if (tree->root == 0) {
         TreeNode* first = tree->AllocNode();
         first->keyCount = 0;
@@ -3078,7 +3078,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearc
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(tree, oldRoot, splitNeeded, split, key, value, position, false);
+    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(tree, oldRoot, splitNeeded, split, arKey, arValue, position, false);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->keyCount = 1;
@@ -3096,7 +3096,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearc
 namespace ns_BSTBTreePolicy_ShiftRight_ParentSpaceNode {
 // Opens a gap at index first in two parallel arrays by shifting [first, last) up one slot.
 
-void BSTBTreePolicy_ShiftRight_ParentSpaceNode(void* owner, unsigned int first, unsigned int last)
+void BSTBTreePolicy_ShiftRight_ParentSpaceNode(void* apNode, unsigned int auiStart, unsigned int auiEnd)
 {
     struct SlotEntry
     {
@@ -3110,11 +3110,11 @@ void BSTBTreePolicy_ShiftRight_ParentSpaceNode(void* owner, unsigned int first, 
         void* refs[84];
     };
 
-    SlotTable* table = static_cast<SlotTable*>(owner);
-    unsigned int count = last - first;
+    SlotTable* table = static_cast<SlotTable*>(apNode);
+    unsigned int count = auiEnd - auiStart;
     if (count != 0) {
-        memmove_s(table->entries + first + 1, count * sizeof(SlotEntry), table->entries + first, count * sizeof(SlotEntry));
-        memmove_s(table->refs + first + 1, count * sizeof(void*), table->refs + first, count * sizeof(void*));
+        memmove_s(table->entries + auiStart + 1, count * sizeof(SlotEntry), table->entries + auiStart, count * sizeof(SlotEntry));
+        memmove_s(table->refs + auiStart + 1, count * sizeof(void*), table->refs + auiStart, count * sizeof(void*));
     }
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_ParentSpaceNode
@@ -3133,10 +3133,10 @@ struct Container
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Swap
 
@@ -3154,10 +3154,10 @@ struct Container
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_TeleportLink_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_TeleportLink_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Swap
 
@@ -3165,10 +3165,10 @@ void BSTArray_TeleportLink_BSTArrayHeapAllocator_Swap(Container* object, uint32_
 namespace ns_BSTArrayInternal_SwapItems_ParentSpaceNode_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
-void BSTArrayInternal_SwapItems_ParentSpaceNode_24_Swap(void* apA, void* apB)
+void BSTArrayInternal_SwapItems_ParentSpaceNode_24_Swap(void* apItem1, void* apItem2)
 {
-	char acBuffer[24];
-	BSTArrayInternal_SwapElements(apA, apB, acBuffer, 24);
+	char tempBuffer[24];
+	BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 24);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ParentSpaceNode_24_Swap
 
@@ -3176,10 +3176,10 @@ void BSTArrayInternal_SwapItems_ParentSpaceNode_24_Swap(void* apA, void* apB)
 namespace ns_BSTArrayInternal_SwapItems_TeleportLink_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
-void BSTArrayInternal_SwapItems_TeleportLink_24_Swap(void* apA, void* apB)
+void BSTArrayInternal_SwapItems_TeleportLink_24_Swap(void* apItem1, void* apItem2)
 {
-	char acBuffer[24];
-	BSTArrayInternal_SwapElements(apA, apB, acBuffer, 24);
+	char tempBuffer[24];
+	BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 24);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_TeleportLink_24_Swap
 

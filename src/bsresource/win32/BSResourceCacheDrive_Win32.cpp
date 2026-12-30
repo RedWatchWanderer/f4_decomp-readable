@@ -53,19 +53,19 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 {
     const BSResource::Info* rhs = &arRhs;
     uint8_t localTime[8];
-    CacheDriveLocalSystemTime lhsTime;
+    CacheDriveLocalSystemTime lhs;
     CacheDriveLocalSystemTime rhsTime;
 
     FileTimeToLocalFileTime(&arLhs.ModifyTime, localTime);
-    FileTimeToSystemTime(localTime, &lhsTime);
+    FileTimeToSystemTime(localTime, &lhs);
     FileTimeToLocalFileTime(&rhs->ModifyTime, localTime);
     FileTimeToSystemTime(localTime, &rhsTime);
 
-    if (lhsTime.wYear == rhsTime.wYear &&
-        lhsTime.wMonth == rhsTime.wMonth &&
-        lhsTime.wDay == rhsTime.wDay &&
-        lhsTime.wHour == rhsTime.wHour &&
-        lhsTime.wMinute == rhsTime.wMinute)
+    if (lhs.wYear == rhsTime.wYear &&
+        lhs.wMonth == rhsTime.wMonth &&
+        lhs.wDay == rhsTime.wDay &&
+        lhs.wHour == rhsTime.wHour &&
+        lhs.wMinute == rhsTime.wMinute)
     {
         return true;
     }

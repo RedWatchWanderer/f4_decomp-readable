@@ -406,13 +406,13 @@ struct BGSTextureSet
     void BGSTextureSet_SetBGSTextureFilename(int index, const char* name);
 };
 
-void BGSTextureSet::BGSTextureSet_SetBGSTextureFilename(int index, const char* name)
+void BGSTextureSet::BGSTextureSet_SetBGSTextureFilename(int aeType, const char* apFilename)
 {
     ScopedMemoryContext outer(0x62);
-    if (index < 8)
+    if (aeType < 8)
     {
         ScopedMemoryContext inner(0x62);
-        slots[index].name = name;
+        slots[aeType].name = apFilename;
     }
 }
 }   // namespace ns_BGSTextureSet_SetBGSTextureFilename
@@ -593,10 +593,10 @@ BSShaderTextureSet* BGSTextureSet::CreateShaderTextureSet()
         BSShaderProperty::TextureTypeEnum type = static_cast<BSShaderProperty::TextureTypeEnum>(i);
         const char* filename = GetTextureFilename(type);
         if (filename && filename[0]) {
-            char path[260];
-            strcpy_s(path, sizeof(path), "Data\\Textures\\");
-            strcat_s(path, sizeof(path), filename);
-            textureSet->SetTextureFilename(type, path);
+            char pfullfilename[260];
+            strcpy_s(pfullfilename, sizeof(pfullfilename), "Data\\Textures\\");
+            strcat_s(pfullfilename, sizeof(pfullfilename), filename);
+            textureSet->SetTextureFilename(type, pfullfilename);
         }
     }
     return textureSet;
@@ -682,12 +682,12 @@ void BGSTextureSet::GetTexture(int aiType, NiPointer<NiTexture>& aspTexture, boo
     const char* texturePath = GetTexturePath(aiType);
     if (texturePath && *texturePath)
     {
-        char fullPath[260];
-        strcpy_s(fullPath, 260, "Data\\Textures\\");
-        strcat_s(fullPath, 260, texturePath);
-        NiPointer<NiTexture> spTexture;
-        BSShaderManager::GetTexture(fullPath, true, spTexture, false, abSRGB, bAllowDegrade);
-        aspTexture = spTexture;
+        char pfilename[260];
+        strcpy_s(pfilename, 260, "Data\\Textures\\");
+        strcat_s(pfilename, 260, texturePath);
+        NiPointer<NiTexture> ptex;
+        BSShaderManager::GetTexture(pfilename, true, ptex, false, abSRGB, bAllowDegrade);
+        aspTexture = ptex;
     }
 }
 }   // namespace ns_BGSTextureSet_GetTexture

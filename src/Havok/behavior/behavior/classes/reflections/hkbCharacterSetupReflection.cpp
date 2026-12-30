@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterSetup(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterSetup(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSetup
 
@@ -44,9 +44,9 @@ void* getVtablehkbCharacterSetup()  // src: PC_PDB_2019 0x141de0c10
         char reserved[0x60];
     };
 
-    hkbCharacterSetupStorage instance;
-    hkbCharacterSetup_ctor(&instance, 0);
-    return instance.vtablePtr;
+    hkbCharacterSetupStorage u;
+    hkbCharacterSetup_ctor(&u, 0);
+    return u.vtablePtr;
 }
 }   // namespace ns_getVtablehkbCharacterSetup
 

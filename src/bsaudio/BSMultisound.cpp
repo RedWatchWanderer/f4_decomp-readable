@@ -334,17 +334,17 @@ struct ScoreArray
     void ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last);
 };
 
-void ScoreArray::ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last)
+void ScoreArray::ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    while (first < last)
+    while (aiLowIndex < aiHighIndex)
     {
-        const uint32_t pivot = ArrayPartitionRecursive_AttenIndexPair(predicate, first, last);
+        const uint32_t pivot = ArrayPartitionRecursive_AttenIndexPair(arFunctor, aiLowIndex, aiHighIndex);
         if (pivot != 0)
-            ArrayQuickSortRecursive_AttenIndexPair(predicate, first, pivot - 1);
+            ArrayQuickSortRecursive_AttenIndexPair(arFunctor, aiLowIndex, pivot - 1);
 
         if (pivot >= count - 1)
             break;
-        first = pivot + 1;
+        aiLowIndex = pivot + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_AttenIndexPair
@@ -449,12 +449,12 @@ struct Obj {
         BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(this, a, b);
     }
 };
-Obj* BSScrapArray_AttenIndexPair_ctor(Obj* self, uint32_t a, uint32_t b) {
+Obj* BSScrapArray_AttenIndexPair_ctor(Obj* self, uint32_t auiReserveSize, uint32_t auiInitialSize) {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     BSTArrayBase_ctor(&self->sub18);
-    BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(self, a, b);
+    BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(self, auiReserveSize, auiInitialSize);
     return self;
 }
 }   // namespace ns_BSScrapArray_AttenIndexPair_ctor
@@ -475,12 +475,12 @@ struct Obj {
         BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(this, a, b);
     }
 };
-Obj* BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor(Obj* self, uint32_t a, uint32_t b) {
+Obj* BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor(Obj* self, uint32_t aiReserveSize, uint32_t aiInitialSize) {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     BSTArrayBase_ctor(&self->sub18);
-    BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(self, a, b);
+    BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(self, aiReserveSize, aiInitialSize);
     return self;
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor
@@ -578,10 +578,10 @@ struct Container
 
 void BSScrapArrayAllocator_Deallocate(Container *container);
 
-void BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear(Container *container, bool clearElements)
+void BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear(Container *container, bool abFreeMemory)
 {
     if (container->data) {
-        if (clearElements)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(container);
         container->count = 0;
     }
@@ -647,10 +647,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialReserve
 
@@ -667,10 +667,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 104);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 104);
 }
 }   // namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve
 
@@ -732,15 +732,15 @@ public:
 
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
-bool ElemArray::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(uint32_t reserveCount, uint32_t count)
+bool ElemArray::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, reserveCount > count ? reserveCount : count, 0x68);
-    if (ok && count)
+    bool ok = BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x68);
+    if (ok && aiInitialSize)
     {
-        BSTArray_ConstructDefaultItems_BSMultisoundComponent(0, count);
-        base.size = count;
+        BSTArray_ConstructDefaultItems_BSMultisoundComponent(0, aiInitialSize);
+        base.size = aiInitialSize;
     }
     return ok;
 }

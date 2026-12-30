@@ -86,10 +86,10 @@ void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
         return;
 
     if (((TESImageSpaceModifier**)modifierStorage.data)[aIndex] == 0 && afValue != 0.0f) {
-        char buffer[0x20];
-        BSsprintf_char_uint64(buffer, 0x20, "Animation_%02u", aIndex);
+        char ismFormID[0x20];
+        BSsprintf_char_uint64(ismFormID, 0x20, "Animation_%02u", aIndex);
         TESImageSpaceModifier** slot = (TESImageSpaceModifier**)modifierStorage.data;
-        slot[aIndex] = TESForm_GetFormByEditorID_char(buffer);
+        slot[aIndex] = TESForm_GetFormByEditorID_char(ismFormID);
     }
 
     LocalImageSpaceModifierInstanceForm** instances = (LocalImageSpaceModifierInstanceForm**)instanceStorage.data;
@@ -382,10 +382,10 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
         if (speaker) {
             NiPoint3 lookAtLocations[2];
             const NiPoint3& playerLookAt = GetLookingAtLocation(lookAtLocations[0]);
-            const NiPoint3 displacement = speaker->GetLookingAtLocation(lookAtLocations[1]) - playerLookAt;
-            if (displacement.x != 0.0f || displacement.y != 0.0f) {
+            const NiPoint3 lookDelta = speaker->GetLookingAtLocation(lookAtLocations[1]) - playerLookAt;
+            if (lookDelta.x != 0.0f || lookDelta.y != 0.0f) {
                 const float yaw = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
-                viewingOffset = displacement.GetZAngleFromVector() - yaw;
+                viewingOffset = lookDelta.GetZAngleFromVector() - yaw;
                 const float pi = 3.14159265358979323846f;
                 const float twoPi = 2.0f * pi;
                 if (viewingOffset > pi)
@@ -432,15 +432,15 @@ struct PlayerCharacter {
     float f0b50[1];
 };
 
-extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8_t index, float delta)
+extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8_t ucAxis, float aAngle)
 {
     float period = DEG_360_PlayerCharacter;
-    float v = delta + self->f0b50[index];
+    float v = aAngle + self->f0b50[ucAxis];
     float r = fmodf_2(v, period);
     if (r < 0.0f) {
         r = r + DEG_360_PlayerCharacter;
     }
-    self->f0b50[index] = r;
+    self->f0b50[ucAxis] = r;
 }
 }   // namespace ns_PlayerCharacter_ModGrabUserRotation
 
@@ -736,9 +736,9 @@ struct PlayerCharacter
     PlayerActionObject entries[1]; // 0xa64
 };
 
-float PlayerCharacter::PlayerCharacter_GetTimerforAction(int32_t index) const
+float PlayerCharacter::PlayerCharacter_GetTimerforAction(int32_t aeAction) const
 {
-    float v = entries[index].fTimer;
+    float v = entries[aeAction].fTimer;
     if (v < 0.0f)
         return real_bf800000;
     return v;
@@ -754,9 +754,9 @@ extern bool bshouldPlayLowHealthIMod;
 extern float real_bf800000;
 extern float fLowHealthIModTimer;
 
-bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float value)
+bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
 {
-    bool enabled = bLowHealthIModEnabled_uValue_str != 0 && value <= fPlayerHealthHeartbeatSlow_uValue_str;
+    bool enabled = bLowHealthIModEnabled_uValue_str != 0 && afHealthPct <= fPlayerHealthHeartbeatSlow_uValue_str;
     if (enabled != bshouldPlayLowHealthIMod)
     {
         bshouldPlayLowHealthIMod = enabled;
@@ -2824,13 +2824,13 @@ inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child)
     return BSContainer::Continue;
 }
 
-BSContainer::ForEachResult NiNode::ForEachChild(const GlowMeshVisitor& visitor) const
+BSContainer::ForEachResult NiNode::ForEachChild(const GlowMeshVisitor& aFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t index = 0; result == BSContainer::Continue && index < childCount; ++index) {
         NiAVObject* child = children[index];
         if (child)
-            result = visitor(child);
+            result = aFunctor(child);
     }
     return result;
 }

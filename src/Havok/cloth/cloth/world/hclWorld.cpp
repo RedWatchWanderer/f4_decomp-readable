@@ -60,15 +60,15 @@ void hclFullClothJobCpu();
 void hclOperatorSequenceJobCpu();
 void hkJobQueue_registerJobHandler(void* arg, uint32_t size, hkJobHandlerFuncs state);
 
-void hclWorld_registerWithJobQueue(hkJobQueue* arg)
+void hclWorld_registerWithJobQueue(hkJobQueue* jobQueue)
 {
     Storage storage;
 
-    if (arg == 0) {
-        char buffer[512];
-        hkErrStream_ctor(&storage.object, buffer, 512);
+    if (jobQueue == 0) {
+        char assertBuf[512];
+        hkErrStream_ctor(&storage.object, assertBuf, 512);
         hkOstream_operator_shl_char_2(&storage.object, &str_Passing_NULL_job_queue_to_hclWorld_regis);
-        hkError_messageWarning(0x7ffecf64, buffer, "World\\hclWorld.cpp", 0x79);
+        hkError_messageWarning(0x7ffecf64, assertBuf, "World\\hclWorld.cpp", 0x79);
         hkErrStream_dtor(&storage.object);
     } else {
         storage.state.m_numProcessJobFuncs = 2;
@@ -79,7 +79,7 @@ void hclWorld_registerWithJobQueue(hkJobQueue* arg)
         s_clothProcessFuncs = hclFullClothJobCpu;
         s_clothProcessFuncs_1 = hclOperatorSequenceJobCpu;
 
-        hkJobQueue_registerJobHandler(arg, 8, storage.state);
+        hkJobQueue_registerJobHandler(jobQueue, 8, storage.state);
     }
 }
 }   // namespace ns_hclWorld_registerWithJobQueue
@@ -271,15 +271,15 @@ public:
 	hkArray<hkObjectListener*> m_listeners;  // 40
 };
 
-void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* a_object)
+void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* collidable)
 {
-	if (m_objects.indexOf(a_object) >= 0) {
+	if (m_objects.indexOf(collidable) >= 0) {
 		return;
 	}
-	a_object->addReference();
-	m_objects.pushBack(a_object);
+	collidable->addReference();
+	m_objects.pushBack(collidable);
 	for (int i = 0; i < m_listeners.m_size; ++i) {
-		m_listeners.m_data[i]->objectAdded(a_object);
+		m_listeners.m_data[i]->objectAdded(collidable);
 	}
 }
 }   // namespace ns_hclWorld_registerWorldCollidable
@@ -385,15 +385,15 @@ struct hclWorld {
 };
 
 // Drops the entry (the last one takes its slot), tells every listener, then releases the owner's reference.
-void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* entry)
+void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* collidable)
 {
-    int32_t index = entries.IndexOf(entry);
+    int32_t index = entries.IndexOf(collidable);
     if (index >= 0) {
         entries.RemoveAt(index);
         for (int32_t i = 0; i < listeners.size; ++i) {
-            listeners.data[i]->OnEntryRemoved(entry);
+            listeners.data[i]->OnEntryRemoved(collidable);
         }
-        entry->RemoveReference();
+        collidable->RemoveReference();
     }
 }
 }   // namespace ns_hclWorld_unregisterWorldCollidable
@@ -450,7 +450,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void hclWorld_allocateBuffers(hclWorld*, void*, int);
 void hclWorld_fullClothInitStep(hclWorld*, void*, float, bool, void*, void*);
 
-void hclWorld::addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
+void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, void* apOUTJobA)
 {
     Object* result = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -460,7 +460,7 @@ void hclWorld::addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* 
         (&value2->m8)[0] = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hclWorld_allocateBuffers(this, apArg5, apArg3);
+    hclWorld_allocateBuffers(this, buffer, maxNumThreads);
     Object* result3 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result3->m8 < result3->m18)
     {
@@ -476,7 +476,7 @@ void hclWorld::addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* 
         do
         {
             Object4* sub = (Object4*)(*(void**)((uint8_t*)m40 + (uint64_t)(intptr_t)offset));
-            sub->vf5(this, apArg4);
+            sub->vf5(this, timestep);
             offset = offset + 8;
             i = i + 1;
         } while (i < m48);
@@ -498,7 +498,7 @@ void hclWorld::addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* 
         (&value14->m8)[0] = (int)__rdtsc();
         result6->m8 = (Object2*)&value14->m10;
     }
-    hclWorld_fullClothInitStep(this, apArg2, apArg4, false, apArg5, apArg6);
+    hclWorld_fullClothInitStep(this, jobQueue, timestep, false, buffer, apOUTJobA);
     Object* result7 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result7->m8 < result7->m18)
     {
@@ -592,19 +592,19 @@ struct hclWorld
 extern "C" void hclWorld_allocateBuffers(hclWorld* world, void* context, int32_t count);
 extern "C" void hclWorld_fullClothInitStep(hclWorld* world, void* queue, float value, bool flag, void* context, void* array);
 
-void hclWorld::addValidClothJobs(hkJobQueue* queue, int32_t count, float value, void* context)
+void hclWorld::addValidClothJobs(hkJobQueue* jobQueue, int32_t maxNumThreads, float timestep, void* buffer)
 {
     AddTrace(str_TtAdd_Cloth_Jobs);
-    hclWorld_allocateBuffers(this, context, count);
+    hclWorld_allocateBuffers(this, buffer, maxNumThreads);
     AddTrace(str_TtPre_Simulation_Callbacks);
 
     for (int32_t i = 0; i < jobCount; ++i)
-        jobs[i]->preSimulationCallback(this, value);
+        jobs[i]->preSimulationCallback(this, timestep);
 
     const char* repeatedName = str_Et;
     AddTraceMid(repeatedName);
     AddTrace(str_TtInitialize_Step);
-    hclWorld_fullClothInitStep(this, queue, value, true, context, 0);
+    hclWorld_fullClothInitStep(this, jobQueue, timestep, true, buffer, 0);
     AddTrace(repeatedName);
     AddTrace(repeatedName);
 }
@@ -745,13 +745,13 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
         if (instance->clothData->states[instance->currentState]->operatorCount == 0)
             continue;
 
-        hclOperatorExecutionData data;
-        data.timestep = timestep;
-        data.operatorOffset = 0;
-        data.instance = instance;
-        data.world = this;
-        data.buffer = _getNextAvailableBuffer();
-        data.simulateOnly = simulateOnly;
+        hclOperatorExecutionData runtimeData;
+        runtimeData.timestep = timestep;
+        runtimeData.operatorOffset = 0;
+        runtimeData.instance = instance;
+        runtimeData.world = this;
+        runtimeData.buffer = _getNextAvailableBuffer();
+        runtimeData.simulateOnly = simulateOnly;
 
         hclClothData* cloth = instance->clothData;
         const hclClothState* state = cloth->states[instance->currentState];
@@ -764,11 +764,11 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
             event->cycle = static_cast<uint32_t>(ticks);
             static_cast<MonitorStream*>(TlsGetValue(slot))->SetEnd(reinterpret_cast<char*>(event + 1));
         }
-        instance->_preExecuteCloth(data);
+        instance->_preExecuteCloth(runtimeData);
 
         MonitorStream::Get()->Mark("TtExecute Operators");
         for (int32_t op = 0; op < state->operatorCount; ++op)
-            hclOperatorDispatcher::_dispatchCpu(cloth->operators[state->operatorIndices[op]], data);
+            hclOperatorDispatcher::_dispatchCpu(cloth->operators[state->operatorIndices[op]], runtimeData);
         MonitorStream* stream = MonitorStream::Get();
         if (stream->MemoryAvailable()) {
             TimerEvent* event = reinterpret_cast<TimerEvent*>(stream->GetEnd());
@@ -778,7 +778,7 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
             event->cycle = cycle;
         }
 
-        instance->_postExecuteCloth(data);
+        instance->_postExecuteCloth(runtimeData);
         MonitorStream::Get()->Mark(str_Et);
     }
     return hclWorld_firePostSimulateCallback(timestep);
@@ -815,12 +815,12 @@ public:
 };
 
 // The buffer size a step needs.  src: modding community (Buffout 4 PDB, name); body src: reasoned
-int hclWorld::calcStepBufferSize(int numThreads)
+int hclWorld::calcStepBufferSize(int maxNumberThreads)
 {
-    bool singleBuffer;
-    uint32_t bufferSize;
-    _calcBufferStrategy(numThreads, singleBuffer, bufferSize);
-    return bufferSize;
+    bool dummy;
+    uint32_t totalBufferSize;
+    _calcBufferStrategy(maxNumberThreads, dummy, totalBufferSize);
+    return totalBufferSize;
 }
 }   // namespace ns_hclWorld_calcStepBufferSize
 
@@ -849,12 +849,12 @@ struct hclWorld {
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-void hclWorld::addWorldListener(hclWorldListener* value) {
+void hclWorld::addWorldListener(hclWorldListener* worldListener) {
     PushArray* arr = &this->arr;
     if (arr->count == (int32_t)(arr->capacity & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
     }
-    arr->data[arr->count] = value;
+    arr->data[arr->count] = worldListener;
     ++arr->count;
 }
 }   // namespace ns_hclWorld_addWorldListener
@@ -903,15 +903,15 @@ static __forceinline void AddRef16(volatile long* aValue)
 
 // Keeps the entry alive and appends it to the owner's array.
 // src: reasoned name
-void hclWorld::addAction(hclAction* aEntry)
+void hclWorld::addAction(hclAction* action)
 {
-    if (*(unsigned short*)((char*)aEntry + 0x0A) != 0)
-        AddRef16(&aEntry->m_uiRefAndFlags);
+    if (*(unsigned short*)((char*)action + 0x0A) != 0)
+        AddRef16(&action->m_uiRefAndFlags);
 
     EntryArray* array = &m_array;
     if (array->m_iCount == (int)(array->m_uiCapacity & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-    array->m_pData[array->m_iCount] = aEntry;
+    array->m_pData[array->m_iCount] = action;
     ++array->m_iCount;
 }
 }   // namespace ns_hclWorld_addAction
@@ -1108,11 +1108,11 @@ struct hclWorld {
     void firePostSimulateCallback(float value);
 };
 
-void hclWorld::firePostSimulateCallback(float value)
+void hclWorld::firePostSimulateCallback(float timestep)
 {
     for (int32_t i = 0; i < listenerCount; ++i) {
         hclWorldListener* listener = listeners[i];
-        listener->postSimulationCallback(this, value);
+        listener->postSimulationCallback(this, timestep);
     }
 }
 }   // namespace ns_hclWorld_firePostSimulateCallback
@@ -1553,11 +1553,11 @@ struct hclWorld
     int32_t m_clothInstances_m_size;
 };
 
-void hclWorld_calcBufferStrategy(const hclWorld* world, int factor, bool& overflow, uint32_t& total)
+void hclWorld_calcBufferStrategy(const hclWorld* world, int maxNumThreads, bool& reuseBuffers, uint32_t& totalBufferSize)
 {
     uint32_t maxValue = 0;
-    uint32_t* totalPtr = &total;
-    bool* overflowPtr = &overflow;
+    uint32_t* totalPtr = &totalBufferSize;
+    bool* overflowPtr = &reuseBuffers;
     *totalPtr = maxValue;
     for (int32_t i = 0; i < world->m_clothInstances_m_size; ++i)
     {
@@ -1584,7 +1584,7 @@ void hclWorld_calcBufferStrategy(const hclWorld* world, int factor, bool& overfl
         if (sum > maxValue)
             maxValue = sum;
     }
-    uint32_t limit = maxValue * factor;
+    uint32_t limit = maxValue * maxNumThreads;
     if (*totalPtr > limit)
     {
         *totalPtr = limit;
@@ -1809,10 +1809,10 @@ struct Array {
     void hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1837,12 +1837,12 @@ struct ArrayStorage
     int capacity;
 };
 
-void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *allocator)
+void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *alloc)
 {
     int capacity = array->capacity;
     array->size = 0;
     if (capacity >= 0) {
-        allocator->Free(array->data, (capacity & 0x3fffffff) * 8);
+        alloc->Free(array->data, (capacity & 0x3fffffff) * 8);
     }
     array->data = 0;
     array->capacity = (int)0x80000000;
@@ -1869,11 +1869,11 @@ struct Array
     void hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1896,10 +1896,10 @@ struct Array {
     void hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1918,9 +1918,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hclClothInstance_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclClothInstance_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hclClothInstance_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_pushBack
@@ -1938,9 +1938,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hclWorldListener_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclWorldListener_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hclWorldListener_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_pushBack
@@ -1958,9 +1958,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hclAction_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclAction_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hclAction_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclAction_pushBack
@@ -1978,9 +1978,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclCollidable_pushBack_hclWorld
@@ -2015,11 +2015,11 @@ struct Matrix4Array {
 };
 
 // Appends a copy of a_item, growing the storage through the allocator first when the array is full.
-void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& a_allocator, const hclFullClothJob& a_item)
+void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& alloc, const hclFullClothJob& t)
 {
     if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(&a_allocator, this, sizeof(hclFullClothJob));
-    new (m_data + m_size) hclFullClothJob(a_item);
+        hkArrayUtil_reserveMore(&alloc, this, sizeof(hclFullClothJob));
+    new (m_data + m_size) hclFullClothJob(t);
     m_size++;
 }
 }   // namespace ns_hkArrayBase_hclFullClothJob_pushBack
@@ -2034,11 +2034,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_void_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_void_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 8);
         return res;
     }
     *res = 0;
@@ -2350,12 +2350,12 @@ struct BodyArray
 };
 
 // src: New Vegas Havok array search reference.
-int BodyArray::hkArrayBase_hclWorldListener_indexOf(Body* const& value, int first, int last) const
+int BodyArray::hkArrayBase_hclWorldListener_indexOf(Body* const& t, int startIdx, int endIdx) const
 {
-    if (last < 0)
-        last = size;
-    for (int i = first; i < last; ++i)
-        if (data[i] == value)
+    if (endIdx < 0)
+        endIdx = size;
+    for (int i = startIdx; i < endIdx; ++i)
+        if (data[i] == t)
             return i;
     return -1;
 }
@@ -2373,12 +2373,12 @@ struct BodyArray
 };
 
 // src: New Vegas Havok array search reference.
-int BodyArray::hkArrayBase_hclAction_indexOf(Body* const& value, int first, int last) const
+int BodyArray::hkArrayBase_hclAction_indexOf(Body* const& t, int startIdx, int endIdx) const
 {
-    if (last < 0)
-        last = size;
-    for (int i = first; i < last; ++i)
-        if (data[i] == value)
+    if (endIdx < 0)
+        endIdx = size;
+    for (int i = startIdx; i < endIdx; ++i)
+        if (data[i] == t)
             return i;
     return -1;
 }
@@ -2396,12 +2396,12 @@ struct BodyArray
 };
 
 // src: New Vegas Havok array search reference.
-int BodyArray::hkArrayBase_hclCollidable_indexOf(Body* const& value, int first, int last) const
+int BodyArray::hkArrayBase_hclCollidable_indexOf(Body* const& t, int startIdx, int endIdx) const
 {
-    if (last < 0)
-        last = size;
-    for (int i = first; i < last; ++i)
-        if (data[i] == value)
+    if (endIdx < 0)
+        endIdx = size;
+    for (int i = startIdx; i < endIdx; ++i)
+        if (data[i] == t)
             return i;
     return -1;
 }
@@ -2495,11 +2495,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2559,11 +2559,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2623,11 +2623,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2687,11 +2687,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2719,13 +2719,13 @@ struct hkArrayJob
     int m_capacityAndFlags;
 };
 
-void hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack(hkArrayJob* self, const hclFullClothJob* job)
+void hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack(hkArrayJob* self, const hclFullClothJob* e)
 {
     if (self->m_size == (self->m_capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (const void**)&self->m_data, sizeof(hclFullClothJob));
     hclFullClothJob* slot = &self->m_data[self->m_size];
     if (slot != nullptr)
-        *slot = *job;
+        *slot = *e;
     ++self->m_size;
 }
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack

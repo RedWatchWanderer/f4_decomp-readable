@@ -15,11 +15,11 @@ namespace ns_AreDirectionsCloseEnough {
 extern const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC;   // fMaxDirectionAngleDifferenceToConsiderForSpeedSC (src: PDB 1.10.155)
 
 namespace {
-bool AreDirectionsCloseEnough(const float direction1, const float direction2)
+bool AreDirectionsCloseEnough(const float afDirection1C, const float afDirection2C)
 {
     const float minimum = -3.14159265f;
     const float maximum = 3.14159265f;
-    float difference = direction1 - direction2;
+    float difference = afDirection1C - afDirection2C;
     if (difference > maximum)
         difference = fmodf(difference - minimum, maximum - minimum) + minimum;
     else if (difference < minimum)

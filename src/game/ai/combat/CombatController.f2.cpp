@@ -413,60 +413,60 @@ public:
     bool CheckLocation(const NiPoint3&, float, CombatFlagsT<int>) const;
     bool CheckStraightPath(NiPoint3&, float, float, CombatFlagsT<int>) const;
 };
-bool CombatController::CheckStraightPath(NiPoint3& location, float speed, float minimum, CombatFlagsT<int> flags) const {
-    CombatHandlePtr<Actor> actor(CombatHandlePtrProxy<Actor>(cachedAttacker, GetAttackerHandle()));
+bool CombatController::CheckStraightPath(NiPoint3& arLocation, float afSpeed, float afMinDistance, CombatFlagsT<int> aFlags) const {
+    CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(cachedAttacker, GetAttackerHandle()));
     bool success;
-    const NiPoint3& start = actor->location;
-    if (activeArea && !activeArea->CheckStraightLine(start, location)) {
-        if (minimum < 0 || SqrLength(start - location) < minimum * minimum) {
+    const NiPoint3& start = spattacker->location;
+    if (activeArea && !activeArea->CheckStraightLine(start, arLocation)) {
+        if (afMinDistance < 0 || SqrLength(start - arLocation) < afMinDistance * afMinDistance) {
             success = false;
             goto finished;
         }
     }
-    if ((static_cast<unsigned char>(unsigned(flags.flags[0]) >> 5) & 1) != 0) {
-        const CombatCluster* cluster = group->GetMemberCluster(*actor);
-        if (cluster && !cluster->CheckStraightLine(start, location)) {
-            if (minimum < 0 || SqrLength(start - location) < minimum * minimum) {
+    if ((static_cast<unsigned char>(unsigned(aFlags.flags[0]) >> 5) & 1) != 0) {
+        const CombatCluster* cluster = group->GetMemberCluster(*spattacker);
+        if (cluster && !cluster->CheckStraightLine(start, arLocation)) {
+            if (afMinDistance < 0 || SqrLength(start - arLocation) < afMinDistance * afMinDistance) {
                 success = false;
                 goto finished;
             }
         }
     }
-    success = CombatUtilities::CheckStraightPath(actor, start, location, speed, minimum);
-    if (success && flags.flags[0]) {
-        NiPoint3 direction = location - start;
+    success = CombatUtilities::CheckStraightPath(spattacker, start, arLocation, afSpeed, afMinDistance);
+    if (success && aFlags.flags[0]) {
+        NiPoint3 direction = arLocation - start;
         float length = UnitizeGetLengthCustom(direction);
-        const bool reverse = (flags.flags[0] & (int)0x80000000) != 0;
-        if (!reverse && CheckLocation(location, length / speed, flags)) {
+        const bool reverse = (aFlags.flags[0] & (int)0x80000000) != 0;
+        if (!reverse && CheckLocation(arLocation, length / afSpeed, aFlags)) {
             success = true;
             goto finished;
         }
         success = false;
-        float range = length - minimum;
-        unsigned count = unsigned(range / fCombatPathingStraightPathIntervalDistance_uValue_str) + (minimum > 0);
+        float range = length - afMinDistance;
+        unsigned count = unsigned(range / fCombatPathingStraightPathIntervalDistance_uValue_str) + (afMinDistance > 0);
         count = count > iCombatPathingStraightPathIntervalMaxCount_uValue_str ? iCombatPathingStraightPathIntervalMaxCount_uValue_str : count < 1 ? 1 : count;
-        float step = range / (count + (minimum <= 0));
+        float step = range / (count + (afMinDistance <= 0));
         count += reverse != false;
-        BSPathingLocation origin = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(actor);
-        NiPoint3 current = reverse ? start : location;
+        BSPathingLocation actorPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spattacker);
+        NiPoint3 currentLocation = reverse ? start : arLocation;
         for (unsigned i = 0; i < count && !success; ++i) {
             unsigned index = reverse ? count - i - 1 : i + 1;
             float distance = length - index * step;
-            current.x = start.x + distance * direction.x;
-            current.y = start.y + distance * direction.y;
-            BSPathingLocation candidate;
-            if (actor.GetPtr() != (Actor*)2) candidate.BSPathingLocation_ctor_NiPoint3(current, origin); else candidate.BSPathingLocation_ctor_NiPoint3(current, origin);
-            bool bNav = (actor.GetPtr() != (Actor*)1) ? BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetNavMeshZForLocation(candidate, current.z) : BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetNavMeshZForLocation(candidate, current.z);
-            if (bNav && CheckLocation(current, distance / speed, flags)) {
-                location = current;
+            currentLocation.x = start.x + distance * direction.x;
+            currentLocation.y = start.y + distance * direction.y;
+            BSPathingLocation currentPathingLocation;
+            if (spattacker.GetPtr() != (Actor*)2) currentPathingLocation.BSPathingLocation_ctor_NiPoint3(currentLocation, actorPathingLocation); else currentPathingLocation.BSPathingLocation_ctor_NiPoint3(currentLocation, actorPathingLocation);
+            bool bNav = (spattacker.GetPtr() != (Actor*)1) ? BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetNavMeshZForLocation(currentPathingLocation, currentLocation.z) : BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetNavMeshZForLocation(currentPathingLocation, currentLocation.z);
+            if (bNav && CheckLocation(currentLocation, distance / afSpeed, aFlags)) {
+                arLocation = currentLocation;
                 success = true;
             }
-            candidate.BSPathingLocation_dtor();
+            currentPathingLocation.BSPathingLocation_dtor();
         }
-        origin.BSPathingLocation_dtor();
+        actorPathingLocation.BSPathingLocation_dtor();
     }
 finished:
-    actor.Release();
+    spattacker.Release();
     return success;
 }
 }   // namespace ns_CombatController_CheckStraightPath

@@ -29,12 +29,12 @@ struct BGSHeadPartPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(BGSHeadPartPtrArrayScrap& array, uint32_t count)
+void AllocateSufficient(BGSHeadPartPtrArrayScrap& arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, sizeof(BGSHeadPart*));
+    uint32_t needed = arArray.size + auiNumToAdd;
+    if (needed > arArray.capacity) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&arArray);
+        BSTArrayBase_SetAllocSize(arArray, allocator, arArray.capacity, needed, sizeof(BGSHeadPart*));
     }
 }
 }   // namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator
@@ -60,14 +60,14 @@ struct CopyOutHeadParts {
 void BSTArrayBase_SetAllocSize(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor,
                    uint32_t capacity, uint32_t needed, uint32_t itemSize);
 
-CopyOutHeadParts* BSFaceGenUtils_CopyOutHeadParts_ctor(CopyOutHeadParts* self, ScrapArray* array, uint32_t extra)
+CopyOutHeadParts* BSFaceGenUtils_CopyOutHeadParts_ctor(CopyOutHeadParts* self, ScrapArray* arInto, uint32_t auiNeededSpace)
 {
-    self->rIntoArray = array;
+    self->rIntoArray = arInto;
 
-    uint32_t needed = array->base.size + extra;
-    if (needed > array->capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)array);
-        BSTArrayBase_SetAllocSize(&array->base, &functor, array->capacity, needed, 8);
+    uint32_t needed = arInto->base.size + auiNeededSpace;
+    if (needed > arInto->capacity) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)arInto);
+        BSTArrayBase_SetAllocSize(&arInto->base, &functor, arInto->capacity, needed, 8);
     }
     return self;
 }
@@ -110,9 +110,9 @@ struct PointerCollector {
 
 // Appends a_item to the collector's array (nothing is stored when the array could not grow); always returns 1, so
 // the caller goes on to the next item.
-uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a_item)
+uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* apThing)
 {
-    m_array->Push(a_item);
+    m_array->Push(apThing);
     return 1;
 }
 }   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call
@@ -129,10 +129,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize

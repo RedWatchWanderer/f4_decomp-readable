@@ -24,7 +24,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 void BSRangeNode_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
-NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -42,7 +42,7 @@ NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 a
 	{
 	v0 = 0;
 	}
-	BSRangeNode_CopyMembers(auiArg0, v0, auiArg1);
+	BSRangeNode_CopyMembers(auiArg0, v0, arCloneData);
 	return v0;
 }
 }   // namespace ns_BSDamageStage_CreateClone

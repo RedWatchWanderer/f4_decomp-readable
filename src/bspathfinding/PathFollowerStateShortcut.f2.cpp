@@ -131,33 +131,33 @@ struct PathFollowerStateShortcut {
 };
 extern bool PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateShortcut *, const PathFollowerStateUpdateData &);
 // src: RTTI identifies PathFollowerStateShortcut.
-int PathFollowerStateShortcut::Update(const PathFollowerStateUpdateData &input,
-                                             MovementPlannerAgentReturnDataSmallDelta &out) {
+int PathFollowerStateShortcut::Update(const PathFollowerStateUpdateData &arData,
+                                             MovementPlannerAgentReturnDataSmallDelta &arReturnPlannerData) {
   enum StateUpdate { Continue, Handled };
   StateUpdate handled = Continue;
-  PathFollowerStateShortcut_UpdateCanShortcut(this, input);
-  const NiPoint3A origin = input.position + NiPoint3A(0, 0, 128);
-  const PathKnot *knot = input.spPath->CurrentPathingNodes_pBuffer + selected;
+  PathFollowerStateShortcut_UpdateCanShortcut(this, arData);
+  const NiPoint3A origin = arData.position + NiPoint3A(0, 0, 128);
+  const PathKnot *knot = arData.spPath->CurrentPathingNodes_pBuffer + selected;
   if (knot) {
     NiPoint3 direction = (knot->position + NiPoint3(0, 0, 128)) - origin;
     float distance = direction.length();
     if (distance > 0.f) {
       direction *= 1.f / distance;
-      float speed = input.request->spDefaultParameters.value->speed();
+      float speed = arData.request->spDefaultParameters.value->speed();
       if (shortcut) {
         if (distance <= fMaxArrivalDistanceSC) {
           handled = Handled;
           shortcut = false;
         }
-        out.distance = distance;
-        out.stopDistance = 0;
-        const bool specialMode = (input.request->Goal_Location_uiClientData & 3) == 1;
-        out.steer = true;
-        out.specialMode = specialMode;
+        arReturnPlannerData.distance = distance;
+        arReturnPlannerData.stopDistance = 0;
+        const bool specialMode = (arData.request->Goal_Location_uiClientData & 3) == 1;
+        arReturnPlannerData.steer = true;
+        arReturnPlannerData.specialMode = specialMode;
       } else {
         speed = 0;
         handled = Handled;
-        out.steer = false;
+        arReturnPlannerData.steer = false;
       }
       MovementVector desired;
       desired.speed = speed;
@@ -168,15 +168,15 @@ int PathFollowerStateShortcut::Update(const PathFollowerStateUpdateData &input,
       WeightedMotion command;
       command.weight = real_3f800000;
       command.motion = desired;
-      out.Translation = command;
+      arReturnPlannerData.Translation = command;
     }
   }
-  WeightedParameters weighted(input.request->spDefaultParameters, 1.f);
-  out.spParameters.weight = weighted.weight;
-  out.spParameters.parameters = weighted.parameters;
+  WeightedParameters weighted(arData.request->spDefaultParameters, 1.f);
+  arReturnPlannerData.spParameters.weight = weighted.weight;
+  arReturnPlannerData.spParameters.parameters = weighted.parameters;
   weighted.parameters.reset();
   NiPoint3 target = NiPoint3_INFINITY_POINT3;
-  out.Angle_fWeight = .5f;
-  out.Angle_Value = target;
+  arReturnPlannerData.Angle_fWeight = .5f;
+  arReturnPlannerData.Angle_Value = target;
   return handled;
 }

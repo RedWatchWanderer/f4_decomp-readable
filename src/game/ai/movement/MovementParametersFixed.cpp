@@ -28,9 +28,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool MovementParametersFixed_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool MovementParametersFixed_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -132,17 +132,17 @@ struct MovementParametersFixed : MovementParameters
 extern const void* const MovementParametersFixed_vftable[];
 
 MovementParametersFixed* MovementParametersFixed_ctor_BSPointerHandle(MovementParametersFixed* parameters,
-                                      const uint32_t& flags, float speed, float acceleration,
-                                      float turnSpeed, const NiPoint3& destination, float tolerance)
+                                      const uint32_t& ahActor, float afMaxSpeedC, float afAccelerationC,
+                                      float afDecelerationC, const NiPoint3& arMaxRotationSpeedMultC, float afAngleAccelerationC)
 {
     parameters->references = 0;
     parameters->vtable = MovementParametersFixed_vftable;
-    parameters->destination = destination;
-    parameters->limits.speed = speed;
-    parameters->limits.acceleration = acceleration;
-    parameters->limits.turnSpeed = turnSpeed;
-    parameters->limits.tolerance = tolerance;
-    parameters->movementFlags = flags;
+    parameters->destination = arMaxRotationSpeedMultC;
+    parameters->limits.speed = afMaxSpeedC;
+    parameters->limits.acceleration = afAccelerationC;
+    parameters->limits.turnSpeed = afDecelerationC;
+    parameters->limits.tolerance = afAngleAccelerationC;
+    parameters->movementFlags = ahActor;
     return parameters;
 }
 }   // namespace ns_MovementParametersFixed_ctor_BSPointerHandle
@@ -301,15 +301,15 @@ public:
 };
 
 // Writes the movement parameters in their on-disk order.  src: reasoned name
-void MovementParametersFixed_Write(const MovementParametersFixed* self, BSPathingStreamWrite& writer)
+void MovementParametersFixed_Write(const MovementParametersFixed* self, BSPathingStreamWrite& arStream)
 {
-    writer.Write(self->fMaxSpeed);
-    writer.Write(self->fAcceleration);
-    writer.Write(self->fDeceleration);
-    writer.Write(self->MaxRotationSpeedMult_x);
-    writer.Write(self->MaxRotationSpeedMult_y);
-    writer.Write(self->MaxRotationSpeedMult_z);
-    writer.Write(self->fAngleAcceleration);
+    arStream.Write(self->fMaxSpeed);
+    arStream.Write(self->fAcceleration);
+    arStream.Write(self->fDeceleration);
+    arStream.Write(self->MaxRotationSpeedMult_x);
+    arStream.Write(self->MaxRotationSpeedMult_y);
+    arStream.Write(self->MaxRotationSpeedMult_z);
+    arStream.Write(self->fAngleAcceleration);
 }
 }   // namespace ns_MovementParametersFixed_Write
 
@@ -323,9 +323,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool MovementParametersFixed_lambda_28812ad4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool MovementParametersFixed_lambda_28812ad4_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -356,9 +356,9 @@ namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool MovementParametersFixed_lambda_b2c37769_operator_call(void*, void* entry)
+bool MovementParametersFixed_lambda_b2c37769_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call
@@ -386,10 +386,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MovementParametersFixed_lambda_6ddd36ca_operator_call(void* context, Entry** item)
+bool MovementParametersFixed_lambda_6ddd36ca_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -407,10 +407,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementParametersFixed_lambda_6ddd36ca_helper_func_cdecl(ManagedObject* const& object)
+bool MovementParametersFixed_lambda_6ddd36ca_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

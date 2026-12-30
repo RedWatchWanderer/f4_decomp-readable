@@ -840,80 +840,80 @@ extern bool TESFormUtils_IsSpellForm(const TESForm *);
 extern bool TESFurniture_CanSleepOn(const TESForm *);
 extern bool TESFurniture_CanSitOn(const TESForm *);
 
-bool TESPackage_FormMatchesPackageObjectType(TESForm* form, PackageObjectType category) {
+bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType aeType) {
     bool matches = false;
-    if (form && category != None) {
+    if (apForm && aeType != None) {
         bool matchesActivator = false;
-        switch (form->formType) {
+        switch (apForm->formType) {
         case FormType::Activator:
-            if (category == Activators ||
-                (category == HeadtrackMarkers && form->methods->IsHeadtrackMarker(form)))
+            if (aeType == Activators ||
+                (aeType == HeadtrackMarkers && apForm->methods->IsHeadtrackMarker(apForm)))
                 matchesActivator = true;
             break;
         case FormType::Static:
-            if (category == HeadtrackMarkers && form->methods->IsHeadtrackMarker(form))
+            if (aeType == HeadtrackMarkers && apForm->methods->IsHeadtrackMarker(apForm))
                 matches = true;
             break;
         case FormType::Book:
-            if (category == Books)
+            if (aeType == Books)
                 matches = true;
             break;
         case FormType::Container:
-            if (category == Containers)
+            if (aeType == Containers)
                 matches = true;
             break;
         case FormType::Door:
-            if (category == Doors)
+            if (aeType == Doors)
                 matches = true;
             break;
         case FormType::Light:
-            if (category == Lights)
+            if (aeType == Lights)
                 matches = true;
             break;
         case FormType::MiscItem:
         case FormType::ConstructibleObject:
-            if (category == Miscellaneous)
+            if (aeType == Miscellaneous)
                 matches = true;
             break;
         case FormType::Tree:
-            if (static_cast<const TESObjectTREE *>(form)->produceItem && category == Flora)
+            if (static_cast<const TESObjectTREE *>(apForm)->produceItem && aeType == Flora)
                 matches = true;
             break;
         case FormType::Flora:
-            if (category == Flora)
+            if (aeType == Flora)
                 matches = true;
             break;
         case FormType::Furniture:
         case FormType::Terminal:
-            if (category == Furniture || (category == Beds && TESFurniture_CanSleepOn(form)) ||
-                (category == Chairs && TESFurniture_CanSitOn(form)))
+            if (aeType == Furniture || (aeType == Beds && TESFurniture_CanSleepOn(apForm)) ||
+                (aeType == Chairs && TESFurniture_CanSitOn(apForm)))
                 matches = true;
             break;
         case FormType::NPC:
-            if (category == Actors)
+            if (aeType == Actors)
                 matches = true;
             break;
         case FormType::Key:
-            if (category == Keys)
+            if (aeType == Keys)
                 matches = true;
             break;
         case FormType::Alchemy:
-            if (category == Alchemy || (category == Food && form->methods->IsFood(form)))
+            if (aeType == Alchemy || (aeType == Food && apForm->methods->IsFood(apForm)))
                 matches = true;
             break;
         case FormType::Ingredient:
-            if (category == Ingredients || (category == Food && form->methods->IsFood(form)))
+            if (aeType == Ingredients || (aeType == Food && apForm->methods->IsFood(apForm)))
                 matches = true;
             break;
         case FormType::Armor:
-            switch (category) {
+            switch (aeType) {
             case Armor:
                 matches =
-                    static_cast<float>(static_cast<const TESObjectARMO *>(form)->rating) > 0.0f;
+                    static_cast<float>(static_cast<const TESObjectARMO *>(apForm)->rating) > 0.0f;
                 break;
             case Clothing:
                 matches =
-                    static_cast<float>(static_cast<const TESObjectARMO *>(form)->rating) == 0.0f;
+                    static_cast<float>(static_cast<const TESObjectARMO *>(apForm)->rating) == 0.0f;
                 break;
             case Wearable:
                 matches = true;
@@ -921,20 +921,20 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* form, PackageObjectType ca
             }
             break;
         case FormType::Weapon:
-            if (category == AnyWeapon || category == Wearable)
+            if (aeType == AnyWeapon || aeType == Wearable)
                 matches = true;
-            else if (category == MeleeWeapons || category == RangedWeapons) {
-                const TESObjectWEAP *weapon = static_cast<const TESObjectWEAP *>(form);
+            else if (aeType == MeleeWeapons || aeType == RangedWeapons) {
+                const TESObjectWEAP *weapon = static_cast<const TESObjectWEAP *>(apForm);
                 int type = weapon->weaponType;
                 if (type >= TESObjectWEAP::None && type <= TESObjectWEAP::TwoHandAxe &&
-                    category == MeleeWeapons)
+                    aeType == MeleeWeapons)
                     matches = true;
                 else {
                     switch (weapon->weaponType) {
                     case TESObjectWEAP::Bow:
                     case TESObjectWEAP::Staff:
                     case TESObjectWEAP::Gun:
-                        if (category == RangedWeapons)
+                        if (aeType == RangedWeapons)
                             matches = true;
                         break;
                     }
@@ -942,28 +942,28 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* form, PackageObjectType ca
             }
             break;
         case FormType::Ammo:
-            if (category == Ammo || category == Wearable)
+            if (aeType == Ammo || aeType == Wearable)
                 matches = true;
             break;
         case FormType::Shout:
-            matches = category == Shouts;
+            matches = aeType == Shouts;
             break;
         default:
-            if (TESFormUtils_IsSpellForm(form)) {
-                if (category == AnySpell)
+            if (TESFormUtils_IsSpellForm(apForm)) {
+                if (aeType == AnySpell)
                     matches = true;
-                else if (category >= TargetSpells && category <= SelfSpells) {
-                    switch (category) {
+                else if (aeType >= TargetSpells && aeType <= SelfSpells) {
+                    switch (aeType) {
                     case TargetSpells:
-                        if (form->methods->GetDelivery(form) == 2)
+                        if (apForm->methods->GetDelivery(apForm) == 2)
                             matches = true;
                         break;
                     case TouchSpells:
-                        if (form->methods->GetDelivery(form) == 1)
+                        if (apForm->methods->GetDelivery(apForm) == 1)
                             matches = true;
                         break;
                     case SelfSpells:
-                        if (form->methods->GetDelivery(form) == 0)
+                        if (apForm->methods->GetDelivery(apForm) == 0)
                             matches = true;
                         break;
                     }

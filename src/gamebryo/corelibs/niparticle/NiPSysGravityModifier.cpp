@@ -73,7 +73,7 @@ struct ContextSave_NiPSysGravityModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -84,7 +84,7 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 		clone = NiPSysGravityModifier_ctor(memory);
 	else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, &cloning);
+	NiPSysModifier_CopyMembers(self, clone, &kCloning);
 	clone->gravityAxis = self->gravityAxis;
 	clone->decay = self->decay;
 	clone->strength = self->strength;
@@ -133,19 +133,19 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysGravityModifier::CopyMembers(Arg1* apArg1)
+void NiPSysGravityModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u40 = u40;
-	apArg1->u44 = u44;
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
-	apArg1->u50 = u50;
-	apArg1->u54 = u54;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u40 = u40;
+	pkDest->u44 = u44;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
+	pkDest->u50 = u50;
+	pkDest->u54 = u54;
 	unsigned char u582 = m_bWorldAligned;
-	apArg1->u58 = (unsigned char)u582;
+	pkDest->u58 = (unsigned char)u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
 
@@ -196,19 +196,19 @@ struct NiPSysGravityModifier
 
 void NiPSysModifier_LoadBinary(NiPSysGravityModifier* self, NiStream* stream);
 
-void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream& stream)
+void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	NiStream_ReadLinkID(&stream);
-	NiPoint3_LoadBinary(&self->gravityAxis, &stream);
-	StreamRead(&stream, &self->decay, 4);
-	StreamRead(&stream, &self->strength, 4);
-	StreamRead(&stream, &self->forceType, 4);
-	if (stream.fileVersion >= 0x0A00010E) {
-		StreamRead(&stream, &self->turbulence, 4);
-		StreamRead(&stream, &self->turbulenceScale, 4);
+	NiPSysModifier_LoadBinary(self, &kStream);
+	NiStream_ReadLinkID(&kStream);
+	NiPoint3_LoadBinary(&self->gravityAxis, &kStream);
+	StreamRead(&kStream, &self->decay, 4);
+	StreamRead(&kStream, &self->strength, 4);
+	StreamRead(&kStream, &self->forceType, 4);
+	if (kStream.fileVersion >= 0x0A00010E) {
+		StreamRead(&kStream, &self->turbulence, 4);
+		StreamRead(&kStream, &self->turbulenceScale, 4);
 	}
-	StreamRead(&stream, &self->worldAligned, 1);
+	StreamRead(&kStream, &self->worldAligned, 1);
 }
 }   // namespace ns_NiPSysGravityModifier_LoadBinary
 
@@ -401,14 +401,14 @@ private:
 };
 
 NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier_ctor_char(
-    const char* name, SceneObject* object, const NiPoint3& axis, float decay,
-    float strength, GravityForceType force, float turbulence, float scale)
+    const char* pcName, SceneObject* pkGravityObj, const NiPoint3& kGravityAxis, float fDecay,
+    float fStrength, GravityForceType eType, float fTurbulence, float fScale)
 {
     FixedString modifierName;
-    NiPSysModifier_ctor_BSFixedString(this, BSFixedString_ctor_char(&modifierName, name), 4000);
+    NiPSysModifier_ctor_BSFixedString(this, BSFixedString_ctor_char(&modifierName, pcName), 4000);
     BSFixedString_dtor(&modifierName);
-    this->NiPSysGravityModifier::NiPSysGravityModifier(object, axis, decay, strength, force,
-                                                      turbulence, scale);
+    this->NiPSysGravityModifier::NiPSysGravityModifier(pkGravityObj, kGravityAxis, fDecay, fStrength, eType,
+                                                      fTurbulence, fScale);
     return this;
 }
 }   // namespace ns_NiPSysGravityModifier_ctor_char
@@ -471,15 +471,15 @@ struct NiPSysGravityModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningProcess& cloning)
+void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningProcess& kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysGravityModifier* dest = (NiPSysGravityModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }
@@ -564,9 +564,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType
 
@@ -612,9 +612,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(NiStream* object, void* context)
+void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

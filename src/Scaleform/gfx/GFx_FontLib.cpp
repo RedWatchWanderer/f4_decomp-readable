@@ -497,10 +497,10 @@ struct Object2
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor(Object2* apArg1, Object* apArg2)
+void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor(Object2* apArg1, Object* src)
 {
-    Scaleform_String_ctor_SF_String(apArg1, apArg2);
-    Scaleform_String_ctor_SF_String(&apArg1->m8, &apArg2->m8);
+    Scaleform_String_ctor_SF_String(apArg1, src);
+    Scaleform_String_ctor_SF_String(&apArg1->m8, &src->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_String_NoCaseHashFunctor
@@ -524,10 +524,10 @@ struct Object2
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Object* apArg2)
+void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Object* src)
 {
-    Scaleform_String_ctor_SF_String(apArg1, apArg2->m0);
-    Scaleform_String_ctor_SF_String(&apArg1->m8, apArg2->m8);
+    Scaleform_String_ctor_SF_String(apArg1, src->m0);
+    Scaleform_String_ctor_SF_String(&apArg1->m8, src->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef
@@ -1097,10 +1097,10 @@ struct Object2
 
 void Scaleform_String_operator_assign_SF_String(void*, void*);
 
-void Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Object* apArg2)
+void Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Object* src)
 {
-    Scaleform_String_operator_assign_SF_String(apArg1, apArg2->m0);
-    Scaleform_String_operator_assign_SF_String(&apArg1->m8, apArg2->m8);
+    Scaleform_String_operator_assign_SF_String(apArg1, src->m0);
+    Scaleform_String_operator_assign_SF_String(&apArg1->m8, src->m8);
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef
 
@@ -1437,19 +1437,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_AllocatorGH(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_AllocatorGH(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_AllocatorGH
 
@@ -1572,14 +1572,14 @@ struct ReferenceHolder
     void* unknown000;
 };
 
-void Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef(ReferenceHolder* object, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef(ReferenceHolder* p, ReferenceHolder* source)
 {
-    if (object == NULL)
+    if (p == NULL)
         return;
     void* value = source->unknown000;
     if (value != NULL)
         Scaleform_GFx_Resource_AddRef(value);
-    object->unknown000 = source->unknown000;
+    p->unknown000 = source->unknown000;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef
 
@@ -1640,7 +1640,7 @@ struct FontLib {
 void Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(void* object);
 void Scaleform_HashSetBase_Set_GFx_FontLib(void* context, void* contextAgain, void* data);
 
-void FontLib::LoadFonts(void* context)
+void FontLib::LoadFonts(void* fonts)
 {
     if (array == 0)
         return;
@@ -1652,7 +1652,7 @@ void FontLib::LoadFonts(void* context)
         ChainNode* node = element->middle->head;
         while (node != 0)
         {
-            Scaleform_HashSetBase_Set_GFx_FontLib(context, context, &node->unk08);
+            Scaleform_HashSetBase_Set_GFx_FontLib(fonts, fonts, &node->unk08);
             node = node->next;
         }
     }
@@ -1670,15 +1670,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef
@@ -1694,15 +1694,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_MovieDataDef(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_MovieDataDef(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Ptr_MovieDataDef

@@ -835,8 +835,8 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             }
             else if (state.bArrived && !state.bWaiting)
             {
-                EscortUpdate update = { arContext.rParams.pActor, arContext.rParams.pPackage };
-                state.OnGoalReached(update);
+                EscortUpdate cleanUpContext = { arContext.rParams.pActor, arContext.rParams.pPackage };
+                state.OnGoalReached(cleanUpContext);
                 state.bDone = true;
                 pProcess->SetCurrentActionComplete(true);
                 BGSProcessContext_SetNodeSucceeded(&arContext);

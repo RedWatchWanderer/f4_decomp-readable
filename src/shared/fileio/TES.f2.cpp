@@ -640,11 +640,11 @@ static int FloorFloat(float afVal)
 }
 
 // src: PC_PDB_2019 0x1400fa2e0
-TESLandTexture* TES::GetLandTexture(const NiPoint3& arPos)
+TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
 {
     LandTextureCache* pCache = GetOptimizationData();
-    int gridX = FloorFloat(arPos.x);
-    int gridY = FloorFloat(arPos.y);
+    int gridX = FloorFloat(aCoord.x);
+    int gridY = FloorFloat(aCoord.y);
     int cacheX = gridX - (gridX % 128);
     int cacheY = gridY - (gridY % 128);
     if (cacheX == pCache->x && cacheY == pCache->y) {
@@ -654,7 +654,7 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& arPos)
     if (!pCell) {
         return 0;
     }
-    TESLandTexture* pTex = pCell->GetLand()->GetMainTexture(arPos);
+    TESLandTexture* pTex = pCell->GetLand()->GetMainTexture(aCoord);
     if (pTex) {
         pCache->tex = pTex;
         pCache->x = cacheX;
@@ -754,19 +754,19 @@ struct TES {
     return cell;
   }
 };
-bool TES_LineVsLand(const TES &world, const NiPoint3 &start,
-                   const NiPoint3 &end, NiPoint3 &point, float stepSize) {
-  NiPoint3 step = end - start;
+bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
+                   const NiPoint3 &astop, NiPoint3 &acollisionPoint, float stepSize) {
+  NiPoint3 step = astop - astart;
   float length = step.normalize();
-  point.x = start.x;
-  point.y = start.y;
-  point.z = start.z;
+  acollisionPoint.x = astart.x;
+  acollisionPoint.y = astart.y;
+  acollisionPoint.z = astart.z;
   int count = int(length / stepSize);
   step *= stepSize;
   float elevation;
   for (int i = 0; i < count; ++i) {
-    int x = TES::coordinate(point.x);
-    int y = TES::coordinate(point.y);
+    int x = TES::coordinate(acollisionPoint.x);
+    int y = TES::coordinate(acollisionPoint.y);
     elevation = real_c5000000;
     Cell *cell = world.cellAtGrid(x, y);
     if (!cell)
@@ -779,20 +779,20 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &start,
     case AttachQueued:
     case Attaching:
     case Attached:
-      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), point, elevation);
+      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), acollisionPoint, elevation);
       break;
     }
     if (!found)
       return false;
-    if (elevation >= point.z) {
-      point -= step;
+    if (elevation >= acollisionPoint.z) {
+      acollisionPoint -= step;
       return true;
     }
-    point += step;
+    acollisionPoint += step;
   }
-  point -= step;
-  int x = TES::coordinate(end.x);
-  int y = TES::coordinate(end.y);
+  acollisionPoint -= step;
+  int x = TES::coordinate(astop.x);
+  int y = TES::coordinate(astop.y);
   elevation = real_c5000000;
   Cell *cell = world.cellAtGrid(x, y);
   bool found = false;
@@ -804,13 +804,13 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &start,
     case AttachQueued:
     case Attaching:
     case Attached:
-      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), end, elevation);
+      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), astop, elevation);
       break;
     }
   }
   if (!found)
     return false;
-  if (elevation >= end.z)
+  if (elevation >= astop.z)
     return true;
   return false;
 }

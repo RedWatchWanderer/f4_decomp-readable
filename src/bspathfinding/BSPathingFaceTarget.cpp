@@ -162,20 +162,20 @@ struct OpaqueData {
 
 void BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(void* result, void* out1, void* out2, void* out3, void* out4, void* tag, bool valid);
 
-void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, IMovementState* source, void* tag)
+void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, IMovementState* arState, void* arRetAngle)
 {
-    FloatData first;
-    OpaqueData second;
-    OpaqueData third;
-    OpaqueData fourth;
+    FloatData actorLoc;
+    OpaqueData actorEuler;
+    OpaqueData sourceOrientation;
+    OpaqueData sourceLoc;
 
-    source->DoGetEulerAngles(&second, tag);
-    source->DoGetLocation(&first);
-    first.value += source->DoGetLookingHeight();
-    source->DoGetFaceTargetSource(&fourth, &third);
-    bool valid = source->DoGetFaceTargetAllowRoll();
+    arState->DoGetEulerAngles(&actorEuler, arRetAngle);
+    arState->DoGetLocation(&actorLoc);
+    actorLoc.value += arState->DoGetLookingHeight();
+    arState->DoGetFaceTargetSource(&sourceLoc, &sourceOrientation);
+    bool valid = arState->DoGetFaceTargetAllowRoll();
 
-    BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(result, &fourth, &third, &first, &second, tag, valid);
+    BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(result, &sourceLoc, &sourceOrientation, &actorLoc, &actorEuler, arRetAngle, valid);
 }
 
 // @f4 0x142b3c2b0

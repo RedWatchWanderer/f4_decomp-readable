@@ -1007,14 +1007,14 @@ void BShkbAnimationGraph::BShkbAnimationGraph_SetupGeneratorOutputs()
     delete unk390;
     delete unk398;
 
-    OutputSetup cinfo;
-    hkbCharacter_getOutputSetupInternal(&unk1c8, &cinfo);
-    cinfo.unk10 = unk1c8.unk78->unk20->unk60;
+    OutputSetup setup;
+    hkbCharacter_getOutputSetupInternal(&unk1c8, &setup);
+    setup.unk10 = unk1c8.unk78->unk20->unk60;
 
     void* memory = getHeap()->blockAlloc(sizeof(hkbGeneratorOutput));
-    unk390 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &cinfo) : 0;
+    unk390 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &setup) : 0;
     memory = getHeap()->blockAlloc(sizeof(hkbGeneratorOutput));
-    unk398 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &cinfo) : 0;
+    unk398 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &setup) : 0;
 
     if (unk390)
     {
@@ -3616,15 +3616,15 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             arReadFrom.ReadFlag(loadedLookAtModifierData.b2);
             arReadFrom.ReadFloat(loadedLookAtModifierData.weight);
             arReadFrom.ReadFlag(loadedLookAtModifierData.reuseTarget);
-            unsigned uinumEyeBones = 0;
             unsigned uinumBones = 0;
-            arReadFrom.ReadCount(uinumEyeBones);
+            unsigned uinumEyeBones = 0;
             arReadFrom.ReadCount(uinumBones);
-            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.eyeBones, uinumEyeBones);
-            for (unsigned j = 0; j < uinumEyeBones; ++j)
-                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.eyeBones.data) + j);
-            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.bones, uinumBones);
+            arReadFrom.ReadCount(uinumEyeBones);
+            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.eyeBones, uinumBones);
             for (unsigned j = 0; j < uinumBones; ++j)
+                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.eyeBones.data) + j);
+            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.bones, uinumEyeBones);
+            for (unsigned j = 0; j < uinumEyeBones; ++j)
                 ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.bones.data) + j);
             BSTLAMEntry* pPrev = FindScrapEntry<BSTLAMEntry>(lookAtModifierData.t, readLAMName);
             if (pPrev)
@@ -4041,7 +4041,7 @@ extern "C" void BShkbAnimationGraph_UseContextEventQueue(BShkbAnimationGraph* se
 
 // Runs the pending script call through the handler, guarded by the thread flag.
 // src: reasoned name
-bool BShkbAnimationGraph::DeactivateImpl(void* pArg)
+bool BShkbAnimationGraph::DeactivateImpl(void* apEventQueue)
 {
     TlsGuard guard(0x73);
 
@@ -4052,12 +4052,12 @@ bool BShkbAnimationGraph::DeactivateImpl(void* pArg)
         bhkWorld* pExtra = pPhysicsWorld;
         void* pObject = pExtra != 0 ? pExtra->spBehaviorInterface : 0;
 
-        hkbContext stack;
-        hkbContext_ctor_hkbCharacter(&stack, m_object1c8, pObject, 0);
+        hkbContext context;
+        hkbContext_ctor_hkbCharacter(&context, m_object1c8, pObject, 0);
 
-        sphkbBehaviorGraph->v50(&stack);
-        BShkbAnimationGraph_UseContextEventQueue(this, &stack, pArg);
-        hkbContext_dtor(&stack);
+        sphkbBehaviorGraph->v50(&context);
+        BShkbAnimationGraph_UseContextEventQueue(this, &context, apEventQueue);
+        hkbContext_dtor(&context);
     }
 
     return true;
@@ -6571,7 +6571,7 @@ public:
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x14163f080
 template <>
-void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Clear(bool freePages)
+void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Clear(bool abFreeMemory)
 {
     while (size) {
         front->~SavedActiveTransitionInfo();
@@ -6588,7 +6588,7 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
             } else {
                 front = next->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 this->Deallocate(page);
                 head = next;
             } else {
@@ -6609,7 +6609,7 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
         } else {
             front = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(head);
         } else {
             head->next = this->freePages;
@@ -6621,7 +6621,7 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
     back = 0;
     front = 0;
     tail = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (this->freePages) {
             Page* next = this->freePages->next;
             this->Deallocate(this->freePages);
@@ -6821,12 +6821,12 @@ private:
 // src: PC_PDB_2019 0x141642640
 template <>
 bool BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24> >::Insert(
-    uint32_t index, const BShkbAnimationGraph::PushedSpeedContourInfo& item)
+    uint32_t aiIndex, const BShkbAnimationGraph::PushedSpeedContourInfo& aValue)
 {
-    const bool inserted = InsertUninitialized(index);
+    const bool inserted = InsertUninitialized(aiIndex);
     if (inserted)
-        new (static_cast<BShkbAnimationGraph::PushedSpeedContourInfo*>(GetData()) + index)
-            BShkbAnimationGraph::PushedSpeedContourInfo(item);
+        new (static_cast<BShkbAnimationGraph::PushedSpeedContourInfo*>(GetData()) + aiIndex)
+            BShkbAnimationGraph::PushedSpeedContourInfo(aValue);
     return inserted;
 }
 }   // namespace ns_BSTArray_Insert_BShkbAnimationGraph_PushedSpeedContourInfo
@@ -6890,22 +6890,22 @@ public:
 template <>
 hkArrayBase<hkaSkeleton::Partition>&
 hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkaSkeleton::Partition>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkaSkeleton::Partition>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaSkeleton::Partition));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaSkeleton::Partition));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }
@@ -6998,16 +6998,16 @@ struct StringHandleArray : FlaggedArray<StringHandle> {
     StringHandleArray& hkArrayBase_hkStringPtr_copyFromArray(hkMemoryAllocator* allocator, const StringHandleArray& other);
 };
 
-StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMemoryAllocator* allocator, const StringHandleArray& other)
+StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMemoryAllocator* alloc, const StringHandleArray& a)
 {
-    int32_t newSize = other.storage.size;
+    int32_t newSize = a.storage.size;
     int32_t oldSize = storage.size;
     int32_t common = newSize > oldSize ? oldSize : newSize;
-    Reserve(allocator, newSize);
+    Reserve(alloc, newSize);
     StringHandle* tail = GetData() + newSize;
     DestroyRange(tail, oldSize - newSize);
-    AssignRange(GetData(), other.GetData(), common);
-    const StringHandle* src = other.GetData() + common;
+    AssignRange(GetData(), a.GetData(), common);
+    const StringHandle* src = a.GetData() + common;
     StringHandle* dst = GetData() + common;
     CopyConstructRange(dst, src, newSize - common);
     storage.size = newSize;
@@ -7080,22 +7080,22 @@ public:
 template <>
 hkArrayBase<hkaBone>&
 hkArrayBase<hkaBone>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkaBone>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkaBone>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaBone));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaBone));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

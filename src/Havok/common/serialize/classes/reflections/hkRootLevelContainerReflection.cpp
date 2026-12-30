@@ -32,11 +32,11 @@ void* hkRootLevelContainer_NamedVariant_staticClass()
 namespace ns_finishLoadedObjecthkRootLevelContainerNamedVariant {
 void hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag(void* param);
 
-void finishLoadedObjecthkRootLevelContainerNamedVariant(void* param)
+void finishLoadedObjecthkRootLevelContainerNamedVariant(void* p)
 {
-    if (param != nullptr)
+    if (p != nullptr)
     {
-        hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag(param);
+        hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag(p);
     }
 }
 }   // namespace ns_finishLoadedObjecthkRootLevelContainerNamedVariant
@@ -74,15 +74,15 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void cleanupLoadedObjecthkRootLevelContainerNamedVariant(Object* apArg1)
+void cleanupLoadedObjecthkRootLevelContainerNamedVariant(Object* p)
 {
-    if (apArg1->m10 != 0)
+    if (p->m10 != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(p->m10);
     }
-    apArg1->m10 = 0;
-    hkStringPtr_dtor(&apArg1->m8);
-    hkStringPtr_dtor(apArg1);
+    p->m10 = 0;
+    hkStringPtr_dtor(&p->m8);
+    hkStringPtr_dtor(p);
 }
 }   // namespace ns_cleanupLoadedObjecthkRootLevelContainerNamedVariant
 

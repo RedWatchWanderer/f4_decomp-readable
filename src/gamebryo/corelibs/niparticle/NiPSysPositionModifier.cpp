@@ -39,7 +39,7 @@ struct NiPSysPositionModifier
 	char pad08[0x30 - 8];
 };
 
-NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysPositionModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -52,7 +52,7 @@ NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiClo
 		clone->vtbl = &NiPSysPositionModifier_vftable;
 	} else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, &cloning);
+	NiPSysModifier_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

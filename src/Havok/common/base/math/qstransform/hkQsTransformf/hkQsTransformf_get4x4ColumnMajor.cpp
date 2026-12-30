@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 // src: PC_PDB_2019 0x141871270
-void hkQsTransformf::get4x4ColumnMajor(float* p) const {
- hkRotationf rotation;rotation.set(m_rotation);
- hkMatrix3f diagonal;diagonal.setDiagonalMul(m_scale,hkMatrix3f::getIdentity());
- hkRotationf scaled;scaled.setMul(rotation,diagonal);
- hkTransformf transform;
- transform.getRotation()=scaled;
- transform.setTranslation(m_translation);
- transform.get4x4ColumnMajor(p);
+void hkQsTransformf::get4x4ColumnMajor(float* d) const {
+ hkRotationf rotMatrix;rotMatrix.set(m_rotation);
+ hkMatrix3f scaMatrix;scaMatrix.setDiagonalMul(m_scale,hkMatrix3f::getIdentity());
+ hkRotationf rotSca;rotSca.setMul(rotMatrix,scaMatrix);
+ hkTransformf temp;
+ temp.getRotation()=rotSca;
+ temp.setTranslation(m_translation);
+ temp.get4x4ColumnMajor(d);
 }
 

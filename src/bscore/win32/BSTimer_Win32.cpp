@@ -70,8 +70,8 @@ extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long
 // src: Windows import (QueryPerformanceCounter); the current performance counter (a member form). Name unknown.
 long long BSTimer_GetHighPrecisionTime(const BSTimer* unused)
 {
-    long long count = 0;
-    QueryPerformanceCounter(&count);
-    return count;
+    long long itimer = 0;
+    QueryPerformanceCounter(&itimer);
+    return itimer;
 }
 }   // namespace ns_BSTimer_GetHighPrecisionTime

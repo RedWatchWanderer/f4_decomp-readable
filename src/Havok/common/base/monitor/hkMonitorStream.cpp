@@ -65,20 +65,20 @@ struct hkMonitorStream {
     void setStaticBuffer(char* data, int length, bool release);
 };
 
-void hkMonitorStream::setStaticBuffer(char* data, int length, bool release)
+void hkMonitorStream::setStaticBuffer(char* buffer, int bufferSize, bool clearBuffer)
 {
-    if (release) {
+    if (clearBuffer) {
         hkMonitorStream_clear(this);
     }
 
     uint8_t& flagRef = m_isBufferAllocatedOnTheHeap;
     flagRef = 0;
 
-    char* last = data + length;
+    char* last = buffer + bufferSize;
     m_capacity = last;
     m_capacityMinus16 = last + -0x20;
-    m_start = data;
-    m_end = data;
+    m_start = buffer;
+    m_end = buffer;
 }
 }   // namespace ns_hkMonitorStream_setStaticBuffer
 
@@ -203,7 +203,7 @@ extern "C" void hkMonitorStream_quit()
 // @f4 0x141699350
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream {
 struct hkMemoryAllocator { virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* Allocate(int& bytes); char* hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count); };
-char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count) { int bytes=count; void* p=Allocate(bytes); count=bytes; return static_cast<char*>(p); }
+char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& reqNumInOut) { int n=reqNumInOut; void* p=Allocate(n); reqNumInOut=n; return static_cast<char*>(p); }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream
 
 // @f4 0x141699390
@@ -225,10 +225,10 @@ struct ThreadContext {
 };
 
 // src: Windows import (TlsGetValue); allocates count 40-byte items from this thread +0x60 allocator (slot 1). Name unknown.
-void* hkMemDebugBlockAlloc_hkMonitorStream(unsigned int count)
+void* hkMemDebugBlockAlloc_hkMonitorStream(unsigned int n)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(count * 40);
+    return context->allocator->Slot01(n * 40);
 }
 }   // namespace ns_hkMemDebugBlockAlloc_hkMonitorStream
 
@@ -246,14 +246,14 @@ struct Target {
     void* vtable;
 };
 
-extern "C" void hkMemDebugBlockFree_hkMonitorStream(void* self, uint32_t index)
+extern "C" void hkMemDebugBlockFree_hkMonitorStream(void* t, uint32_t n)
 {
     TlsBlock* tls = static_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     Target* target = static_cast<Target*>(tls->unk60);
     void** vtable = static_cast<void**>(target->vtable);
     typedef void (*Func)(void*, void*, uint32_t);
     Func func = reinterpret_cast<Func>(vtable[2]);
-    func(target, self, index * 40);
+    func(target, t, n * 40);
 }
 }   // namespace ns_hkMemDebugBlockFree_hkMonitorStream
 
@@ -300,10 +300,10 @@ struct hkMemoryRouter
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Returns a buffer to the current thread's router allocator.
-void hkMemDebugBufFree_char(void* buffer, int numBytes)
+void hkMemDebugBufFree_char(void* t, int n)
 {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    router->allocator->bufFree(buffer, numBytes);
+    router->allocator->bufFree(t, n);
 }
 }   // namespace ns_hkMemDebugBufFree_char
 

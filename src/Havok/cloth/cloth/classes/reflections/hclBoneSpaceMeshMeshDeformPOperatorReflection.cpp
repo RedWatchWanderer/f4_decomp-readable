@@ -15,9 +15,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator(Object* apArg1)
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator
 

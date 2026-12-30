@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSGetTimeStepModifier(Object* apArg1)
+void cleanupLoadedObjectBSGetTimeStepModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSGetTimeStepModifier
 
@@ -43,9 +43,9 @@ void BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(Result* result, int fla
 // Builds the result with no flags and returns its value.
 void* getVtableBSGetTimeStepModifier()
 {
-    Result result;
-    BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSGetTimeStepModifier
 

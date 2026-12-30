@@ -17,10 +17,10 @@ void* hkxAttribute_staticClass()
 // @f4 0x141ab9ba0
 void hkxAttribute_ctor_hkFinishLoadedObjectFlag(void* pThis, int flag);
 
-void finishLoadedObjecthkxAttribute(void* p, int flag)
+void finishLoadedObjecthkxAttribute(void* p, int finishing)
 {
     if (p)
-        hkxAttribute_ctor_hkFinishLoadedObjectFlag(p, flag);
+        hkxAttribute_ctor_hkFinishLoadedObjectFlag(p, finishing);
 }
 
 // @f4 0x141ab9bc0
@@ -53,14 +53,14 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void cleanupLoadedObjecthkxAttribute(Object* apArg1)
+void cleanupLoadedObjecthkxAttribute(Object* p)
 {
-    if (apArg1->m8 != 0)
+    if (p->m8 != 0)
     {
-        HkRemoveReference(apArg1->m8);
+        HkRemoveReference(p->m8);
     }
-    apArg1->m8 = 0;
-    hkStringPtr_dtor(apArg1);
+    p->m8 = 0;
+    hkStringPtr_dtor(p);
 }
 
 // @f4 0x142aeae60

@@ -129,15 +129,15 @@ void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(Stream* s
 void BSScript_Variable_PreSave(Variable* slot, IVMSaveLoadInterface* serializer);
 
 // Serializes the type, then every value slot when the object has them.
-void TypedObject::BSScript_Struct_PreSave(IVMSaveLoadInterface* serializer)
+void TypedObject::BSScript_Struct_PreSave(IVMSaveLoadInterface* arSaveLoadInterface)
 {
-    BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(serializer->GetStream(), &type, serializer);
+    BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(arSaveLoadInterface->GetStream(), &type, arSaveLoadInterface);
     if (hasSlots)
     {
         uint32_t count = type->slotCount;
         for (uint32_t i = 0; i < count; ++i)
         {
-            BSScript_Variable_PreSave(&slots[i], serializer);
+            BSScript_Variable_PreSave(&slots[i], arSaveLoadInterface);
         }
     }
 }
@@ -549,11 +549,11 @@ struct ScriptArrayCallbackImpl_7f4e4e03 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_7f4e4e03826a9abe37163875e4a1e5f3>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* lambda)
+void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_7f4e4e03));
-    function->impl = new (block) ScriptArrayCallbackImpl_7f4e4e03(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_7f4e4e03(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_7f4e4e03
 
@@ -601,11 +601,11 @@ struct ScriptArrayCallbackImpl_7f4e4e03 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_7f4e4e03826a9abe37163875e4a1e5f3>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* lambda)
+void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_7f4e4e03));
-    function->impl = new (block) ScriptArrayCallbackImpl_7f4e4e03(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_7f4e4e03(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_7f4e4e03
 
@@ -730,11 +730,11 @@ struct Lambda7f4e4e03FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda7f4e4e03FuncImpl::_Delete_this(bool deallocate)
+void Lambda7f4e4e03FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_7f4e4e03
@@ -885,13 +885,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03
 

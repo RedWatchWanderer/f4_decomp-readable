@@ -809,20 +809,20 @@ extern void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(uint64_t, uint64_t
 extern uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64_t);
 extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 
-int64_t * Scaleform_GFx_InteractiveObject_CreateRenderNode(uint64_t argument1,int64_t *argument2,uint64_t *argument3)
+int64_t * Scaleform_GFx_InteractiveObject_CreateRenderNode(uint64_t argument1,int64_t *argument2,uint64_t *context)
 {
   int64_t *value1;
   uint64_t *value2;
   int64_t createEntryHelper;
 
-  value2 = (uint64_t *)((Callback3R)(*(uint64_t *)(*(int64_t *)*argument3 + 0x50)))((uint64_t)((int64_t *)*argument3), (uint64_t)(0xa0), (uint64_t)(0));
+  value2 = (uint64_t *)((Callback3R)(*(uint64_t *)(*(int64_t *)*context + 0x50)))((uint64_t)((int64_t *)*context), (uint64_t)(0xa0), (uint64_t)(0));
   if (value2 != (uint64_t *)0x0) {
     Scaleform_Render_TreeNode_NodeData_ctor_EntryData((uint64_t)(value2), (uint64_t)(2));
     *value2 = reinterpret_cast<uint64_t>(Scaleform_Render_TreeContainer_NodeData_vftable);
     value2[0x13] = 0;
     value2[0x12] = 0;
   }
-  createEntryHelper = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(argument3), (uint64_t)(value2));
+  createEntryHelper = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(context), (uint64_t)(value2));
   if (createEntryHelper != 0) {
     *(int64_t *)(createEntryHelper + 8) = *(int64_t *)(createEntryHelper + 8) + 1;
   }
@@ -1564,11 +1564,11 @@ struct Object5
 extern Object5* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_CharacterHandle_dtor(void*);
 
-void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, InteractiveObject* apArg2)
+void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, InteractiveObject* poldChar)
 {
-    if (apArg2->m70 != 0)
+    if (poldChar->m70 != 0)
     {
-        ++apArg2->m70->RefCount;
+        ++poldChar->m70->RefCount;
     }
     void* value5 = apArg1->m70;
     if (apArg1->m70 != 0)
@@ -1582,12 +1582,12 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Interactive
         }
         value5 = value2;
     }
-    apArg1->m70 = (Object4*)apArg2->m70;
-    void* value9 = apArg2->m70;
-    if (apArg2->m70 != 0)
+    apArg1->m70 = (Object4*)poldChar->m70;
+    void* value9 = poldChar->m70;
+    if (poldChar->m70 != 0)
     {
-        CharacterHandle* value6 = apArg2->m70;
-        --apArg2->m70->RefCount;
+        CharacterHandle* value6 = poldChar->m70;
+        --poldChar->m70->RefCount;
         if (value6->RefCount <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value6);
@@ -1595,7 +1595,7 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Interactive
         }
         value9 = value6;
     }
-    apArg2->m70 = 0;
+    poldChar->m70 = 0;
     if (apArg1->m70 != 0)
     {
         apArg1->m70->m8 = apArg1;
@@ -1673,13 +1673,13 @@ struct Object3
 };
 
 
-void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int apArg2, void* apArg3, unsigned int apArg4, int apArg5)
+void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int event, void* oldOrNewFocusCh, unsigned int controllerIdx, int fmt)
 {
     if (apArg1->m6d != 0)
     {
         Object2* sub = (Object2*)((uint8_t*)apArg1 + ((unsigned __int64)(unsigned int)apArg1->m6d) * 4);
-        Object3* result = (Object3*)(sub->vf1(apArg2, apArg3, apArg4));
-        result->vf16(apArg2, apArg3, apArg4, apArg5);
+        Object3* result = (Object3*)(sub->vf1(event, oldOrNewFocusCh, controllerIdx));
+        result->vf16(event, oldOrNewFocusCh, controllerIdx, fmt);
     }
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnFocus
@@ -1887,9 +1887,9 @@ public:
 
 }
 
-void Scaleform_GFx_InteractiveObject_SetEnabledFlag(GFx::InteractiveObject* object, bool enabled)
+void Scaleform_GFx_InteractiveObject_SetEnabledFlag(GFx::InteractiveObject* object, bool v)
 {
-    if (enabled)
+    if (v)
         object->unknown0b8 |= 0x10;
     else
         object->unknown0b8 &= ~0x10u;
@@ -1932,10 +1932,10 @@ struct InteractiveObject
     void SetNextUnloaded(uint64_t value);
 };
 
-void InteractiveObject::SetNextUnloaded(uint64_t value)
+void InteractiveObject::SetNextUnloaded(uint64_t punlObj)
 {
     Flags |= 0x10;
-    pPlayNextOpt = value;
+    pPlayNextOpt = punlObj;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_SetNextUnloaded
 

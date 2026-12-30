@@ -345,9 +345,9 @@ struct hknpAtomSolverForceClippedCommand {
     void printCommand(hknpWorld* unused, void* stream);
 };
 
-void hknpAtomSolverForceClippedCommand::printCommand(hknpWorld* unused, void* stream)
+void hknpAtomSolverForceClippedCommand::printCommand(hknpWorld* world, void* out)
 {
-    void* result = hkOstream_operator_shl_char_2(stream, "hknpAtomSolverForceClippedCommand factor=");
+    void* result = hkOstream_operator_shl_char_2(out, "hknpAtomSolverForceClippedCommand factor=");
     hkOstream_operator_shl_float(result, m_impulseFactor);
 }
 }   // namespace ns_hknpAtomSolverForceClippedCommand_printCommand

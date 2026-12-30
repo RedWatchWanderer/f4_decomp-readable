@@ -18,9 +18,9 @@ struct FloatData
 };
 
 // Equal when the base data is equal and the values are equal.
-bool FloatData::NiCapsule_operator_eq(const FloatData* other) const
+bool FloatData::NiCapsule_operator_eq(const FloatData* kCapsule) const
 {
-    if (NiSegment_operator_eq(this, other) && value == other->value)
+    if (NiSegment_operator_eq(this, kCapsule) && value == kCapsule->value)
         return true;
     return false;
 }

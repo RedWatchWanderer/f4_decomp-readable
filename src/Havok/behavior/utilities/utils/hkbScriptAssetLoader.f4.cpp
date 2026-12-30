@@ -108,38 +108,38 @@ public:
 
 
 // src: PC_PDB_2019 0x141a5dbe0
-void hkbScriptAssetLoader::loadScript(const char* fullPath, bool forceLoad)
+void hkbScriptAssetLoader::loadScript(const char* filePath, bool forceLoad)
 {
-    ScriptEntry* entry = reinterpret_cast<ScriptEntry*>(m_scriptEntries.getWithDefault(reinterpret_cast<hkUlong>(fullPath), 0));
+    ScriptEntry* entry = reinterpret_cast<ScriptEntry*>(m_scriptEntries.getWithDefault(reinterpret_cast<hkUlong>(filePath), 0));
     if (entry && !forceLoad)
     {
         return;
     }
 
-    hkArray<char, ScriptTempAllocator> buffer;
+    hkArray<char, ScriptTempAllocator> pFile;
     bool failed;
     {
         char loadUtil[0x20];
-        failed = !hkLoadUtil_toArray_hkContainerTempAllocator(hkLoadUtil_ctor_char(loadUtil, fullPath), &buffer);
+        failed = !hkLoadUtil_toArray_hkContainerTempAllocator(hkLoadUtil_ctor_char(loadUtil, filePath), &pFile);
         hkLoadUtil_dtor(loadUtil);
     }
     if (failed)
     {
         char assertBuf[512];
         ErrBuf ostr(assertBuf, sizeof(assertBuf));
-        ostr << "Could not load script file: " << fullPath << " Skipped.";
+        ostr << "Could not load script file: " << filePath << " Skipped.";
         hkError_messageWarning(0x49084017, assertBuf, "Utils\\hkbScriptAssetLoader.cpp", 46);
     }
     else
     {
         if (!entry)
         {
-            entry = new ScriptEntry(fullPath, 0);
-            Dummy* it = m_scriptEntries.findKey(reinterpret_cast<hkUlong>(fullPath));
+            entry = new ScriptEntry(filePath, 0);
+            Dummy* it = m_scriptEntries.findKey(reinterpret_cast<hkUlong>(filePath));
             hkBool valid = m_scriptEntries.isValid(it);
             if (!valid)
             {
-                m_scriptEntries.insert(reinterpret_cast<hkUlong>(hkString::strDup(fullPath, hkContainerHeapAllocator::s_alloc)), reinterpret_cast<hkUlong>(entry));
+                m_scriptEntries.insert(reinterpret_cast<hkUlong>(hkString::strDup(filePath, hkContainerHeapAllocator::s_alloc)), reinterpret_cast<hkUlong>(entry));
             }
             else
             {
@@ -151,7 +151,7 @@ void hkbScriptAssetLoader::loadScript(const char* fullPath, bool forceLoad)
         {
             entry->m_content.clearAndDeallocate();
         }
-        entry->m_content._append(hkContainerHeapAllocator::s_alloc, buffer.begin(), buffer.getSize());
+        entry->m_content._append(hkContainerHeapAllocator::s_alloc, pFile.begin(), pFile.getSize());
     }
 }
 }   // namespace ns_hkbScriptAssetLoader_loadScript

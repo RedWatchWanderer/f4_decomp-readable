@@ -820,13 +820,13 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                                 BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance()
                                     .pObjectArray[kDefaultObjectActionActivate]);
 
-                            BGSActionData actionInput(ActionInput::kPriorityTry, apTarget, pAction, nullptr,
+                            BGSActionData actionData(ActionInput::kPriorityTry, apTarget, pAction, nullptr,
                                                       0.0f);
 
-                            BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(&actionInput);
-                            if (BSFixedString_QLength(&actionInput.AnimEvent) != 0)
+                            BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(&actionData);
+                            if (BSFixedString_QLength(&actionData.AnimEvent) != 0)
                                 NotifyAnimationGraph(&(*apTarget),
-                                                     actionInput.AnimEvent);
+                                                     actionData.AnimEvent);
                         }
                     }
                 }

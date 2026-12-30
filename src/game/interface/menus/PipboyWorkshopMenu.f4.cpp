@@ -185,32 +185,32 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name
     return (PrimitiveValue<T>*)object->Find(name);
 }
 
-int PipboyWorkshopMenu_lambda_8ab4c576_operator_call(EntryContext* ctx, PipboyObject* object)
+int PipboyWorkshopMenu_lambda_8ab4c576_operator_call(EntryContext* ctx, PipboyObject* apWorkshopEntry)
 {
-    if (FindMember<bool>(object, PipboyWorkshopData_OwnedKeySC)->value) {
-        GFxValue entry;
-        Scaleform_GFx_Movie_CreateObject(*ctx->movie, &entry, 0, 0, 0);
+    if (FindMember<bool>(apWorkshopEntry, PipboyWorkshopData_OwnedKeySC)->value) {
+        GFxValue sfworkshopEntry;
+        Scaleform_GFx_Movie_CreateObject(*ctx->movie, &sfworkshopEntry, 0, 0, 0);
 
-        entry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformTextKeySC), TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(object, PipboyWorkshopData_TextKeySC)->GetValue()).c_str());
-        entry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC), FindMember<uint32_t>(object, PipboyWorkshopData_MapMarkerIDKeySC)->value);
-        entry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRatingKeySC), FindMember<int32_t>(object, PipboyWorkshopData_RatingKeySC)->value);
-        entry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRaiderKeySC), FindMember<bool>(object, PipboyWorkshopData_RaiderKeySC)->value);
+        sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformTextKeySC), TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(apWorkshopEntry, PipboyWorkshopData_TextKeySC)->GetValue()).c_str());
+        sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC), FindMember<uint32_t>(apWorkshopEntry, PipboyWorkshopData_MapMarkerIDKeySC)->value);
+        sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRatingKeySC), FindMember<int32_t>(apWorkshopEntry, PipboyWorkshopData_RatingKeySC)->value);
+        sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRaiderKeySC), FindMember<bool>(apWorkshopEntry, PipboyWorkshopData_RaiderKeySC)->value);
 
-        ObjectWithValue28* items = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(object, &PipboyWorkshopData_WorkshopDataListKeySC);
-        GFxValue list;
-        Scaleform_GFx_Movie_CreateArray(*ctx->movie, &list);
+        ObjectWithValue28* items = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(apWorkshopEntry, &PipboyWorkshopData_WorkshopDataListKeySC);
+        GFxValue sfworkshopDataArray;
+        Scaleform_GFx_Movie_CreateArray(*ctx->movie, &sfworkshopDataArray);
         for (uint32_t i = 0; i < ReadValue28(items); ++i) {
-            GFxValue item;
-            Scaleform_GFx_Movie_CreateObject(*ctx->movie, &item, 0, 0, 0);
+            GFxValue sfworkshopDataEntry;
+            Scaleform_GFx_Movie_CreateObject(*ctx->movie, &sfworkshopDataEntry, 0, 0, 0);
             PipboyObject* sub = items->items[i];
-            item.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformValueKeySC), FindMember<uint32_t>(sub, PipboyWorkshopData_ValueKeySC)->value);
-            item.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformTextKeySC), TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(sub, PipboyWorkshopData_TextKeySC)->GetValue()).c_str());
-            item.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRatingKeySC), FindMember<int32_t>(sub, PipboyWorkshopData_RatingKeySC)->value);
-            entry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRaiderKeySC), FindMember<bool>(object, PipboyWorkshopData_RaiderKeySC)->value);
-            list.PushBack(item);
+            sfworkshopDataEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformValueKeySC), FindMember<uint32_t>(sub, PipboyWorkshopData_ValueKeySC)->value);
+            sfworkshopDataEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformTextKeySC), TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(sub, PipboyWorkshopData_TextKeySC)->GetValue()).c_str());
+            sfworkshopDataEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRatingKeySC), FindMember<int32_t>(sub, PipboyWorkshopData_RatingKeySC)->value);
+            sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRaiderKeySC), FindMember<bool>(apWorkshopEntry, PipboyWorkshopData_RaiderKeySC)->value);
+            sfworkshopDataArray.PushBack(sfworkshopDataEntry);
         }
-        entry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC), list);
-        ctx->list->PushBack(entry);
+        sfworkshopEntry.SetMember(BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC), sfworkshopDataArray);
+        ctx->list->PushBack(sfworkshopEntry);
     }
     return 1;
 }

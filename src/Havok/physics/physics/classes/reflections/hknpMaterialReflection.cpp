@@ -65,14 +65,14 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void cleanupLoadedObjecthknpMaterialDescriptor(Object* apArg1)
+void cleanupLoadedObjecthknpMaterialDescriptor(Object* p)
 {
-    if (apArg1->m8 != 0)
+    if (p->m8 != 0)
     {
-        HkRemoveReference(apArg1->m8);
+        HkRemoveReference(p->m8);
     }
-    apArg1->m8 = 0;
-    hkStringPtr_dtor(apArg1);
+    p->m8 = 0;
+    hkStringPtr_dtor(p);
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaterialDescriptor
 
@@ -98,9 +98,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpRefMaterial(Object* apArg1)
+void cleanupLoadedObjecthknpRefMaterial(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpRefMaterial
 
@@ -127,8 +127,8 @@ public:
 
 void* getDefaulthknpRefMaterialName()
 {
-    hknpRefMaterial data(hkFinishLoadedObjectFlag(false));
-    return data.m_name;
+    hknpRefMaterial u(hkFinishLoadedObjectFlag(false));
+    return u.m_name;
 }
 }   // namespace ns_getVtablehknpRefMaterial
 

@@ -905,24 +905,24 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b19860
-unsigned int ExamineMenu::CreateAutoBuildArray(Scaleform::GFx::Value& output)
+unsigned int ExamineMenu::CreateAutoBuildArray(Scaleform::GFx::Value& tmpArray)
 {
-    unsigned int satisfiedCount = 0;
+    unsigned int SatisfiedComponentsCount = 0;
     if (modChoices[selectedModChoice].recipe) {
         AvailableComponents available;
         GenerateBestRecipe(modChoices[selectedModChoice].requiredItems, optimizedAutoBuildInventory, available);
 
-        bool visitedComponent = false;
-        AutoBuildVisitor visitor;
-        visitor.menu = this;
-        visitor.available = &available;
-        visitor.satisfiedCount = &satisfiedCount;
-        visitor.visitedComponent = &visitedComponent;
+        bool bitemHasRequirements = false;
+        AutoBuildVisitor lambda;
+        lambda.menu = this;
+        lambda.available = &available;
+        lambda.satisfiedCount = &SatisfiedComponentsCount;
+        lambda.visitedComponent = &bitemHasRequirements;
         const RequiredItems* requiredItems = modChoices[selectedModChoice].requiredItems;
-        visitor.output = &output;
-        BGSTypedFormValuePair::ForEachPair(visitor, requiredItems);
+        lambda.output = &tmpArray;
+        BGSTypedFormValuePair::ForEachPair(lambda, requiredItems);
     }
-    return satisfiedCount;
+    return SatisfiedComponentsCount;
 }
 }   // namespace ns_ExamineMenu_CreateAutoBuildArray
 

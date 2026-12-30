@@ -33,9 +33,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CompanionListener_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -56,10 +56,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -118,15 +118,15 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     char *v12;
     bool home_18;
     uint64_t home_20;
-    uint8_t *s28 [2];
+    uint8_t *spcompanion [2];
 
     if (CompanionListener_CompanionModeActiveS == '\0') {
         return;
     }
-    s28[0] = (uint8_t *)0x0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&CompanionListener_CurrCompanion, (uint8_t *)s28);
-    v4 = s28[0];
-    tESForm = (uint8_t *)GetAsActor_TESForm(s28[0]);
+    spcompanion[0] = (uint8_t *)0x0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&CompanionListener_CurrCompanion, (uint8_t *)spcompanion);
+    v4 = spcompanion[0];
+    tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
     v3 = CompanionDisableMenuAllDO_SC_pForm;
     v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
     if ((((tESForm != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer_2))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
@@ -242,9 +242,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CompanionListener_lambda_77fb6308_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_77fb6308_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -262,9 +262,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CompanionListener_lambda_7987a394_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_7987a394_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -282,9 +282,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CompanionListener_lambda_ad8cf89e_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_ad8cf89e_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -302,9 +302,9 @@ void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, RegistryItem* it
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CompanionListener_lambda_ea2a1052_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_ea2a1052_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->table, entry, key->id);
     }
@@ -322,9 +322,9 @@ void BSResource_Streamer_RescheduleEntry_BSShaderData(void* table, RegistryItem*
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CompanionListener_lambda_fe98326c_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_fe98326c_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB->table, entry, key->id);
     }
@@ -345,10 +345,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CompanionListener_lambda_300d56f4_operator_call(void* context, Entry** item)
+bool CompanionListener_lambda_300d56f4_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -366,10 +366,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CompanionListener_lambda_300d56f4_helper_func_cdecl(ManagedObject* const& object)
+bool CompanionListener_lambda_300d56f4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -385,9 +385,9 @@ namespace ns_CompanionListener_lambda_60618188_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CompanionListener_lambda_60618188_operator_call(void*, void** handle)
+bool CompanionListener_lambda_60618188_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CompanionListener_lambda_60618188_operator_call
@@ -398,8 +398,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool CompanionListener_lambda_60618188_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool CompanionListener_lambda_60618188_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CompanionListener_lambda_60618188_helper_func_cdecl
@@ -417,10 +417,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CompanionListener_lambda_8b5f5f1d_operator_call(void* context, Entry** item)
+bool CompanionListener_lambda_8b5f5f1d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -438,10 +438,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CompanionListener_lambda_8b5f5f1d_helper_func_cdecl(ManagedObject* const& object)
+bool CompanionListener_lambda_8b5f5f1d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -457,9 +457,9 @@ namespace ns_CompanionListener_lambda_e1f8f28b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool CompanionListener_lambda_e1f8f28b_operator_call(void*, void** handle)
+bool CompanionListener_lambda_e1f8f28b_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_CompanionListener_lambda_e1f8f28b_operator_call
@@ -470,8 +470,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool CompanionListener_lambda_e1f8f28b_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
+bool CompanionListener_lambda_e1f8f28b_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_CompanionListener_lambda_e1f8f28b_helper_func_cdecl
@@ -482,9 +482,9 @@ namespace ns_CompanionListener_lambda_8c5f02ce_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool CompanionListener_lambda_8c5f02ce_operator_call(void*, void** handle)
+bool CompanionListener_lambda_8c5f02ce_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_CompanionListener_lambda_8c5f02ce_operator_call
@@ -512,10 +512,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int CompanionListener_lambda_8aeb0580_operator_call(TypeMatcher* matcher, Form** slot)
+int CompanionListener_lambda_8aeb0580_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_CompanionListener_lambda_8aeb0580_operator_call
@@ -548,10 +548,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int CompanionListener_lambda_92deb7ab_operator_call(TypeMatcher* matcher, Form** slot)
+int CompanionListener_lambda_92deb7ab_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_CompanionListener_lambda_92deb7ab_operator_call
@@ -564,11 +564,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -619,10 +619,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabl
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled
@@ -640,10 +640,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabl
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled
@@ -655,11 +655,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -674,11 +674,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_CompanionMenuEnabled(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_CompanionMenuEnabled(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -695,13 +695,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(void*, void*);
 extern "C" void BSTEventSource_CompanionMenuEnabled_Notify(void*, void*);
 
-void BSTGlobalEvent_Notify_CompanionMenuEnabled(void* self) {
+void BSTGlobalEvent_Notify_CompanionMenuEnabled(void* arEvent) {
     void* p = BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
     if (!p) {
         p = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = p;
     }
-    BSTEventSource_CompanionMenuEnabled_Notify((char*)p + 0x10, self);
+    BSTEventSource_CompanionMenuEnabled_Notify((char*)p + 0x10, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_CompanionMenuEnabled
 
@@ -921,14 +921,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1071,10 +1071,10 @@ struct BSTEventSinkCompanionMenuEnabledPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCompanionMenuEnabledPtrArray::Clear(bool freeMemory)
+void BSTEventSinkCompanionMenuEnabledPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1142,9 +1142,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_CompanionMenuEnabled(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_CompanionMenuEnabled(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled
 
@@ -1258,7 +1258,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1272,7 +1272,7 @@ void Unknown::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1329,10 +1329,10 @@ extern BSTGlobalEvent::EventSource<CompanionMenuEnabled >* BSTSingletonSDMBase_p
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = nullptr;
@@ -1390,15 +1390,15 @@ struct CachedByte
 
 void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(CachedByte* value);
 
-bool CachedByte::BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(const uint8_t& incoming)
+bool CachedByte::BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(const uint8_t& arValue)
 {
     LockScope scope;
     scope.Enter(&lock);
-    const uint32_t unchanged = initialized && value == incoming ? 1u : 0u;
+    const uint32_t unchanged = initialized && value == arValue ? 1u : 0u;
     const bool changed = !static_cast<uint8_t>(unchanged);
     if (changed)
     {
-        value = incoming;
+        value = arValue;
         if (!initialized)
             initialized = true;
         BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(this);

@@ -33,24 +33,24 @@ struct ActorLockData
 };
 
 // Copies other into this object, giving it its own copy of the value table.
-ActorLockData* ActorLockData::ActorLockData_ctor_DoorLock_2(const ActorLockData& other)
+ActorLockData* ActorLockData::ActorLockData_ctor_DoorLock_2(const ActorLockData& aData)
 {
-    pActorBase = other.pActorBase;
-    pKey1 = other.pKey1;
-    pKey2 = other.pKey2;
-    cOtherKeyCount = other.cOtherKeyCount;
+    pActorBase = aData.pActorBase;
+    pKey1 = aData.pKey1;
+    pKey2 = aData.pKey2;
+    cOtherKeyCount = aData.cOtherKeyCount;
     if (cOtherKeyCount)
     {
         pOtherKeysA = new uint64_t[cOtherKeyCount];
         // Only four bytes per entry are copied.
-        memcpy_s(pOtherKeysA, cOtherKeyCount * 4, other.pOtherKeysA, cOtherKeyCount * 4);
+        memcpy_s(pOtherKeysA, cOtherKeyCount * 4, aData.pOtherKeysA, cOtherKeyCount * 4);
     }
     else
     {
         pOtherKeysA = 0;
     }
-    bHasLockPick = other.bHasLockPick;
-    bIsAlarmed = other.bIsAlarmed;
-    bIsGuard = other.bIsGuard;
+    bHasLockPick = aData.bHasLockPick;
+    bIsAlarmed = aData.bIsAlarmed;
+    bIsGuard = aData.bIsGuard;
     return this;
 }

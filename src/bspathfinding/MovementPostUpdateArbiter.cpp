@@ -247,11 +247,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
 // for its two interfaces, stored at +0x18 and +0x20.
-void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, IMovementControllerRegisterInterface& registry)
+void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0) = &registry;
-    registry.Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPostUpdateArbiter_RegisterWithController
@@ -354,16 +354,16 @@ struct IMovementState
     virtual void DoGetEulerAngles(void*);
 };
 
-void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta& apArg2)
+void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta& arUpdateData)
 {
     apArg1->bLastDeltaRequestedStored = 0;
-    _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&apArg2.mf0));
-    _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&apArg2.m100));
-    apArg1->State_LastOutputData_fMovementSpeed = apArg2.HandlerOutputData_fMovementSpeed;
-    apArg1->State_LastOutputData_fTimeDelta = apArg2.HandlerOutputData_fTimeDelta;
+    _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&arUpdateData.mf0));
+    _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&arUpdateData.m100));
+    apArg1->State_LastOutputData_fMovementSpeed = arUpdateData.HandlerOutputData_fMovementSpeed;
+    apArg1->State_LastOutputData_fTimeDelta = arUpdateData.HandlerOutputData_fTimeDelta;
     apArg1->pMovementState->DoGetLocation(&apArg1->m70);
     apArg1->pMovementState->DoGetEulerAngles(&apArg1->m7c);
-    apArg1->State_fLastFrameDelta = apArg2.HandlerOutputData_fTimeDelta;
+    apArg1->State_fLastFrameDelta = arUpdateData.HandlerOutputData_fTimeDelta;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta
 
@@ -417,7 +417,7 @@ struct MovementPostUpdateArbiter
     void UpdateLargeDelta(const uint32_t& id);
 };
 
-void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& id)
+void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& arUpdateData)
 {
     pendingPosition.CopyFrom(NiPoint3_ZERO);
     pendingRotation.CopyFrom(NiPoint3_ZERO);
@@ -426,7 +426,7 @@ void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& id)
     pendingUpdate = false;
     source->GetPosition(position);
     source->GetRotation(rotation);
-    updateId = id;
+    updateId = arUpdateData;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta
 
@@ -479,30 +479,30 @@ public:
 	virtual unsigned __int64 V10(unsigned int);
 };
 
-void MovementPostUpdateArbiter_SaveGame(const MovementPostUpdateArbiter* apThis, BSPathingStreamWrite& apArg1)
+void MovementPostUpdateArbiter_SaveGame(const MovementPostUpdateArbiter* apThis, BSPathingStreamWrite& arStream)
 {
-	apArg1.V1(apThis->State_LastOutputData_MovementRotation_x);
-	apArg1.V1(apThis->State_LastOutputData_MovementRotation_y);
-	apArg1.V1(apThis->State_LastOutputData_MovementRotation_z);
-	apArg1.V1(apThis->State_LastOutputData_fMovementSpeed);
-	apArg1.V1(apThis->State_LastOutputData_RotationSpeed_x);
-	apArg1.V1(apThis->State_LastOutputData_RotationSpeed_y);
-	apArg1.V1(apThis->State_LastOutputData_RotationSpeed_z);
-	apArg1.V1(apThis->State_LastLocation_x);
-	apArg1.V1(apThis->State_LastLocation_y);
-	apArg1.V1(apThis->State_LastLocation_z);
-	apArg1.V1(apThis->State_LastOrientation_x);
-	apArg1.V1(apThis->State_LastOrientation_y);
-	apArg1.V1(apThis->State_LastOrientation_z);
-	apArg1.V1(apThis->State_fLastFrameDelta);
-	unsigned __int64 u9c2 = apArg1.V10(apThis->bLastDeltaRequestedStored);
+	arStream.V1(apThis->State_LastOutputData_MovementRotation_x);
+	arStream.V1(apThis->State_LastOutputData_MovementRotation_y);
+	arStream.V1(apThis->State_LastOutputData_MovementRotation_z);
+	arStream.V1(apThis->State_LastOutputData_fMovementSpeed);
+	arStream.V1(apThis->State_LastOutputData_RotationSpeed_x);
+	arStream.V1(apThis->State_LastOutputData_RotationSpeed_y);
+	arStream.V1(apThis->State_LastOutputData_RotationSpeed_z);
+	arStream.V1(apThis->State_LastLocation_x);
+	arStream.V1(apThis->State_LastLocation_y);
+	arStream.V1(apThis->State_LastLocation_z);
+	arStream.V1(apThis->State_LastOrientation_x);
+	arStream.V1(apThis->State_LastOrientation_y);
+	arStream.V1(apThis->State_LastOrientation_z);
+	arStream.V1(apThis->State_fLastFrameDelta);
+	unsigned __int64 u9c2 = arStream.V10(apThis->bLastDeltaRequestedStored);
 	unsigned __int64 v0;
 	v0 = u9c2;
 	if (apThis->bLastDeltaRequestedStored)
 	{
-	apArg1.V1(apThis->LastDeltaRequested_x);
-	apArg1.V1(apThis->LastDeltaRequested_y);
-	unsigned __int64 f982 = apArg1.V1(apThis->LastDeltaRequested_z);
+	arStream.V1(apThis->LastDeltaRequested_x);
+	arStream.V1(apThis->LastDeltaRequested_y);
+	unsigned __int64 f982 = arStream.V1(apThis->LastDeltaRequested_z);
 	v0 = f982;
 	}
 }
@@ -845,14 +845,14 @@ void MovementArbiter_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPostUpdateArbiter;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementArbiter(object);
-    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
-    MovementArbiter_RegisterSaveType(flag, manager);
+    MovementArbiter_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor
@@ -1230,9 +1230,9 @@ namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy
 #define MovementArbiter_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
+void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")

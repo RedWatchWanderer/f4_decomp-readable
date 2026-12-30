@@ -75,11 +75,11 @@ extern void* TESRegionDataMap_vftable[];
 void TESRegionData_ctor_2();
 void BSFixedStringCS_ctor_2(void*, void*);
 
-TESRegionDataMap* TESRegionDataMap_ctor_2(TESRegionDataMap* apThis, Arg1* apArg1)
+TESRegionDataMap* TESRegionDataMap_ctor_2(TESRegionDataMap* apThis, Arg1* aData)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataMap_vftable;
-	BSFixedStringCS_ctor_2(&apThis->k10, &apArg1->k10);
+	BSFixedStringCS_ctor_2(&apThis->k10, &aData->k10);
 	return apThis;
 }
 }   // namespace ns_TESRegionDataMap_ctor_2

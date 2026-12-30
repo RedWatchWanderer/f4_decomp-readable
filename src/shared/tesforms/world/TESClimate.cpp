@@ -265,42 +265,42 @@ public:
 };
 
 // src: RTTI (TESClimate vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool TESClimate::Load(TESFile* file)
+bool TESClimate::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x3a)
+    if (apFile->GetTESForm() != 0x3a)
         return false;
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
-            m_skyModel.LoadModelChunk(file);
+            m_skyModel.LoadModelChunk(apFile);
             break;
         // texture chunks FNAM..PNAM by index; only the sun (FNAM) and glare (GNAM) slots exist
         case CHUNK_FNAM:
@@ -316,27 +316,27 @@ bool TESClimate::Load(TESFile* file)
         case CHUNK_PNAM: {
             const int index = chunk - CHUNK_FNAM;
             if (index < 2)
-                m_textures[index].LoadTextureChunk(file);
+                m_textures[index].LoadTextureChunk(apFile);
             break;
         }
         case CHUNK_WLST:
-            m_weathers.TESWeatherList_LoadWeatherListChunk(file, this);
+            m_weathers.TESWeatherList_LoadWeatherListChunk(apFile, this);
             break;
         case CHUNK_TNAM:
-            file->GetChunkData(&m_timing, sizeof(m_timing));
+            apFile->GetChunkData(&m_timing, sizeof(m_timing));
             if (this == Sky_GetInstance()->m_currentClimate)
                 Sky_GetInstance()->m_flags |= 0x7e00;
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     SetInitialized(true);
     return true;
@@ -350,10 +350,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESClimate_lambda_8c668313_operator_call(const uint32_t& key, void* const& item)
+bool TESClimate_lambda_8c668313_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -366,10 +366,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESClimate_lambda_a17de265_operator_call(const uint32_t& key, void* const& item)
+bool TESClimate_lambda_a17de265_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -391,8 +391,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESClimate_lambda_3509b4ac_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESClimate_lambda_3509b4ac_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -410,10 +410,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESClimate_lambda_3509b4ac_helper_func_cdecl(ManagedObject* const& object)
+bool TESClimate_lambda_3509b4ac_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -428,9 +428,9 @@ namespace ns_TESClimate_lambda_38672536_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESClimate_lambda_38672536_operator_call(void*, void* entry)
+bool TESClimate_lambda_38672536_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESClimate_lambda_38672536_operator_call
@@ -442,9 +442,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESClimate_lambda_38672536_helper_func_cdecl(void* const& item)
+bool TESClimate_lambda_38672536_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESClimate_lambda_38672536_helper_func_cdecl
@@ -632,10 +632,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -644,8 +644,8 @@ void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** source, Valu
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -655,7 +655,7 @@ void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** source, Valu
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_AddHead
 
@@ -804,7 +804,7 @@ inline void FreeNode(void* memory)
 void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor visitor, void* context);
 
 // Walks the chain from its first link, passing each link to the visitor (or destroying it when there is none).
-void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor visitor, void* context)
+void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor apDeallocateFn, void* apArg)
 {
     if (chain->next)
     {
@@ -812,9 +812,9 @@ void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor visitor, 
         {
             ChainNode* following = chain->next->next;
             chain->next->next = 0;
-            if (visitor)
+            if (apDeallocateFn)
             {
-                visitor(chain->next, context);
+                apDeallocateFn(chain->next, apArg);
             }
             else
             {

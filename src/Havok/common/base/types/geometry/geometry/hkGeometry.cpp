@@ -168,11 +168,11 @@ public:
 
 // Allocates room for count spheres and corrects count to the number of
 // spheres the allocator actually granted.
-hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& count)
+hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& reqNumInOut)
 {
-    int bytes = count * static_cast<int>(sizeof(hkSphere));
+    int bytes = reqNumInOut * static_cast<int>(sizeof(hkSphere));
     void* pBuffer = alloc.Alloc(&bytes);
-    count = bytes / static_cast<int>(sizeof(hkSphere));
+    reqNumInOut = bytes / static_cast<int>(sizeof(hkSphere));
     return static_cast<hkSphere*>(pBuffer);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkGeometry_Triangle
@@ -250,8 +250,8 @@ struct hkGeometryTriangleArray : public hkArrayBase<hkGeometry::Triangle> {
 };
 
 // src: PC_PDB_2019 0x14182f6a0
-hkArrayBase<hkGeometry::Triangle>& hkGeometryTriangleArray::hkArrayBase_hkGeometry_Triangle_copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkGeometry::Triangle>& source, hkTrait::TypeIsPod podTag)
+hkArrayBase<hkGeometry::Triangle>& hkGeometryTriangleArray::hkArrayBase_hkGeometry_Triangle_copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkGeometry::Triangle>& a, hkTrait::TypeIsPod podTag)
 {
-    return copyFromArray(alloc, source, podTag);
+    return copyFromArray(alloc, a, podTag);
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_copyFromArray

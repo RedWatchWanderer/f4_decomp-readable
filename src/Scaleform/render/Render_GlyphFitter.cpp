@@ -56,11 +56,11 @@ struct Object2
 
 extern unsigned char Scaleform_Render_GlyphFitter_vftable[];
 
-GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* apArg2, int apArg3)
+GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* heap, int nominalFontHeight)
 {
-    apArg1->m8 = apArg3;
+    apArg1->m8 = nominalFontHeight;
     apArg1->m0 = Scaleform_Render_GlyphFitter_vftable;
-    (&apArg1->m10)[0] = apArg2;
+    (&apArg1->m10)[0] = heap;
     (&apArg1->m18)[0] = 0x2000;
     Object2* sub = (Object2*)&apArg1->m10;
     sub->m10 = 0;
@@ -618,13 +618,13 @@ public:
 
 void GlyphFitter::Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y)
 {
-	ContourType command;
-	command.index = static_cast<uint32_t>(vertices.size);
-	command.type = 1;
+	ContourType c;
+	c.index = static_cast<uint32_t>(vertices.size);
+	c.type = 1;
 	VertexType vertex;
 	vertex.x = static_cast<int16_t>(a_x);
 	vertex.y = static_cast<int16_t>(a_y);
-	commands.PushBack(command);
+	commands.PushBack(c);
 	vertices.PushBack(vertex);
 	lastX = a_x;
 	lastY = a_y;
@@ -646,13 +646,13 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_ContourType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_ContourType(Object* object, uint64_t* value)
+void Scaleform_Render_ArrayPaged_PushBack_ContourType(Object* object, uint64_t* val)
 {
     uint64_t blockIndex = object->count >> 2;
     if (blockIndex >= object->capacity)
         Scaleform_Render_ArrayPaged_allocPage_ContourType(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 3;
-    object->blocks[blockIndex][slot] = *value;
+    object->blocks[blockIndex][slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType
@@ -806,9 +806,9 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long index)
+void* ReserveSlot(HashTbl* table, unsigned long long nb)
 {
-    if (index >= table->capacity) {
+    if (nb >= table->capacity) {
         if (table->slots != 0) {
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
             memcpy_2(grown, table->slots, table->count * 8);
@@ -820,7 +820,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long index)
         }
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x20);
-    table->slots[index] = slot;
+    table->slots[nb] = slot;
     table->count = table->count + 1;
     return slot;
 }
@@ -841,9 +841,9 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* LocalReserveSlot(LocalHashTbl* table, unsigned long long index)
+void* LocalReserveSlot(LocalHashTbl* table, unsigned long long nb)
 {
-    if (index >= table->capacity) {
+    if (nb >= table->capacity) {
         if (table->slots != 0) {
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
             memcpy_2(grown, table->slots, table->count * 8);
@@ -855,7 +855,7 @@ void* LocalReserveSlot(LocalHashTbl* table, unsigned long long index)
         }
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x40);
-    table->slots[index] = slot;
+    table->slots[nb] = slot;
     table->count = table->count + 1;
     return slot;
 }

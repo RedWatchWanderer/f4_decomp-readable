@@ -70,8 +70,8 @@ public:
 
 // Pushes a new CombatBehaviorStalk and loads its state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    thread->stack.Allocate<CombatBehaviorStalk>();
-    thread->GetObject<CombatBehaviorStalk>()->LoadGame(buffer);
+    apThread->stack.Allocate<CombatBehaviorStalk>();
+    apThread->GetObject<CombatBehaviorStalk>()->LoadGame(apLoadGameBuffer);
 }

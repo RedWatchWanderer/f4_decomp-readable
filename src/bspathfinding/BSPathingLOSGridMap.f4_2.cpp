@@ -104,17 +104,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x14251c770
-bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& location, bool seen) {
-    BSTSmartPointer<BSNavmesh> navMesh;
+bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& arLocation, bool abSeen) {
+    BSTSmartPointer<BSNavmesh> spmesh;
     bool changed = false;
-    if (location.GetNavMesh(navMesh)) {
-        BSScrapArray<unsigned int> indices;
-        navMesh->GetGridIndicesForTriangle(location.GetTriangleIndex(), indices);
+    if (arLocation.GetNavMesh(spmesh)) {
+        BSScrapArray<unsigned int> gridCells;
+        spmesh->GetGridIndicesForTriangle(arLocation.GetTriangleIndex(), gridCells);
         const unsigned int gridSize = cells.GetSize();
-        for (unsigned int index = 0, count = indices.GetSize(); index < count; ++index) {
-            const unsigned int cellIndex = indices[index];
+        for (unsigned int index = 0, count = gridCells.GetSize(); index < count; ++index) {
+            const unsigned int cellIndex = gridCells[index];
             if (cellIndex < gridSize) {
-                if (cells[cellIndex]->SetLocationSeen(location, seen))
+                if (cells[cellIndex]->SetLocationSeen(arLocation, abSeen))
                     changed = true;
             }
         }
@@ -168,11 +168,11 @@ public:
 };
 
 // Creates a line-of-sight grid from the pool, stores it in the output slot and initialises it with the owner.
-bool BSPathingStream_Trait_BSPathingLOSGrid_Read(void* owner, BSPathingLOSGrid** output)
+bool BSPathingStream_Trait_BSPathingLOSGrid_Read(void* arStream, BSPathingLOSGrid** arpRetGrid)
 {
     BSPathingLOSGrid* grid = new BSPathingLOSGrid;
-    *output = grid;
-    grid->Initialize(owner);
+    *arpRetGrid = grid;
+    grid->Initialize(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Read

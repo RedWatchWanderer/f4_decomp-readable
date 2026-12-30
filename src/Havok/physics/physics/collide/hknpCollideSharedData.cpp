@@ -103,9 +103,9 @@ struct hkPadSpu_hkBlockStream_char_operator_assign
     void set(void* p);
 };
 
-void hkPadSpu_hkBlockStream_char_operator_assign::set(void* p)
+void hkPadSpu_hkBlockStream_char_operator_assign::set(void* e)
 {
-    ptr = p;
+    ptr = e;
 }
 }   // namespace ns_hkPadSpu_hkBlockStream_char_operator_assign
 
@@ -118,9 +118,9 @@ struct hkPadSpu_hkIntSpaceUtil_operator_assign
     void set(void* p);
 };
 
-void hkPadSpu_hkIntSpaceUtil_operator_assign::set(void* p)
+void hkPadSpu_hkIntSpaceUtil_operator_assign::set(void* e)
 {
-    ptr = p;
+    ptr = e;
 }
 }   // namespace ns_hkPadSpu_hkIntSpaceUtil_operator_assign
 
@@ -133,9 +133,9 @@ struct hkPadSpu_hknpBody_operator_assign
     void set(void* p);
 };
 
-void hkPadSpu_hknpBody_operator_assign::set(void* p)
+void hkPadSpu_hknpBody_operator_assign::set(void* e)
 {
-    ptr = p;
+    ptr = e;
 }
 }   // namespace ns_hkPadSpu_hknpBody_operator_assign
 
@@ -148,8 +148,8 @@ struct hkPadSpu_hknpMotion_operator_assign
     void set(void* p);
 };
 
-void hkPadSpu_hknpMotion_operator_assign::set(void* p)
+void hkPadSpu_hknpMotion_operator_assign::set(void* e)
 {
-    ptr = p;
+    ptr = e;
 }
 }   // namespace ns_hkPadSpu_hknpMotion_operator_assign

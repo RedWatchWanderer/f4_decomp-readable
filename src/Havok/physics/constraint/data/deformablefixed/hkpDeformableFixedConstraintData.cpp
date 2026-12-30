@@ -278,9 +278,9 @@ struct hkpDeformableFixedConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpDeformableFixedConstraintData_getConstraintInfo(hkpDeformableFixedConstraintData* apArg1, void* apArg2)
+void hkpDeformableFixedConstraintData_getConstraintInfo(hkpDeformableFixedConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, infoOut);
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_getConstraintInfo
 

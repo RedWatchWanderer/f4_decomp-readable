@@ -19,16 +19,16 @@ int IsTrustedLocation(const wchar_t* pszFileName);
 int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned long dwError);
 
 // src: PC_PDB_2019 0x14296ba00 (loads a module from a trusted location, or when its file is signed)
-extern "C" HINSTANCE* __cdecl nvLoadLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags, int bRequireNvidiaSigner)
+extern "C" HINSTANCE* __cdecl nvLoadLibraryExW(const wchar_t* fileName, unsigned long dwFlags, int checkForNvidiaSignature)
 {
-    wchar_t* pszWideFileName = 0;
-    void* hLockedFile = (void*)-1;
-    HINSTANCE* hLib = 0;
+    wchar_t* resolvedFilePath = 0;
+    void* hFileLock = (void*)-1;
+    HINSTANCE* pResult = 0;
 
     SetLastError(0);
 
-    pszWideFileName = ResolveLibraryPath(pszFileName, dwFlags);
-    if (pszWideFileName == 0)
+    resolvedFilePath = ResolveLibraryPath(fileName, dwFlags);
+    if (resolvedFilePath == 0)
     {
         if (GetLastError() != 0x20)
         {
@@ -37,53 +37,53 @@ extern "C" HINSTANCE* __cdecl nvLoadLibraryExW(const wchar_t* pszFileName, unsig
     }
     else
     {
-        hLockedFile = LockFileForGenericReadAccess(pszWideFileName);
-        if (hLockedFile == (void*)-1)
+        hFileLock = LockFileForGenericReadAccess(resolvedFilePath);
+        if (hFileLock == (void*)-1)
         {
-            LocalFree(pszWideFileName);
+            LocalFree(resolvedFilePath);
             SetLastError(0x20);
         }
         else
         {
-            if (!IsTrustedLocation(pszWideFileName))
+            if (!IsTrustedLocation(resolvedFilePath))
             {
-                int ret;
-                int nvSigned = 0;
+                int bSignatureVerified;
+                int bSignedByNvidia = 0;
 
-                ret = nvVerifyFileSignatureW(pszWideFileName, bRequireNvidiaSigner ? &nvSigned : 0);
-                if (ret && bRequireNvidiaSigner && !nvSigned)
+                bSignatureVerified = nvVerifyFileSignatureW(resolvedFilePath, checkForNvidiaSignature ? &bSignedByNvidia : 0);
+                if (bSignatureVerified && checkForNvidiaSignature && !bSignedByNvidia)
                 {
                     SetLastError(0x80092009);
-                    ret = 0;
+                    bSignatureVerified = 0;
                 }
 
-                if (!ret && !OverrideSignatureVerificationFailure(pszWideFileName, GetLastError()))
+                if (!bSignatureVerified && !OverrideSignatureVerificationFailure(resolvedFilePath, GetLastError()))
                 {
-                    LocalFree(pszWideFileName);
+                    LocalFree(resolvedFilePath);
 
-                    if (hLockedFile != 0 && hLockedFile != (void*)-1)
+                    if (hFileLock != 0 && hFileLock != (void*)-1)
                     {
-                        unsigned long dwError = GetLastError();
-                        CloseHandle(hLockedFile);
-                        hLockedFile = (void*)-1;
-                        SetLastError(dwError);
+                        unsigned long lastError = GetLastError();
+                        CloseHandle(hFileLock);
+                        hFileLock = (void*)-1;
+                        SetLastError(lastError);
                     }
                     return 0;
                 }
             }
 
-            hLib = LoadLibraryExW(pszWideFileName, 0, dwFlags);
-            LocalFree(pszWideFileName);
+            pResult = LoadLibraryExW(resolvedFilePath, 0, dwFlags);
+            LocalFree(resolvedFilePath);
 
-            if (hLockedFile != 0 && hLockedFile != (void*)-1)
+            if (hFileLock != 0 && hFileLock != (void*)-1)
             {
-                unsigned long dwError = GetLastError();
-                CloseHandle(hLockedFile);
-                hLockedFile = (void*)-1;
-                SetLastError(dwError);
+                unsigned long lastError = GetLastError();
+                CloseHandle(hFileLock);
+                hFileLock = (void*)-1;
+                SetLastError(lastError);
             }
         }
     }
 
-    return hLib;
+    return pResult;
 }

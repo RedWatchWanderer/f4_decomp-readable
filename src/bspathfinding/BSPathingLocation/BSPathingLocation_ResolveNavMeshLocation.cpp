@@ -27,7 +27,7 @@ struct BSPathingLocation {
 };
 
 // True when the reference's variable can be bound.
-bool BSPathingLocation::BSPathingLocation_ResolveNavMeshLocation_FindTriangleForLocationFilter(void* unused) {
+bool BSPathingLocation::BSPathingLocation_ResolveNavMeshLocation_FindTriangleForLocationFilter(void* arFilter) {
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter()) {
         return false;
     }

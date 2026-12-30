@@ -136,7 +136,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f764b0
-void BSTweenerModifier::modify(const hkbContext&, hkbGeneratorOutput& output)
+void BSTweenerModifier::modify(const hkbContext&, hkbGeneratorOutput& inOut)
 {
     hkMonitorStream::getInstance().addTimerCommand("TtBSTweenerModifier");
 
@@ -146,12 +146,12 @@ void BSTweenerModifier::modify(const hkbContext&, hkbGeneratorOutput& output)
         positionFraction.m_real = _mm_set1_ps(fraction);
         hkVector4f position;
         position.setInterpolate(m_initialWorldFromModel.getTranslation(), m_targetPosition, positionFraction);
-        output.getWorldFromModel().setTranslation(position);
+        inOut.getWorldFromModel().setTranslation(position);
     }
     if (m_tweenRotation) {
-        hkQuaternionf rotation;
-        InterpolateRotation(m_initialWorldFromModel.getRotation(), m_targetRotation, fraction, rotation);
-        output.getWorldFromModel().setRotation(rotation);
+        hkQuaternionf currentRotation;
+        InterpolateRotation(m_initialWorldFromModel.getRotation(), m_targetRotation, fraction, currentRotation);
+        inOut.getWorldFromModel().setRotation(currentRotation);
     }
 
     hkMonitorStream::getInstance().addTimerCommand("Et");

@@ -73,9 +73,9 @@ public:
 namespace GameScript {
 
 // src: STRING "GetOwningQuest" (native function of the script class TopicInfo)
-TESQuest* mem_TopicInfo_GetOwningQuest(BSScript::IVirtualMachine*, unsigned int, TESTopicInfo* apTopicInfo)
+TESQuest* mem_TopicInfo_GetOwningQuest(BSScript::IVirtualMachine*, unsigned int, TESTopicInfo* apSelf)
 {
-    return apTopicInfo->pParentTopic ? apTopicInfo->pParentTopic->pOwnerQuest : nullptr;
+    return apSelf->pParentTopic ? apSelf->pParentTopic->pOwnerQuest : nullptr;
 }
 
 }
@@ -126,9 +126,9 @@ public:
 namespace GameScript {
 
 // src: STRING "HasBeenSaid" (native function of the script class TopicInfo)
-bool mem_TopicInfo_HasBeenSaid(BSScript::IVirtualMachine*, unsigned int, TESTopicInfo* apTopicInfo)
+bool mem_TopicInfo_HasBeenSaid(BSScript::IVirtualMachine*, unsigned int, TESTopicInfo* apSelf)
 {
-    return apTopicInfo->QSaid();
+    return apSelf->QSaid();
 }
 
 }
@@ -328,11 +328,11 @@ struct NativeTopicPredicate
     NativeTopicPredicate* BSScript_NativeFunction0_TESTopicInfo_bool_ctor(const char* name, const char* scriptClass, TopicPredicate callback);
 };
 
-NativeTopicPredicate* NativeTopicPredicate::BSScript_NativeFunction0_TESTopicInfo_bool_ctor(const char* name, const char* scriptClass,
-                                                          TopicPredicate callback)
+NativeTopicPredicate* NativeTopicPredicate::BSScript_NativeFunction0_TESTopicInfo_bool_ctor(const char* asName, const char* asObjName,
+                                                          TopicPredicate apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, false, 0);
-    predicate = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
+    predicate = apStub;
     dispatch = &BSScript_NativeFunction0_TESTopicInfo_bool_vftable;
 
     AllocationContextScope scope;
@@ -498,11 +498,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4f)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x4fu, BSScript_Object_GetHandle(obj));
         } else {
@@ -510,7 +510,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -620,11 +620,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESTopicInfo, TESQuest*>::MarshallAndDispatch(
@@ -687,11 +687,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESTopicInfo, bool>::MarshallAndDispatch(

@@ -753,10 +753,10 @@ void HUDMessages::AddQueuedMessage() {
         HUDMessageEventData nextMessage = NextMessageData.GetEventData();
         if (nextMessage.EventReceived && nextMessage.Data.hasValue) {
             const HUDMessageDisplayData& data = nextMessage.Data.Get();
-            Scaleform::GFx::Value newData[3] = { data.messageText.QString(), data.flag1, data.flag2 };
-            BSGFxObject::BSGFxObjectInit initParams("HUDMessageItemData", newData, 3);
-            BSGFxObject initObj(object.GetParentMovie(), initParams);
-            MessageArray.PushBack(initObj);
+            Scaleform::GFx::Value initParams[3] = { data.messageText.QString(), data.flag1, data.flag2 };
+            BSGFxObject::BSGFxObjectInit initObj("HUDMessageItemData", initParams, 3);
+            BSGFxObject newData(object.GetParentMovie(), initObj);
+            MessageArray.PushBack(newData);
             UIUtils::PlayMenuSound(data.soundName.QString());
         }
     }
@@ -835,10 +835,10 @@ public:
 };
 
 // Calls a function of the object with one argument and no result.  src: modding community (Buffout 4 PDB)
-void BSGFxObject::InvokeT(const char* name, bool arg)
+void BSGFxObject::InvokeT(const char* apMemberName, bool aArg0)
 {
-    Scaleform::GFx::Value args(arg);
-    Invoke(name, 0, &args, 1);
+    Scaleform::GFx::Value pargsA(aArg0);
+    Invoke(apMemberName, 0, &pargsA, 1);
 }
 }   // namespace ns_BSGFxObject_InvokeT_bool
 
@@ -869,11 +869,11 @@ struct OptionalEntry {
     OptionalEntry* BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages(const OptionalEntry& other);
 };
 
-OptionalEntry* OptionalEntry::BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages(const OptionalEntry& other)
+OptionalEntry* OptionalEntry::BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages(const OptionalEntry& arRHS)
 {
     hasValue = false;
-    if (other.hasValue) {
-        ::new (&value) Entry(other.value);
+    if (arRHS.hasValue) {
+        ::new (&value) Entry(arRHS.value);
         hasValue = true;
     }
     return this;
@@ -2416,13 +2416,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_HasHUDMessagesEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_HasHUDMessagesEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(object);

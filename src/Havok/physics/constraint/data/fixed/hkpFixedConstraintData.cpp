@@ -136,9 +136,9 @@ struct hkpFixedConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpFixedConstraintData_getConstraintInfo(hkpFixedConstraintData* apArg1, void* apArg2)
+void hkpFixedConstraintData_getConstraintInfo(hkpFixedConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, infoOut);
 }
 }   // namespace ns_hkpFixedConstraintData_getConstraintInfo
 
@@ -155,9 +155,9 @@ public:
 
 // Stores the most angular impulse the fixed constraint may apply.
 // (The 2019 symbols put getMaximumAngularImpulse here, but this code is a setter.)
-void hkpFixedConstraintData::setMaximumAngularImpulse(float maxImpulse)
+void hkpFixedConstraintData::setMaximumAngularImpulse(float maxAngularImpulse)
 {
-    m_maxAngularImpulse = maxImpulse;
+    m_maxAngularImpulse = maxAngularImpulse;
 }
 }   // namespace ns_hkpFixedConstraintData_setMaximumAngularImpulse
 
@@ -293,11 +293,11 @@ struct Object3
 };
 
 
-Object2* hkpFixedConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* apArg3)
+Object2* hkpFixedConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
 {
     int value = apArg1->mcc;
     apArg2->m0 = 0;
-    apArg3->m0 = value;
+    inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
 }   // namespace ns_hkpFixedConstraintData_getInertiaStabilizationFactor

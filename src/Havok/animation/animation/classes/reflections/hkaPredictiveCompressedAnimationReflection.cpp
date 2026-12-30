@@ -19,9 +19,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkaPredictiveCompressedAnimation(Object* apArg1)
+void cleanupLoadedObjecthkaPredictiveCompressedAnimation(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaPredictiveCompressedAnimation
 

@@ -212,8 +212,8 @@ void FlatScreenModel::FlatScreenModel_InitModel()
 
     node->translate = NiPoint3(fUIFlatModel_TranslateX_uValue_str, fUIFlatModel_TranslateY_uValue_str, fUIFlatModel_TranslateZ_uValue_str);
 
-    NiUpdateData updateData;
-    NiAVObject_Update(node, &updateData);
+    NiUpdateData data;
+    NiAVObject_Update(node, &data);
 
     Renderer* effect = Interface3D_Renderer_GetByName(&CustomRendererName);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(effect, node);
@@ -236,11 +236,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -256,11 +256,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -281,10 +281,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionComplete
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent) {
-        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent
@@ -302,10 +302,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionComplete
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent) {
-        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent
@@ -317,11 +317,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -336,11 +336,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -357,13 +357,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(void*, void*);
 extern "C" void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(void*, void*);
 
-void BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent(void* self) {
+void BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent(void* apSink) {
     void* p = BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
     if (!p) {
         p = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = p;
     }
-    BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink((char*)p + 0x10, self);
+    BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink((char*)p + 0x10, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent
 
@@ -592,14 +592,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -632,10 +632,10 @@ struct BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray : BSTArrayHeapAll
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -703,9 +703,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent
 
@@ -748,10 +748,10 @@ extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent >* BSTSin
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global) {
         BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global = nullptr;
@@ -829,24 +829,24 @@ public:
     void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -857,18 +857,18 @@ void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Register
 
 // @f4 0x140a02bf0
 namespace ns_BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent {
-void BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent
 
@@ -946,25 +946,25 @@ public:
     void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

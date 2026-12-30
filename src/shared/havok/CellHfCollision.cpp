@@ -34,11 +34,11 @@
 // @f4 0x14005b720
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
 // src: signed comparisons bound the input to the supplied minimum and maximum.
-int ClampSignedInteger(int value, int minimum, int maximum)
+int ClampSignedInteger(int x, int mi, int ma)
 {
-    if (value < minimum)
-        return minimum;
-    return value > maximum ? maximum : value;
+    if (x < mi)
+        return mi;
+    return x > ma ? ma : x;
 }
 }   // namespace ns_hkMath_clamp_int_int_int_CellHfCollision
 
@@ -294,7 +294,7 @@ static void Release(PoolEntry* p)
     }
 }
 
-void CellHfCollision_LoadChunkData(TESFile& reader, Sink* sink)
+void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
 {
     unsigned int size = reader.m_actualChunkSize;
     char* buffer;
@@ -303,7 +303,7 @@ void CellHfCollision_LoadChunkData(TESFile& reader, Sink* sink)
     PoolEntry* entry = hkSerializeUtil_loadObject_hknpShape(buffer, size, 0);
     AddRef(entry);
     PoolEntry* argument = entry;
-    BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(sink, &argument);
+    BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(arLoadHfDataA, &argument);
     Release(entry);
     MemoryManager_AutoScrapBuffer_dtor(&buffer);
 }
@@ -576,9 +576,9 @@ struct bhkNPCollisionObject {
     virtual void RemoveFromWorld();
 };
 
-int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* p)
+int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* pcolObj)
 {
-    p->RemoveFromWorld();
+    pcolObj->RemoveFromWorld();
     return 1;
 }
 }   // namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl
@@ -722,20 +722,20 @@ public:
     Bound* total;     // 0x00
 };
 
-int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* object)
+int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* pcolObj)
 {
-    if (object)
+    if (pcolObj)
     {
-        Node* node = bhkNPCollisionObject_GetBody(object);
+        Node* node = bhkNPCollisionObject_GetBody(pcolObj);
         if (node && node->shape)
         {
-            Bound bound;
-            node->shape->GetBound(node, &bound);
+            Bound aabb;
+            node->shape->GetBound(node, &aabb);
             Bound* t = total;
             __m128 lo = t->min;
             __m128 hi = t->max;
-            t->min = _mm_min_ps(lo, bound.min);
-            t->max = _mm_max_ps(hi, bound.max);
+            t->min = _mm_min_ps(lo, aabb.min);
+            t->max = _mm_max_ps(hi, aabb.max);
         }
     }
     return 1;
@@ -785,13 +785,13 @@ struct ArrayContainer {
 
 extern "C" void BSTArray_ConstructItems_hknpShape(ArrayContainer* container, uint32_t index, uint32_t count, RObj** object);
 
-uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(ArrayContainer* container, RObj** outObject)
+uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(ArrayContainer* container, RObj** aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&container->allocator);
     uint32_t index = container->array.AddUninitialized(functor, container->allocator.capacity, 8);
 
     if (index != 0xFFFFFFFFu) {
-        RObj* object = *outObject;
+        RObj* object = *aP0;
         if (object != nullptr) {
             if (object->refCount.memSizeAndFlags != 0) {
                 uint32_t oldValue;
@@ -802,11 +802,11 @@ uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShap
                 } while (_InterlockedCompareExchange((long*)&object->refCount.value, (long)newValue, (long)oldValue) != (long)oldValue);
             }
         }
-        RObj* stored = *outObject;
+        RObj* stored = *aP0;
         BSTArray_ConstructItems_hknpShape(container, index, 1, &stored);
     }
 
-    RObj* oldObject = *outObject;
+    RObj* oldObject = *aP0;
     if (oldObject != nullptr) {
         if (oldObject->refCount.memSizeAndFlags != 0) {
             uint32_t oldValue;
@@ -819,7 +819,7 @@ uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShap
                 oldObject->Destroy();
         }
     }
-    *outObject = nullptr;
+    *aP0 = nullptr;
     return index;
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape
@@ -895,7 +895,7 @@ struct ObjList
     void** end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** accum)
+int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** functor)
 {
     void** it = list->begin();
     void** last = list->end();
@@ -908,7 +908,7 @@ int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** accum)
             {
                 Bounds b;
                 node->source->GetBounds(node, &b);
-                Bounds* a = *accum;
+                Bounds* a = *functor;
                 a->lo = _mm_min_ps(a->lo, b.lo);
                 a->hi = _mm_max_ps(a->hi, b.hi);
             }
@@ -1109,13 +1109,13 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_d499f39c(PtrArray* self, cons
 // @f4 0x14005d340
 namespace ns_hkArrayUtil_construct_hknpMaterial {
 extern "C" void hknpMaterial_ctor(void*);
-void hkArrayUtil_construct_hknpMaterial(void* p, int32_t n)
+void hkArrayUtil_construct_hknpMaterial(void* t, int32_t n)
 {
     if (n <= 0) return;
     uint64_t i = (uint32_t)n;
     do {
-        if (p) hknpMaterial_ctor(p);
-        p = (char*)p + 0x50;
+        if (t) hknpMaterial_ctor(t);
+        t = (char*)t + 0x50;
     } while (--i);
 }
 }   // namespace ns_hkArrayUtil_construct_hknpMaterial
@@ -1123,13 +1123,13 @@ void hkArrayUtil_construct_hknpMaterial(void* p, int32_t n)
 // @f4 0x14005d4c0
 namespace ns_hkArrayUtil_constructWithCopy_hknpMaterial {
 extern "C" void hknpMaterial_ctor_2(void*, void*);
-void hkArrayUtil_constructWithCopy_hknpMaterial(void* p, int32_t n, void* arg)
+void hkArrayUtil_constructWithCopy_hknpMaterial(void* t, int32_t n, void* tcopy)
 {
     if (n <= 0) return;
     uint64_t i = (uint32_t)n;
     do {
-        if (p) hknpMaterial_ctor_2(p, arg);
-        p = (char*)p + 0x50;
+        if (t) hknpMaterial_ctor_2(t, tcopy);
+        t = (char*)t + 0x50;
     } while (--i);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hknpMaterial
@@ -1236,10 +1236,10 @@ struct TraitBool {
 // Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
     template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
+    static void destruct(T* t, int n, hkTrait::TraitBool<0> hasTrivialDestructor)
     {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
+        for (int i = n - 1; i >= 0; i--) {
+            t[i].~T();
         }
     }
 };
@@ -1428,19 +1428,19 @@ extern const uintptr_t hknpBSHeightFieldShape_vftable[];
 }
 
 // src: hknpBSHeightFieldShape vtable; initializes the height field shape.
-void* InitializeBSHeightFieldShape(void* shape, const void* config,
-                                   const void* heights, const void* materials,
-                                   float heightScale)
+void* InitializeBSHeightFieldShape(void* shape, const void* cinfo,
+                                   const void* apfHeightData, const void* apShapeTagData,
+                                   float afOffset)
 {
     uint8_t* object = static_cast<uint8_t*>(shape);
-    const uint8_t* settings = static_cast<const uint8_t*>(config);
+    const uint8_t* settings = static_cast<const uint8_t*>(cinfo);
 
-    hknpHeightFieldShape_ctor(shape, config);
+    hknpHeightFieldShape_ctor(shape, cinfo);
     const uintptr_t* vtable = hknpBSHeightFieldShape_vftable;
-    *reinterpret_cast<float*>(object + 0x104) = heightScale;
+    *reinterpret_cast<float*>(object + 0x104) = afOffset;
     *reinterpret_cast<const uintptr_t**>(object) = vtable;
-    *reinterpret_cast<const void**>(object + 0xf0) = heights;
-    *reinterpret_cast<const void**>(object + 0xf8) = materials;
+    *reinterpret_cast<const void**>(object + 0xf0) = apfHeightData;
+    *reinterpret_cast<const void**>(object + 0xf8) = apShapeTagData;
     *reinterpret_cast<uint32_t*>(object + 0x108) =
         *reinterpret_cast<const uint32_t*>(settings + 0x20);
     *reinterpret_cast<uint32_t*>(object + 0x100) =
@@ -2569,12 +2569,12 @@ void hkRefCountedProperties_operator_new_CellHfCollision()
 namespace ns_hknpCompressedHeightFieldShape_operator_new {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-void hknpCompressedHeightFieldShape_operator_new(uint64_t a)
+void hknpCompressedHeightFieldShape_operator_new(uint64_t nbytes)
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
     void** vt = (void**)*obj;
-    ((void (*)(void*, uint32_t))vt[1])(obj, (uint32_t)a);
+    ((void (*)(void*, uint32_t))vt[1])(obj, (uint32_t)nbytes);
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_operator_new
 
@@ -2582,12 +2582,12 @@ void hknpCompressedHeightFieldShape_operator_new(uint64_t a)
 namespace ns_hknpPhysicsSystemData_operator_new {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-void hknpPhysicsSystemData_operator_new(uint64_t a)
+void hknpPhysicsSystemData_operator_new(uint64_t nbytes)
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
     void** vt = (void**)*obj;
-    ((void (*)(void*, uint32_t))vt[1])(obj, (uint32_t)a);
+    ((void (*)(void*, uint32_t))vt[1])(obj, (uint32_t)nbytes);
 }
 }   // namespace ns_hknpPhysicsSystemData_operator_new
 
@@ -2610,13 +2610,13 @@ struct ThreadData
     VirtualObject* unknown058;
 };
 
-void hknpMinMaxQuadTree_MinMaxLevel_operator_delete(void* object)
+void hknpMinMaxQuadTree_MinMaxLevel_operator_delete(void* p)
 {
-    if (object == NULL)
+    if (p == NULL)
         return;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     unsigned int size = 0x18;
-    void* target = object;
+    void* target = p;
     threadData->unknown058->unknown010(target, size);
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_delete
@@ -2673,10 +2673,10 @@ public:
     void hknpHeightFieldShape_operator_delete(uint64_t a2);
 };
 
-void Cls::hknpHeightFieldShape_operator_delete(uint64_t a2)
+void Cls::hknpHeightFieldShape_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -2724,10 +2724,10 @@ public:
     void hknpPhysicsSystemData_operator_delete(uint64_t a2);
 };
 
-void Cls::hknpPhysicsSystemData_operator_delete(uint64_t a2)
+void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -3155,7 +3155,7 @@ struct Object3
 
 void BSTArrayHeapAllocator_Deallocate(Object*);
 
-void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object* apArg1, unsigned char apArg2)
+void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object* apArg1, unsigned char abFreeMemory)
 {
     Object2* value7 = (Object2*)apArg1->m0;
     if (apArg1->m0 != 0)
@@ -3183,7 +3183,7 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object*
             } while ((cur2) != 0);
             value6 = cur;
         }
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
             BSTArrayHeapAllocator_Deallocate(apArg1);
         }
@@ -3238,9 +3238,9 @@ struct NiQuaternion {
     void FromAngleAxisX(float angle);
 };
 
-void NiQuaternion::FromAngleAxisX(float angle)
+void NiQuaternion::FromAngleAxisX(float fAngle)
 {
-    float halfAngle = angle * 0.5f;
+    float halfAngle = fAngle * 0.5f;
     m_fX = sinf(halfAngle);
     m_fW = cosf(halfAngle);
     m_fY = 0.0f;
@@ -3347,14 +3347,14 @@ public:
     int32_t _capacityAndFlags;
 };
 
-void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     int32_t capacityAndFlags = _capacityAndFlags;
     _size = 0;
     if (capacityAndFlags >= 0)
     {
         int32_t byteCount = (capacityAndFlags & 0x3FFFFFFF) * sizeof(uint16_t);
-        allocator.bufFree(_data, byteCount);
+        alloc.bufFree(_data, byteCount);
         _data = 0;
         _capacityAndFlags = 0x80000000;
     }
@@ -3381,10 +3381,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -3477,13 +3477,13 @@ public:
     int32_t _capacityAndFlags;
 };
 
-void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     int32_t capacity = _capacityAndFlags;
     _size = 0;
     if (capacity >= 0)
     {
-        allocator.bufFree(_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
+        alloc.bufFree(_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }
@@ -3668,10 +3668,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -3699,10 +3699,10 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void*,LocalObject*,int);
 void hknpMaterial_ctor(hknpMaterial* entry);
 
-hknpMaterial* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* lock)
+hknpMaterial* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (LocalObject*)array, 0x50);
+        hkArrayUtil_reserveMore(alloc, (LocalObject*)array, 0x50);
 
     hknpMaterial* slot = array->data + array->size;
     if (slot != 0)
@@ -3731,14 +3731,14 @@ struct LocalObject
 void hkArrayUtil_reserveMore(void* lock, LocalObject* array, int itemSize);
 void hknpBodyCinfo_ctor_CellHfCollision(hknpBodyCinfo* dest, const void* source);
 
-void hkArrayBase_hknpBodyCinfo_pushBack(LocalObject* array, void* lock, const void* source)
+void hkArrayBase_hknpBodyCinfo_pushBack(LocalObject* array, void* alloc, const void* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x60);
+        hkArrayUtil_reserveMore(alloc, array, 0x60);
 
     hknpBodyCinfo* slot = array->data + array->size;
     if (slot != 0)
-        hknpBodyCinfo_ctor_CellHfCollision(slot, source);
+        hknpBodyCinfo_ctor_CellHfCollision(slot, t);
 
     ++array->size;
 }
@@ -3816,14 +3816,14 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void*,LocalObject*,int);
 void hknpMaterial_ctor_2(hknpMaterial* dest, const void* source);
 
-void hkArrayBase_hknpMaterial_pushBack(EntryArray* array, void* lock, const void* source)
+void hkArrayBase_hknpMaterial_pushBack(EntryArray* array, void* alloc, const void* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (LocalObject*)array, 0x50);
+        hkArrayUtil_reserveMore(alloc, (LocalObject*)array, 0x50);
 
     hknpMaterial* slot = &array->data[array->size];
     if (slot != 0)
-        hknpMaterial_ctor_2(slot, source);
+        hknpMaterial_ctor_2(slot, t);
 
     ++array->size;
 }
@@ -4685,14 +4685,14 @@ public:
 typedef hkArray<hkRefPtr<const hkReferencedObject>, hkContainerHeapAllocator> hkRefPtrArray;
 
 template <>
-void hkRefPtrArray::pushBack(const hkRefPtr<const hkReferencedObject>& value)
+void hkRefPtrArray::pushBack(const hkRefPtr<const hkReferencedObject>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkRefPtr<const hkReferencedObject>));
 
     hkRefPtr<const hkReferencedObject>* slot = &m_data[m_size];
     if (slot)
-        new (slot) hkRefPtr<const hkReferencedObject>(value);
+        new (slot) hkRefPtr<const hkReferencedObject>(e);
 
     ++m_size;
 }
@@ -4715,14 +4715,14 @@ extern Object hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hknpMaterial_ctor_2(hknpMaterial* dest, const hknpMaterial* src);
 
-void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpMaterial* entry)
+void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpMaterial* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x50);
 
     hknpMaterial* slot = array->data + array->size;
     if (slot != 0)
-        hknpMaterial_ctor_2(slot, entry);
+        hknpMaterial_ctor_2(slot, e);
 
     array->size++;
 }

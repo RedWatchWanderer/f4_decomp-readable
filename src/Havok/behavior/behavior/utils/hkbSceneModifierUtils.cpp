@@ -248,7 +248,7 @@ extern void* imp_TlsGetValue[];
 void* hkbRagdollDriver_driveToPose(void*, float, void*, void*);
 void* hkbRagdollDriver_postPhysics(void*, void*, float, void*);
 
-void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCharacters& apArg2, float apArg3)
+void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCharacters& sceneCharacters, float timestep)
 {
     Object* result = ((Object* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -262,41 +262,41 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
     {
         int value7 = 0;
         int index = 0;
-        if (apArg2.m_characterInfos_m_size > 0)
+        if (sceneCharacters.m_characterInfos_m_size > 0)
         {
             __int64 cur = 0;
             do
             {
-                Object5* sub = (Object5*)(*(void**)((uint8_t*)apArg2.m_characterInfos_m_data + cur));
+                Object5* sub = (Object5*)(*(void**)((uint8_t*)sceneCharacters.m_characterInfos_m_data + cur));
                 if (sub->m0->m40 != 0)
                 {
-                    hkbRagdollDriver_driveToPose(sub->m0->m40, apArg3, sub->m10, sub->m8);
+                    hkbRagdollDriver_driveToPose(sub->m0->m40, timestep, sub->m10, sub->m8);
                 }
                 cur = cur + 8;
                 index = index + 1;
-            } while (index < apArg2.m_characterInfos_m_size);
+            } while (index < sceneCharacters.m_characterInfos_m_size);
             value7 = index;
         }
-        if (apArg2.m_isPhysicsUpdated == 0)
+        if (sceneCharacters.m_isPhysicsUpdated == 0)
         {
-            if (apArg3 > 0.0f)
+            if (timestep > 0.0f)
             {
-                apArg1->m_physicsInterface->step(apArg3);
+                apArg1->m_physicsInterface->step(timestep);
             }
         }
         int value13 = 0;
-        if (apArg2.m_characterInfos_m_size > 0)
+        if (sceneCharacters.m_characterInfos_m_size > 0)
         {
             int cur3 = 0;
             do
             {
-                Object8* sub2 = (Object8*)(*(void**)((uint8_t*)apArg2.m_characterInfos_m_data + (cur3 * 8)));
+                Object8* sub2 = (Object8*)(*(void**)((uint8_t*)sceneCharacters.m_characterInfos_m_data + (cur3 * 8)));
                 if (sub2->m0->m40 != 0)
                 {
                     hkbRagdollDriver_postPhysics(sub2->m0->m40, sub2->m10, 0.0f, sub2->m8);
                 }
                 cur3 = cur3 + 1;
-            } while (cur3 < apArg2.m_characterInfos_m_size);
+            } while (cur3 < sceneCharacters.m_characterInfos_m_size);
             value13 = cur3;
         }
     }
@@ -406,7 +406,7 @@ void hkbCharacterControllerDriver_drive(void*, float, void*, void*);
 void hkbCharacterControllerDriver_postPhysics(void*, float, void*, void*);
 unsigned char hkbCharacterControllerDriver_isIntegratedWithPhysics(void*);
 
-void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModifier* apArg1, hkbSceneCharacters& apArg2, float apArg3)
+void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModifier* apArg1, hkbSceneCharacters& sceneCharacters, float timestep)
 {
     Object* tls;
     Object2* entry;
@@ -426,20 +426,20 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
         tls->m8 = (Object2*)((uint8_t*)entry + 0x10);
     }
 
-    if (apArg1->m_physicsInterface != 0 && apArg3 > 0.0f)
+    if (apArg1->m_physicsInterface != 0 && timestep > 0.0f)
     {
-        count = apArg2.m_characterInfos_m_size;
+        count = sceneCharacters.m_characterInfos_m_size;
         integrated = 0;
         i = 0;
         if (count > 0)
         {
             do
             {
-                driverData = (Object5*)((void**)apArg2.m_characterInfos_m_data)[i];
+                driverData = (Object5*)((void**)sceneCharacters.m_characterInfos_m_data)[i];
                 void* hoist0 = driverData->m0->m50;
                 if (hoist0 != 0)
                 {
-                    hkbCharacterControllerDriver_drive(hoist0, apArg3, driverData->m10, driverData->m8);
+                    hkbCharacterControllerDriver_drive(hoist0, timestep, driverData->m10, driverData->m8);
                     integrated = integrated | hkbCharacterControllerDriver_isIntegratedWithPhysics(hoist0);
                 }
                 i = i + 1;
@@ -448,8 +448,8 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
 
         if (integrated != 0 || apArg1->m_stepPhysicsOnlyIfNecessary == 0)
         {
-            apArg1->m_physicsInterface->step(apArg3);
-            apArg2.m_isPhysicsUpdated = 1;
+            apArg1->m_physicsInterface->step(timestep);
+            sceneCharacters.m_isPhysicsUpdated = 1;
         }
 
         j = 0;
@@ -457,10 +457,10 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
         {
             do
             {
-                postData = (Object8*)((void**)apArg2.m_characterInfos_m_data)[j];
+                postData = (Object8*)((void**)sceneCharacters.m_characterInfos_m_data)[j];
                 if (postData->m0->m50 != 0)
                 {
-                    hkbCharacterControllerDriver_postPhysics(postData->m0->m50, apArg3, postData->m10, postData->m8);
+                    hkbCharacterControllerDriver_postPhysics(postData->m0->m50, timestep, postData->m10, postData->m8);
                 }
                 j = j + 1;
             } while (j < count);
@@ -676,7 +676,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419b84c0
-void hkbHandIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float deltaTime)
+void hkbHandIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float timestep)
 {
     hkMonitorStream& stream = hkMonitorStream::getInstance();
     stream.addTimerCommand("TthkbHandIkSceneModifier::modify");
@@ -685,7 +685,7 @@ void hkbHandIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float d
         const hkbSceneCharacters::SceneCharacterInfo& info = *sceneCharacters.m_characters[i];
         hkbHandIkDriver* driver = info.m_character->getHandIkDriver();
         if (driver)
-            driver->doHandIk(*info.m_context, *info.m_generatorOutput, sceneCharacters.m_characterToOutput, deltaTime,
+            driver->doHandIk(*info.m_context, *info.m_generatorOutput, sceneCharacters.m_characterToOutput, timestep,
                              false);
     }
 

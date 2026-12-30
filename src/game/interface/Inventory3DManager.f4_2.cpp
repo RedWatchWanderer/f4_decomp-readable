@@ -43,11 +43,11 @@ struct EffectArray {
 };
 
 // Appends a 0xa0-byte effect entry and initialises it; returns its index or -1.
-uint32_t EffectArray::BSTArray_Add_LoadedInventoryModel(void* first, void* second, RefPtr pointer, float strength, void* third, void* fourth) {
+uint32_t EffectArray::BSTArray_Add_LoadedInventoryModel(void* aP0, void* aP1, RefPtr aP2, float aP3, void* aP4, void* aP5) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.capacity, 0xa0);
     if (index != 0xffffffff) {
-        BSTArray_ConstructItems_LoadedInventoryModel(this, index, 1, first, second, pointer, strength, third, fourth);
+        BSTArray_ConstructItems_LoadedInventoryModel(this, index, 1, aP0, aP1, aP2, aP3, aP4, aP5);
     }
     return index;
 }

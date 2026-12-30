@@ -37,15 +37,15 @@ void hknpConvexConvexShapeBaseInterface_unpackCacheImpl(void*,
                    const hknpCacheHeader* cache,
                    hknpShape* shapeA,
                    hknpShape* shapeB,
-                   int* flagsA,
-                   hkcdVertex* extraA,
-                   int* flagsB,
-                   hkcdVertex* extraB)
+                   int* dimA,
+                   hkcdVertex* verticesOfAinA,
+                   int* dimB,
+                   hkcdVertex* verticesOfBinB)
 {
-    *flagsA = cache->flags >> 6;
-    *flagsB = cache->flags & 3;
-    shapeA->unpack(cache, *flagsA, extraA);
-    shapeB->unpack((const unsigned char*)cache + (cache->flags >> 6), *flagsB, extraB);
+    *dimA = cache->flags >> 6;
+    *dimB = cache->flags & 3;
+    shapeA->unpack(cache, *dimA, verticesOfAinA);
+    shapeB->unpack((const unsigned char*)cache + (cache->flags >> 6), *dimB, verticesOfBinB);
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl
 

@@ -151,10 +151,10 @@ struct LocalLocationTree
     LocationData* root;     // 18
 };
 
-uint32_t BSResource_GetInfoAndLocation(void* a, void* b, void* c, LocationData* parent)
+uint32_t BSResource_GetInfoAndLocation(void* apNameText, void* arResult, void* arpLocation, LocationData* apOptionalStart)
 {
-    LocalLocationTree tree(parent);
-    return tree.Handle(a, b, c);
+    LocalLocationTree locs(apOptionalStart);
+    return locs.Handle(apNameText, arResult, arpLocation);
 }
 }   // namespace ns_BSResource_GetInfoAndLocation
 
@@ -1296,11 +1296,11 @@ struct GlobalLocations {
 };
 
 // Dispatches the event to every sink until one stops it.
-uint32_t GlobalLocations::BSResource_GlobalLocations_DoGetInfo_Location(void* event, void* source, void* extra) {
+uint32_t GlobalLocations::BSResource_GlobalLocations_DoGetInfo_Location(void* apPath, void* arResult, void* arpLocation) {
     LockGuard guard(&lock);
     uint32_t result = 1;
     for (Entry* node = sinks; node && result; node = node->pNext) {
-        result = node->sink->ProcessEvent(event, source, extra);
+        result = node->sink->ProcessEvent(apPath, arResult, arpLocation);
     }
     return result;
 }
@@ -1607,13 +1607,13 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" Entry* MemoryManager_Allocate(void* a, uint32_t sz, uint32_t align, uint32_t f);
 
-void GlobalLocations::Insert(Location* val, uint32_t prio) {
+void GlobalLocations::Insert(Location* apLocation, uint32_t auiPriority) {
     BSAutoLock<BSSpinLock> g(lock);
     Entry** prev = &head;
     Entry* found = 0;
     Entry* cur = head;
-    while (cur && cur->prio < prio) {
-        if (cur->val == val) {
+    while (cur && cur->prio < auiPriority) {
+        if (cur->val == apLocation) {
             found = cur;
             *prev = cur->next;
         } else {
@@ -1628,7 +1628,7 @@ void GlobalLocations::Insert(Location* val, uint32_t prio) {
             if (!cur) {
                 break;
             }
-            if (cur->val == val) {
+            if (cur->val == apLocation) {
                 found = cur;
                 *prev = cur->next;
             } else {
@@ -1651,15 +1651,15 @@ void GlobalLocations::Insert(Location* val, uint32_t prio) {
             }
         }
     }
-    if (!val->m08) {
-        if (!val->V8()) {
-            val->m08 = 1;
+    if (!apLocation->m08) {
+        if (!apLocation->V8()) {
+            apLocation->m08 = 1;
         } else {
             insertPos = &tail;
         }
     }
-    found->val = val;
-    found->prio = prio;
+    found->val = apLocation;
+    found->prio = auiPriority;
     found->next = *insertPos;
     *insertPos = found;
 }

@@ -289,7 +289,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140dba280
-void Actor::ConstructorInitialize(bool abAddToProcessLists) {
+void Actor::ConstructorInitialize(bool abAddToProcessList) {
     AutoMemContext memCtx(0x65);
     iFormFlags |= 0x200000;
     pActorMover = 0;
@@ -333,7 +333,7 @@ void Actor::ConstructorInitialize(bool abAddToProcessLists) {
     pCombatController = 0;
     AIProcess* pProc = static_cast<AIProcess*>(MemoryManager::Instance().Allocate(sizeof(AIProcess), 0, false));
     pCurrentProcess = pProc ? new (pProc) AIProcess() : 0;
-    if (abAddToProcessLists) {
+    if (abAddToProcessList) {
         if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bFlag1010 && !pSaveLoadGame->IsFlagBit1Set()) {
             BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(this);
         } else {

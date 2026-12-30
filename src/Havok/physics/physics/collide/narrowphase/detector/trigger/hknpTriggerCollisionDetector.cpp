@@ -267,14 +267,14 @@ public:
 
 void hknpTriggerCollisionDetector::destructCollisionCache(const hknpSimulationThreadContext& tl,
                                                           const hknpModifierSharedData& sharedData,
-                                                          hknpCollisionCache* cache,
+                                                          hknpCollisionCache* cacheToDestruct,
                                                           hknpCollisionCacheStream* childCdCacheStream,
                                                           hknpCollisionCacheStream* childCdCacheStreamPpu,
                                                           hknpCdBodyBase* __restrict cdBodyA,
                                                           hknpCdBodyBase* __restrict cdBodyB,
                                                           hknpCollisionCacheDestructReason::Enum reason)
 {
-    cache->m_triggerStatus = 2;
+    cacheToDestruct->m_triggerStatus = 2;
 
     hknpTriggerVolumeEvent event(cdBodyA->m_body->m_id, cdBodyB->m_body->m_id);
     event.m_status = hknpTriggerVolumeEvent::STATUS_EXITED;

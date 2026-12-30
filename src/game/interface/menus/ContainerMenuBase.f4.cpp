@@ -1676,8 +1676,8 @@ struct ContainerMenuBase {
 };
 
 // Publishes whether the message box is active to the movie.
-void ContainerMenuBase::ContainerMenuBase_SetMessageBoxMode(bool active) {
-    GFxValue value(active);
+void ContainerMenuBase::ContainerMenuBase_SetMessageBoxMode(bool aMessageBoxMode) {
+    GFxValue value(aMessageBoxMode);
     movie->Scaleform_GFx_Value_ObjectInterface_SetMember(root, "messageBoxIsActive", value, (flags & 0x8f) == 0xa);
 }
 }   // namespace ns_ContainerMenuBase_SetMessageBoxMode
@@ -3083,37 +3083,37 @@ struct WeightHandler {
 
 extern WeightHandler* pPlayer_2;
 
-int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInventoryItem0600* item1, uint32_t index1,
-                      BGSInventoryItem0600* item2, uint32_t index2)
+int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInventoryItem0600* apItem1, uint32_t auiStackID1,
+                      BGSInventoryItem0600* apItem2, uint32_t auiStackID2)
 {
     int32_t result = 0;
     {
-        TESForm0600* form = item1->form;
-        TBO_InstanceData* data1 = BGSInventoryItem_GetInstanceData(item1, index1);
+        TESForm0600* form = apItem1->form;
+        TBO_InstanceData* data1 = BGSInventoryItem_GetInstanceData(apItem1, auiStackID1);
         BGSObjectInstance0600 itemInstance1(form, data1);
 
-        form = item2->form;
-        TBO_InstanceData* data2 = BGSInventoryItem_GetInstanceData(item2, index2);
+        form = apItem2->form;
+        TBO_InstanceData* data2 = BGSInventoryItem_GetInstanceData(apItem2, auiStackID2);
         BGSObjectInstance0600 itemInstance2(form, data2);
 
-        float weight1 = TESWeightForm_GetFormWeight(item1->form, itemInstance1.data);
+        float weight1 = TESWeightForm_GetFormWeight(apItem1->form, itemInstance1.data);
         weight1 = (0.0f < weight1) ? weight1 : 0.0f;
 
-        float weight2 = TESWeightForm_GetFormWeight(item2->form, itemInstance2.data);
+        float weight2 = TESWeightForm_GetFormWeight(apItem2->form, itemInstance2.data);
         weight2 = (0.0f < weight2) ? weight2 : 0.0f;
 
-        if (item1->form && BGSInventoryItem_GetStackAt(item1, index1))
+        if (apItem1->form && BGSInventoryItem_GetStackAt(apItem1, auiStackID1))
             {
                 WeightHandler* h = pPlayer_2;
-                TESForm0600* f1 = item1->form;
-                weight1 = h->unk3c8(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(item1, index1)), weight1, 0);
+                TESForm0600* f1 = apItem1->form;
+                weight1 = h->unk3c8(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), weight1, 0);
             }
 
-        if (item1->form && BGSInventoryItem_GetStackAt(item1, index2))
+        if (apItem1->form && BGSInventoryItem_GetStackAt(apItem1, auiStackID2))
             {
                 WeightHandler* h = pPlayer_2;
-                TESForm0600* f2 = item2->form;
-                weight2 = h->unk3c8(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(item2, index2)), weight2, 0);
+                TESForm0600* f2 = apItem2->form;
+                weight2 = h->unk3c8(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), weight2, 0);
             }
 
         if (weight2 > weight1) result = 1; else result = (weight1 > weight2) ? -1 : 0;
@@ -4433,17 +4433,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_3e64961e(manager, &pair);
         }
     }
@@ -4491,17 +4491,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_d8c9897b(manager, &pair);
         }
     }
@@ -4549,17 +4549,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_26f6d9d0(manager, &pair);
         }
     }

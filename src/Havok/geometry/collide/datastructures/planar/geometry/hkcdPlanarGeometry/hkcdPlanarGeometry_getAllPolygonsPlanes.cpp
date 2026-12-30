@@ -72,15 +72,15 @@ public:
 };
 
 // src: known decorated symbol at 0x141f06ac0
-void hkcdPlanarGeometry::getAllPolygonsPlanes(const hkArray<PolygonId>& polygonIds, hkArray<PlaneId>& planesOut,
-                                           bool includeBoundaryPlanes) const
+void hkcdPlanarGeometry::getAllPolygonsPlanes(const hkArray<PolygonId>& polygonsIn, hkArray<PlaneId>& planesOut,
+                                           bool collectBoundaryPlanes) const
 {
     const hkUint32 planeMask = (1u << hkcdPlanarGeometryPrimitives::NUM_BITS_PLANE_ID) - 1;
     planesOut.setSize(0);
-    for (int i = polygonIds.getSize() - 1; i >= 0; --i) {
-        const PolygonId id = polygonIds[i];
+    for (int i = polygonsIn.getSize() - 1; i >= 0; --i) {
+        const PolygonId id = polygonsIn[i];
         const hkUint32* polygon = m_polygons->getPolygon(id);
-        const int numBounds = includeBoundaryPlanes ? m_polygons->getNumBoundaryPlanes(id) : 0;
+        const int numBounds = collectBoundaryPlanes ? m_polygons->getNumBoundaryPlanes(id) : 0;
         PlaneId* planes = planesOut.expandBy(numBounds + 1);
         for (int j = numBounds - 1; j >= 0; --j) {
             planes[j] = PlaneId(polygon[PolygonCollection::FIRST_BOUNDARY_PLANE +

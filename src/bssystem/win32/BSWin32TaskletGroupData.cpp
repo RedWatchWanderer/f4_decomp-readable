@@ -109,10 +109,10 @@ void BSWin32TaskletManager_ProcessTasklet(BSWin32TaskletManager* manager, BSWin3
 
 // src: RTTI (slot 1 of BSWin32TaskletGroupData's vtable); the function's name is not known. Waits for the group's
 // tasklets (helping to run them, or blocking on the done event), then marks the group finished and idle.
-void BSWin32TaskletGroupData_WaitForCompletion(BSWin32TaskletGroupData* group, bool help)
+void BSWin32TaskletGroupData_WaitForCompletion(BSWin32TaskletGroupData* group, bool abPoll)
 {
     if (group->uiCompleted != group->uiAttached) {
-        if (help) {
+        if (abPoll) {
             do {
                 BSWin32TaskletManager_ProcessTasklet(BSWin32TaskletManager_QWin32Instance(), group, 0);
             } while (group->uiCompleted != group->uiAttached);
@@ -138,14 +138,14 @@ struct BSWin32TaskletGroupData {
     uint32_t uiCompleted;
 };
 
-extern "C" void BSWin32TaskletGroupData_ForceProcess(BSWin32TaskletGroupData* self, float arg)
+extern "C" void BSWin32TaskletGroupData_ForceProcess(BSWin32TaskletGroupData* self, float afTimeInMS)
 {
     uint32_t eax = self->uiAttached;
     if (self->uiCompleted == eax) {
         return;
     }
     void* rdi = BSPrecisionTimer_GetTimer();
-    float f = BSPrecisionTimer_fFrequencyMS * arg;
+    float f = BSPrecisionTimer_fFrequencyMS * afTimeInMS;
     int64_t rsi = static_cast<int64_t>(f);
     uint32_t edx = self->uiAttached;
     while (self->uiCompleted != edx) {

@@ -36,9 +36,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBufferDefinition(Object* apArg1)
+void cleanupLoadedObjecthclBufferDefinition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBufferDefinition
 
@@ -61,12 +61,12 @@ struct TempDefinition {
 // Produces the vtable pointer the class registration stores.  src: reasoned name
 void* getVtablehclBufferDefinition()
 {
-    TempDefinition temp;
-    temp.vtable = hclBufferDefinition_vftable;
+    TempDefinition u;
+    u.vtable = hclBufferDefinition_vftable;
 
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(temp.storage, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.storage, 0);
 
-    return temp.vtable;
+    return u.vtable;
 }
 }   // namespace ns_getVtablehclBufferDefinition
 

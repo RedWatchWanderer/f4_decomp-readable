@@ -82,7 +82,7 @@ void hkbBehaviorGraph_deleteOnDeactivate();void hkbBehaviorGraph_clearAllJobs();
 void hkbBehaviorGraph::hkbBehaviorGraph_dtor(){
  vtable=hkbBehaviorGraph_vftable;
  if(pe0&&!p118){__int64 n=pe0->count;for(__int64 i=0;i<n;++i){TypedRef* p=pe0->data[i]->target;if(p->kind==2)p->Drop();}}
- if(pc0){Reset(pc0);if(pd8){LocalArray local;pd8->hkbUtils_collectNodesLeafFirst(this,8,&local);for(__int64 i=0,n=local.count;i<n;++i)local.data[i].object->Delete(0);local.Clear();void* result;hkDeepCopier_freeDeepCopy(&result,pd8);}}
+ if(pc0){Reset(pc0);if(pd8){LocalArray nodeInfo;pd8->hkbUtils_collectNodesLeafFirst(this,8,&nodeInfo);for(__int64 i=0,n=nodeInfo.count;i<n;++i)nodeInfo.data[i].object->Delete(0);nodeInfo.Clear();void* result;hkDeepCopier_freeDeepCopy(&result,pd8);}}
  if(m_pseudoRandomGenerator)PoolFree(m_pseudoRandomGenerator,8);
  hkbBehaviorGraph_setEventIdMap(0);hkbBehaviorGraph_setAttributeIdMap(0);hkbBehaviorGraph_setVariableIdMap(0);hkbBehaviorGraph_setCharacterPropertyIdMap(0);hkbBehaviorGraph_setData(0);hkbBehaviorGraph_setGlobalTransitionData(0);hkbBehaviorGraph_deleteOnDeactivate();
  if(p110)p110->Drop();
@@ -1087,10 +1087,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaDefaultAnimationControl_operator_new(unsigned long long value)
+void hkaDefaultAnimationControl_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaDefaultAnimationControl_operator_new
 
@@ -1117,10 +1117,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbBehaviorGraph_operator_new(unsigned long long value)
+void hkbBehaviorGraph_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbBehaviorGraph_operator_new
 
@@ -1163,10 +1163,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbNodeInternalStateInfo_operator_new(unsigned long long value)
+void hkbNodeInternalStateInfo_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbNodeInternalStateInfo_operator_new
 
@@ -1193,10 +1193,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbReferencedGeneratorSyncInfo_operator_new(unsigned long long value)
+void hkbReferencedGeneratorSyncInfo_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbReferencedGeneratorSyncInfo_operator_new
 
@@ -1223,10 +1223,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbVariableValueSet_operator_new_hkbBehaviorGraph(unsigned long long value)
+void hkbVariableValueSet_operator_new_hkbBehaviorGraph(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbVariableValueSet_operator_new_hkbBehaviorGraph
 
@@ -1609,13 +1609,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkPseudoRandomGenerator_operator_delete(int64_t argument1)
+void hkPseudoRandomGenerator_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -1627,13 +1627,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkRefVariant_operator_delete(int64_t argument1)
+void hkRefVariant_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -2311,14 +2311,14 @@ public:
 };
 
 template <>
-void hkArrayBase<hkbNodeChildInfo>::append(hkMemoryAllocator& alloc, const hkbNodeChildInfo* t, int numtoinsert) {
+void hkArrayBase<hkbNodeChildInfo>::append(hkMemoryAllocator& alloc, const hkbNodeChildInfo* a, int numtoinsert) {
     int newSize = m_size + numtoinsert;
     if (newSize > getCapacity()) {
         _reserve(alloc, newSize);
     }
     hkbNodeChildInfo* dst = m_data + m_size;
     for (int i = 0; i < numtoinsert; ++i) {
-        ::new (dst + i) hkbNodeChildInfo(t[i]);
+        ::new (dst + i) hkbNodeChildInfo(a[i]);
     }
     m_size = newSize;
 }
@@ -2338,14 +2338,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbNodeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbNodeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2366,14 +2366,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbBehaviorGraph_GlobalTransitionData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbBehaviorGraph_GlobalTransitionData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2394,14 +2394,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbGenerateNodesJob_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbGenerateNodesJob_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2422,14 +2422,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbGeneratorOutput_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbGeneratorOutput_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2450,14 +2450,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbNode_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbNode_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2478,14 +2478,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbStateListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbStateListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2507,10 +2507,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2608,10 +2608,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2633,9 +2633,9 @@ public:
     void _insertAt(hkMemoryAllocator& allocator, int index, const short* source, int count);
 };
 
-void hkArrayBase_short_insertAt_hkbBehaviorGraph(hkArrayBase<short>* object, hkMemoryAllocator& allocator, int index, const short& value)
+void hkArrayBase_short_insertAt_hkbBehaviorGraph(hkArrayBase<short>* object, hkMemoryAllocator& alloc, int i, const short& t)
 {
-    object->_insertAt(allocator, index, &value, 1);
+    object->_insertAt(alloc, i, &t, 1);
 }
 }   // namespace ns_hkArrayBase_short_insertAt_hkbBehaviorGraph
 
@@ -2652,9 +2652,9 @@ public:
     void _spliceInto(hkMemoryAllocator& allocator, int index, int count, const T* values, int numValues);
 };
 
-void hkArrayBase_short_insertAt_hkbBehaviorGraph_2(hkArrayBase<short>* object, hkMemoryAllocator& allocator, int index, const short* values, int numValues)
+void hkArrayBase_short_insertAt_hkbBehaviorGraph_2(hkArrayBase<short>* object, hkMemoryAllocator& alloc, int index, const short* p, int numtoinsert)
 {
-    object->_spliceInto(allocator, index, 0, values, numValues);
+    object->_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 }   // namespace ns_hkArrayBase_short_insertAt_hkbBehaviorGraph_2
 
@@ -3261,11 +3261,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -3361,13 +3361,13 @@ public:
 
 // src: PC_PDB_2019 0x1417480f0
 template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& t)
+void hkArray<T, A>::pushBack(const T& e)
 {
 	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
 	T* p = &m_data[m_size];
 	if (p)
-		*p = t;
+		*p = e;
 	++m_size;
 }
 
@@ -3409,14 +3409,14 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, UShortArray* array, uint32_t allocatorTag);
 
-void hkbBehaviorGraph::relinquishUniqueIdForTransitionEffect(uint16_t value)
+void hkbBehaviorGraph::relinquishUniqueIdForTransitionEffect(uint16_t id)
 {
     UShortArray* array = &m_uniqueIdPool;
 
     if (array->count == (array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 2);
 
-    array->data[(int64_t)(int32_t)array->count] = value;
+    array->data[(int64_t)(int32_t)array->count] = id;
     array->count++;
 }
 }   // namespace ns_hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect
@@ -3902,15 +3902,15 @@ struct ValueData {
 
 void hkbBehaviorGraph_handleEventInternal(void* context, hkbContext* check, ValueData* data);
 
-void hkbBehaviorGraph_handleEvent(hkbBehaviorGraph* context, hkbContext* check, ValueData* source)
+void hkbBehaviorGraph_handleEvent(hkbBehaviorGraph* context, hkbContext* check, ValueData* e)
 {
     if (check->m_behavior != 0)
         return;
 
     ValueData data;
-    data.unk00 = source->unk00;
-    data.unk08 = source->unk08;
-    data.unk10 = source->unk10;
+    data.unk00 = e->unk00;
+    data.unk08 = e->unk08;
+    data.unk10 = e->unk10;
     hkbBehaviorGraph_handleEventInternal(context, check, &data);
 }
 }   // namespace ns_hkbBehaviorGraph_handleEvent
@@ -4129,9 +4129,9 @@ extern int hkMemoryRouter_s_memoryRouter;
 void* hkbBehaviorGraph_ctor(void*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 
-void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* apArg2)
+void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
-    Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
+    Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior));
     void* result2 = result->m58->vf1(0x1b0);
     void* value5;
     if (result2 != 0)
@@ -4145,7 +4145,7 @@ void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* apArg2)
     }
     if ((apArg1->m_userData != 0 && value5 != 0) && IBehaviorGraphSymbolSwapSingleton_pInstance != 0)
     {
-        IBehaviorGraphSymbolSwapSingleton_pInstance->vf1(apArg2, apArg1, value5);
+        IBehaviorGraphSymbolSwapSingleton_pInstance->vf1(rootBehavior, apArg1, value5);
     }
     return value5;
 }

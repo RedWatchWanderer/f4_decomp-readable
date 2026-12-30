@@ -274,10 +274,10 @@ struct hkaDefaultAnimationControl {
     hkaAnimationBinding* m_binding_m_pntr;
 };
 
-void hkaDefaultAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
+void hkaDefaultAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int maxNumTransformTracks, hkQsTransformf* transformTracksOut, unsigned int maxNumFloatTracks, float* floatTracksOut)
 {
     hkaAnimation* dispatcher = object->m_binding_m_pntr->m_animation;
-    dispatcher->samplePartialTracks(object->m_localTime, trackCount, transforms, count, weights);
+    dispatcher->samplePartialTracks(object->m_localTime, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut);
 }
 }   // namespace ns_hkaDefaultAnimationControl_samplePartialTracks
 
@@ -803,14 +803,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

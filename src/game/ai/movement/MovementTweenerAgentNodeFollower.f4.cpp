@@ -389,11 +389,11 @@ struct MovementTweenerAgentNodeFollower
     BSReadWriteLock lock;           // 0x20
 };
 
-void MovementTweenerAgentNodeFollower::SetFollowNode(RefObj** pNew)
+void MovementTweenerAgentNodeFollower::SetFollowNode(RefObj** aspNodeToFollow)
 {
     BSAutoWriteLock guard(&lock);
     RefObj* old = target;
-    RefObj* neu = *pNew;
+    RefObj* neu = *aspNodeToFollow;
     if (old != neu)
     {
         if (neu)

@@ -80,9 +80,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureFlightGrab_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureFlightGrab_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -105,9 +105,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureFlightGrab_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureFlightGrab_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -423,35 +423,35 @@ void* BGSProcedureFlightGrab_UpdateExecState(void*, BGSProcessContext*, BGSVisit
 void* TaskQueueInterface_QueueActorSetPosition(void*, void*, void*, void*, float, unsigned char, unsigned char);
 void* Actor_StartFlight(void*, int);
 
-void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* apArg2, BGSVisitProceduresInitActorLocation* apArg3)
+void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* arContext, BGSVisitProceduresInitActorLocation* apArg3)
 {
     Object4* tmp;
-    StackObj40 tmp2;
+    StackObj40 elevatedPos;
     if (apArg3->bLookingForSafePos != 0)
     {
         apArg3->bAllowMovingToSafePos = 0;
         return;
     }
-    Object3* value = apArg2->rExecState;
-    BGSProcedureFlightGrab_UpdateExecState(apArg1, apArg2, apArg3);
+    Object3* value = arContext->rExecState;
+    BGSProcedureFlightGrab_UpdateExecState(apArg1, arContext, apArg3);
     tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&value->m8, &tmp);
-    unsigned __int64 value23 = (unsigned __int64)apArg2;
+    unsigned __int64 value23 = (unsigned __int64)arContext;
     void* value24 = tmp;
     if (tmp != 0)
     {
-        Actor* value5 = apArg2->rParams->rProcessingActor;
+        Actor* value5 = arContext->rParams->rProcessingActor;
         Object6* value8 = (Object6*)tmp;
-        tmp2.m0 = tmp->md0;
-        tmp2.m4 = tmp->md4;
-        tmp2.m8 = tmp->md8 + 1e+03f;
+        elevatedPos.m0 = tmp->md0;
+        elevatedPos.m4 = tmp->md4;
+        elevatedPos.m8 = tmp->md8 + 1e+03f;
 
-        TESObjectREFR_SetLocationOnReference(value5, &tmp2);
+        TESObjectREFR_SetLocationOnReference(value5, &elevatedPos);
         void* value10 = value8->mb8;
         void* result4 = TESObjectREFR_GetWorldSpace(value8);
         void* value12 = TaskQueueInterface_pInstance;
         float result5 = value5->GetHeading();
-        TaskQueueInterface_QueueActorSetPosition(value12, value5, value10, &tmp2, result5, 0, 0);
+        TaskQueueInterface_QueueActorSetPosition(value12, value5, value10, &elevatedPos, result5, 0, 0);
         Actor_StartFlight(value5, 2);
         TESObjectREFR_MoveRefToNewSpace(value5, value10, result4);
         union { Object6* value19; unsigned char pad_1[4]; }; value19 = value8;
@@ -704,16 +704,16 @@ struct BGSProcedureFlightGrabExecState {
     uint8_t bGrabStarted;
 };
 
-extern "C" void BGSProcedureFlightGrabExecState_CleanUp(BGSProcedureFlightGrabExecState* self, void** arg)
+extern "C" void BGSProcedureFlightGrabExecState_CleanUp(BGSProcedureFlightGrabExecState* self, void** arContext)
 {
     if (self->bInitInFlight != 0 || self->bGrabStarted != 0) {
-        void* obj = *arg;
+        void* obj = *arContext;
         void** vtbl = *reinterpret_cast<void***>(obj);
         void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(obj);
         if (rax != nullptr) {
             self->bInitInFlight = 0;
             self->bGrabStarted = 0;
-            Actor_StartFlight(*arg, 2);
+            Actor_StartFlight(*arContext, 2);
         }
     }
     void* ptr = self->spPathRequest;
@@ -939,15 +939,15 @@ public:
     bool flagB;                     // 0x19
 };
 
-void BGSProcedureFlightGrabExecState::LoadGame(Stream* stream) throw()
+void BGSProcedureFlightGrabExecState::LoadGame(Stream* apLoadGameBuffer) throw()
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, base);
-    uint64_t storage[2];
-    Reader* reader = (Reader*)storage;
-    PathingStreamLoadGame_ctor(storage, stream);
-    PathingRequest* loaded = 0;
-    reader->ReadObject(&loaded);
-    PathingRequest* p = loaded;
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, base);
+    uint64_t stream[2];
+    Reader* reader = (Reader*)stream;
+    PathingStreamLoadGame_ctor(stream, apLoadGameBuffer);
+    PathingRequest* sprequest = 0;
+    reader->ReadObject(&sprequest);
+    PathingRequest* p = sprequest;
     PathingRequest* old = object;
     if (p != old)
     {
@@ -957,12 +957,12 @@ void BGSProcedureFlightGrabExecState::LoadGame(Stream* stream) throw()
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->Delete(1);
     }
-    BGSLoadGameBuffer_LoadDataEndian(stream, &flagA, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &flagB, 1, 1);
-    PathingRequest* last = loaded;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &flagA, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &flagB, 1, 1);
+    PathingRequest* last = sprequest;
     if (last && _InterlockedDecrement(&last->refCount) == 0)
         last->Delete(1);
-    PathingStreamLoadGame_dtor(storage);
+    PathingStreamLoadGame_dtor(stream);
 }
 }   // namespace ns_BGSProcedureFlightGrabExecState_LoadGame
 
@@ -1017,9 +1017,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureFlightGrab_lambda_769b800b_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureFlightGrab_lambda_769b800b_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1031,9 +1031,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureFlightGrab_lambda_71224f94_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureFlightGrab_lambda_71224f94_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1045,9 +1045,9 @@ namespace ns_BGSProcedureFlightGrab_lambda_dc1428d4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureFlightGrab_lambda_dc1428d4_operator_call(void*, void** handle)
+bool BGSProcedureFlightGrab_lambda_dc1428d4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_dc1428d4_operator_call
@@ -1059,9 +1059,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureFlightGrab_lambda_dc1428d4_helper_func_cdecl(void* const& item)
+bool BGSProcedureFlightGrab_lambda_dc1428d4_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_dc1428d4_helper_func_cdecl
@@ -1073,10 +1073,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureFlightGrab_lambda_bc558ebe_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureFlightGrab_lambda_bc558ebe_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1093,10 +1093,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureFlightGrab_lambda_bc558ebe_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureFlightGrab_lambda_bc558ebe_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1119,10 +1119,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureFlightGrab_lambda_31664758_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureFlightGrab_lambda_31664758_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_31664758_operator_call
@@ -1152,10 +1152,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_1a938e01_operator_call
@@ -1168,9 +1168,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* pOld = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->iRefCount);
@@ -1189,9 +1189,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyAction(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyAction(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* pOld = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->iRefCount);
@@ -1216,11 +1216,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterCreator<BGSProcedureFlightGrab, BSTCreateFactoryManager<...>> (constructor): registers the
 // creator under its name with the procedure factory manager.
-const void** AutoRegisterCreator_BGSProcedureFlightGrab(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureFlightGrab(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureFlightGrab;
     return creator;
 }
@@ -1237,11 +1237,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFlightGrab(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFlightGrab(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrab
@@ -1599,9 +1599,9 @@ void BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy(void*, IProcedu
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes {
 extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFlightGrabParamTypes_2[index].type;
+    return kProcedureFlightGrabParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes
 
@@ -1609,9 +1609,9 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes(const 
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes {
 extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFlightGrabParamTypes_2[index].name;
+    return kProcedureFlightGrabParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes
 
@@ -1649,9 +1649,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFlightGrabParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureFlightGrabParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes
 
@@ -1736,10 +1736,10 @@ struct PathingRequestFly
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release(PathingRequestFly* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release(PathingRequestFly* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release
 
@@ -1752,10 +1752,10 @@ struct PathingRequestFlyAction
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release(PathingRequestFlyAction* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release(PathingRequestFlyAction* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release
 
@@ -1767,7 +1767,7 @@ struct PathingRequestFlyAction {
     void SetActionType(int v);
 };
 
-void PathingRequestFlyAction::SetActionType(int v) { eActionType = v; }
+void PathingRequestFlyAction::SetActionType(int aeActionType) { eActionType = aeActionType; }
 }   // namespace ns_PathingRequestFlyAction_SetActionType
 
 // @f4 0x1406da380
@@ -1780,9 +1780,9 @@ struct BGSVisitProceduresInitActorLocation
 };
 
 // Sets the 8-bit field at offset 0x20.
-void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool value)
+void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool abAllowMovingToSafePos)
 {
-    bAllowMovingToSafePos = value;
+    bAllowMovingToSafePos = abAllowMovingToSafePos;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos
 
@@ -1806,9 +1806,9 @@ struct PathingRequestFly
 };
 
 // Sets the value.
-void PathingRequestFly::PathingRequestFly_SetRef(const uint32_t& value)
+void PathingRequestFly::PathingRequestFly_SetRef(const uint32_t& ahRef)
 {
-    this->hRef = value;
+    this->hRef = ahRef;
 }
 }   // namespace ns_PathingRequestFly_SetRef
 
@@ -1823,9 +1823,9 @@ struct PathingRequestFlyAction
 };
 
 // Sets the value.
-void PathingRequestFlyAction::PathingRequestFlyAction_SetTarget(const uint32_t& value)
+void PathingRequestFlyAction::PathingRequestFlyAction_SetTarget(const uint32_t& ahTarget)
 {
-    this->hTarget = value;
+    this->hTarget = ahTarget;
 }
 }   // namespace ns_PathingRequestFlyAction_SetTarget
 

@@ -29,16 +29,16 @@ void hkgpConvexHull_BuildConfig_ctor(Options* self) throw();
 int hkgpConvexHull_build_hkStridedVertices(Stream* self, void* a, Options* options);
 void hkgpConvexHull_generateGeometry(Stream* self, int a, void* b, int c, bool d);
 
-void hkGeometryUtility_createConvexGeometry(void* first, void* second)
+void hkGeometryUtility_createConvexGeometry(void* stridedVertsIn, void* geometryOut)
 {
-    Stream stream;
-    hkgpConvexHull_ctor(&stream);
-    Options options;
-    hkgpConvexHull_BuildConfig_ctor(&options);
-    options.flag = 1;
-    if (hkgpConvexHull_build_hkStridedVertices(&stream, first, &options) != -1)
-        hkgpConvexHull_generateGeometry(&stream, 1, second, -1, true);
-    hkgpConvexHull_dtor(&stream);
+    Stream hull;
+    hkgpConvexHull_ctor(&hull);
+    Options config;
+    hkgpConvexHull_BuildConfig_ctor(&config);
+    config.flag = 1;
+    if (hkgpConvexHull_build_hkStridedVertices(&hull, stridedVertsIn, &config) != -1)
+        hkgpConvexHull_generateGeometry(&hull, 1, geometryOut, -1, true);
+    hkgpConvexHull_dtor(&hull);
 }
 }   // namespace ns_hkGeometryUtility_createConvexGeometry
 
@@ -95,16 +95,16 @@ void hkgpConvexHull_dtor(hkgpConvexHull* hull);
 // Builds a convex hull over a vertex list: constructs the hull and its settings block, runs the build
 // step (result -1 means the build failed and the post-processing and copy are skipped), then copies
 // the hull's result into the caller's output list. The hull object is released on both paths.
-void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* points, hkGeometry& desc, HullPointList* out) {
+void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* stridedVertsIn, hkGeometry& geometryOut, HullPointList* planeEquationsOut) {
     hkgpConvexHull hull;
-    HullSettings settings;
+    HullSettings config;
     hkgpConvexHull_ctor(&hull);
-    hkgpConvexHull_BuildConfig_ctor(&settings);
-    settings.flag = 1;
-    if (hkgpConvexHull_build_hkStridedVertices(&hull, points, &settings) != -1) {
-        hkgpConvexHull_generateGeometry(&hull, 1, &desc, -1, true);
+    hkgpConvexHull_BuildConfig_ctor(&config);
+    config.flag = 1;
+    if (hkgpConvexHull_build_hkStridedVertices(&hull, stridedVertsIn, &config) != -1) {
+        hkgpConvexHull_generateGeometry(&hull, 1, &geometryOut, -1, true);
         hkgpConvexHull_buildIndices(&hull, 0.99998999f, false);
-        hkgpConvexHull_fetchPlanes(&hull, out);
+        hkgpConvexHull_fetchPlanes(&hull, planeEquationsOut);
     }
     hkgpConvexHull_dtor(&hull);
 }
@@ -114,10 +114,10 @@ void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* points, hkGeo
 namespace ns_hkGeometryUtility_createVerticesFromPlaneEquations {
 extern void hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(void*, void*, void*);
 
-void hkGeometryUtility_createVerticesFromPlaneEquations(void* a, void* b)
+void hkGeometryUtility_createVerticesFromPlaneEquations(void* planeEquationsIn, void* vertsOut)
 {
     BSSpinLock lock;
-    hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(&lock, a, b);
+    hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(&lock, planeEquationsIn, vertsOut);
 }
 }   // namespace ns_hkGeometryUtility_createVerticesFromPlaneEquations
 
@@ -161,7 +161,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkGeometryUtility_createConvexGeometry(void*, void*);
 void hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(void*, void*, void*);
 
-void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, hkGeometry& apArg2)
+void hkGeometryUtility_createGeometryFromPlaneEquations(void* planeEquationsIn, hkGeometry& geometryOut)
 {
     __int64 tmp;
     StackObj20 verts;
@@ -169,19 +169,19 @@ void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, hkGeometry
     verts.mc = 0x80000000;
     verts.m0 = 0;
     verts.m8 = 0;
-    hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(&tmp, apArg1, &verts);
+    hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(&tmp, planeEquationsIn, &verts);
     int count = verts.m8;
     if (count > 0)
     {
         stridedVertices.m0 = verts.m0;
         stridedVertices.m8 = count;
         stridedVertices.mc = 0x10;
-        hkGeometryUtility_createConvexGeometry(&stridedVertices, &apArg2);
+        hkGeometryUtility_createConvexGeometry(&stridedVertices, &geometryOut);
     }
     else
     {
-        apArg2.m_triangles_m_size = 0;
-        apArg2.m_vertices_m_size = 0;
+        geometryOut.m_triangles_m_size = 0;
+        geometryOut.m_vertices_m_size = 0;
     }
     unsigned int capacity = verts.mc;
     verts.m8 = 0;
@@ -725,10 +725,10 @@ struct ThreadContext {
 void* hkMemoryRouter_alignedAlloc(void* allocator, unsigned int size, unsigned int alignment);
 
 // src: Windows import (TlsGetValue); allocates count 16-byte items with the alignment from this thread allocator. Name unknown.
-void* hkAlignedAllocate_hkVector4f(unsigned int alignment, unsigned int count)
+void* hkAlignedAllocate_hkVector4f(unsigned int alignment, unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return hkMemoryRouter_alignedAlloc(context->allocator, count << 4, alignment);
+    return hkMemoryRouter_alignedAlloc(context->allocator, numberOfObjects << 4, alignment);
 }
 }   // namespace ns_hkAlignedAllocate_hkVector4f
 
@@ -743,9 +743,9 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-void hkAlignedDeallocate_hkVector4f(void* p) {
+void hkAlignedDeallocate_hkVector4f(void* ptr) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_alignedFree(r->m_heap, p);
+    hkMemoryRouter_alignedFree(r->m_heap, ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_hkVector4f
 
@@ -769,9 +769,9 @@ struct hkMemoryRouter {
 
 struct hkVector4f { uint64_t d[2]; };
 
-hkVector4f* hkAllocateStack_hkVector4f(int numElems) {
+hkVector4f* hkAllocateStack_hkVector4f(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(hkVector4f)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(hkVector4f)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -807,15 +807,15 @@ struct hkVector4f {
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hkVector4f(hkVector4f* block, int count)
+void hkDeallocateStack_hkVector4f(hkVector4f* ptr, int n)
 {
-    int size = (count * (int)sizeof(hkVector4f) + 0x7f) & ~0x7f;
+    int size = (n * (int)sizeof(hkVector4f) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
-    if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
-        heap->top = (char*)block;
+    if (size <= heap->limit && (char*)ptr + aligned == heap->top && heap->base != (char*)ptr)
+        heap->top = (char*)ptr;
     else
-        hkLifoAllocator_slowBlockFree(heap, block, aligned);
+        hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hkVector4f
 
@@ -824,7 +824,7 @@ namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor {
 // Reference: saved FNV Havok typed array allocation/copy helper; target initializes an inline four-element buffer before copying.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor {__m128* data;int count,capacity;__m128 inlineData[4];SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor(const SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor&);};
-SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor::SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor(const SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor& other):data(inlineData),count(0),capacity(0x80000004){if(other.count>4){int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=other.count;count=n;__m128* d=data;const __m128* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];}
+SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor::SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor(const SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor& a):data(inlineData),count(0),capacity(0x80000004){if(a.count>4){int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];}
 }   // namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor
 
 // @f4 0x1416a1f10
@@ -960,7 +960,7 @@ namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign {
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Array {__m128* data;int count,capacity;Array& hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const Array&);};
-Array& Array::hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=other.count;count=n;__m128* d=data;const __m128* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+Array& Array::hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x1416a2390
@@ -969,7 +969,7 @@ namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assig
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Array {__m128* data;int count,capacity;Array& hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign(const Array&);};
-Array& Array::hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign(const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=other.count;count=n;__m128* d=data;const __m128* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+Array& Array::hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x1416a2440
@@ -994,24 +994,24 @@ struct VectorArray
     VectorArray& hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_operator_assign(const VectorArray& source);
 };
 
-VectorArray& VectorArray::hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_operator_assign(const VectorArray& source)
+VectorArray& VectorArray::hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_operator_assign(const VectorArray& a)
 {
     HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     const int32_t capacity = capacityAndFlags & 0x3fffffff;
-    if (capacity < source.size)
+    if (capacity < a.size)
     {
         if (capacityAndFlags >= 0)
             allocator->BufFree(data, capacity * static_cast<int>(sizeof(*data)));
 
-        int bytes = source.size * static_cast<int>(sizeof(*data));
+        int bytes = a.size * static_cast<int>(sizeof(*data));
         data = static_cast<__m128*>(allocator->BufAlloc(bytes));
         capacityAndFlags = bytes / static_cast<int>(sizeof(*data));
     }
 
-    const int32_t count = source.size;
+    const int32_t count = a.size;
     __m128* destination = data;
     size = count;
-    const __m128* origin = source.data;
+    const __m128* origin = a.data;
     for (int32_t i = 0; i < count; ++i)
         destination[i] = origin[i];
     return *this;
@@ -1045,7 +1045,7 @@ struct ArrayAllocator {
 };
 
 // Appends `count` uninitialised elements and returns the first of them.
-hkVector4f* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
+hkVector4f* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* alloc, int count)
 {
     int oldSize = size;
     int needed = oldSize + count;
@@ -1055,7 +1055,7 @@ hkVector4f* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
         if (needed < grown)
             needed = grown;
         ArrayAllocator allocator;
-        allocator.hkArrayUtil_reserve(heap, this, needed, sizeof(hkVector4f));
+        allocator.hkArrayUtil_reserve(alloc, this, needed, sizeof(hkVector4f));
     }
     size += count;
     return data + oldSize;
@@ -1066,11 +1066,11 @@ hkVector4f* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
 namespace ns_hkArrayBase_hkVector4f_copyFromArray {
 struct hkMemoryAllocator;struct Vtable {void* slots[3];void* (*Allocate)(hkMemoryAllocator*,int&);void (*Free)(hkMemoryAllocator*,void*,int);};struct hkMemoryAllocator{Vtable* vtable;void* Allocate(int& n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};
 struct Array{__m128* data;int count,capacity;Array& hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator&,const Array&);};
-Array& Array::hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator& allocator,const Array& other){
+Array& Array::hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator& alloc,const Array& a){
  int cap=capacity&0x3fffffff;
- if(cap<other.count){if(capacity>=0)allocator.Free(data,cap*16);int bytes=other.count*16;data=(__m128*)allocator.Allocate(bytes);capacity=bytes/16;}
- int n=other.count;count=n;
- __m128* destination=data;const __m128* source=other.data;
+ if(cap<a.count){if(capacity>=0)alloc.Free(data,cap*16);int bytes=a.count*16;data=(__m128*)alloc.Allocate(bytes);capacity=bytes/16;}
+ int n=a.count;count=n;
+ __m128* destination=data;const __m128* source=a.data;
  for(int i=0;i<n;++i)destination[i]=source[i];
  return *this;
 }

@@ -76,9 +76,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_ActorValueOwner_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool Actor_ActorValueOwner_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -100,10 +100,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Actor_ActorValueOwner_lambda_4b841932_operator_call(void* context, Entry** item)
+bool Actor_ActorValueOwner_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -122,9 +122,9 @@ Owner* DragonSoulGained_QEventSource(Object* object);
 void BSTEventSource_DragonSoulGained_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DragonSoulGained_RegisterSink(Object* object)
+void DragonSoulGained_RegisterSink(Object* apSink)
 {
-    BSTEventSource_DragonSoulGained_Event_RegisterSink(DragonSoulGained_QEventSource(object), object);
+    BSTEventSource_DragonSoulGained_Event_RegisterSink(DragonSoulGained_QEventSource(apSink), apSink);
 }
 }   // namespace ns_DragonSoulGained_RegisterSink
 
@@ -136,9 +136,9 @@ Owner* DragonSoulGained_QEventSource(Object* object);
 void BSTEventSource_DragonSoulGained_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DragonSoulGained_UnregisterSink(Object* object)
+void DragonSoulGained_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_DragonSoulGained_Event_UnregisterSink(DragonSoulGained_QEventSource(object), object);
+    BSTEventSource_DragonSoulGained_Event_UnregisterSink(DragonSoulGained_QEventSource(apSink), apSink);
 }
 }   // namespace ns_DragonSoulGained_UnregisterSink
 
@@ -400,13 +400,13 @@ public:
     AIProcess* currentProcess;  // 300
 };
 
-void Actor::RestoreStamina(float delta)
+void Actor::RestoreStamina(float afSecondsElapsed)
 {
-    bool delayed = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, delta);
+    bool delayed = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
     if (currentProcess && currentProcess->GetRegenStamina() && !delayed) {
         if (!actorState.DoGetSprinting() || IsOnMount()) {
             if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1a5) {
-                HandleRestoreActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, delta);
+                HandleRestoreActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
             }
         }
     }
@@ -469,16 +469,16 @@ public:
     AIProcess* currentProcess;  // 300
 };
 
-void Actor::RestoreActionPoints(float delta)
+void Actor::RestoreActionPoints(float afSecondsElapsed)
 {
     // Q14: the delay check takes the value through a named reference (keeps the process pointer in rcx)
     const ActorValueInfo& delayInfo = *BSTSingletonImplicit<ActorValue>::QInstance().actionPoints;
-    bool delayed = UpdateRegenDelay(delayInfo, delta);
+    bool delayed = UpdateRegenDelay(delayInfo, afSecondsElapsed);
     if (currentProcess && currentProcess->GetRegenAP() && !delayed) {
         const ActorValueInfo& info = *BSTSingletonImplicit<ActorValue>::QInstance().actionPoints;
         float rate = GetRestoreActorValueRate(info);
         if (rate > 0.0f) {
-            actorValueOwner.RestoreActorValue(info, rate * delta);
+            actorValueOwner.RestoreActorValue(info, rate * afSecondsElapsed);
         }
     }
 }
@@ -540,16 +540,16 @@ public:
     AIProcess* currentProcess;  // 300
 };
 
-void Actor::RestoreRads(float delta)
+void Actor::RestoreRads(float afSecondsElapsed)
 {
     // Q14: the delay check takes the value through a named reference (keeps the process pointer in rcx)
     const ActorValueInfo& delayInfo = *BSTSingletonImplicit<ActorValue>::QInstance().rads;
-    bool delayed = UpdateRegenDelay(delayInfo, delta);
+    bool delayed = UpdateRegenDelay(delayInfo, afSecondsElapsed);
     if (currentProcess && currentProcess->GetRegenRads() && !delayed) {
         const ActorValueInfo& info = *BSTSingletonImplicit<ActorValue>::QInstance().rads;
         float rate = GetRestoreActorValueRate(info);
         if (rate > 0.0f) {
-            actorValueOwner.RestoreActorValue(info, rate * delta);
+            actorValueOwner.RestoreActorValue(info, rate * afSecondsElapsed);
         }
     }
 }
@@ -581,10 +581,10 @@ struct Actor {
 };
 
 // Applies the scaled strength when positive.
-void Actor::Actor_HandleRestoreActorValue(Target* target, float scale) {
-    float strength = Actor_GetRestoreActorValueRate(target, scale);
+void Actor::Actor_HandleRestoreActorValue(Target* arInfo, float afSecondsElapsed) {
+    float strength = Actor_GetRestoreActorValueRate(arInfo, afSecondsElapsed);
     if (strength > 0.0f) {
-        effect.Apply(target, strength * scale);
+        effect.Apply(arInfo, strength * afSecondsElapsed);
     }
 }
 }   // namespace ns_Actor_HandleRestoreActorValue
@@ -843,22 +843,22 @@ extern "C" Actor* TESObjectREFR_pPlayerRefr;
 // src: PC_PDB_2019 0x140df6ef0
 float Actor::GetBaseActorValue(const ActorValueInfo& info) const
 {
-    float baseValue = 0.0f;
+    float fresult = 0.0f;
     float initialValue = 0.0f;
-    if (!AVStorage.GetBaseValueAt(info, baseValue)) {
+    if (!AVStorage.GetBaseValueAt(info, fresult)) {
         if (GetActorBase())
             initialValue = GetActorBase()->GetActorValue(info);
         float implicitValue = 0.0f;
         if (!info.HasImplicitBaseValue(implicitValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
             EvaluateOptionalQueryCallback(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &implicitValue);
         }
-        baseValue = implicitValue + initialValue;
+        fresult = implicitValue + initialValue;
         if (!pSaveLoadGame->IsLoading())
-            AVStorage.SetBaseActorValue(info, baseValue);
+            AVStorage.SetBaseActorValue(info, fresult);
     }
     if (info.IsClamped())
-        baseValue = info.ClampActorValue(baseValue);
-    return baseValue;
+        fresult = info.ClampActorValue(fresult);
+    return fresult;
 }
 }   // namespace ns_Actor_GetBaseActorValue
 
@@ -913,18 +913,18 @@ class Actor;
 extern "C" void* Actor_GetLocalModifiers(void* self, void* arg);
 extern "C" void* ActorValueStorage_GetModifiers(void* self, void* arg);
 
-extern "C" float Actor_GetModifier(void* self, int index, void* arg)
+extern "C" float Actor_GetModifier(void* self, int aeModifier, void* arInfo)
 {
     void* base = reinterpret_cast<uint8_t*>(self) - 0x58;
-    void* rbx = arg;
-    void* rcx = Actor_GetLocalModifiers(base, arg);
+    void* rbx = arInfo;
+    void* rcx = Actor_GetLocalModifiers(base, arInfo);
     if (rcx == nullptr) {
         rcx = ActorValueStorage_GetModifiers(reinterpret_cast<uint8_t*>(base) + 0x338, rbx);
         if (rcx == nullptr) {
             return 0.0f;
         }
     }
-    return *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rcx) + static_cast<int64_t>(index) * 4);
+    return *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rcx) + static_cast<int64_t>(aeModifier) * 4);
 }
 }   // namespace ns_Actor_GetModifier
 
@@ -1180,10 +1180,10 @@ struct MovementTypeOwner
 extern MovementTypeOwner* pSaveLoadGame;
 
 // Actor value callback: a changed value changes the movement type of the actor, unless a global flag holds it back.
-void Actor_SpeedMultModifiedCallback(Actor* actor)
+void Actor_SpeedMultModifiedCallback(Actor* apActor)
 {
     if (!pSaveLoadGame->UpdatesDisabled())
-        actor->ForceUpdateCachedMovementType();
+        apActor->ForceUpdateCachedMovementType();
 }
 }   // namespace ns_Actor_SpeedMultModifiedCallback
 
@@ -1267,32 +1267,32 @@ extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*);
 extern "C" void AIProcess_SetEssentialDownTimer(AIProcess*, float);
 
 // src: PC_PDB_2019 0x140df7ac0
-void Actor::HealthModifiedCallback(Actor* actor, const ActorValueInfo& info, float oldHealth, float delta, Actor*)
+void Actor::HealthModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, float afOriginalValue, float afDelta, Actor*)
 {
-    CheckActorValueDamaged(actor, info, oldHealth, delta);
-    if (actor->state.life == kBleedout) {
-        actor->HandleBleedoutHealthModification(oldHealth, delta);
-    } else if (actor->state.life == kEssentialDown && delta > 0.0f && oldHealth + delta >= real_3f800000 &&
-               actor->IsEssential() && !(AIProcess_GetEssentialDownTimer(actor->currentProcess) > 0.0f)) {
-        AIProcess_SetEssentialDownTimer(actor->currentProcess, fEssentialCompanionDeathTime_uValue_str);
+    CheckActorValueDamaged(apActor, arInfo, afOriginalValue, afDelta);
+    if (apActor->state.life == kBleedout) {
+        apActor->HandleBleedoutHealthModification(afOriginalValue, afDelta);
+    } else if (apActor->state.life == kEssentialDown && afDelta > 0.0f && afOriginalValue + afDelta >= real_3f800000 &&
+               apActor->IsEssential() && !(AIProcess_GetEssentialDownTimer(apActor->currentProcess) > 0.0f)) {
+        AIProcess_SetEssentialDownTimer(apActor->currentProcess, fEssentialCompanionDeathTime_uValue_str);
     }
 
-    const float thresholdRatio = actor->race->injuredHealthThreshold;
+    const float thresholdRatio = apActor->race->injuredHealthThreshold;
     const ActorValueInfo& health = *ActorValue::QInstance().health;
-    const float maxHealth = actor->GetPermanentActorValue(health);
+    const float maxHealth = apActor->GetPermanentActorValue(health);
     if (thresholdRatio > 0.0f) {
         const float threshold = maxHealth * thresholdRatio;
-        if (threshold >= oldHealth && !(threshold >= oldHealth + delta))
-            actor->SetInjured(false);
-        else if (!(oldHealth <= threshold) && threshold >= oldHealth + delta)
-            actor->SetInjured(true);
+        if (threshold >= afOriginalValue && !(threshold >= afOriginalValue + afDelta))
+            apActor->SetInjured(false);
+        else if (!(afOriginalValue <= threshold) && threshold >= afOriginalValue + afDelta)
+            apActor->SetInjured(true);
     }
-    if (actor == TESObjectREFR_pPlayerRefr && maxHealth > 0.0f) {
-        const float healthRatio = (oldHealth + delta) / maxHealth;
+    if (apActor == TESObjectREFR_pPlayerRefr && maxHealth > 0.0f) {
+        const float healthRatio = (afOriginalValue + afDelta) / maxHealth;
         TESAudio::UpdatePlayerHeartbeatSound(healthRatio);
         pPlayer_2->UpdateLowHealthIMod(healthRatio);
     }
-    actor->NotifyOfActorValueChanged(info);
+    apActor->NotifyOfActorValueChanged(arInfo);
 }
 }   // namespace ns_Actor_HealthModifiedCallback
 
@@ -1303,16 +1303,16 @@ unsigned __int64 Actor_NotifyOfActorValueChanged(unsigned __int64, unsigned __in
 unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
 void PowerArmor_HandleActionPointsModified(unsigned __int64, float, float);
 
-void Actor_APModifiedCallback(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afArg2, float afArg3)
+void Actor_APModifiedCallback(unsigned __int64 apActor, unsigned __int64 arInfo, float afOriginalValue, float afDelta)
 {
 	Actor_CheckActorValueDamaged_float();
-	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(auiArg0, auiArg1);
+	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(apActor, arInfo);
 	unsigned __int64 v0 = notifyOfActorValueChanged;
-	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(auiArg0);
+	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(apActor);
 	if ((unsigned char)actorInPowerArmor)
 	{
 	unsigned __int64 v1 = actorInPowerArmor;
-	PowerArmor_HandleActionPointsModified(auiArg0, afArg2, afArg3);
+	PowerArmor_HandleActionPointsModified(apActor, afOriginalValue, afDelta);
 	}
 }
 }   // namespace ns_Actor_APModifiedCallback
@@ -1427,10 +1427,10 @@ namespace ns_Actor_StaminaModifiedCallback {
 void Actor_NotifyOfActorValueChanged(void*, void*);
 void Actor_CheckActorValueDamaged_float(void*, void*);
 
-void Actor_StaminaModifiedCallback(void* apArg1, void* apArg2)
+void Actor_StaminaModifiedCallback(void* apActor, void* arInfo)
 {
-    Actor_CheckActorValueDamaged_float(apArg1, apArg2);
-    Actor_NotifyOfActorValueChanged(apArg1, apArg2);
+    Actor_CheckActorValueDamaged_float(apActor, arInfo);
+    Actor_NotifyOfActorValueChanged(apActor, arInfo);
 }
 }   // namespace ns_Actor_StaminaModifiedCallback
 
@@ -1549,10 +1549,10 @@ extern NiPointer<PlayerCharacter> pPlayer;
 void PlayerCharacter_SetTelekinesis(PlayerCharacter* player, float newValue);
 
 // Actor value callback: gives the new value to the player character, for the player only.
-void Actor_TelekinesisModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change)
+void Actor_TelekinesisModifiedCallback(Actor* apActor, const ActorValueInfo&, float afOriginalValue, float afDelta)
 {
-    if (actor && actor == TESObjectREFR::pPlayerRefr)
-        PlayerCharacter_SetTelekinesis(pPlayer, oldValue + change);
+    if (apActor && apActor == TESObjectREFR::pPlayerRefr)
+        PlayerCharacter_SetTelekinesis(pPlayer, afOriginalValue + afDelta);
 }
 }   // namespace ns_Actor_TelekinesisModifiedCallback
 
@@ -1576,14 +1576,14 @@ struct Result0
 Result0* BSTSingletonImplicit_ActorValue_QInstance();
 void AIProcess_SetRegenDelay(unsigned __int64, unsigned __int64, float);
 
-void Actor_CombatHealthRegenMultModifiedCallback(Object* apThis, void*, void*, float afArg3)
+void Actor_CombatHealthRegenMultModifiedCallback(Object* apActor, void*, void*, float afDelta)
 {
-	if (apThis->u300)
+	if (apActor->u300)
 	{
-	if (afArg3 > 0.0f)
+	if (afDelta > 0.0f)
 	{
 	Result0* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	AIProcess_SetRegenDelay(apThis->u300, instance->ud8, 0.0f);
+	AIProcess_SetRegenDelay(apActor->u300, instance->ud8, 0.0f);
 	}
 	}
 }
@@ -1699,26 +1699,26 @@ public:
 };
 
 // src: PC_PDB_2019 0x140df8900
-void Actor::SPECIALModifiedCallback(Actor* actor, const ActorValueInfo& actorValue, float, float delta, Actor*)
+void Actor::SPECIALModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, float, float afDelta, Actor*)
 {
-    if (actor == TESObjectREFR_pPlayerRefr) {
+    if (apActor == TESObjectREFR_pPlayerRefr) {
         BSUIMessageData::SendUIStringMessage(InterfaceStrings::QPipboyMenu(), kUpdate, InterfaceStrings::QRefreshMenu());
         BSUIMessageData::SendUIStringMessage(InterfaceStrings::QLevelUpMenu(), kUpdate, InterfaceStrings::QRefreshMenu());
     }
 
-    actor->NotifyOfActorValueChanged(actorValue);
-    if (delta >= 0.0f)
+    apActor->NotifyOfActorValueChanged(arInfo);
+    if (afDelta >= 0.0f)
         return;
 
-    for (uint32_t index = 0; index < actorValue.numDependentActorValues; ++index) {
-        const ActorValueInfo* dependent = index < actorValue.numDependentActorValues ? actorValue.dependentActorValues[index] : nullptr;
+    for (uint32_t index = 0; index < arInfo.numDependentActorValues; ++index) {
+        const ActorValueInfo* dependent = index < arInfo.numDependentActorValues ? arInfo.dependentActorValues[index] : nullptr;
         if (dependent == ActorValue::QInstance().health) {
             const ActorValueInfo& healthValue = *ActorValue::QInstance().health;
-            delta = actor->GetActorValue(healthValue);
-            if (delta > 0.0f)
+            afDelta = apActor->GetActorValue(healthValue);
+            if (afDelta > 0.0f)
                 continue;
             const ActorValueInfo& healthToRestore = *ActorValue::QInstance().health;
-            actor->RestoreActorValue(healthToRestore, 1.0f - delta);
+            apActor->RestoreActorValue(healthToRestore, 1.0f - afDelta);
         }
     }
 }
@@ -2369,13 +2369,13 @@ struct Actor {
     void* vtable58;
 };
 
-extern "C" void Actor_CheckActorValueDamaged_Actor_ActorValueOwner(Actor* self, void* a)
+extern "C" void Actor_CheckActorValueDamaged_Actor_ActorValueOwner(Actor* self, void* arInfo)
 {
     void* vt = self->vtable58;
     float f0 = reinterpret_cast<float(__fastcall*)(void*)>(reinterpret_cast<void**>(vt)[2])(reinterpret_cast<char*>(self) + 0x58);
     void* vt2 = self->vtable58;
-    float f1 = reinterpret_cast<float(__fastcall*)(void*, void*)>(reinterpret_cast<void**>(vt2)[1])(reinterpret_cast<char*>(self) + 0x58, a);
-    Actor_CheckActorValueDamaged_float(self, a, f0, f1 - f0);
+    float f1 = reinterpret_cast<float(__fastcall*)(void*, void*)>(reinterpret_cast<void**>(vt2)[1])(reinterpret_cast<char*>(self) + 0x58, arInfo);
+    Actor_CheckActorValueDamaged_float(self, arInfo, f0, f1 - f0);
 }
 }   // namespace ns_Actor_CheckActorValueDamaged_Actor_ActorValueOwner
 
@@ -2948,42 +2948,42 @@ extern UnknownCopy* AttackInjuredAlt1_pForm;
 extern UnknownCopy* AttackInjuredAlt2_pForm;
 
 // Reacts to a change of one of the actor's values.
-void AttackConditionModified(Actor* actor, Unknown_Value* value, bool changed)
+void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCrippleStatusChanged)
 {
-    if (changed && actor) {
-        bool depleted = !(actor->unk58.Unk08(value) > 0.0f);
-        if (actor == TESObjectREFR_pPlayerRefr) {
+    if (abCrippleStatusChanged && apActor) {
+        bool depleted = !(apActor->unk58.Unk08(arInfo) > 0.0f);
+        if (apActor == TESObjectREFR_pPlayerRefr) {
             Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
-            actor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(actor) - actor->unk58.Unk08(current));
-            if (depleted && bPlayerUnequipAttackCondition_uValue_str && !actor->pRace->IsFlag19Set()) {
-                ActorUtils_UnequipItems(actor, value);
+            apActor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.Unk08(current));
+            if (depleted && bPlayerUnequipAttackCondition_uValue_str && !apActor->pRace->IsFlag19Set()) {
+                ActorUtils_UnequipItems(apActor, arInfo);
             }
-        } else if (depleted && !actor->pRace->IsFlag19Set()) {
-            if (value == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
-                Actor_DropAddOnObjects(actor);
+        } else if (depleted && !apActor->pRace->IsFlag19Set()) {
+            if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
+                Actor_DropAddOnObjects(apActor);
             }
-            ActorUtils_UnequipItems(actor, value);
+            ActorUtils_UnequipItems(apActor, arInfo);
         }
         UnknownCopy* sound = nullptr;
-        if (value == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
+        if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
             sound = AttackInjuredRight_pForm;
-        } else if (value == BSTSingletonImplicit_ActorValue_QInstance()->unk118) {
+        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk118) {
             sound = AttackInjuredLeft_pForm;
-        } else if (value == BSTSingletonImplicit_ActorValue_QInstance()->unk328) {
+        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk328) {
             sound = AttackInjuredAlt1_pForm;
-        } else if (value == BSTSingletonImplicit_ActorValue_QInstance()->unk330) {
+        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk330) {
             sound = AttackInjuredAlt2_pForm;
         }
         if (sound) {
             if (depleted) {
-                TESObjectREFR_AddKeyword(actor, sound);
+                TESObjectREFR_AddKeyword(apActor, sound);
             } else {
-                TESObjectREFR_RemoveKeyword(actor, sound);
+                TESObjectREFR_RemoveKeyword(apActor, sound);
             }
         }
-        Actor_HandleDefaultAnimationsSwitch(actor);
-        Actor_HandleItemEquip(actor, false);
+        Actor_HandleDefaultAnimationsSwitch(apActor);
+        Actor_HandleItemEquip(apActor, false);
     }
 }
 }   // namespace ns_AttackConditionModified
@@ -3335,11 +3335,11 @@ struct SinkOwner
     void BrainConditionModified(bool enabled, float amount);
 };
 
-void SinkOwner::BrainConditionModified(bool enabled, float amount)
+void SinkOwner::BrainConditionModified(bool abCrippleStatusChanged, float afNewValue)
 {
-    if (enabled)
+    if (abCrippleStatusChanged)
     {
-        if (amount > 0.0f)
+        if (afNewValue > 0.0f)
         {
             void* owner = BSTSingletonImplicit_ActorValue_QInstance()->unk10;
             sink.SetValue(owner, static_cast<float>(Actor_GetActorBaseAggression()));
@@ -3431,9 +3431,9 @@ struct Node
 
 void Actor_ResetDamagePerSecond(void* object, void* target);
 
-int Actor_ActorValueOwner_lambda_41b1ae8c_operator_call(Node* object, void* target)
+int Actor_ActorValueOwner_lambda_41b1ae8c_operator_call(Node* object, void* arActor)
 {
-    Actor_ResetDamagePerSecond(target, object->unknown000->unknown000);
+    Actor_ResetDamagePerSecond(arActor, object->unknown000->unknown000);
     return 1;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_41b1ae8c_operator_call
@@ -3514,10 +3514,10 @@ namespace ns_Actor_ActorValueOwner_lambda_22a3eb46_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_22a3eb46_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_ActorValueOwner_lambda_22a3eb46_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_22a3eb46_operator_call
@@ -3527,10 +3527,10 @@ namespace ns_Actor_ActorValueOwner_lambda_789c3fc2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_789c3fc2_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_ActorValueOwner_lambda_789c3fc2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_789c3fc2_operator_call
@@ -3542,10 +3542,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_ActorValueOwner_lambda_33fb3024_operator_call(void* context, ManagedObject* const& object)
+bool Actor_ActorValueOwner_lambda_33fb3024_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3562,10 +3562,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_ActorValueOwner_lambda_33fb3024_helper_func_cdecl(ManagedObject* const& object)
+bool Actor_ActorValueOwner_lambda_33fb3024_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3581,9 +3581,9 @@ namespace ns_Actor_ActorValueOwner_lambda_297fc744_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Actor_ActorValueOwner_lambda_297fc744_operator_call(void*, void** handle)
+bool Actor_ActorValueOwner_lambda_297fc744_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_297fc744_operator_call
@@ -3593,9 +3593,9 @@ namespace ns_Actor_ActorValueOwner_lambda_297fc744_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool Actor_ActorValueOwner_lambda_297fc744_helper_func_cdecl(void* apArg)
+bool Actor_ActorValueOwner_lambda_297fc744_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_297fc744_helper_func_cdecl
@@ -3607,10 +3607,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_ActorValueOwner_lambda_3d4dee58_operator_call(void* context, ManagedObject* const& object)
+bool Actor_ActorValueOwner_lambda_3d4dee58_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3651,10 +3651,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Actor_ActorValueOwner_lambda_178637ea_operator_call(TypeMatcher* matcher, Form** slot)
+int Actor_ActorValueOwner_lambda_178637ea_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_178637ea_operator_call
@@ -3726,21 +3726,21 @@ struct Context
 extern float Actor_GetRestoreActorValueRate(Object* object, Target* target);
 
 // src: PC_PDB_2019 0x140dfa6d0
-int Actor_ActorValueOwner_lambda_3523f550_operator_call(Context* context, Target* target)
+int Actor_ActorValueOwner_lambda_3523f550_operator_call(Context* context, Target* apForm)
 {
     Context* savedContext = context;
-    if (target != 0) {
+    if (apForm != 0) {
         uint32_t typeId = context->unk00->typeId;
-        if (typeId == 10 || target->type == typeId) {
-            if (!target->Bit1()) {
+        if (typeId == 10 || apForm->type == typeId) {
+            if (!apForm->Bit1()) {
                 Node* node = savedContext->unk08;
-                if (!target->Bit28()) {
+                if (!apForm->Bit28()) {
                     float factor = node->scale->value;
                     Object* object = node->object;
-                    float amount = Actor_GetRestoreActorValueRate(object, target);
+                    float amount = Actor_GetRestoreActorValueRate(object, apForm);
                     if (amount > 0.0f) {
                         Dispatcher* dispatcher = &object->dispatcher;
-                        dispatcher->unk40(target, amount * factor);
+                        dispatcher->unk40(apForm, amount * factor);
                     }
                 }
             }
@@ -3759,11 +3759,11 @@ struct Cls {
     void*** vtblSlot;
 };
 
-extern "C" uint32_t Actor_ActorValueOwner_lambda_9e2b9b08_operator_call(Cls* self, void* arg)
+extern "C" uint32_t Actor_ActorValueOwner_lambda_9e2b9b08_operator_call(Cls* self, void* ahActor)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(arg, &result);
-    void* ptr = result;
+    void* spactor = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
+    void* ptr = spactor;
     if (ptr != nullptr) {
         void** vtbl = *self->vtblSlot;
         void* method = *vtbl;
@@ -3825,19 +3825,19 @@ struct Handler {
 };
 
 // Registers actor with the manager when it matches.
-uint32_t Handler::Actor_ActorValueOwner_lambda_2a9eff19_operator_call(Actor* actor) {
-    if (actor) {
+uint32_t Handler::Actor_ActorValueOwner_lambda_2a9eff19_operator_call(Actor* apForm) {
+    if (apForm) {
         uint32_t wanted = *type;
-        if (wanted == 10 || actor->type == wanted) {
-            if (!actor->IsDead()) {
+        if (wanted == 10 || apForm->type == wanted) {
+            if (!apForm->IsDead()) {
                 ManagerRef* owner = ref;
-                if (actor->IsTracked()) {
+                if (apForm->IsTracked()) {
                 Middle* middle = owner->manager->middle;
                 if (middle && middle->target) {
-                    CachedValues_SetActorValueDirty(middle->target, actor);
-                    CachedValues_SetPermanentActorValueDirty(owner->manager->middle->target, actor);
+                    CachedValues_SetActorValueDirty(middle->target, apForm);
+                    CachedValues_SetPermanentActorValueDirty(owner->manager->middle->target, apForm);
                 }
-                owner->manager->tracker.ActorValueStorage_RemoveBaseActorValue(actor);
+                owner->manager->tracker.ActorValueStorage_RemoveBaseActorValue(apForm);
                 }
             }
         }
@@ -3864,9 +3864,9 @@ struct Functor
     }
 };
 
-uint32_t Actor_ActorValueOwner_lambda_98bcd23a_operator_call(Functor* self, Form** form)
+uint32_t Actor_ActorValueOwner_lambda_98bcd23a_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_98bcd23a_operator_call
 
@@ -3894,11 +3894,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_DragonSoulGained_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_DragonSoulGained_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -3972,10 +3972,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_f6fdfcdd
 int BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_f6fdfcdd(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_f6fdfcdd(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -4135,11 +4135,11 @@ struct MagicTarget {
 void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(node, arg);
+        BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(node, arFunc);
         --node->busy;
     }
 }
@@ -4196,14 +4196,14 @@ void CachedValues_SetActorValueDirty(void* sink, AVI* item);
 void CachedValues_SetPermanentActorValueDirty(void* sink, AVI* item);
 void ActorValueStorage_RemoveBaseActorValue(uint32_t* field, AVI* item);
 
-void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* owner, int type)
+void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* arFunctor, int aeType)
 {
-    if (type == 5) {
+    if (aeType == 5) {
         ActorValue* av = BSTSingletonImplicit_ActorValue_QInstance();
         for (AVI* info : av->mode5) {
             if (!info)
                 continue;
-            if (!Actor_ActorValueOwner_lambda_14b1c3db_operator_call(owner, info))
+            if (!Actor_ActorValueOwner_lambda_14b1c3db_operator_call(arFunctor, info))
                 return;
         }
         return;
@@ -4212,14 +4212,14 @@ void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* owner, int type)
     for (AVI* info : cfg->all) {
         if (!info)
             continue;
-        if (type == 10 || info->kind == type) {
+        if (aeType == 10 || info->kind == aeType) {
             uint32_t flags = info->flags;
             if (!((uint8_t)(flags >> 1) & 1) && ((uint8_t)(flags >> 15) & 1)) {
-                if (owner->link->pCurrentProcess && owner->link->pCurrentProcess->sink) {
-                    CachedValues_SetActorValueDirty(owner->link->pCurrentProcess->sink, info);
-                    CachedValues_SetPermanentActorValueDirty(owner->link->pCurrentProcess->sink, info);
+                if (arFunctor->link->pCurrentProcess && arFunctor->link->pCurrentProcess->sink) {
+                    CachedValues_SetActorValueDirty(arFunctor->link->pCurrentProcess->sink, info);
+                    CachedValues_SetPermanentActorValueDirty(arFunctor->link->pCurrentProcess->sink, info);
                 }
-                ActorValueStorage_RemoveBaseActorValue(&owner->link->unk338, info);
+                ActorValueStorage_RemoveBaseActorValue(&arFunctor->link->unk338, info);
             }
         }
     }
@@ -4668,13 +4668,13 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg);
 };
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* arFunctor)
 {
-    Result* result = 0;
-    if (GetAnimationGraphManagerImpl(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(result, a_arg);
+    Result* spmanager = 0;
+    if (GetAnimationGraphManagerImpl(&spmanager)) {
+        BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(spmanager, arFunctor);
     }
-    Result* held = result;
+    Result* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -4706,13 +4706,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -4720,7 +4720,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3
 
@@ -4765,14 +4765,14 @@ struct Query {
 int Actor_ActorValueOwner_lambda_2af2606a_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_0a1bb529(TESDataHandler* owner, int index, Query* query) {
-    for (Item* item : owner->lists[index]) {
+void TESDataHandler_ForEachFormOfType_lambda_0a1bb529(TESDataHandler* owner, int aeType, Query* arFunc) {
+    for (Item* item : owner->lists[aeType]) {
         if (item) {
-            int kind = *query->wanted;
+            int kind = *arFunc->wanted;
             if (kind == 10 || item->kind == kind) {
                 bool disabled = ((item->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (Actor_ActorValueOwner_lambda_2af2606a_operator_call(query->target, item) == 0)
+                    if (Actor_ActorValueOwner_lambda_2af2606a_operator_call(arFunc->target, item) == 0)
                         break;
                 }
             }
@@ -4797,10 +4797,10 @@ struct TESDataHandler {
 
 int Actor_ActorValueOwner_lambda_2a9eff19_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && Actor_ActorValueOwner_lambda_2a9eff19_operator_call(context, item) == 0) {
+        if (item != nullptr && Actor_ActorValueOwner_lambda_2a9eff19_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -4823,10 +4823,10 @@ struct TESDataHandler {
 
 int Actor_ActorValueOwner_lambda_3523f550_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && Actor_ActorValueOwner_lambda_3523f550_operator_call(context, item) == 0) {
+        if (item != nullptr && Actor_ActorValueOwner_lambda_3523f550_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -4853,9 +4853,9 @@ struct ProcessLists {
 void BSTArray_ForEach_lambda_9e2b9b08(Member* member, Arg** arg);
 
 // Hands the member a copy of the argument by address.
-void ProcessLists::ProcessLists_ForEachHighActor_lambda_41b1ae8c(Arg* arg)
+void ProcessLists::ProcessLists_ForEachHighActor_lambda_41b1ae8c(Arg* arFunctor)
 {
-    Arg* copy = arg;
+    Arg* copy = arFunctor;
     BSTArray_ForEach_lambda_9e2b9b08(&HighActorHandleArray, &copy);
 }
 }   // namespace ns_ProcessLists_ForEachHighActor_lambda_41b1ae8c
@@ -4975,11 +4975,11 @@ struct BSTEventSinkDragonSoulGained_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkDragonSoulGained_EventPtrArray& array, BSTEventSinkDragonSoulGained_Event*& key, BSTEventSinkDragonSoulGained_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkDragonSoulGained_EventPtrArray& arArray, BSTEventSinkDragonSoulGained_Event*& arValue, BSTEventSinkDragonSoulGained_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkDragonSoulGained_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkDragonSoulGained_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4997,11 +4997,11 @@ struct BSTEventSinkDragonSoulGained_EventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkDragonSoulGained_EventPtrArray& array, BSTEventSinkDragonSoulGained_Event*& key)
+bool IsInArray(BSTEventSinkDragonSoulGained_EventPtrArray& arArray, BSTEventSinkDragonSoulGained_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkDragonSoulGained_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkDragonSoulGained_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -5140,13 +5140,13 @@ extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void AccumulatingValueModifierEffect_BeginHold(void* self);
 
-extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, void** a2)
+extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, void** arspEffect)
 {
-    void* p = *a2;
+    void* p = *arspEffect;
     if (p != nullptr) {
         void* r = ActiveEffect_QEffectSetting(p);
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r) + 0xd0) == 0x20) {
-            void* q = *a2;
+            void* q = *arspEffect;
             void* s = BSTSingletonImplicit_ActorValue_QInstance();
             void* t = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(s) + 0x270);
             if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x98) == t) {
@@ -5375,11 +5375,11 @@ extern "C" bool MagicItem_HasActorValueEffect(GameObj* object, void* key);
 extern "C" void MagicCaster_InterruptCast(CallerArg* arg, int mode);
 
 // Returns true on every path; the checks gate the side effects only.
-bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, CallerArg* arg) {
-    if (!arg)
+bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, CallerArg* apCaster) {
+    if (!apCaster)
         return true;
 
-    GameObj* obj = arg->obj;
+    GameObj* obj = apCaster->obj;
     if (!obj)
         return true;
 
@@ -5388,10 +5388,10 @@ bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, CallerArg*
         return true;
 
     ProcessTable* table = BSTSingletonImplicit_ActorValue_QInstance();
-    if (!MagicItem_HasActorValueEffect(arg->obj, table->key))
+    if (!MagicItem_HasActorValueEffect(apCaster->obj, table->key))
         return true;
 
-    MagicCaster_InterruptCast(arg, 0);
+    MagicCaster_InterruptCast(apCaster, 0);
     return true;
 }
 }   // namespace ns_InterruptWardSpellsMagicCasterVisitor_operator_call
@@ -5446,14 +5446,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_DragonSoulGained_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_DragonSoulGained_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -5488,10 +5488,10 @@ struct BSTEventSinkDragonSoulGained_EventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDragonSoulGained_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkDragonSoulGained_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5536,9 +5536,9 @@ struct BSTEventSinkDragonSoulGained_EventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDragonSoulGained_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkDragonSoulGained_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDragonSoulGained_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDragonSoulGained_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_DragonSoulGained
 
@@ -5652,7 +5652,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5666,7 +5666,7 @@ void Unknown::BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5892,15 +5892,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -5908,14 +5908,14 @@ void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -5923,11 +5923,11 @@ void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -5936,18 +5936,18 @@ void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, 
 
 // @f4 0x140dfc5c0
 namespace ns_BSTArray_RemoveFast_DragonSoulGained {
-void BSTArray_RemoveFast_DragonSoulGained(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_DragonSoulGained(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_DragonSoulGained
 
@@ -6026,25 +6026,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_DragonSoulGained(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

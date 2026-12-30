@@ -117,20 +117,20 @@ extern uint32_t MiscStatsA_iSize;
 
 void TESObjectREFR_Events_SendTrackedStatsEvent(BSFixedString* key, uint32_t count);
 
-int MiscStatManager_ModVal(BSFixedString* key, int delta, bool notify)
+int MiscStatManager_ModVal(BSFixedString* astrID, int aiVal, bool abShouldSendStatUpdateEvent)
 {
     int result = -1;
     if (bMiscStatsInitialized)
     {
         for (uint32_t i = 0; i < MiscStatsA_iSize; i++)
         {
-            if (MiscStatsA[i].key == key->id)
+            if (MiscStatsA[i].key == astrID->id)
             {
-                MiscStatsA[i].count += delta;
+                MiscStatsA[i].count += aiVal;
                 result = MiscStatsA[i].count;
                 i = MiscStatsA_iSize;
-                if (notify && delta)
-                    TESObjectREFR_Events_SendTrackedStatsEvent(key, result);
+                if (abShouldSendStatUpdateEvent && aiVal)
+                    TESObjectREFR_Events_SendTrackedStatsEvent(astrID, result);
             }
         }
     }
@@ -154,17 +154,17 @@ extern uint32_t MiscStatsA_iSize;
 
 void TESObjectREFR_Events_SendTrackedStatsEvent(uint64_t* key, int counter);
 
-int MiscStatManager_Increment(uint64_t* key, bool notify)
+int MiscStatManager_Increment(uint64_t* astrID, bool abShouldSendStatUpdateEvent)
 {
     int result = -1;
     if (bMiscStatsInitialized != 0) {
         for (uint32_t index = 0; index < MiscStatsA_iSize; ++index) {
-            if (MiscStatsA[index].key == *key) {
+            if (MiscStatsA[index].key == *astrID) {
                 ++MiscStatsA[index].counter;
                 result = MiscStatsA[index].counter;
                 index = MiscStatsA_iSize;
-                if (notify)
-                    TESObjectREFR_Events_SendTrackedStatsEvent(key, result);
+                if (abShouldSendStatUpdateEvent)
+                    TESObjectREFR_Events_SendTrackedStatsEvent(astrID, result);
             }
         }
     }
@@ -276,9 +276,9 @@ bool MiscStatManager::QueryStat(BSFixedString const& astrID, int& val)
 namespace ns_MiscStatManager_AddStat {
 void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void MiscStatManager_AddStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4)
+void MiscStatManager_AddStat(unsigned __int64 aeType, unsigned __int64 astrID, unsigned __int64 apDisplayName, unsigned __int64 aiInitial, bool abShowIfZero)
 {
-	AddStatPriv(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 0);
+	AddStatPriv(aeType, astrID, apDisplayName, aiInitial, (unsigned char)((unsigned char)abShowIfZero), 0);
 }
 }   // namespace ns_MiscStatManager_AddStat
 
@@ -286,9 +286,9 @@ void MiscStatManager_AddStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1,
 namespace ns_MiscStatManager_SetStat {
 void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void MiscStatManager_SetStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4)
+void MiscStatManager_SetStat(unsigned __int64 aeType, unsigned __int64 astrID, unsigned __int64 apDisplayName, unsigned __int64 aiValue, bool abShowIfZero)
 {
-	AddStatPriv(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 1);
+	AddStatPriv(aeType, astrID, apDisplayName, aiValue, (unsigned char)((unsigned char)abShowIfZero), 1);
 }
 }   // namespace ns_MiscStatManager_SetStat
 
@@ -399,7 +399,7 @@ struct BSFixedString
 
 // Finds the entry whose pointer matches and copies its value out.
 // src: reasoned name
-bool MiscStatManager_GetValue(BSFixedString* self, int* arVal)
+bool MiscStatManager_GetValue(BSFixedString* astrID, int* arVal)
 {
     bool found = false;
     for (unsigned int i = 0; i < MiscStatsA_iSize; ++i)
@@ -407,7 +407,7 @@ bool MiscStatManager_GetValue(BSFixedString* self, int* arVal)
         if (found)
             break;
 
-        found = (MiscStatsA[i].m_p0 == self->m_p0);
+        found = (MiscStatsA[i].m_p0 == astrID->m_p0);
         if (found)
             *arVal = MiscStatsA[i].m_i10;
     }
@@ -433,10 +433,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MiscStats_lambda_0bbe06c3_operator_call(const uint32_t& key, void* const& item)
+bool MiscStats_lambda_0bbe06c3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -449,10 +449,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MiscStats_lambda_912f32ba_operator_call(const uint32_t& key, void* const& item)
+bool MiscStats_lambda_912f32ba_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -465,10 +465,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MiscStats_lambda_548ada1b_operator_call(void* context, ManagedObject* const& object)
+bool MiscStats_lambda_548ada1b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -485,10 +485,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MiscStats_lambda_548ada1b_helper_func_cdecl(ManagedObject* const& object)
+bool MiscStats_lambda_548ada1b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -503,9 +503,9 @@ namespace ns_MiscStats_lambda_6e3368fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool MiscStats_lambda_6e3368fc_operator_call(void*, void* entry)
+bool MiscStats_lambda_6e3368fc_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MiscStats_lambda_6e3368fc_operator_call
@@ -516,9 +516,9 @@ namespace ns_MiscStats_lambda_6e3368fc_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MiscStats_lambda_6e3368fc_helper_func_cdecl(void** handle)
+bool MiscStats_lambda_6e3368fc_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MiscStats_lambda_6e3368fc_helper_func_cdecl
@@ -584,7 +584,7 @@ struct EntryArray {
     uint32_t count;
 };
 
-int BSTArray_ForEach_MiscStat(EntryArray* arr, Visitor** holder)
+int BSTArray_ForEach_MiscStat(EntryArray* arr, Visitor** functor)
 {
     Entry* end = nullptr;
     Entry* it = nullptr;
@@ -594,7 +594,7 @@ int BSTArray_ForEach_MiscStat(EntryArray* arr, Visitor** holder)
     }
     int result = 1;
     while (it != end) {
-        result = (*holder)->Visit(&it->first, &it->second, it->c, it->d, it->e);
+        result = (*functor)->Visit(&it->first, &it->second, it->c, it->d, it->e);
         if (result != 1)
             break;
         ++it;
@@ -758,10 +758,10 @@ public:
 	virtual void V0(Arg1*, void*, unsigned int, unsigned int, unsigned char);
 };
 
-void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* apArg1)
+void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* arMiscStat)
 {
-	unsigned int u102 = apArg1->u10;
-	apThis->p0->V0(apArg1, &apArg1->k8, apArg1->u14, u102, (unsigned char)apArg1->u18);
+	unsigned int u102 = arMiscStat->u10;
+	apThis->p0->V0(arMiscStat, &arMiscStat->k8, arMiscStat->u14, u102, (unsigned char)arMiscStat->u18);
 }
 }   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
 
@@ -932,10 +932,10 @@ struct EntryArray
 };
 
 // Destroys count entries starting at index start.
-void BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t start, uint32_t count)
+void BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entries = &array->data[start];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entries = &array->data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
         entries[i].~Entry();
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems

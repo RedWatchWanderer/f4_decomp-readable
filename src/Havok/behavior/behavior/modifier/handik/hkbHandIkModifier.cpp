@@ -551,19 +551,19 @@ bool hkbHandIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 
     const hkbVariableBindingSet* bindingSet = getVariableBindingSet();
     for (int handIndex = 0; handIndex < m_hands.getSize(); ++handIndex) {
-        char shoulderPath[32];
-        char elbowPath[32];
-        char wristPath[32];
-        hkString::sprintf(shoulderPath, "hands:%d/shoulderIndex", handIndex);
-        hkString::sprintf(elbowPath, "hands:%d/elbowIndex", handIndex);
-        hkString::sprintf(wristPath, "hands:%d/wristIndex", handIndex);
+        char shoulderMemberPath[32];
+        char elbowMemberPath[32];
+        char wristMemberPath[32];
+        hkString::sprintf(shoulderMemberPath, "hands:%d/shoulderIndex", handIndex);
+        hkString::sprintf(elbowMemberPath, "hands:%d/elbowIndex", handIndex);
+        hkString::sprintf(wristMemberPath, "hands:%d/wristIndex", handIndex);
 
         const bool hasShoulder = m_hands[handIndex].m_shoulderIndex >= 0 ||
-                                 (bindingSet && bindingSet->findBindingByMemberPath(shoulderPath));
+                                 (bindingSet && bindingSet->findBindingByMemberPath(shoulderMemberPath));
         const bool hasElbow = m_hands[handIndex].m_elbowIndex >= 0 ||
-                              (bindingSet && bindingSet->findBindingByMemberPath(elbowPath));
+                              (bindingSet && bindingSet->findBindingByMemberPath(elbowMemberPath));
         const bool hasWrist = m_hands[handIndex].m_wristIndex >= 0 ||
-                              (bindingSet && bindingSet->findBindingByMemberPath(wristPath));
+                              (bindingSet && bindingSet->findBindingByMemberPath(wristMemberPath));
         if (!hasShoulder || !hasElbow || !hasWrist) {
             errorString = "You must specify all three bone indices.";
             return false;
@@ -1082,10 +1082,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbHandIkModifier_operator_new(unsigned long long value)
+void hkbHandIkModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbHandIkModifier_operator_new
 
@@ -1095,13 +1095,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbHandIkModifier_InternalHandData_operator_delete(int64_t argument1)
+void hkbHandIkModifier_InternalHandData_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x80));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x80));
   }
   return;
 }
@@ -1310,15 +1310,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkbHandIkModifier_Hand_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbHandIkModifier_Hand_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x60);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x60);
     }
     else
     {
@@ -1347,15 +1347,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x80);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x80);
     }
     else
     {
@@ -1490,9 +1490,9 @@ public:
 };
 
 template <typename T>
-void hkArrayBase<T>::copy(T* dst, const T* src, int numElems)
+void hkArrayBase<T>::copy(T* dst, const T* src, int n)
 {
-    for (int i = 0; i < numElems; ++i)
+    for (int i = 0; i < n; ++i)
     {
         dst[i] = src[i];
     }

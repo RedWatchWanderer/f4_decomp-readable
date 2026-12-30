@@ -18,9 +18,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_Movie(void*, void*, void*);
 
-void* Scaleform_HashSetBase_FindAlt_Movie(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_HashSetBase_FindAlt_Movie(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_Movie(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_Movie(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -92,16 +92,16 @@ public:
     HashTable* table;
 };
 
-int64_t HashSetBase::findIndexCore(ShapeMeshProvider* const& key, uintptr_t hash) const
+int64_t HashSetBase::findIndexCore(ShapeMeshProvider* const& key, uintptr_t hashValue) const
 {
     HashTable* table = this->table;
-    HashNode* entry = &table->entries[hash];
-    uintptr_t index = hash;
-    if (entry->next == -2 || entry->hash != hash)
+    HashNode* entry = &table->entries[hashValue];
+    uintptr_t index = hashValue;
+    if (entry->next == -2 || entry->hash != hashValue)
         return -1;
     while (true)
     {
-        if (entry->hash == hash && entry->value == key)
+        if (entry->hash == hashValue && entry->value == key)
             return index;
         index = entry->next;
         if (index == -1)
@@ -250,15 +250,15 @@ struct Object2
 
 void Scaleform_RefCountImpl_AddRef(void*, Object2*, void*);
 
-Object* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_int64(Object* apArg1, Object2* apArg2, void* apArg3)
+Object* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_int64(Object* apArg1, Object2* key, void* next)
 {
-    apArg1->m0 = apArg3;
-    apArg1->m10 = apArg2->m0;
-    if (apArg2->m8 != 0)
+    apArg1->m0 = next;
+    apArg1->m10 = key->m0;
+    if (key->m8 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m8, apArg2, apArg3);
+        Scaleform_RefCountImpl_AddRef(key->m8, key, next);
     }
-    apArg1->m18 = apArg2->m8;
+    apArg1->m18 = key->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_int64
@@ -281,12 +281,12 @@ struct Result
     void* unk18;
 };
 
-Result* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef(Result* result, Source* source, void* value)
+Result* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef(Result* result, Source* keyRef, void* next)
 {
-    result->unk00 = value;
-    result->unk10 = *source->unk00;
+    result->unk00 = next;
+    result->unk10 = *keyRef->unk00;
 
-    void** slot = source->unk08;
+    void** slot = keyRef->unk08;
     if (*slot != nullptr)
         Scaleform_RefCountImpl_AddRef(*slot);
 
@@ -307,16 +307,16 @@ struct CopyTarget
     void* unk18;
 };
 
-CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(CopyTarget* destination, CopyTarget* source)
+CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(CopyTarget* destination, CopyTarget* e)
 {
-    destination->unk00 = source->unk00;
-    destination->unk08 = source->unk08;
-    destination->unk10 = source->unk10;
+    destination->unk00 = e->unk00;
+    destination->unk08 = e->unk08;
+    destination->unk10 = e->unk10;
 
-    if (source->unk18 != nullptr)
-        Scaleform_RefCountImpl_AddRef(source->unk18);
+    if (e->unk18 != nullptr)
+        Scaleform_RefCountImpl_AddRef(e->unk18);
 
-    destination->unk18 = source->unk18;
+    destination->unk18 = e->unk18;
     return destination;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager
@@ -556,10 +556,10 @@ struct Dest {
     void* field1;
 };
 
-void* Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef(Dest* self, const Source* source)
+void* Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef(Dest* self, const Source* src)
 {
-    self->field0 = source->first->object;
-    RefSlot* second = source->second;
+    self->field0 = src->first->object;
+    RefSlot* second = src->second;
     if (second->object)
         Scaleform_RefCountImpl_AddRef(second->object);
     if (self->field1)
@@ -586,17 +586,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager
@@ -613,17 +613,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2
@@ -674,9 +674,9 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager(Holder* destination, Holder* source)
+Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager(Holder* destination, Holder* src)
 {
-    RefCounted* replacement = source->object;
+    RefCounted* replacement = src->object;
     if (replacement != NULL)
         ++replacement->refCount;
 
@@ -684,7 +684,7 @@ Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager(Hol
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager
@@ -699,16 +699,16 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2(Holder* holder, RefCounted* replacement)
+Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2(Holder* holder, RefCounted* psrc)
 {
-    if (replacement != NULL)
-        ++replacement->refCount;
+    if (psrc != NULL)
+        ++psrc->refCount;
 
     RefCounted* previous = holder->object;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = replacement;
+    holder->object = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2
@@ -1190,19 +1190,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_Movie(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_Movie(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_Movie(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_Movie(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_Movie(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_Movie(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_Movie(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_Movie
 
@@ -1658,9 +1658,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_Movie(void*, void*, void*);
 
-void* Scaleform_Hash_Find_Movie(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_Hash_Find_Movie(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_Movie(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_Movie(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -2370,9 +2370,9 @@ struct IMEManagerBase
 };
 
 
-bool Scaleform_GFx_IMEManagerBase_IsMovieActive(IMEManagerBase* apArg1, void* apArg2)
+bool Scaleform_GFx_IMEManagerBase_IsMovieActive(IMEManagerBase* apArg1, void* pmovie)
 {
-    return (apArg1->pMovie == apArg2);
+    return (apArg1->pMovie == pmovie);
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsMovieActive
 
@@ -2457,13 +2457,13 @@ struct IMEManagerBase
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void IMEManagerBase::OnMouseDown(void* apArg2, void* apArg3, void* apArg4)
+void IMEManagerBase::OnMouseDown(void* pmovie, void* buttonsState, void* pitemUnderMousePtr)
 {
-    if ((vf30(apArg2, apArg3, apArg4)) != 0)
+    if ((vf30(pmovie, buttonsState, pitemUnderMousePtr)) != 0)
     {
         if (m30 != 0)
         {
-            if (apArg4 == m30)
+            if (pitemUnderMousePtr == m30)
             {
                 vf24();
                 if (m30 != 0)
@@ -3029,14 +3029,14 @@ private:
 // Pushes the candidate list style to the movie and to the platform IME manager; false when there is
 // no platform manager that can show a candidate list.
 // src: PC_PDB_2019 0x1422e3b60
-bool Scaleform::GFx::IMEManagerBase::SetCandidateListStyle(const Scaleform::GFx::IMECandidateListStyle& style)
+bool Scaleform::GFx::IMEManagerBase::SetCandidateListStyle(const Scaleform::GFx::IMECandidateListStyle& st)
 {
     if (pMovie)
-        pMovie->SetIMECandidateListStyle(style);
+        pMovie->SetIMECandidateListStyle(st);
 
     if (pASIMEManager && pASIMEManager->IsCandidateListReady())
     {
-        OnCandidateListStyleRequest(style);
+        OnCandidateListStyleRequest(st);
         return true;
     }
 
@@ -3169,9 +3169,9 @@ struct ASIMEManager
 };
 
 
-void ASIMEManager::SetTextFieldPtr(void* apArg2)
+void ASIMEManager::SetTextFieldPtr(void* ptextfield)
 {
-    pTextField = apArg2;
+    pTextField = ptextfield;
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr
 

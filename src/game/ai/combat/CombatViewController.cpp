@@ -96,9 +96,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatViewController_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatViewController_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -119,10 +119,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatViewController_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatViewController_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -266,23 +266,23 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSaveGameBuffer* writer)
+extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject();
-    uint32_t newSize = writer->iBufferPosition + 0xc;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 0xc;
     float f0 = self->ViewLocation_x;
     float f1 = self->ViewLocation_y;
     float f2 = self->ViewLocation_z;
-    if (newSize > writer->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint8_t* dst = writer->Buffer + writer->iBufferPosition;
+    uint8_t* dst = apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition;
     *reinterpret_cast<float*>(dst) = f0;
     *reinterpret_cast<float*>(dst + 4) = f1;
     *reinterpret_cast<float*>(dst + 8) = f2;
-    writer->iBufferPosition = newSize;
-    BGSSaveGameBuffer_SaveDataEndian(writer, self->unk28, 4, 4, 0);
-    CombatFlagsT_int_SaveGame(self->unk2c, writer);
+    apSaveGameBuffer->iBufferPosition = newSize;
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->unk28, 4, 4, 0);
+    CombatFlagsT_int_SaveGame(self->unk2c, apSaveGameBuffer);
 }
 }   // namespace ns_CombatViewController_SaveGame
 
@@ -300,13 +300,13 @@ struct CombatViewController {
     uint8_t unk2c[4];
 };
 
-extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoadGameBuffer* src)
+extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(self);
     self->pCombatController = nullptr;
-    BGSLoadGameBuffer_LoadDataEndian(src, self->unk10, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(src, self->unk28, 4, 4);
-    CombatFlagsT_int_LoadGame(self->unk2c, src);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->unk10, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->unk28, 4, 4);
+    CombatFlagsT_int_LoadGame(self->unk2c, apLoadGameBuffer);
 }
 }   // namespace ns_CombatViewController_LoadGame
 
@@ -355,16 +355,16 @@ extern unsigned char CombatViewController_vftable[];
 extern unsigned char CombatViewControllerStandard_vftable[];
 void CombatController_AddViewController(void*, void*, int);
 
-void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, CombatController* apArg2, int apArg3)
+void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, CombatController* apCombatController, int aePriority)
 {
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
-    apArg1->pCombatController = apArg2;
-    apArg1->ePriority = apArg3;
+    apArg1->pCombatController = apCombatController;
+    apArg1->ePriority = aePriority;
     (&apArg1->m0)[0] = CombatViewController_vftable;
     apArg1->Flags = 0;
-    CombatController_AddViewController(apArg1->pCombatController, apArg1, apArg3);
+    CombatController_AddViewController(apArg1->pCombatController, apArg1, aePriority);
     apArg1->m0 = CombatViewControllerStandard_vftable;
     return apArg1;
 }
@@ -459,15 +459,15 @@ public:
 };
 
 // src: RTTI
-CombatViewControllerGlance::CombatViewControllerGlance(void* target, int mode, const NiPoint3* start, float offset, float length)
-    : CombatViewController(target, mode)
+CombatViewControllerGlance::CombatViewControllerGlance(void* apCombatController, int aePriority, const NiPoint3* arLocation, float afStartTime, float afTime)
+    : CombatViewController(apCombatController, aePriority)
 {
-    position = *start;
-    if (!(length > 0.0f)) {
-        length = BSRandom_Float(fCombatViewGlanceTimeMin_uValue_str, fCombatViewGlanceTimeMax_uValue_str);
+    position = *arLocation;
+    if (!(afTime > 0.0f)) {
+        afTime = BSRandom_Float(fCombatViewGlanceTimeMin_uValue_str, fCombatViewGlanceTimeMax_uValue_str);
     }
-    state.unknown34 = AITimer_fTimer + offset - length;
-    state.unknown38 = length;
+    state.unknown34 = AITimer_fTimer + afStartTime - afTime;
+    state.unknown38 = afTime;
 }
 }   // namespace ns_CombatViewControllerGlance_ctor_NiPoint3
 
@@ -542,15 +542,15 @@ struct CombatViewControllerGlance {
     uint32_t Timer_fStartTime;
 };
 
-void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, BGSLoadGameBuffer* arg) {
+void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, BGSLoadGameBuffer* apLoadGameBuffer) {
     const uint32_t count = 4;
-    CombatObjectT_LoadGame_CombatObject(self, arg);
+    CombatObjectT_LoadGame_CombatObject(self, apLoadGameBuffer);
     self->pCombatController = 0;
-    BGSLoadGameBuffer_LoadDataEndian(arg, &self->array10, count + 8, count);
-    BGSLoadGameBuffer_LoadDataEndian(arg, &self->ePriority, count, count);
-    CombatFlagsT_int_LoadGame(&self->Flags, arg);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(arg, &self->hRef);
-    AITimer_LoadGame(&self->Timer_fStartTime, arg);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->array10, count + 8, count);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->ePriority, count, count);
+    CombatFlagsT_int_LoadGame(&self->Flags, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->hRef);
+    AITimer_LoadGame(&self->Timer_fStartTime, apLoadGameBuffer);
 }
 }   // namespace ns_CombatViewControllerGlance_LoadGame
 
@@ -729,10 +729,10 @@ void CombatViewController_SaveGame(CombatViewControllerPath* owner, Arg* arg);
 void AITimer_SaveGame(AITimer* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* arg)
+void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* apSaveGameBuffer)
 {
-    CombatViewController_SaveGame(this, arg);
-    AITimer_SaveGame(&Timer, arg);
+    CombatViewController_SaveGame(this, apSaveGameBuffer);
+    AITimer_SaveGame(&Timer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatViewControllerPath_SaveGame
 
@@ -766,14 +766,14 @@ void CombatFlagsT_int_LoadGame(SavedHandle* handle, LoadBuffer* buffer);
 void AITimer_LoadGame(AITimer* path, LoadBuffer* buffer);
 
 // Loads the controller from a save: base data, position, progress, target and path.
-void CombatViewControllerPath::LoadGame(LoadBuffer* buffer)
+void CombatViewControllerPath::LoadGame(LoadBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(this, buffer);
+    CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     cachedPath = 0;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &position, sizeof(Point3), 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &progress, 4, 4);
-    CombatFlagsT_int_LoadGame(&target, buffer);
-    AITimer_LoadGame(&path, buffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &position, sizeof(Point3), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &progress, 4, 4);
+    CombatFlagsT_int_LoadGame(&target, apLoadGameBuffer);
+    AITimer_LoadGame(&path, apLoadGameBuffer);
 }
 }   // namespace ns_CombatViewControllerPath_LoadGame
 
@@ -831,9 +831,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatViewController_lambda_ec5838b6_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatViewController_lambda_ec5838b6_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -851,9 +851,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatViewController_lambda_342c3b41_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatViewController_lambda_342c3b41_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -866,9 +866,9 @@ namespace ns_CombatViewController_lambda_a28ae833_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CombatViewController_lambda_a28ae833_operator_call(void*, void* entry)
+bool CombatViewController_lambda_a28ae833_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatViewController_lambda_a28ae833_operator_call
@@ -890,10 +890,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatViewController_lambda_ea34f255_operator_call(void* context, ManagedObject* const& object)
+bool CombatViewController_lambda_ea34f255_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -910,10 +910,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatViewController_lambda_ea34f255_helper_func_cdecl(ManagedObject* const& object)
+bool CombatViewController_lambda_ea34f255_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -957,16 +957,16 @@ struct TransitionState
 
 TransitionState* CombatPtr_GetObjectA(const StateHandle* handle);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const StateHandle* handle, const CombatPathStateChangeEvent& change)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const StateHandle* arObjectPtr, const CombatPathStateChangeEvent& aArgument1)
 {
-    TransitionState* state = CombatPtr_GetObjectA(handle);
-    const uint32_t phase = change.uiNewState;
+    TransitionState* state = CombatPtr_GetObjectA(arObjectPtr);
+    const uint32_t phase = aArgument1.uiNewState;
     const uint32_t kHasLimits = 2;
     if (phase == 2)
     {
         state->flags &= ~kHasLimits;
     }
-    else if (change.uiOldState - 1 <= 3 && phase >= 5)
+    else if (aArgument1.uiOldState - 1 <= 3 && phase >= 5)
     {
         float& lowerLimit = state->lowerLimit;
         float& upperLimit = state->upperLimit;
@@ -2328,9 +2328,9 @@ struct ObjectDeleter {
     void BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Destroy(DeletableObject* object) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Destroy(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Destroy
 
@@ -2341,9 +2341,9 @@ struct ObjectDeleter {
     void BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Destroy(DeletableObject* object) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Destroy(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Destroy
 
@@ -2354,9 +2354,9 @@ struct ObjectDeleter {
     void BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Destroy(DeletableObject* object) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Destroy(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Destroy
 

@@ -43,23 +43,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Capsule(Vec3* out, const v
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Capsule(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2
@@ -95,23 +95,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Cone(Vec3* out, const void
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Cone(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2
@@ -132,24 +132,24 @@ struct Context_record {
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, const void* context, const Vector3* point);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, const Vector3* origin, const Vector3* direction);
 
-Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* result, const void* context, Context_record* record, const Vector3* input)
+Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* result, const void* arShape1, Context_record* arShape2, const Vector3* arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&base, context, input);
-    float negatedX = -input->x;
-    float negatedY = -input->y;
-    float negatedZ = -input->z;
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
+    float negatedX = -arDirection->x;
+    float negatedY = -arDirection->y;
+    float negatedZ = -arDirection->z;
     Vector3 negated = { negatedX, negatedY, negatedZ };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, &record->field_04, &negated);
-    if (record->field_24.x * negatedX + record->field_24.y * negatedY + record->field_24.z * negatedZ > 0.0f) {
-        offset.x += record->field_24.x;
-        offset.y += record->field_24.y;
-        offset.z += record->field_24.z;
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->field_04, &negated);
+    if (arShape2->field_24.x * negatedX + arShape2->field_24.y * negatedY + arShape2->field_24.z * negatedZ > 0.0f) {
+        support2.x += arShape2->field_24.x;
+        support2.y += arShape2->field_24.y;
+        support2.z += arShape2->field_24.z;
     }
-    result->x = base.x - offset.x;
-    result->y = base.y - offset.y;
-    result->z = base.z - offset.z;
+    result->x = support1.x - support2.x;
+    result->y = support1.y - support2.y;
+    result->z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2
@@ -204,11 +204,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2
 
@@ -230,10 +230,10 @@ struct AABB {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shapeA, const NiPoint3& dir);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* shapeA, const AABB* box, const NiPoint3& dir) {
-    NiPoint3 pointA = CombatMathUtilities_CalculateSupport_HalfSpace(shapeA, dir);
-    NiPoint3 pointB = box->Support(-dir);
-    return pointA - pointB;
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* arShape1, const AABB* arShape2, const NiPoint3& arDirection) {
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    NiPoint3 pointB = arShape2->Support(-arDirection);
+    return support1 - pointB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB
 
@@ -246,12 +246,12 @@ struct SecondShape;
 NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const FirstShape* shape, const NiPoint3& direction);
 NiPoint3 CombatMathUtilities_CalculateSupport_Box(const SecondShape* shape, const NiPoint3& direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* first, const SecondShape* second, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* arShape1, const SecondShape* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 firstPoint = CombatMathUtilities_CalculateSupport_HalfSpace(first, direction);
-    NiPoint3 opposite = -direction;
-    NiPoint3 secondPoint = CombatMathUtilities_CalculateSupport_Box(second, opposite);
-    return firstPoint - secondPoint;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    NiPoint3 opposite = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2, opposite);
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box
 
@@ -263,14 +263,14 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* obj
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Capsule(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Capsule(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Capsule(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Capsule
@@ -374,12 +374,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB
@@ -559,13 +559,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b.baseShape, Vec3(negDir));
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule
 
@@ -619,13 +619,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Cone(b.baseShape, Vec3(negDir));
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone
 
@@ -679,13 +679,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b.baseShape, Vec3(negDir));
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace
 
@@ -738,12 +738,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs point(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.pt;
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.pt;
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape
@@ -801,10 +801,10 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB_2
@@ -858,12 +858,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Box(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2
 
@@ -916,12 +916,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2
 
@@ -974,12 +974,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Cone(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2
 
@@ -1032,12 +1032,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2
 
@@ -1094,10 +1094,10 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_2
@@ -1212,32 +1212,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -1326,32 +1326,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -1440,32 +1440,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -1554,32 +1554,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -1668,32 +1668,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -1782,32 +1782,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -1896,32 +1896,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2010,32 +2010,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2124,32 +2124,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2238,32 +2238,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2352,32 +2352,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2466,32 +2466,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2580,32 +2580,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2694,32 +2694,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2808,32 +2808,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -2922,32 +2922,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3036,32 +3036,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3150,32 +3150,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3264,32 +3264,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3378,32 +3378,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3492,32 +3492,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3606,32 +3606,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3720,32 +3720,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3834,32 +3834,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -3948,32 +3948,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4062,32 +4062,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4176,32 +4176,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4290,32 +4290,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4404,32 +4404,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4518,32 +4518,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4632,32 +4632,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4746,32 +4746,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4860,32 +4860,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -4974,32 +4974,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5088,32 +5088,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5202,32 +5202,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5316,32 +5316,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5430,32 +5430,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5544,32 +5544,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5658,32 +5658,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5772,32 +5772,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -5886,32 +5886,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6000,32 +6000,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6114,32 +6114,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6228,32 +6228,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6342,32 +6342,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6456,32 +6456,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6570,32 +6570,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6684,32 +6684,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6798,32 +6798,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -6912,32 +6912,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7026,32 +7026,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7140,32 +7140,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7254,32 +7254,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7368,32 +7368,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7482,32 +7482,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7596,32 +7596,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7710,32 +7710,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7824,32 +7824,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -7938,32 +7938,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8052,32 +8052,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8166,32 +8166,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8280,32 +8280,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8394,32 +8394,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8508,32 +8508,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8622,32 +8622,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8736,32 +8736,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8850,32 +8850,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -8964,32 +8964,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9078,32 +9078,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9192,32 +9192,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9306,32 +9306,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9420,32 +9420,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9534,32 +9534,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9648,32 +9648,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9762,32 +9762,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9876,32 +9876,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -9990,32 +9990,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10104,32 +10104,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10218,32 +10218,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10332,32 +10332,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10446,32 +10446,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10560,32 +10560,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10674,32 +10674,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10788,32 +10788,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -10902,32 +10902,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11016,32 +11016,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11130,32 +11130,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11244,32 +11244,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11358,32 +11358,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11472,32 +11472,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ha
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11586,32 +11586,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11700,32 +11700,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11814,32 +11814,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -11928,32 +11928,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12042,32 +12042,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12156,32 +12156,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12270,32 +12270,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12384,32 +12384,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12498,32 +12498,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12612,32 +12612,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12726,32 +12726,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12840,32 +12840,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -12954,32 +12954,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13068,32 +13068,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13182,32 +13182,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13296,32 +13296,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13410,32 +13410,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13524,32 +13524,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Po
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13638,32 +13638,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13752,32 +13752,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13866,32 +13866,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -13980,32 +13980,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14094,32 +14094,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14208,32 +14208,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14322,32 +14322,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14436,32 +14436,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14550,32 +14550,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14664,32 +14664,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14778,32 +14778,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -14892,32 +14892,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15006,32 +15006,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15120,32 +15120,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15234,32 +15234,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15348,32 +15348,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15462,32 +15462,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15576,32 +15576,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15690,32 +15690,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sp
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15804,32 +15804,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -15918,32 +15918,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16032,32 +16032,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16146,32 +16146,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16260,32 +16260,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16374,32 +16374,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16488,32 +16488,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16602,32 +16602,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -16716,32 +16716,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AA
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17120,32 +17120,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17234,32 +17234,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17348,32 +17348,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17462,32 +17462,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17576,32 +17576,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17690,32 +17690,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17804,32 +17804,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -17918,32 +17918,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18032,32 +18032,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18146,32 +18146,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18260,32 +18260,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18374,32 +18374,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18488,32 +18488,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18602,32 +18602,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18716,32 +18716,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_7(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_7(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_7(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_7(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18830,32 +18830,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -18944,32 +18944,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19058,32 +19058,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Bo
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19172,32 +19172,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19286,32 +19286,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19400,32 +19400,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19514,32 +19514,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19628,32 +19628,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19742,32 +19742,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19856,32 +19856,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -19970,32 +19970,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20084,32 +20084,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20198,32 +20198,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20312,32 +20312,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20426,32 +20426,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20540,32 +20540,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20654,32 +20654,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20768,32 +20768,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20882,32 +20882,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -20996,32 +20996,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21110,32 +21110,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Ca
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21224,32 +21224,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21338,32 +21338,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21452,32 +21452,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21566,32 +21566,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21680,32 +21680,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21794,32 +21794,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -21908,32 +21908,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -22022,32 +22022,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -22136,32 +22136,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -22250,32 +22250,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -22364,32 +22364,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -22478,32 +22478,32 @@ __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Co
 bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* a, const ShapeB* b)
+bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
     Simplex simplex;
     simplex.Init();
     NiPoint3 support;
-    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(&support, a, b, &NiPoint3_UNIT_X));
-    NiPoint3 direction;
+    simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
+    NiPoint3 dir;
     {
         NiPoint3& last = simplex.Back();
         float z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.z), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.y), _mm_load_ss(&xmm_80000000800000008000000080000000)));
         float x = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(last.x), _mm_load_ss(&xmm_80000000800000008000000080000000)));
-        direction.x = x;
-        direction.y = y;
-        direction.z = z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
     }
     char result = -1;
     uint32_t step = 0;
     while (result == -1) {
         if (step >= 20)
             break;
-        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(&support, a, b, &direction));
+        simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
-        if (!(direction.x * last.x + direction.y * last.y + direction.z * last.z >= 0.0f))
+        if (!(dir.x * last.x + dir.y * last.y + dir.z * last.z >= 0.0f))
             result = 0;
-        else if (CombatMathUtilities_UpdateSimplex(&simplex, &direction))
+        else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
         ++step;
     }
@@ -22626,11 +22626,11 @@ void GetShapePosition<SweptShape<SweptShape<Box> >>(const Shape& shape, NiPoint3
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule
 
@@ -22638,11 +22638,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule(const Record* recor
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Cone(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Cone(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone
 
@@ -22650,11 +22650,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Cone(const Record* record, 
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace {
 struct Record { unsigned char unknown[0x1c]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace
 
@@ -22662,11 +22662,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace(const Record* rec
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Point(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Point(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point
 
@@ -22674,11 +22674,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Point(const Record* record,
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere
 
@@ -22739,11 +22739,11 @@ void GetShapePosition<SweptShape<AABB>>(const Shape& shape, NiPoint3& position)
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box_2 {
 struct Record { unsigned char unknown[0x50]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Box_2(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Box_2(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box_2
 
@@ -22751,11 +22751,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Box_2(const Record* record,
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2
 
@@ -22763,11 +22763,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2(const Record* rec
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2
 
@@ -22775,11 +22775,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2(const Record* record
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2 {
 struct Record { unsigned char unknown[0x18]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2
 
@@ -22787,11 +22787,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2(const Record* r
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Point_2(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Point_2(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point_2
 
@@ -22799,11 +22799,11 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Point_2(const Record* recor
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2
 
@@ -22853,11 +22853,11 @@ void GetShapePosition<AABB>(const Shape& shape, NiPoint3& position)
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box {
 struct Record { unsigned char unknown[0x40]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box
 
@@ -22865,11 +22865,11 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box(const Record* 
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule
 
@@ -22877,11 +22877,11 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule(const Reco
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone
 
@@ -22889,11 +22889,11 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone(const Record*
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace {
 struct Record { unsigned char unknown[0x14]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace
 
@@ -22901,11 +22901,11 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace(const Re
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point
 
@@ -22913,11 +22913,11 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point(const Record
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
-void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere(const Record* record, unsigned* result)
+void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere(const Record* arShape, unsigned* arLocation)
 {
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
+    arLocation[0] = arShape->values[0];
+    arLocation[1] = arShape->values[1];
+    arLocation[2] = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere
 
@@ -27383,7 +27383,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_AABB(void* arg)
+void CombatMathUtilities_InitializeShape_AABB(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere();
@@ -27393,7 +27393,7 @@ void CombatMathUtilities_InitializeShape_AABB(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_AABB;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
@@ -27434,7 +27434,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Box;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Box(void* arg)
+void CombatMathUtilities_InitializeShape_Box(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere();
@@ -27444,7 +27444,7 @@ void CombatMathUtilities_InitializeShape_Box(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Box;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Box;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box;
@@ -27485,7 +27485,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Capsule(void* arg)
+void CombatMathUtilities_InitializeShape_Capsule(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere();
@@ -27495,7 +27495,7 @@ void CombatMathUtilities_InitializeShape_Capsule(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Capsule;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule;
@@ -27536,7 +27536,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Cone(void* arg)
+void CombatMathUtilities_InitializeShape_Cone(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere();
@@ -27546,7 +27546,7 @@ void CombatMathUtilities_InitializeShape_Cone(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Cone;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone;
@@ -27587,7 +27587,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_HalfSpace(void* arg)
+void CombatMathUtilities_InitializeShape_HalfSpace(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere();
@@ -27597,7 +27597,7 @@ void CombatMathUtilities_InitializeShape_HalfSpace(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_HalfSpace;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace;
@@ -27638,7 +27638,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Point_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Point(void* arg)
+void CombatMathUtilities_InitializeShape_Point(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere();
@@ -27648,7 +27648,7 @@ void CombatMathUtilities_InitializeShape_Point(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Point;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Point;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point;
@@ -27689,7 +27689,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Sphere(void* arg)
+void CombatMathUtilities_InitializeShape_Sphere(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere();
@@ -27699,7 +27699,7 @@ void CombatMathUtilities_InitializeShape_Sphere(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Sphere;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere;
@@ -27747,7 +27747,7 @@ extern Entry* CombatMathUtilities_pShapeDataArray;
 extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
 
 // Registers all handler groups, then initialises the current entry and fills its callbacks.
-void CombatMathUtilities_InitializeShape_AABB_2(void* owner)
+void CombatMathUtilities_InitializeShape_AABB_2(void* apName)
 {
     InstallHandlers();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2();
@@ -27757,7 +27757,7 @@ void CombatMathUtilities_InitializeShape_AABB_2(void* owner)
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2();
     Entry* entry = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB];
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, owner, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->unk08 = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
     entry->unk10 = &CombatMathUtilities_SetShapeLocation_AABB_2;
     entry->unk18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
@@ -27798,7 +27798,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Box_2(void* arg)
+void CombatMathUtilities_InitializeShape_Box_2(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere_2();
@@ -27808,7 +27808,7 @@ void CombatMathUtilities_InitializeShape_Box_2(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Box_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Box_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2;
@@ -27849,7 +27849,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Capsule_2(void* arg)
+void CombatMathUtilities_InitializeShape_Capsule_2(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere_2();
@@ -27859,7 +27859,7 @@ void CombatMathUtilities_InitializeShape_Capsule_2(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Capsule_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2;
@@ -27900,7 +27900,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Cone;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Cone_2(void* arg)
+void CombatMathUtilities_InitializeShape_Cone_2(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere_2();
@@ -27910,7 +27910,7 @@ void CombatMathUtilities_InitializeShape_Cone_2(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Cone_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2;
@@ -27951,7 +27951,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_HalfSpace_2(void* arg)
+void CombatMathUtilities_InitializeShape_HalfSpace_2(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere_2();
@@ -27961,7 +27961,7 @@ void CombatMathUtilities_InitializeShape_HalfSpace_2(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_HalfSpace_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2;
@@ -28002,7 +28002,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Point_2(void* arg)
+void CombatMathUtilities_InitializeShape_Point_2(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere_2();
@@ -28012,7 +28012,7 @@ void CombatMathUtilities_InitializeShape_Point_2(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Point_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Point_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2;
@@ -28053,7 +28053,7 @@ extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Sphere;
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_Sphere_2(void* arg)
+void CombatMathUtilities_InitializeShape_Sphere_2(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_2();
@@ -28063,7 +28063,7 @@ void CombatMathUtilities_InitializeShape_Sphere_2(void* arg)
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_Sphere_2;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2;
@@ -28104,7 +28104,7 @@ extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeT
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* arg)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_AABB_Point();
     CombatMathUtilities_InitDispatchTable_AABB_Sphere();
@@ -28114,7 +28114,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* arg)
     CombatMathUtilities_InitDispatchTable_AABB_Box();
     CombatMathUtilities_InitDispatchTable_AABB_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_AABB;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_AABB;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_AABB;
@@ -28155,7 +28155,7 @@ extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeTy
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* arg)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_Box_Point();
     CombatMathUtilities_InitDispatchTable_Box_Sphere();
@@ -28165,7 +28165,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* arg)
     CombatMathUtilities_InitDispatchTable_Box();
     CombatMathUtilities_InitDispatchTable_Box_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Box;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box;
@@ -28206,7 +28206,7 @@ extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiSha
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* arg)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_Capsule_Point();
     CombatMathUtilities_InitDispatchTable_Capsule_Sphere();
@@ -28216,7 +28216,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* arg)
     CombatMathUtilities_InitDispatchTable_Capsule_Box();
     CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Capsule;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_Capsule;
@@ -28257,7 +28257,7 @@ extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeT
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* arg)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_Cone_Point();
     CombatMathUtilities_InitDispatchTable_Cone_Sphere();
@@ -28267,7 +28267,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* arg)
     CombatMathUtilities_InitDispatchTable_Cone_Box();
     CombatMathUtilities_InitDispatchTable_Cone_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Cone;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone;
@@ -28310,7 +28310,7 @@ struct DispatchTable {
     void* unk38;
 };
 
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* source)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_HalfSpace_Point();
     CombatMathUtilities_InitDispatchTable_HalfSpace_Sphere();
@@ -28321,7 +28321,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* sou
     CombatMathUtilities_InitDispatchTable_HalfSpace();
 
     DispatchTable* table = (DispatchTable*)((char*)CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType * sizeof(DispatchTable));
-    BSCRC32_GenerateCRC_char_ForceCaseMode(table, source, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(table, apName, 0, 0);
 
     table->unk08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace;
     table->unk10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_HalfSpace;
@@ -28363,7 +28363,7 @@ extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShape
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* arg)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_Point();
     CombatMathUtilities_InitDispatchTable_Point_Sphere();
@@ -28373,7 +28373,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* arg)
     CombatMathUtilities_InitDispatchTable_Point_Box();
     CombatMathUtilities_InitDispatchTable_Point_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Point;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point;
@@ -28414,7 +28414,7 @@ extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShap
 extern TableEntry* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
-void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* arg)
+void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* apName)
 {
     CombatMathUtilities_InitDispatchTable_Sphere_Point();
     CombatMathUtilities_InitDispatchTable_Sphere();
@@ -28424,7 +28424,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* arg)
     CombatMathUtilities_InitDispatchTable_Sphere_Box();
     CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace();
     TableEntry* entry = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, arg, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(entry, apName, 0, 0);
     entry->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere;
     entry->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Sphere;
     entry->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere;
@@ -28485,12 +28485,12 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
 void BSCRC32_GenerateCRC_char_ForceCaseMode(TechniqueEntry* entry, const char* name, int arg3, int arg4);
 
 // Registers the swept and double-swept variants of a technique under names built from the suffix.
-void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* suffix)
+void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* apName)
 {
-    CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(suffix);
+    CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(apName);
 
-    char sweptName[260] = "Swept ";
-    strcat_s(sweptName, 260, suffix);
+    char psweptName[260] = "Swept ";
+    strcat_s(psweptName, 260, apName);
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule_2();
@@ -28500,7 +28500,7 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* s
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2();
 
     TechniqueEntry* swept = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB];
-    BSCRC32_GenerateCRC_char_ForceCaseMode(swept, sweptName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(swept, psweptName, 0, 0);
     swept->unk08 = CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
     swept->unk10 = CombatMathUtilities_SetShapeLocation_AABB_2;
     swept->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
@@ -28508,8 +28508,8 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* s
     swept->unk28 = CombatMathUtilities_SaveShape_AABB_2;
     swept->unk30 = CombatMathUtilities_LoadShape_AABB_2;
 
-    char swept2xName[260] = "Swept2x ";
-    strcat_s(swept2xName, 260, suffix);
+    char psweptName2[260] = "Swept2x ";
+    strcat_s(psweptName2, 260, apName);
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule();
@@ -28519,7 +28519,7 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* s
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
 
     TechniqueEntry* swept2x = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB_2];
-    BSCRC32_GenerateCRC_char_ForceCaseMode(swept2x, swept2xName, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(swept2x, psweptName2, 0, 0);
     swept2x->unk08 = CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
     swept2x->unk10 = CombatMathUtilities_SetShapeLocation_AABB;
     swept2x->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;

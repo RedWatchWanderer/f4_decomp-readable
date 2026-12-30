@@ -429,12 +429,12 @@ struct BSTObjectArena_Add_int64_Struct {
     uint32_t unk38;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_int64(BSTObjectArena_Add_int64_Struct* self, uint64_t value, uint64_t extra)
+extern "C" uint32_t BSTObjectArena_Add_int64(BSTObjectArena_Add_int64_Struct* self, uint64_t aP0, uint64_t aP1)
 {
     void* slot = BSTObjectArena_Reserve_char(self);
     if (slot != nullptr) {
-        *reinterpret_cast<uint64_t*>(slot) = value;
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(slot) + 8) = extra;
+        *reinterpret_cast<uint64_t*>(slot) = aP0;
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(slot) + 8) = aP1;
     }
     return self->unk38 - 1;
 }
@@ -467,13 +467,13 @@ void* BSTObjectArena_Reserve_char(EntryTable* self, void* first, void* second);
 
 // src: reasoned name (reserves an entry and stores the pair in it, then reports
 // how many entries are left).
-int BSTObjectArena_Add_char_uint64(EntryTable* self, void* first, void* second)
+int BSTObjectArena_Add_char_uint64(EntryTable* self, void* aP0, void* aP1)
 {
-    PairEntry* entry = (PairEntry*)BSTObjectArena_Reserve_char(self, first, second);
+    PairEntry* entry = (PairEntry*)BSTObjectArena_Reserve_char(self, aP0, aP1);
     if (entry)
     {
-        entry->first = first;
-        entry->second = second;
+        entry->first = aP0;
+        entry->second = aP1;
     }
     return self->count - 1;
 }
@@ -667,26 +667,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_char(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_char(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 32) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -739,7 +739,7 @@ public:
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page (RemoveHeadPage,
 // with the page's link address kept).  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<BSTTupleCharUInt64Item, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool freePage)
+void BSTObjectArena<BSTTupleCharUInt64Item, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool abFreeMemory)
 {
     ++front;
     Page* page = head;
@@ -754,7 +754,7 @@ void BSTObjectArena<BSTTupleCharUInt64Item, BSTObjectArenaScrapAlloc, 32>::Clear
         } else {
             front = next->items;
         }
-        if (freePage) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(page);
             head = next;
         } else {
@@ -790,7 +790,7 @@ struct BlockQueue
 
 void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
 
-void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool releaseBlock)
+void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool abFreeMemory)
 {
     QueueBlock*& head = queue->head;
     QueueBlock* block = head;
@@ -808,7 +808,7 @@ void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool releaseBlock)
         queue->readBlock = next;
     }
 
-    if (releaseBlock)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(queue, block);
         head = next;

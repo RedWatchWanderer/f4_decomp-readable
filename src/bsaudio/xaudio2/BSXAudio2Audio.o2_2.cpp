@@ -60,8 +60,8 @@ extern const GUID_141af4f30 GUID_6a93130e_1d53_41d1_a9cf_e758800bb179;
 extern const GUID_141af4f30 GUID_00000000_0000_0000_c000_000000000046;
 
 // Creates the COM object, picking the class by bit 0 of the flags.
-long XAudio2CreateReverb(void** object, uint32_t flags)
+long XAudio2CreateReverb(void** ppApo, uint32_t Flags)
 {
-    return CoCreateInstance((flags & 1) ? GUID_c4f82dd4_cb4e_4ce1_8bdb_ee32d4198269 : GUID_6a93130e_1d53_41d1_a9cf_e758800bb179, NULL, 1 /* CLSCTX_INPROC_SERVER */, GUID_00000000_0000_0000_c000_000000000046, object);
+    return CoCreateInstance((Flags & 1) ? GUID_c4f82dd4_cb4e_4ce1_8bdb_ee32d4198269 : GUID_6a93130e_1d53_41d1_a9cf_e758800bb179, NULL, 1 /* CLSCTX_INPROC_SERVER */, GUID_00000000_0000_0000_c000_000000000046, ppApo);
 }
 }   // namespace ns_XAudio2CreateReverb

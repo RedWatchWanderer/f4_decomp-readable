@@ -109,12 +109,12 @@ public:
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
 };
 
-BSFixedString GameScript_st_Utility_GetCurrentBudget(VirtualMachine* vm, uint32_t stackID)
+BSFixedString GameScript_st_Utility_GetCurrentBudget(VirtualMachine* apVM, uint32_t auiStackID)
 {
     BSFixedString result;
     BSFixedString_ctor(&result);
     CachedErrorMessageString message(str_GetCurrentBudget_not_supported_when_memo);
-    vm->ReportError(&message, stackID, 2);
+    apVM->ReportError(&message, auiStackID, 2);
     return result;
 }
 }   // namespace ns_GameScript_st_Utility_GetCurrentBudget
@@ -228,12 +228,12 @@ public:
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
 };
 
-BSFixedString GameScript_st_Utility_GetBudgetName(VirtualMachine* vm, uint32_t stackID)
+BSFixedString GameScript_st_Utility_GetBudgetName(VirtualMachine* apVM, uint32_t auiStackID)
 {
     BSFixedString result;
     BSFixedString_ctor(&result);
     CachedErrorMessageString message(str_GetBudgetName_not_supported_when_memory);
-    vm->ReportError(&message, stackID, 2);
+    apVM->ReportError(&message, auiStackID, 2);
     return result;
 }
 }   // namespace ns_GameScript_st_Utility_GetBudgetName
@@ -341,9 +341,9 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_2c634954

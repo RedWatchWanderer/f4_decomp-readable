@@ -323,10 +323,10 @@ public:
 
 // src: PC_PDB_2019 0x140a074f0
 template <class Container, class Init>
-BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(Container& children, const Init& init)
+BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(Container& arArray, const Init& arInit)
 {
-    children.Emplace(new (MemoryManager::Instance().Allocate(sizeof(BSGFxShaderFXTarget), 0, false)) BSGFxShaderFXTarget(*this, init));
-    return *children.back();
+    arArray.Emplace(new (MemoryManager::Instance().Allocate(sizeof(BSGFxShaderFXTarget), 0, false)) BSGFxShaderFXTarget(*this, arInit));
+    return *arArray.back();
 }
 
 template BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(BSTArray<std::unique_ptr<BSGFxShaderFXTarget>, BSTArrayHeapAllocator>& children, const BSGFxDisplayObject::DisplayObjectInit& init);

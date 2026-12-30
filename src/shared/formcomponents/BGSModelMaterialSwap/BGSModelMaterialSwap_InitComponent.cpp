@@ -34,14 +34,14 @@ void BGSModelMaterialSwap::InitComponent(::TESForm * apOwner)
     uint8_t *v2;
     uint8_t *v3;
     uint64_t v4;
-    uint32_t home_8 [2];
+    uint32_t uiid [2];
 
     MemoryContextScope ctx0(0x62);
-    home_8[0] = *(uint32_t *)(self + 0x30);
-    if ((home_8[0] != 0) && (a1 != (uint8_t *)0x0)) {
+    uiid[0] = *(uint32_t *)(self + 0x30);
+    if ((uiid[0] != 0) && (a1 != (uint8_t *)0x0)) {
         v2 = ((uint8_t *)(((::TESForm *)(a1))->GetFile(-1)));
-        ::TESForm::AddCompileIndex(*(unsigned int *)(home_8), (::TESFile *)(v2));
-        v3 = ((uint8_t *)(::TESForm::GetFormByNumericID(home_8[0])));
+        ::TESForm::AddCompileIndex(*(unsigned int *)(uiid), (::TESFile *)(v2));
+        v3 = ((uint8_t *)(::TESForm::GetFormByNumericID(uiid[0])));
         v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSMaterialSwap_RTTI_Type_Descriptor),0);
         *(uint64_t *)(self + 0x30) = v4;
     }

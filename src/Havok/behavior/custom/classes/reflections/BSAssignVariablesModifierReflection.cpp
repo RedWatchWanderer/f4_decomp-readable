@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSAssignVariablesModifier(Object* apArg1)
+void cleanupLoadedObjectBSAssignVariablesModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSAssignVariablesModifier
 

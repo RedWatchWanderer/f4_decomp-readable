@@ -225,9 +225,9 @@ public:
     void BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form, SourceForm* a_source);
 };
 
-void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form, SourceForm* a_source)
+void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, SourceForm* apObj)
 {
-    TESForm* form = *a_form;
+    TESForm* form = *arMod;
     if (!form || form->formType != 0x68) {
         form = 0;
     }
@@ -235,8 +235,8 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form,
     if (form && !data) {
         CreateData();
         data = GetData();
-        if (a_source) {
-            SourceSettings* settings = GetSourceSettings(a_source);
+        if (apObj) {
+            SourceSettings* settings = GetSourceSettings(apObj);
             if (settings) {
                 data->InitFrom(settings);
             }
@@ -428,15 +428,15 @@ public:
 // Attaches the referenced form when it is of type 0x66, creating the owner's data (set up from the source form's
 // shared part) when there is none yet; with any other form the attachment is cleared and data that holds nothing
 // else is destroyed.
-void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& reference, TESForm* source)
+void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& arMod, TESForm* apObj)
 {
-    TESForm* form = reference.Data;
+    TESForm* form = arMod.Data;
     TESForm* attached = form && form->formType == 0x66 ? form : 0;
     AttachedData* data = GetData();
     if (attached && !data) {
         CreateData();
         data = GetData();
-        SharedFormPart* part = GetSharedPart(source);
+        SharedFormPart* part = GetSharedPart(apObj);
         if (part) {
             data->InitFrom(part);
         }

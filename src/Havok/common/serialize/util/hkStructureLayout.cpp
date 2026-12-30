@@ -45,9 +45,9 @@ struct hkStructureLayout
 };
 
 
-hkStructureLayout* hkStructureLayout_ctor_LayoutRules(hkStructureLayout* apArg1, LayoutRules* apArg2)
+hkStructureLayout* hkStructureLayout_ctor_LayoutRules(hkStructureLayout* apArg1, LayoutRules* rules)
 {
-    apArg1->m_rules = apArg2->m0;
+    apArg1->m_rules = rules->m0;
     return apArg1;
 }
 }   // namespace ns_hkStructureLayout_ctor_LayoutRules
@@ -182,14 +182,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -242,9 +242,9 @@ extern void hkArrayBase_hkClass_spliceInto(hkArrayBase* pArray, hkMemoryAllocato
                           hkClass* const* t, int count);
 
 // Inserts a run of elements at an index: the run is spliced in at the front.
-void hkArrayBase_hkClass_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc, int i, hkClass* const* t, int count)
+void hkArrayBase_hkClass_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc, int index, hkClass* const* p, int numtoinsert)
 {
-    hkArrayBase_hkClass_spliceInto(pArray, alloc, i, 0, t, count);
+    hkArrayBase_hkClass_spliceInto(pArray, alloc, index, 0, p, numtoinsert);
 }
 }   // namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2
 
@@ -429,9 +429,9 @@ struct Object2
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey

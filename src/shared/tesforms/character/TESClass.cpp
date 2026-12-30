@@ -437,68 +437,68 @@ public:
 };
 
 // src: RTTI (TESClass vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool TESClass::Load(TESFile* file)
+bool TESClass::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0xd)
+    if (apFile->GetTESForm() != 0xd)
         return false;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
-            static_cast<TESFullName*>(this)->LoadFullNameChunk(file);
+            static_cast<TESFullName*>(this)->LoadFullNameChunk(apFile);
             break;
         case CHUNK_DESC:
-            static_cast<TESDescription*>(this)->LoadDescriptionData(file);
+            static_cast<TESDescription*>(this)->LoadDescriptionData(apFile);
             break;
         case CHUNK_PRPS:
-            static_cast<BGSPropertySheet*>(this)->Load(file);
+            static_cast<BGSPropertySheet*>(this)->Load(apFile);
             break;
         case CHUNK_DATA:
-            if (file->m_chunkSize == sizeof(TESClassOldData)) {
-                TESClassOldData oldData;
-                file->GetChunkData(&oldData, sizeof(oldData));
-                m_data.iServiceFlags = oldData.m_unk00;
-                m_data.fBleedoutDefault = oldData.m_bleedoutDefault;
+            if (apFile->m_chunkSize == sizeof(TESClassOldData)) {
+                TESClassOldData olddata;
+                apFile->GetChunkData(&olddata, sizeof(olddata));
+                m_data.iServiceFlags = olddata.m_unk00;
+                m_data.fBleedoutDefault = olddata.m_bleedoutDefault;
             } else {
-                file->GetChunkData(&m_data, sizeof(m_data));
+                apFile->GetChunkData(&m_data, sizeof(m_data));
             }
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -569,9 +569,9 @@ struct Object
 
 void BGSPropertySheet_SetPropertyValue(unsigned __int64, unsigned __int64, float);
 
-unsigned int TESClass_lambda_3a4ecca3_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int TESClass_lambda_3a4ecca3_operator_call(Object* apThis, unsigned __int64 arInfo)
 {
-	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0x58, auiArg1, 0.0f);
+	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0x58, arInfo, 0.0f);
 	return 1;
 }
 }   // namespace ns_TESClass_lambda_3a4ecca3_operator_call
@@ -583,10 +583,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESClass_lambda_11c109ea_operator_call(const uint32_t& key, void* const& item)
+bool TESClass_lambda_11c109ea_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -597,9 +597,9 @@ namespace ns_TESClass_lambda_2395e9a5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESClass_lambda_2395e9a5_operator_call(void*, void* entry)
+bool TESClass_lambda_2395e9a5_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESClass_lambda_2395e9a5_operator_call
@@ -635,19 +635,19 @@ struct Target {
 };
 
 // Updates the list when the target matches the owner's kind.  src: reasoned name
-int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* target)
+int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* apForm)
 {
-    if (target)
+    if (apForm)
     {
         int kind = *(int*)self->m_pField0;
-        if (kind == 0xa || target->m_uField170 == kind)
+        if (kind == 0xa || apForm->m_uField170 == kind)
         {
-            uint32_t v = target->m_uField16c;
+            uint32_t v = apForm->m_uField16c;
             uint8_t bit = (uint8_t)(v >> 1) & 1;
             if (!bit)
             {
                 void* p = *(void**)self->m_pField8;
-                BGSPropertySheet_SetPropertyValue((char*)p + 0x58, target, 0.0f);
+                BGSPropertySheet_SetPropertyValue((char*)p + 0x58, apForm, 0.0f);
             }
         }
     }
@@ -719,9 +719,9 @@ extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 AVList* BSTSingletonImplicit_ActorValue_QInstance();
 void BGSPropertySheet_SetPropertyValue(void* sheet, AVItem* item, double value);
 
-void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& functor, int mode)
+void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& arFunctor, int aeType)
 {
-    if (mode == 5)
+    if (aeType == 5)
     {
         AVList* list = BSTSingletonImplicit_ActorValue_QInstance();
         AVItem** first = list->values.begin();
@@ -730,7 +730,7 @@ void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& functor, int mo
         {
             AVItem* item = *first;
             if (item)
-                BGSPropertySheet_SetPropertyValue(&((SheetOwner*)functor.sheetOwner)->sheet, item, 0.0);
+                BGSPropertySheet_SetPropertyValue(&((SheetOwner*)arFunctor.sheetOwner)->sheet, item, 0.0);
         }
     }
     else
@@ -743,11 +743,11 @@ void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& functor, int mo
             AVItem* item = *first;
             if (!item)
                 continue;
-            if (mode != 10 && item->type != (unsigned int)mode)
+            if (aeType != 10 && item->type != (unsigned int)aeType)
                 continue;
             if (item->IsDisabled())
                 continue;
-            BGSPropertySheet_SetPropertyValue(&((SheetOwner*)functor.sheetOwner)->sheet, item, 0.0);
+            BGSPropertySheet_SetPropertyValue(&((SheetOwner*)arFunctor.sheetOwner)->sheet, item, 0.0);
         }
     }
 }

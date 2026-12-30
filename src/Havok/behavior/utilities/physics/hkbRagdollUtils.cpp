@@ -284,18 +284,18 @@ public:
                                         bool onlyInWorld);
 };
 
-void hkbRagdollUtils::getRigidBodiesInRagdoll(hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdoll,
-                                              unsigned int filterInfo,
+void hkbRagdollUtils::getRigidBodiesInRagdoll(hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdollInterface,
+                                              unsigned int collisionFilterInfo,
                                               hkArray<hkReferencedObject*, hkContainerHeapAllocator>& rigidBodies,
-                                              bool onlyInWorld)
+                                              bool onlyIncludeBodiesInWorld)
 {
     rigidBodies.clear();
-    for (int i = 0; i < hkInt16(ragdoll->getSkeleton()->m_bones.getSize()); i++) {
-        hkReferencedObject* rb = ragdoll->getRigidBodyOfBone(i);
+    for (int i = 0; i < hkInt16(ragdollInterface->getSkeleton()->m_bones.getSize()); i++) {
+        hkReferencedObject* rb = ragdollInterface->getRigidBodyOfBone(i);
         if (rb != 0) {
-            if (!onlyInWorld || physicsInterface->isRigidBodyInWorld(rb)) {
+            if (!onlyIncludeBodiesInWorld || physicsInterface->isRigidBodyInWorld(rb)) {
                 unsigned int rbInfo = physicsInterface->getCollisionFilterInfo(rb);
-                if (physicsInterface->isCollisionEnabled(filterInfo, rbInfo)) {
+                if (physicsInterface->isCollisionEnabled(collisionFilterInfo, rbInfo)) {
                     rigidBodies.pushBack(rb);
                 }
             }
@@ -390,18 +390,18 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
             hkQsTransformf transformA;
             transformA.setMul(worldFromModelA, poseModelSpaceA[i]);
             transformA.m_rotation.normalize();
-            hkQsTransformf transformB;
-            transformB.setMul(worldFromModelB, poseModelSpaceB[i]);
-            transformB.m_rotation.normalize();
-            physicsInterface->setRigidBodyTransform(rigidBody, transformB);
+            hkQsTransformf rbTransformB;
+            rbTransformB.setMul(worldFromModelB, poseModelSpaceB[i]);
+            rbTransformB.m_rotation.normalize();
+            physicsInterface->setRigidBodyTransform(rigidBody, rbTransformB);
 
             hkVector4f linearVelocity;
-            linearVelocity.setSub(transformB.getTranslation(), transformA.getTranslation());
+            linearVelocity.setSub(rbTransformB.getTranslation(), transformA.getTranslation());
             linearVelocity.mul(hkSimdFloat32(invTimestep));
             physicsInterface->setLinearVelocity(rigidBody, linearVelocity);
 
             hkQuaternionf quatDif;
-            quatDif.setMulInverse(transformB.getRotation(), transformA.getRotation());
+            quatDif.setMulInverse(rbTransformB.getRotation(), transformA.getRotation());
             quatDif.normalize();
             hkVector4f angularVelocity;
             if (!quatDif.hasValidAxis())
@@ -632,21 +632,21 @@ void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneInd
     hkbRigidBodyHandle body = ragdollInterface.getRigidBodyOfBone(boneIndex);
     if (body)
     {
-        hkbPropertyValue mass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
+        hkbPropertyValue thisMass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
 
-        hkVector4f comLocal;
-        physicsInterface.getRigidBodyCenterOfMassLocal(body, comLocal);
+        hkVector4f localCom;
+        physicsInterface.getRigidBodyCenterOfMassLocal(body, localCom);
 
-        hkVector4f comModel;
-        comModel.setTransformedPos(modelPose[boneIndex], comLocal);
-        hkVector4f comWorld;
-        comWorld.setTransformedPos(worldFromModel, comModel);
+        hkVector4f modelCom;
+        modelCom.setTransformedPos(modelPose[boneIndex], localCom);
+        hkVector4f worldCom;
+        worldCom.setTransformedPos(worldFromModel, modelCom);
 
         hkSimdFloat32 massSr;
-        massSr.setFromFloat(mass.getReal());
-        comWorld.mul(massSr);
-        comAccumulator.add(comWorld);
-        massAccumulator += mass.getReal();
+        massSr.setFromFloat(thisMass.getReal());
+        worldCom.mul(massSr);
+        comAccumulator.add(worldCom);
+        massAccumulator += thisMass.getReal();
     }
 }
 }   // namespace ns_hkbRagdollUtils_accumulateRagdollBoneCenterOfMassFromModelPose
@@ -882,28 +882,28 @@ protected:
 };
 
 // src: PC_PDB_2019 0x1418a8d30
-void hkbRagdollUtils::getApproxCurrentPoseWorldSpaceInternal(hkbPhysicsInterface* physicsInterface, hkbRagdollInterface* ragdollInterface, int i, hkQsTransformf& boneWorldSpaceOut, float timestep)
+void hkbRagdollUtils::getApproxCurrentPoseWorldSpaceInternal(hkbPhysicsInterface* physicsInterface, hkbRagdollInterface* ragdollInterface, int i, hkQsTransformf& boneWorldSpaceOut, float timeRemainder)
 {
     const hkaSkeleton* skeleton = ragdollInterface->getSkeleton();
     hkReferencedObject* rigidBody = ragdollInterface->getRigidBodyOfBone(i);
     if (rigidBody)
     {
-        physicsInterface->getRigidBodyFutureTransform(rigidBody, timestep, boneWorldSpaceOut);
+        physicsInterface->getRigidBodyFutureTransform(rigidBody, timeRemainder, boneWorldSpaceOut);
         hkaSkeletonUtils::getModelSpaceScale(*skeleton, skeleton->m_referencePose.begin(), i, boneWorldSpaceOut.m_scale);
     }
     else
     {
-        hkQsTransformf parentWorld;
+        hkQsTransformf worldFromParent;
         const int parentIndex = skeleton->m_parentIndices[i];
         if (parentIndex >= 0)
         {
-            getApproxCurrentPoseWorldSpaceInternal(physicsInterface, ragdollInterface, parentIndex, parentWorld, timestep);
+            getApproxCurrentPoseWorldSpaceInternal(physicsInterface, ragdollInterface, parentIndex, worldFromParent, timeRemainder);
         }
         else
         {
-            parentWorld.setIdentity();
+            worldFromParent.setIdentity();
         }
-        boneWorldSpaceOut.setMul(parentWorld, skeleton->m_referencePose[i]);
+        boneWorldSpaceOut.setMul(worldFromParent, skeleton->m_referencePose[i]);
     }
 }
 }   // namespace ns_hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal

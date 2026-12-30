@@ -456,10 +456,10 @@ bool VirtualMachine::AttemptStackThaw(Stack* apStack)
                 PushTask(pTask);
                 apStack->eFreezeState = 0;
             } else {
-                char buffer[1024];
-                FormatError(apStack, str_Unable_to_thaw_stack_missing_tasklet_inf, ErrorLogger::kError, buffer, 1024);
+                char serrorString[1024];
+                FormatError(apStack, str_Unable_to_thaw_stack_missing_tasklet_inf, ErrorLogger::kError, serrorString, 1024);
                 ErrorLogger* pLogger = rkErrorLogger;
-                pLogger->PostCachedError(CachedErrorMessageImpl<char*>(buffer), ErrorLogger::kError);
+                pLogger->PostCachedError(CachedErrorMessageImpl<char*>(serrorString), ErrorLogger::kError);
             }
         }
         scope.Restore();

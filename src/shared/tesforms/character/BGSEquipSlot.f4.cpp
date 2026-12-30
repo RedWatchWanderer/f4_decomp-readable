@@ -494,9 +494,9 @@ void BGSEquipSlot::InitItemImpl() {
   if (!GetInitialized()) {
     unsigned int uiCount = ParentSlotA.size;
     for (unsigned int i = 0; i < uiCount; ++i) {
-      unsigned int uiid = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(ParentSlotA[i]));
-      AddCompileIndex(uiid, GetFile(-1));
-      TESForm *pForm = GetFormByNumericID(uiid);
+      unsigned int uitempint = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(ParentSlotA[i]));
+      AddCompileIndex(uitempint, GetFile(-1));
+      TESForm *pForm = GetFormByNumericID(uitempint);
       if (pForm && pForm->formType == 0x7c) {
         ParentSlotA[i] = static_cast<BGSEquipSlot *>(pForm);
       } else {
@@ -505,10 +505,10 @@ void BGSEquipSlot::InitItemImpl() {
         --uiCount;
       }
     }
-    unsigned int uitempint = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(pConditionActorValue));
-    if (uitempint) {
-      AddCompileIndex(uitempint, GetFile(-1));
-      pConditionActorValue = dynamic_cast<ActorValueInfo *>(GetFormByNumericID(uitempint));
+    unsigned int uiid = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(pConditionActorValue));
+    if (uiid) {
+      AddCompileIndex(uiid, GetFile(-1));
+      pConditionActorValue = dynamic_cast<ActorValueInfo *>(GetFormByNumericID(uiid));
     }
     TESForm_SetInitialized(this, true);
   }

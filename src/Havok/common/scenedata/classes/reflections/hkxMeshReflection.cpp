@@ -62,9 +62,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxMeshUserChannelInfo(Object* apArg1)
+void cleanupLoadedObjecthkxMeshUserChannelInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxMeshUserChannelInfo
 
@@ -86,11 +86,11 @@ struct UserChannelInfo
 
 void* getVtablehkxMeshUserChannelInfo()
 {
-    UserChannelInfo info;
-    info.vtable = &hkxMesh_UserChannelInfo_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&info.s1, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&info.s2, 0);
-    return info.vtable;
+    UserChannelInfo u;
+    u.vtable = &hkxMesh_UserChannelInfo_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.s1, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.s2, 0);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkxMeshUserChannelInfo
 
@@ -116,9 +116,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxMesh(Object* apArg1)
+void cleanupLoadedObjecthkxMesh(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxMesh
 
@@ -139,8 +139,8 @@ struct hkxMesh
 void* getVtablehkxMesh()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    hkxMesh obj(flag);
-    return obj.vtable;
+    hkxMesh u(flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkxMesh
 
@@ -156,11 +156,11 @@ struct hkxAttributeGroup {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkxAttributeGroup(hkxAttributeGroup* table, int count)
+void hkArrayUtil_destruct_hkxAttributeGroup(hkxAttributeGroup* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkxAttributeGroup_dtor(&table->entries[index]);
+        hkxAttributeGroup_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkxAttributeGroup

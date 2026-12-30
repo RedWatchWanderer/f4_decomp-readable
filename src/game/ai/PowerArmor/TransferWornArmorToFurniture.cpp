@@ -126,10 +126,10 @@ BSContainer::ForEachResult PowerArmor_lambda_6da538b7_operator_call(const MoveAr
 // src: PC_PDB_2019 0x1409d0f70
 void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWearer, TESObjectARMO& arPowerArmorObject)
 {
-    PlayerCharacter::ScopedInventoryChangeMessageContext kContext(true, false);
-    BSScrapArray<BGSInventoryItem> kWornItems(6);
+    PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
+    BSScrapArray<BGSInventoryItem> aarmorToRemove(6);
     {
-        CollectWornArmorFunctor kCollect = { arPowerArmorObject, kWornItems };
+        CollectWornArmorFunctor kCollect = { arPowerArmorObject, aarmorToRemove };
         BGSInventoryList* pList = arWearer.pInventoryList;
         if (pList)
         {
@@ -143,7 +143,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
     }
     {
         MoveArmorToFurnitureFunctor kMove = { arWearer, apArmorFurniture };
-        for (BGSInventoryItem& rItem : kWornItems)
+        for (BGSInventoryItem& rItem : aarmorToRemove)
         {
             if (PowerArmor_lambda_6da538b7_operator_call(&kMove, &rItem) != BSContainer::FER_CONTINUE)
                 break;

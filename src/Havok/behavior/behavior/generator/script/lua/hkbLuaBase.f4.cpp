@@ -250,7 +250,7 @@ int hkbLuaBase::hklua_hkbPrint(hkbInternal::lua_State* L)
     int numArgs = hkbInternal::lua_gettop(L);
     hkbInternal::lua_getglobal(L, "tostring");
 
-    hkStringBuf buf;
+    hkStringBuf out;
     for (int i = 1; i <= numArgs; i++)
     {
         hkbInternal::lua_rawget(L, -1);
@@ -260,16 +260,16 @@ int hkbLuaBase::hklua_hkbPrint(hkbInternal::lua_State* L)
         hklua_error(L, s != 0, "\"tostring\" must return a string to \"print\"");
         if (i > 1)
         {
-            buf += "\t";
+            out += "\t";
         }
-        buf += s;
+        out += s;
         hkbInternal::lua_pop(L, 1);
     }
 
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr << buf.cString();
+        ostr << out.cString();
         hkError::messageReport(-1, reportBuf, "Generator\\Script\\Lua\\hkbLuaBase.cpp", 2309);
     }
     return 0;

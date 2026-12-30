@@ -32,9 +32,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpCallbackConstraintMotor(Object* apArg1)
+void cleanupLoadedObjecthkpCallbackConstraintMotor(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpCallbackConstraintMotor
 
@@ -85,9 +85,9 @@ hkBaseObject::~hkBaseObject()
 // @f4 0x141df1ae0
 namespace ns_hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection {
 // Returns its second argument unchanged.
-void* hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection(void* object, void* value)
+void* hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection(void* object, void* p)
 {
-    return value;
+    return p;
 }
 }   // namespace ns_hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection
 

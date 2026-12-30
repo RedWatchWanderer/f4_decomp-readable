@@ -249,7 +249,7 @@ struct MovementHandlerAgentStandard {
     void* m_value;
 };
 
-void MovementHandlerAgentStandard_RegisterWithController(MovementHandlerAgentStandard* self, void* v) { self->m_value = v; }
+void MovementHandlerAgentStandard_RegisterWithController(MovementHandlerAgentStandard* self, void* arRegisterInterface) { self->m_value = arRegisterInterface; }
 }   // namespace ns_MovementHandlerAgentStandard_RegisterWithController
 
 // @f4 0x142551540
@@ -362,21 +362,21 @@ public:
     void Init(BSPathingStreamRead& source);
 };
 
-void MovementHandlerAgentStandard::Init(BSPathingStreamRead& source)
+void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
 {
-    bool active = true;
-    source.GetActive(&active);
+    bool bmotionDriven = true;
+    arInitStream.GetActive(&bmotionDriven);
     if (state == 2 || state == 3) {
         MovementGraphInterface* graph;
         if (provider && (graph = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {
             if (state == 3 && !graph->IsReady())
                 state = 2;
-            if (state == 2 && active)
+            if (state == 2 && bmotionDriven)
                 graph->Activate();
         } else {
             state = 0;
         }
-    } else if (state == 8 && active) {
+    } else if (state == 8 && bmotionDriven) {
         state = 0;
     } else if (state == 5) {
         state = 4;
@@ -453,20 +453,20 @@ void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, BSPathingStreamW
 
 // src: RTTI (slot 11 of MovementHandlerAgentStandard's vtable); the function's name is not known. Saves the member at
 // +0x30, two points (+0x40 and +0x50), the value at +0x70, a third point (+0x60) and the flag at +0x74.
-void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, BSPathingStreamWrite* stream)
+void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, BSPathingStreamWrite* arStream)
 {
-    MovementLargeDelta_IdleSelectionData_SaveGame(agent->unk30, stream);
-    stream->WriteFloat(agent->unk40);
-    stream->WriteFloat(agent->unk44);
-    stream->WriteFloat(agent->unk48);
-    stream->WriteFloat(agent->unk50);
-    stream->WriteFloat(agent->unk54);
-    stream->WriteFloat(agent->unk58);
-    stream->WriteUInt32(agent->unk70);
-    stream->WriteFloat(agent->unk60);
-    stream->WriteFloat(agent->unk64);
-    stream->WriteFloat(agent->unk68);
-    stream->WriteBool(agent->unk74);
+    MovementLargeDelta_IdleSelectionData_SaveGame(agent->unk30, arStream);
+    arStream->WriteFloat(agent->unk40);
+    arStream->WriteFloat(agent->unk44);
+    arStream->WriteFloat(agent->unk48);
+    arStream->WriteFloat(agent->unk50);
+    arStream->WriteFloat(agent->unk54);
+    arStream->WriteFloat(agent->unk58);
+    arStream->WriteUInt32(agent->unk70);
+    arStream->WriteFloat(agent->unk60);
+    arStream->WriteFloat(agent->unk64);
+    arStream->WriteFloat(agent->unk68);
+    arStream->WriteBool(agent->unk74);
 }
 }   // namespace ns_MovementHandlerAgentStandard_SaveGame
 
@@ -546,22 +546,22 @@ private:
 };
 
 // src: PC_PDB_2019 0x1425527e0
-void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& stream)
+void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
 {
     static_assert(offsetof(MovementHandlerAgentStandard, idleSelection) == 0x30, "idle");
     static_assert(offsetof(MovementHandlerAgentStandard, currentState) == 0x70, "state");
     static_assert(offsetof(MovementHandlerAgentStandard, useRequestedMovement) == 0x74, "movement");
-    idleSelection.LoadGame(stream);
-    ReadPoint(stream, lastPositionDelta);
-    ReadPoint(stream, lastRotationDelta);
+    idleSelection.LoadGame(arStream);
+    ReadPoint(arStream, lastPositionDelta);
+    ReadPoint(arStream, lastRotationDelta);
 
     unsigned int state;
-    stream.ReadUInt(state);
+    arStream.ReadUInt(state);
     currentState = static_cast<State>(state);
 
-    ReadPoint(stream, lastRequestedVelocity);
-    if (stream.GetVersion() >= 9)
-        stream.ReadBool(useRequestedMovement);
+    ReadPoint(arStream, lastRequestedVelocity);
+    if (arStream.GetVersion() >= 9)
+        arStream.ReadBool(useRequestedMovement);
     else
         useRequestedMovement = false;
 
@@ -818,7 +818,7 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
                                                                   const NiPoint3& arLastFrameRotationSpeedC,
                                                                   const NiPoint3& arDesiredOrientationDeltaC,
                                                                   const NiPoint3& arDesiredMovementAngleC,
-                                                                  const float& arDesiredSpeedC,
+                                                                  const float& afDesiredSpeedC,
                                                                   bool abRequestQuickTurnC,
                                                                   MovementLargeDelta::IdleSelectionData& arCalculatedIdleEnum)
 {
@@ -841,16 +841,16 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
         idleSelectionData.bRequestQuickTurn = abRequestQuickTurnC;
         idleSelectionData.DesiredMovement.RotationSpeed = NiPoint3::ZERO;
 
-        MovementVector desiredMovementVector;
-        desiredMovementVector.fSpeed = arDesiredSpeedC;
-        desiredMovementVector.EulerAngles = arDesiredMovementAngleC;
+        MovementVector desiredMovementVector_BS;
+        desiredMovementVector_BS.fSpeed = afDesiredSpeedC;
+        desiredMovementVector_BS.EulerAngles = arDesiredMovementAngleC;
 
-        if (desiredMovementVector.fSpeed > 0.0f)
+        if (desiredMovementVector_BS.fSpeed > 0.0f)
         {
-            MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementVector.EulerAngles, idleSelectionData.DesiredMovement.MovementSpeed);
-            idleSelectionData.DesiredMovement.MovementSpeed.x *= desiredMovementVector.fSpeed;
-            idleSelectionData.DesiredMovement.MovementSpeed.y *= desiredMovementVector.fSpeed;
-            idleSelectionData.DesiredMovement.MovementSpeed.z *= desiredMovementVector.fSpeed;
+            MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementVector_BS.EulerAngles, idleSelectionData.DesiredMovement.MovementSpeed);
+            idleSelectionData.DesiredMovement.MovementSpeed.x *= desiredMovementVector_BS.fSpeed;
+            idleSelectionData.DesiredMovement.MovementSpeed.y *= desiredMovementVector_BS.fSpeed;
+            idleSelectionData.DesiredMovement.MovementSpeed.z *= desiredMovementVector_BS.fSpeed;
         }
         else
         {
@@ -890,7 +890,7 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
                                                     arLastFrameRotationSpeedC,
                                                     arDesiredOrientationDeltaC,
                                                     arDesiredMovementAngleC,
-                                                    arDesiredSpeedC,
+                                                    afDesiredSpeedC,
                                                     false,
                                                     arCalculatedIdleEnum);
 
@@ -958,11 +958,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
-    *value = result;
+    *areRetValue = result;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE
@@ -1103,14 +1103,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentStandard;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_vftable;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor
@@ -1338,9 +1338,9 @@ namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destro
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -1361,20 +1361,20 @@ struct Object
     uint32_t value0c0;
 };
 
-bool MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal(Object* object, uint32_t* first, uint32_t* second)
+bool MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal(Object* object, uint32_t* arfGoalOrActionSpeed, uint32_t* arfGoalOrActionDistance)
 {
     bool result;
     if (object->flag0b9)
     {
         uint32_t value = object->value0c0;
         result = true;
-        *first = value;
-        *second = object->value0bc;
+        *arfGoalOrActionSpeed = value;
+        *arfGoalOrActionDistance = object->value0bc;
     }
     else if (object->flag0ac)
     {
-        *first = object->value0b4;
-        *second = object->value0b0;
+        *arfGoalOrActionSpeed = object->value0b4;
+        *arfGoalOrActionDistance = object->value0b0;
         result = true;
     }
     else

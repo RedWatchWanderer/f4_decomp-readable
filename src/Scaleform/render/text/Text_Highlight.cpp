@@ -65,11 +65,11 @@ struct Reader
     Reader* init(void* s, void* b, uint64_t n);
 };
 
-Reader* Reader::init(void* s, void* b, uint64_t n)
+Reader* Reader::init(void* pmanager, void* startPos, uint64_t len)
 {
-    source = s;
-    buffer = b;
-    size = n;
+    source = pmanager;
+    buffer = startPos;
+    size = len;
     position = -1;
     chunkEnd = -1;
     chunk = 0;
@@ -379,10 +379,10 @@ struct Highlighter {
 void* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter* container, uint32_t key);
 void Scaleform_ArrayBase_InsertAt_HighlightDesc(Highlighter* container, int64_t index, HighlightDesc* item);
 
-HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* item)
+HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* desc)
 {
     unk30 = 0x0; unk30_hi = 0x0;
-    uint32_t key = item->key;
+    uint32_t key = desc->key;
     if (!Scaleform_Render_Text_Highlighter_GetHighlighterPtr(this, key))
     {
         int64_t count = this->count;
@@ -401,7 +401,7 @@ HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* item)
                 count = half;
             }
         }
-        Scaleform_ArrayBase_InsertAt_HighlightDesc(this, low, item);
+        Scaleform_ArrayBase_InsertAt_HighlightDesc(this, low, desc);
         return &entries[low];
     }
     return 0;
@@ -954,7 +954,7 @@ struct Highlighter
 // compares the record in the middle of what is left and keeps the half that can still hold
 // the key, and the first index whose key is not less than the one wanted is the only
 // candidate left.
-HighlightDesc*Highlighter::GetHighlighterPtr(int32_t key)
+HighlightDesc*Highlighter::GetHighlighterPtr(int32_t id)
 {
     size_t first = 0;
     ptrdiff_t remaining = Highlighters_Data_Size;
@@ -964,7 +964,7 @@ HighlightDesc*Highlighter::GetHighlighterPtr(int32_t key)
         size_t middle = first + half;
 
         // Ordering is by the difference of the keys, which is what decides the half to keep.
-        if (records[middle].key - key < 0) {
+        if (records[middle].key - id < 0) {
             first = middle + 1;
             remaining -= half + 1;
         } else {
@@ -973,7 +973,7 @@ HighlightDesc*Highlighter::GetHighlighterPtr(int32_t key)
     }
 
     // Only the record at that index can carry the key, and it does only if its key equals it.
-    if (first < Highlighters_Data_Size && records[first].key == key) {
+    if (first < Highlighters_Data_Size && records[first].key == id) {
         return &records[first];
     }
     return 0;
@@ -1604,7 +1604,7 @@ struct Cls {
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t index, const HighlightDesc* item)
+extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t index, const HighlightDesc* val)
 {
     Scaleform_ArrayData_Resize_HighlightDesc(self, self->size + 1);
     uint64_t count = self->size;
@@ -1617,16 +1617,16 @@ extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t i
     HighlightDesc* slot = reinterpret_cast<HighlightDesc*>(
         reinterpret_cast<uint8_t*>(self->data) + (index << 6));
     if (slot != nullptr) {
-        slot->unk00 = item->unk00;
-        slot->unk08 = item->unk08;
-        slot->unk10 = item->unk10;
-        slot->unk18 = item->unk18;
-        slot->unk20 = item->unk20;
-        slot->unk28 = item->unk28;
-        slot->unk2c = item->unk2c;
-        slot->unk30 = item->unk30;
-        slot->unk34 = item->unk34;
-        slot->unk38 = item->unk38;
+        slot->unk00 = val->unk00;
+        slot->unk08 = val->unk08;
+        slot->unk10 = val->unk10;
+        slot->unk18 = val->unk18;
+        slot->unk20 = val->unk20;
+        slot->unk28 = val->unk28;
+        slot->unk2c = val->unk2c;
+        slot->unk30 = val->unk30;
+        slot->unk34 = val->unk34;
+        slot->unk38 = val->unk38;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc
@@ -1647,7 +1647,7 @@ struct Highlighter
     bool IsAnyCharSelected(uint64_t position, uint64_t size);
 };
 
-bool Highlighter::IsAnyCharSelected(uint64_t position, uint64_t size)
+bool Highlighter::IsAnyCharSelected(uint64_t selectStart, uint64_t selectEnd)
 {
     uint64_t count = this->count;
     uint64_t index = 0;
@@ -1657,19 +1657,19 @@ bool Highlighter::IsAnyCharSelected(uint64_t position, uint64_t size)
         do
         {
             uint64_t start = entry->start;
-            if (start > position)
+            if (start > selectStart)
             {
-                if (start < size)
+                if (start < selectEnd)
                     return true;
             }
             else
             {
                 uint64_t end = entry->length + start;
-                if (position < end)
+                if (selectStart < end)
                     return true;
-                if (start >= position)
+                if (start >= selectStart)
                 {
-                    if (start < size)
+                    if (start < selectEnd)
                         return true;
                 }
             }
@@ -2971,19 +2971,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -2998,19 +2998,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -3095,10 +3095,10 @@ struct Color
 	unsigned int u0;
 };
 
-void HighlightInfo::SetUnderlineColor(Color* apArg1)
+void HighlightInfo::SetUnderlineColor(Color* color)
 {
 	uc = uc | 0x20;
-	unsigned int v0 = apArg1->u0;
+	unsigned int v0 = color->u0;
 	u8 = v0;
 }
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor

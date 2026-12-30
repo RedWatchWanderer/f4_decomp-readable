@@ -1383,13 +1383,13 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool CombatGroup::IsTarget(void* object)
+bool CombatGroup::IsTarget(void* apActor)
 {
     ReadGuard guard(lock);
     void* result = 0;
-    if (object != 0) {
+    if (apActor != 0) {
         uint32_t key;
-        void* value = Actor_GetActorHandle(object, &key);
+        void* value = Actor_GetActorHandle(apActor, &key);
         result = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, value);
     } else {
         result = 0;
@@ -1878,10 +1878,10 @@ struct CombatGroup {
     bool IsMember(Actor* key);
 };
 
-bool CombatGroup::IsMember(Actor* key)
+bool CombatGroup::IsMember(Actor* apActor)
 {
     ReadGuard guard(lock);
-    return CombatGroup_GetCombatMemberForActor_2(this, key) != 0;
+    return CombatGroup_GetCombatMemberForActor_2(this, apActor) != 0;
 }
 }   // namespace ns_CombatGroup_IsMember
 
@@ -3632,9 +3632,9 @@ public:
 void CombatGroup::RemoveMember(unsigned int auiIndex)
 {
     CombatMember& rMember = MemberArray[auiIndex];
-    ActorPtr spActor(rMember.hActor);
-    if (spActor)
-        BSTSingletonSDMBase_pinstanceS_CombatManager->NotifyCombatGroupRemovedMember(this, spActor);
+    ActorPtr spactor(rMember.hActor);
+    if (spactor)
+        BSTSingletonSDMBase_pinstanceS_CombatManager->NotifyCombatGroupRemovedMember(this, spactor);
     if (hTargetMember.kHandle.uiBits == rMember.hActor.kHandle.uiBits)
         hTargetMember.kHandle.uiBits = BSUntypedPointerHandle_21_5_hNull.kHandle.uiBits;
     if (MemberArray.size > 1)
@@ -4195,12 +4195,12 @@ struct WeightedItemArray
 };
 
 // Builds count entries for one item starting at index.
-void WeightedItemArray::BSTArray_ConstructItems_CombatStrengthActorData(uint32_t index, uint32_t count, void* owner, InventoryItemSource source)
+void WeightedItemArray::BSTArray_ConstructItems_CombatStrengthActorData(uint32_t aiStartIndex, uint32_t aiCount, void* aP0, InventoryItemSource aP1)
 {
-    WeightedItem* item = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    WeightedItem* item = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (item) WeightedItem(owner, source.object);
+        new (item) WeightedItem(aP0, aP1.object);
         ++item;
     }
 }
@@ -4845,14 +4845,14 @@ struct CombatEventSource {
     bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource::IsRegistered(void* argument)
+bool CombatEventSource::IsRegistered(void* arDelegate)
 {
     ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatActorKilledEvent_uiEventID;
     bool result = false;
     void* value;
     if (GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }
@@ -4930,14 +4930,14 @@ struct CombatEventSource {
     bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource::IsRegistered(void* argument)
+bool CombatEventSource::IsRegistered(void* arDelegate)
 {
     ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatGroupMergedEvent_uiEventID;
     bool result = false;
     void* value;
     if (GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }

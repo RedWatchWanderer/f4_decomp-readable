@@ -66,10 +66,10 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkbCharacterStringDataFileNameMeshNamePair(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterStringDataFileNameMeshNamePair(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
-    hkStringPtr_dtor(apArg1);
+    hkStringPtr_dtor(&p->m8);
+    hkStringPtr_dtor(p);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterStringDataFileNameMeshNamePair
 
@@ -79,10 +79,10 @@ namespace ns_finishLoadedObjecthkbCharacterStringData {
 
 void hkbCharacterStringData_ctor(void* apThis);
 
-void finishLoadedObjecthkbCharacterStringData(void* apThis)
+void finishLoadedObjecthkbCharacterStringData(void* p)
 {
-	if (apThis)
-		hkbCharacterStringData_ctor(apThis);
+	if (p)
+		hkbCharacterStringData_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterStringData
 
@@ -97,9 +97,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterStringData(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterStringData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterStringData
 
@@ -126,8 +126,8 @@ public:
 
 void* getDefaultCharacterStringDataName()
 {
-    hkbCharacterStringData data(hkFinishLoadedObjectFlag(false));
-    return data.m_name;
+    hkbCharacterStringData u(hkFinishLoadedObjectFlag(false));
+    return u.m_name;
 }
 }   // namespace ns_getVtablehkbCharacterStringData
 

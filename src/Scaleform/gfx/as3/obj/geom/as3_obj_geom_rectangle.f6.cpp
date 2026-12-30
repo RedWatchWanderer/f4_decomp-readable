@@ -3639,7 +3639,7 @@ public:
 void Matrix3D::positionGet(SPtr<Vector3D>& result)
 {
     const double pixelsPerTwip = 0.05;
-    Value args[4] = {
+    Value params[4] = {
         Matrix[0][3] * pixelsPerTwip,
         Matrix[1][3] * pixelsPerTwip,
         Matrix[2][3] * pixelsPerTwip,
@@ -3647,7 +3647,7 @@ void Matrix3D::positionGet(SPtr<Vector3D>& result)
     };
     VM& vm = pTraits->GetVM();
     Class* vectorType = vm.GetClass("flash.geom.Vector3D", vm.GetCurrentAppDomain());
-    vm.ConstructInstance(result, vectorType, 4, args);
+    vm.ConstructInstance(result, vectorType, 4, params);
 }
 }
 }
@@ -3857,15 +3857,15 @@ namespace Scaleform
                         DisplayObject* pDispObj;
                     };
 
-                    void Matrix3D::prepend(const Value& result, Matrix3D* lhs)
+                    void Matrix3D::prepend(const Value& result, Matrix3D* rhs)
                     {
-                        if (!lhs)
+                        if (!rhs)
                         {
                             return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
 
                         // fold the other matrix in, then hand the new one to a display object bound to us
-                        mat4.Prepend(lhs->GetMatrix3D());
+                        mat4.Prepend(rhs->GetMatrix3D());
                         if (pDispObj)
                         {
                             Render::Matrix3F m(mat4);

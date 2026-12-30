@@ -81,17 +81,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x140094630
-void ExtraDataList::SetSeenData(SeenData* apSeenData)
+void ExtraDataList::SetSeenData(SeenData* apData)
 {
     ScopedMemoryContext context(94);
-    if (apSeenData) {
+    if (apData) {
         ExtraSeenData* pExtra = static_cast<ExtraSeenData*>(ExtraDataList_GetExtraData(this, kExtraData_SeenData));
         if (pExtra) {
             delete pExtra->pSeenData;
-            pExtra->pSeenData = apSeenData;
+            pExtra->pSeenData = apData;
         } else {
             pExtra = new ExtraSeenData();
-            pExtra->pSeenData = apSeenData;
+            pExtra->pSeenData = apData;
             AddExtra(pExtra);
         }
     } else {

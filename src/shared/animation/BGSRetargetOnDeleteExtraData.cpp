@@ -21,11 +21,11 @@ public:
     char pad[0x1d];
 };
 
-BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDeleteExtraData* self, uint32_t* src)
+BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDeleteExtraData* self, uint32_t* arhObjectToRetarget)
 {
     NiExtraData_ctor(self);
     self->BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData();
-    ((fields::BGSRetargetOnDeleteExtraData *)self)->hObjectToRetarget_iBits = *src;
+    ((fields::BGSRetargetOnDeleteExtraData *)self)->hObjectToRetarget_iBits = *arhObjectToRetarget;
     *(uint8_t *)&((fields::BGSRetargetOnDeleteExtraData *)self)->bShouldRetarget = 1;
     return self;
 }
@@ -73,10 +73,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSRetargetOnDeleteExtraData_lambda_2e980f48_operator_call(const uint32_t& key, void* const& item)
+bool BGSRetargetOnDeleteExtraData_lambda_2e980f48_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -89,10 +89,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSRetargetOnDeleteExtraData_lambda_82cea1b7_operator_call(const uint32_t& key, void* const& item)
+bool BGSRetargetOnDeleteExtraData_lambda_82cea1b7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -105,10 +105,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call(void* context, ManagedObject* const& object)
+bool BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -125,10 +125,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSRetargetOnDeleteExtraData_lambda_592140a0_helper_func_cdecl(ManagedObject* const& object)
+bool BGSRetargetOnDeleteExtraData_lambda_592140a0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -143,9 +143,9 @@ namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call(void*, void* entry)
+bool BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call
@@ -156,9 +156,9 @@ namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSRetargetOnDeleteExtraData_lambda_f082f16a_helper_func_cdecl(void** handle)
+bool BGSRetargetOnDeleteExtraData_lambda_f082f16a_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_helper_func_cdecl

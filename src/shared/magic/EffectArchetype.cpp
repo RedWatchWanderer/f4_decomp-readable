@@ -21,9 +21,9 @@ struct E {
 
 extern "C" E EffectArchetypes_Archetypes[];
 
-void* EffectArchetypes_GetArchetypeName(int idx)
+void* EffectArchetypes_GetArchetypeName(int aeID)
 {
-    return EffectArchetypes_Archetypes[idx].ptr;
+    return EffectArchetypes_Archetypes[aeID].ptr;
 }
 }   // namespace ns_EffectArchetypes_GetArchetypeName
 
@@ -72,10 +72,10 @@ struct E {
 
 extern "C" E EffectArchetypes_Archetypes[];
 
-void EffectArchetypes_GetEffectSettingFlags(int idx, uint32_t* out1, uint32_t* out2)
+void EffectArchetypes_GetEffectSettingFlags(int aeID, uint32_t* aruiOverride, uint32_t* aruiDisable)
 {
-    *out1 = EffectArchetypes_Archetypes[idx].unk0c;
-    *out2 = EffectArchetypes_Archetypes[idx].unk10;
+    *aruiOverride = EffectArchetypes_Archetypes[aeID].unk0c;
+    *aruiDisable = EffectArchetypes_Archetypes[aeID].unk10;
 }
 }   // namespace ns_EffectArchetypes_GetEffectSettingFlags
 
@@ -132,10 +132,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectArchetype_lambda_ff2c418e_operator_call(const uint32_t& key, void* const& item)
+bool EffectArchetype_lambda_ff2c418e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -148,10 +148,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectArchetype_lambda_5efdfb74_operator_call(const uint32_t& key, void* const& item)
+bool EffectArchetype_lambda_5efdfb74_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -162,9 +162,9 @@ namespace ns_EffectArchetype_lambda_19620b83_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool EffectArchetype_lambda_19620b83_operator_call(void*, void* entry)
+bool EffectArchetype_lambda_19620b83_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectArchetype_lambda_19620b83_operator_call
@@ -175,9 +175,9 @@ namespace ns_EffectArchetype_lambda_19620b83_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool EffectArchetype_lambda_19620b83_helper_func_cdecl(void** handle)
+bool EffectArchetype_lambda_19620b83_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectArchetype_lambda_19620b83_helper_func_cdecl
@@ -189,10 +189,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectArchetype_lambda_2904f904_operator_call(void* context, ManagedObject* const& object)
+bool EffectArchetype_lambda_2904f904_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -209,10 +209,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectArchetype_lambda_2904f904_helper_func_cdecl(ManagedObject* const& object)
+bool EffectArchetype_lambda_2904f904_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -347,10 +347,10 @@ extern void EffectArchetypes_InitArchetypeActorValuePointers(EffectArchetypes::M
 
 // src: RTTI for MainStatusHandler; handles the first main-status stage and continues event delivery.
 uint32_t EffectArchetypes::MainStatusHandler::ProcessEvent(
-    const MainStatus::StageEvent* event, BSTEventSource<MainStatus::StageEvent>* source)
+    const MainStatus::StageEvent* arEvt, BSTEventSource<MainStatus::StageEvent>* apSrc)
 {
-    if (event->stage == 1)
-        EffectArchetypes_InitArchetypeActorValuePointers(this, event, source);
+    if (arEvt->stage == 1)
+        EffectArchetypes_InitArchetypeActorValuePointers(this, arEvt, apSrc);
     return 0;
 }
 }   // namespace ns_EffectArchetypes_MainStatusHandler_ProcessEvent

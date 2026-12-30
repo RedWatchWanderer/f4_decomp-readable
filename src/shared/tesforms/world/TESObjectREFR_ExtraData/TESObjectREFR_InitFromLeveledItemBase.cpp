@@ -356,24 +356,24 @@ void TESObjectREFR::InitFromLeveledItemBase()
     TESLevItem* leveledItem = extraList->GetLeveledItemBase();
     if (leveledItem)
     {
-        BSScrapArray<CALCED_OBJECT> calcedObjects;
-        calcedObjects.InitialReserve(16);
-        leveledItem->leveledList.CalculateCurrentFormListForRef(this, calcedObjects, false);
-        if (calcedObjects.size() && calcedObjects[0].form)
+        BSScrapArray<CALCED_OBJECT> calcobjA;
+        calcobjA.InitialReserve(16);
+        leveledItem->leveledList.CalculateCurrentFormListForRef(this, calcobjA, false);
+        if (calcobjA.size() && calcobjA[0].form)
         {
-            SetObjectReference(calcedObjects[0].form);
+            SetObjectReference(calcobjA[0].form);
             AddChange(0x80);
-            if (!calcedObjects[0].itemExtra.IsDefault())
+            if (!calcobjA[0].itemExtra.IsDefault())
             {
                 TESBoundObject* object = objectReference;
-                calcedObjects[0].itemExtra.AddToExtraDataList(extraList, object);
+                calcobjA[0].itemExtra.AddToExtraDataList(extraList, object);
             }
-            const char* name = calcedObjects[0].overrideName;
+            const char* name = calcobjA[0].overrideName;
             if (name && *name)
                 extraList->SetOverrideName(name);
-            if (calcedObjects[0].form->formType == 0x2c)
+            if (calcobjA[0].form->formType == 0x2c)
             {
-                extraList->SetCount(calcedObjects[0].count);
+                extraList->SetCount(calcobjA[0].count);
                 AddChange(0x400);
             }
             else
@@ -382,7 +382,7 @@ void TESObjectREFR::InitFromLeveledItemBase()
             }
             extraList->RemoveExtra(0x35);
             extraList->RemoveExtra(0xba);
-            const INSTANCE_FILTER& filter = calcedObjects[0].instanceFilter;
+            const INSTANCE_FILTER& filter = calcobjA[0].instanceFilter;
             BGSMod::Template::Items::CreateInstanceDataForReference(this, &filter, filter.IsEmpty());
             extraList->CreateInstanceData(objectReference, true);
             InitScripts();

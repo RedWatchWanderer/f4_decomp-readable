@@ -64,16 +64,16 @@ struct InsertEntry
     unsigned int m_uiField14; // +0x14
 };
 
-void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(TESBoundObject* self, void* arExtra, unsigned int aCount)
+void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(TESBoundObject* apBoundObject, void* arExtra, unsigned int aNumAdded)
 {
-    if (aCount == 0)
+    if (aNumAdded == 0)
         return;
 
     InsertEntry entry;
-    void* guardValue = BGSInventoryItem_GetDisplayFullName_TESBoundObject(self);
-    entry.m_pSelf = self;
+    void* guardValue = BGSInventoryItem_GetDisplayFullName_TESBoundObject(apBoundObject);
+    entry.m_pSelf = apBoundObject;
     BSFixedStringCS_ctor_char(&entry.m_pGuard, guardValue);
-    entry.m_uiCount = aCount;
+    entry.m_uiCount = aNumAdded;
     entry.m_uiField14 = 0;
 
     if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent)
@@ -98,12 +98,12 @@ struct HUDInventoryChangeMessageEvent
 
 void BSFixedStringCS_ctor_char(void*, unsigned __int64);
 
-HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_TESBoundObject(HUDInventoryChangeMessageEvent* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_TESBoundObject(HUDInventoryChangeMessageEvent* apThis, unsigned __int64 apBoundObject, unsigned __int64 apFullDisplayName, unsigned int aCount, unsigned int aeChangeType)
 {
-	apThis->pBoundObject = auiArg1;
-	BSFixedStringCS_ctor_char(&apThis->k8, auiArg2);
-	apThis->Count = (unsigned int)auiArg3;
-	apThis->eChangeType = (unsigned int)auiArg4;
+	apThis->pBoundObject = apBoundObject;
+	BSFixedStringCS_ctor_char(&apThis->k8, apFullDisplayName);
+	apThis->Count = (unsigned int)aCount;
+	apThis->eChangeType = (unsigned int)aeChangeType;
 	return apThis;
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject
@@ -336,24 +336,24 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* self, void* arg2, uint32_t start, bool (**pred)(void*, void*))
+extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* arArray, void* arValue, uint32_t aiStartIndex, bool (**arFunctor)(void*, void*))
 {
-    uint32_t count = self->count;
+    uint32_t count = arArray->count;
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = start;
+    uint32_t i = aiStartIndex;
     if (i < count) {
         do {
             if (idx != 0xFFFFFFFF) {
                 break;
             }
             void* base;
-            if (self->flags & 0x80000000U) {
-                base = &self->data;
+            if (arArray->flags & 0x80000000U) {
+                base = &arArray->data;
             } else {
-                base = self->data;
+                base = arArray->data;
             }
             void* elem = static_cast<uint8_t*>(base) + static_cast<uint64_t>(i) * 24;
-            if ((*pred)(elem, arg2)) {
+            if ((*arFunctor)(elem, arValue)) {
                 idx = i;
             }
             ++i;
@@ -381,11 +381,11 @@ Owner* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(Pool* pool
 void BSTEventSource_HUDInventoryChangeMessageEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent(Item* item)
+void BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent)
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent->part, item);
+    BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent
 
@@ -602,7 +602,7 @@ struct Cls {
     uint32_t unk68;
 };
 
-extern "C" void BSTArray_Clear_HUDInventoryChangeMessageEvent(Cls* self, uint8_t flag)
+extern "C" void BSTArray_Clear_HUDInventoryChangeMessageEvent(Cls* self, uint8_t abFreeMemory)
 {
     uint32_t eax = self->flags >> 0x1f;
     void** rbx = &self->data;
@@ -625,7 +625,7 @@ extern "C" void BSTArray_Clear_HUDInventoryChangeMessageEvent(Cls* self, uint8_t
                 p += 0x18;
             } while (--count);
         }
-        if (flag != 0) {
+        if (abFreeMemory != 0) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
         }
         self->unk68 = 0;
@@ -657,11 +657,11 @@ struct ItemArray {
 void BSFixedStringCS_dtor(void* object);
 
 // Releases the member at +8 of each element in [index, index + count).
-void BSTArray_DestructItems_HUDInventoryChangeMessageEvent(ItemArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_HUDInventoryChangeMessageEvent(ItemArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* item = &array->GetItems()[index];
-    if (count != 0) {
-        size_t remaining = count;
+    Item* item = &array->GetItems()[aiStartIndex];
+    if (aiCount != 0) {
+        size_t remaining = aiCount;
         do {
             BSFixedStringCS_dtor(&item->field_8);
             ++item;
@@ -780,7 +780,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDInventoryChangeMessageEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDInventoryChangeMessageEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -794,7 +794,7 @@ void Unknown::BSTEventSource_HUDInventoryChangeMessageEvent_Notify(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

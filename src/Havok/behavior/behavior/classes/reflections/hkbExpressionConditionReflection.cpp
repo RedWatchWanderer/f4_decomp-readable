@@ -30,9 +30,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExpressionCondition(Object* apArg1)
+void cleanupLoadedObjecthkbExpressionCondition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbExpressionCondition
 
@@ -57,8 +57,8 @@ public:
 
 void* getVtablehkbExpressionCondition()
 {
-    hkbExpressionCondition obj;
-    return *(void**)&obj;
+    hkbExpressionCondition u;
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbExpressionCondition
 

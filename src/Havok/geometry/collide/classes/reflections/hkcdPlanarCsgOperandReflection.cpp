@@ -31,10 +31,10 @@ void cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource(void)
 namespace ns_finishLoadedObjecthkcdPlanarCsgOperand {
 void hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkcdPlanarCsgOperand(void* object)
+void finishLoadedObjecthkcdPlanarCsgOperand(void* p)
 {
-    if (object != 0)
-        hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkcdPlanarCsgOperand
 
@@ -48,9 +48,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkcdPlanarCsgOperand(Object* apArg1)
+void cleanupLoadedObjecthkcdPlanarCsgOperand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperand
 
@@ -82,9 +82,9 @@ void hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(LocalHkMemoryResourceCon
 void* getVtablehkcdPlanarCsgOperand()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceContainer obj;
-    hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceContainer u;
+    hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkcdPlanarCsgOperand
 

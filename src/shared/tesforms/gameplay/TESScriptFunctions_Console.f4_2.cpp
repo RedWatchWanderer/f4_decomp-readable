@@ -786,12 +786,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, UIMessage** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    UIMessage* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    UIMessage* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);

@@ -20,9 +20,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESConditionItem_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESConditionItem_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -35,10 +35,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESConditionItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESConditionItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -141,14 +141,14 @@ struct CONDITION_ITEM_DATA
 
 void TESParameters_Copy(void*, void*);
 
-void CONDITION_ITEM_DATA::Copy(Arg1* apArg1)
+void CONDITION_ITEM_DATA::Copy(Arg1* arCopyFrom)
 {
-	u0 = apArg1->u0;
-	u8 = apArg1->u8;
-	uc = apArg1->uc;
-	TESParameters_Copy(&apArg1->k10, &k10);
-	u28 = (unsigned char)apArg1->u28;
-	unsigned char u292 = apArg1->u29;
+	u0 = arCopyFrom->u0;
+	u8 = arCopyFrom->u8;
+	uc = arCopyFrom->uc;
+	TESParameters_Copy(&arCopyFrom->k10, &k10);
+	u28 = (unsigned char)arCopyFrom->u28;
+	unsigned char u292 = arCopyFrom->u29;
 	u29 = (unsigned char)u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
@@ -513,7 +513,7 @@ inline bool BF40Bit(uint32_t flags, int bit)
 // src: reasoned name (fixes up loaded data; the real name is not known yet).
 // After loading: fixes up the part at +0x18, turns the target id into a handle (invalid when it does not name a
 // reference), remaps the extra id for kind 4 and resolves the form id (kept only for type 0x0B forms).
-void TESConditionItem::InitItem(BF40Loader* loader)
+void TESConditionItem::InitItem(BF40Loader* apOwner)
 {
     uint32_t mode = 0;
     if (BF40Bit(flags, 1)) {
@@ -521,11 +521,11 @@ void TESConditionItem::InitItem(BF40Loader* loader)
     } else if (BF40Bit(flags, 3)) {
         mode = 2;
     }
-    TESParameters_InitItem(loader, unk18, mode);
-    uint32_t targetID = target.value;
-    if (targetID) {
-        TESForm_AddCompileIndex(&targetID, TESForm_GetFile(loader, -1));
-        TESGlobal* form = TESForm_GetFormByNumericID(targetID);
+    TESParameters_InitItem(apOwner, unk18, mode);
+    uint32_t itempint = target.value;
+    if (itempint) {
+        TESForm_AddCompileIndex(&itempint, TESForm_GetFile(apOwner, -1));
+        TESGlobal* form = TESForm_GetFormByNumericID(itempint);
         void* reference;
         BF40Handle found;
         const BF40Handle handle = form && (reference = form->GetReference()) != NULL
@@ -535,11 +535,11 @@ void TESConditionItem::InitItem(BF40Loader* loader)
         target = handle;
     }
     if (kind == 4 && extraID - 1 <= 0xFFFFFFFD) {
-        TESForm_AddCompileIndex(&extraID, TESForm_GetFile(loader, -1));
+        TESForm_AddCompileIndex(&extraID, TESForm_GetFile(apOwner, -1));
     }
     if (BF40Bit(flags, 2) && this->form) {
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this->form));
-        TESForm_AddCompileIndex(&formID, TESForm_GetFile(loader, -1));
+        TESForm_AddCompileIndex(&formID, TESForm_GetFile(apOwner, -1));
         TESGlobal* form = TESForm_GetFormByNumericID(formID);
         this->form = form && form->cFormType == 0x0B ? form : NULL;
     }
@@ -564,14 +564,14 @@ struct TESConditionItem
 };
 
 // src: reasoned name — copies the payload and then the sub-object at 0x18.
-void CopyRecord(TESConditionItem* self, const TESConditionItem* other)
+void CopyRecord(TESConditionItem* self, const TESConditionItem* apCopy)
 {
-    self->m_pField08 = other->m_pField08;
-    self->m_uiField10 = other->m_uiField10;
-    self->m_uiField14 = other->m_uiField14;
-    TESParameters_Copy(other->m_auField18, self->m_auField18);
-    self->m_ucField30 = other->m_ucField30;
-    self->m_ucField31 = other->m_ucField31;
+    self->m_pField08 = apCopy->m_pField08;
+    self->m_uiField10 = apCopy->m_uiField10;
+    self->m_uiField14 = apCopy->m_uiField14;
+    TESParameters_Copy(apCopy->m_auField18, self->m_auField18);
+    self->m_ucField30 = apCopy->m_ucField30;
+    self->m_ucField31 = apCopy->m_ucField31;
 }
 }   // namespace ns_TESConditionItem_Copy
 
@@ -615,21 +615,21 @@ struct TESConditionItem
 
 unsigned char TESParameters_Compare(void*, void*, Arg1*);
 
-unsigned char TESConditionItem::Compare(Arg1* apArg1)
+unsigned char TESConditionItem::Compare(Arg1* apCompare)
 {
-	if (apArg1)
+	if (apCompare)
 	{
-	if (u30 == (unsigned char)apArg1->u30)
+	if (u30 == (unsigned char)apCompare->u30)
 	{
-	if (u8 == apArg1->u8)
+	if (u8 == apCompare->u8)
 	{
-	if (u31 == (unsigned char)apArg1->u31)
+	if (u31 == (unsigned char)apCompare->u31)
 	{
-	if (u10 == apArg1->u10)
+	if (u10 == apCompare->u10)
 	{
-	if (u14 == apArg1->u14)
+	if (u14 == apCompare->u14)
 	{
-	unsigned char compare = TESParameters_Compare(&apArg1->k18, &k18, apArg1);
+	unsigned char compare = TESParameters_Compare(&apCompare->k18, &k18, apCompare);
 	if (!(unsigned char)compare)
 	{
 	return (unsigned char)compare;
@@ -701,16 +701,16 @@ public:
 };
 
 // src: reasoned from the script command range and condition-item layout
-void TESConditionItem::SetFunction(int command) {
-    int index = command;
-    if (command >= FunctionBase && command <= LastFunction)
-        index = command - FunctionBase;
-    else if (command >= 0 && command <= LastFunction - FunctionBase)
-        command += FunctionBase;
+void TESConditionItem::SetFunction(int aiFunc) {
+    int index = aiFunc;
+    if (aiFunc >= FunctionBase && aiFunc <= LastFunction)
+        index = aiFunc - FunctionBase;
+    else if (aiFunc >= 0 && aiFunc <= LastFunction - FunctionBase)
+        aiFunc += FunctionBase;
     if (index < 0 || index > LastFunction - FunctionBase) return;
     memset(&data.functionData, 0, sizeof(data.functionData));
     data.functionData.function = static_cast<unsigned short>(index);
-    switch (command) {
+    switch (aiFunc) {
     case FUNCTION_GET_DISTANCE:
         data.SetComparison(4, 100.0f);
         break;
@@ -834,13 +834,13 @@ struct TESConditionItem
     void SetValueIsGlobal(bool value);
 };
 
-void TESConditionItem::SetValueIsGlobal(bool value)
+void TESConditionItem::SetValueIsGlobal(bool abIsGlobal)
 {
     int8_t flags = this->flags;
     uint8_t bit = (static_cast<uint32_t>(flags) >> 2) & 1;
-    if (value != bit)
+    if (abIsGlobal != bit)
     {
-        if (value != 0)
+        if (abIsGlobal != 0)
         {
             flags |= 4;
         }
@@ -1029,9 +1029,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESConditionItem_lambda_1b9564d4_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESConditionItem_lambda_1b9564d4_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1043,9 +1043,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESConditionItem_lambda_65324b1f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool TESConditionItem_lambda_65324b1f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1058,10 +1058,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESConditionItem_lambda_8b188edb_operator_call(void* context, ManagedObject* const& object)
+bool TESConditionItem_lambda_8b188edb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1078,10 +1078,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESConditionItem_lambda_8b188edb_helper_func_cdecl(ManagedObject* const& object)
+bool TESConditionItem_lambda_8b188edb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1097,9 +1097,9 @@ namespace ns_TESConditionItem_lambda_52c90465_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESConditionItem_lambda_52c90465_operator_call(void*, void** handle)
+bool TESConditionItem_lambda_52c90465_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionItem_lambda_52c90465_operator_call
@@ -1111,9 +1111,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESConditionItem_lambda_52c90465_helper_func_cdecl(void* const& item)
+bool TESConditionItem_lambda_52c90465_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionItem_lambda_52c90465_helper_func_cdecl
@@ -1131,10 +1131,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESConditionItem_lambda_7332c77c_operator_call(TypeMatcher* matcher, Form** slot)
+int TESConditionItem_lambda_7332c77c_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESConditionItem_lambda_7332c77c_operator_call
@@ -1164,10 +1164,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESConditionItem_lambda_f445f7cf_operator_call(TypeMatcher* matcher, Form** slot)
+int TESConditionItem_lambda_f445f7cf_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESConditionItem_lambda_f445f7cf_operator_call

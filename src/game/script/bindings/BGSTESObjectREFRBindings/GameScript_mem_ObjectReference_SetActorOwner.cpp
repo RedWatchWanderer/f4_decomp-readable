@@ -215,22 +215,22 @@ struct LocalWriteStackWrapper : WriteStackBase
 };
 
 // src: PC_PDB_2019 0x14140e5b0
-void GameScript_mem_ObjectReference_SetActorOwner(void*, unsigned int, ItemRef& arItem, TESForm* apOwner, bool abValue)
+void GameScript_mem_ObjectReference_SetActorOwner(void*, unsigned int, ItemRef& apSelf, TESForm* arg1, bool arg2)
 {
-	ArgsClosure kArgs = { apOwner, abValue };
-	if (arItem.pRef)
-		arItem.pRef->pExtra->SetOwnership(apOwner, abValue);
+	ArgsClosure kArgs = { arg1, arg2 };
+	if (apSelf.pRef)
+		apSelf.pRef->pExtra->SetOwnership(arg1, arg2);
 	else
 	{
-		TESObjectREFR* pContainer = arItem.pContainer;
-		LocalUniqueIDCompareFunctor kCompare(arItem.usUniqueID);
+		TESObjectREFR* pContainer = apSelf.pContainer;
+		LocalUniqueIDCompareFunctor kCompare(apSelf.usUniqueID);
 		LocalWriteStackWrapper kWrite(kArgs);
 		pContainer->FindAndWriteStackDataForInventoryItem(kCompare, kWrite, false);
 	}
-	if (arItem.pRef)
+	if (apSelf.pRef)
 	{
-		arItem.pRef->AddChange(0x40);
-		if (Workshop::IsWorkshopActi(*arItem.pRef))
-			Workshop::CopyLinkedContainerContents(*arItem.pRef);
+		apSelf.pRef->AddChange(0x40);
+		if (Workshop::IsWorkshopActi(*apSelf.pRef))
+			Workshop::CopyLinkedContainerContents(*apSelf.pRef);
 	}
 }

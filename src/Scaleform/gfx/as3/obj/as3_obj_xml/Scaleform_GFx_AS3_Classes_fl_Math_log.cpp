@@ -20,9 +20,9 @@ public:
     void log(double& result, double v);
 };
 
-void Math::log(double& result, double v)
+void Math::log(double& result, double x)
 {
-    result = ::log(v);
+    result = ::log(x);
 }
 
 } // namespace fl

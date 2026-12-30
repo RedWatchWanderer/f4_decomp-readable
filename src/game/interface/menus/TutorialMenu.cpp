@@ -173,10 +173,10 @@ namespace ns_TutorialMenu_lambda_f9f26677_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TutorialMenu_lambda_f9f26677_operator_call(unsigned int* apValue, void** appObject)
+bool TutorialMenu_lambda_f9f26677_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TutorialMenu_lambda_f9f26677_operator_call
@@ -186,10 +186,10 @@ namespace ns_TutorialMenu_lambda_6777d0fd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, void** appObject)
+bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_TutorialMenu_lambda_6777d0fd_operator_call
@@ -201,10 +201,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TutorialMenu_lambda_321f06f0_operator_call(void* context, ManagedObject* const& object)
+bool TutorialMenu_lambda_321f06f0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -221,10 +221,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TutorialMenu_lambda_321f06f0_helper_func_cdecl(ManagedObject* const& object)
+bool TutorialMenu_lambda_321f06f0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -240,9 +240,9 @@ namespace ns_TutorialMenu_lambda_26d5463f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TutorialMenu_lambda_26d5463f_operator_call(void*, void** handle)
+bool TutorialMenu_lambda_26d5463f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TutorialMenu_lambda_26d5463f_operator_call
@@ -391,11 +391,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_DEFAULT_OBJECT(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_DEFAULT_OBJECT(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_DEFAULT_OBJECT(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_DEFAULT_OBJECT(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_DEFAULT_OBJECT(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_DEFAULT_OBJECT
@@ -411,21 +411,21 @@ struct SortedIntArray_X {
 
 void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(SortedIntArray_X* self, int index, const int* key);
 
-int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(SortedIntArray_X* self, const int* key)
+int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(SortedIntArray_X* arArray, const int* arValue)
 {
     int found = -1;
     int lo = 0;
-    if (self->size == 0) {
+    if (arArray->size == 0) {
         found = lo;
     } else {
-        int hi = self->size - 1;
+        int hi = arArray->size - 1;
         if (hi >= 0) {
             do {
                 if (found != -1)
                     break;
                 uint32_t mid = lo + ((hi - lo) >> 1);
-                int* data = self->data;
-                int k = *key;
+                int* data = arArray->data;
+                int k = *arValue;
                 int v = data[mid];
                 if (k <= v) {
                     if (v > k)
@@ -441,7 +441,7 @@ int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(SortedIntArray_X* self, co
             found = lo;
     }
     if (found != -1)
-        BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(self, found, key);
+        BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(arArray, found, arValue);
     return found;
 }
 }   // namespace ns_SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator
@@ -475,11 +475,11 @@ Menu* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(Argument* argume
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the TutorialMenu creator with the UI, creating the UI on first use.  src: STRING "TutorialMenu"
-Registration* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TutorialMenu", TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TutorialMenu", TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor
@@ -558,10 +558,10 @@ struct DEFAULT_OBJECTArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DEFAULT_OBJECTArray::Clear(bool freeMemory)
+void DEFAULT_OBJECTArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -607,11 +607,11 @@ struct IMenu
 	IMenu* TutorialMenu_ctor(void* a_source) throw();
 };
 
-IMenu* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(void* a_source)
+IMenu* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(void* arMessage)
 {
 	AllocContext context(66);
 	void* mem = Scaleform_Memory_pGlobalHeap->Allocate(0xE0, 0);
-	IMenu* result = mem ? static_cast<IMenu*>(mem)->TutorialMenu_ctor(a_source) : 0;
+	IMenu* result = mem ? static_cast<IMenu*>(mem)->TutorialMenu_ctor(arMessage) : 0;
 	context.Restore();
 	return result;
 }
@@ -639,12 +639,12 @@ struct BSTArrayInt {
     int* Items() { return static_cast<int*>(heap.data); }
 };
 
-bool BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint32_t index, const int* value)
+bool BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint32_t aiIndex, const int* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, index, sizeof(int));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
     if (inserted) {
-        new (&array->Items()[index]) int(*value);
+        new (&array->Items()[aiIndex]) int(*aValue);
     }
     return inserted;
 }
@@ -661,11 +661,11 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 4);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 4);
 }
 }   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_InsertUninitialized

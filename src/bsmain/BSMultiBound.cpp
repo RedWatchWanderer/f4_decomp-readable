@@ -125,16 +125,16 @@ namespace ns_BSMultiBound_RegisterStreamables {
 class BSMultiBound;
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
 
-extern "C" bool BSMultiBound_RegisterStreamables(BSMultiBound* self, void* arg)
+extern "C" bool BSMultiBound_RegisterStreamables(BSMultiBound* self, void* arStream)
 {
-    if (!NiObject_RegisterStreamables(self, arg)) {
+    if (!NiObject_RegisterStreamables(self, arStream)) {
         return false;
     }
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*VFunc)(void*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtable[0xE8 / 8]);
-    func(obj, arg);
+    func(obj, arStream);
     return true;
 }
 }   // namespace ns_BSMultiBound_RegisterStreamables
@@ -170,10 +170,10 @@ struct BSMultiBound
 
 void NiObject_SaveBinary();
 
-void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream& apArg1)
+void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream& arStream)
 {
 	NiObject_SaveBinary();
-	apArg1.SaveLinkID(apThis->spShape);
+	arStream.SaveLinkID(apThis->spShape);
 }
 }   // namespace ns_BSMultiBound_SaveBinary
 
@@ -200,12 +200,12 @@ struct BSMultiBound
 
 void NiObject_IsEqual();
 
-unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, Arg1* apArg1)
+unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, Arg1* apObject)
 {
 	NiObject_IsEqual();
-	if (apThis->spShape == apArg1->u18)
+	if (apThis->spShape == apObject->u18)
 	{
-	unsigned int u102 = apArg1->u10;
+	unsigned int u102 = apObject->u10;
 	if (apThis->uiBoundFrameCount == u102)
 	{
 	return 1;
@@ -432,9 +432,9 @@ public:
     void* vtable;
 };
 
-bool NiObject::NiPointer_BSMultiBoundShape_operator_eq(const NiObject* other)
+bool NiObject::NiPointer_BSMultiBoundShape_operator_eq(const NiObject* ptr)
 {
-    return vtable == other->vtable;
+    return vtable == ptr->vtable;
 }
 }   // namespace ns_NiPointer_BSMultiBoundShape_operator_eq
 

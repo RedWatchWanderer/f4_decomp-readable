@@ -175,11 +175,11 @@ struct NiKeyframeManager
 };
 
 // src: reasoned name — adds a referenced value to the container at +0x48.
-bool NiKeyframeManager::Add(NiSequence* object)
+bool NiKeyframeManager::Add(NiSequence* pkSequence)
 {
-    void* value = object->m_pcName;
-    NiSequence* ref = object;
-    _InterlockedIncrement(&object->m_uiRefCount);
+    void* value = pkSequence->m_pcName;
+    NiSequence* ref = pkSequence;
+    _InterlockedIncrement(&pkSequence->m_uiRefCount);
     NiTStringTemplateMap_SetAt_NiPointer(&m_kField48, value, (void**)&ref);
     return true;
 }
@@ -213,13 +213,13 @@ struct MapStub
     MapStub *NiTMapBase_ctor_NiPointer(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_ctor_NiPointer(unsigned int buckets_)
+MapStub *MapStub::NiTMapBase_ctor_NiPointer(unsigned int uiHashSize)
 {
-    this->bucketCount = buckets_;
+    this->bucketCount = uiHashSize;
     this->vtable = &NiTMapBase_vftable_NiPointer;
     this->size = 0;
 
-    void *table = NiMalloc_uint64(buckets_ * 8);
+    void *table = NiMalloc_uint64(uiHashSize * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
@@ -484,8 +484,8 @@ void NiKeyframeManager::NiKeyframeManager_dtor()
 // @f4 0x141c3b9b0
 namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager {
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto previous = *destination;
     if (previous != next) {
         if (next) {
@@ -682,7 +682,7 @@ struct NiTStringTemplateMap_ClearValue_NiTMap_Target
 
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
-extern "C" void NiTStringTemplateMap_ClearValue_NiPointer(NiTStringTemplateMap_ClearValue_NiTMap_Target* rcx, void* rdx)
+extern "C" void NiTStringTemplateMap_ClearValue_NiPointer(NiTStringTemplateMap_ClearValue_NiTMap_Target* rcx, void* pkItem)
 {
     if (rcx->flag_20 != 0)
     {
@@ -692,7 +692,7 @@ extern "C" void NiTStringTemplateMap_ClearValue_NiPointer(NiTStringTemplateMap_C
             void* unk08;
         };
 
-        NiTStringTemplateMap_ClearValue_NiTMap_RDX* rdx_struct = (NiTStringTemplateMap_ClearValue_NiTMap_RDX*)rdx;
+        NiTStringTemplateMap_ClearValue_NiTMap_RDX* rdx_struct = (NiTStringTemplateMap_ClearValue_NiTMap_RDX*)pkItem;
         NiFree_NiMemoryDefines(rdx_struct->unk08);
     }
 }
@@ -743,14 +743,14 @@ struct EntryListOwner
 
 // Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
 // +0x18.
-void EntryListOwner::NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(ListEntry* a_entry)
+void EntryListOwner::NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(ListEntry* pkItem)
 {
-	NiRefObject* old = a_entry->m_object10.m_object;
+	NiRefObject* old = pkItem->m_object10.m_object;
 	if (old) {
-		a_entry->m_object10.m_object = 0;
+		pkItem->m_object10.m_object = 0;
 		old->DecRefCount();
 	}
-	m_list.BSPointerAllocator_Deallocate(a_entry);
+	m_list.BSPointerAllocator_Deallocate(pkItem);
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_DeleteItem
 
@@ -766,10 +766,10 @@ const NiRTTI* NiKeyframeManager::GetRTTI() const
 
 // @f4 0x141c3bd10
 namespace ns_NiTStringTemplateMap_HashChar {
-unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char auiArg1, unsigned int auiArg2)
+unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char cKey, unsigned int uiCurrentHash)
 {
 
-	return (signed char)((unsigned char)auiArg1) + ((unsigned int)auiArg2 * 0x21);
+	return (signed char)((unsigned char)cKey) + ((unsigned int)uiCurrentHash * 0x21);
 }
 }   // namespace ns_NiTStringTemplateMap_HashChar
 
@@ -786,9 +786,9 @@ bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* object, const
 
 // @f4 0x141c3bd50
 namespace ns_NiTMapBase_KeyToHashIndex_NiPointer {
-unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 auiKey)
+unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 key)
 {
-	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
+	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 }   // namespace ns_NiTMapBase_KeyToHashIndex_NiPointer
 
@@ -842,10 +842,10 @@ struct Object {
     void NiPointer_NiSequence_Release(NiSequence* a_object);
 };
 
-void Object::NiPointer_NiSequence_Release(NiSequence* a_object)
+void Object::NiPointer_NiSequence_Release(NiSequence* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiSequence_Release

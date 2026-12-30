@@ -136,16 +136,16 @@ struct UIMessageQueue {
 };
 
 // Visits the key under the lock; returns what the visitor reported.
-bool UIMessageQueue::UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value) {
+bool UIMessageQueue::UIMessageQueue_HasMessage_BSTArray(VisitKey* arMenusNamesA, uint32_t aeType) {
     BSAutoLock guard(&lock);
-    bool result = false;
-    VisitContext context;
-    context.result = &result;
-    context.key = key;
-    context.value = &value;
-    context.owner = this;
-    BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(key, &context);
-    return result;
+    bool bHasMessage = false;
+    VisitContext searchFunc;
+    searchFunc.result = &bHasMessage;
+    searchFunc.key = arMenusNamesA;
+    searchFunc.value = &aeType;
+    searchFunc.owner = this;
+    BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(arMenusNamesA, &searchFunc);
+    return bHasMessage;
 }
 }   // namespace ns_UIMessageQueue_HasMessage_BSTArray
 

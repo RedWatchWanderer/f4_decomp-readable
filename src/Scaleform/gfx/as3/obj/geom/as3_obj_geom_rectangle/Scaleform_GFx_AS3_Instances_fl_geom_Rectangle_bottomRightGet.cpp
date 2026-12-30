@@ -115,6 +115,6 @@ using namespace Scaleform::GFx::AS3;
 // src: PC_PDB_2019 0x1423cd3f0
 void Instances::fl_geom::Rectangle::bottomRightGet(SPtr<Point>& result)
 {
-    Value argv[] = {Value(x + width), Value(y + height)};
-    GetVM().constructBuiltinObject(result, "flash.geom.Point", 2, argv);
+    Value args[] = {Value(x + width), Value(y + height)};
+    GetVM().constructBuiltinObject(result, "flash.geom.Point", 2, args);
 }

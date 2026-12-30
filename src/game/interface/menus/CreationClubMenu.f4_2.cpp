@@ -295,16 +295,16 @@ void CreationClub::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, b
 {
     BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
     ShowSpinnerText("$Creating quick account...");
-    BSPlatform::BSBNetAccountInfo info;
-    info.email.Set(astrEmailAddress.GetString(), 0);
-    info.coppaChecked = aCoppaChecked;
-    info.newsChecked = aNewsChecked;
+    BSPlatform::BSBNetAccountInfo quickAcctInfo;
+    quickAcctInfo.email.Set(astrEmailAddress.GetString(), 0);
+    quickAcctInfo.coppaChecked = aCoppaChecked;
+    quickAcctInfo.newsChecked = aNewsChecked;
     for (uint32_t i = 0; i < CreationClub_LegalDocsA.size; ++i) {
-        info.AcceptLegalDocument(CreationClub_LegalDocsA[i].id);
+        quickAcctInfo.AcceptLegalDocument(CreationClub_LegalDocsA[i].id);
     }
     uint64_t handle;
     SavedGFxValueRequest* request =
-        (handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->CreateQuickAccountAsync(info, BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn)))
+        (handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->CreateQuickAccountAsync(quickAcctInfo, BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn)))
             != (uint64_t)-1
         ? new SavedGFxValueRequest(kCreateQuickAccount, handle, Scaleform::GFx::Value(static_cast<const char*>(0)), 0)
         : 0;
@@ -659,35 +659,35 @@ namespace CreationClub {
 bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
 {
     bool result = true;
-    BSFixedString manifestPath;
-    CreationClubPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
-    BSSystemFileStorage manifest(manifestPath.QString(), 0, 0);
-    if (manifest.IsGood()) {
-        BSScrapArray<BSFixedString> plugins;
-        CreationClubPluginUtility::GetPluginFilesFromManifest(manifest, plugins);
-        for (BSScrapArray<BSFixedString>::iterator it = plugins.begin(); result && it != plugins.end(); ++it) {
+    BSFixedString strmanifestName;
+    CreationClubPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
+    BSSystemFileStorage manifestFile(strmanifestName.QString(), 0, 0);
+    if (manifestFile.IsGood()) {
+        BSScrapArray<BSFixedString> pluginFiles;
+        CreationClubPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
+        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); result && it != pluginFiles.end(); ++it) {
             if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString())) {
-                FixedStringBuffer260 dataPath;
-                FormatFixedString260(&dataPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
-                TESFile* file = new TESFile(dataPath.GetString(), *it, 0x4000, NiFile::READ_ONLY, 0);
+                FixedStringBuffer260 strPath;
+                FormatFixedString260(&strPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
+                TESFile* file = new TESFile(strPath.GetString(), *it, 0x4000, NiFile::READ_ONLY, 0);
                 if (file->file) {
                     file->AddToDataHandler();
                 }
             }
         }
-        Scaleform::GFx::Value wasDisabled;
-        if (arModEntry.GetMember("update_wasDisabled", &wasDisabled) && wasDisabled.IsBool() && wasDisabled.GetBool()) {
+        Scaleform::GFx::Value wasDisabledVal;
+        if (arModEntry.GetMember("update_wasDisabled", &wasDisabledVal) && wasDisabledVal.IsBool() && wasDisabledVal.GetBool()) {
             result = false;
         }
-        for (BSScrapArray<BSFixedString>::iterator it = plugins.begin(); result && it != plugins.end(); ++it) {
+        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); result && it != pluginFiles.end(); ++it) {
             TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString());
             if (file) {
                 file->SetChecked(true);
             }
         }
         if (result) {
-            Scaleform::GFx::Value notQueued;
-            arModEntry.SetMember("uninstallQueued", notQueued);
+            Scaleform::GFx::Value undefVal;
+            arModEntry.SetMember("uninstallQueued", undefVal);
             arModEntry.SetMember("installQueued", Scaleform::GFx::Value(true));
         }
     }

@@ -34,34 +34,34 @@ public:
 
 // src: PC_PDB_2019 0x141fcac40
 void hkbComputeRotationToTargetModifierUtils::modifyInternal(hkbComputeRotationToTargetModifier &mod) {
-  hkVector4f toTarget;
-  toTarget.setSub(mod.m_targetPosition, mod.m_currentPosition);
-  hkVector4f targetLocal;
-  targetLocal.setRotatedInverseDir(mod.m_currentRotation, toTarget);
+  hkVector4f dirWS;
+  dirWS.setSub(mod.m_targetPosition, mod.m_currentPosition);
+  hkVector4f dirLS;
+  dirLS.setRotatedInverseDir(mod.m_currentRotation, dirWS);
   const hkVector4f axis = mod.m_localAxisOfRotation;
-  targetLocal.subMul(axis.dot<3>(targetLocal), axis);
-  targetLocal.normalize<3>();
-  if (targetLocal.isOk<3>()) {
-    hkVector4f facing = mod.m_localFacingDirection;
-    facing.subMul(facing.dot<3>(axis), axis);
-    facing.normalize<3>();
-    if (facing.isOk<3>()) {
-      hkQuaternionf rotation;
-      if (targetLocal.dot<3>(facing).getReal() >= -0.9999f) {
-        hkQuaternionUtil::_computeShortestRotation(facing, targetLocal, rotation);
+  dirLS.subMul(axis.dot<3>(dirLS), axis);
+  dirLS.normalize<3>();
+  if (dirLS.isOk<3>()) {
+    hkVector4f faceLS = mod.m_localFacingDirection;
+    faceLS.subMul(faceLS.dot<3>(axis), axis);
+    faceLS.normalize<3>();
+    if (faceLS.isOk<3>()) {
+      hkQuaternionf delta;
+      if (dirLS.dot<3>(faceLS).getReal() >= -0.9999f) {
+        hkQuaternionUtil::_computeShortestRotation(faceLS, dirLS, delta);
       } else {
         mod.m_localAxisOfRotation.normalize<3>();
-        rotation.m_vec = mod.m_localAxisOfRotation;
+        delta.m_vec = mod.m_localAxisOfRotation;
       }
 #ifdef __clang__
       if (mod.m_resultIsDelta) {
 #else
       if (mod.m_resultIsDelta != nullptr) {
 #endif
-        mod.m_rotationOut = rotation;
+        mod.m_rotationOut = delta;
       } else {
         auto t1 = mod.m_currentRotation;
-        mod.m_rotationOut.setMul(t1, rotation);
+        mod.m_rotationOut.setMul(t1, delta);
       }
     }
   }

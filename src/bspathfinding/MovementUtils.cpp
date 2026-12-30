@@ -61,10 +61,10 @@ extern "C" float real_40490fdb;
 extern "C" float real_c0c90fdb;
 
 
-extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3& a, const NiPoint3& b)
+extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoint3& aVectorTo)
 {
-    float angle = atan2f_2(b.x, b.y);
-    float result = angle - atan2f_2(a.x, a.y);
+    float angle = atan2f_2(aVectorTo.x, aVectorTo.y);
+    float result = angle - atan2f_2(aVectorFrom.x, aVectorFrom.y);
     if (result < real_c0490fdb) {
         result += real_40c90fdb;
     }
@@ -319,40 +319,40 @@ extern float TWOPI_MovementUtils;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 
 // src: reasoned from the planar destination test and speed-dependent turning circle.
-bool CanReachDestinationByTurning(const NiPoint3 &origin, const NiPoint3 &target, float heading,
-                                  float speed, const MovementRates &rates) {
-    NiPoint3 forward(sinf(heading), cosf(heading), 0.0f);
-    float lateral = (target - origin).Cross(forward).z;
+bool CanReachDestinationByTurning(const NiPoint3 &arLocationC, const NiPoint3 &arGoalC, float afHeadingC,
+                                  float afSpeedC, const MovementRates &arCurrentMaxSpeedsC) {
+    NiPoint3 forward(sinf(afHeadingC), cosf(afHeadingC), 0.0f);
+    float lateral = (arGoalC - arLocationC).Cross(forward).z;
     bool reachable = true;
     if (fabsf(lateral) > 0.1f) {
-        const MovementBand &ratesForward = rates.directions[2];
+        const MovementBand &ratesForward = arCurrentMaxSpeedsC.directions[2];
         float gait;
         float walk = ratesForward.walk;
         float run = ratesForward.run;
-        if (speed <= walk) {
-            gait = walk > 0.0f ? speed / walk : 0.0f;
-        } else if (speed >= run) {
-            gait = run > 0.0f ? 1.0f + speed / run : 0.0f;
+        if (afSpeedC <= walk) {
+            gait = walk > 0.0f ? afSpeedC / walk : 0.0f;
+        } else if (afSpeedC >= run) {
+            gait = run > 0.0f ? 1.0f + afSpeedC / run : 0.0f;
         } else {
             float range = run - walk;
-            gait = range > 0.0f ? 1.0f + (speed - walk) / range : walk;
+            gait = range > 0.0f ? 1.0f + (afSpeedC - walk) / range : walk;
         }
 
         float turnRate;
         if (gait <= 1.0f)
-            turnRate = rates.turning.walk;
+            turnRate = arCurrentMaxSpeedsC.turning.walk;
         else if (gait <= 2.0f)
-            turnRate = (2.0f - gait) * rates.turning.walk + (gait - 1.0f) * rates.turning.run;
+            turnRate = (2.0f - gait) * arCurrentMaxSpeedsC.turning.walk + (gait - 1.0f) * arCurrentMaxSpeedsC.turning.run;
         else
-            turnRate = rates.turning.run;
+            turnRate = arCurrentMaxSpeedsC.turning.run;
 
         if (turnRate >= fSmallAngleSpeedS_MovementUtils) {
-            const float radiusSquared = (TWOPI_MovementUtils / turnRate) * speed * 0.318309886f;
+            const float radiusSquared = (TWOPI_MovementUtils / turnRate) * afSpeedC * 0.318309886f;
             const float radius = sqrtf(radiusSquared);
             float sign = lateral < 0.0f ? -1.0f : 1.0f;
             NiPoint3 offset = forward.Cross(NiPoint3_UNIT_Z) * radius * sign;
-            NiPoint3 center = origin + offset;
-            NiPoint3 delta(target.x - center.x, target.y - center.y, 0.0f);
+            NiPoint3 center = arLocationC + offset;
+            NiPoint3 delta(arGoalC.x - center.x, arGoalC.y - center.y, 0.0f);
             reachable = delta.SqrLength() >= radiusSquared;
         } else {
             reachable = false;
@@ -609,18 +609,18 @@ namespace Movement {
 
 namespace MovementUtils {
     // src: PC_PDB_2019 0x1424eb0e0
-    float NormalizeSpeed(float speed, const Movement::MaxSpeeds& maxSpeeds)
+    float NormalizeSpeed(float afSpeedC, const Movement::MaxSpeeds& arCurrentMaxSpeedsC)
     {
-        const float walkSpeed = maxSpeeds.speed[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kWalk];
-        float runSpeed = maxSpeeds.speed[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kRun];
+        const float walkSpeed = arCurrentMaxSpeedsC.speed[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kWalk];
+        float runSpeed = arCurrentMaxSpeedsC.speed[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kRun];
         float normalizedSpeed;
-        if (!(speed > walkSpeed)) {
-            normalizedSpeed = walkSpeed > 0.0f ? speed / walkSpeed : 0.0f;
-        } else if (!(speed < runSpeed)) {
-            normalizedSpeed = runSpeed > 0.0f ? 1.0f + speed / runSpeed : 0.0f;
+        if (!(afSpeedC > walkSpeed)) {
+            normalizedSpeed = walkSpeed > 0.0f ? afSpeedC / walkSpeed : 0.0f;
+        } else if (!(afSpeedC < runSpeed)) {
+            normalizedSpeed = runSpeed > 0.0f ? 1.0f + afSpeedC / runSpeed : 0.0f;
         } else {
             runSpeed -= walkSpeed;
-            normalizedSpeed = runSpeed > 0.0f ? 1.0f + (speed - walkSpeed) / runSpeed : walkSpeed;
+            normalizedSpeed = runSpeed > 0.0f ? 1.0f + (afSpeedC - walkSpeed) / runSpeed : walkSpeed;
         }
         return normalizedSpeed;
     }
@@ -893,30 +893,30 @@ struct MovementVector {
   }
 };
 
-void MovementUtils_DampenMovementVector(const MovementVector &current, const MovementVector &desired,
-                   float acceleration, float deceleration, float dt,
-                   MovementVector &result) {
-  NiPoint3 from = current.velocity();
-  NiPoint3 to = desired.velocity();
+void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, const MovementVector &arTargetVel,
+                   float afAcceleration, float afDeceleration, float afTimeDelta,
+                   MovementVector &arOutVel) {
+  NiPoint3 from = arCurrentVel.velocity();
+  NiPoint3 to = arTargetVel.velocity();
   NiPoint3 change = to - from;
   bool speedingUp =
-      (current.fSpeed == 0 || (desired.fSpeed > 0 && from.dot(to) > 0)) &&
-      desired.fSpeed > current.fSpeed;
-  float limit = (speedingUp ? acceleration : deceleration) * dt;
+      (arCurrentVel.fSpeed == 0 || (arTargetVel.fSpeed > 0 && from.dot(to) > 0)) &&
+      arTargetVel.fSpeed > arCurrentVel.fSpeed;
+  float limit = (speedingUp ? afAcceleration : afDeceleration) * afTimeDelta;
   float length = change.length();
   if (length > limit) {
     change *= 1.0f / length;
     change *= limit;
     change += from;
     // The limited velocity determines the output angles and speed.
-    result.angles.x =
+    arOutVel.angles.x =
         -atan2f(change.z, sqrtf(change.x * change.x + change.y * change.y));
-    result.angles.y = 0;
-    result.angles.z = atan2f(change.x, change.y);
-    result.fSpeed = change.length();
+    arOutVel.angles.y = 0;
+    arOutVel.angles.z = atan2f(change.x, change.y);
+    arOutVel.fSpeed = change.length();
   } else {
-    result.angles.packed = desired.angles.packed;
-    result.fSpeed = desired.fSpeed;
+    arOutVel.angles.packed = arTargetVel.angles.packed;
+    arOutVel.fSpeed = arTargetVel.fSpeed;
   }
 }
 }   // namespace ns_MovementUtils_DampenMovementVector

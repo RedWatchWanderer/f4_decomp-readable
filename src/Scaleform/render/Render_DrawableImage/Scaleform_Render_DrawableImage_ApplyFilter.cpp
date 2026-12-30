@@ -158,6 +158,6 @@ struct DICommand_ApplyFilter : public DICommand_DerivedBase {
         : DICommand_DerivedBase(o), pFilter(o.pFilter) {}
 };
 
-void DrawableImage::ApplyFilter(DrawableImage* src, const Rect& srcRect, const Point& dstPt, void* filter) {
-    addCommand(DICommand_ApplyFilter(this, src, srcRect, dstPt, filter));
+void DrawableImage::ApplyFilter(DrawableImage* source, const Rect& sourceRect, const Point& destPoint, void* filter) {
+    addCommand(DICommand_ApplyFilter(this, source, sourceRect, destPoint, filter));
 }

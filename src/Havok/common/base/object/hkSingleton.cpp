@@ -130,16 +130,16 @@ struct hkSingletonInitNode
 };
 
 // src: PC_PDB_2019 0x14175b6e0
-void hkSingletonInitNode::depopulate(hkSingletonInitNode* dstNodes, const hkSingletonInitNode* srcNodes)
+void hkSingletonInitNode::depopulate(hkSingletonInitNode* dstBase, const hkSingletonInitNode* srcBase)
 {
-    hkStringMap<const hkSingletonInitNode*> srcMap;
-    for (const hkSingletonInitNode* src = srcNodes; src != 0; src = src->m_next)
+    hkStringMap<const hkSingletonInitNode*> srcNodeFromName;
+    for (const hkSingletonInitNode* src = srcBase; src != 0; src = src->m_next)
     {
-        srcMap.insert(src->m_name, src);
+        srcNodeFromName.insert(src->m_name, src);
     }
-    for (hkSingletonInitNode* dst = dstNodes; dst != 0; dst = dst->m_next)
+    for (hkSingletonInitNode* dst = dstBase; dst != 0; dst = dst->m_next)
     {
-        if (srcMap.getWithDefault(dst->m_name, 0))
+        if (srcNodeFromName.getWithDefault(dst->m_name, 0))
         {
             if (*dst->m_value)
             {

@@ -36,12 +36,12 @@ public:
     uint32_t flags;         // 0x30
 };
 
-BSPositionData::BSPositionData(uint32_t a, uint32_t b)
+BSPositionData::BSPositionData(uint32_t auiSize, uint32_t auiSkinningDataSize)
     : PositionDataBase_NiExtraData_ctor_BSFixedString(&BSPositionData_TagS)
 {
-    countA = a;
-    countB = b;
+    countA = auiSize;
+    countB = auiSkinningDataSize;
     flags = 1;
-    dataA = a ? new uint16_t[a] : 0;
-    dataB = b ? new uint16_t[b] : 0;
+    dataA = auiSize ? new uint16_t[auiSize] : 0;
+    dataB = auiSkinningDataSize ? new uint16_t[auiSkinningDataSize] : 0;
 }

@@ -519,13 +519,13 @@ public:
 extern "C" PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x140d72f20
-void Actor::SetCurrentScene(BGSScene* scene)
+void Actor::SetCurrentScene(BGSScene* apScene)
 {
     AutoMemContext context(0x70);
     if (!pSaveLoadGame->IsLoading() && !TESDataHandler_bSaveLoad)
         uiFlags &= ~kForcePackageUpdate;
 
-    if (!scene) {
+    if (!apScene) {
         if (pSpeakingAnimArchType) {
             SetFaceToArchetypeExpression();
             pSpeakingAnimArchType = nullptr;
@@ -570,37 +570,37 @@ void Actor::SetCurrentScene(BGSScene* scene)
         SetSceneDialogue(false);
         uiMoreFlags &= ~(kSceneScheduleFlag2 | kSceneScheduleFlag3);
     } else {
-        if (scene->ComputeSceneActorFlagValue(this, kSceneActorFlag2))
+        if (apScene->ComputeSceneActorFlagValue(this, kSceneActorFlag2))
             uiMoreFlags |= kSceneScheduleFlag2;
-        if (scene->ComputeSceneActorFlagValue(this, kSceneActorFlag3))
+        if (apScene->ComputeSceneActorFlagValue(this, kSceneActorFlag3))
             uiMoreFlags |= kSceneScheduleFlag3;
 
-        if (scene->UsesPlayerDialogue()) {
+        if (apScene->UsesPlayerDialogue()) {
             SetSceneDialogue(true);
             TESObjectREFR_Events::SendActorForOnPCDialogueTarget(NiPointer<TESObjectREFR>(GetHandle()));
         }
 
         if (IsInCombat() && !IsIgnoringCombat() && GetCurrentProcessLevel() == AIProcess::kHighProcess &&
-            !scene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
-            scene->EvaluateOutsideActorAction(this, kCombatAction, false);
-        } else if (HasSceneDialogue() && !scene->UsesPlayerDialogue() &&
-                   !scene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
-            scene->EvaluateOutsideActorAction(this, kDialogueAction, false);
+            !apScene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
+            apScene->EvaluateOutsideActorAction(this, kCombatAction, false);
+        } else if (HasSceneDialogue() && !apScene->UsesPlayerDialogue() &&
+                   !apScene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
+            apScene->EvaluateOutsideActorAction(this, kDialogueAction, false);
         } else if (pCurrentProcess) {
             const TESPackage* package = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
             if (package && package->GetType() == TESPackage::kSceneInterruptPackage &&
-                !scene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions))
-                scene->EvaluateOutsideActorAction(this, kPackageAction, false);
+                !apScene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions))
+                apScene->EvaluateOutsideActorAction(this, kPackageAction, false);
         }
 
-        if (!scene->IsActive())
+        if (!apScene->IsActive())
             return;
-        if (!scene->RetainsPackageOverride())
+        if (!apScene->RetainsPackageOverride())
             uiFlags &= ~kScenePackageOverride;
     }
 
-    m_uFlags.SetBit(scene != nullptr, kInScene);
-    extraList->SetSceneExtra(scene);
+    m_uFlags.SetBit(apScene != nullptr, kInScene);
+    extraList->SetSceneExtra(apScene);
     const int kSceneChange = INT32_MIN;
     AddChange(kSceneChange);
 }
@@ -1472,24 +1472,24 @@ void Actor::SetRotation(const NiPoint3 &arRot) {
     bhkCharacterController *controller = AIProcess_GetCharController(pCurrentProcess);
     if (controller) {
       WorldLock lock(bhkNPCollisionObject_GetWorld(controller));
-      hkQuaternionf yawRot, pitchRot, rollRot, rotation;
+      hkQuaternionf yawRot, pitchRot, rollRot, rot;
       hkQuaternionf_setAxisAngle_float(&yawRot, hkVector4f(xmm_000000003f8000000000000000000000), arRot.z);
       hkQuaternionf_setAxisAngle_float(&pitchRot, hkVector4f(xmm_0000000000000000000000003f800000), arRot.x);
       hkQuaternionf_setAxisAngle_float(&rollRot, hkVector4f(xmm_00000000000000003f80000000000000), arRot.y);
-      rotation.setMul(yawRot, pitchRot);
-      rotation.mul(rollRot);
-      bhkCharacterController_ApplyRotation(controller, rotation, true);
+      rot.setMul(yawRot, pitchRot);
+      rot.mul(rollRot);
+      bhkCharacterController_ApplyRotation(controller, rot, true);
       bhkNPCollisionObject_SetAngularVelocity(controller, g_vectorfConstants_2_m128_f32_0);
     }
   }
-  NiPoint3 rot(arRot);
+  NiPoint3 rotation(arRot);
   if (pRace) {
     if (this != TESObjectREFR_pPlayerRefr && !vtable->allowsPitch(this))
-      rot.x = 0;
+      rotation.x = 0;
     if (pRace->HasFlag(4))
-      rot.y = 0;
+      rotation.y = 0;
   }
-  TESObjectREFR_SetAngleOnReference(this, rot);
+  TESObjectREFR_SetAngleOnReference(this, rotation);
 }
 }   // namespace ns_Actor_SetRotation
 
@@ -1845,12 +1845,12 @@ inline ResolvedReference::~ResolvedReference()
 }
 
 // src: Actor primary vtable and shared symbol map
-void Actor::StopCurrentDialogue(bool killSubtitles)
+void Actor::StopCurrentDialogue(bool abForce)
 {
     if (currentProcess)
     {
-        const BSSoundHandle sound = currentProcess->GetSoundHandle(kDialogueSound);
-        if (BSSoundHandle_IsValid(&sound) || !(dialogueTime <= 0.0f) || killSubtitles)
+        const BSSoundHandle handle = currentProcess->GetSoundHandle(kDialogueSound);
+        if (BSSoundHandle_IsValid(&handle) || !(dialogueTime <= 0.0f) || abForce)
         {
             TESTopicInfo* sayToInfo = nullptr;
             DialogueItem* sayTo = extraList->GetExtraSayToTopicDialogueItem();
@@ -1939,7 +1939,7 @@ void Actor::StopCurrentDialogue(bool killSubtitles)
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetLastSpeaker(nullptr);
                 }
 
-                if (killSubtitles)
+                if (abForce)
                     BSTSingletonSDMBase_pinstanceS_SubtitleManager->KillSubtitles();
                 else
                     BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
@@ -3013,13 +3013,13 @@ void Actor::SetupGraphTweener(const NiPoint3 &arTargetLocation,
   spanimGraph.ptr = 0;
   animHolder.GetAnimationGraphManager(spanimGraph);
   if (spanimGraph.ptr) {
-    NiMatrix3 rotation;
+    NiMatrix3 currentRot;
     MovementUtils::ComputeRotationFromEulerAngles(arTargetOrient.z, 0.0f, 0.0f,
-                                                  rotation);
-    NiQuaternion currentRot;
-    currentRot.FromRotation(rotation);
+                                                  currentRot);
+    NiQuaternion rotation;
+    rotation.FromRotation(currentRot);
     IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(&animHolder, FixedStrings_strTweenPosition, arTargetLocation);
-    animHolder.SetGraphVariable(FixedStrings_strTweenRotation, currentRot);
+    animHolder.SetGraphVariable(FixedStrings_strTweenRotation, rotation);
     AnimationSystemUtils::GetAnimCharacterFunctor characterFunctor;
     characterFunctor.pCharacter = 0;
     AnimationSystemUtils::VisithkbGraphFunctor<

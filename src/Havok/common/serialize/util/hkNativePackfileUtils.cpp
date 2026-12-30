@@ -93,29 +93,29 @@ void* hkNativePackfileUtils_load_2(void*, int, void*, int, void*);
 void* hkArray_char_hkContainerHeapAllocator_swap(Object6*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-Object5* hkNativePackfileUtils_load(void* apArg1, int apArg2, void* apArg3)
+Object5* hkNativePackfileUtils_load(void* packfileData, int dataSize, void* userRegistry)
 {
-    StackObj30 tmp;
+    StackObj30 buf;
     int tmp2;
-    tmp.mc = 0x80000000;
-    tmp.m0 = 0;
-    tmp.m8 = 0;
-    int result = hkNativePackfileUtils_getRequiredBufferSize(apArg1, apArg2);
-    int cap = (int)(tmp.mc & 0x3fffffff);
+    buf.mc = 0x80000000;
+    buf.m0 = 0;
+    buf.m8 = 0;
+    int result = hkNativePackfileUtils_getRequiredBufferSize(packfileData, dataSize);
+    int cap = (int)(buf.mc & 0x3fffffff);
     if (cap < result)
     {
         int doubled = cap + cap;
         int reserveSize = result < doubled ? doubled : result;
-        hkArrayUtil_reserve(&tmp2, &hkContainerHeapAllocator_s_alloc, &tmp, reserveSize, 1);
+        hkArrayUtil_reserve(&tmp2, &hkContainerHeapAllocator_s_alloc, &buf, reserveSize, 1);
     }
-    tmp.m8 = result;
-    void* result3 = hkNativePackfileUtils_load_2(apArg1, apArg2, tmp.m0, result, apArg3);
+    buf.m8 = result;
+    void* result3 = hkNativePackfileUtils_load_2(packfileData, dataSize, buf.m0, result, userRegistry);
     Object* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object5* result5 = result4->m58->vf1(0x30);
     Object5* value11;
     if (result5 != 0)
     {
-        void* value6 = tmp.m0->m28->m0;
+        void* value6 = buf.m0->m28->m0;
         result5->m0 = LOCALNAMESPACE_hkNativeResource_vftable;
         result5->m8 = 0xffff0001;
         Object6* sub = (Object6*)&result5->m10;
@@ -124,17 +124,17 @@ Object5* hkNativePackfileUtils_load(void* apArg1, int apArg2, void* apArg3)
         sub->mc = 0x80000000;
         result5->m20 = result3;
         result5->m28 = value6;
-        hkArray_char_hkContainerHeapAllocator_swap(sub, &tmp);
+        hkArray_char_hkContainerHeapAllocator_swap(sub, &buf);
         value11 = result5;
     }
     else
     {
         value11 = 0;
     }
-    tmp.m8 = 0;
-    if ((int)tmp.mc >= 0)
+    buf.m8 = 0;
+    if ((int)buf.mc >= 0)
     {
-        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(tmp.m0, (int)(tmp.mc & 0x3fffffff));
+        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(buf.m0, (int)(buf.mc & 0x3fffffff));
     }
     return value11;
 }
@@ -186,36 +186,36 @@ struct Header {
 
 void* hkPackfileHeader_getSectionHeader(void* header, void* arg, uint32_t zero);
 
-void* hkNativePackfileUtils_getContentsClassName(Header* header, int size)
+void* hkNativePackfileUtils_getContentsClassName(Header* packfileData, int dataSize)
 {
-    if (header == 0)
+    if (packfileData == 0)
         goto fail;
-    if (size < 0x40)
+    if (dataSize < 0x40)
         goto fail;
-    if (header->magic0 != 0x57e0e057)
+    if (packfileData->magic0 != 0x57e0e057)
         goto fail;
-    if (header->magic1 != 0x10c0c010)
+    if (packfileData->magic1 != 0x10c0c010)
         goto fail;
 
     {
-        int count = header->count;
+        int count = packfileData->count;
         if (count <= 0)
             goto fail;
 
         int total = (count + 1) << 6;
-        if (size < total)
+        if (dataSize < total)
             goto fail;
 
         {
-            uint8_t* base = (uint8_t*)hkPackfileHeader_getSectionHeader(header, header, 0);
+            uint8_t* base = (uint8_t*)hkPackfileHeader_getSectionHeader(packfileData, packfileData, 0);
 
-            int64_t index = header->index;
+            int64_t index = packfileData->index;
             int64_t entryOffset = index << 6;
-            int end = *(int*)(base + entryOffset + 0x14) + header->offset;
-            if (end > size)
+            int end = *(int*)(base + entryOffset + 0x14) + packfileData->offset;
+            if (end > dataSize)
                 goto fail;
 
-            return (uint8_t*)header + end;
+            return (uint8_t*)packfileData + end;
         }
     }
 
@@ -780,17 +780,17 @@ Item* hkPackfileHeader_getSectionHeader(Container* container, Container* other, 
 void hkPackfileSectionHeader_getExports(Item* item, void* target, void* arg);
 void hkPackfileSectionHeader_getImports(Item* item, void* target, void* arg);
 
-void getImportsExportsInPlace(Container* container, void* expOut, void* impOut)
+void getImportsExportsInPlace(Container* loadedBuffer, void* expOut, void* impOut)
 {
     int i = 0;
     Item* item;
-    if (i < container->count)
-        item = hkPackfileHeader_getSectionHeader(container, container, 0);
+    if (i < loadedBuffer->count)
+        item = hkPackfileHeader_getSectionHeader(loadedBuffer, loadedBuffer, 0);
     else
         item = (Item*)i;
 
-    for (; i < container->count; ++i) {
-        uint8_t* target = (uint8_t*)container + item->offset;
+    for (; i < loadedBuffer->count; ++i) {
+        uint8_t* target = (uint8_t*)loadedBuffer + item->offset;
         hkPackfileSectionHeader_getExports(item, target, expOut);
         hkPackfileSectionHeader_getImports(item, target, impOut);
         ++item;
@@ -876,7 +876,7 @@ struct Object2
 extern unsigned char LOCALNAMESPACE_hkNativeResource_vftable[];
 void hkArray_char_hkContainerHeapAllocator_swap(Object2*, void*, void*, void*);
 
-hkNativeResource* LOCALNAMESPACE_hkNativeResource_ctor(hkNativeResource* apArg1, void* apArg2, void* apArg3, void* apArg4)
+hkNativeResource* LOCALNAMESPACE_hkNativeResource_ctor(hkNativeResource* apArg1, void* buf, void* contents, void* contentsTypeName)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = LOCALNAMESPACE_hkNativeResource_vftable;
@@ -884,9 +884,9 @@ hkNativeResource* LOCALNAMESPACE_hkNativeResource_ctor(hkNativeResource* apArg1,
     sub->mc = 0x80000000;
     sub->m0 = 0;
     sub->m8 = 0;
-    apArg1->m20 = apArg3;
-    apArg1->m28 = apArg4;
-    hkArray_char_hkContainerHeapAllocator_swap(sub, apArg2, apArg3, apArg4);
+    apArg1->m20 = contents;
+    apArg1->m28 = contentsTypeName;
+    hkArray_char_hkContainerHeapAllocator_swap(sub, buf, contents, contentsTypeName);
     return apArg1;
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_ctor
@@ -1195,10 +1195,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkResource_operator_new(unsigned long long value)
+void hkResource_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkResource_operator_new
 
@@ -1303,14 +1303,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1339,10 +1339,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1374,10 +1374,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1409,10 +1409,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1487,14 +1487,14 @@ struct TwoQwordEntryArray
 };
 void hkArrayUtil_reserveMore(void*,UShortArray*,uint32_t);
 
-void hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack(TwoQwordEntryArray* array, void* lock, const TrackedObjectsArray_Element* entry)
+void hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack(TwoQwordEntryArray* array, void* alloc, const TrackedObjectsArray_Element* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (UShortArray*)array, 0x10);
+        hkArrayUtil_reserveMore(alloc, (UShortArray*)array, 0x10);
 
     TrackedObjectsArray_Element* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *t;
 
     array->size++;
 }
@@ -1522,14 +1522,14 @@ struct hkArray
     uint32_t capacityAndFlags;
 };
 
-void hkArrayBase_hkVariant_pushBack(hkArray* array, hkMemoryAllocator& allocator, const hkVariant* value)
+void hkArrayBase_hkVariant_pushBack(hkArray* array, hkMemoryAllocator& alloc, const hkVariant* t)
 {
     if (array->size == (int32_t)(array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVariant));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVariant));
 
     hkVariant* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *value;
+        *slot = *t;
 
     array->size++;
 }
@@ -1927,9 +1927,9 @@ struct hkNativeResource
 
 void hkNativePackfileUtils_getImportsExports(void*, void*, void*);
 
-void LOCALNAMESPACE_hkNativeResource_getImportsExports(hkNativeResource* apArg1, void* apArg2, void* apArg3)
+void LOCALNAMESPACE_hkNativeResource_getImportsExports(hkNativeResource* apArg1, void* impOut, void* expOut)
 {
-    hkNativePackfileUtils_getImportsExports(apArg1->m_data_m_data, apArg3, apArg2);
+    hkNativePackfileUtils_getImportsExports(apArg1->m_data_m_data, expOut, impOut);
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_getImportsExports
 
@@ -2055,11 +2055,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2086,14 +2086,14 @@ struct TwoQwordEntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,UShortArray*,uint32_t);
 
-void hkArray_pushBack_LOCALNAMESPACE(TwoQwordEntryArray* array, const TrackedObjectsArray_Element* entry)
+void hkArray_pushBack_LOCALNAMESPACE(TwoQwordEntryArray* array, const TrackedObjectsArray_Element* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (UShortArray*)array, 0x10);
 
     TrackedObjectsArray_Element* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *e;
 
     array->size++;
 }
@@ -2118,15 +2118,15 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_hkVariant_hkContainerHeapAllocator_pushBack(Array* array, const hkVariant* source)
+void hkArray_hkVariant_hkContainerHeapAllocator_pushBack(Array* array, const hkVariant* e)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkVariant));
     hkVariant* entry = array->entries + array->count;
     if (entry != nullptr)
     {
-        entry->m_object = source->m_object;
-        entry->m_class = source->m_class;
+        entry->m_object = e->m_object;
+        entry->m_class = e->m_class;
     }
     array->count++;
 }
@@ -2153,14 +2153,14 @@ public:
 
 // src: PC_PDB_2019 0x14174c530
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_setSize_hkNativePackfileUtils
 

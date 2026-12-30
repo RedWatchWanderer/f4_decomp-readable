@@ -499,7 +499,7 @@ static void* AllocateNode()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
 }
 
-void ExtraRunOncePacks::AddRunOncePack(TESPackage* key, bool flag)
+void ExtraRunOncePacks::AddRunOncePack(TESPackage* apPack, bool acDay)
 {
     AllocationTagScope scope(0x5e);
 
@@ -508,7 +508,7 @@ void ExtraRunOncePacks::AddRunOncePack(TESPackage* key, bool flag)
         entry = node->item;
         if (!entry)
             break;
-        if (entry->pPackage == key)
+        if (entry->pPackage == apPack)
             goto done;
     }
 
@@ -526,8 +526,8 @@ void ExtraRunOncePacks::AddRunOncePack(TESPackage* key, bool flag)
         }
     }
 done:
-    entry->pPackage = key;
-    entry->cday = flag;
+    entry->pPackage = apPack;
+    entry->cday = acDay;
 }
 
 }   // namespace ns_ExtraRunOncePacks_AddRunOncePack
@@ -595,16 +595,16 @@ public:
 // Sets the reference linked by the keyword, adding the link if there is none; unless asked to keep the pointer, a link
 // that is stored by form id keeps the reference's form id.
 // src: PC_PDB_2019 0x1400ba060
-void ExtraLinkedRef::SetLinkedRef(BGSKeyword* apKeyword, TESObjectREFR* apRef, bool abKeepPointer)
+void ExtraLinkedRef::SetLinkedRef(BGSKeyword* apKey, TESObjectREFR* apRef, bool aIsFormID)
 {
-    if (!abKeepPointer)
+    if (!aIsFormID)
     {
         bool bByFormID = bStoreFormIDs;
         if (!bByFormID)
         {
             BGSKeyword* const pFirst = WorkshopStackedItemParentObject_pForm;
             BGSKeyword* const pSecond = WorkshopAcousticSpaceKeyword_DO_pForm;
-            bByFormID = (pFirst && apKeyword == pFirst) || (pSecond && apKeyword == pSecond);
+            bByFormID = (pFirst && apKey == pFirst) || (pSecond && apKey == pSecond);
         }
         if (bByFormID)
             apRef = reinterpret_cast<TESObjectREFR*>(static_cast<unsigned __int64>(apRef ? apRef->iFormID : 0));
@@ -612,7 +612,7 @@ void ExtraLinkedRef::SetLinkedRef(BGSKeyword* apKeyword, TESObjectREFR* apRef, b
     LinkedRef* pLink = 0;
     for (LinkedRef* pIt = kLinkedRefs.begin(), *pEnd = kLinkedRefs.end(); pIt != pEnd; ++pIt)
     {
-        if (pIt->pKeyword == apKeyword)
+        if (pIt->pKeyword == apKey)
         {
             pLink = pIt;
             break;
@@ -626,7 +626,7 @@ void ExtraLinkedRef::SetLinkedRef(BGSKeyword* apKeyword, TESObjectREFR* apRef, b
         const unsigned int uiIndex = rLinkedRefs.AddUninitialized(kAllocFunctor, uiCapacity, sizeof(LinkedRef));
         if (uiIndex == static_cast<unsigned int>(-1))
             return;
-        pLink = new (&static_cast<LinkedRef*>(kLinkedRefs.QBuffer())[uiIndex]) LinkedRef(apKeyword);
+        pLink = new (&static_cast<LinkedRef*>(kLinkedRefs.QBuffer())[uiIndex]) LinkedRef(apKey);
         if (!pLink)
             return;
     }
@@ -2906,10 +2906,10 @@ struct ExtraPromotedRef {
     bool IsOwner(TESForm* owner) const;
 };
 // src: PC_PDB_2019 0x1400c04c0
-bool ExtraPromotedRef::IsOwner(TESForm* owner) const {
+bool ExtraPromotedRef::IsOwner(TESForm* apOwner) const {
     AllocationScope context(0x5e);
     BSAutoLock<BSSpinLock> lock(ExtraPromotedRef_Lock);
-    return owners.find(owner) != -1;
+    return owners.find(apOwner) != -1;
 }
 }   // namespace ns_ExtraPromotedRef_IsOwner
 
@@ -2962,7 +2962,7 @@ struct ExtraPromotedRef
 };
 
 // In memory context 0x5E and under the shared lock, removes the item from the array (the last entry fills its slot).
-void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(TESForm* item)
+void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(TESForm* apOwner)
 {
     MemoryContextScope    context(0x5E);
     TableLocker locker;
@@ -2970,7 +2970,7 @@ void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(TESForm* item)
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
     {
-        if (static_cast<void**>(allocator.data)[i] == item)
+        if (static_cast<void**>(allocator.data)[i] == apOwner)
             index = i;
     }
     if (index != 0xFFFFFFFF)
@@ -3146,7 +3146,7 @@ public:
 // src: PC_PDB_2019 0x1400c0e80
 void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    char buffer[1024];
+    char ptemp[1024];
     uint32_t formID = 0;
     apLoadGameBuffer->LoadFormID(formID);
     pDisplayNameText = dynamic_cast<BGSMessage*>(TESForm::GetFormByNumericID(formID));
@@ -3158,8 +3158,8 @@ void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&uiflags, 2, 2);
     usFlags |= uiflags;
     if (!pDisplayNameText && !pOwnerQuest && uiOwnerInstance == 0xfffffffe) {
-        apLoadGameBuffer->LoadStringA(buffer);
-        DisplayName = buffer;
+        apLoadGameBuffer->LoadStringA(ptemp);
+        DisplayName = ptemp;
         const char* name = DisplayName.QString();
         if (!pDisplayNameText && !pOwnerQuest) {
             DisplayName = name;
@@ -3174,8 +3174,8 @@ void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         pTextPairA = new BSTArray<BSTTuple<BSFixedString, TESForm*>, BSTArrayHeapAllocator>(count);
         while (count--) {
             BSTTuple<BSFixedString, TESForm*> pair;
-            apLoadGameBuffer->LoadStringA(buffer);
-            pair.first = buffer;
+            apLoadGameBuffer->LoadStringA(ptemp);
+            pair.first = ptemp;
             formID = 0;
             apLoadGameBuffer->LoadFormID(formID);
             pair.second = TESForm::GetFormByNumericID(formID);
@@ -4799,28 +4799,28 @@ private:
 };
 
 // src: PC_PDB_2019 0x1400c6df0
-void ExtraObjectBreakable::InitializeBreakableData(TESObjectREFR& arRef)
+void ExtraObjectBreakable::InitializeBreakableData(TESObjectREFR& arRefr)
 {
-    NiAVObject* p3D = arRef.Get3D();
+    NiAVObject* p3D = arRefr.Get3D();
     if (!p3D || !p3D->GetObjectByName(DestructionNodeNameSC)) {
         return;
     }
     ExtraObjectBreakable* pExtra =
-        static_cast<ExtraObjectBreakable*>(arRef.pExtraList->GetByTypeLocked(kExtraData_ObjectBreakable));
+        static_cast<ExtraObjectBreakable*>(arRefr.pExtraList->GetByTypeLocked(kExtraData_ObjectBreakable));
     if (!pExtra) {
         ExtraObjectBreakable* pNew = new ExtraObjectBreakable();
         if (ValidateAndProcessEntries(pNew, p3D)) {
-            arRef.pExtraList->AddExtra(pNew);
-            arRef.AddChange(0x80000000);
-            arRef.AddChange(4);
-            if (!arRef.GetExtraData(kExtraData_StartingPosition)) {
-                arRef.pExtraList->AddExtra(new ExtraStartingPosition(&arRef));
+            arRefr.pExtraList->AddExtra(pNew);
+            arRefr.AddChange(0x80000000);
+            arRefr.AddChange(4);
+            if (!arRefr.GetExtraData(kExtraData_StartingPosition)) {
+                arRefr.pExtraList->AddExtra(new ExtraStartingPosition(&arRefr));
             }
         } else {
             delete pNew;
         }
     } else if (!pExtra->AttachBodiesBasedOnHealth(*p3D)) {
-        arRef.pExtraList->RemoveExtra(pExtra, true);
+        arRefr.pExtraList->RemoveExtra(pExtra, true);
     }
 }
 }   // namespace ns_ExtraObjectBreakable_InitializeBreakableData
@@ -5537,7 +5537,7 @@ public:
     uint32_t BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(const char* string);
 };
 
-uint32_t Unknown_Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(const char* string)
+uint32_t Unknown_Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(const char* aP0)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -5545,7 +5545,7 @@ uint32_t Unknown_Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_c
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(Unknown_String));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-        new (static_cast<Unknown_String*>(pBuffer) + index) Unknown_String(string);
+        new (static_cast<Unknown_String*>(pBuffer) + index) Unknown_String(aP0);
     }
     return index;
 }
@@ -5652,16 +5652,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x1400cc220
-void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& predicate, bool abRemoveFast)
+void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& aFunctor, bool abRemoveFast)
 {
-    bool remove = false;
+    bool bshouldDelete = false;
     iterator it = begin();
     VisitResult status = kContinue;
     while (it != end() && status == kContinue)
     {
-        remove = false;
-        status = ExtraDataObjects_lambda_72dbd5e1_operator_call(&predicate, *it, remove);
-        if (remove)
+        bshouldDelete = false;
+        status = ExtraDataObjects_lambda_72dbd5e1_operator_call(&aFunctor, *it, bshouldDelete);
+        if (bshouldDelete)
         {
             if (abRemoveFast)
                 it = EraseFast(it);
@@ -6696,9 +6696,9 @@ struct NamePairArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Destroys count entries starting at index and closes the gap.
-void NamePairArray::BSTArray_Remove_BSTTuple_BSFixedString(uint32_t index, uint32_t count)
+void NamePairArray::BSTArray_Remove_BSTTuple_BSFixedString(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         NamePair* items = static_cast<NamePair*>(data);
         if (items) {
             uint32_t total = size;
@@ -6709,13 +6709,13 @@ void NamePairArray::BSTArray_Remove_BSTTuple_BSFixedString(uint32_t index, uint3
             size = 0;
         }
     } else {
-        NamePair* item = static_cast<NamePair*>(data) + index;
-        for (uint32_t i = 0; i < count; ++i) {
+        NamePair* item = static_cast<NamePair*>(data) + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; ++i) {
             item->~NamePair();
             ++item;
         }
-        MoveItems(data, index, index + count, size - index - count, sizeof(NamePair));
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NamePair));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_Remove_BSTTuple_BSFixedString

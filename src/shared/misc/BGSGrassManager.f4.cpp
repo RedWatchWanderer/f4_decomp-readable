@@ -1686,7 +1686,7 @@ static __forceinline ErrorCode DemandModel(EntryDBBase *db, const ID &id, EntryH
 }
 
 // Request the model and wait when allowed, otherwise load it synchronously.
-ErrorCode BGSGrassManagerDemandGrassModel(const ID &id, EntryHandle &handle) {
+ErrorCode BGSGrassManagerDemandGrassModel(const ID &arID, EntryHandle &arHandle) {
   if (!(S22_BGSGrassManager & 1)) {
     S22_BGSGrassManager |= 1;
     cellGrassArgs.eLODFadeMult = 0;
@@ -1696,11 +1696,11 @@ ErrorCode BGSGrassManagerDemandGrassModel(const ID &id, EntryHandle &handle) {
   }
   ErrorCode result;
   if (IEntryDB::QCanRequestWait()) {
-    result = RequestModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, id, handle);
+    result = RequestModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, arID, arHandle);
     if (result == Busy)
-      result = BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, handle, false, 7);
+      result = BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, arHandle, false, 7);
   } else {
-    result = DemandModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, id, handle);
+    result = DemandModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, arID, arHandle);
   }
   return result;
 }
@@ -2117,38 +2117,38 @@ extern bool BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(Owner* owner, uin
 extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(Owner* owner, OwnerKey* key, ExtraKey* search, bool notify);
 
 // BSResource_EntryDBBase_QueueToStreamer_BSModelDB  // src: unknown
-int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* name, OwnerKey* key, uint32_t count, const ArgsType* record)
+int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* apNameText, OwnerKey* apEntry, uint32_t aPriority, const ArgsType* arUserArgs)
 {
     uint64_t nameStorage;
-    ExtraKey entry;
-    ExtraKey* search = &entry;
+    ExtraKey cargs;
+    ExtraKey* search = &cargs;
 
-    BSFixedString* interned = new (&nameStorage) BSFixedString(name);
+    BSFixedString* interned = new (&nameStorage) BSFixedString(apNameText);
 
-    search->formId = record->formId;
-    search->fileId = record->fileId;
-    search->formIdGiven = record->formIdGiven;
-    search->fileIdGiven = record->fileIdGiven;
-    search->nameGiven = record->nameGiven;
-    search->ownerGiven = record->ownerGiven;
-    search->countGiven = record->countGiven;
-    search->kindGiven = record->kindGiven;
+    search->formId = arUserArgs->formId;
+    search->fileId = arUserArgs->fileId;
+    search->formIdGiven = arUserArgs->formIdGiven;
+    search->fileIdGiven = arUserArgs->fileIdGiven;
+    search->nameGiven = arUserArgs->nameGiven;
+    search->ownerGiven = arUserArgs->ownerGiven;
+    search->countGiven = arUserArgs->countGiven;
+    search->kindGiven = arUserArgs->kindGiven;
 
     new (&search->name) BSFixedString(*interned);
     ((BSFixedString*)&nameStorage)->~BSFixedString();
 
-    uint32_t index = count != 0 ? count - 1 : 0;
+    uint32_t index = aPriority != 0 ? aPriority - 1 : 0;
     int result = 6;
-    if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, key, count, search)) {
+    if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, apEntry, aPriority, search)) {
         while (BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(owner, index, true)) {
-            if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, key, count, search)) {
+            if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, apEntry, aPriority, search)) {
                 continue;
             }
             goto found;
         }
 
-        BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(owner, key, search, false);
-        result = (key->kindFlags & 0x70000000) != 0x30000000;
+        BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(owner, apEntry, search, false);
+        result = (apEntry->kindFlags & 0x70000000) != 0x30000000;
     }
 
 found:

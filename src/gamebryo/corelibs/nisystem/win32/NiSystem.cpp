@@ -20,30 +20,30 @@ float NiGetCurrentTimeInSec()
         QueryPerformanceCounter(&initial);
         bFirst = false;
     }
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    return static_cast<float>(static_cast<double>(now.QuadPart - initial.QuadPart) / static_cast<double>(freq_NiSystem.QuadPart));
+    LARGE_INTEGER counter;
+    QueryPerformanceCounter(&counter);
+    return static_cast<float>(static_cast<double>(counter.QuadPart - initial.QuadPart) / static_cast<double>(freq_NiSystem.QuadPart));
 }
 
 // @f4 0x142971810
-void NiStandardizeFilePath(char* path)
+void NiStandardizeFilePath(char* pcTempPath)
 {
-    if (path)
+    if (pcTempPath)
     {
-        size_t length = strlen(path);
+        size_t length = strlen(pcTempPath);
         size_t out = 0;
         bool previousSlash = false;
         for (size_t index = 0; index < length; ++index)
         {
-            char current = path[index];
+            char current = pcTempPath[index];
             char separator = current == '/' ? '\\' : current;
             bool isSlash = separator == '\\';
             if (!isSlash || !previousSlash || index <= 1)
             {
-                path[out++] = separator;
+                pcTempPath[out++] = separator;
                 previousSlash = isSlash;
             }
         }
-        path[out] = 0;
+        pcTempPath[out] = 0;
     }
 }

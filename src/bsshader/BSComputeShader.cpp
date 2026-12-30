@@ -165,11 +165,11 @@ struct ShaderSet {
 };
 
 // src: reasoned name (looks up compute shader by id and dispatches it)
-void ShaderSet::Dispatch(unsigned int key, unsigned int x, unsigned int y, unsigned int z) {
+void ShaderSet::Dispatch(unsigned int auiTechniqueID, unsigned int auiThreadsX, unsigned int auiThreadsY, unsigned int auiThreadsZ) {
     BSGraphics::ComputeShader* shader = nullptr;
-    Entry* p = Find(key);
+    Entry* p = Find(auiTechniqueID);
     if (p) shader = p->value;
-    BSGraphics_gRenderer.RunComputeShader(shader, x, y, z);
+    BSGraphics_gRenderer.RunComputeShader(shader, auiThreadsX, auiThreadsY, auiThreadsZ);
 }
 }   // namespace ns_BSComputeShader_Run
 
@@ -261,13 +261,13 @@ inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
 unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
 
   if (input->spStream.available) {
-    unsigned version = 0, flags = 0, platform = 0, type = 0, count = 0;
+    unsigned version = 0, uinumhs = 0, uinumds = 0, uinumps = 0, uinumcs = 0;
     BSIOStreamTraits_Read(&input->spStream, &version, sizeof(version));
-    BSIOStreamTraits_Read(&input->spStream, &flags, sizeof(flags));
-    BSIOStreamTraits_Read(&input->spStream, &platform, sizeof(platform));
-    BSIOStreamTraits_Read(&input->spStream, &type, sizeof(type));
-    BSIOStreamTraits_Read(&input->spStream, &count, sizeof(count));
-    for (unsigned i = 0; i < count; ++i) {
+    BSIOStreamTraits_Read(&input->spStream, &uinumhs, sizeof(uinumhs));
+    BSIOStreamTraits_Read(&input->spStream, &uinumds, sizeof(uinumds));
+    BSIOStreamTraits_Read(&input->spStream, &uinumps, sizeof(uinumps));
+    BSIOStreamTraits_Read(&input->spStream, &uinumcs, sizeof(uinumcs));
+    for (unsigned i = 0; i < uinumcs; ++i) {
       ShaderRecord *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
       if (!record)
         continue;

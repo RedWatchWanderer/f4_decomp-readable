@@ -375,11 +375,11 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
         float height = pOwner->GetHeight();
         warpToBound.m_fRadius = height;
         warpToBound.m_kCenter = NiPoint3(warpPoint.x, warpPoint.y, warpPoint.z + height);
-        NiPoint3 screenSpaceBoundMax(NiPoint3::ZERO);
         NiPoint3 screenSpaceBoundMin(NiPoint3::ZERO);
-        NiCamera_ScreenSpaceBoundBoundNoClip(Main_WorldRootCamera(), warpToBound, screenSpaceBoundMax, screenSpaceBoundMin, 0.00001f);
-        bool boffscreen = !(screenSpaceBoundMax.x < 1.0f && screenSpaceBoundMax.y < 1.0f && screenSpaceBoundMax.z < 1.0f &&
-                            screenSpaceBoundMin.x > -1.0f && screenSpaceBoundMin.y > -1.0f && screenSpaceBoundMin.y > 0.0f);
+        NiPoint3 screenSpaceBoundMax(NiPoint3::ZERO);
+        NiCamera_ScreenSpaceBoundBoundNoClip(Main_WorldRootCamera(), warpToBound, screenSpaceBoundMin, screenSpaceBoundMax, 0.00001f);
+        bool boffscreen = !(screenSpaceBoundMin.x < 1.0f && screenSpaceBoundMin.y < 1.0f && screenSpaceBoundMin.z < 1.0f &&
+                            screenSpaceBoundMax.x > -1.0f && screenSpaceBoundMax.y > -1.0f && screenSpaceBoundMax.y > 0.0f);
         fWarpTimer -= arUpdateData.fDelta;
         if (((pActor->nVisFlags & 7) != 7 && boffscreen) || !(fWarpTimer > 0.0f)) {
             NiPoint3 actorEuler;

@@ -36,10 +36,10 @@ namespace ns_GuideEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool GuideEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_GuideEffect_lambda_3917b636_operator_call
@@ -51,10 +51,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -108,10 +108,10 @@ namespace ns_GuideEffect_lambda_73202aea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool GuideEffect_lambda_73202aea_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_73202aea_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_GuideEffect_lambda_73202aea_operator_call
@@ -121,10 +121,10 @@ namespace ns_GuideEffect_lambda_a96e544e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool GuideEffect_lambda_a96e544e_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_a96e544e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_GuideEffect_lambda_a96e544e_operator_call
@@ -134,10 +134,10 @@ namespace ns_GuideEffect_lambda_582031e8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool GuideEffect_lambda_582031e8_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_582031e8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_GuideEffect_lambda_582031e8_operator_call
@@ -148,9 +148,9 @@ namespace ns_GuideEffect_lambda_ebf47faa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool GuideEffect_lambda_ebf47faa_operator_call(void*, void** handle)
+bool GuideEffect_lambda_ebf47faa_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GuideEffect_lambda_ebf47faa_operator_call
@@ -160,9 +160,9 @@ namespace ns_GuideEffect_lambda_ebf47faa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool GuideEffect_lambda_ebf47faa_helper_func_cdecl(void* apArg)
+bool GuideEffect_lambda_ebf47faa_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_GuideEffect_lambda_ebf47faa_helper_func_cdecl
@@ -190,9 +190,9 @@ struct AssetManager
 extern AssetManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry* registry, Asset* asset);
 
-bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& entry)
+bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& aHandle)
 {
-    Asset* asset = entry;
+    Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t kindMask = 0x70000000u;
     const uint32_t kindStep = 0x10000000u;
@@ -238,10 +238,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool GuideEffect_lambda_b27ff77c_operator_call(void* context, Entry** item)
+bool GuideEffect_lambda_b27ff77c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -259,10 +259,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GuideEffect_lambda_b27ff77c_helper_func_cdecl(ManagedObject* const& object)
+bool GuideEffect_lambda_b27ff77c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -321,13 +321,13 @@ struct Table {
 extern int FindNearestObjectiveFunctor_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(Table* table, void* visitor)
+void BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(Table* table, void* aFunctor)
 {
     Iterator it = table->begin();
     Entry* end = table->end();
     int result = 1;
     while (it.current != end && result == 1) {
-        result = FindNearestObjectiveFunctor_operator_call(visitor, it.current, it.current->value);
+        result = FindNearestObjectiveFunctor_operator_call(aFunctor, it.current, it.current->value);
         do {
             it.current++;
         } while (it.current < it.limit && !it.current->next);
@@ -464,14 +464,14 @@ struct LocalBGSSaveGameBuffer;
 __declspec(noalias) bool BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(uint32_t* handle, LocalHazard** smartPointer) throw();
 void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
-    LocalHazard* hazard = 0;
-    BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(handle, &hazard);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, hazard, flags);
-    if (hazard)
+    LocalHazard* spForm = 0;
+    BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHandle, &spForm);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, spForm, aiUnusuedMetaDataArg);
+    if (spForm)
     {
-        LocalBSHandleRefObject* ref = &hazard->handleRefObject;
+        LocalBSHandleRefObject* ref = &spForm->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -760,12 +760,12 @@ struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocat
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandleHazardBSUntypedPointerHandle215&& item)
+uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandleHazardBSUntypedPointerHandle215&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleHazardBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleHazardBSUntypedPointerHandle215(item);
+    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleHazardBSUntypedPointerHandle215(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_GuideEffect
@@ -800,9 +800,9 @@ struct CheckTargetArgs
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
-unsigned char GuideEffect_CheckTarget(CheckTargetArgs* apThis)
+unsigned char GuideEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = apThis->pTarget;
+	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -829,10 +829,10 @@ struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocat
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::Clear(bool freeMemory)
+void BSPointerHandleHazardBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -912,14 +912,14 @@ __forceinline BSPointerHandle GetHandle(Hazard* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x140c5ee30
-BSPointerHandle __fastcall CreateHandle(Hazard* apObject) {
+BSPointerHandle __fastcall CreateHandle(Hazard* apPtr) {
     BSPointerHandle outHandle;
-    if (apObject) {
-        outHandle = GetHandle(apObject);
+    if (apPtr) {
+        outHandle = GetHandle(apPtr);
         if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
             BSReadWriteLock_LockForWrite(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 
-            outHandle = GetHandle(apObject);
+            outHandle = GetHandle(apPtr);
             if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
                 if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v == 0xFFFFFFFFu) {
                     outHandle.uiHandle = 0;
@@ -928,8 +928,8 @@ BSPointerHandle __fastcall CreateHandle(Hazard* apObject) {
                     entry.SetInUse();
                     uint32_t age = entry.GetAge();
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
-                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apObject->kRefObj);
-                    apObject->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
+                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
+                    apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
                     uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
                     if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
@@ -964,13 +964,13 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 Object* BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Object* object, const Source* source);
 
-Object* BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle(Object* object, const Source* source)
+Object* BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle(Object* object, const Source* apPtr)
 {
-    if (source && (source->unknown028 & 0x3ff) == 0) {
+    if (apPtr && (apPtr->unknown028 & 0x3ff) == 0) {
         object->unknown000 = BSUntypedPointerHandle_21_5_hNull;
         return object;
     }
-    BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(object, source);
+    BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(object, apPtr);
     return object;
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle
@@ -1258,26 +1258,26 @@ static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t a_newSize) {
+bool __fastcall Array::Resize(uint32_t aiNewSize) {
     bool ok = true;
-    if (a_newSize == 0) {
+    if (aiNewSize == 0) {
         clear();
-    } else if (a_newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (a_newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint32_t));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint32_t));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
         }
         if (ok) {
-            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
         }
-    } else if (a_newSize >= size) {
-        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+    } else if (aiNewSize >= size) {
+        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
     }
     if (ok) {
-        size = a_newSize;
+        size = aiNewSize;
     }
     return ok;
 }

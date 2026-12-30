@@ -17,13 +17,13 @@ struct Cls {
     float f3c;
 };
 
-extern "C" bool NiTransform_operator_ne(Cls* self, Cls* other)
+extern "C" bool NiTransform_operator_ne(Cls* self, Cls* xform)
 {
-    if (NiMatrix3_operator_eq(self, other) &&
-        self->f30 == other->f30 &&
-        self->f34 == other->f34 &&
-        self->f38 == other->f38 &&
-        self->f3c == other->f3c)
+    if (NiMatrix3_operator_eq(self, xform) &&
+        self->f30 == xform->f30 &&
+        self->f34 == xform->f34 &&
+        self->f38 == xform->f38 &&
+        self->f3c == xform->f3c)
     {
         return false;
     }

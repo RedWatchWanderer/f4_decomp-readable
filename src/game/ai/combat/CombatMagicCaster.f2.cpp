@@ -139,18 +139,18 @@ bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
     TESObjectREFR* cached = controller->GetTarget();
     const uint32_t* handle = cached ? &BSUntypedPointerHandle_21_5_hNull : &targetHandle;
 
-    TargetRef target;
-    target.cached = cached;
-    target.handle = *handle;
-    target.locked.object = 0;
-    if (target.handle) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&target.handle, &target.locked);
-        target.ref = target.locked.object;
+    TargetRef spattacker;
+    spattacker.cached = cached;
+    spattacker.handle = *handle;
+    spattacker.locked.object = 0;
+    if (spattacker.handle) {
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&spattacker.handle, &spattacker.locked);
+        spattacker.ref = spattacker.locked.object;
     } else {
-        target.ref = target.cached;
+        spattacker.ref = spattacker.cached;
     }
-    TESObjectREFR* lockedObject = target.locked.object;
-    TESObjectREFR* ref = target.ref;
+    TESObjectREFR* lockedObject = spattacker.locked.object;
+    TESObjectREFR* ref = spattacker.ref;
 
     TESObjectREFR* other = BSTSingletonImplicit_ActorValue_QInstance()->reference;
     float threshold = fCombatMagicWardMagickaCastLimit.value.f;
@@ -572,11 +572,11 @@ void CombatMagicCasterRestore_CheckTotalMagnitude(CombatMagicCasterRestore* rest
 
 // src: RTTI (slot 12 of CombatMagicCasterRestore's vtable); the function's name is not known. When running and the
 // actor is in state 2, adds the time since the start times the rate to the restored amount, applies it, and stops.
-void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestore* restore, void* target)
+void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestore* restore, void* apCombatController)
 {
     if (restore->fCastStartTimeStamp != -FLT_MAX && restore->pMagic->GetCastingType() == 2) {
         restore->fTotalMagnitude += (AITimer_fTimer - restore->fCastStartTimeStamp) * restore->spMagicItem->fMagnitude;
-        CombatMagicCasterRestore_CheckTotalMagnitude(restore, target, 0.0f);
+        CombatMagicCasterRestore_CheckTotalMagnitude(restore, apCombatController, 0.0f);
         restore->fCastStartTimeStamp = -FLT_MAX;
     }
 }
@@ -846,14 +846,14 @@ struct NearbyCollector {
 };
 
 // Collects actors near the target that pass the group and detection checks.
-uint32_t NearbyCollector::CombatMagicCaster_lambda_3e443665_operator_call(Actor* actor) {
-    if (actor != origin->self) {
-        float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3(actor, target);
+uint32_t NearbyCollector::CombatMagicCaster_lambda_3e443665_operator_call(Actor* arTarget) {
+    if (arTarget != origin->self) {
+        float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3(arTarget, target);
         if (distance < *radius * *radius) {
-            if (CombatMagicCaster_CheckTargetValid_Actor(*group, actor, *data)) {
-                if (!*checkDetection || MagicCaster_RunExplosionLOSPick(target, actor)) {
+            if (CombatMagicCaster_CheckTargetValid_Actor(*group, arTarget, *data)) {
+                if (!*checkDetection || MagicCaster_RunExplosionLOSPick(target, arTarget)) {
                     uint32_t handle;
-                    BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console(results, Actor_GetActorHandle(actor, &handle));
+                    BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console(results, Actor_GetActorHandle(arTarget, &handle));
                 }
             }
         }

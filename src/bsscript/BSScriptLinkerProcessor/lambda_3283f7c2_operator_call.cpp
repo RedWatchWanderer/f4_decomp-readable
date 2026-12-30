@@ -167,30 +167,30 @@ struct AllocationContext {
   ~AllocationContext() { etMemContextS = previous; }
 };
 using namespace BSScript;
-int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, const BSFixedString &name,
+int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, const BSFixedString &asName,
                   const PropertyTypeInfo &property) {
   AllocationContext context(0x15);
   if (property.uiAutoVarIndex == ~0u) {
     if (property.ePermissions == 1 || property.ePermissions == 3) {
-      Internal::FunctionDescriptor descriptor;
-      descriptor.kRetType.value = property.kType;
-      Internal::NativeFunctionStub getter(descriptor);
-      FunctionPtr actual;
-      BSScript_PropertyTypeInfo_GetGetFunction(&property, &actual);
-      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->linker, &getter, actual.ptr))
-        check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_vftable>(name);
+      Internal::FunctionDescriptor funcCreationParams;
+      funcCreationParams.kRetType.value = property.kType;
+      Internal::NativeFunctionStub getter(funcCreationParams);
+      FunctionPtr psetFunc;
+      BSScript_PropertyTypeInfo_GetGetFunction(&property, &psetFunc);
+      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->linker, &getter, psetFunc.ptr))
+        check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_vftable>(asName);
     }
     if (property.ePermissions == 2 || property.ePermissions == 3) {
-      Internal::FunctionDescriptor descriptor;
-      Internal::VDescTable args(1, 0);
-      args.pEntries[0].name = sPropertyAutoArg1C;
-      args.pEntries[0].type = property.kType;
-      descriptor.kDescTable.Adopt(args);
-      Internal::NativeFunctionStub setter(descriptor);
-      FunctionPtr actual;
-      BSScript_PropertyTypeInfo_GetSetFunction(&property, &actual);
-      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->linker, &setter, actual.ptr))
-        check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_vftable>(name);
+      Internal::FunctionDescriptor funcCreationParams;
+      Internal::VDescTable descTable(1, 0);
+      descTable.pEntries[0].name = sPropertyAutoArg1C;
+      descTable.pEntries[0].type = property.kType;
+      funcCreationParams.kDescTable.Adopt(descTable);
+      Internal::NativeFunctionStub setter(funcCreationParams);
+      FunctionPtr psetFunc;
+      BSScript_PropertyTypeInfo_GetSetFunction(&property, &psetFunc);
+      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->linker, &setter, psetFunc.ptr))
+        check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_vftable>(asName);
     }
   }
   return 1;

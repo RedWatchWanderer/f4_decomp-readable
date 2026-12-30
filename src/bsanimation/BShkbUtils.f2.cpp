@@ -248,9 +248,9 @@ public:
 namespace BShkbUtils
 {
 // src: PC_PDB_2019 0x141705910
-float GetTimeUntilEvent(const hkbBehaviorGraph& graph)
+float GetTimeUntilEvent(const hkbBehaviorGraph& arBehaviorGraph)
 {
-    const hkArray<hkbNodeInfo*>& nodes = *graph.m_activeNodes;
+    const hkArray<hkbNodeInfo*>& nodes = *arBehaviorGraph.m_activeNodes;
     float best = FLT_MAX;
     for (int i = 0; i < nodes.getSize(); ++i)
     {
@@ -258,7 +258,7 @@ float GetTimeUntilEvent(const hkbBehaviorGraph& graph)
             nodes.begin()[i]->m_nodeTemplate->m_type != hkbNode::CLIP_GENERATOR)
             continue;
         const hkbClipGenerator* clip =
-            static_cast<hkbClipGenerator*>(graph.getNodeClone(nodes.begin()[i]->m_nodeTemplate));
+            static_cast<hkbClipGenerator*>(arBehaviorGraph.getNodeClone(nodes.begin()[i]->m_nodeTemplate));
         if (!clip || !clip->m_triggers || !clip->m_triggers->m_triggers.getSize())
             continue;
 

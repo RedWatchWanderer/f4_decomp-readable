@@ -155,13 +155,13 @@ struct BSModsManager {
 
 // Submits GetUGCAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x14257e010
-uint64_t BSModsManager::GetUGCAsync(const char* apId, Fn_t aCallback) {
+uint64_t BSModsManager::GetUGCAsync(const char* apContentId, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apId && *apId) {
-        AsyncOp op = bnet_Ugc_GetDetailedContent(pAccountMgr->GetSession(), apId, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetUGC));
-        uiReqId = op.uiRequestId;
+    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_GetDetailedContent(pAccountMgr->GetSession(), apContentId, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetUGC));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_GetDetailedContent);
         }
@@ -295,10 +295,10 @@ namespace BSPlatform {
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp op = bnet_Ugc_Delete(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnDeleteUGC));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_Delete(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnDeleteUGC));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Delete);
         }
@@ -443,13 +443,13 @@ struct BSModsManager {
 
 // Submits DownloadImageAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x14257efb0
-uint64_t BSModsManager::DownloadImageAsync(const char* apUrl, uint8_t* apBuf, size_t aBufSize, Fn_t aCallback) {
+uint64_t BSModsManager::DownloadImageAsync(const char* apImageURL, uint8_t* apImageBuffer, size_t auiBufferSize, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apUrl && *apUrl && apBuf && aBufSize) {
-        AsyncOp op = bnet_Ugc_DownloadPreview(pAccountMgr->GetSession(), apUrl, aBufSize, apBuf, aBufSize, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnDownloadImage));
-        uiReqId = op.uiRequestId;
+    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apImageURL && *apImageURL && apImageBuffer && auiBufferSize) {
+        AsyncOp asyncProxy = bnet_Ugc_DownloadPreview(pAccountMgr->GetSession(), apImageURL, auiBufferSize, apImageBuffer, auiBufferSize, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnDownloadImage));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_DownloadPreview);
         }
@@ -583,10 +583,10 @@ namespace BSPlatform {
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp op = bnet_Ugc_Subscribe(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnSubscribe));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_Subscribe(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnSubscribe));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Subscribe);
         }
@@ -720,10 +720,10 @@ namespace BSPlatform {
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp op = bnet_Ugc_Unsubscribe(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnsubscribe));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_Unsubscribe(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnsubscribe));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Unsubscribe);
         }
@@ -857,10 +857,10 @@ namespace BSPlatform {
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp op = bnet_Ugc_Follow(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnFollow));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_Follow(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnFollow));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Follow);
         }
@@ -994,10 +994,10 @@ namespace BSPlatform {
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp op = bnet_Ugc_Unfollow(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnfollow));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_Unfollow(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnfollow));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Unfollow);
         }
@@ -1128,13 +1128,13 @@ namespace BSPlatform {
 
 // Submits an asynchronous platform request and registers its completion callback.
 // src: PC_PDB_2019 0x14257fff0
-uint64_t Manager::SubmitAsync(const char* apContentId, int32_t aiVal, Func aCallback) {
+uint64_t Manager::SubmitAsync(const char* apContentId, int32_t aiRating, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp op = bnet_Ugc_Rate(pAccountMgr->GetSession(), apContentId, aiVal, CallbackBind(this, BSPlatform_BSModsManager_OnRateContent));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_Rate(pAccountMgr->GetSession(), apContentId, aiRating, CallbackBind(this, BSPlatform_BSModsManager_OnRateContent));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Rate);
         }
@@ -1279,13 +1279,13 @@ struct BSModsManager {
 
 // Submits FlagContentAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x142580360
-uint64_t BSModsManager::FlagContentAsync(const char* apId, int32_t eType, const char* apReason, Fn_t aCallback) {
+uint64_t BSModsManager::FlagContentAsync(const char* apContentId, int32_t aeAbuseType, const char* apMessage, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apId && *apId) {
-        AsyncOp op = bnet_Ugc_Flag(pAccountMgr->GetSession(), apId, apReason, BSPlatform_GetBDKAbuseType(eType), CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnFlagContent));
-        uiReqId = op.uiRequestId;
+    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Flag(pAccountMgr->GetSession(), apContentId, apMessage, BSPlatform_GetBDKAbuseType(aeAbuseType), CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnFlagContent));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Flag);
         }
@@ -1439,10 +1439,10 @@ struct BSModsManager {
 uint64_t BSModsManager::GetFeaturedContentListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
-        AsyncOp op = bnet_Ugc_ListFeatured(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetFeaturedContentList));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_ListFeatured(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetFeaturedContentList));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListFeatured);
         }
@@ -1597,10 +1597,10 @@ struct BSModsManager {
 uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized) {
-        AsyncOp op = bnet_Ugc_ListCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetCategories));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_ListCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetCategories));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListCategories);
         }
@@ -1652,13 +1652,13 @@ struct BSModsManager
 
 void BSTArray_CopyTo_BSStringT(const StringList* source, StringList* destination);
 
-int BSModsManager::GetCategoriesListCached(StringList* list)
+int BSModsManager::GetCategoriesListCached(StringList* arCategories)
 {
     int result = 0;
-    CreationString* items = (CreationString*)list->data;
+    CreationString* items = (CreationString*)arCategories->data;
     if (items)
     {
-        uint32_t count = list->elements.size;
+        uint32_t count = arCategories->elements.size;
         if (count)
         {
             uint64_t n = count;
@@ -1668,11 +1668,11 @@ int BSModsManager::GetCategoriesListCached(StringList* list)
                 ++e;
             } while (--n != 0);
         }
-        list->Deallocate();
-        list->elements.size = 0;
+        arCategories->Deallocate();
+        arCategories->elements.size = 0;
     }
     if (info && info[0xa])
-        BSTArray_CopyTo_BSStringT(&strings, list);
+        BSTArray_CopyTo_BSStringT(&strings, arCategories);
     else
         result = 6;
     return result;
@@ -1822,10 +1822,10 @@ struct BSModsManager {
 uint64_t BSModsManager::GetBlacklistAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized) {
-        AsyncOp op = bnet_Ugc_ListBlacklistedContent(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetBlacklist));
-        uiReqId = op.uiRequestId;
+        AsyncOp asyncProxy = bnet_Ugc_ListBlacklistedContent(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetBlacklist));
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListBlacklistedContent);
         }
@@ -2360,21 +2360,21 @@ struct BSModsManager
     void OnDeleteUGC(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
-void BSModsManager::OnDeleteUGC(unsigned long long a_id, void* a_unused,
-                   void* a_response, void* a_extra)
+void BSModsManager::OnDeleteUGC(unsigned long long aOperationId, void* aVoid,
+                   void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
+            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
             if (request->callback) {
-                request->callback(result, a_id);
+                request->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnDeleteUGC
@@ -2865,25 +2865,25 @@ struct HttpResponseInfo
 };
 
 // Finishes request a_id: runs the callback if one is registered, then drops the request.
-void BSPlatform_BSModsManager_OnSubscribe(BSModsManager* a_self, unsigned long long a_id, void* a_unused,
-                 void* a_response, HttpResponseInfo* a_message)
+void BSPlatform_BSModsManager_OnSubscribe(BSModsManager* a_self, unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, HttpResponseInfo* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_message);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
     if (base) {
         int result = 0;
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             // This one message pair already carries its own result.
-            if (a_message->m_status != 0x199 || a_message->m_code != 0x32d7) {
-                result = BSPlatform_GetBNetResult(a_response);
+            if (arHttpResponseInfo->m_status != 0x199 || arHttpResponseInfo->m_code != 0x32d7) {
+                result = BSPlatform_GetBNetResult(aeErrorCode);
             }
             if (request->callback) {
-                request->callback((BSPlatform::BNetResult)result, a_id);
+                request->callback((BSPlatform::BNetResult)result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnSubscribe
@@ -2936,25 +2936,25 @@ struct HttpResponseInfo
 };
 
 // Finishes request a_id: runs the callback if one is registered, then drops the request.
-void BSPlatform_BSModsManager_OnUnsubscribe(BSModsManager* a_self, unsigned long long a_id, void* a_unused,
-                 void* a_response, HttpResponseInfo* a_message)
+void BSPlatform_BSModsManager_OnUnsubscribe(BSModsManager* a_self, unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, HttpResponseInfo* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_message);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
     if (base) {
         int result = 0;
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             // This one message pair already carries its own result.
-            if (a_message->m_status != 0x190 || a_message->m_code != 0x32d8) {
-                result = BSPlatform_GetBNetResult(a_response);
+            if (arHttpResponseInfo->m_status != 0x190 || arHttpResponseInfo->m_code != 0x32d8) {
+                result = BSPlatform_GetBNetResult(aeErrorCode);
             }
             if (request->callback) {
-                request->callback((BSPlatform::BNetResult)result, a_id);
+                request->callback((BSPlatform::BNetResult)result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnUnsubscribe
@@ -3007,25 +3007,25 @@ struct HttpResponseInfo
 };
 
 // Finishes request a_id: runs the callback if one is registered, then drops the request.
-void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long a_id, void* a_unused,
-                 void* a_response, HttpResponseInfo* a_message)
+void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, HttpResponseInfo* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_message);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
     if (base) {
         int result = 0;
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
             // This one message pair already carries its own result.
-            if (a_message->type != 0x199 || a_message->sub != 0x3300) {
-                result = BSPlatform_GetBNetResult(a_response);
+            if (arHttpResponseInfo->type != 0x199 || arHttpResponseInfo->sub != 0x3300) {
+                result = BSPlatform_GetBNetResult(aeErrorCode);
             }
             if (request->callback) {
-                request->callback((BSPlatform::BNetResult)result, a_id);
+                request->callback((BSPlatform::BNetResult)result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnFollow
@@ -3074,27 +3074,27 @@ BSPlatform::BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(Request
 BSPlatform::BNetResult BSPlatform_GetBNetResult(const ResultPayload* payload);
 void BSPlatform_BSBethesdaPlatform_DeleteRequest(RequestRegistry* registry, RequestId request);
 
-void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId request, const RequestEvent*,
-    const ResultPayload* payload, const RequestStatus* status)
+void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId aOperationId, const RequestEvent*,
+    const ResultPayload* aeErrorCode, const RequestStatus* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(request, payload, status);
-    BSPlatform::BSAsyncRequestBase* pendingRequest = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, request);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    BSPlatform::BSAsyncRequestBase* pendingRequest = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
     if (pendingRequest)
     {
         CompletionRequest* completion = dynamic_cast<CompletionRequest*>(pendingRequest);
         if (completion)
         {
             BSPlatform::BNetResult result = BSPlatform::Success;
-            if (status->httpStatus != 400 || status->serviceCode != 0x3301)
+            if (arHttpResponseInfo->httpStatus != 400 || arHttpResponseInfo->serviceCode != 0x3301)
             {
-                result = BSPlatform_GetBNetResult(payload);
+                result = BSPlatform_GetBNetResult(aeErrorCode);
             }
             if (completion->callback)
             {
-                completion->callback(result, request);
+                completion->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->registry, request);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->registry, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnUnfollow
@@ -3142,21 +3142,21 @@ struct BSModsManager
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSModsManager::OnRateContent(unsigned long long a_id, void* a_unused,
-                 void* a_response, void* a_extra)
+void BSModsManager::OnRateContent(unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
+            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
             if (request->callback) {
-                request->callback(result, a_id);
+                request->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnRateContent
@@ -3204,21 +3204,21 @@ struct BSModsManager
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSModsManager::OnFlagContent(unsigned long long a_id, void* a_unused,
-                 void* a_response, void* a_extra)
+void BSModsManager::OnFlagContent(unsigned long long aOperationId, void* aVoid,
+                 void* aeErrorCode, void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(a_response);
+            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
             if (request->callback) {
-                request->callback(result, a_id);
+                request->callback(result, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnFlagContent

@@ -217,12 +217,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e19cf0
-void hclTransformSet::updateInverseTransposesGeneric(hkBitField& transformsToUpdate)
+void hclTransformSet::updateInverseTransposesGeneric(hkBitField& transformsUsed)
 {
     const int count = m_transforms.getSize();
     m_inverseTransposes._setSize(hkContainerHeapAllocator_s_alloc, count);
     for (int i = 0; i < count; ++i) {
-        if (transformsToUpdate.get(i)) {
+        if (transformsUsed.get(i)) {
             __hkMatrix4UtilAlgo::setInverse(m_transforms[i], m_inverseTransposes[i], hkSimdFloat32::fromFloat(1e-6f));
             m_inverseTransposes[i].transpose();
         }

@@ -243,85 +243,85 @@ public:
 };
 
 // src: RTTI (BGSSoundCategory vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSSoundCategory::Load(TESFile* file)
+bool BGSSoundCategory::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x86)
+    if (apFile->GetTESForm() != 0x86)
         return false;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
-            static_cast<TESFullName*>(this)->LoadFullNameChunk(file);
+            static_cast<TESFullName*>(this)->LoadFullNameChunk(apFile);
             break;
         case CHUNK_FNAM:
-            file->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&m_flags, 4);
             break;
         case CHUNK_CNAM:
-            file->GetChunkData(&m_cnam, 4);
+            apFile->GetChunkData(&m_cnam, 4);
             break;
         case CHUNK_MNAM:
-            file->GetChunkData(&m_minFrequencyMult, 4);
+            apFile->GetChunkData(&m_minFrequencyMult, 4);
             break;
         case CHUNK_PNAM: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, 4);
+            apFile->GetChunkData(&formID, 4);
             m_parentCategory = (BGSSoundCategory*)(uintptr_t)formID;
             break;
         }
         case CHUNK_ONAM: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, 4);
+            apFile->GetChunkData(&formID, 4);
             m_menuSlider = (TESGlobal*)(uintptr_t)formID;
             break;
         }
         case CHUNK_SNAM: {
-            float volume = 0.0f;
-            file->GetChunkData(&volume, 4);
-            m_staticVolumeMult = (uint16_t)(volume * 65535.0f);
+            float ftmp = 0.0f;
+            apFile->GetChunkData(&ftmp, 4);
+            m_staticVolumeMult = (uint16_t)(ftmp * 65535.0f);
             break;
         }
         case CHUNK_VNAM:
-            file->GetChunkData(&m_staticVolumeMult, 2);
+            apFile->GetChunkData(&m_staticVolumeMult, 2);
             break;
         case CHUNK_UNAM:
-            file->GetChunkData(&m_defaultMenuValue, 2);
+            apFile->GetChunkData(&m_defaultMenuValue, 2);
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -963,13 +963,13 @@ extern RegistrationLists BGSSoundCategoryUtils_MenuVolChangedSrc;
 void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(RegistrationLists* lists, RegistrationEntry* entry);
 void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(RegistrationLists* lists, RegistrationEntry* entry);
 
-void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* entry, bool registerEntry)
+void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* apSink, bool aAdd)
 {
-    if (registerEntry)
+    if (aAdd)
     {
-        return BSTEventSource_RegisterSink_BGSSoundCategoryUtils(&BGSSoundCategoryUtils_MenuVolChangedSrc, entry);
+        return BSTEventSource_RegisterSink_BGSSoundCategoryUtils(&BGSSoundCategoryUtils_MenuVolChangedSrc, apSink);
     }
-    return BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(&BGSSoundCategoryUtils_MenuVolChangedSrc, entry);
+    return BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(&BGSSoundCategoryUtils_MenuVolChangedSrc, apSink);
 }
 }   // namespace ns_BGSSoundCategoryUtils_AddRemoveVolumeChangedSink
 
@@ -1005,11 +1005,11 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventEqualFunc
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& array, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& key, uint32_t start, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventEqualFunctor& equal)
+uint32_t Find_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& arArray, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1027,11 +1027,11 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& array, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& key)
+uint32_t Find_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& arArray, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1054,11 +1054,11 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventEqualFunc
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& array, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& key, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventEqualFunctor& equal)
+bool IsInArray_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& arArray, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& arValue, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1076,11 +1076,11 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& array, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& key)
+bool IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray& arArray, BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1424,14 +1424,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BGSSoundCategoryUtils(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BGSSoundCategoryUtils(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1466,10 +1466,10 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1590,9 +1590,9 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BGSSoundCategoryUtils
 
@@ -1706,7 +1706,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* event)
+void Unknown::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1720,7 +1720,7 @@ void Unknown::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1792,16 +1792,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(RegistrationLists* lists, void* item)
+void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -1818,12 +1818,12 @@ struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::BSTArray_RemoveFast_BGSSoundCategoryUtils(uint32_t index, uint32_t count)
+void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::BSTArray_RemoveFast_BGSSoundCategoryUtils(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSSoundCategoryUtils
 
@@ -1849,9 +1849,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BGSSoundCategoryUtils(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -1860,7 +1860,7 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1870,14 +1870,14 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1889,7 +1889,7 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

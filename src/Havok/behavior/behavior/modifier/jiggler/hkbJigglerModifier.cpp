@@ -182,9 +182,9 @@ struct hkbJigglerModifier
     float value;
 };
 
-void hkbJigglerModifier_update(hkbJigglerModifier* object, float unused, float delta)
+void hkbJigglerModifier_update(hkbJigglerModifier* object, float context, float timestep)
 {
-    object->value += delta;
+    object->value += timestep;
 }
 }   // namespace ns_hkbJigglerModifier_update
 
@@ -661,14 +661,14 @@ class hkbJigglerModifier {
 };
 
 // src: PC_PDB_2019 0x141ee7db0
-void hkbJigglerModifier::computeJiggleBoneOrientation(const hkQsTransformf& modelFromParent, const hkQsTransformf& modelFromBone,
-    const hkQsTransformf& initialChild, const hkQsTransformf& jiggleChild, hkQuaternionf& orientation) {
-    hkQsTransformf initialModel, jiggleModel;
-    initialModel.setMul(modelFromParent, initialChild);
-    jiggleModel.setMul(modelFromParent, jiggleChild);
-    hkQuaternionf delta;
-    computeRotation(modelFromBone.m_translation, initialModel.m_translation, jiggleModel.m_translation, delta);
-    orientation.setMul(delta, modelFromBone.m_rotation);
+void hkbJigglerModifier::computeJiggleBoneOrientation(const hkQsTransformf& worldFromModel, const hkQsTransformf& worldFromBone,
+    const hkQsTransformf& actualChildModelFromBone, const hkQsTransformf& desiredChildModelFromBone, hkQuaternionf& newWorldFromBoneOrientation) {
+    hkQsTransformf actualChildWorldFromBone, desiredChildWorldFromBone;
+    actualChildWorldFromBone.setMul(worldFromModel, actualChildModelFromBone);
+    desiredChildWorldFromBone.setMul(worldFromModel, desiredChildModelFromBone);
+    hkQuaternionf rotationWS;
+    computeRotation(worldFromBone.m_translation, actualChildWorldFromBone.m_translation, desiredChildWorldFromBone.m_translation, rotationWS);
+    newWorldFromBoneOrientation.setMul(rotationWS, worldFromBone.m_rotation);
 }
 }   // namespace ns_hkbJigglerModifier_computeJiggleBoneOrientation
 #pragma pop_macro("g_vectorfConstants")
@@ -712,14 +712,14 @@ class hkbJigglerModifier {
 };
 
 // src: PC_PDB_2019 0x141ee8350
-void hkbJigglerModifier::rotateModelFromBone(const hkQuaternionf& rotation, const hkQsTransformf& modelFromParent,
+void hkbJigglerModifier::rotateModelFromBone(const hkQuaternionf& rotationWS, const hkQsTransformf& worldFromModel,
                                            hkQsTransformf& parentFromBone) {
     hkQsTransformf modelFromBone;
-    modelFromBone.setMul(modelFromParent, parentFromBone);
+    modelFromBone.setMul(worldFromModel, parentFromBone);
     hkQuaternionf rotated;
-    rotated.setMul(rotation, modelFromBone.m_rotation);
+    rotated.setMul(rotationWS, modelFromBone.m_rotation);
     modelFromBone.m_rotation = rotated;
-    parentFromBone.setMulInverseMul(modelFromParent, modelFromBone);
+    parentFromBone.setMulInverseMul(worldFromModel, modelFromBone);
 }
 }   // namespace ns_hkbJigglerModifier_rotateModelFromBone
 #pragma pop_macro("g_vectorfConstants")
@@ -860,10 +860,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbJigglerGroup_operator_new(unsigned long long value)
+void hkbJigglerGroup_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbJigglerGroup_operator_new
 
@@ -890,10 +890,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbJigglerModifier_operator_new(unsigned long long value)
+void hkbJigglerModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbJigglerModifier_operator_new
 
@@ -955,14 +955,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1118,11 +1118,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1143,7 +1143,7 @@ struct Object
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack(Object* apArg1, const __m128* apArg2)
+void hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack(Object* apArg1, const __m128* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1151,9 +1151,9 @@ void hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack(Object* apArg1, co
     }
     __int64 index = (__int64)apArg1->m8 * 48;
     void* target = (uint8_t*)apArg1->m0 + index;
-    _mm_store_ps((float*)target, *apArg2);
-    _mm_store_ps((float*)((uint8_t*)target + 0x10), *(apArg2 + 1));
-    _mm_store_ps((float*)((uint8_t*)target + 0x20), *(apArg2 + 2));
+    _mm_store_ps((float*)target, *e);
+    _mm_store_ps((float*)((uint8_t*)target + 0x10), *(e + 1));
+    _mm_store_ps((float*)((uint8_t*)target + 0x20), *(e + 2));
     apArg1->m8 = apArg1->m8 + 1;
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack

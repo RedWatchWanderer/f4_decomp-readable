@@ -333,17 +333,17 @@ void ImageSpaceShaderParam_SetPixelConstant_3(void*, int, void*, int);
 void* ImageSpaceEffect_SetEffectCount(void*, int);
 void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int);
 
-void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apArg2)
+void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apManager)
 {
     ImageSpaceEffect_SetEffectCount(apArg1, 8);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->m40, 4);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0, 0x9d, 0, 1, -1);
-    void* result4 = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 1, 0 + 0x66, 2, 0, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 2, 0x9e, 3, 2, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 3, 0x9f, 2, 3, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 4, 0x9c, 1, 0, 2);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 5, 0 + 0x48, 0, 1, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 7, 0xce, 0, -1, -1);
+    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0, 0x9d, 0, 1, -1);
+    void* result4 = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 1, 0 + 0x66, 2, 0, -1);
+    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 2, 0x9e, 3, 2, -1);
+    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 3, 0x9f, 2, 3, -1);
+    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 4, 0x9c, 1, 0, 2);
+    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 5, 0 + 0x48, 0, 1, -1);
+    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 7, 0xce, 0, -1, -1);
     ImageSpaceShaderParam_SetPixelConstant_3(result4, 0 + 2, fDownSample1024, 0 + 0x40);
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_Setup
@@ -681,7 +681,7 @@ extern QuadVertex *BSDynamicTriShape_LockDynamicData(BSDynamicTriShape *);
 extern void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape *);
 extern unsigned short DirectX_PackedVector_XMConvertFloatToHalf(float);
 
-bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSDynamicTriShape *buffer) {
+bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSDynamicTriShape *apGeom) {
   pass->UsedQuads = false;
   ScreenElements *elements = pass->pUIShaderFXInfoArray;
   if (elements && elements->size && bDoHUDQuads_uValue_str) {
@@ -689,25 +689,25 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
     float scale = pass->bClearMode ? 2.0f : 1.0f;
     unsigned count = elements->size;
     scale *= fHUDQuadsOffset_uValue_str;
-    __declspec(align(16)) float expansion[4] = {
+    __declspec(align(16)) float offsets[4] = {
         -(fSrcWidth * scale), fSrcWidth * scale,
         -(fSrcHeight * scale), fSrcHeight * scale};
-    __m128 offset = _mm_load_ps(expansion);
+    __m128 offset = _mm_load_ps(offsets);
     if (count > 256)
       count = 256;
     if (b49909_warnOnce)
       b49909_warnOnce = elements->size > 256 ? false : b49909_warnOnce;
-    __m128 bounds[256];
+    __m128 enlargedQuads[256];
     for (unsigned i = 0; i < count; ++i)
-      bounds[i] = _mm_add_ps(_mm_loadu_ps(elements->data[i].bounds), offset);
+      enlargedQuads[i] = _mm_add_ps(_mm_loadu_ps(elements->data[i].bounds), offset);
 
-    buffer->TriangleCount = count * 2 < 2 ? 2 : count * 2;
-    QuadVertex *vertices = BSDynamicTriShape_LockDynamicData(buffer);
+    apGeom->TriangleCount = count * 2 < 2 ? 2 : count * 2;
+    QuadVertex *vertices = BSDynamicTriShape_LockDynamicData(apGeom);
     if (vertices) {
       unsigned one = DirectX_PackedVector_XMConvertFloatToHalf(1.0f);
       for (unsigned i = 0; i < count; ++i) {
         __m128 clip = _mm_mul_ps(
-            _mm_add_ps(_mm_mul_ps(anonymous_namespace_CreateQuadData_XMTwo, bounds[i]), DirectX_g_XMNegativeOne),
+            _mm_add_ps(_mm_mul_ps(anonymous_namespace_CreateQuadData_XMTwo, enlargedQuads[i]), DirectX_g_XMNegativeOne),
             anonymous_namespace_CreateQuadData_g_XMNegateZW);
         unsigned short left = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[0]);
         unsigned short right = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[1]);
@@ -724,8 +724,8 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
         vertices->set(right, bottom, static_cast<unsigned short>(one), color);
         ++vertices;
       }
-      BSDynamicTriShape_UnlockDynamicData(buffer);
-      buffer->uiFrameCount = 0;
+      BSDynamicTriShape_UnlockDynamicData(apGeom);
+      apGeom->uiFrameCount = 0;
     }
   }
   return pass->UsedQuads;
@@ -1041,9 +1041,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1058,9 +1058,9 @@ namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call(void*, void** handle)
+bool ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call
@@ -1114,16 +1114,16 @@ extern const __m128 anonymous_namespace_CreateQuadData_g_XMNegateZW;  // {0.5f, 
 
 short DirectX_PackedVector_XMConvertFloatToHalf(float value);  // DirectX::PackedVector::XMConvertFloatToHalf
 
-void CreateQuadData(XMHALF4* dest, const __m128* src)  // src: PDB 1.10.155
+void CreateQuadData(XMHALF4* aDest, const __m128* v1)  // src: PDB 1.10.155
 {
     __m128 transformed = _mm_mul_ps(
-        _mm_add_ps(_mm_mul_ps(*src, anonymous_namespace_CreateQuadData_XMTwo), DirectX_g_XMNegativeOne),
+        _mm_add_ps(_mm_mul_ps(*v1, anonymous_namespace_CreateQuadData_XMTwo), DirectX_g_XMNegativeOne),
         anonymous_namespace_CreateQuadData_g_XMNegateZW);
 
-    dest->x = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[0]);
-    dest->y = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[1]);
-    dest->z = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[2]);
-    dest->w = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[3]);
+    aDest->x = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[0]);
+    aDest->y = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[1]);
+    aDest->z = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[2]);
+    aDest->w = DirectX_PackedVector_XMConvertFloatToHalf(transformed.m128_f32[3]);
 }
 }   // namespace ns_CreateQuadData
 

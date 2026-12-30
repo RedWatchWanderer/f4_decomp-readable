@@ -8,12 +8,12 @@
 
 // @f4 0x141a7b0a0
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* vector)
+__m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* r)
 {
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
+    const __m128 e = _mm_rsqrt_ps(r->value);
+    const __m128 ree = _mm_mul_ps(_mm_mul_ps(r->value, e), e);
+    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), ree);
+    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), e));
 }
 
 // @f4 0x141a7b480
@@ -227,8 +227,8 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
         }
     }
     tl.range.begin(tl.commands->m_writer);
-    char *cursor = monitorStream->end;
+    char *h = monitorStream->end;
     char *cap = monitorStream->limit;
-    monitorStream->timerAt(str_Et, cursor, cap);
+    monitorStream->timerAt(str_Et, h, cap);
     monitorStream->timerAt(str_Et, monitorStream->end, cap);
 }

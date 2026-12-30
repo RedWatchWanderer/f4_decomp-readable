@@ -153,16 +153,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_media_SoundTransformTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundTransformTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel(Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel_at_8 + base, argument, value);
     }
 }

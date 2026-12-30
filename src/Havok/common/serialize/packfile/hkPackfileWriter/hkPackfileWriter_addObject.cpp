@@ -209,70 +209,70 @@ extern "C" const hkClass* getExactClass( const void* obj, const hkClass& klass, 
 extern "C" void chasePointers( const void* obj, const hkClass* klass, hkRelocationInfo& reloc, hkBool writeSerializedFalse );
 
 // src: PC_PDB_2019 0x1417c6b80
-void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, const hkVtableClassRegistry* classRegistry, AddObjectListener* addListener, SectionTag sectionTag )
+void hkPackfileWriter::addObject( const void* pointerIn, const hkClass& klassIn, const hkVtableClassRegistry* classRegistry, AddObjectListener* addListener, SectionTag sectionTag )
 {
-	if ( m_knownObjects.hasKey( pointer ) )
+	if ( m_knownObjects.hasKey( pointerIn ) )
 	{
 		return;
 	}
 
-	const hkClass* exactClass = getExactClass( pointer, klass, classRegistry );
+	const hkClass* exactClass = getExactClass( pointerIn, klassIn, classRegistry );
 	if ( exactClass )
 	{
-		AddObjectListener::ObjectPointer objP = pointer;
-		AddObjectListener::ClassPointer klassP = exactClass;
+		AddObjectListener::ObjectPointer pointer = pointerIn;
+		AddObjectListener::ClassPointer klass = exactClass;
 		if ( addListener )
 		{
-			addListener->addObjectCallback( objP, klassP );
+			addListener->addObjectCallback( pointer, klass );
 		}
-		if ( objP )
+		if ( pointer )
 		{
-			if ( !notDuplicateMetaData( objP, klassP ) )
+			if ( !notDuplicateMetaData( pointer, klass ) )
 			{
 				return;
 			}
-			if ( pointer != objP && m_knownObjects.hasKey( objP ) )
+			if ( pointerIn != pointer && m_knownObjects.hasKey( pointer ) )
 			{
 				return;
 			}
-			m_knownObjects.insert( pointer, m_pendingWrites.getSize() );
-			if ( objP != pointer )
+			m_knownObjects.insert( pointerIn, m_pendingWrites.getSize() );
+			if ( pointer != pointerIn )
 			{
-				m_knownObjects.insert( objP, m_pendingWrites.getSize() );
-				m_replacements.insert( objP, pointer );
+				m_knownObjects.insert( pointer, m_pendingWrites.getSize() );
+				m_replacements.insert( pointer, pointerIn );
 			}
-			addPendingWrite( objP, *klassP, pointer, klass, sectionTag );
+			addPendingWrite( pointer, *klass, pointerIn, klassIn, sectionTag );
 
-			hkRelocationInfo reloc;
-			chasePointers( objP, klassP, reloc, m_startOptions.m_writeSerializedFalse );
+			hkRelocationInfo relocs;
+			chasePointers( pointer, klass, relocs, m_startOptions.m_writeSerializedFalse );
 
-			for ( int i = 0; i < reloc.m_global.getSize(); ++i )
+			for ( int i = 0; i < relocs.m_global.getSize(); ++i )
 			{
-				const hkRelocationInfo::Global& global = reloc.m_global[i];
+				const hkRelocationInfo::Global& global = relocs.m_global[i];
 				void* globalAddress = global.m_toAddress;
 				const hkClass* globalClass = global.m_toClass;
 				if ( globalClass && globalAddress )
 				{
 					if ( global.m_related && !m_sectionOverrideByPointer.hasKey( globalAddress ) )
 					{
-						m_sectionOverrideByPointer.insert( globalAddress, m_sectionOverrideByPointer.getWithDefault( objP, sectionTagToIndex( sectionTag ) ) );
+						m_sectionOverrideByPointer.insert( globalAddress, m_sectionOverrideByPointer.getWithDefault( pointer, sectionTagToIndex( sectionTag ) ) );
 					}
 					addObject( globalAddress, *globalClass, classRegistry, addListener, sectionTag );
-					if ( objP != globalAddress )
+					if ( pointer != globalAddress )
 					{
-						int pwIndex = m_knownObjects.getWithDefault( globalAddress, -1 );
-						if ( pwIndex != -1 )
+						int pwi = m_knownObjects.getWithDefault( globalAddress, -1 );
+						if ( pwi != -1 )
 						{
-							m_pwIndexesFromReferencedPointer.insert( objP, pwIndex );
+							m_pwIndexesFromReferencedPointer.insert( pointer, pwi );
 						}
 					}
 				}
 			}
-			addObject( klassP, hkClassClass, classRegistry, addListener, hkPackfileWriter_SECTION_TAG_TYPES );
+			addObject( klass, hkClassClass, classRegistry, addListener, hkPackfileWriter_SECTION_TAG_TYPES );
 		}
 		else
 		{
-			m_knownObjects.insert( pointer, INDEX_IGNORE );
+			m_knownObjects.insert( pointerIn, INDEX_IGNORE );
 		}
 	}
 	else
@@ -280,11 +280,11 @@ void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, con
 		{
 			char assertBuf[512];
 			hkErrStream ostr( assertBuf, sizeof( assertBuf ) );
-			ostr << "Found an un-registered class derived from " << klass.getName() << str_Derived_class_will_not_be_serialized_unl << str_All_saved_pointers_to_this_object_will_b << str_Saved_file_will_not_generate_warnings_or;
+			ostr << "Found an un-registered class derived from " << klassIn.getName() << str_Derived_class_will_not_be_serialized_unl << str_All_saved_pointers_to_this_object_will_b << str_Saved_file_will_not_generate_warnings_or;
 			hkError_messageWarning( 0xabbaabba, assertBuf, "Packfile\\hkPackfileWriter.cpp", 0x113 );
 		}
-		m_knownObjects.insert( pointer, INDEX_IGNORE );
-		hkVariant v = { const_cast<void*>( pointer ), &klass };
+		m_knownObjects.insert( pointerIn, INDEX_IGNORE );
+		hkVariant v = { const_cast<void*>( pointerIn ), &klassIn };
 		m_objectsWithUnregisteredClass.pushBack( v );
 	}
 }

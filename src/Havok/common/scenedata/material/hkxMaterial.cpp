@@ -60,7 +60,7 @@ public:
     int32_t propertyCount;
 };
 
-unsigned int hkxMaterial::getProperty(int propertyName) const
+unsigned int hkxMaterial::getProperty(int key) const
 {
     int32_t last = propertyCount - 1;
     int64_t index = last;
@@ -70,7 +70,7 @@ unsigned int hkxMaterial::getProperty(int propertyName) const
     Property* property = properties + index;
     do
     {
-        if (property->unknown000 == propertyName)
+        if (property->unknown000 == key)
             return property->unknown004;
         --property;
         --index;
@@ -197,7 +197,7 @@ struct Buffer {
 
 extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, Buffer* buffer, int32_t requiredCapacity, int32_t elementSize);
 
-uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* source, uint32_t count)
+uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* alloc, uint32_t count)
 {
     int64_t index = object->count;
     int32_t capacity = object->capacity & 0x3fffffff;
@@ -206,7 +206,7 @@ uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* source
         capacity += capacity;
         if (required < capacity) required = capacity;
         uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, source, object, required, 8);
+        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
     }
     uint64_t* data = object->data;
     object->count += (int32_t)count;
@@ -226,15 +226,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkxMaterial_Property_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkxMaterial_Property_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {

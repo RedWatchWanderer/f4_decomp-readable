@@ -84,13 +84,13 @@ public:
     Array m_arr;
 };
 
-void Host::LocalClear(uint32_t val) {
+void Host::LocalClear(uint32_t aeResultToSend) {
     BSAutoLock<BSSpinLock> guard(m_lock);
     for (uint32_t i = 0; i < m_arr.size; ++i) {
         Sub* s = static_cast<Elem*>(m_arr.data)[i].m_sub;
         while (_InterlockedCompareExchange(&s->m_lock, -1, 0) != 0) {
         }
-        s->m_val0 = val;
+        s->m_val0 = aeResultToSend;
         s->m_ref = nullptr;
         _InterlockedExchange(&s->m_lock, 1);
     }

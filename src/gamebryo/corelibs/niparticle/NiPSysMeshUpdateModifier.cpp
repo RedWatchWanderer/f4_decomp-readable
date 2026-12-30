@@ -82,7 +82,7 @@ inline NiPSysMeshUpdateModifier* InitializeMeshModifier(NiPSysMeshUpdateModifier
     return modifier;
 }
 
-NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateModifier* source, NiCloningProcess& process)
+NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateModifier* source, NiCloningProcess& kCloning)
 {
     AllocationContext context;
     context.Enter(0x3e);
@@ -92,7 +92,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
     NiPSysMeshUpdateModifier* allocation = static_cast<NiPSysMeshUpdateModifier*>(
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysMeshUpdateModifier), 0, false));
     NiPSysMeshUpdateModifier* clone = allocation ? InitializeMeshModifier(allocation) : 0;
-    NiPSysMeshUpdateModifier_CopyMembers(source, clone, process);
+    NiPSysMeshUpdateModifier_CopyMembers(source, clone, kCloning);
 
     context.Leave();
     return clone;
@@ -114,11 +114,11 @@ struct NiPSysMeshUpdateModifier
 void NiPSysModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream* stream);
 void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream& stream)
+void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
+	NiPSysModifier_LoadBinary(self, &kStream);
 	self->order = 0x1964;
-	NiStream_ReadMultipleLinkIDs(&stream);
+	NiStream_ReadMultipleLinkIDs(&kStream);
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_LoadBinary
 
@@ -180,14 +180,14 @@ bool NiPSysModifier_RegisterStreamables(NiPSysMeshUpdateModifier* modifier, void
 
 // src: RTTI (slot 29 of NiPSysMeshUpdateModifier's vtable) and a reasoned name. Runs the base step, then forwards the
 // same step to every mesh the modifier updates.
-bool Slot29(NiPSysMeshUpdateModifier* modifier, void* argument)
+bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
 {
-    if (!NiPSysModifier_RegisterStreamables(modifier, argument)) {
+    if (!NiPSysModifier_RegisterStreamables(modifier, kStream)) {
         return false;
     }
     for (uint32_t i = 0; i < modifier->meshCount; ++i) {
         if (modifier->meshes[i]) {
-            modifier->meshes[i]->Slot29(argument);
+            modifier->meshes[i]->Slot29(kStream);
         }
     }
     return true;
@@ -266,14 +266,14 @@ void NiPSysModifier_SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& str
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPSysMeshUpdateModifier) and RTTI. Saves the
 // base modifier, the mesh count, and a link to each mesh.
-void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& stream)
+void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
-    NiPSysModifier_SaveBinary(modifier, stream);
+    NiPSysModifier_SaveBinary(modifier, kStream);
     unsigned int count = modifier->m_kMeshes_m_usSize;
-    NiBinaryStream* output = stream.output;
+    NiBinaryStream* output = kStream.output;
     output->bytesDone += output->Write(&count, sizeof(count));
     for (unsigned int i = 0; i < count; ++i) {
-        stream.SaveLinkID(modifier->m_kMeshes_m_pBase[i]);
+        kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[i]);
     }
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_SaveBinary
@@ -301,15 +301,15 @@ struct NiPSysMeshUpdateModifier
 
 bool NiPSysModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMeshUpdateModifier* other);
 
-bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMeshUpdateModifier* other)
+bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMeshUpdateModifier* pkObject)
 {
-	if (!NiPSysModifier_IsEqual(self, other))
+	if (!NiPSysModifier_IsEqual(self, pkObject))
 		return false;
-	if (self->meshes.GetSize() != other->meshes.GetSize())
+	if (self->meshes.GetSize() != pkObject->meshes.GetSize())
 		return false;
 	for (unsigned int i = 0; i < self->meshes.GetSize(); ++i) {
 		NiObject* mine = self->meshes.data[i];
-		NiObject* theirs = other->meshes.GetAt(i);
+		NiObject* theirs = pkObject->meshes.GetAt(i);
 		if (mine) {
 			if (!theirs || !mine->IsEqual(theirs))
 				return false;
@@ -515,9 +515,9 @@ void NiMeshPSysData_FillPool(NiMeshPSysData* data, uint32_t index, NiAVObject* m
 
 // src: modding community (NiObject::PostLinkObject, slot 33, overridden by NiPSysMeshUpdateModifier) and RTTI. Once
 // linked, gives every particle of a mesh-using system the matching mesh of the modifier.
-void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& stream)
+void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
-    NiObject_PostLinkObject(modifier, stream);
+    NiObject_PostLinkObject(modifier, kStream);
     NiMeshPSysData* data = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
     if (data->m_bFillPoolsOnLoad) {
         for (uint32_t i = 0; i < data->m_kPools_m_usSize; ++i) {
@@ -665,7 +665,7 @@ struct Object3
 Object3* NiObject_Clone(void*);
 void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Object2*, int, void*);
 
-void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* apArg3)
+void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
 {
     void* tmp;
     if ((unsigned int)apArg2 < (unsigned int)m_kPools_m_usSize)
@@ -681,7 +681,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* apArg3)
                 Object3* result;
                 do
                 {
-                    result = NiObject_Clone(apArg3);
+                    result = NiObject_Clone(pkOriginal);
                     tmp = result;
                     if (result != 0)
                     {

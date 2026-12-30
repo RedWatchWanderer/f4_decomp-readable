@@ -108,10 +108,10 @@ extern Service* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
 void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(void* sub, void* arg);
 
-void BSThreadEvent_RegisterSink(void* arg)
+void BSThreadEvent_RegisterSink(void* apSink)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent)
-        BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BSThreadEvent->sub, arg);
+        BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BSThreadEvent->sub, apSink);
 }
 }   // namespace ns_BSThreadEvent_RegisterSink
 
@@ -128,11 +128,11 @@ extern Registry* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(void* list, void* item);
 
 // src: reasoned; BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink on the global registry list with the item, when the registry exists. Name unknown.
-void BSThreadEvent_UnregisterSink(void* item)
+void BSThreadEvent_UnregisterSink(void* apSink)
 {
     Registry* registry = BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
     if (registry) {
-        BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(registry->list, item);
+        BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(registry->list, apSink);
     }
 }
 }   // namespace ns_BSThreadEvent_UnregisterSink
@@ -178,11 +178,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSThreadEvent_ThreadEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSThreadEvent_ThreadEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -205,11 +205,11 @@ struct BSTEventSinkBSThreadEvent_ThreadEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& array, BSTEventSinkBSThreadEvent_ThreadEvent*& key, BSTEventSinkBSThreadEvent_ThreadEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& arArray, BSTEventSinkBSThreadEvent_ThreadEvent*& arValue, BSTEventSinkBSThreadEvent_ThreadEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSThreadEvent_ThreadEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSThreadEvent_ThreadEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -227,11 +227,11 @@ struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BS
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& array, BSTEventSinkBSThreadEvent_ThreadEvent*& key)
+bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& arArray, BSTEventSinkBSThreadEvent_ThreadEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSThreadEvent_ThreadEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSThreadEvent_ThreadEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -466,12 +466,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -505,10 +505,10 @@ struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -604,9 +604,9 @@ struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSThreadEvent_ThreadEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSThreadEvent_ThreadEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSThreadEvent
 
@@ -720,7 +720,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSThreadEvent_ThreadEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSThreadEvent_ThreadEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -734,7 +734,7 @@ void Unknown::BSTEventSource_BSThreadEvent_ThreadEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -806,16 +806,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -877,15 +877,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_BSThreadEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -893,18 +893,18 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSThreadEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

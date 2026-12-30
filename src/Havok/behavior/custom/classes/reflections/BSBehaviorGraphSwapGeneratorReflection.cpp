@@ -61,9 +61,9 @@ void BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(Result* result, 
 // Builds the result with no flags and returns its value.
 void* getVtableBSBehaviorGraphSwapGenerator()
 {
-    Result result;
-    BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSBehaviorGraphSwapGenerator
 

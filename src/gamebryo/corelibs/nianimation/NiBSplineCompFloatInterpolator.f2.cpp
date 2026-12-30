@@ -54,11 +54,11 @@ public:
     float compressionScalars[2];
 };
 
-bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiObject* object)
+bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiObject* pkObject)
 {
-    if (!NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_IsEqual(object))
+    if (!NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_IsEqual(pkObject))
         return false;
-    NiBSplineCompFloatInterpolator* other = static_cast<NiBSplineCompFloatInterpolator*>(object);
+    NiBSplineCompFloatInterpolator* other = static_cast<NiBSplineCompFloatInterpolator*>(pkObject);
     for (uint32_t i = 0; i < 2; ++i)
     {
         if (compressionScalars[i] != other->compressionScalars[i])
@@ -85,13 +85,13 @@ struct Interpolator {
     float bias,multiplier;
     bool NiBSplineCompFloatInterpolator_Update(float time,void* object,float* output);
 };
-bool Interpolator::NiBSplineCompFloatInterpolator_Update(float time,void*,float* output)
+bool Interpolator::NiBSplineCompFloatInterpolator_Update(float fTime,void*,float* fValue)
 {
-    if(lastTime==time){*output=cached;return true;}
+    if(lastTime==fTime){*fValue=cached;return true;}
     if(startIndex!=0xffff) {
-        spline->NiBSplineData_GetCompactedValueDegree3((time-startTime)/(endTime-startTime),&cached,1,controlData,startIndex,bias,multiplier);
+        spline->NiBSplineData_GetCompactedValueDegree3((fTime-startTime)/(endTime-startTime),&cached,1,controlData,startIndex,bias,multiplier);
     }
-    *output=cached;
-    lastTime=time;
+    *fValue=cached;
+    lastTime=fTime;
     return true;
 }

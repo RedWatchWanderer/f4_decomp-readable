@@ -119,9 +119,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& aruiOutCRC, uint32_t auiKey, uint32_t auiSe
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(ScatterTable* apMap, ScatterEntry* apTable, uint32_t auiHash, const uint32_t& aruiKey, const AlwaysMatchFunctor& arMatch);
 void VatsEffectControl_RemoveTarget(const BSTSmartPointer<VatsEffectTarget>& arTarget);
 
-void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* apFunctor) const
+void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* aFunctor) const
 {
-    (void)apFunctor;
+    (void)aFunctor;
     const_iterator it = begin();
     const_iterator itEnd = end();
     while (it != itEnd)
@@ -271,7 +271,7 @@ struct ScatterTable {
 static bool IsEmpty(const ScatterEntry* cur, const ScatterEntry* end) { return cur < end && cur->occupied == 0; }
 
 // src: PC_PDB_2019 0x140ed0180
-void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable* table, const SaveFunctor* functor)
+void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable* table, const SaveFunctor* aFunctor)
 {
     ScatterEntry* it = 0;
     ScatterEntry* scanEnd = 0;
@@ -300,14 +300,14 @@ void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable
 
     do
     {
-        BGSSaveGameBuffer* buffer = *functor->bufferSlot;
+        BGSSaveGameBuffer* buffer = *aFunctor->bufferSlot;
         uint16_t* value = it->values;
         BGSSaveGameBuffer_SaveFormID_TESForm(buffer, it->key, 0);
 
         uint64_t count = 4;
         do
         {
-            BGSSaveGameBuffer* current = *functor->bufferSlot;
+            BGSSaveGameBuffer* current = *aFunctor->bufferSlot;
             uint16_t v = *value;
             uint32_t newSize = current->size + 2;
             if (newSize > current->capacity)
@@ -519,13 +519,13 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_81a98a73(const EntryVisitor& visitor) const
+void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_81a98a73(const EntryVisitor& aFunctor) const
 {
     Iterator it = begin();
     Iterator last = end();
     uint32_t result = 1;
     for (; it.entry != last.entry && result == 1; ++it)
-        result = visitor.PlayerCharacter_lambda_81a98a73_operator_call(it.entry->key, it.entry->value);
+        result = aFunctor.PlayerCharacter_lambda_81a98a73_operator_call(it.entry->key, it.entry->value);
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_81a98a73
 
@@ -557,7 +557,7 @@ struct Table {
 };
 
 // Calls a function on each occupied entry until it returns something other than one.
-void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* context)
+void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* aFunctor)
 {
     Entry* current = 0;
     Entry* limit = 0;
@@ -570,7 +570,7 @@ void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* c
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = PlayerCharacter_lambda_b978f028_operator_call(context, current, &current->field_08);
+        result = PlayerCharacter_lambda_b978f028_operator_call(aFunctor, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -1034,12 +1034,12 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_8e9c9783(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
+void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
 
-    const uintptr_t requestedKey = key;
+    const uintptr_t requestedKey = arFunctor;
     KeyTable* table = reinterpret_cast<KeyTable*>(reinterpret_cast<unsigned char*>(collection) + 0x10);
     BSTScatterTableBase_ForEachImpl_lambda_8e9c9783(table, &requestedKey);
 
@@ -1059,12 +1059,12 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_e15454ee(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
+void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
 
-    const uintptr_t requestedKey = key;
+    const uintptr_t requestedKey = arFunctor;
     KeyTable* table = reinterpret_cast<KeyTable*>(reinterpret_cast<unsigned char*>(collection) + 0x10);
     BSTScatterTableBase_ForEachImpl_lambda_e15454ee(table, &requestedKey);
 

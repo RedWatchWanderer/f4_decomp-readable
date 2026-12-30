@@ -70,10 +70,10 @@ struct NiPSysSphereEmitter
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream* stream);
 
-void NiPSysSphereEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream& stream)
+void NiPSysSphereEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream& kStream)
 {
-	NiPSysVolumeEmitter_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->radius, 4);
+	NiPSysVolumeEmitter_LoadBinary(self, &kStream);
+	StreamRead(&kStream, &self->radius, 4);
 }
 }   // namespace ns_NiPSysSphereEmitter_LoadBinary
 

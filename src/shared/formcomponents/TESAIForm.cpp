@@ -236,9 +236,9 @@ public:
     PackageList aiPackList;  // 18
 };
 
-void TESAIForm::CopyComponent(BaseFormComponent* copy)
+void TESAIForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESAIForm* other = dynamic_cast<TESAIForm*>(copy);
+    TESAIForm* other = dynamic_cast<TESAIForm*>(apCopyFC);
     if (other)
     {
         memcpy_s(&aiData, sizeof(aiData), &other->aiData, sizeof(aiData));
@@ -308,9 +308,9 @@ namespace ns_TESAIForm_CopyAIPackageList {
 
 void* PackageList_Copy(void*, void*);
 
-void* TESAIForm_CopyAIPackageList(char* rcx, char* rdx)
+void* TESAIForm_CopyAIPackageList(char* rcx, char* apAIForm)
 {
-    return PackageList_Copy(rcx + 24, rdx + 24);
+    return PackageList_Copy(rcx + 24, apAIForm + 24);
 }
 }   // namespace ns_TESAIForm_CopyAIPackageList
 
@@ -453,11 +453,11 @@ public:
     static float GetConfidenceLevel(uint8_t level);
 };
 
-float TESAIForm::GetConfidenceLevel(uint8_t level)
+float TESAIForm::GetConfidenceLevel(uint8_t acConfidence)
 {
-    if (level >= 5)
+    if (acConfidence >= 5)
         return 0.0f;
-    return pConfidenceLevelsA[level]->GetFloat();
+    return pConfidenceLevelsA[acConfidence]->GetFloat();
 }
 }   // namespace ns_TESAIForm_GetConfidenceLevel_uchar
 
@@ -488,17 +488,17 @@ inline float CeilValue(float a_value)
 	return result;
 }
 
-float TESAIForm_GetConfidenceLevel_float(float a_time)
+float TESAIForm_GetConfidenceLevel_float(float afConfidence)
 {
-	if (a_time > real_40800000)
-		a_time = real_40800000;
-	else if (!(a_time >= 0.0f))
-		a_time = 0.0f;
-	uint32_t low = static_cast<uint32_t>(FloorValue(a_time));
-	uint32_t high = static_cast<uint32_t>(CeilValue(a_time));
+	if (afConfidence > real_40800000)
+		afConfidence = real_40800000;
+	else if (!(afConfidence >= 0.0f))
+		afConfidence = 0.0f;
+	uint32_t low = static_cast<uint32_t>(FloorValue(afConfidence));
+	uint32_t high = static_cast<uint32_t>(CeilValue(afConfidence));
 	float lowValue = pConfidenceLevelsA[low]->value;
 	float highValue = pConfidenceLevelsA[high]->value;
-	return lowValue + (highValue - lowValue) * (a_time - static_cast<float>(low));
+	return lowValue + (highValue - lowValue) * (afConfidence - static_cast<float>(low));
 }
 }   // namespace ns_TESAIForm_GetConfidenceLevel_float
 
@@ -609,10 +609,10 @@ public:
 };
 
 // src: reasoned name (third AIDATA field after aggression and confidence; the actor base default writes 50)
-void TESAIForm::SetEnergyLevel(uint8_t energyLevel, bool markChanged)
+void TESAIForm::SetEnergyLevel(uint8_t acEnergy, bool abAddChange)
 {
-    aiData.energyLevel = energyLevel;
-    if (markChanged) {
+    aiData.energyLevel = acEnergy;
+    if (abAddChange) {
         TESActorBase* actorBase = static_cast<TESActorBase*>(this);
         if (actorBase)
             actorBase->AddChange(TESActorBase::CHANGE_ACTOR_BASE_AIDATA);
@@ -709,40 +709,40 @@ struct TESAIForm {
     void SetAIData(AIDATA* data);
 };
 
-void TESAIForm::SetAIData(AIDATA* data) {
-    if (!data) {
+void TESAIForm::SetAIData(AIDATA* pAIData) {
+    if (!pAIData) {
         return;
     }
     TESForm* form = (TESForm*)((uintptr_t)this - 0xF8);
-    aggro = data->cAggression;
+    aggro = pAIData->cAggression;
     if (form) {
         form->SetChanged(8);
     }
-    mood = data->cAssistance;
+    mood = pAIData->cAssistance;
     if (form) {
         form->SetChanged(8);
     }
-    confidence = data->cConfidence;
+    confidence = pAIData->cConfidence;
     if (form) {
         form->SetChanged(8);
     }
-    energy = data->cEnergy;
+    energy = pAIData->cEnergy;
     if (form) {
         form->SetChanged(8);
     }
-    if (data->cMorality < 4) {
-        responsibility = data->cMorality;
+    if (pAIData->cMorality < 4) {
+        responsibility = pAIData->cMorality;
         if (form) {
             form->SetChanged(8);
         }
     }
-    aggroRadiusBehavior = data->bAggroRadius;
+    aggroRadiusBehavior = pAIData->bAggroRadius;
     if (form) {
         form->SetChanged(8);
     }
-    noSlowApproach = data->bNoSlowApproach;
+    noSlowApproach = pAIData->bNoSlowApproach;
     for (int i = 0; i < 3; ++i) {
-        uint32_t r = data->radii[i];
+        uint32_t r = pAIData->radii[i];
         radii[i] = (uint16_t)(r < 0xFFFF ? r : 0xFFFF);
         if (form) {
             form->SetChanged(8);
@@ -819,10 +819,10 @@ struct TESAIForm
     void SetNoSlowApproachAggroRadius(bool auiArg1);
 };
 
-void TESAIForm::SetNoSlowApproachAggroRadius(bool auiArg1)
+void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow)
 {
 	u14 = u14 & 0xfffffffe;
-	u14 = u14 | ((unsigned char)auiArg1 & 1);
+	u14 = u14 | ((unsigned char)abSlow & 1);
 }
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
@@ -1135,9 +1135,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool TESAIForm_lambda_62660755_operator_call(void* context, void* const& item)
+bool TESAIForm_lambda_62660755_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESAIForm_lambda_62660755_operator_call

@@ -22,10 +22,10 @@ namespace ns_StimpakEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool StimpakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool StimpakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StimpakEffect_lambda_3917b636_operator_call
@@ -43,10 +43,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool StimpakEffect_lambda_4b841932_operator_call(void* context, Entry** item)
+bool StimpakEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -68,9 +68,9 @@ struct Capture
     float* value;       // 0x10
 };
 
-int StimpakEffect_lambda_f5375c30_operator_call(Capture* self, void* extra)
+int StimpakEffect_lambda_f5375c30_operator_call(Capture* self, void* arInfo)
 {
-    ValueModifierEffect_ModifyActorValue(self->first, *self->second, *self->value, extra);
+    ValueModifierEffect_ModifyActorValue(self->first, *self->second, *self->value, arInfo);
     return 1;
 }
 }   // namespace ns_StimpakEffect_lambda_f5375c30_operator_call
@@ -80,10 +80,10 @@ namespace ns_StimpakEffect_lambda_7a3db821_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool StimpakEffect_lambda_7a3db821_operator_call(unsigned int* apValue, void** appObject)
+bool StimpakEffect_lambda_7a3db821_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StimpakEffect_lambda_7a3db821_operator_call
@@ -93,10 +93,10 @@ namespace ns_StimpakEffect_lambda_bdd7ab89_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool StimpakEffect_lambda_bdd7ab89_operator_call(unsigned int* apValue, void** appObject)
+bool StimpakEffect_lambda_bdd7ab89_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StimpakEffect_lambda_bdd7ab89_operator_call
@@ -107,9 +107,9 @@ namespace ns_StimpakEffect_lambda_0dfa0d65_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool StimpakEffect_lambda_0dfa0d65_operator_call(void*, void** handle)
+bool StimpakEffect_lambda_0dfa0d65_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_StimpakEffect_lambda_0dfa0d65_operator_call
@@ -123,9 +123,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool StimpakEffect_lambda_0dfa0d65_helper_func_cdecl(EventSink* sink)
+bool StimpakEffect_lambda_0dfa0d65_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_StimpakEffect_lambda_0dfa0d65_helper_func_cdecl
@@ -137,10 +137,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool StimpakEffect_lambda_4b888849_operator_call(void* context, ManagedObject* const& object)
+bool StimpakEffect_lambda_4b888849_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -157,10 +157,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool StimpakEffect_lambda_4b888849_helper_func_cdecl(ManagedObject* const& object)
+bool StimpakEffect_lambda_4b888849_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -268,20 +268,20 @@ struct GroupUpdate {
 };
 
 // Updates the groups of the given type (5: the source's own groups; 10: all active groups).
-void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* update, int32_t type) {
-    if (type == 5) {
+void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* arFunctor, int32_t aeType) {
+    if (aeType == 5) {
         PointerArray<CombatGroup>& groups = BSTSingletonImplicit_ActorValue_QInstance()->groups;
         for (ArrayIterator<CombatGroup*> it = groups.begin(), end = groups.end(); it != end; ++it) {
             if (*it) {
-                ValueModifierEffect_ModifyActorValue(update->target, *update->source, *update->strength, *it);
+                ValueModifierEffect_ModifyActorValue(arFunctor->target, *arFunctor->source, *arFunctor->strength, *it);
             }
         }
     } else {
         PointerArray<CombatGroup>& groups = BSTSingletonSDMBase_pinstanceS_TESDataHandler->groups;
         for (ArrayIterator<CombatGroup*> it = groups.begin(), end = groups.end(); it != end; ++it) {
             CombatGroup* group = *it;
-            if (group && (type == 10 || group->type == type) && !group->IsInactive()) {
-                ValueModifierEffect_ModifyActorValue(update->target, *update->source, *update->strength, group);
+            if (group && (aeType == 10 || group->type == aeType) && !group->IsInactive()) {
+                ValueModifierEffect_ModifyActorValue(arFunctor->target, *arFunctor->source, *arFunctor->strength, group);
             }
         }
     }
@@ -510,13 +510,13 @@ public:
     virtual ~StimpakEffect();
 };
 
-StimpakEffect* StimpakEffect_Instantiate(Actor* a, MagicItem* b, EffectItem* c)
+StimpakEffect* StimpakEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext memoryContext(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0xc0, 0, false);
-    StimpakEffect* effect = memory ? new (memory) StimpakEffect(a, b, c) : 0;
+    StimpakEffect* effect = memory ? new (memory) StimpakEffect(apCaster, apSpell, apEffect) : 0;
     return effect;
 }
 }   // namespace ns_StimpakEffect_Instantiate

@@ -302,13 +302,13 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                             float thickness = 0.0f;
                             float slack = 0.0f;
                             NiPoint3 halfExtents;
-                            float windSensibility = 0.0f;
                             float flexibility = 0.0f;
+                            float windSensibility = 0.0f;
                             bool endDetached = false;
                             pSpline->GetBendableSplineInfo(&thickness, &slack, &halfExtents, &endDetached);
                             exportFile << spendpoint1->GetFormID() << spendpoint2->GetFormID() << thickness << slack;
                             exportFile.Write(&halfExtents, sizeof(halfExtents));
-                            exportFile << windSensibility << flexibility << static_cast<uint32_t>(endDetached);
+                            exportFile << flexibility << windSensibility << static_cast<uint32_t>(endDetached);
                             ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                             pLog->PrintLine("Exported Wire Reference: %s(%08x)", pWire->GetFormEditorID(), pWire->GetFormID());
                         }

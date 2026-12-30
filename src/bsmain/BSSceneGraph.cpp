@@ -208,8 +208,8 @@ void BSSceneGraph::SetCameraScene()
     NiCamera* camera = spCamera.m_pObject;
     if (camera->m_pkParent != (m_kChildren.m_usSize == 0 ? 0 : m_kChildren.m_pBase[0].m_pObject)) {
         static_cast<NiNode*>(m_kChildren.m_usSize == 0 ? 0 : m_kChildren.m_pBase[0].m_pObject)->AttachChild(camera, true);
-        NiUpdateData updateData;
-        spCamera.m_pObject->Update(updateData);
+        NiUpdateData UpdateData;
+        spCamera.m_pObject->Update(UpdateData);
     }
 }
 }   // namespace ns_BSSceneGraph_SetCameraScene

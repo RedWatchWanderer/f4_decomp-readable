@@ -191,8 +191,8 @@ public:
     VarScrapFunction* BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(const SetPapyrusVarFunctor& arFunc) throw();
 };
 
-VarScrapFunction* VarScrapFunction::BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(const SetPapyrusVarFunctor& arFunc) throw()
+VarScrapFunction* VarScrapFunction::BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(const SetPapyrusVarFunctor& arFunctor) throw()
 {
-    _Resetm(VarFunction(arFunc, BSTThreadScrapSTLAllocator<void>()));
+    _Resetm(VarFunction(arFunctor, BSTThreadScrapSTLAllocator<void>()));
     return this;
 }

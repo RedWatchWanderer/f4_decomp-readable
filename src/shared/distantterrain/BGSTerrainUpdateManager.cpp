@@ -1436,18 +1436,18 @@ struct BGSTerrainUpdateManager {
 };
 
 
-bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* target, uint32_t* type)
+bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* apNode, uint32_t* eContentType)
 {
     for (uint32_t i = 0; i < list->PendingUpdates_iSize; ++i) {
         Entry* entry = list->PendingUpdates_pBuffer[i];
-        if (entry->field10 != *type)
+        if (entry->field10 != *eContentType)
             continue;
         if (entry->unk28() != 0 && entry->unk28() != 3) {
-            if (entry->field08 == (uint64_t)target)
+            if (entry->field08 == (uint64_t)apNode)
                 return true;
         } else {
             uint64_t v = entry->field08;
-            if (v == (uint64_t)target->pParent || v == (uint64_t)target)
+            if (v == (uint64_t)apNode->pParent || v == (uint64_t)apNode)
                 return true;
         }
     }
@@ -1465,13 +1465,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSQueuedObjectDowngrade(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSQueuedObjectDowngrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectDowngrade
@@ -1486,13 +1486,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSQueuedObjectInitialLoad(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSQueuedObjectInitialLoad(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectInitialLoad
@@ -1507,13 +1507,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSQueuedObjectUpgrade(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSQueuedObjectUpgrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectUpgrade
@@ -1528,13 +1528,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSQueuedTerrainDowngrade(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSQueuedTerrainDowngrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainDowngrade
@@ -1549,13 +1549,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSQueuedTerrainInitialLoad(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSQueuedTerrainInitialLoad(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainInitialLoad
@@ -1570,13 +1570,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSQueuedTerrainUpgrade(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BGSQueuedTerrainUpgrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainUpgrade
@@ -1621,7 +1621,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_54adc901(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_54adc901(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -1650,7 +1650,7 @@ void BSResource_EntryBucketQueue_Process_lambda_54adc901(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_54adc901
@@ -2078,13 +2078,13 @@ struct RHandle
     RHandle* BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(RHandle* apRhs);
 };
 
-RHandle* RHandle::BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(RHandle* apRhs)
+RHandle* RHandle::BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(RHandle* arRhs)
 {
-    LocalEntryBase* pNew = apRhs->pEntry;
+    LocalEntryBase* pNew = arRhs->pEntry;
     LocalEntryBase* pOld = pEntry;
     if (pNew != pOld)
     {
-        apRhs->pEntry = 0;
+        arRhs->pEntry = 0;
         pEntry = pNew;
         if (pOld)
         {
@@ -2762,9 +2762,9 @@ struct BGSQueuedTerrainUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSQueuedTerrainUpdatePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSQueuedTerrainUpdatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSQueuedTerrainUpdate*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSQueuedTerrainUpdate*));
 }
 }   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems
 

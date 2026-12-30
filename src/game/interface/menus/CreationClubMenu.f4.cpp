@@ -499,24 +499,24 @@ inline int ReadValue(const BSSystemFileStorage& manifest, T& result)
 
 namespace CreationClubPluginUtility {
 // src: named symbol for the manifest plugin reader
-void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArray<BSFixedString>& plugins)
+void GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScrapArray<BSFixedString>& aPluginFiles)
 {
-    if (!manifest.IsGood())
+    if (!arManifestFile.IsGood())
         return;
-    manifest.Seek(0, 0);
-    BSFixedString path;
+    arManifestFile.Seek(0, 0);
+    BSFixedString stringHolder;
     for (;;) {
         int error;
         {
             BSFixedStringCS record;
             unsigned short length = 0;
-            error = ReadValue(manifest, length);
+            error = ReadValue(arManifestFile, length);
             unsigned count = length;
             if (!error) {
                 if (count) {
                     MemoryManager::AutoScrapBuffer buffer(count + 1, 8);
                     char* chars = static_cast<char*>(buffer.pPtr);
-                    error = manifest.Read(count, reinterpret_cast<unsigned char*>(chars));
+                    error = arManifestFile.Read(count, reinterpret_cast<unsigned char*>(chars));
                     chars[count] = '\0';
                     record.Assign(chars);
                 } else {
@@ -528,18 +528,18 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArra
                     record = BSFixedStringCS_QEmptyString_empty;
                 }
             }
-            path = BSFixedString(record);
+            stringHolder = BSFixedString(record);
         }
         if (error)
             break;
-        const char* slash = strrchr(path.QString(), '/');
-        const char* extension = strrchr(path.QString(), '.');
+        const char* slash = strrchr(stringHolder.QString(), '/');
+        const char* extension = strrchr(stringHolder.QString(), '.');
         if (!slash)
-            slash = strrchr(path.QString(), '\\');
+            slash = strrchr(stringHolder.QString(), '\\');
         if (extension && *extension && slash && *slash &&
             (!_stricmp(extension, str_esm_2) ||
              !_stricmp(extension, ".esp") || !_stricmp(extension, ".esl")))
-            plugins.Add(BSFixedString(slash + 1));
+            aPluginFiles.Add(BSFixedString(slash + 1));
     }
 }
 }
@@ -992,11 +992,11 @@ namespace CreationClub {
 // src: PC_PDB_2019 0x140b4b910
 void CreationClub::SteamAuthLoginCallback(int result)
 {
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(strAuthID, AuthIDSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             AsyncModRequest* request = new AsyncModRequest(kLoginSteam, handle);
             AddAsyncRequest_NoCreate(request);
@@ -1236,11 +1236,11 @@ namespace CreationClub {
 // an error.  src: PC_PDB_2019 0x140b4ba30
 void CreationClub::SteamAuthLinkCallback(int result)
 {
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LinkSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LinkSteamAsync(strAuthID, AuthIDSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(kLinkSteam, handle));
         }
@@ -1290,18 +1290,18 @@ struct ReadLockScope {
 };
 
 // src: CreationClub_DownloadCallbackFn
-void CreationClub_DownloadCallbackFn(int32_t value, uint64_t key, const char* text) {
+void CreationClub_DownloadCallbackFn(int32_t aeResult, uint64_t aRequestID, const char* apModFile) {
     ReadLockScope lock(&CreationClub_AsyncLogLock);
 
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < CreationClub_AsyncRequestLog_iSize && index == 0xFFFFFFFF; ++i) {
-        if (CreationClub_AsyncRequestLog[i]->key == key)
+        if (CreationClub_AsyncRequestLog[i]->key == aRequestID)
             index = i;
     }
 
     if (index != 0xFFFFFFFF) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&CreationClub_AsyncRequestLog[index]->text, text, 0);
-        CreationClub_AsyncRequestLog[index]->value = value;
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&CreationClub_AsyncRequestLog[index]->text, apModFile, 0);
+        CreationClub_AsyncRequestLog[index]->value = aeResult;
     }
 }
 }   // namespace ns_CreationClub_DownloadCallbackFn
@@ -1416,10 +1416,10 @@ void CreationClub::FinishInitCreationClubMenu()
     InitCreationStagingFolders();
     CreationClub_bNeedEula = false;
     CreationClub_bLoginNeedsLink = true;
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
         BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
         ShowSpinnerText("$Logging you in...");
         BSSystemUtility::QInstance().authenticateCallback = SteamAuthLoginCallback;
@@ -1512,13 +1512,13 @@ extern Scaleform::GFx::Value CreationClub_LoginObj;
 void CreationClub_PopulateEULA(void* a_arg);
 extern char str_empty[];
 
-void CreationClub_PopulateEmail(const char* a_email)
+void CreationClub_PopulateEmail(const char* apString)
 {
     BSStringT text;
     text.data = 0;
     text.size = 0;
     text.capacity = 0;
-    text.Set(a_email, 0);
+    text.Set(apString, 0);
 
     char* old = CreationClub_strDefaultEmail.data;
     CreationClub_strDefaultEmail.data = text.data;
@@ -1531,9 +1531,9 @@ void CreationClub_PopulateEmail(const char* a_email)
         MemoryManager_Instance_cbuffer.Deallocate(old, false);
     }
 
-    Scaleform::GFx::Value value;
-    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &value, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : str_empty);
-    CreationClub_LoginObj.objectInterface->SetMember(CreationClub_LoginObj.value.data, "DefaultEmail", value, CreationClub_LoginObj.IsDisplayObject());
+    Scaleform::GFx::Value tempVal;
+    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &tempVal, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : str_empty);
+    CreationClub_LoginObj.objectInterface->SetMember(CreationClub_LoginObj.value.data, "DefaultEmail", tempVal, CreationClub_LoginObj.IsDisplayObject());
     CreationClub_PopulateEULA(0);
 }
 }   // namespace ns_CreationClub_PopulateEmail
@@ -2071,8 +2071,8 @@ void CreationClub::DoStandardLogin(bool gotoQuickAccount)
     if (gotoQuickAccount) {
         CreationClub_LoginObj.Invoke("ShowNewAccountPage", 0, 0, 0);
     } else {
-        Scaleform::GFx::Value message(sBNetDeveloperUsername_uValue_str);
-        CreationClub_LoginObj.Invoke("ShowLoginScreen", 0, &message, 1);
+        Scaleform::GFx::Value usernameVal(sBNetDeveloperUsername_uValue_str);
+        CreationClub_LoginObj.Invoke("ShowLoginScreen", 0, &usernameVal, 1);
     }
 }
 }   // namespace ns_CreationClub_DoStandardLogin
@@ -2318,9 +2318,9 @@ bool ProcessAuthResult();
 // After a failed sign-in, shows the login screen again with the error; true when the sign-in worked.
 bool ProcessAuthResult()
 {
-    Scaleform::GFx::Value arg("BNET_UNKNOWN_ERROR");
+    Scaleform::GFx::Value errorString("BNET_UNKNOWN_ERROR");
     if (CreationClub_AuthResult != 0) {
-        CreationClub_LoginObj.Invoke("ShowLoginScreen_AfterFailure", 0, &arg, 1);
+        CreationClub_LoginObj.Invoke("ShowLoginScreen_AfterFailure", 0, &errorString, 1);
     }
     return CreationClub_AuthResult == 0;
 }
@@ -2947,13 +2947,13 @@ namespace CreationClub {
 void UpdateCreationCredits(int32_t credits);
 
 // Shows a new credit balance; a rise starts the credits animation.  src: modding community (Buffout 4 PDB)
-void UpdateCreationCredits(int32_t credits)
+void UpdateCreationCredits(int32_t aiInt32)
 {
-    if (credits > CreationClub_Credits) {
+    if (aiInt32 > CreationClub_Credits) {
         CreationClub_fSteamPollDurationTimer = fSteamPollDuration_uValue_str;
     }
-    CreationClub_Credits = credits;
-    CreationClub_ManagerObj.SetMember("Credits", Scaleform::GFx::Value(static_cast<double>(credits)));
+    CreationClub_Credits = aiInt32;
+    CreationClub_ManagerObj.SetMember("Credits", Scaleform::GFx::Value(static_cast<double>(aiInt32)));
 }
 }
 }   // namespace ns_CreationClub_UpdateCreationCredits
@@ -3093,8 +3093,8 @@ void OpenCreditPurchase();
 void OpenCreditPurchase()
 {
     if (!CreationClub_ManagerObj.IsNull()) {
-        Scaleform::GFx::Value arg(CreationClub_Credits);
-        CreationClub_ManagerObj.Invoke("OnExitCreditScreen", 0, &arg, 1);
+        Scaleform::GFx::Value credits(CreationClub_Credits);
+        CreationClub_ManagerObj.Invoke("OnExitCreditScreen", 0, &credits, 1);
     }
 }
 }
@@ -3411,21 +3411,21 @@ void CreationClub::PopulateEULA(bool ignoreSizeZero)
         }
         CreationClub_bNeedEula = false;
     } else {
-        Scaleform::GFx::Value pages;
-        Scaleform::GFx::Value unused;   // never used; the game builds and frees it too
-        CreationClub_LoginObj.GetMember("EULAPagesA", &pages);
-        pages.RemoveElements(0);
+        Scaleform::GFx::Value EULAArray;
+        Scaleform::GFx::Value login;   // never used; the game builds and frees it too
+        CreationClub_LoginObj.GetMember("EULAPagesA", &EULAArray);
+        EULAArray.RemoveElements(0);
         for (BSTArray<BSPlatform::BSLegalDocument>::iterator it = CreationClub_LegalDocsA.begin(), end = CreationClub_LegalDocsA.end();
              it != end; ++it) {
-            Scaleform::GFx::Value page;
-            Scaleform::GFx::Value text;
-            CreationClub_ManagerObj.pObjectInterface->pMovieRoot->CreateObject(&page, 0, 0, 0);
-            UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &text, it->text ? it->text : "");
-            page.SetMember("text", text);
-            UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &text, it->title.GetString());
-            page.SetMember("title", text);
-            page.SetMember("id", Scaleform::GFx::Value(it->id));
-            pages.PushBack(page);
+            Scaleform::GFx::Value newEULAPage;
+            Scaleform::GFx::Value tempVal;
+            CreationClub_ManagerObj.pObjectInterface->pMovieRoot->CreateObject(&newEULAPage, 0, 0, 0);
+            UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &tempVal, it->text ? it->text : "");
+            newEULAPage.SetMember("text", tempVal);
+            UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &tempVal, it->title.GetString());
+            newEULAPage.SetMember("title", tempVal);
+            newEULAPage.SetMember("id", Scaleform::GFx::Value(it->id));
+            EULAArray.PushBack(newEULAPage);
         }
         if (CreationClub_bAutoAcceptEula) {
             DoStandardLogin(true);
@@ -3749,25 +3749,25 @@ namespace CreationClub {
 // src: PC_PDB_2019 0x140b4f7d0
 void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value imageTextureName;
-    Scaleform::GFx::Value thumbnailURL;
-    Scaleform::GFx::Value thumbnailSize;
-    if (arDataObj.GetMember("contentId", &contentId) && arDataObj.GetMember("thumbnailURL", &thumbnailURL)
-        && arDataObj.GetMember("thumbnailSize", &thumbnailSize)) {
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value imageNameVal;
+    Scaleform::GFx::Value thumbnailURLVal;
+    Scaleform::GFx::Value thumbnailSizeVal;
+    if (arDataObj.GetMember("contentId", &contentIdVal) && arDataObj.GetMember("thumbnailURL", &thumbnailURLVal)
+        && arDataObj.GetMember("thumbnailSize", &thumbnailSizeVal)) {
         DownloadedTextureData* texture;
-        if (arDataObj.GetMember("imageTextureName", &imageTextureName)
-            && (texture = GetDownloadedTexture(imageTextureName.GetString())) != 0) {
+        if (arDataObj.GetMember("imageTextureName", &imageNameVal)
+            && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
             ++texture->_UserCount;
             texture->_Usage = DownloadedTextureData::kInUse;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
-            DownloadImageRequest* request = new DownloadImageRequest(contentId.GetString());
-            request->textureName.Set(imageTextureName.GetString(), 0);
-            request->size = (unsigned int)thumbnailSize.GetNumber();
-            request->buffer = new unsigned char[(size_t)thumbnailSize.GetNumber()];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURL.GetString(), request->buffer,
-                (unsigned int)thumbnailSize.GetNumber(), StandardBnetCallbackFn);
+            DownloadImageRequest* request = new DownloadImageRequest(contentIdVal.GetString());
+            request->textureName.Set(imageNameVal.GetString(), 0);
+            request->size = (unsigned int)thumbnailSizeVal.GetNumber();
+            request->buffer = new unsigned char[(size_t)thumbnailSizeVal.GetNumber()];
+            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURLVal.GetString(), request->buffer,
+                (unsigned int)thumbnailSizeVal.GetNumber(), StandardBnetCallbackFn);
             AddAsyncRequest_NoCreate(request);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
         }
@@ -4032,22 +4032,22 @@ namespace CreationClub {
 // download.  src: PC_PDB_2019 0x140b4fb70
 void CreationClub::LoadGalleryImage(Scaleform::GFx::Value& arDataObj, const char* astrContentId)
 {
-    Scaleform::GFx::Value imageTextureName;
-    Scaleform::GFx::Value imageURL;
-    Scaleform::GFx::Value imageSize;
-    if (arDataObj.GetMember("imageURL", &imageURL) && arDataObj.GetMember("imageSize", &imageSize)) {
+    Scaleform::GFx::Value imageNameVal;
+    Scaleform::GFx::Value imageURLVal;
+    Scaleform::GFx::Value imageSizeVal;
+    if (arDataObj.GetMember("imageURL", &imageURLVal) && arDataObj.GetMember("imageSize", &imageSizeVal)) {
         DownloadedTextureData* texture;
-        if (arDataObj.GetMember("imageTextureName", &imageTextureName)
-            && (texture = GetDownloadedTexture(imageTextureName.GetString())) != 0) {
+        if (arDataObj.GetMember("imageTextureName", &imageNameVal)
+            && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
             ++texture->_UserCount;
             texture->_Usage = DownloadedTextureData::kInUse;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
             DownloadImageRequest* request = new DownloadImageRequest(kDownloadGalleryImage, astrContentId);
-            request->textureName.Set(imageTextureName.GetString(), 0);
-            request->size = (unsigned int)imageSize.GetNumber();
+            request->textureName.Set(imageNameVal.GetString(), 0);
+            request->size = (unsigned int)imageSizeVal.GetNumber();
             request->buffer = new unsigned char[request->size];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURL.GetString(), request->buffer, request->size,
+            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURLVal.GetString(), request->buffer, request->size,
                 StandardBnetCallbackFn);
             AddAsyncRequest_NoCreate(request);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
@@ -4191,8 +4191,8 @@ void HandleStorePurchasesComplete();
 // Leaves the credit screen of the movie and stops the credits animation.
 void HandleStorePurchasesComplete()
 {
-    Scaleform::GFx::Value arg(CreationClub_Credits);
-    CreationClub_ManagerObj.Invoke("OnExitCreditScreen", 0, &arg, 1);
+    Scaleform::GFx::Value credits(CreationClub_Credits);
+    CreationClub_ManagerObj.Invoke("OnExitCreditScreen", 0, &credits, 1);
     CreationClub_fSteamPollDurationTimer = 0.0f;
 }
 }
@@ -4858,8 +4858,8 @@ namespace CreationClub {
 // keeps a copy of its entry.  src: PC_PDB_2019 0x140b50290
 void CreationClub::QueueCreationDownload(Scaleform::GFx::Value& arCreation)
 {
-    Scaleform::GFx::Value progress;
-    if (!arCreation.GetMember("downloadProgress", &progress) || !progress.IsUInt()) {
+    Scaleform::GFx::Value downloadProgress;
+    if (!arCreation.GetMember("downloadProgress", &downloadProgress) || !downloadProgress.IsUInt()) {
         Scaleform::GFx::Value owner;
         if (arCreation.GetMember("bundleDownloadOwnerID", &owner)) {
             CreationClub_CreationDataMap.GetMember(owner.GetString(), &owner);
@@ -4964,50 +4964,50 @@ public:
 }
 void CreationClub_AddAsyncRequest_NoCreate(CreationClub::Request*);
 void CreationClub_DownloadCreation(Value* mod) {
-    Value syncing;
-    mod->Get("subscribeSyncing", syncing);
-    if (syncing.Type() != Value::Boolean || !syncing.data.boolean) {
-        Value content, project, branch, upper, lower;
-        mod->Get("contentId", content);
-        mod->Get("projectId", project);
-        mod->Get("branchId", branch);
-        mod->Get("fileSizeUpper", upper);
-        mod->Get("fileSizeLower", lower);
-        uint64_t size = (static_cast<uint64_t>(upper.data.integer) << 32) | lower.data.integer;
-        if (content.Type() == Value::StringType &&
-            project.Type() == Value::Int && project.data.signedInteger > -1 &&
-            branch.Type() == Value::Int && branch.data.signedInteger > -1 && size) {
+    Value isSubscribeSyncingVal;
+    mod->Get("subscribeSyncing", isSubscribeSyncingVal);
+    if (isSubscribeSyncingVal.Type() != Value::Boolean || !isSubscribeSyncingVal.data.boolean) {
+        Value contentIdVal, projectIdVal, branchIdVal, fileSizeUpperVal, fileSizeLowerVal;
+        mod->Get("contentId", contentIdVal);
+        mod->Get("projectId", projectIdVal);
+        mod->Get("branchId", branchIdVal);
+        mod->Get("fileSizeUpper", fileSizeUpperVal);
+        mod->Get("fileSizeLower", fileSizeLowerVal);
+        uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.data.integer) << 32) | fileSizeLowerVal.data.integer;
+        if (contentIdVal.Type() == Value::StringType &&
+            projectIdVal.Type() == Value::Int && projectIdVal.data.signedInteger > -1 &&
+            branchIdVal.Type() == Value::Int && branchIdVal.data.signedInteger > -1 && size) {
             FixedString path;
             BSFixedString_ctor(&path);
             Value localVersion;
             if (mod->Get("localVersion", localVersion)) {
-                Value clearedVersion;
+                Value undefinedVal;
                 CreationClubPluginUtility_GetManifestFilepath(mod, &path);
                 CreationClub_DoDeleteCreation(mod);
                 BSSystemFile_DeleteFileA(BSFixedString_QString(&path));
-                mod->Set("localVersion", clearedVersion);
-                clearedVersion.Release();
+                mod->Set("localVersion", undefinedVal);
+                undefinedVal.Release();
             }
-            FixedStringBuffer260 filename;
-            FormatFixedString260(&filename, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", content.String(), branch.data.signedInteger);
-            const char* contentID = content.String();
-            uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, content.String(), project.data.signedInteger,
-                branch.data.signedInteger, filename.Get(), size, CreationClub_DownloadCallbackFn);
+            FixedStringBuffer260 strPath;
+            FormatFixedString260(&strPath, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.data.signedInteger);
+            const char* contentID = contentIdVal.String();
+            uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.data.signedInteger,
+                branchIdVal.data.signedInteger, strPath.Get(), size, CreationClub_DownloadCallbackFn);
             if (id != ~uint64_t(0)) {
                 void* storage = AllocateDefaultAlignedBytes(sizeof(CreationClub::DownloadCreationRequest));
                 CreationClub_AddAsyncRequest_NoCreate(storage ? new(storage) CreationClub::DownloadCreationRequest(id,contentID) : 0);
             }
-            filename.text = 0;
+            strPath.text = 0;
             localVersion.Clear();
             BSFixedString_dtor(&path);
         }
-        lower.Clear();
-        upper.Clear();
-        branch.Clear();
-        project.Clear();
-        content.Clear();
+        fileSizeLowerVal.Clear();
+        fileSizeUpperVal.Clear();
+        branchIdVal.Clear();
+        projectIdVal.Clear();
+        contentIdVal.Clear();
     }
-    syncing.Clear();
+    isSubscribeSyncingVal.Clear();
 }
 }   // namespace ns_CreationClub_DownloadCreation
 
@@ -5218,21 +5218,21 @@ void CreationClub::DoDeleteCreation(Scaleform::GFx::Value& arModEntry)
     CreationClub_bDeletingMod = true;
     CreationClub_bChangedPluginOrder = true;
     UninstallCreation_NoUpdate(arModEntry);
-    BSFixedString manifestPath;
-    CreationClubPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
-    CreationClubPluginUtility::DeleteFilesUsingManifest(manifestPath.QString());
+    BSFixedString strmanifestName;
+    CreationClubPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
+    CreationClubPluginUtility::DeleteFilesUsingManifest(strmanifestName.QString());
     PopulateLibraryPluginList();
     BSTSingletonSDMBase_pinstanceS_TESDataHandler->SortAndLoadPluginsFromPluginsFile(true);
     CreationClub_bChangedPluginOrder = true;
-    BSSystemFile::DeleteFileA(manifestPath.QString());
-    Scaleform::GFx::Value localVersion;
-    if (arModEntry.GetMember("localVersion", &localVersion) && localVersion.IsInt()) {
+    BSSystemFile::DeleteFileA(strmanifestName.QString());
+    Scaleform::GFx::Value localVersionVal;
+    if (arModEntry.GetMember("localVersion", &localVersionVal) && localVersionVal.IsInt()) {
         RemoveFromNeedsUpdateCategory(arModEntry);
     }
-    Scaleform::GFx::Value noVersion;
+    Scaleform::GFx::Value undefinedVal;
     arModEntry.SetMember("downloaded", Scaleform::GFx::Value(false));
     arModEntry.SetMember("installed", Scaleform::GFx::Value(false));
-    arModEntry.SetMember("localVersion", noVersion);
+    arModEntry.SetMember("localVersion", undefinedVal);
     CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &arModEntry, 1);
 }
 }   // namespace ns_CreationClub_DoDeleteCreation
@@ -5355,30 +5355,30 @@ namespace CreationClub {
 
 // Takes the mod out of the "needs update" category's entries and tells the movie the categories changed.
 // src: PC_PDB_2019 0x140b51830
-void CreationClub::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& mod)
+void CreationClub::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value entries;
-    Scaleform::GFx::Value category;
-    Scaleform::GFx::Value entry;
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value entryContentId;
-    CreationClub_CreationCategoryArray.GetElement(1, &category);
-    category.GetMember("entries", &entries);
-    mod.GetMember("contentId", &contentId);
+    Scaleform::GFx::Value entryArray;
+    Scaleform::GFx::Value categoryObj;
+    Scaleform::GFx::Value entryObj;
+    Scaleform::GFx::Value matchContentIdObj;
+    Scaleform::GFx::Value currContentIdObj;
+    CreationClub_CreationCategoryArray.GetElement(1, &categoryObj);
+    categoryObj.GetMember("entries", &entryArray);
+    arModEntry.GetMember("contentId", &matchContentIdObj);
     uint32_t found = (uint32_t)-1;
-    uint32_t count = entries.GetArraySize();
+    uint32_t count = entryArray.GetArraySize();
     for (uint32_t i = 0; found == (uint32_t)-1 && i < count; ++i) {
-        entries.GetElement(i, &entry);
-        entry.GetMember("contentId", &entryContentId);
-        if (entryContentId.GetString() == contentId.GetString()) {
+        entryArray.GetElement(i, &entryObj);
+        entryObj.GetMember("contentId", &currContentIdObj);
+        if (currContentIdObj.GetString() == matchContentIdObj.GetString()) {
             found = i;
         }
     }
     if (found != (uint32_t)-1) {
-        entries.RemoveElement(found);
+        entryArray.RemoveElement(found);
     }
-    Scaleform::GFx::Value categoryIndex(1u);
-    CreationClub_ManagerObj.Invoke("onDataCategoryUpdate", 0, &categoryIndex, 1);
+    Scaleform::GFx::Value categoryVal(1u);
+    CreationClub_ManagerObj.Invoke("onDataCategoryUpdate", 0, &categoryVal, 1);
 }
 }   // namespace ns_CreationClub_RemoveFromNeedsUpdateCategory
 #pragma pop_macro("SF_INLINE")
@@ -5608,14 +5608,14 @@ namespace CreationClub {
 void CreationClub::PopulateLibraryPluginList()
 {
     CreationClub_LibraryPluginArray.RemoveElements(0);
-    FixedStringBuffer260 folder;
-    FormatFixedString260(&folder, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
+    FixedStringBuffer260 strPath;
+    FormatFixedString260(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
     // Captured by the data folder lambda.  src: reasoned
-    bool dataFlag;
+    bool getFileIndex;
     {
-        _lambda_4cc1b7ebbb233c6074adad8e271d6326_ dataVisitor = { &dataFlag };
+        _lambda_4cc1b7ebbb233c6074adad8e271d6326_ dataVisitor = { &getFileIndex };
         VisitResult result = kVisitContinue;
-        const char* path = folder.GetString();
+        const char* path = strPath.GetString();
         FileList list(path);
         if (list.state == BSSystemFile::kErrorNone) {
         bool done = false;
@@ -5628,13 +5628,13 @@ void CreationClub::PopulateLibraryPluginList()
         }
         }
     }
-    char found[260] = "";
+    char strcontentId[260] = "";
     const char* ccFolder = sCreationsDownloadDirectory_uValue_str;
-    FormatFixedString260(&folder, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
+    FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
     {
-        _lambda_b1f9f1be5bfa667e5816c3fc5490d7a8_ ccVisitor = { found };
+        _lambda_b1f9f1be5bfa667e5816c3fc5490d7a8_ ccVisitor = { strcontentId };
         VisitResult result = kVisitContinue;
-        const char* path = folder.GetString();
+        const char* path = strPath.GetString();
         FileList list(path);
         if (list.state == BSSystemFile::kErrorNone) {
         bool done = false;
@@ -6106,16 +6106,16 @@ struct ManifestVisitor {
 };
 
 // For "<name>-<id>.manifest" files without a matching movie member, requests the creation.
-int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* path) const
+int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* apFilePath) const
 {
-    Scaleform::GFx::Value member;
-    const char* name = strrchr(path, '/') + 1;
+    Scaleform::GFx::Value modDataObj;
+    const char* name = strrchr(apFilePath, '/') + 1;
     const char* dash = strchr(name, '-');
-    const char* extension = strrchr(path, '.');
+    const char* extension = strrchr(apFilePath, '.');
     buffer[0] = '\0';
     if (dash && extension && _stricmp(extension, str_manifest) == 0) {
         CopyString(buffer, name, dash - name);
-        if (!CreationClub_CreationDataMap.FindMember(buffer, &member)) {
+        if (!CreationClub_CreationDataMap.FindMember(buffer, &modDataObj)) {
             CreationCallback callback;
             callback.vtable = std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
             callback.function = CreationClub_BnetCreationCallbackFn;
@@ -7066,8 +7066,8 @@ void CreationClub::HandleQueuedActions()
         PopulateCCData();
     }
     if (((CreationClub_QueuedActions >> kTextEntered) & 1) ? true : false) {
-        Scaleform::GFx::Value text(CreationClub_strEnteredText.c_str());
-        CreationClub_LoginObj.Invoke("onVKBTextEntered", 0, &text, 1);
+        Scaleform::GFx::Value enteredTextVal(CreationClub_strEnteredText.c_str());
+        CreationClub_LoginObj.Invoke("onVKBTextEntered", 0, &enteredTextVal, 1);
         CreationClub_QueuedActions &= ~(1u << kTextEntered);
     }
 }
@@ -7309,10 +7309,10 @@ namespace CreationClub {
 // src: PC_PDB_2019 0x140b56cf0
 void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
 {
-    Scaleform::GFx::Value textureName;
-    arDataObj.GetMember("imageTextureName", &textureName);
-    if (textureName.IsString()) {
-        DownloadedTextureData* texture = GetDownloadedTexture(textureName.GetString());
+    Scaleform::GFx::Value imageNameVal;
+    arDataObj.GetMember("imageTextureName", &imageNameVal);
+    if (imageNameVal.IsString()) {
+        DownloadedTextureData* texture = GetDownloadedTexture(imageNameVal.GetString());
         if (texture) {
             if (texture->refCount) {
                 --texture->refCount;
@@ -7325,7 +7325,7 @@ void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
         bool found = false;
         for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_AsyncRequestLog.begin(); !found && it != CreationClub_AsyncRequestLog.end(); ++it) {
             if ((*it)->type == kLoadThumbnail || (*it)->type == kLoadImage) {
-                if (!_stricmp((*it)->contentId, textureName.GetString())) {
+                if (!_stricmp((*it)->contentId, imageNameVal.GetString())) {
                     BSTSingletonSDMBase_pinstanceS_BSPlatform->CancelRequest((*it)->handle);
                     found = true;
                     static_cast<ImageRequest*>(*it)->state = 4;
@@ -8271,7 +8271,7 @@ public:
     uint32_t BSTArray_Add_CreationClubMenu(const Unknown_String& value);
 };
 
-uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const Unknown_String& value)
+uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const Unknown_String& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -8279,7 +8279,7 @@ uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const Unknown_String& valu
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_String));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-        new (static_cast<Unknown_String*>(data) + index) Unknown_String(value);
+        new (static_cast<Unknown_String*>(data) + index) Unknown_String(aValue);
     }
     return index;
 }
@@ -8349,12 +8349,12 @@ public:
 
 // Allocates and constructs a CreationClubMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<CreationClubMenu, &g_pCreationClubMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<CreationClubMenu, &g_pCreationClubMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x110);  // sizeof(CreationClubMenu)
     if (memory) {
-        return static_cast<CreationClubMenu*>(memory)->CreationClubMenu_ctor(message);
+        return static_cast<CreationClubMenu*>(memory)->CreationClubMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -8533,9 +8533,9 @@ namespace CreationClub {
 void CreationClub::DownloadedTextureData::FreeTexture()
 {
     if (_Usage == kUnused) {
-        Scaleform::GFx::Value image;
-        if (CreationClub_CreationDataMap.IsObject() && CreationClub_CreationDataMap.GetMember(_SFTexture.GetTextureName(), &image)) {
-            image.SetMember("imageLoadState", Scaleform::GFx::Value(0u));
+        Scaleform::GFx::Value modDataObj;
+        if (CreationClub_CreationDataMap.IsObject() && CreationClub_CreationDataMap.GetMember(_SFTexture.GetTextureName(), &modDataObj)) {
+            modDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(0u));
         }
     }
     _Usage = kFreed;

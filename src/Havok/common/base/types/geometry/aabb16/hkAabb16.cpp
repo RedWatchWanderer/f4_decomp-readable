@@ -12,17 +12,17 @@ struct Bounds16 {
     __m128i values;
 };
 
-void hkAabb16_setExtents(Bounds16* result, const Bounds16* bounds, int count)
+void hkAabb16_setExtents(Bounds16* result, const Bounds16* aabbsIn, int numAabbsIn)
 {
-    __m128i minimum = bounds[0].values;
+    __m128i minimum = aabbsIn[0].values;
     __m128i maximum = minimum;
-    if (count > 1) {
-        ++bounds;
-        uint64_t n = static_cast<uint32_t>(count - 1);
+    if (numAabbsIn > 1) {
+        ++aabbsIn;
+        uint64_t n = static_cast<uint32_t>(numAabbsIn - 1);
         do {
-            minimum = _mm_min_epi16(minimum, bounds->values);
-            maximum = _mm_max_epi16(maximum, bounds->values);
-            ++bounds;
+            minimum = _mm_min_epi16(minimum, aabbsIn->values);
+            maximum = _mm_max_epi16(maximum, aabbsIn->values);
+            ++aabbsIn;
         } while (--n != 0);
     }
     result->values = maximum;
@@ -57,16 +57,16 @@ void hkAabb16::setExtentsOfCenters(const hkAabb16* aabbsIn, int numAabbsIn)
 }
 
 // @f4 0x141915fb0
-void hkIntVector_setPermutation_9011(__m128i* dest, const __m128i* src)
+void hkIntVector_setPermutation_9011(__m128i* dest, const __m128i* v)
 {
-    __m128i value = _mm_shuffle_epi32(*src, 0xfe);
+    __m128i value = _mm_shuffle_epi32(*v, 0xfe);
     _mm_store_si128(dest, value);
 }
 
 // @f4 0x141915fc0
-void hkIntVector_setShiftRight16_1(__m128i* dest, const __m128i* src)
+void hkIntVector_setShiftRight16_1(__m128i* dest, const __m128i* a)
 {
-    __m128i value = _mm_load_si128(src);
+    __m128i value = _mm_load_si128(a);
     value = _mm_srli_epi16(value, 1);
     _mm_store_si128(dest, value);
 }

@@ -14,13 +14,13 @@ struct Object
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_BSProceduralGeometry(Object* object, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BSProceduralGeometry(Object* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint64_t elementIndex = index;
+    uint64_t elementIndex = aiStartIndex;
     Entry* entry = object->entries + elementIndex;
-    if (count != 0)
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         uint64_t zero = 0;
         do
         {

@@ -33,9 +33,9 @@ void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_GlyphCache_CleanUpFont(void* owner, FontCacheHandle* node);
 void Scaleform_Render_GlyphCache_MergeCacheSlots(void* owner);
 
-void FontCacheHandleManager::destroyFontList_NTS(int index)
+void FontCacheHandleManager::destroyFontList_NTS(int type)
 {
-	ListHead* head = &lists[index];
+	ListHead* head = &lists[type];
 	FontCacheHandle* node = (FontCacheHandle*)head->prev;
 	if ((ListHead*)node == head)
 		return;
@@ -43,7 +43,7 @@ void FontCacheHandleManager::destroyFontList_NTS(int index)
 	bool notified = false;
 	while (true) {
 		FontCacheHandle* nextNode = node->prev;
-		if (index != 1) {
+		if (type != 1) {
 			void* unk = node->unk18;
 			*(void**)((uint8_t*)unk + 0x30) = 0;
 			void* old = (void*)_InterlockedExchange64((long long*)((uint8_t*)node->unk18 + 0x28), 0);

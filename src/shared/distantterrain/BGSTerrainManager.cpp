@@ -29,9 +29,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSTerrainManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -44,10 +44,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTerrainManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSTerrainManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -64,9 +64,9 @@ extern uint64_t BGSTerrainManager_spLODLandRootPerLevel_1_m_pObject;
 extern uint64_t BGSTerrainManager_spLODLandRootPerLevel_2_m_pObject;
 extern uint64_t BGSTerrainManager_spLODLandRootPerLevel_3_m_pObject;
 
-uint64_t BGSTerrainManager_GetLODLandRootForLevel(unsigned int size)
+uint64_t BGSTerrainManager_GetLODLandRootForLevel(unsigned int auiLevel)
 {
-    switch (size)
+    switch (auiLevel)
     {
     case 4:
         return BGSTerrainManager_spLODLandRootPerLevel;
@@ -160,12 +160,12 @@ struct BGSTerrainManager
     void BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& cellX, const int32_t& cellY);
 };
 
-void BGSTerrainManager::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& cellX, const int32_t& cellY)
+void BGSTerrainManager::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& asCellX, const int32_t& asCellY)
 {
     float half = real_3f000000 * CELL_WIDTH_FLOAT;
     NiPoint3 point;
-    point.x = static_cast<float>(cellX << 12) + half;
-    point.y = static_cast<float>(cellY << 12) + half;
+    point.x = static_cast<float>(asCellX << 12) + half;
+    point.y = static_cast<float>(asCellY << 12) + half;
     point.z = 0.0f;
     if (!grid)
         return;
@@ -212,10 +212,10 @@ struct BGSTerrainManager {
 };
 
 // Resolves the owner's primary node through the lookup helper and reads its payload.
-void* BGSTerrainManager::GetDiffuseTextureForPoint(void* context) {
+void* BGSTerrainManager::GetDiffuseTextureForPoint(void* aPoint) {
     SearchNode* node = pRootNode;
     if (node) {
-        SearchNode* found = BGSTerrainNode_GetChunkForPoint(node, context, false);
+        SearchNode* found = BGSTerrainNode_GetChunkForPoint(node, aPoint, false);
         if (found) {
             return BGSTerrainChunk_GetTexture(found, false);
         }
@@ -238,12 +238,12 @@ struct BGSTerrainManager
 unsigned __int64 BGSTerrainNode_GetChunkForPoint(unsigned __int64, unsigned __int64, unsigned int);
 unsigned int BGSTerrainChunk_GetTexture(unsigned __int64, unsigned int);
 
-unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 auiArg1)
+unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 aPoint)
 {
 	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
-	unsigned __int64 chunkForPoint = BGSTerrainNode_GetChunkForPoint(u102, auiArg1, 0);
+	unsigned __int64 chunkForPoint = BGSTerrainNode_GetChunkForPoint(u102, aPoint, 0);
 	unsigned __int64 v1 = chunkForPoint;
 	if (v1)
 	{
@@ -295,12 +295,12 @@ struct Arg2
 
 unsigned int BGSTerrainNode_GetNodeForPoint(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int BGSTerrainManager::GetNodeForPoint(unsigned __int64 auiArg1, Arg2* apArg2)
+unsigned int BGSTerrainManager::GetNodeForPoint(unsigned __int64 aPoint, Arg2* auiLevel)
 {
 	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
-	return BGSTerrainNode_GetNodeForPoint(u102, auiArg1, apArg2->u0);
+	return BGSTerrainNode_GetNodeForPoint(u102, aPoint, auiLevel->u0);
 
 	}
 	return 0;
@@ -337,9 +337,9 @@ struct TESObjectREFR
 
 void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(unsigned __int64, unsigned __int64);
 
-void BGSTerrainManager_UpdateTreeLOD_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apArg1)
+void BGSTerrainManager_UpdateTreeLOD_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apTreeRef)
 {
-	BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(auiArg0, apArg1->pParentCell);
+	BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(auiArg0, apTreeRef->pParentCell);
 }
 }   // namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectREFR
 
@@ -384,32 +384,32 @@ void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* source)
         return;
 
     float x;
-    float y;
-    uint32_t b;
-    Local local;
+    float fy;
+    uint32_t iy;
+    Local ix;
 
-    TESObjectCELL_GetWorldXandY(source, &x, &y);
+    TESObjectCELL_GetWorldXandY(source, &x, &fy);
 
     void* manager = pRootNode;
 
     x += HALF_CELL_WIDTH_FLOAT;
-    y += HALF_CELL_WIDTH_FLOAT;
+    fy += HALF_CELL_WIDTH_FLOAT;
 
-    local.point.x = x;
-    local.point.y = y;
-    local.point.z = 0.0f;
+    ix.point.x = x;
+    ix.point.y = fy;
+    ix.point.z = 0.0f;
 
     if (!manager)
         return;
 
-    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &local.point, iTreeLevel);
+    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &ix.point, iTreeLevel);
     if (!result)
         return;
 
     result->flags |= 0x2000;
 
-    TESObjectCELL_GetDataXandY(source, &local, &b);
-    BGSTerrainManager_SetNeedsImmediateUpdate(this, &local, &b);
+    TESObjectCELL_GetDataXandY(source, &ix, &iy);
+    BGSTerrainManager_SetNeedsImmediateUpdate(this, &ix, &iy);
 }
 }   // namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectCELL
 
@@ -451,20 +451,20 @@ void BGSTerrainChunk_UpdateMultiBoundVisibility(NiCamera*, void*);
 void BGSDistantObjectBlock_UpdateMultiBoundVisibility(NiCamera*, void*);
 void BSCullingProcess_dtor(void*);
 
-void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* apArg1)
+void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* apCamera)
 {
-	Localm1a8 kLocalm1a8;
+	Localm1a8 kcullproc;
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
 	if (!(unsigned char)enabled)
 	{
 	if (pRootNode)
 	{
-	BSCullingProcess_ctor(&kLocalm1a8, 0);
-	kLocalm1a8.p18 = apArg1;
-	NiCullingProcess_SetFrustum(&kLocalm1a8, &apArg1->m_kViewFrustum);
-	BGSTerrainChunk_UpdateMultiBoundVisibility(apArg1, &kLocalm1a8);
-	BGSDistantObjectBlock_UpdateMultiBoundVisibility(apArg1, &kLocalm1a8);
-	BSCullingProcess_dtor(&kLocalm1a8);
+	BSCullingProcess_ctor(&kcullproc, 0);
+	kcullproc.p18 = apCamera;
+	NiCullingProcess_SetFrustum(&kcullproc, &apCamera->m_kViewFrustum);
+	BGSTerrainChunk_UpdateMultiBoundVisibility(apCamera, &kcullproc);
+	BGSDistantObjectBlock_UpdateMultiBoundVisibility(apCamera, &kcullproc);
+	BSCullingProcess_dtor(&kcullproc);
 	}
 	}
 }
@@ -894,14 +894,14 @@ void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera*
     float nearWidth = slope * nearPlane;
     float farWidth = slope * farPlane;
     NiPoint2 position(worldPosition);
-    NiPoint2 right(camera->right.x, camera->right.y);
+    NiPoint2 right2d(camera->right.x, camera->right.y);
     NiPoint2 forward(worldDirection);
     NiPoint2 nearCenter = position + forward * nearPlane;
     NiPoint2 farCenter = position + forward * farPlane;
-    nearRight = nearCenter + right * nearWidth;
-    nearLeft = nearCenter + right * -nearWidth;
-    farRight = farCenter + right * farWidth;
-    farLeft = farCenter + right * -farWidth;
+    nearRight = nearCenter + right2d * nearWidth;
+    nearLeft = nearCenter + right2d * -nearWidth;
+    farRight = farCenter + right2d * farWidth;
+    farLeft = farCenter + right2d * -farWidth;
 }
 }   // namespace ns_BGSTerrainManager_RecomputeQuickCullData
 
@@ -1017,9 +1017,9 @@ struct BGSTerrainManager
     bool QNodeIsFromBuffer(uint64_t value) const;
 };
 
-bool BGSTerrainManager::QNodeIsFromBuffer(uint64_t value) const
+bool BGSTerrainManager::QNodeIsFromBuffer(uint64_t apNode) const
 {
-    if (value >= pChildNodeBufferStart && value < pChildNodeBufferEnd)
+    if (apNode >= pChildNodeBufferStart && apNode < pChildNodeBufferEnd)
         return true;
     return false;
 }
@@ -1032,13 +1032,13 @@ extern void* TES_GetWorldSpace(void* context);
 extern void* ExtraDataList_GetInteriorLODWorldSpace(void* context);
 extern void* TESWorldSpace_GetParentWorld(void* object, unsigned int mode);
 // src: reasoned name; selects an object's cached or fallback reference and follows its mode-1 reference.
-void* ResolveEffectiveObjectReference(void* object)
+void* ResolveEffectiveObjectReference(void* apCurrentCell)
 {
     void* selected;
     if (!*reinterpret_cast<void**>(static_cast<char*>(tes_2) + 0x58)) {
         selected = TES_GetWorldSpace(tes_2);
-    } else if (object) {
-        char* state = static_cast<char*>(object);
+    } else if (apCurrentCell) {
+        char* state = static_cast<char*>(apCurrentCell);
         selected = 0;
         if (!(state[0x40] & 1))
             selected = *reinterpret_cast<void**>(state + 0xc8);
@@ -1660,9 +1660,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainManager_lambda_3d684896_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSTerrainManager_lambda_3d684896_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1674,9 +1674,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainManager_lambda_a79d7a53_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSTerrainManager_lambda_a79d7a53_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1700,9 +1700,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSTerrainManager_lambda_7dd96f9e_helper_func_cdecl(void* const& item)
+bool BGSTerrainManager_lambda_7dd96f9e_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTerrainManager_lambda_7dd96f9e_helper_func_cdecl
@@ -1714,10 +1714,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTerrainManager_lambda_4308c4c3_operator_call(void* context, ManagedObject* const& object)
+bool BGSTerrainManager_lambda_4308c4c3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1734,10 +1734,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTerrainManager_lambda_4308c4c3_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTerrainManager_lambda_4308c4c3_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1771,11 +1771,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSTerrainNode_BSTArrayHeapAllocator_BGSTerrainNode(PointerArray* array, void* const& item)
+int32_t Find_BGSTerrainNode_BSTArrayHeapAllocator_BGSTerrainNode(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1823,7 +1823,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_bfd1e5af(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_bfd1e5af(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -1852,7 +1852,7 @@ void BSResource_EntryBucketQueue_Process_lambda_bfd1e5af(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_bfd1e5af
@@ -1897,7 +1897,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_bfe0b102(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_bfe0b102(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -1926,7 +1926,7 @@ void BSResource_EntryBucketQueue_Process_lambda_bfe0b102(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_bfe0b102
@@ -1971,7 +1971,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_ea97aef0(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_ea97aef0(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -2000,7 +2000,7 @@ void BSResource_EntryBucketQueue_Process_lambda_ea97aef0(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_ea97aef0
@@ -2033,12 +2033,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint
@@ -2226,14 +2226,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2268,10 +2268,10 @@ struct BGSQueuedTerrainUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQueuedTerrainUpdatePtrArray::Clear(bool freeMemory)
+void BGSQueuedTerrainUpdatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2289,10 +2289,10 @@ struct BGSTerrainNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTerrainNodePtrArray::Clear(bool freeMemory)
+void BGSTerrainNodePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2315,10 +2315,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve
 
@@ -2357,9 +2357,9 @@ struct BGSTerrainNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSTerrainNodePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSTerrainNodePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSTerrainNode*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSTerrainNode*));
 }
 }   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_MoveItems
 
@@ -2420,9 +2420,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -2460,9 +2460,9 @@ struct EntryArray
     ArrayIterator BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& position);
 };
 
-ArrayIterator EntryArray::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& position)
+ArrayIterator EntryArray::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& aWhere)
 {
-    const uint32_t index = IndexOf(position);
+    const uint32_t index = IndexOf(aWhere);
     const uint32_t following = size - index - 1;
     const uint32_t replacementCount = following < 1 ? following : 1;
     BSTArrayBase_MoveItems(&size, entries, index, size - replacementCount, replacementCount, sizeof(*entries));

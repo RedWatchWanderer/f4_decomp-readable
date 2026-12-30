@@ -44,16 +44,16 @@ inline void operator delete(void*, void*) {}
 // src: PC_PDB_2019 0x14077c200
 bool PathingStreamMasterFileRead::DoRead(BSFixedString& arRetText)
 {
-    uint32_t count = 0;
-    this->readCount(&count);
+    uint32_t isize = 0;
+    this->readCount(&isize);
 
-    if (count != 0)
+    if (isize != 0)
     {
         char buffer[260];
-        memcpy_s(buffer, sizeof(buffer) - 1, this->current, count);
-        uint32_t length = count < 259 ? count : 259;
+        memcpy_s(buffer, sizeof(buffer) - 1, this->current, isize);
+        uint32_t length = isize < 259 ? isize : 259;
         buffer[length] = 0;
-        this->current += count;
+        this->current += isize;
         BSFixedString_operator_assign_2(&arRetText, BSFixedString(buffer));
         return true;
     }

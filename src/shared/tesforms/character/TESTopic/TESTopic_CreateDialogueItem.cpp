@@ -39,9 +39,9 @@ uint8_t * TESTopic_CreateDialogueItem(uint8_t *self,uint8_t *apSpeaker,uint8_t *
     uint8_t *this_00;
     uint8_t *v3;
 
-    DialogueItem o_s48;
+    DialogueItem item;
     v3 = (uint8_t *)0x0;
-    v2 = TESTopic_InitDialogueItem(self,o_s48.v,apSpeaker,apTarget,apInfo,apPreviousTopic,apConversationList);
+    v2 = TESTopic_InitDialogueItem(self,item.v,apSpeaker,apTarget,apInfo,apPreviousTopic,apConversationList);
     if (v2) {
         v2 = MemoryManager_Instance_uiinitFence != 2;
         MemoryContextScope ctx0(0x6c);
@@ -50,7 +50,7 @@ uint8_t * TESTopic_CreateDialogueItem(uint8_t *self,uint8_t *apSpeaker,uint8_t *
         }
         this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
-            v3 = (uint8_t *)((uint64_t)&(((::Obj *)(this_00))->assign(*(::Obj *)(o_s48.v))));
+            v3 = (uint8_t *)((uint64_t)&(((::Obj *)(this_00))->assign(*(::Obj *)(item.v))));
         }
     }
     return v3;

@@ -93,9 +93,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PowerArmor_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PowerArmor_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -116,10 +116,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PowerArmor_lambda_4b841932_operator_call(void* context, Entry** item)
+bool PowerArmor_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -189,9 +189,9 @@ namespace ns_PowerArmor_ReferenceHasBattery {
 void* PowerArmor_GetBatteryKeyword(void*);
 uint32_t TESObjectREFR_GetKeywordItemCount(void*, void*, int, int, int64_t);
 
-bool PowerArmor_ReferenceHasBattery(void* object)
+bool PowerArmor_ReferenceHasBattery(void* arRef)
 {
-    return TESObjectREFR_GetKeywordItemCount(object, PowerArmor_GetBatteryKeyword(object), 0, 0, 0) != 0;
+    return TESObjectREFR_GetKeywordItemCount(arRef, PowerArmor_GetBatteryKeyword(arRef), 0, 0, 0) != 0;
 }
 }   // namespace ns_PowerArmor_ReferenceHasBattery
 
@@ -223,13 +223,13 @@ struct Form
     KeywordForm keywords138;
 };
 
-bool PowerArmor_IsPowerArmorBattery(Form* form)
+bool PowerArmor_IsPowerArmorBattery(Form* apItemData)
 {
-    if (form)
+    if (apItemData)
     {
-        if ((form->formType == 0x30 && form->keywords80.HasKeyword(PowerArmor_GetBatteryKeyword(), 0)) ||
-            (form->formType == 0x2c && form->keywords138.HasKeyword(PowerArmor_GetBatteryKeyword(), 0)) ||
-            (form->formType == 0x23 && form->keywords130.HasKeyword(PowerArmor_GetBatteryKeyword(), 0)))
+        if ((apItemData->formType == 0x30 && apItemData->keywords80.HasKeyword(PowerArmor_GetBatteryKeyword(), 0)) ||
+            (apItemData->formType == 0x2c && apItemData->keywords138.HasKeyword(PowerArmor_GetBatteryKeyword(), 0)) ||
+            (apItemData->formType == 0x23 && apItemData->keywords130.HasKeyword(PowerArmor_GetBatteryKeyword(), 0)))
             return true;
     }
     return false;
@@ -256,10 +256,10 @@ struct HandleSourceOwner {
 void ExtraDataList_GetPowerArmorHandle(HandleSource* source, RefHandleValue* handle);  // fills the handle
 
 // src: reasoned name (a getter returning a handle). Starts from the null handle and lets the source fill it.
-RefHandleValue* PowerArmor_GetArmorFurnitureHandle(RefHandleValue* handle, HandleSourceOwner* owner)
+RefHandleValue* PowerArmor_GetArmorFurnitureHandle(RefHandleValue* handle, HandleSourceOwner* arWearer)
 {
     handle->value = BSUntypedPointerHandle_21_5_hNull;
-    ExtraDataList_GetPowerArmorHandle(owner->source, handle);
+    ExtraDataList_GetPowerArmorHandle(arWearer->source, handle);
     return handle;
 }
 }   // namespace ns_PowerArmor_GetArmorFurnitureHandle
@@ -333,11 +333,11 @@ extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int fla
 
 class TESRace;
 
-extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& self)
+extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& arActor)
 {
-    void* a = TESRace_GetBodyPartData(self.pRace);
+    void* a = TESRace_GetBodyPartData(arActor.pRace);
     if (a != nullptr) {
-        void* b = TESRace_GetBodyPartData(self.pRace);
+        void* b = TESRace_GetBodyPartData(arActor.pRace);
         void* c = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(b, 1);
         if (c != nullptr) {
             return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c) + 0x100);
@@ -618,10 +618,10 @@ public:
 	ActorValueOwner valueOwner;  // 58
 };
 
-void Actor::PowerArmor_HandleUnequipArmor(TESObjectARMO* a_source)
+void Actor::PowerArmor_HandleUnequipArmor(TESObjectARMO* arArmor)
 {
-	if (a_source->keywords.HasKeyword(PowerArmor_GetArmorKeyword(), 0)) {
-		const ActorValueInfo* info = GetPowerArmorConditionProtectedByArmor(a_source);
+	if (arArmor->keywords.HasKeyword(PowerArmor_GetArmorKeyword(), 0)) {
+		const ActorValueInfo* info = GetPowerArmorConditionProtectedByArmor(arArmor);
 		if (info) {
 			DeleteModifiers(*info);
 			valueOwner.SetBaseActorValue(info, 0.0f);
@@ -1896,18 +1896,18 @@ extern "C" void PowerArmor_ResetModLimbConditionActorValues()
 // @f4 0x1409d04c0
 namespace ns_CompareObjectFormTypes {
 // Match test for the inventory search of the power armor code: the same form, or two forms of the same type.
-bool CompareObjectFormTypes(const TESForm* first, const TESForm* second)
+bool CompareObjectFormTypes(const TESForm* apObj1, const TESForm* apObj2)
 {
-    return first == second || (first && second && first->cFormType == second->cFormType);
+    return apObj1 == apObj2 || (apObj1 && apObj2 && apObj1->cFormType == apObj2->cFormType);
 }
 }   // namespace ns_CompareObjectFormTypes
 
 // @f4 0x1409d04f0
 namespace ns_CompareObjects {
 // Same code as 0x14042f280 (matched). Original name unknown.
-bool CompareObjects(const void* left, const void* right)
+bool CompareObjects(const void* apObj1, const void* apObj2)
 {
-    return left == right;
+    return apObj1 == apObj2;
 }
 }   // namespace ns_CompareObjects
 
@@ -2088,7 +2088,7 @@ extern "C" void* PowerArmor_GetArmorKeyword();
 unsigned char TESObjectARMO_Protects(__int64, __int64, int);
 int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(__int64, __int64);
 
-int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 item)
+int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 arEquippedItem)
 {
     int result;
     struct { __int64 q[5]; } lframe;
@@ -2109,7 +2109,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 item)
     __int64 countAddr;
     __int64 f24;
 
-    obj = *(__int64*)item;
+    obj = *(__int64*)arEquippedItem;
     if (obj != 0) {
         if (*(unsigned char*)(obj + 26) == 29) {
             parmorObj = obj;
@@ -2135,7 +2135,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 item)
                     f24 = *(__int64*)(self + 24);
                     *(__int64*)((char*)&lframe + 32) = f24;
 
-                    BGSInventoryItem_ForEachStack_lambda_f3bea1f7(item, framePtr);
+                    BGSInventoryItem_ForEachStack_lambda_f3bea1f7(arEquippedItem, framePtr);
                     result = 0;
                     goto exit_fn;
                 }
@@ -2154,19 +2154,19 @@ typedef unsigned char (*Callback)(__int64, __int64, int);
 __int64 PowerArmor_GetArmorKeyword(__int64, __int64, int);
 void BSTArray_Add_TESObjectARMO(__int64, __int64, int);
 
-int PowerArmor_lambda_24d552ec_operator_call(__int64 obj, __int64 obj2)
+int PowerArmor_lambda_24d552ec_operator_call(__int64 obj, __int64 arEquippedItem)
 {
     __int64 ptr;
     unsigned int value;
     __int64 ptr2;
     unsigned int index;
     unsigned char flag;
-    ptr = *(__int64*)obj2;
+    ptr = *(__int64*)arEquippedItem;
     if (*(unsigned char*)(ptr + 0x1a) == 29) {
         value = *(int*)((char*)*(__int64*)obj + 0x14);
         if (*(int*)(ptr + 0x14) != (int)value) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)(ptr + 0x210) + 8))(ptr + 528, PowerArmor_GetArmorKeyword(obj, obj2, value), 0) != 0) {
-                ptr2 = *(__int64*)(obj2 + 8);
+            if (((Callback)*(__int64*)((char*)*(__int64*)(ptr + 0x210) + 8))(ptr + 528, PowerArmor_GetArmorKeyword(obj, arEquippedItem, value), 0) != 0) {
+                ptr2 = *(__int64*)(arEquippedItem + 8);
                 index = 0;
                 again:
                 if (ptr2 != 0) {
@@ -2177,7 +2177,7 @@ int PowerArmor_lambda_24d552ec_operator_call(__int64 obj, __int64 obj2)
                     ptr2 = *(__int64*)(ptr2 + 0x10);
                     if (flag == 0) goto again;
                 }
-                BSTArray_Add_TESObjectARMO(*(__int64*)(obj + 8), *(__int64*)obj2, index);
+                BSTArray_Add_TESObjectARMO(*(__int64*)(obj + 8), *(__int64*)arEquippedItem, index);
             }
         }
     }
@@ -2312,9 +2312,9 @@ struct RequiredItemFinder {
  }
 };
 // src: PC_PDB_2019 0x1409d1460
-TESBoundObject* GetItemRequiredToConstructMod(const BGSMod::Attachment::Mod& mod)
+TESBoundObject* GetItemRequiredToConstructMod(const BGSMod::Attachment::Mod& arMod)
 {
- RequiredItemFinder find={mod,0};
+ RequiredItemFinder find={arMod,0};
  for(BGSConstructibleObject* recipe:BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipes) {
   if(!find(recipe)) break;
  }
@@ -2397,9 +2397,9 @@ struct Collector
 
 void* PowerArmor_GetFrameKeyword() throw();
 
-int Collector::PowerArmor_lambda_2bab55ca_operator_call(Object* object)
+int Collector::PowerArmor_lambda_2bab55ca_operator_call(Object* apForm)
 {
-    if (object->checker.Check(PowerArmor_GetFrameKeyword(), 0))
+    if (apForm->checker.Check(PowerArmor_GetFrameKeyword(), 0))
     {
         ObjectArray* a = array;
         uint32_t capacity = a->capacity;
@@ -2409,7 +2409,7 @@ int Collector::PowerArmor_lambda_2bab55ca_operator_call(Object* object)
         {
             Object** slot = (Object**)a->data + index;
             if (slot)
-                *slot = object;
+                *slot = apForm;
         }
     }
     return 1;
@@ -2426,7 +2426,7 @@ struct Cls {
     char* unk10;
 };
 
-extern "C" bool PowerArmor_lambda_0b2b5b05_operator_call(Cls* self, uint8_t* arg)
+extern "C" bool PowerArmor_lambda_0b2b5b05_operator_call(Cls* self, uint8_t* apFrameArmor)
 {
     struct {
         void* a;
@@ -2436,9 +2436,9 @@ extern "C" bool PowerArmor_lambda_0b2b5b05_operator_call(Cls* self, uint8_t* arg
     } args;
     args.a = self->unk00;
     args.b = self->unk08;
-    args.c = &arg;
+    args.c = &apFrameArmor;
     args.d = self->unk10;
-    BGSKeywordForm_ForEachKeyword_lambda_310473cb(arg + 0x208, &args);
+    BGSKeywordForm_ForEachKeyword_lambda_310473cb(apFrameArmor + 0x208, &args);
     return *self->unk10 == 0;
 }
 }   // namespace ns_PowerArmor_lambda_0b2b5b05_operator_call
@@ -2477,10 +2477,10 @@ struct SceneObject
     }
 };
 
-bool PowerArmor_lambda_37cea51c_operator_call(const SceneLookup& lookup, SceneObject* object)
+bool PowerArmor_lambda_37cea51c_operator_call(const SceneLookup& lookup, SceneObject* apFrameArmor)
 {
-    SceneVisitor visitor(lookup, object);
-    BGSKeywordForm_ForEachKeyword_lambda_0eff4c80(&object->Children(), visitor);
+    SceneVisitor visitor(lookup, apFrameArmor);
+    BGSKeywordForm_ForEachKeyword_lambda_0eff4c80(&apFrameArmor->Children(), visitor);
     return !*lookup.found;
 }
 }   // namespace ns_PowerArmor_lambda_37cea51c_operator_call
@@ -2611,27 +2611,27 @@ void* TESObjectREFR::PowerArmor_GetBatteryObject()
     if (inner && inner->count != 0)
         target = this;
 
-    ScrapPtrArray found;
-    found.heap = 0;
-    found.data = 0;
-    found.capacity = 0;
-    BSTArrayBase_ctor(&found.entries);
+    ScrapPtrArray batteryList;
+    batteryList.heap = 0;
+    batteryList.data = 0;
+    batteryList.capacity = 0;
+    BSTArrayBase_ctor(&batteryList.entries);
     {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&found);
-        BSTArrayBase_InitialReserve(&found.entries, allocate, 1, sizeof(void*));
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&batteryList);
+        BSTArrayBase_InitialReserve(&batteryList.entries, allocate, 1, sizeof(void*));
     }
 
     if (target)
     {
-        if (TESObjectREFR_GetKeywordItemCount(target, PowerArmor_GetBatteryKeyword(), 0, 0, &found))
-            result = *found.data;
+        if (TESObjectREFR_GetKeywordItemCount(target, PowerArmor_GetBatteryKeyword(), 0, 0, &batteryList))
+            result = *batteryList.data;
     }
-    if (found.data)
+    if (batteryList.data)
     {
-        found.Deallocate();
-        found.entries.size = 0;
+        batteryList.Deallocate();
+        batteryList.entries.size = 0;
     }
-    BSTArrayBase_dtor(&found.entries);
+    BSTArrayBase_dtor(&batteryList.entries);
     return result;
 }
 }   // namespace ns_PowerArmor_GetBatteryObject
@@ -2744,27 +2744,27 @@ namespace PowerArmor {
 }
 
 // src: PDB 1.10.155 (function name, parameter names)
-void* PowerArmor::GetInventoryObjectFirstStackExtra(void* ref, void* object)
+void* PowerArmor::GetInventoryObjectFirstStackExtra(void* arRef, void* arObject)
 {
     bool flag;
     uint64_t value;
     Object* object2;
     void* entry;
-    uint8_t count[8];
+    uint8_t hitem[8];
     uint8_t index[8];
 
     entry = NULL;
-    flag = TESObjectREFR_MakeInventoryChanges(ref);
+    flag = TESObjectREFR_MakeInventoryChanges(arRef);
     if (flag)
     {
-        value = TESObjectREFR_GetHandle(ref, index);
-        InventoryInterface_Handle_ctor_TESBoundObject(count, value, object);
-        object2 = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, count);
+        value = TESObjectREFR_GetHandle(arRef, index);
+        InventoryInterface_Handle_ctor_TESBoundObject(hitem, value, arObject);
+        object2 = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem);
         if (object2 != NULL)
         {
             entry = object2->unknown008->unknown018;
         }
-        InventoryInterface_Handle_dtor(count);
+        InventoryInterface_Handle_dtor(hitem);
     }
     return entry;
 }
@@ -2929,10 +2929,10 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(KindVisitContext* conte
 
 // src: reasoned name (one instance of a visitor template). Hands forms of type 0x1d to the context; always asks for
 // the next one.
-uint32_t PowerArmor_lambda_eaddc55d_operator_call(FormTypeVisitor* visitor, TypedForm** form)
+uint32_t PowerArmor_lambda_eaddc55d_operator_call(FormTypeVisitor* visitor, TypedForm** arItem)
 {
-    if ((*form)->formType == 0x1d) {
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(visitor->context, form);
+    if ((*arItem)->formType == 0x1d) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(visitor->context, arItem);
     }
     return 1;
 }
@@ -3028,25 +3028,25 @@ struct ItemListArgs {
 
 // Moves one quick-container entry onto the owner's reference.
 // src: reasoned name
-int PowerArmor_lambda_e4c18245_operator_call(QuickContainerOwner* self, TransferSource* source)
+int PowerArmor_lambda_e4c18245_operator_call(QuickContainerOwner* self, TransferSource* arItem)
 {
-    ItemListArgs args;
-    void* entry = source->entry;
-    StartSmallArray(&args.items);
-    args.entry = entry;
+    ItemListArgs data;
+    void* entry = arItem->entry;
+    StartSmallArray(&data.items);
+    data.entry = entry;
 
-    args.value = 1;
-    args.mode = 0;
-    args.unknown030 = NULL;
-    args.unknown038 = NULL;
-    args.unknown040 = NULL;
+    data.value = 1;
+    data.mode = 0;
+    data.unknown030 = NULL;
+    data.unknown038 = NULL;
+    data.unknown040 = NULL;
 
     TESObjectREFR* ref = static_cast<TESObjectREFR*>(self->reference);
     int32_t ignored;
     reinterpret_cast<void(__fastcall*)(TESObjectREFR*, int32_t*, ItemListArgs*)>(
-        ref->vtable[0x368 / sizeof(void*)])(ref, &ignored, &args);
+        ref->vtable[0x368 / sizeof(void*)])(ref, &ignored, &data);
 
-    FinishSmallArray(&args.items);
+    FinishSmallArray(&data.items);
 
     return 1;
 }
@@ -3176,12 +3176,12 @@ bool PowerArmor_QActorInPowerArmor(Actor* actor);
 void ExtraDataList_SetCanExitPowerArmor(void* extraList, void* unused);
 
 // Visitor: refreshes the target actor when the owner's condition passes; always continues.
-uint32_t PowerArmor_EventHandler_ProcessEvent(void* unused, TESTriggerEnterEvent* pair) {
-    TESObjectREFR* owner = pair->hTrigger;
-    if (owner && pair->hActionRef) {
+uint32_t PowerArmor_EventHandler_ProcessEvent(void* unused, TESTriggerEnterEvent* arEvent) {
+    TESObjectREFR* owner = arEvent->hTrigger;
+    if (owner && arEvent->hActionRef) {
         if (owner->check.Evaluate(PowerArmor_GetPreventExitTriggerKeyword(), 0)) {
-            if (AsActor(pair->hActionRef) && PowerArmor_QActorInPowerArmor(AsActor(pair->hActionRef))) {
-                ExtraDataList_SetCanExitPowerArmor(pair->hActionRef->extraList, 0);
+            if (AsActor(arEvent->hActionRef) && PowerArmor_QActorInPowerArmor(AsActor(arEvent->hActionRef))) {
+                ExtraDataList_SetCanExitPowerArmor(arEvent->hActionRef->extraList, 0);
             }
         }
     }
@@ -3474,23 +3474,23 @@ struct Key {
     void* unk18;
 };
 
-extern "C" void* GetEquippedObjectExtra(void* self, void* arg)
+extern "C" void* GetEquippedObjectExtra(void* arActor, void* arg)
 {
     void* result = nullptr;
     if (arg != nullptr) {
         uint8_t buf60[8];
-        void* rax = TESObjectREFR_GetHandle(self, buf60);
+        void* rax = TESObjectREFR_GetHandle(arActor, buf60);
         uint8_t key58[8];
         InventoryInterface_Handle_ctor_TESBoundObject(key58, rax, arg);
         void* found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key58);
-        Key key;
-        key.unk00 = nullptr;
-        key.unk08 = 0;
-        key.unk10 = arg;
-        key.unk18 = nullptr;
+        Key func;
+        func.unk00 = nullptr;
+        func.unk08 = 0;
+        func.unk10 = arg;
+        func.unk18 = nullptr;
         if (found != nullptr) {
-            BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(found, &key);
-            void* p = key.unk00;
+            BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(found, &func);
+            void* p = func.unk00;
             if (p != nullptr) {
                 result = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x18);
             }
@@ -3575,21 +3575,21 @@ struct Sub {
     uint8_t unk1a;
 };
 
-extern "C" int PowerArmor_lambda_8a9b1853_operator_call(Cls* self, Sub** value)
+extern "C" int PowerArmor_lambda_8a9b1853_operator_call(Cls* self, Sub** arItem)
 {
-    Sub* ptr = *value;
+    Sub* ptr = *arItem;
     if (ptr != nullptr && ptr->unk1a == 0x1d) {
         void** v = self->unk00;
         if (TESObjectARMO_Protects(ptr, *v, 0)) {
             if (*self->unk08 == 1U) {
-                Sub* p = *value;
+                Sub* p = *arItem;
                 void* rsi;
                 if (p != nullptr) {
                     rsi = BGSKeywordForm_GetFormAsKeywordForm(p);
                 } else {
                     rsi = nullptr;
                 }
-                void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(value) + 8);
+                void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arItem) + 8);
                 void* rax = PowerArmor_GetArmorKeyword();
                 bool r = BGSInventoryItem_Stack_HasKeyword(rbx, rax, rsi);
                 *self->unk10 = r;
@@ -3777,25 +3777,25 @@ struct Owner {
 };
 void NiMatrix3_FromEulerAnglesZXY(Matrix*, float, float, float);
 void TESObjectREFR_SetOrientation(Owner*, Matrix*);
-void LevelFurniture(Owner* owner)
+void LevelFurniture(Owner* arFurniture)
 {
-    Object* object = owner->GetObject();
+    Object* object = arFurniture->GetObject();
     if (object) {
-        Matrix matrix;
-        NiMatrix3_FromEulerAnglesZXY(&matrix, owner->angle, 0.0f, 0.0f);
-        object->matrix.v0 = matrix.v0;
-        object->matrix.v1 = matrix.v1;
-        object->matrix.v2 = matrix.v2;
-        object->matrix.v3 = matrix.v3;
-        object->matrix.v4 = matrix.v4;
-        object->matrix.v5 = matrix.v5;
-        object->matrix.v6 = matrix.v6;
-        object->matrix.v7 = matrix.v7;
-        object->matrix.v8 = matrix.v8;
-        object->matrix.v9 = matrix.v9;
-        object->matrix.v10 = matrix.v10;
-        object->matrix.v11 = matrix.v11;
-        TESObjectREFR_SetOrientation(owner, &matrix);
+        Matrix rot;
+        NiMatrix3_FromEulerAnglesZXY(&rot, arFurniture->angle, 0.0f, 0.0f);
+        object->matrix.v0 = rot.v0;
+        object->matrix.v1 = rot.v1;
+        object->matrix.v2 = rot.v2;
+        object->matrix.v3 = rot.v3;
+        object->matrix.v4 = rot.v4;
+        object->matrix.v5 = rot.v5;
+        object->matrix.v6 = rot.v6;
+        object->matrix.v7 = rot.v7;
+        object->matrix.v8 = rot.v8;
+        object->matrix.v9 = rot.v9;
+        object->matrix.v10 = rot.v10;
+        object->matrix.v11 = rot.v11;
+        TESObjectREFR_SetOrientation(arFurniture, &rot);
     }
 }
 }   // namespace ns_LevelFurniture
@@ -4197,14 +4197,14 @@ struct EntryArray
 
 uint32_t PowerArmor_lambda_c8558838_operator_call(VisitContext* context, Entry* entry);
 
-void RemoveModGeometry_NiNode(Subject* subject, const EntryArray* array)
+void RemoveModGeometry_NiNode(Subject* apNode, const EntryArray* arMods)
 {
-    if (!subject)
+    if (!apNode)
         return;
 
-    VisitContext context = { &subject };
-    Entry** begin = array->Iterator(0);
-    Entry** end = array->Iterator(array->count);
+    VisitContext context = { &apNode };
+    Entry** begin = arMods->Iterator(0);
+    Entry** end = arMods->Iterator(arMods->count);
     for (Entry** entry = begin; entry != end; ++entry)
     {
         if (PowerArmor_lambda_c8558838_operator_call(&context, *entry) != 1)
@@ -4318,17 +4318,17 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint32_t PowerArmor_lambda_e17eb040_operator_call(uint64_t self, uint64_t apNodeToRemove)
 {
-    uint64_t outputValue1;
+    uint64_t spnodeToRemove;
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apNodeToRemove);
     (*reinterpret_cast<const MemberCallback_18*>(value101 + 0x168))(apNodeToRemove, 1);
-    outputValue1 = apNodeToRemove;
+    spnodeToRemove = apNodeToRemove;
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apNodeToRemove)->value);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value391);
-    BGSMod_DetachParentsAddedByNode(reinterpret_cast<uintptr_t>(&outputValue1), value471);
+    BGSMod_DetachParentsAddedByNode(reinterpret_cast<uintptr_t>(&spnodeToRemove), value471);
     const uint64_t value551 = TaskQueueInterface_pInstance;
     TaskQueueInterface_QueueNodeDetach(value551, apNodeToRemove);
-    const uint64_t value701 = outputValue1;
+    const uint64_t value701 = spnodeToRemove;
     if (!(value701 == 0)) {
         const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
         if (!(atomicValue801 != 0)) {
@@ -4374,9 +4374,9 @@ struct Out {
     void* ptr;
 };
 
-extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** param)
+extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** arItem)
 {
-    void* rsi = *param;
+    void* rsi = *arItem;
     if (rsi != nullptr && *(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x1d) {
         void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rsi) + 0x210);
         void* rax = PowerArmor_GetArmorKeyword();
@@ -4473,14 +4473,14 @@ struct Obj {
 
 extern "C" void BaseExtraList_RemoveExtra_uchar(void* p, uint8_t flag);
 
-void UnloadPowerArmorPreloadData(Obj* self) {
+void UnloadPowerArmorPreloadData(Obj* arWearer) {
     {
-        LockTarget* t = self->ptr100;
+        LockTarget* t = arWearer->ptr100;
         AutoWriteLock guard(&t->lock20);
         BaseExtraList_RemoveExtra_uchar(t->data08, 0xcd);
     }
     {
-        LockTarget* t = self->ptr100;
+        LockTarget* t = arWearer->ptr100;
         AutoWriteLock guard(&t->lock20);
         BaseExtraList_RemoveExtra_uchar(t->data08, 0xce);
     }
@@ -4559,14 +4559,14 @@ unsigned char BGSBipedObjectForm_FillsMatchingBipedSlots(void*, void*);
 void* BGSBipedObjectForm_GetFormAsBipedObject(void*, Object2*, void*);
 __declspec(noalias) void* BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(Object2*, void*);
 
-int PowerArmor_lambda_f59a42b8_operator_call(Object* apArg1, Object2* apArg2)
+int PowerArmor_lambda_f59a42b8_operator_call(Object* apArg1, Object2* arFurnitureItem)
 {
     StackObj20 tmp;
     void* value = apArg1->m0;
-    apArg1->m0->m0 = (Object4*)apArg2->m0;
+    apArg1->m0->m0 = (Object4*)arFurnitureItem->m0;
     if (apArg1->m0->m0 != 0 && apArg1->m0->m0->m1a == 0x1d)
     {
-        void* result = BGSBipedObjectForm_GetFormAsBipedObject(apArg1->m0->m0, apArg2, value);
+        void* result = BGSBipedObjectForm_GetFormAsBipedObject(apArg1->m0->m0, arFurnitureItem, value);
         if (result != 0)
         {
             unsigned char result2 = BGSBipedObjectForm_FillsMatchingBipedSlots(result, apArg1->m8->m0);
@@ -4575,12 +4575,12 @@ int PowerArmor_lambda_f59a42b8_operator_call(Object* apArg1, Object2* apArg2)
                 if (apArg1->m0->m0->m14 == apArg1->m10->m14)
                 {
                     Object7* value4 = apArg1->m18;
-                    tmp.m10 = apArg2;
+                    tmp.m10 = arFurnitureItem;
                     value4->m0 = 0;
                     tmp.m0 = (*(decltype(apArg1->m20)*)((char*)apArg1 + 0x20));
                     tmp.m8 = apArg1->m28;
                     tmp.m18 = apArg1->m18;
-                    BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(apArg2, &tmp);
+                    BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(arFurnitureItem, &tmp);
                     return apArg1->m28->m0;
                 }
                 apArg1->m18->m0 = 0;
@@ -4904,10 +4904,10 @@ void BSTArray_ForEach_QueueAddonsFunctor(void* part, void* context);  // visits 
 
 // src: reasoned name (one instance of a visitor template). Visits the part of elements of kind 0x1d with the
 // visitor's context; asks to continue.
-uint32_t PowerArmor_lambda_f8b318cc_operator_call(void* const* visitor, KindedElement090* element)
+uint32_t PowerArmor_lambda_f8b318cc_operator_call(void* const* visitor, KindedElement090* apObject)
 {
-    if (element->kind == 0x1d) {
-        char* part = element->part;
+    if (apObject->kind == 0x1d) {
+        char* part = apObject->part;
         if (part) {
             BSTArray_ForEach_QueueAddonsFunctor(part, *visitor);
         }
@@ -4979,14 +4979,14 @@ struct VisitOwner {
 };
 
 // Compares the visited object with the state.  src: reasoned name
-int MatchObject(VisitState* self, VisitData* data)
+int MatchObject(VisitState* self, VisitData* arItem)
 {
-    VisitedObject* object = data->object;
+    VisitedObject* object = arItem->object;
     if (object == NULL)
         return 1;
 
     if (object->type == 0x1d) {
-        TableOwner* owner = ((VisitOwner*)data->owner)->owner;
+        TableOwner* owner = ((VisitOwner*)arItem->owner)->owner;
         void* found;
         {
             LockGuard guard(owner->lock);
@@ -4995,7 +4995,7 @@ int MatchObject(VisitState* self, VisitData* data)
         if (found != NULL)
             BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection(found, self->first, self->second, self->third == TESObjectREFR_pPlayerRefr);
 
-        if (TESObjectARMO_Protects(data->object, *self->fourth, NULL))
+        if (TESObjectARMO_Protects(arItem->object, *self->fourth, NULL))
             *self->flag = 1;
     } else if (PowerArmor_IsPowerArmorBattery(object)) {
         void* thing = GetModConstructedByObject(object);
@@ -5138,7 +5138,7 @@ struct Vtbl {
     void* fn30;
 };
 
-extern "C" uint32_t PowerArmor_lambda_2fc8e0af_operator_call(Cls* self, void* arg)
+extern "C" uint32_t PowerArmor_lambda_2fc8e0af_operator_call(Cls* self, void* arInfo)
 {
     void* obj = self->unk10;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
@@ -5156,7 +5156,7 @@ extern "C" uint32_t PowerArmor_lambda_2fc8e0af_operator_call(Cls* self, void* ar
         void* obj2 = self->unk10;
         Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(reinterpret_cast<uint8_t*>(obj2) + 0x58);
         float f = real_3f800000 - val;
-        reinterpret_cast<void(*)(void*, int, void*, float)>(vtbl2->fn30)(reinterpret_cast<uint8_t*>(obj2) + 0x58, 2, arg, f);
+        reinterpret_cast<void(*)(void*, int, void*, float)>(vtbl2->fn30)(reinterpret_cast<uint8_t*>(obj2) + 0x58, 2, arInfo, f);
     }
 
     uint32_t* cnt = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 8);
@@ -5207,11 +5207,11 @@ struct ValueVisitor
     uint32_t PowerArmor_lambda_a360cf6a_operator_call(Item* item);
 };
 
-uint32_t ValueVisitor::PowerArmor_lambda_a360cf6a_operator_call(Item* item)
+uint32_t ValueVisitor::PowerArmor_lambda_a360cf6a_operator_call(Item* arInfo)
 {
     float value = list->values[*index];
     if (!(value > 0.0f))
-        owner->sink.SetValue(2, item, value - real_3f800000);
+        owner->sink.SetValue(2, arInfo, value - real_3f800000);
     ++*index;
     return 1;
 }
@@ -5317,12 +5317,12 @@ struct ItemVisitor {
 
 // For an item of form type 0x1D, hands the target to the item's extra data of type 0x35; for other items that
 // pass PowerArmor_IsPowerArmorBattery, hands the target's two pointers to the part GetModConstructedByObject gives.  Always answers 1 (go on).
-uint32_t ItemVisitor::PowerArmor_lambda_053df561_operator_call(BGSInventoryItem& item)
+uint32_t ItemVisitor::PowerArmor_lambda_053df561_operator_call(BGSInventoryItem& arItem)
 {
-    TESBoundObject* object = item.object;
+    TESBoundObject* object = arItem.object;
     if (object) {
         if (object->formType == 0x1D) {
-            BSExtraData* data = item.stackData->extra->GetByType(0x35);
+            BSExtraData* data = arItem.stackData->extra->GetByType(0x35);
             if (data) {
                 data->BGSObjectInstanceExtra_Queue_QueueData(target);
             }
@@ -5351,13 +5351,13 @@ struct ItemCollector {
 };
 
 // Appends item; always asks the visit to continue.
-uint32_t PowerArmor_lambda_1574ab7f_operator_call(ItemCollector* collector, void* item) {
+uint32_t PowerArmor_lambda_1574ab7f_operator_call(ItemCollector* collector, void* arMod) {
     PointerScrapArray* items = collector->items;
     uint32_t capacity = items->allocator.capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&items->allocator);
     uint32_t index = items->base.AddUninitialized(allocator, capacity, sizeof(void*));
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<void**>(items->allocator.data)[index]) void*(item);
+        new (&static_cast<void**>(items->allocator.data)[index]) void*(arMod);
     }
     return 1;
 }
@@ -5534,20 +5534,20 @@ struct Result1
 extern char BSConnectPoint_ChildOrigin_TagS[];
 Result1* NiObjectNET_GetExtraData(Arg1*, void*);
 
-unsigned int PowerArmor_lambda_e35733d4_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int PowerArmor_lambda_e35733d4_operator_call(Object* apThis, Arg1* apObj)
 {
-	if (apArg1)
+	if (apObj)
 	{
-	unsigned __int64 r0 = apArg1->V8();
+	unsigned __int64 r0 = apObj->V8();
 	if (r0)
 	{
-	Result1* extraData = NiObjectNET_GetExtraData(apArg1, BSConnectPoint_ChildOrigin_TagS);
+	Result1* extraData = NiObjectNET_GetExtraData(apObj, BSConnectPoint_ChildOrigin_TagS);
 	if (extraData)
 	{
 	Type3_0* v0 = apThis->p0->p0;
 	if (extraData->u28 == apThis->p0->p0->u14)
 	{
-	apArg1->V45(1);
+	apObj->V45(1);
 	}
 	}
 	}
@@ -5588,12 +5588,12 @@ struct Type3_10
 unsigned char BGSMod_Attachment_Mod_TryAttach3DRecurse(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 void BGSObjectInstanceExtra_AddMod(unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 
-unsigned int PowerArmor_lambda_ce0f86c7_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int PowerArmor_lambda_ce0f86c7_operator_call(Object* apThis, unsigned __int64 arMod)
 {
-	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(auiArg1, apThis->p0->u0, 0, apThis->p8->u0);
+	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(arMod, apThis->p0->u0, 0, apThis->p8->u0);
 	if ((unsigned char)r0)
 	{
-	BGSObjectInstanceExtra_AddMod(apThis->p10->u0, auiArg1, 0, 1, 1);
+	BGSObjectInstanceExtra_AddMod(apThis->p10->u0, arMod, 0, 1, 1);
 	}
 	return 1;
 }
@@ -5738,12 +5738,12 @@ struct ExtraDataGuard
     }
 };
 
-uint32_t PowerArmor_lambda_9b45627d_operator_call(InventoryVisitor* visitor, const InventoryEntry& entry)
+uint32_t PowerArmor_lambda_9b45627d_operator_call(InventoryVisitor* visitor, const InventoryEntry& arItem)
 {
-    Form* form = entry.form;
+    Form* form = arItem.form;
     if (form && form->type == 0x1d)
     {
-        StackData* stack = entry.reference->stack;
+        StackData* stack = arItem.reference->stack;
         ExtraDataGuard guard;
         guard.Enter(&stack->lock);
         const bool hasLeveledExtra = BaseExtraList_HasExtra(&stack->extras, 0x2e);
@@ -5752,12 +5752,12 @@ uint32_t PowerArmor_lambda_9b45627d_operator_call(InventoryVisitor* visitor, con
         if (hasLeveledExtra)
         {
             ActorReference* owner = visitor->owner;
-            Form* baseForm = entry.form;
-            CheckStackId check = { BGSInventoryItem_CheckStackIDFunctor_vftable, 0 };
-            RemoveLeveledExtra remove = { RemoveLeveledExtraFunctor_vftable, true, false };
-            TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(owner->actor, baseForm, &check, &remove, &CompareObjects, true);
+            Form* baseForm = arItem.form;
+            CheckStackId findStackFunctor = { BGSInventoryItem_CheckStackIDFunctor_vftable, 0 };
+            RemoveLeveledExtra removeExtraFunctor = { RemoveLeveledExtraFunctor_vftable, true, false };
+            TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(owner->actor, baseForm, &findStackFunctor, &removeExtraFunctor, &CompareObjects, true);
         }
-        BSTArray_Add_PowerArmor(visitor->collection, form, entry.reference);
+        BSTArray_Add_PowerArmor(visitor->collection, form, arItem.reference);
     }
     else if (PowerArmor_IsPowerArmorBattery(form))
     {
@@ -6019,13 +6019,13 @@ struct Context {
 bool BGSInventoryItem_Stack_operator_eq(void* source, Stack* node);
 uint32_t BGSInventoryItem_GetStackCount(BGSInventoryItem* target);
 
-int PowerArmor_lambda_037cda40_operator_call(Context* context, BGSInventoryItem* target)
+int PowerArmor_lambda_037cda40_operator_call(Context* context, BGSInventoryItem* arItem)
 {
     Source* source = context->source;
     int result = 1;
-    if (target->pObject == source->unk00)
+    if (arItem->pObject == source->unk00)
     {
-        Stack* node = target->spStackData;
+        Stack* node = arItem->spStackData;
         uint32_t* counter = context->counter;
         while (result == 1)
         {
@@ -6037,7 +6037,7 @@ int PowerArmor_lambda_037cda40_operator_call(Context* context, BGSInventoryItem*
                 ++*counter;
             node = node->next;
         }
-        if (context->counter[0] >= BGSInventoryItem_GetStackCount(target))
+        if (context->counter[0] >= BGSInventoryItem_GetStackCount(arItem))
             context->counter[0] = 0;
     }
     return result;
@@ -6109,20 +6109,20 @@ struct Owner
     void RemoveModComponentItems(Target* target);
 };
 
-void Owner::RemoveModComponentItems(Target* target)
+void Owner::RemoveModComponentItems(Target* arMods)
 {
     uint32_t handle = BSUntypedPointerHandle_21_5_hNull;
     ExtraDataList_GetPowerArmorHandle(provider, &handle);
-    SmartPtr sp;
-    sp.ptr = 0;
-    ResolveHandle(&handle, sp);
-    if (sp.ptr)
+    SmartPtr spfurnitureRef;
+    spfurnitureRef.ptr = 0;
+    ResolveHandle(&handle, spfurnitureRef);
+    if (spfurnitureRef.ptr)
     {
         Callback cb;
-        cb.sp = &sp;
-        BSTArray_ForEach_lambda_a24e71df(target, &cb);
+        cb.sp = &spfurnitureRef;
+        BSTArray_ForEach_lambda_a24e71df(arMods, &cb);
     }
-    TESObjectREFR* refr = sp.ptr;
+    TESObjectREFR* refr = spfurnitureRef.ptr;
     if (refr)
     {
         HandleRefObject* o = &refr->handleRefObject;
@@ -6187,9 +6187,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PowerArmor_lambda_4e3d5fb0_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PowerArmor_lambda_4e3d5fb0_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -6207,9 +6207,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PowerArmor_lambda_b3d464ed_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PowerArmor_lambda_b3d464ed_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -6227,9 +6227,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool PowerArmor_lambda_74592bea_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PowerArmor_lambda_74592bea_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -6254,8 +6254,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool PowerArmor_lambda_2f6b4ae0_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool PowerArmor_lambda_2f6b4ae0_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PowerArmor_lambda_2f6b4ae0_helper_func_cdecl
@@ -6267,10 +6267,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PowerArmor_lambda_564212a7_operator_call(void* context, ManagedObject* const& object)
+bool PowerArmor_lambda_564212a7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -6287,10 +6287,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PowerArmor_lambda_564212a7_helper_func_cdecl(ManagedObject* const& object)
+bool PowerArmor_lambda_564212a7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -6313,10 +6313,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PowerArmor_lambda_79fd7b9c_operator_call(void* context, Entry** item)
+bool PowerArmor_lambda_79fd7b9c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -6334,10 +6334,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PowerArmor_lambda_79fd7b9c_helper_func_cdecl(ManagedObject* const& object)
+bool PowerArmor_lambda_79fd7b9c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -6362,11 +6362,11 @@ struct NodeRecord {
 extern void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* value, void* item);
 
 // the second parameter is forwarded to the notification call
-int PowerArmor_lambda_42a971d6_operator_call(NodeRecord* node, SlotRecord** recordPtr)
+int PowerArmor_lambda_42a971d6_operator_call(NodeRecord* node, SlotRecord** arEquippedItem)
 {
     unsigned char value = *(unsigned char*)node->payload;
-    if ((*recordPtr)->kind == value)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*node->slot, recordPtr);
+    if ((*arEquippedItem)->kind == value)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*node->slot, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PowerArmor_lambda_42a971d6_operator_call
@@ -6458,11 +6458,11 @@ struct SelectionVisitor
     uint32_t PowerArmor_lambda_4115239c_operator_call(const Entry* entry);
 };
 
-uint32_t SelectionVisitor::PowerArmor_lambda_4115239c_operator_call(const Entry* entry)
+uint32_t SelectionVisitor::PowerArmor_lambda_4115239c_operator_call(const Entry* apContObj)
 {
-    if (entry)
+    if (apContObj)
     {
-        selection->Set(entry->form, entry->count);
+        selection->Set(apContObj->form, apContObj->count);
         const Selection* selected = selection;
         if (selected->form->formType == 0x1d)
             BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(*output, selected);
@@ -6590,17 +6590,17 @@ struct Type7_10
 unsigned char BGSMod_Attachment_Mod_TryAttach3DRecurse(Arg1*, unsigned __int64, unsigned int, unsigned __int64);
 void BGSObjectInstanceExtra_AddMod(unsigned __int64, Arg1*, unsigned int, unsigned char, unsigned char);
 
-unsigned int PowerArmor_lambda_efda3b11_operator_call(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+unsigned int PowerArmor_lambda_efda3b11_operator_call(Object* apThis, Arg1* arMod, Arg2* arData)
 {
-	if (!apArg2->u6)
+	if (!arData->u6)
 	{
-	if (!apThis->p0->u0 || !((unsigned char)(apArg1->u10 >> 7) & 1))
+	if (!apThis->p0->u0 || !((unsigned char)(arMod->u10 >> 7) & 1))
 	{
 	Type4_8* v0 = apThis->p8;
-	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(apArg1, v0->p0->u0, 0, v0->p8->u0);
+	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(arMod, v0->p0->u0, 0, v0->p8->u0);
 	if ((unsigned char)r0)
 	{
-	BGSObjectInstanceExtra_AddMod(v0->p10->u0, apArg1, 0, 1, 1);
+	BGSObjectInstanceExtra_AddMod(v0->p10->u0, arMod, 0, 1, 1);
 	}
 	}
 	}
@@ -6780,10 +6780,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PowerArmor_lambda_85c388a5_operator_call(TypeMatcher* matcher, Form** slot)
+int PowerArmor_lambda_85c388a5_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PowerArmor_lambda_85c388a5_operator_call
@@ -6836,12 +6836,12 @@ struct EntryVisitor
     int32_t PowerArmor_lambda_60a61ec4_operator_call(const Entry* entry);
 };
 
-int32_t EntryVisitor::PowerArmor_lambda_60a61ec4_operator_call(const Entry* entry)
+int32_t EntryVisitor::PowerArmor_lambda_60a61ec4_operator_call(const Entry* arData)
 {
     int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
+    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (form)
-        result = context->Visit(form, entry);
+        result = context->Visit(form, arData);
     return result;
 }
 }   // namespace ns_PowerArmor_lambda_60a61ec4_operator_call
@@ -6894,12 +6894,12 @@ struct EntryVisitor
     int32_t PowerArmor_lambda_e8c66abf_operator_call(const Entry* entry);
 };
 
-int32_t EntryVisitor::PowerArmor_lambda_e8c66abf_operator_call(const Entry* entry)
+int32_t EntryVisitor::PowerArmor_lambda_e8c66abf_operator_call(const Entry* arData)
 {
     int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
+    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (form)
-        result = context->Visit(form, entry);
+        result = context->Visit(form, arData);
     return result;
 }
 }   // namespace ns_PowerArmor_lambda_e8c66abf_operator_call
@@ -7025,12 +7025,12 @@ struct EntryVisitor
     int32_t PowerArmor_lambda_ae2713e4_operator_call(const Entry* entry);
 };
 
-int32_t EntryVisitor::PowerArmor_lambda_ae2713e4_operator_call(const Entry* entry)
+int32_t EntryVisitor::PowerArmor_lambda_ae2713e4_operator_call(const Entry* arData)
 {
     int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
+    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (form)
-        result = context->Visit(form, entry);
+        result = context->Visit(form, arData);
     return result;
 }
 }   // namespace ns_PowerArmor_lambda_ae2713e4_operator_call
@@ -7040,11 +7040,11 @@ namespace ns_PowerArmor_lambda_576f6a9b_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int PowerArmor_lambda_efda3b11_operator_call(void* object, void* found, uint32_t* source);
 
-int PowerArmor_lambda_576f6a9b_operator_call(void** object, uint32_t* source)
+int PowerArmor_lambda_576f6a9b_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*source);
+    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
-        return PowerArmor_lambda_efda3b11_operator_call(*object, found, source);
+        return PowerArmor_lambda_efda3b11_operator_call(*object, found, arData);
     return 1;
 }
 }   // namespace ns_PowerArmor_lambda_576f6a9b_operator_call
@@ -7147,9 +7147,9 @@ public:
     }
 };
 
-uint32_t BSTArray_Add_BGSMod_Attachment_Mod_BSScrapArrayAllocator(ScrapArray<void*>* array, void* item)
+uint32_t BSTArray_Add_BGSMod_Attachment_Mod_BSScrapArrayAllocator(ScrapArray<void*>* array, void* aP0)
 {
-    return array->push_back(item);
+    return array->push_back(aP0);
 }
 }   // namespace ns_BSTArray_Add_BGSMod_Attachment_Mod_BSScrapArrayAllocator
 
@@ -7211,12 +7211,12 @@ struct ScrapPairArray : BSScrapArrayAllocator {
 };
 
 // Appends an item built from the two values; returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t ScrapPairArray::BSTArray_Add_TESObjectARMO(void* a_first, uint32_t a_second)
+uint32_t ScrapPairArray::BSTArray_Add_TESObjectARMO(void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(a_first, a_second);
+        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(aP0, aP1);
     return index;
 }
 }   // namespace ns_BSTArray_Add_TESObjectARMO
@@ -7266,11 +7266,11 @@ public:
     }
 };
 
-uint32_t AddUnique_NiAVObject_BSScrapArrayAllocator(FunctorArray* array, ScriptFunctor* const& entry)
+uint32_t AddUnique_NiAVObject_BSScrapArrayAllocator(FunctorArray* arArray, ScriptFunctor* const& arValue)
 {
-    uint32_t found = array->Find(entry);
+    uint32_t found = arArray->Find(arValue);
     if (found == UINT32_MAX)
-        found = array->Append(entry);
+        found = arArray->Append(arValue);
     return found;
 }
 }   // namespace ns_AddUnique_NiAVObject_BSScrapArrayAllocator
@@ -7290,13 +7290,13 @@ struct SlotArray
     Slot* slots;
 };
 
-void BSTArray_ConstructItems_BGSInventoryItem_PowerArmor(SlotArray* array, uint32_t index, uint32_t count, void* context)
+void BSTArray_ConstructItems_BGSInventoryItem_PowerArmor(SlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Slot* slot = &array->slots[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot* slot = &array->slots[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (slot != 0)
-            BGSInventoryItem_ctor(slot, context);
+            BGSInventoryItem_ctor(slot, aP0);
         ++slot;
     }
 }
@@ -7315,10 +7315,10 @@ struct ItemArrayOwner {
     Item16* items;
 };
 
-void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(ItemArrayOwner* owner, uint32_t startIndex, uint32_t count, void* aP0, void* aP1)
+void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(ItemArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-    Item16* item = &owner->items[startIndex];
-    for (uint32_t i = 0; i < count; ++i) {
+    Item16* item = &owner->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         if (item != 0) {
             BGSInventoryItem_ctor_Stack(item, aP0, aP1);
         }
@@ -7352,15 +7352,15 @@ struct PointerArray {
 };
 
 // Finds the index of the slot whose object pointer matches the key's, or -1.
-int Find_NiAVObject_BSScrapArrayAllocator_NiAVObject(PointerArray* array, LookupKey* key)
+int Find_NiAVObject_BSScrapArrayAllocator_NiAVObject(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < arArray->size; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
-        if (*slot == key->object)
+        const void** slot = arArray->items + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -7393,12 +7393,12 @@ struct List
 };
 
 // Visits every entry until the visitor returns something other than 1, and returns that.
-uint32_t List::BSTArray_ForEach_QueueAddonsFunctor(Visitor* visitor)
+uint32_t List::BSTArray_ForEach_QueueAddonsFunctor(Visitor* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *this)
     {
-        result = QueueAddonsFunctor_operator_call(visitor, &entry);
+        result = QueueAddonsFunctor_operator_call(functor, &entry);
         if (result != 1)
         {
             break;
@@ -7472,14 +7472,14 @@ struct Array
     LocalArmorAddon* end() const { return empty() ? 0 : pData + uiSize; }
 };
 
-ForEachResult Array::BSTArray_ForEach_SetAddonTextureDegradeFunctor(SetAddonTextureDegradeFunctor& arFunctor) const
+ForEachResult Array::BSTArray_ForEach_SetAddonTextureDegradeFunctor(SetAddonTextureDegradeFunctor& functor) const
 {
     ForEachResult eResult = kContinue;
     LocalArmorAddon* pIter = begin();
     LocalArmorAddon* pEnd = end();
     for (; pIter != pEnd; ++pIter)
     {
-        eResult = arFunctor(*pIter);
+        eResult = functor(*pIter);
         if (eResult != kContinue)
             break;
     }
@@ -7656,10 +7656,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_037cda40
 
@@ -7683,11 +7683,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_053df561_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_053df561_operator_call(context, &entry);
+        result = PowerArmor_lambda_053df561_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -7730,10 +7730,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_053df561
 
@@ -8033,14 +8033,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0c015b9e(Visitor* visitor)
+uint32_t ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0c015b9e(Visitor* functor)
 {
     Element* element = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     uint32_t result = 1;
     while (element != end)
     {
-        result = visitor->PowerArmor_lambda_0c015b9e_operator_call(element);
+        result = functor->PowerArmor_lambda_0c015b9e_operator_call(element);
         if (result != 1)
             break;
         ++element;
@@ -8073,14 +8073,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_6da538b7(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_lambda_6da538b7(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->PowerArmor_lambda_6da538b7_operator_call(element);
+        result = functor->PowerArmor_lambda_6da538b7_operator_call(element);
         if (result != 1)
             break;
     }
@@ -8252,10 +8252,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_d6afe4bd
 
@@ -8299,7 +8299,7 @@ struct ItemList
     int BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea51c(Visitor* visitor);
 };
 
-int ItemList::BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea51c(Visitor* visitor)
+int ItemList::BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea51c(Visitor* functor)
 {
     Item** it = begin();
     Item** last = end();
@@ -8307,9 +8307,9 @@ int ItemList::BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea5
     for (; it != last; ++it)
     {
         Item* item = *it;
-        Packet packet = { visitor->first, visitor->cancel, visitor->third, &item };
+        Packet packet = { functor->first, functor->cancel, functor->third, &item };
         BGSKeywordForm_ForEachKeyword_lambda_0eff4c80(&item->handler, &packet);
-        result = *visitor->cancel == 0;
+        result = *functor->cancel == 0;
         if (result != 1)
             break;
     }
@@ -8342,12 +8342,12 @@ public:
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_lambda_c8558838(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_lambda_c8558838(ItemVisitor* functor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
     {
-        result = visitor->PowerArmor_lambda_c8558838_operator_call(item);
+        result = functor->PowerArmor_lambda_c8558838_operator_call(item);
         if (result != 1)
             break;
     }
@@ -8375,11 +8375,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_53e9ad93_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_53e9ad93(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_53e9ad93(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_53e9ad93_operator_call(context, &entry);
+        result = PowerArmor_lambda_53e9ad93_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -8407,11 +8407,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_6471e187_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_6471e187_operator_call(context, &entry);
+        result = PowerArmor_lambda_6471e187_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -8454,10 +8454,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6471e187
 
@@ -8512,7 +8512,7 @@ void BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, It
 void ActorEquipManager_UnequipObject(InventoryManager* manager, Actor* actor, ObjectInstance* instance, uint32_t count,
                   void* extra, int32_t slot, bool silent, bool force, bool playSound, bool defer, void* request);
 
-uint32_t BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(const ItemArray* items, Visitor* visitor)
+uint32_t BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(const ItemArray* items, Visitor* functor)
 {
     const uint32_t count = items->count;
     ItemForm** begin = 0;
@@ -8526,7 +8526,7 @@ uint32_t BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(c
         ItemIterator& cursor = current;
         ObjectInstance instance;
         BGSObjectInstance_ctor_TESForm(&instance, *cursor, 0);
-        ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, visitor->target->actor, &instance, 1,
+        ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, functor->target->actor, &instance, 1,
                      0, -1, false, true, false, false, 0);
         ItemInstanceData* data = instance.data;
         if (data && !_InterlockedDecrement(&data->references))
@@ -8542,10 +8542,10 @@ void BSReadWriteLock_LockForRead(void*);
 void BSTScatterTableBase_ForEachImpl_lambda_8b84efe2(void*, void*);
 void BSReadWriteLock_UnlockRead(void*);
 
-void LoadedReferenceMap_ForEach_lambda_8b84efe2(void* apArg1, void* apArg2)
+void LoadedReferenceMap_ForEach_lambda_8b84efe2(void* apArg1, void* arFunctor)
 {
     BSReadWriteLock_LockForRead(apArg1);
-    BSTScatterTableBase_ForEachImpl_lambda_8b84efe2((uint8_t*)apArg1 + 0x10, apArg2);
+    BSTScatterTableBase_ForEachImpl_lambda_8b84efe2((uint8_t*)apArg1 + 0x10, arFunctor);
     if (apArg1 != 0)
     {
         BSReadWriteLock_UnlockRead(apArg1);
@@ -8579,10 +8579,10 @@ inline int Visit(Element* element, void** context) {
 }
 
 // Visits each element; stops at the first result other than 1.
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(ElementList* list, void** context) {
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(ElementList* list, void** functor) {
     int result = 1;
     for (Element& element : *list) {
-        result = Visit(&element, context);
+        result = Visit(&element, functor);
         if (result != 1) {
             break;
         }
@@ -8635,10 +8635,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_41933b2e
 
@@ -8660,7 +8660,7 @@ struct InventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Visits every inventory entry until the visitor asks to stop; returns the visitor's last answer.
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach  src: PDB 1.10.155
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(const InventoryItemArray& items, const InventoryItemVisitor& visitor)
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(const InventoryItemArray& items, const InventoryItemVisitor& functor)
 {
     unsigned int count = items.size;
     BGSInventoryItem* itemEnd = nullptr;
@@ -8671,7 +8671,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(cons
     }
     int result = 1;
     while (item != itemEnd) {
-        result = PowerArmor_lambda_9b45627d_operator_call((__int64)&visitor, (__int64)item);
+        result = PowerArmor_lambda_9b45627d_operator_call((__int64)&functor, (__int64)item);
         if (result != 1)
             break;
         ++item;
@@ -8724,10 +8724,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9b45627d
 
@@ -8915,10 +8915,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9fb7a8de(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9fb7a8de(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9fb7a8de
 
@@ -8953,13 +8953,13 @@ inline uint32_t VisitIfActive(HeapItem10Visitor** visitor, HeapItem10* item)
 
 // src: reasoned name (one instance of a filtered walk template). Visits the taking-part items while the visitor
 // answers 1 and returns the last answer (1 when nothing stopped it).
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4(HeapItem10Array* array, HeapItem10Visitor** visitor)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4(HeapItem10Array* array, HeapItem10Visitor** functor)
 {
     HeapItem10* it = array->size == 0 ? 0 : array->data;
     HeapItem10* end = array->size == 0 ? 0 : array->data + array->size;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = VisitIfActive(visitor, it);
+        result = VisitIfActive(functor, it);
         if (result != 1) {
             break;
         }
@@ -9006,11 +9006,11 @@ struct LockHolder
 };
 
 // Passes the entry to the registry while holding the owner's lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_76959bb4(void* entry)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_76959bb4(void* arFunctor)
 {
     LockHolder holder;
     holder.Enter(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4(reinterpret_cast<Registry*>(&DataA_pBuffer), entry);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4(reinterpret_cast<Registry*>(&DataA_pBuffer), arFunctor);
     holder.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_76959bb4
@@ -9046,13 +9046,13 @@ inline uint32_t VisitIfActive(HeapItem10Visitor** visitor, HeapItem10* item)
 
 // src: reasoned name (one instance of a filtered walk template). Visits the taking-part items while the visitor
 // answers 1 and returns the last answer (1 when nothing stopped it).
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95(HeapItem10Array* array, HeapItem10Visitor** visitor)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95(HeapItem10Array* array, HeapItem10Visitor** functor)
 {
     HeapItem10* it = array->size == 0 ? 0 : array->data;
     HeapItem10* end = array->size == 0 ? 0 : array->data + array->size;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = VisitIfActive(visitor, it);
+        result = VisitIfActive(functor, it);
         if (result != 1) {
             break;
         }
@@ -9105,10 +9105,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_cbfb5b95
 
@@ -9276,10 +9276,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_58ed5df1
 
@@ -9322,14 +9322,14 @@ struct FormList
     LocalBSTArray<TESForm*> kForms;
 };
 
-int BSTArray_ForEach_lambda_a24e71df(FormList* apList, void** apContext)
+int BSTArray_ForEach_lambda_a24e71df(FormList* apList, void** functor)
 {
     LocalBSTArray<TESForm*>::iterator it = apList->kForms.begin();
     LocalBSTArray<TESForm*>::iterator end = apList->kForms.end();
     for (; it != end; ++it) {
         TESForm* pCurrent = *it;
         bool bFlag = false;
-        LambdaContext kContext = { &pCurrent, &bFlag, *apContext };
+        LambdaContext kContext = { &pCurrent, &bFlag, *functor };
         LocalBSTArray<TESForm*>& kAll = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[0];
         LocalBSTArray<TESForm*>::iterator jt = kAll.begin();
         LocalBSTArray<TESForm*>::iterator jend = kAll.end();
@@ -9454,11 +9454,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_0d312ab5_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_0d312ab5_operator_call(context, &entry);
+        result = PowerArmor_lambda_0d312ab5_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -9510,10 +9510,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0d312ab5
 
@@ -9537,11 +9537,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_e4c18245_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4c18245(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4c18245(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_e4c18245_operator_call(context, &entry);
+        result = PowerArmor_lambda_e4c18245_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -9593,10 +9593,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_eaddc55d
 
@@ -9620,11 +9620,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_f59a42b8_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_f59a42b8_operator_call(context, &entry);
+        result = PowerArmor_lambda_f59a42b8_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -9676,10 +9676,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_f59a42b8
 
@@ -9715,14 +9715,14 @@ struct ItemArray_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_
     int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(Visitor_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a& visit);
 };
 
-int ItemArray_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(Visitor_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a& visit)
+int ItemArray_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(Visitor_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a& functor)
 {
     Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a* it = begin();
     Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a* last = end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = visit(it);
+        result = functor(it);
         if (result != 1)
             break;
     }
@@ -9774,10 +9774,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_fdcdf72a
 
@@ -9801,11 +9801,11 @@ struct EntryArray {
 uint32_t PowerArmor_lambda_fde4714d_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(EntryArray* entries, void* context)
+uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = PowerArmor_lambda_fde4714d_operator_call(context, &entry);
+        result = PowerArmor_lambda_fde4714d_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -9857,10 +9857,10 @@ struct BGSInventoryList {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList::ForEach(LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(reinterpret_cast<LockedContainer*>(container), visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_fde4714d
 
@@ -9916,14 +9916,14 @@ struct CheckOutfitKeywordFunctor
     }
 };
 
-VisitResult BSTArray_ForEach_PowerArmor(const FormArray* forms, CheckOutfitKeywordFunctor& visitor)
+VisitResult BSTArray_ForEach_PowerArmor(const FormArray* forms, CheckOutfitKeywordFunctor& functor)
 {
     Form** current = forms->Begin();
     Form** end = forms->End();
     VisitResult result = Continue;
     for (; current != end; ++current)
     {
-        result = visitor.Visit(*current);
+        result = functor.Visit(*current);
         if (result != Continue)
             break;
     }
@@ -10096,13 +10096,13 @@ ActorValue* BSTSingletonImplicit_ActorValue_QInstance();          // ActorValue:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // TESDataHandler::singleton (src: CommonLibF4 id 711558)
 int PowerArmor_lambda_2fc8e0af_operator_call(Visitor* visitor, ActorValueInfo* info);
 
-void ActorValue_ForEachActorValue_lambda_2fc8e0af(Visitor* visitor, int32_t type)
+void ActorValue_ForEachActorValue_lambda_2fc8e0af(Visitor* arFunctor, int32_t aeType)
 {
-    if (type == kCondition)
+    if (aeType == kCondition)
     {
         for (ActorValueInfo* info : BSTSingletonImplicit_ActorValue_QInstance()->conditionActorValues)
         {
-            if (info && !PowerArmor_lambda_2fc8e0af_operator_call(visitor, info))
+            if (info && !PowerArmor_lambda_2fc8e0af_operator_call(arFunctor, info))
                 return;
         }
     }
@@ -10111,9 +10111,9 @@ void ActorValue_ForEachActorValue_lambda_2fc8e0af(Visitor* visitor, int32_t type
         for (TESForm* form : BSTSingletonSDMBase_pinstanceS_TESDataHandler->formArrays[kAVIF])
         {
             ActorValueInfo* info = static_cast<ActorValueInfo*>(form);
-            if (info && (type == kAnyType || info->avType == type) && !info->IsFlagSet(1))
+            if (info && (aeType == kAnyType || info->avType == aeType) && !info->IsFlagSet(1))
             {
-                if (!PowerArmor_lambda_2fc8e0af_operator_call(visitor, info))
+                if (!PowerArmor_lambda_2fc8e0af_operator_call(arFunctor, info))
                     return;
             }
         }
@@ -10211,10 +10211,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(object, &holderPtr);
@@ -10231,10 +10231,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_16dcd331(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_16dcd331(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(object, &holderPtr);
@@ -10251,10 +10251,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_b13e0143(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_b13e0143(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(object, &holderPtr);
@@ -10271,10 +10271,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(object, &holderPtr);
@@ -10615,7 +10615,7 @@ struct InventoryState
 extern "C" BGSInventoryItem* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(void* array, const BGSInventoryItem* item);
 
 // src: PDB 1.10.155
-uint32_t TESContainer_ForEachContainerObject_lambda_4115239c(TESContainer* list, InventoryState* state)
+uint32_t TESContainer_ForEachContainerObject_lambda_4115239c(TESContainer* list, InventoryState* arFunc)
 {
     uint32_t index = 0;
     uint32_t next = 1;
@@ -10628,7 +10628,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_4115239c(TESContainer* list,
             if (entry != nullptr)
             {
                 int32_t itemIndex = entry->i_count;
-                BGSInventoryItem* ritem = state->ritem;
+                BGSInventoryItem* ritem = arFunc->ritem;
                 ritem->pObject = entry->pObj;
                 Stack* stack = ritem->spStackData;
                 if (stack != nullptr)
@@ -10637,8 +10637,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_4115239c(TESContainer* list,
                         itemIndex = static_cast<int32_t>(next);
                     stack->count = static_cast<uint32_t>(itemIndex);
                 }
-                if (state->ritem->pObject->cFormType == 0x1d)
-                    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(*state->output, state->ritem);
+                if (arFunc->ritem->pObject->cFormType == 0x1d)
+                    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(*arFunc->output, arFunc->ritem);
             }
             ++index;
         } while (index < static_cast<uint32_t>(list->uiNumContainerObjects));
@@ -10973,12 +10973,12 @@ struct TESContainer
     VisitStatus ForEachContainerObject(EntryVisitor* visitor);
 };
 
-VisitStatus TESContainer::ForEachContainerObject(EntryVisitor* visitor)
+VisitStatus TESContainer::ForEachContainerObject(EntryVisitor* arFunc)
 {
     VisitStatus status = Continue;
     for (uint32_t index = 0; index < uiNumContainerObjects; ++index)
     {
-        status = EntryVisitor::Visit(pContainerObjectsA[index], visitor);
+        status = EntryVisitor::Visit(pContainerObjectsA[index], arFunc);
         if (status != Continue)
             index = uiNumContainerObjects;
     }
@@ -11033,11 +11033,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_50683bdc(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_50683bdc(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -11103,12 +11103,12 @@ struct TESContainer
 };
 
 // Points the cursor at each entry's node in turn and runs the visitor on it until the visitor stops.
-int TESContainer::TESContainer_ForEachContainerObject_lambda_79eb443c(VisitClosure& closure)
+int TESContainer::TESContainer_ForEachContainerObject_lambda_79eb443c(VisitClosure& arFunc)
 {
     int result = 1;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
-        result = closure(pContainerObjectsA[i]);
+        result = arFunc(pContainerObjectsA[i]);
         if (result != 1)
             i = uiNumContainerObjects;
     }
@@ -11163,11 +11163,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_126c710e(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_126c710e(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -11222,11 +11222,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_99958991(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_99958991(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -11281,11 +11281,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_bbf2af62(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_bbf2af62(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -11581,11 +11581,11 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_c3f739a5(TESContainer* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_c3f739a5(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], holder);
+        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
         if (result != 1)
             index = list->uiNumContainerObjects;
     }
@@ -11708,7 +11708,7 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t PowerArmor_lambda_24d552ec_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 {
     EntryList* list = owner->list;
     if (!list)
@@ -11719,7 +11719,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (PowerArmor_lambda_24d552ec_operator_call(visitor, it.p) != 1)
+            if (PowerArmor_lambda_24d552ec_operator_call(arFunctor, it.p) != 1)
                 break;
         }
     }
@@ -11777,7 +11777,7 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t PowerArmor_lambda_8a9b1853_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 {
     EntryList* list = owner->list;
     if (!list)
@@ -11788,7 +11788,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (PowerArmor_lambda_8a9b1853_operator_call(visitor, it.p) != 1)
+            if (PowerArmor_lambda_8a9b1853_operator_call(arFunctor, it.p) != 1)
                 break;
         }
     }
@@ -11846,7 +11846,7 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t PowerArmor_lambda_e1854635_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 {
     EntryList* list = owner->list;
     if (!list)
@@ -11857,7 +11857,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (PowerArmor_lambda_e1854635_operator_call(visitor, it.p) != 1)
+            if (PowerArmor_lambda_e1854635_operator_call(arFunctor, it.p) != 1)
                 break;
         }
     }
@@ -11915,7 +11915,7 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t FindPowerArmorUnwearablesConditionFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 {
     EntryList* list = owner->list;
     if (!list)
@@ -11926,7 +11926,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (FindPowerArmorUnwearablesConditionFunctor_operator_call(visitor, it.p) != 1)
+            if (FindPowerArmorUnwearablesConditionFunctor_operator_call(arFunctor, it.p) != 1)
                 break;
         }
     }
@@ -12073,9 +12073,9 @@ struct TESDataHandler {
 };
 
 // Visits every non-null item of one list until the visitor returns 0.
-void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_14c69e20(int list, ListItemVisitor* visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_14c69e20(int aeType, ListItemVisitor* arFunc)
 {
-    ItemArray& a = lists[list];
+    ItemArray& a = lists[aeType];
     ListItem** it = 0;
     if (a.size) {
         it = (ListItem**)a.data;
@@ -12085,7 +12085,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_14c69e20(int list, 
         end = (ListItem**)a.data + a.size;
     }
     for (; it != end; ++it) {
-        if (*it && !visitor->PowerArmor_lambda_14c69e20_operator_call(*it)) {
+        if (*it && !arFunc->PowerArmor_lambda_14c69e20_operator_call(*it)) {
             break;
         }
     }
@@ -12108,10 +12108,10 @@ struct TESDataHandler {
 
 int PowerArmor_lambda_5211d430_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && PowerArmor_lambda_5211d430_operator_call(context, item) == 0) {
+        if (item != nullptr && PowerArmor_lambda_5211d430_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -12141,14 +12141,14 @@ struct TESDataHandler
     void ForEachFormOfType(int listIndex, void* visitor);
 };
 
-void TESDataHandler::ForEachFormOfType(int listIndex, void* visitor)
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {
-    ItemList& list = lists[listIndex];
+    ItemList& list = lists[aeType];
     Item** it = list.begin();
     Item** last = list.end();
     for (; it != last; ++it)
     {
-        if (*it && !PowerArmor_lambda_2bab55ca_operator_call(visitor, *it))
+        if (*it && !PowerArmor_lambda_2bab55ca_operator_call(arFunc, *it))
             break;
     }
 }
@@ -12195,14 +12195,14 @@ struct Query {
 int PowerArmor_lambda_2fc8e0af_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_6ab38106(TESDataHandler* owner, int index, Query* query) {
-    for (Item* item : owner->lists[index]) {
+void TESDataHandler_ForEachFormOfType_lambda_6ab38106(TESDataHandler* owner, int aeType, Query* arFunc) {
+    for (Item* item : owner->lists[aeType]) {
         if (item) {
-            int kind = *query->wanted;
+            int kind = *arFunc->wanted;
             if (kind == 10 || item->kind == kind) {
                 bool disabled = ((item->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (PowerArmor_lambda_2fc8e0af_operator_call(query->target, item) == 0)
+                    if (PowerArmor_lambda_2fc8e0af_operator_call(arFunc->target, item) == 0)
                         break;
                 }
             }
@@ -12468,9 +12468,9 @@ struct TESDataHandler {
 };
 
 // src: PC_PDB_2019 0x1409da510
-void TESDataHandler::ForEachFormOfType(int index, Context* context)
+void TESDataHandler::ForEachFormOfType(int aeType, Context* arFunc)
 {
-    const Entry& rArray = entries[index];
+    const Entry& rArray = entries[aeType];
     Element** begin = rArray.begin();
     Element** end = rArray.end();
 
@@ -12480,13 +12480,13 @@ void TESDataHandler::ForEachFormOfType(int index, Context* context)
         if (element == 0)
             continue;
 
-        uint32_t code = context->criteria->code;
+        uint32_t code = arFunc->criteria->code;
         if (code != 10 && element->kind != code)
             continue;
         if ((bool)((element->flags >> 1) & 1))
             continue;
 
-        Source* source = context->source;
+        Source* source = arFunc->source;
         uint32_t position = *source->index;
         float value = source->holder->values[position];
         if (!(value > 0.0f))
@@ -12756,22 +12756,22 @@ struct Context {
 void* PowerArmor_GetFrameKeyword();
 bool TESObjectREFR_WornHasKeyword(void* a, void* b);
 
-void BGSKeywordForm_ForEachKeyword_lambda_310473cb(BGSKeywordForm* container, Context* context)
+void BGSKeywordForm_ForEachKeyword_lambda_310473cb(BGSKeywordForm* container, Context* arFunc)
 {
     for (uint32_t i = 0; i < container->uiNumKeywords; ++i) {
         void* item = container->pKeywordsA[i];
-        if (item != PowerArmor_GetFrameKeyword() && TESObjectREFR_WornHasKeyword(context->outPtr, item)) {
-            *context->srcPtr = *context->flagPtr;
-            *context->flag = 1;
+        if (item != PowerArmor_GetFrameKeyword() && TESObjectREFR_WornHasKeyword(arFunc->outPtr, item)) {
+            *arFunc->srcPtr = *arFunc->flagPtr;
+            *arFunc->flag = 1;
         }
-        if (*context->flag)
+        if (*arFunc->flag)
             i = container->uiNumKeywords;
     }
 
     void* current = container->GetDefaultKeyword();
-    if (current != 0 && current != PowerArmor_GetFrameKeyword() && TESObjectREFR_WornHasKeyword(context->outPtr, current)) {
-        *context->srcPtr = *context->flagPtr;
-        *context->flag = 1;
+    if (current != 0 && current != PowerArmor_GetFrameKeyword() && TESObjectREFR_WornHasKeyword(arFunc->outPtr, current)) {
+        *arFunc->srcPtr = *arFunc->flagPtr;
+        *arFunc->flag = 1;
     }
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_310473cb
@@ -12795,7 +12795,7 @@ struct Cls_c {
     uint16_t unk_c0;
 };
 
-extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(Cls* self, Cls_b* other)
+extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(Cls* self, Cls_b* aFunc)
 {
     uint32_t i = 0;
     if (self->unk08 <= i) {
@@ -12805,12 +12805,12 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(Cls* 
         uint16_t* data = self->data;
         uint16_t v = data[i];
         uint64_t rdi = BGSKeyword_GetTypedKeywordByIndex(2, v);
-        Cls_c* p = *reinterpret_cast<Cls_c**>(other->unk00);
+        Cls_c* p = *reinterpret_cast<Cls_c**>(aFunc->unk00);
         uint64_t rax = BGSKeyword_GetTypedKeywordByIndex(2, p->unk_c0);
         if (rdi == rax) {
-            *other->flag = 1;
+            *aFunc->flag = 1;
         }
-        if (*other->flag != 0) {
+        if (*aFunc->flag != 0) {
             break;
         }
         ++i;
@@ -12916,10 +12916,10 @@ struct TableOwner {
 bool BGSMod_Attachment_Mod_TryAttach3DRecurse(FormRecord* record, void* a, int c, void* b);
 void BGSObjectInstanceExtra_AddMod(void* a, FormRecord* record, int b, uint8_t c, uint8_t d);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(void* object, void* contextPtr)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(void* object, void* arFunctor)
 {
     TableOwner* owner = (TableOwner*)object;
-    Context** context = (Context**)contextPtr;
+    Context** context = (Context**)arFunctor;
     RecordTable* table = owner->table;
     if (table == 0)
         return;
@@ -13019,7 +13019,7 @@ extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
 extern int PowerArmor_lambda_b13e0143_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanceExtra* self, Context** context)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanceExtra* self, Context** arFunctor)
 {
     Source* source = self->pValues;
     if (!source)
@@ -13054,7 +13054,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanc
         Item* item = &items[index];
         Object* object = BGSObjectInstanceExtra_GetModFromID(item->id);
         if (object) {
-            Context* current = *context;
+            Context* current = *arFunctor;
             if (!item->skip && (!*current->flags || !(static_cast<bool>(object->flags >> 7 & 1)))) {
                 if (!PowerArmor_lambda_b13e0143_operator_call(current->target, object, item->arg))
                     return;
@@ -13208,7 +13208,7 @@ extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
 extern int PowerArmor_lambda_16dcd331_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(BGSObjectInstanceExtra* self, Context** context)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(BGSObjectInstanceExtra* self, Context** arFunctor)
 {
     Source* source = self->pValues;
     if (!source)
@@ -13243,7 +13243,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(BGSObjectInstanc
         Item* item = &items[index];
         Object* object = BGSObjectInstanceExtra_GetModFromID(item->id);
         if (object) {
-            Context* current = *context;
+            Context* current = *arFunctor;
             if (!item->skip && (!*current->flags || !(static_cast<bool>(object->flags >> 7 & 1)))) {
                 if (!PowerArmor_lambda_16dcd331_operator_call(current->target, object, item->arg))
                     return;
@@ -13360,14 +13360,14 @@ struct BGSInventoryItem {
 
 // Walks a chain of nodes, counting those whose low flag bits are clear
 // until a node with one of those bits set is reached or the chain ends.
-int BGSInventoryItem::ForEachStack(int** counter) {
+int BGSInventoryItem::ForEachStack(int** arFunctor) {
     int result = 1;
     Stack* node = spStackData;
     do {
         if (!node) break;
         bool b = (node->flags & 7) != 0;
         if (!b) {
-            ++**counter;
+            ++**arFunctor;
         }
         node = node->next;
         result = !b;
@@ -13406,7 +13406,7 @@ struct Lambda
 extern "C" bool ExtraDataList_CompareListForContainer(void*, void*);
 extern "C" char* BGSInventoryItem_GetStackAt(BGSInventoryItem*, unsigned int);
 
-int BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(BGSInventoryItem* self, Lambda* fn)
+int BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(BGSInventoryItem* self, Lambda* arFunctor)
 {
     int r = 1;
     Stack* s = self->spStackData;
@@ -13414,22 +13414,22 @@ int BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(BGSInventoryItem* self, Lambda
     {
         if (!s)
             break;
-        if (*fn->pList && ExtraDataList_CompareListForContainer(*fn->pList, s->extra))
+        if (*arFunctor->pList && ExtraDataList_CompareListForContainer(*arFunctor->pList, s->extra))
         {
-            *fn->pFlag = 0;
+            *arFunctor->pFlag = 0;
         }
         else
         {
-            char* st = BGSInventoryItem_GetStackAt(fn->item, 0);
+            char* st = BGSInventoryItem_GetStackAt(arFunctor->item, 0);
             if (*(unsigned int*)(st + 0x20) > 1)
             {
-                *fn->pCount = 0;
-                *fn->pFlag = 0;
+                *arFunctor->pCount = 0;
+                *arFunctor->pFlag = 0;
             }
         }
-        if (*fn->pFlag == 1)
-            ++*fn->pCount;
-        r = *fn->pFlag;
+        if (*arFunctor->pFlag == 1)
+            ++*arFunctor->pCount;
+        r = *arFunctor->pFlag;
         s = s->next;
     } while (r == 1);
     return r;
@@ -14110,14 +14110,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSScrapArray_TESForm_ctor_uint(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSScrapArray_TESForm_ctor_uint(ScrapArray8* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSScrapArray_TESForm_ctor_uint
@@ -14134,14 +14134,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSScrapArray_TESObjectARMO_ctor(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSScrapArray_TESObjectARMO_ctor(ScrapArray8* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSScrapArray_TESObjectARMO_ctor
@@ -14158,14 +14158,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 16-byte items.
-ScrapArray10* BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_ctor(ScrapArray10* array, uint32_t count)
+ScrapArray10* BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_ctor(ScrapArray10* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 0x10);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 0x10);
     return array;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_ctor
@@ -14208,14 +14208,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSTArray_TESForm_BSScrapArrayAllocator_ctor_uint(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSTArray_TESForm_BSScrapArrayAllocator_ctor_uint(ScrapArray8* array, uint32_t aiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_ctor_uint
@@ -14232,14 +14232,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSTArray_TESObjectARMO_BSScrapArrayAllocator_ctor(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSTArray_TESObjectARMO_BSScrapArrayAllocator_ctor(ScrapArray8* array, uint32_t aiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ctor
@@ -14262,13 +14262,13 @@ struct ScrapEntryArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Constructs an empty scrap-heap array with room reserved for count entries.
-ScrapEntryArray* ScrapEntryArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_ctor(uint32_t count) {
+ScrapEntryArray* ScrapEntryArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize) {
     heap = 0;
     data = 0;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(ScrapArrayEntry));
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(ScrapArrayEntry));
     return this;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_ctor
@@ -14286,12 +14286,12 @@ bool BSTArrayBase_InitialReserve(uint32_t* count, BSTArrayAllocatorFunctor<BSTAr
                    uint32_t capacity, uint32_t elementSize);
 
 // Constructs the array, then reserves room for capacity entries of 16 bytes.
-EntryArray* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint(EntryArray* array, uint32_t capacity)
+EntryArray* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint(EntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->size);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(&array->size, &allocator, capacity, 16);
+    BSTArrayBase_InitialReserve(&array->size, &allocator, aiReserveSize, 16);
     return array;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint
@@ -14324,13 +14324,13 @@ struct FindPowerArmorUnwearablesConditionFunctor
     bool     flag;   // 0x30
 };
 
-FindPowerArmorUnwearablesConditionFunctor* FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditionFunctor_ctor(void* x, void* y, bool f)
+FindPowerArmorUnwearablesConditionFunctor* FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditionFunctor_ctor(void* apCondition, void* apActor, bool abNot)
 {
-    a = x;
-    b = y;
+    a = apCondition;
+    b = apActor;
     range.Clear();
     BSTArrayBase_ctor(member);
-    flag = f;
+    flag = abNot;
     return this;
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_ctor
@@ -14765,9 +14765,9 @@ uint64_t TESObjectARMA_GetBipedTESModel(uint64_t, uint32_t);
 uint64_t TESObjectARMA_GetBipedTESModel1stPerson(uint64_t, uint32_t);
 uint64_t DemandAndSetTextureDegrade(uint64_t, uint32_t);
 
-bool SetAddonTextureDegradeFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+bool SetAddonTextureDegradeFunctor_operator_call(uint64_t arg1, uint64_t arArmorAddon)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arArmorAddon + 0x8);
     if (!(value101 == 0)) {
         const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1);
         const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(value101, value221);
@@ -14963,14 +14963,14 @@ struct ScrapArray {
 };
 
 // Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
+uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
         void** slot = &static_cast<void**>(array->allocator.data)[index];
         if (slot) {
-            *slot = *element;
+            *slot = *aValue;
         }
     }
     return index;
@@ -14999,7 +14999,7 @@ struct Elem2_8
 	unsigned __int64 u0;
 };
 
-unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor(Object* apThis, Arg1* amValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -15007,7 +15007,7 @@ unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = apArg1->u0;
+	v1->u0 = amValue->u0;
 	}
 	return r0;
 }
@@ -15029,7 +15029,7 @@ struct LocalBSTArray {
     void* allocator;
 };
 
-extern "C" uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(LocalBSTArray* self, void* src)
+extern "C" uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(LocalBSTArray* self, void* aValue)
 {
     struct {
         void* vtable;
@@ -15042,7 +15042,7 @@ extern "C" uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(LocalBST
     if (index != 0xFFFFFFFFU) {
         uint8_t* p = reinterpret_cast<uint8_t*>(self->data) + (static_cast<uint64_t>(index) << 4);
         if (p != nullptr) {
-            BGSInventoryItem_ctor(p, src);
+            BGSInventoryItem_ctor(p, aValue);
         }
     }
     return index;
@@ -15096,10 +15096,10 @@ public:
     void BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -15122,10 +15122,10 @@ public:
     void BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -15189,10 +15189,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve
 
@@ -15210,10 +15210,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve
 
@@ -15231,10 +15231,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TESObjectARMO(uint32_t count)
+void Array::BSTArray_InitialReserve_TESObjectARMO(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 16);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
 }
 }   // namespace ns_BSTArray_InitialReserve_TESObjectARMO
 
@@ -15246,10 +15246,10 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve {
 extern "C" void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
                               uint32_t count, uint32_t itemSize);
 
-void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve(BSTArrayHeapAllocator* p, uint32_t count)
+void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve(BSTArrayHeapAllocator* p, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(p);
-    BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(p + 1), functor, count, 0x10);
+    BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(p + 1), functor, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve
 
@@ -15262,9 +15262,9 @@ struct StateChangeEvent {
 void PowerArmor_ResetModLimbConditionActorValues(void* sink);
 
 // src: reasoned name (event sink: refreshes when the event's state is 2, then continues dispatch)
-uint32_t ProcessStateChangeEvent(void* sink, const StateChangeEvent* event)
+uint32_t ProcessStateChangeEvent(void* sink, const StateChangeEvent* akEvent)
 {
-    if (event->state == 2)
+    if (akEvent->state == 2)
         PowerArmor_ResetModLimbConditionActorValues(sink);
     return 0;
 }
@@ -15409,9 +15409,9 @@ struct FindPowerArmorUnwearablesConditionFunctor {
 void BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc(Member* member, Arg** arg);
 
 // Hands the member a copy of the argument by address.
-void FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditionFunctor_QueueAllFound(Arg* arg)
+void FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditionFunctor_QueueAllFound(Arg* arQueueFunctor)
 {
-    Arg* copy = arg;
+    Arg* copy = arQueueFunctor;
     BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc(&FoundDataA, &copy);
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_QueueAllFound
@@ -15432,24 +15432,24 @@ struct FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool FloatArrayScrap::SetSize(uint32_t newSize)
+bool FloatArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, 4  /* sizeof(float) */);
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, 4  /* sizeof(float) */);
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -15484,8 +15484,8 @@ struct Stack {
 // The extra-data removal this functor tails into.
 bool ExtraDataList_RemoveLevelItemExtra(ExtraDataList*);
 
-bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* c) {
-    return ExtraDataList_RemoveLevelItemExtra(c->spExtra);
+bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
+    return ExtraDataList_RemoveLevelItemExtra(arStack->spExtra);
 }
 }   // namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl
 

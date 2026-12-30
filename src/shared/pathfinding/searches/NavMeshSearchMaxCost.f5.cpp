@@ -220,23 +220,23 @@ public:
 };
 // src: PC_PDB_2019 0x14078c250
 bool NavMeshSearchMaxCost::BuildNodePath(
-    const BSFastNavmeshTriLocation &aStartNode,
-    BSPathingLocation &arGoalLocation,
-    BSScrapArray<BSFastNavmeshTriLocation> &arPath,
-    BSScrapArray<BSFastNavmeshEdgeHandle> &arLinks) {
-  StartNode.mesh = aStartNode.mesh;
-  StartNode.triangle = aStartNode.triangle;
-  StartNode.position.Copy(aStartNode.position);
-  arPath.clear();
-  arLinks.clear();
+    const BSFastNavmeshTriLocation &arStartNode,
+    BSPathingLocation &arOptimalLocation,
+    BSScrapArray<BSFastNavmeshTriLocation> &arReturnNodeArray,
+    BSScrapArray<BSFastNavmeshEdgeHandle> &arReturnLinkArray) {
+  StartNode.mesh = arStartNode.mesh;
+  StartNode.triangle = arStartNode.triangle;
+  StartNode.position.Copy(arStartNode.position);
+  arReturnNodeArray.clear();
+  arReturnLinkArray.clear();
   AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(this);
-  if ((arGoalLocation.uiFlags & 2) <= 0u) {
+  if ((arOptimalLocation.uiFlags & 2) <= 0u) {
     FindTriangleForLocationTraversableFilter filter(
         rCurrentRequest.traversalFlags, 0, 64.f);
-    if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&arGoalLocation, filter)) {
+    if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&arOptimalLocation, filter)) {
       BSNavmesh *spgoalMesh = 0;
       unsigned short usgoalTri;
-      if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arGoalLocation, &spgoalMesh, usgoalTri)) {
+      if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arOptimalLocation, &spgoalMesh, usgoalTri)) {
         GoalNode.mesh = spgoalMesh;
         GoalNode.triangle = usgoalTri;
         const BSNavmesh::Vertex *vertices = spgoalMesh->pVertices;
@@ -253,13 +253,13 @@ bool NavMeshSearchMaxCost::BuildNodePath(
     }
   }
   float cost = (StartNode.position - GoalNode.position).Length();
-  void *first = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(this, aStartNode.Key(), aStartNode, 0, cost);
+  void *first = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(this, arStartNode.Key(), arStartNode, 0, cost);
   if (!pStartAStarNode)
     pStartAStarNode = first;
   BSNavmeshSearchMaxCostFilters filters(rCurrentRequest, rHighLevelSolution,
                                         rBadNodes, fMaxDist);
   pFilters = &filters;
-  bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(this, &arPath, &arLinks, false);
+  bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(this, &arReturnNodeArray, &arReturnLinkArray, false);
   pFilters = 0;
   return result;
 }

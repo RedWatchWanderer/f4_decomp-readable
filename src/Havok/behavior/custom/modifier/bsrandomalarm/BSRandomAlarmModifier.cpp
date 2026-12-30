@@ -79,15 +79,15 @@ struct BSRandomAlarmModifier {
 
 // Initialises the random alarm modifier.  src: RTTI (BSRandomAlarmModifier)
 BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(BSRandomAlarmModifier* self,
-                                     hkFinishLoadedObjectFlag arg)
+                                     hkFinishLoadedObjectFlag flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, arg.m_finishing);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
 
     self->m_uFlags30 |= 2;
     self->m_pVTable = BSRandomAlarmModifier_vftable;
     self->m_uField74 = 0;
 
-    if (arg.m_finishing)
+    if (flag.m_finishing)
         self->m_ucField43 = 0x82;
 
     return self;
@@ -224,19 +224,19 @@ struct BSRandomAlarmModifier
 
 // Copies the modifier.
 // src: reasoned name
-BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self, const BSRandomAlarmModifier* aOther, void* aUnused)
+BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self, const BSRandomAlarmModifier* mod, void* aUnused)
 {
-    hkbNode_ctor(self, aOther);
+    hkbNode_ctor(self, mod);
     self->m_pVtable = hkbModifier_vftable;
-    self->m_uc50 = aOther->m_uc50;
+    self->m_uc50 = mod->m_uc50;
     self->m_pVtable = BSRandomAlarmModifier_vftable;
-    self->m_i58 = aOther->m_i58;
-    self->m_i5C = aOther->m_i5C;
-    self->m_i60 = aOther->m_i60;
+    self->m_i58 = mod->m_i58;
+    self->m_i5C = mod->m_i5C;
+    self->m_i60 = mod->m_i60;
     self->m_p68 = NULL;
-    AssignPtr(&self->m_p68, aOther->m_p68);
-    self->m_uc70 = aOther->m_uc70;
-    self->m_i74 = aOther->m_i74;
+    AssignPtr(&self->m_p68, mod->m_p68);
+    self->m_uc70 = mod->m_uc70;
+    self->m_i74 = mod->m_i74;
     self->m_uiFlags30 |= 2;
     return self;
 }
@@ -339,10 +339,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f72a00
-float BSRandomAlarmModifier::ChooseNewRandomNumber(const hkbContext& context)
+float BSRandomAlarmModifier::ChooseNewRandomNumber(const hkbContext& arContext)
 {
     float alarmTime = real_3f800000;
-    const hkbBehaviorGraph* behavior = context.getRootBehavior();
+    const hkbBehaviorGraph* behavior = arContext.getRootBehavior();
     hkPseudoRandomGenerator* random = behavior ? behavior->getPseudoRandomGenerator() : nullptr;
     if (random && m_minTime >= 0.0f && m_maxTime >= 0.0f && !(m_minTime > m_maxTime))
         alarmTime = random->getRandRange(m_minTime, m_maxTime);

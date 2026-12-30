@@ -33,9 +33,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbEvaluateExpressionModifier(Object* apArg1)
+void cleanupLoadedObjecthkbEvaluateExpressionModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifier
 
@@ -62,8 +62,8 @@ public:
 
 void* getDefaulthkbEvaluateExpressionModifierName()
 {
-    hkbEvaluateExpressionModifier data(hkFinishLoadedObjectFlag(false));
-    return data.m_name;
+    hkbEvaluateExpressionModifier u(hkFinishLoadedObjectFlag(false));
+    return u.m_name;
 }
 }   // namespace ns_getVtablehkbEvaluateExpressionModifier
 
@@ -99,9 +99,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbExpressionDataArray(Object* apArg1)
+void cleanupLoadedObjecthkbExpressionDataArray(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbExpressionDataArray
 
@@ -127,11 +127,11 @@ struct hkbExpressionData {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkbExpressionData(hkbExpressionData* table, int count)
+void hkArrayUtil_destruct_hkbExpressionData(hkbExpressionData* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkStringPtr_dtor(&table->entries[index]);
+        hkStringPtr_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkbExpressionData

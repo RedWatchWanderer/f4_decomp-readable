@@ -753,30 +753,30 @@ bool AnimationClipDataSingleton::ReadSubgraphDataHelper(BSResourceNiBinaryStream
                                                         _FILETIME const& arSavedTimeC, bool abShouldStoreC, bool abAlwaysInMemoryC,
                                                         bool abShouldBoundAnimationsLinkC)
 {
-    char line[1024];
-    arFileToReadFrom.GetLine(line, 1024, '\n');
-    BSStringUtilities::Rstrip(line);
-    const unsigned int uiVersion = atoi(&line[1]);
+    char readData[1024];
+    arFileToReadFrom.GetLine(readData, 1024, '\n');
+    BSStringUtilities::Rstrip(readData);
+    const unsigned int uiVersion = atoi(&readData[1]);
 
-    BSFixedString animationFilepath;
+    BSFixedString rootGraphForData;
     BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> subgraphAnimationMapping;
     if (uiVersion >= 4)
     {
-        SaveLoadBinaryHelpers_LoadFixedString(arFileToReadFrom, animationFilepath);
+        SaveLoadBinaryHelpers_LoadFixedString(arFileToReadFrom, rootGraphForData);
         unsigned int numSubgraphDataMapping = 0;
         arFileToReadFrom.Read(&numSubgraphDataMapping, sizeof(numSubgraphDataMapping));
         subgraphAnimationMapping.Reserve(numSubgraphDataMapping);
         for (unsigned int i = 0; i < numSubgraphDataMapping; ++i)
         {
             BSFixedString animationName;
-            BSFixedString subgraphName;
+            BSFixedString animationFilepath;
             SaveLoadBinaryHelpers_LoadFixedString(arFileToReadFrom, animationName);
-            SaveLoadBinaryHelpers_LoadFixedString(arFileToReadFrom, subgraphName);
-            subgraphAnimationMapping.Insert(animationName, subgraphName);
+            SaveLoadBinaryHelpers_LoadFixedString(arFileToReadFrom, animationFilepath);
+            subgraphAnimationMapping.Insert(animationName, animationFilepath);
         }
     }
 
-    BSScrapArray<AnimBoundDataTemp> readData;
+    BSScrapArray<AnimBoundDataTemp> tempBoundAnimationDataA;
     // The store flag has no observable effect here. Copying it releases its
     // parameter slot for reuse by the mapping loop and annotation sorter.
     const bool shouldStore = abShouldStoreC;
@@ -784,13 +784,13 @@ bool AnimationClipDataSingleton::ReadSubgraphDataHelper(BSResourceNiBinaryStream
     if (arFileToReadFrom)
     {
         if (uiVersion >= 3)
-            ReadBoundAnimDataBinary(uiVersion, arFileToReadFrom, readData);
+            ReadBoundAnimDataBinary(uiVersion, arFileToReadFrom, tempBoundAnimationDataA);
         else
-            ReadBoundAnimDataPlainText(uiVersion, arFileToReadFrom, readData);
+            ReadBoundAnimDataPlainText(uiVersion, arFileToReadFrom, tempBoundAnimationDataA);
 
         if (uiVersion <= 3)
         {
-            for (AnimBoundDataTemp& rData : readData)
+            for (AnimBoundDataTemp& rData : tempBoundAnimationDataA)
             {
                 TupleUtils::FirstObjectSortingFunctor<float, BSFixedString> sorter;
                 ArrayQuickSort(rData.annotationsA, sorter);
@@ -798,15 +798,15 @@ bool AnimationClipDataSingleton::ReadSubgraphDataHelper(BSResourceNiBinaryStream
         }
 
         bResult = true;
-        BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> boundAnimationDataA(readData.size);
+        BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> boundAnimationDataA(tempBoundAnimationDataA.size);
         BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> spboundAnimationData;
-        for (AnimBoundDataTemp& rData : readData)
+        for (AnimBoundDataTemp& rData : tempBoundAnimationDataA)
         {
             if (AddBoundAnimationDataHelper(rData.animationName, rData.fOffset, rData.positionsA, rData.rotationsA, rData.annotationsA, false, true,
                                             abShouldBoundAnimationsLinkC, spboundAnimationData))
                 boundAnimationDataA.Add(spboundAnimationData);
         }
-        AddSubgraphDataHelper(arIdentifierC, animationFilepath, subgraphAnimationMapping, boundAnimationDataA, arSavedTimeC, abAlwaysInMemoryC,
+        AddSubgraphDataHelper(arIdentifierC, rootGraphForData, subgraphAnimationMapping, boundAnimationDataA, arSavedTimeC, abAlwaysInMemoryC,
                               abShouldBoundAnimationsLinkC);
     }
     return bResult;

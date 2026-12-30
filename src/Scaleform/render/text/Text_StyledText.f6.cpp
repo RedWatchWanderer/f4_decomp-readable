@@ -113,11 +113,11 @@ public:
 };
 // src: PC_PDB_2019 0x1422756a0
 template<class T> size_t Format(const MsgFormat::Sink& result, const char* fmt, const T& v1) {
-    MsgFormat format(result);
-    format.Parse(fmt);
-    format.FormatD1(v1);
-    format.FinishFormatD();
-    return format.resultSize;
+    MsgFormat parsed_format(result);
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FinishFormatD();
+    return parsed_format.resultSize;
 }
 template size_t Format<StringLH>(const MsgFormat::Sink&, const char*, const StringLH&);
 }

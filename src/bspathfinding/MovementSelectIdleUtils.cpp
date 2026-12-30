@@ -72,9 +72,9 @@ struct IMovementSelectIdle {
 };
 
 // Calls the object's fourth virtual function with its three arguments and the member at +0x28 of BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS.
-void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* first, void* second, void* third)
+void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC)
 {
-    object->Run(first, second, third, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
+    object->Run(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
 }
 }   // namespace ns_IMovementSelectIdle_PlayIdle
 
@@ -242,35 +242,35 @@ static inline float ScaledLength(const float* values, __m128 mask)
 }
 
 bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
-    ObjectA* state,
-    IMovementSelectIdle& selector,
-    ObjectB* query,
-    ObjectC* data,
-    float speed,
-    float maxDistance,
-    float targetDistance,
+    ObjectA* arStateC,
+    IMovementSelectIdle& arSelectIdleInterface,
+    ObjectB* arPathFollowingInterfaceC,
+    ObjectC* arMovementDataC,
+    float afDeceleration,
+    float afDistanceToGoal,
+    float afSpeedAtGoal,
     bool flag1,
     bool flag2,
-    IdleResultMovementData& result)
+    IdleResultMovementData& arResultData)
 {
-    MovementSelectIdleUtils::SelectClosestIdleToMovementSelectionData selection;
-    selection.rIdleSelectionMovementDataC = data;
-    selection.rStateC = state;
-    selection.pPathFollowingInterfaceC = query;
-    selection.fDistanceToGoalC = maxDistance;
-    selection.bCheckFinalHeadingC = flag1;
-    selection.bCheckFinalMovementRotationC = flag2;
+    MovementSelectIdleUtils::SelectClosestIdleToMovementSelectionData filter;
+    filter.rIdleSelectionMovementDataC = arMovementDataC;
+    filter.rStateC = arStateC;
+    filter.pPathFollowingInterfaceC = arPathFollowingInterfaceC;
+    filter.fDistanceToGoalC = afDistanceToGoal;
+    filter.bCheckFinalHeadingC = flag1;
+    filter.bCheckFinalMovementRotationC = flag2;
 
-    bool accepted = selector.SelectIdle(data, &selection, &result);
+    bool accepted = arSelectIdleInterface.SelectIdle(arMovementDataC, &filter, &arResultData);
     if (accepted)
     {
         __m128 mask = _mm_load_ps(DirectX_g_XMInfinity.m128_f32);
-        float lengthA = Length(&result.position[0], mask);
+        float lengthA = Length(&arResultData.position[0], mask);
         float outA = 0.0f;
-        float threshold = ScaledLength(&result.velocity[0], DirectX_g_XMInfinity);
-        float adjusted = maxDistance - lengthA;
+        float threshold = ScaledLength(&arResultData.velocity[0], DirectX_g_XMInfinity);
+        float adjusted = afDistanceToGoal - lengthA;
         float outB = threshold;
-        MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(speed, speed, threshold, targetDistance, adjusted, outA, outB, true);
+        MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(afDeceleration, afDeceleration, threshold, afSpeedAtGoal, adjusted, outA, outB, true);
         accepted = outB >= threshold;
     }
     return accepted;

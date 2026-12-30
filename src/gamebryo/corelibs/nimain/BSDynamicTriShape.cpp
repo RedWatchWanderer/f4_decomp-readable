@@ -113,30 +113,30 @@ public:
     void CopyMembers(BSDynamicTriShape* dst, NiCloningProcess& proc);
 };
 
-void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* dst, NiCloningProcess& proc) {
-    BSGeometry::CopyMembers(dst, proc);
-    if (dst->pRendererData != pRendererData) {
+void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* pkDest, NiCloningProcess& kCloning) {
+    BSGeometry::CopyMembers(pkDest, kCloning);
+    if (pkDest->pRendererData != pRendererData) {
         if (pRendererData) {
             IRendererResourceManager_pInstance->vf50(pRendererData);
         }
-        if (dst->pRendererData) {
-            IRendererResourceManager_pInstance->vf58(dst->pRendererData);
+        if (pkDest->pRendererData) {
+            IRendererResourceManager_pInstance->vf58(pkDest->pRendererData);
         }
-        BSGeometry_SetRendererData(dst, pRendererData);
+        BSGeometry_SetRendererData(pkDest, pRendererData);
     }
-    dst->TriangleCount = TriangleCount;
-    dst->VertexCount = VertexCount;
-    dst->SetDynamicDataSize(size_170);
+    pkDest->TriangleCount = TriangleCount;
+    pkDest->VertexCount = VertexCount;
+    pkDest->SetDynamicDataSize(size_170);
     lock_178.Lock(nullptr);
-    memcpy_s(dst->data_180, size_170, data_180, size_170);
+    memcpy_s(pkDest->data_180, size_170, data_180, size_170);
     lock_178.Unlock();
     NiObject* cloned = obj_188 ? obj_188->Clone() : nullptr;
-    NiObject* cur = dst->obj_188;
+    NiObject* cur = pkDest->obj_188;
     if (cur != cloned) {
         if (cloned) {
             _InterlockedIncrement(&cloned->refCount_08);
         }
-        dst->obj_188 = cloned;
+        pkDest->obj_188 = cloned;
         if (cur) {
             long c = _InterlockedDecrement(&cur->refCount_08);
             if (c == 0) {
@@ -587,15 +587,15 @@ struct BSDynamicTriShape {
     uint8_t unk190;
 };
 
-extern "C" void BSDynamicTriShape_SetDynamicDataSize(BSDynamicTriShape* self, uint32_t size)
+extern "C" void BSDynamicTriShape_SetDynamicDataSize(BSDynamicTriShape* self, uint32_t auiDynamicDataSize)
 {
-    if (size == self->uiDynamicDataSize) {
+    if (auiDynamicDataSize == self->uiDynamicDataSize) {
         return;
     }
     NiFree_NiMemoryDefines(self->pDynamicData);
-    void* mem = NiMalloc_uint64(size);
+    void* mem = NiMalloc_uint64(auiDynamicDataSize);
     self->pDynamicData = mem;
-    self->uiDynamicDataSize = size;
+    self->uiDynamicDataSize = auiDynamicDataSize;
     BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190);
     BSGraphics_Renderer_BuildDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190, self->uiDynamicDataSize);
 }
@@ -687,26 +687,26 @@ static inline int GetEyeDataFlag(uint64_t desc) {
     return (desc & 0x4000000000000000ULL) ? 1 : -1;
 }
 
-void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const float* pos, const float* eyeData, bool computeBound) {
+void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const float* apPositions, const float* apEyeData, bool abComputeBound) {
     self->lock.Lock();
     uint32_t stride = (uint32_t)(self->vertexDesc >> 2) & 0x3c;
     uint8_t* dst = self->dynamicData;
     bool hasEye = (GetEyeDataFlag(self->GetVertexDesc()) == 1);
-    if (pos) {
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)dst, stride, pos, 12, self->numVertices);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(dst + 2), stride, pos + 1, 12, self->numVertices);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(dst + 4), stride, pos + 2, 12, self->numVertices);
+    if (apPositions) {
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)dst, stride, apPositions, 12, self->numVertices);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(dst + 2), stride, apPositions + 1, 12, self->numVertices);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(dst + 4), stride, apPositions + 2, 12, self->numVertices);
     }
-    if (eyeData && hasEye) {
+    if (apEyeData && hasEye) {
         uint8_t* eyeDst = dst + ((uint32_t)(self->vertexDesc >> 34) & 0x3c);
         for (uint32_t i = 0; i < self->numVertices; ++i) {
-            memcpy_s(eyeDst, 4, eyeData, 4);
+            memcpy_s(eyeDst, 4, apEyeData, 4);
             eyeDst += stride;
-            eyeData += 1;
+            apEyeData += 1;
         }
     }
-    if (computeBound) {
-        self->bound.ComputeFromData(self->numVertices, (const NiPoint3*)pos);
+    if (abComputeBound) {
+        self->bound.ComputeFromData(self->numVertices, (const NiPoint3*)apPositions);
     }
     self->lock.Unlock();
 }
@@ -818,23 +818,23 @@ inline void UnlockVertices(BSSpinLock &spinLock) {
     _InterlockedDecrement(depth);
 }
 
-void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, NiColorA* first, NiColorA* second) {
+void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, NiColorA* apTexWeights1, NiColorA* apTexWeights2) {
   BSSpinLock_Lock(&mesh->lock, 0);
   unsigned char *data = mesh->pDynamicData;
   unsigned stride = static_cast<unsigned>((mesh->uiVertexDesc >> 2) & 60);
   unsigned offset = static_cast<unsigned>((mesh->uiVertexDesc >> 30) & 60);
-  if (first) {
+  if (apTexWeights1) {
     unsigned char *dest = data + offset;
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 0, stride, &first->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 1, stride, &first->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 2, stride, &first->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 3, stride, &first->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 0, stride, &apTexWeights1->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 1, stride, &apTexWeights1->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 2, stride, &apTexWeights1->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 3, stride, &apTexWeights1->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
   }
-  if (second) {
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 4 + offset, stride, &second->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 5 + offset, stride, &second->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 6 + offset, stride, &second->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 7 + offset, stride, &second->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+  if (apTexWeights2) {
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 4 + offset, stride, &apTexWeights2->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 5 + offset, stride, &apTexWeights2->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 6 + offset, stride, &apTexWeights2->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 7 + offset, stride, &apTexWeights2->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
   }
   UnlockVertices(mesh->lock);
 }

@@ -340,10 +340,10 @@ struct hkMemoryTrackStreamWriter
 
 void hkMemoryTrack_write(void*, void*, int);
 
-int hkMemoryTrackStreamWriter_write(hkMemoryTrackStreamWriter* apArg1, void* apArg2, int apArg3)
+int hkMemoryTrackStreamWriter_write(hkMemoryTrackStreamWriter* apArg1, void* mem, int size)
 {
-    hkMemoryTrack_write(apArg1->m_track, apArg2, apArg3);
-    return apArg3;
+    hkMemoryTrack_write(apArg1->m_track, mem, size);
+    return size;
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_write
 
@@ -365,14 +365,14 @@ struct hkMemoryTrackStreamReader
 
 extern unsigned char hkMemoryTrackStreamReader_vftable[];
 
-hkMemoryTrackStreamReader* hkMemoryTrackStreamReader_ctor(hkMemoryTrackStreamReader* apArg1, void* apArg2, int apArg3, bool apArg4)
+hkMemoryTrackStreamReader* hkMemoryTrackStreamReader_ctor(hkMemoryTrackStreamReader* apArg1, void* track, int t, bool unloadSectorsAfterRead)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_memType = apArg3;
+    apArg1->m_memType = t;
     apArg1->m0 = hkMemoryTrackStreamReader_vftable;
-    apArg1->m_track = apArg2;
+    apArg1->m_track = track;
     apArg1->m_overflowOffset = 0xffffffff;
-    apArg1->m_unloadSectorsAfterRead = apArg4;
+    apArg1->m_unloadSectorsAfterRead = unloadSectorsAfterRead;
     return apArg1;
 }
 }   // namespace ns_hkMemoryTrackStreamReader_ctor
@@ -822,14 +822,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_unsigned_char_clearAndDeallocate_hkArrayStreamWriter(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_unsigned_char_clearAndDeallocate_hkArrayStreamWriter(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -869,11 +869,11 @@ public:
 
 // src: PC_PDB_2019 0x1418e3660
 template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, e);
+	hkConstructElements(m_data + m_size, 1, t);
 	m_size++;
 }
 
@@ -984,11 +984,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

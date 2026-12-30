@@ -158,11 +158,11 @@ public:
 };
 
 // Advances the menu's movie by the frame time and counts the advance until the next render.  src: modding community (F4SE 0.6.23)
-void GameMenuBase::AdvanceMovie(float timeDelta, uint32_t currentTime)
+void GameMenuBase::AdvanceMovie(float afTimeDelta, uint32_t currentTime)
 {
     if (uiMovie) {
         _InterlockedIncrement(&advanceWithoutRenderCount);
-        uiMovie->Advance(timeDelta, 2, true);
+        uiMovie->Advance(afTimeDelta, 2, true);
         hasDoneFirstAdvanceMovie = true;
     }
 }
@@ -209,10 +209,10 @@ struct IMenu
     void DoAdvanceMovie(uint32_t context);
 };
 
-void IMenu::DoAdvanceMovie(uint32_t context)
+void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 {
     _InterlockedIncrement((long*)&AdvanceWithoutRenderCount);
-    pUIMovie->unknown0c0(context, 2, true);
+    pUIMovie->unknown0c0(afTimeDelta, 2, true);
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 
@@ -334,10 +334,10 @@ struct IMenu
 void Scaleform_GFx_Movie_GetVariable(unsigned __int64, void*);
 void SWFToCodeFunctionHandler_RegisterCodeObject(IMenu*, unsigned __int64, void*);
 
-void IMenu::SetMenuCodeObject(unsigned __int64 auiArg1)
+void IMenu::SetMenuCodeObject(unsigned __int64 arMovie)
 {
-	Scaleform_GFx_Movie_GetVariable(auiArg1, &k20);
-	SWFToCodeFunctionHandler_RegisterCodeObject(this, auiArg1, &k20);
+	Scaleform_GFx_Movie_GetVariable(arMovie, &k20);
+	SWFToCodeFunctionHandler_RegisterCodeObject(this, arMovie, &k20);
 }
 }   // namespace ns_IMenu_SetMenuCodeObject
 
@@ -520,13 +520,13 @@ struct Handle {
     }
 };
 
-extern "C" void IMenu_DisplayMenu(IMenu* self, bool enable)
+extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 {
     void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
         Handle* src = ((Handle*(*)(void*))(*(void***)obj)[26])(obj);
         Handle h(*src);
-        BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, enable && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
+        BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
         _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);
         Scaleform_Render_ContextImpl_RTHandle_dtor(&h);
     }
@@ -624,12 +624,12 @@ struct IMenu {
 };
 
 // Sets or clears the masked flags.
-void IMenu::IMenu_UpdateFlag(uint32_t mask, bool on)
+void IMenu::IMenu_UpdateFlag(uint32_t auiFlag, bool aOn)
 {
-    if (on)
-        uiMenuFlags |= mask;
+    if (aOn)
+        uiMenuFlags |= auiFlag;
     else
-        uiMenuFlags &= ~mask;
+        uiMenuFlags &= ~auiFlag;
 }
 }   // namespace ns_IMenu_UpdateFlag
 
@@ -670,9 +670,9 @@ public:
 };
 
 // Re-evaluates whether the menu passes the top-menu test after the menu stack changed, and reacts if that changed.  src: modding community (F4SE 0.6.23)
-void GameMenuBase::OnMenuStackChanged(const BSFixedString& menuName, bool onStack)
+void GameMenuBase::OnMenuStackChanged(const BSFixedString& arTopMenuName, bool abPassesTopMenuTest)
 {
-    bool passes = onStack || (menuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
+    bool passes = abPassesTopMenuTest || (arTopMenuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
     if (passesTopMenuTest != passes) {
         passesTopMenuTest = passes;
         OnMenuDisplayStateChanged();
@@ -1040,11 +1040,11 @@ struct ObjectPtr {
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const ObjectPtr& src)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (src.object)
+        Scaleform_RefCountImpl_AddRef(src.object);
+    object = src.object;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor

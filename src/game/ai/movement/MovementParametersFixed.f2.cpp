@@ -30,14 +30,14 @@ public:
     float fAngleAcceleration;
 };
 
-void MovementParametersFixed::Read(BSPathingStreamRead& stream)
+void MovementParametersFixed::Read(BSPathingStreamRead& arStream)
 {
-    stream.unknown008(fMaxSpeed);
-    stream.unknown008(fAcceleration);
-    stream.unknown008(fDeceleration);
-    stream.unknown008(MaxRotationSpeedMult_x);
-    stream.unknown008(MaxRotationSpeedMult_y);
-    stream.unknown008(MaxRotationSpeedMult_z);
+    arStream.unknown008(fMaxSpeed);
+    arStream.unknown008(fAcceleration);
+    arStream.unknown008(fDeceleration);
+    arStream.unknown008(MaxRotationSpeedMult_x);
+    arStream.unknown008(MaxRotationSpeedMult_y);
+    arStream.unknown008(MaxRotationSpeedMult_z);
     if (MaxRotationSpeedMult_x > 1.0f)
         MaxRotationSpeedMult_x = 1.0f;
     else if (MaxRotationSpeedMult_x < 0.0f)
@@ -50,5 +50,5 @@ void MovementParametersFixed::Read(BSPathingStreamRead& stream)
         MaxRotationSpeedMult_z = 1.0f;
     else if (MaxRotationSpeedMult_z < 0.0f)
         MaxRotationSpeedMult_z = 0.0f;
-    stream.unknown008(fAngleAcceleration);
+    arStream.unknown008(fAngleAcceleration);
 }

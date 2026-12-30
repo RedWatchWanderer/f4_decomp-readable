@@ -36,10 +36,10 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_19), kCallable(a) {}
 };
 
-void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }

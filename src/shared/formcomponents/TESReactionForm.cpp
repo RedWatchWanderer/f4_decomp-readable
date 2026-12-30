@@ -174,12 +174,12 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-void TESReactionForm::CopyComponent(BaseFormComponent* component)
+void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
     AllocationContextScope allocation;
     allocation.Enter(0x62);
 
-    TESReactionForm* source = dynamic_cast<TESReactionForm*>(component);
+    TESReactionForm* source = dynamic_cast<TESReactionForm*>(apCopyFC);
     if (source)
     {
         TESReactionForm_FreeReactionList();
@@ -335,7 +335,7 @@ struct TESReactionForm
 
 // Finds the lowest rank among the items the filter accepts (all of them without a filter), optionally returning
 // the object that has it. Returns 0 when nothing qualifies.
-int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** bestObject, bool (*filter)(void* object, void* context), void* context)
+int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool (*apfnFilter)(void* object, void* aiFilterData), void* aiFilterData)
 {
     int32_t best = 0x7FFFFFFF;
     for (RankedItemNode* node = &m_reactionList; node; node = node->next)
@@ -343,13 +343,13 @@ int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** bestObject, bo
         GROUP_REACTION* item = node->item;
         if (!item)
             break;
-        if (!filter || filter(item->pForm, context))
+        if (!apfnFilter || apfnFilter(item->pForm, aiFilterData))
         {
             if (item->iReaction < best)
             {
                 best = item->iReaction;
-                if (bestObject)
-                    *bestObject = item->pForm;
+                if (retForm)
+                    *retForm = item->pForm;
             }
         }
     }
@@ -377,18 +377,18 @@ struct TESReactionForm {
 };
 
 // Returns the highest priority accepted by the filter (0 when none) and its object.
-int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** best, PriorityFilter filter, void* context) {
+int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** retForm, PriorityFilter apfnFilter, void* aiFilterData) {
     int32_t highest = static_cast<int32_t>(0x80000000);
     for (PriorityNode* node = &m_reactionList; node; node = node->next) {
         GROUP_REACTION* entry = node->entry;
         if (!entry) {
             break;
         }
-        if (!filter || filter(entry->pForm, context)) {
+        if (!apfnFilter || apfnFilter(entry->pForm, aiFilterData)) {
             if (entry->iReaction > highest) {
                 highest = entry->iReaction;
-                if (best) {
-                    *best = entry->pForm;
+                if (retForm) {
+                    *retForm = entry->pForm;
                 }
             }
         }
@@ -416,9 +416,9 @@ struct TESReactionForm
     uint32_t GetReaction(TESForm* key);
 };
 
-uint32_t TESReactionForm::GetReaction(TESForm* key)
+uint32_t TESReactionForm::GetReaction(TESForm* apForm)
 {
-    if (key == nullptr)
+    if (apForm == nullptr)
         return 0;
     Link* link = &m_reactionList;
     while (link != nullptr)
@@ -426,7 +426,7 @@ uint32_t TESReactionForm::GetReaction(TESForm* key)
         GROUP_REACTION* node = link->node;
         if (node == nullptr)
             return 0;
-        if (node->pForm == key)
+        if (node->pForm == apForm)
             return node->iReaction;
         link = link->next;
     }
@@ -567,9 +567,9 @@ struct TESReactionForm
     uint32_t GetFactionCombatRelation(TESForm* key);
 };
 
-uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* key)
+uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* apForm)
 {
-    if (key == nullptr)
+    if (apForm == nullptr)
         return 0;
     Node* node = &m_reactionList;
     while (node != nullptr)
@@ -577,7 +577,7 @@ uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* key)
         GROUP_REACTION* entry = node->unknown000;
         if (entry == nullptr)
             return 0;
-        if (entry->pForm == key)
+        if (entry->pForm == apForm)
             return entry->iFightReaction;
         node = node->unknown008;
     }
@@ -811,12 +811,12 @@ struct TESReactionForm
     void TESReactionForm_RemoveReactionItem(GROUP_REACTION* key);
 };
 
-void TESReactionForm::TESReactionForm_RemoveReactionItem(GROUP_REACTION* key)
+void TESReactionForm::TESReactionForm_RemoveReactionItem(GROUP_REACTION* apRemove)
 {
     ScopedMemoryContext scope(0x62);
     for (Node* node = &m_reactionList; node; node = node->next)
     {
-        if (node->item == key)
+        if (node->item == apRemove)
         {
             Node* next = node->next;
             if (next)
@@ -962,10 +962,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -974,8 +974,8 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** source, Va
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -985,7 +985,7 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** source, Va
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_GROUP_REACTION_AddHead
 
@@ -1018,7 +1018,7 @@ struct ListNode
 typedef ListNode* (*NodeFactory)(void* item, void* context);
 
 // Appends item at the end of the list; the factory, when given, makes the new node.
-void BSSimpleList_GROUP_REACTION_AddTail(ListNode* list, void* const* item, NodeFactory factory, void* context)
+void BSSimpleList_GROUP_REACTION_AddTail(ListNode* list, void* const* item, NodeFactory apAllocateFn, void* apArg)
 {
     if (*item)
     {
@@ -1028,9 +1028,9 @@ void BSSimpleList_GROUP_REACTION_AddTail(ListNode* list, void* const* item, Node
 
         if (node->item)
         {
-            if (factory)
+            if (apAllocateFn)
             {
-                node->next = factory(*item, context);
+                node->next = apAllocateFn(*item, apArg);
             }
             else
             {
@@ -1066,7 +1066,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_GROUP_REACTION_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -1089,8 +1089,8 @@ void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeD
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_GROUP_REACTION_RemoveAll(second, 0);
@@ -1104,8 +1104,8 @@ void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeD
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_GROUP_REACTION_RemoveAll(node, 0);
@@ -1149,15 +1149,15 @@ struct ListNode
 };
 
 // Unlinks every node after this one, handing each to the callback or freeing it (with its own tail), then clears the item.
-void ListNode::BSSimpleList_GROUP_REACTION_RemoveAll(RemoveCallback callback, void* context)
+void ListNode::BSSimpleList_GROUP_REACTION_RemoveAll(RemoveCallback apDeallocateFn, void* apArg)
 {
     while (next)
     {
         ListNode* following = next->next;
         next->next = 0;
-        if (callback)
+        if (apDeallocateFn)
         {
-            callback(next, context);
+            apDeallocateFn(next, apArg);
         }
         else
         {
@@ -1195,7 +1195,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -1204,9 +1204,9 @@ void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback callbac
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

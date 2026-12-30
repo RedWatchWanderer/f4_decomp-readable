@@ -493,14 +493,14 @@ struct BGSSaveGameBuffer {
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
 
 // Appends count bytes, growing as needed.
-void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t count) {
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* apData, uint32_t auiSize) {
     uint32_t offset = iBufferPosition;
-    uint32_t end = offset + count;
+    uint32_t end = offset + auiSize;
     if (end > iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(this, end);
     }
     if (!pSaveLoadManager->readOnly) {
-        memcpy(Buffer + offset, source, count);
+        memcpy(Buffer + offset, apData, auiSize);
     }
     if (end > iBufferPosition) {
         iBufferPosition = end;
@@ -570,14 +570,14 @@ struct BGSSaveGameBuffer
 };
 
 // Appends the xyz part of each 16-byte point as a packed 12-byte point.
-void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points, uint32_t byteCount)
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* apData, uint32_t auiSize)
 {
-    uint32_t count = byteCount >> 4;
+    uint32_t count = auiSize >> 4;
     for (uint32_t i = 0; i < count; ++i)
     {
-        float x = points[i].x;
-        float y = points[i].y;
-        float z = points[i].z;
+        float x = apData[i].x;
+        float y = apData[i].y;
+        float z = apData[i].z;
         uint32_t newSize = iBufferPosition + 12;
         if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(newSize);
@@ -603,14 +603,14 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* self, const void* src, uint32_t offset, uint32_t count)
+extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* self, const void* apData, uint32_t aiSize, uint32_t aiPosition)
 {
-    uint32_t total = offset + count;
+    uint32_t total = aiSize + aiPosition;
     if (total > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, total);
     }
     if (pSaveLoadManager[0x3c] == 0) {
-        memcpy_2(static_cast<uint8_t*>(self->Buffer) + count, src, offset);
+        memcpy_2(static_cast<uint8_t*>(self->Buffer) + aiPosition, apData, aiSize);
     }
     if (total > self->iBufferPosition) {
         self->iBufferPosition = total;

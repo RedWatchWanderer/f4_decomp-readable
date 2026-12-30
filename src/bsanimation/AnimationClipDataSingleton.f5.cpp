@@ -151,49 +151,49 @@ static_assert(sizeof(BSTTuple<float,NiPoint3>)==16 && sizeof(BSTTuple<float,NiQu
 void BSTArray_ConstructItems_AnimBoundDataTemp(Animations*,unsigned,unsigned,const char*,float,Translations&,Rotations&,Events&);
 
 // src: PC_PDB_2019 0x141611860
-void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& file,Animations& output)
+void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& arAnimDataFile,Animations& arBoundAnimationDataA)
 {
     unsigned uinumAnimOffsets=0;
-    file.Read(uinumAnimOffsets);
-    output.AllocateSufficient(uinumAnimOffsets);
+    arAnimDataFile.Read(uinumAnimOffsets);
+    arBoundAnimationDataA.AllocateSufficient(uinumAnimOffsets);
     for (unsigned i=0;i<uinumAnimOffsets;++i) {
         BSFixedString animationName;
-        SaveLoadBinaryHelpers_LoadFixedString(file,animationName);
+        SaveLoadBinaryHelpers_LoadFixedString(arAnimDataFile,animationName);
         float animLength=0.0f;
-        file.Read(animLength);
+        arAnimDataFile.Read(animLength);
         int numTranslations=0;
-        file.Read(numTranslations);
+        arAnimDataFile.Read(numTranslations);
         Translations translationArray(numTranslations);
         for (int t=0;t<numTranslations;++t) {
             NiPoint3 vtrans(NiPoint3::ZERO.x,NiPoint3_ZERO_y,NiPoint3_ZERO_z);
             float time=0.0f;
-            file.Read(time);
-            file.Read(vtrans.x);
-            file.Read(vtrans.y);
-            file.Read(vtrans.z);
+            arAnimDataFile.Read(time);
+            arAnimDataFile.Read(vtrans.x);
+            arAnimDataFile.Read(vtrans.y);
+            arAnimDataFile.Read(vtrans.z);
             translationArray.Add(time,vtrans);
         }
         int numQuaternions=0;
-        file.Read(numQuaternions);
+        arAnimDataFile.Read(numQuaternions);
         Rotations quaternionArray(numQuaternions);
         for (int q=0;q<numQuaternions;++q) {
             NiQuaternion currentquat(NiQuaternion_IDENTITY,NiQuaternion_IDENTITY_m_fX,NiQuaternion_IDENTITY_m_fY,NiQuaternion_IDENTITY_m_fZ);
             float time=0.0f;
-            file.Read(time);
-            file.Read(currentquat.m_fX);
-            file.Read(currentquat.m_fY);
-            file.Read(currentquat.m_fZ);
-            file.Read(currentquat.m_fW);
+            arAnimDataFile.Read(time);
+            arAnimDataFile.Read(currentquat.m_fX);
+            arAnimDataFile.Read(currentquat.m_fY);
+            arAnimDataFile.Read(currentquat.m_fZ);
+            arAnimDataFile.Read(currentquat.m_fW);
             quaternionArray.Add(time,currentquat);
         }
         int numEvents=0;
-        file.Read(numEvents);
+        arAnimDataFile.Read(numEvents);
         Events eventA(numEvents);
         for (int e=0;e<numEvents;++e) {
             BSFixedString event;
             float time;
-            file.Read(time);
-            SaveLoadBinaryHelpers_LoadFixedString(file,event);
+            arAnimDataFile.Read(time);
+            SaveLoadBinaryHelpers_LoadFixedString(arAnimDataFile,event);
             eventA.AddEvent(time,event);
         }
         const float length=animLength;
@@ -209,9 +209,9 @@ void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& file,Animations&
                 quaternionArray.Clear();
         }
         const char* name=animationName.QString();
-        unsigned index=output.Append();
+        unsigned index=arBoundAnimationDataA.Append();
         if (index!=unsigned(-1))
-            BSTArray_ConstructItems_AnimBoundDataTemp(&output,index,1,name,length,translationArray,quaternionArray,eventA);
+            BSTArray_ConstructItems_AnimBoundDataTemp(&arBoundAnimationDataA,index,1,name,length,translationArray,quaternionArray,eventA);
     }
 }
 }   // namespace ns_ReadBoundAnimDataBinary
@@ -369,22 +369,22 @@ static __forceinline void addAnimation(const BSFixedString& animName,Animations&
 }
 
 // src: PC_PDB_2019 0x141611fc0
-void ReadBoundAnimDataPlainText(unsigned version, BSResourceNiBinaryStream& file, Animations& output)
+void ReadBoundAnimDataPlainText(unsigned aVersion, BSResourceNiBinaryStream& arAnimDataFile, Animations& arBoundAnimationDataA)
 {
     char readData[1024],animationName[1024];
-    file.GetLine(readData,1024,'\n');
+    arAnimDataFile.GetLine(readData,1024,'\n');
     unsigned count=atoi(readData);
-    output.AllocateSufficient(count);
+    arBoundAnimationDataA.AllocateSufficient(count);
     for (unsigned i=0;i<count;++i) {
-        file.GetLine(animationName,1024,'\n');
+        arAnimDataFile.GetLine(animationName,1024,'\n');
         BSStringUtilities::Rstrip(animationName);
-        file.GetLine(readData,1024,'\n');
+        arAnimDataFile.GetLine(readData,1024,'\n');
         float length=(float)atof(readData);
-        file.GetLine(readData,1024,'\n');
+        arAnimDataFile.GetLine(readData,1024,'\n');
         int numTranslations=atoi(readData);
         Translations translationArray(numTranslations);
         for (int t=0;t<numTranslations;++t) {
-            file.GetLine(readData,1024,'\n');
+            arAnimDataFile.GetLine(readData,1024,'\n');
             float time=(float)atof(readData);
             char* space=strchr(readData,' ');
             float x=(float)atof(space);
@@ -394,12 +394,12 @@ void ReadBoundAnimDataPlainText(unsigned version, BSResourceNiBinaryStream& file
             float z=(float)atof(space);
             translationArray.Add(time,NiPoint3(x,y,z));
         }
-        file.GetLine(readData,1024,'\n');
+        arAnimDataFile.GetLine(readData,1024,'\n');
         int numQuaternions=atoi(readData);
         Rotations quaternionArray(numQuaternions);
         for (int q=0;q<numQuaternions;++q) {
             NiQuaternion currentquat=NiQuaternion_IDENTITY;
-            file.GetLine(readData,1024,'\n');
+            arAnimDataFile.GetLine(readData,1024,'\n');
             float time=(float)atof(readData);
             char* space=strchr(readData,' ');
             currentquat.m_fX=(float)atof(space);
@@ -412,20 +412,20 @@ void ReadBoundAnimDataPlainText(unsigned version, BSResourceNiBinaryStream& file
             quaternionArray.Add(time,currentquat);
         }
         int numEvents=0;
-        if (version>1) {
-            file.GetLine(readData,1024,'\n');
+        if (aVersion>1) {
+            arAnimDataFile.GetLine(readData,1024,'\n');
             numEvents=atoi(readData);
         }
         Events eventA(numEvents);
         for (int e=0;e<numEvents;++e) {
-            file.GetLine(readData,1024,'\n');
+            arAnimDataFile.GetLine(readData,1024,'\n');
             BSStringUtilities::Rstrip(readData);
             float time=(float)atof(readData);
             char* space=strchr(readData,' ');
             BSFixedString event(space+1);
             eventA.AddEvent(time,event);
         }
-        addAnimation(BSFixedString(animationName),output,length,translationArray,quaternionArray,eventA);
+        addAnimation(BSFixedString(animationName),arBoundAnimationDataA,length,translationArray,quaternionArray,eventA);
     }
 }
 }   // namespace ns_ReadBoundAnimDataPlainText

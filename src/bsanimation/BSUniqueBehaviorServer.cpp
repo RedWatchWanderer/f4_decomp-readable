@@ -91,11 +91,11 @@ struct Manager;
 extern Manager* BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper;
 void UniqueBehaviorServerHelper_GetUniqueBehaviors(Manager* manager, void* argument) throw();
 
-void Submit(void* argument)
+void Submit(void* arBehaviorToMakeUniqueA)
 {
     MemoryContextScope scope(0x73);
     if (BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper)
-        UniqueBehaviorServerHelper_GetUniqueBehaviors(BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper, argument);
+        UniqueBehaviorServerHelper_GetUniqueBehaviors(BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper, arBehaviorToMakeUniqueA);
 }
 }   // namespace ns_UniqueBehaviorServer_GetUniqueBehaviors
 
@@ -120,11 +120,11 @@ struct Manager;
 extern Manager* BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper;
 void UniqueBehaviorServerHelper_ReturnBehaviors(Manager* manager, void* argument) throw();
 
-void Submit(void* argument)
+void Submit(void* arBehaviorToReturnA)
 {
     MemoryContextScope scope(0x73);
     if (BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper)
-        UniqueBehaviorServerHelper_ReturnBehaviors(BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper, argument);
+        UniqueBehaviorServerHelper_ReturnBehaviors(BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper, arBehaviorToReturnA);
 }
 }   // namespace ns_UniqueBehaviorServer_ReturnBehaviors
 
@@ -133,10 +133,10 @@ namespace ns_BSUniqueBehaviorServer_lambda_e8565f38_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSUniqueBehaviorServer_lambda_e8565f38_operator_call(unsigned int* apValue, void** appObject)
+bool BSUniqueBehaviorServer_lambda_e8565f38_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSUniqueBehaviorServer_lambda_e8565f38_operator_call
@@ -154,10 +154,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BSUniqueBehaviorServer_lambda_8a847760_operator_call(void* context, Entry** item)
+bool BSUniqueBehaviorServer_lambda_8a847760_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -175,10 +175,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl(ManagedObject* const& object)
+bool BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -407,18 +407,18 @@ extern __declspec(thread) unsigned int etMemContextS;
 void QueueWithOverflow_Push_hkbBehaviorGraph(void*, unsigned __int64);
 void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Arg2*, unsigned __int64);
 
-void IDDQueueCollection::AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2)
+void IDDQueueCollection::AddToQueue(unsigned __int64 aObject, Arg2* aQueue)
 {
 	unsigned char r0 = IsDeletingDefferred();
 	if ((unsigned char)r0)
 	{
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x7a;
-	QueueWithOverflow_Push_hkbBehaviorGraph(&apArg2->k80, auiArg1);
+	QueueWithOverflow_Push_hkbBehaviorGraph(&aQueue->k80, aObject);
 	etMemContextS = v0;
 	return;
 	}
-	CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(apArg2, auiArg1);
+	CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount
 
@@ -429,10 +429,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 }   // namespace ns_BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer
@@ -450,11 +450,11 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_hkbBehaviorGraph_BSIntToType(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_hkbBehaviorGraph_BSIntToType(Key** aData, int aInitialValue, Context* context)
 {
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
-    return handle.value;
+    Handle uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC.value;
 }
 }   // namespace ns_BSCRC32_CRC_hkbBehaviorGraph_BSIntToType
 
@@ -477,15 +477,15 @@ struct ScatterTable64 {
 };
 
 // src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry64* prev = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     ScatterTableEntry64* next = entry->next;
                     removed = true;
                     if (next == table->sentinel) {
@@ -530,15 +530,15 @@ struct PointerTable
     bool BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(Bucket* buckets, uint32_t hash, void* const& key);
 };
 
-bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(Bucket* buckets, uint32_t hash, void* const& key)
+bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(Bucket* apTable, uint32_t auiHashValue, void* const& arKey)
 {
     bool removed = false;
-    if (buckets)
+    if (apTable)
     {
-        Bucket* current = buckets + (size_t(capacity - 1) & hash);
+        Bucket* current = apTable + (size_t(capacity - 1) & auiHashValue);
         if (current->next)
         {
-            void* lookupKey = key;
+            void* lookupKey = arKey;
             Bucket* previous = 0;
             do
             {
@@ -592,21 +592,21 @@ struct SmallRefArray {
 };
 
 // Fills count slots from index with object, then drops the caller's reference.
-void BSTArray_ConstructItems_LoadedBehavior_hkRefPtr(SmallRefArray* array, uint32_t index, uint32_t count, hkReferencedObject** object) {
-    RefSlot* slot = &array->GetData()[index];
-    if (count) {
-        size_t remaining = count;
+void BSTArray_ConstructItems_LoadedBehavior_hkRefPtr(SmallRefArray* array, uint32_t aiStartIndex, uint32_t aiCount, hkReferencedObject** aP0) {
+    RefSlot* slot = &array->GetData()[aiStartIndex];
+    if (aiCount) {
+        size_t remaining = aiCount;
         do {
             if (slot) {
-                LoadedBehavior_ctor_hkbBehaviorGraph(slot, *object);
+                LoadedBehavior_ctor_hkbBehaviorGraph(slot, *aP0);
             }
             ++slot;
         } while (--remaining);
     }
-    if (*object) {
-        (*object)->removeReference();
+    if (*aP0) {
+        (*aP0)->removeReference();
     }
-    *object = 0;
+    *aP0 = 0;
 }
 }   // namespace ns_BSTArray_ConstructItems_hkRefPtr_hkbBehaviorGraph
 
@@ -627,13 +627,13 @@ struct Map {
     bool BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -643,7 +643,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer(Node* buckets, uint
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -665,14 +665,14 @@ struct Table {
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_2(Table* table, TableEntry* entries, uint32_t hash, void** key, uint32_t* result)
+bool BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_2(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
 {
     TableEntry* found = 0;
-    if (entries) {
-        TableEntry* node = &entries[(table->size - 1) & hash];
+    if (apTable) {
+        TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
         if (node && node->next) {
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -682,7 +682,7 @@ bool BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_2(Table* table, TableEnt
     }
     bool hit = found != 0;
     if (hit) {
-        *result = found->value;
+        *aValue = found->value;
     }
     return hit;
 }
@@ -698,7 +698,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_hkbBehaviorGraph_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_hkbBehaviorGraph_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -706,12 +706,12 @@ void BSTScatterTableBase_KillTable_hkbBehaviorGraph_BSTScatterTableHeapAllocator
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -738,7 +738,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -746,12 +746,12 @@ void BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper(PoolOwner* owner, 
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -792,21 +792,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -820,7 +820,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousV
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -832,7 +832,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousV
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -884,19 +884,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Construct(bucket, key, value, table->chainEnd);
+            Construct(bucket, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper(table, entries);
@@ -905,7 +905,7 @@ bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashTable* table, HashEn
                     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Construct(freeEntry, key, value, bucket->next);
+                        Construct(freeEntry, aKey, aValue, bucket->next);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -913,7 +913,7 @@ bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashTable* table, HashEn
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Construct(bucket, key, value, table->chainEnd);
+                        Construct(bucket, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -947,12 +947,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(table);
     }
 }
@@ -2115,15 +2115,15 @@ static inline void HkAddReference(void* p)
     }
 }
 
-int BSTObjectArena_Add_BSTSmartPointerHavokRefCount(Object3* apArg1, Object* apArg2)
+int BSTObjectArena_Add_BSTSmartPointerHavokRefCount(Object3* apArg1, Object* arElem)
 {
-    Object2* result = (Object2*)(BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount(apArg1, apArg2));
+    Object2* result = (Object2*)(BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount(apArg1, arElem));
     if (result != 0)
     {
-        result->m0 = apArg2->m0;
-        if (apArg2->m0 != 0)
+        result->m0 = arElem->m0;
+        if (arElem->m0 != 0)
         {
-            HkAddReference(apArg2->m0);
+            HkAddReference(arElem->m0);
         }
     }
     return apArg1->m30 - 1;
@@ -2151,11 +2151,11 @@ struct Owner {
 void QueueWithOverflow_Push_hkbBehaviorGraph(Member* member, void* arg);
 
 // Forwards to the member with the thread context set to 0x7a, restoring it afterwards.
-void Owner::CleanupQueue_Add_BehaviorGraphQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_BehaviorGraphQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x7a;
-    QueueWithOverflow_Push_hkbBehaviorGraph(&member, arg);
+    QueueWithOverflow_Push_hkbBehaviorGraph(&member, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_BehaviorGraphQueuePolicy
@@ -2222,7 +2222,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -2231,7 +2231,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRe
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -2530,12 +2530,12 @@ struct Context {
 void* BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount(void*);
 void BSTSmartPointer_operator_assign_hkbBehaviorGraph(void*, void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(void*, void*);
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount(Context* context, void* value)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount(Context* context, void* apObj)
 {
     void* item = BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount(&context->pool);
     if (!item)
         return false;
-    BSTSmartPointer_operator_assign_hkbBehaviorGraph(item, value);
+    BSTSmartPointer_operator_assign_hkbBehaviorGraph(item, apObj);
     BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(&context->collection, item);
     return true;
 }
@@ -2552,13 +2552,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage
 
@@ -2573,13 +2573,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper
 
@@ -2721,10 +2721,10 @@ struct Owner
     void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Shared** handle);
 };
 
-void Owner::CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Shared** handle)
+void Owner::CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Shared** aItem)
 {
     ScopedMemoryContext scope(0x7a);
-    Shared* p = *handle;
+    Shared* p = *aItem;
     if (p)
     {
         p->AddRef();
@@ -3000,7 +3000,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount(Object* apArg1, unsigned char apArg2)
+void BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount(Object* apArg1, unsigned char abFreeMemory)
 {
     if (apArg1->m28->m0 != 0)
     {
@@ -3010,7 +3010,7 @@ void BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount(Object* apArg1, unsi
     (*(__int64*)&apArg1->m28) += 8;
     if (apArg1->m28 >= (void*)&value->m800)
     {
-        BSTObjectArena_RemoveHeadPage_BSTSmartPointerHavokRefCount(apArg1, apArg2);
+        BSTObjectArena_RemoveHeadPage_BSTSmartPointerHavokRefCount(apArg1, abFreeMemory);
     }
     --apArg1->m30;
 }
@@ -3026,12 +3026,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage
 
@@ -3045,12 +3045,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper
 
@@ -3079,11 +3079,11 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelpe
 unsigned __int64 BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(void*);
 unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 
-void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(UniqueBehaviorServerHelper* apThis)
+void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(UniqueBehaviorServerHelper* apPtr)
 {
-	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
+	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apPtr->k48);
 	unsigned __int64 v0 = k482;
-	unsigned __int64 k182 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apThis->k18);
+	unsigned __int64 k182 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apPtr->k18);
 	unsigned __int64 v1 = k182;
 	BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper = 0;
 }
@@ -3099,10 +3099,10 @@ struct hkRefPtrArray {
 };
 
 // src: reasoned name (drops the references of count pointers from start, as their destructors do)
-void DestructReferences(hkRefPtrArray* array, unsigned int start, unsigned int count)
+void DestructReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    hkReferencedObject** pointers = array->data + start;
-    for (unsigned int i = 0; i < count; i++) {
+    hkReferencedObject** pointers = array->data + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++) {
         if (pointers[i])
             pointers[i]->removeReference();
     }
@@ -3120,12 +3120,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3150,12 +3150,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3191,10 +3191,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3203,7 +3203,7 @@ bool BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3216,7 +3216,7 @@ bool BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -3228,16 +3228,16 @@ extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_UniqueBehaviorServerHelper(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_UniqueBehaviorServerHelper(uint8_t* self, const uint64_t* aKey, uint32_t* aValue) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
         uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
         uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
         if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
+            uint64_t key = *aKey;
             do {
                 if (*reinterpret_cast<const uint64_t*>(cur) == key) {
                     found = cur;
@@ -3249,7 +3249,7 @@ bool BSTScatterTableBase_GetAtImpl_UniqueBehaviorServerHelper(uint8_t* self, con
     }
     bool ok = (found != nullptr);
     if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 8);
     }
     return ok;
 }
@@ -3316,15 +3316,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -3401,10 +3401,10 @@ struct Handle {
 void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_hkbBehaviorGraph_Hash(Context* context, Key** key)
+uint32_t BSTScatterTableDefaultHashPolicy_hkbBehaviorGraph_Hash(Context* context, Key** aKey)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hkbBehaviorGraph_Hash
@@ -3505,10 +3505,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve
 
@@ -3736,7 +3736,7 @@ void BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper()
 // @f4 0x14171ae20
 namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* self) { return (Obj*)(self + 0x800); }
+Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* apPage) { return (Obj*)(apPage + 0x800); }
 }   // namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph
 
 // @f4 0x14171ae30
@@ -3895,9 +3895,9 @@ bool CleanupQueue_ProcessNextItem_BehaviorGraphQueuePolicy()
 namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow {
 void BSTSmartPointer_operator_assign_hkbBehaviorGraph(void*);
 
-int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow(void*, void*, void* object)
+int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow(void*, void*, void* arProcessedItem)
 {
-    BSTSmartPointer_operator_assign_hkbBehaviorGraph(object);
+    BSTSmartPointer_operator_assign_hkbBehaviorGraph(arProcessedItem);
     return 0;
 }
 }   // namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow
@@ -3937,17 +3937,17 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void QueueWithOverflow_Push_hkbBehaviorGraph(Cls* self, void* value)
+extern "C" void QueueWithOverflow_Push_hkbBehaviorGraph(Cls* self, void* aItem)
 {
     void* item = BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount(self->unk800);
     if (item != nullptr) {
-        BSTSmartPointer_operator_assign_hkbBehaviorGraph(item, value);
+        BSTSmartPointer_operator_assign_hkbBehaviorGraph(item, aItem);
         BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(self->unk200, item);
         return;
     }
     RefCounted* rc = reinterpret_cast<RefCounted*>(self->unk_e00);
     BSSpinLock_Lock(rc, 0);
-    BSTObjectArena_Add_BSTSmartPointerHavokRefCount(self->unk_e08, value);
+    BSTObjectArena_Add_BSTSmartPointerHavokRefCount(self->unk_e08, aItem);
     if (rc != nullptr) {
         long old = rc->refCount;
         long val = old - 1;
@@ -4141,13 +4141,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable
 
@@ -4171,13 +4171,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_UniqueBehaviorServerHelper(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_UniqueBehaviorServerHelper(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_UniqueBehaviorServerHelper
 
@@ -4185,10 +4185,10 @@ void BSTHashMapBase_Remove_UniqueBehaviorServerHelper(UnkOwner* owner, uint64_t*
 namespace ns_BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage
 
@@ -4196,10 +4196,10 @@ uintptr_t BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKV
 namespace ns_BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper
 
@@ -4222,7 +4222,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -4235,7 +4235,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -4286,12 +4286,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t data, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(PointerTable* table, KeyEntry* entries, uint32_t hash, void* const& key, KeyCompare* compare);
 
 // Removes the entry for key; returns whether one was found.
-bool PointerTable::BSTScatterTableBase_RemoveImpl_UniqueBehaviorServerHelper(void* const& key)
+bool PointerTable::BSTScatterTableBase_RemoveImpl_UniqueBehaviorServerHelper(void* const& aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key), 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey), 0);
     KeyCompare compare;
-    return BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(this, entries, hash, key, &compare);
+    return BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(this, entries, hash, aKey, &compare);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_UniqueBehaviorServerHelper
 
@@ -4353,13 +4353,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hkbBehaviorGraph_BSTScatt
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -4369,7 +4369,7 @@ bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator(S
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -4378,7 +4378,7 @@ bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator(S
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -4403,13 +4403,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelpe
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -4419,7 +4419,7 @@ bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2(ScatterTable* table, S
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -4428,7 +4428,7 @@ bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2(ScatterTable* table, S
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -4444,13 +4444,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
@@ -4461,13 +4461,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer_2

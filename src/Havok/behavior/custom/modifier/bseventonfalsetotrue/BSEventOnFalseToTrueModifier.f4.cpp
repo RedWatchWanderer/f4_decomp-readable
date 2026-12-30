@@ -101,37 +101,37 @@ public:
     bool slot3ActivatedLastFrame;    // +0xa2
 };
 
-BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(const BSEventOnFalseToTrueModifier& o)
-    : hkbModifier(o)
+BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(const BSEventOnFalseToTrueModifier& arToCopy)
+    : hkbModifier(arToCopy)
 {
-    enableEvent1 = o.enableEvent1;
-    variableToTest1 = o.variableToTest1;
-    eventToSend1.id = o.eventToSend1.id;
+    enableEvent1 = arToCopy.enableEvent1;
+    variableToTest1 = arToCopy.variableToTest1;
+    eventToSend1.id = arToCopy.eventToSend1.id;
     eventToSend1.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.eventToSend1.payload.pntr;
+        hkReferencedObject* e = arToCopy.eventToSend1.payload.pntr;
         if (e)
             AddReference(e);
         if (eventToSend1.payload.pntr)
             RemoveReference(eventToSend1.payload.pntr);
         eventToSend1.payload.pntr = e;
-    }    enableEvent2 = o.enableEvent2;
-    variableToTest2 = o.variableToTest2;
-    eventToSend2.id = o.eventToSend2.id;
+    }    enableEvent2 = arToCopy.enableEvent2;
+    variableToTest2 = arToCopy.variableToTest2;
+    eventToSend2.id = arToCopy.eventToSend2.id;
     eventToSend2.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.eventToSend2.payload.pntr;
+        hkReferencedObject* e = arToCopy.eventToSend2.payload.pntr;
         if (e)
             AddReference(e);
         if (eventToSend2.payload.pntr)
             RemoveReference(eventToSend2.payload.pntr);
         eventToSend2.payload.pntr = e;
-    }    enableEvent3 = o.enableEvent3;
-    variableToTest3 = o.variableToTest3;
-    eventToSend3.id = o.eventToSend3.id;
+    }    enableEvent3 = arToCopy.enableEvent3;
+    variableToTest3 = arToCopy.variableToTest3;
+    eventToSend3.id = arToCopy.eventToSend3.id;
     eventToSend3.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.eventToSend3.payload.pntr;
+        hkReferencedObject* e = arToCopy.eventToSend3.payload.pntr;
         if (e)
             AddReference(e);
         if (eventToSend3.payload.pntr)

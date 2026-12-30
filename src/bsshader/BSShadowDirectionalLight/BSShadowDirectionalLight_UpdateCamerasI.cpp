@@ -764,16 +764,16 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     }
 
     // The light's axes. The direction follows the sun in steps that are blended over time.
-    NiPoint3A korthoZ = NiPoint3A(DirectX_g_XMZero);
+    NiPoint3A korthoX = NiPoint3A(DirectX_g_XMZero);
     NiPoint3A korthoY = NiPoint3A(DirectX_g_XMZero);
     // Q14: Take one reference to the light rotation for all three axes.
     const NiMatrix3& kLightRotation = spLight->GetWorldRotate();
-    korthoZ = kLightRotation.GetRow(2);
+    korthoX = kLightRotation.GetRow(2);
     korthoY = kLightRotation.GetRow(1);
-    NiPoint3A korthoX = NiPoint3A(DirectX_g_XMZero);
+    NiPoint3A korthoZ = NiPoint3A(DirectX_g_XMZero);
     // Q14: Reuse the axis vector for the normalized sun direction before processing the splits.
     kAxisVector = Normalize(kLightRotation.GetRow(0));
-    korthoX = kAxisVector;
+    korthoZ = kAxisVector;
     if (fSunUpdate >= 1.0f)
     {
         const float fDot = XMVectorGetX(XMVector3Dot(kSunVector, kAxisVector));
@@ -782,36 +782,36 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
             if (fDot < 1.0f - (1.0f - fCosSunUpdateThreshold) * 2.0f)
             {
                 // Q14: Store the current direction before copying it to the previous direction.
-                kSunVector = korthoX;
+                kSunVector = korthoZ;
                 kLastSunVector = kSunVector;
                 fSunUpdate = 1.0f;
             }
             else
             {
                 kLastSunVector = kSunVector;
-                kSunVector = korthoX;
+                kSunVector = korthoZ;
                 fSunUpdate = 0.0f;
             }
         }
         else
         {
-            korthoX = kSunVector;
+            korthoZ = kSunVector;
         }
     }
     if (fSunUpdate < 1.0f)
     {
         fSunUpdate += BSShaderManager_St_fTimerValues_3 / fSunShadowUpdateTime_uValue_str;
         fSunUpdate = Min(fSunUpdate, 1.0f);
-        korthoX = Normalize((kSunVector - kLastSunVector) * fSunUpdate + kLastSunVector);
+        korthoZ = Normalize((kSunVector - kLastSunVector) * fSunUpdate + kLastSunVector);
         if (fSunUpdate >= 1.0f)
             kLastSunVector = kSunVector;
     }
     const XMVECTOR kZero = XMVectorZero();
-    MakeLightBasis(korthoX, korthoZ, korthoY, kZero);
+    MakeLightBasis(korthoZ, korthoX, korthoY, kZero);
     NiMatrix3 kortholight;
-    kortholight.SetRows(korthoZ, korthoY, korthoX);
+    kortholight.SetRows(korthoX, korthoY, korthoZ);
     NiMatrix3 kprojrot;
-    kprojrot.SetRows(korthoX, korthoY, korthoZ);
+    kprojrot.SetRows(korthoZ, korthoY, korthoX);
 
     // Build the far corners first, then the near corners, relative to the view camera.
     // Q14: Use the frustum distances directly to preserve the address order on later map writes.
@@ -823,8 +823,8 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     // One camera that sees all cascades.
     float fMaxDistance = fCasterDistance;
     NiPoint3A kcampos(apViewCamera->GetWorldTranslate());
-    const NiPoint3A kprojpos = kcampos - korthoX * fMaxDistance;
-    spFullFrustumCamera->SetTranslate(kprojpos);
+    const NiPoint3A kshc = kcampos - korthoZ * fMaxDistance;
+    spFullFrustumCamera->SetTranslate(kshc);
     spFullFrustumCamera->SetRotate(kprojrot);
     // Q14: Extend the full frustum temporary through the function to retain its stack slot.
     const NiFrustum& kfullfrustum = NiFrustum(0.0f, 1.0f, 1.0f, 0.0f, 10.0f, fMaxDistance, true);
@@ -860,7 +860,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     unsigned int pahulloutput[8];
     BSUtilities_GenerateConvexHull2D(MemoryManager::Instance().GetThreadScrapHeap(), 8, pahullinput, uioutputCount, pahulloutput);
     NiFrustumPlanes kplanes;
-    BSShadowDirectionalLight_ComputeCullingPlanesFromHull(this, kplanes, kfrustCorners, pahulloutput, uioutputCount, korthoX, kcampos, kmaxpoint[2]);
+    BSShadowDirectionalLight_ComputeCullingPlanesFromHull(this, kplanes, kfrustCorners, pahulloutput, uioutputCount, korthoZ, kcampos, kmaxpoint[2]);
     pFullFrustumCullProc->SetCustomCullPlanes(kplanes);
     pFullFrustumCullProc->bCustomCullPlanes = true;
 
@@ -870,7 +870,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     NVGodrays::IsEnabled();
 
     // Bounds of each cascade in the light's space.
-    NiFrustum knfrustum(0.0f, 1.0f, 1.0f, 0.0f, 10.0f, fMaxDistance, true);
+    NiFrustum ksimpleinvFrustum(0.0f, 1.0f, 1.0f, 0.0f, 10.0f, fMaxDistance, true);
     NiPoint3A kfrustCornerOffsets[4];
     SetFrustumCorners(kfrustCornerOffsets, R, U, V, BSShadowLight_fSunShadowBlend);
     for (unsigned int i = 0; i < uiShadowMapCount; i++)
@@ -901,8 +901,8 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
             ktranslate.m128_f32[2] = fMaxDistance;
             ktranslate.m128_f32[3] = 0.0f;
         }
-        XMMATRIX kshc = XMMatrixTransformation(kzero, kzero, kscalexy, kzero, kzero, ktranslate);
-        lightproj = XMMatrixMultiply(lightproj, kshc);
+        XMMATRIX projoffset = XMMatrixTransformation(kzero, kzero, kscalexy, kzero, kzero, ktranslate);
+        lightproj = XMMatrixMultiply(lightproj, projoffset);
 
         // Q14: Keep the lower left overlap vector for both the near and far corners.
         const XMVECTOR kLowerLeft = kfrustCornerOffsets[3];
@@ -987,21 +987,21 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         // Q14: Reuse the top edge after setting the frustum. Read back the bottom edge first.
         // Q14: kbounds is our stack local. The PDB does not list it.
         float fTop = (splitbounds[i][1].y * 2.0f - 1.0f) * 10000.0f;
-        NiFrustum kbounds((splitbounds[i][0].x * 2.0f - 1.0f) * 10000.0f, (splitbounds[i][1].x * 2.0f - 1.0f) * 10000.0f,
+        NiFrustum knfrustum((splitbounds[i][0].x * 2.0f - 1.0f) * 10000.0f, (splitbounds[i][1].x * 2.0f - 1.0f) * 10000.0f,
             fTop, (splitbounds[i][0].y * 2.0f - 1.0f) * 10000.0f, fMapNear, fMapFar, true);
-        pCamera->SetViewFrustum(kbounds);
-        pCamera->SetTranslate(kprojpos);
+        pCamera->SetViewFrustum(knfrustum);
+        pCamera->SetTranslate(kshc);
         pCamera->SetRotate(kprojrot);
         NiCamera_SetViewPort(pCamera, NiRect<float>(0.0f, 1.0f, 1.0f, 0.0f));
 
         // World units per texel, rounded so that the grid of texels is the same from frame to frame.
-        float fRight = kbounds.m_fRight;
+        float fRight = knfrustum.m_fRight;
         // Q14: Reuse the frustum width as the scale and the map size reciprocal as the grid step.
-        float fScale = fRight - kbounds.m_fLeft;
+        float fScale = fRight - knfrustum.m_fLeft;
         float fInverseScale = 1.0f / static_cast<float>(uiMapSize);
-        float fLeft = kbounds.m_fLeft;
-        float fBottom = kbounds.m_fBottom;
-        fTop = kbounds.m_fTop;
+        float fLeft = knfrustum.m_fLeft;
+        float fBottom = knfrustum.m_fBottom;
+        fTop = knfrustum.m_fTop;
         const unsigned short usWidth = static_cast<unsigned int>(floorf(fScale));
         const unsigned short usHeight = static_cast<unsigned int>(floorf(fTop - fBottom));
         lShadowMapData[i].kShadowMapRect.m_bottom = 0;
@@ -1026,26 +1026,26 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         NiMatrix3 kprojinv = kortholight.GetTranspose();
         // Q14: Copy the position before applying the transpose so the input and result have distinct lifetimes.
         // Q14: kposition is our stack local. The PDB does not list it.
-        NiPoint3A kposition;
-        kposition = kprojpos;
-        NiPoint3A projoffset = kprojinv * kposition;
+        NiPoint3A kclampshc;
+        kclampshc = kshc;
+        NiPoint3A kprojpos = kprojinv * kclampshc;
         const int iTexelScale = lShadowMapData[i].iUnitsPerTexel;
         fScale = static_cast<float>(iTexelScale);
         // Q14: Compute the reciprocal separately for each positive snap. Both negative paths divide directly.
         if (iTexelScale > 0)
         {
             fInverseScale = 1.0f / fScale;
-            projoffset.x = floorf(projoffset.x * fInverseScale) * fScale;
-            projoffset.y = floorf(projoffset.y * fInverseScale) * fScale;
-            projoffset.z = floorf(projoffset.z * fInverseScale) * fScale;
+            kprojpos.x = floorf(kprojpos.x * fInverseScale) * fScale;
+            kprojpos.y = floorf(kprojpos.y * fInverseScale) * fScale;
+            kprojpos.z = floorf(kprojpos.z * fInverseScale) * fScale;
         }
         else
         {
-            projoffset.x = floorf(projoffset.x * fScale) / fScale;
-            projoffset.y = floorf(projoffset.y * fScale) / fScale;
-            projoffset.z = floorf(projoffset.z * fScale) / fScale;
+            kprojpos.x = floorf(kprojpos.x * fScale) / fScale;
+            kprojpos.y = floorf(kprojpos.y * fScale) / fScale;
+            kprojpos.z = floorf(kprojpos.z * fScale) / fScale;
         }
-        pCamera->SetTranslate(kortholight * projoffset);
+        pCamera->SetTranslate(kortholight * kprojpos);
 
         ShadowMapData& kMap = lShadowMapData[i];
         if (iTexelScale > 0)

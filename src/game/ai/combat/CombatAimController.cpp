@@ -58,10 +58,10 @@ namespace ns_CombatAimController_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAimController_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAimController_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAimController_lambda_3917b636_operator_call
@@ -73,10 +73,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAimController_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatAimController_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -146,9 +146,9 @@ public:
 	virtual void V9(unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance(Object* apThis, void*, unsigned __int64 auiArg2)
+void CombatAimController_CheckAim_ActorStance(Object* apThis, void*, unsigned __int64 arLocation)
 {
-	apThis->V9(auiArg2);
+	apThis->V9(arLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3
 
@@ -171,9 +171,9 @@ public:
 	virtual void V8(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance_2(Object* apThis, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void CombatAimController_CheckAim_ActorStance_2(Object* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
 {
-	apThis->V8(auiArg2, auiArg3);
+	apThis->V8(arLocation, arTargetLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2
 
@@ -208,9 +208,9 @@ struct Arg3
 	Memberd0_Arg3 kd0;
 };
 
-void CombatAimController_CheckAim_TESObjectREFR(Object* apThis, void*, unsigned __int64 auiArg2, Arg3* apArg3)
+void CombatAimController_CheckAim_TESObjectREFR(Object* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
 {
-	apThis->V8(auiArg2, &apArg3->kd0);
+	apThis->V8(arLocation, &arTarget->kd0);
 }
 }   // namespace ns_CombatAimController_CheckAim_TESObjectREFR
 
@@ -233,9 +233,9 @@ public:
 	virtual void V8(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckExactAim(Object* apThis, void*, unsigned __int64 auiArg2, void*, unsigned __int64 auiArg4)
+void CombatAimController_CheckExactAim(Object* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
 {
-	apThis->V8(auiArg2, auiArg4);
+	apThis->V8(arLocation, arAimLocation);
 }
 }   // namespace ns_CombatAimController_CheckExactAim
 
@@ -255,8 +255,8 @@ struct CombatAimController {
 };
 
 // Sets a new target position and restarts the timer.
-void CombatAimController::CombatAimController_SetAim(const NiPoint3& target) {
-    position = target;
+void CombatAimController::CombatAimController_SetAim(const NiPoint3& arAimLocation) {
+    position = arAimLocation;
     float now = AITimer_fTimer;
     UpdateTimer_fTargetTime = 0.0f;
     UpdateTimer_fStartTime = now;
@@ -1222,17 +1222,17 @@ struct CombatAimController
 };
 
 // Reads the component's saved fields from the stream.
-void CombatAimController::CombatAimController_LoadGame(SaveStream* stream)
+void CombatAimController::CombatAimController_LoadGame(SaveStream* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(this, stream);
+    CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
-    BGSLoadGameBuffer_LoadDataEndian(stream, position, 12, 4);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, &hTarget);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &ePriority, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &eCurrentPriority, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &uiOwnerID, 4, 4);
-    CombatFlagsT_int_LoadGame(&Flags, stream);
-    AITimer_LoadGame(&UpdateTimer_fStartTime, stream);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, position, 12, 4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ePriority, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eCurrentPriority, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiOwnerID, 4, 4);
+    CombatFlagsT_int_LoadGame(&Flags, apLoadGameBuffer);
+    AITimer_LoadGame(&UpdateTimer_fStartTime, apLoadGameBuffer);
 }
 }   // namespace ns_CombatAimController_LoadGame
 
@@ -1282,13 +1282,13 @@ struct CombatTrackTargetAimController {
 };
 
 // Builds the tracking aim controller.  src: reasoned name
-CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackTargetAimController* self, CombatController* owner,
-                                              int32_t mode, float value, bool enabled)
+CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackTargetAimController* self, CombatController* apCombatController,
+                                              int32_t aePriority, float afMaxDistance, bool abTrackLastSeen)
 {
-    CombatAimController_ctor(self, owner, mode);
+    CombatAimController_ctor(self, apCombatController, aePriority);
     self->vtable = CombatTrackTargetAimController_vftable;
-    self->value = value;
-    self->enabled = enabled;
+    self->value = afMaxDistance;
+    self->enabled = abTrackLastSeen;
     return self;
 }
 }   // namespace ns_CombatTrackTargetAimController_ctor
@@ -1407,11 +1407,11 @@ void CombatAimController_SaveGame(CombatTrackTargetAimController* controller, BG
 
 // src: RTTI (slot 3 of CombatTrackTargetAimController's vtable); the function's name is not known. Saves the base
 // controller, then its float at +0x40 and its flag at +0x44.
-void CombatTrackTargetAimController_SaveGame(CombatTrackTargetAimController* controller, BGSSaveGameBuffer* buffer)
+void CombatTrackTargetAimController_SaveGame(CombatTrackTargetAimController* controller, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    CombatAimController_SaveGame(controller, buffer);
-    AimControllerWrite(buffer, controller->fMaxDistance);
-    AimControllerWrite(buffer, controller->bTrackLastSeen);
+    CombatAimController_SaveGame(controller, apSaveGameBuffer);
+    AimControllerWrite(apSaveGameBuffer, controller->fMaxDistance);
+    AimControllerWrite(apSaveGameBuffer, controller->bTrackLastSeen);
 }
 }   // namespace ns_CombatTrackTargetAimController_SaveGame
 
@@ -1439,11 +1439,11 @@ struct CombatTrackTargetAimController
 void CombatAimController_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatTrackTargetAimController_LoadGame(CombatTrackTargetAimController* apThis, unsigned __int64 auiArg1)
+void CombatTrackTargetAimController_LoadGame(CombatTrackTargetAimController* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	CombatAimController_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k40, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k44, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k40, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k44, 1, 1);
 }
 }   // namespace ns_CombatTrackTargetAimController_LoadGame
 
@@ -1556,18 +1556,18 @@ void CombatTargetPtr_ctor(MeleeTarget* target, MeleeTargetData* data) throw();  
 
 // src: RTTI (slot 9 of CombatMeleeAimController's vtable); the function's name is not known. Builds the current
 // target and, when it has an actor, returns slot 8's answer for the actor's data at +0xD0; true otherwise.
-bool CombatMeleeAimController_CheckAim(CombatMeleeAimController* controller, void* argument)
+bool CombatMeleeAimController_CheckAim(CombatMeleeAimController* controller, void* arLocation)
 {
     MeleeTargetData data;
-    MeleeTarget target;
-    CombatTargetPtr_ctor(&target, CombatAimController_GetTarget(controller, &data));
+    MeleeTarget sptarget;
+    CombatTargetPtr_ctor(&sptarget, CombatAimController_GetTarget(controller, &data));
     bool result;
-    if (target.actor) {
-        result = controller->v08(argument, reinterpret_cast<char*>(target.actor) + 0xd0);
+    if (sptarget.actor) {
+        result = controller->v08(arLocation, reinterpret_cast<char*>(sptarget.actor) + 0xd0);
     } else {
         result = true;
     }
-    target.Release();
+    sptarget.Release();
     return result;
 }
 }   // namespace ns_CombatMeleeAimController_CheckAim_CombatAimController
@@ -1884,17 +1884,17 @@ struct BGSSaveGameBuffer {
     uint32_t size;
 };
 
-extern "C" void CombatMeleeAimController_SaveGame(CombatMeleeAimController* self, BGSSaveGameBuffer* buf)
+extern "C" void CombatMeleeAimController_SaveGame(CombatMeleeAimController* self, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatTrackTargetAimController_SaveGame(self);
     float value = self->fMinDistance;
-    uint32_t newSize = buf->size + 4;
-    if (newSize > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
+    uint32_t newSize = apSaveGameBuffer->size + 4;
+    if (newSize > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t index = buf->size;
-    *reinterpret_cast<float*>(static_cast<uint8_t*>(buf->data) + index) = value;
-    buf->size = newSize;
+    uint32_t index = apSaveGameBuffer->size;
+    *reinterpret_cast<float*>(static_cast<uint8_t*>(apSaveGameBuffer->data) + index) = value;
+    apSaveGameBuffer->size = newSize;
 }
 }   // namespace ns_CombatMeleeAimController_SaveGame
 
@@ -1928,12 +1928,12 @@ struct CombatMeleeAimController
 void CombatAimController_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatMeleeAimController_LoadGame(CombatMeleeAimController* apThis, unsigned __int64 auiArg1)
+void CombatMeleeAimController_LoadGame(CombatMeleeAimController* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	CombatAimController_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k40, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k44, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k48, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k40, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k44, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k48, 4, 4);
 }
 }   // namespace ns_CombatMeleeAimController_LoadGame
 
@@ -2012,9 +2012,9 @@ inline void SetTarget(CombatProjectileAimController* object, const NiPoint3& tar
 }
 
 // Sets the target (offset by the origin when relative), restarts the timer and marks the target pending.
-void CombatProjectileAimController::SetAim(const NiPoint3& position)
+void CombatProjectileAimController::SetAim(const NiPoint3& arAimLocation)
 {
-    NiPoint3 target = IsRelative() ? AimOffset + position : NiPoint3(position.x, position.y, position.z);
+    NiPoint3 target = IsRelative() ? AimOffset + arAimLocation : NiPoint3(arAimLocation.x, arAimLocation.y, arAimLocation.z);
     SetTarget(this, target);
     UpdateTimer.Start(AITimer_fTimer);
     Flags |= 1;
@@ -2175,13 +2175,13 @@ public:
     InterpValue value;
 };
 
-void CombatProjectileAimController::CombatProjectileAimController_CheckFiringArc(float a_delta)
+void CombatProjectileAimController::CombatProjectileAimController_CheckFiringArc(float afMaxAngle)
 {
     if (AITimer_fTimer > UpdateTimer_fStartTime) {
         Refresh();
     }
     float amount = range.ActorUtils_GetActorAimHeading(bounds);
-    value.CombatUtilities_CheckFiringArc(target, amount, DEG_1_CombatAimController * a_delta);
+    value.CombatUtilities_CheckFiringArc(target, amount, DEG_1_CombatAimController * afMaxAngle);
 }
 }   // namespace ns_CombatProjectileAimController_CheckFiringArc
 
@@ -2218,13 +2218,13 @@ struct CombatProjectileAimController
     uint8_t data[8]; // 0x80
 };
 
-void CombatProjectileAimController::CombatProjectileAimController_CheckAim(void* a, void* b)
+void CombatProjectileAimController::CombatProjectileAimController_CheckAim(void* arStance, void* arLocation)
 {
     Point point;
     point.x = 0.0f;
     point.y = 0.0f;
     point.z = real_7f7fffff;
-    Handle(a, b, &point, data);
+    Handle(arStance, arLocation, &point, data);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController
 
@@ -2271,9 +2271,9 @@ public:
 
 // src: RTTI (slot 6 of CombatProjectileAimController's vtable) and a reasoned name. Aims at the given point shifted by
 // the controller's aim offset, with no limit on the vertical spread.
-void AimAtOffset(CombatProjectileAimController* controller, void* a, void* b, const NiPoint3& point)
+void AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
 {
-    controller->AimAt(a, b, NiPoint3(0.0f, 0.0f, FLT_MAX), point + controller->aimOffset);
+    controller->AimAt(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->aimOffset);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2
 
@@ -2536,8 +2536,8 @@ namespace ns_CombatProjectileAimController_LoadGame {
 struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);};class BGSProjectile:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
 struct Point{float x,y,z;};struct Range{float first,last;void CombatRange_LoadGame(BGSLoadGameBuffer*);};struct Scalar{unsigned value;unsigned field4;void AITimeStamp_LoadGame(BGSLoadGameBuffer*);};
 struct CombatProjectileAimController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;BGSProjectile* projectile;unsigned field48,field4c,field50;Point field54,field60;float field6c,field70;Point field74,field80,field8c,field98;unsigned fielda4,fielda8;Range fieldac;unsigned fieldb4;void* fieldb8;Scalar fieldc0;void* fieldc8;void CombatAimController_LoadGame(BGSLoadGameBuffer*);void CombatProjectileAimController_LoadGame(BGSLoadGameBuffer*);};
-void CombatProjectileAimController::CombatProjectileAimController_LoadGame(BGSLoadGameBuffer* b){CombatAimController_LoadGame(b);{unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);projectile=dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(id));}
-b->BGSLoadGameBuffer_LoadDataEndian(&field48,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field4c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field50,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field54,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field60,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field6c,8,4);b->BGSLoadGameBuffer_LoadDataEndian(&field74,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field80,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field8c,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field98,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&fieldb4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fielda4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fielda8,4,4);fieldac.CombatRange_LoadGame(b);fieldc0.AITimeStamp_LoadGame(b);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&fieldc8);}
+void CombatProjectileAimController::CombatProjectileAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatAimController_LoadGame(apLoadGameBuffer);{unsigned id=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&id);projectile=dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(id));}
+apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field48,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field4c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field50,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field54,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field60,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field6c,8,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field74,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field80,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field8c,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field98,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldb4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fielda4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fielda8,4,4);fieldac.CombatRange_LoadGame(apLoadGameBuffer);fieldc0.AITimeStamp_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&fieldc8);}
 }   // namespace ns_CombatProjectileAimController_LoadGame
 
 // @f4 0x140ff3700
@@ -2569,7 +2569,7 @@ void* BSUtilities_GetObjectByName(void*, void*, bool, bool);
 
 __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
 {
-    struct { __int64 q[8]; } lframe;
+    struct { __int64 q[8]; } spattacker;
     unsigned int v1007;
     __int64 v1008;
     unsigned int v1009;
@@ -2639,29 +2639,29 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
             v_lh0 = (int)(count2);
             v1045 = (__int64)((__int64)&v_lh0);
             v1046 = (__int64)((table2 != (__int64)0) ? v1044 : v1045);
-            *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(table2);
+            *(__int64*)((char*)((__int64)&spattacker) + 16) = (__int64)(table2);
             v1047 = (unsigned int)(*(int*)((char*)(v1046)));
-            *(int*)((char*)((__int64)&lframe) + 24) = (int)(v1047);
-            v1048 = (__int64)((__int64)&lframe + (__int64)16);
+            *(int*)((char*)((__int64)&spattacker) + 24) = (int)(v1047);
+            v1048 = (__int64)((__int64)&spattacker + (__int64)16);
         } else {
-            *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1041);
-            *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1041));
-            v1048 = (__int64)((__int64)&lframe + (__int64)32);
+            *(__int64*)((char*)((__int64)&spattacker) + 32) = (__int64)(v1041);
+            *(int*)((char*)((__int64)&spattacker) + 40) = (int)((unsigned int)(v1041));
+            v1048 = (__int64)((__int64)&spattacker + (__int64)32);
         }
         v1049 = (__int64)(*(__int64*)((char*)(v1048)));
         v1039 = (unsigned int)(*(int*)((char*)(v1048) + 8));
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
-        *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1049);
-        *(int*)((char*)((__int64)&lframe) + 56) = (int)((unsigned int)(v1039));
+        *(__int64*)((char*)((__int64)&spattacker)) = (__int64)(v1041);
+        *(__int64*)((char*)((__int64)&spattacker) + 48) = (__int64)(v1049);
+        *(int*)((char*)((__int64)&spattacker) + 56) = (int)((unsigned int)(v1039));
         if ((unsigned int)(v1039) != (unsigned int)0) {
-            v1050 = (__int64)((__int64)&lframe);
-            v1051 = (__int64)((__int64)&lframe + (__int64)56);
+            v1050 = (__int64)((__int64)&spattacker);
+            v1051 = (__int64)((__int64)&spattacker + (__int64)56);
             v1039 = (__int64)BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((__int64)(v1051), (__int64)(v1050));
-            v1041 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+            v1041 = (__int64)(*(__int64*)((char*)((__int64)&spattacker)));
             v1049 = (__int64)(v1041);
-            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1041);
+            *(__int64*)((char*)((__int64)&spattacker) + 8) = (__int64)(v1041);
         } else {
-            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1049);
+            *(__int64*)((char*)((__int64)&spattacker) + 8) = (__int64)(v1049);
         }
         if (v1049 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
@@ -2779,28 +2779,28 @@ struct CombatProjectileAimController {
   bool hasFlag(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
     void CalculateAimOffset(Actor *actor, const NiPoint3 &location, int slot);
 };
-void CombatProjectileAimController::CalculateAimOffset(Actor *actor, const NiPoint3 &location,
-                   int slot) {
+void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const NiPoint3 &arTargetAttackOffset,
+                   int aeLOSLocation) {
   if (hasFlag(6))
     return;
   AimOffset = NiPoint3_ZERO;
-  if (!actor || fAimVariance <= 0.0f)
+  if (!apTarget || fAimVariance <= 0.0f)
     return;
-  float scale = pCombatAimProjectileVarianceMultArray[slot]->value;
-  if (slot && !hasFlag(15) &&
+  float scale = pCombatAimProjectileVarianceMultArray[aeLOSLocation]->value;
+  if (aeLOSLocation && !hasFlag(15) &&
       (target - origin).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
     int adjacent = 3;
-    if (slot == 3)
+    if (aeLOSLocation == 3)
       adjacent = BSRandom_UnsignedInt() < 0x7fffffffu ? 2 : 4;
-    NiPoint3 adjacentPoint = CombatUtilities_GetTargetAttackOffset(actor, adjacent);
-    NiPoint3 delta = adjacentPoint - location;
+    NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, adjacent);
+    NiPoint3 delta = adjacentAttackOffset - arTargetAttackOffset;
     float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
     float weight = 1.0f - blend;
     AimOffset += delta * blend;
     scale = weight * scale + blend * pCombatAimProjectileVarianceMultArray[adjacent]->value;
   }
-  float spread = Actor_GetWidth(actor) * (scale * fAimVariance) * 0.5f;
+  float spread = Actor_GetWidth(apTarget) * (scale * fAimVariance) * 0.5f;
   AimOffset +=
       NiPoint3(BSRandom_Float(-spread, spread), BSRandom_Float(-spread, spread),
                BSRandom_Float(-spread, spread));
@@ -2837,12 +2837,12 @@ struct CombatDisableAimController
 };
 
 // src: RTTI (??_7CombatDisableAimController@@6B@)
-CombatDisableAimController::CombatDisableAimController(void* owner, uint32_t mode,
-                                                       CommandOptions options)
+CombatDisableAimController::CombatDisableAimController(void* apCombatController, uint32_t aePriority,
+                                                       CommandOptions aFlags)
 {
-    CombatAimController_ctor(this, owner, mode);
+    CombatAimController_ctor(this, apCombatController, aePriority);
     this->vtable = &CombatDisableAimController_vftable;
-    this->flags |= options.bits | 0x11;
+    this->flags |= aFlags.bits | 0x11;
     if ((this->flags & 0x80000000u) != 0)
         CombatDisableAimController_SetAttackingDisabled(this, true);
 }
@@ -3157,11 +3157,11 @@ struct Arg2
 extern void* CombatMatchTargetAimController_vftable[];
 void CombatAimController_ctor(CombatMatchTargetAimController*, unsigned __int64, unsigned int);
 
-CombatMatchTargetAimController* CombatMatchTargetAimController_ctor(CombatMatchTargetAimController* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsigned int auiArg3)
+CombatMatchTargetAimController* CombatMatchTargetAimController_ctor(CombatMatchTargetAimController* apThis, unsigned __int64 apCombatController, Arg2* ahTarget, unsigned int aePriority)
 {
-	CombatAimController_ctor(apThis, auiArg1, (unsigned int)auiArg3);
+	CombatAimController_ctor(apThis, apCombatController, (unsigned int)aePriority);
 	apThis->pVtable = CombatMatchTargetAimController_vftable;
-	apThis->hTarget = apArg2->u0;
+	apThis->hTarget = ahTarget->u0;
 	return apThis;
 }
 }   // namespace ns_CombatMatchTargetAimController_ctor
@@ -3485,50 +3485,50 @@ static inline void AssignProjectile(Projectile*& slot, Projectile* projectile)
         }
     }
 }
-void CombatProjectileDebugData_LoadGame(CombatProjectileDebugData* data, Reader* reader)
+void CombatProjectileDebugData_LoadGame(CombatProjectileDebugData* data, Reader* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(data, reader);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[0], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[1], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[2], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[3], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[4], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[5], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[6], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[7], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[8], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[9], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[10], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[11], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->points[12], 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->pairs[0], 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->pairs[1], 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->pairs[2], 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->values[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->values[1], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->values[2], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->values[3], 4, 4);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->reference);
-    AITimeStamp_LoadGame(&data->time, reader);
-    unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
+    CombatObjectT_LoadGame_CombatObject(data, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[0], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[1], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[2], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[3], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[4], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[5], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[6], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[7], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[8], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[9], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[10], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[11], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->points[12], 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->pairs[0], 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->pairs[1], 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->pairs[2], 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->values[0], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->values[1], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->values[2], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->values[3], 4, 4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->reference);
+    AITimeStamp_LoadGame(&data->time, apLoadGameBuffer);
+    unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_CombatProjectileDebugData(&data->traces, count);
     for (unsigned i = 0; i < count; ++i) {
         Trace*& trace = static_cast<Trace**>(data->traces.storage.data)[i];
         trace = NewTrace();
-        unsigned segmentCount = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
+        unsigned segmentCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         ResizeSegments(trace->segments, segmentCount);
         for (unsigned j = 0; j < segmentCount; ++j) {
             Segment& segment = static_cast<Segment*>(trace->segments.storage.data)[j];
-            BGSLoadGameBuffer_LoadDataEndian(reader, &segment.start, 12, 4);
-            BGSLoadGameBuffer_LoadDataEndian(reader, &segment.end, 12, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &segment.start, 12, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &segment.end, 12, 4);
         }
         unsigned formId = 0;
-        BGSLoadGameBuffer_LoadFormID(reader, &formId);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formId);
         Projectile* projectile = dynamic_cast<Projectile*>(TESForm_GetFormByNumericID(formId));
         AssignProjectile(trace->projectile, projectile);
-        BGSLoadGameBuffer_LoadDataEndian(reader, &trace->status, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &trace->status, 4, 4);
         trace->status = !trace->status && !trace->projectile ? 2 : trace->status;
-        AITimer_LoadGame(&trace->time, reader);
+        AITimer_LoadGame(&trace->time, apLoadGameBuffer);
     }
 }
 }   // namespace ns_CombatProjectileDebugData_LoadGame
@@ -3595,9 +3595,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatAimController_lambda_ae9ef768_operator_call(HandleOwner* owner, void** handle)
+bool CombatAimController_lambda_ae9ef768_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -3635,10 +3635,10 @@ namespace ns_CombatAimController_lambda_ac41a58d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAimController_lambda_ac41a58d_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAimController_lambda_ac41a58d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAimController_lambda_ac41a58d_operator_call
@@ -3656,10 +3656,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAimController_lambda_a11ccb61_operator_call(void* context, Entry** item)
+bool CombatAimController_lambda_a11ccb61_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -3677,10 +3677,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAimController_lambda_a11ccb61_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAimController_lambda_a11ccb61_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3696,9 +3696,9 @@ namespace ns_CombatAimController_lambda_05291c0f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatAimController_lambda_05291c0f_operator_call(void*, void** handle)
+bool CombatAimController_lambda_05291c0f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAimController_lambda_05291c0f_operator_call
@@ -3708,9 +3708,9 @@ namespace ns_CombatAimController_lambda_05291c0f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatAimController_lambda_05291c0f_helper_func_cdecl(void* entry)
+bool CombatAimController_lambda_05291c0f_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAimController_lambda_05291c0f_helper_func_cdecl
@@ -3728,10 +3728,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAimController_lambda_f2ad5247_operator_call(void* context, Entry** item)
+bool CombatAimController_lambda_f2ad5247_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -3749,10 +3749,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAimController_lambda_f2ad5247_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAimController_lambda_f2ad5247_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3775,10 +3775,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int CombatAimController_lambda_9467d1e5_operator_call(TypeMatcher* matcher, Form** slot)
+int CombatAimController_lambda_9467d1e5_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_CombatAimController_lambda_9467d1e5_operator_call
@@ -3813,9 +3813,9 @@ struct Functor
     }
 };
 
-uint32_t CombatAimController_lambda_82c0bc82_operator_call(Functor* self, Form** form)
+uint32_t CombatAimController_lambda_82c0bc82_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_CombatAimController_lambda_82c0bc82_operator_call
 
@@ -3853,9 +3853,9 @@ struct Node
 
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* a, void* b);
 
-Pair* CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr(Pair* out, Node* a, Node* b)
+Pair* CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr(Pair* out, Node* arArg1, Node* arArg2)
 {
-    float v = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(a->data, b->data);
+    float v = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(arArg1->data, arArg2->data);
     out->extra = 0;
     out->value = v;
     return out;
@@ -3878,12 +3878,12 @@ struct RecordArray {
 
 void BSTArray_ForEach_CombatProjectileDebugData(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_CombatProjectileDebugData(RecordArray* array, bool freeMemory)
+void ClearArray_CombatProjectileDebugData(RecordArray* array, bool abFreeMemory)
 {
     DestroyFunctor functor;
     BSTArray_ForEach_CombatProjectileDebugData(array, &functor);
     if (array->heap.data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->heap.Deallocate();
         }
         array->base.size = 0;
@@ -3904,12 +3904,12 @@ struct BGSSaveGameBuffer
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
 
 
-void BGSSaveGameBuffer_SaveSimpleData_NiPoint2(BGSSaveGameBuffer* buffer, NiPoint2 value)
+void BGSSaveGameBuffer_SaveSimpleData_NiPoint2(BGSSaveGameBuffer* buffer, NiPoint2 aData)
 {
-    const uint32_t nextSize = buffer->size + sizeof(value);
+    const uint32_t nextSize = buffer->size + sizeof(aData);
     if (nextSize > buffer->capacity)
         BGSSaveGameBuffer_ExpandBuffer(buffer, nextSize);
-    memcpy(buffer->data + buffer->size, &value, sizeof(value));
+    memcpy(buffer->data + buffer->size, &aData, sizeof(aData));
     buffer->size = nextSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint2
@@ -4725,12 +4725,12 @@ FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase(AutoRegisterCrea
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void** entry, unsigned long long typeId, AutoRegisterCreator** pending);
 
 // Installs the class's interface tables and files the creator's object with the manager.
-AutoRegisterCreator* AutoRegisterCreator::AutoRegisterCreator_ctor_CombatTrackTargetAimController(unsigned long long typeId)
+AutoRegisterCreator* AutoRegisterCreator::AutoRegisterCreator_ctor_CombatTrackTargetAimController(unsigned long long arIdentifier)
 {
     this->vtable = &AutoRegisterFactory_vftable_CombatTrackTargetAimController;
     AutoRegisterCreator* pending = this;
-    FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatObjectBase(this, typeId);
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->listEntry, typeId, &pending);
+    FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatObjectBase(this, arIdentifier);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->listEntry, arIdentifier, &pending);
     this->vtable = &AutoRegisterCreator_vftable_CombatTrackTargetAimController;
     return this;
 }
@@ -4798,11 +4798,11 @@ void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const un
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>, ...> (constructor):
 // registers the factory under its key with the combat object factory manager.
-const void** AutoRegisterFactory_CombatDisableAimController(const void** factory, const unsigned int& key)
+const void** AutoRegisterFactory_CombatDisableAimController(const void** factory, const unsigned int& aIdentifier)
 {
     *factory = &AutoRegisterFactory_vftable_CombatDisableAimController;
     const void* self = factory;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, aIdentifier, &self);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatDisableAimController
@@ -5493,31 +5493,31 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void* apArg1, Object* apArg2)
+int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void* apArg1, Object* apThing)
 {
-    if (apArg2 != 0)
+    if (apThing != 0)
     {
-        if (apArg2->m18 != 0)
+        if (apThing->m18 != 0)
         {
-            Object3* sub = (Object3*)&apArg2->m18->m20;
+            Object3* sub = (Object3*)&apThing->m18->m20;
             long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
             if (((result - 1) & 0x3ff) == 0)
             {
-                sub->vf1(apArg2);
+                sub->vf1(apThing);
             }
         }
-        if (apArg2->m0 != 0)
+        if (apThing->m0 != 0)
         {
-            BSTArrayHeapAllocator_Deallocate(apArg2);
-            apArg2->m10 = 0;
+            BSTArrayHeapAllocator_Deallocate(apThing);
+            apThing->m10 = 0;
         }
-        BSTArrayBase_dtor(&apArg2->m10);
-        BSTArrayHeapAllocator_dtor(apArg2);
+        BSTArrayBase_dtor(&apThing->m10);
+        BSTArrayHeapAllocator_dtor(apThing);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     }
     return 1;
 }
@@ -7591,10 +7591,10 @@ struct CombatProjectileDebugData_ProjectileDataPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatProjectileDebugData_ProjectileDataPtrArray::Clear(bool freeMemory)
+void CombatProjectileDebugData_ProjectileDataPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -7612,10 +7612,10 @@ struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleNiPoint3NiPoint3Array::Clear(bool freeMemory)
+void BSTTupleNiPoint3NiPoint3Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -8190,9 +8190,9 @@ class CombatAimController;
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatAimController, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatAimController, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Destroy
 
@@ -8215,9 +8215,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatDisableAimController_CombatObjectBase_Destroy
 
@@ -8240,9 +8240,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_CombatMatchTargetAimController
 
@@ -8265,9 +8265,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMeleeAimController_CombatObjectBase_Destroy
 
@@ -8290,9 +8290,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatProjectileAimController_CombatObjectBase_Destroy
 
@@ -8315,9 +8315,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_CombatProjectileDebugData_CombatObjectBase_Destroy
 
@@ -8340,9 +8340,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>* creator, CombatObjectBase* object)
+void Destroy(BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>* creator, CombatObjectBase* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_CombatTrackTargetAimController
 
@@ -8581,9 +8581,9 @@ class BGSLoadGameBuffer;
 class NiPoint2;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_NiPoint2(BGSLoadGameBuffer* apArg1, NiPoint2* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_NiPoint2(BGSLoadGameBuffer* apArg1, NiPoint2* apData, void* auiSize)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg1, apData, auiSize, 4);
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint2
 
@@ -8800,24 +8800,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_CombatProjectileDebugData(PointerArray* array, uint32_t count)
+bool BSTArray_SetSize_CombatProjectileDebugData(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -8838,24 +8838,24 @@ struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSTTupleNiPoint3NiPoint3Array::SetSize(uint32_t newSize)
+bool BSTTupleNiPoint3NiPoint3Array::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

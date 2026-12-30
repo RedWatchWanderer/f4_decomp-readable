@@ -28,9 +28,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDPlayerHealthMeter_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDPlayerHealthMeter_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDPlayerHealthMeter_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HUDPlayerHealthMeter_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -444,7 +444,7 @@ float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
 void HUDMeter_SetPercent(HUDPlayerHealthMeter* meter, bool visible);
 void HUDMeterBase_SetBackgroundPercent(HUDPlayerHealthMeter* meter, float percent);
 
-void HUDPlayerHealthMeter::SetPercent(bool forceVisible)
+void HUDPlayerHealthMeter::SetPercent(bool abForce)
 {
     float percent = UIUtils_GetPlayerHPGain() * 100.0f;
     if (percent > 100.0f)
@@ -452,7 +452,7 @@ void HUDPlayerHealthMeter::SetPercent(bool forceVisible)
     else if (!(percent >= 0.0f))
         percent = 0.0f;
 
-    bool visible = forceVisible;
+    bool visible = abForce;
     if (!visible && !(percent > 0.0f))
     {
         if (!(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance()->values) >= 100.0f))
@@ -476,9 +476,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDPlayerHealthMeter_lambda_1e107457_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HUDPlayerHealthMeter_lambda_1e107457_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -490,9 +490,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDPlayerHealthMeter_lambda_cca7edef_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDPlayerHealthMeter_lambda_cca7edef_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -511,10 +511,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDPlayerHealthMeter_lambda_498d1d91_operator_call(void* context, Entry** item)
+bool HUDPlayerHealthMeter_lambda_498d1d91_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -558,9 +558,9 @@ inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
     }
 }
 
-bool HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl(StatefulObject** a_object)
+bool HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl(StatefulObject** aHandle)
 {
-    QueueIfPending(*a_object, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    QueueIfPending(*aHandle, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl
@@ -571,9 +571,9 @@ namespace ns_HUDPlayerHealthMeter_lambda_952509a8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDPlayerHealthMeter_lambda_952509a8_operator_call(void*, void** handle)
+bool HUDPlayerHealthMeter_lambda_952509a8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_952509a8_operator_call
@@ -584,8 +584,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDPlayerHealthMeter_lambda_952509a8_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDPlayerHealthMeter_lambda_952509a8_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_952509a8_helper_func_cdecl
@@ -597,10 +597,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -616,11 +616,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -635,10 +635,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -654,11 +654,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -685,11 +685,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
 void* BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
@@ -700,11 +700,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Curren
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
 void* BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsPercentOfLethal(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsPercentOfLethal(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsPercentOfLethal
@@ -715,11 +715,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
 void* BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
@@ -739,11 +739,11 @@ struct BSTEventSinkCurrentRadsPercentOfLethalEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkCurrentRadsPercentOfLethalPtrArray& array, BSTEventSinkCurrentRadsPercentOfLethal*& key, BSTEventSinkCurrentRadsPercentOfLethalEqualFunctor& equal)
+bool IsInArray(BSTEventSinkCurrentRadsPercentOfLethalPtrArray& arArray, BSTEventSinkCurrentRadsPercentOfLethal*& arValue, BSTEventSinkCurrentRadsPercentOfLethalEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkCurrentRadsPercentOfLethal**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkCurrentRadsPercentOfLethal**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -762,15 +762,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_CurrentRadsPercentOfLethal(PointerArray* self, void* const* candidate)
+bool IsInArray_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -794,11 +794,11 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray& array, BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal*& key, BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray& arArray, BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal*& arValue, BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -816,11 +816,11 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray : BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray& array, BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray& arArray, BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -846,11 +846,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(Pool* pool, Pa
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLethal(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLethal(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->part, item);
+    BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
@@ -1553,14 +1553,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1576,14 +1576,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadsPercentOfLethal(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadsPercentOfLethal(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1636,10 +1636,10 @@ struct BSTEventSinkCurrentRadsPercentOfLethalPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::Clear(bool freeMemory)
+void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1657,10 +1657,10 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray : BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1782,9 +1782,9 @@ struct BSTEventSinkCurrentRadsPercentOfLethalPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkCurrentRadsPercentOfLethal*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkCurrentRadsPercentOfLethal*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadsPercentOfLethal
 
@@ -1798,9 +1798,9 @@ struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray : BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
@@ -1914,7 +1914,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1928,7 +1928,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Not
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1990,10 +1990,10 @@ struct CurrentRadsPercentOfLethal {
 
 // src: reasoned name (BSTValueEventSink<CurrentRadsPercentOfLethal>, called from its ProcessEvent at 0x140a83510). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived(ValueEventSinkFields<CurrentRadsPercentOfLethal>* sink, const OptionalEventValue<CurrentRadsPercentOfLethal>* value)
+void BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived(ValueEventSinkFields<CurrentRadsPercentOfLethal>* sink, const OptionalEventValue<CurrentRadsPercentOfLethal>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived
@@ -2019,8 +2019,8 @@ extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_EventSource_Curre
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent(void* source, void*, void* target) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
+int BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent(void* source, void*, void* apEventSource) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(apEventSource, source);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = nullptr;
@@ -2068,10 +2068,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLeth
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
+    apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = nullptr;
@@ -2118,15 +2118,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2134,14 +2134,14 @@ void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2149,11 +2149,11 @@ void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -2172,18 +2172,18 @@ void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* sour
 
 // @f4 0x140a83820
 namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal {
-void BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal
 
@@ -2283,25 +2283,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

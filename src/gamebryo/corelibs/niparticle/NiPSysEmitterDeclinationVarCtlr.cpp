@@ -36,7 +36,7 @@ struct NiPSysEmitterDeclinationVarCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVarCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterDeclinationVarCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -49,7 +49,7 @@ NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVa
 		clone->vtbl = &NiPSysEmitterDeclinationVarCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -193,9 +193,9 @@ struct NiPSysEmitterDeclinationVarCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue
 
@@ -232,9 +232,9 @@ struct NiPSysEmitterDeclinationVarCtlr {
     void NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue
 

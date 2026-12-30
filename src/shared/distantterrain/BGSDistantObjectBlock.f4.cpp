@@ -1052,12 +1052,12 @@ void BGSDistantObjectBlock::Prepare() {
       if ((pNode->uiLODLevel & 0x7f800000) == 0x800000)
         pShader->SetFlag(9, true);
       pShader->methods->SetupGeometry(pShader, pGeom);
-      NiUpdateData upd;
-      pGeom->Update(upd);
+      NiUpdateData foo;
+      pGeom->Update(foo);
       UpdateToggles();
     }
-    NiUpdateData foo;
-    spNode->Update(foo);
+    NiUpdateData upd;
+    spNode->Update(upd);
     bPrepared = true;
   }
 }
@@ -1409,8 +1409,8 @@ public:
 template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BGSBtoDB::DBTraits, EntryDB<BGSBtoDB::DBTraits>>::CArgs ArgsT;
-    ArgsT args;
-    while (EntryT* entry = streamer.PopBestRequest(args)) {
+    ArgsT cargs;
+    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
         if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
             loadQueue.Push(entry);
         }
@@ -1838,17 +1838,17 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1407ad1e0
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
             if (pReq) {
-                pResult = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, apArgs);
+                pResult = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, arArgsResult);
                 if (pReq == pBestNode) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1873,16 +1873,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(this, pdead);
     return pResult;
 }
 
@@ -2162,17 +2162,17 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1407ad590
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
-                pResult = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, apArgs);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+                pResult = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, arArgsResult);
                 if (pReq == pBestNode) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -2197,16 +2197,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(this, pdead);
     return pResult;
 }
 

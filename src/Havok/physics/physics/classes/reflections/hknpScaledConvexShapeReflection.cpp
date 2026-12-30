@@ -12,10 +12,10 @@ namespace ns_finishLoadedObjecthknpScaledConvexShape {
 
 void hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpScaledConvexShape(void* apThis)
+void finishLoadedObjecthknpScaledConvexShape(void* p)
 {
-	if (apThis)
-		hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthknpScaledConvexShape
 
@@ -30,9 +30,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpScaledConvexShape(Object* apArg1)
+void cleanupLoadedObjecthknpScaledConvexShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpScaledConvexShape
 
@@ -62,8 +62,8 @@ void* getVtablehknpScaledConvexShape()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hknpScaledConvexShape obj(flag);
-	return *(void**)(&obj);
+	hknpScaledConvexShape u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehknpScaledConvexShape
 
@@ -89,9 +89,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpScaledConvexShapeBase(Object* apArg1)
+void cleanupLoadedObjecthknpScaledConvexShapeBase(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpScaledConvexShapeBase
 
@@ -112,8 +112,8 @@ private:
 void* getVtablehknpScaledConvexShapeBase()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hknpScaledConvexShapeBase shape(flag);
-    return *(void**)&shape;
+    hknpScaledConvexShapeBase u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehknpScaledConvexShapeBase
 

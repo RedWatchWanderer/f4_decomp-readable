@@ -144,8 +144,8 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
     hkTransformf previousModelFromWorld;
     previousModelFromWorld.setInverse(previousWorldFromModel);
 
-    hkTransformf worldDelta;
-    worldDelta.setMul(previousModelFromWorld, newWorldFromModel);
+    hkTransformf deltaTransform;
+    deltaTransform.setMul(previousModelFromWorld, newWorldFromModel);
 
     hkReal translationBlend = 0.0f;
     if (simClothData->m_transferMotionData.m_transferTranslationMotion) {
@@ -153,7 +153,7 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
         translationBlend = minBlend;
         hkVector4f velocity;
         velocity.setAll(invTimeStep);
-        velocity.mul(worldDelta.getTranslation());
+        velocity.mul(deltaTransform.getTranslation());
         const hkReal speed = velocity.length<3>().getReal();
         if (speed >= simClothData->m_transferMotionData.m_maxTranslationSpeed) {
             translationBlend = simClothData->m_transferMotionData.m_maxTranslationBlend;
@@ -165,7 +165,7 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
     }
 
     hkQuaternionf deltaRotation;
-    deltaRotation.set(worldDelta.getRotation());
+    deltaRotation.set(deltaTransform.getRotation());
 
     hkReal rotationBlend = 0.0f;
     if (simClothData->m_transferMotionData.m_transferRotationMotion) {
@@ -186,7 +186,7 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
         blendDelta.setIdentity();
         hkVector4f translationBlendV;
         translationBlendV.setAll(translationBlend);
-        blendDelta.getTranslation().setMul(translationBlendV, worldDelta.getTranslation());
+        blendDelta.getTranslation().setMul(translationBlendV, deltaTransform.getTranslation());
 
         if (deltaRotation.m_vec.lengthSquared<3>().isGreater(hkSimdFloat32::getConstant<HK_QUADREAL_EPS_SQRD>())) {
             hkQuaternionf newRotation;
@@ -199,8 +199,8 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
         hkTransformf worldFromBlendedModel;
         worldFromBlendedModel.setMul(previousWorldFromModel, blendDelta);
 
-        hkTransformf deltaTransform;
-        deltaTransform.setMul(worldFromBlendedModel, previousModelFromWorld);
+        hkTransformf worldDelta;
+        worldDelta.setMul(worldFromBlendedModel, previousModelFromWorld);
 
         hkVector4f* positions = simClothInstance->m_particlePositions.begin();
         hkVector4f* previousPositions = simClothInstance->m_particlePositionsPrevious.begin();
@@ -232,15 +232,15 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
             previousPos[3] = previousPositions[3];
 
             hkVector4f transferredCurrentPos[4];
-            transferredCurrentPos[0].setTransformedPos(deltaTransform, currentPos[0]);
-            transferredCurrentPos[1].setTransformedPos(deltaTransform, currentPos[1]);
-            transferredCurrentPos[2].setTransformedPos(deltaTransform, currentPos[2]);
-            transferredCurrentPos[3].setTransformedPos(deltaTransform, currentPos[3]);
+            transferredCurrentPos[0].setTransformedPos(worldDelta, currentPos[0]);
+            transferredCurrentPos[1].setTransformedPos(worldDelta, currentPos[1]);
+            transferredCurrentPos[2].setTransformedPos(worldDelta, currentPos[2]);
+            transferredCurrentPos[3].setTransformedPos(worldDelta, currentPos[3]);
             hkVector4f transferredPrevPos[4];
-            transferredPrevPos[0].setTransformedPos(deltaTransform, previousPos[0]);
-            transferredPrevPos[1].setTransformedPos(deltaTransform, previousPos[1]);
-            transferredPrevPos[2].setTransformedPos(deltaTransform, previousPos[2]);
-            transferredPrevPos[3].setTransformedPos(deltaTransform, previousPos[3]);
+            transferredPrevPos[0].setTransformedPos(worldDelta, previousPos[0]);
+            transferredPrevPos[1].setTransformedPos(worldDelta, previousPos[1]);
+            transferredPrevPos[2].setTransformedPos(worldDelta, previousPos[2]);
+            transferredPrevPos[3].setTransformedPos(worldDelta, previousPos[3]);
 
             positions[0].setSelect(isFixed0, currentPos[0], transferredCurrentPos[0]);
             positions[1].setSelect(isFixed1, currentPos[1], transferredCurrentPos[1]);
@@ -263,10 +263,10 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
             hkVector4f currentPos[1] = { positions[i] };
             hkVector4f previousPos[1] = { previousPositions[i] };
             hkVector4f transferredCurrentPos[1];
-            transferredCurrentPos[0].setTransformedPos(deltaTransform, currentPos[0]);
+            transferredCurrentPos[0].setTransformedPos(worldDelta, currentPos[0]);
             positions[i].setSelect(isFixed, currentPos[0], transferredCurrentPos[0]);
             hkVector4f transferredPrevPos[1];
-            transferredPrevPos[0].setTransformedPos(deltaTransform, previousPos[0]);
+            transferredPrevPos[0].setTransformedPos(worldDelta, previousPos[0]);
             previousPositions[i].setSelect(isFixed, previousPos[0], transferredPrevPos[0]);
         }
     }

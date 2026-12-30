@@ -330,7 +330,7 @@ void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint8_t *);
 
 uint8_t * Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider(uint8_t *, uint8_t *, uint8_t *);
 
-uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint8_t *a1, uint8_t *a2,uint8_t *a3)
+uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint8_t *a1, uint8_t *context,uint8_t *defImpl)
 {
     uint8_t *v1;
     int64_t v2;
@@ -341,19 +341,19 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
     struct { uint8_t *v; } w_home_8;
     struct { int64_t v; } w_home_10;
 
-    this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(**(int64_t **)a2 + 0x50))(*(int64_t **)a2,0xa0,0);
+    this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(**(int64_t **)context + 0x50))(*(int64_t **)context,0xa0,0);
     if (this_00 != (uint8_t *)0x0) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(this_00,3);
         *(uint8_t ***)this_00 = (uint8_t **)(&Scaleform_Render_TreeShape_NodeData_vftable);
         *(uint64_t *)(this_00 + 0x90) = 0;
         *(uint32_t *)(this_00 + 0x98) = 0;
     }
-    w_this_01.v = Scaleform_Render_ContextImpl_Context_createEntryHelper(a2,this_00);
+    w_this_01.v = Scaleform_Render_ContextImpl_Context_createEntryHelper(context,this_00);
     v3 = (*(char (**)(uint8_t *))(*(int64_t *)self + 0x70))(self);
     if (v3 != '\0') {
-        Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider (*(uint8_t **)(a3 + 0x38), (uint8_t *)&w_home_8.v, *(uint8_t **)(self + 0x20));
+        Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider (*(uint8_t **)(defImpl + 0x38), (uint8_t *)&w_home_8.v, *(uint8_t **)(self + 0x20));
         if (w_home_8.v == (uint8_t *)0x0) {
-            v4 = (int64_t *)(*(uint64_t (**)(uint8_t *, int64_t *, int64_t))(*(int64_t *)self + 0x68))(self,&w_home_10.v,*(int64_t *)(a3 + 0x38) + 0x30);
+            v4 = (int64_t *)(*(uint64_t (**)(uint8_t *, int64_t *, int64_t))(*(int64_t *)self + 0x68))(self,&w_home_10.v,*(int64_t *)(defImpl + 0x38) + 0x30);
             v2 = *v4;
             if (v2 != 0) {
                 (*(void (**)(int64_t))(*(int64_t *)(v2 + 0x10) + 8))(v2 + 0x10);
@@ -365,7 +365,7 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
             if (w_home_10.v != 0) {
                 (*(void (**)(int64_t))(*(int64_t *)(w_home_10.v + 0x10) + 0x10))(w_home_10.v + 0x10);
             }
-            ((Scaleform::GFx::MovieDefImpl::BindTaskData *)(*(uint8_t **)(a3 + 0x38)))->AddShapeMeshProvider((Scaleform::Render::ShapeMeshProvider *)(*(uint8_t **)(self + 0x20)), (Scaleform::Render::ShapeMeshProvider *)(w_home_8.v)) ;
+            ((Scaleform::GFx::MovieDefImpl::BindTaskData *)(*(uint8_t **)(defImpl + 0x38)))->AddShapeMeshProvider((Scaleform::Render::ShapeMeshProvider *)(*(uint8_t **)(self + 0x20)), (Scaleform::Render::ShapeMeshProvider *)(w_home_8.v)) ;
         }
         ((Scaleform::Render::TreeShape *)(w_this_01.v))->SetShape((Scaleform::Render::ShapeMeshProvider *)(w_home_8.v));
         if (w_home_8.v != (uint8_t *)0x0) {

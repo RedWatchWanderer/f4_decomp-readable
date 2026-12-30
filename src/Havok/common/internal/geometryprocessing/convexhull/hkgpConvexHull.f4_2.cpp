@@ -41,27 +41,27 @@ hkVector4f hkgpConvexHull::getMajorPlane() const
             sizeof(hkErrStream) > sizeof(hkVector4f) ? sizeof(hkErrStream) : sizeof(hkVector4f)];
         hkTransformf localFrame;
         char message[512];
-    } workspace;
+    } inertia;
 
     const hkgpConvexHullImpl* const data = m_data;
     if (!data->m_hasMassProperties) {
-        hkErrStream* const stream = reinterpret_cast<hkErrStream*>(workspace.phase);
-        new (stream) hkErrStream(workspace.message, sizeof(workspace.message));
+        hkErrStream* const stream = reinterpret_cast<hkErrStream*>(inertia.phase);
+        new (stream) hkErrStream(inertia.message, sizeof(inertia.message));
         *stream << str_No_mass_properties_available << data->m_uid << str_hkgpConvexHull_buildMassProperties_need;
-        if (hkError::messageError(0x79f9d887, workspace.message, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 366)) {
+        if (hkError::messageError(0x79f9d887, inertia.message, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 366)) {
             __debugbreak();
         }
         stream->hkErrStream::~hkErrStream();
     }
 
-    hkVector4f& principalInertia = *new (workspace.phase) hkVector4f;
-    getLocalInertia(workspace.localFrame, principalInertia);
+    hkVector4f& principalInertia = *new (inertia.phase) hkVector4f;
+    getLocalInertia(inertia.localFrame, principalInertia);
     const int axis = principalInertia.getIndexOfMinAbsComponent<3>();
     hkVector4f plane;
-    const hkVector4f& column = workspace.localFrame.getColumn(axis);
+    const hkVector4f& column = inertia.localFrame.getColumn(axis);
     const __m128 normal = _mm_load_ps(reinterpret_cast<const float*>(&column.m_quad));
     _mm_store_si128(reinterpret_cast<__m128i*>(&plane.m_quad), _mm_castps_si128(normal));
-    plane.setPlaneConstant(workspace.localFrame.getTranslation());
+    plane.setPlaneConstant(inertia.localFrame.getTranslation());
     return plane;
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

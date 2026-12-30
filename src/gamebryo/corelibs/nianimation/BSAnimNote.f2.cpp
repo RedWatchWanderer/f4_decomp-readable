@@ -13,9 +13,9 @@ struct BSAnimNote
     bool BSAnimNote_IsEqual(BSAnimNote* other);
 };
 
-bool BSAnimNote::BSAnimNote_IsEqual(BSAnimNote* other)
+bool BSAnimNote::BSAnimNote_IsEqual(BSAnimNote* apObject)
 {
-    if (NiObject_IsEqual(this, other) && type == other->type && time == other->time)
+    if (NiObject_IsEqual(this, apObject) && type == apObject->type && time == apObject->time)
         return true;
     return false;
 }

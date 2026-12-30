@@ -191,7 +191,7 @@ struct hkVertexFormat {
     int32_t m_numElements;
 };
 
-extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t key, int value)
+extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t usage, int subUsage)
 {
     int64_t count = self->m_numElements;
     int32_t index = 0;
@@ -199,7 +199,7 @@ extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t
     if (count > 0) {
         uint8_t* p = reinterpret_cast<uint8_t*>(self) + 3;
         do {
-            if (p[-1] == key && *p == value) {
+            if (p[-1] == usage && *p == subUsage) {
                 return index;
             }
             ++i;
@@ -291,14 +291,14 @@ struct hkVertexFormat {
     int32_t m_numElements;
 };
 
-extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, uint8_t* data)
+extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, uint8_t* element)
 {
     if (self->m_numElements < 0x20) {
-        uint32_t b = data[3];
-        uint32_t a = data[2];
+        uint32_t b = element[3];
+        uint32_t a = element[2];
         if (hkVertexFormat_findElementIndex(self, a, b) < 0) {
             int64_t idx = self->m_numElements;
-            uint64_t value = *reinterpret_cast<uint64_t*>(data);
+            uint64_t value = *reinterpret_cast<uint64_t*>(element);
             *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + idx * 8) = value;
             self->m_numElements++;
         }
@@ -374,10 +374,10 @@ bool hkVertexFormat_orderComponents(const Element* a, const Element* b)
 namespace ns_hkAlgorithm_quickSort_hkVertexFormat {
 typedef bool (*Comparator)(const void*, const void*);
 void hkAlgorithm_quickSortRecursive_hkVertexFormat(const void**, int, int, Comparator);
-void hkAlgorithm_quickSort_hkVertexFormat(const void** values, int count, Comparator compare)
+void hkAlgorithm_quickSort_hkVertexFormat(const void** pArr, int iSize, Comparator cmpLess)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_hkVertexFormat(values, 0, count - 1, compare);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_hkVertexFormat(pArr, 0, iSize - 1, cmpLess);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkVertexFormat
 

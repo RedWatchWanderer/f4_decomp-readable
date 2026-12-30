@@ -1148,15 +1148,15 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
 
     hkVector4f hklinPoint;
     hklinPoint.setXYZ_W(linVel, mass);
-    const hkVector4f hkangPoint = hkangVel;
-    BSCurrent::Point myPoint(hkpos.m_quad, hklinPoint.m_quad, hkangPoint.m_quad);
+    const hkVector4f angVel = hkangVel;
+    BSCurrent::Point myPoint(hkpos.m_quad, hklinPoint.m_quad, angVel.m_quad);
     if (arCurrents.Do(myPoint))
     {
         const hkVector4f linVel2 = myPoint.kLinVel;
-        const hkVector4f angVel = myPoint.kAngVel;
+        const hkVector4f hkangPoint = myPoint.kAngVel;
         if (bCharacter)
         {
-            apRef->ApplyCurrent(afDeltaTime, linVel2, angVel);
+            apRef->ApplyCurrent(afDeltaTime, linVel2, hkangPoint);
         }
         else
         {
@@ -1167,7 +1167,7 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
             hkVector4f impulse;
             impulse.setMul(dt, linVel2);
             pImpulseWorld->applyBodyLinearImpulse(aBodyId, impulse);
-            impulse.setMul(dt, angVel);
+            impulse.setMul(dt, hkangPoint);
             pImpulseWorld->applyBodyAngularImpulse(aBodyId, impulse);
         }
     }

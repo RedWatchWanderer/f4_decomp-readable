@@ -12,29 +12,29 @@ int ValidateModuleHandle(int);
 
 int NvAPI_GetInfoFrame(uint64_t hNvDisplay, unsigned long displayId, uint32_t type, uint64_t pInfoFrame)
 {
-    int s14 = 0;
-    g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
-    int s18 = ValidateModuleHandle(s14);
-    if (s18 != 0) {
-        g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
-        return s18;
+    int nvapiModuleId = 0;
+    g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
+    int retCode = ValidateModuleHandle(nvapiModuleId);
+    if (retCode != 0) {
+        g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
+        return retCode;
     }
     if (nvapi_vtbl_188 == 0 && g_nvapi_lpNvAPI_gpuQueryInterface != 0) {
         nvapi_vtbl_188 = g_nvapi_lpNvAPI_gpuQueryInterface(0x9734f1d);
     }
     if (nvapi_vtbl_188 == 0) {
-        g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
+        g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
         return -3;
     }
-    NvFunc pc1 = nvapi_vtbl_188;
-    uint64_t s20 = 0;
+    NvFunc cast = nvapi_vtbl_188;
+    uint64_t callStart = 0;
     if (g_nvapi_callStart != 0) {
-        g_nvapi_callStart(0x9734f1d, &s20);
+        g_nvapi_callStart(0x9734f1d, &callStart);
     }
-    s18 = pc1(hNvDisplay, displayId, type, pInfoFrame);
+    retCode = cast(hNvDisplay, displayId, type, pInfoFrame);
     if (g_nvapi_callReturn != 0) {
-        g_nvapi_callReturn(0x9734f1d, s20, s18);
+        g_nvapi_callReturn(0x9734f1d, callStart, retCode);
     }
-    g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
-    return s18;
+    g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
+    return retCode;
 }

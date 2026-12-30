@@ -154,10 +154,10 @@ public:
 	NiPointer<NiRefObject> m_object;  // 50
 };
 
-void NiFloatController::NiFloatController_LinkObject(LoadSource* a_source)
+void NiFloatController::NiFloatController_LinkObject(LoadSource* stream)
 {
-	NiTimeController_LinkObject(this, a_source);
-	NiRefObject* object = NiStream_GetObjectFromLinkID(a_source);
+	NiTimeController_LinkObject(this, stream);
+	NiRefObject* object = NiStream_GetObjectFromLinkID(stream);
 	NiRefObject* old = m_object.m_object;
 	if (old != object) {
 		if (object) {
@@ -300,11 +300,11 @@ struct NiFloatController {
 
 bool NiTimeController_IsEqual(const NiFloatController* controller, const NiFloatController* other);
 
-bool NiFloatController_IsEqual(NiFloatController* controller, const NiFloatController* other) {
-    if (!NiTimeController_IsEqual(controller, other)) {
+bool NiFloatController_IsEqual(NiFloatController* controller, const NiFloatController* pObject) {
+    if (!NiTimeController_IsEqual(controller, pObject)) {
         return false;
     }
-    return controller->interpolator->IsEqual(other->interpolator) != false;
+    return controller->interpolator->IsEqual(pObject->interpolator) != false;
 }
 }   // namespace ns_NiFloatController_IsEqual
 
@@ -521,11 +521,11 @@ struct NiFloatController {
 
 void NiTimeController_ProcessClone(NiFloatController* controller, ControllerContext* context);
 
-void NiFloatController::ProcessClone(ControllerContext* context)
+void NiFloatController::ProcessClone(ControllerContext* kCloning)
 {
-    NiTimeController_ProcessClone(this, context);
+    NiTimeController_ProcessClone(this, kCloning);
     if (interpolator) {
-        interpolator->Visit(context);
+        interpolator->Visit(kCloning);
     }
 }
 }   // namespace ns_NiFloatController_ProcessClone

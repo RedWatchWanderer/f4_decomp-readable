@@ -807,28 +807,28 @@ struct MagicCaster {
     };
 };
 
-void MagicCaster::PostCreationCallback::Run(ActiveEffect* placed)
+void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
 {
-    if (!placed) {
+    if (!apActiveEffect) {
         return;
     }
     if (!state) {
         if (caster->GetFlag()) {
-            placed->uiFlags |= 0x1000;
+            apActiveEffect->uiFlags |= 0x1000;
         } else {
-            placed->uiFlags &= ~0x1000u;
+            apActiveEffect->uiFlags &= ~0x1000u;
         }
         float scale = caster->scale;
         if (scale != 0.0f) {
-            placed->fMagnitude = scale;
+            apActiveEffect->fMagnitude = scale;
         }
         NiNode* newData = caster->GetSharedData();
-        NiNode* oldData = placed->spSourceNode;
+        NiNode* oldData = apActiveEffect->spSourceNode;
         if (oldData != newData) {
             if (newData) {
                 _InterlockedIncrement(reinterpret_cast<long*>(&newData->m_uiRefCount));
             }
-            placed->spSourceNode = newData;
+            apActiveEffect->spSourceNode = newData;
             if (oldData) {
                 if (_InterlockedDecrement(reinterpret_cast<long*>(&oldData->m_uiRefCount)) == 0) {
                     oldData->DeleteThis();
@@ -836,16 +836,16 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* placed)
             }
         }
     } else if (state->IsBit28()) {
-        placed->uiFlags |= 0x1000;
+        apActiveEffect->uiFlags |= 0x1000;
     } else {
-        placed->uiFlags &= ~0x1000u;
+        apActiveEffect->uiFlags &= ~0x1000u;
     }
     if (option) {
-        ActiveEffect_SetLoadCasting(placed, true);
+        ActiveEffect_SetLoadCasting(apActiveEffect, true);
     }
-    caster->Apply(placed, amount, flag);
+    caster->Apply(apActiveEffect, amount, flag);
     if (setTarget && target && target == TESObjectREFR_pPlayerRefr) {
-        placed->SetTarget(data);
+        apActiveEffect->SetTarget(data);
     }
 }
 }   // namespace ns_MagicCaster_PostCreationCallback_ModifyActiveEffect

@@ -62,10 +62,10 @@ struct BSBlendTreadTransfInterpolator
 
 void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source);
 
-void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* source)
+void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* pkDest)
 {
-    NiBlendInterpolator_CopyMembers(this, source);
-    source->fCurrLerp = fCurrLerp;
+    NiBlendInterpolator_CopyMembers(this, pkDest);
+    pkDest->fCurrLerp = fCurrLerp;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_CopyMembers
 
@@ -159,9 +159,9 @@ struct BSBlendTreadTransfInterpolator {
     void BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    a_object->IsTransformValueSupported();
+    pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType
 

@@ -58,11 +58,11 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
     NiBinaryStream* reader = stream.reader;
     reader->m_uiAbsoluteCurrentPos += reader->Read(&vertexCount, 4);
 
-    uint8_t hasVertices;
+    uint8_t bHasList;
     reader = stream.reader;
-    reader->m_uiAbsoluteCurrentPos += reader->Read(&hasVertices, 1);
+    reader->m_uiAbsoluteCurrentPos += reader->Read(&bHasList, 1);
 
-    if (hasVertices && vertexCount)
+    if (bHasList && vertexCount)
     {
         void* buffer = NiMalloc_uint64((uint64_t)vertexCount * 2);
         vertices = buffer;
@@ -79,12 +79,12 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
         for (uint16_t i = 0; i < num; ++i)
         {
             NiBinaryStream* r = stream.reader;
-            uint16_t value;
-            r->m_uiAbsoluteCurrentPos += r->Read(&value, 2);
-            if (value)
+            uint16_t usCount;
+            r->m_uiAbsoluteCurrentPos += r->Read(&usCount, 2);
+            if (usCount)
             {
                 NiBinaryStream* reader2 = stream.reader;
-                uint64_t size = (uint64_t)value * 2;
+                uint64_t size = (uint64_t)usCount * 2;
                 reader2->Advance(size);
             }
         }
@@ -197,13 +197,13 @@ public:
     uint16_t* triangles;        // 0x88
 };
 
-bool NiTriShapeData::IsEqual(NiTriShapeData* other)
+bool NiTriShapeData::IsEqual(NiTriShapeData* pkObject)
 {
-    if (!NiTriBasedGeomData_IsEqual(other))
+    if (!NiTriBasedGeomData_IsEqual(pkObject))
         return false;
-    if (triangleCount != other->triangleCount)
+    if (triangleCount != pkObject->triangleCount)
         return false;
-    return memcmp(triangles, other->triangles, triangleCount * 2) == 0;
+    return memcmp(triangles, pkObject->triangles, triangleCount * 2) == 0;
 }
 }   // namespace ns_NiTriShapeData_IsEqual
 
@@ -748,15 +748,15 @@ struct NiTriShapeData {
     void GetTriangleIndices(uint16_t index, uint16_t& first, uint16_t& second, uint16_t& third) const;
 };
 
-void NiTriShapeData::GetTriangleIndices(uint16_t index, uint16_t& first, uint16_t& second, uint16_t& third) const
+void NiTriShapeData::GetTriangleIndices(uint16_t i, uint16_t& i0, uint16_t& i1, uint16_t& i2) const
 {
-    unsigned firstIndex = index * 3;
+    unsigned firstIndex = i * 3;
     const uint16_t* vertices = triangleIndices;
     unsigned secondIndex = firstIndex + 1;
     unsigned thirdIndex = secondIndex + 1;
-    first = vertices[firstIndex];
-    second = vertices[secondIndex];
-    third = vertices[thirdIndex];
+    i0 = vertices[firstIndex];
+    i1 = vertices[secondIndex];
+    i2 = vertices[thirdIndex];
 }
 }   // namespace ns_NiTriShapeData_GetTriangleIndices
 
@@ -775,13 +775,13 @@ struct NiTriShapeData
     void Replace(uint32_t value, void* pointer);
 };
 
-void NiTriShapeData::Replace(uint32_t value, void* pointer)
+void NiTriShapeData::Replace(uint32_t auiTriangles, void* pusTriList)
 {
-    void* previous = (void*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pointer);
-    if (pointer != previous && previous != NULL)
+    void* previous = (void*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
+    if (pusTriList != previous && previous != NULL)
         NiFree(previous);
-    m_usTriangles = value;
-    m_uiTriListLength = value * 3;
+    m_usTriangles = auiTriangles;
+    m_uiTriListLength = auiTriangles * 3;
 }
 }   // namespace ns_NiTriShapeData_Replace
 
@@ -819,12 +819,12 @@ public:
 	void* triangleList;             // 88
 };
 
-void NiTriShapeData::GetStripData(unsigned short& count, void** normals, void** triangles, unsigned int* indexCount)
+void NiTriShapeData::GetStripData(unsigned short& usStrips, void** pusStripLengths, void** pusTriList, unsigned int* uiStripLengthSum)
 {
-	count = triangleCount;
-	*normals = 0;
-	*triangles = triangleList;
-	*indexCount = triangleCount * 3;
+	usStrips = triangleCount;
+	*pusStripLengths = 0;
+	*pusTriList = triangleList;
+	*uiStripLengthSum = triangleCount * 3;
 }
 }   // namespace ns_NiTriShapeData_GetStripData
 

@@ -73,14 +73,14 @@ void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(Cou
 
 // Assigns a reference-counted pointer to the holder: takes a reference on the new object and drops the old one;
 // returns the holder.
-Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions(Counted** holder, Counted* object)
+Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions(Counted** holder, Counted* apObject)
 {
     Counted* old = *holder;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
+    if (old != apObject) {
+        if (apObject) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        *holder = object;
+        *holder = apObject;
         if (old) {
             BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(old);
         }

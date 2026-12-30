@@ -600,16 +600,16 @@ void hkbHandIkDriver::doArmIKModelSpace(int handIndex, hkReal firstJointGain, hk
 
   const hkbHandle &localFrameHandle = m_internalHandData[handIndex].m_localFrameHandle;
   if (localFrameHandle.isValid() && localFrameHandle.m_character != 0 && localFrameHandle.m_animationBoneIndex >= 0) {
-    const hkQsTransformf wristMS = poseInOut.getBoneModelSpace(setup.m_endBoneIdx);
-    hkTransformf frameTransform;
-    localFrameHandle.m_frame->getTransformToRoot(frameTransform);
-    hkQsTransformf boneFromFrame;
-    boneFromFrame.setFromTransformNoScale(frameTransform);
+    const hkQsTransformf modelFromEndBone = poseInOut.getBoneModelSpace(setup.m_endBoneIdx);
+    hkTransformf parentBoneFromLocalFrameT;
+    localFrameHandle.m_frame->getTransformToRoot(parentBoneFromLocalFrameT);
+    hkQsTransformf parentBoneFromLocalFrame;
+    parentBoneFromLocalFrame.setFromTransformNoScale(parentBoneFromLocalFrameT);
     const hkQsTransformf boneMS = poseInOut.getBoneModelSpace(localFrameHandle.m_animationBoneIndex);
     hkQsTransformf modelFromFrame;
-    modelFromFrame.setMul(boneMS, boneFromFrame);
+    modelFromFrame.setMul(boneMS, parentBoneFromLocalFrame);
     hkQsTransformf wristFromFrame;
-    wristFromFrame.setMulInverseMul(wristMS, modelFromFrame);
+    wristFromFrame.setMulInverseMul(modelFromEndBone, modelFromFrame);
     const hkQuaternionf &rotation = setup.m_endBoneRotationOffsetLS;
     const hkVector4f &translation = setup.m_endBoneOffsetLS;
     const hkQsTransformf offset(translation, rotation);
@@ -740,53 +740,53 @@ void hkbHandIkDriver::computeTargetFromHandle(const hkbContext &context, const h
                                               const hkbHandIkDriverInfo &info, const hkbHandIkControlData &controlData,
                                               InternalHandData &handData, hkReal timestep) {
   const hkbHandle &handle = *controlData.m_targetHandle;
-  hkTransformf worldFromHandle;
+  hkTransformf worldFromFrame;
   if (handle.m_rigidBody && controlData.m_extrapolationTimeStep > 0.0f) {
-    handle.getExtrapolatedWorldFromHandle(context.getPhysicsInterface(), worldFromHandle, controlData.m_extrapolationTimeStep);
+    handle.getExtrapolatedWorldFromHandle(context.getPhysicsInterface(), worldFromFrame, controlData.m_extrapolationTimeStep);
   } else {
-    handle.getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromHandle, &characterOutputs);
+    handle.getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromFrame, &characterOutputs);
   }
 
-  hkQuaternionf rotation;
-  rotation.setIdentity();
+  hkQuaternionf handleRotation;
+  handleRotation.setIdentity();
   hkVector4f position;
   if (controlData.m_handleChangeMode == 0) {
     handData.m_smoothlyChangingHandles = false;
     handData.m_targetHandle = *controlData.m_targetHandle;
-    position = worldFromHandle.getTranslation();
-    rotation.set(worldFromHandle.getRotation());
+    position = worldFromFrame.getTranslation();
+    handleRotation.set(worldFromFrame.getRotation());
   } else {
     if (!handData.m_targetHandle.isValid())
       handData.m_targetHandle = *controlData.m_targetHandle;
     if (hkbHandle::areHandlesSame(handData.m_targetHandle, *controlData.m_targetHandle) && !handData.m_smoothlyChangingHandles) {
-      position = worldFromHandle.getTranslation();
-      rotation.set(worldFromHandle.getRotation());
+      position = worldFromFrame.getTranslation();
+      handleRotation.set(worldFromFrame.getRotation());
     } else {
       hkVector4f delta;
-      position = worldFromHandle.getTranslation();
+      position = worldFromFrame.getTranslation();
       delta.setSub(position, handData.m_handleTransformWS.getTranslation());
       const hkReal distance = delta.length<3>().getReal();
       const hkReal step = hkMath::min2(timestep * controlData.m_handleChangeSpeed, distance);
       if (hkMath::equal(distance, step, real_3a83126f)) {
-        rotation.set(worldFromHandle.getRotation());
+        handleRotation.set(worldFromFrame.getRotation());
         handData.m_smoothlyChangingHandles = false;
       } else {
         hkVector4f direction = delta;
         direction.normalize<3>();
         direction.mul(hkSimdFloat32(step));
         position.setAdd(handData.m_handleTransformWS.getTranslation(), direction);
-        hkQuaternionf target;
-        target.set(worldFromHandle.getRotation());
-        hkQuaternionf current;
-        current.set(handData.m_handleTransformWS.getRotation());
-        rotation.setSlerp(current, target, hkSimdFloat32(step / distance));
+        hkQuaternionf newHandleRotation;
+        newHandleRotation.set(worldFromFrame.getRotation());
+        hkQuaternionf oldHandleRotation;
+        oldHandleRotation.set(handData.m_handleTransformWS.getRotation());
+        handleRotation.setSlerp(oldHandleRotation, newHandleRotation, hkSimdFloat32(step / distance));
         handData.m_smoothlyChangingHandles = true;
       }
       handData.m_targetHandle = *controlData.m_targetHandle;
     }
   }
   handData.m_handleTransformWS.getTranslation() = position;
-  handData.m_handleTransformWS.getRotation().set(rotation);
+  handData.m_handleTransformWS.getRotation().set(handleRotation);
 }
 }   // namespace ns_hkbHandIkDriver_computeTargetFromHandle
 #pragma pop_macro("g_vectorfConstants")
@@ -818,10 +818,10 @@ public:
 
 // src: PC_PDB_2019 0x0x
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 namespace hkbHandIkDriver
 {
@@ -1010,14 +1010,14 @@ struct Dispatcher
     virtual void dispatch(void* object, uint32_t size);
 };
 
-void hkbHandIkDriver_InternalHandData_operator_delete(void* object)
+void hkbHandIkDriver_InternalHandData_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* threadContext = (ThreadContext*)tls;
         Dispatcher* dispatcher = (Dispatcher*)threadContext->context;
-        dispatcher->dispatch(object, 0xf0);
+        dispatcher->dispatch(p, 0xf0);
     }
 }
 }   // namespace ns_hkbHandIkDriver_InternalHandData_operator_delete
@@ -1563,7 +1563,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14187d660
-void hkArray_setSize_hkbHandIkDriver(hkArray<hkbHandIkDriver::InternalHandData> *self, int n) {
-  self->setSize(n);
+void hkArray_setSize_hkbHandIkDriver(hkArray<hkbHandIkDriver::InternalHandData> *self, int size) {
+  self->setSize(size);
 }
 }   // namespace ns_hkArray_setSize_hkbHandIkDriver

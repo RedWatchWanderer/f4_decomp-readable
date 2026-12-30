@@ -88,11 +88,11 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
 // Constructor: clears the header, builds the object from the parameters and initialises the trailing array.
-BSGFxObject* BSGFxObject_ctor_BSGFxObjectInit(BSGFxObject* object, void* owner, BSGFxObjectInit* params)
+BSGFxObject* BSGFxObject_ctor_BSGFxObjectInit(BSGFxObject* object, void* arParentMovie, BSGFxObjectInit* arObjectInit)
 {
     object->pObjectInterface = 0;
     object->Type = 0;
-    Scaleform_GFx_Movie_CreateObject(owner, object, BSFixedStringCS_QString(params), params->pConstructorParamsA, params->ConstructorParamsCount);
+    Scaleform_GFx_Movie_CreateObject(arParentMovie, object, BSFixedStringCS_QString(arObjectInit), arObjectInit->pConstructorParamsA, arObjectInit->ConstructorParamsCount);
     BSTArrayHeapAllocator_ctor(&object->allocator);
     BSTArrayBase_ctor(&object->base);
     return object;
@@ -300,7 +300,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1420f0880
-BSGFxObject::BSGFxObject(const BSFixedStringCS& text) : Value(text.QString()) {}
+BSGFxObject::BSGFxObject(const BSFixedStringCS& arValue) : Value(arValue.QString()) {}
 }   // namespace ns_BSGFxObject_ctor_BSFixedStringCS
 
 // @f4 0x1420f0a60
@@ -316,9 +316,9 @@ struct BSGFxObject
     void*    mValue; // 0x10
 };
 
-void BSGFxObject::BSGFxObject_Invoke_uint(void* a, void* b, void* c, uint32_t d)
+void BSGFxObject::BSGFxObject_Invoke_uint(void* name, void* presult, void* pargs, uint32_t nargs)
 {
-    Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue, b, a, c, d, (Type & 0x8f) == 10);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue, presult, name, pargs, nargs, (Type & 0x8f) == 10);
 }
 }   // namespace ns_BSGFxObject_Invoke_uint
 
@@ -366,12 +366,12 @@ struct BSGFxObject {
 
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, void* target, void* source, void* context, bool condition);
 
-void BSGFxObject::GetMember(void* source, void* context)
+void BSGFxObject::GetMember(void* name, void* pval)
 {
     uint32_t flags = Type;
     void* destination = mValue;
     void* target = pObjectInterface;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
+    Scaleform_GFx_Value_ObjectInterface_GetMember(target, destination, name, pval, (flags & 0x8f) == 0xa);
 }
 }   // namespace ns_BSGFxObject_GetMember_Scaleform
 
@@ -387,12 +387,12 @@ struct BSGFxObject {
 
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* object, void* target, void* source, void* context, bool condition);
 
-void BSGFxObject::SetMember(void* source, void* context)
+void BSGFxObject::SetMember(void* name, void* val)
 {
     uint32_t flags = Type;
     void* destination = mValue;
     void* target = pObjectInterface;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(target, destination, name, val, (flags & 0x8f) == 0xa);
 }
 }   // namespace ns_BSGFxObject_SetMember_Scaleform
 
@@ -408,12 +408,12 @@ struct BSGFxObject {
 
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* object, void* target, void* source, void* context, bool condition);
 
-void BSGFxObject::SetMember(void* source, void* context)
+void BSGFxObject::SetMember(void* name, void* val)
 {
     uint32_t flags = Type;
     void* destination = mValue;
     void* target = pObjectInterface;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(target, destination, name, val, (flags & 0x8f) == 0xa);
 }
 }   // namespace ns_BSGFxObject_SetMember
 
@@ -588,12 +588,12 @@ public:
 void BSGFxObject_InvokeT_Scaleform_GFx_Value(Value* object, const char* method, Value argument);
 
 // Appends an item: directly for an array, through the script method "push" for other objects.
-void Value::BSGFxObject_PushBack(const Value& item)
+void Value::BSGFxObject_PushBack(const Value& arValue)
 {
     if (IsArray()) {
-        Scaleform_GFx_Value_ObjectInterface_PushBack(objects, value.data, &item);
+        Scaleform_GFx_Value_ObjectInterface_PushBack(objects, value.data, &arValue);
     } else if (IsObject()) {
-        BSGFxObject_InvokeT_Scaleform_GFx_Value(this, "push", item);
+        BSGFxObject_InvokeT_Scaleform_GFx_Value(this, "push", arValue);
     }
 }
 }   // namespace ns_BSGFxObject_PushBack
@@ -624,11 +624,11 @@ public:
 void Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface* objectInterface, void* data, const char* name, GFxValue* value, bool isDisplayObject);
 
 // Reads a member of a Scaleform object into the child value (undefined first, in case there is none).  src: modding community (F4SE 0.6.23)
-GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* path)
+GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* apMemberName)
 {
     child.objectInterface = 0;
     child.type = GFxValue::kType_Undefined;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(parent->objectInterface, parent->data, path, &child, parent->IsDisplayObject());
+    Scaleform_GFx_Value_ObjectInterface_GetMember(parent->objectInterface, parent->data, apMemberName, &child, parent->IsDisplayObject());
     return &child;
 }
 }   // namespace ns_BSGFxObject_GetMember
@@ -667,12 +667,12 @@ void Scaleform_GFx_Value_ObjectInterface_GetMember(MovieObjectInterface* objectI
                    BSGFxObject* result, bool displayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface* objectInterface, BSGFxObject* value, void* managedData);
 
-bool BSGFxObject::GetMemberBool(const char* name) const
+bool BSGFxObject::GetMemberBool(const char* apMemberName) const
 {
     BSGFxObject result;
     result.pObjectInterface = 0;
     result.Type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, payload.managedData, name, &result,
+    Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, payload.managedData, apMemberName, &result,
                   (Type & 0x8f) == 10);
     bool value = result.payload.boolean;
     if (result.IsManaged())
@@ -739,11 +739,11 @@ struct BSGFxObject
 };
 
 // Reads a named member of a Scaleform object as an integer.
-int BSGFxObject::GetMemberInt(const char* name) const
+int BSGFxObject::GetMemberInt(const char* apMemberName) const
 {
-    BSGFxObject member;
-    GetMember(name, &member);
-    return member.GetInt();
+    BSGFxObject gfxMember;
+    GetMember(apMemberName, &gfxMember);
+    return gfxMember.GetInt();
 }
 }   // namespace ns_BSGFxObject_GetMemberInt
 
@@ -771,23 +771,23 @@ struct Value_BSGFxObject_GetMemberUInt {
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* owner, void* item, void* arg, Value_BSGFxObject_GetMemberUInt* out, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, Value_BSGFxObject_GetMemberUInt* value, void* data);
 
-int32_t BSGFxObject::GetMemberUInt(void* arg) const {
-    Value_BSGFxObject_GetMemberUInt val;
-    val.ptr = 0;
-    val.type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue, arg, &val, (Type & 0x8f) == 0xa);
-    uint32_t t = val.type;
+int32_t BSGFxObject::GetMemberUInt(void* apMemberName) const {
+    Value_BSGFxObject_GetMemberUInt gfxMember;
+    gfxMember.ptr = 0;
+    gfxMember.type = 0;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue, apMemberName, &gfxMember, (Type & 0x8f) == 0xa);
+    uint32_t t = gfxMember.type;
     uint32_t kind = t & 0x8f;
     int32_t result;
     if (kind == 3) {
-        result = val.v.i;
+        result = gfxMember.v.i;
     } else if (kind == 5) {
-        result = (int32_t)(int64_t)val.v.d;
+        result = (int32_t)(int64_t)gfxMember.v.d;
     } else {
-        result = val.v.i;
+        result = gfxMember.v.i;
     }
     if ((bool)((t >> 6) & 1)) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(val.ptr, &val, val.v.p);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(gfxMember.ptr, &gfxMember, gfxMember.v.p);
     }
     return result;
 }
@@ -824,17 +824,17 @@ extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectI
 // BSGFxObject::SetMemberUInt  // src: PDB 1.10.155
 void BSGFxObject::SetMemberUInt(const char* apMemberName, unsigned int aValue)
 {
-    BSGFxObject newValue;
-    newValue.mValue.UValue = aValue;
+    BSGFxObject gfxNewMember;
+    gfxNewMember.mValue.UValue = aValue;
     void* pData = mValue.pData;
     void* pObjectInterface = this->pObjectInterface;
     unsigned int type = Type;
-    newValue.pObjectInterface = nullptr;
-    newValue.Type = kUInt;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, pData, apMemberName, &newValue, (type & kTypeMask) == kDisplayObject);
-    unsigned int newValueType = newValue.Type;
+    gfxNewMember.pObjectInterface = nullptr;
+    gfxNewMember.Type = kUInt;
+    Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, pData, apMemberName, &gfxNewMember, (type & kTypeMask) == kDisplayObject);
+    unsigned int newValueType = gfxNewMember.Type;
     if ((unsigned char)(newValueType >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(newValue.pObjectInterface, &newValue, newValue.mValue.pData);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(gfxNewMember.pObjectInterface, &gfxNewMember, gfxNewMember.mValue.pData);
 }
 }   // namespace ns_BSGFxObject_SetMemberUInt
 
@@ -902,11 +902,11 @@ const char* BSFixedStringCS_QString(const Invocation* invocation);
 bool Scaleform_GFx_Movie_CreateObject(Movie* movie, MovieValue* result, const char* name,
                   const void* arguments, uint32_t argumentCount);
 
-MovieValue* ConstructActionScriptObject(MovieValue* result, Movie* movie, const Invocation* invocation)
+MovieValue* ConstructActionScriptObject(MovieValue* result, Movie* arParentMovie, const Invocation* arObjectInit)
 {
     result->MovieValue::MovieValue();
-    Scaleform_GFx_Movie_CreateObject(movie, result, BSFixedStringCS_QString(invocation),
-                  invocation->arguments, invocation->argumentCount);
+    Scaleform_GFx_Movie_CreateObject(arParentMovie, result, BSFixedStringCS_QString(arObjectInit),
+                  arObjectInit->arguments, arObjectInit->argumentCount);
     return result;
 }
 }   // namespace ns_ConstructActionScriptObject
@@ -956,13 +956,13 @@ bool Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface* interface, void
     BSGFxObject* result, const char* name, const BSGFxObject* args,
     size_t count, bool displayObject);
 
-void BSGFxObject_InvokeT_int_unsigned_int(BSGFxObject* receiver, const char* name, int32_t first, uint32_t second)
+void BSGFxObject_InvokeT_int_unsigned_int(BSGFxObject* receiver, const char* apMemberName, int32_t aArg0, uint32_t aArg1)
 {
-    BSGFxObject args[] = {BSGFxObject(first), BSGFxObject(second)};
-    Scaleform_GFx_Value_ObjectInterface_Invoke(receiver->interface, receiver->data.object, 0, name,
-        args, 2, (receiver->type & 0x8f) == 10);
+    BSGFxObject pargsA[] = {BSGFxObject(aArg0), BSGFxObject(aArg1)};
+    Scaleform_GFx_Value_ObjectInterface_Invoke(receiver->interface, receiver->data.object, 0, apMemberName,
+        pargsA, 2, (receiver->type & 0x8f) == 10);
 
-    BSGFxObject* cursor = args + 2;
+    BSGFxObject* cursor = pargsA + 2;
     int32_t remaining = 1;
     do
     {

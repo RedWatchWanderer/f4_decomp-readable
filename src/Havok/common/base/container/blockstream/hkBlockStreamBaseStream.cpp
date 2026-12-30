@@ -35,14 +35,14 @@ struct Stream
 
 void hkBlockStreamBase_Stream_blockAlloc(Stream*, hkThreadLocalBlockStreamAllocator*, unsigned char);
 
-void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, bool apArg3)
+void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* tlAllocator, bool zeroNewBlocks)
 {
-    void* value = apArg2->m_blockStreamAllocator;
+    void* value = tlAllocator->m_blockStreamAllocator;
     m8 = 0;
     m0 = value;
     (&m18)[0] = 0;
-    m19 = apArg3;
-    hkBlockStreamBase_Stream_blockAlloc(this, apArg2, apArg3);
+    m19 = zeroNewBlocks;
+    hkBlockStreamBase_Stream_blockAlloc(this, tlAllocator, zeroNewBlocks);
 }
 }   // namespace ns_hkBlockStreamBase_Stream_initBlockStream
 
@@ -464,9 +464,9 @@ struct PointerArray {
     void** data;
 };
 
-void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream(const PointerArray* array, int index)
+void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream(const PointerArray* array, int i)
 {
-    return array->data + index;
+    return array->data + i;
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream
 
@@ -476,9 +476,9 @@ struct PointerArray {
     void** data;
 };
 
-void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2(const PointerArray* array, int index)
+void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2(const PointerArray* array, int i)
 {
-    return array->data + index;
+    return array->data + i;
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2
 
@@ -514,9 +514,9 @@ public:
 };
 
 template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
 {
-	_spliceInto(alloc, i, 0, t, count);
+	_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 
 template void hkArrayBase<hkBlockStreamBase::Block*>::_insertAt(hkMemoryAllocator& alloc, int i, hkBlockStreamBase::Block* const* t, int count);
@@ -586,15 +586,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkBlockStreamBase_Block_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkBlockStreamBase_Block_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -717,9 +717,9 @@ public:
 };
 
 template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
+void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 {
-	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
+	_insertAt(hkContainerHeapAllocator_s_alloc, i, a, numElems);
 }
 
 template void hkArray<hkBlockStreamBase::Block*, hkContainerHeapAllocator>::insertAt(int i, hkBlockStreamBase::Block* const* t, int count);
@@ -778,11 +778,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -804,15 +804,15 @@ struct HashTable
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
     }
     else
     {

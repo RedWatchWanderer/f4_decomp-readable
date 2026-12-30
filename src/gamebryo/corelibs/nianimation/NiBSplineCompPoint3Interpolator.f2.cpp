@@ -54,11 +54,11 @@ public:
     float compressionScalars[2];
 };
 
-bool NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_IsEqual(NiObject* object)
+bool NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_IsEqual(NiObject* pkObject)
 {
-    if (!NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(object))
+    if (!NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(pkObject))
         return false;
-    NiBSplineCompPoint3Interpolator* other = static_cast<NiBSplineCompPoint3Interpolator*>(object);
+    NiBSplineCompPoint3Interpolator* other = static_cast<NiBSplineCompPoint3Interpolator*>(pkObject);
     for (uint32_t i = 0; i < 2; ++i)
     {
         if (compressionScalars[i] != other->compressionScalars[i])
@@ -97,15 +97,15 @@ struct SplineEvaluationState
 
     bool __thiscall NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, NiPoint3* out);
 };
-bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, NiPoint3* out)
+bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(float fTime, unsigned int unused, NiPoint3* kValue)
 
 {
 
-    if (lastTime == time)
+    if (lastTime == fTime)
 
     {
 
-        *out = lastValue;
+        *kValue = lastValue;
 
         return true;
 
@@ -115,21 +115,21 @@ bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(floa
 
     {
 
-        float samples[4];
+        float afValues[4];
 
-        float normalized = (time - startTime) / (endTime - startTime);
+        float normalized = (fTime - startTime) / (endTime - startTime);
 
-        spline->NiBSplineData_GetCompactedValueDegree3(normalized, samples, 3, componentOffset, controlPointIndex, scale, bias);
+        spline->NiBSplineData_GetCompactedValueDegree3(normalized, afValues, 3, componentOffset, controlPointIndex, scale, bias);
 
-        NiPoint3 updatedValue(samples[0], samples[1], samples[2]);
+        NiPoint3 updatedValue(afValues[0], afValues[1], afValues[2]);
 
         lastValue.x=updatedValue.x; lastValue.y=updatedValue.y;lastValue.z=updatedValue.z;
 
     }
 
-    *out = lastValue;
+    *kValue = lastValue;
 
-    lastTime = time;
+    lastTime = fTime;
 
     return true;
 

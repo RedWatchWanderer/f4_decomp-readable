@@ -308,10 +308,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x14250ee60
-void BSNavmeshInfo::SetBounds(BSNavmeshBounds* bounds)
+void BSNavmeshInfo::SetBounds(BSNavmeshBounds* apBounds)
 {
     BSCompressedNavmeshBounds* oldBounds = compressedBounds;
-    BSNavmeshBounds* newBounds = bounds;
+    BSNavmeshBounds* newBounds = apBounds;
     if (oldBounds)
     {
         oldBounds->~BSCompressedNavmeshBounds();

@@ -33,10 +33,10 @@ struct hkLoader
 
 extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void hkLoader_load_char(hkLoader* self, void* arg)
+void hkLoader_load_char(hkLoader* self, void* filename)
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->unk20();
-    self->unk48(arg, result);
+    self->unk48(filename, result);
 }
 }   // namespace ns_hkLoader_load_char
 
@@ -67,10 +67,10 @@ struct hkLoader
 
 extern Service* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void hkLoader_load_hkStreamReader(hkLoader* handler, hkStreamReader* arg)
+void hkLoader_load_hkStreamReader(hkLoader* handler, hkStreamReader* streamIn)
 {
     void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->acquire();
-    handler->invoke(arg, value);
+    handler->invoke(streamIn, value);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader
 
@@ -91,9 +91,9 @@ struct hkLoader
 
 extern unsigned char hkRootLevelContainerClass[];
 
-void hkLoader_load_char_hkTypeInfoRegistry(hkLoader* apArg1, void* apArg2, hkTypeInfoRegistry* apArg3)
+void hkLoader_load_char_hkTypeInfoRegistry(hkLoader* apArg1, void* filename, hkTypeInfoRegistry* finish)
 {
-    apArg1->vf5(apArg2, hkRootLevelContainerClass, apArg3);
+    apArg1->vf5(filename, hkRootLevelContainerClass, finish);
 }
 }   // namespace ns_hkLoader_load_char_hkTypeInfoRegistry
 
@@ -114,9 +114,9 @@ struct hkLoader
 
 extern unsigned char hkRootLevelContainerClass[];
 
-void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(hkLoader* apArg1, hkStreamReader* apArg2, hkTypeInfoRegistry* apArg3)
+void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(hkLoader* apArg1, hkStreamReader* streamIn, hkTypeInfoRegistry* finish)
 {
-    apArg1->vf4(apArg2, hkRootLevelContainerClass, apArg3);
+    apArg1->vf4(streamIn, hkRootLevelContainerClass, finish);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkTypeInfoRegistry
 
@@ -148,12 +148,12 @@ struct hkLoader
     TargetVtbl* vtbl;
 };
 
-void* hkLoader_load_char_hkClass(hkLoader* target, void* key, void* arg)
+void* hkLoader_load_char_hkClass(hkLoader* target, void* filename, void* expectedTopLevelClass)
 {
     Manager* manager = (Manager*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    void* resolved = manager->vtbl->resolve(manager, key, arg);
+    void* resolved = manager->vtbl->resolve(manager, filename, expectedTopLevelClass);
 
-    return target->vtbl->apply(target, key, arg, resolved);
+    return target->vtbl->apply(target, filename, expectedTopLevelClass, resolved);
 }
 }   // namespace ns_hkLoader_load_char_hkClass
 
@@ -221,23 +221,23 @@ void* hkIstream_ctor_char(void*, void*, void*, void*);
 void* hkIstream_dtor(void*);
 Object* hkIstream_isOk(void*, void*);
 
-void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* apArg2, void* apArg3, hkTypeInfoRegistry* apArg4)
+void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* filename, void* expectedClass, hkTypeInfoRegistry* finish)
 {
-    StackObj28 tmp;
+    StackObj28 fileIn;
     unsigned char tmp2[8];
-    hkIstream_ctor_char(&tmp, apArg2, apArg3, apArg4);
-    Object* result2 = (Object*)(hkIstream_isOk(&tmp, tmp2));
+    hkIstream_ctor_char(&fileIn, filename, expectedClass, finish);
+    Object* result2 = (Object*)(hkIstream_isOk(&fileIn, tmp2));
     void* value5;
     if (result2->m0 != 0)
     {
-        void* result3 = apArg1->vf4(tmp.m10, apArg3, apArg4);
+        void* result3 = apArg1->vf4(fileIn.m10, expectedClass, finish);
         value5 = result3;
     }
     else
     {
         value5 = 0;
     }
-    hkIstream_dtor(&tmp);
+    hkIstream_dtor(&fileIn);
     return value5;
 }
 }   // namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry
@@ -340,13 +340,13 @@ public:
 
 // src: PC_PDB_2019 0x141748be0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_setSize

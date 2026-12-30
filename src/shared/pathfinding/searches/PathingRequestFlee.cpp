@@ -49,11 +49,11 @@ struct Source
 void PathingRequest_ctor_2(PathingRequestFlee* apThis, Source* apOther);
 extern void* PathingRequestFlee_vftable[];
 
-PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source* apOther)
+PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source* aRequest)
 {
-	PathingRequest_ctor_2(apThis, apOther);
+	PathingRequest_ctor_2(apThis, aRequest);
 	apThis->pVtable = PathingRequestFlee_vftable;
-	apThis->fMinFleeDistance = apOther->u140;
+	apThis->fMinFleeDistance = aRequest->u140;
 	return apThis;
 }
 }   // namespace ns_PathingRequestFlee_ctor_2
@@ -97,10 +97,10 @@ public:
     float fMinFleeDistance;   // 140
 };
 
-void PathingRequestFlee::CopyTo(PathingRequestFlee& destination) const
+void PathingRequestFlee::CopyTo(PathingRequestFlee& apDest) const
 {
-    PathingRequest::BSPathingRequest_CopyTo(destination);
-    destination.fMinFleeDistance = fMinFleeDistance;
+    PathingRequest::BSPathingRequest_CopyTo(apDest);
+    apDest.fMinFleeDistance = fMinFleeDistance;
 }
 }   // namespace ns_PathingRequestFlee_CopyTo
 
@@ -155,10 +155,10 @@ struct PathingRequestFlee
 
 void PathingRequest_Write();
 
-void PathingRequestFlee_Write(const PathingRequestFlee* apThis, BSPathingStreamWrite& apArg1)
+void PathingRequestFlee_Write(const PathingRequestFlee* apThis, BSPathingStreamWrite& arStream)
 {
 	PathingRequest_Write();
-	apArg1.V1(apThis->fMinFleeDistance);
+	arStream.V1(apThis->fMinFleeDistance);
 }
 }   // namespace ns_PathingRequestFlee_Write
 
@@ -188,10 +188,10 @@ struct PathingRequestFlee
 
 void PathingRequest_Read();
 
-void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead& apArg1)
+void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead& arStream)
 {
 	PathingRequest_Read();
-	apArg1.V1(&apThis->k140);
+	arStream.V1(&apThis->k140);
 }
 }   // namespace ns_PathingRequestFlee_Read
 
@@ -219,11 +219,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestFlee(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestFlee(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PathingRequestFlee;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_PathingRequestFlee;
     return this;
 }
@@ -302,19 +302,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlee;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlee;

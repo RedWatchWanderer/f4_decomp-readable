@@ -27,14 +27,14 @@ struct NiTexture {
 
 typedef void (*GetDescFunction)(ID3D11ShaderResourceView*, TextureInfo*);
 
-bool BSGraphics_Renderer_IsTextureCubeMap(void* self, NiTexture* texture)
+bool BSGraphics_Renderer_IsTextureCubeMap(void* self, NiTexture* apTexture)
 {
     __declspec(align(8)) Texture* __restrict data;
-    data = texture ? texture->GetTextureData() : nullptr;
+    data = apTexture ? apTexture->GetTextureData() : nullptr;
     if (data && (&data->pSRView)[0]) {
-        __declspec(align(16)) TextureInfo info;
-        ((GetDescFunction)data->pSRView->vtable[8])((&data->pSRView)[0], &info);
-        return info.dimension == 9;
+        __declspec(align(16)) TextureInfo kSRVDesc;
+        ((GetDescFunction)data->pSRView->vtable[8])((&data->pSRView)[0], &kSRVDesc);
+        return kSRVDesc.dimension == 9;
     }
     return false;
 }

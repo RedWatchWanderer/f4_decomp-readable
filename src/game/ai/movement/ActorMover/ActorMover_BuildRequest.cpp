@@ -440,9 +440,9 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> spParams(new MovementParameters(Actor_GetNormalizedSpeedFromMoveMode(apActor, false, false), Actor_GetNormalizedAcceleration(apActor), Actor_GetNormalizedDeceleration(apActor), Actor_GetNormalizedAngleAcceleration(apActor)));
     aspRequest->spMoveParams = spParams;
     if (TestBoolFlag(apActor->uiFlags, 1)) {
-        NiPointer<Actor> spRider;
-        if (Actor_GetRider(apActor, spRider))
-            aspRequest->SetActorAvoidanceParametersIgnoreOneActor(spRider.m_pObject->iFormID);
+        NiPointer<Actor> sprider;
+        if (Actor_GetRider(apActor, sprider))
+            aspRequest->SetActorAvoidanceParametersIgnoreOneActor(sprider.m_pObject->iFormID);
         else
             aspRequest->SetActorAvoidanceParametersAllActors();
     } else {
@@ -453,12 +453,12 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     prequest->fRadius = fRadius;
     prequest->fHeight = Actor_GetHeight(apActor);
     aspRequest->fFloatHeight = Actor_GetFloatHeight(apActor);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    Actor_GetActorHandle(apActor, &hActor);
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hlockDataActor;
+    Actor_GetActorHandle(apActor, &hlockDataActor);
     bool bFollowing = pPlayer_2->IsActorFollowingPlayer(apActor);
     if (bFollowing)
-        hActor.iBits = hPlayer_2;
-    BSTSmartPointer<PathingLockData, BSTSmartPointerIntrusiveRefCount> spLock(new PathingLockData(ActorHandleValue(hActor), !bFollowing));
+        hlockDataActor.iBits = hPlayer_2;
+    BSTSmartPointer<PathingLockData, BSTSmartPointerIntrusiveRefCount> spLock(new PathingLockData(ActorHandleValue(hlockDataActor), !bFollowing));
     aspRequest->SetActorLockData(spLock);
     unsigned char ucBit = ~static_cast<unsigned char>(apActor->pRace->uiRaceFlags >> 20); aspRequest->uiFlags = (aspRequest->uiFlags & ~4u) | (((ucBit & 1) | 2) << 2);
     if (Actor_AvoidsRoads(apActor)) {

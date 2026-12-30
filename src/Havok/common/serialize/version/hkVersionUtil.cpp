@@ -27,21 +27,21 @@ void hkString_memCpy(void* second, void* first, int mode);
 
 void hkVersionUtil_renameMember(uint64_t oldObj, uint64_t oldName, uint64_t newObj, uint64_t newName)
 {
-    Range rangeA;
-    Range rangeB;
+    Range oldMember;
+    Range newMember;
     uint8_t flag;
 
-    hkClassMemberAccessor_ctor_hkVariant(&rangeA, oldObj, oldName);
-    hkClassMemberAccessor_ctor_hkVariant(&rangeB, newObj, newName);
+    hkClassMemberAccessor_ctor_hkVariant(&oldMember, oldObj, oldName);
+    hkClassMemberAccessor_ctor_hkVariant(&newMember, newObj, newName);
 
-    if (!*hkClassMemberAccessor_isOk(&rangeA, &flag))
+    if (!*hkClassMemberAccessor_isOk(&oldMember, &flag))
         return;
-    if (!*hkClassMemberAccessor_isOk(&rangeB, &flag))
+    if (!*hkClassMemberAccessor_isOk(&newMember, &flag))
         return;
 
-    int mode = hkClassMember_getSizeInBytes(hkClassMemberAccessor_getClassMember(&rangeB));
-    void* first = hkClassMemberAccessor_asRaw(&rangeA);
-    void* second = hkClassMemberAccessor_asRaw(&rangeB);
+    int mode = hkClassMember_getSizeInBytes(hkClassMemberAccessor_getClassMember(&newMember));
+    void* first = hkClassMemberAccessor_asRaw(&oldMember);
+    void* second = hkClassMemberAccessor_asRaw(&newMember);
     hkString_memCpy(second, first, mode);
 }
 

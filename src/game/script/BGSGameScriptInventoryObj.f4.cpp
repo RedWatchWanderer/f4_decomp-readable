@@ -106,19 +106,19 @@ static inline void MoveAssignVar(Variable* dst, Variable* src) {
 
 // Creates a BSScript Variable from a FormOrInventoryObj.
 // src: PC_PDB_2019 0x1412c65e0
-Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirtualMachine& vm) {
+Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirtualMachine& arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj.uiUniqueId == 0 && obj.pForm) {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(&tmp, obj.pForm, &vm);
+        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(&tmp, obj.pForm, &arVM);
         MoveAssignVar(out, &tmp);
         BSScript_Variable_Cleanup(&tmp);
     } else if (obj.GetContainer() != 0 && obj.uiUniqueId != 0) {
         VarType vt;
         {
             TypePtr tp; VarType tmp; VarType def; VarType* p;
-            if (vm.ResolveType(0, &tp.ptr)) p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
+            if (arVM.ResolveType(0, &tp.ptr)) p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             else { def.raw64 = 0; def.raw = 1; p = &def; }
             vt = *p;
         }
@@ -126,9 +126,9 @@ Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirt
         ObjPtr objPtr;
         void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(obj.uiUniqueId, obj.GetContainer()->iFormID);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                GameScript_BindCObject_FormOrInventoryObj(&objPtr.ptr, &obj, &vm);
+        if (!arVM.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                GameScript_BindCObject_FormOrInventoryObj(&objPtr.ptr, &obj, &arVM);
             }
         }
         if (objPtr.ptr) {
@@ -218,19 +218,19 @@ static inline void MoveAssignVar(Variable* dst, Variable* src) {
 
 // Creates a BSScript Variable from a RefrOrInventoryObj.
 // src: PC_PDB_2019 0x1412c6850
-Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirtualMachine& vm) {
+Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirtualMachine& arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj.pRefr) {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(&tmp, obj.pRefr, &vm);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(&tmp, obj.pRefr, &arVM);
         MoveAssignVar(out, &tmp);
         BSScript_Variable_Cleanup(&tmp);
     } else if (obj.pContainer && obj.uiUniqueId != 0) {
         VarType vt;
         {
             TypePtr tp; VarType tmp; VarType def; VarType* p;
-            if (vm.ResolveType(0x40, &tp.ptr)) p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
+            if (arVM.ResolveType(0x40, &tp.ptr)) p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             else { def.raw64 = 0; def.raw = 1; p = &def; }
             vt = *p;
         }
@@ -238,9 +238,9 @@ Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirt
         ObjPtr objPtr;
         void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(obj.uiUniqueId, obj.pContainer->formId);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                GameScript_BindCObject_RefrOrInventoryObj(&objPtr.ptr, &obj, &vm);
+        if (!arVM.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                GameScript_BindCObject_RefrOrInventoryObj(&objPtr.ptr, &obj, &arVM);
             }
         }
         if (objPtr.ptr) {
@@ -690,14 +690,14 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object, BSTSmartPoi
 	if (aCObj.pRef) {
 		BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(apScriptObj, aCObj.pRef, BSScript_Object_pHandlePolicy, arVM);
 	} else if (aCObj.pContainer && aCObj.usUniqueID) {
-		uint32_t uiTypeID = 0;
+		uint32_t uitargetTypeID = 0;
 		BSTSmartPointer<BSScript::ObjectTypeInfo> spType(apScriptObj->pType);
-		if (arVM.GetTypeIDForScriptObject(spType->kName, uiTypeID)) {
+		if (arVM.GetTypeIDForScriptObject(spType->kName, uitargetTypeID)) {
 			BSScript::IObjectHandlePolicy* pPolicy = &BSTSingletonSDMBase_pinstanceS_GameVM->kHandlePolicy;
 			const uint32_t uiFormID = aCObj.pContainer->iFormID;
 			const unsigned __int64 uiHandle = GameScript_HandlePolicy_GetHandleForInventoryID(aCObj.usUniqueID, uiFormID);
 			BSScript::IObjectHandlePolicy& rPolicy = *pPolicy;
-			if (rPolicy.HandleIsType(uiTypeID, uiHandle) || uiHandle == rPolicy.EmptyHandle()) {
+			if (rPolicy.HandleIsType(uitargetTypeID, uiHandle) || uiHandle == rPolicy.EmptyHandle()) {
 				arVM.GetObjectBindPolicy()->BindObject(apScriptObj, uiHandle);
 			}
 		}
@@ -806,7 +806,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -816,7 +816,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -827,11 +827,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -945,7 +945,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -955,7 +955,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x40, &tp.ptr)) {
+            if (arVM->ResolveType(0x40, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -966,11 +966,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x40, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x40, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

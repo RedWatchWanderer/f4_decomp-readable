@@ -130,16 +130,16 @@ extern NiPoint3 NiPoint3_ZERO;
 extern Sub20* ViewCasterBase_GetViewCasterDataRef(Obj09de020* self);
 
 // src: PC_PDB_2019 0x1409de020
-void LocalFn(Obj09de020* self, OutData* out) {
+void LocalFn(Obj09de020* self, OutData* arOutData) {
     ScopedReadLock guard(&self->lock60);
     Sub20* p = ViewCasterBase_GetViewCasterDataRef(self);
     const NiPoint3& src = self->has5c ? self->pt50 : NiPoint3_ZERO;
-    out->pt.x = src.x;
-    out->pt.y = src.y;
-    out->pt.z = src.z;
-    out->d0c = p->d0;
-    out->q10 = p->q10;
-    out->q18 = p->q18;
+    arOutData->pt.x = src.x;
+    arOutData->pt.y = src.y;
+    arOutData->pt.z = src.z;
+    arOutData->d0c = p->d0;
+    arOutData->q10 = p->q10;
+    arOutData->q18 = p->q18;
 }
 }   // namespace ns_ViewCasterBase_GetGrabObjectData
 
@@ -183,10 +183,10 @@ protected:
  void SetViewCasterData(const ViewCasterData&, const NiPoint3&);
 };
 // src: PC_PDB_2019 0x1409de0b0
-void ViewCasterBase::SetViewCasterData(const ViewCasterData& data,const NiPoint3& point) {
+void ViewCasterBase::SetViewCasterData(const ViewCasterData& arViewCasterData,const NiPoint3& arPickContactPoint) {
  BSAutoLock<BSReadWriteLock,WriteLockPolicy> lock(ViewCasterLock);
- ViewCasterEvent.SetValueIfDifferent(ViewCasterUpdateData(data));
- PickContactPoint = point;
+ ViewCasterEvent.SetValueIfDifferent(ViewCasterUpdateData(arViewCasterData));
+ PickContactPoint = arPickContactPoint;
 }
 }   // namespace ns_ViewCasterBase_SetViewCasterData
 

@@ -133,8 +133,8 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
             switch (chunk) {
             case DMDL: {
                 data->pStagesArray[index]->CreateReplacementModel();
-                MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
-                char* model = static_cast<char*>(buffer.pPtr);
+                MemoryManager::AutoScrapBuffer messageBuffer(apFile->m_actualChunkSize, 8);
+                char* model = static_cast<char*>(messageBuffer.pPtr);
                 apFile->GetChunkData(model);
                 data->pStagesArray[index]->pReplacementModel->SetModel(model);
                 break;

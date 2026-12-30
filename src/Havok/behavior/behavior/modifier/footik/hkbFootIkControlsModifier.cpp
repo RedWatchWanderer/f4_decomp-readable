@@ -41,9 +41,9 @@ struct Result
 Result* hkbFootIkDriver_getInternalLegData(void* object);
 void hkbFootIkControlsModifierUtils_setLegOutputProperties(void* dest, void* data, uint32_t count);
 
-void hkbFootIkControlsModifier_activate(hkbFootIkControlsModifier* dest, Source** source)
+void hkbFootIkControlsModifier_activate(hkbFootIkControlsModifier* dest, Source** context)
 {
-    void* object = (*source)->unk58;
+    void* object = (*context)->unk58;
     if (object)
     {
         Result* result = hkbFootIkDriver_getInternalLegData(object);
@@ -248,7 +248,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ed7b60
-void hkbFootIkControlsModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
+void hkbFootIkControlsModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     hkMonitorStream::getInstance().addTimerCommand("TtFootIkControlsModifier");
 
@@ -258,7 +258,7 @@ void hkbFootIkControlsModifier::modify(const hkbContext& context, hkbGeneratorOu
         legData = hkbFootIkDriver_getInternalLegData(driver).begin();
         numLegs = hkbFootIkDriver_getInternalLegData(driver).getSize();
     }
-    hkbFootIkControlsModifierUtils::modifyInternal(*this, output, legData, numLegs);
+    hkbFootIkControlsModifierUtils::modifyInternal(*this, inOut, legData, numLegs);
 
     hkMonitorStream::getInstance().addTimerCommand("Et");
 }
@@ -288,11 +288,11 @@ public:
   hkQuaternionf m_alignWithGroundRotation; // 0xd0
   hkbFootIkControlsModifier(hkFinishLoadedObjectFlag f);
 };
-hkbFootIkControlsModifier::hkbFootIkControlsModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbFootIkControlsModifier::hkbFootIkControlsModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
   _mm_store_ps((float*)&m_alignWithGroundRotation, _mm_load_ps((const float*)&g_vectorfConstants_32_m128_f32_0));
-  if (f.m_finishing) m_flagByte = 0x4c;
+  if (flag.m_finishing) m_flagByte = 0x4c;
 }
 }   // namespace ns_hkbFootIkControlsModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -320,10 +320,10 @@ public:
 
 // src: PC_PDB_2019 0x141ed7cd0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 class RefHolder
@@ -432,10 +432,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbFootIkControlsModifier_operator_new(unsigned long long value)
+void hkbFootIkControlsModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbFootIkControlsModifier_operator_new
 

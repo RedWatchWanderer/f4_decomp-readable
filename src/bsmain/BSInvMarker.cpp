@@ -63,14 +63,14 @@ class InvMarkerData {
     uint16_t rotationY;
     uint16_t rotationZ;
 
-    uint16_t ClampRotation(float radians)
+    uint16_t ClampRotation(float afRot)
     {
         const float fullTurn = 6.2831853071795864769f;
-        while (!(radians >= 0.0f))
-            radians += fullTurn;
-        while (radians >= fullTurn)
-            radians -= fullTurn;
-        return static_cast<uint16_t>(radians * 1000.0f);
+        while (!(afRot >= 0.0f))
+            afRot += fullTurn;
+        while (afRot >= fullTurn)
+            afRot -= fullTurn;
+        return static_cast<uint16_t>(afRot * 1000.0f);
     }
 
 public:
@@ -78,9 +78,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141cfc700
-void InvMarkerData::SetZRot(float radians)
+void InvMarkerData::SetZRot(float afRot)
 {
-    rotationZ = ClampRotation(radians);
+    rotationZ = ClampRotation(afRot);
 }
 }   // namespace ns_InvMarkerData_SetZRot
 
@@ -121,15 +121,15 @@ struct InvMarkerData
     void LoadBinary(NiStream& context);
 };
 
-void InvMarkerData::LoadBinary(NiStream& context)
+void InvMarkerData::LoadBinary(NiStream& arStream)
 {
-    NiBinaryStream* s = context.m_pkIstr;
+    NiBinaryStream* s = arStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&usXRot, 2);
-    s = context.m_pkIstr;
+    s = arStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&usYRot, 2);
-    s = context.m_pkIstr;
+    s = arStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&usZRot, 2);
-    s = context.m_pkIstr;
+    s = arStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&fScale, 4);
 }
 }   // namespace ns_InvMarkerData_LoadBinary
@@ -174,12 +174,12 @@ struct InvMarkerData
 };
 
 // Loads the record's fields from the stream (the three shorts first, then the value).
-void InvMarkerData::SaveBinary(NiStream& stream)
+void InvMarkerData::SaveBinary(NiStream& arStream)
 {
-    stream.LoadBinary(usXRot);
-    stream.LoadBinary(usYRot);
-    stream.LoadBinary(usZRot);
-    stream.LoadBinary(fScale);
+    arStream.LoadBinary(usXRot);
+    arStream.LoadBinary(usYRot);
+    arStream.LoadBinary(usZRot);
+    arStream.LoadBinary(fScale);
 }
 }   // namespace ns_InvMarkerData_SaveBinary
 
@@ -275,18 +275,18 @@ struct Payload {
 
 void NiExtraData_LoadBinary(BSInvMarker* self, NiStream* stream);
 
-void BSInvMarker_LoadBinary(BSInvMarker* self, NiStream& stream)
+void BSInvMarker_LoadBinary(BSInvMarker* self, NiStream& arStream)
 {
-    NiExtraData_LoadBinary(self, &stream);
-    Payload payload;
-    ReadBytes(&stream, &payload.first, 2);
-    ReadBytes(&stream, &payload.second, 2);
-    ReadBytes(&stream, &payload.third, 2);
-    ReadBytes(&stream, &payload.value, 4);
-    self->Mark_fScale = payload.value;
-    self->Mark_usXRot = payload.first;
-    self->Mark_usYRot = payload.second;
-    self->Mark_usZRot = payload.third;
+    NiExtraData_LoadBinary(self, &arStream);
+    Payload loadMark;
+    ReadBytes(&arStream, &loadMark.first, 2);
+    ReadBytes(&arStream, &loadMark.second, 2);
+    ReadBytes(&arStream, &loadMark.third, 2);
+    ReadBytes(&arStream, &loadMark.value, 4);
+    self->Mark_fScale = loadMark.value;
+    self->Mark_usXRot = loadMark.first;
+    self->Mark_usYRot = loadMark.second;
+    self->Mark_usZRot = loadMark.third;
 }
 }   // namespace ns_BSInvMarker_LoadBinary
 
@@ -325,10 +325,10 @@ void NiExtraData_SaveBinary(BSInvMarker* owner, Arg* arg);
 void InvMarkerData_SaveBinary(InvMarkerData* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void BSInvMarker::BSInvMarker_SaveBinary(Arg* arg)
+void BSInvMarker::BSInvMarker_SaveBinary(Arg* arStream)
 {
-    NiExtraData_SaveBinary(this, arg);
-    InvMarkerData_SaveBinary(&Mark, arg);
+    NiExtraData_SaveBinary(this, arStream);
+    InvMarkerData_SaveBinary(&Mark, arStream);
 }
 }   // namespace ns_BSInvMarker_SaveBinary
 
@@ -515,12 +515,12 @@ struct BSInvMarker
     void SetMark(const InvMarkerData& apArg1);
 };
 
-void BSInvMarker::SetMark(const InvMarkerData& apArg1)
+void BSInvMarker::SetMark(const InvMarkerData& arMark)
 {
-	Mark_usXRot = (unsigned short)apArg1.usXRot;
-	Mark_usYRot = (unsigned short)apArg1.usYRot;
-	Mark_usZRot = (unsigned short)apArg1.usZRot;
-	unsigned int v0 = apArg1.fScale;
+	Mark_usXRot = (unsigned short)arMark.usXRot;
+	Mark_usYRot = (unsigned short)arMark.usYRot;
+	Mark_usZRot = (unsigned short)arMark.usZRot;
+	unsigned int v0 = arMark.fScale;
 	Mark_fScale = v0;
 }
 }   // namespace ns_BSInvMarker_SetMark

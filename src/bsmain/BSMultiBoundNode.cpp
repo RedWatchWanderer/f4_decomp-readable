@@ -247,11 +247,11 @@ public:
     uint32_t cullingMode;
 };
 
-void BSMultiBoundNode::BSMultiBoundNode_SaveBinary(NiStream& stream)
+void BSMultiBoundNode::BSMultiBoundNode_SaveBinary(NiStream& arStream)
 {
-    NiNode::NiNode_SaveBinary(stream);
-    stream.SaveLinkID(multiBound);
-    stream.ostr->Write(&cullingMode, sizeof(cullingMode));
+    NiNode::NiNode_SaveBinary(arStream);
+    arStream.SaveLinkID(multiBound);
+    arStream.ostr->Write(&cullingMode, sizeof(cullingMode));
 }
 }   // namespace ns_BSMultiBoundNode_SaveBinary
 
@@ -287,10 +287,10 @@ public:
     BSMultiBound* multiBound;   // 140
 };
 
-bool BSMultiBoundNode::BSMultiBoundNode_IsEqual(NiObject* object)
+bool BSMultiBoundNode::BSMultiBoundNode_IsEqual(NiObject* apObject)
 {
-    NiNode::NiNode_IsEqual(object);
-    if (multiBound != static_cast<BSMultiBoundNode*>(object)->multiBound)
+    NiNode::NiNode_IsEqual(apObject);
+    if (multiBound != static_cast<BSMultiBoundNode*>(apObject)->multiBound)
         return false;
     return true;
 }
@@ -378,9 +378,9 @@ struct BSMultiBoundNode {
     void* unk148;
 };
 
-extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode* self, NiNode* param)
+extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode* self, NiNode* apNode)
 {
-    BSNiNode_ctor_NiNode(self, param, 1);
+    BSNiNode_ctor_NiNode(self, apNode, 1);
     self->vtable = &BSMultiBoundNode_vftable;
     self->spMultiBound = nullptr;
     self->unk148 = nullptr;
@@ -624,9 +624,9 @@ public:
     void BSMultiBoundNode_UpdateUpwardPass(NiUpdateData& data);
 };
 
-void BSMultiBoundNode::BSMultiBoundNode_UpdateUpwardPass(NiUpdateData& data)
+void BSMultiBoundNode::BSMultiBoundNode_UpdateUpwardPass(NiUpdateData& arData)
 {
-    NiNode::NiNode_UpdateUpwardPass(data);
+    NiNode::NiNode_UpdateUpwardPass(arData);
     UpdateWorldBound();
 }
 }   // namespace ns_BSMultiBoundNode_UpdateUpwardPass
@@ -797,9 +797,9 @@ public:
     BSMultiBound* multiBound;   // 140
 };
 
-bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_NiBound(const NiBound& bound)
+bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_NiBound(const NiBound& aTargetBound)
 {
-    return multiBound->data->unknown158(bound);
+    return multiBound->data->unknown158(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_NiBound
 
@@ -873,9 +873,9 @@ public:
     BSMultiBound* multiBound;   // 140
 };
 
-bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBound& bound)
+bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBound& aTargetBound)
 {
-    return multiBound->data->unknown150(bound);
+    return multiBound->data->unknown150(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_BSMultiBound
 

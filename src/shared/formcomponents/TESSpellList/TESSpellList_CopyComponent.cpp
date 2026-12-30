@@ -44,8 +44,8 @@ inline void* operator new[](size_t bytes, FormAllocation) {
     return operator_new_array(bytes);
 }
 // src: TESSpellList RTTI and the component copy virtual.
-void TESSpellList::CopyComponent(BaseFormComponent* source) {
-    TESSpellList* from = dynamic_cast<TESSpellList*>(source);
+void TESSpellList::CopyComponent(BaseFormComponent* apCopyFC) {
+    TESSpellList* from = dynamic_cast<TESSpellList*>(apCopyFC);
     if (from) {
         if (from->data) {
             if (!data)

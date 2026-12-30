@@ -41,9 +41,9 @@ struct NiBlendAccumTransformInterpolator
 };
 
 void NiBlendAccumTransformInterpolator::CopyMembers(
-    NiBlendAccumTransformInterpolator* destObj, void* cloning)
+    NiBlendAccumTransformInterpolator* pkDest, void* kCloning)
 {
-    NiBlendInterpolator_CopyMembers(this, destObj, cloning);
+    NiBlendInterpolator_CopyMembers(this, pkDest, kCloning);
 
     int arraySize = m_ucArraySize;
     AccumArrayItem* newArray = new AccumArrayItem[arraySize];
@@ -58,13 +58,13 @@ void NiBlendAccumTransformInterpolator::CopyMembers(
     {
         newArray = nullptr;
     }
-    destObj->m_pkAccumArray = newArray;
+    pkDest->m_pkAccumArray = newArray;
 
     for (unsigned char i = 0; i < m_ucArraySize; ++i)
-        NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(&destObj->m_pkAccumArray[i], &m_pkAccumArray[i]);
+        NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(&pkDest->m_pkAccumArray[i], &m_pkAccumArray[i]);
 
     NiQuatTransform& src = m_kAccumulatedTransformValue;
-    NiQuatTransform& dst = destObj->m_kAccumulatedTransformValue;
+    NiQuatTransform& dst = pkDest->m_kAccumulatedTransformValue;
     dst.m_kTranslate.x = src.m_kTranslate.x;
     dst.m_kTranslate.y = src.m_kTranslate.y;
     dst.m_kTranslate.z = src.m_kTranslate.z;

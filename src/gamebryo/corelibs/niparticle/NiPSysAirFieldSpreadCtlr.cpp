@@ -41,7 +41,7 @@ struct NiPSysAirFieldSpreadCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysAirFieldSpreadCtlr_CreateClone(NiPSysAirFieldSpreadCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysAirFieldSpreadCtlr_CreateClone(NiPSysAirFieldSpreadCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldSpreadCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -54,7 +54,7 @@ NiObject* NiPSysAirFieldSpreadCtlr_CreateClone(NiPSysAirFieldSpreadCtlr* self, N
 		clone->vtbl = &NiPSysAirFieldSpreadCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -328,9 +328,9 @@ public:
     void GetTargetFloatValue(float& value) const;
 };
 
-void NiPSysAirFieldSpreadCtlr::GetTargetFloatValue(float& value) const
+void NiPSysAirFieldSpreadCtlr::GetTargetFloatValue(float& fValue) const
 {
-    value = static_cast<NiPSysAirFieldModifier*>(modifier)->spread;
+    fValue = static_cast<NiPSysAirFieldModifier*>(modifier)->spread;
 }
 }   // namespace ns_NiPSysAirFieldSpreadCtlr_GetTargetFloatValue
 

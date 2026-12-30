@@ -73,12 +73,12 @@ struct Object3
     unsigned int m24;
 };
 
-Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __restrict apArg2, Object* apArg3)
+Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __restrict apArg2, Object* buffer)
 {
-    unsigned int value = apArg3->m18;
-    unsigned int value2 = apArg3->m70;
-    unsigned int value3 = apArg3->m58;
-    unsigned int value4 = apArg3->m40;
+    unsigned int value = buffer->m18;
+    unsigned int value2 = buffer->m70;
+    unsigned int value3 = buffer->m58;
+    unsigned int value4 = buffer->m40;
     unsigned int value5 = value3 > value2 ? value3 : value2;
     if (value4 > value5)
     {
@@ -125,7 +125,7 @@ Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __res
     unsigned int value6 = apArg1->m24;
     if (value6 != 0)
     {
-        if (apArg3->m30 != value6)
+        if (buffer->m30 != value6)
         {
             apArg2->m0 = (uint8_t)zero;
         }
@@ -170,14 +170,14 @@ struct Object
 	unsigned char uc;
 };
 
-unsigned char buffersOverlap(Object* apThis, Arg1* apArg1)
+unsigned char buffersOverlap(Object* bufferA, Arg1* bufferB)
 {
-	unsigned __int64 v0 = (unsigned __int64)apArg1->uc + apArg1->u0;
-	if (apThis->u0 >= (v0))
+	unsigned __int64 v0 = (unsigned __int64)bufferB->uc + bufferB->u0;
+	if (bufferA->u0 >= (v0))
 	{
 	return 0;
 	}
-	return apArg1->u0 < ((unsigned __int64)apThis->uc + apThis->u0);
+	return bufferB->u0 < ((unsigned __int64)bufferA->uc + bufferA->u0);
 }
 }   // namespace ns_buffersOverlap
 

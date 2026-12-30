@@ -159,12 +159,12 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141ac3750
-void hkDefaultMemoryTracker::addTypeDefinition(const TypeDefinition& def)
+void hkDefaultMemoryTracker::addTypeDefinition(const TypeDefinition& defIn)
 {
     hkCriticalSectionLock lock(&m_criticalSection);
-    if (!findTypeDefinition(def.m_typeName))
+    if (!findTypeDefinition(defIn.m_typeName))
     {
-        m_nameTypeMap.insert(def.m_typeName, &def);
+        m_nameTypeMap.insert(defIn.m_typeName, &defIn);
     }
 }
 }   // namespace ns_hkDefaultMemoryTracker_addTypeDefinition

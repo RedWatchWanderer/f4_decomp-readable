@@ -35,9 +35,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool VATSCameraStates_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool VATSCameraStates_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -52,10 +52,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool VATSCameraStates_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool VATSCameraStates_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -126,14 +126,14 @@ extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, co
     float fDx = pkObject->kWorldTranslation.x - arOutput.kTranslation.x;
     float fDz = pkObject->kWorldTranslation.z - arOutput.kTranslation.z;
     float fDy = pkObject->kWorldTranslation.y - arOutput.kTranslation.y;
-    NiPoint3 kPartDir;
-    kPartDir.x = fDx;
-    kPartDir.y = fDy;
-    kPartDir.z = fDz;
+    NiPoint3 partDir;
+    partDir.x = fDx;
+    partDir.y = fDy;
+    partDir.z = fDz;
 
-    float fPitch = MovementUtils_ComputePitchFromVector(kPartDir);
+    float fPitch = MovementUtils_ComputePitchFromVector(partDir);
     float fNegPitch = -fPitch;
-    float fHeading = MovementUtils_ComputeHeadingFromVector(kPartDir);
+    float fHeading = MovementUtils_ComputeHeadingFromVector(partDir);
     NiMatrix3_FromEulerAnglesZXY(&arOutput.kRotation, fHeading, fNegPitch, 0.0f);
     arOutput.fFOV = fDefaultFOV_uValue_str;
 
@@ -224,11 +224,11 @@ struct StateOutput
 
 void BSSpring_SpringState_float_Simulate(DampedPosition* spring, float timeStep, const float* target);
 
-void VATSCamera_ModFuncFOVSpring_Execute(StateOutput* controller, DampedPosition* spring)
+void VATSCamera_ModFuncFOVSpring_Execute(StateOutput* arOutput, DampedPosition* arInput)
 {
-    float& position = controller->position;
-    BSSpring_SpringState_float_Simulate(spring, spring->timeStep, &position);
-    memcpy(&position, &spring->position, sizeof(position));
+    float& position = arOutput->position;
+    BSSpring_SpringState_float_Simulate(arInput, arInput->timeStep, &position);
+    memcpy(&position, &arInput->position, sizeof(position));
 }
 }   // namespace ns_VATSCamera_ModFuncFOVSpring_Execute
 
@@ -270,26 +270,26 @@ public:
 };
 
 // src: PC_PDB_2019 0x14083eab0
-void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& output, ModFuncSpringData<NiPoint3>& spring) {
-    NiPoint3 angles;
-    output.rotation.ToEulerAnglesZYX(angles.components[2], angles.components[1], angles.components[0]);
+void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFuncSpringData<NiPoint3>& arInput) {
+    NiPoint3 eulerRotation;
+    arOutput.rotation.ToEulerAnglesZYX(eulerRotation.components[2], eulerRotation.components[1], eulerRotation.components[0]);
     const float pi = 3.14159265358979323846f;
     const float negativePi = -pi;
     const float fullTurn = 2.0f * pi;
     for (unsigned int axis = 0; axis < 3; ++axis) {
-        float difference = spring.position.components[axis] - angles.components[axis];
+        float difference = arInput.position.components[axis] - eulerRotation.components[axis];
         if (difference > pi) {
             difference = fmodf(difference - negativePi, fullTurn) - pi;
         } else if (!(difference >= negativePi)) {
             difference = fmodf(difference - negativePi, fullTurn) + pi;
         }
-        spring.position.components[axis] = difference;
+        arInput.position.components[axis] = difference;
     }
-    spring.Simulate(spring.deltaTime, NiPoint3_ZERO);
+    arInput.Simulate(arInput.deltaTime, NiPoint3_ZERO);
     for (unsigned int axis = 0; axis < 3; ++axis) {
-        angles.components[axis] += spring.position.components[axis];
+        eulerRotation.components[axis] += arInput.position.components[axis];
     }
-    output.rotation.FromEulerAnglesZXY(angles.components[2], angles.components[0], angles.components[1]);
+    arOutput.rotation.FromEulerAnglesZXY(eulerRotation.components[2], eulerRotation.components[0], eulerRotation.components[1]);
 }
 }   // namespace ns_VATSCamera_ModFuncEulerAngleSpring_Execute
 
@@ -360,14 +360,14 @@ public:
     uint32_t count;
 };
 
-void BaseState::VATSCamera_BaseState_Update(void* object)
+void BaseState::VATSCamera_BaseState_Update(void* arCurrentData)
 {
     Element** begin = count == 0 ? 0 : items;
     Element** end = count == 0 ? 0 : items + count;
     for (Element** element = begin; element != end; ++element)
     {
         Element* item = *element;
-        item->unknown000(object);
+        item->unknown000(arCurrentData);
     }
 }
 }   // namespace ns_VATSCamera_BaseState_Update
@@ -790,7 +790,7 @@ struct VATSCamera::LookAtCameraState {
     float targetScale, radius, speed, targetWeight;
 };
 
-void VATSCamera::LookAtCameraState::Activate(const Data &input) {
+void VATSCamera::LookAtCameraState::Activate(const Data &arData) {
     angles.position = NiPoint3_ZERO;
     angles.velocity = NiPoint3_ZERO;
     angles.stiffness = 1;
@@ -805,17 +805,17 @@ void VATSCamera::LookAtCameraState::Activate(const Data &input) {
     targetWeight = 1;
     node.set(0);
     target.set(0);
-    transform = *input.transform;
-    if (input.target) {
-        target.set(input.target);
+    transform = *arData.transform;
+    if (arData.target) {
+        target.set(arData.target);
         NiPoint3 targetCenter;
-        float targetRadius;
-        if (VATSCamera_GetBoundValues(target.ptr, targetCenter, targetRadius)) {
+        float ftargetMaxExtent;
+        if (VATSCamera_GetBoundValues(target.ptr, targetCenter, ftargetMaxExtent)) {
             center = targetCenter;
-            radius = targetRadius;
+            radius = ftargetMaxExtent;
         }
-    } else if (input.node) {
-        node.set(input.node);
+    } else if (arData.node) {
+        node.set(arData.node);
     }
 }
 }   // namespace ns_VATSCamera_LookAtCameraState_Activate
@@ -868,17 +868,17 @@ struct LookAtCameraState {
     void PreUpdate(const StateOutput* transform, float duration);
 };
 
-void LookAtCameraState::PreUpdate(const StateOutput* transform, float duration)
+void LookAtCameraState::PreUpdate(const StateOutput* arPrevState, float afTimeDelta)
 {
     firstSetting = fVATSLookAtPositionSpring_uValue_str;
     secondSetting = fVATSLookAtExtentSpring_uValue_str;
-    transitionTime = duration;
+    transitionTime = afTimeDelta;
     angleResponse = fVATSRotationSpring_uValue_str;
-    transform->GetAngles(angles);
-    angleTime = duration;
+    arPrevState->GetAngles(angles);
+    angleTime = afTimeDelta;
     positionResponse = fVATSFOVSpring_uValue_str;
-    scale = transform->scale;
-    positionTime = duration;
+    scale = arPrevState->scale;
+    positionTime = afTimeDelta;
 }
 
 }
@@ -1332,9 +1332,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool VATSCameraStates_lambda_6dbd5aa8_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool VATSCameraStates_lambda_6dbd5aa8_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -1347,9 +1347,9 @@ namespace ns_VATSCameraStates_lambda_c83b6890_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool VATSCameraStates_lambda_c83b6890_operator_call(void*, void* entry)
+bool VATSCameraStates_lambda_c83b6890_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_VATSCameraStates_lambda_c83b6890_operator_call
@@ -1361,9 +1361,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool VATSCameraStates_lambda_c83b6890_helper_func_cdecl(void* const& item)
+bool VATSCameraStates_lambda_c83b6890_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_VATSCameraStates_lambda_c83b6890_helper_func_cdecl
@@ -1383,9 +1383,9 @@ struct ResourceEntry
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceQueue* queue, ResourceEntry* entry);
 
-bool VATSCameraStates_lambda_537940fc_operator_call(void*, ResourceEntry* const* handle)
+bool VATSCameraStates_lambda_537940fc_operator_call(void*, ResourceEntry* const* aHandle)
 {
-    ResourceEntry* entry = *handle;
+    ResourceEntry* entry = *aHandle;
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t state = entry->flags & 0x70000000u;
     if (state == 0x10000000u || state == 0x20000000u)
@@ -1406,10 +1406,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool VATSCameraStates_lambda_537940fc_helper_func_cdecl(ManagedObject* const& object)
+bool VATSCameraStates_lambda_537940fc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1432,10 +1432,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int VATSCameraStates_lambda_45775258_operator_call(TypeMatcher* matcher, Form** slot)
+int VATSCameraStates_lambda_45775258_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_VATSCameraStates_lambda_45775258_operator_call
@@ -1468,10 +1468,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int VATSCameraStates_lambda_87a5a5aa_operator_call(TypeMatcher* matcher, Form** slot)
+int VATSCameraStates_lambda_87a5a5aa_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_VATSCameraStates_lambda_87a5a5aa_operator_call
@@ -1486,13 +1486,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ModFuncEulerAngleSpring(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ModFuncEulerAngleSpring(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ModFuncEulerAngleSpring
@@ -1507,13 +1507,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ModFuncFOVSpring(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ModFuncFOVSpring(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ModFuncFOVSpring
@@ -1528,13 +1528,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ModFuncLookAtEuler(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ModFuncLookAtEuler(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ModFuncLookAtEuler
@@ -1549,13 +1549,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ModFuncLookAtObject(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ModFuncLookAtObject(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ModFuncLookAtObject
@@ -1570,13 +1570,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ModFuncLookAtRefr(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ModFuncLookAtRefr(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ModFuncLookAtRefr
@@ -1591,13 +1591,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ModFuncStateCopy(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ModFuncStateCopy(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ModFuncStateCopy
@@ -1622,14 +1622,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_VATSCamera(Element** source)
+uint32_t ElementArray::BSTArray_ForEach_VATSCamera(Element** functor)
 {
     Target** current = count == 0 ? 0 : items;
     Target** end = count == 0 ? 0 : items + count;
     for (; current != end; ++current)
     {
         Target* item = *current;
-        Element* element = *source;
+        Element* element = *functor;
         item->unknown000(element);
     }
     return 1;
@@ -1868,7 +1868,7 @@ struct Obj {
 };
 
 extern "C" void VATSCamera_ModFuncEulerAngleSpring_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_ModFuncEulerAngleSpring(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncEulerAngleSpring_Execute(a, self->m_v); }
+void VATSCamera_Modifier_Call_ModFuncEulerAngleSpring(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncEulerAngleSpring_Execute(arOutput, self->m_v); }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncEulerAngleSpring
 
 // @f4 0x1408408f0
@@ -1896,10 +1896,10 @@ struct StateOutput {
 void BSSpring_SpringState_float_Simulate(FOVSpringState* spring, float target, float* out);
 
 // Advances the spring toward its target and copies the current value into the output field.
-void VATSCamera_Modifier_Call_ModFuncFOVSpring(FOVSpringModifier* self, StateOutput* output) {
+void VATSCamera_Modifier_Call_ModFuncFOVSpring(FOVSpringModifier* self, StateOutput* arOutput) {
     FOVSpringState* spring = self->spring;
-    BSSpring_SpringState_float_Simulate(spring, spring->target, &output->fFOV);
-    output->fFOV = spring->current;
+    BSSpring_SpringState_float_Simulate(spring, spring->target, &arOutput->fFOV);
+    arOutput->fFOV = spring->current;
 }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncFOVSpring
 
@@ -1911,7 +1911,7 @@ struct Obj {
 };
 
 extern "C" void VATSCamera_ModFuncLookAtEuler_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncLookAtEuler_Execute(a, self->m_v); }
+void VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtEuler_Execute(arOutput, self->m_v); }
 }   // namespace ns_VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call
 
 // @f4 0x140840940
@@ -1922,7 +1922,7 @@ struct Obj {
 };
 
 extern "C" void VATSCamera_ModFuncLookAtObject_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_ModFuncLookAtObject(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncLookAtObject_Execute(a, self->m_v); }
+void VATSCamera_Modifier_Call_ModFuncLookAtObject(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtObject_Execute(arOutput, self->m_v); }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncLookAtObject
 
 // @f4 0x140840950
@@ -1933,7 +1933,7 @@ struct Obj {
 };
 
 extern "C" void VATSCamera_ModFuncLookAtRefr_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_ModFuncLookAtRefr(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncLookAtRefr_Execute(a, self->m_v); }
+void VATSCamera_Modifier_Call_ModFuncLookAtRefr(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtRefr_Execute(arOutput, self->m_v); }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncLookAtRefr
 
 // @f4 0x140840960
@@ -2019,10 +2019,10 @@ struct VATSCamera_ModifierBasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void VATSCamera_ModifierBasePtrArray::Clear(bool freeMemory)
+void VATSCamera_ModifierBasePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2041,11 +2041,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize
 

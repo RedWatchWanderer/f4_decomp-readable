@@ -110,15 +110,15 @@ void BSCuller_dtor()
 namespace ns_BSCuller_SetClipPlanes {
 // BSCuller_SetClipPlanes copies a fixed 96-byte block as six 16-byte chunks.
 // Source may be unaligned; the destination is 16-byte aligned.
-void BSCuller_SetClipPlanes(__m128* dst, const __m128* src) {
+void BSCuller_SetClipPlanes(__m128* dst, const __m128* apPlanes) {
     // Byte distance from the advancing source pointer to the destination block.
-    ptrdiff_t dstOffset = (char*)dst - (const char*)src;
+    ptrdiff_t dstOffset = (char*)dst - (const char*)apPlanes;
     size_t remaining = 6;
 
     while (remaining--) {
-        __m128 chunk = _mm_loadu_ps((const float*)src);
-        ++src;
-        *(__m128*)((char*)src + dstOffset - 16) = chunk;
+        __m128 chunk = _mm_loadu_ps((const float*)apPlanes);
+        ++apPlanes;
+        *(__m128*)((char*)apPlanes + dstOffset - 16) = chunk;
     }
 }
 }   // namespace ns_BSCuller_SetClipPlanes
@@ -192,25 +192,25 @@ struct BSCuller {
     int Add(NiAVObject *object, const NiBound &bound, int start);
 };
 bool BSPreCulledObjects_QEnabled();
-int BSCuller::Add(NiAVObject *object, const NiBound &bound,
-                  int start) {
+int BSCuller::Add(NiAVObject *apObj, const NiBound &aBound,
+                  int aiCombinedStart) {
   int next = -1;
   bool skip = BSPreCulledObjects_QEnabled() && !bIgnorePrecull;
-  if (start < 0) {
-    objects[count] = object;
-    putBound(bound);
-    finish(object->flagged() || skip);
+  if (aiCombinedStart < 0) {
+    objects[count] = apObj;
+    putBound(aBound);
+    finish(apObj->flagged() || skip);
   }
-  if (!skip && object->IsGeometry() && object->IsGeometry()->type == 15) {
-    InstancedGeometry *geometry = static_cast<InstancedGeometry *>(object);
-    unsigned i = start > 0 ? start : 0;
+  if (!skip && apObj->IsGeometry() && apObj->IsGeometry()->type == 15) {
+    InstancedGeometry *geometry = static_cast<InstancedGeometry *>(apObj);
+    unsigned i = aiCombinedStart > 0 ? aiCombinedStart : 0;
     for (; i < geometry->instanceCount; ++i) {
       if (count >= 512)
         break;
       const NiBound &instance = geometry->instances[i].bound;
       objects[count] = 0;
       putBound(instance);
-      finish(object->flagged());
+      finish(apObj->flagged());
     }
     if (i < geometry->instanceCount)
       next = i;
@@ -238,7 +238,7 @@ unsigned char BSPreCulledObjects_QEnabled();
 void BSCuller_ProcessCompoundFrustum(BSCuller*, unsigned int);
 void BSCuller_ProcessVectorFrustum(BSCuller*, unsigned int);
 
-void BSCuller::Process(bool auiArg1)
+void BSCuller::Process(bool abUsePreviousResults)
 {
 	if (uiSize > 0)
 	{
@@ -250,11 +250,11 @@ void BSCuller::Process(bool auiArg1)
 	{
 	if (p3a602->iFreeOp)
 	{
-	BSCuller_ProcessCompoundFrustum(this, (unsigned char)((unsigned char)auiArg1));
+	BSCuller_ProcessCompoundFrustum(this, (unsigned char)((unsigned char)abUsePreviousResults));
 	return;
 	}
 	}
-	BSCuller_ProcessVectorFrustum(this, (unsigned char)((unsigned char)auiArg1));
+	BSCuller_ProcessVectorFrustum(this, (unsigned char)((unsigned char)abUsePreviousResults));
 	}
 	}
 }
@@ -317,14 +317,14 @@ public:
 // src: PC_PDB_2019 0x141ccbc70
 bool BSCuller::TestSingle(NiAVObject& aObject)
 {
-    DirectX::XMFLOAT4A kBound = reinterpret_cast<const DirectX::XMFLOAT4A&>(aObject.m_kWorldBound);
+    DirectX::XMFLOAT4A kbound = reinterpret_cast<const DirectX::XMFLOAT4A&>(aObject.m_kWorldBound);
     if (pCompoundFrustum && pCompoundFrustum->uiNumOps)
     {
-        if ((pCompoundFrustum->bSkipViewFrustum || TestSphere(kBound)) && pCompoundFrustum->Process(&aObject))
+        if ((pCompoundFrustum->bSkipViewFrustum || TestSphere(kbound)) && pCompoundFrustum->Process(&aObject))
             return true;
         return false;
     }
-    return TestSphere(kBound);
+    return TestSphere(kbound);
 }
 }   // namespace ns_BSCuller_TestSingle
 
@@ -578,8 +578,8 @@ struct BSCullingGroup {
     void BSCullingGroup_SetClipPlanes(const NiFrustumPlanes& src);
 };
 
-void BSCullingGroup::BSCullingGroup_SetClipPlanes(const NiFrustumPlanes& src) {
-    const float (*s)[4] = src.planes;
+void BSCullingGroup::BSCullingGroup_SetClipPlanes(const NiFrustumPlanes& apPlanes) {
+    const float (*s)[4] = apPlanes.planes;
     __m128* d = frustum.planes;
     size_t n = 6;
     do {
@@ -712,14 +712,14 @@ struct BSCullingGroup {
     void Add(NiAVObject *object, const NiBound &bound, unsigned flags);
 };
 
-void BSCullingGroup::Add(NiAVObject *object,
-                   const NiBound &bound, unsigned flags) {
-  BSGeometry *geometry = object->IsGeometry();
+void BSCullingGroup::Add(NiAVObject *apObj,
+                   const NiBound &aBound, unsigned aFlags) {
+  BSGeometry *geometry = apObj->IsGeometry();
   if (geometry) {
-    bool start = (flags & 4) != 0;
-    bool end = (flags & 8) != 0;
-    bool marked = (flags & 16) != 0;
-    if (!(flags & 1) && geometry->geometry) {
+    bool start = (aFlags & 4) != 0;
+    bool end = (aFlags & 8) != 0;
+    bool marked = (aFlags & 16) != 0;
+    if (!(aFlags & 1) && geometry->geometry) {
       if (this->geometry.current->count >= 512) {
         this->geometry.current = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate(&this->geometry.pool);
         this->geometry.current->skipOverride = skipOverride;
@@ -729,7 +729,7 @@ void BSCullingGroup::Add(NiAVObject *object,
       if (start) {
         this->geometry.current->beginGroup(marked);
       }
-      BSCuller_Add(this->geometry.current, object, bound, -1);
+      BSCuller_Add(this->geometry.current, apObj, aBound, -1);
     } else if (start) {
       this->geometry.current->beginGroup(marked);
     }
@@ -749,7 +749,7 @@ void BSCullingGroup::Add(NiAVObject *object,
       objects.current->planes = planes;
       objects.current->context = context;
     }
-    BSCuller_Add(objects.current, object, bound, -1);
+    BSCuller_Add(objects.current, apObj, aBound, -1);
   }
 }
 }   // namespace ns_BSCullingGroup_Add
@@ -1105,22 +1105,22 @@ static inline void Flush(BSShaderAccumulator* context)
     }
 }
 
-void BSCullingGroup::BSCullingGroup_AccumulatePasses(BSShaderAccumulator* context)
+void BSCullingGroup::BSCullingGroup_AccumulatePasses(BSShaderAccumulator* apAccumulator)
 {
     if (BSMTAManager_QEnabled()) {
-        BSMTAManager_BeginAccumulation(context);
+        BSMTAManager_BeginAccumulation(apAccumulator);
     }
     BSRenderPass_EnableBatchAllocMode(true);
-    unk118.AccumulatePassesFromArena_BSCullingGroup(context);
-    Flush(context);
-    unkD8.AccumulatePassesFromArena_BSCullingGroup(context);
-    Flush(context);
+    unk118.AccumulatePassesFromArena_BSCullingGroup(apAccumulator);
+    Flush(apAccumulator);
+    unkD8.AccumulatePassesFromArena_BSCullingGroup(apAccumulator);
+    Flush(apAccumulator);
     Unknown_Iterator it = unk60.begin();
     Unknown_Iterator last = unk60.end();
     for (; it.item != last.item; ++it) {
-        it.item->AccumulatePassesFromArena_CullingJob(context);
+        it.item->AccumulatePassesFromArena_CullingJob(apAccumulator);
     }
-    Flush(context);
+    Flush(apAccumulator);
     BSRenderPass_EnableBatchAllocMode(false);
     if (BSMTAManager_QEnabled()) {
         BSMTAManager_EndAccumulation();
@@ -1168,9 +1168,9 @@ struct BSCullingGroup
 void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(void*, unsigned char);
 void BSTObjectArena_Clear_CullingJob(void*, unsigned char);
 
-void BSCullingGroup::Cleanup(bool auiArg1, bool auiArg2)
+void BSCullingGroup::Cleanup(bool abCleanP1, bool abCleanP2)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abCleanP1)
 	{
 	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kNodeCuller, 1);
 	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kP1GeomCuller, 1);
@@ -1178,7 +1178,7 @@ void BSCullingGroup::Cleanup(bool auiArg1, bool auiArg2)
 	pCurN = 0;
 	BSTObjectArena_Clear_CullingJob(&kP1SubGroupA, 1);
 	}
-	if ((unsigned char)((unsigned char)auiArg2))
+	if ((unsigned char)((unsigned char)abCleanP2))
 	{
 	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kP2GeomCuller, 1);
 	pCurP2 = 0;
@@ -1313,9 +1313,9 @@ namespace ns_BSCullingGroup_CullerArenaAlloc_Allocate {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullerArenaScrapHeap_Allocate(void*, int);
 
-void BSCullingGroup_CullerArenaAlloc_Allocate(unsigned int apArg1)
+void BSCullingGroup_CullerArenaAlloc_Allocate(unsigned int aSize)
 {
-    CullerArenaScrapHeap_Allocate(BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap, apArg1);
+    CullerArenaScrapHeap_Allocate(BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap, aSize);
 }
 }   // namespace ns_BSCullingGroup_CullerArenaAlloc_Allocate
 
@@ -1324,9 +1324,9 @@ namespace ns_BSCullingGroup_CullerArenaAlloc_Deallocate {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullerArenaScrapHeap_Deallocate(void*, void*);
 
-void BSCullingGroup_CullerArenaAlloc_Deallocate(void* apArg1)
+void BSCullingGroup_CullerArenaAlloc_Deallocate(void* apBlock)
 {
-    CullerArenaScrapHeap_Deallocate(BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap, apArg1);
+    CullerArenaScrapHeap_Deallocate(BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap, apBlock);
 }
 }   // namespace ns_BSCullingGroup_CullerArenaAlloc_Deallocate
 
@@ -1779,41 +1779,41 @@ public:
     BSCompoundFrustum* filter;   // 0x188
 };
 
-void BSCullingProcess::BSCullingProcess_ProcessNonRecurse(NiAVObject* evt)
+void BSCullingProcess::BSCullingProcess_ProcessNonRecurse(NiAVObject* apObject)
 {
-    if (evt->m_kWorldBound_m_fRadius == 0 && !evt->IsForced())
+    if (apObject->m_kWorldBound_m_fRadius == 0 && !apObject->IsForced())
         return;
     uint32_t current = kCullMode;
     if (current - 1 > 1)
     {
-        if (evt->IsPriority() && !bIgnorePreprocess && current != 4)
+        if (apObject->IsPriority() && !bIgnorePreprocess && current != 4)
         {
-            if (!evt->IsSuppressed())
-                Dispatch(evt);
+            if (!apObject->IsSuppressed())
+                Dispatch(apObject);
         }
         else if (filter && filter->active && current != 3)
         {
-            if (evt->IsForced())
+            if (apObject->IsForced())
             {
-                Dispatch(evt);
+                Dispatch(apObject);
                 return;
             }
-            uint32_t saved[0x100];
-            BSCompoundFrustum_GetActivePlaneState(filter, saved, 0x100);
+            uint32_t puisaveActive[0x100];
+            BSCompoundFrustum_GetActivePlaneState(filter, puisaveActive, 0x100);
             uint32_t savedMode = m_kPlanes_m_uiActivePlanes;
-            if ((filter->passAll || Accepts(evt->key)) && BSCompoundFrustum_Process_NiAVObject(filter, evt))
-                Dispatch(evt);
-            BSCompoundFrustum_SetActivePlaneState(filter, saved, 0x100);
+            if ((filter->passAll || Accepts(apObject->key)) && BSCompoundFrustum_Process_NiAVObject(filter, apObject))
+                Dispatch(apObject);
+            BSCompoundFrustum_SetActivePlaneState(filter, puisaveActive, 0x100);
             m_kPlanes_m_uiActivePlanes = savedMode;
         }
-        else if (evt->IsForced() || m_kPlanes_m_uiActivePlanes == 0 || Accepts(evt->key))
+        else if (apObject->IsForced() || m_kPlanes_m_uiActivePlanes == 0 || Accepts(apObject->key))
         {
-            Dispatch(evt);
+            Dispatch(apObject);
         }
     }
     else if (current == 1)
     {
-        Dispatch(evt);
+        Dispatch(apObject);
     }
 }
 }   // namespace ns_BSCullingProcess_ProcessNonRecurse
@@ -2001,10 +2001,10 @@ struct BSCullingProcess {
 };
 
 // Forwards the argument to the part, if there is one.
-void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* arg)
+void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* kVisible)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(kVisible);
 }
 }   // namespace ns_BSCullingProcess_AppendVirtual
 
@@ -2108,9 +2108,9 @@ struct BSCullingProcess
 
 void BSOcclusionPlane_WithinFrustumDistFirst(unsigned __int64, void*, unsigned __int64);
 
-void BSCullingProcess_TestBaseVisibility_BSOcclusionPlane(BSCullingProcess* apThis, unsigned __int64 auiArg1)
+void BSCullingProcess_TestBaseVisibility_BSOcclusionPlane(BSCullingProcess* apThis, unsigned __int64 aPlane)
 {
-	BSOcclusionPlane_WithinFrustumDistFirst(auiArg1, &apThis->m_kPlanes, apThis->m_pkCamera + 0xa0);
+	BSOcclusionPlane_WithinFrustumDistFirst(aPlane, &apThis->m_kPlanes, apThis->m_pkCamera + 0xa0);
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSOcclusionPlane
 
@@ -2177,9 +2177,9 @@ public:
 };
 
 
-void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, BSMultiBound& apArg1)
+void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, BSMultiBound& aBound)
 {
-	apArg1.spShape->WithinFrustum(&apThis->m_kPlanes, apThis);
+	aBound.spShape->WithinFrustum(&apThis->m_kPlanes, apThis);
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBound
 
@@ -2240,9 +2240,9 @@ public:
 };
 
 // src: reasoned; slot 44 of the target with this object +0x3c part. Name unknown.
-void* BSCullingProcess_TestBaseVisibility_BSMultiBoundShape(BSCullingProcess* object, BSMultiBoundShape& target)
+void* BSCullingProcess_TestBaseVisibility_BSMultiBoundShape(BSCullingProcess* object, BSMultiBoundShape& aBoundShape)
 {
-    return target.WithinFrustum(object->part);
+    return aBoundShape.WithinFrustum(object->part);
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBoundShape
 
@@ -2255,10 +2255,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BSCullingProcess_lambda_b7c0f22d_ctor(PairB220* self, void* first, void* second)
+PairB220* BSCullingProcess_lambda_b7c0f22d_ctor(PairB220* self, void* _This, void* _ApSubGroup)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _This;
+    self->second = _ApSubGroup;
     return self;
 }
 }   // namespace ns_BSCullingProcess_lambda_b7c0f22d_ctor
@@ -2459,22 +2459,22 @@ extern bool BSMultiStreamInstanceTriShape_CullGroups(RenderObject *, CullingWork
 extern bool NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(RenderObject *, CullingWork *);
 extern bool BSInstanceGroup_CullInstances(RenderObject *, CullingWork *);
 
-void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *queue, CullingProcess *process) {
+void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, CullingProcess *apAccumulator) {
   int instanceIndex = -1;
   RenderObject *group = nullptr;
   bool appended = true;
-  for (CullingWork &item : *queue) {
+  for (CullingWork &item : *arArena) {
     CullingWork *work = &item;
     for (unsigned i = 0; i < work->count; ++i) {
       RenderObject *object = work->objects[i];
 
       if (work->visible[i].finish)
-        process->methods->resetBound(process);
+        apAccumulator->methods->resetBound(apAccumulator);
       if (work->visible[i].start) {
-        if (BSShaderAccumulator_IsGroupingAlphas(process))
-          process->methods->resetBound(process);
+        if (BSShaderAccumulator_IsGroupingAlphas(apAccumulator))
+          apAccumulator->methods->resetBound(apAccumulator);
         if (object->parent)
-          process->methods->setBound(process, &object->parent->worldBound,
+          apAccumulator->methods->setBound(apAccumulator, &object->parent->worldBound,
                                      false);
       }
       if ((!BSPreCulledObjects_QEnabled() || work->skipOverride) &&
@@ -2511,7 +2511,7 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *queue, CullingProcess *
           }
           if (visible) {
             appended = true;
-            process->methods->append(process, group);
+            apAccumulator->methods->append(apAccumulator, group);
           }
           if (i + remaining + (instanceIndex < 0) <= work->count) {
             i += group->instanceCount -
@@ -2526,23 +2526,23 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *queue, CullingProcess *
         }
       } else if (work->visible[i].result | work->visible[i].flagged) {
         if (anonymous_namespace_AccumulatePassesFromArena_idothis_BSCullingGroup && object->kind == 10) {
-          if (!process->test || BSMultiStreamInstanceTriShape_CullGroups(object, work, process->test)) {
-            process->methods->append(process, object);
+          if (!apAccumulator->test || BSMultiStreamInstanceTriShape_CullGroups(object, work, apAccumulator->test)) {
+            apAccumulator->methods->append(apAccumulator, object);
           }
         } else if (object->kind == 14) {
           if (object->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
             if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(object, work)) {
-              process->methods->append(process, object);
+              apAccumulator->methods->append(apAccumulator, object);
             }
           } else if (object->kind == 14) {
             if (BSInstanceGroup_CullInstances(object, work)) {
-              process->methods->append(process, object);
+              apAccumulator->methods->append(apAccumulator, object);
             }
           } else {
-            process->methods->append(process, object);
+            apAccumulator->methods->append(apAccumulator, object);
           }
         } else {
-          process->methods->append(process, object);
+          apAccumulator->methods->append(apAccumulator, object);
         }
       }
     }
@@ -2649,22 +2649,22 @@ extern bool BSMultiStreamInstanceTriShape_CullGroups(RenderObject *, CullingWork
 extern bool NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(RenderObject *, CullingWork *);
 extern bool BSInstanceGroup_CullInstances(RenderObject *, CullingWork *);
 
-void AccumulatePassesFromArena_CullingJob(WorkQueue *queue, CullingProcess *process) {
+void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, CullingProcess *apAccumulator) {
   int instanceIndex = -1;
   RenderObject *group = nullptr;
   bool appended = true;
-  for (CullingWork &item : *queue) {
+  for (CullingWork &item : *arArena) {
     CullingWork *work = &item;
     for (unsigned i = 0; i < work->count; ++i) {
       RenderObject *object = work->objects[i];
 
       if (work->visible[i].finish)
-        process->methods->resetBound(process);
+        apAccumulator->methods->resetBound(apAccumulator);
       if (work->visible[i].start) {
-        if (BSShaderAccumulator_IsGroupingAlphas(process))
-          process->methods->resetBound(process);
+        if (BSShaderAccumulator_IsGroupingAlphas(apAccumulator))
+          apAccumulator->methods->resetBound(apAccumulator);
         if (object->parent)
-          process->methods->setBound(process, &object->parent->worldBound,
+          apAccumulator->methods->setBound(apAccumulator, &object->parent->worldBound,
                                      false);
       }
       if ((!BSPreCulledObjects_QEnabled() || work->skipOverride) &&
@@ -2701,7 +2701,7 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *queue, CullingProcess *proc
           }
           if (visible) {
             appended = true;
-            process->methods->append(process, group);
+            apAccumulator->methods->append(apAccumulator, group);
           }
           if (i + remaining + (instanceIndex < 0) <= work->count) {
             i += group->instanceCount -
@@ -2716,23 +2716,23 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *queue, CullingProcess *proc
         }
       } else if (work->visible[i].result | work->visible[i].flagged) {
         if (anonymous_namespace_AccumulatePassesFromArena_idothis_CullingJob && object->kind == 10) {
-          if (!process->test || BSMultiStreamInstanceTriShape_CullGroups(object, work, process->test)) {
-            process->methods->append(process, object);
+          if (!apAccumulator->test || BSMultiStreamInstanceTriShape_CullGroups(object, work, apAccumulator->test)) {
+            apAccumulator->methods->append(apAccumulator, object);
           }
         } else if (object->kind == 14) {
           if (object->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
             if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(object, work)) {
-              process->methods->append(process, object);
+              apAccumulator->methods->append(apAccumulator, object);
             }
           } else if (object->kind == 14) {
             if (BSInstanceGroup_CullInstances(object, work)) {
-              process->methods->append(process, object);
+              apAccumulator->methods->append(apAccumulator, object);
             }
           } else {
-            process->methods->append(process, object);
+            apAccumulator->methods->append(apAccumulator, object);
           }
         } else {
-          process->methods->append(process, object);
+          apAccumulator->methods->append(apAccumulator, object);
         }
       }
     }
@@ -2774,14 +2774,14 @@ struct Context
 
 void BSCullingGroup_AddP1(void* first, void* value, Entry* entry, bool bit2, bool bit4, bool bit3, void* extra);
 
-void BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d(BSFadeNode* owner, Context* ctx)
+void BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d(BSFadeNode* owner, Context* aFunc)
 {
     Entry* it = owner->begin();
     Entry* last = owner->end();
     for (; it != last; ++it)
     {
         if (!it->IsSkipped())
-            BSCullingGroup_AddP1(ctx->first, it->value, it, it->Bit2(), it->Bit4(), it->Bit3(), *ctx->second);
+            BSCullingGroup_AddP1(aFunc->first, it->value, it, it->Bit2(), it->Bit4(), it->Bit3(), *aFunc->second);
     }
 }
 }   // namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d
@@ -2820,12 +2820,12 @@ struct ScatterTable
     }
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(ScatterTable* table, ScatterEntry* entries, unsigned int hash, const unsigned long long* key, unsigned char* out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(ScatterTable* table, ScatterEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey, unsigned char* aValue)
 {
-    ScatterEntry* entry = table->FindEntry(entries, hash, *key);
+    ScatterEntry* entry = table->FindEntry(apTable, auiHashValue, *aKey);
     bool found = entry != 0;
     if (found)
-        *out = entry->value;
+        *aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
@@ -2858,7 +2858,7 @@ struct Owner {
 
 typedef void (*EntryCallback)(Entry*, void*);
 
-void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(Owner* self, EntryCallback cb, bool flag)
+void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(Owner* self, EntryCallback aFunctor, bool abFreeMemory)
 {
     Entry* e = self->entries;
     if (e)
@@ -2868,12 +2868,12 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(Owner
         {
             if (e->handle)
             {
-                cb(e, &e->unk08);
+                aFunctor(e, &e->unk08);
                 e->handle = 0;
             }
             ++e;
         }
-        if (flag)
+        if (abFreeMemory)
         {
             Entry* pending = self->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2934,19 +2934,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
+bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
@@ -2955,7 +2955,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTa
                     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -2963,7 +2963,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTa
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2997,13 +2997,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor68ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor68ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x68);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x68);
     return fields;
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_ctor
@@ -3015,13 +3015,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor28ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor28ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x28);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x28);
     return fields;
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_ctor
@@ -3412,18 +3412,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3827,15 +3827,15 @@ struct BSCullingGroup
     void BSCullingGroup_AddP1(void* target, Entry* entry, bool a, bool b, bool c, void* extra);
 };
 
-void BSCullingGroup::BSCullingGroup_AddP1FadeNode(BSFadeNode* source, void* extra)
+void BSCullingGroup::BSCullingGroup_AddP1FadeNode(BSFadeNode* apFadeNode, void* apSubGroup)
 {
-    BSFadeNode_AtomicUpdateGeomArray(source, true);
-    Entry* it = source->begin();
-    Entry* last = source->end();
+    BSFadeNode_AtomicUpdateGeomArray(apFadeNode, true);
+    Entry* it = apFadeNode->begin();
+    Entry* last = apFadeNode->end();
     for (; it != last; ++it)
     {
         if (!it->Skip())
-            BSCullingGroup_AddP1(it->target, it, it->Bit2(), it->Bit4(), it->Bit3(), extra);
+            BSCullingGroup_AddP1(it->target, it, it->Bit2(), it->Bit4(), it->Bit3(), apSubGroup);
     }
 }
 }   // namespace ns_BSCullingGroup_AddP1FadeNode
@@ -3978,13 +3978,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool
 
@@ -4004,7 +4004,7 @@ public:
     void Process(uint32_t value);
 };
 
-void Container::Process(uint32_t value)
+void Container::Process(uint32_t aSize)
 {
     long* lockPtr = &lock;
     uint32_t spins = 0;
@@ -4017,7 +4017,7 @@ void Container::Process(uint32_t value)
         }
     }
     _mm_mfence();
-    ScrapHeap_Allocate(&items, (uint64_t)value, 0x10);
+    ScrapHeap_Allocate(&items, (uint64_t)aSize, 0x10);
     if (lockPtr) {
         _mm_mfence();
         _InterlockedExchange(lockPtr, 0);
@@ -4041,7 +4041,7 @@ public:
     void Run(uint32_t value);
 };
 
-void Container::Run(uint32_t value)
+void Container::Run(uint32_t auiSize)
 {
     long* lock = &lockWord;
     uint32_t spins = 0;
@@ -4054,7 +4054,7 @@ void Container::Run(uint32_t value)
         }
     }
     _mm_mfence();
-    ScrapHeap_Allocate(&body, (uint64_t)value, 0x10);
+    ScrapHeap_Allocate(&body, (uint64_t)auiSize, 0x10);
     if (lock) {
         _mm_mfence();
         _InterlockedExchange(lock, 0);
@@ -4074,12 +4074,12 @@ struct Obj {
     RefCounted* unk18;
 };
 
-extern "C" void CullingJob_BatchCull_BatchAccum(Obj* self)
+extern "C" void CullingJob_BatchCull_BatchAccum(Obj* apData)
 {
-    BSCullingGroup_AccumulatePasses(self->unk00, self->unk18);
-    RefCounted* p = self->unk18;
+    BSCullingGroup_AccumulatePasses(apData->unk00, apData->unk18);
+    RefCounted* p = apData->unk18;
     if (p != nullptr) {
-        self->unk18 = nullptr;
+        apData->unk18 = nullptr;
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
             reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
@@ -4777,7 +4777,7 @@ public:
 // Destroys every element, optionally frees the block, and empties the array.
 // src: PC_PDB_2019 0x141cd1640
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool freeMemory)
+void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 {
     T* items = static_cast<T*>(this->data);
     if (items) {
@@ -4785,7 +4785,7 @@ void BSTArray<T, Allocator>::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; ++i) {
             items[i].~T();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             this->Deallocate();
         }
         size = 0;
@@ -4805,10 +4805,10 @@ struct CullingJob_BatchCull_CullParamArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CullingJob_BatchCull_CullParamArray::Clear(bool freeMemory)
+void CullingJob_BatchCull_CullParamArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5038,12 +5038,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool
 
@@ -5063,7 +5063,7 @@ public:
     void Execute(void* value);
 };
 
-void Processor::Execute(void* value)
+void Processor::Execute(void* apBlock)
 {
     long* lock = &lockWord;
     uint32_t spins = 0;
@@ -5076,7 +5076,7 @@ void Processor::Execute(void* value)
         }
     }
     _mm_mfence();
-    ScrapHeap_Deallocate(&state, value);
+    ScrapHeap_Deallocate(&state, apBlock);
     if (lock) {
         _mm_mfence();
         _InterlockedExchange(lock, 0);
@@ -5100,7 +5100,7 @@ public:
     void CullingJob_SubGroupScrapHeap_Deallocate(void* value);
 };
 
-void SubGroupScrapHeap::CullingJob_SubGroupScrapHeap_Deallocate(void* value)
+void SubGroupScrapHeap::CullingJob_SubGroupScrapHeap_Deallocate(void* apBlock)
 {
     long* lock = &Lock;
     uint32_t spins = 0;
@@ -5113,7 +5113,7 @@ void SubGroupScrapHeap::CullingJob_SubGroupScrapHeap_Deallocate(void* value)
         }
     }
     _mm_mfence();
-    ScrapHeap_Deallocate(&state, value);
+    ScrapHeap_Deallocate(&state, apBlock);
     if (lock) {
         _mm_mfence();
         _InterlockedExchange(lock, 0);
@@ -5129,10 +5129,10 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 }
 
-extern "C" void BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Destroy(void* self)
+extern "C" void BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Destroy(void* apPtr)
 {
 
-    ScrapHeap_dtor((uint8_t*)self + 8);
+    ScrapHeap_dtor((uint8_t*)apPtr + 8);
     BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Destroy
@@ -5145,10 +5145,10 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 }
 
-extern "C" void BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destroy(void* self)
+extern "C" void BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destroy(void* apPtr)
 {
 
-    ScrapHeap_dtor((uint8_t*)self + 8);
+    ScrapHeap_dtor((uint8_t*)apPtr + 8);
     BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destroy
@@ -5201,12 +5201,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -5243,15 +5243,15 @@ extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool Map::BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* key, uint8_t* outVal) {
+bool Map::BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* aKey, uint8_t* aValue) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -5261,7 +5261,7 @@ bool Map::BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* key, uin
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -5279,7 +5279,7 @@ struct ScatterTable
     ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterEntry* entries);
 };
 
-ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterEntry* entries)
+ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterEntry* apTable)
 {
     ScatterEntry* entry = 0;
     if (freeCount)
@@ -5288,7 +5288,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(Sc
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterEntry* candidate = &entries[freeHint];
+            ScatterEntry* candidate = &apTable[freeHint];
             if (candidate->next == 0)
                 entry = candidate;
         }
@@ -5318,15 +5318,15 @@ const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
 
 // @f4 0x141cd26d0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
 
@@ -5345,9 +5345,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 // @f4 0x141cd2710
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool
 
@@ -5478,10 +5478,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BatchParam(uint32_t count)
+void Array::BSTArray_InitialReserve_BatchParam(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 104);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 104);
 }
 }   // namespace ns_BSTArray_InitialReserve_BatchParam
 
@@ -5498,10 +5498,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_CullParam(uint32_t count)
+void Array::BSTArray_InitialReserve_CullParam(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 40);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
 }
 }   // namespace ns_BSTArray_InitialReserve_CullParam
 
@@ -5629,16 +5629,16 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool()
 
 // @f4 0x141cd2b00
 namespace ns_BSTObjectArena_PageEnd_CullingJob {
-void* BSTObjectArena_PageEnd_CullingJob(void* rcx)
+void* BSTObjectArena_PageEnd_CullingJob(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 }   // namespace ns_BSTObjectArena_PageEnd_CullingJob
 
 // @f4 0x141cd2b10
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* self) { return (Obj*)(self + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
 // @f4 0x141cd2b20
@@ -5650,13 +5650,13 @@ void* BSTObjectArena_PageEndT_CullingJob(void* rcx)
 // @f4 0x141cd2b30
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* self) { return (Obj*)(self + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT
 
 // @f4 0x141cd2b40
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* self) { return (Obj*)(self + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT
 
 // @f4 0x141cd2b50
@@ -5691,9 +5691,9 @@ struct BSCuller {
 };
 
 // src: reasoned; the first byte of entry i. Name unknown.
-unsigned char BSCuller::QBeginGroupingAlphas(unsigned int i) const
+unsigned char BSCuller::QBeginGroupingAlphas(unsigned int auiObj) const
 {
-    return entries[i].a;
+    return entries[auiObj].a;
 }
 }   // namespace ns_BSCuller_QBeginGroupingAlphas
 
@@ -5850,9 +5850,9 @@ struct BSCuller {
 };
 
 // Returns the first byte of the indexed table entry.  src: reasoned name
-uint8_t BSCuller::QEndGroupingAlphas(uint32_t index)
+uint8_t BSCuller::QEndGroupingAlphas(uint32_t auiObj)
 {
-    return (&entries[0])[index].bytes[0];
+    return (&entries[0])[auiObj].bytes[0];
 }
 }   // namespace ns_BSCuller_QEndGroupingAlphas
 
@@ -5997,9 +5997,9 @@ struct BSCuller
 };
 
 // Returns the item at the index.
-void* BSCuller::BSCuller_QObj(uint32_t index) const
+void* BSCuller::BSCuller_QObj(uint32_t auiObj) const
 {
-    return items[index];
+    return items[auiObj];
 }
 }   // namespace ns_BSCuller_QObj
 
@@ -6131,9 +6131,9 @@ struct BSCuller
     uint8_t QVis(uint32_t index);
 };
 
-uint8_t BSCuller::QVis(uint32_t index)
+uint8_t BSCuller::QVis(uint32_t auiObj)
 {
-    return entries[index].bAlwaysRender | entries[index].bCullResults;
+    return entries[auiObj].bAlwaysRender | entries[auiObj].bCullResults;
 }
 }   // namespace ns_BSCuller_QVis
 
@@ -6387,13 +6387,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterTa
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -6403,7 +6403,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(Sc
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -6412,7 +6412,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(Sc
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -6428,13 +6428,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_bool(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_NiAVObject_bool(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator

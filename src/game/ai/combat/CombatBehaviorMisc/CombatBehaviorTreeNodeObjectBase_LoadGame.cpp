@@ -66,8 +66,8 @@ public:
 
 // Pushes a new CombatBehaviorReturnToCombatArea and loads its state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    thread->stack.Allocate<CombatBehaviorReturnToCombatArea>();
-    thread->GetObject<CombatBehaviorReturnToCombatArea>()->LoadGame(buffer);
+    apThread->stack.Allocate<CombatBehaviorReturnToCombatArea>();
+    apThread->GetObject<CombatBehaviorReturnToCombatArea>()->LoadGame(apLoadGameBuffer);
 }

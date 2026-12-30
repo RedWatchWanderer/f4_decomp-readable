@@ -134,19 +134,19 @@ void removeQuaternionAxisComponent(hkQuaterniond* rotation, hkVector4dParameter 
     }
     else if ((one + alignment).isLess(tolerance))
     {
-        hkVector4d perpendicular;
-        hkVector4dUtil::calculatePerpendicularVector(axis, perpendicular);
-        perpendicular.normalize<3>();
-        rotation->m_vec = perpendicular;
+        hkVector4d rotationAxis;
+        hkVector4dUtil::calculatePerpendicularVector(axis, rotationAxis);
+        rotationAxis.normalize<3>();
+        rotation->m_vec = rotationAxis;
         rotation->m_vec.setComponent<3>(zero);
     }
     else
     {
-        const hkSimdDouble64 angle = hkSimdDouble64::convert(_mm_sub_pd(*(__m128d*)hkMath::hkSse_D_piOver2, arcSineOfAlignedAxes(alignment.m_real)));
-        hkVector4d perpendicular;
-        perpendicular.setCross(axis, rotatedAxis);
-        perpendicular.normalize<3>();
-        rotation->setAxisAngle(perpendicular, angle);
+        const hkSimdDouble64 rotationAngle = hkSimdDouble64::convert(_mm_sub_pd(*(__m128d*)hkMath::hkSse_D_piOver2, arcSineOfAlignedAxes(alignment.m_real)));
+        hkVector4d rotationAxis;
+        rotationAxis.setCross(axis, rotatedAxis);
+        rotationAxis.normalize<3>();
+        rotation->setAxisAngle(rotationAxis, rotationAngle);
     }
 }
 

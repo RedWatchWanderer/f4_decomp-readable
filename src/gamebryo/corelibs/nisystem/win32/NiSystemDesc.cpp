@@ -82,9 +82,9 @@ struct NiSystemDesc {
 // src: Windows import (GetSystemInfo, QueryPerformanceFrequency); records the processor count and timer frequency. Name unknown.
 NiSystemDesc* NiSystemDesc_ctor(NiSystemDesc* platform)
 {
-    SystemInfo info;
-    GetSystemInfo(&info);
-    platform->m_uiNumLogicalProcessors = info.processors;
+    SystemInfo kInfo;
+    GetSystemInfo(&kInfo);
+    platform->m_uiNumLogicalProcessors = kInfo.processors;
     long long frequency;
     QueryPerformanceFrequency(&frequency);
     platform->m_fPCCyclesPerSecond = (float)frequency;

@@ -93,9 +93,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureDialogue_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureDialogue_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -117,8 +117,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSProcedureDialogue_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSProcedureDialogue_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -162,20 +162,20 @@ int Actor_GetProcessLevel(void* key);
 int BGSProcedureDialogueExecState_ProcessHigh(void* value, BGSProcessContext* slot);
 int BGSProcedureDialogueExecState_ProcessLow(void* value, BGSProcessContext* slot);
 
-int BGSProcedureDialogue_Process(const BGSProcedureDialogue* dialogue, BGSProcessContext& slot)
+int BGSProcedureDialogue_Process(const BGSProcedureDialogue* dialogue, BGSProcessContext& arContext)
 {
-    BGSProcessParams* keyHolder = slot.rParams;
-    void* value = slot.rExecState;
+    BGSProcessParams* keyHolder = arContext.rParams;
+    void* value = arContext.rExecState;
     void* key = keyHolder->rProcessingActor;
     int kind = Actor_GetProcessLevel(key);
     int result = kind;
     if (kind >= 0) {
         if (kind > 1) {
             if (kind <= 3) {
-                return BGSProcedureDialogueExecState_ProcessLow(value, &slot);
+                return BGSProcedureDialogueExecState_ProcessLow(value, &arContext);
             }
         } else {
-            result = BGSProcedureDialogueExecState_ProcessHigh(value, &slot);
+            result = BGSProcedureDialogueExecState_ProcessHigh(value, &arContext);
         }
     }
     return result;
@@ -325,9 +325,9 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureDialogueExecState_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureDialogueExecState_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureDialogueExecState_Process(BGSProcedureDialogueExecState* self, void* arg)
+extern "C" void BGSProcedureDialogueExecState_Process(BGSProcedureDialogueExecState* self, void* arContext)
 {
-    void* vtable = *reinterpret_cast<void**>(arg);
+    void* vtable = *reinterpret_cast<void**>(arContext);
     void* obj = *reinterpret_cast<void**>(vtable);
     int result = Actor_GetProcessLevel(obj);
     if (result < 0) {
@@ -337,10 +337,10 @@ extern "C" void BGSProcedureDialogueExecState_Process(BGSProcedureDialogueExecSt
         if (result > 3) {
             return;
         }
-        BGSProcedureDialogueExecState_ProcessLow(self, arg);
+        BGSProcedureDialogueExecState_ProcessLow(self, arContext);
         return;
     }
-    BGSProcedureDialogueExecState_ProcessHigh(self, arg);
+    BGSProcedureDialogueExecState_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedureDialogueExecState_Process
 
@@ -561,13 +561,13 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 void BGSTopicSubtypeUnion_LoadGame(void*, unsigned __int64);
 
-void BGSProcedureDialogueExecState_LoadGame(BGSProcedureDialogueExecState* apThis, unsigned __int64 auiArg1)
+void BGSProcedureDialogueExecState_LoadGame(BGSProcedureDialogueExecState* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hInitiatingActor);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hTargetActor);
-	BGSTopicSubtypeUnion_LoadGame(&apThis->TopicSelection, auiArg1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k1c, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k8, 4, 4);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hInitiatingActor);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hTargetActor);
+	BGSTopicSubtypeUnion_LoadGame(&apThis->TopicSelection, apLoadGameBuffer);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k1c, 1, 1);
 }
 }   // namespace ns_BGSProcedureDialogueExecState_LoadGame
 
@@ -921,9 +921,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureDialogue_lambda_98851a3b_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureDialogue_lambda_98851a3b_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -935,9 +935,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureDialogue_lambda_311b9663_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureDialogue_lambda_311b9663_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -949,9 +949,9 @@ namespace ns_BGSProcedureDialogue_lambda_16eafc96_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureDialogue_lambda_16eafc96_operator_call(void*, void** handle)
+bool BGSProcedureDialogue_lambda_16eafc96_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_16eafc96_operator_call
@@ -963,9 +963,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureDialogue_lambda_16eafc96_helper_func_cdecl(void* const& item)
+bool BGSProcedureDialogue_lambda_16eafc96_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_16eafc96_helper_func_cdecl
@@ -986,8 +986,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSProcedureDialogue_lambda_3a834034_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSProcedureDialogue_lambda_3a834034_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1005,10 +1005,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureDialogue_lambda_3a834034_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureDialogue_lambda_3a834034_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1057,10 +1057,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureDialogue_lambda_4cebe8e3_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureDialogue_lambda_4cebe8e3_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureDialogue_lambda_4cebe8e3_operator_call
@@ -1137,11 +1137,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureDialogue;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDialogue(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDialogue(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureDialogue;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogue
@@ -1537,9 +1537,9 @@ bool BSFadeNode::IsFullyVisible() const
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes {
 extern const BGSProcedureParamInfo kProcedureDialogueParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureDialogueParamTypes_2[index].name;
+    return kProcedureDialogueParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes
 
@@ -1577,9 +1577,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueParamTypes(uint32_t iparamIndex)
 {
-    kProcedureDialogueParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureDialogueParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueParamTypes
 

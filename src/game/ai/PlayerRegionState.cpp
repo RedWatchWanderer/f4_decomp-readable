@@ -18,10 +18,10 @@ namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerRegionState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerRegionState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerRegionState_lambda_3917b636_operator_call
@@ -39,10 +39,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PlayerRegionState_lambda_4b841932_operator_call(void* context, Entry** item)
+bool PlayerRegionState_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -129,10 +129,10 @@ public:
 };
 
 // Visits every entry while holding the read lock.
-void PlayerRegionState::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor)
+void PlayerRegionState::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& arOutSounds)
 {
     BSAutoReadLock locker(&lock);
-    entries.BSTArray_CopyTo_TESRegionSound(visitor);
+    entries.BSTArray_CopyTo_TESRegionSound(arOutSounds);
 }
 }   // namespace ns_PlayerRegionState_GetRegionSoundsCopy
 
@@ -141,10 +141,10 @@ namespace ns_PlayerRegionState_lambda_fe015366_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerRegionState_lambda_fe015366_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerRegionState_lambda_fe015366_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerRegionState_lambda_fe015366_operator_call
@@ -178,9 +178,9 @@ namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayerRegionState_lambda_4afbf95b_operator_call(void*, void** handle)
+bool PlayerRegionState_lambda_4afbf95b_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call
@@ -190,9 +190,9 @@ namespace ns_PlayerRegionState_lambda_4afbf95b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool PlayerRegionState_lambda_4afbf95b_helper_func_cdecl(void* apArg)
+bool PlayerRegionState_lambda_4afbf95b_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_PlayerRegionState_lambda_4afbf95b_helper_func_cdecl
@@ -204,10 +204,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerRegionState_lambda_917d5d84_operator_call(void* context, ManagedObject* const& object)
+bool PlayerRegionState_lambda_917d5d84_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -246,9 +246,9 @@ inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
     }
 }
 
-bool PlayerRegionState_lambda_917d5d84_helper_func_cdecl(Asset* const& entry)
+bool PlayerRegionState_lambda_917d5d84_helper_func_cdecl(Asset* const& aHandle)
 {
-    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    NotifyChangedAsset(aHandle, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
 }   // namespace ns_PlayerRegionState_lambda_917d5d84_helper_func_cdecl
@@ -340,24 +340,24 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_TESRegionSound(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_TESRegionSound(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
     bool result = true;
-    if (target->size >= source->size) {
+    if (arDestArray->size >= source->size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            target->Data()[i++] = item;
+            arDestArray->Data()[i++] = item;
         }
-        target->BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
+        arDestArray->BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(source->size);
+    } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = target->size;
+        uint32_t count = arDestArray->size;
         for (auto& item : *source) {
             if (i < count) {
-                target->Data()[i] = item;
+                arDestArray->Data()[i] = item;
                 ++i;
             } else {
-                target->Add(item);
+                arDestArray->Add(item);
             }
         }
     } else {
@@ -511,7 +511,7 @@ struct AllocatorFunctorStorage {
 };
 
 // BSTArray<TESRegion*, BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRegion* const* pValue)
+uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRegion* const* aValue)
 {
     AllocatorFunctorStorage functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -525,7 +525,7 @@ uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRe
         TESRegion** dest = reinterpret_cast<TESRegion**>(
             reinterpret_cast<char*>(pArray->allocator.data) + index * sizeof(TESRegion*));
         if (dest != nullptr) {
-            *dest = *pValue;
+            *dest = *aValue;
         }
     }
     return index;
@@ -562,24 +562,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

@@ -40,7 +40,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(Object* apArg1, void* apArg2, bool apArg3)
+void* Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(Object* apArg1, void* result, bool apArg3)
 {
     if (apArg3 != 0)
     {
@@ -463,11 +463,11 @@ struct TextField
 
 int64_t Scaleform_Render_Text_DocView_GetFirstCharInParagraph(void* lookup, int index);
 
-void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, long index)
+void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, long charIndex)
 {
-    if (index < 0) { *result = -1; return; }
+    if (charIndex < 0) { *result = -1; return; }
     void* lookup = inner->lookup;
-    int64_t found = Scaleform_Render_Text_DocView_GetFirstCharInParagraph(lookup, index);
+    int64_t found = Scaleform_Render_Text_DocView_GetFirstCharInParagraph(lookup, charIndex);
     *result = (found != -1) ? (int)found : -1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph
@@ -710,21 +710,21 @@ Counted* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* stri
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
 
 // TextSnapshot::getSelectedText(ASString& result, bool includeLineEndings) (PC_PDB_2019 0x1423b4e30)
-void TextSnapshot::getSelectedText(Counted** dst, bool includeLineEndings)
+void TextSnapshot::getSelectedText(Counted** result, bool includeLineEndings)
 {
-    uint64_t tagged;
-    Scaleform_GFx_StaticTextSnapshotData_GetSelectedText(source, &tagged, includeLineEndings);
+    uint64_t selectedText;
+    Scaleform_GFx_StaticTextSnapshotData_GetSelectedText(source, &selectedText, includeLineEndings);
     void* strings = pTraits->inner->pool->pStringManager;
-    Buffer* buf = (Buffer*)(tagged & ~3ull);
+    Buffer* buf = (Buffer*)(selectedText & ~3ull);
     Counted* created = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(strings, buf->data, buf->length & 0x7fffffffffffffffull);
     created->refCount += 2;
-    Counted* old = *dst;
+    Counted* old = *result;
     if (--old->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(old);
-    *dst = created;
+    *result = created;
     if (--created->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(created);
-    buf = (Buffer*)(tagged & ~3ull);
+    buf = (Buffer*)(selectedText & ~3ull);
     if (_InterlockedDecrement(&buf->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(buf);
 }
@@ -802,12 +802,12 @@ void Scaleform_GFx_StaticTextSnapshotData_GetSubString(void* arg, LocalState* st
 RefObject* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* arg1, void* arg2, uint64_t arg3);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj*);
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* context, RefObject** slot, long index1, long index2, bool flag)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* context, RefObject** slot, long beginIndex, long endIndex, bool includeLineEndings)
 {
-    int adjusted = index2 > index1 ? index2 : index1 + 1;
+    int adjusted = endIndex > beginIndex ? endIndex : beginIndex + 1;
 
     LocalState state;
-    Scaleform_GFx_StaticTextSnapshotData_GetSubString(&context->unk40, &state, (int64_t)index1, (int64_t)adjusted, flag);
+    Scaleform_GFx_StaticTextSnapshotData_GetSubString(&context->unk40, &state, (int64_t)beginIndex, (int64_t)adjusted, includeLineEndings);
 
     HandleData* base = (HandleData*)(state.handle & ~3ull);
     void* target = context->pTraits->unk80->unk10->pStringManager;
@@ -950,13 +950,13 @@ using namespace Scaleform;
 // src: PC_PDB_2019 0x1423b6720
 void Scaleform::GFx::AS3::Instances::fl_text::Font::hasGlyphs(bool& result, const ASString& str) {
     if (pFont) {
-        const char* pstr = str.ToCStr();
-        const char* pend = pstr + str.GetSize();
+        const char* pbuf = str.ToCStr();
+        const char* pend = pbuf + str.GetSize();
         result = true;
-        while (pstr < pend) {
-            unsigned long ch = UTF8Util::DecodeNextChar_Advance0(&pstr);
+        while (pbuf < pend) {
+            unsigned long ch = UTF8Util::DecodeNextChar_Advance0(&pbuf);
             if (ch == 0)
-                --pstr;
+                --pbuf;
             if (pFont->GetGlyphIndex(static_cast<uint16_t>(ch)) < 0) {
                 result = false;
                 return;
@@ -984,13 +984,13 @@ struct TextSnapshot
 
 int32_t Scaleform_GFx_StaticTextSnapshotData_HitTestTextNearPos(StaticTextSnapshotData* world, float x, float y, float z);
 
-void TextSnapshot::hitTestTextNearPos(double* result, double x, double y, double z)
+void TextSnapshot::hitTestTextNearPos(double* result, double x, double y, double maxDistance)
 {
     const double unitsPerCoordinate = 20.0;
     *result = static_cast<double>(Scaleform_GFx_StaticTextSnapshotData_HitTestTextNearPos(&SnapshotData,
         static_cast<float>(x * unitsPerCoordinate),
         static_cast<float>(y * unitsPerCoordinate),
-        static_cast<float>(z * unitsPerCoordinate)));
+        static_cast<float>(maxDistance * unitsPerCoordinate)));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_hitTestTextNearPos
 
@@ -1104,9 +1104,9 @@ struct TextFormat
 
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 
-void TextFormat::indentGet(void* apArg2)
+void TextFormat::indentGet(void* result)
 {
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, &m120);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(result, &m120);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet
 
@@ -1381,12 +1381,12 @@ struct Arg1
 
 unsigned int Scaleform_Render_Text_StyledText_GetLength(unsigned __int64);
 
-void TextField::lengthGet(Arg1* apArg1)
+void TextField::lengthGet(Arg1* result)
 {
 	Type1_60* p602 = p60;
 	unsigned int u102 = Scaleform_Render_Text_StyledText_GetLength(p60->pe0->u10);
 	unsigned __int64 v1 = u102;
-	apArg1->u0 = (unsigned int)v1;
+	result->u0 = (unsigned int)v1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_lengthGet
 
@@ -1477,13 +1477,13 @@ struct Object4
 };
 
 
-void TextField::maxCharsGet(Object2* apArg2)
+void TextField::maxCharsGet(Object2* result)
 {
     Object3* value = m60;
-    apArg2->m0 = 0;
+    result->m0 = 0;
     if (value->me0->mc8 != 0)
     {
-        apArg2->m0 = value->me0->mc8;
+        result->m0 = value->me0->mc8;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsGet
@@ -1516,11 +1516,11 @@ struct Object3
 };
 
 
-void TextField::maxCharsSet(void* apArg2, long apArg3)
+void TextField::maxCharsSet(void* result, long value)
 {
-    if (apArg3 >= 0)
+    if (value >= 0)
     {
-        m60->me0->mc8 = apArg3;
+        m60->me0->mc8 = value;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet
@@ -1609,7 +1609,7 @@ struct Object2
 };
 
 
-void*TextField::mouseWheelEnabledSet(void* apArg2, bool apArg3)
+void*TextField::mouseWheelEnabledSet(void* result, bool apArg3)
 {
     if (apArg3 != 0)
     {
@@ -1854,24 +1854,24 @@ static inline size_t MinSize(size_t a, size_t b) {
 }
 
 void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString* propName, const Value* val) {
-    StringBuffer strBuf;
-    Scaleform_StringBuffer_ctor_SF_String_2(&strBuf, Scaleform_Memory_pGlobalHeap);
+    StringBuffer buff;
+    Scaleform_StringBuffer_ctor_SF_String_2(&buff, Scaleform_Memory_pGlobalHeap);
     bool ok;
-    Scaleform_GFx_AS3_Value_Convert2String_StringBuffer(val, &ok, &strBuf);
+    Scaleform_GFx_AS3_Value_Convert2String_StringBuffer(val, &ok, &buff);
 
-    const char* str = strBuf.pData ? strBuf.pData : "";
-    size_t len = strBuf.size;
-    char* endPtr = 0;
+    const char* str = buff.pData ? buff.pData : "";
+    size_t len = buff.size;
+    char* temp = 0;
     const char* name = propName->pNode->pData;
 
     if (strcmp(name, "color") == 0) {
-        uint32_t rgb = static_cast<uint32_t>(strtol_2(str + 1, &endPtr, 16));
+        uint32_t rgb = static_cast<uint32_t>(strtol_2(str + 1, &temp, 16));
         color.SetUInt32(rgb);
     } else if (strcmp(name, "display") == 0) {
     } else if (strcmp(name, "fontFamily") == 0) {
         Scaleform_GFx_AS3_Value_Assign_AS3_All(&fontFamily, val);
     } else if (strcmp(name, "fontSize") == 0) {
-        float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
+        float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
         Scaleform_GFx_AS3_Value_SetNumber(&fontSize, v);
     } else if (strcmp(name, "fontStyle") == 0) {
         if (strncmp_2("normal", str, MinSize(len, 4)) == 0) {
@@ -1892,16 +1892,16 @@ void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString
             Scaleform_GFx_AS3_Value_SetBool(&kerning, true);
         }
     } else if (strcmp(name, "leading") == 0) {
-        float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
+        float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
         Scaleform_GFx_AS3_Value_SetNumber(&leading, v);
     } else if (strcmp(name, "letterSpacing") == 0) {
-        float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
+        float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
         Scaleform_GFx_AS3_Value_SetNumber(&letterSpacing, v);
     } else if (strcmp(name, "marginLeft") == 0) {
-        float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
+        float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
         Scaleform_GFx_AS3_Value_SetNumber(&marginLeft, v);
     } else if (strcmp(name, "marginRight") == 0) {
-        float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
+        float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
         Scaleform_GFx_AS3_Value_SetNumber(&marginRight, v);
     } else if (strcmp(name, "textAlign") == 0) {
         Scaleform_GFx_AS3_Value_Assign_AS3_All(&textAlign, val);
@@ -1912,11 +1912,11 @@ void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString
             Scaleform_GFx_AS3_Value_SetBool(&underline, true);
         }
     } else if (strcmp(name, "textIndent") == 0) {
-        float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
+        float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
         Scaleform_GFx_AS3_Value_SetNumber(&textIndent, v);
     }
 
-    Scaleform_StringBuffer_dtor(&strBuf);
+    Scaleform_StringBuffer_dtor(&buff);
 }
 }   // namespace ns_Scaleform_GFx_AS3_CSSTextFormatLoader_processSub
 
@@ -2095,12 +2095,12 @@ void Scaleform_Render_Text_DocView_SetHScrollOffset(void* timeline, __int64 tick
 void Scaleform_GFx_TextField_SetDirtyFlag(Movie* movie);
 
 // Seeks the movie to the given frame (negative clamps to 0; 20 ticks per frame) and refreshes it.
-void TextField::scrollHSet(void* unused, long frame)
+void TextField::scrollHSet(void* result, long value)
 {
     Movie* movie = this->movie;
-    if (frame < 0)
-        frame = 0;
-    Scaleform_Render_Text_DocView_SetHScrollOffset(movie->timeline, (__int64)(frame * 20.0));
+    if (value < 0)
+        value = 0;
+    Scaleform_Render_Text_DocView_SetHScrollOffset(movie->timeline, (__int64)(value * 20.0));
     Scaleform_GFx_TextField_SetDirtyFlag(movie);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet
@@ -2174,11 +2174,11 @@ struct Arg1
 
 unsigned char Scaleform_GFx_TextField_IsSelectable(unsigned __int64);
 
-void TextField::selectableGet(Arg1* apArg1)
+void TextField::selectableGet(Arg1* result)
 {
 	unsigned char u602 = Scaleform_GFx_TextField_IsSelectable(u60);
 	unsigned __int64 v0 = u602;
-	apArg1->u0 = (unsigned char)v0;
+	result->u0 = (unsigned char)v0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableGet
 
@@ -2301,10 +2301,10 @@ class StaticTextSnapshotData { public: void SetSelected(uint64_t, uint64_t, bool
 }}
 struct SnapshotBinding { unsigned char unknown[0x40]; Scaleform::GFx::StaticTextSnapshotData snapshot; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(const SnapshotBinding* self, void*, long start, long end, bool selected)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(const SnapshotBinding* self, void*, long beginIndex, long endIndex, bool select)
 {
-    if (end <= start) end = start + 1;
-    self->snapshot.SetSelected(start, end, selected);
+    if (endIndex <= beginIndex) endIndex = beginIndex + 1;
+    self->snapshot.SetSelected(beginIndex, endIndex, select);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected
 
@@ -2313,9 +2313,9 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection {
 namespace Scaleform { namespace GFx { class TextField { public: void SetSelection(int64_t, int64_t); }; }}
 struct Record { unsigned char unknown[0x60]; Scaleform::GFx::TextField* field; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Record* self, void*, long start, long end)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Record* self, void*, long beginIndex, long endIndex)
 {
-    self->field->SetSelection(start, end);
+    self->field->SetSelection(beginIndex, endIndex);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection
 
@@ -2405,11 +2405,11 @@ struct StyleSheet
 
 // Writes one named member: a null value as its bare name (names starting with '.' are
 // marked), an object value as "name{...}" with the object's contents in braces.
-void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const void* owner, const ASString& name, const Value& value)
+void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const void* result, const ASString& name, const Value& styleObject)
 {
     if (name.GetSize() == 0)
         return;
-    if (value.IsNull())
+    if (styleObject.IsNull())
     {
         if (name.GetSize() > 0)
         {
@@ -2421,9 +2421,9 @@ void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const v
         return;
     }
 
-    if (value.IsObject())
+    if (styleObject.IsObject())
     {
-        ScriptObject* object = value.object;
+        ScriptObject* object = styleObject.object;
         String text;
         text.AppendString(name.ToCStr(), -1);
         text.AppendChar('{');
@@ -2958,17 +2958,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x1423b83b0
-void TextField::styleSheetSet(const Value&, StyleSheet* styleSheet)
+void TextField::styleSheetSet(const Value&, StyleSheet* value)
 {
     GFx::TextField* field = pTextField;
     AvmTextField* avm = static_cast<AvmTextField*>(field->GetAvmObj()->ToAvmInteractiveObjBase());
-    if (styleSheet) {
+    if (value) {
         if (!field->GetCSSData()) {
             void* storage = Scaleform_Memory_pGlobalHeap->Alloc(sizeof(CSSHolder), nullptr);
             CSSHolder* holder = storage ? new (storage) CSSHolder : nullptr;
             field->SetCSSData(holder);
         }
-        static_cast<CSSHolder*>(avm->GetTextField()->GetCSSData())->pStyleSheet.SetPtr(styleSheet);
+        static_cast<CSSHolder*>(avm->GetTextField()->GetCSSData())->pStyleSheet.SetPtr(value);
         GFx::Text::EditorKit* editor = field->GetDocument()->GetEditorKit();
         if (editor)
             editor->SetReadOnly();
@@ -3022,19 +3022,19 @@ struct TextFormat
 
 // Copies the owner's tagged slot into another slot, taking one reference on the
 // new object and releasing the slot's old value.  src: reasoned name
-void TextFormat::tabStopsGet(void** other)
+void TextFormat::tabStopsGet(void** result)
 {
-    if (&slot != other) {
+    if (&slot != result) {
         void* current = slot;
         if (current != NULL) {
             TaggedObject* object = (TaggedObject*)current;
             object->countAndFlags = (object->countAndFlags + 1) & 0x8fbfffff;
         }
 
-        void* value = *other;
+        void* value = *result;
         if (value != NULL) {
             if (((uintptr_t)value & 1) != 0) {
-                *other = (void*)((uintptr_t)value - 1);
+                *result = (void*)((uintptr_t)value - 1);
             } else {
                 TaggedObject* object = (TaggedObject*)value;
                 if ((object->countAndFlags & 0x3fffff) != 0) {
@@ -3044,7 +3044,7 @@ void TextFormat::tabStopsGet(void** other)
             }
         }
 
-        *other = slot;
+        *result = slot;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr
@@ -3313,9 +3313,9 @@ public:
 #endif
 struct Binding { unsigned char unknown[0x60]; Scaleform::GFx::TextField* field; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet(Binding* self, void*, unsigned long color)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet(Binding* self, void*, unsigned long value)
 {
-    self->field->SetTextColor(color);
+    self->field->SetTextColor(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet
 #pragma pop_macro("F4_TEXT_FIELD_DECL")
@@ -3905,19 +3905,19 @@ struct StyleSheet {
     void transform(SPtr<Object>& result, const Value& styleObject);
 };
 
-void StyleSheet::transform(SPtr<Object>& result, const Value& styleObject) {
-    unsigned int kind = styleObject.Flags & 0x1Fu;
+void StyleSheet::transform(SPtr<Object>& result, const Value& formatObject) {
+    unsigned int kind = formatObject.Flags & 0x1Fu;
     if (kind < 12u || kind > 15u) {
         return;
     }
-    Object* obj = styleObject.VObj;
+    Object* obj = formatObject.VObj;
     if (!obj) {
         return;
     }
-    SPtr<Object> tf;
-    pTraits->pVM->constructBuiltinObject(tf, "flash.text.TextFormat", 0, 0);
-    CSSTextFormatLoader::Process(static_cast<Instances::fl_text::TextFormat*>(tf.pObject), obj);
-    result = tf;
+    SPtr<Object> textFormat;
+    pTraits->pVM->constructBuiltinObject(textFormat, "flash.text.TextFormat", 0, 0);
+    CSSTextFormatLoader::Process(static_cast<Instances::fl_text::TextFormat*>(textFormat.pObject), obj);
+    result = textFormat;
 }
 
 }
@@ -4024,9 +4024,9 @@ struct TextField
     Target* target;       // 0x60
 };
 
-void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet(void* unused, Message** message)
+void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet(void* result, Message** value)
 {
-    const char* name = (*message)->name;
+    const char* name = (*value)->name;
     Target* t = target;
     if (strcmp(name, "dynamic") == 0)
     {

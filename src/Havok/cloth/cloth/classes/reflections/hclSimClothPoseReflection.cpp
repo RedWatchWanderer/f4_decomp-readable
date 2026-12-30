@@ -35,9 +35,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSimClothPose(Object* apArg1)
+void cleanupLoadedObjecthclSimClothPose(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclSimClothPose
 
@@ -53,10 +53,10 @@ struct Cls {
 
 extern "C" void* getVtablehclSimClothPose()
 {
-    Cls obj;
-    obj.vftable = hclSimClothPose_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.unk08[8], nullptr);
-    return obj.vftable;
+    Cls u;
+    u.vftable = hclSimClothPose_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.unk08[8], nullptr);
+    return u.vftable;
 }
 }   // namespace ns_getVtablehclSimClothPose
 

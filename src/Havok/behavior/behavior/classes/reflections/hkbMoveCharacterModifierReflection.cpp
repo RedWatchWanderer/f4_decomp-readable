@@ -10,10 +10,10 @@ namespace ns_finishLoadedObjecthkbMoveCharacterModifier {
 
 void hkbMoveCharacterModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbMoveCharacterModifier(void* apThis)
+void finishLoadedObjecthkbMoveCharacterModifier(void* p)
 {
-	if (apThis)
-		hkbMoveCharacterModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbMoveCharacterModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbMoveCharacterModifier
 
@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbMoveCharacterModifier(Object* apArg1)
+void cleanupLoadedObjecthkbMoveCharacterModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbMoveCharacterModifier
 
@@ -60,8 +60,8 @@ void* getVtablehkbMoveCharacterModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbMoveCharacterModifier obj(flag);
-	return *(void**)(&obj);
+	hkbMoveCharacterModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbMoveCharacterModifier
 

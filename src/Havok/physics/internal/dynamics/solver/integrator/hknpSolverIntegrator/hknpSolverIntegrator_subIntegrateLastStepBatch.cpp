@@ -587,13 +587,13 @@ void hknpSolverIntegrator_subIntegrateLastStepBatch(const hknpSolverStep& solver
         motion.m_orientation = orientation;
         motion.m_centerOfMassAndMassFactor = massCenter;
 
-        int deactivate = deactivationState[motionId].checkMotionForDeactivation(motion, motionProperties, linearVelocitiesFromLastFrame);
+        int deactivate4Bits = deactivationState[motionId].checkMotionForDeactivation(motion, motionProperties, linearVelocitiesFromLastFrame);
         if (solverVelOkToDeactivateBits)
         {
             int bitOff = solverVelOkToDeactivateBitOffset + i;
             int arrayIndex = bitOff >> 5;
             hkUint32 mask = 1 << (bitOff & 0x1f);
-            solverVelOkToDeactivateBits[arrayIndex] |= mask & deactivate;
+            solverVelOkToDeactivateBits[arrayIndex] |= mask & deactivate4Bits;
         }
 
         int lastCellIndex = solverStepInfo->m_spaceSplitter->getCellIdx(massCenter);

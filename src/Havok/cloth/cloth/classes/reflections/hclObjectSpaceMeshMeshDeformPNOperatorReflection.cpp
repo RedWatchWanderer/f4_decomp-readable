@@ -40,10 +40,10 @@ struct ClothOperator
     }
 };
 
-void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(void* storage)
+void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(void* p)
 {
-    if (storage)
-        new (storage) ClothOperator;
+    if (p)
+        new (p) ClothOperator;
 }
 }   // namespace ns_finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator
 
@@ -58,9 +58,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(Object* apArg1)
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator
 
@@ -131,8 +131,8 @@ public:
 const void* getVtablehclObjectSpaceMeshMeshDeformPNOperator()
 {
 	hkFinishLoadedObjectFlag flag;
-	hclObjectSpaceMeshMeshDeformPNOperator instance(flag);
-	return *reinterpret_cast<void**>(&instance);
+	hclObjectSpaceMeshMeshDeformPNOperator u(flag);
+	return *reinterpret_cast<void**>(&u);
 }
 }   // namespace ns_getVtablehclObjectSpaceMeshMeshDeformPNOperator
 
@@ -628,11 +628,11 @@ struct Array
     void hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -665,11 +665,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclObjectSpaceDeformer::ThreeBlendEntryBlock>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclObjectSpaceDeformer::ThreeBlendEntryBlock>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclObjectSpaceDeformer::ThreeBlendEntryBlock)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclObjectSpaceDeformer::ThreeBlendEntryBlock)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;

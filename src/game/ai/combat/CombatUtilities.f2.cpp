@@ -338,14 +338,14 @@ struct FloatVector3 {
     float z;
 };
 
-void CombatUtilities_FindAngleOfProjectile_NiPoint3(FloatVector3* vec, float angle, float scale, bool flag)
+void CombatUtilities_FindAngleOfProjectile_NiPoint3(FloatVector3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
-    float y = vec->y;
-    float x = vec->x;
-    float z = vec->z;
-    vec->z = 0.0f;
+    float y = akToTarget->y;
+    float x = akToTarget->x;
+    float z = akToTarget->z;
+    akToTarget->z = 0.0f;
     float length = sqrtf(x * x + y * y);
-    CombatUtilities_FindAngleOfProjectile(length, z, angle, CombatUtilities_fWorldGravity * scale, flag);
+    CombatUtilities_FindAngleOfProjectile(length, z, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
 }
 }   // namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3
 
@@ -1146,30 +1146,30 @@ struct Actor : TESObjectREFR {
 };
 void BSUtilities_RotateVector_2(const NiPoint3 &, float, NiPoint3 &, int);
 bool CombatUtilities_CheckStraightPathNavmeshFast(const TESObjectREFR *, const NiPoint3 &, NiPoint3 &, float);
-void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* ref, float time, NiPoint3 &predicted) {
-  predicted = ref->position;
-  if (time > fCombatAnticipatedLocationMinTime_uValue_str) {
-    NiPoint3A displacement(NiPoint3_ZERO);
+void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* apRef, float afTime, NiPoint3 &arLocation) {
+  arLocation = apRef->position;
+  if (afTime > fCombatAnticipatedLocationMinTime_uValue_str) {
+    NiPoint3A moveVector(NiPoint3_ZERO);
     NiPoint3A velocity;
-    ref->methods->GetLinearVelocity(ref, velocity);
+    apRef->methods->GetLinearVelocity(apRef, velocity);
     const Actor *actor =
-        ref->formType == 0x41 ? static_cast<const Actor *>(ref) : 0;
+        apRef->formType == 0x41 ? static_cast<const Actor *>(apRef) : 0;
     float turnRate =
         actor && actor->process ? -actor->process->AIProcess_GetHeadingRotationSpeed() : 0.0f;
     float speedSquared = velocity.squaredLength();
     if (fabsf(turnRate) >= fSmallAngleS_CombatUtilities && speedSquared >= fMinMoveSpeedSqrS_CombatUtilities) {
       NiPoint3A normal = NiPoint3A(NiPoint3_UNIT_Z).crossFrom(velocity);
       normal.normalize();
-      NiPoint3 radial = ((normal * sqrtf(speedSquared)) / turnRate).point();
-      BSUtilities_RotateVector_2(radial, turnRate * time, displacement, 2);
-      displacement = displacement - NiPoint3A(radial);
+      NiPoint3 vec = ((normal * sqrtf(speedSquared)) / turnRate).point();
+      BSUtilities_RotateVector_2(vec, turnRate * afTime, moveVector, 2);
+      moveVector = moveVector - NiPoint3A(vec);
     } else {
-      displacement = velocity * time;
+      moveVector = velocity * afTime;
     }
-    predicted += displacement.point();
-    if (displacement.squaredLength() > fCombatAnticipatedLocationCheckDistance_uValue_str * fCombatAnticipatedLocationCheckDistance_uValue_str &&
-        !CombatUtilities_CheckStraightPathNavmeshFast(ref, ref->position, predicted, 0.0f))
-      predicted = ref->position;
+    arLocation += moveVector.point();
+    if (moveVector.squaredLength() > fCombatAnticipatedLocationCheckDistance_uValue_str * fCombatAnticipatedLocationCheckDistance_uValue_str &&
+        !CombatUtilities_CheckStraightPathNavmeshFast(apRef, apRef->position, arLocation, 0.0f))
+      arLocation = apRef->position;
   }
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocationSimple
@@ -1187,20 +1187,20 @@ struct TESObjectREFR {
     float data_Location_z;
 };
 
-extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* self, float a, float* out)
+extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* apRef, float afTime, float* arLocation)
 {
-    if (a < fCombatAnticipatedLocationMinTime_uValue_str) {
-        out[0] = self->data_Location_x;
-        out[1] = self->data_Location_y;
-        out[2] = self->data_Location_z;
+    if (afTime < fCombatAnticipatedLocationMinTime_uValue_str) {
+        arLocation[0] = apRef->data_Location_x;
+        arLocation[1] = apRef->data_Location_y;
+        arLocation[2] = apRef->data_Location_z;
         return;
     }
     void* rcx = nullptr;
-    if (*(reinterpret_cast<uint8_t*>(self) + 0x1a) == 0x41) {
-        rcx = self;
+    if (*(reinterpret_cast<uint8_t*>(apRef) + 0x1a) == 0x41) {
+        rcx = apRef;
     }
-    if (!CalculateAnticipatedPathLocation(rcx, a)) {
-        CombatUtilities_CalculateAnticipatedLocationSimple(self, a, out);
+    if (!CalculateAnticipatedPathLocation(rcx, afTime)) {
+        CombatUtilities_CalculateAnticipatedLocationSimple(apRef, afTime, arLocation);
     }
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocation
@@ -1487,13 +1487,13 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
     NiPoint3A lookAtTarget;
     if (apActor->GetLookAtTarget(lookAtTarget) && apActor->CanLookAtTarget()) {
         CalculateAnticipatedLocation(apActor, afTime, arLocation);
-        NiPoint3A direction = lookAtTarget - arLocation;
+        NiPoint3A lookatVec = lookAtTarget - arLocation;
         float heading = apActor->Unk_C7();
         float target;
-        if (direction.x == 0.0f && direction.y == 0.0f) {
+        if (lookatVec.x == 0.0f && lookatVec.y == 0.0f) {
             target = heading;
         } else {
-            target = direction.GetZAngleFromVector();
+            target = lookatVec.GetZAngleFromVector();
         }
         float diff = target - heading;
         float sign = 0.0f;
@@ -1520,10 +1520,10 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
     }
 
     {
-    NiPoint3 lookatVec;
-    if (CalculateAnticipatedPathLocationAndDirection(apActor, afTime, arLocation, &lookatVec)) {
-        if (lookatVec.x != 0.0f || lookatVec.y != 0.0f) {
-            return lookatVec.GetZAngleFromVector();
+    NiPoint3 direction;
+    if (CalculateAnticipatedPathLocationAndDirection(apActor, afTime, arLocation, &direction)) {
+        if (direction.x != 0.0f || direction.y != 0.0f) {
+            return direction.GetZAngleFromVector();
         }
     } else {
         CalculateAnticipatedLocationSimple(apActor, afTime, arLocation);
@@ -1943,20 +1943,20 @@ extern float Actor_GetFloatHeight(PathActor *);
 extern bool Actor_IsOnCeiling(PathActor *);
 extern float Actor_GetHeight(PathActor *);
 
-float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *first, const NiPoint3 &p, PathActor *second,
-                    const NiPoint3 &q) {
+float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttacker, const NiPoint3 &arAttackerLocation, PathActor *apTarget,
+                    const NiPoint3 &arTargetLocation) {
   NiPoint3 a =
-      p - (Actor_GetFloatHeight(first) > 0.0f
+      arAttackerLocation - (Actor_GetFloatHeight(apAttacker) > 0.0f
                ? NiPoint3(0, 0, fCombatPathingFloatHeightOffset.value)
-               : (Actor_IsOnCeiling(first) ? NiPoint3(0, 0, Actor_GetHeight(first))
+               : (Actor_IsOnCeiling(apAttacker) ? NiPoint3(0, 0, Actor_GetHeight(apAttacker))
                                        : NiPoint3_ZERO));
   NiPoint3 b =
-      q - (Actor_GetFloatHeight(second) > 0.0f
+      arTargetLocation - (Actor_GetFloatHeight(apTarget) > 0.0f
                ? NiPoint3(0, 0, fCombatPathingFloatHeightOffset.value)
-               : (Actor_IsOnCeiling(second) ? NiPoint3(0, 0, Actor_GetHeight(second))
+               : (Actor_IsOnCeiling(apTarget) ? NiPoint3(0, 0, Actor_GetHeight(apTarget))
                                         : NiPoint3_ZERO));
-  float secondHeight = Actor_GetHeight(second);
-  float firstHeight = Actor_GetHeight(first);
+  float secondHeight = Actor_GetHeight(apTarget);
+  float firstHeight = Actor_GetHeight(apAttacker);
 
   NiPoint3 delta = a - b;
 
@@ -2417,17 +2417,17 @@ struct Actor {
     uint8_t unk2cf;
 };
 
-extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* self, void* a, void** b)
+extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, void* apTarget, void** b)
 {
     void* local = nullptr;
-    CombatUtilities_CalculateItemRanges(self, b, &local);
+    CombatUtilities_CalculateItemRanges(arAttacker, b, &local);
     float result;
     void* rax = *b;
     if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
         uint8_t d = static_cast<uint8_t>(v - 7);
         if ((d & 0xfd) == 0) {
-            result = CombatAIFormulas_CalcRangedGunAccurateRange(self, a, b);
+            result = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
             goto done;
         }
     }
@@ -2466,10 +2466,10 @@ struct NiPoint2 {
 };
 
 // src: reasoned name (angle at origin between the directions to the two points, in radians)
-float AngleBetween2D(const NiPoint2& origin, const NiPoint2& first, const NiPoint2& second)
+float AngleBetween2D(const NiPoint2& arLocation, const NiPoint2& arDestination, const NiPoint2& arReferenceLocation)
 {
-    NiPoint2 b = second - origin;
-    NiPoint2 a = first - origin;
+    NiPoint2 b = arReferenceLocation - arLocation;
+    NiPoint2 a = arDestination - arLocation;
     a.Unitize();
     b.Unitize();
     float cosine = a.Dot(b);
@@ -3020,14 +3020,14 @@ struct LambdaClosure
 void CombatUtilities_CalculateItemRanges(uint64_t actor, uint64_t item, CombatRange* range, void* form);
 extern "C" uint64_t CombatUtilities_IsOffensiveItem(uint64_t);
 
-uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t apArg2)
+uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t arEquippedItem)
 {
     LambdaClosure& self = *this;
-    char enabled = (char)CombatUtilities_IsOffensiveItem(apArg2);
+    char enabled = (char)CombatUtilities_IsOffensiveItem(arEquippedItem);
     if (enabled != 0) {
         uint64_t* __restrict actorPtr = ((uint64_t**)self.field8)[0];
         __declspec(align(8)) uint64_t rangeBits = 0;
-        CombatUtilities_CalculateItemRanges(*(0 + actorPtr), apArg2, (CombatRange*)&rangeBits, 0);
+        CombatUtilities_CalculateItemRanges(*(0 + actorPtr), arEquippedItem, (CombatRange*)&rangeBits, 0);
         float value = *(float*)self.field10;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {
@@ -3056,13 +3056,13 @@ struct LambdaClosure
 void CombatUtilities_CalculateItemRanges(uint64_t actor, uint64_t item, CombatRange* range, void* form);
 uint64_t CombatUtilities_lambda_275958fa_operator_call(uint64_t);
 
-uint64_t LambdaClosure::CombatUtilities_lambda_a33a0595_operator_call(uint64_t apArg2)
+uint64_t LambdaClosure::CombatUtilities_lambda_a33a0595_operator_call(uint64_t arEquippedItem)
 {
     char enabled = (char)CombatUtilities_lambda_275958fa_operator_call(this->field0);
     if (enabled != 0) {
         uint64_t* __restrict actorPtr = ((uint64_t**)this->field8)[0];
         uint64_t rangeBits = 0;
-        CombatUtilities_CalculateItemRanges(actorPtr[0], apArg2, (CombatRange*)&rangeBits, 0);
+        CombatUtilities_CalculateItemRanges(actorPtr[0], arEquippedItem, (CombatRange*)&rangeBits, 0);
         float value = *(float*)this->field10;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {

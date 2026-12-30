@@ -399,9 +399,9 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
     stream.output->Write(bonesPerVertex);
     stream.output->WriteArray(bones, boneCount);
 
-    bool hasVertexMap = vertexMap != 0;
-    stream.output->Write(hasVertexMap);
-    if (hasVertexMap)
+    bool bHasMap = vertexMap != 0;
+    stream.output->Write(bHasMap);
+    if (bHasMap)
         stream.output->WriteArray(vertexMap, vertexCount);
 
     const uint32_t weightCount = static_cast<uint32_t>(vertexCount) * bonesPerVertex;
@@ -417,14 +417,14 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
         stream.output->WriteArray(stripLengths, stripCount);
         indexCount = NiSkinPartition_Partition_GetStripLengthSum(this);
     }
-    bool hasIndices = indices != 0;
-    stream.output->Write(hasIndices);
-    if (hasIndices)
+    bool bHasList = indices != 0;
+    stream.output->Write(bHasList);
+    if (bHasList)
         stream.output->WriteArray(indices, indexCount);
 
-    bool hasBoneIndices = boneIndices != 0;
-    stream.output->Write(hasBoneIndices);
-    if (hasBoneIndices)
+    bool bHasPalette = boneIndices != 0;
+    stream.output->Write(bHasPalette);
+    if (bHasPalette)
         stream.output->WriteArray(boneIndices, weightCount);
 
     stream.output->Write(lodLevel);
@@ -533,17 +533,17 @@ struct Partition {
     void* unk38;
 };
 
-extern "C" void NiSkinPartition_Partition_PostPrecache(Partition* self, bool flag)
+extern "C" void NiSkinPartition_Partition_PostPrecache(Partition* self, bool bKeepTriList)
 {
     NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
-    if (flag == 0) {
+    if (bKeepTriList == 0) {
         NiFree_NiMemoryDefines(self->unk28);
         self->unk28 = nullptr;
     }
     NiFree_NiMemoryDefines(self->unk30);
     self->unk30 = nullptr;
-    if (flag == 0) {
+    if (bKeepTriList == 0) {
         NiFree_NiMemoryDefines(self->unk38);
         self->unk38 = nullptr;
     }
@@ -652,7 +652,7 @@ struct NiSkinPartition {
     void ReplacePartitions(Partition* data, unsigned int count);
 };
 
-void NiSkinPartition::ReplacePartitions(Partition* data, unsigned int count)
+void NiSkinPartition::ReplacePartitions(Partition* pkPartitions, unsigned int uiPartitions)
 {
     if (m_pkPartitions != NULL) {
         ArrayBlock* block = (ArrayBlock*)((char*)m_pkPartitions - 8);
@@ -665,8 +665,8 @@ void NiSkinPartition::ReplacePartitions(Partition* data, unsigned int count)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
-    m_uiPartitions = count;
-    m_pkPartitions = data;
+    m_uiPartitions = uiPartitions;
+    m_pkPartitions = pkPartitions;
 }
 }   // namespace ns_NiSkinPartition_ReplacePartitions
 
@@ -699,12 +699,12 @@ public:
 extern "C" const bool NiSkinPartition_Partition_bPartitionActiveTableS[2][4][3];
 
 // src: PC_PDB_2019 0x141bcbc30
-bool NiSkinPartition::GetLevelActive(unsigned int mode, unsigned int level)
+bool NiSkinPartition::GetLevelActive(unsigned int auiSingleLevelLOD, unsigned int auiLODIndex)
 {
     bool active = false;
     for (unsigned int i = 0; i < numPartitions; ++i) {
         const Partition& partition = partitions[i];
-        if (NiSkinPartition_Partition_bPartitionActiveTableS[mode][level][partition.lodLevel]) {
+        if (NiSkinPartition_Partition_bPartitionActiveTableS[auiSingleLevelLOD][auiLODIndex][partition.lodLevel]) {
             active = true;
             break;
         }
@@ -827,27 +827,27 @@ public:
 };
 
 // src: PC_PDB_2019 0x141bcbde0
-void NiSkinPartition::BoneSet::Merge(const BoneSet& other)
+void NiSkinPartition::BoneSet::Merge(const BoneSet& kThat)
 {
     const unsigned short end = 0xffff;
     // An empty set stores the end marker at its first slot.
     unsigned short leftBone = bones[0];
-    unsigned int rightBone = other.bones[0];
+    unsigned int rightBone = kThat.bones[0];
     unsigned int right = 0;
     unsigned int left = 0;
     unsigned int mergedCount = 0;
-    const unsigned int mergedCapacity = count + other.count;
+    const unsigned int mergedCapacity = count + kThat.count;
     unsigned short* merged = static_cast<unsigned short*>(NiMalloc(mergedCapacity * sizeof(unsigned short)));
 
     while (leftBone != end || static_cast<unsigned short>(rightBone) != end) {
         unsigned short bone;
         if (static_cast<unsigned short>(rightBone) < leftBone) {
             bone = static_cast<unsigned short>(rightBone);
-            rightBone = other.GetBone(++right);
+            rightBone = kThat.GetBone(++right);
         } else {
             bone = leftBone;
             if (static_cast<unsigned short>(rightBone) == leftBone)
-                rightBone = other.GetBone(++right);
+                rightBone = kThat.GetBone(++right);
             leftBone = static_cast<unsigned short>(GetBone(++left));
         }
         merged[mergedCount++] = bone;
@@ -892,10 +892,10 @@ extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const vo
 
 // Tells whether every key of the three groups is present in the value table.
 // src: reasoned name
-bool BoneSet::ContainsTriangle(const uint16_t* keys, const VertexInteractions* groups)
+bool BoneSet::ContainsTriangle(const uint16_t* pusTriangle, const VertexInteractions* pkVertex)
 {
     for (uint32_t i = 0; i < 3; ++i) {
-        const VertexInteractions* group = &groups[keys[i]];
+        const VertexInteractions* group = &pkVertex[pusTriangle[i]];
         uint32_t m_uiUsed = group->m_uiUsed;
 
         uint32_t j = 0;
@@ -978,13 +978,13 @@ struct Object2
 };
 
 
-int NiSkinPartition_BoneSet_CompareBones(Object* apArg1, Object2* apArg2)
+int NiSkinPartition_BoneSet_CompareBones(Object* pv0, Object2* pv1)
 {
-    if (apArg1->m0 < apArg2->m0)
+    if (pv0->m0 < pv1->m0)
     {
         return -1;
     }
-    return (apArg1->m0 > apArg2->m0);
+    return (pv0->m0 > pv1->m0);
 }
 }   // namespace ns_NiSkinPartition_BoneSet_CompareBones
 
@@ -1350,15 +1350,15 @@ struct Cls {
     uint32_t unk0c;
 };
 
-extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(Cls* self, uint32_t count)
+extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(Cls* self, uint32_t uiNewSize)
 {
-    if (count == self->unk08) {
+    if (uiNewSize == self->unk08) {
         return;
     }
     uint16_t* rdi;
     uint32_t r9d;
-    if (count != 0) {
-        rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(count) * 2));
+    if (uiNewSize != 0) {
+        rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
         r9d = 0;
         if (self->unk0c > 0) {
             do {
@@ -1373,7 +1373,7 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
     }
     NiFree_NiMemoryDefines(self->data);
     self->data = rdi;
-    self->unk08 = count;
+    self->unk08 = uiNewSize;
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc
 

@@ -93,13 +93,13 @@ public:
 void BeamProjectile::Process3D() {
     NiAVObject *node = methods->Get3D(this);
     if (node) {
-        NiMatrix3 rotation;
-        GetRotation(rotation, 0);
-        NiUpdateData update;
-        node->methods->UpdateWorldData(node, &update);
+        NiMatrix3 rotate;
+        GetRotation(rotate, 0);
+        NiUpdateData UpdateData;
+        node->methods->UpdateWorldData(node, &UpdateData);
 
         NiMatrix3 relative;
-        rotation.Transpose(relative);
+        rotate.Transpose(relative);
         NiMatrix3 world = methods->Get3D(this)->m_kWorld.m_Rotate;
         copyRotation(kFollowOffset.m_Rotate, world * relative);
         node->methods->SetAppCulled(node, true);

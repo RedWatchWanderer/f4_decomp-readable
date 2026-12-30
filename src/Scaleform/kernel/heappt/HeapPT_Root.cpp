@@ -211,30 +211,30 @@ struct Inner
     virtual void unk20(void* ptr, uint64_t size);
 };
 
-void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allocator, uint64_t offset, uint64_t size,
-                   uint64_t* outPtr, uint64_t* outSize)
+void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allocator, uint64_t size, uint64_t alignment,
+                   uint64_t* actualSize, uint64_t* actualAlign)
 {
-    uint64_t minSize = size;
+    uint64_t minSize = alignment;
     uint64_t threshold = 0x1000;
     if (minSize < threshold)
         minSize = threshold;
 
-    uint64_t clamped = size;
+    uint64_t clamped = alignment;
     if (clamped < allocator->MinAlign)
         clamped = allocator->MinAlign;
     if (clamped > allocator->MaxAlign)
         clamped = allocator->MaxAlign;
 
     if (clamped < minSize)
-        offset += minSize;
+        size += minSize;
 
-    *outPtr = offset;
-    *outSize = clamped;
+    *actualSize = size;
+    *actualAlign = clamped;
 
     void** innerPtr = allocator->pGranulator;
-    allocator->SysDirectFootprint += offset;
+    allocator->SysDirectFootprint += size;
     Inner* inner = (Inner*)*innerPtr;
-    inner->unk20((void*)offset, clamped);
+    inner->unk20((void*)size, clamped);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect
 
@@ -287,9 +287,9 @@ namespace Scaleform {
 }
 
 void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size,
-    unsigned long long align, unsigned long long* alignment, unsigned long long* actualSize) {
+    unsigned long long alignment, unsigned long long* actualSize, unsigned long long* actualAlign) {
     m_totalSize += size;
-    return m_allocator->Alloc(size, align, alignment, actualSize);
+    return m_allocator->Alloc(size, alignment, actualSize, actualAlign);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2
 
@@ -317,11 +317,11 @@ struct HeapRoot
 void Scaleform_HeapPT_AllocEngine_FreeAll(void*, MemoryHeapPT*);
 void Scaleform_HeapPT_Bookkeeper_Free(void*, MemoryHeapPT*, void*);
 
-void HeapRoot::DestroyHeap(MemoryHeapPT* apArg2)
+void HeapRoot::DestroyHeap(MemoryHeapPT* heap)
 {
-    Scaleform_HeapPT_AllocEngine_FreeAll(apArg2->pEngine, apArg2);
-    apArg2->vf0(0);
-    Scaleform_HeapPT_Bookkeeper_Free(&m230, apArg2, apArg2->SelfSize);
+    Scaleform_HeapPT_AllocEngine_FreeAll(heap->pEngine, heap);
+    heap->vf0(0);
+    Scaleform_HeapPT_Bookkeeper_Free(&m230, heap, heap->SelfSize);
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap
 
@@ -694,15 +694,15 @@ struct SysAllocGranulator
 };
 
 
-void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* apArg2)
+void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* i)
 {
-    apArg2->MinAlign = 0;
-    apArg2->MaxAlign = 0;
-    apArg2->Granularity = 0;
-    apArg2->SysDirectThreshold = apArg1->SysDirectThreshold;
+    i->MinAlign = 0;
+    i->MaxAlign = 0;
+    i->Granularity = 0;
+    i->SysDirectThreshold = apArg1->SysDirectThreshold;
     void* value = apArg1->MaxHeapGranularity;
-    apArg2->HasRealloc = 1;
-    apArg2->MaxHeapGranularity = value;
+    i->HasRealloc = 1;
+    i->MaxHeapGranularity = value;
     return value;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo
@@ -738,15 +738,15 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_GetInfo(SysAllocWrapper* apArg1, Info* apArg2)
+void Scaleform_HeapPT_SysAllocWrapper_GetInfo(SysAllocWrapper* apArg1, Info* i)
 {
-    apArg2->MinAlign = 0;
-    apArg2->MaxAlign = 0;
-    apArg2->Granularity = 0;
-    apArg2->SysDirectThreshold = 0;
-    apArg2->MaxHeapGranularity = 0;
-    apArg2->m28 = 0;
-    apArg1->m148->vf3(apArg2);
+    i->MinAlign = 0;
+    i->MaxAlign = 0;
+    i->Granularity = 0;
+    i->SysDirectThreshold = 0;
+    i->MaxHeapGranularity = 0;
+    i->m28 = 0;
+    apArg1->m148->vf3(i);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetInfo
 
@@ -954,9 +954,9 @@ public:
 }
 }
 
-void Scaleform::HeapPT::PageTable::SetStarter(class Scaleform::HeapPT::Starter * value)
+void Scaleform::HeapPT::PageTable::SetStarter(class Scaleform::HeapPT::Starter * s)
 {
-    *reinterpret_cast<class Scaleform::HeapPT::Starter **>(const_cast<char*>(reinterpret_cast<const char*>(this))) = value;
+    *reinterpret_cast<class Scaleform::HeapPT::Starter **>(const_cast<char*>(reinterpret_cast<const char*>(this))) = s;
 }
 }   // namespace ns_Scaleform_HeapPT_PageTable_SetStarter
 
@@ -972,9 +972,9 @@ struct SysAllocGranulator
 
 void Scaleform_HeapPT_Granulator_VisitMem(void*, void*, int, int);
 
-void Scaleform_HeapPT_SysAllocGranulator_VisitMem(SysAllocGranulator* apArg1, void* apArg2)
+void Scaleform_HeapPT_SysAllocGranulator_VisitMem(SysAllocGranulator* apArg1, void* visitor)
 {
-    Scaleform_HeapPT_Granulator_VisitMem(apArg1->pGranulator, apArg2, 0, 1);
+    Scaleform_HeapPT_Granulator_VisitMem(apArg1->pGranulator, visitor, 0, 1);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitMem
 

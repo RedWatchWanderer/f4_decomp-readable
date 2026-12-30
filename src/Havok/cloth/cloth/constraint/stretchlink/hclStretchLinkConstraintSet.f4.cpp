@@ -103,18 +103,18 @@ struct hclStretchLinkConstraintSet
     int32_t m_links_m_size;
 };
 
-void hclStretchLinkConstraintSet::hclStretchLinkConstraintSet_apply(hclSimClothInstance* input, void* unused1, void* unused2, float weight)
+void hclStretchLinkConstraintSet::hclStretchLinkConstraintSet_apply(hclSimClothInstance* simClothInstance, void* clothInstance, void* index, float constraintStiffness)
 {
-    if (weight > 0.0f)
+    if (constraintStiffness > 0.0f)
     {
-        void* positions = input->m_particlePositions_m_data;
-        void* buffers = input->m_simClothData->m_particleDatas_m_data;
+        void* positions = simClothInstance->m_particlePositions_m_data;
+        void* buffers = simClothInstance->m_simClothData->m_particleDatas_m_data;
 
         // HK_TIME_CODE_BLOCK(name, HK_NULL)
         hkMonitorStream* timerStream = hkMonitorStream::getInstancePtr();
         hkTimerIntern(*timerStream, "TtSolve Stretch Links");
         hkTimeFunctionHelper timer(timerStream);
 
-        solveStretchLinkBatch(m_links_m_size, positions, buffers, m_links_m_data, weight);
+        solveStretchLinkBatch(m_links_m_size, positions, buffers, m_links_m_data, constraintStiffness);
     }
 }

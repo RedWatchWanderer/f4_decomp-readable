@@ -76,8 +76,8 @@ private:
 
 // src: PC_PDB_2019 0x14173f000
 void hkbBehaviorGraph::initializeMirroredEventMapping(const hkStringMap<int>& eventIds,
-                                                      const hkArray<hkStringPtr>& leftNames,
-                                                      const hkArray<hkStringPtr>& rightNames)
+                                                      const hkArray<hkStringPtr>& mirrorStringA,
+                                                      const hkArray<hkStringPtr>& mirrorStringB)
 {
     const int numEvents = eventIds.getSize();
     m_mirroredEventMap.setSize(numEvents);
@@ -91,10 +91,10 @@ void hkbBehaviorGraph::initializeMirroredEventMapping(const hkStringMap<int>& ev
         const char* name = eventIds.getKey(it);
         const int eventId = eventIds.getValue(it);
         hkStringBuf mirroredName(name);
-        for (int i = 0; i < leftNames.getSize(); ++i) {
-            mirroredName.replace(leftNames[i].cString(), marker, hkStringBuf::REPLACE_ALL);
-            mirroredName.replace(rightNames[i].cString(), leftNames[i].cString(), hkStringBuf::REPLACE_ALL);
-            mirroredName.replace(marker, rightNames[i].cString(), hkStringBuf::REPLACE_ALL);
+        for (int i = 0; i < mirrorStringA.getSize(); ++i) {
+            mirroredName.replace(mirrorStringA[i].cString(), marker, hkStringBuf::REPLACE_ALL);
+            mirroredName.replace(mirrorStringB[i].cString(), mirrorStringA[i].cString(), hkStringBuf::REPLACE_ALL);
+            mirroredName.replace(marker, mirrorStringB[i].cString(), hkStringBuf::REPLACE_ALL);
         }
 
         int mirrorId;

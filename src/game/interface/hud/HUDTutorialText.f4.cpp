@@ -140,8 +140,8 @@ void HUDTutorialText::UpdateDisplayObject() {
     const auto copyEvent = tutorialText.CopyEventData();
     if (copyEvent.eventReceived) {
         if (copyEvent.value.HasValue()) {
-            Scaleform::GFx::Value text(copyEvent.value.Get().QString());
-            widget.Invoke("SetText", nullptr, &text, 1);
+            Scaleform::GFx::Value ctext(copyEvent.value.Get().QString());
+            widget.Invoke("SetText", nullptr, &ctext, 1);
             HUDComponentBase_EnableWidgetDisplay(this);
         } else {
             HUDComponentBase_DisableWidgetDisplay(this);

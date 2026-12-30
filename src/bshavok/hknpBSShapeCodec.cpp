@@ -53,35 +53,35 @@ struct Object6
 
 Object4* hkRefCountedProperties_accessProperty(void*, int, void*, void*);
 
-void hknpBSShapeCodec_decode(const hknpBSShapeCodec* apArg1, unsigned short apArg2, void* apArg3, hknpBody* apArg4, const hknpShape* apArg5, hknpShape* apArg6, void* apArg7, Object6* apArg8, hknpQueryFilterData* apArg9)
+void hknpBSShapeCodec_decode(const hknpBSShapeCodec* apArg1, unsigned short aShapeTag, void* apArg3, hknpBody* apBody, const hknpShape* apArg5, hknpShape* apParentShape, void* apArg7, Object6* apShape, hknpQueryFilterData* apDecodedDataOut)
 {
     Object4* value2;
-    if (apArg6->m_properties == 0)
+    if (apParentShape->m_properties == 0)
     {
         value2 = 0;
     }
     else
     {
-        Object4* result = (Object4*)(hkRefCountedProperties_accessProperty(apArg6->m_properties, 0xf601, apArg3, apArg4));
+        Object4* result = (Object4*)(hkRefCountedProperties_accessProperty(apParentShape->m_properties, 0xf601, apArg3, apBody));
         value2 = result;
     }
-    if (apArg4 != 0)
+    if (apBody != 0)
     {
-        apArg9->m_collisionFilterInfo = apArg4->m_collisionFilterInfo;
+        apDecodedDataOut->m_collisionFilterInfo = apBody->m_collisionFilterInfo;
     }
-    if ((value2 != 0 && value2->m18 > 0) && apArg2 != 0xffff)
+    if ((value2 != 0 && value2->m18 > 0) && aShapeTag != 0xffff)
     {
-        Object5* value4 = (Object5*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)apArg2) * 3) * 8);
-        apArg9->m_userData = (void*)(unsigned __int64)(unsigned int)(*(int*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)apArg2) * 3) * 8 + 0x14));
-        if ((apArg9->m_collisionFilterInfo & 0x7f) != 0x1e)
+        Object5* value4 = (Object5*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)aShapeTag) * 3) * 8);
+        apDecodedDataOut->m_userData = (void*)(unsigned __int64)(unsigned int)(*(int*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)aShapeTag) * 3) * 8 + 0x14));
+        if ((apDecodedDataOut->m_collisionFilterInfo & 0x7f) != 0x1e)
         {
             return;
         }
-        apArg9->m_collisionFilterInfo = value4->m10;
+        apDecodedDataOut->m_collisionFilterInfo = value4->m10;
         return;
     }
-    if (apArg8 != 0)
+    if (apShape != 0)
     {
-        apArg9->m_userData = apArg8->m18;
+        apDecodedDataOut->m_userData = apShape->m18;
     }
 }

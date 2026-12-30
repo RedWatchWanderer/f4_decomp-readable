@@ -2706,9 +2706,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x14036aba0
-bool CDX::GetHasDataForCell(const CDXInfoKey& key) {
+bool CDX::GetHasDataForCell(const CDXInfoKey& aCellKey) {
     Cursor cursor;
-    return GetHasDataForCell(key, cursor);
+    return GetHasDataForCell(aCellKey, cursor);
 }
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell
@@ -3152,18 +3152,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x14036c280
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -3190,16 +3190,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_Data(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_Data(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_Data(this, pdead);
     return pResult;
 }
 
@@ -3313,18 +3313,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x14036c420
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -3351,16 +3351,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_ModelDB(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ModelDB(this, pdead);
     return pResult;
 }
 
@@ -3779,18 +3779,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x14036c7e0
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -3817,16 +3817,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_Data(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_Data(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_Data(this, pdead);
     return pResult;
 }
 
@@ -3940,18 +3940,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x14036c9b0
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -3978,16 +3978,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_ModelDB(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ModelDB(this, pdead);
     return pResult;
 }
 

@@ -22,11 +22,11 @@ struct ObjectPtr {
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter(const ObjectPtr& src)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (src.object)
+        Scaleform_RefCountImpl_AddRef(src.object);
+    object = src.object;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter
@@ -44,11 +44,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_ctor(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_ctor(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_ctor
@@ -892,11 +892,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_operator_assign(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_operator_assign(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_operator_assign
@@ -1146,33 +1146,33 @@ struct FilterSet
     void Scaleform_Render_FilterSet_AddFilter(Filter* value);
 };
 
-void FilterSet::Scaleform_Render_FilterSet_AddFilter(Filter* value)
+void FilterSet::Scaleform_Render_FilterSet_AddFilter(Filter* filter)
 {
     if (values.count == 1)
     {
         Filter** slot = values.data;
         if ((*slot)->Type == 0xb)
         {
-            if (value)
-                Scaleform_RefCountImpl_AddRef(value);
+            if (filter)
+                Scaleform_RefCountImpl_AddRef(filter);
             if (*slot)
                 Scaleform_RefCountImpl_Release(*slot);
-            *slot = value;
+            *slot = filter;
             return;
         }
     }
-    if (value)
-        Scaleform_RefCountImpl_AddRef(value);
+    if (filter)
+        Scaleform_RefCountImpl_AddRef(filter);
     Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(&values, &values, values.count + 1);
     Filter** last = values.data + (values.count - 1);
     if (last)
     {
-        if (value)
-            Scaleform_RefCountImpl_AddRef(value);
-        *last = value;
+        if (filter)
+            Scaleform_RefCountImpl_AddRef(filter);
+        *last = filter;
     }
-    if (value)
-        Scaleform_RefCountImpl_Release(value);
+    if (filter)
+        Scaleform_RefCountImpl_Release(filter);
 }
 }   // namespace ns_Scaleform_Render_FilterSet_AddFilter
 
@@ -1311,11 +1311,11 @@ struct BevelFilter {
 void Scaleform_Render_BevelFilter_ctor_BlurFilterParams(void* object, uint8_t* shape, float height, float radius);
 
 // Creates the geometry object for the description.
-void BevelFilter::Scaleform_Render_BevelFilter_Clone(MemoryHeap* allocator) {
-    if (!allocator) {
-        allocator = Scaleform_Memory_pGlobalHeap->GetAllocator(this);
+void BevelFilter::Scaleform_Render_BevelFilter_Clone(MemoryHeap* heap) {
+    if (!heap) {
+        heap = Scaleform_Memory_pGlobalHeap->GetAllocator(this);
     }
-    void* memory = allocator->Allocate(0x48, 0);
+    void* memory = heap->Allocate(0x48, 0);
     if (memory) {
         Scaleform_Render_BevelFilter_ctor_BlurFilterParams(memory, shape, Angle, Distance * 0.05f);
     }
@@ -1448,9 +1448,9 @@ namespace ns_Scaleform_ConstructorMov_DestructArray_Filter {
 // Releases a counted array of referenced objects in reverse order, skipping empty slots.
 void Scaleform_RefCountImpl_Release(void* object);
 
-void Scaleform_ConstructorMov_DestructArray_Filter(void** items, size_t count)
+void Scaleform_ConstructorMov_DestructArray_Filter(void** p, size_t count)
 {
-    void** entry = items + count - 1;
+    void** entry = p + count - 1;
     while (count != 0) {
         void* object = *entry;
         if (object)
@@ -1531,8 +1531,8 @@ struct FilterSet {
     uint64_t GetFilter(size_t idx);
 };
 
-uint64_t FilterSet::GetFilter(size_t idx) {
-    return Filters_Data_Data[idx];
+uint64_t FilterSet::GetFilter(size_t index) {
+    return Filters_Data_Data[index];
 }
 }   // namespace ns_Scaleform_Render_FilterSet_GetFilter
 
@@ -1612,27 +1612,27 @@ struct FilterSet
     void Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Filter* value);
 };
 
-void FilterSet::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Filter* value)
+void FilterSet::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t index, Filter* filter)
 {
     if (Filters_Data_Size == 1)
     {
         Slot* slot = Filters_Data_Data;
         if (slot->ptr->Type == 0xb)
         {
-            if (value)
-                Scaleform_RefCountImpl_AddRef(value);
+            if (filter)
+                Scaleform_RefCountImpl_AddRef(filter);
             if (slot->ptr)
                 Scaleform_RefCountImpl_Release(slot->ptr);
-            slot->ptr = value;
+            slot->ptr = filter;
             return;
         }
     }
-    if (value)
-        Scaleform_RefCountImpl_AddRef(value);
-    Ref ref = { value };
-    Scaleform_ArrayBase_InsertAt_Filter(&Filters_Data_Data, key, &ref);
-    if (value)
-        Scaleform_RefCountImpl_Release(value);
+    if (filter)
+        Scaleform_RefCountImpl_AddRef(filter);
+    Ref ref = { filter };
+    Scaleform_ArrayBase_InsertAt_Filter(&Filters_Data_Data, index, &ref);
+    if (filter)
+        Scaleform_RefCountImpl_Release(filter);
 }
 }   // namespace ns_Scaleform_Render_FilterSet_InsertFilterAt
 
@@ -1810,15 +1810,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Filter(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_Filter(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_RefCountImpl_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_RefCountImpl_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Filter
@@ -1834,15 +1834,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_Filter(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_Filter(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_RefCountImpl_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_RefCountImpl_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Filter
@@ -1990,14 +1990,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Filter(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_Filter(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -2038,15 +2038,15 @@ static void DestructArray(PointerItem* p, size_t count) {
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(PointerArray* arr, void* allocator, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(PointerArray* arr, void* pheapAddr, size_t newSize) {
     size_t oldSize = arr->size;
     if (newSize < oldSize) {
         DestructArray(arr->data + newSize, oldSize - newSize);
         if (newSize < (arr->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Filter(arr, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_Filter(arr, pheapAddr, newSize);
         }
     } else if (newSize > arr->capacity) {
-        Scaleform_ArrayDataBase_Reserve_Filter(arr, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Filter(arr, pheapAddr, newSize + (newSize >> 2));
     }
     arr->size = newSize;
 }

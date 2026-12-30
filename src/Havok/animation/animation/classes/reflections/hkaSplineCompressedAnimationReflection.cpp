@@ -34,13 +34,13 @@ struct LocalHkaSplineCompressedAnimation
 
 void hkaSplineCompressedAnimation_handleEndian(LocalHkaSplineCompressedAnimation* animation, int32_t flag); // finishes the base
 
-void finishLoadedObjecthkaSplineCompressedAnimation(LocalHkaSplineCompressedAnimation* animation, int32_t flag)
+void finishLoadedObjecthkaSplineCompressedAnimation(LocalHkaSplineCompressedAnimation* p, int32_t finishing)
 {
-    if (animation)
+    if (p)
     {
-        animation->vtable = hkaSplineCompressedAnimation_vftable;
-        if (flag)
-            hkaSplineCompressedAnimation_handleEndian(animation, flag);
+        p->vtable = hkaSplineCompressedAnimation_vftable;
+        if (finishing)
+            hkaSplineCompressedAnimation_handleEndian(p, finishing);
     }
 }
 }   // namespace ns_finishLoadedObjecthkaSplineCompressedAnimation

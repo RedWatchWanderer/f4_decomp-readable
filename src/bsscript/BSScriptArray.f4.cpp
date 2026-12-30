@@ -287,18 +287,18 @@ bool BSScript::Array::LoadArray(Array* apArrayToLoad, unsigned int auiElementCou
                                 const IVMSaveLoadInterface& aSaveLoadInterface, IVirtualMachine& arVM, bool& arbDataValid) {
     AutoMemContext kContext(0x14);
     bool bResult = true;
-    for (unsigned int i = 0; bResult && i < auiElementCount; ++i) {
-        Variable kElement;
-        bResult = kElement.ReadVariable(arStorage, aSaveLoadInterface, arVM, arbDataValid);
+    for (unsigned int uicurElement = 0; bResult && uicurElement < auiElementCount; ++uicurElement) {
+        Variable variableRead;
+        bResult = variableRead.ReadVariable(arStorage, aSaveLoadInterface, arVM, arbDataValid);
         if (apArrayToLoad) {
             if (bResult) {
-                Variable& rDest = apArrayToLoad->ElementsA[i];
-                if (kElement.GetType().GetRawType() == TypeInfo::kObject && kElement.GetType().GetObjectTypeInfo()->GetName() == sBaseObjectNameC_BSScriptArray)
-                    rDest.FromObject(kElement.AsObjectReference());
+                Variable& rDest = apArrayToLoad->ElementsA[uicurElement];
+                if (variableRead.GetType().GetRawType() == TypeInfo::kObject && variableRead.GetType().GetObjectTypeInfo()->GetName() == sBaseObjectNameC_BSScriptArray)
+                    rDest.FromObject(variableRead.AsObjectReference());
                 else
-                    rDest = kElement;
+                    rDest = variableRead;
             } else {
-                arVM.PostErrorToLogger(LoadArrayErrorClosure(aSaveLoadInterface, apArrayToLoad, i), ErrorLogger::kError);
+                arVM.PostErrorToLogger(LoadArrayErrorClosure(aSaveLoadInterface, apArrayToLoad, uicurElement), ErrorLogger::kError);
             }
         }
     }
@@ -538,19 +538,19 @@ struct Array {
     void DumpToLogIfObjIs(void* logger, void* condFunc, void* reportFunc);
 };
 
-void Array::DumpToLogIfObjIs(void* logger, void* condFunc, void* reportFunc)
+void Array::DumpToLogIfObjIs(void* arLogger, void* aPredicate, void* aNameGenerator)
 {
-    uint32_t index = 0;
+    uint32_t curVar = 0;
     uint32_t type = ElementType.BSScript_TypeInfo_GetRawType();
     if (type != 1 && type != 6 && type != 7)
         return;
 
-    index = 0;
+    curVar = 0;
     FunctorImpl lambda;
-    lambda.index = &index;
-    lambda.callback = reportFunc;
+    lambda.index = &curVar;
+    lambda.callback = aNameGenerator;
     BSAutoLock<BSSpinLock> autoLock(lock);
-    for (; index < ElementsA_iSize; ++index)
+    for (; curVar < ElementsA_iSize; ++curVar)
     {
         lambda.vtable = (void**)&std_Func_impl_vftable_lambda_2f5407eb;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -563,7 +563,7 @@ void Array::DumpToLogIfObjIs(void* logger, void* condFunc, void* reportFunc)
             impl = 0;
         ThreadScrapFunction func;
         func.impl = impl;
-        ElementsA_pBuffer[index].BSScript_Variable_DumpToLogIfObjIs(logger, condFunc, func);
+        ElementsA_pBuffer[curVar].BSScript_Variable_DumpToLogIfObjIs(arLogger, aPredicate, func);
         FunctorImpl* held = (FunctorImpl*)func.impl;
         if (held)
             ((void (__cdecl *)(void*, bool))held->vtable[4])(held, held != (void*)&func);

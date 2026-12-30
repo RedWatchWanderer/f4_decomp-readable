@@ -116,24 +116,24 @@ void BSTArray_CopyTo_BSProceduralGeometry(const void* src, void* dst);
 
 // Replaces an entry with a copy of another one and returns the destination.
 // src: reasoned name
-Entry* CopyEntry(Entry* dst, const Entry* src)
+Entry* CopyEntry(Entry* dst, const Entry* arRHS)
 {
     BSProceduralGeometry_Geometry_Clear(dst);
-    dst->w0 = src->w0;
-    dst->w2 = src->w2;
-    dst->p8 = src->p8;
-    dst->p10 = src->p10;
-    dst->p18 = src->p18;
-    dst->p20 = src->p20;
-    dst->p28 = src->p28;
-    float value = src->f3c;
-    dst->i30 = src->i30;
-    dst->i34 = src->i34;
-    dst->i38 = src->i38;
+    dst->w0 = arRHS->w0;
+    dst->w2 = arRHS->w2;
+    dst->p8 = arRHS->p8;
+    dst->p10 = arRHS->p10;
+    dst->p18 = arRHS->p18;
+    dst->p20 = arRHS->p20;
+    dst->p28 = arRHS->p28;
+    float value = arRHS->f3c;
+    dst->i30 = arRHS->i30;
+    dst->i34 = arRHS->i34;
+    dst->i38 = arRHS->i38;
     dst->f3c = value;
-    dst->b40 = src->b40;
-    dst->b41 = src->b41;
-    BSTArray_CopyTo_BSProceduralGeometry(&src->sub, &dst->sub);
+    dst->b40 = arRHS->b40;
+    dst->b41 = arRHS->b41;
+    BSTArray_CopyTo_BSProceduralGeometry(&arRHS->sub, &dst->sub);
     return dst;
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_operator_assign
@@ -790,10 +790,10 @@ void AddSegment(BSScrapArray<NiPoint3>& arVerts, BSScrapArray<NiPoint3>& arNorms
 
 // @f4 0x141cdc6c0
 namespace ns_BSProceduralGeometry_Lightning_GetBranchSubdivisions {
-uint32_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t value)
+uint32_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t ausParentSubdivisions)
 {
-    if (value > 1) {
-        return value - 1;
+    if (ausParentSubdivisions > 1) {
+        return ausParentSubdivisions - 1;
     }
     return 0;
 }
@@ -829,23 +829,23 @@ extern "C" uint16_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_
 extern "C" void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint16_t arg3, uint16_t arg4,
                               uint16_t arg5, uint16_t arg6);
 
-void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint16_t ausBranchAvg, uint16_t ausBranchVar,
+void BSProceduralGeometry_Lightning_CreateBranches(Array* arBranches, int aiParentIndex, uint16_t ausBranchAvg, uint16_t ausBranchVar,
                    uint16_t ausSubdivisions, uint16_t ausDepth)
 {
     Functor functor;
-    functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(array);
+    functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(arBranches);
     functor.vptr = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t newIndex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->capacity, 12);
+    uint32_t newIndex = BSTArrayBase_AddUninitialized(&arBranches->base, &functor, arBranches->capacity, 12);
 
     if (newIndex != (uint32_t)-1) {
-        Entry* fresh = array->data + newIndex;
+        Entry* fresh = arBranches->data + newIndex;
         if (fresh) {
             fresh->first = (uint32_t)-1;
             *(uint64_t*)&fresh->unk04 = 0;
         }
     }
 
-    Entry* entry = array->data + newIndex;
+    Entry* entry = arBranches->data + newIndex;
     uint32_t difference = ausBranchAvg > ausBranchVar ? (uint32_t)(ausBranchAvg - ausBranchVar) : 0;
     uint32_t high = (uint32_t)ausBranchVar + 1;
     uint32_t total = (uint32_t)ausBranchAvg + high;
@@ -853,7 +853,7 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint
     entry->fourth = n;
     entry->third = ausSubdivisions;
     entry->fifth = ausDepth;
-    entry->first = index;
+    entry->first = aiParentIndex;
     int count = n;
 
     if (count > 0) {
@@ -864,7 +864,7 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint
         ausBranchAvg >>= 1;
         uint16_t i = 0;
         do {
-            BSProceduralGeometry_Lightning_CreateBranches(array, newIndex, ausBranchAvg, ausBranchVar, ausSubdivisions, ausDepth);
+            BSProceduralGeometry_Lightning_CreateBranches(arBranches, newIndex, ausBranchAvg, ausBranchVar, ausSubdivisions, ausDepth);
             ++i;
         } while (i < count);
     }
@@ -887,9 +887,9 @@ extern ItemManager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* registry, Item* item, uint32_t id);
 
 // Visitor: registers each present item under the visitor's id; never stops the walk.
-bool BSProceduralGeometry_lambda_05a7882d_operator_call(const uint32_t* id, Item* const* itemSlot)
+bool BSProceduralGeometry_lambda_05a7882d_operator_call(const uint32_t* id, Item* const* aHandle)
 {
-    Item* item = *itemSlot;
+    Item* item = *aHandle;
     if (item)
         BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->registry, item, *id);
     return false;
@@ -915,9 +915,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl(void* item)
+bool BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl
@@ -1014,13 +1014,13 @@ struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAll
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const BranchInfo& item)
+uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const BranchInfo& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BranchInfo*>(data)[index]) BranchInfo(item);
+        new (&static_cast<BranchInfo*>(data)[index]) BranchInfo(aValue);
     }
     return index;
 }
@@ -1083,10 +1083,10 @@ struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAll
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Clear(bool freeMemory)
+void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1262,12 +1262,12 @@ inline ArrayAllocation::ArrayAllocation(ScrapWordArray* storage)
 bool BSTArrayBase_SetAllocSize(uint32_t* count, ArrayAllocation* allocation, uint32_t capacity,
                   uint32_t requested, uint32_t elementSize);
 
-bool BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize(ScrapWordArray* array, uint32_t requested)
+bool BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize(ScrapWordArray* array, uint32_t aiAllocSize)
 {
     const uint32_t capacity = array->capacity;
     ArrayAllocation allocation(array);
     return BSTArrayBase_SetAllocSize(&array->count, &allocation, capacity,
-                        requested, sizeof(*array->entries));
+                        aiAllocSize, sizeof(*array->entries));
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize
 
@@ -1282,11 +1282,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSProceduralGeometry(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSProceduralGeometry(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 12);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSProceduralGeometry
 
@@ -1341,29 +1341,29 @@ struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAll
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool BSProceduralGeometry_Lightning_Instance_BranchInfoArray::SetSize(uint32_t newSize)
+bool BSProceduralGeometry_Lightning_Instance_BranchInfoArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_BSProceduralGeometry(size, newSize - size);
+            BSTArray_ConstructDefaultItems_BSProceduralGeometry(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_BSProceduralGeometry(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_ConstructDefaultItems_BSProceduralGeometry(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

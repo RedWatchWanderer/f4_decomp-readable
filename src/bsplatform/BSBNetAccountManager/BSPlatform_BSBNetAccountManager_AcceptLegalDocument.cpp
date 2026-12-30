@@ -61,12 +61,12 @@ public:
 
 // Dispatches AcceptLegalDocument synchronously and flushes the platform request.
 // src: PC_PDB_2019 0x1425b5ea0
-BNetResult BSBNetAccountManager::AcceptLegalDocument(int32_t aiDocId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSBNetAccountManager::AcceptLegalDocument(int32_t aiDocumentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsLoggedIn(false)) {
-        uint64_t reqId = AcceptLegalDocumentAsync(aiDocId, std::bind(&BSBNetAccountManager::AcceptLegalDocumentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = AcceptLegalDocumentAsync(aiDocumentId, std::bind(&BSBNetAccountManager::AcceptLegalDocumentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

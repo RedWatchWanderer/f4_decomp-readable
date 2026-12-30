@@ -218,30 +218,30 @@ static inline void swapPtr(void*& a, void*& b)
     b = t;
 }
 
-Obj& Obj::assign(Obj& other)
+Obj& Obj::assign(Obj& aRhs)
 {
     BSTArrayHeapAllocator_ctor(&arr.alloc);
     BSTArrayBase_ctor(&arr.base);
-    f18 = other.f18;
-    f20 = other.f20;
-    f28 = other.f28;
-    f30 = other.f30;
-    f38 = other.f38;
-    f3c = other.f3c;
-    f3d = other.f3d;
-    f3e = other.f3e;
+    f18 = aRhs.f18;
+    f20 = aRhs.f20;
+    f28 = aRhs.f28;
+    f30 = aRhs.f30;
+    f38 = aRhs.f38;
+    f3c = aRhs.f3c;
+    f3d = aRhs.f3d;
+    f3e = aRhs.f3e;
 
-    swap32(arr.base.size, other.arr.base.size);
-    swap32(arr.alloc.capacity, other.arr.alloc.capacity);
-    swapPtr(arr.alloc.data, other.arr.alloc.data);
+    swap32(arr.base.size, aRhs.arr.base.size);
+    swap32(arr.alloc.capacity, aRhs.arr.alloc.capacity);
+    swapPtr(arr.alloc.data, aRhs.arr.alloc.data);
 
-    other.f18 = 0;
-    other.f20 = 0;
-    other.f28 = 0;
-    other.f3c = 0;
-    other.f3d = 0;
-    other.f3e = 0;
-    other.f38 = -1;
+    aRhs.f18 = 0;
+    aRhs.f20 = 0;
+    aRhs.f28 = 0;
+    aRhs.f3c = 0;
+    aRhs.f3d = 0;
+    aRhs.f3e = 0;
+    aRhs.f38 = -1;
 
     return *this;
 }
@@ -411,7 +411,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t *id, TESObjectREFR *form);
 void TESTopicInfo_RunResult(void *target, uint32_t action, uint32_t *id, bool enabled);
 
-void DialogueItem::RunResult(uint32_t action, bool enabled)
+void DialogueItem::RunResult(uint32_t aeScript, bool abMenuWaiting)
 {
     if (pInfo) {
         TESObjectREFR *form = pSpeaker;
@@ -420,7 +420,7 @@ void DialogueItem::RunResult(uint32_t action, bool enabled)
             id = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&id, form);
-        TESTopicInfo_RunResult(pInfo, action, &id, enabled);
+        TESTopicInfo_RunResult(pInfo, aeScript, &id, abMenuWaiting);
     }
 }
 }   // namespace ns_DialogueItem_RunResult
@@ -809,10 +809,10 @@ namespace ns_DialogueItem_lambda_fef9c23c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialogueItem_lambda_fef9c23c_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueItem_lambda_fef9c23c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialogueItem_lambda_fef9c23c_operator_call
@@ -858,9 +858,9 @@ struct ObjectHolder {
 
 // Registers the object with the global table when its category bits are one of
 // the two handled values, then reports the shared flags word was consulted.
-bool DialogueItem_lambda_792f130f_operator_call(void* self, ObjectHolder* holder)
+bool DialogueItem_lambda_792f130f_operator_call(void* self, ObjectHolder* aHandle)
 {
-    FlagsObject* object = holder->object;
+    FlagsObject* object = aHandle->object;
     void* table = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     unsigned int flags = object->flags;
     unsigned int category = flags & 0x70000000u;
@@ -879,10 +879,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialogueItem_lambda_792f130f_helper_func_cdecl(ManagedObject* const& object)
+bool DialogueItem_lambda_792f130f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -898,9 +898,9 @@ namespace ns_DialogueItem_lambda_9d48eea3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DialogueItem_lambda_9d48eea3_operator_call(void*, void** handle)
+bool DialogueItem_lambda_9d48eea3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialogueItem_lambda_9d48eea3_operator_call
@@ -910,9 +910,9 @@ namespace ns_DialogueItem_lambda_9d48eea3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool DialogueItem_lambda_9d48eea3_helper_func_cdecl(void* apArg)
+bool DialogueItem_lambda_9d48eea3_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_DialogueItem_lambda_9d48eea3_helper_func_cdecl
@@ -956,7 +956,7 @@ struct QueuedEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Deletes every entry and empties the array.
-void QueuedEntryArray::ClearArray_DialogueResponse_BSTArrayHeapAllocator(bool freeMemory) {
+void QueuedEntryArray::ClearArray_DialogueResponse_BSTArrayHeapAllocator(bool abFreeMemory) {
     QueuedEntry** it = begin();
     QueuedEntry** last = end();
     for (; it != last; ++it) {
@@ -968,7 +968,7 @@ void QueuedEntryArray::ClearArray_DialogueResponse_BSTArrayHeapAllocator(bool fr
         }
     }
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1000,11 +1000,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse(PointerArray* array, void* const& item)
+int32_t Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1123,14 +1123,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1165,10 +1165,10 @@ struct DialogueResponsePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DialogueResponsePtrArray::Clear(bool freeMemory)
+void DialogueResponsePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1188,24 +1188,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

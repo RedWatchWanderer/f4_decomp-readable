@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTwistModifier(Object* apArg1)
+void cleanupLoadedObjecthkbTwistModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbTwistModifier
 
@@ -49,8 +49,8 @@ public:
 void *getVtablehkbTwistModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbTwistModifier tmp(flag);
-    return tmp.m_first;
+    hkbTwistModifier u(flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbTwistModifier
 

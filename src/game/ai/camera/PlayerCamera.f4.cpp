@@ -3489,10 +3489,10 @@ public:
 
 bool HandleOwner::ShouldAdjust1stPersonFOVOnly()
 {
-    TrackedObject* obj = 0;
+    TrackedObject* spactor = 0;
     uint8_t flag = 0;
-    bool found = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &obj);
-    ObjectRef held(obj);
+    bool found = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
+    ObjectRef held(spactor);
     bool result;
     if (found && held.ptr->query.Query(0x10, &flag) && flag)
         result = true;

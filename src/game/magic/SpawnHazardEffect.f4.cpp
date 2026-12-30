@@ -184,10 +184,10 @@ public:
 void SpawnHazardEffect::Finish()
 {
     if (fElapsedSeconds < fDuration) {
-        NiPointer<Hazard> spHazard;
-        BSPointerHandleManagerInterface<Hazard, HandleManager>::GetSmartPointer(hHazard, spHazard);
-        if (spHazard && !spHazard->IsDeleted()) {
-            spHazard->Kill();
+        NiPointer<Hazard> sphazard;
+        BSPointerHandleManagerInterface<Hazard, HandleManager>::GetSmartPointer(hHazard, sphazard);
+        if (sphazard && !sphazard->IsDeleted()) {
+            sphazard->Kill();
         }
     }
 }

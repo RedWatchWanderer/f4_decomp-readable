@@ -529,30 +529,30 @@ extern float CombatFormulas_CalcWeaponAnimationSpeed(void* manager, const BGSObj
 extern float CombatFormulas_CalcArrowPower(float heldTime, float maxTime);
 
 // Computes the normalized weapon charge progress in [0.0, 1.0].  // src: reasoned name
-float GetEquippedWeaponChargeProgress(const EquippedItem* equippedItem, const Actor* actor,
-                                      bool useAltTimer) {
+float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, const Actor* arFiringActor,
+                                      bool abPreviousPower) {
     float chargeProgress = 1.0f;
-    BGSObjectInstance instance = BGSObjectInstance_ctor(equippedItem);
+    BGSObjectInstance weapon = BGSObjectInstance_ctor(arEquippedWeapon);
 
-    if (instance.object &&
-        (instance.object->weaponType == 7 || instance.GetChargeTime() > 0.0f) &&
+    if (weapon.object &&
+        (weapon.object->weaponType == 7 || weapon.GetChargeTime() > 0.0f) &&
         BSTSingletonSDMBase_pinstanceS_VATS->mode != 1) {
-        float chargeTime = instance.GetChargeTime();
-        if (actor == TESObjectREFR_pPlayerRefr && instance.HasChargingAttack()) {
+        float chargeTime = weapon.GetChargeTime();
+        if (arFiringActor == TESObjectREFR_pPlayerRefr && weapon.HasChargingAttack()) {
             chargeProgress = 0.0f;
             if (Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT)) {
-                float heldTime = useAltTimer ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
+                float heldTime = abPreviousPower ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
                                              : PlayerControls_GetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls);
-                if (instance.object->weaponType == 7) {
+                if (weapon.object->weaponType == 7) {
                     float maxTime =
-                        CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &instance, equippedItem->equipIndex);
+                        CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &weapon, arEquippedWeapon->equipIndex);
                     chargeProgress = CombatFormulas_CalcArrowPower(heldTime, maxTime);
                 } else if (chargeTime > 0.0f) {
                     chargeProgress = heldTime / chargeTime;
                 }
             }
         } else {
-            AimModel* chargeState = equippedItem->data->chargeState;
+            AimModel* chargeState = arEquippedWeapon->data->chargeState;
             if (chargeState && chargeTime > 0.0f) {
                 chargeProgress = chargeState->fLastShotDeltaMs / (chargeTime * 1000.0f);
             }
@@ -595,11 +595,11 @@ struct Source;
 void Actor_GetUnarmedWeapon(Source* source, Handle* out) throw();
 extern void* pDefaultUnarmedWeapon;
 
-Handle GetUnarmedWeapon(Source* source)
+Handle GetUnarmedWeapon(Source* apActorForm)
 {
-    Handle local;
-    Actor_GetUnarmedWeapon(source, &local);
-    return local.first ? Handle(local) : Handle(pDefaultUnarmedWeapon, 0);
+    Handle unarmedWeapon;
+    Actor_GetUnarmedWeapon(apActorForm, &unarmedWeapon);
+    return unarmedWeapon.first ? Handle(unarmedWeapon) : Handle(pDefaultUnarmedWeapon, 0);
 }
 }   // namespace ns_GetUnarmedWeapon
 

@@ -397,16 +397,16 @@ namespace GameScript {
 }
 
 // src: PC_PDB_2019 0x141446aa0
-void GameScript::BindTESObjectWEAPToScript(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM) {
+void GameScript::BindTESObjectWEAPToScript(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& apVM) {
     MemoryContextScope kScope(0x17);
-    arVM->BindNativeMethod(
+    apVM->BindNativeMethod(
         reinterpret_cast<BSScript::IFunction*>(
             new BSScript::NativeFunction2<TESObjectWEAP, void, TESObjectREFR*, TESAmmo*>(
-                "Fire", "Weapon", &mem_Weapon_Fire, arVM)));
-    arVM->BindNativeMethod(
+                "Fire", "Weapon", &mem_Weapon_Fire, apVM)));
+    apVM->BindNativeMethod(
         reinterpret_cast<BSScript::IFunction*>(
             new BSScript::NativeFunction0<TESObjectWEAP, TESAmmo*>(
-                "GetAmmo", "Weapon", &GameScript_mem_Weapon_GetAmmo, arVM)));
+                "GetAmmo", "Weapon", &GameScript_mem_Weapon_GetAmmo, apVM)));
 }
 }   // namespace ns_GameScript_BindTESObjectWEAPToScript
 

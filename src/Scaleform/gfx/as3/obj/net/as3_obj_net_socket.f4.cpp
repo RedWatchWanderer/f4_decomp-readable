@@ -157,14 +157,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
     void* instanceMemory = heap->PointerInHeap(sizeof(InstanceTraits), 0);
-    InstanceTraits* instanceTraits = instanceMemory ? Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor((InstanceTraits*)instanceMemory, machine, &Scaleform_GFx_AS3_fl_net_URLStreamCI) : 0;
+    InstanceTraits* instanceTraits = instanceMemory ? Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor((InstanceTraits*)instanceMemory, vm, &Scaleform_GFx_AS3_fl_net_URLStreamCI) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) LocalClass(classTraits.pointer);
@@ -900,13 +900,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -1761,8 +1761,8 @@ struct ThunkInfo {
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
-    DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
-    UnboxArgV5 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
+    UnboxArgV5 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_fl_net)(*args.result, args.a1, *args.a2, args.a3, args.a4, args.a5);
     }
@@ -2048,12 +2048,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20
 
@@ -3516,14 +3516,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraitsCopy(machine));
+    TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
     void* instanceMemory = heap->PointerInHeap(sizeof(InstanceTraitsCopy), 0);
-    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_XMLSocketCI)) : 0;
+    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_XMLSocketCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -3985,12 +3985,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_2(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket_2
 
@@ -5134,8 +5134,8 @@ namespace Scaleform
             void ThunkFunc2<Instances::fl_net::SharedObject, 9, const Value, Instances::fl_net::NetConnection*, const ASString&>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv)
             {
                 Instances::fl_net::SharedObject* obj = static_cast<Instances::fl_net::SharedObject*>(_this.GetObject());
-                DefArgs2<Instances::fl_net::NetConnection*, const ASString&> da(0, vm.GetStringManager().CreateConstString("null"));
-                UnboxArgV2<const Value, Instances::fl_net::NetConnection*, const ASString&> args(vm, result, argc, argv, da);
+                DefArgs2<Instances::fl_net::NetConnection*, const ASString&> def_ags(0, vm.GetStringManager().CreateConstString("null"));
+                UnboxArgV2<const Value, Instances::fl_net::NetConnection*, const ASString&> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1);
             }
@@ -5245,13 +5245,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraitsCopy(machine));
+    TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
-    InstanceTraitsCopy* instanceTraits = new (heap) InstanceTraitsCopy(machine);
+    InstanceTraitsCopy* instanceTraits = new (heap) InstanceTraitsCopy(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<LocalClassTraits*>(classTraits.pointer), reinterpret_cast<LocalInstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -5341,12 +5341,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_2(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_NetConnection
 
@@ -5782,14 +5782,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraitsCopy(machine));
+    TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
     void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
-    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_FileReferenceCI)) : 0;
+    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_FileReferenceCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -6329,8 +6329,8 @@ template <class T, int N, class R, class A1, class A2>
 void ThunkFunc2<T, N, R, A1, A2>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.value.VObj);
     VM::StringMgrHolder* holder = vm.pHolder;
-    DefArgs2 def(ASString(&holder->pStringManager->EmptyNode), Value(Value::GetNull()));
-    UnboxArgV2<R, A1, A2> args(vm, result, argc, argv, def);
+    DefArgs2 def_ags(ASString(&holder->pStringManager->EmptyNode), Value(Value::GetNull()));
+    UnboxArgV2<R, A1, A2> args(vm, result, argc, argv, def_ags);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_SharedObject_14)(args.result, args.a1, args.a2);
     }
@@ -7043,12 +7043,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10
 
@@ -7134,12 +7134,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_0
 
@@ -7225,12 +7225,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16
 
@@ -7475,12 +7475,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_2(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_2
 
@@ -7636,14 +7636,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraitsCopy(machine));
+    TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
     void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
-    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_FileReferenceListCI)) : 0;
+    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_FileReferenceListCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -7750,13 +7750,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    InstanceTraits* instanceTraits = new (heap) InstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<LocalClassTraits*>(classTraits.pointer), reinterpret_cast<LocalInstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -8380,8 +8380,8 @@ namespace Scaleform
             {
                 Classes::fl_net::SharedObject* obj = static_cast<Classes::fl_net::SharedObject*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs3<const ASString&, const ASString&, bool> da(sm.CreateEmptyString(), sm.CreateConstString("null"), false);
-                UnboxArgV3<SPtr<Instances::fl_net::SharedObject>, const ASString&, const ASString&, bool> args(vm, result, argc, argv, da);
+                DefArgs3<const ASString&, const ASString&, bool> def_ags(sm.CreateEmptyString(), sm.CreateConstString("null"), false);
+                UnboxArgV3<SPtr<Instances::fl_net::SharedObject>, const ASString&, const ASString&, bool> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.r, args._0, args._1, args._2);
             }
@@ -9163,14 +9163,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
     void* instanceMemory = heap->unk50(sizeof(InstanceTraits), 0);
-    InstanceTraits* instanceTraits = instanceMemory ? Scaleform_GFx_AS3_InstanceTraits_Interface_ctor((InstanceTraits*)instanceMemory, machine, &Scaleform_GFx_AS3_fl_net_IDynamicPropertyOutputCI) : 0;
+    InstanceTraits* instanceTraits = instanceMemory ? Scaleform_GFx_AS3_InstanceTraits_Interface_ctor((InstanceTraits*)instanceMemory, vm, &Scaleform_GFx_AS3_fl_net_IDynamicPropertyOutputCI) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -9907,13 +9907,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraitsCopy(machine));
+    TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
-    InstanceTraitsCopy* instanceTraits = new (heap) InstanceTraitsCopy(machine);
+    InstanceTraitsCopy* instanceTraits = new (heap) InstanceTraitsCopy(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<LocalClassTraits*>(classTraits.pointer), reinterpret_cast<LocalInstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -10073,14 +10073,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
     void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
-    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<LocalMachine*>(machine), &Scaleform_GFx_AS3_fl_net_IDynamicPropertyWriterCI)) : 0;
+    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<LocalMachine*>(vm), &Scaleform_GFx_AS3_fl_net_IDynamicPropertyWriterCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -10170,12 +10170,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10
 
@@ -10278,13 +10278,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    InstanceTraits* instanceTraits = new (heap) InstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<LocalClassTraits*>(classTraits.pointer), reinterpret_cast<LocalInstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -10487,12 +10487,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12
 
@@ -10648,14 +10648,14 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraitsCopy(machine));
+    TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
     void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
-    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_LocalConnectionCI)) : 0;
+    InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_LocalConnectionCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -15439,18 +15439,18 @@ namespace Scaleform
                     };
 
                     // the variables class built from the text and kept as the loader's data
-                    void URLLoader::SetVariablesDataString(const char* source)
+                    void URLLoader::SetVariablesDataString(const char* pdata)
                     {
                         ASVM& machine = static_cast<ASVM&>(GetVM());
 
                         SPtr<AS3::Object> varsClass = machine.GetClass("flash.net.URLVariables", machine.GetCurrentAppDomain());
 
-                        ASString text(GetVM().GetStringManager().CreateString(source));
-                        Value arg(text);
-                        SPtr<URLVariables> vars;
-                        if (machine.ConstructInstance(vars, varsClass, 1, &arg))
+                        ASString dataStr(GetVM().GetStringManager().CreateString(pdata));
+                        Value dataParams(dataStr);
+                        SPtr<URLVariables> varObj;
+                        if (machine.ConstructInstance(varObj, varsClass, 1, &dataParams))
                         {
-                            data = vars.GetPtr();
+                            data = varObj.GetPtr();
                         }
                     }
                 }

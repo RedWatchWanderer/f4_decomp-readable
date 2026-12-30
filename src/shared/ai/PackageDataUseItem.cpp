@@ -43,9 +43,9 @@ inline void* AllocatePackageLocation()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
 }
 
-void TESUseItemPackageData::Copy(TESPackageData* source)
+void TESUseItemPackageData::Copy(TESPackageData* apCopy)
 {
-    TESUseItemPackageData* useItem = dynamic_cast<TESUseItemPackageData*>(source);
+    TESUseItemPackageData* useItem = dynamic_cast<TESUseItemPackageData*>(apCopy);
     if (useItem) {
         if (location) {
             delete location;
@@ -78,9 +78,9 @@ class TESUseItemPackageData : public TESPackageData
     AF50Location* m_pkLocation;
 };
 
-bool TESUseItemPackageData::Compare(TESPackageData* pkOtherData)
+bool TESUseItemPackageData::Compare(TESPackageData* apCompare)
 {
-    TESUseItemPackageData* pkOther = dynamic_cast<TESUseItemPackageData*>(pkOtherData);
+    TESUseItemPackageData* pkOther = dynamic_cast<TESUseItemPackageData*>(apCompare);
     if (!pkOther)
         return true;
 
@@ -191,14 +191,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
-void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __int64 auiArg1)
+void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	Local18 kLocal18;
-	kLocal18.u0 = 0;
-	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal18, 1, 1);
+	Local18 bhasLocation;
+	bhasLocation.u0 = 0;
+	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
 	unsigned __int64 v1;
 	v1 = loadDataEndian;
-	if (kLocal18.u0)
+	if (bhasLocation.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -213,7 +213,7 @@ void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __in
 	v0 = r3;
 	}
 	apThis->pSearchLocation = v0;
-	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, auiArg1);
+	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, apLoadGameBuffer);
 	v1 = loadGame;
 	}
 }

@@ -74,8 +74,8 @@ public:
     BSImagespaceShader(const char* name);
 };
 
-BSImagespaceShader::BSImagespaceShader(const char* name)
-    : BSShader(name)
+BSImagespaceShader::BSImagespaceShader(const char* apFXPFilename)
+    : BSShader(apFXPFilename)
     , ImageSpaceEffect()
 {
     shaderType = 12;

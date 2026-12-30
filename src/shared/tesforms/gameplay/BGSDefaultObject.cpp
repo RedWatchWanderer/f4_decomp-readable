@@ -51,10 +51,10 @@ void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
     if (IsInitialized()) {
         return;
     }
-    uint32_t id = targetID;
-    if (id) {
-        AddCompileIndex(id, GetFile(-1));
-        target = TESForm_GetFormByNumericID(id);
+    uint32_t uitempint = targetID;
+    if (uitempint) {
+        AddCompileIndex(uitempint, GetFile(-1));
+        target = TESForm_GetFormByNumericID(uitempint);
         if (!target) {
             target = 0;
             return;
@@ -102,11 +102,11 @@ struct BGSDefaultObjectEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSDefaultObject(BGSDefaultObjectPtrArray& array, BGSDefaultObject*& key, uint32_t start, BGSDefaultObjectEqualFunctor& equal)
+uint32_t Find_BGSDefaultObject(BGSDefaultObjectPtrArray& arArray, BGSDefaultObject*& arValue, uint32_t aiStartIndex, BGSDefaultObjectEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BGSDefaultObject**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BGSDefaultObject**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -123,23 +123,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSDefaultObject(PointerArray* array, void** target)
+bool RemoveFirstEqual_BGSDefaultObject(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -155,23 +155,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject(PointerArray* array, void** target)
+bool RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -276,12 +276,12 @@ struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add(BGSDefaultObject* const& item)
+uint32_t BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add(BGSDefaultObject* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSDefaultObject*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSDefaultObject**>(data)[index]) BGSDefaultObject*(item);
+        new (&static_cast<BGSDefaultObject**>(data)[index]) BGSDefaultObject*(aValue);
     }
     return index;
 }
@@ -405,9 +405,9 @@ struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSDefaultObjectPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSDefaultObjectPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSDefaultObject*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSDefaultObject*));
 }
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems
 

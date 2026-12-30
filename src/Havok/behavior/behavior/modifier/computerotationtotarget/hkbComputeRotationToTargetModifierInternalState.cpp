@@ -115,9 +115,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbComputeRotationToTargetModifierInternalState_operator_new_2(unsigned long long value)
+void hkbComputeRotationToTargetModifierInternalState_operator_new_2(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new_2

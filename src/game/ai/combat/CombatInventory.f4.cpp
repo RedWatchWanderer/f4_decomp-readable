@@ -1448,13 +1448,13 @@ bool CombatInventory::AddItem(CombatInventoryItem* apItem, const BGSEquipSlot* a
 {
     bool bResult = false;
     if (apItem) {
-        NiPointer<CombatInventoryItem> spItem(apItem);
+        NiPointer<CombatInventoryItem> spitem(apItem);
         if (!(apSlot->uiFlags & 1) && apSlot->ParentSlotA.size > 1) {
             const BGSEquipSlot* pFirst = ArrayAt(apSlot->ParentSlotA, 0);
-            bResult = AddItem(spItem, pFirst);
+            bResult = AddItem(spitem, pFirst);
             for (uint32_t i = 1; i < apSlot->ParentSlotA.size; ++i) {
                 const BGSEquipSlot* pParent = ArrayAt(apSlot->ParentSlotA, i);
-                if (AddItem(spItem->Clone(), pParent))
+                if (AddItem(spitem->Clone(), pParent))
                     bResult = true;
             }
         } else {
@@ -1462,8 +1462,8 @@ bool CombatInventory::AddItem(CombatInventoryItem* apItem, const BGSEquipSlot* a
             const CombatInventoryItemSlot::Slots kSlots = GetSlots(apSlot);
             slot = CombatInventoryItemSlot(apSlot, kSlots);
             if (slot.IsValid()) {
-                spItem->Initialize(slot);
-                SortedInsert(InventoryArray[spItem->uiFlags & 0xF], spItem, CompareInventoryItems);
+                spitem->Initialize(slot);
+                SortedInsert(InventoryArray[spitem->uiFlags & 0xF], spitem, CompareInventoryItems);
                 bResult = true;
             }
         }
@@ -1705,8 +1705,8 @@ bool CombatInventory::AddTorch(TESObjectLIGH* apTorch)
     bool bResult = false;
     const BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlotForForm(apTorch, 0);
     if (CheckSlot(pSlot)) {
-        CombatHandleSmartPtr<Actor> spAttacker(pCombatController->GetAttacker());
-        Actor* pAttacker = spAttacker;
+        CombatHandleSmartPtr<Actor> spattacker(pCombatController->GetAttacker());
+        Actor* pAttacker = spattacker;
         const float fScore = CombatInventoryItemTorch::CalculateScore(pCombatController, apTorch);
         const float fMaxRange = CombatUtilities::CalculateItemMaxRange(pAttacker, apTorch, 0);
         bResult = AddItem(new CombatInventoryItemTorch(apTorch, fScore, fMaxRange), pSlot);
@@ -2302,8 +2302,8 @@ class CombatInventoryItemMagic : public CombatInventoryItem
 bool CombatInventory::AddStaff(TESObjectWEAP* apStaff)
 {
     bool bAdded = false;
-    CombatActorPtr spAttacker(pCombatController->GetAttackerRef());
-    const bool bUsable = spAttacker->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(apStaff, 0), true) && apStaff->pEnchantment;
+    CombatActorPtr spattacker(pCombatController->GetAttackerRef());
+    const bool bUsable = spattacker->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(apStaff, 0), true) && apStaff->pEnchantment;
     if (bUsable)
     {
         BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlotForForm(apStaff, 0);
@@ -3210,10 +3210,10 @@ struct FilterFunctor {
     int32_t CombatInventory_lambda_ed1b64a1_operator_call(InventoryEntry** appEntry, bool* apOutResult);
 };
 
-int32_t FilterFunctor::CombatInventory_lambda_ed1b64a1_operator_call(InventoryEntry** appEntry, bool* apOutResult) {
-    InventoryEntry* pEntry = *appEntry;
+int32_t FilterFunctor::CombatInventory_lambda_ed1b64a1_operator_call(InventoryEntry** spitem, bool* arbRemove) {
+    InventoryEntry* pEntry = *spitem;
     TESForm* pBase = ((pEntry->uiFlags & 0xf0u) == 0x20u) ? pEntry->pBaseForm : 0;
-    *apOutResult = pSet->BSTSetBase_GetIsElement_BGSObjectInstance(BGSObjectInstance(pEntry->kInstance)) ||
+    *arbRemove = pSet->BSTSetBase_GetIsElement_BGSObjectInstance(BGSObjectInstance(pEntry->kInstance)) ||
                    (pBase != 0 && pSet->BSTSetBase_GetIsElement_BGSObjectInstance(pBase));
     return 1;
 }
@@ -3301,22 +3301,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }
@@ -3447,22 +3447,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }
@@ -3586,17 +3586,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_53770f84(manager, &pair);
         }
     }
@@ -3658,10 +3658,10 @@ struct CombatInventory
 };
 
 // Returns the object at index in the array for type, or null when out of range.
-NiRefObject* CombatInventory::CombatInventory_GetItem_CombatInventoryItem(int32_t type, uint32_t index)
+NiRefObject* CombatInventory::CombatInventory_GetItem_CombatInventoryItem(int32_t aeCategory, uint32_t auiIndex)
 {
-    const ObjectArray& array = arrays[type];
-    return array.size > index ? NiPointer<NiRefObject>(array.data[index]) : NiPointer<NiRefObject>();
+    const ObjectArray& array = arrays[aeCategory];
+    return array.size > auiIndex ? NiPointer<NiRefObject>(array.data[auiIndex]) : NiPointer<NiRefObject>();
 }
 }   // namespace ns_CombatInventory_GetItem_CombatInventoryItem
 

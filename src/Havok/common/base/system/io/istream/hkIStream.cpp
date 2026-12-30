@@ -40,15 +40,15 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, hkStreamReader* apArg2)
+void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, hkStreamReader* sb)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkIstream_vftable;
-    if (apArg2 != 0)
+    if (sb != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(sb);
     }
-    apArg1->m_streamReader = apArg2;
+    apArg1->m_streamReader = sb;
     return apArg1;
 }
 }   // namespace ns_hkIstream_ctor_hkStreamReader
@@ -104,7 +104,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* apArg2, int apArg3)
+hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* mem, int memSize)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
@@ -114,7 +114,7 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* apArg2, int apArg3)
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkMemoryStreamReader_ctor(result2, apArg2, apArg3, 0 + 2);
+        void* result3 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
         value4 = result3;
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
@@ -177,7 +177,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* apArg2)
+hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
 {
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
@@ -187,7 +187,7 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* apArg2)
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkMemoryTrackStreamReader_ctor(result2, apArg2, 2, 0);
+        void* result3 = hkMemoryTrackStreamReader_ctor(result2, track, 2, 0);
         value4 = result3;
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
@@ -361,9 +361,9 @@ struct Object2
 };
 
 
-void* hkIstream_operator_shr_char(Object* apArg1, void* apArg2)
+void* hkIstream_operator_shr_char(Object* apArg1, void* c)
 {
-    apArg1->m10->vf5(apArg2, 1);
+    apArg1->m10->vf5(c, 1);
     return apArg1;
 }
 }   // namespace ns_hkIstream_operator_shr_char
@@ -414,13 +414,13 @@ struct ResultSlot {
 
 int readInteger64_hkIStream(void* inner, ResultSlot* out);
 
-Context* hkIstream_operator_shr_int(Context* context, int* result)
+Context* hkIstream_operator_shr_int(Context* context, int* i)
 {
     ResultSlot slot;
     int value = readInteger64_hkIStream(context->inner, &slot);
     if (slot.flag != 0)
         value = -value;
-    *result = value;
+    *i = value;
     return context;
 }
 }   // namespace ns_hkIstream_operator_shr_int
@@ -440,13 +440,13 @@ struct LocalResultSlot {
 };
 int readInteger64_hkIStream(void*,ResultSlot*);
 
-Context* hkIstream_operator_shr_uint(Context* context, int* result)
+Context* hkIstream_operator_shr_uint(Context* context, int* i)
 {
     LocalResultSlot slot;
     int value = readInteger64_hkIStream(context->inner, (ResultSlot*)&slot);
     if (slot.flag != 0)
         value = -value;
-    *result = value;
+    *i = value;
     return context;
 }
 }   // namespace ns_hkIstream_operator_shr_uint
@@ -461,9 +461,9 @@ struct Holder {
 
 float readFloat(void* inner);
 
-Holder* hkIstream_operator_shr_float(Holder* self, float* out)
+Holder* hkIstream_operator_shr_float(Holder* self, float* f)
 {
-    *out = readFloat(self->inner);
+    *f = readFloat(self->inner);
     return self;
 }
 }   // namespace ns_hkIstream_operator_shr_float
@@ -478,10 +478,10 @@ struct DataHolder {
 
 float readFloat(void* source);
 
-DataHolder* hkIstream_operator_shr_double(DataHolder* holder, double* out)
+DataHolder* hkIstream_operator_shr_double(DataHolder* holder, double* d)
 {
     float value = readFloat(holder->source);
-    *out = (double)value;
+    *d = (double)value;
     return holder;
 }
 }   // namespace ns_hkIstream_operator_shr_double
@@ -502,13 +502,13 @@ struct SourceObject
 
 int64_t readInteger64_hkIStream(void* provider, ResultHolder* result);
 
-SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* output)
+SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* i)
 {
     ResultHolder result;
     int64_t value = readInteger64_hkIStream(source->provider, &result);
     if (result.flag != 0)
         value = -value;
-    *output = value;
+    *i = value;
     return source;
 }
 }   // namespace ns_hkIstream_operator_shr_int64
@@ -918,10 +918,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryStreamReader_operator_new(unsigned long long value)
+void hkMemoryStreamReader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryStreamReader_operator_new
 
@@ -948,10 +948,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryTrackStreamReader_operator_new(unsigned long long value)
+void hkMemoryTrackStreamReader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryTrackStreamReader_operator_new
 

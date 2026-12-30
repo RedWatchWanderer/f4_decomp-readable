@@ -128,10 +128,10 @@ public:
     unsigned char compressionData[0x18];
 };
 
-void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* a_stream)
+void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* kStream)
 {
-    NiBSplineTransformInterpolator::SaveBinary(a_stream);
-    NiBinaryStream* file = a_stream->file;
+    NiBSplineTransformInterpolator::SaveBinary(kStream);
+    NiBinaryStream* file = kStream->file;
     file->m_uiAbsoluteCurrentPos += file->Write(compressionData, sizeof(compressionData));
 }
 }   // namespace ns_NiBSplineCompTransformInterpolator_SaveBinary

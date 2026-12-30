@@ -139,20 +139,20 @@ public:
     void SetSizeImpl(OrientationState* state, float value);
 };
 
-void bhkBipedOrientationController::SetSizeImpl(OrientationState* state, float value)
+void bhkBipedOrientationController::SetSizeImpl(OrientationState* arCharCon, float afSize)
 {
-    float limit = state->scale * 0.5f;
-    if (value >= limit)
-        value = limit;
-    if (!(value > 0.0f))
-        value = state->minValue;
-    if (value != state->cachedValue) {
-        if (state->unk358 == 2) {
-            state->unk358 = state->unk354;
-            bhkCharacterController_SetShapeType(state, 0);
+    float limit = arCharCon->scale * 0.5f;
+    if (afSize >= limit)
+        afSize = limit;
+    if (!(afSize > 0.0f))
+        afSize = arCharCon->minValue;
+    if (afSize != arCharCon->cachedValue) {
+        if (arCharCon->unk358 == 2) {
+            arCharCon->unk358 = arCharCon->unk354;
+            bhkCharacterController_SetShapeType(arCharCon, 0);
         }
-        state->cachedValue = value;
-        state->unk380 = 2;
+        arCharCon->cachedValue = afSize;
+        arCharCon->unk380 = 2;
     }
 }
 
@@ -200,40 +200,40 @@ inline float ClampAngle(float angle, float limit)
     return angle;
 }
 
-void bhkBipedOrientationController_CalculatePitchAndRollImpl(bhkBipedOrientationController* cameraController, bhkCharacterController* state)
+void bhkBipedOrientationController_CalculatePitchAndRollImpl(bhkBipedOrientationController* cameraController, bhkCharacterController* arCharCon)
 {
-    RotationMatrix rotation;
-    state->dispatch[0x1b8 / sizeof(bhkCharacterController::GetRotation)](state, &rotation);
-    __m128 direction;
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&direction, &rotation, &state->direction);
+    RotationMatrix transf;
+    arCharCon->dispatch[0x1b8 / sizeof(bhkCharacterController::GetRotation)](arCharCon, &transf);
+    __m128 rotDir;
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&rotDir, &transf, &arCharCon->direction);
 
-    const uint32_t flags = state->iFlags;
+    const uint32_t flags = arCharCon->iFlags;
     const bool holdAngles = static_cast<uint8_t>(flags >> 17) & 1;
     const float maximumDegrees = bhkCharacterController_fMaxSlopeDefaultS;
-    const __m128 aimDirection = _mm_load_ps(direction.m128_f32);
+    const __m128 aimDirection = _mm_load_ps(rotDir.m128_f32);
     const float limit = maximumDegrees * 0.0174532924f;
 
     if (static_cast<uint8_t>(flags >> 26) & 1)
     {
         float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_4_bhkBipedOrientationController) * -1.0f, limit);
-        float difference = target - state->fRollAngle;
+        float difference = target - arCharCon->fRollAngle;
         if (difference != 0.0f)
-            state->fRollAngle = difference * state->fPitchMult + state->fRollAngle;
+            arCharCon->fRollAngle = difference * arCharCon->fPitchMult + arCharCon->fRollAngle;
     }
-    else if (!holdAngles && state->fRollAngle != 0.0f)
+    else if (!holdAngles && arCharCon->fRollAngle != 0.0f)
     {
-        state->fRollAngle -= state->fRollAngle * state->fPitchMult;
+        arCharCon->fRollAngle -= arCharCon->fRollAngle * arCharCon->fPitchMult;
     }
 
     if (static_cast<uint8_t>(flags >> 25) & 1)
     {
         float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_8_bhkBipedOrientationController), limit);
-        float difference = target - state->fPitchAngle;
+        float difference = target - arCharCon->fPitchAngle;
         if (difference != 0.0f)
-            state->fPitchAngle = difference * state->fPitchMult + state->fPitchAngle;
+            arCharCon->fPitchAngle = difference * arCharCon->fPitchMult + arCharCon->fPitchAngle;
     }
-    else if (!holdAngles && state->fPitchAngle != 0.0f)
+    else if (!holdAngles && arCharCon->fPitchAngle != 0.0f)
     {
-        state->fPitchAngle -= state->fPitchAngle * state->fPitchMult;
+        arCharCon->fPitchAngle -= arCharCon->fPitchAngle * arCharCon->fPitchMult;
     }
 }

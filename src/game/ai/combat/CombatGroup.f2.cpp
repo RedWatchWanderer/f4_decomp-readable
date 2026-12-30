@@ -53,7 +53,7 @@ extern Entry* pCombatSearchLocationScoreArray[];
 
 float BGSWorldLocation_GetDistanceSquared(void* a, CombatSearchLocation* b);
 
-float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* other)
+float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* arMemberWorldLoc)
 {
     float a = fTimeStamp;
     float base;
@@ -61,7 +61,7 @@ float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* other)
         base = pCombatSearchLocationScoreArray[index]->value - (AITimer_fTimer - a);
     else
         base = real_bf800000;
-    float d = BGSWorldLocation_GetDistanceSquared(other, this);
+    float d = BGSWorldLocation_GetDistanceSquared(arMemberWorldLoc, this);
     float m = fCombatSearchLocationScoreMaxRadius_uValue_str * fCombatSearchLocationScoreMaxRadius_uValue_str;
     if (d >= m)
         d = m;
@@ -864,15 +864,15 @@ struct CombatGroup
     KnownPosition* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const RefHandle& a_handle);
 };
 
-bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge)
+bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* apTarget, BGSWorldLocation& arLastSeenLocation, float afMaxTime)
 {
     KnownPosition* known;
-    if (a_ref && (known = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(a_ref->Actor_GetActorHandle())) != 0 &&
-        AITimer_fTimer - known->timestamp < a_maxAge) {
-        a_out.Point_x = known->x;
-        a_out.Point_y = known->y;
-        a_out.Point_z = known->z;
-        a_out.pSpace = known->cell;
+    if (apTarget && (known = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(apTarget->Actor_GetActorHandle())) != 0 &&
+        AITimer_fTimer - known->timestamp < afMaxTime) {
+        arLastSeenLocation.Point_x = known->x;
+        arLastSeenLocation.Point_y = known->y;
+        arLastSeenLocation.Point_z = known->z;
+        arLastSeenLocation.pSpace = known->cell;
     } else {
         known = 0;
     }

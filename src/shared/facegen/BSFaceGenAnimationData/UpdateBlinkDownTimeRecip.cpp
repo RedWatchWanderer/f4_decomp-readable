@@ -11,9 +11,9 @@ extern bool bConstantsAllowForBlinking;   // blinking is possible with the prese
 extern float fBlinkDownTimeRecip;   // the speed that goes with fBlinkDownTime
 
 // src: reasoned name (the handler BSFaceGenAnimationData::InitSDM installs for fBlinkDownTime)
-void OnBlinkDownTimeChanged(const Setting& setting)
+void OnBlinkDownTimeChanged(const Setting& arSetting)
 {
-    const float time = setting.Float();
+    const float time = arSetting.Float();
     fBlinkDownTimeRecip = time > 0.001f ? 1.0f / time : 0.0f;
     bConstantsAllowForBlinking = fBlinkDownTime.Float() > 0.0f && fBlinkUpTime.Float() > 0.0f &&
         fBlinkDelayMin.Float() > 0.0f && fBlinkDelayMax.Float() >= fBlinkDelayMin.Float();

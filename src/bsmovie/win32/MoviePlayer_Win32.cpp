@@ -349,7 +349,7 @@ public:
     uint32_t ePlayingState;             // 0x30
 };
 
-bool Movie::Movie_Update(bool forceContinue, bool skipClear) {
+bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
     bool result = pMoviePlayer->quitting == false;
     if (result) {
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
@@ -362,9 +362,9 @@ bool Movie::Movie_Update(bool forceContinue, bool skipClear) {
             frameCount += skipped + 1;
         }
         if (ePlayingState == 2 || frameReady) {
-            if (!skipClear && BSGraphics_gState_bLetterbox) {
-                NiColorA color(BSShaderManager_kFramebufferViewport, BSShaderManager_kFramebufferViewport_m_right, BSShaderManager_kFramebufferViewport_m_top, BSShaderManager_kFramebufferViewport_m_bottom);
-                BSGraphics_State_SetCameraViewPort(&BSGraphics_gState, &color, 0.0f, 1.0f);
+            if (!abLetterBoxed && BSGraphics_gState_bLetterbox) {
+                NiColorA viewPort(BSShaderManager_kFramebufferViewport, BSShaderManager_kFramebufferViewport_m_right, BSShaderManager_kFramebufferViewport_m_top, BSShaderManager_kFramebufferViewport_m_bottom);
+                BSGraphics_State_SetCameraViewPort(&BSGraphics_gState, &viewPort, 0.0f, 1.0f);
             }
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0, 0);
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, 0, 0, false);
@@ -378,7 +378,7 @@ bool Movie::Movie_Update(bool forceContinue, bool skipClear) {
                 BSGraphics_Renderer_End(&BSGraphics_gRenderer);
         }
         BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
-        result = frameCount < bink->frames || forceContinue;
+        result = frameCount < bink->frames || abLoop;
         if (ePlayingState != 2)
             Sleep(1);
     }
@@ -637,11 +637,11 @@ struct MoviePlayer {
     void* fpThreadLoadCallback;
 };
 
-extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(MoviePlayer* self, void* param, void* arg)
+extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(MoviePlayer* self, void* apSettings, void* afpCallback)
 {
-    self->fpThreadLoadCallback = arg;
+    self->fpThreadLoadCallback = afpCallback;
     uint32_t threadId;
-    void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, param, 4, &threadId);
+    void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, apSettings, 4, &threadId);
     self->hMovieLoadingThreadHandle = h;
     SetThreadName_ulong_char(threadId, str_MovieLoader);
     reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->hMovieLoadingThreadHandle);
@@ -891,43 +891,43 @@ struct BINKTEXTURESET {
     BSGraphics::Texture** textures;
 };
 
-int Lock_RAD_3D_image_pow2(BINKTEXTURESET* set, void* out_ptr, unsigned int* out_pitch,
-                           unsigned int* out_x, unsigned int* out_y,
-                           unsigned int* out_w, unsigned int* out_h) {
-    if (set->cur_idx < set->count) {
-        BSGraphics::TextureAccess access;
-        if (BSGraphics_gRenderer.MapTexture(set->textures[set->cur_idx], BSGraphics::Map_WriteDiscard, access)) {
-            if (out_ptr) {
-                *reinterpret_cast<void**>(out_ptr) = access.data;
+int Lock_RAD_3D_image_pow2(BINKTEXTURESET* rad_image, void* out_pixel_buffer, unsigned int* out_buffer_pitch,
+                           unsigned int* src_x, unsigned int* src_y,
+                           unsigned int* src_w, unsigned int* src_h) {
+    if (rad_image->cur_idx < rad_image->count) {
+        BSGraphics::TextureAccess textureAccess;
+        if (BSGraphics_gRenderer.MapTexture(rad_image->textures[rad_image->cur_idx], BSGraphics::Map_WriteDiscard, textureAccess)) {
+            if (out_pixel_buffer) {
+                *reinterpret_cast<void**>(out_pixel_buffer) = textureAccess.data;
             }
-            if (out_pitch) {
-                *out_pitch = access.pitch;
+            if (out_buffer_pitch) {
+                *out_buffer_pitch = textureAccess.pitch;
             }
-            uint32_t idx = set->cur_idx;
-            uint32_t cols = (set->rem_w != 0 ? 1 : 0) + set->full_cols;
+            uint32_t idx = rad_image->cur_idx;
+            uint32_t cols = (rad_image->rem_w != 0 ? 1 : 0) + rad_image->full_cols;
             uint32_t row = idx / cols;
             uint32_t col = idx - row * cols;
-            if (out_x) {
-                *out_x = col * set->tile_size;
+            if (src_x) {
+                *src_x = col * rad_image->tile_size;
             }
-            if (out_y) {
-                *out_y = row * set->tile_size;
+            if (src_y) {
+                *src_y = row * rad_image->tile_size;
             }
-            if (out_w) {
-                *out_w = (col >= set->full_cols) ? set->rem_w : set->tile_size;
+            if (src_w) {
+                *src_w = (col >= rad_image->full_cols) ? rad_image->rem_w : rad_image->tile_size;
             }
-            if (out_h) {
-                if (row >= set->full_rows) {
-                    *out_h = set->rem_h;
+            if (src_h) {
+                if (row >= rad_image->full_rows) {
+                    *src_h = rad_image->rem_h;
                 } else {
-                    *out_h = set->tile_size;
+                    *src_h = rad_image->tile_size;
                 }
             }
-            ++set->cur_idx;
+            ++rad_image->cur_idx;
             return 1;
         }
     }
-    set->cur_idx = 0;
+    rad_image->cur_idx = 0;
     return 0;
 }
 }   // namespace ns_Lock_RAD_3D_image_pow2
@@ -1157,9 +1157,9 @@ bool BSGraphics_Renderer_MapTexture(void* context, void* frameData, uint32_t mod
 void BSGraphics_Renderer_UnmapTexture(void* context, void* frameData);
 
 // src: PC_PDB_2019 0x142486970
-uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* state, bool enable)
+uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
 {
-    uint32_t flags = (enable ? 0x80000000u : 0u) | 3u;
+    uint32_t flags = (aCopyAll ? 0x80000000u : 0u) | 3u;
     uint32_t skipped = 0;
 
     BinkDoFrame(bink);
@@ -1170,31 +1170,31 @@ uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* state, bool enable)
     }
 
     uint32_t zero = 0;
-    while (state->texture_count < state->total_textures) {
+    while (image->texture_count < image->total_textures) {
         TextureAccess buffer;
-        if (!BSGraphics_Renderer_MapTexture(&BSGraphics_gRenderer, state->d3d_textures[state->texture_count], 4, &buffer))
+        if (!BSGraphics_Renderer_MapTexture(&BSGraphics_gRenderer, image->d3d_textures[image->texture_count], 4, &buffer))
             break;
 
-        uint32_t frame = state->texture_count;
-        uint32_t divisor = state->textures_across + (state->remnant_width != 0);
+        uint32_t frame = image->texture_count;
+        uint32_t divisor = image->textures_across + (image->remnant_width != 0);
         uint32_t row = frame / divisor;
         uint32_t column = frame - row * divisor;
-        uint32_t tile = state->maximum_texture_size;
+        uint32_t tile = image->maximum_texture_size;
         uint32_t srcX = column * tile;
         uint32_t srcY = row * tile;
-        uint32_t srcW = column >= state->textures_across ? state->remnant_width : tile;
-        uint32_t srcH = row < state->textures_down ? tile : state->remnant_height;
+        uint32_t srcW = column >= image->textures_across ? image->remnant_width : tile;
+        uint32_t srcH = row < image->textures_down ? tile : image->remnant_height;
 
-        state->texture_count = frame + 1;
+        image->texture_count = frame + 1;
         bool succeeded = BinkCopyToBufferRect(bink, buffer.MappedResource_pData, buffer.MappedResource_RowPitch, bink->Height,
                                               zero, zero, srcX, srcY, srcW, srcH, flags) != 0;
-        BSGraphics_Renderer_UnmapTexture(&BSGraphics_gRenderer, state->d3d_textures[state->texture_count - 1]);
+        BSGraphics_Renderer_UnmapTexture(&BSGraphics_gRenderer, image->d3d_textures[image->texture_count - 1]);
         if (!succeeded)
             continue;
         return skipped;
     }
 
-    state->texture_count = zero;
+    image->texture_count = zero;
     return skipped;
 }
 }   // namespace ns_Decompress_frame
@@ -1242,10 +1242,10 @@ struct Object
 
 void BSGraphics_Renderer_Lock(unsigned __int64);
 
-Object* BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor(Object* apThis, unsigned __int64 auiArg1)
+Object* BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor(Object* apThis, unsigned __int64 arLock)
 {
-	apThis->u0 = auiArg1;
-	BSGraphics_Renderer_Lock(auiArg1);
+	apThis->u0 = arLock;
+	BSGraphics_Renderer_Lock(arLock);
 	return apThis;
 }
 }   // namespace ns_BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor

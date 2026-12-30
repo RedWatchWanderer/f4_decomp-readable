@@ -591,9 +591,9 @@ UI_MESSAGE_RESULTS GenericMenu::ProcessMessage(UIMessage& arMessage)
     switch (arMessage.eType) {
     case kMessage_Update:
         if (BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.length()) {
-            Scaleform::GFx::Value text(BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.c_str());
+            Scaleform::GFx::Value stringArg(BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.c_str());
             if (menuObj.IsDisplayObject()) {
-                menuObj.Invoke("AddHistory", 0, &text, 1);
+                menuObj.Invoke("AddHistory", 0, &stringArg, 1);
             }
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.Set("", 0);
         }
@@ -903,12 +903,12 @@ public:
 
 // Allocates and constructs a GenericMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<GenericMenu, &g_pGenericMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<GenericMenu, &g_pGenericMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xF0);  // sizeof(GenericMenu)
     if (memory) {
-        return static_cast<GenericMenu*>(memory)->GenericMenu_ctor(message);
+        return static_cast<GenericMenu*>(memory)->GenericMenu_ctor(arMessage);
     }
     return 0;
 }

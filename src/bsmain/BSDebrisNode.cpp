@@ -21,7 +21,7 @@ struct BSDebrisNode {
     void* vtable;
 };
 
-extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arg)
+extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arCloneData)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -35,7 +35,7 @@ extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arg)
     } else {
         node = nullptr;
     }
-    BSRangeNode_CopyMembers(self, node, arg);
+    BSRangeNode_CopyMembers(self, node, arCloneData);
     return node;
 }
 }   // namespace ns_BSDebrisNode_CreateClone

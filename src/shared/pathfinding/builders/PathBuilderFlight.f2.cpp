@@ -55,20 +55,20 @@ namespace PathBuilderFlight {
 
 // Checks whether the segment from start to end maintains the requested clearance.
 // src: reasoned name (PathBuilderFlight namespace from RTTI in this unit)
-bool IsSegmentClear(void* space, const NiPoint3& start, const NiPoint3& end, float clearance) {
-    NiPoint3 clampedEnd = end;
-    PathBuilderFlight_ValidateFlightPathLocation(space, clampedEnd, clearance);
-    bool clear = (end == clampedEnd);
+bool IsSegmentClear(void* arRequest, const NiPoint3& arOrigin, const NiPoint3& arDest, float afRadius) {
+    NiPoint3 destValidated = arDest;
+    PathBuilderFlight_ValidateFlightPathLocation(arRequest, destValidated, afRadius);
+    bool clear = (arDest == destValidated);
     if (clear) {
-        NiPoint3 direction = end - start;
+        NiPoint3 direction = arDest - arOrigin;
         float distance = direction.Unitize();
-        uint32_t stepCount = static_cast<uint32_t>(distance / clearance);
+        uint32_t stepCount = static_cast<uint32_t>(distance / afRadius);
 
         for (uint32_t i = 0; i <= stepCount && clear; ++i) {
-            NiPoint3 sample = start + direction * (static_cast<float>(i) * clearance);
-            NiPoint3 clampedSample = sample;
-            PathBuilderFlight_ValidateFlightPathLocation(space, clampedSample, clearance);
-            clear = (sample == clampedSample);
+            NiPoint3 sample = arOrigin + direction * (static_cast<float>(i) * afRadius);
+            NiPoint3 samplePosCorrected = sample;
+            PathBuilderFlight_ValidateFlightPathLocation(arRequest, samplePosCorrected, afRadius);
+            clear = (sample == samplePosCorrected);
         }
     }
 
@@ -263,16 +263,16 @@ struct PathData {
     PathPoints points;
 };
 
-void PathBuilderFlight_CalculateTangents(PathData* const* path) {
-    const unsigned count = (*path)->points.size;
+void PathBuilderFlight_CalculateTangents(PathData* const* aspSolution) {
+    const unsigned count = (*aspSolution)->points.size;
     if (count < 2)
         return;
     for (unsigned i = 0; i < count; ++i) {
-        PathPoint& point = (*path)->points[i];
+        PathPoint& point = (*aspSolution)->points[i];
         if (point.tangent == NiPoint3_ZERO) {
             unsigned before = i == 0 ? 0 : i - 1;
             unsigned after = i == count - 1 ? count - 1 : i + 1;
-            point.tangent = (*path)->points[after].position - (*path)->points[before].position;
+            point.tangent = (*aspSolution)->points[after].position - (*aspSolution)->points[before].position;
         }
     }
 }

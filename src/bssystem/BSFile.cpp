@@ -143,24 +143,24 @@ bool BSSystemFileAsyncFunctor_Test(void *);
 unsigned BSSystemFile_DoReadAt(BSSystemFile *, char *, size_t, size_t, ReadState *);
 extern "C" __declspec(dllimport) int memcpy_s(void *, size_t, const void *,
                                               size_t);
-unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& source,
-                       unsigned char stream, void *output, size_t bytes,
-                       size_t offset, size_t &transferred) {
+unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& aFile,
+                       unsigned char aBasePageOffset, void *apBuffer, size_t aSize,
+                       size_t aOffset, size_t &arRead) {
   unsigned error = 0;
-  size_t total = 0, existing = 0, oldKey = 0;
-  size_t prefix = size_t(stream) << 24;
-  size_t page = offset >> 16;
-  offset &= 0xffff;
-  char *destination = static_cast<char *>(output);
-  while (bytes && !error) {
-    size_t chunk = 65536 - offset;
-    if (bytes < chunk)
-      chunk = bytes;
+  size_t total = 0, cached = 0, dirty = 0;
+  size_t prefix = size_t(aBasePageOffset) << 24;
+  size_t page = aOffset >> 16;
+  aOffset &= 0xffff;
+  char *destination = static_cast<char *>(apBuffer);
+  while (aSize && !error) {
+    size_t chunk = 65536 - aOffset;
+    if (aSize < chunk)
+      chunk = aSize;
     FilePageLock lock(cache->lock);
     FilePageIndex *index = &cache->index;
     PageInfo *entry = 0;
     char *buffer =
-        BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, (prefix | page) + 1, &oldKey, &existing, 1)
+        BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, (prefix | page) + 1, &dirty, &cached, 1)
             ? index->buffer + ((entry - index->entries) << 16)
             : 0;
     size_t slot = (size_t(buffer) - size_t(index->buffer)) >> 16;
@@ -169,32 +169,32 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& source,
     ReadState *const &reads = cache->reads;
     while (reads[i].completed != reads[i].TagValue)
       WaitForSingleObjectEx(cache->event, ~0UL, 0);
-    if (!existing) {
-      if (static_cast<unsigned char>(source.uiFlags >> 31) & 1) {
+    if (!cached) {
+      if (static_cast<unsigned char>(aFile.uiFlags >> 31) & 1) {
         unsigned status =
-            BSSystemFile_DoReadAsync(&source, buffer, 65536, page << 16, cache->operation);
-        source.setStatus(status);
+            BSSystemFile_DoReadAsync(&aFile, buffer, 65536, page << 16, cache->operation);
+        aFile.setStatus(status);
         while (!BSSystemFileAsyncFunctor_Test(cache->operation))
           WaitForSingleObjectEx(cache->event, ~0UL, 1);
         reads[i].transferred = cache->bytesRead;
       } else {
-        error = source.setStatus(
-            BSSystemFile_DoReadAt(&source, buffer, 65536, page << 16, &reads[i]));
+        error = aFile.setStatus(
+            BSSystemFile_DoReadAt(&aFile, buffer, 65536, page << 16, &reads[i]));
       }
     }
     size_t copy = reads[i].transferred < chunk ? reads[i].transferred : chunk;
-    memcpy_s(destination, copy, buffer + offset, copy);
-    bytes -= chunk;
+    memcpy_s(destination, copy, buffer + aOffset, copy);
+    aSize -= chunk;
     total += copy;
     destination += copy;
-    offset = 0;
+    aOffset = 0;
     PageInfo *release =
         index->entries + ((size_t(buffer) - size_t(index->buffer)) >> 16);
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
     ++page;
   }
-  transferred = total;
+  arRead = total;
   return error;
 }
 }   // namespace ns_BSFile_PageCache_ReadAt
@@ -252,14 +252,14 @@ unsigned BSSystemFileStreamer_ReadAtAsync(FileReadService *, FileRequest *, char
                        unsigned, volatile unsigned *, volatile unsigned *,
                        void **, bool, ReadState *);
 // src: BSFile::PageCache physical-read functor RTTI and the prefetch caller
-void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *file,
-                   unsigned char stream, FileRequest *request, size_t bytes,
-                   size_t offset, unsigned priority) {
-  size_t prefix = size_t(stream) << 24;
+void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
+                   unsigned char aBasePageOffset, FileRequest *arID, size_t bytes,
+                   size_t offset, unsigned aPriority) {
+  size_t prefix = size_t(aBasePageOffset) << 24;
   size_t page = offset >> 16;
   size_t limit = size_t(cache->pages) << 15;
   unsigned error = 0;
-  size_t existing = 0, oldKey = 0;
+  size_t existing = 0, dirty = 0;
   size_t aligned = (bytes + 0xffff) & 0xffff0000U;
   size_t remaining = aligned < limit ? aligned : limit;
   while (remaining && !error) {
@@ -267,7 +267,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *file,
     size_t key = (prefix | page) + 1;
     FilePageIndex *index = &cache->index;
     PageInfo *entry = 0;
-    char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, key, &oldKey, &existing, 1)
+    char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, key, &dirty, &existing, 1)
                        ? index->buffer + ((entry - index->entries) << 16)
                        : 0;
     if (!existing) {
@@ -282,7 +282,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *file,
       reads[i].completed = 0;
       reads[i].transferred = 0;
       ReadState *read = &reads[i];
-      error = BSSystemFileStreamer_ReadAtAsync(file, request, buffer, 65536, page << 16, priority,
+      error = BSSystemFileStreamer_ReadAtAsync(aFile, arID, buffer, 65536, page << 16, aPriority,
                             &read->completed, &read->TagValue, &cache->event,
                             false, read);
     }
@@ -319,8 +319,8 @@ public:
     };
 };
 
-void BSFile::PageCache::PhysReadType::BSFile_PageCache_PhysReadType_operator_call(uint64_t a, void* b) {
-    unk30 = b;
+void BSFile::PageCache::PhysReadType::BSFile_PageCache_PhysReadType_operator_call(uint64_t a, void* aTransferred) {
+    unk30 = aTransferred;
 }
 }   // namespace ns_BSFile_PageCache_PhysReadType_operator_call
 
@@ -410,15 +410,15 @@ extern unsigned int NiFile_ms_iSeekSet;
 unsigned char BSSystemFileStreamer_QEnabled();
 void BSSystemFileStreamer_GetIDForPath_char(void*, void*);
 
-void BSFile::EnableReadThroughStreamer(bool auiArg1, unsigned int auiArg2)
+void BSFile::EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority)
 {
-	uiStreamerPriority = (unsigned int)auiArg2;
-	if ((unsigned char)auiArg1 != bReadThroughStreamer)
+	uiStreamerPriority = (unsigned int)auiPriority;
+	if ((unsigned char)abEnable != bReadThroughStreamer)
 	{
-	if (!(unsigned char)auiArg1)
+	if (!(unsigned char)abEnable)
 	{
 	V7(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
-	bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
+	bReadThroughStreamer = (unsigned char)((unsigned char)abEnable);
 	return;
 	}
 	if (!m_eMode)
@@ -427,7 +427,7 @@ void BSFile::EnableReadThroughStreamer(bool auiArg1, unsigned int auiArg2)
 	if ((unsigned char)enabled)
 	{
 	BSSystemFileStreamer_GetIDForPath_char(&PathID, &k6c);
-	bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
+	bReadThroughStreamer = (unsigned char)((unsigned char)abEnable);
 	}
 	}
 	}
@@ -566,7 +566,7 @@ static inline void ReleaseBlock(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-bool BSFile::OpenByFilePointer(BSSystemFile* argument)
+bool BSFile::OpenByFilePointer(BSSystemFile* apFile)
 {
     uint32_t state = pending.flags & 0x3fffffff;
     if (state == 0 || state == 3)
@@ -578,7 +578,7 @@ bool BSFile::OpenByFilePointer(BSSystemFile* argument)
         ReleaseBlock(block);
         buffer = 0;
     }
-    BSSystemFile_operator_assign_BSSystemFile_Win32(&pending, argument);
+    BSSystemFile_operator_assign_BSSystemFile_Win32(&pending, apFile);
     BSFile_CheckIsGood(this);
     return ready;
 }
@@ -876,11 +876,11 @@ struct BSFile {
     uint64_t m_uiBufferAllocSize;
 };
 
-extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t size, uint16_t terminator)
+extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes, uint16_t cMark)
 {
     uint64_t total = 0;
     uint64_t written = 0;
-    if (size > 1) {
+    if (uiMaxBytes > 1) {
         uint64_t idx = 1;
         do {
             void** vtbl = *reinterpret_cast<void***>(self);
@@ -891,13 +891,13 @@ extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t size, uint1
             if (n != 1) {
                 break;
             }
-            if (static_cast<int32_t>(ch) == static_cast<int32_t>(terminator)) {
+            if (static_cast<int32_t>(ch) == static_cast<int32_t>(cMark)) {
                 break;
             }
             buf[idx - 1] = ch;
             ++idx;
             ++written;
-        } while (idx < size);
+        } while (idx < uiMaxBytes);
     }
     buf[written] = 0;
     return total;
@@ -920,12 +920,12 @@ struct Arg {
     uint16_t unk08;
 };
 
-extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arg, bool flag)
+extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arString, bool abBinary)
 {
-    uint16_t ax = arg->unk08;
+    uint16_t ax = arString->unk08;
     uint32_t count;
     if (ax == 0xFFFF) {
-        void* r9 = arg->data;
+        void* r9 = arString->data;
         uint64_t rax = 0xFFFFFFFFFFFFFFFFULL;
         do {
             ++rax;
@@ -934,13 +934,13 @@ extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arg, bool flag)
     } else {
         count = ax;
     }
-    void* rcx = arg->data;
+    void* rcx = arString->data;
     uint64_t* r9 = *reinterpret_cast<uint64_t**>(self);
     void* rdx = &str_empty_69;
     if (rcx != nullptr) {
         rdx = rcx;
     }
-    uint64_t r8 = (flag != 0) ? 1ULL : 0ULL;
+    uint64_t r8 = (abBinary != 0) ? 1ULL : 0ULL;
     r8 += count;
     r8 += r8;
     typedef uint64_t (*Fn)(BSFile*, void*, uint64_t);
@@ -1311,7 +1311,7 @@ void BSFile_PageCache_PrefetchAt(unsigned __int64, void*, unsigned int, void*, u
 unsigned char BSSystemFileStreamer_RequestAt(void*, void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 void BSSystemFileStreamer_Signal();
 
-unsigned char BSFile::Prefetch(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+unsigned char BSFile::Prefetch(unsigned __int64 aiOffset, unsigned __int64 aiSize, unsigned int auiPriority)
 {
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
 	if ((unsigned char)enabled)
@@ -1321,10 +1321,10 @@ unsigned char BSFile::Prefetch(unsigned __int64 auiArg1, unsigned __int64 auiArg
 	unsigned __int64 u1982 = spPageCache;
 	if (u1982)
 	{
-	BSFile_PageCache_PrefetchAt(u1982, &m_kSystemFile, BasePageOffset, &PathID, auiArg2, auiArg1, (unsigned int)auiArg3);
+	BSFile_PageCache_PrefetchAt(u1982, &m_kSystemFile, BasePageOffset, &PathID, aiSize, aiOffset, (unsigned int)auiPriority);
 	return 1;
 	}
-	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&m_kSystemFile, &PathID, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
+	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&m_kSystemFile, &PathID, aiSize, aiOffset, (unsigned int)auiPriority, 0);
 	unsigned int v1 = (unsigned char)requestAt;
 	if ((unsigned char)requestAt)
 	{
@@ -1355,11 +1355,11 @@ struct Object
 
 unsigned __int64 BSTSmartPointer_operator_assign_BSFile(void*);
 
-void BSFile_SetPageCache(Object* apThis, void*, unsigned char auiArg2)
+void BSFile_SetPageCache(Object* apThis, void*, unsigned char aBasePageOffset)
 {
 	unsigned __int64 k1982 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
 	unsigned __int64 v0 = k1982;
-	apThis->u1a8 = (unsigned char)((unsigned char)auiArg2);
+	apThis->u1a8 = (unsigned char)((unsigned char)aBasePageOffset);
 }
 }   // namespace ns_BSFile_SetPageCache
 
@@ -1531,7 +1531,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSFile::AllocateBuffer(unsigned __int64 auiArg1)
+void BSFile::AllocateBuffer(unsigned __int64 auiNewSize)
 {
 	unsigned __int64 u302 = m_pBuffer;
 	if (u302)
@@ -1543,14 +1543,14 @@ void BSFile::AllocateBuffer(unsigned __int64 auiArg1)
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
 	m_pBuffer = 0;
 	}
-	m_uiBufferAllocSize = auiArg1;
-	if (auiArg1)
+	m_uiBufferAllocSize = auiNewSize;
+	if (auiNewSize)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned __int64 r3 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(auiArg1, 0, false);
+	unsigned __int64 r3 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(auiNewSize, 0, false);
 	m_pBuffer = r3;
 	}
 }
@@ -1717,11 +1717,11 @@ struct Object
 
 void BSBTreeFile_PageInfoTable_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-Object* BSBTreeFile_PageCache_16_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned int auiArg5)
+Object* BSBTreeFile_PageCache_16_ctor(Object* apThis, unsigned __int64 appTable, unsigned __int64 auiTableSize, unsigned __int64 apInfoA, unsigned __int64 apMemory, unsigned int auiPageCount)
 {
-	BSBTreeFile_PageInfoTable_ctor(apThis, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg5);
-	apThis->u30 = auiArg4;
-	apThis->u38 = (unsigned int)auiArg5;
+	BSBTreeFile_PageInfoTable_ctor(apThis, appTable, auiTableSize, apInfoA, (unsigned int)auiPageCount);
+	apThis->u30 = apMemory;
+	apThis->u38 = (unsigned int)auiPageCount;
 	return apThis;
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_ctor
@@ -1752,9 +1752,9 @@ void BSFile_PageCache_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSFile(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_BSFile(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -1928,11 +1928,11 @@ struct Element16 {
 
 // Allocates a buffer for the given number of 16-bit elements and returns the element
 // count, or 0 when the allocation failed.  src: reasoned name
-uint64_t DynamicMemoryManagementPol_wchar_t_1_Allocate(void* self, uint64_t count, void** result)
+uint64_t DynamicMemoryManagementPol_wchar_t_1_Allocate(void* self, uint64_t uiSize, void** arpArray)
 {
-    uint64_t elements = count > (uint64_t)-1 ? (uint64_t)-1 : count;
+    uint64_t elements = uiSize > (uint64_t)-1 ? (uint64_t)-1 : uiSize;
     Element16* memory = new Element16[elements];
-    *result = memory;
+    *arpArray = memory;
     return memory != NULL ? elements : 0;
 }
 }   // namespace ns_DynamicMemoryManagementPol_wchar_t_1_Allocate
@@ -1944,14 +1944,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void DynamicMemoryManagementPol_wchar_t_1_Deallocate(void* self, void** slot)
+extern "C" void DynamicMemoryManagementPol_wchar_t_1_Deallocate(void* self, void** arpArray)
 {
-    void* node = *slot;
+    void* node = *arpArray;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
-    *slot = nullptr;
+    *arpArray = nullptr;
 }
 }   // namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate
 
@@ -1975,9 +1975,9 @@ struct BSFile
 
 void BSFile::BSFile_InvalidateFilePointer()
 {
-    BSFile_InvalidateFilePointer_Temp temp;
-    BSSystemFile_ctor_BSSystemFile_Win32_2(&temp, &m_kSystemFile);
-    BSSystemFile_dtor(&temp);
+    BSFile_InvalidateFilePointer_Temp fileToClose;
+    BSSystemFile_ctor_BSSystemFile_Win32_2(&fileToClose, &m_kSystemFile);
+    BSSystemFile_dtor(&fileToClose);
 }
 }   // namespace ns_BSFile_InvalidateFilePointer
 
@@ -2068,15 +2068,15 @@ struct Object
 
 unsigned __int64 BSBTreeFile_PageInfoTable_ReleaseInfo(Object*, void*, unsigned __int64);
 
-unsigned __int64 BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* apArg1)
+unsigned __int64 BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
 {
 	Local8 kLocal8;
-	unsigned __int64 v0 = apThis->u18 + ((((apArg1->u0 - apThis->u30) >> 0x10) * 3) * 8);
+	unsigned __int64 v0 = apThis->u18 + ((((arpPage->u0 - apThis->u30) >> 0x10) * 3) * 8);
 	kLocal8.u0 = v0;
 	unsigned __int64 releaseInfo = BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
 	if (!kLocal8.u0)
 	{
-	apArg1->u0 = 0;
+	arpPage->u0 = 0;
 	}
 	return releaseInfo;
 }
@@ -2102,40 +2102,40 @@ struct BSString {
 
 // Copies up to maxLen characters into a dynamically resized BSStringT buffer.
 // src: PC_PDB_2019 0x141b56840
-bool BSString::Set(const wchar_t* src, size_t maxLen) {
-    size_t slen = src ? wcslen(src) : 0;
-    if (!maxLen) {
-        maxLen = slen + 1;
+bool BSString::Set(const wchar_t* apString, size_t auiMaxLen) {
+    size_t slen = apString ? wcslen(apString) : 0;
+    if (!auiMaxLen) {
+        auiMaxLen = slen + 1;
     } else {
-        ++maxLen;
+        ++auiMaxLen;
     }
     wchar_t* oldData = data;
-    if (maxLen > cap) {
-        size_t newCap = DynamicMemoryManagementPol_wchar_t_1_Allocate(this, maxLen, &data);
+    if (auiMaxLen > cap) {
+        size_t newCap = DynamicMemoryManagementPol_wchar_t_1_Allocate(this, auiMaxLen, &data);
         size_t clamped = static_cast<uint16_t>(newCap <= 0xffff ? newCap : 0xffff);
         cap = static_cast<uint16_t>(clamped);
-        if (clamped < maxLen) {
-            maxLen = clamped;
+        if (clamped < auiMaxLen) {
+            auiMaxLen = clamped;
         }
     }
-    if (maxLen <= slen) {
-        slen = maxLen - 1;
+    if (auiMaxLen <= slen) {
+        slen = auiMaxLen - 1;
     }
     if (data) {
-        if (src) {
+        if (apString) {
             if (cap >= 1) {
                 size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap * sizeof(wchar_t), src, slen * sizeof(wchar_t));
+                if (apString + slen > data && data + copyCap > apString) {
+                    memmove_s(data, copyCap * sizeof(wchar_t), apString, slen * sizeof(wchar_t));
                 } else {
-                    memcpy_s(data, copyCap * sizeof(wchar_t), src, slen * sizeof(wchar_t));
+                    memcpy_s(data, copyCap * sizeof(wchar_t), apString, slen * sizeof(wchar_t));
                 }
                 data[slen] = 0;
                 len = static_cast<uint16_t>(slen <= 0xffff ? slen : 0xffff);
             } else {
                 len = 0;
             }
-        } else if (maxLen) {
+        } else if (auiMaxLen) {
             *data = 0;
             len = 0;
         } else {

@@ -63,7 +63,7 @@ struct Self {
 };
 
 // Finds the key in the id array and records its index.  src: reasoned name
-bool NavMeshSearchMultipleGoals_IsGoalNode(Self* self, Key* key)
+bool NavMeshSearchMultipleGoals_IsGoalNode(Self* self, Key* apNode)
 {
     bool found = false;
 
@@ -72,7 +72,7 @@ bool NavMeshSearchMultipleGoals_IsGoalNode(Self* self, Key* key)
         if (found)
             break;
 
-        if (key->m_uField40 == self->m_pField1c0[i])
+        if (apNode->m_uField40 == self->m_pField1c0[i])
         {
             self->m_uField1d8 = i;
             found = true;

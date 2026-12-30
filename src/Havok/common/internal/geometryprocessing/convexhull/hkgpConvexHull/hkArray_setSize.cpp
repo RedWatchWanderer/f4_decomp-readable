@@ -161,9 +161,9 @@ public:
 
     // Resizes to n: destroys the dropped elements, default-constructs the new ones.
     // src: PC_PDB_2019 0x14182e1a0
-    void setSize(int n)
+    void setSize(int size)
     {
-        this->_setSize(Allocator::get(this), n);
+        this->_setSize(Allocator::get(this), size);
     }
 };
 

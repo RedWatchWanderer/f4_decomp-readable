@@ -476,129 +476,129 @@ struct hkMonitorStream
 extern const char str_Wt[];
 void hknpCvxCompositeKeysTimers_exportTimers(void*, void*);
 
-void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* apArg2)
+void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
 {
     if (m10 != 0)
     {
-        Object3* value = apArg2->m_end_m_storage;
-        Object3* value3 = apArg2->m_capacityMinus16_m_storage;
+        Object3* value = stream->m_end_m_storage;
+        Object3* value3 = stream->m_capacityMinus16_m_storage;
         if (value < value3)
         {
-            apArg2->m_end_m_storage->m0 = "YtCompositeVsComposite";
-            apArg2->m_end_m_storage = (Object3*)((uint8_t*)value + 8);
+            stream->m_end_m_storage->m0 = "YtCompositeVsComposite";
+            stream->m_end_m_storage = (Object3*)((uint8_t*)value + 8);
         }
-        if (apArg2->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < value3)
         {
-            Object3* value4 = apArg2->m_end_m_storage;
-            apArg2->m_end_m_storage->m0 = "YtCheckAndQueryAabb";
-            apArg2->m_end_m_storage = (Object3*)((uint8_t*)value4 + 8);
+            Object3* value4 = stream->m_end_m_storage;
+            stream->m_end_m_storage->m0 = "YtCheckAndQueryAabb";
+            stream->m_end_m_storage = (Object3*)((uint8_t*)value4 + 8);
         }
-        if (apArg2->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < value3)
         {
-            Object3* value5 = apArg2->m_end_m_storage;
-            apArg2->m_end_m_storage->m0 = "YtQueryAabb";
-            apArg2->m_end_m_storage = (Object3*)((uint8_t*)value5 + 8);
+            Object3* value5 = stream->m_end_m_storage;
+            stream->m_end_m_storage->m0 = "YtQueryAabb";
+            stream->m_end_m_storage = (Object3*)((uint8_t*)value5 + 8);
         }
-        if (m60 != 0 && apArg2->m_end_m_storage < value3)
+        if (m60 != 0 && stream->m_end_m_storage < value3)
         {
-            Object3* value6 = apArg2->m_end_m_storage;
-            apArg2->m_end_m_storage->m0 = "MinumHits";
+            Object3* value6 = stream->m_end_m_storage;
+            stream->m_end_m_storage->m0 = "MinumHits";
             float value7 = (float)((__int64)((unsigned int)m60));
-            apArg2->m_end_m_storage = (Object3*)&value6->m10;
+            stream->m_end_m_storage = (Object3*)&value6->m10;
             *(float*)&value6->m8 = value7;
         }
         if (*(int*)&m48.m10 != 0)
         {
-            if (apArg2->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < value3)
             {
-                Object3* value8 = apArg2->m_end_m_storage;
-                apArg2->m_end_m_storage->m0 = "Ytsort";
-                apArg2->m_end_m_storage = (Object3*)((uint8_t*)value8 + 8);
+                Object3* value8 = stream->m_end_m_storage;
+                stream->m_end_m_storage->m0 = "Ytsort";
+                stream->m_end_m_storage = (Object3*)((uint8_t*)value8 + 8);
             }
-            if (apArg2->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < value3)
             {
-                Object3* value9 = apArg2->m_end_m_storage;
+                Object3* value9 = stream->m_end_m_storage;
                 *value9 = m48;
                 value9->m0 = str_Wt;
-                apArg2->m_end_m_storage = value9 + 1;
+                stream->m_end_m_storage = value9 + 1;
             }
         }
-        if (apArg2->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < value3)
         {
-            Object3* value10 = apArg2->m_end_m_storage;
+            Object3* value10 = stream->m_end_m_storage;
             *value10 = m30;
             value10->m0 = str_Wt;
-            apArg2->m_end_m_storage = value10 + 1;
+            stream->m_end_m_storage = value10 + 1;
         }
-        if (apArg2->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < value3)
         {
-            Object3* value11 = apArg2->m_end_m_storage;
+            Object3* value11 = stream->m_end_m_storage;
             (*(void**)&value11->m8) = m20;
             value11->m10 = (uint64_t)m28;
             (&value11->m0)[0] = str_Wt;
-            apArg2->m_end_m_storage = (Object3*)((uint8_t*)value11 + 0x18);
+            stream->m_end_m_storage = (Object3*)((uint8_t*)value11 + 0x18);
         }
         if (*(int*)&m188.m10 != 0)
         {
-            if (apArg2->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < value3)
             {
-                Object3* value12 = apArg2->m_end_m_storage;
-                apArg2->m_end_m_storage->m0 = "YtreuseContactCache";
-                apArg2->m_end_m_storage = (Object3*)((uint8_t*)value12 + 8);
+                Object3* value12 = stream->m_end_m_storage;
+                stream->m_end_m_storage->m0 = "YtreuseContactCache";
+                stream->m_end_m_storage = (Object3*)((uint8_t*)value12 + 8);
             }
-            if (m1a0 != 0 && apArg2->m_end_m_storage < value3)
+            if (m1a0 != 0 && stream->m_end_m_storage < value3)
             {
-                Object3* value13 = apArg2->m_end_m_storage;
-                apArg2->m_end_m_storage->m0 = "MicompositeNumCachesReused";
+                Object3* value13 = stream->m_end_m_storage;
+                stream->m_end_m_storage->m0 = "MicompositeNumCachesReused";
                 float value14 = (float)((__int64)((unsigned int)m1a0));
-                apArg2->m_end_m_storage = (Object3*)&value13->m10;
+                stream->m_end_m_storage = (Object3*)&value13->m10;
                 *(float*)&value13->m8 = value14;
             }
-            if (apArg2->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < value3)
             {
-                Object3* value15 = apArg2->m_end_m_storage;
+                Object3* value15 = stream->m_end_m_storage;
                 *value15 = m188;
                 value15->m0 = str_Wt;
-                apArg2->m_end_m_storage = value15 + 1;
+                stream->m_end_m_storage = value15 + 1;
             }
         }
-        if (apArg2->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < value3)
         {
-            Object3* value16 = apArg2->m_end_m_storage;
-            apArg2->m_end_m_storage->m0 = "YtcheckContactCache";
-            apArg2->m_end_m_storage = (Object3*)((uint8_t*)value16 + 8);
+            Object3* value16 = stream->m_end_m_storage;
+            stream->m_end_m_storage->m0 = "YtcheckContactCache";
+            stream->m_end_m_storage = (Object3*)((uint8_t*)value16 + 8);
         }
-        if (m80 != 0 && apArg2->m_end_m_storage < value3)
+        if (m80 != 0 && stream->m_end_m_storage < value3)
         {
-            Object3* value17 = apArg2->m_end_m_storage;
-            apArg2->m_end_m_storage->m0 = "MimaxRotationExceeded";
+            Object3* value17 = stream->m_end_m_storage;
+            stream->m_end_m_storage->m0 = "MimaxRotationExceeded";
             float value18 = (float)((__int64)((unsigned int)m80));
-            apArg2->m_end_m_storage = (Object3*)&value17->m10;
+            stream->m_end_m_storage = (Object3*)&value17->m10;
             *(float*)&value17->m8 = value18;
         }
-        if (m84 != 0 && apArg2->m_end_m_storage < value3)
+        if (m84 != 0 && stream->m_end_m_storage < value3)
         {
-            Object3* value19 = apArg2->m_end_m_storage;
-            apArg2->m_end_m_storage->m0 = "MimaxPositionExceeded";
+            Object3* value19 = stream->m_end_m_storage;
+            stream->m_end_m_storage->m0 = "MimaxPositionExceeded";
             float value20 = (float)((__int64)((unsigned int)m84));
-            apArg2->m_end_m_storage = (Object3*)&value19->m10;
+            stream->m_end_m_storage = (Object3*)&value19->m10;
             *(float*)&value19->m8 = value20;
         }
-        if (apArg2->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < value3)
         {
-            Object3* value21 = apArg2->m_end_m_storage;
+            Object3* value21 = stream->m_end_m_storage;
             *value21 = m68;
             value21->m0 = str_Wt;
-            apArg2->m_end_m_storage = value21 + 1;
+            stream->m_end_m_storage = value21 + 1;
         }
-        hknpCvxCompositeKeysTimers_exportTimers(&m88, apArg2);
-        if (apArg2->m_end_m_storage < apArg2->m_capacityMinus16_m_storage)
+        hknpCvxCompositeKeysTimers_exportTimers(&m88, stream);
+        if (stream->m_end_m_storage < stream->m_capacityMinus16_m_storage)
         {
-            Object3* value23 = apArg2->m_end_m_storage;
+            Object3* value23 = stream->m_end_m_storage;
             (*(void**)&value23->m8) = m8;
             value23->m10 = (uint64_t)(*(void**)&m10);
             (&value23->m0)[0] = str_Wt;
-            apArg2->m_end_m_storage = (Object3*)((uint8_t*)value23 + 0x18);
+            stream->m_end_m_storage = (Object3*)((uint8_t*)value23 + 0x18);
         }
     }
 }
@@ -661,14 +661,14 @@ void hknpSdfDetectorTimers_exportTimers(void*, void*);
 void hknpCvxCompositeTimers_exportTimers(void*, void*);
 void hknpCompositeCompositeTimers_exportTimers(void*, void*);
 
-void hknpCollideTimers::exportTimers(hkMonitorStream* apArg2)
+void hknpCollideTimers::exportTimers(hkMonitorStream* stream)
 {
     if (m_enabled != 0)
     {
-        hknpCvxCvxDetectorTimers_exportTimers(this, apArg2);
-        hknpSdfDetectorTimers_exportTimers(&ma8, apArg2);
-        hknpCvxCompositeTimers_exportTimers(&md8, apArg2);
-        hknpCompositeCompositeTimers_exportTimers(&m268, apArg2);
+        hknpCvxCvxDetectorTimers_exportTimers(this, stream);
+        hknpSdfDetectorTimers_exportTimers(&ma8, stream);
+        hknpCvxCompositeTimers_exportTimers(&md8, stream);
+        hknpCompositeCompositeTimers_exportTimers(&m268, stream);
     }
 }
 }   // namespace ns_hknpCollideTimers_exportTimers

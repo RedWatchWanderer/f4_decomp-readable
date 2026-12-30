@@ -19,11 +19,11 @@ extern LocalShellExecuteW pfnShellExecuteW;            // its ShellExecuteW
 
 // src: PC_PDB_2019 0x14296c510 (ShellExecuteW after the secure-load checks)
 extern "C" HINSTANCE* __cdecl nvShellExecuteW(HWND* hwnd, const wchar_t* lpOperation, const wchar_t* lpFile,
-    const wchar_t* lpParameters, const wchar_t* lpDirectory, int nShowCmd, int dwSecureFlags)
+    const wchar_t* lpParameters, const wchar_t* lpDirectory, int nShowCmd, int checkForNvidiaSignature)
 {
     SetLastError(0);
 
-    if (!ValidateCreateProcessParameters(lpFile, lpParameters, dwSecureFlags))
+    if (!ValidateCreateProcessParameters(lpFile, lpParameters, checkForNvidiaSignature))
     {
         return 0;
     }

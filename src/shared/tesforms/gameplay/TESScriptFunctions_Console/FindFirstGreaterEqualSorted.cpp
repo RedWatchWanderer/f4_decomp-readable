@@ -17,7 +17,7 @@ public:
 // Binary search of a sorted array: the index of the first element not less than arValue, with arbFoundExact set
 // when an element compares equal.
 template <class T, class Compare, class Allocator, class V>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const V& arValue, Compare& arCompare, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const V& arValue, Compare& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -28,7 +28,7 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
         int iHigh = static_cast<int>(arArray.size) - 1;
         while (iLow <= iHigh && iFound == -1) {
             const unsigned int uiMid = ((iHigh - iLow) >> 1) + iLow;
-            const int iResult = arCompare(arValue, arArray[uiMid]);
+            const int iResult = arFunctor(arValue, arArray[uiMid]);
             if (iResult > 0) {
                 iLow = uiMid + 1;
             } else if (iResult < 0) {

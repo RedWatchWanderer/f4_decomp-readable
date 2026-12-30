@@ -285,28 +285,28 @@ public:
     void collectClass(const hkDataClass& klass);
 };
 
-void TagfileCollector::collectClass(const hkDataClass& klass) {
-    if ((int)m_classMap.getWithDefault((hkUlong)klass.m_impl->getName(), (hkUlong)-1) != -1) {
+void TagfileCollector::collectClass(const hkDataClass& k) {
+    if ((int)m_classMap.getWithDefault((hkUlong)k.m_impl->getName(), (hkUlong)-1) != -1) {
         return;
     }
 
-    if (klass.m_impl->getParent()) {
-        hkDataClass parent(klass.m_impl->getParent());
+    if (k.m_impl->getParent()) {
+        hkDataClass parent(k.m_impl->getParent());
         collectClass(parent);
     }
 
-    m_classMap.insert((hkUlong)klass.m_impl->getName(), (hkUlong)m_classes.getSize());
-    m_classes.pushBack(klass);
+    m_classMap.insert((hkUlong)k.m_impl->getName(), (hkUlong)m_classes.getSize());
+    m_classes.pushBack(k);
 
-    hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator> members;
-    members.setSize(klass.m_impl->getNumDeclaredMembers());
-    klass.getAllDeclaredMemberInfo(members);
+    hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator> minfos;
+    minfos.setSize(k.m_impl->getNumDeclaredMembers());
+    k.getAllDeclaredMemberInfo(minfos);
 
-    for (int i = 0; i < members.getSize(); ++i) {
-        hkTypeManager::Type* term = members[i].m_type->findTerminal();
+    for (int i = 0; i < minfos.getSize(); ++i) {
+        hkTypeManager::Type* term = minfos[i].m_type->findTerminal();
         if (term->m_subType == 6) {
-            hkDataClass sub(klass.m_impl->getWorld()->findClass(hkTypeManager_Type_getTypeName(term)));
-            collectClass(sub);
+            hkDataClass c(k.m_impl->getWorld()->findClass(hkTypeManager_Type_getTypeName(term)));
+            collectClass(c);
         }
     }
 }
@@ -447,10 +447,10 @@ public:
 hkDataObject SeenObjects::callListenerAndCache(const hkDataObject& object)
 {
     if (m_listener) {
-        hkDataObject obj = m_listener->addDataObjectCallback(object);
-        if (object.getHandle() != obj.getHandle()) {
-            m_cachedObjects.expandOne() = obj;
-            return obj;
+        hkDataObject newObject = m_listener->addDataObjectCallback(object);
+        if (object.getHandle() != newObject.getHandle()) {
+            m_cachedObjects.expandOne() = newObject;
+            return newObject;
         }
     }
     return object;
@@ -589,23 +589,23 @@ void XmlCollector::collect(const hkDataObject& obj) {
          obj.m_impl->isValid(it);
          it = obj.m_impl->getNextMember(it))
     {
-        hkDataObject_Value val;
-        obj.m_impl->getMemberValue(val, it);
-        hkTypeManager::Type* t = val.getType();
+        hkDataObject_Value value;
+        obj.m_impl->getMemberValue(value, it);
+        hkTypeManager::Type* t = value.getType();
         if (t->findTerminal()->m_subType == 6) {
             switch (t->m_subType) {
                 case 8:
                 case 9: {
                     hkTypeManager::Type* elem = t->m_parent;
                     if (elem->m_subType == 7 && elem->m_parent->m_subType == 6) {
-                        hkDataArray arr(val.m_impl->asArray(val.m_handle));
+                        hkDataArray arr(value.m_impl->asArray(value.m_handle));
                         int n = arr.m_impl->getSize();
                         for (int i = 0; i < n; ++i) {
                             hkDataObject elemObj(arr.m_impl->asObject(i));
                             SeenObjects_scanObject(this, elemObj);
                         }
                     } else if (elem->m_subType == 6) {
-                        hkDataArray arr(val.m_impl->asArray(val.m_handle));
+                        hkDataArray arr(value.m_impl->asArray(value.m_handle));
                         int n = arr.m_impl->getSize();
                         for (int i = 0; i < n; ++i) {
                             hkDataObject elemObj(arr.m_impl->asObject(i));
@@ -615,12 +615,12 @@ void XmlCollector::collect(const hkDataObject& obj) {
                     break;
                 }
                 case 7: {
-                    hkDataObject subObj(val.m_impl->asObject(val.m_handle));
+                    hkDataObject subObj(value.m_impl->asObject(value.m_handle));
                     SeenObjects_scanObject(this, subObj);
                     break;
                 }
                 case 6: {
-                    hkDataObject subObj(val.m_impl->asObject(val.m_handle));
+                    hkDataObject subObj(value.m_impl->asObject(value.m_handle));
                     collect(subObj);
                     break;
                 }
@@ -675,22 +675,22 @@ struct Context {
   }
 };
 extern const char str_empty_56[], str_empty_57[], str_s_class[];
-void Context_writeClass(Context &indent, const hkDataClass &klass,
-                   hkOstream &stream) {
-  klass.impl->getVersion();
-  int version = klass.impl->getVersion();
-  const char *name = klass.impl->getName();
-  stream.printf("%s<class name=\"%s\" version=\"%i\"", indent.text.begin(),
+void Context_writeClass(Context &indent, const hkDataClass &k,
+                   hkOstream &os) {
+  k.impl->getVersion();
+  int version = k.impl->getVersion();
+  const char *name = k.impl->getName();
+  os.printf("%s<class name=\"%s\" version=\"%i\"", indent.text.begin(),
                 name, version);
-  if (klass.impl->getParent())
-    stream.printf(" parent=\"%s\"", klass.impl->getParent()->getName());
-  stream.printf(str_empty_56);
+  if (k.impl->getParent())
+    os.printf(" parent=\"%s\"", k.impl->getParent()->getName());
+  os.printf(str_empty_56);
   indent.push();
-  hkArray<MemberInfo, hkContainerTempAllocator> members;
-  members.setSize(klass.impl->getNumDeclaredMembers());
-  klass.getAllDeclaredMemberInfo(members);
-  for (int i = 0; i < members.getSize(); ++i) {
-    const MemberInfo &member = members[i];
+  hkArray<MemberInfo, hkContainerTempAllocator> minfos;
+  minfos.setSize(k.impl->getNumDeclaredMembers());
+  k.getAllDeclaredMemberInfo(minfos);
+  for (int i = 0; i < minfos.getSize(); ++i) {
+    const MemberInfo &member = minfos[i];
     Type *type = member.type;
     hkBool array = false;
     int count = 0;
@@ -703,19 +703,19 @@ void Context_writeClass(Context &indent, const hkDataClass &klass,
     }
     const char *prefix = indent.text.begin();
     const char *name = nameFromType(type);
-    stream.printf("%s<member name=\"%s\" type=\"%s\"", prefix, member.name,
+    os.printf("%s<member name=\"%s\" type=\"%s\"", prefix, member.name,
                   name);
     if (array)
-      stream.printf(" array=\"true\"");
+      os.printf(" array=\"true\"");
     if (count)
-      stream.printf(" count=\"%i\"", count);
+      os.printf(" count=\"%i\"", count);
     Type *terminal = type->findTerminal();
     if (terminal->subType == 6)
-      stream.printf(" class=\"%s\"", terminal->getTypeName());
-    stream.printf(str_empty_57);
+      os.printf(" class=\"%s\"", terminal->getTypeName());
+    os.printf(str_empty_57);
   }
   indent.pop();
-  stream.printf(str_s_class, indent.text.begin());
+  os.printf(str_s_class, indent.text.begin());
 }
 }   // namespace ns_Context_writeClass
 
@@ -1041,28 +1041,28 @@ void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
 
     int it = obj.m_impl->getIterator();
     while (obj.m_impl->isValid(it)) {
-        hkDataObject_Value val;
-        obj.m_impl->getValue(val, it);
-        hkTypeManager::Type* type = val.getType();
-        if (worthPrinting_hkDataObject_Value(&val)) {
+        hkDataObject_Value value;
+        obj.m_impl->getValue(value, it);
+        hkTypeManager::Type* type = value.getType();
+        if (worthPrinting_hkDataObject_Value(&value)) {
             int subType = type->m_subType;
             bool isArrayOrTuple = (subType == 8) || (subType == 9 && (type->m_parent->m_subType != 3 || ((type->m_extra - 4) & 0xfffffff3) != 0));
             if (isArrayOrTuple) {
                 const char* tagName = (subType == 9) ? "tuple" : "array";
-                int size = (subType == 9) ? hkTypeManager_Type_getTupleSize(type) : val.asArray().getSize();
+                int size = (subType == 9) ? hkTypeManager_Type_getTupleSize(type) : value.asArray().getSize();
                 const char* fieldName = obj.m_impl->getName(it);
                 os.printf("\n%s<%s name=\"%s\" size=\"%i\">", m_indent.begin(), tagName, fieldName, size);
-                Context_writeValue_hkDataObject_Value(this, &val, &os);
+                Context_writeValue_hkDataObject_Value(this, &value, &os);
                 os.printf("</%s>", tagName);
             } else {
                 const char* tagName = nameFromType(type);
-                if (type->m_subType == 5 && val.asObject() == 0) {
+                if (type->m_subType == 5 && value.asObject() == 0) {
                     const char* fieldName = obj.m_impl->getName(it);
                     os.printf("\n%s<null name=\"%s\"/>", m_indent.begin(), fieldName);
                 } else {
                     const char* fieldName = obj.m_impl->getName(it);
                     os.printf("\n%s<%s name=\"%s\">", m_indent.begin(), tagName, fieldName);
-                    Context_writeValue_hkDataObject_Value(this, &val, &os);
+                    Context_writeValue_hkDataObject_Value(this, &value, &os);
                     os.printf("</%s>", tagName);
                 }
             }

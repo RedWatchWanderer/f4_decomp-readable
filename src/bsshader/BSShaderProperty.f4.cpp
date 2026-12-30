@@ -118,14 +118,14 @@ private:
 static_assert(sizeof(BSRenderPass) == 0x58, "Render pass size");
 
 // src: PC_PDB_2019 0x1427bbb70
-BSRenderPass* BSShaderProperty::RenderPassArray::Add(BSShader* shader, BSShaderProperty* property,
-                                                   BSGeometry* geometry, unsigned int technique,
-                                                   unsigned char lightCount, BSLight* light0,
-                                                   BSLight* light1, BSLight* light2, BSLight* light3)
+BSRenderPass* BSShaderProperty::RenderPassArray::Add(BSShader* apShader, BSShaderProperty* apShaderProperty,
+                                                   BSGeometry* apGeometry, unsigned int auiPassEnum,
+                                                   unsigned char aucNumLights, BSLight* apSceneLight,
+                                                   BSLight* apSceneLight1, BSLight* apSceneLight2, BSLight* apSceneLight3)
 {
     AutoMemContext context(kRenderPassContext);
-    BSLight* lights[] = {light0, light1, light2, light3};
-    BSRenderPass* pass = new BSRenderPass(shader, property, geometry, technique, lightCount, lights);
+    BSLight* lights[] = {apSceneLight, apSceneLight1, apSceneLight2, apSceneLight3};
+    BSRenderPass* pass = new BSRenderPass(apShader, apShaderProperty, apGeometry, auiPassEnum, aucNumLights, lights);
     if (first) {
         BSRenderPass* tail = first;
         while (tail->GetNext())

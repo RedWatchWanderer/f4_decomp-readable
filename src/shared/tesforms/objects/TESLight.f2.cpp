@@ -126,47 +126,47 @@ void    BGSPropertySheet_Load(void* properties, TESFile* file);
 void    BGSKeywordForm_Load(void* keywords, TESFile* file);
 void    BGSDestructibleObjectForm_LoadChunk(void* destructible, TESFile* file);
 
-bool TESObjectLIGH::Load(TESFile* file)
+bool TESObjectLIGH::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x22)
+    if (TESFile_GetTESForm(apFile) != 0x22)
         return false;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
     data158 = 0;
     data_fAttenExponent = -1.0f;
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 0x43444f4d:
             {
-                float value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                fColorRemappingIndex = value;
+                float fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                fColorRemappingIndex = fval;
             }
             break;
         case 0x41544144:
-            TESForm_LoadData(this, file, data148, 0x38);
+            TESForm_LoadData(this, apFile, data148, 0x38);
             break;
         case 0x304d414e:
-            TESTexture_LoadTextureChunk(texture190, file);
+            TESTexture_LoadTextureChunk(texture190, apFile);
             break;
         case 0x44494445:
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x444e424f:
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -174,77 +174,77 @@ bool TESObjectLIGH::Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 0x4c4c5546:
             {
-                BGSLocalizedString name;
-                BGSLocalizedString_ctor(&name);
-                BGSLocalizedString_LoadChunk(&name, file);
-                TESFullName_SetSparseFullName(this, &name);
-                BSFixedStringCS_dtor(&name);
+                BGSLocalizedString temp;
+                BGSLocalizedString_ctor(&temp);
+                BGSLocalizedString_LoadChunk(&temp, apFile);
+                TESFullName_SetSparseFullName(this, &temp);
+                BSFixedStringCS_dtor(&temp);
             }
             break;
         case 0x4d414e46:
-            TESFile_GetChunkData_uint(file, &fnam, 4);
+            TESFile_GetChunkData_uint(apFile, &fnam, 4);
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(texture0a8, file);
+            TESTexture_LoadTextureChunk(texture0a8, apFile);
             break;
         case 0x4d414e53:
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                snam = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                snam = fval;
             }
             break;
         case 0x4d414e4c:
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                lnam = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                lnam = fval;
             }
             break;
         case 0x4e525450:
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 0x4f43494d:
-            BGSMessageIcon_LoadMessageIcon(icon, file);
+            BGSMessageIcon_LoadMessageIcon(icon, apFile);
             break;
         case 0x52444757:
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                wgdr = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                wgdr = fval;
             }
             break;
         case 0x44444f4d:
         case 0x4c444f4d:
         case 0x44534f4d:
         case 0x54444f4d:
-            TESModel_LoadModelChunk(model, file);
+            TESModel_LoadModelChunk(model, apFile);
             break;
         case 0x53505250:
-            BGSPropertySheet_Load(properties, file);
+            BGSPropertySheet_Load(properties, apFile);
             break;
         case 0x53444f4d:
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                pSwapForm = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                pSwapForm = fval;
             }
             break;
         case 0x5a49534b:
-            BGSKeywordForm_Load(keywords, file);
+            BGSKeywordForm_Load(keywords, apFile);
             break;
         case 0x434d4144:
         case 0x44545344:
         case 0x54534544:
-            BGSDestructibleObjectForm_LoadChunk(destructible, file);
+            BGSDestructibleObjectForm_LoadChunk(destructible, apFile);
             break;
         }
         if (chunk == 0x41544144) {
@@ -262,9 +262,9 @@ bool TESObjectLIGH::Load(TESFile* file)
             else if (nearClip < 0.0f)
                 nearClip = 0.0f;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }

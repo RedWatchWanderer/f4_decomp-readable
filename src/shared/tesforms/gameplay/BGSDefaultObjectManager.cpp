@@ -20,9 +20,9 @@ Owner* DefaultObjectsReadyEvent_QEventSource(Object* object);
 void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DefaultObjectsReadyEvent_RegisterSink(Object* object)
+void DefaultObjectsReadyEvent_RegisterSink(Object* apSink)
 {
-    BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(DefaultObjectsReadyEvent_QEventSource(object), object);
+    BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(DefaultObjectsReadyEvent_QEventSource(apSink), apSink);
 }
 }   // namespace ns_DefaultObjectsReadyEvent_RegisterSink
 
@@ -407,11 +407,11 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& array, BSTEventSinkDefaultObjectsReadyEvent_Event*& key, uint32_t start, BSTEventSinkDefaultObjectsReadyEvent_EventEqualFunctor& equal)
+uint32_t Find_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& arArray, BSTEventSinkDefaultObjectsReadyEvent_Event*& arValue, uint32_t aiStartIndex, BSTEventSinkDefaultObjectsReadyEvent_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -429,11 +429,11 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocato
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& array, BSTEventSinkDefaultObjectsReadyEvent_Event*& key)
+uint32_t Find_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& arArray, BSTEventSinkDefaultObjectsReadyEvent_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -456,11 +456,11 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& array, BSTEventSinkDefaultObjectsReadyEvent_Event*& key, BSTEventSinkDefaultObjectsReadyEvent_EventEqualFunctor& equal)
+bool IsInArray_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& arArray, BSTEventSinkDefaultObjectsReadyEvent_Event*& arValue, BSTEventSinkDefaultObjectsReadyEvent_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -478,11 +478,11 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& array, BSTEventSinkDefaultObjectsReadyEvent_Event*& key)
+bool IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray& arArray, BSTEventSinkDefaultObjectsReadyEvent_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkDefaultObjectsReadyEvent_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -660,7 +660,7 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a pointer to the array; returns its index, or UINT32_MAX when no slot could be added.
-uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& item)
+uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& aValue)
 {
     uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
                                              sizeof(Item*));
@@ -669,7 +669,7 @@ uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& it
         Item** slot = static_cast<Item**>(array->data) + index;
         if (slot)
         {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -704,10 +704,10 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -731,9 +731,9 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent
 
@@ -847,7 +847,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -861,7 +861,7 @@ void Unknown::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -898,9 +898,9 @@ struct TrackedObjectSets {
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSets* sets, TrackedObject* object)
+void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSets* sets, TrackedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&sets->lock, NULL);
@@ -909,7 +909,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
         TrackedObjectArray& secondary = sets->secondaryObjects;
         uint32_t index = 0xFFFFFFFF;
         for (uint32_t i = 0; i < secondary.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<TrackedObject**>(secondary.allocator.data)[i] == object) {
+            if (static_cast<TrackedObject**>(secondary.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -919,7 +919,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
             if (slot != 0xFFFFFFFF) {
                 TrackedObject** entry = &static_cast<TrackedObject**>(secondary.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
@@ -927,7 +927,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
         TrackedObjectArray& primary = sets->primaryObjects;
         uint32_t index = 0xFFFFFFFF;
         for (uint32_t i = 0; i < primary.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<TrackedObject**>(primary.allocator.data)[i] == object) {
+            if (static_cast<TrackedObject**>(primary.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -937,7 +937,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
             if (slot != 0xFFFFFFFF) {
                 TrackedObject** entry = &static_cast<TrackedObject**>(primary.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
@@ -945,7 +945,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
     TrackedObjectArray& removal = sets->removalObjects;
     uint32_t removeIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < removal.base.size && removeIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<TrackedObject**>(removal.allocator.data)[j] == object) {
+        if (static_cast<TrackedObject**>(removal.allocator.data)[j] == pSink) {
             removeIndex = j;
         }
     }
@@ -980,12 +980,12 @@ struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocato
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::BSTArray_RemoveFast_DefaultObjectsReadyEvent(uint32_t index, uint32_t count)
+void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::BSTArray_RemoveFast_DefaultObjectsReadyEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent
 
@@ -1011,9 +1011,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_DefaultObjectsReadyEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -1022,7 +1022,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* l
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1032,14 +1032,14 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* l
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1051,7 +1051,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* l
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

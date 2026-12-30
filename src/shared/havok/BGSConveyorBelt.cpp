@@ -38,9 +38,9 @@
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
 extern "C" void* BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d);
 extern "C" char ConveyorBeltsNodeNameSC;
-bool BGSConveyorBelt_ContainsConveyorBelt(void* a)
+bool BGSConveyorBelt_ContainsConveyorBelt(void* ar3d)
 {
-    void* r = BSUtilities_GetObjectByName(a, &ConveyorBeltsNodeNameSC, true, true);
+    void* r = BSUtilities_GetObjectByName(ar3d, &ConveyorBeltsNodeNameSC, true, true);
     return r != nullptr;
 }
 }   // namespace ns_BGSConveyorBelt_ContainsConveyorBelt
@@ -147,7 +147,7 @@ struct TESObjectREFR
     bool BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const;
 };
 
-bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const
+bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& arLinearVelocityLS) const
 {
     LockedExtraData* extras = GetExtraData();
     ReadLockScope scope;
@@ -160,7 +160,7 @@ bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const
         AlignedExtraValue* entry = ExtraInitActions_Find(values, 2);
         if (entry)
         {
-            result = entry->value;
+            arLinearVelocityLS = entry->value;
             return true;
         }
     }
@@ -326,7 +326,7 @@ struct TESObjectREFR
     bool BGSConveyorBelt_SetOn(bool flag);
 };
 
-bool TESObjectREFR::BGSConveyorBelt_SetOn(bool flag)
+bool TESObjectREFR::BGSConveyorBelt_SetOn(bool aOn)
 {
     ExtraContainer* container = GetContainer();
     ReadLockScope scope = { &container->lock };
@@ -339,7 +339,7 @@ bool TESObjectREFR::BGSConveyorBelt_SetOn(bool flag)
         ExtraEntry* entry = data->ExtraInitActions_Find(2);
         if (entry)
         {
-            entry->BGSConveyorBelt_ConveyorBelt_SetOn(this, flag);
+            entry->BGSConveyorBelt_ConveyorBelt_SetOn(this, aOn);
             return true;
         }
     }
@@ -435,9 +435,9 @@ struct ReadGuard
     }
 };
 
-bool BGSConveyorBelt_SetReverse(TESObjectREFR& reference, bool enabled)
+bool BGSConveyorBelt_SetReverse(TESObjectREFR& arReference, bool aReverse)
 {
-    LockedExtraData* extraData = reference.spExtraList;
+    LockedExtraData* extraData = arReference.spExtraList;
     ReadGuard guard;
     guard.Enter(extraData->lock);
     ExtraDataRecord* extra = BaseExtraList_GetExtraData(&extraData->list, 0x16);
@@ -450,14 +450,14 @@ bool BGSConveyorBelt_SetReverse(TESObjectREFR& reference, bool enabled)
         if (action == nullptr)
             return false;
 
-        if (action[3].m128_u8[1] != (uint8_t)enabled)
+        if (action[3].m128_u8[1] != (uint8_t)aReverse)
         {
             __m128* state = (__m128*)(action[1].m128_u64[0]);
-            action[3].m128_i8[1] = enabled;
+            action[3].m128_i8[1] = aReverse;
             if (state != nullptr)
             {
                 const __m128* scale;
-                if (enabled)
+                if (aReverse)
                     scale = &g_vectorfConstants_1_m128_f32_0;
                 else
                     scale = &g_vectorfConstants_3_m128_f32_0;
@@ -472,10 +472,10 @@ bool BGSConveyorBelt_SetReverse(TESObjectREFR& reference, bool enabled)
 
 // @f4 0x1400574d0
 namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call {
-bool BGSConveyorBelt_lambda_378a527e_operator_call(void** a, void* b)
+bool BGSConveyorBelt_lambda_378a527e_operator_call(void** a, void* arAction)
 {
-    void** vt = *(void***)b;
-    ((bool (*)(void*, void*))vt[1])(b, *a);
+    void** vt = *(void***)arAction;
+    ((bool (*)(void*, void*))vt[1])(arAction, *a);
     return true;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call
@@ -502,10 +502,10 @@ bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor
 
 // @f4 0x140057530
 namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call {
-bool BGSConveyorBelt_lambda_352a25d8_operator_call(void** a, void* b)
+bool BGSConveyorBelt_lambda_352a25d8_operator_call(void** a, void* arAction)
 {
-    void** vt = *(void***)b;
-    ((bool (*)(void*, void*))vt[5])(b, *a);
+    void** vt = *(void***)arAction;
+    ((bool (*)(void*, void*))vt[5])(arAction, *a);
     return true;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call
@@ -562,12 +562,12 @@ struct Arg;
 void* bhkNPCollisionObject_AccessWorld(Arg* arg);
 void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(Holder* holder, void* obj, Arg* arg, int flag);
 
-int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* arg)
+int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
 {
-    void* obj = bhkNPCollisionObject_AccessWorld(arg);
+    void* obj = bhkNPCollisionObject_AccessWorld(apColObj);
     if (obj)
     {
-        BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(ctx->holder, obj, arg, 0);
+        BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(ctx->holder, obj, apColObj, 0);
         Holder* h = ctx->holder;
         Shared* r = h->ref;
         if (r)
@@ -603,10 +603,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSConveyorBelt_lambda_36ad8108_operator_call(const uint32_t& key, void* const& item)
+bool BGSConveyorBelt_lambda_36ad8108_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -619,10 +619,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSConveyorBelt_lambda_9d2ebbad_operator_call(const uint32_t& key, void* const& item)
+bool BGSConveyorBelt_lambda_9d2ebbad_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -635,10 +635,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSConveyorBelt_lambda_d1f26e28_operator_call(void* context, ManagedObject* const& object)
+bool BGSConveyorBelt_lambda_d1f26e28_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -671,9 +671,9 @@ namespace ns_BGSConveyorBelt_lambda_92d99a07_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSConveyorBelt_lambda_92d99a07_operator_call(void*, void* entry)
+bool BGSConveyorBelt_lambda_92d99a07_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_92d99a07_operator_call
@@ -684,9 +684,9 @@ namespace ns_BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl(void** handle)
+bool BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl
@@ -732,19 +732,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
@@ -753,7 +753,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -761,7 +761,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -785,15 +785,15 @@ struct Owner {
     void* array;
 };
 
-bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt(Owner* self, uint32_t* name, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt(Owner* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     int value;
-    BSCRC32_GenerateCRC_2(&value, *name, 0);
+    BSCRC32_GenerateCRC_2(&value, *aKey, 0);
     int parsed = value;
-    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, name, aValue, arPreviousValue);
+    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
     while (!found) {
         BSTScatterTableBase_Rehash_InitActionI(self);
-        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, name, aValue, arPreviousValue);
+        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
     }
     return found;
 }
@@ -947,24 +947,24 @@ struct Node {
 int BGSConveyorBelt_lambda_35216c8d_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = BGSConveyorBelt_lambda_35216c8d_operator_call(context, child);
+            result = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(item, visitor);
                 }
             }
         }
@@ -998,24 +998,24 @@ struct Node {
 int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = BGSConveyorBelt_lambda_9ecf11c3_operator_call(context, child);
+            result = BGSConveyorBelt_lambda_9ecf11c3_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(item, visitor);
                 }
             }
         }
@@ -1049,24 +1049,24 @@ struct Node {
 int BGSConveyorBelt_lambda_fc2cdbda_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = BGSConveyorBelt_lambda_fc2cdbda_operator_call(context, child);
+            result = BGSConveyorBelt_lambda_fc2cdbda_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(item, visitor);
                 }
             }
         }
@@ -1079,10 +1079,10 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* node, Context* c
 namespace ns_hknpThreadSafetyCheck_Accessor_1_ctor {
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void*);
 struct S { void* field0; };
-S* hknpThreadSafetyCheck_Accessor_1_ctor(S* self, void* p)
+S* hknpThreadSafetyCheck_Accessor_1_ctor(S* self, void* owner)
 {
-    self->field0 = p;
-    hknpThreadSafetyCheck_acquireWriteAccess(p);
+    self->field0 = owner;
+    hknpThreadSafetyCheck_acquireWriteAccess(owner);
     return self;
 }
 }   // namespace ns_hknpThreadSafetyCheck_Accessor_1_ctor
@@ -1091,10 +1091,10 @@ S* hknpThreadSafetyCheck_Accessor_1_ctor(S* self, void* p)
 namespace ns_hknpThreadSafetyCheck_Accessor_0_ctor {
 extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void*);
 struct S { void* field0; };
-S* hknpThreadSafetyCheck_Accessor_0_ctor(S* self, void* p)
+S* hknpThreadSafetyCheck_Accessor_0_ctor(S* self, void* owner)
 {
-    self->field0 = p;
-    hknpThreadSafetyCheck_acquireReadAccess(p);
+    self->field0 = owner;
+    hknpThreadSafetyCheck_acquireReadAccess(owner);
     return self;
 }
 }   // namespace ns_hknpThreadSafetyCheck_Accessor_0_ctor
@@ -1112,11 +1112,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSCon
 // src: RTTI AutoRegisterCreator<BGSConveyorBelt::ConveyorBelt, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the InitActionI
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSConveyorBeltConveyorBelt(const void** creator, const unsigned int& key)
+const void** AutoRegisterCreator_BGSConveyorBeltConveyorBelt(const void** creator, const unsigned int& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSConveyorBelt;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSConveyorBelt;
     return creator;
 }
@@ -1331,12 +1331,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t size)
+void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_operator_new
 
@@ -1363,10 +1363,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpLinearSurfaceVelocity_operator_new(unsigned long long value)
+void hknpLinearSurfaceVelocity_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt
 
@@ -1380,11 +1380,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: uses the global memory manager's deallocator with the aligned flag set.
-void FreeAlignedAllocation(void* allocation)
+void FreeAlignedAllocation(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_operator_delete
 
@@ -1399,14 +1399,14 @@ struct Holder {
     RefObj* ptr;
 };
 
-void hkRefPtr_hknpLinearSurfaceVelocity_operator_assign(Holder* self, RefObj* obj)
+void hkRefPtr_hknpLinearSurfaceVelocity_operator_assign(Holder* self, RefObj* e)
 {
-    if (obj && *(uint16_t*)((char*)obj + 0xa) != 0) {
+    if (e && *(uint16_t*)((char*)e + 0xa) != 0) {
         long old, nv;
         for (;;) {
-            old = obj->ref;
+            old = e->ref;
             nv = (long)(((((uint32_t)old + 1u) ^ (uint32_t)old) & 0xffffu) ^ (uint32_t)old);
-            if (_InterlockedCompareExchange(&obj->ref, nv, old) == old)
+            if (_InterlockedCompareExchange(&e->ref, nv, old) == old)
                 break;
         }
     }
@@ -1424,7 +1424,7 @@ void hkRefPtr_hknpLinearSurfaceVelocity_operator_assign(Holder* self, RefObj* ob
             ((void(*)(RefObj*))vt[3])(old);
         }
     }
-    self->ptr = obj;
+    self->ptr = e;
 }
 }   // namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_operator_assign
 
@@ -1634,9 +1634,9 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy(void*, InitActionI* product)
+void BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy(void*, InitActionI* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy
 #pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
@@ -1667,9 +1667,9 @@ struct LOADED_REF_DATA {
     bool GetFlag(uint32_t mask) const;
 };
 
-bool LOADED_REF_DATA::GetFlag(uint32_t mask) const
+bool LOADED_REF_DATA::GetFlag(uint32_t aiFlag) const
 {
-    return (mask & iFlags) != 0;
+    return (aiFlag & iFlags) != 0;
 }
 }   // namespace ns_LOADED_REF_DATA_GetFlag
 
@@ -1681,11 +1681,11 @@ struct TESObjectREFR {
     bool GetLoadedDataFlag(uint32_t mask);
 };
 
-bool TESObjectREFR::GetLoadedDataFlag(uint32_t mask) {
+bool TESObjectREFR::GetLoadedDataFlag(uint32_t aiFlag) {
     LOADED_REF_DATA* s = pLoadedData;
     bool result = false;
     if (s)
-        result = (mask & s->iFlags) != 0;
+        result = (aiFlag & s->iFlags) != 0;
     return result;
 }
 }   // namespace ns_TESObjectREFR_GetLoadedDataFlag
@@ -1729,15 +1729,15 @@ struct UintIBSTCreatorInitActionIEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::BSTScatterTableKernel_GetNewEntry_InitActionI(UintIBSTCreatorInitActionIEntry* entries)
+UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::BSTScatterTableKernel_GetNewEntry_InitActionI(UintIBSTCreatorInitActionIEntry* apTable)
 {
     UintIBSTCreatorInitActionIEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1765,9 +1765,9 @@ struct T58cd0 {
     uint32_t count;
 };
 
-void* BSTScatterTableKernel_HashToEntry_InitActionI(T58cd0* self, void* base, uint32_t arg) {
-    uint64_t idx = (uint64_t)(self->count - 1) & (uint64_t)arg;
-    return (char*)base + idx * 24;
+void* BSTScatterTableKernel_HashToEntry_InitActionI(T58cd0* self, void* apTable, uint32_t auiHashValue) {
+    uint64_t idx = (uint64_t)(self->count - 1) & (uint64_t)auiHashValue;
+    return (char*)apTable + idx * 24;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI
 
@@ -2129,10 +2129,10 @@ static inline bool HasFlag(TESObjectREFR* target)
     return false;
 }
 
-void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObjectREFR& target)
+void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObjectREFR& arReference)
 {
-    if (HasFlag(&target)) {
-        handler->Process(&target);
+    if (HasFlag(&arReference)) {
+        handler->Process(&arReference);
     }
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame
@@ -2331,13 +2331,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_InitActionI(ScatterTable*
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2347,7 +2347,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2356,7 +2356,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2585,31 +2585,31 @@ struct ConveyorBelt
 bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, SmartPointer* result);
 void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(RefCountedHandle* handle, ConveyorBelt** arg);
 
-void ConveyorBelt::SetOn(TESObjectREFR* source, bool value)
+void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
 {
-    if (On == value)
+    if (On == aOn)
         return;
 
-    On = value;
+    On = aOn;
 
     if (spSurfVel == 0)
         return;
 
-    void* found = source->unk460();
+    void* found = arReference->unk460();
     if (found == 0)
         return;
 
-    SmartPointer sp;
-    sp.ptr = 0;
-    sp.unk08 = -1;
+    SmartPointer refData;
+    refData.ptr = 0;
+    refData.unk08 = -1;
 
-    if (BSFlattenedBoneTree_GetBoneByName(found, &Target, &sp))
+    if (BSFlattenedBoneTree_GetBoneByName(found, &Target, &refData))
     {
         ConveyorBelt* arg = this;
-        BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(sp.ptr, &arg);
+        BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(refData.ptr, &arg);
     }
 
-    RefCountedHandle* handle = sp.ptr;
+    RefCountedHandle* handle = refData.ptr;
     if (handle != 0)
     {
         if (_InterlockedDecrement(&handle->refCount) == 0)
@@ -2918,10 +2918,10 @@ namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
 struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
 struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t ref; };
 
-void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* p)
+void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* e)
 {
     hknpLinearSurfaceVelocity* old = *self;
-    if (old && old != p && (uint16_t)(old->ref >> 16) != 0) {
+    if (old && old != e && (uint16_t)(old->ref >> 16) != 0) {
         uint32_t o, n;
         do {
             o = old->ref;
@@ -2930,7 +2930,7 @@ void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSu
         if ((uint16_t)n == 0)
             old->vt->dtor(old);
     }
-    *self = p;
+    *self = e;
 }
 }   // namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount
 

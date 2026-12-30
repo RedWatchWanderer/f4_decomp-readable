@@ -63,10 +63,10 @@ namespace ns_DispelEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DispelEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool DispelEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DispelEffect_lambda_3917b636_operator_call
@@ -78,10 +78,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DispelEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DispelEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -170,10 +170,10 @@ namespace ns_DispelEffect_lambda_b78d31a6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DispelEffect_lambda_b78d31a6_operator_call(unsigned int* apValue, void** appObject)
+bool DispelEffect_lambda_b78d31a6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DispelEffect_lambda_b78d31a6_operator_call
@@ -183,10 +183,10 @@ namespace ns_DispelEffect_lambda_6eb83a35_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DispelEffect_lambda_6eb83a35_operator_call(unsigned int* apValue, void** appObject)
+bool DispelEffect_lambda_6eb83a35_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DispelEffect_lambda_6eb83a35_operator_call
@@ -196,10 +196,10 @@ namespace ns_DispelEffect_lambda_c7ca2996_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DispelEffect_lambda_c7ca2996_operator_call(unsigned int* apValue, void** appObject)
+bool DispelEffect_lambda_c7ca2996_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DispelEffect_lambda_c7ca2996_operator_call
@@ -220,9 +220,9 @@ namespace ns_DispelEffect_lambda_d985c95a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool DispelEffect_lambda_d985c95a_helper_func_cdecl(void* apArg)
+bool DispelEffect_lambda_d985c95a_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_DispelEffect_lambda_d985c95a_helper_func_cdecl
@@ -240,10 +240,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool DispelEffect_lambda_6d63c86e_operator_call(void* context, Entry** item)
+bool DispelEffect_lambda_6d63c86e_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -261,10 +261,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DispelEffect_lambda_6d63c86e_helper_func_cdecl(ManagedObject* const& object)
+bool DispelEffect_lambda_6d63c86e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -281,10 +281,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DispelEffect_lambda_d8870181_operator_call(void* context, ManagedObject* const& object)
+bool DispelEffect_lambda_d8870181_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -325,11 +325,11 @@ struct ElementList {
 int DispelAppropriateEffectsVisitor_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_DispelAppropriateEffectsVisitor(ElementList* list, void* context)
+int BSTArray_ForEach_DispelAppropriateEffectsVisitor(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = DispelAppropriateEffectsVisitor_operator_call(context, &element);
+        result = DispelAppropriateEffectsVisitor_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -389,13 +389,13 @@ public:
 void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ProcessedNode* node, UpdateArgs* args);
 
 // Updates the owner's node, marking it as in progress for the duration.
-void MagicTarget::ForEachActiveEffect(UpdateArgs* args)
+void MagicTarget::ForEachActiveEffect(UpdateArgs* arFunc)
 {
     ProcessedNode* node = GetNode();
     if (node)
     {
         ++node->depth;
-        BSTArray_ForEach_DispelAppropriateEffectsVisitor(node, args);
+        BSTArray_ForEach_DispelAppropriateEffectsVisitor(node, arFunc);
         --node->depth;
     }
 }
@@ -453,9 +453,9 @@ struct Ctx {
     int DispelAppropriateEffectsVisitor_operator_call(Holder* holder);
 };
 
-int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* holder)
+int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* arspEffect)
 {
-    ActiveEffect* obj = holder->obj;
+    ActiveEffect* obj = arspEffect->obj;
     if (obj && obj != this->obj)
     {
         MagicItem* sub = *(MagicItem**)(obj + 0x48);
@@ -466,7 +466,7 @@ int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* holder)
             float dist = MagicItem_GetCost(sub, this->target);
             if (dist > ActiveEffect_GetMagnitude(selfObj) * scale)
                 return 1;
-            ActiveEffect_Dispel(holder->obj, 0);
+            ActiveEffect_Dispel(arspEffect->obj, 0);
         }
     }
     return 1;

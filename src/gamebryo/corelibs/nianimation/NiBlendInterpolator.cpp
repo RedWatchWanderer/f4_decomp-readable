@@ -75,16 +75,16 @@ bool NiInterpolator_RegisterStreamables(NiBlendInterpolator* interpolator, NiStr
 
 // src: modding community (NiObject::RegisterStreamables, slot 29, overridden by NiBlendInterpolator) and RTTI.
 // Registers the base, then (unless a manager controls the blend) each blended interpolator.
-bool RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& stream)
+bool RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& kStream)
 {
-    if (!NiInterpolator_RegisterStreamables(interpolator, stream)) {
+    if (!NiInterpolator_RegisterStreamables(interpolator, kStream)) {
         return false;
     }
     if (!(interpolator->flags & 1)) {
         for (uint8_t i = 0; i < interpolator->arraySize; ++i) {
             InterpArrayItem& item = interpolator->items[i];
             if (item.interpolator) {
-                item.interpolator->RegisterStreamables(stream);
+                item.interpolator->RegisterStreamables(kStream);
             }
         }
     }
@@ -1022,9 +1022,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1042,9 +1042,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
+	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator
 

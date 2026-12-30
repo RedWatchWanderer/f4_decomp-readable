@@ -186,7 +186,7 @@ struct Table {
 };
 
 // Calls the functor on every entry and destroys it; optionally frees the entry block. The table ends up empty.
-void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& arFunctor, bool abFreeMemory)
+void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& aFunctor, bool abFreeMemory)
 {
     Entry* pEntry = pEntries;
     if (pEntry) {
@@ -194,7 +194,7 @@ void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& arFun
         while (uiCount) {
             --uiCount;
             if (pEntry->pNext) {
-                arFunctor(pEntry->key, pEntry->value);
+                aFunctor(pEntry->key, pEntry->value);
                 pEntry->pNext = 0;
                 pEntry->~Entry();
             }

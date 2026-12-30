@@ -777,10 +777,10 @@ public:
                                             const IFunction<hkVector4f, float>* function);
 };
 
-bool hkGeometryProcessing_generateRandomDistribution(const hkGeometry& geometry, int detail,
+bool hkGeometryProcessing_generateRandomDistribution(const hkGeometry& geometry, int numPoints,
                    hkArray<hkVector4f, hkContainerHeapAllocator>& points, int seed)
 {
-    return hkGeometryProcessing::generateUniformDistribution(geometry, detail, points, seed, 0, nullptr);
+    return hkGeometryProcessing::generateUniformDistribution(geometry, numPoints, points, seed, 0, nullptr);
 }
 }   // namespace ns_hkGeometryProcessing_generateRandomDistribution
 
@@ -824,14 +824,14 @@ struct hkAabb
     hkVector4f max;
 };
 
-hkVector4f hkGeometryProcessing_sampleAabb(const hkAabb& aabb, const hkVector4f& weights)
+hkVector4f hkGeometryProcessing_sampleAabb(const hkAabb& box, const hkVector4f& unitLocation)
 {
     hkVector4f result;
     result.value = _mm_add_ps(
         _mm_mul_ps(
-            _mm_sub_ps(aabb.max.value, aabb.min.value),
-            weights.value),
-        aabb.min.value);
+            _mm_sub_ps(box.max.value, box.min.value),
+            unitLocation.value),
+        box.min.value);
     return result;
 }
 }   // namespace ns_hkGeometryProcessing_sampleAabb
@@ -1120,13 +1120,13 @@ void hkgpIndexedMesh_ctor(hkgpIndexedMesh* parser, void* arg);
 void hkgpIndexedMesh_appendFromGeometry(hkgpIndexedMesh* parser, void* arg);
 void hkgpIndexedMesh_dtor(hkgpIndexedMesh* parser);
 
-bool* hkGeometryProcessing_isGeometryClosed(bool* output, void* arg)
+bool* hkGeometryProcessing_isGeometryClosed(bool* output, void* geometry)
 {
-    hkgpIndexedMesh parser;
-    hkgpIndexedMesh_ctor(&parser, arg);
-    hkgpIndexedMesh_appendFromGeometry(&parser, arg);
-    *output = (parser.m_nakedEdges == 0);
-    hkgpIndexedMesh_dtor(&parser);
+    hkgpIndexedMesh mesh;
+    hkgpIndexedMesh_ctor(&mesh, geometry);
+    hkgpIndexedMesh_appendFromGeometry(&mesh, geometry);
+    *output = (mesh.m_nakedEdges == 0);
+    hkgpIndexedMesh_dtor(&mesh);
     return output;
 }
 }   // namespace ns_hkGeometryProcessing_isGeometryClosed
@@ -1356,46 +1356,46 @@ void hkgpMesh_squaredDistanceToPoint(Context* context, __m128* out1, const __m12
 void hkArrayUtil_reserveMore(void* allocator, PointArray* array, uint32_t itemSize);
 
 // src: PC_PDB_2019 0x1418094c0
-bool generateRandomDistribution(Context* context, int32_t count, PointArray* array, void* generator)
+bool generateRandomDistribution(Context* mesh, int32_t numPoints, PointArray* points, void* rndGenerator)
 {
-    Range range;
+    Range boundingBox;
     __m128 out1;
-    __m128 out2;
-    __m128 mask;
-    __m128 sample;
+    __m128 normal;
+    __m128 inside;
+    __m128 location;
 
-    hkgpMesh_getBoundingBox(context, &range);
+    hkgpMesh_getBoundingBox(mesh, &boundingBox);
 
-    __m128 start = _mm_load_ps(reinterpret_cast<const float*>(&range.start));
-    __m128 delta = _mm_sub_ps(_mm_load_ps(reinterpret_cast<const float*>(&range.end)), start);
+    __m128 start = _mm_load_ps(reinterpret_cast<const float*>(&boundingBox.start));
+    __m128 delta = _mm_sub_ps(_mm_load_ps(reinterpret_cast<const float*>(&boundingBox.end)), start);
 
     int32_t failures = 0;
-    const int32_t maxFailures = count * 8;
+    const int32_t maxFailures = numPoints * 8;
 
-    while (count != 0)
+    while (numPoints != 0)
     {
-        sample = _mm_setzero_ps();
-        hkPseudoRandomGenerator_getRandomVector01(generator, &sample);
+        location = _mm_setzero_ps();
+        hkPseudoRandomGenerator_getRandomVector01(rndGenerator, &location);
 
-        sample = _mm_add_ps(_mm_mul_ps(sample, delta), start);
+        location = _mm_add_ps(_mm_mul_ps(location, delta), start);
 
-        hkgpMesh_squaredDistanceToPoint(context, &out1, &sample, &out2, &mask);
+        hkgpMesh_squaredDistanceToPoint(mesh, &out1, &location, &normal, &inside);
 
-        if (_mm_movemask_ps(mask) != 0)
+        if (_mm_movemask_ps(inside) != 0)
         {
-            int32_t capacity = array->capacityFlags & 0x3fffffff;
-            __m128 current = sample;
+            int32_t capacity = points->capacityFlags & 0x3fffffff;
+            __m128 current = location;
             __m128 unpacked = _mm_unpackhi_ps(current, g_vectorfConstants_3_m128_f32_0);
             current = _mm_shuffle_ps(current, unpacked, 0xc4);
-            sample = current;
+            location = current;
 
-            if (array->count == capacity)
-                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 16);
+            if (points->count == capacity)
+                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, points, 16);
 
-            _mm_store_ps((float*)((char*)array->data + (uint64_t)array->count * 16), sample);
-            ++array->count;
+            _mm_store_ps((float*)((char*)points->data + (uint64_t)points->count * 16), location);
+            ++points->count;
             failures = 0;
-            --count;
+            --numPoints;
         }
         else
         {
@@ -1404,7 +1404,7 @@ bool generateRandomDistribution(Context* context, int32_t count, PointArray* arr
         }
     }
 
-    return count == 0;
+    return numPoints == 0;
 }
 }   // namespace ns_hkGeometryProcessingInternals_generateRandomDistribution
 
@@ -1507,12 +1507,12 @@ extern "C" void hkcdTreeQueries_unary_DynamicStorage32(const void* tree, Dynamic
 
 // src: PC_PDB_2019 0x141809690
 void aabbOverlapsWithEarlyExit(const void* tree, const hkAabb& aabb, void* query) {
-    AabbEarlyExitWrap wrap;
-    wrap.query = query;
-    wrap.earlyExit = 1;
-    wrap.aabb = aabb;
+    AabbEarlyExitWrap masterQuery;
+    masterQuery.query = query;
+    masterQuery.earlyExit = 1;
+    masterQuery.aabb = aabb;
     DynamicStack stack(64);
-    hkcdTreeQueries_unary_DynamicStorage32(tree, stack, wrap);
+    hkcdTreeQueries_unary_DynamicStorage32(tree, stack, masterQuery);
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsWithEarlyExit_DynamicStorage32
 
@@ -1616,17 +1616,17 @@ struct Wrapper {
 
 // Allocates a LIFO-backed traversal stack and runs a closest-point tree query.
 // src: PC_PDB_2019 0x141809c90
-Simd hkcdTreeQueries_closest(const void* tree, const __m128& point, void* collector, const __m128& maxDist) {
-    Wrapper w;
-    w.collector = collector;
-    w.point = point;
-    w.maxDist.v = maxDist;
-    w.pad30 = 0;
+Simd hkcdTreeQueries_closest(const void* tree, const __m128& point, void* query, const __m128& initialDistanceSquared) {
+    Wrapper masterQuery;
+    masterQuery.collector = query;
+    masterQuery.point = point;
+    masterQuery.maxDist.v = initialDistanceSquared;
+    masterQuery.pad30 = 0;
     {
         hkLocalArray stack(0x40);
-        hkcdTreeQueries_unary_hkGeometryProcessingInternals_NearestFeaturePolicy(tree, &stack, &w);
+        hkcdTreeQueries_unary_hkGeometryProcessingInternals_NearestFeaturePolicy(tree, &stack, &masterQuery);
     }
-    return w.maxDist;
+    return masterQuery.maxDist;
 }
 }   // namespace ns_hkcdTreeQueries_closest_hkGeometryProcessingInternals
 
@@ -1706,10 +1706,10 @@ public:
 
 // src: PC_PDB_2019 0x14180a0a0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<CellLike>(CellLike* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -1733,10 +1733,10 @@ static inline Object* GlobalAllocator()
     return reinterpret_cast<Object*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hkArrayUtil_destruct_hkgpIndexedMesh(ItemList* lists, uint32_t count)
+void hkArrayUtil_destruct_hkgpIndexedMesh(ItemList* t, uint32_t n)
 {
-    for (int index = (int)count - 1; index >= 0; --index) {
-        ItemList& list = lists[index];
+    for (int index = (int)n - 1; index >= 0; --index) {
+        ItemList& list = t[index];
         uint32_t capacity = list.capacity;
         list.size = 0;
         if ((int)capacity >= 0)
@@ -1770,10 +1770,10 @@ public:
 
 // src: PC_PDB_2019 0x14180a1a0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<hkArray<BuildEdge, hkContainerHeapAllocator> >(
@@ -2457,8 +2457,8 @@ struct hkLocalArray {
     int32_t m_initialCapacity;
 };
 
-hkLocalArray* hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_ctor(hkLocalArray* self, int32_t capacity) {
-    int32_t cap = (capacity > 0x40) ? capacity : 0x40;
+hkLocalArray* hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_ctor(hkLocalArray* self, int32_t reserve) {
+    int32_t cap = (reserve > 0x40) ? reserve : 0x40;
     self->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     self->m_data = nullptr;
     self->m_size = 0;
@@ -3784,14 +3784,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions(GameObject* object, uint64_t index)
+void hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions
 
@@ -4131,10 +4131,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -4277,7 +4277,7 @@ static inline hkMemoryAllocator* GlobalAllocator()
     return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hkArrayBase_clearAndDeallocate_hkgpIndexedMesh(ListArray* array, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkgpIndexedMesh(ListArray* array, hkMemoryAllocator* alloc)
 {
     ItemList* lists = array->data;
     for (int index = (int)array->size - 1; index >= 0; --index) {
@@ -4292,7 +4292,7 @@ void hkArrayBase_clearAndDeallocate_hkgpIndexedMesh(ListArray* array, hkMemoryAl
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        allocator->Free(array->data, (capacity & 0x3fffffff) * 16);
+        alloc->Free(array->data, (capacity & 0x3fffffff) * 16);
     array->data = 0;
     array->capacity = 0x80000000;
 }
@@ -4712,15 +4712,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -4749,15 +4749,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_reserve_hkGeometryProcessingInternals(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_reserve_hkGeometryProcessingInternals(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x14);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x14);
     }
     else
     {
@@ -4821,11 +4821,11 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkVector4f_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkVector4f_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x10);
+    if (count < n)
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x10);
     else
         slot->value = 0;
     return slot;
@@ -5600,20 +5600,20 @@ struct Tree {
     void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_collectLeaves(hkUint32 root, hkArray<hkUint32>& out) const;
 };
 
-void Tree::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_collectLeaves(hkUint32 root, hkArray<hkUint32>& out) const {
-    if (!root) {
+void Tree::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_collectLeaves(hkUint32 node, hkArray<hkUint32>& indices) const {
+    if (!node) {
         return;
     }
-    if (m_nodes[root].m_left != 0) {
-        hkUint32 cur = m_nodes[root].m_left;
+    if (m_nodes[node].m_left != 0) {
+        hkUint32 cur = m_nodes[node].m_left;
         while (cur) {
             if (m_nodes[cur].m_left == 0) {
-                out.pushBack(cur);
+                indices.pushBack(cur);
             }
-            cur = nextNode(root, cur);
+            cur = nextNode(node, cur);
         }
     } else {
-        out.pushBack(root);
+        indices.pushBack(node);
     }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_collectLeaves
@@ -6490,10 +6490,10 @@ struct Map {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, QwordArray*, uint32_t);
 
-HashedEdgeValue* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals(Map* map, uint32_t key, const HashedEdgeValue* entry)
+HashedEdgeValue* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals(Map* map, uint32_t hash, const HashedEdgeValue* value)
 {
     ++map->count;
-    uint32_t index = key % map->bucketCount;
+    uint32_t index = hash % map->bucketCount;
     Bucket* bucket = &map->buckets[(int32_t)index];
 
     if (bucket->size == (int32_t)(bucket->sizeAndFlags & 0x3fffffff))
@@ -6511,9 +6511,9 @@ HashedEdgeValue* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInter
     HashedEdgeValue* dest = &bucket->items[newIndex];
     bucket->size = newIndex + 1;
 
-    dest->unk00 = entry->unk00;
-    dest->unk04 = entry->unk04;
-    dest->unk08 = entry->unk08;
+    dest->unk00 = value->unk00;
+    dest->unk04 = value->unk04;
+    dest->unk08 = value->unk08;
 
     return &bucket->items[bucket->size - 1];
 }
@@ -8508,13 +8508,13 @@ struct Object
 
 void hkSortedTree_removeNode_hkGeometryProcessingInternals(void*, int);
 
-void Object::hkSortedTree_remove_hkGeometryProcessingInternals(int apArg2)
+void Object::hkSortedTree_remove_hkGeometryProcessingInternals(int nodeIndex)
 {
-    hkSortedTree_removeNode_hkGeometryProcessingInternals(this, apArg2);
+    hkSortedTree_removeNode_hkGeometryProcessingInternals(this, nodeIndex);
     int value2;
-    (((int*)this->m0))[(__int64)apArg2 * 5 + 4] = this->m18;
+    (((int*)this->m0))[(__int64)nodeIndex * 5 + 4] = this->m18;
     value2 = this->m18;
-    this->m18 = apArg2;
+    this->m18 = nodeIndex;
     --this->m10;
 }
 }   // namespace ns_hkSortedTree_remove_hkGeometryProcessingInternals
@@ -8662,15 +8662,15 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArray_reserve_hkGeometryProcessing(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_reserve_hkGeometryProcessing(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, size, 8);
     }
     else
     {
@@ -9021,9 +9021,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1418110d0
-    void setSize(int n)
+    void setSize(int size)
     {
-        this->_setSize(Allocator::get(this), n);
+        this->_setSize(Allocator::get(this), size);
     }
 
     hkArray()

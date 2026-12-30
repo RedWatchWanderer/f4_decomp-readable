@@ -1344,13 +1344,13 @@ int base_tonumber(lua_State* s)
     {
         const char* s1 = luaL_checklstring(s, 1, 0);
         luaL_argcheck(s, (unsigned)(base - 2) <= 34u, 2, "base out of range");
-        char* s2;
-        unsigned long n = strtoul(s1, &s2, base);
-        if (s1 != s2)
+        char* endptr;
+        unsigned long n = strtoul(s1, &endptr, base);
+        if (s1 != endptr)
         {
-            while (isspace(*s2))
-                s2++;
-            if (*s2 == 0)
+            while (isspace(*endptr))
+                endptr++;
+            if (*endptr == 0)
             {
                 HksObject* top = s->m_apistack.top;
                 top->t = 3;
@@ -2020,12 +2020,12 @@ namespace ns_hkbInternal_hks_math_abs {
 struct TValue { int type; int pad; float n; int pad2; };
 struct lua_State { char pad[0x48]; TValue* top; };
 float hkbInternal_luaL_checknumber(lua_State* L, int idx);
-int hkbInternal_hks_math_abs(lua_State* L) {
-    float x = hkbInternal_luaL_checknumber(L, 1);
-    TValue* t = L->top;
+int hkbInternal_hks_math_abs(lua_State* s) {
+    float x = hkbInternal_luaL_checknumber(s, 1);
+    TValue* t = s->top;
     t->type = 3;
     t->n = fabsf(x);
-    L->top = t + 1;
+    s->top = t + 1;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_math_abs
@@ -2088,14 +2088,14 @@ float luaL_checknumber(lua_State* state, int index);
 
 }
 
-int hkbInternal_hks_math_floor(hkbInternal::lua_State* state)
+int hkbInternal_hks_math_floor(hkbInternal::lua_State* s)
 {
-    float value = hkbInternal::luaL_checknumber(state, 1);
+    float value = hkbInternal::luaL_checknumber(s, 1);
     float pushed = floorf(value);
-    hkbInternal::StackValue* stack = state->stack;
+    hkbInternal::StackValue* stack = s->stack;
     stack->type = 3;
     stack->number = pushed;
-    state->stack = stack + 1;
+    s->stack = stack + 1;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_math_floor
@@ -2124,13 +2124,13 @@ struct lua_State
 float luaL_checknumber(lua_State* state, int index);
 }
 
-int hkbInternal_hks_math_sqrt(hkbInternal::lua_State* state)
+int hkbInternal_hks_math_sqrt(hkbInternal::lua_State* s)
 {
-    float number = sqrtf(hkbInternal::luaL_checknumber(state, 1));
-    hkbInternal::StackValue* stack = state->stack;
+    float number = sqrtf(hkbInternal::luaL_checknumber(s, 1));
+    hkbInternal::StackValue* stack = s->stack;
     stack->type = 3;
     stack->number = number;
-    state->stack = stack + 1;
+    s->stack = stack + 1;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_math_sqrt

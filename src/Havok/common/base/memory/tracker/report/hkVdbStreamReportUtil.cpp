@@ -50,14 +50,14 @@ void writeStackTrace(char* text, Context* context)
 
     int length = hkString_lastIndexOf(text, 10, values, index);
 
-    StringRange range;
-    range.begin = text;
-    range.end = text + length;
+    StringRange subText;
+    subText.begin = text;
+    subText.end = text + length;
 
     void* builder = hkOstream_operator_shl_char_2(context->builder, &str_Location_loc);
     builder = hkOstream_operator_shl_uint64(builder, item);
     builder = hkOstream_operator_shl_char_2(builder, &str_str_r);
-    builder = operator_shl(builder, &range);
+    builder = operator_shl(builder, &subText);
     hkOstream_operator_shl_char_2(builder, &str_empty_65);
 
     ++context->index;

@@ -109,19 +109,19 @@ struct Arg8
 extern void* NiPSysRotationModifier_vftable[];
 void NiPSysModifier_ctor_BSFixedString(NiPSysRotationModifier*, const BSFixedString&, unsigned int);
 
-NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apThis, const char* apArg1, float afArg2, float afArg3, bool auiArg4, float afArg5, float afArg6, bool auiArg7, Arg8* apArg8)
+NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apThis, const char* pcName, float fInitialRotSpeed, float fInitialRotSpeedVar, bool bRandomRotSpeedSign, float fInitialRotAngle, float fInitialRotAngleVar, bool bRandomInitialAxis, Arg8* kInitialAxis)
 {
-	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
-	apThis->m_fInitialRotSpeed = afArg2;
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(pcName), 0xbb8);
+	apThis->m_fInitialRotSpeed = fInitialRotSpeed;
 	apThis->pVtable = NiPSysRotationModifier_vftable;
-	apThis->m_fInitialRotSpeedVar = afArg3;
-	apThis->m_fInitialRotAngle = afArg5;
-	apThis->m_fInitialRotAngleVar = afArg6;
-	apThis->m_kInitialAxis_x = apArg8->u0;
-	apThis->m_kInitialAxis_y = apArg8->u4;
-	apThis->m_kInitialAxis_z = apArg8->u8;
-	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)auiArg7);
-	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)auiArg4);
+	apThis->m_fInitialRotSpeedVar = fInitialRotSpeedVar;
+	apThis->m_fInitialRotAngle = fInitialRotAngle;
+	apThis->m_fInitialRotAngleVar = fInitialRotAngleVar;
+	apThis->m_kInitialAxis_x = kInitialAxis->u0;
+	apThis->m_kInitialAxis_y = kInitialAxis->u4;
+	apThis->m_kInitialAxis_z = kInitialAxis->u8;
+	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)bRandomInitialAxis);
+	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)bRandomRotSpeedSign);
 	return apThis;
 }
 }   // namespace ns_NiPSysRotationModifier_ctor_char

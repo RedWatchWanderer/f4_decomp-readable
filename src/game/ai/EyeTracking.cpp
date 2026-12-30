@@ -294,13 +294,13 @@ void BSFaceGenAnimationData_SetLidsToFollowEyes(void* obj, float value);
 
 // Applies each value in the input array to the corresponding object in the
 // global table, skipping table slots that are empty.
-void UpdateFaceAnimationDatas(float* values, uint32_t count)
+void UpdateFaceAnimationDatas(float* apYCoordsA, uint32_t auiCount)
 {
     void** table = FaceAnimationDatas;
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < auiCount; ++i) {
         void* obj = table[i];
         if (obj)
-            BSFaceGenAnimationData_SetLidsToFollowEyes(obj, values[i]);
+            BSFaceGenAnimationData_SetLidsToFollowEyes(obj, apYCoordsA[i]);
     }
 }
 }   // namespace ns_UpdateFaceAnimationDatas
@@ -514,7 +514,7 @@ extern "C" uint8_t EyesTracking;
 extern "C" volatile long EyeTrackingLock_2;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
 
-extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t id, void** value)
+extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** aspGeometry)
 {
     BSSpinLock_Lock(const_cast<long*>(&EyeTrackingLock_2), 0);
     uint32_t count = uiCurrentNumberTracking;
@@ -522,10 +522,10 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t id, void** value)
     if (count != 0) {
         uint32_t* table = &HandleMap;
         do {
-            if (*table == id) {
+            if (*table == auiHandle) {
                 uint8_t* base = &EyesTracking;
                 void** slot = reinterpret_cast<void**>(base + static_cast<uint64_t>(idx) * 8);
-                void* newPtr = *value;
+                void* newPtr = *aspGeometry;
                 void* oldPtr = *slot;
                 if (oldPtr != newPtr) {
                     if (newPtr != nullptr) {
@@ -619,22 +619,22 @@ struct EyeTrackingLock {
       _InterlockedDecrement(count);
   }
 };
-unsigned EyeTrackingService_AddEyeTarget(const EyeNodePtr &left, const EyeNodePtr &right,
-                       const EyeNodePtr &focus, const EyeNodePtr &root) {
+unsigned EyeTrackingService_AddEyeTarget(const EyeNodePtr &aspGeometry, const EyeNodePtr &aspRotationObject,
+                       const EyeNodePtr &aspTarget, const EyeNodePtr &aspFace) {
   EyeTrackingLock guard(EyeTrackingLock_2);
   unsigned id = ~0u;
-  if (left.node && right.node && uiCurrentNumberTracking < 30) {
-    EyesTracking[uiCurrentNumberTracking] = left;
-    EyeRotationParents[uiCurrentNumberTracking] = right;
-    HeadTrackTargets[uiCurrentNumberTracking] = focus;
+  if (aspGeometry.node && aspRotationObject.node && uiCurrentNumberTracking < 30) {
+    EyesTracking[uiCurrentNumberTracking] = aspGeometry;
+    EyeRotationParents[uiCurrentNumberTracking] = aspRotationObject;
+    HeadTrackTargets[uiCurrentNumberTracking] = aspTarget;
     id = uiNextValidHandle++;
     HandleMap[uiCurrentNumberTracking] = id;
     TimeToNextStateTransition[uiCurrentNumberTracking] = -1.0f;
     TimeAtExtents[uiCurrentNumberTracking] = 0;
     EyeTrackingState[uiCurrentNumberTracking] = 16;
-    FaceAnimationDatas[uiCurrentNumberTracking] = root;
+    FaceAnimationDatas[uiCurrentNumberTracking] = aspFace;
     WorldSaccadeTargets[uiCurrentNumberTracking] = NiPoint3_ZERO;
-    if (focus.node) {
+    if (aspTarget.node) {
       if (uiNumNonNullTargets != uiCurrentNumberTracking)
         SwapEyeTrackingEntry_uint(uiNumNonNullTargets, uiCurrentNumberTracking);
       ++uiNumNonNullTargets;
@@ -788,16 +788,16 @@ extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
 extern "C" void SwapEyeTrackingEntry_uint(uint32_t a, uint32_t b);
 extern "C" void ZeroEyeTrackingEntry(uint32_t a);
 
-void cand(uint32_t* arg1, Vec2* out) {
+void cand(uint32_t* arg1, Vec2* apCurrentUV) {
     EyeTrackingLock_2.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
         if (HandleMap[i] == *arg1) {
-            if (out) {
+            if (apCurrentUV) {
                 Sub* sub = EyesTracking[i]->m138;
                 if (sub) {
                     Vec2 v = sub->m58->items[BSShaderManager_St_uiTextureTransformCurrentBuffer];
-                    out->x = v.x;
-                    out->y = v.y;
+                    apCurrentUV->x = v.x;
+                    apCurrentUV->y = v.y;
                 }
             }
             if (HeadTrackTargets[i] == nullptr) {
@@ -865,11 +865,11 @@ extern uint32_t HandleMap[];
 extern uint16_t EyeTrackingState[];
 
 // Marks the registered entry for id with flag 0x100.
-void EyeTrackingService_ReleaseAtExtents(uint32_t id) {
+void EyeTrackingService_ReleaseAtExtents(uint32_t auiHandleC) {
     BSAutoLock guard(&EyeTrackingLock_2);
     uint32_t count = uiCurrentNumberTracking;
     for (uint32_t i = 0; i < count; ++i) {
-        if (HandleMap[i] == id) {
+        if (HandleMap[i] == auiHandleC) {
             EyeTrackingState[i] |= 0x100;
             i = count;
         }
@@ -885,7 +885,7 @@ extern "C" volatile long EyeTrackingLock_2;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
 extern "C" uint8_t lambda_1472f570_operator_call_helper;
 
-extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t id)
+extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t auiHandleC)
 {
     BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(const_cast<long*>(&EyeTrackingLock_2)), 0);
     uint32_t count = uiCurrentNumberTracking;
@@ -893,7 +893,7 @@ extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t id)
     if (count != 0) {
         uint8_t* base = &lambda_1472f570_operator_call_helper;
         do {
-            if (*reinterpret_cast<uint32_t*>(base + 0x5a5d3b0 + static_cast<uint64_t>(i) * 4) == id) {
+            if (*reinterpret_cast<uint32_t*>(base + 0x5a5d3b0 + static_cast<uint64_t>(i) * 4) == auiHandleC) {
                 *reinterpret_cast<uint16_t*>(base + 0x5a5d4a8 + static_cast<uint64_t>(i) * 2) &= 0xfeff;
                 i = count;
             }
@@ -959,12 +959,12 @@ public:
     SmartPointer pointer;
 };
 
-void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* self, SmartPointer* other) {
-    BSFaceGenAnimationData* temp = other->object;
+void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* at1, SmartPointer* at2) {
+    BSFaceGenAnimationData* temp = at2->object;
     if (temp) temp->IncRefCount();
 
-    *other = self->pointer;
-    self->pointer = temp;
+    *at2 = at1->pointer;
+    at1->pointer = temp;
 
     if (temp) temp->DecRefCount();
 }
@@ -1004,12 +1004,12 @@ public:
     SmartPointer pointer;
 };
 
-void BSSwap_NiPointer_BSGeometry(Holder* self, SmartPointer* other) {
-    BSGeometry* temp = other->object;
+void BSSwap_NiPointer_BSGeometry(Holder* at1, SmartPointer* at2) {
+    BSGeometry* temp = at2->object;
     if (temp) temp->IncRefCount();
 
-    *other = self->pointer;
-    self->pointer = temp;
+    *at2 = at1->pointer;
+    at1->pointer = temp;
 
     if (temp) temp->DecRefCount();
 }
@@ -1049,12 +1049,12 @@ public:
     SmartPointer pointer;
 };
 
-void BSSwap_NiPointer_NiAVObject(Holder* self, SmartPointer* other) {
-    NiAVObject* temp = other->object;
+void BSSwap_NiPointer_NiAVObject(Holder* at1, SmartPointer* at2) {
+    NiAVObject* temp = at2->object;
     if (temp) temp->IncRefCount();
 
-    *other = self->pointer;
-    self->pointer = temp;
+    *at2 = at1->pointer;
+    at1->pointer = temp;
 
     if (temp) temp->DecRefCount();
 }
@@ -1094,12 +1094,12 @@ public:
     SmartPointer pointer;
 };
 
-void BSSwap_NiPointer_NiNode(Holder* self, SmartPointer* other) {
-    NiNode* temp = other->object;
+void BSSwap_NiPointer_NiNode(Holder* at1, SmartPointer* at2) {
+    NiNode* temp = at2->object;
     if (temp) temp->IncRefCount();
 
-    *other = self->pointer;
-    self->pointer = temp;
+    *at2 = at1->pointer;
+    at1->pointer = temp;
 
     if (temp) temp->DecRefCount();
 }

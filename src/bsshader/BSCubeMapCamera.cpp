@@ -391,14 +391,14 @@ struct Object
 void BSTArrayBase_ctor(void* field);
 void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSScrapArray_BSCullingGroup_ctor(Object* object, uint32_t count, uint32_t flags)
+Object* BSScrapArray_BSCullingGroup_ctor(Object* object, uint32_t auiReserveSize, uint32_t auiInitialSize)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(object, count, flags);
+    BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(object, auiReserveSize, auiInitialSize);
     return object;
 }
 }   // namespace ns_BSScrapArray_BSCullingGroup_ctor
@@ -417,14 +417,14 @@ struct Object
 void BSTArrayBase_ctor(void* field);
 void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor(Object* object, uint32_t count, uint32_t flags)
+Object* BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor(Object* object, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(object, count, flags);
+    BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(object, aiReserveSize, aiInitialSize);
     return object;
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor
@@ -500,7 +500,7 @@ struct CullingArray : BSScrapArrayAllocator {
     unsigned int size;
 };
 
-void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, bool release)
+void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, bool abFreeMemory)
 {
     if (self->data) {
         BSCullingGroup* elem = self->data;
@@ -516,7 +516,7 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, boo
                 elem = (BSCullingGroup*)(elem + 0x170);
             } while (--count);
         }
-        if (release)
+        if (abFreeMemory)
             self->Deallocate();
         self->size = 0;
     }
@@ -561,9 +561,9 @@ struct Arr {
     Elem* data;
 };
 
-void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(Arr* arr, uint32_t start, uint32_t count) {
-    Elem* p = arr->data + start;
-    for (uint32_t i = 0; i < count; ++i, ++p) {
+void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(Arr* arr, uint32_t aiStartIndex, uint32_t aiCount) {
+    Elem* p = arr->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
         if (p) {
             new (p) Elem();
         }
@@ -659,10 +659,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 368);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 368);
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve
 
@@ -679,14 +679,14 @@ public:
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(ScrapArray* self, uint32_t first, uint32_t count);
 
-bool ScrapArray::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(uint32_t minCount, uint32_t count)
+bool ScrapArray::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, minCount > count ? minCount : count, 0x170);
-    if (ok && count) {
-        BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(this, 0, count);
-        base.size = count;
+    bool ok = BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x170);
+    if (ok && aiInitialSize) {
+        BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(this, 0, aiInitialSize);
+        base.size = aiInitialSize;
     }
     return ok;
 }

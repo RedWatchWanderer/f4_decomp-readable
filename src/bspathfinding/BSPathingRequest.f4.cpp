@@ -89,11 +89,11 @@ private:
 };
 
 // src: reasoned name; removes all avoid nodes of the requested type.
-void BSPathingRequest::RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE type) {
+void BSPathingRequest::RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeType) {
     BSPathingAvoidNodeArray* nodes = restrictions.avoidNodes;
     if (nodes) {
         for (BSPathingAvoidNodeArray::iterator position = nodes->begin(); nodes && position != nodes->end();) {
-            if (position->type == type)
+            if (position->type == aeType)
                 position = nodes->RemoveAt(position);
             else
                 ++position;

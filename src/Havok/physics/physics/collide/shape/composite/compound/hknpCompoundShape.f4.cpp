@@ -634,33 +634,33 @@ private:
 
 // src: PC_PDB_2019 0x14165a860
 void hknpCompoundShape::buildMassProperties(const MassConfig& massConfig,
-                                            hkDiagonalizedMassProperties& properties) const
+                                            hkDiagonalizedMassProperties& massPropertiesOut) const
 {
     switch (massConfig.m_quality) {
     case MassConfig::QUALITY_LOW:
-        hknpShape::buildMassProperties(massConfig, properties);
+        hknpShape::buildMassProperties(massConfig, massPropertiesOut);
         break;
 
     case MassConfig::QUALITY_MEDIUM:
     case MassConfig::QUALITY_HIGH: {
-        hkLocalArray<hkMassElement> elements(m_instances.getCapacity());
-        for (ShapeInstances::Iterator iterator(m_instances); iterator.isValid(); iterator.next()) {
-            const hknpShapeInstance& instance = *iterator;
+        hkLocalArray<hkMassElement> massElements(m_instances.getCapacity());
+        for (ShapeInstances::Iterator it(m_instances); it.isValid(); it.next()) {
+            const hknpShapeInstance& instance = *it;
             if (instance.isEnabled()) {
-                hkDiagonalizedMassProperties childProperties;
-                if (instance.getShape()->getMassProperties(childProperties) != HK_SUCCESS) {
-                    instance.getShape()->buildMassProperties(massConfig, childProperties);
+                hkDiagonalizedMassProperties dmp;
+                if (instance.getShape()->getMassProperties(dmp) != HK_SUCCESS) {
+                    instance.getShape()->buildMassProperties(massConfig, dmp);
                 }
 
-                hkMassElement& element = elements.expandOne();
-                childProperties.unpack(&element.m_properties);
+                hkMassElement& element = massElements.expandOne();
+                dmp.unpack(&element.m_properties);
                 instance.getFullTransform(element.m_transform);
             }
         }
 
-        hkMassProperties combinedProperties;
-        hkInertiaTensorComputer::combineMassProperties(elements, combinedProperties);
-        properties.pack(combinedProperties);
+        hkMassProperties combinedMassProperties;
+        hkInertiaTensorComputer::combineMassProperties(massElements, combinedMassProperties);
+        massPropertiesOut.pack(combinedMassProperties);
         break;
     }
     default:

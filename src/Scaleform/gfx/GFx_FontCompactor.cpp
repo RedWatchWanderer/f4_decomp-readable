@@ -61,12 +61,12 @@ struct ContourKeyType
 
 int64_t Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(Object* object, const ContourKeyType* source, uint64_t mask);
 
-Element* Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType(Object* object, const ContourKeyType* source)
+Element* Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType(Object* object, const ContourKeyType* key)
 {
     if (object->unknown000)
     {
-        uint64_t mask = source->unknown008 & object->unknown000->unknown008;
-        int64_t index = Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(object, source, mask);
+        uint64_t mask = key->unknown008 & object->unknown000->unknown008;
+        int64_t index = Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(object, key, mask);
         if (index >= 0)
             return &object->unknown000[index + 1];
     }
@@ -96,12 +96,12 @@ struct GlyphKeyType
 
 int64_t Scaleform_HashSetBase_findIndexCore_GlyphKeyType(Object* object, const GlyphKeyType* source, uint64_t mask);
 
-Element* Scaleform_HashSetBase_Get_GlyphKeyType(Object* object, const GlyphKeyType* source)
+Element* Scaleform_HashSetBase_Get_GlyphKeyType(Object* object, const GlyphKeyType* key)
 {
     if (object->unknown000)
     {
-        uint64_t mask = source->HashValue & object->unknown000->unknown008;
-        int64_t index = Scaleform_HashSetBase_findIndexCore_GlyphKeyType(object, source, mask);
+        uint64_t mask = key->HashValue & object->unknown000->unknown008;
+        int64_t index = Scaleform_HashSetBase_findIndexCore_GlyphKeyType(object, key, mask);
         if (index >= 0)
             return &object->unknown000[index + 1];
     }
@@ -359,19 +359,19 @@ struct HashSet
 	void Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* a_heap, const ContourKeyType& a_key, unsigned long long a_hashValue);
 };
 
-void HashSet::Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* a_heap, const ContourKeyType& a_key, unsigned long long a_hashValue)
+void HashSet::Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* pmemAddr, const ContourKeyType& key, unsigned long long hashValue)
 {
-	CheckExpand(a_heap);
+	CheckExpand(pmemAddr);
 
-	a_hashValue &= m_table->m_sizeMask;
+	hashValue &= m_table->m_sizeMask;
 	m_table->m_entryCount++;
 
-	long long index = a_hashValue;
+	long long index = hashValue;
 	HashEntry* naturalEntry = &E(index);
 
 	if (naturalEntry->IsEmpty())
 	{
-		::new (naturalEntry) HashEntry(a_key, -1);
+		::new (naturalEntry) HashEntry(key, -1);
 	}
 	else
 	{
@@ -386,7 +386,7 @@ void HashSet::Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* a_hea
 		if (naturalEntry->GetCachedHash() == (unsigned long long)index)
 		{
 			::new (blankEntry) HashEntry(*naturalEntry);
-			naturalEntry->m_value = a_key;
+			naturalEntry->m_value = key;
 			naturalEntry->m_nextInChain = blankIndex;
 		}
 		else
@@ -403,12 +403,12 @@ void HashSet::Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* a_hea
 				}
 				collidedIndex = e->m_nextInChain;
 			}
-			naturalEntry->m_value = a_key;
+			naturalEntry->m_value = key;
 			naturalEntry->m_nextInChain = -1;
 		}
 	}
 
-	naturalEntry->SetCachedHash(a_hashValue);
+	naturalEntry->SetCachedHash(hashValue);
 }
 }   // namespace ns_Scaleform_HashSetBase_add_FontCompactor_ContourKeyType
 
@@ -463,19 +463,19 @@ struct HashSet
 	void Scaleform_HashSetBase_add_GlyphKeyType(void* a_heap, const GlyphKeyType& a_key, unsigned long long a_hashValue);
 };
 
-void HashSet::Scaleform_HashSetBase_add_GlyphKeyType(void* a_heap, const GlyphKeyType& a_key, unsigned long long a_hashValue)
+void HashSet::Scaleform_HashSetBase_add_GlyphKeyType(void* pmemAddr, const GlyphKeyType& key, unsigned long long hashValue)
 {
-	CheckExpand(a_heap);
+	CheckExpand(pmemAddr);
 
-	a_hashValue &= m_table->m_sizeMask;
+	hashValue &= m_table->m_sizeMask;
 	m_table->m_entryCount++;
 
-	long long index = a_hashValue;
+	long long index = hashValue;
 	HashEntry* naturalEntry = &E(index);
 
 	if (naturalEntry->IsEmpty())
 	{
-		::new (naturalEntry) HashEntry(a_key, -1);
+		::new (naturalEntry) HashEntry(key, -1);
 	}
 	else
 	{
@@ -490,7 +490,7 @@ void HashSet::Scaleform_HashSetBase_add_GlyphKeyType(void* a_heap, const GlyphKe
 		if (naturalEntry->GetCachedHash() == (unsigned long long)index)
 		{
 			::new (blankEntry) HashEntry(*naturalEntry);
-			naturalEntry->m_value = a_key;
+			naturalEntry->m_value = key;
 			naturalEntry->m_nextInChain = blankIndex;
 		}
 		else
@@ -507,12 +507,12 @@ void HashSet::Scaleform_HashSetBase_add_GlyphKeyType(void* a_heap, const GlyphKe
 				}
 				collidedIndex = e->m_nextInChain;
 			}
-			naturalEntry->m_value = a_key;
+			naturalEntry->m_value = key;
 			naturalEntry->m_nextInChain = -1;
 		}
 	}
 
-	naturalEntry->SetCachedHash(a_hashValue);
+	naturalEntry->SetCachedHash(hashValue);
 }
 }   // namespace ns_Scaleform_HashSetBase_add_GlyphKeyType
 
@@ -699,13 +699,13 @@ struct Object
 
 int64_t Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(Object* object, ContourKeyType* argument, uint64_t masked);
 
-int64_t Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType(Object* object, ContourKeyType* argument)
+int64_t Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType(Object* object, ContourKeyType* key)
 {
     Holder* holder = object->holder;
     if (holder == 0)
         return -1;
-    uint64_t masked = argument->value & holder->mask;
-    return Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(object, argument, masked);
+    uint64_t masked = key->value & holder->mask;
+    return Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(object, key, masked);
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType
 
@@ -730,13 +730,13 @@ struct Object
 
 int64_t Scaleform_HashSetBase_findIndexCore_GlyphKeyType(Object* object, GlyphKeyType* argument, uint64_t masked);
 
-int64_t Scaleform_HashSetBase_findIndex_GlyphKeyType(Object* object, GlyphKeyType* argument)
+int64_t Scaleform_HashSetBase_findIndex_GlyphKeyType(Object* object, GlyphKeyType* key)
 {
     Holder* holder = object->holder;
     if (holder == 0)
         return -1;
-    uint64_t masked = argument->HashValue & holder->mask;
-    return Scaleform_HashSetBase_findIndexCore_GlyphKeyType(object, argument, masked);
+    uint64_t masked = key->HashValue & holder->mask;
+    return Scaleform_HashSetBase_findIndexCore_GlyphKeyType(object, key, masked);
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_GlyphKeyType
 
@@ -763,20 +763,20 @@ struct Self
     Table* m_table;
 };
 
-long long Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash(Self* self, const unsigned short* key, long long hash)
+long long Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash(Self* self, const unsigned short* key, long long hashValue)
 {
     Table* table = self->m_table;
-    long long previous = hash;
-    Node* node = &table->m_nodes[hash];
+    long long previous = hashValue;
+    Node* node = &table->m_nodes[hashValue];
 
     if (node->m_link == -2)
         goto fail;
-    if (node->m_hash != hash)
+    if (node->m_hash != hashValue)
         goto fail;
 
     for (;;)
     {
-        if (node->m_hash == hash && node->m_value == *key)
+        if (node->m_hash == hashValue && node->m_value == *key)
             return previous;
 
         previous = node->m_link;
@@ -836,15 +836,15 @@ public:
     HashTable* table;
 };
 
-intptr_t HashSet::Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(const ContourKeyType& key, uintptr_t hash) const
+intptr_t HashSet::Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(const ContourKeyType& key, uintptr_t hashValue) const
 {
-    intptr_t index = hash;
+    intptr_t index = hashValue;
     const HashEntry* entry = &table->entries[index];
     if (entry->IsEmpty() || entry->hash != static_cast<uintptr_t>(index))
         return -1;
     for (;;)
     {
-        if (entry->hash == hash && entry->value == key)
+        if (entry->hash == hashValue && entry->value == key)
             return index;
         index = entry->next;
         if (index == -1)
@@ -1666,9 +1666,9 @@ struct Record
     int unk04;
     int unk08;
 };
-int Scaleform_GFx_FontCompactor_ContourKeyType_operator_call(const void* context, const Record* record)
+int Scaleform_GFx_FontCompactor_ContourKeyType_operator_call(const void* context, const Record* data)
 {
-    return record->unk08;
+    return data->unk08;
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_ContourKeyType_operator_call
 
@@ -1680,9 +1680,9 @@ struct Record
     int unk04;
     int unk08;
 };
-int Scaleform_GFx_FontCompactor_GlyphKeyType_operator_call(const void* context, const Record* record)
+int Scaleform_GFx_FontCompactor_GlyphKeyType_operator_call(const void* context, const Record* data)
 {
-    return record->unk08;
+    return data->unk08;
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_operator_call
 
@@ -3110,10 +3110,10 @@ struct FontCompactor
 void Scaleform_GFx_FontCompactor_EndGlyph(FontCompactor*, unsigned int);
 void Scaleform_GFx_FontCompactor_AssignGlyphInfo(FontCompactor*, unsigned int, unsigned int, unsigned int);
 
-void FontCompactor::EndGlyph(unsigned int auiArg1, int auiArg2, bool auiArg3)
+void FontCompactor::EndGlyph(unsigned int glyphCode, int advanceX, bool mergeContours)
 {
-	Scaleform_GFx_FontCompactor_EndGlyph(this, (unsigned char)auiArg3);
-	Scaleform_GFx_FontCompactor_AssignGlyphInfo(this, ub8 - 1, (unsigned int)auiArg1, (unsigned int)auiArg2);
+	Scaleform_GFx_FontCompactor_EndGlyph(this, (unsigned char)mergeContours);
+	Scaleform_GFx_FontCompactor_AssignGlyphInfo(this, ub8 - 1, (unsigned int)glyphCode, (unsigned int)advanceX);
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint
 
@@ -3563,17 +3563,17 @@ struct FontCompactor {
 void Scaleform_GFx_FontCompactor_normalizeLastContour(FontCompactor* list);
 
 // Starts a new range at the current command and appends the command (offset doubled).
-void FontCompactor::MoveTo(short offset, short value) {
+void FontCompactor::MoveTo(short offset, short y) {
     if (ranges.count) {
         Scaleform_GFx_FontCompactor_normalizeLastContour(this);
     }
-    DrawRange range;
-    range.start = static_cast<uint32_t>(commands.count);
-    range.count = 1;
-    PushBack(&ranges, range);
+    DrawRange c;
+    c.start = static_cast<uint32_t>(commands.count);
+    c.count = 1;
+    PushBack(&ranges, c);
     DrawCommand command;
     command.offset = offset * 2;
-    command.value = value;
+    command.value = y;
     PushBack(&commands, command);
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_MoveTo
@@ -3595,11 +3595,11 @@ public:
 
 void Scaleform_ArrayPagedBase_allocatePage_uchar(PagedByteSink* self, uint64_t page);
 
-void PagedByteSink::Scaleform_ArrayPagedBase_PushBack_uchar(const uint8_t* byte) {
+void PagedByteSink::Scaleform_ArrayPagedBase_PushBack_uchar(const uint8_t* val) {
     uint64_t page = cursor >> 12;
     if (page >= pageCount)
         Scaleform_ArrayPagedBase_allocatePage_uchar(this, page);
-    pages[page][cursor & 0xFFFu] = *byte;
+    pages[page][cursor & 0xFFFu] = *val;
     ++cursor;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_uchar
@@ -3616,7 +3616,7 @@ struct Container {
     uint64_t* blocks;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_PushBack_ContourType(Container* self, uint64_t* value)
+extern "C" void Scaleform_ArrayPagedBase_PushBack_ContourType(Container* self, uint64_t* val)
 {
     uint64_t index = self->count >> 6;
     if (index >= self->capacity) {
@@ -3624,7 +3624,7 @@ extern "C" void Scaleform_ArrayPagedBase_PushBack_ContourType(Container* self, u
     }
     uint64_t offset = self->count & 0x3f;
     uint64_t* block = reinterpret_cast<uint64_t*>(self->blocks[index]);
-    block[offset] = *value;
+    block[offset] = *val;
     ++self->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_ContourType
@@ -3641,7 +3641,7 @@ struct Container {
     uint64_t* blocks;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_PushBack_GlyphInfoType(Container* self, uint64_t* value)
+extern "C" void Scaleform_ArrayPagedBase_PushBack_GlyphInfoType(Container* self, uint64_t* val)
 {
     uint64_t index = self->count >> 6;
     if (index >= self->capacity) {
@@ -3649,7 +3649,7 @@ extern "C" void Scaleform_ArrayPagedBase_PushBack_GlyphInfoType(Container* self,
     }
     uint64_t offset = self->count & 0x3f;
     uint64_t* block = reinterpret_cast<uint64_t*>(self->blocks[index]);
-    block[offset] = *value;
+    block[offset] = *val;
     ++self->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphInfoType
@@ -3666,7 +3666,7 @@ struct Container {
     uint64_t* blocks;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_PushBack_KerningPairType(Container* self, uint64_t* value)
+extern "C" void Scaleform_ArrayPagedBase_PushBack_KerningPairType(Container* self, uint64_t* val)
 {
     uint64_t index = self->count >> 6;
     if (index >= self->capacity) {
@@ -3674,7 +3674,7 @@ extern "C" void Scaleform_ArrayPagedBase_PushBack_KerningPairType(Container* sel
     }
     uint64_t offset = self->count & 0x3f;
     uint64_t* block = reinterpret_cast<uint64_t*>(self->blocks[index]);
-    block[offset] = *value;
+    block[offset] = *val;
     ++self->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_KerningPairType
@@ -3692,13 +3692,13 @@ struct Object
 
 void Scaleform_ArrayPagedBase_allocatePage_VertexType(Object* object, uint64_t blockIndex);
 
-void Scaleform_ArrayPagedBase_PushBack_VertexType(Object* object, const uint32_t* value)
+void Scaleform_ArrayPagedBase_PushBack_VertexType(Object* object, const uint32_t* val)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->blockCount)
         Scaleform_ArrayPagedBase_allocatePage_VertexType(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 0x3f;
-    object->blocks[blockIndex][slot] = *value;
+    object->blocks[blockIndex][slot] = *val;
     object->count++;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_VertexType
@@ -3972,11 +3972,11 @@ struct FontCompactor
 };
 
 // Writes a 16-bit value (little endian) at the current position, without moving it.
-void FontCompactor::Scaleform_GFx_FontCompactor_UpdateFlags(int32_t value)
+void FontCompactor::Scaleform_GFx_FontCompactor_UpdateFlags(int32_t flags)
 {
     uint32_t p = position;
-    At(p) = (uint8_t)value;
-    At(p + 1) = (uint8_t)(value >> 8);
+    At(p) = (uint8_t)flags;
+    At(p + 1) = (uint8_t)(flags >> 8);
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateFlags
 
@@ -4001,16 +4001,16 @@ struct FontCompactor {
 };
 
 // src: PC_PDB_2019 0x142427420
-void FontCompactor::UpdateMetrics(int self, int ascent, int descent) {
+void FontCompactor::UpdateMetrics(int ascent, int descent, int leading) {
     unsigned int p = m_pos + 4;
-    WriteByte(p, (unsigned char)self);
-    WriteByte(p + 1, (unsigned char)(self >> 8));
+    WriteByte(p, (unsigned char)ascent);
+    WriteByte(p + 1, (unsigned char)(ascent >> 8));
     unsigned int p2 = m_pos + 6;
-    WriteByte(p2, (unsigned char)ascent);
-    WriteByte(p2 + 1, (unsigned char)(ascent >> 8));
+    WriteByte(p2, (unsigned char)descent);
+    WriteByte(p2 + 1, (unsigned char)(descent >> 8));
     unsigned int p3 = m_pos + 8;
-    WriteByte(p3, (unsigned char)descent);
-    WriteByte(p3 + 1, (unsigned char)(descent >> 8));
+    WriteByte(p3, (unsigned char)leading);
+    WriteByte(p3 + 1, (unsigned char)(leading >> 8));
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateMetrics
 
@@ -4048,7 +4048,7 @@ struct Cls {
     void* unk20;
 };
 
-extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t value)
+extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t v)
 {
     Cls* obj = static_cast<Cls*>(self->unk00);
     uint64_t index = obj->unk08 >> 12;
@@ -4058,7 +4058,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t value
     uint32_t offset = static_cast<uint32_t>(obj->unk08) & 0xFFF;
     uint8_t* block = static_cast<uint8_t*>(obj->unk20);
     uint8_t* slot = *reinterpret_cast<uint8_t**>(block + index * 8);
-    slot[offset] = value;
+    slot[offset] = v;
     ++obj->unk08;
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar
@@ -4083,30 +4083,30 @@ struct PagedBytes {
 };
 struct EdgeEncoder { PagedBytes* output; };
 // Write a straight edge using the smallest signed coordinate width that fits both deltas.
-uint32_t Scaleform_GFx_PathDataEncoder_WriteLine(EdgeEncoder* encoder, int32_t dx, int32_t dy) {
-    if (dx >= -32 && dx <= 31 && dy >= -32 && dy <= 31) {
-        encoder->output->Put(uint8_t(4 | (uint8_t(dx) << 4)));
-        encoder->output->Put(uint8_t(((dx >> 4) & 3) | (uint8_t(dy) << 2)));
+uint32_t Scaleform_GFx_PathDataEncoder_WriteLine(EdgeEncoder* encoder, int32_t x, int32_t y) {
+    if (x >= -32 && x <= 31 && y >= -32 && y <= 31) {
+        encoder->output->Put(uint8_t(4 | (uint8_t(x) << 4)));
+        encoder->output->Put(uint8_t(((x >> 4) & 3) | (uint8_t(y) << 2)));
         return 2;
     }
-    if (dx >= -512 && dx <= 511 && dy >= -512 && dy <= 511) {
-        encoder->output->Put(uint8_t(5 | (uint8_t(dx) << 4)));
-        encoder->output->Put(uint8_t(((dx >> 4) & 63) | (uint8_t(dy) << 6)));
-        encoder->output->Put(uint8_t(dy >> 2));
+    if (x >= -512 && x <= 511 && y >= -512 && y <= 511) {
+        encoder->output->Put(uint8_t(5 | (uint8_t(x) << 4)));
+        encoder->output->Put(uint8_t(((x >> 4) & 63) | (uint8_t(y) << 6)));
+        encoder->output->Put(uint8_t(y >> 2));
         return 3;
     }
-    if (dx >= -8192 && dx <= 8191 && dy >= -8192 && dy <= 8191) {
-        encoder->output->Put(uint8_t(6 | (uint8_t(dx) << 4)));
-        encoder->output->Put(uint8_t(dx >> 4));
-        encoder->output->Put(uint8_t(((dx >> 12) & 3) | (uint8_t(dy) << 2)));
-        encoder->output->Put(uint8_t(dy >> 6));
+    if (x >= -8192 && x <= 8191 && y >= -8192 && y <= 8191) {
+        encoder->output->Put(uint8_t(6 | (uint8_t(x) << 4)));
+        encoder->output->Put(uint8_t(x >> 4));
+        encoder->output->Put(uint8_t(((x >> 12) & 3) | (uint8_t(y) << 2)));
+        encoder->output->Put(uint8_t(y >> 6));
         return 4;
     }
-    encoder->output->Put(uint8_t(7 | (uint8_t(dx) << 4)));
-    encoder->output->Put(uint8_t(dx >> 4));
-    encoder->output->Put(uint8_t(((dx >> 12) & 63) | (uint8_t(dy) << 6)));
-    encoder->output->Put(uint8_t(dy >> 2));
-    encoder->output->Put(uint8_t(dy >> 10));
+    encoder->output->Put(uint8_t(7 | (uint8_t(x) << 4)));
+    encoder->output->Put(uint8_t(x >> 4));
+    encoder->output->Put(uint8_t(((x >> 12) & 63) | (uint8_t(y) << 6)));
+    encoder->output->Put(uint8_t(y >> 2));
+    encoder->output->Put(uint8_t(y >> 10));
     return 5;
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteLine
@@ -4123,7 +4123,7 @@ struct Cls {
     void** unk20;
 };
 
-extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(Cls** self, uint32_t value)
+extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(Cls** self, uint32_t v)
 {
     Cls* b = *self;
     uint64_t idx = b->unk08 >> 0xc;
@@ -4132,12 +4132,12 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(Cls** self, uint
     }
     uint32_t ecx = static_cast<uint32_t>(b->unk08) & 0xfff;
     uint8_t* rax = static_cast<uint8_t*>(b->unk20[idx]);
-    rax[ecx] = static_cast<uint8_t>(value);
+    rax[ecx] = static_cast<uint8_t>(v);
     ++b->unk08;
 
     Cls* b2 = *self;
     uint64_t idx2 = b2->unk08 >> 0xc;
-    int32_t shifted = static_cast<int32_t>(value) >> 8;
+    int32_t shifted = static_cast<int32_t>(v) >> 8;
     if (idx2 >= b2->unk10) {
         Scaleform_ArrayPagedBase_allocatePage_uchar(b2, idx2);
     }
@@ -4476,9 +4476,9 @@ static inline void* AllocateBlock()
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
-void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t index)
+void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t nb)
 {
-    if (index >= table->capacity) {
+    if (nb >= table->capacity) {
         void** grown;
         if (table->blocks) {
             grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Reallocate(table->blocks, table->capacity * 8 + 0x200));
@@ -4488,7 +4488,7 @@ void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t
         table->capacity += 0x40;
         table->blocks = grown;
     }
-    table->blocks[index] = AllocateBlock();
+    table->blocks[nb] = AllocateBlock();
     ++table->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_ContourType
@@ -4526,9 +4526,9 @@ static inline void* AllocateBlock()
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
-void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size_t index)
+void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size_t nb)
 {
-    if (index >= table->capacity) {
+    if (nb >= table->capacity) {
         void** grown;
         if (table->blocks) {
             grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Reallocate(table->blocks, table->capacity * 8 + 0x200));
@@ -4538,7 +4538,7 @@ void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size
         table->capacity += 0x40;
         table->blocks = grown;
     }
-    table->blocks[index] = AllocateBlock();
+    table->blocks[nb] = AllocateBlock();
     ++table->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType
@@ -4576,9 +4576,9 @@ static inline void* AllocateBlock()
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
-void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, size_t index)
+void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, size_t nb)
 {
-    if (index >= table->capacity) {
+    if (nb >= table->capacity) {
         void** grown;
         if (table->blocks) {
             grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Reallocate(table->blocks, table->capacity * 8 + 0x200));
@@ -4588,7 +4588,7 @@ void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, si
         table->capacity += 0x40;
         table->blocks = grown;
     }
-    table->blocks[index] = AllocateBlock();
+    table->blocks[nb] = AllocateBlock();
     ++table->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_KerningPairType
@@ -4627,10 +4627,10 @@ struct PageArray
 // Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::VertexType,6,64,
 //     Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::VertexType,261>>::allocatePage
 // src: PDB 1.10.155
-void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t pageIndex)
+void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t nb)
 {
     uint32_t category;
-    if (pageIndex >= array->maxPages)
+    if (nb >= array->maxPages)
     {
         void** newPages;
         if (array->pages)
@@ -4644,7 +4644,7 @@ void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t p
         array->pages = newPages;
     }
     category = 261;
-    array->pages[pageIndex] = (((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
+    array->pages[nb] = (((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
     ++array->numPages;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType
@@ -4750,9 +4750,9 @@ inline void FontCompactor::extendBounds(int* x1, int* y1, int* x2, int* y2,
     if (y > *y2) *y2 = y;
 }
 
-void FontCompactor::computeBounds(int* self, int* y1, int* x2, int* y2) const
+void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
 {
-    *self =  16383;
+    *x1 =  16383;
     *y1 =  16383;
     *x2 = -16383;
     *y2 = -16383;
@@ -4763,7 +4763,7 @@ void FontCompactor::computeBounds(int* self, int* y1, int* x2, int* y2) const
         const ContourType& c = TmpContours[i];
         VertexType v1 = TmpVertices[c.DataStart];
         v1.x >>= 1;
-        extendBounds(self, y1, x2, y2, v1.x, v1.y);
+        extendBounds(x1, y1, x2, y2, v1.x, v1.y);
         for (j = 1; j < c.DataSize; ++j)
         {
             const VertexType& v2 = TmpVertices[c.DataStart + j];
@@ -4779,7 +4779,7 @@ void FontCompactor::computeBounds(int* self, int* y1, int* x2, int* y2) const
                                                   float(v2.x >> 1), float(v2.y),
                                                   float(v3.x >> 1), float(v3.y),
                                                   t, &x, &y);
-                    extendBounds(self, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
+                    extendBounds(x1, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
                 }
                 t = Render::Math2D::QuadCurveExtremum(float(v1.y), float(v2.y), float(v3.y));
                 if (t > 0 && t < 1)
@@ -4788,7 +4788,7 @@ void FontCompactor::computeBounds(int* self, int* y1, int* x2, int* y2) const
                                                   float(v2.x >> 1), float(v2.y),
                                                   float(v3.x >> 1), float(v3.y),
                                                   t, &x, &y);
-                    extendBounds(self, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
+                    extendBounds(x1, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
                 }
                 v1 = v3;
             }
@@ -4796,7 +4796,7 @@ void FontCompactor::computeBounds(int* self, int* y1, int* x2, int* y2) const
                 v1 = v2;
 
             v1.x >>= 1;
-            extendBounds(self, y1, x2, y2, v1.x, v1.y);
+            extendBounds(x1, y1, x2, y2, v1.x, v1.y);
         }
     }
 }
@@ -4952,12 +4952,12 @@ public:
 // Close and normalize the current contour: drop a duplicate closing vertex, discard contours
 // with fewer than 3 vertices, or rotate so the contour begins at its lexicographically minimum vertex.
 void ShapePathPacker::CloseLastContour() {  // src: reasoned
-    PackedVertex v;
+    PackedVertex v1;
     PackedContour& contour = Contours.Last();
     PackedVertex lastVertex = Vertices.Last();
     if ((lastVertex.x & 1) == 0) {
-        v = Vertices[contour.StartVertex];
-        if (v == lastVertex) {
+        v1 = Vertices[contour.StartVertex];
+        if (v1 == lastVertex) {
             --contour.NumVertices;
             Vertices.PopBack();
         }
@@ -4974,17 +4974,17 @@ void ShapePathPacker::CloseLastContour() {  // src: reasoned
     uint32_t minIdx = 0;
 
     for (uint32_t i = 1; i < contour.NumVertices; ++i) {
-        v = Vertices[contour.StartVertex + i];
-        if (v.x & 1) {
+        v1 = Vertices[contour.StartVertex + i];
+        if (v1.x & 1) {
             ++i;
             continue;
         }
-        if (v.y < minY) {
-            minY = v.y;
+        if (v1.y < minY) {
+            minY = v1.y;
             minIdx = i;
-        } else if (v.y == minY) {
-            if ((v.x >> 1) < minX) {
-                minX = v.x;
+        } else if (v1.y == minY) {
+            if ((v1.x >> 1) < minX) {
+                minX = v1.x;
                 minIdx = i;
             }
         }
@@ -4995,23 +4995,23 @@ void ShapePathPacker::CloseLastContour() {  // src: reasoned
     }
 
     TempVertices.Clear();
-    v = Vertices[contour.StartVertex + minIdx];
-    v.x &= ~1;
-    TempVertices.PushBack(v);
+    v1 = Vertices[contour.StartVertex + minIdx];
+    v1.x &= ~1;
+    TempVertices.PushBack(v1);
 
     uint32_t pos = minIdx;
     for (uint32_t i = 1; i < contour.NumVertices; ++i) {
         ++pos;
-        v = Vertices[contour.StartVertex + (pos % contour.NumVertices)];
-        if (v.x & 1) {
+        v1 = Vertices[contour.StartVertex + (pos % contour.NumVertices)];
+        if (v1.x & 1) {
             ++i;
             ++pos;
             PackedVertex vNext = Vertices[contour.StartVertex + (pos % contour.NumVertices)];
-            TempVertices.PushBack(v);
+            TempVertices.PushBack(v1);
             TempVertices.PushBack(vNext);
         } else {
-            if ((TempVertices.Last().x >> 1) != (v.x >> 1) || v.y != TempVertices.Last().y) {
-                TempVertices.PushBack(v);
+            if ((TempVertices.Last().x >> 1) != (v1.x >> 1) || v1.y != TempVertices.Last().y) {
+                TempVertices.PushBack(v1);
             }
         }
     }
@@ -5560,7 +5560,7 @@ struct HashSet
     }
 };
 
-void HashSet::Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(void* heap, uint64_t newSize)
+void HashSet::Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(void* pheapAddr, uint64_t newSize)
 {
     if (newSize == 0)
     {
@@ -5590,7 +5590,7 @@ void HashSet::Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(void* heap, uint
             Entry* e = &E(i);
             if (!e->IsEmpty())
             {
-                newHash.Add(heap, e->value);
+                newHash.Add(pheapAddr, e->value);
                 e->Clear();
             }
         }

@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbParametricMotionGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbParametricMotionGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator
 
@@ -38,9 +38,9 @@ void hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(void* buffer, ui
 
 void* getVtablehkbParametricMotionGenerator()
 {
-    uint8_t buffer[0xF0];
-    hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xF0];
+    hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbParametricMotionGenerator
 

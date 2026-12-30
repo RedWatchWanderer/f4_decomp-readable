@@ -44,18 +44,18 @@ struct HalfBuffer {
     int32_t count;
 };
 
-void cleanupLoadedObjecthkMeshSectionCinfo(HalfBuffer* buffer)
+void cleanupLoadedObjecthkMeshSectionCinfo(HalfBuffer* p)
 {
-    int32_t count = buffer->count;
-    buffer->field18 = 0;
+    int32_t count = p->count;
+    p->field18 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(p->data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    p->data = 0;
+    p->count = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_cleanupLoadedObjecthkMeshSectionCinfo
 
@@ -105,13 +105,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkMeshSectionCinfo_operator_delete(int64_t argument1)
+void hkMeshSectionCinfo_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x40));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x40));
   }
   return;
 }

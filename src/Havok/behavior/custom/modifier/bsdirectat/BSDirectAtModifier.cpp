@@ -341,17 +341,17 @@ struct BSDirectAtModifier
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned int);
 
-void BSDirectAtModifier_getActiveEvents(const BSDirectAtModifier* apThis, unsigned __int64 auiArg1)
+void BSDirectAtModifier_getActiveEvents(const BSDirectAtModifier* apThis, unsigned __int64 activeEvents)
 {
 	int u982 = apThis->m_useCurrentSourceBonePoseEventId;
 	if ((int)((unsigned int)u982) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u982, 1);
+	hkMapBase_insert_uint64(activeEvents, hkContainerHeapAllocator_s_alloc, u982, 1);
 	}
 	int ua02 = apThis->m_snapToTargetEventId;
 	if ((int)((unsigned int)ua02) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, ua02, 1);
+	hkMapBase_insert_uint64(activeEvents, hkContainerHeapAllocator_s_alloc, ua02, 1);
 	}
 }
 }   // namespace ns_BSDirectAtModifier_getActiveEvents
@@ -859,53 +859,53 @@ public:
     DirectAtRuntimeChain runtimeChain;
 };
 
-BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& other)
-    : hkbModifier(other),
-      m_directAtOn_m_bool(other.m_directAtOn_m_bool),
-      m_target_m_storage(other.m_target_m_storage),
-      m_context_m_storage(other.m_context_m_storage),
-      sourceBoneIndex(other.sourceBoneIndex),
-      m_offsetsCharacterRelative_m_bool(other.m_offsetsCharacterRelative_m_bool),
-      startBoneIndex(other.startBoneIndex),
-      endBoneIndex(other.endBoneIndex),
-      limitHeadingDegrees(other.limitHeadingDegrees),
-      limitPitchDegrees(other.limitPitchDegrees),
-      offsetHeadingDegrees(other.offsetHeadingDegrees),
-      offsetPitchDegrees(other.offsetPitchDegrees),
-      onGain(other.onGain),
-      offGain(other.offGain),
-      m_onLeadIn(other.m_onLeadIn),
-      m_offLeadIn(other.m_offLeadIn),
-      m_initialHeadingOffset(other.m_initialHeadingOffset),
-      m_initialPitchOffset(other.m_initialPitchOffset),
-      m_initialGain(other.m_initialGain),
-      m_allowSourceBonePoseCapture_m_bool(other.m_allowSourceBonePoseCapture_m_bool),
-      m_sourceBonePoseCaptureBlendGain(other.m_sourceBonePoseCaptureBlendGain),
-      m_useCurrentSourceBonePoseEventId(other.m_useCurrentSourceBonePoseEventId),
-      m_counteractSourceBoneWorldSpaceDelta_m_bool(other.m_counteractSourceBoneWorldSpaceDelta_m_bool),
-      m_snapToTargetEventId(other.m_snapToTargetEventId),
-      m_directAtCameraX(other.m_directAtCameraX),
-      m_directAtCameraY(other.m_directAtCameraY),
-      m_directAtCameraZ(other.m_directAtCameraZ),
-      m_drawDebugInfo_m_bool(other.m_drawDebugInfo_m_bool),
-      m_active_m_bool(other.m_active_m_bool),
-      m_currentHeadingOffset(other.m_currentHeadingOffset),
-      m_currentPitchOffset(other.m_currentPitchOffset),
-      m_currentGain(other.m_currentGain),
-      m_firstModify_m_bool(other.m_firstModify_m_bool),
-      m_headingOffset(other.m_headingOffset),
-      m_pitchOffset(other.m_pitchOffset),
-      m_buseSourceBonePoseCapture_m_bool(other.m_buseSourceBonePoseCapture_m_bool),
-      m_sourceBonePoseGain(other.m_sourceBonePoseGain),
-      fieldE0(other.fieldE0),
-      fieldF0(other.fieldF0),
-      field100(other.field100),
-      tracking(other.tracking),
-      m_snapToTarget_m_bool(other.m_snapToTarget_m_bool),
-      m_timeStep(other.m_timeStep),
-      m_directAtTarget_m_bool(other.m_directAtTarget_m_bool),
-      field160(other.field160),
-      reference(other.reference)
+BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
+    : hkbModifier(mod),
+      m_directAtOn_m_bool(mod.m_directAtOn_m_bool),
+      m_target_m_storage(mod.m_target_m_storage),
+      m_context_m_storage(mod.m_context_m_storage),
+      sourceBoneIndex(mod.sourceBoneIndex),
+      m_offsetsCharacterRelative_m_bool(mod.m_offsetsCharacterRelative_m_bool),
+      startBoneIndex(mod.startBoneIndex),
+      endBoneIndex(mod.endBoneIndex),
+      limitHeadingDegrees(mod.limitHeadingDegrees),
+      limitPitchDegrees(mod.limitPitchDegrees),
+      offsetHeadingDegrees(mod.offsetHeadingDegrees),
+      offsetPitchDegrees(mod.offsetPitchDegrees),
+      onGain(mod.onGain),
+      offGain(mod.offGain),
+      m_onLeadIn(mod.m_onLeadIn),
+      m_offLeadIn(mod.m_offLeadIn),
+      m_initialHeadingOffset(mod.m_initialHeadingOffset),
+      m_initialPitchOffset(mod.m_initialPitchOffset),
+      m_initialGain(mod.m_initialGain),
+      m_allowSourceBonePoseCapture_m_bool(mod.m_allowSourceBonePoseCapture_m_bool),
+      m_sourceBonePoseCaptureBlendGain(mod.m_sourceBonePoseCaptureBlendGain),
+      m_useCurrentSourceBonePoseEventId(mod.m_useCurrentSourceBonePoseEventId),
+      m_counteractSourceBoneWorldSpaceDelta_m_bool(mod.m_counteractSourceBoneWorldSpaceDelta_m_bool),
+      m_snapToTargetEventId(mod.m_snapToTargetEventId),
+      m_directAtCameraX(mod.m_directAtCameraX),
+      m_directAtCameraY(mod.m_directAtCameraY),
+      m_directAtCameraZ(mod.m_directAtCameraZ),
+      m_drawDebugInfo_m_bool(mod.m_drawDebugInfo_m_bool),
+      m_active_m_bool(mod.m_active_m_bool),
+      m_currentHeadingOffset(mod.m_currentHeadingOffset),
+      m_currentPitchOffset(mod.m_currentPitchOffset),
+      m_currentGain(mod.m_currentGain),
+      m_firstModify_m_bool(mod.m_firstModify_m_bool),
+      m_headingOffset(mod.m_headingOffset),
+      m_pitchOffset(mod.m_pitchOffset),
+      m_buseSourceBonePoseCapture_m_bool(mod.m_buseSourceBonePoseCapture_m_bool),
+      m_sourceBonePoseGain(mod.m_sourceBonePoseGain),
+      fieldE0(mod.fieldE0),
+      fieldF0(mod.fieldF0),
+      field100(mod.field100),
+      tracking(mod.tracking),
+      m_snapToTarget_m_bool(mod.m_snapToTarget_m_bool),
+      m_timeStep(mod.m_timeStep),
+      m_directAtTarget_m_bool(mod.m_directAtTarget_m_bool),
+      field160(mod.field160),
+      reference(mod.reference)
 {
 }
 }   // namespace ns_BSDirectAtModifier_ctor_2
@@ -1026,10 +1026,10 @@ struct Handler {
 extern Handler* BSIDirectAtModifierSingleton_pInstanceS;  // the registered handler
 
 // Forwards the call and its five arguments to the registered handler BSIDirectAtModifierSingleton_pInstanceS, when there is one.
-void BSIDirectAtModifierSingleton_GetTargetInfo(void* first, uint32_t second, void* third, void* fourth, void* fifth)
+void BSIDirectAtModifierSingleton_GetTargetInfo(void* arContext, uint32_t aContext, void* arHasTarget, void* arLocation, void* arWorldTransform)
 {
     if (BSIDirectAtModifierSingleton_pInstanceS) {
-        BSIDirectAtModifierSingleton_pInstanceS->Handle(first, second, third, fourth, fifth);
+        BSIDirectAtModifierSingleton_pInstanceS->Handle(arContext, aContext, arHasTarget, arLocation, arWorldTransform);
     }
 }
 }   // namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo

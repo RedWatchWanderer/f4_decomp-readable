@@ -8,10 +8,10 @@
 // @f4 0x141a6a440
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkaBone(void* object)
+void finishLoadedObjecthkaBone(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141a6a460

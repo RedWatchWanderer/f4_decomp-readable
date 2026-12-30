@@ -97,8 +97,8 @@ struct BSWaterShader {
 extern void BSShader_EndTechnique(BSWaterShader *);
 
 // src: RTTI BSWaterShader, slot 3 of BSShader
-void BSWaterShader::RestoreTechnique(unsigned pass) {
-    unsigned techniqueMode = (pass >> 13) & 15;
+void BSWaterShader::RestoreTechnique(unsigned auiCurrentPass) {
+    unsigned techniqueMode = (auiCurrentPass >> 13) & 15;
     WaterRenderState &raster = currentState();
     if (raster.cullMode != 1) {
         raster.dirty |= 8;
@@ -110,7 +110,7 @@ void BSWaterShader::RestoreTechnique(unsigned pass) {
         stencil.stencilMode = 0;
         stencil.stencilReference = 255;
     }
-    unsigned specular = specularLights(pass);
+    unsigned specular = specularLights(auiCurrentPass);
     if (specular != 0)
         resetBlend();
     if (techniqueMode == 12) {
@@ -132,7 +132,7 @@ void BSWaterShader::RestoreTechnique(unsigned pass) {
         resetBlend();
         resetWriteMode();
     }
-    bool clearDepthTexture = !(pass & Reflection) && (pass & ScreenSpaceReflection);
+    bool clearDepthTexture = !(auiCurrentPass & Reflection) && (auiCurrentPass & ScreenSpaceReflection);
     if (((technique & Depth) && (technique & ~static_cast<unsigned>(Va))) || clearDepthTexture)
         clearTexture(7);
     BSShader_EndTechnique(this);
@@ -569,8 +569,8 @@ static inline void copyConstant(ConstantGroup &group, unsigned char slot, const 
 }
 
 // src: RTTI BSWaterShader, slot 4 of BSShader
-void BSWaterShader::SetupMaterial(const BSShaderMaterial *material) {
-    const BSWaterShaderMaterial &water = *static_cast<const BSWaterShaderMaterial *>(material);
+void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
+    const BSWaterShaderMaterial &water = *static_cast<const BSWaterShaderMaterial *>(apMaterial);
     unsigned mode = (technique >> 13) & 15;
     bool vertexOnly = false;
     bool usePixel = true;
@@ -767,9 +767,9 @@ struct BSWaterShader {
     void RestoreGeometry(BSRenderPass* pass);
 };
 
-void BSWaterShader::RestoreGeometry(BSRenderPass* pass)
+void BSWaterShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
-    uint32_t flags = pass->Flags();
+    uint32_t flags = apCurrentPass->Flags();
     uint32_t options = Options();
     uint32_t mode = (flags >> 13) & 0xf;
     if ((flags & 0x40) && mode == 9)
@@ -1013,26 +1013,26 @@ static inline BSGraphics::RendererShadowState& GetShadowState()
 }
 
 // src: PC_PDB_2019 0x14288e9b0
-void BSWaterShader::GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* constants,
-                                                      const NiTransform& world)
+void BSWaterShader::GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* apPerGeometryPS,
+                                                      const NiTransform& aWorld)
 {
     const unsigned char offset = BSShader_pCurrentPixelShader->textureProjectionOffset;
     DirectX::XMMATRIX* destination = offset != 0xff
-        ? reinterpret_cast<DirectX::XMMATRIX*>(constants->GetConstant(offset)) : &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+        ? reinterpret_cast<DirectX::XMMATRIX*>(apPerGeometryPS->GetConstant(offset)) : &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 
-    const __m128 translation = world.translationAndScale;
+    const __m128 translation = aWorld.translationAndScale;
     const __m128& positionAdjust = GetShadowState().positionAdjust;
     const __m128 scale = _mm_shuffle_ps(translation, translation, _MM_SHUFFLE(3, 3, 3, 3));
     __m128 relativeTranslation = _mm_sub_ps(translation, positionAdjust);
     relativeTranslation = _mm_shuffle_ps(relativeTranslation, relativeTranslation, _MM_SHUFFLE(0, 2, 1, 3));
     relativeTranslation = _mm_move_ss(relativeTranslation, DirectX_g_XMOne);
     relativeTranslation = _mm_shuffle_ps(relativeTranslation, relativeTranslation, _MM_SHUFFLE(0, 2, 1, 3));
-    DirectX::XMMATRIX worldMatrix;
-    worldMatrix.r[1] = _mm_mul_ps(world.rotation[1], scale);
-    worldMatrix.r[0] = _mm_mul_ps(world.rotation[0], scale);
-    worldMatrix.r[3] = relativeTranslation;
-    worldMatrix.r[2] = _mm_mul_ps(world.rotation[2], scale);
-    *destination = DirectX::XMMatrixMultiplyTranspose(worldMatrix, GetShadowState().textureProjection);
+    DirectX::XMMATRIX world;
+    world.r[1] = _mm_mul_ps(aWorld.rotation[1], scale);
+    world.r[0] = _mm_mul_ps(aWorld.rotation[0], scale);
+    world.r[3] = relativeTranslation;
+    world.r[2] = _mm_mul_ps(aWorld.rotation[2], scale);
+    *destination = DirectX::XMMatrixMultiplyTranspose(world, GetShadowState().textureProjection);
 }
 }   // namespace ns_BSWaterShader_GeometrySetupConstantTextureProj
 
@@ -1175,10 +1175,10 @@ namespace ns_BSWaterShader_lambda_a69708c8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, void** appObject)
+bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSWaterShader_lambda_a69708c8_operator_call
@@ -1199,9 +1199,9 @@ namespace ns_BSWaterShader_lambda_e6b9693b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSWaterShader_lambda_e6b9693b_helper_func_cdecl(void* apArg)
+bool BSWaterShader_lambda_e6b9693b_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSWaterShader_lambda_e6b9693b_helper_func_cdecl

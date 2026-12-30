@@ -1906,41 +1906,41 @@ struct LocalRB {
 };
 
 // src: PC_PDB_2019 0x141f86fd0
-void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(hkVector4f* positions, hkVector4f* previousPositions, const LocalLC* lc,
-                   const LocalRB* rb, uint32_t indexOffset, const hkVector4f* stiffness)
+void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(hkVector4f* particlePositions, hkVector4f* particlePositionsPrev, const LocalLC* localConstraint,
+                   const LocalRB* referenceBuffer, uint32_t indexOffset, const hkVector4f* constraintStiffness)
 {
-    int stride = lc->stride;
-    const float* s1 = (const float*)(rb->t1 + (int)rb->i1 * stride);
-    const float* s2 = (const float*)(rb->t2 + (int)rb->i2 * stride);
+    int stride = localConstraint->stride;
+    const float* s1 = (const float*)(referenceBuffer->t1 + (int)referenceBuffer->i1 * stride);
+    const float* s2 = (const float*)(referenceBuffer->t2 + (int)referenceBuffer->i2 * stride);
 
     hkVector4f n;
     n.m_quad = _mm_loadu_ps(s1);
     hkVector4f o0;
-    o0.setAll(lc->o0);
+    o0.setAll(localConstraint->o0);
     hkVector4f o1;
-    o1.setAll(lc->o1);
+    o1.setAll(localConstraint->o1);
     hkVector4f o2;
-    o2.setAll(lc->o2);
+    o2.setAll(localConstraint->o2);
     hkVector4f m;
     m.m_quad = _mm_loadu_ps(s2);
 
 
     hkVector4f xn;
-    xn.setAddMul(rb->mat.getColumn<3>(), rb->mat.getColumn<0>(), n.getComponent<0>());
-    const hkMatrix4f* matPtr = &rb->mat;
+    xn.setAddMul(referenceBuffer->mat.getColumn<3>(), referenceBuffer->mat.getColumn<0>(), n.getComponent<0>());
+    const hkMatrix4f* matPtr = &referenceBuffer->mat;
     xn.addMul(matPtr->getColumn<1>(), n.getComponent<1>());
-    xn.addMul(rb->mat.getColumn<2>(), n.getComponent<2>());
+    xn.addMul(referenceBuffer->mat.getColumn<2>(), n.getComponent<2>());
 
-    unsigned idx = lc->index;
+    unsigned idx = localConstraint->index;
     hkVector4f pos;
-    pos = positions[idx];
+    pos = particlePositions[idx];
     hkVector4f vel;
-    vel.setSub(pos, previousPositions[idx]);
+    vel.setSub(pos, particlePositionsPrev[idx]);
 
     hkVector4f xm;
     xm.setMul(matPtr->getColumn<1>(), m.getComponent<1>());
-    xm.addMul(rb->mat.getColumn<0>(), m.getComponent<0>());
-    xm.addMul(rb->mat.getColumn<2>(), m.getComponent<2>());
+    xm.addMul(referenceBuffer->mat.getColumn<0>(), m.getComponent<0>());
+    xm.addMul(referenceBuffer->mat.getColumn<2>(), m.getComponent<2>());
 
     hkVector4f dir;
     dir.setSub(pos, xn);
@@ -1968,15 +1968,15 @@ void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(
 
     hkVector4f result;
     result.setSub(o0, len);
-    result.mul(*stiffness);
+    result.mul(*constraintStiffness);
     result.setMin(result, g_vectorfConstants_2_m128_f32_0);
     result.mul(delta);
     result.add(pos);
     result.sub(a2);
     result.add(a1);
-    positions[idx] = result;
+    particlePositions[idx] = result;
     result.sub(vel);
-    previousPositions[idx] = result;
+    particlePositionsPrev[idx] = result;
 }
 }   // namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

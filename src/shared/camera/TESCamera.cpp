@@ -255,12 +255,12 @@ public:
     BSTSmartPointer<TESCameraState> currentState;   // 28
 };
 
-void TESCamera::SetCameraState(TESCameraState* state)
+void TESCamera::SetCameraState(TESCameraState* apState)
 {
     if (currentState.get()) {
         currentState.get()->End();
     }
-    currentState = state;
+    currentState = apState;
     if (currentState.get()) {
         currentState.get()->Begin();
     }
@@ -363,8 +363,8 @@ struct TESCamera {
     void SetState(TESCameraState** pending);
 };
 
-void TESCamera::SetState(TESCameraState** pending) {
-    TESCameraState* incoming = *pending;
+void TESCamera::SetState(TESCameraState** arState) {
+    TESCameraState* incoming = *arState;
     if (spCurrentState) spCurrentState->OnDetach();
     if (incoming != spCurrentState) {
         TESCameraState* old = spCurrentState;

@@ -21,10 +21,10 @@ namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SitWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SitWaitMenu_lambda_3917b636_operator_call
@@ -42,10 +42,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SitWaitMenu_lambda_4b841932_operator_call(void* context, Entry** item)
+bool SitWaitMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -176,14 +176,14 @@ void SitWaitMenu_UpdateSitWaitVisibility(SitWaitMenu* menu);
 void ControlMap_SetInputContext(InputLayer* layer, uint32_t context, bool enable);
 
 // Handles a menu message: on update for this menu, refreshes the sitting state and the input context when it changed.
-uint32_t SitWaitMenu::ProcessMessage(UIMessage& message)
+uint32_t SitWaitMenu::ProcessMessage(UIMessage& arMessage)
 {
-    if (message.type != 0)
+    if (arMessage.type != 0)
     {
         if (sitting)
-            return IMenu_ProcessMessage(this, &message);
+            return IMenu_ProcessMessage(this, &arMessage);
     }
-    else if (message.menu.data == InterfaceStrings_QSitWaitMenu()->data)
+    else if (arMessage.menu.data == InterfaceStrings_QSitWaitMenu()->data)
     {
         bool wasSitting = sitting;
         SitWaitMenu_UpdateSitWaitVisibility(this);
@@ -362,9 +362,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool SitWaitMenu_lambda_2b934b1a_operator_call(HandleOwner* owner, void** handle)
+bool SitWaitMenu_lambda_2b934b1a_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -378,10 +378,10 @@ namespace ns_SitWaitMenu_lambda_84fa61b1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SitWaitMenu_lambda_84fa61b1_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_84fa61b1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SitWaitMenu_lambda_84fa61b1_operator_call
@@ -391,10 +391,10 @@ namespace ns_SitWaitMenu_lambda_2f416492_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SitWaitMenu_lambda_2f416492_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_2f416492_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SitWaitMenu_lambda_2f416492_operator_call
@@ -415,10 +415,10 @@ namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SitWaitMenu_lambda_3720a9e0_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_3720a9e0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call
@@ -429,9 +429,9 @@ namespace ns_SitWaitMenu_lambda_111a945d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SitWaitMenu_lambda_111a945d_operator_call(void*, void** handle)
+bool SitWaitMenu_lambda_111a945d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SitWaitMenu_lambda_111a945d_operator_call
@@ -441,9 +441,9 @@ namespace ns_SitWaitMenu_lambda_111a945d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool SitWaitMenu_lambda_111a945d_helper_func_cdecl(void* entry)
+bool SitWaitMenu_lambda_111a945d_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SitWaitMenu_lambda_111a945d_helper_func_cdecl
@@ -461,10 +461,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** item)
+bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -505,9 +505,9 @@ struct RefTarget {
 extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* owner, RefTarget* target);
 
-bool SitWaitMenu_lambda_b71f9a50_operator_call(void* unused, RefTarget** targetRef)
+bool SitWaitMenu_lambda_b71f9a50_operator_call(void* unused, RefTarget** aHandle)
 {
-    RefTarget* target = *targetRef;
+    RefTarget* target = *aHandle;
     char* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = target->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -525,10 +525,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SitWaitMenu_lambda_b71f9a50_helper_func_cdecl(ManagedObject* const& object)
+bool SitWaitMenu_lambda_b71f9a50_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -544,9 +544,9 @@ namespace ns_SitWaitMenu_lambda_b50bfb76_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool SitWaitMenu_lambda_b50bfb76_operator_call(void*, void** handle)
+bool SitWaitMenu_lambda_b50bfb76_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_SitWaitMenu_lambda_b50bfb76_operator_call
@@ -556,9 +556,9 @@ namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool SitWaitMenu_lambda_b50bfb76_helper_func_cdecl(void* entry)
+bool SitWaitMenu_lambda_b50bfb76_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl
@@ -579,9 +579,9 @@ namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool SitWaitMenu_lambda_b0b87be1_helper_func_cdecl(void* entry)
+bool SitWaitMenu_lambda_b0b87be1_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl
@@ -601,11 +601,11 @@ Menu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(Argument* argument
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the SitWaitMenu creator with the UI, creating the UI on first use.  src: STRING "SitWaitMenu"
-Registration* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SitWaitMenu", TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SitWaitMenu", TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor
@@ -671,7 +671,7 @@ struct AllocationContextScope
     }
 };
 
-SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuCreationContext* context)
+SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuCreationContext* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);
@@ -680,7 +680,7 @@ SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuC
     void* storage = heap->dispatch->allocate(heap, 0xf8, 0);
     if (storage)
     {
-        SitWaitMenu* menu = SitWaitMenu_ctor(storage, context);
+        SitWaitMenu* menu = SitWaitMenu_ctor(storage, arMessage);
         scope.Leave();
         return menu;
     }

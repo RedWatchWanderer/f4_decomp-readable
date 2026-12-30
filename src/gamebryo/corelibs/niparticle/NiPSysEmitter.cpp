@@ -54,24 +54,24 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysEmitter::CopyMembers(Arg1* apArg1)
+void NiPSysEmitter::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u34 = u34;
-	apArg1->u38 = u38;
-	apArg1->u3c = u3c;
-	apArg1->u40 = u40;
-	apArg1->u44 = u44;
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
-	apArg1->u50 = u50;
-	apArg1->u54 = u54;
-	apArg1->u58 = u58;
-	apArg1->u5c = u5c;
-	apArg1->u64 = u64;
-	apArg1->u68 = u68;
+	pkDest->u34 = u34;
+	pkDest->u38 = u38;
+	pkDest->u3c = u3c;
+	pkDest->u40 = u40;
+	pkDest->u44 = u44;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
+	pkDest->u50 = u50;
+	pkDest->u54 = u54;
+	pkDest->u58 = u58;
+	pkDest->u5c = u5c;
+	pkDest->u64 = u64;
+	pkDest->u68 = u68;
 	unsigned int u602 = m_fRadiusVar;
-	apArg1->u60 = u602;
+	pkDest->u60 = u602;
 }
 }   // namespace ns_NiPSysEmitter_CopyMembers
 
@@ -128,21 +128,21 @@ struct NiPSysEmitter
 void NiPSysModifier_LoadBinary(NiPSysEmitter* self, NiStream* stream);
 void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
-void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream& stream)
+void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->speed, 4);
-	StreamRead(&stream, &self->speedVar, 4);
-	StreamRead(&stream, &self->declination, 4);
-	StreamRead(&stream, &self->declinationVar, 4);
-	StreamRead(&stream, &self->planarAngle, 4);
-	StreamRead(&stream, &self->planarAngleVar, 4);
-	NiColorA_LoadBinary(&self->initialColor, &stream);
-	StreamRead(&stream, &self->initialRadius, 4);
-	if (stream.fileVersion >= 0x0A030002)
-		StreamRead(&stream, &self->radiusVar, 4);
-	StreamRead(&stream, &self->lifeSpan, 4);
-	StreamRead(&stream, &self->lifeSpanVar, 4);
+	NiPSysModifier_LoadBinary(self, &kStream);
+	StreamRead(&kStream, &self->speed, 4);
+	StreamRead(&kStream, &self->speedVar, 4);
+	StreamRead(&kStream, &self->declination, 4);
+	StreamRead(&kStream, &self->declinationVar, 4);
+	StreamRead(&kStream, &self->planarAngle, 4);
+	StreamRead(&kStream, &self->planarAngleVar, 4);
+	NiColorA_LoadBinary(&self->initialColor, &kStream);
+	StreamRead(&kStream, &self->initialRadius, 4);
+	if (kStream.fileVersion >= 0x0A030002)
+		StreamRead(&kStream, &self->radiusVar, 4);
+	StreamRead(&kStream, &self->lifeSpan, 4);
+	StreamRead(&kStream, &self->lifeSpanVar, 4);
 }
 }   // namespace ns_NiPSysEmitter_LoadBinary
 
@@ -403,30 +403,30 @@ extern "C" void* BSFixedString_ctor_char(void*, const char*);
 extern "C" void BSFixedString_dtor(void* object);
 extern "C" void* NiPSysModifier_ctor_BSFixedString(void* __restrict self, void* name, uint32_t order);
 
-void* NiPSysEmitter_ctor_char(NiPSysEmitter* apArg1, const char* apArg2, uint32_t apArg3, float apArg4, float apArg5, float apArg6, float apArg7, float apArg8, float apArg9, Object2* apArg10, float apArg11, float apArg12, float apArg13, float apArg14)
+void* NiPSysEmitter_ctor_char(NiPSysEmitter* apArg1, const char* pcName, uint32_t uiOrder, float fSpeed, float fSpeedVar, float fDeclination, float fDeclinationVar, float fPlanarAngle, float fPlanarAngleVar, Object2* kInitialColor, float fInitialRadius, float fLifeSpan, float fLifeSpanVar, float fRadiusVar)
 {
     StackObj40 tmp;
-    NiPSysModifier_ctor_BSFixedString(apArg1, (BSFixedString_ctor_char(&tmp, apArg2)), apArg3);
+    NiPSysModifier_ctor_BSFixedString(apArg1, (BSFixedString_ctor_char(&tmp, pcName)), uiOrder);
     BSFixedString_dtor(&tmp);
-    (&apArg1->m_fSpeed)[0] = apArg4;
+    (&apArg1->m_fSpeed)[0] = fSpeed;
     apArg1->fEmissionRemainder = 1056964608;
-    apArg1->m_fSpeedVar = apArg5;
-    apArg1->m_fDeclination = apArg6;
+    apArg1->m_fSpeedVar = fSpeedVar;
+    apArg1->m_fDeclination = fDeclination;
     ((void**)apArg1)[0] = NiPSysEmitter_vftable;
-    apArg1->m_fDeclinationVar = apArg7;
-    apArg1->m_fPlanarAngle = apArg8;
-    apArg1->m_fPlanarAngleVar = apArg9;
-    apArg1->m_kInitialColor_r = apArg10->m0;
-    apArg1->m_kInitialColor_g = apArg10->m4;
-    apArg1->m_kInitialColor_b = apArg10->m8;
+    apArg1->m_fDeclinationVar = fDeclinationVar;
+    apArg1->m_fPlanarAngle = fPlanarAngle;
+    apArg1->m_fPlanarAngleVar = fPlanarAngleVar;
+    apArg1->m_kInitialColor_r = kInitialColor->m0;
+    apArg1->m_kInitialColor_g = kInitialColor->m4;
+    apArg1->m_kInitialColor_b = kInitialColor->m8;
     int value4;
-    value4 = apArg10->mc;
+    value4 = kInitialColor->mc;
     apArg1->m_fScale = 0x3f800000;
-    apArg1->m_fInitialRadius = apArg11;
-    apArg1->m_fRadiusVar = apArg14;
+    apArg1->m_fInitialRadius = fInitialRadius;
+    apArg1->m_fRadiusVar = fRadiusVar;
     apArg1->m_kInitialColor_a = value4;
-    apArg1->m_fLifeSpan = apArg12;
-    apArg1->m_fLifeSpanVar = apArg13;
+    apArg1->m_fLifeSpan = fLifeSpan;
+    apArg1->m_fLifeSpanVar = fLifeSpanVar;
     return apArg1;
 }
 }   // namespace ns_NiPSysEmitter_ctor_char

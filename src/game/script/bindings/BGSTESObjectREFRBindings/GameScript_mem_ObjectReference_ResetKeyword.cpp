@@ -315,21 +315,21 @@ struct __declspec(novtable) ErrorMessage : ErrorMessageBase
 };
 
 // src: PC_PDB_2019 0x14140dce0
-void GameScript_mem_ObjectReference_ResetKeyword(LocalVirtualMachine& arVM, unsigned int auiStackID, ItemRef& arItem, BGSKeyword* apKeyword)
+void GameScript_mem_ObjectReference_ResetKeyword(LocalVirtualMachine& apVM, unsigned int auiStackID, ItemRef& apSelf, BGSKeyword* arg1)
 {
-	if (apKeyword)
+	if (arg1)
 	{
-		if (arItem.pRef)
+		if (apSelf.pRef)
 		{
-			arItem.pRef->pExtra->RemoveKeywordOverride(*apKeyword);
-			if (arItem.pRef)
-				arItem.pRef->PostKeywordsModified();
+			apSelf.pRef->pExtra->RemoveKeywordOverride(*arg1);
+			if (apSelf.pRef)
+				apSelf.pRef->PostKeywordsModified();
 		}
 		else
 		{
-			TESObjectREFR* pContainer = arItem.pContainer;
-			LocalUniqueIDCompareFunctor kCompare(arItem.usUniqueID);
-			ArgsClosure kArgs = { apKeyword, &arItem };
+			TESObjectREFR* pContainer = apSelf.pContainer;
+			LocalUniqueIDCompareFunctor kCompare(apSelf.usUniqueID);
+			ArgsClosure kArgs = { arg1, &apSelf };
 			LocalWriteStackWrapper kWrite(kArgs);
 			pContainer->FindAndWriteStackDataForInventoryItem(kCompare, kWrite, false);
 		}
@@ -337,6 +337,6 @@ void GameScript_mem_ObjectReference_ResetKeyword(LocalVirtualMachine& arVM, unsi
 	else
 	{
 		ErrorMessage kError("Cannot reset a None keyword");
-		arVM.PostError(kError, auiStackID, 2);
+		apVM.PostError(kError, auiStackID, 2);
 	}
 }

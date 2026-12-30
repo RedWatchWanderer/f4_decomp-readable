@@ -516,13 +516,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141b28690
-bool ControlMap::PopInputContext(UserEvents::INPUT_CONTEXT_ID context)
+bool ControlMap::PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext)
 {
     BSAutoLock<BSReadWriteLock, BSWriteLockPolicy> guard(nsControlMap_ContextArrayLock);
     bool removed = false;
     for (BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> entry = contextPriorityStack.rbegin();
          !removed && entry != contextPriorityStack.rend(); --entry) {
-        if (*entry == context) {
+        if (*entry == aeContext) {
             contextPriorityStack.RemoveAt(entry);
             removed = true;
         }

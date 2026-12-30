@@ -313,17 +313,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign
@@ -1014,9 +1014,9 @@ struct LoadProcess
 
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(uint8_t* buffer, uint32_t size);
 
-void* Scaleform_GFx_AS3Support_AllocRemoveObject2Tag(void* unused, LoadProcess* source)
+void* Scaleform_GFx_AS3Support_AllocRemoveObject2Tag(void* unused, LoadProcess* p)
 {
-    LoadTaskData* buffer = source->buffer;
+    LoadTaskData* buffer = p->buffer;
     uint8_t* result;
 
     if (buffer->TagMemAllocator_BytesLeft >= 0x10)
@@ -1057,9 +1057,9 @@ struct LoadProcess
     LoadTaskData* allocator;
 };
 
-void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, LoadProcess* context)
+void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, LoadProcess* p)
 {
-    LoadTaskData* allocator = context->allocator;
+    LoadTaskData* allocator = p->allocator;
     void* result;
 
     if (allocator->TagMemAllocator_BytesLeft >= 0x18)
@@ -1152,9 +1152,9 @@ void* Scaleform_GFx_MovieImpl_ctor(void* component, MemoryHeap* owner);
 void* Scaleform_GFx_AS3_MovieRoot_ctor(void* object, Holder* holder, void* arg, void* self);
 void* Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
+void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* memContext)
 {
-    MemoryHeap* component = holder->component;
+    MemoryHeap* component = memContext->component;
 
     void* first = component->PointerInHeap(0x3140, 0);
     void* intermediate;
@@ -1166,7 +1166,7 @@ void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
     MemoryHeap* second = (MemoryHeap*)component->PointerInHeap(0x4a8, 0);
     if (second)
     {
-        void* result = Scaleform_GFx_AS3_MovieRoot_ctor(second, holder, intermediate, self);
+        void* result = Scaleform_GFx_AS3_MovieRoot_ctor(second, memContext, intermediate, self);
         if (result)
             Scaleform_RefCountImpl_Release(result);
     }

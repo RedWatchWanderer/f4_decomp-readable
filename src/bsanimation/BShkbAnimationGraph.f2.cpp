@@ -219,12 +219,12 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
 // @f4 0x141621b70
 extern "C" void BShkbUtils_GetActiveClips(void* self, float value);
 
-extern "C" void BShkbAnimationGraph_QueryAnimationsImpl(void* self, float value)
+extern "C" void BShkbAnimationGraph_QueryAnimationsImpl(void* self, float afDeltaTime)
 {
     float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x354);
     float lo = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x350);
     float maxv = (lo > hi) ? lo : hi;
     float clamped = (maxv < 0.0f) ? 0.0f : maxv;
-    float result = value - clamped;
+    float result = afDeltaTime - clamped;
     BShkbUtils_GetActiveClips(reinterpret_cast<uint8_t*>(self) + 0x1C8, result);
 }

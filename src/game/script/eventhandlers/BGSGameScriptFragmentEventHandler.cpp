@@ -37,9 +37,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -55,10 +55,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptFragmentEventHandler_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptFragmentEventHandler_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -446,13 +446,13 @@ struct Src {
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
 // src: PC_PDB_2019 0x141308d90
-bool PackStruct(const Src& src, VarArray& outArr) {
+bool PackStruct(const Src& src, VarArray& arArgs) {
     MemCtx ctx(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
         BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(&tmp, src.p0, src.p10);
-        tmp.Swap(outArr.data[0]);
+        tmp.Swap(arArgs.data[0]);
     }
     {
         bool b1 = src.b8;
@@ -460,7 +460,7 @@ bool PackStruct(const Src& src, VarArray& outArr) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == 5) {
             tmp.value = b1 ? 1ull : 0ull;
         }
-        tmp.Swap(outArr.data[1]);
+        tmp.Swap(arArgs.data[1]);
     }
     return true;
 }
@@ -729,16 +729,16 @@ struct Src {
 
 // Packs a single native integer field into a Papyrus variable array.
 // src: PC_PDB_2019 0x141309390
-bool PackStruct(const Src& src, VarArray& outArr) {
+bool PackStruct(const Src& src, VarArray& arArgs) {
     MemCtx ctx(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 1);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
         uint32_t f142 = src.p0->f14;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
             tmp.value = f142;
         }
-        tmp.Swap(outArr.data[0]);
+        tmp.Swap(arArgs.data[0]);
     }
     return true;
 }
@@ -797,16 +797,16 @@ struct Src {
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
 // src: PC_PDB_2019 0x1413094d0
-bool PackStruct(const Src& src, VarArray& outArr) {
+bool PackStruct(const Src& src, VarArray& arArgs) {
     MemCtx ctx(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         uint32_t f0c2 = src.p0->f0c;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
             tmp.value = f0c2;
         }
-        tmp.Swap(outArr.data[0]);
+        tmp.Swap(arArgs.data[0]);
     }
     {
         uint32_t f0e2 = src.p0->f0e;
@@ -814,7 +814,7 @@ bool PackStruct(const Src& src, VarArray& outArr) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
             tmp.value = f0e2;
         }
-        tmp.Swap(outArr.data[1]);
+        tmp.Swap(arArgs.data[1]);
     }
     return true;
 }
@@ -1017,14 +1017,14 @@ struct SceneAction
 Form* TESForm_GetFormByNumericID(uint32_t id);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* out, const char* format, ...);
 
-void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction** data, BSFixedString* result)
+void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction** data, BSFixedString* aSourceName)
 {
     Form* form = TESForm_GetFormByNumericID((*data)->formID);
-    FormatBuffer text;
-    text.pString = 0;
-    text.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&text, str_scene_s_08X_action_u, !form ? str_null : form->GetName(), (*data)->formID, (*data)->action);
-    *result = text.pString ? text.pString : str_empty;
+    FormatBuffer buffer;
+    buffer.pString = 0;
+    buffer.length = 0;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_scene_s_08X_action_u, !form ? str_null : form->GetName(), (*data)->formID, (*data)->action);
+    *aSourceName = buffer.pString ? buffer.pString : str_empty;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call
 
@@ -1152,13 +1152,13 @@ struct SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
 	BSFixedString& BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call(BSFixedString* out);
 };
 
-BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call::BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call(BSFixedString* out)
+BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call::BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call(BSFixedString* aSourceName)
 {
 	SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* form = TESForm_GetFormByNumericID(state->formId);
 	TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call buffer;
 	const char* name = NameOf(form);
 	BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) phase %u", name, state->formId, state->phase + 1);
-	return *out = buffer.overflow ? buffer.overflow : str_empty;
+	return *aSourceName = buffer.overflow ? buffer.overflow : str_empty;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
 
@@ -1193,13 +1193,13 @@ extern const char str_end[];
 extern const char str_empty[];
 
 // Formats a topic-info description with its id and begin marker into a buffer and stores it in the result string.
-void BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Owner::BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call(BSFixedString* result)
+void BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Owner::BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call(BSFixedString* aSourceName)
 {
     BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer buffer;
     buffer.text = 0;
     buffer.length = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "topic info %08X %s", info->id, info->hasText == 0 ? "begin" : str_end);
-    *result = buffer.text ? buffer.text : str_empty;
+    *aSourceName = buffer.text ? buffer.text : str_empty;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call
 
@@ -1208,10 +1208,10 @@ namespace ns_BGSGameScriptFragmentEventHandler_lambda_0dad5ffc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptFragmentEventHandler_lambda_0dad5ffc_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptFragmentEventHandler_lambda_0dad5ffc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_0dad5ffc_operator_call
@@ -1221,10 +1221,10 @@ namespace ns_BGSGameScriptFragmentEventHandler_lambda_05bb950d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptFragmentEventHandler_lambda_05bb950d_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptFragmentEventHandler_lambda_05bb950d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_05bb950d_operator_call
@@ -1411,7 +1411,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandl
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -1424,7 +1424,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmen
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x40, typeInfo))
+            if (arVM->GetScriptObjectType(0x40, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -1437,17 +1437,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmen
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -1458,9 +1458,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmen
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -1648,7 +1648,7 @@ void BSScript_Internal_BindCObject_BGSRefAlias(ObjectPointer* object, const void
 
 // Builds the script variable for a game object of form type 0xa1: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -1661,7 +1661,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0xa1, typeInfo))
+            if (arVM->GetScriptObjectType(0xa1, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -1674,17 +1674,17 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0xa1, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa1, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_BGSRefAlias(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_BGSRefAlias(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -1695,9 +1695,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -1710,10 +1710,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptFragmentEventHandler_lambda_44da882c_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptFragmentEventHandler_lambda_44da882c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1730,10 +1730,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptFragmentEventHandler_lambda_44da882c_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptFragmentEventHandler_lambda_44da882c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1749,9 +1749,9 @@ namespace ns_BGSGameScriptFragmentEventHandler_lambda_f6f22546_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSGameScriptFragmentEventHandler_lambda_f6f22546_operator_call(void*, void** handle)
+bool BGSGameScriptFragmentEventHandler_lambda_f6f22546_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_f6f22546_operator_call
@@ -1761,9 +1761,9 @@ namespace ns_BGSGameScriptFragmentEventHandler_lambda_f6f22546_helper_func_cdecl
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSGameScriptFragmentEventHandler_lambda_f6f22546_helper_func_cdecl(void* entry)
+bool BGSGameScriptFragmentEventHandler_lambda_f6f22546_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_f6f22546_helper_func_cdecl
@@ -1863,7 +1863,7 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
@@ -1871,10 +1871,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandl
         shared = wrapper->node->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (arVM->slot_60(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->slot_38(0x40, akCObj);
+        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
     if (shared) {
@@ -1980,7 +1980,7 @@ public:
 
 void BSScript_ObjectBindPolicy_BindObject(void* target, Owner* owner, void* entry);
 
-void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(Owner* owner, void* key, IObjectHandlePolicy* source, IVirtualMachine* context)
+void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(Owner* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t id = 0;
     ObjectTypeInfo* object = 0;
@@ -1990,11 +1990,11 @@ void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(
         _InterlockedIncrement(&object->uiRefCount);
     }
 
-    if (context->Resolve(&object->sName, &id))
+    if (arVM->Resolve(&object->sName, &id))
     {
-        void* entry = source->Lookup(0x52, key);
-        if (source->IsValid(id, entry) || entry == source->GetDefault())
-            BSScript_ObjectBindPolicy_BindObject(context->GetTarget(), owner, entry);
+        void* entry = akHandlePolicy->Lookup(0x52, akCObj);
+        if (akHandlePolicy->IsValid(id, entry) || entry == akHandlePolicy->GetDefault())
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), owner, entry);
     }
 
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
@@ -2103,7 +2103,7 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
+void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
@@ -2111,10 +2111,10 @@ void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(Holde
         held = holder->pair->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (source->vtable->probe(source, &held->sName, &value)) {
-        void* item = sink->vtable->open(sink, 0x41, context);
-        if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
-            BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
+    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+        if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
         }
     }
     if (held) {
@@ -2218,8 +2218,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
-                   IVirtualMachine* source)
+void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+                   IVirtualMachine* arVM)
 {
     int id = 0;
     Payload* held = 0;
@@ -2228,10 +2228,10 @@ void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* key, IO
         _InterlockedIncrement(&held->references);
     }
 
-    if (source->vm12(&held->value, &id)) {
-        void* handle = resolver->vm07(0xa1, key);
-        if (resolver->vm01(id, handle) || handle == resolver->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(source->vm53(), self, handle);
+    if (arVM->vm12(&held->value, &id)) {
+        void* handle = akHandlePolicy->vm07(0xa1, akCObj);
+        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
         }
     }
 
@@ -2406,10 +2406,10 @@ struct SingleSimpleArgumentFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& source)
+ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    SingleSimpleArgumentCallable callable(source);
+    SingleSimpleArgumentCallable callable(aFunc);
     void* block = allocator.allocate(sizeof(SingleSimpleArgumentFunctionImpl));
     function->impl = block ? new (block) SingleSimpleArgumentFunctionImpl(callable) : 0;
     return function;
@@ -2564,13 +2564,13 @@ typedef std::_Func_impl<
     std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil
 > ImplType;
 
-FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument(FuncLayout* dst, std::allocator_arg_t, const BSTThreadScrapSTLAllocator<void>& alloc, GameScript::SingleActorArgument arg)
+FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument(FuncLayout* dst, std::allocator_arg_t, const BSTThreadScrapSTLAllocator<void>& _Ax, GameScript::SingleActorArgument _Func)
 {
     Scratch scratch;
     scratch.value = 0;
-    BSTThreadScrapSTLAllocator<ImplType> al(alloc);
+    BSTThreadScrapSTLAllocator<ImplType> al(_Ax);
     ImplType* mem = al.allocate(1);
-    dst->impl = new (mem) ImplType(arg, alloc);
+    dst->impl = new (mem) ImplType(_Func, _Ax);
     return dst;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument
@@ -2729,13 +2729,13 @@ struct Scratch {
 };
 
 // src: PC_PDB_2019 0x14130c330
-FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument(FuncLayout* dst, void* apArgTag, const BSTThreadScrapSTLAllocator<void>& alloc, GameScript::SingleObjectRefrHandleArgument arg)
+FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument(FuncLayout* dst, void* apArgTag, const BSTThreadScrapSTLAllocator<void>& _Ax, GameScript::SingleObjectRefrHandleArgument _Func)
 {
     Scratch scratch;
     scratch.value = 0;
-    BSTThreadScrapSTLAllocator<FuncImpl> al(alloc);
+    BSTThreadScrapSTLAllocator<FuncImpl> al(_Ax);
     FuncImpl* mem = al.allocate(1);
-    dst->impl = new (mem) FuncImpl(arg);
+    dst->impl = new (mem) FuncImpl(_Func);
     return dst;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument
@@ -2786,11 +2786,11 @@ struct FunctionBase
 };
 
 // std::function constructor for topic-info event arguments.  // src: PDB 1.10.155
-FunctionBase* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_TopicInfoEventArguments(FunctionBase* self, int allocatorTag, void* allocator, TopicInfoEventArguments* args)
+FunctionBase* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_TopicInfoEventArguments(FunctionBase* self, int allocatorTag, void* _Ax, TopicInfoEventArguments* _Func)
 {
     char scratch;
-    std_Func_class_Do_alloc_TopicInfoEventArguments(self, args, &scratch);
-    SpeakerObject* speaker = args->spSpeaker;
+    std_Func_class_Do_alloc_TopicInfoEventArguments(self, _Func, &scratch);
+    SpeakerObject* speaker = _Func->spSpeaker;
     if (speaker != nullptr)
         speaker->handleRef.DecRefHandle();
     return self;
@@ -2866,7 +2866,7 @@ struct Object
 
 
 // src: PC_PDB_2019 0x14130c590
-bool BuildFragmentEventArgs_lambda_17fdcae3_lambda_44d85ecd(const void* infoSource, const void* argSource, Object* arArgs)
+bool BuildFragmentEventArgs_lambda_17fdcae3_lambda_44d85ecd(const void* aInfoFunctor, const void* aArgFunctor, Object* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
@@ -2874,13 +2874,13 @@ bool BuildFragmentEventArgs_lambda_17fdcae3_lambda_44d85ecd(const void* infoSour
     Object infoArgs;
     infoArgs.Construct();
 
-    bool succeeded = BGSGameScriptFragmentEventHandler_lambda_17fdcae3_operator_call(infoSource, &infoArgs);
+    bool succeeded = BGSGameScriptFragmentEventHandler_lambda_17fdcae3_operator_call(aInfoFunctor, &infoArgs);
     if (succeeded)
     {
         Object fragmentArgs;
         fragmentArgs.Construct();
 
-        succeeded = BGSGameScriptFragmentEventHandler_lambda_44d85ecd_operator_call(argSource, &fragmentArgs);
+        succeeded = BGSGameScriptFragmentEventHandler_lambda_44d85ecd_operator_call(aArgFunctor, &fragmentArgs);
         if (succeeded)
         {
             uint32_t infoCount = (&infoArgs.base.size)[0];
@@ -2971,7 +2971,7 @@ struct Object
 
 
 // src: PC_PDB_2019 0x14130c760
-bool BuildFragmentEventArgs_lambda_2389b5b4_lambda_53c4cd4f(const void* infoSource, const void* argSource, Object* arArgs)
+bool BuildFragmentEventArgs_lambda_2389b5b4_lambda_53c4cd4f(const void* aInfoFunctor, const void* aArgFunctor, Object* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
@@ -2979,13 +2979,13 @@ bool BuildFragmentEventArgs_lambda_2389b5b4_lambda_53c4cd4f(const void* infoSour
     Object infoArgs;
     infoArgs.Construct();
 
-    bool succeeded = BGSGameScriptFragmentEventHandler_lambda_2389b5b4_operator_call(infoSource, &infoArgs);
+    bool succeeded = BGSGameScriptFragmentEventHandler_lambda_2389b5b4_operator_call(aInfoFunctor, &infoArgs);
     if (succeeded)
     {
         Object fragmentArgs;
         fragmentArgs.Construct();
 
-        succeeded = BGSGameScriptFragmentEventHandler_lambda_53c4cd4f_operator_call(argSource, &fragmentArgs);
+        succeeded = BGSGameScriptFragmentEventHandler_lambda_53c4cd4f_operator_call(aArgFunctor, &fragmentArgs);
         if (succeeded)
         {
             uint32_t infoCount = (&infoArgs.base.size)[0];
@@ -3076,7 +3076,7 @@ struct Object
 
 
 // src: PC_PDB_2019 0x14130c930
-bool BuildFragmentEventArgs_lambda_cd67d977_lambda_74a5677d(const void* infoSource, const void* argSource, Object* arArgs)
+bool BuildFragmentEventArgs_lambda_cd67d977_lambda_74a5677d(const void* aInfoFunctor, const void* aArgFunctor, Object* arArgs)
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
@@ -3084,13 +3084,13 @@ bool BuildFragmentEventArgs_lambda_cd67d977_lambda_74a5677d(const void* infoSour
     Object infoArgs;
     infoArgs.Construct();
 
-    bool succeeded = BGSGameScriptFragmentEventHandler_lambda_cd67d977_operator_call(infoSource, &infoArgs);
+    bool succeeded = BGSGameScriptFragmentEventHandler_lambda_cd67d977_operator_call(aInfoFunctor, &infoArgs);
     if (succeeded)
     {
         Object fragmentArgs;
         fragmentArgs.Construct();
 
-        succeeded = BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call(argSource, &fragmentArgs);
+        succeeded = BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call(aArgFunctor, &fragmentArgs);
         if (succeeded)
         {
             uint32_t infoCount = (&infoArgs.base.size)[0];
@@ -3155,10 +3155,10 @@ struct SingleSimpleArgumentFunctionImpl {
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& source)
+ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    SingleSimpleArgumentCallable callable(source);
+    SingleSimpleArgumentCallable callable(arFunctor);
     void* block = allocator.allocate(sizeof(SingleSimpleArgumentFunctionImpl));
     function->impl = block ? new (block) SingleSimpleArgumentFunctionImpl(callable) : 0;
     return function;
@@ -3395,11 +3395,11 @@ struct ScriptArrayCallbackImpl_099db766 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_099db76688b3e7d9a1ba0689b7c86b3f>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
-    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_099db766
 
@@ -3447,11 +3447,11 @@ struct ScriptArrayCallbackImpl_44d85ecd {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_44d85ecd6175de7e9a3f9e6d25689f33>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_44d85ecd_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_44d85ecd_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_44d85ecd));
-    function->impl = new (block) ScriptArrayCallbackImpl_44d85ecd(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_44d85ecd(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_44d85ecd
 
@@ -3499,11 +3499,11 @@ struct ScriptArrayCallbackImpl_53c4cd4f {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_53c4cd4f81ad9e0ce88b1946a0041bb4>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_53c4cd4f_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_53c4cd4f_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_53c4cd4f));
-    function->impl = new (block) ScriptArrayCallbackImpl_53c4cd4f(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_53c4cd4f(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_53c4cd4f
 
@@ -3566,11 +3566,11 @@ struct ScrapVariableArrayFunction
     Lambda672a9e28FuncImpl* impl;    // 18
 };
 
-void ScrapVariableArrayFunction::_Do_alloc(const Lambda672a9e28& val, BSTThreadScrapSTLAllocator<void> ax)
+void ScrapVariableArrayFunction::_Do_alloc(const Lambda672a9e28& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
 {
-    BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> al = ax;
+    BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> al = _Ax;
     Lambda672a9e28FuncImpl* ptr = al.allocate(1);
-    impl = ::new (ptr) Lambda672a9e28FuncImpl(val);
+    impl = ::new (ptr) Lambda672a9e28FuncImpl(_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_672a9e28
 
@@ -3618,11 +3618,11 @@ struct ScriptArrayCallbackImpl_74a5677d {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_74a5677d8445429941d2931>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_74a5677d_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_74a5677d_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_74a5677d));
-    function->impl = new (block) ScriptArrayCallbackImpl_74a5677d(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_74a5677d(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_74a5677d
 
@@ -3670,11 +3670,11 @@ struct ScriptArrayCallbackImpl_79fdf6b8 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_79fdf6b8350d099fe950940aa51b4afc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_79fdf6b8_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_79fdf6b8_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_79fdf6b8));
-    function->impl = new (block) ScriptArrayCallbackImpl_79fdf6b8(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_79fdf6b8(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_79fdf6b8
 
@@ -3723,7 +3723,7 @@ struct Guard
 };
 
 // Allocates the callable in a scrap block and installs it in the function object.  // src: PDB 1.10.155
-void std_Func_class_Do_alloc_lambda_eaa26a7c(FuncClass* self, Callable* value, ThreadScrapAllocator allocator)
+void std_Func_class_Do_alloc_lambda_eaa26a7c(FuncClass* self, Callable* _Val, ThreadScrapAllocator _Ax)
 {
     FuncClass* p = self;
     Guard guard;
@@ -3737,8 +3737,8 @@ void std_Func_class_Do_alloc_lambda_eaa26a7c(FuncClass* self, Callable* value, T
     if (impl != nullptr)
     {
         impl->vftable = std_Func_impl_vftable_lambda_eaa26a7c;
-        impl->event = value->event;
-        impl->owner = value->owner;
+        impl->event = _Val->event;
+        impl->owner = _Val->owner;
         p->impl = impl;
     }
     else
@@ -3876,11 +3876,11 @@ struct ScriptArrayCallbackFunction_30dce0 {
 };
 
 // src: PC_PDB_2019 0x14130dce0
-void std_Func_class_Do_alloc_TopicInfoEventArguments(ScriptArrayCallbackFunction_30dce0* function, const TopicInfoEventArguments& source)
+void std_Func_class_Do_alloc_TopicInfoEventArguments(ScriptArrayCallbackFunction_30dce0* function, const TopicInfoEventArguments& _Val)
 {
     ThreadScrapSTLAllocator_30dce0 allocator;
     void* block = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
-    function->impl = block ? new (block) TopicInfoEventArgumentsFunctionImpl(source) : 0;
+    function->impl = block ? new (block) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
 }
 }   // namespace ns_std_Func_class_Do_alloc_TopicInfoEventArguments
 
@@ -3928,11 +3928,11 @@ struct ScriptArrayCallbackImpl_099db766 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_099db76688b3e7d9a1ba0689b7c86b3f>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
-    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_099db766
 
@@ -3980,11 +3980,11 @@ struct ScriptArrayCallbackImpl_443487bc {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_443487bcb1670fdeccb22dd4dfbf70cd>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_443487bc_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_443487bc_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_443487bc));
-    function->impl = new (block) ScriptArrayCallbackImpl_443487bc(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_443487bc(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_443487bc
 
@@ -4032,11 +4032,11 @@ struct ScriptArrayCallbackImpl_44d85ecd {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_44d85ecd6175de7e9a3f9e6d25689f33>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_44d85ecd_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_44d85ecd_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_44d85ecd));
-    function->impl = new (block) ScriptArrayCallbackImpl_44d85ecd(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_44d85ecd(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_44d85ecd
 
@@ -4084,11 +4084,11 @@ struct ScriptArrayCallbackImpl_53c4cd4f {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_53c4cd4f81ad9e0ce88b1946a0041bb4>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_53c4cd4f_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_53c4cd4f_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_53c4cd4f));
-    function->impl = new (block) ScriptArrayCallbackImpl_53c4cd4f(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_53c4cd4f(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_53c4cd4f
 
@@ -4136,11 +4136,11 @@ struct ScriptArrayCallbackImpl_672a9e28 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_672a9e28d3924c6c989b92853963f20f>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_672a9e28_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_672a9e28_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_672a9e28));
-    function->impl = new (block) ScriptArrayCallbackImpl_672a9e28(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_672a9e28(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_672a9e28
 
@@ -4188,11 +4188,11 @@ struct ScriptArrayCallbackImpl_74a5677d {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_74a5677d8445429941d2931>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_74a5677d_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_74a5677d_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_74a5677d));
-    function->impl = new (block) ScriptArrayCallbackImpl_74a5677d(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_74a5677d(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_74a5677d
 
@@ -4240,11 +4240,11 @@ struct ScriptArrayCallbackImpl_79fdf6b8 {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_79fdf6b8350d099fe950940aa51b4afc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_79fdf6b8_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_79fdf6b8_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_79fdf6b8));
-    function->impl = new (block) ScriptArrayCallbackImpl_79fdf6b8(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_79fdf6b8(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_79fdf6b8
 
@@ -4292,11 +4292,11 @@ struct ScriptArrayCallbackImpl_eaa26a7c {
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_eaa26a7cf0e1aafa2e7090d8055fcbbc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>; std::function::_Reset_alloc): stores a copy of the lambda in a block from
 // the thread's scrap heap as the function's target
-void ThreadScrapFunction_eaa26a7c_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* lambda)
+void ThreadScrapFunction_eaa26a7c_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_eaa26a7c));
-    function->impl = new (block) ScriptArrayCallbackImpl_eaa26a7c(*lambda);
+    function->impl = new (block) ScriptArrayCallbackImpl_eaa26a7c(*_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_eaa26a7c
 
@@ -4470,15 +4470,15 @@ struct Scratch {
 };
 
 // src: PC_PDB_2019 0x14130e480
-void std_Func_class_Reset_alloc_SingleObjectRefrHandleArgument(void* self, GameScript::SingleObjectRefrHandleArgument& val, BSTThreadScrapSTLAllocator<void> alloc)
+void std_Func_class_Reset_alloc_SingleObjectRefrHandleArgument(void* self, GameScript::SingleObjectRefrHandleArgument& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
 {
     Scratch scratch;
     scratch.value = 0;
-    BSTThreadScrapSTLAllocator<FuncImpl> al(alloc);
+    BSTThreadScrapSTLAllocator<FuncImpl> al(_Ax);
     FuncImpl* mem = al.allocate(1);
     FuncImpl** pSlot = reinterpret_cast<FuncImpl**>(static_cast<char*>(self) + 0x18);
     if (mem) {
-        new (mem) FuncImpl(val);
+        new (mem) FuncImpl(_Val);
         *pSlot = mem;
     } else {
         *pSlot = 0;
@@ -4788,16 +4788,16 @@ struct Src {
 
 // Packs a single native integer field into a Papyrus variable array.
 // src: PC_PDB_2019 0x14130f740
-bool PackStruct(const Src& src, VarArray& outArr) {
+bool PackStruct(const Src& src, VarArray& arArgs) {
     MemCtx ctx(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 1);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
         uint32_t v0 = src.f0;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
             tmp.value = v0;
         }
-        tmp.Swap(outArr.data[0]);
+        tmp.Swap(arArgs.data[0]);
     }
     return true;
 }
@@ -5626,16 +5626,16 @@ struct Object
 
 int BSScript_TypeInfo_GetRawType(void*, int);
 
-void* BSScript_TypeTraits_unsigned_int_CreateVarFromValue(Object* apArg1, int apArg2)
+void* BSScript_TypeTraits_unsigned_int_CreateVarFromValue(Object* apArg1, int akValue)
 {
     void* tmp;
     tmp = 0;
     (*(int*)&tmp) = 3;
     apArg1->m0 = tmp;
     (&apArg1->m8)[0] = 0;
-    if (BSScript_TypeInfo_GetRawType(apArg1, apArg2) == 3)
+    if (BSScript_TypeInfo_GetRawType(apArg1, akValue) == 3)
     {
-        apArg1->m8 = (void*)(unsigned __int64)(unsigned int)apArg2;
+        apArg1->m8 = (void*)(unsigned __int64)(unsigned int)akValue;
     }
     return apArg1;
 }
@@ -6031,12 +6031,12 @@ struct LambdaFuncImpl : FuncBase {
 };
 
 // _Copy: clones the callable into where, or into a new scrap-heap block when where is null.
-LambdaFuncImpl* LambdaFuncImpl::std_Func_impl_Copy_BSFixedString(void* where)
+LambdaFuncImpl* LambdaFuncImpl::std_Func_impl_Copy_BSFixedString(void* _Where)
 {
-    if (where == 0)
-        where = allocator.allocate(1);
-    ::new (where) LambdaFuncImpl(callee);
-    return static_cast<LambdaFuncImpl*>(where);
+    if (_Where == 0)
+        _Where = allocator.allocate(1);
+    ::new (_Where) LambdaFuncImpl(callee);
+    return static_cast<LambdaFuncImpl*>(_Where);
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_5b7ab3e5
 
@@ -6380,12 +6380,12 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_SingleSimpleArgument_uint), kCallable(a) {}
 };
 
-void* std_Func_impl_Copy_SingleSimpleArgument_uint(FuncImpl* apThis, void* apWhere)
+void* std_Func_impl_Copy_SingleSimpleArgument_uint(FuncImpl* apThis, void* _Where)
 {
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
+	if (!_Where)
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_SingleSimpleArgument_uint
 
@@ -6578,11 +6578,11 @@ struct Lambda099db766FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda099db766FuncImpl::_Delete_this(bool deallocate)
+void Lambda099db766FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_099db766
@@ -6628,11 +6628,11 @@ struct Lambda10a9a02bFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda10a9a02bFuncImpl::_Delete_this(bool deallocate)
+void Lambda10a9a02bFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_10a9a02b
@@ -6678,11 +6678,11 @@ struct Lambda443487bcFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda443487bcFuncImpl::_Delete_this(bool deallocate)
+void Lambda443487bcFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_443487bc
@@ -6728,11 +6728,11 @@ struct Lambda44d85ecdFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda44d85ecdFuncImpl::_Delete_this(bool deallocate)
+void Lambda44d85ecdFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_44d85ecd
@@ -6778,11 +6778,11 @@ struct Lambda53c4cd4fFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda53c4cd4fFuncImpl::_Delete_this(bool deallocate)
+void Lambda53c4cd4fFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_53c4cd4f
@@ -6828,11 +6828,11 @@ struct Lambda5b7ab3e5FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda5b7ab3e5FuncImpl::_Delete_this(bool deallocate)
+void Lambda5b7ab3e5FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_5b7ab3e5
@@ -6878,11 +6878,11 @@ struct Lambda672a9e28FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda672a9e28FuncImpl::_Delete_this(bool deallocate)
+void Lambda672a9e28FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_672a9e28
@@ -6928,11 +6928,11 @@ struct Lambda74a5677dFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda74a5677dFuncImpl::_Delete_this(bool deallocate)
+void Lambda74a5677dFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_74a5677d
@@ -6978,11 +6978,11 @@ struct Lambda79fdf6b8FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda79fdf6b8FuncImpl::_Delete_this(bool deallocate)
+void Lambda79fdf6b8FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_79fdf6b8
@@ -7028,11 +7028,11 @@ struct Lambda837b3483FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambda837b3483FuncImpl::_Delete_this(bool deallocate)
+void Lambda837b3483FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_837b3483
@@ -7078,11 +7078,11 @@ struct Lambdac7271046FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdac7271046FuncImpl::_Delete_this(bool deallocate)
+void Lambdac7271046FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c7271046
@@ -7128,11 +7128,11 @@ struct Lambdaeaa26a7cFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdaeaa26a7cFuncImpl::_Delete_this(bool deallocate)
+void Lambdaeaa26a7cFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_eaa26a7c
@@ -7178,11 +7178,11 @@ struct SingleSimpleArgumentFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void SingleSimpleArgumentFuncImpl::_Delete_this(bool deallocate)
+void SingleSimpleArgumentFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_SingleSimpleArgument_uint
@@ -7228,11 +7228,11 @@ struct SingleActorArgumentFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void SingleActorArgumentFuncImpl::_Delete_this(bool deallocate)
+void SingleActorArgumentFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_SingleActorArgument
@@ -7278,11 +7278,11 @@ struct SingleObjectRefrHandleArgumentFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void SingleObjectRefrHandleArgumentFuncImpl::_Delete_this(bool deallocate)
+void SingleObjectRefrHandleArgumentFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_SingleObjectRefrHandleArgument
@@ -7328,11 +7328,11 @@ struct TopicInfoEventArgumentsFuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void TopicInfoEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void TopicInfoEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_TopicInfoEventArguments
@@ -7341,8 +7341,8 @@ void TopicInfoEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 namespace ns_std_Func_impl_Do_call_lambda_099db766 {
 extern "C" void BuildFragmentEventArgs_lambda_17fdcae3_lambda_44d85ecd(void* rcx, void* rdx, void* r8);
 
-void std_Func_impl_Do_call_lambda_099db766(void* rcx, void* rdx, void* r8) {
-    void* r8_val = rdx;
+void std_Func_impl_Do_call_lambda_099db766(void* rcx, void* _V0, void* r8) {
+    void* r8_val = _V0;
     void* rdx_val = *(void**)((uint8_t*)rcx + 0x10);
     void* rcx_val = *(void**)((uint8_t*)rcx + 0x8);
 
@@ -7381,8 +7381,8 @@ struct FuncImplStorage {
 	void *fragmentArgs;
 };
 
-bool std_Func_impl_Do_call_lambda_443487bc(FuncImplStorage *func, void *args) {
-	return BuildFragmentEventArgs_lambda_cd67d977_lambda_74a5677d(func->infoArgs, func->fragmentArgs, args);
+bool std_Func_impl_Do_call_lambda_443487bc(FuncImplStorage *func, void *_V0) {
+	return BuildFragmentEventArgs_lambda_cd67d977_lambda_74a5677d(func->infoArgs, func->fragmentArgs, _V0);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_443487bc
 
@@ -7444,8 +7444,8 @@ void std_Func_impl_Do_call_lambda_5b7ab3e5(Object* apArg1)
 namespace ns_std_Func_impl_Do_call_lambda_672a9e28 {
 extern "C" void BuildFragmentEventArgs_lambda_2389b5b4_lambda_53c4cd4f(void* rcx, void* rdx, void* r8);
 
-void std_Func_impl_Do_call_lambda_672a9e28(void* rcx, void* rdx, void* r8) {
-    void* r8_val = rdx;
+void std_Func_impl_Do_call_lambda_672a9e28(void* rcx, void* _V0, void* r8) {
+    void* r8_val = _V0;
     void* rdx_val = *(void**)((uint8_t*)rcx + 0x10);
     void* rcx_val = *(void**)((uint8_t*)rcx + 0x8);
 
@@ -8887,9 +8887,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_099db766(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_099db766(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -8912,9 +8912,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_10a9a02b(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_10a9a02b(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 24;
+    const size_t bytes = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -8937,9 +8937,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_443487bc(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_443487bc(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -8962,9 +8962,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_44d85ecd(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_44d85ecd(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -8987,9 +8987,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_53c4cd4f(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_53c4cd4f(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9012,9 +9012,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_5b7ab3e5(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_5b7ab3e5(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 24;
+    const size_t bytes = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9037,9 +9037,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_672a9e28(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_672a9e28(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9062,9 +9062,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_74a5677d(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_74a5677d(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9087,9 +9087,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_79fdf6b8(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_79fdf6b8(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9112,9 +9112,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_837b3483(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_837b3483(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 24;
+    const size_t bytes = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9137,9 +9137,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_c7271046(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_c7271046(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 24;
+    const size_t bytes = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9162,9 +9162,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_eaa26a7c(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_eaa26a7c(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9187,9 +9187,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_SingleSimpleArgument_uint(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_SingleSimpleArgument_uint(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9212,9 +9212,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_SingleActorArgument(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_SingleActorArgument(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9237,9 +9237,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_SingleObjectRefrHandleArgument(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_SingleObjectRefrHandleArgument(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 32;
+    const size_t bytes = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9262,9 +9262,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_TopicInfoEventArguments(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_TopicInfoEventArguments(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 40;
+    const size_t bytes = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9287,13 +9287,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_099db766(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_099db766(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_099db766
 
@@ -9311,13 +9311,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_10a9a02b(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_10a9a02b(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_10a9a02b
 
@@ -9335,13 +9335,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_443487bc(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_443487bc(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_443487bc
 
@@ -9359,13 +9359,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_44d85ecd(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_44d85ecd(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_44d85ecd
 
@@ -9383,13 +9383,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_53c4cd4f(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_53c4cd4f(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_53c4cd4f
 
@@ -9407,13 +9407,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_5b7ab3e5(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_5b7ab3e5(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_5b7ab3e5
 
@@ -9431,13 +9431,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_672a9e28(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_672a9e28(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_672a9e28
 
@@ -9455,13 +9455,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_74a5677d(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_74a5677d(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_74a5677d
 
@@ -9479,13 +9479,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_79fdf6b8(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_79fdf6b8(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_79fdf6b8
 
@@ -9503,13 +9503,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_837b3483(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_837b3483(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_837b3483
 
@@ -9527,13 +9527,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_c7271046(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_c7271046(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c7271046
 
@@ -9551,13 +9551,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_eaa26a7c(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_eaa26a7c(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_eaa26a7c
 
@@ -9575,13 +9575,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_SingleSimpleArgument_uint(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_SingleSimpleArgument_uint(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_SingleSimpleArgument_uint
 
@@ -9599,13 +9599,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_SingleActorArgument(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_SingleActorArgument(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_SingleActorArgument
 
@@ -9623,13 +9623,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_SingleObjectRefrHandleArgument(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_SingleObjectRefrHandleArgument(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_SingleObjectRefrHandleArgument
 
@@ -9647,13 +9647,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_TopicInfoEventArguments(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_TopicInfoEventArguments(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_TopicInfoEventArguments
 

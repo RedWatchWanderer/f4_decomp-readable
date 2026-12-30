@@ -120,16 +120,16 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign(Holder* holder, RefCounted* replacement)
+Holder* Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign(Holder* holder, RefCounted* psrc)
 {
-    if (replacement != NULL)
-        ++replacement->refCount;
+    if (psrc != NULL)
+        ++psrc->refCount;
 
     RefCounted* previous = holder->object;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = replacement;
+    holder->object = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign
@@ -297,10 +297,10 @@ struct MoviePtr {
 };
 
 // Creates a movie instance on the given heap (or the global one).
-MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* def, LoadContext* context, LoadOptions* options, MemoryHeap* heap) {
-    MemoryHeap* target = heap ? heap : Scaleform_Memory_pGlobalHeap;
+MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* pfileInfo, LoadContext* pfileOpener, LoadOptions* pimageCreator, MemoryHeap* pimageHeap) {
+    MemoryHeap* target = pimageHeap ? pimageHeap : Scaleform_Memory_pGlobalHeap;
     void* memory = target->Alloc(0x30, 0);
-    MovieImpl* movie = memory ? static_cast<MovieImpl*>(memory)->Scaleform_GFx_ImageFileInfoKeyData_ctor(def, context, options, heap) : 0;
+    MovieImpl* movie = memory ? static_cast<MovieImpl*>(memory)->Scaleform_GFx_ImageFileInfoKeyData_ctor(pfileInfo, pfileOpener, pimageCreator, pimageHeap) : 0;
     MoviePtr result;
     result.Scaleform_GFx_ResourceKey_ctor_KeyInterface(ImageFileKeyInterface_Instance, movie);
     if (movie) {
@@ -327,10 +327,10 @@ struct Type1_28
 	unsigned __int64 u20;
 };
 
-unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetFileURL(void*, Arg1* apArg1)
+unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetFileURL(void*, Arg1* hdata)
 {
 
-	return (apArg1->p28->u20 & 0xfffffffffffffffc) + 0xc;
+	return (hdata->p28->u20 & 0xfffffffffffffffc) + 0xc;
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetFileURL
 
@@ -376,12 +376,12 @@ struct Arg1
 
 unsigned __int64 Scaleform_GFx_ResourceFileInfo_GetHashCode(unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* apArg1)
+unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* hdata)
 {
-	unsigned __int64 u102 = apArg1->u10;
-	unsigned __int64 u182 = apArg1->u18;
-	unsigned __int64 u202 = apArg1->u20;
-	unsigned __int64 u282 = Scaleform_GFx_ResourceFileInfo_GetHashCode(apArg1->u28);
+	unsigned __int64 u102 = hdata->u10;
+	unsigned __int64 u182 = hdata->u18;
+	unsigned __int64 u202 = hdata->u20;
+	unsigned __int64 u282 = Scaleform_GFx_ResourceFileInfo_GetHashCode(hdata->u28);
 	return (((u282 ^ (((u202 ^ u182) ^ u102) >> 7)) ^ u202) ^ u182) ^ u102;
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetHashCode

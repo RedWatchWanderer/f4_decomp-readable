@@ -358,15 +358,15 @@ namespace Scaleform {
 namespace GFx {
 
 // src: PC_PDB_2019 0x1422eb210
-DrawText* DrawTextManager::CreateHtmlText(const wchar_t* text, const Render::Rect<float>& viewRect,
-                                         const TextParams* params, unsigned int depth)
+DrawText* DrawTextManager::CreateHtmlText(const wchar_t* pwstr, const Render::Rect<float>& viewRect,
+                                         const TextParams* ptxtParams, unsigned int depth)
 {
     DrawTextImpl* drawText = new (pHeap->Alloc(sizeof(DrawTextImpl), nullptr)) DrawTextImpl(this);
     drawText->SetRect(viewRect);
-    if (!params)
-        params = reinterpret_cast<const TextParams*>(&pImpl->DefaultParams);
-    SetTextParams(drawText->pText->GetDocView(), *params, nullptr, nullptr);
-    drawText->SetHtmlText(text, size_t(-1));
+    if (!ptxtParams)
+        ptxtParams = reinterpret_cast<const TextParams*>(&pImpl->DefaultParams);
+    SetTextParams(drawText->pText->GetDocView(), *ptxtParams, nullptr, nullptr);
+    drawText->SetHtmlText(pwstr, size_t(-1));
     if (depth == unsigned(-1))
         pImpl->pRoot->Add(reinterpret_cast<Render::TreeNode*>(drawText->pText));
     else

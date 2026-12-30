@@ -17,9 +17,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(Object* apArg1)
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator
 
@@ -458,9 +458,9 @@ struct Buffer {
  void* storage; int used; int capacityFlags;
  void hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory) {
+void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
+ if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate
@@ -545,10 +545,10 @@ struct Array {
     void hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -574,11 +574,11 @@ struct Array
 };
 
 // src: New Vegas Havok array release reference.
-void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ThreeBlendEntryBlock));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ThreeBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -595,9 +595,9 @@ struct Buffer {
  void* storage; int used; int capacityFlags;
  void hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory) {
+void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
+ if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate

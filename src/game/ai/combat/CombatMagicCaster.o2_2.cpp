@@ -1395,9 +1395,9 @@ struct InvisibilityStaffItem
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility[];
 InvisibilityStaffItem* CombatInventoryItemMagic_ctor_TESForm(InvisibilityStaffItem* item, StaffForm* form, float score);
 
-InvisibilityStaffItem* InvisibilityStaffItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm(StaffForm* form, float score)
+InvisibilityStaffItem* InvisibilityStaffItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm(StaffForm* apItem, float afScore)
 {
-    CombatInventoryItemMagic_ctor_TESForm(this, form, score);
+    CombatInventoryItemMagic_ctor_TESForm(this, apItem, afScore);
     dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
     return this;
 }
@@ -2776,13 +2776,13 @@ extern const void* NiRefObject_vftable[];
 extern const void* CombatMagicCaster_vftable[];
 extern const void* CombatMagicCasterDisarm_vftable[];
 
-CombatMagicCasterDisarm* CombatMagicCasterDisarm_ctor(CombatMagicCasterDisarm* caster, CombatInventoryItem* item)
+CombatMagicCasterDisarm* CombatMagicCasterDisarm_ctor(CombatMagicCasterDisarm* caster, CombatInventoryItem* apMagicItem)
 {
     caster->dispatch = NiRefObject_vftable;
     caster->references = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     caster->dispatch = CombatMagicCaster_vftable;
-    caster->inventoryItem.InventoryItemReference::InventoryItemReference(item);
+    caster->inventoryItem.InventoryItemReference::InventoryItemReference(apMagicItem);
     CombatInventoryItem* inventoryItem = caster->inventoryItem.item;
     caster->magicItem = inventoryItem->dispatch->getMagicItem(inventoryItem);
     caster->dispatch = CombatMagicCasterDisarm_vftable;
@@ -2844,13 +2844,13 @@ extern const void* CombatMagicCaster_vftable[];
 extern const void* CombatMagicCasterOffensive_vftable[];
 extern long NiRefObject_ms_uiObjects;
 
-CombatMagicCasterOffensive* CombatMagicCasterOffensive_ctor(CombatMagicCasterOffensive* caster, CombatInventoryItemMagic* item)
+CombatMagicCasterOffensive* CombatMagicCasterOffensive_ctor(CombatMagicCasterOffensive* caster, CombatInventoryItemMagic* apMagicItem)
 {
     caster->references = 0;
     caster->dispatch = NiRefObject_vftable;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     caster->dispatch = CombatMagicCaster_vftable;
-    caster->input.Initialize(item);
+    caster->input.Initialize(apMagicItem);
     caster->dispatch = CombatMagicCasterOffensive_vftable;
     caster->times.Reset();
     return caster;
@@ -2914,18 +2914,18 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatMagicCaster_vftable[];
 extern unsigned char CombatMagicCasterWard_vftable[];
 
-void* CombatMagicCasterWard_ctor(CombatMagicCasterWard* apArg1, CombatInventoryItemMagic* apArg2)
+void* CombatMagicCasterWard_ctor(CombatMagicCasterWard* apArg1, CombatInventoryItemMagic* apMagicItem)
 {
     apArg1->m_uiRefCount = 0;
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatMagicCaster_vftable;
-    (&apArg1->spMagicItem)[0] = (Object3*)apArg2;
-    if (apArg2 != 0)
+    (&apArg1->spMagicItem)[0] = (Object3*)apMagicItem;
+    if (apMagicItem != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
+        _InterlockedIncrement((long*)&apMagicItem->m_uiRefCount);
     }
-    apArg1->pMagic = apArg1->spMagicItem->vf22(apArg2);
+    apArg1->pMagic = apArg1->spMagicItem->vf22(apMagicItem);
     apArg1->m0 = CombatMagicCasterWard_vftable;
     (&apArg1->CooldownTimer_fStartTime)[0] = 0xff7fffff;
     apArg1->CooldownTimer_fTargetTime = 0xff7fffff;

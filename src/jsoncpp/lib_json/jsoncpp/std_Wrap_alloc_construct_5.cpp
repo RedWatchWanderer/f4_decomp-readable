@@ -22,7 +22,7 @@ public:
 // src: PC_PDB_2019 0x141486a00
 template void std::_Wrap_alloc<std::allocator<Json::PathArgument> >::construct<Json::PathArgument, Json::PathArgument const&>(Json::PathArgument*, Json::PathArgument const&);
 
-void use_wrap(std::_Wrap_alloc<std::allocator<Json::PathArgument> >* a, Json::PathArgument* p, Json::PathArgument const& v)
+void use_wrap(std::_Wrap_alloc<std::allocator<Json::PathArgument> >* a, Json::PathArgument* _Ptr, Json::PathArgument const& _V0)
 {
-    a->construct(p, v);
+    a->construct(_Ptr, _V0);
 }

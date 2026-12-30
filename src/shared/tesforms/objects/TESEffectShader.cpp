@@ -18,10 +18,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESEffectShader_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESEffectShader_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_TESEffectShader_lambda_3763db3e_ctor
@@ -59,10 +59,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESEffectShader_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
+PairB220* TESEffectShader_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _Bres;
+    self->second = _This;
     return self;
 }
 }   // namespace ns_TESEffectShader_lambda_b4f61d57_ctor
@@ -586,80 +586,80 @@ public:
 };
 
 // src: symbol map (TESEffectShader::Load)
-bool TESEffectShader::Load(TESFile* file)
+bool TESEffectShader::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x58)
+    if (apFile->GetTESForm() != 0x58)
         return false;
     ClearData();
-    LoadForm(file);
+    LoadForm(apFile);
     TESForm_SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
         case CHUNK_MODT:
-            LoadModelChunk(file);
+            LoadModelChunk(apFile);
             break;
         case CHUNK_ICON:
-            m_fillTexture.LoadTextureChunk(file);
+            m_fillTexture.LoadTextureChunk(apFile);
             break;
         case CHUNK_NAM7:
-            m_holesTexture.LoadTextureChunk(file);
+            m_holesTexture.LoadTextureChunk(apFile);
             break;
         case CHUNK_NAM8:
-            m_membranePaletteTexture.LoadTextureChunk(file);
+            m_membranePaletteTexture.LoadTextureChunk(apFile);
             break;
         case CHUNK_DATA:
-            if (file->m_formVersion < 0x3e)
-                LoadData(file, &m_data, sizeof(m_data));
+            if (apFile->m_formVersion < 0x3e)
+                LoadData(apFile, &m_data, sizeof(m_data));
             else
-                LoadData(file, 0, 0);
+                LoadData(apFile, 0, 0);
             break;
         case CHUNK_DNAM: {
             BSStreamer::ScrapStreamer stream;
-            stream.m_size = file->m_chunkSize;
+            stream.m_size = apFile->m_chunkSize;
             stream.Allocate();
-            stream.Start(file->m_formVersion);
-            if (file->GetChunkData(stream.m_data, stream.m_size))
+            stream.Start(apFile->m_formVersion);
+            if (apFile->GetChunkData(stream.m_data, stream.m_size))
                 m_data.LoadFrom(stream);
             stream.Free();
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -817,18 +817,18 @@ static inline bool ReadFlag(const bool* flag)
     return *flag;
 }
 
-uint32_t TESEffectShader::StartEffectShader(NiAVObject* object,
-                       BSEffectShaderData* effectData, bool useAll)
+uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
+                       BSEffectShaderData* apEffectShaderData, bool abBloodGeometry)
 {
     BSShaderProperty* target;
     uint32_t result = 0;
-    if (object == 0)
+    if (apObject == 0)
         goto done;
 
-    if (object->IsGeometry() != 0)
+    if (apObject->IsGeometry() != 0)
     {
         uint32_t flags = S19_TESEffectShader;
-        target = object->unk138;
+        target = apObject->unk138;
         if ((flags & 1) == 0)
         {
             S19_TESEffectShader = flags | 1;
@@ -846,9 +846,9 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* object,
             goto done;
         if (!target->AcceptsEffectData())
             goto done;
-        if (object->name.pData == screenGeomName.pData)
+        if (apObject->name.pData == screenGeomName.pData)
             goto done;
-        if (object->name.pData == screenDustGeomName_TESEffectShader.pData)
+        if (apObject->name.pData == screenDustGeomName_TESEffectShader.pData)
             goto done;
 
         unsigned char flagByte = static_cast<unsigned char>(this->flags >> 5);
@@ -862,32 +862,32 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* object,
         }
 
 checkFlag:
-        if (ReadFlag(&useAll))
+        if (ReadFlag(&abBloodGeometry))
         {
             if ((target->ulFlags & 0x2000000000000ULL) <= 0)
                 goto done;
         }
         result = 1;
-        BSShaderProperty_SetEffectShaderData(target, effectData);
+        BSShaderProperty_SetEffectShaderData(target, apEffectShaderData);
         goto done;
     }
 
     {
-        ChildObject* children = object->unk20();
+        ChildObject* children = apObject->unk20();
         if (children == 0)
             goto done;
-        if (effectData != 0)
+        if (apEffectShaderData != 0)
         {
-            if (effectData->DeleteThis != 0)
+            if (apEffectShaderData->DeleteThis != 0)
             {
-                if (effectData->DeleteThis(&children->unk10))
+                if (apEffectShaderData->DeleteThis(&children->unk10))
                     goto done;
             }
         }
         for (uint32_t index = 0; index < children->count; ++index)
         {
             NiAVObject* child = children->items[index];
-            result += StartEffectShader(child, effectData, ReadFlag(&useAll));
+            result += StartEffectShader(child, apEffectShaderData, ReadFlag(&abBloodGeometry));
         }
     }
 
@@ -1089,9 +1089,9 @@ namespace ns_TESEffectShader_CalculateFillEffectPulse {
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
-float EvaluateSecondarySineWave(const void *object, float phase) {
+float EvaluateSecondarySineWave(const void *object, float afTime) {
   const uint8_t *data = static_cast<const uint8_t *>(object);
-  return sinf(NI_TWO_PI_TESEffectShader * phase *
+  return sinf(NI_TWO_PI_TESEffectShader * afTime *
               *reinterpret_cast<const float *>(data + 0x74)) *
          *reinterpret_cast<const float *>(data + 0x70);
 }
@@ -1268,10 +1268,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESEffectShader_lambda_e3f69281_operator_call(const uint32_t& key, void* const& item)
+bool TESEffectShader_lambda_e3f69281_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1284,10 +1284,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESEffectShader_lambda_da7e51ac_operator_call(void* context, ManagedObject* const& object)
+bool TESEffectShader_lambda_da7e51ac_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1304,10 +1304,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESEffectShader_lambda_da7e51ac_helper_func_cdecl(ManagedObject* const& object)
+bool TESEffectShader_lambda_da7e51ac_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1333,9 +1333,9 @@ namespace ns_TESEffectShader_lambda_e833d366_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESEffectShader_lambda_e833d366_helper_func_cdecl(void** handle)
+bool TESEffectShader_lambda_e833d366_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESEffectShader_lambda_e833d366_helper_func_cdecl
@@ -1812,7 +1812,7 @@ struct BSEffectShaderData {
     void SetAlpha(bool v);
 };
 
-void BSEffectShaderData::SetAlpha(bool v) { bAlpha = v; }
+void BSEffectShaderData::SetAlpha(bool abAlpha) { bAlpha = abAlpha; }
 }   // namespace ns_BSEffectShaderData_SetAlpha
 
 // @f4 0x140313320
@@ -1825,7 +1825,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetAlphaDestBlend(unsigned int value) { eDestBlend = value; }
+void BSEffectShaderData::SetAlphaDestBlend(unsigned int auiBlend) { eDestBlend = auiBlend; }
 }   // namespace ns_BSEffectShaderData_SetAlphaDestBlend
 
 // @f4 0x140313330
@@ -1838,7 +1838,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetAlphaSrcBlend(unsigned int value) { eSrcBlend = value; }
+void BSEffectShaderData::SetAlphaSrcBlend(unsigned int auiBlend) { eSrcBlend = auiBlend; }
 }   // namespace ns_BSEffectShaderData_SetAlphaSrcBlend
 
 // @f4 0x140313340
@@ -1851,7 +1851,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetAlphaTestRef(bool value) { ucAlphaTestRef = value; }
+void BSEffectShaderData::SetAlphaTestRef(bool auiRef) { ucAlphaTestRef = auiRef; }
 }   // namespace ns_BSEffectShaderData_SetAlphaTestRef
 
 // @f4 0x140313350
@@ -1873,7 +1873,7 @@ struct BSEffectShaderData {
     float fBaseFillAlpha;
     void SetBaseFillAlpha(float v);
 };
-void BSEffectShaderData::SetBaseFillAlpha(float v) { fBaseFillAlpha = v; }
+void BSEffectShaderData::SetBaseFillAlpha(float afAlpha) { fBaseFillAlpha = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillAlpha
 
 // @f4 0x140313360
@@ -1895,7 +1895,7 @@ struct BSEffectShaderData {
     float fBaseFillScale;
     void SetBaseFillScale(float v);
 };
-void BSEffectShaderData::SetBaseFillScale(float v) { fBaseFillScale = v; }
+void BSEffectShaderData::SetBaseFillScale(float afBaseFillScale) { fBaseFillScale = afBaseFillScale; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillScale
 
 // @f4 0x140313370
@@ -1918,7 +1918,7 @@ struct BSEffectShaderData {
     float fBaseRimAlpha;
     void SetBaseRimAlpha(float v);
 };
-void BSEffectShaderData::SetBaseRimAlpha(float v) { fBaseRimAlpha = v; }
+void BSEffectShaderData::SetBaseRimAlpha(float afAlpha) { fBaseRimAlpha = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetBaseRimAlpha
 
 // @f4 0x140313380
@@ -1929,7 +1929,7 @@ struct BSEffectShaderData {
     void SetBaseTextureProjectedUVs(bool v);
 };
 
-void BSEffectShaderData::SetBaseTextureProjectedUVs(bool v) { bBaseTextureProjectedUVs = v; }
+void BSEffectShaderData::SetBaseTextureProjectedUVs(bool abProjected) { bBaseTextureProjectedUVs = abProjected; }
 }   // namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs
 
 // @f4 0x140313390
@@ -1997,7 +1997,7 @@ struct BSEffectShaderData {
     float fBoundDiameter;
     void SetBoundDiameter(float v);
 };
-void BSEffectShaderData::SetBoundDiameter(float v) { fBoundDiameter = v; }
+void BSEffectShaderData::SetBoundDiameter(float afBoundDiameter) { fBoundDiameter = afBoundDiameter; }
 }   // namespace ns_BSEffectShaderData_SetBoundDiameter
 
 // @f4 0x1403133d0
@@ -2022,7 +2022,7 @@ struct BSEffectShaderData {
     float fEdgeExponent;
     void SetEdgeExponent(float v);
 };
-void BSEffectShaderData::SetEdgeExponent(float v) { fEdgeExponent = v; }
+void BSEffectShaderData::SetEdgeExponent(float afEdgeExponent) { fEdgeExponent = afEdgeExponent; }
 }   // namespace ns_BSEffectShaderData_SetEdgeExponent
 
 // @f4 0x1403133e0
@@ -2041,7 +2041,7 @@ struct BSEffectShaderData {
     float FillColor_a;
     void SetFillAlpha(float v);
 };
-void BSEffectShaderData::SetFillAlpha(float v) { FillColor_a = v; }
+void BSEffectShaderData::SetFillAlpha(float afAlpha) { FillColor_a = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetFillAlpha
 
 // @f4 0x1403133f0
@@ -2054,7 +2054,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetGrayscaleToAlpha(bool value) { bGrayscaleToAlpha = value; }
+void BSEffectShaderData::SetGrayscaleToAlpha(bool abGrayscaleToAlpha) { bGrayscaleToAlpha = abGrayscaleToAlpha; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToAlpha
 
 // @f4 0x140313400
@@ -2067,7 +2067,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetGrayscaleToColor(bool value) { bGrayscaleToColor = value; }
+void BSEffectShaderData::SetGrayscaleToColor(bool abGrayscaleToColor) { bGrayscaleToColor = abGrayscaleToColor; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToColor
 
 // @f4 0x140313410
@@ -2078,7 +2078,7 @@ struct BSEffectShaderData {
     void SetIgnoreBaseGeometryTextureAlpha(bool v);
 };
 
-void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(bool v) { bIgnoreBaseGeomTexAlpha = v; }
+void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(bool abIgnore) { bIgnoreBaseGeomTexAlpha = abIgnore; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha
 
 // @f4 0x140313420
@@ -2091,7 +2091,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetIgnoreTextureAlpha(bool value) { bIgnoreTextureAlpha = value; }
+void BSEffectShaderData::SetIgnoreTextureAlpha(bool abIgnore) { bIgnoreTextureAlpha = abIgnore; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha
 
 // @f4 0x140313430
@@ -2102,7 +2102,7 @@ struct BSEffectShaderData {
     void SetLighting(bool v);
 };
 
-void BSEffectShaderData::SetLighting(bool v) { bLighting = v; }
+void BSEffectShaderData::SetLighting(bool abLit) { bLighting = abLit; }
 }   // namespace ns_BSEffectShaderData_SetLighting
 
 // @f4 0x140313440
@@ -2123,13 +2123,13 @@ struct BSEffectShaderData {
 };
 
 // Takes a reference to the new object and releases the old one.
-void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* other)
+void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
 {
     NiTexture* old = spPaletteTexture;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        spPaletteTexture = other;
+    if (old != apTex) {
+        if (apTex)
+            _InterlockedIncrement(&apTex->refCount);
+        spPaletteTexture = apTex;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -2154,7 +2154,7 @@ struct BSEffectShaderData {
     float RimColor_a;
     void SetRimAlpha(float v);
 };
-void BSEffectShaderData::SetRimAlpha(float v) { RimColor_a = v; }
+void BSEffectShaderData::SetRimAlpha(float afAlpha) { RimColor_a = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetRimAlpha
 
 // @f4 0x140313480
@@ -2186,7 +2186,7 @@ struct BSEffectShaderData {
     float fUOffset;
     void SetUOffset(float v);
 };
-void BSEffectShaderData::SetUOffset(float v) { fUOffset = v; }
+void BSEffectShaderData::SetUOffset(float afOffset) { fUOffset = afOffset; }
 }   // namespace ns_BSEffectShaderData_SetUOffset
 
 // @f4 0x1403134b0
@@ -2210,7 +2210,7 @@ struct BSEffectShaderData {
     float fUScale;
     void SetUScale(float v);
 };
-void BSEffectShaderData::SetUScale(float v) { fUScale = v; }
+void BSEffectShaderData::SetUScale(float afScale) { fUScale = afScale; }
 }   // namespace ns_BSEffectShaderData_SetUScale
 
 // @f4 0x1403134c0
@@ -2234,7 +2234,7 @@ struct BSEffectShaderData {
     float fVOffset;
     void SetVOffset(float v);
 };
-void BSEffectShaderData::SetVOffset(float v) { fVOffset = v; }
+void BSEffectShaderData::SetVOffset(float afOffset) { fVOffset = afOffset; }
 }   // namespace ns_BSEffectShaderData_SetVOffset
 
 // @f4 0x1403134d0
@@ -2269,7 +2269,7 @@ struct BSEffectShaderData {
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetZTestFunc(int value) { eZTestFunc = value; }
+void BSEffectShaderData::SetZTestFunc(int aeTest) { eZTestFunc = aeTest; }
 }   // namespace ns_BSEffectShaderData_SetZTestFunc
 
 // @f4 0x1429c3380

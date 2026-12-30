@@ -94,14 +94,14 @@ public:
 
 // True when the matrix is square and every element is within threshold of the identity's.
 // src: PC_PDB_2019 0x1418c8fd0
-hkBool hkMatrixfNm::isIdentity(hkReal threshold) const
+hkBool hkMatrixfNm::isIdentity(hkReal epsilon) const
 {
     const int numCols = m_numCols;
     if (numCols <= 0 || numCols != m_numRows)
     {
         return false;
     }
-    __m128 eps = _mm_load_ss(&threshold);
+    __m128 eps = _mm_load_ss(&epsilon);
     eps = _mm_shuffle_ps(eps, eps, 0);
     hkVector4f one;
     one.m_quad = g_vectorfConstants_3_m128_f32_0;
@@ -314,11 +314,11 @@ public:
 
 // Adds a (of the same size) to this matrix.
 // src: PC_PDB_2019 0x1418c9480
-void hkMatrixfNm::add(const hkMatrixfNm& a)
+void hkMatrixfNm::add(const hkMatrixfNm& rhs)
 {
     hkVector4f* dst = m_elements.begin();
     hkVector4f* end = m_elements.begin() + m_elements.getSize();
-    const hkVector4f* src = a.m_elements.begin();
+    const hkVector4f* src = rhs.m_elements.begin();
     for (; dst != end; dst++, src++)
     {
         dst->add(*src);
@@ -362,11 +362,11 @@ public:
 
 // Subtracts a (of the same size) from this matrix.
 // src: PC_PDB_2019 0x1418c9500
-void hkMatrixfNm::sub(const hkMatrixfNm& a)
+void hkMatrixfNm::sub(const hkMatrixfNm& rhs)
 {
     hkVector4f* dst = m_elements.begin();
     hkVector4f* end = m_elements.begin() + m_elements.getSize();
-    const hkVector4f* src = a.m_elements.begin();
+    const hkVector4f* src = rhs.m_elements.begin();
     for (; dst != end; dst++, src++)
     {
         dst->sub(*src);
@@ -603,7 +603,7 @@ static inline __m128 broadcast(const hkVector4f& v)
 
 // out = this * v (out is resized to the number of rows).
 // src: PC_PDB_2019 0x1418c9860
-void hkMatrixfNm::multiply(const hkVectorNf& v, hkVectorNf& out) const
+void hkMatrixfNm::multiply(const hkVectorNf& in, hkVectorNf& out) const
 {
     if (m_numRows != out.m_size)
     {
@@ -617,7 +617,7 @@ void hkMatrixfNm::multiply(const hkVectorNf& v, hkVectorNf& out) const
     for (int i = 0; i < numRowVecs; i++)
     {
         const hkVector4f* col = m_elements.begin() + i;
-        const hkVector4f* src = v.m_elements;
+        const hkVector4f* src = in.m_elements;
         hkVector4f total;
         total.setZero();
         for (int j = 0; j < numColBlocks; j++)
@@ -1154,14 +1154,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_float_clearAndDeallocate_hkMatrixfNm(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_float_clearAndDeallocate_hkMatrixfNm(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1180,15 +1180,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_float_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_float_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -1319,13 +1319,13 @@ public:
 
 // src: PC_PDB_2019 0x1418cafa0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_setSize_hkMatrixfNm

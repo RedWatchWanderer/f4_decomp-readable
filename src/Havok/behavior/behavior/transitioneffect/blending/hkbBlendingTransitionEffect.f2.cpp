@@ -124,11 +124,11 @@ public:
 // src: PC_PDB_2019 0x141ecd550
 void hkbBlendingTransitionEffect::update(const hkbContext &context,
                                          float timestep,
-                                         const hkbGenerator *generator) {
-  if (!generator->m_syncInfo) {
-    generator->m_syncInfo = new hkbGeneratorSyncInfo();
+                                         const hkbGenerator *apSyncGenerator) {
+  if (!apSyncGenerator->m_syncInfo) {
+    apSyncGenerator->m_syncInfo = new hkbGeneratorSyncInfo();
   }
-  hkbGeneratorSyncInfo &sync = *generator->m_syncInfo;
+  hkbGeneratorSyncInfo &sync = *apSyncGenerator->m_syncInfo;
   sync.m_localTime += timestep;
   if (sync.m_duration != 0.0f && sync.m_localTime > sync.m_duration) {
     sync.m_localTime -=

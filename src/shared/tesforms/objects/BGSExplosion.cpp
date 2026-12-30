@@ -21,10 +21,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSExplosion_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSExplosion_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -76,18 +76,18 @@ struct BGSExplosionData {
 };
 
 void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
-    uint32_t formID1 = 0;
+    uint32_t uilight = 0;
     uint32_t formID2 = 0;
-    uint32_t formID3 = 0;
-    uint32_t formID4 = 0;
-    uint32_t formID5 = 0;
-    uint32_t formID6 = 0;
-    reader->ReadBytes(&formID1, 4);
+    uint32_t uisound2 = 0;
+    uint32_t uiimpactDataSet = 0;
+    uint32_t uiimpactPlacedObject = 0;
+    uint32_t uispawnProjectile = 0;
+    reader->ReadBytes(&uilight, 4);
     reader->ReadBytes(&formID2, 4);
-    reader->ReadBytes(&formID3, 4);
-    reader->ReadBytes(&formID4, 4);
-    reader->ReadBytes(&formID5, 4);
-    reader->ReadBytes(&formID6, 4);
+    reader->ReadBytes(&uisound2, 4);
+    reader->ReadBytes(&uiimpactDataSet, 4);
+    reader->ReadBytes(&uiimpactPlacedObject, 4);
+    reader->ReadBytes(&uispawnProjectile, 4);
     reader->ReadBytes(&attributes[0], 4);
     reader->ReadBytes(&attributes[1], 4);
     if (reader->usVersion >= 97)
@@ -108,12 +108,12 @@ void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
         reader->ReadBytes(&extendedAttributes[3], 4);
         reader->ReadBytes(&extendedAttributes[4], 4);
     }
-    forms[0] = formID1;
+    forms[0] = uilight;
     forms[1] = formID2;
-    forms[2] = formID3;
-    forms[3] = formID4;
-    forms[4] = formID5;
-    forms[5] = formID6;
+    forms[2] = uisound2;
+    forms[3] = uiimpactDataSet;
+    forms[4] = uiimpactPlacedObject;
+    forms[5] = uispawnProjectile;
 }
 }   // namespace ns_BGSExplosionData_LoadFrom
 
@@ -394,79 +394,79 @@ public:
 };
 
 // src: RTTI (BGSExplosion vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSExplosion::Load(TESFile* file)
+bool BGSExplosion::Load(TESFile* apFile)
 {
-    if (file->TESFile_GetTESForm() != 0x5a)
+    if (apFile->TESFile_GetTESForm() != 0x5a)
         return false;
     ClearData();
-    TESForm_LoadForm(file);
+    TESForm_LoadForm(apFile);
     TESForm_SetInitialized(false);
-    ChunkID chunk = file->TESFile_GetTESChunk();
+    ChunkID chunk = apFile->TESFile_GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            TESForm_LoadVMData(file);
+            TESForm_LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
-            TESFullName::TESFullName_LoadFullNameChunk(file);
+            TESFullName::TESFullName_LoadFullNameChunk(apFile);
             break;
         case CHUNK_MODL:
         case CHUNK_MODT:
-            TESModel::TESModel_LoadModelChunk(file);
+            TESModel::TESModel_LoadModelChunk(apFile);
             break;
         case CHUNK_EITM: {
             uint32_t formID = 0;
-            file->TESFile_GetChunkData_uint(&formID, 4);
+            apFile->TESFile_GetChunkData_uint(&formID, 4);
             m_enchantment = (EnchantmentItem*)(uintptr_t)formID;
             break;
         }
         case CHUNK_EAMT: {
             uint16_t amount = 0;
-            file->TESFile_GetChunkData_uint(&amount, 2);
+            apFile->TESFile_GetChunkData_uint(&amount, 2);
             m_amountOfEnchantment = amount;
             break;
         }
         case CHUNK_MNAM: {
             uint32_t formID = 0;
-            file->TESFile_GetChunkData_uint(&formID, 4);
+            apFile->TESFile_GetChunkData_uint(&formID, 4);
             m_imageSpaceModifier = (TESImageSpaceModifier*)(uintptr_t)formID;
             break;
         }
         case CHUNK_DATA:
-            BGSExplosionData::TESFile_GetChunkDataStructStream_BGSExplosionData(file, &m_data);
+            BGSExplosionData::TESFile_GetChunkDataStructStream_BGSExplosionData(apFile, &m_data);
             break;
         case CHUNK_STCP:
-            TESForm_LoadSoundTagComponent(file);
+            TESForm_LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->TESFile_GetTESChunk();
+        chunk = apFile->TESFile_GetTESChunk();
     }
     return true;
 }
@@ -605,10 +605,10 @@ public:
     void UnClone3D(TESObjectREFR* requester);   // src: CommonLibF4 TESForms.h (TESObject slot 4F; vtable from the f4decomp symbol map)
 };
 
-void BGSExplosion::UnClone3D(TESObjectREFR* requester)
+void BGSExplosion::UnClone3D(TESObjectREFR* apRequester)
 {
-    if (!static_cast<Explosion*>(requester)->IsFlagSet(5))
-        TESObject_UnClone3D(requester);
+    if (!static_cast<Explosion*>(apRequester)->IsFlagSet(5))
+        TESObject_UnClone3D(apRequester);
 }
 }   // namespace ns_BGSExplosion_UnClone3D
 
@@ -856,10 +856,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSExplosion_lambda_cb6eb174_operator_call(const uint32_t& key, void* const& item)
+bool BGSExplosion_lambda_cb6eb174_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -872,10 +872,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSExplosion_lambda_73f8acca_operator_call(const uint32_t& key, void* const& item)
+bool BGSExplosion_lambda_73f8acca_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -888,10 +888,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSExplosion_lambda_8b923e74_operator_call(void* context, ManagedObject* const& object)
+bool BGSExplosion_lambda_8b923e74_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -908,10 +908,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSExplosion_lambda_8b923e74_helper_func_cdecl(ManagedObject* const& object)
+bool BGSExplosion_lambda_8b923e74_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -926,9 +926,9 @@ namespace ns_BGSExplosion_lambda_e038d2d8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSExplosion_lambda_e038d2d8_operator_call(void*, void* entry)
+bool BGSExplosion_lambda_e038d2d8_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSExplosion_lambda_e038d2d8_operator_call
@@ -939,9 +939,9 @@ namespace ns_BGSExplosion_lambda_e038d2d8_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSExplosion_lambda_e038d2d8_helper_func_cdecl(void** handle)
+bool BGSExplosion_lambda_e038d2d8_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSExplosion_lambda_e038d2d8_helper_func_cdecl
@@ -984,7 +984,7 @@ inline bool ReadChunk(TESFile* reader, const ChunkView& view, uint32_t bytes)
     return TESFile_GetChunkData_uint(reader, view.data, bytes);
 }
 
-bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* destination)
+bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* aStruct)
 {
     ScratchBuffer buffer;
     buffer.length = m_actualChunkSize;
@@ -995,7 +995,7 @@ bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestinatio
     const bool loaded = ReadChunk(this, buffer.view, buffer.length);
     if (loaded)
     {
-        BGSExplosionData_LoadFrom(destination, &buffer);
+        BGSExplosionData_LoadFrom(aStruct, &buffer);
     }
     BSStreamer_ScrapAllocator_Free(&buffer);
     return loaded;

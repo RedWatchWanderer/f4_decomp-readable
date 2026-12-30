@@ -904,11 +904,11 @@ void BSSystemMonitorMessagePageFault::DoEndianConvert()
 // @f4 0x14292b7d0
 namespace ns_Swap {
 // Swaps two bytes.
-void Swap(uint8_t* a, uint8_t* b)
+void Swap(uint8_t* apcA, uint8_t* apcB)
 {
-    uint8_t t = *a;
-    *a = *b;
-    *b = t;
+    uint8_t t = *apcA;
+    *apcA = *apcB;
+    *apcB = t;
 }
 }   // namespace ns_Swap
 

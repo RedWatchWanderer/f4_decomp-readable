@@ -194,21 +194,21 @@ struct BSTSmallArrayHeapAllocatorCore
     void BSTSmallArrayHeapAllocatorCore_Adopt(BSTSmallArrayHeapAllocatorCore& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity);
 };
 
-void BSTSmallArrayHeapAllocatorCore::BSTSmallArrayHeapAllocatorCore_Adopt(BSTSmallArrayHeapAllocatorCore& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity)
+void BSTSmallArrayHeapAllocatorCore::BSTSmallArrayHeapAllocatorCore_Adopt(BSTSmallArrayHeapAllocatorCore& arOther, uint32_t auiOtherItemCount, uint32_t auiElemSize, uint32_t auiActualInternalBufferSize)
 {
-    if (!(source.capacityAndFlags & usingInlineStorage) && count * stride > inlineCapacity)
+    if (!(arOther.capacityAndFlags & usingInlineStorage) && auiOtherItemCount * auiElemSize > auiActualInternalBufferSize)
     {
         if (!(capacityAndFlags & usingInlineStorage))
             ourFree_BGSProcedureRange(allocation);
-        capacityAndFlags = source.capacityAndFlags & ~usingInlineStorage;
-        allocation = source.allocation;
-        source.capacityAndFlags = usingInlineStorage;
+        capacityAndFlags = arOther.capacityAndFlags & ~usingInlineStorage;
+        allocation = arOther.allocation;
+        arOther.capacityAndFlags = usingInlineStorage;
     }
     else
     {
-        BSTSmallArrayHeapAllocatorCore_Reallocate(this, count, 0, 0, 0, stride, inlineCapacity);
-        memcpy(Data(), source.Data(), count * stride);
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&source);
+        BSTSmallArrayHeapAllocatorCore_Reallocate(this, auiOtherItemCount, 0, 0, 0, auiElemSize, auiActualInternalBufferSize);
+        memcpy(Data(), arOther.Data(), auiOtherItemCount * auiElemSize);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&arOther);
     }
 }
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Adopt
@@ -362,11 +362,11 @@ struct SmallUIntArray
     BSTArrayBase base;
 };
 
-uint32_t SmallUIntArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Add(const uint32_t& a_value)
+uint32_t SmallUIntArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Add(const uint32_t& amValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> > functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.Capacity(), sizeof(uint32_t));
-    new (static_cast<uint32_t*>(allocator.Buffer()) + index) uint32_t(a_value);
+    new (static_cast<uint32_t*>(allocator.Buffer()) + index) uint32_t(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Add
@@ -395,14 +395,14 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_ConstructItems_float(BSTSmallA
 
 // Reasoned name: grows the array by count items, copies them in at the end and returns the index of the first one,
 // or -1 if the block could not grow.
-uint32_t BSTSmallArrayU32::Append(const uint32_t* items, uint32_t count)
+uint32_t BSTSmallArrayU32::Append(const uint32_t* aValue, uint32_t aiHowMany)
 {
     uint32_t index = size;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> > functor(this);
-    if (!BSTArrayBase_SetAllocSize(this, functor, capacity & 0x7FFFFFFF, index + count, sizeof(uint32_t)))
+    if (!BSTArrayBase_SetAllocSize(this, functor, capacity & 0x7FFFFFFF, index + aiHowMany, sizeof(uint32_t)))
         return (uint32_t)-1;
-    BSTArray_float_BSTSmallArrayHeapAllocator_12_ConstructItems_float(this, size, count, items);
-    size += count;
+    BSTArray_float_BSTSmallArrayHeapAllocator_12_ConstructItems_float(this, size, aiHowMany, aValue);
+    size += aiHowMany;
     return index;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddN
@@ -426,7 +426,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 12); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 12); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate
 
 // @f4 0x141b12740
@@ -463,10 +463,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 18
 };
 
-void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -644,10 +644,10 @@ struct FloatArraySmall12 : BSTSmallArrayHeapAllocator<12>, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void FloatArraySmall12::SetAllocSize(uint32_t newSize)
+void FloatArraySmall12::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = GetCapacity();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 4  /* sizeof(float) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 4  /* sizeof(float) */);
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_SetAllocSize

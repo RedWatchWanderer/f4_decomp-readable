@@ -74,9 +74,9 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
     if (apFurniture == nullptr || !TESObjectREFR_IsFurniture(apFurniture))
         return false;
 
-    BSPointerHandleSmartPointer spCurrentFurniture;
-    spCurrentFurniture.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->pMiddleHigh->hCurrentFurniture, &spCurrentFurniture);
+    BSPointerHandleSmartPointer spcurrentFurniture;
+    spcurrentFurniture.m_pObject = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->pMiddleHigh->hCurrentFurniture, &spcurrentFurniture);
 
     // the young process's sit/sleep state decides whether the actor can take this furniture
     const ActorStateHolder* pStateHolder = reinterpret_cast<const ActorStateHolder*>(apActor);
@@ -84,7 +84,7 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
     SIT_SLEEP_STATE eSitSleepState =
         (*reinterpret_cast<const ActorStateVtbl* const*>(&pStateHolder->ActorState))->DoGetSitSleepState(&pStateHolder->ActorState);
 
-    pFurniture = spCurrentFurniture.m_pObject;
+    pFurniture = spcurrentFurniture.m_pObject;
     bool bResult;
     if (pFurniture != apFurniture)
     {
@@ -101,11 +101,11 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&hNewFurniture, apFurniture);
         this_->pMiddleHigh->hCurrentFurniture.iBits = hNewFurniture.iBits;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->pMiddleHigh->hCurrentFurniture, &spCurrentFurniture);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->pMiddleHigh->hCurrentFurniture, &spcurrentFurniture);
     }
 
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->pMiddleHigh->hCurrentFurniture, &spCurrentFurniture);
-    pFurniture = spCurrentFurniture.m_pObject;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&this_->pMiddleHigh->hCurrentFurniture, &spcurrentFurniture);
+    pFurniture = spcurrentFurniture.m_pObject;
     if (pFurniture != nullptr)
     {
         // furniture the actor may sleep on wants SIT_SLEEP_IS_SLEEPING, anything else SIT_SLEEP_IS_SITTING

@@ -184,9 +184,9 @@ struct BGSGamebryoSequenceGeneratorHolderSingleton
 };
 
 // Updates the holder's object and drops the reference it carried; false when there is none.
-bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(const BGSGamebryoSequenceGenerator& holder)
+bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(const BGSGamebryoSequenceGenerator& arGamebryoSequenceGeneratorC)
 {
-    NiAVObject* object = holder.m_userData;
+    NiAVObject* object = arGamebryoSequenceGeneratorC.m_userData;
     if (object)
     {
         object->Update(0.0f, NULL);
@@ -217,18 +217,18 @@ extern "C" void NiControllerSequence_Update(NiControllerSequence* entity, float 
 float GetFadeAlpha(const BGSGamebryoSequenceGenerator* state);
 
 // Applies the fade alpha and reports the fade progress.  src: reasoned name
-bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoSequenceGeneratorHolderSingleton* self, const BGSGamebryoSequenceGenerator& state, float* progress)
+bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoSequenceGeneratorHolderSingleton* self, const BGSGamebryoSequenceGenerator& arGamebryoSequenceGeneratorC, float* arfSequenceLength)
 {
-    NiControllerSequence* entity = state.m_userData;
+    NiControllerSequence* entity = arGamebryoSequenceGeneratorC.m_userData;
     if (entity != NULL) {
-        float alpha = GetFadeAlpha(&state);
+        float alpha = GetFadeAlpha(&arGamebryoSequenceGeneratorC);
         entity->m_fSeqWeight = alpha;
         if (!(alpha >= 0.0f))
             entity->m_fSeqWeight = 0.0f;
 
-        NiControllerSequence_Update(entity, state.m_fTime, true);
+        NiControllerSequence_Update(entity, arGamebryoSequenceGeneratorC.m_fTime, true);
 
-        *progress = (entity->m_fEndKeyTime - entity->m_fBeginKeyTime) / entity->m_fFrequency;
+        *arfSequenceLength = (entity->m_fEndKeyTime - entity->m_fBeginKeyTime) / entity->m_fFrequency;
         return true;
     }
 
@@ -246,9 +246,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -263,10 +263,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call(void* context, ManagedObject* const& object)
+bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -283,10 +283,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -338,16 +338,16 @@ struct TraversalVisitor;
 int BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(visitor, node);
+    if (apAVObject) {
+        result = BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -376,13 +376,13 @@ struct BGSGamebryoSequenceTrigger {
 };
 
 // src: reasoned name (one instance of an uninitialized-fill template). Constructs count items in place from the source.
-void hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger(BGSGamebryoSequenceTrigger* items, int32_t count, const ItemSource18* source)
+void hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger(BGSGamebryoSequenceTrigger* t, int32_t n, const ItemSource18* tcopy)
 {
-    if (count > 0) {
-        BGSGamebryoSequenceTrigger* item = items;
-        uint64_t left = static_cast<uint32_t>(count);
+    if (n > 0) {
+        BGSGamebryoSequenceTrigger* item = t;
+        uint64_t left = static_cast<uint32_t>(n);
         do {
-            new (item) BGSGamebryoSequenceTrigger(source);
+            new (item) BGSGamebryoSequenceTrigger(tcopy);
             ++item;
         } while (--left);
     }
@@ -645,12 +645,12 @@ void hkArrayUtil_reserveMore(ArrayHeapGlobal* heap, BuiltItemArray* array, uint3
 
 // src: reasoned name (push_back, one instance of the template). Grows the array when full, builds the new item from
 // the source and counts it.
-void hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack(BuiltItemArray* array, const ItemSource18* source)
+void hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack(BuiltItemArray* array, const ItemSource18* e)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(BGSGamebryoSequenceTrigger));
     }
-    new (&array->items[array->count]) BGSGamebryoSequenceTrigger(source);
+    new (&array->items[array->count]) BGSGamebryoSequenceTrigger(e);
     ++array->count;
 }
 }   // namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack

@@ -180,17 +180,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x142425ea0
-unsigned long FontCompactor::ComputePathHash(unsigned int position) const
+unsigned long FontCompactor::ComputePathHash(unsigned int pos) const
 {
-    unsigned int packedCount;
+    unsigned int size;
     unsigned long hash = 0;
-    position += Decoder.ReadUInt30(position, &packedCount);
-    unsigned int edgeCount = packedCount >> 1;
+    pos += Decoder.ReadUInt30(pos, &size);
+    unsigned int edgeCount = size >> 1;
     while (edgeCount) {
         --edgeCount;
         unsigned char edge[16];
-        const unsigned int edgeSize = Decoder.ReadRawEdge(position, edge);
-        position += edgeSize;
+        const unsigned int edgeSize = Decoder.ReadRawEdge(pos, edge);
+        pos += edgeSize;
         for (unsigned int i = 0; i < edgeSize; ++i)
             hash = (hash * 33) ^ edge[i];
     }

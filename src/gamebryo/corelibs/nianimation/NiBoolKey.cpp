@@ -194,10 +194,10 @@ struct FloatKeyedValue {
 bool NiAnimationKey_Equal(const FloatKeyedValue* lhs, const FloatKeyedValue* rhs);
 
 // Equal when the float keys match and the trailing flags match.
-bool NiBoolKey_Equal(const FloatKeyedValue* lhs, const FloatKeyedValue* rhs) {
-    if (!NiAnimationKey_Equal(lhs, rhs))
+bool NiBoolKey_Equal(const FloatKeyedValue* key0, const FloatKeyedValue* key1) {
+    if (!NiAnimationKey_Equal(key0, key1))
         return false;
-    return lhs->flag == rhs->flag;
+    return key0->flag == key1->flag;
 }
 }   // namespace ns_NiBoolKey_Equal
 
@@ -218,19 +218,19 @@ extern bool NiBoolKey_ms_bDefault;
 bool NiBoolKey_GenInterp(float a_time, NiBoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint32_t* a_lastIndex,
                    uint8_t a_stride);
 
-bool NiBoolKey_GenInterpDefault(float a_time, NiBoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint8_t a_stride)
+bool NiBoolKey_GenInterpDefault(float fTime, NiBoolKey* pkKeys, uint32_t eType, uint32_t a_numKeys, uint8_t ucSize)
 {
     if (a_numKeys != 0) {
-        if (!(a_time >= a_keys->m_fTime)) {
-            return a_keys->m_bBool;
+        if (!(fTime >= pkKeys->m_fTime)) {
+            return pkKeys->m_bBool;
         }
-        uint32_t lastOffset = (a_numKeys - 1) * a_stride;
-        char* keyBytes = reinterpret_cast<char*>(a_keys);
-        if (a_time > *reinterpret_cast<float*>(keyBytes + lastOffset)) {
+        uint32_t lastOffset = (a_numKeys - 1) * ucSize;
+        char* keyBytes = reinterpret_cast<char*>(pkKeys);
+        if (fTime > *reinterpret_cast<float*>(keyBytes + lastOffset)) {
             return *reinterpret_cast<bool*>(keyBytes + lastOffset + 4);
         }
         uint32_t lastIndex = 0;
-        return NiBoolKey_GenInterp(a_time, a_keys, a_keyType, a_numKeys, &lastIndex, a_stride);
+        return NiBoolKey_GenInterp(fTime, pkKeys, eType, a_numKeys, &lastIndex, ucSize);
     }
     return NiBoolKey_ms_bDefault;
 }
@@ -292,9 +292,9 @@ void NiBoolKey_FillDerivedVals()
 namespace ns_NiBoolKey_Interpolate {
 extern unsigned char NiBoolKey_ms_bDefault;
 
-void NiBoolKey_Interpolate(void*, void*, void*, unsigned char* result)
+void NiBoolKey_Interpolate(void*, void*, void*, unsigned char* pResult)
 {
-    *result = NiBoolKey_ms_bDefault;
+    *pResult = NiBoolKey_ms_bDefault;
 }
 }   // namespace ns_NiBoolKey_Interpolate
 
@@ -310,9 +310,9 @@ void NiBoolKey_InterpolateD1(void*, void*, void*, unsigned char* result)
 namespace ns_NiBoolKey_InterpolateD2 {
 extern unsigned char NiBoolKey_ms_bDefault;
 
-void NiBoolKey_InterpolateD2(void*, void*, void*, unsigned char* result)
+void NiBoolKey_InterpolateD2(void*, void*, void*, unsigned char* pResult)
 {
-    *result = NiBoolKey_ms_bDefault;
+    *pResult = NiBoolKey_ms_bDefault;
 }
 }   // namespace ns_NiBoolKey_InterpolateD2
 

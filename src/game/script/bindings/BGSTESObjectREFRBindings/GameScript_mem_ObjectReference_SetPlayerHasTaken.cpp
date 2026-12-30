@@ -216,19 +216,19 @@ struct LocalWriteStackWrapper : WriteStackBase
 };
 
 // src: PC_PDB_2019 0x14140f8a0
-void GameScript_mem_ObjectReference_SetPlayerHasTaken(void*, unsigned int, ItemRef& arItem, bool abValue)
+void GameScript_mem_ObjectReference_SetPlayerHasTaken(void*, unsigned int, ItemRef& apSelf, bool arg1)
 {
-	ArgsClosure kArgs = { abValue, &arItem };
-	if (arItem.pRef)
+	ArgsClosure kArgs = { arg1, &apSelf };
+	if (apSelf.pRef)
 	{
-		arItem.pRef->pExtra->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(0x20), abValue);
-		if (arItem.pRef)
-			arItem.pRef->AddChange(0x80000000);
+		apSelf.pRef->pExtra->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(0x20), arg1);
+		if (apSelf.pRef)
+			apSelf.pRef->AddChange(0x80000000);
 	}
 	else
 	{
-		TESObjectREFR* pContainer = arItem.pContainer;
-		LocalUniqueIDCompareFunctor kCompare(arItem.usUniqueID);
+		TESObjectREFR* pContainer = apSelf.pContainer;
+		LocalUniqueIDCompareFunctor kCompare(apSelf.usUniqueID);
 		LocalWriteStackWrapper kWrite(kArgs);
 		pContainer->FindAndWriteStackDataForInventoryItem(kCompare, kWrite, false);
 	}

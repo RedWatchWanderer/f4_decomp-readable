@@ -615,9 +615,9 @@ struct bhkThreadPool
     int JobListProtect;
     int uiNumThreads;
 };
-void bhkThreadPool_setNumThreads(bhkThreadPool* record, int value)
+void bhkThreadPool_setNumThreads(bhkThreadPool* record, int numThreads)
 {
-    record->uiNumThreads = value;
+    record->uiNumThreads = numThreads;
 }
 }   // namespace ns_bhkThreadPool_setNumThreads
 

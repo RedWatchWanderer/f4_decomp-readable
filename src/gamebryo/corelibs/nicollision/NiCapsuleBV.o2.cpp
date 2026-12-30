@@ -31,18 +31,18 @@ bool NiCapsuleBV::CapsuleCapsuleFindIntersect(float fTime,
                                              float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
                                              NiPoint3& kNormal0, NiPoint3& kNormal1)
 {
-    NiIntersectorStorage intersector;
-    NiCapsuleCapsuleIntersector_ctor(&intersector, kABV0, kABV1, fTime, 0.001f, 0.0001f, 32);
-    NiIntersector_Find(&intersector, kV0, kV1);
-    fIntrTime = NiIntersector_GetContactTime(&intersector);
+    NiIntersectorStorage kIntersector;
+    NiCapsuleCapsuleIntersector_ctor(&kIntersector, kABV0, kABV1, fTime, 0.001f, 0.0001f, 32);
+    NiIntersector_Find(&kIntersector, kV0, kV1);
+    fIntrTime = NiIntersector_GetContactTime(&kIntersector);
     bool found;
-    if (NiIntersector_GetIntersectionType(&intersector) == 3 || NiIntersector_GetIntersectionType(&intersector) == 2)
+    if (NiIntersector_GetIntersectionType(&kIntersector) == 3 || NiIntersector_GetIntersectionType(&kIntersector) == 2)
     {
-        const NiPoint3* contactPoint = NiIntersector_GetContactPoint(&intersector);
+        const NiPoint3* contactPoint = NiIntersector_GetContactPoint(&kIntersector);
         kIntrPt = *contactPoint;
         if (bCalcNormals)
         {
-            const NiPoint3& normal = *NiIntersector_GetContactNormal(&intersector);
+            const NiPoint3& normal = *NiIntersector_GetContactNormal(&kIntersector);
             kNormal0.x = normal.x;
             const float x = kNormal0.x;
             kNormal0.y = normal.y;
@@ -56,6 +56,6 @@ bool NiCapsuleBV::CapsuleCapsuleFindIntersect(float fTime,
     }
     else
         found = false;
-    NiIntersector_dtor(&intersector);
+    NiIntersector_dtor(&kIntersector);
     return found;
 }

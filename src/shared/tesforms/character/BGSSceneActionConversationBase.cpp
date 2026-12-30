@@ -26,10 +26,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionConversationBase_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionConversationBase_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -245,34 +245,34 @@ public:
 };
 
 // src: reasoned name (loads the chunks shared by the conversation scene actions; called from their Load)
-bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* file)
+bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
 {
     bool handled = false;
-    const ChunkID chunk = file->TESFile_GetTESChunk();
+    const ChunkID chunk = apFile->TESFile_GetTESChunk();
     for (uint32_t i = 0; !handled && i < 4; ++i) {
         if (chunk == pResponseTopicChunksA[i]) {
             uint32_t formID = 0;
-            file->TESFile_GetChunkData_uint(&formID, 4);
+            apFile->TESFile_GetChunkData_uint(&formID, 4);
             m_topics[i] = (TESTopic*)(uintptr_t)formID;
             handled = true;
         } else if (chunk == pResponseSubtypeChunksA[i]) {
             uint32_t formID = 0;
-            file->TESFile_GetChunkData_uint(&formID, 4);
+            apFile->TESFile_GetChunkData_uint(&formID, 4);
             m_keywords[i] = (BGSKeyword*)(uintptr_t)(formID == 2 ? 0 : formID);
             handled = true;
         }
     }
     if (!handled) {
-        if (file->TESFile_GetTESChunk() == CHUNK_ONAM) {
+        if (apFile->TESFile_GetTESChunk() == CHUNK_ONAM) {
         uint32_t formID = 0;
-        if (file->TESFile_GetChunkData_uint(&formID, 4))
+        if (apFile->TESFile_GetChunkData_uint(&formID, 4))
             m_onam = (TESTopic*)(uintptr_t)formID;
             handled = true;
-        } else if (file->TESFile_GetTESChunk() == CHUNK_DTID && (file->m_formVersion >= 0x42 || GetType() == 5)) {
-        const uint32_t count = file->m_chunkSize >> 2;
+        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_formVersion >= 0x42 || GetType() == 5)) {
+        const uint32_t count = apFile->m_chunkSize >> 2;
         if (count) {
             uint32_t* ids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(count * sizeof(uint32_t), 8);
-            file->TESFile_GetChunkData_uint(ids, count * sizeof(uint32_t));
+            apFile->TESFile_GetChunkData_uint(ids, count * sizeof(uint32_t));
             m_dialogueTargets.BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(count);
             for (uint32_t i = 0; i < count; ++i)
                 m_dialogueTargets.data_()[i] = ids[i];
@@ -356,23 +356,23 @@ public:
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionConversationBase)
-void BGSSceneActionConversationBase::InitItem(BGSScene* scene)
+void BGSSceneActionConversationBase::InitItem(BGSScene* apParentScene)
 {
-    uint32_t formID;
-    BGSSceneAction_InitItem(scene);
+    uint32_t tmpID;
+    BGSSceneAction_InitItem(apParentScene);
     for (uint32_t i = 0; i < 4; ++i) {
-        if (FixupForm(m_topics[i], scene) && m_topics[i]) {
-            m_topics[i]->m_ownerQuest = scene->m_parentQuest;
-            m_topics[i]->TESTopic_SetSceneforTopic(scene);
+        if (FixupForm(m_topics[i], apParentScene) && m_topics[i]) {
+            m_topics[i]->m_ownerQuest = apParentScene->m_parentQuest;
+            m_topics[i]->TESTopic_SetSceneforTopic(apParentScene);
         }
-        FixupForm(m_keywords[i], scene);
+        FixupForm(m_keywords[i], apParentScene);
     }
     BGSSoundOutput* output = m_soundOutput;
     if (output) {
-        formID = (uint32_t)(uintptr_t)output;
-        if (formID && scene) {
-            TESForm::AddCompileIndex(formID, scene->GetFile(-1));
-            output = dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(formID));
+        tmpID = (uint32_t)(uintptr_t)output;
+        if (tmpID && apParentScene) {
+            TESForm::AddCompileIndex(tmpID, apParentScene->GetFile(-1));
+            output = dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(tmpID));
         }
         m_soundOutput = output;
     }
@@ -452,16 +452,16 @@ public:
 };
 
 // src: reasoned name (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
-void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& other)
+void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& apCopy)
 {
-    BGSSceneAction_Copy(other);
+    BGSSceneAction_Copy(apCopy);
     for (uint32_t i = 0; i < 4; ++i) {
-        m_topics[i] = other.m_topics[i];
-        m_keywords[i] = other.m_keywords[i];
+        m_topics[i] = apCopy.m_topics[i];
+        m_keywords[i] = apCopy.m_keywords[i];
     }
     m_dialogueTargets.Clear();
-    other.BGSSceneActionConversationBase_CopyHeadTrackArray(m_dialogueTargets);
-    m_soundOutput = other.m_soundOutput;
+    apCopy.BGSSceneActionConversationBase_CopyHeadTrackArray(m_dialogueTargets);
+    m_soundOutput = apCopy.m_soundOutput;
 }
 }   // namespace ns_BGSSceneActionConversationBase_Copy
 
@@ -621,13 +621,13 @@ public:
 };
 
 // src: reasoned name (vtable slot 7 of BGSSceneActionConversationBase: the face-target flag 0x8000, cleared when the actor sits in furniture it need not leave to talk)
-bool BGSSceneActionConversationBase::ShouldFaceTarget(BGSScene* scene)
+bool BGSSceneActionConversationBase::ShouldFaceTarget(BGSScene* apParentScene)
 {
     bool result = false;
     if (m_flags & 0x8000)
         result = true;
-    if (scene) {
-        TESObjectREFR* ref = LookupReference(scene->m_parentQuest->TESQuest_GetAliasedRef(m_actorID));
+    if (apParentScene) {
+        TESObjectREFR* ref = LookupReference(apParentScene->m_parentQuest->TESQuest_GetAliasedRef(m_actorID));
         if (ref) {
             Actor* actor = ref->m_formType == 0x41 ? (Actor*)ref : 0;
             if (actor && actor->m_currentProcess && actor->m_currentProcess->AIProcess_GetOccupiedFurniture().m_handle != BSUntypedPointerHandle_21_5_hNull) {
@@ -674,10 +674,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionConversationBase_lambda_806df27a_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionConversationBase_lambda_806df27a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -704,10 +704,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionConversationBase_lambda_2b178da5_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionConversationBase_lambda_2b178da5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -740,9 +740,9 @@ namespace ns_BGSSceneActionConversationBase_lambda_89a37dc4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSSceneActionConversationBase_lambda_89a37dc4_operator_call(void*, void* entry)
+bool BGSSceneActionConversationBase_lambda_89a37dc4_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_89a37dc4_operator_call
@@ -776,12 +776,12 @@ struct FormTypeCollector1402c1850 {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry1402c1850* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1402c1850(FormTypeCollector1402c1850* collector, const FormEntry1402c1850& entry)
+int CollectMatchingFormType_1402c1850(FormTypeCollector1402c1850* collector, const FormEntry1402c1850& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -812,10 +812,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call
@@ -892,15 +892,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSSoundOutput(FormReference<BGSSoundOutput>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSSoundOutput(FormReference<BGSSoundOutput>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSSoundOutput*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSSoundOutput*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -930,15 +930,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESTopic_TESForm_DefaultFormIDResolver_TESTopic(FormReference<TESTopic>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESTopic_TESForm_DefaultFormIDResolver_TESTopic(FormReference<TESTopic>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESTopic*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESTopic*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1009,11 +1009,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKern
 extern bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_TESTopic_BGSScene(void* table);
 
-void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKernel(void* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
-    uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
+    uint32_t hash = static_cast<uint32_t>(*aKey >> 3);
+    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESTopic_BGSScene(table);
     }
 }
@@ -1063,9 +1063,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSSoundOutput.
-BGSSoundOutput* TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call(Context* context, const uint32_t* formID)
+BGSSoundOutput* TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call
 
@@ -1076,9 +1076,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESTopic.
-TESTopic* TESForm_DefaultFormIDResolver_TESTopic_operator_call(Context* context, const uint32_t* formID)
+TESTopic* TESForm_DefaultFormIDResolver_TESTopic_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESTopic_operator_call
 
@@ -1232,9 +1232,9 @@ struct TESTopicBGSSceneEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* TESTopicBGSSceneEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene(uint32_t count)
+void* TESTopicBGSSceneEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(TESTopicBGSSceneEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESTopicBGSSceneEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene
 
@@ -1248,12 +1248,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene
 
@@ -1286,15 +1286,15 @@ struct TESTopicBGSSceneEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(TESTopicBGSSceneEntry* entries)
+TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(TESTopicBGSSceneEntry* apTable)
 {
     TESTopicBGSSceneEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1548,10 +1548,10 @@ void BSTHashMapBase_Remove_TESTopic_BGSScene(char* apThis, unsigned __int64* apK
 namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESTopic_BGSScene(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_TESTopic_BGSScene(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene
 
@@ -1565,11 +1565,11 @@ struct Holder
 
 void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(Holder* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
 
-void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(Holder* object, const uint64_t& key)
+void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(Holder* object, const uint64_t& aKey)
 {
-    uint32_t index = static_cast<uint32_t>(key >> 3);
+    uint32_t index = static_cast<uint32_t>(aKey >> 3);
     uint64_t result;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(object, object->unknown020, index, key, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(object, object->unknown020, index, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 
@@ -1646,11 +1646,11 @@ bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(Tabl
 void BSTScatterTableBase_Rehash_TESTopic_BGSScene(Table* table);
 
 // Inserts a keyed value, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator(Table* table, const uint64_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator(Table* table, const uint64_t* aKey, void* aValue)
 {
     void* slot;
-    uint32_t hash = (uint32_t)(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, table->entries, hash, key, value, &slot)) {
+    uint32_t hash = (uint32_t)(*aKey >> 3);
+    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, &slot)) {
         BSTScatterTableBase_Rehash_TESTopic_BGSScene(table);
     }
 }
@@ -1751,10 +1751,10 @@ template <class T> struct PointerMap {
 extern PointerMap<MapValue *> TESTopic_AllTopicInSceneMap_at_8;
 extern void BSTScatterTableBase_Rehash_TESTopic_BGSScene(PointerMap<MapValue *> *);
 
-void TESTopic_SetSceneforTopic(MapKey *key, MapValue *value) {
+void TESTopic_SetSceneforTopic(MapKey *key, MapValue *apScene) {
   PointerMap<MapValue *> &table = TESTopic_AllTopicInSceneMap_at_8;
   typedef PointerMap<MapValue *>::Entry Entry;
-  if (!value) {
+  if (!apScene) {
     if (table.entries) {
 
       Entry *entry = table.bucket(key);
@@ -1789,11 +1789,11 @@ void TESTopic_SetSceneforTopic(MapKey *key, MapValue *value) {
         const unsigned mask = table.capacity - 1;
         Entry *entry = table.bucketFromHash(hash, table.bucketMask());
         if (!entry->next) {
-          new (entry) Entry(key, value, table.sentinel);
+          new (entry) Entry(key, apScene, table.sentinel);
           --table.freeCount;
           break;
         }
-        if (table.updateExisting(entry, key, value))
+        if (table.updateExisting(entry, key, apScene))
           break;
         Entry *slot = 0;
         if (!table.freeCount) {
@@ -1808,7 +1808,7 @@ void TESTopic_SetSceneforTopic(MapKey *key, MapValue *value) {
         --table.freeCount;
         Entry *home = table.bucket(entry->key);
         if (entry == home) {
-          new (slot) Entry(key, value, entry->next);
+          new (slot) Entry(key, apScene, entry->next);
           entry->next = slot;
         } else {
           while (home->next != entry)
@@ -1817,7 +1817,7 @@ void TESTopic_SetSceneforTopic(MapKey *key, MapValue *value) {
           home->next = slot;
           entry->next = table.sentinel;
           entry->key = key;
-          entry->value = value;
+          entry->value = apScene;
         }
 
         break;

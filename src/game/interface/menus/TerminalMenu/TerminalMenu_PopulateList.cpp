@@ -207,10 +207,10 @@ void TerminalMenu::PopulateList()
 
         if (TerminalMenuUtils_spTerminalRef && TerminalMenuUtils::CurrentlyAtTopLevel()) {
             TerminalAlreadyAddedFunc terminalAlreadyAddedFunc;
-            Visitor visitor = { this, terminalAlreadyAddedFunc, psourceTerminal, populateFunc };
-            ForEachLinkedRef(TerminalMenuUtils_spTerminalRef, visitor);
-            NativeLinkFunctor nativeRefFunc = { &TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_vftable, visitor };
-            ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(TerminalMenuUtils_spTerminalRef->spExtraList.pPtr, nativeRefFunc);
+            Visitor nativeRefFunc = { this, terminalAlreadyAddedFunc, psourceTerminal, populateFunc };
+            ForEachLinkedRef(TerminalMenuUtils_spTerminalRef, nativeRefFunc);
+            NativeLinkFunctor visitor = { &TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_vftable, nativeRefFunc };
+            ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(TerminalMenuUtils_spTerminalRef->spExtraList.pPtr, visitor);
 
             BGSTerminal *pterminal = TerminalMenuUtils_pTerminalObj;
             if (pterminal && (TerminalMenuUtils_holotapeMenuItemHandler.cFlags & 0x20) && TerminalMenuUtils_holotapeMenuItemHandler.pUnk10) {

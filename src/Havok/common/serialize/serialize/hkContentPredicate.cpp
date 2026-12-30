@@ -20,11 +20,11 @@ struct hkContentPredicate
 
 extern void* hkContentPredicate_m_head;
 
-hkContentPredicate* hkContentPredicate_ctor(hkContentPredicate* apArg1, unsigned short apArg2, void* apArg3, void* apArg4)
+hkContentPredicate* hkContentPredicate_ctor(hkContentPredicate* apArg1, unsigned short id, void* predicateName, void* func)
 {
-    apArg1->m_id = apArg2;
-    apArg1->m_predicateName = apArg3;
-    apArg1->m_predicate = apArg4;
+    apArg1->m_id = id;
+    apArg1->m_predicateName = predicateName;
+    apArg1->m_predicate = func;
     apArg1->m_next = hkContentPredicate_m_head;
     hkContentPredicate_m_head = apArg1;
     return apArg1;
@@ -64,12 +64,12 @@ struct Object
 extern void* volatile hkContentPredicate_m_head;
 void* hkContentPredicate_findPredicate(uint64_t) throw();
 
-void hkContentPredicate_mergePredicateList(hkContentPredicate* apArg1)
+void hkContentPredicate_mergePredicateList(hkContentPredicate* otherListHead)
 {
-    if (0 != apArg1)
+    if (0 != otherListHead)
     {
         void* head = hkContentPredicate_m_head;
-        Object* cur = (Object*)apArg1;
+        Object* cur = (Object*)otherListHead;
         void* next;
         do
         {

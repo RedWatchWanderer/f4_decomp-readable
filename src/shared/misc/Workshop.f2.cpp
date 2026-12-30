@@ -383,24 +383,24 @@ int32_t BGSOpenCloseForm_GetOpenState(void* self);
 
 struct Ret { bool value; };
 
-Ret Workshop_GetNavmeshLayer(TESObjectREFR* self)
+Ret Workshop_GetNavmeshLayer(TESObjectREFR* apRef)
 {
     Ret r = { false };
-    if (self) {
-        SubCheck* sub = &self->sub50;
+    if (apRef) {
+        SubCheck* sub = &apRef->sub50;
         bool ok = sub->vtable->check(sub, CanBePowered_pForm, 0);
         if (!ok && CanBePoweredAV_pForm != 0) {
-            SubValue* value = &self->sub58;
+            SubValue* value = &apRef->sub58;
             ok = !(value->vtable->value(value, CanBePoweredAV_pForm) == 0.0f);
         }
         if (ok) {
-            if (Workshop_IsPowered(self)) {
+            if (Workshop_IsPowered(apRef)) {
                 r.value = true;
                 return r;
             }
             return r;
         }
-        int32_t v = BGSOpenCloseForm_GetOpenState(self);
+        int32_t v = BGSOpenCloseForm_GetOpenState(apRef);
         if (v == 0) return r;
         switch (v) {
         case 1:
@@ -430,12 +430,12 @@ struct TESObjectREFR
 
 extern void* Workshop_WorkshopHideHappinessBarAVObject_pForm;
 
-bool Workshop_ShouldHideHappinessBar(TESObjectREFR& object)
+bool Workshop_ShouldHideHappinessBar(TESObjectREFR& arWorkshop)
 {
     void* value = Workshop_WorkshopHideHappinessBarAVObject_pForm;
     if (value != NULL)
     {
-        if (object.unknown058.unknown008(value) != 0.0f)
+        if (arWorkshop.unknown058.unknown008(value) != 0.0f)
         {
             return true;
         }
@@ -559,48 +559,48 @@ bool ItemNeedsRepair(const TESObjectREFR*);
 bool IsPowered(TESObjectREFR&);
 
 // src: PC_PDB_2019 0x1401f6290
-bool CanProduce(TESObjectREFR& reference)
+bool CanProduce(TESObjectREFR& arRefr)
 {
     bool canSupplyResources;
-    bool canProduce = !ItemNeedsRepair(&reference);
-    if (canProduce && reference.keywords.HasKeyword(WorkShopObject_DO_pForm, nullptr)) {
-        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ResolveType41FormFromExtraData(reference.extraList));
+    bool canProduce = !ItemNeedsRepair(&arRefr);
+    if (canProduce && arRefr.keywords.HasKeyword(WorkShopObject_DO_pForm, nullptr)) {
+        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ResolveType41FormFromExtraData(arRefr.extraList));
         canProduce = actor && !actor->IsDead(false);
     }
 
-    bool requiresPower = reference.keywords.HasKeyword(CanBePowered_pForm, nullptr);
+    bool requiresPower = arRefr.keywords.HasKeyword(CanBePowered_pForm, nullptr);
     if (!requiresPower && CanBePoweredAV_pForm) {
-        requiresPower = reference.actorValues.GetActorValue(*CanBePoweredAV_pForm) != 0.0f;
+        requiresPower = arRefr.actorValues.GetActorValue(*CanBePoweredAV_pForm) != 0.0f;
     }
 
-    if (!(canProduce && (!requiresPower || IsPowered(reference)))) {
+    if (!(canProduce && (!requiresPower || IsPowered(arRefr)))) {
         if (!requiresPower) {
             return false;
         }
         const ActorValueInfo& powerRequired = *ActorValue::QInstance().powerRequired;
-        if (reference.actorValues.GetBaseActorValue(powerRequired) != 0.0f) {
+        if (arRefr.actorValues.GetBaseActorValue(powerRequired) != 0.0f) {
             return false;
         }
-        TESObjectREFR* workshop = reference.extraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
+        TESObjectREFR* workshop = arRefr.extraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
         if (!workshop) {
             return false;
         }
         const uint8_t kWorkshopExtraData = 0xbf;
         ExtraData* data = reinterpret_cast<ExtraData*>(workshop->GetExtraData(kWorkshopExtraData));
-        if (!data || !data->GetPowerGrid(reference) || ItemNeedsRepair(&reference)) {
+        if (!data || !data->GetPowerGrid(arRefr) || ItemNeedsRepair(&arRefr)) {
             return false;
         }
     }
-    if (PowerUtils::ItemInterruptsPower(reference)) {
+    if (PowerUtils::ItemInterruptsPower(arRefr)) {
         return false;
     }
-    if (reference.IsFurniture()) {
-        TESFurniture* furniture = reinterpret_cast<TESFurniture*>(reference.GetBaseObject());
+    if (arRefr.IsFurniture()) {
+        TESFurniture* furniture = reinterpret_cast<TESFurniture*>(arRefr.GetBaseObject());
         if (furniture && furniture->CanSleepOn()) {
             const ActorValueInfo& currentBed = *ActorValue::QInstance().bed;
             const ActorValueInfo& baseBed = *ActorValue::QInstance().bed;
-            const float current = reference.actorValues.GetActorValue(currentBed);
-            const float base = reference.actorValues.GetBaseActorValue(baseBed);
+            const float current = arRefr.actorValues.GetActorValue(currentBed);
+            const float base = arRefr.actorValues.GetBaseActorValue(baseBed);
             canSupplyResources = current >= base;
         } else {
             canSupplyResources = true;
@@ -762,11 +762,11 @@ namespace ns_PowerUtils_TransmitsPowerWhenSnapped {
 extern void *BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: reasoned test of a virtual scalar for the active registry property.
-bool HasNonzeroRegistryScalar(void *object) {
+bool HasNonzeroRegistryScalar(void *arItem) {
   void *registry = BSTSingletonImplicit_ActorValue_QInstance();
   void *property = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(registry) + 0x3F8);
-  void *component = static_cast<uint8_t *>(object) + 0x58;
+  void *component = static_cast<uint8_t *>(arItem) + 0x58;
   typedef float (*Query)(void *, void *);
   float value = (*static_cast<Query **>(component))[1](component, property);
   if (value != 0.0f)
@@ -1319,29 +1319,29 @@ extern void *FixedStrings_strWorkshopPowerOutputString;
 extern void *FixedStrings_strWorkshopSnapPointString;
 void *BSFixedString_QString(void **);
 MarkerNode *BSConnectPoint_Parent_FindParent(Marker *, MarkerNode *, void *, MarkerNode *);
-unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *const &marker) {
-  unsigned kind = marker->type == FixedStrings_strWorkshopPowerInputString   ? 1
-                  : marker->type == FixedStrings_strWorkshopPowerOutputString ? 2
+unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *const &snapPoint) {
+  unsigned kind = snapPoint->type == FixedStrings_strWorkshopPowerInputString   ? 1
+                  : snapPoint->type == FixedStrings_strWorkshopPowerOutputString ? 2
                                                   : 0;
-  if (kind || marker->type == FixedStrings_strWorkshopSnapPointString) {
+  if (kind || snapPoint->type == FixedStrings_strWorkshopSnapPointString) {
     *search->present = true;
     MarkerNode *root = (*search->owner)->methods->getNode(*search->owner);
     MarkerForm *form = *search->reference;
     MarkerActor *actor = form->type == MarkerActor::FormType
                              ? static_cast<MarkerActor *>(form)
                              : 0;
-    MarkerPoint world;
+    MarkerPoint snapLocationWS;
     if (actor && root) {
       MarkerNode *parent =
-          BSConnectPoint_Parent_FindParent(marker, root, BSFixedString_QString(&marker->parentName), 0);
+          BSConnectPoint_Parent_FindParent(snapPoint, root, BSFixedString_QString(&snapPoint->parentName), 0);
       if (parent)
-        world = parent->world.NiTransform_operator_mul_NiPoint3(marker->position);
+        snapLocationWS = parent->world.NiTransform_operator_mul_NiPoint3(snapPoint->position);
     } else
-      world = search->transform->apply(marker->position);
+      snapLocationWS = search->transform->apply(snapPoint->position);
     const MarkerPoint &point = *search->point;
-    float dx = point.x - world.x;
-    float dy = point.y - world.y;
-    float dz = point.z - world.z;
+    float dx = point.x - snapLocationWS.x;
+    float dy = point.y - snapLocationWS.y;
+    float dz = point.z - snapLocationWS.z;
     float distance = dx * dx + dy * dy + dz * dz;
     if (distance < *search->closestSquared &&
         (!kind || kind != *search->exclude)) {
@@ -1413,17 +1413,17 @@ bool Workshop_CheckSplineIntersections(Linker* linker, TESObjectREFR* reference,
 bool Workshop_IsSplineValid(TESObjectREFR* reference);
 
 // Centres the reference between the two path points, scales it by the span length and links it.
-bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& reference, Path* first, uint32_t firstIndex, Path* second,
-                   uint32_t secondIndex)
+bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
+                   uint32_t aLinkType1)
 {
-    NiPoint3 start;
-    SplineUtils_GetSplineSnapPointLocation(first, firstIndex, &start);
-    NiPoint3 end;
-    SplineUtils_GetSplineSnapPointLocation(second, secondIndex, &end);
-    NiPoint3 center = (start + end) * 0.5f;
-    TESObjectREFR_SetLocationOnReference(&reference, &center);
-    NiPoint3 delta = end - start;
-    NiPoint3 extent = delta * 0.5f;
+    NiPoint3 endPos0;
+    SplineUtils_GetSplineSnapPointLocation(arEndpoint0, aLinkType0, &endPos0);
+    NiPoint3 endPos1;
+    SplineUtils_GetSplineSnapPointLocation(arEndpoint1, aLinkType1, &endPos1);
+    NiPoint3 splineLoc = (endPos0 + endPos1) * 0.5f;
+    TESObjectREFR_SetLocationOnReference(&arSpline, &splineLoc);
+    NiPoint3 delta = endPos1 - endPos0;
+    NiPoint3 halfExtents3 = delta * 0.5f;
     float squaredLength = delta.SquaredLength();
     float squaredLimit = fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
     if (squaredLength >= squaredLimit)
@@ -1432,10 +1432,10 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& reference, Path* fi
     if (squaredLimit != 0.0f)
         ratio = 1.0f - (squaredLimit - squaredLength) / squaredLimit;
     float scale = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
-    ExtraDataList_SetBendableSplineInfo(reference.node, 0, &scale, &extent, 0);
-    TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &reference, true, 0);
-    reference.SetFlags(0x80000000);
-    return !(linker && Workshop_CheckSplineIntersections(linker, &reference, first, second)) && Workshop_IsSplineValid(&reference);
+    ExtraDataList_SetBendableSplineInfo(arSpline.node, 0, &scale, &halfExtents3, 0);
+    TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &arSpline, true, 0);
+    arSpline.SetFlags(0x80000000);
+    return !(linker && Workshop_CheckSplineIntersections(linker, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
 }
 }   // namespace ns_SplineUtils_UpdateSpline_uint
 
@@ -1462,12 +1462,12 @@ struct TESObjectREFR
 extern Setting* CanBePowered_pForm;
 extern Setting* CanBePoweredAV_pForm;
 
-bool PowerUtils_ItemCanBePowered(TESObjectREFR* provider)
+bool PowerUtils_ItemCanBePowered(TESObjectREFR* arRefr)
 {
-    bool matched = provider->condition.Test(CanBePowered_pForm, false);
+    bool matched = arRefr->condition.Test(CanBePowered_pForm, false);
     if (!matched && CanBePoweredAV_pForm)
     {
-        if (provider->value.GetValue(CanBePoweredAV_pForm) != 0.0f)
+        if (arRefr->value.GetValue(CanBePoweredAV_pForm) != 0.0f)
             return true;
         return false;
     }
@@ -1711,12 +1711,12 @@ struct Arg {
     uint32_t unk04;
 };
 
-extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, Arg* arg)
+extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, Arg* arGridConnection)
 {
     uint8_t* p = self->flag;
-    *p = (arg->unk04 != 0);
+    *p = (arGridConnection->unk04 != 0);
     if (*self->flag == 0) {
-        void* rdi = TESForm_GetFormByNumericID(arg->unk00);
+        void* rdi = TESForm_GetFormByNumericID(arGridConnection->unk00);
         if (rdi != nullptr) {
             void* rax = BSTSingletonImplicit_ActorValue_QInstance();
             void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(rdi) + 0x58);
@@ -1955,11 +1955,11 @@ public:
 extern "C" BGSDefaultObject WorkshopAcousticSpaceAV_DO;
 namespace SoundUtils {
     // src: PC_PDB_2019 0x140203f40
-    bool RefWantsAcousticSpace(const TESObjectREFR& reference)
+    bool RefWantsAcousticSpace(const TESObjectREFR& arRef)
     {
         bool wantsAcousticSpace = false;
         if (const ActorValueInfo* value = WorkshopAcousticSpaceAV_DO.Get<ActorValueInfo>())
-            wantsAcousticSpace = reference.ActorValues().GetActorValue(*value) != 0.0f;
+            wantsAcousticSpace = arRef.ActorValues().GetActorValue(*value) != 0.0f;
         return wantsAcousticSpace;
     }
 }
@@ -1981,12 +1981,12 @@ struct TESObjectREFR
 
 extern void* WorkshopStacksWhenSnappedAV_pForm;
 
-bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& object)
+bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& arRef)
 {
     void* value = WorkshopStacksWhenSnappedAV_pForm;
     if (value != NULL)
     {
-        if (object.unknown058.unknown008(value) != 0.0f)
+        if (arRef.unknown058.unknown008(value) != 0.0f)
         {
             return true;
         }
@@ -2216,16 +2216,16 @@ extern PlacementTarget *Main_WorldRootCamera();
 extern bool PointInFrustum(const NiPoint3 &, PlacementTarget *, float);
 extern const float Workshop_fPointInFrustumRadius_uValue_str;
 
-bool Workshop_IsPlacementLocationInsideFrustum(const ContextData &axis) {
+bool Workshop_IsPlacementLocationInsideFrustum(const ContextData &arContext) {
   NiPoint3 right;
   {
-    NiPoint3 result = NiPoint3_UNIT_Z.NiPoint3_UnitCross(axis.LookDir);
-    right = result;
+    NiPoint3 rightVector = NiPoint3_UNIT_Z.NiPoint3_UnitCross(arContext.LookDir);
+    right = rightVector;
   }
   NiPoint3 up =
-      !Workshop_bAdjustMode ? right.UnitCross(axis.LookDir) : NiPoint3_UNIT_Z;
-  NiPoint3 forward = !Workshop_bAdjustMode ? axis.LookDir : right.UnitCross(up);
-  return PointInFrustum(axis.LookPos + forward * Workshop_PlacementItemTranslLS.y +
+      !Workshop_bAdjustMode ? right.UnitCross(arContext.LookDir) : NiPoint3_UNIT_Z;
+  NiPoint3 forward = !Workshop_bAdjustMode ? arContext.LookDir : right.UnitCross(up);
+  return PointInFrustum(arContext.LookPos + forward * Workshop_PlacementItemTranslLS.y +
                            right * Workshop_PlacementItemTranslLS.x + up * Workshop_PlacementItemTranslLS.z,
                        Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str);
 }
@@ -2271,12 +2271,12 @@ struct ContextData {
     NiPoint3 LookDir;
 };
 
-void Workshop_UpdatePlacementItemTransl(const NiPoint3& position, const ContextData& axis) {
-    NiPoint3 offset = position - axis.LookPos;
-    NiPoint3 right = NiPoint3_UNIT_Z.NiPoint3_UnitCross(axis.LookDir);
-    NiPoint3 up = !Workshop_bAdjustMode ? right.UnitCross(axis.LookDir) : NiPoint3_UNIT_Z;
-    NiPoint3 forward = !Workshop_bAdjustMode ? axis.LookDir : right.UnitCross(up);
-    Workshop_PlacementItemTranslLS.x = right.Dot(offset);
+void Workshop_UpdatePlacementItemTransl(const NiPoint3& arItemTransl, const ContextData& arContext) {
+    NiPoint3 offset = arItemTransl - arContext.LookPos;
+    NiPoint3 rightVector = NiPoint3_UNIT_Z.NiPoint3_UnitCross(arContext.LookDir);
+    NiPoint3 up = !Workshop_bAdjustMode ? rightVector.UnitCross(arContext.LookDir) : NiPoint3_UNIT_Z;
+    NiPoint3 forward = !Workshop_bAdjustMode ? arContext.LookDir : rightVector.UnitCross(up);
+    Workshop_PlacementItemTranslLS.x = rightVector.Dot(offset);
     Workshop_PlacementItemTranslLS.y = forward.Dot(offset);
     Workshop_PlacementItemTranslLS.z = up.Dot(offset);
 }
@@ -2346,15 +2346,15 @@ struct Context
     bool* negate;                   // 0x08
 };
 
-int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arg)
+int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arInfo)
 {
     float value = ctx->owner->target.GetValue();
     if (value != 0.0f)
     {
         if (*ctx->negate)
-            ctx->owner->target.Subtract(2, arg, -value);
+            ctx->owner->target.Subtract(2, arInfo, -value);
         else
-            ctx->owner->target.Add(arg, value);
+            ctx->owner->target.Add(arInfo, value);
     }
     return 1;
 }
@@ -2654,24 +2654,24 @@ extern void* PowerUtils_PowerConnectionKeyword_pForm;
 namespace Workshop { bool CheckSplineConnectionDistance(const TESObjectREFR& a, const TESObjectREFR& b); }
 void SetHightlightedItem(void* data);
 
-int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* target)
+int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* apRefr)
 {
-    if (!target)
+    if (!apRefr)
         return 1;
     ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
-    if (((FloatFn)target->b58.vtable[1])(&target->b58, av.pWORKSHOP_POWER_CONNECTION) == 0.0f)
+    if (((FloatFn)apRefr->b58.vtable[1])(&apRefr->b58, av.pWORKSHOP_POWER_CONNECTION) == 0.0f)
     {
-        if (!((CheckFn)target->a50.vtable[1])(&target->a50, PowerUtils_PowerConnectionKeyword_pForm, 0))
+        if (!((CheckFn)apRefr->a50.vtable[1])(&apRefr->a50, PowerUtils_PowerConnectionKeyword_pForm, 0))
             return 1;
     }
-    if (!((GetFn)target->vtable[0x460 / 8])(target))
+    if (!((GetFn)apRefr->vtable[0x460 / 8])(apRefr))
         return 1;
     TESObjectREFR* cur = *owner->unk00;
-    if (cur == target)
+    if (cur == apRefr)
         return 1;
-    if (cur && !Workshop::CheckSplineConnectionDistance(*cur, *target))
+    if (cur && !Workshop::CheckSplineConnectionDistance(*cur, *apRefr))
         return 1;
-    SetHightlightedItem(((GetFn)target->vtable[0x460 / 8])(target));
+    SetHightlightedItem(((GetFn)apRefr->vtable[0x460 / 8])(apRefr));
     return 1;
 }
 }   // namespace ns_Workshop_lambda_d1f6400f_operator_call
@@ -2808,10 +2808,10 @@ void CheckPlayerPosition(TESObjectREFR* workshop)
             fPlayerOutsideBuildAreaTimer = Workshop_fPlayerOutsideBuildAreaTimerDuration.uValue.f;
             BuildableAreaEvent event = { true };
             QSource<BuildableAreaEvent>().Notify(event);
-            char message[260];
-            FormatTextBuffer(message, sizeof(message), sWorkshopOutsideBuildableAreaMessage.uValue.str,
+            char cbuffer[260];
+            FormatTextBuffer(cbuffer, sizeof(cbuffer), sWorkshopOutsideBuildableAreaMessage.uValue.str,
                              static_cast<double>(Workshop_fPlayerOutsideBuildAreaTimerDuration.uValue.f));
-            SendHUDMessage::ShowHUDMessage(message, nullptr, true, true);
+            SendHUDMessage::ShowHUDMessage(cbuffer, nullptr, true, true);
         } else {
             fPlayerOutsideBuildAreaTimer -= appTimer_fDelta;
             if (!(fPlayerOutsideBuildAreaTimer > 0.0f)) {
@@ -3189,33 +3189,33 @@ struct GroundInfo {
 };
 
 // src: PC_PDB_2019 0x140240360
-bool GroundInfo::ClampToGround(const PlacementItemData& item, NiPoint3& position, bool force)
+bool GroundInfo::ClampToGround(const PlacementItemData& arItemData, NiPoint3& arLocation, bool aAlwaysDrop)
 {
-    if (item.clampUpToGround) {
-        if (position.z - item.baseHeightOffset >= groundHeight) {
+    if (arItemData.clampUpToGround) {
+        if (arLocation.z - arItemData.baseHeightOffset >= groundHeight) {
             return false;
         }
-        position.z = groundHeight + item.baseHeightOffset;
+        arLocation.z = groundHeight + arItemData.baseHeightOffset;
         return false;
     }
 
-    if (item.groundOffset != 0.0f && offsetClampingBlocked) {
+    if (arItemData.groundOffset != 0.0f && offsetClampingBlocked) {
         return false;
     }
 
     if (groundHeight > -FLT_MAX) {
-        if (!force && position.z - item.baseHeightOffset - groundHeight > fHk2BSScaleSC_Workshop * Workshop_fDropModeCastDist_uValue_str) {
+        if (!aAlwaysDrop && arLocation.z - arItemData.baseHeightOffset - groundHeight > fHk2BSScaleSC_Workshop * Workshop_fDropModeCastDist_uValue_str) {
             return false;
         }
 
         NiPoint3 grounded;
-        grounded.z = groundHeight + item.baseHeightOffset;
-        grounded.x = position.x;
-        grounded.y = position.y;
-        if (force || !(fabsf(position.z - grounded.z) >= 10.0f) ||
+        grounded.z = groundHeight + arItemData.baseHeightOffset;
+        grounded.x = arLocation.x;
+        grounded.y = arLocation.y;
+        if (aAlwaysDrop || !(fabsf(arLocation.z - grounded.z) >= 10.0f) ||
             PointInFrustum(grounded, Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str)) {
-            if (!item.raiseOnly || grounded.z > position.z) {
-                position.z = grounded.z;
+            if (!arItemData.raiseOnly || grounded.z > arLocation.z) {
+                arLocation.z = grounded.z;
                 return true;
             }
         }

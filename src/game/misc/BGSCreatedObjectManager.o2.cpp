@@ -20,7 +20,7 @@ struct ArrayWrapper {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int(ArrayWrapper* array, void* a, uint32_t b)
+uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int(ArrayWrapper* array, void* aP0, uint32_t aP1)
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
@@ -28,8 +28,8 @@ uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentIt
     if (index != -1) {
         Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
         if (entry != 0) {
-            entry->field_00 = a;
-            entry->field_08 = b;
+            entry->field_00 = aP0;
+            entry->field_08 = aP1;
         }
     }
     return index;
@@ -48,7 +48,7 @@ struct ArrayWrapper {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint(ArrayWrapper* array, void* a, uint32_t b)
+uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint(ArrayWrapper* array, void* aP0, uint32_t aP1)
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
@@ -56,8 +56,8 @@ uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentIt
     if (index != -1) {
         Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
         if (entry != 0) {
-            entry->field_00 = a;
-            entry->field_08 = b;
+            entry->field_00 = aP0;
+            entry->field_08 = aP1;
         }
     }
     return index;
@@ -113,15 +113,15 @@ uint32_t IndexForMatch_BSTArray_BGSCreatedObjectManager(const BSTArray<BGSCreate
 namespace MagicItemCreationHelpers {
 
 template <class T>
-T* AddCreatedItem(BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>& items, const BSTArray<EffectItem, BSTArrayHeapAllocator>& effects, T* (*create)(const BSTArray<EffectItem, BSTArrayHeapAllocator>&, bool), bool flag)
+T* AddCreatedItem(BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>& arTargetArray, const BSTArray<EffectItem, BSTArrayHeapAllocator>& arEffectDataA, T* (*CreationFunc)(const BSTArray<EffectItem, BSTArrayHeapAllocator>&, bool), bool abCreatonFuncBoolParam)
 {
-    uint32_t index = IndexForMatch_BSTArray_BGSCreatedObjectManager(items, effects);
+    uint32_t index = IndexForMatch_BSTArray_BGSCreatedObjectManager(arTargetArray, arEffectDataA);
     T* result;
-    if (index < items.size && (result = dynamic_cast<T*>(static_cast<BGSCreatedObjectManager::CreatedMagicItemData*>(items.data)[index].item)) != 0) {
-        ++static_cast<BGSCreatedObjectManager::CreatedMagicItemData*>(items.data)[index].refCount;
+    if (index < arTargetArray.size && (result = dynamic_cast<T*>(static_cast<BGSCreatedObjectManager::CreatedMagicItemData*>(arTargetArray.data)[index].item)) != 0) {
+        ++static_cast<BGSCreatedObjectManager::CreatedMagicItemData*>(arTargetArray.data)[index].refCount;
     } else {
-        result = create(effects, flag);
-        items.Add(result, 1u);
+        result = CreationFunc(arEffectDataA, abCreatonFuncBoolParam);
+        arTargetArray.Add(result, 1u);
     }
     return result;
 }

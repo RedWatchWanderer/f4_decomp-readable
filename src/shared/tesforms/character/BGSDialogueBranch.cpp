@@ -308,74 +308,74 @@ public:
 };
 
 // src: RTTI (BGSDialogueBranch vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSDialogueBranch::Load(TESFile* file)
+bool BGSDialogueBranch::Load(TESFile* apFile)
 {
-    LoadForm(file);
+    LoadForm(apFile);
     TESForm_SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_DNAM:
-            file->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&m_flags, 4);
             break;
         case CHUNK_QNAM: {
-            uint32_t formID;
-            file->GetChunkData(&formID, 4);
-            m_quest = (TESQuest*)(uintptr_t)formID;
-            formID = (uint32_t)(uintptr_t)m_quest;
-            if (formID) {
-                AddCompileIndex(formID, GetFile(-1));
-                m_quest = dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(formID));
+            uint32_t iid;
+            apFile->GetChunkData(&iid, 4);
+            m_quest = (TESQuest*)(uintptr_t)iid;
+            iid = (uint32_t)(uintptr_t)m_quest;
+            if (iid) {
+                AddCompileIndex(iid, GetFile(-1));
+                m_quest = dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(iid));
             }
             break;
         }
         case CHUNK_SNAM: {
-            uint32_t formID = 0;
-            file->GetChunkData(&formID, 4);
-            m_startingTopic = (TESTopic*)(uintptr_t)formID;
+            uint32_t iid = 0;
+            apFile->GetChunkData(&iid, 4);
+            m_startingTopic = (TESTopic*)(uintptr_t)iid;
             break;
         }
         case CHUNK_TNAM: {
             uint32_t type = 0;
-            file->GetChunkData(&type, 4);
+            apFile->GetChunkData(&type, 4);
             m_type = type;
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -450,11 +450,11 @@ struct BGSDialogueBranch {
 
 void TESForm_SetAltered(BGSDialogueBranch* branch, bool enabled);
 
-void BGSDialogueBranch::SetAltered(bool enabled)
+void BGSDialogueBranch::SetAltered(bool abVal)
 {
     const uint32_t flags = formFlags;
     const bool isTemporary = (flags >> 14) & 1;
-    if (!isTemporary && enabled) {
+    if (!isTemporary && abVal) {
         const bool initialized = (flags >> 3) & 1;
         if (initialized && startingTopic) {
             TESQuest* topic = startingTopic;
@@ -462,7 +462,7 @@ void BGSDialogueBranch::SetAltered(bool enabled)
             reinterpret_cast<TopicStateSetter>(topic->dispatch[stateSetterSlot])(topic, true);
         }
     }
-    TESForm_SetAltered(this, enabled);
+    TESForm_SetAltered(this, abVal);
 }
 }   // namespace ns_BGSDialogueBranch_SetAltered
 
@@ -638,21 +638,21 @@ public:
     TESQuest* quest;   // 028
 };
 
-void BGSDialogueBranch::CreateGroupData(FORM* header, FORM_GROUP* group)
+void BGSDialogueBranch::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
 {
-    if (header)
+    if (apOutGroupFORM)
     {
-        header->form = 0;
-        if (group)
+        apOutGroupFORM->form = 0;
+        if (apParentGroup)
         {
             TESQuest* owner = quest;
-            if (owner && group->GroupData_iFormID == 0 && group->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
+            if (owner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
-                header->form = formEnumString_0_iFormString[2].recordCode;
-                header->formID = 10;
-                header->flags = owner->formID;
-                header->length = 0;
-                header->versionControl = 0;
+                apOutGroupFORM->form = formEnumString_0_iFormString[2].recordCode;
+                apOutGroupFORM->formID = 10;
+                apOutGroupFORM->flags = owner->formID;
+                apOutGroupFORM->length = 0;
+                apOutGroupFORM->versionControl = 0;
             }
         }
     }
@@ -714,7 +714,7 @@ struct BGSDialogueBranch
 void TESQuest_RemoveBranch(unsigned __int64, unsigned int, BGSDialogueBranch*);
 void TESQuest_AddBranch(unsigned __int64, unsigned int, BGSDialogueBranch*);
 
-void BGSDialogueBranch::SetQuest(unsigned __int64 auiArg1)
+void BGSDialogueBranch::SetQuest(unsigned __int64 apQuest)
 {
 	if (!((unsigned char)(iFormFlags >> 0xe) & 1))
 	{
@@ -725,12 +725,12 @@ void BGSDialogueBranch::SetQuest(unsigned __int64 auiArg1)
 	}
 	}
 	unsigned int u102 = iFormFlags;
-	pQuest = auiArg1;
+	pQuest = apQuest;
 	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
-	if (auiArg1)
+	if (apQuest)
 	{
-	TESQuest_AddBranch(auiArg1, eType, this);
+	TESQuest_AddBranch(apQuest, eType, this);
 	}
 	}
 }
@@ -791,10 +791,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDialogueBranch_lambda_45003154_operator_call(const uint32_t& key, void* const& item)
+bool BGSDialogueBranch_lambda_45003154_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -805,9 +805,9 @@ namespace ns_BGSDialogueBranch_lambda_48daa3ab_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSDialogueBranch_lambda_48daa3ab_operator_call(void*, void* entry)
+bool BGSDialogueBranch_lambda_48daa3ab_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDialogueBranch_lambda_48daa3ab_operator_call
@@ -819,9 +819,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl(void* const& item)
+bool BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl

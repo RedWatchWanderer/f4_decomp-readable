@@ -290,7 +290,7 @@ struct AllocationTagScope
 
 namespace bhkStream
 {
-    unsigned int LoadBinary(NiStream& arStream, hkRootLevelContainer*& arpData)
+    unsigned int LoadBinary(NiStream& arStream, hkRootLevelContainer*& arpRootContainer)
     {
         AllocationTagScope tagScope(0x32);
         unsigned int uisizeOfPackfile = 0;
@@ -305,7 +305,7 @@ namespace bhkStream
             res.setAndDontIncrementRefCount(hkSerializeUtil::loadOnHeap(buf.begin(), uisizeOfPackfile, &err));
             if (res)
             {
-                arpData = res->stealContents<hkRootLevelContainer>();
+                arpRootContainer = res->stealContents<hkRootLevelContainer>();
             }
             uiResult = uisizeOfPackfile + 4;
         }

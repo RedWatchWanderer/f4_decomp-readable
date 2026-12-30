@@ -507,17 +507,17 @@ Object* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(v
 uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(void*, void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, uint64_t, uint64_t);
 
-uint64_t hkCachedHashMap_getOrInsert_hkContainerHeapAllocator(void* apArg1, uint64_t apArg2, uint64_t apArg3)
+uint64_t hkCachedHashMap_getOrInsert_hkContainerHeapAllocator(void* apArg1, uint64_t key, uint64_t ifNotFound)
 {
     void* tmp;
-    void* result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(apArg1, apArg2);
+    void* result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(apArg1, key);
     Object* result2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, &tmp, result);
     if (result2->m0 != 0)
     {
         return hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(apArg1, result);
     }
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(apArg1, apArg2, apArg3);
-    return apArg3;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(apArg1, key, ifNotFound);
+    return ifNotFound;
 }
 }   // namespace ns_hkCachedHashMap_getOrInsert_hkContainerHeapAllocator
 
@@ -585,11 +585,11 @@ namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasK
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
   uint64_t findKey;
 
-  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(key));
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
@@ -644,7 +644,7 @@ public:
 
     // Inserts key with value, overwriting the value of an existing key.
     // src: PC_PDB_2019 0x1417c8ee0
-    void insert(hkUlong key, hkUlong value)
+    void insert(hkUlong key, hkUlong val)
     {
         hkUlong hash = m_ops.hash(key);
         if ((m_numElems + m_numElems) > m_hashMod)
@@ -668,7 +668,7 @@ public:
         }
         m_elem[i].hash = hash;
         m_elem[i].key = key;
-        m_elem[i].value = value;
+        m_elem[i].value = val;
     }
 
 protected:
@@ -745,9 +745,9 @@ struct Object2
 };
 
 
-Object2* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(Object* apArg1, Object2* apArg2, int apArg3)
+Object2* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(Object* apArg1, Object2* apArg2, int it)
 {
-    apArg2->m0 = (apArg3 <= apArg1->mc);
+    apArg2->m0 = (it <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid
@@ -852,10 +852,10 @@ void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(voi
 Object* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy(void*, void*);
 
-void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void* apArg1, Object2* apArg2, void* apArg3)
+void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void* apArg1, Object2* apArg2, void* key)
 {
     __int64 tmp;
-    void* result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(apArg1, apArg3, apArg3);
+    void* result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(apArg1, key, key);
     Object* result2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, &tmp, result);
     if (result2->m0 != 0)
     {
@@ -1101,18 +1101,18 @@ struct Object
     int32_t b;
 };
 
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap(Object* left, Object* right)
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap(Object* left, Object* other)
 {
     void* leftPtr = left->ptr;
     int64_t leftA = left->a;
     int64_t leftB = left->b;
 
-    left->ptr = right->ptr;
-    left->a = right->a;
-    left->b = right->b;
+    left->ptr = other->ptr;
+    left->a = other->a;
+    left->b = other->b;
 
-    right->ptr = leftPtr;
-    right->a = (int32_t)leftA;
-    right->b = (int32_t)leftB;
+    other->ptr = leftPtr;
+    other->a = (int32_t)leftA;
+    other->b = (int32_t)leftB;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap

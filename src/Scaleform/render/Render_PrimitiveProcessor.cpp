@@ -37,18 +37,18 @@ struct Arg2
 
 unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Object*, MeshContent*, unsigned __int64);
 
-unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, MeshContent* apArg1, Arg2* apArg2)
+unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, MeshContent* key, Arg2* pval)
 {
 	Type2_0* v0 = apThis->p0;
 	if (v0)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, apArg1, (unsigned __int64)apArg1->u18 & v0->u8);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->u18 & v0->u8);
 	if ((__int64)r0 >= 0)
 	{
-	if (apArg2)
+	if (pval)
 	{
 	unsigned __int64 v1 = r0 * 3;
-	apArg2->u0 = v0->a20[v1];
+	pval->u0 = v0->a20[v1];
 	}
 	return 1;
 	}
@@ -170,16 +170,16 @@ struct Entry
     uint32_t first;             // 0x4c
 };
 
-Range Scaleform_Render_MeshCacheItem_MeshContent_ctor(Entry* self)
+Range Scaleform_Render_MeshCacheItem_MeshContent_ctor(Entry* pbatch)
 {
-    Source* source = (Source*)self->block;
+    Source* source = (Source*)pbatch->block;
     if (source->limit < source->used)
         Scaleform_Render_Primitive_updateMeshIndicies_Impl(source);
     uint32_t n = 1;
-    if (self->kind != 2)
-        n = self->count;
+    if (pbatch->kind != 2)
+        n = pbatch->count;
     Range range;
-    char* p = self->block->data + (uint64_t)self->first * 16 + 8;
+    char* p = pbatch->block->data + (uint64_t)pbatch->first * 16 + 8;
     uint64_t h = 0;
     range.stride = 0x10;
     range.count = n;
@@ -359,12 +359,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x14243afe0
-bool MeshCache::GetHashPrimitive(PrimitiveBatch* batch, MeshCacheItem::MeshContent& content)
+bool MeshCache::GetHashPrimitive(PrimitiveBatch* pbatch, MeshCacheItem::MeshContent& mc)
 {
     MeshCacheItem* item;
-    if (!MeshSet.GetAlt(content, &item))
+    if (!MeshSet.GetAlt(mc, &item))
         return false;
-    batch->CacheItem.SetMeshItem(item);
+    pbatch->CacheItem.SetMeshItem(item);
     return true;
 }
 }}
@@ -1405,19 +1405,19 @@ struct PrimitivePrepareBuffer
     void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* p0, Primitive* src, void* p1, HAL* rd, void* p3);
 };
 
-void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* self, Primitive* src, void* p, HAL* rd, void* hal)
+void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* item, Primitive* p, void* emitBuffer, HAL* hal, void* cache)
 {
-    f00 = self;
-    f08 = p;
-    reader = rd;
-    f18 = hal;
-    source = src;
+    f00 = item;
+    f08 = emitBuffer;
+    reader = hal;
+    f18 = cache;
+    source = p;
     count = 0;
-    data = src->info->data;
+    data = p->info->data;
     if (data)
     {
-        rd->Read(src->info->Data_Type, data, &a, &b, &c, 0);
-        count = reader->Count(src);
+        hal->Read(p->info->Data_Type, data, &a, &b, &c, 0);
+        count = reader->Count(p);
     }
     else
     {
@@ -1426,7 +1426,7 @@ void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimit
         a = 0;
     }
     f50 = 0;
-    void* cursor = src->cursor;
+    void* cursor = p->cursor;
     f70 = 0;
     cur2 = cursor;
     cur1 = cursor;
@@ -2090,36 +2090,36 @@ public:
 
 void Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 
-void Primitive::emitToHAL(unsigned __int64 auiArg1, PrimitivePrepareBuffer* apArg2, PrimitiveEmitBuffer* apArg3, HAL* apArg4)
+void Primitive::emitToHAL(unsigned __int64 item, PrimitivePrepareBuffer* prepareBuffer, PrimitiveEmitBuffer* emitBuffer, HAL* hal)
 {
 	unsigned __int64 v1;
-	if (auiArg1 != apArg3->pItem)
+	if (item != emitBuffer->pItem)
 	{
 	unsigned __int64 u302 = Batches_Root_pNext;
-	apArg3->pItem = auiArg1;
-	apArg3->pDraw = u302;
+	emitBuffer->pItem = item;
+	emitBuffer->pDraw = u302;
 	v1 = u302;
 	}
 	else
 	{
-	v1 = apArg3->pDraw;
+	v1 = emitBuffer->pDraw;
 	}
 	unsigned __int64 v3;
-	if (auiArg1 != apArg2->pItem)
+	if (item != prepareBuffer->pItem)
 	{
 	v3 = Batches_Root_pPrev->pNext;
 	}
 	else
 	{
-	unsigned __int64 u582 = apArg2->pPrepare;
-	apArg3->pDraw = u582;
+	unsigned __int64 u582 = prepareBuffer->pPrepare;
+	emitBuffer->pDraw = u582;
 	v3 = u582;
 	}
 	if (ModifyIndex < u48)
 	{
 	Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 	}
-	apArg4->V34(this, v1, v3);
+	hal->V34(this, v1, v3);
 }
 }   // namespace ns_Scaleform_Render_Primitive_emitToHAL
 

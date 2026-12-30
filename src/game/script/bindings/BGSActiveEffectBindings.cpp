@@ -33,9 +33,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSActiveEffectBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool BGSActiveEffectBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -57,10 +57,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSActiveEffectBindings_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BGSActiveEffectBindings_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -87,19 +87,19 @@ struct RefSubObject {
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* key, Payload** out);
 
-Payload* GameScript_mem_ActiveMagicEffect_GetCasterActor(void* unused, void* unused2, uint8_t* source)
+Payload* GameScript_mem_ActiveMagicEffect_GetCasterActor(void* apVM, void* auiStackID, uint8_t* source)
 {
     uint32_t key = ((fields::ActiveEffect *)source)->hCaster_iBits;
-    Payload* payload = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &payload);
+    Payload* hcaster = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &hcaster);
 
-    if (payload != 0) {
-        RefSubObject* sub = (RefSubObject*)((uint8_t*)payload + 0x20);
+    if (hcaster != 0) {
+        RefSubObject* sub = (RefSubObject*)((uint8_t*)hcaster + 0x20);
         if ((_InterlockedDecrement(&sub->refCount) & 0x3ff) == 0) {
             sub->unk08();
         }
     }
-    return payload;
+    return hcaster;
 }
 }   // namespace ns_GameScript_mem_ActiveMagicEffect_GetCasterActor
 
@@ -113,9 +113,9 @@ class IVirtualMachine;
 namespace GameScript {
 
 // src: STRING "GetTargetActor" (native function of the script class ActiveMagicEffect)
-Actor* GetTargetActor(BSScript::IVirtualMachine*, unsigned int, ActiveEffect* apEffect)
+Actor* GetTargetActor(BSScript::IVirtualMachine*, unsigned int, ActiveEffect* apSelf)
 {
-    return apEffect->pTarget ? apEffect->pTarget->GetTargetAsActor() : 0;
+    return apSelf->pTarget ? apSelf->pTarget->GetTargetAsActor() : 0;
 }
 
 }
@@ -171,18 +171,18 @@ void BSFixedString_ctor(void** a_string);
 void BSFixedString_dtor(void** a_string);
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void ProfileSource::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsigned int a_stack, void* a_name)
+void ProfileSource::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
 	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (entry) {
-		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA3, a_name));
+		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA3, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
 		message.m_vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 		message.m_message = "Script profiling is disabled - profiling request ignored";
 		BSFixedString_ctor(&message.m_converted);
-		TraceError(message, a_stack, 1);
+		TraceError(message, auiStackID, 1);
 		BSFixedString_dtor(&message.m_converted);
 		BSScript_ICachedErrorMessage_dtor(&message);
 	}
@@ -238,13 +238,13 @@ extern "C" void BSFixedString_dtor(void* apString);
 
 // Profiles the script request when profiling is enabled, otherwise reports
 // that it is disabled.  src: reasoned name
-void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* self, uint32_t arg, void* value)
+void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, uint32_t auiStackID, void* apSelf)
 {
     void* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 
     if (profiler) {
-        ScriptValueHost* host = self->vtable->GetValueHost(self);
-        GameScript_Profiler_UnregisterObjectForProfile(profiler, host->vtable->GetValue(host, 0xa3, value));
+        ScriptValueHost* host = apVM->vtable->GetValueHost(apVM);
+        GameScript_Profiler_UnregisterObjectForProfile(profiler, host->vtable->GetValue(host, 0xa3, apSelf));
     } else {
         CachedErrorMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
@@ -252,7 +252,7 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* self, 
         error.message = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&error.text);
 
-        self->vtable->ReportError(self, &error, arg, 1);
+        apVM->vtable->ReportError(apVM, &error, auiStackID, 1);
 
         BSFixedString_dtor(&error.text);
         BSScript_ICachedErrorMessage_dtor(&error);
@@ -388,31 +388,31 @@ public:
 };
 }
 
-void GameScript_BindActiveEffectToScript(PapyrusVM** machine)
+void GameScript_BindActiveEffectToScript(PapyrusVM** apVM)
 {
     typedef BSScript::NativeFunction0<ActiveEffect, void> Command;
     const char* object = "ActiveMagicEffect";
     MemoryContext registration(NativeRegistration);
-    (*machine)->methods->bindNativeMethod(*machine, new Command("Dispel", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Dispel", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel, BSScript_NativeFunction0_ActiveEffect_void_vftable));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
-        NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_EffectSetting_ctor(storage, "GetBaseObject", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject, machine) : 0;
-        (*machine)->methods->bindNativeMethod(*machine, method);
+        NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_EffectSetting_ctor(storage, "GetBaseObject", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject, apVM) : 0;
+        (*apVM)->methods->bindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
-        NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetCasterActor", object, GameScript_mem_ActiveMagicEffect_GetCasterActor, machine) : 0;
-        (*machine)->methods->bindNativeMethod(*machine, method);
+        NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetCasterActor", object, GameScript_mem_ActiveMagicEffect_GetCasterActor, apVM) : 0;
+        (*apVM)->methods->bindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
-        NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetTargetActor", object, GameScript_mem_ActiveMagicEffect_GetTargetActor, machine) : 0;
-        (*machine)->methods->bindNativeMethod(*machine, method);
+        NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetTargetActor", object, GameScript_mem_ActiveMagicEffect_GetTargetActor, apVM) : 0;
+        (*apVM)->methods->bindNativeMethod(*apVM, method);
     }
-    (*machine)->methods->bindNativeMethod(*machine, new Command("StartObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StartObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
-    (*machine)->methods->setCallableFromTasklets(*machine, object, "StartObjectProfiling", true);
-    (*machine)->methods->bindNativeMethod(*machine, new Command("StopObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StopObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
-    (*machine)->methods->setCallableFromTasklets(*machine, object, "StopObjectProfiling", true);
+    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StartObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
+    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StopObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
     registration.restore();
 }
 }   // namespace ns_GameScript_BindActiveEffectToScript
@@ -420,9 +420,9 @@ void GameScript_BindActiveEffectToScript(PapyrusVM** machine)
 // @f4 0x141384dd0
 namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel {
 
-void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel(void*, void*, ActiveEffect* effect)
+void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel(void*, void*, ActiveEffect* apSelf)
 {
-    effect->Dispel(false);
+    apSelf->Dispel(false);
 }
 }   // namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel
 
@@ -433,9 +433,9 @@ class ActiveEffect;
 
 void ActiveEffect_QEffectSetting(void*, void*, void*);
 
-void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject(void* apArg1, void* apArg2, ActiveEffect* apArg3)
+void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject(void* apArg1, void* apArg2, ActiveEffect* apSelf)
 {
-    ActiveEffect_QEffectSetting(apArg3, apArg2, apArg3);
+    ActiveEffect_QEffectSetting(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject
 
@@ -444,10 +444,10 @@ namespace ns_BGSActiveEffectBindings_lambda_b34020f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActiveEffectBindings_lambda_b34020f8_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActiveEffectBindings_lambda_b34020f8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSActiveEffectBindings_lambda_b34020f8_operator_call
@@ -457,10 +457,10 @@ namespace ns_BGSActiveEffectBindings_lambda_20fd8912_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActiveEffectBindings_lambda_20fd8912_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActiveEffectBindings_lambda_20fd8912_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSActiveEffectBindings_lambda_20fd8912_operator_call
@@ -470,10 +470,10 @@ namespace ns_BGSActiveEffectBindings_lambda_d4100f57_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActiveEffectBindings_lambda_d4100f57_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActiveEffectBindings_lambda_d4100f57_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSActiveEffectBindings_lambda_d4100f57_operator_call
@@ -484,9 +484,9 @@ namespace ns_BGSActiveEffectBindings_lambda_577769ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSActiveEffectBindings_lambda_577769ef_operator_call(void*, void** handle)
+bool BGSActiveEffectBindings_lambda_577769ef_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSActiveEffectBindings_lambda_577769ef_operator_call
@@ -496,9 +496,9 @@ namespace ns_BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl(void* entry)
+bool BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl
@@ -510,10 +510,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSActiveEffectBindings_lambda_eaedf737_operator_call(void* context, ManagedObject* const& object)
+bool BGSActiveEffectBindings_lambda_eaedf737_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -530,10 +530,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSActiveEffectBindings_lambda_eaedf737_helper_func_cdecl(ManagedObject* const& object)
+bool BGSActiveEffectBindings_lambda_eaedf737_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -556,10 +556,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSActiveEffectBindings_lambda_1271dd50_operator_call(void* context, Entry** item)
+bool BGSActiveEffectBindings_lambda_1271dd50_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -577,10 +577,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSActiveEffectBindings_lambda_1271dd50_helper_func_cdecl(ManagedObject* const& object)
+bool BGSActiveEffectBindings_lambda_1271dd50_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -772,7 +772,7 @@ void BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings(ObjectP
 
 // Builds the script variable for a game object of form type 0x15: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -785,7 +785,7 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x15, typeInfo))
+            if (arVM->GetScriptObjectType(0x15, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -798,17 +798,17 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x15, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x15, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -819,9 +819,9 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -882,17 +882,17 @@ struct Self {
     void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* key, Ctx* ctx, Target* tgt) {
+void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
     Ref* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (tgt->Resolve(sp->data, &id)) {
-        void* val = ctx->v7(0x15, key);
-        if (ctx->v1(id, val) || val == ctx->v6()) {
-            BSScript_ObjectBindPolicy_BindObject(tgt->GetTarget(), this, val);
+    if (arVM->Resolve(sp->data, &id)) {
+        void* val = akHandlePolicy->v7(0x15, akCObj);
+        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
     if (sp && _InterlockedDecrement(&sp->refCount) == 0) {
@@ -1002,7 +1002,7 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
+void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
@@ -1010,10 +1010,10 @@ void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(Holder* holder,
         held = holder->pair->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (source->vtable->probe(source, &held->sName, &value)) {
-        void* item = sink->vtable->open(sink, 0x41, context);
-        if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
-            BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
+    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+        if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
         }
     }
     if (held) {
@@ -1060,10 +1060,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_ActiveEffect_void_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1271,13 +1271,13 @@ int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable* receiver, NativeCallback callback,
-    ScriptVm* vm, uint32_t stackId, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable* arSelf, NativeCallback apStub,
+    ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
-    ScriptObject* target = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(receiver, vm);
+    ScriptObject* target = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, apVM);
     if (target)
-        callback(vm, stackId, target);
+        apStub(apVM, auiStackID, target);
     else
         invoked = false;
 
@@ -1293,8 +1293,8 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable
 
     Variable temporary;
     BSScript_Variable_Assign(&temporary, &BSScript_Variable_QNoneValue_noneVar);
-    std::swap(result->type.encoding, temporary.type.encoding);
-    std::swap(temporary.payload, result->payload);
+    std::swap(arRetValue->type.encoding, temporary.type.encoding);
+    std::swap(temporary.payload, arRetValue->payload);
     BSScript_Variable_Cleanup(&temporary);
     return invoked;
 }
@@ -1334,11 +1334,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa3u, BSScript_Object_GetHandle(obj));
         } else {
@@ -1346,7 +1346,7 @@ void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -1471,11 +1471,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<ActiveEffect, Actor*>::MarshallAndDispatch(
@@ -1539,11 +1539,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<ActiveEffect, EffectSetting*>::MarshallAndDispatch(
@@ -1606,11 +1606,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<ActiveEffect, void>::MarshallAndDispatch(
@@ -1692,12 +1692,12 @@ inline bool IsObject(const ScriptVariable* value)
     return BSScript_TypeInfo_GetRawType(value) == 1 ? true : false;
 }
 
-bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* value)
+bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar)
 {
-    const bool isObject = IsObject(value);
+    const bool isObject = IsObject(akVar);
     if (isObject)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(value);
+        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
         if (object && BSScript_Object_pHandlePolicy->IsType(0xa3, BSScript_Object_GetHandle(object)))
             return true;
         return false;

@@ -1101,9 +1101,9 @@ struct hkMemoryRouter {
 
 struct MatrixCache { uint64_t d[12]; };
 
-MatrixCache* hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(int numElems) {
+MatrixCache* hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(MatrixCache)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(MatrixCache)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1133,19 +1133,19 @@ struct LifoAllocator
 
 void hkLifoAllocator_slowBlockFree(LifoAllocator* allocator, void* p, int numBytes);
 
-void hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(void* p, int count)
+void hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(void* ptr, int n)
 {
-    int numBytes = (count * 96 + 127) & ~127;
+    int numBytes = (n * 96 + 127) & ~127;
     LifoAllocator* allocator = static_cast<LifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedSize = (numBytes + 15) & ~15;
-    if (numBytes <= allocator->slabSize && static_cast<char*>(p) + alignedSize == allocator->cur &&
-        allocator->firstNonLifoEnd != p)
+    if (numBytes <= allocator->slabSize && static_cast<char*>(ptr) + alignedSize == allocator->cur &&
+        allocator->firstNonLifoEnd != ptr)
     {
-        allocator->cur = static_cast<char*>(p);
+        allocator->cur = static_cast<char*>(ptr);
     }
     else
     {
-        hkLifoAllocator_slowBlockFree(allocator, p, alignedSize);
+        hkLifoAllocator_slowBlockFree(allocator, ptr, alignedSize);
     }
 }
 }   // namespace ns_hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache

@@ -97,24 +97,24 @@ extern "C" void GetSplitAnimationTweenerData(BSScrapArray<AnimationSystemUtils::
 namespace MovementTweenerAnimationUtils
 {
 
-bool GetAnimationMovementData(TESObjectREFR const& object,
-	BSScrapArray<AnimationSystemUtils::UtilsClipData> const& clips,
-	IdleMovementData& out, bool requireTweenability) // src: PC_PDB_2019 0x140285af0
+bool GetAnimationMovementData(TESObjectREFR const& arObjectToCheckC,
+	BSScrapArray<AnimationSystemUtils::UtilsClipData> const& arClipDataC,
+	IdleMovementData& arOutMovementData, bool abRequireTweenability) // src: PC_PDB_2019 0x140285af0
 {
-	float* endTime = &out.fDuration;
+	float* endTime = &arOutMovementData.fDuration;
 
-	bool ok = AnimationSystemUtils_GetAnimationEndpoint(TESObjectREFR_GetScale(&object), clips, &out.Translation, &out.Rotation,
-		endTime, &out.StartVelocity, &out.EndVelocity,
-		&out.StartRotSpeed, &out.EndRotSpeed)
-		&& GetAnimationAverageRotationSpeed(clips, &out.Rotation, *endTime, &out.AverageRotSpeed)
-		&& !(requireTweenability && fTweenerAnimDurationOffsetS_uValue_str >= *endTime);
+	bool ok = AnimationSystemUtils_GetAnimationEndpoint(TESObjectREFR_GetScale(&arObjectToCheckC), arClipDataC, &arOutMovementData.Translation, &arOutMovementData.Rotation,
+		endTime, &arOutMovementData.StartVelocity, &arOutMovementData.EndVelocity,
+		&arOutMovementData.StartRotSpeed, &arOutMovementData.EndRotSpeed)
+		&& GetAnimationAverageRotationSpeed(arClipDataC, &arOutMovementData.Rotation, *endTime, &arOutMovementData.AverageRotSpeed)
+		&& !(abRequireTweenability && fTweenerAnimDurationOffsetS_uValue_str >= *endTime);
 	if (ok)
 	{
-		GetSplitAnimationTweenerData(&clips, *endTime, &out.fTweenStart, &out.fTweenEnd,
-			&out.fRotationTweenStart, &out.fRotationTweenEnd,
-			&out.SyncAnimTimes, &out.bUsesAllowRotation,
-			&out.TranslationUntilAllowRotation, &out.VelocityAtAllowRotation,
-			&out.RotSpeedAtAllowRotation);
+		GetSplitAnimationTweenerData(&arClipDataC, *endTime, &arOutMovementData.fTweenStart, &arOutMovementData.fTweenEnd,
+			&arOutMovementData.fRotationTweenStart, &arOutMovementData.fRotationTweenEnd,
+			&arOutMovementData.SyncAnimTimes, &arOutMovementData.bUsesAllowRotation,
+			&arOutMovementData.TranslationUntilAllowRotation, &arOutMovementData.VelocityAtAllowRotation,
+			&arOutMovementData.RotSpeedAtAllowRotation);
 	}
 	return ok;
 }
@@ -175,63 +175,63 @@ void AnimationSystemUtils_GetTranslationFromClipData(UnkValueReader* reader, flo
 void AnimationSystemUtils_GetVelocityFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 void AnimationSystemUtils_GetRotSpeedFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 
-void GetSplitAnimationTweenerData(UnkValueReader* reader, float base, float* low, float* high, float* altLow, float* altHigh,
-                   float* limits, bool* hasScale, UnkScaledValue* first, UnkScaledValue* second,
-                   UnkScaledValue* third)
+void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC, float* low, float* arfOutTweenEnd, float* arfOutTweenRotateStart, float* arfOutTweenRotateEnd,
+                   float* arSyncAnimTimes, bool* arbUsesAllowRotation, UnkScaledValue* arTranslationUntilAllowRotation, UnkScaledValue* arVelocityAtAllowRotation,
+                   UnkScaledValue* arRotSpeedAtAllowRotation)
 {
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strTweenStartEvent, low, 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenStartEvent, low, 0))
     {
         *low = 0.0f;
     }
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strTweenEndEvent, high, 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenEndEvent, arfOutTweenEnd, 0))
     {
-        float value = base - fTweenerAnimDurationOffsetS_uValue_str;
-        *high = value > 0.0f ? value : 0.0f;
+        float value = afDurationC - fTweenerAnimDurationOffsetS_uValue_str;
+        *arfOutTweenEnd = value > 0.0f ? value : 0.0f;
     }
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strTweenRotateStartEvent, altLow, 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenRotateStartEvent, arfOutTweenRotateStart, 0))
     {
-        *altLow = *low;
+        *arfOutTweenRotateStart = *low;
     }
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strTweenRotateEndEvent, altHigh, 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenRotateEndEvent, arfOutTweenRotateEnd, 0))
     {
-        *altHigh = *high;
+        *arfOutTweenRotateEnd = *arfOutTweenEnd;
     }
 
     float scale = 0.0f;
-    bool found = AnimationSystemUtils_GetEventTimeFromClipData(reader, &AnimationSystemUtils_QAllowRotationEvent()->key, &scale, 0);
-    *hasScale = found;
+    bool found = AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &AnimationSystemUtils_QAllowRotationEvent()->key, &scale, 0);
+    *arbUsesAllowRotation = found;
     if (found)
     {
-        AnimationSystemUtils_GetTranslationFromClipData(reader, scale, first);
-        AnimationSystemUtils_GetVelocityFromClipData(reader, scale, second);
-        AnimationSystemUtils_GetRotSpeedFromClipData(reader, scale, third);
+        AnimationSystemUtils_GetTranslationFromClipData(arClipDataC, scale, arTranslationUntilAllowRotation);
+        AnimationSystemUtils_GetVelocityFromClipData(arClipDataC, scale, arVelocityAtAllowRotation);
+        AnimationSystemUtils_GetRotSpeedFromClipData(arClipDataC, scale, arRotSpeedAtAllowRotation);
     }
 
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strSyncFootLeftEvent, &limits[0], 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strSyncFootLeftEvent, &arSyncAnimTimes[0], 0))
     {
-        limits[0] = -3.402823466e+38f;
+        arSyncAnimTimes[0] = -3.402823466e+38f;
     }
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strSyncFootRightEvent, &limits[1], 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strSyncFootRightEvent, &arSyncAnimTimes[1], 0))
     {
-        limits[1] = -3.402823466e+38f;
+        arSyncAnimTimes[1] = -3.402823466e+38f;
     }
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strSecondSyncFootLeftEvent, &limits[2], 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strSecondSyncFootLeftEvent, &arSyncAnimTimes[2], 0))
     {
-        limits[2] = -3.402823466e+38f;
+        arSyncAnimTimes[2] = -3.402823466e+38f;
     }
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(reader, &FixedStrings_strSecondSyncFootRightEvent, &limits[3], 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strSecondSyncFootRightEvent, &arSyncAnimTimes[3], 0))
     {
-        limits[3] = -3.402823466e+38f;
+        arSyncAnimTimes[3] = -3.402823466e+38f;
     }
 
-    if (*low >= *high)
+    if (*low >= *arfOutTweenEnd)
     {
         *low = 0.0f;
-        float value = base - fTweenerAnimDurationOffsetS_uValue_str;
-        *high = value;
+        float value = afDurationC - fTweenerAnimDurationOffsetS_uValue_str;
+        *arfOutTweenEnd = value;
         if (!(value > 0.0f))
         {
-            *high = base;
+            *arfOutTweenEnd = afDurationC;
         }
     }
 }
@@ -244,10 +244,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MovementTweenerAnimationUtils_lambda_1dd11a5b_operator_call(const uint32_t& key, void* const& item)
+bool MovementTweenerAnimationUtils_lambda_1dd11a5b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -260,10 +260,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MovementTweenerAnimationUtils_lambda_667fdee4_operator_call(const uint32_t& key, void* const& item)
+bool MovementTweenerAnimationUtils_lambda_667fdee4_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -276,10 +276,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call(void* context, ManagedObject* const& object)
+bool MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -296,10 +296,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementTweenerAnimationUtils_lambda_7706e9ac_helper_func_cdecl(ManagedObject* const& object)
+bool MovementTweenerAnimationUtils_lambda_7706e9ac_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -314,9 +314,9 @@ namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call(void*, void* entry)
+bool MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call
@@ -327,9 +327,9 @@ namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl(void** handle)
+bool MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl

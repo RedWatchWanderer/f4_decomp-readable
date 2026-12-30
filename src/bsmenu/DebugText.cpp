@@ -161,14 +161,14 @@ extern "C" float DebugText_GetDebugTextFontHeight()
 {
     if (binitialized == 0)
     {
-        Object* object = 0;
-        BSScaleformManager_GetTextManager(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, &object);
-        Float2 result;
-        Scaleform_GFx_DrawTextManager_GetTextExtent(object, &result, "Test", 0.0f, 0);
+        Object* sptextManager = 0;
+        BSScaleformManager_GetTextManager(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, &sptextManager);
+        Float2 textExtent;
+        Scaleform_GFx_DrawTextManager_GetTextExtent(sptextManager, &textExtent, "Test", 0.0f, 0);
         binitialized = 1;
-        DebugText_fFontHeight = result.y;
-        if (object != 0)
-            Scaleform_RefCountNTSImpl_Release(object);
+        DebugText_fFontHeight = textExtent.y;
+        if (sptextManager != 0)
+            Scaleform_RefCountNTSImpl_Release(sptextManager);
     }
     return DebugText_fFontHeight;
 }
@@ -281,13 +281,13 @@ struct DebugText
 void DebugText_Print(DebugText* display, const char* text, float x, float y,
                    uint32_t color, int32_t font, float duration, uint32_t flags, void* context);
 
-void DebugText::VAPrintX(int32_t x, int32_t row, uint32_t color,
-                             const char* format, va_list arguments, void* context)
+void DebugText::VAPrintX(int32_t aiX, int32_t aeLocation, uint32_t aeJustify,
+                             const char* apFormatString, va_list aArgs, void* apColor)
 {
-    char buffer[256];
-    _vsnprintf(buffer, sizeof(buffer), format, arguments);
-    DebugText_Print(this, buffer, static_cast<float>(x), static_cast<float>(RowPositions()[row]),
-                  color, -1, -1.0f, 0, context);
+    char string[256];
+    _vsnprintf(string, sizeof(string), apFormatString, aArgs);
+    DebugText_Print(this, string, static_cast<float>(aiX), static_cast<float>(RowPositions()[aeLocation]),
+                  aeJustify, -1, -1.0f, 0, apColor);
 }
 }   // namespace ns_DebugText_VAPrintX
 
@@ -307,11 +307,11 @@ public:
     void DebugText_PrintLine(void* a, void* b, uint64_t c, ...);
 };
 
-void DebugText::DebugText_PrintLine(void* a, void* b, uint64_t c, ...)
+void DebugText::DebugText_PrintLine(void* aeLocation, void* aeJustify, uint64_t apFormatString, ...)
 {
     va_list ap;
-    va_start(ap, c);
-    Dispatch(a, b, c, (uint64_t*)ap, 0);
+    va_start(ap, apFormatString);
+    Dispatch(aeLocation, aeJustify, apFormatString, (uint64_t*)ap, 0);
 }
 }   // namespace ns_DebugText_PrintLine
 
@@ -334,12 +334,12 @@ uint32_t DebugText_Print(DebugText* text, const char* line, float x, float y, ui
 
 // src: RTTI (slot 7 of DebugText's vtable); the function's name is not known. Formats the line,
 // queues it at the corner's position, moves the corner down one line and returns the queued line's ID.
-uint32_t DebugText_VAPrintLine(DebugText* text, int corner, uint32_t color, const char* format, va_list args, void* extra)
+uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJustify, const char* apFormatString, va_list aArgs, void* apColor)
 {
-    char line[256];
-    _vsnprintf(line, sizeof(line), format, args);
-    uint32_t id = DebugText_Print(text, line, (float)text->lineX[corner], (float)text->lineY[corner], color, -1, -1.0f, 0, extra);
-    text->lineY[corner] += text->iFontHeight;
+    char string[256];
+    _vsnprintf(string, sizeof(string), apFormatString, aArgs);
+    uint32_t id = DebugText_Print(text, string, (float)text->lineX[aeLocation], (float)text->lineY[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
+    text->lineY[aeLocation] += text->iFontHeight;
     return id;
 }
 }   // namespace ns_DebugText_VAPrintLine
@@ -356,11 +356,11 @@ public:
     virtual void unknown028(void* context, int flag, int level, const char* format, va_list args, void* source);
 };
 
-void DebugText_PrintXC(Object* object, void* context, void* source, const char* format, ...)
+void DebugText_PrintXC(Object* object, void* aiX, void* aColor, const char* apFormatString, ...)
 {
     va_list args;
-    va_start(args, format);
-    object->unknown028(context, 0, 1, format, args, source);
+    va_start(args, apFormatString);
+    object->unknown028(aiX, 0, 1, apFormatString, args, aColor);
     va_end(args);
 }
 }   // namespace ns_DebugText_PrintXC
@@ -402,13 +402,13 @@ struct DebugText {
 // The function is variadic: `va_start` on the fifth named parameter makes the
 // va_list point at the first stack argument (E+0x30), which is what the game
 // stores as the callee's fifth argument.
-void DebugText_PrintLineC(DebugText* self, int64_t iExtra, int iX, int iY,
-                   const char* pFormat, ...)
+void DebugText_PrintLineC(DebugText* self, int64_t aColor, int aeLocation, int aeJustify,
+                   const char* apFormatString, ...)
 {
     va_list kArguments;
-    va_start(kArguments, pFormat);
+    va_start(kArguments, apFormatString);
 
-    self->m_pVTable->slot7(self, iX, iY, pFormat, kArguments, iExtra);
+    self->m_pVTable->slot7(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
 
     va_end(kArguments);
 }
@@ -425,9 +425,9 @@ struct DebugText
 };
 
 // Returns the value at the index.
-uint32_t DebugText::DebugText_GetCurrentLine(int32_t index) const
+uint32_t DebugText::DebugText_GetCurrentLine(int32_t aeLocation) const
 {
-    return values[index];
+    return values[aeLocation];
 }
 }   // namespace ns_DebugText_GetCurrentLine
 
@@ -453,12 +453,12 @@ struct DebugText
 
 const char* DebugText_GetDebugText(DebugText* self, float width, float offset, int64_t line);
 
-const char* DebugText::GetText(int32_t index, int line, int32_t offset)
+const char* DebugText::GetText(int32_t aeLocation, int aeJustify, int32_t aiLine)
 {
-    float width = (float)this->widths[index];
-    if (0 > offset)
-        offset = this->starts[index] - (&this->base)[0];
-    return DebugText_GetDebugText(this, width, (float)offset, (uint32_t)line);
+    float width = (float)this->widths[aeLocation];
+    if (0 > aiLine)
+        aiLine = this->starts[aeLocation] - (&this->base)[0];
+    return DebugText_GetDebugText(this, width, (float)aiLine, (uint32_t)aeJustify);
 }
 }   // namespace ns_DebugText_GetText
 
@@ -534,10 +534,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x14211bb10
-void DebugText::SetColor(DebugTextData& text, const NiColorA* color)
+void DebugText::SetColor(DebugTextData& text, const NiColorA* apColor)
 {
-    if (color) {
-        text.color = *color;
+    if (apColor) {
+        text.color = *apColor;
     } else {
         const float normalize = 1.0f / 255.0f;
         text.color = NiColorA(static_cast<int>(xDebugTextColor_uValue_str.channels.red) * normalize,
@@ -807,22 +807,22 @@ struct NiNode
     }
 };
 
-DebugTextExtraData* DebugText_GetFloatingText(NiNode* parent, const void* searchContext, int key, uint32_t* value)
+DebugTextExtraData* DebugText_GetFloatingText(NiNode* apTarget, const void* searchContext, int aiHeight, uint32_t* aiOldCenter)
 {
-    if (!parent)
+    if (!apTarget)
         return 0;
 
     uint16_t index = 0;
     DebugTextExtraData* result = 0;
-    while (index < static_cast<uint16_t>(parent->ChildCount()))
+    while (index < static_cast<uint16_t>(apTarget->ChildCount()))
     {
-        DebugTextExtraData* child = parent->ChildAt(index);
+        DebugTextExtraData* child = apTarget->ChildAt(index);
         ++index;
         if (child && child->IsType(&DebugTextExtraData_ms_RTTI))
         {
-            *value = child->iOldCenter;
+            *aiOldCenter = child->iOldCenter;
             result = child;
-            if (key == child->iHeight)
+            if (aiHeight == child->iHeight)
                 break;
             result = 0;
         }
@@ -1035,12 +1035,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -1074,10 +1074,10 @@ struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DebugText_sPrintDataPtrArray::Clear(bool freeMemory)
+void DebugText_sPrintDataPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1116,13 +1116,13 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
     uint64_t unk10;
 };
 
-extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* ptr)
+extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
-    ptr->unk10 = 0;
+    pkItem->unk10 = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_DebugTextData
 
@@ -1291,22 +1291,22 @@ static void FreeNode(void* memory)
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
 }
 
-void* List::NiTPointerListBase_RemovePos_DFALL(Node** it)
+void* List::NiTPointerListBase_RemovePos_DFALL(Node** kPos)
 {
-    Node* node = *it;
+    Node* node = *kPos;
     if (node == head)
     {
-        *it = node->next;
-        return NiTPointerListBase_RemoveHead_DFALL(this, it);
+        *kPos = node->next;
+        return NiTPointerListBase_RemoveHead_DFALL(this, kPos);
     }
     if (node == tail)
     {
-        *it = 0;
-        return NiTPointerListBase_RemoveTail_DFALL(this, it);
+        *kPos = 0;
+        return NiTPointerListBase_RemoveTail_DFALL(this, kPos);
     }
     Node* prev = node->prev;
     Node* next = node->next;
-    *it = next;
+    *kPos = next;
     if (prev)
         prev->next = next;
     if (next)
@@ -1379,12 +1379,12 @@ struct Color
     void SetRGBAFloat(float afArg1, float afArg2, float afArg3, float afArg4);
 };
 
-void Color::SetRGBAFloat(float afArg1, float afArg2, float afArg3, float afArg4)
+void Color::SetRGBAFloat(float r, float g, float b, float a)
 {
-	Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
-	Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
-	Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
-	Channels_Alpha = (unsigned char)((__int64)(afArg4 * 255.0f));
+	Channels_Red = (unsigned char)((__int64)(r * 255.0f));
+	Channels_Green = (unsigned char)((__int64)(g * 255.0f));
+	Channels_Blue = (unsigned char)((__int64)(b * 255.0f));
+	Channels_Alpha = (unsigned char)((__int64)(a * 255.0f));
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBAFloat
 
@@ -1400,11 +1400,11 @@ struct Color
     void SetRGBFloat(float afArg1, float afArg2, float afArg3);
 };
 
-void Color::SetRGBFloat(float afArg1, float afArg2, float afArg3)
+void Color::SetRGBFloat(float r, float g, float b)
 {
-	Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
-	Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
-	Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
+	Channels_Red = (unsigned char)((__int64)(r * 255.0f));
+	Channels_Green = (unsigned char)((__int64)(g * 255.0f));
+	Channels_Blue = (unsigned char)((__int64)(b * 255.0f));
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 

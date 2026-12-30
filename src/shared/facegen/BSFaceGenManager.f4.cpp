@@ -244,20 +244,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x140678e40
-void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* shape)
+void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
 {
-    BSDynamicTriShape* dynamicShape = shape->IsBSDynamicTriShape();
+    BSDynamicTriShape* dynamicShape = apGeom->IsBSDynamicTriShape();
     const BSFaceGenBaseMorphExtraData* morph =
-        static_cast<const BSFaceGenBaseMorphExtraData*>(shape->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
+        static_cast<const BSFaceGenBaseMorphExtraData*>(apGeom->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
     if (dynamicShape && morph) {
-        CompactingStore::Accessor access;
-        NiPoint3* positions = morph->AccessBaseVerts(access);
+        CompactingStore::Accessor bvaccess;
+        NiPoint3* positions = morph->AccessBaseVerts(bvaccess);
         const uint64_t eyeDataFlags = 0x4010000000000000ULL;
         if (dynamicShape->GetVertexDesc() & eyeDataFlags) {
-            const unsigned int vertexCount = shape->vertexCount;
+            const unsigned int vertexCount = apGeom->vertexCount;
             float* eyeData = static_cast<float*>(
                 MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
-            memset(eyeData, 0, shape->vertexCount * sizeof(float));
+            memset(eyeData, 0, apGeom->vertexCount * sizeof(float));
             dynamicShape->UpdateDynamicPositionsEyeData(positions, eyeData, false);
             MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(eyeData);
         } else {
@@ -1565,8 +1565,8 @@ bool BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_UpdateLoadState()
     {
         if (pNPC->sub->GetFlag1())
         {
-            SmartPtr out;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&unk68, &out);
+            SmartPtr spref;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&unk68, &spref);
             CreateHeadHelper(pNPC, &spFaceNode, &hFaceGenGeom, bChargen, bPrepareForShaders, this);
         }
         bCreated = 1;
@@ -2054,14 +2054,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTrait
 
 // src: PC_PDB_2019 0x14067dbc0
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;

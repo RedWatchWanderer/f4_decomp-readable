@@ -219,61 +219,61 @@ public:
 };
 
 // src: RTTI (BGSDamageType vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSDamageType::Load(TESFile* file)
+bool BGSDamageType::Load(TESFile* apFile)
 {
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_DNAM:
-            if (file->m_formVersion < 0x4e) {
-                OldDamageTypeData old;
-                old.m_actorValueIndex = 0;
-                old.m_spell = 0;
-                TESFile_GetChunkDataStructStream_OLD_Data(file, &old);
-                ActorValueInfo* resist = ActorValue_RemapActorValueIndex(old.m_actorValueIndex);
+            if (apFile->m_formVersion < 0x4e) {
+                OldDamageTypeData koldData;
+                koldData.m_actorValueIndex = 0;
+                koldData.m_spell = 0;
+                TESFile_GetChunkDataStructStream_OLD_Data(apFile, &koldData);
+                ActorValueInfo* resist = ActorValue_RemapActorValueIndex(koldData.m_actorValueIndex);
                 m_data.m_resistValue = (ActorValueInfo*)(uintptr_t)(resist ? resist->m_formID : 0);
-                m_data.m_spell = old.m_spell;
+                m_data.m_spell = koldData.m_spell;
             } else {
-                TESFile_GetChunkDataStructStream_BGSDamageType_Data(file, &m_data);
+                TESFile_GetChunkDataStructStream_BGSDamageType_Data(apFile, &m_data);
             }
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -285,7 +285,7 @@ namespace ns_BGSDamageType_InitItemImpl {
 class TESForm{public:virtual~TESForm();unsigned field8,fieldc,flags,field14;void*field18;bool IsDeleted()const{return(flags>>3)&1;}void*TESForm_GetFile(int);void SetInitialized(bool);};
 class MagicItem:public TESForm{};class ActorValueInfo:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm*TESForm_GetFormByNumericID(unsigned);
 class BGSDamageType:public TESForm{public:struct Data{ActorValueInfo*actorValue;MagicItem*spell;}kData;virtual void InitItemImpl();};
-void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned id=0;if(kData.spell){id=(unsigned)(uintptr_t)kData.spell;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));kData.spell=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}}if(kData.actorValue){id=(unsigned)(uintptr_t)kData.actorValue;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));kData.actorValue=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(id));}}SetInitialized(true);}
+void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned uitempID=0;if(kData.spell){uitempID=(unsigned)(uintptr_t)kData.spell;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.spell=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(uitempID));}}if(kData.actorValue){uitempID=(unsigned)(uintptr_t)kData.actorValue;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.actorValue=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempID));}}SetInitialized(true);}
 }   // namespace ns_BGSDamageType_InitItemImpl
 
 // @f4 0x1402d1300
@@ -295,10 +295,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDamageType_lambda_ab9c63ce_operator_call(const uint32_t& key, void* const& item)
+bool BGSDamageType_lambda_ab9c63ce_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -311,10 +311,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDamageType_lambda_47dbc4fc_operator_call(const uint32_t& key, void* const& item)
+bool BGSDamageType_lambda_47dbc4fc_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -325,9 +325,9 @@ namespace ns_BGSDamageType_lambda_99df8461_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSDamageType_lambda_99df8461_operator_call(void*, void* entry)
+bool BGSDamageType_lambda_99df8461_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDamageType_lambda_99df8461_operator_call
@@ -350,10 +350,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDamageType_lambda_4c6833d9_operator_call(void* context, ManagedObject* const& object)
+bool BGSDamageType_lambda_4c6833d9_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -370,10 +370,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDamageType_lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDamageType_lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -437,7 +437,7 @@ void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
 bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data* range)
+bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data* aStruct)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
@@ -454,8 +454,8 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data*
         uint32_t length = 0;
         buffer.reader.ReadWord(&base);
         buffer.reader.ReadWord(&length);
-        range->pResistance = base;
-        range->pSpell = length;
+        aStruct->pResistance = base;
+        aStruct->pSpell = length;
     }
 
     BSStreamer_ScrapAllocator_Free(&buffer);
@@ -486,15 +486,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_MagicItem_TESForm_DefaultFormIDResolver_MagicItem(FormReference<MagicItem>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_MagicItem_TESForm_DefaultFormIDResolver_MagicItem(FormReference<MagicItem>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<MagicItem*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<MagicItem*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -562,9 +562,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a MagicItem.
-MagicItem* TESForm_DefaultFormIDResolver_MagicItem_operator_call(Context* context, const uint32_t* formID)
+MagicItem* TESForm_DefaultFormIDResolver_MagicItem_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_MagicItem_operator_call
 

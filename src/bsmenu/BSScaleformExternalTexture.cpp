@@ -183,7 +183,7 @@ int BSFixedString_QLength(void*);
 bool BSScaleformImageLoader_AddTexture(void*, BSScaleformExternalTexture*);
 void* BSScaleformImageLoader_RemoveTexture(void*, BSScaleformExternalTexture*);
 
-bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
+bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
 {
     int result;
     void* __restrict result2;
@@ -194,7 +194,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
     void* value7;
     NiTexture* value8;
     void* result6;
-    if (spGamebryoTexture != (void*)apArg2)
+    if (spGamebryoTexture != (void*)apNewTexture)
     {
         if (spGamebryoTexture == 0)
         {
@@ -217,16 +217,16 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
             }
         }
         result5 = BSFixedString_operator_shl(&m10, 0);
-        if (spGamebryoTexture != (void*)apArg2)
+        if (spGamebryoTexture != (void*)apNewTexture)
         {
             value8 = spGamebryoTexture;
-            if (0 != apArg2)
+            if (0 != apNewTexture)
             {
                 value7 = spGamebryoTexture;
-                _InterlockedIncrement((long*)&apArg2->m8);
+                _InterlockedIncrement((long*)&apNewTexture->m8);
                 value8 = (NiTexture*)value7;
             }
-            (&spGamebryoTexture)[0] = (NiTexture*)apArg2;
+            (&spGamebryoTexture)[0] = (NiTexture*)apNewTexture;
             if (0 != value8)
             {
                 long count0;

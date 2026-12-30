@@ -498,18 +498,18 @@ struct hknpInternalMotionUtil
 
 template <int N>
 void hknpInternalMotionUtil::_integrateMotionTransform(
-    hkMxVector<N>& linearVelocities,
-    hkMxVector<N>& angularVelocities,
+    hkMxVector<N>& linVel,
+    hkMxVector<N>& angVel,
     const hkSimdFloat32& deltaTime,
-    hkMxVector<N>& positionsOut,
-    hknpMotion* __restrict* motions)
+    hkMxVector<N>& massCenterOut,
+    hknpMotion* __restrict* motionsInOut)
 {
-    hkSimdFloat32 halfDt = deltaTime * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
-    hkMxSingle<N> halfDtSingle;
-    halfDtSingle.setSimdReal(halfDt);
+    hkSimdFloat32 h = deltaTime * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
+    hkMxSingle<N> halfDeltaTime;
+    halfDeltaTime.setSimdReal(h);
 
     hkMxQuaternion<N> deltaQ;
-    deltaQ.setMul(angularVelocities, halfDtSingle);
+    deltaQ.setMul(angVel, halfDeltaTime);
 
     hkMxSingle<N> one;
     one.setConstant<HK_QUADREAL_1>();
@@ -519,19 +519,19 @@ void hknpInternalMotionUtil::_integrateMotionTransform(
     const hkUint32 comOffset = offsetof(hknpMotion, m_centerOfMass);
 
     hkMxQuaternion<N> orientations;
-    orientations.gatherWithOffset<oriOffset>((const void**)motions);
+    orientations.gatherWithOffset<oriOffset>((const void**)motionsInOut);
 
     orientations.setMulQ(orientations, deltaQ);
     orientations.normalize<4, HK_ACC_FULL, HK_SQRT_IGNORE>();
 
-    positionsOut.gatherWithOffset<comOffset>((const void**)motions);
+    massCenterOut.gatherWithOffset<comOffset>((const void**)motionsInOut);
 
-    hkMxSingle<N> dtSingle;
-    dtSingle.setSimdReal(deltaTime);
-    positionsOut.addMul(linearVelocities, dtSingle);
+    hkMxSingle<N> deltaTimeMx;
+    deltaTimeMx.setSimdReal(deltaTime);
+    massCenterOut.addMul(linVel, deltaTimeMx);
 
-    orientations.scatterWithOffset<oriOffset>((void**)motions);
-    positionsOut.scatterWithOffset<comOffset>((void**)motions);
+    orientations.scatterWithOffset<oriOffset>((void**)motionsInOut);
+    massCenterOut.scatterWithOffset<comOffset>((void**)motionsInOut);
 }
 
 template void hknpInternalMotionUtil::_integrateMotionTransform<4>(

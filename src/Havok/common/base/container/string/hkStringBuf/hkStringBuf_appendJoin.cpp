@@ -10,16 +10,16 @@ hkStringBuf& hkStringBuf::appendJoin(const char* s0, const char* s1, const char*
 {
     int origLen = getLength();
     int lens[6] = {};
-    const char* ptrs[] = { s0, s1, s2, s3, s4, s5, 0 };
+    const char* ptr[] = { s0, s1, s2, s3, s4, s5, 0 };
     int len = origLen;
-    for (int i = 0; ptrs[i] != 0; ++i) {
-        lens[i] = hkString::strLen(ptrs[i]);
+    for (int i = 0; ptr[i] != 0; ++i) {
+        lens[i] = hkString::strLen(ptr[i]);
         len += lens[i];
     }
     setLength(len);
     int dst = origLen;
-    for (int i = 0; ptrs[i] != 0; ++i) {
-        hkString_memCpy(m_string.begin() + dst, ptrs[i], lens[i]);
+    for (int i = 0; ptr[i] != 0; ++i) {
+        hkString_memCpy(m_string.begin() + dst, ptr[i], lens[i]);
         dst += lens[i];
     }
     return *this;

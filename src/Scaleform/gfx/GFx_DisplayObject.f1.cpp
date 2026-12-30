@@ -163,9 +163,9 @@ namespace Scaleform
         // src: PC_PDB_2019 0x1421e48d0
         void DisplayObjectBase::ConcatenateCxform(const Render::Cxform& cx)
         {
-            Render::Cxform cxform = GetCxform();
-            cxform.Prepend(cx);
-            SetCxform(cxform);
+            Render::Cxform cx1 = GetCxform();
+            cx1.Prepend(cx);
+            SetCxform(cx1);
         }
     }
 }
@@ -5770,11 +5770,11 @@ void DisplayObjectBase::SetX(double x)
         x = 0.0;
 
     SetAcceptAnimMoves(false);
-    __declspec(align(16)) Render::Matrix2x4<float> matrix(GetMatrix());
+    __declspec(align(16)) Render::Matrix2x4<float> m(GetMatrix());
     pGeomData->X = static_cast<int>(floor(x * 20.0));
-    matrix.Tx() = static_cast<float>(pGeomData->X);
-    if (matrix.IsValid())
-        SetMatrix(matrix);
+    m.Tx() = static_cast<float>(pGeomData->X);
+    if (m.IsValid())
+        SetMatrix(m);
 }
 }
 }
@@ -7361,17 +7361,17 @@ private:
 };
 
 // src: DisplayObjectBase symbol map
-void DisplayObjectBase::TransformPointToLocal(Point<float>* result, const Point<float>& point,
-                                              bool inParentSpace, const Matrix2x4<float>* matrix) const
+void DisplayObjectBase::TransformPointToLocal(Point<float>* p, const Point<float>& pt,
+                                              bool bPtInParentSpace, const Matrix2x4<float>* mat) const
 {
     const DisplayObjectBase* parent = nullptr;
     bool is3D;
-    if (inParentSpace) {
+    if (bPtInParentSpace) {
         if (!Is3D()) {
-            if (matrix)
-                matrix->TransformByInverse(result, point);
+            if (mat)
+                mat->TransformByInverse(p, pt);
             else
-                GetMatrix().TransformByInverse(result, point);
+                GetMatrix().TransformByInverse(p, pt);
             return;
         }
         is3D = true;
@@ -7384,7 +7384,7 @@ void DisplayObjectBase::TransformPointToLocal(Point<float>* result, const Point<
 
     if (is3D) {
         Matrix3x4<float> view;
-        Matrix4x4<float> projection;
+        Matrix4x4<float> proj;
         Matrix3x4<float> world;
         if (pParent) {
             pParent->GetWorldMatrix3D(&world);
@@ -7396,12 +7396,12 @@ void DisplayObjectBase::TransformPointToLocal(Point<float>* result, const Point<
         }
 
         Render::ScreenToWorld& screen = pASRoot->pMovieImpl->ScreenToWorld;
-        if (GetProjectionMatrix3D(&projection, true))
-            screen.Projection = projection;
+        if (GetProjectionMatrix3D(&proj, true))
+            screen.Projection = proj;
         if (GetViewMatrix3D(&view, true))
             screen.View = view;
         screen.World = world;
-        screen.GetWorldPoint(result);
+        screen.GetWorldPoint(p);
     } else {
         Matrix2x4<float> world;
         if (parent) {
@@ -7422,7 +7422,7 @@ void DisplayObjectBase::TransformPointToLocal(Point<float>* result, const Point<
         } else {
             world = GetMatrix();
         }
-        world.TransformByInverse(result, point);
+        world.TransformByInverse(p, pt);
     }
 }
 }

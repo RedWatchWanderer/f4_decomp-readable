@@ -24,18 +24,18 @@ bool NiKeyBasedInterpolator_IsEqual(NiFloatInterpolator* interpolator, NiFloatIn
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiFloatInterpolator) and RTTI. Equal when the base
 // is equal, the constant value matches and both hold equal key data or neither holds any.
-bool IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* other)
+bool IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other)) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (interpolator->value != other->value) {
+    if (interpolator->value != pkObject->value) {
         return false;
     }
-    if ((interpolator->floatData && !other->floatData) || (!interpolator->floatData && other->floatData)) {
+    if ((interpolator->floatData && !pkObject->floatData) || (!interpolator->floatData && pkObject->floatData)) {
         return false;
     }
-    if (interpolator->floatData && !interpolator->floatData->IsEqual(other->floatData)) {
+    if (interpolator->floatData && !interpolator->floatData->IsEqual(pkObject->floatData)) {
         return false;
     }
     return true;

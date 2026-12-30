@@ -237,17 +237,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpLimitedHingeConstraintData::setMotor(hkpConstraintMotor* apArg2)
+void hkpLimitedHingeConstraintData::setMotor(hkpConstraintMotor* motor)
 {
-    if (apArg2 != 0)
+    if (motor != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(motor);
     }
     if (m_atoms_m_angMotor_m_motor != 0)
     {
         HkRemoveReference(m_atoms_m_angMotor_m_motor);
     }
-    m_atoms_m_angMotor_m_motor = apArg2;
+    m_atoms_m_angMotor_m_motor = motor;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setMotor
 
@@ -430,9 +430,9 @@ struct hkpLimitedHingeConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpLimitedHingeConstraintData_getConstraintInfo(hkpLimitedHingeConstraintData* apArg1, void* apArg2)
+void hkpLimitedHingeConstraintData_getConstraintInfo(hkpLimitedHingeConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x108, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x108, infoOut);
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getConstraintInfo
 
@@ -446,8 +446,8 @@ struct hkpLimitedHingeConstraintData {
     float m_breachImpulse;   // +0x120
 };
 
-void hkpLimitedHingeConstraintData_setBreachImpulse(hkpLimitedHingeConstraintData* self, float value) {
-    self->m_breachImpulse = value;
+void hkpLimitedHingeConstraintData_setBreachImpulse(hkpLimitedHingeConstraintData* self, float breachImpulse) {
+    self->m_breachImpulse = breachImpulse;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setBreachImpulse
 
@@ -478,9 +478,9 @@ struct hkpLimitedHingeConstraintData
     uint8_t bodyToNotify;
 };
 
-void hkpLimitedHingeConstraintData_setBodyToNotify(hkpLimitedHingeConstraintData* object, int bodyIndex)
+void hkpLimitedHingeConstraintData_setBodyToNotify(hkpLimitedHingeConstraintData* object, int bodyIdx)
 {
-    object->bodyToNotify = (uint8_t)(1 << bodyIndex);
+    object->bodyToNotify = (uint8_t)(1 << bodyIdx);
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setBodyToNotify
 
@@ -612,10 +612,10 @@ struct RuntimeInfo
 };
 
 
-void hkpLimitedHingeConstraintData_getRuntimeInfo(const hkpLimitedHingeConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpLimitedHingeConstraintData_getRuntimeInfo(const hkpLimitedHingeConstraintData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 0xa;
-    apArg3->m_sizeOfExternalRuntime = 0x60;
+    infoOut->m_numSolverResults = 0xa;
+    infoOut->m_sizeOfExternalRuntime = 0x60;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo
 

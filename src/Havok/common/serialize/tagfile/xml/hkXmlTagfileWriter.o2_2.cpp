@@ -24,14 +24,14 @@ struct State
     uint32_t unk0C;
 };
 
-State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter(State* self, uint32_t length)
+State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter(State* self, uint32_t nelem)
 {
     self->unk0C = 0xffffffff;
     self->unk00 = 0;
     self->unk08 = 0;
 
-    if (length != 0)
-        hkMapBase_hkDataObject_Handle_int_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, length);
+    if (nelem != 0)
+        hkMapBase_hkDataObject_Handle_int_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, nelem);
 
     return self;
 }
@@ -79,13 +79,13 @@ struct Object2
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserveMore(void*, Indenter*, int);
 
-Indenter* Indenter_ctor_int(Indenter* apArg1, int apArg2, char apArg3)
+Indenter* Indenter_ctor_int(Indenter* apArg1, int step, char what)
 {
     apArg1->m_indent_m_capacityAndFlags = 0x80000000;
     apArg1->m_indent_m_data = 0;
-    (&apArg1->m_indentStep)[0] = apArg2;
+    (&apArg1->m_indentStep)[0] = step;
     (&apArg1->m_indent_m_size)[0] = 0;
-    apArg1->m_value = apArg3;
+    apArg1->m_value = what;
     if (apArg1->m_indent_m_size == ((&apArg1->m_indent_m_capacityAndFlags)[0] & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 1);

@@ -107,10 +107,10 @@ struct String {
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(String* str, const char* text, uint32_t length);
 void futSetLastError(int code, String* str);
 
-bool readBuffer(char* dest, uint32_t width, uint32_t height, uint64_t* source, uint32_t available)
+bool readBuffer(char* out, uint32_t unitSize, uint32_t numUnits, uint64_t* itr, uint32_t eof)
 {
-    uint32_t remaining = available - (uint32_t)*source;
-    uint32_t needed = width * height;
+    uint32_t remaining = eof - (uint32_t)*itr;
+    uint32_t needed = unitSize * numUnits;
 
     if (remaining < needed)
     {
@@ -123,13 +123,13 @@ bool readBuffer(char* dest, uint32_t width, uint32_t height, uint64_t* source, u
         return false;
     }
 
-    for (uint32_t row = 0; row < height; row++)
+    for (uint32_t row = 0; row < numUnits; row++)
     {
-        for (uint32_t col = 0; col < width; col++)
+        for (uint32_t col = 0; col < unitSize; col++)
         {
-            char* src = (char*)*source;
-            *dest++ = *src;
-            ++*source;
+            char* src = (char*)*itr;
+            *out++ = *src;
+            ++*itr;
         }
     }
 
@@ -183,14 +183,14 @@ struct ByteVector
     }
 };
 
-void appendToBuffer(ByteVector* destination, const unsigned char* data,
-                   uint32_t bytesPerGroup, uint32_t groupCount)
+void appendToBuffer(ByteVector* buf, const unsigned char* val,
+                   uint32_t unitSize, uint32_t numUnits)
 {
-    for (uint32_t group = 0; group < groupCount; ++group)
+    for (uint32_t group = 0; group < numUnits; ++group)
     {
-        for (uint32_t index = 0; index < bytesPerGroup; ++index)
-            destination->Append(data[index]);
-        data += bytesPerGroup;
+        for (uint32_t index = 0; index < unitSize; ++index)
+            buf->Append(val[index]);
+        val += unitSize;
     }
 }
 }   // namespace ns_appendToBuffer
@@ -214,17 +214,17 @@ protected:
 };
 
 // src: reasoned equivalent of std::_Allocate<unsigned char> (no PDB name in the pack)
-unsigned char* AllocateCharArray(unsigned __int64 count)
+unsigned char* AllocateCharArray(unsigned __int64 _Count)
 {
     unsigned char* pResult = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
         void* pObject = 0;
-        if (count <= static_cast<unsigned __int64>(-1))
+        if (_Count <= static_cast<unsigned __int64>(-1))
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            pObject = MemoryManager_Instance_cbuffer.Allocate(count, 0, false);
+            pObject = MemoryManager_Instance_cbuffer.Allocate(_Count, 0, false);
         }
 
         if (pObject)
@@ -247,16 +247,16 @@ namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc();
 }
 
-void* std_Allocate_short(uint64_t size)
+void* std_Allocate_short(uint64_t _Count)
 {
     void* result = 0;
-    if (size != 0 && size <= 0x7fffffffffffffffULL)
+    if (_Count != 0 && _Count <= 0x7fffffffffffffffULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        result = MemoryManager_Instance_cbuffer.Allocate(size * 2, 0, false);
+        result = MemoryManager_Instance_cbuffer.Allocate(_Count * 2, 0, false);
     }
-    if (result == 0 && size != 0)
+    if (result == 0 && _Count != 0)
         std::_Xbad_alloc();
     return result;
 }
@@ -282,12 +282,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-FanFgResidualS* std_Allocate_FanFgResidualS(size_t a_count)
+FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(FanFgResidualS))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(FanFgResidualS))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<FanFgResidualS*>(block);
@@ -414,10 +414,10 @@ struct FanFgResidualS
 };
 
 // src: PC_PDB_2019 0x1429325c0
-void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* first, unsigned __int64 count)
+void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* _First, unsigned __int64 _Count)
 {
-    for (; 0 < count; --count, ++first)
-        ::new (first) FanFgResidualS();
+    for (; 0 < _Count; --_Count, ++_First)
+        ::new (_First) FanFgResidualS();
 }
 }   // namespace ns_std_Uninit_def_fill_n_FanFgResidualS
 
@@ -454,10 +454,10 @@ struct Tag
 };
 void std_Uninit_def_fill_n_FanFgResidualS(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_default_fill_n_FanFgResidualS(void* apA, void* apB, void* apC)
+void std_Uninitialized_default_fill_n_FanFgResidualS(void* _First, void* _Count, void* _Al)
 {
 	Tag kTag;
-	std_Uninit_def_fill_n_FanFgResidualS(apA, apB, apC, 0, kTag);
+	std_Uninit_def_fill_n_FanFgResidualS(_First, _Count, _Al, 0, kTag);
 }
 }   // namespace ns_std_Uninitialized_default_fill_n_FanFgResidualS
 
@@ -489,10 +489,10 @@ struct Tag {
 
 void std_Uninit_move_FanFgResidualS(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_FanFgResidualS(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_FanFgResidualS(void* _First, void* _Last, void* _Dest, void* _Al)
 {
     Tag tag;
-    std_Uninit_move_FanFgResidualS(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_FanFgResidualS(_First, _Last, _Dest, _Al, 0, tag);
 }
 }   // namespace ns_std_Uninitialized_move_FanFgResidualS
 
@@ -901,9 +901,9 @@ struct Object {
     Result std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter(void* a_value);
 };
 
-Result Object::std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter(void* a_value)
+Result Object::std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter(void* _Where)
 {
-    return Result(a_value);
+    return Result(_Where);
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter
 
@@ -923,9 +923,9 @@ struct Object {
     Result std_vector_short_std_allocator_short_Make_iter(void* a_value);
 };
 
-Result Object::std_vector_short_std_allocator_short_Make_iter(void* a_value)
+Result Object::std_vector_short_std_allocator_short_Make_iter(void* _Where)
 {
-    return Result(a_value);
+    return Result(_Where);
 }
 }   // namespace ns_std_vector_short_std_allocator_short_Make_iter
 
@@ -945,9 +945,9 @@ struct Object
 };
 
 // Wraps the value.
-Result Object::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Make_iter(void* value)
+Result Object::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Make_iter(void* _Where)
 {
-    return Result(value);
+    return Result(_Where);
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Make_iter
 
@@ -990,12 +990,12 @@ struct uchar_Vector {
 };
 
 // Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
-void uchar_Vector::_Reserve(size_t count)
+void uchar_Vector::_Reserve(size_t _Count)
 {
-    if (_Unused_capacity() < count) {
-        if (max_size() - size() < count)
+    if (_Unused_capacity() < _Count) {
+        if (max_size() - size() < _Count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(_Grow_to(size() + count));
+        std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(_Grow_to(size() + _Count));
     }
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Reserve
@@ -1027,14 +1027,14 @@ inline size_t GrowTo(const Vector* vector, size_t count)
 }
 
 // Makes room for count more 0x2-byte elements (reallocation by std_vector_short_std_allocator_short_Reallocate).
-void std_vector_short_std_allocator_short_Reserve(Vector* vector, size_t count)
+void std_vector_short_std_allocator_short_Reserve(Vector* vector, size_t _Count)
 {
-    if (static_cast<size_t>(vector->end - vector->last) < count) {
+    if (static_cast<size_t>(vector->end - vector->last) < _Count) {
         size_t size = vector->last - vector->first;
-        if (0x7FFFFFFFFFFFFFFF - size < count) {
+        if (0x7FFFFFFFFFFFFFFF - size < _Count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_short_std_allocator_short_Reallocate(vector, GrowTo(vector, size + count));
+        std_vector_short_std_allocator_short_Reallocate(vector, GrowTo(vector, size + _Count));
     }
 }
 }   // namespace ns_std_vector_short_std_allocator_short_Reserve
@@ -1053,14 +1053,14 @@ size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(Vector* ve
 void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(Vector* vector, size_t capacity);
 
 // Makes room for count more 0x88-byte elements (growth from std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to, reallocation by std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate).
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve(Vector* vector, size_t count)
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve(Vector* vector, size_t _Count)
 {
-    if (static_cast<size_t>(vector->end - vector->last) < count) {
+    if (static_cast<size_t>(vector->end - vector->last) < _Count) {
         size_t size = vector->last - vector->first;
-        if (0x1E1E1E1E1E1E1E1 - size < count) {
+        if (0x1E1E1E1E1E1E1E1 - size < _Count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(vector, std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(vector, size + count));
+        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(vector, std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(vector, size + _Count));
     }
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve
@@ -1144,15 +1144,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 }
 
-unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocate(unsigned __int64 count)
+unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocate(unsigned __int64 _Count)
 {
     unsigned char* block = nullptr;
-    if (count != 0 && count <= (unsigned __int64)-1) {
+    if (_Count != 0 && _Count <= (unsigned __int64)-1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        block = static_cast<unsigned char*>(MemoryManager_Instance_cbuffer.Allocate(count, 0, false));
+        block = static_cast<unsigned char*>(MemoryManager_Instance_cbuffer.Allocate(_Count, 0, false));
     }
-    if (count != 0 && block == nullptr)
+    if (_Count != 0 && block == nullptr)
         std::_Xbad_alloc();
     return block;
 }
@@ -1175,14 +1175,14 @@ namespace std {
 // Allocate storage for a run of two-byte elements through the engine's global
 // allocator, returning null for an empty run and throwing on failure.
 // src: reasoned name
-void* AllocateWordRun(void* /*manager, unused*/, size_t count)
+void* AllocateWordRun(void* /*manager, unused*/, size_t _Count)
 {
     void* block = nullptr;
-    if (count != 0) {
-        if (count <= 0x7fffffffffffffffull) {
+    if (_Count != 0) {
+        if (_Count <= 0x7fffffffffffffffull) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * 2, 0, 0);
+            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 2, 0, 0);
         }
         if (block == nullptr)
             std::_Xbad_alloc();
@@ -1216,12 +1216,12 @@ struct Allocator {
     FanFgResidualS* std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t a_count);
 };
 
-FanFgResidualS* Allocator::std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t a_count)
+FanFgResidualS* Allocator::std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(FanFgResidualS))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(FanFgResidualS))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<FanFgResidualS*>(block);
@@ -1262,17 +1262,17 @@ public:
 
 // src: PC_PDB_2019 0x142933ad0
 template <>
-unsigned char* allocator<unsigned char>::allocate(unsigned __int64 count)
+unsigned char* allocator<unsigned char>::allocate(unsigned __int64 _Count)
 {
     unsigned char* block = 0;
-    if (count != 0) {
-        if (count > (unsigned __int64)-1) {
+    if (_Count != 0) {
+        if (_Count > (unsigned __int64)-1) {
             goto bad_alloc;
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        block = static_cast<unsigned char*>(MemoryManager_Instance_cbuffer.Allocate(count, 0, false));
+        block = static_cast<unsigned char*>(MemoryManager_Instance_cbuffer.Allocate(_Count, 0, false));
         if (block == 0) {
             goto bad_alloc;
         }
@@ -1336,20 +1336,20 @@ struct Element
 };
 
 // src: reasoned name — allocates an element array through the engine manager.
-void* std_allocator_FanFgResidualS_allocate(void* unused, size_t count)
+void* std_allocator_FanFgResidualS_allocate(void* unused, size_t _Count)
 {
     (void)unused;
 
     void* block = NULL;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > (size_t)-1 / sizeof(Element))
+        if (_Count > (size_t)-1 / sizeof(Element))
             goto fail;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        block = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(Element), 0, false);
+        block = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(_Count * sizeof(Element), 0, false);
         if (block == NULL)
             goto fail;
     }
@@ -1496,19 +1496,19 @@ void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(EntryArray* 
 void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(EntryArray* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase(Iterator from, Iterator to)
+Iterator EntryArray::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase(Iterator _First_arg, Iterator _Last_arg)
 {
-    if (from.position == first && to.position == last) {
+    if (_First_arg.position == first && _Last_arg.position == last) {
         std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(this);
-        return from;
+        return _First_arg;
     }
-    if (from.position != to.position) {
-        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(to.position, last, from.position, from);
+    if (_First_arg.position != _Last_arg.position) {
+        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, last, _First_arg.position, _First_arg);
         std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, newLast, last);
         last = newLast;
-        return from;
+        return _First_arg;
     }
-    return from;
+    return _First_arg;
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase
 
@@ -1606,11 +1606,11 @@ struct ByteVector
     void std_vector_unsigned_char_std_allocator_unsigned_char_resize(size_t newSize);
 };
 
-void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_resize(size_t newSize)
+void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_resize(size_t _Newsize)
 {
-    if (newSize < Size())
+    if (_Newsize < Size())
     {
-        Iter pos = Begin() + newSize;
+        Iter pos = Begin() + _Newsize;
         Iter finish = End();
         if (pos == Begin() && finish == End())
         {
@@ -1621,11 +1621,11 @@ void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_resize(siz
             last = std::move(finish.ptr, last, pos.ptr);
         }
     }
-    else if (Size() < newSize)
+    else if (Size() < _Newsize)
     {
-        ReserveExtra(newSize - Size());
-        memset(last, 0, newSize - Size());
-        last += newSize - Size();
+        ReserveExtra(_Newsize - Size());
+        memset(last, 0, _Newsize - Size());
+        last += _Newsize - Size();
     }
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_resize

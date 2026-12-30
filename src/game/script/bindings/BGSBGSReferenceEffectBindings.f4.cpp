@@ -133,19 +133,19 @@ struct BGSReferenceEffect {
 };
 
 // Papyrus VisualEffect.Stop.
-void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* vm, uint32_t stackID, BGSReferenceEffect* effect, TESObjectREFR* target) {
-    if (target) {
-        void* art = effect->artObject;
-        void* shader = effect->effectShader;
+void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, BGSReferenceEffect* apSelf, TESObjectREFR* arg1) {
+    if (arg1) {
+        void* art = apSelf->artObject;
+        void* shader = apSelf->effectShader;
         if (art) {
-            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, target, art);
+            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, art);
         }
         if (shader) {
-            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, target, shader);
+            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, shader);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot stop a visual effect on a None object");
-        vm->LogError(error, stackID, 2);
+        apVM->LogError(error, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_VisualEffect_Stop
@@ -338,14 +338,14 @@ struct ScriptNativeFunction1_1413b4fe0 : ScriptNativeFunctionBase_1413b4fe0
 	ScriptNativeFunction1_1413b4fe0* BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413b4fe0** a_vm);
 };
 
-ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413b4fe0** a_vm)
+ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_1413b4fe0** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_vftable;
 	ScriptStateScope_1413b4fe0 stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x40);
 	stateScope.Restore();
 	return this;
 }

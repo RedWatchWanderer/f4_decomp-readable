@@ -141,11 +141,11 @@ extern unsigned char hkStorageSkinnedMeshShape_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*, int);
 void hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag(void*, int);
 
-void* hkStorageSkinnedMeshShape_ctor(hkStorageSkinnedMeshShape* apArg1, int apArg2)
+void* hkStorageSkinnedMeshShape_ctor(hkStorageSkinnedMeshShape* apArg1, int flag)
 {
-    hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag(apArg1, apArg2);
+    hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag(apArg1, flag);
     apArg1->m0 = hkStorageSkinnedMeshShape_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m50, apArg2);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m50, flag);
     return apArg1;
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag
@@ -335,17 +335,17 @@ struct hkStorageSkinnedMeshShape
     Part* m_parts_m_data;
 };
 
-void hkStorageSkinnedMeshShape_getPart(const hkStorageSkinnedMeshShape* container, int index, Part* out)
+void hkStorageSkinnedMeshShape_getPart(const hkStorageSkinnedMeshShape* container, int partIndex, Part* partOut)
 {
-    Part* entry = &container->m_parts_m_data[index];
-    out->unk00 = entry->unk00;
-    out->unk04 = entry->unk04;
-    out->unk08 = entry->unk08;
-    out->unk0c = entry->unk0c;
-    out->unk10 = entry->unk10;
-    out->unk12 = entry->unk12;
+    Part* entry = &container->m_parts_m_data[partIndex];
+    partOut->unk00 = entry->unk00;
+    partOut->unk04 = entry->unk04;
+    partOut->unk08 = entry->unk08;
+    partOut->unk0c = entry->unk0c;
+    partOut->unk10 = entry->unk10;
+    partOut->unk12 = entry->unk12;
     __m128 vec = _mm_load_ps((const float*)&entry->unk20[0]);
-    _mm_store_ps((float*)&out->unk20[0], vec);
+    _mm_store_ps((float*)&partOut->unk20[0], vec);
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_getPart
 
@@ -538,7 +538,7 @@ struct hkStorageSkinnedMeshShape
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkStorageSkinnedMeshShape_addPart(hkStorageSkinnedMeshShape* owner, const Part* entry)
+void hkStorageSkinnedMeshShape_addPart(hkStorageSkinnedMeshShape* owner, const Part* p)
 {
     EntryArray* array = &owner->m_parts;
 
@@ -548,9 +548,9 @@ void hkStorageSkinnedMeshShape_addPart(hkStorageSkinnedMeshShape* owner, const P
     Part* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
-        slot->unk20 = entry->unk20;
+        slot->unk00 = p->unk00;
+        slot->unk10 = p->unk10;
+        slot->unk20 = p->unk20;
     }
 
     array->size++;
@@ -684,13 +684,13 @@ struct BoneSection
 
 void hkSkinnedMeshShape_BoneSection_ctor(BoneSection* item);
 
-void hkArrayUtil_construct_hkSkinnedMeshShape_BoneSection(BoneSection* items, int count)
+void hkArrayUtil_construct_hkSkinnedMeshShape_BoneSection(BoneSection* t, int n)
 {
-    if (count <= 0)
+    if (n <= 0)
         return;
 
-    uint64_t remaining = (uint32_t)count;
-    BoneSection* current = items;
+    uint64_t remaining = (uint32_t)n;
+    BoneSection* current = t;
     do
     {
         if (current != 0)
@@ -1245,14 +1245,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkMeshShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkMeshShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1349,10 +1349,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1402,10 +1402,10 @@ struct IntArray
 };
 void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
-int32_t* hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne(IntArray* array, void* lock)
+int32_t* hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne(IntArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (LocalIntArray*)array, 4);
+        hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
 
     return array->data + array->size++;
 }
@@ -1842,9 +1842,9 @@ struct Object2
 };
 
 
-bool hkSkinnedMeshShape_Part_less(Object2* apArg1, Part* apArg2)
+bool hkSkinnedMeshShape_Part_less(Object2* pA, Part* pB)
 {
-    return (apArg1->m10 < apArg2->m10);
+    return (pA->m10 < pB->m10);
 }
 }   // namespace ns_hkSkinnedMeshShape_Part_less
 
@@ -1916,14 +1916,14 @@ public:
 
 // src: PC_PDB_2019 0x141f598e0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkMeshShape_hkContainerHeapAllocator_setSize
 

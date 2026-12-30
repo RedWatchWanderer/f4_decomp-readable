@@ -216,8 +216,8 @@ struct BSFadeNode
 };
 
 // Resizes the element array.
-void BSFadeNode::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t newSize)
+void BSFadeNode::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t aSize)
 {
-    items.SetSize(newSize);
+    items.SetSize(aSize);
 }
 }   // namespace ns_BSFadeNode_SetMergedGeomBoundArrayAllocSize

@@ -22,20 +22,20 @@ extern const float fCombatCoverMinimumActiveRange_uValue_str;
 void CombatAIFormulas_CalcActiveOptimalRanges(Actor* source, void* context, CombatRange* values);
 
 // Maps the source's two values to a range: the upper end is clamped to [0, limit], the lower end to [minimum, upper].
-void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* context, CombatRange& range)
+void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* arTargetLocation, CombatRange& arCoverRange)
 {
     if (source->pCombatController) {
         CombatRange values = {0.0f, 0.0f};
-        CombatAIFormulas_CalcActiveOptimalRanges(source, context, &values);
+        CombatAIFormulas_CalcActiveOptimalRanges(source, arTargetLocation, &values);
         float limit = source->pCombatController->pCombatInventory->fMaxRange;
         float upper = values.fMaxRange * fCombatCoverActiveRangeMultMax_uValue_str + fCombatCoverActiveRangeOffsetMax_uValue_str;
         upper = upper > 0.0f ? upper : 0.0f;
         upper = upper < limit ? upper : limit;
-        range.fMaxRange = upper;
+        arCoverRange.fMaxRange = upper;
         float lower = values.fMinRange * fCombatCoverActiveRangeMultMin_uValue_str + fCombatCoverActiveRangeOffsetMin_uValue_str;
         lower = lower > fCombatCoverMinimumActiveRange_uValue_str ? lower : fCombatCoverMinimumActiveRange_uValue_str;
         lower = lower < upper ? lower : upper;
-        range.fMinRange = lower;
+        arCoverRange.fMinRange = lower;
     }
 }
 

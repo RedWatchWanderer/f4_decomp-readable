@@ -27,20 +27,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x1418a6170
-void hkbLodUtils::computeFullPoseModelFromPartialPoseLocal(const hkQsTransformf* partialPoseLocal,
-    int numBonesInPartialPose, const hkaSkeleton* skeleton, const hkbGeneratorPartitionInfo& partitionInfo,
-    const float* boneWeights, hkQsTransformf* fullPoseModel)
+void hkbLodUtils::computeFullPoseModelFromPartialPoseLocal(const hkQsTransformf* poseLocal,
+    int numPoseLocal, const hkaSkeleton* skeleton, const hkbGeneratorPartitionInfo& partitionInfo,
+    const float* boneWeights, hkQsTransformf* poseModelOut)
 {
     const int numBones = skeleton->m_bones.getSize();
-    if (numBones == numBonesInPartialPose && 1.0f == boneWeights[numBones]) {
+    if (numBones == numPoseLocal && 1.0f == boneWeights[numBones]) {
         hkaSkeletonUtils::transformLocalPoseToModelPose(numBones, skeleton->m_parentIndices.begin(),
-            partialPoseLocal, fullPoseModel);
+            poseLocal, poseModelOut);
     } else {
         hkQsTransformf* fullPoseLocal = hkAllocateStack<hkQsTransformf>(numBones);
-        initPoseFromPartialPoseLocal(partialPoseLocal, numBonesInPartialPose, boneWeights, skeleton, partitionInfo,
+        initPoseFromPartialPoseLocal(poseLocal, numPoseLocal, boneWeights, skeleton, partitionInfo,
             fullPoseLocal, numBones);
         hkaSkeletonUtils::transformLocalPoseToModelPose(numBones, skeleton->m_parentIndices.begin(),
-            fullPoseLocal, fullPoseModel);
+            fullPoseLocal, poseModelOut);
         hkDeallocateStack(fullPoseLocal, numBones);
     }
 }

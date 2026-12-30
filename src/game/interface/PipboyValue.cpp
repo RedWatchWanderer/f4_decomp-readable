@@ -74,13 +74,13 @@ public:
     void PipboyValue_SerializeChanges(Stream** stream);
 };
 
-void PipboyValue::PipboyValue_SerializeChanges(Stream** stream)
+void PipboyValue::PipboyValue_SerializeChanges(Stream** arSerializer)
 {
     union { uint8_t byte; uint32_t word; } tmp;
     tmp.byte = GetType();
-    BSByteBuffer_Write(*stream, &tmp, 1);
+    BSByteBuffer_Write(*arSerializer, &tmp, 1);
     tmp.word = id;
-    BSByteBuffer_Write(*stream, &tmp, 4);
+    BSByteBuffer_Write(*arSerializer, &tmp, 4);
     dirty = 0;
 }
 }   // namespace ns_PipboyValue_SerializeChanges

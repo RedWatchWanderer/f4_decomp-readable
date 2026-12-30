@@ -218,22 +218,22 @@ public:
 
 // src: PC_PDB_2019 0x141782e50
 int hknpConvexCompositeCollisionDetector::queryAabbWithNmp(
-    hknpCollisionQueryContext* context, const hknpAabbQuery& query, const hknpShapeQueryInfo& queryInfo,
-    const hknpShape& targetShape, const hknpShapeQueryInfo& targetInfo, const hknpQueryFilterData& targetFilterData,
-    hkArray<hkUint32>* hits, hkAabb* __restrict nmp, hknpQueryAabbTimers* __restrict timers)
+    hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape& targetShape, const hknpShapeQueryInfo& targetShapeInfo, const hknpQueryFilterData& targetShapeFilterData,
+    hkArray<hkUint32>* hitLeafs, hkAabb* __restrict nmpInOut, hknpQueryAabbTimers* __restrict collideTimers)
 {
     {
-        hknpQueryAabbTimers::Scope queryTimer(&timers->m_query);
-        hknpQueryAabbNmpUtil::resetNmp(nmp);
-        targetShape.queryAabbImpl(context, query, queryInfo, targetFilterData, targetInfo, hits, nmp);
+        hknpQueryAabbTimers::Scope queryTimer(&collideTimers->m_query);
+        hknpQueryAabbNmpUtil::resetNmp(nmpInOut);
+        targetShape.queryAabbImpl(queryContext, query, queryShapeInfo, targetShapeFilterData, targetShapeInfo, hitLeafs, nmpInOut);
     }
 
-    const int numHits = hits->getSize();
-    timers->m_numHits += numHits;
+    const int numHits = hitLeafs->getSize();
+    collideTimers->m_numHits += numHits;
 
     {
-        hknpQueryAabbTimers::Scope sortTimer(&timers->m_sort);
-        hkAlgorithm::explicitStackQuickSort(hits->begin(), numHits);
+        hknpQueryAabbTimers::Scope sortTimer(&collideTimers->m_sort);
+        hkAlgorithm::explicitStackQuickSort(hitLeafs->begin(), numHits);
     }
     return numHits;
 }

@@ -42,9 +42,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatTargetSelector_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool CombatTargetSelector_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -60,10 +60,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTargetSelector_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatTargetSelector_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -100,14 +100,14 @@ struct CombatTargetSelector {
     CombatTargetSelector(void* arg, int value);
 };
 
-CombatTargetSelector::CombatTargetSelector(void* arg, int value) {
+CombatTargetSelector::CombatTargetSelector(void* apCombatController, int aePriority) {
     vtable = (void*)&NiRefObject_vftable;
     refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    field10 = arg;
+    field10 = apCombatController;
     SetVTable(&vtable, (void*)&CombatTargetSelector_vftable, this);
     field18 = 0;
-    field1C = value;
+    field1C = aePriority;
     field20 = 1;
     CombatController_AddTargetSelector(field10, this);
 }
@@ -171,20 +171,20 @@ void* TESObjectREFR_GetSpace(void* p);
 void* TESObjectREFR_GetLocationEncounterZone(Target* p);
 bool CombatUtilities_CheckEncounterZoneBoundary(Actor* s, void* p);
 
-bool CombatTargetSelector_IsValidTarget(Actor* src, Target* target)
+bool CombatTargetSelector_IsValidTarget(Actor* apAttacker, Target* apTarget)
 {
-    if (target) {
-        CombatController* inner = src->pCombatController;
+    if (apTarget) {
+        CombatController* inner = apAttacker->pCombatController;
         void* arg = inner->pCombatGroup;
         if (CombatGroup_CheckTargetValid(arg)) {
             if (bEncounterZoneTargetRestrict_uValue_str) {
-                void* left = TESObjectREFR_GetSpace(src);
-                void* right = TESObjectREFR_GetSpace(target);
-                if (left != right && !CombatUtilities_CheckEncounterZoneBoundary(src, TESObjectREFR_GetLocationEncounterZone(target)))
+                void* left = TESObjectREFR_GetSpace(apAttacker);
+                void* right = TESObjectREFR_GetSpace(apTarget);
+                if (left != right && !CombatUtilities_CheckEncounterZoneBoundary(apAttacker, TESObjectREFR_GetLocationEncounterZone(apTarget)))
                     return false;
             }
-            unsigned char bit = (unsigned char)(src->m_uFlags >> 26);
-            if ((bit & 1) && target->vtable->canMatch(target))
+            unsigned char bit = (unsigned char)(apAttacker->m_uFlags >> 26);
+            if ((bit & 1) && apTarget->vtable->canMatch(apTarget))
                 return false;
             return true;
         }
@@ -320,13 +320,13 @@ void CombatFlagsT_int_LoadGame(void* field, BGSLoadFormBuffer* buffer);
 
 // src: reasoned name (loads the saved fields after the base data: clears the cached target, reads its form id, a
 // 32-bit value and the trailing member)
-void CombatTargetSelector_LoadGame(CombatTargetSelector* data, BGSLoadFormBuffer* buffer)
+void CombatTargetSelector_LoadGame(CombatTargetSelector* data, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(data, buffer);
+    CombatObjectT_LoadGame_CombatObject(data, apLoadGameBuffer);
     data->pCombatController = nullptr;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &data->hTarget);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &data->ePriority, 4, 4);
-    CombatFlagsT_int_LoadGame(data->value20, buffer);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->ePriority, 4, 4);
+    CombatFlagsT_int_LoadGame(data->value20, apLoadGameBuffer);
 }
 }   // namespace ns_CombatTargetSelector_LoadGame
 
@@ -388,18 +388,18 @@ void CombatController_AddTargetSelector(void*, void*, int);
 void CombatPtr_ctor(void*, void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard();
 
-void* CombatTargetSelectorStandard_ctor(CombatTargetSelectorStandard* apArg1, CombatController* apArg2, int apArg3)
+void* CombatTargetSelectorStandard_ctor(CombatTargetSelectorStandard* apArg1, CombatController* apCombatController, int aePriority)
 {
     StackObj20 tmp;
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
-    apArg1->pCombatController = apArg2;
+    apArg1->pCombatController = apCombatController;
     (&apArg1->m0)[0] = CombatTargetSelector_vftable;
     apArg1->hTarget = 0;
-    apArg1->ePriority = apArg3;
+    apArg1->ePriority = aePriority;
     apArg1->Flags = 1;
-    CombatController_AddTargetSelector((&apArg1->pCombatController)[0], apArg1, apArg3);
+    CombatController_AddTargetSelector((&apArg1->pCombatController)[0], apArg1, aePriority);
     (&apArg1->m0)[0] = CombatTargetSelectorStandard_vftable;
     apArg1->UpdateTimer_fStartTime = 0xff7fffff;
     apArg1->UpdateTimer_fTargetTime = 0xff7fffff;
@@ -496,10 +496,10 @@ void CombatTargetSelector_SaveGame(CombatTargetSelectorStandard* owner, Arg* arg
 void AITimer_SaveGame(AITimer* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void CombatTargetSelectorStandard::CombatTargetSelectorStandard_SaveGame(Arg* arg)
+void CombatTargetSelectorStandard::CombatTargetSelectorStandard_SaveGame(Arg* apSaveGameBuffer)
 {
-    CombatTargetSelector_SaveGame(this, arg);
-    AITimer_SaveGame(&UpdateTimer, arg);
+    CombatTargetSelector_SaveGame(this, apSaveGameBuffer);
+    AITimer_SaveGame(&UpdateTimer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatTargetSelectorStandard_SaveGame
 
@@ -533,14 +533,14 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void CombatFlagsT_int_LoadGame(void*, unsigned __int64);
 void AITimer_LoadGame(void*, unsigned __int64);
 
-void CombatTargetSelectorStandard_LoadGame(CombatTargetSelectorStandard* apThis, unsigned __int64 auiArg1)
+void CombatTargetSelectorStandard_LoadGame(CombatTargetSelectorStandard* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	CombatObjectT_LoadGame_CombatObject();
 	apThis->pCombatController = 0;
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hTarget);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k1c, 4, 4);
-	CombatFlagsT_int_LoadGame(&apThis->k20, auiArg1);
-	AITimer_LoadGame(&apThis->k28, auiArg1);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hTarget);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k1c, 4, 4);
+	CombatFlagsT_int_LoadGame(&apThis->k20, apLoadGameBuffer);
+	AITimer_LoadGame(&apThis->k28, apLoadGameBuffer);
 }
 }   // namespace ns_CombatTargetSelectorStandard_LoadGame
 
@@ -731,10 +731,10 @@ struct Result0
 
 Result0* Actor_GetActorHandle(unsigned __int64, void*);
 
-Result0* CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTargetAddedEvent& apArg1)
+Result0* CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTargetAddedEvent& arEvent)
 {
 	Local8 kLocal8;
-	Result0* actorHandle = Actor_GetActorHandle(apArg1.pUnreachableTarget, &kLocal8);
+	Result0* actorHandle = Actor_GetActorHandle(arEvent.pUnreachableTarget, &kLocal8);
 	if (actorHandle->u0 == hTarget)
 	{
 	UpdateTimer_fTargetTime = 0xbf800000;
@@ -778,10 +778,10 @@ public:
     TargetHandle target;    // 0x30
 };
 
-CombatTargetSelectorPreferred::CombatTargetSelectorPreferred(void* owner, TargetSource* source, uint32_t flags)
-    : CombatTargetSelectorBase_CombatTargetSelectorStandard_ctor(owner, flags)
+CombatTargetSelectorPreferred::CombatTargetSelectorPreferred(void* apCombatController, TargetSource* apPreferredTarget, uint32_t aePriority)
+    : CombatTargetSelectorBase_CombatTargetSelectorStandard_ctor(apCombatController, aePriority)
 {
-    target = source->Actor_GetActorHandle();
+    target = apPreferredTarget->Actor_GetActorHandle();
 }
 }   // namespace ns_CombatTargetSelectorPreferred_ctor
 
@@ -829,15 +829,15 @@ void CombatTargetSelector_SaveGame(CombatTargetSelectorPreferred* selector, Pref
 
 // src: RTTI (slot 3 of CombatTargetSelectorPreferred's vtable); the function's name is not known. Saves the base
 // selector, the member at +0x28, then the preferred target (looked up from its handle).
-void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* object, PreferredSaveBuffer* buffer)
+void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* object, PreferredSaveBuffer* apSaveGameBuffer)
 {
-    CombatTargetSelector_SaveGame(object, buffer);
-    AITimer_SaveGame(object->unk28, buffer);
+    CombatTargetSelector_SaveGame(object, apSaveGameBuffer);
+    AITimer_SaveGame(object->unk28, apSaveGameBuffer);
     PreferrededReferencePointer target;
     target.object = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(PreferredRefHandle(object->hPreferredTarget), target);
     PreferrededReference* reference = target.object;
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reference, 0);
     // the NiPointer's release
     if (reference) {
         PreferredHandleRefObject* ref = &reference->handleRef;
@@ -874,15 +874,15 @@ void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorPreferred* selector
 // src: RTTI (slot 4 of CombatTargetSelectorPreferred's vtable); the function's name is not known. Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the members at +0x20 and +0x28 and the form ID
 // at +0x30.
-void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* buffer)
+void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(selector, buffer);
+    CombatObjectT_LoadGame_CombatObject(selector, apLoadGameBuffer);
     selector->pCombatController = 0;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->hTarget);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->ePriority, 4, 4);
-    CombatFlagsT_int_LoadGame(selector->unk20, buffer);
-    AITimer_LoadGame(selector->unk28, buffer);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->hPreferredTarget);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->ePriority, 4, 4);
+    CombatFlagsT_int_LoadGame(selector->unk20, apLoadGameBuffer);
+    AITimer_LoadGame(selector->unk28, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hPreferredTarget);
 }
 }   // namespace ns_CombatTargetSelectorPreferred_LoadGame
 
@@ -919,10 +919,10 @@ struct CombatTargetSelectorPreferred
 };
 
 // The base value, with a bonus when it is positive enough and the id is this object's.
-float CombatTargetSelectorPreferred::CombatTargetSelectorPreferred_CalculateTargetScore(void* a, const uint32_t* other)
+float CombatTargetSelectorPreferred::CombatTargetSelectorPreferred_CalculateTargetScore(void* apAttacker, const uint32_t* apCombatTarget)
 {
-    float value = CombatTargetSelectorStandard_CalculateTargetScore(this, a, other);
-    if (value > real_ff7fffff && *other == hPreferredTarget)
+    float value = CombatTargetSelectorStandard_CalculateTargetScore(this, apAttacker, apCombatTarget);
+    if (value > real_ff7fffff && *apCombatTarget == hPreferredTarget)
     {
         value += fCombatTargetSelectorScorePreferredTarget_uValue_str;
     }
@@ -953,14 +953,14 @@ struct CombatTargetSelectorFixed {
     CombatTargetSelectorFixed(void* o, void* arg3, int idx);
 };
 
-CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* o, void* arg3, int idx)
+CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int idx)
 {
     int zero = 0;
     void** vt = &this->vftable;
     *vt = NiRefObject_vftable;
     this->refCount = zero;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    this->owner = o;
+    this->owner = apCombatController;
     vt = &this->vftable;
     *vt = CombatTargetSelector_vftable;
     this->value = zero;
@@ -969,7 +969,7 @@ CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* o, void* arg3, int id
     CombatController_AddTargetSelector(this->owner, this);
     int initialValue;
     this->vftable = CombatTargetSelectorFixed_vftable;
-    int* result = Actor_GetActorHandle(arg3, &initialValue);
+    int* result = Actor_GetActorHandle(apTarget, &initialValue);
     this->value = *result;
 }
 }   // namespace ns_CombatTargetSelectorFixed_ctor
@@ -1001,13 +1001,13 @@ void CombatTargetSelectorFixed::Update()
     uint8_t *v3;
     bool v4;
     uint32_t home_8;
-    uint8_t *s18 [2];
+    uint8_t *sptarget [2];
 
     home_8 = *(uint32_t *)(self + 0x18);
-    s18[0] = (uint8_t *)0x0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)s18);
-    v3 = s18[0];
-    v4 = ((CombatGroup *)(acc_0x40_0((uint8_t *)(*(int64_t *)(self + 0x10)))))->CheckTargetValid((Actor *)(s18[0]));
+    sptarget[0] = (uint8_t *)0x0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)sptarget);
+    v3 = sptarget[0];
+    v4 = ((CombatGroup *)(acc_0x40_0((uint8_t *)(*(int64_t *)(self + 0x10)))))->CheckTargetValid((Actor *)(sptarget[0]));
     if (!v4) {
         *(uint32_t *)(self + 0x20) = *(uint32_t *)(self + 0x20) | 2;
     }
@@ -1076,11 +1076,11 @@ void CombatTargetSelector_SaveGame(CombatTargetSelectorRandom* selector, BGSSave
 
 // src: RTTI (slot 3 of CombatTargetSelectorRandom's vtable); the function's name is not known. Saves the base
 // selector, then its two floats at +0x30 and +0x34.
-void CombatTargetSelectorRandom_SaveGame(CombatTargetSelectorRandom* selector, BGSSaveGameBuffer* buffer)
+void CombatTargetSelectorRandom_SaveGame(CombatTargetSelectorRandom* selector, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    CombatTargetSelector_SaveGame(selector, buffer);
-    TargetSelectorWrite(buffer, selector->Chance);
-    TargetSelectorWrite(buffer, selector->Interval);
+    CombatTargetSelector_SaveGame(selector, apSaveGameBuffer);
+    TargetSelectorWrite(apSaveGameBuffer, selector->Chance);
+    TargetSelectorWrite(apSaveGameBuffer, selector->Interval);
 }
 }   // namespace ns_CombatTargetSelectorRandom_SaveGame
 
@@ -1108,15 +1108,15 @@ void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorRandom* selector, S
 
 // src: RTTI (slot 4 of CombatTargetSelectorRandom's vtable); the function's name is not known. Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the member at +0x20 and the floats at +0x30/+0x34.
-void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* buffer)
+void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_LoadGame_CombatObject(selector, buffer);
+    CombatObjectT_LoadGame_CombatObject(selector, apLoadGameBuffer);
     selector->pCombatController = 0;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->hTarget);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->ePriority, 4, 4);
-    CombatFlagsT_int_LoadGame(selector->unk20, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->Chance, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->Interval, 4, 4);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->ePriority, 4, 4);
+    CombatFlagsT_int_LoadGame(selector->unk20, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->Chance, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->Interval, 4, 4);
 }
 }   // namespace ns_CombatTargetSelectorRandom_LoadGame
 
@@ -1141,10 +1141,10 @@ namespace ns_CombatTargetSelector_lambda_58af1f00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatTargetSelector_lambda_58af1f00_operator_call(unsigned int* apValue, void** appObject)
+bool CombatTargetSelector_lambda_58af1f00_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatTargetSelector_lambda_58af1f00_operator_call
@@ -1154,10 +1154,10 @@ namespace ns_CombatTargetSelector_lambda_27d590f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatTargetSelector_lambda_27d590f8_operator_call(unsigned int* apValue, void** appObject)
+bool CombatTargetSelector_lambda_27d590f8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatTargetSelector_lambda_27d590f8_operator_call
@@ -1168,9 +1168,9 @@ namespace ns_CombatTargetSelector_lambda_92b5e963_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatTargetSelector_lambda_92b5e963_operator_call(void*, void** handle)
+bool CombatTargetSelector_lambda_92b5e963_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatTargetSelector_lambda_92b5e963_operator_call
@@ -1180,9 +1180,9 @@ namespace ns_CombatTargetSelector_lambda_92b5e963_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatTargetSelector_lambda_92b5e963_helper_func_cdecl(void* entry)
+bool CombatTargetSelector_lambda_92b5e963_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatTargetSelector_lambda_92b5e963_helper_func_cdecl
@@ -1194,10 +1194,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTargetSelector_lambda_7c97d870_operator_call(void* context, ManagedObject* const& object)
+bool CombatTargetSelector_lambda_7c97d870_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1214,10 +1214,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTargetSelector_lambda_7c97d870_helper_func_cdecl(ManagedObject* const& object)
+bool CombatTargetSelector_lambda_7c97d870_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1259,9 +1259,9 @@ struct Target {
 Target* CombatPtr_GetObjectA(void* self);
 uint32_t* Actor_GetActorHandle(void* key, uint32_t* out);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* self, CombatUnreachableTargetAddedEvent* arg)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* arObjectPtr, CombatUnreachableTargetAddedEvent* arg)
 {
-    Target* t = CombatPtr_GetObjectA(self);
+    Target* t = CombatPtr_GetObjectA(arObjectPtr);
     uint32_t tmp;
     if (*Actor_GetActorHandle(arg->pUnreachableTarget, &tmp) == t->id)
         t->value = -1.0f;
@@ -1550,11 +1550,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorPreferred(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorPreferred(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_CombatTargetSelectorPreferred;
     return this;
 }
@@ -1654,11 +1654,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorStandard(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorStandard(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatTargetSelectorStandard;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_CombatTargetSelectorStandard;
     return this;
 }
@@ -1727,11 +1727,11 @@ void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const un
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>, ...>
 // (constructor): registers the factory under its key with the combat object factory manager.
-const void** AutoRegisterFactory_CombatTargetSelectorPreferred(const void** factory, const unsigned int& key)
+const void** AutoRegisterFactory_CombatTargetSelectorPreferred(const void** factory, const unsigned int& aIdentifier)
 {
     *factory = &AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
     const void* self = factory;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, aIdentifier, &self);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred
@@ -1762,11 +1762,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatTargetSelectorRandom(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatTargetSelectorRandom(const Key& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatTargetSelectorRandom;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom

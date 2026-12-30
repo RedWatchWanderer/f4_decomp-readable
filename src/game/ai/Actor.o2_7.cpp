@@ -57,12 +57,12 @@ NiPoint3A Actor::GetUnderWaterLocationOnReference() const {
     if (ShouldBeRagdolled() && pCurrentProcess) {
         const bhkNPCollisionObject* poseBound = pCurrentProcess->GetPoseBound();
         if (poseBound) {
-            hkAabb bounds;
-            if (poseBound->GetAabb(bounds)) {
+            hkAabb ragdollPoseAABB;
+            if (poseBound->GetAabb(ragdollPoseAABB)) {
                 hkVector4 center;
                 hkVector4 halfExtents;
-                bounds.getCenter(center);
-                bounds.getHalfExtents(halfExtents);
+                ragdollPoseAABB.getCenter(center);
+                ragdollPoseAABB.getHalfExtents(halfExtents);
                 hkSimdReal zero;
                 zero.setZero();
                 halfExtents.setComponent(0, zero);

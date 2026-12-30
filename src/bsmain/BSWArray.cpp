@@ -251,12 +251,12 @@ inline BSWArray* DynamicCast(BSWArray* owner)
     return HasEntry(owner) ? owner : 0;
 }
 
-BSWArray* BSWArray_Find(NiObjectNET* object)
+BSWArray* BSWArray_Find(NiObjectNET* apObject)
 {
     BSWArray* result = 0;
 
-    if (object)
-        result = DynamicCast(NiObjectNET_GetExtraData(object, &BSWArray_TagS));
+    if (apObject)
+        result = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSWArray_TagS));
 
     return result;
 }

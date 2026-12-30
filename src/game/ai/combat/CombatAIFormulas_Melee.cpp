@@ -13,10 +13,10 @@ namespace ns_CombatAIFormulas_Melee_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Melee_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Melee_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Melee_lambda_3917b636_operator_call
@@ -28,10 +28,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_Melee_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatAIFormulas_Melee_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -317,13 +317,13 @@ bool CombatUtilities_IsActorUsingMagic(CombatActor* actor);
 float CombatAIFormulas_Interpolate(float score, float threshold, float scale);
 float CombatUtilities_CalculateMeleeAttackRange(CombatActor* actor, CombatPath* path);
 
-float CombatAIFormulas_CalcBlockStartDistance(CombatPath* path, CombatActor* actor)
+float CombatAIFormulas_CalcBlockStartDistance(CombatPath* apActor, CombatActor* apTarget)
 {
-    float score = CombatAIFormulas_CalcDefensiveMult(path);
-    if (CombatUtilities_IsActorUsingMagic(actor))
+    float score = CombatAIFormulas_CalcDefensiveMult(apActor);
+    if (CombatUtilities_IsActorUsingMagic(apTarget))
         score = 0.0f;
     const float adjustedScore = CombatAIFormulas_Interpolate(score, fCombatBlockStartDistanceMin_uValue_str, fCombatBlockStartDistanceMax_uValue_str);
-    return CombatUtilities_CalculateMeleeAttackRange(actor, path) + adjustedScore;
+    return CombatUtilities_CalculateMeleeAttackRange(apTarget, apActor) + adjustedScore;
 }
 }   // namespace ns_CombatAIFormulas_CalcBlockStartDistance
 
@@ -337,14 +337,14 @@ extern "C" float CombatUtilities_CalculateMeleeAttackRange(void* self, void* oth
 extern "C" float fCombatBlockStopDistanceMax_uValue_str;
 extern "C" float fCombatBlockStopDistanceMin_uValue_str;
 
-extern "C" float CombatAIFormulas_CalcBlockStopDistance(Actor* self, Actor* other)
+extern "C" float CombatAIFormulas_CalcBlockStopDistance(Actor* apActor, Actor* apTarget)
 {
-    float f = CombatAIFormulas_CalcDefensiveMult(self);
-    if (CombatUtilities_IsActorUsingMagic(other)) {
+    float f = CombatAIFormulas_CalcDefensiveMult(apActor);
+    if (CombatUtilities_IsActorUsingMagic(apTarget)) {
         f = 0.0f;
     }
     float lerped = CombatAIFormulas_Interpolate(f, fCombatBlockStopDistanceMin_uValue_str, fCombatBlockStopDistanceMax_uValue_str);
-    float result = CombatUtilities_CalculateMeleeAttackRange(other, self);
+    float result = CombatUtilities_CalculateMeleeAttackRange(apTarget, apActor);
     return result + lerped;
 }
 }   // namespace ns_CombatAIFormulas_CalcBlockStopDistance
@@ -406,10 +406,10 @@ struct Actor
     float CombatAIFormulas_CalcBashChanceMult(void* a_target);
 };
 
-float Actor::CombatAIFormulas_CalcOffensiveBashChance(void* a_target)
+float Actor::CombatAIFormulas_CalcOffensiveBashChance(void* apTarget)
 {
-    float modifier = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(a_target), fCombatOffensiveBashChanceMin_uValue_str, fCombatOffensiveBashChanceMax_uValue_str);
-    return CombatAIFormulas_CalcBashChanceMult(a_target) * modifier;
+    float modifier = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(apTarget), fCombatOffensiveBashChanceMin_uValue_str, fCombatOffensiveBashChanceMax_uValue_str);
+    return CombatAIFormulas_CalcBashChanceMult(apTarget) * modifier;
 }
 }   // namespace ns_CombatAIFormulas_CalcOffensiveBashChance
 
@@ -464,10 +464,10 @@ namespace ns_CombatAIFormulas_Melee_lambda_184be67c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Melee_lambda_184be67c_operator_call
@@ -489,9 +489,9 @@ namespace ns_CombatAIFormulas_Melee_lambda_c82bbf1d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatAIFormulas_Melee_lambda_c82bbf1d_operator_call(void*, void** handle)
+bool CombatAIFormulas_Melee_lambda_c82bbf1d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAIFormulas_Melee_lambda_c82bbf1d_operator_call
@@ -501,9 +501,9 @@ namespace ns_CombatAIFormulas_Melee_lambda_c82bbf1d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatAIFormulas_Melee_lambda_c82bbf1d_helper_func_cdecl(void* entry)
+bool CombatAIFormulas_Melee_lambda_c82bbf1d_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAIFormulas_Melee_lambda_c82bbf1d_helper_func_cdecl
@@ -515,10 +515,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_Melee_lambda_d1e88cbc_operator_call(void* context, ManagedObject* const& object)
+bool CombatAIFormulas_Melee_lambda_d1e88cbc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -535,10 +535,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_Melee_lambda_d1e88cbc_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAIFormulas_Melee_lambda_d1e88cbc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

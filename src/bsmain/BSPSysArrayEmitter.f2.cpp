@@ -46,25 +46,25 @@ extern float BSRandom_Float0To1();
 extern const NiPoint3 NiPoint3_ZERO;
 
 // src: RTTI identifies BSPSysArrayEmitter on the calling path.
-void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, NiAVObject* object,
-                             NiPoint3& position, NiPoint3& direction)
+void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, NiAVObject* pObject,
+                             NiPoint3& arPos, NiPoint3& arVel)
 {
-    if (object) {
-        const NiAVObject* parent = object->parent;
+    if (pObject) {
+        const NiAVObject* parent = pObject->parent;
         if (emitter.mode != 1 && parent) {
-            position = object->world.translation - parent->world.translation;
-            position = position * BSRandom_Float0To1() + parent->world.translation;
+            arPos = pObject->world.translation - parent->world.translation;
+            arPos = arPos * BSRandom_Float0To1() + parent->world.translation;
             if (emitter.target) {
                 float scale = emitter.target->world.scale;
                 if (scale != 1.0f && scale != 0.0f)
-                    position *= 1.0f / scale;
+                    arPos *= 1.0f / scale;
             }
         } else {
-            position = object->world.translation;
+            arPos = pObject->world.translation;
             if (emitter.mode == 1)
-                direction = object->world.rotation.rotate(direction);
+                arVel = pObject->world.rotation.rotate(arVel);
         }
     } else {
-        position = NiPoint3_ZERO;
+        arPos = NiPoint3_ZERO;
     }
 }

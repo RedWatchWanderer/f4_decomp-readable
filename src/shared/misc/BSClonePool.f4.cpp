@@ -529,9 +529,9 @@ uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown
 {
     uint32_t uiCount = aspPool->kInUse.size + aspPool->kAvailable.size;
     while (uiCount < aspPool->uiPoolSize) {
-        NiCloningProcess kCloning;
+        NiCloningProcess process;
         Unknown_Pool* pPool = aspPool.pObject;
-        pPool->kAvailable.Add(pPool->spSource->Clone(kCloning));
+        pPool->kAvailable.Add(pPool->spSource->Clone(process));
         ++uiCount;
     }
     return 1;
@@ -623,19 +623,19 @@ struct ScatterTableBase {
 };
 
 // src: PC_PDB_2019 0x1401cafe0
-void ScatterTableBase::KillTable(Callback fn, bool freeMem) {
+void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     ScatterEntry* cur = entries;
     if (cur) {
         uint32_t rem = capacity;
         while (rem) {
             --rem;
             if (cur->next) {
-                fn(cur->key, cur->value);
+                aFunctor(cur->key, cur->value);
                 cur->~ScatterEntry();
             }
             ++cur;
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSFree(entries);
             capacity = 0;
             entries = 0;

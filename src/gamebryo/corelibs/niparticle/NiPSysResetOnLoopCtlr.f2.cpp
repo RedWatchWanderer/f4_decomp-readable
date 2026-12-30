@@ -32,14 +32,14 @@ struct NiPSysResetOnLoopCtlr {
 };
 
 // Resets the loop controller when the time wraps.  src: reasoned name
-void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, float* time)
+void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, float* UpdateData)
 {
     self->m_uFlags &= 0xfff9;
 
     if (self->m_pkTarget == NULL)
         return;
 
-    if (NiTimeController_DontDoUpdate(self, *time))
+    if (NiTimeController_DontDoUpdate(self, *UpdateData))
         return;
 
     if (real_ff7fffff == self->m_fLastScaledTime)

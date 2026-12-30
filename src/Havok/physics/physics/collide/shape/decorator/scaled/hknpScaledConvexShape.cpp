@@ -73,7 +73,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1416df4c0
-void hknpScaledConvexShapeBase::calcAabb(const hkTransformf &transform, hkAabb &bounds) const {
+void hknpScaledConvexShapeBase::calcAabb(const hkTransformf &transform, hkAabb &aabbOut) const {
   hkVector4f localMin;
   localMin.setConstant<HK_QUADREAL_MAX>();
   hkVector4f localMax;
@@ -125,9 +125,9 @@ void hknpScaledConvexShapeBase::calcAabb(const hkTransformf &transform, hkAabb &
   hkVector4f maximum = worldCenter;
   maximum.add(positive);
   negative.add(worldCenter);
-  bounds.m_max = maximum;
-  bounds.m_min = negative;
-  bounds.expandBy(hkSimdFloat32::fromFloat(m_convexRadius));
+  aabbOut.m_max = maximum;
+  aabbOut.m_min = negative;
+  aabbOut.expandBy(hkSimdFloat32::fromFloat(m_convexRadius));
 }
 }   // namespace ns_hknpScaledConvexShapeBase_calcAabb
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -565,7 +565,7 @@ public:
     virtual int getLeafShapes(const int* shapes, int numShapes, hknpShapeCollector* collector) const;
 };
 
-int hknpScaledConvexShapeBase::getLeafShapes(const int* shapes, int numShapes,
+int hknpScaledConvexShapeBase::getLeafShapes(const int* keys, int numKeys,
                                              hknpShapeCollector* collector) const
 {
     collector->m_flags &= ~8u;
@@ -610,12 +610,12 @@ public:
                                 hknpCollisionQueryCollector* collector) const;
 };
 
-void hknpScaledConvexShapeBase::queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                               const hknpQueryFilterData& filterData,
-                                               const hknpShapeQueryInfo& queryInfo,
+void hknpScaledConvexShapeBase::queryPointImpl(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query,
+                                               const hknpQueryFilterData& targetShapeFilterData,
+                                               const hknpShapeQueryInfo& targetShapeInfo,
                                                hknpCollisionQueryCollector* collector) const
 {
-    hknpShapeUtil::queryPointUsingSphereShape(context, query, this, filterData, queryInfo, collector);
+    hknpShapeUtil::queryPointUsingSphereShape(queryContext, query, this, targetShapeFilterData, targetShapeInfo, collector);
 }
 }   // namespace ns_hknpScaledConvexShapeBase_queryPointImpl
 
@@ -677,8 +677,8 @@ void hknpScaledConvexShapeBase::queryAabbImpl(hknpCollisionQueryContext* queryCo
     const hknpShapeQueryInfo& targetShapeInfo,
     hkArray<hkUint32, hkContainerHeapAllocator>* hits, hkAabb* nmpInOut) const
 {
-    FilterInput targetSide;
-    FilterInput querySide;
+    FilterInput shapeFilterInputB;
+    FilterInput shapeFilterInputA;
     hkAabb targetAabb;
     calcAabb(g_vectorfConstants_29_m128_f32_0, targetAabb);
 
@@ -691,25 +691,25 @@ void hknpScaledConvexShapeBase::queryAabbImpl(hknpCollisionQueryContext* queryCo
     Dispatcher* dispatcher = *(Dispatcher**)&query;
     if (!dispatcher) goto appendHit;
 
-    querySide.m_materialId = *(const hkUint16*)((const char*)&query + 8);
-    querySide.m_collisionFilterInfo = *(const hkUint32*)((const char*)&query + 0xc);
-    querySide.m_userData = *(const hkUint64*)((const char*)&query + 0x10);
-    querySide.m_body = *(const hkUint64*)&queryShapeInfo;
-    querySide.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
-    querySide.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
-    querySide.m_shapeKeyPath = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
-    querySide.m_shape = 0;
+    shapeFilterInputA.m_materialId = *(const hkUint16*)((const char*)&query + 8);
+    shapeFilterInputA.m_collisionFilterInfo = *(const hkUint32*)((const char*)&query + 0xc);
+    shapeFilterInputA.m_userData = *(const hkUint64*)((const char*)&query + 0x10);
+    shapeFilterInputA.m_body = *(const hkUint64*)&queryShapeInfo;
+    shapeFilterInputA.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
+    shapeFilterInputA.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
+    shapeFilterInputA.m_shapeKeyPath = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
+    shapeFilterInputA.m_shape = 0;
 
-    targetSide.m_materialId = targetShapeFilterData.m_materialId;
-    targetSide.m_collisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
-    targetSide.m_userData = targetShapeFilterData.m_userData;
-    targetSide.m_body = *(const hkUint64*)&targetShapeInfo;
-    targetSide.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
-    targetSide.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
-    targetSide.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
-    targetSide.m_shape = this;
+    shapeFilterInputB.m_materialId = targetShapeFilterData.m_materialId;
+    shapeFilterInputB.m_collisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+    shapeFilterInputB.m_userData = targetShapeFilterData.m_userData;
+    shapeFilterInputB.m_body = *(const hkUint64*)&targetShapeInfo;
+    shapeFilterInputB.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
+    shapeFilterInputB.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
+    shapeFilterInputB.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
+    shapeFilterInputB.m_shape = this;
 
-    if (!dispatcher->queryAabb(5, true, querySide, targetSide))
+    if (!dispatcher->queryAabb(5, true, shapeFilterInputA, shapeFilterInputB))
         return;
 
 appendHit:
@@ -954,8 +954,8 @@ struct hknpShapeUtil {
 };
 
 // src: PC_PDB_2019 0x1416e28a0
-void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& config,
-                                                    hkDiagonalizedMassProperties& massProperties) const
+void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& massConfig,
+                                                    hkDiagonalizedMassProperties& massPropertiesOut) const
 {
     const hknpConvexShape* child = static_cast<const hknpConvexShape*>(m_childShape);
     const int capacity = getNumberOfSupportVertices();
@@ -963,8 +963,8 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& config,
     const hkcdVertex* vertices = getSupportVertices(buffer, getNumberOfSupportVertices());
     const int numVertices = hknpConvexShapeUtil::getNumberOfUniqueVertices(child);
     hkAabb aabb;
-    if (config.m_quality == MassConfig::QUALITY_HIGH) {
-        hknpShapeUtil::buildHullMassProperties(config, vertices, numVertices, m_convexRadius, massProperties);
+    if (massConfig.m_quality == MassConfig::QUALITY_HIGH) {
+        hknpShapeUtil::buildHullMassProperties(massConfig, vertices, numVertices, m_convexRadius, massPropertiesOut);
     } else {
         aabb.setEmpty();
         for (int i = 0; i < numVertices; ++i) {
@@ -973,7 +973,7 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& config,
         hkSimdFloat32 radius;
         radius.setFromFloat(m_convexRadius);
         aabb.expandBy(radius);
-        hknpShapeUtil::buildAabbMassProperties(config, aabb, massProperties);
+        hknpShapeUtil::buildAabbMassProperties(massConfig, aabb, massPropertiesOut);
     }
     hkDeallocateStack(buffer, capacity);
 }
@@ -1342,13 +1342,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpScaledConvexShapeScaleAndTransformCollector_operator_delete(int64_t argument1)
+void hknpScaledConvexShapeScaleAndTransformCollector_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x60));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x60));
   }
   return;
 }

@@ -43,16 +43,16 @@ bool NiPSysModifier_IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInher
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSPSysInheritVelocityModifier) and RTTI. Equal
 // when the modifier base is equal and the two vectors and four factors match.
-bool IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInheritVelocityModifier* other)
+bool IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInheritVelocityModifier* apObject)
 {
-    bool equal = NiPSysModifier_IsEqual(modifier, other);
+    bool equal = NiPSysModifier_IsEqual(modifier, apObject);
     if (equal) {
-        equal &= SamePoint(modifier->value38, other->value38);
-        equal &= SamePoint(modifier->value44, other->value44);
-        equal &= modifier->value50 == other->value50;
-        equal &= modifier->value54 == other->value54;
-        equal &= modifier->value58 == other->value58;
-        equal &= modifier->value5C == other->value5C;
+        equal &= SamePoint(modifier->value38, apObject->value38);
+        equal &= SamePoint(modifier->value44, apObject->value44);
+        equal &= modifier->value50 == apObject->value50;
+        equal &= modifier->value54 == apObject->value54;
+        equal &= modifier->value58 == apObject->value58;
+        equal &= modifier->value5C == apObject->value5C;
     }
     return equal;
 }

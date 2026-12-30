@@ -15,9 +15,9 @@ namespace ns_BSMTAManager_SetEnabled {
 
 extern "C" { extern unsigned char BSMTAManager_Enabled; }
 
-void BSMTAManager_SetEnabled(bool v)
+void BSMTAManager_SetEnabled(bool aEnabled)
 {
-    BSMTAManager_Enabled = v;
+    BSMTAManager_Enabled = aEnabled;
 }
 }   // namespace ns_BSMTAManager_SetEnabled
 
@@ -256,9 +256,9 @@ extern __declspec(thread) int BSBatchRenderer_iGroupingAlphas;
 extern __declspec(thread) BSBatchRenderer::GeometryGroup* BSBatchRenderer_pCurrentAlphaGroup;
 
 // src: PC_PDB_2019 0x142860a60
-void BSMTAManager::RegisterObject(BSGeometry* geometry) {
-    if (!geometry->registered) {
-        BSGeometry::RendererData* rendererData = geometry->rendererData;
+void BSMTAManager::RegisterObject(BSGeometry* apGeometry) {
+    if (!apGeometry->registered) {
+        BSGeometry::RendererData* rendererData = apGeometry->rendererData;
         if (rendererData && rendererData->refCount > 1) {
             const unsigned int count = BSMTAManager_CalculateBoneMatricesTasksA.GetSize();
             unsigned int index = static_cast<unsigned int>(-1);
@@ -267,10 +267,10 @@ void BSMTAManager::RegisterObject(BSGeometry* geometry) {
                     index = i;
             }
             if (index == static_cast<unsigned int>(-1))
-                BSMTAManager_CalculateBoneMatricesTasksA.Add(geometry);
+                BSMTAManager_CalculateBoneMatricesTasksA.Add(apGeometry);
         }
-        BSMTAManager_RegisterObjectTasksA.Add(geometry, BSBatchRenderer_iGroupingAlphas, BSBatchRenderer_pCurrentAlphaGroup, BSBatchRenderer_bAlphaGroupZPrePass);
-        geometry->registered = true;
+        BSMTAManager_RegisterObjectTasksA.Add(apGeometry, BSBatchRenderer_iGroupingAlphas, BSBatchRenderer_pCurrentAlphaGroup, BSBatchRenderer_bAlphaGroupZPrePass);
+        apGeometry->registered = true;
     }
 }
 }   // namespace ns_BSMTAManager_RegisterObject
@@ -478,9 +478,9 @@ struct BSGeometry {
 };
 
 // True when the inner object (+0x140) has more than one entry.
-bool BSMTAManager_HasSharedSkinInstance(const BSGeometry& object)
+bool BSMTAManager_HasSharedSkinInstance(const BSGeometry& arGeometry)
 {
-    Instance* inner = object.spSkinInstance;
+    Instance* inner = arGeometry.spSkinInstance;
     if (inner && inner->m_uiRefCount > 1) {
         return true;
     }
@@ -498,12 +498,12 @@ struct Object {
 void BSMTAManager_RegisterObjects(Object* object);
 
 // Runs BSMTAManager_RegisterObjects with the object published as this thread's current one, then signals its event.
-void BSMTAManager_JobFunc(Object* object)
+void BSMTAManager_JobFunc(Object* apData)
 {
-    BSMTAManager_pJobDataTLS = object;
-    BSMTAManager_RegisterObjects(object);
+    BSMTAManager_pJobDataTLS = apData;
+    BSMTAManager_RegisterObjects(apData);
     BSMTAManager_pJobDataTLS = 0;
-    SetEvent(object->done);
+    SetEvent(apData->done);
 }
 }   // namespace ns_BSMTAManager_JobFunc
 
@@ -584,11 +584,11 @@ struct PointerPairArray : BSTArrayHeapAllocator {
 };
 
 // Appends the pair (a_first, a_second); returns its index, or -1 when the array could not grow.
-uint32_t PointerPairArray::BSTArray_Add_RegisterBatchRendererPassTask(void* a_first, void* a_second)
+uint32_t PointerPairArray::BSTArray_Add_RegisterBatchRendererPassTask(void* aP0, void* aP1)
 {
     PointerPair item;
-    item.second = a_second;
-    item.first = a_first;
+    item.second = aP1;
+    item.first = aP0;
     return Add(item);
 }
 }   // namespace ns_BSTArray_Add_RegisterBatchRendererPassTask
@@ -611,13 +611,13 @@ public:
     uint32_t Add(void* a, void* b, uint32_t d, void* c, uint8_t e);
 };
 
-uint32_t EntryArray::Add(void* a, void* b, uint32_t d, void* c, uint8_t e)
+uint32_t EntryArray::Add(void* aP0, void* aP1, uint32_t aP2, void* aP3, uint8_t aP4)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, 0x20);
     if (index != 0xFFFFFFFF) {
         void* slot = (uint8_t*)data + (uint64_t)index * 0x20;
-        new (slot) Entry(a, b, c, d, e);
+        new (slot) Entry(aP0, aP1, aP3, aP2, aP4);
     }
     return index;
 }
@@ -647,7 +647,7 @@ struct Elem1_0
 	unsigned __int64 u30;
 };
 
-unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 aP0, unsigned int aP1, unsigned __int64 aP2, unsigned char aP3)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -657,10 +657,10 @@ unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 au
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
-	v1->u8 = (unsigned int)auiArg2;
-	v1->u18 = (unsigned char)((unsigned char)auiArg4);
-	v1->u10 = auiArg3;
+	v1->u0 = aP0;
+	v1->u8 = (unsigned int)aP1;
+	v1->u18 = (unsigned char)((unsigned char)aP3);
+	v1->u10 = aP2;
 	v1->u20 = 0;
 	v1->u28 = 0;
 	v1->u30 = 0;
@@ -704,11 +704,11 @@ struct RecordArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Returns the index of the record with the same key, appending the record when there is none.
-uint32_t RecordArray::AddUnique_BSMTAManager_CalculateBoneMatricesTask_BSTArrayHeapAllocator(Record* const& record)
+uint32_t RecordArray::AddUnique_BSMTAManager_CalculateBoneMatricesTask_BSTArrayHeapAllocator(Record* const& arValue)
 {
-    uint32_t index = Find(record);
+    uint32_t index = Find(arValue);
     if (index == 0xFFFFFFFF)
-        index = Append(record);
+        index = Append(arValue);
     return index;
 }
 }   // namespace ns_AddUnique_BSMTAManager_CalculateBoneMatricesTask_BSTArrayHeapAllocator
@@ -767,14 +767,14 @@ struct Array
     uint32_t size;
 };
 
-uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_ArrayEqualFunctor(Array* array, Object** key, uint32_t start)
+uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_ArrayEqualFunctor(Array* arArray, Object** arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t index = start;
-    while (index < array->size && found == UINT32_MAX)
+    uint32_t index = aiStartIndex;
+    while (index < arArray->size && found == UINT32_MAX)
     {
-        Object* item = array->items[index];
-        if (item->unk140 == (*key)->unk140)
+        Object* item = arArray->items[index];
+        if (item->unk140 == (*arValue)->unk140)
             found = index;
         ++index;
     }
@@ -837,13 +837,13 @@ struct Array
     uint32_t size;
 };
 
-uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_BSTArray(Array* array, Object** target)
+uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_BSTArray(Array* arArray, Object** arValue)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t i = 0; i < array->size && found == UINT32_MAX; ++i)
+    for (uint32_t i = 0; i < arArray->size && found == UINT32_MAX; ++i)
     {
-        Object* item = array->items[i];
-        if (item->unk140 == (*target)->unk140)
+        Object* item = arArray->items[i];
+        if (item->unk140 == (*arValue)->unk140)
             found = i;
     }
     return found;
@@ -1087,12 +1087,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_CalculateBoneMatricesTask(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_CalculateBoneMatricesTask(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -1180,10 +1180,10 @@ struct BSMTAManager_CalculateBoneMatricesTaskArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_CalculateBoneMatricesTaskArray::Clear(bool freeMemory)
+void BSMTAManager_CalculateBoneMatricesTaskArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1201,10 +1201,10 @@ struct BSMTAManager_RegisterBatchRendererPassTaskArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_RegisterBatchRendererPassTaskArray::Clear(bool freeMemory)
+void BSMTAManager_RegisterBatchRendererPassTaskArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1222,10 +1222,10 @@ struct BSMTAManager_RegisterGeometryGroupPassTaskArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_RegisterGeometryGroupPassTaskArray::Clear(bool freeMemory)
+void BSMTAManager_RegisterGeometryGroupPassTaskArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1243,10 +1243,10 @@ struct BSMTAManager_RegisterObjectTaskArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_RegisterObjectTaskArray::Clear(bool freeMemory)
+void BSMTAManager_RegisterObjectTaskArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1434,11 +1434,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_CalculateBoneMatricesTask(uint32_t count)
+void Array::BSTArray_SetAllocSize_CalculateBoneMatricesTask(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_SetAllocSize_CalculateBoneMatricesTask
 
@@ -1453,11 +1453,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_RegisterObjectTask(uint32_t count)
+void Array::BSTArray_SetAllocSize_RegisterObjectTask(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 56);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 56);
 }
 }   // namespace ns_BSTArray_SetAllocSize_RegisterObjectTask
 

@@ -23,16 +23,16 @@ public:
     void* other;
 };
 
-bool Source::Fill(ScrapArray* out)
+bool Source::Fill(ScrapArray* arRetInfos)
 {
-    if (out->data) {
-        out->size = 0;
+    if (arRetInfos->data) {
+        arRetInfos->size = 0;
     }
     if (item) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(out);
-        uint32_t index = out->AddUninitialized(functor, out->capacity, 8);
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(arRetInfos);
+        uint32_t index = arRetInfos->AddUninitialized(functor, arRetInfos->capacity, 8);
         if (index != 0xffffffff) {
-            void** slot = (void**)((uint8_t*)out->data + (uint64_t)index * 8);
+            void** slot = (void**)((uint8_t*)arRetInfos->data + (uint64_t)index * 8);
             if (slot) {
                 *slot = item;
             }
@@ -42,7 +42,7 @@ bool Source::Fill(ScrapArray* out)
             BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(other);
         }
     }
-    return out->size != 0;
+    return arRetInfos->size != 0;
 }
 }   // namespace ns_BSPathingLocation_GetNavMeshInfos
 
@@ -58,10 +58,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize

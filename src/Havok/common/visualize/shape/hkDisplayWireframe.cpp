@@ -69,9 +69,9 @@ struct hkDisplayWireframe
 
 void hkArrayBase_hkVector4f_append(void*, void*, void*, int);
 
-void hkDisplayWireframe_getWireframeGeometry(hkDisplayWireframe* apArg1, void* apArg2, void* apArg3)
+void hkDisplayWireframe_getWireframeGeometry(hkDisplayWireframe* apArg1, void* lines, void* a)
 {
-    hkArrayBase_hkVector4f_append(apArg2, apArg3, apArg1->m70, apArg1->m78);
+    hkArrayBase_hkVector4f_append(lines, a, apArg1->m70, apArg1->m78);
 }
 }   // namespace ns_hkDisplayWireframe_getWireframeGeometry
 

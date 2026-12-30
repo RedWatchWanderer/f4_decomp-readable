@@ -13,9 +13,9 @@ struct Pair
     bool NiBezFloatKey_Equal(const Pair* other) const;
 };
 
-bool Pair::NiBezFloatKey_Equal(const Pair* other) const
+bool Pair::NiBezFloatKey_Equal(const Pair* key1) const
 {
-    if (!NiFloatKey_Equal(other))
+    if (!NiFloatKey_Equal(key1))
         return false;
-    return a == other->a && b == other->b;
+    return a == key1->a && b == key1->b;
 }

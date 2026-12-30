@@ -113,10 +113,10 @@ struct BGSAIWorldLocationPrimitive {
 
 // src: BGSAIWorldLocationPrimitive vtable
 BGSAIWorldLocationPrimitive* ConstructBGSAIWorldLocationPrimitive(
-    BGSAIWorldLocationPrimitive* self, void* const* source)
+    BGSAIWorldLocationPrimitive* self, void* const* aspRef)
 {
     self->vtable = BGSAIWorldLocationPrimitive_vftable;
-    TESObjectREFR_GetHandle(*source, &self->reference);
+    TESObjectREFR_GetHandle(*aspRef, &self->reference);
     self->primitive = 0;
     self->x = NiPoint3_INFINITY_POINT3;
     self->y = NiPoint3_INFINITY_POINT3_y;
@@ -296,11 +296,11 @@ public:
     bool BGSAIWorldLocationPrimitive_GetWorldLocation(BGSWorldLocation& out);
 };
 
-bool BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive_GetWorldLocation(BGSWorldLocation& out)
+bool BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive_GetWorldLocation(BGSWorldLocation& arWorldLocation)
 {
-    Obj* raw = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &raw);
-    Ptr h(raw);
+    Obj* spref = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &spref);
+    Ptr h(spref);
     BGSWorldLocation tmp;
     BGSWorldLocation tmp2;
     BGSWorldLocation* src;
@@ -313,8 +313,8 @@ bool BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive_GetWorldLocation(B
         tmp.pSpace = nullptr;
         src = &tmp;
     }
-    out.Point = src->Point;
-    out.pSpace = src->pSpace;
+    arWorldLocation.Point = src->Point;
+    arWorldLocation.pSpace = src->pSpace;
     return h.ptr != nullptr;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetWorldLocation
@@ -513,10 +513,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationPrimitive_lambda_d221eec0_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationPrimitive_lambda_d221eec0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -529,10 +529,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationPrimitive_lambda_79b9f86e_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationPrimitive_lambda_79b9f86e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -545,10 +545,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocationPrimitive_lambda_903e78be_operator_call(void* context, ManagedObject* const& object)
+bool BGSAIWorldLocationPrimitive_lambda_903e78be_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -565,10 +565,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocationPrimitive_lambda_903e78be_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAIWorldLocationPrimitive_lambda_903e78be_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -583,9 +583,9 @@ namespace ns_BGSAIWorldLocationPrimitive_lambda_4634837b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAIWorldLocationPrimitive_lambda_4634837b_operator_call(void*, void* entry)
+bool BGSAIWorldLocationPrimitive_lambda_4634837b_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_lambda_4634837b_operator_call
@@ -596,9 +596,9 @@ namespace ns_BGSAIWorldLocationPrimitive_lambda_4634837b_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAIWorldLocationPrimitive_lambda_4634837b_helper_func_cdecl(void** handle)
+bool BGSAIWorldLocationPrimitive_lambda_4634837b_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_lambda_4634837b_helper_func_cdecl
@@ -764,10 +764,10 @@ struct Holder {
     void* ptr;
 };
 
-Holder* BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy_ctor(Holder* self, void* p)
+Holder* BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy_ctor(Holder* self, void* arLock)
 {
-    self->ptr = p;
-    BSReadWriteLock_LockForWrite(p);
+    self->ptr = arLock;
+    BSReadWriteLock_LockForWrite(arLock);
     return self;
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy_ctor
@@ -782,10 +782,10 @@ struct Holder {
     void* ptr;
 };
 
-Holder* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive(Holder* self, void* arg)
+Holder* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive(Holder* self, void* ahHandle)
 {
     self->ptr = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arg, self);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahHandle, self);
     return self;
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive
@@ -798,10 +798,10 @@ struct Holder0b0 {
     void* ptr;
 };
 
-Holder0b0* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2(Holder0b0* self, void* obj)
+Holder0b0* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2(Holder0b0* self, void* ahHandle)
 {
     self->ptr = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(obj, self);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahHandle, self);
     return self;
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2
@@ -1255,14 +1255,14 @@ __forceinline BSPointerHandle GetHandle(TESObjectREFR* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x14000a8a0
-BSPointerHandle __fastcall CreateHandle(TESObjectREFR* apObject) {
+BSPointerHandle __fastcall CreateHandle(TESObjectREFR* apPtr) {
     BSPointerHandle outHandle;
-    if (apObject) {
-        outHandle = GetHandle(apObject);
+    if (apPtr) {
+        outHandle = GetHandle(apPtr);
         if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
             BSReadWriteLock_LockForWrite(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 
-            outHandle = GetHandle(apObject);
+            outHandle = GetHandle(apPtr);
             if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
                 if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v == 0xFFFFFFFFu) {
                     outHandle.uiHandle = 0;
@@ -1271,8 +1271,8 @@ BSPointerHandle __fastcall CreateHandle(TESObjectREFR* apObject) {
                     entry.SetInUse();
                     uint32_t age = entry.GetAge();
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
-                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apObject->kRefObj);
-                    apObject->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
+                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
+                    apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
                     uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
                     if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
@@ -1305,9 +1305,9 @@ struct SelfAac0 {
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(SelfAac0* self);
 
-SelfAac0* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(SelfAac0* self, RefObjAac0* obj)
+SelfAac0* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(SelfAac0* self, RefObjAac0* apPtr)
 {
-    if (!obj || (obj->ref & 0x3ff)) {
+    if (!apPtr || (apPtr->ref & 0x3ff)) {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(self);
         return self;
     }
@@ -1501,25 +1501,25 @@ struct SmartPtr {
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
 // src: reasoned name
-bool __fastcall ResolveHandle(const uint32_t* handle, SmartPtr& out) {
-    uint32_t id = *handle;
+bool __fastcall ResolveHandle(const uint32_t* aHandle, SmartPtr& spSmartPointerOut) {
+    uint32_t id = *aHandle;
     if (id != 0) {
         uint32_t index = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;
         HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[index];
         RefBase* r = entry->objRef;
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
-        out.Assign(target);
+        spSmartPointerOut.Assign(target);
         uint32_t flags = entry->flags;
-        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(out.ptr->ref.refCount) >> 11) != index) {
-            out.Assign(NULL);
+        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(spSmartPointerOut.ptr->ref.refCount) >> 11) != index) {
+            spSmartPointerOut.Assign(NULL);
         }
     } else {
-        if (out.ptr) {
-            out.Clear();
+        if (spSmartPointerOut.ptr) {
+            spSmartPointerOut.Clear();
         }
     }
-    return out.ptr != NULL;
+    return spSmartPointerOut.ptr != NULL;
 }
 }   // namespace ns_BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2
 
@@ -1533,9 +1533,9 @@ struct HandleEntry_aef0 {
     void* ptr;
 };
 
-bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_t* handlePtr)
+bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_t* aHandle)
 {
-    uint32_t h = *handlePtr;
+    uint32_t h = *aHandle;
     uint32_t idx = h & 0x1fffff;
     HandleEntry_aef0* entry = (HandleEntry_aef0*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address + (uint64_t)idx * 16);
     uint32_t flags = entry->flags;

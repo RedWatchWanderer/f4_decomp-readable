@@ -210,14 +210,14 @@ struct Owner
 };
 
 // src: reasoned (reverses the elements between two indices in place)
-void ArrayReverse_BSNavmeshInfo_BSScrapArrayAllocator(Owner *self, uint32_t first, uint32_t last)
+void ArrayReverse_BSNavmeshInfo_BSScrapArrayAllocator(Owner *arArray, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t i = first;
-    uint32_t j = last;
+    uint32_t i = auiStart;
+    uint32_t j = auiEnd;
 
     while (i < j)
     {
-        void **items = self->items;
+        void **items = arArray->items;
         void **lo = &items[i];
         void **hi = &items[j];
         void *tmp = *lo;
@@ -238,14 +238,14 @@ struct Owner
 };
 
 // src: reasoned (reverses the elements between two indices in place)
-void ArrayReverse_BSNavmeshInfo_BSScrapArrayAllocator(Owner *self, uint32_t first, uint32_t last)
+void ArrayReverse_BSNavmeshInfo_BSScrapArrayAllocator(Owner *arArray, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t i = first;
-    uint32_t j = last;
+    uint32_t i = auiStart;
+    uint32_t j = auiEnd;
 
     while (i < j)
     {
-        void **items = self->items;
+        void **items = arArray->items;
         void **lo = &items[i];
         void **hi = &items[j];
         void *tmp = *lo;
@@ -576,71 +576,71 @@ inline void putEntry(TreePage *page, unsigned index, const Promotion &p) {
 }
 extern void BSTBTreePolicy_ShiftRight_BSNavmeshInfo(TreePage *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(Tree *tree, TreePage *page, unsigned &split,
-                   Promotion &promoted, const Key &key, const Value &value,
-                   InsertResult &result, bool unique) {
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
+                   Promotion &arAccum, const Key &arKey, const Value &arValue,
+                   InsertResult &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = page->count;
+  unsigned count = apNode->count;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      if (key <= page->records[mid].key)
+      if (arKey <= apNode->records[mid].key)
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && page->records[last].key == key) {
-      result.added = 0;
-      if (!unique) {
-        page->records[last].value = value;
+    if (last < count && apNode->records[last].key == arKey) {
+      arPreviousValue.added = 0;
+      if (!abRequireUnique) {
+        apNode->records[last].value = arValue;
         return true;
       }
       return false;
     }
   }
-  Promotion next;
-  if (page->children[last]) {
-    bool success = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(tree, page->children[last], split, next, key,
-                                 value, result, unique);
-    if (!split)
+  Promotion accum;
+  if (apNode->children[last]) {
+    bool success = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(tree, apNode->children[last], aruiHeightModified, accum, arKey,
+                                 arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return success;
   } else {
-    next.entry.key = key;
-    next.entry.value = value;
-    split = 1;
+    accum.entry.key = arKey;
+    accum.entry.value = arValue;
+    aruiHeightModified = 1;
   }
   if (count < 84) {
-    BSTBTreePolicy_ShiftRight_BSNavmeshInfo(page, last, count);
-    putEntry(page, last, next);
-    page->count = count + 1;
-    split = 0;
+    BSTBTreePolicy_ShiftRight_BSNavmeshInfo(apNode, last, count);
+    putEntry(apNode, last, accum);
+    apNode->count = count + 1;
+    aruiHeightModified = 0;
   } else {
     TreePage *right = BSTBTreePolicy_NewNode_BSNavmeshInfo(tree);
     if (last < 42) {
-      BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(&promoted, page, 41);
-      BSTBTreePolicy_ShiftRight_BSNavmeshInfo(page, last, 41);
-      putEntry(page, last, next);
-      memcpy_s(right->records, 42 * sizeof(TreeEntry), page->records + 42,
+      BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(&arAccum, apNode, 41);
+      BSTBTreePolicy_ShiftRight_BSNavmeshInfo(apNode, last, 41);
+      putEntry(apNode, last, accum);
+      memcpy_s(right->records, 42 * sizeof(TreeEntry), apNode->records + 42,
                42 * sizeof(TreeEntry));
       memcpy_s(right->children + 1, 42 * sizeof(TreePage *),
-               page->children + 43, 42 * sizeof(TreePage *));
+               apNode->children + 43, 42 * sizeof(TreePage *));
     } else {
       unsigned distance = last - 42;
       if (distance) {
-        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(&promoted, page, 42);
-        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(right, 0, page, 43, distance - 1);
-        putEntry(right, distance - 1, next);
+        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(&arAccum, apNode, 42);
+        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(right, 0, apNode, 43, distance - 1);
+        putEntry(right, distance - 1, accum);
         index = distance;
       } else
-        promoted = next;
+        arAccum = accum;
       if (index < 42)
-        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(right, index, page, 42 + index, 42 - index);
+        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(right, index, apNode, 42 + index, 42 - index);
     }
-    page->count = 42;
+    apNode->count = 42;
     right->count = 42;
-    right->children[0] = promoted.right;
-    promoted.right = right;
+    right->children[0] = arAccum.right;
+    arAccum.right = right;
   }
   return true;
 }
@@ -680,16 +680,16 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSear
 Block* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, int size);
 
 // Runs a lookup; when it reports new content, takes a block from the free list or allocates one, fills it and stores it in the slot.
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(Pool* pool, Block** slot, void* first, void* second, void* value, bool flag)
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(Pool* pool, Block** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    Block* base = *slot;
-    Result result;
-    result.third = 0;
+    Block* base = *arpNode;
+    Result accum;
+    accum.third = 0;
     int count = 0;
-    Item item;
-    item.value = value;
-    item.count = 1;
-    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(pool, base, &count, &result, first, second, &item, flag);
+    Item pvhid;
+    pvhid.value = arPreviousValue;
+    pvhid.count = 1;
+    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(pool, base, &count, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (count != 0) {
         Block* block = pool->freeList;
         if (block) {
@@ -700,12 +700,12 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSear
         }
         block->state = 1;
         block->next = base;
-        block->word0 = result.first;
-        block->word8 = result.second;
-        block->word548 = result.third;
-        *slot = block;
+        block->word0 = accum.first;
+        block->word8 = accum.second;
+        block->word548 = accum.third;
+        *arpNode = block;
     }
-    pool->total += item.count;
+    pool->total += pvhid.count;
     return found;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2
@@ -743,7 +743,7 @@ struct Pool
 Page* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, uint32_t size);   // allocates a page
 void BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(Pool* pool, Page** current, void* first, void* second, void* third, bool flag);
 
-void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(void* first, void* second, void* third, bool flag)
+void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!current)
     {
@@ -761,7 +761,7 @@ void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(void* first, void* sec
         current = page;
         page->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(this, &current, first, second, third, flag);
+    BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(this, &current, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo
 
@@ -783,7 +783,7 @@ struct BTreeNode
 };
 
 // src: PC_PDB_2019 0x1424fd210
-bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
+bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** arFunctor)
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -813,7 +813,7 @@ bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
 
             if (high < count && node->Entries[high].First == searchKey)
             {
-                **out = node->Entries[high].Second;
+                **arFunctor = node->Entries[high].Second;
                 return true;
             }
         }
@@ -1874,9 +1874,9 @@ public:
 	SortedNode* buckets[20];  // 08
 };
 
-void BucketedList::AStarQueue_AddNode(SortedNode* a_node)
+void BucketedList::AStarQueue_AddNode(SortedNode* apNode)
 {
-	float key = a_node->length + a_node->start;
+	float key = apNode->length + apNode->start;
 	uint32_t index;
 	if (key >= maxKey) {
 		index = 19;
@@ -1887,11 +1887,11 @@ void BucketedList::AStarQueue_AddNode(SortedNode* a_node)
 	while (*slot && !((*slot)->length + (*slot)->start >= key))
 		slot = &(*slot)->next;
 	if (*slot)
-		(*slot)->prevSlot = &a_node->next;
+		(*slot)->prevSlot = &apNode->next;
 	SortedNode* first = *slot;
-	a_node->prevSlot = slot;
-	a_node->next = first;
-	*slot = a_node;
+	apNode->prevSlot = slot;
+	apNode->next = first;
+	*slot = apNode;
 }
 }   // namespace ns_AStarQueue_AddNode
 
@@ -2061,10 +2061,10 @@ struct EntryView
     EntryExtension* extension;
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(EntryView* output, const EntryTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(EntryView* output, const EntryTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(&output->attributes, sizeof(EntryAttributes), &table->attributes[index], sizeof(EntryAttributes));
-    output->extension = table->extensions[index + 1];
+    memcpy_s(&output->attributes, sizeof(EntryAttributes), &apNode->attributes[auiIndex], sizeof(EntryAttributes));
+    output->extension = apNode->extensions[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo
 
@@ -2343,10 +2343,10 @@ struct SmallArray {
     BSTArrayBase              base;       // B8
 };
 
-void SmallArray::BSTArray_Clear_BSNavmeshInfo_176(bool a_freeMemory)
+void SmallArray::BSTArray_Clear_BSNavmeshInfo_176(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -2415,23 +2415,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 512) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -2534,7 +2534,7 @@ struct BTreeMap
 
 // Looks up key in a B-tree map (84 sorted entries and 85 children per node).
 // On a hit, stores the entry's value and returns true.
-bool BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(const BTreeMap* map, const uint64_t& key, uint64_t& value)
+bool BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(const BTreeMap* map, const uint64_t& arKey, uint64_t& arValue)
 {
     if (map->root)
     {
@@ -2548,14 +2548,14 @@ bool BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(const BTreeMap* map, const uint64_t&
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (key <= node->entries[mid].key)
+                if (arKey <= node->entries[mid].key)
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->entries[hi].key == key)
+            if (hi < count && node->entries[hi].key == arKey)
             {
-                value = node->entries[hi].value;
+                arValue = node->entries[hi].value;
                 found = true;
                 break;
             }
@@ -2598,11 +2598,11 @@ struct MovementPathManagerArbiter {
     int TrackAgent(void* path, float radius, void* agent, void* request);
 };
 
-int MovementPathManagerArbiter::TrackAgent(void* path, float radius, void* agent, void* request) {
-    AgentContext context;
-    context.node = &this->pMovementState;
-    context.agent = agent;
-    return AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(this, path, radius, context, request);
+int MovementPathManagerArbiter::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
+    AgentContext constructNodeHelper;
+    constructNodeHelper.node = &this->pMovementState;
+    constructNodeHelper.agent = arNodeData;
+    return AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(this, aiKey, afCost, constructNodeHelper, arpRetNode);
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_4
 
@@ -2686,15 +2686,15 @@ struct Store
     uint64_t values[84];
 };
 
-void BSTBTreePolicy_MoveToNode_BSNavmeshInfo(Store* destination, uint32_t destinationIndex, const Store* source, uint32_t sourceIndex,
-                   uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSNavmeshInfo(Store* apDestNode, uint32_t auiDestIndex, const Store* apSourceNode, uint32_t auiSourceIndex,
+                   uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        memcpy_s(&destination->slots[destinationIndex], count * sizeof(Slot), &source->slots[sourceIndex],
-                 count * sizeof(Slot));
-        memcpy_s(&destination->values[destinationIndex], count * sizeof(uint64_t), &source->values[sourceIndex],
-                 count * sizeof(uint64_t));
+        memcpy_s(&apDestNode->slots[auiDestIndex], auiCount * sizeof(Slot), &apSourceNode->slots[auiSourceIndex],
+                 auiCount * sizeof(Slot));
+        memcpy_s(&apDestNode->values[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->values[auiSourceIndex],
+                 auiCount * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSNavmeshInfo
@@ -2753,7 +2753,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(Queue* q, bool freeBlk) {
+void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -2764,7 +2764,7 @@ void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(Queue* q, bool freeBlk) {
     } else {
         q->first = (char*)next;
     }
-    if (freeBlk) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
         q->head = next;
     } else {
@@ -2854,7 +2854,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(Tree* tree, const TreeKey& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(Tree* tree, const TreeKey& arKey, const uint64_t& arValue) {
     if (tree->root == 0) {
         TreeNode* first = tree->AllocNode();
         first->keyCount = 0;
@@ -2866,7 +2866,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(tree, oldRoot, splitNeeded, split, key, value, position, false);
+    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(tree, oldRoot, splitNeeded, split, arKey, arValue, position, false);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->keyCount = 1;
@@ -2899,13 +2899,13 @@ struct ParallelTables
 };
 
 // Moves the entries in [first, last) up one place in both tables, freeing slot first.
-void ParallelTables::BSTBTreePolicy_ShiftRight_BSNavmeshInfo(uint32_t first, uint32_t last)
+void ParallelTables::BSTBTreePolicy_ShiftRight_BSNavmeshInfo(uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - first;
+    uint32_t count = auiEnd - auiStart;
     if (count)
     {
-        memmove_s(entries + first + 1, count * sizeof(SlotEntry), entries + first, count * sizeof(SlotEntry));
-        memmove_s(words + first + 1, count * sizeof(uint64_t), words + first, count * sizeof(uint64_t));
+        memmove_s(entries + auiStart + 1, count * sizeof(SlotEntry), entries + auiStart, count * sizeof(SlotEntry));
+        memmove_s(words + auiStart + 1, count * sizeof(uint64_t), words + auiStart, count * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSNavmeshInfo

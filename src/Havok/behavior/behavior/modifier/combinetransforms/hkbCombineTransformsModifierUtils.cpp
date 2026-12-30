@@ -66,28 +66,28 @@ private:
 // src: PC_PDB_2019 0x141fca1a0
 void hkbCombineTransformsModifierUtils::modifyInternal(hkbCombineTransformsModifier& mod) {
     const int invertResult = mod.m_invertResult ? 1 : 0;
-    hkVector4f leftTranslation;
-    hkQuaternionf leftRotation;
+    hkVector4f ta;
+    hkQuaternionf qa;
     if ((mod.m_invertLeftTransform ? 1 : 0) != invertResult) {
-        leftTranslation.setNeg<4>(mod.m_leftTranslation);
-        leftRotation.setInverse(mod.m_leftRotation);
+        ta.setNeg<4>(mod.m_leftTranslation);
+        qa.setInverse(mod.m_leftRotation);
     } else {
-        leftTranslation = mod.m_leftTranslation;
-        leftRotation = mod.m_leftRotation;
+        ta = mod.m_leftTranslation;
+        qa = mod.m_leftRotation;
     }
-    hkVector4f rightTranslation;
-    hkQuaternionf rightRotation;
+    hkVector4f tb;
+    hkQuaternionf qb;
     if ((mod.m_invertRightTransform ? 1 : 0) != invertResult) {
-        rightTranslation.setNeg<4>(mod.m_rightTranslation);
-        rightRotation.setInverse(mod.m_rightRotation);
+        tb.setNeg<4>(mod.m_rightTranslation);
+        qb.setInverse(mod.m_rightRotation);
     } else {
-        rightTranslation = mod.m_rightTranslation;
-        rightRotation = mod.m_rightRotation;
+        tb = mod.m_rightTranslation;
+        qb = mod.m_rightRotation;
     }
     if (mod.m_invertResult)
-        multiply(rightTranslation, rightRotation, leftTranslation, leftRotation, mod.m_translationOut, mod.m_rotationOut);
+        multiply(tb, qb, ta, qa, mod.m_translationOut, mod.m_rotationOut);
     else
-        multiply(leftTranslation, leftRotation, rightTranslation, rightRotation, mod.m_translationOut, mod.m_rotationOut);
+        multiply(ta, qa, tb, qb, mod.m_translationOut, mod.m_rotationOut);
 }
 }   // namespace ns_hkbCombineTransformsModifierUtils_modifyInternal
 
@@ -106,9 +106,9 @@ void hkbCombineTransformsModifierUtils::multiply(const hkVector4f &ta, const hkQ
                        const hkVector4f &tb, const hkQuaternionf &qb,
                        hkVector4f &tOut, hkQuaternionf &qOut)
 {
-  hkVector4f rotated;
-  rotated.setRotatedDir(qa, tb);
-  tOut.setAdd(ta, rotated);
+  hkVector4f tmp;
+  tmp.setRotatedDir(qa, tb);
+  tOut.setAdd(ta, tmp);
   qOut.setMul(qa, qb);
 }
 }   // namespace ns_hkbCombineTransformsModifierUtils_multiply

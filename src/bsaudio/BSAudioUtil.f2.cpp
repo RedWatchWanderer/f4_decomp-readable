@@ -5,10 +5,10 @@
 extern "C" float __cdecl log10f(float value);
 
 // src: reasoned; a linear gain in decibels (20 * log10), or -FLT_MAX for silence. Name unknown.
-float BSAudioUtil_AmplitudeRatioToDecibels(float gain)
+float BSAudioUtil_AmplitudeRatioToDecibels(float afVolume)
 {
-    if (gain != 0.0f) {
-        return log10f(gain) * 20.0f;
+    if (afVolume != 0.0f) {
+        return log10f(afVolume) * 20.0f;
     }
     return -3.402823466e+38f;
 }

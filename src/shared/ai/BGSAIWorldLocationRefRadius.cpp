@@ -474,16 +474,16 @@ struct BGSAIWorldLocationRefRadius
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, ReferencePtr* result);
 
-float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(TESObjectREFR* candidate)
+float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatRef)
 {
     float distance = FLT_MAX;
-    ReferencePtr center = {nullptr};
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&centerHandle, &center);
-    TESObjectREFR* reference = center.reference;
+    ReferencePtr spref = {nullptr};
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&centerHandle, &spref);
+    TESObjectREFR* reference = spref.reference;
     if (reference)
     {
-        if (Contains(candidate))
-            distance = reference->data_Location.DistanceSquared(candidate->data_Location);
+        if (Contains(apThatRef))
+            distance = reference->data_Location.DistanceSquared(apThatRef->data_Location);
         reference->handle.Release();
     }
     return distance;
@@ -715,11 +715,11 @@ public:
     bool BGSAIWorldLocationRefRadius_GetWorldLocation(BGSWorldLocation& out);
 };
 
-bool BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetWorldLocation(BGSWorldLocation& out)
+bool BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetWorldLocation(BGSWorldLocation& arWorldLocation)
 {
-    Obj* raw = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &raw);
-    Ptr h(raw);
+    Obj* spref = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &spref);
+    Ptr h(spref);
     BGSWorldLocation tmp;
     BGSWorldLocation tmp2;
     BGSWorldLocation* src;
@@ -732,8 +732,8 @@ bool BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetWorldLocation(B
         tmp.pSpace = nullptr;
         src = &tmp;
     }
-    out.Point = src->Point;
-    out.pSpace = src->pSpace;
+    arWorldLocation.Point = src->Point;
+    arWorldLocation.pSpace = src->pSpace;
     return h.ptr != nullptr;
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetWorldLocation
@@ -920,13 +920,13 @@ struct BGSAIWorldLocationRefRadius
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BGSAIWorldLocationRefRadius_LoadGame(BGSAIWorldLocationRefRadius* apThis, unsigned __int64 auiArg1)
+void BGSAIWorldLocationRefRadius_LoadGame(BGSAIWorldLocationRefRadius* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hRef);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k18, 1, 1);
+	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hRef);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kc, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k10, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k14, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k18, 1, 1);
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_LoadGame
 
@@ -1242,10 +1242,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationRefRadius_lambda_c0db0c28_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationRefRadius_lambda_c0db0c28_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1258,10 +1258,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationRefRadius_lambda_8c96de9a_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationRefRadius_lambda_8c96de9a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1274,10 +1274,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocationRefRadius_lambda_d3b3fbed_operator_call(void* context, ManagedObject* const& object)
+bool BGSAIWorldLocationRefRadius_lambda_d3b3fbed_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1310,9 +1310,9 @@ namespace ns_BGSAIWorldLocationRefRadius_lambda_14563468_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAIWorldLocationRefRadius_lambda_14563468_operator_call(void*, void* entry)
+bool BGSAIWorldLocationRefRadius_lambda_14563468_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_lambda_14563468_operator_call
@@ -1323,9 +1323,9 @@ namespace ns_BGSAIWorldLocationRefRadius_lambda_14563468_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAIWorldLocationRefRadius_lambda_14563468_helper_func_cdecl(void** handle)
+bool BGSAIWorldLocationRefRadius_lambda_14563468_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_lambda_14563468_helper_func_cdecl

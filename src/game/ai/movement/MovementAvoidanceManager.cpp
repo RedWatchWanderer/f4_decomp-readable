@@ -27,10 +27,10 @@ namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementAvoidanceManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool MovementAvoidanceManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call
@@ -42,10 +42,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementAvoidanceManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool MovementAvoidanceManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -220,7 +220,7 @@ void MovementAvoidanceManager_Update(__int64 self)
     __int64 v1042;
     __int64 v1043;
     unsigned int v1044;
-    __int64 v_lh2;
+    __int64 collectAvoidanceData;
     unsigned char v1045;
     __int64 v1046;
     __int64 v1047;
@@ -267,7 +267,7 @@ void MovementAvoidanceManager_Update(__int64 self)
     v1043 = (__int64)((__int64)&lframe + (__int64)16);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     v1044 = (unsigned int)((unsigned int)(v1006));
-    v_lh2 = (__int64)(v1043);
+    collectAvoidanceData = (__int64)(v1043);
     v1045 = (unsigned char)((unsigned char)1);
     if ((unsigned int)*(int*)((char*)(v1042) + 80) > v1044) {
         LocalL:;
@@ -277,7 +277,7 @@ void MovementAvoidanceManager_Update(__int64 self)
             v1048 = (__int64)((__int64)&v_lh0);
             v1049 = (unsigned int)(*(int*)((char*)(v1046) + (v1047)*4));
             v_lh0 = (int)(v1049);
-            v1050 = (__int64)((__int64)&v_lh2);
+            v1050 = (__int64)((__int64)&collectAvoidanceData);
             v1045 = (unsigned char)CollectHighActorsAvoidanceData_operator_call((__int64)(v1050), (__int64)(v1048));
             v1044 = (unsigned int)(v1044 + (unsigned int)1);
             if (v1044 < (unsigned int)*(int*)((char*)(v1042) + 80)) goto LocalL;
@@ -285,7 +285,7 @@ void MovementAvoidanceManager_Update(__int64 self)
     }
     v1063 = (unsigned int)((int)(*(int*)hPlayer_2));
     v1064 = (__int64)((__int64)&v_lh1);
-    v1065 = (__int64)((__int64)&v_lh2);
+    v1065 = (__int64)((__int64)&collectAvoidanceData);
     v_lh1 = (int)(v1063);
     CollectHighActorsAvoidanceData_operator_call((__int64)(v1065), (__int64)(v1064));
     v1079 = (__int64)(v1007 + (__int64)12);
@@ -349,14 +349,14 @@ void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManage
 
 // src: RTTI (slot 3 of MovementAvoidanceManager's vtable); the function's name is not known. Clears the result,
 // then fills it for the form with that ID (type 0x41) from the two values its interface at +0x128 gives.
-void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* manager, uint32_t formID, MovementAvoidancePriority* result)
+void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* manager, uint32_t aFormIDC, MovementAvoidancePriority* arRetPriority)
 {
-    result->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
-    result->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
-    AvoidanceForm* form = TESForm_GetFormByNumericID(formID);
+    arRetPriority->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
+    arRetPriority->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
+    AvoidanceForm* form = TESForm_GetFormByNumericID(aFormIDC);
     if (form && form->formType == 0x41) {
         AvoidanceActorValues* values = reinterpret_cast<AvoidanceActorValues*>(reinterpret_cast<char*>(form) + 0x128);
-        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, formID, values->v14(), values->v05(), result);
+        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, aFormIDC, values->v14(), values->v05(), arRetPriority);
     }
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriority
@@ -380,13 +380,13 @@ void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManage
 
 // src: RTTI (slot 2 of MovementAvoidanceManager's vtable); the function's name is not known. Clears the result,
 // then fills it for the form with that ID when the form has type 0x41.
-void MovementAvoidanceManager_GetAvoidancePriority_float(MovementAvoidanceManager* manager, uint32_t formID, float a, float b, MovementAvoidancePriority* result)
+void MovementAvoidanceManager_GetAvoidancePriority_float(MovementAvoidanceManager* manager, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority* arRetPriority)
 {
-    result->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
-    result->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
-    AvoidanceForm* form = TESForm_GetFormByNumericID(formID);
+    arRetPriority->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
+    arRetPriority->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
+    AvoidanceForm* form = TESForm_GetFormByNumericID(aFormIDC);
     if (form && form->formType == 0x41) {
-        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, formID, a, b, result);
+        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, aFormIDC, aHeightC, aSpeedC, arRetPriority);
     }
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriority_float
@@ -716,37 +716,37 @@ extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC;
 extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 
 
-extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const MovementAvoidanceManager* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority& out)
+extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const MovementAvoidanceManager* self, void* arActorC, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority& arRetPriority)
 {
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(obj, 0);
+    void** vtbl = *reinterpret_cast<void***>(arActorC);
+    bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(arActorC, 0);
     if (!r) {
-        if (Actor_ShouldBeAvoided(obj)) {
-            void* p = Actor_QMovementControllerNPC(obj);
+        if (Actor_ShouldBeAvoided(arActorC)) {
+            void* p = Actor_QMovementControllerNPC(arActorC);
             if (*reinterpret_cast<void**>(p) != nullptr) {
-                void* q = Actor_QMovementControllerNPC(obj);
+                void* q = Actor_QMovementControllerNPC(arActorC);
                 if (MovementControllerNPC_GetAIDriven(*reinterpret_cast<void**>(q))) {
-                    void* movementControllerNPC = Actor_QMovementControllerNPC(obj);
+                    void* movementControllerNPC = Actor_QMovementControllerNPC(arActorC);
                     uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(movementControllerNPC)) + 0x128;
                     void** vtbl2 = *reinterpret_cast<void***>(base);
                     bool r3 = reinterpret_cast<bool(*)(uint8_t*)>(vtbl2[4])(base);
                     if (r3 && aSpeedC >= real_40a00000) {
-                        out.iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
-                        out.iTieBreaker = aFormIDC;
+                        arRetPriority.iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
+                        arRetPriority.iTieBreaker = aFormIDC;
                         return;
                     }
-                    out.iPriority = MovementAvoidancePriority_MaxPrioritySC;
-                    out.iTieBreaker = MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
+                    arRetPriority.iPriority = MovementAvoidancePriority_MaxPrioritySC;
+                    arRetPriority.iTieBreaker = MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
                     return;
                 }
             }
-            out.iPriority = MovementAvoidancePriority_StaticPrioritySC;
-            out.iTieBreaker = MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
+            arRetPriority.iPriority = MovementAvoidancePriority_StaticPrioritySC;
+            arRetPriority.iTieBreaker = MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
             return;
         }
     }
-    out.iPriority = MovementAvoidancePriority_MinPrioritySC;
-    out.iTieBreaker = MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
+    arRetPriority.iPriority = MovementAvoidancePriority_MinPrioritySC;
+    arRetPriority.iTieBreaker = MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriorityHelper
 
@@ -755,10 +755,10 @@ namespace ns_MovementAvoidanceManager_lambda_a8010a47_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementAvoidanceManager_lambda_a8010a47_operator_call(unsigned int* apValue, void** appObject)
+bool MovementAvoidanceManager_lambda_a8010a47_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_a8010a47_operator_call
@@ -768,10 +768,10 @@ namespace ns_MovementAvoidanceManager_lambda_48a3ad93_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementAvoidanceManager_lambda_48a3ad93_operator_call(unsigned int* apValue, void** appObject)
+bool MovementAvoidanceManager_lambda_48a3ad93_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_48a3ad93_operator_call
@@ -782,9 +782,9 @@ namespace ns_MovementAvoidanceManager_lambda_50f6dee2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MovementAvoidanceManager_lambda_50f6dee2_operator_call(void*, void** handle)
+bool MovementAvoidanceManager_lambda_50f6dee2_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_50f6dee2_operator_call
@@ -798,9 +798,9 @@ extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShape
 
 bool BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(ResourceRegistry* registry, const ResourceHandle& handle);
 
-bool MovementAvoidanceManager_lambda_50f6dee2_helper_func_cdecl(const ResourceHandle& handle)
+bool MovementAvoidanceManager_lambda_50f6dee2_helper_func_cdecl(const ResourceHandle& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_50f6dee2_helper_func_cdecl
@@ -818,10 +818,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MovementAvoidanceManager_lambda_17be0609_operator_call(void* context, Entry** item)
+bool MovementAvoidanceManager_lambda_17be0609_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -893,7 +893,7 @@ void ConstructWeightedAvoidanceRecords(AvoidanceStorage* self, uint32_t index,
 
 // Appends one avoidance record and fills it in, returning its index or -1.
 // src: reasoned name
-uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const AvoidanceRecord* record, float weight)
+uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const AvoidanceRecord* aP0, float aP1)
 {
     uint32_t capacity = self->m_uiCapacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(self);
@@ -901,18 +901,18 @@ uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const Av
     if (index != 0xFFFFFFFF)
     {
         AvoidanceRecord copy;
-        copy.m_f00 = record->m_f00;
-        copy.m_f04 = record->m_f04;
-        copy.m_f08 = record->m_f08;
-        copy.m_f0c = record->m_f0c;
-        copy.m_f10 = record->m_f10;
-        copy.m_f14 = record->m_f14;
-        copy.m_i18 = record->m_i18;
-        copy.m_i1c = record->m_i1c;
-        copy.m_i20 = record->m_i20;
-        copy.m_f24 = record->m_f24;
-        copy.m_f28 = record->m_f28;
-        ConstructWeightedAvoidanceRecords(self, index, 1, copy, weight);
+        copy.m_f00 = aP0->m_f00;
+        copy.m_f04 = aP0->m_f04;
+        copy.m_f08 = aP0->m_f08;
+        copy.m_f0c = aP0->m_f0c;
+        copy.m_f10 = aP0->m_f10;
+        copy.m_f14 = aP0->m_f14;
+        copy.m_i18 = aP0->m_i18;
+        copy.m_i1c = aP0->m_i1c;
+        copy.m_i20 = aP0->m_i20;
+        copy.m_f24 = aP0->m_f24;
+        copy.m_f28 = aP0->m_f28;
+        ConstructWeightedAvoidanceRecords(self, index, 1, copy, aP1);
     }
     return index;
 }
@@ -923,17 +923,17 @@ namespace ns_ArrayQuickSortRecursive_IMovementAvoidanceManager {
 uint32_t ArrayPartitionRecursive_IMovementAvoidanceManager(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_IMovementAvoidanceManager(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_IMovementAvoidanceManager(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivot != 0)
-                ArrayQuickSortRecursive_IMovementAvoidanceManager(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+                ArrayQuickSortRecursive_IMovementAvoidanceManager(arArray, arFunctor, aiLowIndex, pivot - 1);
+            if (pivot >= arArray->count - 1)
                 break;
-            low = pivot + 1;
-        } while (low < high);
+            aiLowIndex = pivot + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_IMovementAvoidanceManager
@@ -959,10 +959,10 @@ struct AvoidanceData {
     float parameterA, parameterB;
 };
 
-void BSTArray_ConstructItems_IMovementAvoidanceManager(AvoidanceData **storage, unsigned first, unsigned count, const AvoidanceData &value) {
-    AvoidanceData *next = *storage + first;
-    for (unsigned i = 0; i < count; ++i, ++next)
-        new (next) AvoidanceData(value);
+void BSTArray_ConstructItems_IMovementAvoidanceManager(AvoidanceData **storage, unsigned aiStartIndex, unsigned aiCount, const AvoidanceData &aP0) {
+    AvoidanceData *next = *storage + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) AvoidanceData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager
 
@@ -1002,12 +1002,12 @@ struct AvoidanceStorage {
 };
 
 // src: reasoned from the neighboring avoidance record constructor
-void ConstructWeightedAvoidanceRecords(AvoidanceStorage* storage, unsigned first, unsigned count,
-                                      const AvoidanceRecord& value, float weight)
+void ConstructWeightedAvoidanceRecords(AvoidanceStorage* storage, unsigned aiStartIndex, unsigned aiCount,
+                                      const AvoidanceRecord& aP0, float aP1)
 {
-    WeightedAvoidanceRecord* next = storage->entries + first;
-    for (unsigned i = 0; i < count; ++i, ++next)
-        new (next) WeightedAvoidanceRecord(value, weight);
+    WeightedAvoidanceRecord* next = storage->entries + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) WeightedAvoidanceRecord(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager_AvoidanceData_float
 
@@ -1179,7 +1179,7 @@ struct ProcessLists {
     uint32_t HighActorHandleArray_iSize;
 };
 
-extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(ProcessLists* self, void* arg)
+extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(ProcessLists* self, void* aVisitor)
 {
     uint32_t i = 0;
     bool ok = true;
@@ -1189,7 +1189,7 @@ extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(
                 break;
             }
             uint32_t value = self->HighActorHandleArray_pBuffer[i];
-            ok = CollectHighActorsAvoidanceData_operator_call(arg, &value);
+            ok = CollectHighActorsAvoidanceData_operator_call(aVisitor, &value);
             ++i;
         } while (i < self->HighActorHandleArray_iSize);
     }
@@ -1214,9 +1214,9 @@ uint32_t ArrayPartitionRecursive_IMovementAvoidanceManager(SortableArray* array,
 void ArrayQuickSortRecursive_IMovementAvoidanceManager(SortableArray* array, SortContext* context, uint32_t begin, uint32_t end);
 
 // Top level sort driver: partition the whole range, then sort the two sides.
-void QuickSort_IMovementAvoidanceManager(SortableArray* array, SortContext* context)
+void QuickSort_IMovementAvoidanceManager(SortableArray* arArray, SortContext* arFunctor)
 {
-    uint32_t n = array->count;
+    uint32_t n = arArray->count;
     if (n <= 1)
         return;
 
@@ -1224,11 +1224,11 @@ void QuickSort_IMovementAvoidanceManager(SortableArray* array, SortContext* cont
     if (last == 0)
         return;
 
-    uint32_t pivot = ArrayPartitionRecursive_IMovementAvoidanceManager(array, context, 0, last);
+    uint32_t pivot = ArrayPartitionRecursive_IMovementAvoidanceManager(arArray, arFunctor, 0, last);
     if (pivot != 0)
-        ArrayQuickSortRecursive_IMovementAvoidanceManager(array, context, 0, pivot - 1);
-    if (pivot < array->count - 1)
-        ArrayQuickSortRecursive_IMovementAvoidanceManager(array, context, pivot + 1, last);
+        ArrayQuickSortRecursive_IMovementAvoidanceManager(arArray, arFunctor, 0, pivot - 1);
+    if (pivot < arArray->count - 1)
+        ArrayQuickSortRecursive_IMovementAvoidanceManager(arArray, arFunctor, pivot + 1, last);
 }
 }   // namespace ns_QuickSort_IMovementAvoidanceManager
 
@@ -1263,14 +1263,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-IMovementAvoidanceManager_AvoidanceDataScrapArray* IMovementAvoidanceManager_AvoidanceDataScrapArray::BSScrapArray(uint32_t count)
+IMovementAvoidanceManager_AvoidanceDataScrapArray* IMovementAvoidanceManager_AvoidanceDataScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 44  /* sizeof(IMovementAvoidanceManager::AvoidanceData) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 44  /* sizeof(IMovementAvoidanceManager::AvoidanceData) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_IMovementAvoidanceManager_AvoidanceData_ctor
@@ -1315,14 +1315,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-IMovementAvoidanceManager_AvoidanceDataScrapBSTArray* IMovementAvoidanceManager_AvoidanceDataScrapBSTArray::BSTArray(uint32_t count)
+IMovementAvoidanceManager_AvoidanceDataScrapBSTArray* IMovementAvoidanceManager_AvoidanceDataScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 44  /* sizeof(IMovementAvoidanceManager::AvoidanceData) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 44  /* sizeof(IMovementAvoidanceManager::AvoidanceData) */);
     return this;
 }
 }   // namespace ns_BSTArray_ctor_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
@@ -1820,13 +1820,13 @@ namespace ns_BSTArray_Add_IMovementAvoidanceManager {
 extern void BSTArray_ConstructItems_IMovementAvoidanceManager(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize2C(uint8_t* fields, const void* value) {
+uint32_t InsertHeapArrayValueOfSize2C(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x2c);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_IMovementAvoidanceManager(fields, index, 1, value);
+        BSTArray_ConstructItems_IMovementAvoidanceManager(fields, index, 1, aValue);
     }
     return index;
 }
@@ -1903,10 +1903,10 @@ public:
     void BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool enable)
+void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1929,10 +1929,10 @@ public:
     void BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator(bool enable)
+void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1950,10 +1950,10 @@ struct IMovementAvoidanceManager_AvoidanceDataArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementAvoidanceManager_AvoidanceDataArray::Clear(bool freeMemory)
+void IMovementAvoidanceManager_AvoidanceDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1975,10 +1975,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_IMovementAvoidanceManager(uint32_t count)
+void Array::BSTArray_InitialReserve_IMovementAvoidanceManager(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 44);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 44);
 }
 }   // namespace ns_BSTArray_InitialReserve_IMovementAvoidanceManager
 
@@ -1994,11 +1994,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float(uint32_t count)
+void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 48);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
 }
 }   // namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float
 
@@ -2013,11 +2013,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager(uint32_t count)
+void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 44);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 44);
 }
 }   // namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager
 
@@ -2129,12 +2129,12 @@ struct BSTArray_Swap_IMovementAvoidanceManager_Struct {
     uint8_t* data;
 };
 
-extern "C" void BSTArray_Swap_IMovementAvoidanceManager(BSTArray_Swap_IMovementAvoidanceManager_Struct* self, uint32_t srcIndex, uint32_t destIndex)
+extern "C" void BSTArray_Swap_IMovementAvoidanceManager(BSTArray_Swap_IMovementAvoidanceManager_Struct* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t* base = self->data;
-    uint32_t destIdx = destIndex;
+    uint32_t destIdx = aiIndex2;
     uint8_t* src = base + static_cast<uint64_t>(destIdx) * 0x30;
-    uint32_t srcIdx = srcIndex;
+    uint32_t srcIdx = aiIndex1;
     uint8_t* dest = base + static_cast<uint64_t>(srcIdx) * 0x30;
     uint8_t out[0x30];
     BSTArrayInternal_SwapElements(dest, src, out, 0x30);
@@ -2147,10 +2147,10 @@ void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, u
 
 // src: reasoned name (one instance of a BSTArray template). Swaps two 0x30-byte items, using a temporary on the
 // stack.
-void BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager(void* first, void* second)
+void BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager(void* apItem1, void* apItem2)
 {
-    char temporary[0x30];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x30);
+    char tempBuffer[0x30];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x30);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager
 

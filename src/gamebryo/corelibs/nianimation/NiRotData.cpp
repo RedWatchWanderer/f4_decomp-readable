@@ -56,18 +56,18 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 
 void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
 {
-    int type;
+    int eRotType;
     uint32_t count;
 
     NiObject_LoadBinary(self, &stream);
     ReadBytes(&stream, &count, 4);
     if (count > 0) {
-        ReadBytes(&stream, &type, 4);
-        self->unk24 = NiAnimationKey_ms_keysizes_12[type];
-        MakeFunc make = NiAnimationKey_ms_loaders_12[type];
+        ReadBytes(&stream, &eRotType, 4);
+        self->unk24 = NiAnimationKey_ms_keysizes_12[eRotType];
+        MakeFunc make = NiAnimationKey_ms_loaders_12[eRotType];
         void* data = make(&stream, count);
-        NiAnimationKey_ms_fillderived_12[type](data, count, self->unk24);
-        NiRotData_ReplaceAnim(self, data, count, type);
+        NiAnimationKey_ms_fillderived_12[eRotType](data, count, self->unk24);
+        NiRotData_ReplaceAnim(self, data, count, eRotType);
     }
 }
 }   // namespace ns_NiRotData_LoadBinary
@@ -379,14 +379,14 @@ extern "C" void NiObject_CreateDeepCopy(NiRotData*, Object**, float, void*);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void NiRotData_ReplaceAnim(Object*, void*, int, int);
 
-void NiRotData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
+void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
 {
-    Object* tmp;
-    int tmp2;
-    void* tmp3;
-    (&tmp)[0] = 0;
-    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
-    Object* value8 = tmp;
+    Object* spDeepCopy;
+    int uiNewNumKeys;
+    void* pkNewKeys;
+    (&spDeepCopy)[0] = 0;
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    Object* value8 = spDeepCopy;
     if (value8 != 0)
     {
         _InterlockedIncrement((long*)&value8->m8);
@@ -396,10 +396,10 @@ void NiRotData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
         int value2 = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
-        (&tmp3)[0] = 0;
-        (&tmp2)[0] = 0;
-        NiAnimationKey_CopySequence(2, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiRotData_ReplaceAnim(value8, tmp3, tmp2, m_eType);
+        (&pkNewKeys)[0] = 0;
+        (&uiNewNumKeys)[0] = 0;
+        NiAnimationKey_CopySequence(2, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiRotData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m0 != (void*)value8)
     {
@@ -427,7 +427,7 @@ void NiRotData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
             value8->vf1();
         }
     }
-    Object* value12 = tmp;
+    Object* value12 = spDeepCopy;
     if (value12 != 0)
     {
         if (_InterlockedDecrement((long*)&value12->m8) == 0)

@@ -1437,13 +1437,13 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             nodeRotation.r[0] = RotationRow(hit.node->world, 0);
             nodeRotation.r[1] = RotationRow(hit.node->world, 1);
             nodeRotation.r[2] = RotationRow(hit.node->world, 2);
-            AlignedPoint hitNormal, hitTangent, hitBinormal;
+            AlignedPoint hitNormal, hitBinormal, hitTangent;
             // Q14: declare the output before hitPosAdj and transform the separate input after the axes.
             AlignedPoint hitPos;
             AlignedPoint hitPosAdj(TransformVector(hitWorld, invOriginOffset));
             _mm_store_ps(&hitNormal.x, RotateAxis(nodeRotation, hit.flipped ? -NiPoint3_UNIT_X : NiPoint3_UNIT_X));
-            _mm_store_ps(&hitBinormal.x, RotateAxis(nodeRotation, NiPoint3_UNIT_Y));
-            _mm_store_ps(&hitTangent.x, RotateAxis(nodeRotation, NiPoint3::UNIT_Z));
+            _mm_store_ps(&hitTangent.x, RotateAxis(nodeRotation, NiPoint3_UNIT_Y));
+            _mm_store_ps(&hitBinormal.x, RotateAxis(nodeRotation, NiPoint3::UNIT_Z));
             hitPos = TransformVector(hitWorld, localPosition);
             const float distance = XMVectorGetX(XMVector3Dot(_mm_sub_ps(hitPosAdj, hitPos), hitNormal));
             hitPosAdj = _mm_sub_ps(hitPosAdj, _mm_mul_ps(_mm_set_ps1(distance), hitNormal));
@@ -1501,9 +1501,9 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
                     out[3] = extra->storage.records[0].size;
                 }
                 if (ConstantSlot slot = ConstantSlot(domain, BSShader_pCurrentDomainShader->offsets[12]))
-                    Write3(slot.Data(), hitTangent);
-                if (ConstantSlot slot = ConstantSlot(domain, BSShader_pCurrentDomainShader->offsets[13]))
                     Write3(slot.Data(), hitBinormal);
+                if (ConstantSlot slot = ConstantSlot(domain, BSShader_pCurrentDomainShader->offsets[13]))
+                    Write3(slot.Data(), hitTangent);
                 if (ConstantSlot slot = ConstantSlot(domain, BSShader_pCurrentDomainShader->offsets[14])) {
                     float* out = slot.Data();
                     out[0] = hitPosAdj.x - state->posAdjust.m128_f32[0];
@@ -1513,7 +1513,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             }
             if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[13])) {
                 XMMATRIX* out = reinterpret_cast<XMMATRIX*>(slot.Data());
-                const XMMATRIX kmat(_mm_and_ps(hitBinormal, g_XMMask3), _mm_and_ps(hitTangent, g_XMMask3),
+                const XMMATRIX kmat(_mm_and_ps(hitTangent, g_XMMask3), _mm_and_ps(hitBinormal, g_XMMask3),
                                     _mm_and_ps(hitNormal, g_XMMask3), g_XMIdentityR3);
                 *out = DirectX_XMMatrixMultiplyTranspose(kmat, ShadowState()->view);
             }
@@ -1524,8 +1524,8 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
                     Write3(tangentOut, refPoseBinormal);
                     Write3(binormalOut, refPoseTangent);
                 } else {
-                    Write3(tangentOut, hitTangent);
-                    Write3(binormalOut, hitBinormal);
+                    Write3(tangentOut, hitBinormal);
+                    Write3(binormalOut, hitTangent);
                 }
             }
         }

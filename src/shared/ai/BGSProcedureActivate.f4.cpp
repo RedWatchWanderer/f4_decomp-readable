@@ -852,27 +852,27 @@ private:
 };
 
 // src: PC_PDB_2019 0x1406c6880
-void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BGSProcessContext& context)
+void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BGSProcessContext& arContext)
 {
     ScopedMemoryContext memoryContext(0x70);
     const bool needsMoreActivations = remainingCount > 0;
-    Actor& actor = context.rParams.rActor;
+    Actor& actor = arContext.rParams.rActor;
     AIProcess* process = actor.GetCurrentProcess();
     if (needsMoreActivations && pTarget->HasNext()) {
-        TESQuest* quest = context.rParams.pQuest;
-        AITargetContext targetContext = { actor, quest };
+        TESQuest* quest = arContext.rParams.pQuest;
+        AITargetContext targContext = { actor, quest };
         pTarget->Next();
-        pTargetObject = pTarget->GetObjectA(targetContext);
-        process->SetTarget(&actor, pTarget->GetRef(targetContext));
-        SetLocationFromTarget(context);
+        pTargetObject = pTarget->GetObjectA(targContext);
+        process->SetTarget(&actor, pTarget->GetRef(targContext));
+        SetLocationFromTarget(arContext);
     } else {
         bActivationPending = false;
         process->ClearActionHeadTrackTarget(&actor, true);
         process->SetTarget(&actor, BSUntypedPointerHandle_21_5_hNull);
         if (needsMoreActivations)
-            context.SetNodeFailed();
+            arContext.SetNodeFailed();
         else
-            context.SetNodeSucceeded();
+            arContext.SetNodeSucceeded();
     }
 }
 }   // namespace ns_BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete

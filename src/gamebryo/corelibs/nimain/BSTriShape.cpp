@@ -41,19 +41,19 @@ struct TrackedRecord {  // src: reasoned name
     short flags;
 };
 
-void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* dst)  // src: reasoned name
+void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* pkDest)  // src: reasoned name
 {
-    BSGeometry_CopyMembers(src, dst);
-    if (src->ptr != dst->ptr)
+    BSGeometry_CopyMembers(src, pkDest);
+    if (src->ptr != pkDest->ptr)
     {
         if (src->ptr)
             IRendererResourceManager_pInstance->releaseA(src->ptr);
-        if (dst->ptr)
-            IRendererResourceManager_pInstance->releaseB(dst->ptr);
-        BSGeometry_SetRendererData(dst, src->ptr);
+        if (pkDest->ptr)
+            IRendererResourceManager_pInstance->releaseB(pkDest->ptr);
+        BSGeometry_SetRendererData(pkDest, src->ptr);
     }
-    dst->count = src->count;
-    dst->flags = src->flags;
+    pkDest->count = src->count;
+    pkDest->flags = src->flags;
 }
 }   // namespace ns_BSTriShape_CopyMembers
 
@@ -256,8 +256,8 @@ static_assert(sizeof(NiAVObject) == 0x120, "Scene object layout");
 static_assert(sizeof(BSGeometry) == 0x160, "Geometry layout");
 
 // src: PC_PDB_2019 0x141bb65f0
-BSTriShape::BSTriShape(void* rendererData, uint64_t vertexDesc, unsigned int vertexCount, unsigned int triangleCount)
-    : BSGeometry(rendererData, vertexDesc), numTriangles(triangleCount), numVertices(static_cast<uint16_t>(vertexCount))
+BSTriShape::BSTriShape(void* apRendererData, uint64_t auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount)
+    : BSGeometry(apRendererData, auiVertexDesc), numTriangles(auiTriangleCount), numVertices(static_cast<uint16_t>(auiVertexCount))
 {
     geometryType = kTriShape;
 }
@@ -332,10 +332,10 @@ extern char BSDynPosData_TagS[];
 extern void* BSDynPosData_vftable[];
 void NiExtraData_ctor_BSFixedString(BSDynPosData*, void*);
 
-BSDynPosData* BSDynPosData_ctor(BSDynPosData* apThis, unsigned __int64 auiArg1)
+BSDynPosData* BSDynPosData_ctor(BSDynPosData* apThis, unsigned __int64 apData)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSDynPosData_TagS);
-	apThis->pBuffer = auiArg1;
+	apThis->pBuffer = apData;
 	apThis->pVtable = BSDynPosData_vftable;
 	return apThis;
 }

@@ -31,19 +31,19 @@ extern uint32_t BSDFTiledLighting_uiBuffer;                 // current lane
 extern uint32_t BSDFTiledLighting_uiNumLights[];               // per-lane record counters
 extern Record BSDFTiledLighting_pLightDataList[][0x271];  // records per lane
 
-void BSDFTiledLighting_AddLight(unsigned int mode, const Vec3* a, float value, const Vec3* b,
-                   const Vec3* c, bool f1, bool f2, bool f3, bool f4)
+void BSDFTiledLighting_AddLight(unsigned int uiType, const Vec3* aPosition, float afRadius, const Vec3* aColor,
+                   const Vec3* aAttenuation, bool abIgnoreRoughness, bool abIgnoreRim, bool abAttenuationOnly, bool abSpecular)
 {
 	uint32_t lane = BSDFTiledLighting_uiBuffer;
 	uint32_t& count = BSDFTiledLighting_uiNumLights[lane];
 	uint32_t index = count;
 	Record* r = &BSDFTiledLighting_pLightDataList[lane][index];
-	r->flags = mode == 0;
-	r->a = *a;
-	r->value = value;
-	r->b = *b;
-	r->c = *c;
-	r->flags |= (f1 ? 2 : 0) | (f2 ? 4 : 0) | (f3 ? 8 : 0) | (f4 ? 0x10 : 0);
+	r->flags = uiType == 0;
+	r->a = *aPosition;
+	r->value = afRadius;
+	r->b = *aColor;
+	r->c = *aAttenuation;
+	r->flags |= (abIgnoreRoughness ? 2 : 0) | (abIgnoreRim ? 4 : 0) | (abAttenuationOnly ? 8 : 0) | (abSpecular ? 0x10 : 0);
 	++count;
 }
 

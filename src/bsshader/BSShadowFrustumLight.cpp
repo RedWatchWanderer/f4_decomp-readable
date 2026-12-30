@@ -292,7 +292,7 @@ void BSShadowLight_AccumulateShadowMap(BSShadowFrustumLight* light, ShadowMapDat
 
 // src: RTTI (slot 9 of BSShadowFrustumLight's vtable) and a reasoned name. With a geometry list, hands every entry not
 // flagged as skipped to the accumulator; without one, runs the base light's pass.
-void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* argument)
+void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* apFullCuller)
 {
     BSFadeNode* geometry = light->geometry;
     if (geometry) {
@@ -305,7 +305,7 @@ void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* argum
             }
         }
     } else {
-        BSShadowLight_AccumulateShadowMap(light, light->culling, argument);
+        BSShadowLight_AccumulateShadowMap(light, light->culling, apFullCuller);
     }
 }
 }   // namespace ns_BSShadowFrustumLight_Accumulate
@@ -521,10 +521,10 @@ namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShadowFrustumLight_lambda_95253e34_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowFrustumLight_lambda_95253e34_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call
@@ -535,9 +535,9 @@ namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShadowFrustumLight_lambda_0b2c2920_operator_call(void*, void** handle)
+bool BSShadowFrustumLight_lambda_0b2c2920_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call

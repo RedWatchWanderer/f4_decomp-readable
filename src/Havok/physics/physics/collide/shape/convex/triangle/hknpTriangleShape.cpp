@@ -241,7 +241,7 @@ struct hknpInplaceTriangleShape
 
 extern Source* hkSingleton_hknpGlobals_s_instance;
 
-hknpInplaceTriangleShape* hknpInplaceTriangleShape_ctor(hknpInplaceTriangleShape* object, float value)
+hknpInplaceTriangleShape* hknpInplaceTriangleShape_ctor(hknpInplaceTriangleShape* object, float radius)
 {
     __m128* source = (__m128*)hkSingleton_hknpGlobals_s_instance->items;
     int count = 15;
@@ -249,7 +249,7 @@ hknpInplaceTriangleShape* hknpInplaceTriangleShape_ctor(hknpInplaceTriangleShape
     for (; count > 0; --count)
         *destination++ = *source++;
 
-    object->elements[1].m_values[1] = value;
+    object->elements[1].m_values[1] = radius;
     return object;
 }
 }   // namespace ns_hknpInplaceTriangleShape_ctor_float

@@ -640,7 +640,7 @@ struct TESObjectLAND {
     void Attach3D(bool createPhysics);
 };
 
-void TESObjectLAND::Attach3D(bool createPhysics) {
+void TESObjectLAND::Attach3D(bool abCreateHavokData) {
     if (!loadedData) {
         return;
     }
@@ -673,62 +673,62 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
     }
 
     hknpBSMaterialProperties* materialProperties = 0;
-    if (createPhysics) {
+    if (abCreateHavokData) {
         hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         void* mem = router->heap->BlockAlloc(sizeof(hknpBSMaterialProperties));
         materialProperties = mem ? new (mem) hknpBSMaterialProperties() : 0;
     }
 
     if (!loadedData->quadNodes[0]) {
-        bool savedAppCulled[4];
-        memset(savedAppCulled, 0, sizeof(savedAppCulled));
-        HeightBounds totalBounds = { FLT_MAX, -FLT_MAX };
-        void* quadShapes[4];
-        uint16_t materialIds[4][289];
+        bool pbculled[4];
+        memset(pbculled, 0, sizeof(pbculled));
+        HeightBounds landminmax = { FLT_MAX, -FLT_MAX };
+        void* pquadstrips[4];
+        uint16_t tagA[4][289];
 
         for (uint8_t quad = 0; quad < 4; ++quad) {
             NiAVObject* landNode = parentCell->GetLandNode();
             loadedData->quadNodes[quad] = landNode ? landNode->children[quad] : 0;
             if (loadedData->quadNodes[quad]) {
-                savedAppCulled[quad] = (loadedData->quadNodes[quad]->flags & 1) != 0;
+                pbculled[quad] = (loadedData->quadNodes[quad]->flags & 1) != 0;
                 loadedData->quadNodes[quad]->SetAppCulled(true);
                 TESObjectLAND_MakeLandTriStrips(this, quad);
-                quadShapes[quad] = loadedData->quadShapes[quad];
-                loadedData->quadNodes[quad]->VFunc208(false, quadShapes[quad]);
+                pquadstrips[quad] = loadedData->quadShapes[quad];
+                loadedData->quadNodes[quad]->VFunc208(false, pquadstrips[quad]);
 
-                if (createPhysics) {
+                if (abCreateHavokData) {
                     for (uint16_t vert = 0; vert < 289; ++vert) {
                         void* texSet = TESObjectLAND_GetMainTexture_uchar(this, quad, vert);
                         uint32_t matId = 0;
                         if (texSet) {
                             matId = TESLandTexture_GetHavokMaterialType(texSet);
                         }
-                        materialIds[quad][vert] = bhkUtilFunctions_AddTagForMaterial(materialProperties, matId);
+                        tagA[quad][vert] = bhkUtilFunctions_AddTagForMaterial(materialProperties, matId);
                     }
                 }
 
                 BSMultiBoundShape* quadShape = loadedData->quadNodes[quad]->multiBound->shape;
-                HeightBounds quadBounds;
-                TESObjectLAND_GetMinMaxBlockHeight(this, &quadBounds, quad);
+                HeightBounds kminmax;
+                TESObjectLAND_GetMinMaxBlockHeight(this, &kminmax, quad);
                 quadShape->halfExtents.x = 1024.0f;
-                float maxZ = quadBounds.maxZ;
-                float minZ = quadBounds.minZ;
+                float maxZ = kminmax.maxZ;
+                float minZ = kminmax.minZ;
                 NiPoint3& quadHalfExtents = quadShape->halfExtents;
                 quadHalfExtents = NiPoint3(quadHalfExtents.x, 1024.0f, (maxZ - minZ) * 0.5f);
 
-                NiPoint3 center = NiPoint3_ZERO;
+                NiPoint3 kcenter = NiPoint3_ZERO;
                 float baseX = static_cast<float>(GetCoordX() * 4096) + 1024.0f;
-                center.x = baseX + static_cast<float>((static_cast<int32_t>(quad) % 2) * 2048);
+                kcenter.x = baseX + static_cast<float>((static_cast<int32_t>(quad) % 2) * 2048);
                 float baseY = static_cast<float>(GetCoordY() * 4096) + 1024.0f;
-                center.y = baseY + static_cast<float>((quad >> 1) * 2048);
-                center.z = (maxZ + minZ) * 0.5f;
-                quadShape->SetCenter(center);
+                kcenter.y = baseY + static_cast<float>((quad >> 1) * 2048);
+                kcenter.z = (maxZ + minZ) * 0.5f;
+                quadShape->SetCenter(kcenter);
 
-                if (totalBounds.minZ > minZ) {
-                    totalBounds.minZ = minZ;
+                if (landminmax.minZ > minZ) {
+                    landminmax.minZ = minZ;
                 }
-                if (totalBounds.maxZ < maxZ) {
-                    totalBounds.maxZ = maxZ;
+                if (landminmax.maxZ < maxZ) {
+                    landminmax.maxZ = maxZ;
                 }
             }
         }
@@ -737,19 +737,19 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
         NiAVObject* boundNode = cellNode->GetMultiBoundNode();
         if (boundNode) {
             BSMultiBoundShape* shape = boundNode->multiBound->shape;
-            HeightBounds cellBounds = totalBounds;
-            float maxZ = cellBounds.maxZ + 4096.0f;
+            HeightBounds lmx = landminmax;
+            float maxZ = lmx.maxZ + 4096.0f;
             NiPoint3& cellHalfExtents = shape->halfExtents;
-            cellHalfExtents = NiPoint3(cellHalfExtents.x, shape->halfExtents.y, (maxZ - cellBounds.minZ) * 0.5f);
-            NiPoint3 center;
-            center.x = shape->center.x;
-            center.y = shape->center.y;
-            center.z = (cellBounds.minZ + maxZ) * 0.5f;
-            shape->SetCenter(center);
+            cellHalfExtents = NiPoint3(cellHalfExtents.x, shape->halfExtents.y, (maxZ - lmx.minZ) * 0.5f);
+            NiPoint3 kcenter;
+            kcenter.x = shape->center.x;
+            kcenter.y = shape->center.y;
+            kcenter.z = (lmx.minZ + maxZ) * 0.5f;
+            shape->SetCenter(kcenter);
         }
 
-        if (createPhysics) {
-            TESObjectLAND_CreateCellHfCollision(this, 0, &materialIds[0][0], materialProperties, 0x484, false);
+        if (abCreateHavokData) {
+            TESObjectLAND_CreateCellHfCollision(this, 0, &tagA[0][0], materialProperties, 0x484, false);
         }
 
         landFlags |= 8;
@@ -757,16 +757,16 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
         for (uint32_t quad = 0; quad < 4; ++quad) {
             if (loadedData->quadNodes[quad] != 0) {
                 NiAVObject* const& quadNode = loadedData->quadNodes[quad];
-                quadNode->SetAppCulled(savedAppCulled[quad]);
-                NiUpdateData updateData;
-                NiAVObject_Update(loadedData->quadNodes[quad], &updateData);
+                quadNode->SetAppCulled(pbculled[quad]);
+                NiUpdateData UpdateData;
+                NiAVObject_Update(loadedData->quadNodes[quad], &UpdateData);
             }
         }
     }
 
     TESObjectLAND_UpdateCullState(this);
 
-    if (createPhysics) {
+    if (abCreateHavokData) {
         materialProperties->RemoveReference();
     }
 

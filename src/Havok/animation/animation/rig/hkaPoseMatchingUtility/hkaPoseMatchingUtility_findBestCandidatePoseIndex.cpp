@@ -41,8 +41,8 @@ public:
 
 int hkaPoseMatchingUtility::findBestCandidatePoseIndex(const hkQsTransformf* poseModelSpace, float& error) const
 {
-    hkQuaternionf frame;
-    computeOrientation(poseModelSpace, frame);
+    hkQuaternionf ragdollFrame;
+    computeOrientation(poseModelSpace, ragdollFrame);
 
     const hkVector4f& axis = m_rotationAxis;
     const int k = axis.getIndexOfMaxAbsComponent<3>();
@@ -50,7 +50,7 @@ int hkaPoseMatchingUtility::findBestCandidatePoseIndex(const hkQsTransformf* pos
     const hkVector4f unit = hkVector4f::getConstant((hkVectorConstant)(c1 + (int)HK_QUADREAL_1000));
 
     hkVector4f rotated;
-    rotated._setRotatedDir(frame, unit);
+    rotated._setRotatedDir(ragdollFrame, unit);
     hkVector4f n;
     n.setCross(rotated, axis);
     n.normalize<3, HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
@@ -63,7 +63,7 @@ int hkaPoseMatchingUtility::findBestCandidatePoseIndex(const hkQsTransformf* pos
     axisFrame.set(rot);
     hkQuaternionf inv;
     inv.setInverse(axisFrame);
-    frame.setMul(inv, frame);
+    ragdollFrame.setMul(inv, ragdollFrame);
 
     hkSimdFloat32 bestError = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     hkIntVector bestIndex;
@@ -78,7 +78,7 @@ int hkaPoseMatchingUtility::findBestCandidatePoseIndex(const hkQsTransformf* pos
         for (__int64 i = 0; i < n2; ++i, ++p)
         {
             const hkVector4f ref = p->m_reference.m_vec;
-            const hkSimdFloat32 d = ref.dot<4>(frame.m_vec);
+            const hkSimdFloat32 d = ref.dot<4>(ragdollFrame.m_vec);
             hkSimdFloat32 a;
             a.setAbs(d);
             const hkSimdFloat32 err = hkSimdFloat32::getConstant<HK_QUADREAL_1>() - a;

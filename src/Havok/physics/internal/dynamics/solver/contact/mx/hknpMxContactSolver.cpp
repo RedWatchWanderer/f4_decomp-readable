@@ -230,13 +230,13 @@ struct Object {
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int count, void** out)
+void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int numInjectors, void** injectors)
 {
-    uint32_t size = (uint32_t)count * 0x8e0;
+    uint32_t size = (uint32_t)numInjectors * 0x8e0;
     void* block = hkContainerHeapAllocator_s_alloc.vtable->unk18(&hkContainerHeapAllocator_s_alloc, &size);
 
-    for (int i = 0; i < count; ++i) {
-        out[i] = block;
+    for (int i = 0; i < numInjectors; ++i) {
+        injectors[i] = block;
         block = (uint8_t*)block + 0x8e0;
     }
 }
@@ -267,12 +267,12 @@ struct LocalObject {
     uint64_t unk18;
 };
 
-void hknpMxContactSolver_destroyInjectors(hknpMxContactSolver* context, LocalObject* buffer, int count)
+void hknpMxContactSolver_destroyInjectors(hknpMxContactSolver* context, LocalObject* injectors, int numInjectors)
 {
-    (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, buffer->data, (uint32_t)(count * 0x8e0));
+    (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, injectors->data, (uint32_t)(numInjectors * 0x8e0));
 
-    uint64_t* words = (uint64_t*)buffer;
-    for (int i = 0; i < count; ++i)
+    uint64_t* words = (uint64_t*)injectors;
+    for (int i = 0; i < numInjectors; ++i)
         words[i] = 0;
 }
 }   // namespace ns_hknpMxContactSolver_destroyInjectors
@@ -433,9 +433,9 @@ struct Object
 };
 
 
-void hknpMxContactSolver_setMergeFriction(hknpMxContactSolver* apArg1, Object* apArg2, unsigned int apArg3)
+void hknpMxContactSolver_setMergeFriction(hknpMxContactSolver* apArg1, Object* injector, unsigned int mergeFriction)
 {
-    apArg2->m8a0 = apArg3;
+    injector->m8a0 = mergeFriction;
 }
 }   // namespace ns_hknpMxContactSolver_setMergeFriction
 
@@ -482,9 +482,9 @@ struct Object
 };
 
 
-void hknpMxContactSolver_resetHintUsingSameBodies(hknpMxContactSolver* apArg1, Object* apArg2)
+void hknpMxContactSolver_resetHintUsingSameBodies(hknpMxContactSolver* apArg1, Object* injector)
 {
-    apArg2->m800 = 0;
+    injector->m800 = 0;
 }
 }   // namespace ns_hknpMxContactSolver_resetHintUsingSameBodies
 
@@ -1162,22 +1162,22 @@ extern "C" void hkBlockStreamBase_Writer_batchReserveAndAdvance(hknpCsUint8Write
 extern "C" void hkBlockStreamBase_Range_setEndPoint(Range* apRange, const hknpCsUint8Writer* apWriter);
 
 // The range head keeps only the low words of the writer's two 32-bit counters.
-void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(hknpCsContactJacRange* apThis, hknpCsUint8Writer* apWriter)
+void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(hknpCsContactJacRange* jacobianRange, hknpCsUint8Writer* writer)
 {
-	void* pData = apWriter->m_currentBlock;
-	unsigned short uWord10 = (unsigned short)apWriter->m_currentByteLocation;
-	unsigned short uWord14 = (unsigned short)apWriter->m_currentBlockNumElems;
-	int iCount = -(apWriter->m_blockStream->m_i8 + apWriter->m_currentBlockNumElems);
+	void* pData = writer->m_currentBlock;
+	unsigned short uWord10 = (unsigned short)writer->m_currentByteLocation;
+	unsigned short uWord14 = (unsigned short)writer->m_currentBlockNumElems;
+	int iCount = -(writer->m_blockStream->m_i8 + writer->m_currentBlockNumElems);
 
-	Range& kRange = apThis->m_tempsRange;
-	kRange.m_pData0 = pData;
-	kRange.m_u8 = uWord10;
-	kRange.m_uA = uWord14;
-	kRange.m_iC = iCount;
+	Range& tempsRange = jacobianRange->m_tempsRange;
+	tempsRange.m_pData0 = pData;
+	tempsRange.m_u8 = uWord10;
+	tempsRange.m_uA = uWord14;
+	tempsRange.m_iC = iCount;
 
-	hkBlockStreamBase_Writer_batchReserveAndAdvance(apWriter, apThis->m_numElements, 16);
+	hkBlockStreamBase_Writer_batchReserveAndAdvance(writer, jacobianRange->m_numElements, 16);
 
-	hkBlockStreamBase_Range_setEndPoint(&apThis->m_tempsRange, apWriter);
+	hkBlockStreamBase_Range_setEndPoint(&jacobianRange->m_tempsRange, writer);
 }
 }   // namespace ns_hknpMxContactSolver_allocateTemps_Impl_allocateTemps
 
@@ -1755,10 +1755,10 @@ template <class T>
 template <class S>
 S* hkBlockStream<T>::Writer::write16(const S* __restrict data, int numBytes)
 {
-	S* dst = static_cast<S*>(reserve(numBytes));
-	hkString::memCpy16NonEmpty(dst, data, numBytes >> 4);
+	S* dstCache = static_cast<S*>(reserve(numBytes));
+	hkString::memCpy16NonEmpty(dstCache, data, numBytes >> 4);
 	advance(numBytes);
-	return dst;
+	return dstCache;
 }
 
 template hknpMxContactJacobianBase<1>* hkBlockStream<unsigned char>::Writer::write16<hknpMxContactJacobianBase<1> >(const hknpMxContactJacobianBase<1>* __restrict data, int numBytes);
@@ -1780,18 +1780,18 @@ struct hknpMxJacobianSorter {
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* block);
 
-int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(hknpMxJacobianSorter* owner, unsigned int unused, void** out1, void** out2)
+int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(hknpMxJacobianSorter* owner, unsigned int bodyIdsHashCode, void** jacOut, void** jacOnPpuOut)
 {
     hknpCsContactJacWriter* block = owner->m_jacWriter;
     int32_t offset = block->m_currentByteLocation;
-    void* result;
+    void* jacobians;
     if (offset + 0x150 <= 0xfe0)
-        result = block->m_currentBlock + 0x20 + offset;
+        jacobians = block->m_currentBlock + 0x20 + offset;
     else
-        result = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(block);
+        jacobians = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(block);
 
-    *out1 = result;
-    *out2 = result;
+    *jacOut = jacobians;
+    *jacOnPpuOut = jacobians;
 
     hknpCsContactJacWriter* block2 = owner->m_jacWriter;
     block2->m_currentByteLocation += 0x150;
@@ -1919,18 +1919,18 @@ void hknpMxJacobianSorter::flushElementRange(int startIndex, int numElementsToFl
 
     int end = startIndex + numElementsToFlush;
     MxJacobianElement* first = &elements[startIndex];
-    MxJacobianElement* cursor = first;
+    MxJacobianElement* s = first;
     int k = startIndex;
     for (; k < end; k++)
     {
-        cursor->unk00 = 0;
-        cursor++;
+        s->unk00 = 0;
+        s++;
     }
 
     MxJacobianElement* dst = first;
     for (; k < numElems; k++)
     {
-        *dst++ = *cursor++;
+        *dst++ = *s++;
     }
 
     m_numOpenElements = numElems - numElementsToFlush;
@@ -1967,11 +1967,11 @@ static inline hknpCollisionFlags _getCombinedBodyFlags(hknpCdBodyBase const& a, 
                    | (b.m_body ? b.m_body->m_collisionFlags : 0u);
     hknpCollisionFlags r; r.m_value = (int)f; return r;
 }
-hknpCollisionFlags hknpModifierManager::getCombinedBodyFlagsSafe(hknpCdBodyBase const& a, hknpCdBodyBase const& b) const
+hknpCollisionFlags hknpModifierManager::getCombinedBodyFlagsSafe(hknpCdBodyBase const& cdBodyA, hknpCdBodyBase const& cdBodyB) const
 {
-    hknpCollisionFlags bf = _getCombinedBodyFlags(a, b);
-    unsigned int matA = a.m_material ? a.m_material->m_flags : 0u;
-    unsigned int matB = b.m_material ? b.m_material->m_flags : 0u;
+    hknpCollisionFlags bf = _getCombinedBodyFlags(cdBodyA, cdBodyB);
+    unsigned int matA = cdBodyA.m_material ? cdBodyA.m_material->m_flags : 0u;
+    unsigned int matB = cdBodyB.m_material ? cdBodyB.m_material->m_flags : 0u;
     unsigned int combined = (unsigned int)m_globalBodyFlags | matA | matB | (unsigned int)bf.m_value;
     hknpCollisionFlags r; r.m_value = (int)combined; return r;
 }

@@ -321,22 +321,22 @@ private:
 };
 
 // src: PC_PDB_2019 0x1425566a0
-bool BSPathingSearchRayCast::RayCast(const NiPoint3& start, const NiPoint3& end,
-                                   NiPoint3& hitPoint, float heightOffset)
+bool BSPathingSearchRayCast::RayCast(const NiPoint3& aStart, const NiPoint3& aGoal,
+                                   NiPoint3& aRetLoc, float afStepHeight)
 {
-    const NiPoint3 offset = NiPoint3_UNIT_Z * heightOffset;
-    const NiPoint3 raisedStart = offset + start;
-    const NiPoint3 raisedEnd = offset + end;
+    const NiPoint3 offset = NiPoint3_UNIT_Z * afStepHeight;
+    const NiPoint3 raisedStart = offset + aStart;
+    const NiPoint3 raisedEnd = offset + aGoal;
 
     pickData->Reset();
     bool found = false;
     pickData->SetStartEnd(raisedStart, raisedEnd);
     if (!world->PickObject(*pickData)) {
-        const NiPoint3 lowerEnd = raisedEnd - NiPoint3_UNIT_Z * (heightOffset + maxDropDistance);
+        const NiPoint3 lowerEnd = raisedEnd - NiPoint3_UNIT_Z * (afStepHeight + maxDropDistance);
         pickData->Reset();
         pickData->SetStartEnd(raisedEnd, lowerEnd);
         if (world->PickObject(*pickData)) {
-            hitPoint = raisedEnd + (lowerEnd - raisedEnd) * pickData->GetHitFraction();
+            aRetLoc = raisedEnd + (lowerEnd - raisedEnd) * pickData->GetHitFraction();
             found = true;
         }
     }
@@ -354,10 +354,10 @@ extern "C" bool bhkWorld_PickObject(void* self, void* a);
 class bhkWorld;
 class bhkPickData;
 
-extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast* self, void* a, void* b)
+extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast* self, void* aStart, void* aGoal)
 {
     bhkPickData_Reset(self->pPickData);
-    bhkPickData_SetStartEnd(self->pPickData, a, b);
+    bhkPickData_SetStartEnd(self->pPickData, aStart, aGoal);
     bool result = !bhkWorld_PickObject(self->pHavokWorld, self->pPickData);
     bhkPickData_Reset(self->pPickData);
     return result;
@@ -478,12 +478,12 @@ struct Cls {
 
 extern "C" void BSPathingSearchRayCast_UpdateAndAttachDebugGeometry()
 {
-    Cls local;
-    local.x = 0.0f;
-    local.unk08 = 0;
-    local.unk10 = 0;
-    local.unk18 = 0;
-    NiAVObject_Update(BSPathingSearchRayCast_spRootDrawNode, &local);
+    Cls updata;
+    updata.x = 0.0f;
+    updata.unk08 = 0;
+    updata.unk10 = 0;
+    updata.unk18 = 0;
+    NiAVObject_Update(BSPathingSearchRayCast_spRootDrawNode, &updata);
     void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSNavmeshRender) + 8);
     void** vtbl = *reinterpret_cast<void***>(obj);
     reinterpret_cast<void(*)(void*, void*, uint8_t)>(vtbl[0x1d0 / 8])(obj, BSPathingSearchRayCast_spRootDrawNode, 1);
@@ -599,11 +599,11 @@ struct Item48SmallArray
     };
 };
 
-void Item48SmallArray::FillItems(uint32_t index, uint32_t count, Item48 value)
+void Item48SmallArray::FillItems(uint32_t aiStartIndex, uint32_t aiCount, Item48 aP0)
 {
-    Item48* item = GetData() + index;
-    for (uint32_t i = 0; i < count; ++i) {
-        ::new (item) Item48(value);
+    Item48* item = GetData() + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
+        ::new (item) Item48(aP0);
         ++item;
     }
 }
@@ -1093,7 +1093,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 576); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 576); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate
 
 // @f4 0x1425577a0
@@ -1149,7 +1149,7 @@ struct SmallItemArray {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallItemArray* array);
 
 // Destroys all items; frees the heap block too when release is set.
-void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear(SmallItemArray* array, bool release) {
+void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear(SmallItemArray* array, bool abFreeMemory) {
     if (array->Data()) {
         uint32_t count = array->Size();
         LargeItem* item = array->Data();
@@ -1157,7 +1157,7 @@ void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear(SmallItemArray*
             BSPathingNode_dtor(item);
             ++item;
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(array);
         }
         array->Size() = 0;
@@ -1236,9 +1236,9 @@ struct BSNavmeshEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshEdgeLocationArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSNavmeshEdgeLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(BSNavmeshEdgeLocation) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(BSNavmeshEdgeLocation) */);
 }
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems
 
@@ -1252,8 +1252,8 @@ struct Functor {
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* a, void* b, void* c, uint32_t d, uint32_t e);
 };
 
-void Functor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* a, void* b, void* c, uint32_t d, uint32_t e) {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(heap, a, b, c, d, e, 0x240);
+void Functor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize) {
+    BSTSmallArrayHeapAllocatorCore_Reallocate(heap, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x240);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
 
@@ -1303,10 +1303,10 @@ struct InlineEntryArray
     void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap(uint32_t first, uint32_t second);
 };
 
-void InlineEntryArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap(uint32_t first, uint32_t second)
+void InlineEntryArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap(uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Entry scratch;
-    BSTArrayInternal_SwapElements(&Data()[first], &Data()[second], &scratch, sizeof(scratch));
+    BSTArrayInternal_SwapElements(&Data()[aiIndex1], &Data()[aiIndex2], &scratch, sizeof(scratch));
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap
 

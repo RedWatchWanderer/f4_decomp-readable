@@ -14,15 +14,15 @@ extern "C" {
     extern __m128 hkMath_hkSse_floatHalf;
 }
 
-__m128 hkMath_quadReciprocalSquareRoot_hclSphereShape(__m128 input)
+__m128 hkMath_quadReciprocalSquareRoot_hclSphereShape(__m128 r)
 {
     __m128 three = hkMath_hkSse_floatThree;
     __m128 half = hkMath_hkSse_floatHalf;
 
-    __m128 rsqrt_val = _mm_rsqrt_ps(input);
+    __m128 rsqrt_val = _mm_rsqrt_ps(r);
 
 
-    __m128 inv_input = _mm_mul_ps(input, rsqrt_val);
+    __m128 inv_input = _mm_mul_ps(r, rsqrt_val);
     inv_input = _mm_mul_ps(inv_input, rsqrt_val);
 
 

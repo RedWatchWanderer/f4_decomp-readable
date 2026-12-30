@@ -124,17 +124,17 @@ extern unsigned char hkbDetectCloseToGroundModifier_vftable[];
 void hkString_memCpy(Object3*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1, Object2* apArg2)
+void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1, Object2* mod)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = apArg2->m50;
+    apArg1->m_enable = mod->m50;
     apArg1->m0 = hkbDetectCloseToGroundModifier_vftable;
     Object3* sub = (Object3*)&apArg1->m58;
     sub->m0 = 0xffffffff;
     sub->m8 = 0;
     apArg1->m_isCloseToGround = 0;
-    hkString_memCpy(sub, &apArg2->m58, 0x20);
+    hkString_memCpy(sub, &mod->m58, 0x20);
     return apArg1;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_ctor_2
@@ -583,10 +583,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbDetectCloseToGroundModifier_operator_new(unsigned long long value)
+void hkbDetectCloseToGroundModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_operator_new
 

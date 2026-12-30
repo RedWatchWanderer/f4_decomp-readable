@@ -2,19 +2,19 @@
 extern "C" int __cdecl isalpha(int c);   // the statically linked CRT copy
 
 // src: reasoned name (nvapi secure-load helpers: is the module name a full path?)
-int ContainsAbsolutePath(const wchar_t* pszFileName)
+int ContainsAbsolutePath(const wchar_t* szFileName)
 {
-    if (pszFileName == 0)
+    if (szFileName == 0)
     {
         return 0;
     }
 
-    if (pszFileName[0] == 0x5c || pszFileName[0] == 0x2f)
+    if (szFileName[0] == 0x5c || szFileName[0] == 0x2f)
     {
         return 1;
     }
 
-    if (isalpha(pszFileName[0]) && pszFileName[1] == 0x3a && (pszFileName[2] == 0x5c || pszFileName[2] == 0x2f))
+    if (isalpha(szFileName[0]) && szFileName[1] == 0x3a && (szFileName[2] == 0x5c || szFileName[2] == 0x2f))
     {
         return 1;
     }

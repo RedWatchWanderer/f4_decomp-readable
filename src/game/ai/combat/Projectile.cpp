@@ -70,10 +70,10 @@ namespace ns_Projectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Projectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Projectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Projectile_lambda_3917b636_operator_call
@@ -85,10 +85,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Projectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Projectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -106,9 +106,9 @@ Owner* InventoryKill_QEventSource(Object* object);
 void BSTEventSource_InventoryKill_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void InventoryKill_RegisterSink(Object* object)
+void InventoryKill_RegisterSink(Object* apSink)
 {
-    BSTEventSource_InventoryKill_Event_RegisterSink(InventoryKill_QEventSource(object), object);
+    BSTEventSource_InventoryKill_Event_RegisterSink(InventoryKill_QEventSource(apSink), apSink);
 }
 }   // namespace ns_InventoryKill_RegisterSink
 
@@ -120,9 +120,9 @@ Owner* InventoryKill_QEventSource(Object* object);
 void BSTEventSource_InventoryKill_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void InventoryKill_UnregisterSink(Object* object)
+void InventoryKill_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_InventoryKill_Event_UnregisterSink(InventoryKill_QEventSource(object), object);
+    BSTEventSource_InventoryKill_Event_UnregisterSink(InventoryKill_QEventSource(apSink), apSink);
 }
 }   // namespace ns_InventoryKill_UnregisterSink
 
@@ -628,12 +628,12 @@ public:
 };
 
 // Constructor: records a handle to the source and copies its tracked points.
-WobbleControl* WobbleControl::Projectile_WobbleControl_ctor(TESObjectREFR* source)
+WobbleControl* WobbleControl::Projectile_WobbleControl_ctor(TESObjectREFR* apProjectile)
 {
     reference.value = 0;
     pad34 = 0;
-    reference = ReferenceHandle(source);
-    TrackedPoints* tracked = source->GetTrackedPoints();
+    reference = ReferenceHandle(apProjectile);
+    TrackedPoints* tracked = apProjectile->GetTrackedPoints();
     if (tracked)
     {
         for (int i = 0; i < 3; ++i)
@@ -894,9 +894,9 @@ struct TESObjectCELL
 	unsigned char cCellState;
 };
 
-unsigned char Projectile_Manager_IsProjectileCellAttached(Object* apThis)
+unsigned char Projectile_Manager_IsProjectileCellAttached(Object* aspProjectile)
 {
-	Projectile* v0 = apThis->p0;
+	Projectile* v0 = aspProjectile->p0;
 	if (v0)
 	{
 	TESObjectCELL* pb82 = v0->pParentCell;
@@ -935,10 +935,10 @@ struct Manager {
 void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(void* member, void* argument);
 
 // Calls BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile on the member at +0x58 when an argument is given.
-void Manager::AddWobbleControl(Projectile* argument)
+void Manager::AddWobbleControl(Projectile* apProjectile)
 {
-    if (argument) {
-        BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(member, argument);
+    if (apProjectile) {
+        BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(member, apProjectile);
     }
 }
 }   // namespace ns_Projectile_Manager_AddWobbleControl
@@ -1022,10 +1022,10 @@ void Projectile_Manager_DeleteProjectile(void* unused, Projectile& obj)
 namespace ns_Projectile_KillAllFunctor_operator_call {
 void Projectile_Kill(void* ptr);
 
-int32_t Projectile_KillAllFunctor_operator_call(void* unused, const void** value)
+int32_t Projectile_KillAllFunctor_operator_call(void* unused, const void** aspProjectile)
 {
-    if (*value != nullptr)
-        Projectile_Kill(const_cast<void*>(*value));
+    if (*aspProjectile != nullptr)
+        Projectile_Kill(const_cast<void*>(*aspProjectile));
     return 1;
 }
 }   // namespace ns_Projectile_KillAllFunctor_operator_call
@@ -1466,7 +1466,7 @@ public:
 void Projectile_DropRef();
 void TESObjectREFR_DetachHavok(Projectile*, unsigned __int64);
 
-void Projectile_DetachHavok(Projectile* apThis, unsigned __int64 auiArg1)
+void Projectile_DetachHavok(Projectile* apThis, unsigned __int64 ap3d)
 {
 	if (apThis->spCollisionObject)
 	{
@@ -1480,7 +1480,7 @@ void Projectile_DetachHavok(Projectile* apThis, unsigned __int64 auiArg1)
 	{
 	p1702->V47();
 	}
-	TESObjectREFR_DetachHavok(apThis, auiArg1);
+	TESObjectREFR_DetachHavok(apThis, ap3d);
 }
 }   // namespace ns_Projectile_DetachHavok
 
@@ -1542,10 +1542,10 @@ struct Projectile
     TESObjectREFR* spDroppedRefr;
 };
 
-bool Projectile_HasKeyword(Projectile* object, uint32_t value)
+bool Projectile_HasKeyword(Projectile* object, uint32_t apKeyword)
 {
     TESObjectREFR* node = object->spDroppedRefr;
-    if (node != NULL && node->pPendingRegistersA.unknown008(value, NULL))
+    if (node != NULL && node->pPendingRegistersA.unknown008(apKeyword, NULL))
         return true;
     return false;
 }
@@ -2478,13 +2478,13 @@ public:
     bool IsBit16() const { return (flags >> 16) & 1; }
 };
 
-void Projectile::FinishLoadGame(BGSLoadFormBuffer* arg)
+void Projectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESObjectREFR_FinishLoadGame(this, arg);
+    TESObjectREFR_FinishLoadGame(this, apLoadGameBuffer);
     ImpactData* it = begin();
     ImpactData* last = end();
     for (; it != last; ++it)
-        Projectile_ImpactData_FinishLoadGame(it, arg);
+        Projectile_ImpactData_FinishLoadGame(it, apLoadGameBuffer);
     if (!Slot140())
         flags &= ~0x100ull;
     if (!IsBit16()) {
@@ -2805,14 +2805,14 @@ public:
     ActorCause* actorCause;   // 1A0
 };
 
-void Projectile::SetActorCause(ActorCause* cause)
+void Projectile::SetActorCause(ActorCause* apActorCause)
 {
     ActorCause* previous = actorCause;
-    if (previous != cause)
+    if (previous != apActorCause)
     {
-        if (cause)
-            cause->IncRefCount();
-        actorCause = cause;
+        if (apActorCause)
+            apActorCause->IncRefCount();
+        actorCause = apActorCause;
         if (previous)
             previous->DecRefCount();
     }
@@ -3569,7 +3569,7 @@ bool TESObjectREFR_HasAddonFlags(NiNode* object);
 void TESObjectREFR_DetachAddonNodes(NiNode* object);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* object);
 
-void Projectile::TurnOffParticles(bool flag)
+void Projectile::TurnOffParticles(bool abDetach)
 {
     NiNode* outer = unk460();
     if (outer)
@@ -3577,7 +3577,7 @@ void Projectile::TurnOffParticles(bool flag)
         NiNode* inner = outer->unk20();
         if (inner && TESObjectREFR_HasAddonFlags(inner))
         {
-            if (flag)
+            if (abDetach)
                 TESObjectREFR_DetachAddonNodes(inner);
             else
                 TESObjectREFR_RemoveMasterParticleAddonNodes(inner);
@@ -3622,20 +3622,20 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* target, uint32_t a, void*
 void TESObjectREFR_SetOwner(Projectile* object, uint32_t arg);
 void MineDisarmed_NotifyOfMineDisarmed();
 
-bool Projectile_TurnOff(Projectile* self, Actor* other, bool skip)
+bool Projectile_TurnOff(Projectile* self, Actor* apActionActor, bool abSilent)
 {
 	uint8_t deathBit = (uint8_t)(self->data_pObjectReference->flags >> 5);
 	uint8_t stateBit = (uint8_t)(self->uiFlags >> 9);
 	if ((deathBit & 1) && !(stateBit & 1)) {
 		BSSoundHandle_Stop(self->unk1b8);
-		if (!skip) {
+		if (!abSilent) {
 			void* target = self->data_pObjectReference->target;
 			if (target)
 				BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, self->unkd0, 0);
 		}
 		self->uiFlags |= 0x200;
 		TESObjectREFR_SetOwner(self, 0);
-		if (other && other == TESObjectREFR_pPlayerRefr)
+		if (apActionActor && apActionActor == TESObjectREFR_pPlayerRefr)
 			MineDisarmed_NotifyOfMineDisarmed();
 		return true;
 	}
@@ -3801,10 +3801,10 @@ struct bhkPickData {
 };
 
 // Visits the list with this node; updates afterwards when asked. Returns whether anything changed.
-bool bhkPickData::Projectile_PickSceneGraph(NodeList* list, bool force, bool update) {
+bool bhkPickData::Projectile_PickSceneGraph(NodeList* apObject, bool abIgnoreHead, bool update) {
     bool changed = false;
-    VisitContext context = { &force, this, &changed };
-    BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(list, &context);
+    VisitContext context = { &abIgnoreHead, this, &changed };
+    BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(apObject, &context);
     if (update) {
         bhkPickData_SortAllCollectorHits(this);
     }
@@ -3991,7 +3991,7 @@ struct Projectile {
     bhkNPCollisionObject* spCollisionObject;
 };
 
-extern "C" void Projectile_GetPosition(Projectile* self, __m128* out)
+extern "C" void Projectile_GetPosition(Projectile* self, __m128* aptLoc)
 {
     void* p = self->spCollisionObject;
     if (p != nullptr) {
@@ -4000,7 +4000,7 @@ extern "C" void Projectile_GetPosition(Projectile* self, __m128* out)
             void* ptr1702 = bhkNPCollisionObject_GetBody(self->spCollisionObject);
             __m128 v = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(ptr1702) + 0x30));
             v = _mm_mul_ps(v, vHk2BSScaleSC_Projectile);
-            _mm_store_ps(reinterpret_cast<float*>(out), v);
+            _mm_store_ps(reinterpret_cast<float*>(aptLoc), v);
         }
     }
 }
@@ -4232,22 +4232,22 @@ BGSMaterialType* Projectile_GetMaterialAtImpact_CFilter(
 
 BGSMaterialType* Projectile_GetMaterialAtImpact_hknpCollisionResult(
     Projectile* projectile,
-    TESObjectREFR* target,
-    const NiPoint3& point,
-    const hknpCollisionResult& collisionResult,
-    NiNode* node,
-    BGSBodyPartDefs::LIMB_ENUM limb)
+    TESObjectREFR* apTargetRef,
+    const NiPoint3& arHitLocation,
+    const hknpCollisionResult& arResult,
+    NiNode* apClosestBone,
+    BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb)
 {
-    uint32_t thirdValue = collisionResult.m_hitBodyInfo_m_shapeKey_m_storage;
+    uint32_t thirdValue = arResult.m_hitBodyInfo_m_shapeKey_m_storage;
     return Projectile_GetMaterialAtImpact_CFilter(
         projectile,
-        target,
-        point,
-        collisionResult.m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage,
-        collisionResult.m_hitBodyInfo_m_bodyId_m_value,
+        apTargetRef,
+        arHitLocation,
+        arResult.m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage,
+        arResult.m_hitBodyInfo_m_bodyId_m_value,
         thirdValue,
-        node,
-        limb);
+        apClosestBone,
+        aeDamagedLimb);
 }
 }   // namespace ns_Projectile_GetMaterialAtImpact_hknpCollisionResult
 
@@ -4432,16 +4432,16 @@ struct Projectile {
     TESBoundObject* data_pObjectReference;
 };
 
-extern "C" void Projectile_GetCollisionFilter(Projectile* self, uint32_t* out)
+extern "C" void Projectile_GetCollisionFilter(Projectile* self, uint32_t* arFilter)
 {
-    *out = 0;
+    *arFilter = 0;
     uint32_t v = BGSProjectile_GetCollisionLayer(self->data_pObjectReference);
-    *out = (*out & 0xffffff80U) | (v & 0x7fU);
+    *arFilter = (*arFilter & 0xffffff80U) | (v & 0x7fU);
     void** vtable = *reinterpret_cast<void***>(self);
     typedef uint32_t (__fastcall *Fn)(Projectile*);
     uint32_t r = reinterpret_cast<Fn>(vtable[0xe0])(self);
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(out) + 2) = 0;
-    *out |= r << 16;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(arFilter) + 2) = 0;
+    *arFilter |= r << 16;
 }
 }   // namespace ns_Projectile_GetCollisionFilter
 
@@ -4915,18 +4915,18 @@ struct ReferencePointer
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, Reference*& result);
 void Actor_CombatHit(Actor* actor, Event* event, uint32_t eventId, Projectile* action);
 
-void Projectile::CombatHit(Event* event)
+void Projectile::CombatHit(Event* apCollidee)
 {
     uint32_t target = hShooter;
-    ReferencePointer resolved = {0};
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, resolved.object);
-    ReferencePointer reference = resolved;
+    ReferencePointer spshooter = {0};
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, spshooter.object);
+    ReferencePointer reference = spshooter;
     if (reference.object) {
         Actor* actor = reference.object->type == 0x41 ? static_cast<Actor*>(reference.object) : 0;
-        if (actor && actor->dispatch->acceptsEvent(actor, event) &&
+        if (actor && actor->dispatch->acceptsEvent(actor, apCollidee) &&
             (!(static_cast<uint8_t>(flags >> 19) & 1) ||
              actor->dispatch->canPerformAction(actor))) {
-            Actor_CombatHit(actor, event, EquipIndex, this);
+            Actor_CombatHit(actor, apCollidee, EquipIndex, this);
         }
     }
     reference.Release();
@@ -5169,12 +5169,12 @@ void Projectile::Do3DLoaded()
             }
         }
 
-        NiUpdateData args;
-        args.fTime = fCellAppTime;
-        args.pCamera = 0;
-        args.unk10 = 0x201;
-        args.FadeNodeDepth = 0;
-        NiAVObject_UpdateSelected(model, args);
+        NiUpdateData UpdateData;
+        UpdateData.fTime = fCellAppTime;
+        UpdateData.pCamera = 0;
+        UpdateData.unk10 = 0x201;
+        UpdateData.FadeNodeDepth = 0;
+        NiAVObject_UpdateSelected(model, UpdateData);
     }
 
     if (!special)
@@ -5696,7 +5696,7 @@ void* TESObjectREFR_SetOwner(void*, void*);
 // src: PC_PDB_2019 0x140fd3a20
 void Projectile::DropRef(Tag)
 {
-    void* tmp;
+    void* spshooter;
     if (spDroppedRefr != 0)
     {
         TESObjectREFR_Enable(spDroppedRefr, 1);
@@ -5704,13 +5704,13 @@ void Projectile::DropRef(Tag)
         TESObjectREFR_SetAngleOnReference(spDroppedRefr, &mc0);
         TESObjectREFR* value4 = spDroppedRefr;
         spDroppedRefr->iFormFlags |= 0x8000000;
-        tmp = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&m1a8, &tmp);
-        void* value8 = tmp;
-        if (tmp != 0)
+        spshooter = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&m1a8, &spshooter);
+        void* value8 = spshooter;
+        if (spshooter != 0)
         {
-            void* value6 = tmp;
-            TESObjectREFR_SetOwner(spDroppedRefr, tmp);
+            void* value6 = spshooter;
+            TESObjectREFR_SetOwner(spDroppedRefr, spshooter);
             value8 = value6;
         }
         Object4* value12 = (Object4*)value8;
@@ -5724,7 +5724,7 @@ void Projectile::DropRef(Tag)
             {
                 sub->unk8();
             }
-            value12 = (Object4*)tmp;
+            value12 = (Object4*)spshooter;
         }
         int value16 = -1;
         if (value12 != 0)
@@ -5802,10 +5802,10 @@ void Projectile::AddInitialVelocity()
         {
             bhkWorld_Enable(obj, false, true, true);
 
-            NiUpdateData updateData;
-            memset(&updateData.pCamera, 0, 20);
-            updateData.fTime = 0.0f;
-            ((FnUpdateWorld)obj->vftable[0x1a0 / 8])(obj, &updateData);
+            NiUpdateData UpdateData;
+            memset(&UpdateData.pCamera, 0, 20);
+            UpdateData.fTime = 0.0f;
+            ((FnUpdateWorld)obj->vftable[0x1a0 / 8])(obj, &UpdateData);
 
             bhkWorld_Enable(obj, true, true, true);
 
@@ -5878,9 +5878,9 @@ extern "C" void Projectile_SpawnMuzzleFlash(Projectile* self)
     }
 
     uint32_t handle = self->hShooter;
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &result);
-    void* ptr = result;
+    void* spref = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spref);
+    void* ptr = spref;
     if (ptr != nullptr) {
         void* rdi = nullptr;
         if (*(reinterpret_cast<uint8_t*>(ptr) + 0x1a) == 0x41) {
@@ -6295,23 +6295,23 @@ struct DamageVisitor {
     void* caster;
 };
 
-extern "C" int32_t HealthDamageFunctor_operator_call(DamageVisitor* self, EffectItem* eff) {
-    if (EffectItem_IsHostile(eff)) {
-        EffectSetting* es = eff->setting;
+extern "C" int32_t HealthDamageFunctor_operator_call(DamageVisitor* self, EffectItem* apItem) {
+    if (EffectItem_IsHostile(apItem)) {
+        EffectSetting* es = apItem->setting;
         if (es->IsDetrimental()) {
             void* av = es->primaryAV;
             if (((ActorValueSingleton*)BSTSingletonImplicit_ActorValue_QInstance())->healthAV == av &&
-                EffectSetting_CheckConditions(eff->setting, self->caster, self->target)) {
+                EffectSetting_CheckConditions(apItem->setting, self->caster, self->target)) {
                 float cur1 = self->total;
-                self->total = EffectItem_GetMagnitude(eff) + cur1;
+                self->total = EffectItem_GetMagnitude(apItem) + cur1;
             }
-            void* av2 = eff->setting->secondaryAV;
+            void* av2 = apItem->setting->secondaryAV;
             if (((ActorValueSingleton*)BSTSingletonImplicit_ActorValue_QInstance())->healthAV == av2 &&
-                EffectSetting_CheckConditions(eff->setting, self->caster, self->target)) {
+                EffectSetting_CheckConditions(apItem->setting, self->caster, self->target)) {
                 float cur = self->total;
-                EffectSetting* es2 = eff->setting;
+                EffectSetting* es2 = apItem->setting;
                 float weight = es2->secondaryAV ? es2->weightCC : 0.0f;
-                self->total = EffectItem_GetMagnitude(eff) * weight + cur;
+                self->total = EffectItem_GetMagnitude(apItem) * weight + cur;
             }
         }
     }
@@ -6802,33 +6802,33 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        children->GetChild(i, &triangleVertices);
+        ChildShape* child = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(child, &triangleVertices, &bounds.lower, &bounds.upper);
+        child->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, shape->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, shape, triangleShapeInfo.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Projectile
@@ -7016,45 +7016,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*shape); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        queryChildToTarget.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
         __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(instance.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Projectile
@@ -7065,12 +7065,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_Projectile(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_Projectile(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_Projectile(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_Projectile(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Projectile
 
@@ -7507,16 +7507,16 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
+    hkTransformf curBToA = queryToTarget;
     hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
     int numTargetVerts = targetShape->m_numVertices;
@@ -7559,18 +7559,18 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
                 targetVerts, numTargetVerts,
                 queryVerts, numQueryVerts,
-                input, &cache, output);
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
+            dist.setSub(result.m_distance, combinedRadius);
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
+            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
 
@@ -7582,7 +7582,7 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
             hknpCollisionResult hit;
             fillCollisionResult(
                 hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -7603,7 +7603,7 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
         frac = nextFrac;
         ++iter;
     } while (iter < 0x100);
@@ -7615,7 +7615,7 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
         hknpCollisionResult hit;
         fillCollisionResult(
             hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }
@@ -7673,9 +7673,9 @@ namespace ns_InventoryKill_NotifyOfInventoryKill {
 uint64_t InventoryKill_QEventSource();
 void BSTEventSource_InventoryKill_Event_Notify(uint64_t object, uint64_t* values);
 
-void InventoryKill_NotifyOfInventoryKill(uint64_t first, uint64_t second, uint64_t third)
+void InventoryKill_NotifyOfInventoryKill(uint64_t apTarget, uint64_t apPlacer, uint64_t apProjectile)
 {
-    uint64_t values[3] = { first, second, third };
+    uint64_t values[3] = { apTarget, apPlacer, apProjectile };
     uint64_t object = InventoryKill_QEventSource();
     BSTEventSource_InventoryKill_Event_Notify(object, values);
 }
@@ -7699,12 +7699,12 @@ void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, B
 bool BSSoundHandle_IsValid(AudioSource* source);
 
 // Plays the source for the emitter unless it is muted.
-void SetupActiveSound(AudioSource* source, AudioEmitter* emitter, float volume) {
-    if (BSSoundHandle_IsValid(source)) {
+void SetupActiveSound(AudioSource* arHandle, AudioEmitter* arSound, float afDistance) {
+    if (BSSoundHandle_IsValid(arHandle)) {
         return;
     }
-    BSISoundDescriptor* listener = emitter;
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), source, listener, volume, 0x10, 0);
+    BSISoundDescriptor* listener = arSound;
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arHandle, listener, afDistance, 0x10, 0);
 }
 }   // namespace ns_SetupActiveSound
 
@@ -7920,10 +7920,10 @@ void Owner::DoUpdate_Projectile(Param* p)
         void* ctx = GetContext();
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
-        RefHolder refHolder;
-        CELLJobs_AnimatedRefJobData_ctor(&refHolder, p->scale, a, ctx, false);
-        Projectile_Update(this, &refHolder);
-        Ref* r = refHolder.ref;
+        RefHolder data;
+        CELLJobs_AnimatedRefJobData_ctor(&data, p->scale, a, ctx, false);
+        Projectile_Update(this, &data);
+        Ref* r = data.ref;
         if (r) {
             if (_InterlockedDecrement((long*)&r->refCount) == 0) r->Destroy();
         }
@@ -8146,17 +8146,17 @@ struct LambdaCtx {
 };
 
 // src: public symbol name, PC_PDB_2019 0x140fd9d10
-int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** projectileHandle, bool* remove)
+int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arProjectile, bool* arRemove)
 {
     Manager* mgr = self->manager;
-    Projectile* projectile = *projectileHandle;
+    Projectile* projectile = *arProjectile;
     if (projectile) {
         if (!projectile->pParentCell ||
             (((unsigned char)(projectile->flags.value >> 25) & 1) && (projectile->ImpactsA_iSize == 0 || ((unsigned char)(projectile->flags.value >> 22) & 1)))) {
             Projectile_Manager_DeleteProjectile(mgr, projectile);
-            *remove = true;
+            *arRemove = true;
         } else if (projectile->vtable->isAvailable(projectile)) {
-            BSTArray_Add_Projectile(&self->manager->arrayData, projectileHandle);
+            BSTArray_Add_Projectile(&self->manager->arrayData, arProjectile);
             if (self->manager->arraySize > iProjectileMaxRefCount_uValue_str) {
                 Projectile* front = (Projectile*)self->manager->arrayData[0];
                 if (front) {
@@ -8170,12 +8170,12 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** proje
                     }
                 }
             }
-            *remove = true;
+            *arRemove = true;
         } else {
-            DoUpdate_Projectile(*projectileHandle, self->context);
+            DoUpdate_Projectile(*arProjectile, self->context);
         }
     } else {
-        *remove = true;
+        *arRemove = true;
     }
     return 1;
 }
@@ -8188,9 +8188,9 @@ bool Projectile_WobbleControl_Update(NegatedResultSource* source);   // the chec
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update(second argument) through the third and
 // returns 1.
-uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* source, bool* result)
+uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* arWobble, bool* abRemove)
 {
-    *result = !Projectile_WobbleControl_Update(source);
+    *abRemove = !Projectile_WobbleControl_Update(arWobble);
     return 1;
 }
 }   // namespace ns_Projectile_lambda_e7cf0c67_operator_call
@@ -8201,9 +8201,9 @@ class NegatedResultSource;
 bool Projectile_WobbleControl_Update(NegatedResultSource* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update through the second argument and returns 1.
-uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* source, bool* result)
+uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* arWobble, bool* abRemove)
 {
-    *result = !Projectile_WobbleControl_Update(source, result);
+    *abRemove = !Projectile_WobbleControl_Update(arWobble, abRemove);
     return 1;
 }
 }   // namespace ns_Projectile_lambda_e7cf0c67_helper_func_cdecl
@@ -8322,9 +8322,9 @@ struct Projectile_lambda_e1a4d50e_operator_call_Struct {
     uint64_t unk10;
 };
 
-extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d50e_operator_call_Struct* self, void** param)
+extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d50e_operator_call_Struct* self, void** arInvItem)
 {
-    void* p = *param;
+    void* p = *arInvItem;
     if (p != nullptr) {
         uint8_t value = *(reinterpret_cast<uint8_t*>(p) + 0x1A);
         if (value == *self->unk00) {
@@ -8603,18 +8603,18 @@ struct Object5
 };
 
 
-int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apArg2)
+int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apEnch)
 {
-    if (apArg2 != 0)
+    if (apEnch != 0)
     {
-        int result = apArg2->vf105();
+        int result = apEnch->vf105();
         if (result == 1)
         {
-            int result2 = apArg2->vf107();
+            int result2 = apEnch->vf107();
             if (result2 == 1)
             {
                 Object5* result3 = apArg1->m0->m0->vf124(3);
-                result3->vf2(apArg2, 0, apArg1->m0->m0, 1.0f, 0, 0.0f, 0);
+                result3->vf2(apEnch, 0, apArg1->m0->m0, 1.0f, 0, 0.0f, 0);
             }
         }
     }
@@ -8767,12 +8767,12 @@ int Projectile_lambda_00d81bc3_operator_call(Pair* self, Object* apEnch)
 namespace ns_NodeHasGeometry {
 void BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(void* apThis, bool** appResult);
 
-bool NodeHasGeometry(void* apThis)
+bool NodeHasGeometry(void* apObject)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
-	BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(apThis, &pResult);
-	return bResult;
+	bool res = false;
+	bool* pResult = &res;
+	BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(apObject, &pResult);
+	return res;
 }
 }   // namespace ns_NodeHasGeometry
 
@@ -8906,7 +8906,7 @@ struct Cls {
     RefCounted** unk10;
 };
 
-extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCounted* ptr)
+extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCounted* apColObj)
 {
     uint16_t* counter = self->unk08;
     void* head = self->unk00;
@@ -8914,11 +8914,11 @@ extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCount
     if (*reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(head) + 0x56) == val) {
         RefCounted** slot = self->unk10;
         RefCounted* old = *slot;
-        if (old != ptr) {
-            if (ptr != nullptr) {
-                _InterlockedIncrement(&ptr->refCount);
+        if (old != apColObj) {
+            if (apColObj != nullptr) {
+                _InterlockedIncrement(&apColObj->refCount);
             }
-            *slot = ptr;
+            *slot = apColObj;
             if (old != nullptr) {
                 if (_InterlockedDecrement(&old->refCount) == 0) {
                     void** vtbl = *reinterpret_cast<void***>(old);
@@ -8943,9 +8943,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, void** handle)
+bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -8970,10 +8970,10 @@ namespace ns_Projectile_lambda_802bcb61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Projectile_lambda_802bcb61_operator_call(unsigned int* apValue, void** appObject)
+bool Projectile_lambda_802bcb61_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Projectile_lambda_802bcb61_operator_call
@@ -8991,10 +8991,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Projectile_lambda_52b130d0_operator_call(void* context, Entry** item)
+bool Projectile_lambda_52b130d0_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -9012,10 +9012,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Projectile_lambda_52b130d0_helper_func_cdecl(ManagedObject* const& object)
+bool Projectile_lambda_52b130d0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -9031,9 +9031,9 @@ namespace ns_Projectile_lambda_f4504bd4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Projectile_lambda_f4504bd4_operator_call(void*, void** handle)
+bool Projectile_lambda_f4504bd4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Projectile_lambda_f4504bd4_operator_call
@@ -9043,9 +9043,9 @@ namespace ns_Projectile_lambda_f4504bd4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool Projectile_lambda_f4504bd4_helper_func_cdecl(void* entry)
+bool Projectile_lambda_f4504bd4_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Projectile_lambda_f4504bd4_helper_func_cdecl
@@ -9057,10 +9057,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Projectile_lambda_3c86ea2e_operator_call(void* context, ManagedObject* const& object)
+bool Projectile_lambda_3c86ea2e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -9077,10 +9077,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Projectile_lambda_3c86ea2e_helper_func_cdecl(ManagedObject* const& object)
+bool Projectile_lambda_3c86ea2e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -9103,10 +9103,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Projectile_lambda_cf24051f_operator_call(TypeMatcher* matcher, Form** slot)
+int Projectile_lambda_cf24051f_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Projectile_lambda_cf24051f_operator_call
@@ -9164,12 +9164,12 @@ struct StackVisitor {
 };
 
 // src: reasoned name: per-stack callback that records a stack's object and count and collects objects of one form type
-uint32_t StackVisitorVisit(StackVisitor* visitor, StackVisitEntry* entry)
+uint32_t StackVisitorVisit(StackVisitor* visitor, StackVisitEntry* apContObj)
 {
-    if (entry) {
+    if (apContObj) {
         StackVisitTarget* target = visitor->target;
-        uint32_t count = entry->count;
-        target->object = entry->object;
+        uint32_t count = apContObj->count;
+        target->object = apContObj->object;
         StackVisitCountData* countData = target->countData;
         if (countData) {
             countData->count = count < 1 ? 1 : count;
@@ -9211,9 +9211,9 @@ struct Functor
     }
 };
 
-uint32_t Projectile_lambda_05db31bb_operator_call(Functor* self, Form** form)
+uint32_t Projectile_lambda_05db31bb_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Projectile_lambda_05db31bb_operator_call
 
@@ -9314,8 +9314,8 @@ struct EndIter {
 
 // Iterates array elements and removes entries flagged by the predicate.
 // src: PC_PDB_2019 0x140fdb710
-void Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    (void)ctx;
+void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    (void)aFunctor;
     Elem* it;
     if (size == 0) {
         it = 0;
@@ -9327,7 +9327,7 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
         bool removeItem = !Projectile_WobbleControl_Update(it);
         if (removeItem) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -9348,15 +9348,15 @@ struct SlotTable
     void** items;
 };
 
-void BSTArray_ConstructItems_BSPointerHandleSmartPointer(SlotTable* table, uint32_t index, uint32_t count, void* context)
+void BSTArray_ConstructItems_BSPointerHandleSmartPointer(SlotTable* table, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    void** slot = &table->items[index];
-    for (uint32_t i = 0; i < count; ++i)
+    void** slot = &table->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (slot)
         {
             *slot = 0;
-            BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(context, slot);
+            BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(aP0, slot);
         }
         ++slot;
     }
@@ -9367,12 +9367,12 @@ void BSTArray_ConstructItems_BSPointerHandleSmartPointer(SlotTable* table, uint3
 namespace ns_Find_InventoryKill_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_InventoryKill_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_InventoryKill_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9387,11 +9387,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_InventoryKill_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_InventoryKill_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -9423,11 +9423,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ProjectileBeginUpdateEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ProjectileBeginUpdateEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -9439,12 +9439,12 @@ int32_t Find_BSTEventSink_ProjectileBeginUpdateEvent(PointerArray* array, void* 
 namespace ns_Find_BSPointerHandleSmartPointer_Projectile {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BSPointerHandleSmartPointer_Projectile(Arr* arr, void* key, uint32_t start)
+int Find_BSPointerHandleSmartPointer_Projectile(Arr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t count = arArray->count;
+    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9572,13 +9572,13 @@ struct EnchantmentArray
     BSContainer::ForEachResult BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(const QuickReleaseLambda& arFunctor) const;
 };
 
-BSContainer::ForEachResult EnchantmentArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(const QuickReleaseLambda& arFunctor) const
+BSContainer::ForEachResult EnchantmentArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(const QuickReleaseLambda& functor) const
 {
     EnchantmentIterator kIter = begin();
     EnchantmentIterator kEnd = end();
     for (; kIter != kEnd; ++kIter)
     {
-        if (arFunctor(*kIter) == BSContainer::kStop)
+        if (functor(*kIter) == BSContainer::kStop)
             return BSContainer::kStop;
     }
     return BSContainer::kContinue;
@@ -9738,10 +9738,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_e1a4d50e(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e1a4d50e(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_e1a4d50e
 
@@ -9762,13 +9762,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(ItemArray* items, Context* context)
+uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = Projectile_lambda_f0055337_operator_call(context, *it);
+        result = Projectile_lambda_f0055337_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -9981,24 +9981,24 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(void
 void Projectile_lambda_f0055337_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* form, ExtraDataList* owner, TBO_InstanceData* node, Output* output)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
+    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
     if (enchantable) {
-        if (!node && owner) {
-            node = ExtraDataList_GetInstanceData(owner);
+        if (!apData && apExtra) {
+            apData = ExtraDataList_GetInstanceData(apExtra);
         }
-        if (node) {
-            void* target = node->GetTarget();
+        if (apData) {
+            void* target = apData->GetTarget();
             if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(target, output);
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(target, arFunc);
             }
         }
         void* value = enchantable->field_08;
-        if (!value && owner) {
-            value = ExtraDataList_GetEnchantment(owner);
+        if (!value && apExtra) {
+            value = ExtraDataList_GetEnchantment(apExtra);
         }
-        Projectile_lambda_f0055337_operator_call(output, value);
+        Projectile_lambda_f0055337_operator_call(arFunc, value);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337
@@ -10065,23 +10065,23 @@ struct Actor
 };
 
 // Adds the item to the actor's process, or queues it when the actor has none (unless only immediate adds are wanted).
-void Actor::TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* item, bool immediateOnly)
+void Actor::TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* arFunctor, bool abSkipIfOriginalContainer)
 {
     BGSInventoryList* p = process;
     if (p)
     {
         ReadLocker locker(&p->RWLock);
-        p->DataA.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(item);
+        p->DataA.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(arFunctor);
         return;
     }
-    if (!immediateOnly)
+    if (!abSkipIfOriginalContainer)
     {
         Queue* queue = TESObjectREFR_HasContainer();
         if (queue)
         {
             Request request;
             request.source = BGSInventoryItem_GetScratchItem();
-            request.item = item;
+            request.item = arFunctor;
             queue->TESContainer_ForEachContainerObject_lambda_b4aa06fd(&request);
         }
     }
@@ -10105,11 +10105,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_InventoryKill(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_InventoryKill(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -10127,11 +10127,11 @@ struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkInventoryKill_EventPtrArray& array, BSTEventSinkInventoryKill_Event*& key)
+bool IsInArray(BSTEventSinkInventoryKill_EventPtrArray& arArray, BSTEventSinkInventoryKill_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkInventoryKill_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkInventoryKill_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -10154,11 +10154,11 @@ struct BSTEventSinkProjectileBeginUpdateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkProjectileBeginUpdateEventPtrArray& array, BSTEventSinkProjectileBeginUpdateEvent*& key, BSTEventSinkProjectileBeginUpdateEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkProjectileBeginUpdateEventPtrArray& arArray, BSTEventSinkProjectileBeginUpdateEvent*& arValue, BSTEventSinkProjectileBeginUpdateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -10176,11 +10176,11 @@ struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkProjectileBeginUpdateEventPtrArray& array, BSTEventSinkProjectileBeginUpdateEvent*& key)
+bool IsInArray(BSTEventSinkProjectileBeginUpdateEventPtrArray& arArray, BSTEventSinkProjectileBeginUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -10199,15 +10199,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
+bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -10310,19 +10310,19 @@ struct Visitor {
     uint8_t* flag;
 };
 
-int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(NiAVObject* object, Visitor* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(NiAVObject* apAVObject, Visitor* visitor)
 {
     int result = 0;
-    if (object)
+    if (apAVObject)
     {
-        if (object->unk40() != 0)
+        if (apAVObject->unk40() != 0)
         {
             *visitor->flag = 1;
             result = 1;
         }
         else
         {
-            Node* node = object->unk20();
+            Node* node = apAVObject->unk20();
             if (node != 0)
             {
                 uint32_t count = node->count;
@@ -10367,24 +10367,24 @@ struct Node {
 int Projectile_lambda_198dabe5_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = Projectile_lambda_198dabe5_operator_call(context, child);
+            result = Projectile_lambda_198dabe5_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(item, visitor);
                 }
             }
         }
@@ -10418,24 +10418,24 @@ struct Node {
 int Projectile_lambda_3951ba7e_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = Projectile_lambda_3951ba7e_operator_call(context, child);
+            result = Projectile_lambda_3951ba7e_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(item, visitor);
                 }
             }
         }
@@ -10506,19 +10506,19 @@ struct Functor {
 
 // Recursively traverses scenegraph collision objects and applies the visitor.
 // src: PC_PDB_2019 0x140fdc830
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        NiCollisionObject* col = obj->colObj;
+    if (apAVObject) {
+        NiCollisionObject* col = apAVObject->colObj;
         if (col && col->Check()) {
-            res = fn(col);
+            res = visitor(col);
         }
-        NiNode* node = obj->IsNode();
+        NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->childrenCount;
             for (uint32_t i = 0; i < count && res != 1; ++i) {
                 NiAVObject* child = node->children[i];
-                res = Traverse(child, fn);
+                res = Traverse(child, visitor);
             }
         }
     }
@@ -10569,12 +10569,12 @@ class Visitor;
 
 uint32_t Projectile_lambda_cbc23d4a_operator_call(Visitor* visitor, NiNode* node);
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(NiAVObject* object, Visitor* visitor)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(NiAVObject* ap3D, Visitor* visitor)
 {
     uint32_t result = 0;
-    if (object)
+    if (ap3D)
     {
-        NiNode* node = object->IsNode();
+        NiNode* node = ap3D->IsNode();
         if (node)
         {
             result = Projectile_lambda_cbc23d4a_operator_call(visitor, node);
@@ -10647,9 +10647,9 @@ void hknpClosestPointFuncs_compoundVsShape_Projectile(CollisionDetector* detecto
                    const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
-                   bool flipped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(CollisionDetector* queryContext, const CollisionQuery* query, void* queryShapeInfo, void* targetShape,
+                   const QueryFilterData* targetShapeFilterData, void* targetShapeInfo, const hkTransformf* queryToTarget,
+                   bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
     __m128 c0 = queryToTarget->m_rotation.m_quad;
@@ -10675,19 +10675,19 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(CollisionDetector*
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
 
     CollisionQuery flippedQuery = *query;
-    flippedQuery.shapeInfo = targetShapeInfo;
-    flippedQuery.filterData.materialId = targetFilterData->materialId;
-    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
-    flippedQuery.filterData.userData = targetFilterData->userData;
+    flippedQuery.shapeInfo = targetShape;
+    flippedQuery.filterData.materialId = targetShapeFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetShapeFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetShapeFilterData->userData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 
-    hknpClosestPointFuncs_compoundVsShape_Projectile(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
-                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+    hknpClosestPointFuncs_compoundVsShape_Projectile(queryContext, &flippedQuery, targetShapeInfo, query->shapeInfo, &query->filterData,
+                  queryShapeInfo, &targetToQuery, !queryAndTargetSwapped, &flippedCollector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Projectile
 
@@ -11277,13 +11277,13 @@ struct Cls_arg {
     uint8_t* f10;
 };
 
-extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, Cls_arg* arg)
+extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, Cls_arg* apItem)
 {
-    if (arg != nullptr) {
-        uint8_t* p = arg->f10;
+    if (apItem != nullptr) {
+        uint8_t* p = apItem->f10;
         if (*reinterpret_cast<int*>(p + 0xd0) == 0x2d) {
             void* rbx = *reinterpret_cast<void**>(p + 0x78);
-            float f = EffectItem_GetMagnitude(arg);
+            float f = EffectItem_GetMagnitude(apItem);
             TESObjectREFR_DamageObject_BGSDamageType(self->f10, rbx, f, 0);
         }
     }
@@ -11451,12 +11451,12 @@ struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkInventoryKill_EventPtrArray::Add(BSTEventSinkInventoryKill_Event* const& item)
+uint32_t BSTEventSinkInventoryKill_EventPtrArray::Add(BSTEventSinkInventoryKill_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryKill_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInventoryKill_Event**>(data)[index]) BSTEventSinkInventoryKill_Event*(item);
+        new (&static_cast<BSTEventSinkInventoryKill_Event**>(data)[index]) BSTEventSinkInventoryKill_Event*(aValue);
     }
     return index;
 }
@@ -11472,12 +11472,12 @@ struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::Add(BSTEventSinkProjectileBeginUpdateEvent* const& item)
+uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::Add(BSTEventSinkProjectileBeginUpdateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(data)[index]) BSTEventSinkProjectileBeginUpdateEvent*(item);
+        new (&static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(data)[index]) BSTEventSinkProjectileBeginUpdateEvent*(aValue);
     }
     return index;
 }
@@ -11500,15 +11500,15 @@ class RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Appends a reference and takes its own reference on it, returning the new
 // element's index (or -1).  src: reasoned name
-uint32_t BSTArray_Add_Projectile(RefArray* array, RefObject* const& item)
+uint32_t BSTArray_Add_Projectile(RefArray* array, RefObject* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefObject*));
     if (index != static_cast<uint32_t>(-1)) {
         RefObject** slot = reinterpret_cast<RefObject**>(array->data) + index;
         if (slot) {
-            *slot = item;
-            RefObject* object = item;
+            *slot = aValue;
+            RefObject* object = aValue;
             if (object) {
                 _InterlockedIncrement(&object->refCount);
             }
@@ -11638,10 +11638,10 @@ struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkInventoryKill_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkInventoryKill_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -11659,10 +11659,10 @@ struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkProjectileBeginUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkProjectileBeginUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -11723,7 +11723,7 @@ struct ReferencePtrArray
 };
 
 // Drops every element and empties the array; frees the block too when asked.
-void ReferencePtrArray::BSTArray_Clear_Projectile(bool a_freeMemory)
+void ReferencePtrArray::BSTArray_Clear_Projectile(bool abFreeMemory)
 {
 	ReferencePtr* items = static_cast<ReferencePtr*>(allocator.data);
 	if (items)
@@ -11731,7 +11731,7 @@ void ReferencePtrArray::BSTArray_Clear_Projectile(bool a_freeMemory)
 		uint32_t count = base.size;
 		for (uint32_t i = 0; i < count; ++i)
 			items[i].~ReferencePtr();
-		if (a_freeMemory)
+		if (abFreeMemory)
 			allocator.Deallocate();
 		base.size = 0;
 	}
@@ -11748,10 +11748,10 @@ struct Projectile_WobbleControlArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Projectile_WobbleControlArray::Clear(bool freeMemory)
+void Projectile_WobbleControlArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -11810,10 +11810,10 @@ struct Arr {
 };
 } // namespace bst_cdi
 
-extern "C" void BSTArray_ConstructDefaultItems_Projectile(bst_cdi::Arr* self, uint32_t startIdx, uint32_t count) {
+extern "C" void BSTArray_ConstructDefaultItems_Projectile(bst_cdi::Arr* self, uint32_t aiStartIndex, uint32_t aiCount) {
     using namespace bst_cdi;
-    Elem* p = static_cast<Elem*>(self->alloc.data) + startIdx;
-    for (uint32_t i = 0; i < count; ++i, ++p) {
+    Elem* p = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
         if (p) {
             ::new (p) Elem();
         }
@@ -11852,9 +11852,9 @@ struct Manager {
 };
 
 // Whether the item is in any of the three lists.
-bool Manager::Projectile_Manager_ContainsProjectile(Projectile* item)
+bool Manager::Projectile_Manager_ContainsProjectile(Projectile* apProjectile)
 {
-    return first.Find(item) != 0xFFFFFFFF || second.Find(item) != 0xFFFFFFFF || third.Find(item) != 0xFFFFFFFF;
+    return first.Find(apProjectile) != 0xFFFFFFFF || second.Find(apProjectile) != 0xFFFFFFFF || third.Find(apProjectile) != 0xFFFFFFFF;
 }
 }   // namespace ns_Projectile_Manager_ContainsProjectile
 
@@ -11919,10 +11919,10 @@ struct ReferencePtrArray
     RangeReference** data;
 };
 
-void ReferencePtrArray::BSTArray_DestructItems_Projectile(unsigned int a_first, unsigned int a_count)
+void ReferencePtrArray::BSTArray_DestructItems_Projectile(unsigned int aiStartIndex, unsigned int aiCount)
 {
-    RangeReference** entry = &data[a_first];
-    for (unsigned int i = 0; i < a_count; ++i, ++entry) {
+    RangeReference** entry = &data[aiStartIndex];
+    for (unsigned int i = 0; i < aiCount; ++i, ++entry) {
         RangeReference* reference = *entry;
         if (reference) {
             RangeHandleRef* ref = &reference->handleRef;
@@ -12008,9 +12008,9 @@ struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkInventoryKill_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkInventoryKill_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkInventoryKill_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkInventoryKill_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_InventoryKill
 
@@ -12024,9 +12024,9 @@ struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkProjectileBeginUpdateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkProjectileBeginUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_ProjectileBeginUpdateEvent
 
@@ -12040,9 +12040,9 @@ struct BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandl
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandleManagerArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandleManagerArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSPointerHandleSmartPointer
 
@@ -12056,9 +12056,9 @@ struct Projectile_WobbleControlArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Projectile_WobbleControlArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Projectile_WobbleControlArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 64  /* sizeof(Projectile::WobbleControl) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(Projectile::WobbleControl) */);
 }
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_MoveItems
 
@@ -12172,7 +12172,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12186,7 +12186,7 @@ void Unknown::BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12314,7 +12314,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12328,7 +12328,7 @@ void Unknown::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -12415,24 +12415,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -12510,24 +12510,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -12557,9 +12557,9 @@ struct Arr {
 };
 
 // src: PC_PDB_2019 0x140fdeae0
-void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
-    if (count == size) {
+    if (aiHowMany == size) {
         Ref** it = arr->data;
         if (it) {
             if (size) {
@@ -12580,9 +12580,9 @@ void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t index, uint3
         }
         return;
     }
-    Ref** it = arr->data + index;
-    if (count) {
-        size_t i = count;
+    Ref** it = arr->data + aiIndex;
+    if (aiHowMany) {
+        size_t i = aiHowMany;
         do {
             Ref* p = *it;
             if (p) {
@@ -12595,9 +12595,9 @@ void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t index, uint3
             --i;
         } while (i);
     }
-    uint32_t moveCount = arr->base.size - index - count;
-    arr->base.MoveItems(arr->data, index, index + count, moveCount, sizeof(Ref*));
-    arr->base.size -= count;
+    uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
+    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Ref*));
+    arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Remove_BSPointerHandleSmartPointer
 
@@ -12610,18 +12610,18 @@ struct LargeArray : BSTArrayHeapAllocator
 };
 
 // Removes count elements starting at first, shifting the rest down.
-void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove(LargeArray* array, uint32_t first, uint32_t count)
+void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove(LargeArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == array->base.size)
+    if (aiHowMany == array->base.size)
     {
         if (array->data != 0)
             array->base.size = 0;
     }
     else
     {
-        array->base.MoveItems(array->data, first, first + count,
-                              array->base.size - first - count, 0x40);
-        array->base.size -= count;
+        array->base.MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
+                              array->base.size - aiIndex - aiHowMany, 0x40);
+        array->base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove
@@ -12742,9 +12742,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x140fdecb0
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -12754,35 +12754,35 @@ template BSTArrayIterator<Projectile::WobbleControl> BSTArray<Projectile::Wobble
 
 // @f4 0x140fded50
 namespace ns_BSTArray_RemoveFast_InventoryKill {
-void BSTArray_RemoveFast_InventoryKill(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_InventoryKill(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_InventoryKill
 
 // @f4 0x140fdedb0
 namespace ns_BSTArray_RemoveFast_ProjectileBeginUpdateEvent {
-void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ProjectileBeginUpdateEvent
 
@@ -12898,15 +12898,15 @@ struct ReferencePointerArray
     BSTArrayBase base;
 };
 
-void ReferencePointerArray::BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(uint32_t index, uint32_t count)
+void ReferencePointerArray::BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t tail = base.size - index - count;
-    uint32_t moveCount = tail < count ? tail : count;
-    ReferencePointer* elements = data() + index;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t tail = base.size - aiIndex - aiHowMany;
+    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+    ReferencePointer* elements = data() + aiIndex;
+    for (uint32_t i = 0; i < aiHowMany; ++i)
         elements[i].~ReferencePointer();
-    base.MoveItems(allocator.data, index, base.size - moveCount, moveCount, sizeof(ReferencePointer));
-    base.size -= count;
+    base.MoveItems(allocator.data, aiIndex, base.size - moveCount, moveCount, sizeof(ReferencePointer));
+    base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint
 
@@ -12938,9 +12938,9 @@ struct EntryArray {
 void BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry* entries, uint32_t destination,
     uint32_t source, uint32_t moveCount, uint32_t elementSize);
 
-ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& position)
+ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& aWhere)
 {
-    const uint32_t index = IndexOf(position);
+    const uint32_t index = IndexOf(aWhere);
     const uint32_t removed = 1;
     const uint32_t trailingCount = count - index - removed;
     const uint32_t moveCount = trailingCount < removed ? trailingCount : removed;
@@ -12977,11 +12977,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSPointerHandleSmartPointer(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSPointerHandleSmartPointer(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSPointerHandleSmartPointer
 
@@ -13177,9 +13177,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_InventoryKill(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -13188,7 +13188,7 @@ void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, Liste
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -13198,14 +13198,14 @@ void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, Liste
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -13217,7 +13217,7 @@ void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, Liste
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }
@@ -13264,9 +13264,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -13275,7 +13275,7 @@ void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -13285,14 +13285,14 @@ void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -13304,7 +13304,7 @@ void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

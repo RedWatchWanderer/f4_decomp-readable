@@ -73,9 +73,9 @@ struct TESRegionObjectList {
     bool Add(TESRegionObject* item);
 };
 
-bool TESRegionObjectList::Add(TESRegionObject* item)
+bool TESRegionObjectList::Add(TESRegionObject* apObject)
 {
-    if (!item)
+    if (!apObject)
         return false;
 
     ListNode* last = &head;
@@ -83,9 +83,9 @@ bool TESRegionObjectList::Add(TESRegionObject* item)
         last = last->next;
 
     if (last->item)
-        last->next = new ListNode(item);
+        last->next = new ListNode(apObject);
     else
-        last->item = item;
+        last->item = apObject;
     ++iCount;
     return true;
 }
@@ -303,9 +303,9 @@ static inline Object* HeadFor(TESRegionObjectList* list)
     return &list->head;
 }
 
-void*TESRegionObjectList::FindByFormID(uint32_t id)
+void*TESRegionObjectList::FindByFormID(uint32_t aiID)
 {
-    if (id == 0)
+    if (aiID == 0)
         return 0;
 
     for (Object* entry = HeadFor(this); entry != 0; entry = entry->next)
@@ -316,12 +316,12 @@ void*TESRegionObjectList::FindByFormID(uint32_t id)
         if (entry->item->unk10() != 0)
         {
             Form* form = entry->item->unk10();
-            if (form->formId == id)
+            if (form->formId == aiID)
                 return entry->item;
         }
 
         TESRegionObjectList* context = entry->item->unk40;
-        void* result = context->FindByFormID(id);
+        void* result = context->FindByFormID(aiID);
         if (result != 0)
             return result;
     }
@@ -373,7 +373,7 @@ struct TESRegionObjectList
     TESRegionObject* CheckForZeroRadius(TESRegionObject* parent);
 };
 
-TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* parent)
+TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* apParent)
 {
     const RegionObjectNode* node = this ? &head : 0;
     while (node)
@@ -385,7 +385,7 @@ TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* parent)
         if (object->pForm && dynamic_cast<TESBoundObject*>(object->pForm))
         {
             if (object->Data_sGenerateNearRadius == 0 ||
-                (parent && parent->pForm && dynamic_cast<TESBoundObject*>(parent->pForm) &&
+                (apParent && apParent->pForm && dynamic_cast<TESBoundObject*>(apParent->pForm) &&
                  object->Data_sParentRadius == 0))
             {
                 return object;
@@ -530,7 +530,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -543,9 +543,9 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -642,7 +642,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_TESRegionObject_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -665,8 +665,8 @@ void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, Node
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_TESRegionObject_RemoveAll(second, 0);
@@ -680,8 +680,8 @@ void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, Node
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_TESRegionObject_RemoveAll(node, 0);
@@ -748,7 +748,7 @@ void BSSimpleList_TESRegionObject_RemoveAll(ListNode* node, DisposeNode dispose,
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void BSSimpleList_TESRegionObject_RemoveHead(ListNode* head, DisposeNode dispose, void* context)
+void BSSimpleList_TESRegionObject_RemoveHead(ListNode* head, DisposeNode apDeallocateFn, void* apArg)
 {
     ListNode* next = head->next;
     if (next)
@@ -756,9 +756,9 @@ void BSSimpleList_TESRegionObject_RemoveHead(ListNode* head, DisposeNode dispose
         head->next = next->next;
         head->value = next->value;
         next->next = 0;
-        if (dispose)
+        if (apDeallocateFn)
         {
-            return dispose(next, context);
+            return apDeallocateFn(next, apArg);
         }
 
         BSSimpleList_TESRegionObject_RemoveAll(next, 0, 0);

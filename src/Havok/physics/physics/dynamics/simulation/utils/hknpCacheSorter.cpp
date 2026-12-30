@@ -143,14 +143,14 @@ static void copyCacheQuads(void* destination, const void* source, int count)
 }
 
 // src: PC_PDB_2019 0x1418ed640
-void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContext& context,
-    hknpGrid<hkBlockStreamBase::Range>& ranges, hknpCollisionCacheStream& stream)
+void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContext& tl,
+    hknpGrid<hkBlockStreamBase::Range>& bodyPairGridIn, hknpCollisionCacheStream& streamOut)
 {
     hkBlockStreamBase::Writer writer;
-    writer.setToEndOfStream(context.m_blockAllocator, &stream);
-    for (int i = 0; i < ranges.m_size; ++i)
+    writer.setToEndOfStream(tl.m_blockAllocator, &streamOut);
+    for (int i = 0; i < bodyPairGridIn.m_size; ++i)
     {
-        const hkBlockStreamBase::Range& range = ranges.m_entries[i];
+        const hkBlockStreamBase::Range& range = bodyPairGridIn.m_entries[i];
         if (range.m_count == 0)
             continue;
 
@@ -856,10 +856,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_CacheInfo(int count)
+void* hkAllocateStack_CacheInfo(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 24);
+    return stack->fastBlockAlloc(n * 24);
 }
 }   // namespace ns_hkAllocateStack_CacheInfo
 
@@ -887,16 +887,16 @@ void hkLifoAllocator_slowBlockFree(ScrapHeap8ee310* a_heap, void* a_block, int a
 
 // Frees a scrap block of a_count 24-byte elements: when it is the newest block on the thread's scrap stack, the top
 // just moves back down to it; otherwise the heap's general free takes it.
-void hkDeallocateStack_CacheInfo(void* a_block, int a_count)
+void hkDeallocateStack_CacheInfo(void* ptr, int n)
 {
-	int size = (a_count * 24 + 0x7f) & ~0x7f;
+	int size = (n * 24 + 0x7f) & ~0x7f;
 	ScrapHeap8ee310* heap = static_cast<ScrapHeap8ee310*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 	int aligned = (size + 0xf) & ~0xf;
-	if (size <= heap->m_limit && static_cast<char*>(a_block) + aligned == heap->m_top && heap->m_floor != a_block) {
-		heap->m_top = static_cast<char*>(a_block);
+	if (size <= heap->m_limit && static_cast<char*>(ptr) + aligned == heap->m_top && heap->m_floor != ptr) {
+		heap->m_top = static_cast<char*>(ptr);
 		return;
 	}
-	hkLifoAllocator_slowBlockFree(heap, a_block, aligned);
+	hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_CacheInfo
 
@@ -1521,13 +1521,13 @@ struct Writer {
 void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Writer* data);
 void hkBlockStreamBase_Range_setEndPoint(void* object, Writer* data);
 
-void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Writer* data)
+void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Writer* it)
 {
-    if (data->m_currentByteLocation != 0) {
-        data->m_currentByteLocation = 0xfe0;
-        hkBlockStreamBase_Writer_allocateAndAccessNewBlock(data);
+    if (it->m_currentByteLocation != 0) {
+        it->m_currentByteLocation = 0xfe0;
+        hkBlockStreamBase_Writer_allocateAndAccessNewBlock(it);
     }
-    return hkBlockStreamBase_Range_setEndPoint(object, data);
+    return hkBlockStreamBase_Range_setEndPoint(object, it);
 }
 }   // namespace ns_hkBlockStreamBase_Range_setEndPointExclusive
 
@@ -1551,20 +1551,20 @@ struct Range {
 };
 void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data*);
 
-void Range::setStartPointExclusive(Writer* source)
+void Range::setStartPointExclusive(Writer* it)
 {
-    if (source->m_currentByteLocation != 0)
+    if (it->m_currentByteLocation != 0)
     {
-        source->m_currentByteLocation = 0xfe0;
-        hkBlockStreamBase_Writer_allocateAndAccessNewBlock((Data*)source);
+        it->m_currentByteLocation = 0xfe0;
+        hkBlockStreamBase_Writer_allocateAndAccessNewBlock((Data*)it);
     }
 
-    int32_t offset = *(int32_t*)((uint8_t*)*(void**)source + 8);
-    offset += source->m_currentBlockNumElems;
+    int32_t offset = *(int32_t*)((uint8_t*)*(void**)it + 8);
+    offset += it->m_currentBlockNumElems;
 
-    m_startBlock = source->m_currentBlock;
-    m_startByteLocation = (uint16_t)source->m_currentByteLocation;
-    m_startBlockNumElements = (uint16_t)source->m_currentBlockNumElems;
+    m_startBlock = it->m_currentBlock;
+    m_startByteLocation = (uint16_t)it->m_currentByteLocation;
+    m_startBlockNumElements = (uint16_t)it->m_currentBlockNumElems;
     m_numElements = -offset;
 }
 }   // namespace ns_hkBlockStreamBase_Range_setStartPointExclusive

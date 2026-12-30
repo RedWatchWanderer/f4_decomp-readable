@@ -107,10 +107,10 @@ public:
     NiColorA value;
 };
 
-void NiBlendColorInterpolator::NiBlendColorInterpolator_SaveBinary(NiStream& stream)
+void NiBlendColorInterpolator::NiBlendColorInterpolator_SaveBinary(NiStream& kStream)
 {
-    NiBlendInterpolator::NiBlendInterpolator_SaveBinary(stream);
-    value.NiColorA_SaveBinary(stream);
+    NiBlendInterpolator::NiBlendInterpolator_SaveBinary(kStream);
+    value.NiColorA_SaveBinary(kStream);
 }
 }   // namespace ns_NiBlendColorInterpolator_SaveBinary
 
@@ -168,16 +168,16 @@ bool NiBlendColorInterpolator_BlendValues(NiBlendColorInterpolator* interpolator
 
 // src: modding community (NiInterpolator::Update, slot 41, overridden by NiBlendColorInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendColorInterpolator* interpolator, float time, NiObjectNET* target, NiColorA& value)
+bool Update(NiBlendColorInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
     bool result = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = NiBlendColorInterpolator_StoreSingleValue(interpolator, time, target, value);
+        result = NiBlendColorInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendColorInterpolator_BlendValues(interpolator, time, target, value);
+        result = NiBlendColorInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
-    interpolator->m_fLastTime = time;
+    interpolator->m_fLastTime = fTime;
     return result;
 }
 }   // namespace ns_NiBlendColorInterpolator_Update_NiColorA

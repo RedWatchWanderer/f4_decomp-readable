@@ -821,9 +821,9 @@ const CombatAttackData* CombatBehaviorContextMelee::StartChargeAttack(Actor& arA
 			&& CombatUtilities::IsTargetWithinStrikeAngle(&arAttacker, &arTarget, rAttackData.pAttackData, fCombatAttackStrikeAngleMult_uValue_str, 0, false)
 			&& CheckAttack(arAttacker, arTarget, rAttackData))
 		{
-			CombatAnimation anim(&arAttacker, CombatAnimation::ANIM_0, ActionInput::Data(EquipIndex));
-			anim.SetAnimEvent(rAttackData.pAttackData->strEventName);
-			if (anim.Execute())
+			CombatAnimation attackAnim(&arAttacker, CombatAnimation::ANIM_0, ActionInput::Data(EquipIndex));
+			attackAnim.SetAnimEvent(rAttackData.pAttackData->strEventName);
+			if (attackAnim.Execute())
 				pResult = &rAttackData;
 		}
 	}
@@ -3048,12 +3048,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141167660
-void CombatBehaviorAttack::LoadGame(BGSLoadFormBuffer* apBuffer)
+void CombatBehaviorAttack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BSFixedString attackEvent;
-    BGSLoadGameBuffer_LoadStringA_BSFixedString(apBuffer, attackEvent);
+    BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, attackEvent);
     pAttackData = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextMelee>()->GetAttackData(attackEvent);
-    Timer.LoadGame(apBuffer);
+    Timer.LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorAttack_LoadGame
 
@@ -4522,7 +4522,7 @@ public:
 // src: PC_PDB_2019 0x14116c480
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase> > >::QInstance().uiDataSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -4531,7 +4531,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::LoadGame(
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextMelee();
-    reinterpret_cast<CombatBehaviorContextMelee*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextMelee*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

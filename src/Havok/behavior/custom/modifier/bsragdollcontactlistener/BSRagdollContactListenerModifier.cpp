@@ -82,15 +82,15 @@ struct BSRagdollContactListenerModifier {
 
 // Initialises the modifier.  src: RTTI (BSRagdollContactListenerModifier)
 BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(
-    BSRagdollContactListenerModifier* self, hkFinishLoadedObjectFlag arg)
+    BSRagdollContactListenerModifier* self, hkFinishLoadedObjectFlag flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, arg.m_finishing);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
 
     self->m_pVTable = BSRagdollContactListenerModifier_vftable;
     self->m_ucField70 = 0;
     self->m_uFlags30 |= 2;
 
-    if (arg.m_finishing)
+    if (flag.m_finishing)
         self->m_ucField43 = 0x77;
 
     return self;

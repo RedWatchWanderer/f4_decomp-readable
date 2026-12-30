@@ -132,14 +132,14 @@ void hkbPinBonesGenerator::generate(const hkbContext &context, const hkbGenerato
       if (hkbGeneratorOutputUtils::isBoneWithinRange(output, *skeleton, boneIndex, 0)) {
         const hkInt16 parentIndex = parentIndices[boneIndex];
         hkQsTransformf parentModel;
-        hkQsTransformf parentWorld;
+        hkQsTransformf pinnedParentBoneWS;
         if (parentIndex != -1) {
           hkQsTransformf modelFromParent;
           hkbLodUtils::transformLocalBoneToModelBone(parentIndex, output, skeleton, modelFromParent);
           parentModel = modelFromParent;
-          parentWorld.setMul(worldFromModel, modelFromParent);
+          pinnedParentBoneWS.setMul(worldFromModel, modelFromParent);
         } else {
-          parentWorld = worldFromModel;
+          pinnedParentBoneWS = worldFromModel;
           parentModel = hkQsTransformf::getIdentity();
         }
 
@@ -163,7 +163,7 @@ void hkbPinBonesGenerator::generate(const hkbContext &context, const hkbGenerato
         hkQsTransformf blended;
         blended.setInterpolate4(boneWorld, refBoneWorld, hkSimdFloat32(m_fraction));
 
-        poseLocal[boneIndex].setMulInverseMul(parentWorld, blended);
+        poseLocal[boneIndex].setMulInverseMul(pinnedParentBoneWS, blended);
       }
     }
   }

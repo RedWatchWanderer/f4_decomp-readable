@@ -113,35 +113,35 @@ void hkBlockStreamBase_Writer_setToEndOfStream(Object2* buffer, void* source);
 uint8_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object2* buffer);
 void hkBlockStreamBase_Writer_finalize(Object2* buffer);
 
-void hknpCollisionCacheManager_appendBodyPairsToStream(void* source, PointArray* points)
+void hknpCollisionCacheManager_appendBodyPairsToStream(void* threadBlockAllocator, PointArray* pairs)
 {
-    Object2 buffer;
-    buffer.unk00 = 0;
-    hkBlockStreamBase_Writer_setToEndOfStream(&buffer, source);
+    Object2 pairWriter;
+    pairWriter.unk00 = 0;
+    hkBlockStreamBase_Writer_setToEndOfStream(&pairWriter, threadBlockAllocator);
 
-    for (int32_t i = 0; i < points->count; ++i)
+    for (int32_t i = 0; i < pairs->count; ++i)
     {
         uint8_t* dest;
-        uint32_t offset = buffer.unk10;
+        uint32_t offset = pairWriter.unk10;
         if ((int32_t)(offset + 8) <= 0xfe0)
         {
-            uint8_t* base = buffer.data + 0x20;
+            uint8_t* base = pairWriter.data + 0x20;
             dest = base + (int32_t)offset;
         }
         else
         {
-            dest = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(&buffer);
+            dest = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(&pairWriter);
         }
 
-        hknpBodyIdPair* src = &points->items[i];
+        hknpBodyIdPair* src = &pairs->items[i];
         *(int32_t*)dest = src->m_bodyA;
         *(int32_t*)(dest + 4) = src->m_bodyB;
 
-        ++buffer.unk14;
-        buffer.unk10 += 8;
+        ++pairWriter.unk14;
+        pairWriter.unk10 += 8;
     }
 
-    hkBlockStreamBase_Writer_finalize(&buffer);
+    hkBlockStreamBase_Writer_finalize(&pairWriter);
 }
 }   // namespace ns_hknpCollisionCacheManager_appendBodyPairsToStream
 
@@ -534,10 +534,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -878,9 +878,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x14176f310
-    void setSize(int n)
+    void setSize(int size)
     {
-        this->_setSize(Allocator::get(this), n);
+        this->_setSize(Allocator::get(this), size);
     }
 
     hkArray()

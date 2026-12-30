@@ -112,13 +112,13 @@ struct TaskContext
     void* taskQueue;
 };
 
-void hkVertexFormat_operator_delete(void* task)
+void hkVertexFormat_operator_delete(void* p)
 {
-    if (task)
+    if (p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         TaskContext* context = *(TaskContext**)((uint8_t*)tls + 0x58);
-        context->unk10(task, 0x104);
+        context->unk10(p, 0x104);
     }
 }
 }   // namespace ns_hkVertexFormat_operator_delete

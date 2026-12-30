@@ -351,12 +351,12 @@ uint64_t BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(uint64_t,
 
 uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64_t self, uint64_t arManagerC)
 {
-    uint8_t outputValue1;
+    uint8_t breturnVal;
     uint64_t outputValue2;
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    outputValue1 = 0;
+    outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
+    breturnVal = 0;
     BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value4 = outputValue1;
+    const uint8_t value4 = breturnVal;
     return static_cast<uint32_t>(value4);
 }
 }   // namespace ns_AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager
@@ -474,9 +474,9 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9(const BSAnimationG
 }
 
 // src: reasoned name (it removes the loaded idles without an id from the active graph)
-void RemoveLoadedIdlesWithoutId(void*, const BSAnimationGraphManager* manager)
+void RemoveLoadedIdlesWithoutId(void*, const BSAnimationGraphManager* arManagerC)
 {
-    BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9(manager, lambda_577a9ac94a1d5a35b485a81cc94a044f());
+    BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9(arManagerC, lambda_577a9ac94a1d5a35b485a81cc94a044f());
 }
 }   // namespace ns_AnimationFileManagerSingleton_ClearAllUnclaimedLoadedIdlesForGraphManager
 
@@ -501,7 +501,7 @@ struct Target {
     bool Fn(const uint64_t* a, const uint64_t* b);
 };
 
-bool Target::Fn(const uint64_t* a, const uint64_t* b) {
+bool Target::Fn(const uint64_t* arAnimationFilename, const uint64_t* aspManager) {
     BSReadWriteLock_LockForWrite(&LoadedIdleLock);
     bool found = false;
     uint32_t i = 0;
@@ -510,7 +510,7 @@ bool Target::Fn(const uint64_t* a, const uint64_t* b) {
             break;
         }
         Entry* e = &LoadingQueue[i];
-        if (e->unk20 == *b && e->unk08 == *a) {
+        if (e->unk20 == *aspManager && e->unk08 == *arAnimationFilename) {
             BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(&LoadingQueue, i, 1);
             found = true;
         }
@@ -624,16 +624,16 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingle
 unsigned __int64 BShkbAnimationGraphHelpers_GetGraphFromContext(Arg1*);
 unsigned int BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*, Arg1* apArg1, Arg2* apArg2)
+unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*, Arg1* arContext, Arg2* arClipGen)
 {
-	unsigned __int64 graphFromContext = BShkbAnimationGraphHelpers_GetGraphFromContext(apArg1);
+	unsigned __int64 graphFromContext = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
 	unsigned __int64 v0 = graphFromContext;
 	if (v0)
 	{
-	Type2_10* p102 = apArg1->p10;
+	Type2_10* p102 = arContext->p10;
 	if (p102)
 	{
-	return BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, v0, apArg1->p10->u30, apArg2->u90 & 0xfffffffffffffffe);
+	return BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, v0, arContext->p10->u30, arClipGen->u90 & 0xfffffffffffffffe);
 
 	}
 	}
@@ -674,20 +674,20 @@ void MarkLoadedIdleForRemoval(BShkbAnimationGraph* graph, hkbNode* node);
 
 extern "C" int LoadedHandleAndBindingA_iSize;
 
-void AnimationFileManagerSingleton_DeactivateDynamicClipImpl(AnimationFileManagerSingleton* self, const hkbContext& context, const hkbNode* node)
+void AnimationFileManagerSingleton_DeactivateDynamicClipImpl(AnimationFileManagerSingleton* self, const hkbContext& arContext, const hkbNode* arClipGen)
 {
     if (!LoadedHandleAndBindingA_iSize)
         return;
 
-    BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers::GetGraphFromContext(context);
+    BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
 
     hkbBehaviorGraph* behaviorGraph;
-    if (context.behaviorGraph)
-        behaviorGraph = context.behaviorGraph;
+    if (arContext.behaviorGraph)
+        behaviorGraph = arContext.behaviorGraph;
     else
-        behaviorGraph = context.generator->behaviorGraph;
+        behaviorGraph = arContext.generator->behaviorGraph;
 
-    hkbNode* templateNode = behaviorGraph->getNodeTemplate(node);
+    hkbNode* templateNode = behaviorGraph->getNodeTemplate(arClipGen);
     MarkLoadedIdleForRemoval(graph, templateNode);
 }
 }   // namespace ns_AnimationFileManagerSingleton_DeactivateDynamicClipImpl
@@ -735,10 +735,10 @@ public:
 
 // src: RTTI (slot 4 of AnimationFileManagerSingleton's vtable); the function's name is not known. Reports a file as
 // ready when it has no table slot, or when its record's load state is 3 or 4.
-AnimationFileReady AnimationFileManagerSingleton::AnimationFileManagerSingleton_CheckLoadingClipImpl(void* name, hkbClipGenerator* requester)
+AnimationFileReady AnimationFileManagerSingleton::AnimationFileManagerSingleton_CheckLoadingClipImpl(void* arContext, hkbClipGenerator* arClipGen)
 {
-    uintptr_t owner = requester->taggedOwner & ~(uintptr_t)1;
-    unsigned int index = GetIndexForLoadedAnimGraph(BShkbAnimationGraphHelpers_GetGraphFromContext(name), owner);
+    uintptr_t owner = arClipGen->taggedOwner & ~(uintptr_t)1;
+    unsigned int index = GetIndexForLoadedAnimGraph(BShkbAnimationGraphHelpers_GetGraphFromContext(arContext), owner);
     bool ready = true;
     if (index != 0xFFFFFFFF) {
         AnimationFileRecord* record = LoadedHandleAndBindingA[index].record;
@@ -772,13 +772,13 @@ struct Entry
 };
 
 // Constructor.
-Entry::Entry(const void* a, const void* b, LocalNiRefObject* const* o)
+Entry::Entry(const void* arEventName, const void* arAnimFilePath, LocalNiRefObject* const* aspManager)
 {
-    BSFixedString_ctor_2(nameA, a);
-    BSFixedString_ctor_2(nameB, b);
-    object = *o;
-    if (*o)
-        _InterlockedIncrement(&(*o)->refCount);
+    BSFixedString_ctor_2(nameA, arEventName);
+    BSFixedString_ctor_2(nameB, arAnimFilePath);
+    object = *aspManager;
+    if (*aspManager)
+        _InterlockedIncrement(&(*aspManager)->refCount);
     done = false;
 }
 }   // namespace ns_RequestIdleFunctor_ctor
@@ -790,7 +790,7 @@ uint64_t AnimationFileManagerSingleton_RequestIdles(uint64_t, uint64_t, uint64_t
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 
-uint32_t RequestIdleFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t RequestIdleFunctor_operator_call(uint64_t arg1, uint64_t aspGraph)
 {
     const uint64_t callResult1 = BSFixedString_QLength((arg1 + 8));
     if (static_cast<uint32_t>(callResult1) == 0) {
@@ -801,7 +801,7 @@ uint32_t RequestIdleFunctor_operator_call(uint64_t arg1, uint64_t arg2)
         return 0;
     }
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
-    const uint64_t callResult3 = AnimationFileManagerSingleton_RequestIdles(value3, arg1, arg2, arg1 + 0x8, arg1 + 0x10);
+    const uint64_t callResult3 = AnimationFileManagerSingleton_RequestIdles(value3, arg1, aspGraph, arg1 + 0x8, arg1 + 0x10);
     *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(callResult3);
     return 0;
 }
@@ -835,7 +835,7 @@ extern ReadWriteLock LoadedIdleLock;
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();     // lock for write
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock) throw();     // unlock write
 
-bool MarkLoadedIdleForRemoval(void* owner, uint64_t key)
+bool MarkLoadedIdleForRemoval(void* auiAnimationGraph, uint64_t auiTemplate)
 {
     ScopedMemoryContext context(0x73);
     BSReadWriteLock_LockForRead(&LoadedIdleLock);
@@ -843,7 +843,7 @@ bool MarkLoadedIdleForRemoval(void* owner, uint64_t key)
     for (uint32_t i = 0; !found && i < LoadedHandleAndBindingA_iSize; ++i)
     {
         Entry& entry = LoadedHandleAndBindingA[i];
-        if (entry.owner == owner && entry.key == key)
+        if (entry.owner == auiAnimationGraph && entry.key == auiTemplate)
         {
             entry.key = 0xffffffff;
             found = true;
@@ -1125,13 +1125,13 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint8_t localState2;
+    uint8_t bsent;
     localState1.value1 = arSendEventA;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
-    localState2 = 0;
-    localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
+    bsent = 0;
+    localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value6 = localState2;
+    const uint8_t value6 = bsent;
     return static_cast<uint32_t>(value6);
 }
 }   // namespace ns_SendEventForLoadedIdles
@@ -1367,7 +1367,7 @@ extern "C" void BSTArray_ConditionalRemove_lambda_2e4fee3c(void* self, void* a, 
 extern "C" char LoadedIdleLock;
 extern "C" char LoadedHandleAndBindingA;
 
-extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(void* self, void* arg)
+extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(void* self, void* aspAnimationGraphC)
 {
     BSReadWriteLock_LockForWrite(&LoadedIdleLock);
     void* v = *reinterpret_cast<void**>(self);
@@ -1375,7 +1375,7 @@ extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(
         void* a;
         void* b;
     } pair;
-    pair.a = arg;
+    pair.a = aspAnimationGraphC;
     pair.b = v;
     BSTArray_ConditionalRemove_lambda_2e4fee3c(&LoadedHandleAndBindingA, &pair, true);
     BSReadWriteLock_UnlockWrite(&LoadedIdleLock);
@@ -1394,9 +1394,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationFileManagerSingleton_lambda_87262e31_operator_call(HandleOwner* owner, void** handle)
+bool AnimationFileManagerSingleton_lambda_87262e31_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1412,10 +1412,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationFileManagerSingleton_lambda_b351af72_operator_call(void* context, ManagedObject* const& object)
+bool AnimationFileManagerSingleton_lambda_b351af72_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1465,7 +1465,7 @@ extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void* BSTArray_ConstructItems_BSAnimationGraphManager(void*, int, int, void*, void*, void*, void*, void*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_LoadingIdleAnimData(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
+int BSTArray_Add_LoadingIdleAnimData(Object* apArg1, void* aP0, void* aP1, void* aP2, void* aP3, void* aP4)
 {
     StackObj40 tmp;
     int value = apArg1->m8;
@@ -1474,7 +1474,7 @@ int BSTArray_Add_LoadingIdleAnimData(Object* apArg1, void* apArg2, void* apArg3,
     int result = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
     if (result != -1)
     {
-        BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, result, 1, apArg2, apArg3, apArg4, apArg5, apArg6);
+        BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, result, 1, aP0, aP1, aP2, aP3, aP4);
     }
     return result;
 }
@@ -1557,13 +1557,13 @@ void BSTArray_ConditionalRemove_lambda_669773bc(BSTArray<LoadedIdleAnimData, BST
 
 // @f4 0x1416a9680
 namespace ns_Find_LoadingIdleAnimData {
-uint32_t Find_LoadingIdleAnimData(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_LoadingIdleAnimData(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 16);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arr + 0) + i * 40ULL;
-        if (*reinterpret_cast<const uint64_t*>(p + 32) == *key) {
+    for (uint32_t i = aiStartIndex; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arArray + 0) + i * 40ULL;
+        if (*reinterpret_cast<const uint64_t*>(p + 32) == *arValue) {
             idx = i;
         }
     }
@@ -1623,7 +1623,7 @@ struct LockHolder {
 
 // Visits the active graph under the manager's update lock.
 // BSAnimationGraphManager::VisitActiveGraph<SendEventForLoadedIdles lambda>  // src: PDB 1.10.155
-void BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(BSAnimationGraphManager* apManager, const SendEventFunctor* apFunctor)
+void BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(BSAnimationGraphManager* apManager, const SendEventFunctor* arFunctorC)
 {
     MarkerGuard guard;
     LockHolder holder(apManager);
@@ -1635,9 +1635,9 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(BSAnimationGraphMa
         void** graphs = (apManager->spGraphA.flags & 0x80000000u)
             ? (void**)((uint8_t*)apManager + 0x48)
             : apManager->spGraphA.buffer.pExternal;
-        void* pGraph = apFunctor->arSendEvent->spAnimGraph;
+        void* pGraph = arFunctorC->arSendEvent->spAnimGraph;
         if (graphs[uiActiveGraph] == pGraph)
-            *apFunctor->bSent = BShkbAnimationGraph_ReceiveRequestImpl(pGraph, apFunctor->arSendEvent, nullptr);
+            *arFunctorC->bSent = BShkbAnimationGraph_ReceiveRequestImpl(pGraph, arFunctorC->arSendEvent, nullptr);
     }
 
     if (holder.lock != nullptr)
@@ -1757,8 +1757,8 @@ private:
 };
 
 // src: PDB 1.10.155
-LoadedIdleAnimData::LoadedIdleAnimData(const BSFixedString& name, const IdleHandle& handle, unsigned __int64 id)
-    : animationName(name), resource(handle), animation(), animationIndex(0xffffffffU), animationID(id)
+LoadedIdleAnimData::LoadedIdleAnimData(const BSFixedString& arAnimationFilename, const IdleHandle& arIdleHandle, unsigned __int64 auiAnimationGraph)
+    : animationName(arAnimationFilename), resource(arIdleHandle), animation(), animationIndex(0xffffffffU), animationID(auiAnimationGraph)
 {}
 }   // namespace ns_LoadedIdleAnimData_ctor
 
@@ -1857,14 +1857,14 @@ struct ResourceBinding
     ResourceBinding* LoadingIdleAnimData_ctor_AnimationFileManagerSingleton(ResourceBinding&& source);
 };
 
-ResourceBinding* ResourceBinding::LoadingIdleAnimData_ctor_AnimationFileManagerSingleton(ResourceBinding&& source)
+ResourceBinding* ResourceBinding::LoadingIdleAnimData_ctor_AnimationFileManagerSingleton(ResourceBinding&& arCopyFrom)
 {
     this->ResourceBinding::ResourceBinding();
-    BSFixedString_operator_assign(&names.name, &source.names.name);
-    BSFixedString_operator_assign(&names.path, &source.names.path);
-    BSResource_RHandleType_operator_assign_AnimationFileManagerSingleton(&owner, &source.owner);
-    resource.Assign(source.resource.resource);
-    dependency.Assign(source.dependency.resource);
+    BSFixedString_operator_assign(&names.name, &arCopyFrom.names.name);
+    BSFixedString_operator_assign(&names.path, &arCopyFrom.names.path);
+    BSResource_RHandleType_operator_assign_AnimationFileManagerSingleton(&owner, &arCopyFrom.owner);
+    resource.Assign(arCopyFrom.resource.resource);
+    dependency.Assign(arCopyFrom.dependency.resource);
     return this;
 }
 }   // namespace ns_LoadingIdleAnimData_ctor_AnimationFileManagerSingleton
@@ -1912,22 +1912,22 @@ struct Object5
 
 void BSFixedString_ctor_2(void*, void*);
 
-void* LoadingIdleAnimData_ctor_BSFixedString(LoadingIdleAnimData* apArg1, void* apArg2, void* apArg3, Object2* apArg4, Object3* apArg5, Object5* apArg6)
+void* LoadingIdleAnimData_ctor_BSFixedString(LoadingIdleAnimData* apArg1, void* arEventName, void* arAnimationFilename, Object2* arIdleHandle, Object3* aspAnimationGraph, Object5* aspManager)
 {
-    BSFixedString_ctor_2(apArg1, apArg2);
-    BSFixedString_ctor_2(&apArg1->m8, apArg3);
-    void* value = apArg4->m0;
-    apArg4->m0 = 0;
+    BSFixedString_ctor_2(apArg1, arEventName);
+    BSFixedString_ctor_2(&apArg1->m8, arAnimationFilename);
+    void* value = arIdleHandle->m0;
+    arIdleHandle->m0 = 0;
     apArg1->IdleHandle = value;
-    apArg1->spAnimGraph = apArg5->m0;
-    if (apArg5->m0 != 0)
+    apArg1->spAnimGraph = aspAnimationGraph->m0;
+    if (aspAnimationGraph->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg5->m0->uiRefCount);
+        _InterlockedIncrement((long*)&aspAnimationGraph->m0->uiRefCount);
     }
-    apArg1->spManager = apArg6->m0;
-    if (apArg6->m0 != 0)
+    apArg1->spManager = aspManager->m0;
+    if (aspManager->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg6->m0->uiRefCount);
+        _InterlockedIncrement((long*)&aspManager->m0->uiRefCount);
     }
     return apArg1;
 }
@@ -2304,9 +2304,9 @@ struct RefPtr {
     RefCountedObject* object;
 };
 
-void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton(RefPtr* self, RefPtr* other)
+void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton(RefPtr* self, RefPtr* rp)
 {
-    RefCountedObject* incoming = other->object;
+    RefCountedObject* incoming = rp->object;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
@@ -2316,7 +2316,7 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManag
             old->DeleteThis();
         }
     }
-    self->object = other->object;
+    self->object = rp->object;
 }
 }   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton
 
@@ -2467,13 +2467,13 @@ namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Add {
 extern void BSTArray_ConstructItems_LoadingIdleAnimData(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize28(uint8_t* fields, const void* value) {
+uint32_t InsertHeapArrayValueOfSize28(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x28);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_LoadingIdleAnimData(fields, index, 1, value);
+        BSTArray_ConstructItems_LoadingIdleAnimData(fields, index, 1, aValue);
     }
     return index;
 }
@@ -2532,7 +2532,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -2544,7 +2544,7 @@ void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Clear(Arr* arr, bool free
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -2569,7 +2569,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -2581,7 +2581,7 @@ void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Clear(Arr* arr, bool fre
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -2779,9 +2779,9 @@ struct LoadedIdleAnimDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void LoadedIdleAnimDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void LoadedIdleAnimDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(LoadedIdleAnimData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(LoadedIdleAnimData) */);
 }
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_MoveItems
 
@@ -2795,9 +2795,9 @@ struct LoadingIdleAnimDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void LoadingIdleAnimDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void LoadingIdleAnimDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(LoadingIdleAnimData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(LoadingIdleAnimData) */);
 }
 }   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_MoveItems
 
@@ -2819,13 +2819,13 @@ struct LoadingHandleQueue
     void PopAllForManager(const uint64_t* key);
 };
 
-void LoadingHandleQueue::PopAllForManager(const uint64_t* key)
+void LoadingHandleQueue::PopAllForManager(const uint64_t* aspManager)
 {
     uint32_t i = 0;
     while (i < base.size)
     {
         Elem* e = &LoadingHandleAndBindingQueue_pBuffer[i];
-        if (e->key == *key)
+        if (e->key == *aspManager)
         {
             if (base.size == 1)
             {
@@ -2874,9 +2874,9 @@ public:
     void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);
 };
 
-void ElementArray::BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void ElementArray::BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == base.size)
+    if (aiHowMany == base.size)
     {
         Element_LoadedIdleAnimData_dtor* it = data;
         if (it)
@@ -2895,10 +2895,10 @@ void ElementArray::BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(uint
         }
         return;
     }
-    Element_LoadedIdleAnimData_dtor* e = &data[index];
-    if (count)
+    Element_LoadedIdleAnimData_dtor* e = &data[aiIndex];
+    if (aiHowMany)
     {
-        uint64_t i = count;
+        uint64_t i = aiHowMany;
         do
         {
             e->~Element_LoadedIdleAnimData_dtor();
@@ -2906,8 +2906,8 @@ void ElementArray::BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(uint
             --i;
         } while (i != 0);
     }
-    base.MoveItems(data, index, index + count, base.size - index - count, 0x28);
-    base.size -= count;
+    base.MoveItems(data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, 0x28);
+    base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove
 
@@ -2926,9 +2926,9 @@ struct Arr {
 
 extern void LoadingIdleAnimData_dtor(Elem* elem);
 
-void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
-    if (count == size) {
+    if (aiHowMany == size) {
         Elem* p = arr->data;
         if (p) {
             if (size) {
@@ -2942,17 +2942,17 @@ void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_
             arr->base.size = 0;
         }
     } else {
-        Elem* p = arr->data + index;
-        if (count) {
-            size_t i = count;
+        Elem* p = arr->data + aiIndex;
+        if (aiHowMany) {
+            size_t i = aiHowMany;
             do {
                 LoadingIdleAnimData_dtor(p);
                 ++p;
                 --i;
             } while (i);
         }
-        arr->base.MoveItems(arr->data, index, index + count, arr->base.size - index - count, sizeof(Elem));
-        arr->base.size -= count;
+        arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, arr->base.size - aiIndex - aiHowMany, sizeof(Elem));
+        arr->base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove
@@ -2961,9 +2961,9 @@ void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_
 namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveAt {
 extern void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(void* self, uint32_t index, uint32_t count);
 
-uint8_t** BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+uint8_t** BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* aWhere)
 {
-    ptrdiff_t idx = (*it - *self) / 40;
+    ptrdiff_t idx = (*aWhere - *self) / 40;
     BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Remove(self, static_cast<uint32_t>(idx), 1);
     if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
         *outIt = nullptr;
@@ -3004,9 +3004,9 @@ struct BindingArray
 
 void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(BindingArray* array, uint32_t index, uint32_t count);
 
-BindingIterator BindingArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveAt(const BindingIterator& position)
+BindingIterator BindingArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveAt(const BindingIterator& aWhere)
 {
-    const ptrdiff_t index = position.entry - entries;
+    const ptrdiff_t index = aWhere.entry - entries;
     BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(this, static_cast<uint32_t>(index), 1);
 
     if (count == 0)
@@ -3020,9 +3020,9 @@ BindingIterator BindingArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator
 namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 extern void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(void* self, uint32_t index, uint32_t count);
 
-uint8_t** BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+uint8_t** BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(uint8_t** self, uint8_t** outIt, uint8_t* const* aWhere)
 {
-    ptrdiff_t idx = (*it - *self) / 40;
+    ptrdiff_t idx = (*aWhere - *self) / 40;
     BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(self, static_cast<uint32_t>(idx), 1);
     if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
         *outIt = nullptr;
@@ -3051,19 +3051,19 @@ struct ArrayObject {
 
 // Removes count elements starting at index, moving the last moveCount of them into the freed
 // slots and shrinking the array.
-void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObject* self, uint32_t index, uint32_t count)
+void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObject* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t tail = self->base.size - index - count;
-    uint32_t moveCount = tail < count ? tail : count;
+    uint32_t tail = self->base.size - aiIndex - aiHowMany;
+    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
 
-    Element* item = static_cast<Element*>(self->alloc.data) + index;
-    for (uint32_t i = 0; i < count; ++i) {
+    Element* item = static_cast<Element*>(self->alloc.data) + aiIndex;
+    for (uint32_t i = 0; i < aiHowMany; ++i) {
         LoadedIdleAnimData_dtor(item);
         ++item;
     }
 
-    self->base.MoveItems(self->alloc.data, index, self->base.size - moveCount, moveCount, sizeof(Element));
-    self->base.size -= count;
+    self->base.MoveItems(self->alloc.data, aiIndex, self->base.size - moveCount, moveCount, sizeof(Element));
+    self->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -3096,9 +3096,9 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
-EntryIterator EntryArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& a_where)
+EntryIterator EntryArray::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& aWhere)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - data);
+	uint32_t index = (uint32_t)(aWhere.m_entry - data);
 	BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(index, 1);
 	if (size == 0)
 		return EntryIterator(0);
@@ -3124,19 +3124,19 @@ struct ArrayObject {
 
 // Removes count elements starting at index, moving the last moveCount of them into the freed
 // slots and shrinking the array.
-void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObject* self, uint32_t index, uint32_t count)
+void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObject* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t tail = self->base.size - index - count;
-    uint32_t moveCount = tail < count ? tail : count;
+    uint32_t tail = self->base.size - aiIndex - aiHowMany;
+    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
 
-    Element* item = static_cast<Element*>(self->alloc.data) + index;
-    for (uint32_t i = 0; i < count; ++i) {
+    Element* item = static_cast<Element*>(self->alloc.data) + aiIndex;
+    for (uint32_t i = 0; i < aiHowMany; ++i) {
         LoadingIdleAnimData_dtor(item);
         ++item;
     }
 
-    self->base.MoveItems(self->alloc.data, index, self->base.size - moveCount, moveCount, sizeof(Element));
-    self->base.size -= count;
+    self->base.MoveItems(self->alloc.data, aiIndex, self->base.size - moveCount, moveCount, sizeof(Element));
+    self->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -3163,13 +3163,13 @@ struct LoadingHandleQueue
 
 void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(LoadingHandleQueue* array, uint32_t index, uint32_t count);
 
-bool LoadingHandleQueue::LoadingHandleQueue_RemoveLoadingIdle(const void* const& source, const void* const& target)
+bool LoadingHandleQueue::LoadingHandleQueue_RemoveLoadingIdle(const void* const& arAnimationFilename, const void* const& aspManager)
 {
     bool removed = false;
     for (uint32_t index = 0; !removed && index < LoadingHandleAndBindingQueue_iSize; ++index)
     {
         BindingEntry& entry = LoadingHandleAndBindingQueue_pBuffer[index];
-        if (entry.target == target && entry.source == source)
+        if (entry.target == aspManager && entry.source == arAnimationFilename)
         {
             BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(this, index, 1);
             removed = true;
@@ -3190,11 +3190,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
 }
 }   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize
 
@@ -3221,10 +3221,10 @@ public:
     };
 };
 
-void hkRefPtr_hkbAnimationBindingWithTriggers_setAndDontIncrementRefCount(hkbAnimationBindingWithTriggers** slot, hkbAnimationBindingWithTriggers* object)
+void hkRefPtr_hkbAnimationBindingWithTriggers_setAndDontIncrementRefCount(hkbAnimationBindingWithTriggers** slot, hkbAnimationBindingWithTriggers* e)
 {
     hkbAnimationBindingWithTriggers* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -3236,7 +3236,7 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_setAndDontIncrementRefCount(hkbAni
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_setAndDontIncrementRefCount
 

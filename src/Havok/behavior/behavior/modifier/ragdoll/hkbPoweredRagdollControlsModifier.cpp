@@ -248,16 +248,16 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbPoweredRagdollControlsModifier_collectBindables(hkbPoweredRagdollControlsModifier* apArg1, hkbBindableCollector& apArg2)
+void hkbPoweredRagdollControlsModifier_collectBindables(hkbPoweredRagdollControlsModifier* apArg1, hkbBindableCollector& collector)
 {
-    apArg2.collectBindable(apArg1);
+    collector.collectBindable(apArg1);
     if (apArg1->m_boneWeights != 0)
     {
-        apArg1->m_boneWeights->collectBindables(&apArg2);
+        apArg1->m_boneWeights->collectBindables(&collector);
     }
     if (apArg1->m_bones != 0)
     {
-        apArg1->m_bones->collectBindables(&apArg2);
+        apArg1->m_bones->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_collectBindables
@@ -299,7 +299,7 @@ struct hkbBoneWeightArray
 void hkStringPtr_operator_assign_char(void*, const char*);
 void* hkbVariableBindingSet_findBindingByMemberPath(void*, const char*);
 
-unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollControlsModifier* apArg1, const hkbCharacter* apArg2, void* apArg3)
+unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollControlsModifier* apArg1, const hkbCharacter* character, void* errorString)
 {
     void* value2;
     void* value7;
@@ -359,7 +359,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollC
         }
         if (((value6 + value5) + value3) < 3)
         {
-            hkStringPtr_operator_assign_char(apArg3, "You must specify all three pose matching bones.");
+            hkStringPtr_operator_assign_char(errorString, "You must specify all three pose matching bones.");
             return false;
         }
         if (apArg1->m_worldFromModelModeData_m_poseMatchingBone0 == -1 || apArg1->m_worldFromModelModeData_m_poseMatchingBone0 != apArg1->m_worldFromModelModeData_m_poseMatchingBone1)
@@ -373,7 +373,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollC
                 }
             }
         }
-        hkStringPtr_operator_assign_char(apArg3, "Each pose matching bone must be unique.");
+        hkStringPtr_operator_assign_char(errorString, "Each pose matching bone must be unique.");
         value11 = 0;
     }
     else
@@ -407,7 +407,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollC
         unsigned char value10;
         if (value8 != 0 && value9 != 0)
         {
-            hkStringPtr_operator_assign_char(apArg3, "You cannot specify both m_bones and m_boneWeights.  Note that m_boneWeights is deprecated.");
+            hkStringPtr_operator_assign_char(errorString, "You cannot specify both m_bones and m_boneWeights.  Note that m_boneWeights is deprecated.");
             value10 = 0;
         }
         else
@@ -518,10 +518,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbPoweredRagdollControlsModifier_operator_new(unsigned long long value)
+void hkbPoweredRagdollControlsModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_operator_new
 

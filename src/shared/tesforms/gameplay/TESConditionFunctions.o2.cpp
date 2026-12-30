@@ -64,10 +64,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, Closable21e* target)
+int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -119,10 +119,10 @@ static inline void Release(Node* p)
     }
 }
 
-bool ScriptIsOrExtends(List* list, uint64_t* key)
+bool ScriptIsOrExtends(List* apObjType, uint64_t* asParentScript)
 {
     bool found = false;
-    Node* node = list->head;
+    Node* node = apObjType->head;
     if (node)
         _InterlockedIncrement(&node->refCount);
     bool done = false;
@@ -134,7 +134,7 @@ bool ScriptIsOrExtends(List* list, uint64_t* key)
         }
         else
         {
-            found = node->key == *key;
+            found = node->key == *asParentScript;
             Node* next = node->next;
             if (next != node)
             {
@@ -158,11 +158,11 @@ bool ScriptIsOrExtends(List* list, uint64_t* key)
 // @f4 0x1404dada0
 namespace ns_ExtractFloatFromCFParam {
 // src: copies the low four bytes of a machine word into a float.
-float UnpackFloatFromWord(uintptr_t word)
+float UnpackFloatFromWord(uintptr_t apParam)
 {
-    float value = 0.0f;
-    memcpy_s(&value, sizeof(value), &word, sizeof(value));
-    return value;
+    float retval = 0.0f;
+    memcpy_s(&retval, sizeof(retval), &apParam, sizeof(retval));
+    return retval;
 }
 }   // namespace ns_ExtractFloatFromCFParam
 
@@ -197,10 +197,10 @@ struct Object4
 extern float real_3f800000;
 extern "C" int BGSListForm_GetItemIndex(void*, void*);
 
-unsigned int TESConditionFunctions_lambda_4e813d3c_operator_call(Object* apArg1, Object2* apArg2)
+unsigned int TESConditionFunctions_lambda_4e813d3c_operator_call(Object* apArg1, Object2* arEquippedWeapon)
 {
     void** list = apArg1->m8;
-    void* form = apArg2->m0;
+    void* form = arEquippedWeapon->m0;
     void* item = *list;
     float value;
     if (BGSListForm_GetItemIndex(item, form) >= 0)
@@ -270,16 +270,16 @@ ActorData* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // th
 Group* BGSLocation_FindLocationWithKeyword(ActorData* a_data, void* a_key);   // the group for a key
 
 // src: reasoned - true when both actors resolve to the same group for a_key.
-bool CompareRefFilteredCurrentLocations(ActorBase* a_first, ActorBase* a_second, void* a_key)
+bool CompareRefFilteredCurrentLocations(ActorBase* apRef, ActorBase* apCompRef, void* apFilter)
 {
-	if (a_first && a_second) {
-		ActorData* firstData = TESObjectREFR_GetCurrentLocation(a_first);
+	if (apRef && apCompRef) {
+		ActorData* firstData = TESObjectREFR_GetCurrentLocation(apRef);
 		if (firstData) {
-			Group* group = BGSLocation_FindLocationWithKeyword(firstData, a_key);
+			Group* group = BGSLocation_FindLocationWithKeyword(firstData, apFilter);
 			if (group) {
-				ActorData* secondData = TESObjectREFR_GetCurrentLocation(a_second);
+				ActorData* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
 				if (secondData)
-					return group == BGSLocation_FindLocationWithKeyword(secondData, a_key);
+					return group == BGSLocation_FindLocationWithKeyword(secondData, apFilter);
 			}
 			return false;
 		}
@@ -295,10 +295,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESConditionFunctions_lambda_090969b7_operator_call(const uint32_t& key, void* const& item)
+bool TESConditionFunctions_lambda_090969b7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -311,10 +311,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESConditionFunctions_lambda_cef0939b_operator_call(const uint32_t& key, void* const& item)
+bool TESConditionFunctions_lambda_cef0939b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -327,10 +327,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESConditionFunctions_lambda_2f551e8f_operator_call(const uint32_t& key, void* const& item)
+bool TESConditionFunctions_lambda_2f551e8f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -343,10 +343,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESConditionFunctions_lambda_de7c09b8_operator_call(const uint32_t& key, void* const& item)
+bool TESConditionFunctions_lambda_de7c09b8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -359,10 +359,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESConditionFunctions_lambda_2fbe083c_operator_call(const uint32_t& key, void* const& item)
+bool TESConditionFunctions_lambda_2fbe083c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -373,9 +373,9 @@ namespace ns_TESConditionFunctions_lambda_569aee97_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESConditionFunctions_lambda_569aee97_operator_call(void*, void* entry)
+bool TESConditionFunctions_lambda_569aee97_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionFunctions_lambda_569aee97_operator_call
@@ -387,9 +387,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESConditionFunctions_lambda_569aee97_helper_func_cdecl(void* const& item)
+bool TESConditionFunctions_lambda_569aee97_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionFunctions_lambda_569aee97_helper_func_cdecl
@@ -410,8 +410,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESConditionFunctions_lambda_97e0830f_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESConditionFunctions_lambda_97e0830f_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -429,10 +429,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESConditionFunctions_lambda_97e0830f_helper_func_cdecl(ManagedObject* const& object)
+bool TESConditionFunctions_lambda_97e0830f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -458,8 +458,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESConditionFunctions_lambda_e6c5c329_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESConditionFunctions_lambda_e6c5c329_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -477,10 +477,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESConditionFunctions_lambda_e6c5c329_helper_func_cdecl(ManagedObject* const& object)
+bool TESConditionFunctions_lambda_e6c5c329_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -496,9 +496,9 @@ namespace ns_TESConditionFunctions_lambda_15608b03_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool TESConditionFunctions_lambda_15608b03_operator_call(void*, void** handle)
+bool TESConditionFunctions_lambda_15608b03_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionFunctions_lambda_15608b03_operator_call
@@ -509,8 +509,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool TESConditionFunctions_lambda_15608b03_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
+bool TESConditionFunctions_lambda_15608b03_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionFunctions_lambda_15608b03_helper_func_cdecl
@@ -521,9 +521,9 @@ namespace ns_TESConditionFunctions_lambda_705c8d2c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool TESConditionFunctions_lambda_705c8d2c_operator_call(void*, void** handle)
+bool TESConditionFunctions_lambda_705c8d2c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_TESConditionFunctions_lambda_705c8d2c_operator_call
@@ -543,12 +543,12 @@ namespace ns_TESConditionFunctions_lambda_a3bf751a_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -688,10 +688,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESConditionFunctions_lambda_5ccdec56_operator_call(TypeMatcher* matcher, Form** slot)
+int TESConditionFunctions_lambda_5ccdec56_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESConditionFunctions_lambda_5ccdec56_operator_call
@@ -709,10 +709,10 @@ void* BSTThreadScrapFunction_ctor_lambda_f95be250(void* apThis)
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f95be250 {
 void std_Func_class_Do_alloc_lambda_f95be250(void* object, uint64_t source, uint64_t* result);
 
-void* std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f95be250(void* object, uint64_t context, uint64_t mode, uint64_t source)
+void* std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f95be250(void* object, uint64_t context, uint64_t _Ax, uint64_t _Func)
 {
     uint64_t result;
-    std_Func_class_Do_alloc_lambda_f95be250(object, source, &result);
+    std_Func_class_Do_alloc_lambda_f95be250(object, _Func, &result);
     return object;
 }
 }   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f95be250
@@ -752,10 +752,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_25c4f3a6
 int BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_25c4f3a6(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_25c4f3a6(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -795,12 +795,12 @@ struct Context
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, Element& element);
 
-int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a3bf751a(ElementArray* array, Context* context)
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a3bf751a(ElementArray* array, Context* functor)
 {
     for (Element& element : *array)
     {
-        if (element.record->unknown01a == *context->key)
-            BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*context->receiver, element);
+        if (element.record->unknown01a == *functor->key)
+            BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
     }
     return 1;
 }
@@ -829,10 +829,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5 on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_d6a1dcb5(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_d6a1dcb5(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_d6a1dcb5
 
@@ -966,10 +966,10 @@ struct BGSInventoryList {
 void BSTArray_ForEach_GetItemCountFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetItemCountFunctor on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_GetItemCountFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetItemCountFunctor(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_GetItemCountFunctor(items, argument);
+    BSTArray_ForEach_GetItemCountFunctor(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GetItemCountFunctor
 
@@ -998,13 +998,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -1012,7 +1012,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce
 
@@ -1065,7 +1065,7 @@ struct TESContainer
 
 uint32_t BGSInventoryItem_SumStackCounts(BGSInventoryItem* entry);
 
-int TESContainer::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* context)
+int TESContainer::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* arFunc)
 {
     for (uint32_t i = 0; i < count; ++i)
     {
@@ -1073,12 +1073,12 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* c
         if (!item)
             continue;
         uint32_t level = item->i_count;
-        BGSInventoryItem* entry = context->entry;
+        BGSInventoryItem* entry = arFunc->entry;
         entry->head = item->head;
         if (entry->spStackData)
             entry->spStackData->uiCount = level < 1 ? 1 : level;
-        GetItemCountFunctor* list = context->list;
-        entry = context->entry;
+        GetItemCountFunctor* list = arFunc->list;
+        entry = arFunc->entry;
         void* head = entry->head;
         uint32_t found = 0xffffffff;
         uint32_t listCount = list->count;
@@ -1124,7 +1124,7 @@ EntryArray* AIProcess_GetEquippedItemArray(void* container);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target, ListEntry* entry);
 
-int AIProcess_ForEachEquippedItem_lambda_82386431(void* container, uint8_t kind, void* const* context)
+int AIProcess_ForEachEquippedItem_lambda_82386431(void* container, uint8_t aeFormType, void* const* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(container);
     if (lock) {
@@ -1133,8 +1133,8 @@ int AIProcess_ForEachEquippedItem_lambda_82386431(void* container, uint8_t kind,
     EntryArray* entries = AIProcess_GetEquippedItemArray(container);
     if (entries) {
         for (ListEntry& entry : *entries) {
-            if (entry.target->kind == kind) {
-                BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*context, &entry);
+            if (entry.target->kind == aeFormType) {
+                BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*arFunctor, &entry);
             }
         }
     }
@@ -1200,11 +1200,11 @@ struct TESObjectREFR
     BGSInventoryList* pInventoryList;
 };
 
-void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* a_item)
+void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* arFunctor)
 {
     BGSInventoryList* shared = pInventoryList;
     if (shared) {
-        void* item = a_item;
+        void* item = arFunctor;
         ScopedLock locker(&shared->lock);
         shared->DataA.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(&item);
     }
@@ -1249,7 +1249,7 @@ EntryArray* AIProcess_GetEquippedItemArray(EntryOwner* owner);
 void BSSpinLock_Lock(EntryLock* lock, uint32_t spinCount);
 int32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(EntryArray* entries, const EntryCondition& condition);
 
-int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t formType, ConditionContext& context)
+int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t aeFormType, ConditionContext& arFunctor)
 {
     EntryLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock)
@@ -1259,7 +1259,7 @@ int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t
     int32_t result;
     if (entries)
     {
-        const EntryCondition condition = { formType, context };
+        const EntryCondition condition = { aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(entries, condition);
     }
 
@@ -1404,14 +1404,14 @@ struct BGSListForm {
 
 bool TESObjectREFR_WearingObject(void* target, Elem* e, int flag);
 
-void BGSListForm::ForEachInList(CheckIfItemIsEquippedFunctor* ctx)
+void BGSListForm::ForEachInList(CheckIfItemIsEquippedFunctor* arFunc)
 {
     Elem** it = begin();
     Elem** last = end();
     for (; it != last; ++it) {
         Elem* e = *it;
-        if (e->Test() && TESObjectREFR_WearingObject(ctx->rRef, e, 0)) {
-            ctx->fReturn = 1.0f;
+        if (e->Test() && TESObjectREFR_WearingObject(arFunc->rRef, e, 0)) {
+            arFunc->fReturn = 1.0f;
             break;
         }
     }
@@ -1458,7 +1458,7 @@ struct BGSListForm
 };
 
 // Sets the query's weight to 1.0 when one of the type 0x6b entries matches its target.
-void BGSListForm::BGSListForm_ForEachInList_IsRefAtLocationFunctor(IsRefAtLocationFunctor* query)
+void BGSListForm::BGSListForm_ForEachInList_IsRefAtLocationFunctor(IsRefAtLocationFunctor* arFunc)
 {
     FormEntry** it = NULL;
     if (entries.size)
@@ -1468,8 +1468,8 @@ void BGSListForm::BGSListForm_ForEachInList_IsRefAtLocationFunctor(IsRefAtLocati
         end = static_cast<FormEntry**>(entries.data) + entries.size;
     for (; it != end; ++it) {
         FormEntry* entry = *it;
-        if (entry->formType == 0x6b && entry->BGSLocation_IsRefAtLocation(query->pRefObject, false)) {
-            query->fReturn = 1.0f;
+        if (entry->formType == 0x6b && entry->BGSLocation_IsRefAtLocation(arFunc->pRefObject, false)) {
+            arFunc->fReturn = 1.0f;
             return;
         }
     }
@@ -1593,15 +1593,15 @@ bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_A
 
 // @f4 0x1404dcce0
 namespace ns_IsInArray_TESConditionFunctions {
-bool IsInArray_TESConditionFunctions(uint8_t* arr, const uint64_t* key)
+bool IsInArray_TESConditionFunctions(uint8_t* arArray, const uint64_t* arValue)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -1707,20 +1707,20 @@ struct IVirtualMachine
 extern unsigned char FindAliasWithScript_vftable[];
 void BSFixedString_ctor_2(void*, void*, Object2*, void*);
 
-FindAliasWithScript* FindAliasWithScript_ctor(FindAliasWithScript* apArg1, void* apArg2, Object2* apArg3, void* apArg4, Object4* apArg5)
+FindAliasWithScript* FindAliasWithScript_ctor(FindAliasWithScript* apArg1, void* apScopeQuest, Object2* apScriptType, void* asVarName, Object4* apVM)
 {
-    apArg1->pScopeQuest = apArg2;
+    apArg1->pScopeQuest = apScopeQuest;
     (&apArg1->m0)[0] = &FindAliasWithScript_vftable;
-    apArg1->pScriptType = apArg3->m0;
-    if (apArg3->m0 != 0)
+    apArg1->pScriptType = apScriptType->m0;
+    if (apScriptType->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg3->m0->uiRefCount);
+        _InterlockedIncrement((long*)&apScriptType->m0->uiRefCount);
     }
-    BSFixedString_ctor_2(&apArg1->m18, apArg4, apArg3, apArg4);
-    apArg1->pVM = apArg5->m0;
-    if (apArg5->m0 != 0)
+    BSFixedString_ctor_2(&apArg1->m18, asVarName, apScriptType, asVarName);
+    apArg1->pVM = apVM->m0;
+    if (apVM->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg5->m0->uiRefCount);
+        _InterlockedIncrement((long*)&apVM->m0->uiRefCount);
     }
     apArg1->fFoundValue = 0;
     apArg1->bFoundAlias = 0;
@@ -1742,11 +1742,11 @@ struct FindStatByCRC
 extern void* MiscStatManager_FindStatByCRC_vftable[];
 void BSFixedString_ctor(void*);
 
-FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigned int auiArg1)
+FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigned int auiTargetCRC)
 {
 	apThis->pVtable = MiscStatManager_FindStatByCRC_vftable;
 	BSFixedString_ctor(&apThis->k8);
-	apThis->uiTargetCRC = (unsigned int)auiArg1;
+	apThis->uiTargetCRC = (unsigned int)auiTargetCRC;
 	return apThis;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_ctor
@@ -1823,24 +1823,24 @@ struct GetItemCountFunctor {
 void BGSListForm_ForEachInList_GetItemCountFunctor(TESForm* list, GetItemCountFunctor* array);
 
 // Constructor: the forms `form` stands for (itself, or the contents of a form list).
-GetItemCountFunctor* GetItemCountFunctor::GetItemCountFunctor_ctor(TESForm* form)
+GetItemCountFunctor* GetItemCountFunctor::GetItemCountFunctor_ctor(TESForm* apForm)
 {
     allocator.heap = NULL;
     allocator.data = NULL;
     allocator.capacity = 0;
     BSTArrayBase_ctor(&base);
     uiCount = 0;
-    if (form != NULL)
+    if (apForm != NULL)
     {
-        if (form->IsSingleForm())
+        if (apForm->IsSingleForm())
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
             uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(TESForm*));
-            new (static_cast<TESForm**>(allocator.data) + index) TESForm*(form);
+            new (static_cast<TESForm**>(allocator.data) + index) TESForm*(apForm);
         }
-        else if (form->cFormType == 0x5e)
+        else if (apForm->cFormType == 0x5e)
         {
-            BGSListForm_ForEachInList_GetItemCountFunctor(form, this);
+            BGSListForm_ForEachInList_GetItemCountFunctor(apForm, this);
         }
     }
     return this;
@@ -2140,13 +2140,13 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
 
-void BSScript_Object_operator_delete(void* memory)
+void BSScript_Object_operator_delete(void* apMem)
 {
-    if (memory == NULL)
+    if (apMem == NULL)
         return;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
 }
 }   // namespace ns_BSScript_Object_operator_delete
 
@@ -2251,12 +2251,12 @@ struct Object
 
 unsigned char TESObjectREFR_WearingObject(unsigned __int64, Arg1*, unsigned int);
 
-unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, Arg1* apForm)
 {
-	unsigned char r0 = apArg1->V46();
+	unsigned char r0 = apForm->V46();
 	if ((unsigned char)r0)
 	{
-	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->u8, apArg1, 0);
+	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->u8, apForm, 0);
 	unsigned __int64 v0 = wearingObject;
 	if ((unsigned char)v0)
 	{
@@ -2295,7 +2295,7 @@ uint8_t FindAndConvertPapyrusVariableValue(uint64_t, int64_t, int64_t, uint64_t,
 
 void BSScript_Object_dtor(uint8_t *);
 
-int FindAliasWithScript_operator_call(int64_t a1,int64_t a2)
+int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
 {
     uint8_t *self;
     uint8_t v1;
@@ -2306,9 +2306,9 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t a2)
     char *v6;
     uint8_t *home_8;
 
-    if (*(int64_t *)(a2 + 0x10) == *(int64_t *)(a1 + 8)) {
+    if (*(int64_t *)(arRefAlias + 0x10) == *(int64_t *)(a1 + 8)) {
         v4 = (int64_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)(a1 + 0x20) + 0x198))(*(int64_t **)(a1 + 0x20));
-        v5 = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,a2);
+        v5 = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,arRefAlias);
         v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x18)))->QLength();
         if (v3 != 0) {
             v1 = FindAndConvertPapyrusVariableValue(v5,a1 + 0x10,a1 + 0x18,*(uint64_t *)(a1 + 0x20), a1 + 0x28);
@@ -2369,12 +2369,12 @@ struct ObjectTally
 int BGSInventoryItem_SumStackCounts(TrackedObject* const& object);
 
 // Adds the object's amount to the total when it is one of the tracked objects.
-int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObject* const& object)
+int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObject* const& arItem)
 {
-    TrackedObject* key = object;
+    TrackedObject* key = arItem;
     ObjectArray& list = objects;
     if (list.IndexOf(key) < list.size)
-        total += BGSInventoryItem_SumStackCounts(object);
+        total += BGSInventoryItem_SumStackCounts(arItem);
     return 1;
 }
 }   // namespace ns_GetItemCountFunctor_operator_call_BGSInventoryItem
@@ -2396,17 +2396,17 @@ struct Container {
 
 typedef bool (*ItemFn)(Item*);
 
-int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* item)
+int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* apFormListForm)
 {
-    if (item)
+    if (apFormListForm)
     {
-        if ((*(ItemFn**)item)[0x170 / 8](item))
+        if ((*(ItemFn**)apFormListForm)[0x170 / 8](apFormListForm))
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
             uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 8);
             void** slot = (void**)((uint8_t*)self->data + (uint64_t)idx * 8);
             if (slot)
-                *slot = item;
+                *slot = apFormListForm;
         }
     }
     return 1;
@@ -2427,10 +2427,10 @@ struct Arg {
     uint8_t unk1A;
 };
 
-extern "C" uint32_t IsRefAtLocationFunctor_operator_call(Obj* self, Arg* arg)
+extern "C" uint32_t IsRefAtLocationFunctor_operator_call(Obj* self, Arg* apForm)
 {
-    if (arg->unk1A == 0x6B) {
-        if (BGSLocation_IsRefAtLocation(arg, reinterpret_cast<void*>(self->unk00), 0)) {
+    if (apForm->unk1A == 0x6B) {
+        if (BGSLocation_IsRefAtLocation(apForm, reinterpret_cast<void*>(self->unk00), 0)) {
             self->unk08 = 0x3F800000;
             return 0;
         }
@@ -2793,7 +2793,7 @@ struct Object5
 
 void BSScrapArrayAllocator_Deallocate(Object*);
 
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char apArg2)
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char abFreeMemory)
 {
     Object3* value8 = (Object3*)apArg1->m8;
     if (apArg1->m8 != 0)
@@ -2829,7 +2829,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned 
             } while ((cur2) != 0);
             value7 = cur;
         }
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
             BSScrapArrayAllocator_Deallocate(apArg1);
         }
@@ -2880,10 +2880,10 @@ struct Array
     void BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems(uint32_t first, uint32_t count);
 };
 
-void Array::BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems(uint32_t first, uint32_t count)
+void Array::BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* e = &data[first];
-    for (uint32_t i = 0; i < count; ++i)
+    Element* e = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
         e[i].~Element();
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems
@@ -2905,9 +2905,9 @@ struct TargetObject {
     uint32_t unk_field_8;
 };
 
-int32_t BSScript_TypeTraits_int_ExtractFromVariable(TargetObject* self) {
-    if (BSScript_TypeInfo_GetRawType(self) == 3) {
-        return (int32_t)self->unk_field_2;
+int32_t BSScript_TypeTraits_int_ExtractFromVariable(TargetObject* akVar) {
+    if (BSScript_TypeInfo_GetRawType(akVar) == 3) {
+        return (int32_t)akVar->unk_field_2;
     }
     return 0;
 }
@@ -2924,9 +2924,9 @@ struct Variable {
     float unk_field_8;
 };
 
-float BSScript_TypeTraits_float_ExtractFromVariable(Variable* self) {
-    if (BSScript_TypeInfo_GetRawType(self) == 4) {
-        return self->unk_field_8;
+float BSScript_TypeTraits_float_ExtractFromVariable(Variable* akVar) {
+    if (BSScript_TypeInfo_GetRawType(akVar) == 4) {
+        return akVar->unk_field_8;
     }
     return 0.0f;
 }
@@ -2972,11 +2972,11 @@ struct TypeTraits {
 
 // The script value as a bool; false when it is not one.  src: modding community (Buffout 4 PDB)
 template <>
-bool TypeTraits<bool>::ExtractFromVariable(Variable& var, IVirtualMachine& vm)
+bool TypeTraits<bool>::ExtractFromVariable(Variable& akVar, IVirtualMachine& vm)
 {
     bool result = false;
-    if (var.varType.BSScript_TypeInfo_GetRawType() == TypeInfo::kBool) {
-        result = var.value.p != 0;
+    if (akVar.varType.BSScript_TypeInfo_GetRawType() == TypeInfo::kBool) {
+        result = akVar.value.p != 0;
     }
     return result;
 }
@@ -3969,10 +3969,10 @@ struct TESObjectWEAP
     uint32_t unkHigh : 20;
 };
 
-bool TESObjectWEAP::TESObjectWEAP_QHoldInputToPower(const InstanceData* other) const
+bool TESObjectWEAP::TESObjectWEAP_QHoldInputToPower(const InstanceData* apData) const
 {
-    if (other)
-        return other->IsSet();
+    if (apData)
+        return apData->IsSet();
     return IsSet();
 }
 }   // namespace ns_TESObjectWEAP_QHoldInputToPower
@@ -4287,13 +4287,13 @@ struct CapturedNiPointer {
 };
 // src: reasoned assignment of a captured intrusive reference.
 void AssignCapturedNiPointer(const CapturedNiPointer *capture,
-                             NiRefObject **destination) {
+                             NiRefObject **arType) {
   NiRefObject *value = capture->value;
-  NiRefObject *previous = *destination;
+  NiRefObject *previous = *arType;
   if (value != previous) {
     if (value)
       _InterlockedIncrement(&value->refCount);
-    *destination = value;
+    *arType = value;
     if (previous && !_InterlockedDecrement(&previous->refCount))
       delete previous;
   }
@@ -4324,13 +4324,13 @@ struct Source {
     ObjectTypeInfo* target;
 };
 
-void BSScript_ObjectTypeInfo_QParent(Source* self, ObjectTypeInfo** slot) {
+void BSScript_ObjectTypeInfo_QParent(Source* self, ObjectTypeInfo** apParent) {
     ObjectTypeInfo* incoming = self->target;
-    ObjectTypeInfo* old = *slot;
+    ObjectTypeInfo* old = *apParent;
     if (incoming != old) {
         if (incoming)
             incoming->IncRef();
-        *slot = incoming;
+        *apParent = incoming;
         if (old)
             old->DecRef();
     }
@@ -5112,11 +5112,11 @@ struct Lambdaf95be250FuncImpl
     BSTThreadScrapSTLAllocator allocator;
 };
 
-void Lambdaf95be250FuncImpl::_Delete_this(bool deallocate)
+void Lambdaf95be250FuncImpl::_Delete_this(bool _Deallocate)
 {
     BSTThreadScrapSTLAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_f95be250
@@ -5125,11 +5125,11 @@ void Lambdaf95be250FuncImpl::_Delete_this(bool deallocate)
 namespace ns_std_Func_impl_Do_call_lambda_f95be250 {
 void TESConditionFunctions_lambda_f95be250_operator_call(void*, void*);
 
-void std_Func_impl_Do_call_lambda_f95be250(void* rcx, void* rdx)
+void std_Func_impl_Do_call_lambda_f95be250(void* rcx, void* _V0)
 {
-    rdx = *(void**)rdx;
+    _V0 = *(void**)_V0;
     rcx = (void*)((uintptr_t)rcx + 8);
-    TESConditionFunctions_lambda_f95be250_operator_call(rcx, rdx);
+    TESConditionFunctions_lambda_f95be250_operator_call(rcx, _V0);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_f95be250
 
@@ -5279,10 +5279,10 @@ ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 // src: thread scrap heap allocation with a 56-byte element stride and 8-byte alignment.
-void* AllocateScrapRecords(void*, size_t count)
+void* AllocateScrapRecords(void*, size_t aiCount)
 {
     const size_t recordSize = 56;
-    const size_t bytes = count * recordSize;
+    const size_t bytes = aiCount * recordSize;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
@@ -5301,13 +5301,13 @@ ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* allocation);
 
 // src: thread scrap heap lookup followed by deallocation through the returned heap.
-void FreeScrapRecords(void*, void* allocation)
+void FreeScrapRecords(void*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, allocation);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_f95be250
 

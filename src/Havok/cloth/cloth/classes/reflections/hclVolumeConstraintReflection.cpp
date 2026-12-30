@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclVolumeConstraint(Object* apArg1)
+void cleanupLoadedObjecthclVolumeConstraint(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclVolumeConstraint
 
@@ -51,9 +51,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclVolumeConstraint()
 {
-    ConstraintSet object;
-    object.vftable = hclConstraintSet_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclConstraintSet_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclVolumeConstraint_vftable;
 }
 }   // namespace ns_getVtablehclVolumeConstraint
@@ -216,10 +216,10 @@ struct Array {
     void hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplyData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplyData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -245,11 +245,11 @@ struct Array
     void hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameData));
     data = 0;
     capacity = 0x80000000;
 }

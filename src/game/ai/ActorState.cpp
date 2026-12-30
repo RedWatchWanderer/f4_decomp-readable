@@ -49,10 +49,10 @@ public:
     WEAPON_STATE weaponState : 3;     // 0C:01
 };
 
-bool ActorState::SetWeaponMagicDrawn(bool drawn)
+bool ActorState::SetWeaponMagicDrawn(bool abTF)
 {
-    if (weaponState != (drawn ? WEAPON_STATE::kWantToSheathe : WEAPON_STATE::kWantToDraw))
-        weaponState = drawn ? WEAPON_STATE::kDrawn : WEAPON_STATE::kSheathed;
+    if (weaponState != (abTF ? WEAPON_STATE::kWantToSheathe : WEAPON_STATE::kWantToDraw))
+        weaponState = abTF ? WEAPON_STATE::kDrawn : WEAPON_STATE::kSheathed;
     return true;
 }
 }   // namespace ns_ActorState_SetWeaponMagicDrawn
@@ -116,11 +116,11 @@ struct ActorState
     void ActorState_SetGunState(int apArg2, unsigned char apArg3);
 };
 
-void ActorState::ActorState_SetGunState(int apArg2, uint8_t apArg3)
+void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
 {
-    if (apArg3)
+    if (abVal)
     {
-        if (apArg2 == 7)
+        if (aeState == 7)
         {
             unsigned int old = this->mc;
             int diff = (int)((old >> 0xe) & 0xf) - 6;
@@ -131,7 +131,7 @@ void ActorState::ActorState_SetGunState(int apArg2, uint8_t apArg3)
             this->mc = (old ^ (v << 0xe)) & 0x3c000 ^ old;
             return;
         }
-        if (apArg2 == 6)
+        if (aeState == 6)
         {
             unsigned int old = this->mc;
             unsigned int gun = (old >> 0xe) & 0xf;
@@ -139,10 +139,10 @@ void ActorState::ActorState_SetGunState(int apArg2, uint8_t apArg3)
             return;
         }
         this->mc &= -0x3c001;
-        this->mc |= (apArg2 & 0xf) * 0x4000;
+        this->mc |= (aeState & 0xf) * 0x4000;
         return;
     }
-    if (apArg2 == 7)
+    if (aeState == 7)
     {
         if ((this->mc & 0x3c000) != 0x20000)
         {
@@ -151,7 +151,7 @@ void ActorState::ActorState_SetGunState(int apArg2, uint8_t apArg3)
         (&this->mc)[0] = (this->mc & 0xfffdbfff) | 0x18000;
         return;
     }
-    if (apArg2 == 6)
+    if (aeState == 6)
     {
         if ((this->mc & 0x3c000) == 0x20000)
         {
@@ -160,7 +160,7 @@ void ActorState::ActorState_SetGunState(int apArg2, uint8_t apArg3)
         }
         L_d3: ;
     }
-    if (apArg2 == (int)(0xf & ((unsigned int)this->mc >> 0xe)))
+    if (aeState == (int)(0xf & ((unsigned int)this->mc >> 0xe)))
     {
         auto t1 = this->mc;
         (&this->mc)[0] = t1 & 0xfffc3fff;
@@ -217,9 +217,9 @@ public:
     uint32_t headTracking : 1;        // 08:31
 };
 
-bool ActorState::DoSetMoveMode(uint16_t mode)
+bool ActorState::DoSetMoveMode(uint16_t anMoveMode)
 {
-    moveMode = mode;
+    moveMode = anMoveMode;
     return true;
 }
 }   // namespace ns_ActorState_DoSetMoveMode
@@ -250,9 +250,9 @@ public:
     uint32_t headTracking : 1;        // 08:31
 };
 
-bool ActorState::DoSetMoveModeBits(uint16_t bits)
+bool ActorState::DoSetMoveModeBits(uint16_t asBits)
 {
-    moveMode |= bits;
+    moveMode |= asBits;
     return true;
 }
 }   // namespace ns_ActorState_DoSetMoveModeBits
@@ -339,9 +339,9 @@ public:
     uint32_t headTracking : 1;        // 08:31
 };
 
-bool ActorState::ActorState_DoGetMoveModeBits(uint16_t bits) const
+bool ActorState::ActorState_DoGetMoveModeBits(uint16_t asBits) const
 {
-    return (moveMode & bits) == bits ? true : false;
+    return (moveMode & asBits) == asBits ? true : false;
 }
 }   // namespace ns_ActorState_DoGetMoveModeBits
 

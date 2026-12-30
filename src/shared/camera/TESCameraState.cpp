@@ -57,15 +57,15 @@ struct TransformFollower
     void TransitionState_SetTarget(const TransformSourcePtr& replacement, float weight);
 };
 
-void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& replacement, float weight)
+void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& aspTargetState, float afDuration)
 {
-    target.Assign(replacement.source);
+    target.Assign(aspTargetState.source);
     if (target.source)
     {
         target.source->dispatch->GetOrientation(target.source, orientation);
         target.source->dispatch->GetPosition(target.source, position);
     }
-    blend = weight;
+    blend = afDuration;
 }
 
 // @f4 0x14082ef50
@@ -95,21 +95,21 @@ void TransitionState::Begin()
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
     bool cameraRoot;
-    int64_t *home_10;
+    int64_t *spcameraRoot;
 
-    home_10 = (int64_t *)0x0;
-    cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&home_10);
+    spcameraRoot = (int64_t *)0x0;
+    cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&spcameraRoot);
     if (cameraRoot) {
-        ((NiQuaternion *)((uint8_t *)(self + 0x28)))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(home_10 + 6)));
+        ((NiQuaternion *)((uint8_t *)(self + 0x28)))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(spcameraRoot + 6)));
         TransitionState::CorrectQuaternion(*(NiQuaternion *)((uint8_t *)(self + 0x28)), *(NiQuaternion const *)((uint8_t *)(self + 0x38)));
-        *(int *)(self + 0x48) = (int)home_10[0x14];
-        *(uint32_t *)(self + 0x4c) = *(uint32_t *)((int64_t)home_10 + 0xa4);
-        *(int *)(self + 0x50) = (int)home_10[0x15];
+        *(int *)(self + 0x48) = (int)spcameraRoot[0x14];
+        *(uint32_t *)(self + 0x4c) = *(uint32_t *)((int64_t)spcameraRoot + 0xa4);
+        *(int *)(self + 0x50) = (int)spcameraRoot[0x15];
         *(uint64_t *)(self + 0x60) = appTimer_uiLastTime;
     }
-    if (home_10 != (int64_t *)0x0) {
-        v1 = home_10 + 1;
-        decref_16(v1, home_10);
+    if (spcameraRoot != (int64_t *)0x0) {
+        v1 = spcameraRoot + 1;
+        decref_16(v1, spcameraRoot);
     }
     return;
 }
@@ -121,9 +121,9 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounted** self, RefCounted** other)
+extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounted** self, RefCounted** aRhs)
 {
-    RefCounted* incoming = *other;
+    RefCounted* incoming = *aRhs;
     RefCounted* current = *self;
     if (incoming != current) {
         if (incoming != nullptr) {

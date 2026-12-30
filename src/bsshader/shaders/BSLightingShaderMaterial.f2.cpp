@@ -54,27 +54,27 @@ struct BSLightingShaderMaterial {
 };
 
 // src: BSLightingShaderMaterial RTTI for the owner, CommonLibF4 BSShaderMaterial.h for the method and material field order.
-void BSLightingShaderMaterial::LoadBinary(NiStream* stream) {
-    stream->input->Read(textureClampMode);
-    stream->input->Read(materialAlpha);
-    stream->input->Read(refractionPower);
-    stream->input->Read(smoothness);
-    NiColor_LoadBinary(specularColor, *stream);
-    stream->input->Read(specularColorScale);
-    stream->input->Read(subSurfaceLightRolloff);
-    stream->input->Read(rimLightPower);
+void BSLightingShaderMaterial::LoadBinary(NiStream* kStream) {
+    kStream->input->Read(textureClampMode);
+    kStream->input->Read(materialAlpha);
+    kStream->input->Read(refractionPower);
+    kStream->input->Read(smoothness);
+    NiColor_LoadBinary(specularColor, *kStream);
+    kStream->input->Read(specularColorScale);
+    kStream->input->Read(subSurfaceLightRolloff);
+    kStream->input->Read(rimLightPower);
     if (rimLightPower == FLT_MAX)
-        stream->input->Read(backLightPower);
-    if (stream->version >= 122)
-        stream->input->Read(lookupScale);
-    if (stream->version >= 124) {
-        stream->input->Read(fresnelPower);
-        stream->input->Read(wetSpecularScale);
-        stream->input->Read(wetSpecularPowerScale);
-        stream->input->Read(wetSpecularMinimum);
-        stream->input->Read(wetEnvironmentMapScale);
-        stream->input->Read(wetFresnelPower);
-        stream->input->Read(wetMetalness);
+        kStream->input->Read(backLightPower);
+    if (kStream->version >= 122)
+        kStream->input->Read(lookupScale);
+    if (kStream->version >= 124) {
+        kStream->input->Read(fresnelPower);
+        kStream->input->Read(wetSpecularScale);
+        kStream->input->Read(wetSpecularPowerScale);
+        kStream->input->Read(wetSpecularMinimum);
+        kStream->input->Read(wetEnvironmentMapScale);
+        kStream->input->Read(wetFresnelPower);
+        kStream->input->Read(wetMetalness);
     }
 }
 
@@ -109,53 +109,53 @@ extern bool BSTextureSet_CompareTextureNames(const BSTextureSet *, const BSTextu
 
 // src: lighting material layout and the two texture-name comparisons
 bool BSLightingShaderMaterialBase_IsBaseCopy(const BSLightingShaderMaterialBase &a,
-                   const BSLightingShaderMaterialBase &b) {
-  BSTextureSet *right = b.textureSet;
+                   const BSLightingShaderMaterialBase &apMaterial) {
+  BSTextureSet *right = apMaterial.textureSet;
   BSTextureSet *left = a.textureSet;
   bool hasLeft = left != 0;
   bool hasRight = right != 0;
-  if (hasLeft != hasRight || a.clampMode != b.clampMode)
+  if (hasLeft != hasRight || a.clampMode != apMaterial.clampMode)
     return false;
-  if (fabsf(a.alpha - b.alpha) > 0.001f)
+  if (fabsf(a.alpha - apMaterial.alpha) > 0.001f)
     return false;
-  if (fabsf(a.smoothness - b.smoothness) > 0.001f)
+  if (fabsf(a.smoothness - apMaterial.smoothness) > 0.001f)
     return false;
-  if (fabsf(a.fresnel - b.fresnel) > 0.001f)
+  if (fabsf(a.fresnel - apMaterial.fresnel) > 0.001f)
     return false;
-  if (fabsf(a.wetSpecular - b.wetSpecular) > 0.001f)
+  if (fabsf(a.wetSpecular - apMaterial.wetSpecular) > 0.001f)
     return false;
-  if (fabsf(a.wetSpecularPower - b.wetSpecularPower) > 0.001f)
+  if (fabsf(a.wetSpecularPower - apMaterial.wetSpecularPower) > 0.001f)
     return false;
-  if (fabsf(a.wetSpecularMinimum - b.wetSpecularMinimum) > 0.001f)
+  if (fabsf(a.wetSpecularMinimum - apMaterial.wetSpecularMinimum) > 0.001f)
     return false;
-  if (fabsf(a.wetEnvironment - b.wetEnvironment) > 0.001f)
+  if (fabsf(a.wetEnvironment - apMaterial.wetEnvironment) > 0.001f)
     return false;
-  if (fabsf(a.wetFresnel - b.wetFresnel) > 0.001f)
+  if (fabsf(a.wetFresnel - apMaterial.wetFresnel) > 0.001f)
     return false;
-  if (fabsf(a.wetMetalness - b.wetMetalness) > 0.001f)
+  if (fabsf(a.wetMetalness - apMaterial.wetMetalness) > 0.001f)
     return false;
-  if (fabsf(a.specular.red - b.specular.red) >= 0.001f)
+  if (fabsf(a.specular.red - apMaterial.specular.red) >= 0.001f)
     return false;
-  if (fabsf(a.specular.green - b.specular.green) >= 0.001f)
+  if (fabsf(a.specular.green - apMaterial.specular.green) >= 0.001f)
     return false;
-  if (fabsf(a.specular.blue - b.specular.blue) >= 0.001f)
+  if (fabsf(a.specular.blue - apMaterial.specular.blue) >= 0.001f)
     return false;
-  if (fabsf(a.specularScale - b.specularScale) > 0.001f)
+  if (fabsf(a.specularScale - apMaterial.specularScale) > 0.001f)
     return false;
-  if (fabsf(a.refraction - b.refraction) > 0.001f)
+  if (fabsf(a.refraction - apMaterial.refraction) > 0.001f)
     return false;
-  if (fabsf(a.subsurface - b.subsurface) > 0.001f)
+  if (fabsf(a.subsurface - apMaterial.subsurface) > 0.001f)
     return false;
-  if (fabsf(a.rimLight - b.rimLight) > 0.001f)
+  if (fabsf(a.rimLight - apMaterial.rimLight) > 0.001f)
     return false;
-  if (fabsf(a.backLight - b.backLight) > 0.001f)
+  if (fabsf(a.backLight - apMaterial.backLight) > 0.001f)
     return false;
-  if (fabsf(a.lookupScale - b.lookupScale) > 0.001f)
+  if (fabsf(a.lookupScale - apMaterial.lookupScale) > 0.001f)
     return false;
   if (left) {
     if (!BSTextureSet_CompareTextureNames(left, right, 0))
       return false;
-    if (!BSTextureSet_CompareTextureNames(a.textureSet, b.textureSet, 1))
+    if (!BSTextureSet_CompareTextureNames(a.textureSet, apMaterial.textureSet, 1))
       return false;
   }
   return true;

@@ -81,10 +81,10 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_finishLoadedObjecthkaSkeletonPartition {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkaSkeletonPartition(void* object)
+void finishLoadedObjecthkaSkeletonPartition(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkaSkeletonPartition
 
@@ -103,12 +103,12 @@ extern void* hkaSkeleton_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
 
-void finishLoadedObjecthkaSkeleton(void* self)
+void finishLoadedObjecthkaSkeleton(void* p)
 {
-    if (self != 0)
+    if (p != 0)
     {
-        *(void**)self = &hkaSkeleton_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x10);
+        *(void**)p = &hkaSkeleton_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)p + 0x10);
     }
 }
 }   // namespace ns_finishLoadedObjecthkaSkeleton
@@ -123,9 +123,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkaSkeleton(Object* apArg1)
+void cleanupLoadedObjecthkaSkeleton(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaSkeleton
 

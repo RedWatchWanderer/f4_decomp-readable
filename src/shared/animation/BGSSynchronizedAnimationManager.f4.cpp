@@ -1450,28 +1450,28 @@ public:
     uint32_t loadedCount;
 };
 
-void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame(BGSLoadGameBuffer* a_stream)
+void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(a_stream, &fSceneLocalTimeOffset, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(a_stream, &loadedCount, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fSceneLocalTimeOffset, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &loadedCount, 4, 4);
     entries.BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(true);
     extra.Clear();
 
-    uint32_t count;
-    BGSLoadGameBuffer_LoadDataEndian(a_stream, &count, 4, 4);
-    savedCount = count;
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t uinumSavedRef;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uinumSavedRef, 4, 4);
+    savedCount = uinumSavedRef;
+    for (uint32_t i = 0; i < uinumSavedRef; ++i) {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
-        char name[260];
-        BGSLoadGameBuffer_LoadStringA_char(a_stream, name);
+        char eventName[260];
+        BGSLoadGameBuffer_LoadStringA_char(apLoadGameBuffer, eventName);
         bool added = true;
         if (ref) {
-            added = BGSSynchronizedAnimationInstance_AddCharacter(ref->GetHandle(), BSFixedString(name));
+            added = BGSSynchronizedAnimationInstance_AddCharacter(ref->GetHandle(), BSFixedString(eventName));
         }
         uint8_t loaded = 0;
-        BGSLoadGameBuffer_LoadDataEndian(a_stream, &loaded, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &loaded, 1, 1);
         if (added && entries.size) {
             entries.data[entries.size - 1].loaded = loaded;
         }
@@ -1484,9 +1484,9 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame
         BGSSynchronizedAnimationInstance_Revert();
     }
 
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < uinumSavedRef; ++i) {
         uint32_t skipped;
-        BGSLoadGameBuffer_LoadDataEndian(a_stream, &skipped, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &skipped, 4, 4);
     }
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_LoadGame
@@ -3115,7 +3115,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140811690
-bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObjectREFR> ahRef, BSScrapArray<BSPointerHandle<TESObjectREFR> >& arCharacters) const
+bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObjectREFR> ahRef, BSScrapArray<BSPointerHandle<TESObjectREFR> >& arCharacterArray) const
 {
 	bool bFound = false;
 	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
@@ -3123,7 +3123,7 @@ bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObj
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
 		if ((*pIter)->ContainsCharacterRefr(ahRef, false)) {
-			(*pIter)->GetCharacters(arCharacters);
+			(*pIter)->GetCharacters(arCharacterArray);
 			bFound = true;
 			break;
 		}
@@ -4970,22 +4970,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }
@@ -5265,10 +5265,10 @@ private:
 };
 
 template <>
-unsigned int BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add(const BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>& arElem)
+unsigned int BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add(const BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>& amValue)
 {
     void* pSlot = Reserve();
-    new (pSlot) BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>(arElem);
+    new (pSlot) BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>(amValue);
     return uiSize - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SubgraphIdentifier_BGSSynchronizedAnimationManager
@@ -5489,7 +5489,7 @@ public:
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140819430
 template <>
-void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool freePages)
+void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool abFreeMemory)
 {
     while (size) {
         front->~BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>();
@@ -5506,7 +5506,7 @@ void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::Sce
             } else {
                 front = next->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 this->Deallocate(page);
                 head = next;
             } else {
@@ -5527,7 +5527,7 @@ void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::Sce
         } else {
             front = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(head);
         } else {
             head->next = this->freePages;
@@ -5539,7 +5539,7 @@ void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::Sce
     back = 0;
     front = 0;
     tail = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (this->freePages) {
             Page* next = this->freePages->next;
             this->Deallocate(this->freePages);

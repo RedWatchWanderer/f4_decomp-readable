@@ -481,19 +481,19 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                 pMovementState->GetEulerAngles(euler);
                 AvoidBoxQuery.fHeading = euler.z;
 
-                NiPoint3A pointOnPath;
+                NiPoint3A stoppingPoint;
                 float fpathDistToStop = 0.0f;
-                if (pPath->GetStoppingPoint(pointOnPath, fpathDistToStop))
+                if (pPath->GetStoppingPoint(stoppingPoint, fpathDistToStop))
                 {
                     fdistanceToStop += pMovementState->GetMovementLength() * 0.5f;
-                    NiPoint3A stoppingPoint;
-                    stoppingPoint = pointOnPath;
+                    NiPoint3A pointOnPath;
+                    pointOnPath = stoppingPoint;
                     NiPoint3A tangentOnPath;
                     tangentOnPath = NiPoint3::ZERO;
-                    if (fpathDistToStop < fdistanceToStop || !pPath->GetPointAtDistance(fdistanceToStop, stoppingPoint, tangentOnPath, -1.0f))
+                    if (fpathDistToStop < fdistanceToStop || !pPath->GetPointAtDistance(fdistanceToStop, pointOnPath, tangentOnPath, -1.0f))
                         fdistanceToStop = fpathDistToStop;
 
-                    AvoidBoxQuery.Location = BSPathingLocation(stoppingPoint, currentLocation);
+                    AvoidBoxQuery.Location = BSPathingLocation(pointOnPath, currentLocation);
 
                     SkipJumpNode skipJumps(fdistanceToStop, AvoidBoxQuery.Location, tangentOnPath);
                     pPath->IterateOverNextNodes(skipJumps);

@@ -240,7 +240,7 @@ void ImageSpaceEffect_SetEffectInputs_4(ImageSpaceEffectModMenu*,unsigned,unsign
 void ImageSpaceEffect_SetEffectInputs_5(ImageSpaceEffectModMenu*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
 void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffectModMenu*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
 void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectModMenu*, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceManager* manager) {
+void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceManager* apManager) {
     ImageSpaceEffect_SetEffectCount(effect, 2);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 6);
     {
@@ -270,7 +270,7 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[163]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[163]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
@@ -279,7 +279,7 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[164]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[164]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
@@ -382,9 +382,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -399,9 +399,9 @@ namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceEffectModMenu_lambda_2f188e25_operator_call(void*, void** handle)
+bool ImageSpaceEffectModMenu_lambda_2f188e25_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_operator_call

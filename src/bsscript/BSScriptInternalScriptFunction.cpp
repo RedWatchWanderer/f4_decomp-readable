@@ -510,14 +510,14 @@ struct Stack
 
 extern "C" bool BSScript_Internal_VirtualMachine_StartScriptExecution(void* context, Stack* inner);
 
-int BSScript_Internal_ScriptFunction_Call(void* object, Stack* const& source, void* data, void* context, bool flag)
+int BSScript_Internal_ScriptFunction_Call(void* object, Stack* const& apStack, void* data, void* arkVM, bool abInScriptTasklet)
 {
-    Stack* inner = source;
+    Stack* inner = apStack;
     if (inner != nullptr && inner->uiFrames > 0)
     {
-        if (flag)
+        if (abInScriptTasklet)
             return 1;
-        return BSScript_Internal_VirtualMachine_StartScriptExecution(context, inner) ? 2 : 3;
+        return BSScript_Internal_VirtualMachine_StartScriptExecution(arkVM, inner) ? 2 : 3;
     }
     return 4;
 }

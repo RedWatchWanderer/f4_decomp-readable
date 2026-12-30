@@ -145,11 +145,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17)(result, a0);
     }
@@ -439,11 +439,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19)(result, a0);
     }
@@ -787,11 +787,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21)(result, a0);
     }
@@ -875,26 +875,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->StringManagerRef->pStringManager->EmptyStringNode);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->StringManagerRef->pStringManager->EmptyStringNode);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->HandleException == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->HandleException == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5
 
@@ -1034,11 +1034,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23)(result, a0);
     }
@@ -1183,11 +1183,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 25, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 25, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25)(result, a0);
     }
@@ -1284,13 +1284,13 @@ struct ObjectResult
     ObjectPointer value;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet(const CallInfo& info, VM& machine, const Value& self, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet(const CallInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t count, const Value* arguments)
 {
-    ObjectResult returned(machine, result);
-    (self.object->*Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet)(returned.value);
-    if (!returned.machine.exceptionPending)
-        returned.result.SetObject(returned.value);
+    ObjectResult args(vm, result);
+    (obj.object->*Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet)(args.value);
+    if (!args.machine.exceptionPending)
+        args.result.SetObject(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet
 
@@ -1655,11 +1655,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27)(result, a0);
     }
@@ -1864,9 +1864,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 52, Value, Instances::fl_text::StyleSheet*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextField, 52, Value, Instances::fl_text::StyleSheet*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(thisValue.GetObject());
+    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV1<Value, Instances::fl_text::StyleSheet*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet)(args.result, args.a0);
@@ -2206,16 +2206,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_29_Array(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_29_Array(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_ArrayTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ArrayTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array(Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array_at_8 + base, argument, value);
     }
 }
@@ -2294,26 +2294,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->EmptyStringNode);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->EmptyStringNode);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54
 
@@ -2390,26 +2390,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_StyleSheet(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_StyleSheet(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->pStringManager->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->value_VNumber == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->pStringManager->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->value_VNumber == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3(base + Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3(base + Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_StyleSheet_3
 
@@ -2609,8 +2609,8 @@ template <class T, int N, class R, class A1, class A2>
 void ThunkFunc2<T, N, R, A1, A2>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.value.VObj);
     VM::StringMgrHolder* holder = vm.pHolder;
-    DefArgs2 def(ASString(&holder->pStringManager->EmptyNode), Value(Value::GetUndefined()));
-    UnboxArgV2<R, A1, A2> args(vm, result, argc, argv, def);
+    DefArgs2 def_ags(ASString(&holder->pStringManager->EmptyNode), Value(Value::GetUndefined()));
+    UnboxArgV2<R, A1, A2> args(vm, result, argc, argv, def_ags);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet)(args.result, args.a1, args.a2);
     }
@@ -2697,26 +2697,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_31(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_31(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_31
 
@@ -2890,8 +2890,8 @@ struct ThunkFunc1 {
 template <class T, int N, class R, class A1>
 void ThunkFunc1<T, N, R, A1>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.value.VObj);
-    DefArgs1 def(Value::GetUndefined());
-    UnboxArgV1<R, A1> args(vm, result, argc, argv, def);
+    DefArgs1 def_ags(Value::GetUndefined());
+    UnboxArgV1<R, A1> args(vm, result, argc, argv, def_ags);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat)(args.res, args.a1);
     }
@@ -3039,11 +3039,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 33, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 33, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33)(result, a0);
     }
@@ -3127,26 +3127,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->pStringManager->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->value_VNumber == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->pStringManager->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->value_VNumber == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35
 
@@ -3190,16 +3190,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_20_TextFormat(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_20_TextFormat(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_text_TextFormatTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFormatTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat(Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat_at_8 + base, argument, value);
     }
 }
@@ -3278,26 +3278,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->pStringManager->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->pStringManager->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62
 
@@ -3341,16 +3341,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Font(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Font(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_ClassTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ClassTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class(Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class_at_8 + base, argument, value);
     }
 }
@@ -3429,26 +3429,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextFormat(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextFormat(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_1
 
@@ -3525,26 +3525,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67
 
@@ -3621,26 +3621,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26
 
@@ -3780,11 +3780,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3)(result, a0);
     }
@@ -4043,26 +4043,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28
 
@@ -4185,9 +4185,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 70, long, long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextField, 70, long, long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(thisValue.GetObject());
+    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV1<long, long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_70_long)(args.r, args.a0);
@@ -4333,11 +4333,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 5, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 5, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5)(result, a0);
     }
@@ -4959,11 +4959,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 7, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 7, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7)(result, a0);
     }
@@ -5265,9 +5265,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 70, long, long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextField, 70, long, long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(thisValue.GetObject());
+    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV1<long, long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_73_long)(args.r, args.a0);
@@ -5338,19 +5338,19 @@ struct Scope
     }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_3(void* unused, VM* ctx, Value* target, void* arg, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_3(void* unused, VM* vm, Value* target, void* result, uint32_t argc, void* argv)
 {
     char* where = target->base;
-    Scope scope(ctx, arg);
+    Scope args(vm, result);
     bool flag = false;
-    scope.flag = flag;
-    if (count > 0)
+    args.flag = flag;
+    if (argc > 0)
     {
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(extra);
-        scope.flag = flag;
+        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
+        args.flag = flag;
     }
-    if (!ctx->skip)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3(where + Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3_at_8, &scope.obj, flag);
+    if (!vm->skip)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3(where + Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3_at_8, &args.obj, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_3
 
@@ -5473,9 +5473,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 74, long, long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextField, 74, long, long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(thisValue.GetObject());
+    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV1<long, long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_74_long)(args.r, args.a0);
@@ -5621,11 +5621,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 9, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 9, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9)(result, a0);
     }
@@ -5918,9 +5918,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 76, long, long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextField, 76, long, long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(thisValue.GetObject());
+    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV1<long, long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_76_long)(args.r, args.a0);
@@ -6057,9 +6057,9 @@ struct ThunkArgs2 : ThunkArgs1
     }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_TextSnapshot(const ThunkInfo& info, VM& vm, const Value& self, Value& result, unsigned argc, const Value* argv)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_TextSnapshot(const ThunkInfo& info, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
-    Instance* object = self.object;
+    Instance* object = obj.object;
     ThunkArgs2 args(vm, result, argc, argv);
     if (!vm.IsException())
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5)(args.r, args.a0, args.a1);
@@ -6139,26 +6139,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11
 
@@ -6262,14 +6262,14 @@ struct UnboxArgV1_ASString_long
 
 // src: PC_PDB_2019 0x1423a7ef0
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 77, ASString, long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* args)
+void ThunkFunc1<Instances::fl_text::TextField, 77, ASString, long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
     void* self = obj.object;
-    UnboxArgV1_ASString_long a(vm, result, argc, args);
+    UnboxArgV1_ASString_long args(vm, result, argc, argv);
     if (!vm.HandleException)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_77_long((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_77_long_at_8, &a.r, a.a0);
-    if (!a.vm->HandleException)
-        a.result->AssignUnsafe(a.r);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_77_long((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_77_long_at_8, &args.r, args.a0);
+    if (!args.vm->HandleException)
+        args.result->AssignUnsafe(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_77_long
 
@@ -6530,9 +6530,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextField, 78, long, long>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextField, 78, long, long>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(thisValue.GetObject());
+    Instances::fl_text::TextField* object = static_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV1<long, long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_78_long)(args.r, args.a0);
@@ -6678,11 +6678,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 13, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 13, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13)(result, a0);
     }
@@ -6766,26 +6766,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80
 
@@ -6925,11 +6925,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15)(result, a0);
     }
@@ -7013,26 +7013,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->link == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40
 
@@ -12724,13 +12724,13 @@ void TextField::getLineText(ASString& result, long lineIndex)
 {
     const unsigned index = static_cast<unsigned>(lineIndex);
     GFx::TextField* field = pTextField;
-    size_t length = 0;
+    size_t len = 0;
     Render::Text::DocView* document = field->GetDocument();
-    const wchar_t* line = document->GetLineText(index, &length);
+    const wchar_t* line = document->GetLineText(index, &len);
     if (line) {
-        String text;
-        text.AppendString(line, static_cast<ptrdiff_t>(length));
-        result = GetVM().GetStringManager().CreateString(text);
+        String str;
+        str.AppendString(line, static_cast<ptrdiff_t>(len));
+        result = GetVM().GetStringManager().CreateString(str);
     } else {
         result = GetVM().GetStringManager().CreateEmptyString();
     }

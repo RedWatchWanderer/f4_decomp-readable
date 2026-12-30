@@ -30,16 +30,16 @@ struct DICommandContext {
     void* unk08;
 };
 
-extern "C" DICommandContext* Scaleform_Render_DICommandContext_ctor(DICommandContext* self, void* obj)
+extern "C" DICommandContext* Scaleform_Render_DICommandContext_ctor(DICommandContext* self, void* rtQueue)
 {
-    uint64_t buf[4] = { 0, 0, 0, 0 };
-    if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
+    uint64_t i[4] = { 0, 0, 0, 0 };
+    if (rtQueue != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(rtQueue);
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[2]);
-        fn(obj, buf);
-        self->unk00 = reinterpret_cast<void*>(buf[2]);
-        self->unk08 = reinterpret_cast<void*>(buf[1]);
+        fn(rtQueue, i);
+        self->unk00 = reinterpret_cast<void*>(i[2]);
+        self->unk08 = reinterpret_cast<void*>(i[1]);
     }
     return self;
 }
@@ -317,9 +317,9 @@ struct ExecuteCommand {
     Event sub;
 };
 
-ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_ctor(ExecuteCommand* self, void* arg)
+ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_ctor(ExecuteCommand* self, void* queue)
 {
-    self->arg = arg;
+    self->arg = queue;
     self->vtable = &Scaleform_RefCountImplCore_vftable;
     self->refCount = 1;
     self->vtable = &Scaleform_Render_DICommandQueue_ExecuteCommand_vftable;
@@ -788,11 +788,11 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
 
     v2 = (uint8_t)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x18)))(self));
     if ((v2 & 5) == 1) {
-        struct { uint64_t f0; uint64_t f1; } m_s18;
+        struct { uint64_t f0; uint64_t f1; } images;
         ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(*(int64_t *)(self + 8) + 0x50)))->updateGPUModifiedImagesRT();
-        m_s18.f0 = 0;
-        m_s18.f1 = 0;
-        v4 = (*(uint32_t (**)(uint8_t *, uint64_t *))(*(int64_t *)self + 0x28))(self,&m_s18.f0);
+        images.f0 = 0;
+        images.f1 = 0;
+        v4 = (*(uint32_t (**)(uint8_t *, uint64_t *))(*(int64_t *)self + 0x28))(self,&images.f0);
         v3 = ((Scaleform::Render::DrawableImage *)(*(uint8_t **)(self + 8)))->isMapped();
         if (!v3) {
             v1 = *(uint8_t **)(self + 8);
@@ -802,7 +802,7 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
                 return;
             }
         }
-        ((Scaleform::Render::DICommand *)(self))->executeSWHelper(*(Scaleform::Render::DICommandContext *)(a1), (Scaleform::Render::DrawableImage *)(*(uint8_t **)(self + 8)), *(Scaleform::Render::DISourceImages *)((uint8_t *)&m_s18.f0), v4);
+        ((Scaleform::Render::DICommand *)(self))->executeSWHelper(*(Scaleform::Render::DICommandContext *)(a1), (Scaleform::Render::DrawableImage *)(*(uint8_t **)(self + 8)), *(Scaleform::Render::DISourceImages *)((uint8_t *)&images.f0), v4);
     }
     else {
         ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(*(int64_t *)(self + 8) + 0x50)))->updateCPUModifiedImagesRT();
@@ -2147,10 +2147,10 @@ struct DICommandQueue {
     uint8_t unk48[0x08];
 };
 
-extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(DICommandQueue* self, void** src)
+extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(DICommandQueue* self, void** pcommands)
 {
     Scaleform_Mutex_DoLock(self->unk20);
-    while (*src != nullptr) {
+    while (*pcommands != nullptr) {
         Scaleform_WaitCondition_Wait(self->unk48, self->unk20, -1);
     }
 }

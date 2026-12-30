@@ -734,10 +734,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -769,10 +769,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -804,10 +804,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -839,10 +839,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -868,10 +868,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_expandOne_PtrPair(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_expandOne_PtrPair(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }
@@ -915,11 +915,11 @@ public:
 
 // src: PC_PDB_2019 0x141917270
 template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, e);
+	hkConstructElements(m_data + m_size, 1, t);
 	m_size++;
 }
 
@@ -947,16 +947,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const Entry* entry)
+void hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const Entry* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     Entry* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -975,15 +975,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_reserve_LeafData(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_reserve_LeafData(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x200);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x200);
     }
     else
     {
@@ -1012,15 +1012,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_reserve_hknpHybridAabbTree(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_reserve_hknpHybridAabbTree(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
     }
     else
     {
@@ -1055,9 +1055,9 @@ public:
 // src: PC_PDB_2019 0x1419173c0
 template <>
 hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
+    int capacity = m_capacityAndFlags & 0x3fffffff;
+    if (capacity < n) {
+        int cap2 = 2 * capacity;
         int newCap = (n < cap2) ? cap2 : n;
         return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
     }
@@ -1805,47 +1805,47 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 	}
 	__m128i va;
 	va = _mm_load_si128((const __m128i*)&nodeA->m_volume);
-	__m128i isect;
-	isect = _mm_min_epi16(va, *(const __m128i*)&nodeB->m_volume);
+	__m128i intersectionAabb;
+	intersectionAabb = _mm_min_epi16(va, *(const __m128i*)&nodeB->m_volume);
 	__m128i vmax = _mm_max_epi16(va, *(const __m128i*)&nodeB->m_volume);
-	_mm_store_si128(&isect, _mm_min_epi16(va, *(const __m128i*)&nodeB->m_volume));
+	_mm_store_si128(&intersectionAabb, _mm_min_epi16(va, *(const __m128i*)&nodeB->m_volume));
 #ifdef __clang__
-	_mm_store_sd((double*)&isect, _mm_castsi128_pd(vmax));   // the lower half only: the upper one keeps the smaller maximum
+	_mm_store_sd((double*)&intersectionAabb, _mm_castsi128_pd(vmax));   // the lower half only: the upper one keeps the smaller maximum
 #else
-	*(__m128i*)&isect = _mm_castpd_si128(_mm_load_sd((const double*)&vmax));
+	*(__m128i*)&intersectionAabb = _mm_castpd_si128(_mm_load_sd((const double*)&vmax));
 #endif
 	const unsigned short* im;
-	hkAabb16 aabbDataA[31];
-	im = (const uint16_t*)&isect;
-	hkAabb16 aabbDataB[31];
-	const hkAabb16* a = leafDataA.m_aabbs;
+	hkAabb16 reducedA[31];
+	im = (const uint16_t*)&intersectionAabb;
+	hkAabb16 reducedB[31];
+	const hkAabb16* aabbDataA = leafDataA.m_aabbs;
 	const hkAabb16* __restrict b = leafDataB.m_aabbs;
-	while (a->m_max[0] < b->m_min[0])
+	while (aabbDataA->m_max[0] < b->m_min[0])
 	{
-		++a;
+		++aabbDataA;
 	}
-	hkAabb16* dest = aabbDataA;
-	while (a->m_min[0] <= im[4])
+	hkAabb16* dest = reducedA;
+	while (aabbDataA->m_min[0] <= im[4])
 	{
-		unsigned int d0 = *(const unsigned int*)&im[5] - *(const unsigned int*)&a->m_min[1];
-		unsigned int d1 = *(const unsigned int*)&a->m_max[1] - *(const uint32_t*)&im[1];
+		unsigned int d0 = *(const unsigned int*)&im[5] - *(const unsigned int*)&aabbDataA->m_min[1];
+		unsigned int d1 = *(const unsigned int*)&aabbDataA->m_max[1] - *(const uint32_t*)&im[1];
 		if (!((d0 | d1) & 0x80008000))
 		{
-			_mm_store_ps((float*)dest, _mm_load_ps((const float*)a));
+			_mm_store_ps((float*)dest, _mm_load_ps((const float*)aabbDataA));
 			dest++;
 		}
-		++a;
+		++aabbDataA;
 	}
 	dest[0].m_min[0] = 0xffff;
 	dest[1].m_min[0] = 0xffff;
 	dest[0].m_max[0] = 0;
 	unsigned int numA;
-	numA = (int)(dest - aabbDataA);
+	numA = (int)(dest - reducedA);
 	while (b->m_max[0] < im[0])
 	{
 		++b;
 	}
-	hkAabb16* destB = aabbDataB;
+	hkAabb16* destB = reducedB;
 	while (b->m_min[0] <= im[4])
 	{
 		unsigned int d0 = *(const unsigned int*)&im[5] - *(const unsigned int*)&b->m_min[1];
@@ -1860,9 +1860,9 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 	destB[0].m_min[0] = 0xffff;
 	destB[1].m_min[0] = 0xffff;
 	int numB;
-	numB = (int)(destB - aabbDataB);
+	numB = (int)(destB - reducedB);
 	hkPadSpu<int> numPairsSkipped(0);
-	return Sweep::collidePadding2(aabbDataA, numA, aabbDataB, numB, (Sweep::KeyPair*)currentPair, capacity, numPairsSkipped);
+	return Sweep::collidePadding2(reducedA, numA, reducedB, numB, (Sweep::KeyPair*)currentPair, capacity, numPairsSkipped);
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_leafLeafCollision
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1967,11 +1967,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1999,7 +1999,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_OptimizeStruct(EntryArray* array, const Entry* entry)
+void hkArray_pushBack_OptimizeStruct(EntryArray* array, const Entry* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -2007,8 +2007,8 @@ void hkArray_pushBack_OptimizeStruct(EntryArray* array, const Entry* entry)
     Entry* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;
@@ -2101,14 +2101,14 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hknpHybridAabbTree_NodeManager_removeAt(IntArrayOwner* owner, int32_t value)
+void hknpHybridAabbTree_NodeManager_removeAt(IntArrayOwner* owner, int32_t nodeIdx)
 {
     IntArray* array = (IntArray*)&owner->unk10;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
+    array->data[(int64_t)(int32_t)array->unk08] = nodeIdx;
     array->unk08++;
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_removeAt
@@ -2158,13 +2158,13 @@ public:
 
 // src: PC_PDB_2019 0x14191a840
 template <class KeyType, class IndexType, class AabbType>
-void hknpHybridAabbTree<KeyType, IndexType, AabbType>::NodeManager::reserve(unsigned int numNodes)
+void hknpHybridAabbTree<KeyType, IndexType, AabbType>::NodeManager::reserve(unsigned int size)
 {
-    const int oldSize = m_nodes.getSize();
-    if (oldSize < int(numNodes)) {
-        m_nodes.setSize(numNodes);
-        m_freeNodes.reserve(numNodes);
-        for (int i = int(numNodes) - 1; i >= oldSize; i--) {
+    const int currentSize = m_nodes.getSize();
+    if (currentSize < int(size)) {
+        m_nodes.setSize(size);
+        m_freeNodes.reserve(size);
+        for (int i = int(size) - 1; i >= currentSize; i--) {
             m_freeNodes.pushBackUnchecked(i);
         }
     }
@@ -2191,11 +2191,11 @@ struct hknpHybridAabbTree {
 
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManager Manager;
 
-void Manager::reserveFreeListBy(unsigned int count) {
+void Manager::reserveFreeListBy(unsigned int incSize) {
     unsigned int current = m_field18;
-    if (current >= count)
+    if (current >= incSize)
         return;
-    unsigned int delta = m_base - current + count;
+    unsigned int delta = m_base - current + incSize;
     reserve(delta);
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_reserveFreeListBy
@@ -2227,14 +2227,14 @@ public:
 
 // src: PC_PDB_2019 0x14191a930
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_LeafData
 
@@ -2259,14 +2259,14 @@ public:
 
 // src: PC_PDB_2019 0x14191a990
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hknpHybridAabbTree_hkAabb16_Node
 
@@ -2291,13 +2291,13 @@ public:
 
 // src: PC_PDB_2019 0x14191a9f0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_PtrPair

@@ -189,19 +189,19 @@ __forceinline void setQueryToTarget(hkTransformf& result, const hkTransformf& ta
 }
 
 // src: shared symbol map
-void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& query,
+void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
                                                const hknpShapeQueryInfo& queryShapeInfo, const hknpShape& targetShape,
-                                               const hknpQueryFilterData& targetFilterData,
+                                               const hknpQueryFilterData& targetShapeFilterData,
                                                const hknpShapeQueryInfo& targetShapeInfo,
                                                hknpCollisionQueryCollector* collector)
 {
     hkMonitorStream* monitor = hkMonitorStream_m_instance.getData();
     monitor->addTimerCommand("TtGetClosestPoints");
 
-    hknpShapeQueryInfo queryInfo(queryShapeInfo);
-    queryInfo.m_shapeScaling.m_convexRadius = query.m_shape->getConvexRadius();
-    hknpShapeQueryInfo targetInfo(targetShapeInfo);
-    targetInfo.m_shapeScaling.m_convexRadius = targetShape.getConvexRadius();
+    hknpShapeQueryInfo queryShapeInfoWithConvexRadius(queryShapeInfo);
+    queryShapeInfoWithConvexRadius.m_shapeScaling.m_convexRadius = query.m_shape->getConvexRadius();
+    hknpShapeQueryInfo targetShapeInfoWithConvexRadius(targetShapeInfo);
+    targetShapeInfoWithConvexRadius.m_shapeScaling.m_convexRadius = targetShape.getConvexRadius();
 
     const hkTransformf& queryToWorld = *queryShapeInfo.m_shapeToWorld;
     const hkTransformf& targetToWorld = *targetShapeInfo.m_shapeToWorld;
@@ -211,7 +211,7 @@ void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* contex
     hkSimdFloat32 threshold;
     threshold.setMin(collector->getEarlyOutThreshold(), hkSimdFloat32::fromFloat(query.getMaxDistance()));
     collector->setEarlyOutThreshold(threshold);
-    context->m_dispatcher->getClosestPoints(context, query, queryInfo, &targetShape, targetFilterData, targetInfo,
+    queryContext->m_dispatcher->getClosestPoints(queryContext, query, queryShapeInfoWithConvexRadius, &targetShape, targetShapeFilterData, targetShapeInfoWithConvexRadius,
                                             queryToTarget, false, collector);
 
     endQueryTimer(*monitor);

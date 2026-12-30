@@ -671,13 +671,13 @@ struct PendingState {
 int hkVariantDataUtil_calcElementSize(uint32_t count, void* ptr);
 void hkVariantDataUtil_deleteArray(void* target, uint32_t count, void* ptr, uint32_t* data, uint32_t count2, int result);
 
-void hkVariantDataUtil_clearArray(void* target, PendingState* state, uint32_t count, void* ptr)
+void hkVariantDataUtil_clearArray(void* infoReg, PendingState* arrayIn, uint32_t type, void* cls)
 {
-    if (state->count != 0)
+    if (arrayIn->count != 0)
     {
-        int result = hkVariantDataUtil_calcElementSize(count, ptr);
-        hkVariantDataUtil_deleteArray(target, count, ptr, state->data, state->count, result);
-        state->count = 0;
+        int result = hkVariantDataUtil_calcElementSize(type, cls);
+        hkVariantDataUtil_deleteArray(infoReg, type, cls, arrayIn->data, arrayIn->count, result);
+        arrayIn->count = 0;
     }
 }
 }   // namespace ns_hkVariantDataUtil_clearArray
@@ -922,14 +922,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419333a0
-hkVariant hkVariantDataUtil::getObject(hkClassMember::Type type, const hkClass* klass, const hkVtableClassRegistry* vtableReg, const hkClassNameRegistry* classReg, const void* data)
+hkVariant hkVariantDataUtil::getObject(hkClassMember::Type type, const hkClass* cls, const hkVtableClassRegistry* vtableReg, const hkClassNameRegistry* classReg, const void* data)
 {
     switch (type)
     {
     case hkClassMember::TYPE_POINTER:
-        return getVariantWithMostDerivedClass(klass, *static_cast<void* const*>(data), vtableReg, classReg);
+        return getVariantWithMostDerivedClass(cls, *static_cast<void* const*>(data), vtableReg, classReg);
     case hkClassMember::TYPE_STRUCT:
-        return getVariantWithMostDerivedClass(klass, data, vtableReg, classReg);
+        return getVariantWithMostDerivedClass(cls, data, vtableReg, classReg);
     case hkClassMember::TYPE_VARIANT:
         return *static_cast<const hkVariant*>(data);
     default:
@@ -1012,13 +1012,13 @@ struct Form {
 void* hkClassMember_getClassMemberTypeProperties(int type);
 int hkClass_getObjectSize(void* arg);
 
-int64_t hkVariantDataUtil_calcBasicElementSize(int type, void* arg)
+int64_t hkVariantDataUtil_calcBasicElementSize(int type, void* klass)
 {
     if (type != 0x19) {
         Form* form = (Form*)hkClassMember_getClassMemberTypeProperties(type);
         return form->unk10;
     }
-    return hkClass_getObjectSize(arg);
+    return hkClass_getObjectSize(klass);
 }
 }   // namespace ns_hkVariantDataUtil_calcBasicElementSize
 
@@ -1073,34 +1073,34 @@ struct hkVariantDataUtil {
     static void __cdecl convertTypeToInt32Array(hkClassMember::Type type, const void* src, void* dst, int numElements);
 };
 
-void __cdecl hkVariantDataUtil::convertTypeToInt32Array(hkClassMember::Type type, const void* src, void* dst, int numElements) {
+void __cdecl hkVariantDataUtil::convertTypeToInt32Array(hkClassMember::Type srcType, const void* srcIn, void* dst, int size) {
     int32_t* out = (int32_t*)dst;
-    switch (type) {
+    switch (srcType) {
         case hkClassMember::TYPE_BOOL:
-            convertBoolToTypeArray((const hkBool*)src, hkClassMember::TYPE_INT32, dst, numElements);
+            convertBoolToTypeArray((const hkBool*)srcIn, hkClassMember::TYPE_INT32, dst, size);
             break;
         case hkClassMember::TYPE_INT32:
         case hkClassMember::TYPE_UINT32:
-            hkString_memCpy(dst, src, numElements * 4);
+            hkString_memCpy(dst, srcIn, size * 4);
             break;
         case hkClassMember::TYPE_INT64:
         case hkClassMember::TYPE_UINT64:
-            convertInt64ToTypeArray((const int64_t*)src, hkClassMember::TYPE_INT32, dst, numElements);
+            convertInt64ToTypeArray((const int64_t*)srcIn, hkClassMember::TYPE_INT32, dst, size);
             break;
         case hkClassMember::TYPE_CHAR:
-            for (int i = 0; i < numElements; ++i) out[i] = ((const int8_t*)src)[i];
+            for (int i = 0; i < size; ++i) out[i] = ((const int8_t*)srcIn)[i];
             break;
         case hkClassMember::TYPE_INT8:
-            for (int i = 0; i < numElements; ++i) out[i] = ((const int8_t*)src)[i];
+            for (int i = 0; i < size; ++i) out[i] = ((const int8_t*)srcIn)[i];
             break;
         case hkClassMember::TYPE_UINT8:
-            for (int i = 0; i < numElements; ++i) out[i] = ((const uint8_t*)src)[i];
+            for (int i = 0; i < size; ++i) out[i] = ((const uint8_t*)srcIn)[i];
             break;
         case hkClassMember::TYPE_INT16:
-            for (int i = 0; i < numElements; ++i) out[i] = ((const int16_t*)src)[i];
+            for (int i = 0; i < size; ++i) out[i] = ((const int16_t*)srcIn)[i];
             break;
         case hkClassMember::TYPE_UINT16:
-            for (int i = 0; i < numElements; ++i) out[i] = ((const uint16_t*)src)[i];
+            for (int i = 0; i < size; ++i) out[i] = ((const uint16_t*)srcIn)[i];
             break;
         default:
             break;

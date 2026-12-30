@@ -301,80 +301,80 @@ inline int IsEmpty(const char* text)
 }
 
 // src: PC_PDB_2019 0x14039ef40
-void TESObjectLAND::OutputToFile(const char* suffix)
+void TESObjectLAND::OutputToFile(const char* apLabel)
 {
-    char fileName[260];
-    const int suffixEmpty = IsEmpty(suffix);
-    const int separatorEmpty = IsEmpty(suffix);
+    char pname[260];
+    const int suffixEmpty = IsEmpty(apLabel);
+    const int separatorEmpty = IsEmpty(apLabel);
     TESObjectCELL* cell = parentCell;
     const uint32_t landID = formID;
     const uint32_t cellID = cell->formID;
-    FormatTextBuffer(fileName, sizeof(fileName), "Land_%08X_%08X_%d_%d%s%s.txt", cellID, landID,
+    FormatTextBuffer(pname, sizeof(pname), "Land_%08X_%08X_%d_%d%s%s.txt", cellID, landID,
                      cell->GetDataX(), cell->GetDataY(), (separatorEmpty & 0xff) == 0 ? "_" : "",
-                     (suffixEmpty & 0xff) == 0 ? suffix : "");
-    BSFile file(fileName, NiFile::kWriteOnly, 10240, false);
-    BSString text;
+                     (suffixEmpty & 0xff) == 0 ? apLabel : "");
+    BSFile outFile(pname, NiFile::kWriteOnly, 10240, false);
+    BSString outLine;
     // The export owns the string buffer until the file has closed.
     char* buffer;
 
     for (uint8_t block = 0; block < kBlockCount; ++block) {
-        text.Set("----------------------------------------\n", 0);
-        file.Write(text.c_str(), text.length());
+        outLine.Set("----------------------------------------\n", 0);
+        outFile.Write(outLine.c_str(), outLine.length());
         const unsigned int blockNumber = block;
-        FormatBSString(&text, "----------------Block %u----------------\n", blockNumber);
-        file.Write(text.c_str(), text.length());
-        text.Set("----------------------------------------\n", 0);
-        file.Write(text.c_str(), text.length());
-        text.Set("-----Textures-----\n", 0);
-        file.Write(text.c_str(), text.length());
+        FormatBSString(&outLine, "----------------Block %u----------------\n", blockNumber);
+        outFile.Write(outLine.c_str(), outLine.length());
+        outLine.Set("----------------------------------------\n", 0);
+        outFile.Write(outLine.c_str(), outLine.length());
+        outLine.Set("-----Textures-----\n", 0);
+        outFile.Write(outLine.c_str(), outLine.length());
 
         for (uint16_t layer = 0; layer < kTextureCount; ++layer) {
             TESLandTexture* texture = GetTexture(block, layer);
             if (texture) {
                 const uint32_t textureID = texture->formID;
-                FormatBSString(&text, "%u: %08x '%s'\n", layer, textureID, texture->GetFormEditorID());
-                file.Write(text.c_str(), text.length());
+                FormatBSString(&outLine, "%u: %08x '%s'\n", layer, textureID, texture->GetFormEditorID());
+                outFile.Write(outLine.c_str(), outLine.length());
             } else {
-                FormatBSString(&text, "%u:\n", layer);
-                file.Write(text.c_str(), text.length());
+                FormatBSString(&outLine, "%u:\n", layer);
+                outFile.Write(outLine.c_str(), outLine.length());
             }
         }
 
-        text.Set("-----Vertices-----\n", 0);
-        file.Write(text.c_str(), text.length());
+        outLine.Set("-----Vertices-----\n", 0);
+        outFile.Write(outLine.c_str(), outLine.length());
         for (uint16_t row = 0; row < kBlockWidth; ++row) {
-            FormatBSString(&text, "%02u:", row);
-            file.Write(text.c_str(), text.length());
+            FormatBSString(&outLine, "%02u:", row);
+            outFile.Write(outLine.c_str(), outLine.length());
             const int rowBase = row * kBlockWidth;
             for (uint16_t column = 0; column < kBlockWidth; ++column) {
                 NiPoint3 point;
                 GetVertex(blockNumber, rowBase + column, point);
-                FormatBSString(&text, " %04.02f", point.z);
-                file.Write(text.c_str(), text.length());
+                FormatBSString(&outLine, " %04.02f", point.z);
+                outFile.Write(outLine.c_str(), outLine.length());
             }
-            FormatBSString(&text, "\n");
-            file.Write(text.c_str(), text.length());
+            FormatBSString(&outLine, "\n");
+            outFile.Write(outLine.c_str(), outLine.length());
         }
 
-        text.Set("-----Texture percents-----\n", 0);
-        file.Write(text.c_str(), text.length());
+        outLine.Set("-----Texture percents-----\n", 0);
+        outFile.Write(outLine.c_str(), outLine.length());
         for (uint16_t row = 0; row < kBlockWidth; ++row) {
             for (uint16_t column = 0; column < kBlockWidth; ++column) {
-                FormatBSString(&text, "%02u, %02u:", row, column);
-                file.Write(text.c_str(), text.length());
+                FormatBSString(&outLine, "%02u, %02u:", row, column);
+                outFile.Write(outLine.c_str(), outLine.length());
                 for (uint16_t layer = 0; layer < kTextureCount; ++layer) {
-                    FormatBSString(&text, " %04.02f", GetTexturePercent(block, column + row * kBlockWidth, layer));
-                    file.Write(text.c_str(), text.length());
+                    FormatBSString(&outLine, " %04.02f", GetTexturePercent(block, column + row * kBlockWidth, layer));
+                    outFile.Write(outLine.c_str(), outLine.length());
                 }
-                FormatBSString(&text, "\n");
-                file.Write(text.c_str(), text.length());
+                FormatBSString(&outLine, "\n");
+                outFile.Write(outLine.c_str(), outLine.length());
             }
         }
-        FormatBSString(&text, "\n");
-        buffer = text.data();
-        file.Write(buffer ? buffer : "", text.length());
+        FormatBSString(&outLine, "\n");
+        buffer = outLine.data();
+        outFile.Write(buffer ? buffer : "", outLine.length());
     }
-    file.Close();
+    outFile.Close();
     if (buffer)
         MemoryManager::GetSingleton()->Deallocate(buffer, false);
 }

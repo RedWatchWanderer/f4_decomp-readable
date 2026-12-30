@@ -96,20 +96,20 @@ public:
 hkResult hknpActionManager::addAction(hknpAction* action) {
     int idx = m_actions.indexOf(action);
     if (idx == -1) {
-        const hknpBodyId* bodyIds = 0;
-        int numBodyIds = 0;
-        action->getBodyIds(bodyIds, numBodyIds);
+        const hknpBodyId* bodyIdsBegin = 0;
+        int numBodies = 0;
+        action->getBodyIds(bodyIdsBegin, numBodies);
 
-        if (numBodyIds > 0) {
-            LocalArray<hknpBodyId> sortedIds(numBodyIds);
-            sortedIds.append(bodyIds, numBodyIds);
-            hkAlgorithm::quickSort(sortedIds.begin(), numBodyIds);
-            hkUint32 maxId = sortedIds[numBodyIds - 1].m_serialAndIndex;
+        if (numBodies > 0) {
+            LocalArray<hknpBodyId> bodyIds(numBodies);
+            bodyIds.append(bodyIdsBegin, numBodies);
+            hkAlgorithm::quickSort(bodyIds.begin(), numBodies);
+            hkUint32 maxId = bodyIds[numBodies - 1].m_serialAndIndex;
             if (maxId >= (hkUint32)m_bodyFlags.m_storage.m_numBits) {
                 m_bodyFlags.setSizeAndFill(0, (int)maxId + 1, 0);
             }
-            for (int i = 0; i < numBodyIds; ++i) {
-                m_bodyFlags.set((int)sortedIds[i].m_serialAndIndex);
+            for (int i = 0; i < numBodies; ++i) {
+                m_bodyFlags.set((int)bodyIds[i].m_serialAndIndex);
             }
         }
 

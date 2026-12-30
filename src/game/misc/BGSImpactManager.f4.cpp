@@ -617,10 +617,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x140d1a050
-void BGSImpactManager::CleanCollisionSoundHistory(unsigned __int64 timestamp) {
+void BGSImpactManager::CleanCollisionSoundHistory(unsigned __int64 auiCurrentTime) {
     auto item = collisionSoundHistory.begin();
     while (item != collisionSoundHistory.end() &&
-           timestamp - (*item).timestamp > static_cast<unsigned int>(iCollisionSoundTimeDelta.uValue.i))
+           auiCurrentTime - (*item).timestamp > static_cast<unsigned int>(iCollisionSoundTimeDelta.uValue.i))
         item = collisionSoundHistory.erase(item);
 }
 }   // namespace ns_BGSImpactManager_CleanCollisionSoundHistory

@@ -72,20 +72,20 @@ public:
 
 // Inserts a form at the index, shifting the following forms up; past the end it grows the array instead.
 // src: PC_PDB_2019 0x1401e1fd0
-void NiFormArray::InsertFormAt(unsigned int index, TESForm* form)
+void NiFormArray::InsertFormAt(unsigned int aiIndex, TESForm* apForm)
 {
     Compact();
-    if (index > m_uiSize) {
-        SetAtGrow(index, form);
+    if (aiIndex > m_uiSize) {
+        SetAtGrow(aiIndex, apForm);
     } else {
         unsigned int newSize = m_uiSize + 1;
         if (m_uiMaxSize < newSize) {
             SetSize(newSize + m_uiGrowBy);
         }
-        memmove(&m_pBase[index + 1], &m_pBase[index], (m_uiSize - index) * sizeof(TESForm*));
+        memmove(&m_pBase[aiIndex + 1], &m_pBase[aiIndex], (m_uiSize - aiIndex) * sizeof(TESForm*));
         m_uiSize++;
         m_uiESize = m_uiSize;
-        m_pBase[index] = form;
+        m_pBase[aiIndex] = apForm;
     }
 }
 }   // namespace ns_NiFormArray_InsertFormAt
@@ -149,11 +149,11 @@ public:
 };
 
 // The form's index, or -1.  src: modding community (Buffout 4 PDB, name); body src: reasoned
-int32_t NiFormArray::GetIndexForForm(TESForm* form)
+int32_t NiFormArray::GetIndexForForm(TESForm* apForm)
 {
-    if (form && count) {
+    if (apForm && count) {
         for (uint32_t i = 0; i < count; ++i) {
-            if (forms[i] == form) {
+            if (forms[i] == apForm) {
                 return i;
             }
         }

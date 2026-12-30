@@ -10,15 +10,15 @@ struct TargetStruct
     uint8_t unk0c;
 };
 
-extern "C" bool XPChangeData_operator_eq(TargetStruct* self, TargetStruct* val)
+extern "C" bool XPChangeData_operator_eq(TargetStruct* self, TargetStruct* arRHS)
 {
-    if (self->unk00 == val->unk00)
+    if (self->unk00 == arRHS->unk00)
     {
-        if (self->unk04 == val->unk04)
+        if (self->unk04 == arRHS->unk04)
         {
-            if (self->unk08 == val->unk08)
+            if (self->unk08 == arRHS->unk08)
             {
-                if (self->unk0c == val->unk0c)
+                if (self->unk0c == arRHS->unk0c)
                 {
                     return true;
                 }

@@ -460,11 +460,11 @@ struct MorphTarget
     void NiMorphData_MorphTarget_LoadBinary(NiStream& stream, uint32_t count);
 };
 
-void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& stream, uint32_t count)
+void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& kStream, uint32_t uiNumVerts)
 {
-    stream.NiStream_LoadFixedString(header);
-    m_aTargetVerts = new NiPoint3[count];
-    stream.ReadBytes(m_aTargetVerts, (count * 3) * sizeof(float));
+    kStream.NiStream_LoadFixedString(header);
+    m_aTargetVerts = new NiPoint3[uiNumVerts];
+    kStream.ReadBytes(m_aTargetVerts, (uiNumVerts * 3) * sizeof(float));
 }
 }   // namespace ns_NiMorphData_MorphTarget_LoadBinary
 
@@ -508,11 +508,11 @@ struct MorphTarget
 };
 
 // Loads the 0x08 value, then count points into the buffer.
-void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream& stream, uint32_t count)
+void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream& kStream, uint32_t uiNumVerts)
 {
-    NiStream_SaveFixedString(&stream, value08);
-    if (count)
-        stream.ReadArray(m_aTargetVerts, count * sizeof(NiPoint3));
+    NiStream_SaveFixedString(&kStream, value08);
+    if (uiNumVerts)
+        kStream.ReadArray(m_aTargetVerts, uiNumVerts * sizeof(NiPoint3));
 }
 }   // namespace ns_NiMorphData_MorphTarget_SaveBinary
 
@@ -527,15 +527,15 @@ struct NiMorphData {
     void* m_aMorphTargets;
 };
 
-extern "C" void NiMorphData_ReplaceTargets(NiMorphData* self, void* ptr, uint32_t a, uint32_t b)
+extern "C" void NiMorphData_ReplaceTargets(NiMorphData* self, void* aMorphTargets, uint32_t uiNumTargets, uint32_t uiNumVertsPerTarget)
 {
     void* old = self->m_aMorphTargets;
     if (old != nullptr) {
         NiMorphData_MorphTarget_vector_deleting_dtor(old, 3);
     }
-    self->m_aMorphTargets = ptr;
-    self->m_uiNumTargets = a;
-    self->m_uiNumVertsPerTarget = b;
+    self->m_aMorphTargets = aMorphTargets;
+    self->m_uiNumTargets = uiNumTargets;
+    self->m_uiNumVertsPerTarget = uiNumVertsPerTarget;
 }
 }   // namespace ns_NiMorphData_ReplaceTargets
 

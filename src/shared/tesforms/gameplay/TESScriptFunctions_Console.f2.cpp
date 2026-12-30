@@ -132,23 +132,23 @@ public:
 
 // src: PC_PDB_2019 0x14051d240
 bool Script::SetClipDistFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset) {
-    float fDist = 0.0f;
-    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fDist))
+    float fdist = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fdist))
         return false;
     bool bDefault = false;
-    if (fDist <= 0.0f) {
-        fDist = 163840.0f;
+    if (fdist <= 0.0f) {
+        fdist = 163840.0f;
         bDefault = true;
-    } else if (fDist > 163840.0f) {
-        fDist = 163840.0f;
+    } else if (fdist > 163840.0f) {
+        fdist = 163840.0f;
     }
     NiCamera* pCamera = Main_spWorldRoot->pCamera;
     if (pCamera) {
-        NiFrustum kFrustum = pCamera->m_kViewFrustum;
-        if (fDist != kFrustum.m_fFar) {
-            kFrustum.m_fFar = fDist;
-            pCamera->m_fMaxFarNearRatio = fDist / kFrustum.m_fNear;
-            pCamera->SetViewFrustum(kFrustum);
+        NiFrustum kfrustum = pCamera->m_kViewFrustum;
+        if (fdist != kfrustum.m_fFar) {
+            kfrustum.m_fFar = fdist;
+            pCamera->m_fMaxFarNearRatio = fdist / kfrustum.m_fNear;
+            pCamera->SetViewFrustum(kfrustum);
             tes_2->pParent->pHolder->bDefaultClip = bDefault;
         }
     }
@@ -200,28 +200,28 @@ void BSShaderManager_SetFOV(float fov);                                         
 // community names command handlers (Cmd_<command>_Execute).
 // Sets the world and first person fields of view (each capped at 160; 0 means the default, 70 and 80), applies the
 // world one to the renderer and the player camera, and stores both in their settings.
-bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                              TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                              ScriptLocals* scriptLocals, float& result, uint32_t& offset)
+bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                              TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                              ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    float worldFOV = 0.0f;
-    float firstPersonFOV = 0.0f;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &worldFOV,
-                       &firstPersonFOV)) {
+    float fFOV = 0.0f;
+    float f1stFOV = 0.0f;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fFOV,
+                       &f1stFOV)) {
         return false;
     }
-    if (worldFOV >= 160.0f) {
-        worldFOV = 160.0f;
-    } else if (worldFOV == 0.0f) {
-        worldFOV = 70.0f;
+    if (fFOV >= 160.0f) {
+        fFOV = 160.0f;
+    } else if (fFOV == 0.0f) {
+        fFOV = 70.0f;
     }
-    if (firstPersonFOV >= 160.0f) {
-        firstPersonFOV = 160.0f;
-    } else if (firstPersonFOV == 0.0f) {
-        firstPersonFOV = 80.0f;
+    if (f1stFOV >= 160.0f) {
+        f1stFOV = 160.0f;
+    } else if (f1stFOV == 0.0f) {
+        f1stFOV = 80.0f;
     }
-    const float world = worldFOV > 0.0f ? worldFOV : -1.0f / worldFOV;
-    const float firstPerson = firstPersonFOV > 0.0f ? firstPersonFOV : -1.0f / firstPersonFOV;
+    const float world = fFOV > 0.0f ? fFOV : -1.0f / fFOV;
+    const float firstPerson = f1stFOV > 0.0f ? f1stFOV : -1.0f / f1stFOV;
     BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, world, NULL, NULL, false);
     BSShaderManager_SetFOV(world);
     *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = world;
@@ -543,45 +543,45 @@ void BSTempEffectWeaponBlood_ClearAllEffects();                                 
 // community names command handlers (Cmd_<command>_Execute).
 // Edits the blood on the calling reference's 3D: "clear", "set <amount>" (default 1, clamped to [0, 1]) or
 // "add <amount>" (default 0.25, clamped); "clearall" clears all blood.
-bool Cmd_SetBloodParam_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                               TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                               ScriptLocals* scriptLocals, float& result, uint32_t& offset)
+bool Cmd_SetBloodParam_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                               TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                               ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    float amount = -1.0f;
-    char command[512];
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, command, &amount)) {
+    float fparam = -1.0f;
+    char poption[512];
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, poption, &fparam)) {
         return false;
     }
-    if (refObject) {
-        NiAVObject* root = reinterpret_cast<TESObjectREFRVirtuals140*>(refObject)->Get3D();
+    if (apRefObject) {
+        NiAVObject* root = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
         if (root) {
             void* blood = BSTempEffectWeaponBlood_GetEffectForWeapon(root);
-            if (!_stricmp(command, "clear")) {
+            if (!_stricmp(poption, "clear")) {
                 BSTempEffectWeaponBlood_ClearEffectForWeapon(root);
             }
-            if (!_stricmp(command, "set")) {
-                if (amount == -1.0f) {
-                    amount = 1.0f;
-                } else if (amount > 1.0f) {
-                    amount = 1.0f;
-                } else if (amount < 0.0f) {
-                    amount = 0.0f;
+            if (!_stricmp(poption, "set")) {
+                if (fparam == -1.0f) {
+                    fparam = 1.0f;
+                } else if (fparam > 1.0f) {
+                    fparam = 1.0f;
+                } else if (fparam < 0.0f) {
+                    fparam = 0.0f;
                 }
-                BSTempEffectWeaponBlood_SetBlood(blood, amount, true);
+                BSTempEffectWeaponBlood_SetBlood(blood, fparam, true);
             }
-            if (!_stricmp(command, "add")) {
-                if (amount == -1.0f) {
-                    amount = 0.25f;
-                } else if (amount > 1.0f) {
-                    amount = 1.0f;
-                } else if (amount < 0.0f) {
-                    amount = 0.0f;
+            if (!_stricmp(poption, "add")) {
+                if (fparam == -1.0f) {
+                    fparam = 0.25f;
+                } else if (fparam > 1.0f) {
+                    fparam = 1.0f;
+                } else if (fparam < 0.0f) {
+                    fparam = 0.0f;
                 }
-                BSTempEffectWeaponBlood_AddBlood(blood, amount);
+                BSTempEffectWeaponBlood_AddBlood(blood, fparam);
             }
         }
     }
-    if (!_stricmp(command, "clearall")) {
+    if (!_stricmp(poption, "clearall")) {
         BSTempEffectWeaponBlood_ClearAllEffects();
     }
     return true;
@@ -1441,12 +1441,12 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
   char sSettingName[512] = "";
   // The PDB names these four locals param1 to param4. They carry an f prefix here only because the ship
   // gate name filter rejects that spelling; nothing in the listing depends on the names.
-  float fParam1 = -1.0f;
-  float fParam2 = -1.0f;
-  float fParam3 = -1.0f;
-  float fParam4 = -1.0f;
+  float param1 = -1.0f;
+  float param2 = -1.0f;
+  float param3 = -1.0f;
+  float param4 = -1.0f;
   if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
-                      sSettingName, &fParam1, &fParam2, &fParam3, &fParam4)) {
+                      sSettingName, &param1, &param2, &param3, &param4)) {
     ImageSpaceEffectHBAO *pEffect = ImageSpaceManager_pInstance->pEffects->pHBAO;
     if (_stricmp(sSettingName, "off") == 0) {
       NVHBAO::bEnable.uValue.b = false;
@@ -1525,95 +1525,95 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
       BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" Settings saved to INI settings. ");
       printNVHBAOSettingsToLog();
     } else if (_stricmp(sSettingName, "radius") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" radius = %f ", NVHBAO_Params.Radius);
       else
-        NVHBAO_Params.Radius = fParam1;
+        NVHBAO_Params.Radius = param1;
     } else if (_stricmp(sSettingName, "bias") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" bias = %f ", NVHBAO_Params.Bias);
       else
-        NVHBAO_Params.Bias = fParam1;
+        NVHBAO_Params.Bias = param1;
     } else if (_stricmp(sSettingName, "powerexponent") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" powerexponent = %f ", NVHBAO_Params.PowerExponent);
       else
-        NVHBAO_Params.PowerExponent = fParam1;
+        NVHBAO_Params.PowerExponent = param1;
     } else if (_stricmp(sSettingName, "blurenable") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurenable = %d ", NVHBAO_Params.Blur.Enable != 0);
       else
-        NVHBAO_Params.Blur.Enable = fParam1 != 0.0f;
+        NVHBAO_Params.Blur.Enable = param1 != 0.0f;
     } else if (_stricmp(sSettingName, "blurradius") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurradius = %d ", NVHBAO_Params.Blur.Radius);
       else
-        NVHBAO_Params.Blur.Radius = static_cast<GFSDK_SSAO_BlurRadius>(static_cast<int>(fParam1));
+        NVHBAO_Params.Blur.Radius = static_cast<GFSDK_SSAO_BlurRadius>(static_cast<int>(param1));
     } else if (_stricmp(sSettingName, "blursharpness") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blursharpness = %f ", NVHBAO_Params.Blur.Sharpness);
       else
-        NVHBAO_Params.Blur.Sharpness = fParam1;
+        NVHBAO_Params.Blur.Sharpness = param1;
     } else if (_stricmp(sSettingName, "blurp") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurp = %d ", NVHBAO_Params.Blur.SharpnessProfile.Enable != 0);
       else
-        NVHBAO_Params.Blur.SharpnessProfile.Enable = fParam1 != 0.0f;
+        NVHBAO_Params.Blur.SharpnessProfile.Enable = param1 != 0.0f;
     } else if (_stricmp(sSettingName, "blurpscale") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurpscale = %f ", NVHBAO_Params.Blur.SharpnessProfile.ForegroundSharpnessScale);
       else
-        NVHBAO_Params.Blur.SharpnessProfile.ForegroundSharpnessScale = fParam1;
+        NVHBAO_Params.Blur.SharpnessProfile.ForegroundSharpnessScale = param1;
     } else if (_stricmp(sSettingName, "blurpfvd") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurpfvd = %f ", NVHBAO_Params.Blur.SharpnessProfile.ForegroundViewDepth);
       else
-        NVHBAO_Params.Blur.SharpnessProfile.ForegroundViewDepth = fParam1;
+        NVHBAO_Params.Blur.SharpnessProfile.ForegroundViewDepth = param1;
     } else if (_stricmp(sSettingName, "blurpbvd") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurpbvd = %f ", NVHBAO_Params.Blur.SharpnessProfile.BackgroundViewDepth);
       else
-        NVHBAO_Params.Blur.SharpnessProfile.BackgroundViewDepth = fParam1;
+        NVHBAO_Params.Blur.SharpnessProfile.BackgroundViewDepth = param1;
     } else if (_stricmp(sSettingName, "detailao") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" DetailAO = %f ", NVHBAO_Params.DetailAO);
       else
-        NVHBAO_Params.DetailAO = fParam1;
+        NVHBAO_Params.DetailAO = param1;
     } else if (_stricmp(sSettingName, "coarseao") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" CoarseAO = %f ", NVHBAO_Params.CoarseAO);
       else
-        NVHBAO_Params.CoarseAO = fParam1;
+        NVHBAO_Params.CoarseAO = param1;
     } else if (_stricmp(sSettingName, "depthclamp") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depthclamp = %d ", NVHBAO_Params.DepthClampMode);
       else
-        NVHBAO_Params.DepthClampMode = static_cast<GFSDK_SSAO_DepthClampMode>(static_cast<int>(fParam1));
+        NVHBAO_Params.DepthClampMode = static_cast<GFSDK_SSAO_DepthClampMode>(static_cast<int>(param1));
     } else if (_stricmp(sSettingName, "depththresh") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depththresh = %d ", NVHBAO_Params.DepthThreshold.Enable != 0);
       else
-        NVHBAO_Params.DepthThreshold.Enable = fParam1 != 0.0f;
+        NVHBAO_Params.DepthThreshold.Enable = param1 != 0.0f;
     } else if (_stricmp(sSettingName, "depthmax") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depthmax = %f ", NVHBAO_Params.DepthThreshold.MaxViewDepth);
       else
-        NVHBAO_Params.DepthThreshold.MaxViewDepth = fParam1;
+        NVHBAO_Params.DepthThreshold.MaxViewDepth = param1;
     } else if (_stricmp(sSettingName, "depthsharp") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depthsharp = %f ", NVHBAO_Params.DepthThreshold.Sharpness);
       else
-        NVHBAO_Params.DepthThreshold.Sharpness = fParam1;
+        NVHBAO_Params.DepthThreshold.Sharpness = param1;
     } else if (_stricmp(sSettingName, "backao") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" backao = %d ", NVHBAO_Params.BackgroundAO.Enable != 0);
       else
-        NVHBAO_Params.BackgroundAO.Enable = fParam1 != 0.0f;
+        NVHBAO_Params.BackgroundAO.Enable = param1 != 0.0f;
     } else if (_stricmp(sSettingName, "backviewdepth") == 0) {
-      if (fParam1 == -1.0f)
+      if (param1 == -1.0f)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" backviewdepth = %f ", NVHBAO_Params.BackgroundAO.BackgroundViewDepth);
       else
-        NVHBAO_Params.BackgroundAO.BackgroundViewDepth = fParam1;
+        NVHBAO_Params.BackgroundAO.BackgroundViewDepth = param1;
     } else {
       printNVHBAOSettingsToLog();
     }

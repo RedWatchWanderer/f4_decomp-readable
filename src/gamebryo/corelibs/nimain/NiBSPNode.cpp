@@ -55,7 +55,7 @@ struct SavedContext {
 };
 
 // NiBSPNode::CreateClone  // src: PC_PDB_2019 0x141bd05b0
-NiBSPNode* NiBSPNode_CreateClone(NiBSPNode* source, void* cloning)
+NiBSPNode* NiBSPNode_CreateClone(NiBSPNode* source, void* kCloning)
 {
     const bool initNeeded = MemoryManager_Instance_uiinitFence != 2;
     const SavedContext saved = { etMemContextS };
@@ -77,7 +77,7 @@ NiBSPNode* NiBSPNode_CreateClone(NiBSPNode* source, void* cloning)
         clone = 0;
     }
 
-    NiNode_CopyMembers(source, clone, cloning);
+    NiNode_CopyMembers(source, clone, kCloning);
     clone->m_kModelPlane = source->m_kModelPlane;
 
     saved.restore();
@@ -111,14 +111,14 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void NiBSPNode::CopyMembers(Arg1* apArg1)
+void NiBSPNode::CopyMembers(Arg1* pDest)
 {
 	NiNode_CopyMembers();
-	apArg1->u140 = u140;
-	apArg1->u144 = u144;
-	apArg1->u148 = u148;
+	pDest->u140 = u140;
+	pDest->u144 = u144;
+	pDest->u148 = u148;
 	unsigned int u14c2 = m_kModelPlane_m_fConstant;
-	apArg1->u14c = u14c2;
+	pDest->u14c = u14c2;
 }
 }   // namespace ns_NiBSPNode_CopyMembers
 
@@ -139,10 +139,10 @@ void NiNode_LoadBinary(NiBSPNode* owner, Arg* arg);
 void NiPlane_LoadBinary(NiPlane* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void NiBSPNode::NiBSPNode_LoadBinary(Arg* arg)
+void NiBSPNode::NiBSPNode_LoadBinary(Arg* stream)
 {
-    NiNode_LoadBinary(this, arg);
-    NiPlane_LoadBinary(&m_kModelPlane, arg);
+    NiNode_LoadBinary(this, stream);
+    NiPlane_LoadBinary(&m_kModelPlane, stream);
 }
 }   // namespace ns_NiBSPNode_LoadBinary
 
@@ -181,10 +181,10 @@ void NiNode_SaveBinary(NiBSPNode* owner, Arg* arg);
 void NiPlane_SaveBinary(NiPlane* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void NiBSPNode::NiBSPNode_SaveBinary(Arg* arg)
+void NiBSPNode::NiBSPNode_SaveBinary(Arg* stream)
 {
-    NiNode_SaveBinary(this, arg);
-    NiPlane_SaveBinary(&m_kModelPlane, arg);
+    NiNode_SaveBinary(this, stream);
+    NiPlane_SaveBinary(&m_kModelPlane, stream);
 }
 }   // namespace ns_NiBSPNode_SaveBinary
 

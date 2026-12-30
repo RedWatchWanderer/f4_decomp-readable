@@ -106,19 +106,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x140087bd0
-void ExtraDataList::SetReferenceHandles(ObjectRefHandle ahOriginalRef, ObjectRefHandle ahContainerRef)
+void ExtraDataList::SetReferenceHandles(ObjectRefHandle ahOrigRef, ObjectRefHandle ahContRef)
 {
-    if (CheckOKtoStoreHandle(ahOriginalRef) && CheckOKtoStoreHandle(ahContainerRef)) {
+    if (CheckOKtoStoreHandle(ahOrigRef) && CheckOKtoStoreHandle(ahContRef)) {
         ScopedMemoryContext context(94);
         ExtraReferenceHandles* pExtra =
             static_cast<ExtraReferenceHandles*>(ExtraDataList_GetExtraData(this, kExtraData_ReferenceHandle));
-        if (!pExtra && (!ahOriginalRef.IsNull() || !ahContainerRef.IsNull())) {
+        if (!pExtra && (!ahOrigRef.IsNull() || !ahContRef.IsNull())) {
             pExtra = new ExtraReferenceHandles();
             AddExtra(pExtra);
         }
         if (pExtra) {
-            pExtra->hOriginalRef = ahOriginalRef;
-            pExtra->hContainerRef = ahContainerRef;
+            pExtra->hOriginalRef = ahOrigRef;
+            pExtra->hContainerRef = ahContRef;
         }
     }
 }

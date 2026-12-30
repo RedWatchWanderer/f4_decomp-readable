@@ -20,31 +20,31 @@ struct Segment
     NiPoint3 dir;        // 0x0c
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& p, const Segment* s, float* t)
+float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& kPnt, const Segment* kSeg, float* fSegParam)
 {
-    NiPoint3 d = p - s->start;
-    float dot = d.Dot(s->dir);
-    *t = dot;
+    NiPoint3 d = kPnt - kSeg->start;
+    float dot = d.Dot(kSeg->dir);
+    *fSegParam = dot;
     if (!(dot > 0.0f))
     {
-        *t = 0.0f;
+        *fSegParam = 0.0f;
     }
     else
     {
-        float yy = s->dir.y * s->dir.y;
-        float zz = s->dir.z * s->dir.z;
-        float xx = s->dir.x * s->dir.x;
+        float yy = kSeg->dir.y * kSeg->dir.y;
+        float zz = kSeg->dir.z * kSeg->dir.z;
+        float xx = kSeg->dir.x * kSeg->dir.x;
         float len2 = xx + yy + zz;
         if (dot >= len2)
         {
-            *t = 1.0f;
-            d = d - s->dir;
+            *fSegParam = 1.0f;
+            d = d - kSeg->dir;
         }
         else
         {
             float u = dot / len2;
-            *t = u;
-            d = d - s->dir * u;
+            *fSegParam = u;
+            d = d - kSeg->dir * u;
         }
     }
     return d.Dot(d);

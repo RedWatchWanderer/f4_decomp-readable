@@ -169,15 +169,15 @@ extern void* hkbModifier_vftable[];
 extern void* BSLookAtCapturePoseModifier_vftable[];
 void hkbNode_ctor();
 
-BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePoseModifier* apThis, Arg1* apArg1)
+BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePoseModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)mod->u50;
 	apThis->pVtable = BSLookAtCapturePoseModifier_vftable;
-	apThis->m_capturePoseEventId = apArg1->u58;
-	apThis->m_capturePoseOnActivate = (unsigned char)apArg1->u5c;
-	apThis->m_capturePose = (unsigned char)apArg1->u5d;
+	apThis->m_capturePoseEventId = mod->u58;
+	apThis->m_capturePoseOnActivate = (unsigned char)mod->u5c;
+	apThis->m_capturePose = (unsigned char)mod->u5d;
 	return apThis;
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_2

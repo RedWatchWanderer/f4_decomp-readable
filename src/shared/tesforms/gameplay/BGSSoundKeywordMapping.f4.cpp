@@ -177,44 +177,44 @@ void BGSSoundKeywordMapping::GetSortedKeywordArray(BSScrapArray<const BGSKeyword
         arOutputArray.size = 0;
     }
     arOutputArray.SetAllocSize(KeywordSet.kTable.GetSize());
-    Unknown_TupleArray kTupleArray(KeywordSet.kTable.GetSize());
+    Unknown_TupleArray rankedKeywordA(KeywordSet.kTable.GetSize());
     {
-        Unknown_AddFunctor kAdd(&kTupleArray);
+        Unknown_AddFunctor kAdd(&rankedKeywordA);
         KeywordSet.ForEach(kAdd);
     }
     {
         Unknown_Compare kCompare = {};
-        if (kTupleArray.size > 1) {
-            uint32_t uiEnd = kTupleArray.size - 1;
+        if (rankedKeywordA.size > 1) {
+            uint32_t uiEnd = rankedKeywordA.size - 1;
             if (0 < uiEnd) {
-                const Unknown_Tuple& kPivot = kTupleArray.GetData()[0];
+                const Unknown_Tuple& kPivot = rankedKeywordA.GetData()[0];
                 uint32_t i = 0;
                 uint32_t j = uiEnd;
                 while (i < j) {
-                    while (i < j && kCompare(kPivot, kTupleArray.GetData()[j]) > 0) {
+                    while (i < j && kCompare(kPivot, rankedKeywordA.GetData()[j]) > 0) {
                         --j;
                     }
-                    while (i < j && kCompare(kPivot, kTupleArray.GetData()[i]) <= 0) {
+                    while (i < j && kCompare(kPivot, rankedKeywordA.GetData()[i]) <= 0) {
                         ++i;
                     }
                     if (i < j) {
                         Unknown_Tuple kTemp;
-                        BSTArrayInternal::SwapElements(&kTupleArray.GetData()[i], &kTupleArray.GetData()[j], &kTemp, sizeof(Unknown_Tuple));
+                        BSTArrayInternal::SwapElements(&rankedKeywordA.GetData()[i], &rankedKeywordA.GetData()[j], &kTemp, sizeof(Unknown_Tuple));
                     }
                 }
                 Unknown_Tuple kTemp;
-                BSTArrayInternal::SwapElements(&kTupleArray.GetData()[0], &kTupleArray.GetData()[j], &kTemp, sizeof(Unknown_Tuple));
+                BSTArrayInternal::SwapElements(&rankedKeywordA.GetData()[0], &rankedKeywordA.GetData()[j], &kTemp, sizeof(Unknown_Tuple));
                 uint32_t uiPivot = j;
                 if (uiPivot > 0) {
-                    ArrayQuickSortRecursive_lambda_838ded05(kTupleArray, kCompare, 0, uiPivot - 1);
+                    ArrayQuickSortRecursive_lambda_838ded05(rankedKeywordA, kCompare, 0, uiPivot - 1);
                 }
-                if (uiPivot < kTupleArray.size - 1) {
-                    ArrayQuickSortRecursive_lambda_838ded05(kTupleArray, kCompare, uiPivot + 1, uiEnd);
+                if (uiPivot < rankedKeywordA.size - 1) {
+                    ArrayQuickSortRecursive_lambda_838ded05(rankedKeywordA, kCompare, uiPivot + 1, uiEnd);
                 }
             }
         }
     }
-    for (Unknown_Tuple* it = kTupleArray.begin(), *last = kTupleArray.end(); it != last; ++it) {
+    for (Unknown_Tuple* it = rankedKeywordA.begin(), *last = rankedKeywordA.end(); it != last; ++it) {
         Unknown_Functor addFunctor;
         addFunctor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         addFunctor.allocator = &arOutputArray;

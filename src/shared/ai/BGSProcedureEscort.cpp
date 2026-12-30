@@ -88,9 +88,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEscort_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureEscort_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -113,9 +113,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureEscort_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureEscort_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -216,33 +216,33 @@ void Actor_StopMoving(Actor* actor, float delay);                               
 // Starts an escort once: finds the target when there is no usable one (ending the procedure and making the actor
 // wait when there still is none), reads whether to wait for the target from the package data, starts the escort and
 // ends the procedure at once when there are no waypoints.
-void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, BGSProcessContext* context)
+void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, BGSProcessContext* arContext)
 {
-    Actor* actor = context->rParams->rProcessingActor;
+    Actor* actor = arContext->rParams->rProcessingActor;
     if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(actor) + 0x300)) {
         return;
     }
-    EscortExecState* state = context->rExecState;
+    EscortExecState* state = arContext->rExecState;
     if (state->started) {
         return;
     }
     if (!state->target || !state->target->IsUsable()) {
-        BGSProcedureBase_AllocateLocation(procedure, context, 2, &state->target);
+        BGSProcedureBase_AllocateLocation(procedure, arContext, 2, &state->target);
         if (!state->target || !state->target->IsUsable()) {
-            BGSProcessContext_SetNodeFailed(context);
+            BGSProcessContext_SetNodeFailed(arContext);
             if (!Actor_IsPathingComplete(actor)) {
                 Actor_StopMoving(actor, 1.0f);
             }
             return;
         }
     }
-    void* package = context->rParams->PackageData;
+    void* package = arContext->rParams->PackageData;
     EscortPackageData* data = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 7, package);
     state->unk79 = data ? data->waitForTarget : true;
-    BGSProcedureEscort_InitFollowers(procedure, context);
+    BGSProcedureEscort_InitFollowers(procedure, arContext);
     state->started = true;
     if (!state->waypointCount) {
-        BGSProcessContext_SetNodeFailed(context);
+        BGSProcessContext_SetNodeFailed(arContext);
     }
 }
 }   // namespace ns_BGSProcedureEscort_InitExecState
@@ -379,20 +379,20 @@ public:
 };
 
 // src: RTTI BGSProcedureEscort, virtual slot 12
-void BGSProcedureEscort::Process(BGSProcessContext& context)
+void BGSProcedureEscort::Process(BGSProcessContext& arContext)
 {
-    if (context.rExecState->done) {
-        BGSProcessContext_SetNodeSucceeded(&context);
+    if (arContext.rExecState->done) {
+        BGSProcessContext_SetNodeSucceeded(&arContext);
         return;
     }
-    switch (Actor_GetProcessLevel(context.rParams->GetActor())) {
+    switch (Actor_GetProcessLevel(arContext.rParams->GetActor())) {
     case 0:
-        ProcessHigh(&context);
+        ProcessHigh(&arContext);
         break;
     case 1:
     case 2:
     case 3:
-        ProcessLow(&context);
+        ProcessLow(&arContext);
         break;
     }
 }
@@ -407,9 +407,9 @@ struct Record
 };
 
 // src: reasoned - returns the data pointer past its 16-byte prefix.
-unsigned char* GetDataAfterPrefix(const void*, const Record* record)
+unsigned char* GetDataAfterPrefix(const void*, const Record* arContext)
 {
-    return record->data + 16;
+    return arContext->data + 16;
 }
 }   // namespace ns_BGSProcedureEscort_GetEscortTargets
 
@@ -1801,9 +1801,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEscort_lambda_4d3c038f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureEscort_lambda_4d3c038f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1815,9 +1815,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEscort_lambda_1644cde4_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureEscort_lambda_1644cde4_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1830,10 +1830,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureEscort_lambda_1e52f358_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureEscort_lambda_1e52f358_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1867,9 +1867,9 @@ namespace ns_BGSProcedureEscort_lambda_8c8f41a7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureEscort_lambda_8c8f41a7_operator_call(void*, void** handle)
+bool BGSProcedureEscort_lambda_8c8f41a7_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureEscort_lambda_8c8f41a7_operator_call
@@ -1881,9 +1881,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureEscort_lambda_8c8f41a7_helper_func_cdecl(void* const& item)
+bool BGSProcedureEscort_lambda_8c8f41a7_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureEscort_lambda_8c8f41a7_helper_func_cdecl
@@ -1901,10 +1901,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureEscort_lambda_986f30ce_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureEscort_lambda_986f30ce_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureEscort_lambda_986f30ce_operator_call
@@ -1934,10 +1934,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureEscort_lambda_043292d7_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureEscort_lambda_043292d7_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureEscort_lambda_043292d7_operator_call
@@ -1949,11 +1949,11 @@ namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFu
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TESObjectREFR(const Arr* self, const uint32_t* key, uint32_t start)
+int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TESObjectREFR(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < self->size && index == -1; ++i) {
-        if (((const uint32_t*)self->data)[i] == *key)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (((const uint32_t*)arArray->data)[i] == *arValue)
             index = i;
     }
     return index;
@@ -1963,12 +1963,12 @@ int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TES
 // @f4 0x1406d1060
 namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TESObjectREFR {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -1979,12 +1979,12 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
 // @f4 0x1406d10c0
 namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -2072,11 +2072,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureEscort;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEscort(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEscort(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureEscort;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscort
@@ -2460,12 +2460,12 @@ struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocato
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandleActorBSUntypedPointerHandle215&& item)
+uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandleActorBSUntypedPointerHandle215&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(item);
+    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSProcedureEscort
@@ -2488,9 +2488,9 @@ void BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy(void*, IProcedure* 
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes {
 extern const BGSProcedureParamInfo kProcedureEscortParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureEscortParamTypes_2[index].type;
+    return kProcedureEscortParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes
 
@@ -2544,9 +2544,9 @@ void* BGSProcessParams_QActorPackage(UnkObject* self) {
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes {
 extern const BGSProcedureParamInfo kProcedureEscortParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureEscortParamTypes_2[index].name;
+    return kProcedureEscortParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes
 
@@ -2557,9 +2557,9 @@ extern const BGSProcedureParamInfo kProcedureEscortParamTypes_0_pTypeCheck[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes(const void* object, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureEscortParamTypes_0_pTypeCheck[index].name;
+    return kProcedureEscortParamTypes_0_pTypeCheck[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes
 
@@ -2587,9 +2587,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes(uint32_t iparamIndex)
 {
-    kProcedureEscortParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureEscortParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes
 
@@ -2686,12 +2686,12 @@ struct PathingRequest
     long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(PathingRequest* object)
+void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(PathingRequest* apPtr)
 {
-    if (object != NULL)
+    if (apPtr != NULL)
     {
-        if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->unknown000(1);
+        if (_InterlockedDecrement(&apPtr->uiRefCount) == 0)
+            apPtr->unknown000(1);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release
@@ -2720,9 +2720,9 @@ struct BSPathingRequest {
 };
 
 // Turns flag 0x4 on or off.
-void BSPathingRequest::BSPathingRequest_SetIgnoreSmoothingIfFails(bool on)
+void BSPathingRequest::BSPathingRequest_SetIgnoreSmoothingIfFails(bool abIgnoreSmoothingIfFails)
 {
-    if (on)
+    if (abIgnoreSmoothingIfFails)
         SearchParameters_uiFlags |= 0x4;
     else
         SearchParameters_uiFlags &= ~0x4;
@@ -2769,7 +2769,7 @@ struct BSPathingRequest {
     void SetTraversalFlags(unsigned char v);
 };
 
-void BSPathingRequest::SetTraversalFlags(unsigned char v) { ActorAttributes_ucTraversalFlags = v; }
+void BSPathingRequest::SetTraversalFlags(unsigned char aucTraversalFlags) { ActorAttributes_ucTraversalFlags = aucTraversalFlags; }
 }   // namespace ns_BSPathingRequest_SetTraversalFlags
 
 // @f4 0x1406d1a10
@@ -2783,9 +2783,9 @@ struct BSPathingRequest {
 };
 
 // Turns flag 0x8 on or off.
-void BSPathingRequest::BSPathingRequest_SetUsePreferredPath(bool on)
+void BSPathingRequest::BSPathingRequest_SetUsePreferredPath(bool abUsePreferredPath)
 {
-    if (on)
+    if (abUsePreferredPath)
         SearchParameters_uiFlags |= 0x8;
     else
         SearchParameters_uiFlags &= ~0x8;

@@ -258,10 +258,10 @@ void ThirdPersonState::UpdateAnimationDelta(NiPoint3& arTranslation, NiMatrix3& 
         }
         rotMult.FromEulerAnglesXYZ(0.0f, 0.0f, fCurrentYaw);
         arTranslation += rotMult * kOffset;
-        float fx, fy, fz;
-        p3rdPersonCameraObj->m_kLocal.m_Rotate.ToEulerAnglesXYZ(fx, fy, fz);
+        float fx, fz, fy;
+        p3rdPersonCameraObj->m_kLocal.m_Rotate.ToEulerAnglesXYZ(fx, fz, fy);
         fx += DEG_90_ThirdPersonState;
-        rotMult.FromEulerAnglesXYZ(fx, -fz, fy);
+        rotMult.FromEulerAnglesXYZ(fx, -fy, fz);
         arRotation = arRotation * rotMult;
     }
 }

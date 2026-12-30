@@ -15,7 +15,7 @@ TESRegionData::TESRegionData() : m8(0), m9(0), ma(50) {}
 
 // @f4 0x14028c4a0
 namespace ns_TESRegionData_ctor_2 {
-extern void* TESRegionData_vftable[];struct TESRegionData{void* vtable;bool overrideValue,hasRegion;unsigned char priority;TESRegionData* TESRegionData_ctor_2(const TESRegionData&);};TESRegionData* TESRegionData::TESRegionData_ctor_2(const TESRegionData& other){vtable=TESRegionData_vftable;overrideValue=other.overrideValue;priority=other.priority;hasRegion=other.hasRegion;return this;}
+extern void* TESRegionData_vftable[];struct TESRegionData{void* vtable;bool overrideValue,hasRegion;unsigned char priority;TESRegionData* TESRegionData_ctor_2(const TESRegionData&);};TESRegionData* TESRegionData::TESRegionData_ctor_2(const TESRegionData& aData){vtable=TESRegionData_vftable;overrideValue=aData.overrideValue;priority=aData.priority;hasRegion=aData.hasRegion;return this;}
 }   // namespace ns_TESRegionData_ctor_2
 
 // @f4 0x14028c4d0
@@ -63,13 +63,13 @@ public:
     uint8_t priority;
 };
 
-bool TESRegionData::LoadRegionData(REGION_DATA_BASE* header)
+bool TESRegionData::LoadRegionData(REGION_DATA_BASE* apData)
 {
-    if (!header)
+    if (!apData)
         return false;
-    flags = header->flags;
-    if (header->priority <= 100)
-        priority = header->priority;
+    flags = apData->flags;
+    if (apData->priority <= 100)
+        priority = apData->priority;
     return true;
 }
 }   // namespace ns_TESRegionData_LoadRegionData

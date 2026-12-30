@@ -55,10 +55,10 @@ namespace ns_BGSSpellItemBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSpellItemBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSpellItemBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_3917b636_operator_call
@@ -70,10 +70,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSpellItemBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSpellItemBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -164,33 +164,33 @@ void GameScript_LogFormError_TESForm(void* object, const char* text, IVirtualMac
 bool TES_IsCellLoaded(void* manager, CastCell* cell, bool flag);
 void MagicCaster_InterruptCast(MagicCaster* caster, int value);
 
-void GameScript_CastHelper(CastSpell* spell, CastRef* source, CastRef* target, void* blame, IVirtualMachine* vm, uint32_t stackId)
+void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTarget, void* apBlameActor, IVirtualMachine* apVM, uint32_t auiStackID)
 {
-    if (source)
+    if (apCaster)
     {
-        uint32_t type = spell->vt->GetCastingType(spell);
+        uint32_t type = apSpell->vt->GetCastingType(apSpell);
         if (type == 1 || type == 4 || type == 10)
         {
-            GameScript_LogFormError_TESForm(spell, str_Spell_is_permanent_e_g_an_ability_addict, vm, stackId, 2);
+            GameScript_LogFormError_TESForm(apSpell, str_Spell_is_permanent_e_g_an_ability_addict, apVM, auiStackID, 2);
             return;
         }
-        MagicCaster* caster = source->vt->GetMagicCaster(source, 3);
+        MagicCaster* caster = apCaster->vt->GetMagicCaster(apCaster, 3);
         if (caster)
         {
-            CastCell* cell = source->parentCell;
+            CastCell* cell = apCaster->parentCell;
             if (cell && TES_IsCellLoaded(tes_2, cell, true) && TES_IsCellLoaded(tes_2, cell, false))
             {
                 MagicCaster_InterruptCast(caster, 0);
-                caster->vt->CastSpellImmediate(caster, spell, false, target, real_3f800000, false, 0.0f, blame);
+                caster->vt->CastSpellImmediate(caster, apSpell, false, apTarget, real_3f800000, false, 0.0f, apBlameActor);
             }
             else
             {
-                GameScript_LogFormError_TESForm(source, str_Ref_is_in_an_unloaded_cell_so_it_cannot, vm, stackId, 1);
+                GameScript_LogFormError_TESForm(apCaster, str_Ref_is_in_an_unloaded_cell_so_it_cannot, apVM, auiStackID, 1);
             }
         }
         else
         {
-            GameScript_LogFormError_TESForm(source, str_Ref_does_not_have_capacity_to_cast_spell, vm, stackId, 2);
+            GameScript_LogFormError_TESForm(apCaster, str_Ref_does_not_have_capacity_to_cast_spell, apVM, auiStackID, 2);
         }
     }
     else
@@ -200,7 +200,7 @@ void GameScript_CastHelper(CastSpell* spell, CastRef* source, CastRef* target, v
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = str_Cannot_cast_a_spell_from_a_None_source;
         BSFixedString_ctor(&message.cached);
-        vm->vt->PostError(vm, &message, stackId, 2);
+        apVM->vt->PostError(apVM, &message, auiStackID, 2);
         BSFixedString_dtor(&message.cached);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -391,7 +391,7 @@ struct FunctorRef {
 
 extern "C" bool GameVM_QueueRenderSafeCall(void* manager, Functor** ref);
 
-bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* apSelf, void* arg1, void* arg2, void* arg6)
+bool GameScript_latentMem_Spell_RemoteCast(Shared* apVM, uint32_t auiStackID, void* apSelf, void* arg1, void* arg2, void* arg6)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -405,15 +405,15 @@ bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* ap
         uint32_t* p6 = TESObjectREFR_GetHandle(arg6, &local2);
         uint32_t* p4 = TESObjectREFR_GetHandle(arg1, &local3);
         functor->refCount = 0;
-        functor->id = id;
+        functor->id = auiStackID;
         functor->arg3 = apSelf;
         reinterpret_cast<FunctorHeader*>(functor)->vtbl = GameScript_CastFunctor_vftable;
         functor->valueFromArg4 = *p4;
         functor->valueFromArg6 = *p6;
         functor->valueFromArg5 = *p5;
-        functor->source = source;
-        if (source)
-            _InterlockedIncrement(reinterpret_cast<long*>(&source->refCount));
+        functor->source = apVM;
+        if (apVM)
+            _InterlockedIncrement(reinterpret_cast<long*>(&apVM->refCount));
     } else {
         functor = 0;
     }
@@ -532,16 +532,16 @@ struct HostileNative : SpellNative {
     }
 };
 
-void GameScript_BindSpellItemToScript(PapyrusVM** machine) {
+void GameScript_BindSpellItemToScript(PapyrusVM** apVM) {
     HeapContext context(23);
-    SpellNative *cast = new CastNative(machine);
-    (*machine)->methods->bind(*machine, cast);
-    (*machine)->methods->setTaskletCallable(*machine, "Spell", "Cast", true);
-    SpellNative *remote = new RemoteCastNative(machine);
-    (*machine)->methods->bind(*machine, remote);
-    (*machine)->methods->setTaskletCallable(*machine, "Spell", "RemoteCast", true);
+    SpellNative *cast = new CastNative(apVM);
+    (*apVM)->methods->bind(*apVM, cast);
+    (*apVM)->methods->setTaskletCallable(*apVM, "Spell", "Cast", true);
+    SpellNative *remote = new RemoteCastNative(apVM);
+    (*apVM)->methods->bind(*apVM, remote);
+    (*apVM)->methods->setTaskletCallable(*apVM, "Spell", "RemoteCast", true);
     SpellNative *hostile = new HostileNative("IsHostile", GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile);
-    (*machine)->methods->bind(*machine, hostile);
+    (*apVM)->methods->bind(*apVM, hostile);
     context.restore();
 }
 }   // namespace ns_GameScript_BindSpellItemToScript
@@ -550,9 +550,9 @@ void GameScript_BindSpellItemToScript(PapyrusVM** machine) {
 namespace ns_GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile {
 struct Record { unsigned char unknown[0xb0]; int count; };
 
-bool GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile(void*, void*, const Record* self)
+bool GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile(void*, void*, const Record* apSelf)
 {
-    return self->count > 0;
+    return apSelf->count > 0;
 }
 }   // namespace ns_GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile
 
@@ -561,10 +561,10 @@ namespace ns_BGSSpellItemBindings_lambda_ff62fa61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSpellItemBindings_lambda_ff62fa61_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSpellItemBindings_lambda_ff62fa61_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_ff62fa61_operator_call
@@ -574,10 +574,10 @@ namespace ns_BGSSpellItemBindings_lambda_01a851c7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSpellItemBindings_lambda_01a851c7_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSpellItemBindings_lambda_01a851c7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_01a851c7_operator_call
@@ -587,10 +587,10 @@ namespace ns_BGSSpellItemBindings_lambda_c9fdf504_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSpellItemBindings_lambda_c9fdf504_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSpellItemBindings_lambda_c9fdf504_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_c9fdf504_operator_call
@@ -601,9 +601,9 @@ namespace ns_BGSSpellItemBindings_lambda_97592cc3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSpellItemBindings_lambda_97592cc3_operator_call(void*, void** handle)
+bool BGSSpellItemBindings_lambda_97592cc3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_97592cc3_operator_call
@@ -613,9 +613,9 @@ namespace ns_BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl(void* entry)
+bool BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl
@@ -627,10 +627,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSpellItemBindings_lambda_3a917b5a_operator_call(void* context, ManagedObject* const& object)
+bool BGSSpellItemBindings_lambda_3a917b5a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -647,10 +647,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -667,10 +667,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSpellItemBindings_lambda_5170801e_operator_call(void* context, ManagedObject* const& object)
+bool BGSSpellItemBindings_lambda_5170801e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -687,10 +687,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSpellItemBindings_lambda_5170801e_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSpellItemBindings_lambda_5170801e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -756,9 +756,9 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_SpellItem_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
-    object->callback = callback;
+Function* BSScript_NativeFunction0_SpellItem_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
+    object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_SpellItem_bool_vftable;
     TypeInfo code;
     code.fields.type = 5;
@@ -815,12 +815,12 @@ void BSScript_NativeFunction2_SpellItem_bool_TESObjectREFR_TESObjectREFR_ctor(BS
 namespace BSScript {
 
 // src: RTTI (BSScript::NativeLatentFunction2<SpellItem, void, ...> vtable); void is script type 0
-SpellItemLatentNativeFunction2::SpellItemLatentNativeFunction2(const char* name, const char* className, Callback callback, TypeInfo extra)
+SpellItemLatentNativeFunction2::SpellItemLatentNativeFunction2(const char* asName, const char* asObjName, Callback apStub, TypeInfo apVM)
 {
-    BSScript_NativeFunction2_SpellItem_bool_TESObjectREFR_TESObjectREFR_ctor(this, name, className, callback, extra);
+    BSScript_NativeFunction2_SpellItem_bool_TESObjectREFR_TESObjectREFR_ctor(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction2_vftable_SpellItem;
-    extra = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = extra;
+    apVM = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = apVM;
     isLatent = true;
 }
 }
@@ -873,12 +873,12 @@ void BSScript_NativeFunction3_ctor_SpellItem(BSScript::SpellItemLatentNativeFunc
 namespace BSScript {
 
 // src: RTTI (BSScript::NativeLatentFunction3<SpellItem, void, ...> vtable); void is script type 0
-SpellItemLatentNativeFunction3::SpellItemLatentNativeFunction3(const char* name, const char* className, Callback callback, TypeInfo extra)
+SpellItemLatentNativeFunction3::SpellItemLatentNativeFunction3(const char* asName, const char* asObjName, Callback apStub, TypeInfo apVM)
 {
-    BSScript_NativeFunction3_ctor_SpellItem(this, name, className, callback, extra);
+    BSScript_NativeFunction3_ctor_SpellItem(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction3_vftable_SpellItem;
-    extra = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = extra;
+    apVM = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = apVM;
     isLatent = true;
 }
 }
@@ -1593,11 +1593,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_SpellItem(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_SpellItem(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<SpellItem, bool>::MarshallAndDispatch(
@@ -1667,16 +1667,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<SpellItem, bool, TESObjectREFR*, TESObjectREFR*>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESObjectREFR* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    TESObjectREFR* arg2 = 1 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    TESObjectREFR* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_SpellItem_bool
 
@@ -1743,17 +1743,17 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjectREFR*>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESObjectREFR* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    Actor* arg2 = 1 < frame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    TESObjectREFR* arg3 = 2 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 2, page), vm) : nullptr;
-    return BSScript_NativeFunction3_StubHandler_CallStub_SpellItem(baseValue, callback, arg1, arg2, arg3, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    Actor* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
+    TESObjectREFR* arg3 = 2 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, page), arVM) : nullptr;
+    return BSScript_NativeFunction3_StubHandler_CallStub_SpellItem(arSelf, callback, arg1, arg2, arg3, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_SpellItem
 

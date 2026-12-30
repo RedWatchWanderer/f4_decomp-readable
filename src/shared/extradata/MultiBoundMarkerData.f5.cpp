@@ -241,10 +241,10 @@ public:
   static BSMultiBoundRoom *CreateRoomForRef(RefHandle);
 };
 // src: PC_PDB_2019 0x1400df190
-BSMultiBoundRoom *MultiBoundMarkerData::CreateRoomForRef(RefHandle aRef) {
+BSMultiBoundRoom *MultiBoundMarkerData::CreateRoomForRef(RefHandle ahRef) {
   AutoMemContext context(0x68);
   NiPointer<TESObjectREFR> spref;
-  RefManager::GetSmartPointer(aRef, spref);
+  RefManager::GetSmartPointer(ahRef, spref);
 
   BSMultiBoundRoom *room = 0;
   if (spref.ptr) {

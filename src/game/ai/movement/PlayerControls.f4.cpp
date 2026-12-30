@@ -654,22 +654,22 @@ public:
 // src: PC_PDB_2019 0x140f43620
 void PlayerControls::ForceReleaseHeldStateHandlers()
 {
-    ButtonEvent kEvent;
+    ButtonEvent releaseEvent;
     if (!(UserEvents_QForceRelease_local_static_guard & 1))
     {
         UserEvents_QForceRelease_local_static_guard |= 1;
         new (&UserEvents_QForceRelease_ForceReleaseStr) BSFixedString(str_ForceRelease);
         atexit(atexit_UserEvents_QForceRelease_ForceReleaseStr);
     }
-    kEvent.strUserEvent = UserEvents_QForceRelease_ForceReleaseStr;
+    releaseEvent.strUserEvent = UserEvents_QForceRelease_ForceReleaseStr;
     BSAutoReadLock kLock(&nsPlayerControls_HeldStateHandlerArrayLock);
     for (BSTArray<HeldStateHandler*>::iterator it = HeldStateHandlersA.begin(), itEnd = HeldStateHandlersA.end(); it != itEnd; ++it)
     {
         HeldStateHandler* pHandler = *it;
         if (pHandler->bHeldStateActive)
         {
-            pHandler->OnButtonEvent(&kEvent);
-            kEvent.eHandled = 1;
+            pHandler->OnButtonEvent(&releaseEvent);
+            releaseEvent.eHandled = 1;
             pHandler->UpdateHeldStateActive(false);
             pHandler->bHeldStateActive = false;
         }
@@ -718,7 +718,7 @@ struct PlayerControls {
 };
 
 // Removes handle from the list under the lock.
-void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* handle) {
+void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* arHandle) {
     BSAutoLock locker(&lock);
     int32_t found = -1;
     uint32_t count = base.size;
@@ -726,7 +726,7 @@ void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* handle) {
         if (found != -1) {
             break;
         }
-        if (static_cast<uint32_t*>(allocator.data)[i] == *handle) {
+        if (static_cast<uint32_t*>(allocator.data)[i] == *arHandle) {
             found = i;
         }
     }
@@ -2012,24 +2012,24 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
     object->bRightAttackPrevFrame = 0;
     AttackBlockHandler_UpdateAttackTimer(object);
 
-    HandleGuard handle;
-    Actor_GetEquippedItem(pPlayer_2, &handle, BGSEquipIndex_DEFAULT);
+    HandleGuard rightHandObject;
+    Actor_GetEquippedItem(pPlayer_2, &rightHandObject, BGSEquipIndex_DEFAULT);
 
     int invalidIndex = -1;
     if (object->bRightAttackQueued && 0.0f >= object->fAttackTimer)
     {
-        if (!Actor_GetGraphSprinting(pPlayer_2) || BGSEquipType_GetEquipTypeID(handle.object) != 9)
+        if (!Actor_GetGraphSprinting(pPlayer_2) || BGSEquipType_GetEquipTypeID(rightHandObject.object) != 9)
         {
-            Event event;
+            Event attackEvent;
             void* ideVtable = &IDEvent_vftable;
             uint64_t zero = 0;
-            event.vtable = ideVtable;
-            event.field08 = invalidIndex;
-            event.field0c = static_cast<int32_t>(zero);
-            event.field10 = 7;
-            event.field18 = zero;
-            event.field20 = 0xFFFFFFFFu;
-            event.field24 = static_cast<int32_t>(zero);
+            attackEvent.vtable = ideVtable;
+            attackEvent.field08 = invalidIndex;
+            attackEvent.field0c = static_cast<int32_t>(zero);
+            attackEvent.field10 = 7;
+            attackEvent.field18 = zero;
+            attackEvent.field20 = 0xFFFFFFFFu;
+            attackEvent.field24 = static_cast<int32_t>(zero);
 
             uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
             if ((flags & 1) == 0)
@@ -2038,21 +2038,21 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
                 BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
                 atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
             }
-            BSFixedString_ctor_2(&event.name, &BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_2(&attackEvent.name, &BSFixedString_QEmptyString_empty);
 
             void* buttonVtable = &ButtonEvent_vftable;
-            event.field30 = invalidIndex;
-            event.vtable = buttonVtable;
-            event.field34 = static_cast<uint8_t>(zero);
-            event.field38 = zero;
-            event.field10 = static_cast<int32_t>(zero);
+            attackEvent.field30 = invalidIndex;
+            attackEvent.vtable = buttonVtable;
+            attackEvent.field34 = static_cast<uint8_t>(zero);
+            attackEvent.field38 = zero;
+            attackEvent.field10 = static_cast<int32_t>(zero);
 
             uint64_t eventId = UserEvents_QPrimaryAttack();
-            BSFixedString_operator_assign(&event.name, eventId);
-            if (object->ShouldHandleEvent(&event))
+            BSFixedString_operator_assign(&attackEvent.name, eventId);
+            if (object->ShouldHandleEvent(&attackEvent))
                 AttackBlockHandler_DoRightAttack(object);
             object->bRightAttackQueued = 0;
-            BSFixedString_dtor(&event.name);
+            BSFixedString_dtor(&attackEvent.name);
         }
     }
 

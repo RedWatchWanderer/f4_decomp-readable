@@ -71,9 +71,9 @@ public:
     virtual ~BSiStateTaggingGenerator();
 };
 
-BSiStateTaggingGenerator::BSiStateTaggingGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag)
+BSiStateTaggingGenerator::BSiStateTaggingGenerator(hkFinishLoadedObjectFlag aFlag) : hkbGenerator(aFlag)
 {
-    if (flag.m_finishing)
+    if (aFlag.m_finishing)
         m_type = 0x14;
 }
 }   // namespace ns_BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag
@@ -211,11 +211,11 @@ struct BSiStateTaggingGenerator
 void hkStringPtr_operator_assign_char(void* context, const char* message);
 int hkStringPtr_getLength(void* context);
 
-bool BSiStateTaggingGenerator_isValid(const BSiStateTaggingGenerator* object, int flags, void* context)
+bool BSiStateTaggingGenerator_isValid(const BSiStateTaggingGenerator* object, int flags, void* arErrorString)
 {
     if (object->m_pDefaultGenerator == 0)
-        hkStringPtr_operator_assign_char(context, "Default Generator not set.");
-    return hkStringPtr_getLength(context) == 0;
+        hkStringPtr_operator_assign_char(arErrorString, "Default Generator not set.");
+    return hkStringPtr_getLength(arErrorString) == 0;
 }
 }   // namespace ns_BSiStateTaggingGenerator_isValid
 
@@ -251,13 +251,13 @@ static __forceinline void AddMonitorEvent(const void* payload)
     }
 }
 
-void BSiStateTaggingGenerator_generate(void*, void*, void** slot, void* value)
+void BSiStateTaggingGenerator_generate(void*, void*, void** apActiveChildrenOutput, void* arOutput)
 {
     AddMonitorEvent("TtBSiStateTaggingGenerator::generate");
 
-    void* oldValue = *slot;
-    if (value != oldValue && oldValue != 0) {
-        hkbGeneratorOutputUtils_copyGeneratorOutput(oldValue, value);
+    void* oldValue = *apActiveChildrenOutput;
+    if (arOutput != oldValue && oldValue != 0) {
+        hkbGeneratorOutputUtils_copyGeneratorOutput(oldValue, arOutput);
     }
 
     AddMonitorEvent(&str_Et);
@@ -370,16 +370,16 @@ extern void* BSiStateTaggingGenerator_vftable[];
 void hkbNode_ctor();
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator* apThis, Arg1* apArg1)
+BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator* apThis, Arg1* arToCopy)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;
 	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
 	apThis->m_syncInfo = 0;
 	apThis->pVtable = BSiStateTaggingGenerator_vftable;
-	apThis->m_pDefaultGenerator = apArg1->u90;
-	apThis->m_iStateToSetAs = apArg1->u98;
-	unsigned int u9c2 = apArg1->u9c;
+	apThis->m_pDefaultGenerator = arToCopy->u90;
+	apThis->m_iStateToSetAs = arToCopy->u98;
+	unsigned int u9c2 = arToCopy->u9c;
 	apThis->m_userData = apThis->m_userData | 1;
 	apThis->m_iPriority = u9c2;
 	return apThis;
@@ -401,12 +401,12 @@ struct BSiStateTaggingStateListener
 
 extern void* BSiStateTaggingStateListener_vftable[];
 
-BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_int(BSiStateTaggingStateListener* apThis, int auiArg1, int auiArg2)
+BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_int(BSiStateTaggingStateListener* apThis, int aiStateToSetAs, int aiPriority)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
-	apThis->m_iStateToSetAs = (unsigned int)auiArg1;
+	apThis->m_iStateToSetAs = (unsigned int)aiStateToSetAs;
 	apThis->pVtable = BSiStateTaggingStateListener_vftable;
-	apThis->m_iPriority = (unsigned int)auiArg2;
+	apThis->m_iPriority = (unsigned int)aiPriority;
 	return apThis;
 }
 }   // namespace ns_BSiStateTaggingStateListener_ctor_int
@@ -443,12 +443,12 @@ struct Arg1
 
 extern void* BSiStateTaggingStateListener_vftable[];
 
-BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(BSiStateTaggingStateListener* apThis, Arg1* apArg1)
+BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(BSiStateTaggingStateListener* apThis, Arg1* arListener)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = BSiStateTaggingStateListener_vftable;
-	apThis->m_iStateToSetAs = apArg1->u10;
-	apThis->m_iPriority = apArg1->u14;
+	apThis->m_iStateToSetAs = arListener->u10;
+	apThis->m_iPriority = arListener->u14;
 	return apThis;
 }
 }   // namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator
@@ -1003,9 +1003,9 @@ struct Object
 
 unsigned __int64 hkString_memCpy(Object*, unsigned __int64, unsigned int);
 
-void hkbGeneratorSyncInfo_operator_assign(Object* apThis, unsigned __int64 auiArg1)
+void hkbGeneratorSyncInfo_operator_assign(Object* apThis, unsigned __int64 syncInfo)
 {
-	unsigned __int64 memCpy = hkString_memCpy(apThis, auiArg1, 0xa8);
+	unsigned __int64 memCpy = hkString_memCpy(apThis, syncInfo, 0xa8);
 	unsigned __int64 v0 = memCpy;
 	apThis->u8e = 0;
 }
@@ -1249,12 +1249,12 @@ struct Service
 
 extern Service* IiStateTaggingListenerSingleton_pInstance;
 
-void IiStateTaggingListenerSingleton_OnStateListenerExit(void* object, void* data, int first, int second)
+void IiStateTaggingListenerSingleton_OnStateListenerExit(void* arContext, void* arStateMachine, int aiState, int aiPriority)
 {
     Service* service = IiStateTaggingListenerSingleton_pInstance;
     if (service != NULL)
     {
-        service->unknown010(object, data, first, second);
+        service->unknown010(arContext, arStateMachine, aiState, aiPriority);
     }
 }
 }   // namespace ns_IiStateTaggingListenerSingleton_OnStateListenerExit

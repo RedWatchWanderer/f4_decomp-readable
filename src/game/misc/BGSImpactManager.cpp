@@ -31,10 +31,10 @@ namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSImpactManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSImpactManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSImpactManager_lambda_3917b636_operator_call
@@ -46,10 +46,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSImpactManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSImpactManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -109,17 +109,17 @@ struct SoundHandlePool
 };
 
 // Assigns the source to a free slot, or steals the oldest slot whose source scores worse.
-bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3& position, Extra* extra)
+bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSoundForm, const NiPoint3& arLocation, Extra* apObjectToFollow)
 {
-    if (!source || !ImpactSoundDistanceTest(source, &position))
+    if (!apSoundForm || !ImpactSoundDistanceTest(apSoundForm, &arLocation))
         return false;
     Slot* best = 0;
     NiPoint3 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
-    float dy = listener.y - position.y;
-    float dx = listener.x - position.x;
-    float dz = listener.z - position.z;
+    float dy = listener.y - arLocation.y;
+    float dx = listener.x - arLocation.x;
+    float dz = listener.z - arLocation.z;
     float score = dx * dx + dy * dy + dz * dz;
-    float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(source);
+    float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(apSoundForm);
     if (!(falloff > real_3f800000))
         falloff = real_3f800000;
     score /= falloff * falloff;
@@ -140,7 +140,7 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* sour
         best->lastUsed = GetTickCount64();
         best->score = score;
         best->BSSoundHandle_Stop();
-        best->PlayOneShot(source, &position, extra, false);
+        best->PlayOneShot(apSoundForm, &arLocation, apObjectToFollow, false);
     }
     return true;
 }
@@ -254,14 +254,14 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 void BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(ImpactDebugDataManager* worker, uint32_t arg);
 
-void ImpactDebugDataManager::Enable(uint32_t arg)
+void ImpactDebugDataManager::Enable(uint32_t auiLogSize)
 {
     BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
     if (!initialized) {
         uint32_t saved = etMemContextS;
         etMemContextS = 8;
-        BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(this, arg);
+        BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(this, auiLogSize);
         initialized = true;
         etMemContextS = saved;
     }
@@ -299,10 +299,10 @@ struct LeveledObject
     int32_t level;     // 24
 };
 
-void LeveledObject::AdjustLevel(bool increase)
+void LeveledObject::AdjustLevel(bool abIncrease)
 {
     BSSpinLock_Lock(&lock, 0);
-    if (increase) {
+    if (abIncrease) {
         if (level < 2)
             ++level;
     } else {
@@ -398,13 +398,13 @@ struct Tracker {
 extern const char* pNotSetStringC;
 extern const char* BSFixedString_QString(void* p);
 
-void Tracker::Add(Obj* a, Obj* b, Obj* c, Obj* d, int level) {
+void Tracker::Add(Obj* apInitiatingForm, Obj* apImpactedMat, Obj* apImpactDataSet, Obj* apImpactData, int aeItemLogLevel) {
     lock.Lock();
-    if (enabled && maxLevel >= level) {
-        const char* s1 = a ? a->vf1d0() : pNotSetStringC;
-        const char* s2 = b ? BSFixedString_QString((char*)b + 0x60) : pNotSetStringC;
-        const char* s3 = c ? c->vf1d0() : pNotSetStringC;
-        const char* s4 = d ? d->vf1d0() : pNotSetStringC;
+    if (enabled && maxLevel >= aeItemLogLevel) {
+        const char* s1 = apInitiatingForm ? apInitiatingForm->vf1d0() : pNotSetStringC;
+        const char* s2 = apImpactedMat ? BSFixedString_QString((char*)apImpactedMat + 0x60) : pNotSetStringC;
+        const char* s3 = apImpactDataSet ? apImpactDataSet->vf1d0() : pNotSetStringC;
+        const char* s4 = apImpactData ? apImpactData->vf1d0() : pNotSetStringC;
         const char* def = pNotSetStringC;
         if (!s1) s1 = def;
         if (!s2) s2 = def;
@@ -717,7 +717,7 @@ static inline uint32_t GetWaterMaterial(Actor* actor)
     return uicrc_BGSImpactManager;
 }
 
-void GetFootstepLocationDetails(Actor* actor, uint32_t* material, NiPoint3* location)
+void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* arLocation)
 {
     TES* source = tes_2;
     CellState* cell = source->pInteriorCell;
@@ -727,22 +727,22 @@ void GetFootstepLocationDetails(Actor* actor, uint32_t* material, NiPoint3* loca
     {
         DataHandlerState* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         WorldSpaceState* world = TES_GetWorldSpace(source);
-        cell = TESDataHandler_GetCellFromWorldCoord(handler, location->x, location->y, world, haveCell);
+        cell = TESDataHandler_GetCellFromWorldCoord(handler, arLocation->x, arLocation->y, world, haveCell);
     }
 
     *material = 0;
     if (!cell)
         return;
 
-    float depth = Actor_IsPointDeepUnderWater(actor, location, actor->pParentCell, 0);
+    float depth = Actor_IsPointDeepUnderWater(arActor, arLocation, arActor->pParentCell, 0);
     uint32_t value;
     if (depth > 0.0f)
     {
-        value = GetWaterMaterial(actor);
+        value = GetWaterMaterial(arActor);
     }
     else
     {
-        bhkCharacterController* controller = Actor_GetCharController(actor);
+        bhkCharacterController* controller = Actor_GetCharController(arActor);
         if (!controller)
             goto afterMaterial;
         value = controller->eSupportMaterial;
@@ -759,15 +759,15 @@ afterMaterial:
     if (!land)
         return;
 
-    COORD_DATA coord;
-    TESObjectLAND_GetCoordData(land, &coord, location, 1u);
-    LandTextureState* texture = TESObjectLAND_GetMainTexture_uchar(land, coord.unk18, coord.unk3c);
+    COORD_DATA cdata;
+    TESObjectLAND_GetCoordData(land, &cdata, arLocation, 1u);
+    LandTextureState* texture = TESObjectLAND_GetMainTexture_uchar(land, cdata.unk18, cdata.unk3c);
     if (texture)
         *material = TESLandTexture_GetHavokMaterialType(texture);
 
     float height = 0.0f;
-    if (TESObjectCELL_GetLandHeight(cell, location, height))
-        location->z = height;
+    if (TESObjectCELL_GetLandHeight(cell, arLocation, height))
+        arLocation->z = height;
 }
 }   // namespace ns_GetFootstepLocationDetails
 
@@ -968,10 +968,10 @@ namespace ns_BGSImpactManager_lambda_3622c9b0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSImpactManager_lambda_3622c9b0_operator_call(unsigned int* apValue, void** appObject)
+bool BGSImpactManager_lambda_3622c9b0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSImpactManager_lambda_3622c9b0_operator_call
@@ -981,10 +981,10 @@ namespace ns_BGSImpactManager_lambda_48435483_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSImpactManager_lambda_48435483_operator_call(unsigned int* apValue, void** appObject)
+bool BGSImpactManager_lambda_48435483_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSImpactManager_lambda_48435483_operator_call
@@ -996,10 +996,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSImpactManager_lambda_013217ad_operator_call(void* context, ManagedObject* const& object)
+bool BGSImpactManager_lambda_013217ad_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1016,10 +1016,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSImpactManager_lambda_013217ad_helper_func_cdecl(ManagedObject* const& object)
+bool BGSImpactManager_lambda_013217ad_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1035,9 +1035,9 @@ namespace ns_BGSImpactManager_lambda_cc19bfc3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSImpactManager_lambda_cc19bfc3_operator_call(void*, void** handle)
+bool BGSImpactManager_lambda_cc19bfc3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSImpactManager_lambda_cc19bfc3_operator_call
@@ -1047,9 +1047,9 @@ namespace ns_BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl(void* apArg)
+bool BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl
@@ -1099,11 +1099,11 @@ public:
     }
 };
 
-uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* array, ScriptFunctor* const& entry)
+uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* arArray, ScriptFunctor* const& arValue)
 {
-    uint32_t found = array->Find(entry);
+    uint32_t found = arArray->Find(arValue);
     if (found == UINT32_MAX)
-        found = array->Append(entry);
+        found = arArray->Append(arValue);
     return found;
 }
 }   // namespace ns_AddUnique_BGSFootstepSet_BSScrapArrayAllocator
@@ -1168,14 +1168,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* visitor) const
+uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* functor) const
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->unknown008(element);
+        result = functor->unknown008(element);
         if (result != 1)
             break;
     }
@@ -1495,13 +1495,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x18);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x18);
     return fields;
 }
 }   // namespace ns_BSTArray_ctor_BGSImpactManager
@@ -1684,12 +1684,12 @@ struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager(CombatTargetArc&& item)
+uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager(CombatTargetArc&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(item);
+    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSImpactManager
@@ -1875,10 +1875,10 @@ public:
     void BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1896,10 +1896,10 @@ struct BGSImpactManagerDebugDatumArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSImpactManagerDebugDatumArray::Clear(bool freeMemory)
+void BGSImpactManagerDebugDatumArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1917,10 +1917,10 @@ struct BGSImpactManager_SoundHandlePool_HandleEntryArray : BSTArrayHeapAllocator
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSImpactManager_SoundHandlePool_HandleEntryArray::Clear(bool freeMemory)
+void BGSImpactManager_SoundHandlePool_HandleEntryArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1943,10 +1943,10 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry != 0)
         {
@@ -2065,12 +2065,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* block)
+void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager
 
@@ -2201,10 +2201,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BGSImpactManager(uint32_t count)
+void Array::BSTArray_InitialReserve_BGSImpactManager(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSImpactManager
 
@@ -2236,19 +2236,19 @@ void BSSoundHandle_SetPosition(BSSoundHandle* context, Subject* subject);
 void BSSoundHandle_SetPriority(BSSoundHandle* context, uint8_t value);
 bool BSSoundHandle_Play(BSSoundHandle* context);
 
-bool PlayOneShot(BSSoundHandle* context, Object* object, Subject* subject, void* other, bool restore)
+bool PlayOneShot(BSSoundHandle* arSoundHandle, Object* apSoundForm, Subject* arLocation, void* apObjectToFollow, bool abLowPriorty)
 {
-    if (object && ImpactSoundDistanceTest(object, subject))
+    if (apSoundForm && ImpactSoundDistanceTest(apSoundForm, arLocation))
     {
-        float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), subject);
-        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), context, object->member, value, 0x10, 0);
-        if (other)
-            BSSoundHandle_SetObjectToFollow(context, other);
+        float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), arLocation);
+        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arSoundHandle, apSoundForm->member, value, 0x10, 0);
+        if (apObjectToFollow)
+            BSSoundHandle_SetObjectToFollow(arSoundHandle, apObjectToFollow);
         else
-            BSSoundHandle_SetPosition(context, subject);
-        if (restore)
-            BSSoundHandle_SetPriority(context, 0xff);
-        return BSSoundHandle_Play(context);
+            BSSoundHandle_SetPosition(arSoundHandle, arLocation);
+        if (abLowPriorty)
+            BSSoundHandle_SetPriority(arSoundHandle, 0xff);
+        return BSSoundHandle_Play(arSoundHandle);
     }
     return false;
 }
@@ -2285,9 +2285,9 @@ struct List
     Iterator* BSTList_RemoveAt(Iterator* result, Iterator* position);
 };
 
-Iterator* List::BSTList_RemoveAt(Iterator* result, Iterator* position)
+Iterator* List::BSTList_RemoveAt(Iterator* result, Iterator* aWhere)
 {
-    Node* node = position->node;
+    Node* node = aWhere->node;
     Node* next = node->next;
     node->prev->next = next;
     node->next->prev = node->prev;
@@ -2316,29 +2316,29 @@ struct BGSImpactManagerDebugDatumArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool BGSImpactManagerDebugDatumArray::SetSize(uint32_t newSize)
+bool BGSImpactManagerDebugDatumArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, newSize - size);
+            BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

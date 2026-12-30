@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSTweenerModifier(Object* apArg1)
+void cleanupLoadedObjectBSTweenerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSTweenerModifier
 
@@ -47,8 +47,8 @@ private:
 void* getVtableBSTweenerModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    BSTweenerModifier shape(flag);
-    return *(void**)&shape;
+    BSTweenerModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtableBSTweenerModifier
 

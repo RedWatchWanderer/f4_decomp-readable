@@ -19,12 +19,12 @@ struct BSMeshLODTriShape
 void BSTriShape_CopyMembers(BSMeshLODTriShape* object, BSMeshLODTriShape* clone); // the base class's CopyMembers
 
 // CopyMembers: the base part, then the three values.
-void BSMeshLODTriShape::BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* clone)
+void BSMeshLODTriShape::BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* pkDest)
 {
-    BSTriShape_CopyMembers(this, clone);
-    clone->values[0] = values[0];
-    clone->values[1] = values[1];
-    clone->values[2] = values[2];
+    BSTriShape_CopyMembers(this, pkDest);
+    pkDest->values[0] = values[0];
+    pkDest->values[1] = values[1];
+    pkDest->values[2] = values[2];
 }
 }   // namespace ns_BSMeshLODTriShape_CopyMembers
 
@@ -51,10 +51,10 @@ struct BSMeshLODTriShape {
 void BSTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream* source);
 
 // Loads the base (BSTriShape_LoadBinary), then reads the 12-byte header at +0x170 from the source's stream.
-void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream& source)
+void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream& kStream)
 {
-    BSTriShape_LoadBinary(object, &source);
-    NiBinaryStream* stream = source.m_pkIstr;
+    BSTriShape_LoadBinary(object, &kStream);
+    NiBinaryStream* stream = kStream.m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->Read(object->header, 0xC);
 }
 }   // namespace ns_BSMeshLODTriShape_LoadBinary

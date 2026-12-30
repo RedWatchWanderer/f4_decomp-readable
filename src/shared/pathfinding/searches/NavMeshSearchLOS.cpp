@@ -175,14 +175,14 @@ void BSTArrayBase_SetAllocSize(uint32_t* size, BSTArrayAllocatorFunctor<BSTArray
                    uint32_t capacity, uint32_t required, uint32_t itemSize);
 
 // Grows the array when it has no room for `additional` more 24-byte elements.
-void AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(RecordArray* array, uint32_t additional)
+void AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(RecordArray* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t required = array->size + additional;
-    const uint32_t capacity = array->storage.capacity;
+    const uint32_t required = arArray->size + auiNumToAdd;
+    const uint32_t capacity = arArray->storage.capacity;
     if (required > capacity)
     {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, capacity, required, 24);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&arArray->storage);
+        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, capacity, required, 24);
     }
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
@@ -195,15 +195,15 @@ struct Cls {
     void* data;
 };
 
-extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Cls* self, uint32_t start, uint32_t end)
+extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Cls* arArray, uint32_t auiStart, uint32_t auiEnd)
 {
-    if (start >= end) {
+    if (auiStart >= auiEnd) {
         return;
     }
-    uint32_t i = start;
-    uint32_t j = end;
+    uint32_t i = auiStart;
+    uint32_t j = auiEnd;
     do {
-        void* base = self->data;
+        void* base = arArray->data;
         void* a = static_cast<uint8_t*>(base) + static_cast<uint64_t>(j) * 0x18;
         void* b = static_cast<uint8_t*>(base) + static_cast<uint64_t>(i) * 0x18;
         uint8_t tmp[0x18];
@@ -434,7 +434,7 @@ void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(Unk* self);
 bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(Unk* self);
 void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(Unk* self, void* item, void* arg1, void* arg2);
 
-bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* self, void* aReturnArray, void* aReturnLinkArray, bool force)
+bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
@@ -450,7 +450,7 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* se
         goto process;
     }
 timeout:
-    if (force) {
+    if (abReturnBestPathIfFailed) {
         item = self->unk110;
         result = false;
     } else {
@@ -512,14 +512,14 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSTSmartPointer_operator_assign_NavMeshSearchLOS(Cls* self, void* value)
+extern "C" Cls* BSTSmartPointer_operator_assign_NavMeshSearchLOS(Cls* self, void* apRhs)
 {
     void* old = self->ptr;
-    if (value != old) {
-        if (value != nullptr) {
-            _InterlockedIncrement(&reinterpret_cast<RefCounted*>(value)->refCount);
+    if (apRhs != old) {
+        if (apRhs != nullptr) {
+            _InterlockedIncrement(&reinterpret_cast<RefCounted*>(apRhs)->refCount);
         }
-        self->ptr = value;
+        self->ptr = apRhs;
         if (old != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(old)->refCount) == 0) {
                 BSPathingLOSMap_dtor(old);
@@ -550,9 +550,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestLOS(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestLOS(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -691,10 +691,10 @@ struct BSFastNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSFastNavmeshEdgeHandleArray::Clear(bool freeMemory)
+void BSFastNavmeshEdgeHandleArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -887,17 +887,17 @@ struct BSPathingLOSMap {
     volatile long refCount;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathingLOSMap* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathingLOSMap* apPtr)
 {
-    if (self == nullptr) {
+    if (apPtr == nullptr) {
         return;
     }
-    if (_InterlockedDecrement(&self->refCount) == 0) {
-        BSPathingLOSMap_dtor(self);
+    if (_InterlockedDecrement(&apPtr->refCount) == 0) {
+        BSPathingLOSMap_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release
@@ -913,11 +913,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 24);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize
 
@@ -935,10 +935,10 @@ struct Container
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap
 

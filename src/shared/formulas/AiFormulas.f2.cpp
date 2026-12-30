@@ -325,25 +325,25 @@ struct DetectionFormulaData {
     float fVisualDetectionLevel;
 };
 
-float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& self, float value)
+float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& arDetectionData, float afDesiredDetectionLevel)
 {
     float threshold = fSneakVisualBaseValue_uValue_str;
-    float rangeEnd = self.fVisualDetectionLevel;
+    float rangeEnd = arDetectionData.fVisualDetectionLevel;
     if (rangeEnd > threshold) {
-        float rangeStart = self.fTargetStealth;
-        float adjusted = (value - threshold) + rangeStart;
+        float rangeStart = arDetectionData.fTargetStealth;
+        float adjusted = (afDesiredDetectionLevel - threshold) + rangeStart;
         if (adjusted > 0.0f) {
-            float maxValue = self.fVisualDetectionDistance;
+            float maxValue = arDetectionData.fVisualDetectionDistance;
             float ratio = adjusted / ((rangeEnd - threshold) + rangeStart);
             float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
             float scaled = (float)powf(ratio, exponent);
-            float result = maxValue - (scaled * (maxValue - self.fTargetDistance));
+            float result = maxValue - (scaled * (maxValue - arDetectionData.fTargetDistance));
             if (result < maxValue) {
                 return result;
             }
             return maxValue;
         }
-        return self.fVisualDetectionDistance;
+        return arDetectionData.fVisualDetectionDistance;
     }
     return real_ff7fffff;
 }
@@ -450,17 +450,17 @@ extern float fBleedoutDefault_uValue_str;
 
 void* BSTSingletonImplicit_ActorValue_QInstance(ActorValueOwner* object);
 
-float AiFormulas_CalcBleedoutHealth(ActorValueOwner* object, TESActorBase* source, TESClass* override)
+float AiFormulas_CalcBleedoutHealth(ActorValueOwner* apActor, TESActorBase* apActorBase, TESClass* apClass)
 {
-    if (source != 0 && (uint8_t)(source->actorData_iActorBaseFlags >> 0x12) & 1)
-        return (float)source->actorData_sBleedoutOverride;
+    if (apActorBase != 0 && (uint8_t)(apActorBase->actorData_iActorBaseFlags >> 0x12) & 1)
+        return (float)apActorBase->actorData_sBleedoutOverride;
 
     float scale = fBleedoutDefault_uValue_str;
-    if (override != 0 && override->data_fBleedoutDefault != 0.0f)
-        scale = override->data_fBleedoutDefault;
+    if (apClass != 0 && apClass->data_fBleedoutDefault != 0.0f)
+        scale = apClass->data_fBleedoutDefault;
 
-    void* data = BSTSingletonImplicit_ActorValue_QInstance(object);
-    float value = object->GetPermanentActorValue(*(void**)((uint8_t*)data + 0xd8));
+    void* data = BSTSingletonImplicit_ActorValue_QInstance(apActor);
+    float value = apActor->GetPermanentActorValue(*(void**)((uint8_t*)data + 0xd8));
     return value * scale;
 }
 }   // namespace ns_AiFormulas_CalcBleedoutHealth
@@ -589,14 +589,14 @@ struct AiFormulas_lambda_785c366e_operator_call_Struct {
     void** unk10;
 };
 
-extern "C" int AiFormulas_lambda_785c366e_operator_call(AiFormulas_lambda_785c366e_operator_call_Struct* self, void* value)
+extern "C" int AiFormulas_lambda_785c366e_operator_call(AiFormulas_lambda_785c366e_operator_call_Struct* self, void* arInfo)
 {
     float result = Actor_GetActorValuePercentage(self->unk00);
     float* threshold = self->unk08;
     if (result < *threshold) {
         *threshold = result;
         void** slot = self->unk10;
-        *slot = value;
+        *slot = arInfo;
     }
     return 1;
 }
@@ -636,19 +636,19 @@ struct ClosestVisitor
 };
 
 // Considers one candidate; always continues the walk.
-uint32_t ClosestVisitor::AiFormulas_lambda_cebdbe90_operator_call(Candidate* candidate)
+uint32_t ClosestVisitor::AiFormulas_lambda_cebdbe90_operator_call(Candidate* apForm)
 {
-    if (candidate)
+    if (apForm)
     {
         uint32_t type = *wantedType;
-        if ((type == 10 || candidate->type == type) && !candidate->IsExcluded())
+        if ((type == 10 || apForm->type == type) && !apForm->IsExcluded())
         {
             ClosestResult* closest = result;
-            float distance = Actor_GetActorValuePercentage(closest->origin, candidate);
+            float distance = Actor_GetActorValuePercentage(closest->origin, apForm);
             if (distance < *closest->bestDistance)
             {
                 *closest->bestDistance = distance;
-                *closest->best = candidate;
+                *closest->best = apForm;
             }
         }
     }

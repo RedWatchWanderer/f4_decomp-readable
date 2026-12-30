@@ -11,10 +11,10 @@
 
 // @f4 0x141e14dd0
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* vector)
+__m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* r)
 {
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
+    const __m128 estimate = _mm_rsqrt_ps(r->value);
+    const __m128 squared = _mm_mul_ps(_mm_mul_ps(r->value, estimate), estimate);
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }

@@ -29,14 +29,14 @@ struct hkStaticClassNameRegistry
 
 extern unsigned char hkStaticClassNameRegistry_vftable[];
 
-hkStaticClassNameRegistry* hkStaticClassNameRegistry_ctor(hkStaticClassNameRegistry* apArg1, void* apArg2, int apArg3, void* apArg4)
+hkStaticClassNameRegistry* hkStaticClassNameRegistry_ctor(hkStaticClassNameRegistry* apArg1, void* classes, int classVersion, void* name)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_classes = apArg2;
+    apArg1->m_classes = classes;
     apArg1->m0 = hkStaticClassNameRegistry_vftable;
-    apArg1->m_classVersion = apArg3;
+    apArg1->m_classVersion = classVersion;
     apArg1->m_ready = 1;
-    apArg1->m_name = apArg4;
+    apArg1->m_name = name;
     return apArg1;
 }
 }   // namespace ns_hkStaticClassNameRegistry_ctor
@@ -226,7 +226,7 @@ struct Buffer {
 
 extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, Buffer* buffer, int32_t requiredCapacity, int32_t elementSize);
 
-uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* source, uint32_t count)
+uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* alloc, uint32_t count)
 {
     int64_t index = object->count;
     int32_t capacity = object->capacity & 0x3fffffff;
@@ -235,7 +235,7 @@ uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* source, uint32_t co
         capacity += capacity;
         if (required < capacity) required = capacity;
         uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, source, object, required, 8);
+        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
     }
     uint64_t* data = object->data;
     object->count += (int32_t)count;
@@ -262,15 +262,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {

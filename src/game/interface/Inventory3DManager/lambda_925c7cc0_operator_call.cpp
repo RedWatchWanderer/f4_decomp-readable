@@ -58,9 +58,9 @@ struct ModNameHashCaptures
 };
 
 // src: PC_PDB_2019 0x14128ef00 (<lambda>::operator())
-BSContainer::ForEachResult Inventory3DManager_lambda_925c7cc0_operator_call(const ModNameHashCaptures* apCaptures, const BGSModAttachmentMod* apMod)
+BSContainer::ForEachResult Inventory3DManager_lambda_925c7cc0_operator_call(const ModNameHashCaptures* apCaptures, const BGSModAttachmentMod* arMod)
 {
-    std::string name(apMod->fullName.GetFullName());
+    std::string name(arMod->fullName.GetFullName());
     apCaptures->uiHash += std::hash<std::string>()(name);
     return BSContainer::kContinue;
 }

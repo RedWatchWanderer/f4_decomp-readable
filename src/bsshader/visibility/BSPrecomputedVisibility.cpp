@@ -103,10 +103,10 @@ struct CellVisibilityData {
 };
 
 // Initializes to kind 0 with the given data.
-CellVisibilityData* BSPrecomputedVisibility_CellVisibilityData_ctor_Umbra(CellVisibilityData* object, void* data)
+CellVisibilityData* BSPrecomputedVisibility_CellVisibilityData_ctor_Umbra(CellVisibilityData* object, void* apUmbraTome)
 {
     object->kind = 0;
-    object->data = data;
+    object->data = apUmbraTome;
     return object;
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_ctor_Umbra
@@ -194,9 +194,9 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterSetContains(Owner* table, uint64_t key)
+bool ScatterSetContains(Owner* table, uint64_t ap3D)
 {
-    return table->table.find(key) ? true : false;
+    return table->table.find(ap3D) ? true : false;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_IsDynamicObject
 
@@ -267,7 +267,7 @@ struct Type1_70
 
 unsigned char BSPrecomputedVisibility_TomeCollection_UsesCellVisibilityData(unsigned __int64);
 
-unsigned char MultiCellVisibilityData::IsCellVisibilityActive(unsigned int auiArg1)
+unsigned char MultiCellVisibilityData::IsCellVisibilityActive(unsigned int aCellID)
 {
 	unsigned __int64 ue02 = ue0;
 	if (ue02)
@@ -277,7 +277,7 @@ unsigned char MultiCellVisibilityData::IsCellVisibilityActive(unsigned int auiAr
 	}
 	if (u80 == 1)
 	{
-	return p70->u8 == (unsigned int)auiArg1;
+	return p70->u8 == (unsigned int)aCellID;
 	}
 	return 0;
 }
@@ -289,9 +289,9 @@ class NiAVObject;
 class NiCamera;
 void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer(void* userData, void* object, void* context, void* source, bool firstFlag, bool secondFlag, uint64_t value, uint64_t count)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer(void* userData, void* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(object, context, source, firstFlag, secondFlag, value, count);
+    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(ap3D, apCamera, apUmbraObject, abUpdateFadeNodes, aUpdateTrackVisibility, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer
 
@@ -301,9 +301,9 @@ class NiAVObject;
 class NiCamera;
 void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer_BSTArray(void* userData, void* object, void* context, void* source, bool firstFlag, bool secondFlag, uint64_t value, uint64_t count)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer_BSTArray(void* userData, void* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(object, context, source, firstFlag, secondFlag, value, count);
+    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(ap3D, apCamera, apUmbraObject, abUpdateFadeNodes, aUpdateTrackVisibility, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer_BSTArray
 
@@ -313,9 +313,9 @@ class NiAVObject;
 class NiCamera;
 void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt(void* userData, void* object, void* context, void* source, bool firstFlag, bool secondFlag, uint64_t value, uint64_t count)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt(void* userData, void* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(object, context, source, firstFlag, secondFlag, value, count);
+    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(ap3D, apCamera, apUmbraObject, abUpdateFadeNodes, aUpdateTrackVisibility, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt
 
@@ -330,10 +330,10 @@ struct VisibilityResult;
 bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(NiAVObject* object, VisibilityQuery* query, VisibilityContext* context,
                    bool updateFlags, bool updateChildren, const VisibilityBounds* bounds, VisibilityResult* result);
 
-bool BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt_BSTArray(void*, NiAVObject* object, VisibilityQuery* query, VisibilityContext* context,
-                   bool updateFlags, bool updateChildren, const VisibilityBounds* bounds, VisibilityResult* result)
+bool BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt_BSTArray(void*, NiAVObject* ap3D, VisibilityQuery* apCamera, VisibilityContext* apUmbraObject,
+                   bool abUpdateFadeNodes, bool aUpdateTrackVisibility, const VisibilityBounds* apOUTVisibleObjects, VisibilityResult* apOUTDynamicObjectBoundsA)
 {
-    return BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(object, query, context, updateFlags, updateChildren, bounds, result);
+    return BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(ap3D, apCamera, apUmbraObject, abUpdateFadeNodes, aUpdateTrackVisibility, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt_BSTArray
 
@@ -357,16 +357,16 @@ unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(&DynamicObjectsA, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(&DynamicObjectsA, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer
@@ -391,16 +391,16 @@ unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(&k88, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(&k88, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt
@@ -622,9 +622,9 @@ namespace ns_BSPrecomputedVisibility_EnableCameraBufferZone {
 
 extern "C" { extern unsigned char BSPrecomputedVisibility_bUseCameraBufferZone; }
 
-void BSPrecomputedVisibility_EnableCameraBufferZone(bool v)
+void BSPrecomputedVisibility_EnableCameraBufferZone(bool abEnable)
 {
-    BSPrecomputedVisibility_bUseCameraBufferZone = v;
+    BSPrecomputedVisibility_bUseCameraBufferZone = abEnable;
 }
 }   // namespace ns_BSPrecomputedVisibility_EnableCameraBufferZone
 
@@ -634,9 +634,9 @@ namespace ns_BSPrecomputedVisibility_EnableCameraZShift {
 
 extern "C" { extern unsigned char BSPrecomputedVisibility_bUseCameraZShift; }
 
-void BSPrecomputedVisibility_EnableCameraZShift(bool v)
+void BSPrecomputedVisibility_EnableCameraZShift(bool abEnable)
 {
-    BSPrecomputedVisibility_bUseCameraZShift = v;
+    BSPrecomputedVisibility_bUseCameraZShift = abEnable;
 }
 }   // namespace ns_BSPrecomputedVisibility_EnableCameraZShift
 
@@ -654,9 +654,9 @@ float BSPrecomputedVisibility_QDefaultAccurateOcclusionThreshold()
 namespace ns_BSPrecomputedVisibility_SetAccurateOcclusionThreshold {
 extern float BSPrecomputedVisibility_fAccurateOcclusionThreshold;
 
-void BSPrecomputedVisibility_SetAccurateOcclusionThreshold(float value)
+void BSPrecomputedVisibility_SetAccurateOcclusionThreshold(float aVal)
 {
-    BSPrecomputedVisibility_fAccurateOcclusionThreshold = value;
+    BSPrecomputedVisibility_fAccurateOcclusionThreshold = aVal;
 }
 }   // namespace ns_BSPrecomputedVisibility_SetAccurateOcclusionThreshold
 
@@ -703,9 +703,9 @@ extern unsigned char BSPrecomputedVisibility_DoorStateData_bDoorStateChanged;
 struct FormId {
   unsigned value;
 };
-void BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(FormId form, bool remove) {
-  const unsigned id = (form.value & 0x00ffffff) | 0xfe000000;
-  if (remove) {
+void BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(FormId auiID, bool abOpen) {
+  const unsigned id = (auiID.value & 0x00ffffff) | 0xfe000000;
+  if (abOpen) {
     size_t keyHash = BSPrecomputedVisibility_DoorStateData_ClosedDoorSet_at_8.hash(id);
     bool removed = false;
     FormIdEntry *table = BSPrecomputedVisibility_DoorStateData_ClosedDoorSet_at_8.entries;
@@ -792,9 +792,9 @@ namespace ns_IsAABBVisible_Umbra_OcclusionBuffer {
 int32_t Umbra_OcclusionBuffer_testAABBVisibility(void* a, void* b, void* c, void* d, void* e);
 
 // True when Umbra_OcclusionBuffer_testAABBVisibility with two null trailing arguments returns non-zero.
-bool IsAABBVisible_Umbra_OcclusionBuffer(void* a, void* b, void* c)
+bool IsAABBVisible_Umbra_OcclusionBuffer(void* apUmbraObject, void* arWorldAABBMin, void* arWorldAABBMax)
 {
-    return Umbra_OcclusionBuffer_testAABBVisibility(a, b, c, 0, 0) != 0;
+    return Umbra_OcclusionBuffer_testAABBVisibility(apUmbraObject, arWorldAABBMin, arWorldAABBMax, 0, 0) != 0;
 }
 }   // namespace ns_IsAABBVisible_Umbra_OcclusionBuffer
 
@@ -994,23 +994,23 @@ struct Closure {
 extern "C" bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(void* a, Object* obj, void* b, uint8_t flag, void* d, void* e);
 extern "C" void BSPreCulledObjects_TrackVisibility_NiAVObject(Object* obj);
 
-int BSPrecomputedVisibility_lambda_bc86ad17_operator_call(Closure* self, Object* obj)
+int BSPrecomputedVisibility_lambda_bc86ad17_operator_call(Closure* self, Object* ap3D)
 {
     void* e = *self->e;
     void* d = *self->d;
     uint8_t flag = *self->c;
     void* b = *self->b;
     void* a = *self->a;
-    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(a, obj, b, flag, d, e);
+    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(a, ap3D, b, flag, d, e);
     if (flag)
     {
         if (result)
-            obj->flags |= 0x40000000000ULL;
+            ap3D->flags |= 0x40000000000ULL;
         else
-            obj->flags &= 0xfffffbffffffffffULL;
+            ap3D->flags &= 0xfffffbffffffffffULL;
     }
     if (result)
-        BSPreCulledObjects_TrackVisibility_NiAVObject(obj);
+        BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     return 1;
 }
 }   // namespace ns_BSPrecomputedVisibility_lambda_bc86ad17_operator_call
@@ -1024,24 +1024,24 @@ struct Lam {
 };
 bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(void* a, NiAVObject* obj, void* b, unsigned char c, void* d, void* e);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* obj);
-int BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(Lam* self, NiAVObject* obj)
+int BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(Lam* self, NiAVObject* ap3D)
 {
     void* e = *self->p4;
     void* d = *self->p3;
     unsigned char b = *self->p2;
     void* p1 = *self->p1;
     void* p0 = *self->p0;
-    bool r = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(p0, obj, p1, b, d, e);
+    bool r = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(p0, ap3D, p1, b, d, e);
     if (b) {
         if (r) {
-            obj->flags |= 0x40000000000ULL;
+            ap3D->flags |= 0x40000000000ULL;
         } else {
-            obj->flags &= 0xfffffbffffffffffULL;
+            ap3D->flags &= 0xfffffbffffffffffULL;
             return 1;
         }
     }
     if (r)
-        BSPreCulledObjects_TrackVisibility_NiAVObject(obj);
+        BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     return 1;
 }
 }   // namespace ns_BSPrecomputedVisibility_lambda_e62ec2e0_operator_call
@@ -1518,11 +1518,11 @@ public:
     }
 };
 
-uint32_t AddUnique_Umbra_Tome_BSScrapArrayAllocator(FunctorArray* array, ScriptFunctor* const& entry)
+uint32_t AddUnique_Umbra_Tome_BSScrapArrayAllocator(FunctorArray* arArray, ScriptFunctor* const& arValue)
 {
-    uint32_t found = array->Find(entry);
+    uint32_t found = arArray->Find(arValue);
     if (found == UINT32_MAX)
-        found = array->Append(entry);
+        found = arArray->Append(arValue);
     return found;
 }
 }   // namespace ns_AddUnique_Umbra_Tome_BSScrapArrayAllocator
@@ -1545,15 +1545,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -1639,14 +1639,14 @@ struct MultiCellVisibilityData {
     }
 };
 
-int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData* table, uint64_t a, uint64_t b, uint8_t c, uint64_t d, uint64_t e)
+int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     Params p;
-    p.a = &a;
-    p.b = &b;
-    p.c = &c;
-    p.d = &d;
-    p.e = &e;
+    p.a = &apCamera;
+    p.b = &apUmbraObject;
+    p.c = &abUpdateFadeNodes;
+    p.d = &apOUTVisibleObjects;
+    p.e = &apOUTDynamicObjectBoundsA;
 
     TableIterator it = table->begin();
     TableIterator last = table->end();
@@ -1721,14 +1721,14 @@ struct MultiCellVisibilityData {
     }
 };
 
-int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData* table, uint64_t a, uint64_t b, uint8_t c, uint64_t d, uint64_t e)
+int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     Params p;
-    p.a = &a;
-    p.b = &b;
-    p.c = &c;
-    p.d = &d;
-    p.e = &e;
+    p.a = &apCamera;
+    p.b = &apUmbraObject;
+    p.c = &abUpdateFadeNodes;
+    p.d = &apOUTVisibleObjects;
+    p.e = &apOUTDynamicObjectBoundsA;
 
     TableIterator it = table->begin();
     TableIterator last = table->end();
@@ -1747,18 +1747,18 @@ namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuff
 bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(void* a_arg, NiAVObject* a_obj, void* a_data, bool a_update, void* a_extra1, void* a_extra2);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
 
-bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(NiAVObject* a_this, void* a_arg, void* a_data, bool a_update, bool a_notify, void* a_extra1, void* a_extra2)
+bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(a_arg, a_this, a_data, a_update, a_extra1, a_extra2);
-    if (a_update) {
+    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    if (abUpdateFadeNodes) {
         if (result) {
-            a_this->m_uFlags |= 1ull << 42;
+            ap3D->m_uFlags |= 1ull << 42;
         } else {
-            a_this->m_uFlags &= ~(1ull << 42);
+            ap3D->m_uFlags &= ~(1ull << 42);
         }
     }
-    if (result && a_notify) {
-        BSPreCulledObjects_TrackVisibility_NiAVObject(a_this);
+    if (result && aUpdateTrackVisibility) {
+        BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     }
     return result;
 }
@@ -1770,18 +1770,18 @@ namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuff
 bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(void* a_arg, NiAVObject* a_obj, void* a_data, bool a_update, void* a_extra1, void* a_extra2);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
 
-bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(NiAVObject* a_this, void* a_arg, void* a_data, bool a_update, bool a_notify, void* a_extra1, void* a_extra2)
+bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(a_arg, a_this, a_data, a_update, a_extra1, a_extra2);
-    if (a_update) {
+    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    if (abUpdateFadeNodes) {
         if (result) {
-            a_this->m_uFlags |= 1ull << 42;
+            ap3D->m_uFlags |= 1ull << 42;
         } else {
-            a_this->m_uFlags &= ~(1ull << 42);
+            ap3D->m_uFlags &= ~(1ull << 42);
         }
     }
-    if (result && a_notify) {
-        BSPreCulledObjects_TrackVisibility_NiAVObject(a_this);
+    if (result && aUpdateTrackVisibility) {
+        BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     }
     return result;
 }
@@ -1793,18 +1793,18 @@ namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerE
 bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(void* a, NiAVObject* self, void* c, bool flag, void* d, void* e);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* self);
 
-bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(NiAVObject* self, void* a, void* c, bool flag, bool notify, void* d, void* e)
+bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(a, self, c, flag, d, e);
-    if (flag) {
+    bool result = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    if (abUpdateFadeNodes) {
         if (result)
-            self->m_uFlags |= 0x40000000000ULL;
+            ap3D->m_uFlags |= 0x40000000000ULL;
         else {
-            self->m_uFlags &= 0xfffffbffffffffffULL;
+            ap3D->m_uFlags &= 0xfffffbffffffffffULL;
         }
     }
-    if (result && notify)
-        BSPreCulledObjects_TrackVisibility_NiAVObject(self);
+    if (result && aUpdateTrackVisibility)
+        BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     return result;
 }
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray
@@ -1815,18 +1815,18 @@ namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerE
 bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(void* a_arg, NiAVObject* a_obj, void* a_data, bool a_update, void* a_extra1, void* a_extra2);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
 
-bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(NiAVObject* a_this, void* a_arg, void* a_data, bool a_update, bool a_notify, void* a_extra1, void* a_extra2)
+bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(a_arg, a_this, a_data, a_update, a_extra1, a_extra2);
-    if (a_update) {
+    bool result = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    if (abUpdateFadeNodes) {
         if (result) {
-            a_this->m_uFlags |= 1ull << 42;
+            ap3D->m_uFlags |= 1ull << 42;
         } else {
-            a_this->m_uFlags &= ~(1ull << 42);
+            ap3D->m_uFlags &= ~(1ull << 42);
         }
     }
-    if (result && a_notify) {
-        BSPreCulledObjects_TrackVisibility_NiAVObject(a_this);
+    if (result && aUpdateTrackVisibility) {
+        BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     }
     return result;
 }
@@ -1856,15 +1856,15 @@ struct PointerArray {
     uint32_t size;
 };
 
-int Find_Umbra_Tome_BSScrapArrayAllocator_Umbra_Tome(PointerArray* array, LookupKey* key)
+int Find_Umbra_Tome_BSScrapArrayAllocator_Umbra_Tome(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < arArray->size; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
-        if (*slot == key->object)
+        const void** slot = arArray->items + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -1923,12 +1923,12 @@ struct Table {
 
 // Iterates occupied hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* visitor) {
+void TraverseEntries(Table* table, void* arFunctor) {
     Iter it = table->Begin();
     Entry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BSPrecomputedVisibility_lambda_bc86ad17_operator_call(visitor, it.cur->key);
+        cont = BSPrecomputedVisibility_lambda_bc86ad17_operator_call(arFunctor, it.cur->key);
         it.Advance();
     }
 }
@@ -1973,7 +1973,7 @@ struct EntryVisitor;
 ForEachResult BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(EntryVisitor& visitor, void* value);
 
 // src: reasoned name (visits occupied entries until the visitor stops)
-ForEachResult ForEachOccupiedEntry(const ScatterTable& table, EntryVisitor& visitor)
+ForEachResult ForEachOccupiedEntry(const ScatterTable& table, EntryVisitor& arFunctor)
 {
     ScatterTableEntry* entry = nullptr;
     ScatterTableEntry* entryLimit = nullptr;
@@ -1987,7 +1987,7 @@ ForEachResult ForEachOccupiedEntry(const ScatterTable& table, EntryVisitor& visi
     ScatterTableEntry* end = table.End();
     ForEachResult result = kContinue;
     for (; entry != end && result == kContinue;) {
-        result = BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(visitor, entry->value);
+        result = BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(arFunctor, entry->value);
         do {
             ++entry;
         } while (entry < entryLimit && !entry->next);
@@ -2020,13 +2020,13 @@ public:
     uint32_t kGeomArray_iSize;
 };
 
-void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_1b5e2df3(Visitor* visitor)
+void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_1b5e2df3(Visitor* aFunc)
 {
     Element* begin = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer;
     Element* end = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer + kGeomArray_iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        if (!visitor->BSPrecomputedVisibility_lambda_1b5e2df3_operator_call(element))
+        if (!aFunc->BSPrecomputedVisibility_lambda_1b5e2df3_operator_call(element))
             break;
     }
 }
@@ -2056,13 +2056,13 @@ public:
     uint32_t kGeomArray_iSize;
 };
 
-void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_c57c01cd(Visitor* visitor)
+void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_c57c01cd(Visitor* aFunc)
 {
     Element* begin = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer;
     Element* end = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer + kGeomArray_iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        if (!visitor->BSPrecomputedVisibility_lambda_c57c01cd_operator_call(element))
+        if (!aFunc->BSPrecomputedVisibility_lambda_c57c01cd_operator_call(element))
             break;
     }
 }
@@ -2092,13 +2092,13 @@ public:
     uint32_t kGeomArray_iSize;
 };
 
-void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_bc444eb2(Visitor* visitor)
+void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_bc444eb2(Visitor* aFunc)
 {
     Element* begin = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer;
     Element* end = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer + kGeomArray_iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        if (!visitor->BSPrecomputedVisibility_lambda_bc444eb2_operator_call(element))
+        if (!aFunc->BSPrecomputedVisibility_lambda_bc444eb2_operator_call(element))
             break;
     }
 }
@@ -2128,13 +2128,13 @@ public:
     uint32_t kGeomArray_iSize;
 };
 
-void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_19e804ba(Visitor* visitor)
+void BSFadeNode::BSFadeNode_ForEachGeomArrayItem_lambda_19e804ba(Visitor* aFunc)
 {
     Element* begin = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer;
     Element* end = kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer + kGeomArray_iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        if (!visitor->BSPrecomputedVisibility_lambda_19e804ba_operator_call(element))
+        if (!aFunc->BSPrecomputedVisibility_lambda_19e804ba_operator_call(element))
             break;
     }
 }
@@ -2192,12 +2192,12 @@ struct Table {
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** visitorPtr) {
+void TraverseEntries(Table* table, void** aFunctor) {
     Iter it = table->Begin();
     Entry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BSPrecomputedVisibility_lambda_bc86ad17_operator_call(*visitorPtr, it.cur->key);
+        cont = BSPrecomputedVisibility_lambda_bc86ad17_operator_call(*aFunctor, it.cur->key);
         it.Advance();
     }
 }
@@ -2255,12 +2255,12 @@ struct Table {
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** visitorPtr) {
+void TraverseEntries(Table* table, void** aFunctor) {
     Iter it = table->Begin();
     Entry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(*visitorPtr, it.cur->key);
+        cont = BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(*aFunctor, it.cur->key);
         it.Advance();
     }
 }
@@ -2289,7 +2289,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_NiAVObject_BSTSetKeyValuePolicy(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
+void BSTScatterTableBase_KillTable_NiAVObject_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -2298,13 +2298,13 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTSetKeyValuePolicy(EntryTable* t
             do {
                 --remaining;
                 if (entry->payload) {
-                    callback(entry, entry);
+                    aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage) {
+        if (abFreeMemory) {
             void* memory = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2368,11 +2368,11 @@ static void FreeBits(uint32_t*& p)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
 }
 
-void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Umbra_Tome(void* a, Umbra::Tome* c)
+void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Umbra_Tome(void* apCamera, Umbra::Tome* apTome)
 {
-    Umbra_Query_init_Tome(this, c);
-    int n = c->getObjectCount();
-    BSPrecomputedVisibility_SetupUmbraCameraTransform(a, block);
+    Umbra_Query_init_Tome(this, apTome);
+    int n = apTome->getObjectCount();
+    BSPrecomputedVisibility_SetupUmbraCameraTransform(apCamera, block);
     if (ObjectCount < n || !pBitMask) {
         if (pBitMask)
             FreeBits(pBitMask);
@@ -2464,11 +2464,11 @@ static void FreeBits(uint32_t*& p)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
 }
 
-void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery(void* a, void* c)
+void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery(void* apCamera, void* apTome)
 {
-    Umbra_Query_init_TomeCollection(this, c);
-    int n = Umbra_TomeCollection_getObjectCount(c);
-    BSPrecomputedVisibility_SetupUmbraCameraTransform(a, block);
+    Umbra_Query_init_TomeCollection(this, apTome);
+    int n = Umbra_TomeCollection_getObjectCount(apTome);
+    BSPrecomputedVisibility_SetupUmbraCameraTransform(apCamera, block);
     if (ObjectCount < n || !pBitMask) {
         if (pBitMask)
             FreeBits(pBitMask);
@@ -2505,7 +2505,7 @@ struct NodeSink {
 void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void* target, QueueNode* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_6ffcadb8(SlotRing* ring, NodeSink* sink)
+void BSResource_EntryBucketQueue_Process_lambda_6ffcadb8(SlotRing* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
@@ -2542,7 +2542,7 @@ void BSResource_EntryBucketQueue_Process_lambda_6ffcadb8(SlotRing* ring, NodeSin
         _InterlockedExchange(&slot->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(sink->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(aFunctor->target, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_6ffcadb8
@@ -2572,18 +2572,18 @@ struct ScatterTable {
     bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint64_t* key);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint64_t* key) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, sentinel);
+            new (entry) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *aKey) {
                     result = true;
                     break;
                 }
@@ -2597,7 +2597,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2605,7 +2605,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, sentinel);
+                        new (entry) ScatterEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -2638,13 +2638,13 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousVal
                    const HashPolicy* hashPolicy, const EqualityPolicy* equalityPolicy);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(HashTable* table);
 
-void BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableKernel(HashTable* table, const uintptr_t& key, const HashPolicy* hashPolicy,
-                   const EqualityPolicy* equalityPolicy)
+void BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableKernel(HashTable* table, const uintptr_t& aKey, const HashPolicy* aValue,
+                   const EqualityPolicy* arPreviousValue)
 {
     uint32_t computedHash;
-    BSCRC32_GenerateCRC_uint64(&computedHash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&computedHash, aKey, 0);
     const uint32_t hash = computedHash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, key, hashPolicy, equalityPolicy))
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(table);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableKernel
@@ -2696,14 +2696,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-Umbra_Vector3ScrapArray* Umbra_Vector3ScrapArray::BSScrapArray(uint32_t count)
+Umbra_Vector3ScrapArray* Umbra_Vector3ScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 12  /* sizeof(Umbra::Vector3) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 12  /* sizeof(Umbra::Vector3) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_Umbra_Vector3_ctor
@@ -2770,14 +2770,14 @@ extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED initializes scrap-backed storage and reserves the requested element count.
-uint8_t* InitializeScrapArrayForCByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeScrapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     *reinterpret_cast<uint64_t*>(fields) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 0x10) = 0;
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     BSTArrayBase_ctor(entries);
     const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    BSTArrayBase_InitialReserve(entries, callback, count, 0xc);
+    BSTArrayBase_InitialReserve(entries, callback, aiReserveSize, 0xc);
     return fields;
 }
 }   // namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_ctor
@@ -3314,9 +3314,9 @@ void BSPrecomputedVisibility_TomeCollection_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSPrecomputedVisibility(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_BSPrecomputedVisibility(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -3350,13 +3350,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_BSPrecomputedVisibility_2(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_BSPrecomputedVisibility_2(void** self, long* apRhs) {
     long* old = static_cast<long*>(*self);
-    if (rhs != old) {
-        if (rhs != nullptr) {
-            _InterlockedIncrement(rhs);
+    if (apRhs != old) {
+        if (apRhs != nullptr) {
+            _InterlockedIncrement(apRhs);
         }
-        *self = rhs;
+        *self = apRhs;
         if (old != nullptr && _InterlockedDecrement(old) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(old);
             HeapFree(old);
@@ -3696,14 +3696,14 @@ struct ScrapArray {
 };
 
 // Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_Umbra_Tome_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
+uint32_t BSTArray_Umbra_Tome_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
         void** slot = &static_cast<void**>(array->allocator.data)[index];
         if (slot) {
-            *slot = *element;
+            *slot = *aValue;
         }
     }
     return index;
@@ -3741,7 +3741,7 @@ struct CellVisibilityData
 	volatile long u0;
 };
 
-unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilityDataRecord* apArg1)
+unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilityDataRecord* aValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -3752,13 +3752,13 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->p0 = apArg1->p0;
-	CellVisibilityData* v3 = apArg1->p0;
+	v2->p0 = aValue->p0;
+	CellVisibilityData* v3 = aValue->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
-	v2->u8 = apArg1->u8;
+	v2->u8 = aValue->u8;
 	}
 	}
 	return v1;
@@ -3808,12 +3808,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ObjectRecord& value)
+uint32_t BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ObjectRecord& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<ObjectRecord*>(array->data) + index) ObjectRecord(value);
+        ::new (static_cast<ObjectRecord*>(array->data) + index) ObjectRecord(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add
@@ -3850,7 +3850,7 @@ struct NiAVObject
 	volatile long u8;
 };
 
-unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamicObjectUpdate* apArg1)
+unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamicObjectUpdate* aValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -3861,14 +3861,14 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->p0 = apArg1->p0;
-	NiAVObject* v3 = apArg1->p0;
+	v2->p0 = aValue->p0;
+	NiAVObject* v3 = aValue->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
 	}
 	v2->p0 = v3;
-	v2->u8 = (unsigned char)apArg1->u8;
+	v2->u8 = (unsigned char)aValue->u8;
 	}
 	}
 	return v1;
@@ -3884,13 +3884,13 @@ struct Umbra_Vector3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Umbra_Vector3ArrayScrap::Add(const Vector3& item)
+uint32_t Umbra_Vector3ArrayScrap::Add(const Vector3& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Vector3));
     if (index != (uint32_t)-1) {
-        new (&static_cast<Vector3*>(data)[index]) Vector3(item);
+        new (&static_cast<Vector3*>(data)[index]) Vector3(aValue);
     }
     return index;
 }
@@ -3905,13 +3905,13 @@ struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Umbra_Vector3Array::Add(const Vector3& item)
+uint32_t Umbra_Vector3Array::Add(const Vector3& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Vector3));
     if (index != (uint32_t)-1) {
-        new (&static_cast<Vector3*>(data)[index]) Vector3(item);
+        new (&static_cast<Vector3*>(data)[index]) Vector3(aValue);
     }
     return index;
 }
@@ -3935,13 +3935,13 @@ struct Container
 
 ObjectRecord* BSTObjectArena_Reserve_BSPreCulledObjects(Container* self);
 
-uint32_t Container::BSTObjectArena_Add_BSPreCulledObjects(const ObjectRecord* value)
+uint32_t Container::BSTObjectArena_Add_BSPreCulledObjects(const ObjectRecord* arElem)
 {
     ObjectRecord* slot = BSTObjectArena_Reserve_BSPreCulledObjects(this);
     if (slot)
     {
-        slot->pObj = value->pObj;
-        slot->second = value->second;
+        slot->pObj = arElem->pObj;
+        slot->second = arElem->second;
     }
     return count - 1;
 }
@@ -4068,13 +4068,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTSetKeyValuePolicy
 
@@ -4093,10 +4093,10 @@ public:
     void BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4119,12 +4119,12 @@ struct ElementArray
     BSTArrayBase base;
 };
 
-void ElementArray::BSTArray_Clear_CellVisibilityDataRecord(bool release)
+void ElementArray::BSTArray_Clear_CellVisibilityDataRecord(bool abFreeMemory)
 {
     if (allocator.data)
     {
         BSTArray_DestructItems_CellVisibilityDataRecord(0, base.size);
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -4151,7 +4151,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_MultiCellVisibilityData(bool freeMem) {
+void ScrapArr::BSTArray_Clear_MultiCellVisibilityData(bool abFreeMemory) {
     Elem16* p = data;
     if (p) {
         if (size) {
@@ -4164,7 +4164,7 @@ void ScrapArr::BSTArray_Clear_MultiCellVisibilityData(bool freeMem) {
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -4187,10 +4187,10 @@ public:
     void BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4215,15 +4215,15 @@ public:
 
 void Umbra_OcclusionBuffer_combine(void* dst, void* src) throw();
 
-void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_CombineResult(const BackgroundQuery* other)
+void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_CombineResult(const BackgroundQuery* arOtherQuery)
 {
-    Umbra_OcclusionBuffer_combine(pOcclusionBuffer, other->pOcclusionBuffer);
+    Umbra_OcclusionBuffer_combine(pOcclusionBuffer, arOtherQuery->pOcclusionBuffer);
     uint32_t* dst = pBitMask;
-    const uint32_t* src = other->pBitMask;
+    const uint32_t* src = arOtherQuery->pBitMask;
     for (int i = 0; i < (ObjectCount + 31) / 32; ++i)
         dst[i] |= src[i];
-    if (other->LastError)
-        LastError = other->LastError;
+    if (arOtherQuery->LastError)
+        LastError = arOtherQuery->LastError;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_CombineResult
 
@@ -4250,33 +4250,33 @@ struct Matrix4x4
 };
 
 // Copies a transform into a 4x4 form with rows 0 and 2 exchanged; rows get w = 0, the position w = 1.
-void BSPrecomputedVisibility_ConvertNiTransformToUmbra4x4(const NiTransform& source, Matrix4x4* target)
+void BSPrecomputedVisibility_ConvertNiTransformToUmbra4x4(const NiTransform& arTransform, Matrix4x4* arOUTMatrix)
 {
-    float x0 = source.rows[0].x;
-    float y0 = source.rows[0].y;
-    float z0 = source.rows[0].z;
-    float x1 = source.rows[1].x;
-    float y1 = source.rows[1].y;
-    float z1 = source.rows[1].z;
-    float x2 = source.rows[2].x;
-    float y2 = source.rows[2].y;
-    float z2 = source.rows[2].z;
-    target->rows[0].w = 0.0f;
-    target->rows[1].w = 0.0f;
-    target->rows[2].w = 0.0f;
-    target->rows[0].x = x2;
-    target->rows[0].y = y2;
-    target->rows[0].z = z2;
-    target->rows[1].x = x1;
-    target->rows[1].y = y1;
-    target->rows[1].z = z1;
-    target->rows[2].x = x0;
-    target->rows[2].y = y0;
-    target->rows[2].z = z0;
-    target->position.x = source.position.x;
-    target->position.y = source.position.y;
-    target->position.z = source.position.z;
-    target->position.w = 1.0f;
+    float x0 = arTransform.rows[0].x;
+    float y0 = arTransform.rows[0].y;
+    float z0 = arTransform.rows[0].z;
+    float x1 = arTransform.rows[1].x;
+    float y1 = arTransform.rows[1].y;
+    float z1 = arTransform.rows[1].z;
+    float x2 = arTransform.rows[2].x;
+    float y2 = arTransform.rows[2].y;
+    float z2 = arTransform.rows[2].z;
+    arOUTMatrix->rows[0].w = 0.0f;
+    arOUTMatrix->rows[1].w = 0.0f;
+    arOUTMatrix->rows[2].w = 0.0f;
+    arOUTMatrix->rows[0].x = x2;
+    arOUTMatrix->rows[0].y = y2;
+    arOUTMatrix->rows[0].z = z2;
+    arOUTMatrix->rows[1].x = x1;
+    arOUTMatrix->rows[1].y = y1;
+    arOUTMatrix->rows[1].z = z1;
+    arOUTMatrix->rows[2].x = x0;
+    arOUTMatrix->rows[2].y = y0;
+    arOUTMatrix->rows[2].z = z0;
+    arOUTMatrix->position.x = arTransform.position.x;
+    arOUTMatrix->position.y = arTransform.position.y;
+    arOUTMatrix->position.z = arTransform.position.z;
+    arOUTMatrix->position.w = 1.0f;
 
 }
 }   // namespace ns_BSPrecomputedVisibility_ConvertNiTransformToUmbra4x4
@@ -4291,12 +4291,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTSetKeyValuePolicy(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTSetKeyValuePolicy(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTSetKeyValuePolicy
 
@@ -4416,14 +4416,14 @@ struct Table {
     bool Find(const uint64_t* key, uint64_t* out);
 };
 
-bool Table::Find(const uint64_t* key, uint64_t* out) {
+bool Table::Find(const uint64_t* aKey, uint64_t* aValue) {
     uint32_t h;
-    BSCRC32_GenerateCRC_uint64(&h, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&h, *aKey, 0);
     Entry* found = 0;
     if (entries) {
         Entry* cur = &entries[h & (capacity - 1)];
         if (cur && cur->next) {
-            uint64_t k = *key;
+            uint64_t k = *aKey;
             do {
                 if (cur->val == k) {
                     found = cur;
@@ -4435,7 +4435,7 @@ bool Table::Find(const uint64_t* key, uint64_t* out) {
     }
     bool ok = (found != 0);
     if (ok) {
-        *out = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -4479,9 +4479,9 @@ struct Owner {
 };
 
 // src: reasoned name (hash-set membership test)
-bool ScatterSetContains(Owner* owner, const uint64_t& key)
+bool ScatterSetContains(Owner* owner, const uint64_t& arElem)
 {
-    return owner->table.find(key) ? true : false;
+    return owner->table.find(arElem) ? true : false;
 }
 }   // namespace ns_BSTSetBase_GetIsElement_NiAVObject
 
@@ -4502,14 +4502,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
+            HashEntry* entry = &apTable[table->freeOffset];
             if (entry->next == 0) {
                 result = entry;
             }
@@ -4542,12 +4542,12 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_NiAVObject_BSTSetKeyValuePolicy(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_NiAVObject_BSTSetKeyValuePolicy(Entry* apStart, Entry* apEnd)
 {
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
+    while (IsEmpty(apStart, apEnd)) {
+        ++apStart;
     }
-    return a_begin;
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_NiAVObject_BSTSetKeyValuePolicy
 
@@ -4574,13 +4574,13 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(vo
 
 // @f4 0x1427b57a0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
@@ -4589,9 +4589,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2(
 // @f4 0x1427b57c0
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy
 
@@ -4640,10 +4640,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 12);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 12);
 }
 }   // namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve
 
@@ -4685,9 +4685,9 @@ struct BSPrecomputedVisibility_CellVisibilityDataRecordArray : BSTArrayHeapAlloc
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPrecomputedVisibility_CellVisibilityDataRecordArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPrecomputedVisibility_CellVisibilityDataRecordArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSPrecomputedVisibility::CellVisibilityDataRecord) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSPrecomputedVisibility::CellVisibilityDataRecord) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSPrecomputedVisibility
 
@@ -4702,7 +4702,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy()
 // @f4 0x1427b5930
 namespace ns_BSTObjectArena_PageEnd_BSPreCulledObjects {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSPreCulledObjects(Obj* self) { return (Obj*)(self + 0x2000); }
+Obj* BSTObjectArena_PageEnd_BSPreCulledObjects(Obj* apPage) { return (Obj*)(apPage + 0x2000); }
 }   // namespace ns_BSTObjectArena_PageEnd_BSPreCulledObjects
 
 // @f4 0x1427b5940
@@ -4718,7 +4718,7 @@ struct BackgroundQuery {
     int ObjectCount;
 };
 
-extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(BackgroundQuery* self, void* other)
+extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(BackgroundQuery* self, void* arObjects)
 {
     uint32_t* bits = self->pBitMask;
     int i = 0;
@@ -4727,11 +4727,11 @@ extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(Backgrou
             int64_t word = (int64_t)i >> 5;
             uint32_t mask = 1U << (i & 0x1f);
             if (bits[word] & mask) {
-                int n = Umbra_IndexList_getSize(other);
-                Umbra_IndexList_setSize(other, n + 1);
-                int m = Umbra_IndexList_getSize(other);
+                int n = Umbra_IndexList_getSize(arObjects);
+                Umbra_IndexList_setSize(arObjects, n + 1);
+                int m = Umbra_IndexList_getSize(arObjects);
                 int64_t off = (int64_t)m * 4 - 4;
-                uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(other));
+                uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(arObjects));
                 *reinterpret_cast<int*>(arr + off) = i;
             }
             ++i;
@@ -4757,16 +4757,16 @@ int Umbra_Query_queryPortalVisibility(void* self, int mode, void* state, void* b
 
 int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
 {
-    uint8_t state[0x80];
+    uint8_t visibility[0x80];
     if (BSPrecomputedVisibility_DoorStateData_pDoors) {
         Umbra_Query_setGateStates(self, BSPrecomputedVisibility_DoorStateData_pDoors);
     }
-    Umbra_Visibility_ctor(state);
-    Umbra_Visibility_setOutputBuffer(state, *(void**)(self + 0x19208));
-    Umbra_Visibility_setOutputObjectMask(state, *(void**)(self + 0x19200));
+    Umbra_Visibility_ctor(visibility);
+    Umbra_Visibility_setOutputBuffer(visibility, *(void**)(self + 0x19208));
+    Umbra_Visibility_setOutputObjectMask(visibility, *(void**)(self + 0x19200));
     int mode = BSPrecomputedVisibility_bUseCameraBufferZone ? 2 : 0;
     float a = BSPrecomputedVisibility_bUseCameraZShift ? BSPrecomputedVisibility_fPreVisCameraZShift_uValue_str : BSPrecomputedVisibility_fUncertaintyDistance;
-    int result = Umbra_Query_queryPortalVisibility(self, mode, state, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
+    int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
     *(int*)(self + 0x19210) = result;
     return result;
 }
@@ -4878,14 +4878,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(TomeCollection* resource)
+void ReleaseReferencedResourceStorage(TomeCollection* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        BSPrecomputedVisibility_TomeCollection_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        BSPrecomputedVisibility_TomeCollection_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TomeCollection
@@ -4902,17 +4902,17 @@ struct BSTArray_Remove_BSPrecomputedVisibility_Array {
 void BSTArray_DestructItems_CellVisibilityDataRecord(BSTArray_Remove_BSPrecomputedVisibility_Array* array, uint32_t index, uint32_t count);
 
 // Destroys and removes a range of 16-byte elements, shifting the tail down.
-void BSTArray_Remove_BSPrecomputedVisibility(BSTArray_Remove_BSPrecomputedVisibility_Array* array, uint32_t index, uint32_t count)
+void BSTArray_Remove_BSPrecomputedVisibility(BSTArray_Remove_BSPrecomputedVisibility_Array* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == array->base.size) {
+    if (aiHowMany == array->base.size) {
         if (array->data) {
             BSTArray_DestructItems_CellVisibilityDataRecord(array, 0, array->base.size);
             array->base.size = 0;
         }
     } else {
-        BSTArray_DestructItems_CellVisibilityDataRecord(array, index, count);
-        array->base.MoveItems(array->data, index, index + count, array->base.size - index - count, 0x10);
-        array->base.size -= count;
+        BSTArray_DestructItems_CellVisibilityDataRecord(array, aiIndex, aiHowMany);
+        array->base.MoveItems(array->data, aiIndex, aiIndex + aiHowMany, array->base.size - aiIndex - aiHowMany, 0x10);
+        array->base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_Remove_BSPrecomputedVisibility
@@ -4921,10 +4921,10 @@ void BSTArray_Remove_BSPrecomputedVisibility(BSTArray_Remove_BSPrecomputedVisibi
 namespace ns_BSTScatterTableKernel_Remove_NiAVObject_BSTSetKeyValuePolicy {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTSetKeyValuePolicy(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTSetKeyValuePolicy(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_NiAVObject_BSTSetKeyValuePolicy
 
@@ -4948,13 +4948,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTSetBase_RemoveElement_NiAVObject(UnkOwner* owner, uint64_t* key)
+void BSTSetBase_RemoveElement_NiAVObject(UnkOwner* owner, uint64_t* arElem)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(table, table->unk20, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_NiAVObject
 
@@ -4974,12 +4974,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(HashTableOwner* owner, void* entries, uint32_t hash, const uint64_t* key, const RemoveTag& tag);
 
 // Hashes the key and erases its entry.  src: reasoned name
-void eraseEntry(HashTableOwner* owner, const uint64_t* key)
+void eraseEntry(HashTableOwner* owner, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     RemoveTag tag;
-    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(owner, owner->entries, hash, key, tag);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(owner, owner->entries, hash, aKey, tag);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_NiAVObject_BSTSetKeyValuePolicy
 
@@ -5038,11 +5038,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSPrecomputedVisibility(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSPrecomputedVisibility(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSPrecomputedVisibility
 
@@ -5082,12 +5082,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -5097,7 +5097,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTable
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -5106,7 +5106,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTable
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -5121,13 +5121,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
@@ -5224,9 +5224,9 @@ struct BitBuffer
     void BitBuffer_SetSize(int32_t count);
 };
 
-void BitBuffer::BitBuffer_SetSize(int32_t count)
+void BitBuffer::BitBuffer_SetSize(int32_t aSize)
 {
-    int32_t bytes = static_cast<int32_t>((static_cast<uint64_t>(count) + 3) >> 2);
+    int32_t bytes = static_cast<int32_t>((static_cast<uint64_t>(aSize) + 3) >> 2);
     if (bytes > CurrentBufferSize || !pBuffer)
     {
         if (pBuffer)
@@ -5245,9 +5245,9 @@ namespace ns_Umbra_OcclusionBuffer_isAABBVisible {
 int32_t Umbra_OcclusionBuffer_testAABBVisibility(void* a, void* b, void* c, void* d, void* e);
 
 // True when Umbra_OcclusionBuffer_testAABBVisibility with two null trailing arguments returns non-zero.
-bool Umbra_OcclusionBuffer_isAABBVisible(void* a, void* b, void* c)
+bool Umbra_OcclusionBuffer_isAABBVisible(void* a, void* mn, void* mx)
 {
-    return Umbra_OcclusionBuffer_testAABBVisibility(a, b, c, 0, 0) != 0;
+    return Umbra_OcclusionBuffer_testAABBVisibility(a, mn, mx, 0, 0) != 0;
 }
 }   // namespace ns_Umbra_OcclusionBuffer_isAABBVisible
 

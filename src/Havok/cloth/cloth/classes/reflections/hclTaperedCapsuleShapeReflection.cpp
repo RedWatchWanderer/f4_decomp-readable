@@ -22,12 +22,12 @@ struct Object
 
 extern unsigned char hclTaperedCapsuleShape_vftable[];
 
-void finishLoadedObjecthclTaperedCapsuleShape(Object* apArg1)
+void finishLoadedObjecthclTaperedCapsuleShape(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 3;
-        apArg1->m0 = hclTaperedCapsuleShape_vftable;
+        p->m10 = 3;
+        p->m0 = hclTaperedCapsuleShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclTaperedCapsuleShape
@@ -43,9 +43,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclTaperedCapsuleShape(Object* apArg1)
+void cleanupLoadedObjecthclTaperedCapsuleShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclTaperedCapsuleShape
 

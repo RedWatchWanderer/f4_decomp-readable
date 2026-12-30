@@ -456,20 +456,20 @@ public:
 // src: PC_PDB_2019 0x141efd960
 void hkcdPlanarCsgOperand::buildDanglingGeometry(bool split, bool negPart, hkcdPlanarSolid* cutoutSolid) {
     if (m_geometry && split) {
-        Polygons inside, boundary, outside, all;
-        m_geometry->getAllPolygons(all);
+        Polygons insidePolyIds, boundaryPolyIds, outsidePolyIds, originalPolyIds;
+        m_geometry->getAllPolygons(originalPolyIds);
         {
             hkcdPlanarGeometry& geometry = *m_geometry;
             hkcdPlanarSolid::ArrayMgr manager;
             manager.clear();
-            cutoutSolid->classifyPolygons(geometry, cutoutSolid->m_rootNodeId, all, inside, boundary, outside, manager);
+            cutoutSolid->classifyPolygons(geometry, cutoutSolid->m_rootNodeId, originalPolyIds, insidePolyIds, boundaryPolyIds, outsidePolyIds, manager);
         }
         if (negPart) {
-            hkAlgorithm::quickSort(outside.begin(), outside.getSize());
-            m_geometry->keepPolygons(outside);
+            hkAlgorithm::quickSort(outsidePolyIds.begin(), outsidePolyIds.getSize());
+            m_geometry->keepPolygons(outsidePolyIds);
         } else {
-            hkAlgorithm::quickSort(inside.begin(), inside.getSize());
-            m_geometry->keepPolygons(inside);
+            hkAlgorithm::quickSort(insidePolyIds.begin(), insidePolyIds.getSize());
+            m_geometry->keepPolygons(insidePolyIds);
         }
     }
 }
@@ -502,23 +502,23 @@ public:
     void buildFinalGeometry(hkRefPtr<hkcdPlanarGeometry> &result) const;
 };
 void hkcdPlanarCsgOperand::buildFinalGeometry(
-                   hkRefPtr<hkcdPlanarGeometry> &result) const {
+                   hkRefPtr<hkcdPlanarGeometry> &geomOut) const {
   if (!m_extraGeometry) {
-    result = m_geometry;
+    geomOut = m_geometry;
     return;
   }
-  result.setAndDontIncrementRefCount(
+  geomOut.setAndDontIncrementRefCount(
       new hkcdPlanarGeometry(const_cast<hkcdPlanarGeometryPlanesCollection *>(
                                  getPlanesCollection()),
                              0, 0));
-  PolygonIds polygons, added;
-  m_geometry->getAllPolygons(polygons);
-  result->appendGeometryPolygons(*m_geometry, polygons, false, added,
+  PolygonIds srcPolyIds, tmpPolyIds;
+  m_geometry->getAllPolygons(srcPolyIds);
+  geomOut->appendGeometryPolygons(*m_geometry, srcPolyIds, false, tmpPolyIds,
                                  0);
-  polygons.setSize(0);
-  m_extraGeometry->getAllPolygons(polygons);
-  result->appendGeometryPolygons(*m_extraGeometry, polygons, false,
-                                 added, 0);
+  srcPolyIds.setSize(0);
+  m_extraGeometry->getAllPolygons(srcPolyIds);
+  geomOut->appendGeometryPolygons(*m_extraGeometry, srcPolyIds, false,
+                                 tmpPolyIds, 0);
 }
 }   // namespace ns_hkcdPlanarCsgOperand_buildFinalGeometry
 
@@ -649,15 +649,15 @@ void hkcdPlanarCsgOperand::removeUnusedPlanes()
 	collectUsedPlaneIds(usedPlaneIds);
 
 	// Use a temporary copy while the planes are removed
-	PlanesCollection tempPlanes(*planes);
+	PlanesCollection oldPlanes(*planes);
 	planes->addReference();
-	setPlanesCollection(&tempPlanes, 0);
+	setPlanesCollection(&oldPlanes, 0);
 
 	// Remove the unused planes and remap
-	hkArray<int> remapTable;
+	hkArray<int> remappedPlanes;
 	usedPlaneIds.setNot(usedPlaneIds);
-	planes->removePlanes(usedPlaneIds, &remapTable);
-	setPlanesCollection(planes, remapTable.begin());
+	planes->removePlanes(usedPlaneIds, &remappedPlanes);
+	setPlanesCollection(planes, remappedPlanes.begin());
 	planes->removeReference();
 }
 }   // namespace ns_hkcdPlanarCsgOperand_removeUnusedPlanes
@@ -1838,21 +1838,21 @@ private:
     NodeHandle m_nodeId;
 };
 
-void hkcdPlanarSolid::classifyPolygons(hkcdPlanarGeometry& geometry,
-                                    const PolygonArray& polygonsA,
-                                    PolygonArray& polygonsB,
-                                    PolygonArray& polygonsC,
-                                    PolygonArray& polygonsD,
-                                    ArrayMgr* mgr) const
+void hkcdPlanarSolid::classifyPolygons(hkcdPlanarGeometry& polySoup,
+                                    const PolygonArray& polygonsIn,
+                                    PolygonArray& insidePieces,
+                                    PolygonArray& boundaryPieces,
+                                    PolygonArray& outsidePieces,
+                                    ArrayMgr* arrayMgr) const
 {
-    if (!mgr)
+    if (!arrayMgr)
     {
-        ArrayMgr localMgr;
-        classifyPolygons(geometry, m_nodeId, polygonsA, polygonsB, polygonsC, polygonsD, localMgr);
+        ArrayMgr localArrayMgr;
+        classifyPolygons(polySoup, m_nodeId, polygonsIn, insidePieces, boundaryPieces, outsidePieces, localArrayMgr);
     }
     else
     {
-        classifyPolygons(geometry, m_nodeId, polygonsA, polygonsB, polygonsC, polygonsD, *mgr);
+        classifyPolygons(polySoup, m_nodeId, polygonsIn, insidePieces, boundaryPieces, outsidePieces, *arrayMgr);
     }
 }
 }   // namespace ns_hkcdPlanarSolid_classifyPolygons_hkcdPlanarCsgOperand
@@ -1907,7 +1907,7 @@ namespace hkcdPlanarGeometryPrimitives
 {
 template <>
 void CollectionManager<hkcdConvexCellsCollection>::getUnusedCollection(
-    hkRefPtr<hkcdConvexCellsCollection>& collectionOut)
+    hkRefPtr<hkcdConvexCellsCollection>& collection)
 {
     EnterCriticalSection(&m_criticalSection);
 
@@ -1925,7 +1925,7 @@ void CollectionManager<hkcdConvexCellsCollection>::getUnusedCollection(
 
     if (m_currentCollection < 0 || m_collections[m_currentCollection]->getReferenceCount() > 1) {
         if (m_collections.getSize() > m_maxCollections) {
-            collectionOut.setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
+            collection.setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
             LeaveCriticalSection(&m_criticalSection);
             return;
         }
@@ -1935,9 +1935,9 @@ void CollectionManager<hkcdConvexCellsCollection>::getUnusedCollection(
         m_collections[m_currentCollection].setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
     }
 
-    collectionOut = m_collections[m_currentCollection];
+    collection = m_collections[m_currentCollection];
     LeaveCriticalSection(&m_criticalSection);
-    collectionOut->clear();
+    collection->clear();
 }
 }
 }   // namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdConvexCellsCollection

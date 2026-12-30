@@ -47,11 +47,11 @@ public:
     uint32_t top;
 };
 
-PathingCell::PathingCell(const Position* pos)
+PathingCell::PathingCell(const Position* arInfo)
     : CellBase()
 {
-    left = pos->x;
-    top = pos->y;
+    left = arInfo->x;
+    top = arInfo->y;
 }
 }   // namespace ns_PathingCell_ctor
 
@@ -119,12 +119,12 @@ struct BSPathingStreamWrite {
     virtual void VirtualSlot11(int value);
 };
 
-void PathingCell_Write(const PathingCell* cell, BSPathingStreamWrite& visitor) {
-    visitor.VirtualSlot11(cell->Info_WorldSpaceID);
+void PathingCell_Write(const PathingCell* cell, BSPathingStreamWrite& arStream) {
+    arStream.VirtualSlot11(cell->Info_WorldSpaceID);
     if (cell->Info_WorldSpaceID != 0) {
-        return visitor.VirtualSlot5(cell->Info_CellID);
+        return arStream.VirtualSlot5(cell->Info_CellID);
     }
-    return visitor.VirtualSlot11(cell->Info_CellID);
+    return arStream.VirtualSlot11(cell->Info_CellID);
 }
 }   // namespace ns_PathingCell_Write
 
@@ -185,11 +185,11 @@ inline uint32_t PathingMasterFileReadType()
 void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
 {
     bool none = false;
-    uint32_t worldID;
-    stream.ReadFormIDOrNone(&worldID, &none);
-    ids->Info_WorldSpaceID = worldID;
+    uint32_t id;
+    stream.ReadFormIDOrNone(&id, &none);
+    ids->Info_WorldSpaceID = id;
     uint32_t cellID;
-    if (!worldID && !none) {
+    if (!id && !none) {
         stream.ReadRawID(&cellID);
         const uint32_t masterType = PathingMasterFileReadType();
         if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
@@ -202,7 +202,7 @@ void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
     stream.ReadFormID(&cellID);
     ids->Info_iCellKey = cellID;
     const uint32_t masterType = PathingMasterFileReadType();
-    if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, worldID)) {
+    if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id)) {
         ids->Info_WorldSpaceID = 0;
     }
 }
@@ -593,9 +593,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingCell_lambda_c8697ea4_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PathingCell_lambda_c8697ea4_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -607,9 +607,9 @@ namespace ns_PathingCell_lambda_8f4dbfb6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PathingCell_lambda_8f4dbfb6_operator_call(void*, void** handle)
+bool PathingCell_lambda_8f4dbfb6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingCell_lambda_8f4dbfb6_operator_call
@@ -621,9 +621,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PathingCell_lambda_8f4dbfb6_helper_func_cdecl(void* const& item)
+bool PathingCell_lambda_8f4dbfb6_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingCell_lambda_8f4dbfb6_helper_func_cdecl
@@ -723,19 +723,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, entries);
@@ -744,7 +744,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -752,7 +752,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -771,12 +771,12 @@ void BSTScatterTableBase_Rehash_BSPathingCell(char* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell(char* map, unsigned int* key, void* value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_2(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(map, *(void**)(map + 0x618), hash, key, value, inserted))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_BSPathingCell(map);
     }
@@ -1246,7 +1246,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -1254,7 +1254,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable24* 
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -1380,9 +1380,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BSPathingCell(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSPathingCell(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingCell
@@ -1443,13 +1443,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTabl
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1459,7 +1459,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1468,7 +1468,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -1486,13 +1486,13 @@ void BSTScatterTableBase_Rehash_BSPathingCell(char* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2(char* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingCell(a_map);
 	}
 }

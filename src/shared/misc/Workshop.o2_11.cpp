@@ -92,19 +92,19 @@ void BuildMagPoints(TESObjectREFR& arRefr, const NiPoint3& arCurLoc, const NiPoi
     SetMagPoint(curPoint, arMagPointA[23], lo(0), mid(1));
     SetMagPoint(curPoint, arMagPointA[24], lo(0), lo(1));
     SetMagPoint(curPoint, arMagPointA[25], mid(0), mid(1));
-    NiTransform niTransf;
-    niTransf.m_fScale = 1.0f;
-    niTransf.m_Translate = arCurLoc;
-    niTransf.m_Rotate.FromEulerAnglesZXY(arCurRot.z, arCurRot.x, arCurRot.y);
-    hkTransformf hkTransf;
-    hkTransf.getColumn(0).m_quad = _mm_and_ps(_mm_load_ps(niTransf.m_Rotate.m_pEntry[0].m_pt), DirectX_g_XMMask3);
-    hkTransf.getColumn(1).m_quad = _mm_and_ps(_mm_load_ps(niTransf.m_Rotate.m_pEntry[1].m_pt), DirectX_g_XMMask3);
-    hkTransf.getColumn(2).m_quad = _mm_and_ps(_mm_load_ps(niTransf.m_Rotate.m_pEntry[2].m_pt), DirectX_g_XMMask3);
-    niTransf.m_fScale = 1.0f;
-    __m128 scaled = _mm_mul_ps(_mm_load_ps(&niTransf.m_Translate.x), vBS2HkScaleSC_Workshop);
-    _mm_store_si128(reinterpret_cast<__m128i*>(&hkTransf.getTranslation()),
+    NiTransform nitransf;
+    nitransf.m_fScale = 1.0f;
+    nitransf.m_Translate = arCurLoc;
+    nitransf.m_Rotate.FromEulerAnglesZXY(arCurRot.z, arCurRot.x, arCurRot.y);
+    hkTransformf hktransf;
+    hktransf.getColumn(0).m_quad = _mm_and_ps(_mm_load_ps(nitransf.m_Rotate.m_pEntry[0].m_pt), DirectX_g_XMMask3);
+    hktransf.getColumn(1).m_quad = _mm_and_ps(_mm_load_ps(nitransf.m_Rotate.m_pEntry[1].m_pt), DirectX_g_XMMask3);
+    hktransf.getColumn(2).m_quad = _mm_and_ps(_mm_load_ps(nitransf.m_Rotate.m_pEntry[2].m_pt), DirectX_g_XMMask3);
+    nitransf.m_fScale = 1.0f;
+    __m128 scaled = _mm_mul_ps(_mm_load_ps(&nitransf.m_Translate.x), vBS2HkScaleSC_Workshop);
+    _mm_store_si128(reinterpret_cast<__m128i*>(&hktransf.getTranslation()),
                     _mm_or_si128(_mm_castps_si128(scaled), DirectX_g_XMIdentityR3));
     for (unsigned i = 0; i < auiMagPointASize; ++i)
-        arMagPointA[i].setTransformedPos(hkTransf, arMagPointA[i]);
+        arMagPointA[i].setTransformedPos(hktransf, arMagPointA[i]);
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

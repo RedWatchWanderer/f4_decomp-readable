@@ -31,9 +31,9 @@ struct Manager {
 };
 
 extern Manager* pPlayer_2;
-bool nsStatsMenuUtils_ActorValueDamaged(Subject* a_subject)
+bool nsStatsMenuUtils_ActorValueDamaged(Subject* arActorValue)
 {
-    return fabsf(pPlayer_2->source.Unk01(a_subject)) <= 0.0001f;
+    return fabsf(pPlayer_2->source.Unk01(arActorValue)) <= 0.0001f;
 }
 }   // namespace ns_nsStatsMenuUtils_ActorValueDamaged
 

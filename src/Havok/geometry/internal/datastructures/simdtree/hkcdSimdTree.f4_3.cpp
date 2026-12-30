@@ -19,8 +19,8 @@ void hkcdSimdTree::runDiagnostics()
 {
     hkIntVector values;
     values.set(1, 2, 3, 4);
-    for (int test = 0; test < 16; ++test) {
-        const int mask = test & 15;
+    for (int type = 0; type < 16; ++type) {
+        const int mask = type & 15;
         hkVector4fComparison comp;
         comp.set(static_cast<hkVector4ComparisonMask::Mask>(mask));
 

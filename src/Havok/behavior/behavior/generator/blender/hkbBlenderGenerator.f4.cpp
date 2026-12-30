@@ -290,18 +290,18 @@ public:
 };
 
 // Copies the blender and makes its own copy of every child.  src: PC_PDB_2019 0x1418cb4b0
-hkbBlenderGenerator::hkbBlenderGenerator(const hkbBlenderGenerator& gen) :
-    hkbGenerator(gen), m_referencePoseWeightThreshold(gen.m_referencePoseWeightThreshold),
-    m_blendParameter(gen.m_blendParameter), m_minCyclicBlendParameter(gen.m_minCyclicBlendParameter),
-    m_maxCyclicBlendParameter(gen.m_maxCyclicBlendParameter), m_indexOfSyncMasterChild(gen.m_indexOfSyncMasterChild),
-    m_flags(gen.m_flags), m_subtractLastChild(gen.m_subtractLastChild), m_endIntervalWeight(0.0f),
+hkbBlenderGenerator::hkbBlenderGenerator(const hkbBlenderGenerator& blender) :
+    hkbGenerator(blender), m_referencePoseWeightThreshold(blender.m_referencePoseWeightThreshold),
+    m_blendParameter(blender.m_blendParameter), m_minCyclicBlendParameter(blender.m_minCyclicBlendParameter),
+    m_maxCyclicBlendParameter(blender.m_maxCyclicBlendParameter), m_indexOfSyncMasterChild(blender.m_indexOfSyncMasterChild),
+    m_flags(blender.m_flags), m_subtractLastChild(blender.m_subtractLastChild), m_endIntervalWeight(0.0f),
     m_numActiveChildren(0), m_beginIntervalIndex(0), m_endIntervalIndex(0), m_initSync(false),
     m_doSubtractiveBlend(false)
 {
-    const int numChildren = gen.m_children.getSize();
+    const int numChildren = blender.m_children.getSize();
     m_children.reserve(numChildren);
     for (int i = 0; i < numChildren; i++)
-        m_children.pushBack(new hkbBlenderGeneratorChild(*gen.m_children[i]));
+        m_children.pushBack(new hkbBlenderGeneratorChild(*blender.m_children[i]));
 }
 }   // namespace ns_hkbBlenderGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

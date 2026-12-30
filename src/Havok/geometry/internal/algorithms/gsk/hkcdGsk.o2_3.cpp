@@ -665,12 +665,12 @@ _done_ee:
 }
 
 // Q14: reduceDimension keeps the PDB case order and shared case labels, indexes the dropped vertex by the already reduced dimension of 2, uses the explicit XYZW mask, and splits the declaration and assignment of comp.
-hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& dimA, hkPadSpu<int>& dimB, hkVector4& supportOut, bool assumeStaticObjects )
+hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& dimA, hkPadSpu<int>& dimB, hkVector4& support, bool assumeStaticOjbects )
 {
 	while ( 1 )
 	{
 		hkSimdReal factor;
-		hkVector4 vertexA;
+		hkVector4 vertA;
 		hkVector4* vertsA;
 		hkVector4* vertsB;
 
@@ -678,20 +678,20 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 		{
 			case ( 1 << 3 ) | 1:
 			_case_point_point:
-				supportOut.setSub( m_verticesA[0], m_verticesBinA[0] );
+				support.setSub( m_verticesA[0], m_verticesBinA[0] );
 				goto _end;
 			case ( 1 << 3 ) | 2:
 			_case_point_edge:
-				dimB = process_point_edge<1>( m_verticesA, m_verticesBinA, dimB, &supportOut );
+				dimB = process_point_edge<1>( m_verticesA, m_verticesBinA, dimB, &support );
 				goto _end;
 			case ( 2 << 3 ) | 1:
 			_case_edge_point:
-				dimA = process_point_edge<-1>( m_verticesBinA, m_verticesA, dimA, &supportOut );
+				dimA = process_point_edge<-1>( m_verticesBinA, m_verticesA, dimA, &support );
 				goto _end;
 			case ( 1 << 3 ) | 3:
 			_case_point_triangle:
 			{
-				int mask = _checkTriangleBoundaries<1>( m_verticesA[0], m_verticesBinA, &supportOut );
+				int mask = _checkTriangleBoundaries<1>( m_verticesA[0], m_verticesBinA, &support );
 				if ( mask != hkVector4ComparisonMask::MASK_XYZ )
 				{
 					int CI = hkcdGskBase_maskToIndex[mask];
@@ -740,7 +740,7 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 			case ( 3 << 3 ) | 1:
 			_case_triangle_point:
 			{
-				int mask = _checkTriangleBoundaries<1>( m_verticesBinA[0], m_verticesA, &supportOut );
+				int mask = _checkTriangleBoundaries<1>( m_verticesBinA[0], m_verticesA, &support );
 				if ( mask != hkVector4ComparisonMask::MASK_XYZ )
 				{
 					int CI = hkcdGskBase_maskToIndex[mask];
@@ -795,8 +795,8 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 				vertsB = m_verticesBinA;
 			_process_edge_triangle:
 				{
-					NextCase nextCase = _processEdgeTriangle( vertsA, vertsB, m_lastDimB == 2, &supportOut );
-					switch ( nextCase )
+					NextCase nextcase = _processEdgeTriangle( vertsA, vertsB, m_lastDimB == 2, &support );
+					switch ( nextcase )
 					{
 						case NEXT_CASE_POINT:
 							if ( dimA == 2 )
@@ -827,9 +827,9 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 					hkVector4 edgeA; edgeA.setSub( a1, a0 );
 					hkVector4 edgeB; edgeB.setSub( b1, b0 );
 
-					supportOut.setCross( edgeA, edgeB );
-					hkVector4 planeA; planeA.setCross( supportOut, edgeA );
-					hkVector4 planeB; planeB.setCross( supportOut, edgeB );
+					support.setCross( edgeA, edgeB );
+					hkVector4 planeA; planeA.setCross( support, edgeA );
+					hkVector4 planeB; planeB.setCross( support, edgeB );
 
 					hkVector4 a0minusB0; a0minusB0.setSub( a0, b0 );
 					hkVector4 b1minusA0; b1minusA0.setSub( b1, a0 );
@@ -844,7 +844,7 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 						const hkSimdReal a = dots.getComponent<0>();
 						const hkSimdReal b = dots.getComponent<1>();
 						const hkSimdReal r = a / ( a + b );
-						supportOut.setFlipSign( supportOut, supportOut.dot<3>( a0minusB0 ) );
+						support.setFlipSign( support, support.dot<3>( a0minusB0 ) );
 						m_closestPointOnEdgeA.setInterpolate( a0, a1, r );
 						goto _end;
 					}
@@ -867,7 +867,7 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 							int result = hkcdClosestPointSegmentSegment( a0, edgeA, b0, edgeB, m_closestPointOnEdgeA, closestAminusClosestB, distanceSquared ).getMask();
 							if ( result == 0 )
 							{
-								supportOut.setFlipSign( supportOut, supportOut.dot<3>( a0minusB0 ) );
+								support.setFlipSign( support, support.dot<3>( a0minusB0 ) );
 								goto _end;
 							}
 							if ( result & 1 )
@@ -895,16 +895,16 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 				}
 			case ( 1 << 3 ) | 4:
 				factor = hkSimdReal::getConstant<HK_QUADREAL_1>();
-				vertexA = m_verticesA[0];
+				vertA = m_verticesA[0];
 				vertsB = m_verticesBinA;
 				goto _case_tetra;
 			case ( 4 << 3 ) | 1:
 				factor = hkSimdReal::getConstant<HK_QUADREAL_MINUS1>();
-				vertexA = m_verticesBinA[0];
+				vertA = m_verticesBinA[0];
 				vertsB = m_verticesA;
 			_case_tetra:
 			{
-				int maxIndex = findClosestTriangle( vertexA, vertsB, factor, assumeStaticObjects );
+				int maxIndex = findClosestTriangle( vertA, vertsB, factor, assumeStaticOjbects );
 				if ( maxIndex < 0 )
 				{
 					goto _penetration;

@@ -85,9 +85,9 @@ struct StructTypeInfo {
 
 uint64_t BSScript_ObjectTypeInfo_GetUserFlagValue(void* child);
 
-uint64_t StructTypeInfo::BSScript_StructTypeInfo_GetUserFlagValue(void* unused, bool force)
+uint64_t StructTypeInfo::BSScript_StructTypeInfo_GetUserFlagValue(void* asFlagName, bool abCheckValid)
 {
-    if (state == 3 || !force) {
+    if (state == 3 || !abCheckValid) {
         void* c = child;
         if (c)
             return BSScript_ObjectTypeInfo_GetUserFlagValue(c);
@@ -107,12 +107,12 @@ struct StructTypeInfo {
 bool BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(void* member, void* key, bool flag);
 
 // False when not in state 3 and the flag is set; otherwise asks BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint for the member at +0x40.
-bool StructTypeInfo::HasVariable(void* key, bool flag)
+bool StructTypeInfo::HasVariable(void* asName, bool abCheckValid)
 {
-    if (state != 3 && flag) {
+    if (state != 3 && abCheckValid) {
         return false;
     }
-    return BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(member, key, flag);
+    return BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(member, asName, abCheckValid);
 }
 }   // namespace ns_BSScript_StructTypeInfo_HasVariable
 
@@ -455,15 +455,15 @@ struct MapRecord
 
 // Looks the key up and returns the stride field of the record it names.
 // src: reasoned name
-uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* pKey, bool bSkip)
+uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* asName, bool abCheckValid)
 {
-    if (m_uiState == 3 || !bSkip)
+    if (m_uiState == 3 || !abCheckValid)
     {
         uint32_t uiHash;
-        BSCRC32_GenerateCRC_uint64(&uiHash, *pKey, 0);
+        BSCRC32_GenerateCRC_uint64(&uiHash, *asName, 0);
 
         MapEntry* pFound = 0;
-        if (FindEntry(this, uiHash, pKey, &pFound))
+        if (FindEntry(this, uiHash, asName, &pFound))
         {
             uint32_t uiIndex = pFound->m_uiIndex;
             if (uiIndex < m_uiArrayCount)
@@ -738,13 +738,13 @@ struct StructTypeInfo {
 };
 
 // The flag of entry index; false when out of range, or when "any" is set outside state 3.
-bool StructTypeInfo::GetVariableIsConst(uint32_t index, bool any)
+bool StructTypeInfo::GetVariableIsConst(uint32_t auiVarIndex, bool abCheckValid)
 {
-    if (state != 3 && any) {
+    if (state != 3 && abCheckValid) {
         return false;
     }
-    if (index < count) {
-        return entries[index].flag;
+    if (auiVarIndex < count) {
+        return entries[auiVarIndex].flag;
     }
     return false;
 }
@@ -762,17 +762,17 @@ struct StructTypeInfo {
     int unk68;
 };
 
-extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(StructTypeInfo* self, void* a, void* b, bool c)
+extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(StructTypeInfo* self, void* asName, void* asFlagName, bool abCheckValid)
 {
     int ebp = 0;
-    if (self->unk68 != 3 && c != 0) {
+    if (self->unk68 != 3 && abCheckValid != 0) {
         goto skip;
     }
     if (self->unk18 != nullptr) {
-        ebp = BSScript_ObjectTypeInfo_GetUserFlagValue(self->unk18, b, c);
+        ebp = BSScript_ObjectTypeInfo_GetUserFlagValue(self->unk18, asFlagName, abCheckValid);
     }
 skip:
-    int eax = BSScript_StructTypeInfo_GetVariableUserFlags(self, a, c);
+    int eax = BSScript_StructTypeInfo_GetVariableUserFlags(self, asName, abCheckValid);
     return (ebp & eax) != 0;
 }
 }   // namespace ns_BSScript_StructTypeInfo_VariableHasUserFlag
@@ -1351,11 +1351,11 @@ struct StructTypeInfo {
 };
 
 // True when the owner's entries hold value under key.
-bool StructTypeInfo::GetNameForVariable(const void* key, uint32_t value) {
-    bool found = false;
-    ValueFinder finder = { &found, &value, key };
+bool StructTypeInfo::GetNameForVariable(const void* arOutName, uint32_t auiMemberIndex) {
+    bool bretVal = false;
+    ValueFinder finder = { &bretVal, &auiMemberIndex, arOutName };
     BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0(entries, &finder);
-    return found;
+    return bretVal;
 }
 }   // namespace ns_BSScript_StructTypeInfo_GetNameForVariable
 
@@ -1507,11 +1507,11 @@ struct Context {
 void BSFixedString_operator_assign(void* result, void* item);
 
 // Records whether the value matches the key, copying the item into the result when it does; true while unmatched.
-bool BSScriptStructTypeInfo_lambda_a6bb97b0_operator_call(Context* context, void* item, int32_t value)
+bool BSScriptStructTypeInfo_lambda_a6bb97b0_operator_call(Context* context, void* asName, int32_t auiIndex)
 {
-    *context->matched = value == *context->key;
+    *context->matched = auiIndex == *context->key;
     if (*context->matched) {
-        BSFixedString_operator_assign(context->result, item);
+        BSFixedString_operator_assign(context->result, asName);
     }
     return *context->matched == 0;
 }
@@ -1592,27 +1592,27 @@ struct TypeConversionCursor
 	BSScript::Variable** m_cursor;
 };
 
-int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* a_arg)
+int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* aVar)
 {
 	unsigned int raw;
-	raw = a_arg->GetRawType();
+	raw = aVar->GetRawType();
 
-	uint32_t type = a_arg->m_tag.m_parts.m_type;
+	uint32_t type = aVar->m_tag.m_parts.m_type;
 	if (raw == BSScript::TypeInfo::kNone ||
-		(type = a_arg->GetType(),
+		(type = aVar->GetType(),
 		 ((type >= BSScript::TypeInfo::kObjectArray &&
 		   type <= BSScript::TypeInfo::kStructArray) ||
 		  (type >= BSScript::TypeInfo::kVarArray &&
-		   (a_arg->GetType() & 1) != 0) ||
+		   (aVar->GetType() & 1) != 0) ||
 		  raw == BSScript::TypeInfo::kObject ||
 		  (raw <= BSScript::TypeInfo::kStruct && raw >= BSScript::TypeInfo::kArray)) &&
-		 a_arg->m_value == 0))
+		 aVar->m_value == 0))
 	{
 		BSScript::Variable* dst;
 		dst = *a_cursor->m_cursor;
 		if (dst)
 		{
-			dst->m_tag.m_raw = a_arg->m_unk10;
+			dst->m_tag.m_raw = aVar->m_unk10;
 			dst->m_value = 0;
 		}
 	}
@@ -1624,7 +1624,7 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 			dst->m_tag.m_raw = 0;
 			dst->m_value = 0;
 			dst->m_tag.m_parts.m_type = BSScript::TypeInfo::kNone;
-			dst->Assign(*a_arg);
+			dst->Assign(*aVar);
 		}
 	}
 
@@ -1673,14 +1673,14 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(NameTable* table, NameOwner** owner);
 
 // src: BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable
-void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(NameOwner* self, NameOwner* other)
+void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(NameOwner* self, NameOwner* arRhs)
 {
-    if (self == other)
+    if (self == arRhs)
         return;
 
-    NameEntry* entry = other->table.entries;
+    NameEntry* entry = arRhs->table.entries;
     if (entry != 0) {
-        uint32_t count = other->table.count;
+        uint32_t count = arRhs->table.count;
         while (count > 0) {
             --count;
             if (entry->ptr10 != 0) {
@@ -1690,16 +1690,16 @@ void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(NameOwner* 
             }
             ++entry;
         }
-        ScrapHeap_Deallocate(other->table.heap, other->table.entries);
-        other->table.count = 0;
-        other->table.entries = 0;
+        ScrapHeap_Deallocate(arRhs->table.heap, arRhs->table.entries);
+        arRhs->table.count = 0;
+        arRhs->table.entries = 0;
     } else {
-        other->table.count = 0;
+        arRhs->table.count = 0;
     }
 
-    other->table.unk10 = 0;
-    other->table.unk14 = 0;
-    NameOwner* source = other;
+    arRhs->table.unk10 = 0;
+    arRhs->table.unk14 = 0;
+    NameOwner* source = arRhs;
     BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(&self->table, &source);
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable
@@ -1795,7 +1795,7 @@ static inline void VisitEntry(VisitState* state, HashEntry* current, uint64_t* v
 }
 
 // Walks the occupied entries of a table, visiting each one.
-void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(HashTable* table, VisitOwner** ownerRef) {
+void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(HashTable* table, VisitOwner** aFunctor) {
     HashEntry* last = 0;
     HashEntry* current = 0;
     HashEntry* end = 0;
@@ -1810,7 +1810,7 @@ void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatt
         last = table->entries + table->capacity;
     }
     while (current != last) {
-        VisitEntry(&(*ownerRef)->state, current, &current->value);
+        VisitEntry(&(*aFunctor)->state, current, &current->value);
         do {
             ++current;
         } while (current < end && current->link == 0);
@@ -1947,14 +1947,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_GetAt_BSFixedString_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_GetAt_BSFixedString_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
 {
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2004,19 +2004,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x14271acb0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const uint32_t* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == key->pData) {
-                    cur->value = *value;
+                if (cur->key.pData == aKey->pData) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -2029,7 +2029,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2037,7 +2037,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(entry, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -2055,12 +2055,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSFixedString_uint(table);
     }
 }
@@ -2137,16 +2137,16 @@ struct StructVar
 };
 
 // Constructor, written out by hand; the value is passed by value and destroyed here.
-StructVar* StructVar::BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name)
+StructVar* StructVar::BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& aType, uint32_t auiUserFlags, bool abIsConst, Variable* aInitialValue, const BSFixedString& asDocString)
 {
     this->value.type.TypeInfo::TypeInfo(0);
     this->value.value = 0;
-    this->value.BSScript_Variable_Assign(value);
-    this->VarType = owner;
-    BSFixedString_ctor_2(&this->sDocString, name);
-    this->uiUserFlags = index;
-    this->bIsConst = flag;
-    value->BSScript_Variable_Cleanup();
+    this->value.BSScript_Variable_Assign(aInitialValue);
+    this->VarType = aType;
+    BSFixedString_ctor_2(&this->sDocString, asDocString);
+    this->uiUserFlags = auiUserFlags;
+    this->bIsConst = abIsConst;
+    aInitialValue->BSScript_Variable_Cleanup();
     return this;
 }
 }   // namespace ns_BSScript_StructTypeInfo_StructVar_ctor_TypeInfo
@@ -2308,7 +2308,7 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Array* a, StructVar* value)
+uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Array* a, StructVar* amValue)
 {
     Functor functor;
     functor.allocator = a;
@@ -2324,11 +2324,11 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
         *(void**)var = 0;
         *(void**)((uint8_t*)var + 8) = 0;
         *(uint32_t*)var = 0;
-        BSScript_Variable_Assign(var, &value->value);
-        item->unk10 = value->unk10;
-        BSFixedString_ctor_2(&item->name, &value->name);
-        item->unk20 = value->unk20;
-        item->unk24 = value->unk24;
+        BSScript_Variable_Assign(var, &amValue->value);
+        item->unk10 = amValue->unk10;
+        BSFixedString_ctor_2(&item->name, &amValue->name);
+        item->unk20 = amValue->unk20;
+        item->unk24 = amValue->unk24;
     }
     return index;
 }
@@ -2383,7 +2383,7 @@ struct ScriptEntryArray
     void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Clear(bool releaseStorage);
 };
 
-void ScriptEntryArray::BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Clear(bool releaseStorage)
+void ScriptEntryArray::BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     ScriptEntry* entry = entries;
     if (entry)
@@ -2399,7 +2399,7 @@ void ScriptEntryArray::BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAl
             }
             while (--remaining);
         }
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(this);
         count = 0;
     }
@@ -2428,7 +2428,7 @@ struct Elem {
     void* unk10;
 };
 
-extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSFixedString_uint(Cls* self, uint8_t flag)
+extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSFixedString_uint(Cls* self, uint8_t abFreeMemory)
 {
     Elem* elem = static_cast<Elem*>(self->unk20);
     uint32_t result = 0;
@@ -2445,7 +2445,7 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSFixedString_uint(Cls* self, 
                 elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x18);
             } while (n != 0);
         }
-        if (flag != 0) {
+        if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->unk18, self->unk20);
             self->count = 0;
             self->unk20 = nullptr;
@@ -2484,13 +2484,13 @@ struct ScriptEntryArray
     void BSTArray_DestructItems_StructTypeInfo(uint32_t start, uint32_t count);
 };
 
-void ScriptEntryArray::BSTArray_DestructItems_StructTypeInfo(uint32_t start, uint32_t count)
+void ScriptEntryArray::BSTArray_DestructItems_StructTypeInfo(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ScriptEntry* entry = entries + start;
-    if (!count)
+    ScriptEntry* entry = entries + aiStartIndex;
+    if (!aiCount)
         return;
 
-    size_t remaining = count;
+    size_t remaining = aiCount;
     do
     {
         BSFixedString_dtor(&entry->name);
@@ -2512,14 +2512,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocator(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocator(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
 {
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2566,9 +2566,9 @@ struct ScatterTable {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
+bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
 {
-    return table->find(key) ? true : false;
+    return table->find(aKey) ? true : false;
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint
 
@@ -2596,13 +2596,13 @@ struct HashMap
 };
 
 // Allocates the first bucket block, sized to the next power of two that holds count entries.
-void HashMap::BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo(uint32_t count)
+void HashMap::BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo(uint32_t auiSize)
 {
-    if (count && !entries && !capacity)
+    if (auiSize && !entries && !capacity)
     {
         uint32_t newCapacity = 1;
         uint32_t shiftsLeft = 31;
-        while (newCapacity < count && shiftsLeft--)
+        while (newCapacity < auiSize && shiftsLeft--)
             newCapacity *= 2;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2634,11 +2634,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_StructTypeInfo(uint32_t count)
+void Array::BSTArray_SetAllocSize_StructTypeInfo(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
 }
 }   // namespace ns_BSTArray_SetAllocSize_StructTypeInfo
 
@@ -2648,13 +2648,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSFixedString_uint(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator

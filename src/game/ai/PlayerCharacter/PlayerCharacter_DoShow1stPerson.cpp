@@ -373,10 +373,10 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
         BSSoundHandle voice;
         FirstThirdPersonSwitch::Event toFirst;
         FirstThirdPersonSwitch::Event toThird;
-    } change;
-    change.voice = *AIProcess_GetSoundHandle(pCurrentProcess, 0);
-    if (BSSoundHandle_IsValid(&change.voice))
-        ActorSounds_ApplyVoiceEffects(this, &change.voice, abFirstPerson);
+    } hplayerVoice;
+    hplayerVoice.voice = *AIProcess_GetSoundHandle(pCurrentProcess, 0);
+    if (BSSoundHandle_IsValid(&hplayerVoice.voice))
+        ActorSounds_ApplyVoiceEffects(this, &hplayerVoice.voice, abFirstPerson);
 
     ItemResult kResult;
     EquippedItemFunctor kItemFunctor;
@@ -414,15 +414,15 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     {
         if (abFirstPerson)
         {
-            change.toFirst.eWas = FirstThirdPersonSwitch::kThirdPerson;
-            change.toFirst.eIs = FirstThirdPersonSwitch::kFirstPerson;
-            BSTEventSource_FirstThirdPersonSwitch_Event_Notify(FirstThirdPersonSwitch_QEventSource(), &change.toFirst);
+            hplayerVoice.toFirst.eWas = FirstThirdPersonSwitch::kThirdPerson;
+            hplayerVoice.toFirst.eIs = FirstThirdPersonSwitch::kFirstPerson;
+            BSTEventSource_FirstThirdPersonSwitch_Event_Notify(FirstThirdPersonSwitch_QEventSource(), &hplayerVoice.toFirst);
         }
         else
         {
-            change.toThird.eWas = FirstThirdPersonSwitch::kFirstPerson;
-            change.toThird.eIs = FirstThirdPersonSwitch::kThirdPerson;
-            BSTEventSource_FirstThirdPersonSwitch_Event_Notify(FirstThirdPersonSwitch_QEventSource(), &change.toThird);
+            hplayerVoice.toThird.eWas = FirstThirdPersonSwitch::kFirstPerson;
+            hplayerVoice.toThird.eIs = FirstThirdPersonSwitch::kThirdPerson;
+            BSTEventSource_FirstThirdPersonSwitch_Event_Notify(FirstThirdPersonSwitch_QEventSource(), &hplayerVoice.toThird);
         }
 
         bool bReloading = nGunState == 4;   // src: reasoned (nGunState 4 = reloading)

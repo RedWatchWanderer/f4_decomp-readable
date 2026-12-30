@@ -68,10 +68,10 @@ namespace ns_SlowTimeEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SlowTimeEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SlowTimeEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SlowTimeEffect_lambda_3917b636_operator_call
@@ -89,10 +89,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SlowTimeEffect_lambda_4b841932_operator_call(void* context, Entry** item)
+bool SlowTimeEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -271,11 +271,11 @@ struct SlowTimeEffect
     bool          flag;  // 0x14
 };
 
-int SlowTimeEffect::SlowTimeEffect_ProcessEvent(const MenuOpenCloseEvent* event)
+int SlowTimeEffect::SlowTimeEffect_ProcessEvent(const MenuOpenCloseEvent* arEvent)
 {
-    if (event->MenuName == *InterfaceStrings_QVATSMenu(this, event))
+    if (arEvent->MenuName == *InterfaceStrings_QVATSMenu(this, arEvent))
     {
-        bool f = event->bOpening;
+        bool f = arEvent->bOpening;
         flag = f;
         _InterlockedExchange(&state, f ? 1 : 2);
     }
@@ -341,11 +341,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c83390
-void SlowTimeEffect::SaveGame(BGSSaveFormBuffer* buffer) const
+void SlowTimeEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    ScriptEffect::SaveGame(buffer);
-    const long change = pendingMenuChange;
-    buffer->SaveData(&change, sizeof(change));
+    ScriptEffect::SaveGame(apSaveGameBuffer);
+    const long uistatus = pendingMenuChange;
+    apSaveGameBuffer->SaveData(&uistatus, sizeof(uistatus));
 }
 }   // namespace ns_SlowTimeEffect_SaveGame
 
@@ -440,12 +440,12 @@ void ScriptEffect_Start(SlowTimeEffect* state);
 void SlowTimeEffect_Start(SlowTimeEffect* state)
 {
     float scale = fVATSPlayerMagicTimeSlowdownMult_uValue_str;
-    BGSObjectInstance data;
+    BGSObjectInstance instance;
 
-    BGSObjectInstance_ctor_TESForm(&data, state->pSpell, 0);
+    BGSObjectInstance_ctor_TESForm(&instance, state->pSpell, 0);
 
     void* ptr = MagicTarget_GetTargetAsActor(state->pTarget);
-    BGSEntryPoint_HandleEntryPoint(0x46, ptr, &data, &scale);
+    BGSEntryPoint_HandleEntryPoint(0x46, ptr, &instance, &scale);
 
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
     float adjustment = ActiveEffect_GetMagnitude(state);
@@ -457,7 +457,7 @@ void SlowTimeEffect_Start(SlowTimeEffect* state)
     BSSoundHandle_Play(state->effect);
     ScriptEffect_Start(state);
 
-    TBO_InstanceData* handle = data.spInstanceData;
+    TBO_InstanceData* handle = instance.spInstanceData;
     if (handle && _InterlockedDecrement(&handle->uiRefCount) == 0)
         handle->unk00(1);
 }
@@ -509,9 +509,9 @@ void SlowTimeEffect::Finish()
     loopSound.Stop();
     loopSound.Release(true);
     BSTSingletonSDMBase_pinstanceS_VATS->VATS_SetMagicTimeSlowdown(0.0f, real_3f800000);
-    BSSoundHandle sound;
-    BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(sound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
-    sound.BSSoundHandle_Play();
+    BSSoundHandle finishSound;
+    BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(finishSound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
+    finishSound.BSSoundHandle_Play();
     ScriptEffect_Finish();
 }
 }   // namespace ns_SlowTimeEffect_Finish
@@ -532,10 +532,10 @@ namespace ns_SlowTimeEffect_lambda_4e2609c4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SlowTimeEffect_lambda_4e2609c4_operator_call(unsigned int* apValue, void** appObject)
+bool SlowTimeEffect_lambda_4e2609c4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SlowTimeEffect_lambda_4e2609c4_operator_call
@@ -546,9 +546,9 @@ namespace ns_SlowTimeEffect_lambda_ec4fa2f9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SlowTimeEffect_lambda_ec4fa2f9_operator_call(void*, void** handle)
+bool SlowTimeEffect_lambda_ec4fa2f9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SlowTimeEffect_lambda_ec4fa2f9_operator_call
@@ -562,9 +562,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool SlowTimeEffect_lambda_ec4fa2f9_helper_func_cdecl(EventSink* sink)
+bool SlowTimeEffect_lambda_ec4fa2f9_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SlowTimeEffect_lambda_ec4fa2f9_helper_func_cdecl
@@ -582,10 +582,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SlowTimeEffect_lambda_8e8e7bec_operator_call(void* context, Entry** item)
+bool SlowTimeEffect_lambda_8e8e7bec_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -652,15 +652,15 @@ struct Object
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
-unsigned char TargetIsPlayer(Object* apThis)
+unsigned char TargetIsPlayer(Object* arArgs)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = arArgs->u0;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
 	if (targetAsActor)
 	{
-	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(apThis->u0);
+	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(arArgs->u0);
 	unsigned __int64 v1 = r1;
 	if (v1 == TESObjectREFR_pPlayerRefr)
 	{

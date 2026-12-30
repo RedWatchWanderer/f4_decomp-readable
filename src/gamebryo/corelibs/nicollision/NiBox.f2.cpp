@@ -122,53 +122,53 @@ public:
 };
 
 // src: assigned symbol
-void NiBox::CreateFromData(unsigned short pointCount, const NiPoint3* points)
+void NiBox::CreateFromData(unsigned short usQuantity, const NiPoint3* pkVertex)
 {
-    NiPoint3 maximum = points[0];
+    NiPoint3 maximum = pkVertex[0];
     NiPoint3 minimum = maximum;
-    center = points[0];
+    center = pkVertex[0];
 
-    for (unsigned short i = 1; i < pointCount; ++i) {
-        center += points[i];
-        if (points[i].x < minimum.x)
-            minimum.x = points[i].x;
-        else if (points[i].x > maximum.x)
-            maximum.x = points[i].x;
-        if (points[i].y < minimum.y)
-            minimum.y = points[i].y;
-        else if (points[i].y > maximum.y)
-            maximum.y = points[i].y;
-        if (points[i].z < minimum.z)
-            minimum.z = points[i].z;
-        else if (points[i].z > maximum.z)
-            maximum.z = points[i].z;
+    for (unsigned short i = 1; i < usQuantity; ++i) {
+        center += pkVertex[i];
+        if (pkVertex[i].x < minimum.x)
+            minimum.x = pkVertex[i].x;
+        else if (pkVertex[i].x > maximum.x)
+            maximum.x = pkVertex[i].x;
+        if (pkVertex[i].y < minimum.y)
+            minimum.y = pkVertex[i].y;
+        else if (pkVertex[i].y > maximum.y)
+            maximum.y = pkVertex[i].y;
+        if (pkVertex[i].z < minimum.z)
+            minimum.z = pkVertex[i].z;
+        else if (pkVertex[i].z > maximum.z)
+            maximum.z = pkVertex[i].z;
     }
-    center *= 1.0f / pointCount;
+    center *= 1.0f / usQuantity;
 
     if (minimum.x != maximum.x && minimum.y != maximum.y && minimum.z != maximum.z) {
-        float eigenvalues[3];
-        NiMatrix3 covariance = NiMatrix3_ZERO;
+        float afEigenvalue[3];
+        NiMatrix3 kCovar = NiMatrix3_ZERO;
         // Accumulate the center's outer product once per point.
-        for (unsigned short i = 0; i < pointCount; ++i) {
+        for (unsigned short i = 0; i < usQuantity; ++i) {
             const NiPoint3 sample = center;
-            covariance.entry[0][0] += sample.x * sample.x;
-            covariance.entry[1][0] += sample.x * sample.y;
-            covariance.entry[2][0] += sample.x * sample.z;
-            covariance.entry[1][1] += sample.y * sample.y;
-            covariance.entry[2][1] += sample.y * sample.z;
-            covariance.entry[2][2] += sample.z * sample.z;
+            kCovar.entry[0][0] += sample.x * sample.x;
+            kCovar.entry[1][0] += sample.x * sample.y;
+            kCovar.entry[2][0] += sample.x * sample.z;
+            kCovar.entry[1][1] += sample.y * sample.y;
+            kCovar.entry[2][1] += sample.y * sample.z;
+            kCovar.entry[2][2] += sample.z * sample.z;
         }
-        covariance.entry[0][1] = covariance.entry[1][0];
-        covariance.entry[0][2] = covariance.entry[2][0];
-        covariance.entry[1][2] = covariance.entry[2][1];
+        kCovar.entry[0][1] = kCovar.entry[1][0];
+        kCovar.entry[0][2] = kCovar.entry[2][0];
+        kCovar.entry[1][2] = kCovar.entry[2][1];
 
-        covariance.EigenSolveSymmetric(eigenvalues, axes);
+        kCovar.EigenSolveSymmetric(afEigenvalue, axes);
 
         // Seed the ranges with the first offset before projecting the remaining points.
-        NiPoint3 minimumProjection = points[0] - center;
+        NiPoint3 minimumProjection = pkVertex[0] - center;
         NiPoint3 maximumProjection = minimumProjection;
-        for (unsigned short i = 1; i < pointCount; ++i) {
-            const NiPoint3 offset = points[i] - center;
+        for (unsigned short i = 1; i < usQuantity; ++i) {
+            const NiPoint3 offset = pkVertex[i] - center;
             const float projectionX = offset.Dot(axes[0]);
             if (projectionX < minimumProjection.x)
                 minimumProjection.x = projectionX;

@@ -62,33 +62,33 @@ protected:
 
 extern float Actor_GetLooking(const Actor* a_actor);
 
-bool MagicCaster::FireProjectile(EffectItem* a_item, const NiPoint3& a_origin, const bhkPickData* a_pickData)
+bool MagicCaster::FireProjectile(EffectItem* apEffect, const NiPoint3& arOrigin, const bhkPickData* apPickData)
 {
-    Actor* actor = nullptr;
-    TESObjectREFR* refr = GetCasterStats(actor);
+    Actor* pcasterActor = nullptr;
+    TESObjectREFR* refr = GetCasterStats(pcasterActor);
     CombatController* combat = nullptr;
     float heading;
     float pitch;
-    if (actor) {
-        combat = actor->pCombatController;
-        heading = (*(float(**)(Actor*))(*(unsigned __int64*)actor + 0x638))(actor);
-        pitch = Actor_GetLooking(actor);
+    if (pcasterActor) {
+        combat = pcasterActor->pCombatController;
+        heading = (*(float(**)(Actor*))(*(unsigned __int64*)pcasterActor + 0x638))(pcasterActor);
+        pitch = Actor_GetLooking(pcasterActor);
     } else {
         heading = refr->data.Angle.z;
         pitch = refr->data.Angle.x;
     }
 
     EffectSetting* setting;
-    return a_item &&
-           (!a_pickData || TestProjectilePlacement(*a_item, *a_pickData)) &&
-           ((setting = a_item->effectSetting),
+    return apEffect &&
+           (!apPickData || TestProjectilePlacement(*apEffect, *apPickData)) &&
+           ((setting = apEffect->effectSetting),
             FireProjectile(
                 setting->GetProjectile(IsDualCasting()),
                 refr,
                 combat,
-                a_origin,
+                arOrigin,
                 heading,
                 pitch,
-                a_item->GetArea(),
-                a_pickData));
+                apEffect->GetArea(),
+                apPickData));
 }

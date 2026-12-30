@@ -45,12 +45,12 @@ void BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer
     uint8_t v1;
     uint8_t *v2;
     float home_8;
-    int64_t s18 [2];
+    int64_t requestStream [2];
 
-    PathingStreamLoadGame_ctor((uint8_t *)s18,apLoadGameBuffer);
-    ((::BSPathingLocation *)((uint8_t *)(self + 0x18)))->Read(*(::BSPathingStreamRead *)(s18));
-    (*(vfunc_t *)(*(vfunc_t **)(s18[0] + 0x68)))(s18,self + 0xa0);
-    (*(vfunc_t *)(*(vfunc_t **)(s18[0] + 0x68)))(s18,self + 0xb8);
+    PathingStreamLoadGame_ctor((uint8_t *)requestStream,apLoadGameBuffer);
+    ((::BSPathingLocation *)((uint8_t *)(self + 0x18)))->Read(*(::BSPathingStreamRead *)(requestStream));
+    (*(vfunc_t *)(*(vfunc_t **)(requestStream[0] + 0x68)))(requestStream,self + 0xa0);
+    (*(vfunc_t *)(*(vfunc_t **)(requestStream[0] + 0x68)))(requestStream,self + 0xb8);
     if (((fields::BGSProcedureRangeExecState *)self)->eState - 1U <= 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -85,6 +85,6 @@ void BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (apLoadGameBuffer, (uint8_t *)(self + 0x9c));
     ((::BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xf2), 1, 1);
     ((::BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xf3), 1, 1);
-    PathingStreamLoadGame_dtor((uint8_t *)s18);
+    PathingStreamLoadGame_dtor((uint8_t *)requestStream);
     return;
 }

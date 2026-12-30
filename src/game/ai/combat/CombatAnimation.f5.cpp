@@ -49,8 +49,8 @@ public:
     CombatMovementAnimation(Actor* actor,ANIM anim,const NiPoint3& movement);
 };
 // src: PC_PDB_2019 0x140ffa890
-CombatMovementAnimation::CombatMovementAnimation(Actor* actor,ANIM anim,const NiPoint3& movement)
-    :CombatAnimation(actor,anim,ActionInput::Data()),MovementVector(movement) {
+CombatMovementAnimation::CombatMovementAnimation(Actor* apActor,ANIM aeAnim,const NiPoint3& arMovementVector)
+    :CombatAnimation(apActor,aeAnim,ActionInput::Data()),MovementVector(arMovementVector) {
     NiPoint3* vector=&MovementVector;
     fMovementDistance=vector->UnitizeGetLength();
     float direction=0;

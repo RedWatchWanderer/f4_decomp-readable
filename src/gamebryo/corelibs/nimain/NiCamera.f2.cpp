@@ -22,7 +22,7 @@
 // @f4 0x141bac250
 // src: FO3 base-plus-float equality reference; target helper and eleven scalar comparison offsets/order recovered independently.
 struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;float field160;float field164;float field168;float field16c;float field170;float field174;float field178;float field17c;float field180;float field184;float field188;float field18c;float field190;float field194;bool NiAVObject_IsEqual(Object*);bool NiCamera_IsEqual(Object*);};
-bool Object::NiCamera_IsEqual(Object* other){if(!NiAVObject_IsEqual(other))return false;if(field160==other->field160&&field164==other->field164&&field168==other->field168&&field16c==other->field16c&&field170==other->field170&&field174==other->field174&&field184==other->field184&&field188==other->field188&&field18c==other->field18c&&field190==other->field190&&field194==other->field194)return true;return false;}
+bool Object::NiCamera_IsEqual(Object* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;if(field160==pkObject->field160&&field164==pkObject->field164&&field168==pkObject->field168&&field16c==pkObject->field16c&&field170==pkObject->field170&&field174==pkObject->field174&&field184==pkObject->field184&&field188==pkObject->field188&&field18c==pkObject->field18c&&field190==pkObject->field190&&field194==pkObject->field194)return true;return false;}
 
 // @f4 0x141bac740
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -213,11 +213,11 @@ struct CameraProjection {
     bool orthographic;
 };
 
-void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBound& bound,
-                   CameraPoint& lower, CameraPoint& upper, float tolerance)
+void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBound& kSBound,
+                   CameraPoint& kMinBound, CameraPoint& kMaxBound, float fZeroTolerance)
 {
-    const float radius = bound.m_fRadius;
-    const CameraPoint center = bound.m_kCenter;
+    const float radius = kSBound.m_fRadius;
+    const CameraPoint center = kSBound.m_kCenter;
     const CameraPoint delta = center - camera.translation;
     const float nearDepth = camera.nearDepth;
     const float reciprocal = 1.0f / (camera.farDepth - nearDepth);
@@ -225,11 +225,11 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
     camera.forward.direction(forward);
     const float depth = delta.dot(forward) - nearDepth;
     if (camera.orthographic) {
-        lower.z = 0.0f;
-        upper.z = 0.0f;
+        kMinBound.z = 0.0f;
+        kMaxBound.z = 0.0f;
     } else {
-        lower.z = (depth - radius) * reciprocal;
-        upper.z = (depth + radius) * reciprocal;
+        kMinBound.z = (depth - radius) * reciprocal;
+        kMaxBound.z = (depth + radius) * reciprocal;
     }
 
     auto clip = [](float& low, float& high, float minimum) {
@@ -247,7 +247,7 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
     };
     auto project = [&](const CameraPoint& point, unsigned row, float& screen) {
         float w = camera.matrix[3].evaluate(point);
-        if (w > tolerance) {
+        if (w > fZeroTolerance) {
             screen = camera.matrix[row].evaluate(point) / w;
             return true;
         }
@@ -256,22 +256,22 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
     CameraPoint horizontal;
     camera.right.direction(horizontal);
     horizontal *= radius;
-    if (project(center - horizontal, 0, lower.x) &&
-        project(center + horizontal, 0, upper.x)) {
+    if (project(center - horizontal, 0, kMinBound.x) &&
+        project(center + horizontal, 0, kMaxBound.x)) {
         CameraPoint vertical;
         camera.up.direction(vertical);
         vertical *= radius;
-        if (project(center - vertical, 1, lower.y) &&
-            project(center + vertical, 1, upper.y)) {
-            clip(lower.x, upper.x, -1.0f);
-            clip(lower.y, upper.y, -1.0f);
-            clip(lower.z, upper.z, 0.0f);
+        if (project(center - vertical, 1, kMinBound.y) &&
+            project(center + vertical, 1, kMaxBound.y)) {
+            clip(kMinBound.x, kMaxBound.x, -1.0f);
+            clip(kMinBound.y, kMaxBound.y, -1.0f);
+            clip(kMinBound.z, kMaxBound.z, 0.0f);
             return;
         }
     }
-    lower.x = lower.y = -1.0f;
-    upper.y = upper.x = 1.0f;
-    clip(lower.z, upper.z, 0.0f);
+    kMinBound.x = kMinBound.y = -1.0f;
+    kMaxBound.y = kMaxBound.x = 1.0f;
+    clip(kMinBound.z, kMaxBound.z, 0.0f);
 }
 
 // @f4 0x142aef060

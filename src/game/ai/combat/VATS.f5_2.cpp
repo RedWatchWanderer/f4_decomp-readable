@@ -876,7 +876,7 @@ void VATS::Update() {
     NiPointer<Actor>& attacker = vats->attacker;
     if (!attacker)
         return;
-    CommandPtr current;
+    CommandPtr spcurrentCommand;
     bool closeMenu = false;
     const bool playbackInput = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x800);
     const float normalTime = real_3f800000;
@@ -938,13 +938,13 @@ void VATS::Update() {
                     command->target = vats->target->GetHandle();
                     command->fireShots = 1;
                     Actor* stranger = vats->stranger;
-                    WeaponInstance weapon;
-                    Actor_GetCurrentWeapon(stranger, &weapon, BGSEquipIndex_DEFAULT);
-                    if (!weapon.object) {
+                    WeaponInstance weap;
+                    Actor_GetCurrentWeapon(stranger, &weap, BGSEquipIndex_DEFAULT);
+                    if (!weap.object) {
                         WeaponInstance unarmed;
-                        BGSObjectInstance_operator_assign(&weapon, Actor_GetUnarmedWeapon(stranger, &unarmed));
+                        BGSObjectInstance_operator_assign(&weap, Actor_GetUnarmedWeapon(stranger, &unarmed));
                     }
-                    command->action = ActionPoints_GetAttackAction(weapon.object ? weapon.object->weaponType : 12);
+                    command->action = ActionPoints_GetAttackAction(weap.object ? weap.object->weaponType : 12);
                     command->bAllowWarp = true;
                     vats->commands.Add(command);
                     if (VATSMysteriousStrangerSoundCategorySnapshot_pForm)
@@ -954,9 +954,9 @@ void VATS::Update() {
                     FixedString perkMovie;
                     SendHUDMessage_ShowPerkVaultBoyOnHUD(BSFixedString_ctor_char(&perkMovie, str_Components_VaultBoys_Perks_PerkClip_4c92), sound);
                     BSFixedString_dtor(&perkMovie);
-                    float fillCriticalCharge = 0.0f;
-                    BGSEntryPoint_HandleEntryPoint(140, pPlayer_2, &fillCriticalCharge);
-                    if (fillCriticalCharge > 0.0f)
+                    float ffillCriticalCharge = 0.0f;
+                    BGSEntryPoint_HandleEntryPoint(140, pPlayer_2, &ffillCriticalCharge);
+                    if (ffillCriticalCharge > 0.0f)
                         IncreaseCriticalCharge_float(0.0f, true);
                 }
             }
@@ -964,17 +964,17 @@ void VATS::Update() {
     }
 
     if (vats->commands.size) {
-        current = vats->commands.Entries()[0];
-        if (current && current->bStranger)
+        spcurrentCommand = vats->commands.Entries()[0];
+        if (spcurrentCommand && spcurrentCommand->bStranger)
             closeMenu = true;
 
         if (vats->applyCritical) {
             VATS_SetNextAttackAsCritical(vats);
-            if (current->bCriticalAttack && ActionPoints_IsMeleeAttackAction(current->action)) {
+            if (spcurrentCommand->bCriticalAttack && ActionPoints_IsMeleeAttackAction(spcurrentCommand->action)) {
                 vats->cameraContext->calculateHitFrame = true;
-                current->bExecuteAction = true;
-                current->bActionExecuteSuccess = false;
-                current->bShotFired = false;
+                spcurrentCommand->bExecuteAction = true;
+                spcurrentCommand->bActionExecuteSuccess = false;
+                spcurrentCommand->bShotFired = false;
                 Actor* source = attacker;
                 Actor_PerformAction_BGSAction(source, AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset(), 0);
             }
@@ -984,18 +984,18 @@ void VATS::Update() {
         vats->playbackTimer += appTimer_fRealTimeDelta;
         vats->commandTimer += appTimer_fRealTimeDelta;
         NiPointer<TESObjectREFR>& target = vats->target;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&current->target, &target);
-        if (current->aimAt && !current->bStranger && !current->bSyncedAnim) {
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&spcurrentCommand->target, &target);
+        if (spcurrentCommand->aimAt && !spcurrentCommand->bStranger && !spcurrentCommand->bSyncedAnim) {
             Actor* source = attacker;
-            VATS_AimActorAtObject(source, &current->aimAt, ActionPoints_IsMeleeAttackAction(current->action));
+            VATS_AimActorAtObject(source, &spcurrentCommand->aimAt, ActionPoints_IsMeleeAttackAction(spcurrentCommand->action));
         }
 
-        if (current->bActionExecuteSuccess && ActionPoints_IsAttackAction(current->action) && current->fireShots) {
-            float maxTime = current->bSyncedAnim ? fVATSSafetyMaxSyncAttackTime_uValue_str : fVATSSafetyMaxAttackTime_uValue_str;
-            if (vats->commandTimer > maxTime) {
-                if (!current->bShotFired) {
+        if (spcurrentCommand->bActionExecuteSuccess && ActionPoints_IsAttackAction(spcurrentCommand->action) && spcurrentCommand->fireShots) {
+            float funused = spcurrentCommand->bSyncedAnim ? fVATSSafetyMaxSyncAttackTime_uValue_str : fVATSSafetyMaxAttackTime_uValue_str;
+            if (vats->commandTimer > funused) {
+                if (!spcurrentCommand->bShotFired) {
                     retire = true;
-                    VATSUtils_StopCommandAction(current.ptr, attacker);
+                    VATSUtils_StopCommandAction(spcurrentCommand.ptr, attacker);
                 } else if (!Actor_IsAttacking(attacker, BGSEquipIndex_INVALID)) {
                     Actor_PerformAction_uint(attacker, 39, 0);
                     retire = true;
@@ -1028,62 +1028,62 @@ void VATS::Update() {
             }
         }
 
-        if (current.ptr != vats->cameraContext->cameraCommand.ptr) {
-            VATS_PrepareCommandQueue(vats, &current);
+        if (spcurrentCommand.ptr != vats->cameraContext->cameraCommand.ptr) {
+            VATS_PrepareCommandQueue(vats, &spcurrentCommand);
         }
 
         bool chained = false;
         BGSCameraPath* newPath = 0;
         if (!VATSUtils_bWaitingForPath) {
-            CommandPtr next(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
-            bool chain = next && next->bAttemptChain &&
+            CommandPtr spnextCommand(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
+            bool chain = spnextCommand && spnextCommand->bAttemptChain &&
                 Actor_GetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT) == 4 &&
                 target && !target->methods->isDead(target, false) &&
-                ActionPoints_IsMeleeAttackAction(current->action) && next->bExecuteAction &&
-                ActionPoints_IsMeleeAttackAction(next->action) && !current->bCriticalAttack &&
-                !next->bCriticalAttack;
+                ActionPoints_IsMeleeAttackAction(spcurrentCommand->action) && spnextCommand->bExecuteAction &&
+                ActionPoints_IsMeleeAttackAction(spnextCommand->action) && !spcurrentCommand->bCriticalAttack &&
+                !spnextCommand->bCriticalAttack;
 
             if (vats->cameraContext->cameraPathFinished || chain) {
                 if (chain) {
-                    next->bAttemptChain = false;
-                    TESActionData chainAction(attacker, target);
-                    VATS_EvaluateCommand(vats, &next);
-                    VATS_QueryCommandAction(vats, attacker, next.ptr, &chainAction);
-                    VATS_ExecuteCommandAction(vats, attacker, next.ptr, &chainAction);
-                    chained = next->bActionExecuteSuccess;
+                    spnextCommand->bAttemptChain = false;
+                    TESActionData chainActionData(attacker, target);
+                    VATS_EvaluateCommand(vats, &spnextCommand);
+                    VATS_QueryCommandAction(vats, attacker, spnextCommand.ptr, &chainActionData);
+                    VATS_ExecuteCommandAction(vats, attacker, spnextCommand.ptr, &chainActionData);
+                    chained = spnextCommand->bActionExecuteSuccess;
                     if (chained) {
                         vats->cameraContext->calculateHitFrame = true;
                         VATS_FreeHeadAction(vats);
                         newPath = vats->cameraContext->forceCameraPath;
                         if (!newPath) {
-                            float maxTime;
-                            newPath = BGSCameraPathManager_GetCameraPathToPlay(pCameraPathManager, attacker, target, &maxTime);
+                            float funused;
+                            newPath = BGSCameraPathManager_GetCameraPathToPlay(pCameraPathManager, attacker, target, &funused);
                         }
-                        current = vats->commands.Entries()[0];
-                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&current->target, &target);
+                        spcurrentCommand = vats->commands.Entries()[0];
+                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&spcurrentCommand->target, &target);
                     } else {
-                        next->bExecuteAction = true;
+                        spnextCommand->bExecuteAction = true;
                     }
                 }
 
                 if (vats->cameraContext->cameraPathFinished || chained) {
                     if (!chain) {
-                        CommandPtr evaluate;
-                        VATS_GetConditionFunctionAction(vats, &evaluate);
-                        VATS_EvaluateCommand(vats, &evaluate);
+                        CommandPtr spevaluateCommand;
+                        VATS_GetConditionFunctionAction(vats, &spevaluateCommand);
+                        VATS_EvaluateCommand(vats, &spevaluateCommand);
                     }
-                    VATS_SetupAttackerWarp(vats, current.ptr);
+                    VATS_SetupAttackerWarp(vats, spcurrentCommand.ptr);
                 }
             }
         }
 
         if (attacker->methods->get3D(attacker) && VATSUtils_HandleDeferredPath(appTimer_fRealTimeDelta)) {
-            if (current->bAllowWarp &&
-                (vats->wantsStranger || (ActionPoints_IsMeleeAttackAction(current->action) &&
-                    !current->bSyncedAnim &&
+            if (spcurrentCommand->bAllowWarp &&
+                (vats->wantsStranger || (ActionPoints_IsMeleeAttackAction(spcurrentCommand->action) &&
+                    !spcurrentCommand->bSyncedAnim &&
                     (vats->cameraContext->cameraPathFinished ||
-                        (!current->bAttemptChain && current->bActionExecuteSuccess))))) {
-                current->bAllowWarp = false;
+                        (!spcurrentCommand->bAttemptChain && spcurrentCommand->bActionExecuteSuccess))))) {
+                spcurrentCommand->bAllowWarp = false;
                 VATSUtils_MoveToPathPosition(&attacker, &target);
                 if (vats->wantsStranger && vats->stranger && Actor_GetAlphaMult(vats->stranger) != normalTime) {
                     Actor_SetAlphaMult(vats->stranger, real_40400000);
@@ -1097,38 +1097,38 @@ void VATS::Update() {
             }
 
             VATSCameraContext* context = vats->cameraContext;
-            if (context->cameraPathFinished && !current->bCriticalAttack &&
-                current->bExecuteAction &&
+            if (context->cameraPathFinished && !spcurrentCommand->bCriticalAttack &&
+                spcurrentCommand->bExecuteAction &&
                 (!context->cameraCommand || ActionPoints_IsMeleeAttackAction(context->cameraCommand->action))) {
                 Actor* source = attacker;
                 Actor_PerformAction_BGSAction(source, AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset(), 0);
             }
 
-            TESActionData action(attacker, target);
-            if (!chained && current->bExecuteAction)
-                VATS_QueryCommandAction(vats, attacker, current.ptr, &action);
+            TESActionData actionData(attacker, target);
+            if (!chained && spcurrentCommand->bExecuteAction)
+                VATS_QueryCommandAction(vats, attacker, spcurrentCommand.ptr, &actionData);
 
-            VATSCameraContext_UpdateCamera(vats->cameraContext, &current, &attacker, &target,
+            VATSCameraContext_UpdateCamera(vats->cameraContext, &spcurrentCommand, &attacker, &target,
                 vats->commandTimer, vats->playbackTimer, &vats->firstProjectile, &vats->lastProjectile, newPath);
 
-            if (!vats->cameraContext->cameraPathFinished && current->bExecuteAction &&
-                vats->commandTimer >= current->actionExecuteDelay) {
-                VATS_ExecuteCommandAction(vats, attacker, current.ptr, &action);
-                if (current->bActionExecuteSuccess && ActionPoints_IsMeleeAttackAction(current->action))
+            if (!vats->cameraContext->cameraPathFinished && spcurrentCommand->bExecuteAction &&
+                vats->commandTimer >= spcurrentCommand->actionExecuteDelay) {
+                VATS_ExecuteCommandAction(vats, attacker, spcurrentCommand.ptr, &actionData);
+                if (spcurrentCommand->bActionExecuteSuccess && ActionPoints_IsMeleeAttackAction(spcurrentCommand->action))
                     vats->cameraContext->calculateHitFrame = true;
-                if (!current->bExecuteAction && !current->bActionExecuteSuccess &&
-                    current->action != VATSCommand::SightedEnter) {
+                if (!spcurrentCommand->bExecuteAction && !spcurrentCommand->bActionExecuteSuccess &&
+                    spcurrentCommand->action != VATSCommand::SightedEnter) {
                     VATS_FreeHeadAction(vats);
                 }
             }
 
-            if (ActionPoints_IsAttackAction(current->action)) {
+            if (ActionPoints_IsAttackAction(spcurrentCommand->action)) {
                 if (vats->cameraContext->cameraPathFinished) {
                     retire = true;
-                } else if (!vats->cameraContext->dynamicCameraTimes && !current->fireShots &&
+                } else if (!vats->cameraContext->dynamicCameraTimes && !spcurrentCommand->fireShots &&
                     vats->cameraContext->cameraMinTimer <= 0.0f) {
-                    if (ActionPoints_IsMeleeAttackAction(current->action)) {
-                        VATSCameraContext_UpdateCurrentCameraAction(vats->cameraContext, current.ptr, attacker->state.meleeAttackState,
+                    if (ActionPoints_IsMeleeAttackAction(spcurrentCommand->action)) {
+                        VATSCameraContext_UpdateCurrentCameraAction(vats->cameraContext, spcurrentCommand.ptr, attacker->state.meleeAttackState,
                             &vats->firstProjectile, &vats->lastProjectile);
                         retire = true;
                     } else if (vats->cameraContext->cameraPathFinished ||
@@ -1137,17 +1137,17 @@ void VATS::Update() {
                     }
                 }
 
-                CommandPtr next(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
-                if (!current->fireShots && next && next->action != VATSCommand::Reload) {
-                    VATS_PrepareCommandQueue(vats, &next);
-                    if (next->action == VATSCommand::Reload) {
-                        TESActionData reloadAction(attacker, target);
-                        VATS_QueryCommandAction(vats, attacker, next.ptr, &reloadAction);
-                        VATS_ExecuteCommandAction(vats, attacker, next.ptr, &reloadAction);
+                CommandPtr spnextCommand(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
+                if (!spcurrentCommand->fireShots && spnextCommand && spnextCommand->action != VATSCommand::Reload) {
+                    VATS_PrepareCommandQueue(vats, &spnextCommand);
+                    if (spnextCommand->action == VATSCommand::Reload) {
+                        TESActionData reloadActionData(attacker, target);
+                        VATS_QueryCommandAction(vats, attacker, spnextCommand.ptr, &reloadActionData);
+                        VATS_ExecuteCommandAction(vats, attacker, spnextCommand.ptr, &reloadActionData);
                     }
                 }
             } else {
-                switch (current->action) {
+                switch (spcurrentCommand->action) {
                 case VATSCommand::Reload:
                     retire = (attacker->state.gunState != 4 &&
                                   Actor_GetCurrentAmmoCount(attacker, BGSEquipIndex_DEFAULT) != 0) ||
@@ -1160,7 +1160,7 @@ void VATS::Update() {
                     }
                     break;
                 case VATSCommand::SightedEnter:
-                    retire = current->minActionTime <= vats->commandTimer;
+                    retire = spcurrentCommand->minActionTime <= vats->commandTimer;
                     break;
                 case VATSCommand::ActionCount:
                     retire = true;

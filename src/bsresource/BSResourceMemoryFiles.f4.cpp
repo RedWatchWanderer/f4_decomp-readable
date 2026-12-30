@@ -208,20 +208,20 @@ public:
 bool MemoryFileLocation::Install(
     const ID& arID,
     const BSFixedString& arName,
-    const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arStream) {
+    const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arspSource) {
     bool bRet = false;
-    uint64_t uiTotalSize = arStream->uiTotalSize;
+    uint64_t uiTotalSize = arspSource->uiTotalSize;
     if (uiTotalSize) {
         MemoryFileBuffer* pBuffer = MkBuffer(uiTotalSize, arName);
-        BSTSmartPointer<MemoryFileBuffer> spBuffer(pBuffer);
+        BSTSmartPointer<MemoryFileBuffer> spbuffer(pBuffer);
         if (pBuffer) {
             pBuffer->IncRef();
         }
-        uint64_t uiPos = 0;
-        if (arStream->DoSeek(0, 0, uiPos) == 0 && (arStream->uiFlags & 1) == 0 &&
-            arStream->DoRead(pBuffer->GetData(), uiTotalSize, uiPos) == 0) {
+        uint64_t uiread = 0;
+        if (arspSource->DoSeek(0, 0, uiread) == 0 && (arspSource->uiFlags & 1) == 0 &&
+            arspSource->DoRead(pBuffer->GetData(), uiTotalSize, uiread) == 0) {
             BSAutoWriteLock kLockGuard(kLock);
-            bRet = kTable.SetAt(arID, spBuffer);
+            bRet = kTable.SetAt(arID, spbuffer);
         }
         if (pBuffer && pBuffer->DecRef() == 0) {
             pBuffer->~MemoryFileBuffer();
@@ -370,8 +370,8 @@ namespace BSResource
     void MemoryFileLocation::Remove(const ID& arID)
     {
         BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(MapProtect);
-        BSTSmartPointer<MemoryFileBuffer> spBuffer;
-        BufferMap.RemoveAt(arID, spBuffer);
+        BSTSmartPointer<MemoryFileBuffer> spbuffer;
+        BufferMap.RemoveAt(arID, spbuffer);
     }
 }
 }   // namespace ns_BSResource_MemoryFileLocation_Remove

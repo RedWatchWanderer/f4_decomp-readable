@@ -17,9 +17,9 @@ namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
 extern __declspec(thread) unsigned int BSGraphics_uiLODLevel;
 
 // src: reasoned; stores the thread-local value (the second argument). Name unknown.
-void BSGraphics_Renderer_SetTextureLoadLevel(void* unused, unsigned int value)
+void BSGraphics_Renderer_SetTextureLoadLevel(void* unused, unsigned int auiLevel)
 {
-    BSGraphics_uiLODLevel = value;
+    BSGraphics_uiLODLevel = auiLevel;
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureLoadLevel
 
@@ -292,9 +292,9 @@ public:
 // src: PC_PDB_2019 0x141d35c00
 BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBinaryStream& arStream)
 {
-    void* texture3D;
+    void* pD3DTex3D;
     NiBinaryStream::BufferInfo kfileinfo;
-    D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
+    D3D11_SHADER_RESOURCE_VIEW_DESC SRVDesc;
     D3D11_TEXTURE3D_DESC desc;
     D3D11_SUBRESOURCE_DATA srd;
     unsigned __int64 nil = 0;
@@ -381,12 +381,12 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             BSGraphics_GetSurfaceInfo(desc.Width, desc.Height, desc.Format, &srd.SysMemSlicePitch, &srd.SysMemPitch);
 
             D3DDevice* device = (D3DDevice*)BSGraphics_pDevice;
-            device->vtbl->CreateTexture3D(device, &desc, &srd, &texture3D);
+            device->vtbl->CreateTexture3D(device, &desc, &srd, &pD3DTex3D);
 
-            memset(&srvDesc, 0, sizeof(srvDesc));
-            srvDesc.Head.Fields.Format = 28;
-            srvDesc.Head.Fields.ViewDimension = 8;
-            srvDesc.Body.Texture3D[1] = 1;
+            memset(&SRVDesc, 0, sizeof(SRVDesc));
+            SRVDesc.Head.Fields.Format = 28;
+            SRVDesc.Head.Fields.ViewDimension = 8;
+            SRVDesc.Body.Texture3D[1] = 1;
 
             BSD3DResourceCreator* creator = Data.D3DResourceCreator;
             result = (Texture*)BSGraphics_ResourceCache_BSGraphics_Texture_Get(&creator->TextureCache);
@@ -394,8 +394,8 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             result->pTexture2D = (void*)nil;
             result->uiMinLOD = (unsigned char)nil;
             device = (D3DDevice*)BSGraphics_pDevice;
-            device->vtbl->CreateShaderResourceView(device, texture3D, &srvDesc, (void**)&result->pSRView);
-            ((Unknown*)texture3D)->vtbl->Release(texture3D);
+            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, (void**)&result->pSRView);
+            ((Unknown*)pD3DTex3D)->vtbl->Release(pD3DTex3D);
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -588,24 +588,24 @@ struct Renderer
     bool BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture* target, Source* source, uint32_t flags);
 };
 
-bool Renderer::BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture* target, Source* source, uint32_t flags)
+bool Renderer::BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture* apTexture, Source* arStream, uint32_t auiSlice)
 {
-    uint32_t first = 0;
-    uint32_t last = 0;
-    BSTextureStreamer_GetAvailableMipsFromStream(source, &first, &last);
-    if (first != 0 || last != target->levelCount - 1)
+    uint32_t uifirstmip = 0;
+    uint32_t uilastmip = 0;
+    BSTextureStreamer_GetAvailableMipsFromStream(arStream, &uifirstmip, &uilastmip);
+    if (uifirstmip != 0 || uilastmip != apTexture->levelCount - 1)
         return false;
-    uint32_t* sizes = 0;
-    uint32_t count = 0;
-    BSTextureStreamer_GetChunkUncompressedSizesFromStream(source, &sizes, &count);
+    uint32_t* pucA = 0;
+    uint32_t uichunkcount = 0;
+    BSTextureStreamer_GetChunkUncompressedSizesFromStream(arStream, &pucA, &uichunkcount);
     uint32_t total = 0;
-    for (uint32_t i = 0; i < count; ++i)
-        total += sizes[i];
+    for (uint32_t i = 0; i < uichunkcount; ++i)
+        total += pucA[i];
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* buffer = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(total, 0, false);
-    BSTextureStreamer_ReadMipsToTexture(source, buffer);
-    BSGraphics_LoadTextureDataToArraySlice(target, buffer, total, flags);
+    BSTextureStreamer_ReadMipsToTexture(arStream, buffer);
+    BSGraphics_LoadTextureDataToArraySlice(apTexture, buffer, total, auiSlice);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
@@ -706,11 +706,11 @@ void BSGraphics_Renderer_SetSRGB(TextureHeader* desc, uint8_t format);
 bool BSGraphics_LoadTextureDataToArraySlice(Texture* target, const uint8_t* data, uint32_t size, uint32_t flags);
 
 // Reads a whole DDS stream, checks it against the target's description and loads its pixel data.
-bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* stream, Texture* target, uint32_t flags, TextureHeader* fileDesc)
+bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* stream, Texture* apTexture, uint32_t auiSlice, TextureHeader* apOutSourceHeader)
 {
-    StreamInfo info;
-    stream->GetInfo(&info);
-    const uint32_t size = (uint32_t)info.size;
+    StreamInfo kfileinfo;
+    stream->GetInfo(&kfileinfo);
+    const uint32_t size = (uint32_t)kfileinfo.size;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* buffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
@@ -732,20 +732,20 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
     desc.mipCount = mipMapCount < 1 ? 1 : (uint8_t)mipMapCount;
     desc.isCubemap = (uint8_t)isCubemap;
     desc.unk07 = 0;
-    BSGraphics_Renderer_SetSRGB(&desc, DirectX_IsSRGB(target->desc.format));
+    BSGraphics_Renderer_SetSRGB(&desc, DirectX_IsSRGB(apTexture->desc.format));
 
-    bool result = desc.height == target->desc.height
-        && desc.width == target->desc.width
-        && desc.format == target->desc.format
-        && desc.isCubemap == target->desc.isCubemap
-        && desc.mipCount >= target->desc.mipCount;
-    if (fileDesc)
+    bool result = desc.height == apTexture->desc.height
+        && desc.width == apTexture->desc.width
+        && desc.format == apTexture->desc.format
+        && desc.isCubemap == apTexture->desc.isCubemap
+        && desc.mipCount >= apTexture->desc.mipCount;
+    if (apOutSourceHeader)
     {
-        *fileDesc = desc;
-        fileDesc->unk07 = 0;
+        *apOutSourceHeader = desc;
+        apOutSourceHeader->unk07 = 0;
     }
     if (result)
-        result = BSGraphics_LoadTextureDataToArraySlice(target, data, size - dataOffset, flags);
+        result = BSGraphics_LoadTextureDataToArraySlice(apTexture, data, size - dataOffset, auiSlice);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -758,8 +758,8 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
 namespace ns_BSGraphics_Renderer_CanTextureDegrade {
 extern uint8_t BSGraphics_bEnableDegrades;
 
-bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *object) {
-  const char *bytes = static_cast<const char *>(object);
+bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *apTexture) {
+  const char *bytes = static_cast<const char *>(apTexture);
   uint32_t enabled = *(bytes + 0x3f) & 1;
   if (enabled <= 0 || !BSGraphics_bEnableDegrades) {
     return false;
@@ -787,9 +787,9 @@ struct Renderer
 };
 
 // Sets the global value.
-void Renderer::BSGraphics_Renderer_SetDegradesEnabled(bool value)
+void Renderer::BSGraphics_Renderer_SetDegradesEnabled(bool abEnable)
 {
-    BSGraphics_bEnableDegrades = value;
+    BSGraphics_bEnableDegrades = abEnable;
 }
 }   // namespace ns_BSGraphics_Renderer_SetDegradesEnabled
 
@@ -917,14 +917,14 @@ struct Obj {
     uint8_t unk3F;
 };
 
-extern "C" Obj* BSGraphics_Renderer_TextureDegrade(Obj* self, Obj* obj, uint32_t value)
+extern "C" Obj* BSGraphics_Renderer_TextureDegrade(Obj* self, Obj* apTexture, uint32_t auiDegradeLevel)
 {
-    if (obj->unk3D < value && (obj->unk3F & 1) && !(obj->unk3F & 2)) {
+    if (apTexture->unk3D < auiDegradeLevel && (apTexture->unk3F & 1) && !(apTexture->unk3F & 2)) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(BSGraphics_pData) + 8);
-        BSD3DResourceCreator_AddDeferredTextureCopy(p, obj, value, 0);
-        obj->unk3F &= 2;
+        BSD3DResourceCreator_AddDeferredTextureCopy(p, apTexture, auiDegradeLevel, 0);
+        apTexture->unk3F &= 2;
     }
-    return obj;
+    return apTexture;
 }
 }   // namespace ns_BSGraphics_Renderer_TextureDegrade
 
@@ -1133,15 +1133,15 @@ void BSGraphics_GetChunkSizes(uint32_t* out, const BSGraphics_GetChunkSizes_Entr
 namespace ns_BSGraphics_CanDegrade {
 extern bool BSGraphics_bEnableDegrades;
 
-bool BSGraphics_CanDegrade(uint32_t width, uint32_t height, uint32_t mode, uint32_t format)
+bool BSGraphics_CanDegrade(uint32_t auiWidth, uint32_t auiHeight, uint32_t auiMips, uint32_t auiArraySize)
 {
     if (!BSGraphics_bEnableDegrades)
         return false;
-    if (height < 0x200 && width < 0x200)
+    if (auiHeight < 0x200 && auiWidth < 0x200)
         return false;
-    if (mode == 1)
+    if (auiMips == 1)
         return false;
-    if (format != 6)
+    if (auiArraySize != 6)
         return true;
     return false;
 }
@@ -1237,45 +1237,45 @@ struct DdsPixelFormat {
 #define FOUR_CC(a,b,c,d) (unsigned(a) | (unsigned(b) << 8) | (unsigned(c) << 16) | (unsigned(d) << 24))
 
 // src: REASONED from the DDS pixel masks and the returned DXGI formats
-DXGI_FORMAT GetDdsDxgiFormat(const DdsPixelFormat& pixel) {
-    if (pixel.flags & 0x40) {
-        switch (pixel.rgbBitCount) {
+DXGI_FORMAT GetDdsDxgiFormat(const DdsPixelFormat& arPixelFormat) {
+    if (arPixelFormat.flags & 0x40) {
+        switch (arPixelFormat.rgbBitCount) {
         case 32:
-            if (pixel.masks(0xff, 0xff00, 0xff0000, 0xff000000))
+            if (arPixelFormat.masks(0xff, 0xff00, 0xff0000, 0xff000000))
                 return DXGI_FORMAT_R8G8B8A8_UNORM;
-            if (pixel.masks(0xff0000, 0xff00, 0xff, 0xff000000))
+            if (arPixelFormat.masks(0xff0000, 0xff00, 0xff, 0xff000000))
                 return DXGI_FORMAT_B8G8R8A8_UNORM;
-            if (pixel.masks(0xff0000, 0xff00, 0xff, 0))
+            if (arPixelFormat.masks(0xff0000, 0xff00, 0xff, 0))
                 return DXGI_FORMAT_B8G8R8X8_UNORM;
-            if (pixel.masks(0x3ff00000, 0xffc00, 0x3ff, 0xc0000000))
+            if (arPixelFormat.masks(0x3ff00000, 0xffc00, 0x3ff, 0xc0000000))
                 return DXGI_FORMAT_R10G10B10A2_UNORM;
-            if (pixel.masks(0xffff, 0xffff0000, 0, 0))
+            if (arPixelFormat.masks(0xffff, 0xffff0000, 0, 0))
                 return DXGI_FORMAT_R16G16_UNORM;
-            if (pixel.masks(0xffffffff, 0, 0, 0))
+            if (arPixelFormat.masks(0xffffffff, 0, 0, 0))
                 return DXGI_FORMAT_R32_FLOAT;
             break;
         case 16:
-            if (pixel.masks(0x7c00, 0x3e0, 0x1f, 0x8000))
+            if (arPixelFormat.masks(0x7c00, 0x3e0, 0x1f, 0x8000))
                 return DXGI_FORMAT_B5G5R5A1_UNORM;
-            if (pixel.masks(0xf800, 0x7e0, 0x1f, 0))
+            if (arPixelFormat.masks(0xf800, 0x7e0, 0x1f, 0))
                 return DXGI_FORMAT_B5G6R5_UNORM;
             break;
         }
-    } else if (pixel.flags & 4) {
-        if (pixel.fourCC == FOUR_CC('D','X','T','1')) return DXGI_FORMAT_BC1_UNORM;
-        if (pixel.fourCC == FOUR_CC('D','X','T','3')) return DXGI_FORMAT_BC2_UNORM;
-        if (pixel.fourCC == FOUR_CC('D','X','T','5')) return DXGI_FORMAT_BC3_UNORM;
-        if (pixel.fourCC == FOUR_CC('D','X','T','2')) return DXGI_FORMAT_BC2_UNORM;
-        if (pixel.fourCC == FOUR_CC('D','X','T','4')) return DXGI_FORMAT_BC3_UNORM;
-        if (pixel.fourCC == FOUR_CC('A','T','I','1')) return DXGI_FORMAT_BC4_UNORM;
-        if (pixel.fourCC == FOUR_CC('B','C','4','U')) return DXGI_FORMAT_BC4_UNORM;
-        if (pixel.fourCC == FOUR_CC('B','C','4','S')) return DXGI_FORMAT_BC4_SNORM;
-        if (pixel.fourCC == FOUR_CC('A','T','I','2')) return DXGI_FORMAT_BC5_UNORM;
-        if (pixel.fourCC == FOUR_CC('B','C','5','U')) return DXGI_FORMAT_BC5_UNORM;
-        if (pixel.fourCC == FOUR_CC('B','C','5','S')) return DXGI_FORMAT_BC5_SNORM;
-        if (pixel.fourCC == FOUR_CC('R','G','B','G')) return DXGI_FORMAT_R8G8_B8G8_UNORM;
-        if (pixel.fourCC == FOUR_CC('G','R','G','B')) return DXGI_FORMAT_G8R8_G8B8_UNORM;
-        switch (pixel.fourCC) {
+    } else if (arPixelFormat.flags & 4) {
+        if (arPixelFormat.fourCC == FOUR_CC('D','X','T','1')) return DXGI_FORMAT_BC1_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('D','X','T','3')) return DXGI_FORMAT_BC2_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('D','X','T','5')) return DXGI_FORMAT_BC3_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('D','X','T','2')) return DXGI_FORMAT_BC2_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('D','X','T','4')) return DXGI_FORMAT_BC3_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('A','T','I','1')) return DXGI_FORMAT_BC4_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('B','C','4','U')) return DXGI_FORMAT_BC4_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('B','C','4','S')) return DXGI_FORMAT_BC4_SNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('A','T','I','2')) return DXGI_FORMAT_BC5_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('B','C','5','U')) return DXGI_FORMAT_BC5_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('B','C','5','S')) return DXGI_FORMAT_BC5_SNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('R','G','B','G')) return DXGI_FORMAT_R8G8_B8G8_UNORM;
+        if (arPixelFormat.fourCC == FOUR_CC('G','R','G','B')) return DXGI_FORMAT_G8R8_G8B8_UNORM;
+        switch (arPixelFormat.fourCC) {
         case 36: return DXGI_FORMAT_R16G16B16A16_UNORM;
         case 110: return DXGI_FORMAT_R16G16B16A16_SNORM;
         case 111: return DXGI_FORMAT_R16_FLOAT;
@@ -1285,7 +1285,7 @@ DXGI_FORMAT GetDdsDxgiFormat(const DdsPixelFormat& pixel) {
         case 115: return DXGI_FORMAT_R32G32_FLOAT;
         case 116: return DXGI_FORMAT_R32G32B32A32_FLOAT;
         }
-    } else if (pixel.flags & 0x20000) {
+    } else if (arPixelFormat.flags & 0x20000) {
         return DXGI_FORMAT_R8_UNORM;
     }
     return DXGI_FORMAT_UNKNOWN;
@@ -1403,14 +1403,14 @@ struct D3D11_SUBRESOURCE_DATA {
 uint32_t BSGraphics_BitsPerPixel(uint32_t format);
 
 // fills one subresource record per face and mip level, starting at the given mip level
-void BSGraphics_FillInitData(const TextureHeader* header, uint32_t firstMip, const uint8_t* data, uint32_t size, D3D11_SUBRESOURCE_DATA* initData)
+void BSGraphics_FillInitData(const TextureHeader* aHeader, uint32_t auiSkippedMips, const uint8_t* apBuffer, uint32_t auiBufferSize, D3D11_SUBRESOURCE_DATA* apInitData)
 {
-    uint32_t width = header->width >> firstMip;
-    uint32_t height = header->height >> firstMip;
-    uint32_t arraySize = (header->flags & 1) ? 6 : 1;
-    uint32_t mipCount = header->mipCount - firstMip;
-    const uint8_t* end = data + size;
-    const uint8_t* srcBits = data;
+    uint32_t width = aHeader->width >> auiSkippedMips;
+    uint32_t height = aHeader->height >> auiSkippedMips;
+    uint32_t arraySize = (aHeader->flags & 1) ? 6 : 1;
+    uint32_t mipCount = aHeader->mipCount - auiSkippedMips;
+    const uint8_t* end = apBuffer + auiBufferSize;
+    const uint8_t* srcBits = apBuffer;
     uint32_t index = 0;
     for (uint32_t j = 0; j < arraySize; j++) {
         uint32_t w = width;
@@ -1418,7 +1418,7 @@ void BSGraphics_FillInitData(const TextureHeader* header, uint32_t firstMip, con
         for (uint32_t i = 0; i < mipCount; i++) {
             uint32_t bytesPerBlock = 0;
             bool packed = false;
-            switch (header->format) {
+            switch (aHeader->format) {
             case 70: case 71: case 72:  // BC1
             case 79: case 80: case 81:  // BC4
                 bytesPerBlock = 8;
@@ -1449,15 +1449,15 @@ void BSGraphics_FillInitData(const TextureHeader* header, uint32_t firstMip, con
                 rowBytes = ((w + 1) >> 1) * 4;
                 numRows = h;
             } else {
-                rowBytes = (w * BSGraphics_BitsPerPixel(header->format) + 7) / 8;
+                rowBytes = (w * BSGraphics_BitsPerPixel(aHeader->format) + 7) / 8;
                 numRows = h;
             }
             uint32_t numBytes = rowBytes * numRows;
-            initData[index].pSysMem = srcBits;
-            initData[index].SysMemPitch = rowBytes;
-            initData[index].SysMemSlicePitch = numBytes;
+            apInitData[index].pSysMem = srcBits;
+            apInitData[index].SysMemPitch = rowBytes;
+            apInitData[index].SysMemSlicePitch = numBytes;
             index++;
-            srcBits = srcBits + numBytes <= end ? srcBits + numBytes : data;
+            srcBits = srcBits + numBytes <= end ? srcBits + numBytes : apBuffer;
             w >>= 1;
             if (w == 0)
                 w = 1;
@@ -1534,16 +1534,16 @@ struct Texture
 };
 
 // Creates a node from the pool for the key, optionally adjusting its flags.
-Texture* BSGraphics_CreateTexture(const TextureHeader* key, bool adjustFlags)
+Texture* BSGraphics_CreateTexture(const TextureHeader* arHeader, bool abForceSRGB)
 {
     void* memory = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(BSGraphics_pData->owner->pool);
     Texture* node = memory ? new (memory) Texture() : 0;
     node->state = 1;
     node->active = 0;
-    node->type = key->type;
-    node->key = *key;
+    node->type = arHeader->type;
+    node->key = *arHeader;
     node->key.pending = 0;
-    if (adjustFlags)
+    if (abForceSRGB)
         node->key.flags = BSGraphics_MakeSRGB(node->key.flags);
     node->previous = 0;
     node->next = 0;
@@ -1601,7 +1601,7 @@ void GetMipSizes(unsigned int* apMipSizes, const TextureHeader& aHeader);
 void RegisterD3DTexture(ID3D11Texture2D* apTexture) {
     D3D11_TEXTURE2D_DESC desc;
     TextureHeader header;
-    unsigned int uiMipSizes[20];
+    unsigned int uimipSizes[20];
 
     _InterlockedIncrement(&BSGraphics_uiTotalTextureCount);
 
@@ -1615,11 +1615,11 @@ void RegisterD3DTexture(ID3D11Texture2D* apTexture) {
     header.ucTileMode = 0;
     header.ucFormat = static_cast<uint8_t>(desc.Format);
 
-    GetMipSizes(uiMipSizes, header);
+    GetMipSizes(uimipSizes, header);
 
     uint32_t uiTotalSize = 0;
     for (uint32_t i = 0; i < ucMipLevels; ++i) {
-        uiTotalSize += uiMipSizes[i];
+        uiTotalSize += uimipSizes[i];
     }
 
     BSGraphics_uiTotalTextureMemory += desc.ArraySize * uiTotalSize;
@@ -2016,27 +2016,27 @@ static inline void surfaceSize(unsigned width, unsigned height,
   bytes = rowBytes * rows;
   pitch = rowBytes;
 }
-bool BSGraphics_LoadTextureDataToArraySlice(RenderTexture *source, const unsigned char *data,
-                   unsigned length, unsigned arrayIndex) {
-  Texture *texture = source->resource;
-  TextureDesc desc;
-  texture->methods->getDesc(texture, &desc);
-  unsigned subresource = desc.mips * arrayIndex;
-  unsigned faces = (desc.misc & 4) ? 6 : 1;
+bool BSGraphics_LoadTextureDataToArraySlice(RenderTexture *apTexture, const unsigned char *apData,
+                   unsigned auiBufferSize, unsigned auiSlice) {
+  Texture *texture = apTexture->resource;
+  TextureDesc tdesc;
+  texture->methods->getDesc(texture, &tdesc);
+  unsigned subresource = tdesc.mips * auiSlice;
+  unsigned faces = (tdesc.misc & 4) ? 6 : 1;
   unsigned consumed = 0;
-  const unsigned char *cursor = data;
+  const unsigned char *cursor = apData;
   BSGraphics_gRenderer.Lock();
   for (unsigned face = 0; face < faces; ++face) {
-    unsigned width = desc.width, height = desc.height;
-    for (unsigned mip = 0; mip < desc.mips; ++mip, ++subresource) {
+    unsigned width = tdesc.width, height = tdesc.height;
+    for (unsigned mip = 0; mip < tdesc.mips; ++mip, ++subresource) {
       unsigned pitch, bytes;
       surfaceSize(width == 0 ? 1u : width, height == 0 ? 1u : height,
-                  desc.format, pitch, bytes);
+                  tdesc.format, pitch, bytes);
       BSGraphics_pContext->methods->update(BSGraphics_pContext, texture, subresource, 0,
                                      cursor, pitch, 0);
       consumed += bytes;
-      if (consumed >= length) {
-        cursor = data;
+      if (consumed >= auiBufferSize) {
+        cursor = apData;
         consumed = 0;
       }
       cursor += bytes;
@@ -2465,9 +2465,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call(HandleOwner* owner, void** handle)
+bool BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -2483,10 +2483,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSGraphicsRenderer_Resources_lambda_1191c119_operator_call(void* context, ManagedObject* const& object)
+bool BSGraphicsRenderer_Resources_lambda_1191c119_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(manager + 0x100, item);
@@ -2518,9 +2518,9 @@ bool BSGraphicsRenderer_Resources_lambda_1191c119_helper_func_cdecl(ManagedObjec
 namespace ns_DirectX_IsSRGB {
 // True for the value kinds 29, 72, 75, 78, 91, 93 and 99. Real name and enum unknown.
 
-bool DirectX_IsSRGB(int32_t kind)
+bool DirectX_IsSRGB(int32_t fmt)
 {
-    switch (kind) {
+    switch (fmt) {
     case 29:
     case 72:
     case 75:

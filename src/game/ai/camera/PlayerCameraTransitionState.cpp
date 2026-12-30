@@ -110,14 +110,14 @@ extern uint32_t NiQuaternion_IDENTITY_m_fZ;
 
 uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotation)
 {
-    uint64_t outputValue1;
+    uint64_t spcameraRoot;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    outputValue1 = 0;
-    const uint64_t callResult271 = TESCamera_GetCameraRoot(value61, reinterpret_cast<uintptr_t>(&outputValue1));
+    spcameraRoot = 0;
+    const uint64_t callResult271 = TESCamera_GetCameraRoot(value61, reinterpret_cast<uintptr_t>(&spcameraRoot));
     if (!(static_cast<uint8_t>(callResult271) == 0)) {
-        const uint64_t value361 = outputValue1;
+        const uint64_t value361 = spcameraRoot;
         const uint64_t callResult481 = NiQuaternion_FromRotation(arRotation, (value361 + 0x70));
-        const uint64_t value901 = outputValue1;
+        const uint64_t value901 = spcameraRoot;
         if (!(value901 == 0)) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
             if (!(atomicValue1001 != 0)) {
@@ -139,7 +139,7 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotat
         *reinterpret_cast<uint32_t*>(arRotation + 0x8) = value721;
         const uint32_t value811 = NiQuaternion_IDENTITY_m_fZ;
         *reinterpret_cast<uint32_t*>(arRotation + 0xc) = value811;
-        const uint64_t value901 = outputValue1;
+        const uint64_t value901 = spcameraRoot;
         if (!(value901 == 0)) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
             if (!(atomicValue1001 != 0)) {
@@ -169,19 +169,19 @@ struct PlayerCameraTransitionState {
     void* rCamera;
 };
 
-extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTransitionState* self, NiPoint3& out)
+extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTransitionState* self, NiPoint3& arTranslation)
 {
-    void* result = nullptr;
-    bool ok = TESCamera_GetCameraRoot(self->rCamera, &result);
-    void* rc = result;
+    void* spcameraRoot = nullptr;
+    bool ok = TESCamera_GetCameraRoot(self->rCamera, &spcameraRoot);
+    void* rc = spcameraRoot;
     if (ok) {
-        out.x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa0);
-        out.y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa4);
-        out.z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa8);
+        arTranslation.x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa0);
+        arTranslation.y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa4);
+        arTranslation.z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa8);
     } else {
-        out.x = NiPoint3_ZERO;
-        out.y = NiPoint3_ZERO_y;
-        out.z = NiPoint3_ZERO_z;
+        arTranslation.x = NiPoint3_ZERO;
+        arTranslation.y = NiPoint3_ZERO_y;
+        arTranslation.z = NiPoint3_ZERO_z;
     }
     if (rc != nullptr) {
         RefCounted* r = reinterpret_cast<RefCounted*>(rc);

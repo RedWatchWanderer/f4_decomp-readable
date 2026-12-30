@@ -91,13 +91,13 @@ public:
 
 // Dispatches GetBlacklist synchronously via GetBlacklistAsync and flushes the platform request.
 // src: PC_PDB_2019 0x142582560
-BNetResult BSModsManager::GetBlacklist(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arOut) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSModsManager::GetBlacklist(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arBlacklist) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arBlacklist.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetBlacklistAsync(std::bind(&BSModsManager::GetBlacklistSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        uint64_t reqId = GetBlacklistAsync(std::bind(&BSModsManager::GetBlacklistSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arBlacklist));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(6);
 }

@@ -132,16 +132,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x1425622d0
-void BSPathingRestrictions::Read(BSPathingStreamRead& stream)
+void BSPathingRestrictions::Read(BSPathingStreamRead& arStream)
 {
-    uint32_t count = 0;
-    stream.Unk04(count);
-    if (count) {
+    uint32_t icount = 0;
+    arStream.Unk04(icount);
+    if (icount) {
         avoidNodes = new (MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false)) BSPathingAvoidNodeArray();
-        avoidNodes->SetSize(count);
-        for (uint32_t i = 0; i < count; ++i) {
-            static_cast<BSPathingAvoidNode*>(avoidNodes->data)[i].Read(stream);
+        avoidNodes->SetSize(icount);
+        for (uint32_t i = 0; i < icount; ++i) {
+            static_cast<BSPathingAvoidNode*>(avoidNodes->data)[i].Read(arStream);
         }
     }
-    searchArea.Read(stream);
+    searchArea.Read(arStream);
 }

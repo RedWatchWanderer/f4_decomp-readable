@@ -376,18 +376,18 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtr
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* list);
 void* BSSubIndexTriShape_lambda_015c1785_operator_call(void* data);
 
-void* NiExtraDataContainer::GetOrCreate(void* key, void* data)
+void* NiExtraDataContainer::GetOrCreate(void* arKey, void* arFunc)
 {
     BSAutoWriteLock guard(&lock);
     void* entry;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0)
     {
         entry = ExtraA_pBuffer[(uint32_t)index];
     }
     else
     {
-        entry = BSSubIndexTriShape_lambda_015c1785_operator_call(data);
+        entry = BSSubIndexTriShape_lambda_015c1785_operator_call(arFunc);
         if (entry)
         {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, entry);

@@ -478,9 +478,9 @@ void FragmentSystem::SetTopicInfoBeginFragment(uint32_t auiTopicInfoFormID, cons
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreateTopicInfoFragments(auiTopicInfoFormID, fragments);
-    fragments->begin = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreateTopicInfoFragments(auiTopicInfoFormID, pfragments);
+    pfragments->begin = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -568,9 +568,9 @@ void FragmentSystem::SetTopicInfoEndFragment(uint32_t auiTopicInfoFormID, const 
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreateTopicInfoFragments(auiTopicInfoFormID, fragments);
-    fragments->end = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreateTopicInfoFragments(auiTopicInfoFormID, pfragments);
+    pfragments->end = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -1153,9 +1153,9 @@ void FragmentSystem::SetSceneBeginFragment(uint32_t auiSceneFormID, const BSFixe
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreateSceneFragments(auiSceneFormID, fragments);
-    fragments->begin = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreateSceneFragments(auiSceneFormID, pfragments);
+    pfragments->begin = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -1243,9 +1243,9 @@ void FragmentSystem::SetSceneEndFragment(uint32_t auiSceneFormID, const BSFixedS
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreateSceneFragments(auiSceneFormID, fragments);
-    fragments->end = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreateSceneFragments(auiSceneFormID, pfragments);
+    pfragments->end = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -2851,9 +2851,9 @@ void FragmentSystem::SetPackageBeginFragment(uint32_t auiPackageFormID, const BS
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreatePackageFragments(auiPackageFormID, fragments);
-    fragments->begin = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreatePackageFragments(auiPackageFormID, pfragments);
+    pfragments->begin = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -2942,9 +2942,9 @@ void FragmentSystem::SetPackageEndFragment(uint32_t auiPackageFormID, const BSFi
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreatePackageFragments(auiPackageFormID, fragments);
-    fragments->end = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreatePackageFragments(auiPackageFormID, pfragments);
+    pfragments->end = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -3033,9 +3033,9 @@ void FragmentSystem::SetPackageChangeFragment(uint32_t auiPackageFormID, const B
 {
     MemoryContextScope context(0x16);
     BSAutoLock<BSSpinLock> guard(dataLock);
-    BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> fragments;
-    GetOrCreatePackageFragments(auiPackageFormID, fragments);
-    fragments->change = new Fragment(asObjectName, asFunctionName);
+    BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
+    GetOrCreatePackageFragments(auiPackageFormID, pfragments);
+    pfragments->change = new Fragment(asObjectName, asFunctionName);
 }
 
 }  // namespace GameScript
@@ -5036,16 +5036,16 @@ struct BSAutoMemContext {
     __forceinline ~BSAutoMemContext() { etMemContextS = uiOld; }
 };
 
-void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestFormID, BSTSmartPointer<QuestFragments>& arspFragments) {
+void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestFormID, BSTSmartPointer<QuestFragments>& apFragments) {
     BSTScatterTableBase<QuestMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<QuestMapTraits>*>(this + 8);
-    if (!pMap->GetAt(auiQuestFormID, arspFragments) || !arspFragments.pObject) {
+    if (!pMap->GetAt(auiQuestFormID, apFragments) || !apFragments.pObject) {
         BSAutoMemContext memCtx(0x16);
-        arspFragments = new QuestFragments();
+        apFragments = new QuestFragments();
         uint32_t uiHash;
         BSCRC32::GenerateCRC(uiHash, auiQuestFormID, 0);
         uint32_t uiH = uiHash;
         bool bOut;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(pMap, pMap->pEntries, uiH, &auiQuestFormID, &arspFragments, &bOut)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(pMap, pMap->pEntries, uiH, &auiQuestFormID, &apFragments, &bOut)) {
             pMap->DoRehash();
         }
     }
@@ -5177,16 +5177,16 @@ struct BSAutoMemContext {
     __forceinline ~BSAutoMemContext() { etMemContextS = uiOld; }
 };
 
-void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiFormID, BSTSmartPointer<PerkFragments>& arspFragments) {
+void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiPerkFormID, BSTSmartPointer<PerkFragments>& apFragments) {
     BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(this + 0xe8);
-    if (!pMap->GetAt(auiFormID, arspFragments) || !arspFragments.pObject) {
+    if (!pMap->GetAt(auiPerkFormID, apFragments) || !apFragments.pObject) {
         BSAutoMemContext memCtx(0x16);
-        arspFragments = new PerkFragments();
+        apFragments = new PerkFragments();
         uint32_t uiHash;
-        BSCRC32::GenerateCRC(uiHash, auiFormID, 0);
+        BSCRC32::GenerateCRC(uiHash, auiPerkFormID, 0);
         uint32_t uiH = uiHash;
         bool bOut;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(pMap, pMap->pEntries, uiH, &auiFormID, &arspFragments, &bOut)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(pMap, pMap->pEntries, uiH, &auiPerkFormID, &apFragments, &bOut)) {
             pMap->DoRehash();
         }
     }
@@ -5318,16 +5318,16 @@ struct BSAutoMemContext {
     __forceinline ~BSAutoMemContext() { etMemContextS = uiOld; }
 };
 
-void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiFormID, BSTSmartPointer<TerminalFragments>& arspFragments) {
+void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiTerminalFormID, BSTSmartPointer<TerminalFragments>& apFragments) {
     BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(this + 0x120);
-    if (!pMap->GetAt(auiFormID, arspFragments) || !arspFragments.pObject) {
+    if (!pMap->GetAt(auiTerminalFormID, apFragments) || !apFragments.pObject) {
         BSAutoMemContext memCtx(0x16);
-        arspFragments = new TerminalFragments();
+        apFragments = new TerminalFragments();
         uint32_t uiHash;
-        BSCRC32::GenerateCRC(uiHash, auiFormID, 0);
+        BSCRC32::GenerateCRC(uiHash, auiTerminalFormID, 0);
         uint32_t uiH = uiHash;
         bool bOut;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(pMap, pMap->pEntries, uiH, &auiFormID, &arspFragments, &bOut)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(pMap, pMap->pEntries, uiH, &auiTerminalFormID, &apFragments, &bOut)) {
             pMap->DoRehash();
         }
     }

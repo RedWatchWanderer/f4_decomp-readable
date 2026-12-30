@@ -26,13 +26,13 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hkaAnimationPreviewColorContainer::newPreviewColor(unsigned int value)
+void hkaAnimationPreviewColorContainer::newPreviewColor(unsigned int color)
 {
     IntArray* array = (IntArray*)&unk10;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
+    array->data[(int64_t)(int32_t)array->unk08] = color;
     array->unk08++;
 }

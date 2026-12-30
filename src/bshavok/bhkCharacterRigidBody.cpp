@@ -67,22 +67,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterRigidBody::setWorld(hknpBSWorld* apArg2)
+void hknpBSCharacterRigidBody::setWorld(hknpBSWorld* apWorld)
 {
-    if (m_world != apArg2)
+    if (m_world != apWorld)
     {
         if (m_world != 0)
         {
             if (m_subscribedToWorld != 0)
             {
-                hknpBSCharacterRigidBody_removeWorldSubscriptions(this, apArg2);
+                hknpBSCharacterRigidBody_removeWorldSubscriptions(this, apWorld);
             }
             HkRemoveReference(m_world);
         }
-        m_world = apArg2;
-        if (apArg2 != 0)
+        m_world = apWorld;
+        if (apWorld != 0)
         {
-            HkAddReference(apArg2);
+            HkAddReference(apWorld);
         }
     }
 }
@@ -582,7 +582,7 @@ struct hkMemberSlotStub {
     hkUptr m_event;             // +0x18
 };
 
-void* hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* owner, hkUptr member, hkUptr event)
+void* hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* owner, hkUptr object, hkUptr method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);     // router.m_heap
@@ -592,9 +592,9 @@ void* hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* 
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);             // base ctor vft
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);                 // masked copy in own reg
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
-        p->m_event = event;
+        p->m_event = method;
         p->m_vft = reinterpret_cast<void**>(hkSignal2_MemberSlot_vftable_hknpBSCharacterRigidBody_hknpCharacterRigidBody);             // derived vft
         return p;
     }
@@ -628,7 +628,7 @@ struct hkMemberSlotStub {
     hkUptr m_event;             // +0x18
 };
 
-void* hkSignal1_subscribe_hknpBSCharacterRigidBody(void* owner, hkUptr member, hkUptr event)
+void* hkSignal1_subscribe_hknpBSCharacterRigidBody(void* owner, hkUptr object, hkUptr method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);     // router.m_heap
@@ -638,9 +638,9 @@ void* hkSignal1_subscribe_hknpBSCharacterRigidBody(void* owner, hkUptr member, h
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);             // base ctor vft
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);                 // masked copy in own reg
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
-        p->m_event = event;
+        p->m_event = method;
         p->m_vft = reinterpret_cast<void**>(hkSignal1_MemberSlot_vftable_hknpBSCharacterRigidBody);             // derived vft
         return p;
     }
@@ -674,7 +674,7 @@ struct hkMemberSlotStub {
     hkUptr m_event;             // +0x18
 };
 
-void* hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(void* owner, hkUptr member, hkUptr event)
+void* hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(void* owner, hkUptr object, hkUptr method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);     // router.m_heap
@@ -684,9 +684,9 @@ void* hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(void* owner, hk
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);             // base ctor vft
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);                 // masked copy in own reg
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
-        p->m_event = event;
+        p->m_event = method;
         p->m_vft = reinterpret_cast<void**>(hkSignal2_MemberSlot_vftable_hknpStepInput_hknpBSCharacterRigidBody);             // derived vft
         return p;
     }
@@ -1206,7 +1206,7 @@ struct StackObj20
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediateCmd* apArg2)
+int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediateCmd* aValue)
 {
     StackObj20 tmp;
     int value = apArg1->m8;
@@ -1218,12 +1218,12 @@ int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediat
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)result << 6));
         if (sub != 0)
         {
-            sub->m0 = apArg2->m0;
-            sub->m10 = apArg2->m10;
-            sub->m20 = apArg2->m20;
-            sub->m28 = apArg2->m28;
-            sub->m2c = apArg2->m2c;
-            sub->m30 = apArg2->m30;
+            sub->m0 = aValue->m0;
+            sub->m10 = aValue->m10;
+            sub->m20 = aValue->m20;
+            sub->m28 = aValue->m28;
+            sub->m2c = aValue->m2c;
+            sub->m30 = aValue->m30;
         }
     }
     return result;
@@ -1267,7 +1267,7 @@ struct StackObj20
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* apArg2)
+int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
 {
     StackObj20 tmp;
     int value = apArg1->m8;
@@ -1279,9 +1279,9 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* apArg2)
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)result * 0x30));
         if (sub != 0)
         {
-            sub->m0 = apArg2->m0;
-            sub->m10 = apArg2->m10;
-            sub->m20 = apArg2->m20;
+            sub->m0 = aValue->m0;
+            sub->m10 = aValue->m10;
+            sub->m20 = aValue->m20;
         }
     }
     return result;
@@ -1576,17 +1576,17 @@ struct ElementArray {
 
 // Sets the number of elements, growing the storage when needed (to at least double the capacity) and constructing
 // every new element.
-void ElementArray::hkArray_setSize_hknpCharacterRigidBody(int newSize)
+void ElementArray::hkArray_setSize_hknpCharacterRigidBody(int size)
 {
     int capacity = getCapacity();
-    if (capacity < newSize) {
+    if (capacity < size) {
         int doubled = 2 * capacity;
-        int newCapacity = (newSize < doubled) ? doubled : newSize;
+        int newCapacity = (size < doubled) ? doubled : size;
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(ContactPointInfo));
     }
 
-    Construct(m_data + m_size, newSize - m_size);
-    m_size = newSize;
+    Construct(m_data + m_size, size - m_size);
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hknpCharacterRigidBody
 

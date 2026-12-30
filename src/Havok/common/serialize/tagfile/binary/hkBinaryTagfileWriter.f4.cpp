@@ -939,9 +939,9 @@ public:
     void _writeMembersCommon(const hkDataObject&,const ObjectDetails&);
 };
 // src: PC_PDB_2019 0x1417e9be0
-void Writer::_writeMembersCommon(const hkDataObject& object,const ObjectDetails& details)
+void Writer::_writeMembersCommon(const hkDataObject& obj,const ObjectDetails& details)
 {
-    const hkDataClass klass = { object.m_impl->getClass() };
+    const hkDataClass klass = { obj.m_impl->getClass() };
     int numMembers = klass.m_impl->getNumMembers();
     MemberWriteFlags flags(numMembers);
     {
@@ -950,12 +950,12 @@ void Writer::_writeMembersCommon(const hkDataObject& object,const ObjectDetails&
         m_archive.writeRaw(bytes.begin(), bytes.getSize());
         flags.fromBytes(bytes.begin(), bytes.getSize());
     }
-    hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator> members(numMembers);
-    klass.m_impl->getAllMemberInfo(members);
+    hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator> memberInfos(numMembers);
+    klass.m_impl->getAllMemberInfo(memberInfos);
     for (hkLong i = 0; i < numMembers; ++i) {
-        const hkDataClass_MemberInfo& member = members.begin()[i];
+        const hkDataClass_MemberInfo& member = memberInfos.begin()[i];
         if (flags.begin()[i]) {
-            hkDataObject_Value value = object.m_impl->accessByName(member.m_name);
+            hkDataObject_Value value = obj.m_impl->accessByName(member.m_name);
             writeBinaryValue(value, member);
         }
     }

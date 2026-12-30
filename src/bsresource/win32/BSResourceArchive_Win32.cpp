@@ -12,8 +12,8 @@ uint32_t BSResource_Archive2_ReaderStream_CreatePlatformContext()
 
 // @f4 0x141b8ce80
 // src: REASONED clears the output field and returns the constant result.
-uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* output) {
-    output[0] = 0;
+uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arRead) {
+    arRead[0] = 0;
     return 0x8;
 }
 
@@ -25,9 +25,9 @@ struct Arg2
 	unsigned __int64 u0;
 };
 
-unsigned int BSResource_Archive2_ReaderStream_PlatformSeek(void*, void*, Arg2* apArg2)
+unsigned int BSResource_Archive2_ReaderStream_PlatformSeek(void*, void*, Arg2* arPos)
 {
-	apArg2->u0 = 0;
+	arPos->u0 = 0;
 	return 8;
 }
 

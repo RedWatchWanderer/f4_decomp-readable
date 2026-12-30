@@ -2067,20 +2067,20 @@ struct VATS
     BSSpinLock lock;                // 0xd0
 };
 
-bool VATS::VATS_GetConditionFunctionAction(Object** out)
+bool VATS::VATS_GetConditionFunctionAction(Object** aspCommand)
 {
     bool found;
     {
         BSAutoLock guard(&lock);
-        Object* old = *out;
+        Object* old = *aspCommand;
         if (old)
         {
-            *out = 0;
+            *aspCommand = 0;
             BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
         }
-        Object** copy = out;
+        Object** copy = aspCommand;
         BSTArray_ForEach_lambda_bbf9dfaf(table, &copy);
-        found = *out != 0;
+        found = *aspCommand != 0;
     }
     return found;
 }
@@ -2156,8 +2156,8 @@ float VATS::GetPlayerUpdateMult() {
     } else {
         mult = 0.0f;
     }
-    SmartCmd<VATSCommand> cmd;
-    if (mult > 0.0f && BSTimer_fGlobalTimeMultiplier > 0.0f && VATS_GetCurrentAction(this, cmd) && cmd.ptr->type == 5) {
+    SmartCmd<VATSCommand> spcurrentCommand;
+    if (mult > 0.0f && BSTimer_fGlobalTimeMultiplier > 0.0f && VATS_GetCurrentAction(this, spcurrentCommand) && spcurrentCommand.ptr->type == 5) {
         float scaled = BSTimer_fGlobalTimeMultiplier * mult;
         scaled = (scaled > fVATSReloadMinTimeMult_uValue_str) ? scaled : fVATSReloadMinTimeMult_uValue_str;
         mult = scaled / BSTimer_fGlobalTimeMultiplier;
@@ -4091,10 +4091,10 @@ BSTEventSource<VATSEvents::ModeChange>* QModeChangeSource();
 namespace VATSEvents {
 
 // Removes a sink from the event source.  src: modding community (Buffout 4 PDB)
-void UnregisterForModeChange(BSTEventSink<VATSEvents::ModeChange>& sink)
+void UnregisterForModeChange(BSTEventSink<VATSEvents::ModeChange>& arSink)
 {
     MemoryContextScope context(102);
-    QModeChangeSource()->UnregisterSink(&sink);
+    QModeChangeSource()->UnregisterSink(&arSink);
 }
 
 }
@@ -4137,10 +4137,10 @@ BSTEventSource<VATSCommand>* QVATSCommandSource();
 namespace VATSEvents {
 
 // Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
-void RegisterForCommandEvent(BSTEventSink<VATSCommand>& sink)
+void RegisterForCommandEvent(BSTEventSink<VATSCommand>& arSink)
 {
     MemoryContextScope context(102);
-    QVATSCommandSource()->RegisterSink(&sink);
+    QVATSCommandSource()->RegisterSink(&arSink);
 }
 
 }
@@ -4183,10 +4183,10 @@ BSTEventSource<VATSCommand>* QVATSCommandSource();
 namespace VATSEvents {
 
 // Removes a sink from the event source.  src: modding community (Buffout 4 PDB)
-void UnregisterForCommandEvent(BSTEventSink<VATSCommand>& sink)
+void UnregisterForCommandEvent(BSTEventSink<VATSCommand>& arSink)
 {
     MemoryContextScope context(102);
-    QVATSCommandSource()->UnregisterSink(&sink);
+    QVATSCommandSource()->UnregisterSink(&arSink);
 }
 
 }
@@ -5039,12 +5039,12 @@ struct RemoveInvalidMeleeCommands
     BSContainer::ForEachResult VATS_lambda_e0e0cb45_operator_call(VATSCommand*& arpCommand, bool& abRemove) const throw();
 };
 
-BSContainer::ForEachResult RemoveInvalidMeleeCommands::VATS_lambda_e0e0cb45_operator_call(VATSCommand*& arpCommand, bool& abRemove) const throw()
+BSContainer::ForEachResult RemoveInvalidMeleeCommands::VATS_lambda_e0e0cb45_operator_call(VATSCommand*& arpCommand, bool& arbRemove) const throw()
 {
     if (ActionPoints_IsAttackAction(arpCommand->eAction))
     {
         NiPointer<TESObjectREFR> spTarget(GetSmartPointer(arpCommand->hTarget));
-        abRemove = !spTarget || spTarget->IsDead(false) ||
+        arbRemove = !spTarget || spTarget->IsDead(false) ||
                    ((arpCommand->ucFlags & 1) && IsAboveHealthThreshold(spTarget));
     }
     return BSContainer::kContinue;
@@ -5355,9 +5355,9 @@ namespace VATSUtils {
 void CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags type, ProjectileLaunchData& launchData, NiPointer<Projectile>& projectile);
 
 // src: PC_PDB_2019 0x140fe8f10
-void CreateAttackPredictionProjectile(NiPointer<Projectile>& projectile)
+void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
 {
-    projectile = 0;
+    aspProjectile = 0;
 
     TESAmmo* ammo = 0;
     BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
@@ -5372,14 +5372,14 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& projectile)
         if (projectileBase) {
             BGSProjectile::BGSProjectileFlags type = static_cast<BGSProjectile::BGSProjectileFlags>(projectileBase->flags & BGSProjectile::kTypeMask);
             if (type == BGSProjectile::kTypeArrow || type == BGSProjectile::kTypeBeam) {
-                ProjectileLaunchData launchData;
-                launchData.shooter = pPlayer_2;
-                launchData.projectileBase = projectileBase;
-                launchData.bAutoAim = true;
-                launchData.fromWeapon = weapon;
-                launchData.fromAmmo = ammo;
-                Projectile::SetOriginAndDirection(launchData);
-                CreatePredictionProjectile(type, launchData, projectile);
+                ProjectileLaunchData data;
+                data.shooter = pPlayer_2;
+                data.projectileBase = projectileBase;
+                data.bAutoAim = true;
+                data.fromWeapon = weapon;
+                data.fromAmmo = ammo;
+                Projectile::SetOriginAndDirection(data);
+                CreatePredictionProjectile(type, data, aspProjectile);
             }
         }
     }
@@ -5563,11 +5563,11 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
     while (!impact && arProjectile.fDistanceMoved <= arProjectile.fRange &&
            !(elapsed >= 10.0f)) {
       if (arProjectile.hDesiredTarget.uiHandle) {
-        NiPoint3 targetLoc = NiPoint3_ZERO;
+        NiPoint3 collideeAnticipatedLoc = NiPoint3_ZERO;
         BSPointerHandleSmartPointer<TESObjectREFR> sptarget(
             arProjectile.hDesiredTarget);
-        CombatUtilities_CalculateAnticipatedLocation(sptarget.pObject, elapsed, targetLoc);
-        arProjectile.AimAtPoint(targetLoc);
+        CombatUtilities_CalculateAnticipatedLocation(sptarget.pObject, elapsed, collideeAnticipatedLoc);
+        arProjectile.AimAtPoint(collideeAnticipatedLoc);
       }
       arProjectile.Move(0.033f);
       impact = arProjectile.GetImpactData();
@@ -5584,7 +5584,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
         NiAVObject *node = Actor_GetFireNode(pPlayer_2, BGSEquipIndex_DEFAULT);
         if (node) {
           NiPoint3 testLocFrom3rdP = node->translate;
-          NiPoint3 collideeAnticipatedLoc = NiPoint3_ZERO;
+          NiPoint3 targetLoc = NiPoint3_ZERO;
           Actor *actor = aspCollidedRef.pObject->formType == 65
                              ? static_cast<Actor *>(
                                    static_cast<TESObjectREFR *>(aspCollidedRef))
@@ -5592,13 +5592,13 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
           if (actor) {
             NiPoint3 location;
             int kind = Actor_RequestLOSLocation(pPlayer_2, actor, 3);
-            collideeAnticipatedLoc =
+            targetLoc =
                 *(*reinterpret_cast<ActorMethods **>(actor))
                      ->GetLOSLocation(actor, &location, kind);
           } else
-            collideeAnticipatedLoc = impact->location;
+            targetLoc = impact->location;
           arProjectile.SetLocationOnReference(testLocFrom3rdP);
-          arProjectile.Move(testLocFrom3rdP, collideeAnticipatedLoc);
+          arProjectile.Move(testLocFrom3rdP, targetLoc);
           impact = arProjectile.ImpactsA.first();
           if (impact) {
             NiPointer<TESObjectREFR> spcollideeFrom3rdP;

@@ -62,13 +62,13 @@ extern unsigned char hkbReferencePoseGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apArg1, void* apArg2)
+void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apArg1, void* skeleton)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 7);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;
-    apArg1->m_skeleton = apArg2;
+    apArg1->m_skeleton = skeleton;
     apArg1->m_syncInfo = 0;
     return apArg1;
 }
@@ -103,14 +103,14 @@ extern unsigned char hkbReferencePoseGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor(void*, void*);
 
-void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, Object2* apArg2)
+void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, Object2* that)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;
     apArg1->m_syncInfo = 0;
-    apArg1->m_skeleton = apArg2->m88;
+    apArg1->m_skeleton = that->m88;
     return apArg1;
 }
 }   // namespace ns_hkbReferencePoseGenerator_ctor_2
@@ -211,10 +211,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbReferencePoseGenerator_operator_new(unsigned long long value)
+void hkbReferencePoseGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbReferencePoseGenerator_operator_new
 

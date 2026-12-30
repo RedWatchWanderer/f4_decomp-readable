@@ -13,9 +13,9 @@ struct NiRTTI {
 };
 
 // Initializes the record from the two arguments and returns it.
-NiRTTI* NiRTTI_ctor(NiRTTI* self, void* first, void* second)
+NiRTTI* NiRTTI_ctor(NiRTTI* self, void* pcName, void* pkBaseRTTI)
 {
-    self->m_pcName = first;
-    self->m_pkBaseRTTI = second;
+    self->m_pcName = pcName;
+    self->m_pkBaseRTTI = pkBaseRTTI;
     return self;
 }

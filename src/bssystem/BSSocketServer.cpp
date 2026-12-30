@@ -168,7 +168,7 @@ struct BSSocketServer {
 
 // Binds the socket to a port on every local address: looks up the passive TCP address for the port over IPv6
 // and binds to the first answer.
-void BSSocketServer::BSSocketServer_Bind(unsigned int port)
+void BSSocketServer::BSSocketServer_Bind(unsigned int auiPort)
 {
     addrinfoW hints;
     memset(&hints, 0, sizeof(hints));
@@ -177,13 +177,13 @@ void BSSocketServer::BSSocketServer_Bind(unsigned int port)
     hints.ai_protocol = ProtocolTcp;
     hints.ai_flags = Passive;
 
-    wchar_t service[10];
-    _itow_s(port, service, 10);
+    wchar_t portA[10];
+    _itow_s(auiPort, portA, 10);
 
-    addrinfoW* result;
-    GetAddrInfoW(0, service, &hints, &result);
-    bind(socket, result->ai_addr, static_cast<int>(result->ai_addrlen));
-    FreeAddrInfoW(result);
+    addrinfoW* paddr;
+    GetAddrInfoW(0, portA, &hints, &paddr);
+    bind(socket, paddr->ai_addr, static_cast<int>(paddr->ai_addrlen));
+    FreeAddrInfoW(paddr);
 }
 }   // namespace ns_BSSocketServer_Bind
 

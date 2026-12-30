@@ -447,7 +447,7 @@ void hkbRadialSelectorGenerator::updateSync(const hkbContext &context) {
       if (ENABLE_FAST_FORWARD && radialSpeed > 0.0f) {
         const float localTime = m_radius / radialSpeed;
         for (int i = 0; i < 2; i++) {
-          hkQueue<hkbEvent> queue;
+          hkQueue<hkbEvent> eventQueue;
           rootBehavior->setActiveGeneratorLocalTime(context, pair.m_generators[i].m_generator, localTime);
         }
       }
@@ -456,7 +456,7 @@ void hkbRadialSelectorGenerator::updateSync(const hkbContext &context) {
       if (ENABLE_FAST_FORWARD) {
         const float radialSpeed = info.m_radialSpeed;
         if (radialSpeed > 0.0f) {
-          hkQueue<hkbEvent> queue;
+          hkQueue<hkbEvent> eventQueue;
           rootBehavior->setActiveGeneratorLocalTime(context, info.m_generator, m_radius / radialSpeed);
         }
       }
@@ -786,10 +786,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbRadialSelectorGenerator_operator_new(unsigned long long value)
+void hkbRadialSelectorGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbRadialSelectorGenerator_operator_new
 
@@ -1001,22 +1001,22 @@ public:
 template <>
 hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>&
 hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbRadialSelectorGenerator::GeneratorPair));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbRadialSelectorGenerator::GeneratorPair));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

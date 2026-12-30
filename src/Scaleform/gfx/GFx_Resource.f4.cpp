@@ -383,10 +383,10 @@ namespace Scaleform
         {
             vfptr = Scaleform_GFx_ResourceWeakLib_vftable;
             Lock::Locker lock(&ResourceLock);
-            ResourceHash::ConstIterator it;
-            it = Resources.Begin();
-            for (; !it.IsEnd(); ++it)
-                (*it).pResource->SetOwnerResourceLib(0);
+            ResourceHash::ConstIterator ires;
+            ires = Resources.Begin();
+            for (; !ires.IsEnd(); ++ires)
+                (*ires).pResource->SetOwnerResourceLib(0);
         }
     }
 }

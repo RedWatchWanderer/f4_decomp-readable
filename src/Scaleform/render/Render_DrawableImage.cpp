@@ -28,12 +28,12 @@ struct Holder {
     ImageBase* ref;
 };
 
-Holder* Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage(Holder* holder, Source* source)
+Holder* Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage(Holder* holder, Source* src)
 {
-    ImageBase* previous = source->ref;
+    ImageBase* previous = src->ref;
     if (previous != 0)
         previous->unk08();
-    holder->ref = source->ref;
+    holder->ref = src->ref;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage
@@ -386,15 +386,15 @@ extern uint8_t Scaleform_Render_DICommand_CopyChannel_vftable;
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, uint32_t, void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(Result* result, DICommand_CopyChannel* source);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_CopyChannel(DICommandQueue* context, DICommand_CopyChannel* source)
+bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_CopyChannel(DICommandQueue* context, DICommand_CopyChannel* src)
 {
     Result* result = reinterpret_cast<Result*>(Scaleform_Render_DICommandQueue_allocCommandFromPage(context, 0x38, &context->unk70));
     if (result != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, source);
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, src);
         result->vtable = &Scaleform_Render_DICommand_CopyChannel_vftable;
-        result->value1 = source->value1;
-        result->value2 = source->value2;
+        result->value1 = src->value1;
+        result->value2 = src->value2;
         return true;
     }
     return false;
@@ -483,11 +483,11 @@ struct DICommandQueue
     bool AddCommand(void* arg);
 };
 
-bool DICommandQueue::AddCommand(void* arg)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* created = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x30, &QueueLock_cs_DebugInfo);
     if (created != 0) {
-        Scaleform_Render_DICommand_Draw_ctor(created, arg);
+        Scaleform_Render_DICommand_Draw_ctor(created, src);
         return true;
     }
     return false;
@@ -519,11 +519,11 @@ struct DICommandQueue
     bool AddCommand(void* value);
 };
 
-bool DICommandQueue::AddCommand(void* value)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_FillRect_ctor_DICommand_FillRect(entry, value);
+        Scaleform_Render_DICommand_FillRect_ctor_DICommand_FillRect(entry, src);
         return true;
     }
     return false;
@@ -555,11 +555,11 @@ struct DICommandQueue
     bool AddCommand(void* value);
 };
 
-bool DICommandQueue::AddCommand(void* value)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(entry, value);
+        Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(entry, src);
         return true;
     }
     return false;
@@ -591,11 +591,11 @@ struct DICommandQueue
     bool AddCommand(void* arg);
 };
 
-bool DICommandQueue::AddCommand(void* arg)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* created = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x30, &QueueLock_cs_DebugInfo);
     if (created != 0) {
-        Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(created, arg);
+        Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(created, src);
         return true;
     }
     return false;
@@ -627,11 +627,11 @@ struct DICommandQueue
     bool AddCommand(void* value);
 };
 
-bool DICommandQueue::AddCommand(void* value)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(entry, value);
+        Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(entry, src);
         return true;
     }
     return false;
@@ -715,17 +715,17 @@ extern unsigned char Scaleform_Render_DICommand_Merge_vftable[];
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(DICommandQueue* apArg1, DICommand_Merge* apArg2)
+bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(DICommandQueue* apArg1, DICommand_Merge* src)
 {
     void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(apArg1, 0x40, &apArg1->m70);
     if (result != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, apArg2);
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, src);
         ((DICommand*)result)->m0 = Scaleform_Render_DICommand_Merge_vftable;
-        ((DICommand*)result)->m30 = apArg2->m30;
-        ((DICommand*)result)->m34 = apArg2->m34;
-        ((DICommand*)result)->m38 = apArg2->m38;
-        ((DICommand*)result)->m3c = apArg2->m3c;
+        ((DICommand*)result)->m30 = src->m30;
+        ((DICommand*)result)->m34 = src->m34;
+        ((DICommand*)result)->m38 = src->m38;
+        ((DICommand*)result)->m3c = src->m3c;
         return true;
     }
     return false;
@@ -757,11 +757,11 @@ struct DICommandQueue
     bool AddCommand(void* value);
 };
 
-bool DICommandQueue::AddCommand(void* value)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(entry, value);
+        Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(entry, src);
         return true;
     }
     return false;
@@ -792,12 +792,12 @@ struct DICommandQueue
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*,uint32_t,void*);
 void Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(void* result, void* arg);
 
-bool DICommandQueue::AddCommand(void* arg)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x40, &unk70);
     if (result != 0)
     {
-        Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result, arg);
+        Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result, src);
         return true;
     }
     return false;
@@ -829,12 +829,12 @@ struct DICommandQueue
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void* site, uint32_t size, void* storage);
 void Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(void* item, void* value);
 
-bool DICommandQueue::AddCommand(void* value)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* item = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0xb0, &unk70);
     if (item != 0)
     {
-        Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(item, value);
+        Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(item, src);
         return true;
     }
     return false;
@@ -855,12 +855,12 @@ struct DICommandQueue
 void Scaleform_Render_DICommand_PixelDissolve_ctor(void*, void*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(DICommandQueue*, int, void*);
 
-bool DICommandQueue::AddCommand(void* apArg2)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x48, &m70);
     if (result != 0)
     {
-        Scaleform_Render_DICommand_PixelDissolve_ctor(result, apArg2);
+        Scaleform_Render_DICommand_PixelDissolve_ctor(result, src);
         return true;
     }
     return false;
@@ -919,15 +919,15 @@ extern uint8_t Scaleform_Render_DICommand_Scroll_vftable;
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, uint32_t, void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(Result*, Source*);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_Scroll(DICommandQueue* context, DICommand_Scroll* source)
+bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_Scroll(DICommandQueue* context, DICommand_Scroll* src)
 {
     LocalResult* result = reinterpret_cast<LocalResult*>(Scaleform_Render_DICommandQueue_allocCommandFromPage(context, 0x38, &context->unk70));
     if (result != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(reinterpret_cast<Result*>(result), reinterpret_cast<Source*>(source));
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(reinterpret_cast<Result*>(result), reinterpret_cast<Source*>(src));
         result->vtable = &Scaleform_Render_DICommand_Scroll_vftable;
-        result->value1 = source->value1;
-        result->value2 = source->value2;
+        result->value1 = src->value1;
+        result->value2 = src->value2;
         return true;
     }
     return false;
@@ -958,11 +958,11 @@ struct DICommandQueue
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*,uint32_t,void*);
 void Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(void* entry, void* value);
 
-bool DICommandQueue::AddCommand(void* value)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x20, (void*)&QueueLock_cs_DebugInfo);
     if (entry != 0) {
-        Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(entry, value);
+        Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(entry, src);
         return true;
     }
     return false;
@@ -994,11 +994,11 @@ struct DICommandQueue
     bool AddCommand(void* arg);
 };
 
-bool DICommandQueue::AddCommand(void* arg)
+bool DICommandQueue::AddCommand(void* src)
 {
     void* created = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x30, &unk70);
     if (created != 0) {
-        Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(created, arg);
+        Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(created, src);
         return true;
     }
     return false;
@@ -1036,18 +1036,18 @@ void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-bool DICommandQueue::AddCommand_NTS(DICommand_ApplyFilter* apArg2)
+bool DICommandQueue::AddCommand_NTS(DICommand_ApplyFilter* src)
 {
     Object2* result = (Object2*)(Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x38, &m70));
     if (result != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, apArg2);
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, src);
         result->m0 = Scaleform_Render_DICommand_ApplyFilter_vftable;
-        if (apArg2->m30 != 0)
+        if (src->m30 != 0)
         {
-            Scaleform_RefCountImpl_AddRef(apArg2->m30);
+            Scaleform_RefCountImpl_AddRef(src->m30);
         }
-        result->m30 = apArg2->m30;
+        result->m30 = src->m30;
         return true;
     }
     return false;
@@ -1217,15 +1217,15 @@ extern uint8_t Scaleform_Render_DICommand_CopyChannel_vftable;
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, uint32_t, void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(Result*, Source*);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyChannel(DICommandQueue* context, DICommand_CopyChannel* source)
+bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyChannel(DICommandQueue* context, DICommand_CopyChannel* src)
 {
     LocalResult* result = reinterpret_cast<LocalResult*>(Scaleform_Render_DICommandQueue_allocCommandFromPage(context, 0x38, &context->QueueLock_cs_DebugInfo));
     if (result != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(reinterpret_cast<Result*>(result), reinterpret_cast<Source*>(source));
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(reinterpret_cast<Result*>(result), reinterpret_cast<Source*>(src));
         result->vtable = &Scaleform_Render_DICommand_CopyChannel_vftable;
-        result->value1 = source->value1;
-        result->value2 = source->value2;
+        result->value1 = src->value1;
+        result->value2 = src->value2;
         return true;
     }
     return false;
@@ -1314,11 +1314,11 @@ struct DICommandQueue
     bool AddCommand_NTS(void* arg);
 };
 
-bool DICommandQueue::AddCommand_NTS(void* arg)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* created = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x30, &unk70);
     if (created != 0) {
-        Scaleform_Render_DICommand_Draw_ctor(created, arg);
+        Scaleform_Render_DICommand_Draw_ctor(created, src);
         return true;
     }
     return false;
@@ -1350,28 +1350,28 @@ extern "C" uint8_t Scaleform_Render_DICommand_FloodFill_vftable;
 
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void* owner, uint32_t size, void* allocator);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(char* owner, DICommand_FloodFill* source)
+bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(char* owner, DICommand_FloodFill* src)
 {
     Result* result = (Result*)Scaleform_Render_DICommandQueue_allocCommandFromPage(owner, 0x20, owner + 0x70);
     if (result)
     {
         result->vtable = &Scaleform_Render_DICommand_vftable;
 
-        void* object = source->object;
+        void* object = src->object;
         if (object)
         {
             void** vtbl = *(void***)object;
             ((void (*)(void*))vtbl[1])(object);
         }
 
-        result->object = source->object;
+        result->object = src->object;
         result->vtable = &Scaleform_Render_DICommand_FloodFill_vftable;
 
-        uint32_t field10 = source->unk10;
-        uint32_t field14 = source->unk14;
+        uint32_t field10 = src->unk10;
+        uint32_t field14 = src->unk14;
         result->unk10 = field10;
         result->unk14 = field14;
-        result->unk18 = source->unk18;
+        result->unk18 = src->unk18;
 
         return true;
     }
@@ -1404,11 +1404,11 @@ struct DICommandQueue
     bool AddCommand_NTS(void* value);
 };
 
-bool DICommandQueue::AddCommand_NTS(void* value)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(entry, value);
+        Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(entry, src);
         return true;
     }
     return false;
@@ -1455,20 +1455,20 @@ public:
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_GetPixel32_vftable[];
 
-bool Scaleform::Render::DICommandQueue::AddCommand_NTS(const DICommand_GetPixel32& command)
+bool Scaleform::Render::DICommandQueue::AddCommand_NTS(const DICommand_GetPixel32& src)
 {
     void* memory = allocCommandFromPage(0x20, &queueLock);
     if (memory != NULL)
     {
         DICommand_GetPixel32* target = (DICommand_GetPixel32*)memory;
         target->unknown000 = Scaleform_Render_DICommand_vftable;
-        if (command.lock != NULL)
-            command.lock->unknown008();
-        target->lock = command.lock;
+        if (src.lock != NULL)
+            src.lock->unknown008();
+        target->lock = src.lock;
         target->unknown000 = Scaleform_Render_DICommand_GetPixel32_vftable;
-        target->unknown010 = command.unknown010;
-        target->unknown014 = command.unknown014;
-        target->unknown018 = command.unknown018;
+        target->unknown010 = src.unknown010;
+        target->unknown014 = src.unknown014;
+        target->unknown018 = src.unknown018;
         return true;
     }
     return false;
@@ -1500,11 +1500,11 @@ struct DICommandQueue
     bool AddCommand_NTS(void* arg);
 };
 
-bool DICommandQueue::AddCommand_NTS(void* arg)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* created = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x30, &unk70);
     if (created != 0) {
-        Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(created, arg);
+        Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(created, src);
         return true;
     }
     return false;
@@ -1536,11 +1536,11 @@ struct DICommandQueue
     bool AddCommand_NTS(void* value);
 };
 
-bool DICommandQueue::AddCommand_NTS(void* value)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(entry, value);
+        Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(entry, src);
         return true;
     }
     return false;
@@ -1635,11 +1635,11 @@ struct DICommandQueue
     bool AddCommand_NTS(void* value);
 };
 
-bool DICommandQueue::AddCommand_NTS(void* value)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x28, &storage);
     if (entry != 0) {
-        Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(entry, value);
+        Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(entry, src);
         return true;
     }
     return false;
@@ -1670,12 +1670,12 @@ struct DICommandQueue
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*,uint32_t,void*);
 void Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(void* result, void* arg);
 
-bool DICommandQueue::AddCommand_NTS(void* arg)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x40, &unk70);
     if (result != 0)
     {
-        Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result, arg);
+        Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result, src);
         return true;
     }
     return false;
@@ -1707,12 +1707,12 @@ struct DICommandQueue
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void* site, uint32_t size, void* storage);
 void Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(void* item, void* value);
 
-bool DICommandQueue::AddCommand_NTS(void* value)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* item = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0xb0, &QueueLock_cs_DebugInfo);
     if (item != 0)
     {
-        Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(item, value);
+        Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(item, src);
         return true;
     }
     return false;
@@ -1811,15 +1811,15 @@ extern uint8_t Scaleform_Render_DICommand_Scroll_vftable;
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, uint32_t, void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(Result*, Source*);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Scroll(DICommandQueue* context, DICommand_Scroll* source)
+bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Scroll(DICommandQueue* context, DICommand_Scroll* src)
 {
     LocalResult* result = reinterpret_cast<LocalResult*>(Scaleform_Render_DICommandQueue_allocCommandFromPage(context, 0x38, &context->QueueLock_cs_DebugInfo));
     if (result != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(reinterpret_cast<Result*>(result), reinterpret_cast<Source*>(source));
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(reinterpret_cast<Result*>(result), reinterpret_cast<Source*>(src));
         result->vtable = &Scaleform_Render_DICommand_Scroll_vftable;
-        result->value1 = source->value1;
-        result->value2 = source->value2;
+        result->value1 = src->value1;
+        result->value2 = src->value2;
         return true;
     }
     return false;
@@ -1850,11 +1850,11 @@ struct DICommandQueue
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*,uint32_t,void*);
 void Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(void* entry, void* value);
 
-bool DICommandQueue::AddCommand_NTS(void* value)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* entry = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x20, (void*)&QueueLock_cs_DebugInfo);
     if (entry != 0) {
-        Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(entry, value);
+        Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(entry, src);
         return true;
     }
     return false;
@@ -1886,11 +1886,11 @@ struct DICommandQueue
     bool AddCommand_NTS(void* arg);
 };
 
-bool DICommandQueue::AddCommand_NTS(void* arg)
+bool DICommandQueue::AddCommand_NTS(void* src)
 {
     void* created = Scaleform_Render_DICommandQueue_allocCommandFromPage(this, 0x30, &unk70);
     if (created != 0) {
-        Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(created, arg);
+        Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(created, src);
         return true;
     }
     return false;
@@ -1977,18 +1977,18 @@ extern unsigned char Scaleform_Render_DICommand_ApplyFilter_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_ApplyFilter(Object* apArg1, DICommand_ApplyFilter* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_ApplyFilter(Object* p, DICommand_ApplyFilter* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_ApplyFilter_vftable;
-        if (apArg2->m30 != 0)
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_ApplyFilter_vftable;
+        if (source->m30 != 0)
         {
-            Scaleform_RefCountImpl_AddRef(apArg2->m30);
+            Scaleform_RefCountImpl_AddRef(source->m30);
         }
-        apArg1->m30 = apArg2->m30;
-        return apArg1;
+        p->m30 = source->m30;
+        return p;
     }
     return 0;
 }
@@ -2023,19 +2023,19 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_Clear_vftable[];
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_Clear(Object* apArg1, DICommand_Clear* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_Clear(Object* p, DICommand_Clear* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = Scaleform_Render_DICommand_vftable;
-        if (apArg2->m8 != 0)
+        p->m0 = Scaleform_Render_DICommand_vftable;
+        if (source->m8 != 0)
         {
-            apArg2->m8->vf1(apArg2);
+            source->m8->vf1(source);
         }
-        apArg1->m8 = apArg2->m8;
-        apArg1->m0 = Scaleform_Render_DICommand_Clear_vftable;
-        apArg1->m10 = apArg2->m10;
-        return apArg1;
+        p->m8 = source->m8;
+        p->m0 = Scaleform_Render_DICommand_Clear_vftable;
+        p->m10 = source->m10;
+        return p;
     }
     return 0;
 }
@@ -2068,17 +2068,17 @@ struct DICommand_ColorTransform
 extern unsigned char Scaleform_Render_DICommand_ColorTransform_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_ColorTransform(Object* apArg1, DICommand_ColorTransform* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_ColorTransform(Object* p, DICommand_ColorTransform* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_ColorTransform_vftable;
-        apArg1->m30 = apArg2->m30;
-        apArg1->m38 = apArg2->m38;
-        apArg1->m40 = apArg2->m40;
-        apArg1->m48 = apArg2->m48;
-        return apArg1;
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_ColorTransform_vftable;
+        p->m30 = source->m30;
+        p->m38 = source->m38;
+        p->m40 = source->m40;
+        p->m48 = source->m48;
+        return p;
     }
     return 0;
 }
@@ -2112,18 +2112,18 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_Compare_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_Compare(Object* apArg1, DICommand_Compare* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_Compare(Object* p, DICommand_Compare* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_Compare_vftable;
-        if (apArg2->m30 != 0)
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_Compare_vftable;
+        if (source->m30 != 0)
         {
-            apArg2->m30->vf1();
+            source->m30->vf1();
         }
-        apArg1->m30 = apArg2->m30;
-        return apArg1;
+        p->m30 = source->m30;
+        return p;
     }
     return 0;
 }
@@ -2152,15 +2152,15 @@ struct DICommand_CopyChannel
 extern unsigned char Scaleform_Render_DICommand_CopyChannel_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_CopyChannel(Object* apArg1, DICommand_CopyChannel* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_CopyChannel(Object* p, DICommand_CopyChannel* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_CopyChannel_vftable;
-        apArg1->m30 = apArg2->m30;
-        apArg1->m34 = apArg2->m34;
-        return apArg1;
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_CopyChannel_vftable;
+        p->m30 = source->m30;
+        p->m34 = source->m34;
+        return p;
     }
     return 0;
 }
@@ -2200,22 +2200,22 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_CopyPixels_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_CopyPixels(Object* apArg1, DICommand_CopyPixels* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_CopyPixels(Object* p, DICommand_CopyPixels* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_CopyPixels_vftable;
-        if (apArg2->m30 != 0)
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_CopyPixels_vftable;
+        if (source->m30 != 0)
         {
-            apArg2->m30->vf1();
+            source->m30->vf1();
         }
-        apArg1->m30 = apArg2->m30;
-        int value = apArg2->m3c;
-        apArg1->m38 = apArg2->m38;
-        apArg1->m3c = value;
-        apArg1->m40 = apArg2->m40;
-        return apArg1;
+        p->m30 = source->m30;
+        int value = source->m3c;
+        p->m38 = source->m38;
+        p->m3c = value;
+        p->m40 = source->m40;
+        return p;
     }
     return 0;
 }
@@ -2248,18 +2248,18 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_CreateTexture_vftable[];
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_CreateTexture(Object* apArg1, DICommand_CreateTexture* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_CreateTexture(Object* p, DICommand_CreateTexture* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = Scaleform_Render_DICommand_vftable;
-        if (apArg2->m8 != 0)
+        p->m0 = Scaleform_Render_DICommand_vftable;
+        if (source->m8 != 0)
         {
-            apArg2->m8->vf1(apArg2);
+            source->m8->vf1(source);
         }
-        apArg1->m8 = apArg2->m8;
-        apArg1->m0 = Scaleform_Render_DICommand_CreateTexture_vftable;
-        return apArg1;
+        p->m8 = source->m8;
+        p->m0 = Scaleform_Render_DICommand_CreateTexture_vftable;
+        return p;
     }
     return 0;
 }
@@ -2298,22 +2298,22 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_FloodFill_vftable[];
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_FloodFill(Object* apArg1, DICommand_FloodFill* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_FloodFill(Object* p, DICommand_FloodFill* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = Scaleform_Render_DICommand_vftable;
-        if (apArg2->m8 != 0)
+        p->m0 = Scaleform_Render_DICommand_vftable;
+        if (source->m8 != 0)
         {
-            apArg2->m8->vf1(apArg2);
+            source->m8->vf1(source);
         }
-        apArg1->m8 = apArg2->m8;
-        apArg1->m0 = Scaleform_Render_DICommand_FloodFill_vftable;
-        int value = apArg2->m14;
-        apArg1->m10 = apArg2->m10;
-        apArg1->m14 = value;
-        apArg1->m18 = apArg2->m18;
-        return apArg1;
+        p->m8 = source->m8;
+        p->m0 = Scaleform_Render_DICommand_FloodFill_vftable;
+        int value = source->m14;
+        p->m10 = source->m10;
+        p->m14 = value;
+        p->m18 = source->m18;
+        return p;
     }
     return 0;
 }
@@ -2352,21 +2352,21 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_GetPixel32_vftable[];
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_GetPixel32(Object* apArg1, DICommand_GetPixel32* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_GetPixel32(Object* p, DICommand_GetPixel32* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = Scaleform_Render_DICommand_vftable;
-        if (apArg2->m8 != 0)
+        p->m0 = Scaleform_Render_DICommand_vftable;
+        if (source->m8 != 0)
         {
-            apArg2->m8->vf1(apArg2);
+            source->m8->vf1(source);
         }
-        apArg1->m8 = apArg2->m8;
-        apArg1->m0 = Scaleform_Render_DICommand_GetPixel32_vftable;
-        apArg1->m10 = apArg2->m10;
-        apArg1->m14 = apArg2->m14;
-        apArg1->m18 = apArg2->m18;
-        return apArg1;
+        p->m8 = source->m8;
+        p->m0 = Scaleform_Render_DICommand_GetPixel32_vftable;
+        p->m10 = source->m10;
+        p->m14 = source->m14;
+        p->m18 = source->m18;
+        return p;
     }
     return 0;
 }
@@ -2399,17 +2399,17 @@ struct DICommand_Merge
 extern unsigned char Scaleform_Render_DICommand_Merge_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_Merge(Object* apArg1, DICommand_Merge* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_Merge(Object* p, DICommand_Merge* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_Merge_vftable;
-        apArg1->m30 = apArg2->m30;
-        apArg1->m34 = apArg2->m34;
-        apArg1->m38 = apArg2->m38;
-        apArg1->m3c = apArg2->m3c;
-        return apArg1;
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_Merge_vftable;
+        p->m30 = source->m30;
+        p->m34 = source->m34;
+        p->m38 = source->m38;
+        p->m3c = source->m3c;
+        return p;
     }
     return 0;
 }
@@ -2438,15 +2438,15 @@ struct DICommand_Scroll
 extern unsigned char Scaleform_Render_DICommand_Scroll_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_Scroll(Object* apArg1, DICommand_Scroll* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_Scroll(Object* p, DICommand_Scroll* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_Scroll_vftable;
-        apArg1->m30 = apArg2->m30;
-        apArg1->m34 = apArg2->m34;
-        return apArg1;
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_Scroll_vftable;
+        p->m30 = source->m30;
+        p->m34 = source->m34;
+        return p;
     }
     return 0;
 }
@@ -2481,18 +2481,18 @@ struct DICommand_Threshold
 extern unsigned char Scaleform_Render_DICommand_Threshold_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void*);
 
-void* Scaleform_Construct_Scaleform_Render_DICommand_Threshold(Object* apArg1, DICommand_Threshold* apArg2)
+void* Scaleform_Construct_Scaleform_Render_DICommand_Threshold(Object* p, DICommand_Threshold* source)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(apArg1, apArg2);
-        apArg1->m0 = Scaleform_Render_DICommand_Threshold_vftable;
-        apArg1->m30 = apArg2->m30;
-        apArg1->m34 = apArg2->m34;
-        apArg1->m38 = apArg2->m38;
-        apArg1->m3c = apArg2->m3c;
-        apArg1->m40 = apArg2->m40;
-        return apArg1;
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
+        p->m0 = Scaleform_Render_DICommand_Threshold_vftable;
+        p->m30 = source->m30;
+        p->m34 = source->m34;
+        p->m38 = source->m38;
+        p->m3c = source->m3c;
+        p->m40 = source->m40;
+        return p;
     }
     return 0;
 }
@@ -2538,7 +2538,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_DICommand_ApplyFilter(void*, voi
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_ApplyFilter* apArg2)
+void DrawableImage::addCommand(DICommand_ApplyFilter* cmd)
 {
     if (pContext != 0)
     {
@@ -2547,10 +2547,10 @@ void DrawableImage::addCommand(DICommand_ApplyFilter* apArg2)
             pContext->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_DICommand_ApplyFilter(pQueue, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_DICommand_ApplyFilter(pQueue, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -2598,7 +2598,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_DICommand_Clear(void*, void*);
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_Clear* apArg2)
+void DrawableImage::addCommand(DICommand_Clear* cmd)
 {
     if (pContext != 0)
     {
@@ -2607,10 +2607,10 @@ void DrawableImage::addCommand(DICommand_Clear* apArg2)
             pContext->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_DICommand_Clear(pQueue, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_DICommand_Clear(pQueue, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -2658,7 +2658,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(voi
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_ColorTransform* apArg2)
+void DrawableImage::addCommand(DICommand_ColorTransform* cmd)
 {
     if (pContext != 0)
     {
@@ -2667,10 +2667,10 @@ void DrawableImage::addCommand(DICommand_ColorTransform* apArg2)
             pContext->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(pQueue, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(pQueue, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -2718,7 +2718,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_DICommand_Compare(void*, void*);
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_Compare* apArg2)
+void DrawableImage::addCommand(DICommand_Compare* cmd)
 {
     if (mb0 != 0)
     {
@@ -2727,10 +2727,10 @@ void DrawableImage::addCommand(DICommand_Compare* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_DICommand_Compare(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_DICommand_Compare(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -2799,7 +2799,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 Object5* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_CopyChannel* apArg2)
+void DrawableImage::addCommand(DICommand_CopyChannel* cmd)
 {
     if (mb0 != 0)
     {
@@ -2808,18 +2808,18 @@ void DrawableImage::addCommand(DICommand_CopyChannel* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         Object5* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x38, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result2, apArg2);
+            Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result2, cmd);
             result2->m0 = Scaleform_Render_DICommand_CopyChannel_vftable;
-            result2->m30 = apArg2->m30;
-            result2->m34 = apArg2->m34;
+            result2->m30 = cmd->m30;
+            result2->m34 = cmd->m34;
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -2868,7 +2868,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels(void*, 
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_CopyPixels* apArg2)
+void DrawableImage::addCommand(DICommand_CopyPixels* cmd)
 {
     if (mb0 != 0)
     {
@@ -2877,10 +2877,10 @@ void DrawableImage::addCommand(DICommand_CopyPixels* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -2928,7 +2928,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_DICommand_CreateTexture(void*, v
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_CreateTexture* apArg2)
+void DrawableImage::addCommand(DICommand_CreateTexture* cmd)
 {
     if (mb0 != 0)
     {
@@ -2937,10 +2937,10 @@ void DrawableImage::addCommand(DICommand_CreateTexture* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_DICommand_CreateTexture(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_DICommand_CreateTexture(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -2996,7 +2996,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_Draw* apArg2)
+void DrawableImage::addCommand(DICommand_Draw* cmd)
 {
     if (mb0 != 0)
     {
@@ -3005,15 +3005,15 @@ void DrawableImage::addCommand(DICommand_Draw* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x30, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_Draw_ctor(result2, apArg2);
+            Scaleform_Render_DICommand_Draw_ctor(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3070,7 +3070,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_FillRect* apArg2)
+void DrawableImage::addCommand(DICommand_FillRect* cmd)
 {
     if (mb0 != 0)
     {
@@ -3079,15 +3079,15 @@ void DrawableImage::addCommand(DICommand_FillRect* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x28, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_FillRect_ctor_DICommand_FillRect(result2, apArg2);
+            Scaleform_Render_DICommand_FillRect_ctor_DICommand_FillRect(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3136,7 +3136,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(void*, v
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_FloodFill* apArg2)
+void DrawableImage::addCommand(DICommand_FloodFill* cmd)
 {
     if (mb0 != 0)
     {
@@ -3145,10 +3145,10 @@ void DrawableImage::addCommand(DICommand_FloodFill* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -3204,7 +3204,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_GetColorBoundsRect* apArg2)
+void DrawableImage::addCommand(DICommand_GetColorBoundsRect* cmd)
 {
     if (mb0 != 0)
     {
@@ -3213,15 +3213,15 @@ void DrawableImage::addCommand(DICommand_GetColorBoundsRect* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x28, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(result2, apArg2);
+            Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3270,7 +3270,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_GetPixel32(void*, 
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_GetPixel32* apArg2)
+void DrawableImage::addCommand(DICommand_GetPixel32* cmd)
 {
     if (mb0 != 0)
     {
@@ -3279,10 +3279,10 @@ void DrawableImage::addCommand(DICommand_GetPixel32* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_GetPixel32(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_GetPixel32(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -3338,7 +3338,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_GetPixels* apArg2)
+void DrawableImage::addCommand(DICommand_GetPixels* cmd)
 {
     if (mb0 != 0)
     {
@@ -3347,15 +3347,15 @@ void DrawableImage::addCommand(DICommand_GetPixels* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x30, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(result2, apArg2);
+            Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3412,7 +3412,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_Histogram* apArg2)
+void DrawableImage::addCommand(DICommand_Histogram* cmd)
 {
     if (mb0 != 0)
     {
@@ -3421,15 +3421,15 @@ void DrawableImage::addCommand(DICommand_Histogram* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x28, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(result2, apArg2);
+            Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3486,7 +3486,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_HitTest* apArg2)
+void DrawableImage::addCommand(DICommand_HitTest* cmd)
 {
     if (mb0 != 0)
     {
@@ -3495,15 +3495,15 @@ void DrawableImage::addCommand(DICommand_HitTest* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x48, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(result2, apArg2);
+            Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3552,7 +3552,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(void*, void*);
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_Merge* apArg2)
+void DrawableImage::addCommand(DICommand_Merge* cmd)
 {
     if (mb0 != 0)
     {
@@ -3561,10 +3561,10 @@ void DrawableImage::addCommand(DICommand_Merge* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -3620,7 +3620,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_Noise* apArg2)
+void DrawableImage::addCommand(DICommand_Noise* cmd)
 {
     if (mb0 != 0)
     {
@@ -3629,15 +3629,15 @@ void DrawableImage::addCommand(DICommand_Noise* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x28, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(result2, apArg2);
+            Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3694,7 +3694,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_PaletteMap* apArg2)
+void DrawableImage::addCommand(DICommand_PaletteMap* cmd)
 {
     if (mb0 != 0)
     {
@@ -3703,15 +3703,15 @@ void DrawableImage::addCommand(DICommand_PaletteMap* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x40, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result2, apArg2);
+            Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3768,7 +3768,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_PerlinNoise* apArg2)
+void DrawableImage::addCommand(DICommand_PerlinNoise* cmd)
 {
     if (mb0 != 0)
     {
@@ -3777,15 +3777,15 @@ void DrawableImage::addCommand(DICommand_PerlinNoise* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0xb0, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(result2, apArg2);
+            Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3842,7 +3842,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_PixelDissolve* apArg2)
+void DrawableImage::addCommand(DICommand_PixelDissolve* cmd)
 {
     if (mb0 != 0)
     {
@@ -3851,15 +3851,15 @@ void DrawableImage::addCommand(DICommand_PixelDissolve* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x48, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_PixelDissolve_ctor(result2, apArg2);
+            Scaleform_Render_DICommand_PixelDissolve_ctor(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3929,7 +3929,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 Object5* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_Scroll* apArg2)
+void DrawableImage::addCommand(DICommand_Scroll* cmd)
 {
     if (mb0 != 0)
     {
@@ -3938,18 +3938,18 @@ void DrawableImage::addCommand(DICommand_Scroll* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         Object5* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x38, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result2, apArg2);
+            Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result2, cmd);
             result2->m0 = Scaleform_Render_DICommand_Scroll_vftable;
-            result2->m30 = apArg2->m30;
-            result2->m34 = apArg2->m34;
+            result2->m30 = cmd->m30;
+            result2->m34 = cmd->m34;
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -4006,7 +4006,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_SetPixel32* apArg2)
+void DrawableImage::addCommand(DICommand_SetPixel32* cmd)
 {
     if (mb0 != 0)
     {
@@ -4015,15 +4015,15 @@ void DrawableImage::addCommand(DICommand_SetPixel32* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x20, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(result2, apArg2);
+            Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -4080,7 +4080,7 @@ void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*, int, void*);
 
-void DrawableImage::addCommand(DICommand_SetPixels* apArg2)
+void DrawableImage::addCommand(DICommand_SetPixels* cmd)
 {
     if (mb0 != 0)
     {
@@ -4089,15 +4089,15 @@ void DrawableImage::addCommand(DICommand_SetPixels* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this);
+    unsigned char result = Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this);
     if (result == 0)
     {
         void* result2 = Scaleform_Render_DICommandQueue_allocCommandFromPage(m50, 0x30, &m50->m70);
         if (result2 != 0)
         {
-            Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(result2, apArg2);
+            Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(result2, cmd);
         }
-        unsigned char result4 = apArg2->vf3();
+        unsigned char result4 = cmd->vf3();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -4146,7 +4146,7 @@ void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Threshold(void*, v
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 unsigned char Scaleform_Render_DICommand_ExecuteSWOnAddCommand(void*, DrawableImage*);
 
-void DrawableImage::addCommand(DICommand_Threshold* apArg2)
+void DrawableImage::addCommand(DICommand_Threshold* cmd)
 {
     if (mb0 != 0)
     {
@@ -4155,10 +4155,10 @@ void DrawableImage::addCommand(DICommand_Threshold* apArg2)
             mb0->pControlContext->DIChangesRequired = 1;
         }
     }
-    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(apArg2, this)) == 0)
+    if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Threshold(m50, apArg2);
-        if ((apArg2->vf3() & 0x10) != 0)
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Threshold(m50, cmd);
+        if ((cmd->vf3() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -5603,9 +5603,9 @@ struct Object
 extern unsigned char Scaleform_Render_DICommand_SourceRectImpl_vftable_DICommand_Merge[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(void*, void*, void*, void*, void*);
 
-void* Scaleform_Render_DICommand_SourceRectImpl_ctor_DrawableImage(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void* Scaleform_Render_DICommand_SourceRectImpl_ctor_DrawableImage(Object* apArg1, void* image, void* source, void* sr, void* dp)
 {
-    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, apArg2, apArg3, apArg4, apArg5);
+    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, image, source, sr, dp);
     apArg1->m0 = Scaleform_Render_DICommand_SourceRectImpl_vftable_DICommand_Merge;
     return apArg1;
 }
@@ -5895,12 +5895,12 @@ struct Holder {
     DrawableImage* ref;
 };
 
-Holder* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor(Holder* holder, Source* source)
+Holder* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor(Holder* holder, Source* src)
 {
-    DrawableImage* previous = source->ref;
+    DrawableImage* previous = src->ref;
     if (previous != 0)
         previous->unk08();
-    holder->ref = source->ref;
+    holder->ref = src->ref;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor
@@ -5914,11 +5914,11 @@ struct DrawableImage
 };
 
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot, DrawableImage* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot, DrawableImage* pobj)
 {
-    if (object)
-        object->unknown008();
-    slot->object = object;
+    if (pobj)
+        pobj->unknown008();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2
@@ -5955,11 +5955,11 @@ struct ImageBase
 };
 
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_2(ObjectSlot* slot, ImageBase* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_2(ObjectSlot* slot, ImageBase* pobj)
 {
-    if (object)
-        object->unknown008();
-    slot->object = object;
+    if (pobj)
+        pobj->unknown008();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_2
@@ -6015,14 +6015,14 @@ struct DICommand
 
 extern uint8_t Scaleform_Render_DICommand_vftable;
 
-DICommand* Scaleform_Render_DICommand_ctor_DrawableImage(DICommand* self, DrawableImage* object)
+DICommand* Scaleform_Render_DICommand_ctor_DrawableImage(DICommand* self, DrawableImage* image)
 {
     self->vtable = &Scaleform_Render_DICommand_vftable;
 
-    if (object != 0)
-        object->unk08();
+    if (image != 0)
+        image->unk08();
 
-    self->object = object;
+    self->object = image;
     return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ctor_DrawableImage
@@ -6199,24 +6199,24 @@ extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_SourceRect_vftable[];
 extern unsigned char Scaleform_Render_DICommand_ColorTransform_vftable[];
 
-__int64 Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(__int64 obj, __int64 obj2, __int64 obj3, __int64 obj4)
+__int64 Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(__int64 obj, __int64 image, __int64 rect, __int64 cxform)
 {
-    unsigned int value = *(int*)obj3;
-    unsigned int value2 = *(int*)(obj3 + 4);
+    unsigned int value = *(int*)rect;
+    unsigned int value2 = *(int*)(rect + 4);
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_vftable;
-    if (obj2 != 0) {
-        ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2);
+    if (image != 0) {
+        ((Callback)*(__int64*)((char*)*(__int64*)image + 8))(image);
     }
-    *(__int64*)(obj + 8) = obj2;
+    *(__int64*)(obj + 8) = image;
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_SourceRect_vftable;
-    if (obj2 != 0) {
-        ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2);
+    if (image != 0) {
+        ((Callback)*(__int64*)((char*)*(__int64*)image + 8))(image);
     }
-    *(__int64*)(obj + 0x10) = obj2;
-    unsigned int value3 = *(int*)obj3;
-    unsigned int value4 = *(int*)(obj3 + 0xc);
-    unsigned int value5 = *(int*)(obj3 + 8);
-    unsigned int value6 = *(int*)(obj3 + 4);
+    *(__int64*)(obj + 0x10) = image;
+    unsigned int value3 = *(int*)rect;
+    unsigned int value4 = *(int*)(rect + 0xc);
+    unsigned int value5 = *(int*)(rect + 8);
+    unsigned int value6 = *(int*)(rect + 4);
     *(int*)(obj + 0x18) = value3;
     *(int*)(obj + 0x1c) = value6;
     *(int*)(obj + 0x20) = value5;
@@ -6224,8 +6224,8 @@ __int64 Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(__int64 obj
     *(int*)(obj + 0x28) = value;
     *(int*)(obj + 0x2c) = value2;
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_ColorTransform_vftable;
-    _mm_storeu_ps((float*)(obj + 0x30), *(__m128*)obj4);
-    _mm_storeu_ps((float*)(obj + 0x40), *(__m128*)(obj4 + 0x10));
+    _mm_storeu_ps((float*)(obj + 0x30), *(__m128*)cxform);
+    _mm_storeu_ps((float*)(obj + 0x40), *(__m128*)(cxform + 0x10));
     return obj;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage
@@ -6334,27 +6334,27 @@ static __forceinline Object4* addref4(Object4* p)
     return p;
 }
 
-DICommand_Compare* DICommand_Compare::Scaleform_Render_DICommand_Compare_ctor_DrawableImage(DrawableImage* apArg2, Object4* apArg3, Object5* apArg4)
+DICommand_Compare* DICommand_Compare::Scaleform_Render_DICommand_Compare_ctor_DrawableImage(DrawableImage* image, Object4* cmp0, Object5* cmp1)
 {
     Object2 tmp;
-    Object2* result = apArg2->vf5(&tmp, apArg3, apArg4);
+    Object2* result = image->vf5(&tmp, cmp0, cmp1);
     int value2 = result->m0;
     int value3 = result->m4;
     this->m0 = Scaleform_Render_DICommand_vftable;
-    apArg2->vf1();
-    this->m8 = apArg2;
+    image->vf1();
+    this->m8 = image;
     this->m0 = Scaleform_Render_DICommand_SourceRect_vftable;
-    this->m10 = addref4(apArg3);
+    this->m10 = addref4(cmp0);
     this->m20 = value2;
     this->m18 = 0;
     this->m24 = value3;
     this->m28 = 0;
     this->m0 = Scaleform_Render_DICommand_Compare_vftable;
-    if (apArg4 != 0)
+    if (cmp1 != 0)
     {
-        apArg4->vf1();
+        cmp1->vf1();
     }
-    this->m30 = apArg4;
+    this->m30 = cmp1;
     return this;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Compare_ctor_DrawableImage
@@ -6889,23 +6889,23 @@ struct Object4
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_FillRect_vftable[];
 
-void* Scaleform_Render_DICommand_FillRect_ctor_DrawableImage(DICommand_FillRect* apArg1, DrawableImage* apArg2, Object3* apArg3, Object4* apArg4)
+void* Scaleform_Render_DICommand_FillRect_ctor_DrawableImage(DICommand_FillRect* apArg1, DrawableImage* image, Object3* rect, Object4* color)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
-    if (apArg2 != 0)
+    if (image != 0)
     {
-        apArg2->vf1(apArg2, apArg3, apArg4);
+        image->vf1(image, rect, color);
     }
-    apArg1->pImage = apArg2;
+    apArg1->pImage = image;
     apArg1->m0 = Scaleform_Render_DICommand_FillRect_vftable;
-    int value = apArg3->mc;
-    int value2 = apArg3->m8;
-    int value3 = apArg3->m4;
-    apArg1->ApplyRect_x1 = apArg3->m0;
+    int value = rect->mc;
+    int value2 = rect->m8;
+    int value3 = rect->m4;
+    apArg1->ApplyRect_x1 = rect->m0;
     apArg1->ApplyRect_y1 = value3;
     apArg1->ApplyRect_x2 = value2;
     apArg1->ApplyRect_y2 = value;
-    apArg1->FillColor = apArg4->m0;
+    apArg1->FillColor = color->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_FillRect_ctor_DrawableImage
@@ -6996,19 +6996,19 @@ struct Object4
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_FloodFill_vftable[];
 
-void* Scaleform_Render_DICommand_FloodFill_ctor_DrawableImage(DICommand_FloodFill* apArg1, DrawableImage* apArg2, Object3* apArg3, Object4* apArg4)
+void* Scaleform_Render_DICommand_FloodFill_ctor_DrawableImage(DICommand_FloodFill* apArg1, DrawableImage* image, Object3* pt, Object4* color)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
-    if (apArg2 != 0)
+    if (image != 0)
     {
-        apArg2->vf1(apArg2, apArg3, apArg4);
+        image->vf1(image, pt, color);
     }
-    apArg1->pImage = apArg2;
+    apArg1->pImage = image;
     apArg1->m0 = Scaleform_Render_DICommand_FloodFill_vftable;
-    int value = apArg3->m4;
-    apArg1->m10 = apArg3->m0;
+    int value = pt->m4;
+    apArg1->m10 = pt->m0;
     apArg1->m14 = value;
-    apArg1->m18 = apArg4->m0;
+    apArg1->m18 = color->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_FloodFill_ctor_DrawableImage
@@ -7161,18 +7161,18 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_GetPixel32_vftable[];
 
-void* Scaleform_Render_DICommand_GetPixel32_ctor_DrawableImage(DICommand_GetPixel32* apArg1, DrawableImage* apArg2, long apArg3, long apArg4, void* apArg5)
+void* Scaleform_Render_DICommand_GetPixel32_ctor_DrawableImage(DICommand_GetPixel32* apArg1, DrawableImage* image, long x, long y, void* result)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
-    if (apArg2 != 0)
+    if (image != 0)
     {
-        apArg2->vf1(apArg2, apArg3, apArg4);
+        image->vf1(image, x, y);
     }
-    (&apArg1->m8)[0] = apArg2;
-    apArg1->m10 = apArg3;
+    (&apArg1->m8)[0] = image;
+    apArg1->m10 = x;
     apArg1->m0 = Scaleform_Render_DICommand_GetPixel32_vftable;
-    apArg1->m18 = apArg5;
-    apArg1->m14 = apArg4;
+    apArg1->m18 = result;
+    apArg1->m14 = y;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_GetPixel32_ctor_DrawableImage
@@ -7431,29 +7431,29 @@ struct Object4
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern bool Scaleform_Render_DICommand_HitTest_vftable[];
 
-void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableImage* apArg2, Object4* apArg3, Object3* apArg4, unsigned int apArg5, void* __restrict apArg6)
+void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableImage* image, Object4* firstPoint, Object3* secondImage, unsigned int alphaThreshold, void* __restrict result)
 {
     this->m0 = Scaleform_Render_DICommand_vftable;
-    if (0 != apArg2)
+    if (0 != image)
     {
-        apArg2->vf1(apArg2, apArg3, apArg4);
+        image->vf1(image, firstPoint, secondImage);
     }
-    this->m8 = apArg2;
+    this->m8 = image;
     this->m0 = Scaleform_Render_DICommand_HitTest_vftable;
     this->m10 = 0;
     int value2;
-    int value3 = apArg4->mc;
-    value2 = apArg4->m4;
-    int value4 = apArg4->m8;
-    this->m18 = apArg4->m0;
+    int value3 = secondImage->mc;
+    value2 = secondImage->m4;
+    int value4 = secondImage->m8;
+    this->m18 = secondImage->m0;
     this->m1c = value2;
     this->m20 = value4;
     this->m24 = value3;
-    int value6 = apArg3->m4;
-    this->m28 = apArg3->m0;
+    int value6 = firstPoint->m4;
+    this->m28 = firstPoint->m0;
     this->m2c = value6;
-    this->m38 = apArg5;
-    this->m40 = apArg6;
+    this->m38 = alphaThreshold;
+    this->m40 = result;
     this->m3c = 0;
     return this;
 }
@@ -7550,14 +7550,14 @@ struct DICommand_Merge
 extern unsigned char Scaleform_Render_DICommand_Merge_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(void*, void*, void*, void*, void*);
 
-void* Scaleform_Render_DICommand_Merge_ctor_DrawableImage(DICommand_Merge* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, unsigned int apArg6, unsigned int apArg7, unsigned int apArg8, unsigned int apArg9)
+void* Scaleform_Render_DICommand_Merge_ctor_DrawableImage(DICommand_Merge* apArg1, void* image, void* source, void* sr, void* dp, unsigned int rmul, unsigned int gmul, unsigned int bmul, unsigned int amul)
 {
-    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, apArg2, apArg3, apArg4, apArg5);
+    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, image, source, sr, dp);
     apArg1->m0 = Scaleform_Render_DICommand_Merge_vftable;
-    apArg1->RedMultiplier = apArg6;
-    apArg1->GreenMultiplier = apArg7;
-    apArg1->BlueMultiplier = apArg8;
-    apArg1->AlphaMultiplier = apArg9;
+    apArg1->RedMultiplier = rmul;
+    apArg1->GreenMultiplier = gmul;
+    apArg1->BlueMultiplier = bmul;
+    apArg1->AlphaMultiplier = amul;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Merge_ctor_DrawableImage
@@ -7803,30 +7803,30 @@ struct DrawableImage
 extern "C" void* Scaleform_Render_DICommand_vftable;
 extern "C" void* Scaleform_Render_DICommand_PerlinNoise_vftable;
 
-void* Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(DICommand_PerlinNoise* apArg1, Object2* apArg2)
+void* Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(DICommand_PerlinNoise* apArg1, Object2* other)
 {
     apArg1->m0 = &Scaleform_Render_DICommand_vftable;
-    if (apArg2->m8 != 0)
+    if (other->m8 != 0)
     {
-        apArg2->m8->vf1(apArg2);
+        other->m8->vf1(other);
     }
-    apArg1->pImage = apArg2->m8;
+    apArg1->pImage = other->m8;
     apArg1->m0 = &Scaleform_Render_DICommand_PerlinNoise_vftable;
-    apArg1->FrequencyX = apArg2->m10;
-    apArg1->FrequencyY = apArg2->m14;
-    apArg1->NumOctaves = apArg2->m18;
-    apArg1->RandomSeed = apArg2->m1c;
-    apArg1->Stitch = apArg2->m20;
-    apArg1->FractalNoise = apArg2->m21;
-    apArg1->ChannelMask = apArg2->m24;
-    apArg1->GrayScale = apArg2->m28;
-    apArg1->OffsetCount = apArg2->mac;
-    if (apArg2->mac != 0)
+    apArg1->FrequencyX = other->m10;
+    apArg1->FrequencyY = other->m14;
+    apArg1->NumOctaves = other->m18;
+    apArg1->RandomSeed = other->m1c;
+    apArg1->Stitch = other->m20;
+    apArg1->FractalNoise = other->m21;
+    apArg1->ChannelMask = other->m24;
+    apArg1->GrayScale = other->m28;
+    apArg1->OffsetCount = other->mac;
+    if (other->mac != 0)
     {
-        uint64_t size = (uint64_t)apArg2->mac << 2;
+        uint64_t size = (uint64_t)other->mac << 2;
         if (size > 0x80)
             size = 0x80;
-        memcpy(apArg1->m2c, apArg2->m2c, size);
+        memcpy(apArg1->m2c, other->m2c, size);
     }
     return apArg1;
 }
@@ -7866,27 +7866,27 @@ extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_PerlinNoise_vftable[];
 void* memcpy_2(void*, void*, unsigned __int64);
 
-void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_PerlinNoise* apArg1, DrawableImage* apArg2, float apArg3, float apArg4, unsigned int apArg5, unsigned int apArg6, bool apArg7, bool apArg8, unsigned int apArg9, bool apArg10, void* apArg11, unsigned int apArg12)
+void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_PerlinNoise* apArg1, DrawableImage* image, float frequencyX, float frequencyY, unsigned int octaves, unsigned int seed, bool stitch, bool fractal, unsigned int channels, bool grayScale, void* offsets, unsigned int offsetCount)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
-    if (apArg2 != 0)
+    if (image != 0)
     {
-        apArg2->vf1();
+        image->vf1();
     }
-    (&apArg1->pImage)[0] = apArg2;
-    apArg1->FrequencyX = apArg3;
-    apArg1->FrequencyY = apArg4;
+    (&apArg1->pImage)[0] = image;
+    apArg1->FrequencyX = frequencyX;
+    apArg1->FrequencyY = frequencyY;
     apArg1->m0 = Scaleform_Render_DICommand_PerlinNoise_vftable;
-    apArg1->NumOctaves = apArg5;
-    apArg1->RandomSeed = apArg6;
-    apArg1->Stitch = apArg7;
-    apArg1->FractalNoise = apArg8;
-    apArg1->ChannelMask = apArg9;
-    apArg1->GrayScale = apArg10;
-    apArg1->OffsetCount = ((unsigned int)apArg12 < 0x10 ? apArg12 : 0x10);
-    if (apArg12 != 0)
+    apArg1->NumOctaves = octaves;
+    apArg1->RandomSeed = seed;
+    apArg1->Stitch = stitch;
+    apArg1->FractalNoise = fractal;
+    apArg1->ChannelMask = channels;
+    apArg1->GrayScale = grayScale;
+    apArg1->OffsetCount = ((unsigned int)offsetCount < 0x10 ? offsetCount : 0x10);
+    if (offsetCount != 0)
     {
-        memcpy_2(&apArg1->m2c, apArg11, ((unsigned __int64)(unsigned int)apArg12) << 2);
+        memcpy_2(&apArg1->m2c, offsets, ((unsigned __int64)(unsigned int)offsetCount) << 2);
     }
     return apArg1;
 }
@@ -8051,19 +8051,19 @@ struct Object3
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_SetPixel32_vftable[];
 
-void* Scaleform_Render_DICommand_SetPixel32_ctor_DrawableImage(DICommand_SetPixel32* apArg1, DrawableImage* apArg2, unsigned long apArg3, unsigned long apArg4, Object3* apArg5, bool apArg6)
+void* Scaleform_Render_DICommand_SetPixel32_ctor_DrawableImage(DICommand_SetPixel32* apArg1, DrawableImage* image, unsigned long x, unsigned long y, Object3* fill, bool alpha)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
-    if (apArg2 != 0)
+    if (image != 0)
     {
-        apArg2->vf1(apArg2, apArg3, apArg4);
+        image->vf1(image, x, y);
     }
-    (&apArg1->pImage)[0] = apArg2;
-    apArg1->m10 = apArg3;
-    apArg1->m14 = apArg4;
+    (&apArg1->pImage)[0] = image;
+    apArg1->m10 = x;
+    apArg1->m14 = y;
     apArg1->m0 = Scaleform_Render_DICommand_SetPixel32_vftable;
-    (&apArg1->m18)[0] = apArg5->m0;
-    apArg1->m1c = apArg6;
+    (&apArg1->m18)[0] = fill->m0;
+    apArg1->m1c = alpha;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixel32_ctor_DrawableImage
@@ -8301,15 +8301,15 @@ struct DICommand_Threshold
 extern unsigned char Scaleform_Render_DICommand_Threshold_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(void*, void*, void*, void*, void*);
 
-void* Scaleform_Render_DICommand_Threshold_ctor_DrawableImage(DICommand_Threshold* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, unsigned int apArg7, unsigned int apArg8, unsigned int apArg9, bool apArg10)
+void* Scaleform_Render_DICommand_Threshold_ctor_DrawableImage(DICommand_Threshold* apArg1, void* image, void* source, void* sr, void* dp, int op, unsigned int th, unsigned int col, unsigned int mask, bool copySource)
 {
-    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, apArg2, apArg3, apArg4, apArg5);
+    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, image, source, sr, dp);
     apArg1->m0 = Scaleform_Render_DICommand_Threshold_vftable;
-    apArg1->m30 = apArg6;
-    apArg1->m34 = apArg7;
-    apArg1->m38 = apArg8;
-    apArg1->m3c = apArg9;
-    apArg1->m40 = apArg10;
+    apArg1->m30 = op;
+    apArg1->m34 = th;
+    apArg1->m38 = col;
+    apArg1->m3c = mask;
+    apArg1->m40 = copySource;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Threshold_ctor_DrawableImage
@@ -8734,17 +8734,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_DICommandQueue_operator_assign(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_DICommandQueue_operator_assign(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DICommandQueue_operator_assign_Render_DrawableImage_2
@@ -8780,17 +8780,17 @@ struct Object4
 };
 
 
-void* Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign(Object3* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign(Object3* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        apArg2->m0->vf1(apArg2);
+        src->m0->vf1(src);
     }
     if (apArg1->m0 != 0)
     {
         apArg1->m0->vf2();
     }
-    apArg1->m0 = (Object4*)apArg2->m0;
+    apArg1->m0 = (Object4*)src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign
@@ -8809,14 +8809,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign_2(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign_2(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign_2
@@ -8833,17 +8833,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_DrawableImageContext_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_DrawableImageContext_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImageContext_operator_assign
@@ -11444,11 +11444,11 @@ struct DrawableImageContext
 
 void Scaleform_Render_ContextImpl_Context_NextCapture(void* ptr, void* arg, int flags);
 
-void Scaleform_Render_DrawableImageContext_ExecuteNextCapture(DrawableImageContext* holder, void* arg)
+void Scaleform_Render_DrawableImageContext_ExecuteNextCapture(DrawableImageContext* holder, void* notify)
 {
     void* ptr = holder->RContext;
     if (ptr != 0)
-        Scaleform_Render_ContextImpl_Context_NextCapture(ptr, arg, 0);
+        Scaleform_Render_ContextImpl_Context_NextCapture(ptr, notify, 0);
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_ExecuteNextCapture
 
@@ -11806,18 +11806,18 @@ struct Interfaces {
     void* RenderThreadID;
 };
 
-void Scaleform_Render_DrawableImageContext_GetRenderInterfacesRT(DrawableImageContext* source, Interfaces* dest)
+void Scaleform_Render_DrawableImageContext_GetRenderInterfacesRT(DrawableImageContext* source, Interfaces* p)
 {
     source->pRTCommandQueue->unk10();
 
     if (source->IDefaults_pTextureManager != 0)
-        dest->pTextureManager = source->IDefaults_pTextureManager;
+        p->pTextureManager = source->IDefaults_pTextureManager;
     if (source->IDefaults_pHAL != 0)
-        dest->pHAL = source->IDefaults_pHAL;
+        p->pHAL = source->IDefaults_pHAL;
     if (source->IDefaults_pRenderer2D != 0)
-        dest->pRenderer2D = source->IDefaults_pRenderer2D;
+        p->pRenderer2D = source->IDefaults_pRenderer2D;
     if (source->IDefaults_RenderThreadID != 0)
-        dest->RenderThreadID = source->IDefaults_RenderThreadID;
+        p->RenderThreadID = source->IDefaults_RenderThreadID;
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_GetRenderInterfacesRT
 
@@ -12498,12 +12498,12 @@ struct DISourceImages
 };
 
 
-int Scaleform_Render_DICommand_CopyPixels_GetSourceImages(DICommand_CopyPixels* apArg1, DISourceImages* apArg2)
+int Scaleform_Render_DICommand_CopyPixels_GetSourceImages(DICommand_CopyPixels* apArg1, DISourceImages* ps)
 {
-    apArg2->m0 = apArg1->m10;
+    ps->m0 = apArg1->m10;
     if (apArg1->m30 != 0)
     {
-        apArg2->m8 = apArg1->m30;
+        ps->m8 = apArg1->m30;
         return 2;
     }
     return 1;
@@ -12563,9 +12563,9 @@ struct DISourceImages
 };
 
 
-int Scaleform_Render_DICommand_PixelDissolve_GetSourceImages(DICommand_PixelDissolve* apArg1, DISourceImages* apArg2)
+int Scaleform_Render_DICommand_PixelDissolve_GetSourceImages(DICommand_PixelDissolve* apArg1, DISourceImages* ps)
 {
-    apArg2->m0 = apArg1->m10;
+    ps->m0 = apArg1->m10;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_GetSourceImages
@@ -12587,9 +12587,9 @@ struct DISourceImages
 };
 
 
-int Scaleform_Render_DICommand_SourceRect_GetSourceImages(DICommand_SourceRect* apArg1, DISourceImages* apArg2)
+int Scaleform_Render_DICommand_SourceRect_GetSourceImages(DICommand_SourceRect* apArg1, DISourceImages* ps)
 {
-    apArg2->m0 = apArg1->pSource;
+    ps->m0 = apArg1->pSource;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SourceRect_GetSourceImages
@@ -12643,10 +12643,10 @@ public:
 }
 }
 
-Scaleform::Render::Texture* Scaleform_Render_DrawableImage_GetTexture(Scaleform::Render::DrawableImage* object, Scaleform::Render::TextureManager* manager)
+Scaleform::Render::Texture* Scaleform_Render_DrawableImage_GetTexture(Scaleform::Render::DrawableImage* object, Scaleform::Render::TextureManager* pmanager)
 {
     if (object->image != NULL && object->image->unknown018() != 0 && object->image->unknown018() != 7)
-        return object->image->unknown0a8(manager);
+        return object->image->unknown0a8(pmanager);
     return object->texture;
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_GetTexture
@@ -13173,15 +13173,15 @@ struct DrawableImageContext
 void Scaleform_Render_ContextImpl_Context_NextCapture(void*, void*, int);
 void Scaleform_Render_DICommandQueue_OnNextCapture(void*, void*);
 
-void Scaleform_Render_DrawableImageContext_OnNextCapture(DrawableImageContext* apArg1, void* apArg2)
+void Scaleform_Render_DrawableImageContext_OnNextCapture(DrawableImageContext* apArg1, void* notify)
 {
     if (apArg1->pNext != 0)
     {
-        Scaleform_Render_ContextImpl_Context_NextCapture(apArg1->pNext, apArg2, 0);
+        Scaleform_Render_ContextImpl_Context_NextCapture(apArg1->pNext, notify, 0);
     }
     if (apArg1->TreeRootKillList_Data_Size != 0)
     {
-        Scaleform_Render_DICommandQueue_OnNextCapture(apArg1->TreeRootKillList_Data_Size, apArg2);
+        Scaleform_Render_DICommandQueue_OnNextCapture(apArg1->TreeRootKillList_Data_Size, notify);
     }
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_OnNextCapture
@@ -13206,12 +13206,12 @@ struct DrawableImageContext {
     void* TreeRootKillList_Data_Size;
 };
 
-void Scaleform_Render_DrawableImageContext_OnShutdown(DrawableImageContext* owner, bool release)
+void Scaleform_Render_DrawableImageContext_OnShutdown(DrawableImageContext* owner, bool waitFlag)
 {
     void* resource = owner->TreeRootKillList_Data_Size;
-    bool doRelease = release;
+    bool doRelease = waitFlag;
     if (resource) {
-        if (release)
+        if (waitFlag)
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(resource);
         else
             Scaleform_Render_DICommandQueue_DiscardCommands(resource);
@@ -13353,12 +13353,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422db660
-void ShapeDataFloatMP::RectanglePath(float self, float y1, float x2, float y2)
+void ShapeDataFloatMP::RectanglePath(float x1, float y1, float x2, float y2)
 {
-    pData->MoveTo(self, y1);
+    pData->MoveTo(x1, y1);
     pData->LineTo(x2, y1);
     pData->LineTo(x2, y2);
-    pData->LineTo(self, y2);
+    pData->LineTo(x1, y2);
     pData->ClosePath();
     pData->EndPath();
 }
@@ -13579,9 +13579,9 @@ struct Handler
     virtual void unk10();
 };
 
-void Scaleform_Render_DrawableImage_TextureLost(DrawableImage* owner, int mode)
+void Scaleform_Render_DrawableImage_TextureLost(DrawableImage* owner, int reason)
 {
-    if (mode == 1)
+    if (reason == 1)
     {
         Handler* handler = (Handler*)owner->unkB8;
         if (handler != 0)

@@ -26,12 +26,12 @@ struct BSTTupleHknpBodyIdHknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSTTupleHknpBodyIdHknpBodyIdArray::Add(BSTTupleHknpBodyIdHknpBodyId&& item)
+uint32_t BSTTupleHknpBodyIdHknpBodyIdArray::Add(BSTTupleHknpBodyIdHknpBodyId&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleHknpBodyIdHknpBodyId));
-    new (&static_cast<BSTTupleHknpBodyIdHknpBodyId*>(data)[index]) BSTTupleHknpBodyIdHknpBodyId(item);
+    new (&static_cast<BSTTupleHknpBodyIdHknpBodyId*>(data)[index]) BSTTupleHknpBodyIdHknpBodyId(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Add
@@ -69,9 +69,9 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_InitialReserve_hknpBodyId(uint32_t a_count)
+void Array::BSTArray_InitialReserve_hknpBodyId(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_InitialReserve_hknpBodyId

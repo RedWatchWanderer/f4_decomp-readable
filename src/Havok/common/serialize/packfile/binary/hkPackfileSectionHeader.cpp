@@ -96,10 +96,10 @@ struct StringTableEntry
     int32_t offset;
 };
 
-char* extractAndAdvanceString(char* base, StringTableEntry* entry)
+char* extractAndAdvanceString(char* p, StringTableEntry* off)
 {
-    int32_t offset = entry->offset;
-    char* start = base + offset;
+    int32_t offset = off->offset;
+    char* start = p + offset;
     uint32_t length = 0;
 
     if (*start != 0)
@@ -116,7 +116,7 @@ char* extractAndAdvanceString(char* base, StringTableEntry* entry)
     while ((length & 3) != 0)
         ++length;
 
-    entry->offset = offset + length;
+    off->offset = offset + length;
     return start;
 }
 }   // namespace ns_extractAndAdvanceString
@@ -172,10 +172,10 @@ namespace ns_extractAndAdvance_int {
 namespace
 {
 	template <class T>
-	T extractAndAdvance(const void* a_pData, int& a_off)
+	T extractAndAdvance(const void* p, int& off)
 	{
-		const T* at = (const T*)((const char*)a_pData + a_off);
-		a_off += sizeof(T);
+		const T* at = (const T*)((const char*)p + off);
+		off += sizeof(T);
 		return *at;
 	}
 
@@ -199,10 +199,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_hkResource_Export_expandOne(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_hkResource_Export_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }
@@ -224,10 +224,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_hkResource_Import_expandOne(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_hkResource_Import_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }

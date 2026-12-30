@@ -142,14 +142,14 @@ public:
 // src: PC_PDB_2019 0x140d07330
 void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
 {
-    BGSLoadFormBuffer buffer;
-    CreateLoadFormData(buffer, apForm);
+    BGSLoadFormBuffer lfb;
+    CreateLoadFormData(lfb, apForm);
     TESObjectREFR* ref = apForm->AsReference();
     if (ref) {
         Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
         if (actor) {
             if (actor->GetCharController())
-                actor->GetCurrentProcess()->LoadCharController(&buffer);
+                actor->GetCurrentProcess()->LoadCharController(&lfb);
             else
                 SaveGameWarning("Mobile Object '%s' %08X with queued char controller does not have one to load", apForm->GetFormEditorID(), apForm->GetFormID());
         } else {

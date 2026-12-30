@@ -7,10 +7,10 @@
 namespace ns_finishLoadedObjecthkbVariableBindingSetBinding {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkbVariableBindingSetBinding(void* object)
+void finishLoadedObjecthkbVariableBindingSetBinding(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbVariableBindingSetBinding
 
@@ -46,9 +46,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbVariableBindingSet(Object* apArg1)
+void cleanupLoadedObjecthkbVariableBindingSet(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbVariableBindingSet
 

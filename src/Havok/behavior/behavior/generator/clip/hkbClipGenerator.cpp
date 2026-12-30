@@ -659,18 +659,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClipGenerator::setAnimationControl(hkaDefaultAnimationControl* apArg2)
+void hkbClipGenerator::setAnimationControl(hkaDefaultAnimationControl* animationControl)
 {
-    if (apArg2)
+    if (animationControl)
     {
-        HkAddReference(apArg2);
+        HkAddReference(animationControl);
     }
     if (m_animationControl)
     {
         auto t1 = m_animationControl;
         HkRemoveReference(t1);
     }
-    (&m_animationControl)[0] = apArg2;
+    (&m_animationControl)[0] = animationControl;
     m_animationBindingIndex = 0xffffu;
 }
 }   // namespace ns_hkbClipGenerator_setAnimationControl
@@ -883,12 +883,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1418acc90
-void hkbClipGenerator::processCyclicTriggers(float beginLocalTime, float endLocalTime, int loops, hkbEventQueue& eventQueue, const hkbContext& context)
+void hkbClipGenerator::processCyclicTriggers(float beginLocalTime, float endLocalTime, int loopsIn, hkbEventQueue& eventQueue, const hkbContext& context)
 {
     if (m_triggers && m_triggers->m_triggers.getSize() > 0)
     {
         hkBool pingPongBackward = m_pingPongBackward;
-        int absLoops = abs(loops);
+        int absLoops = abs(loopsIn);
         if (absLoops == 0)
         {
             processCyclicTriggersNoLoop(beginLocalTime, endLocalTime, (bool)m_atEnd, eventQueue, context);
@@ -1983,19 +1983,19 @@ static_assert(sizeof(hkbClipTrigger) == 0x20, "Clip trigger stride");
 static_assert(sizeof(hkbEvent) == 0x18, "Behavior event layout");
 
 // src: shared decorated symbol
-void hkbClipGenerator::processCyclicTriggersNoLoop(hkReal startTime, hkReal endTime, bool includeEnd,
+void hkbClipGenerator::processCyclicTriggersNoLoop(hkReal beginLocalTime, hkReal endLocalTime, bool endInclusive,
                                                    hkbEventQueue& eventQueue, const hkbContext& context)
 {
-    if (startTime > endTime) {
-        const hkReal previousStart = startTime;
-        startTime = endTime;
-        endTime = previousStart;
+    if (beginLocalTime > endLocalTime) {
+        const hkReal previousStart = beginLocalTime;
+        beginLocalTime = endLocalTime;
+        endLocalTime = previousStart;
     }
 
     const hkReal duration = getDurationLocalTime();
     const hkReal cropStart = m_animationControl->getCropStartAmountLocalTime();
-    hkReal startInClip = startTime - cropStart;
-    hkReal endInClip = endTime - cropStart;
+    hkReal startInClip = beginLocalTime - cropStart;
+    hkReal endInClip = endLocalTime - cropStart;
 
     hkReal timeScale = 1.0f;
     if (m_enforcedDuration > 0.0f) {
@@ -2023,7 +2023,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(hkReal startTime, hkReal endT
             if (trigger.m_acyclic || startInClip > triggerTime) {
                 continue;
             }
-            if ((includeEnd && endInClip >= triggerTime) || (!includeEnd && endInClip > triggerTime)) {
+            if ((endInclusive && endInClip >= triggerTime) || (!endInclusive && endInClip > triggerTime)) {
                 const hkbSymbolIdMap* eventIdMap = context.getBehavior()->getEventIdMap();
                 hkbNode* sender = context.getRootBehavior()->getNodeTemplate(this);
                 hkbEvent event(trigger.m_event.m_id, trigger.m_event.m_payload.val(), sender);
@@ -2122,21 +2122,21 @@ private:
 };
 
 // src: stock symbol map, 0x1418ad2b0
-void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginLocalTime, float& beginMotionLocalTime,
-                                                   float& endLocalTime, int& loopCount, bool& atEnd) const
+void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginLocalTime, float& beginAnimLocalTime,
+                                                   float& endLocalAndAnimTime, int& loops, bool& endOfClip) const
 {
-    atEnd = m_atEnd != 0;
+    endOfClip = m_atEnd != 0;
     if (m_mode == MODE_USER_CONTROLLED) {
         const float duration = getDurationLocalTime();
-        beginMotionLocalTime = duration * m_previousUserControlledTimeFraction + m_cropStartAmountLocalTime;
-        endLocalTime = duration * m_userControlledTimeFraction + m_cropStartAmountLocalTime;
-        beginLocalTime = beginMotionLocalTime;
-        loopCount = 0;
+        beginAnimLocalTime = duration * m_previousUserControlledTimeFraction + m_cropStartAmountLocalTime;
+        endLocalAndAnimTime = duration * m_userControlledTimeFraction + m_cropStartAmountLocalTime;
+        beginLocalTime = beginAnimLocalTime;
+        loops = 0;
         return;
     }
 
     const float localTime = m_localTime;
-    beginMotionLocalTime = localTime;
+    beginAnimLocalTime = localTime;
     beginLocalTime = localTime;
     const float speed = computeSpeed();
     m_control->setPlaybackSpeed(speed);
@@ -2145,10 +2145,10 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginL
         const float localTimestep = timestep * m_control->getPlaybackSpeed();
         const hkaAnimationBinding* const binding = m_control->getBinding();
         if (binding && binding->m_animation) {
-            m_control->getFutureTime(timestep, endLocalTime, loopCount);
+            m_control->getFutureTime(timestep, endLocalAndAnimTime, loops);
         } else {
-            endLocalTime = m_control->getLocalTime();
-            loopCount = 0;
+            endLocalAndAnimTime = m_control->getLocalTime();
+            loops = 0;
         }
 
         if (m_mode == MODE_SINGLE_PLAY) {
@@ -2160,34 +2160,34 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginL
             const float timeBeforeStart = cropStart - predictedTime;
             if (timeAfterEnd >= 0.0f) {
                 if ((m_flags & FLAG_CONTINUE_MOTION_AT_END) && timeAfterEnd > 0.0f) {
-                    computeFinalFrameTimes(timestep, 1, beginMotionLocalTime, endLocalTime);
+                    computeFinalFrameTimes(timestep, 1, beginAnimLocalTime, endLocalAndAnimTime);
                 } else {
-                    endLocalTime = cropEnd;
+                    endLocalAndAnimTime = cropEnd;
                 }
-                atEnd = true;
-                loopCount = 0;
+                endOfClip = true;
+                loops = 0;
             } else if (timeBeforeStart >= 0.0f) {
                 if ((m_flags & FLAG_CONTINUE_MOTION_AT_END) && timeBeforeStart > 0.0f) {
-                    computeFinalFrameTimes(timestep, 0, beginMotionLocalTime, endLocalTime);
+                    computeFinalFrameTimes(timestep, 0, beginAnimLocalTime, endLocalAndAnimTime);
                 } else {
-                    endLocalTime = cropStart;
+                    endLocalAndAnimTime = cropStart;
                 }
-                atEnd = true;
-                loopCount = 0;
+                endOfClip = true;
+                loops = 0;
             }
-        } else if (m_mode == MODE_PING_PONG && (loopCount & 1)) {
+        } else if (m_mode == MODE_PING_PONG && (loops & 1)) {
             const float duration = getDurationLocalTime();
-            endLocalTime = 2.0f * m_control->getCropStartAmountLocalTime() + (duration - endLocalTime);
+            endLocalAndAnimTime = 2.0f * m_control->getCropStartAmountLocalTime() + (duration - endLocalAndAnimTime);
         }
     } else if (m_flags & FLAG_CONTINUE_MOTION_AT_END) {
-        computeFinalFrameTimes(timestep, speed > 0.0f, beginMotionLocalTime, endLocalTime);
-        beginLocalTime = beginMotionLocalTime;
-        loopCount = 0;
+        computeFinalFrameTimes(timestep, speed > 0.0f, beginAnimLocalTime, endLocalAndAnimTime);
+        beginLocalTime = beginAnimLocalTime;
+        loops = 0;
     } else {
-        beginMotionLocalTime = 0.0f;
-        endLocalTime = 0.0f;
+        beginAnimLocalTime = 0.0f;
+        endLocalAndAnimTime = 0.0f;
         beginLocalTime = 0.0f;
-        loopCount = 0;
+        loops = 0;
     }
 }
 }   // namespace ns_hkbClipGenerator_computeBeginAndEndLocalTime
@@ -2499,7 +2499,7 @@ void hkbClipGenerator::sortTriggers()
             float duration = m_enforcedDuration;
             if (!(duration > 0.0f))
                 duration = getDurationLocalTime();
-            hkLocalBuffer<float> times(numTriggers);
+            hkLocalBuffer<float> triggerTimes(numTriggers);
             for (int i = 0; i < numTriggers; i++)
             {
                 const hkbClipTrigger& trigger = m_triggers->m_triggers[i];
@@ -2517,7 +2517,7 @@ void hkbClipGenerator::sortTriggers()
                     if (!(t >= 0.0f)) t = 0.0f;
                     if (t > duration) t = duration;
                 }
-                times[i] = t;
+                triggerTimes[i] = t;
             }
             numTriggers--;
             bool swapped = true;
@@ -2529,15 +2529,15 @@ void hkbClipGenerator::sortTriggers()
                 const int last = numTriggers - pass;
                 for (int j = 0; j < last; j++)
                 {
-                    if (!(times[j + 1] >= times[j]))
+                    if (!(triggerTimes[j + 1] >= triggerTimes[j]))
                     {
                         hkbClipTrigger temp = m_triggers->m_triggers[j];
                         m_triggers->m_triggers[j] = m_triggers->m_triggers[j + 1];
                         m_triggers->m_triggers[j + 1].assign(temp);
                         swapped = true;
-                        const float t = times[j];
-                        times[j] = times[j + 1];
-                        times[j + 1] = t;
+                        const float t = triggerTimes[j];
+                        triggerTimes[j] = triggerTimes[j + 1];
+                        triggerTimes[j + 1] = t;
                     }
                 }
             }
@@ -2650,17 +2650,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* getDefaultAnimation(void* a1, void* a2)
+void* getDefaultAnimation(void* context, void* clipGen)
 {
     void* result;
-    void* p = *(void**)a1;
+    void* p = *(void**)context;
     void* q = ((void**)p)[20];
     if (q != 0)
     {
         void* r = ((void**)q)[36];
         if (r != 0)
         {
-            result = ((void* (*)(void*, void*, void*))(*(void***)r)[4])(r, a1, a2);
+            result = ((void* (*)(void*, void*, void*))(*(void***)r)[4])(r, context, clipGen);
             if (result != 0)
             {
                 return result;
@@ -2713,7 +2713,7 @@ void* getDefaultAnimation(void* a1, void* a2)
     void* anim = 0;
     if (mem3 != 0)
     {
-        void* base = *(void**)a1;
+        void* base = *(void**)context;
         void* skel = ((void**)((void**)base)[15])[4];
         anim = hkaReferencePoseAnimation_ctor_hkaSkeleton(mem3, skel, -1, -1);
     }
@@ -2834,10 +2834,10 @@ public:
 
 // src: PC_PDB_2019 0x1418ae8e0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<ClipTrigger>(ClipTrigger* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -2907,17 +2907,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger& apArg2)
+void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger& trigger)
 {
-    apArg1->m0 = apArg2.m_localTime;
-    int value = apArg2.m_event_m_id;
+    apArg1->m0 = trigger.m_localTime;
+    int value = trigger.m_event_m_id;
     apArg1->m10 = 0;
     apArg1->m8 = value;
-    void* value3 = apArg2.m_event_m_payload;
-    if (apArg2.m_event_m_payload != 0)
+    void* value3 = trigger.m_event_m_payload;
+    if (trigger.m_event_m_payload != 0)
     {
-        void* value2 = apArg2.m_event_m_payload;
-        HkAddReference(apArg2.m_event_m_payload);
+        void* value2 = trigger.m_event_m_payload;
+        HkAddReference(trigger.m_event_m_payload);
         value3 = value2;
     }
     if (apArg1->m10 != 0)
@@ -2925,9 +2925,9 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger
         HkRemoveReference(apArg1->m10);
     }
     apArg1->m10 = value3;
-    apArg1->m18 = apArg2.m_relativeToEndOfClip_m_bool;
-    apArg1->m19 = apArg2.m_acyclic_m_bool;
-    apArg1->m1a = apArg2.m_isAnnotation_m_bool;
+    apArg1->m18 = trigger.m_relativeToEndOfClip_m_bool;
+    apArg1->m19 = trigger.m_acyclic_m_bool;
+    apArg1->m1a = trigger.m_isAnnotation_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_hkbClipGenerator
@@ -2991,17 +2991,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float apArg2, const hkbEventBase& apArg3, bool apArg4, bool apArg5, bool apArg6)
+hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float localTime, const hkbEventBase& event, bool relativeToEndOfClip, bool acyclic, bool isAnnotation)
 {
-    apArg1->m_localTime = apArg2;
-    int value = apArg3.m_id;
+    apArg1->m_localTime = localTime;
+    int value = event.m_id;
     apArg1->m_event_m_payload = 0;
     apArg1->m_event_m_id = value;
-    void* value3 = apArg3.m_payload;
-    if (apArg3.m_payload != 0)
+    void* value3 = event.m_payload;
+    if (event.m_payload != 0)
     {
-        void* value2 = apArg3.m_payload;
-        HkAddReference(apArg3.m_payload);
+        void* value2 = event.m_payload;
+        HkAddReference(event.m_payload);
         value3 = value2;
     }
     if (apArg1->m_event_m_payload != 0)
@@ -3009,9 +3009,9 @@ hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float apArg2, 
         HkRemoveReference(apArg1->m_event_m_payload);
     }
     apArg1->m_event_m_payload = value3;
-    (&apArg1->m_relativeToEndOfClip)[0] = apArg4;
-    apArg1->m_acyclic = apArg5;
-    apArg1->m_isAnnotation = apArg6;
+    (&apArg1->m_relativeToEndOfClip)[0] = relativeToEndOfClip;
+    apArg1->m_acyclic = acyclic;
+    apArg1->m_isAnnotation = isAnnotation;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_float
@@ -3290,10 +3290,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaAnimationBinding_operator_new(unsigned long long value)
+void hkaAnimationBinding_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaAnimationBinding_operator_new
 
@@ -3320,10 +3320,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long value)
+void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaDefaultAnimationControlMapperData_operator_new
 
@@ -3350,10 +3350,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaReferencePoseAnimation_operator_new(unsigned long long value)
+void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator
 
@@ -3380,10 +3380,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbClipGenerator_operator_new(unsigned long long value)
+void hkbClipGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbClipGenerator_operator_new
 
@@ -3410,10 +3410,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbClipTriggerArray_operator_new_hkbClipGenerator(unsigned long long value)
+void hkbClipTriggerArray_operator_new_hkbClipGenerator(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator
 
@@ -3434,14 +3434,14 @@ struct Dispatcher
     virtual void dispatch(void* object, uint32_t size);
 };
 
-void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* object)
+void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* threadContext = (ThreadContext*)tls;
         Dispatcher* dispatcher = (Dispatcher*)threadContext->context;
-        dispatcher->dispatch(object, 0xf0);
+        dispatcher->dispatch(p, 0xf0);
     }
 }
 }   // namespace ns_hkaAnimationSampleOnlyJob_AnimationData_operator_delete
@@ -3482,13 +3482,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbClipTrigger_operator_delete(int64_t argument1)
+void hkbClipTrigger_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -4004,7 +4004,7 @@ public:
 
 // Destroys every item and frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     hkbClipTrigger* elements = m_data;
     for (int i = m_size - 1; i >= 0; i--) {
@@ -4012,7 +4012,7 @@ void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator& allocat
     }
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkbClipTrigger)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkbClipTrigger)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -4109,11 +4109,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
         return res;
     }
     *res = 0;
@@ -4131,11 +4131,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x20);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x20);
         return res;
     }
     *res = 0;
@@ -4452,7 +4452,7 @@ struct hkbClipTrigger {
 };
 
 
-extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* self, hkbClipTrigger* src)
+extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* self, hkbClipTrigger* e)
 {
     uint32_t cap = self->capacity & 0x3fffffff;
     if (self->size == cap) {
@@ -4460,10 +4460,10 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
     }
     uint8_t* slot = reinterpret_cast<uint8_t*>(self->data) + (static_cast<int64_t>(self->size) << 5);
     if (slot != nullptr) {
-        *reinterpret_cast<uint32_t*>(slot) = src->m_localTime;
-        *reinterpret_cast<uint32_t*>(slot + 8) = src->m_event_m_id;
+        *reinterpret_cast<uint32_t*>(slot) = e->m_localTime;
+        *reinterpret_cast<uint32_t*>(slot + 8) = e->m_event_m_id;
         *reinterpret_cast<void**>(slot + 0x10) = nullptr;
-        void* rsi = src->m_event_m_payload;
+        void* rsi = e->m_event_m_payload;
         if (rsi != nullptr && *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(rsi) + 0xa) != 0) {
             RefCounted* rc = reinterpret_cast<RefCounted*>(rsi);
             long old;
@@ -4493,9 +4493,9 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
             }
         }
         *reinterpret_cast<void**>(slot + 0x10) = rsi;
-        *(slot + 0x18) = src->m_relativeToEndOfClip;
-        *(slot + 0x19) = src->m_acyclic;
-        *(slot + 0x1a) = src->m_isAnnotation;
+        *(slot + 0x18) = e->m_relativeToEndOfClip;
+        *(slot + 0x19) = e->m_acyclic;
+        *(slot + 0x1a) = e->m_isAnnotation;
     }
     self->size++;
 }
@@ -4524,10 +4524,10 @@ public:
     };
 };
 
-void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(hkaAnimation** slot, hkaAnimation* object)
+void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(hkaAnimation** slot, hkaAnimation* e)
 {
     hkaAnimation* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -4539,7 +4539,7 @@ void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(hkaAnimation** slot, hkaA
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkaAnimation_setAndDontIncrementRefCount
 
@@ -4566,10 +4566,10 @@ public:
     };
 };
 
-void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(hkaAnimationBinding** slot, hkaAnimationBinding* object)
+void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(hkaAnimationBinding** slot, hkaAnimationBinding* e)
 {
     hkaAnimationBinding* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -4581,7 +4581,7 @@ void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(hkaAnimationBindin
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount
 
@@ -4608,10 +4608,10 @@ public:
     };
 };
 
-void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(hkaDefaultAnimationControl** slot, hkaDefaultAnimationControl* object)
+void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(hkaDefaultAnimationControl** slot, hkaDefaultAnimationControl* e)
 {
     hkaDefaultAnimationControl* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -4623,7 +4623,7 @@ void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(hkaDefaultA
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount
 
@@ -4650,10 +4650,10 @@ public:
     };
 };
 
-void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArray** slot, hkbClipTriggerArray* object)
+void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArray** slot, hkbClipTriggerArray* e)
 {
     hkbClipTriggerArray* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -4665,7 +4665,7 @@ void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArra
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount
 

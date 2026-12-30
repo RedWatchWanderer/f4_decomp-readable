@@ -105,9 +105,9 @@ struct hclObjectSpaceSkinPOperator
 
 void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclObjectSpaceSkinPOperator_getBufferUsage(hclObjectSpaceSkinPOperator* apThis, unsigned __int64 auiArg1)
+void hclObjectSpaceSkinPOperator_getBufferUsage(hclObjectSpaceSkinPOperator* apThis, unsigned __int64 tracker)
 {
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->m_objectSpaceDeformer, auiArg1, apThis->m_outputBufferIndex, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->m_objectSpaceDeformer, tracker, apThis->m_outputBufferIndex, 0);
 }
 }   // namespace ns_hclObjectSpaceSkinPOperator_getBufferUsage
 
@@ -158,7 +158,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDCompo
 void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(hclObjectSpaceSkinPOperator*, void*, void*, hclBuffer*);
 void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(hclObjectSpaceSkinPOperator*, void*, void*, hclBuffer*);
 
-void hclObjectSpaceSkinPOperator::hclObjectSpaceSkinPOperator_executeCpu(void* a, hclBuffer* item) {
+void hclObjectSpaceSkinPOperator::hclObjectSpaceSkinPOperator_executeCpu(void* transformSetIn, hclBuffer* bufferOut) {
     MonitorStream* stream = static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     {
         MonitorEvent* entry = stream->head;
@@ -170,15 +170,15 @@ void hclObjectSpaceSkinPOperator::hclObjectSpaceSkinPOperator_executeCpu(void* a
         }
     }
     if (m_localPs_m_size > 0) {
-        if (item->m_positions_m_flags & 1)
-            hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent(this, m_localPs_m_data, a, item);
+        if (bufferOut->m_positions_m_flags & 1)
+            hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent(this, m_localPs_m_data, transformSetIn, bufferOut);
         else
-            hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent(this, m_localPs_m_data, a, item);
+            hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent(this, m_localPs_m_data, transformSetIn, bufferOut);
     } else {
-        if (item->m_positions_m_flags & 1)
-            hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(this, m_localUnpackedPs_m_data, a, item);
+        if (bufferOut->m_positions_m_flags & 1)
+            hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(this, m_localUnpackedPs_m_data, transformSetIn, bufferOut);
         else
-            hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(this, m_localUnpackedPs_m_data, a, item);
+            hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(this, m_localUnpackedPs_m_data, transformSetIn, bufferOut);
     }
     stream->Record(str_Et);
 }
@@ -252,12 +252,12 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent(Worker* worker, void* currentBlendValues, hclTransformSet* transformSetIn, Output* bufferOut)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = source->count;
+        count = transformSetIn->count;
 
     char* memory;
     if (count != 0)
@@ -270,14 +270,14 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComp
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->m_transforms_m_data;
+    void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
     else
-        hclObjectSpaceDeformer_buildCompositeMatricesCpu(output->field_c0, input, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
     RecordTimer(timers, &str_Et);
-    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent(worker->field_48, argument, memory, output);
+    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
@@ -354,12 +354,12 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent(Worker* worker, void* currentBlendValues, hclTransformSet* transformSetIn, Output* bufferOut)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = source->count;
+        count = transformSetIn->count;
 
     char* memory;
     if (count != 0)
@@ -372,14 +372,14 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDCompo
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->m_transforms_m_data;
+    void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
     else
-        hclObjectSpaceDeformer_buildCompositeMatricesCpu(output->field_c0, input, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
     RecordTimer(timers, &str_Et);
-    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent(worker->field_48, argument, memory, output);
+    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
@@ -456,12 +456,12 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(Worker* worker, void* currentBlendValues, hclTransformSet* transformSetIn, Output* bufferOut)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = source->count;
+        count = transformSetIn->count;
 
     char* memory;
     if (count != 0)
@@ -474,14 +474,14 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->m_transforms_m_data;
+    void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
     else
-        hclObjectSpaceDeformer_buildCompositeMatricesCpu(output->field_c0, input, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
     RecordTimer(timers, &str_Et);
-    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(worker->field_48, argument, memory, output);
+    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
@@ -558,12 +558,12 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(Worker* worker, void* currentBlendValues, hclTransformSet* transformSetIn, Output* bufferOut)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = source->count;
+        count = transformSetIn->count;
 
     char* memory;
     if (count != 0)
@@ -576,14 +576,14 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->m_transforms_m_data;
+    void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
     else
-        hclObjectSpaceDeformer_buildCompositeMatricesCpu(output->field_c0, input, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
     RecordTimer(timers, &str_Et);
-    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(worker->field_48, argument, memory, output);
+    hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 

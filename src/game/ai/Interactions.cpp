@@ -30,10 +30,10 @@ namespace ns_Interactions_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Interactions_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Interactions_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Interactions_lambda_3917b636_operator_call
@@ -45,10 +45,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Interactions_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Interactions_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -138,9 +138,9 @@ struct MountInteraction
 
 // Constructs a mount interaction.
 // src: reasoned name
-void* MountInteraction_ctor_Actor(MountInteraction* self, void* aHandle, void* aOther)
+void* MountInteraction_ctor_Actor(MountInteraction* self, void* arRider, void* arTargetMount)
 {
-    RefrInteraction_ctor_Actor(self, aHandle, aOther);
+    RefrInteraction_ctor_Actor(self, arRider, arTargetMount);
     self->m_pVtable = MountInteraction_vftable;
 
     ElementArray* array = &self->m_array;
@@ -440,10 +440,10 @@ bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, MountActorP
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
 bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {
-    MountActorPointer actor;
-    actor.object = 0;
-    bool result = RefrInteraction_GetTargetAsActor(interaction, actor) && actor.object->IsFlag2() && !actor.object->Slot192(0);
-    actor.Release();
+    MountActorPointer sptarget;
+    sptarget.object = 0;
+    bool result = RefrInteraction_GetTargetAsActor(interaction, sptarget) && sptarget.object->IsFlag2() && !sptarget.object->Slot192(0);
+    sptarget.Release();
     return result;
 }
 }   // namespace ns_MountInteraction_CanBeginInteractionImpl
@@ -540,12 +540,12 @@ unsigned MountInteraction_SyncWithMount(MountInteraction* request, const ScenePo
 unsigned MountInteraction::MountInteraction_SyncImpl()
 {
     unsigned result = 2;
-    ScenePointer subjectReference;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&subject, &subjectReference);
-    ScenePointer targetReference;
-    if (subjectReference.IsPresent())
+    ScenePointer spactor;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&subject, &spactor);
+    ScenePointer spmount;
+    if (spactor.IsPresent())
     {
-        if (RefrInteraction_GetTargetAsActor(this, &targetReference))
+        if (RefrInteraction_GetTargetAsActor(this, &spmount))
         {
             if (!RefrInteraction_GetTargetHas3D(this))
             {
@@ -556,11 +556,11 @@ unsigned MountInteraction::MountInteraction_SyncImpl()
             }
             else
             {
-                result = MountInteraction_SyncWithMount(this, &subjectReference, &targetReference);
+                result = MountInteraction_SyncWithMount(this, &spactor, &spmount);
             }
         }
-        targetReference.Release();
-        subjectReference.object->reference.Release();
+        spmount.Release();
+        spactor.object->reference.Release();
     }
     return result;
 }
@@ -853,10 +853,10 @@ namespace ns_Interactions_lambda_2b82992e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Interactions_lambda_2b82992e_operator_call(unsigned int* apValue, void** appObject)
+bool Interactions_lambda_2b82992e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Interactions_lambda_2b82992e_operator_call
@@ -866,10 +866,10 @@ namespace ns_Interactions_lambda_1e21093c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Interactions_lambda_1e21093c_operator_call(unsigned int* apValue, void** appObject)
+bool Interactions_lambda_1e21093c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Interactions_lambda_1e21093c_operator_call
@@ -880,9 +880,9 @@ namespace ns_Interactions_lambda_687f6c1d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Interactions_lambda_687f6c1d_operator_call(void*, void** handle)
+bool Interactions_lambda_687f6c1d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Interactions_lambda_687f6c1d_operator_call
@@ -910,10 +910,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Interactions_lambda_01417fc1_operator_call(void* context, Entry** item)
+bool Interactions_lambda_01417fc1_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -931,10 +931,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Interactions_lambda_01417fc1_helper_func_cdecl(ManagedObject* const& object)
+bool Interactions_lambda_01417fc1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -957,10 +957,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Interactions_lambda_fda10884_operator_call(TypeMatcher* matcher, Form** slot)
+int Interactions_lambda_fda10884_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Interactions_lambda_fda10884_operator_call
@@ -995,9 +995,9 @@ struct Functor
     }
 };
 
-uint32_t Interactions_lambda_6a542c0e_operator_call(Functor* self, Form** form)
+uint32_t Interactions_lambda_6a542c0e_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Interactions_lambda_6a542c0e_operator_call
 
@@ -1024,12 +1024,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_int_ActorCopyGraphVariableChannel(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_int_ActorCopyGraphVariableChannel(RefArray* array, RefCounted* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -1058,12 +1058,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel(RefArray* array, RefCounted* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -1093,11 +1093,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MountInteraction(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MountInteraction(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MountInteraction;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(BSTSingletonImplicit_QInstance_RefrInteraction()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(BSTSingletonImplicit_QInstance_RefrInteraction()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_MountInteraction;
     return this;
 }
@@ -1123,12 +1123,12 @@ struct RegisterManager {
 RegisterManager *BSTSingletonImplicit_QInstance_RefrInteraction();
 void BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(void *manager, void *creator, RegisterObject **registered);
 
-void *AutoRegisterFactory_ctor_MountInteraction(RegisterObject *self, void *creator)
+void *AutoRegisterFactory_ctor_MountInteraction(RegisterObject *self, void *aIdentifier)
 {
     self->vtable = &AutoRegisterFactory_vftable_MountInteraction;
 
     RegisterObject *registered = self;
-    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(&BSTSingletonImplicit_QInstance_RefrInteraction()->unk008, creator, &registered);
+    BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(&BSTSingletonImplicit_QInstance_RefrInteraction()->unk008, aIdentifier, &registered);
 
     return self;
 }
@@ -1248,12 +1248,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_uint
@@ -1640,9 +1640,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MountInteraction, RefrInteraction>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MountInteraction, RefrInteraction>* creator, RefrInteraction* object)
+void Destroy(BSTDerivedCreator<MountInteraction, RefrInteraction>* creator, RefrInteraction* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_MountInteraction_RefrInteraction_Destroy
 
@@ -1668,10 +1668,10 @@ struct RefObjectPtrArray
     NiRefObject** data;  // 00
 };
 
-void BSTArray_DestructItems_Interactions(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_Interactions(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->data + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();
@@ -1693,10 +1693,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_Interactions(uint32_t count)
+void Array::BSTArray_InitialReserve_Interactions(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_InitialReserve_Interactions
 

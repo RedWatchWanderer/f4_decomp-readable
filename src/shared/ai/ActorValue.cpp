@@ -79,9 +79,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActorValue_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool ActorValue_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -103,8 +103,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool ActorValue_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ActorValue_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -356,9 +356,9 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
 
 // src: reasoned name (CachedValues::SaveGame uses it to turn a place in its list into the actor value)
 // Returns the actor value that belongs to a cached value, or null.
-const ActorValueInfo* GetInfoOfCachedValue(unsigned int index)
+const ActorValueInfo* GetInfoOfCachedValue(unsigned int auiIndex)
 {
-    return FindActorValueInfo(CACHED_VALUE, index);
+    return FindActorValueInfo(CACHED_VALUE, auiIndex);
 }
 }   // namespace ns_ActorValue_FromFullCacheIndex
 
@@ -486,9 +486,9 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
 
 // src: reasoned name (CachedValues::SaveGame uses it to turn a place in its list into the actor value)
 // Returns the actor value that belongs to a cached permanent value, or null.
-const ActorValueInfo* GetInfoOfCachedPermanentValue(unsigned int index)
+const ActorValueInfo* GetInfoOfCachedPermanentValue(unsigned int auiIndex)
 {
-    return FindActorValueInfo(CACHED_PERMANENT_VALUE, index);
+    return FindActorValueInfo(CACHED_PERMANENT_VALUE, auiIndex);
 }
 }   // namespace ns_ActorValue_FromPermanentCacheIndex
 
@@ -680,9 +680,9 @@ struct Settings {
 Settings* BSTSingletonImplicit_ActorValue_QInstance();
 
 // The current settings' value at the index.
-uint32_t ActorValue_GetAVTypeCount(uint32_t index)
+uint32_t ActorValue_GetAVTypeCount(uint32_t aeType)
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->values[index];
+    return BSTSingletonImplicit_ActorValue_QInstance()->values[aeType];
 }
 }   // namespace ns_ActorValue_GetAVTypeCount
 
@@ -1496,14 +1496,14 @@ class ActorValueInfo;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void AddUnique_ActorValueInfo_BSTArrayHeapAllocator(void* self, void* out);
 
-extern "C" void ActorValue_AddConditionActorValue(ActorValueInfo* self)
+extern "C" void ActorValue_AddConditionActorValue(ActorValueInfo* apInfo)
 {
-    if (self == nullptr)
+    if (apInfo == nullptr)
         return;
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x170) != 5)
+    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apInfo) + 0x170) != 5)
         return;
     void* p = BSTSingletonImplicit_ActorValue_QInstance();
-    AddUnique_ActorValueInfo_BSTArrayHeapAllocator(reinterpret_cast<uint8_t*>(p) + 0x438, &self);
+    AddUnique_ActorValueInfo_BSTArrayHeapAllocator(reinterpret_cast<uint8_t*>(p) + 0x438, &apInfo);
 }
 }   // namespace ns_ActorValue_AddConditionActorValue
 
@@ -1925,29 +1925,29 @@ int     FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 extern "C" const char str_AV[];
 extern "C" const char str_s[];
 
-bool ActorValueInfo::Load(TESFile* file)
+bool ActorValueInfo::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x62)
+    if (TESFile_GetTESForm(apFile) != 0x62)
         return false;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         {
             switch (chunk) {
             case 'CSED':
-                TESDescription_LoadDescriptionData(this, file);
+                TESDescription_LoadDescriptionData(this, apFile);
                 break;
             case '1MAN':
                 {
                     uint32_t value = 0;
-                    TESFile_GetChunkData_uint(file, &value, 4);
+                    TESFile_GetChunkData_uint(apFile, &value, 4);
                     eAVType = value;
                 }
                 break;
             case '0MAN':
-                TESFile_GetChunkData_uint(file, &defaultValue, 4);
-                if (file->version < 0x51) {
+                TESFile_GetChunkData_uint(apFile, &defaultValue, 4);
+                if (apFile->version < 0x51) {
                     uint32_t f = flags;
                     if ((bool)((f >> 10) & 1))
                         defaultValue = 0.0f;
@@ -1958,12 +1958,12 @@ bool ActorValueInfo::Load(TESFile* file)
                 }
                 break;
             case 'DAMV':
-                TESForm_LoadVMData(this, file);
+                TESForm_LoadVMData(this, apFile);
                 break;
             case 'LFVA':
                 {
                     uint32_t value = 0;
-                    TESFile_GetChunkData_uint(file, &value, 4);
+                    TESFile_GetChunkData_uint(apFile, &value, 4);
                     if (!(bool)((flags >> 31) & 1))
                         flags = value;
                 }
@@ -1972,16 +1972,16 @@ bool ActorValueInfo::Load(TESFile* file)
                 {
                     ContextSave context(0x62);
                     AutoScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                    char* text = buffer.pPtr;
-                    TESFile_GetChunkData_uint(file, text, file->chunkSize);
-                    SetFormEditorID(text);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                    char* buf = buffer.pPtr;
+                    TESFile_GetChunkData_uint(apFile, buf, apFile->chunkSize);
+                    SetFormEditorID(buf);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
                 }
                 break;
             case 'DNBO':
-                LoadBounds(file);
+                LoadBounds(apFile);
                 break;
             case 'ETBO':
             case 'LMBO':
@@ -1989,34 +1989,34 @@ bool ActorValueInfo::Load(TESFile* file)
                 {
                     void* objectTemplate = GetObjectTemplate();
                     if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, file);
+                        BGSMod_Template_Items_Load(objectTemplate, apFile);
                 }
                 break;
             case 'MANA':
-                BGSLocalizedString_LoadChunk(unk160, file);
+                BGSLocalizedString_LoadChunk(unk160, apFile);
                 break;
             case 'LLUF':
-                TESFullName_LoadFullNameChunk(this, file);
+                TESFullName_LoadFullNameChunk(this, apFile);
                 break;
             case 'NOCI':
-                TESTexture_LoadTextureChunk(dynamic_cast<TESTexture*>(this), file);
+                TESTexture_LoadTextureChunk(dynamic_cast<TESTexture*>(this), apFile);
                 break;
             case 'NRTP':
-                LoadPattern(file);
+                LoadPattern(apFile);
                 break;
             case 'PCTS':
-                TESForm_LoadSoundTagComponent(this, file);
+                TESForm_LoadSoundTagComponent(this, apFile);
                 break;
             }
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
-    if (file->version < 0x4f && !_strnicmp(GetFormEditorID(), str_AV, 2)) {
-        char text[0x104];
-        FormatTextBuffer(text, 0x104, str_s, GetFormEditorID() + 2);
-        SetFormEditorID(text);
+    if (apFile->version < 0x4f && !_strnicmp(GetFormEditorID(), str_AV, 2)) {
+        char buf[0x104];
+        FormatTextBuffer(buf, 0x104, str_s, GetFormEditorID() + 2);
+        SetFormEditorID(buf);
     }
     return true;
 }
@@ -2036,9 +2036,9 @@ struct ActorValueInfo {
 };
 
 // Invokes the callback when set.
-void ActorValueInfo::ActorValueInfo_CallModifiedCallback(Actor* a, float b, float c, Actor* d) {
+void ActorValueInfo::ActorValueInfo_CallModifiedCallback(Actor* apActor, float afOriginalValue, float afDelta, Actor* apActorSource) {
     if (callback) {
-        callback(a, *this, b, c, d);
+        callback(apActor, *this, afOriginalValue, afDelta, apActorSource);
     }
 }
 }   // namespace ns_ActorValueInfo_CallModifiedCallback
@@ -2055,9 +2055,9 @@ struct ActorValueInfo {
     uint32_t eAVType;
 };
 
-extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(ActorValueInfo* self)
+extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(ActorValueInfo* apInfo)
 {
-    if (self != nullptr && self->eAVType == 5) {
+    if (apInfo != nullptr && apInfo->eAVType == 5) {
         struct {
             void* vtable;
             void (*fn)();
@@ -2067,7 +2067,7 @@ extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(ActorValueInfo* self
         obj.vtable = &std_Func_impl_vftable_Actor;
         obj.fn = Actor_ConditionModifiedCallback;
         obj.bound = &obj;
-        std_function_operator_assign_Actor(self->unk00 + 0x48, &obj);
+        std_function_operator_assign_Actor(apInfo->unk00 + 0x48, &obj);
         if (obj.bound != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj.bound);
             char dl = (obj.bound != &obj);
@@ -2095,9 +2095,9 @@ namespace ns_ActorValue_lambda_a71f1a11_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_AddFormToDataHandler(void*, void*);
 
-int ActorValue_lambda_a71f1a11_helper_func_cdecl(void* apArg1)
+int ActorValue_lambda_a71f1a11_helper_func_cdecl(void* apInfo)
 {
-    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apArg1);
+    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apInfo);
     return 1;
 }
 }   // namespace ns_ActorValue_lambda_a71f1a11_helper_func_cdecl
@@ -2108,9 +2108,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActorValue_lambda_fca0a2ee_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool ActorValue_lambda_fca0a2ee_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2122,9 +2122,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActorValue_lambda_edf36e9d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool ActorValue_lambda_edf36e9d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2135,9 +2135,9 @@ namespace ns_ActorValue_lambda_864dc756_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ActorValue_lambda_864dc756_operator_call(void*, void* entry)
+bool ActorValue_lambda_864dc756_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorValue_lambda_864dc756_operator_call
@@ -2149,9 +2149,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool ActorValue_lambda_864dc756_helper_func_cdecl(void* const& item)
+bool ActorValue_lambda_864dc756_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorValue_lambda_864dc756_helper_func_cdecl
@@ -2172,8 +2172,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool ActorValue_lambda_161c2771_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ActorValue_lambda_161c2771_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -2191,10 +2191,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorValue_lambda_161c2771_helper_func_cdecl(ManagedObject* const& object)
+bool ActorValue_lambda_161c2771_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2209,9 +2209,9 @@ namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue {
 extern const void* const std_Func_impl_vftable_ActorValueOwner[];
 
 // src: REASONED sets the dispatch table identified by RTTI and initializes the supplied value.
-uintptr_t* InitializeActorValueInfoCallableFromValueAt0(uintptr_t* fields, const uintptr_t* source) {
+uintptr_t* InitializeActorValueInfoCallableFromValueAt0(uintptr_t* fields, const uintptr_t* _Val) {
     fields[0] = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_ActorValueOwner);
-    fields[1] = source[0];
+    fields[1] = _Val[0];
     return fields;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue
@@ -2231,10 +2231,10 @@ struct Source
 
 extern void* std_Func_impl_vftable_Actor[];
 
-Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue(Object* apThis, Source* apOther)
+Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = apOther->u0;
+	apThis->u8 = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue
@@ -2249,9 +2249,9 @@ struct Object
 };
 
 // Assignment.
-Object& Object::std_Callable_base_float_cdecl_ActorValueOwner_ActorValueInfo_0_ctor(const Object& other)
+Object& Object::std_Callable_base_float_cdecl_ActorValueOwner_ActorValueInfo_0_ctor(const Object& _Val)
 {
-    value = other.value;
+    value = _Val.value;
     return *this;
 }
 }   // namespace ns_std_Callable_base_float_cdecl_ActorValueOwner_ActorValueInfo_0_ctor
@@ -2261,9 +2261,9 @@ namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue_2 
 extern const void* const std_Func_impl_vftable_ActorValueOwner[];
 
 // src: REASONED sets the dispatch table identified by RTTI and initializes the supplied value.
-uintptr_t* InitializeActorValueInfoCallableFromValueAt0(uintptr_t* fields, const uintptr_t* source) {
+uintptr_t* InitializeActorValueInfoCallableFromValueAt0(uintptr_t* fields, const uintptr_t* _Val) {
     fields[0] = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_ActorValueOwner);
-    fields[1] = source[0];
+    fields[1] = _Val[0];
     return fields;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue_2
@@ -2278,9 +2278,9 @@ struct Object
 };
 
 // Assignment.
-Object& Object::std_Callable_base_ctor(const Object& other)
+Object& Object::std_Callable_base_ctor(const Object& _Val)
 {
-    value = other.value;
+    value = _Val.value;
     return *this;
 }
 }   // namespace ns_std_Callable_base_ctor
@@ -2300,10 +2300,10 @@ struct Source
 
 extern void* std_Func_impl_vftable_Actor[];
 
-Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2(Object* apThis, Source* apOther)
+Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = apOther->u0;
+	apThis->u8 = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2
@@ -2348,10 +2348,10 @@ struct Source
 
 extern void* std_Func_impl_vftable_Actor[];
 
-Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object* apThis, Source* apOther)
+Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = apOther->u0;
+	apThis->u8 = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3
@@ -2375,22 +2375,22 @@ struct ElementArray {
 };
 
 // Appends the element unless an equal pointer is already present; returns its index.
-uint32_t AddUnique_ActorValueInfo_BSTArrayHeapAllocator(ElementArray* array, Element* const& element)
+uint32_t AddUnique_ActorValueInfo_BSTArrayHeapAllocator(ElementArray* arArray, Element* const& arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<Element**>(array->allocator.data)[i] == element) {
+    for (uint32_t i = 0; i < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<Element**>(arArray->allocator.data)[i] == arValue) {
             index = i;
         }
     }
     uint32_t result = index;
     if (index == 0xFFFFFFFF) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-        uint32_t slot = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(Element*));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arArray->allocator);
+        uint32_t slot = arArray->base.AddUninitialized(functor, arArray->allocator.capacity, sizeof(Element*));
         if (slot != 0xFFFFFFFF) {
-            Element** entry = &static_cast<Element**>(array->allocator.data)[slot];
+            Element** entry = &static_cast<Element**>(arArray->allocator.data)[slot];
             if (entry) {
-                *entry = element;
+                *entry = arValue;
             }
         }
         result = slot;
@@ -2423,11 +2423,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo(PointerArray* array, void* const& item)
+int32_t Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -2865,12 +2865,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_ActorValueOwner(size_t a_count)
+Item* std_Allocate_ActorValueOwner(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -2891,16 +2891,16 @@ void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, boo
 
 // Allocates the heap block that backs a std::function wrapper around an
 // actor-value member function pointer (three pointers per element).
-void* std_Allocate_Actor(size_t count)
+void* std_Allocate_Actor(size_t _Count)
 {
     void* result = nullptr;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0xAAAAAAAAAAAAAAALL)
+        if (_Count > 0xAAAAAAAAAAAAAAALL)
             goto bad_alloc;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, count * 24, 0, false);
+        result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, _Count * 24, 0, false);
         if (result == nullptr)
         {
 bad_alloc:
@@ -3223,19 +3223,19 @@ struct Callback
 };
 
 // Copy assignment: drops the current target, then copies the other's.
-Callback& Callback::std_function_operator_assign_Actor(const Callback& other)
+Callback& Callback::std_function_operator_assign_Actor(const Callback& _Right)
 {
-    if (this != &other) {
+    if (this != &_Right) {
         if (impl != 0) {
             impl->DeleteThis(!IsLocal());
             impl = 0;
         }
-        if (other.impl == 0)
+        if (_Right.impl == 0)
             impl = 0;
-        else if (other.IsLocal())
-            impl = other.impl->Copy(space);
+        else if (_Right.IsLocal())
+            impl = _Right.impl->Copy(space);
         else
-            impl = other.impl->Copy(0);
+            impl = _Right.impl->Copy(0);
     }
     return *this;
 }
@@ -3266,13 +3266,13 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
 }
 
 // Invokes the stored callable with the argument.  src: reasoned name
-void std_Func_class_operator_call_ActorValueOwner(Functor* self, void* pArgument)
+void std_Func_class_operator_call_ActorValueOwner(Functor* self, void* _Vx0)
 {
     Callable* pCallable = self->m_pCallable;
     if (pCallable == NULL)
         std::_Xbad_function_call();
 
-    pCallable->m_pVtable->slot2(pCallable, &pArgument);
+    pCallable->m_pVtable->slot2(pCallable, &_Vx0);
 }
 }   // namespace ns_std_Func_class_operator_call_ActorValueOwner
 
@@ -3505,14 +3505,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -3547,10 +3547,10 @@ struct ActorValueInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ActorValueInfoPtrArray::Clear(bool freeMemory)
+void ActorValueInfoPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3847,22 +3847,22 @@ struct ActorValueInfo {
     void* ptr18;
 };
 
-extern "C" void ActorValueInfo_SetModifiedCallback(ActorValueInfo* self, ActorValueInfo* other)
+extern "C" void ActorValueInfo_SetModifiedCallback(ActorValueInfo* self, ActorValueInfo* apFunction)
 {
     std_function_operator_assign_Actor(reinterpret_cast<uint8_t*>(self) + 0x48);
-    void* p = other->ptr18;
+    void* p = apFunction->ptr18;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
-        bool flag = (p != other);
+        bool flag = (p != apFunction);
         reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
-        other->ptr18 = nullptr;
+        apFunction->ptr18 = nullptr;
     }
-    void* q = other->ptr18;
+    void* q = apFunction->ptr18;
     if (q != nullptr) {
         void** vt = *reinterpret_cast<void***>(q);
-        bool flag = (q != other);
+        bool flag = (q != apFunction);
         reinterpret_cast<void(*)(void*, bool)>(vt[4])(q, flag);
-        other->ptr18 = nullptr;
+        apFunction->ptr18 = nullptr;
     }
 }
 }   // namespace ns_ActorValueInfo_SetModifiedCallback
@@ -3881,19 +3881,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_ActorValueOwner(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_ActorValueOwner(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_ActorValueOwner;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_ActorValueOwner;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_ActorValueOwner
 
@@ -3911,19 +3911,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Actor(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Actor(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Actor;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Actor;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Actor
 
@@ -3962,11 +3962,11 @@ struct ActorValueFunctionFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ActorValueFunctionFuncImpl::_Delete_this(bool deallocate)
+void ActorValueFunctionFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_ActorValueOwner
@@ -3992,10 +3992,10 @@ public:
 };
 
 // src: RTTI std::_Func_impl<...>, virtual slot 4 (_Delete_this)
-void ActorValueCallbackImpl::_Delete_this(bool deallocate)
+void ActorValueCallbackImpl::_Delete_this(bool _Deallocate)
 {
     this->~ActorValueCallbackImpl();
-    if (deallocate) {
+    if (_Deallocate) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
@@ -4106,19 +4106,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_ActorValueOwner(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_ActorValueOwner(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_ActorValueOwner;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_ActorValueOwner;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_ActorValueOwner
 
@@ -4136,19 +4136,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Actor(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Actor(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Actor;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Actor;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Actor
 
@@ -4161,15 +4161,15 @@ struct Node
     Node* unknown018;
 };
 
-void std_Func_class_Reset_ActorValueOwner(Node* object, Node* source)
+void std_Func_class_Reset_ActorValueOwner(Node* object, Node* _Right)
 {
-    Node* owner = source->unknown018;
+    Node* owner = _Right->unknown018;
     if (owner == NULL)
     {
         object->unknown018 = NULL;
         return;
     }
-    if (owner == source)
+    if (owner == _Right)
         object->unknown018 = owner->unknown000(object);
     else
         object->unknown018 = owner->unknown000(NULL);
@@ -4185,15 +4185,15 @@ struct Node
     Node* unknown018;
 };
 
-void std_Func_class_Reset_Actor(Node* object, Node* source)
+void std_Func_class_Reset_Actor(Node* object, Node* _Right)
 {
-    Node* owner = source->unknown018;
+    Node* owner = _Right->unknown018;
     if (owner == NULL)
     {
         object->unknown018 = NULL;
         return;
     }
-    if (owner == source)
+    if (owner == _Right)
         object->unknown018 = owner->unknown000(object);
     else
         object->unknown018 = owner->unknown000(NULL);
@@ -4310,12 +4310,12 @@ inline ListNode* AllocateNodes(size_t count)
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(ListNode), 0, false));
 }
 
-ListNode* std_allocator_allocate_Callable_fun(ListAllocator*, size_t count)
+ListNode* std_allocator_allocate_Callable_fun(ListAllocator*, size_t _Count)
 {
     ListNode* nodes = 0;
-    if (count)
+    if (_Count)
     {
-        if (count > size_t(-1) / sizeof(ListNode) || !(nodes = AllocateNodes(count)))
+        if (_Count > size_t(-1) / sizeof(ListNode) || !(nodes = AllocateNodes(_Count)))
         {
             std::_Xbad_alloc();
         }
@@ -4336,16 +4336,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -4365,12 +4365,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_ActorValueOwner(void*, void* block)
+void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_ActorValueOwner
 
@@ -4384,12 +4384,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Actor(void*, void* block)
+void std_allocator_deallocate_Actor(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Actor
 

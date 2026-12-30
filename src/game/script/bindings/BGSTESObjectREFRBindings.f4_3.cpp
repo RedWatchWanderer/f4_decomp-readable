@@ -89,40 +89,40 @@ public:
 
 extern unsigned char bUseAttachRefController_uValue_str;
 
-void AttachRefHelper(TESObjectREFR* parent, TESObjectREFR* child) {
-    if (!child->IsCreated()) {
+void AttachRefHelper(TESObjectREFR* arAttachParent, TESObjectREFR* arAttachChild) {
+    if (!arAttachChild->IsCreated()) {
         return;
     }
 
-    child->AddChange(0x40000000);
-    ExtraDataList* childExtra = child->extraList;
-    childExtra->SetAttachRef(parent->GetHandle());
-    child->SetInGameFormFlags(4, true);
-    parent->SetInGameFormFlags(4, true);
+    arAttachChild->AddChange(0x40000000);
+    ExtraDataList* childExtra = arAttachChild->extraList;
+    childExtra->SetAttachRef(arAttachParent->GetHandle());
+    arAttachChild->SetInGameFormFlags(4, true);
+    arAttachParent->SetInGameFormFlags(4, true);
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > childHandle = child->GetHandle();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hchildRef = arAttachChild->GetHandle();
     do {
-        if (parent->vf460()) {
+        if (arAttachParent->vf460()) {
             bool has = false;
             {
-                ExtraDataList* extra = parent->extraList;
+                ExtraDataList* extra = arAttachParent->extraList;
                 BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
                 has = extra->list.HasExtra(0xad);
             }
             if (!has) {
-                parent->extraList->AddAttachRefChild(childHandle);
-                parent->StoreRefAttachNodeInitialPosition();
+                arAttachParent->extraList->AddAttachRefChild(hchildRef);
+                arAttachParent->StoreRefAttachNodeInitialPosition();
                 break;
             }
         }
-        parent->extraList->AddAttachRefChild(childHandle);
+        arAttachParent->extraList->AddAttachRefChild(hchildRef);
     } while (false);
 
-    if (child->vf460()) {
+    if (arAttachChild->vf460()) {
         if (!bUseAttachRefController_uValue_str) {
-            child->UnregisterFromPrecomputedVisibility();
+            arAttachChild->UnregisterFromPrecomputedVisibility();
         }
-        child->AttachToParentRef3D();
+        arAttachChild->AttachToParentRef3D();
     }
 }
 #pragma pop_macro("VF_PAD")

@@ -87,8 +87,8 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
     uint8_t *this_00;
     bool v1;
     uint8_t *this_01;
-    uint32_t home_10;
-    float home_18;
+    uint32_t clothInstancesToSimCount;
+    float timingUnused;
 
     ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->RunActorUpdates(0.0f, false);
     ((::BGSSceneFillerSingleton *)(BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton))->UpdateSceneFillers();
@@ -116,10 +116,10 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
             S38_JobListManager = S38_JobListManager | 1;
             numJobsListManagerThreadsC = 6;
         }
-        home_10 = 0;
-        home_18 = 0.0f;
-        ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateClothLOD(*(::Actor *)(pPlayer_2), 0.0f, 1.0f / (float)numJobsListManagerThreadsC, *(unsigned int *)(&home_10), *(float *)(&home_18));
-        if (home_10 > 0) {
+        clothInstancesToSimCount = 0;
+        timingUnused = 0.0f;
+        ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateClothLOD(*(::Actor *)(pPlayer_2), 0.0f, 1.0f / (float)numJobsListManagerThreadsC, *(unsigned int *)(&clothInstancesToSimCount), *(float *)(&timingUnused));
+        if (clothInstancesToSimCount > 0) {
             bhkWorld_BuildClothJobsForStep(this_01,JobListManager_pPlayerClothJobList,JobListManager_PlayerClothFilter);
             ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->InsertSyncPoint((::BSJobs::SyncType)(1));
             ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->InsertSyncPoint((::BSJobs::SyncType)(2));

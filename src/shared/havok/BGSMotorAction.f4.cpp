@@ -55,8 +55,8 @@ extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern Sub20* ExtraInitActions_Find(void* entry, uint32_t idx);
 
 // src: PC_PDB_2019 0x140059c20
-bool LocalFn(Obj0059c20* self, __m128* outVec) {
-    Inner100* inner = self->inner100;
+bool LocalFn(Obj0059c20* arReference, __m128* arVelForce) {
+    Inner100* inner = arReference->inner100;
     void* e;
     {
         ScopedReadLock guard(&inner->lock20);
@@ -65,7 +65,7 @@ bool LocalFn(Obj0059c20* self, __m128* outVec) {
     if (e) {
         Sub20* s = ExtraInitActions_Find(e, 1);
         if (s) {
-            *outVec = s->vec20;
+            *arVelForce = s->vec20;
             return true;
         }
     }

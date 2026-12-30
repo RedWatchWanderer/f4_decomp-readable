@@ -143,9 +143,9 @@ struct Owner {
 
 // Reports the action, or forwards it when the state says it may be combined.
 // src: reasoned name
-void ReportAction(void* argument, uint32_t value, Owner* owner)
+void ReportAction(void* apVM, uint32_t auiStackID, Owner* apSelf)
 {
-    SubState* state = owner->state;
+    SubState* state = apSelf->state;
     if (state == NULL)
         goto report;
     if ((state->flags & 1) == 0)
@@ -157,10 +157,10 @@ void ReportAction(void* argument, uint32_t value, Owner* owner)
     }
     if (state->blocker != NULL)
         goto report;
-    BGSScene_SetSceneActive(owner, true);
+    BGSScene_SetSceneActive(apSelf, true);
     return;
 report:
-    GameScript_LogFormError_TESForm(owner, str_cannot_start_scene_because_its_parent_qu, argument, value, 2);
+    GameScript_LogFormError_TESForm(apSelf, str_cannot_start_scene_because_its_parent_qu, apVM, auiStackID, 2);
 }
 }   // namespace ns_GameScript_mem_Scene_Start
 
@@ -176,11 +176,11 @@ struct Arg2
 
 unsigned __int64 BGSScene_EndAllSceneDialogue(Arg2*);
 
-void GameScript_mem_Scene_Stop(void*, void*, Arg2* apArg2)
+void GameScript_mem_Scene_Stop(void*, void*, Arg2* apSelf)
 {
-	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apArg2);
+	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apSelf);
 	unsigned __int64 v0 = endAllSceneDialogue;
-	apArg2->u28 = apArg2->u28 | 0x100000;
+	apSelf->u28 = apSelf->u28 | 0x100000;
 }
 }   // namespace ns_GameScript_mem_Scene_Stop
 
@@ -401,12 +401,12 @@ inline TypeInfo QuestType(VirtualMachine* registry) {
     return selected;
 }
 
-void GameScript_BindBGSSceneToScript(VirtualMachine*& machine)
+void GameScript_BindBGSSceneToScript(VirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
 
-    machine->BindNativeMethod(NewFunction0("ForceStart", "Scene", false, GameScript_mem_Scene_ForceStart, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
+    apVM->BindNativeMethod(NewFunction0("ForceStart", "Scene", false, GameScript_mem_Scene_ForceStart, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
     {
         NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
         NativeFunction* registration;
@@ -416,19 +416,19 @@ void GameScript_BindBGSSceneToScript(VirtualMachine*& machine)
             function->callback = GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest_address;
             AllocationContext context;
             context.Enter(0x12);
-            function->returnType = QuestType(machine);
+            function->returnType = QuestType(apVM);
             context.Leave();
             registration = function;
         } else {
             registration = 0;
         }
-        machine->BindNativeMethod(registration);
+        apVM->BindNativeMethod(registration);
     }
-    machine->BindNativeMethod(NewFunction1("IsActionComplete", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete_address, BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable, TypeInfo::kBoolean, TypeInfo::kInteger));
-    machine->BindNativeMethod(NewFunction0("IsPlaying", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying, BSScript_NativeFunction0_BGSScene_bool_vftable, TypeInfo::kBoolean));
-    machine->BindNativeMethod(NewFunction1("Pause", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_Pause_Scene_Pause, BSScript_NativeFunction1_BGSScene_void_bool_vftable, TypeInfo::kNone, TypeInfo::kBoolean));
-    machine->BindNativeMethod(NewFunction0("Start", "Scene", false, GameScript_mem_Scene_Start, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
-    machine->BindNativeMethod(NewFunction0("Stop", "Scene", false, GameScript_mem_Scene_Stop, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
+    apVM->BindNativeMethod(NewFunction1("IsActionComplete", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete_address, BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable, TypeInfo::kBoolean, TypeInfo::kInteger));
+    apVM->BindNativeMethod(NewFunction0("IsPlaying", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying, BSScript_NativeFunction0_BGSScene_bool_vftable, TypeInfo::kBoolean));
+    apVM->BindNativeMethod(NewFunction1("Pause", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_Pause_Scene_Pause, BSScript_NativeFunction1_BGSScene_void_bool_vftable, TypeInfo::kNone, TypeInfo::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("Start", "Scene", false, GameScript_mem_Scene_Start, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
+    apVM->BindNativeMethod(NewFunction0("Stop", "Scene", false, GameScript_mem_Scene_Stop, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
 
     context.Leave();
 }
@@ -442,9 +442,9 @@ struct Record
     unsigned __int64 value;
 };
 
-unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest(void*, void*, const Record* self)
+unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest(void*, void*, const Record* apSelf)
 {
-    return self->value;
+    return apSelf->value;
 }
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest
 
@@ -464,9 +464,9 @@ struct Record
     unsigned value;
 };
 
-unsigned GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying(void*, void*, const Record* self)
+unsigned GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying(void*, void*, const Record* apSelf)
 {
-    return self->value & 1;
+    return apSelf->value & 1;
 }
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying
 
@@ -491,13 +491,13 @@ public:
 namespace GameScript {
 
 // src: STRING "Pause" (native function of the script class Scene)
-void Pause(BSScript::IVirtualMachine*, unsigned int, BGSScene* apScene, bool abPause)
+void Pause(BSScript::IVirtualMachine*, unsigned int, BGSScene* apSelf, bool arg1)
 {
     const unsigned int pausedFlag = 4;
-    if (abPause)
-        apScene->uiFlags |= pausedFlag;
+    if (arg1)
+        apSelf->uiFlags |= pausedFlag;
     else
-        apScene->uiFlags &= ~pausedFlag;
+        apSelf->uiFlags &= ~pausedFlag;
 }
 
 }
@@ -508,10 +508,10 @@ namespace ns_BGSBGSSceneBindings_lambda_b3e2a844_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSSceneBindings_lambda_b3e2a844_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSSceneBindings_lambda_b3e2a844_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSSceneBindings_lambda_b3e2a844_operator_call
@@ -521,10 +521,10 @@ namespace ns_BGSBGSSceneBindings_lambda_3d276afe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSSceneBindings_lambda_3d276afe_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSSceneBindings_lambda_3d276afe_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSSceneBindings_lambda_3d276afe_operator_call
@@ -536,10 +536,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBGSSceneBindings_lambda_275e9ab3_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSSceneBindings_lambda_275e9ab3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -556,10 +556,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBGSSceneBindings_lambda_275e9ab3_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBGSSceneBindings_lambda_275e9ab3_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -575,9 +575,9 @@ namespace ns_BGSBGSSceneBindings_lambda_70d01690_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSBGSSceneBindings_lambda_70d01690_operator_call(void*, void** handle)
+bool BGSBGSSceneBindings_lambda_70d01690_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSSceneBindings_lambda_70d01690_operator_call
@@ -587,9 +587,9 @@ namespace ns_BGSBGSSceneBindings_lambda_70d01690_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSBGSSceneBindings_lambda_70d01690_helper_func_cdecl(void* apArg)
+bool BGSBGSSceneBindings_lambda_70d01690_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSBGSSceneBindings_lambda_70d01690_helper_func_cdecl
@@ -688,7 +688,7 @@ struct Owner
 	void BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, IObjectHandlePolicy* a_target, IVirtualMachine* a_source);
 };
 
-void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, IObjectHandlePolicy* a_target, IVirtualMachine* a_source)
+void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
 	ObjectTypeInfo* obj = 0;
 	unsigned int id = 0;
@@ -696,10 +696,10 @@ void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_a
 		obj = holder->pType;
 		_InterlockedIncrement((long*)&obj->uiRefCount);
 	}
-	if (a_source->Unk0C(&obj->unk10, &id)) {
-		void* value = a_target->Unk07(0x50, a_arg);
-		if (a_target->Unk01(id, value) || value == a_target->Unk06()) {
-			BSScript_ObjectBindPolicy_BindObject(a_source->Unk35(), this, value);
+	if (arVM->Unk0C(&obj->unk10, &id)) {
+		void* value = akHandlePolicy->Unk07(0x50, akCObj);
+		if (akHandlePolicy->Unk01(id, value) || value == akHandlePolicy->Unk06()) {
+			BSScript_ObjectBindPolicy_BindObject(arVM->Unk35(), this, value);
 		}
 	}
 	if (obj && _InterlockedDecrement((long*)&obj->uiRefCount) == 0) {
@@ -813,9 +813,9 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
-    object->callback = callback;
+Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
+    object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_BGSScene_bool_vftable;
     TypeInfo code;
     code.fields.type = 5;
@@ -874,11 +874,11 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* object, void* first, void* second, void* extra)
+ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSScene_void_bool_vftable;
-    object->field_50 = extra;
+    object->field_50 = apStub;
     AllocationTagScope scope(0x12);
     object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
@@ -923,10 +923,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1064,12 +1064,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 
 // src: reasoned name (unpacks one argument, calls the static native function pointer, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSScene_ExtractFromVariable(stack, vm);
+    void* argument = BSScript_TypeTraits_BGSScene_ExtractFromVariable(arSelf, apVM);
     if (argument)
-        function(vm, stackID, argument);
+        apStub(apVM, auiStackID, argument);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -1081,12 +1081,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -1165,17 +1165,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool 
 
 Item* BSScript_TypeTraits_BGSScene_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(ItemSource* source, ItemCallback callback, bool extra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(ItemSource* arSelf, ItemCallback apStub, bool p1, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_BGSScene_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_BGSScene_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra);
+        apStub(apVM, auiStackID, item, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings
@@ -1289,11 +1289,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x7eu, BSScript_Object_GetHandle(obj));
         } else {
@@ -1301,7 +1301,7 @@ void* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -1456,11 +1456,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSScene, TESQuest*>::MarshallAndDispatch(
@@ -1523,11 +1523,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_0(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_0(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSScene, void>::MarshallAndDispatch(
@@ -1590,11 +1590,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_bool(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_bool(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSScene, bool>::MarshallAndDispatch(
@@ -1676,12 +1676,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSScene, void, bool>::MarshallAndDispatch(
@@ -1754,15 +1754,15 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction1<BGSScene, bool, unsigned int>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    uint32_t arg1 = 0 < frame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_MarshallAndDispatch
 
@@ -1783,11 +1783,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x7e, BSScript_Object_GetHandle(sub))) {
             return true;
         }

@@ -17,10 +17,10 @@ namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorTree_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorTree_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call
@@ -32,10 +32,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorTree_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorTree_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -63,9 +63,9 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-ItemArray* CombatBehaviorTree_TreeBuilder_operator_comma(ItemArray* array, NodeHolder* const& holder)
+ItemArray* CombatBehaviorTree_TreeBuilder_operator_comma(ItemArray* array, NodeHolder* const& arBuilder)
 {
-    Node* node = holder->head;
+    Node* node = arBuilder->head;
     while (node->next != 0)
         node = node->next;
 
@@ -172,16 +172,16 @@ void BSFixedString_operator_assign_2(uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 void CombatBehaviorTree_TreeBuilder_ctor(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t argument2,int64_t argument3)
+uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t apName,int64_t apNode)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  BSFixedString_operator_assign_2((uint64_t)(argument3 + 8),(uint64_t)(value1));
+  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  CombatBehaviorTree_TreeBuilder_ctor((uint64_t)(argument1),(uint64_t)(argument3));
+  CombatBehaviorTree_TreeBuilder_ctor((uint64_t)(argument1),(uint64_t)(apNode));
   return argument1;
 }
 }   // namespace ns_CombatBehaviorTree_AddNode
@@ -280,15 +280,15 @@ inline const char* BSFixedString::c_str() const
 }
 
 // Build the root node of this tree and hang the tree's top-level node under it.
-void CombatBehaviorTree::CreateTree(CombatBehaviorTreeNode* child)
+void CombatBehaviorTree::CreateTree(CombatBehaviorTreeNode* apNode)
 {
     this->root = CreateRootNode();
 
-    char buffer[0x104];
-    FormatTextBuffer(buffer, 0x104, "Root - %s", this->name.c_str());
-    this->root->name.Set(buffer);
+    char pname[0x104];
+    FormatTextBuffer(pname, 0x104, "Root - %s", this->name.c_str());
+    this->root->name.Set(pname);
 
-    CombatBehaviorTreeNode_AddChild(this->root, child);
+    CombatBehaviorTreeNode_AddChild(this->root, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_CreateTree
 
@@ -297,10 +297,10 @@ namespace ns_CombatBehaviorTree_lambda_c1d547cb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorTree_lambda_c1d547cb_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorTree_lambda_c1d547cb_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorTree_lambda_c1d547cb_operator_call
@@ -310,10 +310,10 @@ namespace ns_CombatBehaviorTree_lambda_94f6421f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorTree_lambda_94f6421f_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorTree_lambda_94f6421f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorTree_lambda_94f6421f_operator_call
@@ -324,9 +324,9 @@ namespace ns_CombatBehaviorTree_lambda_5ad85081_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatBehaviorTree_lambda_5ad85081_operator_call(void*, void** handle)
+bool CombatBehaviorTree_lambda_5ad85081_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorTree_lambda_5ad85081_operator_call
@@ -336,9 +336,9 @@ namespace ns_CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl(void* entry)
+bool CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl
@@ -350,10 +350,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorTree_lambda_765e1562_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorTree_lambda_765e1562_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -370,10 +370,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorTree_lambda_765e1562_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorTree_lambda_765e1562_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -411,11 +411,11 @@ struct CombatBehaviorTreeLinkNode {
     uint8_t unk28[0x20];
 };
 
-extern "C" CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode_ctor(CombatBehaviorTreeLinkNode* self, void* src)
+extern "C" CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode_ctor(CombatBehaviorTreeLinkNode* self, void* arLinkName)
 {
     CombatBehaviorTreeNode_ctor(self);
     self->vtable = &CombatBehaviorTreeLinkNode_vftable;
-    BSFixedString_ctor_2(&self->unk28, src);
+    BSFixedString_ctor_2(&self->unk28, arLinkName);
     return self;
 }
 }   // namespace ns_CombatBehaviorTreeLinkNode_ctor
@@ -455,7 +455,7 @@ struct Elem1_0
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(void*);
 
-TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned __int64 auiArg1)
+TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned __int64 apNode)
 {
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
@@ -469,7 +469,7 @@ TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned _
 	{
 	return apThis;
 	}
-	v1->u0 = auiArg1;
+	v1->u0 = apNode;
 	return apThis;
 	}
 	return apThis;
@@ -551,12 +551,12 @@ struct CombatBehaviorTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CombatBehaviorTreeNodePtrArray::Add(CombatBehaviorTreeNode* const& item)
+uint32_t CombatBehaviorTreeNodePtrArray::Add(CombatBehaviorTreeNode* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(CombatBehaviorTreeNode*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<CombatBehaviorTreeNode**>(data)[index]) CombatBehaviorTreeNode*(item);
+        new (&static_cast<CombatBehaviorTreeNode**>(data)[index]) CombatBehaviorTreeNode*(aValue);
     }
     return index;
 }

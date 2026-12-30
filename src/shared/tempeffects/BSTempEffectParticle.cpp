@@ -49,9 +49,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectParticle_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSTempEffectParticle_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -64,10 +64,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTempEffectParticle_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BSTempEffectParticle_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -542,9 +542,9 @@ class BGSImpactData;
 class BSTempEffectParticle;
 void BSTempEffectParticle_StartSounds(void *object);
 
-void BSTempEffectParticle_SetDecalImpactData(void *object, void *value) {
+void BSTempEffectParticle_SetDecalImpactData(void *object, void *apObject) {
   char *bytes = static_cast<char *>(object);
-  *reinterpret_cast<void **>(bytes + 0xe0) = value;
+  *reinterpret_cast<void **>(bytes + 0xe0) = apObject;
   BSTempEffectParticle_StartSounds(object);
 }
 }   // namespace ns_BSTempEffectParticle_SetDecalImpactData
@@ -587,22 +587,22 @@ void BGSImpactManager_PlayImpactDataSounds(Manager* manager, ImpactSoundData* re
 
 void BSTempEffectParticle::StartSounds()
 {
-    uint32_t result;
+    uint32_t debugData;
     BSTempEffectParticle_StopSounds(this);
     NiAVObject* inner = this->inner;
     if (inner && pDecalImpactData)
     {
-        ImpactSoundData request;
-        request.unkE0 = pDecalImpactData;
-        request.innerData = inner->unkA0;
-        request.inner = inner;
-        request.pSoundHandle1 = unkF0;
-        request.pSoundHandle2 = unkF8;
-        request.bPlaySound1 = true;
-        request.bPlaySound2 = true;
-        request.bLowPriority = false;
-        request.pPool = 0;
-        BGSImpactManager_PlayImpactDataSounds(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, &request, &result);
+        ImpactSoundData soundData;
+        soundData.unkE0 = pDecalImpactData;
+        soundData.innerData = inner->unkA0;
+        soundData.inner = inner;
+        soundData.pSoundHandle1 = unkF0;
+        soundData.pSoundHandle2 = unkF8;
+        soundData.bPlaySound1 = true;
+        soundData.bPlaySound2 = true;
+        soundData.bLowPriority = false;
+        soundData.pPool = 0;
+        BGSImpactManager_PlayImpactDataSounds(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, &soundData, &debugData);
     }
 }
 }   // namespace ns_BSTempEffectParticle_StartSounds
@@ -1436,52 +1436,52 @@ void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(MapTable
 
 // src: PC_PDB_2019 0x140735650
 // `anonymous namespace'::CloneFromModelHandle (PDB name; defined at file scope so the checker can bind it)
-void CloneFromModelHandle(IntrusivePtr* self, Source* source, uint32_t flags)
+void CloneFromModelHandle(IntrusivePtr* arspResult, Source* arHandle, uint32_t auiFlags)
 {
-    NiAVObject* object = source->holder->object;
+    NiAVObject* object = arHandle->holder->object;
     if (!object) return;
 
     object->IncRefCount();
 
-    if ((flags & 1) == 0 || (*(void**)(appMain + 0x10)) == 0 ||
-        TES_GetUnusedCachedParticleObject((*(void**)(appMain + 0x10)), object, self) == 0)
+    if ((auiFlags & 1) == 0 || (*(void**)(appMain + 0x10)) == 0 ||
+        TES_GetUnusedCachedParticleObject((*(void**)(appMain + 0x10)), object, arspResult) == 0)
     {
         long previous = _InterlockedExchangeAdd((long*)&object->m_uiRefCount, 1);
         bool assignDirectly = static_cast<uint32_t>(previous + 1) <= 3;
         if (assignDirectly)
         {
-            NiAVObject* old = self->object;
+            NiAVObject* old = arspResult->object;
             if (old != object)
             {
                 object->IncRefCount();
-                self->object = object;
+                arspResult->object = object;
                 if (old)
                     old->DecRefCount();
             }
         }
-        if (!assignDirectly && (flags & 2) != 0)
+        if (!assignDirectly && (auiFlags & 2) != 0)
         {
-            NiCloningProcess process;
-            process.mapTable.unk10 = (str_Resource + 0x10);
-            process.mapTable.unk04 = 0;
-            process.mapTable.unk08 = 0;
-            process.setTable.unk10 = (str_urce + 0x10);
-            process.mapTable.unk0c = 0;
-            process.setTable.unk28 = (*(uint32_t*)(NiExtraData_ms_RTTI + 0x10));
-            process.mapTable.unk20 = 0;
-            process.setTable.unk04 = 0;
-            process.setTable.unk08 = 0;
-            process.setTable.unk0c = 0;
-            process.setTable.unk20 = 0;
-            process.setTable.unk2c = (*(uint8_t*)(str_A0x6f4c581a + 0x10));
-            process.Scale_z = 1.0f;
-            process.Scale_y = 1.0f;
-            process.Scale_x = 1.0f;
+            NiCloningProcess cloneProcess;
+            cloneProcess.mapTable.unk10 = (str_Resource + 0x10);
+            cloneProcess.mapTable.unk04 = 0;
+            cloneProcess.mapTable.unk08 = 0;
+            cloneProcess.setTable.unk10 = (str_urce + 0x10);
+            cloneProcess.mapTable.unk0c = 0;
+            cloneProcess.setTable.unk28 = (*(uint32_t*)(NiExtraData_ms_RTTI + 0x10));
+            cloneProcess.mapTable.unk20 = 0;
+            cloneProcess.setTable.unk04 = 0;
+            cloneProcess.setTable.unk08 = 0;
+            cloneProcess.setTable.unk0c = 0;
+            cloneProcess.setTable.unk20 = 0;
+            cloneProcess.setTable.unk2c = (*(uint8_t*)(str_A0x6f4c581a + 0x10));
+            cloneProcess.Scale_z = 1.0f;
+            cloneProcess.Scale_y = 1.0f;
+            cloneProcess.Scale_x = 1.0f;
 
-            NiAVObject* clone = NiObject_Clone_NiCloningProcess(object, &process);
-            NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(self, clone);
-            BSTScatterTableBase_dtor_NiObject_bool_256(&process.setTable);
-            BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&process.mapTable);
+            NiAVObject* clone = NiObject_Clone_NiCloningProcess(object, &cloneProcess);
+            NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(arspResult, clone);
+            BSTScatterTableBase_dtor_NiObject_bool_256(&cloneProcess.setTable);
+            BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneProcess.mapTable);
         }
         object->DecRefCount();
     }
@@ -1683,9 +1683,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectParticle_lambda_a1a55597_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BSTempEffectParticle_lambda_a1a55597_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1697,9 +1697,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectParticle_lambda_12f2ec80_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BSTempEffectParticle_lambda_12f2ec80_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1712,10 +1712,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTempEffectParticle_lambda_459409f5_operator_call(void* context, ManagedObject* const& object)
+bool BSTempEffectParticle_lambda_459409f5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1732,10 +1732,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSTempEffectParticle_lambda_459409f5_helper_func_cdecl(ManagedObject* const& object)
+bool BSTempEffectParticle_lambda_459409f5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1751,9 +1751,9 @@ namespace ns_BSTempEffectParticle_lambda_b7085680_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BSTempEffectParticle_lambda_b7085680_operator_call(void*, void** handle)
+bool BSTempEffectParticle_lambda_b7085680_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSTempEffectParticle_lambda_b7085680_operator_call
@@ -1765,9 +1765,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BSTempEffectParticle_lambda_b7085680_helper_func_cdecl(void* const& item)
+bool BSTempEffectParticle_lambda_b7085680_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSTempEffectParticle_lambda_b7085680_helper_func_cdecl
@@ -1797,9 +1797,9 @@ void BSTBTreePolicy_ClearNode_NiAVObject(Owner* owner, void** slot, void* data, 
 void BSTObjectArenaScrapAlloc_Deallocate(Owner* owner, ListNode* node);
 
 // Clears the owner's storage, optionally releasing every node in its list.  src: reasoned name
-void ClearOwnerContents(Owner* owner, void* data, bool releaseNodes) {
-    BSTBTreePolicy_ClearNode_NiAVObject(owner, &owner->slot, data, releaseNodes);
-    if (releaseNodes) {
+void ClearOwnerContents(Owner* owner, void* arFunctor, bool abFreeMemory) {
+    BSTBTreePolicy_ClearNode_NiAVObject(owner, &owner->slot, arFunctor, abFreeMemory);
+    if (abFreeMemory) {
         ListNode* node = owner->head;
         while (node) {
             ListNode* current = node;
@@ -1831,21 +1831,21 @@ struct TreeNode {
 extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_NiAVObject(TreeOwner* owner, TreeNode** slot, void* context, bool release)
+void BSTBTreePolicy_ClearNode_NiAVObject(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *slot;
+    TreeNode* node = *appNode;
     if (node != 0) {
         unsigned int count = node->count;
         if (count != 0) {
             TreeNode** child = node->children;
             do {
-                BSTBTreePolicy_ClearNode_NiAVObject(owner, child, context, release);
+                BSTBTreePolicy_ClearNode_NiAVObject(owner, child, arFunctor, abFreeMemory);
                 ++child;
                 --count;
             } while (count != 0);
-            BSTBTreePolicy_ClearNode_NiAVObject(owner, child, context, release);
+            BSTBTreePolicy_ClearNode_NiAVObject(owner, child, arFunctor, abFreeMemory);
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, node);
             owner->total -= 6;
         } else {
@@ -1854,7 +1854,7 @@ void BSTBTreePolicy_ClearNode_NiAVObject(TreeOwner* owner, TreeNode** slot, void
             owner->free_list = node;
         }
     }
-    *slot = 0;
+    *appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_NiAVObject
 
@@ -1884,9 +1884,9 @@ struct KeyTree
     TreeNode* root;
 };
 
-void KeyTree::BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86(TreeVisitor* a_visitor)
+void KeyTree::BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86(TreeVisitor* arFunctor)
 {
-    TreeVisitor* visitor = a_visitor;
+    TreeVisitor* visitor = arFunctor;
     TreeNode* node = root;
     if (node) {
         unsigned int count = node->count;
@@ -1965,82 +1965,82 @@ class BSTBTreePolicy<NiAVObject *, NiAVObject *,
 // src: PDB, BSTBTreePolicy::InsertEntry for the NiAVObject * scrap set.
 template <>
 bool NiAVObjectScrapTree::InsertEntry(
-    Node *node, unsigned &split, EntryAccum &result, const Key &key,
-    const Key &value, PreviousValueInvokedDetect<NoOpFunctor> &existing,
-    bool unique) {
-  const unsigned size = node->size;
+    Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
+    const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
+    bool abRequireUnique) {
+  const unsigned size = apNode->size;
   unsigned lo = 0, hi = size;
   while (lo < hi) {
     const unsigned mid = (lo + hi) >> 1;
-    if (key <= node->keys[mid].key)
+    if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
       lo = mid + 1;
   }
-  if (hi < size && node->keys[hi].key == key) {
-    if (!unique) {
-      existing.countAdded = 0;
+  if (hi < size && apNode->keys[hi].key == arKey) {
+    if (!abRequireUnique) {
+      arPreviousValue.countAdded = 0;
       return true;
     }
-    existing.countAdded = 0;
+    arPreviousValue.countAdded = 0;
     return false;
   }
-  EntryAccum incoming;
-  incoming.right = 0;
-  Node *child = node->children[hi];
+  EntryAccum accum;
+  accum.right = 0;
+  Node *child = apNode->children[hi];
   if (child) {
-    bool ok = InsertEntry(child, split, incoming, key, value, existing, unique);
-    if (!split)
+    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return ok;
   } else {
-    incoming.entry.key = key;
-    split = 1;
+    accum.entry.key = arKey;
+    aruiHeightModified = 1;
   }
   if (size < Capacity) {
-    node->BSTBTreePolicy_ShiftRight_NiAVObject(hi, size);
-    new (node->keys + hi) Entry(incoming.entry);
-    node->children[hi + 1] = incoming.right;
-    node->size = size + 1;
-    split = 0;
+    apNode->BSTBTreePolicy_ShiftRight_NiAVObject(hi, size);
+    new (apNode->keys + hi) Entry(accum.entry);
+    apNode->children[hi + 1] = accum.right;
+    apNode->size = size + 1;
+    aruiHeightModified = 0;
     return true;
   }
   Node *right = NewNode();
   if (hi < Half) {
-    result.AdoptNodeEntry(node, Half - 1);
+    arAccum.AdoptNodeEntry(apNode, Half - 1);
     const unsigned moveCount = Half - 1 - hi;
     if (moveCount) {
       size_t bytes = moveCount * sizeof(Entry);
-      memmove_s(node->keys + hi + 1, bytes, node->keys + hi, bytes);
+      memmove_s(apNode->keys + hi + 1, bytes, apNode->keys + hi, bytes);
       bytes = moveCount * sizeof(Node *);
-      memmove_s(node->children + 2 + hi, bytes, node->children + 1 + hi, bytes);
+      memmove_s(apNode->children + 2 + hi, bytes, apNode->children + 1 + hi, bytes);
     }
-    new (node->keys + hi) Entry(incoming.entry);
-    node->children[hi + 1] = incoming.right;
-    memcpy_s(right->keys, Half * sizeof(Entry), node->keys + Half,
+    new (apNode->keys + hi) Entry(accum.entry);
+    apNode->children[hi + 1] = accum.right;
+    memcpy_s(right->keys, Half * sizeof(Entry), apNode->keys + Half,
              Half * sizeof(Entry));
     memcpy_s(right->children + 1, Half * sizeof(Node *),
-             node->children + Half + 1, Half * sizeof(Node *));
+             apNode->children + Half + 1, Half * sizeof(Node *));
   } else {
     unsigned dest = 0;
     const unsigned shift = hi - Half;
     if (shift) {
-      result.AdoptNodeEntry(node, Half);
+      arAccum.AdoptNodeEntry(apNode, Half);
       const unsigned prefix = shift - 1;
-      right->BSTBTreePolicy_MoveToNode_NiAVObject(0, node, Half + 1, prefix);
-      new (right->keys + prefix) Entry(incoming.entry);
-      right->children[prefix + 1] = incoming.right;
+      right->BSTBTreePolicy_MoveToNode_NiAVObject(0, apNode, Half + 1, prefix);
+      new (right->keys + prefix) Entry(accum.entry);
+      right->children[prefix + 1] = accum.right;
       dest = shift;
     } else {
-      result.entry.key = incoming.entry.key;
-      result.right = incoming.right;
+      arAccum.entry.key = accum.entry.key;
+      arAccum.right = accum.right;
     }
     if (dest < Half)
-      right->BSTBTreePolicy_MoveToNode_NiAVObject(dest, node, Half + dest, Half - dest);
+      right->BSTBTreePolicy_MoveToNode_NiAVObject(dest, apNode, Half + dest, Half - dest);
   }
-  node->size = Half;
+  apNode->size = Half;
   right->size = Half;
-  right->children[0] = result.right;
-  result.right = right;
+  right->children[0] = arAccum.right;
+  arAccum.right = right;
   return true;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect
@@ -2078,16 +2078,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Cls* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *pp;
-    LocalA a;
-    a.f8 = 0;
+    Node* cur = *arpNode;
+    LocalA accum;
+    accum.f8 = 0;
     int status = 0;
-    LocalS s;
-    s.f0 = arPreviousValue;
-    s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
+    LocalS pvhid;
+    pvhid.f0 = arPreviousValue;
+    pvhid.f8 = 1;
+    bool ok = BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -2098,11 +2098,11 @@ bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Cls* self, Node** pp, voi
         }
         n->f68 = 1;
         n->f30 = cur;
-        n->f00 = a.f0;
-        n->f38 = a.f8;
-        *pp = n;
+        n->f00 = accum.f0;
+        n->f38 = accum.f8;
+        *arpNode = n;
     }
-    self->f8 += s.f8;
+    self->f8 += pvhid.f8;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet
@@ -2127,7 +2127,7 @@ Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
 bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Pool* pool, void* first, void* second, void* third, bool flag)
+bool BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!pool->root) {
         Node* node = pool->freeList;
@@ -2141,7 +2141,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Pool* pool, void* first, void* 
         pool->root = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(pool, &pool->root, first, second, third, flag);
+    return BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_NiAVObject
 
@@ -2160,7 +2160,7 @@ struct Node
     int BSTBTreePolicy_IterateNode_NiAVObject(Visitor** v);
 };
 
-int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** v)
+int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** arFunctor)
 {
     uint32_t n = count;
     int result;
@@ -2172,15 +2172,15 @@ int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** v)
     {
         if (*c)
         {
-            result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(v);
+            result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
             if (result != 1) return result;
         }
-        result = BSTempEffectParticle_lambda_1b931a86_operator_call(*v, *k);
+        result = BSTempEffectParticle_lambda_1b931a86_operator_call(*arFunctor, *k);
         if (result != 1) return result;
         ++c; ++k;
     } while (--n);
     if (*c)
-        result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(v);
+        result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
     return result;
     }
     return 1;
@@ -2459,10 +2459,10 @@ struct SourceTable
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject(Output* output, SourceTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject(Output* output, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 8, &table->unknown000[index], 8);
-    output->unknown008 = table->unknown030[index + 1];
+    memcpy_s(output, 8, &apNode->unknown000[auiIndex], 8);
+    output->unknown008 = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject
 
@@ -2491,10 +2491,10 @@ void BSTBTreePolicy_ClearImpl_NiAVObject(void* self, bool freeNodes)
 namespace ns_BSTBTreePolicy_DeleteNode_NiAVObject {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_NiAVObject(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_NiAVObject(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
@@ -2502,9 +2502,9 @@ void BSTBTreePolicy_DeleteNode_NiAVObject(void* apArg1, void* apArg2, uint8_t ap
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apArg2 + 0x68)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
+        *((void**)((uintptr_t)apNode + 0x30)) = value;
+        *((void**)((uintptr_t)obj + 0x18)) = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_NiAVObject
@@ -2572,9 +2572,9 @@ struct NiParticleSystem {
 };
 
 // Returns the item at the given position in the owner's list, or null.
-void* NiParticleSystem::GetModifierAt(uint32_t index)
+void* NiParticleSystem::GetModifierAt(uint32_t uiIndex)
 {
-    if (index >= m_kModifierList_m_kAllocator) {
+    if (uiIndex >= m_kModifierList_m_kAllocator) {
         return 0;
     }
     uint32_t i = 0;
@@ -2582,7 +2582,7 @@ void* NiParticleSystem::GetModifierAt(uint32_t index)
         void* const& item = (&node->item)[0];
         node = node->next;
         void* value = item;
-        if (i++ == index) {
+        if (i++ == uiIndex) {
             return value;
         }
     }
@@ -2823,7 +2823,7 @@ BTreeNode* BSTObjectArenaScrapAlloc_Allocate(BTree* tree, uint32_t size);
 bool BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(BTree* tree, BTreeNode* node, int* split, BTreeSplit* result, const uint64_t* key, void* value,
                    BTreeInsertState* state, bool replace);
 
-bool BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet(BTree* tree, const uint64_t* key, void* value)
+bool BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet(BTree* tree, const uint64_t* arKey, void* arValue)
 {
     if (!tree->root) {
         BTreeNode* node = tree->freeList;
@@ -2843,7 +2843,7 @@ bool BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet(BTree* tree, const uint64_t
     result.right = 0;
     int split = 0;
     BTreeInsertState state = { &seen, 1 };
-    bool added = BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(tree, root, &split, &result, key, value, &state, false);
+    bool added = BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(tree, root, &split, &result, arKey, arValue, &state, false);
     if (split) {
         BTreeNode* node = tree->freeList;
         if (node) {

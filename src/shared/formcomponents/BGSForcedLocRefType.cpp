@@ -43,12 +43,12 @@ extern "C" uint64_t TESForm_GetFile(void*, int32_t);
 extern "C" void TESForm_AddCompileIndex(uint32_t*, uint64_t);
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 struct BGSForcedLocRefType { char pad[8]; void* f8; };
-void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* p)
+void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
 {
     uint32_t v = *(uint32_t*)((uint8_t*)self + 8);
-    if (!v || !p)
+    if (!v || !apForm)
         return;
-    uint64_t a = TESForm_GetFile(p, -1);
+    uint64_t a = TESForm_GetFile(apForm, -1);
     TESForm_AddCompileIndex(&v, a);
     TESForm* f = TESForm_GetFormByNumericID(v);
     self->f8 = dynamic_cast<BGSLocationRefType*>(f);
@@ -87,15 +87,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSLocationRefType(FormReference<BGSLocationRefType>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSLocationRefType(FormReference<BGSLocationRefType>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSLocationRefType*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSLocationRefType*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }

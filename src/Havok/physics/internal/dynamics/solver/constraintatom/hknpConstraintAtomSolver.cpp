@@ -454,37 +454,37 @@ public:
 namespace hknpAtomSolverFunctions {
 // src: PC_PDB_2019 0x1417a3d50
 template <class Accumulator, class SolverInfo>
-void getFuturePositions(const SolverInfo &info, const Accumulator *accA, const hkVector4f &comA,
-                        const hkQuaternionf &rotA, const Accumulator *accB, const hkVector4f &comB,
-                        const hkQuaternionf &rotB, hkQTransform *__restrict outA, hkQTransform *__restrict outB) {
+void getFuturePositions(const SolverInfo &solverInfo, const Accumulator *mA, const hkVector4f &comAInWorld,
+                        const hkQuaternionf &coreQworldA, const Accumulator *mB, const hkVector4f &comBInWorld,
+                        const hkQuaternionf &coreQworldB, hkQTransform *__restrict futurePosOutA, hkQTransform *__restrict futurePosOutB) {
     const hkVector4f &one = hkVector4f::getConstant<HK_QUADREAL_1>();
-    hkVector4f factor;
-    factor.setSub(info.m_integrateVelocityFactor, one);
+    hkVector4f vFactor;
+    vFactor.setSub(solverInfo.m_integrateVelocityFactor, one);
     hkSimdFloat32 dt;
-    dt.load<1>(&info.m_deltaTime);
+    dt.load<1>(&solverInfo.m_deltaTime);
 
-    hkVector4f linA, linB;
-    linA.setAddMul(accA->m_linearVel, accA->m_linearVelDelta, factor);
-    linB.setAddMul(accB->m_linearVel, accB->m_linearVelDelta, factor);
-    outA->m_translation.setAddMul(comA, linA, dt);
-    outB->m_translation.setAddMul(comB, linB, dt);
+    hkVector4f vLinA, vLinB;
+    vLinA.setAddMul(mA->m_linearVel, mA->m_linearVelDelta, vFactor);
+    vLinB.setAddMul(mB->m_linearVel, mB->m_linearVelDelta, vFactor);
+    futurePosOutA->m_translation.setAddMul(comAInWorld, vLinA, dt);
+    futurePosOutB->m_translation.setAddMul(comBInWorld, vLinB, dt);
 
-    const hkSimdFloat32 halfDt = dt * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
-    hkVector4f angA, angB;
-    angA.setAddMul(accA->m_angularVel, accA->m_angularVelDelta, factor);
-    angA.mul(halfDt);
-    angB.setAddMul(accB->m_angularVel, accB->m_angularVelDelta, factor);
-    angB.mul(halfDt);
-    angA.setXYZ_W(angA, one);
-    angB.setXYZ_W(angB, one);
+    const hkSimdFloat32 halfTimeStep = dt * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
+    hkVector4f dqA, dqB;
+    dqA.setAddMul(mA->m_angularVel, mA->m_angularVelDelta, vFactor);
+    dqA.mul(halfTimeStep);
+    dqB.setAddMul(mB->m_angularVel, mB->m_angularVelDelta, vFactor);
+    dqB.mul(halfTimeStep);
+    dqA.setXYZ_W(dqA, one);
+    dqB.setXYZ_W(dqB, one);
 
     hkQuaternionf qA, qB;
-    qA.setInverseMul(rotA, reinterpret_cast<const hkQuaternionf &>(angA));
-    qB.setInverseMul(rotB, reinterpret_cast<const hkQuaternionf &>(angB));
+    qA.setInverseMul(coreQworldA, reinterpret_cast<const hkQuaternionf &>(dqA));
+    qB.setInverseMul(coreQworldB, reinterpret_cast<const hkQuaternionf &>(dqB));
     qA.normalize<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
     qB.normalize<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
-    outA->m_rotation = qA;
-    outB->m_rotation = qB;
+    futurePosOutA->m_rotation = qA;
+    futurePosOutB->m_rotation = qB;
 }
 template void getFuturePositions<hknpVelocityAccumulator, hkpSolverInfo>(
     const hkpSolverInfo &, const hknpVelocityAccumulator *, const hkVector4f &, const hkQuaternionf &,
@@ -2700,26 +2700,26 @@ void hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(Vec4* fi
 
 // Solve the stable angular 3D constraint atom.
 // src: PC_PDB_2019 0x1417a73b0
-void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* context, void* temp, hknpStableAngularSchema3d* node, void* mA, void* mB, void* temps)
+void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* solverInfo, void* temp, hknpStableAngularSchema3d* schema, void* mA, void* mB, void* temps)
 {
-    Future out1;
-    Future out2;
-    hknpAtomSolverFunctions_getFuturePositions(context, mA, &node->m_worldComA, &node->m_coreFromWorldA, mB, &node->m_worldComB, &node->m_coreFromWorldB, &out1, &out2);
+    Future coreToWorldA;
+    Future coreToWorldB;
+    hknpAtomSolverFunctions_getFuturePositions(solverInfo, mA, &schema->m_worldComA, &schema->m_coreFromWorldA, mB, &schema->m_worldComB, &schema->m_coreFromWorldB, &coreToWorldA, &coreToWorldB);
 
-    Vec4 saved1 = out1.v0;
-    Vec4 saved2 = out2.v0;
+    Vec4 rotA = coreToWorldA.v0;
+    Vec4 rotB = coreToWorldB.v0;
 
-    Vec4 packed;
-    __m128 source = _mm_load_ps(&node->m_worldComA.x);
+    Vec4 impulseMultiplier;
+    __m128 source = _mm_load_ps(&schema->m_worldComA.x);
     __m128 wide = _mm_shuffle_ps(source, source, 0xff);
-    __m128 other = _mm_load_ps(&node->m_data.x);
-    _mm_store_ps(&packed.x, wide);
+    __m128 other = _mm_load_ps(&schema->m_data.x);
+    _mm_store_ps(&impulseMultiplier.x, wide);
     __m128 mixed = _mm_shuffle_ps(other, other, 0xaa);
     __m128 yBroadcast = _mm_shuffle_ps(other, other, 0x55);
-    _mm_store_ps(&out2.v0.x, mixed);
-    _mm_store_ps(&out1.v0.x, yBroadcast);
+    _mm_store_ps(&coreToWorldB.v0.x, mixed);
+    _mm_store_ps(&coreToWorldA.v0.x, yBroadcast);
 
-    hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(&out1.v0, &out2.v0, &node->unk10, &node->unk20, &saved1, &saved2, mA, mB, temps, &packed);
+    hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(&coreToWorldA.v0, &coreToWorldB.v0, &schema->unk10, &schema->unk20, &rotA, &rotB, mA, mB, temps, &impulseMultiplier);
 }
 }   // namespace ns_hknpAtomSolverFunctions_solveStableAngularConstraint3d
 

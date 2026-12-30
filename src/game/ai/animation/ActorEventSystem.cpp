@@ -186,15 +186,15 @@ struct ObjectFactory
     CreatorRegistry* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 };
 
-bool ObjectFactory::HandlerCreationMissPolicy_OnMiss(void* a_kind, CreatedPtr* a_out)
+bool ObjectFactory::HandlerCreationMissPolicy_OnMiss(void* arsIdentifier, CreatedPtr* arspReturnedObject)
 {
     CreatedObject* created = 0;
-    ObjectCreator* creator = BSTSingletonImplicit_QInstance_IHandlerFunctor()->BSTFactoryManager_GetFactory_IHandlerFunctor(a_kind);
+    ObjectCreator* creator = BSTSingletonImplicit_QInstance_IHandlerFunctor()->BSTFactoryManager_GetFactory_IHandlerFunctor(arsIdentifier);
     if (creator) {
         created = creator->Create();
     }
-    *a_out = created;
-    return a_out->ptr != 0;
+    *arspReturnedObject = created;
+    return arspReturnedObject->ptr != 0;
 }
 }   // namespace ns_HandlerCreationMissPolicy_OnMiss
 
@@ -253,7 +253,7 @@ static inline void VisitEntry(VisitState* state, HashEntry* current, uint64_t* v
 }
 
 // Walks the occupied entries of a table, visiting each one.
-void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(HashTable* table, VisitOwner** ownerRef) {
+void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(HashTable* table, VisitOwner** aFunctor) {
     HashEntry* last = 0;
     HashEntry* current = 0;
     HashEntry* end = 0;
@@ -268,7 +268,7 @@ void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(HashTable* table, VisitOwne
         last = table->entries + table->capacity;
     }
     while (current != last) {
-        VisitEntry(&(*ownerRef)->state, current, &current->value);
+        VisitEntry(&(*aFunctor)->state, current, &current->value);
         do {
             ++current;
         } while (current < end && current->link == 0);
@@ -296,13 +296,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = *aKey;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -314,7 +314,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->value;
+        *aValue = found->value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem
@@ -361,7 +361,7 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_IHandlerFunctor_256(EntryCallback callback, bool release)
+void ScatterTable::BSTScatterTableBase_KillTable_IHandlerFunctor_256(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries)
     {
@@ -371,13 +371,13 @@ void ScatterTable::BSTScatterTableBase_KillTable_IHandlerFunctor_256(EntryCallba
         {
             if (entry->next)
             {
-                callback(&entry->pair.key, &entry->pair.value);
+                aFunctor(&entry->pair.key, &entry->pair.value);
                 entry->next = 0;
                 entry->pair.~Pair();
             }
             ++entry;
         }
-        if (release)
+        if (abFreeMemory)
         {
             capacity = 0;
             entries = 0;
@@ -452,7 +452,7 @@ struct HashTable
 };
 
 // Destroys every used slot (after handing it to the visitor) and optionally releases the slot storage.
-void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(HashTable* table, HashEntryVisitor visitor, bool release)
+void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(HashTable* table, HashEntryVisitor aFunctor, bool abFreeMemory)
 {
     HashEntry* entry = table->entries;
     if (entry) {
@@ -460,7 +460,7 @@ void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(HashTable* table, HashE
         while (count) {
             --count;
             if (entry->next) {
-                visitor(entry, &entry->value);
+                aFunctor(entry, &entry->value);
                 RefCountedObject* object = entry->value.object;
                 entry->next = 0;
                 if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -470,7 +470,7 @@ void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(HashTable* table, HashE
             }
             ++entry;
         }
-        if (release) {
+        if (abFreeMemory) {
             HashEntry* storage = table->entries;
             GetMemoryManager().Deallocate(storage, false);
             table->capacity = 0;
@@ -549,19 +549,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140f65af0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == key->pData) {
-                    cur->value.Assign(*value);
+                if (cur->key.pData == aKey->pData) {
+                    cur->value.Assign(*aValue);
                     result = true;
                     break;
                 }
@@ -574,7 +574,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -582,7 +582,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(entry, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -600,12 +600,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_ActorEventSystem(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_ActorEventSystem(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_ActorEventSystem(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_ActorEventSystem(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(table);
     }
 }
@@ -631,9 +631,9 @@ struct Object {
 void BSTScatterTableBase_ctor_IHandlerFunctor(void* dest, uint32_t count);
 void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* source, void** out);
 
-Object* BSResponse_ctor(Object* self, uint8_t* source, RefCounted** ref)
+Object* BSResponse_ctor(Object* self, uint8_t* armResponse, RefCounted** arspBackup)
 {
-    uint8_t* src = source + 8;
+    uint8_t* src = armResponse + 8;
     self->unk08 = 0;
     self->vtable = &BSResponse_vftable;
     uint32_t count = *(uint32_t*)(src + 4) - *(uint32_t*)(src + 8);
@@ -641,9 +641,9 @@ Object* BSResponse_ctor(Object* self, uint8_t* source, RefCounted** ref)
     BSTScatterTableBase_ctor_IHandlerFunctor(dest + 8, count);
     void* local = dest;
     BSTScatterTableBase_ForEachImpl_IHandlerFunctor(src, &local);
-    RefCounted* r = *ref;
+    RefCounted* r = *arspBackup;
     self->unk40 = r;
-    r = *ref;
+    r = *arspBackup;
     if (r)
         _InterlockedIncrement(&r->refCount);
     return self;
@@ -686,9 +686,9 @@ struct Context {
 void BSTScatterTableBase_ctor_IHandlerFunctor(void* detail, int32_t amount);
 void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* detail, Context* context);
 
-Object* BSTHashMap_ctor_IHandlerFunctor(Object* object, Source* source)
+Object* BSTHashMap_ctor_IHandlerFunctor(Object* object, Source* aRhs)
 {
-    SourceDetail* detail = &source->unknown008;
+    SourceDetail* detail = &aRhs->unknown008;
     BSTScatterTableBase_ctor_IHandlerFunctor(&object->unknown008, detail->unknown004 - detail->unknown008);
     Context context;
     context.object = object;
@@ -781,13 +781,13 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_IHandlerFunctor(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_IHandlerFunctor(Table* table, uint32_t auiSize)
 {
     uint32_t capacity;
-    if (requested != 0) {
+    if (auiSize != 0) {
         capacity = 1;
         uint32_t steps = 31;
-        while (capacity < requested) {
+        while (capacity < auiSize) {
             if (steps-- == 0)
                 break;
             capacity += capacity;
@@ -800,7 +800,7 @@ Table* BSTScatterTableBase_ctor_IHandlerFunctor(Table* table, uint32_t requested
     table->mask = capacity;
     table->field_10 = &BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;
     Entry* entries;
-    if (requested != 0) {
+    if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
@@ -808,7 +808,7 @@ Table* BSTScatterTableBase_ctor_IHandlerFunctor(Table* table, uint32_t requested
         entries = 0;
     }
     table->entries = entries;
-    if (requested != 0 && entries != 0) {
+    if (auiSize != 0 && entries != 0) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             Entry* entry = entries;
@@ -843,10 +843,10 @@ struct NamedRef
     RefCounted* object;   // 0x08
 };
 
-NamedRef::NamedRef(const BSFixedString& n, RefCounted* const* source) : name(n)
+NamedRef::NamedRef(const BSFixedString& aKey, RefCounted* const* aValue) : name(aKey)
 {
-    object = *source;
-    RefCounted* p = *source;
+    object = *aValue;
+    RefCounted* p = *aValue;
     if (p)
         _InterlockedIncrement(&p->refCount);
 }
@@ -1052,14 +1052,14 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem(RefCounted** apThis, RefCounted* apRhs)
 {
 	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
+	if (apRhs != pOld)
 	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
+		if (apRhs)
+			_InterlockedIncrement(&apRhs->iRefCount);
+		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
 			pOld->Dtor(1);
 	}
@@ -1075,14 +1075,14 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem(RefCounted** apThis, RefCounted* apRhs)
 {
 	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
+	if (apRhs != pOld)
 	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
+		if (apRhs)
+			_InterlockedIncrement(&apRhs->iRefCount);
+		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
 			pOld->Dtor(1);
 	}
@@ -1131,10 +1131,10 @@ inline bool InsertEntry(HashTable* table, void** key, void** valueCell)
     return BSTScatterTableKernel_GetAt_Actor_3(table, table->entries, hash, key, valueCell);
 }
 
-void MapResponseLookup_operator_call(HashMapOwner** self, void** key, void** valueCell)
+void MapResponseLookup_operator_call(HashMapOwner** self, void** arsIdentifier, void** arspReturnedObject)
 {
     HashMapOwner* owner = *self;
-    InsertEntry(&owner->table, key, valueCell);
+    InsertEntry(&owner->table, arsIdentifier, arspReturnedObject);
 }
 }   // namespace ns_MapResponseLookup_operator_call
 
@@ -1337,15 +1337,15 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(TargetObject* object, void* value, void* context, RefCounted** source)
+void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(TargetObject* apEntry, void* apNext, void* aKey, RefCounted** aValue)
 {
-    if (object == NULL)
+    if (apEntry == NULL)
         return;
-    BSFixedString_ctor_2(object, context);
-    object->unknown008 = *source;
-    if (*source != NULL)
-        _InterlockedIncrement(&(*source)->refCount);
-    object->unknown010 = value;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unknown008 = *aValue;
+    if (*aValue != NULL)
+        _InterlockedIncrement(&(*aValue)->refCount);
+    apEntry->unknown010 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor
 
@@ -1358,10 +1358,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 FactoryCreator* BSTFactoryManager_GetFactory_IHandlerFunctor(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_IHandlerFunctor(BSTSingletonImplicit_QInstance_IHandlerFunctor(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IHandlerFunctor(BSTSingletonImplicit_QInstance_IHandlerFunctor(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -1378,12 +1378,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor
 
@@ -1407,13 +1407,13 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 	return apWhere;
 }
 
-void BSTScatterTableKernel_DestructEntry_IHandlerFunctor(void** apThis)
+void BSTScatterTableKernel_DestructEntry_IHandlerFunctor(void** apEntry)
 {
-	apThis[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apThis[1]);
+	apEntry[2] = 0;
+	RefCounted* pObject = static_cast<RefCounted*>(apEntry[1]);
 	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
 		pObject->Dtor(1);
-	reinterpret_cast<BSFixedString*>(apThis)->~BSFixedString();
+	reinterpret_cast<BSFixedString*>(apEntry)->~BSFixedString();
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_IHandlerFunctor
 
@@ -1427,16 +1427,16 @@ struct HashTable
     HashNode* sentinel;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2(HashTable* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
     HashNode* found = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint32_t bucket = (table->capacity - 1) & hash;
-        HashNode* node = &buckets[bucket];
+        uint32_t bucket = (table->capacity - 1) & aHashValue;
+        HashNode* node = &apTable[bucket];
         if (node != NULL && node->next != NULL)
         {
-            void* target = key->pointer;
+            void* target = aKey->pointer;
             do
             {
                 if (node->key == target)
@@ -1492,9 +1492,9 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256(const uint64_t& key, uint64_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256(const uint64_t& aKey, uint64_t& aValue) const
 {
-    uint32_t hash = HashKey(key);
+    uint32_t hash = HashKey(aKey);
     Entry* result = 0;
     if (entries)
     {
@@ -1503,7 +1503,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256(const uint6
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -1515,7 +1515,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256(const uint6
 
     bool found = result != 0;
     if (found)
-        value = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256
@@ -1558,10 +1558,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -1796,13 +1796,13 @@ namespace ns_BSTScatterTableKernel_SetAt_ActorEventSystem_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1811,7 +1811,7 @@ bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry*
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1819,7 +1819,7 @@ bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry*
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -1835,13 +1835,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_ActorEventSystem(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_ActorEventSystem(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_ActorEventSystem_2
@@ -1897,17 +1897,17 @@ public:
 };
 
 // Adds the key's value under the lock: an existing entry is updated in place; otherwise HandlerCreationMissPolicy_OnMiss decides whether to insert.
-bool Registry::BSTObjectDictionary_getObjectDefinition_IHandlerFunctor(const uint64_t* key, void* value)
+bool Registry::BSTObjectDictionary_getObjectDefinition_IHandlerFunctor(const uint64_t* arObjectID, void* arReturnedObject)
 {
     bool result = true;
     BSAutoLock guard(&lock);
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, *arObjectID, 0);
     Map& table = map;
-    if (!table.BSTScatterTableKernel_GetAt_Actor_4(table.entries, hash, key, value))
+    if (!table.BSTScatterTableKernel_GetAt_Actor_4(table.entries, hash, arObjectID, arReturnedObject))
     {
-        if (HandlerCreationMissPolicy_OnMiss(key, value))
-            table.BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(key, value);
+        if (HandlerCreationMissPolicy_OnMiss(arObjectID, arReturnedObject))
+            table.BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(arObjectID, arReturnedObject);
         else
             result = false;
     }

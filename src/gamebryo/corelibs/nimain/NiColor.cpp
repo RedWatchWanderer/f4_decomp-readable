@@ -153,10 +153,10 @@ public:
     static void SaveBinary(NiStream& stream, NiColor* values, unsigned int count);
 };
 
-void NiColor::SaveBinary(NiStream& stream, NiColor* values, unsigned int count)
+void NiColor::SaveBinary(NiStream& stream, NiColor* pkValues, unsigned int uiNumValues)
 {
     NiBinaryStream* out = stream.stream;
-    out->position += out->vtable->DoWrite(out, values, count * 12u);
+    out->position += out->vtable->DoWrite(out, pkValues, uiNumValues * 12u);
 }
 }   // namespace ns_NiColor_SaveBinary_uint
 

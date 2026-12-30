@@ -52,10 +52,10 @@ namespace ns_ActiveEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActiveEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ActiveEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActiveEffect_lambda_3917b636_operator_call
@@ -73,10 +73,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ActiveEffect_lambda_4b841932_operator_call(void* context, Entry** item)
+bool ActiveEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -392,9 +392,9 @@ struct CheckTargetArgs
 
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
-unsigned char ActiveEffect_CheckTargetActorsOnly(CheckTargetArgs* apThis)
+unsigned char ActiveEffect_CheckTargetActorsOnly(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = apThis->pTarget;
+	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -659,19 +659,19 @@ bool ActiveEffect::CheckDisplacementSpellOnTarget()
     MagicTarget* node = pTarget;
     if (node)
     {
-        Local local;
-        local.unk00 = pDisplacementSpell;
-        local.unk08 = pSpell;
+        Local visitor;
+        visitor.unk00 = pDisplacementSpell;
+        visitor.unk08 = pSpell;
         bool flag = false;
-        local.unk10 = flag;
+        visitor.unk10 = flag;
 
         Result* result = node->GetActiveEffectList();
         if (result)
         {
             ++result->counter;
-            BSTArray_ForEach_FindAppropriateDisplaceEffect(result, &local);
+            BSTArray_ForEach_FindAppropriateDisplaceEffect(result, &visitor);
             --result->counter;
-            flag = local.unk10;
+            flag = visitor.unk10;
         }
         return flag;
     }
@@ -963,9 +963,9 @@ struct ActiveEffect {
     Flags flags;
 };
 
-extern "C" void ActiveEffect_SetLoadCasting(ActiveEffect* self, bool enable)
+extern "C" void ActiveEffect_SetLoadCasting(ActiveEffect* self, bool abLoadCast)
 {
-    if (enable) {
+    if (abLoadCast) {
         self->flags.Set(4);
         std::atomic_signal_fence(std::memory_order_seq_cst);
         self->flags.Set(0x10);
@@ -1203,19 +1203,19 @@ extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ActiveEffect_StartSound(ActiveEffect* root, void* arg);
 void ProcessLists_AddTempEffect(void* manager, BSTempEffect* node);
 
-void ActiveEffect_FinishLoadGame(ActiveEffect* root, BGSLoadFormBuffer* arg)
+void ActiveEffect_FinishLoadGame(ActiveEffect* root, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     EffectSetting* inner = root->pEffect->pEffectSetting;
     uint32_t flags = inner->data_iFlags;
     if ((uint8_t)(flags >> 0xc) & 1)
-        ActiveEffect_StartSound(root, arg);
+        ActiveEffect_StartSound(root, apLoadGameBuffer);
 
     for (ListEntry* entry = root->pHitEffects; entry != 0; entry = entry->next)
     {
         BSTempEffect* node = entry->node;
         if (node != 0)
         {
-            node->FinishLoadGame(arg);
+            node->FinishLoadGame(apLoadGameBuffer);
             ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, node);
         }
     }
@@ -1556,23 +1556,23 @@ int BSsprintf(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 // src: PC_PDB_2019 0x140c4fd20
 int ActiveEffect::Compare(ActiveEffect* apCompare)
 {
-	char		ucompare1[0x100];
 	char		ucompare2[0x100];
+	char		ucompare1[0x100];
 	EffectItem*	pEffect;
 
 	pEffect = this->pEffect;
-	BSsprintf(ucompare2, 0x100, "%c%.30s%.1f%.1f", 'A',
+	BSsprintf(ucompare1, 0x100, "%c%.30s%.1f%.1f", 'A',
 		pEffect->GetEffectName().QString(),
 		pEffect->pEffectSetting->IsNoMagnitude() ? 1000.0f : this->GetMagnitude(),
 		pEffect->pEffectSetting->IsNoDuration() ? 1000.0f : this->fDuration);
 
 	pEffect = apCompare->pEffect;
-	BSsprintf(ucompare1, 0x100, "%c%.30s%.1f%.1f", 'A',
+	BSsprintf(ucompare2, 0x100, "%c%.30s%.1f%.1f", 'A',
 		pEffect->GetEffectName().QString(),
 		pEffect->pEffectSetting->IsNoMagnitude() ? 1000.0f : apCompare->GetMagnitude(),
 		pEffect->pEffectSetting->IsNoDuration() ? 1000.0f : apCompare->fDuration);
 
-	return _stricmp(ucompare2, ucompare1);
+	return _stricmp(ucompare1, ucompare2);
 }
 }   // namespace ns_ActiveEffect_Compare
 
@@ -2025,15 +2025,15 @@ struct ActiveEffect {
     float fMagnitude;
 };
 
-extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float a, void* r8, void* r9)
+extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* r8, void* apCallback)
 {
     float f = EffectItem_GetMagnitude(self->pEffect);
     self->fMagnitude = f;
-    if (r9 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(r9);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(r9, self);
+    if (apCallback != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(apCallback);
+        reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(apCallback, self);
     }
-    ActiveEffect_Adjust(self, a, 0);
+    ActiveEffect_Adjust(self, afResistance, 0);
     void* rdi = r8;
     if (rdi == nullptr) {
         uint32_t v = self->hCaster;
@@ -2069,9 +2069,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ActiveEffect_lambda_7bad845e_operator_call(HandleOwner* owner, void** handle)
+bool ActiveEffect_lambda_7bad845e_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2085,10 +2085,10 @@ namespace ns_ActiveEffect_lambda_e66890e6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActiveEffect_lambda_e66890e6_operator_call(unsigned int* apValue, void** appObject)
+bool ActiveEffect_lambda_e66890e6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActiveEffect_lambda_e66890e6_operator_call
@@ -2098,10 +2098,10 @@ namespace ns_ActiveEffect_lambda_1501d0e5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActiveEffect_lambda_1501d0e5_operator_call(unsigned int* apValue, void** appObject)
+bool ActiveEffect_lambda_1501d0e5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActiveEffect_lambda_1501d0e5_operator_call
@@ -2113,10 +2113,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActiveEffect_lambda_1f7cfdda_operator_call(void* context, ManagedObject* const& object)
+bool ActiveEffect_lambda_1f7cfdda_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2133,10 +2133,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActiveEffect_lambda_1f7cfdda_helper_func_cdecl(ManagedObject* const& object)
+bool ActiveEffect_lambda_1f7cfdda_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2152,9 +2152,9 @@ namespace ns_ActiveEffect_lambda_a1f69a2a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActiveEffect_lambda_a1f69a2a_operator_call(void*, void** handle)
+bool ActiveEffect_lambda_a1f69a2a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActiveEffect_lambda_a1f69a2a_operator_call
@@ -2164,9 +2164,9 @@ namespace ns_ActiveEffect_lambda_a1f69a2a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActiveEffect_lambda_a1f69a2a_helper_func_cdecl(void* apArg)
+bool ActiveEffect_lambda_a1f69a2a_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActiveEffect_lambda_a1f69a2a_helper_func_cdecl
@@ -2184,10 +2184,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ActiveEffect_lambda_45f838bf_operator_call(void* context, Entry** item)
+bool ActiveEffect_lambda_45f838bf_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2205,10 +2205,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActiveEffect_lambda_45f838bf_helper_func_cdecl(ManagedObject* const& object)
+bool ActiveEffect_lambda_45f838bf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2339,11 +2339,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c51200 (BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<FindAppropriateDisplaceEffect>; placeholder name)
-ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(FindAppropriateDisplaceEffect& arFunctor) const
+ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(FindAppropriateDisplaceEffect& functor) const
 {
     ForEachResult result = kContinue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
-        result = arFunctor(*it);
+        result = functor(*it);
         if (result != kContinue)
             break;
     }
@@ -2536,13 +2536,13 @@ struct MagicTarget
 };
 
 // src: reasoned name — calls the getter and applies the argument to a live result.
-void MagicTarget::ForEachActiveEffect(void* argument)
+void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
     RefCounted18* result = m_pVtable->m_pfnGet(this);
     if (result)
     {
         ++result->m_uRefCount;
-        BSTArray_ForEach_FindAppropriateDisplaceEffect(result, argument);
+        BSTArray_ForEach_FindAppropriateDisplaceEffect(result, arFunc);
         --result->m_uRefCount;
     }
 }
@@ -2730,14 +2730,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-UshortScrapArray* UshortScrapArray::BSScrapArray(uint32_t count)
+UshortScrapArray* UshortScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(uint16_t));
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(uint16_t));
     return this;
 }
 }   // namespace ns_BSScrapArray_unsigned_short_ctor_uint
@@ -2759,14 +2759,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-UshortScrapBSTArray* UshortScrapBSTArray::BSTArray(uint32_t count)
+UshortScrapBSTArray* UshortScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(uint16_t));
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(uint16_t));
     return this;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint
@@ -2958,12 +2958,12 @@ struct ActiveEffectReplaceTagsFunc
     const char* ActiveEffectReplaceTagsFunc_operator_call(const char* tag, const char* unused, const char* label);
 };
 
-const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_call(const char* tag, const char* unused, const char* label)
+const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_call(const char* apTag, const char* unused, const char* apLabel)
 {
     text.Set(str_empty, 0);
     if (activeEffect)
     {
-        if (!_stricmp(tag, str_MAG))
+        if (!_stricmp(apTag, str_MAG))
         {
             if (!activeEffect->effect->setting->HidesMagnitude())
             {
@@ -2982,25 +2982,25 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
                 FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(magnitude), suffix);
             }
         }
-        else if (!_stricmp(tag, str_DUR))
+        else if (!_stricmp(apTag, str_DUR))
         {
             if (!activeEffect->effect->setting->HidesDuration())
                 FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(RoundToNearest(activeEffect->duration)), suffix);
         }
-        else if (!_stricmp(tag, "AREA"))
+        else if (!_stricmp(apTag, "AREA"))
         {
             if (!activeEffect->effect->setting->HidesArea())
                 FormatBSString(&text, "%s%d%s", prefix, activeEffect->effect->GetArea(), suffix);
         }
-        else if (!_stricmp(tag, "GLOBAL"))
+        else if (!_stricmp(apTag, "GLOBAL"))
         {
-            TESForm* form = TESForm_GetFormByEditorID_char(label);
+            TESForm* form = TESForm_GetFormByEditorID_char(apLabel);
             if (form && form->formType == 0xb)
                 FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(static_cast<TESGlobal*>(form)->value), suffix);
         }
         else
         {
-            FormatBSString(&text, "%s%s%s", prefix, tag, suffix);
+            FormatBSString(&text, "%s%s%s", prefix, apTag, suffix);
         }
     }
     return text.c_str();
@@ -3017,8 +3017,8 @@ struct Source {
     uint16_t value;
 };
 
-int CollectUsedUniqueIDsFunctor_operator_call(ScrapArray16* array, Source** source) {
-    Source* s = *source;
+int CollectUsedUniqueIDsFunctor_operator_call(ScrapArray16* array, Source** arspEffect) {
+    Source* s = *arspEffect;
     if (s) {
         uint16_t value = s->value;
         if (value) {
@@ -3161,12 +3161,12 @@ struct Matcher {
 };
 
 // src: PC_PDB_2019 0x140c51d70
-int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** appEffect)
+int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** arspEffect)
 {
-    Effect* pEffect = *appEffect;
+    Effect* pEffect = *arspEffect;
     apMatcher->bMatched = pEffect && pEffect->IsActive() &&
         (pEffect->pRef == apMatcher->pTarget ||
-         (pEffect->pRef->GetType() == 7 && (*appEffect)->pRef->pOwner == apMatcher->pOwner));
+         (pEffect->pRef->GetType() == 7 && (*arspEffect)->pRef->pOwner == apMatcher->pOwner));
     return apMatcher->bMatched ? 0 : 1;
 }
 }   // namespace ns_FindAppropriateDisplaceEffect_operator_call
@@ -3322,7 +3322,7 @@ struct Elem2_8
 	unsigned short u0;
 };
 
-unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Object* apThis, Arg1* amValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -3330,7 +3330,7 @@ unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Obje
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = (unsigned short)apArg1->u0;
+	v1->u0 = (unsigned short)amValue->u0;
 	}
 	return r0;
 }
@@ -3423,9 +3423,9 @@ struct MagicItem {
     void* MagicItem_GetEffect_int(uint32_t a_index);
 };
 
-void* MagicItem::MagicItem_GetEffect_int(uint32_t a_index)
+void* MagicItem::MagicItem_GetEffect_int(uint32_t ai)
 {
-    return a_index < listOfEffects_iSize ? listOfEffects_pBuffer[a_index] : 0;
+    return ai < listOfEffects_iSize ? listOfEffects_pBuffer[ai] : 0;
 }
 }   // namespace ns_MagicItem_GetEffect_int
 
@@ -3462,9 +3462,9 @@ struct MagicItem {
     void* MagicItem_GetEffect_uint(uint32_t a_index);
 };
 
-void* MagicItem::MagicItem_GetEffect_uint(uint32_t a_index)
+void* MagicItem::MagicItem_GetEffect_uint(uint32_t ai)
 {
-    return a_index < listOfEffects_iSize ? listOfEffects_pBuffer[a_index] : 0;
+    return ai < listOfEffects_iSize ? listOfEffects_pBuffer[ai] : 0;
 }
 }   // namespace ns_MagicItem_GetEffect_uint
 
@@ -3533,10 +3533,10 @@ struct Array {
     BSTArrayBase base;  // 18
 };
 
-void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 2);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve
 

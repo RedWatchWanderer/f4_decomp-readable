@@ -470,20 +470,20 @@ void BSScaleformManager::ParseFontConfig()
                     }
                 }
             } else if (!_stricmp("map", token)) {
-                BSString fontName;
                 BSString fontSymbol;
-                if (parser.GetToken(fontName, "\"") && parser.GetToken(token, "\"") && parser.GetToken(fontSymbol, "\"") && parser.GetToken(token, " \n\r")) {
+                BSString fontName;
+                if (parser.GetToken(fontSymbol, "\"") && parser.GetToken(token, "\"") && parser.GetToken(fontName, "\"") && parser.GetToken(token, " \n\r")) {
                     // Q14: one MapFont call per style; a shared flags variable gives different code
                     if (!_stricmp("Normal", token))
-                        spfontMap->MapFont(fontName, fontSymbol, Scaleform::GFx::FontMap::MFF_Normal);
+                        spfontMap->MapFont(fontSymbol, fontName, Scaleform::GFx::FontMap::MFF_Normal);
                     else if (!_stricmp("Bold", token))
-                        spfontMap->MapFont(fontName, fontSymbol, Scaleform::GFx::FontMap::MFF_Bold);
+                        spfontMap->MapFont(fontSymbol, fontName, Scaleform::GFx::FontMap::MFF_Bold);
                     else if (!_stricmp("Italic", token))
-                        spfontMap->MapFont(fontName, fontSymbol, Scaleform::GFx::FontMap::MFF_Italic);
+                        spfontMap->MapFont(fontSymbol, fontName, Scaleform::GFx::FontMap::MFF_Italic);
                     else if (!_stricmp("BoldItalic", token))
-                        spfontMap->MapFont(fontName, fontSymbol, Scaleform::GFx::FontMap::MFF_BoldItalic);
+                        spfontMap->MapFont(fontSymbol, fontName, Scaleform::GFx::FontMap::MFF_BoldItalic);
                     else
-                        spfontMap->MapFont(fontName, fontSymbol, Scaleform::GFx::FontMap::MFF_Original);
+                        spfontMap->MapFont(fontSymbol, fontName, Scaleform::GFx::FontMap::MFF_Original);
                 }
             } else if (!_stricmp("validNameChars", token)) {
                 parser.GetToken(ValidNameChars, "\n\r");
@@ -620,23 +620,23 @@ private:
 };
 
 // src: PC_PDB_2019 0x142111960
-void BSScaleformManager::SetupTextManager(Scaleform::GFx::MovieDef* movieDef)
+void BSScaleformManager::SetupTextManager(Scaleform::GFx::MovieDef* apFontLib)
 {
     using Scaleform::GFx::DrawTextManager;
     const AutoMemContext context(kScaleformTextContext);
     if (!pTextManager.GetPtr())
     {
         void* storage = Scaleform::Scaleform_Memory_pGlobalHeap->Alloc(sizeof(DrawTextManager));
-        pTextManager.Pick(storage ? new (storage) DrawTextManager(movieDef) : nullptr);
+        pTextManager.Pick(storage ? new (storage) DrawTextManager(apFontLib) : nullptr);
 
-        DrawTextManager::TextParams params;
-        params.FontName = sDebugTextFont_uValue_str;
-        params.TextColor |= 0x00ffffff;
-        params.FontSize = fDebugFontSize_uValue_str;
-        params.FontStyle = DrawTextManager::Normal;
-        params.HAlignment = DrawTextManager::Align_Left;
-        params.Multiline = false;
-        pTextManager->SetDefaultTextParams(params);
+        DrawTextManager::TextParams textParams;
+        textParams.FontName = sDebugTextFont_uValue_str;
+        textParams.TextColor |= 0x00ffffff;
+        textParams.FontSize = fDebugFontSize_uValue_str;
+        textParams.FontStyle = DrawTextManager::Normal;
+        textParams.HAlignment = DrawTextManager::Align_Left;
+        textParams.Multiline = false;
+        pTextManager->SetDefaultTextParams(textParams);
     }
 }
 }   // namespace ns_BSScaleformManager_SetupTextManager
@@ -732,7 +732,7 @@ private:
 // src: PC_PDB_2019 0x142111c40
 template <class Traits>
 template <class Functor>
-void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
+void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
         entry_type* entry = entries;
@@ -740,13 +740,13 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
         while (count) {
             --count;
             if (entry->next) {
-                functor(entry->key, entry->value);
+                aFunctor(entry->key, entry->value);
                 entry->next = 0;
                 entry->~entry_type();
             }
             ++entry;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             allocator.Deallocate(entries);
             capacity = 0;
             entries = 0;

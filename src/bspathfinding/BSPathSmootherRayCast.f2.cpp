@@ -166,72 +166,72 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 // Walks the ray from triangle to triangle until it reaches the end point, a closed edge, or the step limit; result
 // gets the last edge reached (or the end point, with its height on the navmesh, when the walk succeeds).
 template <class MatchEdgeFunctor, class TraversalFunctor>
-bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTraverse, BSFastNavmeshEdgeLocation& result)
+bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
     bool success = start->navmesh != NULL;
     if (success) {
-        NiPoint3 position = start->location;
-        NiPoint3 target = *end;
-        BSFastNavmeshEdgeLocation current = *start;
+        NiPoint3 rayStart = start->location;
+        NiPoint3 rayEnd = *end;
+        BSFastNavmeshEdgeLocation hcurrentEdge = *start;
         uint32_t steps = 0;
         do {
-            current.edge = current.navmesh->FindExitEdge(current.triangle, position, target, current.location);
-            if (current.edge == -1) {
+            hcurrentEdge.edge = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
+            if (hcurrentEdge.edge == -1) {
                 break;
             }
             success = ++steps < 1000;
             if (!success) {
                 break;
             }
-            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(current);
-            BSFastNavmeshEdgeHandle next;
-            success = matchEdge(current, next) && canTraverse(current, next, edgeType);
+            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
+            BSFastNavmeshEdgeHandle hmatchingEdge;
+            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
             if (!success) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
-                NiPoint3 edgeStart;
-                NiPoint3 edgeEnd;
-                success = next.navmesh->GetEdgeVertices(next.triangle, next.edge, &edgeStart, &edgeEnd);
+                NiPoint3 edgeVert0;
+                NiPoint3 edgeVert1;
+                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
                 if (!success) {
                     break;
                 }
                 float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeStart, edgeEnd, position, target, t);
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
                 if (t > 1.0f) {
                     t = 1.0f;
                 } else if (!(t >= 0.0f)) {
                     t = 0.0f;
                 }
-                position = edgeStart + (edgeEnd - edgeStart) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
 
                 // Step slightly into the new triangle, toward its centre.
-                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(next.navmesh->triangles.data)[next.triangle];
-                NiPoint3* vertices = static_cast<NiPoint3*>(next.navmesh->vertices.data);
+                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->triangles.data)[hmatchingEdge.triangle];
+                NiPoint3* vertices = static_cast<NiPoint3*>(hmatchingEdge.navmesh->vertices.data);
                 NiPoint3 centre = vertices[triangle.vertices[0]];
                 centre += vertices[triangle.vertices[1]];
                 centre += vertices[triangle.vertices[2]];
                 centre *= 0.333333f;
-                position += (centre - position) * BSNavmeshRaycast_fEpsilonSC;
+                rayStart += (centre - rayStart) * BSNavmeshRaycast_fEpsilonSC;
 
                 // When the end point is behind the edge, the walk ends here.
-                NiPoint3 edgeDirection = edgeEnd - edgeStart;
-                NiPoint3 toTarget = target - position;
+                NiPoint3 edgeDirection = edgeVert1 - edgeVert0;
+                NiPoint3 toTarget = rayEnd - rayStart;
                 if (!(toTarget.y * edgeDirection.x - toTarget.x * edgeDirection.y > 0.0f)) {
-                    target = position;
+                    rayEnd = rayStart;
                 }
             }
-            static_cast<BSFastNavmeshEdgeHandle&>(current) = next;
-        } while (current.edge != -1);
+            static_cast<BSFastNavmeshEdgeHandle&>(hcurrentEdge) = hmatchingEdge;
+        } while (hcurrentEdge.edge != -1);
 
-        result = current;
+        arOutLocation = hcurrentEdge;
         if (success) {
-            result.edge = -1;
-            float z = target.z;
-            current.navmesh->ComputeTriangleZForLocation(current.triangle, target, z);
-            result.location.x = target.x;
-            result.location.y = target.y;
-            result.location.z = z;
+            arOutLocation.edge = -1;
+            float z = rayEnd.z;
+            hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
+            arOutLocation.location.x = rayEnd.x;
+            arOutLocation.location.y = rayEnd.y;
+            arOutLocation.location.z = z;
         }
     }
     return success;
@@ -454,72 +454,72 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 // gets the last edge reached (or the end point, with its height on the navmesh, when the walk succeeds).
 // src: PC_PDB_2019 0x14252b5f0
 template <class MatchEdgeFunctor, class TraversalFunctor>
-bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTraverse, BSFastNavmeshEdgeLocation& result)
+bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
     bool success = start->navmesh != NULL;
     if (success) {
-        NiPoint3 position = start->location;
-        NiPoint3 target = *end;
-        BSFastNavmeshEdgeLocation current = *start;
+        NiPoint3 rayStart = start->location;
+        NiPoint3 rayEnd = *end;
+        BSFastNavmeshEdgeLocation hcurrentEdge = *start;
         uint32_t steps = 0;
         do {
-            current.edge = current.navmesh->FindExitEdge(current.triangle, position, target, current.location);
-            if (current.edge == -1) {
+            hcurrentEdge.edge = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
+            if (hcurrentEdge.edge == -1) {
                 break;
             }
             success = ++steps < 1000;
             if (!success) {
                 break;
             }
-            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(current);
-            BSFastNavmeshEdgeHandle next;
-            success = matchEdge(current, next) && canTraverse(current, next, edgeType);
+            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
+            BSFastNavmeshEdgeHandle hmatchingEdge;
+            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
             if (!success) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
-                NiPoint3 edgeStart;
-                NiPoint3 edgeEnd;
-                success = next.navmesh->GetEdgeVertices(next.triangle, next.edge, &edgeStart, &edgeEnd);
+                NiPoint3 edgeVert0;
+                NiPoint3 edgeVert1;
+                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
                 if (!success) {
                     break;
                 }
                 float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeStart, edgeEnd, position, target, t);
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
                 if (t > 1.0f) {
                     t = 1.0f;
                 } else if (!(t >= 0.0f)) {
                     t = 0.0f;
                 }
-                position = edgeStart + (edgeEnd - edgeStart) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
 
                 // Step slightly into the new triangle, toward its centre.
-                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(next.navmesh->triangles.data)[next.triangle];
-                NiPoint3* vertices = static_cast<NiPoint3*>(next.navmesh->vertices.data);
+                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->triangles.data)[hmatchingEdge.triangle];
+                NiPoint3* vertices = static_cast<NiPoint3*>(hmatchingEdge.navmesh->vertices.data);
                 NiPoint3 centre = vertices[triangle.vertices[0]];
                 centre += vertices[triangle.vertices[1]];
                 centre += vertices[triangle.vertices[2]];
                 centre *= 0.333333f;
-                position += (centre - position) * BSNavmeshRaycast_fEpsilonSC;
+                rayStart += (centre - rayStart) * BSNavmeshRaycast_fEpsilonSC;
 
                 // When the end point is behind the edge, the walk ends here.
-                NiPoint3 edgeDirection = edgeEnd - edgeStart;
-                NiPoint3 toTarget = target - position;
+                NiPoint3 edgeDirection = edgeVert1 - edgeVert0;
+                NiPoint3 toTarget = rayEnd - rayStart;
                 if (!(toTarget.y * edgeDirection.x - toTarget.x * edgeDirection.y > 0.0f)) {
-                    target = position;
+                    rayEnd = rayStart;
                 }
             }
-            static_cast<BSFastNavmeshEdgeHandle&>(current) = next;
-        } while (current.edge != -1);
+            static_cast<BSFastNavmeshEdgeHandle&>(hcurrentEdge) = hmatchingEdge;
+        } while (hcurrentEdge.edge != -1);
 
-        result = current;
+        arOutLocation = hcurrentEdge;
         if (success) {
-            result.edge = -1;
-            float z = target.z;
-            current.navmesh->ComputeTriangleZForLocation(current.triangle, target, z);
-            result.location.x = target.x;
-            result.location.y = target.y;
-            result.location.z = z;
+            arOutLocation.edge = -1;
+            float z = rayEnd.z;
+            hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
+            arOutLocation.location.x = rayEnd.x;
+            arOutLocation.location.y = rayEnd.y;
+            arOutLocation.location.z = z;
         }
     }
     return success;

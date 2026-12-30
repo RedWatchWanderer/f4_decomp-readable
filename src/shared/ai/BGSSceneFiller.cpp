@@ -117,13 +117,13 @@ uint32_t RemoveAllEqual_BGSSceneFillerData(BSTArray<BGSSceneFillerData, BSTArray
 // src: PC_PDB_2019 0x14002a010
 void BGSSceneFillerSingleton::UnRegisterSceneFiller(Actor& arActor)
 {
-    ActorHandle hActor;
-    Actor_GetActorHandle(&arActor, &hActor);
-    uint32_t index = SceneFillers.Find(hActor);
+    ActorHandle hactor;
+    Actor_GetActorHandle(&arActor, &hactor);
+    uint32_t index = SceneFillers.Find(hactor);
     if (index != 0xffffffff && !SceneFillers.GetData()[index].bFlag)
     {
         BGSSceneFillerMatchFunctor functor;
-        RemoveAllEqual_BGSSceneFillerData(&SceneFillers, &hActor, &functor);
+        RemoveAllEqual_BGSSceneFillerData(&SceneFillers, &hactor, &functor);
     }
 }
 }   // namespace ns_BGSSceneFillerSingleton_UnRegisterSceneFiller
@@ -478,10 +478,10 @@ struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSceneFillerDataArray::Clear(bool freeMemory)
+void BGSSceneFillerDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -568,9 +568,9 @@ struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSSceneFillerDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSSceneFillerDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 12  /* sizeof(BGSSceneFillerData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 12  /* sizeof(BGSSceneFillerData) */);
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems
 
@@ -580,15 +580,15 @@ struct Array12 : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, uint32_t index, uint32_t count)
+void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == array->size) {
+    if (aiHowMany == array->size) {
         if (array->data)
             array->size = 0;
     } else {
-        array->MoveItems(array->data, index, index + count,
-                         array->size - index - count, 12);
-        array->size -= count;
+        array->MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
+                         array->size - aiIndex - aiHowMany, 12);
+        array->size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove
@@ -647,29 +647,29 @@ struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool BGSSceneFillerDataArray::SetSize(uint32_t newSize)
+bool BGSSceneFillerDataArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 12  /* sizeof(BGSSceneFillerData) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BGSSceneFillerData) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(BGSSceneFillerData) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BGSSceneFillerData) */);
         }
         if (result) {
-            BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+            BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

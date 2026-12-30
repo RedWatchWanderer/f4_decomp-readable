@@ -32,9 +32,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbSequence(Object* apArg1)
+void cleanupLoadedObjecthkbSequence(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequence
 
@@ -44,9 +44,9 @@ void hkbSequence_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbSequence()
 {
-    char object[0x100];
-    hkbSequence_ctor_hkFinishLoadedObjectFlag(object, 0);
-    return *(void**)object;
+    char u[0x100];
+    hkbSequence_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbSequence
 

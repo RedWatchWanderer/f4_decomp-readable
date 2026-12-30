@@ -201,7 +201,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141abd0f0
-void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkArray<const hkTrackerLayoutBlock*, hkContainerTempAllocator>& newBlocks)
+void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* block, const void* curData, const hkTrackerTypeTreeNode* curType, hkArray<const hkTrackerLayoutBlock*, hkContainerTempAllocator>& newBlocks)
 {
     switch (curType->m_type) {
         case hkTrackerTypeTreeNode::TYPE_NAMED:
@@ -209,9 +209,9 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* cur
         case hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE: {
             hkTrackerLayoutHandler* handler = getHandler(curType->m_name);
             if (handler) {
-                hkArray<const hkTrackerLayoutBlock*, hkContainerTempAllocator> blocks;
-                handler->getReferences(curBlock, curData, curType, this, blocks);
-                newBlocks.append(blocks.begin(), blocks.getSize());
+                hkArray<const hkTrackerLayoutBlock*, hkContainerTempAllocator> ownedBlocks;
+                handler->getReferences(block, curData, curType, this, ownedBlocks);
+                newBlocks.append(ownedBlocks.begin(), ownedBlocks.getSize());
                 return;
             }
             if (curType->m_type == hkTrackerTypeTreeNode::TYPE_CLASS || curType->m_type == hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE) {
@@ -219,7 +219,7 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* cur
                 if (layout) {
                     for (int i = 0; i < layout->m_members.getSize(); i++) {
                         const hkTrackerTypeLayout::Member& member = layout->m_members[i];
-                        getReferencesRecursive(curBlock, static_cast<const char*>(curData) + member.m_offset, member.m_type, newBlocks);
+                        getReferencesRecursive(block, static_cast<const char*>(curData) + member.m_offset, member.m_type, newBlocks);
                     }
                 }
             }
@@ -231,7 +231,7 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* cur
                 break;
             }
             const void* ptr = *static_cast<void* const*>(curData);
-            curBlock->m_references.pushBack(ptr);
+            block->m_references.pushBack(ptr);
             break;
         }
         case hkTrackerTypeTreeNode::TYPE_ARRAY: {
@@ -240,7 +240,7 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* cur
             size_t elemSize = calcTypeSize(curType);
             const char* cur = static_cast<const char*>(curData);
             for (int i = 0; i < numElems; i++) {
-                getReferencesRecursive(curBlock, cur, curType, newBlocks);
+                getReferencesRecursive(block, cur, curType, newBlocks);
                 cur += elemSize;
             }
             break;
@@ -714,9 +714,9 @@ hkTrackerTypeLayout* hkTrackerLayoutCalculator::createClassLayout(const hkTracke
     const hkMemoryTracker::TypeDefinition* def = tracker.findTypeDefinition(type->m_name);
     if (!def) {
         if (!m_missingTypes.isValid(m_missingTypes.findKey((hkUlong)type))) {
-            char buf[256];
-            hkOstream os(buf, 256, true);
-            hkTrackerTypeTreeNode::dumpType(type, os);
+            char buffer[256];
+            hkOstream stream(buffer, 256, true);
+            hkTrackerTypeTreeNode::dumpType(type, stream);
             m_missingTypes.insert(hkContainerHeapAllocator::s_alloc, (hkUlong)type, 1);
         }
         return 0;

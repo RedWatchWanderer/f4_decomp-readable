@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSOffsetAnimationGenerator(Object* apArg1)
+void cleanupLoadedObjectBSOffsetAnimationGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSOffsetAnimationGenerator
 
@@ -36,9 +36,9 @@ void BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(void* buffer, uint
 
 void* getVtableBSOffsetAnimationGenerator()
 {
-    uint8_t buffer[0xF0];
-    BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xF0];
+    BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtableBSOffsetAnimationGenerator
 

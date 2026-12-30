@@ -40,11 +40,11 @@ extern unsigned char hknpExternMeshShape_vftable[];
 void hknpCompositeShape_ctor(void*, void*, void*);
 void hknpExternMeshShape_init(void*, void*, void*);
 
-void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry(hknpExternMeshShape* apArg1, void* apArg2, void* apArg3)
+void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry(hknpExternMeshShape* apArg1, void* geometry, void* bvData)
 {
-    hknpCompositeShape_ctor(apArg1, apArg2, apArg3);
+    hknpCompositeShape_ctor(apArg1, geometry, bvData);
     apArg1->m0 = hknpExternMeshShape_vftable;
-    hknpExternMeshShape_init(apArg1, apArg2, apArg3);
+    hknpExternMeshShape_init(apArg1, geometry, bvData);
     return apArg1;
 }
 }   // namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeData
@@ -392,12 +392,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e25830
-hkResult hknpExternMeshShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfig&, hkGeometry* geometry) const
+hkResult hknpExternMeshShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfig&, hkGeometry* geometryOut) const
 {
     const int triangleCount = m_geometry->getNumTriangles();
-    int vertex = geometry->m_vertices.getSize();
-    hkVector4f* vertices = geometry->m_vertices.expandBy(3 * triangleCount);
-    hkGeometry::Triangle* triangles = geometry->m_triangles.expandBy(triangleCount);
+    int vertex = geometryOut->m_vertices.getSize();
+    hkVector4f* vertices = geometryOut->m_vertices.expandBy(3 * triangleCount);
+    hkGeometry::Triangle* triangles = geometryOut->m_triangles.expandBy(triangleCount);
 
     for (int i = 0; i < triangleCount; ++i) {
         m_geometry->getTriangleVertices(i, vertices);
@@ -455,12 +455,12 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141e25980
-void hknpExternMeshShape::init(const hknpExternMeshShapeGeometry* geometry, const hknpExternMeshShapeData* data)
+void hknpExternMeshShape::init(const hknpExternMeshShapeGeometry* geometry, const hknpExternMeshShapeData* bvData)
 {
     m_geometry = geometry;
     geometry->addReference();
-    m_boundingVolumeData = data;
-    data->addReference();
+    m_boundingVolumeData = bvData;
+    bvData->addReference();
 
     m_numShapeKeyBits = 0;
     for (int numTriangles = m_geometry->getNumTriangles(); numTriangles > 0; numTriangles >>= 1) {

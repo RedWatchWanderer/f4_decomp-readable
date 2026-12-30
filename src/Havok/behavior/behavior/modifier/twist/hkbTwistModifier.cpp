@@ -160,11 +160,11 @@ extern unsigned char hkbTwistModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* apArg2)
+void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* mod)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m_enable_m_bool;
+    apArg1->m50 = mod->m_enable_m_bool;
     apArg1->m0 = hkbTwistModifier_vftable;
     (&apArg1->m8c)[0] = 0x80000000;
     apArg1->m80 = 0;
@@ -172,7 +172,7 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* apArg2)
     apArg1->m90 = 0;
     apArg1->m98 = 0;
     apArg1->m9c = 0x80000000;
-    hkString_memCpy(&apArg1->m60, &apArg2->m60, 0 + 0x1b);
+    hkString_memCpy(&apArg1->m60, &mod->m60, 0 + 0x1b);
     apArg1->m30 |= 1;
     return apArg1;
 }
@@ -309,9 +309,9 @@ struct hkbCharacterSetup
 
 void hkbTwistModifierUtils_modifyInternal(void*, void*);
 
-void hkbTwistModifier_modify(void* apArg1, hkbContext* apArg2)
+void hkbTwistModifier_modify(void* apArg1, hkbContext* context)
 {
-    hkbTwistModifierUtils_modifyInternal(apArg1, apArg2->m_character->m_setup->m_animationSkeleton);
+    hkbTwistModifierUtils_modifyInternal(apArg1, context->m_character->m_setup->m_animationSkeleton);
 }
 }   // namespace ns_hkbTwistModifier_modify
 
@@ -515,10 +515,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbTwistModifier_operator_new(unsigned long long value)
+void hkbTwistModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbTwistModifier_operator_new
 

@@ -418,10 +418,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e20c40
-void* hkSolverAllocator::allocate(int& numBytesIn, bool useExactSize)
+void* hkSolverAllocator::allocate(int& reqNumInOut, bool useExactSize)
 {
     hkCriticalSectionLock lock(&m_criticalSection);
-    const int numBytes = numBytesIn;
+    const int numBytes = reqNumInOut;
     int bestSize = 0x7ffffff;
     int bestIndex = -1;
     if (m_numAllocatedBlocks + 1 >= 2 * m_freeElems.getCapacity() - m_freeElems.getSize())
@@ -451,7 +451,7 @@ void* hkSolverAllocator::allocate(int& numBytesIn, bool useExactSize)
         }
         else
         {
-            numBytesIn = m_freeElems[bestIndex].m_size;
+            reqNumInOut = m_freeElems[bestIndex].m_size;
             m_freeElems.removeAtAndCopy(bestIndex);
         }
     }
@@ -463,7 +463,7 @@ void* hkSolverAllocator::allocate(int& numBytesIn, bool useExactSize)
         }
         result = m_currentEnd;
         m_currentEnd = result + numBytes;
-        numBytesIn = numBytes;
+        reqNumInOut = numBytes;
     }
 
     m_numAllocatedBlocks++;

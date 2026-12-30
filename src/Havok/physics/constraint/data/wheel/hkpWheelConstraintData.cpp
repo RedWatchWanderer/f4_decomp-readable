@@ -605,13 +605,13 @@ public:
 // src: PC_PDB_2019 0x14192e4a0
 hkBool hkpWheelConstraintData::isValid() const
 {
-    const hkTransformf steeringA(m_atoms.m_steeringBase.m_rotationA, hkVector4f::getZero());
-    const hkTransformf steeringB(m_atoms.m_steeringBase.m_rotationB, hkVector4f::getZero());
+    const hkTransformf steeringTransformA(m_atoms.m_steeringBase.m_rotationA, hkVector4f::getZero());
+    const hkTransformf steeringTransformB(m_atoms.m_steeringBase.m_rotationB, hkVector4f::getZero());
 
     return m_atoms.m_suspensionBase.m_transformA.m_rotation.isOrthonormal()
         && m_atoms.m_suspensionBase.m_transformB.m_rotation.isOrthonormal()
-        && steeringA.m_rotation.isOrthonormal()
-        && steeringB.m_rotation.isOrthonormal()
+        && steeringTransformA.m_rotation.isOrthonormal()
+        && steeringTransformB.m_rotation.isOrthonormal()
         && m_atoms.m_lin0Limit.m_max >= m_atoms.m_lin0Limit.m_min;
 }
 }   // namespace ns_hkpWheelConstraintData_isValid
@@ -629,9 +629,9 @@ struct hkpWheelConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpWheelConstraintData_getConstraintInfo(hkpWheelConstraintData* apArg1, void* apArg2)
+void hkpWheelConstraintData_getConstraintInfo(hkpWheelConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, infoOut);
 }
 }   // namespace ns_hkpWheelConstraintData_getConstraintInfo
 

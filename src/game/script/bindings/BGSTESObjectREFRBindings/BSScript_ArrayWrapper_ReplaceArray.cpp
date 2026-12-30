@@ -292,17 +292,17 @@ public:
     static TypeInfo QTypeInfo(IVirtualMachine& arVM);
 
     template <class Allocator>
-    void ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& arVM)
+    void ReplaceArray(const BSTArray<T, Allocator>& arsNewArray, IVirtualMachine& arVM)
     {
         kArrayVar = Variable(QTypeInfo(arVM));
-        uint32_t uiCount = arArray.size;
+        uint32_t uiCount = arsNewArray.size;
         if (uiCount != 0) {
-            BSTSmartPointer<Array> spArray;
-            if (arVM.CreateArray(QTypeInfo(arVM), uiCount, spArray) && spArray.get()) {
-                for (uint32_t i = 0; i < arArray.size; ++i) {
-                    spArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arArray[i], arVM);
+            BSTSmartPointer<Array> pnewArray;
+            if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
+                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
+                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
                 }
-                kArrayVar.FromArray(spArray);
+                kArrayVar.FromArray(pnewArray);
             }
         }
     }

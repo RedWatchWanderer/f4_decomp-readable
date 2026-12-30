@@ -108,9 +108,9 @@ struct NavOwner {
 };
 
 // Runs the query on the guarded navmesh target.
-void* NavOwner::hkSerializeUtil_load_char(void* request, const QueryParams& params) {
+void* NavOwner::hkSerializeUtil_load_char(void* resultOut, const QueryParams& options) {
     NavGuard guard;
-    void* result = hkSerializeUtil_load_hkStreamReader(hkIstream_ctor_char(&guard, this)->target, request, params);
+    void* result = hkSerializeUtil_load_hkStreamReader(hkIstream_ctor_char(&guard, this)->target, resultOut, options);
     hkIstream_dtor(&guard);
     return result;
 }
@@ -210,34 +210,34 @@ void hkIstream_dtor(Stream* stream);
 // Reads a stream, working out from it which format it holds.
 void* hkSerializeUtil_load_hkStreamReader(void* device, void* format, const OpenedSource* source);
 
-void* hkSerializeUtil_load_int(StagedBlock* block, int index, void* format, StreamSource* source)
+void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, StreamSource* options)
 {
-    StagedHeader header;
+    StagedHeader packfileActual;
 
-    hkString_memSet(&header, -1, sizeof(header));
-    header.magic00 = kBlockMagic;
-    header.magic04 = kBlockTag;
-    header.flag28 = 0;
-    header.field38 = 0;
+    hkString_memSet(&packfileActual, -1, sizeof(packfileActual));
+    packfileActual.magic00 = kBlockMagic;
+    packfileActual.magic04 = kBlockTag;
+    packfileActual.flag28 = 0;
+    packfileActual.field38 = 0;
 
     if (block->magic00 == kBlockMagic && block->magic04 == kBlockTag &&
         hkString_memCmp(&block->tag10, &hkStructureLayout_HostLayoutRules, sizeof(block->tag10)) == 0 &&
         hkString_strCmp(block->version28, hkVersionUtil_getCurrentVersion()) == 0) {
         void* staged;
-        void* entry = classSignaturesUpToDate(&staged, block, hkSerializeUtil_LoadOptions_getClassNameRegistry(source));
+        void* entry = classSignaturesUpToDate(&staged, block, hkSerializeUtil_LoadOptions_getClassNameRegistry(options));
         if (*(const uint8_t*)entry != 0) {
-            return hkNativePackfileUtils_load(block, index, 0);
+            return hkNativePackfileUtils_load(block, buflen, 0);
         }
     }
 
     OpenedSource opened;
-    opened.unit00 = _mm_loadu_ps(source->values00);
-    opened.value10 = source->value10;
+    opened.unit00 = _mm_loadu_ps(options->values00);
+    opened.value10 = options->value10;
 
     Stream stream;
 
-    Stream* reading = hkIstream_ctor_int(&stream, block, index);
-    void* read = hkSerializeUtil_load_hkStreamReader(reading->device10, format, &opened);
+    Stream* reading = hkIstream_ctor_int(&stream, block, buflen);
+    void* read = hkSerializeUtil_load_hkStreamReader(reading->device10, resultOut, &opened);
     hkIstream_dtor(&stream);
 
     return read;
@@ -354,14 +354,14 @@ extern "C" hkLayoutRules hkStructureLayout_HostLayoutRules;
 extern "C" int hkBinaryPackfileWriter_CURRENT_FILE_VERSION;
 extern "C" VersionHandler* hkSingleton_hkSerializeDeprecated_s_instance;
 
-extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamReader* sr, hkSerializeUtil::ErrorDetails* errorOut, const LoadOptions* options) {
-    if (!sr) {
+extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamReader* streamIn, hkSerializeUtil::ErrorDetails* errorOut, const LoadOptions* options) {
+    if (!streamIn) {
         if (errorOut) {
             errorOut->raise(1, "Stream pointer is null");
         }
         return 0;
     }
-    if (!sr->isOk()) {
+    if (!streamIn->isOk()) {
         if (errorOut) {
             errorOut->raise(1, "Stream is not ok");
         }
@@ -372,7 +372,7 @@ extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamR
     const hkTypeInfoRegistry* typeReg = hkSerializeUtil_LoadOptions_getTypeInfoRegistry(options);
 
     hkSerializeUtil::FormatDetails details;
-    hkSerializeUtil::detectFormat(sr, details, errorOut);
+    hkSerializeUtil::detectFormat(streamIn, details, errorOut);
 
     switch (details.m_formatType) {
     case 2:
@@ -383,27 +383,27 @@ extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamR
             details.m_version.cString() != 0 &&
             hkString::strCmp(details.m_version.cString(), "hk_2014.1.0-r1") == 0 &&
             details.m_formatVersion == hkBinaryPackfileWriter_CURRENT_FILE_VERSION) {
-            return loadNewPackfileOnHeap(sr, &details, errorOut, classReg, typeReg, *options);
+            return loadNewPackfileOnHeap(streamIn, &details, errorOut, classReg, typeReg, *options);
         } else if (options->m_flags & 1) {
             if (errorOut) {
                 errorOut->raise(4, "Packfile required versioning but versioning not supported in this context.");
             }
             return 0;
         } else {
-            return hkSingleton_hkSerializeDeprecated_s_instance->load(sr, &details, errorOut);
+            return hkSingleton_hkSerializeDeprecated_s_instance->load(streamIn, &details, errorOut);
         }
     case 3:
-        return hkSingleton_hkSerializeDeprecated_s_instance->load(sr, &details, errorOut);
+        return hkSingleton_hkSerializeDeprecated_s_instance->load(streamIn, &details, errorOut);
     case 4: {
         hkDataWorldDict world;
-        if (loadBinaryTagfileIntoWorld(sr, &world, errorOut, classReg) == HK_SUCCESS) {
+        if (loadBinaryTagfileIntoWorld(streamIn, &world, errorOut, classReg) == HK_SUCCESS) {
             return hkDataObjectUtil::toObjectWithRegistry(world.getContents(), classReg, typeReg, 1);
         }
         return 0;
     }
     case 5: {
         hkDataWorldDict world;
-        if (loadXmlTagfileIntoWorld(sr, &world, errorOut, classReg) == HK_SUCCESS) {
+        if (loadXmlTagfileIntoWorld(streamIn, &world, errorOut, classReg) == HK_SUCCESS) {
             return hkDataObjectUtil::toObjectWithRegistry(world.getContents(), classReg, typeReg, 1);
         }
         return 0;
@@ -434,14 +434,14 @@ void* hkIstream_ctor_char(Scratch40* self, void* a);
 void* hkSerializeUtil_loadOnHeap_hkStreamReader(void* self, void* b, Key24* key);
 void hkIstream_dtor(Scratch40* self);
 
-void* hkSerializeUtil_loadOnHeap_char(void* a, void* b, const Key24* key)
+void* hkSerializeUtil_loadOnHeap_char(void* filename, void* errorOut, const Key24* options)
 {
     Key24 local;
-    local.v = _mm_loadu_ps(reinterpret_cast<const float*>(key));
-    local.d = key->d;
+    local.v = _mm_loadu_ps(reinterpret_cast<const float*>(options));
+    local.d = options->d;
     Scratch40 tmp;
-    void* node = hkIstream_ctor_char(&tmp, a);
-    void* result = hkSerializeUtil_loadOnHeap_hkStreamReader(*(void**)((char*)node + 0x10), b, &local);
+    void* node = hkIstream_ctor_char(&tmp, filename);
+    void* result = hkSerializeUtil_loadOnHeap_hkStreamReader(*(void**)((char*)node + 0x10), errorOut, &local);
     hkIstream_dtor(&tmp);
     return result;
 }
@@ -548,14 +548,14 @@ struct ErrorDetails
 
 void hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(hkStreamReader* apStream, FormatDetails* apDetails, ErrorDetails* apError);
 
-int* hkSerializeUtil_detectFormat_hkStreamReader(int* apFormatType, hkStreamReader* apStream, ErrorDetails* apError)
+int* hkSerializeUtil_detectFormat_hkStreamReader(int* apFormatType, hkStreamReader* reader, ErrorDetails* errorOut)
 {
     FormatDetails details;
     hkStringPtr_ctor(&details.m_version);
     details.m_truePredicates.m_data = nullptr;
     details.m_truePredicates.m_size = 0;
     details.m_truePredicates.m_capacityAndFlags = 0x80000000;
-    hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(apStream, &details, apError);
+    hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(reader, &details, errorOut);
     *apFormatType = details.m_formatType;
     details.m_truePredicates.m_size = 0;
     if (details.m_truePredicates.m_capacityAndFlags >= 0)
@@ -588,11 +588,11 @@ Handle* hkIstream_ctor_char(Guard* guard, void* source) throw();
 void hkIstream_dtor(Guard* guard) throw();
 void hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(void* target, void* a, void* b);
 
-void hkSerializeUtil_detectFormat_char(void* source, void* a, void* b)
+void hkSerializeUtil_detectFormat_char(void* fileName, void* details, void* errorOut)
 {
     Guard guard;
-    Handle* handle = hkIstream_ctor_char(&guard, source);
-    hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(handle->target, a, b);
+    Handle* handle = hkIstream_ctor_char(&guard, fileName);
+    hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(handle->target, details, errorOut);
     hkIstream_dtor(&guard);
 }
 }   // namespace ns_hkSerializeUtil_detectFormat_char
@@ -636,7 +636,7 @@ static __forceinline void dealloc(__int64 allocator, __int64 ptr, unsigned int b
 
 unsigned int hkSerializeUtil_isLoadable(__int64 sr)
 {
-    struct { __int64 q[5]; } lframe;
+    struct { __int64 q[5]; } details;
 
     __int64 v1004;
     __int64 v1005;
@@ -687,25 +687,25 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
             if ((int)*(int*)((char*)(detectFormat)) > (int)1) {
                 return (unsigned int)1;
             }
-            v1036 = (__int64)((__int64)&lframe + (__int64)8);
+            v1036 = (__int64)((__int64)&details + (__int64)8);
             hkStringPtr_ctor((__int64)(v1036));
             v1050 = (unsigned int)((unsigned int)0);
-            v1051 = (__int64)((__int64)&lframe);
+            v1051 = (__int64)((__int64)&details);
             v1052 = (unsigned int)((unsigned int)0);
             v1053 = (__int64)(v1003);
-            *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1050);
-            *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1050));
-            *(int*)((char*)((__int64)&lframe) + 36) = (int)((int)((-2147483647 - 1)));
+            *(__int64*)((char*)((__int64)&details) + 24) = (__int64)(v1050);
+            *(int*)((char*)((__int64)&details) + 32) = (int)((unsigned int)(v1050));
+            *(int*)((char*)((__int64)&details) + 36) = (int)((int)((-2147483647 - 1)));
             hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails((__int64)(v1053), (__int64)(v1051), (int)((int)(v1052)));
-            v1067 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
+            v1067 = (unsigned int)(*(int*)((char*)((__int64)&details)));
             if (v1067 == (int)2) {
                 v1068 = (unsigned int)((unsigned int)(v1050) + (unsigned int)4);
                 v1069 = (__int64)((__int64)hkStructureLayout_HostLayoutRules);
-                v1070 = (__int64)((__int64)&lframe + (__int64)16);
+                v1070 = (__int64)((__int64)&details + (__int64)16);
                 memCmp = (int)hkString_memCmp((__int64)(v1070), (__int64)(v1069), (int)((int)(v1068)));
                 if (memCmp == (unsigned int)0) {
                     currentVersion = (__int64)hkVersionUtil_getCurrentVersion();
-                    v1097 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
+                    v1097 = (__int64)(*(__int64*)((char*)((__int64)&details) + 8));
                     v1098 = (__int64)(v1097 & (__int64)(-2));
                     if (v1098 != (__int64)0) {
                         if (currentVersion == (__int64)0) goto LocalL;
@@ -717,15 +717,15 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
                     }
                     if (v1104 != (unsigned int)0) goto LocalL;
                     v1114 = (unsigned int)((int)(*(int*)hkBinaryPackfileWriter_CURRENT_FILE_VERSION));
-                    if ((int)*(int*)((char*)((__int64)&lframe) + 4) == (int)(v1114)) goto LCopy;
+                    if ((int)*(int*)((char*)((__int64)&details) + 4) == (int)(v1114)) goto LCopy;
                     goto LocalL;
                 }
-                v1067 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
+                v1067 = (unsigned int)(*(int*)((char*)((__int64)&details)));
             }
             if (v1067 != (unsigned int)3) goto LType;
             LocalL:;
             v1115 = (__int64)((__int64)(*(__int64*)hkSingleton_hkSerializeDeprecated_s_instance));
-            v1116 = (__int64)((__int64)&lframe);
+            v1116 = (__int64)((__int64)&details);
             v1117 = (__int64)(*(__int64*)((char*)(v1115)));
             v1122 = (int)((vc1*)(v1115))->s6((__int64)(v1116));
             if (v1122 == (unsigned int)0) goto LType;
@@ -735,17 +735,17 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
             LType:;
             v1131 = (unsigned int)((unsigned int)(v1050));
             L141501e35:;
-            v1132 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 36));
-            *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1050));
+            v1132 = (unsigned int)(*(int*)((char*)((__int64)&details) + 36));
+            *(int*)((char*)((__int64)&details) + 32) = (int)((unsigned int)(v1050));
             if ((int)(v1132) >= (int)0) {
-                v1134 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+                v1134 = (__int64)(*(__int64*)((char*)((__int64)&details) + 24));
                 v1135 = (unsigned int)(v1132 & (unsigned int)1073741823);
                 v1137 = (unsigned int)(v1135 + v1135);
                 dealloc((__int64)hkContainerHeapAllocator_s_alloc, v1134, v1137);
             }
-            *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1050);
-            *(int*)((char*)((__int64)&lframe) + 36) = (int)((int)((-2147483647 - 1)));
-            hkStringPtr_dtor((__int64)((__int64)&lframe + (__int64)8));
+            *(__int64*)((char*)((__int64)&details) + 24) = (__int64)(v1050);
+            *(int*)((char*)((__int64)&details) + 36) = (int)((int)((-2147483647 - 1)));
+            hkStringPtr_dtor((__int64)((__int64)&details + (__int64)8));
             v1166 = (unsigned int)(v1131);
             return (unsigned int)(v1166);
         }
@@ -802,12 +802,12 @@ struct hkPackfileObject {
 
 extern const char* hkBinaryPackfileWriter_SECTION_TAG_CLASSNAMES;
 
-bool& classSignaturesUpToDate(bool& result, const void* data, hkTypeInfoRegistry* registry)
+bool& classSignaturesUpToDate(bool& result, const void* packfileHeader, hkTypeInfoRegistry* classReg)
 {
     int offset = 0;
     int i = 0;
-    const hkPackfileHeader* header = static_cast<const hkPackfileHeader*>(data);
-    const hkPackfileSectionHeader* section = header->getSectionHeader(data, 0);
+    const hkPackfileHeader* header = static_cast<const hkPackfileHeader*>(packfileHeader);
+    const hkPackfileSectionHeader* section = header->getSectionHeader(packfileHeader, 0);
 
     for (; i < header->m_numSections; ++i)
     {
@@ -817,7 +817,7 @@ bool& classSignaturesUpToDate(bool& result, const void* data, hkTypeInfoRegistry
             {
                 int position = section->m_dataStart + offset;
                 const hkPackfileObject* object =
-                    reinterpret_cast<const hkPackfileObject*>(static_cast<const char*>(data) + position);
+                    reinterpret_cast<const hkPackfileObject*>(static_cast<const char*>(packfileHeader) + position);
                 unsigned int signature = object->m_signature;
                 if (object->m_name[0] == 0xFF)
                     break;
@@ -826,7 +826,7 @@ bool& classSignaturesUpToDate(bool& result, const void* data, hkTypeInfoRegistry
                     result = false;
                     return result;
                 }
-                const hkClass* klass = registry->getClass(reinterpret_cast<const char*>(object->m_name));
+                const hkClass* klass = classReg->getClass(reinterpret_cast<const char*>(object->m_name));
                 if (!klass)
                 {
                     result = false;
@@ -869,9 +869,9 @@ struct hkMemoryRouter {
 
 typedef uint8_t Elem;
 
-Elem* hkAllocateStack_char_hkSerializeUtil(int numElems) {
+Elem* hkAllocateStack_char_hkSerializeUtil(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1154,9 +1154,9 @@ struct PeekStreamReader
     uint32_t position; // 0x28
 };
 
-PeekStreamReader* PeekStreamReader::PeekStreamReader_ctor(hkStreamReader* s)
+PeekStreamReader* PeekStreamReader::PeekStreamReader_ctor(hkStreamReader* underlying)
 {
-    stream = s;
+    stream = underlying;
     header = 0xffff0001;
     vtable = PeekStreamReader_vftable;
     buffer.Init();
@@ -2220,19 +2220,19 @@ inline void ReserveWords(WordArray* array, ArrayAllocator* allocator, int32_t si
     }
 }
 
-void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* allocator,
-                   const uint16_t* source, int32_t count)
+void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* alloc,
+                   const uint16_t* a, int32_t numtoinsert)
 {
-    const int32_t size = array->size + count;
+    const int32_t size = array->size + numtoinsert;
     if (size > (array->capacityAndFlags & 0x3fffffff))
     {
-        ReserveWords(array, allocator, size);
+        ReserveWords(array, alloc, size);
     }
 
     uint16_t* destination = array->entries + array->size;
-    for (int32_t index = 0; index < count; ++index)
+    for (int32_t index = 0; index < numtoinsert; ++index)
     {
-        destination[index] = source[index];
+        destination[index] = a[index];
     }
     array->size = size;
 }
@@ -2362,10 +2362,10 @@ template void hkArrayBase<unsigned short>::_pushBack(hkMemoryAllocator& alloc, u
 namespace ns_hkArrayBase_char_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_char_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_char_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        hkArrayUtil_reserve(res, alloc, self, numElem, 1);
+    if (cap < n) {
+        hkArrayUtil_reserve(res, alloc, self, n, 1);
         return res;
     }
     *res = 0;
@@ -2540,12 +2540,12 @@ struct hkTypeInfoRegistry
 void hkTypeInfo_cleanupLoadedObject(void*, void*);
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void* hkTypeInfoRegistry_cleanupLoadedObject(hkTypeInfoRegistry* apArg1, void* apArg2, void* apArg3)
+void* hkTypeInfoRegistry_cleanupLoadedObject(hkTypeInfoRegistry* apArg1, void* obj, void* className)
 {
-    void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m10, apArg3, 0);
+    void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m10, className, 0);
     if (result != 0)
     {
-        hkTypeInfo_cleanupLoadedObject(result, apArg2);
+        hkTypeInfo_cleanupLoadedObject(result, obj);
     }
     return result;
 }
@@ -2717,12 +2717,12 @@ struct hkTypeInfoRegistry
     uint32_t m_finishFlag;
 };
 
-void* hkTypeInfoRegistry_finishLoadedObject(const hkTypeInfoRegistry* context, void* key, void* allocator)
+void* hkTypeInfoRegistry_finishLoadedObject(const hkTypeInfoRegistry* context, void* obj, void* className)
 {
-    void* object = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint8_t*)context + 0x10, allocator, 0);
+    void* object = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint8_t*)context + 0x10, className, 0);
     if (object != nullptr)
     {
-        hkTypeInfo_finishLoadedObject(object, key, context->m_finishFlag);
+        hkTypeInfo_finishLoadedObject(object, obj, context->m_finishFlag);
         return object;
     }
     return nullptr;
@@ -2787,9 +2787,9 @@ struct hkTypeInfoRegistry
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkTypeInfoRegistry_getTypeInfo(hkTypeInfoRegistry* apArg1, void* apArg2)
+void hkTypeInfoRegistry_getTypeInfo(hkTypeInfoRegistry* apArg1, void* typeName)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m10, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m10, typeName, 0);
 }
 }   // namespace ns_hkTypeInfoRegistry_getTypeInfo
 
@@ -2972,22 +2972,22 @@ struct PeekStreamReader {
     int32_t unk28;
 };
 
-extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* src, int count)
+extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* buf, int nbytes)
 {
-    int32_t r8d = self->unk28 + count;
+    int32_t r8d = self->unk28 + nbytes;
     if (r8d >= static_cast<int32_t>(self->unk20)) {
-        PeekStreamReader_expandPeekBuffer(self, count);
+        PeekStreamReader_expandPeekBuffer(self, nbytes);
     }
     int32_t rax = self->unk28;
     int32_t ecx = static_cast<int32_t>(self->unk20) - rax;
-    if (ecx < static_cast<int32_t>(count)) {
-        count = ecx;
+    if (ecx < static_cast<int32_t>(nbytes)) {
+        nbytes = ecx;
     }
-    if (count != 0) {
+    if (nbytes != 0) {
         void* dst = static_cast<uint8_t*>(self->unk18) + rax;
-        hkString_memCpy(src, dst, count);
+        hkString_memCpy(buf, dst, nbytes);
     }
-    return count;
+    return nbytes;
 }
 }   // namespace ns_PeekStreamReader_peek
 

@@ -420,13 +420,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_lambda_9ca40b5c(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_lambda_9ca40b5c(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = BGSAudioEffectChain_lambda_9ca40b5c_operator_call(context, *it);
+        result = BGSAudioEffectChain_lambda_9ca40b5c_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -455,14 +455,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_BSIAudioEffectVisitorBase(BSIAudioEffectVisitorBase* visitor)
+uint32_t ItemArray::BSTArray_ForEach_BSIAudioEffectVisitorBase(BSIAudioEffectVisitorBase* functor)
 {
     uint32_t result = 1;
     Item** begin = count == 0 ? 0 : data;
     Item** end = count == 0 ? 0 : data + count;
     for (Item** element = begin; element != end; ++element)
     {
-        result = visitor->unknown000(*element);
+        result = functor->unknown000(*element);
         if (result != 1)
             break;
     }
@@ -998,12 +998,12 @@ struct BSIAudioEffectParametersPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSIAudioEffectParametersPtrArray::BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add(BSIAudioEffectParameters* const& item)
+uint32_t BSIAudioEffectParametersPtrArray::BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add(BSIAudioEffectParameters* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSIAudioEffectParameters*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSIAudioEffectParameters**>(data)[index]) BSIAudioEffectParameters*(item);
+        new (&static_cast<BSIAudioEffectParameters**>(data)[index]) BSIAudioEffectParameters*(aValue);
     }
     return index;
 }
@@ -1058,10 +1058,10 @@ struct BSIAudioEffectParametersPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSIAudioEffectParametersPtrArray::Clear(bool freeMemory)
+void BSIAudioEffectParametersPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1078,10 +1078,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 FactoryCreator* BSTFactoryManager_GetFactory_BSIAudioEffectParameters(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSIAudioEffectParameters(BSTSingletonImplicit_QInstance_BSIAudioEffectParameters(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSIAudioEffectParameters(BSTSingletonImplicit_QInstance_BSIAudioEffectParameters(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -1135,11 +1135,11 @@ public:
 
 // Destroys a BSIAudioEffectParameters with the creator registered for key.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3>::Destroy(uint32_t& key, BSIAudioEffectParameters* object)
+void BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3>::Destroy(uint32_t& arIdentifier, BSIAudioEffectParameters* apCreatedObject)
 {
-    IBSTCreator<BSIAudioEffectParameters>* factory = BSTSingletonImplicit<BSIAudioEffectParametersFactoryManager>::BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->BSTFactoryManager_GetFactory_BSIAudioEffectParameters(key);
+    IBSTCreator<BSIAudioEffectParameters>* factory = BSTSingletonImplicit<BSIAudioEffectParametersFactoryManager>::BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->BSTFactoryManager_GetFactory_BSIAudioEffectParameters(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(object);
+        factory->DestroyImpl(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Destroy
@@ -1155,13 +1155,13 @@ ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* allocation);
 
 // src: thread scrap heap lookup followed by deallocation through the returned heap.
-void FreeThreadScrapAllocation(void* allocation)
+void FreeThreadScrapAllocation(void* apBuffer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, allocation);
+    ScrapHeap_Deallocate(heap, apBuffer);
 }
 }   // namespace ns_BSMemStorageScrapAllocator_Destroy
 
@@ -1185,18 +1185,18 @@ struct EntryTable
     Entry* BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2(Entry* storage, uint32_t hash, const uint32_t& key) const;
 };
 
-Entry* EntryTable::BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2(Entry* storage, uint32_t hash, const uint32_t& key) const
+Entry* EntryTable::BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey) const
 {
     Entry* found = 0;
-    if (storage)
+    if (apTable)
     {
-        const size_t bucket = static_cast<size_t>(capacity - 1) & static_cast<size_t>(hash);
-        Entry* entry = storage + bucket;
+        const size_t bucket = static_cast<size_t>(capacity - 1) & static_cast<size_t>(aHashValue);
+        Entry* entry = apTable + bucket;
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     found = entry;
                     break;
@@ -1255,14 +1255,14 @@ static inline HashEntry* Find(Map* table, HashEntry* entries, uint32_t hash, con
     return result;
 }
 
-bool Map::BSTScatterTableBase_GetAtImpl_BSIAudioEffectParameters(const uint32_t* key, void** out)
+bool Map::BSTScatterTableBase_GetAtImpl_BSIAudioEffectParameters(const uint32_t* aKey, void** aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    HashEntry* entry = Find(this, entries, hash, key);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    HashEntry* entry = Find(this, entries, hash, aKey);
     bool found = entry ? true : false;
     if (found)
-        *out = entry->value;
+        *aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSIAudioEffectParameters
@@ -1305,10 +1305,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint32_t& key)
+void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;

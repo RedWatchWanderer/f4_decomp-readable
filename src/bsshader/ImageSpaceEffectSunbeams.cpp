@@ -183,9 +183,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceEffectSunbeams_lambda_006046ef_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectSunbeams_lambda_006046ef_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -200,9 +200,9 @@ namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call(void*, void** handle)
+bool ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call

@@ -326,11 +326,11 @@ extern void (Instances::fl_vec::Vector_double::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422abb70
 template <>
-void ThunkFunc0<Instances::fl_vec::Vector_double, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_vec::Vector_double, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_vec::Vector_double*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3)(args.r);
+    (static_cast<Instances::fl_vec::Vector_double*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double_3
 
@@ -983,11 +983,11 @@ extern void (Instances::fl_vec::Vector_object::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422ac0a0
 template <>
-void ThunkFunc0<Instances::fl_vec::Vector_object, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_vec::Vector_object, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_vec::Vector_object*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3)(args.r);
+    (static_cast<Instances::fl_vec::Vector_object*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object_3
 
@@ -1309,11 +1309,11 @@ extern void (Instances::fl_vec::Vector_int::*Scaleform_GFx_AS3_ThunkFunc0_Method
 
 // src: PC_PDB_2019 0x1422ac710
 template <>
-void ThunkFunc0<Instances::fl_vec::Vector_int, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_vec::Vector_int, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_vec::Vector_int*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3)(args.r);
+    (static_cast<Instances::fl_vec::Vector_int*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int_3
 
@@ -1635,11 +1635,11 @@ extern void (Instances::fl_vec::Vector_uint::*Scaleform_GFx_AS3_ThunkFunc0_Metho
 
 // src: PC_PDB_2019 0x1422ac930
 template <>
-void ThunkFunc0<Instances::fl_vec::Vector_uint, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_vec::Vector_uint, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_vec::Vector_uint*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3)(args.r);
+    (static_cast<Instances::fl_vec::Vector_uint*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_3
 
@@ -7429,8 +7429,8 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode
     unsigned long ind, const Scaleform::Ptr<Scaleform::GFx::ASStringNode>& v)
 {
     double num;
-    Value val(v.pObject);
-    if (val.Convert2Number(num)) {
+    Value value(v.pObject);
+    if (value.Convert2Number(num)) {
         Pairs->PushBack(Pair<double, unsigned long>(num, ind));
     }
 }
@@ -8613,12 +8613,12 @@ public:
 }
 
 template <>
-void Scaleform::GFx::AS3::VectorBase<long>::Append(const ArrayDH<long>& other) {
+void Scaleform::GFx::AS3::VectorBase<long>::Append(const ArrayDH<long>& arr) {
     if (!CheckFixed()) {
         return;
     }
-    for (size_t i = 0; i < other.Data.Size; ++i) {
-        V.PushBack(other.Data.Data[i]);
+    for (size_t i = 0; i < arr.Data.Size; ++i) {
+        V.PushBack(arr.Data.Data[i]);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_Append_ArrayDH
@@ -9024,12 +9024,12 @@ public:
 }
 
 template <>
-void Scaleform::GFx::AS3::VectorBase<double>::Append(const ArrayDH<double>& other) {
+void Scaleform::GFx::AS3::VectorBase<double>::Append(const ArrayDH<double>& arr) {
     if (!CheckFixed()) {
         return;
     }
-    for (size_t i = 0; i < other.Data.Size; ++i) {
-        V.PushBack(other.Data.Data[i]);
+    for (size_t i = 0; i < arr.Data.Size; ++i) {
+        V.PushBack(arr.Data.Data[i]);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_Append_ArrayDH
@@ -9120,13 +9120,13 @@ public:
 
 template <>
 void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::Append(
-    const Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>& other)
+    const Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>& arr)
 {
     if (!CheckFixed()) {
         return;
     }
-    for (size_t i = 0; i < other.Data.Size; ++i) {
-        V.PushBack(other.Data.Data[i]);
+    for (size_t i = 0; i < arr.Data.Size; ++i) {
+        V.PushBack(arr.Data.Data[i]);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Append_ArrayDH
@@ -11082,8 +11082,8 @@ class ArrayBase {
 public:
     CheckResult CheckCoerce(const ClassTraits::Traits&,const Value&,Value&) const;
 };
-CheckResult ArrayBase::CheckCoerce(const ClassTraits::Traits& traits,const Value& input,Value& coerced) const {
-    if (!traits.methods->Coerce(&traits,input,coerced)) {
+CheckResult ArrayBase::CheckCoerce(const ClassTraits::Traits& tr,const Value& v,Value& coerced) const {
+    if (!tr.methods->Coerce(&tr,v,coerced)) {
         VM& machine = *vm;
         machine.ThrowUninitializedError(VM::Error(VM::CheckTypeFailed,machine));
         return false;
@@ -13178,9 +13178,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_int_17(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_int_17
 
@@ -13233,9 +13233,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_int_15(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_int_15
 
@@ -13900,9 +13900,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_uint_17(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_uint_17
 
@@ -13955,9 +13955,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_uint_15(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_uint_15
 
@@ -14272,8 +14272,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_String_19(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19.fn(self, args.arg, *args.v1);
@@ -14592,8 +14592,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_double_19(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19.fn(self, args.arg, *args.v1);
@@ -14912,8 +14912,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_int_19(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19.fn(self, args.arg, *args.v1);
@@ -15232,8 +15232,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_object_19(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19.fn(self, args.arg, *args.v1);
@@ -15552,8 +15552,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_uint_19(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19.fn(self, args.arg, *args.v1);
@@ -15690,8 +15690,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_7(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7.fn(self, args.arg, *args.v1, *args.v2);
@@ -15872,8 +15872,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_9(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9.fn(self, args.arg, *args.v1, *args.v2);
@@ -16312,8 +16312,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_11(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11.fn(self, args.arg, *args.v1, *args.v2);
@@ -16494,8 +16494,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_14(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14.fn(self, args.arg, *args.v1, *args.v2);
@@ -16632,8 +16632,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_double_7(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7.fn(self, args.arg, *args.v1, *args.v2);
@@ -16983,8 +16983,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_double_9(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9.fn(self, args.arg, *args.v1, *args.v2);
@@ -17396,8 +17396,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_double_11(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11.fn(self, args.arg, *args.v1, *args.v2);
@@ -17578,8 +17578,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_double_14(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14.fn(self, args.arg, *args.v1, *args.v2);
@@ -17716,8 +17716,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_int_7(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7.fn(self, args.arg, *args.v1, *args.v2);
@@ -17898,8 +17898,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_int_9(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9.fn(self, args.arg, *args.v1, *args.v2);
@@ -18140,19 +18140,19 @@ void Func(
 {
     (void)ti;
     Obj* obj = reinterpret_cast<Obj*>(selfVal.value.raw0);
-    CallState st(vm, result);
+    CallState args(vm, result);
     if (argc > 0) {
         CheckResult cr;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&argv[0], &cr, &st.a1);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&argv[0], &cr, &args.a1);
     }
-    st.a2 = 0x7fffffff;
+    args.a2 = 0x7fffffff;
     if (!vm.exception) {
         if (argc > 1) {
             CheckResult cr;
-            Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, &st.a2);
+            Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, &args.a2);
         }
         if (!vm.exception) {
-            (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22)(st.resVal, st.a1, st.a2);
+            (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22)(args.resVal, args.a1, args.a2);
         }
     }
 }
@@ -18287,8 +18287,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_int_11(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11.fn(self, args.arg, *args.v1, *args.v2);
@@ -18469,8 +18469,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_int_14(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14.fn(self, args.arg, *args.v1, *args.v2);
@@ -18607,8 +18607,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_7(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7.fn(self, args.arg, *args.v1, *args.v2);
@@ -18789,8 +18789,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_9(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9.fn(self, args.arg, *args.v1, *args.v2);
@@ -18891,8 +18891,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x1422c6ea0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
-    UnboxArgV2 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
+    UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21)(args.r, *args.a1, args.a2);
     }
@@ -18992,8 +18992,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x1422c7070
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
-    UnboxArgV2 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
+    UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_22)(args.r, *args.a1, args.a2);
     }
@@ -19129,8 +19129,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_11(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_11.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_11.fn(self, args.arg, *args.v1, *args.v2);
@@ -19311,8 +19311,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_14(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14.fn(self, args.arg, *args.v1, *args.v2);
@@ -19449,8 +19449,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_7(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7.fn(self, args.arg, *args.v1, *args.v2);
@@ -19631,8 +19631,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_9(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9.fn(self, args.arg, *args.v1, *args.v2);
@@ -19875,19 +19875,19 @@ void Func(
 {
     (void)ti;
     Obj* obj = reinterpret_cast<Obj*>(selfVal.value.raw0);
-    CallState st(vm, result);
+    CallState args(vm, result);
     if (argc > 0) {
         CheckResult cr;
-        Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[0], &cr, &st.a1);
+        Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[0], &cr, &args.a1);
     }
-    st.a2 = 0x7fffffff;
+    args.a2 = 0x7fffffff;
     if (!vm.exception) {
         if (argc > 1) {
             CheckResult cr;
-            Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, &st.a2);
+            Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, &args.a2);
         }
         if (!vm.exception) {
-            (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22)(st.resVal, st.a1, st.a2);
+            (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22)(args.resVal, args.a1, args.a2);
         }
     }
 }
@@ -20022,8 +20022,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_11(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11.fn(self, args.arg, *args.v1, *args.v2);
@@ -20204,8 +20204,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_14(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_14.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_14.fn(self, args.arg, *args.v1, *args.v2);
@@ -21352,13 +21352,13 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode
         return;
     }
     for (unsigned i = 0; i < argc; ++i) {
-        Value val;
-        if (!tr.CoerceValue(argv[i], val)) {
+        Value r;
+        if (!tr.CoerceValue(argv[i], r)) {
             VM& vm = *pVM;
             vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;
         }
-        V.PushBack(Ptr<GFx::ASStringNode>(val.VStr));
+        V.PushBack(Ptr<GFx::ASStringNode>(r.VStr));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_PushBack_uint
@@ -21471,13 +21471,13 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::PushBack(
         return;
     }
     for (unsigned i = 0; i < argc; ++i) {
-        Value val;
-        if (!tr.CoerceValue(argv[i], val)) {
+        Value r;
+        if (!tr.CoerceValue(argv[i], r)) {
             VM& vm = *pVM;
             vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;
         }
-        PushBackUnsafe(val);
+        PushBackUnsafe(r);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBack_uint
@@ -21991,11 +21991,11 @@ public:
 }
 
 template <>
-Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::LocalResize(size_t newSize) {
+Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::LocalResize(size_t newSise) {
     if (CheckFixed()) {
         size_t oldSize = V.Size;
-        V.Resize(newSize);
-        for (size_t i = oldSize; i < newSize; ++i) {
+        V.Resize(newSise);
+        for (size_t i = oldSize; i < newSise; ++i) {
             V.Data[i] = Ptr<GFx::ASStringNode>(&pVM->pStringManager->pBuiltins->NullNode);
         }
         return true;
@@ -22122,11 +22122,11 @@ public:
 }
 
 template <>
-Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::LocalResize(size_t newSize) {
+Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::LocalResize(size_t newSise) {
     if (CheckFixed()) {
         size_t oldSize = V.Data.Size;
-        V.Resize(newSize);
-        for (size_t i = oldSize; i < newSize; ++i) {
+        V.Resize(newSise);
+        for (size_t i = oldSize; i < newSise; ++i) {
             V.Data.Data[i].Assign(Value(Value::GetNull()));
         }
         return true;
@@ -22283,13 +22283,13 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<long>::Set(
             return false;
         }
     }
-    Value coerced;
-    if (!tr.CoerceValue(v, coerced)) {
+    Value r;
+    if (!tr.CoerceValue(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
-    V.Data[ind] = coerced.VInt;
+    V.Data[ind] = r.VInt;
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_Set
@@ -22423,13 +22423,13 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<double>::Set(
             return false;
         }
     }
-    Value coerced;
-    if (!tr.CoerceValue(v, coerced)) {
+    Value r;
+    if (!tr.CoerceValue(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
-    V.Data[ind] = coerced.VNumber;
+    V.Data[ind] = r.VNumber;
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_Set
@@ -22581,13 +22581,13 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<
             return false;
         }
     }
-    Value coerced;
-    if (!tr.CoerceValue(v, coerced)) {
+    Value r;
+    if (!tr.CoerceValue(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
-    V.Data[ind] = coerced.VStr;
+    V.Data[ind] = r.VStr;
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Set
@@ -22722,13 +22722,13 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx:
             return false;
         }
     }
-    Value coerced;
-    if (!tr.CoerceValue(v, coerced)) {
+    Value r;
+    if (!tr.CoerceValue(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
-    SetUnsafe(ind, coerced);
+    SetUnsafe(ind, r);
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_Set
@@ -23008,22 +23008,22 @@ namespace Scaleform
             // the elements' text joined with the separator between them; a failed conversion ends the join early
             ASString ArrayBase::ToString(const ASString& sep) const
             {
-                StringBuffer text(GetVM().GetMemoryHeap());
+                StringBuffer buff(GetVM().GetMemoryHeap());
 
                 const unsigned long count = GetArraySize();
                 for (unsigned long index = 0; index < count; ++index)
                 {
                     if (index > 0)
-                        text += sep.ToCStr();
+                        buff += sep.ToCStr();
 
-                    Value element;
-                    GetValueUnsafe(index, element);
+                    Value v;
+                    GetValueUnsafe(index, v);
 
-                    if (!element.Convert2String(text))
+                    if (!v.Convert2String(buff))
                         break;
                 }
 
-                return GetVM().GetStringManager().CreateString(text.ToCStr(), text.GetSize());
+                return GetVM().GetStringManager().CreateString(buff.ToCStr(), buff.GetSize());
             }
         }
     }

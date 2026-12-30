@@ -86,12 +86,12 @@ BSSimpleScaleController::BSSimpleScaleController() throw()
     flag3 = 0;
 }
 
-BSSimpleScaleController* BSSimpleScaleController::CreateClone(void* context)
+BSSimpleScaleController* BSSimpleScaleController::CreateClone(void* kCloning)
 {
     BSSimpleScaleController* clone = new BSSimpleScaleController();
     clone->value48 = value48;
     clone->value4c = value4c;
-    NiTimeController_CopyMembers(this, clone, context);
+    NiTimeController_CopyMembers(this, clone, kCloning);
     return clone;
 }
 }   // namespace ns_BSSimpleScaleController_CreateClone

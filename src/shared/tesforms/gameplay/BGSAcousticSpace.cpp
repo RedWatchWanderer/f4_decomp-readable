@@ -299,73 +299,73 @@ public:
 };
 
 // src: RTTI (BGSAcousticSpace vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSAcousticSpace::Load(TESFile* file)
+bool BGSAcousticSpace::Load(TESFile* apFile)
 {
-    uint32_t formID = 0;
-    LoadForm(file);
+    uint32_t itempint = 0;
+    LoadForm(apFile);
     TESForm_SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_SNAM:
-            formID = 0;
-            file->GetChunkData(&formID, 4);
-            m_loopingSound = (BGSSoundDescriptorForm*)(uintptr_t)formID;
+            itempint = 0;
+            apFile->GetChunkData(&itempint, 4);
+            m_loopingSound = (BGSSoundDescriptorForm*)(uintptr_t)itempint;
             break;
         case CHUNK_RDAT:
-            formID = 0;
-            file->GetChunkData(&formID, 4);
-            m_soundRegion = (TESRegion*)(uintptr_t)formID;
+            itempint = 0;
+            apFile->GetChunkData(&itempint, 4);
+            m_soundRegion = (TESRegion*)(uintptr_t)itempint;
             break;
         case CHUNK_BNAM:
-            formID = 0;
-            file->GetChunkData(&formID, 4);
-            m_reverbParameters = (BGSReverbParameters*)(uintptr_t)formID;
+            itempint = 0;
+            apFile->GetChunkData(&itempint, 4);
+            m_reverbParameters = (BGSReverbParameters*)(uintptr_t)itempint;
             break;
         case CHUNK_WNAM:
-            file->GetChunkData(&m_weatherAttenuation, 2);
+            apFile->GetChunkData(&m_weatherAttenuation, 2);
             break;
         case CHUNK_XTRI: {
-            uint8_t isInterior = 0;
-            file->GetChunkData(&isInterior, 1);
-            m_isInterior = isInterior != 0;
+            uint8_t ucisInterior = 0;
+            apFile->GetChunkData(&ucisInterior, 1);
+            m_isInterior = ucisInterior != 0;
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -438,25 +438,25 @@ void BGSAcousticSpace::InitItemImpl()
     if ((uint8_t)(flags10 >> 3) & 1)
         return;
 
-    uint32_t formID = unk68.formID;
-    if (formID)
+    uint32_t uitempID = unk68.formID;
+    if (uitempID)
     {
-        TESForm::AddCompileIndex(formID, GetFile(-1));
-        unk68.form = (TESForm*)BGSAudio_GetSoundDescriptor_uint(formID);
+        TESForm::AddCompileIndex(uitempID, GetFile(-1));
+        unk68.form = (TESForm*)BGSAudio_GetSoundDescriptor_uint(uitempID);
     }
 
-    formID = region.formID;
-    if (formID)
+    uitempID = region.formID;
+    if (uitempID)
     {
-        TESForm::AddCompileIndex(formID, GetFile(-1));
-        region.form = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(formID));
+        TESForm::AddCompileIndex(uitempID, GetFile(-1));
+        region.form = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(uitempID));
     }
 
-    formID = reverb.formID;
-    if (formID)
+    uitempID = reverb.formID;
+    if (uitempID)
     {
-        TESForm::AddCompileIndex(formID, GetFile(-1));
-        reverb.form = dynamic_cast<BGSReverbParameters*>(TESForm_GetFormByNumericID(formID));
+        TESForm::AddCompileIndex(uitempID, GetFile(-1));
+        reverb.form = dynamic_cast<BGSReverbParameters*>(TESForm_GetFormByNumericID(uitempID));
     }
 
     TESForm_SetInitialized(this, true);
@@ -504,9 +504,9 @@ void BGSAcousticSpace::UnClone3D()
 namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace {
 void TESForm_InitItemTT_BGSReverbParameters(void* b, void* c, void* a);
 
-void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace(void* a, void* b, void* c)
+void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace(void* a, void* apData, void* auiID)
 {
-    TESForm_InitItemTT_BGSReverbParameters(b, c, a);
+    TESForm_InitItemTT_BGSReverbParameters(apData, auiID, a);
 }
 }   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace
 
@@ -563,15 +563,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSReverbParameters(FormReference<BGSReverbParameters>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSReverbParameters(FormReference<BGSReverbParameters>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSReverbParameters*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSReverbParameters*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -601,15 +601,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(FormReference<TESRegion>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(FormReference<TESRegion>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESRegion*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESRegion*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -675,9 +675,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSReverbParameters.
-BGSReverbParameters* TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_call(Context* context, const uint32_t* formID)
+BGSReverbParameters* TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSReverbParameters*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSReverbParameters*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_call
 
@@ -688,9 +688,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESRegion.
-TESRegion* TESForm_DefaultFormIDResolver_TESRegion_operator_call(Context* context, const uint32_t* formID)
+TESRegion* TESForm_DefaultFormIDResolver_TESRegion_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESRegion_operator_call
 
@@ -962,8 +962,8 @@ struct BGSAcousticSpace {
     void SetLoopingSound(BGSSoundDescriptorForm* value);
 };
 
-void BGSAcousticSpace::SetLoopingSound(BGSSoundDescriptorForm* value) {
-    pLoopingSound = value;
+void BGSAcousticSpace::SetLoopingSound(BGSSoundDescriptorForm* apSound) {
+    pLoopingSound = apSound;
 }
 }   // namespace ns_BGSAcousticSpace_SetLoopingSound
 
@@ -989,8 +989,8 @@ struct BGSAcousticSpace {
     void SetRegion(TESRegion* value);
 };
 
-void BGSAcousticSpace::SetRegion(TESRegion* value) {
-    pSoundRegion = value;
+void BGSAcousticSpace::SetRegion(TESRegion* apRegion) {
+    pSoundRegion = apRegion;
 }
 }   // namespace ns_BGSAcousticSpace_SetRegion
 
@@ -1017,8 +1017,8 @@ struct BGSAcousticSpace {
     void SetReverbType(BGSReverbParameters* value);
 };
 
-void BGSAcousticSpace::SetReverbType(BGSReverbParameters* value) {
-    pReverbType = value;
+void BGSAcousticSpace::SetReverbType(BGSReverbParameters* apType) {
+    pReverbType = apType;
 }
 }   // namespace ns_BGSAcousticSpace_SetReverbType
 

@@ -255,7 +255,7 @@ public:
 extern TESObjectREFR* pPlayer_2;
 
 // src: PC_PDB_2019 0x140315e50
-COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apTarget, float) const
+COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apItemActivated, float) const
 {
     COMMAND_REFUSAL_TYPE eResult = kRefusal_None;
     bool bRefused = true;
@@ -265,13 +265,13 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
         apActor->pCurrentProcess->ProcessGreet(
             apActor, kDialogue_Misc, kSubtype_RefuseOwned, pPlayer_2, 0, false, false, true, false);
     }
-    else if (TESObjectACTI::GetCanInteract(*apActor, *apTarget) && apTarget->HasFreeMarker(true))
+    else if (TESObjectACTI::GetCanInteract(*apActor, *apItemActivated) && apItemActivated->HasFreeMarker(true))
     {
         TESRace* pRace = apActor->GetRace();
         if (pRace)
         {
-            EVENT_COLLECT_FILTER kFilter;
-            BSScrapArray<InteractionUtils::InteractionData> kInteractions(9);
+            EVENT_COLLECT_FILTER filter;
+            BSScrapArray<InteractionUtils::InteractionData> interactionTempA(9);
             if (InteractionUtils::CollectInteractionData(
                     *pRace,
                     apActor->GetAnimationSex(),
@@ -279,9 +279,9 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
                     BGSAnimationSubGraphDataSingleton::kRole_Furniture,
                     0x8a,
                     apActor,
-                    *apTarget,
-                    &kFilter,
-                    kInteractions))
+                    *apItemActivated,
+                    &filter,
+                    interactionTempA))
             {
                 bRefused = false;
             }

@@ -29,9 +29,9 @@ struct Reader
     void setToStartOfStream(Stream* source);
 };
 
-void Reader::setToStartOfStream(Stream* source)
+void Reader::setToStartOfStream(Stream* stream)
 {
-    void* block = *source->unk20;
+    void* block = *stream->unk20;
     data = block;
 
     void* chars = (uint8_t*)block + 0x20;
@@ -63,19 +63,19 @@ struct Reader {
     void setToRange(const Range* source);
 };
 
-void Reader::setToRange(const Range* source)
+void Reader::setToRange(const Range* range)
 {
-    uint32_t count = source->m_numElements;
+    uint32_t count = range->m_numElements;
     if (count == 0) {
         this->region = 0;
         return;
     }
-    char* data = source->m_startBlock;
-    uint16_t skip = source->m_startByteLocation;
+    char* data = range->m_startBlock;
+    uint16_t skip = range->m_startByteLocation;
     char* region = data + 0x20 + skip;
     base = data;
     char* empty = 0;
-    uint32_t prefix = source->prefix;
+    uint32_t prefix = range->prefix;
     uint32_t remaining = count - prefix;
     this->prefix = prefix;
     if (prefix == 0)
@@ -172,14 +172,14 @@ public:
     };
 };
 
-void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writer, hkThreadLocalBlockStreamAllocator* allocator, hkBlockStreamBase::Stream* stream)
+void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writer, hkThreadLocalBlockStreamAllocator* allocator, hkBlockStreamBase::Stream* blockStream)
 {
-    void** blocks = stream->unknown020;
+    void** blocks = blockStream->unknown020;
     void* first = *blocks;
     writer->unknown010 = 0;
     writer->unknown014 = 0;
     writer->allocator = allocator;
-    writer->stream = stream;
+    writer->stream = blockStream;
     _mm_prefetch((const char*)first, _MM_HINT_NTA);
     writer->unknown008 = first;
 }
@@ -226,22 +226,22 @@ public:
 static inline int Min2(int a, int b) { return a < b ? a : b; }
 
 // src: PC_PDB_2019 0x14175e690
-void hkBlockStreamBase::Writer::batchReserveAndAdvance(int numElements, int elementSize)
+void hkBlockStreamBase::Writer::batchReserveAndAdvance(int numReservations, int numBytesPerReservation)
 {
 	const int byteLocation = m_currentByteLocation;
-	const int numInBlock = Min2(numElements, (0xFE0 - byteLocation) / elementSize);
+	const int numInBlock = Min2(numReservations, (0xFE0 - byteLocation) / numBytesPerReservation);
 	if (numInBlock > 0) {
-		m_currentByteLocation = numInBlock * elementSize + byteLocation;
+		m_currentByteLocation = numInBlock * numBytesPerReservation + byteLocation;
 		m_numElementsInCurrentBlock += numInBlock;
-		numElements -= numInBlock;
+		numReservations -= numInBlock;
 	}
-	const int perBlock = 0xFE0 / elementSize;
-	while (numElements > 0) {
-		const int num = Min2(numElements, perBlock);
+	const int perBlock = 0xFE0 / numBytesPerReservation;
+	while (numReservations > 0) {
+		const int num = Min2(numReservations, perBlock);
 		allocateAndAccessNewBlock();
 		m_numElementsInCurrentBlock += num;
-		m_currentByteLocation += num * elementSize;
-		numElements -= num;
+		m_currentByteLocation += num * numBytesPerReservation;
+		numReservations -= num;
 	}
 }
 }   // namespace ns_hkBlockStreamBase_Writer_batchReserveAndAdvance
@@ -362,13 +362,13 @@ struct Consumer
 
 void hkBlockStreamBase_Reader_setToStartOfStream(void*, void*, Stream*);
 
-int Consumer::setToStartOfStream(void* apArg2, Stream* apArg3)
+int Consumer::setToStartOfStream(void* allocator, Stream* stream)
 {
-    apArg3->m18 = 1;
-    hkBlockStreamBase_Reader_setToStartOfStream(this, apArg3, apArg3);
-    (&m18)[0] = apArg3;
+    stream->m18 = 1;
+    hkBlockStreamBase_Reader_setToStartOfStream(this, stream, stream);
+    (&m18)[0] = stream;
     uint32_t value = (&m14)[0];
-    m28 = apArg2;
+    m28 = allocator;
     (&m20)[0] = value;
     return value;
 }
@@ -404,23 +404,23 @@ struct Stream
 
 void hkBlockStreamBase_Reader_setToRange(Consumer* result, Range* source, Stream* target, void* arg4);
 
-void hkBlockStreamBase_Consumer_setToRange(Consumer* result, hkThreadLocalBlockStreamAllocator* allocator, Stream* target, void* streamPpu, Range* __restrict source)
+void hkBlockStreamBase_Consumer_setToRange(Consumer* result, hkThreadLocalBlockStreamAllocator* allocator, Stream* stream, void* streamPpu, Range* __restrict range)
 {
-    if (source->m_numElements == 0)
+    if (range->m_numElements == 0)
     {
         result->object08 = 0;
         return;
     }
 
-    target->flag18 = 1;
-    hkBlockStreamBase_Reader_setToRange(result, source, target, streamPpu);
+    stream->flag18 = 1;
+    hkBlockStreamBase_Reader_setToRange(result, range, stream, streamPpu);
 
     uint32_t value = result->value14;
     result->value20 = value;
-    result->target18 = target;
+    result->target18 = stream;
     result->arg28 = allocator;
 
-    if (source->m_startBlock == 0 || source->m_numElements == 0)
+    if (range->m_startBlock == 0 || range->m_numElements == 0)
         result->value20 = 0;
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_setToRange
@@ -751,9 +751,9 @@ public:
     };
 };
 
-void hkBlockStreamBase::Block::setBytesUsed(unsigned short bytesUsed)
+void hkBlockStreamBase::Block::setBytesUsed(unsigned short numBytes)
 {
-    bytesUsedAndFlags = (bytesUsedAndFlags & 0xffff) | (static_cast<uint32_t>(bytesUsed) << 16);
+    bytesUsedAndFlags = (bytesUsedAndFlags & 0xffff) | (static_cast<uint32_t>(numBytes) << 16);
 }
 }   // namespace ns_hkBlockStreamBase_Block_setBytesUsed
 

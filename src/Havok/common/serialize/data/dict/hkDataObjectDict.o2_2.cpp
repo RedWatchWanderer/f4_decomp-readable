@@ -16,13 +16,13 @@ struct VariableIntArrayImplementation {
 };
 
 // src: reasoned; element i of the 32-bit table (kind 0, widened) or the 64-bit table (kind 1), else 0. Name unknown.
-long long VariableIntArrayImplementation_asInt64(const VariableIntArrayImplementation* view, int i)
+long long VariableIntArrayImplementation_asInt64(const VariableIntArrayImplementation* view, int index)
 {
     switch (view->m_arrayType) {
     case 0:
-        return view->m_int32Array_m_data[i];
+        return view->m_int32Array_m_data[index];
     case 1:
-        return view->m_int64Array_m_data[i];
+        return view->m_int64Array_m_data[index];
     }
     return 0;
 }
@@ -40,13 +40,13 @@ struct VariableIntArrayImplementation {
 };
 
 // src: reasoned; element i as 32 bits from the 32-bit table (kind 0) or the 64-bit table (kind 1), else 0. Name unknown.
-int VariableIntArrayImplementation_asInt(const VariableIntArrayImplementation* view, int i)
+int VariableIntArrayImplementation_asInt(const VariableIntArrayImplementation* view, int index)
 {
     switch (view->m_arrayType) {
     case 0:
-        return view->m_int32Array_m_data[i];
+        return view->m_int32Array_m_data[index];
     case 1:
-        return (int)view->m_int64Array_m_data[i];
+        return (int)view->m_int64Array_m_data[index];
     }
     return 0;
 }

@@ -104,7 +104,7 @@ public:
 
 void GameScript_mem_Terminal_ShowOnPipboy(void* self);
 
-void GameScript_BindBGSTerminalToScript(IVirtualMachine** vm)
+void GameScript_BindBGSTerminalToScript(IVirtualMachine** apVM)
 {
     ScopedMemoryContext scope(0x17);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -115,5 +115,5 @@ void GameScript_BindBGSTerminalToScript(IVirtualMachine** vm)
         fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>(str_ShowOnPipboy, str_Terminal, GameScript_mem_Terminal_ShowOnPipboy);
     else
         fn = 0;
-    (*vm)->RegisterFunction(fn);
+    (*apVM)->RegisterFunction(fn);
 }

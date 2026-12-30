@@ -79,10 +79,10 @@ public:
     hkbGeneratorSyncInfo* m_pDefaultGenerator;
 };
 
-DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag)
-    : hkbGenerator(flag)
+DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag aFlag)
+    : hkbGenerator(aFlag)
 {
-    if (flag.m_finishing) {
+    if (aFlag.m_finishing) {
         m_nodeType = 0x15;
     }
 }
@@ -199,11 +199,11 @@ struct DynamicAnimationTaggingGenerator { uint8_t unknown0[0x90]; void* f90; };
 void hkStringPtr_operator_assign_char(void* ctx, const char* msg);
 int hkStringPtr_getLength(void* ctx);
 // Warns when no default generator is set, then reports whether the context is empty.
-bool DynamicAnimationTaggingGenerator_isValid(const DynamicAnimationTaggingGenerator* a, const hkbCharacter* b, void* ctx)
+bool DynamicAnimationTaggingGenerator_isValid(const DynamicAnimationTaggingGenerator* a, const hkbCharacter* b, void* arErrorString)
 {
     if (!a->f90)
-        hkStringPtr_operator_assign_char(ctx, "Default Generator not set.");
-    return hkStringPtr_getLength(ctx) == 0;
+        hkStringPtr_operator_assign_char(arErrorString, "Default Generator not set.");
+    return hkStringPtr_getLength(arErrorString) == 0;
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_isValid
 
@@ -261,13 +261,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f772f0
-void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float) const
+void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGeneratorOutput** apActiveChildrenOutput, hkbGeneratorOutput& arOutput, float) const
 {
     hkMonitorStream::getInstance().timerCommand("TtDynamicAnimationTaggingGenerator::generate");
 
-    const hkbGeneratorOutput* childOutput = activeChildrenOutput[0];
-    if (&output != childOutput && childOutput != 0)
-        hkbGeneratorOutputUtils::copyGeneratorOutput(*childOutput, output);
+    const hkbGeneratorOutput* childOutput = apActiveChildrenOutput[0];
+    if (&arOutput != childOutput && childOutput != 0)
+        hkbGeneratorOutputUtils::copyGeneratorOutput(*childOutput, arOutput);
 
     hkMonitorStream::getInstance().timerCommand(str_Et);
 }

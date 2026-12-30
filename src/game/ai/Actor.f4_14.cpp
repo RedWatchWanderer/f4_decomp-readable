@@ -278,8 +278,8 @@ void Actor::PrecacheData()
 
     if (GetProcessLevel() == 0)
     {
-        float fHeading;
-        float fLooking;
+        float ftoleranceCCW;
+        float ftoleranceCW;
         GetActorValueLambda140dc0050 kGetValue = { this };
         ActorValue::ForEachActorValue(kGetValue, ActorValue::kAll);
 
@@ -291,21 +291,21 @@ void Actor::PrecacheData()
         GetAimLooking();
 
         {
-            fHeading = 0.0f;
-            fLooking = 0.0f;
+            ftoleranceCCW = 0.0f;
+            ftoleranceCW = 0.0f;
             bool bAiming = false;
             bool bLooking = true;
             kGraphHolder.GetGraphVariableCacheBool(0x1f, bAiming);
             kGraphHolder.GetGraphVariableCacheBool(0x20, bLooking);
-            if (bAiming && bLooking && kGraphHolder.GetGraphVariableCacheFloat(0x1d, fHeading) && kGraphHolder.GetGraphVariableCacheFloat(0x1e, fLooking))
+            if (bAiming && bLooking && kGraphHolder.GetGraphVariableCacheFloat(0x1d, ftoleranceCCW) && kGraphHolder.GetGraphVariableCacheFloat(0x1e, ftoleranceCW))
             {
-                fHeading *= DEG_TO_RAD_Actor;
-                fLooking *= DEG_TO_RAD_Actor;
+                ftoleranceCCW *= DEG_TO_RAD_Actor;
+                ftoleranceCW *= DEG_TO_RAD_Actor;
             }
             else
             {
-                fLooking = 0.0f;
-                fHeading = 0.0f;
+                ftoleranceCW = 0.0f;
+                ftoleranceCCW = 0.0f;
             }
         }
 

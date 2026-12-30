@@ -37,19 +37,19 @@ struct NiPSysEmitter
 
 bool NiPSysModifier_IsEqual(NiPSysEmitter* self, NiPSysEmitter* other);
 
-bool NiPSysEmitter_IsEqual(NiPSysEmitter* self, NiPSysEmitter* other)
+bool NiPSysEmitter_IsEqual(NiPSysEmitter* self, NiPSysEmitter* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && other->m_fSpeed == self->m_fSpeed
-		&& other->m_fSpeedVar == self->m_fSpeedVar
-		&& other->m_fDeclination == self->m_fDeclination
-		&& other->m_fDeclinationVar == self->m_fDeclinationVar
-		&& other->m_fPlanarAngle == self->m_fPlanarAngle
-		&& other->m_fPlanarAngleVar == self->m_fPlanarAngleVar
-		&& !NiColorA_operator_ne(&other->field4C, &self->field4C)
-		&& other->m_fInitialRadius == self->m_fInitialRadius
-		&& other->m_fRadiusVar == self->m_fRadiusVar
-		&& other->m_fLifeSpan == self->m_fLifeSpan
-		&& other->m_fLifeSpanVar == self->m_fLifeSpanVar;
+	return NiPSysModifier_IsEqual(self, pkObject) && pkObject->m_fSpeed == self->m_fSpeed
+		&& pkObject->m_fSpeedVar == self->m_fSpeedVar
+		&& pkObject->m_fDeclination == self->m_fDeclination
+		&& pkObject->m_fDeclinationVar == self->m_fDeclinationVar
+		&& pkObject->m_fPlanarAngle == self->m_fPlanarAngle
+		&& pkObject->m_fPlanarAngleVar == self->m_fPlanarAngleVar
+		&& !NiColorA_operator_ne(&pkObject->field4C, &self->field4C)
+		&& pkObject->m_fInitialRadius == self->m_fInitialRadius
+		&& pkObject->m_fRadiusVar == self->m_fRadiusVar
+		&& pkObject->m_fLifeSpan == self->m_fLifeSpan
+		&& pkObject->m_fLifeSpanVar == self->m_fLifeSpanVar;
 }
 }   // namespace ns_NiPSysEmitter_IsEqual
 

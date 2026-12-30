@@ -30,20 +30,20 @@ struct Object
 	unsigned int u4c;
 };
 
-Object* hkClass_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3, void*, int auiArg5, unsigned __int64 auiArg6, int auiArg7, unsigned __int64 auiArg8, int auiArg9, unsigned __int64 auiArg10, unsigned __int64 auiArg11, unsigned int auiArg12, unsigned int auiArg13)
+Object* hkClass_ctor(Object* apThis, unsigned __int64 className, unsigned __int64 parentClass, int objectSizeInBytes, void*, int numImplementedInterfaces, unsigned __int64 declaredEnums, int numDeclaredEnums, unsigned __int64 members, int numMembers, unsigned __int64 defaults, unsigned __int64 attrs, unsigned int flags, unsigned int version)
 {
-	apThis->u0 = auiArg1;
-	apThis->u8 = auiArg2;
-	apThis->u14 = (unsigned int)auiArg5;
-	apThis->u10 = (unsigned int)auiArg3;
-	apThis->u18 = auiArg6;
-	apThis->u20 = (unsigned int)auiArg7;
-	apThis->u28 = auiArg8;
-	apThis->u30 = (unsigned int)auiArg9;
-	apThis->u38 = auiArg10;
-	apThis->u40 = auiArg11;
-	apThis->u48 = (unsigned int)auiArg12;
-	apThis->u4c = (unsigned int)auiArg13;
+	apThis->u0 = className;
+	apThis->u8 = parentClass;
+	apThis->u14 = (unsigned int)numImplementedInterfaces;
+	apThis->u10 = (unsigned int)objectSizeInBytes;
+	apThis->u18 = declaredEnums;
+	apThis->u20 = (unsigned int)numDeclaredEnums;
+	apThis->u28 = members;
+	apThis->u30 = (unsigned int)numMembers;
+	apThis->u38 = defaults;
+	apThis->u40 = attrs;
+	apThis->u48 = (unsigned int)flags;
+	apThis->u4c = (unsigned int)version;
 	return apThis;
 }
 }   // namespace ns_hkClass_ctor
@@ -266,9 +266,9 @@ struct hkClass {
 };
 
 // src: reasoned; address of element i. Name unknown.
-hkClassEnum*hkClass::getDeclaredEnum(int i) const
+hkClassEnum*hkClass::getDeclaredEnum(int enumIndex) const
 {
-    return &m_declaredEnums[i];
+    return &m_declaredEnums[enumIndex];
 }
 }   // namespace ns_hkClass_getDeclaredEnum
 
@@ -279,13 +279,13 @@ extern "C" int hkClass_getNumDeclaredEnums(void* self);
 extern "C" void* hkClass_getDeclaredEnum(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
 
-extern "C" void* hkClass_getDeclaredEnumByName(void* self, void* key)
+extern "C" void* hkClass_getDeclaredEnumByName(void* self, void* name)
 {
     int index = 0;
     if (hkClass_getNumDeclaredEnums(self) > 0) {
         do {
             void* elem = hkClass_getDeclaredEnum(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
+            if (hkString_strCmp(*(void**)elem, name) == 0) {
                 return elem;
             }
             ++index;
@@ -315,10 +315,10 @@ struct hkClass {
     int unk38;
 };
 
-extern "C" void* hkClass_getMember(hkClass* self, int index)
+extern "C" void* hkClass_getMember(hkClass* self, int memberIndex)
 {
     hkClass* node = self;
-    int diff = index - hkClass_getNumMembers(self);
+    int diff = memberIndex - hkClass_getNumMembers(self);
     if (node != nullptr) {
         do {
             diff += *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(node) + 0x30);
@@ -348,13 +348,13 @@ extern "C" int hkClass_getNumMembers(void* self);
 extern "C" void* hkClass_getMember(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
 
-extern "C" void* hkClass_getMemberByName(void* self, void* key)
+extern "C" void* hkClass_getMemberByName(void* self, void* name)
 {
     int index = 0;
     if (hkClass_getNumMembers(self) > 0) {
         do {
             void* elem = hkClass_getMember(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
+            if (hkString_strCmp(*(void**)elem, name) == 0) {
                 return elem;
             }
             ++index;
@@ -477,13 +477,13 @@ extern "C" int hkClass_getNumDeclaredMembers(void* self);
 extern "C" void* hkClass_getDeclaredMember(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
 
-extern "C" void* hkClass_getDeclaredMemberByName(void* self, void* key)
+extern "C" void* hkClass_getDeclaredMemberByName(void* self, void* name)
 {
     int index = 0;
     if (hkClass_getNumDeclaredMembers(self) > 0) {
         do {
             void* elem = hkClass_getDeclaredMember(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
+            if (hkString_strCmp(*(void**)elem, name) == 0) {
                 return elem;
             }
             ++index;
@@ -573,10 +573,10 @@ Object* hkClass_retrieveMember(void*, void*, int, void*, void*);
 
 unsigned int hkClass_hasDefault(void* apThis, int memberIndex)
 {
-    __int64 tmp;
-    unsigned char tmp2[12];
+    __int64 member;
+    unsigned char defaultPtr[12];
     int tmp3;
-    return ((hkClass_retrieveMember(apThis, &tmp3, memberIndex, tmp2, &tmp))->m0 == 0);
+    return ((hkClass_retrieveMember(apThis, &tmp3, memberIndex, defaultPtr, &member))->m0 == 0);
 }
 }   // namespace ns_hkClass_hasDefault
 
@@ -590,11 +590,11 @@ struct hkClass
     int hkClass_hasDeclaredDefault(int index);
 };
 
-int hkClass::hkClass_hasDeclaredDefault(int index)
+int hkClass::hkClass_hasDeclaredDefault(int declaredIndex)
 {
     if (m_defaults)
     {
-        uint32_t v = m_defaults[index];
+        uint32_t v = m_defaults[declaredIndex];
         if (((v + 0x80000000) & 0x80000000) != 0 || v == 0xfffffffe)
             return 1;
     }
@@ -618,13 +618,13 @@ public:
 void hkClass_retrieveMember(void* self, int* result, uint32_t arg, void** first, void** second);
 uint32_t hkClassMember_getSizeInBytes(void* object);
 
-int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t arg, Sink* sink)
+int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberIndex, Sink* writer)
 {
-    void* first = 0;
+    void* defaultPtr = 0;
     void* second = 0;
-    hkClass_retrieveMember(self, result, arg, &first, &second);
+    hkClass_retrieveMember(self, result, memberIndex, &defaultPtr, &second);
     if (*result == 0)
-        sink->Put(first, hkClassMember_getSizeInBytes(second));
+        writer->Put(defaultPtr, hkClassMember_getSizeInBytes(second));
     return result;
 }
 }   // namespace ns_hkClass_getDefault_hkStreamWriter
@@ -643,13 +643,13 @@ enum LookupStatus
 LookupStatus* hkClass_retrieveMember(MemberTable* table, LookupStatus* status, int32_t index,
                           const char** name, const MemberDescriptor** descriptor);
 
-const char* hkClass_getDefault(MemberTable* table, int32_t index)
+const char* hkClass_getDefault(MemberTable* table, int32_t memberIndex)
 {
-    LookupStatus status;
-    const char* name = 0;
-    const MemberDescriptor* descriptor;
-    hkClass_retrieveMember(table, &status, index, &name, &descriptor);
-    return status == MemberFound ? name : 0;
+    LookupStatus res;
+    const char* defaultPtr = 0;
+    const MemberDescriptor* member;
+    hkClass_retrieveMember(table, &res, memberIndex, &defaultPtr, &member);
+    return res == MemberFound ? defaultPtr : 0;
 }
 }   // namespace ns_hkClass_getDefault
 
@@ -695,15 +695,15 @@ struct hkClass
 };
 
 // Hands one field's data to the visitor; fails when the field has no stored value.
-OpResult hkClass::hkClass_getDeclaredDefault_hkStreamWriter(int index, hkStreamWriter* visitor)
+OpResult hkClass::hkClass_getDeclaredDefault_hkStreamWriter(int declaredIndex, hkStreamWriter* writer)
 {
     if (m_defaults)
     {
-        int32_t offset = m_defaults[index];
+        int32_t offset = m_defaults[declaredIndex];
         if (offset >= 0 || offset == -2)
         {
             const void* data = offset == -2 ? s_defaultClassBuffer : (const uint8_t*)m_defaults + offset;
-            visitor->VisitField(data, hkClassMember_getSizeInBytes(&m_declaredMembers[index]));
+            writer->VisitField(data, hkClassMember_getSizeInBytes(&m_declaredMembers[declaredIndex]));
             return OpResult(0);
         }
     }
@@ -742,18 +742,18 @@ extern "C" uint32_t hkClassMember_getEnumValue(hkClassMember* node, uint64_t val
 extern "C" Object* hkClassMember_getClassMemberTypeProperties(uint32_t code);
 extern "C" void hkString_memCpy(void* out, uint64_t value, int32_t size);
 
-int* hkClass_getDefault_hkTypedUnion(void* context, int* status, void* source, Output* out)
+int* hkClass_getDefault_hkTypedUnion(void* context, int* status, void* memberIndex, Output* out)
 {
     uint64_t value = 0;
-    hkClassMember* objectOut = 0;
+    hkClassMember* member = 0;
     int error = 0;
 
-    hkClass_retrieveMember(context, status, source, &value, &objectOut);
+    hkClass_retrieveMember(context, status, memberIndex, &value, &member);
 
     if (*status != error)
         return status;
 
-    hkClassMember* object = objectOut;
+    hkClassMember* object = member;
     uint8_t kind = object->m_type;
     if (kind == 0x14) {
         uint64_t result = hkClassMember_getClass(object);
@@ -798,9 +798,9 @@ struct hkClass {
 
 extern uint8_t s_defaultClassBuffer;
 
-void* hkClass::getDeclaredDefault(int index) {
+void* hkClass::getDeclaredDefault(int declaredIndex) {
     if (m_defaults != 0) {
-        int value = m_defaults[index];
+        int value = m_defaults[declaredIndex];
         if (value >= 0 || value == -2) {
             if (value == -2)
                 return &s_defaultClassBuffer;
@@ -960,23 +960,23 @@ struct State {
     uint32_t unk10;
 };
 
-extern "C" uint32_t hkClass_getSignature(hkClass* self, int flags)
+extern "C" uint32_t hkClass_getSignature(hkClass* self, int signatureFlags)
 {
-    uint8_t recurse = static_cast<uint8_t>(~flags) & 1;
-    State state;
-    state.unk08 = 0xffff0001U;
-    state.unk10 = 0xffffffffU;
-    state.vtable = &hkCrc32StreamWriter_vftable;
+    uint8_t recurse = static_cast<uint8_t>(~signatureFlags) & 1;
+    State crc;
+    crc.unk08 = 0xffff0001U;
+    crc.unk10 = 0xffffffffU;
+    crc.vtable = &hkCrc32StreamWriter_vftable;
     if (self != nullptr) {
         do {
-            hkClass_writeSignature(self, &state);
+            hkClass_writeSignature(self, &crc);
             if (recurse == 0) {
                 break;
             }
             self = static_cast<hkClass*>(hkClass_getParent(self));
         } while (self != nullptr);
     }
-    return ~state.unk10;
+    return ~crc.unk10;
 }
 }   // namespace ns_hkClass_getSignature
 
@@ -1138,14 +1138,14 @@ struct ScriptReference
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 
-void hkCrc32StreamWriter_operator_delete(ScriptReference* reference, uintptr_t fallbackIndex)
+void hkCrc32StreamWriter_operator_delete(ScriptReference* p, uintptr_t nbytes)
 {
-    const uint16_t index = reference->index;
+    const uint16_t index = p->index;
     if (index != UINT16_MAX)
-        fallbackIndex = index;
+        nbytes = index;
 
     ThreadScriptState* thread = static_cast<ThreadScriptState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    thread->dispatcher->Resolve(reference, static_cast<uint32_t>(fallbackIndex));
+    thread->dispatcher->Resolve(p, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkCrc32StreamWriter_operator_delete
 
@@ -1216,7 +1216,7 @@ struct hkCustomAttributes {
 
 int hkString_strCmp(uint64_t key, void* context);
 
-Entry*hkCustomAttributes::getAttribute(void* context) const
+Entry*hkCustomAttributes::getAttribute(void* id) const
 {
     int index = 0;
     if (m_numAttributes > 0)
@@ -1225,7 +1225,7 @@ Entry*hkCustomAttributes::getAttribute(void* context) const
         {
             uint64_t itemOffset = (uint64_t)index * sizeof(Entry);
             char* itemBase = (char*)m_attributes;
-            if (hkString_strCmp(*(uint64_t*)(itemBase + itemOffset), context) == 0)
+            if (hkString_strCmp(*(uint64_t*)(itemBase + itemOffset), id) == 0)
                 return (Entry*)((char*)&m_attributes[index] + 8);
             ++index;
         } while (index < m_numAttributes);
@@ -1249,11 +1249,11 @@ struct hkTypedUnion {
 };
 
 // src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer. Name unknown.
-void hkTypedUnion::setEnum(int value, void* extra)
+void hkTypedUnion::setEnum(int val, void* eklass)
 {
     m_type = 0x18;
-    m_elem_m_int32 = value;
-    m_elem_m_variant_m_class = extra;
+    m_elem_m_int32 = val;
+    m_elem_m_variant_m_class = eklass;
 }
 }   // namespace ns_hkTypedUnion_setEnum
 
@@ -1271,11 +1271,11 @@ struct hkTypedUnion {
 };
 
 // src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer. Name unknown.
-void hkTypedUnion::setObject(void* value, void* extra)
+void hkTypedUnion::setObject(void* orig, void* klass)
 {
     m_type = 0x14;
-    m_elem_m_int64 = value;
-    m_elem_m_variant_m_class = extra;
+    m_elem_m_int64 = orig;
+    m_elem_m_variant_m_class = klass;
 }
 }   // namespace ns_hkTypedUnion_setObject
 

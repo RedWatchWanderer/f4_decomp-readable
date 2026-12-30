@@ -277,10 +277,10 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
             if (PowerArmor_GetBatteryDepletedSound())
                 PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryDepletedSound());
         }
-        BSScrapArray<TESForm *> items(1, 8);
-        unsigned count = TESObjectREFR_GetKeywordItemCount(apActor, PowerArmor_GetBatteryKeyword(), 0, false, &items);
+        BSScrapArray<TESForm *> batteryList(1, 8);
+        unsigned count = TESObjectREFR_GetKeywordItemCount(apActor, PowerArmor_GetBatteryKeyword(), 0, false, &batteryList);
         if (count) {
-            const BGSInventoryItem *item = TESObjectREFR_GetInventoryItem(apActor, reinterpret_cast<TESBoundObject *>(items[0]));
+            const BGSInventoryItem *item = TESObjectREFR_GetInventoryItem(apActor, reinterpret_cast<TESBoundObject *>(batteryList[0]));
             if (item) {
                 const ExtraDataList *extra = BGSInventoryItem_GetExtraDataAt(item, 0);
                 float healthPerc = extra ? ExtraDataList_GetHealthPerc(extra) : -1.0f;

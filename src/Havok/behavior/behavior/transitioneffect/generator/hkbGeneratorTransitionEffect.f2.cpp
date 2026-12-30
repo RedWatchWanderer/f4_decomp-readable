@@ -379,17 +379,17 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext &context) {
     updateInternal(context);
   }
   if (m_toGeneratorState == 1) {
-    float blendIn, blendOut;
-    hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(*this, blendIn, blendOut);
+    float blendInDuration, blendOutDuration;
+    hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(*this, blendInDuration, blendOutDuration);
     bool done = false;
-    if (blendOut > 0.0f) {
+    if (blendOutDuration > 0.0f) {
       hkbGeneratorSyncInfo *toSync;
       if (m_toGenerator->isTransitionEffect())
         toSync = m_toGenerator->m_syncInfo;
       else
         toSync = static_cast<hkbGenerator *>(hkbBehaviorGraph_getNodeClone(rootBehavior, m_toGenerator))->m_syncInfo;
       if (toSync->m_duration != 0.0f && toSync->m_isCyclic && m_syncToGeneratorStartTime) {
-        const float localTime = hkMath::max2(0.0f, toSync->m_duration - blendOut);
+        const float localTime = hkMath::max2(0.0f, toSync->m_duration - blendOutDuration);
         if (localTime != 0.0f) {
           hkbBehaviorGraph_setActiveGeneratorLocalTime(rootBehavior, context, m_toGenerator, localTime);
           m_toGeneratorState = 3;

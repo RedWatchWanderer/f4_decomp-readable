@@ -59,13 +59,13 @@ public:
 
 // src: PC_PDB_2019 0x141c1dbf0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void NiFloatInterpolator::CopyMembers(NiFloatInterpolator* dest, NiCloningProcess& cloning)
+void NiFloatInterpolator::CopyMembers(NiFloatInterpolator* pkDest, NiCloningProcess& kCloning)
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
-    NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(dest, cloning);
-    dest->m_fFloatValue = this->m_fFloatValue;
-    dest->m_spFloatData = this->m_spFloatData;
-    dest->m_uiLastIdx = this->m_uiLastIdx;
+    NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(pkDest, kCloning);
+    pkDest->m_fFloatValue = this->m_fFloatValue;
+    pkDest->m_spFloatData = this->m_spFloatData;
+    pkDest->m_uiLastIdx = this->m_uiLastIdx;
 }
 }   // namespace ns_NiFloatInterpolator_CopyMembers
 
@@ -162,12 +162,12 @@ public:
     NiFloatData* data;
 };
 
-bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& stream)
+bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(stream))
+    if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(kStream))
         return false;
     if (data)
-        data->RegisterStreamables(stream);
+        data->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiFloatInterpolator_RegisterStreamables
@@ -216,12 +216,12 @@ struct NiFloatInterpolator {
 
 void NiKeyBasedInterpolator_SaveBinary(NiFloatInterpolator* interpolator, NiStream* stream);
 
-void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& stream)
+void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, &stream);
-    NiBinaryStream* output = stream.m_pkOstr;
+    NiKeyBasedInterpolator_SaveBinary(this, &kStream);
+    NiBinaryStream* output = kStream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(value));
-    stream.WriteInterpolatorData(keyframeData);
+    kStream.WriteInterpolatorData(keyframeData);
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary
 
@@ -324,12 +324,12 @@ public:
 };
 
 // Constructs the interpolator over a float key set, holding a reference to it.
-NiFloatInterpolator* NiFloatInterpolator::NiFloatInterpolator_ctor_NiFloatData(NiFloatData* data)
+NiFloatInterpolator* NiFloatInterpolator::NiFloatInterpolator_ctor_NiFloatData(NiFloatData* pkFloatData)
 {
     NiKeyBasedInterpolator_ctor();
     vtable = NiFloatInterpolator_vftable;
     value = NiInterpolator_INVALID_FLOAT;
-    floatData.Set(data);
+    floatData.Set(pkFloatData);
     lastIndex = 0;
     return this;
 }
@@ -352,11 +352,11 @@ struct NiFloatInterpolator
 extern void* NiFloatInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-NiFloatInterpolator* NiFloatInterpolator_ctor_float(NiFloatInterpolator* apThis, float afArg1)
+NiFloatInterpolator* NiFloatInterpolator_ctor_float(NiFloatInterpolator* apThis, float fPoseValue)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiFloatInterpolator_vftable;
-	apThis->m_fFloatValue = afArg1;
+	apThis->m_fFloatValue = fPoseValue;
 	apThis->m_spFloatData = 0;
 	apThis->m_uiLastIdx = 0;
 	return apThis;
@@ -438,7 +438,7 @@ public:
     NiFloatData* data;
 };
 
-uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyCount(uint16_t channel) const
+uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyCount(uint16_t usChannel) const
 {
     if (data == NULL)
         return 0;
@@ -475,7 +475,7 @@ public:
     NiFloatData* data;
 };
 
-uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t channel) const
+uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t usChannel) const
 {
     if (data == NULL)
         return 0;
@@ -519,7 +519,7 @@ public:
     NiFloatData* data;
 };
 
-void* NiFloatInterpolator::NiFloatInterpolator_GetKeyArray(uint16_t channel) const
+void* NiFloatInterpolator::NiFloatInterpolator_GetKeyArray(uint16_t usChannel) const
 {
     if (data == NULL)
         return NULL;
@@ -556,7 +556,7 @@ public:
     NiFloatData* data;
 };
 
-uint8_t NiFloatInterpolator::NiFloatInterpolator_GetKeyStride(uint16_t channel) const
+uint8_t NiFloatInterpolator::NiFloatInterpolator_GetKeyStride(uint16_t usChannel) const
 {
     if (data == NULL)
         return 0;
@@ -587,10 +587,10 @@ public:
     NiFloatData* data;
 };
 
-void NiFloatInterpolator::NiFloatInterpolator_GuaranteeTimeRange(float start, float end)
+void NiFloatInterpolator::NiFloatInterpolator_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
     if (data)
-        NiFloatData_GuaranteeKeysAtStartAndEnd(data, start, end);
+        NiFloatData_GuaranteeKeysAtStartAndEnd(data, fStartTime, fEndTime);
 }
 }   // namespace ns_NiFloatInterpolator_GuaranteeTimeRange
 
@@ -813,14 +813,14 @@ struct NiFloatInterpolator
     void SetFloatData(NiFloatData* object);
 };
 
-void NiFloatInterpolator::SetFloatData(NiFloatData* object)
+void NiFloatInterpolator::SetFloatData(NiFloatData* pkFloatData)
 {
     NiFloatData* oldObject = m_spFloatData;
-    if (oldObject != object)
+    if (oldObject != pkFloatData)
     {
-        if (object != NULL)
-            _InterlockedIncrement(&object->m_uiRefCount);
-        m_spFloatData = object;
+        if (pkFloatData != NULL)
+            _InterlockedIncrement(&pkFloatData->m_uiRefCount);
+        m_spFloatData = pkFloatData;
         if (oldObject != NULL)
         {
             if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)

@@ -752,10 +752,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbEventsFromRangeModifier_operator_new(unsigned long long value)
+void hkbEventsFromRangeModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbEventsFromRangeModifier_operator_new
 
@@ -927,10 +927,10 @@ struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 1);
+    if ((capacityAndFlags & 0x3fffffff) < n)
+        return hkArrayUtil::_reserve(alloc, this, n, 1);
     return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hkBool_reserveExactly
@@ -1010,9 +1010,9 @@ public:
 
 // src: PC_PDB_2019 0x141ed4da0
 template <>
-hkResult hkArray<hkBool, hkContainerHeapAllocator>::reserveExactly(int n) {
-    if (this->getCapacity() < n)
-        return hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(hkBool));
+hkResult hkArray<hkBool, hkContainerHeapAllocator>::reserveExactly(int size) {
+    if (this->getCapacity() < size)
+        return hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, size, sizeof(hkBool));
     return hkResult(0);
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_reserveExactly
@@ -1038,13 +1038,13 @@ public:
 
 // src: PC_PDB_2019 0x141ed4df0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkbEventsFromRangeModifier

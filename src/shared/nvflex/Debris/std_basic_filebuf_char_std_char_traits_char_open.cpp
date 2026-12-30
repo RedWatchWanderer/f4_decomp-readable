@@ -44,10 +44,10 @@ namespace std
 // src: PC_PDB_2019 0x140262ed0
 template <>
 std::basic_filebuf<char, std::char_traits<char> >* std::basic_filebuf<char, std::char_traits<char> >::open(
-    const char* filename, ios_base::openmode mode, int protection)
+    const char* _Filename, ios_base::openmode _Mode, int _Prot)
 {
     _Filet* file;
-    if (_Myfile != 0 || (file = std::_Fiopen(filename, mode, protection)) == 0)
+    if (_Myfile != 0 || (file = std::_Fiopen(_Filename, _Mode, _Prot)) == 0)
         return 0;
 
     _Closef = true;

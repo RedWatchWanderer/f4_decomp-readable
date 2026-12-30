@@ -2219,7 +2219,7 @@ public:
     uint32_t count;
 };
 
-BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObject(const QuestChangedFunctor& functor)
+BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObject(const QuestChangedFunctor& aFunctor)
 {
     Page* page = firstPage;
     uint32_t remaining = count;
@@ -2228,22 +2228,22 @@ BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObje
     while (remaining) {
         PipboyObject* object = *current;
         --remaining;
-        switch (functor.event->ChangeType) {
+        switch (aFunctor.event->ChangeType) {
         case 0: {
             PipboyValue* value = 0;
             object->GetMember(PipboyQuestData_ActiveKeySC, value);
-            static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(functor.event->pQuest->GetActive());
+            static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(aFunctor.event->pQuest->GetActive());
             break;
         }
         case 1:
-            if (functor.event->pQuest->GetFlag(1)) {
+            if (aFunctor.event->pQuest->GetFlag(1)) {
                 PipboyValue* value = 0;
                 object->GetMember(PipboyQuestData_EnableKeySC, value);
                 static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(false);
             }
             break;
         case 2: {
-            TESQuest* quest = functor.event->pQuest;
+            TESQuest* quest = aFunctor.event->pQuest;
             if (!quest || quest->questType != 6) {
                 BSStringT<char, -1, DynamicMemoryManagementPol> text;
                 quest->GetCurrentJournalText(text);

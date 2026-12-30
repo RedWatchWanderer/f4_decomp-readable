@@ -73,27 +73,27 @@ static inline IPathBuilderTracker* GetTracker(BSPathBuilder* builder)
 bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
 {
     Functor functor;
-    SegmentArray array;
+    SegmentArray segments;
 
-    array.allocator.pScrapHeap = 0;
-    array.allocator.pBuffer = 0;
-    array.allocator.uiAllocSize = 0;
-    BSTArrayBase_ctor(&array.base);
+    segments.allocator.pScrapHeap = 0;
+    segments.allocator.pBuffer = 0;
+    segments.allocator.uiAllocSize = 0;
+    BSTArrayBase_ctor(&segments.base);
     functor.unk00 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    BSScrapArrayAllocator* allocatorSlot = &array.allocator;
-    array.base.size = 0;
+    BSScrapArrayAllocator* allocatorSlot = &segments.allocator;
+    segments.base.size = 0;
     functor.allocator = allocatorSlot;
-    BSTArrayBase_InitialReserve(&array.base, functor, 0, 12);
+    BSTArrayBase_InitialReserve(&segments.base, functor, 0, 12);
 
     bool result;
-    if (!BSPathBuilder_FindVirtualNodeSegments(this, &array))
+    if (!BSPathBuilder_FindVirtualNodeSegments(this, &segments))
         goto failure;
 
     {
         bool detailed = (spRequest->flagBA >> 1) & 1;
-        for (uint32_t index = 0; index < array.base.size; ++index)
+        for (uint32_t index = 0; index < segments.base.size; ++index)
         {
-            VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(array.allocator.pBuffer);
+            VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(segments.allocator.pBuffer);
             VirtualNodeSegment* segment = &data[index];
             if (segment->flag == 0)
                 goto straightPath;
@@ -134,11 +134,11 @@ failure:
     result = false;
 
 cleanup:
-    if (array.allocator.pBuffer)
+    if (segments.allocator.pBuffer)
     {
-        BSScrapArrayAllocator_Deallocate(&array.allocator);
-        array.base.size = 0;
+        BSScrapArrayAllocator_Deallocate(&segments.allocator);
+        segments.base.size = 0;
     }
-    BSTArrayBase_dtor(&array.base);
+    BSTArrayBase_dtor(&segments.base);
     return result;
 }

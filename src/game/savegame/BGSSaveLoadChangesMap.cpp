@@ -567,10 +567,10 @@ namespace ns_BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call
@@ -581,9 +581,9 @@ namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSaveLoadChangesMap_lambda_77f284c4_operator_call(void*, void** handle)
+bool BGSSaveLoadChangesMap_lambda_77f284c4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_operator_call
@@ -672,19 +672,19 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_uint_BGSFormChanges(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
+void BSTScatterTableBase_KillTable_uint_BGSFormChanges(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
         uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
-                fn(table, table + 8);
+                aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
             }
             table += 32;
         }
-        if (freeTable) {
+        if (abFreeMemory) {
             HeapFree(*reinterpret_cast<void**>(self + 0x20));
             *reinterpret_cast<uint32_t*>(self + 4) = 0;
             *reinterpret_cast<void**>(self + 0x20) = nullptr;
@@ -726,7 +726,7 @@ struct BlockTable
 };
 
 // Releases every slot's block and optionally frees the slot array.  src: reasoned name
-void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* self, void* pUnused, bool bFreeSlots)
+void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* self, void* aFunctor, bool abFreeMemory)
 {
     if (self->m_pSlots != NULL)
     {
@@ -747,7 +747,7 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
             ++pSlot;
         }
 
-        if (bFreeSlots)
+        if (abFreeMemory)
         {
             void* pSlots = self->m_pSlots;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -783,12 +783,12 @@ bool BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(Object*
 void BSTScatterTableBase_Rehash_uint_BGSFormChanges(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_uint_BGSFormChanges(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel
@@ -858,10 +858,10 @@ inline void ReleaseAllocation(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
 }
 
-void DeleteFormChangesBufferFunctor_operator_call(ReleaseContext* context, const ReleaseEvent* event, OwnedBuffer* buffer)
+void DeleteFormChangesBufferFunctor_operator_call(ReleaseContext* context, const ReleaseEvent* event, OwnedBuffer* arChanges)
 {
-    ReleaseAllocation(buffer->allocation);
-    buffer->allocation = 0;
+    ReleaseAllocation(arChanges->allocation);
+    arChanges->allocation = 0;
 }
 }   // namespace ns_DeleteFormChangesBufferFunctor_operator_call
 
@@ -905,13 +905,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSFormChanges(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSFormChanges(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSFormChanges
 
@@ -985,10 +985,10 @@ struct BGSFormChanges {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* puiHash, uint32_t uiKey, uint32_t uiSeed);
 
 // Looks the key up and copies its two payload pointers out.  src: reasoned name
-bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32_t* pKey, BGSFormChanges* pOut)
+bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32_t* aKey, BGSFormChanges* aValue)
 {
     uint32_t uiHash;
-    BSCRC32_GenerateCRC_2(&uiHash, *pKey, 0);
+    BSCRC32_GenerateCRC_2(&uiHash, *aKey, 0);
 
     HashEntry* pFound = NULL;
     HashEntry* pData = pTable->m_pData;
@@ -999,7 +999,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32
         {
             while (pEntry != NULL)
             {
-                if (pEntry->m_uiKey == *pKey)
+                if (pEntry->m_uiKey == *aKey)
                 {
                     pFound = pEntry;
                     break;
@@ -1017,8 +1017,8 @@ bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32
     bool bFound = pFound != NULL;
     if (bFound)
     {
-        pOut->m_pValue0 = pFound->m_pValue0;
-        pOut->UnloadedFormBuffer = pFound->m_pValue1;
+        aValue->m_pValue0 = pFound->m_pValue0;
+        aValue->UnloadedFormBuffer = pFound->m_pValue1;
     }
     return bFound;
 }
@@ -1036,13 +1036,13 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(Table* t, Entry* apTable) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &entries[t->cursor];
+            Entry* e = &apTable[t->cursor];
             if (!e->next) {
                 found = e;
             }
@@ -1061,13 +1061,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -1081,13 +1081,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -1110,12 +1110,12 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSFormChanges(char* apThis, Entry20* apEntries)
+void BSTScatterTableKernel_InitializeTable_BGSFormChanges(char* apThis, Entry20* apTable)
 {
-	if (!apEntries)
+	if (!apTable)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
-		apEntries->pD = 0;
+	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apTable)
+		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges
 
@@ -1338,13 +1338,13 @@ struct Owner
 
 	void BSTHashMapBase_RemoveAt_BGSFormChanges(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_BGSFormChanges(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_BGSFormChanges(const uint32_t& aKey, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BGSFormChanges
 
@@ -1360,11 +1360,11 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSFormChanges(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSFormChanges(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSFormChanges
 
@@ -1387,13 +1387,13 @@ struct Table
 	void BSTScatterTableBase_RemoveAtImpl_BGSFormChanges(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_BGSFormChanges(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_BGSFormChanges(const uint32_t& aKey, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSFormChanges
 
@@ -1434,12 +1434,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -1449,7 +1449,7 @@ bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(Set
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -1458,7 +1458,7 @@ bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(Set
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;

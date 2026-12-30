@@ -18,11 +18,11 @@ void finishLoadedObjecthkbSenseHandleModifierRange() {
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifierRange {
 // src: PC_PDB_2019 0x141de6e30
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 }   // namespace ns_cleanupLoadedObjecthkbSenseHandleModifierRange
 
@@ -32,10 +32,10 @@ namespace ns_finishLoadedObjecthkbSenseHandleModifier {
 
 void hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbSenseHandleModifier(void* apThis)
+void finishLoadedObjecthkbSenseHandleModifier(void* p)
 {
-	if (apThis)
-		hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbSenseHandleModifier
 
@@ -50,9 +50,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSenseHandleModifier(Object* apArg1)
+void cleanupLoadedObjecthkbSenseHandleModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSenseHandleModifier
 
@@ -124,13 +124,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbSenseHandleModifier_Range_operator_delete(int64_t argument1)
+void hkbSenseHandleModifier_Range_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }

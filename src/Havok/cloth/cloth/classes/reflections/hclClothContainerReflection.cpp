@@ -12,10 +12,10 @@ namespace ns_finishLoadedObjecthclClothContainer {
 
 void hclClothContainer_ctor(void* apThis);
 
-void finishLoadedObjecthclClothContainer(void* apThis)
+void finishLoadedObjecthclClothContainer(void* p)
 {
-	if (apThis)
-		hclClothContainer_ctor(apThis);
+	if (p)
+		hclClothContainer_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthclClothContainer
 
@@ -30,9 +30,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclClothContainer(Object* apArg1)
+void cleanupLoadedObjecthclClothContainer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclClothContainer
 
@@ -49,9 +49,9 @@ void hclClothContainer_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehclClothContainer()
 {
-    Result result;
-    hclClothContainer_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hclClothContainer_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehclClothContainer
 

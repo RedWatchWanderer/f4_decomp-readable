@@ -166,8 +166,8 @@ SoundManager* BSAudioManager_QInstance();
 bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, BSISoundDescriptor* descriptor,
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* handle, BGSSoundDescriptorForm* definition, float volume,
-    uint32_t flags, const WeaponInstanceView& weapon)
+bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
+    uint32_t auiFlags, const WeaponInstanceView& weapon)
 {
     const WeaponInstance* instance = weapon.instance;
     const Weapon* baseWeapon = weapon.weapon;
@@ -175,9 +175,9 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* handle, BGSSoun
     if (!uiAutoWeaponSoundDefKey)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", 0, 0);
 
-    const ExtraResolutionData parameter = { uiAutoWeaponSoundDefKey, &rate };
-    BSISoundDescriptor* descriptor = definition ? &definition->descriptor : 0;
-    return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), handle, descriptor, volume, flags, &parameter);
+    const ExtraResolutionData resData = { uiAutoWeaponSoundDefKey, &rate };
+    BSISoundDescriptor* descriptor = arDescriptor ? &arDescriptor->descriptor : 0;
+    return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
 
@@ -298,9 +298,9 @@ public:
     Child* child;     // 0x18
 };
 
-bool Owner::Check(void* arg, uint32_t depth)
+bool Owner::Check(void* apFormToLookFor, uint32_t auiRecursionLimit)
 {
-    if (child && depth && child->BGSSoundDescriptorForm_HasChildForm(arg, depth - 1))
+    if (child && auiRecursionLimit && child->BGSSoundDescriptorForm_HasChildForm(apFormToLookFor, auiRecursionLimit - 1))
         return true;
     return false;
 }
@@ -437,11 +437,11 @@ struct BGSAutoWeaponSoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, SoundArg* arg, void* apData)
+bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, SoundArg* arResolutionA, void* apData)
 {
-    BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arg, 1);
+    BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
-    void* field8 = arg->m_pField8;
+    void* field8 = arResolutionA->m_pField8;
     return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_DoMultiResolve
@@ -605,19 +605,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(table, entries);
@@ -626,7 +626,7 @@ bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(HashTable* table, HashEnt
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -634,7 +634,7 @@ bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(HashTable* table, HashEnt
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -671,10 +671,10 @@ struct HashMap
 };
 
 // Inserts the key, growing the table until the insert succeeds.
-void HashMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef(const uint32_t* key, MapValue* value, void* extra)
+void HashMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef(const uint32_t* aKey, MapValue* aValue, void* arPreviousValue)
 {
-    uint32_t hash = Hash(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(entries, hash, key, value, extra))
+    uint32_t hash = Hash(*aKey);
+    while (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSSoundDescriptor();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef
@@ -736,9 +736,9 @@ typedef AutoRegisterCreator<BGSAutoWeaponSoundDef, BSTCreateFactoryManager<uint3
 
 // Constructs the creator for automatic-weapon sound descriptors and registers it under key.
 template <>
-AutoWeaponSoundCreator* AutoWeaponSoundCreator::AutoRegisterCreator_ctor_BGSAutoWeaponSoundDef(const uint32_t& key)
+AutoWeaponSoundCreator* AutoWeaponSoundCreator::AutoRegisterCreator_ctor_BGSAutoWeaponSoundDef(const uint32_t& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSAutoWeaponSoundDef
@@ -787,9 +787,9 @@ typedef AutoRegisterFactory<
 > AutoWeaponSoundFactory;
 
 template <>
-AutoWeaponSoundFactory* AutoWeaponSoundFactory::AutoRegisterFactory_ctor_BGSAutoWeaponSoundDef(const uint32_t& key)
+AutoWeaponSoundFactory* AutoWeaponSoundFactory::AutoRegisterFactory_ctor_BGSAutoWeaponSoundDef(const uint32_t& aIdentifier)
 {
-    this->AutoWeaponSoundFactory::AutoRegisterFactory(key);
+    this->AutoWeaponSoundFactory::AutoRegisterFactory(aIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAutoWeaponSoundDef
@@ -1439,13 +1439,13 @@ struct BGSAutoWeaponSoundDef_RateOfFireDataArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSAutoWeaponSoundDef_RateOfFireDataArray::Add(const RateOfFireData& item)
+uint32_t BGSAutoWeaponSoundDef_RateOfFireDataArray::Add(const RateOfFireData& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RateOfFireData));
     if (index != (uint32_t)-1) {
-        new (&static_cast<RateOfFireData*>(data)[index]) RateOfFireData(item);
+        new (&static_cast<RateOfFireData*>(data)[index]) RateOfFireData(aValue);
     }
     return index;
 }
@@ -1479,10 +1479,10 @@ struct BGSAutoWeaponSoundDef_RateOfFireDataArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSAutoWeaponSoundDef_RateOfFireDataArray::Clear(bool freeMemory)
+void BGSAutoWeaponSoundDef_RateOfFireDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1538,14 +1538,14 @@ struct ElementArray : BSScrapArrayAllocator {
     void BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Clear(bool deallocate);
 };
 
-void ElementArray::BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Clear(bool deallocate)
+void ElementArray::BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     Element* e = entries;
     if (e) {
         uint32_t count = base.size;
         for (uint32_t i = 0; i < count; ++i)
             e[i].Destroy();
-        if (deallocate)
+        if (abFreeMemory)
             Deallocate();
         base.size = 0;
     }
@@ -1579,10 +1579,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 20
 };
 
-void SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -1662,10 +1662,10 @@ struct ResolutionArray
     void BSTArray_ConstructDefaultItems_BSISoundDescriptor(uint32_t a_start, uint32_t a_count);
 };
 
-void ResolutionArray::BSTArray_ConstructDefaultItems_BSISoundDescriptor(uint32_t a_start, uint32_t a_count)
+void ResolutionArray::BSTArray_ConstructDefaultItems_BSISoundDescriptor(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Resolution* entry = &m_data[a_start];
-    for (uint32_t i = 0; i < a_count; ++i, ++entry)
+    Resolution* entry = &m_data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++entry)
     {
         if (entry != 0)
             entry->Init();
@@ -1750,9 +1750,9 @@ struct BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor> {
 };
 
 // src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(BGSSoundDescriptor* object)
+void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(BGSSoundDescriptor* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Destroy
 
@@ -1839,15 +1839,15 @@ struct UintIBSTCreatorBGSSoundDescriptorEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorBGSSoundDescriptorEntry* UintIBSTCreatorBGSSoundDescriptorEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(UintIBSTCreatorBGSSoundDescriptorEntry* entries)
+UintIBSTCreatorBGSSoundDescriptorEntry* UintIBSTCreatorBGSSoundDescriptorEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(UintIBSTCreatorBGSSoundDescriptorEntry* apTable)
 {
     UintIBSTCreatorBGSSoundDescriptorEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1982,9 +1982,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BGSSoundDescriptor(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BGSSoundDescriptor(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BGSSoundDescriptor
@@ -2040,11 +2040,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSAutoWeaponSoundDef(uint32_t count)
+void Array::BSTArray_SetAllocSize_BGSAutoWeaponSoundDef(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BGSAutoWeaponSoundDef
 
@@ -2064,13 +2064,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(Scatte
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2080,7 +2080,7 @@ bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(ScatterTable* table, Sc
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2089,7 +2089,7 @@ bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(ScatterTable* table, Sc
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2114,17 +2114,17 @@ extern bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(Unk* self, void* f
                           void* result);
 extern void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Unk* self);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(Unk* self, uint32_t* value, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(Unk* self, uint32_t* aKey, void* aValue)
 {
     uint32_t key;
     uint8_t result;
 
-    BSCRC32_GenerateCRC_2(&key, *value, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t id = key;
-    if (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(self, self->field_d8, id, value, extra, &result)) {
+    if (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(self, self->field_d8, id, aKey, aValue, &result)) {
         do {
             BSTScatterTableBase_Rehash_BGSSoundDescriptor(self);
-        } while (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(self, self->field_d8, id, value, extra, &result));
+        } while (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(self, self->field_d8, id, aKey, aValue, &result));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2
@@ -2179,10 +2179,10 @@ extern "C" bool BSScrapArrayAllocator_Reallocate(bst_ss::ScrapAlloc* alloc, uint
 extern "C" void BSTArray_ConstructDefaultItems_BSISoundDescriptor(bst_ss::Arr* self, uint32_t startIdx, uint32_t count);
 extern "C" void BSTArray_DestructItems_BSISoundDescriptor(bst_ss::Arr* self, uint32_t startIdx, uint32_t count);
 
-extern "C" bool BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(bst_ss::Arr* self, uint32_t newSize) {
+extern "C" bool BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(bst_ss::Arr* self, uint32_t aiNewSize) {
     using namespace bst_ss;
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         Elem* p = static_cast<Elem*>(self->alloc.data);
         if (p) {
             uint32_t cnt = self->base.size;
@@ -2191,27 +2191,27 @@ extern "C" bool BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Set
             }
             self->base.size = 0;
         }
-    } else if (newSize == self->base.size) {
+    } else if (aiNewSize == self->base.size) {
         ok = true;
     } else {
         uint32_t oldSize = self->base.size;
-        if (newSize > self->alloc.capacity) {
+        if (aiNewSize > self->alloc.capacity) {
             if (self->alloc.capacity == 0) {
-                ok = BSScrapArrayAllocator_Allocate(&self->alloc, newSize, 0x58);
+                ok = BSScrapArrayAllocator_Allocate(&self->alloc, aiNewSize, 0x58);
             } else {
-                ok = BSScrapArrayAllocator_Reallocate(&self->alloc, newSize, oldSize, 0, 0, 0x58);
+                ok = BSScrapArrayAllocator_Reallocate(&self->alloc, aiNewSize, oldSize, 0, 0, 0x58);
             }
             if (ok) {
-                BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, self->base.size, newSize - self->base.size);
+                BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, self->base.size, aiNewSize - self->base.size);
             }
-        } else if (newSize < oldSize) {
-            BSTArray_DestructItems_BSISoundDescriptor(self, newSize, oldSize - newSize);
+        } else if (aiNewSize < oldSize) {
+            BSTArray_DestructItems_BSISoundDescriptor(self, aiNewSize, oldSize - aiNewSize);
         } else {
-            BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, oldSize, newSize - oldSize);
+            BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, oldSize, aiNewSize - oldSize);
         }
     }
     if (ok) {
-        self->base.size = newSize;
+        self->base.size = aiNewSize;
     }
     return ok;
 }

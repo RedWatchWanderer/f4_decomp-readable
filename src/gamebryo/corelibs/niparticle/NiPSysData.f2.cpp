@@ -25,19 +25,19 @@ struct NiPSysData
 
 bool NiParticlesData_IsEqual(NiPSysData* self, NiPSysData* other);
 
-bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* other)
+bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* pkObject)
 {
-	if (!NiParticlesData_IsEqual(self, other))
+	if (!NiParticlesData_IsEqual(self, pkObject))
 		return false;
-	if (self->rotationSpeeds && !other->rotationSpeeds || !self->rotationSpeeds && other->rotationSpeeds)
+	if (self->rotationSpeeds && !pkObject->rotationSpeeds || !self->rotationSpeeds && pkObject->rotationSpeeds)
 		return false;
 	for (uint16_t i = 0; i < self->vertexCount; ++i) {
-		if (!NiParticleInfo_IsEqual(&self->particleInfo[i], &other->particleInfo[i]))
+		if (!NiParticleInfo_IsEqual(&self->particleInfo[i], &pkObject->particleInfo[i]))
 			return false;
-		if (self->rotationSpeeds && self->rotationSpeeds[i] != other->rotationSpeeds[i])
+		if (self->rotationSpeeds && self->rotationSpeeds[i] != pkObject->rotationSpeeds[i])
 			return false;
 	}
-	if (self->maxAdded != other->maxAdded || self->numAdded != other->numAdded)
+	if (self->maxAdded != pkObject->maxAdded || self->numAdded != pkObject->numAdded)
 		return false;
 	return true;
 }

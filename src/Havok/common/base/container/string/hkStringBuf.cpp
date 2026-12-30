@@ -21,17 +21,17 @@ uint32_t hkString_strLen(const void*);
 void hkStringBuf_setLength(hkStringBuf* str, int length);
 void hkString_memCpy(char* dest, const void* source, int length);
 
-hkStringBuf* hkStringBuf_ctor_char(hkStringBuf* str, const void* source)
+hkStringBuf* hkStringBuf_ctor_char(hkStringBuf* str, const void* s)
 {
     str->m_string_m_data = str->inlineBuffer;
     str->m_string_m_size = 0;
     str->m_string_m_capacityAndFlags = 0x80000080;
 
-    if (source != 0)
+    if (s != 0)
     {
-        int length = hkString_strLen(source);
+        int length = hkString_strLen(s);
         hkStringBuf_setLength(str, length);
-        hkString_memCpy(str->m_string_m_data, source, length);
+        hkString_memCpy(str->m_string_m_data, s, length);
     }
     else
     {
@@ -53,12 +53,12 @@ struct hkStringBuf {
 
 void hkStringBuf_operator_assign_char(hkStringBuf* self, uint64_t flags);
 
-hkStringBuf* hkStringBuf_ctor_hkStringPtr(hkStringBuf* self, uint64_t* source)
+hkStringBuf* hkStringBuf_ctor_hkStringPtr(hkStringBuf* self, uint64_t* s)
 {
     self->m_string_m_data = self + 1;
     self->m_string_m_size = 0;
     self->m_string_m_capacityAndFlags = 0x80000080;
-    uint64_t flags = *source & 0xfffffffffffffffe;
+    uint64_t flags = *s & 0xfffffffffffffffe;
     hkStringBuf_operator_assign_char(self, flags);
     return self;
 }
@@ -105,7 +105,7 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 void* hkArrayUtil_reserve(void*, void*, hkStringBuf*, int, int);
 void* hkString_memCpy(void*, void*, int);
 
-hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* apArg2, int apArg3)
+hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int apArg3)
 {
     int tmp;
     apArg1->m_string_m_size = 0;
@@ -117,7 +117,7 @@ hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* apArg2, int apArg3)
     }
     (&apArg1->m_string_m_size)[0] = apArg3 + 1;
     ((unsigned char*)apArg1->m_string_m_data)[(__int64)apArg3] = 0;
-    hkString_memCpy(apArg1->m_string_m_data, apArg2, apArg3);
+    hkString_memCpy(apArg1->m_string_m_data, b, apArg3);
     return apArg1;
 }
 }   // namespace ns_hkStringBuf_ctor_int
@@ -147,13 +147,13 @@ struct AllocatorVtbl
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 
-hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* source)
+hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* s)
 {
     dest->m_string_m_data = (char*)(dest + 1);
     dest->m_string_m_size = 0;
     dest->m_string_m_capacityAndFlags = 0x80000080;
 
-    int length = source->length;
+    int length = s->length;
     if (length > 0x80)
     {
         int requested = length;
@@ -161,9 +161,9 @@ hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* source)
         dest->m_string_m_capacityAndFlags = requested;
     }
 
-    int count = source->length;
+    int count = s->length;
     dest->m_string_m_size = count;
-    char* src = source->data;
+    char* src = s->data;
     char* dst = dest->m_string_m_data;
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
@@ -189,24 +189,24 @@ struct hkStringBuf : hkString {
 };
 
 // src: PDB 1.10.155 (hkStringBuf::operator=)
-hkStringBuf* hkStringBuf_operator_assign(hkStringBuf* self, const hkString* rhs)
+hkStringBuf* hkStringBuf_operator_assign(hkStringBuf* self, const hkString* s)
 {
     hkMemoryAllocator* const allocator = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;
     const int capacityAndFlags = self->m_capacityAndFlags;
-    if ((capacityAndFlags & 0x3fffffff) < rhs->m_size) {
+    if ((capacityAndFlags & 0x3fffffff) < s->m_size) {
         if (capacityAndFlags >= 0) {
             allocator->bufFree(self->m_string, capacityAndFlags & 0x3fffffff);
         }
-        int newCapacity = rhs->m_size;
+        int newCapacity = s->m_size;
         self->m_string = (char*)allocator->bufAlloc(newCapacity);
         self->m_capacityAndFlags = newCapacity;
     }
 
-    const int size = rhs->m_size;
+    const int size = s->m_size;
     self->m_size = size;
 
     char* dst = self->m_string;
-    const char* src = rhs->m_string;
+    const char* src = s->m_string;
     for (int i = 0; i < size; ++i) {
         dst[i] = src[i];
     }
@@ -232,13 +232,13 @@ struct Object {
     int32_t flags;
 };
 
-Object* hkStringBuf_operator_assign_char(Object* object, void* argument)
+Object* hkStringBuf_operator_assign_char(Object* object, void* s)
 {
-    if (argument != 0)
+    if (s != 0)
     {
-        uint32_t index = hkString_strLen(argument);
+        uint32_t index = hkString_strLen(s);
         hkStringBuf_setLength((String*)object, index);
-        hkString_memCpy((char*)object->buffer, argument, index);
+        hkString_memCpy((char*)object->buffer, s, index);
     }
     else
     {
@@ -283,9 +283,9 @@ struct hkStringBuf
 
 void* hkString_strStr(char* ptr);
 
-int hkStringBuf::indexOf(int unused, int offset)
+int hkStringBuf::indexOf(int s, int startIndex)
 {
-    char* result = (char*)hkString_strStr(m_string_m_data + offset);
+    char* result = (char*)hkString_strStr(m_string_m_data + startIndex);
     if (result != 0)
         return (int)(result - m_string_m_data);
     return -1;
@@ -550,9 +550,9 @@ static inline int lower(char c)
     return (int)(int8_t)c;
 }
 
-int hkStringBuf::endsWithCase(const char* text)
+int hkStringBuf::endsWithCase(const char* s)
 {
-    int start = hkString_strLen(text);
+    int start = hkString_strLen(s);
     int length = m_string_m_size;
     if (start > length - 1)
         return 0;
@@ -563,7 +563,7 @@ int hkStringBuf::endsWithCase(const char* text)
 
     for (int64_t i = 0; i < limit; ++i)
     {
-        if ((char)lower(m_string_m_data[skip + i]) != (char)lower(text[i]))
+        if ((char)lower(m_string_m_data[skip + i]) != (char)lower(s[i]))
             return 0;
     }
     return 1;
@@ -759,12 +759,12 @@ struct Context
     uint32_t count;
 };
 
-void* hkStringBuf_operator_add_assign(Context* self, const void* key)
+void* hkStringBuf_operator_add_assign(Context* self, const void* other)
 {
-    if (key != 0)
+    if (other != 0)
     {
-        uint32_t hint = hkString_strLen(key);
-        hkArrayBase_char_insertAt(self, &hkContainerTempAllocator_s_alloc, self->count - 1, key, hint);
+        uint32_t hint = hkString_strLen(other);
+        hkArrayBase_char_insertAt(self, &hkContainerTempAllocator_s_alloc, self->count - 1, other, hint);
     }
     return self;
 }
@@ -855,11 +855,11 @@ private:
 };
 
 // Cuts the length back by the given number of characters, never below the terminator.
-void hkStringBuf::chompEnd(int aNumChars)
+void hkStringBuf::chompEnd(int n)
 {
-    if (aNumChars > 0)
+    if (n > 0)
     {
-        int iNewLength = m_string.getSize() - aNumChars - 1;
+        int iNewLength = m_string.getSize() - n - 1;
         setLength(iNewLength < 0 ? 0 : iNewLength);
     }
 }
@@ -1350,19 +1350,19 @@ struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
     hkArrayStub &hkArray_char_hkContainerTempAllocator_operator_assign(const hkArrayStub &other);
 };
-hkArrayStub &hkArrayStub::hkArray_char_hkContainerTempAllocator_operator_assign(const hkArrayStub &other)
+hkArrayStub &hkArrayStub::hkArray_char_hkContainerTempAllocator_operator_assign(const hkArrayStub &a)
 {
-    if ((capacityAndFlags & 0x3fffffff) < other.size) {
+    if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
             static_cast<hkMemoryAllocatorStub &>(hkContainerTempAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
-        int bytes = other.size;
+        int bytes = a.size;
         data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerTempAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
-    int n = other.size;
+    int n = a.size;
     size = n;
     char *dst = data;
-    const char *src = other.data;
+    const char *src = a.data;
     for (int i = 0; i < n; i++)
         dst[i] = src[i];
     return *this;
@@ -1494,14 +1494,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_char_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_char_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1524,9 +1524,9 @@ public:
 };
 
 template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
 {
-	_spliceInto(alloc, i, 0, t, count);
+	_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 
 template void hkArrayBase<char>::_insertAt(hkMemoryAllocator& alloc, int i, char const* t, int count);
@@ -1958,9 +1958,9 @@ public:
 };
 
 template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
+void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 {
-	_insertAt(hkContainerTempAllocator_s_alloc, i, t, count);
+	_insertAt(hkContainerTempAllocator_s_alloc, i, a, numElems);
 }
 
 template void hkArray<char, hkContainerTempAllocator>::insertAt(int i, char const* t, int count);
@@ -2097,11 +2097,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

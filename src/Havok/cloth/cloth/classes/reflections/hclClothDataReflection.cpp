@@ -69,10 +69,10 @@ struct Obj
 
 uint64_t getVtablehclClothData()
 {
-    Obj o;
-    o.vtablePtr = (uint64_t)hclClothData_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&o.pad[8], 0);
-    return o.vtablePtr;
+    Obj u;
+    u.vtablePtr = (uint64_t)hclClothData_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.pad[8], 0);
+    return u.vtablePtr;
 }
 }   // namespace ns_getVtablehclClothData
 
@@ -278,11 +278,11 @@ struct Array
     void hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -305,10 +305,10 @@ struct Array {
     void hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -334,11 +334,11 @@ struct Array
     void hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -361,10 +361,10 @@ struct Array {
     void hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }

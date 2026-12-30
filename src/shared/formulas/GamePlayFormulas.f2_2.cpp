@@ -74,7 +74,7 @@ public:
 };
 
 
-float GamePlayFormulas_CalculateItemHealthArmorBonus(float a_value, Actor* a_actor, void* a_data)
+float GamePlayFormulas_CalculateItemHealthArmorBonus(float afItemHealth, Actor* apArmor, void* apData)
 {
 	float minimum;
 	float range;
@@ -87,9 +87,9 @@ float GamePlayFormulas_CalculateItemHealthArmorBonus(float a_value, Actor* a_act
 		minimum = real_3f800000;
 		range = real_3f800000;
 	}
-	float result = (a_value - minimum) / range * (fSmithingArmorMax_uValue_str - real_3f800000) + real_3f800000;
+	float result = (afItemHealth - minimum) / range * (fSmithingArmorMax_uValue_str - real_3f800000) + real_3f800000;
 	void* keyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().keyword;
-	if (keyword && a_actor && a_actor->keywords.HasKeyword(keyword, a_data))
+	if (keyword && apArmor && apArmor->keywords.HasKeyword(keyword, apData))
 		result *= real_40000000;
 	return result > 0.0f ? result : 0.0f;
 }
@@ -127,18 +127,18 @@ extern PlayerCharacter* pPlayer_2;
 
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140665370
-unsigned int GetAdjustedScrapCount(const TESForm& rewardItem, unsigned int originalCount, bool buildable, bool miscItem) {
-    float multiplier = buildable ? 0.5f : 1.0f;
+unsigned int GetAdjustedScrapCount(const TESForm& arRewardItem, unsigned int aOriginalCount, bool aBuildable, bool aMiscItem) {
+    float multiplier = aBuildable ? 0.5f : 1.0f;
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModScrapReward, reinterpret_cast<Actor*>(pPlayer_2), &multiplier);
-    originalCount = static_cast<unsigned int>(originalCount * multiplier);
-    if (!miscItem) {
-        const TESForm* form = &rewardItem;
+    aOriginalCount = static_cast<unsigned int>(aOriginalCount * multiplier);
+    if (!aMiscItem) {
+        const TESForm* form = &arRewardItem;
         if (form && form->cFormType == TESForm::kComponent) {
             const BGSComponent* component = static_cast<const BGSComponent*>(form);
-            originalCount = static_cast<unsigned int>(floorf(originalCount * component->GetModScrapItemScalar()));
+            aOriginalCount = static_cast<unsigned int>(floorf(aOriginalCount * component->GetModScrapItemScalar()));
         }
     }
-    return originalCount;
+    return aOriginalCount;
 }
 }  // namespace GamePlayFormulas
 }   // namespace ns_GamePlayFormulas_GetAdjustedScrapCount

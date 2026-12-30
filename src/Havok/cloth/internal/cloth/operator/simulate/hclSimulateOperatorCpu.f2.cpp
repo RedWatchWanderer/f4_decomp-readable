@@ -236,20 +236,20 @@ static inline void timerBegin(const char* name)
     }
 }
 
-void updateParticlesTimeStep(ClothSimulationState* state, float timeStep)
+void updateParticlesTimeStep(ClothSimulationState* simClothInstance, float newTimeStep)
 {
-    const float lastTimeStep = state->m_lastTimeStep;
+    const float lastTimeStep = simClothInstance->m_lastTimeStep;
     timerBegin("TtUpdate Particles Time Step");
 
-    const hkSimdFloat32 factor(1.0f - timeStep / lastTimeStep);
-    const unsigned int numParticles = state->m_numParticles;
+    const hkSimdFloat32 factor(1.0f - newTimeStep / lastTimeStep);
+    const unsigned int numParticles = simClothInstance->m_numParticles;
     for (unsigned int i = 0; i < numParticles; ++i)
     {
         hkVector4f velocity;
-        velocity.setSub(state->m_positions[i], state->m_previousPositions[i]);
-        state->m_previousPositions[i].addMul(velocity, factor);
+        velocity.setSub(simClothInstance->m_positions[i], simClothInstance->m_previousPositions[i]);
+        simClothInstance->m_previousPositions[i].addMul(velocity, factor);
     }
-    state->m_lastTimeStep = timeStep;
+    simClothInstance->m_lastTimeStep = newTimeStep;
 
     timerBegin(str_Et);
 }
@@ -301,7 +301,7 @@ public:
 };
 
 // Updates the effective damping: (1 - damping) ^ timeStep, clamped at the ends.
-void hclSimClothInstance::updateEffectiveDamping(float timeStep) {
+void hclSimClothInstance::updateEffectiveDamping(float newTimeStep) {
     hkMonitorTimer("TtUpdate Effective Damping");
     float damping = hclSimClothInstance_getSimulationInfo(this)->m_globalDampingPerSecond;
     if (damping >= 1.0f) {
@@ -309,7 +309,7 @@ void hclSimClothInstance::updateEffectiveDamping(float timeStep) {
     } else if (damping == 0.0f) {
         EffectiveDamping() = 1.0f;
     } else {
-        EffectiveDamping() = powf(1.0f - damping, timeStep);
+        EffectiveDamping() = powf(1.0f - damping, newTimeStep);
     }
     hkMonitorTimer("Et");
 }

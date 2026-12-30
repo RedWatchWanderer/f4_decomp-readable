@@ -35,10 +35,10 @@ namespace ns_Hazard_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Hazard_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Hazard_lambda_3917b636_operator_call
@@ -50,10 +50,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -405,21 +405,21 @@ struct TagScope {
 
 // Erases the element at the given index, compacting the tail.
 // src: reasoned name
-void Manager::RemoveAtChecked(uint32_t index)
+void Manager::RemoveAtChecked(uint32_t auiIndex)
 {
     TagScope scope;
     scope.savedTag = etMemContextS;
     etMemContextS = 0x5b;
 
-    BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy(&((Element*)m_kAllocator.data)[index].m_uHandle);
+    BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy(&((Element*)m_kAllocator.data)[auiIndex].m_uHandle);
 
     uint32_t size = m_kBase.size;
     uint32_t count = 1;
-    uint32_t remaining = size - index - 1;
+    uint32_t remaining = size - auiIndex - 1;
     if (remaining < count)
         count = remaining;
 
-    m_kBase.MoveItems(m_kAllocator.data, index, size - count, count,
+    m_kBase.MoveItems(m_kAllocator.data, auiIndex, size - count, count,
                             sizeof(Element));
     --m_kBase.size;
 
@@ -1186,17 +1186,17 @@ struct Hazard
 	void Hazard_LoadGame(LoadSource* a_source);
 };
 
-void Hazard::Hazard_LoadGame(LoadSource* a_source)
+void Hazard::Hazard_LoadGame(LoadSource* apLoadGameBuffer)
 {
-	TESObjectREFR_LoadGame(this, a_source);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &fAge, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &fLifetime, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &fTargetTimer, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &fRadius, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &fMagnitude, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &uiFlags, 4, 4);
-	LoadFormPointer(a_source, &pHazard);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(a_source, &hOwnerActor);
+	TESObjectREFR_LoadGame(this, apLoadGameBuffer);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fAge, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fLifetime, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fTargetTimer, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fRadius, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fMagnitude, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiFlags, 4, 4);
+	LoadFormPointer(apLoadGameBuffer, &pHazard);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hOwnerActor);
 }
 }   // namespace ns_Hazard_LoadGame
 
@@ -1520,13 +1520,13 @@ public:
     ActorHandle ownerActor;   // 118
 };
 
-void Hazard::SetActorCause(ActorCause* cause)
+void Hazard::SetActorCause(ActorCause* apActorCause)
 {
-    if (cause)
-        ownerActor = cause->actor;
+    if (apActorCause)
+        ownerActor = apActorCause->actor;
     else
         ownerActor = BSUntypedPointerHandle_21_5_hNull;
-    TESObjectREFR::SetActorCause(cause);
+    TESObjectREFR::SetActorCause(apActorCause);
 }
 }   // namespace ns_Hazard_SetActorCause
 
@@ -1746,13 +1746,13 @@ struct Hazard {
 
 // Counts the target's timer down while bit 0 is set and notifies the manager when it runs out; otherwise hands
 // the target to the owner's handler.
-void Hazard::Hazard_UpdateLight(float delta)
+void Hazard::Hazard_UpdateLight(float afDelta)
 {
     TimedTarget** slot = TargetSlot();
     TimedTarget* target = *slot;
     if (target) {
         if (Flags() & 1) {
-            float remaining = target->Remaining() - delta;
+            float remaining = target->Remaining() - afDelta;
             if (!(remaining > 0.0f))
                 TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, this);
             else
@@ -1761,7 +1761,7 @@ void Hazard::Hazard_UpdateLight(float delta)
         }
         void* handler = Owner()->Handler();
         if (handler)
-            TESObjectLIGH_Update_NiPointer(handler, slot, this, delta);
+            TESObjectLIGH_Update_NiPointer(handler, slot, this, afDelta);
     }
 }
 }   // namespace ns_Hazard_UpdateLight
@@ -2159,10 +2159,10 @@ void FindTargetsHighProcessVisitor_operator_call(SearchQuery& query, QuerySink* 
 
 void Hazard::FindTargets()
 {
-    SearchQuery query(this);
+    SearchQuery visitor(this);
     if ((BGSHazard_GetData(pHazard)->flags & 1) == 0)
-        ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, query);
-    FindTargetsHighProcessVisitor_operator_call(query, &hPlayer_2);
+        ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, visitor);
+    FindTargetsHighProcessVisitor_operator_call(visitor, &hPlayer_2);
 }
 }   // namespace ns_Hazard_FindTargets
 
@@ -2675,10 +2675,10 @@ namespace ns_Hazard_lambda_d5b7ebda_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_d5b7ebda_operator_call(unsigned int* apValue, void** appObject)
+bool Hazard_lambda_d5b7ebda_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Hazard_lambda_d5b7ebda_operator_call
@@ -2688,10 +2688,10 @@ namespace ns_Hazard_lambda_eaf2eac6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_eaf2eac6_operator_call(unsigned int* apValue, void** appObject)
+bool Hazard_lambda_eaf2eac6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Hazard_lambda_eaf2eac6_operator_call
@@ -2709,10 +2709,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Hazard_lambda_cf73f06b_operator_call(void* context, Entry** item)
+bool Hazard_lambda_cf73f06b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2730,10 +2730,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Hazard_lambda_cf73f06b_helper_func_cdecl(ManagedObject* const& object)
+bool Hazard_lambda_cf73f06b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2759,9 +2759,9 @@ namespace ns_Hazard_lambda_c159825e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool Hazard_lambda_c159825e_helper_func_cdecl(void* entry)
+bool Hazard_lambda_c159825e_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Hazard_lambda_c159825e_helper_func_cdecl
@@ -2773,10 +2773,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Hazard_lambda_f83d6735_operator_call(void* context, ManagedObject* const& object)
+bool Hazard_lambda_f83d6735_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2793,10 +2793,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Hazard_lambda_f83d6735_helper_func_cdecl(ManagedObject* const& object)
+bool Hazard_lambda_f83d6735_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2858,11 +2858,11 @@ namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard_2 {
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_Hazard(const Arr* self, const uint32_t* key, uint32_t start)
+int Find_Hazard(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < self->size && index == -1; ++i) {
-        if (((const uint32_t*)self->data)[i] == *key)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (((const uint32_t*)arArray->data)[i] == *arValue)
             index = i;
     }
     return index;
@@ -2887,7 +2887,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -2895,7 +2895,7 @@ uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVi
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->CheckHazardLimitVisitor_operator_call(&value);
+        result = functor->CheckHazardLimitVisitor_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -2921,7 +2921,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -2929,7 +2929,7 @@ uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* vis
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->RadiusCheckVisitor_operator_call(&value);
+        result = functor->RadiusCheckVisitor_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -3014,12 +3014,12 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandl
 
 // Compares a stored handle with the handle of the given object.  src: reasoned
 // name (handle equality test)
-bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* value, HandleRefObject** objectPtr)
+bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* value, HandleRefObject** arTwo)
 {
     (void)unused;
 
     uint32_t stored = *value;
-    HandleRefObject* object = *objectPtr;
+    HandleRefObject* object = *arTwo;
 
     if (object) {
         uint32_t handle;
@@ -3210,12 +3210,12 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPoi
 
 int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointerHandle_Hazard* ahHazard)
 {
-    BSPointerHandleSmartPointer_Hazard spHazard;
+    BSPointerHandleSmartPointer_Hazard sphazard;
     int result = 1;
 
-    spHazard.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHazard, &spHazard);
-    Hazard* hazard = spHazard.m_pObject;
+    sphazard.m_pObject = nullptr;
+    BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHazard, &sphazard);
+    Hazard* hazard = sphazard.m_pObject;
     if (hazard != nullptr)
     {
         const SpawnData* spawn = visitor->pSpawnData;
@@ -3392,9 +3392,9 @@ struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocat
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_Hazard
 

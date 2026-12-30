@@ -192,23 +192,23 @@ extern void BGSObjectInstance_ctor(RefStr* dst, RefStr* src);
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* sub58, ArgsE10f10** ppArgs);
 
 // src: PC_PDB_2019 0x140e10f10
-void* LocalFn(ObjE10f10* self, HandleE10f10 a) {
+void* LocalFn(ObjE10f10* self, HandleE10f10 aEquipIndex) {
     RefStr s1;
-    Actor_GetCurrentWeapon(self, &s1, a);
-    void* p = TESObjectREFR_GetEquipSlot(self, a);
+    Actor_GetCurrentWeapon(self, &s1, aEquipIndex);
+    void* p = TESObjectREFR_GetEquipSlot(self, aEquipIndex);
     uint32_t id = BGSEquipType_GetEquipSlotIndex(&s1, p);
-    ArgsE10f10 args;
-    BGSObjectInstance_ctor(&args.s, &s1);
+    ArgsE10f10 findWeaponEnchantment;
+    BGSObjectInstance_ctor(&findWeaponEnchantment.s, &s1);
     InnerF8* inner = self->innerF8;
-    args.id = id;
-    args.res = 0;
-    args.fn = (void*)&GetEnchantmentFromInventoryItem;
+    findWeaponEnchantment.id = id;
+    findWeaponEnchantment.res = 0;
+    findWeaponEnchantment.fn = (void*)&GetEnchantmentFromInventoryItem;
     if (inner) {
-        ArgsE10f10* pArgs = &args;
+        ArgsE10f10* pArgs = &findWeaponEnchantment;
         ScopedReadLock guard(&inner->lock78);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(inner->sub58, &pArgs);
     }
-    return args.res;
+    return findWeaponEnchantment.res;
 }
 }   // namespace ns_Actor_GetCurrentWeaponEnchantment
 
@@ -277,23 +277,23 @@ extern void BGSObjectInstance_ctor(RefStr* dst, RefStr* src);
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* sub58, ArgsE11000** ppArgs);
 
 // src: PC_PDB_2019 0x140e11000
-void* LocalFn(ObjE11000* self, HandleE11000 a) {
+void* LocalFn(ObjE11000* self, HandleE11000 aEquipIndex) {
     RefStr s1;
-    Actor_GetCurrentWeapon(self, &s1, a);
-    void* p = TESObjectREFR_GetEquipSlot(self, a);
+    Actor_GetCurrentWeapon(self, &s1, aEquipIndex);
+    void* p = TESObjectREFR_GetEquipSlot(self, aEquipIndex);
     uint32_t id = BGSEquipType_GetEquipSlotIndex(&s1, p);
-    ArgsE11000 args;
-    BGSObjectInstance_ctor(&args.s, &s1);
+    ArgsE11000 findWeaponPoison;
+    BGSObjectInstance_ctor(&findWeaponPoison.s, &s1);
     InnerF8* inner = self->innerF8;
-    args.id = id;
-    args.res = 0;
-    args.fn = (void*)&GetPoisonFromInventoryItem;
+    findWeaponPoison.id = id;
+    findWeaponPoison.res = 0;
+    findWeaponPoison.fn = (void*)&GetPoisonFromInventoryItem;
     if (inner) {
-        ArgsE11000* pArgs = &args;
+        ArgsE11000* pArgs = &findWeaponPoison;
         ScopedReadLock guard(&inner->lock78);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(inner->sub58, &pArgs);
     }
-    return args.res;
+    return findWeaponPoison.res;
 }
 }   // namespace ns_Actor_GetCurrentWeaponPoison
 
@@ -1314,29 +1314,29 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e13e10
-void Actor::SetSelectedPower(TESForm* power)
+void Actor::SetSelectedPower(TESForm* apPower)
 {
-    if (selectedPower && selectedPower != power) {
+    if (selectedPower && selectedPower != apPower) {
         unsigned int formID = selectedPower->GetFormID();
         SmartPtr reference(GetHandle().GetValue());
         TESObjectREFR_Events::SendEquip(reference.reference, formID, 0, 0, false);
     }
 
-    if (power && power != selectedPower) {
-        if (power->GetFormType() != TESForm::kSpell)
+    if (apPower && apPower != selectedPower) {
+        if (apPower->GetFormType() != TESForm::kSpell)
             return;
-        MagicItem* spell = static_cast<MagicItem*>(power);
+        MagicItem* spell = static_cast<MagicItem*>(apPower);
         bool isPower = spell->GetSpellType() == MagicSystem::kPower || spell->GetSpellType() == MagicSystem::kLesserPower;
         spell->Preload();
         if (!isPower)
             return;
     }
 
-    if (selectedPower && !power && selectedPower->GetFormType() == TESForm::kSpell)
+    if (selectedPower && !apPower && selectedPower->GetFormType() == TESForm::kSpell)
         static_cast<MagicItem*>(selectedPower)->Unload(true);
-    selectedPower = power;
-    if (power) {
-        unsigned int formID = power->GetFormID();
+    selectedPower = apPower;
+    if (apPower) {
+        unsigned int formID = apPower->GetFormID();
         SmartPtr reference(GetHandle().GetValue());
         TESObjectREFR_Events::SendEquip(reference.reference, formID, 0, 0, true);
     }
@@ -3049,17 +3049,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_FindEquippedExtraFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_FindEquippedExtraFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_8b17b3ff(manager, &pair);
         }
     }

@@ -186,25 +186,25 @@ struct VATSMenu {
 };
 
 // Handles the "ZoomIn" control: clears or sets the zoom flags from the event values.
-void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* event)
+void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* apEvent)
 {
     owner->Notifier()->Unk08();
-    if (event->deviceType == 2)
+    if (apEvent->deviceType == 2)
         return;
     if (!(UserEvents_QZoomIn_local_static_guard & 1)) {
         UserEvents_QZoomIn_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
-    if (event->GetControlID()->pData != UserEvents_QZoomIn_ZoomInStr.pData)
+    if (apEvent->GetControlID()->pData != UserEvents_QZoomIn_ZoomInStr.pData)
         return;
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
         return;
     if (owner->Mode() != 4)
         return;
-    if (event->x != 0.0f && event->y == 0.0f) {
+    if (apEvent->x != 0.0f && apEvent->y == 0.0f) {
         flags &= ~0x10404u;
-    } else if (event->x == 0.0f && event->y >= 0.0f) {
+    } else if (apEvent->x == 0.0f && apEvent->y >= 0.0f) {
         flags |= 0x10404;
         MenuCursor_CenterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         if (owner->PendingState() != 0)
@@ -531,7 +531,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QLook_LookStr();
 void atexit_UserEvents_QChangePart_ChangePartStr();
 
-void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1, ThumbstickEvent* apArg2)
+void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1, ThumbstickEvent* apEvent)
 {
     if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
     {
@@ -539,11 +539,11 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
         BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 == UserEvents_QChangePart_ChangePartStr)
     {
-        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apArg2->fXValue, apArg2->fYValue);
-        apArg2->eHandled = 2;
+        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apEvent->fXValue, apEvent->fYValue);
+        apEvent->eHandled = 2;
         return;
     }
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
@@ -552,12 +552,12 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
-    Object2* result7 = apArg2->QUserEvent();
+    Object2* result7 = apEvent->QUserEvent();
     if (result7->m0 == UserEvents_QLook_LookStr)
     {
-        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apArg2->fXValue, apArg2->fYValue);
+        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apEvent->fXValue, apEvent->fYValue);
         apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);
-        apArg2->eHandled = 1;
+        apEvent->eHandled = 1;
     }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent
@@ -1064,12 +1064,12 @@ struct TargetHeading
 }
 
 // Sort comparison of the V.A.T.S. targets: smallest heading first.
-int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading& left, const VATSMenuPrivate::TargetHeading& right)
+int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading& arTarget1, const VATSMenuPrivate::TargetHeading& arTarget2)
 {
     int order = 0;
-    if (left.heading < right.heading)
+    if (arTarget1.heading < arTarget2.heading)
         order = -1;
-    else if (left.heading > right.heading)
+    else if (arTarget1.heading > arTarget2.heading)
         order = 1;
     return order;
 }

@@ -214,10 +214,10 @@ BSTEventSource<LoadingStatusChanged::Event>* LoadingStatusChanged_QEventSource()
 namespace LoadingStatusChanged {
 
 // Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
-void RegisterForEvent(BSTEventSink<LoadingStatusChanged::Event>* sink)
+void RegisterForEvent(BSTEventSink<LoadingStatusChanged::Event>* apSink)
 {
     MemoryContextScope context(7);
-    LoadingStatusChanged_QEventSource()->RegisterSink(sink);
+    LoadingStatusChanged_QEventSource()->RegisterSink(apSink);
 }
 
 }
@@ -2555,7 +2555,7 @@ void TES::PreloadForms() {
 
 // @f4 0x1400fdf30
 namespace ns_TES_SetNavMeshInfoMap {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct NavMeshInfoMap{virtual ~NavMeshInfoMap();};struct TES{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NavMeshInfoMap* renderer;void TES_SetNavMeshInfoMap(NavMeshInfoMap*);};void TES::TES_SetNavMeshInfoMap(NavMeshInfoMap* value){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=value;}else renderer=value;}
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct NavMeshInfoMap{virtual ~NavMeshInfoMap();};struct TES{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NavMeshInfoMap* renderer;void TES_SetNavMeshInfoMap(NavMeshInfoMap*);};void TES::TES_SetNavMeshInfoMap(NavMeshInfoMap* apNavMeshInfoMap){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=apNavMeshInfoMap;}else renderer=apNavMeshInfoMap;}
 }   // namespace ns_TES_SetNavMeshInfoMap
 
 // @f4 0x1400fdfd0
@@ -3329,14 +3329,14 @@ struct TESObjectCELL
     BSSpinLock lock;
 };
 
-uint32_t TESObjectCELL::TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor)
+uint32_t TESObjectCELL::TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& aFunc)
 {
     AutoLock guard(lock);
     uint32_t result = 1;
     for (int32_t i = base.size - 1; i >= 0 && result == 1; --i)
     {
         void* item = static_cast<void**>(allocator.data)[i];
-        result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences(visitor, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences(aFunc, item);
     }
     return result;
 }
@@ -3376,13 +3376,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(context, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(aFunc, item);
     }
     return result;
 }
@@ -3422,13 +3422,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(context, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(aFunc, item);
     }
     return result;
 }
@@ -3468,13 +3468,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(context, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(aFunc, item);
     }
     return result;
 }
@@ -3809,13 +3809,13 @@ struct TESObjectCELL {
 // TESObjectCELL::ForEachReference<(anonymous namespace)::SetCullMarkersMultiBoundFunctor> in the 2019 build's
 // symbols (the functor's type has internal linkage, so this keeps its placeholder name). For every reference whose
 // base is the functor's multibound (last first, under the cell lock): sets its cull-marker flag.
-uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor& a_functor)
+uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor& aFunc)
 {
     BSAutoLock<BSSpinLock> guard(lock);
     for (int64_t i = static_cast<int32_t>(count - 1); i >= 0; --i) {
         NiPointer<TESObjectREFR>& ref = refs[i];
-        if (ref.object && ref.object->AsActor() && ref.object->baseObject == a_functor.pBoundMarker) {
-            ref.object->AsActor()->SetFlag(a_functor.bCull);
+        if (ref.object && ref.object->AsActor() && ref.object->baseObject == aFunc.pBoundMarker) {
+            ref.object->AsActor()->SetFlag(aFunc.bCull);
         }
     }
     return 1;

@@ -84,63 +84,63 @@ struct Object
 int hkString_strLen(void*);
 extern "C" __declspec(dllimport) int __stdcall isxdigit(int);
 
-bool hkUuid_isValidUuidString(Object* apArg1)
+bool hkUuid_isValidUuidString(Object* uuidString)
 {
-    if (hkString_strLen(apArg1) != 0x24)
+    if (hkString_strLen(uuidString) != 0x24)
     {
         return false;
     }
     __int64 cur = 0;
     do
     {
-        if ((isxdigit(((signed char*)apArg1)[cur])) == 0)
+        if ((isxdigit(((signed char*)uuidString)[cur])) == 0)
         {
             return false;
         }
         cur = cur + 1;
     } while ((cur) <= 7);
     __int64 value8 = cur;
-    if (apArg1->m8 == 0x2d)
+    if (uuidString->m8 == 0x2d)
     {
         __int64 cur2 = 9;
         do
         {
-            if ((isxdigit(((signed char*)apArg1)[cur2])) == 0)
+            if ((isxdigit(((signed char*)uuidString)[cur2])) == 0)
             {
                 return false;
             }
             cur2 = cur2 + 1;
         } while ((cur2) <= 0xc);
         __int64 value7 = cur2;
-        if (apArg1->md == 0x2d)
+        if (uuidString->md == 0x2d)
         {
             __int64 cur3 = 0xe;
             do
             {
-                if ((isxdigit(((signed char*)apArg1)[cur3])) == 0)
+                if ((isxdigit(((signed char*)uuidString)[cur3])) == 0)
                 {
                     return false;
                 }
                 cur3 = cur3 + 1;
             } while ((cur3) <= 0x11);
             __int64 value6 = cur3;
-            if (apArg1->m12 == 0x2d)
+            if (uuidString->m12 == 0x2d)
             {
                 __int64 cur4 = 0x13;
                 do
                 {
-                    if ((isxdigit(((signed char*)apArg1)[cur4])) == 0)
+                    if ((isxdigit(((signed char*)uuidString)[cur4])) == 0)
                     {
                         return false;
                     }
                     cur4 = cur4 + 1;
                 } while ((cur4) <= 0x16);
-                if (apArg1->m17 == 0x2d)
+                if (uuidString->m17 == 0x2d)
                 {
                     __int64 cur5 = 0x18;
                     do
                     {
-                        if ((isxdigit(((signed char*)apArg1)[cur5])) == 0)
+                        if ((isxdigit(((signed char*)uuidString)[cur5])) == 0)
                         {
                             return false;
                         }
@@ -201,8 +201,8 @@ void hkUuid::setRandom()
 	hkUint32 r1 = hkSingleton_hkUuidPseudoRandomGenerator_s_instance->m_generator.getRand();
 	hkUint32 r2 = hkSingleton_hkUuidPseudoRandomGenerator_s_instance->m_generator.getRand();
 	hkUint32 r3 = hkSingleton_hkUuidPseudoRandomGenerator_s_instance->m_generator.getRand();
-	hkUuidView r;
-	hkUuidFields& f = r.m_fields;
+	hkUuidView uuid;
+	hkUuidFields& f = uuid.m_fields;
 	f.m_timeLow = r0;
 	f.m_timeMid = hkUint16(r1 >> 16);
 	f.m_timeHiAndVersion = hkUint16(r1);
@@ -218,7 +218,7 @@ void hkUuid::setRandom()
 	f.m_node[0] = (f.m_node[0] & 0x3f) | 0x80;
 	// RFC-4122 version 4
 	f.m_timeHiAndVersion = (f.m_timeHiAndVersion & 0x0fff) | 0x4000;
-	*reinterpret_cast<hkUuidView*>(m_data) = r;
+	*reinterpret_cast<hkUuidView*>(m_data) = uuid;
 	hkReferencedObject::unlockAll();
 }
 }   // namespace ns_hkUuid_setRandom
@@ -321,14 +321,14 @@ union hkUuidView
 };
 
 // src: PC_PDB_2019 0x141ef72c0
-void hkUuid::setCombination(const hkUuid& uuid1, const hkUuid& uuid2)
+void hkUuid::setCombination(const hkUuid& srcUuid1, const hkUuid& srcUuid2)
 {
-	hkUuidView a = *reinterpret_cast<const hkUuidView*>(uuid1.m_data);
-	hkUuidView b = *reinterpret_cast<const hkUuidView*>(uuid2.m_data);
-	hkUuidView r;
-	const hkUuidFields& fb = b.m_fields;
-	const hkUuidFields& fa = a.m_fields;
-	hkUuidFields& fr = r.m_fields;
+	hkUuidView uuid1 = *reinterpret_cast<const hkUuidView*>(srcUuid1.m_data);
+	hkUuidView uuid2 = *reinterpret_cast<const hkUuidView*>(srcUuid2.m_data);
+	hkUuidView uuid;
+	const hkUuidFields& fb = uuid2.m_fields;
+	const hkUuidFields& fa = uuid1.m_fields;
+	hkUuidFields& fr = uuid.m_fields;
 	fr.m_timeLow = fa.m_timeLow ^ fb.m_timeLow;
 	fr.m_timeMid = fa.m_timeMid ^ fb.m_timeMid;
 	fr.m_timeHiAndVersion = fa.m_timeHiAndVersion ^ fb.m_timeHiAndVersion;
@@ -340,7 +340,7 @@ void hkUuid::setCombination(const hkUuid& uuid1, const hkUuid& uuid2)
 	fr.m_node[0] = (fr.m_node[0] & 0x3f) | 0x80;
 	// RFC-4122 version 4
 	fr.m_timeHiAndVersion = (fr.m_timeHiAndVersion & 0x0fff) | 0x4000;
-	*reinterpret_cast<hkUuidView*>(m_data) = r;
+	*reinterpret_cast<hkUuidView*>(m_data) = uuid;
 }
 }   // namespace ns_hkUuid_setCombination
 
@@ -494,10 +494,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkUuidPseudoRandomGenerator_operator_new(unsigned long long value)
+void hkUuidPseudoRandomGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkUuidPseudoRandomGenerator_operator_new
 

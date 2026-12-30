@@ -21,10 +21,10 @@ namespace ns_DialogueMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialogueMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialogueMenu_lambda_3917b636_operator_call
@@ -36,10 +36,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialogueMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DialogueMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -396,11 +396,11 @@ public:
 };
 
 // The menu is usable only while the player looks at the speaker; the dialogue HUD mode follows it.
-void DialogueMenu::SetIsLookingAtSpeaker(bool looking)
+void DialogueMenu::SetIsLookingAtSpeaker(bool aIsLookingAtPlayer)
 {
-    if (isLookingAtSpeaker != looking) {
-        isLookingAtSpeaker = looking;
-        menuObj.Invoke(looking ? "EnableMenu" : "DisableMenu", 0, 0, 0);
+    if (isLookingAtSpeaker != aIsLookingAtPlayer) {
+        isLookingAtSpeaker = aIsLookingAtPlayer;
+        menuObj.Invoke(aIsLookingAtPlayer ? "EnableMenu" : "DisableMenu", 0, 0, 0);
         SendHUDMessage::SetHUDMode(HUDMode::QDialogueMode(), isLookingAtSpeaker);
         UpdateInputContext();
     }
@@ -524,10 +524,10 @@ namespace ns_DialogueMenu_lambda_0bb04cb0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialogueMenu_lambda_0bb04cb0_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueMenu_lambda_0bb04cb0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialogueMenu_lambda_0bb04cb0_operator_call
@@ -537,10 +537,10 @@ namespace ns_DialogueMenu_lambda_85d4e4bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialogueMenu_lambda_85d4e4bc_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueMenu_lambda_85d4e4bc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialogueMenu_lambda_85d4e4bc_operator_call
@@ -552,10 +552,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialogueMenu_lambda_60169c07_operator_call(void* context, ManagedObject* const& object)
+bool DialogueMenu_lambda_60169c07_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -572,10 +572,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialogueMenu_lambda_60169c07_helper_func_cdecl(ManagedObject* const& object)
+bool DialogueMenu_lambda_60169c07_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -591,9 +591,9 @@ namespace ns_DialogueMenu_lambda_861c666c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DialogueMenu_lambda_861c666c_operator_call(void*, void** handle)
+bool DialogueMenu_lambda_861c666c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialogueMenu_lambda_861c666c_operator_call
@@ -606,9 +606,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool DialogueMenu_lambda_861c666c_helper_func_cdecl(void* item)
+bool DialogueMenu_lambda_861c666c_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialogueMenu_lambda_861c666c_helper_func_cdecl
@@ -633,7 +633,7 @@ Manager* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_ShowingDialogueSpeechChallengeAnim(void* item)
+void BSTGlobalEvent_Notify_ShowingDialogueSpeechChallengeAnim(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
     if (manager == NULL)
@@ -641,7 +641,7 @@ void BSTGlobalEvent_Notify_ShowingDialogueSpeechChallengeAnim(void* item)
         manager = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = manager;
     }
-    BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(manager->items, item);
+    BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowingDialogueSpeechChallengeAnim
 
@@ -664,14 +664,14 @@ LazyTableEntry* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAn
 void* BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(void* data, void* argument);
 
 // src: reasoned name (resolves and caches a table entry on first use, then forwards to it)
-void* ForwardToCachedEntry(void* argument)
+void* ForwardToCachedEntry(void* apSink)
 {
     LazyTableEntry* entry = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
     if (!entry) {
         entry = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->key);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = entry;
     }
-    return BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, argument);
+    return BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_DialogueMenu
 
@@ -1019,7 +1019,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1033,7 +1033,7 @@ void Unknown::BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const Unk
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1183,16 +1183,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(RegistrationLists* lists, void* item)
+void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -1249,13 +1249,13 @@ void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(Value
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue(ValueSourceFields1* source, const uint8_t* value)
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue(ValueSourceFields1* source, const uint8_t* arValue)
 {
     BSAutoSpinLock locker(&source->lock);
     if (source->present) {
-        source->value = *value;
+        source->value = *arValue;
     } else {
-        source->value = *value;
+        source->value = *arValue;
         source->present = true;
     }
     BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(source);
@@ -1284,9 +1284,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -1295,7 +1295,7 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1305,14 +1305,14 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1324,7 +1324,7 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

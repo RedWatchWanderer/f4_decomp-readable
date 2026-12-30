@@ -172,15 +172,15 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
     ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, buf);
     strcpy_s(input, sizeof(input), buf);
     BSsprintf(buf, sizeof(buf), "MemStats%s.mhd", input);
-    MemoryManagerFile outfile(buf);
-    MemoryManager_OutputDebugInfo(&MemoryManager::Instance(), &outfile, false);
+    MemoryManagerFile file(buf);
+    MemoryManager_OutputDebugInfo(&MemoryManager::Instance(), &file, false);
     BSsprintf(buf, sizeof(buf), "ModelDump%s.txt", input);
     {
-        OutputInfoStream file(buf);
-        ModelLoader_OutputModelMapContents(BSTSingletonSDMBase_pinstanceS_ModelLoader, &file, 0);
+        OutputInfoStream outfile(buf);
+        ModelLoader_OutputModelMapContents(BSTSingletonSDMBase_pinstanceS_ModelLoader, &outfile, 0);
         OutputFaceGenModelsToFile fileFunctor;
-        fileFunctor.stream = &file;
-        NiBinaryStream_PutS(&file, "BSFaceGenModelMap contents\n");
+        fileFunctor.stream = &outfile;
+        NiBinaryStream_PutS(&outfile, "BSFaceGenModelMap contents\n");
         FaceModelMap *map = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
         FaceReadGuard guard(&map->lock);
         BSTScatterTableBase_ForEachImpl_BSFaceGenModelMap(map->models, &fileFunctor);
@@ -200,7 +200,7 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
         }
     }
     BSsprintf(buf, sizeof(buf), "TextureDump%s.txt", input);
-    OutputInfoStream file(buf);
+    OutputInfoStream outfile(buf);
     int i = 0;
     for (TextureRef *slot = pLargestTex; i < 1024; ++i, ++slot) {
         NiTexture *tex = slot->m_pObject;
@@ -245,7 +245,7 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
             i + 1, category, filename, uiwidth, uiheight, textureBytes,
             BSGraphics_Renderer_GetTextureFormat(BSGraphics_gRenderer, tex->pRendererTexture),
             tex->GetRefCount() - 1, "?", type, cached, handleCount);
-        NiBinaryStream_PutS(&file, line);
+        NiBinaryStream_PutS(&outfile, line);
     }
     return true;
 }

@@ -10,13 +10,13 @@ struct TargetStruct
     uint8_t unk09;
 };
 
-extern "C" bool ExperienceMeterDisplayData_operator_eq(TargetStruct* self, TargetStruct* val)
+extern "C" bool ExperienceMeterDisplayData_operator_eq(TargetStruct* self, TargetStruct* arRHS)
 {
-    if (self->unk00 == val->unk00)
+    if (self->unk00 == arRHS->unk00)
     {
-        if (self->unk04 == val->unk04)
+        if (self->unk04 == arRHS->unk04)
         {
-            if (self->unk08 == val->unk08)
+            if (self->unk08 == arRHS->unk08)
             {
                 if (self->unk09 != 0)
                 {
@@ -42,15 +42,15 @@ struct Cls {
     float f24;
 };
 
-extern "C" bool ExperienceModelData_operator_eq(Cls* self, Cls* other)
+extern "C" bool ExperienceModelData_operator_eq(Cls* self, Cls* arRHS)
 {
-    if (XPChangeData_operator_eq(self, other) &&
-        self->f10 == other->f10 &&
-        self->f14 == other->f14 &&
-        self->f18 == other->f18 &&
-        self->f1c == other->f1c &&
-        self->f20 == other->f20 &&
-        self->f24 == other->f24) {
+    if (XPChangeData_operator_eq(self, arRHS) &&
+        self->f10 == arRHS->f10 &&
+        self->f14 == arRHS->f14 &&
+        self->f18 == arRHS->f18 &&
+        self->f1c == arRHS->f1c &&
+        self->f20 == arRHS->f20 &&
+        self->f24 == arRHS->f24) {
         return true;
     }
     return false;

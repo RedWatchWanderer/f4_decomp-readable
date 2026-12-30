@@ -29,12 +29,12 @@ struct Arg1
 
 void NiBSplineFloatInterpolator_CopyMembers();
 
-void NiBSplineCompFloatInterpolator::CopyMembers(Arg1* apArg1)
+void NiBSplineCompFloatInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineFloatInterpolator_CopyMembers();
-	apArg1->u38 = u38;
+	pkDest->u38 = u38;
 	unsigned int u3c2 = u3c;
-	apArg1->u3c = u3c2;
+	pkDest->u3c = u3c2;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CopyMembers
 
@@ -68,10 +68,10 @@ struct NiBSplineCompFloatInterpolator {
 void NiBSplineFloatInterpolator_LoadBinary(NiBSplineCompFloatInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_LoadBinary(NiStream& file)
+void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_LoadBinary(NiStream& kStream)
 {
-    NiBSplineFloatInterpolator_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiBSplineFloatInterpolator_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_LoadBinary
@@ -125,10 +125,10 @@ struct NiBSplineCompFloatInterpolator {
 void NiBSplineFloatInterpolator_SaveBinary(NiBSplineCompFloatInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_SaveBinary(NiStream& file)
+void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_SaveBinary(NiStream& kStream)
 {
-    NiBSplineFloatInterpolator_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiBSplineFloatInterpolator_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_SaveBinary

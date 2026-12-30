@@ -40,13 +40,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkbGeneratorPartitionInfo_operator_delete(void* object)
+void hkbGeneratorPartitionInfo_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_operator_delete

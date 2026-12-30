@@ -509,9 +509,9 @@ struct Elem
 
 // Tests whether the index maps to an allowed value.
 // src: reasoned name
-bool TESParameters_GetParamIsReference(const FUNCTION_DATA& self, unsigned int aiParam)
+bool TESParameters_GetParamIsReference(const FUNCTION_DATA& arFuncData, unsigned int aiParam)
 {
-    unsigned long long i = (unsigned long long)self.iFunction * 10;
+    unsigned long long i = (unsigned long long)arFuncData.iFunction * 10;
     char* base = scriptFunctions_2;
     if (aiParam < *(unsigned short*)(base + i * 8 + 0x22))
     {
@@ -546,10 +546,10 @@ struct Record
 
 extern Record scriptFunctions_2[];
 
-bool TESParameters_GetParamIsScriptVariable(uint16_t* object, unsigned int index)
+bool TESParameters_GetParamIsScriptVariable(uint16_t* arFuncData, unsigned int aiParam)
 {
-    if (index < scriptFunctions_2[*object].count &&
-        scriptFunctions_2[*object].entries[index].unknown008 == 0x16)
+    if (aiParam < scriptFunctions_2[*arFuncData].count &&
+        scriptFunctions_2[*arFuncData].entries[aiParam].unknown008 == 0x16)
         return true;
     return false;
 }
@@ -576,13 +576,13 @@ struct TableEntry
 
 extern "C" TableEntry scriptFunctions_2[];
 
-bool TESParameters_GetParamIsVMScriptVariable(const FUNCTION_DATA& self, uint32_t idx)
+bool TESParameters_GetParamIsVMScriptVariable(const FUNCTION_DATA& arFuncData, uint32_t aiParam)
 {
-    uint32_t n = self.iFunction;
-    if (idx < scriptFunctions_2[n].m_uCount)
+    uint32_t n = arFuncData.iFunction;
+    if (aiParam < scriptFunctions_2[n].m_uCount)
     {
         Item* p = scriptFunctions_2[n].m_pItems;
-        if (p[idx].m_uType == 0x4a)
+        if (p[aiParam].m_uType == 0x4a)
             return true;
     }
     return false;
@@ -613,10 +613,10 @@ extern "C" TableRecord scriptFunctions_2[];
 
 // Checks whether the indexed entry in the keyed record has kind 0x53.
 // src: reasoned name
-bool TESParameters_GetParamIsVMRefOrAliasScript(uint16_t* key, uint32_t index)
+bool TESParameters_GetParamIsVMRefOrAliasScript(uint16_t* arFuncData, uint32_t aiParam)
 {
-    return index < scriptFunctions_2[*key].count &&
-           scriptFunctions_2[*key].entries[index].kind == 0x53;
+    return aiParam < scriptFunctions_2[*arFuncData].count &&
+           scriptFunctions_2[*arFuncData].entries[aiParam].kind == 0x53;
 }
 }   // namespace ns_TESParameters_GetParamIsVMRefOrAliasScript
 
@@ -640,12 +640,12 @@ struct Group
 
 extern Group scriptFunctions_2[];
 
-bool TESParameters_GetParamIsString(const uint16_t* object, uint32_t index)
+bool TESParameters_GetParamIsString(const uint16_t* arFuncData, uint32_t aiParam)
 {
-    uint16_t kind = *object;
-    if (index < scriptFunctions_2[kind].count)
+    uint16_t kind = *arFuncData;
+    if (aiParam < scriptFunctions_2[kind].count)
     {
-        uint32_t value = scriptFunctions_2[kind].entries[index].unknown008;
+        uint32_t value = scriptFunctions_2[kind].entries[aiParam].unknown008;
         if (value == 0 || value == 0x4a || value == 0x53)
             return true;
     }
@@ -744,16 +744,16 @@ void BSFixedString_dtor(ConditionString* string);                             //
 // Sets one parameter of a condition. Functions with more than two parameters pack the first two as 16-bit halves
 // and keep the third whole. Otherwise a string parameter keeps its own heap string (made, reassigned or freed when
 // the text is empty), and any other parameter is stored as given.
-void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t index, void* value)
+void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, void* apData)
 {
     const uint16_t function = condition.iFunction;
     if (scriptFunctions_2[function].paramCount <= 2) {
-        if (index < scriptFunctions_2[function].paramCount) {
-            const uint32_t type = scriptFunctions_2[function].params[index].type;
+        if (auiParam < scriptFunctions_2[function].paramCount) {
+            const uint32_t type = scriptFunctions_2[function].params[auiParam].type;
             if (type == 0x4A || type == 0 || type == 0x53) {
-                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.params[index]);
+                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.params[auiParam]);
                 ConditionString* string = *slot;
-                const char* text = static_cast<const char*>(value);
+                const char* text = static_cast<const char*>(apData);
                 if (text && *text) {
                     if (!string) {
                         void* memory = operator_new(sizeof(ConditionString));
@@ -774,20 +774,20 @@ void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t index, void* 
                 return;
             }
         }
-        condition.params[index] = value;
+        condition.params[auiParam] = apData;
         return;
     }
-    switch (index) {
+    switch (auiParam) {
     case 0:
         *reinterpret_cast<uint64_t*>(&condition.params[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(value));
+            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(apData));
         break;
     case 1:
         *reinterpret_cast<uint64_t*>(&condition.params[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(value) << 16);
+            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(apData) << 16);
         break;
     case 2:
-        condition.params[1] = value;
+        condition.params[1] = apData;
         break;
     }
 }
@@ -827,9 +827,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -841,9 +841,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESParameters_lambda_4b05d4aa_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESParameters_lambda_4b05d4aa_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -873,9 +873,9 @@ struct SetResourcePriority
     bool TESParameters_lambda_e6eae850_operator_call(Resource* const& entry) const;
 };
 
-bool SetResourcePriority::TESParameters_lambda_e6eae850_operator_call(Resource* const& entry) const
+bool SetResourcePriority::TESParameters_lambda_e6eae850_operator_call(Resource* const& aHandle) const
 {
-    Resource* resource = entry;
+    Resource* resource = aHandle;
     if (resource)
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->GetPriorityQueue(), resource, priority);
     return false;
@@ -888,9 +888,9 @@ namespace ns_TESParameters_lambda_f28db584_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESParameters_lambda_f28db584_operator_call(void*, void** handle)
+bool TESParameters_lambda_f28db584_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESParameters_lambda_f28db584_operator_call
@@ -902,9 +902,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESParameters_lambda_f28db584_helper_func_cdecl(void* const& item)
+bool TESParameters_lambda_f28db584_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESParameters_lambda_f28db584_helper_func_cdecl
@@ -922,10 +922,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool TESParameters_lambda_62537c59_operator_call(void* context, Entry** item)
+bool TESParameters_lambda_62537c59_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -943,10 +943,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESParameters_lambda_62537c59_helper_func_cdecl(ManagedObject* const& object)
+bool TESParameters_lambda_62537c59_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -963,10 +963,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESParameters_lambda_ddb6788f_operator_call(void* context, ManagedObject* const& object)
+bool TESParameters_lambda_ddb6788f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -983,10 +983,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESParameters_lambda_ddb6788f_helper_func_cdecl(ManagedObject* const& object)
+bool TESParameters_lambda_ddb6788f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

@@ -140,12 +140,12 @@ public:
 };
 
 // Virtual slot 7: prepares the input buffer, then runs both deform passes into the output buffer.
-void hclObjectSpaceMeshMeshDeformPNOperator::getBufferUsage(void* context)
+void hclObjectSpaceMeshMeshDeformPNOperator::getBufferUsage(void* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(context, inputBuffer);
-    hclBufferUsageTracker_flagAllVerticesRead(context, inputBuffer, 0);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, context, outputBuffer, 0);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, context, outputBuffer, 1);
+    hclBufferUsageTracker_flagTrianglesRead(tracker, inputBuffer);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, inputBuffer, 0);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, 0);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, 1);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_getBufferUsage
 

@@ -32,11 +32,11 @@ public:
     bool m_bFreeze;
 };
 
-NiMemStream::NiMemStream(void* buffer, uint64_t size) : NiBinaryStream(this) {
-    this->m_pBuffer = buffer;
+NiMemStream::NiMemStream(void* pBuffer, uint64_t auiSize) : NiBinaryStream(this) {
+    this->m_pBuffer = pBuffer;
     this->m_uiPos = 0;
-    this->m_uiAllocSize = size;
-    this->m_uiEnd = size;
+    this->m_uiAllocSize = auiSize;
+    this->m_uiEnd = auiSize;
     this->m_bUserMemory = true;
     this->m_bFreeze = false;
 }
@@ -160,9 +160,9 @@ public:
     size_t size;       // the end of the buffer's data
 };
 
-void NiMemStream::Seek(int64_t offset)
+void NiMemStream::Seek(int64_t iNumBytes)
 {
-    int64_t target = static_cast<int64_t>(position) + offset;
+    int64_t target = static_cast<int64_t>(position) + iNumBytes;
     if (target >= 0 && static_cast<size_t>(target) < size)
     {
         position = target;
@@ -223,16 +223,16 @@ struct NiMemStream {
     uint64_t m_uiEnd;
 };
 
-extern "C" uint64_t NiMemStream_DoRead(NiMemStream* self, void* dest, uint64_t count)
+extern "C" uint64_t NiMemStream_DoRead(NiMemStream* self, void* pBuffer, uint64_t uiBytes)
 {
     uint64_t avail = self->m_uiEnd - self->m_uiPos;
-    if (count > avail) {
-        count = avail;
+    if (uiBytes > avail) {
+        uiBytes = avail;
     }
     void* src = reinterpret_cast<void*>(self->m_pBuffer + self->m_uiPos);
-    memcpy_s(dest, count, src, count);
-    self->m_uiPos += count;
-    return count;
+    memcpy_s(pBuffer, uiBytes, src, uiBytes);
+    self->m_uiPos += uiBytes;
+    return uiBytes;
 }
 }   // namespace ns_NiMemStream_DoRead
 

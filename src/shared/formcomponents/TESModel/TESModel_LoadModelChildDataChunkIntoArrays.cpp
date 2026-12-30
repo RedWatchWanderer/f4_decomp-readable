@@ -66,31 +66,31 @@ extern void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Resou
                           ResourceArray &, TESFile *);
 
 // src: TESModel resource members and file identifier layout
-void TESModel_LoadModelChildDataChunkIntoArrays(BSResource::ID *&textures, signed char &numTextures,
-                   signed char &numTexturesSRGB, unsigned *&addons,
-                   signed char &numAddons, BSResource::ID *&materials,
-                   signed char &numMaterials, TESFile *file) {
-  ResourceArray textureIDs;
-  AddonArray addonIDs;
-  ResourceArray materialIDs;
-  LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(textureIDs, numTexturesSRGB, addonIDs, materialIDs, file);
-  if (textureIDs.array.size)
-    textures = new (MemoryManager_Instance_cbuffer) BSResource::ID[textureIDs.array.size];
-  for (unsigned i = 0; i < textureIDs.array.size; ++i)
-    textures[i] = textureIDs[i];
-  if (materialIDs.array.size)
-    materials = new (MemoryManager_Instance_cbuffer) BSResource::ID[materialIDs.array.size];
-  for (unsigned i = 0; i < materialIDs.array.size; ++i)
-    materials[i] = materialIDs[i];
-  numTextures = static_cast<signed char>(textureIDs.array.size);
-  numMaterials = static_cast<signed char>(materialIDs.array.size);
-  if (addonIDs.array.size) {
-    addons = new (MemoryManager_Instance_cbuffer) unsigned[addonIDs.array.size];
-    for (unsigned i = 0; i < addonIDs.array.size; ++i)
-      addons[i] = addonIDs[i];
+void TESModel_LoadModelChildDataChunkIntoArrays(BSResource::ID *&arpTexturesA, signed char &aruiTexturesCount,
+                   signed char &aruiNumTexturesSRGB, unsigned *&arpAddOnsA,
+                   signed char &aruiAddonsCount, BSResource::ID *&arpMaterialsA,
+                   signed char &arMaterialsCount, TESFile *apFile) {
+  ResourceArray texturesScrapA;
+  AddonArray addonsScrapA;
+  ResourceArray materialsScrapA;
+  LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(texturesScrapA, aruiNumTexturesSRGB, addonsScrapA, materialsScrapA, apFile);
+  if (texturesScrapA.array.size)
+    arpTexturesA = new (MemoryManager_Instance_cbuffer) BSResource::ID[texturesScrapA.array.size];
+  for (unsigned i = 0; i < texturesScrapA.array.size; ++i)
+    arpTexturesA[i] = texturesScrapA[i];
+  if (materialsScrapA.array.size)
+    arpMaterialsA = new (MemoryManager_Instance_cbuffer) BSResource::ID[materialsScrapA.array.size];
+  for (unsigned i = 0; i < materialsScrapA.array.size; ++i)
+    arpMaterialsA[i] = materialsScrapA[i];
+  aruiTexturesCount = static_cast<signed char>(texturesScrapA.array.size);
+  arMaterialsCount = static_cast<signed char>(materialsScrapA.array.size);
+  if (addonsScrapA.array.size) {
+    arpAddOnsA = new (MemoryManager_Instance_cbuffer) unsigned[addonsScrapA.array.size];
+    for (unsigned i = 0; i < addonsScrapA.array.size; ++i)
+      arpAddOnsA[i] = addonsScrapA[i];
   }
-  numAddons = static_cast<signed char>(addonIDs.array.size);
-  materialIDs.release();
-  addonIDs.release();
-  textureIDs.release();
+  aruiAddonsCount = static_cast<signed char>(addonsScrapA.array.size);
+  materialsScrapA.release();
+  addonsScrapA.release();
+  texturesScrapA.release();
 }

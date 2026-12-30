@@ -184,9 +184,9 @@ public:
 
 // src: RTTI (slot 1 of BSCompanionSocket's vtable); the function's name is not known. Runs the base socket's
 // transfer and, when nothing moved and the result is one of the disconnect codes, marks the companion disconnected.
-CompanionSocketResult BSCompanionSocket::BSCompanionSocket_Receive(void* buffer, void* size, uint64_t* transferred)
+CompanionSocketResult BSCompanionSocket::BSCompanionSocket_Receive(void* apBuffer, void* auiBufferSize, uint64_t* transferred)
 {
-    CompanionSocketResult result = BSSocket_Receive(buffer, size, transferred);
+    CompanionSocketResult result = BSSocket_Receive(apBuffer, auiBufferSize, transferred);
     if (*transferred == 0 && (BSSocketError_NONE == result.code || BSSocketError_NOTCONN == result.code || BSSocketError_CONNRESET == result.code)) {
         bisConnected = false;
         CompanionConnectionEvent event = CompanionConnectionEvent();
@@ -314,11 +314,11 @@ struct BSTEventSinkOnCompanionDisconnected_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkOnCompanionDisconnected_EventPtrArray& array, BSTEventSinkOnCompanionDisconnected_Event*& key, BSTEventSinkOnCompanionDisconnected_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkOnCompanionDisconnected_EventPtrArray& arArray, BSTEventSinkOnCompanionDisconnected_Event*& arValue, BSTEventSinkOnCompanionDisconnected_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -336,11 +336,11 @@ struct BSTEventSinkOnCompanionDisconnected_EventPtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkOnCompanionDisconnected_EventPtrArray& array, BSTEventSinkOnCompanionDisconnected_Event*& key)
+bool IsInArray(BSTEventSinkOnCompanionDisconnected_EventPtrArray& arArray, BSTEventSinkOnCompanionDisconnected_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -540,12 +540,12 @@ struct BSTEventSinkOnCompanionDisconnected_EventPtrArray : BSTArrayHeapAllocator
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkOnCompanionDisconnected_EventPtrArray::Add(BSTEventSinkOnCompanionDisconnected_Event* const& item)
+uint32_t BSTEventSinkOnCompanionDisconnected_EventPtrArray::Add(BSTEventSinkOnCompanionDisconnected_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(data)[index]) BSTEventSinkOnCompanionDisconnected_Event*(item);
+        new (&static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(data)[index]) BSTEventSinkOnCompanionDisconnected_Event*(aValue);
     }
     return index;
 }
@@ -579,10 +579,10 @@ struct BSTEventSinkOnCompanionDisconnected_EventPtrArray : BSTArrayHeapAllocator
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkOnCompanionDisconnected_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkOnCompanionDisconnected_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -614,9 +614,9 @@ struct BSTEventSinkOnCompanionDisconnected_EventPtrArray : BSTArrayHeapAllocator
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkOnCompanionDisconnected_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkOnCompanionDisconnected_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_OnCompanionDisconnected
 
@@ -730,7 +730,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_OnCompanionDisconnected_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_OnCompanionDisconnected_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -744,7 +744,7 @@ void Unknown::BSTEventSource_OnCompanionDisconnected_Event_Notify(const UnknownE
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -831,24 +831,24 @@ public:
     void BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -912,15 +912,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_OnCompanionDisconnected(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -928,18 +928,18 @@ void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists*
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_OnCompanionDisconnected(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

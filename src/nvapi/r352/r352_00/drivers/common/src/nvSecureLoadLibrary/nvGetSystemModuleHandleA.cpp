@@ -9,16 +9,16 @@ extern "C" HINSTANCE* __cdecl nvGetSystemModuleHandleW(const wchar_t* pszModuleN
 wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 
 // src: PC_PDB_2019 0x14296b5a0 (ANSI form of nvGetSystemModuleHandleW)
-extern "C" HINSTANCE* __cdecl nvGetSystemModuleHandleA(const char* pszModuleName)
+extern "C" HINSTANCE* __cdecl nvGetSystemModuleHandleA(const char* fileName)
 {
     HINSTANCE* hResult = 0;
-    wchar_t* pszWideFileName = CreateUnicodeStringFromAscii(pszModuleName);
+    wchar_t* unicodeFileName = CreateUnicodeStringFromAscii(fileName);
 
-    if (!pszModuleName || pszWideFileName)
+    if (!fileName || unicodeFileName)
     {
-        hResult = nvGetSystemModuleHandleW(pszWideFileName);
+        hResult = nvGetSystemModuleHandleW(unicodeFileName);
     }
 
-    LocalFree(pszWideFileName);
+    LocalFree(unicodeFileName);
     return hResult;
 }

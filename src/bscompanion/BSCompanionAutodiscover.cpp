@@ -166,11 +166,11 @@ struct Manager {
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 // src: reasoned; sets the global manager flag byte when the manager exists. Name unknown.
-void BSCompanionAutodiscover_SetIsBusy(bool value)
+void BSCompanionAutodiscover_SetIsBusy(bool aIsBusy)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
     if (manager) {
-        manager->flag = value;
+        manager->flag = aIsBusy;
     }
 }
 }   // namespace ns_BSCompanionAutodiscover_SetIsBusy
@@ -245,12 +245,12 @@ void BSCompanionAutodiscover_RespondToRequest(BSCompanionAutodiscover* thread, M
 void BSCompanionAutodiscover::BSCompanionAutodiscover_WaitForRequest()
 {
     uint32_t key;
-    uint64_t timeout = 0;
+    uint64_t uiBytesReceived = 0;
     for (;;)
     {
-        char buffer[0x80];
-        Message message;
-        uint32_t id = *BSUDPSocket_Receive(queue, &key, buffer, sizeof(buffer), &timeout, &message);
+        char bufA[0x80];
+        Message clientAddr;
+        uint32_t id = *BSUDPSocket_Receive(queue, &key, bufA, sizeof(bufA), &uiBytesReceived, &clientAddr);
         if (!running)
         {
             return;
@@ -261,7 +261,7 @@ void BSCompanionAutodiscover::BSCompanionAutodiscover_WaitForRequest()
         }
         if (running)
         {
-            BSCompanionAutodiscover_RespondToRequest(this, &message);
+            BSCompanionAutodiscover_RespondToRequest(this, &clientAddr);
         }
         return;
     }

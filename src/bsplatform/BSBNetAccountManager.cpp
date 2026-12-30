@@ -577,16 +577,16 @@ struct BSBNetAccountManager {
 uint64_t BSBNetAccountManager::GetUnacceptedLegalDocumentsListAsync(LocalFn aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (IsLoggedIn(false)) {
-        AsyncOp op = bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat(
+        AsyncOp asyncProxy = bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat(
             upUser.get(),
             bnet_LanguageStringToEnum(pParent->sCountry.c_str()),
             str_TXT,
             bnet_CountryStringToEnum(pParent->sLanguage.c_str()),
             true,
             CallbackBind(this, (void(*)())BSPlatform_BSBNetAccountManager_OnListLegalDocuments));
-        uiReqId = op.uiRequestId;
+        uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
-            BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
+            BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Legal_ListUnacceptedLegalDocuments);
         }
@@ -736,7 +736,7 @@ private:
 };
 
 void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
-                                                       bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument> > >&& aupResult,
+                                                       bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument> > >&& aspResult,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
@@ -746,25 +746,25 @@ void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
     BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
-      BSTArray<BSLegalDocument, BSTArrayHeapAllocator> documents;
-      if (aupResult.get() && result == BNETRESULT_OK) {
-        for (bnet::LegalDocument* it = aupResult.get()->begin(); it != aupResult.get()->end(); ++it)
-          documents.push_back(BSLegalDocument(*it));
+      BSTArray<BSLegalDocument, BSTArrayHeapAllocator> documentList;
+      if (aspResult.get() && result == BNETRESULT_OK) {
+        for (bnet::LegalDocument* it = aspResult.get()->begin(); it != aspResult.get()->end(); ++it)
+          documentList.push_back(BSLegalDocument(*it));
         DocumentLess compare = DocumentLess();
-        uint32_t count = documents.size;
+        uint32_t count = documentList.size;
         if (count > 1) {
           uint32_t high = count - 1;
           if (high != 0) {
-            uint32_t pivot = ArrayPartitionRecursive_BSPlatform(documents, compare, 0, high);
+            uint32_t pivot = ArrayPartitionRecursive_BSPlatform(documentList, compare, 0, high);
             if (pivot != 0)
-              ArrayQuickSortRecursive_BSPlatform(documents, compare, 0, pivot - 1);
-            if (pivot < documents.size - 1)
-              ArrayQuickSortRecursive_BSPlatform(documents, compare, pivot + 1, high);
+              ArrayQuickSortRecursive_BSPlatform(documentList, compare, 0, pivot - 1);
+            if (pivot < documentList.size - 1)
+              ArrayQuickSortRecursive_BSPlatform(documentList, compare, pivot + 1, high);
           }
         }
       }
       if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, documents);
+        pTypedRequest->callback(result, aOperationId, documentList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -977,7 +977,7 @@ private:
 };
 
 void BSBNetAccountManager::OnListEntitlements(uint64_t aOperationId,
-                                                       bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item> >&& aupResult,
+                                                       bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item> >&& aspResult,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
@@ -987,13 +987,13 @@ void BSBNetAccountManager::OnListEntitlements(uint64_t aOperationId,
     BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
-      BSTArray<BSEntitlement, BSTArrayHeapAllocator> entitlements;
-      if (aupResult.get() && result == BNETRESULT_OK) {
-        for (bnet::Entitlements::Item* it = aupResult.get()->begin(); it != aupResult.get()->end(); ++it)
-          entitlements.push_back(BSEntitlement(*it));
+      BSTArray<BSEntitlement, BSTArrayHeapAllocator> entitlementsList;
+      if (aspResult.get() && result == BNETRESULT_OK) {
+        for (bnet::Entitlements::Item* it = aspResult.get()->begin(); it != aspResult.get()->end(); ++it)
+          entitlementsList.push_back(BSEntitlement(*it));
       }
       if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, entitlements);
+        pTypedRequest->callback(result, aOperationId, entitlementsList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -1004,73 +1004,73 @@ void BSBNetAccountManager::OnListEntitlements(uint64_t aOperationId,
 
 // @f4 0x1425b7450
 namespace ns_BSPlatform_BSBNetAccountManager_LoginSyncCallback {
-void BSPlatform_BSBNetAccountManager_LoginSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_LoginSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_LoginSyncCallback
 
 // @f4 0x1425b7460
 namespace ns_BSPlatform_BSBNetAccountManager_CreateQuickAccountSyncCallback {
-void BSPlatform_BSBNetAccountManager_CreateQuickAccountSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_CreateQuickAccountSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_CreateQuickAccountSyncCallback
 
 // @f4 0x1425b7470
 namespace ns_BSPlatform_BSBNetAccountManager_IsAccountLinkableSyncCallback {
-void BSPlatform_BSBNetAccountManager_IsAccountLinkableSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_IsAccountLinkableSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_IsAccountLinkableSyncCallback
 
 // @f4 0x1425b7480
 namespace ns_BSPlatform_BSBNetAccountManager_LinkSyncCallback {
-void BSPlatform_BSBNetAccountManager_LinkSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_LinkSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_LinkSyncCallback
 
 // @f4 0x1425b7490
 namespace ns_BSPlatform_BSBNetAccountManager_UnlinkSyncCallback {
-void BSPlatform_BSBNetAccountManager_UnlinkSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_UnlinkSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_UnlinkSyncCallback
 
 // @f4 0x1425b74a0
 namespace ns_BSPlatform_BSBNetAccountManager_VerifyLinkSyncCallback {
-void BSPlatform_BSBNetAccountManager_VerifyLinkSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_VerifyLinkSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_VerifyLinkSyncCallback
 
 // @f4 0x1425b74b0
 namespace ns_BSPlatform_BSBNetAccountManager_RequestCodeSyncCallback {
-void BSPlatform_BSBNetAccountManager_RequestCodeSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_RequestCodeSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_RequestCodeSyncCallback
 
 // @f4 0x1425b74c0
 namespace ns_BSPlatform_BSBNetAccountManager_VerifyCodeSyncCallback {
-void BSPlatform_BSBNetAccountManager_VerifyCodeSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_VerifyCodeSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_VerifyCodeSyncCallback
 
@@ -1103,13 +1103,13 @@ public:
 
 // Completion callback bound by BSBNetAccountManager::GetLegalDocumentsList and GetUnacceptedLegalDocumentsList: hands the result and, on success,
 // a copy of the received list to the waiting caller.
-void BSBNetAccountManager::GetLegalDocumentsListSyncCallback(BNetResult result, uint64_t, const DocumentArray& documents,
-                                     BNetResult* resultOut, DocumentArray* documentsOut)
+void BSBNetAccountManager::GetLegalDocumentsListSyncCallback(BNetResult aeResult, uint64_t, const DocumentArray& arDocumentList,
+                                     BNetResult* apResultOut, DocumentArray* apDocumentListOut)
 {
-    if (resultOut)
-        *resultOut = result;
-    if (documentsOut && result == kBNetResult_Success)
-        documents.CopyTo(*documentsOut);
+    if (apResultOut)
+        *apResultOut = aeResult;
+    if (apDocumentListOut && aeResult == kBNetResult_Success)
+        arDocumentList.CopyTo(*apDocumentListOut);
 }
 
 }
@@ -1117,10 +1117,10 @@ void BSBNetAccountManager::GetLegalDocumentsListSyncCallback(BNetResult result, 
 
 // @f4 0x1425b7500
 namespace ns_BSPlatform_BSBNetAccountManager_AcceptLegalDocumentSyncCallback {
-void BSPlatform_BSBNetAccountManager_AcceptLegalDocumentSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSBNetAccountManager_AcceptLegalDocumentSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_AcceptLegalDocumentSyncCallback
 
@@ -1153,13 +1153,13 @@ public:
 
 // Completion callback bound by BSBNetAccountManager::GetEntitlementsList: hands the result and, on success,
 // a copy of the received list to the waiting caller.
-void BSBNetAccountManager::GetEntitlementsListSyncCallback(BNetResult result, uint64_t, const EntitlementArray& entitlements,
-                                     BNetResult* resultOut, EntitlementArray* entitlementsOut)
+void BSBNetAccountManager::GetEntitlementsListSyncCallback(BNetResult aeResult, uint64_t, const EntitlementArray& arEntitlementsList,
+                                     BNetResult* apResultOut, EntitlementArray* apEntitlementsListOut)
 {
-    if (resultOut)
-        *resultOut = result;
-    if (entitlementsOut && result == kBNetResult_Success)
-        entitlements.CopyTo(*entitlementsOut);
+    if (apResultOut)
+        *apResultOut = aeResult;
+    if (apEntitlementsListOut && aeResult == kBNetResult_Success)
+        arEntitlementsList.CopyTo(*apEntitlementsListOut);
 }
 
 }
@@ -1169,16 +1169,16 @@ void BSBNetAccountManager::GetEntitlementsListSyncCallback(BNetResult result, ui
 namespace ns_BSBNetAccountManager_lambda_fb41d256_operator_call {
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void *callback, void *argument, uint32_t mode);
 
-void BSBNetAccountManager_lambda_fb41d256_operator_call(void *object, uint32_t value, void *unused,
-                   void *firstArgument, void *secondArgument) {
+void BSBNetAccountManager_lambda_fb41d256_operator_call(void *object, uint32_t aeResult, void *auiRequestId,
+                   void *apEmailAddress, void *apCountryCode) {
   uint32_t *stored = *static_cast<uint32_t **>(object);
-  *stored = value;
-  if (value == 0) {
+  *stored = aeResult;
+  if (aeResult == 0) {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(*reinterpret_cast<void **>(static_cast<char *>(object) + 8),
-                  firstArgument, 0);
+                  apEmailAddress, 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(
         *reinterpret_cast<void **>(static_cast<char *>(object) + 0x10),
-        secondArgument, 0);
+        apCountryCode, 0);
   }
 }
 }   // namespace ns_BSBNetAccountManager_lambda_fb41d256_operator_call
@@ -1221,9 +1221,9 @@ FuncClass::FuncClass(Lambda&& func)
     this->impl = impl;
 }
 
-FuncClass* std_function_ctor_lambda_fb41d256(FuncClass* self, Lambda&& func)
+FuncClass* std_function_ctor_lambda_fb41d256(FuncClass* self, Lambda&& _Func)
 {
-    self->FuncClass::FuncClass(static_cast<Lambda&&>(func));
+    self->FuncClass::FuncClass(static_cast<Lambda&&>(_Func));
     return self;
 }
 }   // namespace ns_std_function_ctor_lambda_fb41d256
@@ -1243,11 +1243,11 @@ struct ExternalAuthInfo
 extern void* bnet_ExternalAuthInfo_vftable[];
 void bnet_impl_detail_FixedString_ctor_char_1024(void*, unsigned __int64);
 
-ExternalAuthInfo* bnet_ExternalAuthInfo_ctor_FixedString(ExternalAuthInfo* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+ExternalAuthInfo* bnet_ExternalAuthInfo_ctor_FixedString(ExternalAuthInfo* apThis, unsigned int scheme, unsigned __int64 payload)
 {
-	apThis->u8 = (unsigned int)auiArg1;
+	apThis->u8 = (unsigned int)scheme;
 	apThis->pVtable = bnet_ExternalAuthInfo_vftable;
-	bnet_impl_detail_FixedString_ctor_char_1024(&apThis->k10, auiArg2);
+	bnet_impl_detail_FixedString_ctor_char_1024(&apThis->k10, payload);
 	return apThis;
 }
 }   // namespace ns_bnet_ExternalAuthInfo_ctor_FixedString
@@ -1256,9 +1256,9 @@ ExternalAuthInfo* bnet_ExternalAuthInfo_ctor_FixedString(ExternalAuthInfo* apThi
 namespace ns_std_Bind_operator_call_BSEntitlement {
 typedef void (*Callback)(void* apA, int aiB, void* apC, void* apD, void* apE, void* apF);
 
-void std_Bind_operator_call_BSEntitlement(void** apThis, int* apB, void** apC, void* apD)
+void std_Bind_operator_call_BSEntitlement(void** apThis, int* _V0, void** _V1, void* _V2)
 {
-	reinterpret_cast<Callback>(apThis[0])(apThis[6], *apB, *apC, apD, apThis[2], apThis[1]);
+	reinterpret_cast<Callback>(apThis[0])(apThis[6], *_V0, *_V1, _V2, apThis[2], apThis[1]);
 }
 }   // namespace ns_std_Bind_operator_call_BSEntitlement
 
@@ -1266,9 +1266,9 @@ void std_Bind_operator_call_BSEntitlement(void** apThis, int* apB, void** apC, v
 namespace ns_std_Bind_operator_call_BSLegalDocument {
 typedef void (*Callback)(void* apA, int aiB, void* apC, void* apD, void* apE, void* apF);
 
-void std_Bind_operator_call_BSLegalDocument(void** apThis, int* apB, void** apC, void* apD)
+void std_Bind_operator_call_BSLegalDocument(void** apThis, int* _V0, void** _V1, void* _V2)
 {
-	reinterpret_cast<Callback>(apThis[0])(apThis[6], *apB, *apC, apD, apThis[2], apThis[1]);
+	reinterpret_cast<Callback>(apThis[0])(apThis[6], *_V0, *_V1, _V2, apThis[2], apThis[1]);
 }
 }   // namespace ns_std_Bind_operator_call_BSLegalDocument
 
@@ -1366,17 +1366,17 @@ unsigned int ArrayPartitionRecursive(BSTArray<BSPlatform::BSLegalDocument, BSTAr
 namespace ns_ArrayQuickSortRecursive_BSPlatform {
 unsigned int ArrayPartitionRecursive_BSPlatform(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BSPlatform(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_BSPlatform(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BSPlatform(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_BSPlatform(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_BSPlatform(range, items, low, split - 1);
+            ArrayQuickSortRecursive_BSPlatform(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSPlatform
@@ -1425,10 +1425,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -1798,10 +1798,10 @@ struct UniquePtr {
 
 UniquePtr bnet_impl_UniquePtrFactory_Create_LegalDocument_BSBNetAccountManager(BoundCallback *object);
 
-UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager(const BoundCallback &source)
+UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager(const BoundCallback &arg1)
 {
 	void *memory = BoundCallback::operator new(sizeof(BoundCallback));
-	BoundCallback *object = ::new (memory) BoundCallback(source);
+	BoundCallback *object = ::new (memory) BoundCallback(arg1);
 	return bnet_impl_UniquePtrFactory_Create_LegalDocument_BSBNetAccountManager(object);
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager
@@ -1811,9 +1811,9 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetA
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_BSBNetAccountManager(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_2(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_2(void* self, void* arg1, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_2(input, input, settings, extra, 0);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_2(arg1, arg1, settings, extra, 0);
     bnet_impl_UniquePtrFactory_Create_LegalDocument_BSBNetAccountManager(self, value);
     return self;
 }
@@ -1891,10 +1891,10 @@ struct UniquePtr {
 
 UniquePtr bnet_impl_UniquePtrFactory_Create_Vector_Entitlements_Item_BSBNetAccountManager(BoundCallback *object);
 
-UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_3(const BoundCallback &source)
+UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_3(const BoundCallback &arg1)
 {
 	void *memory = BoundCallback::operator new(sizeof(BoundCallback));
-	BoundCallback *object = ::new (memory) BoundCallback(source);
+	BoundCallback *object = ::new (memory) BoundCallback(arg1);
 	return bnet_impl_UniquePtrFactory_Create_Vector_Entitlements_Item_BSBNetAccountManager(object);
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_3
@@ -1904,9 +1904,9 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetA
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_Vector_Entitlements_Item_BSBNetAccountManager(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(void* self, void* arg1, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(input, input, settings, extra, 0);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(arg1, arg1, settings, extra, 0);
     bnet_impl_UniquePtrFactory_Create_Vector_Entitlements_Item_BSBNetAccountManager(self, value);
     return self;
 }
@@ -1984,10 +1984,10 @@ struct UniquePtr {
 
 UniquePtr bnet_impl_UniquePtrFactory_Create_AccountLinkingResult(BoundCallback *object);
 
-UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_5(const BoundCallback &source)
+UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_5(const BoundCallback &arg1)
 {
 	void *memory = BoundCallback::operator new(sizeof(BoundCallback));
-	BoundCallback *object = ::new (memory) BoundCallback(source);
+	BoundCallback *object = ::new (memory) BoundCallback(arg1);
 	return bnet_impl_UniquePtrFactory_Create_AccountLinkingResult(object);
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_5
@@ -1997,9 +1997,9 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetA
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_6(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_AccountLinkingResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_6(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_6(void* self, void* arg1, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_6(input, input, settings, extra, 0);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_6(arg1, arg1, settings, extra, 0);
     bnet_impl_UniquePtrFactory_Create_AccountLinkingResult(self, value);
     return self;
 }
@@ -2652,10 +2652,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_bnet_SteamExternalAuthInfo(SteamExternalAuthInfo* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_bnet_SteamExternalAuthInfo(SteamExternalAuthInfo* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_SteamExternalAuthInfo
@@ -2669,10 +2669,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_Callback_UniquePtr_FixedVector_LegalDocument(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_Callback_UniquePtr_FixedVector_LegalDocument(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_Callback_UniquePtr_FixedVector_LegalDocument
@@ -2686,10 +2686,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_UniquePtr_Vector_Entitlements_Item(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_UniquePtr_Vector_Entitlements_Item(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_Vector_Entitlements_Item
@@ -2703,10 +2703,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_UniquePtr_AccountLinkingResult(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_UniquePtr_AccountLinkingResult(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_AccountLinkingResult
@@ -2720,10 +2720,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_UniquePtr_AccountResult_AccountAuthenticationStatus(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_UniquePtr_AccountResult_AccountAuthenticationStatus(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_AccountResult_AccountAuthenticationStatus
@@ -2737,10 +2737,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_bnet_Callback_bool_bnet_HttpResponseInfo(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_bnet_Callback_bool_bnet_HttpResponseInfo(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_Callback_bool_bnet_HttpResponseInfo
@@ -2754,10 +2754,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_bnet_std_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_bnet_std_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_std_BSBNetAccountManager
@@ -2771,10 +2771,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_LegalDocument_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_LegalDocument_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_LegalDocument_BSBNetAccountManager
@@ -2788,10 +2788,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_Vector_Entitlements_Item_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_Vector_Entitlements_Item_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_Vector_Entitlements_Item_BSBNetAccountManager
@@ -2805,10 +2805,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_AccountLinkingResult_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_AccountLinkingResult_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_AccountLinkingResult_BSBNetAccountManager
@@ -2822,10 +2822,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager
@@ -2839,10 +2839,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_bool(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_bool(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_bool
@@ -2856,10 +2856,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_bnet_SteamExternalAuthInfo(SteamExternalAuthInfo* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_bnet_SteamExternalAuthInfo(SteamExternalAuthInfo* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_SteamExternalAuthInfo
@@ -2873,10 +2873,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_LegalDocument(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_LegalDocument(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_LegalDocument
@@ -2890,10 +2890,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_UniquePtr_Vector_Entitlements_Item(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_UniquePtr_Vector_Entitlements_Item(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_Vector_Entitlements_Item
@@ -2907,10 +2907,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_UniquePtr_AccountLinkingResult(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_UniquePtr_AccountLinkingResult(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_AccountLinkingResult
@@ -2924,10 +2924,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_UniquePtr_AccountResult_AccountAuthenticationStatus(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_UniquePtr_AccountResult_AccountAuthenticationStatus(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_AccountResult_AccountAuthenticationStatus
@@ -2941,10 +2941,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_bnet_Callback_bool_bnet_HttpResponseInfo(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_bnet_Callback_bool_bnet_HttpResponseInfo(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_Callback_bool_bnet_HttpResponseInfo
@@ -2958,10 +2958,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_bnet_std_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_bnet_std_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_std_BSBNetAccountManager
@@ -2975,10 +2975,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_LegalDocument_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_LegalDocument_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_LegalDocument_BSBNetAccountManager
@@ -2992,10 +2992,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_Vector_Entitlements_Item_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_Vector_Entitlements_Item_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_Vector_Entitlements_Item_BSBNetAccountManager
@@ -3009,10 +3009,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_AccountLinkingResult_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_AccountLinkingResult_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_AccountLinkingResult_BSBNetAccountManager
@@ -3026,10 +3026,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager
@@ -3043,10 +3043,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_bool(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_bool(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bool
@@ -3287,10 +3287,10 @@ struct BoundCallback {
 	}
 };
 
-BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager(const BoundCallback *source)
+BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager(const BoundCallback *arg1)
 {
-	void *memory = bnet_impl_Memory_s_allocator(0x468);
-	return ::new (memory) BoundCallback(*source);
+	void *ptr = bnet_impl_Memory_s_allocator(0x468);
+	return ::new (ptr) BoundCallback(*arg1);
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager
 
@@ -3386,10 +3386,10 @@ struct BoundCallback {
 	}
 };
 
-BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_3(const BoundCallback *source)
+BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_3(const BoundCallback *arg1)
 {
-	void *memory = bnet_impl_Memory_s_allocator(0x468);
-	return ::new (memory) BoundCallback(*source);
+	void *ptr = bnet_impl_Memory_s_allocator(0x468);
+	return ::new (ptr) BoundCallback(*arg1);
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_3
 
@@ -3480,8 +3480,8 @@ typedef Callback<UniquePtr<_impl::Vector<Entitlements::Item> >, HttpResponseInfo
 typedef CallbackBind<EntitlementCallback, BSPlatform::BSBNetAccountManager> BoundEntitlementCallback;
 }
 
-bnet::BoundEntitlementCallback* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(bnet::BoundEntitlementCallback* source) {
-    return new (std::nothrow) bnet::BoundEntitlementCallback(*source);
+bnet::BoundEntitlementCallback* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4(bnet::BoundEntitlementCallback* arg1) {
+    return new (std::nothrow) bnet::BoundEntitlementCallback(*arg1);
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_4
 
@@ -3509,10 +3509,10 @@ struct BoundCallback {
 	}
 };
 
-BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_5(const BoundCallback *source)
+BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_5(const BoundCallback *arg1)
 {
-	void *memory = bnet_impl_Memory_s_allocator(0x468);
-	return ::new (memory) BoundCallback(*source);
+	void *ptr = bnet_impl_Memory_s_allocator(0x468);
+	return ::new (ptr) BoundCallback(*arg1);
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSBNetAccountManager_5
 
@@ -3996,9 +3996,9 @@ struct Request {
 };
 
 // Constructor: the base request with bnet_impl_Memory_Deleter_bnet_std_void_t as its callback.
-Request* Request::bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSBNetAccountManager(void* name, void* unused, void* context)
+Request* Request::bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSBNetAccountManager(void* ptr, void* unused, void* context)
 {
-    bnet_UniquePtr_StaticCast_bnet_std_BSBNetAccountManager(this, name, bnet_impl_Memory_Deleter_bnet_std_void_t, context, 0);
+    bnet_UniquePtr_StaticCast_bnet_std_BSBNetAccountManager(this, ptr, bnet_impl_Memory_Deleter_bnet_std_void_t, context, 0);
     return this;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSBNetAccountManager
@@ -4104,9 +4104,9 @@ namespace ns_bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_BSBNetAccountMa
 extern const char bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_LegalDocument_address[];
 void bnet_UniquePtr_StaticCast_LegalDocument_BSBNetAccountManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_BSBNetAccountManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_BSBNetAccountManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_LegalDocument_BSBNetAccountManager(self, input, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_LegalDocument_address, key, 0);
+    bnet_UniquePtr_StaticCast_LegalDocument_BSBNetAccountManager(self, ptr, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_LegalDocument_address, key, 0);
     return self;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_BSBNetAccountManager
@@ -4212,9 +4212,9 @@ namespace ns_bnet_impl_UniquePtrFactory_StaticCast_Vector_Entitlements_Item_BSBN
 extern const char bnet_impl_Memory_Deleter_UniquePtr_Vector_Entitlements_Item_address[];
 void bnet_UniquePtr_StaticCast_Vector_Entitlements_Item_BSBNetAccountManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_Vector_Entitlements_Item_BSBNetAccountManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_Vector_Entitlements_Item_BSBNetAccountManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_Vector_Entitlements_Item_BSBNetAccountManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_Vector_Entitlements_Item_address, key, 0);
+    bnet_UniquePtr_StaticCast_Vector_Entitlements_Item_BSBNetAccountManager(self, ptr, bnet_impl_Memory_Deleter_UniquePtr_Vector_Entitlements_Item_address, key, 0);
     return self;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_Vector_Entitlements_Item_BSBNetAccountManager
@@ -4309,9 +4309,9 @@ namespace ns_bnet_impl_UniquePtrFactory_StaticCast_AccountLinkingResult_BSBNetAc
 extern const char bnet_impl_Memory_Deleter_UniquePtr_AccountLinkingResult_address[];
 void bnet_UniquePtr_StaticCast_AccountLinkingResult_BSBNetAccountManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_AccountLinkingResult_BSBNetAccountManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_AccountLinkingResult_BSBNetAccountManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_AccountLinkingResult_BSBNetAccountManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_AccountLinkingResult_address, key, 0);
+    bnet_UniquePtr_StaticCast_AccountLinkingResult_BSBNetAccountManager(self, ptr, bnet_impl_Memory_Deleter_UniquePtr_AccountLinkingResult_address, key, 0);
     return self;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_AccountLinkingResult_BSBNetAccountManager
@@ -4414,9 +4414,9 @@ struct Request {
 };
 
 // Constructor: the base request with bnet_impl_Memory_Deleter_UniquePtr_AccountResult_AccountAuthenticationStatus as its callback.
-Request* Request::bnet_impl_UniquePtrFactory_StaticCast_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(void* name, void* unused, void* context)
+Request* Request::bnet_impl_UniquePtrFactory_StaticCast_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(void* ptr, void* unused, void* context)
 {
-    bnet_UniquePtr_StaticCast_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(this, name, bnet_impl_Memory_Deleter_UniquePtr_AccountResult_AccountAuthenticationStatus, context, 0);
+    bnet_UniquePtr_StaticCast_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(this, ptr, bnet_impl_Memory_Deleter_UniquePtr_AccountResult_AccountAuthenticationStatus, context, 0);
     return this;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager
@@ -4510,9 +4510,9 @@ namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bool_BSBNetAccountManager {
 extern const char bnet_impl_Memory_Deleter_bnet_Callback_bool_bnet_HttpResponseInfo_address[];
 void bnet_UniquePtr_StaticCast_bool_BSBNetAccountManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_bool_BSBNetAccountManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_bool_BSBNetAccountManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_bool_BSBNetAccountManager(self, input, bnet_impl_Memory_Deleter_bnet_Callback_bool_bnet_HttpResponseInfo_address, key, 0);
+    bnet_UniquePtr_StaticCast_bool_BSBNetAccountManager(self, ptr, bnet_impl_Memory_Deleter_bnet_Callback_bool_bnet_HttpResponseInfo_address, key, 0);
     return self;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bool_BSBNetAccountManager
@@ -4544,12 +4544,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_fb41d256(size_t a_count)
+Item* std_Allocate_lambda_fb41d256(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -4587,12 +4587,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_BSEntitlement(size_t a_count)
+Item* std_Allocate_BSEntitlement(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -4630,12 +4630,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_BSBNetAccountManager_BSLegalDocument(size_t a_count)
+Item* std_Allocate_BSBNetAccountManager_BSLegalDocument(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -4671,12 +4671,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Bind_BSBNetAccountManager(size_t a_count)
+Item* std_Allocate_Bind_BSBNetAccountManager(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -4687,9 +4687,9 @@ Item* std_Allocate_Bind_BSBNetAccountManager(size_t a_count)
 namespace ns_std_Callable_obj_ApplyX_BSEntitlement {
 typedef void (*Callback)(void* apA, int aiB, void* apC, void* apD, void* apE, void* apF);
 
-void std_Callable_obj_ApplyX_BSEntitlement(void** apThis, int* apB, void** apC, void* apD)
+void std_Callable_obj_ApplyX_BSEntitlement(void** apThis, int* _V0, void** _V1, void* _V2)
 {
-	reinterpret_cast<Callback>(apThis[0])(apThis[6], *apB, *apC, apD, apThis[2], apThis[1]);
+	reinterpret_cast<Callback>(apThis[0])(apThis[6], *_V0, *_V1, _V2, apThis[2], apThis[1]);
 }
 }   // namespace ns_std_Callable_obj_ApplyX_BSEntitlement
 
@@ -4697,9 +4697,9 @@ void std_Callable_obj_ApplyX_BSEntitlement(void** apThis, int* apB, void** apC, 
 namespace ns_std_Callable_obj_ApplyX_BSBNetAccountManager_BSLegalDocument {
 typedef void (*Callback)(void* apA, int aiB, void* apC, void* apD, void* apE, void* apF);
 
-void std_Callable_obj_ApplyX_BSBNetAccountManager_BSLegalDocument(void** apThis, int* apB, void** apC, void* apD)
+void std_Callable_obj_ApplyX_BSBNetAccountManager_BSLegalDocument(void** apThis, int* _V0, void** _V1, void* _V2)
 {
-	reinterpret_cast<Callback>(apThis[0])(apThis[6], *apB, *apC, apD, apThis[2], apThis[1]);
+	reinterpret_cast<Callback>(apThis[0])(apThis[6], *_V0, *_V1, _V2, apThis[2], apThis[1]);
 }
 }   // namespace ns_std_Callable_obj_ApplyX_BSBNetAccountManager_BSLegalDocument
 
@@ -4771,7 +4771,7 @@ struct Host {
     Node* node;
 };
 
-void std_Func_class_Do_alloc_BSEntitlement(Host* self, Src* src) {
+void std_Func_class_Do_alloc_BSEntitlement(Host* self, Src* _Val) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4780,10 +4780,10 @@ void std_Func_class_Do_alloc_BSEntitlement(Host* self, Src* src) {
         std::_Xbad_alloc();
     }
     n->vptr = std_Func_impl_vftable_BSEntitlement;
-    n->unk08 = src->unk00;
-    n->unk10 = src->unk08;
-    n->unk18 = src->unk10;
-    n->unk38 = src->unk30;
+    n->unk08 = _Val->unk00;
+    n->unk10 = _Val->unk08;
+    n->unk18 = _Val->unk10;
+    n->unk38 = _Val->unk30;
     self->node = n;
 }
 }   // namespace ns_std_Func_class_Do_alloc_BSEntitlement
@@ -4838,7 +4838,7 @@ struct LegalDocsFunction
 
 // Builds the callable object <call> and stores it in the function object.
 // src: PDB 1.10.155 - std::_Func_class<...>::_Do_alloc
-void std_Func_class_Do_alloc_BSLegalDocument(LegalDocsFunction* function, const BoundLegalDocsCall* call)
+void std_Func_class_Do_alloc_BSLegalDocument(LegalDocsFunction* function, const BoundLegalDocsCall* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((__int64)(void*)MemoryManager_Instance_cbuffer, (__int64)(void*)&MemoryManager_Instance_uiinitFence);
@@ -4851,10 +4851,10 @@ void std_Func_class_Do_alloc_BSLegalDocument(LegalDocsFunction* function, const 
     }
 
     impl->vftable = (void*)std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-    impl->pmfOffset = call->pmfOffset;
-    impl->thisAdjust = call->thisAdjust;
-    impl->target = call->target;
-    impl->documents = call->documents;
+    impl->pmfOffset = _Val->pmfOffset;
+    impl->thisAdjust = _Val->thisAdjust;
+    impl->target = _Val->target;
+    impl->documents = _Val->documents;
     function->impl = impl;
 }
 }   // namespace ns_std_Func_class_Do_alloc_BSLegalDocument
@@ -4901,7 +4901,7 @@ struct FunctionObject {
     void* impl;        // +0x18
 };
 
-void std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager(FunctionObject* target, BoundCall* source)
+void std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager(FunctionObject* target, BoundCall* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4909,9 +4909,9 @@ void std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager(FunctionObject* targe
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-    impl->function = source->function;
-    impl->object = source->object;
-    impl->argument = source->argument;
+    impl->function = _Val->function;
+    impl->object = _Val->object;
+    impl->argument = _Val->argument;
     target->impl = impl;
 }
 }   // namespace ns_std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager
@@ -4978,10 +4978,10 @@ struct CallbackFunction
     void std_Func_class_Reset_BSEntitlement_BSBNetAccountManager(const EntitlementCallback& callback);
 };
 
-void CallbackFunction::std_Func_class_Reset_BSEntitlement_BSBNetAccountManager(const EntitlementCallback& callback)
+void CallbackFunction::std_Func_class_Reset_BSEntitlement_BSBNetAccountManager(const EntitlementCallback& _Val)
 {
     void* memory = AllocateCallback(sizeof(CallbackImplementation));
-    implementation = new (memory) CallbackImplementation(callback);
+    implementation = new (memory) CallbackImplementation(_Val);
 }
 }   // namespace ns_std_Func_class_Reset_BSEntitlement_BSBNetAccountManager
 
@@ -5034,7 +5034,7 @@ struct FuncClass
 };
 
 // Builds the callable object <_Val> into the function object.  src: PDB 1.10.155
-void std_Func_class_Reset_BSLegalDocument_BSBNetAccountManager(FuncClass* function, const BoundAccountCall* call)
+void std_Func_class_Reset_BSLegalDocument_BSBNetAccountManager(FuncClass* function, const BoundAccountCall* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((__int64)(void*)MemoryManager_Instance_cbuffer, (__int64)(void*)&MemoryManager_Instance_uiinitFence);
@@ -5047,10 +5047,10 @@ void std_Func_class_Reset_BSLegalDocument_BSBNetAccountManager(FuncClass* functi
     }
 
     impl->vftable = (void*)std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-    impl->offset = call->offset;
-    impl->thisAdjust = call->thisAdjust;
-    impl->target = call->target;
-    impl->account = call->account;
+    impl->offset = _Val->offset;
+    impl->thisAdjust = _Val->thisAdjust;
+    impl->target = _Val->target;
+    impl->account = _Val->account;
     function->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_BSLegalDocument_BSBNetAccountManager
@@ -5097,7 +5097,7 @@ struct FunctionObject {
     void* impl;        // +0x18
 };
 
-void std_Func_class_Reset_Bind_BSBNetAccountManager(FunctionObject* target, BoundCall* source)
+void std_Func_class_Reset_Bind_BSBNetAccountManager(FunctionObject* target, BoundCall* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5105,9 +5105,9 @@ void std_Func_class_Reset_Bind_BSBNetAccountManager(FunctionObject* target, Boun
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-    impl->function = source->function;
-    impl->object = source->object;
-    impl->argument = source->argument;
+    impl->function = _Val->function;
+    impl->object = _Val->object;
+    impl->argument = _Val->argument;
     target->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_Bind_BSBNetAccountManager
@@ -5149,7 +5149,7 @@ struct Host {
     Node* node;
 };
 
-void std_Func_class_Reset_alloc_BSEntitlement(Host* self, Src* src) {
+void std_Func_class_Reset_alloc_BSEntitlement(Host* self, Src* _Val) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -5158,10 +5158,10 @@ void std_Func_class_Reset_alloc_BSEntitlement(Host* self, Src* src) {
         std::_Xbad_alloc();
     }
     n->vptr = std_Func_impl_vftable_BSEntitlement;
-    n->unk08 = src->unk00;
-    n->unk10 = src->unk08;
-    n->unk18 = src->unk10;
-    n->unk38 = src->unk30;
+    n->unk08 = _Val->unk00;
+    n->unk10 = _Val->unk08;
+    n->unk18 = _Val->unk10;
+    n->unk38 = _Val->unk30;
     self->node = n;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_BSEntitlement
@@ -5203,7 +5203,7 @@ struct Host {
     Node* node;
 };
 
-void std_Func_class_Reset_alloc_BSLegalDocument(Host* self, Src* src) {
+void std_Func_class_Reset_alloc_BSLegalDocument(Host* self, Src* _Val) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -5212,10 +5212,10 @@ void std_Func_class_Reset_alloc_BSLegalDocument(Host* self, Src* src) {
         std::_Xbad_alloc();
     }
     n->vptr = std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-    n->unk08 = src->unk00;
-    n->unk10 = src->unk08;
-    n->unk18 = src->unk10;
-    n->unk38 = src->unk30;
+    n->unk08 = _Val->unk00;
+    n->unk10 = _Val->unk08;
+    n->unk18 = _Val->unk10;
+    n->unk38 = _Val->unk30;
     self->node = n;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_BSLegalDocument
@@ -5279,10 +5279,10 @@ struct CallbackFunction
     void std_Func_class_Reset_alloc_Bind_BSBNetAccountManager(const AccountCallback& callback);
 };
 
-void CallbackFunction::std_Func_class_Reset_alloc_Bind_BSBNetAccountManager(const AccountCallback& callback)
+void CallbackFunction::std_Func_class_Reset_alloc_Bind_BSBNetAccountManager(const AccountCallback& _Val)
 {
     void* memory = AllocateCallback(sizeof(CallbackImplementation));
-    implementation = new (memory) CallbackImplementation(callback);
+    implementation = new (memory) CallbackImplementation(_Val);
 }
 }   // namespace ns_std_Func_class_Reset_alloc_Bind_BSBNetAccountManager
 
@@ -5300,10 +5300,10 @@ public:
 };
 
 // src: reasoned name (std::vector::_Ucopy: uninitialized copy of [first, last) to dest with the vector's allocator)
-void* Vector::Ucopy(void* first, void* last, void* dest)
+void* Vector::Ucopy(void* _First, void* _Last, void* _Ptr)
 {
-    WrappedAllocator allocator;
-    return std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(first, last, dest, &allocator, 0, NonscalarPtrIteratorTag());
+    WrappedAllocator _Alval;
+    return std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(_First, _Last, _Ptr, &_Alval, 0, NonscalarPtrIteratorTag());
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Umove_int
 
@@ -5338,9 +5338,9 @@ namespace ns_std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int_Scalar_ptr_i
 void* std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
-void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
+void* UninitializedCopy(void* _First, void* _Last, void* _Dest, void* _Al)
 {
-    return std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(_First, _Last, _Dest, _Al, 0, NonscalarPtrIteratorTag());
 }
 }   // namespace ns_std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int_Scalar_ptr_iterator_tag
 
@@ -5354,9 +5354,9 @@ int *std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(int *first, int *las
     int *valueType, ScalarPtrIteratorTag tag);
 
 // std::_Uninitialized_move<int *, int *, std::_Wrap_alloc<bnet::_impl::StdAllocator<int> > >  // src: PDB 1.10.155
-int *std_Uninitialized_move_int_int_std_Wrap_alloc_bnet_impl_StdAllocator_int(int *first, int *last, int *dest, void *alloc)
+int *std_Uninitialized_move_int_int_std_Wrap_alloc_bnet_impl_StdAllocator_int(int *_First, int *_Last, int *_Dest, void *_Al)
 {
-    return std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(first, last, dest, alloc, nullptr, ScalarPtrIteratorTag());
+    return std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(_First, _Last, _Dest, _Al, nullptr, ScalarPtrIteratorTag());
 }
 }   // namespace ns_std_Uninitialized_move_int_int_std_Wrap_alloc_bnet_impl_StdAllocator_int
 
@@ -6178,12 +6178,12 @@ struct AccountCallbackBinding
 extern const void* const bnet_CallbackBind_vftable_AccountResult[];
 void bnet_Callback_ctor_BSBNetAccountManager_3(AccountCallbackBinding* binding);
 
-AccountCallbackBinding* bnet_CallbackBind_ctor_uint64_BNetError(AccountCallbackBinding* binding, AccountManager* manager, AccountCallback callback)
+AccountCallbackBinding* bnet_CallbackBind_ctor_uint64_BNetError(AccountCallbackBinding* binding, AccountManager* listener, AccountCallback fct)
 {
     bnet_Callback_ctor_BSBNetAccountManager_3(binding);
-    binding->manager = manager;
+    binding->manager = listener;
     binding->dispatch = bnet_CallbackBind_vftable_AccountResult;
-    binding->callback = callback;
+    binding->callback = fct;
     return binding;
 }
 }   // namespace ns_bnet_CallbackBind_ctor_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager_uint64
@@ -6230,12 +6230,12 @@ struct Source
 void bnet_Callback_bool_bnet_HttpResponseInfo_ctor(Object* apThis, Source* apOther);
 extern void* bnet_CallbackBind_vftable_bool[];
 
-Object* bnet_CallbackBind_ctor_bool(Object* apThis, Source* apOther)
+Object* bnet_CallbackBind_ctor_bool(Object* apThis, Source* other)
 {
-	bnet_Callback_bool_bnet_HttpResponseInfo_ctor(apThis, apOther);
+	bnet_Callback_bool_bnet_HttpResponseInfo_ctor(apThis, other);
 	apThis->pVtable = bnet_CallbackBind_vftable_bool;
-	apThis->u448 = apOther->u448;
-	apThis->u450 = apOther->u450;
+	apThis->u448 = other->u448;
+	apThis->u450 = other->u450;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackBind_ctor_bool
@@ -6901,10 +6901,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_bnet_std_void_t_BSBNetAccountManager(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_bnet_std_void_t_BSBNetAccountManager(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -6925,10 +6925,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_LegalDocument(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_LegalDocument(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -6949,10 +6949,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_Vector(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_Vector(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -6970,11 +6970,11 @@ struct OwnedPointer
 extern char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2;
 bool bnet_impl_OnAssertFail(const char *condition, const char *message, const char *file, int line);
 
-OwnedPointer *bnet_UniquePtr_ctor_AccountLinkingResult(OwnedPointer *owner, void *pointer, void *deleter)
+OwnedPointer *bnet_UniquePtr_ctor_AccountLinkingResult(OwnedPointer *owner, void *ptr, void *deleter)
 {
-    owner->pointer = pointer;
+    owner->pointer = ptr;
     owner->deleter = deleter;
-    if (pointer && !deleter) {
+    if (ptr && !deleter) {
         if (bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 90))
             __debugbreak();
     }
@@ -6996,10 +6996,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_AccountResult(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_AccountResult(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -7020,10 +7020,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_bool(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_bool(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -7054,9 +7054,9 @@ private:
 // Takes the other wrapper's callable over.
 extern void std_Func_class_Resetm_BSLegalDocument(void* pThis, void* pOther);
 
-Function::Function(Function&& other)
+Function::Function(Function&& _Right)
 {
-    std_Func_class_Resetm_BSLegalDocument(this, &other);
+    std_Func_class_Resetm_BSLegalDocument(this, &_Right);
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBNetAccountManager
 
@@ -8844,23 +8844,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_operator_assign_LegalDocument
@@ -8875,23 +8875,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_operator_assign
@@ -8906,23 +8906,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_operator_assign
@@ -8937,23 +8937,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_AccountResult_operator_assign
@@ -8968,23 +8968,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_User_operator_assign
@@ -9036,12 +9036,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSEntitlement(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSEntitlement(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSEntitlement
 
@@ -9058,12 +9058,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSLegalDocument(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSLegalDocument(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSLegalDocument
 
@@ -9078,11 +9078,11 @@ struct FuncClass
     void std_Func_class_operator_call_BSBNetAccountManager(int r, unsigned long long v1, const char* v2, const char* v3) const;
 };
 // src: PC_PDB_2019 0x1425be990
-void FuncClass::std_Func_class_operator_call_BSBNetAccountManager(int r, unsigned long long _Vx0, const char* _Vx1, const char* _Vx2) const
+void FuncClass::std_Func_class_operator_call_BSBNetAccountManager(int _Vx0, unsigned long long _Vx1, const char* _Vx2, const char* _Vx3) const
 {
     if (_Impl == 0)
         std::_Xbad_function_call();
-    _Impl->call(&r, &_Vx0, &_Vx1, &_Vx2);
+    _Impl->call(&_Vx0, &_Vx1, &_Vx2, &_Vx3);
 }
 }   // namespace ns_std_Func_class_operator_call_BSBNetAccountManager
 
@@ -9951,14 +9951,14 @@ public:
 };
 
 template <>
-uint32_t BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::Add(const BSPlatform::BSEntitlement& item) {
+uint32_t BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::Add(const BSPlatform::BSEntitlement& aValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
         idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSPlatform::BSEntitlement));
     }
     if (idx != 0xffffffffu) {
-        ConstructItems<const BSPlatform::BSEntitlement&>(idx, 1, item);
+        ConstructItems<const BSPlatform::BSEntitlement&>(idx, 1, aValue);
     }
     return idx;
 }
@@ -10101,15 +10101,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_32_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_32(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_32(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_32_uint64(self, src, len);
+    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_32_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_32
 
@@ -10195,15 +10195,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_1024_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_1024(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_1024(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_1024_uint64(self, src, len);
+    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_1024_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_1024
 
@@ -10282,15 +10282,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_96_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_96(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_96(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_96_uint64(self, src, len);
+    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_96_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_96
 
@@ -10939,7 +10939,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -10951,7 +10951,7 @@ void BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_Clear(Arr* arr, boo
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -11305,11 +11305,11 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 private:
-    void ConstructDefaultItems(uint32_t auiIndex, uint32_t auiCount)
+    void ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
     {
-        T* pItem = static_cast<T*>(this->data) + auiIndex;
-        for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
-            new (pItem) T();
+        T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+        for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+            new (ploc) T();
     }
 };
 
@@ -11385,9 +11385,9 @@ struct IdListCopier
 	uint32_t list[1];  // 20
 };
 
-void IdListCopier::bnet_impl_FixedVector_CopyStaticToDynamic_int_16(size_t a_reserve)
+void IdListCopier::bnet_impl_FixedVector_CopyStaticToDynamic_int_16(size_t newSize)
 {
-	ids.reserve(a_reserve);
+	ids.reserve(newSize);
 	for (size_t i = 0; i < count; ++i)
 		ids.push_back(list[i]);
 }
@@ -11441,10 +11441,10 @@ struct BSPlatform_BSEntitlementArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPlatform_BSEntitlementArray::DestructItems(uint32_t start, uint32_t count)
+void BSPlatform_BSEntitlementArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSEntitlement* item = &static_cast<BSPlatform_BSEntitlement*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPlatform_BSEntitlement* item = &static_cast<BSPlatform_BSEntitlement*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->BSPlatform_BSEntitlement_dtor();
         ++item;
     }
@@ -12750,10 +12750,10 @@ struct Array
     bool BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize);
 };
 
-bool Array::BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize)
+bool Array::BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     Functor f(&allocator);
-    return BSTArrayBase_SetAllocSize(&base, f.functor, allocator.capacity, allocSize, 0x30);
+    return BSTArrayBase_SetAllocSize(&base, f.functor, allocator.capacity, aiAllocSize, 0x30);
 }
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_SetAllocSize
 
@@ -12952,11 +12952,11 @@ void bnet::AccountQuickCreationInfo::SetUsername(const char* username)
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* tmp, uint32_t size);
 
-extern "C" void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Swap(void* self, uint32_t destIndex, uint32_t srcIndex)
+extern "C" void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Swap(void* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t* base = *reinterpret_cast<uint8_t**>(self);
-    uint8_t* dest = base + (static_cast<uint64_t>(destIndex) << 6);
-    uint8_t* src = base + (static_cast<uint64_t>(srcIndex) << 6);
+    uint8_t* dest = base + (static_cast<uint64_t>(aiIndex1) << 6);
+    uint8_t* src = base + (static_cast<uint64_t>(aiIndex2) << 6);
     uint8_t tmp[0x40];
     BSTArrayInternal_SwapElements(dest, src, tmp, 0x40);
 }
@@ -12967,10 +12967,10 @@ namespace ns_BSTArrayInternal_SwapItems_BSPlatform_BSLegalDocument_64_Swap {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Calls BSTArrayInternal_SwapElements for 0x40-byte items with a one-item scratch buffer on the stack.
-void BSTArrayInternal_SwapItems_BSPlatform_BSLegalDocument_64_Swap(void* target, void* source)
+void BSTArrayInternal_SwapItems_BSPlatform_BSLegalDocument_64_Swap(void* apItem1, void* apItem2)
 {
-    char scratch[0x40];
-    BSTArrayInternal_SwapElements(target, source, scratch, 0x40);
+    char tempBuffer[0x40];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x40);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSPlatform_BSLegalDocument_64_Swap
 
@@ -12994,17 +12994,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_fb41d256[];
 
-Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_fb41d256;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -13035,17 +13035,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSEntitlement[];
 
-Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSEntitlement;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -13077,17 +13077,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument[];
 
-Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -13118,17 +13118,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager[];
 
-Object* std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -13172,11 +13172,11 @@ struct Lambdafb41d256FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdafb41d256FuncImpl::_Delete_this(bool deallocate)
+void Lambdafb41d256FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fb41d256
@@ -13217,11 +13217,11 @@ struct AccountManagerEntitlementArrayBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void AccountManagerEntitlementArrayBindFuncImpl::_Delete_this(bool deallocate)
+void AccountManagerEntitlementArrayBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_BSEntitlement
@@ -13262,11 +13262,11 @@ struct AccountManagerLegalDocumentArrayBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void AccountManagerLegalDocumentArrayBindFuncImpl::_Delete_this(bool deallocate)
+void AccountManagerLegalDocumentArrayBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_BSBNetAccountManager_BSLegalDocument
@@ -13307,11 +13307,11 @@ struct AccountManagerResultBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void AccountManagerResultBindFuncImpl::_Delete_this(bool deallocate)
+void AccountManagerResultBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Pmf_wrap_BSBNetAccountManager
@@ -13368,9 +13368,9 @@ struct Object {
     void* unknown038;
 };
 
-void std_Func_impl_Do_call_BSEntitlement(Object* object, const uint32_t& value, void* const& source, void* context)
+void std_Func_impl_Do_call_BSEntitlement(Object* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->unknown008(object->unknown038, value, source, context, object->unknown018, object->unknown010);
+    object->unknown008(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSEntitlement
 
@@ -13385,9 +13385,9 @@ struct Object {
     void* unknown038;
 };
 
-void std_Func_impl_Do_call_BSBNetAccountManager_BSLegalDocument(Object* object, const uint32_t& value, void* const& source, void* context)
+void std_Func_impl_Do_call_BSBNetAccountManager_BSLegalDocument(Object* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->unknown008(object->unknown038, value, source, context, object->unknown018, object->unknown010);
+    object->unknown008(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSBNetAccountManager_BSLegalDocument
 
@@ -13425,9 +13425,9 @@ public:
 	BSPlatform::BSBNetAccountManager* manager;  // 28
 };
 
-void BoundBNetCall::std_Func_impl_Do_call_Pmf_wrap_BSBNetAccountManager(BSPlatform::BNetResult& a_result, uint64_t& a_value)
+void BoundBNetCall::std_Func_impl_Do_call_Pmf_wrap_BSBNetAccountManager(BSPlatform::BNetResult& _V0, uint64_t& _V1)
 {
-	(manager->*handler)(a_result, a_value, resultOut);
+	(manager->*handler)(_V0, _V1, resultOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_Pmf_wrap_BSBNetAccountManager
 
@@ -13827,7 +13827,7 @@ struct Buffer
     uint32_t* end;
 };
 
-uint64_t std_vector_int_bnet_impl_StdAllocator_int_Grow_to(const Buffer* buffer, uint64_t value)
+uint64_t std_vector_int_bnet_impl_StdAllocator_int_Grow_to(const Buffer* buffer, uint64_t _Count)
 {
     uint64_t capacity = buffer->end - buffer->begin;
     uint64_t half = capacity >> 1;
@@ -13836,8 +13836,8 @@ uint64_t std_vector_int_bnet_impl_StdAllocator_int_Grow_to(const Buffer* buffer,
         capacity = 0;
     else
         capacity += half;
-    if (capacity < value)
-        capacity = value;
+    if (capacity < _Count)
+        capacity = _Count;
     return capacity;
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Grow_to
@@ -13848,7 +13848,7 @@ struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_int_bnet_impl_StdAllocator_int_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+bool std_vector_int_bnet_impl_StdAllocator_int_Inside(Obj* self, unsigned __int64 _Ptr) { bool a = _Ptr < self->m_end; bool b = self->m_start <= _Ptr; return a && b; }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Inside
 
 // @f4 0x1425c1e50
@@ -13888,17 +13888,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_fb41d256[];
 
-Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_fb41d256;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -13929,17 +13929,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSEntitlement[];
 
-Object* std_Func_impl_Move_BSEntitlement(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_BSEntitlement(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSEntitlement;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -13977,20 +13977,20 @@ struct FuncImpl {
     uint64_t f40;
 };
 
-FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self, FuncImpl* dest) {
-    if (!dest) {
+FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self, FuncImpl* _Where) {
+    if (!_Where) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
-        if (!dest) std::_Xbad_alloc();
+        _Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+        if (!_Where) std::_Xbad_alloc();
     }
-    dest->vtable = &std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-    dest->f08 = self->f08;
-    dest->f10 = self->f10;
-    dest->f18 = self->f18;
-    dest->f38 = self->f38;
-    return dest;
+    _Where->vtable = &std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
+    _Where->f08 = self->f08;
+    _Where->f10 = self->f10;
+    _Where->f18 = self->f18;
+    _Where->f38 = self->f38;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument
 
@@ -14015,17 +14015,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager[];
 
-Object* std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -14104,12 +14104,12 @@ struct VectorBuffer {
 
 // Ensures vector buffer has space for at least count additional elements.
 // src: reasoned name
-void VectorBuffer::ReserveCapacity(uint64_t count) {
-    if ((uint64_t)(end - last) < count) {
-        if (0x3fffffffffffffffULL - (uint64_t)(last - first) < count) {
+void VectorBuffer::ReserveCapacity(uint64_t _Count) {
+    if ((uint64_t)(end - last) < _Count) {
+        if (0x3fffffffffffffffULL - (uint64_t)(last - first) < _Count) {
             std::_Xlength_error("vector<T> too long");
         }
-        uint64_t needed = (uint64_t)(last - first) + count;
+        uint64_t needed = (uint64_t)(last - first) + _Count;
         uint64_t cap = (uint64_t)(end - first);
         if (0x3fffffffffffffffULL - (cap >> 1) < cap) {
             cap = 0;
@@ -14155,21 +14155,21 @@ struct Callback
     }
 };
 
-void std_Func_class_Resetm_BSEntitlement(Callback* destination, Callback& source)
+void std_Func_class_Resetm_BSEntitlement(Callback* destination, Callback& _Right)
 {
-    if (!source.callable)
+    if (!_Right.callable)
     {
         destination->callable = 0;
     }
-    else if (source.UsesInlineStorage())
+    else if (_Right.UsesInlineStorage())
     {
-        destination->callable = source.callable->Move(destination->inlineStorage);
-        source.Reset();
+        destination->callable = _Right.callable->Move(destination->inlineStorage);
+        _Right.Reset();
     }
     else
     {
-        destination->callable = source.callable;
-        source.callable = 0;
+        destination->callable = _Right.callable;
+        _Right.callable = 0;
     }
 }
 }   // namespace ns_std_Func_class_Resetm_BSEntitlement
@@ -14186,23 +14186,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSLegalDocument(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSLegalDocument(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSLegalDocument
 
@@ -14361,12 +14361,12 @@ struct Allocator {
     Item* std_allocator_allocate_lambda_fb41d256(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_lambda_fb41d256(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_fb41d256(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -14409,12 +14409,12 @@ struct Allocator {
     Item* std_allocator_allocate_BSEntitlement(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_BSEntitlement(size_t a_count)
+Item* Allocator::std_allocator_allocate_BSEntitlement(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -14457,12 +14457,12 @@ struct Allocator {
     Item* std_allocator_allocate_BSBNetAccountManager_BSLegalDocument(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_BSBNetAccountManager_BSLegalDocument(size_t a_count)
+Item* Allocator::std_allocator_allocate_BSBNetAccountManager_BSLegalDocument(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -14503,12 +14503,12 @@ struct Allocator {
     Item* std_allocator_allocate_Bind_BSBNetAccountManager(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_Bind_BSBNetAccountManager(size_t a_count)
+Item* Allocator::std_allocator_allocate_Bind_BSBNetAccountManager(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);

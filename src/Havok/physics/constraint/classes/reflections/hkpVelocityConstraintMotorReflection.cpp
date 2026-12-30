@@ -37,9 +37,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkpVelocityConstraintMotor(Object* apArg1)
+void cleanupLoadedObjecthkpVelocityConstraintMotor(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpVelocityConstraintMotor
 

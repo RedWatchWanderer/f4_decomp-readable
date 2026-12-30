@@ -232,9 +232,9 @@ namespace GameScript
         };
 
         // src: PC_PDB_2019 0x1412c9100
-        bool AnimationEventCallback::Save(const BSScript::IVMSaveLoadInterface& vm, BSStorage& storage) const
+        bool AnimationEventCallback::Save(const BSScript::IVMSaveLoadInterface& akSaveLoadInterface, BSStorage& arkStorage) const
         {
-            return storage.Write(vm.GetSaveHandleForObject(object.get())) == BSStorageDefs::kSuccess;
+            return arkStorage.Write(akSaveLoadInterface.GetSaveHandleForObject(object.get())) == BSStorageDefs::kSuccess;
         }
     }
 }
@@ -274,21 +274,21 @@ extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_vftable
 
 // Emits a cached script error for the request when the owner's state belongs to
 // the expected object.  src: reasoned name
-void AnimationEventCallback::DumpEventInformationToLog(void* request, void* expected, void* value, void* sink)
+void AnimationEventCallback::DumpEventInformationToLog(void* apLinePrefix, void* aObject, void* aScriptName, void* arLogger)
 {
     if (state == NULL)
         return;
 
-    if (BSScript_Object_GetHandle(state) != expected)
+    if (BSScript_Object_GetHandle(state) != aObject)
         return;
 
-    if (BSFixedString_QLength(value) != 0) {
-        if (!BSScript_IsTypeOrParentType(value, state))
+    if (BSFixedString_QLength(aScriptName) != 0) {
+        if (!BSScript_IsTypeOrParentType(aScriptName, state))
             return;
     }
 
     ErrorCapture capture;
-    capture.request = request;
+    capture.request = apLinePrefix;
     capture.owner = this;
 
     CachedErrorMessage message;
@@ -297,7 +297,7 @@ void AnimationEventCallback::DumpEventInformationToLog(void* request, void* expe
     message.capture = &capture;
     BSFixedString_ctor(&message.text);
 
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(sink, &message, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &message, 0);
 
     BSFixedString_dtor(&message.text);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -558,11 +558,11 @@ extern AnimationCallbackManager* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 
 void GameScript_AnimCallbackMgr_ProcessAnimationEvent(AnimationCallbackManager* manager, AnimationCallbacks* const* callback, const void* const* name) throw();
 
-int GameScript_Internal_AnimationCallbacks_ProcessEvent(AnimationCallbacks* callback, const BSAnimationGraphEvent* registration) {
+int GameScript_Internal_AnimationCallbacks_ProcessEvent(AnimationCallbacks* callback, const BSAnimationGraphEvent* arEvtC) {
     AnimationCallbacks* const retained = callback;
     if (callback)
         _InterlockedIncrement(&callback->references);
-    GameScript_AnimCallbackMgr_ProcessAnimationEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, &retained, &registration->TagC);
+    GameScript_AnimCallbackMgr_ProcessAnimationEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, &retained, &arEvtC->TagC);
     if (callback) {
         if (_InterlockedDecrement(&callback->references) == 0)
             delete callback;
@@ -805,28 +805,28 @@ public:
 };
 
 // src: PC_PDB_2019 0x1412cbbf0
-void __fastcall AnimCallbackMgr::DumpEventInformationToLog(void* self, uint64_t apLinePrefix, uint64_t aObject, void* aScriptName) {
-    BSString str;
-    str.data = 0;
-    str.size = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&str, &str_s_7, self);
+void __fastcall AnimCallbackMgr::DumpEventInformationToLog(void* apLinePrefix, uint64_t aObject, uint64_t aScriptName, void* arLogger) {
+    BSString indentedPrefix;
+    indentedPrefix.data = 0;
+    indentedPrefix.size = 0;
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&indentedPrefix, &str_s_7, apLinePrefix);
     {
-        void* argCopy = self;
+        void* argCopy = apLinePrefix;
         Functor fn;
         BSScript_ICachedErrorMessage_ctor(&fn);
         fn.vft = &BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_vftable;
         fn.pArg = &argCopy;
         BSFixedString_ctor(&fn.f10);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(aScriptName, &fn, 0);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &fn, 0);
         BSFixedString_dtor(&fn.f10);
         BSScript_ICachedErrorMessage_dtor(&fn);
     }
     BSAutoLock<BSSpinLock> guard(lock);
     Args args;
-    args.str = &str;
-    args.a3 = apLinePrefix;
-    args.a4 = aObject;
-    args.a5 = aScriptName;
+    args.str = &indentedPrefix;
+    args.a3 = aObject;
+    args.a4 = aScriptName;
+    args.a5 = arLogger;
     BSTScatterTableBase_ForEachImpl_lambda_c20c7763(map, &args);
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_DumpEventInformationToLog
@@ -1086,11 +1086,11 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptAnimCallbackMgr_lambda_845510b3_operator_call(const char** a_prefix, BSFixedString* a_out)
+void BGSGameScriptAnimCallbackMgr_lambda_845510b3_operator_call(const char** a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sAnimation Events:", *a_prefix);
-    *a_out = buffer.result ? buffer.result : "";
+    *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_845510b3_operator_call
 
@@ -1132,10 +1132,10 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_af847409_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptAnimCallbackMgr_lambda_af847409_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptAnimCallbackMgr_lambda_af847409_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_af847409_operator_call
@@ -1145,10 +1145,10 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_16493802_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptAnimCallbackMgr_lambda_16493802_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptAnimCallbackMgr_lambda_16493802_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_16493802_operator_call
@@ -1160,10 +1160,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1180,10 +1180,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1199,9 +1199,9 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_7188bea6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSGameScriptAnimCallbackMgr_lambda_7188bea6_operator_call(void*, void** handle)
+bool BGSGameScriptAnimCallbackMgr_lambda_7188bea6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_7188bea6_operator_call
@@ -1211,9 +1211,9 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_7188bea6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSGameScriptAnimCallbackMgr_lambda_7188bea6_helper_func_cdecl(void* apArg)
+bool BGSGameScriptAnimCallbackMgr_lambda_7188bea6_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_7188bea6_helper_func_cdecl
@@ -1313,7 +1313,7 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
@@ -1321,10 +1321,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(Wr
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (arVM->slot_60(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->slot_38(0x40, akCObj);
+        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
     if (shared) {
@@ -1364,11 +1364,11 @@ struct Object
 
 void BSFixedString_ctor_2(uint64_t* destination, uint64_t* source);
 
-Object* std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr(Object* object, Object* source)
+Object* std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr(Object* object, Object* _Val)
 {
-    object->unknown000 = source->unknown000;
-    BSFixedString_ctor_2(&object->unknown008, &source->unknown008);
-    object->unknown010 = source->unknown010;
+    object->unknown000 = _Val->unknown000;
+    BSFixedString_ctor_2(&object->unknown008, &_Val->unknown008);
+    object->unknown010 = _Val->unknown010;
     return object;
 }
 }   // namespace ns_std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr
@@ -1391,10 +1391,10 @@ struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptA
 	std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr& aOther);
 };
 
-std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr::std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr& aOther) :
-	pA(aOther.pA),
-	kName(aOther.kName),
-	pC(aOther.pC)
+std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr::std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr& _Val) :
+	pA(_Val.pA),
+	kName(_Val.kName),
+	pC(_Val.pC)
 {
 }
 }   // namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr
@@ -1459,11 +1459,11 @@ struct Record {
 
 void BSFixedString_ctor_2(FixedString* string, const FixedString* other);   // fixed-string copy
 
-Record* std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr_2(Record* record, const Record* other)
+Record* std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr_2(Record* record, const Record* _Val)
 {
-    record->unk00 = other->unk00;
-    BSFixedString_ctor_2(&record->name, &other->name);
-    record->unk10 = other->unk10;
+    record->unk00 = _Val->unk00;
+    BSFixedString_ctor_2(&record->name, &_Val->name);
+    record->unk10 = _Val->unk10;
     return record;
 }
 }   // namespace ns_std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr_2
@@ -1500,11 +1500,11 @@ uint32_t BSCRC32_CRC_BSScript_Object_BGSGameScriptAnimCallbackMgr(uint64_t* valu
 namespace ns_BSCRC32_CRC_BSScript_Object_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSScript_Object_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSScript_Object_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSScript_Object_BSIntToType
 
@@ -1529,14 +1529,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1412cce20
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -1585,13 +1585,13 @@ struct RmScatterTable {
     bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, void* matchFn);
 };
 
-bool RmScatterTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, void* matchFn) {
-    (void)matchFn;
+bool RmScatterTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint64_t& arKey, void* arFunctor) {
+    (void)arFunctor;
     bool removed = false;
-    if (entries) {
-        RmEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        RmEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
-            uint64_t k = key;
+            uint64_t k = arKey;
             RmEntry* prev = 0;
             do {
                 if (cur->key == k) {
@@ -2181,16 +2181,16 @@ struct ElementArray {
 };
 
 // Fills count elements from the given value.  src: reasoned name
-void FillElements(ElementArray* self, uint32_t index, uint32_t count, const ArrayElement* value)
+void FillElements(ElementArray* self, uint32_t aiStartIndex, uint32_t aiCount, const ArrayElement* aP0)
 {
-    ArrayElement* dest = &self->data[index];
-    if (count == 0)
+    ArrayElement* dest = &self->data[aiStartIndex];
+    if (aiCount == 0)
         return;
 
-    uint64_t remaining = count;
+    uint64_t remaining = aiCount;
     do {
         if (dest != NULL)
-            new (dest) ArrayElement(*value);
+            new (dest) ArrayElement(*aP0);
         ++dest;
     } while (--remaining != 0);
 }
@@ -2312,13 +2312,13 @@ struct Captures
     void* argument;
 };
 
-int BSTArray_ForEach_lambda_5a78c154(ScrapArray& elements, const Captures& captures)
+int BSTArray_ForEach_lambda_5a78c154(ScrapArray& elements, const Captures& functor)
 {
     for (Element** it = elements.begin(), **last = elements.end(); it != last; ++it) {
         Element* element = *it;
         if (element) {
-            *captures.found = true;
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(element, captures.argument);
+            *functor.found = true;
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(element, functor.argument);
         }
     }
     return 1;
@@ -2342,7 +2342,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ObjectArray::BSTArray_ForEach_lambda_8a637895(Visitor* const& visitor)
+uint32_t ObjectArray::BSTArray_ForEach_lambda_8a637895(Visitor* const& functor)
 {
     void** begin = count == 0 ? 0 : items;
     void** end = count == 0 ? 0 : items + count;
@@ -2350,7 +2350,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_8a637895(Visitor* const& visitor)
     {
         void* item = *element;
         if (item)
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(item, visitor);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(item, functor);
     }
     return 1;
 }
@@ -2373,7 +2373,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ObjectArray::BSTArray_ForEach_lambda_b2911cc2(Visitor* const& visitor)
+uint32_t ObjectArray::BSTArray_ForEach_lambda_b2911cc2(Visitor* const& functor)
 {
     void** begin = count == 0 ? 0 : items;
     void** end = count == 0 ? 0 : items + count;
@@ -2381,7 +2381,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_b2911cc2(Visitor* const& visitor)
     {
         void* item = *element;
         if (item)
-            BSTEventSource_BSAnimationGraphEvent_UnregisterSink(item, visitor);
+            BSTEventSource_BSAnimationGraphEvent_UnregisterSink(item, functor);
     }
     return 1;
 }
@@ -2656,13 +2656,13 @@ struct Group {
 };
 
 // Calls GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog on every item of every group in the table.
-void BSTScatterTableBase_ForEachImpl_lambda_29f1d852(ScatterTable<Group>* groups, Visitor visitor)
+void BSTScatterTableBase_ForEachImpl_lambda_29f1d852(ScatterTable<Group>* groups, Visitor aFunctor)
 {
     ScatterTable<Group>::Iterator group = groups->begin();
     ScatterEntry<Group>* lastGroup = groups->end();
     for (; group != lastGroup; ++group) {
         if (group->value) {
-            Visitor copy = visitor;
+            Visitor copy = aFunctor;
             ScatterTable<Item>& items = group->value->items;
             ScatterTable<Item>::Iterator item = items.begin();
             ScatterEntry<Item>* lastItem = items.end();
@@ -3279,7 +3279,7 @@ static __forceinline bool WriteMapped(Stream* s, Mapper* m, ValObj* v) {
 
 // Iterates occupied hash-table entries and writes each mapped entry identifier to the output stream.
 // src: PC_PDB_2019 0x1412ce090
-void Table::ForEachSave(Ctx* ctx) {
+void Table::ForEachSave(Ctx* aFunctor) {
     Entry* cur = 0;
     Entry* end = 0;
     if (entries) {
@@ -3297,8 +3297,8 @@ void Table::ForEachSave(Ctx* ctx) {
     Entry* stop = entries ? (entries + capacity) : 0;
     int cont = 1;
     while (cur != stop && cont == 1) {
-        ctx->ok = ctx->ok && cur->val != 0 && WriteMapped(ctx->stream, ctx->mapper, cur->val);
-        cont = ctx->ok ? 1 : 0;
+        aFunctor->ok = aFunctor->ok && cur->val != 0 && WriteMapped(aFunctor->stream, aFunctor->mapper, cur->val);
+        cont = aFunctor->ok ? 1 : 0;
         do {
             ++cur;
         } while (cur < end && !cur->next);
@@ -3477,19 +3477,19 @@ struct HashTable
     HashBucket* end;
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(HashTable* table, HashBucket* buckets, uint32_t hash, uint32_t* key, AnimationCallbacks** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(HashTable* table, HashBucket* apTable, uint32_t auiHashValue, uint32_t* aKey, AnimationCallbacks** aValue)
 {
     HashBucket* found = 0;
 
-    if (buckets != 0)
+    if (apTable != 0)
     {
-        uint64_t index = (uint64_t)(table->mask - 1) & (uint64_t)hash;
-        HashBucket* bucket = &buckets[index];
+        uint64_t index = (uint64_t)(table->mask - 1) & (uint64_t)auiHashValue;
+        HashBucket* bucket = &apTable[index];
         if (bucket != 0 && bucket->next != 0)
         {
             do
             {
-                if (bucket->key == *key)
+                if (bucket->key == *aKey)
                 {
                     found = bucket;
                     break;
@@ -3505,12 +3505,12 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
     if (result)
     {
         AnimationCallbacks* incoming = found->value;
-        AnimationCallbacks* previous = *out;
+        AnimationCallbacks* previous = *aValue;
         if (incoming != previous)
         {
             if (incoming != 0)
                 _InterlockedIncrement(&incoming->uiRefCount);
-            *out = incoming;
+            *aValue = incoming;
             if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 previous->unk00(1);
         }
@@ -3525,13 +3525,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_B
 void BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
     ChainNode* found = 0;
-    if (buckets != 0) {
-        ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
+    if (apTable != 0) {
+        ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -3541,7 +3541,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameSc
     }
     bool ok = found != 0;
     if (ok) {
-        BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(context, &found->value);
+        BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(aValue, &found->value);
     }
     return ok;
 }
@@ -3573,14 +3573,14 @@ struct HashTable
     bool BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(HashEntry* entries, uint32_t hash, const uint64_t* key, CallbackList** result);
 };
 
-bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(HashEntry* entries, uint32_t hash, const uint64_t* key, CallbackList** result)
+bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(HashEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, CallbackList** aValue)
 {
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3592,11 +3592,11 @@ bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(HashEnt
     bool ok = found != 0;
     if (ok) {
         CallbackList* newValue = found->value;
-        CallbackList* oldValue = *result;
+        CallbackList* oldValue = *aValue;
         if (newValue != oldValue) {
             if (newValue)
                 _InterlockedIncrement(&newValue->uiRefCount);
-            *result = newValue;
+            *aValue = newValue;
             if (oldValue && _InterlockedDecrement(&oldValue->uiRefCount) == 0)
                 GameScript_Internal_CallbackList_scalar_deleting_dtor(oldValue, 1);
         }
@@ -3649,14 +3649,14 @@ struct HashTable
 	HashEntry* entries; // 20
 };
 
-uint32_t HashTable::BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallback a_callback, bool a_freeMemory)
+uint32_t HashTable::BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallback aFunctor, bool abFreeMemory)
 {
 	HashEntry* entry = entries;
 	if (entry) {
 		for (uint32_t remaining = capacity; remaining;) {
 			--remaining;
 			if (entry->next) {
-				a_callback(entry, &entry->value);
+				aFunctor(entry, &entry->value);
 				AnimationCallbacks* value = entry->value;
 				entry->next = 0;
 				if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
@@ -3664,7 +3664,7 @@ uint32_t HashTable::BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallba
 			}
 			++entry;
 		}
-		if (a_freeMemory) {
+		if (abFreeMemory) {
 			HashEntry* storage = entries;
 			if (MemoryManager_Instance_uiinitFence != 2)
 				MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
@@ -3717,7 +3717,7 @@ struct EntryList
 };
 
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_AnimationEventCallback(EntryList* list, EntryCallback callback, bool freeStorage)
+void BSTScatterTableBase_KillTable_AnimationEventCallback(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
 {
     Entry* entry = list->entries;
     if (entry != 0)
@@ -3730,7 +3730,7 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(EntryList* list, Entry
                 --remaining;
                 if (entry->payload != 0)
                 {
-                    callback(entry, &entry->holder);
+                    aFunctor(entry, &entry->holder);
                     AnimationEventCallback* holder = entry->holder;
                     entry->payload = 0;
                     if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
@@ -3746,7 +3746,7 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(EntryList* list, Entry
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage)
+        if (abFreeMemory)
         {
             Entry* storage = list->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3804,7 +3804,7 @@ struct RefTableEntry {
     int64_t unk10;
 };
 
-int BSTScatterTableBase_KillTable_CallbackList(RefTable* self, EntryReleaseCallback release, bool freeAll)
+int BSTScatterTableBase_KillTable_CallbackList(RefTable* self, EntryReleaseCallback aFunctor, bool abFreeMemory)
 {
     RefTableEntry* entry = self->entries;
     if (entry != nullptr)
@@ -3814,7 +3814,7 @@ int BSTScatterTableBase_KillTable_CallbackList(RefTable* self, EntryReleaseCallb
         {
             if (entry->unk10 != 0)
             {
-                release(entry, &entry->object);
+                aFunctor(entry, &entry->object);
                 CallbackList* object = entry->object;
                 entry->unk10 = 0;
                 if (object != nullptr && _InterlockedDecrement(&object->refCount) == 0)
@@ -3823,7 +3823,7 @@ int BSTScatterTableBase_KillTable_CallbackList(RefTable* self, EntryReleaseCallb
             }
             ++entry;
         }
-        if (freeAll)
+        if (abFreeMemory)
         {
             RefTableEntry* released = self->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3861,14 +3861,14 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void BSScript_ErrorLogger_PostError_lambda_3dbd811f(void* logger, void* lambda, uint32_t severity)
+void BSScript_ErrorLogger_PostError_lambda_3dbd811f(void* logger, void* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_vftable;
-    message.lambda = lambda;
+    message.lambda = aFunctorOrString;
     BSFixedString_ctor(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, aSeverity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -3890,14 +3890,14 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void BSScript_ErrorLogger_PostError_lambda_845510b3(void* logger, void* lambda, uint32_t severity)
+void BSScript_ErrorLogger_PostError_lambda_845510b3(void* logger, void* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_vftable;
-    message.lambda = lambda;
+    message.lambda = aFunctorOrString;
     BSFixedString_ctor(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, aSeverity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -3986,14 +3986,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeverity)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
-    message.text = text;
+    message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, flags);
+    Report(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4065,19 +4065,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1412ce960
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Ptr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const Ptr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -4090,7 +4090,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4098,7 +4098,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4171,19 +4171,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1412ceb20
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -4197,7 +4197,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4205,7 +4205,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4281,19 +4281,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1412ced10
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *key, *value);
+            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == key->pData) {
-                    cur->value = *value;
+                if (cur->key.pData == aKey->pData) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -4306,7 +4306,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStri
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_CallbackList(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_CallbackList(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -4314,7 +4314,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStri
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_CallbackList(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_CallbackList(entry, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -4341,12 +4341,12 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 void BSTScatterTableBase_Rehash_AnimationCallbacks(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptAnimCallbackMgr(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptAnimCallbackMgr(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_AnimationCallbacks(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptAnimCallbackMgr
@@ -4358,12 +4358,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_AnimationEventCallback(table);
     }
 }
@@ -4376,12 +4376,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_CallbackList(table);
     }
 }
@@ -4535,12 +4535,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_CallbackList(TargetObject* object, void* context, void** source)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_CallbackList(TargetObject* object, void* aKey, void** aValue)
 {
-    BSFixedString_ctor_2(object, context);
-    object->unknown008 = *source;
-    if (*source != NULL)
-        _InterlockedIncrement((long*)*source);
+    BSFixedString_ctor_2(object, aKey);
+    object->unknown008 = *aValue;
+    if (*aValue != NULL)
+        _InterlockedIncrement((long*)*aValue);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_CallbackList
@@ -4572,11 +4572,11 @@ struct RefPtr {
     void* pointee;
 };
 
-RefPtr* BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ctor_BGSGameScriptAnimCallbackMgr(RefPtr* self, const RefPtr* rhs)
+RefPtr* BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ctor_BGSGameScriptAnimCallbackMgr(RefPtr* self, const RefPtr* aRhs)
 {
-    self->pointee = rhs->pointee;
-    if (rhs->pointee)
-        BSScript_Object_IncRef(rhs->pointee);
+    self->pointee = aRhs->pointee;
+    if (aRhs->pointee)
+        BSScript_Object_IncRef(aRhs->pointee);
     return self;
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ctor_BGSGameScriptAnimCallbackMgr
@@ -4594,10 +4594,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSGameScriptAnimCallbackMgr(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSGameScriptAnimCallbackMgr(CachedErrorMessageImpl* object, void* aMessage)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aMessage;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -4617,10 +4617,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -4640,10 +4640,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -4668,10 +4668,10 @@ struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_B
 	std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr& aOther);
 };
 
-std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr::std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr& aOther) :
-	pA(aOther.pA),
-	kName(aOther.kName),
-	pC(aOther.pC)
+std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr::std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr& _Right) :
+	pA(_Right.pA),
+	kName(_Right.kName),
+	pC(_Right.pC)
 {
 }
 }   // namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr
@@ -4694,10 +4694,10 @@ struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_B
 	std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2& aOther);
 };
 
-std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2::std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2& aOther) :
-	pA(aOther.pA),
-	kName(aOther.kName),
-	pC(aOther.pC)
+std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2::std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2(const std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2& _Right) :
+	pA(_Right.pA),
+	kName(_Right.kName),
+	pC(_Right.pC)
 {
 }
 }   // namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2
@@ -4765,10 +4765,10 @@ struct AnimationEventArguments {
     void* rVM;
 };
 
-AnimationEventArguments* GameScript_AnimationEventArguments_ctor_TESObjectREFR(AnimationEventArguments* self, void* value, void** source, void* owner) {
-    self->pSender = value;
-    BSFixedString_ctor_2(&self->sEventName, source);
-    self->rVM = owner;
+AnimationEventArguments* GameScript_AnimationEventArguments_ctor_TESObjectREFR(AnimationEventArguments* self, void* apSenderObj, void** asEventName, void* arVM) {
+    self->pSender = apSenderObj;
+    BSFixedString_ctor_2(&self->sEventName, asEventName);
+    self->rVM = arVM;
     return self;
 }
 }   // namespace ns_GameScript_AnimationEventArguments_ctor_TESObjectREFR
@@ -4808,16 +4808,16 @@ struct AnimationEventCallback {
 };
 
 // Constructs a record from an id and a name.  src: reasoned name
-AnimationEventCallback* GameScript_Internal_AnimationEventCallback_ctor_BGSGameScriptAnimCallbackMgr(AnimationEventCallback* self, uint32_t uId, const void* pName)
+AnimationEventCallback* GameScript_Internal_AnimationEventCallback_ctor_BGSGameScriptAnimCallbackMgr(AnimationEventCallback* self, uint32_t auiSenderFormID, const void* asEventName)
 {
     char* pDest = (char*)self + 0x18;
     uint32_t* pId = (uint32_t*)(pDest - 8);
 
     *(uint32_t*)(pDest - 0x18) = 0;
     *(void**)(pDest - 0x10) = NULL;
-    *pId = uId;
+    *pId = auiSenderFormID;
 
-    BSFixedString_ctor_2(pDest, pName);
+    BSFixedString_ctor_2(pDest, asEventName);
 
     return self;
 }
@@ -4942,10 +4942,10 @@ struct CallbackList {  // src: PDB 1.10.155
 #pragma pack(pop)
 
 // GameScript::Internal::CallbackList::CallbackList  // src: PDB 1.10.155
-CallbackList* GameScript_Internal_CallbackList_ctor(CallbackList* self, uint32_t senderFormID, const BSFixedString& eventName) {
-    self->uiSenderFormID = senderFormID;
+CallbackList* GameScript_Internal_CallbackList_ctor(CallbackList* self, uint32_t auiSenderFormID, const BSFixedString& asEventName) {
+    self->uiSenderFormID = auiSenderFormID;
     self->uiRefCount = 0;
-    BSFixedString_ctor_2(&self->sEventName, &eventName);
+    BSFixedString_ctor_2(&self->sEventName, &asEventName);
     self->callbacks.LatentCallbacks::LatentCallbacks();
     self->uiLastFree = 0;
     self->uiFree = 0;
@@ -4989,11 +4989,11 @@ struct RefPtr {
     void* pointee;
 };
 
-RefPtr* GameScript_CleanupListFunctor_ctor(RefPtr* self, const RefPtr* rhs)
+RefPtr* GameScript_CleanupListFunctor_ctor(RefPtr* self, const RefPtr* aspTargetObj)
 {
-    self->pointee = rhs->pointee;
-    if (rhs->pointee)
-        BSScript_Object_IncRef(rhs->pointee);
+    self->pointee = aspTargetObj->pointee;
+    if (aspTargetObj->pointee)
+        BSScript_Object_IncRef(aspTargetObj->pointee);
     return self;
 }
 }   // namespace ns_GameScript_CleanupListFunctor_ctor
@@ -5562,11 +5562,11 @@ struct SharedRefSource {
     uint64_t unk10;
 };
 
-SharedRefBlock* BSTScatterTableEntry_operator_assign_AnimationCallbacks(SharedRefBlock* dest, const SharedRefSource* source)
+SharedRefBlock* BSTScatterTableEntry_operator_assign_AnimationCallbacks(SharedRefBlock* dest, const SharedRefSource* aRhs)
 {
-    dest->key = source->key;
+    dest->key = aRhs->key;
 
-    SharedRefTarget* incoming = source->target;
+    SharedRefTarget* incoming = aRhs->target;
     SharedRefTarget* previous = dest->target;
     if (incoming != previous)
     {
@@ -5582,7 +5582,7 @@ SharedRefBlock* BSTScatterTableEntry_operator_assign_AnimationCallbacks(SharedRe
         }
     }
 
-    dest->unk10 = source->unk10;
+    dest->unk10 = aRhs->unk10;
     return dest;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_AnimationCallbacks
@@ -5602,11 +5602,11 @@ struct Obj {
     uint64_t unk10;
 };
 
-extern "C" Obj* BSTScatterTableEntry_operator_assign_CallbackList(Obj* self, Obj* other)
+extern "C" Obj* BSTScatterTableEntry_operator_assign_CallbackList(Obj* self, Obj* aRhs)
 {
     BSFixedString_operator_assign(self);
 
-    RefCounted* src = other->ptr08;
+    RefCounted* src = aRhs->ptr08;
     RefCounted* old = self->ptr08;
     if (src != old) {
         if (src != nullptr) {
@@ -5620,7 +5620,7 @@ extern "C" Obj* BSTScatterTableEntry_operator_assign_CallbackList(Obj* self, Obj
         }
     }
 
-    self->unk10 = other->unk10;
+    self->unk10 = aRhs->unk10;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_CallbackList
@@ -5641,9 +5641,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -5671,13 +5671,13 @@ struct RefPtr {
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr_2(RefObject* apRhs)
 {
     RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
+    if (apRhs != old) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        object = apRhs;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -5702,9 +5702,9 @@ void GameScript_Internal_AnimationEventCallback_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -5738,13 +5738,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr_2(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr_2(void** self, long* apRhs) {
     long* old = static_cast<long*>(*self);
-    if (rhs != old) {
-        if (rhs != nullptr) {
-            _InterlockedIncrement(rhs);
+    if (apRhs != old) {
+        if (apRhs != nullptr) {
+            _InterlockedIncrement(apRhs);
         }
-        *self = rhs;
+        *self = apRhs;
         if (old != nullptr && _InterlockedDecrement(old) == 0) {
             GameScript_Internal_AnimationEventCallback_dtor(old);
             HeapFree(old);
@@ -5768,9 +5768,9 @@ struct RefPointer
 
 void GameScript_Internal_CallbackList_scalar_deleting_dtor(RefObject* object, int decrement);
 
-RefPointer* BSTSmartPointer_operator_assign_GameScript_Internal_CallbackList_BGSGameScriptAnimCallbackMgr(RefPointer* target, RefPointer* source)
+RefPointer* BSTSmartPointer_operator_assign_GameScript_Internal_CallbackList_BGSGameScriptAnimCallbackMgr(RefPointer* target, RefPointer* aRhs)
 {
-    RefObject* newPointer = source->pointer;
+    RefObject* newPointer = aRhs->pointer;
     RefObject* oldPointer = target->pointer;
     if (newPointer != oldPointer)
     {
@@ -5795,14 +5795,14 @@ struct RefPtr {
     void* target;
 };
 
-RefPtr* BSTSmartPointer_operator_assign_GameScript_Internal_CallbackList_BGSGameScriptAnimCallbackMgr_2(RefPtr* self, void* rdx)
+RefPtr* BSTSmartPointer_operator_assign_GameScript_Internal_CallbackList_BGSGameScriptAnimCallbackMgr_2(RefPtr* self, void* apRhs)
 {
     void* rcx = self->target;
-    if (rdx != rcx) {
-        if (rdx != 0) {
-            _InterlockedIncrement((long*)rdx);
+    if (apRhs != rcx) {
+        if (apRhs != 0) {
+            _InterlockedIncrement((long*)apRhs);
         }
-        self->target = rdx;
+        self->target = apRhs;
         if (rcx != 0) {
             if (_InterlockedDecrement((long*)rcx) == 0) {
                 GameScript_Internal_CallbackList_scalar_deleting_dtor(rcx, 1);
@@ -5827,14 +5827,14 @@ struct RefPtr
 
 void BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(LatentAnimationCallback* object);
 
-RefPtr* BSTSmartPointer_operator_assign_LatentAnimationCallback(RefPtr* self, LatentAnimationCallback* source)
+RefPtr* BSTSmartPointer_operator_assign_LatentAnimationCallback(RefPtr* self, LatentAnimationCallback* apRhs)
 {
     LatentAnimationCallback* previous = self->object;
-    if (source != previous)
+    if (apRhs != previous)
     {
-        if (source != NULL)
-            _InterlockedIncrement(&source->uiRefCount);
-        self->object = source;
+        if (apRhs != NULL)
+            _InterlockedIncrement(&apRhs->uiRefCount);
+        self->object = apRhs;
         BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(previous);
     }
     return self;
@@ -5941,9 +5941,9 @@ struct SaveEntryVisitor {
 };
 
 // Writes each entry to the stream while every write so far has succeeded; stops at the first failure.
-VisitResult SaveEntryVisitor::GameScript_SaveMapFunctor_operator_call_uint(const void* key, SaveEntry* const& entry)
+VisitResult SaveEntryVisitor::GameScript_SaveMapFunctor_operator_call_uint(const void* key, SaveEntry* const& akValue)
 {
-    succeeded = succeeded && entry && GameScript_Internal_AnimationCallbacks_Save(entry, context, stream);
+    succeeded = succeeded && akValue && GameScript_Internal_AnimationCallbacks_Save(akValue, context, stream);
     return succeeded ? kContinue : kStop;
 }
 }   // namespace ns_GameScript_SaveMapFunctor_operator_call_uint
@@ -5970,9 +5970,9 @@ struct AllVisitor
     SecondValue* second;
 };
 
-uint32_t AllVisitor::GameScript_SaveMapFunctor_operator_call_BSScript(void* key, VisitedItem* const& item)
+uint32_t AllVisitor::GameScript_SaveMapFunctor_operator_call_BSScript(void* key, VisitedItem* const& akValue)
 {
-    succeeded = succeeded && item && GameScript_Internal_AnimationEventCallback_Save(item, second, first);
+    succeeded = succeeded && akValue && GameScript_Internal_AnimationEventCallback_Save(akValue, second, first);
     return succeeded ? 1 : 0;
 }
 }   // namespace ns_GameScript_SaveMapFunctor_operator_call_BSScript
@@ -5999,9 +5999,9 @@ struct AllVisitor
     SecondValue* second;
 };
 
-uint32_t AllVisitor::GameScript_SaveMapFunctor_operator_call_BSFixedString(void* key, VisitedItem* const& item)
+uint32_t AllVisitor::GameScript_SaveMapFunctor_operator_call_BSFixedString(void* key, VisitedItem* const& akValue)
 {
-    succeeded = succeeded && item && GameScript_Internal_CallbackList_Save(item, second, first);
+    succeeded = succeeded && akValue && GameScript_Internal_CallbackList_Save(akValue, second, first);
     return succeeded ? 1 : 0;
 }
 }   // namespace ns_GameScript_SaveMapFunctor_operator_call_BSFixedString
@@ -6117,13 +6117,13 @@ uint32_t GameScript_CleanupCallbacksFunctor_operator_call(uint8_t* self, uint64_
 namespace ns_GameScript_CleanupListFunctor_operator_call {
 extern void GameScript_Internal_CallbackList_RemoveEvent(void* a, void* b, void** c, unsigned char* d);
 
-int GameScript_CleanupListFunctor_operator_call(void* a, void* unused, void** b, unsigned char* out) {
-    GameScript_Internal_CallbackList_RemoveEvent(*b, a, b, out);
-    char* o = (char*)*b;
+int GameScript_CleanupListFunctor_operator_call(void* a, void* unused, void** aspWaitingObjects, unsigned char* arRemove) {
+    GameScript_Internal_CallbackList_RemoveEvent(*aspWaitingObjects, a, aspWaitingObjects, arRemove);
+    char* o = (char*)*aspWaitingObjects;
     if (*(int*)(o + 0x20) == 0 && *(int*)(o + 0x34) - *(int*)(o + 0x38) == 0) {
-        *out = 1;
+        *arRemove = 1;
     } else {
-        *out = 0;
+        *arRemove = 0;
     }
     return 1;
 }
@@ -6632,7 +6632,7 @@ struct Obj {
     uint8_t m_o10[1];
 };
 
-uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSGameScriptAnimCallbackMgr(Obj* self, AnimEvent* src) {
+uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSGameScriptAnimCallbackMgr(Obj* self, AnimEvent* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = self;
@@ -6641,8 +6641,8 @@ uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add
     if (idx != 0xFFFFFFFF) {
         AnimEvent* elem = self->m_o0 + idx;
         if (elem) {
-            elem->uiFormID = src->uiFormID;
-            BSFixedString_ctor_2(&elem->sEventName, &src->sEventName);
+            elem->uiFormID = aValue->uiFormID;
+            BSFixedString_ctor_2(&elem->sEventName, &aValue->sEventName);
         }
     }
     return idx;
@@ -6694,13 +6694,13 @@ struct GameScript_Internal_LatentAnimationCallbackPtrArray : BSTArrayHeapAllocat
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t GameScript_Internal_LatentAnimationCallbackPtrArray::Add(const GameScript_Internal_LatentAnimationCallbackPtr& item)
+uint32_t GameScript_Internal_LatentAnimationCallbackPtrArray::Add(const GameScript_Internal_LatentAnimationCallbackPtr& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(GameScript_Internal_LatentAnimationCallbackPtr));
     if (index != (uint32_t)-1) {
-        new (&static_cast<GameScript_Internal_LatentAnimationCallbackPtr*>(data)[index]) GameScript_Internal_LatentAnimationCallbackPtr(item);
+        new (&static_cast<GameScript_Internal_LatentAnimationCallbackPtr*>(data)[index]) GameScript_Internal_LatentAnimationCallbackPtr(aValue);
     }
     return index;
 }
@@ -6775,13 +6775,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_AnimationCallbacks(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_AnimationCallbacks(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationCallbacks
 
@@ -6796,13 +6796,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_AnimationEventCallback(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_AnimationEventCallback(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationEventCallback
 
@@ -6817,13 +6817,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_CallbackList(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_CallbackList(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CallbackList
 
@@ -6850,12 +6850,12 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Destroys all array elements via BSFixedString_dtor and optionally frees the buffer.
 // src: reasoned name
-void ElementArray::ClearElements(bool dealloc) {
+void ElementArray::ClearElements(bool abFreeMemory) {
     if (data) {
         if (size) {
             DestroyItems((Elem*)data, size);
         }
-        if (dealloc) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -6875,7 +6875,7 @@ struct NodeArray {
     BSTArrayBase base;
     void BSTArray_Clear_LatentAnimationCallback(bool freeMemory);
 };
-void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool freeMemory) {
+void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool abFreeMemory) {
     Node** items = (Node**)alloc.data;
     if (items) {
         unsigned int n = base.size;
@@ -6892,7 +6892,7 @@ void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool freeMemory) {
                 ++items;
             } while (--count);
         }
-        if (freeMemory) alloc.Deallocate();
+        if (abFreeMemory) alloc.Deallocate();
         base.size = 0;
     }
 }
@@ -6962,24 +6962,24 @@ struct ChunkQueue {
 
 // Destroys remaining smart-pointer items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -7012,7 +7012,7 @@ void BSTObjectArena_RemoveHeadPage_GameScript(CountedPointerStack0* stack, bool 
 
 // src: reasoned name (one instance of a pop template). Drops the top pointer's reference, steps past it (moving to
 // the next block at the end of this one) and counts one entry less.
-void BSTObjectArena_ClearFront_GameScript(CountedPointerStack0* stack, bool flag)
+void BSTObjectArena_ClearFront_GameScript(CountedPointerStack0* stack, bool abFreeMemory)
 {
     StackedCounted0* object = *stack->top;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -7020,7 +7020,7 @@ void BSTObjectArena_ClearFront_GameScript(CountedPointerStack0* stack, bool flag
     }
     ++stack->top;
     if (reinterpret_cast<char*>(stack->top) >= stack->block + 0x100) {
-        BSTObjectArena_RemoveHeadPage_GameScript(stack, flag);
+        BSTObjectArena_RemoveHeadPage_GameScript(stack, abFreeMemory);
     }
     --stack->count;
 }
@@ -7036,13 +7036,13 @@ struct Obj : Base {
     void* extra;
 };
 
-void BSTScatterTableKernel_ConstructEntry_CallbackList(Obj* self, void* extra, void* name, long** src) {
-    if (self) {
-        BSFixedString_ctor_2(self, name);
-        self->ref = *src;
-        if (*src)
-            _InterlockedIncrement(*src);
-        self->extra = extra;
+void BSTScatterTableKernel_ConstructEntry_CallbackList(Obj* apEntry, void* apNext, void* aKey, long** aValue) {
+    if (apEntry) {
+        BSFixedString_ctor_2(apEntry, aKey);
+        apEntry->ref = *aValue;
+        if (*aValue)
+            _InterlockedIncrement(*aValue);
+        apEntry->extra = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CallbackList
@@ -7057,12 +7057,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AnimationCallbacks(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_AnimationCallbacks(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationCallbacks
 
@@ -7076,12 +7076,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AnimationEventCallback(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_AnimationEventCallback(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationEventCallback
 
@@ -7095,12 +7095,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CallbackList(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CallbackList(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CallbackList
 
@@ -7129,7 +7129,7 @@ namespace ns_BSTArray_DestructItems_AnimCallbackMgr {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct KeyedString { void* key; BSFixedString value; };
 struct KeyedStringArray { KeyedString* data; void DestroyRange(uint32_t index, uint32_t count); };
-void KeyedStringArray::DestroyRange(uint32_t index, uint32_t count) { KeyedString* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~KeyedString(); }
+void KeyedStringArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { KeyedString* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~KeyedString(); }
 }   // namespace ns_BSTArray_DestructItems_AnimCallbackMgr
 
 // @f4 0x1412d2270
@@ -7209,12 +7209,12 @@ struct Owner
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 extern void* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(Table* table, void* entries, uint32_t hash, const uint32_t* key, void* out);
 
-void* BSTHashMapBase_GetAt_AnimationCallbacks(Owner* self, const uint32_t* key, void* out)
+void* BSTHashMapBase_GetAt_AnimationCallbacks(Owner* self, const uint32_t* aKey, void* aValue)
 {
     Table* table = &self->table;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(table, table->entries, hash, key, out);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(table, table->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_AnimationCallbacks
 
@@ -7245,9 +7245,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_CallbackList(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_CallbackList(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CallbackList
 
@@ -7269,12 +7269,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -7299,12 +7299,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -7329,12 +7329,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -7367,12 +7367,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_AnimationCallbacks(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_AnimationCallbacks(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_AnimationCallbacks(const uint32_t& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_AnimationCallbacks
 
@@ -7391,17 +7391,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_AnimationEventCallback(HashTable* table, uint64_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_AnimationEventCallback(HashTable* table, uint64_t* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -7412,7 +7412,7 @@ bool BSTScatterTableBase_GetAtImpl_AnimationEventCallback(HashTable* table, uint
 
     bool result = found != 0;
     if (result)
-        BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(destination, &found->value);
+        BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(aValue, &found->value);
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_AnimationEventCallback
@@ -7435,11 +7435,11 @@ struct Obj {
 
 void BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(Obj* self, void* bucket, uint32_t hash, uint64_t* key, void* extra);
 
-void Obj::BSTScatterTableBase_GetAtImpl_CallbackList(uint64_t* key, void* extra)
+void Obj::BSTScatterTableBase_GetAtImpl_CallbackList(uint64_t* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(this, bucket, hash, key, extra);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(this, bucket, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CallbackList
 
@@ -7487,7 +7487,7 @@ void BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call(void* owner, Str
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -7497,7 +7497,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg
 
@@ -7579,15 +7579,15 @@ struct UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerI
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* entries)
+UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -7617,15 +7617,15 @@ struct BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackB
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -7655,15 +7655,15 @@ struct BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPoint
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -7676,10 +7676,10 @@ BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntru
 namespace ns_BSTScatterTableDefaultHashPolicy_BSScript_Object_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_BSScript_Object_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BSScript_Object_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSScript_Object_Hash
@@ -8340,14 +8340,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(AnimationEventCallback* resource)
+void ReleaseReferencedResourceStorage(AnimationEventCallback* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        GameScript_Internal_AnimationEventCallback_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        GameScript_Internal_AnimationEventCallback_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_AnimationEventCallback
@@ -8403,13 +8403,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_AnimationCallbacks(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_AnimationCallbacks(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_AnimationCallbacks
 
@@ -8433,13 +8433,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_AnimationEventCallback(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_AnimationEventCallback(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_AnimationEventCallback
 
@@ -8463,13 +8463,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_CallbackList(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_CallbackList(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_CallbackList
 
@@ -8481,10 +8481,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_AnimationCallbacks(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_AnimationCallbacks(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_AnimationCallbacks
 
@@ -8496,10 +8496,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_AnimationEventCallback(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_AnimationEventCallback(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_AnimationEventCallback
 
@@ -8511,10 +8511,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_CallbackList(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_CallbackList(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CallbackList
 
@@ -8582,9 +8582,9 @@ struct Table
 void BSTScatterTableEntry_operator_assign_AnimationCallbacks(Entry* dst, const Entry* src);
 void BSCRC32_GenerateCRC_2(unsigned int& crc, unsigned int value, unsigned int init);
 
-Iterator Table::RemoveAtImpl(const Iterator& where)
+Iterator Table::RemoveAtImpl(const Iterator& aWhere)
 {
-    Entry* entry = where.first;
+    Entry* entry = aWhere.first;
     if (entry)
     {
         Entry* next = entry->next;
@@ -8623,7 +8623,7 @@ Iterator Table::RemoveAtImpl(const Iterator& where)
 
         Cursor cursor;
         cursor.cur = entry;
-        cursor.end = where.second;
+        cursor.end = aWhere.second;
         while (cursor.AtFree())
             cursor.cur += 1;
         entry = cursor.cur;
@@ -8631,7 +8631,7 @@ Iterator Table::RemoveAtImpl(const Iterator& where)
 
     Iterator result;
     result.first = entry;
-    result.second = where.second;
+    result.second = aWhere.second;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_AnimationCallbacks
@@ -8731,7 +8731,7 @@ namespace ns_BSTObjectArena_RemoveHeadPage_GameScript {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_GameScript(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_GameScript(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -8746,7 +8746,7 @@ void BSTObjectArena_RemoveHeadPage_GameScript(NodeQueue* queue, bool release)
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -8775,12 +8775,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_AnimationCallbacks(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_AnimationCallbacks(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_AnimationCallbacks
 
@@ -8789,12 +8789,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_AnimationEventCallback {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_AnimationEventCallback(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_AnimationEventCallback(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_AnimationEventCallback
 
@@ -8803,12 +8803,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_CallbackList {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_CallbackList(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_CallbackList(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CallbackList
 
@@ -8854,11 +8854,11 @@ struct BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScr
     long* refCount;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* self, BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* other)
+extern "C" void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* self, BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_Struct* aRhs)
 {
     BSFixedString_operator_assign(self);
 
-    long* newRef = other->refCount;
+    long* newRef = aRhs->refCount;
     long* oldRef = self->refCount;
 
     if (newRef != oldRef)
@@ -8900,10 +8900,10 @@ struct TargetObject
 void BSFixedString_operator_assign(TargetObject* object, uint32_t count, SourceSlot* source);
 void GameScript_Internal_CallbackList_scalar_deleting_dtor(CallbackList* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(TargetObject* object, uint32_t count, SourceSlot* source)
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(TargetObject* object, uint32_t aKey, SourceSlot* aValue)
 {
-    BSFixedString_operator_assign(object, count, source);
-    CallbackList* next = source->pointer;
+    BSFixedString_operator_assign(object, aKey, aValue);
+    CallbackList* next = aValue->pointer;
     CallbackList* previous = object->pointer;
     if (next != previous)
     {
@@ -8935,13 +8935,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationCallbacks(Scatte
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -8951,7 +8951,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -8960,7 +8960,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -8985,13 +8985,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationEventCallback(Sc
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -9001,7 +9001,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameSc
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -9010,7 +9010,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameSc
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -9035,13 +9035,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CallbackList(ScatterTable
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -9051,7 +9051,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr_2(ScatterTable* ta
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -9060,7 +9060,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr_2(ScatterTable* ta
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -9083,11 +9083,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptAnimCallbackMgr_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptAnimCallbackMgr_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_AnimationCallbacks(map);
     }
@@ -9116,13 +9116,13 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameSc
                    void* a_value, bool* a_inserted);
 void BSTScatterTableBase_Rehash_AnimationEventCallback(PointerKeyMap* a_map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(PointerKeyMap* a_map, void** a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(PointerKeyMap* a_map, void** aKey, void* aValue)
 {
     HashCode hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     unsigned int hashValue = hash.value;
     bool inserted;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(a_map, a_map->entries, hashValue, a_key, a_value, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(a_map, a_map->entries, hashValue, aKey, aValue, &inserted)) {
         BSTScatterTableBase_Rehash_AnimationEventCallback(a_map);
     }
 }
@@ -9134,13 +9134,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CallbackList(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_CallbackList(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr_2
@@ -9245,11 +9245,11 @@ struct AnimationEventArgumentsFuncImpl
     BSFixedString allocator;
 };
 
-void AnimationEventArgumentsFuncImpl::_Delete_this(bool deallocate)
+void AnimationEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
     BSFixedString al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_AnimationEventArguments
@@ -9370,27 +9370,27 @@ struct Node
     Node* pointer;
 };
 
-void std_Func_class_Resetm_bool(Node* object, Node* source)
+void std_Func_class_Resetm_bool(Node* object, Node* _Right)
 {
-    Node* ptr = source->pointer;
+    Node* ptr = _Right->pointer;
     if (ptr == NULL)
     {
         object->pointer = ptr;
         return;
     }
-    if (ptr == source)
+    if (ptr == _Right)
     {
         object->pointer = ptr->unknownVirtual008(object);
-        ptr = source->pointer;
+        ptr = _Right->pointer;
         if (ptr != NULL)
         {
-            ptr->unknown020(ptr != source);
-            source->pointer = NULL;
+            ptr->unknown020(ptr != _Right);
+            _Right->pointer = NULL;
         }
         return;
     }
     object->pointer = ptr;
-    source->pointer = NULL;
+    _Right->pointer = NULL;
 }
 }   // namespace ns_std_Func_class_Resetm_bool
 
@@ -9418,9 +9418,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_AnimationEventArguments(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_AnimationEventArguments(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = count * 40;
+    const size_t bytes = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -9443,13 +9443,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_AnimationEventArguments(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_AnimationEventArguments(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_AnimationEventArguments
 

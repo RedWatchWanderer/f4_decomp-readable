@@ -26,12 +26,12 @@ struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor {virtual void slo
  NiPSysGrowFadeModifier() throw():a(0),b(0),c(0),d(0),e(0){}
  UnknownBase_NiPSysModifier_ctor* CreateClone(Clone*);
 };
-UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(Clone* clone){
+UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(Clone* kCloning){
  TagScope scope(0x3e);
  if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
  void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(NiPSysGrowFadeModifier),0,false);
  NiPSysGrowFadeModifier* p=memory?new(memory)NiPSysGrowFadeModifier:0;
- NiPSysModifier_CopyMembers(p,clone);
+ NiPSysModifier_CopyMembers(p,kCloning);
  p->a=a;p->b=b;p->c=c;p->d=d;p->e=e;
  return p;
 }

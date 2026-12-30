@@ -6,10 +6,10 @@ void hkcdPlanarGeometryPredicates::approximateEdgeDirection(PlaneParam planeA, P
     hkInt64Vector4 nA, nB;
     planeA.getExactNormal(nA);
     planeB.getExactNormal(nB);
-    hkInt128Vector4 vDir;
-    vDir.setCross(nA, nB);
+    hkInt128Vector4 vEdgeDir;
+    vEdgeDir.setCross(nA, nB);
     hkInt128Vector4 vAbsDir;
-    vAbsDir.setAbs<3>(vDir);
+    vAbsDir.setAbs<3>(vEdgeDir);
     const int z = vAbsDir.getIndexOfMaxComponent<3>();
     const int x = (1 << z) & 3;
     const int y = (1 << x) & 3;
@@ -25,11 +25,11 @@ void hkcdPlanarGeometryPredicates::approximateEdgeDirection(PlaneParam planeA, P
     dy.setShiftLeft<28>(vTop.m_z);
     dx.setUnsignedDiv(dx, vTop.m_y);
     dy.setUnsignedDiv(dy, vTop.m_w);
-    hkIntVector vEdgeDir;
-    vEdgeDir.setComponent(x, dx.getWord<0>());
-    vEdgeDir.setComponent(y, dy.getWord<0>());
-    vEdgeDir.setComponent(z, 1 << 28);
+    hkIntVector vDir;
+    vDir.setComponent(x, dx.getWord<0>());
+    vDir.setComponent(y, dy.getWord<0>());
+    vDir.setComponent(z, 1 << 28);
     hkVector4fComparison flip;
-    flip.setXor(vDir.lessZero(), vDir.getComponent(z).lessZero());
-    edgeDirectionOut.setFlipSignS32(vEdgeDir, flip);
+    flip.setXor(vEdgeDir.lessZero(), vEdgeDir.getComponent(z).lessZero());
+    edgeDirectionOut.setFlipSignS32(vDir, flip);
 }

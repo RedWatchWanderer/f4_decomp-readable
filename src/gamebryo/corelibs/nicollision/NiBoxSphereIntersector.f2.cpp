@@ -100,9 +100,9 @@ struct NiBoxSphereIntersector : NiIntersector {
 void NiPoint3_Unitize(NiPoint3* normal);
 
 // src: RTTI class and contact point and normal outputs
-void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& boxVelocity, const NiPoint3& sphereVelocity) {
+void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, const NiPoint3& kV1) {
     if (intersectionType == 2) {
-        contactPoint = boxVelocity;
+        contactPoint = kV0;
         contactPoint *= contactTime;
         contactPoint += box->center;
         for (int i = 0; i < 3; ++i) {
@@ -113,15 +113,15 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& boxVeloci
         for (int i = 0; i < 3; ++i) {
             contactPoint += box->axis[i] * coordinates[i];
         }
-        contactNormal = sphereVelocity;
+        contactNormal = kV1;
         contactNormal *= contactTime;
         contactNormal += sphere->center;
         contactNormal -= contactPoint;
         contactNormal.Unitize();
     } else {
-        float delta = sphereVelocity.SquaredLength() - boxVelocity.SquaredLength();
+        float delta = kV1.SquaredLength() - kV0.SquaredLength();
         if (delta < -1.0e-5f) {
-            NiPoint3 direction = boxVelocity;
+            NiPoint3 direction = kV0;
             direction.Unitize();
             direction *= -2.0f * sphere->radius;
             direction += box->center;

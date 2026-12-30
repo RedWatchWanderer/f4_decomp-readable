@@ -1077,20 +1077,20 @@ struct CollectDamageInfo
 // src: PC_PDB_2019 0x140c3ca20
 void PipboyPlayerInfoData::FillWeaponData()
 {
-    BSScrapArray<BSTTuple<unsigned int, float> > kDamageInfo;
-    CollectDamageInfo kCollect(kDamageInfo);
+    BSScrapArray<BSTTuple<unsigned int, float> > DamageValuesPerType;
+    CollectDamageInfo kCollect(DamageValuesPerType);
     BGSInventoryList* pInventory = pPlayer_2->pInventoryList;
     if (pInventory)
         pInventory->ForEachItem(kCollect);
-    if (kDamageInfo.size == 0)
+    if (DamageValuesPerType.size == 0)
     {
-        kDamageInfo.emplace_back(1u, CombatFormulas::GetWeaponDisplayDamage(pPlayer_2->GetUnarmedWeapon(), 0, real_3f800000));
+        DamageValuesPerType.emplace_back(1u, CombatFormulas::GetWeaponDisplayDamage(pPlayer_2->GetUnarmedWeapon(), 0, real_3f800000));
     }
 
     LockDataGroup();
     PipboyArray* pArray = pPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_TotalDamageKeySC);
     pArray->Clear();
-    for (BSScrapArray<BSTTuple<unsigned int, float> >::const_iterator it = kDamageInfo.begin(), itEnd = kDamageInfo.end(); it != itEnd; ++it)
+    for (BSScrapArray<BSTTuple<unsigned int, float> >::const_iterator it = DamageValuesPerType.begin(), itEnd = DamageValuesPerType.end(); it != itEnd; ++it)
     {
         const unsigned int uiType = it->first;
         const float fValue = it->second;
@@ -1620,10 +1620,10 @@ __forceinline void ForEachActorValue(const Filter1& arFilter1, const Filter2& ar
 // src: PC_PDB_2019 0x140c3cda0
 void PipboyPlayerInfoData::FillArmorData()
 {
-    ResistInfoArray kTotals;
-    ResistInfoArray kSlots[9];
+    ResistInfoArray ResistanceValuesPerType;
+    ResistInfoArray SlotResistanceValues[9];
     {
-        CollectSlotResistances kCollectSlots(kSlots);
+        CollectSlotResistances kCollectSlots(SlotResistanceValues);
         BGSInventoryList* pInventory = pPlayer_2->pInventoryList;
         if (pInventory)
             pInventory->ForEachActiveItem(kCollectSlots);
@@ -1635,7 +1635,7 @@ void PipboyPlayerInfoData::FillArmorData()
             S3_PipboyPlayerInfoData |= 2;     // static const IsHiddenValue
         const IsDamageResistance kIsResistance;
         const IsHiddenValue kIsHidden;
-        CollectTotalResistances kCollectTotals(kTotals);
+        CollectTotalResistances kCollectTotals(ResistanceValuesPerType);
         ForEachActorValue(kIsResistance, kIsHidden, kCollectTotals);
     }
 
@@ -1644,7 +1644,7 @@ void PipboyPlayerInfoData::FillArmorData()
     PipboyArray* pSlotArray = pPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_SlotResistKeySC);
     pTotalArray->Clear();
     pSlotArray->Clear();
-    for (ResistInfoArray::const_iterator it = kTotals.begin(), itEnd = kTotals.end(); it != itEnd; ++it)
+    for (ResistInfoArray::const_iterator it = ResistanceValuesPerType.begin(), itEnd = ResistanceValuesPerType.end(); it != itEnd; ++it)
     {
         const unsigned int uiType = it->first;
         const float fValue = it->second;
@@ -1657,7 +1657,7 @@ void PipboyPlayerInfoData::FillArmorData()
     {
         PipboyArray* pSlot = new PipboyArray(pSlotArray);
         pSlotArray->AddElement(pSlot);
-        for (ResistInfoArray::const_iterator it = kSlots[i].begin(), itEnd = kSlots[i].end(); it != itEnd; ++it)
+        for (ResistInfoArray::const_iterator it = SlotResistanceValues[i].begin(), itEnd = SlotResistanceValues[i].end(); it != itEnd; ++it)
         {
             PipboyObject* pEntry = new PipboyObject(pSlot);
             pSlot->AddElement(pEntry);
@@ -1758,12 +1758,12 @@ struct TESObjectREFR
 	void TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* a_item);
 };
 
-void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* a_item)
+void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* arFunctor)
 {
 	BGSInventoryList* held = pInventoryList;
 	if (held)
 	{
-		Item* item = a_item;
+		Item* item = arFunctor;
 		ScopedLock guard(&held->lock);
 		BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(&held->DataA, &item);
 	}

@@ -133,15 +133,15 @@ public:
 // A property getter declares no parameters, so the caller's slots are filled
 // with the shared empty name and an unset value and nothing is reported.
 // src: reasoned name (the setter twin's slot reports its single argument)
-void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& name, TypeInfo* value) const
+void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& arsParamName, TypeInfo* arkParamType) const
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
-    BSFixedString_operator_assign(&name, &BSFixedString_QEmptyString_empty);
-    *value = TypeInfo();
+    BSFixedString_operator_assign(&arsParamName, &BSFixedString_QEmptyString_empty);
+    *arkParamType = TypeInfo();
 }
 
 }  // namespace Internal
@@ -309,14 +309,14 @@ void BSFixedString_operator_assign(void*, void*);
 void atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-uint8_t BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex(void*, void*, void* object)
+uint8_t BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex(void*, void*, void* arsVariableName)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(object, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(arsVariableName, BSFixedString_QEmptyString_empty);
     return 0;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex
@@ -438,11 +438,11 @@ struct AutoPropSetFunction {
 
 } }
 
-void BSScript::Internal::AutoPropSetFunction::Invoke(int switchVal, void* dest, unsigned __int64* out)
+void BSScript::Internal::AutoPropSetFunction::Invoke(int auiParam, void* arsParamName, unsigned __int64* arkParamType)
 {
-    if (!switchVal) {
-        BSFixedString_operator_assign(dest, sDefaultAutoSetParamNameC);
-        *out = this->value;
+    if (!auiParam) {
+        BSFixedString_operator_assign(arsParamName, sDefaultAutoSetParamNameC);
+        *arkParamType = this->value;
         return;
     }
     unsigned int guard = BSFixedString_QEmptyString_local_static_guard;
@@ -451,11 +451,11 @@ void BSScript::Internal::AutoPropSetFunction::Invoke(int switchVal, void* dest, 
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    BSFixedString_operator_assign(dest, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(arsParamName, BSFixedString_QEmptyString_empty);
     union { unsigned __int64 value; unsigned int tag; } result;
     result.value = 0;
     result.tag = 0;
-    *out = result.value;
+    *arkParamType = result.value;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetParam
 
@@ -626,12 +626,12 @@ void atexit_atonexit(void* object);
 void BSFixedString_operator_assign(void* target, const Object* name);
 }
 
-bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context, uint32_t flag, void* target)
+bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context, uint32_t auiIndex, void* arsVariableName)
 {
-    bool result = flag != 0;
+    bool result = auiIndex != 0;
     if (result)
     {
-        BSFixedString_operator_assign(target, &sDefaultAutoSetParamNameC);
+        BSFixedString_operator_assign(arsVariableName, &sDefaultAutoSetParamNameC);
     }
     else
     {
@@ -641,7 +641,7 @@ bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
-        BSFixedString_operator_assign(target, &BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(arsVariableName, &BSFixedString_QEmptyString_empty);
     }
     return result;
 }

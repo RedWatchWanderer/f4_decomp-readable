@@ -376,8 +376,8 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     unsigned int uiNumTris = spGeometry->uiNumTriangles;
     unsigned __int64 uiVertexDesc = spGeometry->GetVertexDesc();
 
-    unsigned int uipackedstride = static_cast<unsigned int>((spGeometry->uiVertexDesc << 2) & 0x3C);
-    unsigned int uistride = uipackedstride;
+    unsigned int uistride = static_cast<unsigned int>((spGeometry->uiVertexDesc << 2) & 0x3C);
+    unsigned int uipackedstride = uistride;
     unsigned int uiuvoffset = static_cast<unsigned int>((spGeometry->uiVertexDesc >> 6) & 0x3C);
     bool bHasNormals = (uiVertexDesc & 0x200800000000000ULL) != 0;
 
@@ -457,7 +457,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
     BSGeometrySegmentData *psegdata = spGeometry->GetSegmentData();
 
-    unsigned int uiDecalVertSize = uipackedstride * uiNumVerts; // Q14: local evaluates size before MemoryManager::Instance() fence
+    unsigned int uiDecalVertSize = uistride * uiNumVerts; // Q14: local evaluates size before MemoryManager::Instance() fence
     ScrapBuffer<void> pdecalVerts(uiDecalVertSize);
     ScrapBuffer<unsigned short> pdecalIndices(static_cast<unsigned __int64>(uiNumTris * 3) * 2);
     ScrapBuffer<unsigned short> poldToNewIndexMapping(static_cast<unsigned __int64>(uiNumVerts) * 2);
@@ -476,9 +476,9 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     addvertfn.puidecalindexcount = &uidecalindexcount;
     addvertfn.ppdecalVerts = &pdecalVerts.pPtr;
     addvertfn.puicurrindex = &uicurrindex;
-    addvertfn.puipackedstride = &uipackedstride;
+    addvertfn.puipackedstride = &uistride;
     addvertfn.ppvertices = &pvertices;
-    addvertfn.puistride = &uistride;
+    addvertfn.puistride = &uipackedstride;
     addvertfn.puiuvoffset = &uiuvoffset;
     addvertfn.pThis = this;
     addvertfn.ppprojverts = &pprojverts.pPtr;
@@ -511,9 +511,9 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
     BSSubIndexTriShape *pDecalShape = 0;
     if (uicurrindex != 0) {
-        unsigned int uitotalsize = uicurrindex * uipackedstride;
+        unsigned int uitotalsize = uicurrindex * uistride;
         BSGraphics::VertexBuffer *pVB = BSGraphics::gRenderer.CreateVertexBuffer(
-            uitotalsize, pdecalVerts, uipackedstride, uiVertexDesc);
+            uitotalsize, pdecalVerts, uistride, uiVertexDesc);
         BSGraphics::TriShape *pTri = BSGraphics::gRenderer.CreateTriShape(
             pVB, uiVertexDesc, pdecalIndices, uidecalindexcount);
         BSGraphics::gRenderer.DecRef(pVB);

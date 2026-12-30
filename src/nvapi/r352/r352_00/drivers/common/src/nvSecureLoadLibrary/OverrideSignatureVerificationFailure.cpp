@@ -40,29 +40,29 @@ extern HINSTANCE* hModOle32;   // Ole32.dll
 extern LocalStringFromGUID2 pfnStringFromGUID2;
 
 // src: reasoned name (nvapi secure-load helpers: reports a failed signature check; returns 1 when the registry overrides it)
-int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned long dwError)
+int OverrideSignatureVerificationFailure(const wchar_t* fileName, unsigned long verificationError)
 {
-    int bOverride = bSignatureOverride;
-    ErrorText szErr = OverrideSignatureVerificationFailure_data;
+    int bOverrideThisSignature = bSignatureOverride;
+    ErrorText errorStr = OverrideSignatureVerificationFailure_data;
     int i;
 
     OutputDebugStringW(L"*** WARNING - PE SIGNATURE VERIFICATION FAILED !!!\n*** Filename: ");
-    OutputDebugStringW(pszFileName);
+    OutputDebugStringW(fileName);
     OutputDebugStringW(L"\n*** Error: ");
 
     for (i = 0; i < 8; i++)
     {
-        szErr.sz[i + 2] = (wchar_t)((dwError >> ((7 - i) * 4)) & 0xf);
-        szErr.sz[i + 2] += (szErr.sz[i + 2] < 10) ? 0x30 : 0x37;
+        errorStr.sz[i + 2] = (wchar_t)((verificationError >> ((7 - i) * 4)) & 0xf);
+        errorStr.sz[i + 2] += (errorStr.sz[i + 2] < 10) ? 0x30 : 0x37;
     }
 
-    OutputDebugStringW(szErr.sz);
+    OutputDebugStringW(errorStr.sz);
 
-    if (!bOverride && bCheckRegistryForSignatureOverride)
+    if (!bOverrideThisSignature && bCheckRegistryForSignatureOverride)
     {
-        unsigned short rgViews[] = { 0x100, 0x200, 0 };   // KEY_WOW64_64KEY, KEY_WOW64_32KEY
-        GUID guid = { 0x41fcc608, 0x8496, 0x4def, { 0xb4, 0x3e, 0x7d, 0x9b, 0xd6, 0x75, 0xa6, 0xff } };
-        wchar_t szGuid[39];
+        unsigned short dwRegOpenKeyFlags[] = { 0x100, 0x200, 0 };   // KEY_WOW64_64KEY, KEY_WOW64_32KEY
+        GUID overrideRegValueGuid = { 0x41fcc608, 0x8496, 0x4def, { 0xb4, 0x3e, 0x7d, 0x9b, 0xd6, 0x75, 0xa6, 0xff } };
+        wchar_t overrideRegValueName[39];
 
         bCheckRegistryForSignatureOverride = 0;
 
@@ -96,57 +96,57 @@ int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned lo
             return 0;
         }
 
-        memset(szGuid, 0, sizeof(szGuid));
-        if (pfnStringFromGUID2(&guid, szGuid, sizeof(szGuid) / sizeof(szGuid[0])) != sizeof(szGuid) / sizeof(szGuid[0]))
+        memset(overrideRegValueName, 0, sizeof(overrideRegValueName));
+        if (pfnStringFromGUID2(&overrideRegValueGuid, overrideRegValueName, sizeof(overrideRegValueName) / sizeof(overrideRegValueName[0])) != sizeof(overrideRegValueName) / sizeof(overrideRegValueName[0]))
         {
             return 0;
         }
 
-        for (i = 0; !bOverride && rgViews[i]; i++)
+        for (i = 0; !bOverrideThisSignature && dwRegOpenKeyFlags[i]; i++)
         {
             HKEY* hKey = 0;
             long lResult = pfnRegOpenKeyExW((HKEY*)(long long)(long)0x80000002, L"SOFTWARE\\NVIDIA Corporation\\Global", 0,
-                                         rgViews[i] | 0x20019, &hKey);
+                                         dwRegOpenKeyFlags[i] | 0x20019, &hKey);
             if (lResult == 0)
             {
                 unsigned long dwIndex = 0;
-                unsigned long fFound = 0;
+                unsigned long dwIgnore = 0;
 
                 do
                 {
-                    unsigned long cchValueName = 0x80;
-                    unsigned long dwSize = 4;
-                    wchar_t szValue[128];
-                    unsigned long dwValue;
+                    unsigned long regValueNameChars = 0x80;
+                    unsigned long regValueDataSize = 4;
+                    wchar_t regValueName[128];
+                    unsigned long regValueData;
 
-                    memset(szValue, 0, sizeof(szValue));
-                    lResult = pfnRegEnumValueW(hKey, dwIndex++, szValue, &cchValueName, 0, 0, (unsigned char*)&dwValue, &dwSize);
-                    if (lResult == 0 && wcslen(szGuid) == cchValueName && wcscmp(szGuid, szValue) == 0)
+                    memset(regValueName, 0, sizeof(regValueName));
+                    lResult = pfnRegEnumValueW(hKey, dwIndex++, regValueName, &regValueNameChars, 0, 0, (unsigned char*)&regValueData, &regValueDataSize);
+                    if (lResult == 0 && wcslen(overrideRegValueName) == regValueNameChars && wcscmp(overrideRegValueName, regValueName) == 0)
                     {
-                        fFound |= dwValue ? 1 : 0;
+                        dwIgnore |= regValueData ? 1 : 0;
                     }
                 } while (lResult != 0x103);   // ERROR_NO_MORE_ITEMS
 
                 pfnRegCloseKey(hKey);
-                bSignatureOverride = fFound ? 1 : 0;
-                bOverride = bSignatureOverride;
+                bSignatureOverride = dwIgnore ? 1 : 0;
+                bOverrideThisSignature = bSignatureOverride;
             }
         }
     }
 
-    if (!bOverride && bDebugBreakOnSignatureVerificationFailures && IsDebuggerPresent())
+    if (!bOverrideThisSignature && bDebugBreakOnSignatureVerificationFailures && IsDebuggerPresent())
     {
         __debugbreak();
     }
 
-    if (bOverride || bSignatureOverride)
+    if (bOverrideThisSignature || bSignatureOverride)
     {
         OutputDebugStringW(L"*** Signature override detected...\n");
-        dwError = 0;
-        SetLastError(dwError);
+        verificationError = 0;
+        SetLastError(verificationError);
         return 1;
     }
 
-    SetLastError(dwError);
+    SetLastError(verificationError);
     return 0;
 }

@@ -81,13 +81,13 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
         float av = arActor.mAVOwner.GetValue(avh->m68);
         BSTimer_SetGlobalTimeMultiplier(appTimer, av, 0);
 
-        float val = 0.0f;
+        float fbowZoom = 0.0f;
         uint32_t tmp;
         uint32_t* p = GetEquipIndexFromPayload(&tmp, &arActor, &arPayload);
         EquipInst inst;
         Actor_GetCurrentWeapon(&arActor, &inst, *p);
-        BGSEntryPoint_HandleEntryPoint(0x14, &arActor, &inst, &val);
-        if (val != 0.0f)
+        BGSEntryPoint_HandleEntryPoint(0x14, &arActor, &inst, &fbowZoom);
+        if (fbowZoom != 0.0f)
         {
             BSTSingletonSDMBase_pinstanceS_PlayerCamera->m1A5 = 1;
             Actor_HeavyBreath(&arActor, 0x6A, 0);
@@ -144,14 +144,14 @@ void PlayerCharacter_RemovePlayerAction(PlayerCharacter* player, uint32_t value,
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (BowZoomStopHandler). Resets the zoom value when no zoom is active, runs the actor update when the camera flag
 // at +0x1A5 is set, clears it, updates the player and reports the event handled.
-bool ExecuteHandler(BowZoomStopHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(BowZoomStopHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
     BowZoomState* state = BSTSingletonSDMBase_pinstanceS_VATS;
     if (!state->unk40 && state->unk84 == 0.0f) {
         BSTimer_SetGlobalTimeMultiplier(&appTimer, real_3f800000, 0);
     }
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5) {
-        Actor_HeavyBreath(&actor, 0x6b, 0);
+        Actor_HeavyBreath(&arActor, 0x6b, 0);
     }
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5 = false;
     PlayerCharacter_RemovePlayerAction(pPlayer_2, 8, 0);

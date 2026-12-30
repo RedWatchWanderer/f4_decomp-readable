@@ -58,11 +58,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419cf190
-unsigned int hkColor::rgbFromHSV(float hue, float saturation, float value, float alpha)
+unsigned int hkColor::rgbFromHSV(float h, float s, float v, float alpha)
 {
-    float red, green, blue;
-    _HSVtoRGB(red, green, blue, hue, saturation, value);
-    return rgbFromFloats(red, green, blue, alpha);
+    float r, g, b;
+    _HSVtoRGB(r, g, b, h, s, v);
+    return rgbFromFloats(r, g, b, alpha);
 }
 }   // namespace ns_hkColor_rgbFromHSV
 

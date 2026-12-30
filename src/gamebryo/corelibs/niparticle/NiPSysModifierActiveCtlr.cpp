@@ -47,7 +47,7 @@ struct NiPSysModifierActiveCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysModifierActiveCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -60,7 +60,7 @@ NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, N
 		clone->vtbl = &NiPSysModifierActiveCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierBoolCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierBoolCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -269,12 +269,12 @@ bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysModifierActiveCtlr* cont
 
 // src: modding community (NiTimeController::TargetIsRequiredType, slot 63, here NiPSysModifierCtlr's) and RTTI. The
 // target must pass the base check and hold a modifier with the controller's modifier name.
-bool TargetIsRequiredType(NiPSysModifierActiveCtlr* controller, NiParticleSystem* target)
+bool TargetIsRequiredType(NiPSysModifierActiveCtlr* controller, NiParticleSystem* pkTarget)
 {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, target)) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    ModifierListNode* node = target->modifiers;
+    ModifierListNode* node = pkTarget->modifiers;
     while (node) {
         NiPSysModifier* modifier = GetNext(node);
         if (modifier && modifier->name == controller->modifierName) {
@@ -382,11 +382,11 @@ public:
     NiPSysModifier* target;     // 0x58
 };
 
-void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool value)
+void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool bValue)
 {
     NiPSysModifier* t = target;
-    if (t->m_bActive != value) {
-        t->SetActive(value);
+    if (t->m_bActive != bValue) {
+        t->SetActive(bValue);
     }
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_SetTargetBoolValue

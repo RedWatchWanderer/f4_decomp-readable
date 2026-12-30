@@ -307,9 +307,9 @@ extern "C" void UIMessageQueue_AddMessage(BSFixedString* owner, BSFixedString* n
 
 // Opens either the cancel or the confirm menu depending on the event state.
 // src: reasoned name
-void ExamineConfirmMenu_Call(ExamineConfirmMenu* unused, Params* event)
+void ExamineConfirmMenu_Call(ExamineConfirmMenu* unused, Params* params)
 {
-    switch (event->state)
+    switch (params->state)
     {
     case 1:
         UIUtils_PlayMenuSound_char(str_UIMenuCancel);
@@ -613,11 +613,11 @@ struct ExamineConfirmMenuInputView {
 
 // src: modding community (BSInputEventUser::OnThumbstickEvent, slot 4) and RTTI (ExamineConfirmMenu). Passes a
 // left-thumbstick direction to the menu's movie as onLeftThumbstickInput.
-void OnThumbstickEvent(ExamineConfirmMenuInputView* menu, ExamineThumbstickEvent* event)
+void OnThumbstickEvent(ExamineConfirmMenuInputView* menu, ExamineThumbstickEvent* apEvent)
 {
-    if (event->eventId == 0xb && event->stick == 0 && event->direction != 0) {
-        ExamineMenuValue direction(event->direction);
-        menu->menuObject.Invoke("onLeftThumbstickInput", 0, &direction, 1);
+    if (apEvent->eventId == 0xb && apEvent->stick == 0 && apEvent->direction != 0) {
+        ExamineMenuValue directionVal(apEvent->direction);
+        menu->menuObject.Invoke("onLeftThumbstickInput", 0, &directionVal, 1);
     }
 }
 }   // namespace ns_ExamineConfirmMenu_HandleEvent_ThumbstickEvent
@@ -717,12 +717,12 @@ int ExamineConfirmMenu_lambda_739269c8_operator_call(void* holder, const ArrayEl
 void BGSTypedFormValuePair_ForEachPair_lambda_880ec738(const Holder& holder, ElementArray* array);
 
 // src: PC_PDB_2019 0x140b15390
-void ExamineConfirmMenu::Initialize(InitData* initData)
+void ExamineConfirmMenu::Initialize(InitData* apData)
 {
     Menu* menu = reinterpret_cast<Menu*>(this);
     {
     Value value;
-    const char* question = BSFixedString_QString(&initData->confirmQuestion);
+    const char* question = BSFixedString_QString(&apData->confirmQuestion);
     void* object = menu->gfxObject;
     void* iface = menu->interfacePtr;
     value.text = question;
@@ -736,7 +736,7 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
     }
     {
     Value value;
-    const char* acceptText = BSFixedStringCS_QString(&initData->acceptButtonText);
+    const char* acceptText = BSFixedStringCS_QString(&apData->acceptButtonText);
     void* object = menu->gfxObject;
     void* iface = menu->interfacePtr;
     value.text = acceptText;
@@ -748,23 +748,23 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.interfacePtr, &value, value.text);
     }
 
-    switch (initData->kind)
+    switch (apData->kind)
     {
     case 1:
     {
-        Context context;
-        context.initData = initData;
-        BGSTypedFormValuePair_ForEachPair_lambda_880ec738(Holder(&context, menu), context.initData->arrayPtr);
+        Context pdata;
+        pdata.initData = apData;
+        BGSTypedFormValuePair_ForEachPair_lambda_880ec738(Holder(&pdata, menu), pdata.initData->arrayPtr);
         break;
     }
     case 2:
     {
-        Context context;
-        context.initData = initData;
+        Context pdata;
+        pdata.initData = apData;
         Holder holder;
         holder.owner = menu;
-        holder.context = &context;
-        for (ArrayElement* element = initData->inlineArray.begin(), *end = initData->inlineArray.end(); element != end; ++element)
+        holder.context = &pdata;
+        for (ArrayElement* element = apData->inlineArray.begin(), *end = apData->inlineArray.end(); element != end; ++element)
         {
             ArrayElement temp;
             temp.pointer = element->pointer;
@@ -776,12 +776,12 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
     }
     case 3:
     {
-        Context context;
-        context.initData = initData;
+        Context pdata;
+        pdata.initData = apData;
         Holder holder;
         holder.owner = menu;
-        holder.context = &context;
-        ElementArray* pArray = initData->arrayPtr;
+        holder.context = &pdata;
+        ElementArray* pArray = apData->arrayPtr;
         if (pArray != 0)
         {
             for (ArrayElement* element = pArray->begin(), *end = pArray->end(); element != end; ++element)
@@ -799,7 +799,7 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
     bool buildFlag = IsConfirmFlag(menu->flags);
     Scaleform_GFx_Value_ObjectInterface_Invoke(buildIface, buildObject, 0, "Build", 0, 0, buildFlag);
 
-    if (initData->showCancel == 0)
+    if (apData->showCancel == 0)
     {
         Value value;
         value.interfacePtr = 0;
@@ -955,13 +955,13 @@ struct CraftingMenu { unsigned char menuState[0xe0]; MovieValue componentList; }
 struct ComponentVisitor { BaseForm** component; CraftingMenu** menu; int32_t* remaining; };
 const char* TESFullName_GetFullName_TESForm(BaseForm*);
 int32_t BGSTypedFormValuePair_GetFormValue(ComponentArray*, BaseForm*);
-int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visitor, InventoryItem* entry) {
+int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visitor, InventoryItem* arTuple) {
     BaseForm* requested = *visitor->component;
-    BaseForm* object = entry->object;
+    BaseForm* object = arTuple->object;
     if (object == requested) {
         MovieValue args[4];
         { MovieValue name(TESFullName_GetFullName_TESForm(requested)); args[0].SetArg(name); }
-        { MovieValue count(entry->count); args[1].SetArg(count); }
+        { MovieValue count(arTuple->count); args[1].SetArg(count); }
         { MovieValue sourceName(""); args[2].SetArg(sourceName); }
         { MovieValue quantity(0u); args[3].SetArg(quantity); }
         (*visitor->menu)->componentList.Invoke(args);
@@ -969,12 +969,12 @@ int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visit
         for (int i = 3; i >= 0; --i) (--end)->Release();
     } else if (object->formType == 0x23) {
         MiscItem* source = static_cast<MiscItem*>(object);
-        int32_t count = BGSTypedFormValuePair_GetFormValue(source->components, requested) * entry->count;
+        int32_t count = BGSTypedFormValuePair_GetFormValue(source->components, requested) * arTuple->count;
         if (count) {
             if (count > *visitor->remaining) count = *visitor->remaining;
             MovieValue args[4];
             { MovieValue name(source->fullName.methods->getName(&source->fullName)); args[0].SetArg(name); }
-            { MovieValue stackCount(entry->count); args[1].SetArg(stackCount); }
+            { MovieValue stackCount(arTuple->count); args[1].SetArg(stackCount); }
             { MovieValue componentName(TESFullName_GetFullName_TESForm(*visitor->component)); args[2].SetArg(componentName); }
             { MovieValue quantity(static_cast<uint32_t>(count)); args[3].SetArg(quantity); }
             (*visitor->menu)->componentList.Invoke(args);
@@ -993,9 +993,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1026,10 +1026,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ExamineConfirmMenu_lambda_d9a41000_operator_call(void* context, Entry** item)
+bool ExamineConfirmMenu_lambda_d9a41000_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1047,10 +1047,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl(ManagedObject* const& object)
+bool ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1066,9 +1066,9 @@ namespace ns_ExamineConfirmMenu_lambda_84e8574b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ExamineConfirmMenu_lambda_84e8574b_operator_call(void*, void** handle)
+bool ExamineConfirmMenu_lambda_84e8574b_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_84e8574b_operator_call
@@ -1082,9 +1082,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl(EventSink* sink)
+bool ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl
@@ -1181,33 +1181,33 @@ public:
 
 // Copies source into dest, reusing dest's items and growing its block first when it is too small; false when the
 // block could not grow.
-bool BSTArray_CopyTo_ExamineConfirmMenu(const Unknown& source, Unknown& dest)
+bool BSTArray_CopyTo_ExamineConfirmMenu(const Unknown& source, Unknown& arDestArray)
 {
-    if (dest.base.size >= source.base.size) {
+    if (arDestArray.base.size >= source.base.size) {
         uint32_t i = 0;
         for (auto& item : source) {
-            dest[i++] = item;
+            arDestArray[i++] = item;
         }
-        dest.BSTArray_SetSize_BSTTuple_TESBoundObject(source.base.size);
+        arDestArray.BSTArray_SetSize_BSTTuple_TESBoundObject(source.base.size);
         return true;
     }
-    if (dest.allocator.capacity < source.base.size) {
+    if (arDestArray.allocator.capacity < source.base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &dest.allocator;
-        bool grown = BSTArrayBase_SetAllocSize(&dest.base, functor, dest.allocator.capacity, source.base.size, 16);
+        functor.allocator = &arDestArray.allocator;
+        bool grown = BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.capacity, source.base.size, 16);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (!grown) {
             return false;
         }
     }
     uint32_t i = 0;
-    uint32_t count = dest.base.size;
+    uint32_t count = arDestArray.base.size;
     for (auto& item : source) {
         if (i < count) {
-            dest[i++] = item;
+            arDestArray[i++] = item;
         } else {
-            dest.Push(item);
+            arDestArray.Push(item);
         }
     }
     return true;
@@ -1238,10 +1238,10 @@ struct FormEntryArray {
 };
 
 // Visits each entry until the visitor stops (returns != 1).
-uint32_t FormEntryArray::BSTArray_ForEach_lambda_739269c8(EntryVisitor* visitor) {
+uint32_t FormEntryArray::BSTArray_ForEach_lambda_739269c8(EntryVisitor* functor) {
     uint32_t result = 1;
     for (FormEntry* it = begin(), *last = end(); it != last; ++it) {
-        result = ExamineConfirmMenu_lambda_739269c8_operator_call(visitor, *it);
+        result = ExamineConfirmMenu_lambda_739269c8_operator_call(functor, *it);
         if (result != 1) {
             break;
         }
@@ -1270,11 +1270,11 @@ struct EntryArray {
 uint32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_ForEach_lambda_bf116c57(EntryArray* entries, void* context)
+uint32_t BSTArray_ForEach_lambda_bf116c57(EntryArray* entries, void* functor)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = ExamineConfirmMenu_lambda_bf116c57_operator_call(context, &entry);
+        result = ExamineConfirmMenu_lambda_bf116c57_operator_call(functor, &entry);
         if (result != 1)
             break;
     }
@@ -1387,17 +1387,17 @@ struct Arr {
     uint32_t unk;
     uint32_t size;
 };
-void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* self, Arr* arr) {
-    if (!arr) return;
+void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* arFunc, Arr* apPairs) {
+    if (!apPairs) return;
     Pair* end = 0;
     Pair* begin = 0;
-    uint32_t n = arr->size;
+    uint32_t n = apPairs->size;
     if (n) {
-        begin = arr->data;
+        begin = apPairs->data;
         end = begin + n;
     }
     for (Pair* it = begin; it != end; ++it) {
-        if (!ExamineConfirmMenu_lambda_fb438109_operator_call(self, it->first, it->second)) break;
+        if (!ExamineConfirmMenu_lambda_fb438109_operator_call(arFunc, it->first, it->second)) break;
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109
@@ -1416,12 +1416,12 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
     Entry* found = 0;
-    if (entries) {
-        Entry* e = &entries[hash & (t->cap - 1)];
+    if (apTable) {
+        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
         if (e && e->next) {
-            uint64_t k = *keyPtr;
+            uint64_t k = *aKey;
             do {
                 if (e->key == k) {
                     found = e;
@@ -1433,7 +1433,7 @@ bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(Table* t, Entry* entries, ui
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->value;
+        *aValue = found->value;
     }
     return ok;
 }
@@ -1449,7 +1449,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1457,12 +1457,12 @@ void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*r
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1508,11 +1508,11 @@ Menu* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu(Argu
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the ExamineConfirmMenu creator with the UI, creating the UI on first use.  src: STRING "ExamineConfirmMenu"
-Registration* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ExamineConfirmMenu", TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ExamineConfirmMenu", TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor
@@ -1952,12 +1952,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu
 

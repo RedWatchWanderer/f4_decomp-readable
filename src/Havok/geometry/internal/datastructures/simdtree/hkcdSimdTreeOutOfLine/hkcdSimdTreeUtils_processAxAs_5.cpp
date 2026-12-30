@@ -249,45 +249,45 @@ namespace hkcdSimdTreeUtils
 	__forceinline void processAxAs(
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		unsigned int* __restrict& topA,
-		unsigned int* __restrict& topB,
-		unsigned int* __restrict& sameTop,
-		const hkcdSimdTree::TransposedAabb* b,
+		unsigned int* __restrict& stackA,
+		unsigned int* __restrict& stackB,
+		unsigned int* __restrict& stack,
+		const hkcdSimdTree::TransposedAabb* aabbT,
 		const hkcdSimdTree::Node& node,
 		const hkIntVector& dataValues,
-		const hkVector4fComparison& validInternals,
-		hkVector4ComparisonMask::Mask maskInt)
+		const hkVector4fComparison& internals,
+		hkVector4ComparisonMask::Mask internalsMask)
 	{
 		const hkVector4ComparisonMask::Mask UPPER = (C == 0) ? hkVector4ComparisonMask::MASK_YZW : (C == 1) ? hkVector4ComparisonMask::MASK_ZW : hkVector4ComparisonMask::MASK_W;
-		hkVector4fComparison upper; upper.set<UPPER>();
-		hkVector4fComparison ov; ov.setAnd(overlaps_aabb_1v4(b[C], node), upper);
-		hkVector4fComparison ovInt; ovInt.setAnd(ov, validInternals);
-		hkVector4fComparison ovLeaf; ovLeaf.setAndNot(ov, validInternals);
-		hkIntVector intIds;
-		int nInt = COMPACT::compactAndCount(ovInt, dataValues, &intIds);
-		hkIntVector leafIds;
-		hkIntVector leafChildIdx;
-		int nLeaf = COMPACT::compactAndCount(ovLeaf, dataValues, hkIntVector::getConstant<HK_QUADINT_0123>(), &leafIds, &leafChildIdx);
-		if (maskInt & (1 << C))
+		hkVector4fComparison mask; mask.set<UPPER>();
+		hkVector4fComparison overlaps; overlaps.setAnd(overlaps_aabb_1v4(aabbT[C], node), mask);
+		hkVector4fComparison overlappingInternals; overlappingInternals.setAnd(overlaps, internals);
+		hkVector4fComparison overlappingLeaves; overlappingLeaves.setAndNot(overlaps, internals);
+		hkIntVector i123;
+		int internalsCount = COMPACT::compactAndCount(overlappingInternals, dataValues, &i123);
+		hkIntVector l123;
+		hkIntVector j123;
+		int leavesCount = COMPACT::compactAndCount(overlappingLeaves, dataValues, hkIntVector::getConstant<HK_QUADINT_0123>(), &l123, &j123);
+		if (internalsMask & (1 << C))
 		{
-			hkIntVector childId; childId.setBroadcast<C>(dataValues);
-			childId.store<4, HK_IO_NATIVE_ALIGNED>(topA);
-			intIds.store<4, HK_IO_NATIVE_ALIGNED>(topB);
-			topA += nInt;
-			topB += nInt;
+			hkIntVector i0; i0.setBroadcast<C>(dataValues);
+			i0.store<4, HK_IO_NATIVE_ALIGNED>(stackA);
+			i123.store<4, HK_IO_NATIVE_ALIGNED>(stackB);
+			stackA += internalsCount;
+			stackB += internalsCount;
 			PairwiseQueryWrapper<false, QUERY> leafQuery(0, query);
-			childId.store<4, HK_IO_NATIVE_ALIGNED>(sameTop);
-			switch (nLeaf)
+			i0.store<4, HK_IO_NATIVE_ALIGNED>(stack);
+			switch (leavesCount)
 			{
 				case 3:
-					leafQuery.m_operand.setBroadcast<2>(leafIds);
-					aabbOverlaps_Internal<COMPACT, false, false, true>(b[leafChildIdx.getU32<2>()], nodes, leafQuery, sameTop + 2, sameTop + 3);
+					leafQuery.m_operand.setBroadcast<2>(l123);
+					aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT[j123.getU32<2>()], nodes, leafQuery, stack + 2, stack + 3);
 				case 2:
-					leafQuery.m_operand.setBroadcast<1>(leafIds);
-					aabbOverlaps_Internal<COMPACT, false, false, true>(b[leafChildIdx.getU32<1>()], nodes, leafQuery, sameTop + 1, sameTop + 2);
+					leafQuery.m_operand.setBroadcast<1>(l123);
+					aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT[j123.getU32<1>()], nodes, leafQuery, stack + 1, stack + 2);
 				case 1:
-					leafQuery.m_operand.setBroadcast<0>(leafIds);
-					aabbOverlaps_Internal<COMPACT, false, false, true>(b[leafChildIdx.getU32<0>()], nodes, leafQuery, sameTop, sameTop + 1);
+					leafQuery.m_operand.setBroadcast<0>(l123);
+					aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT[j123.getU32<0>()], nodes, leafQuery, stack, stack + 1);
 				default:
 					break;
 			}
@@ -295,9 +295,9 @@ namespace hkcdSimdTreeUtils
 		else
 		{
 			PairwiseQueryWrapper<true, QUERY> leafQuery(dataValues.getU32<C>(), query);
-			intIds.store<4, HK_IO_NATIVE_ALIGNED>(sameTop);
-			aabbOverlaps_Internal<COMPACT, false, false, true>(b[C], nodes, leafQuery, sameTop, sameTop + nInt);
-			query.processSimdTreeLeaves(dataValues.getU32<C>(), leafIds, nLeaf);
+			i123.store<4, HK_IO_NATIVE_ALIGNED>(stack);
+			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT[C], nodes, leafQuery, stack, stack + internalsCount);
+			query.processSimdTreeLeaves(dataValues.getU32<C>(), l123, leavesCount);
 		}
 	}
 

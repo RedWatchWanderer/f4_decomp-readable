@@ -76,13 +76,13 @@ struct NiCollisionObject {
 bool NiObject_RegisterStreamables(NiCollisionObject* object, void* value);
 
 // Applies the value (NiObject_RegisterStreamables), then passes it to the child (slot 29); false when it was not applied.
-bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* value)
+bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* kStream)
 {
-    if (!NiObject_RegisterStreamables(object, value)) {
+    if (!NiObject_RegisterStreamables(object, kStream)) {
         return false;
     }
     if (object->m_pkSceneObject) {
-        object->m_pkSceneObject->Notify(value);
+        object->m_pkSceneObject->Notify(kStream);
     }
     return true;
 }
@@ -202,22 +202,22 @@ public:
 
 // The constructor written out: the base part's constructor, the vtable, the scene object; then the scene object
 // takes this as its collision object (a counted assignment) and, if that object's scene object differs, tells it.
-NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor_NiAVObject(NiAVObject* a_sceneObject)
+NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor_NiAVObject(NiAVObject* pkSceneObject)
 {
 	NiObject_ctor();
 	*reinterpret_cast<const void**>(this) = &NiCollisionObject_vftable;
-	m_sceneObject = a_sceneObject;
-	if (a_sceneObject) {
-		NiCollisionObject* old = a_sceneObject->m_collisionObject;
+	m_sceneObject = pkSceneObject;
+	if (pkSceneObject) {
+		NiCollisionObject* old = pkSceneObject->m_collisionObject;
 		if (old != this) {
 			_InterlockedIncrement(&m_refCount);
-			a_sceneObject->m_collisionObject = this;
+			pkSceneObject->m_collisionObject = this;
 			if (old) {
 				old->DecRefCount();
 			}
-			NiCollisionObject* collision = a_sceneObject->m_collisionObject;
-			if (collision && collision->m_sceneObject != a_sceneObject) {
-				collision->SetSceneObject(a_sceneObject);
+			NiCollisionObject* collision = pkSceneObject->m_collisionObject;
+			if (collision && collision->m_sceneObject != pkSceneObject) {
+				collision->SetSceneObject(pkSceneObject);
 			}
 		}
 	}

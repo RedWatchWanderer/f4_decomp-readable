@@ -699,10 +699,10 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool MovementAgentPathFollowerStandard_GetCurrentPath(MovementAgentPathFollowerStandard* self, void* source)
+bool MovementAgentPathFollowerStandard_GetCurrentPath(MovementAgentPathFollowerStandard* self, void* aspRetPath)
 {
     ReadGuard guard(self->lock);
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(source, self->unk190);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(aspRetPath, self->unk190);
     return *(void**)self->unk190 != 0;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentPath
@@ -1184,7 +1184,7 @@ struct PathingOwner {
 };
 
 // src: PC_PDB_2019 0x142505ff0
-bool LocalFn(const PathingOwner* self, float afTime, void* arPos, void* arTan) {
+bool LocalFn(const PathingOwner* self, float afTime, void* arRetPoint, void* arRetDirection) {
     BSAutoReadLock guard((BSReadWriteLock*)&self->lock178);
     bool res = false;
     uint32_t s = self->state180;
@@ -1192,8 +1192,8 @@ bool LocalFn(const PathingOwner* self, float afTime, void* arPos, void* arTan) {
         && self->path190 && self->path190->sizeA0) {
         float d = self->GetSpeedProvider()->GetSpeed() * afTime;
         float dist = self->dist168;
-        BSPathingSolution_ComputeApproxLocationForDistance(self->path190, dist, d, dist, arPos);
-        res = BSPathingSolution_FindTangentOnPath(self->path190, dist, arTan);
+        BSPathingSolution_ComputeApproxLocationForDistance(self->path190, dist, d, dist, arRetPoint);
+        res = BSPathingSolution_FindTangentOnPath(self->path190, dist, arRetDirection);
     }
     return res;
 }
@@ -1496,10 +1496,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x142506640
-bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& position,
-                                                               float& parameter,
-                                                               NiPoint3A& closestPoint,
-                                                               NiPoint3A& direction) const {
+bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& arLocation,
+                                                               float& arfRetPointOnPathParameter,
+                                                               NiPoint3A& arRetPointOnPath,
+                                                               NiPoint3A& arRetTangent) const {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pathLock);
     const bool followsPath =
         pathState == StartingPath || pathState == PlayingStartIdle ||
@@ -1512,22 +1512,22 @@ bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& 
         return false;
     }
 
-    parameter = currentPathParameter;
+    arfRetPointOnPathParameter = currentPathParameter;
     const bool groundBased = movementState->IsCharacterStateGroundBased();
     if (groundBased) {
-        pathSolution->FindClosestPointOnPathXY(position, currentPathParameter, parameter, closestPoint);
+        pathSolution->FindClosestPointOnPathXY(arLocation, currentPathParameter, arfRetPointOnPathParameter, arRetPointOnPath);
     } else {
-        pathSolution->FindClosestPointOnPath(position, currentPathParameter, parameter, closestPoint);
+        pathSolution->FindClosestPointOnPath(arLocation, currentPathParameter, arfRetPointOnPathParameter, arRetPointOnPath);
     }
 
-    NiPoint3A offsetToPath;
-    _mm_store_ps(&offsetToPath.x, _mm_sub_ps(_mm_load_ps(&closestPoint.x), _mm_load_ps(&position.x)));
+    NiPoint3A deltaToPath;
+    _mm_store_ps(&deltaToPath.x, _mm_sub_ps(_mm_load_ps(&arRetPointOnPath.x), _mm_load_ps(&arLocation.x)));
     if (groundBased) {
-        offsetToPath.z = 0.0f;
+        deltaToPath.z = 0.0f;
     }
     const float pathRadius = pathRequest->pathRadius;
     return PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(
-        *pathSolution, offsetToPath, pathRadius, parameter, closestPoint, direction);
+        *pathSolution, deltaToPath, pathRadius, arfRetPointOnPathParameter, arRetPointOnPath, arRetTangent);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_FindClosestPointOnPath
 
@@ -1972,19 +1972,19 @@ class MovementAgentPathFollowerStandard {
 
 // src: PC_PDB_2019 0x142507c50
 void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const PathFollowerStateUpdateData& data) {
-    float halfwayParameter = (actionParameter + currentParameter) * 0.2f;
+    float fhalfwayParameter = (actionParameter + currentParameter) * 0.2f;
     if (solution->IsValidNodeIndex(actionNodeIndex)) {
         const BSPathingNode& node = solution->GetNode(actionNodeIndex);
         BSTSmartPointer<MovementMessage> message;
         if (node.GetActionAtNode(message)) {
             if (IPathFollowerAction* action = message->GetPathFollowerAction())
-                action->Init(data, static_cast<float>(actionNodeIndex), halfwayParameter);
+                action->Init(data, static_cast<float>(actionNodeIndex), fhalfwayParameter);
         }
     }
 
-    endParameter = halfwayParameter;
+    endParameter = fhalfwayParameter;
     followPath.Init(data, data.movementData ? data.movementData->spDefaultParameters->GetPathParameter() : 0.0f,
-        true, halfwayParameter, halfwayEndCheck, false);
+        true, fhalfwayParameter, halfwayEndCheck, false);
     shortcut.Init(data);
     activeState = &followPath;
     state = MovingTowardsHalfwayPoint;
@@ -2271,17 +2271,17 @@ class MovementAgentPathFollowerStandard {
 };
 
 // src: reasoned name, confirmed by the registered symbol
-void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerStateUpdateData& update, unsigned int nodeIndex)
+void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int nodeIndex)
 {
     const BSPathingSolution& path = *solution.get();
     useDefaultAction = true;
-    BSTSmartPointer<MovementMessage> message;
+    BSTSmartPointer<MovementMessage> spactionAtNode;
     if (nodeIndex < path.nodes.size) {
         const BSPathingNode* pathNodes = static_cast<const BSPathingNode*>(path.nodes.data);
-        if (pathNodes[nodeIndex].GetActionAtNode(message)) {
-            IPathFollowerAction* action = message->AsPathFollowerAction();
+        if (pathNodes[nodeIndex].GetActionAtNode(spactionAtNode)) {
+            IPathFollowerAction* action = spactionAtNode->AsPathFollowerAction();
             PathFollowerActionPrepareData data = { 0.0f };
-            if (action && action->Prepare(update, data)) {
+            if (action && action->Prepare(arUpdateData, data)) {
                 const float speed = data.normalizedSpeed;
                 useDefaultAction = false;
                 actionSpeed = speed;

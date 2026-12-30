@@ -211,9 +211,9 @@ struct ImageSpaceShaderParam {
 };
 
 // Copies size bytes into the data at row index (4 values per row).
-void ImageSpaceShaderParam::SetPixelConstant(int32_t row, const void* source, int32_t size)
+void ImageSpaceShaderParam::SetPixelConstant(int32_t aiIndex, const void* apSrc, int32_t aiLength)
 {
-    memcpy(&pfPixelConstantGroup[row * 4], source, size);
+    memcpy(&pfPixelConstantGroup[aiIndex * 4], apSrc, aiLength);
 }
 }   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_3
 
@@ -246,12 +246,12 @@ typedef struct {
 #pragma pack(pop)
 
 // src: RTTI (the vftable symbol names NiTArray<NiPointer<NiTexture>, NiTNewInterface<NiPointer<NiTexture> > >)
-NiTArrayNiTexture* ConstructNiTArrayNiTexture(NiTArrayNiTexture* self, uint16_t size, uint16_t growBy) {
-    self->size = size;
+NiTArrayNiTexture* ConstructNiTArrayNiTexture(NiTArrayNiTexture* self, uint16_t uiMaxSize, uint16_t uiGrowBy) {
+    self->size = uiMaxSize;
     self->vftable = &NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
-    self->growBy = growBy;
+    self->growBy = uiGrowBy;
     self->allocatedSize = 0;
-    self->items = size ? NiTNewInterface_NiPointer_NiTexture_Allocate(size) : nullptr;
+    self->items = uiMaxSize ? NiTNewInterface_NiPointer_NiTexture_Allocate(uiMaxSize) : nullptr;
     return self;
 }
 }   // namespace ns_NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_ctor
@@ -276,15 +276,15 @@ struct TypedArrayHeader {
 };
 
 // Constructs a typed array with the given initial capacity and growth increment.
-TypedArrayHeader* NiTArray_ctor_BSGraphics(TypedArrayHeader* self, uint16_t capacity, uint16_t growth)
+TypedArrayHeader* NiTArray_ctor_BSGraphics(TypedArrayHeader* self, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
-    self->capacity = capacity;
+    self->capacity = uiMaxSize;
     self->vtable = (void*)&NiTArray_vftable_BSGraphics;
-    self->growth = growth;
+    self->growth = uiGrowBy;
     self->zero1 = 0;
     self->zero2 = 0;
-    if (capacity != 0) {
-        self->data = NiMalloc_uint64((size_t)capacity * 4);
+    if (uiMaxSize != 0) {
+        self->data = NiMalloc_uint64((size_t)uiMaxSize * 4);
     } else {
         self->data = 0;
     }
@@ -297,7 +297,7 @@ namespace ns_NiTObjectArray_NiPointer_NiTexture_ctor {
 struct NiTArray_NiTexture { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable[]; extern const void* const NiTObjectArray_NiPointer_NiTexture_vftable[];
 void* NiTNewInterface_NiPointer_NiTexture_Allocate(size_t count);
-NiTArray_NiTexture* ConstructNiTObjectArray_NiPointer_NiTexture(NiTArray_NiTexture* a, uint16_t maxSize, uint16_t growBy) { a->vtable = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable; a->m_usMaxSize = maxSize; a->m_usGrowBy = growBy; a->m_usSize = 0; a->m_usESize = 0; if (maxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiTexture_Allocate(maxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiTexture_vftable; return a; }
+NiTArray_NiTexture* ConstructNiTObjectArray_NiPointer_NiTexture(NiTArray_NiTexture* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiTexture_Allocate(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiTexture_vftable; return a; }
 }   // namespace ns_NiTObjectArray_NiPointer_NiTexture_ctor
 
 // @f4 0x14282c5e0

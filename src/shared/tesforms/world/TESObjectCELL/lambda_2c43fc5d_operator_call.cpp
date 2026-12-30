@@ -120,18 +120,18 @@ struct AttachVisitorClosure {
     const bool* pbFlag;                           // +0x40
 };
 
-ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* apClosure, const ObjectRefHandle& arHandle, BSMultiBoundNode* const* appNode)
+ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* apClosure, const ObjectRefHandle& ahBoundRef, BSMultiBoundNode* const* aspBoundNode)
 {
-    NiPointer<TESObjectREFR> spRef(ResolveHandleRef(arHandle));
+    NiPointer<TESObjectREFR> spRef(ResolveHandleRef(ahBoundRef));
     if (spRef) {
-        BSMultiBoundNode* pNode = *appNode;
-        if (pNode && !apClosure->pVisited->QContainsKeyImpl(arHandle)) {
+        BSMultiBoundNode* pNode = *aspBoundNode;
+        if (pNode && !apClosure->pVisited->QContainsKeyImpl(ahBoundRef)) {
             if (!*apClosure->pbRoomsOnly || *apClosure->pbAllowNonRoom || pNode->IsMultiBoundRoom()) {
                 if (!*apClosure->pbRoomsOnly) {
                     TESObjectREFR* pRef = *apClosure->ppRef;
-                    BSMultiBound* pMB = (*appNode)->pMultiBound;
+                    BSMultiBound* pMB = (*aspBoundNode)->pMultiBound;
                     if (pMB && TESObjectREFR_QBoundInsideMultibound(pRef, pMB)) {
-                        ObjectRefHandle tmpHandle = arHandle;
+                        ObjectRefHandle tmpHandle = ahBoundRef;
                         BSMultiBoundNode* pMBNode = TESObjectCELL_GetMultiBoundNode((*apClosure->ppRef)->pParentCell, &tmpHandle);
                         if (pMBNode) {
                             TESObjectCELL* pParentCell = (*apClosure->ppRef)->pParentCell;
@@ -143,7 +143,7 @@ ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* 
                         goto done;
                     }
                 }
-                if ((*appNode)->IsMultiBoundRoom()) {
+                if ((*aspBoundNode)->IsMultiBoundRoom()) {
                     *apClosure->pbAttached = apClosure->pCell->AttachObjectToRoom(
                         *apClosure->ppRef, *apClosure->ppObj, spRef, *apClosure->pbOutFlag, *apClosure->pbFlag);
                 }

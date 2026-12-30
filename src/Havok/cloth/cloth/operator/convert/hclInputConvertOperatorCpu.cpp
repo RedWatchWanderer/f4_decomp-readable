@@ -327,25 +327,25 @@ union PackedVector
     ByteLanes bytes;
 };
 
-void convertVerts_hclConverterByte4(const uint8_t* src, uint8_t srcStride, uint8_t* dst, uint8_t dstStride,
-                   uint32_t count)
+void convertVerts_hclConverterByte4(const uint8_t* userPointer, uint8_t userStride, uint8_t* shadowPointer, uint8_t shadowStride,
+                   uint32_t numVerts)
 {
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t i = 0; i < numVerts; ++i)
     {
         PackedVector packed;
         packed.vec = _mm_castps_si128(_mm_setzero_ps());
-        packed.bytes.lane0 = src[0];
-        packed.bytes.lane1 = src[1];
-        packed.bytes.lane2 = src[2];
-        packed.bytes.lane3 = src[3];
+        packed.bytes.lane0 = userPointer[0];
+        packed.bytes.lane1 = userPointer[1];
+        packed.bytes.lane2 = userPointer[2];
+        packed.bytes.lane3 = userPointer[3];
 
         __m128 result = _mm_cvtepi32_ps(packed.vec);
         result = _mm_mul_ps(result, hclConverterByte4_s_q1over127p5);
         result = _mm_add_ps(result, g_vectorfConstants_1_m128_f32_0);
-        _mm_store_ps((float*)dst, result);
+        _mm_store_ps((float*)shadowPointer, result);
 
-        src += srcStride;
-        dst += dstStride;
+        userPointer += userStride;
+        shadowPointer += shadowStride;
     }
 }
 }   // namespace ns_convertVerts_hclConverterByte4_hclInputConvertOperatorCpu

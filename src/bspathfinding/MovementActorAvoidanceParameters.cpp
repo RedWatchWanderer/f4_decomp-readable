@@ -366,13 +366,13 @@ __forceinline uint32_t* Entries(MovementActorAvoidanceParameters* array)
     return array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->Actors_ExtendedBuffer_Core_Buffer;
 }
 
-void MovementActorAvoidanceParameters::RemoveActor(uint32_t value)
+void MovementActorAvoidanceParameters::RemoveActor(uint32_t aiActorID)
 {
     uint32_t count = base.size;
     uint32_t found = ~0u;
     for (uint32_t index = 0; index < count && found == ~0u; ++index)
     {
-        if (Entries(this)[index] == value)
+        if (Entries(this)[index] == aiActorID)
             found = index;
     }
 
@@ -402,10 +402,10 @@ struct BSPathingStreamWrite {
 void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4, then its 32-bit value at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite& stream)
+void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite& arStream)
 {
-    BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(&stream, object);
-    stream.Write(*reinterpret_cast<uint32_t*>(object + 0x18));
+    BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(&arStream, object);
+    arStream.Write(*reinterpret_cast<uint32_t*>(object + 0x18));
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Write
 
@@ -422,10 +422,10 @@ struct BSPathingStreamRead {
 void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamRead* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4, then its member at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead& stream)
+void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead& arStream)
 {
-    BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(&stream, object);
-    stream.Write(object + 0x18);
+    BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(&arStream, object);
+    arStream.Write(object + 0x18);
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Read
 
@@ -537,14 +537,14 @@ public:
 };
 
 // Reads the element count, resizes the array, then reads each element.
-bool BSPathingStreamRead::BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(SmallIdArray* array)
+bool BSPathingStreamRead::BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(SmallIdArray* arRetArray)
 {
-    uint32_t count;
-    ReadCount(&count);
-    array->BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize;
+    ReadCount(&isize);
+    arRetArray->BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize(isize);
+    for (uint32_t i = 0; i < isize; ++i)
     {
-        uint32_t* items = (array->capacity & 0x80000000) ? array->local : array->heap;
+        uint32_t* items = (arRetArray->capacity & 0x80000000) ? arRetArray->local : arRetArray->heap;
         ReadValue(&items[i]);
     }
     return true;
@@ -581,13 +581,13 @@ struct ValueArray
     uint32_t count;
 };
 
-bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, ValueArray* array)
+bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, ValueArray* arArray)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     writer->unk20(count);
     for (uint32_t i = 0; i < count; ++i)
     {
-        uint32_t* data = (array->flags & 0x80000000u) ? array->inlineValues : array->values;
+        uint32_t* data = (arArray->flags & 0x80000000u) ? arArray->inlineValues : arArray->values;
         writer->DoWriteNumericID(data[i]);
     }
     return true;
@@ -701,13 +701,13 @@ struct SmallArray {
 };
 
 // BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item)
+uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
     if (index != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(item);
+        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
     }
     return index;
 }
@@ -749,10 +749,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 10
 };
 
-void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -771,7 +771,7 @@ struct Array_1405f4ce0 {
     BSTArrayBase base;
 };
 
-extern "C" void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems(Array_1405f4ce0* self, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+extern "C" void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems(Array_1405f4ce0* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
     void* items;
     if ((self->flags & 0x80000000U) != 0) {
@@ -779,7 +779,7 @@ extern "C" void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems(Arr
     } else {
         items = self->data;
     }
-    BSTArrayBase_MoveItems(&self->base, items, destIndex, srcIndex, count, 4);
+    BSTArrayBase_MoveItems(&self->base, items, aiDestIndex, aiSrcIndex, aiCount, 4);
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems
 
@@ -829,11 +829,11 @@ struct Array_1425630c0 : public BSTSmallArrayHeapAllocator<4>, public BSTArrayBa
 void BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes an array of 4-byte items with a 4-byte inline buffer to `count` items (BSTArrayBase_SetAllocSize).
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize(Array_1425630c0* array, uint32_t count)
+void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize(Array_1425630c0* array, uint32_t aiAllocSize)
 {
     uint32_t capacity = array->GetCapacity();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(array);
-    BSTArrayBase_SetAllocSize(array, functor, capacity, count, 4);
+    BSTArrayBase_SetAllocSize(array, functor, capacity, aiAllocSize, 4);
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize
 
@@ -877,27 +877,27 @@ struct UintArraySmall4 : BSTSmallArrayHeapAllocator<4>, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool UintArraySmall4::SetSize(uint32_t newSize)
+bool UintArraySmall4::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
     } else {
         uint32_t capacity = GetCapacity();
-        if (newSize > capacity) {
+        if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(newSize, 4  /* sizeof(uint) */);
+                result = Allocate(aiNewSize, 4  /* sizeof(uint) */);
             } else {
-                result = Reallocate(newSize, size, 0, 0, 4  /* sizeof(uint) */);
+                result = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
             }
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

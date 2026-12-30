@@ -59,11 +59,11 @@ public:
 };
 
 // src: RTTI (vtable slot of BSEffectShaderPropertyFloatController, NiObject clone)
-BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(void* cloning)
+BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
     BSEffectShaderPropertyFloatController* clone = new BSEffectShaderPropertyFloatController;
-    NiFloatInterpController_CopyMembers(this, clone, cloning);
+    NiFloatInterpController_CopyMembers(this, clone, kCloning);
     clone->controlledVariable = controlledVariable;
     return clone;
 }
@@ -155,10 +155,10 @@ struct BSEffectShaderPropertyFloatController {
 void NiFloatInterpController_LoadBinary(BSEffectShaderPropertyFloatController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_LoadBinary(NiStream& file)
+void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_LoadBinary(NiStream& kStream)
 {
-    NiFloatInterpController_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiFloatInterpController_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LoadBinary
@@ -171,11 +171,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream* stream) throw();
 
-void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream& stream) {
+void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream& kStream) {
     const unsigned int kShaderControllerContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, &stream);
+    NiFloatInterpController_LinkObject(controller, &kStream);
     etMemContextS = previousContext;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LinkObject
@@ -252,10 +252,10 @@ public:
     float uiType;                    // 0x50
 };
 
-void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_SaveBinary(NiStream& stream)
+void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_SaveBinary(NiStream& kStream)
 {
-    NiFloatInterpController_SaveBinary(&stream);
-    NiBinaryStream* out = stream.m_pkOstr;
+    NiFloatInterpController_SaveBinary(&kStream);
+    NiBinaryStream* out = kStream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SaveBinary
@@ -383,28 +383,28 @@ extern uint32_t BSShaderManager_St_uiTextureTransformFlipMode;
 extern uint32_t BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 bool NiTimeController_DontDoUpdate(BSEffectShaderPropertyFloatController* self, float time);
 
-void BSEffectShaderPropertyFloatController::Update(NiUpdateData& data)
+void BSEffectShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
 {
     if ((bool)((flags >> 5) & 1))
     {
         scaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, data.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;
     }
-    float value;
-    if (interp && interp->vtbl->Update(interp, scaledTime, target, &value))
+    float fValue;
+    if (interp && interp->vtbl->Update(interp, scaledTime, target, &fValue))
     {
         uint32_t var = variable;
         if (var == 5)
         {
-            target->vtbl->SetAlpha(target, value);
+            target->vtbl->SetAlpha(target, fValue);
         }
         else
         {
-            float v = value;
+            float v = fValue;
             size_t slot;
             if (var >= 6)
             {
@@ -457,9 +457,9 @@ extern TypeInfo BSEffectShaderProperty_ms_RTTI;
 struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
 struct BSEffectShaderPropertyFloatController { bool BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
+bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const {
+ if(pkTarget) {
+  TypeInfo* type=pkTarget->getType();
   if(type) { do { if(type==&BSEffectShaderProperty_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;

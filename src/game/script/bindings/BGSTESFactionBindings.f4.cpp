@@ -499,14 +499,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x41);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x41);
 	stateScope.Restore();
 	return this;
 }
@@ -552,14 +552,14 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 	ScriptNativeFunction1* BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESFaction_bool_TESFaction_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0xe);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0xe);
 	stateScope.Restore();
 	return this;
 }
@@ -605,14 +605,14 @@ struct ScriptNativeFunction3 : ScriptNativeFunctionBase
 	ScriptNativeFunction3* BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction3* ScriptNativeFunction3::BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction3* ScriptNativeFunction3::BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 3);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 3);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0xe);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0xe);
 	m_parameters[1].m_type = RawParameterType(5, false);
 	m_parameters[2].m_type = RawParameterType(5, false);
 	stateScope.Restore();

@@ -90,7 +90,7 @@ struct Object8
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_RBGenericImpl_RenderBufferManager_vftable[];
 
-void* Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(RenderBufferManager* apArg1, int apArg2, void* apArg3, void* apArg4)
+void* Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(RenderBufferManager* apArg1, int depthStencilSizeMode, void* memReuseLimit, void* memAbsoluteLimit)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m8 = 1;
@@ -100,9 +100,9 @@ void* Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(RenderBufferManage
     apArg1->m30 = 0;
     apArg1->m38 = 0;
     apArg1->m3c = 0;
-    (&apArg1->m18)[0] = apArg3;
-    apArg1->m28 = apArg4;
-    apArg1->m40 = apArg2;
+    (&apArg1->m18)[0] = memReuseLimit;
+    apArg1->m28 = memAbsoluteLimit;
+    apArg1->m40 = depthStencilSizeMode;
     Object2* sub = (Object2*)&apArg1->m48;
     Object3* sub2 = (Object3*)&sub->m10;
     sub2->m0 = &sub->m10;
@@ -323,13 +323,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_operator_assign(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_operator_assign(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_operator_assign
@@ -1105,14 +1105,14 @@ inline bool FitsMostly(const ImageSize* target, const ImageSize* candidate) {
 
 // Compares candidate with target: mode 1 needs an exact match, mode 2 at least the target size, otherwise
 // the candidate must fit inside target and cover at least 27/32 of its area.
-bool Scaleform_Render_RBGenericImpl_MatchSize(void* unused, int32_t mode, const ImageSize* target, const ImageSize* candidate) {
-    switch (mode) {
+bool Scaleform_Render_RBGenericImpl_MatchSize(void* type, int32_t sizeMode, const ImageSize* cachedSize, const ImageSize* size) {
+    switch (sizeMode) {
     case 1:
-        return candidate->width == target->width && candidate->height == target->height;
+        return size->width == cachedSize->width && size->height == cachedSize->height;
     case 2:
-        return target->width >= candidate->width && target->height >= candidate->height;
+        return cachedSize->width >= size->width && cachedSize->height >= size->height;
     default:
-        return FitsMostly(target, candidate);
+        return FitsMostly(cachedSize, size);
     }
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_MatchSize
@@ -1725,9 +1725,9 @@ public:
     unsigned Unused;                 // 70
 };
 
-void RenderTarget::SetInUse(RenderTargetUse use)
+void RenderTarget::SetInUse(RenderTargetUse inUse)
 {
-    switch (use)
+    switch (inUse)
     {
     case RTUse_Unused:
     case RTUse_Unused_Cacheable:
@@ -2029,12 +2029,12 @@ public:
     CacheList CacheLists[3];   // 0x48
 };
 
-void RenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType listType)
+void RenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType ltype)
 {
     while (TotalSize > ReuseLimit)
     {
-        LocalCacheData* p = CacheLists[listType].GetLast();
-        if (CacheLists[listType].IsNull(p))
+        LocalCacheData* p = CacheLists[ltype].GetLast();
+        if (CacheLists[ltype].IsNull(p))
             break;
         evict(p);
     }
@@ -2144,9 +2144,9 @@ public:
     CacheList CacheLists[4];       // +0x48
 };
 
-bool RenderBufferManager::evictUntilAvailable(RBCacheListType ltype, unsigned __int64 size)
+bool RenderBufferManager::evictUntilAvailable(RBCacheListType ltype, unsigned __int64 requestSize)
 {
-    while (TotalSize + size > MemLimit)
+    while (TotalSize + requestSize > MemLimit)
     {
         CacheData* p = CacheLists[ltype].GetFirst();
         if (CacheLists[ltype].IsNull(p))
@@ -2161,7 +2161,7 @@ bool RenderBufferManager::evictUntilAvailable(RBCacheListType ltype, unsigned __
         else if (pBuffer->Type == 5)
             delete p->pBuffer;
     }
-    return TotalSize + size <= MemLimit;
+    return TotalSize + requestSize <= MemLimit;
 }
 
 } } }
@@ -2324,18 +2324,18 @@ struct DepthStencilBuffer
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void DepthStencilBuffer::initSurface(unsigned __int64 auiArg1)
+void DepthStencilBuffer::initSurface(unsigned __int64 surface)
 {
-	if (auiArg1)
+	if (surface)
 	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
+	Scaleform_RefCountImpl_AddRef(surface);
 	}
 	unsigned __int64 u582 = pSurface;
 	if (u582)
 	{
 	Scaleform_RefCountImpl_Release(u582);
 	}
-	pSurface = auiArg1;
+	pSurface = surface;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface
 
@@ -2353,18 +2353,18 @@ struct RenderTarget
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void RenderTarget::initTexture(unsigned __int64 auiArg1)
+void RenderTarget::initTexture(unsigned __int64 texture)
 {
-	if (auiArg1)
+	if (texture)
 	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
+	Scaleform_RefCountImpl_AddRef(texture);
 	}
 	unsigned __int64 u682 = pTexture;
 	if (u682)
 	{
 	Scaleform_RefCountImpl_Release(u682);
 	}
-	pTexture = auiArg1;
+	pTexture = texture;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_initTexture
 

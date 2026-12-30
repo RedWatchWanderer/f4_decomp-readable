@@ -29,9 +29,9 @@ struct hknpEaseConstraintsAction {
 };
 
 // Sets the time and clears the counter; at time zero both arrays are handed to the context.
-void hknpEaseConstraintsAction::hknpEaseConstraintsAction_restoreConstraints(hkContext* context, float newTime) {
-    m_duration = newTime;
+void hknpEaseConstraintsAction::hknpEaseConstraintsAction_restoreConstraints(hkContext* world, float duration) {
+    m_duration = duration;
     m_timePassed = 0;
-    if (newTime == 0.0f)
-        hknpEaseConstraintsAction_restoreLimits(context, &m_constraintIds, &m_originalLimits);
+    if (duration == 0.0f)
+        hknpEaseConstraintsAction_restoreLimits(world, &m_constraintIds, &m_originalLimits);
 }

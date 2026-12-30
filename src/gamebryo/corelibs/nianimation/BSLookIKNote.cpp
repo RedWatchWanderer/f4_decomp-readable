@@ -54,11 +54,11 @@ void BSAnimNote_LoadBinary(BSLookIKNote* object, NiStream& stream);  // the base
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSLookIKNote) and RTTI. Streams the base part, then
 // the fields at +0x18 and +0x1C.
-void LoadBinary(BSLookIKNote* object, NiStream& stream)
+void LoadBinary(BSLookIKNote* object, NiStream& arStream)
 {
-    BSAnimNote_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->fGain);
-    PairLoadBinary(stream, object->eState);
+    BSAnimNote_LoadBinary(object, arStream);
+    PairLoadBinary(arStream, object->fGain);
+    PairLoadBinary(arStream, object->eState);
 }
 }   // namespace ns_BSLookIKNote_LoadBinary
 
@@ -123,11 +123,11 @@ void BSAnimNote_SaveBinary(BSLookIKNote* object, NiStream& stream);  // the base
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSLookIKNote) and RTTI. Streams the base part, then
 // the fields at +0x18 and +0x1C.
-void SaveBinary(BSLookIKNote* object, NiStream& stream)
+void SaveBinary(BSLookIKNote* object, NiStream& arStream)
 {
-    BSAnimNote_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->fGain);
-    PairSaveBinary(stream, object->eState);
+    BSAnimNote_SaveBinary(object, arStream);
+    PairSaveBinary(arStream, object->fGain);
+    PairSaveBinary(arStream, object->eState);
 }
 }   // namespace ns_BSLookIKNote_SaveBinary
 
@@ -244,12 +244,12 @@ struct Arg1
 
 void BSAnimNote_CopyMembers();
 
-void BSLookIKNote::CopyMembers(Arg1* apArg1)
+void BSLookIKNote::CopyMembers(Arg1* pDest)
 {
 	BSAnimNote_CopyMembers();
-	apArg1->u18 = u18;
+	pDest->u18 = u18;
 	unsigned int u1c2 = eState;
-	apArg1->u1c = u1c2;
+	pDest->u1c = u1c2;
 }
 }   // namespace ns_BSLookIKNote_CopyMembers
 
@@ -270,14 +270,14 @@ struct BSLookIKNote
 extern void* BSLookIKNote_vftable[];
 void NiObject_ctor();
 
-BSLookIKNote* BSLookIKNote_ctor(BSLookIKNote* apThis, float afArg1, float afArg2, unsigned int auiArg3)
+BSLookIKNote* BSLookIKNote_ctor(BSLookIKNote* apThis, float afTime, float afGain, unsigned int aeState)
 {
 	NiObject_ctor();
-	apThis->fTime = afArg1;
+	apThis->fTime = afTime;
 	apThis->pVtable = BSLookIKNote_vftable;
-	apThis->fGain = afArg2;
+	apThis->fGain = afGain;
 	apThis->eType = 2;
-	apThis->eState = (unsigned int)auiArg3;
+	apThis->eState = (unsigned int)aeState;
 	return apThis;
 }
 }   // namespace ns_BSLookIKNote_ctor_LOOKIK_STATE
@@ -313,8 +313,8 @@ public:
     unsigned int m_flags;
 };
 
-BSLookIKNote::BSLookIKNote(float duration)
-    : m_noteType(2), m_duration(duration), m_targetIndex(0), m_flags(0)
+BSLookIKNote::BSLookIKNote(float afTime)
+    : m_noteType(2), m_duration(afTime), m_targetIndex(0), m_flags(0)
 {
 }
 }   // namespace ns_BSLookIKNote_ctor_float
@@ -383,9 +383,9 @@ struct NiBinaryStream
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(NiBinaryStream* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(NiBinaryStream* is, uint64_t apValue, uint32_t auiNumEls)
 {
-    object->m_uiAbsoluteCurrentPos += object->DoRead(value, (uint64_t)count << 2);
+    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, (uint64_t)auiNumEls << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE
 
@@ -465,9 +465,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE(NiStream* object, void* context)
+void NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

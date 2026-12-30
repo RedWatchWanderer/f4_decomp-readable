@@ -112,17 +112,17 @@ struct UIMessageQueue
     bool UIMessageQueue_HasMessage(void* source, uint32_t value);
 };
 
-bool UIMessageQueue::UIMessageQueue_HasMessage(void* source, uint32_t value)
+bool UIMessageQueue::UIMessageQueue_HasMessage(void* arMenuName, uint32_t aeType)
 {
-    Request request;
+    Request findFunc;
     {
         BSAutoLock guard(&lock);
-        request.source = source;
-        request.value = value;
-        request.result = false;
-        queue.BSTArray_ForEach_UIMessage(&request);
+        findFunc.source = arMenuName;
+        findFunc.value = aeType;
+        findFunc.result = false;
+        queue.BSTArray_ForEach_UIMessage(&findFunc);
     }
-    return request.result;
+    return findFunc.result;
 }
 }   // namespace ns_UIMessageQueue_HasMessage
 
@@ -136,15 +136,15 @@ struct Key {
     uint8_t flag;
 };
 
-extern "C" bool UIMessageQueue_lambda_87a3a50d_operator_call(uint8_t** self, void* arg)
+extern "C" bool UIMessageQueue_lambda_87a3a50d_operator_call(uint8_t** self, void* arMenuName)
 {
     uint32_t* src = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 0x10);
-    Key key;
-    key.ptr = arg;
-    key.value = *src;
-    key.flag = 0;
-    BSTArray_ForEach_UIMessage(self[3] + 8, &key);
-    *self[0] = key.flag;
+    Key findFunc;
+    findFunc.ptr = arMenuName;
+    findFunc.value = *src;
+    findFunc.flag = 0;
+    BSTArray_ForEach_UIMessage(self[3] + 8, &findFunc);
+    *self[0] = findFunc.flag;
     return *self[0] == 0;
 }
 }   // namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call
@@ -172,7 +172,7 @@ struct EntryArray : public BSTSmallArrayHeapAllocator<0x200>
     BSTArrayBase base;          // 0x208
 };
 
-uint32_t BSTArray_Add_UIMessageQueue(EntryArray* array, void* object)
+uint32_t BSTArray_Add_UIMessageQueue(EntryArray* array, void* aP0)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(array);
     uint32_t index = array->base.AddUninitialized(functor, array->GetCapacity(), sizeof(void*));
@@ -180,7 +180,7 @@ uint32_t BSTArray_Add_UIMessageQueue(EntryArray* array, void* object)
     {
         void** entry = &((void**)array->GetData())[index];
         if (entry)
-            *entry = object;
+            *entry = aP0;
     }
     return index;
 }

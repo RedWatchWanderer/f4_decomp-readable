@@ -230,15 +230,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes null pointer elements.
 // src: PC_PDB_2019 0x1404b7010
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {

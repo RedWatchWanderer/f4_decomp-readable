@@ -30,9 +30,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool Perks_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool Perks_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -200,9 +200,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x1409c8a00
-void Perks::AddPerk(Actor& owner, BGSPerk* perk, unsigned char rank)
+void Perks::AddPerk(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
 {
-    AddPerkImpl(owner, perk, rank);
+    AddPerkImpl(arOwner, apPerk, acRank);
     typedef BSTArray<BGSPerk*> PerkArray;
     PerkArray* perks = permanentPerks;
     if (!perks) {
@@ -218,8 +218,8 @@ void Perks::AddPerk(Actor& owner, BGSPerk* perk, unsigned char rank)
         }
     }
     permanentPerks = perks;
-    if (perks->Find(perk) == static_cast<unsigned int>(-1))
-        perks->Add(perk);
+    if (perks->Find(apPerk) == static_cast<unsigned int>(-1))
+        perks->Add(apPerk);
 }
 }   // namespace ns_Perks_AddPerk
 
@@ -740,9 +740,9 @@ static inline PerkRankEntry* NewEntry()
     return entry;
 }
 
-void Perks::LoadGame(BGSLoadFormBuffer* stream)
+void Perks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (count) {
         PerkArray* array = pPerkRankA;
         if (!array) {
@@ -763,13 +763,13 @@ void Perks::LoadGame(BGSLoadFormBuffer* stream)
             PerkRankEntry*& slot = data[i];
             PerkRankEntry* entry = NewEntry();
             slot = entry;
-            uint32_t formID = ReadFormID(stream);
+            uint32_t formID = ReadFormID(apLoadGameBuffer);
             entry->perk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
-            BGSLoadGameBuffer_LoadDataEndian(stream, &data[i]->rank, 1, 1);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data[i]->rank, 1, 1);
         }
     }
 
-    count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (count) {
         PerkArray* array = pPermanentPerksA;
         if (!array) {
@@ -788,12 +788,12 @@ void Perks::LoadGame(BGSLoadFormBuffer* stream)
         for (uint32_t i = 0; i < count; ++i) {
             BGSPerk** data = (BGSPerk**)pPermanentPerksA->data;
             BGSPerk*& slot = data[i];
-            uint32_t formID = ReadFormID(stream);
+            uint32_t formID = ReadFormID(apLoadGameBuffer);
             slot = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
         }
     }
 
-    count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (count) {
         PerkArray* array = pTemporaryPerksA;
         if (!array) {
@@ -812,9 +812,9 @@ void Perks::LoadGame(BGSLoadFormBuffer* stream)
         for (uint32_t i = 0; i < count; ++i) {
             PerkValueEntry* data = (PerkValueEntry*)pTemporaryPerksA->data;
             PerkValueEntry& e = data[i];
-            uint32_t formID = ReadFormID(stream);
+            uint32_t formID = ReadFormID(apLoadGameBuffer);
             e.perk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
-            BGSLoadGameBuffer_LoadDataEndian(stream, &e.value, 4, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &e.value, 4, 4);
         }
     }
 }
@@ -1041,13 +1041,13 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
 {
     if (apPerk && pPerkRankA)
     {
-        BGSPerk::FindPerkInRanksVisitor kFinder(apPerk);
-        VisitPerkRanks(*pPerkRankA, kFinder);
-        PerkRankData* pRankData = kFinder.pFound;
-        if (pRankData)
+        BGSPerk::FindPerkInRanksVisitor visitor(apPerk);
+        VisitPerkRanks(*pPerkRankA, visitor);
+        PerkRankData* pperkRank = visitor.pFound;
+        if (pperkRank)
         {
             apPerk->RemovePerk(&arOwner);
-            RemoveFirstEqual_PerkRankData_BSTArrayHeapAllocator_PerkRankData(*pPerkRankA, pRankData);
+            RemoveFirstEqual_PerkRankData_BSTArrayHeapAllocator_PerkRankData(*pPerkRankA, pperkRank);
             arOwner.ResetCachedValuesForPerk();
         }
     }
@@ -1085,9 +1085,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool Perks_lambda_fd7265fe_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool Perks_lambda_fd7265fe_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -1119,9 +1119,9 @@ namespace ns_Perks_lambda_b94a1f94_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Perks_lambda_b94a1f94_operator_call(void*, void** handle)
+bool Perks_lambda_b94a1f94_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Perks_lambda_b94a1f94_operator_call
@@ -1149,10 +1149,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Perks_lambda_57839150_operator_call(void* context, Entry** item)
+bool Perks_lambda_57839150_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1170,10 +1170,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Perks_lambda_57839150_helper_func_cdecl(ManagedObject* const& object)
+bool Perks_lambda_57839150_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1253,16 +1253,16 @@ extern void* MemoryManager_Allocate(void* registry, uint32_t size, int a, int b)
 extern void* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(void* object, int value);
 
 // src: reasoned name — return the given object, or look one up in the global registry.
-void* GetOrCreateTypeHandler(void* existing, int value) {
-    if (!existing) {
+void* GetOrCreateTypeHandler(void* apArray, int auiInitialSize) {
+    if (!apArray) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* found = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
         if (found)
-            return BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(found, value);
+            return BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(found, auiInitialSize);
         return nullptr;
     }
-    return existing;
+    return apArray;
 }
 }   // namespace ns_CheckAllocArray_BGSPerk
 
@@ -1299,11 +1299,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_PerkRankData(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_PerkRankData(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1319,11 +1319,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BGSPerk_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BGSPerk_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1339,11 +1339,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1369,13 +1369,13 @@ struct KeyedArray
 
 typedef bool (*EntryMatches)(const KeyedEntry* entry, const void* key);
 
-uint32_t Find_ReferenceCountedPerk(const KeyedArray* array, const void* const& key, uint32_t start, EntryMatches matches)
+uint32_t Find_ReferenceCountedPerk(const KeyedArray* arArray, const void* const& arValue, uint32_t aiStartIndex, EntryMatches arFunctor)
 {
     uint32_t found = UINT32_MAX;
-    const uint32_t count = array->count;
-    for (uint32_t index = start; index < count && found == UINT32_MAX; ++index)
+    const uint32_t count = arArray->count;
+    for (uint32_t index = aiStartIndex; index < count && found == UINT32_MAX; ++index)
     {
-        if (matches(&array->entries[index], key))
+        if (arFunctor(&arArray->entries[index], arValue))
         {
             found = index;
         }
@@ -1399,7 +1399,7 @@ struct VisitArray {
     uint32_t count;
 };
 
-int BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(const VisitArray* array, PerkRankVisitor* visitor)
+int BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(const VisitArray* array, PerkRankVisitor* functor)
 {
     VisitEntry** end = 0;
     VisitEntry** entry = end;
@@ -1410,7 +1410,7 @@ int BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(const Vi
 
     int result = 1;
     for (; entry != end; ++entry) {
-        const int status = visitor->Visit(*entry);
+        const int status = functor->Visit(*entry);
         result = status;
         if (status != 1)
             break;
@@ -1426,11 +1426,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_PerkRankData(const PointerArray* array, void* const& item)
+bool IsInArray_PerkRankData(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1445,11 +1445,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData(const PointerArray* array, void* const& item)
+bool IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -1484,23 +1484,23 @@ struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
 // item, keeping the order of the rest; returns whether it was there.
-bool RemoveFirstEqual_PerkRankData(ListedItemArray* array, ListedItem* const* item)
+bool RemoveFirstEqual_PerkRankData(ListedItemArray* arArray, ListedItem* const* arValue)
 {
     uint32_t index = static_cast<uint32_t>(-1);
-    uint32_t count = array->size;
+    uint32_t count = arArray->size;
     for (uint32_t i = 0; i < count && index == static_cast<uint32_t>(-1); ++i) {
-        if (static_cast<ListedItem**>(array->data)[i] == *item) {
+        if (static_cast<ListedItem**>(arArray->data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != static_cast<uint32_t>(-1)) {
         if (count == 1) {
-            if (array->data) {
-                array->size = 0;
+            if (arArray->data) {
+                arArray->size = 0;
             }
         } else {
-            array->MoveItems(array->data, index, index + 1, count - index - 1, sizeof(ListedItem*));
-            --array->size;
+            arArray->MoveItems(arArray->data, index, index + 1, count - index - 1, sizeof(ListedItem*));
+            --arArray->size;
         }
     }
     return index != static_cast<uint32_t>(-1);
@@ -1515,18 +1515,18 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-bool ArrayRemovePointer(PointerArray* array, void** value)
+bool ArrayRemovePointer(PointerArray* arArray, void** arValue)
 {
-    uint32_t const count = array->base.size;
-    uint32_t* const sizePtr = &array->base.size;
+    uint32_t const count = arArray->base.size;
+    uint32_t* const sizePtr = &arArray->base.size;
     uint32_t found = 0xFFFFFFFFu;
-    void** const valuePtr = value;
+    void** const valuePtr = arValue;
     uint32_t index = 0;
 
     if (count > 0) {
         uintptr_t offset = 0;
         for (; index < count && found == 0xFFFFFFFFu; ++index) {
-            if (*(void**)((char*)array->allocator.data + offset) == *valuePtr)
+            if (*(void**)((char*)arArray->allocator.data + offset) == *valuePtr)
                 found = index;
             offset += sizeof(void*);
         }
@@ -1534,10 +1534,10 @@ bool ArrayRemovePointer(PointerArray* array, void** value)
 
     if (found != 0xFFFFFFFFu) {
         if (count == 1) {
-            if (array->allocator.data != nullptr)
+            if (arArray->allocator.data != nullptr)
                 *sizePtr = 0;
         } else {
-            array->base.MoveItems(array->allocator.data, found, found + 1, count - found - 1, 8);
+            arArray->base.MoveItems(arArray->allocator.data, found, found + 1, count - found - 1, 8);
             --*sizePtr;
         }
     }
@@ -1560,12 +1560,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor
@@ -1584,12 +1584,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint
@@ -1601,13 +1601,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x10);
     return fields;
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor
@@ -1808,14 +1808,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_PerkRankData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_PerkRankData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1831,14 +1831,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1903,10 +1903,10 @@ struct PerkRankDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PerkRankDataPtrArray::Clear(bool freeMemory)
+void PerkRankDataPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1924,10 +1924,10 @@ struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSPerkPtrArray::Clear(bool freeMemory)
+void BGSPerkPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1945,10 +1945,10 @@ struct ReferenceCountedPerkArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ReferenceCountedPerkArray::Clear(bool freeMemory)
+void ReferenceCountedPerkArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1969,9 +1969,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
 // through a temporary heap-allocator functor.
-void BSTArray_PerkRankData_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t count)
+void BSTArray_PerkRankData_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
 {
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x8);
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x8);
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_InitialReserve
 
@@ -1988,9 +1988,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
 // through a temporary heap-allocator functor.
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t count)
+void BSTArray_BGSPerk_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
 {
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x8);
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x8);
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InitialReserve
 
@@ -2007,9 +2007,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x10 bytes
 // through a temporary heap-allocator functor.
-void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t count)
+void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
 {
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x10);
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_InitialReserve
 
@@ -2021,9 +2021,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_PerkRankData_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_PerkRankData_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_MoveItems
 
@@ -2035,9 +2035,9 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BGSPerk_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_MoveItems
 
@@ -2049,9 +2049,9 @@ struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T>::MoveItems, one instance of the template). Moves count 0x10-byte items from
 // srcIndex to destIndex inside the block.
-void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems(HeapArray10* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems(HeapArray10* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, 0x10);
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems
 
@@ -2116,24 +2116,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -2151,24 +2151,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

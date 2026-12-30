@@ -234,31 +234,31 @@ void FreeCameraState::UpdateMovement() {
         speed *= fFreeCameraRunSpeed_G.value.number;
     NiPoint3 movement;
     movement.z = upDown.x + upDown.y;
-    CameraVector2 look;
+    CameraVector2 rotationVec;
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->usingController) {
         movement.x = leftThumbstick.x;
         movement.y = leftThumbstick.y;
-        look = CameraVector2(rightThumbstick.x, rightThumbstick.y);
+        rotationVec = CameraVector2(rightThumbstick.x, rightThumbstick.y);
     } else {
         movement.x = BSTSingletonSDMBase_pinstanceS_PlayerControls->left.x;
         movement.y = BSTSingletonSDMBase_pinstanceS_PlayerControls->left.y;
-        look = BSTSingletonSDMBase_pinstanceS_PlayerControls->right;
+        rotationVec = BSTSingletonSDMBase_pinstanceS_PlayerControls->right;
     }
     float period = TWOPI_FreeCameraState;
     float sensitivity = appTimer_fRealTimeDelta * fFreeCameraRotationSpeed_G.value.number;
-    look.scale(sensitivity);
-    rotation.y += look.x;
-    rotation.x -= look.y;
+    rotationVec.scale(sensitivity);
+    rotation.y += rotationVec.x;
+    rotation.x -= rotationVec.y;
     wrapAngle(rotation.x, period);
     wrapAngle(rotation.y, period);
 
     movement *= speed;
     CameraMatrix yaw, pitch = NiMatrix3_IDENTITY;
-    CameraMatrix turn = pitch;
+    CameraMatrix headingRot = pitch;
     yaw.set(RotationMatrix::aroundZ(-rotation.y));
     if (!lockToZPlane) {
-        turn.set(RotationMatrix::aroundX(-rotation.x));
-        pitch = turn;
+        headingRot.set(RotationMatrix::aroundX(-rotation.x));
+        pitch = headingRot;
     }
     CameraMatrix view = pitch * yaw;
     NiPoint3 delta = view * movement;

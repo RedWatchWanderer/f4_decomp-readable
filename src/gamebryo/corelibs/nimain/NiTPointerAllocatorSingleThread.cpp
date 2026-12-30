@@ -82,7 +82,7 @@ struct Cls {
     void* f38;
 };
 
-extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor(Cls* self, uint64_t size)
+extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor(Cls* self, uint64_t aiInitialChunkSize)
 {
     BSSmallBlockAllocatorUtil_Pool_ctor(self);
     self->f1c = 0x18;
@@ -90,11 +90,11 @@ extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor(Cls* se
     self->f28 = nullptr;
     self->f30 = nullptr;
     self->f38 = nullptr;
-    if (size > 0x18) {
-        void* p = NiMalloc_uint64(size);
+    if (aiInitialChunkSize > 0x18) {
+        void* p = NiMalloc_uint64(aiInitialChunkSize);
         self->f20 = p;
         self->f30 = p;
-        self->f28 = static_cast<uint8_t*>(p) + size;
+        self->f28 = static_cast<uint8_t*>(p) + aiInitialChunkSize;
     }
     return self;
 }
@@ -114,7 +114,7 @@ struct Cls {
     void* f38;
 };
 
-extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor(Cls* self, uint64_t size)
+extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor(Cls* self, uint64_t aiInitialChunkSize)
 {
     BSSmallBlockAllocatorUtil_Pool_ctor(self);
     self->f1c = 0x18;
@@ -122,11 +122,11 @@ extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor
     self->f28 = nullptr;
     self->f30 = nullptr;
     self->f38 = nullptr;
-    if (size > 0x18) {
-        void* p = NiMalloc_uint64(size);
+    if (aiInitialChunkSize > 0x18) {
+        void* p = NiMalloc_uint64(aiInitialChunkSize);
         self->f20 = p;
         self->f30 = p;
-        self->f28 = static_cast<uint8_t*>(p) + size;
+        self->f28 = static_cast<uint8_t*>(p) + aiInitialChunkSize;
     }
     return self;
 }
@@ -246,23 +246,23 @@ Buffer* NiMalloc_uint64(uint32_t size);
 void* BSSmallBlockAllocatorUtil_Pool_AddPageExternal(void* object, void* buffer);
 int BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* object, void* target);
 
-int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread(Object* object, Object* source)
+int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread(Object* object, Object* arPool)
 {
     Entry* target;
-    if (source->unknown010 != 0)
+    if (arPool->unknown010 != 0)
     {
-        target = source->unknown008;
+        target = arPool->unknown008;
         if (target == nullptr || target->unknown01a == 0)
-            target = source->unknown000;
+            target = arPool->unknown000;
     }
     else
     {
         Buffer* buffer = NiMalloc_uint64(0x2000);
         target = &buffer->unknown1fe0;
-        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(source, target);
+        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, target);
     }
     if (target)
-        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(source, target);
+        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(arPool, target);
     return 0;
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread

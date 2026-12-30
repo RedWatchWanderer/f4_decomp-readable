@@ -44,16 +44,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->value_VNumber;
+    int64_t base = obj->value_VNumber;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems(Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems_at_8 + base, argument, value);
     }
 }
@@ -100,16 +100,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->value_VNumber;
+    int64_t base = obj->value_VNumber;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_ArrayTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ArrayTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu_at_8 + base, argument, value);
     }
 }
@@ -189,26 +189,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->value_VNumber == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->value_VNumber == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse
 
@@ -285,26 +285,26 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
-    char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
-    Frame frame = { source, data, guard.object };
-    ++frame.counted->count;
-    if (count > 0) {
-        unsigned int kind = item->Flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->value_VNumber == 0) {
-            ASStringNode* replacement = &frame.counted->parent->counted;
+    char* base = obj->base;
+    Ref guard(&vm->inner->holder->counted);
+    Frame args = { vm, result, guard.object };
+    ++args.counted->count;
+    if (argc > 0) {
+        unsigned int kind = argv->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && argv->value_VNumber == 0) {
+            ASStringNode* replacement = &args.counted->parent->counted;
             ++replacement->count;
-            Release(frame.counted);
-            frame.counted = replacement;
+            Release(args.counted);
+            args.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch_at_8, frame.data, &frame.counted);
-    Release(frame.counted);
+    if (vm->suppress == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch_at_8, args.data, &args.counted);
+    Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch
 
@@ -360,10 +360,10 @@ struct Value {
 };
 
 // Sets value to the object behind reference.
-void Scaleform_GFx_AS3_ConvertUnsafe_fl_ui(Value* value, const ObjectPtr& reference)
+void Scaleform_GFx_AS3_ConvertUnsafe_fl_ui(Value* to, const ObjectPtr& from)
 {
-    ObjectPtr held(reference);
-    value->AssignUnsafe(held.object);
+    ObjectPtr held(from);
+    to->AssignUnsafe(held.object);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_ui
 

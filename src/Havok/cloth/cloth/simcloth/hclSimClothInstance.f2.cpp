@@ -261,20 +261,20 @@ struct hclSimClothInstance {
     void overrideSimulationInfo(const OverridableSimulationInfo* src);
 };
 
-void hclSimClothInstance::overrideSimulationInfo(const OverridableSimulationInfo* src)
+void hclSimClothInstance::overrideSimulationInfo(const OverridableSimulationInfo* simulationInfo)
 {
     if (!settings) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* mem = tm->allocator->BlockAlloc(0x20);
         settings = mem ? hclSimClothData_OverridableSimulationInfo_ctor(mem) : 0;
     }
-    settings->gravity = src->gravity;
-    settings->m_collisionTolerance = src->m_collisionTolerance;
-    settings->m_globalDampingPerSecond = src->m_globalDampingPerSecond;
-    settings->m_subSteps = src->m_subSteps;
-    settings->m_landscapeCollisionEnabled = !setup->m_simulationInfo_m_landscapeCollisionEnabled ? hkBool(false) : src->m_landscapeCollisionEnabled;
-    settings->m_pinchDetectionEnabled = !setup->m_simulationInfo_m_pinchDetectionEnabled ? hkBool(false) : src->m_pinchDetectionEnabled;
-    settings->m_transferMotionEnabled = !setup->m_simulationInfo_m_transferMotionEnabled ? hkBool(false) : src->m_transferMotionEnabled;
+    settings->gravity = simulationInfo->gravity;
+    settings->m_collisionTolerance = simulationInfo->m_collisionTolerance;
+    settings->m_globalDampingPerSecond = simulationInfo->m_globalDampingPerSecond;
+    settings->m_subSteps = simulationInfo->m_subSteps;
+    settings->m_landscapeCollisionEnabled = !setup->m_simulationInfo_m_landscapeCollisionEnabled ? hkBool(false) : simulationInfo->m_landscapeCollisionEnabled;
+    settings->m_pinchDetectionEnabled = !setup->m_simulationInfo_m_pinchDetectionEnabled ? hkBool(false) : simulationInfo->m_pinchDetectionEnabled;
+    settings->m_transferMotionEnabled = !setup->m_simulationInfo_m_transferMotionEnabled ? hkBool(false) : simulationInfo->m_transferMotionEnabled;
     if (collider)
         collider->m_pinchDetectionEnabled = (setup->m_landscapeCollisionData_m_pinchDetectionEnabled != 0) & (settings->m_pinchDetectionEnabled.value != 0);
     if (timeStep != 0.0f) {

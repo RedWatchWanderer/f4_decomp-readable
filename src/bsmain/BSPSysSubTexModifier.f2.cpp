@@ -30,18 +30,18 @@ bool NiPSysModifier_IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSPSysSubTexModifier) and RTTI. Equal when the
 // modifier base is equal and all sub-texture frame settings match.
-bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* other)
+bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* pkObject)
 {
-    if (!NiPSysModifier_IsEqual(modifier, other)) {
+    if (!NiPSysModifier_IsEqual(modifier, pkObject)) {
         return false;
     }
-    if (other->startFrame != modifier->startFrame ||
-        other->startFrameFudge != modifier->startFrameFudge ||
-        other->endFrame != modifier->endFrame ||
-        other->loopStartFrame != modifier->loopStartFrame ||
-        other->loopStartFrameFudge != modifier->loopStartFrameFudge ||
-        other->frameCount != modifier->frameCount ||
-        other->frameCountFudge != modifier->frameCountFudge) {
+    if (pkObject->startFrame != modifier->startFrame ||
+        pkObject->startFrameFudge != modifier->startFrameFudge ||
+        pkObject->endFrame != modifier->endFrame ||
+        pkObject->loopStartFrame != modifier->loopStartFrame ||
+        pkObject->loopStartFrameFudge != modifier->loopStartFrameFudge ||
+        pkObject->frameCount != modifier->frameCount ||
+        pkObject->frameCountFudge != modifier->frameCountFudge) {
         return false;
     }
     return true;

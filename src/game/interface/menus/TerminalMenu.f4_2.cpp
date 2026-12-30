@@ -481,10 +481,10 @@ public:
 };
 
 // Shows or hides the list; an inactive list also stops taking input.
-void TerminalMenu::ActivateList(bool active)
+void TerminalMenu::ActivateList(bool abActive)
 {
-    SetElementVisibility(ELEMENT_LIST, active);
-    if (!active) {
+    SetElementVisibility(ELEMENT_LIST, abActive);
+    if (!abActive) {
         list.SetMember("disableInput", Scaleform::GFx::Value(true));
     }
 }
@@ -627,14 +627,14 @@ public:
 };
 
 // Tells the movie which display mode to use (only modes 1 and 3 are passed on).  src: modding community (Buffout 4 PDB)
-void TerminalMenu::SetDisplayMode(Mode mode)
+void TerminalMenu::SetDisplayMode(Mode aeMode)
 {
-    Scaleform::GFx::Value arg;
-    switch (mode) {
+    Scaleform::GFx::Value param;
+    switch (aeMode) {
     case MODE_1:
     case MODE_3:
-        arg.SetBoolean(mode == MODE_1);
-        menuObj.Invoke("SetDisplayMode", 0, &arg, 1);
+        param.SetBoolean(aeMode == MODE_1);
+        menuObj.Invoke("SetDisplayMode", 0, &param, 1);
         break;
     }
 }
@@ -817,14 +817,14 @@ public:
 };
 
 // Puts the text on the screen; the text part is shown only when there is text.
-void TerminalMenu::SetDisplayText(const char* text)
+void TerminalMenu::SetDisplayText(const char* apText)
 {
-    if (text) {
-        Scaleform::GFx::Value value;
-        UIUtils::CreateManagedString(*uiMovie, &value, text);
-        menuObj.SetMember("displayText", value);
+    if (apText) {
+        Scaleform::GFx::Value text;
+        UIUtils::CreateManagedString(*uiMovie, &text, apText);
+        menuObj.SetMember("displayText", text);
     }
-    SetElementVisibility(ELEMENT_DISPLAY_TEXT, text != 0);
+    SetElementVisibility(ELEMENT_DISPLAY_TEXT, apText != 0);
 }
 }   // namespace ns_TerminalMenu_SetDisplayText
 
@@ -1220,9 +1220,9 @@ public:
 // Whether the terminal's text is still being typed out.  src: modding community (Buffout 4 PDB)
 bool TerminalMenu::IsTextAnimating()
 {
-    Scaleform::GFx::Value result;
-    menuObj.Invoke("IsTextAnimating", &result, 0, 0);
-    return result.GetBool();
+    Scaleform::GFx::Value gfxIsTextAnimating;
+    menuObj.Invoke("IsTextAnimating", &gfxIsTextAnimating, 0, 0);
+    return gfxIsTextAnimating.GetBool();
 }
 }   // namespace ns_TerminalMenu_IsTextAnimating
 
@@ -1337,9 +1337,9 @@ public:
 // The index of the selected line of the terminal's list.  src: modding community (Buffout 4 PDB)
 int32_t TerminalMenu::GetSelectedIndex()
 {
-    Scaleform::GFx::Value value;
-    list.GetMember("selectedIndex", &value);
-    return value.mValue.IValue;
+    Scaleform::GFx::Value selectedIndex;
+    list.GetMember("selectedIndex", &selectedIndex);
+    return selectedIndex.mValue.IValue;
 }
 }   // namespace ns_TerminalMenu_GetSelectedIndex
 
@@ -3248,24 +3248,24 @@ struct TerminalMenuItemAdder {
 
 BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const {
     if (item.conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer_2)) {
-        Scaleform::GFx::Value entry;
-        menu->uiMovie->CreateObject(&entry, nullptr, nullptr, 0);
-        BSString text(GetTextAfterLocalizationId(item.itemText));
+        Scaleform::GFx::Value obj;
+        menu->uiMovie->CreateObject(&obj, nullptr, nullptr, 0);
+        BSString itemtext(GetTextAfterLocalizationId(item.itemText));
         {
-            MemoryManager::AutoScrapBuffer buffer(text.GetLength() + sizeof(char), 8);
-            CopyWithoutCarriageReturns(buffer.GetPtr(), text.c_str());
-            text.Set(buffer.GetPtr(), 0);
+            MemoryManager::AutoScrapBuffer buffer(itemtext.GetLength() + sizeof(char), 8);
+            CopyWithoutCarriageReturns(buffer.GetPtr(), itemtext.c_str());
+            itemtext.Set(buffer.GetPtr(), 0);
         }
         if (TerminalMenuUtils_spTerminalRef) {
             BSExtraData* extra = GetTextDisplayDataExtraData(TerminalMenuUtils_spTerminalRef->extraList);
             if (extra) {
-                static_cast<ExtraTextDisplayData*>(extra)->ReplaceTagsInString(text);
+                static_cast<ExtraTextDisplayData*>(extra)->ReplaceTagsInString(itemtext);
             }
         }
-        FormatBSString(&text, "[%s]", text.c_str());
-        entry.SetMember("fullText", Scaleform::GFx::Value(text.c_str()));
-        entry.SetMember("text", Scaleform::GFx::Value(str_empty));
-        itemArray->PushBack(entry);
+        FormatBSString(&itemtext, "[%s]", itemtext.c_str());
+        obj.SetMember("fullText", Scaleform::GFx::Value(itemtext.c_str()));
+        obj.SetMember("text", Scaleform::GFx::Value(str_empty));
+        itemArray->PushBack(obj);
         menu->listItems.Add<const BGSTerminal::MenuItem&, const BGSTerminal*>(item, *terminal);
     }
     return BSContainer::kContinue;
@@ -3300,23 +3300,23 @@ public:
 };
 
 // Moves the entry at index down the heap until neither child has a higher priority.
-void Unknown_Heap::ArrayBuildHeap_HackingGame(uint32_t index, uint32_t count)
+void Unknown_Heap::ArrayBuildHeap_HackingGame(uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t hole = index;
-    uint32_t child = index * 2 + 1;
-    Unknown_Entry value(entries[index]);
-    while (child < count) {
-        if (child + 1 < count && entries[child].priority - entries[child + 1].priority < 0) {
+    uint32_t hole = auiStart;
+    uint32_t child = auiStart * 2 + 1;
+    Unknown_Entry start(entries[auiStart]);
+    while (child < auiEnd) {
+        if (child + 1 < auiEnd && entries[child].priority - entries[child + 1].priority < 0) {
             ++child;
         }
-        if (entries[child].priority - value.priority < 0) {
+        if (entries[child].priority - start.priority < 0) {
             break;
         }
         entries[hole] = entries[child];
         hole = child;
         child = child * 2 + 1;
     }
-    entries[hole] = value;
+    entries[hole] = start;
 }
 }   // namespace ns_ArrayBuildHeap_HackingGame
 
@@ -3514,17 +3514,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_8ca1b96e(manager, &pair);
         }
     }
@@ -3572,17 +3572,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_4ef44d26(manager, &pair);
         }
     }
@@ -3628,7 +3628,7 @@ struct ExtraDataList
     void ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arg);
 };
 
-void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arg)
+void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arFunc)
 {
     HoldNode* node;
     {
@@ -3639,7 +3639,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arg)
     {
         uint8_t flag = 1;
         HoldArgs args;
-        args.owner = arg;
+        args.owner = arFunc;
         args.node = node;
         args.flag = &flag;
         BSTArray_ForEach_lambda_9adff059(&node->body, &args);
@@ -3846,12 +3846,12 @@ public:
 
 // Allocates and constructs a TerminalMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<TerminalMenu, &g_pTerminalMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<TerminalMenu, &g_pTerminalMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x268);  // sizeof(TerminalMenu)
     if (memory) {
-        return static_cast<TerminalMenu*>(memory)->TerminalMenu_ctor(message);
+        return static_cast<TerminalMenu*>(memory)->TerminalMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -3921,12 +3921,12 @@ public:
 
 // Allocates and constructs a TerminalMenuButtons.  src: reasoned (the TMenuFactory shape; it constructs a TerminalMenuButtons)
 template <>
-IMenu* TMenuFactory<TerminalMenuButtons, &g_pTerminalMenuButtonsName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<TerminalMenuButtons, &g_pTerminalMenuButtonsName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE0);  // sizeof(TerminalMenuButtons)
     if (memory) {
-        return static_cast<TerminalMenuButtons*>(memory)->TerminalMenuButtons_ctor(message);
+        return static_cast<TerminalMenuButtons*>(memory)->TerminalMenuButtons_ctor(arMessage);
     }
     return 0;
 }

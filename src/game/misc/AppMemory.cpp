@@ -256,10 +256,10 @@ namespace ns_AppMemory_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool AppMemory_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_3917b636_operator_call
@@ -287,10 +287,10 @@ namespace ns_AppMemory_lambda_b2ecc3dc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_b2ecc3dc_operator_call(unsigned int* apValue, void** appObject)
+bool AppMemory_lambda_b2ecc3dc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_b2ecc3dc_operator_call
@@ -300,10 +300,10 @@ namespace ns_AppMemory_lambda_48f665e9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_48f665e9_operator_call(unsigned int* apValue, void** appObject)
+bool AppMemory_lambda_48f665e9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_48f665e9_operator_call
@@ -313,10 +313,10 @@ namespace ns_AppMemory_lambda_d5bcfb91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_d5bcfb91_operator_call(unsigned int* apValue, void** appObject)
+bool AppMemory_lambda_d5bcfb91_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_d5bcfb91_operator_call
@@ -338,11 +338,11 @@ struct LocalVisitor {
     bool AppMemory_lambda_7a2d54ef_operator_call(void* const* object);
 };
 
-bool LocalVisitor::AppMemory_lambda_7a2d54ef_operator_call(void* const* object)
+bool LocalVisitor::AppMemory_lambda_7a2d54ef_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -355,10 +355,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppMemory_lambda_724e2603_operator_call(void* context, ManagedObject* const& object)
+bool AppMemory_lambda_724e2603_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -375,10 +375,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppMemory_lambda_724e2603_helper_func_cdecl(ManagedObject* const& object)
+bool AppMemory_lambda_724e2603_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -401,10 +401,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AppMemory_lambda_6a4eed73_operator_call(void* context, Entry** item)
+bool AppMemory_lambda_6a4eed73_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -439,9 +439,9 @@ namespace ns_AppMemory_lambda_bd9d6df9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AppMemory_lambda_bd9d6df9_operator_call(void*, void** handle)
+bool AppMemory_lambda_bd9d6df9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AppMemory_lambda_bd9d6df9_operator_call
@@ -451,9 +451,9 @@ namespace ns_AppMemory_lambda_bd9d6df9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool AppMemory_lambda_bd9d6df9_helper_func_cdecl(void* apArg)
+bool AppMemory_lambda_bd9d6df9_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_AppMemory_lambda_bd9d6df9_helper_func_cdecl
@@ -465,10 +465,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AppMemory_lambda_174e26df_operator_call(void* context, ManagedObject* const& object)
+bool AppMemory_lambda_174e26df_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
@@ -536,7 +536,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_5244bc72(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_5244bc72(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -565,7 +565,7 @@ void BSResource_EntryBucketQueue_Process_lambda_5244bc72(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_5244bc72
@@ -596,7 +596,7 @@ struct Queue {
 void BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(Handler* handler, Node* node, uint32_t bucketIndex);
 
 // Swaps the active list and hands every queued node of the old one to the handler.
-void BSResource_EntryBucketQueue_Process_lambda_7921a9f8(Queue* queue, Handler** handler)
+void BSResource_EntryBucketQueue_Process_lambda_7921a9f8(Queue* queue, Handler** aFunctor)
 {
     uint32_t index;
     do {
@@ -634,7 +634,7 @@ void BSResource_EntryBucketQueue_Process_lambda_7921a9f8(Queue* queue, Handler**
         _InterlockedExchange(&bucket->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(*handler, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(*aFunctor, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_7921a9f8
@@ -679,7 +679,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_9cdad771(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_9cdad771(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -708,7 +708,7 @@ void BSResource_EntryBucketQueue_Process_lambda_9cdad771(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_9cdad771
@@ -753,7 +753,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_b4a8d88a(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_b4a8d88a(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -782,7 +782,7 @@ void BSResource_EntryBucketQueue_Process_lambda_b4a8d88a(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_b4a8d88a
@@ -827,7 +827,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_d9da564e(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_d9da564e(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -856,7 +856,7 @@ void BSResource_EntryBucketQueue_Process_lambda_d9da564e(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_d9da564e

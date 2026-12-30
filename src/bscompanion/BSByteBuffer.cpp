@@ -35,16 +35,16 @@ struct BSByteBuffer {
     uint64_t Offset;
 };
 
-extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t size, float f, const void* str)
+extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t aCapacity, float aExpansionFactor, const void* arName)
 {
     self->vftable = &BSByteBuffer_vftable;
-    BSFixedString_ctor_2(&self->unk08, str);
-    self->ExpansionFactor = f;
+    BSFixedString_ctor_2(&self->unk08, arName);
+    self->ExpansionFactor = aExpansionFactor;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, false, false);
-    self->Capacity = size;
+    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aCapacity, false, false);
+    self->Capacity = aCapacity;
     self->Offset = 0;
     self->pData = mem;
     return self;
@@ -138,9 +138,9 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*
 unsigned __int64 BSFixedString_QString(void*);
 void BSCoreMessage_Warning(void*, unsigned __int64);
 
-void BSByteBuffer::ExpandBy(unsigned __int64 auiArg1)
+void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 {
-	unsigned __int64 v0 = Capacity + auiArg1;
+	unsigned __int64 v0 = Capacity + aAmount;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

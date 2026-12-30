@@ -275,9 +275,9 @@ struct NiAVObject {
 
 void NiCullingProcess_DoCulling(NiCullingProcess* cullingProcess, NiAVObject* object);
 
-void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* object)
+void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* pkObject)
 {
-    uint64_t flags = object->flags;
+    uint64_t flags = pkObject->flags;
     const bool hasBit26 = ((flags >> 26) & 1) != 0;
     if (hasBit26 && cullingProcess->bIgnorePreprocess == 0) {
         const bool hasBit39 = ((flags >> 39) & 1) != 0;
@@ -287,10 +287,10 @@ void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* obje
     } else {
         const bool hasBit11 = ((flags >> 11) & 1) != 0;
         if (!hasBit11 && cullingProcess->m_kPlanes_m_uiActivePlanes != 0) {
-            return NiCullingProcess_DoCulling(cullingProcess, object);
+            return NiCullingProcess_DoCulling(cullingProcess, pkObject);
         }
     }
-    object->VirtualSlot57(cullingProcess);
+    pkObject->VirtualSlot57(cullingProcess);
 }
 }   // namespace ns_NiCullingProcess_Process
 

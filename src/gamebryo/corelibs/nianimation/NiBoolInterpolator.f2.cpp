@@ -17,11 +17,11 @@ struct NiBoolInterpolator
     unsigned char unk14;
     bool __thiscall NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pOut);
 };
-bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pucOut)
+bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fTime, int pkInterpTarget, unsigned char* bValue)
 
 {
 
-    if (m_fLastTime == fValue)
+    if (m_fLastTime == fTime)
 
     {
 
@@ -29,13 +29,13 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue,
 
         {
 
-            *pucOut = 0;
+            *bValue = 0;
 
             return false;
 
         }
 
-        *pucOut = (m_bBoolValue != 0);
+        *bValue = (m_bBoolValue != 0);
 
         return true;
 
@@ -59,7 +59,7 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue,
 
         {
 
-            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fValue, uiKey, uiOther, ItemUpdateArray, &unk14, ucFlag) != 0);
+            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fTime, uiKey, uiOther, ItemUpdateArray, &unk14, ucFlag) != 0);
 
         }
 
@@ -69,15 +69,15 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue,
 
     {
 
-        *pucOut = 0;
+        *bValue = 0;
 
         return false;
 
     }
 
-    *pucOut = (m_bBoolValue != 0);
+    *bValue = (m_bBoolValue != 0);
 
-    m_fLastTime = fValue;
+    m_fLastTime = fTime;
 
     return true;
 

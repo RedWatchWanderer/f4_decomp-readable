@@ -275,25 +275,25 @@ private:
 static_assert(sizeof(BSShaderProperty) == 0x70, "Shader property layout");
 
 // src: PC_PDB_2019 0x1427cc390
-void BSLightingShaderProperty::LoadBinary(NiStream& stream)
+void BSLightingShaderProperty::LoadBinary(NiStream& kStream)
 {
-    unsigned int feature;
-    stream.Load(feature);
-    BSLightingShaderMaterialBase* material = BSLightingShaderMaterialBase::CreateOnScrapHeap(feature);
+    unsigned int uifeature;
+    kStream.Load(uifeature);
+    BSLightingShaderMaterialBase* material = BSLightingShaderMaterialBase::CreateOnScrapHeap(uifeature);
     SetMaterial(nullptr, false);
     pMaterial = material;
-    BSShaderProperty::LoadBinary(stream);
-    stream.ReadLinkID();
+    BSShaderProperty::LoadBinary(kStream);
+    kStream.ReadLinkID();
 
-    NiColor emitColor;
-    emitColor.LoadBinary(stream);
+    NiColor kemitColor;
+    kemitColor.LoadBinary(kStream);
     if (pEmitColor && GetFlag(OwnEmittance))
-        *pEmitColor = emitColor;
+        *pEmitColor = kemitColor;
 
-    stream.Load(fEmitColorScale);
-    if (stream.GetBSVersion() >= 125)
-        stream.LoadFixedString(rootName);
-    material->LoadBinary(stream);
+    kStream.Load(fEmitColorScale);
+    if (kStream.GetBSVersion() >= 125)
+        kStream.LoadFixedString(rootName);
+    material->LoadBinary(kStream);
 }
 }   // namespace ns_BSLightingShaderProperty_LoadBinary
 
@@ -626,23 +626,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x1427cc6d0
-void BSLightingShaderProperty::SaveBinary(NiStream& stream)
+void BSLightingShaderProperty::SaveBinary(NiStream& kStream)
 {
-    NiStreamSaveBinary(stream, material->GetFeature());
-    BSShaderProperty::SaveBinary(stream);
-    stream.SaveLinkID(material->textureSet);
+    NiStreamSaveBinary(kStream, material->GetFeature());
+    BSShaderProperty::SaveBinary(kStream);
+    kStream.SaveLinkID(material->textureSet);
     if (emitColor) {
-        emitColor->SaveBinary(stream);
+        emitColor->SaveBinary(kStream);
     } else {
-        NiStreamSaveBinary(stream, 0.0f);
-        NiStreamSaveBinary(stream, 0.0f);
-        NiStreamSaveBinary(stream, 0.0f);
+        NiStreamSaveBinary(kStream, 0.0f);
+        NiStreamSaveBinary(kStream, 0.0f);
+        NiStreamSaveBinary(kStream, 0.0f);
     }
-    NiStreamSaveBinary(stream, emitColorScale);
-    if (stream.version >= 0x7D) {
-        stream.SaveFixedString(rootName);
+    NiStreamSaveBinary(kStream, emitColorScale);
+    if (kStream.version >= 0x7D) {
+        kStream.SaveFixedString(rootName);
     }
-    material->SaveBinary(stream);
+    material->SaveBinary(kStream);
 }
 }   // namespace ns_BSLightingShaderProperty_SaveBinary
 
@@ -897,9 +897,9 @@ public:
 };
 
 // Loads the material's textures (callers usually pass 0).  src: modding community (F4SE 0.6.23)
-void BSLightingShaderProperty::LoadTextureSet(uint32_t unk1)
+void BSLightingShaderProperty::LoadTextureSet(uint32_t apcfilename)
 {
-    BSLightingShaderMaterialBase_LoadTextureSet(shaderMaterial, unk1, 0, (flags & 0x1000) <= 0);
+    BSLightingShaderMaterialBase_LoadTextureSet(shaderMaterial, apcfilename, 0, (flags & 0x1000) <= 0);
 }
 }   // namespace ns_BSLightingShaderProperty_LoadTextureSet
 
@@ -1150,7 +1150,7 @@ struct Type;extern Type BSLightingShaderProperty_ms_RTTI;struct Node;struct Obje
 struct Property{virtual void v0();virtual void v1();virtual Type* GetType();void* p8;void* p10;void* p18;void* p20;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
 struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Node* AsNode();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual Object* AsGeometry();void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;Property* property;};
 struct Node{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,count;};
-void BSLightingShaderProperty_SetRefractionRecurse(Object*o,bool enabled,float value,bool other){if(!o)return;if(o->AsGeometry()){Property*p=o->AsGeometry()->property;if(p){p->BSShaderProperty_SetFlag(2,enabled);if(p->GetType()==&BSLightingShaderProperty_ms_RTTI&&(p->GetFlags()&0x8000ui64)<=0){p->BSShaderProperty_MakeUnique();p->BSShaderProperty_SetFlag(13,enabled);p->BSLightingShaderProperty_SetRefractionPower(value);}}}else{Node*n=o->AsNode();if(n){unsigned count=n->count;for(unsigned i=0;i<count;++i){Object*c=n->children[i];if(c)BSLightingShaderProperty_SetRefractionRecurse(c,enabled,value,other);}}}}
+void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*p=apObject->AsGeometry()->property;if(p){p->BSShaderProperty_SetFlag(2,abEnable);if(p->GetType()==&BSLightingShaderProperty_ms_RTTI&&(p->GetFlags()&0x8000ui64)<=0){p->BSShaderProperty_MakeUnique();p->BSShaderProperty_SetFlag(13,abEnable);p->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*n=apObject->AsNode();if(n){unsigned count=n->count;for(unsigned i=0;i<count;++i){Object*c=n->children[i];if(c)BSLightingShaderProperty_SetRefractionRecurse(c,abEnable,afRefractionPower,abTinted);}}}}
 }   // namespace ns_BSLightingShaderProperty_SetRefractionRecurse
 
 // @f4 0x1427cd520
@@ -1344,7 +1344,7 @@ struct BSLightingShaderProperty {
     BSRenderPass* kRenderPassList;
 };
 
-extern "C" void BSLightingShaderProperty_UpdateStencilRef(BSLightingShaderProperty* self, uint16_t value)
+extern "C" void BSLightingShaderProperty_UpdateStencilRef(BSLightingShaderProperty* self, uint16_t auiValue)
 {
     BSRenderPass* node = self->kRenderPassList;
     if (node == nullptr) {
@@ -1355,7 +1355,7 @@ extern "C" void BSLightingShaderProperty_UpdateStencilRef(BSLightingShaderProper
         if (node->pShader == id) {
             uint8_t* p = node->pCommandBuffer;
             if (p != nullptr) {
-                p[7] = static_cast<uint8_t>(value);
+                p[7] = static_cast<uint8_t>(auiValue);
             }
         }
         node = node->pNext;
@@ -1636,10 +1636,10 @@ namespace ns_BSLightingShaderProperty_lambda_f7a9a51f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderProperty_lambda_f7a9a51f_operator_call
@@ -1660,9 +1660,9 @@ namespace ns_BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl(void* apArg)
+bool BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl
@@ -1678,10 +1678,10 @@ struct Object;
 void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-80 handle for the object and value.
-uint32_t BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
+uint32_t BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer(Object* aData, uint32_t aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC(&handle, object, 80, value);
+    BSCRC32_GenerateCRC(&handle, aData, 80, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer
@@ -1766,13 +1766,13 @@ struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiColorArray::Add(const NiColor& item)
+uint32_t NiColorArray::Add(const NiColor& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColor));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiColor*>(data)[index]) NiColor(item);
+        new (&static_cast<NiColor*>(data)[index]) NiColor(aValue);
     }
     return index;
 }
@@ -1806,10 +1806,10 @@ struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiColorArray::Clear(bool freeMemory)
+void NiColorArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2245,7 +2245,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void BSShaderProperty_SetFlag(BSLightingShaderProperty*, int, int);
 
-void BSLightingShaderProperty::ReplaceEmitColor(NiColor* apArg2)
+void BSLightingShaderProperty::ReplaceEmitColor(NiColor* apColor)
 {
     if ((unsigned __int64)(m30 & 0x400000) > 0)
     {
@@ -2258,7 +2258,7 @@ void BSLightingShaderProperty::ReplaceEmitColor(NiColor* apArg2)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
-    pEmitColor = apArg2;
+    pEmitColor = apColor;
     BSShaderProperty_SetFlag(this, 0 + 0x16, 0);
 }
 }   // namespace ns_BSLightingShaderProperty_ReplaceEmitColor
@@ -2276,9 +2276,9 @@ struct BSLightingShaderProperty {
 };
 
 // src: reasoned - writes a float at +0x80 of the object held at +0x58.
-void BSLightingShaderProperty_SetMaterialAlpha(BSLightingShaderProperty* self, float value)
+void BSLightingShaderProperty_SetMaterialAlpha(BSLightingShaderProperty* self, float afAlpha)
 {
-    self->pMaterial->value = value;
+    self->pMaterial->value = afAlpha;
 }
 }   // namespace ns_BSLightingShaderProperty_SetMaterialAlpha
 

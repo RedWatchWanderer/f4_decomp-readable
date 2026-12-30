@@ -256,32 +256,32 @@ public:
 };
 
 // src: reasoned name (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
-void BGSMusicSingleTrack::Load(TESFile* file)
+void BGSMusicSingleTrack::Load(TESFile* apFile)
 {
-    ChunkID chunk = file->TESFile_GetTESChunk();
+    ChunkID chunk = apFile->TESFile_GetTESChunk();
     while (chunk) {
-        if (!LoadCondition(chunk, file)) {
+        if (!LoadCondition(chunk, apFile)) {
             switch (chunk) {
             case CHUNK_ANAM: {
-                char name[0x104];
-                if (file->TESFile_GetChunkData_uint(name, sizeof(name))) {
-                    m_trackID = BSResource::ID(ResourcePath(name, "music\\").m_path);
+                char pmessage[0x104];
+                if (apFile->TESFile_GetChunkData_uint(pmessage, sizeof(pmessage))) {
+                    m_trackID = BSResource::ID(ResourcePath(pmessage, "music\\").m_path);
                 }
                 break;
             }
             case CHUNK_BNAM: {
-                char name[0x104];
-                if (file->TESFile_GetChunkData_uint(name, sizeof(name))) {
-                    m_finaleID = BSResource::ID(ResourcePath(name, "music\\").m_path);
+                char pmessage[0x104];
+                if (apFile->TESFile_GetChunkData_uint(pmessage, sizeof(pmessage))) {
+                    m_finaleID = BSResource::ID(ResourcePath(pmessage, "music\\").m_path);
                 }
                 break;
             }
             case CHUNK_FNAM: {
-                const uint32_t size = file->m_chunkSize;
+                const uint32_t size = apFile->m_chunkSize;
                 const uint32_t count = size >> 2;
                 m_cuePoints.SetSize(count);
                 float* cuePoints = (float*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(size, 8);
-                file->TESFile_GetChunkData_uint(cuePoints, size);
+                apFile->TESFile_GetChunkData_uint(cuePoints, size);
                 for (uint32_t i = 0; i < count; ++i)
                     m_cuePoints.data_()[i] = cuePoints[i];
                 GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(cuePoints);
@@ -300,14 +300,14 @@ void BGSMusicSingleTrack::Load(TESFile* file)
                     loopData = 0;
                 }
                 m_loopData = loopData;
-                file->TESFile_GetChunkData_uint(loopData, sizeof(LoopData));
+                apFile->TESFile_GetChunkData_uint(loopData, sizeof(LoopData));
                 break;
             }
             }
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->TESFile_GetTESChunk();
+        chunk = apFile->TESFile_GetTESChunk();
     }
 }
 }   // namespace ns_BGSMusicSingleTrack_Load
@@ -675,9 +675,9 @@ public:
     BSSoundHandle soundHandle;   // 060
 };
 
-void BGSMusicSingleTrack::DoSetDuckingAttenuation(uint16_t ducking)
+void BGSMusicSingleTrack::DoSetDuckingAttenuation(uint16_t ausDucking)
 {
-    soundHandle.BSSoundHandle_FadeTo(ducking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
+    soundHandle.BSSoundHandle_FadeTo(ausDucking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
 }
 }   // namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation
 
@@ -753,18 +753,18 @@ struct FloatSamples
     uint32_t count;
 };
 
-uint32_t FindClosestCuePoint(const FloatSamples* samples, float threshold)
+uint32_t FindClosestCuePoint(const FloatSamples* arCuePointsA, float afCurrentTime)
 {
     uint32_t result = 0;
     bool found = false;
     uint32_t index = 0;
-    for (; index < samples->count; ++index)
+    for (; index < arCuePointsA->count; ++index)
     {
         if (found)
         {
             break;
         }
-        if (!(threshold >= samples->values[index]))
+        if (!(afCurrentTime >= arCuePointsA->values[index]))
         {
             result = index;
             found = true;
@@ -884,11 +884,11 @@ struct MusicFactoryRegistry
 MusicFactoryRegistry* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(MusicFactoryTable* table, const uint32_t* type, MusicTrackFactory* const* factory);
 
-MusicTrackFactory* AutoRegisterCreator_ctor_BGSMusicSingleTrack(MusicTrackFactory* factory, const uint32_t* type)
+MusicTrackFactory* AutoRegisterCreator_ctor_BGSMusicSingleTrack(MusicTrackFactory* factory, const uint32_t* arIdentifier)
 {
     factory->vtable = AutoRegisterFactory_vftable_BGSMusicSingleTrack;
     MusicTrackFactory* registration = factory;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(&BSTSingletonImplicit_QInstance_BSIMusicTrack()->table, type, &registration);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(&BSTSingletonImplicit_QInstance_BSIMusicTrack()->table, arIdentifier, &registration);
     factory->vtable = AutoRegisterCreator_vftable_BGSMusicSingleTrack;
     return factory;
 }
@@ -924,16 +924,16 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* elements, BSTArrayBase::IAllocato
                    uint32_t capacity, uint32_t elementSize);
 
 // src: reasoned name from initializing, reserving, and setting the size of a four-byte array.
-UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t reserve, uint32_t size)
+UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(&array->allocator);
     BSTArrayBase_ctor(&array->elements);
 
     array->elements.size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    const uint32_t capacity = reserve > size ? reserve : size;
-    if (BSTArrayBase_InitialReserve(&array->elements, allocator, capacity, sizeof(uint32_t)) && size) {
-        array->elements.size = size;
+    const uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
+    if (BSTArrayBase_InitialReserve(&array->elements, allocator, capacity, sizeof(uint32_t)) && aiInitialSize) {
+        array->elements.size = aiInitialSize;
     }
     return array;
 }
@@ -1135,10 +1135,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve
 

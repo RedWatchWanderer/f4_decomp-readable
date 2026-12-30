@@ -199,27 +199,27 @@ static_assert(sizeof(hkMassElement) == 0x90, "hkMassElement layout");
 static_assert(sizeof(hknpBodyCinfo) == 0x60, "hknpBodyCinfo layout");
 
 // src: shared symbol map
-void hknpMotionCinfo::initialize(const hknpBodyCinfo* bodyCinfos, int numBodies)
+void hknpMotionCinfo::initialize(const hknpBodyCinfo* bodyCinfos, int numCinfos)
 {
     const hkQuaternionf& orientation = bodyCinfos[0].m_orientation;
-    hkTransformf referenceTransform;
-    referenceTransform.setRotation(orientation);
+    hkTransformf refTransform;
+    refTransform.setRotation(orientation);
     const hkVector4f position = bodyCinfos[0].m_position;
 
-    hkMassProperties massProperties;
-    referenceTransform.getTranslation().setXYZ_W(position, hkVector4f::getZero());
-    if (numBodies == 1) {
+    hkMassProperties massProps;
+    refTransform.getTranslation().setXYZ_W(position, hkVector4f::getZero());
+    if (numCinfos == 1) {
         const hknpShape* shape = bodyCinfos[0].m_shape;
-        if (shape->getMassProperties(massProperties) != HK_SUCCESS) {
+        if (shape->getMassProperties(massProps) != HK_SUCCESS) {
             const hknpShape::MassConfig config;
             hkDiagonalizedMassProperties diagonalized;
             shape->buildMassProperties(config, diagonalized);
-            diagonalized.unpack(&massProperties);
+            diagonalized.unpack(&massProps);
         }
     } else {
         hkArray<hkMassElement> massElements;
-        massElements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i) {
+        massElements.setSize(numCinfos);
+        for (int i = 0; i < numCinfos; ++i) {
             hkMassElement& element = massElements[i];
             const hknpShape* shape = bodyCinfos[i].m_shape;
             if (shape->getMassProperties(element.m_properties) != HK_SUCCESS) {
@@ -231,14 +231,14 @@ void hknpMotionCinfo::initialize(const hknpBodyCinfo* bodyCinfos, int numBodies)
             hkTransformf bodyTransform;
             bodyTransform.setRotation(bodyCinfos[i].m_orientation);
             bodyTransform.setTranslation(bodyCinfos[i].m_position);
-            massElements[i].m_transform.setMulMulInverse(bodyTransform, referenceTransform);
+            massElements[i].m_transform.setMulMulInverse(bodyTransform, refTransform);
         }
-        hkInertiaTensorComputer::combineMassProperties(massElements, massProperties);
+        hkInertiaTensorComputer::combineMassProperties(massElements, massProps);
     }
-    m_inverseMass = 1.0f / massProperties.m_mass;
+    m_inverseMass = 1.0f / massProps.m_mass;
     m_massFactor = 1.0f;
-    setOrientationAndInertiaLocal(orientation, massProperties.m_inertiaTensor);
-    m_centerOfMassWorld.setTransformedPos(referenceTransform, massProperties.m_centerOfMass);
+    setOrientationAndInertiaLocal(orientation, massProps.m_inertiaTensor);
+    m_centerOfMassWorld.setTransformedPos(refTransform, massProps.m_centerOfMass);
 }
 }   // namespace ns_hknpMotionCinfo_initialize
 #pragma pop_macro("g_vectorfConstants")
@@ -467,42 +467,42 @@ static __forceinline void getOrBuildMassProperties(const hknpShape* shape, hkMas
 }
 
 // src: PC_PDB_2019 0x141722940
-void hknpMotionCinfo::initializeWithMass(const hknpBodyCinfo* bodyCinfos, int numBodies, float mass)
+void hknpMotionCinfo::initializeWithMass(const hknpBodyCinfo* bodyCinfos, int numCinfos, float mass)
 {
     const hkQuaternionf& orientation = bodyCinfos[0].m_orientation;
-    hkTransformf firstBodyTransform;
-    firstBodyTransform.setRotation(orientation);
-    hkMassProperties properties;
-    firstBodyTransform.setTranslation(bodyCinfos[0].m_position);
-    firstBodyTransform.getTranslation().setW(hkVector4f::getConstant<HK_QUADREAL_0>());
+    hkTransformf refTransform;
+    refTransform.setRotation(orientation);
+    hkMassProperties massProps;
+    refTransform.setTranslation(bodyCinfos[0].m_position);
+    refTransform.getTranslation().setW(hkVector4f::getConstant<HK_QUADREAL_0>());
 
-    if (numBodies == 1)
+    if (numCinfos == 1)
     {
-        getOrBuildMassProperties(bodyCinfos[0].m_shape, properties);
+        getOrBuildMassProperties(bodyCinfos[0].m_shape, massProps);
     }
     else
     {
         hkArray<hkMassElement> elements;
-        elements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i)
+        elements.setSize(numCinfos);
+        for (int i = 0; i < numCinfos; ++i)
         {
             const hknpShape* shape = bodyCinfos[i].m_shape;
             hkMassProperties& elementProperties = elements[i].m_properties;
             getOrBuildMassProperties(shape, elementProperties);
             hkTransformf bodyTransform;
             bodyTransform.set(bodyCinfos[i].m_orientation, bodyCinfos[i].m_position);
-            elements[i].m_transform.setMulMulInverse(bodyTransform, firstBodyTransform);
+            elements[i].m_transform.setMulMulInverse(bodyTransform, refTransform);
         }
-        hkInertiaTensorComputer::combineMassProperties(elements, properties);
+        hkInertiaTensorComputer::combineMassProperties(elements, massProps);
     }
 
     m_inverseMass = 1.0f / mass;
     hkSimdFloat32 massFactor = hkSimdFloat32::fromFloat(mass);
-    massFactor.div(hkSimdFloat32::fromFloat(properties.m_mass));
+    massFactor.div(hkSimdFloat32::fromFloat(massProps.m_mass));
     m_massFactor = massFactor.getReal();
-    properties.m_inertiaTensor.mul(massFactor);
-    setOrientationAndInertiaLocal(orientation, properties.m_inertiaTensor);
-    m_centerOfMassWorld.setTransformedPos(firstBodyTransform, properties.m_centerOfMass);
+    massProps.m_inertiaTensor.mul(massFactor);
+    setOrientationAndInertiaLocal(orientation, massProps.m_inertiaTensor);
+    m_centerOfMassWorld.setTransformedPos(refTransform, massProps.m_centerOfMass);
 }
 }   // namespace ns_hknpMotionCinfo_initializeWithMass
 #pragma pop_macro("g_vectorfConstants")
@@ -695,28 +695,28 @@ static_assert(sizeof(hkMassElement) == 0x90, "mass element layout");
 static_assert(sizeof(hknpBodyCinfo) == 0x60, "body configuration stride");
 
 // src: shared executable symbol map, 0x141722cd0
-void hknpMotionCinfo::initializeWithDensity(const hknpBodyCinfo* bodyCinfos, int numBodies, float density)
+void hknpMotionCinfo::initializeWithDensity(const hknpBodyCinfo* bodyCinfos, int numCinfos, float density)
 {
     const hkQuaternionf& firstOrientation = bodyCinfos[0].m_orientation;
-    hkTransformf worldFromFirstBody;
-    worldFromFirstBody.setRotation(firstOrientation);
+    hkTransformf refTransform;
+    refTransform.setRotation(firstOrientation);
     hkVector4f firstPosition;
     firstPosition.setXYZ_W(bodyCinfos[0].m_position, hkVector4f::getConstant<HK_QUADREAL_0>());
-    hkMassProperties massProperties;
-    worldFromFirstBody.setTranslation(firstPosition);
+    hkMassProperties massProps;
+    refTransform.setTranslation(firstPosition);
 
-    if (numBodies == 1) {
+    if (numCinfos == 1) {
         const hknpShape* shape = bodyCinfos[0].m_shape;
-        if (shape->getMassProperties(massProperties) != HK_SUCCESS) {
+        if (shape->getMassProperties(massProps) != HK_SUCCESS) {
             hknpShape::MassConfig config;
             hkDiagonalizedMassProperties diagonalized;
             shape->buildMassProperties(config, diagonalized);
-            diagonalized.unpack(&massProperties);
+            diagonalized.unpack(&massProps);
         }
     } else {
         hkArray<hkMassElement> elements;
-        elements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i) {
+        elements.setSize(numCinfos);
+        for (int i = 0; i < numCinfos; ++i) {
             const hknpShape* shape = bodyCinfos[i].m_shape;
             hkMassProperties& bodyMassProperties = elements[i].m_properties;
             if (shape->getMassProperties(bodyMassProperties) != HK_SUCCESS) {
@@ -728,19 +728,19 @@ void hknpMotionCinfo::initializeWithDensity(const hknpBodyCinfo* bodyCinfos, int
             hkTransformf worldFromBody;
             worldFromBody.setRotation(bodyCinfos[i].m_orientation);
             worldFromBody.setTranslation(bodyCinfos[i].m_position);
-            elements[i].m_transform.setMulMulInverse(worldFromBody, worldFromFirstBody);
+            elements[i].m_transform.setMulMulInverse(worldFromBody, refTransform);
         }
-        hkInertiaTensorComputer::combineMassProperties(elements, massProperties);
+        hkInertiaTensorComputer::combineMassProperties(elements, massProps);
     }
 
-    const float mass = massProperties.m_volume * density;
+    const float mass = massProps.m_volume * density;
     m_inverseMass = 1.0f / mass;
     hkSimdFloat32 massFactor = hkSimdFloat32::fromFloat(mass);
-    massFactor.div(hkSimdFloat32::fromFloat(massProperties.m_mass));
+    massFactor.div(hkSimdFloat32::fromFloat(massProps.m_mass));
     m_massFactor = massFactor.getReal();
-    massProperties.m_inertiaTensor.mul(massFactor);
-    setOrientationAndInertiaLocal(firstOrientation, massProperties.m_inertiaTensor);
-    m_centerOfMassWorld.setTransformedPos(worldFromFirstBody, massProperties.m_centerOfMass);
+    massProps.m_inertiaTensor.mul(massFactor);
+    setOrientationAndInertiaLocal(firstOrientation, massProps.m_inertiaTensor);
+    m_centerOfMassWorld.setTransformedPos(refTransform, massProps.m_centerOfMass);
 }
 }   // namespace ns_hknpMotionCinfo_initializeWithDensity
 #pragma pop_macro("g_vectorfConstants")
@@ -931,28 +931,28 @@ static_assert(sizeof(hknpBodyCinfo) == 0x60, "hknpBodyCinfo stride");
 static_assert(sizeof(hkMassElement) == 0x90, "hkMassElement stride");
 
 // src: shared symbols, 0x141723070
-void hknpMotionCinfo::initializeAsKeyFramed(const hknpBodyCinfo* bodyCinfos, int numBodies)
+void hknpMotionCinfo::initializeAsKeyFramed(const hknpBodyCinfo* bodyCinfos, int numCinfos)
 {
     const hkQuaternionf& orientation = bodyCinfos[0].m_orientation;
-    hkTransformf bodyTransform;
-    bodyTransform.getRotation().set(orientation);
-    bodyTransform.getTranslation().setXYZ_W(bodyCinfos[0].m_position, hkVector4f::getZero());
+    hkTransformf refTransform;
+    refTransform.getRotation().set(orientation);
+    refTransform.getTranslation().setXYZ_W(bodyCinfos[0].m_position, hkVector4f::getZero());
 
-    hkMassProperties properties;
-    if (numBodies == 1) {
+    hkMassProperties massProps;
+    if (numCinfos == 1) {
         const hknpShape* shape = bodyCinfos[0].m_shape;
         if (const hknpShapeMassProperties* stored = getShapeMassProperties(shape)) {
-            stored->m_massProperties.unpack(properties);
+            stored->m_massProperties.unpack(massProps);
         } else {
             const hknpShape::MassConfig config;
             hkDiagonalizedMassProperties diagonalized;
             shape->buildMassProperties(config, diagonalized);
-            diagonalized.unpack(&properties);
+            diagonalized.unpack(&massProps);
         }
     } else {
         hkArray<hkMassElement> elements;
-        elements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i) {
+        elements.setSize(numCinfos);
+        for (int i = 0; i < numCinfos; ++i) {
             const hknpShape* shape = bodyCinfos[i].m_shape;
             hkMassProperties& elementProperties = elements[i].m_properties;
             if (const hknpShapeMassProperties* stored = getShapeMassProperties(shape)) {
@@ -965,12 +965,12 @@ void hknpMotionCinfo::initializeAsKeyFramed(const hknpBodyCinfo* bodyCinfos, int
             }
             hkTransformf bodyTransformOther;
             bodyTransformOther.set(bodyCinfos[i].m_orientation, bodyCinfos[i].m_position);
-            elements[i].m_transform.setMulMulInverse(bodyTransformOther, bodyTransform);
+            elements[i].m_transform.setMulMulInverse(bodyTransformOther, refTransform);
         }
-        hkInertiaTensorComputer::combineMassProperties(elements, properties);
+        hkInertiaTensorComputer::combineMassProperties(elements, massProps);
     }
 
-    m_centerOfMassWorld.setTransformedPos(bodyTransform, properties.m_centerOfMass);
+    m_centerOfMassWorld.setTransformedPos(refTransform, massProps.m_centerOfMass);
     m_orientation = orientation;
     m_inverseInertiaLocal.setZero();
     m_inverseMass = 0.0f;

@@ -188,25 +188,25 @@ extern void BSGraphics_State_CalculateCameraViewProj(GraphicsState*, Matrix&, Ma
                           const CameraPoint&, const CameraPoint&, const CameraFrustum&);
 
 // src: reasoned from the graphics camera state fields and temporal jitter update.
-void UpdateCameraState(GraphicsState* state, CameraState& output, const Camera& camera, bool useJitter) {
-    output.up = camera.rotation[1].direction();
-    output.right = camera.rotation[2].direction();
-    output.direction = camera.rotation[0].direction();
-    BSGraphics_State_CalculateCameraViewProj(state, output.view, output.projection, output.viewProjection,
-                  camera.rotation[0].point(), camera.rotation[1].point(),
-                  camera.rotation[2].point(), camera.frustum);
-    output.unjittered = output.viewProjection;
-    if (state->taaState && useJitter) {
+void UpdateCameraState(GraphicsState* state, CameraState& arCameraStateData, const Camera& apCamera, bool aAddJitter) {
+    arCameraStateData.up = apCamera.rotation[1].direction();
+    arCameraStateData.right = apCamera.rotation[2].direction();
+    arCameraStateData.direction = apCamera.rotation[0].direction();
+    BSGraphics_State_CalculateCameraViewProj(state, arCameraStateData.view, arCameraStateData.projection, arCameraStateData.viewProjection,
+                  apCamera.rotation[0].point(), apCamera.rotation[1].point(),
+                  apCamera.rotation[2].point(), apCamera.frustum);
+    arCameraStateData.unjittered = arCameraStateData.viewProjection;
+    if (state->taaState && aAddJitter) {
         Matrix shift = {{DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR1, DirectX_g_XMIdentityR2,
                          _mm_set_ps(1.0f, 0.0f,
                                     (float(state->height) / floorf(float(state->height) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio)) * state->offsetY,
                                     (float(state->width) / floorf(float(state->width) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio)) * state->offsetX)}};
-        output.projection = DirectX_XMMatrixMultiply(output.projection, shift);
-        output.viewProjection = DirectX_XMMatrixMultiply(output.view, output.projection);
+        arCameraStateData.projection = DirectX_XMMatrixMultiply(arCameraStateData.projection, shift);
+        arCameraStateData.viewProjection = DirectX_XMMatrixMultiply(arCameraStateData.view, arCameraStateData.projection);
     }
-    output.posAdjust = camera.position;
-    output.referenceCamera = &camera;
-    output.useJitter = useJitter;
+    arCameraStateData.posAdjust = apCamera.position;
+    arCameraStateData.referenceCamera = &apCamera;
+    arCameraStateData.useJitter = aAddJitter;
 }
 
 // @f4 0x142af67e0

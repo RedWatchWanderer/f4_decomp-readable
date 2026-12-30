@@ -14,21 +14,21 @@ void* BSSHA1_Value_ctor_uint64(void* apThis)
 }
 
 // @f4 0x14296e9b0
-void BSSHA1_Generate(unsigned char *digest, const unsigned char *input, size_t length) {
-    unsigned state[5] = {0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0};
+void BSSHA1_Generate(unsigned char *apDest, const unsigned char *apData, size_t aLen) {
+    unsigned h[5] = {0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0};
     unsigned __int64 bitLength = 0;
     unsigned padding = 0;
     unsigned writingLength = 0;
-    while (padding || length) {
-        unsigned schedule[80];
+    while (padding || aLen) {
+        unsigned chunk[80];
         for (unsigned i = 0; i < 64; ++i) {
-            unsigned &word = schedule[size_t(i) / 4];
+            unsigned &word = chunk[size_t(i) / 4];
             unsigned octet = 0;
-            if (length > i) {
-                octet = *input++;
+            if (aLen > i) {
+                octet = *apData++;
                 bitLength += 8;
             } else if (!padding) {
-                if (i == length) {
+                if (i == aLen) {
                     padding = 1;
                     octet = 0x80;
                 }
@@ -46,42 +46,42 @@ void BSSHA1_Generate(unsigned char *digest, const unsigned char *input, size_t l
             unsigned shift = (3 - (i & 3)) * 8;
             word = (word & ~(0xffu << shift)) | (octet << shift);
         }
-        length -= length < 64 ? length : 64;
+        aLen -= aLen < 64 ? aLen : 64;
         for (unsigned i = 16; i < 80; ++i)
-            schedule[i] =
-                _rotl(schedule[i - 3] ^ schedule[i - 8] ^ schedule[i - 14] ^ schedule[i - 16], 1);
-        unsigned work[5];
-        memcpy(work, state, sizeof(work));
+            chunk[i] =
+                _rotl(chunk[i - 3] ^ chunk[i - 8] ^ chunk[i - 14] ^ chunk[i - 16], 1);
+        unsigned v[5];
+        memcpy(v, h, sizeof(v));
         for (unsigned i = 0; i < 80; ++i) {
             unsigned f, k;
             if (i < 20) {
-                f = (work[1] & work[2]) | (~work[1] & work[3]);
+                f = (v[1] & v[2]) | (~v[1] & v[3]);
                 k = 0x5a827999;
             } else if (i < 40) {
-                f = work[1] ^ work[2] ^ work[3];
+                f = v[1] ^ v[2] ^ v[3];
                 k = 0x6ed9eba1;
             } else if (i < 60) {
-                f = (work[1] & work[3]) | ((work[1] | work[3]) & work[2]);
+                f = (v[1] & v[3]) | ((v[1] | v[3]) & v[2]);
                 k = 0x8f1bbcdc;
             } else {
-                f = work[1] ^ work[2] ^ work[3];
+                f = v[1] ^ v[2] ^ v[3];
                 k = 0xca62c1d6;
             }
-            unsigned next = _rotl(work[0], 5) + work[4] + f + k + schedule[i];
-            work[4] = work[3];
-            work[3] = work[2];
-            work[2] = _rotr(work[1], 2);
-            work[1] = work[0];
-            work[0] = next;
+            unsigned next = _rotl(v[0], 5) + v[4] + f + k + chunk[i];
+            v[4] = v[3];
+            v[3] = v[2];
+            v[2] = _rotr(v[1], 2);
+            v[1] = v[0];
+            v[0] = next;
         }
         for (unsigned j = 0; j < 5; ++j)
-            state[j] += work[j];
+            h[j] += v[j];
     }
     for (unsigned j = 0; j < 5; ++j) {
-        const unsigned &word = state[j];
-        *digest++ = (unsigned char)(word >> 24);
-        *digest++ = (unsigned char)(word >> 16);
-        *digest++ = (unsigned char)(word >> 8);
-        *digest++ = (unsigned char)word;
+        const unsigned &word = h[j];
+        *apDest++ = (unsigned char)(word >> 24);
+        *apDest++ = (unsigned char)(word >> 16);
+        *apDest++ = (unsigned char)(word >> 8);
+        *apDest++ = (unsigned char)word;
     }
 }

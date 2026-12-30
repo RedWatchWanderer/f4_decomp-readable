@@ -36,9 +36,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool CookingMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -51,10 +51,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CookingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CookingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -146,8 +146,8 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140b10d60
-void CookingMenu::AdvanceMovie(float seconds, uint64_t currentTime) {
-    ExamineMenu::AdvanceMovie(seconds, currentTime);
+void CookingMenu::AdvanceMovie(float afTimeDelta, uint64_t auiTime) {
+    ExamineMenu::AdvanceMovie(afTimeDelta, auiTime);
     if (highlightPending) {
         if (NiAVObject* object = GetCurrent3D()) {
             BSVisit_TraverseScenegraphGeometries_lambda_d922b752(object, AddVatsHighlight());
@@ -546,22 +546,22 @@ __int64 MemoryManager_Allocate(__int64, int, int, int);
 void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-int CookingMenu_lambda_d922b752_operator_call(__int64 unused, __int64 value)
+int CookingMenu_lambda_d922b752_operator_call(__int64 unused, __int64 apGeom)
 {
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
     __int64 ptr = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 168, 0, 0);
     if (ptr != 0) {
-        ptr = VatsEffectTarget_ctor(ptr, value);
+        ptr = VatsEffectTarget_ctor(ptr, apGeom);
     }
-    __int64 ptr2 = ptr;
+    __int64 sptarget = ptr;
     if (ptr != 0) {
         _InterlockedIncrement((long*)ptr);
     }
-    VatsEffectControl_AddTarget((__int64)&ptr2);
+    VatsEffectControl_AddTarget((__int64)&sptarget);
     VatsEffectControl_Enable(0, 0);
-    __int64 ptr3 = ptr2;
+    __int64 ptr3 = sptarget;
     if (ptr3 != 0) {
         if (_InterlockedDecrement((long*)ptr3) == 0) {
             VatsEffectTarget_dtor(ptr3);
@@ -884,9 +884,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -898,9 +898,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -912,9 +912,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *value, *key);
+bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -926,9 +926,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
+bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -959,10 +959,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CookingMenu_lambda_86aa905d_operator_call(void* context, Entry** item)
+bool CookingMenu_lambda_86aa905d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -980,10 +980,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CookingMenu_lambda_86aa905d_helper_func_cdecl(ManagedObject* const& object)
+bool CookingMenu_lambda_86aa905d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1006,10 +1006,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CookingMenu_lambda_2cedf3b0_operator_call(void* context, Entry** item)
+bool CookingMenu_lambda_2cedf3b0_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1027,10 +1027,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CookingMenu_lambda_2cedf3b0_helper_func_cdecl(ManagedObject* const& object)
+bool CookingMenu_lambda_2cedf3b0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1046,9 +1046,9 @@ namespace ns_CookingMenu_lambda_ada9743e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool CookingMenu_lambda_ada9743e_operator_call(void*, void** handle)
+bool CookingMenu_lambda_ada9743e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_CookingMenu_lambda_ada9743e_operator_call
@@ -1062,9 +1062,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool CookingMenu_lambda_ada9743e_helper_func_cdecl(EventSink* sink)
+bool CookingMenu_lambda_ada9743e_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_CookingMenu_lambda_ada9743e_helper_func_cdecl
@@ -1075,9 +1075,9 @@ namespace ns_CookingMenu_lambda_88f9193e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool CookingMenu_lambda_88f9193e_operator_call(void*, void** handle)
+bool CookingMenu_lambda_88f9193e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_CookingMenu_lambda_88f9193e_operator_call
@@ -1091,9 +1091,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool CookingMenu_lambda_88f9193e_helper_func_cdecl(EventSink* sink)
+bool CookingMenu_lambda_88f9193e_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_CookingMenu_lambda_88f9193e_helper_func_cdecl
@@ -1104,9 +1104,9 @@ namespace ns_CookingMenu_lambda_3ee5db9e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CookingMenu_lambda_3ee5db9e_operator_call(void*, void** handle)
+bool CookingMenu_lambda_3ee5db9e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CookingMenu_lambda_3ee5db9e_operator_call
@@ -1120,9 +1120,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool CookingMenu_lambda_3ee5db9e_helper_func_cdecl(EventSink* sink)
+bool CookingMenu_lambda_3ee5db9e_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CookingMenu_lambda_3ee5db9e_helper_func_cdecl
@@ -1370,17 +1370,17 @@ unsigned int ArrayPartitionRecursive_lambda_139aa64f(ModChoiceArray& arArray, Mo
 namespace ns_ArrayQuickSortRecursive_BGSConstructibleObject {
 unsigned int ArrayPartitionRecursive_BGSConstructibleObject(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BGSConstructibleObject(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_BGSConstructibleObject(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_BGSConstructibleObject(range, items, low, split - 1);
+            ArrayQuickSortRecursive_BGSConstructibleObject(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSConstructibleObject
@@ -1389,17 +1389,17 @@ void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* range, void* it
 namespace ns_ArrayQuickSortRecursive_lambda_49c371bf {
 unsigned int ArrayPartitionRecursive_lambda_49c371bf(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_49c371bf(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_49c371bf(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_49c371bf(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_49c371bf(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_49c371bf
@@ -1408,17 +1408,17 @@ void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* range, void* items, un
 namespace ns_ArrayQuickSortRecursive_lambda_139aa64f {
 unsigned int ArrayPartitionRecursive_lambda_139aa64f(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_139aa64f(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_139aa64f(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_139aa64f(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_139aa64f(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_139aa64f(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_139aa64f(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_139aa64f
@@ -1491,11 +1491,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_TutorialEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_TutorialEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1518,22 +1518,22 @@ struct PairArray
     uint32_t size;
 };
 
-uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(PairArray* array, const PairKey* key, uint32_t startIndex)
+uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(PairArray* arArray, const PairKey* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t size = array->size;
-    uint32_t index = startIndex;
+    uint32_t size = arArray->size;
+    uint32_t index = aiStartIndex;
 
-    if (startIndex < size)
+    if (aiStartIndex < size)
     {
-        uint64_t offset = static_cast<uint64_t>(startIndex) << 4;
+        uint64_t offset = static_cast<uint64_t>(aiStartIndex) << 4;
         do
         {
             if (found != UINT32_MAX)
                 break;
 
-            PairKey* data = array->data;
-            if (data[index].first == key->first && data[index].second == key->second)
+            PairKey* data = arArray->data;
+            if (data[index].first == arValue->first && data[index].second == arValue->second)
                 found = index;
 
             ++index;
@@ -1559,12 +1559,12 @@ struct PairArray {
     uint32_t size;
 };
 
-uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray(PairArray* array, const PairKey* key)
+uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray(PairArray* arArray, const PairKey* arValue)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t index = 0; index < array->size && found == UINT32_MAX; ++index)
+    for (uint32_t index = 0; index < arArray->size && found == UINT32_MAX; ++index)
     {
-        if (array->items[index].first == key->first && array->items[index].second == key->second)
+        if (arArray->items[index].first == arValue->first && arArray->items[index].second == arValue->second)
             found = index;
     }
     return found;
@@ -1587,7 +1587,7 @@ struct PairArray {
 
 int CookingMenu_lambda_a56343be_operator_call(void* self, Pair* p);
 
-int BSTArray_ForEach_lambda_a56343be(PairArray* arr, void* self)
+int BSTArray_ForEach_lambda_a56343be(PairArray* arr, void* functor)
 {
     Pair* end = nullptr;
     Pair* it = nullptr;
@@ -1598,7 +1598,7 @@ int BSTArray_ForEach_lambda_a56343be(PairArray* arr, void* self)
     int result = 1;
     while (it != end) {
         Pair tmp = *it;
-        result = CookingMenu_lambda_a56343be_operator_call(self, &tmp);
+        result = CookingMenu_lambda_a56343be_operator_call(functor, &tmp);
         if (result != 1)
             break;
         ++it;
@@ -1659,10 +1659,10 @@ struct TESDataHandler {
 
 int CookingMenu_lambda_2dae0f16_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && CookingMenu_lambda_2dae0f16_operator_call(context, item) == 0) {
+        if (item != nullptr && CookingMenu_lambda_2dae0f16_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -1763,11 +1763,11 @@ struct BSTEventSinkTutorialEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkTutorialEventPtrArray& array, BSTEventSinkTutorialEvent*& key, BSTEventSinkTutorialEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkTutorialEventPtrArray& arArray, BSTEventSinkTutorialEvent*& arValue, BSTEventSinkTutorialEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTutorialEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTutorialEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1785,11 +1785,11 @@ struct BSTEventSinkTutorialEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkTutorialEventPtrArray& array, BSTEventSinkTutorialEvent*& key)
+bool IsInArray(BSTEventSinkTutorialEventPtrArray& arArray, BSTEventSinkTutorialEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTutorialEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTutorialEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1802,17 +1802,17 @@ namespace ns_QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAlloca
 uint32_t ArrayPartitionRecursive_BGSConstructibleObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BGSConstructibleObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BGSConstructibleObject(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_BGSConstructibleObject(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BGSConstructibleObject(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_BGSConstructibleObject(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BGSConstructibleObject(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_BGSConstructibleObject(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -1824,17 +1824,17 @@ namespace ns_QuickSort_lambda_49c371bf {
 uint32_t ArrayPartitionRecursive_lambda_49c371bf(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_49c371bf(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_lambda_49c371bf(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_lambda_49c371bf(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_49c371bf(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_49c371bf(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_49c371bf(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_49c371bf(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_49c371bf(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_49c371bf(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -1846,17 +1846,17 @@ namespace ns_QuickSort_lambda_139aa64f {
 uint32_t ArrayPartitionRecursive_lambda_139aa64f(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_139aa64f(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_lambda_139aa64f(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_lambda_139aa64f(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_139aa64f(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_139aa64f(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_139aa64f(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_139aa64f(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_139aa64f(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_139aa64f(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -1893,13 +1893,13 @@ struct Node {
 int CookingMenu_lambda_d922b752_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = CookingMenu_lambda_d922b752_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1940,11 +1940,11 @@ Menu* TMenuFactory_CookingMenu_g_pCookingMenuNameA_CreateMenu(Argument* argument
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the CookingMenu creator with the UI, creating the UI on first use.  src: STRING "CookingMenu"
-Registration* TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CookingMenu", TMenuFactory_CookingMenu_g_pCookingMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CookingMenu", TMenuFactory_CookingMenu_g_pCookingMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor
@@ -2038,14 +2038,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2061,14 +2061,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2095,13 +2095,13 @@ struct BSTTupleNiAVObjectBGSKeywordArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleNiAVObjectBGSKeywordArray::Add(const BSTTupleNiAVObjectBGSKeyword& item)
+uint32_t BSTTupleNiAVObjectBGSKeywordArray::Add(const BSTTupleNiAVObjectBGSKeyword& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleNiAVObjectBGSKeyword));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleNiAVObjectBGSKeyword*>(data)[index]) BSTTupleNiAVObjectBGSKeyword(item);
+        new (&static_cast<BSTTupleNiAVObjectBGSKeyword*>(data)[index]) BSTTupleNiAVObjectBGSKeyword(aValue);
     }
     return index;
 }
@@ -2126,7 +2126,7 @@ struct Array {
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(Array* a_this, const void* a_src) {
+uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(Array* a_this, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
@@ -2135,7 +2135,7 @@ uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(Arra
     if (idx != 0xFFFFFFFF) {
         uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(idx) * 0x38);
         if (elem) {
-            WorkbenchMenuBase_ModChoiceData_ctor(elem, a_src);
+            WorkbenchMenuBase_ModChoiceData_ctor(elem, aValue);
         }
     }
     return idx;
@@ -2224,10 +2224,10 @@ struct BSTEventSinkTutorialEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTutorialEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTutorialEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2245,10 +2245,10 @@ struct BGSConstructibleObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSConstructibleObjectPtrArray::Clear(bool freeMemory)
+void BGSConstructibleObjectPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2266,10 +2266,10 @@ struct BSTTupleNiAVObjectBGSKeywordArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleNiAVObjectBGSKeywordArray::Clear(bool freeMemory)
+void BSTTupleNiAVObjectBGSKeywordArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2296,7 +2296,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -2308,7 +2308,7 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(Arr* a
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -2334,10 +2334,10 @@ struct BSPathingStartArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPathingStartArray::BSTArray_DestructItems_WorkbenchMenuBase(uint32_t start, uint32_t count)
+void BSPathingStartArray::BSTArray_DestructItems_WorkbenchMenuBase(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingStart* item = &static_cast<BSPathingStart*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPathingStart* item = &static_cast<BSPathingStart*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->WorkbenchMenuBase_ModChoiceData_dtor();
         ++item;
     }
@@ -2389,9 +2389,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2505,7 +2505,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TutorialEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TutorialEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2519,7 +2519,7 @@ void Unknown::BSTEventSource_TutorialEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2617,10 +2617,10 @@ struct RecordArray {
 
 void BSTArrayInternal_SwapElements(Record16* first, Record16* second, Record16* result, uint64_t size);
 
-void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap(RecordArray* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap(RecordArray* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Record16 result;
-    BSTArrayInternal_SwapElements(object->elements + firstIndex, object->elements + secondIndex, &result, sizeof(Record16));
+    BSTArrayInternal_SwapElements(object->elements + aiIndex1, object->elements + aiIndex2, &result, sizeof(Record16));
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap
 
@@ -2654,10 +2654,10 @@ struct Scratch {
 void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_BSTTuple_NiAVObject_BGSKeyword_16_Swap(Arg* a, Arg* b)
+void BSTArrayInternal_SwapItems_BSTTuple_NiAVObject_BGSKeyword_16_Swap(Arg* apItem1, Arg* apItem2)
 {
-    Scratch scratch;
-    BSTArrayInternal_SwapElements(a, b, &scratch, 16);
+    Scratch tempBuffer;
+    BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_NiAVObject_BGSKeyword_16_Swap
 
@@ -2666,10 +2666,10 @@ namespace ns_BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap 
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Calls BSTArrayInternal_SwapElements for 0x38-byte items with a one-item scratch buffer on the stack.
-void BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap(void* target, void* source)
+void BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap(void* apItem1, void* apItem2)
 {
-    char scratch[0x38];
-    BSTArrayInternal_SwapElements(target, source, scratch, 0x38);
+    char tempBuffer[0x38];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x38);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap
 

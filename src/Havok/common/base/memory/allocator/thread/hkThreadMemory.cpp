@@ -105,9 +105,9 @@ struct Object2
 };
 
 
-void hkThreadMemory_bufAlloc(hkThreadMemory* apArg1, Object2* apArg2)
+void hkThreadMemory_bufAlloc(hkThreadMemory* apArg1, Object2* reqNumInOut)
 {
-    apArg1->vf1(apArg2->m0);
+    apArg1->vf1(reqNumInOut->m0);
 }
 }   // namespace ns_hkThreadMemory_bufAlloc
 
@@ -278,7 +278,7 @@ struct hkThreadMemory
     } m_free_list[17];
 };
 
-hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, hkMemoryAllocator* arg)
+hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, hkMemoryAllocator* memoryInstance)
 {
     self->vtable = (void*)&hkThreadMemory_vftable;
     hkThreadMemory::FreeList1* bucket = self->m_free_list;
@@ -288,7 +288,7 @@ hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, hkMe
         bucket->count = 0;
     }
     hkThreadMemory_initLookupTables(self);
-    hkThreadMemory_setMemory(self, arg, 8);
+    hkThreadMemory_setMemory(self, memoryInstance, 8);
     return self;
 }
 }   // namespace ns_hkThreadMemory_ctor_hkMemoryAllocator
@@ -307,12 +307,12 @@ struct hkThreadMemory
 };
 
 
-void hkThreadMemory::setMemory(hkMemoryAllocator* apArg2, int apArg3)
+void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElemsOnFreeList)
 {
-    if (apArg2 != 0)
+    if (memoryInstance != 0)
     {
-        m8 = apArg2;
-        m10 = apArg3;
+        m8 = memoryInstance;
+        m10 = maxNumElemsOnFreeList;
         return;
     }
     m8 = 0;
@@ -512,18 +512,18 @@ class hkThreadMemory : public hkMemoryAllocator
 };
 
 // src: PC_PDB_2019 0x141e214c0
-void* hkThreadMemory::onRowEmpty(int row)
+void* hkThreadMemory::onRowEmpty(int rowIndex)
 {
 	if ( m_maxNumElemsOnFreeList == 0 )
 	{
-		return m_memory->blockAlloc( m_row_to_size_lut[row] );
+		return m_memory->blockAlloc( m_row_to_size_lut[rowIndex] );
 	}
 	else
 	{
 		void* ptrs[BATCH_SIZE];
 		int numPtrs = hkMath::min2( m_maxNumElemsOnFreeList, (int)BATCH_SIZE );
-		m_memory->blockAllocBatch( ptrs, numPtrs, m_row_to_size_lut[row] );
-		FreeList& fl = m_free_list[row];
+		m_memory->blockAllocBatch( ptrs, numPtrs, m_row_to_size_lut[rowIndex] );
+		FreeList& fl = m_free_list[rowIndex];
 		for ( int i = 1; i < numPtrs; ++i )
 		{
 			fl.put( ptrs[i] );
@@ -592,9 +592,9 @@ class hkThreadMemory : public hkMemoryAllocator
 };
 
 // src: PC_PDB_2019 0x141e21570
-void hkThreadMemory::onRowFull(int row, void* p)
+void hkThreadMemory::onRowFull(int rowIndex, void* p)
 {
-	const int blockSize = m_row_to_size_lut[row];
+	const int blockSize = m_row_to_size_lut[rowIndex];
 	if ( m_maxNumElemsOnFreeList == 0 )
 	{
 		m_memory->blockFree( p, blockSize );
@@ -603,7 +603,7 @@ void hkThreadMemory::onRowFull(int row, void* p)
 	{
 		// give half of the list back to the main memory, in batches
 		const int keep = m_maxNumElemsOnFreeList / 2;
-		FreeList& fl = m_free_list[row];
+		FreeList& fl = m_free_list[rowIndex];
 		int numElem = fl.m_numElem;
 		while ( numElem > keep )
 		{
@@ -676,13 +676,13 @@ void hkThreadMemory::clearRow(int rowIndex)
     FreeList& flist = m_free_list[rowIndex];
     int numElem = flist.m_numElem;
     while (numElem > 0) {
-        void* blocks[BATCH_SIZE];
+        void* ptrs[BATCH_SIZE];
         int n = hkMath::min2(int(BATCH_SIZE), numElem);
         for (int i = 0; i < n; ++i) {
-            blocks[i] = flist.get();
+            ptrs[i] = flist.get();
         }
         numElem -= n;
-        m_memory->blockFreeBatch(blocks, n, blockSize);
+        m_memory->blockFreeBatch(ptrs, n, blockSize);
     }
 }
 }   // namespace ns_hkThreadMemory_clearRow
@@ -882,8 +882,8 @@ struct hkThreadMemory
 };
 
 // Returns the value at the index.
-uint32_t hkThreadMemory::hkThreadMemory_rowToSize(int32_t index) const
+uint32_t hkThreadMemory::hkThreadMemory_rowToSize(int32_t row) const
 {
-    return values[index];
+    return values[row];
 }
 }   // namespace ns_hkThreadMemory_rowToSize

@@ -34,9 +34,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpVehicleDefaultSuspension(Object* apArg1)
+void cleanupLoadedObjecthknpVehicleDefaultSuspension(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspension
 

@@ -139,13 +139,13 @@ struct Params
 bool ZlibDecodeColorMappedAlpha(ZlibDecodeParams* params, Render::ImageData* pdest,
                                  Render::CopyScanlineFunc copyScanline, void* arg)
 {
-    Render::ImageScanlineBuffer<1024> colorTable(Render::Image_R8G8B8A8, params->ColorTableSize, Render::Image_R8G8B8A8);
+    Render::ImageScanlineBuffer<1024> colorMap(Render::Image_R8G8B8A8, params->ColorTableSize, Render::Image_R8G8B8A8);
     Params data(0, params->Width, params->Format);
 
     uint32_t linesRead = 0;
     int colorTableBytes = static_cast<int>(params->ColorTableSize * 4);
     uint32_t pitch = (params->Width + 3) & ~3u;
-    uint8_t* pColorTable = reinterpret_cast<uint8_t*>(colorTable.pReadBuffer);
+    uint8_t* pColorTable = reinterpret_cast<uint8_t*>(colorMap.pReadBuffer);
     if (params->pFile->Read(pColorTable, colorTableBytes) != colorTableBytes)
         return false;
 

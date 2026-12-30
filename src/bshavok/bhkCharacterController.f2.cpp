@@ -305,18 +305,18 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
 {
     if (iFlags & kOrientationFlags)
     {
-        hkQuaternionf kRotZ = arRotZ;
-        kRotZ.normalize();
-        hkTransformf kTransform;
-        GetTransformImpl(kTransform);
-        kTransform.getRotation().set(kRotZ);
+        hkQuaternionf hkrot = arRotZ;
+        hkrot.normalize();
+        hkTransformf hkt;
+        GetTransformImpl(hkt);
+        hkt.getRotation().set(hkrot);
         if ((iFlags & kPitchFlags) && fPitchAngle != 0.0f)
         {
             hkVector4f kAxis;
             kAxis.m_quad = xmm_000000000000000000000000bf800000;
             hkRotationf kPitch;
             hkRotationf_setAxisAngle_float(&kPitch, kAxis, fPitchAngle);
-            kTransform.getRotation().mul(kPitch);
+            hkt.getRotation().mul(kPitch);
         }
         if ((iFlags & kRollFlags) && fRollAngle != 0.0f)
         {
@@ -324,9 +324,9 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
             kAxis.m_quad = xmm_0000000000000000bf80000000000000;
             hkRotationf kRoll;
             hkRotationf_setAxisAngle_float(&kRoll, kAxis, fRollAngle);
-            kTransform.getRotation().mul(kRoll);
+            hkt.getRotation().mul(kRoll);
         }
-        SetTransformImpl(kTransform, abForceWarp);
+        SetTransformImpl(hkt, abForceWarp);
     }
 }
 }   // namespace ns_bhkCharacterController_ApplyRotation

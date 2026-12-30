@@ -74,12 +74,12 @@ struct hknpBridgeConstraintAtom {
     void init(hkpConstraintData* target, bool flag);
 };
 
-void hknpBridgeConstraintAtom::init(hkpConstraintData* target, bool flag)
+void hknpBridgeConstraintAtom::init(hkpConstraintData* ctData, bool wantsRuntime)
 {
-    m_constraintData = target;
-    uint32_t out[2];
-    target->getRuntimeInfo(flag, out);
-    m_numSolverResults = out[1];
+    m_constraintData = ctData;
+    uint32_t rti[2];
+    ctData->getRuntimeInfo(wantsRuntime, rti);
+    m_numSolverResults = rti[1];
 }
 }   // namespace ns_hknpBridgeConstraintAtom_init
 
@@ -106,9 +106,9 @@ void hkpWrappedConstraintData_ctor_hkpConstraintData(void* self, void* arg2);
 void hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom* sub);
 void hknpBridgeConstraintAtom_init(Holder*, Target*, uint8_t);
 
-hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(hknpMalleableConstraintData* self, hkpConstraintData* constraintData, bool flag)
+hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(hknpMalleableConstraintData* self, hkpConstraintData* constraintData, bool wantsRuntime)
 {
-    bool savedFlag = flag;
+    bool savedFlag = wantsRuntime;
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);
     self->vtable = hknpMalleableConstraintData_vftable;
     hknpBridgeConstraintAtom_ctor(&self->sub);
@@ -170,7 +170,7 @@ namespace ns_hknpMalleableConstraintData_setStrength {
     struct hknpMalleableConstraintData { unsigned int prefix[15]; float value;
     void setStrength(float value);
 };
-void hknpMalleableConstraintData::setStrength(float value) { this->value = value; }
+void hknpMalleableConstraintData::setStrength(float tau) { this->value = tau; }
 }   // namespace ns_hknpMalleableConstraintData_setStrength
 
 // @f4 0x141f93520
@@ -233,11 +233,11 @@ struct ConstraintInfo
 };
 
 
-void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* apArg2)
+void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
 {
-    apArg1->m18->getConstraintInfo(apArg2);
-    apArg2->m10 = &apArg1->m20;
-    apArg2->m18 = 0x18;
+    apArg1->m18->getConstraintInfo(info);
+    info->m10 = &apArg1->m20;
+    info->m18 = 0x18;
     return &apArg1->m20;
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
@@ -501,10 +501,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpMalleableConstraintData_operator_new(unsigned long long value)
+void hknpMalleableConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpMalleableConstraintData_operator_new
 

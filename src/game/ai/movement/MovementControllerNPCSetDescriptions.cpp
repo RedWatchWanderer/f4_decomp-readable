@@ -493,23 +493,23 @@ ActiveSetForMotionDrivenActorDescription* ActiveSetForMotionDrivenActorDescripti
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription = static_cast<ActiveSetForMotionDrivenActorDescription*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementAgentPathFollowerStandard_QClassAgentType());
-    names.Append(MovementHandlerAgentStairsHelper_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentStandard_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementAgentPathFollowerStandard_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentStairsHelper_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(0);
-    BufferWriter flagWriter(registry->secondValue, 8);
-    flagWriter.WriteCount(0);
-    flagWriter.WriteBool(true);
+    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    actorStateInitWriter.WriteCount(0);
+    actorStateInitWriter.WriteBool(true);
     BufferWriter(registry->thirdValue, 8).WriteCount(0);
     BufferWriter(registry->fourthValue, 8).WriteCount(0);
     void* flagData = StoreFlag(registry->flagValue, true);
@@ -530,8 +530,8 @@ ActiveSetForMotionDrivenActorDescription* ActiveSetForMotionDrivenActorDescripti
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementPlannerAgentWarp_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_8(registry, MovementHandlerAgentStandard_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, flagData);
-    flagWriter.methods = &BSPathingStreamWrite_vftable;
-    names.Clear();
+    actorStateInitWriter.methods = &BSPathingStreamWrite_vftable;
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForMotionDrivenActorDescription_ctor
@@ -666,22 +666,22 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescr
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription = static_cast<Registry*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter flagWriter(registry->secondValue, 8);
+    BufferWriter actorStateInitWriter(registry->secondValue, 8);
     void* flagData = StoreFlag(registry->fourthValue, false);
-    flagWriter.WriteCount(1);
-    flagWriter.WriteBool(false);
+    actorStateInitWriter.WriteCount(1);
+    actorStateInitWriter.WriteBool(false);
     void* countData = StoreCount(registry->thirdValue, 1);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPathManagerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPlannerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
@@ -697,8 +697,8 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescr
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementStateTweener_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementPlannerAgentWarp_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
-    flagWriter.methods = &BSPathingStreamWrite_vftable;
-    names.Clear();
+    actorStateInitWriter.methods = &BSPathingStreamWrite_vftable;
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription_ctor
@@ -833,22 +833,22 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ct
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription = static_cast<Registry*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter flagWriter(registry->secondValue, 8);
+    BufferWriter actorStateInitWriter(registry->secondValue, 8);
     void* flagData = StoreFlag(registry->fourthValue, true);
-    flagWriter.WriteCount(1);
-    flagWriter.WriteBool(false);
+    actorStateInitWriter.WriteCount(1);
+    actorStateInitWriter.WriteBool(false);
     void* countData = StoreCount(registry->thirdValue, 1);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPathManagerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPlannerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
@@ -864,8 +864,8 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ct
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementStateTweener_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementPlannerAgentWarp_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
-    flagWriter.methods = &BSPathingStreamWrite_vftable;
-    names.Clear();
+    actorStateInitWriter.methods = &BSPathingStreamWrite_vftable;
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ctor
@@ -1000,21 +1000,21 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescriptio
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription = static_cast<Registry*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter flagWriter(registry->secondValue, 8);
-    flagWriter.WriteCount(1);
-    flagWriter.WriteBool(false);
+    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    actorStateInitWriter.WriteCount(1);
+    actorStateInitWriter.WriteBool(false);
     void* countData = StoreCount(registry->thirdValue, 1);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPathManagerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPlannerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
@@ -1030,8 +1030,8 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescriptio
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementStateTweener_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementPlannerAgentWarp_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
-    flagWriter.methods = &BSPathingStreamWrite_vftable;
-    names.Clear();
+    actorStateInitWriter.methods = &BSPathingStreamWrite_vftable;
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription_ctor
@@ -1162,17 +1162,17 @@ Registry* ActiveSetForPlannerDirectControlActorDescription_ctor(Registry* regist
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription = static_cast<Registry*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementHandlerAgentStairsHelper_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentStandard_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentStairsHelper_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(0);
     void* flagData = StoreFlag(registry->secondValue, true);
@@ -1186,7 +1186,7 @@ Registry* ActiveSetForPlannerDirectControlActorDescription_ctor(Registry* regist
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStairsHelper_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_8(registry, MovementHandlerAgentStandard_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, flagData);
-    names.Clear();
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForPlannerDirectControlActorDescription_ctor
@@ -1319,23 +1319,23 @@ ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription* ActiveSetForAni
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription = static_cast<ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementAgentPathFollowerStandard_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
-    names.Append(MovementHandlerAgentStandard_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementAgentPathFollowerStandard_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter flagWriter(registry->secondValue, 8);
-    flagWriter.WriteCount(1);
-    flagWriter.WriteBool(true);
+    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    actorStateInitWriter.WriteCount(1);
+    actorStateInitWriter.WriteBool(true);
     BufferWriter(registry->thirdValue, 8).WriteCount(1);
     BufferWriter(registry->fourthValue, 8).WriteCount(1);
     void* flagData = StoreFlag(registry->flagValue, false);
@@ -1356,8 +1356,8 @@ ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription* ActiveSetForAni
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementPlannerAgentWarp_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_8(registry, MovementHandlerAgentStandard_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, flagData);
-    flagWriter.methods = &BSPathingStreamWrite_vftable;
-    names.Clear();
+    actorStateInitWriter.methods = &BSPathingStreamWrite_vftable;
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor
@@ -1490,23 +1490,23 @@ ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription* Acti
     RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription = static_cast<ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription*>(defaults);
 
-    NameArray names;
-    names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
-    names.Append(MovementAgentPathFollowerStandard_QClassAgentType());
-    names.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
-    names.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
-    names.Append(MovementHandlerAgentStandard_QClassAgentType());
+    NameArray handlerAgentOrder;
+    handlerAgentOrder.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
+    handlerAgentOrder.Append(MovementAgentPathFollowerStandard_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
+    handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
         BufferWriter writer(defaults->names, sizeof(defaults->names));
-        unsigned count = names.base.size;
+        unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
-            writer.methods->string(&writer, static_cast<BSFixedString*>(names.storage.Data()) + i);
+            writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
     BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter flagWriter(registry->secondValue, 8);
-    flagWriter.WriteCount(1);
-    flagWriter.WriteBool(true);
+    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    actorStateInitWriter.WriteCount(1);
+    actorStateInitWriter.WriteBool(true);
     BufferWriter(registry->thirdValue, 8).WriteCount(1);
     BufferWriter(registry->fourthValue, 8).WriteCount(1);
     void* flagData = StoreFlag(registry->flagValue, false);
@@ -1527,8 +1527,8 @@ ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription* Acti
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementPlannerAgentWarp_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_4(registry, MovementHandlerAgentStorePlannerOutput_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddAgent_8(registry, MovementHandlerAgentStandard_QClassAgentType(), &MovementManager_CurrentMovementStateInterfaceName, flagData);
-    flagWriter.methods = &BSPathingStreamWrite_vftable;
-    names.Clear();
+    actorStateInitWriter.methods = &BSPathingStreamWrite_vftable;
+    handlerAgentOrder.Clear();
     return registry;
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription_ctor
@@ -1627,11 +1627,11 @@ struct Description {
     uint32_t uiInitBufferSize;
 };
 
-extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString(Description* self, const BSFixedString* a, const BSFixedString* b, void* ptr)
+extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString(Description* self, const BSFixedString* arIdentifier, const BSFixedString* arMovementState, void* apInitBuffer)
 {
-    BSFixedString_ctor_2(&self->str0, a);
-    BSFixedString_ctor_2(&self->str1, b);
-    self->pInitBuffer = ptr;
+    BSFixedString_ctor_2(&self->str0, arIdentifier);
+    BSFixedString_ctor_2(&self->str1, arMovementState);
+    self->pInitBuffer = apInitBuffer;
     self->uiInitBufferSize = 4;
     return self;
 }
@@ -1654,11 +1654,11 @@ struct Description
     unsigned int uiInitBufferSize;
 };
 
-Description* Description::MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString(const char* a_first, const char* a_second, void* a_value)
+Description* Description::MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString(const char* arIdentifier, const char* arMovementState, void* apInitBuffer)
 {
-    BSFixedString_ctor_2(&Identifier, a_first);
-    BSFixedString_ctor_2(&MovementState, a_second);
-    pInitBuffer = a_value;
+    BSFixedString_ctor_2(&Identifier, arIdentifier);
+    BSFixedString_ctor_2(&MovementState, arMovementState);
+    pInitBuffer = apInitBuffer;
     uiInitBufferSize = 8;
     return this;
 }
@@ -1675,11 +1675,11 @@ struct Description {
     uint32_t uiInitBufferSize;
 };
 
-extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_256_BSFixedString(Description* self, void* a, void* b, void* c)
+extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_256_BSFixedString(Description* self, void* arIdentifier, void* arMovementState, void* apInitBuffer)
 {
-    BSFixedString_ctor_2(self, a);
-    BSFixedString_ctor_2(&self->MovementState, b);
-    self->pInitBuffer = c;
+    BSFixedString_ctor_2(self, arIdentifier);
+    BSFixedString_ctor_2(&self->MovementState, arMovementState);
+    self->pInitBuffer = apInitBuffer;
     self->uiInitBufferSize = 0x100;
     return self;
 }
@@ -1696,18 +1696,18 @@ struct ElementArray
     void* elements;
 };
 
-void BSTArray_ConstructItems_BSFixedString_16(ElementArray* object, uint32_t index, uint32_t count, void* argument)
+void BSTArray_ConstructItems_BSFixedString_16(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
     void** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (void**)object->elements;
-    void** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
+    void** current = elements + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (current != NULL)
-            BSFixedString_ctor_2(current, argument);
+            BSFixedString_ctor_2(current, aP0);
         ++current;
     }
 }
@@ -1724,18 +1724,18 @@ struct ElementArray
     void* elements;
 };
 
-void BSTArray_ConstructItems_BSFixedString_256(ElementArray* object, uint32_t index, uint32_t count, void* argument)
+void BSTArray_ConstructItems_BSFixedString_256(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
     void** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (void**)object->elements;
-    void** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
+    void** current = elements + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (current != NULL)
-            BSFixedString_ctor_2(current, argument);
+            BSFixedString_ctor_2(current, aP0);
         ++current;
     }
 }
@@ -1813,18 +1813,18 @@ struct ElementArray
     void* elements;
 };
 
-void BSTArray_ConstructItems_BSFixedString_40(ElementArray* object, uint32_t index, uint32_t count, void* argument)
+void BSTArray_ConstructItems_BSFixedString_40(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
     void** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (void**)object->elements;
-    void** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
+    void** current = elements + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (current != NULL)
-            BSFixedString_ctor_2(current, argument);
+            BSFixedString_ctor_2(current, aP0);
         ++current;
     }
 }
@@ -1841,18 +1841,18 @@ struct ElementArray
     void* elements;
 };
 
-void BSTArray_ConstructItems_BSFixedString_64(ElementArray* object, uint32_t index, uint32_t count, void* argument)
+void BSTArray_ConstructItems_BSFixedString_64(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
     void** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (void**)object->elements;
-    void** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
+    void** current = elements + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (current != NULL)
-            BSFixedString_ctor_2(current, argument);
+            BSFixedString_ctor_2(current, aP0);
         ++current;
     }
 }
@@ -2060,12 +2060,12 @@ struct Description
     uint32_t uiInitBufferSize;       // 0x18
 };
 
-Description* MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions(Description* self, const Description* src)
+Description* MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions(Description* self, const Description* arArbiterDesc)
 {
-    BSFixedString_ctor_2(&self->Identifier, &src->Identifier);
-    BSFixedString_ctor_2(&self->MovementState, &src->MovementState);
-    self->pInitBuffer = src->pInitBuffer;
-    self->uiInitBufferSize = src->uiInitBufferSize;
+    BSFixedString_ctor_2(&self->Identifier, &arArbiterDesc->Identifier);
+    BSFixedString_ctor_2(&self->MovementState, &arArbiterDesc->MovementState);
+    self->pInitBuffer = arArbiterDesc->pInitBuffer;
+    self->uiInitBufferSize = arArbiterDesc->uiInitBufferSize;
     return self;
 }
 }   // namespace ns_MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions
@@ -2371,7 +2371,7 @@ struct Functor {
     void* m_o08;
 };
 
-unsigned int BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Add(Struct* pThis, void* pSrc) {
+unsigned int BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Add(Struct* pThis, void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
     functor.m_o08 = pThis;
@@ -2381,7 +2381,7 @@ unsigned int BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Add(Struct* p
         unsigned long long* arr = (pThis->m_o00 & 0x80000000) ? (unsigned long long*)&pThis->m_o08 : (unsigned long long*)pThis->m_o08;
         unsigned long long* elem = arr + idx;
         if (elem) {
-            BSFixedString_ctor_2(elem, pSrc);
+            BSFixedString_ctor_2(elem, aValue);
         }
     }
     return idx;
@@ -2431,7 +2431,7 @@ struct AllocatorFunctor {
     void* m_o8;
 };
 
-uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Add(void* pThis, const void* pSrc) {
+uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Add(void* pThis, const void* aValue) {
     uint32_t uSize = *(uint32_t*)pThis & 0x7FFFFFFF;
     AllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_vftable;
@@ -2444,7 +2444,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Add(void* pThis, c
         void* pData = (*(uint32_t*)pThis & 0x80000000) ? (void*)((char*)pThis + 8) : *(void**)((char*)pThis + 8);
         void* pElem = (char*)pData + (uint64_t)uIdx * 8;
         if (pElem) {
-            BSFixedString_ctor_2(pElem, pSrc);
+            BSFixedString_ctor_2(pElem, aValue);
         }
     }
     return uIdx;
@@ -2648,7 +2648,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 256); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 256); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate
 
 // @f4 0x140f37580
@@ -2697,14 +2697,14 @@ struct SmallArr {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void SmallArr::ClearElements(bool freeMem) {
+void SmallArr::ClearElements(bool abFreeMemory) {
     if (Data()) {
         uint32_t n = size;
         Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         }
         size = 0;
@@ -2737,7 +2737,7 @@ struct FixedStringSmallArray
 void BSTSmallArrayHeapAllocatorCore_Deallocate(FixedStringSmallArray* array);
 
 // Releases every string, optionally frees the heap block, and empties the array.
-void FixedStringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear(bool freeMemory)
+void FixedStringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear(bool abFreeMemory)
 {
     if (data())
     {
@@ -2745,7 +2745,7 @@ void FixedStringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24
         FixedString* items = data();
         for (uint32_t i = 0; i < count; ++i)
             BSFixedString_dtor(&items[i]);
-        if (freeMemory)
+        if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         size = 0;
     }
@@ -2777,7 +2777,7 @@ struct StringSmallArray
 void BSTSmallArrayHeapAllocatorCore_Deallocate(StringSmallArray* array);
 
 // Releases every string; frees the heap block too when asked, and empties the array.
-void StringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear(bool freeMemory)
+void StringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear(bool abFreeMemory)
 {
     if (data())
     {
@@ -2785,7 +2785,7 @@ void StringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clea
         FixedString* items = data();
         for (uint32_t i = 0; i < count; ++i)
             BSFixedString_dtor(&items[i]);
-        if (freeMemory)
+        if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         size = 0;
     }
@@ -2827,16 +2827,16 @@ struct SmallBufferArray {
 
 void BSFixedString_dtor(void* element);
 
-void DestroySmallArrayElements(SmallBufferArray* array, uint32_t index, uint32_t count) {
+void DestroySmallArrayElements(SmallBufferArray* array, uint32_t aiStartIndex, uint32_t aiCount) {
     unsigned char* data;
     if (array->flags & 0x80000000u)
         data = reinterpret_cast<unsigned char*>(&array->storage);
     else
         data = static_cast<unsigned char*>(array->storage);
 
-    unsigned char* item = data + (size_t)index * 8;
-    if (count != 0) {
-        for (size_t n = count; n != 0; --n) {
+    unsigned char* item = data + (size_t)aiStartIndex * 8;
+    if (aiCount != 0) {
+        for (size_t n = aiCount; n != 0; --n) {
             BSFixedString_dtor(item);
             item += 8;
         }
@@ -2857,17 +2857,17 @@ public:
     void* heapBlock;
 };
 
-void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_DestructItems(uint32_t first, uint32_t count)
+void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
     BSFixedString* base = (capacity & 0x80000000u) != 0
         ? (BSFixedString*)((char*)this + 8)
         : (BSFixedString*)heapBlock;
 
-    uint64_t index = first;
+    uint64_t index = aiStartIndex;
     BSFixedString* item = &base[index];
-    if (count != 0)
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             BSFixedString_dtor(item);
@@ -2890,17 +2890,17 @@ public:
     void* heapBlock;
 };
 
-void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_DestructItems(uint32_t first, uint32_t count)
+void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
     BSFixedString* base = (capacity & 0x80000000u) != 0
         ? (BSFixedString*)((char*)this + 8)
         : (BSFixedString*)heapBlock;
 
-    uint64_t index = first;
+    uint64_t index = aiStartIndex;
     BSFixedString* item = &base[index];
-    if (count != 0)
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             BSFixedString_dtor(item);
@@ -2937,15 +2937,15 @@ struct BSPathingStreamWrite {
     virtual void unk20(uint32_t count) = 0;
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* writer, Source* source)
+bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream, Source* arVal)
 {
-    uint32_t count = source->unk10;
-    writer->unk20(count);
+    uint32_t count = arVal->unk10;
+    arStream->unk20(count);
     for (uint32_t i = 0; i < count; i++)
     {
-        Object* buffer = (Object*)source;
+        Object* buffer = (Object*)arVal;
         uint8_t* data = (buffer->flags & 0x80000000) ? buffer->inlineData : buffer->heapData;
-        writer->unk00(data + i * 8);
+        arStream->unk00(data + i * 8);
     }
     return true;
 }
@@ -3109,14 +3109,14 @@ struct SmallArray
     uint64_t* Data() { return (flags & 0x80000000) ? (uint64_t*)&heapData : heapData; }
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* visitor, SmallArray* array)
+bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream, SmallArray* arVal)
 {
-    uint32_t count = array->size;
-    visitor->Begin(count);
+    uint32_t count = arVal->size;
+    arStream->Begin(count);
     for (uint32_t i = 0; i < count; ++i)
     {
-        uint64_t* data = (array->flags & 0x80000000) ? (uint64_t*)&array->heapData : array->heapData;
-        visitor->Visit(&data[i]);
+        uint64_t* data = (arVal->flags & 0x80000000) ? (uint64_t*)&arVal->heapData : arVal->heapData;
+        arStream->Visit(&data[i]);
     }
     return true;
 }

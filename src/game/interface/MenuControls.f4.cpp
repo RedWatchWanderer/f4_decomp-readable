@@ -915,13 +915,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x1412aa710
-void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL direction, bool pressed)
+void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL aeDir, bool abPressed)
 {
     AllocatorContext context(66);
 
     Scaleform::Key::Code code = Scaleform::Key::Escape;
-    Scaleform::GFx::Event::EventType type = pressed ? Scaleform::GFx::Event::KeyDown : Scaleform::GFx::Event::KeyUp;
-    switch (direction) {
+    Scaleform::GFx::Event::EventType type = abPressed ? Scaleform::GFx::Event::KeyDown : Scaleform::GFx::Event::KeyUp;
+    switch (aeDir) {
     case DIRECTION_UP:
         code = Scaleform::Key::Up;
         break;

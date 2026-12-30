@@ -80,12 +80,12 @@ struct BSEventOnDeactivateModifier : HavokModifierBase
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
+BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
-	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
+	hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
 	m_flags |= 3;
 	m_vtable = &BSEventOnDeactivateModifier_vftable;
-	if (a_flag.m_finishing)
+	if (flag.m_finishing)
 		m_type = 0x6d;
 	return this;
 }

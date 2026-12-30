@@ -73,13 +73,13 @@ struct Arg1
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void*, unsigned int);
 void NiNode_CopyMembers(NiSwitchNode*, Arg1*, unsigned __int64);
 
-void NiSwitchNode::CopyMembers(Arg1* apArg1, unsigned __int64 auiArg2)
+void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 {
-	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&apArg1->k150, m_kChildRevID_m_usSize);
-	NiNode_CopyMembers(this, apArg1, auiArg2);
-	apArg1->u140 = (unsigned short)u140;
+	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&pkDest->k150, m_kChildRevID_m_usSize);
+	NiNode_CopyMembers(this, pkDest, kCloning);
+	pkDest->u140 = (unsigned short)u140;
 	unsigned int u1442 = m_iIndex;
-	apArg1->u144 = u1442;
+	pkDest->u144 = u1442;
 }
 }   // namespace ns_NiSwitchNode_CopyMembers
 
@@ -262,11 +262,11 @@ public:
     int32_t index;
 };
 
-bool NiSwitchNode::NiSwitchNode_IsEqual(NiObject* object)
+bool NiSwitchNode::NiSwitchNode_IsEqual(NiObject* pkObject)
 {
-    if (NiNode::NiNode_IsEqual(object))
+    if (NiNode::NiNode_IsEqual(pkObject))
     {
-        NiSwitchNode* other = static_cast<NiSwitchNode*>(object);
+        NiSwitchNode* other = static_cast<NiSwitchNode*>(pkObject);
         if (index == other->index && !((other->flags ^ flags) & 1))
             return true;
     }
@@ -442,9 +442,9 @@ void NiNode_AttachChild(NiSwitchNode* node, NiAVObject* child, bool firstAvailab
 
 // src: modding community (NiNode::AttachChild, slot 58, overridden by NiSwitchNode) and RTTI. Attaches the child,
 // then grows the per-child update-time array by one cleared entry.
-void AttachChild(NiSwitchNode* node, NiAVObject* child, bool firstAvailable)
+void AttachChild(NiSwitchNode* node, NiAVObject* pkChild, bool bFirstAvail)
 {
-    NiNode_AttachChild(node, child, firstAvailable);
+    NiNode_AttachChild(node, pkChild, bFirstAvail);
     node->updateControllers = 1;
     NiUIntArray& times = node->childUpdateTimes;
     uint32_t index = times.size;
@@ -470,11 +470,11 @@ public:
 
 uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7680_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7680_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -505,11 +505,11 @@ public:
 
 uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7800_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7800_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -574,7 +574,7 @@ struct NiSwitchNode {
 
 extern "C" void NiNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigned int i, NiPointer& spObject);
 
-extern "C" void NiSwitchNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigned int i, NiPointer& out)
+extern "C" void NiSwitchNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigned int i, NiPointer& aspAVObject)
 {
     unsigned short* pCap = &self->m_kChildRevID_m_usESize;
     unsigned short* pCnt = &self->m_kChildRevID_m_usSize;
@@ -596,11 +596,11 @@ extern "C" void NiSwitchNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigne
         if (self->m_iIndex >= (int)self->m_kChildren_m_usSize || self->m_kChildren_m_pBase[(unsigned int)self->m_iIndex] == 0)
             self->m_iIndex = -1;
     }
-    NiAVObject* oldOut = out.p;
+    NiAVObject* oldOut = aspAVObject.p;
     if (oldOut != spObject.p) {
         NiAVObject* newOut = spObject.p;
         if (newOut) _InterlockedIncrement(&newOut->refCount);
-        out.p = newOut;
+        aspAVObject.p = newOut;
         ReleaseObj(oldOut);
     }
 }
@@ -621,11 +621,11 @@ public:
 
 uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7960_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7960_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -667,18 +667,18 @@ public:
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void* counts, uint32_t count);
 void NiNode_SetAt_NiPointer(NiSwitchNode* node, uint32_t index, uint64_t arg3, uint64_t arg4);
 
-void NiSwitchNode::clearChildCount(uint32_t index, uint64_t arg3, uint64_t arg4)
+void NiSwitchNode::clearChildCount(uint32_t i, uint64_t pkChild, uint64_t aspAVObject)
 {
     SwitchChildCounts& kids = children;
     reentrant = 1;
-    if (index >= kids.count1)
-        NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&kids, index + kids.bias);
-    if (index >= kids.active)
-        kids.active = (uint16_t)(index + 1);
-    else if (kids.counts[index] != 0)
+    if (i >= kids.count1)
+        NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&kids, i + kids.bias);
+    if (i >= kids.active)
+        kids.active = (uint16_t)(i + 1);
+    else if (kids.counts[i] != 0)
         kids.total = (uint16_t)(kids.total - 1);
-    kids.counts[index] = 0;
-    NiNode_SetAt_NiPointer(this, index, arg3, arg4);
+    kids.counts[i] = 0;
+    NiNode_SetAt_NiPointer(this, i, pkChild, aspAVObject);
 }
 }   // namespace ns_NiSwitchNode_SetAt_NiPointer
 
@@ -974,29 +974,29 @@ public:
     RevisionTable childRevisions;
 };
 
-void NiSwitchNode::NiSwitchNode_UpdateDownwardPass(NiUpdateData& data, uint32_t updateFlags)
+void NiSwitchNode::NiSwitchNode_UpdateDownwardPass(NiUpdateData& UpdateData, uint32_t uFlags)
 {
-    if (data.flags & 1)
+    if (UpdateData.flags & 1)
         flags |= 2;
     else
         flags &= ~2;
-    lastUpdateTime = data.time;
+    lastUpdateTime = UpdateData.time;
     if (flags & 1)
     {
         ++revision;
-        if (data.flags & 1)
+        if (UpdateData.flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
-                controller->Update(data);
+                controller->Update(UpdateData);
         }
-        UpdateWorldData(&data);
+        UpdateWorldData(&UpdateData);
         int32_t selected = index;
         if (selected >= 0)
         {
             NiAVObject* child = m_children.m_data[static_cast<uint32_t>(selected)];
             if (child)
             {
-                child->UpdateDownwardPass(data, updateFlags);
+                child->UpdateDownwardPass(UpdateData, uFlags);
                 childRevisions.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(index, &revision);
                 worldBound.SetCenterAndRadius(child->worldBound.center, child->worldBound.radius);
             }
@@ -1004,7 +1004,7 @@ void NiSwitchNode::NiSwitchNode_UpdateDownwardPass(NiUpdateData& data, uint32_t 
     }
     else
     {
-        NiNode_UpdateDownwardPass(data, updateFlags);
+        NiNode_UpdateDownwardPass(UpdateData, uFlags);
     }
 }
 }   // namespace ns_NiSwitchNode_UpdateDownwardPass
@@ -1133,28 +1133,28 @@ public:
     RevisionTable childRevisions;
 };
 
-void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& data, uint32_t updateFlags)
+void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateData, uint32_t uFlags)
 {
-    lastUpdateTime = data.time;
+    lastUpdateTime = UpdateData.time;
     if (switchFlags & 1)
     {
         ++revision;
-        bool selective = (data.flags & 1) != 0;
+        bool selective = (UpdateData.flags & 1) != 0;
         if (TestFlag(3))
-            data.flags |= 1;
+            UpdateData.flags |= 1;
         else
-            data.flags &= ~1;
-        if (data.flags & 1)
+            UpdateData.flags &= ~1;
+        if (UpdateData.flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
-                controller->Update(data);
+                controller->Update(UpdateData);
         }
         if (selective)
-            data.flags |= 1;
+            UpdateData.flags |= 1;
         else
-            data.flags &= ~1;
-        if (data.IsFlagClear(1) && TestFlag(2))
-            UpdateWorldData(&data);
+            UpdateData.flags &= ~1;
+        if (UpdateData.IsFlagClear(1) && TestFlag(2))
+            UpdateWorldData(&UpdateData);
         int32_t selected = index;
         if (selected >= 0)
         {
@@ -1164,9 +1164,9 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& data, u
                 if (child->TestFlag(1))
                 {
                     if (child->TestFlag(4))
-                        child->UpdateRigidDownwardPass(data, updateFlags);
+                        child->UpdateRigidDownwardPass(UpdateData, uFlags);
                     else
-                        child->UpdateSelectedDownwardPass(data, updateFlags);
+                        child->UpdateSelectedDownwardPass(UpdateData, uFlags);
                 }
                 childRevisions.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(index, &revision);
                 worldBound.SetCenterAndRadius(child->worldBound.center, child->worldBound.radius);
@@ -1175,7 +1175,7 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& data, u
     }
     else
     {
-        NiNode_UpdateSelectedDownwardPass(data, updateFlags);
+        NiNode_UpdateSelectedDownwardPass(UpdateData, uFlags);
     }
 }
 }   // namespace ns_NiSwitchNode_UpdateSelectedDownwardPass
@@ -1301,27 +1301,27 @@ public:
     RevisionTable childRevisions;
 };
 
-void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& data, uint32_t updateFlags)
+void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData, uint32_t uFlags)
 {
-    lastUpdateTime = data.time;
+    lastUpdateTime = UpdateData.time;
     if (switchFlags & 1)
     {
         ++revision;
-        bool selective = (data.flags & 1) != 0;
+        bool selective = (UpdateData.flags & 1) != 0;
         if (TestFlag(3))
-            data.flags |= 1;
+            UpdateData.flags |= 1;
         else
-            data.flags &= ~1;
-        if (data.flags & 1)
+            UpdateData.flags &= ~1;
+        if (UpdateData.flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
-                controller->Update(data);
+                controller->Update(UpdateData);
         }
         if (selective)
-            data.flags |= 1;
+            UpdateData.flags |= 1;
         else
-            data.flags &= ~1;
-        UpdateWorldData(&data);
+            UpdateData.flags &= ~1;
+        UpdateWorldData(&UpdateData);
         int32_t selected = index;
         if (selected >= 0)
         {
@@ -1329,7 +1329,7 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& data, uint
             if (child)
             {
                 if (child->TestFlag(1))
-                    child->UpdateRigidDownwardPass(data, updateFlags);
+                    child->UpdateRigidDownwardPass(UpdateData, uFlags);
                 childRevisions.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(index, &revision);
                 worldBound.SetCenterAndRadius(child->worldBound.center, child->worldBound.radius);
             }
@@ -1337,7 +1337,7 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& data, uint
     }
     else
     {
-        NiNode_UpdateRigidDownwardPass(data, updateFlags);
+        NiNode_UpdateRigidDownwardPass(UpdateData, uFlags);
     }
 }
 }   // namespace ns_NiSwitchNode_UpdateRigidDownwardPass
@@ -1437,7 +1437,7 @@ struct NiSwitchNode
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(VersionArray* versions, uint32_t index, const uint32_t& version);
 void NiAVObject_Cull(NiAVObject* animation, UpdateTarget* target);
 
-void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* target)
+void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
 {
     uint32_t index = controller->m_iIndex;
     if (static_cast<int32_t>(index) < 0)
@@ -1450,15 +1450,15 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* target)
     if (controller->m_kChildRevID.values[index] != controller->m_uiRevID)
     {
         NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(&controller->m_kChildRevID, index, controller->m_uiRevID);
-        UpdateOptions options;
-        options.weight = controller->weight;
-        options.context = 0;
-        options.enabled = (controller->m_uFlags & 2) ? true : false;
-        options.startOffset = 0;
-        options.endOffset = 0;
-        animation->dispatch->update(animation, &options, false);
+        UpdateOptions UpdateData;
+        UpdateData.weight = controller->weight;
+        UpdateData.context = 0;
+        UpdateData.enabled = (controller->m_uFlags & 2) ? true : false;
+        UpdateData.startOffset = 0;
+        UpdateData.endOffset = 0;
+        animation->dispatch->update(animation, &UpdateData, false);
     }
-    NiAVObject_Cull(animation, target);
+    NiAVObject_Cull(animation, kCuller);
 }
 }   // namespace ns_NiSwitchNode_OnVisible
 
@@ -1477,9 +1477,9 @@ public:
     size_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(NiBinaryStream* stream, const wchar_t* text, uint32_t length)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(NiBinaryStream* is, const wchar_t* apValue, uint32_t auiNumEls)
 {
-    stream->m_uiAbsoluteCurrentPos += stream->Write(text, size_t(length) * sizeof(wchar_t));
+    is->m_uiAbsoluteCurrentPos += is->Write(apValue, size_t(auiNumEls) * sizeof(wchar_t));
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode
 
@@ -1488,10 +1488,10 @@ namespace ns_NiBinaryStreamSave_int {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
-void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamSave(NiBinaryStream& os, T* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(T);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 template <class T>
@@ -1542,10 +1542,10 @@ class NiSwitchNode;
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
-void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamSave(NiBinaryStream& os, T* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(T);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 template <class T>
@@ -1609,10 +1609,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_int_NiStream(void* buffer)
+void Reader::NiStreamLoadBinary_int_NiStream(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_int_NiStream
 
@@ -1638,10 +1638,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode
 
@@ -1668,10 +1668,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_int(void* buffer)
+void Reader::NiStreamSaveBinary_int(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveBinary_int_NiSwitchNode
 
@@ -1698,10 +1698,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode
 
@@ -1885,9 +1885,9 @@ struct NiSwitchNode {
 };
 
 // Turns flag 0x2 on or off.
-void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool on)
+void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool bUpdateControllers)
 {
-    if (on)
+    if (bUpdateControllers)
         m_uFlags |= 0x2;
     else
         m_uFlags &= ~0x2;
@@ -1905,9 +1905,9 @@ struct NiSwitchNode {
 };
 
 // Turns flag 0x1 on or off.
-void NiSwitchNode::NiSwitchNode_UpdateOnlyActiveChild(bool on)
+void NiSwitchNode::NiSwitchNode_UpdateOnlyActiveChild(bool bUpdateOnlyActive)
 {
-    if (on)
+    if (bUpdateOnlyActive)
         m_uFlags |= 0x1;
     else
         m_uFlags &= ~0x1;

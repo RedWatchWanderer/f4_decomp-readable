@@ -313,16 +313,16 @@ bool WouldSnap(const TESObjectREFR& arTarget, const TESObjectREFR& arItem, const
     bool bresult = false;
     bhkWorld* pphysicsWorld = arItem.pParentCell ? arItem.pParentCell->GetbhkWorld() : 0;
     bool bfoundTargetPoint = false;
-    unsigned int uiRejectedPoints = 0;
     unsigned int uiMatchingPoints = 0;
+    unsigned int uiRejectedPoints = 0;
     if (pphysicsWorld)
     {
         float fradiusSquared = fWorkshopItemWouldBeSnappedDistance_uValue_str * fWorkshopItemWouldBeSnappedDistance_uValue_str;
         NiPoint3 kitemRotate(arItem.data.Angle);
         NiMatrix3 ktargetRotateM;
         ktargetRotateM.FromEulerAnglesZXY(arTarget.data.Angle.z, arTarget.data.Angle.x, arTarget.data.Angle.y);
-        lambda_WouldSnap_CheckPoint kCheck(arTarget, apSnappedItem, arspSnappedToPoint, bfoundTargetPoint, uiRejectedPoints,
-            ktargetRotateM, kitemRotate, bresult, fradiusSquared, pphysicsWorld, uiMatchingPoints);
+        lambda_WouldSnap_CheckPoint kCheck(arTarget, apSnappedItem, arspSnappedToPoint, bfoundTargetPoint, uiMatchingPoints,
+            ktargetRotateM, kitemRotate, bresult, fradiusSquared, pphysicsWorld, uiRejectedPoints);
         // src: reasoned name (a pointer-sized local the ForEach functor captures by reference). Q14: declared before
         // the Get3D call (the game stores its zero with the capture stores, ahead of the call).
         const BSConnectPoint::Parent* pPoint = 0;
@@ -343,7 +343,7 @@ bool WouldSnap(const TESObjectREFR& arTarget, const TESObjectREFR& arItem, const
         }
 
         if (bfoundTargetPoint)
-            return uiRejectedPoints == uiMatchingPoints ? true : bresult;
+            return uiMatchingPoints == uiRejectedPoints ? true : bresult;
         return bresult;
     }
     return bresult;

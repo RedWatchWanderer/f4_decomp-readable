@@ -38,10 +38,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSArtObject_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSArtObject_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -155,14 +155,14 @@ void* QueuedFile_QueueMe(void* object);
 
 // Creates a fresh clone task for source and installs it in the slot, releasing the
 // previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
-void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, BGSArtObject* source)
+void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, BGSArtObject* apArtObject)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* created = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
     if (created)
-        created = BGSArtObjectCloneTask_ctor(created, source);
+        created = BGSArtObjectCloneTask_ctor(created, apArtObject);
 
     BGSArtObjectCloneTask* previous = slot->task;
     if (previous != created) {
@@ -227,20 +227,20 @@ struct BGSArtObjectCloneTask {
 
 void BGSArtObjectCloneTask::BGSArtObjectCloneTask_DoRequestHandles()
 {
-    ModelHandle handle;
+    ModelHandle modelHandle;
     ArgsType args;
-    handle.entry = 0;
+    modelHandle.entry = 0;
     BGSArtObject* art = pArtObject;
     void* model = art ? art->model : 0;
     args.unknown000 = 0;
     args.flags = (args.flags & 0xfd) | 0x3d;
-    int result = TESModelDB_Request(model, &handle, this, &args);
+    int result = TESModelDB_Request(model, &modelHandle, this, &args);
     if (result == 6 || result == 0) {
         BSFixedString name;
-        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &handle, result == 6, BSFixedString_ctor(&name));
+        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &modelHandle, result == 6, BSFixedString_ctor(&name));
         BSFixedString_dtor(&name);
     }
-    EntryBase* entry = handle.entry;
+    EntryBase* entry = modelHandle.entry;
     if (entry) {
         ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
@@ -429,10 +429,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSArtObject_lambda_52f0f12f_operator_call(const uint32_t& key, void* const& item)
+bool BGSArtObject_lambda_52f0f12f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -459,10 +459,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSArtObject_lambda_9fb19220_operator_call(void* context, ManagedObject* const& object)
+bool BGSArtObject_lambda_9fb19220_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -497,10 +497,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSArtObject_lambda_1be21d53_operator_call(void* context, ManagedObject* const& object)
+bool BGSArtObject_lambda_1be21d53_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -885,13 +885,13 @@ struct Object
 
 void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destination, Object* source)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destination, Object* aRhs)
 {
-    destination->unknown000 = source->unknown000;
-    source->unknown000 = 0;
-    BSFixedString_ctor_3(destination->unknown008, source->unknown008);
-    destination->unknown010 = source->unknown010;
-    source->unknown010 = 0xffffffff;
+    destination->unknown000 = aRhs->unknown000;
+    aRhs->unknown000 = 0;
+    BSFixedString_ctor_3(destination->unknown008, aRhs->unknown008);
+    destination->unknown010 = aRhs->unknown010;
+    aRhs->unknown010 = 0xffffffff;
     return destination;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1
@@ -900,11 +900,11 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destinat
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode {
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode(void** apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *apOther;
-	*apOther = 0;
-	BSFixedString_ctor_3(apThis + 1, apArg);
+	apThis[0] = *amHandle;
+	*amHandle = 0;
+	BSFixedString_ctor_3(apThis + 1, amName);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }

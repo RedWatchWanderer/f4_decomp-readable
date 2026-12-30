@@ -366,92 +366,92 @@ public:
 };
 
 // src: RTTI (TESObjectTREE vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool TESObjectTREE::Load(TESFile* file)
+bool TESObjectTREE::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x28)
+    if (apFile->GetTESForm() != 0x28)
         return false;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
         case CHUNK_MODT:
         case CHUNK_MODD:
         case CHUNK_MOSD:
-            static_cast<TESModelTextureSwap*>(this)->LoadModelChunk(file);
+            static_cast<TESModelTextureSwap*>(this)->LoadModelChunk(apFile);
             break;
         case CHUNK_MODS: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, 4);
+            apFile->GetChunkData(&formID, 4);
             static_cast<TESModelTextureSwap*>(this)->m_alternateTextures = (void*)(uintptr_t)formID;
             break;
         }
         case CHUNK_MODC: {
-            float colorRemap = 0.0f;
-            file->GetChunkData(&colorRemap, 4);
-            static_cast<TESModelTextureSwap*>(this)->m_colorRemapIndex = colorRemap;
+            float fval = 0.0f;
+            apFile->GetChunkData(&fval, 4);
+            static_cast<TESModelTextureSwap*>(this)->m_colorRemapIndex = fval;
             break;
         }
         case CHUNK_FULL:
-            static_cast<TESFullName*>(this)->LoadFullNameChunk(file);
+            static_cast<TESFullName*>(this)->LoadFullNameChunk(apFile);
             break;
         case CHUNK_SNAM: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, 4);
+            apFile->GetChunkData(&formID, 4);
             m_harvestSound = (BGSSoundDescriptorForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_PFIG: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, 4);
+            apFile->GetChunkData(&formID, 4);
             m_produceItem = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_PFPC: {
-            ProducePercentages production;
-            file->GetChunkData(&production, sizeof(production));
-            m_production = production;
+            ProducePercentages tempChances;
+            apFile->GetChunkData(&tempChances, sizeof(tempChances));
+            m_production = tempChances;
             break;
         }
         case CHUNK_CNAM:
-            if (file->m_chunkSize == sizeof(OBJ_TREE))
-                file->GetChunkData(&m_data, sizeof(m_data));
+            if (apFile->m_chunkSize == sizeof(OBJ_TREE))
+                apFile->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -529,12 +529,12 @@ struct TESObjectTREE
 
 unsigned char TESProduceForm_HandleActivate(void*, unsigned __int64, unsigned __int64);
 
-unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 apItemActivated, unsigned __int64 apActionRef)
 {
 	unsigned int r0 = apThis->ka8.V7();
 	if ((unsigned int)r0)
 	{
-	return TESProduceForm_HandleActivate(&apThis->kb8, auiArg1, auiArg2);
+	return TESProduceForm_HandleActivate(&apThis->kb8, apItemActivated, apActionRef);
 
 	}
 	return 0;
@@ -650,14 +650,14 @@ struct Object
     uint8_t fieldB8[0x08];
 };
 
-void* GetComponentsTREE(Object* object, uint32_t type)
+void* GetComponentsTREE(Object* apForm, uint32_t auiType)
 {
-    if (type == 0x44525043)
-        return object != 0 ? &object->fieldB8 : 0;
-    if (type == 0x534d4d43)
-        return object != 0 ? &object->field68 : 0;
-    if (type == 0x4e4c4643)
-        return object != 0 ? &object->fieldA8 : 0;
+    if (auiType == 0x44525043)
+        return apForm != 0 ? &apForm->fieldB8 : 0;
+    if (auiType == 0x534d4d43)
+        return apForm != 0 ? &apForm->field68 : 0;
+    if (auiType == 0x4e4c4643)
+        return apForm != 0 ? &apForm->fieldA8 : 0;
     return 0;
 }
 }   // namespace ns_GetComponentsTREE
@@ -677,10 +677,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectTREE_lambda_38d5482e_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectTREE_lambda_38d5482e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -716,8 +716,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESObjectTREE_lambda_c47cfe90_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectTREE_lambda_c47cfe90_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -735,10 +735,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectTREE_lambda_c47cfe90_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectTREE_lambda_c47cfe90_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -753,9 +753,9 @@ namespace ns_TESObjectTREE_lambda_be13b403_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectTREE_lambda_be13b403_operator_call(void*, void* entry)
+bool TESObjectTREE_lambda_be13b403_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectTREE_lambda_be13b403_operator_call
@@ -766,9 +766,9 @@ namespace ns_TESObjectTREE_lambda_be13b403_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectTREE_lambda_be13b403_helper_func_cdecl(void** handle)
+bool TESObjectTREE_lambda_be13b403_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectTREE_lambda_be13b403_helper_func_cdecl
@@ -1045,10 +1045,10 @@ struct BoneDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BoneDataArray::Clear(bool freeMemory)
+void BoneDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1066,10 +1066,10 @@ struct NiMatrix3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiMatrix3Array::Clear(bool freeMemory)
+void NiMatrix3Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

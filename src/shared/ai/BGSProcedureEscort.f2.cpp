@@ -10,15 +10,15 @@ struct BSPathingGoal {
     void SetGoalRadius(float val);
 };
 
-void BSPathingGoal::SetGoalRadius(float val)
+void BSPathingGoal::SetGoalRadius(float afRadius)
 {
-    if (val <= 0.0f)
+    if (afRadius <= 0.0f)
     {
         fGoalRadius = real_7f7fffff;
     }
     else
     {
-        fGoalRadius = val;
+        fGoalRadius = afRadius;
     }
 }
 
@@ -31,14 +31,14 @@ struct BSPathingRequest {
     void SetTargetRadius(float val);
 };
 
-void BSPathingRequest::SetTargetRadius(float val)
+void BSPathingRequest::SetTargetRadius(float afTargetRadius)
 {
-    if (val <= 0.0f)
+    if (afTargetRadius <= 0.0f)
     {
         Goal_fGoalRadius = real_7f7fffff;
     }
     else
     {
-        Goal_fGoalRadius = val;
+        Goal_fGoalRadius = afTargetRadius;
     }
 }

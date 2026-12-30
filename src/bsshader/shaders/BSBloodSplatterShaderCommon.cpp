@@ -12,9 +12,9 @@
 extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 // The name of texture slot index (0 "Splatter", 1 "Flare").
-const char* BSBloodSplatterShaderTechniques_GetString(uint32_t index)
+const char* BSBloodSplatterShaderTechniques_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "Splatter";
     case 1:
@@ -27,9 +27,9 @@ const char* BSBloodSplatterShaderTechniques_GetString(uint32_t index)
 extern const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 // The name of constant index (0 "WorldViewProj", 1 "LightLoc", 2 "Ctrl").
-const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t index)
+const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "WorldViewProj";
     case 1:
@@ -42,9 +42,9 @@ const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t index)
 
 // @f4 0x1428dc070
 // 4 for 0, 1 for 1 or 2, 0 otherwise.
-uint32_t BSBloodSplatterShaderVertexConstants_GetSize(uint32_t value)
+uint32_t BSBloodSplatterShaderVertexConstants_GetSize(uint32_t auiIndex)
 {
-    switch (value) {
+    switch (auiIndex) {
     case 0:
         return 4;
     case 1:
@@ -59,9 +59,9 @@ uint32_t BSBloodSplatterShaderVertexConstants_GetSize(uint32_t value)
 // BSBloodSplatterShaderPixelConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
-const char* BSBloodSplatterShaderPixelConstants_GetString(uint32_t index)
+const char* BSBloodSplatterShaderPixelConstants_GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "Alpha";
@@ -73,18 +73,18 @@ const char* BSBloodSplatterShaderPixelConstants_GetString(uint32_t index)
 // @f4 0x1428dc0c0
 // BSBloodSplatterShaderPixelConstants_GetSize: returns 1 when a_value is zero, otherwise 0.
 
-int BSBloodSplatterShaderPixelConstants_GetSize(int a_value)
+int BSBloodSplatterShaderPixelConstants_GetSize(int auiIndex)
 {
-    return a_value == 0;
+    return auiIndex == 0;
 }
 
 // @f4 0x1428dc0d0
 extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture index (0 "BloodColor", 1 "BloodAlpha", 2 "FlareColor", 3 "FlareHDR").
-const char* BSBloodSplatterShaderSamplers_GetString(uint32_t index)
+const char* BSBloodSplatterShaderSamplers_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "BloodColor";
     case 1:
@@ -107,10 +107,10 @@ struct Names {
 };
 
 // The names of decal pass index (0 SPLATTER, 1 FLARE; empty otherwise).
-Names* BSBloodSplatterShaderMacros_Get(uint32_t index, Names* names)
+Names* BSBloodSplatterShaderMacros_Get(uint32_t auiTechniqueID, Names* apMacros)
 {
     const char* name;
-    switch (index) {
+    switch (auiTechniqueID) {
     case 0:
         name = "SPLATTER";
         break;
@@ -118,31 +118,31 @@ Names* BSBloodSplatterShaderMacros_Get(uint32_t index, Names* names)
         name = "FLARE";
         break;
     default:
-        names->name = str_empty;
-        names->detail = str_empty;
-        names->a = 0;
-        names->b = 0;
-        return names;
+        apMacros->name = str_empty;
+        apMacros->detail = str_empty;
+        apMacros->a = 0;
+        apMacros->b = 0;
+        return apMacros;
     }
-    names->name = name;
-    names->detail = str_empty;
-    names->a = 0;
-    names->b = 0;
-    return names;
+    apMacros->name = name;
+    apMacros->detail = str_empty;
+    apMacros->a = 0;
+    apMacros->b = 0;
+    return apMacros;
 }
 
 // @f4 0x1428dc170
 // Returns the value it was given unchanged.
-int BSBloodSplatterShaderMacros_GetVertexShaderID(unsigned int value)
+int BSBloodSplatterShaderMacros_GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428dc180
 // Returns the handle it was given unchanged.
-int BSBloodSplatterShaderMacros_GetPixelShaderID(unsigned int handle)
+int BSBloodSplatterShaderMacros_GetPixelShaderID(unsigned int auiID)
 {
-    return handle;
+    return auiID;
 }
 
 // @f4 0x1428dc190

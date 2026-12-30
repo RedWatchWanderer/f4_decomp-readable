@@ -1435,22 +1435,22 @@ struct ScatterTable {
     bool SetAt(ScatterEntry* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const float& aKey, const uint32_t& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
         if (!slot->next) {
-            new (slot) ScatterEntry(key, val, sentinel);
+            new (slot) ScatterEntry(aKey, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
             ScatterEntry* cur = slot;
-            float k = key;
+            float k = aKey;
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -1465,7 +1465,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float& key,
                     BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->key), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
+                        new (spare) ScatterEntry(aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -1474,7 +1474,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float& key,
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
+                        new (slot) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }

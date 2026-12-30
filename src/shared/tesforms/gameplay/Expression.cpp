@@ -464,19 +464,19 @@ namespace ns_TESScript_IsAFloat {
 namespace TESScript
 {
 // src: PC_PDB_2019 0x1404c5d20
-bool IsAFloat(char* text)
+bool IsAFloat(char* apStr)
 {
     bool valid = false;
-    if (text && ((*text >= '0' && *text <= '9') || *text == '-' || *text == '.') &&
-        (text[1] || (*text != '-' && *text != '.'))) {
+    if (apStr && ((*apStr >= '0' && *apStr <= '9') || *apStr == '-' || *apStr == '.') &&
+        (apStr[1] || (*apStr != '-' && *apStr != '.'))) {
         valid = true;
-        bool previousWasPoint = *text == '.';
-        char current = text[1];
-        text += 2;
+        bool previousWasPoint = *apStr == '.';
+        char current = apStr[1];
+        apStr += 2;
         while (current && valid) {
             if ((current >= '0' && current <= '9') || (current == '.' && !previousWasPoint)) {
                 previousWasPoint = current == '.';
-                current = *text++;
+                current = *apStr++;
             } else {
                 valid = false;
             }
@@ -516,10 +516,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Expression_lambda_1b4be2d0_operator_call(const uint32_t& key, void* const& item)
+bool Expression_lambda_1b4be2d0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -541,8 +541,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool Expression_lambda_28ce16ee_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool Expression_lambda_28ce16ee_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -576,9 +576,9 @@ namespace ns_Expression_lambda_3e4351c0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Expression_lambda_3e4351c0_operator_call(void*, void* entry)
+bool Expression_lambda_3e4351c0_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Expression_lambda_3e4351c0_operator_call

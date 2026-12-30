@@ -1381,10 +1381,10 @@ public:
 
 // src: PC_PDB_2019 0x0x
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 namespace hknpSolverData
 {
@@ -1750,13 +1750,13 @@ struct AllocatorObject
     virtual void unk10(void* object, unsigned int size);
 };
 
-void hknpSolverData_ThreadData_operator_delete(void* object)
+void hknpSolverData_ThreadData_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         AllocatorObject* allocator = (AllocatorObject*)context->unk58;
-        allocator->unk10(object, 0x500);
+        allocator->unk10(p, 0x500);
     }
 }
 }   // namespace ns_hknpSolverData_ThreadData_operator_delete
@@ -1767,13 +1767,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpSingleThreadedSolverData_operator_delete(int64_t argument1)
+void hknpSingleThreadedSolverData_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x160));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x160));
   }
   return;
 }
@@ -2023,7 +2023,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void* p0, void* p1)
 {
     uint64_t* link = head;
     *head &= ~(uint64_t)2;
@@ -2035,7 +2035,7 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;
@@ -2061,15 +2061,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x500);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x500);
     }
     else
     {
@@ -2132,15 +2132,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpCsContactJacRange_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpCsContactJacRange_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x50);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x50);
     }
     else
     {
@@ -2682,7 +2682,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(uint64_t* head, void* p0, void* p1)
 {
     uint64_t* link = head;
     *head &= ~(uint64_t)2;
@@ -2694,7 +2694,7 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(uint64_t* head, vo
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;
@@ -2903,10 +2903,10 @@ struct hknpGridRanges {
     void hknpGrid_hknpCsAtomJacRange_setSize(int32_t aiSize);
 };
 
-void hknpGridRanges::hknpGrid_hknpCsAtomJacRange_setSize(int32_t aiSize) {
-    kEntries.Reserve(aiSize);
-    ConstructArray(kEntries.pData + kEntries.iSize, aiSize - kEntries.iSize);
-    kEntries.iSize = aiSize;
+void hknpGridRanges::hknpGrid_hknpCsAtomJacRange_setSize(int32_t size) {
+    kEntries.Reserve(size);
+    ConstructArray(kEntries.pData + kEntries.iSize, size - kEntries.iSize);
+    kEntries.iSize = size;
     for (int32_t i = 0; i < kEntries.iSize; ++i) {
         kEntries.pData[i].Clear();
     }

@@ -96,15 +96,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417c3040
-void hknpMinMaxQuadTree::updateRegion(int self, int z0, int x1, int z1,
+void hknpMinMaxQuadTree::updateRegion(int x0, int z0, int x1, int z1,
                                       float *newMinOut, float *newMaxOut) {
   for (int level = 1; level < m_coarseTreeData.getSize(); ++level) {
     MinMaxLevel &dst = m_coarseTreeData[level];
-    self /= 2;
+    x0 /= 2;
     x1 /= 2;
     z0 /= 2;
     z1 /= 2;
-    for (int x = self; x <= x1; ++x) {
+    for (int x = x0; x <= x1; ++x) {
       int cx = 2 * x;
       for (int z = z0; z <= z1; ++z) {
 
@@ -229,12 +229,12 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x18);
     }
     else
     {
@@ -303,11 +303,11 @@ struct SourceObject {
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-int* hkArray_reserveExactly_hknpMinMaxQuadTree(SourceObject* source, int* out, int limit)
+int* hkArray_reserveExactly_hknpMinMaxQuadTree(SourceObject* source, int* out, int size)
 {
     int length = source->length & 0x3fffffff;
-    if (length < limit) {
-        hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)source, limit, 0x18);
+    if (length < size) {
+        hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)source, size, 0x18);
         return out;
     }
     *out = 0;

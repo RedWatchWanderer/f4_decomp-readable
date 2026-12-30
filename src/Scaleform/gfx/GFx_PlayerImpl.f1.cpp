@@ -2007,42 +2007,42 @@ public:
 // src: PC_PDB_2019 0x1421029d0
 bool MovieImpl::HitTest(float x, float y, HitTestType testCond,
                         unsigned controllerIdx) {
-  Point pt(x, y), ptMv;
-  ViewportMatrix.TransformByInverse(&ptMv, pt);
-  ScreenToWorld.Set((ptMv.x - ViewOffsetX * 20.0f) /
+  Point ptMv(x, y), pt;
+  ViewportMatrix.TransformByInverse(&pt, ptMv);
+  ScreenToWorld.Set((pt.x - ViewOffsetX * 20.0f) /
                             (VisibleFrameRect.x2 - VisibleFrameRect.x1) * 2.0f -
                         1.0f,
-                    (ptMv.y - ViewOffsetY * 20.0f) /
+                    (pt.y - ViewOffsetY * 20.0f) /
                             (VisibleFrameRect.y2 - VisibleFrameRect.y1) * 2.0f -
                         1.0f);
   for (unsigned i = static_cast<unsigned>(MovieLevels.Size); i;) {
     InteractiveObject *movie = MovieLevels.Data[--i].movie;
     Rect movieLocalBounds;
     movie->methods->bounds(movie, &movieLocalBounds, Matrix());
-    Scaleform_GFx_DisplayObjectBase_TransformPointToLocal(movie, &pt, &ptMv, false, 0);
-    if (!movieLocalBounds.contains(pt) && !movie->methods->has3D(movie))
+    Scaleform_GFx_DisplayObjectBase_TransformPointToLocal(movie, &ptMv, &pt, false, 0);
+    if (!movieLocalBounds.contains(ptMv) && !movie->methods->has3D(movie))
       continue;
     switch (testCond) {
     case Bounds:
-      if (movie->methods->pointTestLocal(movie, pt, 0))
+      if (movie->methods->pointTestLocal(movie, ptMv, 0))
         return true;
       break;
     case Shape:
-      if (movie->methods->pointTestLocal(movie, pt, 1))
+      if (movie->methods->pointTestLocal(movie, ptMv, 1))
         return true;
       break;
     case ShapeNoInvisible:
-      if (movie->methods->pointTestLocal(movie, pt, 3))
+      if (movie->methods->pointTestLocal(movie, ptMv, 3))
         return true;
       break;
     case Button: {
       TopMostDescr descr(controllerIdx);
       if (pASMovieRoot->AVMVersion == 1) {
-        if (movie->methods->getTopMost(movie, pt, descr) == 1)
+        if (movie->methods->getTopMost(movie, ptMv, descr) == 1)
           return true;
       } else {
         descr.TestAll = true;
-        if (movie->methods->getTopMost(movie, pt, descr) == 1)
+        if (movie->methods->getTopMost(movie, ptMv, descr) == 1)
           for (InteractiveObject *obj = descr.pResult; obj; obj = obj->pParent)
             if (obj->AvmObjOffset) {
               AvmObject *avm = obj->getAvm();

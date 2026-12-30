@@ -120,19 +120,19 @@ static_assert(sizeof(NiIntersector) == 0x40, "NiIntersector layout");
 static_assert(sizeof(NiCapsuleSphereIntersector) == 0x58, "NiCapsuleSphereIntersector layout");
 
 // src: PC_PDB_2019 0x141bed5f0
-bool NiCapsuleBV::CapsuleSphereFindIntersect(float time, const NiBoundingVolume& volume0, const NiPoint3& velocity0,
-    const NiBoundingVolume& volume1, const NiPoint3& velocity1, float& contactTime, NiPoint3& contactPoint,
-    bool findNormals, NiPoint3& normal0, NiPoint3& normal1) {
-    NiCapsuleSphereIntersector intersector(static_cast<const NiCapsuleBV&>(volume0),
-        static_cast<const NiSphereBV&>(volume1), time, 0.001f, 0.0001f, 32);
-    intersector.Find(velocity0, velocity1);
-    contactTime = intersector.GetContactTime();
-    if (intersector.GetIntersectionType() == NiIntersector::kOverlap ||
-        intersector.GetIntersectionType() == NiIntersector::kContact) {
-        contactPoint = intersector.GetContactPoint();
-        if (findNormals) {
-            normal0 = intersector.GetContactNormal();
-            normal1 = -normal0;
+bool NiCapsuleBV::CapsuleSphereFindIntersect(float fTime, const NiBoundingVolume& kABV0, const NiPoint3& kV0,
+    const NiBoundingVolume& kABV1, const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt,
+    bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1) {
+    NiCapsuleSphereIntersector kIntersector(static_cast<const NiCapsuleBV&>(kABV0),
+        static_cast<const NiSphereBV&>(kABV1), fTime, 0.001f, 0.0001f, 32);
+    kIntersector.Find(kV0, kV1);
+    fIntrTime = kIntersector.GetContactTime();
+    if (kIntersector.GetIntersectionType() == NiIntersector::kOverlap ||
+        kIntersector.GetIntersectionType() == NiIntersector::kContact) {
+        kIntrPt = kIntersector.GetContactPoint();
+        if (bCalcNormals) {
+            kNormal0 = kIntersector.GetContactNormal();
+            kNormal1 = -kNormal0;
         }
         return true;
     }

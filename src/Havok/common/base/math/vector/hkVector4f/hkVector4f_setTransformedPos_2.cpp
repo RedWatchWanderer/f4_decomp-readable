@@ -5,4 +5,4 @@
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #include "hkPlanarPrelude.h"
-void hkVector4f::setTransformedPos(const hkQTransformf& t, hkVector4fParameter b) { _setTransformedPos(t, b); }
+void hkVector4f::setTransformedPos(const hkQTransformf& a, hkVector4fParameter b) { _setTransformedPos(a, b); }

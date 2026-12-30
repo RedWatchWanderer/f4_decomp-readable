@@ -199,9 +199,9 @@ extern uint8_t atexit_MovementStateTweener_QClassAgentType_typeString_address;
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& state)
+void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
 {
-    event->pRegisterInterface = &state;
+    event->pRegisterInterface = &arRegisterInterface;
     void* outParam = &event->outParam;
     uint32_t flags = S4_MovementStateTweener;
     if ((flags & 1) == 0)
@@ -210,7 +210,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __rest
         BSFixedString_ctor_char(&typeString_MovementStateTweener, str_Untweened_Movement_State);
         atexit_atonexit(&atexit_MovementStateTweener_QClassAgentType_typeString_address);
     }
-    state.RegisterInterface(&typeString_MovementStateTweener, outParam);
+    arRegisterInterface.RegisterInterface(&typeString_MovementStateTweener, outParam);
 }
 }   // namespace ns_MovementStateTweener_RegisterWithController
 
@@ -625,22 +625,22 @@ struct MovementStateOwner
 extern NiPoint3 NiPoint3_ZERO;
 extern uint32_t IMovementQueryTweener_TypeString;
 
-void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPoint3& velocity)
+void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPoint3& arOutRotationSpeed)
 {
     MovementStateProvider* provider = tweener->provider;
     MovementState* state = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
-    velocity = NiPoint3_ZERO;
+    arOutRotationSpeed = NiPoint3_ZERO;
     MovementStateOwner* owner = reinterpret_cast<MovementStateOwner*>(
         reinterpret_cast<char*>(tweener) - offsetof(MovementStateOwner, tweener));
     if (state) {
-        NiPoint3 previous(NiPoint3_ZERO);
+        NiPoint3 dummy(NiPoint3_ZERO);
         float blend = 0.0f;
-        state->GetVelocity(previous, blend);
-        NiPoint3 current;
-        owner->source->dispatch->getVelocity(owner->source, current);
-        velocity = current;
+        state->GetVelocity(dummy, blend);
+        NiPoint3 rotationSpeed;
+        owner->source->dispatch->getVelocity(owner->source, rotationSpeed);
+        arOutRotationSpeed = rotationSpeed;
     } else {
-        owner->source->dispatch->getVelocity(owner->source, velocity);
+        owner->source->dispatch->getVelocity(owner->source, arOutRotationSpeed);
     }
 }
 }   // namespace ns_MovementStateTweener_DoGetRotationSpeed
@@ -768,11 +768,11 @@ void IMovementState_GetCCRotation(void* source, void* record);
 
 // Lets the object's source (+0x10) fill the record's part at +0x30, completes the record with IMovementState_GetCCRotation and sets
 // its float at +0x3C to 1.
-void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* record)
+void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* arRetXForm)
 {
-    (*reinterpret_cast<Source**>(object + 0x10))->Fill(reinterpret_cast<char*>(record) + 0x30);
-    IMovementState_GetCCRotation(*reinterpret_cast<Source**>(object + 0x10), record);
-    record->m_fScale = 1.0f;
+    (*reinterpret_cast<Source**>(object + 0x10))->Fill(reinterpret_cast<char*>(arRetXForm) + 0x30);
+    IMovementState_GetCCRotation(*reinterpret_cast<Source**>(object + 0x10), arRetXForm);
+    arRetXForm->m_fScale = 1.0f;
 }
 }   // namespace ns_MovementStateTweener_MakeActorCCXform
 
@@ -868,11 +868,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementStateTweener(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementStateTweener(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementStateTweener;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementStateTweener
@@ -889,14 +889,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementStateTweener_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementStateTweener_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementStateTweener;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementStateTweener_vftable;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementStateTweener_ctor

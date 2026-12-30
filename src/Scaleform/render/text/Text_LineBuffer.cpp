@@ -1449,12 +1449,12 @@ struct TextLineAllocator
 };
 
 // Destroys the block, then returns it to the allocator.
-void TextLineAllocator::Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void* block)
+void TextLineAllocator::Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void* ptr)
 {
-    if (block)
+    if (ptr)
     {
-        Scaleform_Render_Text_LineBuffer_Line_Release(block);
-        Scaleform_Memory_pGlobalHeap->Free(block);
+        Scaleform_Render_Text_LineBuffer_Line_Release(ptr);
+        Scaleform_Memory_pGlobalHeap->Free(ptr);
     }
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine
@@ -1498,15 +1498,15 @@ struct LineBuffer
     uint8_t unk44;
 };
 
-extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(LineBuffer* self, uint32_t index)
+extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(LineBuffer* self, uint32_t lineIdx)
 {
-    if (index >= self->unk08)
+    if (lineIdx >= self->unk08)
     {
         return 0;
     }
 
     uint64_t* array = (uint64_t*)self->unk00;
-    uint64_t value = array[index];
+    uint64_t value = array[lineIdx];
     self->unk44 |= 1;
     return value;
 }
@@ -2000,7 +2000,7 @@ struct Buffer
 extern "C" void Scaleform_ArrayData_Resize_LineBuffer(Buffer* object, uint64_t count);
 extern "C" void memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_InsertAt_LineBuffer(Buffer* object, uint64_t index, void* const& source)
+void Scaleform_ArrayBase_InsertAt_LineBuffer(Buffer* object, uint64_t index, void* const& val)
 {
     Scaleform_ArrayData_Resize_LineBuffer(object, object->count + 1);
     uint64_t count = object->count;
@@ -2011,7 +2011,7 @@ void Scaleform_ArrayBase_InsertAt_LineBuffer(Buffer* object, uint64_t index, voi
     }
     void** slot = &object->items[index];
     if (slot != NULL)
-        *slot = source;
+        *slot = val;
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_LineBuffer
 
@@ -2157,14 +2157,14 @@ struct LineBuffer
     int IsLineVisible(uint32_t index, float offset) const;
 };
 
-int LineBuffer::IsLineVisible(uint32_t index, float offset) const
+int LineBuffer::IsLineVisible(uint32_t lineIndex, float yOffset) const
 {
-    const TextLine* line = lines[index];
-    if (index == firstVisibleLine)
-        return static_cast<float>(line->GetOffsetY()) + offset <= visibleRect.bottom - visibleRect.top + real_41a00000;
-    if (index > firstVisibleLine)
+    const TextLine* line = lines[lineIndex];
+    if (lineIndex == firstVisibleLine)
+        return static_cast<float>(line->GetOffsetY()) + yOffset <= visibleRect.bottom - visibleRect.top + real_41a00000;
+    if (lineIndex > firstVisibleLine)
     {
-        if (static_cast<float>(line->GetOffsetY() + line->GetHeight()) + offset <= visibleRect.bottom - visibleRect.top + real_41a00000)
+        if (static_cast<float>(line->GetOffsetY() + line->GetHeight()) + yOffset <= visibleRect.bottom - visibleRect.top + real_41a00000)
             return 1;
     }
     return 0;
@@ -3093,10 +3093,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x1423eb5f0
-void LineBuffer::RemoveLines(unsigned index, unsigned count)
+void LineBuffer::RemoveLines(unsigned lineIdx, unsigned num)
 {
-    Iterator line(this, index);
-    for (unsigned i = 0; i < count && !line.IsFinished(); ++i) {
+    Iterator line(this, lineIdx);
+    for (unsigned i = 0; i < num && !line.IsFinished(); ++i) {
         Line* entry = *line;
         if (entry) {
             entry->Release();
@@ -3104,7 +3104,7 @@ void LineBuffer::RemoveLines(unsigned index, unsigned count)
         }
         ++line;
     }
-    Lines.RemoveMultipleAt(index, count);
+    Lines.RemoveMultipleAt(lineIdx, num);
 }
 }}}
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_RemoveLines
@@ -3338,19 +3338,19 @@ struct GlyphInserter
 void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(GlyphEntry*, unsigned int, FormatDataEntry*);
 
 // Scaleform::Render::Text::LineBuffer::GlyphInserter::ResetTo  // src: PDB 1.10.155
-void GlyphInserter::ResetTo(const GlyphInserter* other)
+void GlyphInserter::ResetTo(const GlyphInserter* savedPos)
 {
-    if (other->GlyphIndex < GlyphIndex && GlyphsCount > 0)
+    if (savedPos->GlyphIndex < GlyphIndex && GlyphsCount > 0)
     {
-        Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(&other->pGlyphs[other->GlyphIndex],
-                      GlyphIndex - other->GlyphIndex,
-                      other->pNextFormatData + other->FormatDataIndex);
+        Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(&savedPos->pGlyphs[savedPos->GlyphIndex],
+                      GlyphIndex - savedPos->GlyphIndex,
+                      savedPos->pNextFormatData + savedPos->FormatDataIndex);
     }
-    pGlyphs = other->pGlyphs;
-    pNextFormatData = other->pNextFormatData;
-    GlyphIndex = other->GlyphIndex;
-    GlyphsCount = other->GlyphsCount;
-    FormatDataIndex = other->FormatDataIndex;
+    pGlyphs = savedPos->pGlyphs;
+    pNextFormatData = savedPos->pNextFormatData;
+    GlyphIndex = savedPos->GlyphIndex;
+    GlyphsCount = savedPos->GlyphsCount;
+    FormatDataIndex = savedPos->FormatDataIndex;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ResetTo
 
@@ -3395,19 +3395,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_LineBuffer(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_LineBuffer(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_LineBuffer(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_LineBuffer(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -3470,9 +3470,9 @@ struct Value
     uint64_t elements[8];
 };
 
-void Scaleform_Render_TextLayout_Builder_SetParam(Value* destination, const Value* source)
+void Scaleform_Render_TextLayout_Builder_SetParam(Value* destination, const Value* p)
 {
-    *destination = *source;
+    *destination = *p;
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_SetParam
 

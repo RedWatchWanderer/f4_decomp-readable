@@ -24,9 +24,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool FastTravelCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool FastTravelCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -47,10 +47,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool FastTravelCommand_lambda_4b841932_operator_call(void* context, Entry** item)
+bool FastTravelCommand_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -88,9 +88,9 @@ void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // 
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value
 
 // src: reasoned name (one instance of a template). Stores the value of the source's first entry.
-void FastTravelCommand_Init(FastTravelCommand* record, void* source)
+void FastTravelCommand_Init(FastTravelCommand* record, void* arParams)
 {
-    record->uiMarkerId = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
+    record->uiMarkerId = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(arParams, 0));
 }
 }   // namespace ns_FastTravelCommand_Init
 
@@ -135,22 +135,22 @@ PipboyCommandResult const * FastTravelCommand::DoValidate() const
     uint8_t *this_00;
     uint8_t *v2;
     char *v3;
-    struct { char *f0; uint32_t f1; } m_s18;
+    struct { char *f0; uint32_t f1; } fastTravelFailureMessage;
 
     v2 = (uint8_t *)0x0;
-    m_s18.f0 = (char *)0x0;
-    m_s18.f1 = 0;
+    fastTravelFailureMessage.f0 = (char *)0x0;
+    fastTravelFailureMessage.f1 = 0;
     v1 = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
     if (!v1) {
-        ((BSString *)((uint8_t *)&m_s18.f0))->Set((char const *)((char *)(sNoFastTravelSurvivalMode_uValue_str)), 0);
+        ((BSString *)((uint8_t *)&fastTravelFailureMessage.f0))->Set((char const *)((char *)(sNoFastTravelSurvivalMode_uValue_str)), 0);
     }
     else {
-        v1 = PlayerCharacter_CanFastTravel(pPlayer_2,*(uint32_t *)(self + 0x28), (uint8_t *)&m_s18.f0);
+        v1 = PlayerCharacter_CanFastTravel(pPlayer_2,*(uint32_t *)(self + 0x28), (uint8_t *)&fastTravelFailureMessage.f0);
         if (v1) goto LAB;
     }
     v3 = "";
-    if (m_s18.f0 != (char *)0x0) {
-        v3 = m_s18.f0;
+    if (fastTravelFailureMessage.f0 != (char *)0x0) {
+        v3 = fastTravelFailureMessage.f0;
     }
     SendHUDMessage::ShowHUDMessage((char const *)(v3), (char const *)((char *)0x0), true, true);
 LAB:
@@ -159,10 +159,10 @@ LAB:
     }
     this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
     if (this_00 != (uint8_t *)0x0) {
-        v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),v1,v1, (uint8_t *)&m_s18.f0);
+        v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),v1,v1, (uint8_t *)&fastTravelFailureMessage.f0);
     }
-    v3 = m_s18.f0;
-    if (m_s18.f0 != (char *)0x0) {
+    v3 = fastTravelFailureMessage.f0;
+    if (fastTravelFailureMessage.f0 != (char *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
@@ -199,9 +199,9 @@ void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // 
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value
 
 // src: reasoned name (one instance of a template). Stores the value of the source's first entry.
-void CheckHardcoreFastTravelCommand_Init(CheckHardcoreFastTravelCommand* record, void* source)
+void CheckHardcoreFastTravelCommand_Init(CheckHardcoreFastTravelCommand* record, void* arParams)
 {
-    record->uiMarkerId = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
+    record->uiMarkerId = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(arParams, 0));
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_Init
 
@@ -215,9 +215,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool FastTravelCommand_lambda_b2a66d3b_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool FastTravelCommand_lambda_b2a66d3b_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -235,9 +235,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool FastTravelCommand_lambda_1aaebbe9_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool FastTravelCommand_lambda_1aaebbe9_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -251,9 +251,9 @@ namespace ns_FastTravelCommand_lambda_bc991f82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool FastTravelCommand_lambda_bc991f82_operator_call(void*, void** handle)
+bool FastTravelCommand_lambda_bc991f82_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FastTravelCommand_lambda_bc991f82_operator_call
@@ -264,8 +264,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool FastTravelCommand_lambda_bc991f82_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool FastTravelCommand_lambda_bc991f82_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FastTravelCommand_lambda_bc991f82_helper_func_cdecl
@@ -277,10 +277,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FastTravelCommand_lambda_c4d82778_operator_call(void* context, ManagedObject* const& object)
+bool FastTravelCommand_lambda_c4d82778_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -297,10 +297,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FastTravelCommand_lambda_c4d82778_helper_func_cdecl(ManagedObject* const& object)
+bool FastTravelCommand_lambda_c4d82778_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

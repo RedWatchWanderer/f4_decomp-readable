@@ -8,22 +8,22 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, int* p
 int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned long dwError);
 
 // src: reasoned name (nvapi secure-load helpers: is the file signed, optionally by NVIDIA?)
-int VerifySignature(const wchar_t* pszFileName, int bRequireNvidiaSigner)
+int VerifySignature(const wchar_t* filePath, int checkForNvidiaSignature)
 {
-    int ret;
-    int nvSigned;
+    int bSignatureVerified;
+    int bSignedByNvidia;
 
-    nvSigned = 0;
-    ret = 0;
+    bSignedByNvidia = 0;
+    bSignatureVerified = 0;
 
-    ret = nvVerifyFileSignatureW(pszFileName, bRequireNvidiaSigner ? &nvSigned : 0);
-    if (ret && bRequireNvidiaSigner && !nvSigned)
+    bSignatureVerified = nvVerifyFileSignatureW(filePath, checkForNvidiaSignature ? &bSignedByNvidia : 0);
+    if (bSignatureVerified && checkForNvidiaSignature && !bSignedByNvidia)
     {
         SetLastError(0x80092009);
-        ret = 0;
+        bSignatureVerified = 0;
     }
 
-    if (!ret && !OverrideSignatureVerificationFailure(pszFileName, GetLastError()))
+    if (!bSignatureVerified && !OverrideSignatureVerificationFailure(filePath, GetLastError()))
     {
         return 0;
     }

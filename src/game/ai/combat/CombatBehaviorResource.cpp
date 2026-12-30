@@ -36,10 +36,10 @@ namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorResource_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorResource_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call
@@ -51,10 +51,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorResource_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorResource_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -487,9 +487,9 @@ struct CombatBehaviorResource
 
 void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* queue, ScriptThread* activeThread);
 
-bool CombatBehaviorResource::CombatBehaviorResource_ResetResource(ScriptRequest* request)
+bool CombatBehaviorResource::CombatBehaviorResource_ResetResource(ScriptRequest* apThread)
 {
-    pending.Push(request);
+    pending.Push(apThread);
     bool wasIdle = InterruptedThreadStack_iSize == 0;
     CombatBehaviorResource_ClearOwner(this, pOwner);
     return wasIdle;
@@ -661,15 +661,15 @@ namespace ns_CombatBehaviorResource_SetOwner {
 extern "C" bool CombatBehaviorThread_CheckParent(void* self, void* arg);
 
 
-extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource* self, CombatBehaviorThread* arg)
+extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource* self, CombatBehaviorThread* apThread)
 {
     void* existing = self->pOwner;
     if (existing != nullptr) {
-        if (CombatBehaviorThread_CheckParent(arg, existing)) {
+        if (CombatBehaviorThread_CheckParent(apThread, existing)) {
             return;
         }
     }
-    self->pOwner = arg;
+    self->pOwner = apThread;
 }
 }   // namespace ns_CombatBehaviorResource_SetOwner
 
@@ -705,9 +705,9 @@ struct CombatBehaviorResource
     void CombatBehaviorResource_ClearOwner(CombatBehaviorThread* item);
 };
 
-void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(CombatBehaviorThread* item)
+void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(CombatBehaviorThread* apThread)
 {
-    if (item == pOwner)
+    if (apThread == pOwner)
     {
         pOwner = 0;
         if (!entries.empty())
@@ -1357,22 +1357,22 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorAcquireResource_SaveGame(CombatBehaviorAcquireResource* self, BGSSaveFormBuffer* dst)
+extern "C" void CombatBehaviorAcquireResource_SaveGame(CombatBehaviorAcquireResource* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     void* r = BSFixedString_QString(reinterpret_cast<uint8_t*>(self->spResource) + 0x18);
-    BGSSaveGameBuffer_SaveString(dst, r, 0);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, r, 0);
 
-    uint32_t idx = dst->iBufferPosition + 4;
+    uint32_t idx = apSaveGameBuffer->iBufferPosition + 4;
     uint32_t v = self->uiPriority;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = v;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = v;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    CombatFlagsT_int_SaveGame(&self->Flags, dst);
+    CombatFlagsT_int_SaveGame(&self->Flags, apSaveGameBuffer);
     if (self->Flags & 0x80000000U) {
-        CombatBehaviorThread_Save(dst, self->pChildThread);
+        CombatBehaviorThread_Save(apSaveGameBuffer, self->pChildThread);
     }
 }
 }   // namespace ns_CombatBehaviorAcquireResource_SaveGame
@@ -1444,10 +1444,10 @@ struct CombatBehaviorResetResource
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void BGSSaveGameBuffer_SaveString(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatBehaviorResetResource::SaveGame(unsigned __int64 auiArg1)
+void CombatBehaviorResetResource::SaveGame(unsigned __int64 apSaveGameBuffer)
 {
 	unsigned __int64 string = BSFixedString_QString(spResource + 0x18);
-	BGSSaveGameBuffer_SaveString(auiArg1, string, 0);
+	BGSSaveGameBuffer_SaveString(apSaveGameBuffer, string, 0);
 }
 }   // namespace ns_CombatBehaviorResetResource_SaveGame
 
@@ -1477,13 +1477,13 @@ struct CombatBehaviorChangeResourcePriority {
 };
 
 // Initialises the reference and binds it to the named variable of the running behavior thread.
-CombatBehaviorChangeResourcePriority* CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_ctor(const VariableKey& key, uint32_t variableType)
+CombatBehaviorChangeResourcePriority* CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_ctor(const VariableKey& arResourceID, uint32_t auiPriority)
 {
     void** slot = &spResource;
     *slot = 0;
-    uiPriority = variableType;
+    uiPriority = auiPriority;
     uiPreviousPriority = 0;
-    CombatBehaviorController_pCurrentThread->GetTable()->CombatBehaviorController_GetResource(key, this);
+    CombatBehaviorController_pCurrentThread->GetTable()->CombatBehaviorController_GetResource(arResourceID, this);
     return this;
 }
 }   // namespace ns_CombatBehaviorChangeResourcePriority_ctor
@@ -1579,21 +1579,21 @@ struct CombatBehaviorChangeResourcePriority
     void CombatBehaviorChangeResourcePriority_SaveGame(BGSSaveFormBuffer* writer);
 };
 
-void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_SaveGame(BGSSaveFormBuffer* writer)
+void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(owner->name), 0);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(owner->name), 0);
     uint32_t a = uiPriority;
-    uint32_t newSize = writer->iBufferPosition + 4;
-    if (newSize > writer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->Buffer + writer->iBufferPosition) = a;
-    writer->iBufferPosition = newSize;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
+    if (newSize > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
+    *(uint32_t*)(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = a;
+    apSaveGameBuffer->iBufferPosition = newSize;
     uint32_t b = uiPreviousPriority;
     newSize += 4;
-    if (newSize > writer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->Buffer + writer->iBufferPosition) = b;
-    writer->iBufferPosition = newSize;
+    if (newSize > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
+    *(uint32_t*)(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = b;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatBehaviorChangeResourcePriority_SaveGame
 
@@ -1620,15 +1620,15 @@ struct CombatBehaviorChangeResourcePriority {
     float uiPreviousPriority;
 };
 
-void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* stream)
+void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* apLoadGameBuffer)
 {
-    BSFixedString key;
-    BSFixedString_ctor(&key);
-    BGSLoadGameBuffer_LoadStringA_BSFixedString(stream, &key);
-    CombatBehaviorController_GetResource(CombatBehaviorController_pCurrentThread->handler, &key, this);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &uiPriority, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &uiPreviousPriority, 4, 4);
-    BSFixedString_dtor(&key);
+    BSFixedString resourceID;
+    BSFixedString_ctor(&resourceID);
+    BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &resourceID);
+    CombatBehaviorController_GetResource(CombatBehaviorController_pCurrentThread->handler, &resourceID, this);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiPriority, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiPreviousPriority, 4, 4);
+    BSFixedString_dtor(&resourceID);
 }
 }   // namespace ns_CombatBehaviorChangeResourcePriority_LoadGame
 
@@ -1637,10 +1637,10 @@ namespace ns_CombatBehaviorResource_lambda_de2ae3fa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorResource_lambda_de2ae3fa_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorResource_lambda_de2ae3fa_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorResource_lambda_de2ae3fa_operator_call
@@ -1650,10 +1650,10 @@ namespace ns_CombatBehaviorResource_lambda_e9ba6685_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorResource_lambda_e9ba6685_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorResource_lambda_e9ba6685_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorResource_lambda_e9ba6685_operator_call
@@ -1664,9 +1664,9 @@ namespace ns_CombatBehaviorResource_lambda_b6ee7851_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatBehaviorResource_lambda_b6ee7851_operator_call(void*, void** handle)
+bool CombatBehaviorResource_lambda_b6ee7851_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorResource_lambda_b6ee7851_operator_call
@@ -1676,9 +1676,9 @@ namespace ns_CombatBehaviorResource_lambda_b6ee7851_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatBehaviorResource_lambda_b6ee7851_helper_func_cdecl(void* entry)
+bool CombatBehaviorResource_lambda_b6ee7851_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorResource_lambda_b6ee7851_helper_func_cdecl
@@ -1690,10 +1690,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorResource_lambda_7ab95d23_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorResource_lambda_7ab95d23_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1710,10 +1710,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorResource_lambda_7ab95d23_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorResource_lambda_7ab95d23_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1930,22 +1930,22 @@ struct Arr {
     BSTArrayBase base;
 };
 
-bool RemoveFirstEqual_CombatBehaviorThread(Arr* arr, const uint64_t* key) {
-    uint32_t size = arr->base.size;
+bool RemoveFirstEqual_CombatBehaviorThread(Arr* arArray, const uint64_t* arValue) {
+    uint32_t size = arArray->base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (*key == arr->data[i].b) {
+        if (*arValue == arArray->data[i].b) {
             idx = (int32_t)i;
         }
     }
     if (idx != -1) {
-        if (arr->base.size == 1) {
-            if (arr->data) {
-                arr->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->data) {
+                arArray->base.size = 0;
             }
         } else {
-            arr->base.MoveItems(arr->data, (uint32_t)idx, (uint32_t)idx + 1, arr->base.size - (uint32_t)idx - 1, sizeof(Entry));
-            arr->base.size--;
+            arArray->base.MoveItems(arArray->data, (uint32_t)idx, (uint32_t)idx + 1, arArray->base.size - (uint32_t)idx - 1, sizeof(Entry));
+            arArray->base.size--;
         }
     }
     return idx != -1;
@@ -1961,11 +1961,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_CombatBehaviorThread(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_Insert_CombatBehaviorThread(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_CombatBehaviorThread(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_CombatBehaviorThread(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_CombatBehaviorThread(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_CombatBehaviorThread(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_Insert_CombatBehaviorThread(entries, index, entry);
+        BSTArray_Insert_CombatBehaviorThread(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_CombatBehaviorThread
@@ -2085,10 +2085,10 @@ struct BSTTupleUintCombatBehaviorThreadArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUintCombatBehaviorThreadArray::Clear(bool freeMemory)
+void BSTTupleUintCombatBehaviorThreadArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2113,18 +2113,18 @@ struct HeapPointerArray : BSTArrayHeapAllocator
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
                    uint32_t capacity, uint32_t position, uint32_t itemSize);
 
-bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t position, const Item16* value)
+bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t aiIndex, const Item16* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     bool inserted = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
-                                  array->capacity, position, sizeof(Item16));
+                                  array->capacity, aiIndex, sizeof(Item16));
     if (inserted)
     {
-        Item16* slot = static_cast<Item16*>(array->data) + position;
+        Item16* slot = static_cast<Item16*>(array->data) + aiIndex;
         if (slot != 0)
         {
-            slot->unk00 = value->unk00;
-            slot->unk08 = value->unk08;
+            slot->unk00 = aValue->unk00;
+            slot->unk08 = aValue->unk08;
         }
     }
     return inserted;
@@ -2142,12 +2142,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_CombatBehaviorThread(uint32_t count)
+void Array::BSTArray_InsertUninitialized_CombatBehaviorThread(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 16);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_CombatBehaviorThread
 
@@ -2161,9 +2161,9 @@ struct BSTTupleUintCombatBehaviorThreadArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintCombatBehaviorThreadArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTTupleUintCombatBehaviorThreadArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<uint,CombatBehaviorThread*>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<uint,CombatBehaviorThread*>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_CombatBehaviorThread
 
@@ -2202,24 +2202,24 @@ struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSTTupleBGSKeywordBoolArray::BSTArray_SetSize_CombatBehaviorThread(uint32_t newSize)
+bool BSTTupleBGSKeywordBoolArray::BSTArray_SetSize_CombatBehaviorThread(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

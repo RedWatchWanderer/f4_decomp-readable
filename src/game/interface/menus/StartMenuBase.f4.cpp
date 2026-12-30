@@ -506,8 +506,8 @@ UI_MESSAGE_RESULTS StartMenuBase::ProcessMessage(UIMessage& arMessage)
     switch (arMessage.eType) {
     case kMessage_Show: {
         InitMainList();
-        Scaleform::GFx::Value args[2] = { "1.10.163.0", iUpdateESMVersion_uValue_str };
-        menuObj.Invoke("SetVersionText", 0, args, 2);
+        Scaleform::GFx::Value paramList[2] = { "1.10.163.0", iUpdateESMVersion_uValue_str };
+        menuObj.Invoke("SetVersionText", 0, paramList, 2);
         break;
     }
     case kMessage_ScaleformEvent:
@@ -904,11 +904,11 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
     switch (static_cast<int>(reinterpret_cast<intptr_t>(params.pUserData))) {
     case 4: {
         SaveLoadPanelObj = params.pArgs[0];
-        Scaleform::GFx::Value args[2] = {
+        Scaleform::GFx::Value paramList[2] = {
             Scaleform::GFx::Value(uScreenshotSlowDelayTimer.uValue.u),
             Scaleform::GFx::Value(uScreenshotFastDelayTimer.uValue.u)
         };
-        SaveLoadPanelObj.Invoke("ConfigureScreenshotDelayTimer", 0, args, 2);
+        SaveLoadPanelObj.Invoke("ConfigureScreenshotDelayTimer", 0, paramList, 2);
         break;
     }
     case 12:

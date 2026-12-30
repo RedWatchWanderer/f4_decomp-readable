@@ -32,9 +32,9 @@ struct NiPSysAirFieldModifier
 
 bool NiPSysFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* other);
 
-bool NiPSysAirFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* other)
+bool NiPSysAirFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* pkObject)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
+	return NiPSysFieldModifier_IsEqual(self, pkObject) && pkObject->m_kDirection_x == self->m_kDirection_x && pkObject->m_kDirection_y == self->m_kDirection_y && pkObject->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysAirFieldModifier_IsEqual
 

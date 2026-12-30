@@ -129,15 +129,15 @@ struct ContextData {
 };
 
 // Spawns a temporary workshop placement reference 1000 units below the look point and stores its handle.
-void InitializePlacementReference(const ContextData& arContext, TESBoundObject& arObject)
+void InitializePlacementReference(const ContextData& arContext, TESBoundObject& arBaseObject)
 {
-    NiPoint3 kPos = (arObject.GetBoundXYSize() > 0.0f)
-        ? (arContext.kLookPos + arContext.kLookDir * arObject.GetBoundXYSize())
+    NiPoint3 kPos = (arBaseObject.GetBoundXYSize() > 0.0f)
+        ? (arContext.kLookPos + arContext.kLookDir * arBaseObject.GetBoundXYSize())
         : (arContext.kLookPos + arContext.kLookDir * Workshop_PlacementItemTranslLS_y);
     kPos.z -= 1000.0f;
 
-    NEW_REFR_DATA kData(kPos, NiPoint3_ZERO, &arObject, arContext.pCell, arContext.pWorldSpace);
-    Workshop_hPlacementItem = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(kData);
+    NEW_REFR_DATA refData(kPos, NiPoint3_ZERO, &arBaseObject, arContext.pCell, arContext.pWorldSpace);
+    Workshop_hPlacementItem = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
 }
 
 } // namespace Workshop

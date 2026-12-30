@@ -74,11 +74,11 @@ struct BSScaleformFileOpener
 
 extern __declspec(thread) int etMemContextS;
 
-void BSScaleformFileOpener_OpenFile(BSScaleformFileOpener* apArg1, void* apArg2, int apArg3, int apArg4)
+void BSScaleformFileOpener_OpenFile(BSScaleformFileOpener* apArg1, void* purl, int flags, int mode)
 {
     int value = etMemContextS;
     etMemContextS = 0x43;
-    apArg1->OpenFileEx(apArg2, 0, apArg3, apArg4);
+    apArg1->OpenFileEx(purl, 0, flags, mode);
     etMemContextS = value;
 }
 }   // namespace ns_BSScaleformFileOpener_OpenFile
@@ -164,11 +164,11 @@ extern __declspec(thread) int etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
 void BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(void*, int);
 
-void BSScaleformFileOpener_FlushReleases(bool apArg1)
+void BSScaleformFileOpener_FlushReleases(bool abAllBuckets)
 {
     int value = etMemContextS;
     etMemContextS = 0x43;
-    BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(BSTSingletonSDMBase_pinstanceS_ScaleformFile, apArg1);
+    BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(BSTSingletonSDMBase_pinstanceS_ScaleformFile, abAllBuckets);
     etMemContextS = value;
 }
 }   // namespace ns_BSScaleformFileOpener_FlushReleases
@@ -200,9 +200,9 @@ struct AllocationContextScope
 // Unregisters the Scaleform file database and flushes its pending entry queue.
 void BSScaleformFileOpener_KillSDM()
 {
-    IEntryDB* removedDatabase;
-    BSResource_UnregisterDBExtension(GFXExt_uiExt, removedDatabase);
-    BSResource_UnregisterDBExtension(SWFExt_uiExt, removedDatabase);
+    IEntryDB* pDB;
+    BSResource_UnregisterDBExtension(GFXExt_uiExt, pDB);
+    BSResource_UnregisterDBExtension(SWFExt_uiExt, pDB);
 
     AllocationContextScope scope;
     scope.Enter(0x43);
@@ -1173,24 +1173,24 @@ struct RBNode {
     }
 };
 
-bool target(RBNode** root, RBNode** curPtr, RBNode** parentPtr, RBNode* gp) {
-    RBNode* uncle = gp->right;
+bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* apGrandparent) {
+    RBNode* uncle = apGrandparent->right;
     if (uncle && uncle->isRed()) {
-        (*parentPtr)->setBlack();
+        (*apParent)->setBlack();
         uncle->setBlack();
-        RBNode* ggp = gp->parent();
-        *parentPtr = ggp;
+        RBNode* ggp = apGrandparent->parent();
+        *apParent = ggp;
         if (!ggp) {
             return true;
         }
-        *curPtr = gp;
-        gp->setRed();
-        return (*parentPtr)->isBlack();
+        *apNode = apGrandparent;
+        apGrandparent->setRed();
+        return (*apParent)->isBlack();
     }
 
-    RBNode* p = *parentPtr;
+    RBNode* p = *apParent;
     RBNode* r = p->right;
-    if (*curPtr == r) {
+    if (*apNode == r) {
         RBNode* rl = r->left;
         RBNode* pParent = p->parent();
         r->left = p;
@@ -1200,34 +1200,34 @@ bool target(RBNode** root, RBNode** curPtr, RBNode** parentPtr, RBNode* gp) {
             rl->setParent(p);
         }
         if (!pParent) {
-            *root = r;
+            *arpTreeRoot = r;
         } else if (pParent->left == p) {
             pParent->left = r;
         } else {
             pParent->right = r;
         }
         r->setParent(pParent);
-        RBNode* oldCur = *curPtr;
-        RBNode* oldPar = *parentPtr;
-        *parentPtr = oldCur;
-        *curPtr = oldPar;
+        RBNode* oldCur = *apNode;
+        RBNode* oldPar = *apParent;
+        *apParent = oldCur;
+        *apNode = oldPar;
     }
 
-    (*parentPtr)->setBlack();
-    uint64_t rawGgp = gp->parentAndColor & ~1ULL;
-    gp->parentAndColor = rawGgp;
-    RBNode* gpLeft = gp->left;
+    (*apParent)->setBlack();
+    uint64_t rawGgp = apGrandparent->parentAndColor & ~1ULL;
+    apGrandparent->parentAndColor = rawGgp;
+    RBNode* gpLeft = apGrandparent->left;
     RBNode* gpLeftRight = gpLeft->right;
-    gpLeft->right = gp;
-    gp->setParent(gpLeft);
+    gpLeft->right = apGrandparent;
+    apGrandparent->setParent(gpLeft);
     RBNode* ggp = (RBNode*)(rawGgp & ~1ULL);
-    gp->left = gpLeftRight;
+    apGrandparent->left = gpLeftRight;
     if (gpLeftRight) {
-        gpLeftRight->setParent(gp);
+        gpLeftRight->setParent(apGrandparent);
     }
     if (!ggp) {
-        *root = gpLeft;
-    } else if (ggp->right == gp) {
+        *arpTreeRoot = gpLeft;
+    } else if (ggp->right == apGrandparent) {
         ggp->right = gpLeft;
     } else {
         ggp->left = gpLeft;
@@ -1271,24 +1271,24 @@ struct RBNode {
     }
 };
 
-bool target(RBNode** root, RBNode** curPtr, RBNode** parentPtr, RBNode* gp) {
-    RBNode* uncle = gp->left;
+bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* apGrandparent) {
+    RBNode* uncle = apGrandparent->left;
     if (uncle && uncle->isRed()) {
-        (*parentPtr)->setBlack();
+        (*apParent)->setBlack();
         uncle->setBlack();
-        RBNode* ggp = gp->parent();
-        *parentPtr = ggp;
+        RBNode* ggp = apGrandparent->parent();
+        *apParent = ggp;
         if (!ggp) {
             return true;
         }
-        *curPtr = gp;
-        gp->setRed();
-        return (*parentPtr)->isBlack();
+        *apNode = apGrandparent;
+        apGrandparent->setRed();
+        return (*apParent)->isBlack();
     }
 
-    RBNode* p = *parentPtr;
+    RBNode* p = *apParent;
     RBNode* l = p->left;
-    if (*curPtr == l) {
+    if (*apNode == l) {
         RBNode* lr = l->right;
         RBNode* pParent = p->parent();
         l->right = p;
@@ -1298,34 +1298,34 @@ bool target(RBNode** root, RBNode** curPtr, RBNode** parentPtr, RBNode* gp) {
             lr->setParent(p);
         }
         if (!pParent) {
-            *root = l;
+            *arpTreeRoot = l;
         } else if (pParent->right == p) {
             pParent->right = l;
         } else {
             pParent->left = l;
         }
         l->setParent(pParent);
-        RBNode* oldCur = *curPtr;
-        RBNode* oldPar = *parentPtr;
-        *parentPtr = oldCur;
-        *curPtr = oldPar;
+        RBNode* oldCur = *apNode;
+        RBNode* oldPar = *apParent;
+        *apParent = oldCur;
+        *apNode = oldPar;
     }
 
-    (*parentPtr)->setBlack();
-    uint64_t rawGgp = gp->parentAndColor & ~1ULL;
-    gp->parentAndColor = rawGgp;
-    RBNode* gpRight = gp->right;
+    (*apParent)->setBlack();
+    uint64_t rawGgp = apGrandparent->parentAndColor & ~1ULL;
+    apGrandparent->parentAndColor = rawGgp;
+    RBNode* gpRight = apGrandparent->right;
     RBNode* gpRightLeft = gpRight->left;
-    gpRight->left = gp;
-    gp->setParent(gpRight);
+    gpRight->left = apGrandparent;
+    apGrandparent->setParent(gpRight);
     RBNode* ggp = (RBNode*)(rawGgp & ~1ULL);
-    gp->right = gpRightLeft;
+    apGrandparent->right = gpRightLeft;
     if (gpRightLeft) {
-        gpRightLeft->setParent(gp);
+        gpRightLeft->setParent(apGrandparent);
     }
     if (!ggp) {
-        *root = gpRight;
-    } else if (ggp->left == gp) {
+        *arpTreeRoot = gpRight;
+    } else if (ggp->left == apGrandparent) {
         ggp->left = gpRight;
     } else {
         ggp->right = gpRight;
@@ -1363,19 +1363,19 @@ struct Tree
 	void BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(TreeNode* a_node);
 };
 
-void Tree::BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(TreeNode* a_node)
+void Tree::BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(TreeNode* apNode)
 {
-	TreeNode* pivot = a_node->left;
-	TreeNode* parent = a_node->GetParent();
+	TreeNode* pivot = apNode->left;
+	TreeNode* parent = apNode->GetParent();
 	TreeNode* inner = pivot->right;
-	pivot->right = a_node;
-	a_node->SetParent(pivot);
-	a_node->left = inner;
+	pivot->right = apNode;
+	apNode->SetParent(pivot);
+	apNode->left = inner;
 	if (inner)
-		inner->SetParent(a_node);
+		inner->SetParent(apNode);
 	if (!parent)
 		root = pivot;
-	else if (parent->right == a_node)
+	else if (parent->right == apNode)
 		parent->right = pivot;
 	else
 		parent->left = pivot;
@@ -1783,10 +1783,10 @@ struct FileData
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-FileData* ScaleformFile_FileData_ctor(FileData* apArg1, unsigned int apArg2, void* apArg3)
+FileData* ScaleformFile_FileData_ctor(FileData* apArg1, unsigned int auiFileSize, void* arTextName)
 {
-    apArg1->m0 = apArg2;
-    BSFixedString_ctor_2(&apArg1->m8, apArg3, apArg3);
+    apArg1->m0 = auiFileSize;
+    BSFixedString_ctor_2(&apArg1->m8, arTextName, arTextName);
     return apArg1;
 }
 }   // namespace ns_ScaleformFile_FileData_ctor
@@ -2263,12 +2263,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void ScaleformFile_FileData_operator_new(int64_t argument1,uint32_t argument2)
+void ScaleformFile_FileData_operator_new(int64_t auiObjectSize,uint32_t auiBufferSize)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(argument1 + (uint64_t)argument2), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(auiObjectSize + (uint64_t)auiBufferSize), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_ScaleformFile_FileData_operator_new
@@ -2414,10 +2414,10 @@ struct Object2
 
 void BSFixedString_operator_assign(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_ScaleformFile(Object2* apArg1, Object* apArg2)
+void* BSResource_EntryDBTraits_CArgs_operator_assign_ScaleformFile(Object2* apArg1, Object* arRhs)
 {
-    BSFixedString_operator_assign(apArg1, apArg2);
-    BSFixedString_operator_assign(&apArg1->m8, &apArg2->m8);
+    BSFixedString_operator_assign(apArg1, arRhs);
+    BSFixedString_operator_assign(&apArg1->m8, &arRhs->m8);
     return apArg1;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_ScaleformFile
@@ -2889,9 +2889,9 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arg) {
+void Lock::WithReadLock(void* arID) {
     LockRead();
-    BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(this, arg);
+    BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(this, arID);
     _InterlockedDecrement(&lock.v);
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_ScaleformFile
@@ -2918,13 +2918,13 @@ extern Entry BSResource_REntryCache_deadbeef_ScaleformFile;
 
 Entry** BSResource_REntryCache_Search_ScaleformFile(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(void* a_map, const ID* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(void* a_map, const ID* arID)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_ScaleformFile(a_map, a_key, &BSResource_REntryCache_deadbeef_ScaleformFile);
+    Entry** slot = BSResource_REntryCache_Search_ScaleformFile(a_map, arID, &BSResource_REntryCache_deadbeef_ScaleformFile);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_ScaleformFile && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_ScaleformFile && entry->key == *arID) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -3029,10 +3029,10 @@ struct BSSafeSleep
 	}
 };
 
-void BSResource_REntryCache_AcquireWriteCtrl_ScaleformFile(Ctrl* apCtrl, BSSafeSleep& arSleep)
+void BSResource_REntryCache_AcquireWriteCtrl_ScaleformFile(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
-		arSleep.Wait();
+		arSleeper.Wait();
 	_mm_mfence();
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_ScaleformFile
@@ -3430,23 +3430,23 @@ struct ChunkQueue {
 
 // Clears all active arena entries and either returns pages to free list or frees them.
 // src: PC_PDB_2019 0x142117620
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[128]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -3548,7 +3548,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_ScaleformFile(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_ScaleformFile(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 128)
@@ -3565,7 +3565,7 @@ void SlotPool::BSTObjectArena_ClearFront_ScaleformFile(bool releaseBlock)
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -3937,8 +3937,8 @@ typedef BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData*, SFTr
 
 // src: PC_PDB_2019 0x142117da0
 template <>
-BSResource::ErrorCode BSResource::EntryDBBase<SFTraits>::Demand(const ID& arID, SFHandle& arHandle, bool abBlocking, const ScaleformFile::DBTraits::ArgsType& arArgs) {
-    return Demand(0, arID, arHandle, abBlocking, arArgs);
+BSResource::ErrorCode BSResource::EntryDBBase<SFTraits>::Demand(const ID& arNameID, SFHandle& arResult, bool abCreateIfNotExist, const ScaleformFile::DBTraits::ArgsType& arUserArgs) {
+    return Demand(0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_ID_FileData_ArgsType
 
@@ -3986,25 +3986,25 @@ const char* BSFixedString_QString(BSFixedString* text);
 void ScaleformFile_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
-int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* name, Context* second, void* owner, void* extra, uint8_t flag)
+int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* found = nullptr;
-    int state = 0;
-    int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, name, second, &found, &state, flag);
-    BSResource_RHandleType_operator_assign_ScaleformFile(owner, second);
-    if (state == 1) {
-        BSFixedString text;
-        BSFixedString_ctor(&text);
-        if (name == nullptr || *name == 0) {
-            if (found->Matches(&text)) {
-                name = BSFixedString_QString(&text);
+    RefCountedObject* pcurr = nullptr;
+    int eaction = 0;
+    int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
+    BSResource_RHandleType_operator_assign_ScaleformFile(arResult, apEntry);
+    if (eaction == 1) {
+        BSFixedString streamName;
+        BSFixedString_ctor(&streamName);
+        if (apNameText == nullptr || *apNameText == 0) {
+            if (pcurr->Matches(&streamName)) {
+                apNameText = BSFixedString_QString(&streamName);
             }
         }
-        ScaleformFile_DBTraits_Create(&found, name, extra, &second->field_20);
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction(second);
-        BSFixedString_dtor(&text);
+        ScaleformFile_DBTraits_Create(&pcurr, apNameText, arUserArgs, &apEntry->field_20);
+        BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
+        BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = found;
+    RefCountedObject* owned = pcurr;
     if (owned) {
         uint32_t current = owned->refCount;
         uint32_t seen;
@@ -4033,17 +4033,17 @@ void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_ScaleformFile(void* unused, void* object)
+void BSResource_REntryCache_Destroy_ScaleformFile(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor(object);
+    BSResource_EntryBase_dtor(apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_ScaleformFile
 
@@ -4090,9 +4090,9 @@ struct Object
 
 void BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile(void*, void*, unsigned char);
 
-void BSResource_EntryDB_ScaleformFile_DBTraits_DoLoadIfSameOrBetter(Object* apArg1, void* apArg2)
+void BSResource_EntryDB_ScaleformFile_DBTraits_DoLoadIfSameOrBetter(Object* apArg1, void* aPriority)
 {
-    BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile(&apArg1->m100, apArg2, 1);
+    BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile(&apArg1->m100, aPriority, 1);
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_DoLoadIfSameOrBetter
 
@@ -4145,9 +4145,9 @@ void BSResource_EntryDBBase_FlushReleaseQueue_ScaleformFile(Object* apArg1)
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases_bool {
 void BSResource_EntryBucketQueue_Process_ScaleformFile(void* target, void** source);
 
-void BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(char* base, bool twice)
+void BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(char* base, bool abFullQueue)
 {
-    if (twice)
+    if (abFullQueue)
     {
         char* target = base + 0x100;
         void* source = target;
@@ -4220,8 +4220,8 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
 {
     bool exists;
     uint8_t *v2;
-    uint8_t *home_18;
-    uint8_t **s18 [2];
+    uint8_t *hr;
+    uint8_t **createStream [2];
 
     if (abCreateIfNotExist) {
         v2 = BSResource_REntryCache_Acquire_ScaleformFile_FileData ((uint8_t *)(self + 0x80),arNameID,(vfunc_t (__cdecl *))(BSResource_REntryCache_NoOpFunctor_ScaleformFile));
@@ -4229,13 +4229,13 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
     else {
         v2 = BSResource_REntryCache_AcquireIfExist_ScaleformFile((uint8_t *)(self + 0x80),arNameID);
         if (v2 == (uint8_t *)0x0) {
-            BSResource_SDirectory2_GetReader((uint8_t *)&home_18);
-            exists = BSResource_SDirectory2_Exists(home_18,arNameID);
+            BSResource_SDirectory2_GetReader((uint8_t *)&hr);
+            exists = BSResource_SDirectory2_Exists(hr,arNameID);
             if (exists) {
-                s18[0] = &home_18;
-                v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa((uint8_t *)(self + 0x80),arNameID,s18);
+                createStream[0] = &hr;
+                v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa((uint8_t *)(self + 0x80),arNameID,createStream);
             }
-            BSResource_SDirectory2_HandlePolicy_ReleaseReader(home_18);
+            BSResource_SDirectory2_HandlePolicy_ReleaseReader(hr);
         }
     }
     *arpEntry = v2;
@@ -4691,9 +4691,9 @@ struct Object
 };
 
 
-void* BSTObjectArena_PageEnd_ScaleformFile(Object* apArg1)
+void* BSTObjectArena_PageEnd_ScaleformFile(Object* apPage)
 {
-    return &apArg1->m400;
+    return &apPage->m400;
 }
 }   // namespace ns_BSTObjectArena_PageEnd_ScaleformFile
 
@@ -4708,9 +4708,9 @@ struct Object
 };
 
 
-void* BSTObjectArena_PageEndT_ScaleformFile(Object* apArg1)
+void* BSTObjectArena_PageEndT_ScaleformFile(Object* apPage)
 {
-    return &apArg1->m400;
+    return &apPage->m400;
 }
 }   // namespace ns_BSTObjectArena_PageEndT_ScaleformFile
 
@@ -4738,7 +4738,7 @@ struct LocalEntryQueue
     bool BSResource_EntryQueue_Pop_ScaleformFile(LocalEntry*& apEntry);
 };
 
-bool LocalEntryQueue::BSResource_EntryQueue_Pop_ScaleformFile(LocalEntry*& apEntry)
+bool LocalEntryQueue::BSResource_EntryQueue_Pop_ScaleformFile(LocalEntry*& arpEntry)
 {
     unsigned int spins = 0;
     while (_InterlockedCompareExchange(&lLock, 1, 0) != 0)
@@ -4758,7 +4758,7 @@ bool LocalEntryQueue::BSResource_EntryQueue_Pop_ScaleformFile(LocalEntry*& apEnt
     LocalEntry* pEntry = pHead;
     if (pEntry)
     {
-        apEntry = pEntry;
+        arpEntry = pEntry;
         pHead = pEntry->pNext;
         pEntry->pNext = 0;
         bResult = true;
@@ -4838,7 +4838,7 @@ struct StreamerObj {
     uint32_t count;
 };
 
-Req* target(StreamerObj* self, Req** outList) {
+Req* target(StreamerObj* self, Req** appDeadHead) {
     Req* cur = self->head;
     while (cur) {
         TraitsType::HandleObj* h = cur->handle;
@@ -4873,8 +4873,8 @@ Req* target(StreamerObj* self, Req** outList) {
         *cur->prevPtr = self->freeList;
         cur->prevPtr = 0;
         --self->count;
-        cur->right = *outList;
-        *outList = cur;
+        cur->right = *appDeadHead;
+        *appDeadHead = cur;
         cur = next;
     }
     return cur;
@@ -4982,21 +4982,21 @@ struct MemoryFile {
     uint32_t position;
 };
 
-int Scaleform_MemoryFile_Read(MemoryFile* self, void* src, int count)
+int Scaleform_MemoryFile_Read(MemoryFile* self, void* pbufer, int numBytes)
 {
     int position = self->position;
     int capacity = self->capacity;
     int available = capacity - position;
 
-    if (position + count > capacity)
-        count = available;
+    if (position + numBytes > capacity)
+        numBytes = available;
 
-    if (count > 0) {
-        memcpy(src, self->data + position, count);
-        self->position += count;
+    if (numBytes > 0) {
+        memcpy(pbufer, self->data + position, numBytes);
+        self->position += numBytes;
     }
 
-    return count;
+    return numBytes;
 }
 }   // namespace ns_Scaleform_MemoryFile_Read
 
@@ -5133,7 +5133,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or defers it to a release queue if locked.
 // src: PC_PDB_2019 0x1421192b0
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -5190,7 +5190,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
     } else {
-        BSResource_EntryQueue_Push_ScaleformFile(&aQueues[(auiSlot - 1) & 0x1], apEntry);
+        BSResource_EntryQueue_Push_ScaleformFile(&aQueues[(auiStep - 1) & 0x1], apEntry);
     }
 }
 
@@ -5219,7 +5219,7 @@ void UnlinkRBNode(Node* z) {
     Node* leftNode = z->left;
     Node* y = z;
     Node* fixNode;
-    Node* fixParent;
+    Node* pparent;
     Node* fn;
     Node* fp;
     Node* nRight;
@@ -5244,7 +5244,7 @@ void UnlinkRBNode(Node* z) {
 
     if (y == z) {
         fp = (Node*)(z->parentColor & ~(uintptr_t)1);
-        fixParent = fp;
+        pparent = fp;
         if (fn) {
             fn->parentColor &= 1;
             fn->parentColor |= (uintptr_t)fp;
@@ -5264,10 +5264,10 @@ void UnlinkRBNode(Node* z) {
         y->left = leftNode;
         if (nRight == y) {
             fp = y;
-            fixParent = fp;
+            pparent = fp;
         } else {
             fp = (Node*)(y->parentColor & ~(uintptr_t)1);
-            fixParent = fp;
+            pparent = fp;
             if (fn) {
                 fn->parentColor &= 1;
                 fn->parentColor |= (uintptr_t)fp;
@@ -5301,13 +5301,13 @@ void UnlinkRBNode(Node* z) {
             if (fn == *rootPtr) break;
             if (fn && (fn->parentColor & 1) == 0) break;
             if ((fn == fp->left)
-                ? BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight(rootPtr, &fixNode, &fixParent)
-                : BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_RightLeft(rootPtr, &fixNode, &fixParent)) {
+                ? BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight(rootPtr, &fixNode, &pparent)
+                : BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_RightLeft(rootPtr, &fixNode, &pparent)) {
                 fn = fixNode;
                 break;
             }
             fn = fixNode;
-            fp = fixParent;
+            fp = pparent;
         }
         if (fn) {
             fn->parentColor |= 1;
@@ -5337,7 +5337,7 @@ struct List
 
 void BSTObjectArenaScrapAlloc_Deallocate(List* list, Entry* entry);
 
-void BSTObjectArena_RemoveHeadPage_ScaleformFile(List* list, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_ScaleformFile(List* list, bool abFreeMemory)
 {
     Entry** headLink = &list->head;
     Entry* head = *headLink;
@@ -5353,7 +5353,7 @@ void BSTObjectArena_RemoveHeadPage_ScaleformFile(List* list, bool removeNow)
     {
         list->unknown030 = parent;
     }
-    if (removeNow)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(list, head);
         *headLink = parent;
@@ -5490,12 +5490,12 @@ struct ChunkQueue {
 // src: PC_PDB_2019 0x142119870
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        ChunkQueue queue;
+        ChunkQueue arena;
         for (uint32_t i = 0; i < bucketCount; ++i) {
             Entry* const* slot = &buckets[i];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_ScaleformFile_address) {
-                Entry** dst = queue.AllocSlot();
+                Entry** dst = arena.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -5505,8 +5505,8 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        Iter it = queue.Begin();
-        Iter end = queue.End();
+        Iter it = arena.Begin();
+        Iter end = arena.End();
         while (it != end) {
             Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
@@ -5714,21 +5714,21 @@ struct Streamer {
 
 // src: RTTI and modding community. The BGSCombinedCellGeometryDB entry database forwards its load-priority
 // merge to this streamer.
-void BSResource_Streamer_Reschedule_ScaleformFile(Streamer* queue, unsigned fromPriority, unsigned toPriority) {
+void BSResource_Streamer_Reschedule_ScaleformFile(Streamer* queue, unsigned aOld, unsigned aNew) {
     RequestList discard;
     {
         QueueGuard guard(queue->lock);
-        queue->searchRequest.setPriority(toPriority + 1);
+        queue->searchRequest.setPriority(aNew + 1);
         StreamRequest* pending = 0;
         StreamRequest* item = BSTIntrusiveRBTree_Search_ScaleformFile(queue->root, &queue->searchRequest);
-        while (item && item->priority() <= fromPriority) {
+        while (item && item->priority() <= aOld) {
             StreamRequest* next = item->successor();
             if (item == queue->first) {
                 queue->first = next;
             }
             BSTIntrusiveRBTree_Remove_ScaleformFile(item);
             if (item->active()) {
-                item->setPriority(toPriority);
+                item->setPriority(aNew);
                 item->right = pending;
                 pending = item;
             } else {
@@ -5746,8 +5746,8 @@ void BSResource_Streamer_Reschedule_ScaleformFile(Streamer* queue, unsigned from
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
-                if (priority > toPriority && priority <= fromPriority) {
-                    entry->setPriority(toPriority);
+                if (priority > aNew && priority <= aOld) {
+                    entry->setPriority(aNew);
                 }
                 queue->insert(entry);
                 queue->indexRequest(entry);
@@ -5939,8 +5939,8 @@ static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
 }
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x708)
-void SpliceListToTree(Owner* owner, TreeNode** listHead) {
-    TreeNode* node = *listHead;
+void SpliceListToTree(Owner* owner, TreeNode** apHead) {
+    TreeNode* node = *apHead;
     while (node != 0) {
         TreeNode* next = node->next;
         NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
@@ -5951,7 +5951,7 @@ void SpliceListToTree(Owner* owner, TreeNode** listHead) {
         BSTIntrusiveRBTree_Insert_ScaleformFile(&owner->treeRoot, node, &inserted);
         node = next;
     }
-    *listHead = 0;
+    *apHead = 0;
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_ScaleformFile
 
@@ -5991,25 +5991,25 @@ struct KeyRef {
     const TreeKey* key;
 };
 
-TreeNode* BSTIntrusiveRBTree_Search_LipSynchAnim(TreeNode* node, const TreeKey* const& keyRef)
+TreeNode* BSTIntrusiveRBTree_Search_LipSynchAnim(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
     TreeNode* result = 0;
     KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
-    while (node) {
-        const TreeKey& key = *keyRef;
+    while (apTreeRoot) {
+        const TreeKey& key = *arKey;
         bool sameHigh = best.key->high == key.high;
         bool sameLow = best.key->low == key.low;
         if (sameHigh & sameLow)
             break;
-        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
+        const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
         if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = node;
+            result = apTreeRoot;
             best = ref;
         }
         if (key < *ref.key)
-            node = node->left;
+            apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
-            node = node->right;
+            apTreeRoot = apTreeRoot->right;
     }
     return result;
 }
@@ -6162,9 +6162,9 @@ struct Obj
     __int64 f;
 };
 
-void BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild(Obj* p, __int64 v)
+void BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild(Obj* apReq, __int64 apChild)
 {
-    p->f = v;
+    apReq->f = apChild;
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild
 
@@ -6182,8 +6182,8 @@ public:
 };
 
 // Stores the object pointer without taking a reference.
-void RefPtrHandle::BSTIntrusiveRBTree_LeftRight_SetOtherSide_ScaleformFile(void* object) {
-    unk18 = object;
+void RefPtrHandle::BSTIntrusiveRBTree_LeftRight_SetOtherSide_ScaleformFile(void* apChild) {
+    unk18 = apChild;
 }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_ScaleformFile
 
@@ -6320,8 +6320,8 @@ public:
 };
 
 // Stores the object pointer without taking a reference.
-void RefPtrHandle::BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_ScaleformFile(void* object) {
-    unk18 = object;
+void RefPtrHandle::BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_ScaleformFile(void* apChild) {
+    unk18 = apChild;
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_ScaleformFile
 
@@ -6333,9 +6333,9 @@ struct Obj
     void BSResource_EntryDBBase_SetRootLocation(__int64 v);
 };
 
-void Obj::BSResource_EntryDBBase_SetRootLocation(__int64 v)
+void Obj::BSResource_EntryDBBase_SetRootLocation(__int64 apRootLocation)
 {
-    f = v;
+    f = apRootLocation;
 }
 }   // namespace ns_BSResource_EntryDBBase_SetRootLocation
 
@@ -6347,9 +6347,9 @@ struct Obj
     __int64 f;
 };
 
-void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_ScaleformFile(Obj* p, __int64 v)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_ScaleformFile(Obj* apReq, __int64 appRoot)
 {
-    p->f = v;
+    apReq->f = appRoot;
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_ScaleformFile
 
@@ -6361,9 +6361,9 @@ struct Obj
     __int64 f;
 };
 
-void BSTIntrusiveRBTree_LeftRight_SetThisSide_ScaleformFile(Obj* p, __int64 v)
+void BSTIntrusiveRBTree_LeftRight_SetThisSide_ScaleformFile(Obj* apParent, __int64 apChild)
 {
-    p->f = v;
+    apParent->f = apChild;
 }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetThisSide_ScaleformFile
 
@@ -6381,8 +6381,8 @@ public:
 };
 
 // Stores the object pointer without taking a reference.
-void RefPtrHandle::BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile(void* object) {
-    unk18 = object;
+void RefPtrHandle::BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile(void* apChild) {
+    unk18 = apChild;
 }
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile
 
@@ -6483,7 +6483,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lockVal, uint32_t* spinCount) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lockVal, uint32_t* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -6491,8 +6491,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lo
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*spinCount < 10000) {
-            ++(*spinCount);
+        if (*arSleeper < 10000) {
+            ++(*arSleeper);
             Sleep(0);
         } else {
             Sleep(1);
@@ -6517,13 +6517,13 @@ struct Object
 void* BSTIntrusiveRBTree_Iterate_ScaleformFile(void*, void*);
 void BSTIntrusiveRBTree_Remove_ScaleformFile(void*);
 
-void BSResource_Streamer_UnscheduleRequest_ScaleformFile(Object* apArg1, void* apArg2)
+void BSResource_Streamer_UnscheduleRequest_ScaleformFile(Object* apArg1, void* apReq)
 {
-    if (apArg2 == apArg1->m710)
+    if (apReq == apArg1->m710)
     {
-        apArg1->m710 = BSTIntrusiveRBTree_Iterate_ScaleformFile(apArg2, apArg2);
+        apArg1->m710 = BSTIntrusiveRBTree_Iterate_ScaleformFile(apReq, apReq);
     }
-    BSTIntrusiveRBTree_Remove_ScaleformFile(apArg2);
+    BSTIntrusiveRBTree_Remove_ScaleformFile(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_ScaleformFile
 

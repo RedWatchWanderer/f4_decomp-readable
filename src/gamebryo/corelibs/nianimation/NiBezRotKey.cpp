@@ -149,9 +149,9 @@ struct Arg1
 
 void NiQuaternion_Squad(unsigned __int64, float, void*, void*, void*, void*);
 
-void NiBezRotKey_Interpolate(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void NiBezRotKey_Interpolate(float fTime, Arg1* pKey0, Arg2* pKey1, unsigned __int64 pResult)
 {
-	NiQuaternion_Squad(auiArg3, afArg0, &apArg1->k4, &apArg1->k14, &apArg2->k14, &apArg2->k4);
+	NiQuaternion_Squad(pResult, fTime, &pKey0->k4, &pKey0->k14, &pKey1->k14, &pKey1->k4);
 }
 }   // namespace ns_NiBezRotKey_Interpolate
 

@@ -81,9 +81,9 @@ struct BSTEventSinkPickRefUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPickRefUpdateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPickRefUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPickRefUpdateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPickRefUpdateEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -97,9 +97,9 @@ struct BSTEventSinkWorkshop_PlacementStatusEventPtrArray : BSTArrayHeapAllocator
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkWorkshop_PlacementStatusEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkWorkshop_PlacementStatusEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkWorkshop_PlacementStatusEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkWorkshop_PlacementStatusEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_PlacementStatusEvent
 
@@ -113,9 +113,9 @@ struct BSTEventSinkWorkshop_PowerOffEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkWorkshop_PowerOffEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkWorkshop_PowerOffEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkWorkshop_PowerOffEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkWorkshop_PowerOffEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_PowerOffEvent
 
@@ -129,9 +129,9 @@ struct BSTEventSinkWorkshop_PowerOnEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkWorkshop_PowerOnEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkWorkshop_PowerOnEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkWorkshop_PowerOnEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkWorkshop_PowerOnEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_PowerOnEvent
 
@@ -145,9 +145,9 @@ struct BSTEventSinkWorkshop_WorkshopModeEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkWorkshop_WorkshopModeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkWorkshop_WorkshopModeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkWorkshop_WorkshopModeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkWorkshop_WorkshopModeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_WorkshopModeEvent
 
@@ -161,9 +161,9 @@ struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void PowerUtils_PowerGridPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void PowerUtils_PowerGridPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(PowerUtils_PowerGrid*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(PowerUtils_PowerGrid*));
 }
 }   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_MoveItems
 
@@ -171,19 +171,19 @@ void PowerUtils_PowerGridPtrArray::MoveItems(uint32_t destIndex, uint32_t srcInd
 namespace ns_BSTBTreePolicy_MoveLeft_TESObjectREFR {
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void BSTBTreePolicy_MoveLeft_TESObjectREFR(void* base, uint32_t dstIndex, uint32_t srcIndex, uint32_t count)
+extern "C" void BSTBTreePolicy_MoveLeft_TESObjectREFR(void* apNode, uint32_t auiDest, uint32_t auiStart, uint32_t auiCount)
 {
-    if (srcIndex == dstIndex) {
+    if (auiStart == auiDest) {
         return;
     }
-    if (count == 0) {
+    if (auiCount == 0) {
         return;
     }
-    uint64_t byteCount = static_cast<uint64_t>(count) * 8;
-    memmove_s(static_cast<uint8_t*>(base) + static_cast<uint64_t>(dstIndex) * 8, byteCount,
-              static_cast<uint8_t*>(base) + static_cast<uint64_t>(srcIndex) * 8, byteCount);
-    memmove_s(static_cast<uint8_t*>(base) + (static_cast<uint64_t>(dstIndex) + 7) * 8, byteCount,
-              static_cast<uint8_t*>(base) + (static_cast<uint64_t>(srcIndex) + 7) * 8, byteCount);
+    uint64_t byteCount = static_cast<uint64_t>(auiCount) * 8;
+    memmove_s(static_cast<uint8_t*>(apNode) + static_cast<uint64_t>(auiDest) * 8, byteCount,
+              static_cast<uint8_t*>(apNode) + static_cast<uint64_t>(auiStart) * 8, byteCount);
+    memmove_s(static_cast<uint8_t*>(apNode) + (static_cast<uint64_t>(auiDest) + 7) * 8, byteCount,
+              static_cast<uint8_t*>(apNode) + (static_cast<uint64_t>(auiStart) + 7) * 8, byteCount);
 }
 }   // namespace ns_BSTBTreePolicy_MoveLeft_TESObjectREFR
 
@@ -336,7 +336,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_BuildableAreaEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_BuildableAreaEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -350,7 +350,7 @@ void Unknown::BSTEventSource_Workshop_BuildableAreaEvent_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -478,7 +478,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_ItemDestroyedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_ItemDestroyedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -492,7 +492,7 @@ void Unknown::BSTEventSource_Workshop_ItemDestroyedEvent_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -620,7 +620,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_ItemGrabbedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_ItemGrabbedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -634,7 +634,7 @@ void Unknown::BSTEventSource_Workshop_ItemGrabbedEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -762,7 +762,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_ItemMovedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_ItemMovedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -776,7 +776,7 @@ void Unknown::BSTEventSource_Workshop_ItemMovedEvent_Notify(const UnknownEvent* 
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -904,7 +904,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_ItemPlacedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_ItemPlacedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -918,7 +918,7 @@ void Unknown::BSTEventSource_Workshop_ItemPlacedEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1046,7 +1046,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_ItemRepairedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_ItemRepairedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1060,7 +1060,7 @@ void Unknown::BSTEventSource_Workshop_ItemRepairedEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1188,7 +1188,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_ItemScrappedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_ItemScrappedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1202,7 +1202,7 @@ void Unknown::BSTEventSource_Workshop_ItemScrappedEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1330,7 +1330,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PickRefUpdateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PickRefUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1344,7 +1344,7 @@ void Unknown::BSTEventSource_PickRefUpdateEvent_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1472,7 +1472,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_PlacementStatusEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_PlacementStatusEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1486,7 +1486,7 @@ void Unknown::BSTEventSource_Workshop_PlacementStatusEvent_Notify(const UnknownE
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1614,7 +1614,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_PowerOffEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_PowerOffEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1628,7 +1628,7 @@ void Unknown::BSTEventSource_Workshop_PowerOffEvent_Notify(const UnknownEvent* e
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1756,7 +1756,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_PowerOnEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_PowerOnEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1770,7 +1770,7 @@ void Unknown::BSTEventSource_Workshop_PowerOnEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1898,7 +1898,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Workshop_WorkshopModeEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_Workshop_WorkshopModeEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1912,7 +1912,7 @@ void Unknown::BSTEventSource_Workshop_WorkshopModeEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2133,9 +2133,9 @@ extern "C" void Workshop_InitItemRecipeMaps();
 extern "C" void* Workshop_ppAssignmentCategoryActorValueFormsA_1;
 extern "C" void* Workshop_ppAssignmentCategoryActorValueFormsA_2;
 
-extern "C" int Workshop_MainStatusHandler_ProcessEvent(void* self, uint32_t* mode)
+extern "C" int Workshop_MainStatusHandler_ProcessEvent(void* self, uint32_t* arEvt)
 {
-    if (*mode == 2) {
+    if (*arEvt == 2) {
         void* a = BSTSingletonImplicit_ActorValue_QInstance();
         Workshop_ppAssignmentCategoryActorValueFormsA_1 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x358);
         void* b = BSTSingletonImplicit_ActorValue_QInstance();
@@ -2280,15 +2280,15 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSTSet(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
+bool BSTScatterTableKernel_QContainsKey_BSTSet(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
-    if (entries) {
-        entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2318,7 +2318,7 @@ struct SearchTree {
 };
 
 // Looks up a key in the ordered index, descending through child links.
-bool BSTBTreePolicy_QContainsKeyImpl_uint(SearchTree* tree, const uint32_t* key)
+bool BSTBTreePolicy_QContainsKeyImpl_uint(SearchTree* tree, const uint32_t* arKey)
 {
     SearchNode* root = tree->root;
     if (root) {
@@ -2331,12 +2331,12 @@ bool BSTBTreePolicy_QContainsKeyImpl_uint(SearchTree* tree, const uint32_t* key)
             if (count > 0) {
                 while (low < high) {
                     uint32_t mid = (low + high) >> 1;
-                    if (*key <= node->keys[mid])
+                    if (*arKey <= node->keys[mid])
                         high = mid;
                     else
                         low = mid + 1;
                 }
-                if (high < count && node->keys[high] == *key) {
+                if (high < count && node->keys[high] == *arKey) {
                     found = true;
                     break;
                 }
@@ -2384,9 +2384,9 @@ struct Table {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterSetContains(Table* table, const uint32_t& key)
+bool ScatterSetContains(Table* table, const uint32_t& aKey)
 {
-    return table->find(key) ? true : false;
+    return table->find(aKey) ? true : false;
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_uint_BSTScatterTableHeapAllocator
 
@@ -2412,16 +2412,16 @@ struct HashTable
     HashEntry* entries;   // 0x20
 };
 
-bool BSTScatterTableBase_QContainsKeyImpl_BSTSet(HashTable* table, const unsigned int* key)
+bool BSTScatterTableBase_QContainsKeyImpl_BSTSet(HashTable* table, const unsigned int* aKey)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -5365,24 +5365,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     lock.Lock();
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -5651,13 +5651,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BSTSet(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_BSTSet(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSTSet
 
@@ -5665,10 +5665,10 @@ bool BSTHashMapBase_Remove_BSTSet(UnkOwner* a_this, const uint32_t* a_key)
 namespace ns_BSTScatterTableKernel_Remove_BSTSet {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSTSet(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSTSet(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSTSet
 
@@ -5676,10 +5676,10 @@ uintptr_t BSTScatterTableKernel_Remove_BSTSet(void* self, void* a, void* b, void
 namespace ns_BSTScatterTableKernel_Remove_PowerUtils_GridConnection {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_PowerUtils_GridConnection(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_PowerUtils_GridConnection(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_PowerUtils_GridConnection
 
@@ -5720,9 +5720,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -5773,9 +5773,9 @@ static bool IsEmpty(const HashEntry* current, const HashEntry* end)
 }
 
 // Removes the entry at a position of a chained hash table and returns the next occupied position.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(HashTable* table, HashIterator* result, HashIterator* aWhere)
 {
-    HashEntry* entry = position->current;
+    HashEntry* entry = aWhere->current;
     if (entry) {
         HashEntry* link = entry->next;
         if (link) {
@@ -5800,10 +5800,10 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(HashTable* table, HashIter
             link->next = 0;
             ++table->freeCount;
         }
-        while (IsEmpty(entry, position->end))
+        while (IsEmpty(entry, aWhere->end))
             ++entry;
     }
-    HashEntry* end = position->end;
+    HashEntry* end = aWhere->end;
     result->current = entry;
     result->end = end;
     return result;
@@ -6077,13 +6077,13 @@ void BSCRC32_GenerateCRC_uint64(uint64_t* hash, uint64_t value, uint32_t seed);
 // Looks a key up in the table and writes the found entry to out.  src: reasoned name.
 bool BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(void* owner, void* table, uint32_t hash, const uint64_t* key, void* out);
 
-bool BSTSetBase_RemoveElement_PowerUtils(LookupContainer* self, const uint64_t* key)
+bool BSTSetBase_RemoveElement_PowerUtils(LookupContainer* self, const uint64_t* arElem)
 {
     uint32_t out;
     uint64_t hash;
     SubOwner* sub = &self->sub;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(sub, sub->table, (uint32_t)hash, key, &out);
+    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(sub, sub->table, (uint32_t)hash, arElem, &out);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_PowerUtils
 
@@ -6107,24 +6107,24 @@ struct TreeNode
 void BSTBTreePolicy_HandleUnderflow_TESObjectREFR(SearchTree* tree, TreeNode* parent, TreeNode* child,
                     uint32_t* underflow, uint32_t index);
 
-void BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(SearchTree* tree, TreeNode* parent, TreeNode* node,
-                    uint32_t* underflow, uint32_t index)
+void BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(SearchTree* tree, TreeNode* apNode, TreeNode* apNextNode,
+                    uint32_t* aruiHeightModified, uint32_t auiRight)
 {
-    const uint32_t newCount = node->count - 1;
-    TreeNode* child = node->children[newCount + 1];
+    const uint32_t newCount = apNextNode->count - 1;
+    TreeNode* child = apNextNode->children[newCount + 1];
     if (child)
     {
-        BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(tree, parent, child, underflow, index);
-        if (*underflow)
-            return BSTBTreePolicy_HandleUnderflow_TESObjectREFR(tree, node, child, underflow, node->count);
+        BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(tree, apNode, child, aruiHeightModified, auiRight);
+        if (*aruiHeightModified)
+            return BSTBTreePolicy_HandleUnderflow_TESObjectREFR(tree, apNextNode, child, aruiHeightModified, apNextNode->count);
     }
     else
     {
-        node->children[newCount + 1] = parent->children[index + 1];
-        memcpy_s(&parent->entries[index], sizeof(TreeEntry), &node->entries[newCount], sizeof(TreeEntry));
-        memcpy_s(&parent->children[1] + index, sizeof(TreeNode*), &node->children[1] + newCount, sizeof(TreeNode*));
-        node->count = newCount;
-        *underflow = newCount < 3;
+        apNextNode->children[newCount + 1] = apNode->children[auiRight + 1];
+        memcpy_s(&apNode->entries[auiRight], sizeof(TreeEntry), &apNextNode->entries[newCount], sizeof(TreeEntry));
+        memcpy_s(&apNode->children[1] + auiRight, sizeof(TreeNode*), &apNextNode->children[1] + newCount, sizeof(TreeNode*));
+        apNextNode->count = newCount;
+        *aruiHeightModified = newCount < 3;
     }
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR
@@ -6139,12 +6139,12 @@ struct Workshop_DeletedItemInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void Workshop_DeletedItemInfoPtrArray::BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void Workshop_DeletedItemInfoPtrArray::BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(Workshop_DeletedItemInfo*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(Workshop_DeletedItemInfo*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast
 
@@ -6158,12 +6158,12 @@ struct BSTEventSinkWorkshop_BuildableAreaEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_BuildableAreaEventPtrArray::BSTArray_RemoveFast_BuildableAreaEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_BuildableAreaEventPtrArray::BSTArray_RemoveFast_BuildableAreaEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_BuildableAreaEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_BuildableAreaEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BuildableAreaEvent
 
@@ -6177,12 +6177,12 @@ struct BSTEventSinkWorkshop_ItemDestroyedEventPtrArray : BSTArrayHeapAllocator, 
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_ItemDestroyedEventPtrArray::BSTArray_RemoveFast_ItemDestroyedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_ItemDestroyedEventPtrArray::BSTArray_RemoveFast_ItemDestroyedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemDestroyedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemDestroyedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemDestroyedEvent
 
@@ -6196,12 +6196,12 @@ struct BSTEventSinkWorkshop_ItemGrabbedEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_ItemGrabbedEventPtrArray::BSTArray_RemoveFast_ItemGrabbedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_ItemGrabbedEventPtrArray::BSTArray_RemoveFast_ItemGrabbedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemGrabbedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemGrabbedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemGrabbedEvent
 
@@ -6215,12 +6215,12 @@ struct BSTEventSinkWorkshop_ItemMovedEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_ItemMovedEventPtrArray::BSTArray_RemoveFast_ItemMovedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_ItemMovedEventPtrArray::BSTArray_RemoveFast_ItemMovedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemMovedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemMovedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemMovedEvent
 
@@ -6234,12 +6234,12 @@ struct BSTEventSinkWorkshop_ItemPlacedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_ItemPlacedEventPtrArray::BSTArray_RemoveFast_ItemPlacedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_ItemPlacedEventPtrArray::BSTArray_RemoveFast_ItemPlacedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemPlacedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemPlacedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemPlacedEvent
 
@@ -6253,12 +6253,12 @@ struct BSTEventSinkWorkshop_ItemRepairedEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_ItemRepairedEventPtrArray::BSTArray_RemoveFast_ItemRepairedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_ItemRepairedEventPtrArray::BSTArray_RemoveFast_ItemRepairedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemRepairedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemRepairedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemRepairedEvent
 
@@ -6272,12 +6272,12 @@ struct BSTEventSinkWorkshop_ItemScrappedEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_ItemScrappedEventPtrArray::BSTArray_RemoveFast_ItemScrappedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_ItemScrappedEventPtrArray::BSTArray_RemoveFast_ItemScrappedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemScrappedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_ItemScrappedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemScrappedEvent
 
@@ -6291,12 +6291,12 @@ struct BSTEventSinkPickRefUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkPickRefUpdateEventPtrArray::BSTArray_RemoveFast_PickRefUpdateEvent(uint32_t index, uint32_t count)
+void BSTEventSinkPickRefUpdateEventPtrArray::BSTArray_RemoveFast_PickRefUpdateEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkPickRefUpdateEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkPickRefUpdateEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PickRefUpdateEvent
 
@@ -6310,12 +6310,12 @@ struct BSTEventSinkWorkshop_PlacementStatusEventPtrArray : BSTArrayHeapAllocator
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_PlacementStatusEventPtrArray::BSTArray_RemoveFast_PlacementStatusEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_PlacementStatusEventPtrArray::BSTArray_RemoveFast_PlacementStatusEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_PlacementStatusEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_PlacementStatusEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PlacementStatusEvent
 
@@ -6329,12 +6329,12 @@ struct BSTEventSinkWorkshop_PowerOffEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_PowerOffEventPtrArray::BSTArray_RemoveFast_PowerOffEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_PowerOffEventPtrArray::BSTArray_RemoveFast_PowerOffEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_PowerOffEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_PowerOffEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PowerOffEvent
 
@@ -6348,12 +6348,12 @@ struct BSTEventSinkWorkshop_PowerOnEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_PowerOnEventPtrArray::BSTArray_RemoveFast_PowerOnEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_PowerOnEventPtrArray::BSTArray_RemoveFast_PowerOnEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_PowerOnEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_PowerOnEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PowerOnEvent
 
@@ -6367,12 +6367,12 @@ struct BSTEventSinkWorkshop_WorkshopModeEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshop_WorkshopModeEventPtrArray::BSTArray_RemoveFast_WorkshopModeEvent(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshop_WorkshopModeEventPtrArray::BSTArray_RemoveFast_WorkshopModeEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_WorkshopModeEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshop_WorkshopModeEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_WorkshopModeEvent
 
@@ -6396,9 +6396,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -6422,12 +6422,12 @@ struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void PowerUtils_PowerGridPtrArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count)
+void PowerUtils_PowerGridPtrArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(PowerUtils_PowerGrid*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(PowerUtils_PowerGrid*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -6436,7 +6436,7 @@ namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHead
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_Workshop(NodeQueue* queue, bool release)
+void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_Workshop(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -6451,7 +6451,7 @@ void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_Wor
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -6471,7 +6471,7 @@ namespace ns_BSTObjectArena_RemoveHeadPage_bhkNPCollisionObject_32 {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_bhkNPCollisionObject_32(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_bhkNPCollisionObject_32(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -6486,7 +6486,7 @@ void BSTObjectArena_RemoveHeadPage_bhkNPCollisionObject_32(NodeQueue* queue, boo
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;
@@ -6522,7 +6522,7 @@ struct BlockQueue {
 };
 
 // src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue::BSTObjectArena_RemoveHeadPage_PowerUtils(bool freeBlock) {
+void BlockQueue::BSTObjectArena_RemoveHeadPage_PowerUtils(bool abFreeMemory) {
     Block* blk = head;
     Block* next = blk->next;
     if (blk == tail) {
@@ -6533,7 +6533,7 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_PowerUtils(bool freeBlock) {
     } else {
         cur = next;
     }
-    if (freeBlock) {
+    if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(blk);
         head = next;
         return;
@@ -6565,7 +6565,7 @@ struct Object
 
 void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
 
-void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Object* object, bool removeNow)
+void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Object* object, bool abFreeMemory)
 {
     Node** headLink = &object->head;
     Node* head = *headLink;
@@ -6581,7 +6581,7 @@ void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Object
     {
         object->unknown030 = parent;
     }
-    if (removeNow)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, head);
         *headLink = parent;
@@ -6677,12 +6677,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BSTSet(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_BSTSet(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSet(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSTSet
 
@@ -6706,12 +6706,12 @@ struct PointerKeyMap
     void* entries;
 };
 
-bool PointerKeyMap::BSTScatterTableBase_RemoveImpl_PowerUtils_GridConnection(void** a_key)
+bool PointerKeyMap::BSTScatterTableBase_RemoveImpl_PowerUtils_GridConnection(void** aKey)
 {
     bool value;
     HashCode hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(entries, hash.value, a_key, &value);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection(entries, hash.value, aKey, &value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_PowerUtils_GridConnection
 
@@ -6858,13 +6858,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTSet(ScatterTable* tabl
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -6874,7 +6874,7 @@ bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTabl
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -6883,7 +6883,7 @@ bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTabl
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -6898,13 +6898,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BST
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple3(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -6913,7 +6913,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Wo
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -6921,7 +6921,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Wo
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -6967,12 +6967,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_PowerUtils(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_PowerUtils(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -6982,7 +6982,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_PowerUtils(SetTable* tabl
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -6991,7 +6991,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_PowerUtils(SetTable* tabl
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -7126,11 +7126,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BSTSet(map);
     }
@@ -7143,13 +7143,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTTuple3(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSTTuple3(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2
@@ -7160,13 +7160,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_PowerUtils_GridConnection(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_PowerUtils(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_PowerUtils(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_PowerUtils_GridConnection(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_PowerUtils
@@ -7300,24 +7300,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -7335,24 +7335,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -7384,26 +7384,26 @@ struct PointerArray
     bool BSTArray_hknpShape_BSTArrayHeapAllocator_SetSize(uint32_t newCount);
 };
 
-bool PointerArray::BSTArray_hknpShape_BSTArrayHeapAllocator_SetSize(uint32_t newCount)
+bool PointerArray::BSTArray_hknpShape_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
     bool resized = true;
-    if (newCount == 0)
+    if (aiNewSize == 0)
     {
         Clear();
     }
-    else if (newCount == count)
+    else if (aiNewSize == count)
     {
-        resized = newCount == count;
+        resized = aiNewSize == count;
     }
-    else if (newCount > storage.capacity)
+    else if (aiNewSize > storage.capacity)
     {
         resized = storage.capacity == 0
-            ? BSTArrayHeapAllocator_Allocate(&storage, newCount, sizeof(void*))
-            : BSTArrayHeapAllocator_Reallocate(&storage, newCount, count, 0, 0, sizeof(void*));
+            ? BSTArrayHeapAllocator_Allocate(&storage, aiNewSize, sizeof(void*))
+            : BSTArrayHeapAllocator_Reallocate(&storage, aiNewSize, count, 0, 0, sizeof(void*));
     }
 
     if (resized)
-        count = newCount;
+        count = aiNewSize;
     return resized;
 }
 }   // namespace ns_BSTArray_hknpShape_BSTArrayHeapAllocator_SetSize
@@ -7423,24 +7423,24 @@ struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSTTupleTESBoundObjectUintArray::SetSize(uint32_t newSize)
+bool BSTTupleTESBoundObjectUintArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -7476,30 +7476,30 @@ struct Arr : public BSTArrayHeapAllocator {
 
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x14024cd50
-bool Arr::SetSize(uint32_t auiNewSize) {
+bool Arr::SetSize(uint32_t aiNewSize) {
     bool bResult = true;
-    if (auiNewSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             uiSize = 0;
         }
-    } else if (auiNewSize == uiSize) {
+    } else if (aiNewSize == uiSize) {
         bResult = true;
     } else {
-        if (auiNewSize > capacity) {
+        if (aiNewSize > capacity) {
             if (capacity == 0) {
-                bResult = BSTArrayHeapAllocator_Allocate(this, auiNewSize, sizeof(Elem));
+                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
             } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(this, auiNewSize, uiSize, 0, 0, sizeof(Elem));
+                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, uiSize, 0, 0, sizeof(Elem));
             }
             if (bResult) {
-                ConstructRange(uiSize, auiNewSize - uiSize);
+                ConstructRange(uiSize, aiNewSize - uiSize);
             }
-        } else if (auiNewSize >= uiSize) {
-            ConstructRange(uiSize, auiNewSize - uiSize);
+        } else if (aiNewSize >= uiSize) {
+            ConstructRange(uiSize, aiNewSize - uiSize);
         }
     }
     if (bResult) {
-        uiSize = auiNewSize;
+        uiSize = aiNewSize;
     }
     return bResult;
 }
@@ -7904,22 +7904,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Copy_lambda_054c0f92(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_054c0f92(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_054c0f92(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_054c0f92;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_054c0f92;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_054c0f92
 
@@ -7947,24 +7947,24 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-ConnectionCallback* std_Func_impl_Copy_lambda_0fbe6c20(const ConnectionCallback* source, ConnectionCallback* destination)
+ConnectionCallback* std_Func_impl_Copy_lambda_0fbe6c20(const ConnectionCallback* source, ConnectionCallback* _Where)
 {
-    if (!destination)
+    if (!_Where)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        destination = static_cast<ConnectionCallback*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 32, 0, false));
-        if (!destination)
+        _Where = static_cast<ConnectionCallback*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 32, 0, false));
+        if (!_Where)
         {
             std::_Xbad_alloc();
         }
     }
-    destination->vtable = std_Func_impl_vftable_lambda_0fbe6c20;
-    destination->grid = source->grid;
-    destination->visitor = source->visitor;
-    return destination;
+    _Where->vtable = std_Func_impl_vftable_lambda_0fbe6c20;
+    _Where->grid = source->grid;
+    _Where->visitor = source->visitor;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0fbe6c20
 
@@ -7988,17 +7988,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_1e2e2f32[];
 
-Object* std_Func_impl_Copy_lambda_1e2e2f32(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_lambda_1e2e2f32(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_1e2e2f32;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -8024,19 +8024,19 @@ extern const void* std_Func_impl_vftable_lambda_8ecb0e8b;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-GridAdjacencyVisitor* GridAdjacencyVisitor::std_Func_impl_Copy_lambda_8ecb0e8b(GridAdjacencyVisitor* destination) const
+GridAdjacencyVisitor* GridAdjacencyVisitor::std_Func_impl_Copy_lambda_8ecb0e8b(GridAdjacencyVisitor* _Where) const
 {
-    if (!destination)
+    if (!_Where)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        destination = static_cast<GridAdjacencyVisitor*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false));
-        if (!destination)
+        _Where = static_cast<GridAdjacencyVisitor*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false));
+        if (!_Where)
             std::_Xbad_alloc();
     }
-    destination->vtable = &std_Func_impl_vftable_lambda_8ecb0e8b;
-    destination->capturedContext = capturedContext;
-    return destination;
+    _Where->vtable = &std_Func_impl_vftable_lambda_8ecb0e8b;
+    _Where->capturedContext = capturedContext;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_8ecb0e8b
 
@@ -8072,21 +8072,21 @@ struct FuncImpl {
     void* _Copy(void* where);
 };
 
-void* FuncImpl::_Copy(void* where)
+void* FuncImpl::_Copy(void* _Where)
 {
-    if (where == 0) {
+    if (_Where == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* p = 0;
         if ((p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0)) == 0)
             bad_alloc();
-        where = p;
+        _Where = p;
     }
-    *(void**)where = std_Func_impl_vftable_lambda_929d9fe2;
-    ((unsigned long long*)where)[1] = callable.word0;
-    ((unsigned long long*)where)[2] = callable.word1;
-    ((unsigned long long*)where)[3] = callable.word2;
-    return where;
+    *(void**)_Where = std_Func_impl_vftable_lambda_929d9fe2;
+    ((unsigned long long*)_Where)[1] = callable.word0;
+    ((unsigned long long*)_Where)[2] = callable.word1;
+    ((unsigned long long*)_Where)[3] = callable.word2;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_929d9fe2
 
@@ -8111,21 +8111,21 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 GridConnectionVisitor* std_Func_impl_Copy_lambda_9656ec23(const GridConnectionVisitor* visitor,
-                                    GridConnectionVisitor* destination)
+                                    GridConnectionVisitor* _Where)
 {
-    if (!destination)
+    if (!_Where)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        destination = static_cast<GridConnectionVisitor*>(
+        _Where = static_cast<GridConnectionVisitor*>(
             MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(GridConnectionVisitor), 0, false));
-        if (!destination)
+        if (!_Where)
             std::_Xbad_alloc();
     }
 
-    destination->vtable = &std_Func_impl_vftable_lambda_9656ec23;
-    destination->context = visitor->context;
-    return destination;
+    _Where->vtable = &std_Func_impl_vftable_lambda_9656ec23;
+    _Where->context = visitor->context;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_9656ec23
 
@@ -8154,22 +8154,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Copy_lambda_99b9e662(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_99b9e662(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_99b9e662(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_99b9e662;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_99b9e662;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_99b9e662
 
@@ -8187,19 +8187,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_lambda_a3113fde(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_lambda_a3113fde(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_a3113fde;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_a3113fde;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a3113fde
 
@@ -8224,17 +8224,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_ad2bacf6[];
 
-Object* std_Func_impl_Copy_lambda_ad2bacf6(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_lambda_ad2bacf6(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_ad2bacf6;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -8266,22 +8266,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Copy_lambda_c29ad068(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_c29ad068(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_c29ad068(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_c29ad068;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_c29ad068;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_c29ad068
 
@@ -8310,17 +8310,17 @@ inline void* AllocateVisitor(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-GridVisitor* std_Func_impl_Copy_lambda_e0e04721(const GridVisitor* source, GridVisitor* destination)
+GridVisitor* std_Func_impl_Copy_lambda_e0e04721(const GridVisitor* source, GridVisitor* _Where)
 {
-    if (!destination)
+    if (!_Where)
     {
-        destination = static_cast<GridVisitor*>(AllocateVisitor(sizeof(GridVisitor)));
-        if (!destination)
+        _Where = static_cast<GridVisitor*>(AllocateVisitor(sizeof(GridVisitor)));
+        if (!_Where)
             std::_Xbad_alloc();
     }
 
-    destination->operations = &std_Func_impl_vftable_lambda_e0e04721;
-    return destination;
+    _Where->operations = &std_Func_impl_vftable_lambda_e0e04721;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_e0e04721
 
@@ -8338,19 +8338,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_lambda_f84b8c60(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_lambda_f84b8c60(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_f84b8c60;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_f84b8c60;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_f84b8c60
 
@@ -8380,10 +8380,10 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void std_Func_impl_Delete_this_lambda_054c0f92(GridVisitor* visitor, bool deallocate)
+void std_Func_impl_Delete_this_lambda_054c0f92(GridVisitor* visitor, bool _Deallocate)
 {
     visitor->operations->destroy(visitor, false);
-    if (deallocate)
+    if (_Deallocate)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8428,11 +8428,11 @@ struct Lambda0fbe6c20FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda0fbe6c20FuncImpl::_Delete_this(bool deallocate)
+void Lambda0fbe6c20FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0fbe6c20
@@ -8472,11 +8472,11 @@ struct Lambda1e2e2f32FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda1e2e2f32FuncImpl::_Delete_this(bool deallocate)
+void Lambda1e2e2f32FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_1e2e2f32
@@ -8501,10 +8501,10 @@ struct GridAdjacencyCallable
     void std_Func_impl_Delete_this_lambda_8ecb0e8b(bool deallocate);
 };
 
-void GridAdjacencyCallable::std_Func_impl_Delete_this_lambda_8ecb0e8b(bool deallocate)
+void GridAdjacencyCallable::std_Func_impl_Delete_this_lambda_8ecb0e8b(bool _Deallocate)
 {
     Destroy(false);
-    if (deallocate)
+    if (_Deallocate)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -8533,11 +8533,11 @@ struct CallableImpl {
     virtual void Slot5(bool deallocate) = 0;
 };
 
-void std_Func_impl_Delete_this_GridConnection(CallableImpl* object, bool deleting)
+void std_Func_impl_Delete_this_GridConnection(CallableImpl* object, bool _Deallocate)
 {
     object->Slot5(false);
 
-    if (deleting)
+    if (_Deallocate)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -8584,11 +8584,11 @@ struct Lambda9656ec23FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda9656ec23FuncImpl::_Delete_this(bool deallocate)
+void Lambda9656ec23FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_9656ec23
@@ -8628,11 +8628,11 @@ struct Lambda99b9e662FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda99b9e662FuncImpl::_Delete_this(bool deallocate)
+void Lambda99b9e662FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_99b9e662
@@ -8672,11 +8672,11 @@ struct Lambdaa3113fdeFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaa3113fdeFuncImpl::_Delete_this(bool deallocate)
+void Lambdaa3113fdeFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a3113fde
@@ -8716,11 +8716,11 @@ struct Lambdaad2bacf6FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaad2bacf6FuncImpl::_Delete_this(bool deallocate)
+void Lambdaad2bacf6FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ad2bacf6
@@ -8760,11 +8760,11 @@ struct Lambdac29ad068FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdac29ad068FuncImpl::_Delete_this(bool deallocate)
+void Lambdac29ad068FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c29ad068
@@ -8804,11 +8804,11 @@ struct Lambdae0e04721FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdae0e04721FuncImpl::_Delete_this(bool deallocate)
+void Lambdae0e04721FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_e0e04721
@@ -8848,11 +8848,11 @@ struct Lambdaf84b8c60FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdaf84b8c60FuncImpl::_Delete_this(bool deallocate)
+void Lambdaf84b8c60FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_f84b8c60
@@ -9075,9 +9075,9 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float real_bf800000;
 
-extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, uint32_t* idPtr)
+extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, uint32_t* _V0)
 {
-    void* obj = TESForm_GetFormByNumericID(*idPtr);
+    void* obj = TESForm_GetFormByNumericID(*_V0);
     if (obj != nullptr) {
         void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
@@ -9120,9 +9120,9 @@ private:
     GridAdjacencyCallback callback;
 };
 
-ForEachResult GridAdjacencyVisitor::std_Func_impl_Do_call_lambda_f84b8c60(GridAdjacencyMapNode& node)
+ForEachResult GridAdjacencyVisitor::std_Func_impl_Do_call_lambda_f84b8c60(GridAdjacencyMapNode& _V0)
 {
-    return Workshop_lambda_f84b8c60_operator_call(&callback, node);
+    return Workshop_lambda_f84b8c60_operator_call(&callback, _V0);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_f84b8c60
 
@@ -9422,22 +9422,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_054c0f92(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_054c0f92(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_054c0f92(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_054c0f92;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_054c0f92;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_054c0f92
 
@@ -9463,22 +9463,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_0fbe6c20;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_0fbe6c20;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0fbe6c20
 
@@ -9502,17 +9502,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_1e2e2f32[];
 
-Object* std_Func_impl_Move_lambda_1e2e2f32(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_1e2e2f32(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_1e2e2f32;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -9535,19 +9535,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_8ecb0e8b(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_8ecb0e8b(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_8ecb0e8b;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_8ecb0e8b;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_8ecb0e8b
 
@@ -9571,17 +9571,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_929d9fe2[];
 
-Object* std_Func_impl_Move_lambda_929d9fe2(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_929d9fe2(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_929d9fe2;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -9604,19 +9604,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_9656ec23(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_9656ec23(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_9656ec23;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_9656ec23;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_9656ec23
 
@@ -9642,22 +9642,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_99b9e662(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_99b9e662(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_99b9e662(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_99b9e662;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_99b9e662;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_99b9e662
 
@@ -9675,19 +9675,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_a3113fde(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_a3113fde(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_a3113fde;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_a3113fde;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a3113fde
 
@@ -9712,17 +9712,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_ad2bacf6[];
 
-Object* std_Func_impl_Move_lambda_ad2bacf6(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_ad2bacf6(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_ad2bacf6;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -9754,23 +9754,23 @@ extern const GridVisitorOperations std_Func_impl_vftable_lambda_c29ad068;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-GridVisitor* std_Func_impl_Move_lambda_c29ad068(const GridVisitor* source, GridVisitor* destination)
+GridVisitor* std_Func_impl_Move_lambda_c29ad068(const GridVisitor* source, GridVisitor* _Where)
 {
-    if (!destination)
+    if (!_Where)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        destination = static_cast<GridVisitor*>(
+        _Where = static_cast<GridVisitor*>(
             MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(GridVisitor), 0, false));
-        if (!destination)
+        if (!_Where)
             std::_Xbad_alloc();
     }
 
-    destination->operations = &std_Func_impl_vftable_lambda_c29ad068;
-    destination->context = source->context;
-    destination->adjacencyMap = source->adjacencyMap;
-    return destination;
+    _Where->operations = &std_Func_impl_vftable_lambda_c29ad068;
+    _Where->context = source->context;
+    _Where->adjacencyMap = source->adjacencyMap;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_c29ad068
 
@@ -9791,17 +9791,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_lambda_e0e04721[];
 
-Object* std_Func_impl_Move_lambda_e0e04721(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_e0e04721(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_e0e04721;
 	return pObject;
 }
@@ -9821,19 +9821,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_lambda_f84b8c60(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_lambda_f84b8c60(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_lambda_f84b8c60;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_lambda_f84b8c60;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_f84b8c60
 
@@ -10462,19 +10462,19 @@ struct Dispatcher
     CollideFn fns[1];
 };
 
-void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* ctx, Body* a,
-    const Transform* ta, Shape* shapeB, const Key* keyB,
-    const Transform* tb, void* p8, bool p9, void* p10, void* p11)
+void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryContext, Body* query,
+    const Transform* queryShapeInfo, Shape* targetShape, const Key* targetShapeFilterData,
+    const Transform* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
-    if (a->filter)
+    if (query->filter)
     {
-        Info infoA(a->key, *ta, a->shape);
-        Info infoB(*keyB, *tb, shapeB);
-        if (!a->filter->Check(2, !p9, &infoA, &infoB))
+        Info infoA(query->key, *queryShapeInfo, query->shape);
+        Info infoB(*targetShapeFilterData, *targetShapeInfo, targetShape);
+        if (!query->filter->Check(2, !queryAndTargetSwapped, &infoA, &infoB))
             return;
     }
-    int typeA = ctx->typeIndex[(int)a->shape->GetType()];
-    dispatchTable->fns[ctx->typeIndex[(int)shapeB->GetType()] + typeA * 11](ctx, a, ta, shapeB, keyB, tb, p8, p9, p10, p11);
+    int typeA = queryContext->typeIndex[(int)query->shape->GetType()];
+    dispatchTable->fns[queryContext->typeIndex[(int)targetShape->GetType()] + typeA * 11](queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_dispatchShapeCastQuery_Workshop
 
@@ -10513,10 +10513,10 @@ void hkArrayUtil_reserveMore(void* allocator, ElementArray* array, uint32_t item
 void hknpBodyCinfo_ctor(hknpBodyCinfo* element);
 
 // Appends one default-constructed record and returns it.
-hknpBodyCinfo* hkArrayBase_hknpBodyCinfo_expandOne(ElementArray* array, void* allocator)
+hknpBodyCinfo* hkArrayBase_hknpBodyCinfo_expandOne(ElementArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->capacityFlags & 0x3FFFFFFFu))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hknpBodyCinfo));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hknpBodyCinfo));
 
     hknpBodyCinfo* element = &array->data[array->size];
     if (element)
@@ -10573,62 +10573,62 @@ inline void RegisterEntry(unsigned int mask, HandlerTable* table, int a, int b, 
     }
 }
 
-void initializeGetClosestPoints_Workshop(unsigned int mask, HandlerTable* table)
+void initializeGetClosestPoints_Workshop(unsigned int shapeMask, HandlerTable* dispatchTable)
 {
     for (int row = 0; row < 11; ++row) {
         for (int column = 0; column < 11; ++column) {
-            RegisterEntry(0xFFFFFFFFu, table, row, column, &notImplementedClosestPoints_Workshop);
+            RegisterEntry(0xFFFFFFFFu, dispatchTable, row, column, &notImplementedClosestPoints_Workshop);
         }
-        table->entry[row][0] = &nopClosestPoints_Workshop;
-        table->entry[0][row] = &nopClosestPoints_Workshop;
+        dispatchTable->entry[row][0] = &nopClosestPoints_Workshop;
+        dispatchTable->entry[0][row] = &nopClosestPoints_Workshop;
     }
-    RegisterEntry(mask, table, 1, 1, &hknpClosestPointFuncs_convexVsConvex_Workshop);
-    RegisterEntry(mask, table, 1, 2, &hknpClosestPointFuncs_convexVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 2, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 1, 3, &hknpClosestPointFuncs_convexVsExternMesh_Workshop);
-    RegisterEntry(mask, table, 3, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop);
-    RegisterEntry(mask, table, 1, 4, &hknpClosestPointFuncs_convexVsStaticCompound_Workshop);
-    RegisterEntry(mask, table, 4, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop);
-    RegisterEntry(mask, table, 1, 5, &hknpClosestPointFuncs_convexVsDynamicCompound_Workshop);
-    RegisterEntry(mask, table, 5, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop);
-    RegisterEntry(mask, table, 1, 6, &hknpClosestPointFuncs_convexVsHeightField_Workshop);
-    RegisterEntry(mask, table, 6, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop);
-    RegisterEntry(mask, table, 2, 2, &hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 6, 2, &hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 2, 6, &hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 6, 6, &hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop);
-    RegisterEntry(mask, table, 3, 3, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 2, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 2, 3, &hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 6, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 6, 3, &hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 4, 2, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 2, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 4, 3, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 4, 6, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 6, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 4, 4, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 4, 5, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 5, 2, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 2, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 5, 3, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 5, 4, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 5, 5, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 5, 6, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 6, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 1, 1, &hknpClosestPointFuncs_convexVsConvex_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 1, 2, &hknpClosestPointFuncs_convexVsCompressedMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 2, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 1, 3, &hknpClosestPointFuncs_convexVsExternMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 3, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 1, 4, &hknpClosestPointFuncs_convexVsStaticCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 4, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 1, 5, &hknpClosestPointFuncs_convexVsDynamicCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 5, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 1, 6, &hknpClosestPointFuncs_convexVsHeightField_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 6, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 2, 2, &hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 6, 2, &hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 2, 6, &hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 6, 6, &hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 3, 3, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 3, 2, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 2, 3, &hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 3, 6, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 6, 3, &hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 4, 2, &hknpClosestPointFuncs_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 2, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 4, 3, &hknpClosestPointFuncs_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 3, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 4, 6, &hknpClosestPointFuncs_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 6, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 4, 4, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 4, 5, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 5, 2, &hknpClosestPointFuncs_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 2, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 5, 3, &hknpClosestPointFuncs_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 3, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 5, 4, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 5, 5, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 5, 6, &hknpClosestPointFuncs_compoundVsShape_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 6, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop);
     for (int index = 0; index < 11; ++index) {
-        RegisterEntry(mask, table, 8, index, &unwrapMaskedShapeClosestPointsFunc_0_Workshop);
-        RegisterEntry(mask, table, index, 8, &unwrapMaskedShapeClosestPointsFunc_1_Workshop);
-        RegisterEntry(mask, table, 7, index, &unwrapLodShapeClosestPointsFunc_0_Workshop);
-        RegisterEntry(mask, table, index, 7, &unwrapLodShapeClosestPointsFunc_1_Workshop);
-        RegisterEntry(mask, table, 9, index, &unwrapScaledConvexShapeClosestPointsFunc_0_Workshop);
-        RegisterEntry(mask, table, index, 9, &unwrapScaledConvexShapeClosestPointsFunc_1_Workshop);
+        RegisterEntry(shapeMask, dispatchTable, 8, index, &unwrapMaskedShapeClosestPointsFunc_0_Workshop);
+        RegisterEntry(shapeMask, dispatchTable, index, 8, &unwrapMaskedShapeClosestPointsFunc_1_Workshop);
+        RegisterEntry(shapeMask, dispatchTable, 7, index, &unwrapLodShapeClosestPointsFunc_0_Workshop);
+        RegisterEntry(shapeMask, dispatchTable, index, 7, &unwrapLodShapeClosestPointsFunc_1_Workshop);
+        RegisterEntry(shapeMask, dispatchTable, 9, index, &unwrapScaledConvexShapeClosestPointsFunc_0_Workshop);
+        RegisterEntry(shapeMask, dispatchTable, index, 9, &unwrapScaledConvexShapeClosestPointsFunc_1_Workshop);
     }
-    RegisterEntry(mask, table, 8, 8, &unwrapMaskedShapeClosestPointsFunc_2_Workshop);
-    RegisterEntry(mask, table, 7, 7, &unwrapLodShapeClosestPointsFunc_2_Workshop);
-    RegisterEntry(mask, table, 9, 9, &unwrapScaledConvexShapeClosestPointsFunc_2_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 8, 8, &unwrapMaskedShapeClosestPointsFunc_2_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 7, 7, &unwrapLodShapeClosestPointsFunc_2_Workshop);
+    RegisterEntry(shapeMask, dispatchTable, 9, 9, &unwrapScaledConvexShapeClosestPointsFunc_2_Workshop);
 }
 }   // namespace ns_initializeGetClosestPoints_Workshop
 
@@ -10691,30 +10691,30 @@ static __forceinline void SetCastBlock(int shapeMask, DispatchTable& table, int 
 
 // Initializes the 11x11 Havok shape-cast dispatch table from the enabled shape type bitmask.
 // src: reasoned name
-void InitializeCastShapeFunctions(int shapeMask, DispatchTable& table) {
+void InitializeCastShapeFunctions(int shapeMask, DispatchTable& dispatchTable) {
     for (int i = 0; i < 11; ++i) {
         for (int j = 0; j < 11; ++j) {
-            table.set(-1, i, j, notImplementedShapeCast_Workshop);
+            dispatchTable.set(-1, i, j, notImplementedShapeCast_Workshop);
         }
-        table.set(-1, i, 0, nopShapeCast_Workshop);
-        table.set(-1, 0, i, nopShapeCast_Workshop);
+        dispatchTable.set(-1, i, 0, nopShapeCast_Workshop);
+        dispatchTable.set(-1, 0, i, nopShapeCast_Workshop);
     }
-    table.set(shapeMask, 1, 1, hknpCastShapeFuncs_castShapeConvex_Workshop);
+    dispatchTable.set(shapeMask, 1, 1, hknpCastShapeFuncs_castShapeConvex_Workshop);
 
-    SetCastBlock(shapeMask, table, 6, hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop);
-    SetCastBlock(shapeMask, table, 2, hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop);
-    SetCastBlock(shapeMask, table, 3, hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop);
-    SetCastBlock(shapeMask, table, 4, hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop);
-    SetCastBlock(shapeMask, table, 5, hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop);
+    SetCastBlock(shapeMask, dispatchTable, 6, hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop);
+    SetCastBlock(shapeMask, dispatchTable, 2, hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop);
+    SetCastBlock(shapeMask, dispatchTable, 3, hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop);
+    SetCastBlock(shapeMask, dispatchTable, 4, hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop);
+    SetCastBlock(shapeMask, dispatchTable, 5, hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop);
 
     for (int i = 0; i < 11; ++i) {
-        table.setSymmetric(shapeMask, 8, i, unwrapMaskedShapeShapeCastFunc_0_Workshop, unwrapMaskedShapeShapeCastFunc_1_Workshop);
-        table.setSymmetric(shapeMask, 7, i, unwrapLodShapeShapeCastFunc_0_Workshop, unwrapLodShapeShapeCastFunc_1_Workshop);
-        table.setSymmetric(shapeMask, 9, i, unwrapScaledConvexShapeShapeCastFunc_0_Workshop, unwrapScaledConvexShapeShapeCastFunc_1_Workshop);
+        dispatchTable.setSymmetric(shapeMask, 8, i, unwrapMaskedShapeShapeCastFunc_0_Workshop, unwrapMaskedShapeShapeCastFunc_1_Workshop);
+        dispatchTable.setSymmetric(shapeMask, 7, i, unwrapLodShapeShapeCastFunc_0_Workshop, unwrapLodShapeShapeCastFunc_1_Workshop);
+        dispatchTable.setSymmetric(shapeMask, 9, i, unwrapScaledConvexShapeShapeCastFunc_0_Workshop, unwrapScaledConvexShapeShapeCastFunc_1_Workshop);
     }
-    table.set(shapeMask, 8, 8, unwrapMaskedShapeShapeCastFunc_2_Workshop);
-    table.set(shapeMask, 7, 7, unwrapLodShapeShapeCastFunc_2_Workshop);
-    table.set(shapeMask, 9, 9, unwrapScaledConvexShapeShapeCastFunc_2_Workshop);
+    dispatchTable.set(shapeMask, 8, 8, unwrapMaskedShapeShapeCastFunc_2_Workshop);
+    dispatchTable.set(shapeMask, 7, 7, unwrapLodShapeShapeCastFunc_2_Workshop);
+    dispatchTable.set(shapeMask, 9, 9, unwrapScaledConvexShapeShapeCastFunc_2_Workshop);
 }
 }   // namespace ns_initializeShapeCast_Workshop
 
@@ -10914,11 +10914,11 @@ struct VectorPairArray
 void hkArrayUtil_reserveMore(Heap* heap, VectorPairArray* array, uint32_t itemSize);
 
 // Appends a copy of the value, growing the array first when it is full.
-void VectorPairArray::hkArrayBase_hkAabb_pushBack(Heap* heap, const hkAabb& value)
+void VectorPairArray::hkArrayBase_hkAabb_pushBack(Heap* alloc, const hkAabb& t)
 {
     if (size == (capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(heap, this, sizeof(hkAabb));
-    new (&data[size]) hkAabb(value);
+        hkArrayUtil_reserveMore(alloc, this, sizeof(hkAabb));
+    new (&data[size]) hkAabb(t);
     ++size;
 }
 }   // namespace ns_hkArrayBase_hkAabb_pushBack
@@ -10929,14 +10929,14 @@ extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
 extern "C" bool TESObjectREFR_IsSpline(void* self);
 extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
 
-extern "C" void Workshop_ForwardCastCollector_addHit(void* self, void* arg)
+extern "C" void Workshop_ForwardCastCollector_addHit(void* self, void* arHit)
 {
-    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg) + 0x40);
+    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arHit) + 0x40);
     void* obj = TESHavokUtilities_FindBodyIdRef(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x90), id);
     if (obj != nullptr && TESObjectREFR_IsSpline(obj)) {
         return;
     }
-    hknpClosestHitCollector_addHit(self, arg);
+    hknpClosestHitCollector_addHit(self, arHit);
 }
 }   // namespace ns_Workshop_ForwardCastCollector_addHit
 
@@ -12012,12 +12012,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 32, 0, false);
 }
 
-Elem32* std_allocator_allocate_lambda_054c0f92(void* self, unsigned __int64 count)
+Elem32* std_allocator_allocate_lambda_054c0f92(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem32*)p;
@@ -12055,12 +12055,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 32, 0, false);
 }
 
-FuncImpl32* std_allocator_allocate_lambda_0fbe6c20(void* self, unsigned __int64 count)
+FuncImpl32* std_allocator_allocate_lambda_0fbe6c20(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (FuncImpl32*)p;
@@ -12100,12 +12100,12 @@ struct Allocator {
     Item* std_allocator_allocate_lambda_1e2e2f32(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_lambda_1e2e2f32(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_1e2e2f32(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -12143,12 +12143,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 24, 0, false);
 }
 
-Elem24* std_allocator_allocate_lambda_8ecb0e8b(void* self, unsigned __int64 count)
+Elem24* std_allocator_allocate_lambda_8ecb0e8b(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0xaaaaaaaaaaaaaaaULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0xaaaaaaaaaaaaaaaULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem24*)p;
@@ -12188,12 +12188,12 @@ struct Allocator {
     Item* std_allocator_allocate_lambda_929d9fe2(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_lambda_929d9fe2(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_929d9fe2(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -12231,12 +12231,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 24, 0, false);
 }
 
-Elem24* std_allocator_allocate_lambda_9656ec23(void* self, unsigned __int64 count)
+Elem24* std_allocator_allocate_lambda_9656ec23(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0xaaaaaaaaaaaaaaaULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0xaaaaaaaaaaaaaaaULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem24*)p;
@@ -12274,12 +12274,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 32, 0, false);
 }
 
-Elem32* std_allocator_allocate_lambda_99b9e662(void* self, unsigned __int64 count)
+Elem32* std_allocator_allocate_lambda_99b9e662(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem32*)p;
@@ -12317,12 +12317,12 @@ struct FuncImplAllocator
 	FuncImplStorage* std_allocator_allocate_lambda_a3113fde(size_t count);
 };
 
-FuncImplStorage* FuncImplAllocator::std_allocator_allocate_lambda_a3113fde(size_t count)
+FuncImplStorage* FuncImplAllocator::std_allocator_allocate_lambda_a3113fde(size_t _Count)
 {
 	void* ptr = 0;
-	if (count == 0)
+	if (_Count == 0)
 		;
-	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < count || (ptr = MemoryManager::GetSingleton().Allocate(count * sizeof(FuncImplStorage), 0, false)) == 0)
+	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < _Count || (ptr = MemoryManager::GetSingleton().Allocate(_Count * sizeof(FuncImplStorage), 0, false)) == 0)
 		std::_Xbad_alloc();
 	return static_cast<FuncImplStorage*>(ptr);
 }
@@ -12361,12 +12361,12 @@ struct Allocator {
     Item* std_allocator_allocate_lambda_ad2bacf6(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_lambda_ad2bacf6(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_ad2bacf6(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -12403,12 +12403,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 32, 0, false);
 }
 
-Elem32* std_allocator_allocate_lambda_c29ad068(void* self, unsigned __int64 count)
+Elem32* std_allocator_allocate_lambda_c29ad068(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0x7ffffffffffffffULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem32*)p;
@@ -12446,12 +12446,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 16, 0, false);
 }
 
-Elem16* std_allocator_allocate_lambda_e0e04721(void* self, unsigned __int64 count)
+Elem16* std_allocator_allocate_lambda_e0e04721(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0xfffffffffffffffULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0xfffffffffffffffULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem16*)p;
@@ -12490,12 +12490,12 @@ void* LocalMemoryManager::Alloc(unsigned __int64 count)
     return MemoryManager_Instance_cbuffer.Allocate(count * 24, 0, false);
 }
 
-Elem24* std_allocator_allocate_lambda_f84b8c60(void* self, unsigned __int64 count)
+Elem24* std_allocator_allocate_lambda_f84b8c60(void* self, unsigned __int64 _Count)
 {
     void* p = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > 0xaaaaaaaaaaaaaaaULL || (p = LocalMemoryManager::Alloc(count)) == 0)
+        if (_Count > 0xaaaaaaaaaaaaaaaULL || (p = LocalMemoryManager::Alloc(_Count)) == 0)
             std::_Xbad_alloc();
     }
     return (Elem24*)p;
@@ -12819,40 +12819,40 @@ private:
 };
 
 // src: PC_PDB_2019 0x140252aa0
-void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext* context, const hknpShapeCastQuery& query,
-                                       const hkRotationf& queryRotation, const hknpShape& targetShape,
-                                       const hkTransformf& targetTransform, hknpCollisionQueryCollector* collector,
+void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
+                                       const hkRotationf& queryShapeOrientationInWorld, const hknpShape& targetShape,
+                                       const hkTransformf& targetShapeToWorld, hknpCollisionQueryCollector* collector,
                                        hknpCollisionQueryCollector* startCollector)
 {
     hkMonitorStream& monitor = hkMonitorStream::getInstance();
     monitor.addTimerCommand("TtCastShape");
 
-    hkTransformf queryTransform;
+    hkTransformf queryShapeTransform;
     const hkVector4f& origin = query.m_ray.m_origin;
-    const hkRotationf& targetRotation = targetTransform.getRotation();
-    hkVector4f& worldOrigin = queryTransform.getTranslation();
+    const hkRotationf& targetRotation = targetShapeToWorld.getRotation();
+    hkVector4f& worldOrigin = queryShapeTransform.getTranslation();
     worldOrigin.setMul(targetRotation.getColumn<0>(), origin.getComponent<0>());
     worldOrigin.addMul(targetRotation.getColumn<1>(), origin.getComponent<1>());
     worldOrigin.addMul(targetRotation.getColumn<2>(), origin.getComponent<2>());
-    worldOrigin.add(targetTransform.getTranslation());
-    queryTransform.setRotation(queryRotation);
-    hknpShapeQueryInfo queryInfo;
-    queryInfo.m_shapeToWorld = &queryTransform;
+    worldOrigin.add(targetShapeToWorld.getTranslation());
+    queryShapeTransform.setRotation(queryShapeOrientationInWorld);
+    hknpShapeQueryInfo queryShapeInfo;
+    queryShapeInfo.m_shapeToWorld = &queryShapeTransform;
 
-    hknpQueryFilterData targetFilterData;
-    if (context->m_shapeTagCodec)
+    hknpQueryFilterData targetShapeFilterData;
+    if (queryContext->m_shapeTagCodec)
     {
-        context->m_shapeTagCodec->overrideInitialFilterData(hknpCollisionQueryType::SHAPE_CAST, 0, &targetShape,
-                                                           &targetFilterData);
+        queryContext->m_shapeTagCodec->overrideInitialFilterData(hknpCollisionQueryType::SHAPE_CAST, 0, &targetShape,
+                                                           &targetShapeFilterData);
     }
 
-    hknpShapeQueryInfo targetInfo;
-    targetInfo.m_shapeToWorld = &targetTransform;
+    hknpShapeQueryInfo targetShapeInfo;
+    targetShapeInfo.m_shapeToWorld = &targetShapeToWorld;
     collector->setEarlyOutThreshold(query.m_ray.m_direction.getComponent<3>());
 
     hkTransformf queryToTarget;
-    queryToTarget._setMulInverseMul(*targetInfo.m_shapeToWorld, *queryInfo.m_shapeToWorld);
-    context->m_dispatcher->castShape(context, query, queryInfo, &targetShape, targetFilterData, targetInfo,
+    queryToTarget._setMulInverseMul(*targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
+    queryContext->m_dispatcher->castShape(queryContext, query, queryShapeInfo, &targetShape, targetShapeFilterData, targetShapeInfo,
                                     queryToTarget, false, collector, startCollector);
     monitor.addTimerCommand(str_Et);
 }
@@ -13124,13 +13124,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_054c0f92
 
@@ -13141,13 +13141,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0fbe6c20
 
@@ -13173,13 +13173,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_8ecb0e8b
 
@@ -13190,13 +13190,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_929d9fe2
 
@@ -13207,13 +13207,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_9656ec23
 
@@ -13224,13 +13224,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_99b9e662
 
@@ -13241,13 +13241,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a3113fde
 
@@ -13258,13 +13258,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_ad2bacf6
 
@@ -13275,13 +13275,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c29ad068
 
@@ -13292,13 +13292,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_e0e04721(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_e0e04721(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_e0e04721
 
@@ -13309,13 +13309,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_f84b8c60(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_f84b8c60(void* apArg1, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_f84b8c60
 
@@ -13612,9 +13612,9 @@ struct hknpLodShape
     void* getLodSubShape(int index);
 };
 
-void* hknpLodShape::getLodSubShape(int index)
+void* hknpLodShape::getLodSubShape(int levelOfDetail)
 {
-    return entries[index];
+    return entries[levelOfDetail];
 }
 }   // namespace ns_hknpLodShape_getLodSubShape
 
@@ -13886,7 +13886,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_hkAabb_hkContainerHeapAllocator_pushBack(EntryArray* array, const hkAabb* entry)
+void hkArray_hkAabb_hkContainerHeapAllocator_pushBack(EntryArray* array, const hkAabb* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -13894,8 +13894,8 @@ void hkArray_hkAabb_hkContainerHeapAllocator_pushBack(EntryArray* array, const h
     hkAabb* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;
@@ -14366,10 +14366,10 @@ public:
     };
 };
 
-void hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount(hknpTriangleShape** slot, hknpTriangleShape* object)
+void hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount(hknpTriangleShape** slot, hknpTriangleShape* e)
 {
     hknpTriangleShape* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -14381,7 +14381,7 @@ void hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount(hknpTriangleShape** 
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount
 

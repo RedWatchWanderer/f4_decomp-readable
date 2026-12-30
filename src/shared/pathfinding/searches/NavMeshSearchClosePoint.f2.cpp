@@ -66,16 +66,16 @@ public:
 // The node's score: how far inside the search radius its point lies, scaled down on a preferred triangle and kept
 // between 0 and the radius.
 // src: PC_PDB_2019 0x140781020
-void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arLocation, const BSNavmeshTriangle* apTriangle) const
+void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arTriLocation, const BSNavmeshTriangle* apTriangle) const
 {
-    apNode->kLocation.pNavmesh = arLocation.pNavmesh;
-    apNode->kLocation.usTriangle = arLocation.usTriangle;
-    apNode->kLocation.kLocation = arLocation.kLocation;
+    apNode->kLocation.pNavmesh = arTriLocation.pNavmesh;
+    apNode->kLocation.usTriangle = arTriLocation.usTriangle;
+    apNode->kLocation.kLocation = arTriLocation.kLocation;
     const bool bMarked = ((apTriangle->ucFlags >> 1) & 1) != 0;
     const bool bPreferHere = pSettings->bPreferredTrisOnly && bMarked;
     const bool bPreferOther = pSettings->NonPreferredTrisOnly && !bMarked;
     const float fScale = (bPreferHere || bPreferOther) ? fPreferredTriangleMultiplierSC_uValue_str : 1.0f;
-    NiPoint3 kOffset = arLocation.kLocation;
+    NiPoint3 kOffset = arTriLocation.kLocation;
     kOffset -= kTarget;
     const float fDistance = kOffset.Length();
     const float fCost = (fRadius - fDistance) * fScale;

@@ -18,7 +18,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
 
-void BSDFDecals_Compute_InitSDM(unsigned __int64 auiArg0)
+void BSDFDecals_Compute_InitSDM(unsigned __int64 apStream)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -33,7 +33,7 @@ void BSDFDecals_Compute_InitSDM(unsigned __int64 auiArg0)
 	v0 = r2;
 	}
 	BSDFDecals_Compute_pDFDecalCS = v0;
-	BSComputeShader_LoadTechniquesFromStream(v0, auiArg0);
+	BSComputeShader_LoadTechniquesFromStream(v0, apStream);
 }
 }   // namespace ns_BSDFDecals_Compute_InitSDM
 
@@ -92,9 +92,9 @@ struct WorkSubmission
 extern WorkPool* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(DeferredWorkTable* table, DeferredObject* object, uint32_t key);
 
-bool BSDFDecals_Compute_lambda_83ea7b8e_operator_call(const WorkSubmission* submission, DeferredObject* const* objectReference)
+bool BSDFDecals_Compute_lambda_83ea7b8e_operator_call(const WorkSubmission* submission, DeferredObject* const* aHandle)
 {
-    DeferredObject* object = *objectReference;
+    DeferredObject* object = *aHandle;
     if (object)
         BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->GetDeferredWork(), object, submission->key);
 
@@ -118,9 +118,9 @@ namespace ns_BSDFDecals_Compute_lambda_1d13599e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSDFDecals_Compute_lambda_1d13599e_helper_func_cdecl(void* apArg)
+bool BSDFDecals_Compute_lambda_1d13599e_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSDFDecals_Compute_lambda_1d13599e_helper_func_cdecl

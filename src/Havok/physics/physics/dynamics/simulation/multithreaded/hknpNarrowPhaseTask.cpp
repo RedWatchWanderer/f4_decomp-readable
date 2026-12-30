@@ -106,10 +106,10 @@ struct hknpNarrowPhaseTask
 
 void hkStringBuf_operator_assign_char(void* target, const char* name);
 
-void hknpNarrowPhaseTask_getName(hknpNarrowPhaseTask* self, void* target)
+void hknpNarrowPhaseTask_getName(hknpNarrowPhaseTask* self, void* nameOut)
 {
     const char* name = self->m_inputType == 1 ? "Collide Existing Pairs" : "Collide New Pairs";
-    hkStringBuf_operator_assign_char(target, name);
+    hkStringBuf_operator_assign_char(nameOut, name);
 }
 }   // namespace ns_hknpNarrowPhaseTask_getName
 
@@ -176,11 +176,11 @@ struct ExistingPairsSubTask
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(ExistingPairsSubTask* arr, int low, int high, Less comp);
 
-void hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask(ExistingPairsSubTask* arr, int size)
+void hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask(ExistingPairsSubTask* pArr, int iSize)
 {
     Less comp = {};
-    if (size > 1)
-        hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(arr, 0, size - 1, comp);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(pArr, 0, iSize - 1, comp);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask
 
@@ -350,7 +350,7 @@ struct hknpNarrowPhaseWriters
 
 void hknpNarrowPhaseWriters_init(hknpNarrowPhaseWriters*, void*, void*, void*, int);
 
-void* hknpNarrowPhaseWriters_ctor(hknpNarrowPhaseWriters* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5)
+void* hknpNarrowPhaseWriters_ctor(hknpNarrowPhaseWriters* apArg1, void* threadContext, void* threadData, void* threadOutput, int inputType)
 {
     apArg1->m_cacheWriter_m_blockStream = 0;
     apArg1->m_childCacheWriter_m_blockStream = 0;
@@ -365,7 +365,7 @@ void* hknpNarrowPhaseWriters_ctor(hknpNarrowPhaseWriters* apArg1, void* apArg2, 
     apArg1->m_crossGridChildCacheWriter_m_blockStream = 0;
     apArg1->m_crossGridJacobianWriter_m_blockStream = 0;
     apArg1->m_crossGridJacobianWriter_m_solveStateInfo = 0;
-    hknpNarrowPhaseWriters_init(apArg1, apArg2, apArg3, apArg4, apArg5);
+    hknpNarrowPhaseWriters_init(apArg1, threadContext, threadData, threadOutput, inputType);
     return apArg1;
 }
 }   // namespace ns_hknpNarrowPhaseWriters_ctor
@@ -451,15 +451,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
     }
     else
     {
@@ -488,15 +488,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x710);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x710);
     }
     else
     {
@@ -811,20 +811,20 @@ struct ThreadOutput
 
 void* hkBlockStreamBase_Writer_setToEndOfStream(void*, void*, void*);
 
-void hknpNarrowPhaseWriters::init(const hknpSimulationThreadContext& apArg2, ThreadData* apArg3, ThreadOutput* apArg4, int apArg5)
+void hknpNarrowPhaseWriters::init(const hknpSimulationThreadContext& threadContext, ThreadData* threadData, ThreadOutput* threadOutput, int inputType)
 {
-    hkBlockStreamBase_Writer_setToEndOfStream(&m100, apArg2.m_tempAllocator, apArg3);
-    hkBlockStreamBase_Writer_setToEndOfStream(&ma0, apArg2.m_jacobianAllocator, &apArg3->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&md0, apArg2.m_jacobianAllocator, &apArg3->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(this, apArg2.m_heapAllocator, apArg4);
-    hkBlockStreamBase_Writer_setToEndOfStream(&m28, apArg2.m_heapAllocator, &apArg4->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&m50, apArg2.m_heapAllocator, &apArg4->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(&m78, apArg2.m_heapAllocator, &apArg4->m300);
-    if (apArg5 == 1)
+    hkBlockStreamBase_Writer_setToEndOfStream(&m100, threadContext.m_tempAllocator, threadData);
+    hkBlockStreamBase_Writer_setToEndOfStream(&ma0, threadContext.m_jacobianAllocator, &threadData->m100);
+    hkBlockStreamBase_Writer_setToEndOfStream(&md0, threadContext.m_jacobianAllocator, &threadData->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(this, threadContext.m_heapAllocator, threadOutput);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m28, threadContext.m_heapAllocator, &threadOutput->m100);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m50, threadContext.m_heapAllocator, &threadOutput->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m78, threadContext.m_heapAllocator, &threadOutput->m300);
+    if (inputType == 1)
     {
-        hkBlockStreamBase_Writer_setToEndOfStream(&m178, apArg2.m_jacobianAllocator, &apArg4->m600);
-        hkBlockStreamBase_Writer_setToEndOfStream(&m128, apArg2.m_heapAllocator, &apArg4->m400);
-        hkBlockStreamBase_Writer_setToEndOfStream(&m150, apArg2.m_heapAllocator, &apArg4->m500);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m178, threadContext.m_jacobianAllocator, &threadOutput->m600);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m128, threadContext.m_heapAllocator, &threadOutput->m400);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m150, threadContext.m_heapAllocator, &threadOutput->m500);
     }
 }
 }   // namespace ns_hknpNarrowPhaseWriters_init
@@ -1628,11 +1628,11 @@ public:
 
 // src: PC_PDB_2019 0x1418fc7b0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

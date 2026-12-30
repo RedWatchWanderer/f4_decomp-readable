@@ -11,10 +11,10 @@ extern float fPowerArmorPowerDrainPerActionPoint_uValue_str;   // the push scale
 void PowerArmor_DrainPlayerBattery(float push);  // applies the push
 
 // src: reasoned name. For that object only: when moving forward and the change is negative, applies a push against it.
-void PowerArmor_HandleActionPointsModified(void* object, float forward, float change)
+void PowerArmor_HandleActionPointsModified(void* arWearer, float afOriginalValue, float afDelta)
 {
-    if (object == TESObjectREFR_pPlayerRefr && forward > 0.0f && change < 0.0f) {
-        PowerArmor_DrainPlayerBattery(-(fPowerArmorPowerDrainPerActionPoint_uValue_str * change));
+    if (arWearer == TESObjectREFR_pPlayerRefr && afOriginalValue > 0.0f && afDelta < 0.0f) {
+        PowerArmor_DrainPlayerBattery(-(fPowerArmorPowerDrainPerActionPoint_uValue_str * afDelta));
     }
 }
 

@@ -23,12 +23,12 @@ struct Object
 
 extern unsigned char hkaParameterizedAnimationReferenceFrame_vftable[];
 
-void finishLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* apArg1)
+void finishLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 1;
-        apArg1->m0 = hkaParameterizedAnimationReferenceFrame_vftable;
+        p->m10 = 1;
+        p->m0 = hkaParameterizedAnimationReferenceFrame_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthkaParameterizedAnimationReferenceFrame
@@ -44,9 +44,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* apArg1)
+void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame
 

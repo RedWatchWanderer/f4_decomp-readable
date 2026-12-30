@@ -46,10 +46,10 @@ namespace ns_Console_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Console_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Console_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Console_lambda_3917b636_operator_call
@@ -61,10 +61,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Console_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Console_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -435,23 +435,23 @@ int Console_lambda_0b2bd252_operator_call(Target** slot)
 namespace ns_GetNextWord {
 bool BSStringUtilities_IsWhitespace(char c);
 
-bool GetNextWord(const char** cursor, char* out, const char* delimiters, const char* limit, bool skipSpaces)
+bool GetNextWord(const char** arpInput, char* apOutput, const char* apDelimiters, const char* apEnd, bool abSkipWhitespace)
 {
-    while (skipSpaces && BSStringUtilities_IsWhitespace(**cursor))
-        ++*cursor;
-    const char* found = strpbrk(*cursor, delimiters);
-    if (limit && (limit < found || !found))
-        found = limit;
+    while (abSkipWhitespace && BSStringUtilities_IsWhitespace(**arpInput))
+        ++*arpInput;
+    const char* found = strpbrk(*arpInput, apDelimiters);
+    if (apEnd && (apEnd < found || !found))
+        found = apEnd;
     int length;
     if (found)
-        length = (int)(found - *cursor);
+        length = (int)(found - *arpInput);
     else
-        length = (int)strlen(*cursor);
+        length = (int)strlen(*arpInput);
     int count = length > 0x3ff ? 0x3ff : (length < 0 ? 0 : length);
     int64_t n = count;
-    strncpy_s(out, n + 1, *cursor, n);
-    out[n] = 0;
-    *cursor = found ? found + 1 : *cursor + n;
+    strncpy_s(apOutput, n + 1, *arpInput, n);
+    apOutput[n] = 0;
+    *arpInput = found ? found + 1 : *arpInput + n;
     return found || count > 0;
 }
 }   // namespace ns_GetNextWord
@@ -472,13 +472,13 @@ struct NamedEntry
 extern NamedEntry* ConsoleMacroArray;
 extern uint32_t ConsoleMacroArray_iSize;
 
-uint32_t FindMacro_Console(const char* name)
+uint32_t FindMacro_Console(const char* apMacro)
 {
     uint32_t found = UINT32_MAX;
     const uint32_t count = ConsoleMacroArray_iSize;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
     {
-        if (_stricmp(ConsoleMacroArray[index].Name(), name) == 0)
+        if (_stricmp(ConsoleMacroArray[index].Name(), apMacro) == 0)
             found = index;
     }
     return found;
@@ -490,10 +490,10 @@ namespace ns_Console_lambda_bdaf523c_operator_call {
 // Default comparison name when the record does not supply one.
 extern char str_empty[];
 
-bool Console_lambda_bdaf523c_operator_call(void* owner, const char** name, const char* compare)
+bool Console_lambda_bdaf523c_operator_call(void* owner, const char** arMacro, const char* apMacro)
 {
-    const char* actual = *name ? *name : str_empty;
-    return _stricmp(actual, compare) == 0;
+    const char* actual = *arMacro ? *arMacro : str_empty;
+    return _stricmp(actual, apMacro) == 0;
 }
 }   // namespace ns_Console_lambda_bdaf523c_operator_call
 
@@ -596,12 +596,12 @@ struct ConsoleCommand {
     bool bPrefixed;        // +0x28
 };
 
-bool Console_lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, const ConsoleCommand* command, const char* name) {
-    return (!**usePrefixPtr && command->bPrefixed)
+bool Console_lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, const ConsoleCommand* arMacro, const char* apMacro) {
+    return (!**usePrefixPtr && arMacro->bPrefixed)
         ? false
-        : (command->bPrefixed
-            ? _stricmp((command->pName ? command->pName : str_empty) + 1, name) == 0
-            : _stricmp(command->pName ? command->pName : str_empty, name) == 0);
+        : (arMacro->bPrefixed
+            ? _stricmp((arMacro->pName ? arMacro->pName : str_empty) + 1, apMacro) == 0
+            : _stricmp(arMacro->pName ? arMacro->pName : str_empty, apMacro) == 0);
 }
 }   // namespace ns_Console_lambda_da4e898f_operator_call
 
@@ -657,13 +657,13 @@ extern ConsoleHotkeyArray ConsoleHotkeyArray_2;   // ConsoleHotkeyArray (src: PD
 
 namespace {
 
-uint32_t FindHotkey(const char* hotkey)
+uint32_t FindHotkey(const char* apHotkey)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     uint32_t count = ConsoleHotkeyArray_2.base.size;
     for (uint32_t i = 0; i < count && index == static_cast<uint32_t>(-1); ++i)
     {
-        if (_stricmp(ConsoleHotkeyArray_2[i].QHotkey(), hotkey) == 0)
+        if (_stricmp(ConsoleHotkeyArray_2[i].QHotkey(), apHotkey) == 0)
             index = i;
     }
     return index;
@@ -680,10 +680,10 @@ struct Name
 };
 
 // Case-insensitive comparison of a name (empty string when unset) against a C string.
-bool Console_lambda_e1b042e3_operator_call(void* self, const Name* name, const char* other)
+bool Console_lambda_e1b042e3_operator_call(void* self, const Name* arHotkey, const char* apHotkey)
 {
-    const char* text = name->data ? name->data : "";
-    return _stricmp(text, other) == 0;
+    const char* text = arHotkey->data ? arHotkey->data : "";
+    return _stricmp(text, apHotkey) == 0;
 }
 }   // namespace ns_Console_lambda_e1b042e3_operator_call
 
@@ -719,27 +719,27 @@ inline bool IsNullOrEmpty(const char* text)
 }
 
 // Reads one console INI file: "<folder>/<name>" under the game folder, or the given path as it is.
-void ReadConsoleFile_2(const char* fileName, const char* extra, bool flag)
+void ReadConsoleFile_2(const char* apFileName, const char* apUserName, bool abDefault)
 {
     if (!bUseConsoleHotkeys_uValue_str)
         return;
-    if (!fileName || !*fileName)
+    if (!apFileName || !*apFileName)
         return;
 
-    char fullPath[0x104];
-    char defaultPath[0x104];
-    BSResource_GetModulePath(defaultPath, 0x104);
-    const char* folder = extra && *extra ? sConsoleNetworkPath_uValue_str : "";
-    const char* relative = IsNullOrEmpty(extra) ? defaultPath : extra;
-    BSsprintf_char_uint64(fullPath, 0x104, "%s%s/%s", folder, relative, fileName);
+    char pfileName[0x104];
+    char ppath[0x104];
+    BSResource_GetModulePath(ppath, 0x104);
+    const char* folder = apUserName && *apUserName ? sConsoleNetworkPath_uValue_str : "";
+    const char* relative = IsNullOrEmpty(apUserName) ? ppath : apUserName;
+    BSsprintf_char_uint64(pfileName, 0x104, "%s%s/%s", folder, relative, apFileName);
 
-    int count = ReadConsoleFile(fullPath, flag);
+    int count = ReadConsoleFile(pfileName, abDefault);
     if (!BSTSingletonSDMBase_pinstanceS_ConsoleLog)
         return;
     if (count)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_Read_u_macros_hotkeys_from_console_INI_f, count, fullPath);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_Read_u_macros_hotkeys_from_console_INI_f, count, pfileName);
     else
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Failed to read console INI file: %s", fullPath);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Failed to read console INI file: %s", pfileName);
 }
 }   // namespace ns_ReadConsoleFile_2
 
@@ -847,46 +847,46 @@ extern ConsoleList<ConsoleHotkey> ConsoleHotkeyArray_2;
 extern const char str_Macros[sizeof("[Macros]\r\n")];
 extern const char str_Hotkeys[sizeof("[Hotkeys]\r\n")];
 // src: console macro and hotkey INI section names
-void WriteConsoleFile(const char *filename) {
-  char path[260];
-  FormatTextBuffer(path, sizeof(path), "%s", filename);
-  BSFile file;
-  BSFile_ctor_char(&file, path, 1, 10240, false);
-  if (file.methods->good(&file) && BSFile_Open(&file, 0, 0)) {
+void WriteConsoleFile(const char *apFileName) {
+  char pfileName[260];
+  FormatTextBuffer(pfileName, sizeof(pfileName), "%s", apFileName);
+  BSFile consoleFile;
+  BSFile_ctor_char(&consoleFile, pfileName, 1, 10240, false);
+  if (consoleFile.methods->good(&consoleFile) && BSFile_Open(&consoleFile, 0, 0)) {
     if (ConsoleMacroArray.size) {
-      char header[sizeof(str_Macros)];
-      memcpy(header, str_Macros, sizeof(header));
-      file.print(header);
+      char pheader[sizeof(str_Macros)];
+      memcpy(pheader, str_Macros, sizeof(pheader));
+      consoleFile.print(pheader);
       for (unsigned i = 0; i < ConsoleMacroArray.size; ++i) {
 
         if (!ConsoleMacroArray[i].hidden) {
-          char line[1024];
-          FormatTextBuffer(line, sizeof(line), "%s=%s\r\n",
+          char pline[1024];
+          FormatTextBuffer(pline, sizeof(pline), "%s=%s\r\n",
                            ConsoleMacroArray[i].name.c_str(),
                            ConsoleMacroArray[i].value.c_str());
-          file.print(line);
+          consoleFile.print(pline);
         }
       }
-      file.write("\r\n", 2);
+      consoleFile.write("\r\n", 2);
     }
     if (ConsoleHotkeyArray_2.size) {
-      char header[sizeof(str_Hotkeys)];
-      memcpy(header, str_Hotkeys, sizeof(header));
-      file.print(header);
+      char pheader[sizeof(str_Hotkeys)];
+      memcpy(pheader, str_Hotkeys, sizeof(pheader));
+      consoleFile.print(pheader);
       for (unsigned i = 0; i < ConsoleHotkeyArray_2.size; ++i) {
 
         if (!ConsoleHotkeyArray_2[i].hidden) {
-          char line[1024];
-          FormatTextBuffer(line, sizeof(line), "%s=%s\r\n",
+          char pline[1024];
+          FormatTextBuffer(pline, sizeof(pline), "%s=%s\r\n",
                            ConsoleHotkeyArray_2[i].name.c_str(),
                            ConsoleHotkeyArray_2[i].value.c_str());
-          file.print(line);
+          consoleFile.print(pline);
         }
       }
-      file.write("\r\n", 2);
+      consoleFile.write("\r\n", 2);
     }
   }
-  BSFile_dtor(&file);
+  BSFile_dtor(&consoleFile);
 }
 }   // namespace ns_WriteConsoleFile
 
@@ -1238,13 +1238,13 @@ struct FormNameCollector {
 };
 
 // Appends "name (id)" to the list, separating entries after the first.
-uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* form) {
-    if (form) {
-        uint32_t formID = form->formID;
-        const char* name = form->GetFullName();
-        char buffer[0x104];
-        FormatTextBuffer(buffer, sizeof(buffer), "%s%s (%08X)", *first ? str_empty : str_empty_24, name, formID);
-        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, buffer);
+uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apForm) {
+    if (apForm) {
+        uint32_t formID = apForm->formID;
+        const char* name = apForm->GetFullName();
+        char ptemp[0x104];
+        FormatTextBuffer(ptemp, sizeof(ptemp), "%s%s (%08X)", *first ? str_empty : str_empty_24, name, formID);
+        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, ptemp);
         *first = false;
     }
     return 1;
@@ -1273,17 +1273,17 @@ struct Object2
 
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 
-unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* apArg2, void* apArg3)
+unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, void* apArg3)
 {
-    Object* tmp;
+    Object* spref;
     Object2* sub;
     long result2;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apArg2, &tmp);
+    spref = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     unsigned char value3;
-    if (tmp != 0)
+    if (spref != 0)
     {
-        if ((tmp->m1a == 0x41 ? tmp : 0) == 0)
+        if ((spref->m1a == 0x41 ? spref : 0) == 0)
         {
             goto L_35;
         }
@@ -1294,9 +1294,9 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* apArg2, 
         L_35: ;
         value3 = 1;
     }
-    if (tmp != 0)
+    if (spref != 0)
     {
-        sub = (Object2*)&tmp->m20;
+        sub = (Object2*)&spref->m20;
         result2 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
@@ -1329,14 +1329,14 @@ struct Object2
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 
-unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* apArg1, void* apArg2)
+unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg2)
 {
     Object* tmp;
     Object2* sub;
     long result2;
     void* result3;
     tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apArg1, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &tmp);
     unsigned char value3;
     if (tmp != 0)
     {
@@ -1369,10 +1369,10 @@ namespace ns_Console_lambda_3a4036d5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Console_lambda_3a4036d5_operator_call(unsigned int* apValue, void** appObject)
+bool Console_lambda_3a4036d5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Console_lambda_3a4036d5_operator_call
@@ -1382,10 +1382,10 @@ namespace ns_Console_lambda_ae3901e2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, void** appObject)
+bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Console_lambda_ae3901e2_operator_call
@@ -1397,10 +1397,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Console_lambda_89f8948f_operator_call(void* context, ManagedObject* const& object)
+bool Console_lambda_89f8948f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1417,10 +1417,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Console_lambda_89f8948f_helper_func_cdecl(ManagedObject* const& object)
+bool Console_lambda_89f8948f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1436,9 +1436,9 @@ namespace ns_Console_lambda_f21365fe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Console_lambda_f21365fe_operator_call(void*, void** handle)
+bool Console_lambda_f21365fe_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Console_lambda_f21365fe_operator_call
@@ -1448,9 +1448,9 @@ namespace ns_Console_lambda_f21365fe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool Console_lambda_f21365fe_helper_func_cdecl(void* entry)
+bool Console_lambda_f21365fe_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Console_lambda_f21365fe_helper_func_cdecl
@@ -1459,13 +1459,13 @@ bool Console_lambda_f21365fe_helper_func_cdecl(void* entry)
 namespace ns_Console_lambda_94d05c44_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int Console_lambda_94d05c44_operator_call(const EntryFilter* self, const void* const* entry)
+int Console_lambda_94d05c44_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -1501,9 +1501,9 @@ struct Functor
     }
 };
 
-uint32_t Console_lambda_be43f16e_operator_call(Functor* self, Form** form)
+uint32_t Console_lambda_be43f16e_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Console_lambda_be43f16e_operator_call
 
@@ -1763,17 +1763,17 @@ template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BS
 namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68 {
 unsigned int ArrayPartitionRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_18d7ce68(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_18d7ce68(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_18d7ce68(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_18d7ce68(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68
@@ -1782,17 +1782,17 @@ void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* range, void* items, un
 namespace ns_ArrayQuickSortRecursive_lambda_56de112c {
 unsigned int ArrayPartitionRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_56de112c(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_56de112c(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_56de112c(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_56de112c(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_56de112c
@@ -1801,17 +1801,17 @@ void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* range, void* items, un
 namespace ns_ArrayQuickSortRecursive_lambda_d8c81905 {
 unsigned int ArrayPartitionRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_d8c81905(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_d8c81905(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_d8c81905(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_d8c81905(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_d8c81905
@@ -1820,17 +1820,17 @@ void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* range, void* items, un
 namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344 {
 unsigned int ArrayPartitionRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_6eb8d344(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_lambda_6eb8d344(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_lambda_6eb8d344(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_lambda_6eb8d344(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_6eb8d344(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344
@@ -1938,18 +1938,18 @@ struct Outer
     Mid* mid;
 };
 
-uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* array, const Key* key, uint32_t start, const Outer* outer)
+uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* arArray, const Key* arValue, uint32_t aiStartIndex, const Outer* arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
-    uint32_t size = array->size;
-    uint32_t index = start;
+    uint32_t size = arArray->size;
+    uint32_t index = aiStartIndex;
 
     while (index < size && found == 0xFFFFFFFF)
     {
-        const Item* item = &array->items[index];
-        if (item->unk24 == key->value &&
-            item->unk28 == outer->first->value &&
-            item->unk20 == outer->mid->deep->value)
+        const Item* item = &arArray->items[index];
+        if (item->unk24 == arValue->value &&
+            item->unk28 == arFunctor->first->value &&
+            item->unk20 == arFunctor->mid->deep->value)
         {
             found = index;
         }
@@ -2254,13 +2254,13 @@ public:
     }
 
     // ForEach<lambda> for the console's form list
-    BSContainer::ForEachResult BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(const ConsoleFormListAppender& aFunctor) const
+    BSContainer::ForEachResult BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(const ConsoleFormListAppender& functor) const
     {
         T* it = begin();
         T* last = end();
         for (; it != last; ++it)
         {
-            if (aFunctor(*it) != BSContainer::kContinue)
+            if (functor(*it) != BSContainer::kContinue)
                 return BSContainer::kStop;
         }
         return BSContainer::kContinue;
@@ -2285,7 +2285,7 @@ struct GridCellArray
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
 int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridCellArray* grid, void** target, TESObjectCELL* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
     int ok = 1;
     for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
@@ -2295,13 +2295,13 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
             TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
             if (entry && entry->cCellState == 8)
             {
-                if (only)
+                if (apStartCell)
                 {
-                    if (only != entry)
+                    if (apStartCell != entry)
                         continue;
-                    only = 0;
+                    apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_059ee313(entry, *target);
+                ok = TESObjectCELL_ForEachReference_lambda_059ee313(entry, *arFunctor);
             }
         }
     }
@@ -2453,9 +2453,9 @@ struct LockedUpdater {
 
 // Acquires global spin-lock and updates member subobject via BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea.
 // src: reasoned name
-void LockedUpdater::UpdateLocked(void* arg) {
+void LockedUpdater::UpdateLocked(void* arFunc) {
     AutoLock guard(&ExtraPromotedRef_Lock);
-    BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(sub, arg);
+    BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(sub, arFunc);
 }
 }   // namespace ns_ExtraPromotedRef_ForEachOwner_lambda_02321fea
 
@@ -2502,7 +2502,7 @@ struct TESObjectCELL
     int TESObjectCELL_ForEachReference_lambda_059ee313(void* context);
 };
 
-int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_059ee313(void* context)
+int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_059ee313(void* aFunc)
 {
     BSAutoLock guard(&lock);
     int result = 1;
@@ -2510,7 +2510,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_059ee313(void* context)
     {
         if (result != 1) break;
         void* item = ReferencesA_pBuffer[i];
-        result = Console_lambda_059ee313_operator_call(context, item);
+        result = Console_lambda_059ee313_operator_call(aFunc, item);
     }
     return result;
 }
@@ -2521,17 +2521,17 @@ namespace ns_QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_18d7ce68(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_18d7ce68(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_18d7ce68(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_18d7ce68(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_18d7ce68(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_18d7ce68(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -2563,17 +2563,17 @@ namespace ns_QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_d8c81905(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_d8c81905(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_d8c81905(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_d8c81905(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_d8c81905(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_d8c81905(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -2585,17 +2585,17 @@ namespace ns_QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_6eb8d344(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_6eb8d344(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_6eb8d344(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_6eb8d344(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_6eb8d344(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_6eb8d344(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -2739,11 +2739,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_BSPointerHandle_BSUntypedPointerHandle(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_Insert_Console(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_TESObjectREFR(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_TESObjectREFR(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BSPointerHandle_BSUntypedPointerHandle(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_BSPointerHandle_BSUntypedPointerHandle(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_Insert_Console(entries, index, entry);
+        BSTArray_Insert_Console(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor
@@ -2849,12 +2849,12 @@ void TMenuFactory_Console_g_pConsoleNameA_CreateMenu();
 void* UI_ctor(void*);
 void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
-void* TMenuFactory_Console_g_pConsoleNameA_ctor(void* object, void* object2)
+void* TMenuFactory_Console_g_pConsoleNameA_ctor(void* object, void* apfStaticUpdate)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pConsoleNameA, TMenuFactory_Console_g_pConsoleNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pConsoleNameA, TMenuFactory_Console_g_pConsoleNameA_CreateMenu, apfStaticUpdate);
     return object;
 }
 }   // namespace ns_TMenuFactory_Console_g_pConsoleNameA_ctor
@@ -2914,25 +2914,25 @@ struct ConsoleMacro
 };
 
 // Constructor body: copies the strings and scans the format for %N arguments (at most 9) and ';' parts.
-ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* nameText, const char* formatText, bool isEnabled)
+ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* apMacro, const char* apText, bool abDefault)
 {
-    name.Construct(nameText);
-    format.Construct(formatText);
+    name.Construct(apMacro);
+    format.Construct(apText);
     iArgumentCount = 0;
     iLineCount = 1;
-    bDefault = isEnabled;
+    bDefault = abDefault;
 
-    for (const char* percent = strchr(formatText, '%'); percent; percent = strchr(percent + 1, '%'))
+    for (const char* percent = strchr(apText, '%'); percent; percent = strchr(percent + 1, '%'))
     {
         int argument = percent[1] - '0';
         iArgumentCount = iArgumentCount > argument ? iArgumentCount : argument;
     }
     iArgumentCount = iArgumentCount < 9 ? iArgumentCount : 9;
 
-    for (const char* separator = strchr(formatText + 1, ';'); separator; separator = strchr(separator + 1, ';'))
+    for (const char* separator = strchr(apText + 1, ';'); separator; separator = strchr(separator + 1, ';'))
         ++iLineCount;
 
-    bCommand = *nameText == '!';
+    bCommand = *apMacro == '!';
     return this;
 }
 }   // namespace ns_ConsoleMacro_ctor
@@ -3595,7 +3595,7 @@ struct Anonymous_namespace_ConsoleHotkeyArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array: destroys every item; frees the block too when freeMemory is set.
-void Anonymous_namespace_ConsoleHotkeyArray::Clear(bool freeMemory)
+void Anonymous_namespace_ConsoleHotkeyArray::Clear(bool abFreeMemory)
 {
     if (data) {
         Anonymous_namespace_ConsoleHotkey* items = static_cast<Anonymous_namespace_ConsoleHotkey*>(data);
@@ -3603,7 +3603,7 @@ void Anonymous_namespace_ConsoleHotkeyArray::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; i++) {
             items[i].ConsoleHotkey_dtor();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3627,7 +3627,7 @@ struct Anonymous_namespace_ConsoleMacroArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array: destroys every item; frees the block too when freeMemory is set.
-void Anonymous_namespace_ConsoleMacroArray::Clear(bool freeMemory)
+void Anonymous_namespace_ConsoleMacroArray::Clear(bool abFreeMemory)
 {
     if (data) {
         Anonymous_namespace_ConsoleMacro* items = static_cast<Anonymous_namespace_ConsoleMacro*>(data);
@@ -3635,7 +3635,7 @@ void Anonymous_namespace_ConsoleMacroArray::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; i++) {
             items[i].ConsoleMacro_dtor();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3658,10 +3658,10 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         Script_dtor(&entry->unk80);
         Script_dtor(&entry->unk00);
@@ -3688,10 +3688,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPathingLocationArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_DestructItems(uint32_t start, uint32_t count)
+void BSPathingLocationArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->ConsoleHotkey_dtor();
         ++item;
     }
@@ -3716,10 +3716,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems(uint32_t start, uint32_t count)
+void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->ConsoleMacro_dtor();
         ++item;
     }
@@ -3742,9 +3742,9 @@ struct ConsoleMacro
     uint8_t unknown000[0x30];
 };
 
-ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** items, uint32_t index)
+ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** items, uint32_t aiIndex)
 {
-    return &(*items)[index];
+    return &(*items)[aiIndex];
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt
 
@@ -3844,12 +3844,12 @@ struct BSTArrayInt {
     int* Items() { return static_cast<int*>(heap.data); }
 };
 
-bool BSTArray_Insert_Console(BSTArrayInt* array, uint32_t index, const int* value)
+bool BSTArray_Insert_Console(BSTArrayInt* array, uint32_t aiIndex, const int* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, index, sizeof(int));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
     if (inserted) {
-        new (&array->Items()[index]) int(*value);
+        new (&array->Items()[aiIndex]) int(*aValue);
     }
     return inserted;
 }
@@ -3865,9 +3865,9 @@ struct Anonymous_namespace_ConsoleHotkeyArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_ConsoleHotkeyArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Anonymous_namespace_ConsoleHotkeyArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 48  /* sizeof(`anonymous_namespace'::ConsoleHotkey) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(`anonymous_namespace'::ConsoleHotkey) */);
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_MoveItems
 
@@ -3881,9 +3881,9 @@ struct Anonymous_namespace_ConsoleMacroArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_ConsoleMacroArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Anonymous_namespace_ConsoleMacroArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 48  /* sizeof(`anonymous_namespace'::ConsoleMacro) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(`anonymous_namespace'::ConsoleMacro) */);
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_MoveItems
 
@@ -3951,10 +3951,10 @@ struct RecordArray
     BSTArrayBase base;
 };
 
-void RecordArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void RecordArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t size = base.size;
-    if (count == size)
+    if (aiHowMany == size)
     {
         Record* records = data();
         if (records)
@@ -3966,11 +3966,11 @@ void RecordArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove(uint32_t i
     }
     else
     {
-        Record* records = data() + index;
-        for (uint32_t i = 0; i < count; ++i)
+        Record* records = data() + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; ++i)
             records[i].ConsoleHotkey_dtor();
-        base.MoveItems(allocator.data, index, index + count, base.size - index - count, sizeof(Record));
-        base.size -= count;
+        base.MoveItems(allocator.data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(Record));
+        base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove
@@ -4011,15 +4011,15 @@ struct RecordArray {
     void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t length);
 };
 
-void RecordArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t length)
+void RecordArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (length == count) {
+    if (aiHowMany == count) {
         Clear();
     } else {
-        Destroy(records + index, length);
-        BSTArrayBase_MoveItems(&count, records, index, index + length, count - index - length,
+        Destroy(records + aiIndex, aiHowMany);
+        BSTArrayBase_MoveItems(&count, records, aiIndex, aiIndex + aiHowMany, count - aiIndex - aiHowMany,
                       sizeof(ArrayRecord));
-        count -= length;
+        count -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove
@@ -4038,12 +4038,12 @@ struct Container
 
 void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x30];
     Entry* entries = object->entries;
-    Entry* secondEntry = &entries[secondIndex];
-    BSTArrayInternal_SwapElements(&entries[firstIndex], secondEntry, result, 0x30);
+    Entry* secondEntry = &entries[aiIndex2];
+    BSTArrayInternal_SwapElements(&entries[aiIndex1], secondEntry, result, 0x30);
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap
 
@@ -4061,12 +4061,12 @@ struct Container
 
 void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x30];
     Entry* entries = object->entries;
-    Entry* secondEntry = &entries[secondIndex];
-    BSTArrayInternal_SwapElements(&entries[firstIndex], secondEntry, result, 0x30);
+    Entry* secondEntry = &entries[aiIndex2];
+    BSTArrayInternal_SwapElements(&entries[aiIndex1], secondEntry, result, 0x30);
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap
 
@@ -4076,10 +4076,10 @@ void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, u
 
 // src: reasoned name (one instance of a BSTArray template). Swaps two 0x30-byte items, using a temporary on the
 // stack.
-void BSTArrayInternal_SwapItems_ConsoleHotkey_48_Swap(void* first, void* second)
+void BSTArrayInternal_SwapItems_ConsoleHotkey_48_Swap(void* apItem1, void* apItem2)
 {
-    char temporary[0x30];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x30);
+    char tempBuffer[0x30];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x30);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ConsoleHotkey_48_Swap
 
@@ -4089,10 +4089,10 @@ void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, u
 
 // src: reasoned name (one instance of a BSTArray template). Swaps two 0x30-byte items, using a temporary on the
 // stack.
-void BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap(void* first, void* second)
+void BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap(void* apItem1, void* apItem2)
 {
-    char temporary[0x30];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x30);
+    char tempBuffer[0x30];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x30);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap
 

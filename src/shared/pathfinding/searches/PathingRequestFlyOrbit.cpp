@@ -60,12 +60,12 @@ struct PathingRequestFlyOrbit : PathingRequestFly
 extern const void* const PathingRequestFlyOrbit_vftable[];
 void PathingRequestFly_ctor(PathingRequestFly* request);
 
-PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_float(float orbitRadius, uint32_t direction)
+PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_float(float afRadius, uint32_t aeDirection)
 {
     PathingRequestFly_ctor(this);
     dispatch = PathingRequestFlyOrbit_vftable;
-    radius = orbitRadius;
-    orbitDirection = direction;
+    radius = afRadius;
+    orbitDirection = aeDirection;
     return this;
 }
 }   // namespace ns_PathingRequestFlyOrbit_ctor_float
@@ -88,12 +88,12 @@ public:
     unsigned int orbitB;
 };
 
-PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_2(const PathingRequestFlyOrbit& a_other)
+PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_2(const PathingRequestFlyOrbit& aRequest)
 {
-    PathingRequestFly_ctor_2(a_other);
+    PathingRequestFly_ctor_2(aRequest);
     this->PathingRequestFlyOrbit::~PathingRequestFlyOrbit();
-    orbitA = a_other.orbitA;
-    orbitB = a_other.orbitB;
+    orbitA = aRequest.orbitA;
+    orbitB = aRequest.orbitB;
     return this;
 }
 }   // namespace ns_PathingRequestFlyOrbit_ctor_2
@@ -193,11 +193,11 @@ public:
 };
 
 // src: RTTI (PathingRequestFlyOrbit, virtual function slot 3); reasoned name
-void PathingRequestFlyOrbit::SaveToStream(BSPathingStreamWrite* stream)
+void PathingRequestFlyOrbit::SaveToStream(BSPathingStreamWrite* arStream)
 {
-    PathingRequestFly_Write(this, stream);
-    stream->WriteFloat(orbitRadius);
-    stream->WriteUInt32(orbitDirection);
+    PathingRequestFly_Write(this, arStream);
+    arStream->WriteFloat(orbitRadius);
+    arStream->WriteUInt32(orbitDirection);
 }
 }   // namespace ns_PathingRequestFlyOrbit_Write
 
@@ -255,10 +255,10 @@ struct FlyOrbitFactory {
     FlyOrbitFactory* AutoRegisterCreator_ctor_PathingRequestFlyOrbit(const uint32_t& key);
 };
 
-FlyOrbitFactory* FlyOrbitFactory::AutoRegisterCreator_ctor_PathingRequestFlyOrbit(const uint32_t& key) {
+FlyOrbitFactory* FlyOrbitFactory::AutoRegisterCreator_ctor_PathingRequestFlyOrbit(const uint32_t& arIdentifier) {
     dispatch = &AutoRegisterFactory_vftable_PathingRequestFlyOrbit;
     FlyOrbitFactory* registeredFactory = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), key, registeredFactory);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), arIdentifier, registeredFactory);
     dispatch = &AutoRegisterCreator_vftable_PathingRequestFlyOrbit;
     return this;
 }
@@ -341,19 +341,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(PathingFactoryManager* mana
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(PathingFactoryManager* manager);
 
 // Registers the factory with the pathing factory manager, retrying until the registration is accepted.
-PathingFactory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit(PathingFactory* factory, uint32_t id)
+PathingFactory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit(PathingFactory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     PathingFactory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyOrbit;
     PathingFactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyOrbit;

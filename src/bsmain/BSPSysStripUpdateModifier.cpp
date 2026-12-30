@@ -209,13 +209,13 @@ public:
 
 // src: RTTI (slot 40 of BSPSysStripUpdateModifier's vtable) and a reasoned name. Adds a new strip point to every
 // active particle whose last point is older than the update interval.
-bool Update(BSPSysStripUpdateModifier* modifier, float time, NiPSysData* data, NiPoint3* system, NiPoint3* unused,
-            NiColorA* transform)
+bool Update(BSPSysStripUpdateModifier* modifier, float afTime, NiPSysData* apData, NiPoint3* apVerts, NiPoint3* unused,
+            NiColorA* apColors)
 {
-    int count = data->m_usActive;
+    int count = apData->m_usActive;
     for (uint16_t i = 0; i < count; ++i) {
-        if (time - BSStripPSysData_GetPointLastUpdateTime(data, i) > modifier->updateDelta) {
-            BSStripPSysData_UpdatePoints(data, i, time, system, transform);
+        if (afTime - BSStripPSysData_GetPointLastUpdateTime(apData, i) > modifier->updateDelta) {
+            BSStripPSysData_UpdatePoints(apData, i, afTime, apVerts, apColors);
         }
     }
     return true;
@@ -250,9 +250,9 @@ public:
     void Initialize(NiPSysData* data, uint16_t particle, NiPoint3*);
 };
 
-void BSPSysStripUpdateModifier::Initialize(NiPSysData* data, uint16_t particle, NiPoint3*)
+void BSPSysStripUpdateModifier::Initialize(NiPSysData* apData, uint16_t ausNewParticle, NiPoint3*)
 {
-    static_cast<BSStripPSysData*>(data)->InitializePoint(particle);
+    static_cast<BSStripPSysData*>(apData)->InitializePoint(ausNewParticle);
 }
 }   // namespace ns_BSPSysStripUpdateModifier_Initialize
 

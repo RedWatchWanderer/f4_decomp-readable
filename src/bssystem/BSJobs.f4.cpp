@@ -38,7 +38,7 @@ struct JobList
     JobListLocal* pJob;
     void BSJobs_JobList_AddJob(void* a, void* b, void* c);
 };
-void JobList::BSJobs_JobList_AddJob(void* a, void* b, void* c)
+void JobList::BSJobs_JobList_AddJob(void* aFunction, void* apData, void* apName)
 {
 //@@BODY
     JobListLocal* self = pJob;
@@ -47,9 +47,9 @@ void JobList::BSJobs_JobList_AddJob(void* a, void* b, void* c)
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
     uint32_t index = self->base.AddUninitialized(functor, cap, sizeof(Triple));
     Triple* item = (Triple*)self->data + index;
-    item->a = a;
-    item->b = b;
-    item->c = c;
+    item->a = aFunction;
+    item->b = apData;
+    item->c = apName;
 }
 }   // namespace ns_BSJobs_JobList_AddJob
 
@@ -211,15 +211,15 @@ struct JobListLocal : public BSTArrayHeapAllocator
     BSTArrayBase base;                  // 0x10
     void BSJobs_JobListLocal_AddJob(void* a, void* b, void* c);
 };
-void JobListLocal::BSJobs_JobListLocal_AddJob(void* a, void* b, void* c)
+void JobListLocal::BSJobs_JobListLocal_AddJob(void* aFunction, void* apData, void* apName)
 {
     ScopedMemoryContext scope(0x56);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, capacity, sizeof(Triple));
     Triple* item = (Triple*)data + index;
-    item->a = a;
-    item->b = b;
-    item->c = c;
+    item->a = aFunction;
+    item->b = apData;
+    item->c = apName;
 }
 }   // namespace ns_BSJobs_JobListLocal_AddJob
 

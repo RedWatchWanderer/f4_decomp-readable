@@ -14,9 +14,9 @@ public:
     CombatInventory* ranges;   // 0x50
 };
 
-bool IsActorAdvancing(Actor* attacker)
+bool IsActorAdvancing(Actor* apActor)
 {
-    const CombatInventory* const ranges = attacker->pCombatController->ranges;
+    const CombatInventory* const ranges = apActor->pCombatController->ranges;
     const float minimumRange = fCombatRangedGrenadeThrowMinimumRange.Float();
     const float range = ranges->fMaximumOffensiveRange > minimumRange ? ranges->fMaximumOffensiveRange : minimumRange;
     return !(range >= ranges->fEffectiveDistanceMin);

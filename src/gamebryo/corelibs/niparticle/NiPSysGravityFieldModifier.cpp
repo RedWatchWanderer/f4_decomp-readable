@@ -41,7 +41,7 @@ struct ContextSave_NiPSysGravityFieldModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -52,7 +52,7 @@ NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* sel
 		clone = NiPSysGravityFieldModifier_ctor(memory);
 	else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
 	NiPSysGravityFieldModifier_SetDirection(clone, &self->gravityAxis);
 	save.Restore();
 	return (NiObject*)clone;
@@ -120,10 +120,10 @@ struct NiPSysGravityFieldModifier
 void NiPSysFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiStream* stream);
 void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, const NiPoint3* direction);
 
-void NiPSysGravityFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiStream& stream)
+void NiPSysGravityFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiStream& kStream)
 {
-	NiPSysFieldModifier_LoadBinary(self, &stream);
-	NiPoint3_LoadBinary(&self->direction, &stream);
+	NiPSysFieldModifier_LoadBinary(self, &kStream);
+	NiPoint3_LoadBinary(&self->direction, &kStream);
 	NiPSysGravityFieldModifier_SetDirection(self, &self->direction);
 }
 }   // namespace ns_NiPSysGravityFieldModifier_LoadBinary
@@ -184,10 +184,10 @@ public:
     NiPoint3 direction;
 };
 
-void NiPSysGravityFieldModifier::SaveBinary(NiStream& stream)
+void NiPSysGravityFieldModifier::SaveBinary(NiStream& kStream)
 {
-    NiPSysFieldModifier::SaveBinary(stream);
-    direction.SaveBinary(stream);
+    NiPSysFieldModifier::SaveBinary(kStream);
+    direction.SaveBinary(kStream);
 }
 }   // namespace ns_NiPSysGravityFieldModifier_SaveBinary
 
@@ -267,15 +267,15 @@ struct NiPSysGravityFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, NiCloningProcess& cloning)
+void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, NiCloningProcess& kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysGravityFieldModifier* dest = (NiPSysGravityFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

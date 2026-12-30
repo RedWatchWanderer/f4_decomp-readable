@@ -598,7 +598,7 @@ namespace Workshop
 
     // src: PC_PDB_2019 0x14022bfd0
     template <class T>
-    void UpdateForegroundReference(T& arFinder, const ContextData& arContext, bool abCheckOcclusion)
+    void UpdateForegroundReference(T& arFunctor, const ContextData& arContext, bool aLineOfSight)
     {
         if (!arContext.pParentCell)
         {
@@ -613,25 +613,25 @@ namespace Workshop
 
         if ((Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook & 1u) == 0)
         {
-            Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook = arFinder.QCastDistance();
+            Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook = arFunctor.QCastDistance();
             Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook |= 1u;
         }
         float fCastDist = Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook;
 
-        hkVector4f startPos;
-        startPos(0) = arContext.LookPos.x * fBS2HkScaleSC_Workshop;
-        startPos(1) = arContext.LookPos.y * fBS2HkScaleSC_Workshop;
-        startPos(2) = arContext.LookPos.z * fBS2HkScaleSC_Workshop;
-        startPos(3) = 0.0f;
+        hkVector4f hkorigin;
+        hkorigin(0) = arContext.LookPos.x * fBS2HkScaleSC_Workshop;
+        hkorigin(1) = arContext.LookPos.y * fBS2HkScaleSC_Workshop;
+        hkorigin(2) = arContext.LookPos.z * fBS2HkScaleSC_Workshop;
+        hkorigin(3) = 0.0f;
 
-        hkVector4f lookDir;
-        lookDir(0) = arContext.LookDir.x;
-        lookDir(1) = arContext.LookDir.y;
-        lookDir(2) = arContext.LookDir.z;
-        lookDir(3) = 0.0f;
+        hkVector4f hkdir;
+        hkdir(0) = arContext.LookDir.x;
+        hkdir(1) = arContext.LookDir.y;
+        hkdir(2) = arContext.LookDir.z;
+        hkdir(3) = 0.0f;
 
         hkVector4f endPos;
-        endPos.setAddMul(startPos, lookDir, hkSimdFloat32(fCastDist * fBS2HkScaleSC_Workshop));
+        endPos.setAddMul(hkorigin, hkdir, hkSimdFloat32(fCastDist * fBS2HkScaleSC_Workshop));
 
         unsigned char shapeBuffer[256];
         hknpSphereShape* pSphere = hknpSphereShape::createInPlace(
@@ -640,8 +640,8 @@ namespace Workshop
             shapeBuffer,
             sizeof(shapeBuffer));
 
-        hknpClosestUniqueBodyIdHitCollector collector(startPos);
-        hknpShapeCastQuery query(*pSphere, startPos, endPos);
+        hknpClosestUniqueBodyIdHitCollector collector(hkorigin);
+        hknpShapeCastQuery query(*pSphere, hkorigin, endPos);
 
         if (Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook == L_UNIDENTIFIED)
         {
@@ -654,16 +654,16 @@ namespace Workshop
             Workshop_UpdateForegroundReference_ulCastCollisionSC_FindMagnetismRefrenceAlongLook = ~((1ull << Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook) | (1ull << L_ACTORZONE));
         }
 
-        hknpBSCustomCollisionFilter filter(Workshop_UpdateForegroundReference_ulCastCollisionSC_FindMagnetismRefrenceAlongLook);
+        hknpBSCustomCollisionFilter customFilter(Workshop_UpdateForegroundReference_ulCastCollisionSC_FindMagnetismRefrenceAlongLook);
         query.m_filterData.m_collisionFilterInfo = 0x60000u;
-        filter.SetupQueryForCustomFilter(query);
+        customFilter.SetupQueryForCustomFilter(query);
 
-        hkRotationf identityRot;
-        identityRot.setIdentity();
+        hkRotationf rot;
+        rot.setIdentity();
 
         {
             bhkAutoWorldMark lock(pWorld, bhkAutoWorldMark::Read);
-            pWorld->spWorldNP->castShape(query, identityRot, &collector, 0);
+            pWorld->spWorldNP->castShape(query, rot, &collector, 0);
         }
 
         bool bFound = false;
@@ -676,13 +676,13 @@ namespace Workshop
                 const hknpCollisionResult& hit = collector.getHits()[i];
                 CFilter hitFilter(hit.m_hitBodyInfo.m_shapeCollisionFilterInfo);
 
-                bBlocked = abCheckOcclusion && hitFilter.GetGroup() == 7u && hitFilter.GetLayer() != L_NONCOLLIDABLE;
+                bBlocked = aLineOfSight && hitFilter.GetGroup() == 7u && hitFilter.GetLayer() != L_NONCOLLIDABLE;
                 if (!bBlocked)
                 {
                     if (hitFilter.GetLayer() != L_TRIGGER)
                     {
                         TESObjectREFR* pRefr = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
-                        if (abCheckOcclusion && !pRefr && (hitFilter.GetLayer() == L_TERRAIN || hitFilter.GetLayer() == L_STATIC))
+                        if (aLineOfSight && !pRefr && (hitFilter.GetLayer() == L_TERRAIN || hitFilter.GetLayer() == L_STATIC))
                         {
                             bBlocked = true;
                         }
@@ -701,15 +701,15 @@ namespace Workshop
                                     }
                                 }
 
-                                if (!IsInteractionBlocked(*pRefr) && arFinder.IsValid(*pRefr))
+                                if (!IsInteractionBlocked(*pRefr) && arFunctor.IsValid(*pRefr))
                                 {
                                     bFound = true;
                                     ObjectRefHandle hRef;
-                                    arFinder(*TESObjectREFR_GetHandle(pRefr, &hRef));
+                                    arFunctor(*TESObjectREFR_GetHandle(pRefr, &hRef));
                                 }
                                 else
                                 {
-                                    bBlocked = abCheckOcclusion;
+                                    bBlocked = aLineOfSight;
                                 }
                             }
                         }
@@ -720,7 +720,7 @@ namespace Workshop
 
         if (!bFound)
         {
-            arFinder(BSUntypedPointerHandle_21_5_hNull);
+            arFunctor(BSUntypedPointerHandle_21_5_hNull);
         }
     }
 

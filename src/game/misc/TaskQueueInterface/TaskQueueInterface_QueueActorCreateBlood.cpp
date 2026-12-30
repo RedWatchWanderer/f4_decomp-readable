@@ -62,19 +62,19 @@ public:
     BSPackedTaskQueue* m_queue;
 };
 
-void TaskQueueInterface::QueueHitData(TESObjectREFR* target, const HitData& hit) {
+void TaskQueueInterface::QueueHitData(TESObjectREFR* apTarget, const HitData& arHitData) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 6;
-    task.target = target;
-    if (target) {
-        _InterlockedIncrement(&target->m_handleRefCount);
+    task.target = apTarget;
+    if (apTarget) {
+        _InterlockedIncrement(&apTarget->m_handleRefCount);
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(0xe0, 0, false);
-    HitData* copy = mem ? new (mem) HitData(hit) : 0;
+    HitData* copy = mem ? new (mem) HitData(arHitData) : 0;
     task.hitData = copy;
 
     if (TaskQueueInterface_bActive) {

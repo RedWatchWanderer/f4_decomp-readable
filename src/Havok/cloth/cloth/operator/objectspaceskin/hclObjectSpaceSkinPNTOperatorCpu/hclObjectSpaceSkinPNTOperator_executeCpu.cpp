@@ -90,7 +90,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e91870
-void hclObjectSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms, const hclBuffer& buffer) const
+void hclObjectSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transformSetIn, const hclBuffer& bufferOut) const
 {
     using namespace hclNSObjectSpaceDeformer;
     typedef hclObjectSpaceDeformer::LocalBlockPNT LocalBlockPNT;
@@ -99,28 +99,28 @@ void hclObjectSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms
     hkMonitorStream* monitor = hkMonitorStream::getInstancePtr();
     monitor->addTimer("TtObject-Space Skin (PNT)");
 
-    const int simdTangent = buffer.m_tangent.m_flags & 1;
+    const int simdTangent = bufferOut.m_tangent.m_flags & 1;
     const int format =
-        ((buffer.m_normal.m_flags & 1) ? 0x10 : 0) + ((buffer.m_position.m_flags & 1) ? 0x100 : 0) + simdTangent;
+        ((bufferOut.m_normal.m_flags & 1) ? 0x10 : 0) + ((bufferOut.m_position.m_flags & 1) ? 0x100 : 0) + simdTangent;
 
     if (m_localPNTs.getSize() > 0) {
         const LocalBlockPNT* blocks = m_localPNTs.begin();
         switch (format) {
         case 0x100:
             _executeCpu<LocalBlockPNT, PackedBlockData, SIMDComponent, FloatComponent, FloatComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         case 0x110:
             _executeCpu<LocalBlockPNT, PackedBlockData, SIMDComponent, SIMDComponent, FloatComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         case 0x111:
             _executeCpu<LocalBlockPNT, PackedBlockData, SIMDComponent, SIMDComponent, SIMDComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         default:
             _executeCpu<LocalBlockPNT, PackedBlockData, FloatComponent, FloatComponent, FloatComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         }
     } else {
@@ -128,19 +128,19 @@ void hclObjectSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms
         switch (format) {
         case 0x100:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, SIMDComponent, FloatComponent, FloatComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         case 0x110:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, SIMDComponent, SIMDComponent, FloatComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         case 0x111:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, SIMDComponent, SIMDComponent, SIMDComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         default:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, FloatComponent, FloatComponent, FloatComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         }
     }

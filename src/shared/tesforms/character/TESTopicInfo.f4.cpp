@@ -223,40 +223,40 @@ TESResponse* TESResponse_ctor(void* memory);
 void    TESResponse_Load(TESResponse* response, TESFile* file);
 void    TESTopic_InsertInfo(void* manager, TESTopicInfo* info, uint32_t index);
 
-bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
+bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x4f)
+    if (TESFile_GetTESForm(apFile) != 0x4f)
         return false;
     if (!TESTopic_pLastTopic)
         return false;
-    uint32_t previous = 0xFFFFFFFF;
-    uint32_t quest = 0;
+    uint32_t iPrevInfoID = 0xFFFFFFFF;
+    uint32_t questID = 0;
     TESResponse* current = 0;
-    TESForm_LoadForm(this, file);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    TESForm_LoadForm(this, apFile);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         union { uint32_t value; uint16_t shortValue; };
         switch (chunk) {
         case 0x41464c41:
             {
                 value = 0xFFFFFFFF;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetForcedAlias(this, value);
             }
             break;
         case 0x41445443:
-            TESCondition_Load(conditions, file);
+            TESCondition_Load(conditions, apFile);
             break;
         case 0x314d414e:
             if (current)
-                TESResponse_LoadResponseText(current, file);
+                TESResponse_LoadResponseText(current, apFile);
             break;
         case 0x41544144:
             {
-                InfoData data;
-                if (TESFile_GetChunkData_uint(file, &data, 8)) {
-                    m_Data_usFlags = data.flags;
-                    m_Data_usTimeUntilReset = (uint16_t)(uint32_t)(data.resetHours * 65535.0f);
+                InfoData oldData;
+                if (TESFile_GetChunkData_uint(apFile, &oldData, 8)) {
+                    m_Data_usFlags = oldData.flags;
+                    m_Data_usTimeUntilReset = (uint16_t)(uint32_t)(oldData.resetHours * 65535.0f);
                 }
             }
             break;
@@ -264,21 +264,21 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x43434e49:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetChallengeLevel(this, value);
             }
             break;
@@ -289,19 +289,19 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x45455247:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetGreetDistance(this, value);
             }
             break;
         case 0x45435354:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetScene(this, value);
             }
             break;
         case 0x444e424f:
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -309,67 +309,67 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 0x49545351:
-            TESFile_GetChunkData_uint(file, &quest, 4);
-            TESForm::AddCompileIndex(quest, file);
+            TESFile_GetChunkData_uint(apFile, &questID, 4);
+            TESForm::AddCompileIndex(questID, apFile);
             break;
         case 0x46415253:
             if (current) {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESResponse_SetCameraPath(current, value);
             }
             break;
         case 0x4d414e41:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetSpeaker(this, value);
             }
             break;
         case 0x4d414e50:
-            TESFile_GetChunkData_uint(file, &previous, 4);
-            if (previous)
-                TESForm::AddCompileIndex(previous, file);
+            TESFile_GetChunkData_uint(apFile, &iPrevInfoID, 4);
+            if (iPrevInfoID)
+                TESForm::AddCompileIndex(iPrevInfoID, apFile);
             break;
         case 0x4d414e45:
-            TESFile_GetChunkData_uint(file, &m_Data_usFlags, 4);
+            TESFile_GetChunkData_uint(apFile, &m_Data_usFlags, 4);
             break;
         case 0x4d414e44:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 pDataInfo = value;
             }
             break;
         case 0x4d414e47:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetParentInfoGroup(this, value);
             }
             break;
         case 0x4d414e53:
             if (current) {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESResponse_SetSpeakerIdle(current, value);
             }
             break;
         case 0x4d414e4c:
             if (current) {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESResponse_SetListenerIdle(current, value);
             }
             break;
         case 0x4d414e54:
             if (current) {
                 shortValue = 0;
-                TESFile_GetChunkData_uint(file, &shortValue, 2);
+                TESFile_GetChunkData_uint(apFile, &shortValue, 2);
                 current->Data_uiPercent = shortValue;
             }
             break;
@@ -377,7 +377,7 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 BGSLocalizedString text;
                 BGSLocalizedString_ctor(&text);
-                BGSLocalizedString_LoadChunk(&text, file);
+                BGSLocalizedString_LoadChunk(&text, apFile);
                 AllPromptMap_at_8.Insert(this, text, value);
                 BSFixedStringCS_dtor(&text);
             }
@@ -385,25 +385,25 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x4d414e4f:
             {
                 value = 0;
-                if (TESFile_GetChunkData_uint(file, &value, 4))
+                if (TESFile_GetChunkData_uint(apFile, &value, 4))
                     TESTopicInfo_SetSoundOutputModel(this, value);
             }
             break;
         case 0x4d414e49:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 ucSubtitlePriority = (uint8_t)value;
             }
             break;
         case 0x4e525450:
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 0x52564f49:
             {
                 BSFixedString text;
                 BSFixedString_ctor(&text);
-                TESFile_GetChunkString(file, &text);
+                TESFile_GetChunkString(apFile, &text);
                 if (BSFixedString_QLength(&text)) {
                     AllOverrideFilenameMap_at_8.Insert(this, text, value);
                 }
@@ -412,26 +412,26 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x51444f4d:
             {
                 value = 0;
-                if (TESFile_GetChunkData_uint(file, &value, 4))
+                if (TESFile_GetChunkData_uint(apFile, &value, 4))
                     pResetGlobal = value;
             }
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 0x53514954:
             {
-                IndexPair pair;
-                pair.first = TESQuestStage_usInvalidStageIndexC;
-                pair.second = TESQuestStage_usInvalidStageIndexC;
-                TESFile_GetChunkData_uint(file, &pair, 4);
-                TESTopicInfo_SetQuestStages(this, pair.first, pair.second);
+                IndexPair kdata;
+                kdata.first = TESQuestStage_usInvalidStageIndexC;
+                kdata.second = TESQuestStage_usInvalidStageIndexC;
+                TESFile_GetChunkData_uint(apFile, &kdata, 4);
+                TESTopicInfo_SetQuestStages(this, kdata.first, kdata.second);
             }
             break;
         case 0x56544e49:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 TESTopicInfo_SetScenePhaseIndex(this, value);
             }
             break;
@@ -444,7 +444,7 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
                     current = TESResponse_ctor(memory);
                 else
                     current = 0;
-                TESResponse_Load(current, file);
+                TESResponse_Load(current, apFile);
                 if (!m_ListResponses) {
                     m_ListResponses = current;
                 } else {
@@ -457,16 +457,16 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
             }
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     m_Data_usFlags &= 0xBFFF;
     uint32_t flags = formFlags;
     if ((bool)((flags >> 6) & 1) && !(bool)((m_Data_usFlags >> 8) & 1) && pResetGlobal == 0 && m_Data_usTimeUntilReset == 0)
         m_Data_usFlags |= 0x100;
     if (!(bool)((flags >> 5) & 1))
-        TESTopic_InsertInfo(TESTopic_pLastTopic, this, previous);
+        TESTopic_InsertInfo(TESTopic_pLastTopic, this, iPrevInfoID);
     if (!(bool)((formFlags >> 6) & 1) && (m_Data_usFlags & 0x200))
         ucSubtitlePriority = 3;
     return true;

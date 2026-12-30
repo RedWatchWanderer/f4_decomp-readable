@@ -445,11 +445,11 @@ void BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(void* a_root, PolicyR
 bool BGSParticleArrayAttach::Attach(void* a_args)
 {
     AttachArgs* args = static_cast<AttachArgs*>(a_args);
-    CollectEmitterPolicy policy;
-    PolicyRef nodeRef = { &policy };
+    CollectEmitterPolicy collectPolicy;
+    PolicyRef nodeRef = { &collectPolicy };
     BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(args->node, &nodeRef);
-    PolicyRef rootRef = { &policy };
-    BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(args->source->emitterRoot, &rootRef);
+    PolicyRef attachVisitor = { &collectPolicy };
+    BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(args->source->emitterRoot, &attachVisitor);
     nodeRef.policy->Finish();
     return true;
 }

@@ -103,17 +103,17 @@ struct NiAnimationKey
 
 extern "C" void NiPosKey_SaveBinary(void* object, void* element);
 
-void NiLinPosKey_SaveToStream(void* object, NiAnimationKey* elements, uint32_t count)
+void NiLinPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t uiNumKeys)
 {
-    if (count == 0)
+    if (uiNumKeys == 0)
         return;
 
-    uint64_t remaining = count;
-    NiAnimationKey* current = elements;
+    uint64_t remaining = uiNumKeys;
+    NiAnimationKey* current = pkKeys;
 
     do
     {
-        NiPosKey_SaveBinary(object, current);
+        NiPosKey_SaveBinary(stream, current);
         ++current;
     } while (--remaining);
 }
@@ -130,11 +130,11 @@ struct FourU32 {
     uint32_t d;
 };
 
-void NiLinPosKey_Copy(FourU32* dst, const FourU32* src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
+void NiLinPosKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
+    pkNewKey->a = pkOrigKey->a;
+    pkNewKey->b = pkOrigKey->b;
+    pkNewKey->c = pkOrigKey->c;
+    pkNewKey->d = pkOrigKey->d;
 }
 }   // namespace ns_NiLinPosKey_Copy
 
@@ -188,11 +188,11 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiLinPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+void NiLinPosKey::Interpolate(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1, void* pResult)
 {
-    const NiPoint3& start = static_cast<const NiLinPosKey*>(startKey)->position;
-    const NiPoint3& end = static_cast<const NiLinPosKey*>(endKey)->position;
-    *static_cast<NiPoint3*>(result) = end * fraction + start * (1.0f - fraction);
+    const NiPoint3& start = static_cast<const NiLinPosKey*>(pKey0)->position;
+    const NiPoint3& end = static_cast<const NiLinPosKey*>(pKey1)->position;
+    *static_cast<NiPoint3*>(pResult) = end * fTime + start * (1.0f - fTime);
 }
 }   // namespace ns_NiLinPosKey_Interpolate
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -218,9 +218,9 @@ protected:
 };
 
 // src: TABLE (InterpolateD1 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = static_cast<const NiLinPosKey*>(endKey)->position - static_cast<const NiLinPosKey*>(startKey)->position;
+    *static_cast<NiPoint3*>(pResult) = static_cast<const NiLinPosKey*>(pKey1)->position - static_cast<const NiLinPosKey*>(pKey0)->position;
 }
 }   // namespace ns_NiLinPosKey_InterpolateD1
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

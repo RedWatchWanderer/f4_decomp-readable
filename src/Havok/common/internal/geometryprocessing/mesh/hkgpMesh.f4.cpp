@@ -988,18 +988,18 @@ void hkgpMesh::simplify(const SimplifyConfig& config)
             Triangle* nextTriangle = triangle->m_next;
             for (int i = 0; i < 3; ++i)
             {
-                const Edge edge(triangle, i);
-                const Edge inverse = edge.inverse();
-                if (!edge.adjacentTriangle())
+                const Edge e(triangle, i);
+                const Edge inverse = e.inverse();
+                if (!e.adjacentTriangle())
                     continue;
 
                 CollapseMetric metric;
                 metric.m_mesh = this;
-                metric.m_position = edge.end()->m_position;
+                metric.m_position = e.end()->m_position;
                 metric.m_oldArea = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
                 metric.m_newArea = metric.m_oldArea;
                 metric.m_minNormalDot = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
-                edge.applyFan(metric);
+                e.applyFan(metric);
 
                 if (metric.m_minNormalDot.isLess(config.m_minNormalDot))
                     continue;
@@ -1009,13 +1009,13 @@ void hkgpMesh::simplify(const SimplifyConfig& config)
                     continue;
 
                 // Keep boundary vertices intact: the start vertex must have a closed fan.
-                FanEdgeCollector startFan;
-                edge.applyFan(startFan);
+                FanEdgeCollector fanS;
+                e.applyFan(fanS);
                 bool closed = true;
-                const int edgeCount = startFan.m_edges.getSize();
+                const int edgeCount = fanS.m_edges.getSize();
                 for (hkLong j = 0; j < edgeCount; ++j)
                 {
-                    const Edge& spoke = startFan.m_edges.begin()[j];
+                    const Edge& spoke = fanS.m_edges.begin()[j];
                     if (!spoke.adjacentTriangle() || !spoke.next().adjacentTriangle())
                     {
                         closed = false;
@@ -1025,29 +1025,29 @@ void hkgpMesh::simplify(const SimplifyConfig& config)
                 if (!closed)
                     continue;
 
-                FanEdgeCollector endFan;
-                inverse.applyFan(endFan);
+                FanEdgeCollector fanE;
+                inverse.applyFan(fanE);
                 // A tag of three identifies a neighbor common to the two endpoint fans.
-                startFan.setVerticesTag(0);
-                endFan.setVerticesTag(0);
-                for (int j = 0; j < startFan.m_edges.getSize(); ++j)
-                    ++startFan.m_edges[j].end()->m_tag;
-                for (int j = 0; j < endFan.m_edges.getSize(); ++j)
-                    endFan.m_edges[j].end()->m_tag += 2;
+                fanS.setVerticesTag(0);
+                fanE.setVerticesTag(0);
+                for (int j = 0; j < fanS.m_edges.getSize(); ++j)
+                    ++fanS.m_edges[j].end()->m_tag;
+                for (int j = 0; j < fanE.m_edges.getSize(); ++j)
+                    fanE.m_edges[j].end()->m_tag += 2;
 
                 int sharedVertices = 0;
-                const int startFanSize = startFan.m_edges.getSize();
+                const int startFanSize = fanS.m_edges.getSize();
                 for (int j = 0; j < startFanSize; ++j)
                 {
-                    if (startFan.m_edges[j].end()->m_tag == 3)
+                    if (fanS.m_edges[j].end()->m_tag == 3)
                         ++sharedVertices;
                 }
                 if (sharedVertices == 2)
                 {
                     // Both triangles incident to this edge are about to be removed.
                     if (nextTriangle == triangle || nextTriangle == inverse.m_triangle)
-                        nextTriangle = edge.next().adjacentTriangle();
-                    collapseEdge(edge, false);
+                        nextTriangle = e.next().adjacentTriangle();
+                    collapseEdge(e, false);
                     changed = true;
                     break;
                 }
@@ -1404,16 +1404,16 @@ public:
 // src: PC_PDB_2019 0x14194ab40
 hkgpMesh *hkgpMesh::clone() const {
   hkgpMesh *copy = new hkgpMesh;
-  hkPointerMap<MeshVertex *, MeshVertex *> vertices;
+  hkPointerMap<MeshVertex *, MeshVertex *> vmap;
   copy->m_iconvexoverlap = m_iconvexoverlap;
   for (MeshVertex *v = m_vertices.head; v; v = v->next) {
-    vertices.insert(v, copy->m_vertices.allocate(*v));
+    vmap.insert(v, copy->m_vertices.allocate(*v));
   }
-  hkPointerMap<hkUlong, hkUlong> edges;
+  hkPointerMap<hkUlong, hkUlong> emap;
   for (Triangle *t = m_triangles.head; t; t = t->next) {
     Triangle *n = static_cast<Triangle *>(hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_Triangle_BaseVertex_hkgpMesh(&copy->m_triangles, t));
     for (int i = 0; i < 3; ++i)
-      n->vertices[i] = vertices.getWithDefault(t->vertices[i], 0);
+      n->vertices[i] = vmap.getWithDefault(t->vertices[i], 0);
     for (int i = 0; i < 3; ++i) {
       Edge src(t, i), dst(n, i);
       if (!(t->links[int(src.index)] & ~hkUlong(3))) {
@@ -1425,12 +1425,12 @@ hkgpMesh *hkgpMesh::clone() const {
         dst.bind(hkgpTopology_Edge_e_hkgpMeshBase);
       } else {
         Edge other(t->links[int(src.index)]);
-        Edge match(edges.getWithDefault(other.tag(), 0));
+        Edge match(emap.getWithDefault(other.tag(), 0));
         if (match.triangle) {
           dst.bind(match);
-          edges.remove(src.tag());
+          emap.remove(src.tag());
         } else
-          edges.insert(src.tag(), dst.tag());
+          emap.insert(src.tag(), dst.tag());
       }
     }
   }
@@ -1753,9 +1753,9 @@ bool hkgpMesh::rebuildConvexHull()
         config.m_buildMassProperties = true;
         m_convexHull = new hkgpConvexHull;
 
-        hkArray<hkVector4f> positions;
-        fetchPositions(positions);
-        m_convexHull->build(positions.begin(), positions.getSize(), config);
+        hkArray<hkVector4f> points;
+        fetchPositions(points);
+        m_convexHull->build(points.begin(), points.getSize(), config);
         if (m_convexHull->getDimensions() != 3) {
             delete m_convexHull;
             m_convexHull = 0;
@@ -2051,51 +2051,51 @@ struct EdgeTable
 };
 
 // src: PC_PDB_2019 0x14194c850
-void hkgpMesh::appendFromGeometryRaw(const hkGeometry& geometry, const hkMatrix4f& transform, bool flip)
+void hkgpMesh::appendFromGeometryRaw(const hkGeometry& geom, const hkMatrix4f& xform, bool flipOrientation)
 {
-    const bool identity = transform.isApproximatelyEqual(hkMatrix4f::getIdentity(),
+    const bool identity = xform.isApproximatelyEqual(hkMatrix4f::getIdentity(),
                                                          hkSimdFloat32::getConstant<HK_QUADREAL_EPS>());
-    hkArray<Vertex*> vertices;
-    EdgeTable edges;
-    vertices.setSize(geometry.m_vertices.getSize(), 0);
-    edges.reset(8209);
-    for (int i = 0; i < geometry.m_triangles.getSize(); ++i)
+    hkArray<Vertex*> v_map;
+    EdgeTable edgemap;
+    v_map.setSize(geom.m_vertices.getSize(), 0);
+    edgemap.reset(8209);
+    for (int i = 0; i < geom.m_triangles.getSize(); ++i)
     {
-        const hkGeometry::Triangle& src = geometry.m_triangles[i];
-        int indices[3];
-        indices[0] = src.m_a;
-        if (flip)
+        const hkGeometry::Triangle& src = geom.m_triangles[i];
+        int gi[3];
+        gi[0] = src.m_a;
+        if (flipOrientation)
         {
-            indices[1] = src.m_c;
-            indices[2] = src.m_b;
+            gi[1] = src.m_c;
+            gi[2] = src.m_b;
         }
         else
         {
-            indices[1] = src.m_b;
-            indices[2] = src.m_c;
+            gi[1] = src.m_b;
+            gi[2] = src.m_c;
         }
-        Vertex* v[3] = {0, 0, 0};
+        Vertex* vertices[3] = {0, 0, 0};
         for (int j = 0; j < 3; ++j)
         {
-            Vertex*& vertex = vertices[indices[j]];
+            Vertex*& vertex = v_map[gi[j]];
             if (!vertex)
             {
                 vertex = m_vertices.allocate();
-                vertex->m_source = geometry.m_vertices[indices[j]];
+                vertex->m_source = geom.m_vertices[gi[j]];
                 vertex->m_data.setZero();
                 if (identity)
                     vertex->m_position = vertex->m_source;
                 else
-                    transform.transformPosition(vertex->m_source, vertex->m_position);
+                    xform.transformPosition(vertex->m_source, vertex->m_position);
                 vertex->m_position.setW(vertex->m_source.getComponent<3>());
             }
-            v[j] = vertex;
+            vertices[j] = vertex;
         }
 
-        Vertex* first = v[0];
+        Vertex* first = vertices[0];
         hkVector4f ab, ac, plane;
-        ab.setSub(v[1]->m_position, first->m_position);
-        ac.setSub(v[2]->m_position, first->m_position);
+        ab.setSub(vertices[1]->m_position, first->m_position);
+        ac.setSub(vertices[2]->m_position, first->m_position);
         plane.setCross(ab, ac);
         if (!plane.normalizeIfNotZero<3>())
             continue;
@@ -2104,20 +2104,20 @@ void hkgpMesh::appendFromGeometryRaw(const hkGeometry& geometry, const hkMatrix4
         Triangle* triangle = m_triangles.allocate();
         triangle->m_winding = src.m_a < src.m_b;
         triangle->m_links[2] = triangle->m_links[1] = triangle->m_links[0] = 0;
-        triangle->m_material = geometry.m_triangles[i].m_material;
+        triangle->m_material = geom.m_triangles[i].m_material;
         triangle->m_userData = 0;
         triangle->m_plane = plane;
-        triangle->m_vertices[0] = v[0];
-        triangle->m_vertices[1] = v[1];
-        triangle->m_vertices[2] = v[2];
+        triangle->m_vertices[0] = vertices[0];
+        triangle->m_vertices[1] = vertices[1];
+        triangle->m_vertices[2] = vertices[2];
         for (int j = 0, prev = 2; j < 3; prev = j++)
         {
 
-            EdgeRecord key(triangle->m_vertices[prev], triangle->m_vertices[j]);
-            EdgeRecord* record = edges.find(key);
+            EdgeRecord se(triangle->m_vertices[prev], triangle->m_vertices[j]);
+            EdgeRecord* record = edgemap.find(se);
             if (!record)
-                record = edges.insert(key);
-            Vertex *a = key.m_a, *b = key.m_b;
+                record = edgemap.insert(se);
+            Vertex *a = se.m_a, *b = se.m_b;
             switch (++record->m_count)
             {
             case 1:
@@ -2213,9 +2213,9 @@ public:
 
 void hkgpMesh::appendFromConvexHull(const hkgpConvexHull* hull)
 {
-    hkGeometry geometry;
-    hull->generateGeometry(hkgpConvexHull::SOURCE_VERTICES, geometry);
-    appendFromGeometry(geometry, g_vectorfConstants_29_m128_f32_0, -1, false, true);
+    hkGeometry geom;
+    hull->generateGeometry(hkgpConvexHull::SOURCE_VERTICES, geom);
+    appendFromGeometry(geom, g_vectorfConstants_29_m128_f32_0, -1, false, true);
 }
 }   // namespace ns_hkgpMesh_appendFromConvexHull
 
@@ -2451,7 +2451,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x14194f000
-int hkgpMesh::buildPlaneIndices(float normalThreshold, float distanceThreshold, bool matchMaterials)
+int hkgpMesh::buildPlaneIndices(float minCosAngle, float minDistance, bool stopAtMaterialBoundaries)
 {
     m_planes.clear();
     m_planeTriangles.clear();
@@ -2462,9 +2462,9 @@ int hkgpMesh::buildPlaneIndices(float normalThreshold, float distanceThreshold, 
 
     hkArray<Triangle*> triangles;
     fetchAreaSortedTriangles(triangles, true);
-    hkArray<Edge> pending;
-    const hkSimdFloat32 minNormalDot = hkSimdFloat32::fromFloat(normalThreshold);
-    const hkSimdFloat32 maxDistance = hkSimdFloat32::fromFloat(distanceThreshold);
+    hkArray<Edge> stack;
+    const hkSimdFloat32 minNormalDot = hkSimdFloat32::fromFloat(minCosAngle);
+    const hkSimdFloat32 maxDistance = hkSimdFloat32::fromFloat(minDistance);
 
     for (int triangleIndex = 0; triangleIndex < triangles.getSize(); ++triangleIndex)
     {
@@ -2478,23 +2478,23 @@ int hkgpMesh::buildPlaneIndices(float normalThreshold, float distanceThreshold, 
             hkVector4f plane;
             plane.load<4>(&triangle->m_plane(0));
             triangle->m_planeIndex = m_planes.getSize();
-            pending.clear();
+            stack.clear();
             const Edge firstEdge(triangle, 0);
-            pending.pushBack(firstEdge);
-            pending.pushBack(Edge(triangle, 1));
-            pending.pushBack(Edge(triangle, 2));
+            stack.pushBack(firstEdge);
+            stack.pushBack(Edge(triangle, 1));
+            stack.pushBack(Edge(triangle, 2));
             m_planes.pushBack(plane);
             m_planeTriangles.pushBack(triangle);
 
-            while (pending.getSize() != 0)
+            while (stack.getSize() != 0)
             {
-                const Edge& edge = pending[pending.getSize() - 1];
+                const Edge& edge = stack[stack.getSize() - 1];
                 const hkUlong link = edge.m_triangle->m_links[edge.m_index];
-                pending.popBack();
+                stack.popBack();
                 const int neighborEdge = static_cast<int>(link & 3);
                 Triangle* neighbor = reinterpret_cast<Triangle*>(link & ~hkUlong(3));
                 if (neighbor && neighbor->m_planeIndex == -1 &&
-                    (!matchMaterials || neighbor->m_material == triangle->m_material))
+                    (!stopAtMaterialBoundaries || neighbor->m_material == triangle->m_material))
                 {
                     if (plane.dot<3>(neighbor->m_plane).isGreaterEqual(minNormalDot))
                     {
@@ -2504,8 +2504,8 @@ int hkgpMesh::buildPlaneIndices(float normalThreshold, float distanceThreshold, 
                         {
                             neighbor->m_planeIndex = triangle->m_planeIndex;
                             const int edgeShift = 2 * neighborEdge;
-                            pending.pushBack(Edge(neighbor, (0x09 >> edgeShift) & 3));
-                            pending.pushBack(Edge(neighbor, (0x12 >> edgeShift) & 3));
+                            stack.pushBack(Edge(neighbor, (0x09 >> edgeShift) & 3));
+                            stack.pushBack(Edge(neighbor, (0x12 >> edgeShift) & 3));
                         }
                     }
                 }
@@ -3516,25 +3516,25 @@ static inline void copyPosition(const hkVector4f& source, hkVector4f& destinatio
 
 // src: PC_PDB_2019 0x141955010
 void hkgpMesh::enumerateTriangleOverlaps(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c,
-                                       hkArray<hkgpMeshBase::Triangle*>& overlaps) const
+                                       hkArray<hkgpMeshBase::Triangle*>& triangles) const
 {
-    hkVector4f query[3];
-    copyPosition(a, query[0]);
-    copyPosition(b, query[1]);
-    copyPosition(c, query[2]);
-    hkAabb bounds;
-    hkgpMeshInternals::SimpleCollector candidates;
-    hkAabbUtil::calcAabb(query, 3, bounds);
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::aabbOverlapsWithEarlyExit(*m_trianglesTree, bounds,
-                                                                                  candidates);
+    hkVector4f triangle[3];
+    copyPosition(a, triangle[0]);
+    copyPosition(b, triangle[1]);
+    copyPosition(c, triangle[2]);
+    hkAabb aabb;
+    hkgpMeshInternals::SimpleCollector collector;
+    hkAabbUtil::calcAabb(triangle, 3, aabb);
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::aabbOverlapsWithEarlyExit(*m_trianglesTree, aabb,
+                                                                                  collector);
 
-    for (int i = 0; i < candidates.getSize(); ++i) {
-        hkVector4f triangle[3];
-        copyPosition(candidates[i]->m_vertices[0]->m_position, triangle[0]);
-        copyPosition(candidates[i]->m_vertices[1]->m_position, triangle[1]);
-        copyPosition(candidates[i]->m_vertices[2]->m_position, triangle[2]);
-        if (hkcdIntersectTriangleTriangle(query, triangle)) {
-            overlaps.pushBack(candidates[i]);
+    for (int i = 0; i < collector.getSize(); ++i) {
+        hkVector4f triangle2[3];
+        copyPosition(collector[i]->m_vertices[0]->m_position, triangle2[0]);
+        copyPosition(collector[i]->m_vertices[1]->m_position, triangle2[1]);
+        copyPosition(collector[i]->m_vertices[2]->m_position, triangle2[2]);
+        if (hkcdIntersectTriangleTriangle(triangle, triangle2)) {
+            triangles.pushBack(collector[i]);
         }
     }
 }
@@ -4095,11 +4095,11 @@ struct hkcdTreeQueries
 // src: PC_PDB_2019 0x1419579c0
 template <template <int, class> class Stack, int Capacity, int Flags>
 template <class TreeA, class TreeB, class Collector>
-void hkcdTreeQueries<Stack, Capacity, Flags>::allPairs(const TreeA& first, const TreeB& second, Collector& collector)
+void hkcdTreeQueries<Stack, Capacity, Flags>::allPairs(const TreeA& treeA, const TreeB& treeB, Collector& collector)
 {
     AllPairsWrapper<Collector> wrapper = {collector};
     Stack<Capacity, SlotPair<TreeA, TreeB> > stack;
-    binary(false, first, second, stack, wrapper, 0, 0);
+    binary(false, treeA, treeB, stack, wrapper, 0, 0);
 }
 
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> Queries;
@@ -6289,19 +6289,19 @@ private:
 template <>
 hkgpAbstractMeshDefinitions::Error
 hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkContainerHeapAllocator>::checkTopology(
-    bool checkUnusedVertices) const
+    bool checkForOrphanVertices) const
 {
     typedef hkgpMeshBase::Edge E;
     typedef hkgpMeshBase::Vertex V;
     typedef hkgpMeshBase::Triangle T;
     const T* triangle = m_triangles.m_first;
-    hkPointerMap<const V*, const V*, hkContainerHeapAllocator> vertices;
-    hkPointerMap<const T*, const T*, hkContainerHeapAllocator> triangles;
+    hkPointerMap<const V*, const V*, hkContainerHeapAllocator> vmap;
+    hkPointerMap<const T*, const T*, hkContainerHeapAllocator> tmap;
     for (; triangle; triangle = triangle->m_next) {
         for (int i = 0; i < 3; ++i) {
             const E edge(triangle, i);
             const E linked = edge.link();
-            if (!vertices.hasKey(edge.start())) {
+            if (!vmap.hasKey(edge.start())) {
                 const V* vertex = edge.start();
                 const V* current = m_vertices.m_first;
                 while (current && vertex != current) {
@@ -6310,7 +6310,7 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
                 if (!current) {
                     return VERTEX_NOT_IN_MESH;
                 }
-                vertices.insert(vertex, vertex);
+                vmap.insert(vertex, vertex);
             }
             if (edge.start() == edge.end()) {
                 return DEGENERATE_EDGE;
@@ -6319,11 +6319,11 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
                 if (triangle == linked.m_triangle) {
                     return SELF_LINKED_TRIANGLE;
                 }
-                if (!triangles.hasKey(linked.m_triangle)) {
+                if (!tmap.hasKey(linked.m_triangle)) {
                     if (!m_triangles.contains(linked.m_triangle)) {
                         return TRIANGLE_NOT_IN_MESH;
                     }
-                    triangles.insert(linked.m_triangle, linked.m_triangle);
+                    tmap.insert(linked.m_triangle, linked.m_triangle);
                 }
                 if (edge.start() != linked.end() || linked.start() != edge.end()) {
                     return EDGE_VERTEX_MISMATCH;
@@ -6334,7 +6334,7 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
             }
         }
     }
-    if (checkUnusedVertices && vertices.getSize() != m_vertices.m_size) {
+    if (checkForOrphanVertices && vmap.getSize() != m_vertices.m_size) {
         return UNUSED_VERTEX;
     }
     return TOPOLOGY_OK;
@@ -6472,16 +6472,16 @@ struct CollideShapeTriangle
 hkUint32 CollideShapeTriangle::processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext& leaf)
 {
     hkgpMeshBase::Triangle* t = (hkgpMeshBase::Triangle*)leaf.m_node->getData();
-    const hkVector4f plane = t->m_plane;
-    hkVector4f negPlane; negPlane.setNeg<4>(t->m_plane);
+    const hkVector4f normalPos = t->m_plane;
+    hkVector4f normalNeg; normalNeg.setNeg<4>(t->m_plane);
     hkSimdFloat32 margin; margin.setMax(hkSimdFloat32::fromFloat(1e-6f), -m_minDist);
-    hkVector4f support;
-    m_shape->getSupportingVertex(plane, support);
-    if (t->m_plane.dot4xyz1(support) < margin) return 1;
-    m_shape->getSupportingVertex(negPlane, support);
-    if (t->m_plane.dot4xyz1(support) > -margin) return 1;
-    hkgpMesh::TriangleShape triShape(t);
-    const hkSimdFloat32 d = hkSimdFloat32::fromFloat(m_ioverlap->distance(m_shape, &triShape, m_allowPenetration));
+    hkVector4f sv;
+    m_shape->getSupportingVertex(normalPos, sv);
+    if (t->m_plane.dot4xyz1(sv) < margin) return 1;
+    m_shape->getSupportingVertex(normalNeg, sv);
+    if (t->m_plane.dot4xyz1(sv) > -margin) return 1;
+    hkgpMesh::TriangleShape tshape(t);
+    const hkSimdFloat32 d = hkSimdFloat32::fromFloat(m_ioverlap->distance(m_shape, &tshape, m_allowPenetration));
     if (d > m_minDist) return 1;
     m_overlapping = true;
     if (m_triangles)

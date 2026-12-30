@@ -19,10 +19,10 @@ namespace ns_PipboyQuestMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyQuestMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_3917b636_operator_call
@@ -34,10 +34,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyQuestMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PipboyQuestMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -124,22 +124,22 @@ void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int)
 
 void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
 {
-    StackObj40 tmp;
+    StackObj40 sfQuestArray;
     void* tmp2;
     StackObj30 tmp3;
     Value* value = apThis->rDataObj;
-    tmp.m0 = 0;
-    tmp.m8 = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, &str_QuestsList, &tmp, (unsigned char)((value->m8 & 0x8f) == 0xau));
+    sfQuestArray.m0 = 0;
+    sfQuestArray.m8 = 0;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, &str_QuestsList, &sfQuestArray, (unsigned char)((value->m8 & 0x8f) == 0xau));
     uint32_t value11 = 0;
-    if ((0x8f & tmp.m8) == 9)
+    if ((0x8f & sfQuestArray.m8) == 9)
     {
-        tmp2 = tmp.m0->m8;
-        Scaleform_GFx_Value_ObjectInterface_RemoveElements(tmp.m0, tmp.m10, 0, -1);
+        tmp2 = sfQuestArray.m0->m8;
+        Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfQuestArray.m0, sfQuestArray.m10, 0, -1);
         Object4* value5 = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
         Object5* obj = value5->m5a0;
         tmp3.m0 = &tmp2;
-        tmp3.m8 = &tmp;
+        tmp3.m8 = &sfQuestArray;
         uint32_t value10 = 0;
         if ((PipboyArray_GetSize(obj)) != 0)
         {
@@ -156,10 +156,10 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
             value11 = value10;
         }
     }
-    uint32_t flags = tmp.m8;
+    uint32_t flags = sfQuestArray.m8;
     if (0 != (((uint8_t)(flags >> 6) & 1)))
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tmp.m0, &tmp, tmp.m10);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sfQuestArray.m0, &sfQuestArray, sfQuestArray.m10);
     }
 }
 }   // namespace ns_PipboyQuestMenu_UpdateData
@@ -242,26 +242,26 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
     uint32_t questFlags = arSelectedQuest->m8 & 0x8f;
     if ((uint32_t)(questFlags - 8) <= 3)
     {
-        uint32_t questType;
+        uint32_t equestType;
         uint32_t tempData2;
         uint32_t tempData3;
         Locals loc;
 
         loc.tempValue = 0;
         loc.tempFlags = 0;
-        questType = 0;
+        equestType = 0;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
         tempData2 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));
         tempData3 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));
-        questType = (uint32_t)loc.tempData;
+        equestType = (uint32_t)loc.tempData;
         loc.objectiveData = arObjectiveArray->m0->m8;
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(arObjectiveArray->m0, arObjectiveArray->m10, 0, -1);
         loc.args[3] = &loc.oredText;
         loc.args[4] = &loc.objectiveData;
         loc.oredText = 0;
-        loc.args[5] = &questType;
+        loc.args[5] = &equestType;
         loc.textCount = 0;
         loc.args[6] = arObjectiveArray;
         loc.args[0] = &loc.formID;
@@ -332,14 +332,14 @@ public:
 
 void PipboyQuestMenu::ToggleQuestActiveStatus(Scaleform::GFx::Value& arSelectedQuest)
 {
-    Scaleform::GFx::Value kValue;
+    Scaleform::GFx::Value tempVal;
     if ((arSelectedQuest.Type & 0x8f) != 0) {
         unsigned int uiFormID = 0;
-        if (arSelectedQuest.GetMember("formID", &kValue)) uiFormID = kValue.GetUInt();
+        if (arSelectedQuest.GetMember("formID", &tempVal)) uiFormID = tempVal.GetUInt();
         unsigned int uiInstance = 0;
-        if (arSelectedQuest.GetMember("instance", &kValue)) uiInstance = kValue.GetUInt();
+        if (arSelectedQuest.GetMember("instance", &tempVal)) uiInstance = tempVal.GetUInt();
         unsigned int uiType = 0;
-        if (arSelectedQuest.GetMember("type", &kValue)) uiType = kValue.GetUInt();
+        if (arSelectedQuest.GetMember("type", &tempVal)) uiType = tempVal.GetUInt();
         QuestMenuUtils::ToggleQuestActiveStatus(uiFormID, uiInstance, (QUEST_TYPE)uiType);
     }
 }
@@ -389,10 +389,10 @@ namespace ns_PipboyQuestMenu_lambda_1e738269_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyQuestMenu_lambda_1e738269_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestMenu_lambda_1e738269_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_1e738269_operator_call
@@ -402,10 +402,10 @@ namespace ns_PipboyQuestMenu_lambda_ba192902_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyQuestMenu_lambda_ba192902_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestMenu_lambda_ba192902_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_ba192902_operator_call
@@ -416,9 +416,9 @@ namespace ns_PipboyQuestMenu_lambda_af191df9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyQuestMenu_lambda_af191df9_operator_call(void*, void** handle)
+bool PipboyQuestMenu_lambda_af191df9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_af191df9_operator_call
@@ -432,9 +432,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PipboyQuestMenu_lambda_af191df9_helper_func_cdecl(EventSink* sink)
+bool PipboyQuestMenu_lambda_af191df9_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_af191df9_helper_func_cdecl
@@ -446,10 +446,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyQuestMenu_lambda_4d2251e1_operator_call(void* context, ManagedObject* const& object)
+bool PipboyQuestMenu_lambda_4d2251e1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -466,10 +466,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyQuestMenu_lambda_4d2251e1_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyQuestMenu_lambda_4d2251e1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -766,12 +766,12 @@ struct Args {
 
 void PipboyQuestData_ForEachQuest_lambda_5156f750(void* self, Args* args);
 
-void PipboyQuestData_ForEachObjective_lambda_bc6a57aa(void* self, int first, int second, void* third)
+void PipboyQuestData_ForEachObjective_lambda_bc6a57aa(void* self, int auiQuestId, int auiInstanceId, void* arFunc)
 {
     Args args;
-    args.first = &first;
-    args.second = &second;
-    args.third = third;
+    args.first = &auiQuestId;
+    args.second = &auiInstanceId;
+    args.third = arFunc;
     PipboyQuestData_ForEachQuest_lambda_5156f750(self, &args);
 }
 }   // namespace ns_PipboyQuestData_ForEachObjective_lambda_bc6a57aa
@@ -797,10 +797,10 @@ public:
     PipboyArray* rQuestArray;    // 0xb0
 };
 
-void PipboyQuestData::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* target)
+void PipboyQuestData::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* arFunc)
 {
     for (uint32_t i = 0; i < ReadValue28(rQuestArray); ++i)
-        PipboyQuestMenu_lambda_28924bb7_operator_call(target, rQuestArray->items[i]);
+        PipboyQuestMenu_lambda_28924bb7_operator_call(arFunc, rQuestArray->items[i]);
 }
 }   // namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7
 
@@ -1137,10 +1137,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -1185,10 +1185,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;

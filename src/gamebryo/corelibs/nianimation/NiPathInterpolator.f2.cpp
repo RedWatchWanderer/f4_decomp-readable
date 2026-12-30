@@ -175,16 +175,16 @@ struct NiPathInterpolator {
   bool Update(float time, NiObjectNET* target, NiQuatTransform &out);
 };
 // src: NiPathInterpolator RTTI, transform update virtual.
-bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* target,
-                                NiQuatTransform &out) {
+bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
+                                NiQuatTransform &kValue) {
   if (sampleTime == time) {
     if (position == NiInterpolator_INVALID_POINT3) {
-      out.invalidate();
+      kValue.invalidate();
       return false;
     }
-    out.translation = position;
+    kValue.translation = position;
     if (follow())
-      out.rotation = rotation;
+      kValue.rotation = rotation;
     return true;
   }
   if (!percent)
@@ -196,17 +196,17 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* target,
   if (!keys || !path || !path->m_pkKeys)
     return false;
   float value = NiFloatKey_GenInterp(sampleTime, keys, type, count, lastIndex, stride);
-  unsigned first, second;
+  unsigned ui1, second;
   struct Sample {
     float fraction;
     NiPoint3 point;
   };
-  Sample sample;
-  GetLoc(value, first, second, sample.fraction);
+  Sample fNormTime;
+  GetLoc(value, ui1, second, fNormTime.fraction);
   if (follow()) {
-    NiMatrix3 frame;
-    CalcRefFrame(first, second, sample.fraction, frame);
-    rotation.FromRotation(frame);
+    NiMatrix3 kRefFrame;
+    CalcRefFrame(ui1, second, fNormTime.fraction, kRefFrame);
+    rotation.FromRotation(kRefFrame);
   }
   keys = 0;
   if (path) {
@@ -217,12 +217,12 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* target,
     type = 0;
     stride = 0;
   }
-  NiAnimationKey_ms_interps_6[type](sample.fraction, keys + first * stride,
-                      keys + second * stride, sample.point);
-  position = sample.point;
-  out.translation = position;
+  NiAnimationKey_ms_interps_6[type](fNormTime.fraction, keys + ui1 * stride,
+                      keys + second * stride, fNormTime.point);
+  position = fNormTime.point;
+  kValue.translation = position;
   if (follow())
-    out.rotation = rotation;
+    kValue.rotation = rotation;
   lastUpdate = sampleTime;
   return true;
 }
@@ -500,7 +500,7 @@ struct NiPathInterpolator
 typedef void (*Interpolator)(float weight, const uint8_t* first, const uint8_t* second, Vector3* result);
 extern Interpolator NiAnimationKey_ms_interpd1s_6[];
 
-float NiPathInterpolator::PathSpeed(uint32_t first, uint32_t second, float weight) const
+float NiPathInterpolator::PathSpeed(uint32_t iI0, uint32_t iI1, float fTime) const
 {
     const uint8_t* samples = 0;
     uint8_t stride;
@@ -517,9 +517,9 @@ float NiPathInterpolator::PathSpeed(uint32_t first, uint32_t second, float weigh
         stride = 0;
     }
 
-    Vector3 result;
-    NiAnimationKey_ms_interpd1s_6[interpolation](weight, samples + first * stride, samples + second * stride, &result);
-    return sqrtf(result.y * result.y + result.x * result.x + result.z * result.z);
+    Vector3 deriv;
+    NiAnimationKey_ms_interpd1s_6[interpolation](fTime, samples + iI0 * stride, samples + iI1 * stride, &deriv);
+    return sqrtf(deriv.y * deriv.y + deriv.x * deriv.x + deriv.z * deriv.z);
 }
 }   // namespace ns_NiPathInterpolator_PathSpeed
 

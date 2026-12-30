@@ -79,12 +79,12 @@ struct hkbBoneWeightArray
 };
 
 
-void hkbBlenderGeneratorChild_collectBindables(hkbBlenderGeneratorChild* apArg1, hkbBindableCollector& apArg2)
+void hkbBlenderGeneratorChild_collectBindables(hkbBlenderGeneratorChild* apArg1, hkbBindableCollector& collector)
 {
-    apArg2.collectBindable(apArg1);
+    collector.collectBindable(apArg1);
     if (apArg1->m_boneWeights != 0)
     {
-        apArg1->m_boneWeights->collectBindables(&apArg2);
+        apArg1->m_boneWeights->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbBlenderGeneratorChild_collectBindables

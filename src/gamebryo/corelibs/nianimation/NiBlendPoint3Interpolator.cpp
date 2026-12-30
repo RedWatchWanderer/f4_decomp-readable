@@ -30,14 +30,14 @@ struct Arg1
 
 void NiBlendInterpolator_CopyMembers();
 
-void NiBlendPoint3Interpolator::CopyMembers(Arg1* apArg1)
+void NiBlendPoint3Interpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBlendInterpolator_CopyMembers();
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
-	apArg1->u50 = u50;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
+	pkDest->u50 = u50;
 	unsigned char u542 = m_bValidValue;
-	apArg1->u54 = (unsigned char)u542;
+	pkDest->u54 = (unsigned char)u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 
@@ -135,16 +135,16 @@ bool NiBlendPoint3Interpolator_BlendValues(NiBlendPoint3Interpolator* interpolat
 
 // src: modding community (NiInterpolator::Update, slot 42, overridden by NiBlendPoint3Interpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendPoint3Interpolator* interpolator, float time, NiObjectNET* target, NiPoint3& value)
+bool Update(NiBlendPoint3Interpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
     bool result = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = NiBlendPoint3Interpolator_StoreSingleValue(interpolator, time, target, value);
+        result = NiBlendPoint3Interpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendPoint3Interpolator_BlendValues(interpolator, time, target, value);
+        result = NiBlendPoint3Interpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
-    interpolator->m_fLastTime = time;
+    interpolator->m_fLastTime = fTime;
     return result;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3
@@ -207,9 +207,9 @@ struct NiBlendPoint3Interpolator {
     void NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    a_object->IsPoint3ValueSupported();
+    pkInterpolator->IsPoint3ValueSupported();
 }
 }   // namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType
 

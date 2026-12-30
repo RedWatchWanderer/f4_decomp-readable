@@ -25,9 +25,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool MagicFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool MagicFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -49,8 +49,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool MagicFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool MagicFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -75,10 +75,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int MagicFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int MagicFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -112,10 +112,10 @@ struct Callback {
     uint32_t MagicFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::MagicFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
+uint32_t Callback::MagicFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
+    if (apSetting) {
+        *result &= checker->Unk04(apSetting);
     }
     return 1;
 }
@@ -130,30 +130,30 @@ extern "C" float fMagicDurMagBaseCostMult_uValue_str;
 extern "C" float fMagicCostScale_uValue_str;
 extern "C" float fMagicRangeTargetCostMult_uValue_str;
 
-extern "C" float MagicFormulas_GetMagicEffectCost(float a, int b, int c, float d, bool f, bool e)
+extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int aiArea, int aiDuration, float afMagnitude, bool abIsRangeTarget, bool abIsConcentration)
 {
     float one = real_3f800000;
-    float x7 = static_cast<float>(b);
+    float x7 = static_cast<float>(aiArea);
     x7 = x7 * fMagicAreaBaseCostMult_uValue_str;
     if (!(x7 > one)) {
         x7 = one;
     }
-    float x3 = d;
+    float x3 = afMagnitude;
     if (!(x3 > one)) {
         x3 = one;
     }
     float x0;
-    if (!e && c >= 1) {
-        x0 = static_cast<float>(c) * fMagicDurMagBaseCostMult_uValue_str;
+    if (!abIsConcentration && aiDuration >= 1) {
+        x0 = static_cast<float>(aiDuration) * fMagicDurMagBaseCostMult_uValue_str;
     } else {
         x0 = one;
     }
     float x1 = fMagicCostScale_uValue_str;
     x0 = powf_2(x0 * x3, x1);
-    x7 = x7 * a;
+    x7 = x7 * afBaseEffectCost;
     x0 = x0 * x7;
     float x6 = one;
-    if (f) {
+    if (abIsRangeTarget) {
         x6 = fMagicRangeTargetCostMult_uValue_str;
     }
     return x6 * x0;
@@ -261,12 +261,12 @@ namespace ns_MagicFormulas_GetWortcraftEffectStrength {
 extern "C" float fWortAlchmult_uValue_str;
 extern "C" float fWortStrMult_uValue_str;
 
-extern "C" float MagicFormulas_GetWortcraftEffectStrength(float scalar)
+extern "C" float MagicFormulas_GetWortcraftEffectStrength(float afAlchemyLuckModded)
 {
     float multiplier = fWortAlchmult_uValue_str;
     float scale = fWortStrMult_uValue_str;
 
-    float result = (scalar * multiplier) * scale;
+    float result = (afAlchemyLuckModded * multiplier) * scale;
 
     return result;
 }
@@ -363,9 +363,9 @@ namespace ns_MagicFormulas_CalcDualCastingEffectivenessMult {
 extern float fMagicDualCastingEffectivenessMult_uValue_str;
 extern float fMagicDualCastingEffectivenessBase_uValue_str;
 
-float MagicFormulas_CalcDualCastingEffectivenessMult(float input, float value)
+float MagicFormulas_CalcDualCastingEffectivenessMult(float input, float afSpellCost)
 {
-    return fMagicDualCastingEffectivenessMult_uValue_str * value + fMagicDualCastingEffectivenessBase_uValue_str;
+    return fMagicDualCastingEffectivenessMult_uValue_str * afSpellCost + fMagicDualCastingEffectivenessBase_uValue_str;
 }
 }   // namespace ns_MagicFormulas_CalcDualCastingEffectivenessMult
 
@@ -381,9 +381,9 @@ struct ActorValueOwner
 };
 
 // Evaluates the curve at the input.
-float ActorValueOwner::MagicFormulas_CalcDualCastCost(float input) const
+float ActorValueOwner::MagicFormulas_CalcDualCastCost(float afSpellCost) const
 {
-    return fMagicDualCastingCostMult_uValue_str * input + fMagicDualCastingCostBase_uValue_str;
+    return fMagicDualCastingCostMult_uValue_str * afSpellCost + fMagicDualCastingCostBase_uValue_str;
 }
 }   // namespace ns_MagicFormulas_CalcDualCastCost
 
@@ -415,15 +415,15 @@ extern Setting iGreaterSoulActorLevel;
 extern Setting iCommonSoulActorLevel;
 extern Setting iLesserSoulActorLevel;
 
-int32_t MagicFormulas_GetActorSoulLevel(uint32_t actorLevel, bool grandSoul)
+int32_t MagicFormulas_GetActorSoulLevel(uint32_t auiActorLevel, bool abActorIsNPC)
 {
-    if (grandSoul || actorLevel >= iGrandSoulActorLevel.GetUInt())
+    if (abActorIsNPC || auiActorLevel >= iGrandSoulActorLevel.GetUInt())
         return 5;
-    if (actorLevel >= iGreaterSoulActorLevel.GetUInt())
+    if (auiActorLevel >= iGreaterSoulActorLevel.GetUInt())
         return 4;
-    if (actorLevel >= iCommonSoulActorLevel.GetUInt())
+    if (auiActorLevel >= iCommonSoulActorLevel.GetUInt())
         return 3;
-    return actorLevel < iLesserSoulActorLevel.GetUInt() ? 1 : 2;
+    return auiActorLevel < iLesserSoulActorLevel.GetUInt() ? 1 : 2;
 }
 }   // namespace ns_MagicFormulas_GetActorSoulLevel
 
@@ -464,9 +464,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool MagicFormulas_lambda_6599fd09_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool MagicFormulas_lambda_6599fd09_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -477,9 +477,9 @@ namespace ns_MagicFormulas_lambda_702474e9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool MagicFormulas_lambda_702474e9_operator_call(void*, void* entry)
+bool MagicFormulas_lambda_702474e9_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MagicFormulas_lambda_702474e9_operator_call
@@ -491,9 +491,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool MagicFormulas_lambda_702474e9_helper_func_cdecl(void* const& item)
+bool MagicFormulas_lambda_702474e9_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MagicFormulas_lambda_702474e9_helper_func_cdecl
@@ -514,8 +514,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool MagicFormulas_lambda_a2b01954_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool MagicFormulas_lambda_a2b01954_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {

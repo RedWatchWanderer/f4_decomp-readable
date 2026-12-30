@@ -393,9 +393,9 @@ public:
 };
 
 // Calls a function of the object with two arguments and no result.  src: modding community (Buffout 4 PDB)
-void BSGFxObject::InvokeT(const char* name, uint32_t apMemberName, uint32_t aArg0)
+void BSGFxObject::InvokeT(const char* apMemberName, uint32_t aArg0, uint32_t aArg1)
 {
-    Scaleform::GFx::Value args[2] = { apMemberName, aArg0 };
-    Invoke(name, 0, args, 2);
+    Scaleform::GFx::Value pargsA[2] = { aArg0, aArg1 };
+    Invoke(apMemberName, 0, pargsA, 2);
 }
 }   // namespace ns_BSGFxObject_InvokeT_unsigned_int_unsigned_int

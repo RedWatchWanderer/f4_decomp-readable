@@ -16,9 +16,9 @@ void hkRotationf_set(void* object, LocalBuffer* buffer);
 
 void hkRotationf_setAxisAngle_float(void* object)
 {
-    LocalBuffer buffer;
-    hkQuaternionf_setAxisAngle_float(&buffer);
-    hkRotationf_set(object, &buffer);
+    LocalBuffer q;
+    hkQuaternionf_setAxisAngle_float(&q);
+    hkRotationf_set(object, &q);
 }
 }   // namespace ns_hkRotationf_setAxisAngle_float
 
@@ -36,9 +36,9 @@ void hkRotationf_set(void*,LocalBuffer*);
 
 void hkRotationf_setAxisAngle_hkSimdFloat32(void* object)
 {
-    LocalLocalBuffer buffer;
-    hkQuaternionf_setAxisAngle_hkSimdFloat32(&buffer);
-    hkRotationf_set(object, (LocalBuffer*)&buffer);
+    LocalLocalBuffer q;
+    hkQuaternionf_setAxisAngle_hkSimdFloat32(&q);
+    hkRotationf_set(object, (LocalBuffer*)&q);
 }
 }   // namespace ns_hkRotationf_setAxisAngle_hkSimdFloat32
 

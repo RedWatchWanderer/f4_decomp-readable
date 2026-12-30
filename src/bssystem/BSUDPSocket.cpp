@@ -40,15 +40,15 @@ struct Socket
 
 int* BSSocketError_FromPlatformCode(int* result, int socketResult);
 
-int* BSUDPSocket_Receive(Socket* socket, int* result, char* buffer, int length, int64_t* received, void* from)
+int* BSUDPSocket_Receive(Socket* socket, int* result, char* buffer, int bufferSize, int64_t* aruiBytesReceived, void* clientAddr)
 {
     int fromLength = 0x10;
-    int count = recvfrom(socket->handle, buffer, length, 0, from, &fromLength);
+    int count = recvfrom(socket->handle, buffer, bufferSize, 0, clientAddr, &fromLength);
     BSSocketError_FromPlatformCode(result, count);
     int value = 0;
     if (BSSocketError_NONE == *result)
         value = count;
-    *received = value;
+    *aruiBytesReceived = value;
     return result;
 }
 }   // namespace ns_BSUDPSocket_Receive
@@ -73,10 +73,10 @@ struct BSUDPSocket
     uintptr_t socket; // 0x00
 };
 
-Result BSUDPSocket::BSUDPSocket_Send(const char* buffer, int length, const void* address)
+Result BSUDPSocket::BSUDPSocket_Send(const char* message, int messageLength, const void* clientAddr)
 {
     Result result;
-    BSSocketError_FromPlatformCode(&result, sendto(socket, buffer, length, 0, address, 16));
+    BSSocketError_FromPlatformCode(&result, sendto(socket, message, messageLength, 0, clientAddr, 16));
     return result;
 }
 }   // namespace ns_BSUDPSocket_Send
@@ -176,17 +176,17 @@ extern "C" {
 
 void BSUDPSocket::BSUDPSocket_Bind()
 {
-    wchar_t portStr[10];
+    wchar_t portA[10];
     ADDRINFOW hints;
-    ADDRINFOW* result;
+    ADDRINFOW* paddr;
     memset(&hints, 0, sizeof(hints));
     hints.ai_family = 2;      // AF_INET
     hints.ai_socktype = 2;    // SOCK_DGRAM
     hints.ai_protocol = 0x11; // IPPROTO_UDP
     hints.ai_flags = 1;       // AI_PASSIVE
-    _itow_s(28000, portStr, 10, 10);
-    GetAddrInfoW(nullptr, portStr, &hints, &result);
-    bind(socket, result->ai_addr, static_cast<int>(result->ai_addrlen));
-    FreeAddrInfoW(result);
+    _itow_s(28000, portA, 10, 10);
+    GetAddrInfoW(nullptr, portA, &hints, &paddr);
+    bind(socket, paddr->ai_addr, static_cast<int>(paddr->ai_addrlen));
+    FreeAddrInfoW(paddr);
 }
 }   // namespace ns_BSUDPSocket_Bind

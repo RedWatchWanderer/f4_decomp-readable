@@ -161,17 +161,17 @@ struct IndexBuffer
     void* buffer;
 };
 
-bool Scaleform_Render_D3D1x_IndexBuffer_allocBuffer(IndexBuffer* object, ID3D11Device* device)
+bool Scaleform_Render_D3D1x_IndexBuffer_allocBuffer(IndexBuffer* object, ID3D11Device* pdevice)
 {
     _alloca(0);
-    BufferDesc desc;
-    desc.ByteWidth = object->count;
-    desc.Usage = 2;
-    desc.BindFlags = 2;
-    desc.CPUAccessFlags = 0x10000;
-    desc.MiscFlags = 0;
-    desc.StructureByteStride = 0;
-    return device->CreateBuffer(&desc, 0, &object->buffer) >= 0;
+    BufferDesc ibdesc;
+    ibdesc.ByteWidth = object->count;
+    ibdesc.Usage = 2;
+    ibdesc.BindFlags = 2;
+    ibdesc.CPUAccessFlags = 0x10000;
+    ibdesc.MiscFlags = 0;
+    ibdesc.StructureByteStride = 0;
+    return pdevice->CreateBuffer(&ibdesc, 0, &object->buffer) >= 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_IndexBuffer_allocBuffer
 
@@ -195,7 +195,7 @@ struct VertexBuffer
     uint8_t unknown040;
 };
 
-bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D11Device* device)
+bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D11Device* pdevice)
 {
     struct Data
     {
@@ -206,14 +206,14 @@ bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D1
         uint32_t stride;
     };
 
-    Data data;
-    data.byteWidth = object->size;
-    data.usage = 2;
-    data.bindFlags = 1;
-    data.accessFlags[0] = 0x10000;
-    data.accessFlags[1] = 0;
-    data.stride = 0;
-    return device->CreateBuffer(&data, 0, &object->unknown040) >= 0;
+    Data vbdesc;
+    vbdesc.byteWidth = object->size;
+    vbdesc.usage = 2;
+    vbdesc.bindFlags = 1;
+    vbdesc.accessFlags[0] = 0x10000;
+    vbdesc.accessFlags[1] = 0;
+    vbdesc.stride = 0;
+    return pdevice->CreateBuffer(&vbdesc, 0, &object->unknown040) >= 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexBuffer_allocBuffer
 
@@ -268,15 +268,15 @@ class MeshCache : public Render::MeshCache {
 };
 
 // src: PC_PDB_2019 0x142339a30
-bool MeshCache::createMaskEraseBatchVertexBuffer(ID3D11Device* device)
+bool MeshCache::createMaskEraseBatchVertexBuffer(ID3D11Device* pdevice)
 {
     const unsigned batchCount = 24;
-    VertexXY16fAlpha vertices[batchCount * 6];
-    D3D11_BUFFER_DESC desc = {sizeof(vertices), D3D11_USAGE_IMMUTABLE, D3D11_BIND_VERTEX_BUFFER, 0, 0, 0};
-    fillMaskEraseVertexBuffer(vertices, batchCount);
+    VertexXY16fAlpha pbuffer[batchCount * 6];
+    D3D11_BUFFER_DESC vbdesc = {sizeof(pbuffer), D3D11_USAGE_IMMUTABLE, D3D11_BIND_VERTEX_BUFFER, 0, 0, 0};
+    fillMaskEraseVertexBuffer(pbuffer, batchCount);
 
-    D3D11_SUBRESOURCE_DATA data = {vertices, 0, 0};
-    return SUCCEEDED(device->CreateBuffer(&desc, &data, &pMaskEraseBatchVertexBuffer));
+    D3D11_SUBRESOURCE_DATA initData = {pbuffer, 0, 0};
+    return SUCCEEDED(pdevice->CreateBuffer(&vbdesc, &initData, &pMaskEraseBatchVertexBuffer));
 }
 
 } // namespace D3D1x

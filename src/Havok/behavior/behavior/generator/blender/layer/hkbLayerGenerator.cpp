@@ -55,14 +55,14 @@ struct hkbLayerGenerator {
     int m_layers_m_size;
 };
 
-void hkbLayerGenerator_collectBindables(hkbLayerGenerator* container, hkbBindableCollector& visitor)
+void hkbLayerGenerator_collectBindables(hkbLayerGenerator* container, hkbBindableCollector& collector)
 {
-    visitor.collectBindable(container);
+    collector.collectBindable(container);
 
     int count = container->m_layers_m_size;
     for (int i = 0; i < count; ++i) {
         hkbLayer* item = container->m_layers_m_data[i];
-        item->collectBindables(&visitor);
+        item->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbLayerGenerator_collectBindables
@@ -80,9 +80,9 @@ struct hkbLayerGenerator
 };
 
 
-int hkbLayerGenerator_getMaxNumChildren(hkbLayerGenerator* apArg1, unsigned char apArg2)
+int hkbLayerGenerator_getMaxNumChildren(hkbLayerGenerator* apArg1, unsigned char flags)
 {
-    if ((apArg2 & 1) != 0)
+    if ((flags & 1) != 0)
     {
         return apArg1->m_numActiveLayers;
     }
@@ -217,15 +217,15 @@ struct hkbLayerGenerator {
     int32_t m_layers_m_size;
 };
 
-void hkbLayerGenerator_getActiveEvents(const hkbLayerGenerator* container, void* stream)
+void hkbLayerGenerator_getActiveEvents(const hkbLayerGenerator* container, void* activeEvents)
 {
     int count = container->m_layers_m_size;
     for (int i = 0; i < count; ++i) {
         hkbLayer* entry = container->m_layers_m_data[i];
         if (entry->m_onEventId >= 0)
-            hkMapBase_insert_uint64(stream, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), entry->m_onEventId, 1);
+            hkMapBase_insert_uint64(activeEvents, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), entry->m_onEventId, 1);
         if (entry->m_offEventId >= 0)
-            hkMapBase_insert_uint64(stream, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), entry->m_offEventId, 1);
+            hkMapBase_insert_uint64(activeEvents, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), entry->m_offEventId, 1);
     }
 }
 }   // namespace ns_hkbLayerGenerator_getActiveEvents
@@ -425,10 +425,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbLayer_operator_new(unsigned long long value)
+void hkbLayer_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbLayer_operator_new
 
@@ -455,10 +455,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbLayerGenerator_operator_new(unsigned long long value)
+void hkbLayerGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbLayerGenerator_operator_new
 
@@ -520,14 +520,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbLayer_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbLayer_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -600,15 +600,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -661,10 +661,10 @@ struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 8);
+    if ((capacityAndFlags & 0x3fffffff) < n)
+        return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hkbLayer_reserveExactly
@@ -688,11 +688,11 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x10);
+    if (count < n)
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x10);
     else
         slot->value = 0;
     return slot;
@@ -1017,11 +1017,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1191,13 +1191,13 @@ public:
 
 // src: PC_PDB_2019 0x141eec6b0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkbLayerGenerator

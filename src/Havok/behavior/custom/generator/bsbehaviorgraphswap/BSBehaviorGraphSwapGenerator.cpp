@@ -119,15 +119,15 @@ struct BSBehaviorGraphSwapGenerator
     BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
 };
 
-BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
+BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag aFlag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(this, aFlag);
     dispatch = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&PartitionInfo());
     m_userData |= 1;
 
     dispatch = BSBehaviorGraphSwapGenerator_vftable;
-    if (flag.m_finishing)
+    if (aFlag.m_finishing)
     {
         m_type = 0x16;
     }
@@ -149,11 +149,11 @@ public:
 extern Listener* IBehaviorGraphSwapSingleton_pInstance;
 
 // src: reasoned; passes the event to slot 1 of the global listener, when there is one. Name unknown.
-void BSBehaviorGraphSwapGenerator_activate(BSBehaviorGraphSwapGenerator* sender, void* event)
+void BSBehaviorGraphSwapGenerator_activate(BSBehaviorGraphSwapGenerator* sender, void* arContext)
 {
     Listener* listener = IBehaviorGraphSwapSingleton_pInstance;
     if (listener) {
-        listener->Slot01(event, sender);
+        listener->Slot01(arContext, sender);
     }
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_activate
@@ -172,11 +172,11 @@ public:
 extern Listener* IBehaviorGraphSwapSingleton_pInstance;
 
 // src: reasoned; passes the event to slot 2 of the global listener, when there is one. Name unknown.
-void BSBehaviorGraphSwapGenerator_deactivate(BSBehaviorGraphSwapGenerator* sender, void* event)
+void BSBehaviorGraphSwapGenerator_deactivate(BSBehaviorGraphSwapGenerator* sender, void* arContext)
 {
     Listener* listener = IBehaviorGraphSwapSingleton_pInstance;
     if (listener) {
-        listener->Slot02(event, sender);
+        listener->Slot02(arContext, sender);
     }
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_deactivate
@@ -490,15 +490,15 @@ struct BSBehaviorGraphSwapGenerator
     BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator_ctor(const BSBehaviorGraphSwapGenerator& source);
 };
 
-BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor(const BSBehaviorGraphSwapGenerator& source)
+BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor(const BSBehaviorGraphSwapGenerator& arToCopy)
 {
-    hkbNode_ctor(this, source);
+    hkbNode_ctor(this, arToCopy);
     dispatch = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&m_partitionInfo);
 
     dispatch = BSBehaviorGraphSwapGenerator_vftable;
     m_syncInfo = 0;
-    BehaviorGraph* replacement = source.m_pDefaultGenerator;
+    BehaviorGraph* replacement = arToCopy.m_pDefaultGenerator;
     m_userData |= 1;
     m_pDefaultGenerator = replacement;
     return this;

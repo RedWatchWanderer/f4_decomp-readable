@@ -139,8 +139,8 @@ void GameScript::DistanceEventHandler::Update(unsigned int& aruiEventCount)
     BSAutoLock<BSSpinLock> guard(lock);
     aruiEventCount = events.size;
     if (aruiEventCount) {
-        DistanceEventHandler* self = this;
-        UpdateDistanceEvent update = { source->GetHandles(), &self };
+        DistanceEventHandler* sendEvent = this;
+        UpdateDistanceEvent update = { source->GetHandles(), &sendEvent };
         events.ConditionalRemove(update, true);
     }
 }
@@ -1703,13 +1703,13 @@ struct DistanceEventSender
     GameScript::DistanceEventHandler* pHandler;
 };
 
-void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& arspObject, TESObjectREFR* apObj1,
-    TESObjectREFR* apObj2, float afDistance, GameScript::Internal::DistanceEventData::EventType aeType) const
+void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& apObject, TESObjectREFR* apObj1,
+    TESObjectREFR* apObj2, float afDistance, GameScript::Internal::DistanceEventData::EventType aeEventType) const
 {
     DistanceArgumentsFunctor functor = { &apObj1, this, &apObj2, &afDistance };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
-    pHandler->spVM->SendEvent(arspObject,
-        aeType == GameScript::Internal::DistanceEventData::kLessThan ? sOnDistanceLessThanEvent : sOnDistanceGreaterThanEvent, argFunctor,
+    pHandler->spVM->SendEvent(apObject,
+        aeEventType == GameScript::Internal::DistanceEventData::kLessThan ? sOnDistanceLessThanEvent : sOnDistanceGreaterThanEvent, argFunctor,
         BSTSmartPointer<BSScript::IStackCallbackFunctor>());
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call

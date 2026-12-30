@@ -549,27 +549,27 @@ bool ValidateMeatCapData(MeatCapData* apMeatCapData);
 // Checks that the cut edges of the cap form one closed loop of triangles.  src: PC_PDB_2019 0x14029a410
 bool ValidateMeatCapData(MeatCapData* apMeatCapData)
 {
-    ConnectedTRIArray ConnectivityA;
+    ConnectedTRIArray connectivityA;
     if (apMeatCapData->EdgeIntersectCount > 10) {
         for (uint32_t i = 0; i < apMeatCapData->EdgeIntersectCount; ++i) {
             MeatCapData::EdgeIntersect& edge = apMeatCapData->EdgeIntersectA[i];
             for (uint32_t j = 0; j < edge.uiNumIntersections; ++j) {
                 uint64_t triID = edge.uiTriID[j];
-                uint32_t index = FindTri(ConnectivityA, triID);
+                uint32_t index = FindTri(connectivityA, triID);
                 if (index == 0xffffffff) {
                     ConnectedTRI tri(triID);
                     tri.EdgeIndex.Add(i);
-                    ConnectivityA.Add(tri);
+                    connectivityA.Add(tri);
                 } else {
-                    ConnectivityA[index].EdgeIndex.Add(i);
+                    connectivityA[index].EdgeIndex.Add(i);
                 }
             }
         }
     }
     bool result;
-    if (ConnectivityA.base.size) {
-        FindLoopFunctor functor(ConnectivityA, apMeatCapData);
-        if (functor.FindLoop(ConnectivityA[0].uiMyTriID) && functor.Connected == ConnectivityA.base.size) {
+    if (connectivityA.base.size) {
+        FindLoopFunctor fl(connectivityA, apMeatCapData);
+        if (fl.FindLoop(connectivityA[0].uiMyTriID) && fl.Connected == connectivityA.base.size) {
             result = true;
         } else {
             result = false;
@@ -1019,7 +1019,7 @@ public:
     uint32_t push_back(const Unknown_Entry& value);
 };
 
-uint32_t Unknown_Array::push_back(const Unknown_Entry& value)
+uint32_t Unknown_Array::push_back(const Unknown_Entry& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1027,7 +1027,7 @@ uint32_t Unknown_Array::push_back(const Unknown_Entry& value)
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Entry));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<Unknown_Entry*>(data) + index) Unknown_Entry(value);
+        new (static_cast<Unknown_Entry*>(data) + index) Unknown_Entry(aValue);
     }
     return index;
 }

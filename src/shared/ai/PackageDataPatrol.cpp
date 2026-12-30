@@ -67,9 +67,9 @@ public:
     bool bStartAtNearestPoint;   // 009
 };
 
-void TESPatrolPackageData::Copy(TESPackageData* source, TESForm* owner)
+void TESPatrolPackageData::Copy(TESPackageData* apCopy, TESForm* owner)
 {
-    TESPatrolPackageData* patrol = dynamic_cast<TESPatrolPackageData*>(source);
+    TESPatrolPackageData* patrol = dynamic_cast<TESPatrolPackageData*>(apCopy);
     if (patrol)
     {
         bRepeatable = patrol->bRepeatable;
@@ -244,10 +244,10 @@ struct PatrolRefData
 
 void PackageEventAction_Copy(void*, void*);
 
-void PatrolRefData::Copy(Arg1* apArg1)
+void PatrolRefData::Copy(Arg1* apCopy)
 {
-	fTimeAtRef = apArg1->u0;
-	PackageEventAction_Copy(&k8, &apArg1->k8);
+	fTimeAtRef = apCopy->u0;
+	PackageEventAction_Copy(&k8, &apCopy->k8);
 }
 }   // namespace ns_PatrolRefData_Copy
 

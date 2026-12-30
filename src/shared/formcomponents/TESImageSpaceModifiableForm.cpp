@@ -105,24 +105,24 @@ File* TESForm_GetFile(TESForm* form, int index);
 void TESForm_AddCompileIndex(uint32_t& formId, File* file);
 void* TESForm_GetFormByNumericID(uint32_t formId);
 
-void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* form)
+void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* apOwner)
 {
     if (obj->formRef != 0)
     {
         uint32_t formId = (uint32_t)obj->formRef;
-        if (form != 0)
+        if (apOwner != 0)
         {
-            TESForm_AddCompileIndex(formId, TESForm_GetFile(form, -1));
+            TESForm_AddCompileIndex(formId, TESForm_GetFile(apOwner, -1));
         }
         void* cast = __RTDynamicCast(TESForm_GetFormByNumericID(formId), 0, &TESForm_RTTI_Type_Descriptor, &TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
         obj->formRef = (uint64_t)cast;
-        if (cast == 0 && form != 0)
-            form->GetFormEditorIDLength();
+        if (cast == 0 && apOwner != 0)
+            apOwner->GetFormEditorIDLength();
     }
 }
 
 // @f4 0x14015b040
-class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
+class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* apCopyFC){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(apCopyFC);if(other)imageSpace=other->imageSpace;}
 
 // @f4 0x14015b090
 // Heap singleton and its initialisation state.

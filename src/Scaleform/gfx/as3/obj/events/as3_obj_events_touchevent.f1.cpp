@@ -35,26 +35,26 @@ void Scaleform_GFx_AS3_ASVM_constructInstance(void* object, uint64_t* result, vo
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ReleaseRecord14221F0A0* record);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ReleaseRecord14221F0A0* record);
 
-uint64_t* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(FunctionContext14221F0A0* context, uint64_t* result, void* source, bool flag, bool extra)
+uint64_t* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(FunctionContext14221F0A0* context, uint64_t* result, void* type, bool bubbles, bool cancelable)
 {
     *result = 0;
 
-    ReleaseRecord14221F0A0 records[3];
-    Scaleform_GFx_AS3_Value_ctor_ASString(records, source);
+    ReleaseRecord14221F0A0 params[3];
+    Scaleform_GFx_AS3_Value_ctor_ASString(params, type);
 
-    uint8_t extraByte = extra;
-    records[1].flags = 1;
-    records[2].unk10[0] = extraByte;
+    uint8_t extraByte = cancelable;
+    params[1].flags = 1;
+    params[2].unk10[0] = extraByte;
     OwnerObject14221F0A0* owner = context->owner;
-    records[1].unk08 = 0;
-    records[1].unk10[0] = flag;
-    records[2].flags = 1;
-    records[2].unk08 = 0;
+    params[1].unk08 = 0;
+    params[1].unk10[0] = bubbles;
+    params[2].flags = 1;
+    params[2].unk08 = 0;
 
     TargetObject14221F0A0* targetObject = owner->target;
-    Scaleform_GFx_AS3_ASVM_constructInstance(targetObject, result, targetObject->target, 3, records);
+    Scaleform_GFx_AS3_ASVM_constructInstance(targetObject, result, targetObject->target, 3, params);
 
-    ReleaseRecord14221F0A0* record = records + 3;
+    ReleaseRecord14221F0A0* record = params + 3;
     for (int index = 2; index >= 0; --index)
     {
         --record;
@@ -259,24 +259,24 @@ void Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::DoDispatchEvent
     VmObj* vm = (VmObj*)traitsObj->pVM;
     void* mheap = vm->MHeap;
 
-    StaticBuff cap;
-    cap.Size = 0;
-    cap.Reserved = 32;
-    cap.pHeap = mheap;
+    StaticBuff captureArray;
+    captureArray.Size = 0;
+    captureArray.Reserved = 32;
+    captureArray.pHeap = mheap;
     for (unsigned n = 0; n < 32; ++n)
-        cap.Static[n].pObject = nullptr;
-    cap.Data = cap.Static;
+        captureArray.Static[n].pObject = nullptr;
+    captureArray.Data = captureArray.Static;
 
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CaptureEventFlow(this, dispObject, &cap);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CaptureEventFlow(this, dispObject, &captureArray);
 
-    unsigned __int64 size = cap.Size;
+    unsigned __int64 size = captureArray.Size;
     evt->Phase = 1;
     __int64 i = (__int64)size - 1;
     if (i >= 0) {
         do {
-            void* target = cap.Data[i].pObject;
+            void* target = captureArray.Data[i].pObject;
             if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(target, evt, true) == 0) {
-                MarkDirty((DispObjHolder*)cap.Data[i].pObject);
+                MarkDirty((DispObjHolder*)captureArray.Data[i].pObject);
                 goto done;
             }
             if (Scaleform_GFx_AS3_Instances_fl_events_Event_IsPropagationStopped(evt) != 0)
@@ -289,14 +289,14 @@ void Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::DoDispatchEvent
         goto done;
     }
     if ((evt->Flags & 8) == 0 && (evt->Flags & 0x10) == 0 && (evt->Flags & 1) != 0) {
-        unsigned __int64 count = cap.Size;
+        unsigned __int64 count = captureArray.Size;
         evt->Phase = 3;
         if (count != 0) {
             unsigned __int64 j = 0;
             do {
-                void* target = cap.Data[j].pObject;
+                void* target = captureArray.Data[j].pObject;
                 if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(target, evt, false) == 0) {
-                    MarkDirty((DispObjHolder*)cap.Data[j].pObject);
+                    MarkDirty((DispObjHolder*)captureArray.Data[j].pObject);
                     goto done;
                 }
                 if (Scaleform_GFx_AS3_Instances_fl_events_Event_IsPropagationStopped(evt) != 0)
@@ -306,8 +306,8 @@ void Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::DoDispatchEvent
     }
     goto done;
 done:
-    Scaleform_ArrayStaticBuff_Clear(&cap);
-    SPtr* slot = (SPtr*)&cap.Data;
+    Scaleform_ArrayStaticBuff_Clear(&captureArray);
+    SPtr* slot = (SPtr*)&captureArray.Data;
     for (int k = 31; k >= 0; --k) {
         SPtr* item = --slot;
         void* obj = item->pObject;

@@ -122,10 +122,10 @@ namespace ns_ActorPackageData_lambda_7a6b16ce_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackageData_lambda_7a6b16ce_operator_call(unsigned int* apValue, void** appObject)
+bool ActorPackageData_lambda_7a6b16ce_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorPackageData_lambda_7a6b16ce_operator_call
@@ -148,10 +148,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorPackageData_lambda_d90f4651_operator_call(void* context, ManagedObject* const& object)
+bool ActorPackageData_lambda_d90f4651_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -190,9 +190,9 @@ inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
     }
 }
 
-bool ActorPackageData_lambda_d90f4651_helper_func_cdecl(Asset* const& entry)
+bool ActorPackageData_lambda_d90f4651_helper_func_cdecl(Asset* const& aHandle)
 {
-    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    NotifyChangedAsset(aHandle, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
 }   // namespace ns_ActorPackageData_lambda_d90f4651_helper_func_cdecl
@@ -203,9 +203,9 @@ namespace ns_ActorPackageData_lambda_52b5ca24_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorPackageData_lambda_52b5ca24_operator_call(void*, void** handle)
+bool ActorPackageData_lambda_52b5ca24_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorPackageData_lambda_52b5ca24_operator_call
@@ -219,9 +219,9 @@ extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShape
 
 bool BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(ResourceRegistry* registry, const ResourceHandle& handle);
 
-bool ActorPackageData_lambda_52b5ca24_helper_func_cdecl(const ResourceHandle& handle)
+bool ActorPackageData_lambda_52b5ca24_helper_func_cdecl(const ResourceHandle& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorPackageData_lambda_52b5ca24_helper_func_cdecl

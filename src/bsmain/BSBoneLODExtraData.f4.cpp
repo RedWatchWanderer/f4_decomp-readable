@@ -76,14 +76,14 @@ void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, v
     if (count != 0)
     {
         self->bones.BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(count);
-        uint32_t value = 0;
+        uint32_t loadedBoneLOD = 0;
         BSFixedString name(str_empty);
         for (uint32_t i = 0; i < count; ++i)
         {
-            stream.input->ReadBytes(&value, 4);
+            stream.input->ReadBytes(&loadedBoneLOD, 4);
             NiStream_LoadFixedString(stream, name);
             BoneLOD* e = &self->bones.data[i];
-            e->value = value;
+            e->value = loadedBoneLOD;
             BSFixedString_operator_assign(&e->name, &name);
         }
     }

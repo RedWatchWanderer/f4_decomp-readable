@@ -417,9 +417,9 @@ struct CheckParameterReachedFunctor
 };
 
 // Hands the float to the sink.
-void CheckParameterReachedFunctor::CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite& a_sink) const
+void CheckParameterReachedFunctor::CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite& arStream) const
 {
-	a_sink.SetValue(fParameter);
+	arStream.SetValue(fParameter);
 }
 }   // namespace ns_CheckParameterReachedFunctor_SaveGame
 
@@ -434,9 +434,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 3 of CheckParameterReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
 // given visit the functor's member at +0x8.
-void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object, BSPathingStreamRead& visitor)
+void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object, BSPathingStreamRead& arStream)
 {
-    visitor.Visit(reinterpret_cast<char*>(object) + 0x8);
+    arStream.Visit(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace ns_CheckParameterReachedFunctor_LoadGame
 
@@ -478,9 +478,9 @@ struct CheckGoalReachedFunctor
 };
 
 // Hands the float to the sink.
-void CheckGoalReachedFunctor::CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite& a_sink) const
+void CheckGoalReachedFunctor::CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite& arStream) const
 {
-	a_sink.SetValue(fPointOnRadiusParameter);
+	arStream.SetValue(fPointOnRadiusParameter);
 }
 }   // namespace ns_CheckGoalReachedFunctor_SaveGame
 
@@ -495,9 +495,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 3 of CheckGoalReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
 // given visit the functor's member at +0x8.
-void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathingStreamRead& visitor)
+void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathingStreamRead& arStream)
 {
-    visitor.Visit(reinterpret_cast<char*>(object) + 0x8);
+    arStream.Visit(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace ns_CheckGoalReachedFunctor_LoadGame
 
@@ -534,9 +534,9 @@ struct Mover {
 
 // src: RTTI (slot 1 of CheckStoppedMovingFunctor's vtable); the function's name is not known. Answers whether the speed
 // the context's mover (+0x30) reports is below the threshold real_40a00000.
-bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* context)
+bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* arUpdateData)
 {
-    return !((*reinterpret_cast<Mover**>(context + 0x30))->GetSpeed() >= real_40a00000);
+    return !((*reinterpret_cast<Mover**>(arUpdateData + 0x30))->GetSpeed() >= real_40a00000);
 }
 }   // namespace ns_CheckStoppedMovingFunctor_IsEndReached
 
@@ -967,9 +967,9 @@ struct MovementAgentPathFollowerStandard
     uint8_t field48[8];
 };
 
-void* MovementAgentPathFollowerStandard_GetPipelineStageInterface(MovementAgentPathFollowerStandard* object, uint64_t* type)
+void* MovementAgentPathFollowerStandard_GetPipelineStageInterface(MovementAgentPathFollowerStandard* object, uint64_t* arStage)
 {
-    uint64_t key = *type;
+    uint64_t key = *arStage;
     void* result = 0;
 
     if (key == IMovementPathManagerAgent_StageString)
@@ -1165,11 +1165,11 @@ void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(void* pending);      
 
 // src: RTTI (slot 7 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Reads +0x1F4;
 // in states 2 and 6 refreshes the blackboard value for IMovementSelectIdle_TypeString and drops the pending request at +0x1C0.
-void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* agent, BSPathingStreamRead& stream)
+void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* agent, BSPathingStreamRead& arInitStream)
 {
     {
         uint32_t value;
-        stream.ReadUInt32(&value);
+        arInitStream.ReadUInt32(&value);
         agent->eCannedTurnState = value;
     }
     int32_t state = agent->eState;
@@ -1203,11 +1203,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Keeps the
 // registry at +0x198 and asks it for its two interfaces, stored at +0x28 and +0x30.
-void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathFollowerStandard* object, IMovementControllerRegisterInterface& registry)
+void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathFollowerStandard* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198) = &registry;
-    registry.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_RegisterWithController
@@ -1511,15 +1511,15 @@ class MovementAgentPathFollowerStandard;
 
 // src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Copies the six
 // 32-bit values at +0x108 (two points) into the output.
-void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard* object, void* unused, uint32_t* out)
+void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard* object, void* unused, uint32_t* arRetData)
 {
     const uint32_t* values = reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(object) + 0x108);
-    out[0] = values[0];
-    out[1] = values[1];
-    out[2] = values[2];
-    out[3] = values[3];
-    out[4] = values[4];
-    out[5] = values[5];
+    arRetData[0] = values[0];
+    arRetData[1] = values[1];
+    arRetData[2] = values[2];
+    arRetData[3] = values[3];
+    arRetData[4] = values[4];
+    arRetData[5] = values[5];
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_Update
 
@@ -1824,11 +1824,11 @@ struct MovementAgentPathFollowerStandard {
 
 // src: RTTI (slot 6 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Under the
 // follower's read lock, copies its path into the output and reports whether there is one.
-bool MovementAgentPathFollowerStandard_GetCurrentRequest(MovementAgentPathFollowerStandard* follower, StandardPathPointer& path)
+bool MovementAgentPathFollowerStandard_GetCurrentRequest(MovementAgentPathFollowerStandard* follower, StandardPathPointer& arspRetRequest)
 {
     BSAutoReadLock locker(&follower->lock);
     StandardPathPointer& current = reinterpret_cast<StandardPathPointer&>(follower->path);
-    path = current;
+    arspRetRequest = current;
     return current.object != 0;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentRequest
@@ -1955,7 +1955,7 @@ public:
     PathCurve* volatile curve;             // 0x190
 };
 
-bool MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_FindPointOnPath(float length, Point3* outPoint)
+bool MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_FindPointOnPath(float afDistance, Point3* arRetPoint)
 {
     BSAutoWriteLock guard(&lock);
     bool result = false;
@@ -1966,8 +1966,8 @@ bool MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_FindPo
         PathCurve* c = curve;
         if (c && c->pointCount != 0)
         {
-            float distance = real_bf800000;
-            result = BSPathingSolution_FindPointOnPath(curve, currentT, length, true, &distance, outPoint, real_3f800000);
+            float fretParameter = real_bf800000;
+            result = BSPathingSolution_FindPointOnPath(curve, currentT, afDistance, true, &fretParameter, arRetPoint, real_3f800000);
         }
     }
     return result;
@@ -2022,7 +2022,7 @@ struct PathFollowerSub {
 };
 
 // src: PC_PDB_2019 0x142506780
-bool LocalFn(const PathFollowerSub* self, float* afDist) {
+bool LocalFn(const PathFollowerSub* self, float* arfRetDistance) {
     BSAutoReadLock guard((BSReadWriteLock*)&self->lock178);
     const MovementAgentPathFollowerStandard* base = self->Base();
     uint32_t s = base->state1a8;
@@ -2030,7 +2030,7 @@ bool LocalFn(const PathFollowerSub* self, float* afDist) {
     if ((s == 1 || s == 2 || s == 3 || s == 4 || s == 6 || s == 7 || s == 8 || s == 13 || s == 15 || s == 16 || s == 17)
         && base->path1b8 && base->path1b8->CurrentPathingNodes_iSize && self->path190) {
         res = true;
-        *afDist = MovementAgentPathFollowerStandard_ComputeDistanceToCurrentGoal(base, self->dist168);
+        *arfRetDistance = MovementAgentPathFollowerStandard_ComputeDistanceToCurrentGoal(base, self->dist168);
     } else {
         res = false;
     }
@@ -2087,14 +2087,14 @@ struct MovementAgentPathFollowerStandard {
 // src: RTTI (slot 18 of MovementAgentPathFollowerStandard's vtable for its base at +0x28); the function's name is not
 // known. Under the follower's read lock runs MovementAgentPathFollowerStandard_GetDistanceToParameterImpl at the follower's time, or at the last node for a path in
 // mode 1.
-bool MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint(MovementAgentPathFollowerStandard* part, void* result)
+bool MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint(MovementAgentPathFollowerStandard* part, void* arfRetDistance)
 {
     BSAutoReadLock locker(&part->lock);
     float time = part->time;
     if (part->settings && (part->settings->mode & 3) == 1) {
         time = static_cast<float>(part->path->nodeCount - 1);
     }
-    return MovementAgentPathFollowerStandard_GetDistanceToParameterImpl(reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(part) - 0x28), time, result);
+    return MovementAgentPathFollowerStandard_GetDistanceToParameterImpl(reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(part) - 0x28), time, arfRetDistance);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint
 
@@ -2227,10 +2227,10 @@ struct MovementAgentPathFollowerStandard {
 
 // src: RTTI (slot 17 of MovementAgentPathFollowerStandard's vtable for its base at +0x28); the function's name is not
 // known. Runs MovementAgentPathFollowerStandard_GetDistanceToParameterImpl on the full follower under the follower's read lock.
-bool MovementAgentPathFollowerStandard_GetDistanceToParameter(MovementAgentPathFollowerStandard* base, float time, void* result)
+bool MovementAgentPathFollowerStandard_GetDistanceToParameter(MovementAgentPathFollowerStandard* base, float afParameter, void* arfRetDistance)
 {
     BSAutoReadLock locker(&base->lock);
-    return MovementAgentPathFollowerStandard_GetDistanceToParameterImpl(reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(base) - 0x28), time, result);
+    return MovementAgentPathFollowerStandard_GetDistanceToParameterImpl(reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(base) - 0x28), afParameter, arfRetDistance);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameter
 
@@ -2406,7 +2406,7 @@ struct MovementAgentPathFollowerStandard {
 };
 
 // src: RTTI - MovementAgentPathFollowerStandard, virtual function slot 26.
-bool MovementAgentPathFollowerStandard::GetCurrentPathDirection(void* result)
+bool MovementAgentPathFollowerStandard::GetCurrentPathDirection(void* arRetPathTangent)
 {
     if (!IsFollowingState(state))
     {
@@ -2417,11 +2417,11 @@ bool MovementAgentPathFollowerStandard::GetCurrentPathDirection(void* result)
         return false;
     }
     MovementAgent* agent = *reinterpret_cast<MovementAgent**>(reinterpret_cast<char*>(this) - 0x18);
-    __m128 position;
-    agent->GetPosition(&position);
+    __m128 location;
+    agent->GetPosition(&location);
     float speed = parameters->speed;
-    NiPoint3A offset = target - position;
-    return PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(path, &offset, speed, radius, &target, result);
+    NiPoint3A offset = target - location;
+    return PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(path, &offset, speed, radius, &target, arRetPathTangent);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentPathDirection
 
@@ -2570,7 +2570,7 @@ void CheckEndReachedFunctorMapper_ctor(__int64, __int64, __int64, __int64);
 void ICheckEndReachedFunctorMapper_dtor(__int64);
 void PathIdleData_Write(__int64, __int64);
 
-void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
+void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
 {
     struct Locals {
         __int64 first;
@@ -2579,66 +2579,66 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
         __int64 unused1;
         int fourth;
         int unused2;
-    } locals;
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eState);
-    ((Callback2)*(__int64*)((char*)*(__int64*)obj2 + 0x60))(obj2, obj + 432);
-    ((Callback2)*(__int64*)((char*)*(__int64*)obj2 + 0x68))(obj2, obj + 440);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_z);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_z);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fLastParameter);
+    } mapper;
+    ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eState);
+    ((Callback2)*(__int64*)((char*)*(__int64*)arStream + 0x60))(arStream, obj + 432);
+    ((Callback2)*(__int64*)((char*)*(__int64*)arStream + 0x68))(arStream, obj + 440);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_z);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_z);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fLastParameter);
     __int64 ptr = obj + 56;
     __int64 ptr2 = ptr;
     if (ptr != 0) {
         *(__int64*)ptr;
         ((VObject*)ptr)->Unk_02();
     }
-    ((Callback2)*(__int64*)((char*)*(__int64*)obj2 + 0x70))(obj2, (__int64)&ptr2);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fPointOnRadiusParameter);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionParameter);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionSpeed);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x50))(obj2, (int)(unsigned int)*(unsigned char *)&((fields::MovementAgentPathFollowerStandard *)obj)->bNextActionNormalized);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)*(int *)&((fields::MovementAgentPathFollowerStandard *)obj)->uiNextNodeWithAction);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eCannedTurnState);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_z);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_z);
-    ((Callback4)*(__int64*)((char*)*(__int64*)obj2 + 0x50))(obj2, (unsigned char)(*(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr != 0));
+    ((Callback2)*(__int64*)((char*)*(__int64*)arStream + 0x70))(arStream, (__int64)&ptr2);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fPointOnRadiusParameter);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionParameter);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionSpeed);
+    ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x50))(arStream, (int)(unsigned int)*(unsigned char *)&((fields::MovementAgentPathFollowerStandard *)obj)->bNextActionNormalized);
+    ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)*(int *)&((fields::MovementAgentPathFollowerStandard *)obj)->uiNextNodeWithAction);
+    ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eCannedTurnState);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_z);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_z);
+    ((Callback4)*(__int64*)((char*)*(__int64*)arStream + 0x50))(arStream, (unsigned char)(*(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr != 0));
     __int64 value = *(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr;
     if (value != 0) {
-        PathIdleData_Write(value, obj2);
+        PathIdleData_Write(value, arStream);
     }
-    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x128) + 0x10))(obj + 296, obj2);
-    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x138) + 0x10))(obj + 312, obj2);
-    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x148) + 0x10))(obj + 328, obj2);
-    CheckEndReachedFunctorMapper_ctor((__int64)&locals, obj + 296, obj + 312, obj + 328);
-    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 0x10))(obj + 80, obj2, (__int64)&locals);
+    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x128) + 0x10))(obj + 296, arStream);
+    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x138) + 0x10))(obj + 312, arStream);
+    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x148) + 0x10))(obj + 328, arStream);
+    CheckEndReachedFunctorMapper_ctor((__int64)&mapper, obj + 296, obj + 312, obj + 328);
+    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 0x10))(obj + 80, arStream, (__int64)&mapper);
     __int64 ptr3 = obj + 144;
-    __int64 value2 = (__int64)&locals;
+    __int64 value2 = (__int64)&mapper;
     *(__int64*)ptr3;
-    ((VObject2*)ptr3)->Unk_02(obj2, value2);
-    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x68) + 0x10))(obj + 104, obj2, (__int64)&locals);
+    ((VObject2*)ptr3)->Unk_02(arStream, value2);
+    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x68) + 0x10))(obj + 104, arStream, (__int64)&mapper);
     __int64 ptr4 = obj + 208;
-    __int64 value3 = (__int64)&locals;
+    __int64 value3 = (__int64)&mapper;
     *(__int64*)ptr4;
-    ((VObject3*)ptr4)->Unk_02(obj2, value3);
+    ((VObject3*)ptr4)->Unk_02(arStream, value3);
     __int64 ptr5 = obj + 256;
-    __int64 value4 = (__int64)&locals;
+    __int64 value4 = (__int64)&mapper;
     *(__int64*)ptr5;
-    ((VObject4*)ptr5)->Unk_02(obj2, value4);
-    locals.first = (__int64)CheckEndReachedFunctorMapper_vftable;
-    if (locals.third != 0) {
-        BSScrapArrayAllocator_Deallocate((__int64)&locals.second);
-        locals.fourth = 0;
+    ((VObject4*)ptr5)->Unk_02(arStream, value4);
+    mapper.first = (__int64)CheckEndReachedFunctorMapper_vftable;
+    if (mapper.third != 0) {
+        BSScrapArrayAllocator_Deallocate((__int64)&mapper.second);
+        mapper.fourth = 0;
     }
-    BSTArrayBase_dtor((__int64)&locals.fourth);
-    ICheckEndReachedFunctorMapper_dtor((__int64)&locals);
+    BSTArrayBase_dtor((__int64)&mapper.fourth);
+    ICheckEndReachedFunctorMapper_dtor((__int64)&mapper);
     __int64 ptr6 = ptr2;
     if (ptr6 != 0) {
         if ((unsigned int)((Callback6)*(__int64*)((char*)*(__int64*)ptr6 + 0x18))(ptr6) == 0) {
@@ -2896,23 +2896,23 @@ public:
 // src: PC_PDB_2019 0x142507a40
 void MovementAgentPathFollowerStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData)
 {
-    float result = 0.0f;
-    RotationQueryResult queryResult;
+    float fmaxPathSpeed = 0.0f;
+    RotationQueryResult rotationSpeed;
 
     MovementAgentUpdateContext* context = (MovementAgentUpdateContext*)((char*)this - 0x30);
-    context->pController->QueryRotation(&queryResult);
+    context->pController->QueryRotation(&rotationSpeed);
 
     if (arUpdateData.rUpdateData.bUnkAC && arUpdateData.rUpdateData.fUnk90 >= real_40a00000)
     {
         MovementPathUpdater* updater = (MovementPathUpdater*)((char*)this - 0x18);
-        if (updater->ComputeRotationSpeed(arUpdateData.rUpdateData.fUnk90, queryResult.fRotation,
+        if (updater->ComputeRotationSpeed(arUpdateData.rUpdateData.fUnk90, rotationSpeed.fRotation,
                                           arUpdateData.rUpdateData.fUnkDC, arUpdateData.rUpdateData.fUnkCC,
                                           arUpdateData.rUpdateData.fUnkD8, arUpdateData.rUpdateData.fUnkB0,
-                                          &result))
+                                          &fmaxPathSpeed))
         {
-            if (!(result >= arUpdateData.rUpdateData.fUnk90))
+            if (!(fmaxPathSpeed >= arUpdateData.rUpdateData.fUnk90))
             {
-                arUpdateData.rUpdateData.fUnk90 = result > real_40a00000 ? result : real_40a00000;
+                arUpdateData.rUpdateData.fUnk90 = fmaxPathSpeed > real_40a00000 ? fmaxPathSpeed : real_40a00000;
             }
         }
     }
@@ -2969,13 +2969,13 @@ struct MovementAgentPathFollowerStandard {
 // src: RTTI (slot 28 of MovementAgentPathFollowerStandard's vtable for its base at +0x28); the function's name is not
 // known. Jumps to the node for the given position, then takes the speed from the path (or the end speed on the last
 // node).
-void MovementAgentPathFollowerStandard_RecalculateNextActionNode(MovementAgentPathFollowerStandard* part, float position)
+void MovementAgentPathFollowerStandard_RecalculateNextActionNode(MovementAgentPathFollowerStandard* part, float aParameter)
 {
     if (part->path->nodeCount == 0) {
         return;
     }
     MovementAgentPathFollowerStandard* follower = reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(part) - 0x28);
-    part->currentNode = static_cast<uint32_t>(position);
+    part->currentNode = static_cast<uint32_t>(aParameter);
     MovementAgentPathFollowerStandard_SetNextActionParameter(follower);
     float speed;
     if (part->path && part->currentNode < part->path->nodeCount - 1) {
@@ -3000,16 +3000,16 @@ struct MovementAgentPathFollowerStandard {
     void MovementAgentPathFollowerStandard_StartRotatingTowardsGoal();
 };
 void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartRotatingTowardsGoal() {
-    Params p;
-    p.state = 0;
-    p.dir.x = NiPoint3_INFINITY_POINT3.x;
-    p.dir.y = NiPoint3_INFINITY_POINT3.y;
-    p.dir.z = NiPoint3_INFINITY_POINT3.z;
-    p.offset = 0.0f;
-    p.minA = 3.402823466e+38f;
-    p.minB = 3.402823466e+38f;
-    MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(&p);
-    sub.PathFollowerStateTurnToAngle_Init(&p);
+    Params faceTarget;
+    faceTarget.state = 0;
+    faceTarget.dir.x = NiPoint3_INFINITY_POINT3.x;
+    faceTarget.dir.y = NiPoint3_INFINITY_POINT3.y;
+    faceTarget.dir.z = NiPoint3_INFINITY_POINT3.z;
+    faceTarget.offset = 0.0f;
+    faceTarget.minA = 3.402823466e+38f;
+    faceTarget.minB = 3.402823466e+38f;
+    MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(&faceTarget);
+    sub.PathFollowerStateTurnToAngle_Init(&faceTarget);
     active = &sub;
     mode = 7;
 }
@@ -3042,10 +3042,10 @@ struct MovementAgentPathFollowerStandard {
 
 void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(void* target, void* arg, void* source, float scale, uint8_t flag, float value, void* output, uint8_t extra);
 
-void MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint(void* arg, bool extra)
+void MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint(void* arUpdateData, bool abForGoalIdle)
 {
     ParameterReachedFunctor_fParameter = fNextActionParameter;
-    PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(embedded90, arg, (uint8_t*)this + 0x1c0, fNextActionSpeed, bNextActionNormalized, fNextActionParameter, unk128, extra);
+    PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(embedded90, arUpdateData, (uint8_t*)this + 0x1c0, fNextActionSpeed, bNextActionNormalized, fNextActionParameter, unk128, abForGoalIdle);
     pCurrentState = embedded90;
     eState = 0xd;
 }
@@ -3195,17 +3195,17 @@ struct MovementAgentPathFollowerStandard
 
 // Passes the member at +0x50, the source and the range at +0x1c0 to PathFollowerStatePlayIdle_Init while holding a
 // reference to this object, then records that member as active and sets the state to 2.
-void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartPlayStartIdleState(Source* source)
+void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartPlayStartIdleState(Source* arUpdateData)
 {
-    InterfacePtr self;
-    self.object = AsInterface();
-    if (self.object)
-        self.object->AddRef();
+    InterfacePtr spthisAsPlayIdleResult;
+    spthisAsPlayIdleResult.object = AsInterface();
+    if (spthisAsPlayIdleResult.object)
+        spthisAsPlayIdleResult.object->AddRef();
     Track* track = GetTrack();
-    PathFollowerStatePlayIdle_Init(track, source, GetRange(), self);
+    PathFollowerStatePlayIdle_Init(track, arUpdateData, GetRange(), spthisAsPlayIdleResult);
     ActiveTrack() = track;
     State() = 2;
-    self.Reset();
+    spthisAsPlayIdleResult.Reset();
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartPlayStartIdleState
 
@@ -4220,15 +4220,15 @@ struct PointerArray {
     uint32_t size;
 };
 
-int Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray(PointerArray* array, LookupKey* key)
+int Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < arArray->size; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
-        if (*slot == key->object)
+        const void** slot = arArray->items + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -4244,11 +4244,11 @@ struct BSPathingStreamRead {
 };
 
 // Passes the three 32-bit values of the point through the stream's second virtual function; answers true.
-bool BSPathingStreamRead::Read(uint32_t* point)
+bool BSPathingStreamRead::Read(uint32_t* arRetVal)
 {
-    Transfer(point);
-    Transfer(point + 1);
-    Transfer(point + 2);
+    Transfer(arRetVal);
+    Transfer(arRetVal + 1);
+    Transfer(arRetVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3A
@@ -4266,11 +4266,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_CANNED_TURN_STATE
@@ -4288,11 +4288,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerStandard_PATH_FOLLOWER_STATE
@@ -4306,14 +4306,14 @@ struct BSPathingStreamWrite
 
 typedef void (*BSPathingStreamWrite_Write_NiPoint3_VFunc)(void*, float);
 
-extern "C" bool BSPathingStreamWrite_Write_NiPoint3A(BSPathingStreamWrite* self, float* values)
+extern "C" bool BSPathingStreamWrite_Write_NiPoint3A(BSPathingStreamWrite* self, float* arVal)
 {
     BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[0]);
+    fn(self, arVal[0]);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[1]);
+    fn(self, arVal[1]);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[2]);
+    fn(self, arVal[2]);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_NiPoint3A
@@ -4452,14 +4452,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementAgentPathFollowerStandard;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementAgentPathFollowerStandard;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_ctor
@@ -4482,14 +4482,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-ICheckEndReachedFunctorPtrScrapArray* ICheckEndReachedFunctorPtrScrapArray::BSScrapArray(uint32_t count)
+ICheckEndReachedFunctorPtrScrapArray* ICheckEndReachedFunctorPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(ICheckEndReachedFunctor*));
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(ICheckEndReachedFunctor*));
     return this;
 }
 }   // namespace ns_BSScrapArray_ICheckEndReachedFunctor_ctor
@@ -4512,14 +4512,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-ICheckEndReachedFunctorPtrScrapBSTArray* ICheckEndReachedFunctorPtrScrapBSTArray::BSTArray(uint32_t count)
+ICheckEndReachedFunctorPtrScrapBSTArray* ICheckEndReachedFunctorPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(ICheckEndReachedFunctor*));
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(ICheckEndReachedFunctor*));
     return this;
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_ctor
@@ -4825,14 +4825,14 @@ struct RefPtr
 
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(RefObject* object);
 
-RefPtr* BSTSmartPointer_operator_assign_MovementAgentPathFollowerStandard(RefPtr* self, RefObject* source)
+RefPtr* BSTSmartPointer_operator_assign_MovementAgentPathFollowerStandard(RefPtr* self, RefObject* apRhs)
 {
     RefObject* previous = self->object;
-    if (source != previous)
+    if (apRhs != previous)
     {
-        if (source != NULL)
-            _InterlockedIncrement(&source->refCount);
-        self->object = source;
+        if (apRhs != NULL)
+            _InterlockedIncrement(&apRhs->refCount);
+        self->object = apRhs;
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(previous);
     }
     return self;
@@ -5366,14 +5366,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -5412,10 +5412,10 @@ public:
     void BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -5492,9 +5492,9 @@ struct CheckEndReachedFunctorMapper {
     void* CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex(uint32_t a_index);
 };
 
-void* CheckEndReachedFunctorMapper::CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex(uint32_t a_index)
+void* CheckEndReachedFunctorMapper::CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex(uint32_t auiIndex)
 {
-    return a_index < FunctorsA_iSize ? FunctorsA_pBuffer[a_index] : 0;
+    return auiIndex < FunctorsA_iSize ? FunctorsA_pBuffer[auiIndex] : 0;
 }
 }   // namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex
 
@@ -5505,13 +5505,13 @@ struct CheckEndReachedFunctorMapper;
 
 // src: RTTI (slot 1 of the anonymous-namespace CheckEndReachedFunctorMapper's vtable); the function's name is not
 // known. Returns the index of the key in the mapper's pointer table (+0x10, count at +0x20), or -1.
-int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedFunctorMapper* object, const ICheckEndReachedFunctor* key)
+int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedFunctorMapper* object, const ICheckEndReachedFunctor* apFunctor)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     uint32_t count = *reinterpret_cast<const uint32_t*>(bytes + 0x20);
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i) {
-        if ((*reinterpret_cast<void* const* const*>(bytes + 0x10))[i] == key) {
+        if ((*reinterpret_cast<void* const* const*>(bytes + 0x10))[i] == apFunctor) {
             found = i;
         }
     }
@@ -5557,10 +5557,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve
 
@@ -5572,11 +5572,11 @@ struct BSPathingStreamRead {
 };
 
 // Hands each of the point's three 32-bit values to the stream's second virtual function in turn; answers true.
-bool BSPathingStream_Trait_NiPoint3A_Read(BSPathingStreamRead* stream, uint32_t* point)
+bool BSPathingStream_Trait_NiPoint3A_Read(BSPathingStreamRead* arStream, uint32_t* arRetVal)
 {
-    stream->Transfer(point);
-    stream->Transfer(point + 1);
-    stream->Transfer(point + 2);
+    arStream->Transfer(arRetVal);
+    arStream->Transfer(arRetVal + 1);
+    arStream->Transfer(arRetVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3A_Read
@@ -5605,18 +5605,18 @@ struct PathIdleData {
     uint8_t unk170[0x8];
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* apPtr)
 {
-    if (self == nullptr) {
+    if (apPtr == nullptr) {
         return;
     }
-    if (_InterlockedDecrement(&self->refCount) == 0) {
-        BSFixedString_dtor(self->unk170);
-        MovementCorrection_dtor(const_cast<long*>(&self->refCount) + 1);
+    if (_InterlockedDecrement(&apPtr->refCount) == 0) {
+        BSFixedString_dtor(apPtr->unk170);
+        MovementCorrection_dtor(const_cast<long*>(&apPtr->refCount) + 1);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathIdleData_Release
@@ -5630,14 +5630,14 @@ struct BSPathingStreamWrite
 
 typedef void (*BSPathingStreamWrite_Write_NiPoint3_VFunc)(void*, float);
 
-extern "C" bool BSPathingStream_Trait_NiPoint3A_Write(BSPathingStreamWrite* self, float* values)
+extern "C" bool BSPathingStream_Trait_NiPoint3A_Write(BSPathingStreamWrite* arStream, float* arVal)
 {
-    BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[0]);
-    fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[1]);
-    fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[2]);
+    BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(arStream->vtable[1]);
+    fn(arStream, arVal[0]);
+    fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(arStream->vtable[1]);
+    fn(arStream, arVal[1]);
+    fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(arStream->vtable[1]);
+    fn(arStream, arVal[2]);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3A_Write

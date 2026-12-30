@@ -52,10 +52,10 @@ struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter 
 };
 
 // Accepts the triangle when the height difference to the point is within the allowed range.
-bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& location, const BSNavmesh& navmesh, uint16_t triangle, const NiPoint3& point)
+bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& aLocation, const BSNavmesh& arNavMesh, uint16_t aiTri, const NiPoint3& aPointOnTri)
 {
-    float deltaZ = location.z - point.z;
-    float height = navmesh.Triangles_pBuffer[triangle].height;
+    float deltaZ = aLocation.z - aPointOnTri.z;
+    float height = arNavMesh.Triangles_pBuffer[aiTri].height;
     float limit = maxDeltaUp > height ? maxDeltaUp : height;
     return (deltaZ >= 0.0f && deltaZ <= limit) || (deltaZ < 0.0f && -deltaZ <= maxDeltaDown);
 }
@@ -357,24 +357,24 @@ struct BSPathing {
     bool BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height);
 };
 
-bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height)
+bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* arfRetHeight)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x47;
-    NiPoint3 point = position;
+    NiPoint3 location = position;
     bool found = false;
     if (BSPathingLocation_ResolveNavMeshInfo(position)) {
-        HeightSourcePointer source;
-        source.object = 0;
+        HeightSourcePointer spmesh;
+        spmesh.object = 0;
         uint16_t index = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(position, source, index) && source.object->BSNavmesh_ComputeTriangleZForLocation(index, point, height))
-            found = fabsf(*height - point.z) < 180.0f;
-        HeightSource* current = source.object;
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(position, spmesh, index) && spmesh.object->BSNavmesh_ComputeTriangleZForLocation(index, location, arfRetHeight))
+            found = fabsf(*arfRetHeight - location.z) < 180.0f;
+        HeightSource* current = spmesh.object;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
             delete current;
     }
     if (!found)
-        *height = point.z;
+        *arfRetHeight = location.z;
     etMemContextS = saved.value;
     return found;
 }
@@ -979,23 +979,23 @@ bool BSNavmesh_GetEdgeVertices_NiPoint3(void* obj, uint16_t idx, uint32_t extra,
 void BSNavmeshMath_ProjectPointOntoSegment(Vec3* point, Vec3* a, Vec3* b, Vec3* out);
 void* BSNavmesh_QNavmeshInfo(void* obj);
 
-int Functor::FindClosestOpenEdgeFunctor_operator_call(void* obj, uint16_t idx, uint32_t extraValue)
+int Functor::FindClosestOpenEdgeFunctor_operator_call(void* apMesh, uint16_t ausTriangle, uint32_t aiEdge)
 {
-    Vec3 a;
-    Vec3 b;
-    Vec3 c;
-    if (BSNavmesh_GetEdgeVertices_NiPoint3(obj, idx, extraValue, &a, &b)) {
-        BSNavmeshMath_ProjectPointOntoSegment(&point, &a, &b, &c);
-        float dx = c.x - point.x;
-        float dy = c.y - point.y;
-        float dz = c.z - point.z;
+    Vec3 edgeVert0;
+    Vec3 edgeVert1;
+    Vec3 projectedPoint;
+    if (BSNavmesh_GetEdgeVertices_NiPoint3(apMesh, ausTriangle, aiEdge, &edgeVert0, &edgeVert1)) {
+        BSNavmeshMath_ProjectPointOntoSegment(&point, &edgeVert0, &edgeVert1, &projectedPoint);
+        float dx = projectedPoint.x - point.x;
+        float dy = projectedPoint.y - point.y;
+        float dz = projectedPoint.z - point.z;
         float d = dy * dy + dx * dx + dz * dz;
         if (d < distance) {
             distance = d;
-            node = BSNavmesh_QNavmeshInfo(obj);
-            index = idx;
-            extra = extraValue;
-            closest = c;
+            node = BSNavmesh_QNavmeshInfo(apMesh);
+            index = ausTriangle;
+            extra = aiEdge;
+            closest = projectedPoint;
         }
     }
     return 1;

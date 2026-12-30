@@ -510,15 +510,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -526,14 +526,14 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSink
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -541,11 +541,11 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSink
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -564,10 +564,10 @@ struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, B
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BGSProcedureRangeExecState_WaypointRecordArray::SetAllocSize(uint32_t newSize)
+void BGSProcedureRangeExecState_WaypointRecordArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BGSProcedureRangeExecState

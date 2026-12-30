@@ -1023,8 +1023,8 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     case FTOK('X','L','O','C'):
     {
         ExtraLock* extra = static_cast<ExtraLock*>(GetByType(0x2a));
-        struct LockRecord { unsigned level, keyFormId; unsigned char flags; unsigned trailingData; } fileData;
-        apFile->GetChunkData(&fileData, sizeof(fileData));
+        struct LockRecord { unsigned level, keyFormId; unsigned char flags; unsigned trailingData; } filedata;
+        apFile->GetChunkData(&filedata, sizeof(filedata));
         REFR_LOCK* lock;
         if (!extra) {
             lock = new REFR_LOCK();
@@ -1033,9 +1033,9 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         } else {
             lock = extra->pLock;
         }
-        lock->cBaseLevel = static_cast<unsigned char>(fileData.level);
-        lock->pKey = reinterpret_cast<TESKey*>(static_cast<uintptr_t>(fileData.keyFormId));
-        lock->cFlags = fileData.flags;
+        lock->cBaseLevel = static_cast<unsigned char>(filedata.level);
+        lock->pKey = reinterpret_cast<TESKey*>(static_cast<uintptr_t>(filedata.keyFormId));
+        lock->cFlags = filedata.flags;
         lock->SetLocked(true);
         break;
     }
@@ -1139,9 +1139,9 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','P','R','D'):
     {
-        REF_PATROL_DATA fileData;
-        apFile->GetChunkData(&fileData, sizeof(fileData));
-        PatrolRefData* patrol = new PatrolRefData(fileData);
+        REF_PATROL_DATA filedata;
+        apFile->GetChunkData(&filedata, sizeof(filedata));
+        PatrolRefData* patrol = new PatrolRefData(filedata);
         SetPatrolRefData(patrol);
         break;
     }
@@ -1458,12 +1458,12 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','N','D','P'):
     {
-        struct NavMeshPortalRecord { unsigned formId; unsigned short count, flags; } fileData;
-        apFile->GetChunkData(&fileData, sizeof(fileData));
+        struct NavMeshPortalRecord { unsigned formId; unsigned short count, flags; } filedata;
+        apFile->GetChunkData(&filedata, sizeof(filedata));
         NAVMESH_PORTAL portal;
         portal.mesh.pointer = nullptr;
-        portal.mesh.formId = fileData.formId;
-        portal.triangle = fileData.count;
+        portal.mesh.formId = filedata.formId;
+        portal.triangle = filedata.count;
         ExtraNavMeshPortal extraPortal(portal);
         SetNavMeshPortal(&extraPortal);
         break;
@@ -1484,10 +1484,10 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','E','S','P'):
     {
-        struct EnableParentRecord { unsigned formId; unsigned char flags; } fileData = {};
-        apFile->GetChunkData(&fileData, sizeof(fileData));
-        SetEnableStateParentFormID(fileData.formId);
-        SetEnableStateParentFlags(fileData.flags);
+        struct EnableParentRecord { unsigned formId; unsigned char flags; } filedata = {};
+        apFile->GetChunkData(&filedata, sizeof(filedata));
+        SetEnableStateParentFormID(filedata.formId);
+        SetEnableStateParentFlags(filedata.flags);
         break;
     }
     case FTOK('X','M','S','P'):
@@ -1516,13 +1516,13 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             activate = new ExtraActivateRef();
             ExtraDataList_AddExtra(this, activate);
         }
-        struct ActivateParentRecord { unsigned formId; float delay; unsigned flags; } fileData = {};
-        apFile->GetChunkData(&fileData, sizeof(fileData));
+        struct ActivateParentRecord { unsigned formId; float delay; unsigned flags; } filedata = {};
+        apFile->GetChunkData(&filedata, sizeof(filedata));
         REF_ACTIVATE_DATA* entry = new REF_ACTIVATE_DATA();
-        entry->uiFormID = fileData.formId;
-        entry->fDelay = fileData.delay;
+        entry->uiFormID = filedata.formId;
+        entry->fDelay = filedata.delay;
         activate->Insert(entry);
-        activate->m_flags = static_cast<unsigned char>(fileData.flags);
+        activate->m_flags = static_cast<unsigned char>(filedata.flags);
         break;
     }
     case FTOK('X','G','D','R'):

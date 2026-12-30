@@ -39,10 +39,10 @@ void NiSegment_LoadBinary(State* self, NiStream* arg);
 
 // Registers the argument with the two sub-objects of the state, then accumulates the
 // state's field at +0x18 into the object held at arg+0x398.
-void NiCapsule_LoadBinary(State* self, NiStream& arg)
+void NiCapsule_LoadBinary(State* self, NiStream& kStream)
 {
-    NiSegment_LoadBinary(self, &arg);
-    NiBinaryStream* acc = arg.m_pkIstr;
+    NiSegment_LoadBinary(self, &kStream);
+    NiBinaryStream* acc = kStream.m_pkIstr;
     acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->field18, 4);
 }
 
@@ -76,9 +76,9 @@ struct NiCapsule {
 void NiSegment_SaveBinary(NiCapsule* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void NiCapsule::NiCapsule_SaveBinary(File* file)
+void NiCapsule::NiCapsule_SaveBinary(File* kStream)
 {
-    NiSegment_SaveBinary(this, file);
-    Stream* s = file->stream;
+    NiSegment_SaveBinary(this, kStream);
+    Stream* s = kStream->stream;
     s->position += s->Read(&m_fRadius, 4);
 }

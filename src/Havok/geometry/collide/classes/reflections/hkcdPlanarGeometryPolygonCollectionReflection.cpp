@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection(Object* apArg1)
+void cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection
 
@@ -40,9 +40,9 @@ void hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(void* buf
 
 void* getVtablehkcdPlanarGeometryPolygonCollection()
 {
-    uint8_t buffer[0xd88];
-    hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xd88];
+    hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkcdPlanarGeometryPolygonCollection
 

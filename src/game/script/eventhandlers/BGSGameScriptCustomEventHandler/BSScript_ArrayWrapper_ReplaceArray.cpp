@@ -131,17 +131,17 @@ inline TypeInfo ArrayWrapper<Variable>::QTypeInfo(IVirtualMachine& aVM)
 
 template <class T>
 template <class Allocator>
-void ArrayWrapper<T>::ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& aVM)
+void ArrayWrapper<T>::ReplaceArray(const BSTArray<T, Allocator>& arsNewArray, IVirtualMachine& arVM)
 {
-    const TypeInfo& arrayType = QTypeInfo(aVM);   // Q14: bound by reference, as above (src: reasoned name)
+    const TypeInfo& arrayType = QTypeInfo(arVM);   // Q14: bound by reference, as above (src: reasoned name)
     wrappedVar = Variable(arrayType);
-    if (arArray.size) {
-        BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> spArray;
+    if (arsNewArray.size) {
+        BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> pnewArray;
         // Q14: virtual slot 25 called through the vtable (the interface's earlier slots are not modelled)
-        if (reinterpret_cast<IVirtualMachine::CreateArrayFn>(aVM.vtable[25])(&aVM, QTypeInfo(aVM), arArray.size, spArray) && spArray.pPtr) {
-            for (uint32_t i = 0; i < arArray.size; ++i)
-                (*spArray)[i] = TypeTraits<T>::CreateVarFromValue(static_cast<const T*>(arArray.data)[i], aVM);
-            wrappedVar.FromArray(spArray);
+        if (reinterpret_cast<IVirtualMachine::CreateArrayFn>(arVM.vtable[25])(&arVM, QTypeInfo(arVM), arsNewArray.size, pnewArray) && pnewArray.pPtr) {
+            for (uint32_t i = 0; i < arsNewArray.size; ++i)
+                (*pnewArray)[i] = TypeTraits<T>::CreateVarFromValue(static_cast<const T*>(arsNewArray.data)[i], arVM);
+            wrappedVar.FromArray(pnewArray);
         }
     }
 }

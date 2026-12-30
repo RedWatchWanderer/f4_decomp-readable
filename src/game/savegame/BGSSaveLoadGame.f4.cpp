@@ -1029,18 +1029,18 @@ void BGSSaveLoadGame::SavePluginList(BGSSaveLoadFile* apFile)
     BGSSaveGameBuffer saveBuffer;
     TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-    unsigned char scount = (unsigned char)pDataHandler->CompiledFileCollection.files.size;
-    saveBuffer.SaveData(&scount, 1, 0);
-    for (unsigned int i = 0; i < scount; ++i) {
+    unsigned char ccount = (unsigned char)pDataHandler->CompiledFileCollection.files.size;
+    saveBuffer.SaveData(&ccount, 1, 0);
+    for (unsigned int i = 0; i < ccount; ++i) {
         TESFile* pFile = 0;
         if (i < pDataHandler->CompiledFileCollection.files.size)
             pFile = pDataHandler->CompiledFileCollection.files[i];
         saveBuffer.SaveString(pFile->m_Filename, 0);
     }
 
-    unsigned short ccount = (unsigned short)pDataHandler->CompiledFileCollection.smallFiles.size;
-    saveBuffer.SaveData(&ccount, 1, 0);
-    for (unsigned int i = 0; i < ccount; ++i) {
+    unsigned short scount = (unsigned short)pDataHandler->CompiledFileCollection.smallFiles.size;
+    saveBuffer.SaveData(&scount, 1, 0);
+    for (unsigned int i = 0; i < scount; ++i) {
         TESFile* pFile = 0;
         if (i < pDataHandler->CompiledFileCollection.smallFiles.size)
             pFile = pDataHandler->CompiledFileCollection.smallFiles[i];
@@ -1572,17 +1572,17 @@ struct Guard
     void* pLock;
 };
 
-bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor(Object* obj, unsigned int formID, void* functor)
+bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor(Object* obj, unsigned int aiFormID, void* arFunctor)
 {
     Guard guard((uint8_t*)obj + 0x30);
-    void* handler = functor;
-    unsigned int id = formID;
+    void* handler = arFunctor;
+    unsigned int id = aiFormID;
     BSReadWriteLock_LockForWrite(guard.pLock);
     uint8_t* base = (uint8_t*)obj + 8;
     unsigned int crc;
     BSCRC32_GenerateCRC_2(&crc, id, 0);
     void* data = *(void**)(base + 0x20);
-    bool result = BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(base, data, crc, &formID, handler);
+    bool result = BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(base, data, crc, &aiFormID, handler);
     return result;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor
@@ -1619,19 +1619,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140ce1aa0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const HandleVal* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const HandleVal* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -1645,7 +1645,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                     BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1653,7 +1653,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1693,16 +1693,16 @@ void BSCRC32_GenerateCRC_2(Key* result, uint32_t id, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* table, void* first, uint32_t hash, uint32_t* key, uint32_t* value, void* extra);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(HashTable* table);
 
-void BGSSaveLoadReferencesMap::AddMovedReference(uint32_t id)
+void BGSSaveLoadReferencesMap::AddMovedReference(uint32_t aiFormID)
 {
     uint8_t previous;
     Key key;
-    uint32_t entry = id;
+    uint32_t entry = aiFormID;
     LockGuard guard(&lock);
     HashTable* table = &this->table;
     BSCRC32_GenerateCRC_2(&key, entry, 0);
     uint32_t hash = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(table, table->field_20, hash, &id, &id, &previous))
+    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(table, table->field_20, hash, &aiFormID, &aiFormID, &previous))
         BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(table);
 }
 
@@ -1751,9 +1751,9 @@ struct DetectionManager {
 };
 
 // Forwards to the detection data under the lock.
-void DetectionManager::BGSSaveLoadReferencesMap_AddReference(uint32_t a, uint32_t b) {
+void DetectionManager::BGSSaveLoadReferencesMap_AddReference(uint32_t aiCellID, uint32_t aiReferenceID) {
     BSAutoLock locker(&lock);
-    BGSCellNumericIDArrayMap_AddReference(reinterpret_cast<DetectionData*>(data), a, b);
+    BGSCellNumericIDArrayMap_AddReference(reinterpret_cast<DetectionData*>(data), aiCellID, aiReferenceID);
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_AddReference_BGSSaveLoadGame
 
@@ -1789,16 +1789,16 @@ struct BGSSaveLoadReferencesMap {
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
-bool BGSSaveLoadReferencesMap::GetMovedReference(uint32_t key) {
+bool BGSSaveLoadReferencesMap::GetMovedReference(uint32_t aiFormID) {
     LockGuard guard(&lock);
     uint32_t h;
-    BSCRC32_GenerateCRC_2(&h, key, 0);
+    BSCRC32_GenerateCRC_2(&h, aiFormID, 0);
     Entry* found = 0;
     if (MovedReferencesMap_pTable) {
         Entry* e = &MovedReferencesMap_pTable[h & (MovedReferencesMap_uiSize - 1)];
         if (e && e->next) {
             do {
-                if (e->key == key) {
+                if (e->key == aiFormID) {
                     found = e;
                     break;
                 }
@@ -1841,17 +1841,17 @@ public:
     BSSpinLock m_lock;
 };
 
-bool Host::Remove(uint32_t a_key) {
+bool Host::Remove(uint32_t aiFormID) {
     BSAutoLock<BSSpinLock> guard(m_lock);
     uint32_t hash;
-    BSCRC32::GenerateCRC(hash, a_key, 0);
+    BSCRC32::GenerateCRC(hash, aiFormID, 0);
     bool removed = false;
     if (m_entries) {
         Entry* entry = &m_entries[hash & (m_capacity - 1)];
         if (entry->next) {
             Entry* prev = nullptr;
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aiFormID) {
                     Entry* next = entry->next;
                     removed = true;
                     if (next == m_sentinel) {

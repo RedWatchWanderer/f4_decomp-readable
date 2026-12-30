@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_132;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_GPU_QueryDPTopology(unsigned long moduleId, void* argument, void* userData)
+int NvAPI_GPU_QueryDPTopology(unsigned long displayId, void* pNodes, void* pNumOfNodes)
 {
     struct __declspec(align(16)) CallFrame
     {
@@ -48,7 +48,7 @@ int NvAPI_GPU_QueryDPTopology(unsigned long moduleId, void* argument, void* user
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x86418cd, &frame.callStart);
 
-    frame.retCode = frame.cast(moduleId, argument, userData);
+    frame.retCode = frame.cast(displayId, pNodes, pNumOfNodes);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x86418cd, frame.callStart, frame.retCode);
 

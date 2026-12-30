@@ -23,10 +23,10 @@ namespace ns_SleepWaitMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SleepWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SleepWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SleepWaitMenu_lambda_3917b636_operator_call
@@ -38,10 +38,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SleepWaitMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool SleepWaitMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -59,9 +59,9 @@ Owner* HoursPassed_QEventSource(Object* object);
 void BSTEventSource_HoursPassed_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void HoursPassed_RegisterSink(Object* object)
+void HoursPassed_RegisterSink(Object* apSink)
 {
-    BSTEventSource_HoursPassed_Event_RegisterSink(HoursPassed_QEventSource(object), object);
+    BSTEventSource_HoursPassed_Event_RegisterSink(HoursPassed_QEventSource(apSink), apSink);
 }
 }   // namespace ns_HoursPassed_RegisterSink
 
@@ -243,18 +243,18 @@ struct StackObj40
 
 void SleepWaitMenu::UpdateCurrentTime()
 {
-    unsigned char tmp[272];
+    unsigned char dateString[272];
     if (((unsigned int)((MenuObj_Type & 0x8f) - 8)) <= 3)
     {
-        Calendar_GetTimeDateString(BSTSingletonSDMBase_pinstanceS_Calendar, tmp, 0x104, 0);
+        Calendar_GetTimeDateString(BSTSingletonSDMBase_pinstanceS_Calendar, dateString, 0x104, 0);
         void* value2 = MenuObj_mValue;
         void* value3 = MenuObj_pObjectInterface;
-        StackObj40 tmp2;
-        tmp2.m0 = 0;
-        tmp2.m10 = tmp;
+        StackObj40 dateObj;
+        dateObj.m0 = 0;
+        dateObj.m10 = dateString;
         int value4 = MenuObj_Type;
-        tmp2.m8 = 6;
-        Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, 0, "SetCurrentTime", &tmp2, 1, ((value4 & 0x8f) == 0xa));
+        dateObj.m8 = 6;
+        Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, 0, "SetCurrentTime", &dateObj, 1, ((value4 & 0x8f) == 0xa));
     }
 }
 }   // namespace ns_SleepWaitMenu_UpdateCurrentTime
@@ -349,10 +349,10 @@ namespace ns_SleepWaitMenu_lambda_47ef62d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SleepWaitMenu_lambda_47ef62d3_operator_call(unsigned int* apValue, void** appObject)
+bool SleepWaitMenu_lambda_47ef62d3_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SleepWaitMenu_lambda_47ef62d3_operator_call
@@ -362,10 +362,10 @@ namespace ns_SleepWaitMenu_lambda_740dba3e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool SleepWaitMenu_lambda_740dba3e_operator_call(unsigned int* apValue, void** appObject)
+bool SleepWaitMenu_lambda_740dba3e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SleepWaitMenu_lambda_740dba3e_operator_call
@@ -383,10 +383,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SleepWaitMenu_lambda_b5c52bef_operator_call(void* context, Entry** item)
+bool SleepWaitMenu_lambda_b5c52bef_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -421,9 +421,9 @@ namespace ns_SleepWaitMenu_lambda_9bbf6825_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SleepWaitMenu_lambda_9bbf6825_operator_call(void*, void** handle)
+bool SleepWaitMenu_lambda_9bbf6825_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SleepWaitMenu_lambda_9bbf6825_operator_call
@@ -433,9 +433,9 @@ namespace ns_SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl(void* entry)
+bool SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl
@@ -444,13 +444,13 @@ bool SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl(void* entry)
 namespace ns_SleepWaitMenu_lambda_5e040b70_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int SleepWaitMenu_lambda_5e040b70_operator_call(const EntryFilter* self, const void* const* entry)
+int SleepWaitMenu_lambda_5e040b70_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -480,9 +480,9 @@ struct EquippedWeaponCollectorLambda
 };
 
 // <lambda_5dc8ed8761222225c1d82e55fdd552cb>::operator(): appends the weapon to the collector's array.  src: PDB 1.10.155
-__int64 SleepWaitMenu_lambda_5dc8ed87_operator_call(const EquippedWeaponCollectorLambda* self, const EquippedWeapon* arEquippedWeapon)
+__int64 SleepWaitMenu_lambda_5dc8ed87_operator_call(const EquippedWeaponCollectorLambda* self, const EquippedWeapon* arEquippedItem)
 {
-    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(self->arFunctor->arEquippedWeaponArray, arEquippedWeapon);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(self->arFunctor->arEquippedWeaponArray, arEquippedItem);
     return 1;
 }
 }   // namespace ns_SleepWaitMenu_lambda_5dc8ed87_operator_call
@@ -505,9 +505,9 @@ struct Functor
     }
 };
 
-uint32_t SleepWaitMenu_lambda_351f9c8f_operator_call(Functor* self, Form** form)
+uint32_t SleepWaitMenu_lambda_351f9c8f_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_SleepWaitMenu_lambda_351f9c8f_operator_call
 
@@ -535,11 +535,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_HoursPassed_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HoursPassed_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -562,11 +562,11 @@ struct BSTEventSinkHoursPassed_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& array, BSTEventSinkHoursPassed_Event*& key, BSTEventSinkHoursPassed_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& arArray, BSTEventSinkHoursPassed_Event*& arValue, BSTEventSinkHoursPassed_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHoursPassed_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHoursPassed_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -584,11 +584,11 @@ struct BSTEventSinkHoursPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& array, BSTEventSinkHoursPassed_Event*& key)
+bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& arArray, BSTEventSinkHoursPassed_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkHoursPassed_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkHoursPassed_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -874,12 +874,12 @@ struct BSTEventSinkHoursPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkHoursPassed_EventPtrArray::Add(BSTEventSinkHoursPassed_Event* const& item)
+uint32_t BSTEventSinkHoursPassed_EventPtrArray::Add(BSTEventSinkHoursPassed_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHoursPassed_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHoursPassed_Event**>(data)[index]) BSTEventSinkHoursPassed_Event*(item);
+        new (&static_cast<BSTEventSinkHoursPassed_Event**>(data)[index]) BSTEventSinkHoursPassed_Event*(aValue);
     }
     return index;
 }
@@ -913,10 +913,10 @@ struct BSTEventSinkHoursPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHoursPassed_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHoursPassed_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -942,9 +942,9 @@ struct BSTEventSinkHoursPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHoursPassed_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHoursPassed_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHoursPassed_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHoursPassed_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -1058,7 +1058,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1072,7 +1072,7 @@ void Unknown::BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1159,24 +1159,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -1239,16 +1239,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_HoursPassed_Event_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_HoursPassed_Event_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -1270,12 +1270,12 @@ struct PointerArray
 };
 
 // Removes removeCount elements starting at index, shifting the elements behind them down.
-void PointerArray::BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t removeCount)
+void PointerArray::BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t behind = count - index - removeCount;
-    uint32_t moveCount = behind < removeCount ? behind : removeCount;
-    BSTArrayBase_MoveItems(&count, entries, index, count - moveCount, moveCount, 8);
-    count -= removeCount;
+    uint32_t behind = count - aiIndex - aiHowMany;
+    uint32_t moveCount = behind < aiHowMany ? behind : aiHowMany;
+    BSTArrayBase_MoveItems(&count, entries, aiIndex, count - moveCount, moveCount, 8);
+    count -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast
 
@@ -1319,15 +1319,15 @@ struct EventSinkLists
 void BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BGSAppPausedEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSAppPausedEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1335,18 +1335,18 @@ void BSTEventSource_BGSAppPausedEvent_UnregisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();
@@ -1393,15 +1393,15 @@ struct EventSinkLists
 void BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_HoursPassed_Event_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_HoursPassed_Event_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1409,18 +1409,18 @@ void BSTEventSource_HoursPassed_Event_UnregisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

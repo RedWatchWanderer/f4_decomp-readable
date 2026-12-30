@@ -107,7 +107,7 @@ __forceinline void upload(NiPointer<NiTexture>& slot, NiTexture* texture,
 // src: PC_PDB_2019 0x141d21b90
 void BSGraphics::State::CreateDefaultTextures()
 {
-    ScopedMemoryContext textureMemoryContext(0x40);
+    ScopedMemoryContext tempMemContext20(0x40);
     // Each ordered-dither threshold is copied into all four channels.
     unsigned int ditherpattern[64] = {
          0, 32,  8, 40,  2, 34, 10, 42,

@@ -51,7 +51,7 @@ struct ContextSave_NiPSysData_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& cloning)
+NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysData_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -67,7 +67,7 @@ NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& cloning)
 		clone->addedCount = 0;
 	} else
 		clone = 0;
-	NiPSysData_CopyMembers(self, clone, &cloning);
+	NiPSysData_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -231,7 +231,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiPSysData::Replace(unsigned __int64 auiArg1)
+void NiPSysData::Replace(unsigned __int64 pkParticleInfo)
 {
 	unsigned __int64 u902 = m_pkParticleInfo;
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -239,7 +239,7 @@ void NiPSysData::Replace(unsigned __int64 auiArg1)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u902, false);
-	m_pkParticleInfo = auiArg1;
+	m_pkParticleInfo = pkParticleInfo;
 }
 }   // namespace ns_NiPSysData_Replace
 
@@ -315,14 +315,14 @@ void NiParticlesData_RemoveParticle(NiPSysData* data, uint16_t index);  // NiPar
 
 // src: modding community (NiParticlesData::RemoveParticle, slot 42, overridden by NiPSysData) and RTTI. Removes the
 // particle at index by moving the last particle's data into its place.
-void RemoveParticle(NiPSysData* data, uint16_t index)
+void RemoveParticle(NiPSysData* data, uint16_t usParticle)
 {
     uint16_t last = data->activeCount - 1;
-    NiParticlesData_RemoveParticle(data, index);
-    if (index != last) {
-        data->particleInfo[index] = data->particleInfo[last];
+    NiParticlesData_RemoveParticle(data, usParticle);
+    if (usParticle != last) {
+        data->particleInfo[usParticle] = data->particleInfo[last];
         if (data->rotationSpeeds) {
-            data->rotationSpeeds[index] = data->rotationSpeeds[last];
+            data->rotationSpeeds[usParticle] = data->rotationSpeeds[last];
         }
     }
 }

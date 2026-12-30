@@ -4637,11 +4637,11 @@ void AIProcess::NotifyGuardAboutActivation(Actor* apActor, TESObjectREFR* apActi
         {
             if (abOldStyleGuardPackage)
             {
-                ActorPackage* apPackages[2] = { &pMiddleHigh->RunOncePackage, &CurrentPackage };
+                ActorPackage* pactorPacks[2] = { &pMiddleHigh->RunOncePackage, &CurrentPackage };
                 for (__int64 i = 0; i < 2; ++i)
                 {
-                    TESPackage* pPackage = apPackages[i]->pPackage;
-                    NiPointer<TESObjectREFR> spTarget(ResolveReference(apPackages[i]->hTarget.handle.iHandle));
+                    TESPackage* pPackage = pactorPacks[i]->pPackage;
+                    NiPointer<TESObjectREFR> spTarget(ResolveReference(pactorPacks[i]->hTarget.handle.iHandle));
                     if (pPackage && pPackage->eProcedureType == TESPackage::kGuard && spTarget.ptr == apActivated &&
                         apActor->CanAttackActor(pActionActor))
                     {
@@ -5589,7 +5589,7 @@ void AIProcess::UpdateDetection(Actor *apOwner) {
           if (entry.keyword) {
             BGSAttractionRule *rule = BGSKeyword_GetAttractionRuleForKeyword(entry.keyword);
             if (rule) {
-              AITimeStamp when = {
+              AITimeStamp delay = {
                   BSRandom_Float(rule->Data.minDelay, rule->Data.maxDelay) +
                   AITimer_fTimer};
               unsigned hash;
@@ -5598,7 +5598,7 @@ void AIProcess::UpdateDetection(Actor *apOwner) {
               const unsigned hashValue = hash;
               NoOpPreviousValueFunctor previous;
               while (!BSTScatterTableKernel_SetAt_BGSKeyword_AITimeStamp_NoOpPreviousValueFunctor(&AttractionKeywordDelayMap_at_8, AttractionKeywordDelayMap_at_8.table,
-                                    hashValue, entry.keyword, when, previous))
+                                    hashValue, entry.keyword, delay, previous))
                 BSTScatterTableBase_Rehash_BGSKeyword_AITimeStamp(&AttractionKeywordDelayMap_at_8);
             }
           }
@@ -7169,10 +7169,10 @@ void AIProcess::ProcessLand_High(Actor* apActor)
                     pWorld = TESObjectREFR_GetWorldSpace(apActor);
                     pCell = apActor->pParentCell;
                     BSPathingLocation searchStart = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor);
-                    FindTriangleForLocationTraversableFilter filterAll(1, real_7f7fffff, real_7f7fffff);
-                    FindTriangleForLocationTraversableFilter filterWalk(0, real_7f7fffff, real_7f7fffff);
-                    if (!searchStart.ResolveToClosestNavmeshAndTriangle(filterAll)
-                        && !searchStart.ResolveToClosestNavmeshAndTriangle(filterWalk)) {
+                    FindTriangleForLocationTraversableFilter filterWalk(1, real_7f7fffff, real_7f7fffff);
+                    FindTriangleForLocationTraversableFilter filterAll(0, real_7f7fffff, real_7f7fffff);
+                    if (!searchStart.ResolveToClosestNavmeshAndTriangle(filterWalk)
+                        && !searchStart.ResolveToClosestNavmeshAndTriangle(filterAll)) {
                         NiPoint3 pos = apActor->Location;
                         TES_GetLandHeight(tes_2, pos, pos.z);
                         searchStart.SetLocation(pos);
@@ -8911,14 +8911,14 @@ void MiddleHighUtil::ClearReservation(AIProcess &arProcess, MiddleHighProcessDat
       sptarget->SetMarkerReserved(arData.iIdleMarker, 0, false, true);
       arData.iIdleMarker = -1;
     }
-    NiPointer<TESObjectREFR> spoccupiedFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spoccupiedFurniture);
-    if (spoccupiedFurniture && !pSaveLoadGame->TestFlag(1))
-      spoccupiedFurniture->SetMarkerReserved(arData.uiOccupiedFurnitureMarker, 0, false, false);
     NiPointer<TESObjectREFR> spcurrentFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spcurrentFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spcurrentFurniture);
     if (spcurrentFurniture && !pSaveLoadGame->TestFlag(1))
-      spcurrentFurniture->SetMarkerReserved(arData.uiCurrentFurnitureMarker, 0, false, true);
+      spcurrentFurniture->SetMarkerReserved(arData.uiOccupiedFurnitureMarker, 0, false, false);
+    NiPointer<TESObjectREFR> spoccupiedFurniture;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spoccupiedFurniture);
+    if (spoccupiedFurniture && !pSaveLoadGame->TestFlag(1))
+      spoccupiedFurniture->SetMarkerReserved(arData.uiCurrentFurnitureMarker, 0, false, true);
   }
 }
 }   // namespace ns_MiddleHighUtil_ClearReservation
@@ -9244,16 +9244,16 @@ struct Lookup
 
 void EyeTrackingService_ChangeEyeTarget(uint32_t id, Lookup* result);
 
-void UpdateEyeTrackingTarget(Owner* self, void* a, Ref* b)
+void UpdateEyeTrackingTarget(Owner* arData, void* apActor, Ref* apTarget)
 {
-    if (self->id == EyeTrackingService_uiInvalidEyeHandleC)
+    if (arData->id == EyeTrackingService_uiInvalidEyeHandleC)
     {
-        SetupEyeTrackingTarget(self, a, b);
+        SetupEyeTrackingTarget(arData, apActor, apTarget);
     }
     else
     {
-        Lookup result(b);
-        EyeTrackingService_ChangeEyeTarget(self->id, &result);
+        Lookup result(apTarget);
+        EyeTrackingService_ChangeEyeTarget(arData->id, &result);
     }
 }
 }   // namespace ns_UpdateEyeTrackingTarget
@@ -9471,31 +9471,31 @@ inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
 namespace {
 // src: PC_PDB_2019 0x140e62b60
 void OnNewHeadTrackTarget(HighProcessData &data,
-                                 MiddleHighProcessData &middle,
-                                 Actor *apForActor,
-                                 BSFaceGenAnimationData *face) {
+                                 MiddleHighProcessData &arMHData,
+                                 Actor *apActor,
+                                 BSFaceGenAnimationData *apFaceAnimData) {
   RefHandle target = BSUntypedPointerHandle_21_5_hNull;
   for (int i = 5; i >= 0 && target.value == BSUntypedPointerHandle_21_5_hNull.value; --i) {
     if (data.HeadTrackingTargetFlags[i])
       target = data.HeadTrackingTargets[i];
   }
-  if (apForActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson() &&
+  if (apActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson() &&
       target.value != BSTSingletonSDMBase_pinstanceS_MenuTopicManager->target.value)
     target = BSUntypedPointerHandle_21_5_hNull;
   if (data.hLastTarget.value == target.value)
     return;
   data.bForceRotate = false;
   data.hLastTarget = target;
-  NiPointer<TESObjectREFR> reference;
+  NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(target,
-                                                                  reference);
+                                                                  spref);
   NiPointer<NiAVObject> eye;
-  if (reference.ptr) {
+  if (spref.ptr) {
     NiPoint3 position;
-    data.HeadTrackTargetOffset = reference.ptr->GetLookingAtLocation(position);
+    data.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
     Actor *actor =
-        reference.ptr->formType == 65 ? static_cast<Actor *>(reference.ptr) : 0;
+        spref.ptr->formType == 65 ? static_cast<Actor *>(spref.ptr) : 0;
     if (actor == pPlayer_2 && !pPlayer_2->IsThirdPerson())
       eye.Set(Main_WorldRootCamera());
     else
@@ -9503,11 +9503,11 @@ void OnNewHeadTrackTarget(HighProcessData &data,
   }
   data.fHeadTrackTargetOffsetTimer = 0;
   data.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
-  if (apForActor->TestFlag(31))
-    UpdateEyeTrackingTarget(data, apForActor, eye.ptr, face);
+  if (apActor->TestFlag(31))
+    UpdateEyeTrackingTarget(data, apActor, eye.ptr, apFaceAnimData);
   else
-    UpdateEyeTrackingTarget(data, apForActor, 0, face);
-  PendingHeadTrackQueue_AddPending(0.4f, apForActor, &middle, NiPoint3_ZERO);
+    UpdateEyeTrackingTarget(data, apActor, 0, apFaceAnimData);
+  PendingHeadTrackQueue_AddPending(0.4f, apActor, &arMHData, NiPoint3_ZERO);
 }
 }
 }   // namespace ns_OnNewHeadTrackTarget
@@ -10281,7 +10281,7 @@ struct UnkAnimEventList
     UnkAnimEventEntry entries[8];   // 18
 };
 
-void UnkAnimEventList::ClipGeneratorData_ForEachEvent_lambda_2b9d4475(TESObjectREFR* const& a_ref) const
+void UnkAnimEventList::ClipGeneratorData_ForEachEvent_lambda_2b9d4475(TESObjectREFR* const& arfunctor) const
 {
     for (uint32_t i = 0; i < count; ++i) {
         const char* dot = strchr(entries[i].name.QString(), '.');
@@ -10290,9 +10290,9 @@ void UnkAnimEventList::ClipGeneratorData_ForEachEvent_lambda_2b9d4475(TESObjectR
             const char* name = entries[i].name.QString();
             if (_strnicmp(name, prefix, FixedStrings_strAnimObjLoad.QLength()) == 0) {
                 BSTSmartPointer<BSAnimationGraphManager> manager;
-                if (a_ref->GetAnimationGraphManager(manager)) {
-                    BGSAnimationSystemUtils::NotifySinksAnimEvent(manager, FixedStrings_strAnimObjLoad.QString(), dot + 1, a_ref);
-                    BGSAnimationSystemUtils::NotifySinksAnimEvent(manager, FixedStrings_strAnimObjDraw.QString(), dot + 1, a_ref);
+                if (arfunctor->GetAnimationGraphManager(manager)) {
+                    BGSAnimationSystemUtils::NotifySinksAnimEvent(manager, FixedStrings_strAnimObjLoad.QString(), dot + 1, arfunctor);
+                    BGSAnimationSystemUtils::NotifySinksAnimEvent(manager, FixedStrings_strAnimObjDraw.QString(), dot + 1, arfunctor);
                 }
             }
         }

@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier(Object* apArg1)
+void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier
 
@@ -56,8 +56,8 @@ void* getVtablehkbComputeRotationFromAxisAngleModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbComputeRotationFromAxisAngleModifier obj(flag);
-	return *(void**)(&obj);
+	hkbComputeRotationFromAxisAngleModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbComputeRotationFromAxisAngleModifier
 

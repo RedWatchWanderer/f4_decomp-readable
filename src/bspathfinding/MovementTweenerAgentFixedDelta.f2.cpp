@@ -71,23 +71,23 @@ struct MovementTweenerAgentFixedDelta : MovementTweenerAgent {
 
 // src: RTTI and the movement correction interface caller
 void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
-                             const NiPoint3& positionDelta, const NiPoint3& rotationDelta,
-                             const NiPoint3& position, const NiPoint3& velocity,
-                             const NiPoint3& rotation, const NiPoint3& angularVelocity,
-                             float positionStart, float positionEnd, float rotationStart,
-                             float rotationEnd, float sampleTime)
+                             const NiPoint3& arTranslation, const NiPoint3& arRotation,
+                             const NiPoint3& arStartVelocity, const NiPoint3& arEndVelocity,
+                             const NiPoint3& arStartRotSpeed, const NiPoint3& arEndRotSpeed,
+                             float afStartTime, float afEndTime, float afStartRotateTime,
+                             float afEndRotateTime, float afClipTime)
 {
-    float positionDuration = positionEnd - positionStart;
+    float positionDuration = afEndTime - afStartTime;
     if (positionDuration > 0.0f) {
-        agent.positionStart = positionStart;
-        agent.positionEnd = positionEnd;
-        agent.sampleTime = sampleTime;
+        agent.positionStart = afStartTime;
+        agent.positionEnd = afEndTime;
+        agent.sampleTime = afClipTime;
         agent.elapsed = 0.0f;
         float inverse = 1.0f / positionDuration;
-        agent.positionCorrection = (positionDelta - velocity * (sampleTime - positionEnd)) * inverse;
-        agent.position = position;
-        agent.velocity = velocity;
-        if (velocity.LengthSquared() < 0.1f * 0.1f)
+        agent.positionCorrection = (arTranslation - arEndVelocity * (afClipTime - afEndTime)) * inverse;
+        agent.position = arStartVelocity;
+        agent.velocity = arEndVelocity;
+        if (arEndVelocity.LengthSquared() < 0.1f * 0.1f)
             agent.velocity = NiPoint3_ZERO;
     } else {
         agent.positionCorrection = NiPoint3_ZERO;
@@ -97,15 +97,15 @@ void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
         agent.elapsed = 0.0f;
         agent.sampleTime = 0.0f;
     }
-    float rotationDuration = rotationEnd - rotationStart;
+    float rotationDuration = afEndRotateTime - afStartRotateTime;
     if (rotationDuration > 0.0f) {
-        agent.rotationStart = rotationStart;
-        agent.rotationEnd = rotationEnd;
-        agent.sampleTime = sampleTime;
+        agent.rotationStart = afStartRotateTime;
+        agent.rotationEnd = afEndRotateTime;
+        agent.sampleTime = afClipTime;
         float inverse = 1.0f / rotationDuration;
-        agent.rotationCorrection = (rotationDelta - angularVelocity * (sampleTime - rotationEnd)) * inverse;
-        agent.rotation = rotation;
-        agent.angularVelocity = angularVelocity;
+        agent.rotationCorrection = (arRotation - arEndRotSpeed * (afClipTime - afEndRotateTime)) * inverse;
+        agent.rotation = arStartRotSpeed;
+        agent.angularVelocity = arEndRotSpeed;
         if (agent.angularVelocity.LengthSquared() < fSmallAngleSpeedS_MovementTweenerAgentFixedDelta * fSmallAngleSpeedS_MovementTweenerAgentFixedDelta)
             agent.angularVelocity = NiPoint3_ZERO;
     } else {

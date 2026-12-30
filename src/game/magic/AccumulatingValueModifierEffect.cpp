@@ -67,10 +67,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call
@@ -82,10 +82,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AccumulatingValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool AccumulatingValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -466,10 +466,10 @@ public:
     float delayTimer;    // B0
 };
 
-void AccumulatingValueModifierEffect::ModifyOnUpdate(float delta)
+void AccumulatingValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
 {
     if (delayTimer > 0.0f) {
-        delayTimer -= delta;
+        delayTimer -= afSecondsElapsed;
         return;
     }
     if (!target)
@@ -477,7 +477,7 @@ void AccumulatingValueModifierEffect::ModifyOnUpdate(float delta)
     Actor* actor = target->GetTargetAsActor();
     if (!actor)
         return;
-    float amount = ActiveEffect_GetMagnitude() * delta;
+    float amount = ActiveEffect_GetMagnitude() * afSecondsElapsed;
     float limit = maximum;
     if (actorValue == BSTSingletonImplicit_ActorValue_QInstance()->trackedValue && actor->GetMaxWardPower() > 0.0f)
         limit = actor->GetMaxWardPower();
@@ -527,10 +527,10 @@ public:
     float fAccumulatedMagnitude;   // 0A8
 };
 
-void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* caster, Actor* target, float value)
+void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float value)
 {
     fMagnitude = fAccumulatedMagnitude;
-    ValueModifierEffect::ModifyOnFinish(caster, target, ActiveEffect_GetMagnitude());
+    ValueModifierEffect::ModifyOnFinish(apCaster, apTarget, ActiveEffect_GetMagnitude());
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnFinish
 
@@ -539,10 +539,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call
@@ -552,10 +552,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_e9d48725_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_e9d48725_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call
@@ -565,10 +565,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call
@@ -593,9 +593,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl(EventSink* sink)
+bool AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl
@@ -613,10 +613,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call(void* context, Entry** item)
+bool AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -634,10 +634,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl(ManagedObject* const& object)
+bool AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -660,10 +660,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call(void* context, Entry** item)
+bool AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -681,10 +681,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl(ManagedObject* const& object)
+bool AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -800,12 +800,12 @@ public:
     }
 
     template <class F>
-    BSContainer::ForEachResult ForEach(F& aFunctor)
+    BSContainer::ForEachResult ForEach(F& functor)
     {
         T* it = begin();
         T* last = end();
         for (; it != last; ++it) {
-            if (aFunctor(*it) != BSContainer::kContinue)
+            if (functor(*it) != BSContainer::kContinue)
                 return BSContainer::kStop;
         }
         return BSContainer::kContinue;
@@ -935,11 +935,11 @@ struct MagicTarget {
 void BSTArray_ForEach_FindMaxMagnitudeVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_FindMaxMagnitudeVisitor(node, arg);
+        BSTArray_ForEach_FindMaxMagnitudeVisitor(node, arFunc);
         --node->busy;
     }
 }
@@ -970,11 +970,11 @@ struct MagicTarget {
 void BSTArray_ForEach_FinishActiveEffectVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_FinishActiveEffectVisitor(node, arg);
+        BSTArray_ForEach_FinishActiveEffectVisitor(node, arFunc);
         --node->busy;
     }
 }
@@ -1039,15 +1039,15 @@ struct Ref
     int FinishActiveEffectVisitor_operator_call(Ref* other);
 };
 
-int Ref::FinishActiveEffectVisitor_operator_call(Ref* other)
+int Ref::FinishActiveEffectVisitor_operator_call(Ref* arspEffect)
 {
     int result = 1;
-    if (other->node && node && other->node != node)
+    if (arspEffect->node && node && arspEffect->node != node)
     {
-        uint32_t kind = ActiveEffect_QEffectSetting(other->node)->kind;
+        uint32_t kind = ActiveEffect_QEffectSetting(arspEffect->node)->kind;
         if (kind == ActiveEffect_QEffectSetting(node)->kind)
         {
-            bool same = node->value == other->node->value;
+            bool same = node->value == arspEffect->node->value;
             matched = same;
             if (same)
                 result = 0;

@@ -181,22 +181,22 @@ public:
 	uint32_t  unk190;            // 190
 };
 
-void BSProceduralLightningController::BSProceduralLightningController_CopyMembers(BSProceduralLightningController* a_dest, NiCloningProcess& a_cloning)
+void BSProceduralLightningController::BSProceduralLightningController_CopyMembers(BSProceduralLightningController* apDest, NiCloningProcess& arCloning)
 {
-	NiTimeController::CopyMembers(a_dest, a_cloning);
+	NiTimeController::CopyMembers(apDest, arCloning);
 	for (uint16_t i = 0; i < 9; ++i) {
 		if (interpolators[i])
-			a_dest->SetInterpolator(static_cast<NiInterpolator*>(static_cast<void*>(interpolators[i]->CreateSharedClone(a_cloning))), i);
+			apDest->SetInterpolator(static_cast<NiInterpolator*>(static_cast<void*>(interpolators[i]->CreateSharedClone(arCloning))), i);
 	}
-	a_dest->unk170 = unk170;
-	a_dest->GenParams_usNumBranchesVar = GenParams_usNumBranchesVar;
-	a_dest->ProcParams_fLength = ProcParams_fLength;
-	a_dest->ProcParams_fLengthVar = ProcParams_fLengthVar;
-	a_dest->ProcParams_fWidth = ProcParams_fWidth;
-	a_dest->ProcParams_fChildWidthMultiplier = ProcParams_fChildWidthMultiplier;
-	a_dest->ProcParams_fArcOffset = ProcParams_fArcOffset;
-	a_dest->ProcParams_fAnimatedArcScale = ProcParams_fAnimatedArcScale;
-	a_dest->unk190 = unk190;
+	apDest->unk170 = unk170;
+	apDest->GenParams_usNumBranchesVar = GenParams_usNumBranchesVar;
+	apDest->ProcParams_fLength = ProcParams_fLength;
+	apDest->ProcParams_fLengthVar = ProcParams_fLengthVar;
+	apDest->ProcParams_fWidth = ProcParams_fWidth;
+	apDest->ProcParams_fChildWidthMultiplier = ProcParams_fChildWidthMultiplier;
+	apDest->ProcParams_fArcOffset = ProcParams_fArcOffset;
+	apDest->ProcParams_fAnimatedArcScale = ProcParams_fAnimatedArcScale;
+	apDest->unk190 = unk190;
 }
 }   // namespace ns_BSProceduralLightningController_CopyMembers
 
@@ -253,14 +253,14 @@ public:
     ProcessParams unknown178;   // 178
 };
 
-void BSProceduralLightningController::LoadBinary(NiStream& stream)
+void BSProceduralLightningController::LoadBinary(NiStream& arStream)
 {
-    NiTimeController_LoadBinary(stream);
+    NiTimeController_LoadBinary(arStream);
     for (int32_t i = 0; i < 9; ++i)
-        stream.NiStream_ReadLinkID();
-    unknown170.BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(stream);
-    unknown178.BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(stream);
-    stream.NiStream_ReadLinkID();
+        arStream.NiStream_ReadLinkID();
+    unknown170.BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(arStream);
+    unknown178.BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(arStream);
+    arStream.NiStream_ReadLinkID();
 }
 }   // namespace ns_BSProceduralLightningController_LoadBinary
 
@@ -407,18 +407,18 @@ public:
     NiInterpolator* interpolators[9];
 };
 
-bool BSProceduralLightningController::BSProceduralLightningController_RegisterStreamables(NiStream& stream)
+bool BSProceduralLightningController::BSProceduralLightningController_RegisterStreamables(NiStream& arStream)
 {
-    bool result = NiTimeController::NiTimeController_RegisterStreamables(stream);
+    bool result = NiTimeController::NiTimeController_RegisterStreamables(arStream);
     if (result)
     {
         for (uint32_t i = 0; i < 9; ++i)
         {
             if (interpolators[i])
-                interpolators[i]->RegisterStreamables(stream);
+                interpolators[i]->RegisterStreamables(arStream);
         }
         if (object120)
-            object120->RegisterStreamables(stream);
+            object120->RegisterStreamables(arStream);
     }
     return result;
 }
@@ -577,11 +577,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141cf5510
-bool BSProceduralLightningController::IsEqual(NiObject* object)
+bool BSProceduralLightningController::IsEqual(NiObject* apObject)
 {
-    BSProceduralLightningController* other = static_cast<BSProceduralLightningController*>(object);
+    BSProceduralLightningController* other = static_cast<BSProceduralLightningController*>(apObject);
 
-    bool equal = NiTimeController::IsEqual(object);
+    bool equal = NiTimeController::IsEqual(apObject);
     equal &= unk128 == other->unk128;
     equal &= unk130 == other->unk130;
     equal &= unk138 == other->unk138;
@@ -703,8 +703,8 @@ unsigned int BSProceduralLightningController_GetInterpolatorCount(const BSProced
 namespace ns_BSProceduralLightningController_GetInterpolatorID {
 extern void *BSProceduralLightningController_InterpolatorTypesA[];
 
-void *BSProceduralLightningController_GetInterpolatorID(void *, uint16_t index) {
-  return index < 9 ? BSProceduralLightningController_InterpolatorTypesA[index] : nullptr;
+void *BSProceduralLightningController_GetInterpolatorID(void *, uint16_t ausIndex) {
+  return ausIndex < 9 ? BSProceduralLightningController_InterpolatorTypesA[ausIndex] : nullptr;
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorID
 
@@ -713,10 +713,10 @@ namespace ns_BSProceduralLightningController_GetInterpolatorIndex {
 extern unsigned short NiInterpController_INVALID_INDEX;
 extern const char* BSProceduralLightningController_InterpolatorTypesA[9];
 
-unsigned short __fastcall fn_141cf5e30(void* a1, const char* name) {
+unsigned short __fastcall fn_141cf5e30(void* a1, const char* apID) {
     unsigned short res = NiInterpController_INVALID_INDEX;
     for (unsigned short i = 0; i < 9; ++i) {
-        if (strcmp(BSProceduralLightningController_InterpolatorTypesA[i], name) == 0) {
+        if (strcmp(BSProceduralLightningController_InterpolatorTypesA[i], apID) == 0) {
             res = i;
         }
     }
@@ -785,9 +785,9 @@ struct BSProceduralLightningController {
 void* BSFixedString_QString(void* key);
 
 // BSProceduralLightningController_GetInterpolatorIndexFx: BSProceduralLightningController virtual function slot 53; converts its argument and forwards it to slot 52.  src: RTTI (class and slot), placeholder name
-void BSProceduralLightningController_GetInterpolatorIndexFx(BSProceduralLightningController* self, void* key)
+void BSProceduralLightningController_GetInterpolatorIndexFx(BSProceduralLightningController* self, void* arID)
 {
-    void* value = BSFixedString_QString(key);
+    void* value = BSFixedString_QString(arID);
     self->GetInterpolatorIndex(value);
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorIndexFx
@@ -811,9 +811,9 @@ public:
     NiInterpolator* interpolators[9];   // 128
 };
 
-NiInterpolator* BSProceduralLightningController::BSProceduralLightningController_GetInterpolator(uint16_t index) const
+NiInterpolator* BSProceduralLightningController::BSProceduralLightningController_GetInterpolator(uint16_t usIndex) const
 {
-    return interpolators[index];
+    return interpolators[usIndex];
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolator
 
@@ -835,15 +835,15 @@ struct BSProceduralLightningController
     NiInterpolator* objects[1];
 };
 
-void BSProceduralLightningController_SetInterpolator(BSProceduralLightningController* table, NiInterpolator* object, uint16_t index)
+void BSProceduralLightningController_SetInterpolator(BSProceduralLightningController* table, NiInterpolator* apInterpolator, uint16_t usIndex)
 {
-    NiInterpolator*& slot = table->objects[index];
+    NiInterpolator*& slot = table->objects[usIndex];
     NiInterpolator* previous = slot;
-    if (previous != object)
+    if (previous != apInterpolator)
     {
-        if (object != NULL)
-            _InterlockedIncrement(&object->m_uiRefCount);
-        slot = object;
+        if (apInterpolator != NULL)
+            _InterlockedIncrement(&apInterpolator->m_uiRefCount);
+        slot = apInterpolator;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
@@ -885,22 +885,22 @@ void* AllocateDefaultAlignedBytes(size_t size);
 void* NiBlendFloatInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
 void* NiBlendBoolInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
 
-void* BSProceduralLightningController_CreateBlendInterpolator(const BSProceduralLightningController* context, uint16_t type, bool flag, void* unused, float value, uint8_t flag2)
+void* BSProceduralLightningController_CreateBlendInterpolator(const BSProceduralLightningController* context, uint16_t ausIndex, bool abManagerControlled, void* unused, float afWeightThreshold, uint8_t aucArraySize)
 {
-    int kind = type;
+    int kind = ausIndex;
     if (kind >= 0) {
         if (kind > 1) {
             if (kind <= 8) {
                 void* memory = AllocateDefaultAlignedBytes(0x50);
                 if (memory)
-                    return NiBlendFloatInterpolator_ctor_bool(memory, flag, value, flag2);
+                    return NiBlendFloatInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
             }
         } else {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
             if (memory)
-                return NiBlendBoolInterpolator_ctor_bool(memory, flag, value, flag2);
+                return NiBlendBoolInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
         }
     }
     return 0;
@@ -1385,17 +1385,17 @@ struct BSProceduralLightningController
     void UpdateProcessParams(float time);
 };
 
-void BSProceduralLightningController::UpdateProcessParams(float time)
+void BSProceduralLightningController::UpdateProcessParams(float afScaledTime)
 {
-    float value = 0.0f;
-    if (firstController && firstController->Update(time, nullptr, value))
-        ProcParams_fLength = value;
-    if (secondController && secondController->Update(time, nullptr, value))
-        ProcParams_fLengthVar = value;
-    if (thirdController && thirdController->Update(time, nullptr, value))
-        ProcParams_fWidth = value;
-    if (fourthController && fourthController->Update(time, nullptr, value))
-        ProcParams_fArcOffset = value;
+    float finterpolatorVal = 0.0f;
+    if (firstController && firstController->Update(afScaledTime, nullptr, finterpolatorVal))
+        ProcParams_fLength = finterpolatorVal;
+    if (secondController && secondController->Update(afScaledTime, nullptr, finterpolatorVal))
+        ProcParams_fLengthVar = finterpolatorVal;
+    if (thirdController && thirdController->Update(afScaledTime, nullptr, finterpolatorVal))
+        ProcParams_fWidth = finterpolatorVal;
+    if (fourthController && fourthController->Update(afScaledTime, nullptr, finterpolatorVal))
+        ProcParams_fArcOffset = finterpolatorVal;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateProcessParams
 
@@ -1601,9 +1601,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSProceduralLightningController_lambda_97a38d9a_operator_call(HandleOwner* owner, void** handle)
+bool BSProceduralLightningController_lambda_97a38d9a_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1618,9 +1618,9 @@ namespace ns_BSProceduralLightningController_lambda_c31ab85c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSProceduralLightningController_lambda_c31ab85c_operator_call(void*, void** handle)
+bool BSProceduralLightningController_lambda_c31ab85c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_operator_call
@@ -1630,9 +1630,9 @@ namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl(void* apArg)
+bool BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl
@@ -2011,18 +2011,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2129,10 +2129,10 @@ struct BSTEventSinkBSProceduralGeomEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSProceduralGeomEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSProceduralGeomEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2188,9 +2188,9 @@ struct BSProceduralLightningTasklet
     void GetShape(BSDynamicTriShape** slot);
 };
 
-void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** slot)
+void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** aspShape)
 {
-    BSDynamicTriShape* previous = *slot;
+    BSDynamicTriShape* previous = *aspShape;
     BSDynamicTriShape* incoming = spShape;
 
     if (previous != incoming)
@@ -2198,7 +2198,7 @@ void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** slot)
         if (incoming != 0)
             _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        *slot = incoming;
+        *aspShape = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->Release();
@@ -2310,12 +2310,12 @@ class BSProceduralLightningController;
 // src: modding community (NiInterpController::InterpolatorIsCorrectType(interpolator, index), slot 62, overridden by
 // BSProceduralLightningController) and RTTI. Targets 0 and 1 take one exact interpolator class, 2 to 8 any float
 // interpolator.
-bool InterpolatorIsCorrectType(const BSProceduralLightningController* controller, NiInterpolator* interpolator, unsigned short index)
+bool InterpolatorIsCorrectType(const BSProceduralLightningController* controller, NiInterpolator* apInterpolator, unsigned short ausIndex)
 {
-    switch (index) {
+    switch (ausIndex) {
     case 0:
     case 1:
-        return IsExactKindOf(&NiBoolTimelineInterpolator_ms_RTTI, interpolator);
+        return IsExactKindOf(&NiBoolTimelineInterpolator_ms_RTTI, apInterpolator);
     case 2:
     case 3:
     case 4:
@@ -2323,7 +2323,7 @@ bool InterpolatorIsCorrectType(const BSProceduralLightningController* controller
     case 6:
     case 7:
     case 8:
-        return IsKindOf(&NiFloatInterpolator_ms_RTTI, interpolator);
+        return IsKindOf(&NiFloatInterpolator_ms_RTTI, apInterpolator);
     default:
         return false;
     }
@@ -2486,7 +2486,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2500,7 +2500,7 @@ void Unknown::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

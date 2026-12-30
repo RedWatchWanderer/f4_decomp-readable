@@ -178,14 +178,14 @@ struct Guard {
     Lock* section;
 };
 
-void* MemoryHeapMH::Scaleform_MemoryHeapMH_Alloc(void* key)
+void* MemoryHeapMH::Scaleform_MemoryHeapMH_Alloc(void* size)
 {
     PageInfoMH tmp;
     if (useLock) {
         Guard guard(&lock);
-        return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, key, &tmp, 0);
+        return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, size, &tmp, 0);
     }
-    return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, key, &tmp, 0);
+    return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, size, &tmp, 0);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap_2
 

@@ -7,12 +7,12 @@
 // @f4 0x1419416c0
 extern uint64_t hkString_strLen(uint64_t);
 
-void hkSubString_operator_assign(int64_t *argument1,int64_t argument2)
+void hkSubString_operator_assign(int64_t *argument1,int64_t rhs)
 {
   int strLen;
 
-  *argument1 = argument2;
-  strLen = (int)hkString_strLen((uint64_t)(argument2));
+  *argument1 = rhs;
+  strLen = (int)hkString_strLen((uint64_t)(rhs));
   argument1[1] = (int64_t)strLen + *argument1;
   return;
 }
@@ -45,13 +45,13 @@ struct StringRange
     const uint8_t* end;
 };
 
-bool* hkSubString_operator_eq_char(StringRange* range, bool* result, const uint8_t* text)
+bool* hkSubString_operator_eq_char(StringRange* range, bool* result, const uint8_t* rhs)
 {
     const uint8_t* current = range->begin;
     const uint8_t* last = range->end;
     while (current < last)
     {
-        uint8_t c = *text;
+        uint8_t c = *rhs;
         if (c == 0)
             break;
         if (*current != c)
@@ -60,9 +60,9 @@ bool* hkSubString_operator_eq_char(StringRange* range, bool* result, const uint8
             return result;
         }
         ++current;
-        ++text;
+        ++rhs;
     }
-    bool equal = (current == last && *text == 0);
+    bool equal = (current == last && *rhs == 0);
     *result = equal;
     return result;
 }

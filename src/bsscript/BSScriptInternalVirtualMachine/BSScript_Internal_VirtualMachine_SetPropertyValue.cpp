@@ -445,28 +445,28 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
     if (apSelf.pPtr)
     {
         (void)(apSelf.pPtr ? Z0() : Z0());
-        BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> kactualObjType;
-        kactualObjType.Attach(apSelf.pPtr->type);
-        PropertyTypeInfo kpropInfo;
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
-        BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>* apObj[1] = { &pobjType };
-        if (!GetProperty(kactualObjType, asPropName, *apObj[0], kpropInfo))
+        pobjType.Attach(apSelf.pPtr->type);
+        PropertyTypeInfo kpropInfo;
+        BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> kactualObjType;
+        BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>* apObj[1] = { &kactualObjType };
+        if (!GetProperty(pobjType, asPropName, *apObj[0], kpropInfo))
         {
             char serrorText[1024];
             FormatTextBuffer(serrorText, sizeof(serrorText), str_s_does_not_have_a_property_named_s,
-                kactualObjType.pPtr->name.QString(), asPropName);
+                pobjType.pPtr->name.QString(), asPropName);
             errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
         else if (kpropInfo.mode == 1)
         {
             char serrorText[1024];
             FormatTextBuffer(serrorText, sizeof(serrorText), str_Property_s_on_object_s_is_read_only_cann, asPropName,
-                kactualObjType.pPtr->name.QString());
+                pobjType.pPtr->name.QString());
             errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
-        else if (kpropInfo.autoVarIndex != 0xFFFFFFFFu && pobjType.pPtr->GetVariableIsConst(kpropInfo.autoVarIndex, true))
+        else if (kpropInfo.autoVarIndex != 0xFFFFFFFFu && kactualObjType.pPtr->GetVariableIsConst(kpropInfo.autoVarIndex, true))
         {
-            ConstPropLambda kLambda = { asPropName, &kactualObjType };
+            ConstPropLambda kLambda = { asPropName, &pobjType };
             errorLogger.PostConstError(kLambda, ErrorLogger::kError);
         }
         else
@@ -494,7 +494,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
             {
                 char serrorText[1024];
                 FormatTextBuffer(serrorText, sizeof(serrorText), str_The_type_of_property_s_on_object_s_does_2, asPropName,
-                    kactualObjType.pPtr->name.QString());
+                    pobjType.pPtr->name.QString());
                 errorLogger.PostError(serrorText, ErrorLogger::kError);
             }
         }

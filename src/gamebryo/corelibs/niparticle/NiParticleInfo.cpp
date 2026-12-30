@@ -59,35 +59,35 @@ struct NiStream {
     Writer* m_pkIstr;
 };
 
-extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream& ctx)
+extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream& kStream)
 {
-    NiPoint3_LoadBinary(self, &ctx);
-    if (ctx.m_uiNifFileVersion < 0xa030005U) {
-        uint8_t tmp[0x10];
-        NiPoint3_LoadBinary(tmp, &ctx);
+    NiPoint3_LoadBinary(self, &kStream);
+    if (kStream.m_uiNifFileVersion < 0xa030005U) {
+        uint8_t kRotationAxis[0x10];
+        NiPoint3_LoadBinary(kRotationAxis, &kStream);
     }
 
-    Writer* w = ctx.m_pkIstr;
+    Writer* w = kStream.m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(w);
     uint64_t r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fAge, 4);
     w->unk08 += r;
 
-    w = ctx.m_pkIstr;
+    w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLifeSpan, 4);
     w->unk08 += r;
 
-    w = ctx.m_pkIstr;
+    w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLastUpdate, 4);
     w->unk08 += r;
 
-    w = ctx.m_pkIstr;
+    w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usGeneration, 2);
     w->unk08 += r;
 
-    w = ctx.m_pkIstr;
+    w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usCode, 2);
     w->unk08 += r;
@@ -160,12 +160,12 @@ struct Record {
 
 void NiPoint3_SaveBinary(Record* record, Stream* stream);
 
-void NiParticleInfo_SaveBinary(Record* record, Stream* stream)
+void NiParticleInfo_SaveBinary(Record* record, Stream* kStream)
 {
-    NiPoint3_SaveBinary(record, stream);
-    WriteBytes(stream, &record->first, 4);
-    WriteBytes(stream, &record->second, 4);
-    WriteBytes(stream, &record->third, 4);
-    WriteBytes(stream, &record->fourth, 2);
-    WriteBytes(stream, &record->fifth, 2);
+    NiPoint3_SaveBinary(record, kStream);
+    WriteBytes(kStream, &record->first, 4);
+    WriteBytes(kStream, &record->second, 4);
+    WriteBytes(kStream, &record->third, 4);
+    WriteBytes(kStream, &record->fourth, 2);
+    WriteBytes(kStream, &record->fifth, 2);
 }

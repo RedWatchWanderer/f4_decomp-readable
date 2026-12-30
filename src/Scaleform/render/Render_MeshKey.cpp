@@ -64,13 +64,13 @@ struct MeshBase {
     char unknown080[0x20];
 };
 
-void Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase(MeshBase* object)
+void Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase(MeshBase* obj)
 {
-    _mm_prefetch(object->unknown080, _MM_HINT_T1);
-    _mm_prefetch(object->unknown060, _MM_HINT_T1);
-    _mm_prefetch(object->unknown040, _MM_HINT_T1);
-    _mm_prefetch(object->unknown020, _MM_HINT_T1);
-    _mm_prefetch(object->unknown000, _MM_HINT_T1);
+    _mm_prefetch(obj->unknown080, _MM_HINT_T1);
+    _mm_prefetch(obj->unknown060, _MM_HINT_T1);
+    _mm_prefetch(obj->unknown040, _MM_HINT_T1);
+    _mm_prefetch(obj->unknown020, _MM_HINT_T1);
+    _mm_prefetch(obj->unknown000, _MM_HINT_T1);
 }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase
 
@@ -144,11 +144,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor
@@ -176,15 +176,15 @@ struct Object2
 extern unsigned char Scaleform_Render_MeshKeySet_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*, void*);
 
-void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* manager, void* provider)
 {
     apArg1->m0 = Scaleform_Render_MeshKeySet_vftable;
-    if (apArg2 != 0)
+    if (manager != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2, apArg3);
+        Scaleform_RefCountImpl_AddRef(manager, manager, provider);
     }
-    (&apArg1->m18)[0] = apArg2;
-    apArg1->m20 = apArg3;
+    (&apArg1->m18)[0] = manager;
+    apArg1->m20 = provider;
     Object2* sub = (Object2*)&apArg1->m28;
     sub->m0 = &apArg1->m28;
     sub->m8 = sub;
@@ -1145,9 +1145,9 @@ struct MeshKeySet
 };
 
 // Forwards to slot 11 of the shared part's interface.
-void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth)
+void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* data, void* layer, void* fillIndex, void* meshGenFlags)
 {
-	m_shared->m_interface.Slot11(a_first, a_second, a_third, a_fourth);
+	m_shared->m_interface.Slot11(data, layer, fillIndex, meshGenFlags);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillData
 
@@ -1193,9 +1193,9 @@ struct MeshKeySet
 };
 
 // Forwards to slot 12 of the shared part's interface.
-void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillMatrix(void* a_first, void* a_second, void* a_third, void* a_fourth)
+void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillMatrix(void* mesh, void* matrix, void* layer, void* fillIndex)
 {
-	m_shared->m_interface.Slot12(a_first, a_second, a_third, a_fourth);
+	m_shared->m_interface.Slot12(mesh, matrix, layer, fillIndex);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillMatrix
 
@@ -1420,10 +1420,10 @@ namespace Scaleform
 
 // src: reasoned: slot 8 of MeshProvider's table (0x142ec9630) is MeshProvider::HitTestShape in the symbol map, the
 // entry forwards to slot 8 of the provider's MeshProvider base, and its siblings forward slot for slot.
-bool Scaleform::Render::MeshKeySet::HitTestShape(const Scaleform::Matrix2x4F& matrix, float x, float y, float tolerance,
-                                                 StrokeGenerator* stroke, const ToleranceParams* toleranceParams) const
+bool Scaleform::Render::MeshKeySet::HitTestShape(const Scaleform::Matrix2x4F& m, float x, float y, float morphRatio,
+                                                 StrokeGenerator* gen, const ToleranceParams* tol) const
 {
-    return pProvider->HitTestShape(matrix, x, y, tolerance, stroke, toleranceParams);
+    return pProvider->HitTestShape(m, x, y, morphRatio, gen, tol);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_HitTestShape
 
@@ -1686,12 +1686,12 @@ struct MeshKeySet {
 
 void Scaleform_Render_MeshKeySet_DestroyKey(MeshKeySet* self, Node* node, void* key);
 
-void MeshKeySet::Scaleform_Render_MeshKeySet_OnEvict(void* key)
+void MeshKeySet::Scaleform_Render_MeshKeySet_OnEvict(void* pmesh)
 {
     for (Node* n = anchor.next; n != &anchor; n = n->next) {
-        if (key == n->key) {
+        if (pmesh == n->key) {
             if (n->count == 0)
-                Scaleform_Render_MeshKeySet_DestroyKey(this, n, key);
+                Scaleform_Render_MeshKeySet_DestroyKey(this, n, pmesh);
             return;
         }
     }

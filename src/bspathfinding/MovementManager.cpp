@@ -564,8 +564,8 @@ void MovementArbitrationMaxWeight_Arbitrate(void* apArg1, void* apArg2, void* ap
 namespace ns_MovementArbitrationMaxWeight_NiPoint3_Arbitrate {
 void MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(void *first, void *second);
 
-void MovementArbitrationMaxWeight_NiPoint3_Arbitrate(void *, void *first, void *second) {
-  MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(first, second);
+void MovementArbitrationMaxWeight_NiPoint3_Arbitrate(void *, void *arVisitor, void *arRetValue) {
+  MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(arVisitor, arRetValue);
 }
 }   // namespace ns_MovementArbitrationMaxWeight_NiPoint3_Arbitrate
 
@@ -591,22 +591,22 @@ public:
 };
 
 // Finds the sample with the largest weight; returns whether that weight is positive.
-bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* best)
+bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* arRetValue)
 {
-    Sample s;
-    s.weight = 0.0f;
+    Sample modifier;
+    modifier.weight = 0.0f;
     bool result = false;
-    if (First(&s)) {
-        float bestWeight = s.weight;
-        best->x = s.x;
-        best->y = s.y;
-        best->z = s.z;
-        while (Next(&s)) {
-            if (s.weight > bestWeight) {
-                bestWeight = s.weight;
-                best->x = s.x;
-                best->y = s.y;
-                best->z = s.z;
+    if (First(&modifier)) {
+        float bestWeight = modifier.weight;
+        arRetValue->x = modifier.x;
+        arRetValue->y = modifier.y;
+        arRetValue->z = modifier.z;
+        while (Next(&modifier)) {
+            if (modifier.weight > bestWeight) {
+                bestWeight = modifier.weight;
+                arRetValue->x = modifier.x;
+                arRetValue->y = modifier.y;
+                arRetValue->z = modifier.z;
             }
         }
         result = bestWeight > 0.0f;
@@ -631,10 +631,10 @@ struct MovementArbitrationAverageFloat
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release(MovementArbitrationAverageFloat* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release(MovementArbitrationAverageFloat* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release
 
@@ -647,10 +647,10 @@ struct MovementArbitrationMaxWeightParameters
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters(MovementArbitrationMaxWeightParameters* apObject)
+void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters(MovementArbitrationMaxWeightParameters* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters
 
@@ -663,10 +663,10 @@ struct MovementArbitrationMaxWeightPoint
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint(MovementArbitrationMaxWeightPoint* apObject)
+void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint(MovementArbitrationMaxWeightPoint* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint
 
@@ -679,10 +679,10 @@ struct MovementArbitrationVectorAdd
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release(MovementArbitrationVectorAdd* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release(MovementArbitrationVectorAdd* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release
 
@@ -695,10 +695,10 @@ struct MovementMessageBlocked
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release(MovementMessageBlocked* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release(MovementMessageBlocked* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release
 

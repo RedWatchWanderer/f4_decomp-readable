@@ -15,7 +15,7 @@ struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_ComputeIndex[][4];
 extern void* Scaleform_Render_D3D1x_ComputeShaderDesc_Descs[];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return Scaleform_Render_D3D1x_ComputeShaderDesc_Descs[ShaderIndexingData_0_0_ComputeIndex[k][i].value]; }
+void* LookupTablePointer(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return Scaleform_Render_D3D1x_ComputeShaderDesc_Descs[ShaderIndexingData_0_0_ComputeIndex[k][ver].value]; }
 }   // namespace ns_Scaleform_Render_D3D1x_ComputeShaderDesc_GetDesc
 
 // @f4 0x142340e20
@@ -24,7 +24,7 @@ struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_DomainIndex[][4];
 extern void* Scaleform_Render_D3D1x_DomainShaderDesc_Descs[];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return Scaleform_Render_D3D1x_DomainShaderDesc_Descs[ShaderIndexingData_0_0_DomainIndex[k][i].value]; }
+void* LookupTablePointer(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return Scaleform_Render_D3D1x_DomainShaderDesc_Descs[ShaderIndexingData_0_0_DomainIndex[k][ver].value]; }
 }   // namespace ns_Scaleform_Render_D3D1x_DomainShaderDesc_GetDesc
 
 // @f4 0x142340e60
@@ -33,7 +33,7 @@ struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_FragIndex[][4];
 extern void* Scaleform_Render_D3D1x_FragShaderDesc_Descs[];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return Scaleform_Render_D3D1x_FragShaderDesc_Descs[ShaderIndexingData_0_0_FragIndex[k][i].value]; }
+void* LookupTablePointer(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return Scaleform_Render_D3D1x_FragShaderDesc_Descs[ShaderIndexingData_0_0_FragIndex[k][ver].value]; }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShaderDesc_GetDesc
 
 // @f4 0x142340ea0
@@ -42,7 +42,7 @@ struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_GeometryIndex[][4];
 extern void* Scaleform_Render_D3D1x_GeometryShaderDesc_Descs[];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return Scaleform_Render_D3D1x_GeometryShaderDesc_Descs[ShaderIndexingData_0_0_GeometryIndex[k][i].value]; }
+void* LookupTablePointer(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return Scaleform_Render_D3D1x_GeometryShaderDesc_Descs[ShaderIndexingData_0_0_GeometryIndex[k][ver].value]; }
 }   // namespace ns_Scaleform_Render_D3D1x_GeometryShaderDesc_GetDesc
 
 // @f4 0x142340ee0
@@ -51,7 +51,7 @@ struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_HullIndex[][4];
 extern void* Scaleform_Render_D3D1x_HullShaderDesc_Descs[];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return Scaleform_Render_D3D1x_HullShaderDesc_Descs[ShaderIndexingData_0_0_HullIndex[k][i].value]; }
+void* LookupTablePointer(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return Scaleform_Render_D3D1x_HullShaderDesc_Descs[ShaderIndexingData_0_0_HullIndex[k][ver].value]; }
 }   // namespace ns_Scaleform_Render_D3D1x_HullShaderDesc_GetDesc
 
 // @f4 0x142340f20
@@ -60,7 +60,7 @@ struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData[][4];
 extern void* Scaleform_Render_D3D1x_VertexShaderDesc_Descs[];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return Scaleform_Render_D3D1x_VertexShaderDesc_Descs[ShaderIndexingData[k][i].value]; }
+void* LookupTablePointer(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return Scaleform_Render_D3D1x_VertexShaderDesc_Descs[ShaderIndexingData[k][ver].value]; }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexShaderDesc_GetDesc
 
 // @f4 0x142340fc0
@@ -68,7 +68,7 @@ namespace ns_Scaleform_Render_D3D1x_ComputeShaderDesc_GetShaderIndex {
 struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_ComputeIndex[][4];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData_0_0_ComputeIndex[k][i].value; }
+int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return ShaderIndexingData_0_0_ComputeIndex[k][ver].value; }
 }   // namespace ns_Scaleform_Render_D3D1x_ComputeShaderDesc_GetShaderIndex
 
 // @f4 0x142340ff0
@@ -76,7 +76,7 @@ namespace ns_Scaleform_Render_D3D1x_DomainShaderDesc_GetShaderIndex {
 struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_DomainIndex[][4];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData_0_0_DomainIndex[k][i].value; }
+int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return ShaderIndexingData_0_0_DomainIndex[k][ver].value; }
 }   // namespace ns_Scaleform_Render_D3D1x_DomainShaderDesc_GetShaderIndex
 
 // @f4 0x142341020
@@ -84,7 +84,7 @@ namespace ns_Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex {
 struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_FragIndex[][4];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData_0_0_FragIndex[k][i].value; }
+int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return ShaderIndexingData_0_0_FragIndex[k][ver].value; }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex
 
 // @f4 0x142341050
@@ -92,7 +92,7 @@ namespace ns_Scaleform_Render_D3D1x_GeometryShaderDesc_GetShaderIndex {
 struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_GeometryIndex[][4];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData_0_0_GeometryIndex[k][i].value; }
+int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return ShaderIndexingData_0_0_GeometryIndex[k][ver].value; }
 }   // namespace ns_Scaleform_Render_D3D1x_GeometryShaderDesc_GetShaderIndex
 
 // @f4 0x142341080
@@ -100,15 +100,15 @@ namespace ns_Scaleform_Render_D3D1x_HullShaderDesc_GetShaderIndex {
 struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData_0_0_HullIndex[][4];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData_0_0_HullIndex[k][i].value; }
+int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return ShaderIndexingData_0_0_HullIndex[k][ver].value; }
 }   // namespace ns_Scaleform_Render_D3D1x_HullShaderDesc_GetShaderIndex
 
 // @f4 0x1423410b0
 namespace ns_Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex {
 // Index into the glyph atlas records. Record zero is the fallback glyph.
-int32_t Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(int32_t glyphCode)
+int32_t Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(int32_t type)
 {
-    switch (glyphCode) {
+    switch (type) {
     case 0x0001: return 1;
     case 0x0002: return 2;
     case 0x0003: return 3;
@@ -959,7 +959,7 @@ namespace ns_Scaleform_Render_D3D1x_VertexShaderDesc_GetShaderIndex {
 struct Entry24 { int value; char pad[20]; };
 extern Entry24 ShaderIndexingData[][4];
 int Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue(void* self, int i) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData[k][i].value; }
+int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_ShaderDesc_GetShaderIndex(shader); return ShaderIndexingData[k][ver].value; }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexShaderDesc_GetShaderIndex
 
 // @f4 0x142343cd0

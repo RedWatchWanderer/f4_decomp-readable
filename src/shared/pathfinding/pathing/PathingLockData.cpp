@@ -28,9 +28,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingLockData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool PathingLockData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingLockData_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PathingLockData_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -129,13 +129,13 @@ public:
     bool locked;                    // 0x40
 };
 
-PathingLockData::PathingLockData(const uint32_t* id, bool lockedFlag) throw() : hActor_iBits(*id)
+PathingLockData::PathingLockData(const uint32_t* ahActor, bool abRespectMinUse) throw() : hActor_iBits(*ahActor)
 {
     InitializeFields0And8And10And18And20(fields18);
-    locked = lockedFlag;
-    Found* found = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(id, &found);
-    Found* f = found;
+    locked = abRespectMinUse;
+    Found* spactor = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
+    Found* f = spactor;
     if (f)
     {
         {
@@ -252,10 +252,10 @@ public:
     void PathingLockData_CanTraverse(void* arg);
 };
 
-void PathingLockData::PathingLockData_CanTraverse(void* arg)
+void PathingLockData::PathingLockData_CanTraverse(void* aspDoor)
 {
-    float value = 0.0f;
-    Apply(arg, &value);
+    float fignore = 0.0f;
+    Apply(aspDoor, &fignore);
 }
 }   // namespace ns_PathingLockData_CanTraverse
 
@@ -272,10 +272,10 @@ public:
     void* PathingLockData_CanTraverse_float(void* a, void* b);
 };
 
-void* PathingLockData::PathingLockData_CanTraverse_float(void* a, void* b)
+void* PathingLockData::PathingLockData_CanTraverse_float(void* aspDoor, void* arRetCost)
 {
-    bool found = false;
-    return Query(a, b, &found);
+    bool bignore = false;
+    return Query(aspDoor, arRetCost, &bignore);
 }
 }   // namespace ns_PathingLockData_CanTraverse_float
 
@@ -369,9 +369,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingLockData_lambda_e0750475_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PathingLockData_lambda_e0750475_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -383,9 +383,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingLockData_lambda_c8071656_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PathingLockData_lambda_c8071656_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -398,10 +398,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingLockData_lambda_c93e1ada_operator_call(void* context, ManagedObject* const& object)
+bool PathingLockData_lambda_c93e1ada_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -435,9 +435,9 @@ namespace ns_PathingLockData_lambda_b8eaf45b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PathingLockData_lambda_b8eaf45b_operator_call(void*, void** handle)
+bool PathingLockData_lambda_b8eaf45b_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingLockData_lambda_b8eaf45b_operator_call
@@ -449,9 +449,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PathingLockData_lambda_b8eaf45b_helper_func_cdecl(void* const& item)
+bool PathingLockData_lambda_b8eaf45b_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingLockData_lambda_b8eaf45b_helper_func_cdecl
@@ -460,7 +460,7 @@ bool PathingLockData_lambda_b8eaf45b_helper_func_cdecl(void* const& item)
 namespace ns_BSTScatterTableBase_KillTable_BSPathingLockData {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingLockData(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingLockData(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
@@ -469,12 +469,12 @@ void BSTScatterTableBase_KillTable_BSPathingLockData(void* self, VisitFn fn, boo
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0x618) = nullptr;
         }
@@ -528,19 +528,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_PathingLockData(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_PathingLockData(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingLockData(table, entries);
@@ -549,7 +549,7 @@ bool BSTScatterTableKernel_SetAt_PathingLockData(HashTable* table, HashEntry* en
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -557,7 +557,7 @@ bool BSTScatterTableKernel_SetAt_PathingLockData(HashTable* table, HashEntry* en
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -576,12 +576,12 @@ void BSTScatterTableBase_Rehash_BSPathingLockData(char* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData(char* map, unsigned int* key, void* value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_2(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_PathingLockData(map, *(void**)(map + 0x618), hash, key, value, inserted))
+    while (!BSTScatterTableKernel_SetAt_PathingLockData(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_BSPathingLockData(map);
     }
@@ -1037,9 +1037,9 @@ namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy {
 #define BSPathingLockData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy(void*, BSPathingLockData* product)
+void BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy(void*, BSPathingLockData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy
 #pragma pop_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
@@ -1069,7 +1069,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -1077,7 +1077,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(ScatterTable
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -1201,9 +1201,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BSPathingLockData(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSPathingLockData(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingLockData
@@ -1284,13 +1284,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(Scatter
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_PathingLockData_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_PathingLockData_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1300,7 +1300,7 @@ bool BSTScatterTableKernel_SetAt_PathingLockData_2(ScatterTable* table, ScatterE
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1309,7 +1309,7 @@ bool BSTScatterTableKernel_SetAt_PathingLockData_2(ScatterTable* table, ScatterE
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -1346,21 +1346,21 @@ extern bool BSTScatterTableKernel_SetAt_PathingLockData(BSTScatterTableBase* a_t
                           NoOpPreviousValueFunctor& a_prevValueFunctor);
 extern void BSTScatterTableBase_Rehash_BSPathingLockData(BSTScatterTableBase* a_table);
 
-bool BSTScatterTableBase::SetAtImpl(uint32_t* a_key, IBSTCreatorBase* const* a_value)
+bool BSTScatterTableBase::SetAtImpl(uint32_t* aKey, IBSTCreatorBase* const* aValue)
 {
     // the CRC goes through an out-parameter; the hash kept for the retry survives the calls
     uint32_t hash;
     {
         uint32_t crc;
-        BSCRC32_GenerateCRC_2(&crc, *a_key, 0);
+        BSCRC32_GenerateCRC_2(&crc, *aKey, 0);
         hash = crc;
     }
 
-    NoOpPreviousValueFunctor prevValueFunctor;
-    bool result = BSTScatterTableKernel_SetAt_PathingLockData(this, this->pTable, hash, a_key, a_value, prevValueFunctor);
+    NoOpPreviousValueFunctor functor;
+    bool result = BSTScatterTableKernel_SetAt_PathingLockData(this, this->pTable, hash, aKey, aValue, functor);
     while (!result) {
         BSTScatterTableBase_Rehash_BSPathingLockData(this);
-        result = BSTScatterTableKernel_SetAt_PathingLockData(this, this->pTable, hash, a_key, a_value, prevValueFunctor);
+        result = BSTScatterTableKernel_SetAt_PathingLockData(this, this->pTable, hash, aKey, aValue, functor);
     }
     return result;
 }

@@ -16,9 +16,9 @@ public:
     virtual ~hclBendStiffnessConstraintSetMx();
 };
 
-void finishLoadedObjecthclBendStiffnessConstraintSetMx(void* a_object, int a_flag)
+void finishLoadedObjecthclBendStiffnessConstraintSetMx(void* p, int finishing)
 {
-    ::new (a_object) hclBendStiffnessConstraintSetMx(a_flag);
+    ::new (p) hclBendStiffnessConstraintSetMx(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclBendStiffnessConstraintSetMx
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclBendStiffnessConstraintSetMx()
 {
-    uint64_t buffer[10];
-    hclBendStiffnessConstraintSetMx* object = ::new (buffer) hclBendStiffnessConstraintSetMx(0);
+    uint64_t u[10];
+    hclBendStiffnessConstraintSetMx* object = ::new (u) hclBendStiffnessConstraintSetMx(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclBendStiffnessConstraintSetMx

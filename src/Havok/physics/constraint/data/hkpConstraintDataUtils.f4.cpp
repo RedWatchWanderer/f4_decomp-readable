@@ -556,29 +556,29 @@ extern int hkError_messageWarning(int id, const char* message, const char* file,
 
 namespace hkpConstraintDataUtils {
 // src: PC_PDB_2019 0x1417bfd10
-hkResult getConstraintMotors(const hkpConstraintData* constraint, hkpConstraintMotor*& firstMotor,
-                             hkpConstraintMotor*& secondMotor, hkpConstraintMotor*& thirdMotor)
+hkResult getConstraintMotors(const hkpConstraintData* data, hkpConstraintMotor*& motor0,
+                             hkpConstraintMotor*& motor1, hkpConstraintMotor*& motor2)
 {
-    switch (constraint->getType()) {
+    switch (data->getType()) {
     case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE:
-        firstMotor = static_cast<const hkpLimitedHingeConstraintData*>(constraint)->getMotor();
-        secondMotor = 0;
-        thirdMotor = 0;
+        motor0 = static_cast<const hkpLimitedHingeConstraintData*>(data)->getMotor();
+        motor1 = 0;
+        motor2 = 0;
         break;
     case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL: {
-        const hkpRagdollConstraintData* ragdoll = static_cast<const hkpRagdollConstraintData*>(constraint);
-        firstMotor = ragdoll->getPlaneMotor();
-        secondMotor = hkpRagdollConstraintData_getConeMotor(ragdoll);
-        thirdMotor = hkpRagdollConstraintData_getPlaneMotor(ragdoll);
+        const hkpRagdollConstraintData* ragdoll = static_cast<const hkpRagdollConstraintData*>(data);
+        motor0 = ragdoll->getPlaneMotor();
+        motor1 = hkpRagdollConstraintData_getConeMotor(ragdoll);
+        motor2 = hkpRagdollConstraintData_getPlaneMotor(ragdoll);
         break;
     }
     default: {
-        firstMotor = secondMotor = thirdMotor = 0;
+        motor0 = motor1 = motor2 = 0;
         {
-            char message[512];
-            hkErrStream stream(message, sizeof(message));
-            stream << "This type of constraint does not have motors";
-            hkError_messageWarning(static_cast<int>(0xabbae233u), message, "Data\\hkpConstraintDataUtils.cpp", 222);
+            char assertBuf[512];
+            hkErrStream ostr(assertBuf, sizeof(assertBuf));
+            ostr << "This type of constraint does not have motors";
+            hkError_messageWarning(static_cast<int>(0xabbae233u), assertBuf, "Data\\hkpConstraintDataUtils.cpp", 222);
         }
         return HK_FAILURE;
     }

@@ -51,8 +51,8 @@ hkResult hkBsdSocket::listenSocket(int port) {
     local.sin_addr = 0;
     local.sin_port = htons((unsigned short)port);
 
-    int opt = 1;
-    setsockopt(m_socket, 0xffff, 4, (const char*)&opt, sizeof(opt));
+    int option = 1;
+    setsockopt(m_socket, 0xffff, 4, (const char*)&option, sizeof(option));
 
     if (bind(m_socket, &local, sizeof(local)) == -1) {
         close();
@@ -64,15 +64,15 @@ hkResult hkBsdSocket::listenSocket(int port) {
         return HK_FAILURE;
     }
 
-    hkStringBuf host;
-    int localPort;
-    getLocalAddress(host, localPort);
+    hkStringBuf addrString;
+    int portDummy;
+    getLocalAddress(addrString, portDummy);
 
     {
-        char buf[512];
-        hkErrStream ostr(buf, 512);
-        ostr << "Listening on host [" << host << "] port " << port;
-        hkError::messageReport(-1, buf, "System\\Io\\Platform\\Bsd\\hkBsdSocket.cpp", 0x193);
+        char reportBuf[512];
+        hkErrStream ostr(reportBuf, 512);
+        ostr << "Listening on host [" << addrString << "] port " << port;
+        hkError::messageReport(-1, reportBuf, "System\\Io\\Platform\\Bsd\\hkBsdSocket.cpp", 0x193);
     }
 
     return HK_SUCCESS;

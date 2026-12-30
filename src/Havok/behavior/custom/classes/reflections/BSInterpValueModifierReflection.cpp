@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSInterpValueModifier(Object* apArg1)
+void cleanupLoadedObjectBSInterpValueModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSInterpValueModifier
 
@@ -44,9 +44,9 @@ void BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(Result* result, int fla
 // Builds the result with no flags and returns its value.
 void* getVtableBSInterpValueModifier()
 {
-    Result result;
-    BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSInterpValueModifier
 

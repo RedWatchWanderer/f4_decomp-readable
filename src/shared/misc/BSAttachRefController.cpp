@@ -35,10 +35,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BSAttachRefController_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BSAttachRefController_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_BSAttachRefController_lambda_3763db3e_ctor
@@ -240,14 +240,14 @@ struct BSAttachRefController {
     RefCounted* spParentNode;
 };
 
-extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TESObjectREFR* a, RefCounted* b)
+extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TESObjectREFR* arParentRef, RefCounted* apParentNode)
 {
     RefCounted* rcx = self->spParentNode;
-    if (rcx != b) {
-        if (b != nullptr) {
-            _InterlockedIncrement(&b->refCount);
+    if (rcx != apParentNode) {
+        if (apParentNode != nullptr) {
+            _InterlockedIncrement(&apParentNode->refCount);
         }
-        self->spParentNode = b;
+        self->spParentNode = apParentNode;
         if (rcx != nullptr) {
             long count28 = _InterlockedDecrement(&rcx->refCount);
             if (count28 == 0) {
@@ -257,11 +257,11 @@ extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TES
         }
     }
     TESObjectREFR* rcx2 = self->spParentRef;
-    if (rcx2 != a) {
-        if (a != nullptr) {
-            _InterlockedIncrement(&a->refCount);
+    if (rcx2 != arParentRef) {
+        if (arParentRef != nullptr) {
+            _InterlockedIncrement(&arParentRef->refCount);
         }
-        self->spParentRef = a;
+        self->spParentRef = arParentRef;
         if (rcx2 != nullptr) {
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx2) + 0x20);
             long old = _InterlockedDecrement(&rc->refCount);
@@ -418,10 +418,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSAttachRefController_lambda_3317954f_operator_call(const uint32_t& key, void* const& item)
+bool BSAttachRefController_lambda_3317954f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -434,10 +434,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSAttachRefController_lambda_ffe574b2_operator_call(const uint32_t& key, void* const& item)
+bool BSAttachRefController_lambda_ffe574b2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -450,10 +450,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSAttachRefController_lambda_d0e237ef_operator_call(void* context, ManagedObject* const& object)
+bool BSAttachRefController_lambda_d0e237ef_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -470,10 +470,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSAttachRefController_lambda_d0e237ef_helper_func_cdecl(ManagedObject* const& object)
+bool BSAttachRefController_lambda_d0e237ef_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -488,9 +488,9 @@ namespace ns_BSAttachRefController_lambda_04756931_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BSAttachRefController_lambda_04756931_operator_call(void*, void* entry)
+bool BSAttachRefController_lambda_04756931_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSAttachRefController_lambda_04756931_operator_call
@@ -502,9 +502,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BSAttachRefController_lambda_04756931_helper_func_cdecl(void* const& item)
+bool BSAttachRefController_lambda_04756931_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSAttachRefController_lambda_04756931_helper_func_cdecl
@@ -683,9 +683,9 @@ struct NiTimeController {
 };
 
 // Turns flag 0x40 on or off.
-void NiTimeController::NiTimeController_SetComputeScaledTime(bool on)
+void NiTimeController::NiTimeController_SetComputeScaledTime(bool bComputeScaledTime)
 {
-    if (on)
+    if (bComputeScaledTime)
         m_uFlags |= 0x40;
     else
         m_uFlags &= ~0x40;

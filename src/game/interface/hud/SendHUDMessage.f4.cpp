@@ -199,18 +199,18 @@ void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
 // Sends an event with an empty name and the first flag set to the event source (created on first use).
 void SendHUDMessage_ShowVATSCritAppliedAnimation()
 {
-	Event event;
-	BSFixedString_ctor(&event.name);
-	event.unk08 = 0;
-	event.flag11 = false;
-	event.flag12 = false;
-	event.flag10 = true;
+	Event perkVBData;
+	BSFixedString_ctor(&perkVBData.name);
+	perkVBData.unk08 = 0;
+	perkVBData.flag11 = false;
+	perkVBData.flag12 = false;
+	perkVBData.flag10 = true;
 	EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 	if (!source) {
 		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
 		BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = source;
 	}
-	BSTEventSource_HUDPerkVaultBoyData_Notify(&source->sinks, &event);
+	BSTEventSource_HUDPerkVaultBoyData_Notify(&source->sinks, &perkVBData);
 }
 }   // namespace ns_SendHUDMessage_ShowVATSCritAppliedAnimation
 
@@ -262,18 +262,18 @@ void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
 // Sends an event with an empty name and the second flag set to the event source (created on first use).
 void SendHUDMessage_ShowVATSCritBarFilledAnimation()
 {
-	Event event;
-	BSFixedString_ctor(&event.name);
-	event.unk08 = 0;
-	event.flag10 = false;
-	event.flag11 = true;
-	event.flag12 = false;
+	Event perkVBData;
+	BSFixedString_ctor(&perkVBData.name);
+	perkVBData.unk08 = 0;
+	perkVBData.flag10 = false;
+	perkVBData.flag11 = true;
+	perkVBData.flag12 = false;
 	EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 	if (!source) {
 		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
 		BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = source;
 	}
-	BSTEventSource_HUDPerkVaultBoyData_Notify(&source->sinks, &event);
+	BSTEventSource_HUDPerkVaultBoyData_Notify(&source->sinks, &perkVBData);
 }
 }   // namespace ns_SendHUDMessage_ShowVATSCritBarFilledAnimation
 

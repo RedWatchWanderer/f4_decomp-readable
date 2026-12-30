@@ -10,13 +10,13 @@ extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuate
 extern __declspec(align(16)) const hkUint32 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1[4];
 
 // src: PC_PDB_2019 0x1414d2fd0
-void hkMxQuaternionf_Implementation_scatterQHR_1_64_apply(hkQuaternionfParameter qi, hkRotationf& rotationOut)
+void hkMxQuaternionf_Implementation_scatterQHR_1_64_apply(hkQuaternionfParameter v, hkRotationf& base)
 {
 
 	;
 
 
-	const hkQuadFloat32 xyzw = qi.m_vec.m_quad;
+	const hkQuadFloat32 xyzw = v.m_vec.m_quad;
 	const hkQuadFloat32 xyzw2 = _mm_add_ps(xyzw,xyzw);
 
 	hkQuadFloat32 tmp2 = _mm_shuffle_ps(xyzw, xyzw, (((1) << 6) | ((0) << 4) | ((0) << 2) | ((1))));
@@ -39,17 +39,17 @@ void hkMxQuaternionf_Implementation_scatterQHR_1_64_apply(hkQuaternionfParameter
 	tmp4 = _mm_xor_ps ( tmp4, *(const hkQuadFloat32*)&hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1 );
 	tmp4 = _mm_add_ss ( tmp4, g_vectorfConstants[HK_QUADREAL_1000]);
 	tmp3 = _mm_sub_ps(tmp4,tmp2);
-	rotationOut.setColumn<0>((const hkVector4f&)tmp3);
+	base.setColumn<0>((const hkVector4f&)tmp3);
 
 
 	tmp2 = _mm_move_ss( tmp2, tmp1 );
 	tmp4 = _mm_xor_ps ( tmp4, *(const hkQuadFloat32*)&hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask0 );
 	tmp4 = _mm_sub_ps(tmp4,tmp2);
 	tmp4 = _mm_shuffle_ps(tmp4, tmp4, (((2) << 6) | ((3) << 4) | ((0) << 2) | ((1))) );
-	rotationOut.setColumn<1>((const hkVector4f&)tmp4);
+	base.setColumn<1>((const hkVector4f&)tmp4);
 
 
 	tmp3 = _mm_movehl_ps( tmp3, tmp4 );
 	tmp3 = _mm_shuffle_ps(tmp3,tmp6, (((2) << 6) | ((0) << 4) | ((3) << 2) | ((1))) );
-	rotationOut.setColumn<2>((const hkVector4f&)tmp3);
+	base.setColumn<2>((const hkVector4f&)tmp3);
 }

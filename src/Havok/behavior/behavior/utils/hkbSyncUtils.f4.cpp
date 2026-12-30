@@ -43,20 +43,20 @@ public:
 // src: PC_PDB_2019 0x1419ba6a0
 int hkbSyncUtils::computeCommonSyncPoints(hkbGeneratorSyncInfo **syncInfos, int numSyncInfos,
                                           int commonSyncPointIdsOut[]) {
-  hkLocalPointerMap<int, int> numInfosWithSyncPoint(32);
-  hkLocalPointerMap<int, int> syncPointsInInfo(32);
+  hkLocalPointerMap<int, int> idToCount(32);
+  hkLocalPointerMap<int, int> idToSyncInfoIndex(32);
   for (int i = 0; i < numSyncInfos; i++) {
     const hkbGeneratorSyncInfo &info = *syncInfos[i];
-    syncPointsInInfo.clear();
+    idToSyncInfoIndex.clear();
     for (int j = 0; j < info.m_numSyncPoints; j++) {
       const int id = info.m_syncPoints[j].m_id;
-      if (syncPointsInInfo.getWithDefault(id, -1) == -1) {
-        hkPointerMap<int, int>::Iterator it = numInfosWithSyncPoint.findKey(id);
-        if (numInfosWithSyncPoint.isValid(it))
-          numInfosWithSyncPoint.setValue(it, numInfosWithSyncPoint.getValue(it) + 1);
+      if (idToSyncInfoIndex.getWithDefault(id, -1) == -1) {
+        hkPointerMap<int, int>::Iterator it = idToCount.findKey(id);
+        if (idToCount.isValid(it))
+          idToCount.setValue(it, idToCount.getValue(it) + 1);
         else
-          numInfosWithSyncPoint.insert(id, 1);
-        syncPointsInInfo.insert(id, i);
+          idToCount.insert(id, 1);
+        idToSyncInfoIndex.insert(id, i);
       }
     }
   }
@@ -64,9 +64,9 @@ int hkbSyncUtils::computeCommonSyncPoints(hkbGeneratorSyncInfo **syncInfos, int 
   const hkbGeneratorSyncInfo &first = *syncInfos[0];
   for (int j = 0; j < first.m_numSyncPoints; j++) {
     const int id = first.m_syncPoints[j].m_id;
-    if (numInfosWithSyncPoint.getWithDefault(id, -1) == numSyncInfos) {
+    if (idToCount.getWithDefault(id, -1) == numSyncInfos) {
       commonSyncPointIdsOut[numCommon++] = id;
-      numInfosWithSyncPoint.remove(id);
+      idToCount.remove(id);
     }
   }
   return numCommon;

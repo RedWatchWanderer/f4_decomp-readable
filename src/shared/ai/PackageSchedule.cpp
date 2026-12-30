@@ -52,14 +52,14 @@ struct PackageSchedule
 	unsigned int u8;
 };
 
-PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apArg1)
+PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apPSData)
 {
-	apThis->u0 = (unsigned char)apArg1->u0;
-	apThis->u1 = (unsigned char)apArg1->u1;
-	apThis->u2 = (unsigned char)apArg1->u2;
-	apThis->u3 = (unsigned char)apArg1->u3;
-	apThis->u4 = (unsigned char)apArg1->u4;
-	apThis->u8 = apArg1->u8;
+	apThis->u0 = (unsigned char)apPSData->u0;
+	apThis->u1 = (unsigned char)apPSData->u1;
+	apThis->u2 = (unsigned char)apPSData->u2;
+	apThis->u3 = (unsigned char)apPSData->u3;
+	apThis->u4 = (unsigned char)apPSData->u4;
+	apThis->u8 = apPSData->u8;
 	return apThis;
 }
 }   // namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA

@@ -177,11 +177,11 @@ public:
 };
 
 // src: symbol map (TESRegionDataObjects::LoadRegionDataObjectsOld)
-bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
+bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile)
 {
-    if (!file || file->GetTESChunk() != CHUNK_RDOB)
+    if (!apFile || apFile->GetTESChunk() != CHUNK_RDOB)
         return false;
-    const uint32_t size = file->m_chunkSize;
+    const uint32_t size = apFile->m_chunkSize;
     const uint32_t count = size / (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
     const uint32_t remainder = size % (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
     if (!count)
@@ -191,7 +191,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
     if (remainder)
         return false;
     TESRegionObject::REGION_OBJECT_FILE_DATA_OLD* data = new TESRegionObject::REGION_OBJECT_FILE_DATA_OLD[count];
-    file->GetChunkData(data, size);
+    apFile->GetChunkData(data, size);
     TESRegionObject** objects = new TESRegionObject*[count];
     memset(objects, 0, count * 4);
     for (uint32_t i = 0; i < count; ++i) {

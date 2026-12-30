@@ -145,23 +145,23 @@ public:
     float limitB;          // 0x3c
 };
 
-CombatAimController::CombatAimController(void* o, uint32_t time, const Point3* target)
+CombatAimController::CombatAimController(void* apCombatController, uint32_t aePriority, const Point3* arAimLocation)
 {
-    owner = o;
+    owner = apCombatController;
     aim[0] = NiPoint3_ZERO;
     aim[1] = NiPoint3_ZERO_y;
     aim[2] = NiPoint3_ZERO_z;
     hTarget_iBits = 0;
-    timeA = time;
-    timeB = time;
+    timeA = aePriority;
+    timeB = aePriority;
     v30[0] = v30[1] = 0;
     limitA = -3.402823466e+38f;
     limitB = -3.402823466e+38f;
     if (owner)
         CombatController_AddAimController(owner, this);
-    aim[0] = target->x;
-    aim[1] = target->y;
-    aim[2] = target->z;
+    aim[0] = arAimLocation->x;
+    aim[1] = arAimLocation->y;
+    aim[2] = arAimLocation->z;
     limitA = AITimer_fTimer;
     limitB = 0;
     v30[1] |= 1;
@@ -472,17 +472,17 @@ public:
 bool CombatAimController::GetTargetLastAttackLocation(NiPoint3& arLocation) const
 {
     bool bResult = false;
-    BGSWorldLocation location;
-    CombatTargetPtr ptarget(GetTarget());
-    if (ptarget.pRef) {
-        if (ptarget.pActor) {
+    BGSWorldLocation lastAttackLocation;
+    CombatTargetPtr sptarget(GetTarget());
+    if (sptarget.pRef) {
+        if (sptarget.pActor) {
             CombatGroup* pGroup = pCombatController->pCombatGroup;
-            if (!pGroup->GetTargetLastAttackLocation(ptarget.pActor, location, fCombatAimLastAttackLocationTimeLimit_uValue_str))
+            if (!pGroup->GetTargetLastAttackLocation(sptarget.pActor, lastAttackLocation, fCombatAimLastAttackLocationTimeLimit_uValue_str))
                 return bResult;
         } else {
-            location = ptarget.pRef->GetWorldLocation();
+            lastAttackLocation = sptarget.pRef->GetWorldLocation();
         }
-        arLocation = location.kLocation;
+        arLocation = lastAttackLocation.kLocation;
         bResult = true;
     }
     return bResult;

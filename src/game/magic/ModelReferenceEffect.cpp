@@ -51,10 +51,10 @@ namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ModelReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ModelReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call
@@ -66,10 +66,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ModelReferenceEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ModelReferenceEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -671,10 +671,10 @@ public:
     uint8_t unknown0D0;   // 0D0
 };
 
-void ModelReferenceEffect::UpdateParentCell(NiAVObject* root)
+void ModelReferenceEffect::UpdateParentCell(NiAVObject* apRoot)
 {
     if (!(unknown0D0 & 1))
-        ReferenceEffect::UpdateParentCell(root);
+        ReferenceEffect::UpdateParentCell(apRoot);
 }
 }   // namespace ns_ModelReferenceEffect_UpdateParentCell
 
@@ -961,16 +961,16 @@ struct ModelReferenceEffect {
     uint32_t flags;
 };
 
-extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self, uint8_t* param)
+extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self, uint8_t* arEventC)
 {
     ModelReferenceEffect_ProcessEvent_Sub* sub = *reinterpret_cast<ModelReferenceEffect_ProcessEvent_Sub**>(reinterpret_cast<uint8_t*>(self) - 0x30);
     if (sub != nullptr) {
         void** vtable = sub->vtable;
         typedef void (*Fn)(ModelReferenceEffect_ProcessEvent_Sub*, uint8_t*);
         Fn fn = reinterpret_cast<Fn>(vtable[1]);
-        fn(sub, param + 8);
+        fn(sub, arEventC + 8);
     }
-    if (*reinterpret_cast<void**>(param + 8) == FixedStrings_strEndAnim) {
+    if (*reinterpret_cast<void**>(arEventC + 8) == FixedStrings_strEndAnim) {
         self->flags |= 8;
     }
     return 0;
@@ -1693,17 +1693,17 @@ void BSAnimationGraphManager_RemoveDependentManager(ModelReferenceNode* node, vo
 
 // src: RTTI (slot 13 of ModelReferenceEffect's vtable for its base at +0x48); the function's name is not known. Gets
 // the model's node and applies each value that is set to it.
-void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base, void** first, void** second)
+void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base, void** arspNewAnimGraphMgr, void** arspOldAnimGraphMgr)
 {
     ModelReferenceNodePointer node;
     node.object = 0;
     ModelReferenceModel* model = ReferenceEffect_GetTargetActor(reinterpret_cast<ModelReferenceEffectBase*>(reinterpret_cast<char*>(base) - 0x48));
     if (model && model->node.v04(&node)) {
-        if (*first) {
-            BSAnimationGraphManager_AddDependentManager(node.object, first, true);
+        if (*arspNewAnimGraphMgr) {
+            BSAnimationGraphManager_AddDependentManager(node.object, arspNewAnimGraphMgr, true);
         }
-        if (*second) {
-            BSAnimationGraphManager_RemoveDependentManager(node.object, second);
+        if (*arspOldAnimGraphMgr) {
+            BSAnimationGraphManager_RemoveDependentManager(node.object, arspOldAnimGraphMgr);
         }
     }
     node.Release();
@@ -1762,7 +1762,7 @@ void* BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*);
 
 bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Object* apArg2)
 {
-    Object4* tmp;
+    Object4* sptarget;
     int tmp2;
     if (apArg2->m0 != 0)
     {
@@ -1777,13 +1777,13 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Obje
         }
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, value);
         tmp2 = ((ModelReferenceEffect*)((uint8_t*)apArg1 - 0x10))->m0;
-        tmp = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
-        void* value10 = tmp;
-        if (tmp != 0)
+        sptarget = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &sptarget);
+        void* value10 = sptarget;
+        if (sptarget != 0)
         {
-            Object5* value5 = (Object5*)tmp;
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, &tmp->m38);
+            Object5* value5 = (Object5*)sptarget;
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, &sptarget->m38);
             Object6* sub = (Object6*)&value5->m20;
             long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
             if (((result4 - 1) & 0x3ff) == 0)
@@ -1850,22 +1850,22 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
     void** bufferSlot = &LoadedDataSubBuffer;
 
     if (*bufferSlot != 0) {
-        Locals locals;
-        BGSLoadGameBuffer_ctor(&locals.buffer);
-        BGSLoadFormData_ctor(&locals.sub);
-        locals.buffer.vtbl = BGSLoadFormBuffer_vftable;
-        BGSLoadGameSubBuffer_CreateLoadFormData(bufferSlot, &locals.buffer, 0);
+        Locals loadStream;
+        BGSLoadGameBuffer_ctor(&loadStream.buffer);
+        BGSLoadFormData_ctor(&loadStream.sub);
+        loadStream.buffer.vtbl = BGSLoadFormBuffer_vftable;
+        BGSLoadGameSubBuffer_CreateLoadFormData(bufferSlot, &loadStream.buffer, 0);
 
-        locals.stream.vtbl = AnimationStreamLoadGame_vftable;
-        locals.stream.buffer = &locals.buffer;
-        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &locals.stream)) {
+        loadStream.stream.vtbl = AnimationStreamLoadGame_vftable;
+        loadStream.stream.buffer = &loadStream.buffer;
+        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &loadStream.stream)) {
             void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
             if (obj != 0)
-                TESObjectREFR_LoadControllerManager(obj, &locals.buffer, real_bf800000);
+                TESObjectREFR_LoadControllerManager(obj, &loadStream.buffer, real_bf800000);
         }
 
-        AnimationStreamLoadGame_dtor(&locals.stream);
-        BGSLoadGameBuffer_dtor(&locals.buffer);
+        AnimationStreamLoadGame_dtor(&loadStream.stream);
+        BGSLoadGameBuffer_dtor(&loadStream.buffer);
     }
 
     void* oldBuffer = *bufferSlot;
@@ -1913,10 +1913,10 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* registry, void* object, uint32_t id);
 
 // Registers the object under the id with the manager's registry; always returns false.
-bool ModelReferenceEffect_lambda_4f218f1b_operator_call(const uint32_t* id, void** object)
+bool ModelReferenceEffect_lambda_4f218f1b_operator_call(const uint32_t* id, void** aHandle)
 {
-    if (*object)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, *object, *id);
+    if (*aHandle)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, *aHandle, *id);
     return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_4f218f1b_operator_call
@@ -1926,10 +1926,10 @@ namespace ns_ModelReferenceEffect_lambda_a3e298d1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ModelReferenceEffect_lambda_a3e298d1_operator_call(unsigned int* apValue, void** appObject)
+bool ModelReferenceEffect_lambda_a3e298d1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_a3e298d1_operator_call
@@ -1939,10 +1939,10 @@ namespace ns_ModelReferenceEffect_lambda_7c4543fe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ModelReferenceEffect_lambda_7c4543fe_operator_call(unsigned int* apValue, void** appObject)
+bool ModelReferenceEffect_lambda_7c4543fe_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_7c4543fe_operator_call
@@ -1960,10 +1960,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ModelReferenceEffect_lambda_0ce778e0_operator_call(void* context, Entry** item)
+bool ModelReferenceEffect_lambda_0ce778e0_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1981,10 +1981,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl(ManagedObject* const& object)
+bool ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2014,9 +2014,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl(EventSink* sink)
+bool ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl
@@ -2034,10 +2034,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ModelReferenceEffect_lambda_c1ca08a1_operator_call(void* context, Entry** item)
+bool ModelReferenceEffect_lambda_c1ca08a1_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2055,10 +2055,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ModelReferenceEffect_lambda_c1ca08a1_helper_func_cdecl(ManagedObject* const& object)
+bool ModelReferenceEffect_lambda_c1ca08a1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2096,14 +2096,14 @@ struct Node {
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        object->m_uFlags |= 0x800;
-        Vtable* vtable = (&object->vtable)[0];
-        object->m_kWorldBound_m_fRadius = 1.0f;
-        Node* node = vtable->unk20(object);
+    if (apAVObject) {
+        apAVObject->m_uFlags |= 0x800;
+        Vtable* vtable = (&apAVObject->vtable)[0];
+        apAVObject->m_kWorldBound_m_fRadius = 1.0f;
+        Node* node = vtable->unk20(apAVObject);
         if (node) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -2407,12 +2407,12 @@ struct BGSArtObjectCloneTask {
 };
 
 // Sets or clears the masked flags.
-void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t mask, bool on)
+void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t aeFlag, bool abValue)
 {
-    if (on)
-        uiFlags |= mask;
+    if (abValue)
+        uiFlags |= aeFlag;
     else
-        uiFlags &= ~mask;
+        uiFlags &= ~aeFlag;
 }
 }   // namespace ns_BGSArtObjectCloneTask_SetFlag
 
@@ -2427,12 +2427,12 @@ struct ModelReferenceEffect {
 };
 
 // Sets or clears the masked flags.
-void ModelReferenceEffect::ModelReferenceEffect_SetFlag(uint32_t mask, bool on)
+void ModelReferenceEffect::ModelReferenceEffect_SetFlag(uint32_t aeFlag, bool abValue)
 {
-    if (on)
-        uiFlags |= mask;
+    if (abValue)
+        uiFlags |= aeFlag;
     else
-        uiFlags &= ~mask;
+        uiFlags &= ~aeFlag;
 }
 }   // namespace ns_ModelReferenceEffect_SetFlag
 

@@ -306,10 +306,10 @@ bool GetMatchingSyncEvent(const SubgraphIdentifier &arGraphIdentifier,
       sync->events.get(arEventName, event)) {
     BGSSynchronizedAnimationManager_SceneEventData_operator_assign(&eventData, event);
     bool matched = false;
-    GraphArray graphs;
-    apTargetRef->methods->graphs(apTargetRef, 0, graphs);
-    for (unsigned i = 0; i < graphs.size && !matched; ++i)
-      matched = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(graphs.data[i].id, eventData, arFoundEvent);
+    GraphArray behaviorRootA;
+    apTargetRef->methods->graphs(apTargetRef, 0, behaviorRootA);
+    for (unsigned i = 0; i < behaviorRootA.size && !matched; ++i)
+      matched = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(behaviorRootA.data[i].id, eventData, arFoundEvent);
     result = true;
   }
   return result;
@@ -567,15 +567,15 @@ public:
 bool GetMatchingSyncEvent(const SubgraphIdentifier& subgraph, const TESObjectREFR* partner, const BSFixedString& eventName, BSFixedString& matchingEvent);
 
 // src: PC_PDB_2019 0x140813a70
-bool GetMatchingSyncEvent(const TESObjectREFR* ref, const BSFixedString& eventName, const TESObjectREFR* partner, BSFixedString& matchingEvent)
+bool GetMatchingSyncEvent(const TESObjectREFR* apRef, const BSFixedString& arEventName, const TESObjectREFR* apTargetRef, BSFixedString& arFoundEvent)
 {
     AllocatorContext context(0x73);
     bool found = false;
-    if (ref && partner) {
-        BSScrapArray<BGSBehaviorRootData> rootData(5);
-        ref->GetBehaviorRootData(false, rootData);
-        for (uint32_t i = 0; i < rootData.base.size && !found; ++i) {
-            found = GetMatchingSyncEvent(rootData.GetData()[i].identifier, partner, eventName, matchingEvent);
+    if (apRef && apTargetRef) {
+        BSScrapArray<BGSBehaviorRootData> behaviorRootA(5);
+        apRef->GetBehaviorRootData(false, behaviorRootA);
+        for (uint32_t i = 0; i < behaviorRootA.base.size && !found; ++i) {
+            found = GetMatchingSyncEvent(behaviorRootA.GetData()[i].identifier, apTargetRef, arEventName, arFoundEvent);
         }
     }
     return found;

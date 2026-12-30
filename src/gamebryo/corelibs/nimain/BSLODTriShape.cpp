@@ -196,9 +196,9 @@ struct BSLODTriShape {
     void NiTriShape_LoadBinary(NiStream*);
     void LoadBinary(NiStream&);
 };
-void BSLODTriShape::LoadBinary(NiStream& stream) {
-    NiTriShape_LoadBinary(&stream);
-    NiBinaryStream* binary=stream.m_pkIstr;
+void BSLODTriShape::LoadBinary(NiStream& kStream) {
+    NiTriShape_LoadBinary(&kStream);
+    NiBinaryStream* binary=kStream.m_pkIstr;
     binary->m_uiAbsoluteCurrentPos += binary->Transfer(&value150, 12);
 }
 }   // namespace ns_BSLODTriShape_LoadBinary
@@ -395,9 +395,9 @@ struct BSLODTriShape {
     void NiTriShape_SaveBinary(NiStream*);
     void SaveBinary(NiStream&);
 };
-void BSLODTriShape::SaveBinary(NiStream& stream) {
-    NiTriShape_SaveBinary(&stream);
-    NiBinaryStream* binary=stream.m_pkOstr;
+void BSLODTriShape::SaveBinary(NiStream& kStream) {
+    NiTriShape_SaveBinary(&kStream);
+    NiBinaryStream* binary=kStream.m_pkOstr;
     binary->m_uiAbsoluteCurrentPos += binary->Transfer(&value150, 12);
 }
 }   // namespace ns_BSLODTriShape_SaveBinary
@@ -475,13 +475,13 @@ struct BSLODTriShape {
     uint32_t unk158;
 };
 
-extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData(BSLODTriShape* self, uint32_t* unused, const unsigned int* src)
+extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData(BSLODTriShape* self, uint32_t* apData, const unsigned int* apuiNumPrimitives)
 {
     NiTriShape_ctor_NiTriShapeData(self);
     self->vtable = &BSLODTriShape_vftable;
-    self->unk150 = src[0];
-    self->unk154 = src[1];
-    self->unk158 = src[2];
+    self->unk150 = apuiNumPrimitives[0];
+    self->unk154 = apuiNumPrimitives[1];
+    self->unk158 = apuiNumPrimitives[2];
     return self;
 }
 }   // namespace ns_BSLODTriShape_ctor_NiTriShapeData
@@ -596,12 +596,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141bd8cc0
-unsigned int BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned int mode) const {
+unsigned int BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const {
     unsigned int count = 0;
-    if ((mode & 0x80u) > 0u) {
-        count = lodSizes[mode & ~0x80u];
+    if ((auiLODMode & 0x80u) > 0u) {
+        count = lodSizes[auiLODMode & ~0x80u];
     } else {
-        for (unsigned int i = 0; i < mode; ++i)
+        for (unsigned int i = 0; i < auiLODMode; ++i)
             count += lodSizes[i];
     }
     return count;

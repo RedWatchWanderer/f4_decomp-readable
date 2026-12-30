@@ -110,9 +110,9 @@ float bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl(const void* sel
 
 // @f4 0x141dc28b0
 namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl {
-void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(void* self, float value)
+void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(void* self, float afAngleSensitivity)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x120) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x120) = afAngleSensitivity;
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl
 
@@ -132,9 +132,9 @@ class bhkCharProxyControllerCinfo;
 
 // src: RTTI (slot 2 of bhkCharProxyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
 // vector it is given at +0xC0.
-void bhkCharProxyControllerCinfo_SetOrientationImpl(bhkCharProxyControllerCinfo* object, const __m128* value)
+void bhkCharProxyControllerCinfo_SetOrientationImpl(bhkCharProxyControllerCinfo* object, const __m128* arOrientationC)
 {
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xC0) = *value;
+    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xC0) = *arOrientationC;
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl
 
@@ -311,17 +311,17 @@ void hknpBSWorld_unmarkForWrite(void* world);
 void hknpBSWorld_unmarkForRead(void* world);
 
 // bhkCharProxyController, virtual function slot 45.  src: RTTI (vtable slot)
-void bhkCharProxyController_CreateInstance(bhkCharProxyController* self, bhkWorld& object)
+void bhkCharProxyController_CreateInstance(bhkCharProxyController* self, bhkWorld& arWorld)
 {
-    bhkNPCollisionObject_CreateInstance(self, &object);
+    bhkNPCollisionObject_CreateInstance(self, &arWorld);
 
     // The world lock is only taken when the calling thread does not already
     // hold it; the unlock afterwards follows the same decision.
     int32_t unlockKind = 1;
     bhkWorld* world;
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-        if (&object) {
-            world = object.spWorldNP;
+        if (&arWorld) {
+            world = arWorld.spWorldNP;
             if (world) {
                 hknpBSWorld_markForWrite(world);
             }
@@ -360,12 +360,12 @@ struct bhkCharProxyController {
 void bhkNPCollisionObject_SetCollisionFilterInfo(bhkCharProxyController* controller, CFilter value);
 
 // Stores the value on the character proxy when one exists, then forwards it to the controller update.
-void bhkCharProxyController_SetCollisionFilterInfo(bhkCharProxyController* controller, CFilter value)
+void bhkCharProxyController_SetCollisionFilterInfo(bhkCharProxyController* controller, CFilter auiFilterInfo)
 {
     if (controller->proxy) {
-        controller->proxy->value = value.uiFilter;
+        controller->proxy->value = auiFilterInfo.uiFilter;
     }
-    bhkNPCollisionObject_SetCollisionFilterInfo(controller, value);
+    bhkNPCollisionObject_SetCollisionFilterInfo(controller, auiFilterInfo);
 }
 }   // namespace ns_bhkCharProxyController_SetCollisionFilterInfo
 
@@ -728,9 +728,9 @@ struct Contact
     Handle handle;
 };
 
-void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* object, const hknpCharacterProxy* unused, Contact* arg)
+void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* object, const hknpCharacterProxy* unused, Contact* arPoint)
 {
-    Handle handle = arg->handle;
+    Handle handle = arPoint->handle;
     uint32_t count = object->iNumCollisions;
 
     if (count == 0)
@@ -1758,12 +1758,12 @@ struct Type1_470
 
 void hknpCharacterProxy_setShape(Type1_470*);
 
-unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis, unsigned __int64 auiArg1)
+unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis, unsigned __int64 apShape)
 {
 	Type1_470* p4702 = apThis->p470;
 	if (p4702)
 	{
-	unsigned char u202 = auiArg1 != p4702->u20;
+	unsigned char u202 = apShape != p4702->u20;
 	if ((u202))
 	{
 	hknpCharacterProxy_setShape(p4702);
@@ -1912,15 +1912,15 @@ public:
 
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-void bhkCharProxyController_SetPositionImpl(bhkCharProxyController* object, const hkVector4f& position, bool applyCenterOffset, bool formal)
+void bhkCharProxyController_SetPositionImpl(bhkCharProxyController* object, const hkVector4f& arPos, bool abApplyCenterOffset, bool formal)
 {
     hkVector4f cntr = g_vectorfConstants_2_m128_f32_0;
-    if (applyCenterOffset)
+    if (abApplyCenterOffset)
     {
         cntr.setRotatedDir(object->state->rotation, object->centerOffset);
     }
     hkVector4f hkp;
-    hkp.quad = _mm_add_ps(position.quad, cntr.quad);
+    hkp.quad = _mm_add_ps(arPos.quad, cntr.quad);
     object->Proxy.SetPosition(hkp);
 }
 }   // namespace ns_bhkCharProxyController_SetPositionImpl
@@ -1947,16 +1947,16 @@ struct bhkCharProxyController
 
 void hkVector4f_setRotatedDir_hkMatrix3f(__m128& origin, const __m128* frame, const void* localFrame);
 
-void bhkCharProxyController::bhkCharProxyController_GetPositionImpl(__m128& displacement, bool transformOrigin)
+void bhkCharProxyController::bhkCharProxyController_GetPositionImpl(__m128& arPos, bool abApplyCenterOffset)
 {
-    __m128 origin = g_vectorfConstants_2_m128_f32_0;
-    if (transformOrigin)
-        hkVector4f_setRotatedDir_hkMatrix3f(origin, motion->frame, localFrame);
+    __m128 cntr = g_vectorfConstants_2_m128_f32_0;
+    if (abApplyCenterOffset)
+        hkVector4f_setRotatedDir_hkMatrix3f(cntr, motion->frame, localFrame);
 
     const __m128* position = &g_vectorfConstants_2_m128_f32_0;
     if (motion)
         position = &motion->position;
-    displacement = _mm_sub_ps(*position, origin);
+    arPos = _mm_sub_ps(*position, cntr);
 }
 }   // namespace ns_bhkCharProxyController_GetPositionImpl
 
@@ -2216,10 +2216,10 @@ struct bhkCharProxyController
     void bhkCharProxyController_GetTransformImpl(hkTransformf& output) const;
 };
 
-void bhkCharProxyController::bhkCharProxyController_GetTransformImpl(hkTransformf& output) const
+void bhkCharProxyController::bhkCharProxyController_GetTransformImpl(hkTransformf& arTransform) const
 {
-    output.translation = motion->transform.translation;
-    output.m_rotation = motion->transform.m_rotation;
+    arTransform.translation = motion->transform.translation;
+    arTransform.m_rotation = motion->transform.m_rotation;
 }
 }   // namespace ns_bhkCharProxyController_GetTransformImpl
 
@@ -2245,12 +2245,12 @@ public:
     CharacterProxy* proxy;
 };
 
-void bhkCharProxyController::GetLinearVelocityImpl(__m128* a_out) const
+void bhkCharProxyController::GetLinearVelocityImpl(__m128* arLinVel) const
 {
     if (proxy) {
-        *a_out = proxy->position;
+        *arLinVel = proxy->position;
     } else {
-        *a_out = g_vectorfConstants_2_m128_f32_0;
+        *arLinVel = g_vectorfConstants_2_m128_f32_0;
     }
 }
 }   // namespace ns_bhkCharProxyController_GetLinearVelocityImpl
@@ -2261,11 +2261,11 @@ class bhkCharProxyController;
 
 // src: RTTI (slot 58 of bhkCharProxyController's vtable); the function's name is not known. Stores the vector it is
 // given at +0xA0 of the controller's proxy (+0x470), when there is one.
-void bhkCharProxyController_SetLinearVelocityImpl(bhkCharProxyController* object, const __m128* value)
+void bhkCharProxyController_SetLinearVelocityImpl(bhkCharProxyController* object, const __m128* arLinVelC)
 {
     char* proxy = *reinterpret_cast<char**>(reinterpret_cast<char*>(object) + 0x470);
     if (proxy) {
-        *reinterpret_cast<__m128*>(proxy + 0xA0) = *value;
+        *reinterpret_cast<__m128*>(proxy + 0xA0) = *arLinVelC;
     }
 }
 }   // namespace ns_bhkCharProxyController_SetLinearVelocityImpl
@@ -2347,9 +2347,9 @@ struct bhkCharProxyController {
 
 void bhkWorld_RegisterCharacterForNextUpdate(void *target, void *arg);
 
-void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const MoveData& context)
+void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const MoveData& arMoveData)
 {
-    if (context.bDeferMove == 0)
+    if (arMoveData.bDeferMove == 0)
         return;
 
     void *inner = holder->unk200();
@@ -2583,12 +2583,12 @@ struct HknpBodyPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(HknpBodyPtrArrayScrap& array, uint32_t count)
+void AllocateSufficient(HknpBodyPtrArrayScrap& arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, sizeof(HknpBody*));
+    uint32_t needed = arArray.size + auiNumToAdd;
+    if (needed > arArray.capacity) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&arArray);
+        BSTArrayBase_SetAllocSize(arArray, allocator, arArray.capacity, needed, sizeof(HknpBody*));
     }
 }
 }   // namespace ns_AllocateSufficient_hknpBody_BSScrapArrayAllocator
@@ -2678,13 +2678,13 @@ struct ElementArray
     Element* data;
 };
 
-void BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd(ElementArray* array, uint32_t start, uint32_t count, void* context)
+void BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd(ElementArray* array, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Element* element = &array->data[start];
-    for (uint32_t i = 0; i < count; ++i)
+    Element* element = &array->data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (element != 0)
-            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(element, context);
+            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(element, aP0);
         ++element;
     }
 }
@@ -2716,11 +2716,11 @@ struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BS
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkBhkNonSupportContactEventPtrArray& array, BSTEventSinkBhkNonSupportContactEvent*& key)
+uint32_t Find(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventSinkBhkNonSupportContactEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBhkNonSupportContactEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBhkNonSupportContactEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2773,11 +2773,11 @@ struct BSTEventSinkBhkNonSupportContactEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBhkNonSupportContactEventPtrArray& array, BSTEventSinkBhkNonSupportContactEvent*& key, BSTEventSinkBhkNonSupportContactEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventSinkBhkNonSupportContactEvent*& arValue, BSTEventSinkBhkNonSupportContactEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBhkNonSupportContactEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBhkNonSupportContactEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2795,11 +2795,11 @@ struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BS
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBhkNonSupportContactEventPtrArray& array, BSTEventSinkBhkNonSupportContactEvent*& key)
+bool IsInArray(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventSinkBhkNonSupportContactEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBhkNonSupportContactEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBhkNonSupportContactEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2828,25 +2828,25 @@ __forceinline void** Entries(PointerArray* array)
 }
 
 // Removes the first entry equal to the pointer, keeping the order of the rest.
-bool RemoveFirstEqualFast_bhkCharProxyController(PointerArray* array, void** entry)
+bool RemoveFirstEqualFast_bhkCharProxyController(PointerArray* arArray, void** arValue)
 {
-    uint32_t count = array->base.size;
+    uint32_t count = arArray->base.size;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i)
     {
-        if (Entries(array)[i] == *entry)
+        if (Entries(arArray)[i] == *arValue)
             index = i;
     }
 
     if (index != ~0u)
     {
         uint32_t moved = 1;
-        uint32_t tail = array->base.size - index - 1;
+        uint32_t tail = arArray->base.size - index - 1;
         if (tail < moved)
             moved = tail;
-        uint32_t source = array->base.size - moved;
-        array->base.MoveItems(Entries(array), index, source, moved, sizeof(void*));
-        --array->base.size;
+        uint32_t source = arArray->base.size - moved;
+        arArray->base.MoveItems(Entries(arArray), index, source, moved, sizeof(void*));
+        --arArray->base.size;
     }
     return index != ~0u;
 }
@@ -3109,12 +3109,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void bhkCharProxyController_operator_delete(void* block)
+void bhkCharProxyController_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_bhkCharProxyController_operator_delete
 
@@ -3161,14 +3161,14 @@ struct Counted {
 
 // Assigns a reference-counted object to the holder: a reference is taken on the new one (+0x18) and the old one's
 // counter (+0x10) is released, destroying it at zero. Returns the holder.
-Counted** NiPointer_bhkCharProxyController_operator_assign(Counted** holder, Counted* object)
+Counted** NiPointer_bhkCharProxyController_operator_assign(Counted** holder, Counted* apObject)
 {
     Counted* old = *holder;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->counter.refCount);
+    if (old != apObject) {
+        if (apObject) {
+            _InterlockedIncrement(&apObject->counter.refCount);
         }
-        *holder = object;
+        *holder = apObject;
         if (old) {
             Counter* counter = &old->counter;
             if (_InterlockedDecrement(&counter->refCount) == 0) {
@@ -3323,12 +3323,12 @@ struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::Add(BSTEventSinkBhkNonSupportContactEvent* const& item)
+uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::Add(BSTEventSinkBhkNonSupportContactEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBhkNonSupportContactEvent**>(data)[index]) BSTEventSinkBhkNonSupportContactEvent*(item);
+        new (&static_cast<BSTEventSinkBhkNonSupportContactEvent**>(data)[index]) BSTEventSinkBhkNonSupportContactEvent*(aValue);
     }
     return index;
 }
@@ -3362,7 +3362,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(SmallPointerArray* array, void* const& entry)
+uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(SmallPointerArray* array, void* const& aValue)
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
@@ -3370,7 +3370,7 @@ uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(Smal
     if (index != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
+        new (entries + index) void*(aValue);
     }
     return index;
 }
@@ -3397,12 +3397,12 @@ struct ScrapPointerArray : BSScrapArrayAllocator
 };
 
 // Appends a pointer and hands back its index.
-uint32_t BSTArray_hknpBody_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_hknpBody_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(value));
-    new (array->elements + index) void*(value);
+    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + index) void*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add
@@ -3442,12 +3442,12 @@ void BSTArray_ConstructItems_AddDynamicBodyContactCmd(AlignedHeapArrayParts* arr
 
 // src: reasoned name (BSTArray<T, A>::push_back, one instance of the template). Makes room for one 0x50-byte item
 // through the allocator functor and copies the value in; returns its index, or -1.
-uint32_t BSTArray_Add_AddDynamicBodyContactCmd(AlignedHeapArrayParts* array, const AddDynamicBodyContactCmd& value)
+uint32_t BSTArray_Add_AddDynamicBodyContactCmd(AlignedHeapArrayParts* array, const AddDynamicBodyContactCmd& aValue)
 {
     BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor allocator(&array->allocator);
     uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x50);
     if (index != 0xffffffff) {
-        BSTArray_ConstructItems_AddDynamicBodyContactCmd(array, index, 1, value);
+        BSTArray_ConstructItems_AddDynamicBodyContactCmd(array, index, 1, aValue);
     }
     return index;
 }
@@ -3583,13 +3583,13 @@ struct BSTArray : Allocator, BSTArrayBase {
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
 // src: PC_PDB_2019 0x141dc7690
 template <class T, class Allocator>
-uint32_t BSTArray<T, Allocator>::Add(const T& item)
+uint32_t BSTArray<T, Allocator>::Add(const T& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor functor(this);
     uint32_t index = BSTArrayBase::AddUninitialized(functor, currentCapacity, sizeof(T));
     if (index != (uint32_t)-1) {
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&static_cast<T*>(data)[index]) T(aValue);
     }
     return index;
 }
@@ -3771,16 +3771,16 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 160); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 160); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate
 
 // @f4 0x141dc7900
 namespace ns_BSTSmallArrayHeapAllocator_160_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
-void BSTSmallArrayHeapAllocator_160_Allocate(void* apArg1, void* apArg2, void* apArg3)
+void BSTSmallArrayHeapAllocator_160_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0xa0);
+    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0xa0);
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_160_Allocate
 
@@ -3828,12 +3828,12 @@ void bhkCharacterProxy::CheckSupport(const hkVector4f& arDirection, hknpCharacte
     world = nullptr;
 LABEL:
 
-    char collector[0x420];
-    bhkCharacterPointCollector_ctor(collector, *(unsigned int*)((char*)sub + 0x30), userData, self + 0x20);
+    char castCollector[0x420];
+    bhkCharacterPointCollector_ctor(castCollector, *(unsigned int*)((char*)sub + 0x30), userData, self + 0x20);
     *(void**)(self + 0x420) = userData;
-    hknpCharacterProxy_checkSupportWithCollector(sub, &arDirection, &arGround, collector);
+    hknpCharacterProxy_checkSupportWithCollector(sub, &arDirection, &arGround, castCollector);
     *(void**)(self + 0x420) = nullptr;
-    bhkCharacterPointCollector_dtor(collector);
+    bhkCharacterPointCollector_dtor(castCollector);
     if (world != nullptr) {
         if (state == 0) hknpBSWorld_unmarkForRead(world);
         else hknpBSWorld_unmarkForWrite(world);
@@ -3885,10 +3885,10 @@ struct SmallArray {
     BSTArrayBase              base;       // A8
 };
 
-void SmallArray::BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -4077,9 +4077,9 @@ struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBhkNonSupportContactEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBhkNonSupportContactEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_bhkNonSupportContactEvent
 
@@ -4109,9 +4109,9 @@ struct BhkCharProxyControllerPtrArraySmall160 : BSTSmallArrayHeapAllocator<160>,
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BhkCharProxyControllerPtrArraySmall160::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BhkCharProxyControllerPtrArraySmall160::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(GetData(), destIndex, srcIndex, count, sizeof(BhkCharProxyController*));
+    BSTArrayBase::MoveItems(GetData(), aiDestIndex, aiSrcIndex, aiCount, sizeof(BhkCharProxyController*));
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_MoveItems
 
@@ -4225,7 +4225,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4239,7 +4239,7 @@ void Unknown::BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const UnknownEve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4367,7 +4367,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_bhkNonSupportContactEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_bhkNonSupportContactEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4381,7 +4381,7 @@ void Unknown::BSTEventSource_bhkNonSupportContactEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -4453,16 +4453,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -4471,18 +4471,18 @@ void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(RegistrationLists* li
 
 // @f4 0x141dc8640
 namespace ns_BSTArray_RemoveFast_bhkNonSupportContactEvent {
-void BSTArray_RemoveFast_bhkNonSupportContactEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_bhkNonSupportContactEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkNonSupportContactEvent
 
@@ -4503,15 +4503,15 @@ public:
     BSTArrayBase base;          // 0xa8
 };
 
-void SmallArray::BSTArray_RemoveFast_bhkCharProxyController(uint32_t index, uint32_t removeCount)
+void SmallArray::BSTArray_RemoveFast_bhkCharProxyController(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t count = removeCount;
-    uint32_t tail = base.size - index - removeCount;
+    uint32_t count = aiHowMany;
+    uint32_t tail = base.size - aiIndex - aiHowMany;
     if (tail < count) count = tail;
     uint32_t newEnd = base.size - count;
     void* data = (flags & 0x80000000) ? inlineData : heapData;
-    base.MoveItems(data, index, newEnd, count, 8);
-    base.size -= removeCount;
+    base.MoveItems(data, aiIndex, newEnd, count, 8);
+    base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkCharProxyController
 
@@ -4529,11 +4529,11 @@ struct HknpBodyPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void HknpBodyPtrArrayScrap::SetAllocSize(uint32_t newSize)
+void HknpBodyPtrArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, sizeof(HknpBody*));
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(HknpBody*));
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_SetAllocSize
 
@@ -4561,7 +4561,7 @@ void hknpBSWorld_markForWrite(void*);
 void hknpBSWorld_unmarkForWrite(void*);
 void hknpBSWorld_unmarkForRead(void*);
 
-void bhkCharacterProxy::SetPosition(const __m128* pos)
+void bhkCharacterProxy::SetPosition(const __m128* arPos)
 {
     Node* n = node;
     if (n) {
@@ -4574,7 +4574,7 @@ void bhkCharacterProxy::SetPosition(const __m128* pos)
             lock = 0;
             mode = 2;
         }
-        n->position = *pos;
+        n->position = *arPos;
         if (n->lock)
             hknpCharacterProxyInternals_updatePhantom(hknpCharacterProxy_getInternals(n));
         node->velocity = _mm_setzero_ps();
@@ -4734,15 +4734,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_bhkNonSupportContactEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4750,18 +4750,18 @@ void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_bhkNonSupportContactEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();
@@ -4942,10 +4942,10 @@ class hknpBSCharacterProxy;
 void* hknpCharacterProxy_getInternals(void* self);
 void hknpCharacterProxyInternals_createConstraintsFromManifold(void* obj, float value, void* arg);
 
-void hknpBSCharacterProxy_createConstraintsFromManifold(hknpBSCharacterProxy* self, float value, void* arg)
+void hknpBSCharacterProxy_createConstraintsFromManifold(hknpBSCharacterProxy* self, float timeTravelled, void* constraints)
 {
     void* obj = hknpCharacterProxy_getInternals(self);
-    hknpCharacterProxyInternals_createConstraintsFromManifold(obj, value, arg);
+    hknpCharacterProxyInternals_createConstraintsFromManifold(obj, timeTravelled, constraints);
 }
 }   // namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold
 
@@ -4997,9 +4997,9 @@ struct hknpBSCharacterProxy_setBodyId
     void set(int v);
 };
 
-void hknpBSCharacterProxy_setBodyId::set(int v)
+void hknpBSCharacterProxy_setBodyId::set(int aBodyId)
 {
-    value = v;
+    value = aBodyId;
 }
 }   // namespace ns_hknpBSCharacterProxy_setBodyId
 
@@ -5013,9 +5013,9 @@ struct hknpBSCharacterProxy_setCollisionFilterInfo
     void set(int v);
 };
 
-void hknpBSCharacterProxy_setCollisionFilterInfo::set(int v)
+void hknpBSCharacterProxy_setCollisionFilterInfo::set(int aiFilter)
 {
-    value = v;
+    value = aiFilter;
 }
 }   // namespace ns_hknpBSCharacterProxy_setCollisionFilterInfo
 
@@ -5120,9 +5120,9 @@ struct hknpBSCharacterProxy
     int m_maxCastIterations;
     void setMaxCastIterations(int value);
 };
-void hknpBSCharacterProxy::setMaxCastIterations(int value)
+void hknpBSCharacterProxy::setMaxCastIterations(int aiMaxCastIterations)
 {
-    m_maxCastIterations = value;
+    m_maxCastIterations = aiMaxCastIterations;
 }
 }   // namespace ns_hknpBSCharacterProxy_setMaxCastIterations
 
@@ -5212,9 +5212,9 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterProxy::setWorld(hknpBSWorld* apArg2)
+void hknpBSCharacterProxy::setWorld(hknpBSWorld* apWorld)
 {
-    if (m_world != apArg2)
+    if (m_world != apWorld)
     {
         if (m_world != 0)
         {
@@ -5227,10 +5227,10 @@ void hknpBSCharacterProxy::setWorld(hknpBSWorld* apArg2)
             }
             HkRemoveReference(value2);
         }
-        m_world = apArg2;
-        if (apArg2 != 0)
+        m_world = apWorld;
+        if (apWorld != 0)
         {
-            HkAddReference(apArg2);
+            HkAddReference(apWorld);
         }
     }
 }

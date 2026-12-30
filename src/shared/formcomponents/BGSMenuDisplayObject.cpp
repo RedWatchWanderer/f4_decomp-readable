@@ -73,9 +73,9 @@ public:
     TESBoundObject* menuDispObject;
 };
 
-void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent* copy)
+void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    BGSMenuDisplayObject* object = dynamic_cast<BGSMenuDisplayObject*>(copy);
+    BGSMenuDisplayObject* object = dynamic_cast<BGSMenuDisplayObject*>(apCopyFC);
     if (object)
         menuDispObject = object->menuDispObject;
 }
@@ -140,19 +140,19 @@ bool TESFormUtils_IsSpellForm(TESForm* form);
 
 // Reads the value from the form's source: the one at 0x30 for types 0x15 and 0x7b, the one at 0xe0 for other
 // forms that qualify.
-uint32_t BGSMenuDisplayObject_GetMenuDisplayObjectForForm(TESForm* form)
+uint32_t BGSMenuDisplayObject_GetMenuDisplayObjectForForm(TESForm* apForm)
 {
     ValueSource* source = 0;
-    if (form)
+    if (apForm)
     {
-        uint32_t type = form->formType;
+        uint32_t type = apForm->formType;
         if (type == 0x15 || type == 0x7b)
         {
-            source = &form->listSource;
+            source = &apForm->listSource;
         }
-        else if (TESFormUtils_IsSpellForm(form))
+        else if (TESFormUtils_IsSpellForm(apForm))
         {
-            source = &form->objectSource;
+            source = &apForm->objectSource;
         }
     }
     if (source)
@@ -169,15 +169,15 @@ namespace ns_BGSMenuDisplayObject_GetFormAsMenuDisplayObject {
 extern "C" bool TESFormUtils_IsSpellForm(TESForm* self);
 
 // Returns the attachment selected by the object's type.
-void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* self)
+void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* apForm)
 {
-    if (self != NULL) {
-        uint32_t type = self->cFormType;
+    if (apForm != NULL) {
+        uint32_t type = apForm->cFormType;
         if (type == 0x15 || type == 0x7b)
-            return (char*)self + 0x30;
+            return (char*)apForm + 0x30;
 
-        if (TESFormUtils_IsSpellForm(self))
-            return (char*)self + 0xe0;
+        if (TESFormUtils_IsSpellForm(apForm))
+            return (char*)apForm + 0xe0;
     }
 
     return NULL;
@@ -191,10 +191,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMenuDisplayObject_lambda_919e7761_operator_call(const uint32_t& key, void* const& item)
+bool BGSMenuDisplayObject_lambda_919e7761_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -221,9 +221,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSMenuDisplayObject_lambda_6ab2d663_operator_call(void* context, void* const& item)
+bool BGSMenuDisplayObject_lambda_6ab2d663_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_operator_call
@@ -235,9 +235,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl(void* const& item)
+bool BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl
@@ -249,10 +249,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMenuDisplayObject_lambda_17c98b57_operator_call(void* context, ManagedObject* const& object)
+bool BGSMenuDisplayObject_lambda_17c98b57_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);

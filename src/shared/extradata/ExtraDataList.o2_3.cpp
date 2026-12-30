@@ -190,13 +190,13 @@ struct FormIdSet
     void BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& id, void* insertionContext);
 };
 
-void FormIdSet::BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& id, void* insertionContext)
+void FormIdSet::BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& aKey, void* aValue)
 {
     uint32_t hashOutput;
-    BSCRC32_GenerateCRC_2(&hashOutput, id, 0);
+    BSCRC32_GenerateCRC_2(&hashOutput, aKey, 0);
     uint32_t hash = hashOutput;
-    bool inserted;
-    while (!BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, buckets, hash, id, insertionContext, &inserted))
+    bool functor;
+    while (!BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, buckets, hash, aKey, aValue, &functor))
         BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(this);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
@@ -244,7 +244,7 @@ struct ExtraEssentialProtected {
 };
 
 // Stores the incoming value into the object's field.
-void ExtraEssentialProtected::SetEssential(bool value) { Essential = value; }
+void ExtraEssentialProtected::SetEssential(bool aStatus) { Essential = aStatus; }
 }   // namespace ns_ExtraEssentialProtected_SetEssential
 
 // @f4 0x1400b5e20
@@ -257,7 +257,7 @@ struct BSExtraData {
 };
 
 // Stores the incoming value into the object's field.
-void BSExtraData::SetExtraType(bool value) { cEtype = value; }
+void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30
@@ -336,9 +336,9 @@ struct Record
 };
 
 // src: reasoned - sets or clears flag bit zero according to the supplied Boolean.
-void SetFirstFlag(Record* record, bool enabled)
+void SetFirstFlag(Record* record, bool abVal)
 {
-    if (enabled)
+    if (abVal)
         record->flags |= 1;
     else
         record->flags &= 0xfe;
@@ -391,9 +391,9 @@ struct BGSLoadFormData {
     void SetLoadingPackageFromExtraData(bool set);
 };
 
-void BGSLoadFormData::SetLoadingPackageFromExtraData(bool set)
+void BGSLoadFormData::SetLoadingPackageFromExtraData(bool abValue)
 {
-    if (set)
+    if (abValue)
         usFlags |= 0x20;
     else
         usFlags &= (unsigned short)0xffdf;
@@ -409,7 +409,7 @@ struct BSPortal {
     void SetMultiBoundRoomLeft(BSMultiBoundRoom* v);
 };
 
-void BSPortal::SetMultiBoundRoomLeft(BSMultiBoundRoom* v) { m_value = v; }
+void BSPortal::SetMultiBoundRoomLeft(BSMultiBoundRoom* apRoom) { m_value = apRoom; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomLeft
 
 // @f4 0x1400b5f40
@@ -421,7 +421,7 @@ struct BSPortal {
     void SetMultiBoundRoomRight(BSMultiBoundRoom* v);
 };
 
-void BSPortal::SetMultiBoundRoomRight(BSMultiBoundRoom* v) { m_value = v; }
+void BSPortal::SetMultiBoundRoomRight(BSMultiBoundRoom* apRoom) { m_value = apRoom; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomRight
 
 // @f4 0x1400b5f50
@@ -447,7 +447,7 @@ struct BGSLoadFormData {
 };
 
 // Stores the incoming value into the object's field.
-void BGSLoadFormData::SetOldChangeFlags(int value) { iOldChangeFlags = value; }
+void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = aiChangeFlags; }
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70
@@ -482,9 +482,9 @@ struct Record
 };
 
 // src: reasoned - sets or clears flag bit one according to the supplied Boolean.
-void SetSecondFlag(Record* record, bool enabled)
+void SetSecondFlag(Record* record, bool abVal)
 {
-    if (enabled)
+    if (abVal)
         record->flags |= 2;
     else
         record->flags &= 0xfd;
@@ -500,9 +500,9 @@ struct Record
 };
 
 // src: reasoned - sets or clears flag bit two according to the supplied Boolean.
-void SetThirdFlag(Record* record, bool enabled)
+void SetThirdFlag(Record* record, bool abVal)
 {
-    if (enabled)
+    if (abVal)
         record->flags |= 4;
     else
         record->flags &= 0xfb;
@@ -589,24 +589,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -624,24 +624,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList(PointerArray* array, uint32_t count)
+bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -660,27 +660,27 @@ struct PointerSizedArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Sets the element count, growing the block first when needed; returns false when the allocation fails.
-bool PointerSizedArray::BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t newSize)
+bool PointerSizedArray::BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
     bool ok = true;
-    if (newSize == 0)
+    if (aiNewSize == 0)
     {
         if (data)
             size = 0;
     }
-    else if (newSize == size)
+    else if (aiNewSize == size)
     {
         ok = true;  // already the right size
     }
-    else if (newSize > capacity)
+    else if (aiNewSize > capacity)
     {
         if (capacity == 0)
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, 8);
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8);
         else
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8);
     }
     if (ok)
-        size = newSize;
+        size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetSize
@@ -786,34 +786,34 @@ inline void InitializeEntries(ArrayEntry* entry, uint32_t count)
     }
 }
 
-bool BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize(EntryArray* array, uint32_t count)
+bool BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize(EntryArray* array, uint32_t aiNewSize)
 {
     bool resized = true;
-    if (!count)
+    if (!aiNewSize)
     {
         if (array->data)
             array->count = 0;
     }
-    else if (count == array->count)
+    else if (aiNewSize == array->count)
         resized = true;
     else
     {
-        if (count > array->capacity)
+        if (aiNewSize > array->capacity)
         {
             if (!array->capacity)
-                resized = BSTArrayHeapAllocator_Allocate(array, count, sizeof(ArrayEntry));
+                resized = BSTArrayHeapAllocator_Allocate(array, aiNewSize, sizeof(ArrayEntry));
             else
-                resized = BSTArrayHeapAllocator_Reallocate(array, count, array->count, 0, 0, sizeof(ArrayEntry));
+                resized = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, array->count, 0, 0, sizeof(ArrayEntry));
             if (resized)
-                InitializeEntries(array->data + array->count, count - array->count);
+                InitializeEntries(array->data + array->count, aiNewSize - array->count);
         }
-        else if (count >= array->count)
+        else if (aiNewSize >= array->count)
         {
-            InitializeEntries(array->data + array->count, count - array->count);
+            InitializeEntries(array->data + array->count, aiNewSize - array->count);
         }
     }
     if (resized)
-        array->count = count;
+        array->count = aiNewSize;
     return resized;
 }
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize
@@ -833,24 +833,24 @@ struct ExtraGuardedRefData_GuardInfoArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool ExtraGuardedRefData_GuardInfoArray::SetSize(uint32_t newSize)
+bool ExtraGuardedRefData_GuardInfoArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 24  /* sizeof(ExtraGuardedRefData::GuardInfo) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(ExtraGuardedRefData::GuardInfo) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(ExtraGuardedRefData::GuardInfo) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(ExtraGuardedRefData::GuardInfo) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -976,33 +976,33 @@ static inline void FillLowest(float* e, uint32_t n)
     }
 }
 
-bool BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize(FloatArray_BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize* array, uint32_t newSize)
+bool BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize(FloatArray_BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->count.size = 0;
         }
     } else {
         uint32_t size = array->count.size;
-        if (newSize == size) {
+        if (aiNewSize == size) {
             ok = true;
         } else {
             uint32_t capacity = array->allocator.capacity;
-            if (newSize > capacity) {
+            if (aiNewSize > capacity) {
                 if (capacity == 0)
-                    ok = BSTArrayHeapAllocator_Allocate(array, newSize, 4);
+                    ok = BSTArrayHeapAllocator_Allocate(array, aiNewSize, 4);
                 else
-                    ok = BSTArrayHeapAllocator_Reallocate(array, newSize, size, 0, 0, 4);
+                    ok = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, 4);
                 if (ok)
-                    FillLowest(static_cast<float*>(array->allocator.data) + array->count.size, newSize - array->count.size);
-            } else if (newSize >= size) {
-                FillLowest(static_cast<float*>(array->allocator.data) + size, newSize - size);
+                    FillLowest(static_cast<float*>(array->allocator.data) + array->count.size, aiNewSize - array->count.size);
+            } else if (aiNewSize >= size) {
+                FillLowest(static_cast<float*>(array->allocator.data) + size, aiNewSize - size);
             }
         }
     }
     if (ok)
-        array->count.size = newSize;
+        array->count.size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize
@@ -1260,15 +1260,15 @@ struct Object
 
 extern void (*imp_memmove_s)(void*, uint64_t, const void*, uint64_t);
 
-void BSTBTreePolicy_ShiftRight_BSPointerHandle(Object* object, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BSPointerHandle(Object* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - first;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
     uint64_t bytes = (uint64_t)count * 4;
-    imp_memmove_s(object->unknown000 + first + 1, bytes, object->unknown000 + first, bytes);
+    imp_memmove_s(apNode->unknown000 + auiStart + 1, bytes, apNode->unknown000 + auiStart, bytes);
     uint64_t otherBytes = (uint64_t)count * 8;
-    imp_memmove_s(object->unknown028 + first + 1, otherBytes, object->unknown028 + first, otherBytes);
+    imp_memmove_s(apNode->unknown028 + auiStart + 1, otherBytes, apNode->unknown028 + auiStart, otherBytes);
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle
 
@@ -1363,12 +1363,12 @@ struct ExtraDataList  // src: reasoned
 	void* ExtraDataList_UnlinkExtra( uint8_t type );  // src: reasoned
 };
 
-void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t type )
+void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t acType )
 {
 	ScopedReadLock guard( &ExtraRWLock );
-	if ( extraData.HasType( type ) )
+	if ( extraData.HasType( acType ) )
 	{
-		return BaseExtraList_UnlinkExtra( &extraData, type );
+		return BaseExtraList_UnlinkExtra( &extraData, acType );
 	}
 	return nullptr;
 }

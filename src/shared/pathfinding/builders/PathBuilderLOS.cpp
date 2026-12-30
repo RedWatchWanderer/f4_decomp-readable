@@ -60,7 +60,7 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS(Cls* self, uint32_t count, uint32_t newSize)
+extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS(Cls* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->size);
@@ -68,10 +68,10 @@ extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_Path
     void* functor[2];
     functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor[1] = self;
-    uint32_t required = count > newSize ? count : newSize;
+    uint32_t required = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     bool ok = BSTArrayBase_InitialReserve(&self->size, functor, required, 0x18);
-    if (ok && newSize != 0) {
-        self->size = newSize;
+    if (ok && aiInitialSize != 0) {
+        self->size = aiInitialSize;
     }
     return self;
 }
@@ -205,16 +205,16 @@ struct PathTargetRef {
 int PathingRequestLOS_GetClassType() throw();
 bool PathBuilderLOS_BuildLOSPath(PathTargetRef*, StoredHeapFragment*) throw();
 
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, StoredHeapFragment* path) throw()
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, StoredHeapFragment* aspRetSolution) throw()
 {
     bool result;
     if (target->value && target->value->GetType() == PathingRequestLOS_GetClassType()) {
         PathTargetRef copy(*target);
-        result = PathBuilderLOS_BuildLOSPath(&copy, path);
+        result = PathBuilderLOS_BuildLOSPath(&copy, aspRetSolution);
     } else {
         result = false;
     }
-    path->~StoredHeapFragment();
+    aspRetSolution->~StoredHeapFragment();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS
@@ -277,10 +277,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve
 
@@ -297,10 +297,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 32);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve
 
@@ -316,13 +316,13 @@ public:
 };
 
 // Empties the array, allocates room for max(capacity, count) elements and, on success, sets the size to count.
-void LocalBSTArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t capacity, uint32_t count)
+void LocalBSTArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    if (BSTArrayBase_InitialReserve(this, functor, capacity > count ? capacity : count, 0x18) && count)
+    if (BSTArrayBase_InitialReserve(this, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x18) && aiInitialSize)
     {
-        size = count;
+        size = aiInitialSize;
     }
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup

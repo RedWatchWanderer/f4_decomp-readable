@@ -41,9 +41,9 @@ struct PackageList
     PackageList* listPackages_m_pkNext;
 };
 
-bool PackageList_HasPackage(PackageList* node, uint64_t value)
+bool PackageList_HasPackage(PackageList* node, uint64_t apPack)
 {
-    while (node != NULL && node->listPackages_m_item != value)
+    while (node != NULL && node->listPackages_m_item != apPack)
         node = node->listPackages_m_pkNext;
     return node != NULL;
 }
@@ -54,7 +54,7 @@ namespace ns_PackageList_AddPackage {
 class TESPackage;
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 struct PackageList{void* item;PackageList* next;PackageList(void* p):item(p),next(0){}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void PackageList_AddPackage(void*);};
-void PackageList::PackageList_AddPackage(void* value){if(!value)return;PackageList* last=this;while(last->next)last=last->next;if(last->item)last->next=new PackageList(value);else last->item=value;}
+void PackageList::PackageList_AddPackage(void* apPack){if(!apPack)return;PackageList* last=this;while(last->next)last=last->next;if(last->item)last->next=new PackageList(apPack);else last->item=apPack;}
 }   // namespace ns_PackageList_AddPackage
 
 // @f4 0x1407254d0
@@ -163,15 +163,15 @@ struct PackageList : PackageNode {
   void InsertPackageAt(TESPackage *, TESPackage *, bool);
 };
 // src: PDB, package-list insertion relative to an existing package.
-void PackageList::InsertPackageAt(TESPackage *package, TESPackage *anchor,
-                                  bool after) {
-  if (package && package != anchor) {
-    TESPackage *const inserted = package;
-    TESPackage *removed = package;
+void PackageList::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt,
+                                  bool abAfter) {
+  if (apPack && apPack != apInsertAt) {
+    TESPackage *const inserted = apPack;
+    TESPackage *removed = apPack;
     BSSimpleList_TESPackage_Remove(removed, 0, 0);
-    if (!anchor) {
-      if (after)
-        BSSimpleList_TESPackage_AddTail(package, 0, 0);
+    if (!apInsertAt) {
+      if (abAfter)
+        BSSimpleList_TESPackage_AddTail(apPack, 0, 0);
       else {
         PackageNode *head = this;
         if (head->value) {
@@ -189,10 +189,10 @@ void PackageList::InsertPackageAt(TESPackage *package, TESPackage *anchor,
       PackageNode *found = 0;
       for (PackageNode *node = this; node && node->value && !found;
            node = node->next)
-        if (node->value == anchor)
+        if (node->value == apInsertAt)
           found = node;
       if (found) {
-        if (after) {
+        if (abAfter) {
           if (found->next) {
             PackageNode *head = found->next;
             if (head->value) {
@@ -206,7 +206,7 @@ void PackageList::InsertPackageAt(TESPackage *package, TESPackage *anchor,
             }
             head->value = inserted;
           } else
-            found->BSSimpleList_TESPackage_AddTail(package, 0, 0);
+            found->BSSimpleList_TESPackage_AddTail(apPack, 0, 0);
         } else {
           {
             PackageNode *head = found;
@@ -433,14 +433,14 @@ struct PackageList {
     PackageList* listPackages_m_pkNext;
 };
 
-extern "C" void PackageList_Copy(PackageList* self, PackageList* node)
+extern "C" void PackageList_Copy(PackageList* self, PackageList* apPackList)
 {
     PackageList_FreePackageList(self);
-    if (node->listPackages_m_pkNext != nullptr || node->listPackages_m_item != nullptr) {
+    if (apPackList->listPackages_m_pkNext != nullptr || apPackList->listPackages_m_item != nullptr) {
         do {
-            PackageList_AddPackage(self, node->listPackages_m_item);
-            node = node->listPackages_m_pkNext;
-        } while (node != nullptr);
+            PackageList_AddPackage(self, apPackList->listPackages_m_item);
+            apPackList = apPackList->listPackages_m_pkNext;
+        } while (apPackList != nullptr);
     }
 }
 }   // namespace ns_PackageList_Copy
@@ -561,32 +561,32 @@ inline uint32_t PackageCheckFormID(const void* form)
 // Whether a package can be run: a missing package, a template package (procedure type 0x13), a combat override
 // package (type 4) or a quest-owned package (+0x70) is not, and the reason is written to the message, followed by
 // " on <reference name>" when a reference is given and a final ".".
-bool PackageList_GetIsValidPackage(TESPackage* package, BSString* message, TESForm* ref)
+bool PackageList_GetIsValidPackage(TESPackage* apPackage, BSString* arcReason, TESForm* apOwner)
 {
-    if (!package) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(message, "Package is null.", 0);
-    } else if (reinterpret_cast<const uint8_t*>(package)[0x24] == 0x13) {
-        const uint32_t formID = PackageCheckFormID(package);
-        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(message, "Template package '%s' (%08X) is invalid",
-                      reinterpret_cast<PackageCheckFormVirtuals58*>(package)->GetFormEditorID(), formID);
-    } else if (TESPackage_QInterruptOverrideType(package) == 4) {
-        const uint32_t formID = PackageCheckFormID(package);
-        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(message, "Combat override package '%s' (%08X) is invalid",
-                      reinterpret_cast<PackageCheckFormVirtuals58*>(package)->GetFormEditorID(), formID);
-    } else if (package->pOwnerQuest) {
-        const uint32_t formID = PackageCheckFormID(package);
-        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(message, "Quest owned package '%s' (%08X) is invalid",
-                      reinterpret_cast<PackageCheckFormVirtuals58*>(package)->GetFormEditorID(), formID);
+    if (!apPackage) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(arcReason, "Package is null.", 0);
+    } else if (reinterpret_cast<const uint8_t*>(apPackage)[0x24] == 0x13) {
+        const uint32_t formID = PackageCheckFormID(apPackage);
+        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arcReason, "Template package '%s' (%08X) is invalid",
+                      reinterpret_cast<PackageCheckFormVirtuals58*>(apPackage)->GetFormEditorID(), formID);
+    } else if (TESPackage_QInterruptOverrideType(apPackage) == 4) {
+        const uint32_t formID = PackageCheckFormID(apPackage);
+        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arcReason, "Combat override package '%s' (%08X) is invalid",
+                      reinterpret_cast<PackageCheckFormVirtuals58*>(apPackage)->GetFormEditorID(), formID);
+    } else if (apPackage->pOwnerQuest) {
+        const uint32_t formID = PackageCheckFormID(apPackage);
+        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arcReason, "Quest owned package '%s' (%08X) is invalid",
+                      reinterpret_cast<PackageCheckFormVirtuals58*>(apPackage)->GetFormEditorID(), formID);
     } else {
         return true;
     }
-    if (ref) {
-        char name[512];
-        ref->GetDisplayName(name, 0x200);
-        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(message, " on ");
-        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(message, name);
+    if (apOwner) {
+        char tempstring[512];
+        apOwner->GetDisplayName(tempstring, 0x200);
+        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arcReason, " on ");
+        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arcReason, tempstring);
     }
-    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(message, ".");
+    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arcReason, ".");
     return false;
 }
 }   // namespace ns_PackageList_GetIsValidPackage
@@ -612,7 +612,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140725df0
-void PackageList::VisitPackages(IPackageVisitor& visitor) const
+void PackageList::VisitPackages(IPackageVisitor& arVisitor) const
 {
     const BSSimpleList<TESPackage*>* node = &listPackages;
     TESPackage* package;
@@ -620,7 +620,7 @@ void PackageList::VisitPackages(IPackageVisitor& visitor) const
         if (!node || !(package = node->m_item))
             return;
         node = node->m_pkNext;
-    } while (visitor.Visit(package) == BSContainer::kContinue);
+    } while (arVisitor.Visit(package) == BSContainer::kContinue);
 }
 }   // namespace ns_PackageList_VisitPackages
 
@@ -735,7 +735,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -748,9 +748,9 @@ void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*c
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -785,7 +785,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_TESPackage_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -808,8 +808,8 @@ void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDelet
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_TESPackage_RemoveAll(second, 0);
@@ -823,8 +823,8 @@ void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDelet
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_TESPackage_RemoveAll(node, 0);
@@ -854,15 +854,15 @@ struct ClearListNode {
     ClearListNode* next;
 };
 
-void BSSimpleList_TESPackage_RemoveAll(ClearListNode* owner, void (*callback)(ClearListNode*, void*), void* context)
+void BSSimpleList_TESPackage_RemoveAll(ClearListNode* owner, void (*apDeallocateFn)(ClearListNode*, void*), void* apArg)
 {
     if (owner->next != nullptr) {
         ClearListNode* nextNode;
         do {
             nextNode = owner->next->next;
             owner->next->next = nullptr;
-            if (callback) {
-                callback(owner->next, context);
+            if (apDeallocateFn) {
+                apDeallocateFn(owner->next, apArg);
             } else if (ClearListNode* node = owner->next) {
                 BSSimpleList_TESPackage_RemoveAll(node, nullptr, nullptr);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -902,7 +902,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_TESPackage_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_TESPackage_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -911,9 +911,9 @@ void BSSimpleList_TESPackage_RemoveHead(ItemList* list, NodeCallback callback, v
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

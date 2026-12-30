@@ -48,15 +48,15 @@ struct Node_141cf9ad0 {
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* object, void** visitor)
+int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, void** visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf_141cf9ad0* leaf = object->IsGeometry()) {
+    if (apAVObject) {
+        if (Leaf_141cf9ad0* leaf = apAVObject->IsGeometry()) {
             if (leaf->target)
                 *(void**)((uint8_t*)leaf->target + 0x48) = *visitor;
         }
-        if (Node_141cf9ad0* node = object->unk20()) {
+        if (Node_141cf9ad0* node = apAVObject->unk20()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)

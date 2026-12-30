@@ -236,8 +236,8 @@ SPECIALMenu::SPECIALMenu(const UIMessage&)
     shaderFXObjects.push_back(pBackgroundBrackets_mc.get());
     SetUpButtonBar(*filterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
     SendHUDMessage_PushHudMode(HUDMode::QSpecialMode());
-    NiRect<float> viewport = { 0.05f, 0.95f, 0.05f, 0.95f };
-    SetViewportRect(viewport);
+    NiRect<float> renderArea = { 0.05f, 0.95f, 0.05f, 0.95f };
+    SetViewportRect(renderArea);
     LoadValidChars();
 }
 }   // namespace ns_SPECIALMenu_ctor
@@ -713,74 +713,74 @@ struct SPECIALMenu {
 };
 
 // src: STRING "$SpecialIntroText"
-void SPECIALMenu::InitMenu(Value* list) {
-    if (list->IsArray()) {
-        Value entry;
-        Value text;
-        BSString description;
+void SPECIALMenu::InitMenu(Value* arDataArray) {
+    if (arDataArray->IsArray()) {
+        Value newItemObj;
+        Value tempVal;
+        BSString cdesc;
 
         Scaleform_GFx_Value_operator_assign(intro);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = "$SpecialIntroText";
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = "$SpecialIntroText";
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x49]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x49] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x49]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x49] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x18]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x18] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x18]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x18] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x11]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x11] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x11]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x11] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x20]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x20] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x20]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x20] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x03]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x03] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x03]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x03] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
 
-        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
-        text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x28]);
-        entry.SetMember("text", text);
-        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x28] + 0x30, &description, 0);
-        text = description.c_str();
-        entry.SetMember("description", text);
-        list->PushBack(entry);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
+        tempVal = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x28]);
+        newItemObj.SetMember("text", tempVal);
+        TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x28] + 0x30, &cdesc, 0);
+        tempVal = cdesc.c_str();
+        newItemObj.SetMember("description", tempVal);
+        arDataArray->PushBack(newItemObj);
     }
 }
 }   // namespace ns_SPECIALMenu_InitMenu
@@ -1276,12 +1276,12 @@ public:
 
 // Allocates and constructs a SPECIALMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<SPECIALMenu, &g_pSPECIALMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<SPECIALMenu, &g_pSPECIALMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x118);  // sizeof(SPECIALMenu)
     if (memory) {
-        return static_cast<SPECIALMenu*>(memory)->SPECIALMenu_ctor(message);
+        return static_cast<SPECIALMenu*>(memory)->SPECIALMenu_ctor(arMessage);
     }
     return 0;
 }

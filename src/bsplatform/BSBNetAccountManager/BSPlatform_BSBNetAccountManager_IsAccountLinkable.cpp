@@ -62,11 +62,11 @@ public:
 // Dispatches IsAccountLinkable synchronously and flushes the platform request.
 // src: PC_PDB_2019 0x1425b3ba0
 BNetResult BSBNetAccountManager::IsAccountLinkable() {
-    BNetResult eRes = static_cast<BNetResult>(4);
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = IsAccountLinkableAsync(std::bind(&BSBNetAccountManager::IsAccountLinkableSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = IsAccountLinkableAsync(std::bind(&BSBNetAccountManager::IsAccountLinkableSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(6);
 }

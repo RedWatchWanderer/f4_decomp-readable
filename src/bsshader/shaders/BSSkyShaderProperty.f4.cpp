@@ -65,10 +65,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x14287c1b0
-void BSSkyShaderProperty::PostLinkObject(NiStream& stream)
+void BSSkyShaderProperty::PostLinkObject(NiStream& kStream)
 {
     AutoMemContext context(MC_UNK_5A, false, 0, 0);
-    NiObjectNET::PostLinkObject(stream);
+    NiObjectNET::PostLinkObject(kStream);
     if (BaseTextureName.QLength() != 0 && eSkyObjectType != 3) {
         BSShaderManager::GetTexture(BaseTextureName.QString(), true, spBaseTexture, false, true, false);
     }

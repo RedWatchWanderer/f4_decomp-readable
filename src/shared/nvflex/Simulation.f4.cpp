@@ -179,23 +179,23 @@ NiPoint3 Rotate(const Quaternion& arQuat, const NiPoint3& arVec)
 
 // src: PC_PDB_2019 0x14026bb10
 bool Simulation::addRigid(
-    TESObjectCELL* apCell,
-    const NiPoint3& arPosition,
-    const NiPoint3& arVelocity,
+    TESObjectCELL* cell,
+    const NiPoint3& pos,
+    const NiPoint3& vel,
     const NiPoint3&,
     DebrisTemplate* apDebris)
 {
-    NiPoint3 kToPlayer = arPosition - pPlayer->GetLastKnownGoodPosition();
+    NiPoint3 kToPlayer = pos - pPlayer->GetLastKnownGoodPosition();
     if (kToPlayer.Dot(kToPlayer) > killRadius * killRadius) {
         return false;
     }
 
     if (numActive + apDebris->asset->mNumParticles < maxParticles) {
-        Instance kInstance;
-        kInstance.particleOffset = numActive;
-        kInstance.group = groupCounter++;
+        Instance inst;
+        inst.particleOffset = numActive;
+        inst.group = groupCounter++;
 
-        Quaternion kQuat = RandomQRotation();
+        Quaternion randomRot = RandomQRotation();
         NiPoint3 kOmega = NiPoint3(
             BSRandom::FloatNeg1To1(),
             BSRandom::FloatNeg1To1(),
@@ -205,40 +205,40 @@ bool Simulation::addRigid(
             float fX = apDebris->asset->mParticles[i * 4 + 0];
             float fY = apDebris->asset->mParticles[i * 4 + 1];
             float fZ = apDebris->asset->mParticles[i * 4 + 2];
-            NiPoint3 kRotated = Rotate(kQuat, NiPoint3(fX, fY, fZ));
-            NiPoint3 kVel = arVelocity + kOmega.Cross(kRotated);
-            NiPoint3 kWorldPos = arPosition + kRotated;
+            NiPoint3 rotatedPos = Rotate(randomRot, NiPoint3(fX, fY, fZ));
+            NiPoint3 worldVel = vel + kOmega.Cross(rotatedPos);
+            NiPoint3 worldPos = pos + rotatedPos;
 
             NiPoint4 kPos;
-            kPos.Set(kWorldPos.x, kWorldPos.y, kWorldPos.z, 1.0f);
+            kPos.Set(worldPos.x, worldPos.y, worldPos.z, 1.0f);
             positions[numActive + i] = kPos;
-            velocities[numActive + i] = kVel;
-            phases[numActive + i] = kInstance.group;
+            velocities[numActive + i] = worldVel;
+            phases[numActive + i] = inst.group;
 
             expandPredictedAabb(
                 *simLower,
                 *simUpper,
                 parameters.mRadius,
-                kWorldPos,
-                kVel,
+                worldPos,
+                worldVel,
                 maxTimeStep);
         }
 
-        kInstance.translation = arPosition;
-        kInstance.lifetime = apDebris->lifetime;
-        kInstance.rotation = kQuat;
+        inst.translation = pos;
+        inst.lifetime = apDebris->lifetime;
+        inst.rotation = randomRot;
         numActive += apDebris->asset->mNumParticles;
-        kInstance.sleepCounter = 0;
-        kInstance.debris = apDebris;
+        inst.sleepCounter = 0;
+        inst.debris = apDebris;
 
-        NiQuaternion kNiQuat(kQuat.w, kQuat.x, kQuat.y, kQuat.z);
-        kInstance.node = renderer->AddDebris(
-            apCell,
-            arPosition,
-            kNiQuat,
+        NiQuaternion rot(randomRot.w, randomRot.x, randomRot.y, randomRot.z);
+        inst.node = renderer->AddDebris(
+            cell,
+            pos,
+            rot,
             *apDebris);
 
-        instances.Add(kInstance);
+        instances.Add(inst);
         return true;
     }
 

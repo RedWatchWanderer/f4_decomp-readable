@@ -57,24 +57,24 @@ extern unsigned int NiColorA_BLACK_b;
 extern unsigned int NiColorA_BLACK_a;
 void BGSPrimitive_CreateAbstract(unsigned int, void*, void*);
 
-void BGSPrimitive_Copy(const BGSPrimitive* apThis)
+void BGSPrimitive_Copy(const BGSPrimitive* apCopy)
 {
-	Localm28 kLocalm28;
-	Localm18 kLocalm18;
-	float v0 = apThis->Radii_x;
-	float f102 = apThis->Radii_y;
-	kLocalm18.u0 = NiColorA_BLACK;
+	Localm28 rad;
+	Localm18 color;
+	float v0 = apCopy->Radii_x;
+	float f102 = apCopy->Radii_y;
+	color.u0 = NiColorA_BLACK;
 	unsigned int v2 = NiColorA_BLACK_g;
-	kLocalm28.f0 = v0;
-	float f142 = apThis->Radii_z;
-	kLocalm28.f4 = f102;
-	unsigned int v4 = apThis->eType;
-	kLocalm18.u4 = v2;
+	rad.f0 = v0;
+	float f142 = apCopy->Radii_z;
+	rad.f4 = f102;
+	unsigned int v4 = apCopy->eType;
+	color.u4 = v2;
 	unsigned int v5 = NiColorA_BLACK_b;
-	kLocalm28.f8 = f142;
-	kLocalm18.u8 = v5;
-	kLocalm18.uc = NiColorA_BLACK_a;
-	BGSPrimitive_CreateAbstract(v4, &kLocalm28, &kLocalm18);
+	rad.f8 = f142;
+	color.u8 = v5;
+	color.uc = NiColorA_BLACK_a;
+	BGSPrimitive_CreateAbstract(v4, &rad, &color);
 }
 }   // namespace ns_BGSPrimitive_Copy
 
@@ -249,9 +249,9 @@ public:
     void BGSPrimitivePlane_SetColor(const NiColorA& color);
 };
 
-void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& color)
+void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
 {
-    BGSPrimitive_Color = color;
+    BGSPrimitive_Color = aColor;
 }
 }   // namespace ns_BGSPrimitivePlane_SetColor
 
@@ -333,9 +333,9 @@ public:
     void BGSPrimitiveBox_SetColor(const NiColorA& color);
 };
 
-void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& color)
+void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& aColor)
 {
-    BGSPrimitive_Color = color;
+    BGSPrimitive_Color = aColor;
 }
 }   // namespace ns_BGSPrimitiveBox_SetColor
 
@@ -459,9 +459,9 @@ public:
 };
 
 // True when the local point lies strictly inside the sphere.
-bool BGSPrimitiveSphere::IsInside(const NiPoint3& point) const
+bool BGSPrimitiveSphere::IsInside(const NiPoint3& aPoint) const
 {
-    return radius * radius > point.SquaredLength();
+    return radius * radius > aPoint.SquaredLength();
 }
 }   // namespace ns_BGSPrimitiveSphere_IsInside
 
@@ -682,12 +682,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSOcclusionShape_operator_delete(void* block)
+void BSOcclusionShape_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BSOcclusionShape_operator_delete
 

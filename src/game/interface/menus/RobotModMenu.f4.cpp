@@ -138,10 +138,10 @@ struct EntryVisitor
 
 int RobotModMenu_lambda_b2d2a9ef_operator_call(EntryVisitor* visitor, MenuEntry entry);
 
-void RobotModMenu_FillModSlotList(RobotModMenu* menu, Value* object)
+void RobotModMenu_FillModSlotList(RobotModMenu* menu, Value* arModList)
 {
     Value entryList;
-    if (!object->IsUndefined() && object->GetMember("entryList", &entryList)) {
+    if (!arModList->IsUndefined() && arModList->GetMember("entryList", &entryList)) {
         entryList.ClearElements();
         {
             EntryVisitor visitor;
@@ -155,10 +155,10 @@ void RobotModMenu_FillModSlotList(RobotModMenu* menu, Value* object)
             }
         }
         Value filterer;
-        object->GetMember("filterer", &filterer);
+        arModList->GetMember("filterer", &filterer);
         filterer.SetMember("itemFilter", 1);
-        object->SetMember("entryList", entryList);
-        object->SetMember("entryListCount", (int32_t)entryList.GetArraySize());
+        arModList->SetMember("entryList", entryList);
+        arModList->SetMember("entryListCount", (int32_t)entryList.GetArraySize());
     }
 }
 }   // namespace ns_RobotModMenu_FillModSlotList
@@ -1319,13 +1319,13 @@ void RobotModMenu::UpdateModSlotList()
             FindMiscItemComponents(object);
         } else if (sprobot.object) {
             FindWeaponMods(object, ModSlotList);
-            Scaleform::GFx::Value weapIndex;
-            Scaleform::GFx::Value currentSlotObjectIndex(uiSlotObjectIndex);
-            if (ModSlotList.GetMember(str_selectedIndex, &weapIndex) && weapIndex.IsInt() && weapIndex.GetInt() == -1) {
-                currentSlotObjectIndex = Scaleform::GFx::Value(0u);
-                ModSlotList.SetMember(str_selectedIndex, currentSlotObjectIndex);
+            Scaleform::GFx::Value currentSlotObjectIndex;
+            Scaleform::GFx::Value weapIndex(uiSlotObjectIndex);
+            if (ModSlotList.GetMember(str_selectedIndex, &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
+                weapIndex = Scaleform::GFx::Value(0u);
+                ModSlotList.SetMember(str_selectedIndex, weapIndex);
             }
-            ModSlotList.Invoke(str_RequestUpdate, 0, &currentSlotObjectIndex, 1);
+            ModSlotList.Invoke(str_RequestUpdate, 0, &weapIndex, 1);
         }
         if (uiSlotObjectIndex > SlotObjects.size) {
             uiSlotObjectIndex = 0;
@@ -2148,9 +2148,9 @@ protected:
 // src: PC_PDB_2019 0x140bac660
 NiAVObject* RobotModMenu::GetCurrent3D() const
 {
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRobot(BuildABot::QBuildRobot());
-    if (spRobot) {
-        return spRobot->Get3D();
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sprobot(BuildABot::QBuildRobot());
+    if (sprobot) {
+        return sprobot->Get3D();
     }
     return nullptr;
 }
@@ -3360,11 +3360,11 @@ void RobotModMenu::onUpdateItemCard()
             pUIMovie->CreateArray(&infoObj);
 
         if (infoObj.GetType() != Value::Null) {
-            const RobotInstanceData* currentData[2];
+            const RobotInstanceData* pcurrentData[2];
             const RobotInstanceData* installed =
                 reinterpret_cast<const RobotInstanceData*>(sprobot->GetExtraList().GetInstanceData());
-            currentData[1] = BuildABot_spOriginalInstanceData;
-            currentData[0] = installed;
+            pcurrentData[1] = BuildABot_spOriginalInstanceData;
+            pcurrentData[0] = installed;
             WeaponArray weapons[2];
             ResistArray damageValuesPerType[2];
             ResistArray compareResistInfo;
@@ -3397,9 +3397,9 @@ void RobotModMenu::onUpdateItemCard()
 
             for (unsigned compareIdx = 0; compareIdx < 2; ++compareIdx) {
                 unsigned weaponCount;
-                if (currentData[compareIdx]) {
+                if (pcurrentData[compareIdx]) {
                     weaponCount = 0;
-                    if (BSTArray<TESBoundObject*>* inventory = currentData[compareIdx]->GetForcedInventory()) {
+                    if (BSTArray<TESBoundObject*>* inventory = pcurrentData[compareIdx]->GetForcedInventory()) {
                         const CollectWeapons collect = {&weapons, &compareIdx, &weaponCount, &damageValuesPerType};
                         for (TESBoundObject* item : *inventory)
                             if (RobotModMenu_lambda_69949924_operator_call(&collect, item) != 1)
@@ -3430,7 +3430,7 @@ void RobotModMenu::onUpdateItemCard()
                 for (; damage != end; ++damage)
                     damageTotal += (*damage).Second;
             }
-            for (const ResistValue& damage : damageValuesPerType[currentData[1] != nullptr])
+            for (const ResistValue& damage : damageValuesPerType[pcurrentData[1] != nullptr])
                 comparisonDamage += damage.Second;
 
             for (unsigned index = 0; index < damageValuesPerType[0].size; ++index) {
@@ -3460,7 +3460,7 @@ void RobotModMenu::onUpdateItemCard()
             float resistanceTotal = 0.0f;
             const unsigned resistanceCount = compareResistInfo.size;
             ResistValue* resistanceBuffer = static_cast<ResistValue*>(compareResistInfo.QBuffer());
-            if (currentData[1]) {
+            if (pcurrentData[1]) {
                 ResistValue* resistanceStart = resistanceBuffer;
                 if (!resistanceCount)
                     resistanceStart = nullptr;
@@ -5085,12 +5085,12 @@ inline const char* DisplayName(SlotItem* item)
 
 int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
 {
-    Value entry;
-    Scaleform_GFx_Movie_CreateObject(ctx->owner->movie, &entry, 0, 0, 0);
+    Value obj;
+    Scaleform_GFx_Movie_CreateObject(ctx->owner->movie, &obj, 0, 0, 0);
     bool handled = false;
     Value slotName(BGSKeyword_GetDisplayName(item->object));
-    entry.SetMember("slotName", slotName);
-    entry.SetMember("enabled", true);
+    obj.SetMember("slotName", slotName);
+    obj.SetMember("enabled", true);
     uint8_t group;
     {
         PipboyObject* slots = &ctx->owner->slots;
@@ -5106,7 +5106,7 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
     }
     void* source = ctx->owner->vtbl->GetSource(ctx->owner);
     if (source) {
-        SlotVisit visit = { item, &group, ctx, &entry, ctx->list, &handled };
+        SlotVisit visit = { item, &group, ctx, &obj, ctx->list, &handled };
         bool stop = false;
         SlotVisitRef ref = { &stop, &visit };
         SlotVisitRef* visitor = &ref;
@@ -5115,12 +5115,12 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
     if (!handled && BGSKeyword_GetDisplayName(item->object)) {
         EmptyText_BSFixedString_ctor text;
         GetPrefixForKeywordAndIndex(item->object, group, &text, true);
-        char buffer[0x104];
-        memset(buffer, 0, 0x104);
-        FormatTextBuffer(buffer, 0x104, "%s%s%s", BSFixedString_QString(&text), BSFixedString_QLength(&text) == 0 ? str_empty : str_empty_11, DisplayName(item));
-        entry.SetMember("filterFlag", RobotModMenu_ShouldShowModSlot_uchar(ctx->owner, item->object, group) ? 1 : 2);
-        entry.SetMember("text", buffer);
-        ctx->list->PushBack(entry);
+        char ptemp[0x104];
+        memset(ptemp, 0, 0x104);
+        FormatTextBuffer(ptemp, 0x104, "%s%s%s", BSFixedString_QString(&text), BSFixedString_QLength(&text) == 0 ? str_empty : str_empty_11, DisplayName(item));
+        obj.SetMember("filterFlag", RobotModMenu_ShouldShowModSlot_uchar(ctx->owner, item->object, group) ? 1 : 2);
+        obj.SetMember("text", ptemp);
+        ctx->list->PushBack(obj);
     }
     return 1;
 }
@@ -5304,41 +5304,41 @@ struct PerkVisitor
     int RobotModMenu_lambda_3e9a314c_operator_call(Perk* perk, uint8_t filterKind, uint8_t rank);
 };
 
-int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* perk, uint8_t filterKind, uint8_t rank)
+int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t aIdx, uint8_t acRank)
 {
-    if (BGSKeyword_GetTypedKeywordByIndex(2, perk->kindId) == owner->kind && !(bool)((perk->flags >> 7) & 1)) {
-        NameComponent* fullName = &perk->fullName;
+    if (BGSKeyword_GetTypedKeywordByIndex(2, arMod->kindId) == owner->kind && !(bool)((arMod->flags >> 7) & 1)) {
+        NameComponent* fullName = &arMod->fullName;
         const char* name = fullName->GetName();
-        if (name && *name && *filter == filterKind) {
+        if (name && *name && *filter == aIdx) {
             bool last = true;
             FormArray* forms = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->forms;
             for (LinkedForm* form : *forms) {
-                if (form && form->formType == 0x8f && !(bool)((form->flags >> 5) & 1) && form->perk == perk)
+                if (form && form->formType == 0x8f && !(bool)((form->flags >> 5) & 1) && form->perk == arMod)
                     last = form->next != 0;
             }
 
-            BSFixedString text;
-            BSFixedString_ctor(&text);
-            GetPrefixForKeywordAndIndex(BGSKeyword_GetTypedKeywordByIndex(2, perk->kindId), filterKind, &text, 0);
-            char buffer[0x104];
-            memset(buffer, 0, sizeof(buffer));
-            if (last && rank > 1) {
-                bool empty = BSFixedString_QLength(&text) == 0;
-                const char* prefix = BSFixedString_QString(&text);
-                const char* rankText = BGSMod_Attachment_Mod_GetRankSuffix(rank);
-                FormatTextBuffer(buffer, 0x104, "%s%s%s %s", prefix, empty ? str_empty : str_empty_11, fullName->GetName(), rankText);
+            BSFixedString keyIdxPrefix;
+            BSFixedString_ctor(&keyIdxPrefix);
+            GetPrefixForKeywordAndIndex(BGSKeyword_GetTypedKeywordByIndex(2, arMod->kindId), aIdx, &keyIdxPrefix, 0);
+            char ptemp[0x104];
+            memset(ptemp, 0, sizeof(ptemp));
+            if (last && acRank > 1) {
+                bool empty = BSFixedString_QLength(&keyIdxPrefix) == 0;
+                const char* prefix = BSFixedString_QString(&keyIdxPrefix);
+                const char* rankText = BGSMod_Attachment_Mod_GetRankSuffix(acRank);
+                FormatTextBuffer(ptemp, 0x104, "%s%s%s %s", prefix, empty ? str_empty : str_empty_11, fullName->GetName(), rankText);
             } else {
-                bool empty = BSFixedString_QLength(&text) == 0;
-                const char* prefix = BSFixedString_QString(&text);
-                FormatTextBuffer(buffer, 0x104, "%s%s%s", prefix, empty ? str_empty : str_empty_11, fullName->GetName());
+                bool empty = BSFixedString_QLength(&keyIdxPrefix) == 0;
+                const char* prefix = BSFixedString_QString(&keyIdxPrefix);
+                FormatTextBuffer(ptemp, 0x104, "%s%s%s", prefix, empty ? str_empty : str_empty_11, fullName->GetName());
             }
 
-            GFxValue value;
-            (*menu)->movie->UIUtils_CreateManagedString(&value, buffer);
-            entry->SetMember("text", value);
+            GFxValue str;
+            (*menu)->movie->UIUtils_CreateManagedString(&str, ptemp);
+            entry->SetMember("text", str);
             entry->SetMember("noScroll", GFxValue(true));
-            entry->SetMember("rank", GFxValue((uint32_t)rank));
-            value.SetUndefined();
+            entry->SetMember("rank", GFxValue((uint32_t)acRank));
+            str.SetUndefined();
             entry->SetMember("filterFlag", GFxValue(RobotModMenu_ShouldShowModSlot_uchar(*menu, owner->kind, *filter) ? 1 : 2));
             list->PushBack(*entry);
             *added = true;
@@ -5636,12 +5636,12 @@ public:
 };
 
 // Visits every effect of a magic item with an object instance of the item.
-uint32_t MagicItemVisitor::RobotModMenu_lambda_8dff298f_operator_call(MagicItem* apItem) {
-    BGSObjectInstance kInstance(reinterpret_cast<TESForm*>(apItem), 0);
-    BGSObjectInstance kNone(0, 0);
-    if (apItem) {
-        EffectVisitor kVisitor = { &kInstance, &kNone, uiData0, uiData8 };
-        for (EffectItem* pEffect : apItem->listOfEffects) {
+uint32_t MagicItemVisitor::RobotModMenu_lambda_8dff298f_operator_call(MagicItem* apEnch) {
+    BGSObjectInstance enchantment(reinterpret_cast<TESForm*>(apEnch), 0);
+    BGSObjectInstance unknownTarget(0, 0);
+    if (apEnch) {
+        EffectVisitor kVisitor = { &enchantment, &unknownTarget, uiData0, uiData8 };
+        for (EffectItem* pEffect : apEnch->listOfEffects) {
             if (kVisitor.RobotModMenu_lambda_d99ea263_operator_call(pEffect) != 1)
                 break;
         }
@@ -5692,17 +5692,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_95d881d9(manager, &pair);
         }
     }
@@ -5843,12 +5843,12 @@ public:
 
 // Allocates and constructs a RobotModMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<RobotModMenu, &g_pRobotModMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<RobotModMenu, &g_pRobotModMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x870);  // sizeof(RobotModMenu)
     if (memory) {
-        return static_cast<RobotModMenu*>(memory)->RobotModMenu_ctor(message);
+        return static_cast<RobotModMenu*>(memory)->RobotModMenu_ctor(arMessage);
     }
     return 0;
 }

@@ -672,19 +672,19 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
   switch (static_cast<uint32_t>(reinterpret_cast<uint64_t>(params.pUserData))) {
     case 0:
       if (params.ArgCount == 1) {
-        Scaleform::GFx::Value list(params.pArgs[0]);
-        list.ClearElements();
-        int iCount = 0;
-        nsWS_Caravan::ForEachValidWorkshop(CurrData, lambda_830a8caa0c7b4d97ea59150812389743(this, iCount, list));
-        params.pRetVal->SetInt(iCount);
+        Scaleform::GFx::Value entryList(params.pArgs[0]);
+        entryList.ClearElements();
+        int highlightIdx = 0;
+        nsWS_Caravan::ForEachValidWorkshop(CurrData, lambda_830a8caa0c7b4d97ea59150812389743(this, highlightIdx, entryList));
+        params.pRetVal->SetInt(highlightIdx);
       }
       break;
     case 1:
       if (params.ArgCount == 1) {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spActor;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CurrData.hActor, spActor);
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spscriptRef;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CurrData.hActor, spscriptRef);
         BGSLocation* pLocation = static_cast<BGSLocation*>(TESForm::GetFormByNumericID(params.pArgs[0].GetUInt()));
-        TESObjectREFR_Events::SendWNPCTransferEvent(spActor, pLocation, CurrData.pKeyword);
+        TESObjectREFR_Events::SendWNPCTransferEvent(spscriptRef, pLocation, CurrData.pKeyword);
         BSScript::IVirtualMachine* pVM = CurrData.pVM.get();
         if (pVM) {
           pVM->ReturnLatentValue(CurrData.uiStackID, ToVariable(pLocation, pVM));
@@ -793,8 +793,8 @@ private:
     BSGFxShaderFXTarget_ctor_Scaleform_Value_ fourthDisplay;
 };
 
-FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& parent)
-    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(parent),
+FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& arMenuObj)
+    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(arMenuObj),
       firstDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_BracketContainer_mc)),
       secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_CaravanList_mc)),
       thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_ConfirmMessage_tf)),
@@ -1477,12 +1477,12 @@ public:
 
 // Allocates and constructs a Workshop_CaravanMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<Workshop_CaravanMenu, &g_pWorkshop_CaravanMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<Workshop_CaravanMenu, &g_pWorkshop_CaravanMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x148);  // sizeof(Workshop_CaravanMenu)
     if (memory) {
-        return static_cast<Workshop_CaravanMenu*>(memory)->Workshop_CaravanMenu_ctor(message);
+        return static_cast<Workshop_CaravanMenu*>(memory)->Workshop_CaravanMenu_ctor(arMessage);
     }
     return 0;
 }

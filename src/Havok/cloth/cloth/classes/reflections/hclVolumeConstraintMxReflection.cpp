@@ -47,9 +47,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclVolumeConstraintMx(Object* apArg1)
+void cleanupLoadedObjecthclVolumeConstraintMx(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMx
 
@@ -297,12 +297,12 @@ struct ArrayStorage
     int capacity;
 };
 
-void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *allocator)
+void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *alloc)
 {
     int capacity = array->capacity;
     array->size = 0;
     if (capacity >= 0) {
-        allocator->Free(array->data, (capacity & 0x3fffffff) * 0x160);
+        alloc->Free(array->data, (capacity & 0x3fffffff) * 0x160);
     }
     array->data = 0;
     array->capacity = (int)0x80000000;
@@ -326,10 +326,10 @@ struct Array {
     void hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplySingleData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplySingleData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -368,12 +368,12 @@ public:
     int32_t _capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
     {
-        allocator.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
+        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }
@@ -405,11 +405,11 @@ struct Array
     void hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameSingleData));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameSingleData));
     data = 0;
     capacity = 0x80000000;
 }

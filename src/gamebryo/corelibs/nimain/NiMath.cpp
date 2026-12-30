@@ -6,26 +6,26 @@
 extern float NI_HALF_PI_NiMath;
 
 // A polynomial arc tangent of y/x, placed in the quadrant given by the signs of x and y.
-float NiFastATan2(float x, float y)
+float NiFastATan2(float fY, float fX)
 {
-    if (y == 0.0f && x == 0.0f) {
+    if (fX == 0.0f && fY == 0.0f) {
         return 0.0f;
     }
     float base = 0.0f;
     float ratio;
-    if (fabsf(x) > fabsf(y)) {
-        ratio = y / x;
+    if (fabsf(fY) > fabsf(fX)) {
+        ratio = fX / fY;
         if (ratio > 0.0f) {
             base = NI_HALF_PI_NiMath;
         } else if (ratio < 0.0f) {
             base = -NI_HALF_PI_NiMath;
         } else {
-            return x > 0.0f ? NI_HALF_PI_NiMath : -NI_HALF_PI_NiMath;
+            return fY > 0.0f ? NI_HALF_PI_NiMath : -NI_HALF_PI_NiMath;
         }
     } else {
-        ratio = x / y;
+        ratio = fY / fX;
         if (ratio == 0.0f) {
-            return y > 0.0f ? 0.0f : 3.14159274f;
+            return fX > 0.0f ? 0.0f : 3.14159274f;
         }
     }
     float square = ratio * ratio;
@@ -33,10 +33,10 @@ float NiFastATan2(float x, float y)
     if (base != 0.0f) {
         result = base - result;
     }
-    if (x < 0.0f && y < 0.0f) {
+    if (fY < 0.0f && fX < 0.0f) {
         result += -3.14159274f;
     }
-    if (x > 0.0f && y < 0.0f) {
+    if (fY > 0.0f && fX < 0.0f) {
         result += 3.14159274f;
     }
     return result;

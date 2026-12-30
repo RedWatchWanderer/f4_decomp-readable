@@ -1079,12 +1079,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x14012fcf0
-bool TESFile::AddMasters(BSSimpleList<TESFile*>* apMasterFiles)
+bool TESFile::AddMasters(BSSimpleList<TESFile*>* apFileList)
 {
     TlsScopeGuard tlsGuard(0x61);
     bool bAdded = false;
-    if (apMasterFiles) {
-        BSSimpleList<TESFile*>* pNode = apMasterFiles;
+    if (apFileList) {
+        BSSimpleList<TESFile*>* pNode = apFileList;
         do {
             if (!pNode->m_pkNext && !pNode->m_item) {
                 break;
@@ -1281,14 +1281,14 @@ public:
 	uint32_t chunkSize;  // 2B8
 };
 
-bool TESFile::GetChunkString(BSFixedString& a_string)
+bool TESFile::GetChunkString(BSFixedString& arOutString)
 {
 	uint32_t size = chunkSize;
 	if (size) {
-		MemoryManager::AutoScrapBuffer buffer(size, 8);
-		void* data = buffer.data;
+		MemoryManager::AutoScrapBuffer temp(size, 8);
+		void* data = temp.data;
 		GetChunkData(data, chunkSize);
-		a_string = static_cast<const char*>(data);
+		arOutString = static_cast<const char*>(data);
 	}
 	return true;
 }
@@ -1338,8 +1338,8 @@ void TESFile::ClearThreadSafeFiles()
     if (usedEntries == 0)
         return;
 
-    DeleteThreadSafeFile deleteFile;
-    BSTScatterTableBase_KillTable_lambda_27b39169(reinterpret_cast<ThreadSafeFileTable*>(table), deleteFile, true);
+    DeleteThreadSafeFile clearFn;
+    BSTScatterTableBase_KillTable_lambda_27b39169(reinterpret_cast<ThreadSafeFileTable*>(table), clearFn, true);
 }
 }   // namespace ns_TESFile_ClearThreadSafeFiles
 

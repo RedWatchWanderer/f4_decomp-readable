@@ -59,9 +59,9 @@ inline void* AllocateRecord(size_t size)
 }
 
 // Copies the eat-package record of the source into this holder, replacing any record held.
-void PackageHolder::TESEatPackageData_Copy(TESPackageData* source)
+void PackageHolder::TESEatPackageData_Copy(TESPackageData* apCopy)
 {
-    TESEatPackageData* eat = dynamic_cast<TESEatPackageData*>(source);
+    TESEatPackageData* eat = dynamic_cast<TESEatPackageData*>(apCopy);
     if (eat)
     {
         if (record)
@@ -97,9 +97,9 @@ class TESEatPackageData : public TESPackageData
     AF50Location* m_pkLocation;
 };
 
-bool TESEatPackageData::Compare(TESPackageData* pkOtherData)
+bool TESEatPackageData::Compare(TESPackageData* apCompare)
 {
-    TESEatPackageData* pkOther = dynamic_cast<TESEatPackageData*>(pkOtherData);
+    TESEatPackageData* pkOther = dynamic_cast<TESEatPackageData*>(apCompare);
     if (!pkOther)
         return true;
 
@@ -210,14 +210,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
-void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 auiArg1)
+void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	Local18 kLocal18;
-	kLocal18.u0 = 0;
-	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal18, 1, 1);
+	Local18 bhasLocation;
+	bhasLocation.u0 = 0;
+	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
 	unsigned __int64 v1;
 	v1 = loadDataEndian;
-	if (kLocal18.u0)
+	if (bhasLocation.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -232,7 +232,7 @@ void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 auiA
 	v0 = r3;
 	}
 	apThis->pSearchLocation = v0;
-	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, auiArg1);
+	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, apLoadGameBuffer);
 	v1 = loadGame;
 	}
 }

@@ -22,10 +22,10 @@ namespace ns_finishLoadedObjecthkbnpRagdollInterface {
 void hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(void* object);
 
 // Hands the object to hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag unless it is null.
-void finishLoadedObjecthkbnpRagdollInterface(void* object)
+void finishLoadedObjecthkbnpRagdollInterface(void* p)
 {
-    if (object) {
-        hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(object);
+    if (p) {
+        hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(p);
     }
 }
 }   // namespace ns_finishLoadedObjecthkbnpRagdollInterface
@@ -59,9 +59,9 @@ void hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(Result* result, int fla
 // Builds the result with no flags and returns its value.
 void* getVtablehkbnpRagdollInterface()
 {
-    Result result;
-    hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehkbnpRagdollInterface
 

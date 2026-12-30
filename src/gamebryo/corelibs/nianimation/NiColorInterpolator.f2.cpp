@@ -32,18 +32,18 @@ bool NiKeyBasedInterpolator_IsEqual(NiColorInterpolator* interpolator, NiColorIn
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiColorInterpolator) and RTTI. Equal when the
 // base is equal, the constant colour matches and both hold equal key data or neither holds any.
-bool IsEqual(NiColorInterpolator* interpolator, NiColorInterpolator* other)
+bool IsEqual(NiColorInterpolator* interpolator, NiColorInterpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other) || interpolator->r != other->r ||
-        interpolator->g != other->g ||
-        interpolator->b != other->b ||
-        interpolator->a != other->a) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->r != pkObject->r ||
+        interpolator->g != pkObject->g ||
+        interpolator->b != pkObject->b ||
+        interpolator->a != pkObject->a) {
         return false;
     }
-    if ((interpolator->keyData && !other->keyData) || (!interpolator->keyData && other->keyData)) {
+    if ((interpolator->keyData && !pkObject->keyData) || (!interpolator->keyData && pkObject->keyData)) {
         return false;
     }
-    if (interpolator->keyData && !interpolator->keyData->IsEqual(other->keyData)) {
+    if (interpolator->keyData && !interpolator->keyData->IsEqual(pkObject->keyData)) {
         return false;
     }
     return true;

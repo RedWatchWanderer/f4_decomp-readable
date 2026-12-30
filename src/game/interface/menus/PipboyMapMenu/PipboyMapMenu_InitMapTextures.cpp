@@ -172,20 +172,20 @@ public:
 void PipboyMapMenu::InitMapTextures() {
   MemoryContextScope scope;
   if (!MapTexture.QGamebryoTexture()) {
-    BSString path(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetWorldMapTextureName());
-    ScopedTexture spTexture;
+    BSString strworldMapTexture(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetWorldMapTextureName());
+    ScopedTexture sptempTexPtr;
     if (!(S30_PipboyMapMenu & 1)) {
       S30_PipboyMapMenu |= 1;
       new (&worldMapTextureID) BSFixedString("WorldMap");
       atexit(atexit_PipboyMapMenu_InitMapTextures_worldMapTextureID);
     }
-    if (path.GetLength() == 0)
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(&path, "Textures\\Interface\\Pip-Boy\\WorldMap_d.dds", 0);
+    if (strworldMapTexture.GetLength() == 0)
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(&strworldMapTexture, "Textures\\Interface\\Pip-Boy\\WorldMap_d.dds", 0);
     else
-      BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&path, "Textures\\%s", path.c_str());
-    BSShaderManager::GetTexture(path.c_str(), true, spTexture, false, false, false);
-    spTexture.m_pObject->m_kName = worldMapTextureID;
-    MapTexture.SetTexture(ScopedTexture(spTexture).m_pObject);
+      BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strworldMapTexture, "Textures\\%s", strworldMapTexture.c_str());
+    BSShaderManager::GetTexture(strworldMapTexture.c_str(), true, sptempTexPtr, false, false, false);
+    sptempTexPtr.m_pObject->m_kName = worldMapTextureID;
+    MapTexture.SetTexture(ScopedTexture(sptempTexPtr).m_pObject);
   }
   if (!nsPipboy_LocalMap_LocalMapTexture || !nsPipboy_LocalMap_LocalMapTexture->QGamebryoTexture()) {
     if (!bLocalMapRenderRequested) {

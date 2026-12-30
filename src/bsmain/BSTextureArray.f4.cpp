@@ -848,17 +848,17 @@ struct MasterTexture
     void* Lock;
 };
 
-int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, uint32_t* key)
+int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, uint32_t* arID)
 {
     ScopedLock lock(&self->Lock);
 
     KeyCopy keyCopy;
-    keyCopy.unk00 = key[0];
-    keyCopy.unk04 = key[1];
-    keyCopy.unk08 = key[2];
+    keyCopy.unk00 = arID[0];
+    keyCopy.unk04 = arID[1];
+    keyCopy.unk08 = arID[2];
     keyCopy.owner = self;
 
-    return BSTextureArray_MasterTexture_AddDataFromTexture_lambda_465e89f1(self, key, &keyCopy);
+    return BSTextureArray_MasterTexture_AddDataFromTexture_lambda_465e89f1(self, arID, &keyCopy);
 }
 }   // namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture
 
@@ -919,10 +919,10 @@ struct MasterTextureDB
     void BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value);
 };
 
-void MasterTextureDB::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value)
+void MasterTextureDB::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* apTexture)
 {
     BSAutoLock guard(&lock);
-    list.Add(value);
+    list.Add(apTexture);
 }
 }   // namespace ns_BSTextureArray_MasterTextureDB_AddToPendingMappings
 
@@ -1190,25 +1190,25 @@ public:
     MasterTexture* GetOrCreate(const Info& info, uint32_t flags);
 };
 
-MasterTexture* MasterTextureDB::GetOrCreate(const Info& info, uint32_t flags) {
+MasterTexture* MasterTextureDB::GetOrCreate(const Info& arInfo, uint32_t uiSliceCount) {
     BSAutoLock<BSSpinLock> guard(lock);
-    if (tree.CursorGoto(cursor, info) && tree.CursorGetAt(cursor, entry)) {
+    if (tree.CursorGoto(cursor, arInfo) && tree.CursorGetAt(cursor, entry)) {
         return entry.tex;
     }
     MasterTexture* tex;
-    if (flags != 0) {
+    if (uiSliceCount != 0) {
         MemoryManager::EnsureInit((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Instance_cbuffer.Allocate(0x1a8, 0, false);
-        tex = mem ? new (mem) MasterTexture(info, flags) : 0;
+        tex = mem ? new (mem) MasterTexture(arInfo, uiSliceCount) : 0;
     } else {
         MemoryManager::EnsureInit((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Instance_cbuffer.Allocate(0x1a8, 0, false);
-        tex = mem ? new (mem) MasterTexture(info) : 0;
+        tex = mem ? new (mem) MasterTexture(arInfo) : 0;
     }
-    Entry newEntry;
-    newEntry.info = info;
-    newEntry.tex = tex;
-    tree.CursorInsertAt(cursor, newEntry, entry, false);
+    Entry toinsert;
+    toinsert.info = arInfo;
+    toinsert.tex = tex;
+    tree.CursorInsertAt(cursor, toinsert, entry, false);
     ++count;
     return tex;
 }
@@ -1243,10 +1243,10 @@ struct MasterTexture
     void* lock;
 };
 
-uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(MasterTexture* self, void* arg)
+uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(MasterTexture* self, void* arID)
 {
     ScopedWriteLock guard(&self->lock);
-    return BSTextureArray_MasterTexture_GetVirtualIndex(self, arg, 1);
+    return BSTextureArray_MasterTexture_GetVirtualIndex(self, arID, 1);
 }
 }   // namespace ns_BSTextureArray_MasterTexture_GetVirtualTextureIndex
 

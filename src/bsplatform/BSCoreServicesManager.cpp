@@ -298,10 +298,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_CMS(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_CMS(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -322,10 +322,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_Status(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_Status(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -721,23 +721,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_operator_assign_CMS
@@ -752,23 +752,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_Status_ExtServerStatusResult_operator_assign
@@ -786,12 +786,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSExternalServerStatusInfo(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSExternalServerStatusInfo(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSExternalServerStatusInfo
 
@@ -2004,22 +2004,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Copy_lambda_b868380e(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_b868380e(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_b868380e(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_b868380e;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_b868380e;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_b868380e
 
@@ -2045,22 +2045,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Copy_lambda_d63480f7(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_d63480f7(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_d63480f7(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_d63480f7;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_d63480f7;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_d63480f7
 
@@ -2099,11 +2099,11 @@ struct Lambdab868380eFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdab868380eFuncImpl::_Delete_this(bool deallocate)
+void Lambdab868380eFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_b868380e
@@ -2143,11 +2143,11 @@ struct Lambdad63480f7FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambdad63480f7FuncImpl::_Delete_this(bool deallocate)
+void Lambdad63480f7FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_d63480f7
@@ -2176,10 +2176,10 @@ struct NameResult
 	BSFixedString* nameOut; // 10
 };
 
-void NameResult::std_Func_impl_Do_call_lambda_b868380e(const uint32_t& a_id, void*, const char* const& a_name)
+void NameResult::std_Func_impl_Do_call_lambda_b868380e(const uint32_t& _V0, void*, const char* const& _V2)
 {
-	const char* name = a_name;
-	uint32_t id = a_id;
+	const char* name = _V2;
+	uint32_t id = _V0;
 	*idOut = id;
 	if (id == 0 && name && name[0] != 0)
 		*nameOut = name;
@@ -2289,22 +2289,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_b868380e(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_b868380e(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_b868380e(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_b868380e;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_b868380e;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_b868380e
 
@@ -2330,22 +2330,22 @@ struct FuncImpl
 	FuncImpl* std_Func_impl_Move_lambda_d63480f7(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d63480f7(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d63480f7(FuncImpl* _Where)
 {
-	if (dest == 0)
+	if (_Where == 0)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-		dest = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-		if (dest == 0)
+		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_lambda_d63480f7;
-	dest->field08 = this->field08;
-	dest->field10 = this->field10;
-	return dest;
+	_Where->vftable = &std_Func_impl_vftable_lambda_d63480f7;
+	_Where->field08 = this->field08;
+	_Where->field10 = this->field10;
+	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_d63480f7
 
@@ -2363,26 +2363,26 @@ struct Obj {
     Obj* unk18;
 };
 
-extern "C" void std_Func_class_Resetm_BSExternalServerStatusInfo(Obj* self, Obj* other)
+extern "C" void std_Func_class_Resetm_BSExternalServerStatusInfo(Obj* self, Obj* _Right)
 {
-    Obj* src = other->unk18;
+    Obj* src = _Right->unk18;
     if (src == nullptr) {
         self->unk18 = src;
         return;
     }
-    if (src == other) {
+    if (src == _Right) {
         Obj* result = reinterpret_cast<VFunc_8>(src->vtable[1])(src, self);
         self->unk18 = result;
-        Obj* p = other->unk18;
+        Obj* p = _Right->unk18;
         if (p != nullptr) {
-            bool flag = (p != other);
+            bool flag = (p != _Right);
             reinterpret_cast<VFunc_20>(p->vtable[4])(p, flag);
-            other->unk18 = nullptr;
+            _Right->unk18 = nullptr;
         }
         return;
     }
     self->unk18 = src;
-    other->unk18 = nullptr;
+    _Right->unk18 = nullptr;
 }
 }   // namespace ns_std_Func_class_Resetm_BSExternalServerStatusInfo
 
@@ -2417,10 +2417,10 @@ static inline void* Alloc32(size_t n) {
     }
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
-void* std_allocator_allocate_lambda_b868380e(void* self, size_t count) {
+void* std_allocator_allocate_lambda_b868380e(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
@@ -2458,12 +2458,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_b868380e(void*, void* block)
+void std_allocator_deallocate_lambda_b868380e(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_b868380e
 
@@ -2477,12 +2477,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_d63480f7(void*, void* block)
+void std_allocator_deallocate_lambda_d63480f7(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_d63480f7
 

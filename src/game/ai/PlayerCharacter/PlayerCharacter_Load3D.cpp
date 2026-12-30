@@ -519,9 +519,9 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         if ( pBodyPart && pBodyPart != skeleton.m_pObject )
             BSFlattenedBoneTree_ConvertNodeTree(pBodyPart);
 
-        NiUpdateData updateData;
+        NiUpdateData UpdateData;
         float eyeHeight = 0.0f;
-        NiAVObject_Update(skeleton.m_pObject, &updateData);
+        NiAVObject_Update(skeleton.m_pObject, &UpdateData);
 
         NiMatrix3& rotation = skeleton.m_pObject->m_kLocal.m_Rotate;
         const NiMatrix3& identity = NiMatrix3_IDENTITY;

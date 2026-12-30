@@ -75,15 +75,15 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		particleIndex[2] = particleAabbs[i + 2].m_key;
 		particleIndex[3] = particleAabbs[i + 3].m_key;
 
-		hkMxVectorf<4> poss; poss.gather<sizeof(hkVector4f)>(particlePositions, particleIndex);
-		poss.setW(zero);
+		hkMxVectorf<4> curs; curs.gather<sizeof(hkVector4f)>(particlePositions, particleIndex);
+		curs.setW(zero);
 
 		hkVector4f dists;
-		hkMxVectorf<4> curs = poss;
+		hkMxVectorf<4> poss = curs;
 		normals.setZero();
 
 		hkVector4f tolerance; tolerance.setAll(collisionTolerance);
-		shape->getClosestPoint4(poss.m_vec.v, tolerance, particleIndex, curs.m_vec.v, normals.m_vec.v, dists);
+		shape->getClosestPoint4(curs.m_vec.v, tolerance, particleIndex, poss.m_vec.v, normals.m_vec.v, dists);
 
 		dists.mul(dists);
 		dists.mul(factor);
@@ -94,7 +94,7 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		weights.m_real.r[2] = hkSimdReal::fromFloat(fastExp(dists.getComponent<2>().getReal()));
 		weights.m_real.r[3] = hkSimdReal::fromFloat(fastExp(dists.getComponent<3>().getReal()));
 
-		hkMxVectorf<4> diffs; diffs.setSub(curs, poss);
+		hkMxVectorf<4> diffs; diffs.setSub(poss, curs);
 		hkVector4f dots; hkVector4fUtil::dot3_4vs4(normals.m_vec.v[0], diffs.m_vec.v[0], normals.m_vec.v[1], diffs.m_vec.v[1], normals.m_vec.v[2], diffs.m_vec.v[2], normals.m_vec.v[3], diffs.m_vec.v[3], dots);
 		normals.setW(hkMxRealf<4>(dots));
 		normals.mul(weights);
@@ -109,14 +109,14 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 	{
 		const hkUint16 index = particleAabbs[i].m_key;
 		const hkVector4f& particlePos = particlePositions[index];
-		hkVector4f pos; pos.setXYZ_0(particlePos);
+		hkVector4f cur; cur.setXYZ_0(particlePos);
 		hkVector4f normal; normal.setZero();
 		hkSimdReal dist;
-		hkVector4f cur = pos;
-		shape->getClosestPoint(pos, collisionTolerance, index, cur, normal, dist);
+		hkVector4f pos = cur;
+		shape->getClosestPoint(cur, collisionTolerance, index, pos, normal, dist);
 
 		dist = dist * dist * factor;
-		hkVector4f diff; diff.setSub(cur, pos);
+		hkVector4f diff; diff.setSub(pos, cur);
 		hkVector4f contactPlane; contactPlane.setXYZ_W(normal, diff.dot<3>(normal));
 		contactPlane.mul(hkSimdReal(fastExp(dist.getReal())));
 		contactPlanes[index].add(contactPlane);
@@ -198,15 +198,15 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		particleIndex[2] = particleAabbs[i + 2].m_key;
 		particleIndex[3] = particleAabbs[i + 3].m_key;
 
-		hkMxVectorf<4> poss; poss.gather<sizeof(hkVector4f)>(particlePositions, particleIndex);
-		poss.setW(zero);
+		hkMxVectorf<4> curs; curs.gather<sizeof(hkVector4f)>(particlePositions, particleIndex);
+		curs.setW(zero);
 
 		hkVector4f dists;
-		hkMxVectorf<4> curs = poss;
+		hkMxVectorf<4> poss = curs;
 		normals.setZero();
 
 		hkVector4f tolerance; tolerance.setAll(collisionTolerance);
-		shape->getClosestPoint4(poss.m_vec.v, tolerance, particleIndex, curs.m_vec.v, normals.m_vec.v, dists);
+		shape->getClosestPoint4(curs.m_vec.v, tolerance, particleIndex, poss.m_vec.v, normals.m_vec.v, dists);
 
 		dists.mul(dists);
 		dists.mul(factor);
@@ -217,7 +217,7 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 		weights.m_real.r[2] = hkSimdReal::fromFloat(fastExp(dists.getComponent<2>().getReal()));
 		weights.m_real.r[3] = hkSimdReal::fromFloat(fastExp(dists.getComponent<3>().getReal()));
 
-		hkMxVectorf<4> diffs; diffs.setSub(curs, poss);
+		hkMxVectorf<4> diffs; diffs.setSub(poss, curs);
 		hkVector4f dots; hkVector4fUtil::dot3_4vs4(normals.m_vec.v[0], diffs.m_vec.v[0], normals.m_vec.v[1], diffs.m_vec.v[1], normals.m_vec.v[2], diffs.m_vec.v[2], normals.m_vec.v[3], diffs.m_vec.v[3], dots);
 		normals.setW(hkMxRealf<4>(dots));
 		normals.mul(weights);
@@ -232,14 +232,14 @@ void collideParticlesAndConvex(const hkVector4f* __restrict particlePositions, c
 	{
 		const hkUint16 index = particleAabbs[i].m_key;
 		const hkVector4f& particlePos = particlePositions[index];
-		hkVector4f pos; pos.setXYZ_0(particlePos);
+		hkVector4f cur; cur.setXYZ_0(particlePos);
 		hkVector4f normal; normal.setZero();
 		hkSimdReal dist;
-		hkVector4f cur = pos;
-		shape->getClosestPoint(pos, collisionTolerance, index, cur, normal, dist);
+		hkVector4f pos = cur;
+		shape->getClosestPoint(cur, collisionTolerance, index, pos, normal, dist);
 
 		dist = dist * dist * factor;
-		hkVector4f diff; diff.setSub(cur, pos);
+		hkVector4f diff; diff.setSub(pos, cur);
 		hkVector4f contactPlane; contactPlane.setXYZ_W(normal, diff.dot<3>(normal));
 		contactPlane.mul(hkSimdReal(fastExp(dist.getReal())));
 		contactPlanes[index].add(contactPlane);

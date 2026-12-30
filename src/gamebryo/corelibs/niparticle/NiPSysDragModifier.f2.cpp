@@ -32,15 +32,15 @@ struct NiPSysDragModifier
 
 bool NiPSysModifier_IsEqual(NiPSysDragModifier* self, NiPSysDragModifier* other);
 
-bool NiPSysDragModifier_IsEqual(NiPSysDragModifier* self, NiPSysDragModifier* other)
+bool NiPSysDragModifier_IsEqual(NiPSysDragModifier* self, NiPSysDragModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && !(self->m_pkDragObj && !other->m_pkDragObj || !self->m_pkDragObj && other->m_pkDragObj) && (!self->m_pkDragObj || !other->m_pkDragObj || self->m_pkDragObj->IsEqual(other->m_pkDragObj))
-		&& other->m_kDragAxis_x == self->m_kDragAxis_x
-		&& other->m_kDragAxis_y == self->m_kDragAxis_y
-		&& other->m_kDragAxis_z == self->m_kDragAxis_z
-		&& other->m_fPercentage == self->m_fPercentage
-		&& other->m_fRange == self->m_fRange
-		&& other->m_fFalloff == self->m_fFalloff;
+	return NiPSysModifier_IsEqual(self, pkObject) && !(self->m_pkDragObj && !pkObject->m_pkDragObj || !self->m_pkDragObj && pkObject->m_pkDragObj) && (!self->m_pkDragObj || !pkObject->m_pkDragObj || self->m_pkDragObj->IsEqual(pkObject->m_pkDragObj))
+		&& pkObject->m_kDragAxis_x == self->m_kDragAxis_x
+		&& pkObject->m_kDragAxis_y == self->m_kDragAxis_y
+		&& pkObject->m_kDragAxis_z == self->m_kDragAxis_z
+		&& pkObject->m_fPercentage == self->m_fPercentage
+		&& pkObject->m_fRange == self->m_fRange
+		&& pkObject->m_fFalloff == self->m_fFalloff;
 }
 }   // namespace ns_NiPSysDragModifier_IsEqual
 

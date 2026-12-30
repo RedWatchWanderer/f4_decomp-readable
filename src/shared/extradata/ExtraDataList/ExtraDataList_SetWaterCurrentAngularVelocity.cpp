@@ -53,19 +53,19 @@ void ExtraDataList::SetWaterCurrentAngularVelocity(const NiPoint3& arVelocity)
     if (actions)
     {
         BSCurrent::Action* action = actions->GetFirstActionOfType(BSCurrent::Action::TYPE_0, 0);
-        __m128 vlin;
-        vlin.m128_f32[0] = arVelocity.x;
-        vlin.m128_f32[1] = arVelocity.y;
-        vlin.m128_f32[2] = arVelocity.z;
-        vlin.m128_f32[3] = 0.0f;
+        __m128 vang;
+        vang.m128_f32[0] = arVelocity.x;
+        vang.m128_f32[1] = arVelocity.y;
+        vang.m128_f32[2] = arVelocity.z;
+        vang.m128_f32[3] = 0.0f;
         if (!action)
         {
-            __m128 vang = _mm_setzero_ps();
-            actions->Add(vang, vlin);
+            __m128 vlin = _mm_setzero_ps();
+            actions->Add(vlin, vang);
         }
         else
         {
-            BSCurrent::Velocities::SetVel(vlin, action->velocity);
+            BSCurrent::Velocities::SetVel(vang, action->velocity);
         }
     }
 }

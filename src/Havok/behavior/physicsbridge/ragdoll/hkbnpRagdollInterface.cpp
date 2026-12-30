@@ -240,32 +240,32 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleton* apArg2)
+void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleton* skeleton)
 {
     Object3* value3 = apArg1->m_ragdoll->m_data;
-    if (apArg2 != 0)
+    if (skeleton != 0)
     {
         void* value2 = apArg1->m_ragdoll->m_data;
-        HkAddReference(apArg2);
+        HkAddReference(skeleton);
         value3 = (Object3*)value2;
     }
     if (value3->m78 != 0)
     {
         HkRemoveReference(value3->m78);
     }
-    value3->m78 = apArg2;
+    value3->m78 = skeleton;
     hknpRagdoll* value5 = apArg1->m_ragdoll;
-    if (apArg2 != 0)
+    if (skeleton != 0)
     {
         void* value4 = apArg1->m_ragdoll;
-        HkAddReference(apArg2);
+        HkAddReference(skeleton);
         value5 = (hknpRagdoll*)value4;
     }
     if (value5->m_skeleton != 0)
     {
         HkRemoveReference(value5->m_skeleton);
     }
-    value5->m_skeleton = apArg2;
+    value5->m_skeleton = skeleton;
 }
 }   // namespace ns_hkbnpRagdollInterface_setSkeleton
 
@@ -403,9 +403,9 @@ struct Object
 
 void hkbnpRagdollInterface_setRigidBodyDisabled_hknpBodyId(void*, int);
 
-void hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject(void* apArg1, Object* apArg2)
+void hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject(void* apArg1, Object* rb)
 {
-    hkbnpRagdollInterface_setRigidBodyDisabled_hknpBodyId(apArg1, apArg2->m10);
+    hkbnpRagdollInterface_setRigidBodyDisabled_hknpBodyId(apArg1, rb->m10);
 }
 }   // namespace ns_hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject
 
@@ -422,9 +422,9 @@ struct Object
 
 void hkbnpRagdollInterface_isRigidBodyDisabled_hknpBodyId(void*, int);
 
-void hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject(void* apArg1, Object* apArg2)
+void hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject(void* apArg1, Object* rb)
 {
-    hkbnpRagdollInterface_isRigidBodyDisabled_hknpBodyId(apArg1, apArg2->m10);
+    hkbnpRagdollInterface_isRigidBodyDisabled_hknpBodyId(apArg1, rb->m10);
 }
 }   // namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject
 
@@ -1222,11 +1222,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkReferencedObject(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkReferencedObject(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkReferencedObject
@@ -1500,10 +1500,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbnpRagdollInterface_operator_new(unsigned long long value)
+void hkbnpRagdollInterface_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRagdollInterface_operator_new
 
@@ -1530,10 +1530,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpRagdoll_operator_new(unsigned long long value)
+void hknpRagdoll_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpRagdoll_operator_new
 
@@ -1744,10 +1744,10 @@ struct Array {
     void hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1787,7 +1787,7 @@ public:
 
 // Destroys every item and frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     hkRefPtr<hknpAction>* elements = m_data;
     for (int i = m_size - 1; i >= 0; i--) {
@@ -1795,7 +1795,7 @@ void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator& a
     }
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkRefPtr<hknpAction>)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkRefPtr<hknpAction>)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -1818,10 +1818,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkRefPtr_hkReferencedObject_expandOne(Array* array, void* allocator)
+Entry* hkArrayBase_hkRefPtr_hkReferencedObject_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
     Entry* entry = array->entries + array->count;
     if (entry != nullptr)
         entry->value = 0;
@@ -1850,11 +1850,11 @@ static void CopyItem(void* destination, const void* source, int size)
 
 // Appends one element, growing the storage when it is full.
 // src: reasoned name (Havok hkArray push-back idiom)
-void hkArrayPushBack(hkArrayStorage* array, IArrayAllocator* allocator, const uint64_t* item)
+void hkArrayPushBack(hkArrayStorage* array, IArrayAllocator* alloc, const uint64_t* t)
 {
     if (array->size == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, 8);
-    CopyItem(&array->data[array->size], item, 8);
+        hkArrayUtil_reserveMore(alloc, array, 8);
+    CopyItem(&array->data[array->size], t, 8);
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkLocalFrame_pushBack_hkbnpRagdollInterface
@@ -1872,9 +1872,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkReferencedObject_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkReferencedObject_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkReferencedObject_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkReferencedObject_pushBack
@@ -1889,11 +1889,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hkbnpRagdollInterface(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hkbnpRagdollInterface(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 8);
         return res;
     }
     *res = 0;
@@ -1905,10 +1905,10 @@ int32_t* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hkbnpRagdollInterface(h
 namespace ns_hkArrayBase_hkReferencedObject_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_hkReferencedObject_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkReferencedObject_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        hkArrayUtil_reserve(res, alloc, self, numElem, 8);
+    if (cap < n) {
+        hkArrayUtil_reserve(res, alloc, self, n, 8);
         return res;
     }
     *res = 0;
@@ -2119,7 +2119,7 @@ namespace ns_hkArrayBase_hkReferencedObject_copyFromArray {
 // Reference: FNV hkserverprocesshandler.cpp copyFromArray; target has 8-byte elements and returns this.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);};
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator&,const Array&);};
-Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& allocator,const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)allocator.Free(data,(capacity&0x3fffffff)*8);int bytes=other.count*8;data=(unsigned __int64*)allocator.AllocBytes(&bytes);capacity=bytes/8;}int n=other.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& alloc,const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)alloc.Free(data,(capacity&0x3fffffff)*8);int bytes=a.count*8;data=(unsigned __int64*)alloc.AllocBytes(&bytes);capacity=bytes/8;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArrayBase_hkReferencedObject_copyFromArray
 
 // @f4 0x141739360
@@ -2300,11 +2300,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2364,11 +2364,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2380,11 +2380,11 @@ namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_reserv
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
         return res;
     }
     *res = 0;
@@ -2397,10 +2397,10 @@ namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly 
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray64 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly(hkArray64* self, int32_t* res, int numElem) {
+int32_t* hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly(hkArray64* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, numElem, 8);
+    if (cap < size) {
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, size, 8);
         return res;
     }
     *res = 0;

@@ -1232,10 +1232,10 @@ struct Object
     uint32_t unk04;
 };
 
-void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef(Object* object)
+void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef(Object* p)
 {
-    if (object != 0)
-        object->unk04 = 0xffffffff;
+    if (p != 0)
+        p->unk04 = 0xffffffff;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef
 
@@ -1324,10 +1324,10 @@ using namespace Scaleform;
 using namespace Scaleform::GFx;
 
 // src: PC_PDB_2019 0x1422f7920
-const TextKeyMap::KeyMapEntry* TextKeyMap::Find(unsigned keyCode, const KeyModifiers& specKeysState, KeyState state) const {
+const TextKeyMap::KeyMapEntry* TextKeyMap::Find(unsigned keyCode, const KeyModifiers& specKeys, KeyState state) const {
     const KeyMapEntry* pentry = FindFirstEntry(keyCode);
     while (pentry) {
-        if (pentry->State == state && (specKeysState.States & pentry->SpecKeysPressed) == pentry->SpecKeysPressed)
+        if (pentry->State == state && (specKeys.States & pentry->SpecKeysPressed) == pentry->SpecKeysPressed)
             return pentry;
         size_t index = pentry - MapData;
         if (index + 1 < MapSize && MapData[index + 1].KeyCode == pentry->KeyCode)

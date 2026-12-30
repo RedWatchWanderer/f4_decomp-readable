@@ -60,10 +60,10 @@ struct BSTArrayBase {
     uint64_t unk08;
 };
 
-void BGSFeaturedItemMessage_CopyComponent(BSTArrayBase* dest, BSTArrayBase* src)
+void BGSFeaturedItemMessage_CopyComponent(BSTArrayBase* dest, BSTArrayBase* apCopyFC)
 {
-    if (src != 0)
-        dest->unk08 = src->unk08;
+    if (apCopyFC != 0)
+        dest->unk08 = apCopyFC->unk08;
 }
 }   // namespace ns_BGSFeaturedItemMessage_CopyComponent
 
@@ -129,15 +129,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSMessage_TESForm_DefaultFormIDResolver_BGSMessage(FormReference<BGSMessage>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSMessage_TESForm_DefaultFormIDResolver_BGSMessage(FormReference<BGSMessage>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSMessage*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSMessage*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -152,9 +152,9 @@ extern "C" void* __RTDynamicCast(void* p, long off, void* src, void* dst, int fl
 extern "C" char BGSMessage_RTTI_Type_Descriptor;
 extern "C" char TESForm_RTTI_Type_Descriptor;
 
-void* TESForm_DefaultFormIDResolver_BGSMessage_operator_call(void* dummy, int* x)
+void* TESForm_DefaultFormIDResolver_BGSMessage_operator_call(void* dummy, int* auiID)
 {
-    void* p = TESForm_GetFormByNumericID(*x);
+    void* p = TESForm_GetFormByNumericID(*auiID);
     return __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSMessage_RTTI_Type_Descriptor, 0);
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMessage_operator_call

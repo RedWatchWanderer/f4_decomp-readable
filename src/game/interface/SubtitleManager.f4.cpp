@@ -960,12 +960,12 @@ struct NamedEntryArray
 };
 
 // Copy-constructs count entries from value, starting at index.
-void NamedEntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t index, uint32_t count, const SubtitleInfo& value)
+void NamedEntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t aiStartIndex, uint32_t aiCount, const SubtitleInfo& aP0)
 {
-    SubtitleInfo* entry = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    SubtitleInfo* entry = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (entry) SubtitleInfo(value);
+        new (entry) SubtitleInfo(aP0);
         ++entry;
     }
 }
@@ -1275,10 +1275,10 @@ public:
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(ValueType& value)
+bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = optionalValue.SetValueIfDifferent(value);
+    bool changed = optionalValue.SetValueIfDifferent(arValue);
     if (changed) {
         BroadcastEvent();
     }

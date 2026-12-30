@@ -22,10 +22,10 @@ class BSFixedString;
 extern int NumVarIds;
 extern void* AnimationVariableIDNames;
 
-void BSAnimationGraphVariableCacheNS_InitSDM(void* apArg1, unsigned int apArg2)
+void BSAnimationGraphVariableCacheNS_InitSDM(void* aAnimationVariableIDNames, unsigned int aNumVarIds)
 {
-    AnimationVariableIDNames = apArg1;
-    NumVarIds = apArg2;
+    AnimationVariableIDNames = aAnimationVariableIDNames;
+    NumVarIds = aNumVarIds;
 }
 }   // namespace ns_BSAnimationGraphVariableCacheNS_InitSDM
 
@@ -73,17 +73,17 @@ void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSAnimationGraphVariableCache_ctor(BSAnimationGraphVariableCache* apArg1, void* apArg2, unsigned int apArg3)
+void* BSAnimationGraphVariableCache_ctor(BSAnimationGraphVariableCache* apArg1, void* arLock, unsigned int auiCacheSize)
 {
     StackObj20 tmp;
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor(&apArg1->m10);
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = apArg1;
-    BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, apArg3, 0x10);
+    BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, auiCacheSize, 0x10);
     BSTArrayHeapAllocator_ctor(&apArg1->m18);
     BSTArrayBase_ctor(&apArg1->m28);
-    apArg1->rLock = apArg2;
+    apArg1->rLock = arLock;
     apArg1->spGraphToCacheFor = 0;
     return apArg1;
 }
@@ -246,12 +246,12 @@ private:
 };
 
 // Reads the variable at an index; false when the cache has no entry there.
-bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int index, bool& out) const
+bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int aGraphVarId, bool& arOut) const
 {
-    BSAnimationGraphVariable* pVariable = m_pVariables[index];
+    BSAnimationGraphVariable* pVariable = m_pVariables[aGraphVarId];
     if (pVariable)
     {
-        out = pVariable->m_value != 0;
+        arOut = pVariable->m_value != 0;
         return true;
     }
     return false;
@@ -344,10 +344,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSAnimationGraphVariableCache_lambda_2f5b28fd_operator_call(const uint32_t& key, void* const& item)
+bool BSAnimationGraphVariableCache_lambda_2f5b28fd_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -360,10 +360,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSAnimationGraphVariableCache_lambda_4fdb9952_operator_call(void* context, ManagedObject* const& object)
+bool BSAnimationGraphVariableCache_lambda_4fdb9952_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -383,10 +383,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject*
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 // <lambda_4fdb9952d3dc7bf7dbe0d94d1ae437a8>::<helper_func_cdecl> in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): <lambda_4fdb9952d3dc7bf7dbe0d94d1ae437a8>::<helper_func_cdecl>)
-bool BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl(ManagedObject* const& object)
+bool BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -440,15 +440,15 @@ struct Owner
     Slot* slots;
 };
 
-void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t index, uint32_t count, const Object* source, void* value)
+void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, const Object* aP0, void* aP1)
 {
-    Slot* slot = &owner->slots[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot* slot = &owner->slots[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (slot != 0)
         {
-            BSFixedString_ctor_2(slot, source);
-            slot->unk08 = value;
+            BSFixedString_ctor_2(slot, aP0);
+            slot->unk08 = aP1;
         }
         ++slot;
     }
@@ -532,14 +532,14 @@ void BSTArrayHeapAllocator_ctor(void*, int);
 
 // src: PC_PDB_2019 names this BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::BSTArray(unsigned int); the shared
 // BSTArray.h has no BSTArray template yet and a private one adds base-pointer null checks, so the placeholder stays
-void* BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_ctor(Object* apArg1, int apArg2)
+void* BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_ctor(Object* apArg1, int aiReserveSize)
 {
     StackObj20 tmp;
-    BSTArrayHeapAllocator_ctor(apArg1, apArg2);
+    BSTArrayHeapAllocator_ctor(apArg1, aiReserveSize);
     BSTArrayBase_ctor(&apArg1->m10);
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = apArg1;
-    BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, apArg2, 0x10);
+    BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, aiReserveSize, 0x10);
     return apArg1;
 }
 }   // namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_ctor
@@ -550,10 +550,10 @@ namespace ns_AnimVariableCacheInfo_ctor {
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* AnimVariableCacheInfo_ctor(AnimVariableCacheInfo* apArg1, void* apArg2, hkbVariableValue* apArg3)
+void* AnimVariableCacheInfo_ctor(AnimVariableCacheInfo* apArg1, void* arVariableName, hkbVariableValue* apVariable)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    apArg1->pVariable = apArg3;
+    BSFixedString_ctor_2(apArg1, arVariableName, apVariable);
+    apArg1->pVariable = apVariable;
     return apArg1;
 }
 }   // namespace ns_AnimVariableCacheInfo_ctor
@@ -799,10 +799,10 @@ struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -855,10 +855,10 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor((OwnedObject*)entry);
         ++entry;
@@ -885,12 +885,12 @@ struct Object
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_InitialReserve(Object* apArg1, int apArg2)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_InitialReserve(Object* apArg1, int aiReserveSize)
 {
     StackObj20 tmp;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, apArg2, 0x10);
+    BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_InitialReserve
 

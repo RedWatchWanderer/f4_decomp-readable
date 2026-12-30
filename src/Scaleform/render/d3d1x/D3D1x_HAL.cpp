@@ -30,12 +30,12 @@ struct Holder {
     RenderTarget* ref;
 };
 
-Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL(Holder* holder, Source* source)
+Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL(Holder* holder, Source* src)
 {
-    RenderTarget* previous = source->ref;
+    RenderTarget* previous = src->ref;
     if (previous != 0)
         previous->unk08();
-    holder->ref = source->ref;
+    holder->ref = src->ref;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL
@@ -48,28 +48,28 @@ struct RefCounted {
     virtual void unk10() = 0;
 };
 
-void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget(RefCounted** first, RefCounted** second)
+void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget(RefCounted** a, RefCounted** b)
 {
-    if (*first)
-        (*first)->unk08();
+    if (*a)
+        (*a)->unk08();
 
-    RefCounted* oldFirst = *first;
+    RefCounted* oldFirst = *a;
 
-    if (*second)
-        (*second)->unk08();
+    if (*b)
+        (*b)->unk08();
 
-    if (*first)
-        (*first)->unk10();
+    if (*a)
+        (*a)->unk10();
 
-    *first = *second;
+    *a = *b;
 
     if (oldFirst)
         oldFirst->unk08();
 
-    if (*second)
-        (*second)->unk10();
+    if (*b)
+        (*b)->unk10();
 
-    *second = oldFirst;
+    *b = oldFirst;
 
     if (oldFirst)
         oldFirst->unk10();
@@ -121,11 +121,11 @@ struct ID3D11DepthStencilView
 };
 
 
-ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_ctor(ObjectSlot* slot, ID3D11DepthStencilView* object)
+ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_ctor(ObjectSlot* slot, ID3D11DepthStencilView* pobj)
 {
-    if (object)
-        object->AddRef();
-    slot->object = object;
+    if (pobj)
+        pobj->AddRef();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_ctor
@@ -139,11 +139,11 @@ struct Object
 };
 
 
-ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* object)
+ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* pobj)
 {
-    if (object)
-        object->unknown008();
-    slot->object = object;
+    if (pobj)
+        pobj->unknown008();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_ctor
@@ -197,12 +197,12 @@ struct Holder {
     RenderTarget* ref;
 };
 
-Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2(Holder* holder, Source* source)
+Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2(Holder* holder, Source* src)
 {
-    RenderTarget* previous = source->ref;
+    RenderTarget* previous = src->ref;
     if (previous != 0)
         previous->unk08();
-    holder->ref = source->ref;
+    holder->ref = src->ref;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2
@@ -442,15 +442,15 @@ void Scaleform_Render_ShaderHAL_ctor(void*, void*, void*);
 void Scaleform_Render_D3D1x_RenderSync_ctor(void*);
 void Scaleform_Render_D3D1x_MeshCache_ctor(void*, void*, void*);
 
-void* Scaleform_Render_D3D1x_HAL_ctor(HAL* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_Render_D3D1x_HAL_ctor(HAL* apArg1, void* commandQueue, void* arMeshCacheParams)
 {
-    Scaleform_Render_ShaderHAL_ctor(apArg1, apArg2, apArg3);
+    Scaleform_Render_ShaderHAL_ctor(apArg1, commandQueue, arMeshCacheParams);
     apArg1->m0 = Scaleform_Render_D3D1x_HAL_vftable;
     apArg1->m38688 = 0;
     apArg1->m38690 = 0;
     apArg1->m38698 = 0;
     apArg1->m386a0 = 0;
-    Scaleform_Render_D3D1x_MeshCache_ctor(&apArg1->m386a8, Scaleform_Memory_pGlobalHeap, apArg3);
+    Scaleform_Render_D3D1x_MeshCache_ctor(&apArg1->m386a8, Scaleform_Memory_pGlobalHeap, arMeshCacheParams);
     Scaleform_Render_D3D1x_RenderSync_ctor(&apArg1->m388c8);
     apArg1->m389b8 = 0;
     apArg1->m38ba8 = 0;
@@ -2716,14 +2716,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_operator_assign
@@ -2742,14 +2742,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11Device_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11Device_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Device_operator_assign
@@ -2768,14 +2768,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11DeviceContext_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11DeviceContext_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DeviceContext_operator_assign
@@ -2794,14 +2794,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11Query_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11Query_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Query_operator_assign
@@ -2820,14 +2820,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_operator_assign
@@ -2844,12 +2844,12 @@ struct RefHolder {
     RefTarget* target;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL(RefHolder* holder, RefTarget* value)
+RefHolder* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL(RefHolder* holder, RefTarget* src)
 {
     RefTarget* current = holder->target;
     if (current)
         current->Release();
-    holder->target = value;
+    holder->target = src;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL
@@ -2869,16 +2869,16 @@ struct Holder
 
 void Scaleform_Render_Fence_Release(Fence* ptr);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_D3D1x_HAL(Holder* holder, Fence* value)
+Holder* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_D3D1x_HAL(Holder* holder, Fence* psrc)
 {
-    if (value != 0)
-        ++value->refCount;
+    if (psrc != 0)
+        ++psrc->refCount;
 
     Fence* current = holder->ptr;
     if (current != 0)
         Scaleform_Render_Fence_Release(current);
 
-    holder->ptr = value;
+    holder->ptr = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_D3D1x_HAL
@@ -2931,17 +2931,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign_D3D1x_HAL_2
@@ -2997,17 +2997,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign_D3D1x_HAL_2
@@ -3024,12 +3024,12 @@ struct RefHolder {
     RefTarget* target;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL(RefHolder* holder, RefTarget* value)
+RefHolder* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL(RefHolder* holder, RefTarget* src)
 {
     RefTarget* current = holder->target;
     if (current)
         current->Release();
-    holder->target = value;
+    holder->target = src;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL
@@ -3065,17 +3065,17 @@ struct Object4
 };
 
 
-void* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2(Object3* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2(Object3* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        apArg2->m0->vf1(apArg2);
+        src->m0->vf1(src);
     }
     if (apArg1->m0 != 0)
     {
         apArg1->m0->vf2();
     }
-    apArg1->m0 = (Object4*)apArg2->m0;
+    apArg1->m0 = (Object4*)src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2
@@ -3094,14 +3094,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3
@@ -3124,17 +3124,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL
@@ -3151,17 +3151,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL_2(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL_2(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL_2
@@ -3178,17 +3178,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_HAL(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_HAL(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_HAL
@@ -3241,17 +3241,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign_D3D1x_HAL_2
@@ -4967,18 +4967,18 @@ struct Element
     Tail tail;
 };
 
-void Scaleform_ConstructorMov_ConstructArray_HAL(Element* element, uint64_t count)
+void Scaleform_ConstructorMov_ConstructArray_HAL(Element* p, uint64_t count)
 {
     if (count == 0)
         return;
 
     do {
-        if (element)
+        if (p)
         {
-            element->unk00 = 0;
-            Scaleform_Render_MatrixState_ctor_Render_HAL(&element->unk10);
+            p->unk00 = 0;
+            Scaleform_Render_MatrixState_ctor_Render_HAL(&p->unk10);
 
-            Tail* tail = &element->tail;
+            Tail* tail = &p->tail;
             tail->unk08 = 0;
             tail->unk10 = 0;
             tail->unk18 = 0;
@@ -4989,7 +4989,7 @@ void Scaleform_ConstructorMov_ConstructArray_HAL(Element* element, uint64_t coun
             tail->unk30 = 0;
             tail->unk40 = 0;
         }
-        ++element;
+        ++p;
     } while (--count != 0);
 }
 }   // namespace ns_Scaleform_ConstructorMov_ConstructArray_HAL
@@ -5137,7 +5137,7 @@ struct HAL {
 
 void Scaleform_Render_D3D1x_RenderTargetData_UpdateData(RenderBuffer* renderBuffer, ID3D11View* renderTargetView, DepthStencilBuffer* depthBuffer, ID3D11View* depthStencilView);
 
-RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* texture, bool useDepth)
+RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* texture, bool needsStencil)
 {
     if (texture == 0 || texture->valid != 1)
         return 0;
@@ -5156,15 +5156,15 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
     ID3D11Device* manager = hal->manager;
     Resource* resource = texture->resource;
     ID3D11View* depthView = 0;
-    ID3D11View* renderView = 0;
+    ID3D11View* prtView = 0;
     ManagerVtable* managerVtable = *(ManagerVtable**)manager;
-    int status = managerVtable->getView(manager, resource->unk08, 0, &renderView);
+    int status = managerVtable->getView(manager, resource->unk08, 0, &prtView);
 
     RenderBuffer* result = buffer;
     if (status >= 0)
     {
         DepthStencilBuffer* depth = 0;
-        if (useDepth)
+        if (needsStencil)
         {
             Object depthSize;
             depthSize.width = texture->width;
@@ -5179,7 +5179,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
                     depthView = holder->view;
             }
         }
-        Scaleform_Render_D3D1x_RenderTargetData_UpdateData(buffer, renderView, depth, depthView);
+        Scaleform_Render_D3D1x_RenderTargetData_UpdateData(buffer, prtView, depth, depthView);
         if (depth != 0)
             depth->LocalRelease();
     }
@@ -5188,8 +5188,8 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
         result = 0;
     }
 
-    if (renderView != 0)
-        renderView->LocalRelease();
+    if (prtView != 0)
+        prtView->LocalRelease();
 
     return result;
 }
@@ -5214,17 +5214,17 @@ struct BlendStackEntry
 };
 void Scaleform_RefCountImpl_Release(Interface*);
 
-void Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct(BlendStackEntry* holder)
+void Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct(BlendStackEntry* p)
 {
-    LocalInterface* first = holder->unk10;
+    LocalInterface* first = p->unk10;
     if (first)
         first->unk10();
 
-    LocalInterface* second = holder->pRenderTarget;
+    LocalInterface* second = p->pRenderTarget;
     if (second)
         second->unk10();
 
-    LocalInterface* third = holder->pPrimitive;
+    LocalInterface* third = p->pPrimitive;
     if (third)
         Scaleform_RefCountImpl_Release((Interface*)third);
 }
@@ -5636,9 +5636,9 @@ public:
 }
 
 // Hands back the value it was given.
-int MonitorAPO::Scaleform_Render_ProfileViews_GetBlendMode(int value)
+int MonitorAPO::Scaleform_Render_ProfileViews_GetBlendMode(int mode)
 {
-    return value;
+    return mode;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetBlendMode
 
@@ -5858,9 +5858,9 @@ struct Object2
 };
 
 
-Object2* Scaleform_Render_ProfileModifier_GetClearColor(void* apArg1, Object2* apArg2, void* apArg3, Object* apArg4)
+Object2* Scaleform_Render_ProfileModifier_GetClearColor(void* apArg1, Object2* apArg2, void* apArg3, Object* c)
 {
-    apArg2->m0 = apArg4->m0;
+    apArg2->m0 = c->m0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ProfileModifier_GetClearColor
@@ -5881,9 +5881,9 @@ struct Object2
 };
 
 
-Object2* Scaleform_Render_ProfileViews_GetClearColor(void* apArg1, Object2* apArg2, Object* apArg3)
+Object2* Scaleform_Render_ProfileViews_GetClearColor(void* apArg1, Object2* apArg2, Object* c)
 {
-    apArg2->m0 = apArg3->m0;
+    apArg2->m0 = c->m0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetClearColor
@@ -5904,9 +5904,9 @@ struct Object2
 };
 
 
-Object2* Scaleform_Render_ProfileModifier_GetColor(void* apArg1, Object2* apArg2, void* apArg3, Object* apArg4)
+Object2* Scaleform_Render_ProfileModifier_GetColor(void* apArg1, Object2* apArg2, void* apArg3, Object* color)
 {
-    apArg2->m0 = apArg4->m0;
+    apArg2->m0 = color->m0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ProfileModifier_GetColor
@@ -5927,9 +5927,9 @@ struct Object2
 };
 
 
-Object2* Scaleform_Render_ProfileViews_GetColor(void* apArg1, Object2* apArg2, Object* apArg3)
+Object2* Scaleform_Render_ProfileViews_GetColor(void* apArg1, Object2* apArg2, Object* color)
 {
-    apArg2->m0 = apArg3->m0;
+    apArg2->m0 = color->m0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetColor
@@ -6274,9 +6274,9 @@ namespace Render {
 }
 
 Scaleform::Render::RenderEvent& Scaleform_Render_D3D1x_HAL_GetEvent(Scaleform::Render::HAL* hal,
-                                            Scaleform::Render::EventType type)
+                                            Scaleform::Render::EventType eventType)
 {
-    return hal->HAL::GetEvent(type);
+    return hal->HAL::GetEvent(eventType);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetEvent
 
@@ -6514,9 +6514,9 @@ public:
 }
 
 // Hands back the value it was given.
-int MonitorAPO::Scaleform_Render_ProfileViews_GetFillType(int value)
+int MonitorAPO::Scaleform_Render_ProfileViews_GetFillType(int fill)
 {
-    return value;
+    return fill;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetFillType
 
@@ -7386,12 +7386,12 @@ public:
 
 // Writes the four channels as floats in 0..1.
 // src: PC_PDB_2019 0x14214cfe0
-void Color::GetRGBAFloat(float* r, float* g, float* b, float* a) const
+void Color::GetRGBAFloat(float* pr, float* pg, float* pb, float* pa) const
 {
-    *r = (GetRed() == 0) ? 0.0f : (GetRed() / 255.0f);
-    *g = (GetGreen() == 0) ? 0.0f : (GetGreen() / 255.0f);
-    *b = (GetBlue() == 0) ? 0.0f : (GetBlue() / 255.0f);
-    *a = (GetAlpha() == 0) ? 0.0f : (GetAlpha() / 255.0f);
+    *pr = (GetRed() == 0) ? 0.0f : (GetRed() / 255.0f);
+    *pg = (GetGreen() == 0) ? 0.0f : (GetGreen() / 255.0f);
+    *pb = (GetBlue() == 0) ? 0.0f : (GetBlue() / 255.0f);
+    *pa = (GetAlpha() == 0) ? 0.0f : (GetAlpha() / 255.0f);
 }
 
 }
@@ -8505,7 +8505,7 @@ void Scaleform_Render_HAL_notifyHandlers(HAL* hal, uint32_t mode);
 bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
 {
     ID3D11Device* device;
-    ID3D11DeviceContext* context;
+    ID3D11DeviceContext* pd3dDeviceContext;
     TextureManager* textureManager;
     void* cache;
     uint32_t allocFlags;
@@ -8518,13 +8518,13 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
         return false;
     hal->device = device;
 
-    context = params->context;
-    if (!context)
-        device->vtable->unk140(device, &context);
-    hal->context = context;
-    Scaleform_Render_D3D1x_RenderEvent_pContext = context;
+    pd3dDeviceContext = params->context;
+    if (!pd3dDeviceContext)
+        device->vtable->unk140(device, &pd3dDeviceContext);
+    hal->context = pd3dDeviceContext;
+    Scaleform_Render_D3D1x_RenderEvent_pContext = pd3dDeviceContext;
 
-    context->vtable->unk08(context);
+    pd3dDeviceContext->vtable->unk08(pd3dDeviceContext);
     hal->device->vtable->unk08(hal->device);
     hal->context->vtable->unk08(hal->context);
 
@@ -8863,9 +8863,9 @@ public:
 };
 
 // Whether the given node is the one this list object carries.
-bool List::IsNull(MovieDefRootNode const* pNode) const
+bool List::IsNull(MovieDefRootNode const* p) const
 {
-    return pNode == (this ? reinterpret_cast<MovieDefRootNode const*>(this) - 1 : 0);
+    return p == (this ? reinterpret_cast<MovieDefRootNode const*>(this) - 1 : 0);
 }
 }   // namespace ns_Scaleform_List_IsNull_HALNotify
 
@@ -8947,16 +8947,16 @@ public:
     uint64_t unknown0a8;
 };
 
-bool Scaleform_Render_D3D1x_RenderSync_IsPending(RenderSync* object, FenceType type, uint64_t index, const FenceFrame& frame)
+bool Scaleform_Render_D3D1x_RenderSync_IsPending(RenderSync* object, FenceType waitType, uint64_t handle, const FenceFrame& parent)
 {
-    if (index == 0)
+    if (handle == 0)
         return false;
     List* list = &object->unknown010;
     if (list->unknown008 == list)
         return false;
-    if (index == object->unknown0a8)
+    if (handle == object->unknown0a8)
         return true;
-    Fence* fence = (Fence*)index;
+    Fence* fence = (Fence*)handle;
     FenceManager* manager = fence->unknown020;
     void* argument = fence->unknown028;
     uint32_t flag = 1;
@@ -9480,14 +9480,14 @@ struct MeshCacheListSet
 
 }
 
-void Scaleform_Render_MeshCacheListSet_RemoveNode(Scaleform::Render::MeshCacheListSet* object, Scaleform::Render::MeshCacheItem* item)
+void Scaleform_Render_MeshCacheListSet_RemoveNode(Scaleform::Render::MeshCacheListSet* object, Scaleform::Render::MeshCacheItem* p)
 {
-    item->previous->next = item->next;
-    item->next->previous = item->previous;
-    int32_t slot = item->slotIndex;
-    item->previous = (Scaleform::Render::MeshCacheItem*)(intptr_t)-1;
-    item->next = (Scaleform::Render::MeshCacheItem*)(intptr_t)-1;
-    object->Slots[slot].unknown010 -= item->size;
+    p->previous->next = p->next;
+    p->next->previous = p->previous;
+    int32_t slot = p->slotIndex;
+    p->previous = (Scaleform::Render::MeshCacheItem*)(intptr_t)-1;
+    p->next = (Scaleform::Render::MeshCacheItem*)(intptr_t)-1;
+    object->Slots[slot].unknown010 -= p->size;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_RemoveNode
 
@@ -9896,12 +9896,12 @@ struct Container {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(Container* container, Container* unused, uint64_t newCount);
 void Scaleform_ConstructorMov_ConstructArray_HAL(void* element, uint64_t count);
 
-void Scaleform_ArrayData_Resize_RenderTargetEntry(Container* container, uint64_t newCount)
+void Scaleform_ArrayData_Resize_RenderTargetEntry(Container* container, uint64_t newSize)
 {
     uint64_t oldCount = container->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(container, container, newCount);
-    if (newCount > oldCount)
-        Scaleform_ConstructorMov_ConstructArray_HAL(container->data + oldCount * 0x310, newCount - oldCount);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(container, container, newSize);
+    if (newSize > oldCount)
+        Scaleform_ConstructorMov_ConstructArray_HAL(container->data + oldCount * 0x310, newSize - oldCount);
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_RenderTargetEntry
 
@@ -10048,17 +10048,17 @@ bool HAL::RestoreAfterReset()
         {
             ID3D11DeviceContext* manager = this->manager;
             Holder* holder = this->holder;
-            void* first;
-            void* second;
-            manager->OMGetRenderTargets(1, &first, &second);
+            void* rtView;
+            void* dsView;
+            manager->OMGetRenderTargets(1, &rtView, &dsView);
 
             Intermediate* intermediate = holder->unk00;
-            if (intermediate && first)
+            if (intermediate && rtView)
             {
                 Result* result = intermediate->result;
-                result->firstValue = first;
-                if (second)
-                    result->secondValue = second;
+                result->firstValue = rtView;
+                if (dsView)
+                    result->secondValue = dsView;
             }
         }
 
@@ -10241,10 +10241,10 @@ struct Cxform
 
 void Scaleform_Render_ShaderInterfaceBase_SetUniform(void*, void*, int, void*, int, int, int);
 
-void Scaleform_Render_ShaderInterfaceBase_SetCxform(void* apArg1, void* apArg2, Cxform* apArg3, int apArg4, int apArg5)
+void Scaleform_Render_ShaderInterfaceBase_SetCxform(void* apArg1, void* sd, Cxform* cx, int index, int batch)
 {
-    Scaleform_Render_ShaderInterfaceBase_SetUniform(apArg1, apArg2, 5, apArg3, 4, apArg4, apArg5);
-    Scaleform_Render_ShaderInterfaceBase_SetUniform(apArg1, apArg2, 4, &apArg3->m10, 4, apArg4, apArg5);
+    Scaleform_Render_ShaderInterfaceBase_SetUniform(apArg1, sd, 5, cx, 4, index, batch);
+    Scaleform_Render_ShaderInterfaceBase_SetUniform(apArg1, sd, 4, &cx->m10, 4, index, batch);
 }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetCxform
 
@@ -10299,27 +10299,27 @@ struct Object5
 };
 
 
-void FenceWrapperList::SetDevice(ID3D11Device* apArg2, ID3D11DeviceContext* apArg3)
+void FenceWrapperList::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pdeviceCtx)
 {
-    if (apArg2 != 0)
+    if (pdevice != 0)
     {
-        apArg2->AddRef(apArg2, apArg3);
+        pdevice->AddRef(pdevice, pdeviceCtx);
     }
     if (m20 != 0)
     {
         m20->unk10();
     }
-    m20 = (Object3*)apArg2;
-    if (apArg3 != 0)
+    m20 = (Object3*)pdevice;
+    if (pdeviceCtx != 0)
     {
-        apArg3->AddRef();
+        pdeviceCtx->AddRef();
     }
     if (m28 != 0)
     {
         m28->unk10();
     }
-    slots[1] = apArg3;
-    if (m20 != 0 && apArg3 != 0)
+    slots[1] = pdeviceCtx;
+    if (m20 != 0 && pdeviceCtx != 0)
     {
         unk8();
         return;
@@ -10373,17 +10373,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x14214fd50
-bool RenderSync::SetDevice(ID3D11Device* device, ID3D11DeviceContext* context)
+bool RenderSync::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pdeviceCtx)
 {
-    if (device && context) {
+    if (pdevice && pdeviceCtx) {
         D3D11_QUERY_DESC desc = {};
         desc.Query = D3D11_QUERY_EVENT;
-        ID3D11Query* query = nullptr;
-        const HRESULT result = device->CreateQuery(&desc, &query);
-        if (query) {
-            query->Release();
-            pDevice = device;
-            pDeviceContext = context;
+        ID3D11Query* pquery = nullptr;
+        const HRESULT result = pdevice->CreateQuery(&desc, &pquery);
+        if (pquery) {
+            pquery->Release();
+            pDevice = pdevice;
+            pDeviceContext = pdeviceCtx;
         }
         if (FAILED(result))
             return false;
@@ -10392,7 +10392,7 @@ bool RenderSync::SetDevice(ID3D11Device* device, ID3D11DeviceContext* context)
         pDeviceContext = nullptr;
         ReleaseOutstandingFrames();
     }
-    Fences.SetDevice(device, context);
+    Fences.SetDevice(pdevice, pdeviceCtx);
     return true;
 }
 }
@@ -10409,9 +10409,9 @@ struct HAL
     void Scaleform_Render_HAL_SetDisplayPass(int v);
 };
 
-void HAL::Scaleform_Render_HAL_SetDisplayPass(int v)
+void HAL::Scaleform_Render_HAL_SetDisplayPass(int pass)
 {
-    f = v;
+    f = pass;
 }
 }   // namespace ns_Scaleform_Render_HAL_SetDisplayPass
 
@@ -11649,20 +11649,20 @@ struct MatrixState
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_HAL_SetStereoImpl(HAL* apArg1, void* apArg2)
+void Scaleform_Render_HAL_SetStereoImpl(HAL* apArg1, void* simpl)
 {
     MatrixState* value2 = apArg1->m28;
-    if (apArg2 != 0)
+    if (simpl != 0)
     {
         void* value = apArg1->m28;
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(simpl, simpl);
         value2 = (MatrixState*)value;
     }
     if (value2->S3DImpl != 0)
     {
         Scaleform_RefCountImpl_Release(value2->S3DImpl);
     }
-    value2->S3DImpl = apArg2;
+    value2->S3DImpl = simpl;
 }
 }   // namespace ns_Scaleform_Render_HAL_SetStereoImpl
 
@@ -11693,20 +11693,20 @@ struct Inner {
     Handler* handler;
 };
 
-void Scaleform_Render_HAL_SetStereoParams(HAL* owner, Param* param)
+void Scaleform_Render_HAL_SetStereoParams(HAL* owner, Param* sParams)
 {
-    if (param->value == 0.0f)
+    if (sParams->value == 0.0f)
     {
         float one = real_3f800000;
-        float d = param->unk0c;
+        float d = sParams->unk0c;
         float root = sqrtf(one / d / d + one);
-        param->value = param->unk08 / root * real_40228f5c;
+        sParams->value = sParams->unk08 / root * real_40228f5c;
     }
 
     Inner* inner = (Inner*)owner->unk28;
     Handler* handler = inner->handler;
     if (handler != 0)
-        handler->unk08(param);
+        handler->unk08(sParams);
 }
 }   // namespace ns_Scaleform_Render_HAL_SetStereoParams
 
@@ -12948,9 +12948,9 @@ struct Object
 
 void Scaleform_Render_StaticShaderManager_SetFilterFill(void*, void*, void*, void*, void*, void*, int, int, void*, void*);
 
-void Scaleform_Render_ShaderHAL_drawFilter(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, int apArg7, int apArg8, void* apArg9)
+void Scaleform_Render_ShaderHAL_drawFilter(Object* apArg1, void* mvp, void* cx, void* filter, void* targets, void* shaders, int pass, int passCount, void* pvf)
 {
-    Scaleform_Render_StaticShaderManager_SetFilterFill(&apArg1->m358, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9, &apArg1->m374c8);
+    Scaleform_Render_StaticShaderManager_SetFilterFill(&apArg1->m358, mvp, cx, filter, targets, shaders, pass, passCount, pvf, &apArg1->m374c8);
     apArg1->vf88();
     apArg1->vf93(6, 6 - 5);
 }
@@ -13703,14 +13703,14 @@ struct HAL
     void notifyHandlers(uint32_t arg);
 };
 
-void HAL::notifyHandlers(uint32_t arg)
+void HAL::notifyHandlers(uint32_t type)
 {
     ListItem* current = sentinel.next;
     uint64_t* mark = &sentinel.field08;
     while (current != (mark ? reinterpret_cast<ListItem*>(reinterpret_cast<char*>(mark) - 8) : 0))
     {
         ListItem* next = current->next;
-        current->unk08(arg);
+        current->unk08(type);
         current = next;
     }
 }
@@ -13728,16 +13728,16 @@ struct Owner
 
 void Scaleform_Render_ShaderInterfaceBase_SetUniform(void* target, void* data, int id, int other, int value, int zero1, int zero2);
 
-void Scaleform_Render_ShaderHAL_profilerApplyUniform(Owner* owner, int mode, int value, int other)
+void Scaleform_Render_ShaderHAL_profilerApplyUniform(Owner* owner, int uniform, int components, int values)
 {
     void* data = &owner->unk38618;
-    switch (mode)
+    switch (uniform)
     {
     case 0:
-        Scaleform_Render_ShaderInterfaceBase_SetUniform(&owner->unk374c8, data, 22, other, value, 0, 0);
+        Scaleform_Render_ShaderInterfaceBase_SetUniform(&owner->unk374c8, data, 22, values, components, 0, 0);
         break;
     case 1:
-        Scaleform_Render_ShaderInterfaceBase_SetUniform(&owner->unk374c8, data, 11, other, value, 0, 0);
+        Scaleform_Render_ShaderInterfaceBase_SetUniform(&owner->unk374c8, data, 11, values, components, 0, 0);
         break;
     }
 }
@@ -13957,15 +13957,15 @@ struct PrimitiveBatch
 // src: PC_PDB_2019 0x1421558a0
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
-    void* tmp;
-    int tmp2;
+    void* pb;
+    int offset;
     int value = pmeshBase->m68;
     Object5* value2 = pmeshBase->m60;
     Object4* value3 = this->m38690;
-    tmp = pmeshBase->m58->m40;
-    tmp2 = value;
+    pb = pmeshBase->m58->m40;
+    offset = value;
     value3->vf19(value2->m40, 0 + 0x39, 0);
-    this->m38690->vf18(0, 0 + 1, &tmp, pbatch->pFormat, &tmp2);
+    this->m38690->vf18(0, 0 + 1, &pb, pbatch->pFormat, &offset);
     return pmeshBase->m78 >> 1;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_PrimitiveBatch
@@ -13997,12 +13997,12 @@ struct FilterPrimitive {
     List* pFilters;
 };
 
-bool Scaleform_Render_D3D1x_HAL_shouldRenderFilters(HAL* obj, FilterPrimitive* arg)
+bool Scaleform_Render_D3D1x_HAL_shouldRenderFilters(HAL* obj, FilterPrimitive* prim)
 {
     if (obj->inner.unk08() >= 2)
         return true;
 
-    List* list = arg->pFilters;
+    List* list = prim->pFilters;
     uint32_t count = (uint32_t)Scaleform_Render_FilterSet_GetFilterCount(list);
     for (uint32_t i = 0; i < count; i++)
     {

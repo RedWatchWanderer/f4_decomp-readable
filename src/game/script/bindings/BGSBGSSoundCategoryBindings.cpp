@@ -34,7 +34,7 @@ struct SourceOwner : SourceOwnerBase, EventSource {
 };
 
 // Opens a scope on owner's event source and fires it with no arguments.
-void GameScript_mem_SoundCategory_Pause(void* unused1, void* unused2, SourceOwner* owner) {
+void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, SourceOwner* owner) {
     BSSoundCategoryHandle scope;
     BSSoundCategoryHandle_ctor(&scope, owner);
     BSSoundCategoryHandle_Pause(&scope, 0, 0);
@@ -59,7 +59,7 @@ struct Wrapper {
 //
 // The unused first two parameters are what put the live argument in r8; the
 // 8-byte local is then allocated in r8's home slot (`lea rcx,[rsp+0x40]`).
-void GameScript_mem_SoundCategory_UnPause(void* pUnused1, void* pUnused2, void* pArgument)
+void GameScript_mem_SoundCategory_UnPause(void* apVM, void* auiStackID, void* pArgument)
 {
     Wrapper kWrapper;
 
@@ -84,7 +84,7 @@ struct Wrapper {
 
 // Builds the wrapper from the third argument and finishes it.
 // src: reasoned name (sibling of 0x1413b7910; differs only in the finisher)
-void GameScript_mem_SoundCategory_Mute(void* pUnused1, void* pUnused2, void* pArgument)
+void GameScript_mem_SoundCategory_Mute(void* apVM, void* auiStackID, void* pArgument)
 {
     Wrapper kWrapper;
 
@@ -111,9 +111,9 @@ struct Holder
 // src: reasoned name
 void GameScript_mem_SoundCategory_UnMute(void* apVM, void* auiStackID, void* apSelf)
 {
-    Holder holder;
-    BSSoundCategoryHandle_ctor(&holder, apSelf != NULL ? (char*)apSelf + 0x30 : NULL);
-    BSSoundCategoryHandle_Unmute(&holder, 0, 0);
+    Holder catHandle;
+    BSSoundCategoryHandle_ctor(&catHandle, apSelf != NULL ? (char*)apSelf + 0x30 : NULL);
+    BSSoundCategoryHandle_Unmute(&catHandle, 0, 0);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_UnMute
 
@@ -130,7 +130,7 @@ struct Object
 void BSSoundCategoryHandle_ctor(void*, void*, Object*);
 void BSSoundCategoryHandle_SetVolume(void*, float);
 
-void GameScript_mem_SoundCategory_SetVolume(void* apArg1, void* apArg2, Object* apArg3, float apArg4)
+void GameScript_mem_SoundCategory_SetVolume(void* apVM, void* auiStackID, Object* apArg3, float arg1)
 {
     __int64 tmp;
     void* value;
@@ -143,7 +143,7 @@ void GameScript_mem_SoundCategory_SetVolume(void* apArg1, void* apArg2, Object* 
         value = 0;
     }
     BSSoundCategoryHandle_ctor(&tmp, value, apArg3);
-    BSSoundCategoryHandle_SetVolume(&tmp, apArg4);
+    BSSoundCategoryHandle_SetVolume(&tmp, arg1);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_SetVolume
 
@@ -169,11 +169,11 @@ struct TargetHandle {
 
 // Wraps the holder's target in a handle (none for a null holder) and passes the value to it.
 // src: reasoned (FUN_ placeholder until the owning class is known)
-void GameScript_mem_SoundCategory_SetFrequency(void* unused0, void* unused1, Holder* holder, float value)
+void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, Holder* holder, float arg1)
 {
     TargetHandle handle;
     handle.BSSoundCategoryHandle_ctor(holder ? &holder->target : 0);
-    handle.BSSoundCategoryHandle_SetFrequency(value);
+    handle.BSSoundCategoryHandle_SetFrequency(arg1);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_SetFrequency
 
@@ -223,10 +223,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_BGSSoundCategory_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_BGSSoundCategory_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_BGSSoundCategory_void_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -272,10 +272,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BGSSoundCategory_void_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_BGSSoundCategory_void_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_BGSSoundCategory_void_float_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -346,12 +346,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 
 // src: reasoned name (unpacks one argument, calls the static native function pointer, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(stack, vm);
+    void* argument = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM);
     if (argument)
-        function(vm, stackID, argument);
+        apStub(apVM, auiStackID, argument);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -363,12 +363,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -428,12 +428,12 @@ typedef void (*VisitFunc)(void* context, int mode, void* hit, float value);
 
 // Looks the hit up, reports it through the visitor and hands the caller a copy
 // of the cached script value.
-extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(void* arSelf, VisitFunc visit, float value, void* apVM, int mode,
-                              Variable* out) {
+extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(void* arSelf, VisitFunc apStub, float p1, void* apVM, int auiStackID,
+                              Variable* arRetValue) {
     bool ok = true;
-    void* hit = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM, value);
+    void* hit = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM, p1);
     if (hit)
-        visit(apVM, mode, hit, value);
+        apStub(apVM, auiStackID, hit, p1);
     else
         ok = false;
 
@@ -445,7 +445,7 @@ extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(v
 
     Variable temp;
     temp = BSScript_Variable_QNoneValue_noneVar;
-    temp.swap(*out);
+    temp.swap(*arRetValue);
     return ok;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory
@@ -462,11 +462,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x86u, BSScript_Object_GetHandle(obj));
         } else {
@@ -474,7 +474,7 @@ void* BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(const void* var) 
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -583,11 +583,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategory(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategory(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSSoundCategory, void>::MarshallAndDispatch(
@@ -669,12 +669,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSSoundCategory, void, float>::MarshallAndDispatch(
@@ -700,11 +700,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x86, BSScript_Object_GetHandle(sub))) {
             return true;
         }

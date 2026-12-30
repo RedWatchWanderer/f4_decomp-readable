@@ -463,10 +463,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSFormStreamer_lambda_2f5b605a_operator_call(const uint32_t& key, void* const& item)
+bool BGSFormStreamer_lambda_2f5b605a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -488,9 +488,9 @@ namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl(void** handle)
+bool BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl
@@ -574,12 +574,12 @@ struct FileArray
     int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(const WriteFileNameFunctor& arFunctor) const;
 };
 
-int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(const WriteFileNameFunctor& arFunctor) const
+int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(const WriteFileNameFunctor& functor) const
 {
     FileIterator kIter = begin();
     FileIterator kEnd = end();
     for (; kIter != kEnd; ++kIter)
-        arFunctor(*kIter);
+        functor(*kIter);
     return 1;
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432
@@ -663,12 +663,12 @@ struct FileArray
     int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(const WriteFileNameFunctor& arFunctor) const;
 };
 
-int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(const WriteFileNameFunctor& arFunctor) const
+int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(const WriteFileNameFunctor& functor) const
 {
     FileIterator kIter = begin();
     FileIterator kEnd = end();
     for (; kIter != kEnd; ++kIter)
-        arFunctor(*kIter);
+        functor(*kIter);
     return 1;
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9
@@ -682,7 +682,7 @@ struct Cls {
     const char* cursor;
 };
 
-extern "C" Cls* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(Cls* self, char* dest)
+extern "C" Cls* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(Cls* self, char* apValue)
 {
     const char* cursor2 = self->cursor;
     char buf[4];
@@ -700,7 +700,7 @@ extern "C" Cls* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(Cls
     uint32_t len = *reinterpret_cast<uint32_t*>(buf);
     self->cursor = cursor2;
     if (len != 0) {
-        strcpy_s(dest, len, self->cursor);
+        strcpy_s(apValue, len, self->cursor);
         self->cursor += len;
     }
     return self;

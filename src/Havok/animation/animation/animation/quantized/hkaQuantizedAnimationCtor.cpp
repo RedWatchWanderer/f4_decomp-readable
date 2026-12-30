@@ -252,10 +252,10 @@ class hkaQuantizedAnimation
 };
 
 // src: PC_PDB_2019 0x141fa8930
-void hkaQuantizedAnimation::swizzleEndian32(void* data, int numWords)
+void hkaQuantizedAnimation::swizzleEndian32(void* valInOut, int n)
 {
-    unsigned char* bytes = static_cast<unsigned char*>(data);
-    ptrdiff_t remaining = numWords;
+    unsigned char* bytes = static_cast<unsigned char*>(valInOut);
+    ptrdiff_t remaining = n;
     if (remaining > 0)
     {
         do
@@ -329,12 +329,12 @@ struct hkaQuantizedAnimationBuilder
 };
 
 
-hkaQuantizedAnimationBuilder* hkaQuantizedAnimationBuilder_ctor(hkaQuantizedAnimationBuilder* apArg1, hkaQuantizedAnimation& apArg2)
+hkaQuantizedAnimationBuilder* hkaQuantizedAnimationBuilder_ctor(hkaQuantizedAnimationBuilder* apArg1, hkaQuantizedAnimation& anim)
 {
-    apArg1->m0 = &apArg2.m38;
-    apArg1->m8 = &apArg2.m48;
-    apArg1->m10 = &apArg2.m50;
-    apArg1->m18 = &apArg2.m10;
+    apArg1->m0 = &anim.m38;
+    apArg1->m8 = &anim.m48;
+    apArg1->m10 = &anim.m50;
+    apArg1->m18 = &anim.m10;
     return apArg1;
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_ctor
@@ -831,8 +831,8 @@ void hkaQuantizedAnimationBuilder::appendValues( const hkArray< DynamicScalar >&
 	for ( int i = 0; i < data.getSize(); i++ )
 	{
 		const DynamicScalar& element = data[i];
-		const hkUint16 value = quantize16( base[ element.m_trackElement ], element.m_range );
-		appendData( value );
+		const hkUint16 qval = quantize16( base[ element.m_trackElement ], element.m_range );
+		appendData( qval );
 	}
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendValues_DynamicScalar
@@ -860,12 +860,12 @@ struct Writer;
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void*,SourceEntry*);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void*,void*);
 
-void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, IndexList* list, const hkQuaternionf* vertices)
+void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, IndexList* list, const hkQuaternionf* base)
 {
     for (int i = 0; i < list->count; ++i) {
         uint16_t index = list->indices[i].m_trackElement;
         uint8_t buffer[8];
-        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, (SourceEntry*)(&vertices[index]));
+        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, (SourceEntry*)(&base[index]));
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 2);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 4);
@@ -921,11 +921,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range(hkMemoryAllocator* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range(hkMemoryAllocator* object, uint32_t& reqNumInOut)
 {
-    int scaled = value << 5;
+    int scaled = reqNumInOut << 5;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 32;
+    reqNumInOut = scaled / 32;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range
@@ -951,11 +951,11 @@ public:
 
 // src: PC_PDB_2019 0x14193b610
 template <class T>
-T* hkMemoryAllocator::_bufAlloc(int& numElemsInOut)
+T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 {
-    int numBytes = numElemsInOut * (int)sizeof(T);
-    T* p = (T*)bufAlloc(numBytes);
-    numElemsInOut = numBytes / (int)sizeof(T);
+    int n = reqNumInOut * (int)sizeof(T);
+    T* p = (T*)bufAlloc(n);
+    reqNumInOut = n / (int)sizeof(T);
     return p;
 }
 
@@ -971,13 +971,13 @@ struct TrackCompressionParams
 
 void hkaQuantizedAnimation_TrackCompressionParams_ctor(TrackCompressionParams* item);
 
-void hkArrayUtil_construct_hkaQuantizedAnimation_TrackCompressionParams(TrackCompressionParams* items, int count)
+void hkArrayUtil_construct_hkaQuantizedAnimation_TrackCompressionParams(TrackCompressionParams* t, int n)
 {
-    if (count <= 0)
+    if (n <= 0)
         return;
 
-    uint64_t remaining = (uint32_t)count;
-    TrackCompressionParams* current = items;
+    uint64_t remaining = (uint32_t)n;
+    TrackCompressionParams* current = t;
     do
     {
         if (current != 0)
@@ -1238,10 +1238,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1301,10 +1301,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1390,10 +1390,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1418,10 +1418,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1562,16 +1562,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const StaticRotation* entry)
+void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const StaticRotation* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     StaticRotation* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -1599,16 +1599,16 @@ struct EntryArray
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const StaticScalar* entry)
+void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const StaticScalar* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(allocator, array, 0x20);
+        hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
     StaticScalar* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = t->unk00;
+        slot->unk10 = t->unk10;
     }
 
     ++array->size;
@@ -1992,7 +1992,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_StaticRotation(EntryArray* array, const StaticRotation* entry)
+void hkArray_pushBack_StaticRotation(EntryArray* array, const StaticRotation* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -2000,8 +2000,8 @@ void hkArray_pushBack_StaticRotation(EntryArray* array, const StaticRotation* en
     StaticRotation* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;
@@ -2029,7 +2029,7 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_StaticScalar(EntryArray* array, const StaticScalar* entry)
+void hkArray_pushBack_StaticScalar(EntryArray* array, const StaticScalar* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -2037,8 +2037,8 @@ void hkArray_pushBack_StaticScalar(EntryArray* array, const StaticScalar* entry)
     StaticScalar* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk10 = e->unk10;
     }
 
     ++array->size;

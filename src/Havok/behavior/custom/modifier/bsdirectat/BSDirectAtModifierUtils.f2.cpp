@@ -3,32 +3,32 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1420078c0
-float GetClampedSourceWSCounterActAngle(float value, float limit)
+float GetClampedSourceWSCounterActAngle(float aDiff, float aMax)
 {
-    if (limit > 0.0f)
+    if (aMax > 0.0f)
     {
-        if (value < 0.0f)
+        if (aDiff < 0.0f)
             return 0.0f;
-        if (value > limit)
-            return limit;
-        return value;
+        if (aDiff > aMax)
+            return aMax;
+        return aDiff;
     }
-    if (value < limit)
-        return limit;
-    if (value > 0.0f)
+    if (aDiff < aMax)
+        return aMax;
+    if (aDiff > 0.0f)
         return 0.0f;
-    return value;
+    return aDiff;
 }
 
 // @f4 0x1420078f0
-float hkMath_clamp_float_int_float(float value, int minValue, float maxValue)
+float hkMath_clamp_float_int_float(float x, int mi, float ma)
 {
-    float minFloat = (float)minValue;
-    if (value < minFloat)
+    float minFloat = (float)mi;
+    if (x < minFloat)
         return minFloat;
-    if (value > maxValue)
-        return maxValue;
-    return value;
+    if (x > ma)
+        return ma;
+    return x;
 }
 
 // @f4 0x142007910
@@ -60,14 +60,14 @@ hkBool WrapForNoYawLimit(BSDirectAtModifier& arMod, float& aYawTargetOffset)
     hkBool adjusted = false;
     if (!HasHeadingLimits(arMod) &&
         (hkMath::fabs(aYawTargetOffset) > pi / 2 || hkMath::fabs(arMod.m_headingOffset) > pi / 2)) {
-        float wrappedHeading = aYawTargetOffset;
-        float wrappedOffset = arMod.m_headingOffset;
-        BSCustomUtils::Wrap(wrappedHeading, 0.0f, 2 * pi);
-        BSCustomUtils::Wrap(wrappedOffset, 0.0f, 2 * pi);
-        if (hkMath::fabs(wrappedHeading - wrappedOffset) < pi) {
-            aYawTargetOffset = wrappedHeading;
+        float targetHeadingOffsetWrapped = aYawTargetOffset;
+        float currentHeadingOffsetWrapped = arMod.m_headingOffset;
+        BSCustomUtils::Wrap(targetHeadingOffsetWrapped, 0.0f, 2 * pi);
+        BSCustomUtils::Wrap(currentHeadingOffsetWrapped, 0.0f, 2 * pi);
+        if (hkMath::fabs(targetHeadingOffsetWrapped - currentHeadingOffsetWrapped) < pi) {
+            aYawTargetOffset = targetHeadingOffsetWrapped;
             adjusted = true;
-            arMod.m_headingOffset = wrappedOffset;
+            arMod.m_headingOffset = currentHeadingOffsetWrapped;
         }
     }
     return adjusted;

@@ -72,7 +72,7 @@ public:
 };
 
 // src: RTTI (hkSkinBinding ctor)
-hkSkinBinding hkSkinBinding_ctor_hkMeshShape(hkaSkeleton* skeleton, const int16_t* mapping, const void* transforms, int32_t count) {
-    return hkSkinBinding(skeleton, mapping, transforms, count);
+hkSkinBinding hkSkinBinding_ctor_hkMeshShape(hkaSkeleton* skinnedMesh, const int16_t* worldFromBoneTransforms, const void* boneNames, int32_t numBones) {
+    return hkSkinBinding(skinnedMesh, worldFromBoneTransforms, boneNames, numBones);
 }
 }   // namespace ns_hkSkinBinding_ctor_hkMeshShape

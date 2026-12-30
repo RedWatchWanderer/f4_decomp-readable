@@ -86,7 +86,7 @@ namespace ns_EnchantmentItem_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);};
 class EnchantmentItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
 class Object:public TESForm{public:char unknown18[0xd8];EnchantmentItem* enchantment;BGSListForm* list;void MagicItem_InitItemImpl();void EnchantmentItem_InitItemImpl();};
-void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_InitItemImpl();EnchantmentItem* e=enchantment;unsigned id=(unsigned)(size_t)e;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e=dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(id));}enchantment=e;BGSListForm* l=list;id=(unsigned)(size_t)l;if(id){TESForm_AddCompileIndex(id,GetFile(-1));l=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(id));}list=l;}
+void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_InitItemImpl();EnchantmentItem* e=enchantment;unsigned uiID=(unsigned)(size_t)e;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));e=dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(uiID));}enchantment=e;BGSListForm* l=list;uiID=(unsigned)(size_t)l;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));l=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(uiID));}list=l;}
 }   // namespace ns_EnchantmentItem_InitItemImpl
 
 // @f4 0x1400736c0
@@ -130,9 +130,9 @@ bool HasUnitMagicItemModes(const MagicItem* item);
 
 // Tests whether the magic item can be used with the given form, by the form's type.
 // src: reasoned name unknown; kept as the placeholder.
-bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* form)
+bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* apOwner)
 {
-    TESObject* object = dynamic_cast<TESObject*>(form);
+    TESObject* object = dynamic_cast<TESObject*>(apOwner);
     bool result = false;
     if (object)
     {
@@ -311,11 +311,11 @@ bool MagicItem_HasEffect_EffectFlag(UnkFlagQuery* target, uint32_t flags);
 
 // Whether the owner's id is live and carries the 0x40000 bit, and the target does
 // not itself answer for that flag.
-bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* owner, UnkFlagQuery* target)
+bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* apCheckEffect, UnkFlagQuery* apValidationItem)
 {
     bool result = true;
-    if (target->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(owner->data_eArchetype) && static_cast<bool>(owner->data.flag40000))
-        result = !MagicItem_HasEffect_EffectFlag(target, 0x40000);
+    if (apValidationItem->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(apCheckEffect->data_eArchetype) && static_cast<bool>(apCheckEffect->data.flag40000))
+        result = !MagicItem_HasEffect_EffectFlag(apValidationItem, 0x40000);
     return result;
 }
 }   // namespace ns_EnchantmentItem_EnchantmentItemFilterValidationFunction
@@ -481,11 +481,11 @@ public:
 extern void MagicItem_SetDelivery(EnchantmentItem* item, int32_t value);
 
 // src: RTTI for EnchantmentItem, virtual slot 106; updates the stored value when permitted.
-void EnchantmentItem::SetDelivery(int32_t value)
+void EnchantmentItem::SetDelivery(int32_t aeDelivery)
 {
     if (CanUpdateValue()) {
-        *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(this) + 0xe0) = value;
-        MagicItem_SetDelivery(this, value);
+        *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(this) + 0xe0) = aeDelivery;
+        MagicItem_SetDelivery(this, aeDelivery);
     }
 }
 }   // namespace ns_EnchantmentItem_SetDelivery
@@ -851,9 +851,9 @@ void TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void*, void*);
 
 struct SCA0 { char pad[0xd0]; int v; };
 
-void FUN_140073CA0(SCA0* self, void* other)
+void FUN_140073CA0(SCA0* self, void* apFile)
 {
-    TESFile_GetChunkDataStructStream_EnchantmentItem_Data(other, &self->v);
+    TESFile_GetChunkDataStructStream_EnchantmentItem_Data(apFile, &self->v);
 }
 }   // namespace ns_EnchantmentItem_InitFromChunk
 
@@ -922,25 +922,25 @@ struct ScrapStreamer {
     }
 };
 
-void EnchantmentItem_Data_LoadFrom(Data* data, ScrapStreamer* reader)
+void EnchantmentItem_Data_LoadFrom(Data* data, ScrapStreamer* arStreamer)
 {
-    int cost = 0;
-    unsigned flags = 0;
+    int icostOverride = 0;
+    unsigned uiflags = 0;
     unsigned baseEnchantment = 0;
-    unsigned wornRestrictions = 0;
-    reader->Read(cost);
-    reader->Read(flags);
-    reader->Read(data->castType);
-    reader->Read(data->amount);
-    reader->Read(data->targetType);
-    reader->Read(data->enchantType);
-    reader->Read(data->chargeTime);
-    reader->Read(baseEnchantment);
-    reader->Read(wornRestrictions);
+    unsigned uiwornRestrictions = 0;
+    arStreamer->Read(icostOverride);
+    arStreamer->Read(uiflags);
+    arStreamer->Read(data->castType);
+    arStreamer->Read(data->amount);
+    arStreamer->Read(data->targetType);
+    arStreamer->Read(data->enchantType);
+    arStreamer->Read(data->chargeTime);
+    arStreamer->Read(baseEnchantment);
+    arStreamer->Read(uiwornRestrictions);
     data->baseEnchantment = baseEnchantment;
-    data->wornRestrictions = wornRestrictions;
-    data->cost = cost;
-    data->iFlags = flags;
+    data->wornRestrictions = uiwornRestrictions;
+    data->cost = icostOverride;
+    data->iFlags = uiflags;
 }
 }   // namespace ns_EnchantmentItem_Data_LoadFrom
 
@@ -951,10 +951,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EnchantmentItem_lambda_363ac66c_operator_call(const uint32_t& key, void* const& item)
+bool EnchantmentItem_lambda_363ac66c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -967,10 +967,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EnchantmentItem_lambda_4fc2fb53_operator_call(const uint32_t& key, void* const& item)
+bool EnchantmentItem_lambda_4fc2fb53_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -981,9 +981,9 @@ namespace ns_EnchantmentItem_lambda_dee671a6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool EnchantmentItem_lambda_dee671a6_operator_call(void*, void* entry)
+bool EnchantmentItem_lambda_dee671a6_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EnchantmentItem_lambda_dee671a6_operator_call
@@ -994,9 +994,9 @@ namespace ns_EnchantmentItem_lambda_dee671a6_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool EnchantmentItem_lambda_dee671a6_helper_func_cdecl(void** handle)
+bool EnchantmentItem_lambda_dee671a6_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EnchantmentItem_lambda_dee671a6_helper_func_cdecl
@@ -1008,10 +1008,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EnchantmentItem_lambda_50ad5b6c_operator_call(void* context, ManagedObject* const& object)
+bool EnchantmentItem_lambda_50ad5b6c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1065,17 +1065,17 @@ struct TESFile
 
 void EnchantmentItem_Data_LoadFrom(void* out, Key* key) throw();
 
-bool TESFile::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* out)
+bool TESFile::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* aStruct)
 {
-    Key key;
-    key.count = count;
-    BSStreamer_ScrapAllocator_Allocate(&key);
-    key.data = key.ptr;
-    key.id = id;
-    bool ok = TESFile_GetChunkData_uint(key.ptr, key.count);
+    Key buffer;
+    buffer.count = count;
+    BSStreamer_ScrapAllocator_Allocate(&buffer);
+    buffer.data = buffer.ptr;
+    buffer.id = id;
+    bool ok = TESFile_GetChunkData_uint(buffer.ptr, buffer.count);
     if (ok)
-        EnchantmentItem_Data_LoadFrom(out, &key);
-    BSStreamer_ScrapAllocator_Free(&key);
+        EnchantmentItem_Data_LoadFrom(aStruct, &buffer);
+    BSStreamer_ScrapAllocator_Free(&buffer);
     return ok;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_EnchantmentItem_Data
@@ -1102,15 +1102,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSListForm_TESForm_DefaultFormIDResolver_BGSListForm(FormReference<BGSListForm>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSListForm_TESForm_DefaultFormIDResolver_BGSListForm(FormReference<BGSListForm>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSListForm*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSListForm*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1141,15 +1141,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_EnchantmentItem(FormReference<EnchantmentItem>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_EnchantmentItem(FormReference<EnchantmentItem>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<EnchantmentItem*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<EnchantmentItem*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1317,10 +1317,10 @@ namespace ns_TESForm_DefaultFormIDResolver_BGSListForm_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSListForm; looks up a form and checks the requested type.
-BGSListForm* LookupListForm(void* context, const uint32_t* formID)
+BGSListForm* LookupListForm(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSListForm_operator_call
 
@@ -1330,10 +1330,10 @@ class EnchantmentItem : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and EnchantmentItem; looks up a form and checks the requested type.
-EnchantmentItem* LookupEnchantmentItem(void* context, const uint32_t* formID)
+EnchantmentItem* LookupEnchantmentItem(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_EnchantmentItem_operator_call
 
@@ -1469,12 +1469,12 @@ struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t EnchantmentItemPtrArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add(EnchantmentItem* const& item)
+uint32_t EnchantmentItemPtrArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add(EnchantmentItem* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(EnchantmentItem*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<EnchantmentItem**>(data)[index]) EnchantmentItem*(item);
+        new (&static_cast<EnchantmentItem**>(data)[index]) EnchantmentItem*(aValue);
     }
     return index;
 }
@@ -1508,10 +1508,10 @@ struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void EnchantmentItemPtrArray::Clear(bool freeMemory)
+void EnchantmentItemPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2098,9 +2098,9 @@ struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void EnchantmentItemPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void EnchantmentItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(EnchantmentItem*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(EnchantmentItem*));
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_MoveItems
 
@@ -2166,9 +2166,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::Erase(Iterator pos)
+Iterator PointerArray::Erase(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);

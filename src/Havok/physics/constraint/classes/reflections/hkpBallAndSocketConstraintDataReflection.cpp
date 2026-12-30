@@ -42,9 +42,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpBallAndSocketConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpBallAndSocketConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData
 
@@ -62,8 +62,8 @@ void hkpConstraintData_ctor(void*, unsigned int);
 
 void* getVtablehkpBallAndSocketConstraintData()
 {
-	Localm78 kLocalm78;
-	hkpConstraintData_ctor(&kLocalm78, 0);
+	Localm78 u;
+	hkpConstraintData_ctor(&u, 0);
 	return hkpBallAndSocketConstraintData_vftable;
 }
 }   // namespace ns_getVtablehkpBallAndSocketConstraintData

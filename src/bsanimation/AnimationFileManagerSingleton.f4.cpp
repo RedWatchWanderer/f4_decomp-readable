@@ -330,7 +330,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1416a6e50
-void AnimationFileManagerSingleton::UpdateForManager(const BSTSmartPointer<BSAnimationGraphManager>& manager)
+void AnimationFileManagerSingleton::UpdateForManager(const BSTSmartPointer<BSAnimationGraphManager>& aspManagerC)
 {
     AutoMemContext context(MC_ANIMATION);
     LoadedIdleLock.LockForRead();
@@ -339,7 +339,7 @@ void AnimationFileManagerSingleton::UpdateForManager(const BSTSmartPointer<BSAni
     for (unsigned int i = 0; i < WaitingForEventSendAS.GetSize(); ++i) {
         if (index != notFound)
             break;
-        if (WaitingForEventSendAS[i].manager.get() == manager.get())
+        if (WaitingForEventSendAS[i].manager.get() == aspManagerC.get())
             index = i;
     }
     const bool requested = index != notFound && SendIdleRequest(WaitingForEventSendAS[index]);
@@ -528,10 +528,10 @@ struct Target {
     void Fn(void* a, void* b, void* c, void* d);
 };
 
-void Target::Fn(void* a, void* b, void* c, void* d) {
+void Target::Fn(void* arAnimationFilename, void* arIdleHandle, void* aspAnimationGraph, void* aspManager) {
     AutoMemContext ctx(0x73);
     BSReadWriteLock_LockForWrite(&LoadedIdleLock);
-    BSTArray_Add_LoadingIdleAnimData(LoadingQueue, this, a, b, c, d);
+    BSTArray_Add_LoadingIdleAnimData(LoadingQueue, this, arAnimationFilename, arIdleHandle, aspAnimationGraph, aspManager);
     LoadedIdleLock.UnlockWrite();
 }
 }   // namespace ns_AddIdleWaitForLoad
@@ -1243,9 +1243,9 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     while (it != end() && eResult == BSContainer::Continue)
     {
-        bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
-        if (bRemove)
+        bool bshouldDelete = false;
+        eResult = aFunctor(*it, bshouldDelete);
+        if (bshouldDelete)
         {
             if (abRemoveFast)
                 it = RemoveFastAt(it);
@@ -1442,10 +1442,10 @@ struct IdleArray {
     void BSTArray_ConstructItems_LoadingIdleAnimData(unsigned start, unsigned count, const LoadingIdleAnimData& source);
 };
 // src: PC_PDB_2019 0x1416a9390
-void IdleArray::BSTArray_ConstructItems_LoadingIdleAnimData(unsigned start, unsigned count, const LoadingIdleAnimData& source) {
-    LoadingIdleAnimData* current = data + start;
-    for(unsigned i = 0; i < count; ++i, ++current)
-        new(current) LoadingIdleAnimData(source);
+void IdleArray::BSTArray_ConstructItems_LoadingIdleAnimData(unsigned aiStartIndex, unsigned aiCount, const LoadingIdleAnimData& aP0) {
+    LoadingIdleAnimData* current = data + aiStartIndex;
+    for(unsigned i = 0; i < aiCount; ++i, ++current)
+        new(current) LoadingIdleAnimData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadingIdleAnimData
 
@@ -1566,12 +1566,12 @@ private:
 // src: PC_PDB_2019 0x1416a94f0
 template <class T, class Allocator>
 template <class A1, class A2, class A3, class A4, class A5>
-void BSTArray<T, Allocator>::ConstructItems(uint32_t index, uint32_t count, A1&& a1, A2&& a2, A3&& a3, A4&& a4,
-                                            A5&& a5)
+void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, A1&& aP0, A2&& aP1, A3&& aP2, A4&& aP3,
+                                            A5&& aP4)
 {
-    T* item = static_cast<T*>(this->data) + index;
-    for (uint32_t i = 0; i < count; ++i, ++item) {
-        new (item) T(a1, a2, a3, a4, a5);
+    T* item = static_cast<T*>(this->data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++item) {
+        new (item) T(aP0, aP1, aP2, aP3, aP4);
     }
 }
 
@@ -1627,11 +1627,11 @@ struct NamedEntryArray
 	NamedEntry* data;  // 00
 };
 
-void NamedEntryArray::BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t a_start, uint32_t a_count, const BSFixedString& a_name, OwnedPointer&& a_object, uint64_t a_value)
+void NamedEntryArray::BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0, OwnedPointer&& aP1, uint64_t aP2)
 {
-	NamedEntry* entry = data + a_start;
-	for (uint32_t i = 0; i < a_count; ++i, ++entry)
-		new (entry) NamedEntry(a_name, static_cast<OwnedPointer&&>(a_object), a_value);
+	NamedEntry* entry = data + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++entry)
+		new (entry) NamedEntry(aP0, static_cast<OwnedPointer&&>(aP1), aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedIdleAnimData
 
@@ -1938,14 +1938,14 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager::VisitActiveGraph(void* target)
+void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 {
     ContextScope context(0x73);
     Locker locker(&lock);
     uint32_t index = uiActiveGraph;
     if (index < spGraphA_iSize) {
         uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
-        AnimationFileManagerSingleton_lambda_577a9ac9_operator_call(target, &entries[index]);
+        AnimationFileManagerSingleton_lambda_577a9ac9_operator_call(arFunctorC, &entries[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9

@@ -208,11 +208,11 @@ public:
     int count;                  // 0x38
 };
 
-hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const hclClothInstance& table)
+hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const hclClothInstance& clothInstance)
 {
     if (count > 0x400)
         return false;
-    const hclBuffer* item = table.m_buffers_m_data[index];
+    const hclBuffer* item = clothInstance.m_buffers_m_data[index];
     if (item->m_positions_m_numElements > 0x400)
         return false;
     if (count == 0)

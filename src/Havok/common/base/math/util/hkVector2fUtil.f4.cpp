@@ -60,43 +60,43 @@ namespace hkVector2Util {
 // src: PC_PDB_2019 0x141a846d0
 void convexHullSimplePolyline(const hkArrayBase<hkVector2f> &line, hkArray<int> &indicesOut) {
     int count = line.getSize();
-    Deque<int> hull(count * 2 - 2);
+    Deque<int> deque(count * 2 - 2);
     if (line[2].leftOfLine(line[0], line[1])) {
-        hull.pushFront(0);
-        hull.pushBack(1);
+        deque.pushFront(0);
+        deque.pushBack(1);
     } else {
-        hull.pushFront(1);
-        hull.pushBack(0);
+        deque.pushFront(1);
+        deque.pushBack(0);
     }
-    hull.pushFront(2);
-    hull.pushBack(2);
-    hkVector2f front = line[hull.front(0)];
-    hkVector2f next = line[hull.front(1)];
-    hkVector2f back = line[hull.back(0)];
-    hkVector2f previous = line[hull.back(1)];
+    deque.pushFront(2);
+    deque.pushBack(2);
+    hkVector2f bot0 = line[deque.front(0)];
+    hkVector2f bot1 = line[deque.front(1)];
+    hkVector2f top0 = line[deque.back(0)];
+    hkVector2f top1 = line[deque.back(1)];
     for (int i = 3; i < count; ++i) {
-        if (line[i].leftOfLine(front, next) && line[i].leftOfLine(previous, back))
+        if (line[i].leftOfLine(bot0, bot1) && line[i].leftOfLine(top1, top0))
             continue;
-        while (!line[i].leftOfLine(front, next)) {
-            hull.popFront();
-            front = next;
-            const int &frontIndex = hull.front(1);
-            next = line[frontIndex];
+        while (!line[i].leftOfLine(bot0, bot1)) {
+            deque.popFront();
+            bot0 = bot1;
+            const int &frontIndex = deque.front(1);
+            bot1 = line[frontIndex];
         }
-        hull.pushFront(i);
-        next = front;
-        front = line[hull.front(0)];
-        while (!line[i].leftOfLine(previous, back)) {
-            hull.popBack();
-            back = previous;
-            const int &backIndex = hull.back(1);
-            previous = line[backIndex];
+        deque.pushFront(i);
+        bot1 = bot0;
+        bot0 = line[deque.front(0)];
+        while (!line[i].leftOfLine(top1, top0)) {
+            deque.popBack();
+            top0 = top1;
+            const int &backIndex = deque.back(1);
+            top1 = line[backIndex];
         }
-        hull.pushBack(i);
-        previous = back;
-        back = line[hull.back(0)];
+        deque.pushBack(i);
+        top1 = top0;
+        top0 = line[deque.back(0)];
     }
-    hkVector2Util_Deque_int_get(&hull, indicesOut);
+    hkVector2Util_Deque_int_get(&deque, indicesOut);
 }
 }
 }   // namespace ns_hkVector2Util_convexHullSimplePolyline

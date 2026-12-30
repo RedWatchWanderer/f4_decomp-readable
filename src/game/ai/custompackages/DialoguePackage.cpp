@@ -55,8 +55,8 @@ namespace ns_DialoguePackage_lambda_3917b636_ctor {
 // DialoguePackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* DialoguePackage_lambda_3917b636_ctor(Self* self, Self* other) {
-    self->value = other->value;
+Self* DialoguePackage_lambda_3917b636_ctor(Self* self, Self* _AeNewPriority) {
+    self->value = _AeNewPriority->value;
     return self;
 }
 }   // namespace ns_DialoguePackage_lambda_3917b636_ctor
@@ -66,10 +66,10 @@ namespace ns_DialoguePackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialoguePackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool DialoguePackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialoguePackage_lambda_3917b636_operator_call
@@ -81,10 +81,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialoguePackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DialoguePackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -363,11 +363,11 @@ struct DialoguePackage
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ReferenceHandle* handle, Actor** reference);
 
-bool DialoguePackage_IsPackageOwner(DialoguePackage* owner, Actor* candidate)
+bool DialoguePackage_IsPackageOwner(DialoguePackage* owner, Actor* apOwner)
 {
     Actor* resolved = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&owner->target, &resolved);
-    const bool matches = resolved == candidate;
+    const bool matches = resolved == apOwner;
     if (resolved)
     {
         resolved->handleRef.Release();
@@ -871,8 +871,8 @@ namespace ns_DialoguePackage_lambda_b0a4483b_ctor {
 // DialoguePackage_lambda_b0a4483b_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* DialoguePackage_lambda_b0a4483b_ctor(Self* self, Self* other) {
-    self->value = other->value;
+Self* DialoguePackage_lambda_b0a4483b_ctor(Self* self, Self* _AeNewPriority) {
+    self->value = _AeNewPriority->value;
     return self;
 }
 }   // namespace ns_DialoguePackage_lambda_b0a4483b_ctor
@@ -882,10 +882,10 @@ namespace ns_DialoguePackage_lambda_b0a4483b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialoguePackage_lambda_b0a4483b_operator_call(unsigned int* apValue, void** appObject)
+bool DialoguePackage_lambda_b0a4483b_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialoguePackage_lambda_b0a4483b_operator_call
@@ -895,10 +895,10 @@ namespace ns_DialoguePackage_lambda_ceffc73d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialoguePackage_lambda_ceffc73d_operator_call(unsigned int* apValue, void** appObject)
+bool DialoguePackage_lambda_ceffc73d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DialoguePackage_lambda_ceffc73d_operator_call
@@ -909,9 +909,9 @@ namespace ns_DialoguePackage_lambda_3767e075_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DialoguePackage_lambda_3767e075_operator_call(void*, void** handle)
+bool DialoguePackage_lambda_3767e075_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialoguePackage_lambda_3767e075_operator_call
@@ -921,9 +921,9 @@ namespace ns_DialoguePackage_lambda_3767e075_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool DialoguePackage_lambda_3767e075_helper_func_cdecl(void* entry)
+bool DialoguePackage_lambda_3767e075_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialoguePackage_lambda_3767e075_helper_func_cdecl
@@ -935,10 +935,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialoguePackage_lambda_40a47cdb_operator_call(void* context, ManagedObject* const& object)
+bool DialoguePackage_lambda_40a47cdb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -955,10 +955,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialoguePackage_lambda_40a47cdb_helper_func_cdecl(ManagedObject* const& object)
+bool DialoguePackage_lambda_40a47cdb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

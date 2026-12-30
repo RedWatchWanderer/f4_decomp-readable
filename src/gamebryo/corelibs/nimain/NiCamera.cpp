@@ -105,13 +105,13 @@ void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 
   char acStackX_8 [8];
 
-  uint8_t auStackX_10 [8];
+  uint8_t usObsolete [8];
 
   NiAVObject_LoadBinary();
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(auStackX_10), (uint64_t)(2));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(usObsolete), (uint64_t)(2));
 
   value1[1] = value1[1] + value2;
 
@@ -217,21 +217,21 @@ void NiAVObject_LinkObject(void*, void*);
 Object* NiStream_GetObjectFromLinkID(void*);
 int NiStream_GetNumberOfLinkIDs(void*);
 
-void NiCamera_LinkObject(NiCamera* apArg1, void* apArg2)
+void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
 {
-    NiAVObject_LinkObject(apArg1, apArg2);
-    Object* result2 = NiStream_GetObjectFromLinkID(apArg2);
+    NiAVObject_LinkObject(apArg1, kStream);
+    Object* result2 = NiStream_GetObjectFromLinkID(kStream);
     if (result2 != 0)
     {
         _InterlockedIncrement((long*)&result2->m8);
     }
-    int result3 = NiStream_GetNumberOfLinkIDs(apArg2);
+    int result3 = NiStream_GetNumberOfLinkIDs(kStream);
     if (result3 != 0)
     {
         unsigned __int64 cur = (unsigned int)result3;
         do
         {
-            Object* result4 = NiStream_GetObjectFromLinkID(apArg2);
+            Object* result4 = NiStream_GetObjectFromLinkID(kStream);
             if (result4 != 0)
             {
                 _InterlockedIncrement((long*)&result4->m8);
@@ -244,13 +244,13 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* apArg2)
             cur = cur - 1;
         } while ((cur) != 0);
     }
-    int result6 = NiStream_GetNumberOfLinkIDs(apArg2);
+    int result6 = NiStream_GetNumberOfLinkIDs(kStream);
     if (result6 != 0)
     {
         unsigned __int64 cur2 = (unsigned int)result6;
         do
         {
-            Object* result7 = NiStream_GetObjectFromLinkID(apArg2);
+            Object* result7 = NiStream_GetObjectFromLinkID(kStream);
             if (result7 != 0)
             {
                 _InterlockedIncrement((long*)&result7->m8);
@@ -333,17 +333,17 @@ void NiCamera::SaveBinary(NiStream& stream) {
     stream.output->Write(bottom);
     stream.output->Write(nearPlane);
     stream.output->Write(farPlane);
-    uint8_t projection = orthographic;
-    stream.output->Write(projection);
+    uint8_t bOrtho = orthographic;
+    stream.output->Write(bOrtho);
     stream.output->Write(viewportLeft);
     stream.output->Write(viewportRight);
     stream.output->Write(viewportTop);
     stream.output->Write(viewportBottom);
     stream.output->Write(lodAdjust);
     stream.methods->saveLink(&stream, 0);
-    uint32_t count = 0;
-    stream.output->Write(count);
-    stream.output->Write(count);
+    uint32_t uiSize = 0;
+    stream.output->Write(uiSize);
+    stream.output->Write(uiSize);
 }
 }   // namespace ns_NiCamera_SaveBinary
 
@@ -446,8 +446,8 @@ NiCamera::NiCamera()
 
     m_fLODAdjust = 1.0f;
 
-    NiUpdateData kUpdateData;
-    UpdateWorldData(&kUpdateData);
+    NiUpdateData UpdateData;
+    UpdateWorldData(&UpdateData);
 
     WorldToCameraMatrix();
 
@@ -513,17 +513,17 @@ struct NiCamera
     void AdjustAspectRatio(float afArg1, bool auiArg2);
 };
 
-void NiCamera::AdjustAspectRatio(float afArg1, bool auiArg2)
+void NiCamera::AdjustAspectRatio(float fTargetAspectRatio, bool bAdjustVerticalDims)
 {
-	if ((unsigned char)auiArg2)
+	if ((unsigned char)bAdjustVerticalDims)
 	{
-	float v0 = ((m_kViewFrustum_m_fTop + m_kViewFrustum_m_fBottom) * 0.5f) + (((m_kViewFrustum_m_fRight - m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
-	m_kViewFrustum_m_fBottom = ((m_kViewFrustum_m_fTop + m_kViewFrustum_m_fBottom) * 0.5f) - (((m_kViewFrustum_m_fRight - m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
+	float v0 = ((m_kViewFrustum_m_fTop + m_kViewFrustum_m_fBottom) * 0.5f) + (((m_kViewFrustum_m_fRight - m_kViewFrustum_m_fLeft) / fTargetAspectRatio) * 0.5f);
+	m_kViewFrustum_m_fBottom = ((m_kViewFrustum_m_fTop + m_kViewFrustum_m_fBottom) * 0.5f) - (((m_kViewFrustum_m_fRight - m_kViewFrustum_m_fLeft) / fTargetAspectRatio) * 0.5f);
 	m_kViewFrustum_m_fTop = v0;
 	return;
 	}
-	float v1 = ((m_kViewFrustum_m_fLeft + m_kViewFrustum_m_fRight) * 0.5f) + (((m_kViewFrustum_m_fTop - m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
-	m_kViewFrustum_m_fLeft = ((m_kViewFrustum_m_fLeft + m_kViewFrustum_m_fRight) * 0.5f) - (((m_kViewFrustum_m_fTop - m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
+	float v1 = ((m_kViewFrustum_m_fLeft + m_kViewFrustum_m_fRight) * 0.5f) + (((m_kViewFrustum_m_fTop - m_kViewFrustum_m_fBottom) * fTargetAspectRatio) * 0.5f);
+	m_kViewFrustum_m_fLeft = ((m_kViewFrustum_m_fLeft + m_kViewFrustum_m_fRight) * 0.5f) - (((m_kViewFrustum_m_fTop - m_kViewFrustum_m_fBottom) * fTargetAspectRatio) * 0.5f);
 	m_kViewFrustum_m_fRight = v1;
 }
 }   // namespace ns_NiCamera_AdjustAspectRatio
@@ -1104,21 +1104,21 @@ public:
 };
 
 // src: PC_PDB_2019 0x141badb00
-bool NiCamera::WorldPtToScreenPt3(const float (*const afWorldToCam)[4], const NiRect<float>& arPort,
+bool NiCamera::WorldPtToScreenPt3(const float (*const afMatrix)[4], const NiRect<float>& arPort,
 	const NiPoint3& kPt, float& fBx, float& fBy, float& fBz, float fZeroTolerance)
 {
-	float fW = afWorldToCam[3][0] * kPt.x + afWorldToCam[3][1] * kPt.y + afWorldToCam[3][2] * kPt.z
-		+ afWorldToCam[3][3];
+	float fW = afMatrix[3][0] * kPt.x + afMatrix[3][1] * kPt.y + afMatrix[3][2] * kPt.z
+		+ afMatrix[3][3];
 	fW = fW < 0.0f ? -fW : fW;
 
 	if (fW > fZeroTolerance)
 	{
 		float fInvW = 1.0f / fW;
 
-		fBx = afWorldToCam[0][1] * kPt.y + afWorldToCam[0][0] * kPt.x + afWorldToCam[0][2] * kPt.z
-			+ afWorldToCam[0][3];
-		fBy = afWorldToCam[1][1] * kPt.y + afWorldToCam[1][0] * kPt.x + afWorldToCam[1][2] * kPt.z
-			+ afWorldToCam[1][3];
+		fBx = afMatrix[0][1] * kPt.y + afMatrix[0][0] * kPt.x + afMatrix[0][2] * kPt.z
+			+ afMatrix[0][3];
+		fBy = afMatrix[1][1] * kPt.y + afMatrix[1][0] * kPt.x + afMatrix[1][2] * kPt.z
+			+ afMatrix[1][3];
 
 		fBx = fInvW * fBx;
 		fBy = fInvW * fBy;
@@ -1129,8 +1129,8 @@ bool NiCamera::WorldPtToScreenPt3(const float (*const afWorldToCam)[4], const Ni
 		fBx = (_mm_cvtss_f32(_mm_load_ss(&arPort.m_right)) + arPort.m_left) * 0.5f + fBx;
 		fBy = (_mm_cvtss_f32(_mm_load_ss(&arPort.m_bottom)) + arPort.m_top) * 0.5f + fBy;
 
-		fBz = (afWorldToCam[2][1] * kPt.y + afWorldToCam[2][0] * kPt.x + afWorldToCam[2][2] * kPt.z
-			+ afWorldToCam[2][3]) * fInvW;
+		fBz = (afMatrix[2][1] * kPt.y + afMatrix[2][0] * kPt.x + afMatrix[2][2] * kPt.z
+			+ afMatrix[2][3]) * fInvW;
 
 		return true;
 	}

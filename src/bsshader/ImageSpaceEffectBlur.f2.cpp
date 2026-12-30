@@ -39,10 +39,10 @@ public:
 
 // src: RTTI ImageSpaceEffectBlur, ImageSpaceEffect virtual slot 9
 bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
-  int width, height;
-  textures.data[2]->GetDimensions(width, height);
-  const float widthF = float(width);
-  const float heightF = float(height);
+  int iwidth, iheight;
+  textures.data[2]->GetDimensions(iwidth, iheight);
+  const float widthF = float(iwidth);
+  const float heightF = float(iheight);
   int lower = radius - 1;
   int upper = lower + 1;
   if (upper > 7)
@@ -96,12 +96,12 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
   horizontal->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsXA + first, (2 * upper + 1) * (4 * sizeof(float)));
   if (compute) {
     horizontal->SetPixelConstant(0, widthF, heightF, dx, dy);
-    const int heightNow = height;
-    horizontal->groupsX = width / 480 + (width % 480 != 0);
+    const int heightNow = iheight;
+    horizontal->groupsX = iwidth / 480 + (iwidth % 480 != 0);
     horizontal->groupsY = heightNow;
     ImageSpaceShaderParam* firstPass = effectParamList.data[0];
-    const int groupsY = height / 270 + (height % 270 != 0);
-    firstPass->groupsX = width;
+    const int groupsY = iheight / 270 + (iheight % 270 != 0);
+    firstPass->groupsX = iwidth;
     firstPass->groupsY = groupsY;
   }
   return false;
@@ -191,8 +191,8 @@ struct ImageSpaceEffectFullScreenBlur {
   void Render(BSTriShape* renderer, ImageSpaceEffectParam* context);
 };
 // src: RTTI ImageSpaceEffectFullScreenBlur, render virtual
-void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* renderer, ImageSpaceEffectParam* context) {
-  methods->begin(this,context);
+void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam) {
+  methods->begin(this,apParam);
   ImageSpaceEffect_AcquireRenderTargets();
   float radius = ImageSpaceManager_pInstance->radius;
   unsigned selected = static_cast<unsigned>(ceilf(radius));
@@ -203,14 +203,14 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* renderer, ImageSpaceEffe
     if (i<1 || i==selected) {
       if (i==selected && ImageSpaceEffectBlur_bForceBlurInComputeShaders)
         i+=9;
-      draw(i,renderer,context);
+      draw(i,apGeometry,apParam);
     }
   }
   if (radius<1.0f) {
-    draw(9,renderer,context);
+    draw(9,apGeometry,apParam);
     SetBlendMode(1);
   }
-  draw(8,renderer,context);
+  draw(8,apGeometry,apParam);
   if (radius<1.0f)
     SetBlendMode(0);
   ImageSpaceEffect_ReleaseRenderTargets();

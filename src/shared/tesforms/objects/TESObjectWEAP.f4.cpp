@@ -397,7 +397,7 @@ static_assert(offsetof(TESObjectWEAP::InstanceData, pAmmo) == 0x68, "pAmmo offse
 static_assert(offsetof(TESObjectWEAP, WeaponData) == 0x198, "WeaponData offset");
 
 void TESObjectWEAP::EjectShellCasing(
-    TESObjectREFR& arShooter,
+    TESObjectREFR& arSource,
     const BGSObjectInstanceT<TESObjectWEAP>& arWeapon,
     BGSEquipIndex aEquipIndex)
 {
@@ -407,7 +407,7 @@ void TESObjectWEAP::EjectShellCasing(
         return;
     }
 
-    Actor* pActor = (arShooter.cFormType == 0x41) ? static_cast<Actor*>(&arShooter) : nullptr;
+    Actor* pActor = (arSource.cFormType == 0x41) ? static_cast<Actor*>(&arSource) : nullptr;
     TESAmmo* pAmmo = pActor ? pActor->GetCurrentAmmo(aEquipIndex) : pWeap->QAmmo(arWeapon.QInstanceData());
     if (!pAmmo || pAmmo->QShellCasing().GetModelLength() == 0 || Main_iSceneIsComplex != 0)
     {
@@ -428,16 +428,16 @@ void TESObjectWEAP::EjectShellCasing(
         pWeaponBone = pProcess->GetWeaponBone(*pActor, pActor->GetBiped(), aEquipIndex);
     }
 
-    bool bFound = false;
-    NiPoint3 kCasingPos = NiPoint3_INFINITY_POINT3;
-    NiMatrix3 kCasingRot = NiMatrix3_IDENTITY;
+    bool bfoundCasingConnect = false;
+    NiPoint3 shellTranslate = NiPoint3_INFINITY_POINT3;
+    NiMatrix3 shellRotate = NiMatrix3_IDENTITY;
     if (pWeaponBone)
     {
-        ShellCasingConnectPointVisitor visitor = { &bFound, &kCasingPos, &kCasingRot };
+        ShellCasingConnectPointVisitor visitor = { &bfoundCasingConnect, &shellTranslate, &shellRotate };
         BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(pWeaponBone, visitor);
     }
 
-    if (!bFound)
+    if (!bfoundCasingConnect)
     {
         return;
     }
@@ -445,43 +445,43 @@ void TESObjectWEAP::EjectShellCasing(
     bool bIsPlayer = pActor && pActor->QIsPlayer();
     if (bIsPlayer)
     {
-        kCasingPos += NiTransform_PlayerAdjust;
+        shellTranslate += NiTransform_PlayerAdjust;
     }
 
     NiAVObject* pCamera = Main_WorldRootCamera();
-    if ((arShooter.GetLocationOnReference() - NiPoint3A(pCamera->m_kWorld.m_Translate)).SqrLength() >
+    if ((arSource.GetLocationOnReference() - NiPoint3A(pCamera->m_kWorld.m_Translate)).SqrLength() >
         fGunShellCameraDistance.Float() * fGunShellCameraDistance.Float())
     {
         return;
     }
 
-    NiPoint3 kLinearVel(
-        kCasingRot.m_pEntry[2].v.x,
-        kCasingRot.m_pEntry[2].v.y,
-        kCasingRot.m_pEntry[2].v.z);
+    NiPoint3 shellLinearVelocity(
+        shellRotate.m_pEntry[2].v.x,
+        shellRotate.m_pEntry[2].v.y,
+        shellRotate.m_pEntry[2].v.z);
 
-    kLinearVel += NiPoint3(
+    shellLinearVelocity += NiPoint3(
         BSRandom::Float(-fGunShellDirectionRandomize.Float(), fGunShellDirectionRandomize.Float()),
         BSRandom::Float(-fGunShellDirectionRandomize.Float(), fGunShellDirectionRandomize.Float()),
         BSRandom::Float(-fGunShellDirectionRandomize.Float(), fGunShellDirectionRandomize.Float()));
-    kLinearVel *= fGunShellEjectSpeed.Float();
+    shellLinearVelocity *= fGunShellEjectSpeed.Float();
 
-    NiPoint3 kShooterVel;
-    arShooter.GetLinearVelocity(kShooterVel);
-    kLinearVel += kShooterVel;
+    NiPoint3 sourceVelocity;
+    arSource.GetLinearVelocity(sourceVelocity);
+    shellLinearVelocity += sourceVelocity;
 
-    NiPoint3 kAngularVel(fGunShellRotateSpeed.Float(), 0.0f, 0.0f);
-    kAngularVel = kCasingRot * kAngularVel;
+    NiPoint3 shellAngularVelocity(fGunShellRotateSpeed.Float(), 0.0f, 0.0f);
+    shellAngularVelocity = shellRotate * shellAngularVelocity;
 
     NiPointer<BSTempEffectDebris> spDebris(new BSTempEffectDebris(
-        arShooter.GetParentCell(),
+        arSource.GetParentCell(),
         fGunShellLifetime.Float(),
         pAmmo->QShellCasing().GetModel(),
-        &arShooter,
-        kCasingPos,
-        kCasingRot,
-        kLinearVel,
-        kAngularVel,
+        &arSource,
+        shellTranslate,
+        shellRotate,
+        shellLinearVelocity,
+        shellAngularVelocity,
         1.0f,
         false,
         true,
@@ -1969,10 +1969,10 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
     scope.Enter(0x73);
 
     float first;
-    float second;
-    float third;
-    float fourth;
-    bool result = WeaponUtils_GetAnimationTimes(entry, &first, &second, &third, &fourth);
+    float ffireSeconds;
+    float freloadSeconds;
+    float fboltChargeSeconds;
+    bool result = WeaponUtils_GetAnimationTimes(entry, &first, &ffireSeconds, &freloadSeconds, &fboltChargeSeconds);
 
     if (!entry->settings)
     {
@@ -1982,12 +1982,12 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
 
     if (first > 0.0f)
         entry->unkC0 = first;
-    if (second >= 0.0f)
-        entry->settings->unk08 = second;
-    if (third > 0.0f)
-        entry->settings->unk18 = third;
-    if (fourth > 0.0f)
-        entry->settings->unk1c = fourth;
+    if (ffireSeconds >= 0.0f)
+        entry->settings->unk08 = ffireSeconds;
+    if (freloadSeconds > 0.0f)
+        entry->settings->unk18 = freloadSeconds;
+    if (fboltChargeSeconds > 0.0f)
+        entry->settings->unk1c = fboltChargeSeconds;
 
     scope.Leave();
     return result;

@@ -28,13 +28,13 @@ public:
 void BGSStoryTeller::RunStartUpQuests()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *home_8;
+    uint8_t *func;
 
     MemoryContextScope ctx0(0x6c);
     if (self[0xd0] == (uint8_t)0x0) {
         ((::TES *)(tes_2))->ShowLoadingMenu((::BGSLocation *)((uint8_t *)0x0), false, false);
-        home_8 = self;
-        TESDataHandler_ForEachFormOfType_RunQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler,0x50,&home_8);
+        func = self;
+        TESDataHandler_ForEachFormOfType_RunQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler,0x50,&func);
         self[0xd0] = (uint8_t)0x1;
     }
     return;

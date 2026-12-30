@@ -39,10 +39,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureGuard_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureGuard_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor
@@ -61,13 +61,13 @@ struct HolderStub
     bool BGSProcedureGuard_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::BGSProcedureGuard_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSProcedureGuard_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
@@ -76,9 +76,9 @@ bool HolderStub::BGSProcedureGuard_lambda_3763db3e_operator_call(void **item)
 // @f4 0x1406e1ae0
 namespace ns_BGSProcedureGuard_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureGuard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureGuard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_3917b636_ctor
@@ -89,9 +89,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureGuard_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureGuard_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -114,9 +114,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureGuard_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureGuard_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -386,13 +386,13 @@ struct BGSProcessContext {
     BGSProcessParams* rParams;
 };
 
-extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessContext* arg)
+extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessContext* arContext)
 {
     if (Main_iSceneIsComplex != 0) {
         return;
     }
 
-    Arg* a = reinterpret_cast<Arg*>(arg);
+    Arg* a = reinterpret_cast<Arg*>(arContext);
     Inner* inner = a->inner08;
     BGSProcedureGuard* obj = inner->obj10;
 
@@ -402,7 +402,7 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
     }
 
     if (!flag) {
-        self->vtable->func48(self, arg);
+        self->vtable->func48(self, arContext);
         obj = inner->obj10;
         if (obj == nullptr) {
             return;
@@ -412,11 +412,11 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
         }
     }
 
-    if (arg->rParams->eProcessLevel > 1) {
+    if (arContext->rParams->eProcessLevel > 1) {
         return;
     }
 
-    BGSProcedureGuard_ProcessHigh(self, arg);
+    BGSProcedureGuard_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedureGuard_Process
 
@@ -476,13 +476,13 @@ public:
 
 bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessContext* source, void* data);
 
-bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProcessContext* source, void* data)
+bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProcessContext* arContext, void* arFormList)
 {
-    Node* node = source->rExecState;
+    Node* node = arContext->rExecState;
     Checkable* checkable = node->unknown010;
     if (!checkable || !checkable->unknown098())
-        object->InitExecState(source);
-    return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, source, data);
+        object->InitExecState(arContext);
+    return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, arContext, arFormList);
 }
 }   // namespace ns_BGSProcedureGuard_CheckGuardWarnTargets
 
@@ -598,16 +598,16 @@ struct Node
     void* unknown028;
 };
 
-void BGSProcedureGuard_ProcessHigh(void** object, Node** source)
+void BGSProcedureGuard_ProcessHigh(void** object, Node** arContext)
 {
-    Node* first = *source;
-    Node* second = source[1];
+    Node* first = *arContext;
+    Node* second = arContext[1];
     void* value = first->unknown010;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(object + 1, 1, value);
     if (result != nullptr)
         result = ((Node*)result)->unknown010;
     second->unknown028 = result;
-    BGSProcedureGuardExecState_ProcessHigh(second, source);
+    BGSProcedureGuardExecState_ProcessHigh(second, arContext);
 }
 }   // namespace ns_BGSProcedureGuard_ProcessHigh
 
@@ -763,9 +763,9 @@ struct BGSProcessContext {
     Cls* rExecState;
 };
 
-extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContext* arg)
+extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContext* arContext)
 {
-    Cls* s = arg->rExecState;
+    Cls* s = arContext->rExecState;
     void* p = s->unk10;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
@@ -774,10 +774,10 @@ extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContex
             return;
         }
     }
-    BGSProcedureBase_AllocateLocation(self, arg, 0, &s->unk10);
-    BGSProcedureBase_AllocateLocation(self, arg, 2, &s->unk08);
-    BGSProcedureBase_AllocateLocation(self, arg, 3, &s->unk18);
-    BGSProcedureBase_AllocateLocation(self, arg, 4, &s->unk20);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, &s->unk10);
+    BGSProcedureBase_AllocateLocation(self, arContext, 2, &s->unk08);
+    BGSProcedureBase_AllocateLocation(self, arContext, 3, &s->unk18);
+    BGSProcedureBase_AllocateLocation(self, arContext, 4, &s->unk20);
     if (s->unk20 == nullptr) {
         s->unk20 = s->unk10;
     }
@@ -820,13 +820,13 @@ struct BGSProcessContext {
     BGSProcessParams* rParams;
 };
 
-extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSProcessContext* arg)
+extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSProcessContext* arContext)
 {
     if (Main_iSceneIsComplex != 0) {
         return;
     }
 
-    Arg* a = reinterpret_cast<Arg*>(arg);
+    Arg* a = reinterpret_cast<Arg*>(arContext);
     Inner* inner = a->inner08;
     BGSProcedureGuardArea* obj = inner->obj10;
 
@@ -836,7 +836,7 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
     }
 
     if (!flag) {
-        self->vtable->func48(self, arg);
+        self->vtable->func48(self, arContext);
         obj = inner->obj10;
         if (obj == nullptr) {
             return;
@@ -846,11 +846,11 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
         }
     }
 
-    if (arg->rParams->eProcessLevel > 1) {
+    if (arContext->rParams->eProcessLevel > 1) {
         return;
     }
 
-    BGSProcedureGuardArea_ProcessHigh(self, arg);
+    BGSProcedureGuardArea_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedureGuardArea_Process
 
@@ -910,13 +910,13 @@ public:
 
 bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessContext* source, void* data);
 
-bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, BGSProcessContext* source, void* data)
+bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, BGSProcessContext* arContext, void* arFormList)
 {
-    Node* node = source->rExecState;
+    Node* node = arContext->rExecState;
     Checkable* checkable = node->unknown010;
     if (!checkable || !checkable->unknown098())
-        object->InitExecState(source);
-    return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, source, data);
+        object->InitExecState(arContext);
+    return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, arContext, arFormList);
 }
 }   // namespace ns_BGSProcedureGuardArea_CheckGuardWarnTargets
 
@@ -1032,16 +1032,16 @@ struct Node
     void* unknown028;
 };
 
-void BGSProcedureGuardArea_ProcessHigh(void** object, Node** source)
+void BGSProcedureGuardArea_ProcessHigh(void** object, Node** arContext)
 {
-    Node* first = *source;
-    Node* second = source[1];
+    Node* first = *arContext;
+    Node* second = arContext[1];
     void* value = first->unknown010;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(object + 1, 1, value);
     if (result != nullptr)
         result = ((Node*)result)->unknown010;
     second->unknown028 = result;
-    BGSProcedureGuardExecState_ProcessHigh(second, source);
+    BGSProcedureGuardExecState_ProcessHigh(second, arContext);
 }
 }   // namespace ns_BGSProcedureGuardArea_ProcessHigh
 
@@ -1176,9 +1176,9 @@ struct BGSProcedureGuardExecState
     void BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* actor);
 };
 
-void BGSProcedureGuardExecState::BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* actor)
+void BGSProcedureGuardExecState::BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* arContext)
 {
-    if (BGSProcedureGuardExecState_CleanUp_Process* p = (*actor)->process)
+    if (BGSProcedureGuardExecState_CleanUp_Process* p = (*arContext)->process)
         AIProcess_SetHostileGuard(p, NULL);
 }
 }   // namespace ns_BGSProcedureGuardExecState_CleanUp
@@ -1625,7 +1625,7 @@ public:
 	virtual void V26(unsigned __int64);
 };
 
-void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis, unsigned __int64 auiArg1)
+void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	IAIWorldLocation* p102 = apThis->pWarnAndAttackArea;
 	if (p102)
@@ -1635,17 +1635,17 @@ void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis,
 	Type2_20* p202 = apThis->pWarnFromLoc;
 	if (p202)
 	{
-	p202->V26(auiArg1);
+	p202->V26(apLoadGameBuffer);
 	}
 	Type3_8* v2 = apThis->pWarnOnlyArea;
 	if (v2)
 	{
-	v2->V26(auiArg1);
+	v2->V26(apLoadGameBuffer);
 	}
 	Type4_18* p182 = apThis->pAttackImmediatelyArea;
 	if (p182)
 	{
-	p182->V26(auiArg1);
+	p182->V26(apLoadGameBuffer);
 	}
 }
 }   // namespace ns_BGSProcedureGuardExecState_InitLoadGame
@@ -1893,9 +1893,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureGuard_lambda_d71aeccb_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureGuard_lambda_d71aeccb_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1907,9 +1907,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureGuard_lambda_fc7fab7d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureGuard_lambda_fc7fab7d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1921,9 +1921,9 @@ namespace ns_BGSProcedureGuard_lambda_853cd040_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureGuard_lambda_853cd040_operator_call(void*, void** handle)
+bool BGSProcedureGuard_lambda_853cd040_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_853cd040_operator_call
@@ -1935,9 +1935,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureGuard_lambda_853cd040_helper_func_cdecl(void* const& item)
+bool BGSProcedureGuard_lambda_853cd040_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_853cd040_helper_func_cdecl
@@ -1955,10 +1955,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureGuard_lambda_d5628ab9_operator_call(void* context, Entry** item)
+bool BGSProcedureGuard_lambda_d5628ab9_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1976,10 +1976,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureGuard_lambda_d5628ab9_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureGuard_lambda_d5628ab9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2002,10 +2002,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureGuard_lambda_d9ca0027_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureGuard_lambda_d9ca0027_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_d9ca0027_operator_call
@@ -2035,10 +2035,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureGuard_lambda_94075058_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureGuard_lambda_94075058_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureGuard_lambda_94075058_operator_call
@@ -2073,7 +2073,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_5beed36b(Context* context)
+uint32_t ElementArray::BSTArray_ForEach_lambda_5beed36b(Context* functor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
@@ -2081,7 +2081,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_5beed36b(Context* context)
     for (Element* element = begin; element != end; ++element)
     {
         uint32_t value = element->unknown000;
-        result = context->visitor->GuardUtils_FindActorToWarn_operator_call(value, element->unknown008);
+        result = functor->visitor->GuardUtils_FindActorToWarn_operator_call(value, element->unknown008);
         if (result != 1)
             break;
     }
@@ -2368,11 +2368,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureGuard;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuard(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuard(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureGuard;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuard
@@ -2388,11 +2388,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureGuardArea;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuardArea(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuardArea(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureGuardArea;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuardArea
@@ -3010,9 +3010,9 @@ namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy {
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
@@ -3055,9 +3055,9 @@ bool BGSProcedureGuardArea::GetMentalOnly()
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes {
 extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardAreaParamTypes_2[index].type;
+    return kProcedureGuardAreaParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes
 
@@ -3065,9 +3065,9 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes(const v
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes {
 extern const BGSProcedureParamInfo kProcedureGuardParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardParamTypes_2[index].type;
+    return kProcedureGuardParamTypes_2[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes
 
@@ -3104,9 +3104,9 @@ const IAIWorldLocation* BGSProcedureGuardExecState::QAttackImmediatelyArea() {
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes {
 extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardAreaParamTypes_2[index].name;
+    return kProcedureGuardAreaParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes
 
@@ -3114,9 +3114,9 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes(c
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes {
 extern const BGSProcedureParamInfo kProcedureGuardParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardParamTypes_2[index].name;
+    return kProcedureGuardParamTypes_2[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes
 
@@ -3126,8 +3126,8 @@ extern "C" {
     extern void* kProcedureGuardAreaParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureGuardAreaParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureGuardAreaParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureGuardAreaParamTypes_0_pTypeCheck[index];
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureGuardAreaParamTypes
@@ -3138,8 +3138,8 @@ extern "C" {
     extern void* kProcedureGuardParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureGuardParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureGuardParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureGuardParamTypes_0_pTypeCheck[index];
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureGuardParamTypes
@@ -3168,9 +3168,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes(uint32_t iparamIndex)
 {
-    kProcedureGuardAreaParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureGuardAreaParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes
 
@@ -3198,9 +3198,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes(uint32_t iparamIndex)
 {
-    kProcedureGuardParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureGuardParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes
 

@@ -170,9 +170,9 @@ public:
     void setConeLimitStabilization(uint8_t enabled);
 };
 
-void hkpRagdollLimitsData::setConeLimitStabilization(uint8_t enabled)
+void hkpRagdollLimitsData::setConeLimitStabilization(uint8_t enable)
 {
-    uint8_t value = (enabled != 0);
+    uint8_t value = (enable != 0);
     value <<= 4;
     m_atoms_m_coneLimit_m_memOffsetToAngleOffset = value;
 }
@@ -197,9 +197,9 @@ struct hkpRagdollLimitsData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRagdollLimitsData_getConstraintInfo(hkpRagdollLimitsData* apArg1, void* apArg2)
+void hkpRagdollLimitsData_getConstraintInfo(hkpRagdollLimitsData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xd0, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xd0, infoOut);
 }
 }   // namespace ns_hkpRagdollLimitsData_getConstraintInfo
 
@@ -215,10 +215,10 @@ struct RuntimeInfo
 };
 
 
-void hkpRagdollLimitsData_getRuntimeInfo(const hkpRagdollLimitsData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpRagdollLimitsData_getRuntimeInfo(const hkpRagdollLimitsData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 3;
-    apArg3->m_sizeOfExternalRuntime = 0x1c;
+    infoOut->m_numSolverResults = 3;
+    infoOut->m_sizeOfExternalRuntime = 0x1c;
 }
 }   // namespace ns_hkpRagdollLimitsData_getRuntimeInfo
 

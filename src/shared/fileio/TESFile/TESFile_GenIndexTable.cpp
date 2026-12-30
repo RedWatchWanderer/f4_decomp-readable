@@ -175,7 +175,7 @@ public:
     bool TESFile_GenIndexTable(Unknown_ItemNode* items);
 };
 
-bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* items)
+bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* pFileList)
 {
     Unknown_ContextScope context(0x61);
     Unknown_NameNode* names = &listMasters;
@@ -192,7 +192,7 @@ bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* items)
     bool result = true;
     m_pMasterPtrs = found;
     for (; names && names->item; names = names->next, ++index) {
-        Unknown_ItemNode* node = items;
+        Unknown_ItemNode* node = pFileList;
         while (node && node->item) {
             Unknown_Item* item = node->item;
             if (!_stricmp(names->item, item->unk70)) {

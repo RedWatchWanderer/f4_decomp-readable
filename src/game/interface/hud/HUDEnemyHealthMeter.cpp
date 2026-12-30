@@ -34,9 +34,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDEnemyHealthMeter_lambda_a4ba6ccc_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDEnemyHealthMeter_lambda_a4ba6ccc_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -54,9 +54,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDEnemyHealthMeter_lambda_58cd7102_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDEnemyHealthMeter_lambda_58cd7102_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -71,10 +71,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDEnemyHealthMeter_lambda_77e58088_operator_call(void* context, ManagedObject* const& object)
+bool HUDEnemyHealthMeter_lambda_77e58088_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -91,10 +91,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDEnemyHealthMeter_lambda_77e58088_helper_func_cdecl(ManagedObject* const& object)
+bool HUDEnemyHealthMeter_lambda_77e58088_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -110,9 +110,9 @@ namespace ns_HUDEnemyHealthMeter_lambda_624b43d8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDEnemyHealthMeter_lambda_624b43d8_operator_call(void*, void** handle)
+bool HUDEnemyHealthMeter_lambda_624b43d8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDEnemyHealthMeter_lambda_624b43d8_operator_call
@@ -123,8 +123,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDEnemyHealthMeter_lambda_624b43d8_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDEnemyHealthMeter_lambda_624b43d8_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDEnemyHealthMeter_lambda_624b43d8_helper_func_cdecl
@@ -137,11 +137,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -157,11 +157,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -177,11 +177,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
 {
     int32_t index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -197,11 +197,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSTEventSink_HUDEnemyHealthDisplayEvent(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDEnemyHealthDisplayEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -222,10 +222,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyH
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
@@ -262,10 +262,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyH
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
@@ -283,10 +283,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisp
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_HUDEnemyHealthDisplayEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDEnemyHealthDisplayEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEnemyHealthDisplayEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEnemyHealthDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDEnemyHealthDisplayEvent
@@ -298,11 +298,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -317,11 +317,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -336,11 +336,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
+bool IsInArray_HUDEnemyHealthDisplayEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -355,11 +355,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTEventSink_HUDEnemyHealthDisplayEvent(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_HUDEnemyHealthDisplayEvent(const PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (static_cast<void* const*>(array->data)[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (static_cast<void* const*>(arArray->data)[i] == arValue) {
             index = i;
         }
     }
@@ -382,7 +382,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* context)
+void* BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
     if (singleton == NULL)
@@ -390,7 +390,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void
         singleton = BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, context);
+    return BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
 
@@ -1055,11 +1055,11 @@ void BSFixedString_dtor(AssignedOptional18* optional);  // destroys the value
 
 // src: reasoned name (one instance of an optional assignment template, written out). Takes the other's value when it
 // has one; otherwise destroys ours and marks the optional empty. Returns it.
-AssignedOptional18* BSTOptional_HUDEnemyHealthDisplayData_operator_assign(AssignedOptional18* optional, const AssignedOptional18* other)
+AssignedOptional18* BSTOptional_HUDEnemyHealthDisplayData_operator_assign(AssignedOptional18* optional, const AssignedOptional18* arRHS)
 {
-    if (other != optional) {
-        if (other->present) {
-            BSTOptional_HUDEnemyHealthDisplayData_SetValue(optional, other);
+    if (arRHS != optional) {
+        if (arRHS->present) {
+            BSTOptional_HUDEnemyHealthDisplayData_SetValue(optional, arRHS);
         } else if (optional->present) {
             BSFixedString_dtor(optional);
             optional->present = false;
@@ -1256,14 +1256,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1279,14 +1279,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_HUDEnemyHealthDisplayEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_HUDEnemyHealthDisplayEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1339,10 +1339,10 @@ struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray : BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1360,10 +1360,10 @@ struct BSTEventSinkHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1415,15 +1415,15 @@ struct Record {
 
 // Copies the record into the given storage and marks it ready.
 // src: reasoned name
-void BSTOptional_HUDEnemyHealthDisplayData_Create(Record* dest, const Record* src)
+void BSTOptional_HUDEnemyHealthDisplayData_Create(Record* dest, const Record* arValue)
 {
     if (dest) {
-        new (&dest->name) BSFixedString(src->name);
-        dest->a = src->a;
-        dest->b = src->b;
-        dest->c = src->c;
-        dest->d = src->d;
-        dest->e = src->e;
+        new (&dest->name) BSFixedString(arValue->name);
+        dest->a = arValue->a;
+        dest->b = arValue->b;
+        dest->c = arValue->c;
+        dest->d = arValue->d;
+        dest->e = arValue->e;
     }
 
     dest->flag = 1;
@@ -1565,9 +1565,9 @@ struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray : BSTA
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
 
@@ -1581,9 +1581,9 @@ struct BSTEventSinkHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHUDEnemyHealthDisplayEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDEnemyHealthDisplayEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDEnemyHealthDisplayEvent
 
@@ -1697,7 +1697,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1711,7 +1711,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Not
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1777,13 +1777,13 @@ void BSFixedString_dtor(void* string) throw();  // BSFixedString's destructor (r
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, takes the value sent (or forgets the held one when the event has none) and marks
 // it changed.
-void BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived(StringValueSinkFields* sink, const OptionalStringValue18* event)
+void BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived(StringValueSinkFields* sink, const OptionalStringValue18* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
     OptionalStringValue18* held = &sink->value;
-    if (event != held) {
-        if (event->present) {
-            BSTOptional_HUDEnemyHealthDisplayData_SetValue(held, event);
+    if (arRHS != held) {
+        if (arRHS->present) {
+            BSTOptional_HUDEnemyHealthDisplayData_SetValue(held, arRHS);
         } else if (held->present) {
             BSFixedString_dtor(held->value);
             held->present = false;
@@ -1814,8 +1814,8 @@ extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEv
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_ProcessEvent_HUDEnemyHealthDisplayEvent(void* source, void*, void* target) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
+int BSTGlobalEvent_EventSource_ProcessEvent_HUDEnemyHealthDisplayEvent(void* source, void*, void* apEventSource) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(apEventSource, source);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = nullptr;
@@ -1863,10 +1863,10 @@ extern BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >* BSTSingletonSDM
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
+    apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = nullptr;
@@ -1913,15 +1913,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1929,14 +1929,14 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1944,11 +1944,11 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -1982,18 +1982,18 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* s
 
 // @f4 0x140a2dbd0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent {
-void BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent
 
@@ -2023,17 +2023,17 @@ struct Optional_SetValue_s0_48_4c_110_111_112 {
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Optional_SetValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* value)
+void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Optional_SetValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* arValue)
 {
     if (optional->present) {
-        BSFixedString_operator_assign(&optional->value.TargetName, &value->TargetName);
-        optional->value.EnemyHealth = value->EnemyHealth;
-        optional->value.BackgroundHealth = value->BackgroundHealth;
-        optional->value.UseHUDWarningColor = value->UseHUDWarningColor;
-        optional->value.ShowLegendaryIcon = value->ShowLegendaryIcon;
-        optional->value.ShowSkullIcon = value->ShowSkullIcon;
+        BSFixedString_operator_assign(&optional->value.TargetName, &arValue->TargetName);
+        optional->value.EnemyHealth = arValue->EnemyHealth;
+        optional->value.BackgroundHealth = arValue->BackgroundHealth;
+        optional->value.UseHUDWarningColor = arValue->UseHUDWarningColor;
+        optional->value.ShowLegendaryIcon = arValue->ShowLegendaryIcon;
+        optional->value.ShowSkullIcon = arValue->ShowSkullIcon;
     } else {
-        ConstructCopy(&optional->value, value);
+        ConstructCopy(&optional->value, arValue);
         optional->present = true;
     }
 }
@@ -2120,25 +2120,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

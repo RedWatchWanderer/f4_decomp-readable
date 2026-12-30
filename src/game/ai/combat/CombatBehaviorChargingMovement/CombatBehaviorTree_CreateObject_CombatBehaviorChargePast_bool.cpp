@@ -28,7 +28,7 @@ public:
 template <class Behavior, class Flag>
 void CombatBehaviorTreeNodeObject1<Behavior, Flag>::Unknown() {}
 
-CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>* CombatBehaviorTree_CreateObject_CombatBehaviorChargePast_bool(uint8_t* source)
+CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>* CombatBehaviorTree_CreateObject_CombatBehaviorChargePast_bool(uint8_t* arData1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -40,7 +40,7 @@ CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>* CombatBehaviorTre
     {
         CombatBehaviorTreeNode_ctor(node);
         new (node) CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>();
-        node->flag = *source;
+        node->flag = *arData1;
         return node;
     }
     return node;

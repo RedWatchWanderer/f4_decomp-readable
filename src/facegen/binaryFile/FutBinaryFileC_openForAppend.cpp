@@ -47,8 +47,8 @@ bool FutBinaryFileC::openForAppend(const std::string& fname)
         futSetLastError(FUTERR_FILE_NOT_READABLE, fname);
         return false;
     }
-    std::vector<char> header(fileId.size() + 1);
-    char* data = &header[0];
+    std::vector<char> buff(fileId.size() + 1);
+    char* data = &buff[0];
     if (readHeader(data, static_cast<unsigned int>(fileId.size()), 1))
     {
         data[5] = fileId[5];

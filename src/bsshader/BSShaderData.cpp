@@ -370,64 +370,64 @@ struct BSTriShape : NiAVObject {
 };
 extern void BSShaderProperty_SetFlag(BSShaderProperty *, unsigned int, bool);
 
-void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *property,
-                   NiAVObject *shape, bool updateColors, bool preserveDecal) {
+void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apShaderProp,
+                   NiAVObject *apObject, bool abCheckVertexColors, bool abSwap) {
   bool skinned = false;
-  if (shape) {
-    if (shape->dispatch->asNiTriShape(shape)) {
-      NiTriShape *geometry = static_cast<NiTriShape *>(shape);
+  if (apObject) {
+    if (apObject->dispatch->asNiTriShape(apObject)) {
+      NiTriShape *geometry = static_cast<NiTriShape *>(apObject);
       skinned = geometry->skin != 0;
-      if (updateColors)
+      if (abCheckVertexColors)
         options.bVertexColors = geometry->data->colors != 0;
-    } else if (shape->dispatch->asTriShape(shape)) {
-      BSTriShape *geometry = static_cast<BSTriShape *>(shape);
+    } else if (apObject->dispatch->asTriShape(apObject)) {
+      BSTriShape *geometry = static_cast<BSTriShape *>(apObject);
       skinned = geometry->skin != 0;
-      if (updateColors)
+      if (abCheckVertexColors)
         options.bVertexColors = geometry->ColorOffset() != 0;
     }
     if (options.bNonOccluder)
-      shape->m_uFlags |= 1ULL << 48;
+      apObject->m_uFlags |= 1ULL << 48;
     else
-      shape->m_uFlags &= ~(1ULL << 48);
+      apObject->m_uFlags &= ~(1ULL << 48);
   }
-  BSShaderProperty_SetFlag(property, 1, skinned);
-  if (updateColors)
-    BSShaderProperty_SetFlag(property, 37, options.bVertexColors);
-  BSShaderProperty_SetFlag(property, 7,
+  BSShaderProperty_SetFlag(apShaderProp, 1, skinned);
+  if (abCheckVertexColors)
+    BSShaderProperty_SetFlag(apShaderProp, 37, options.bVertexColors);
+  BSShaderProperty_SetFlag(apShaderProp, 7,
                 options.bEnvironmentMapping && !options.bMultiLayerParallax);
-  BSShaderProperty_SetFlag(property, 10, options.bFacegen);
-  BSShaderProperty_SetFlag(property, 21, options.SkinTint);
-  BSShaderProperty_SetFlag(property, 12, options.bModelSpaceNormals);
-  BSShaderProperty_SetFlag(property, 15, options.bRefraction);
-  BSShaderProperty_SetFlag(property, 16, options.bRefractionFalloff);
-  BSShaderProperty_SetFlag(property, 18, options.bHair);
-  if (!preserveDecal) {
-    BSShaderProperty_SetFlag(property, 26, options.bDecal);
-    BSShaderProperty_SetFlag(property, 27, options.bDecal);
+  BSShaderProperty_SetFlag(apShaderProp, 10, options.bFacegen);
+  BSShaderProperty_SetFlag(apShaderProp, 21, options.SkinTint);
+  BSShaderProperty_SetFlag(apShaderProp, 12, options.bModelSpaceNormals);
+  BSShaderProperty_SetFlag(apShaderProp, 15, options.bRefraction);
+  BSShaderProperty_SetFlag(apShaderProp, 16, options.bRefractionFalloff);
+  BSShaderProperty_SetFlag(apShaderProp, 18, options.bHair);
+  if (!abSwap) {
+    BSShaderProperty_SetFlag(apShaderProp, 26, options.bDecal);
+    BSShaderProperty_SetFlag(apShaderProp, 27, options.bDecal);
   }
-  BSShaderProperty_SetFlag(property, 31, options.bZBufferTest);
-  BSShaderProperty_SetFlag(property, 32, options.bZBufferWrite);
-  BSShaderProperty_SetFlag(property, 20, options.bHideSecret);
-  BSShaderProperty_SetFlag(property, 35, options.bNoFade);
-  BSShaderProperty_SetFlag(property, 47, options.bDismemberment);
-  BSShaderProperty_SetFlag(property, 62, options.bEffectLightingEnabled);
-  BSShaderProperty_SetFlag(property, 6, options.bFalloffEnabled);
-  BSShaderProperty_SetFlag(property, 8, options.bRGBFalloffEnabled);
-  BSShaderProperty_SetFlag(property, 56, options.bMultiLayerParallax);
-  BSShaderProperty_SetFlag(property, 61, options.bTree);
-  BSShaderProperty_SetFlag(property, 49, options.bBloodEnabled);
-  BSShaderProperty_SetFlag(property, 30, options.bSoftEnabled);
-  BSShaderProperty_SetFlag(property, 4, options.bGrayscaleToPaletteColor);
-  BSShaderProperty_SetFlag(property, 5, options.bGrayscaleToPaletteAlpha);
-  BSShaderProperty_SetFlag(property, 53, options.bAnisoLighting);
-  BSShaderProperty_SetFlag(property, 9, options.bCastShadows);
-  BSShaderProperty_SetFlag(property, 19, options.bDissolveFade);
-  BSShaderProperty_SetFlag(property, 38, options.bGlowmap);
-  BSShaderProperty_SetFlag(property, 36, options.bTwoSided);
-  BSShaderProperty_SetFlag(property, 0, options.bSpecularEnabled);
-  BSShaderProperty_SetFlag(property, 29, options.bExternalEmittance);
-  BSShaderProperty_SetFlag(property, 25, options.Tessellate);
-  BSShaderProperty_SetFlag(property, 54, options.bSkewSpecularAlpha);
+  BSShaderProperty_SetFlag(apShaderProp, 31, options.bZBufferTest);
+  BSShaderProperty_SetFlag(apShaderProp, 32, options.bZBufferWrite);
+  BSShaderProperty_SetFlag(apShaderProp, 20, options.bHideSecret);
+  BSShaderProperty_SetFlag(apShaderProp, 35, options.bNoFade);
+  BSShaderProperty_SetFlag(apShaderProp, 47, options.bDismemberment);
+  BSShaderProperty_SetFlag(apShaderProp, 62, options.bEffectLightingEnabled);
+  BSShaderProperty_SetFlag(apShaderProp, 6, options.bFalloffEnabled);
+  BSShaderProperty_SetFlag(apShaderProp, 8, options.bRGBFalloffEnabled);
+  BSShaderProperty_SetFlag(apShaderProp, 56, options.bMultiLayerParallax);
+  BSShaderProperty_SetFlag(apShaderProp, 61, options.bTree);
+  BSShaderProperty_SetFlag(apShaderProp, 49, options.bBloodEnabled);
+  BSShaderProperty_SetFlag(apShaderProp, 30, options.bSoftEnabled);
+  BSShaderProperty_SetFlag(apShaderProp, 4, options.bGrayscaleToPaletteColor);
+  BSShaderProperty_SetFlag(apShaderProp, 5, options.bGrayscaleToPaletteAlpha);
+  BSShaderProperty_SetFlag(apShaderProp, 53, options.bAnisoLighting);
+  BSShaderProperty_SetFlag(apShaderProp, 9, options.bCastShadows);
+  BSShaderProperty_SetFlag(apShaderProp, 19, options.bDissolveFade);
+  BSShaderProperty_SetFlag(apShaderProp, 38, options.bGlowmap);
+  BSShaderProperty_SetFlag(apShaderProp, 36, options.bTwoSided);
+  BSShaderProperty_SetFlag(apShaderProp, 0, options.bSpecularEnabled);
+  BSShaderProperty_SetFlag(apShaderProp, 29, options.bExternalEmittance);
+  BSShaderProperty_SetFlag(apShaderProp, 25, options.Tessellate);
+  BSShaderProperty_SetFlag(apShaderProp, 54, options.bSkewSpecularAlpha);
 }
 }   // namespace ns_BSShaderData_SetupShaderFlags
 
@@ -571,10 +571,10 @@ struct BSGrassShaderProperty {
 
 // Copies the diffuse texture's name from the source into the destination.
 // BSShaderData::SetupTexturesTallGrassShader  // src: PDB 1.10.155
-void BSShaderData_SetupTexturesTallGrassShader(BSShaderData* owner, BSGrassShaderProperty* destination)
+void BSShaderData_SetupTexturesTallGrassShader(BSShaderData* owner, BSGrassShaderProperty* pTGShaderProp)
 {
     if (owner->spTextureSet) {
-        BSFixedString_operator_assign(&destination->TextureFilename, BSFixedString(owner->spTextureSet->GetName(0)));
+        BSFixedString_operator_assign(&pTGShaderProp->TextureFilename, BSFixedString(owner->spTextureSet->GetName(0)));
     }
 }
 }   // namespace ns_BSShaderData_SetupTexturesTallGrassShader
@@ -587,7 +587,7 @@ extern "C" void BSFixedString_operator_assign(void* self, void* str);
 
 class BSShaderTextureSet;
 
-extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t* obj)
+extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t* pSkyShaderProp)
 {
     void* ptr = self->spTextureSet;
     if (ptr != nullptr) {
@@ -595,7 +595,7 @@ extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t*
         const char* name = reinterpret_cast<const char* (*)(void*, int)>(vtbl[0x148 / 8])(ptr, 0);
         uint8_t buf[8];
         void* ret = BSFixedString_ctor_char(buf, name);
-        BSFixedString_operator_assign(obj + 0x98, ret);
+        BSFixedString_operator_assign(pSkyShaderProp + 0x98, ret);
         BSFixedString_dtor(buf);
     }
 }
@@ -1318,45 +1318,45 @@ inline void RelativePath(BSFixedString& output, const BSFixedString* path) {
         BSFixedString_operator_assign(&output, path);
 }
 
-void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* writer, uint32_t shaderType)
+void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* arStreamer, uint32_t aeShaderType)
 {
-    writer->Write('B');
-    writer->Write('G');
-    if (shaderType == 0)
-        writer->Write('E');
+    arStreamer->Write('B');
+    arStreamer->Write('G');
+    if (aeShaderType == 0)
+        arStreamer->Write('E');
     else
-        writer->Write('S');
-    writer->Write('M');
-    writer->Write(uint32_t(2));
-    writer->Write(material->eClampMode);
-    writer->Write(material->UVoffset_x);
-    writer->Write(material->UVoffset_y);
-    writer->Write(material->UVScale_x);
-    writer->Write(material->UVScale_y);
-    writer->Write(material->fAlpha);
-    writer->Write(material->bAlphaBlend);
-    writer->Write(material->eAlphaSrcBlendMode);
-    writer->Write(material->eAlphaDestBlendMode);
-    writer->Write(material->ucAlphaTestRef);
-    writer->Write(material->bAlphaTest);
-    writer->Write(material->bZBufferWrite);
-    writer->Write(material->bZBufferTest);
-    writer->Write(material->bScreenSpaceReflections);
-    writer->Write(material->bWetnessControl_ScreenSpaceReflections);
-    writer->Write(material->bDecal);
-    writer->Write(material->bTwoSided);
-    writer->Write(material->bNoFade);
-    writer->Write(material->bNonOccluder);
-    writer->Write(material->bRefraction);
-    writer->Write(material->bRefractionFalloff);
-    writer->Write(material->fRefractionPower);
-    writer->Write(material->bEnvironmentMapping);
-    writer->Write(material->fEnvironmentMappingMaskScale);
-    writer->Write(material->bGrayscaleToPaletteColor);
+        arStreamer->Write('S');
+    arStreamer->Write('M');
+    arStreamer->Write(uint32_t(2));
+    arStreamer->Write(material->eClampMode);
+    arStreamer->Write(material->UVoffset_x);
+    arStreamer->Write(material->UVoffset_y);
+    arStreamer->Write(material->UVScale_x);
+    arStreamer->Write(material->UVScale_y);
+    arStreamer->Write(material->fAlpha);
+    arStreamer->Write(material->bAlphaBlend);
+    arStreamer->Write(material->eAlphaSrcBlendMode);
+    arStreamer->Write(material->eAlphaDestBlendMode);
+    arStreamer->Write(material->ucAlphaTestRef);
+    arStreamer->Write(material->bAlphaTest);
+    arStreamer->Write(material->bZBufferWrite);
+    arStreamer->Write(material->bZBufferTest);
+    arStreamer->Write(material->bScreenSpaceReflections);
+    arStreamer->Write(material->bWetnessControl_ScreenSpaceReflections);
+    arStreamer->Write(material->bDecal);
+    arStreamer->Write(material->bTwoSided);
+    arStreamer->Write(material->bNoFade);
+    arStreamer->Write(material->bNonOccluder);
+    arStreamer->Write(material->bRefraction);
+    arStreamer->Write(material->bRefractionFalloff);
+    arStreamer->Write(material->fRefractionPower);
+    arStreamer->Write(material->bEnvironmentMapping);
+    arStreamer->Write(material->fEnvironmentMappingMaskScale);
+    arStreamer->Write(material->bGrayscaleToPaletteColor);
 
-    BSFixedString path;
-    BSFixedString_ctor(&path);
-    if (shaderType == 0) {
+    BSFixedString texName;
+    BSFixedString_ctor(&texName);
+    if (aeShaderType == 0) {
         {
             BSFixedString environment;
             BSFixedString grayscale;
@@ -1369,35 +1369,35 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* writer
             RelativePath(glow, textures->GetPath(2));
             RelativePath(normal, textures->GetPath(1));
             RelativePath(diffuse, textures->GetPath(0));
-            writer->WritePath(diffuse);
-            writer->WritePath(normal);
-            writer->WritePath(glow);
-            writer->WritePath(grayscale);
-            writer->WritePath(environment);
+            arStreamer->WritePath(diffuse);
+            arStreamer->WritePath(normal);
+            arStreamer->WritePath(glow);
+            arStreamer->WritePath(grayscale);
+            arStreamer->WritePath(environment);
             BSFixedString_dtor(&diffuse);
             BSFixedString_dtor(&normal);
             BSFixedString_dtor(&glow);
             BSFixedString_dtor(&grayscale);
             BSFixedString_dtor(&environment);
         }
-        writer->Write(material->bBloodEnabled);
-        writer->Write(material->bEffectLightingEnabled);
-        writer->Write(material->bFalloffEnabled);
-        writer->Write(material->bRGBFalloffEnabled);
-        writer->Write(material->bGrayscaleToPaletteAlpha);
-        writer->Write(material->bSoftEnabled);
-        writer->Write(material->EmittanceColor.r);
-        writer->Write(material->EmittanceColor.g);
-        writer->Write(material->EmittanceColor.b);
-        writer->Write(material->fEmittanceColorScale);
-        writer->Write(material->FalloffData_r);
-        writer->Write(material->FalloffData_g);
-        writer->Write(material->FalloffData_b);
-        writer->Write(material->FalloffData_a);
-        writer->Write(material->fLightingInfluence);
-        writer->Write(material->ucEnvmapMinLOD);
-        writer->Write(material->fSoftDepth);
-    } else if (shaderType == 8) {
+        arStreamer->Write(material->bBloodEnabled);
+        arStreamer->Write(material->bEffectLightingEnabled);
+        arStreamer->Write(material->bFalloffEnabled);
+        arStreamer->Write(material->bRGBFalloffEnabled);
+        arStreamer->Write(material->bGrayscaleToPaletteAlpha);
+        arStreamer->Write(material->bSoftEnabled);
+        arStreamer->Write(material->EmittanceColor.r);
+        arStreamer->Write(material->EmittanceColor.g);
+        arStreamer->Write(material->EmittanceColor.b);
+        arStreamer->Write(material->fEmittanceColorScale);
+        arStreamer->Write(material->FalloffData_r);
+        arStreamer->Write(material->FalloffData_g);
+        arStreamer->Write(material->FalloffData_b);
+        arStreamer->Write(material->FalloffData_a);
+        arStreamer->Write(material->fLightingInfluence);
+        arStreamer->Write(material->ucEnvmapMinLOD);
+        arStreamer->Write(material->fSoftDepth);
+    } else if (aeShaderType == 8) {
         {
             BSFixedString displacement;
             BSFixedString flow;
@@ -1418,7 +1418,7 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* writer
             RelativePath(smoothSpec, textures->GetPath(7));
             RelativePath(normal, textures->GetPath(1));
             RelativePath(diffuse, textures->GetPath(0));
-            ScrapStreamer* output = writer;
+            ScrapStreamer* output = arStreamer;
             output = BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(output, &diffuse);
             output = BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(output, &normal);
             output = BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(output, &smoothSpec);
@@ -1438,7 +1438,7 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* writer
             BSFixedString_dtor(&flow);
             BSFixedString_dtor(&displacement);
         }
-        *writer << material->bEnableEditorAlphaRef
+        *arStreamer << material->bEnableEditorAlphaRef
                 << material->bRimLighting
                 << material->fRimPower
                 << material->fBackLightPower
@@ -1446,27 +1446,27 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* writer
                 << material->fSubSurfaceRolloff
                 << material->bSpecularEnabled
                 << material->SpecularColor;
-        writer->Write(material->fSpecularMult);
-        writer->Write(material->fSmoothness);
-        writer->Write(material->fFresnelPower_ShaderDataEntry);
-        writer->Write(material->fWetnessControl_SpecScale_ShaderDataEntry);
-        writer->Write(material->fWetnessControl_SpecPowerScale_ShaderDataEntry);
-        writer->Write(material->fWetnessControl_SpecMin_ShaderDataEntry);
-        writer->Write(material->fWetnessControl_EnvMapScale_ShaderDataEntry);
-        writer->Write(material->fWetnessControl_FresnelPower_ShaderDataEntry);
-        writer->Write(material->fWetnessControl_Metalness_ShaderDataEntry);
+        arStreamer->Write(material->fSpecularMult);
+        arStreamer->Write(material->fSmoothness);
+        arStreamer->Write(material->fFresnelPower_ShaderDataEntry);
+        arStreamer->Write(material->fWetnessControl_SpecScale_ShaderDataEntry);
+        arStreamer->Write(material->fWetnessControl_SpecPowerScale_ShaderDataEntry);
+        arStreamer->Write(material->fWetnessControl_SpecMin_ShaderDataEntry);
+        arStreamer->Write(material->fWetnessControl_EnvMapScale_ShaderDataEntry);
+        arStreamer->Write(material->fWetnessControl_FresnelPower_ShaderDataEntry);
+        arStreamer->Write(material->fWetnessControl_Metalness_ShaderDataEntry);
         if (operator_eq_BSFixedString_char(&material->rootMaterialPath, BSShaderDataUtils_DefaultRootMaterialName))
-            BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(writer, BSFixedString_QEmptyString());
+            BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(arStreamer, BSFixedString_QEmptyString());
         else
-            BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(writer, &material->rootMaterialPath);
-        writer->Write(material->bAnisoLighting);
-        writer->Write(material->bEmitEnabled);
+            BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString(arStreamer, &material->rootMaterialPath);
+        arStreamer->Write(material->bAnisoLighting);
+        arStreamer->Write(material->bEmitEnabled);
         if (material->bEmitEnabled) {
-            writer->Write(material->EmittanceColor.r);
-            writer->Write(material->EmittanceColor.g);
-            writer->Write(material->EmittanceColor.b);
+            arStreamer->Write(material->EmittanceColor.r);
+            arStreamer->Write(material->EmittanceColor.g);
+            arStreamer->Write(material->EmittanceColor.b);
         }
-        *writer << material->fEmittanceMult
+        *arStreamer << material->fEmittanceMult
                 << material->bModelSpaceNormals
                 << material->bExternalEmittance
                 << material->bBackLighting
@@ -1480,19 +1480,19 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* writer
                 << material->bEnvironmentMappingEye
                 << material->bHair
                 << material->HairTintColor;
-        writer->Write(material->bTree);
-        writer->Write(material->bFacegen);
-        writer->Write(material->SkinTint);
-        writer->Write(material->Tessellate);
-        writer->Write(material->fDisplacementTextureBias);
-        writer->Write(material->fDisplacementTextureScale);
-        writer->Write(material->fTessellationPNScale);
-        writer->Write(material->fTessellationBaseFactor);
-        writer->Write(material->fTessellationFadeDistance);
-        writer->Write(material->fLookupScale);
-        writer->Write(material->bSkewSpecularAlpha);
+        arStreamer->Write(material->bTree);
+        arStreamer->Write(material->bFacegen);
+        arStreamer->Write(material->SkinTint);
+        arStreamer->Write(material->Tessellate);
+        arStreamer->Write(material->fDisplacementTextureBias);
+        arStreamer->Write(material->fDisplacementTextureScale);
+        arStreamer->Write(material->fTessellationPNScale);
+        arStreamer->Write(material->fTessellationBaseFactor);
+        arStreamer->Write(material->fTessellationFadeDistance);
+        arStreamer->Write(material->fLookupScale);
+        arStreamer->Write(material->bSkewSpecularAlpha);
     }
-    BSFixedString_dtor(&path);
+    BSFixedString_dtor(&texName);
 }
 }   // namespace ns_BSShaderData_SaveBinary
 
@@ -1518,21 +1518,21 @@ bool BSShaderData_LoadFromJSON(void* self, TempA* a, uint32_t n) throw();
 
 extern char* (*imp_strrchr)(const char*, int);
 
-bool BSShaderData_LoadFromJSONStream(BSShaderData* self, const char* path, uint32_t n)
+bool BSShaderData_LoadFromJSONStream(BSShaderData* self, const char* apJSONStream, uint32_t aeShaderType)
 {
     bool result = false;
-    TempA a;
-    Json_Value_ctor_ValueType(&a, 0);
-    TempB b;
-    Json_Reader_ctor(&b);
-    const char* p = imp_strrchr(path, 0x7d);
+    TempA root;
+    Json_Value_ctor_ValueType(&root, 0);
+    TempB reader;
+    Json_Reader_ctor(&reader);
+    const char* p = imp_strrchr(apJSONStream, 0x7d);
     if (p) {
-        if (Json_Reader_parse_jsoncpp(&b, path, p + 1, &a, result)) {
-            result = BSShaderData_LoadFromJSON(self, &a, n);
+        if (Json_Reader_parse_jsoncpp(&reader, apJSONStream, p + 1, &root, result)) {
+            result = BSShaderData_LoadFromJSON(self, &root, aeShaderType);
         }
     }
-    Json_Reader_dtor(&b);
-    Json_Value_dtor(&a);
+    Json_Reader_dtor(&reader);
+    Json_Value_dtor(&root);
     return result;
 }
 }   // namespace ns_BSShaderData_LoadFromJSONStream
@@ -1886,12 +1886,12 @@ inline bool HasTexture(BSTextureSet* textures, int32_t index)
 }
 
 // src: JSON property reads for the lighting and effect material branches.
-bool BSShaderData::LoadFromJSON(Value* properties, int32_t materialType)
+bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
 {
-    Value empty;
-    Value current;
-    Json_Value_ctor_ValueType(&empty, 0);
-    Json_Value_ctor_ValueType(&current, 0);
+    Value dummy;
+    Value val;
+    Json_Value_ctor_ValueType(&dummy, 0);
+    Json_Value_ctor_ValueType(&val, 0);
 
     if (!spTextureSet) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1908,24 +1908,24 @@ bool BSShaderData::LoadFromJSON(Value* properties, int32_t materialType)
         }
     }
 
-    const bool tileU = ReadToggle(properties, current, TILE_U_JSON_NAME, true);
-    const bool tileV = ReadToggle(properties, current, TILE_V_JSON_NAME, true);
+    const bool tileU = ReadToggle(root, val, TILE_U_JSON_NAME, true);
+    const bool tileV = ReadToggle(root, val, TILE_V_JSON_NAME, true);
     if (tileU)
         eClampMode = (tileV ? 1u : 0u) + 2;
     else
         eClampMode = tileV ? 1u : 0u;
 
-    if (Json_Value_isMember_jsoncpp_2(properties, U_OFFSET_JSON_NAME))
-        UVoffset_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, U_OFFSET_JSON_NAME));
-    if (Json_Value_isMember_jsoncpp_2(properties, V_OFFSET_JSON_NAME))
-        UVoffset_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, V_OFFSET_JSON_NAME));
-    if (Json_Value_isMember_jsoncpp_2(properties, U_SCALE_JSON_NAME))
-        UVScale_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, U_SCALE_JSON_NAME));
-    if (Json_Value_isMember_jsoncpp_2(properties, V_SCALE_JSON_NAME))
-        UVScale_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, V_SCALE_JSON_NAME));
+    if (Json_Value_isMember_jsoncpp_2(root, U_OFFSET_JSON_NAME))
+        UVoffset_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, U_OFFSET_JSON_NAME));
+    if (Json_Value_isMember_jsoncpp_2(root, V_OFFSET_JSON_NAME))
+        UVoffset_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, V_OFFSET_JSON_NAME));
+    if (Json_Value_isMember_jsoncpp_2(root, U_SCALE_JSON_NAME))
+        UVScale_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, U_SCALE_JSON_NAME));
+    if (Json_Value_isMember_jsoncpp_2(root, V_SCALE_JSON_NAME))
+        UVScale_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, V_SCALE_JSON_NAME));
 
-    fAlpha = ReadFloat(properties, current, ALPHA_JSON_NAME, 1.0);
-    const char* blendMode = ReadText(properties, current, ALPHA_BLEND_MODE_JSON_NAME, BLEND_MODE_NONE);
+    fAlpha = ReadFloat(root, val, ALPHA_JSON_NAME, 1.0);
+    const char* blendMode = ReadText(root, val, ALPHA_BLEND_MODE_JSON_NAME, BLEND_MODE_NONE);
     bAlphaBlend = blendMode && *blendMode && _stricmp(blendMode, BLEND_MODE_NONE) != 0;
     if (_stricmp(blendMode, BLEND_MODE_STANDARD) == 0) {
         eAlphaSrcBlendMode = 6;
@@ -1938,139 +1938,139 @@ bool BSShaderData::LoadFromJSON(Value* properties, int32_t materialType)
         eAlphaDestBlendMode = 1;
     }
 
-    ucAlphaTestRef = static_cast<uint8_t>(ReadInteger(properties, current, ALPHA_TEST_REF_JSON_NAME, 128));
-    bAlphaTest = ReadToggle(properties, current, ALPHA_TEST_JSON_NAME, false);
-    bZBufferWrite = ReadToggle(properties, current, ZBUFFER_WRITE_JSON_NAME, true);
-    bZBufferTest = ReadToggle(properties, current, ZBUFFER_TEST_JSON_NAME, true);
-    bScreenSpaceReflections = ReadToggle(properties, current, SCREENSPACEREFLECTION_JSON_NAME, false);
-    bWetnessControl_ScreenSpaceReflections = ReadToggle(properties, current, WETNESS_CONTROL_SCREENSPACEREFLECTION_JSON_NAME, false);
-    bDecal = ReadToggle(properties, current, DECAL_JSON_NAME, false);
-    bTwoSided = ReadToggle(properties, current, TWO_SIDED_JSON_NAME, false);
-    bNoFade = ReadToggle(properties, current, DECAL_NO_FADE_JSON_NAME, false);
-    bNonOccluder = ReadToggle(properties, current, NONOCCLUDER_JSON_NAME, false);
-    bSkewSpecularAlpha = ReadToggle(properties, current, SKEW_SPECULAR_ALPHA_JSON_NAME, false);
-    bRefraction = ReadToggle(properties, current, REFRACTION_JSON_NAME, false);
-    bRefractionFalloff = ReadToggle(properties, current, REFRACTION_FALLOFF_JSON_NAME, false);
-    fRefractionPower = ReadFloat(properties, current, REFRACTION_POWER_JSON_NAME, 0.0);
-    bEnvironmentMapping = ReadToggle(properties, current, ENVIRONMENT_MAPPING_JSON_NAME, false);
-    fEnvironmentMappingMaskScale = ReadFloat(properties, current, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME, 1.0);
-    bGrayscaleToPaletteColor = ReadToggle(properties, current, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME, false);
+    ucAlphaTestRef = static_cast<uint8_t>(ReadInteger(root, val, ALPHA_TEST_REF_JSON_NAME, 128));
+    bAlphaTest = ReadToggle(root, val, ALPHA_TEST_JSON_NAME, false);
+    bZBufferWrite = ReadToggle(root, val, ZBUFFER_WRITE_JSON_NAME, true);
+    bZBufferTest = ReadToggle(root, val, ZBUFFER_TEST_JSON_NAME, true);
+    bScreenSpaceReflections = ReadToggle(root, val, SCREENSPACEREFLECTION_JSON_NAME, false);
+    bWetnessControl_ScreenSpaceReflections = ReadToggle(root, val, WETNESS_CONTROL_SCREENSPACEREFLECTION_JSON_NAME, false);
+    bDecal = ReadToggle(root, val, DECAL_JSON_NAME, false);
+    bTwoSided = ReadToggle(root, val, TWO_SIDED_JSON_NAME, false);
+    bNoFade = ReadToggle(root, val, DECAL_NO_FADE_JSON_NAME, false);
+    bNonOccluder = ReadToggle(root, val, NONOCCLUDER_JSON_NAME, false);
+    bSkewSpecularAlpha = ReadToggle(root, val, SKEW_SPECULAR_ALPHA_JSON_NAME, false);
+    bRefraction = ReadToggle(root, val, REFRACTION_JSON_NAME, false);
+    bRefractionFalloff = ReadToggle(root, val, REFRACTION_FALLOFF_JSON_NAME, false);
+    fRefractionPower = ReadFloat(root, val, REFRACTION_POWER_JSON_NAME, 0.0);
+    bEnvironmentMapping = ReadToggle(root, val, ENVIRONMENT_MAPPING_JSON_NAME, false);
+    fEnvironmentMappingMaskScale = ReadFloat(root, val, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME, 1.0);
+    bGrayscaleToPaletteColor = ReadToggle(root, val, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME, false);
 
-    if (materialType == 0) {
+    if (aeShaderType == 0) {
         bNonOccluder = bNonOccluder || !bZBufferWrite;
-        LoadJSONTexture(BASE_TEXTURE_JSON_NAME, EffectTexture::Base, properties, spTextureSet);
-        if (Json_Value_isMember_jsoncpp_2(properties, GRAYSCALE_TEXTURE_JSON_NAME))
-            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, EffectTexture::Grayscale, properties, spTextureSet);
+        LoadJSONTexture(BASE_TEXTURE_JSON_NAME, EffectTexture::Base, root, spTextureSet);
+        if (Json_Value_isMember_jsoncpp_2(root, GRAYSCALE_TEXTURE_JSON_NAME))
+            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, EffectTexture::Grayscale, root, spTextureSet);
         else
-            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME_ALT, EffectTexture::Grayscale, properties, spTextureSet);
-        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, EffectTexture::Environment, properties, spTextureSet);
+            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME_ALT, EffectTexture::Grayscale, root, spTextureSet);
+        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, EffectTexture::Environment, root, spTextureSet);
         if (HasTexture(spTextureSet, EffectTexture::Environment))
             bEnvironmentMapping = true;
-        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, EffectTexture::Normal, properties, spTextureSet);
-        LoadJSONTexture(ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, EffectTexture::EnvironmentMask, properties, spTextureSet);
+        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, EffectTexture::Normal, root, spTextureSet);
+        LoadJSONTexture(ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, EffectTexture::EnvironmentMask, root, spTextureSet);
 
-        bBloodEnabled = ReadToggle(properties, current, BLOOD_ENABLED_JSON_NAME, false);
-        bEffectLightingEnabled = ReadToggle(properties, current, EFFECT_LIGHTING_ENABLED_JSON_NAME, false);
-        bFalloffEnabled = ReadToggle(properties, current, FALLOFF_ENABLED_JSON_NAME, false);
-        bRGBFalloffEnabled = ReadToggle(properties, current, FALLOFF_COLOR_JSON_NAME, false);
-        bGrayscaleToPaletteAlpha = ReadToggle(properties, current, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME, false);
-        bSoftEnabled = ReadToggle(properties, current, SOFT_ENABLED_JSON_NAME, false);
-        if (Json_Value_isMember_jsoncpp_2(properties, BASE_COLOR_JSON_NAME))
-            ReadMaterialProperty(properties, current, BASE_COLOR_JSON_NAME, "#ffffff");
+        bBloodEnabled = ReadToggle(root, val, BLOOD_ENABLED_JSON_NAME, false);
+        bEffectLightingEnabled = ReadToggle(root, val, EFFECT_LIGHTING_ENABLED_JSON_NAME, false);
+        bFalloffEnabled = ReadToggle(root, val, FALLOFF_ENABLED_JSON_NAME, false);
+        bRGBFalloffEnabled = ReadToggle(root, val, FALLOFF_COLOR_JSON_NAME, false);
+        bGrayscaleToPaletteAlpha = ReadToggle(root, val, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME, false);
+        bSoftEnabled = ReadToggle(root, val, SOFT_ENABLED_JSON_NAME, false);
+        if (Json_Value_isMember_jsoncpp_2(root, BASE_COLOR_JSON_NAME))
+            ReadMaterialProperty(root, val, BASE_COLOR_JSON_NAME, "#ffffff");
         else
-            ReadMaterialProperty(properties, current, BASE_COLOR_JSON_NAME_ALT, "#ffffff");
-        ParseColor(Json_Value_asCString(&current), &EmittanceColor);
-        fEmittanceColorScale = ReadFloat(properties, current, BASE_COLOR_SCALE_JSON_NAME, 1.0);
-        FalloffData_r = cosf(ReadFloat(properties, current, FALLOFF_START_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
-        FalloffData_g = cosf(ReadFloat(properties, current, FALLOFF_STOP_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
-        FalloffData_b = ReadFloat(properties, current, FALLOFF_START_OPACITY_JSON_NAME, 0.0);
-        FalloffData_a = ReadFloat(properties, current, FALLOFF_STOP_OPACITY_JSON_NAME, 0.0);
-        fLightingInfluence = ReadFloat(properties, current, LIGHTING_INFLUENCE_JSON_NAME, 0.0);
-        ucEnvmapMinLOD = static_cast<uint8_t>(ReadInteger(properties, current, ENVMAP_MIN_LOD_JSON_NAME, 0));
-        fSoftDepth = ReadFloat(properties, current, SOFT_DEPTH_JSON_NAME, 0.0);
-    } else if (materialType == 8) {
-        LoadJSONTexture(DIFFUSE_TEXTURE_JSON_NAME, LightingTexture::Diffuse, properties, spTextureSet);
-        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, LightingTexture::Normal, properties, spTextureSet);
-        LoadJSONTexture(SMOOTHSPEC_TEXTURE_JSON_NAME, LightingTexture::SmoothSpecular, properties, spTextureSet);
-        LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, LightingTexture::Grayscale, properties, spTextureSet);
-        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, LightingTexture::Environment, properties, spTextureSet);
-        LoadJSONTexture(GLOW_TEXTURE_JSON_NAME, LightingTexture::Glow, properties, spTextureSet);
-        LoadJSONTexture(INNER_LAYER_TEXTURE_JSON_NAME, LightingTexture::InnerLayer, properties, spTextureSet);
-        LoadJSONTexture(WRINKLES_TEXTURE_JSON_NAME, LightingTexture::Wrinkles, properties, spTextureSet);
-        LoadJSONTexture(DISPLACEMENT_TEXTURE_JSON_NAME, LightingTexture::Displacement, properties, spTextureSet);
+            ReadMaterialProperty(root, val, BASE_COLOR_JSON_NAME_ALT, "#ffffff");
+        ParseColor(Json_Value_asCString(&val), &EmittanceColor);
+        fEmittanceColorScale = ReadFloat(root, val, BASE_COLOR_SCALE_JSON_NAME, 1.0);
+        FalloffData_r = cosf(ReadFloat(root, val, FALLOFF_START_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
+        FalloffData_g = cosf(ReadFloat(root, val, FALLOFF_STOP_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
+        FalloffData_b = ReadFloat(root, val, FALLOFF_START_OPACITY_JSON_NAME, 0.0);
+        FalloffData_a = ReadFloat(root, val, FALLOFF_STOP_OPACITY_JSON_NAME, 0.0);
+        fLightingInfluence = ReadFloat(root, val, LIGHTING_INFLUENCE_JSON_NAME, 0.0);
+        ucEnvmapMinLOD = static_cast<uint8_t>(ReadInteger(root, val, ENVMAP_MIN_LOD_JSON_NAME, 0));
+        fSoftDepth = ReadFloat(root, val, SOFT_DEPTH_JSON_NAME, 0.0);
+    } else if (aeShaderType == 8) {
+        LoadJSONTexture(DIFFUSE_TEXTURE_JSON_NAME, LightingTexture::Diffuse, root, spTextureSet);
+        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, LightingTexture::Normal, root, spTextureSet);
+        LoadJSONTexture(SMOOTHSPEC_TEXTURE_JSON_NAME, LightingTexture::SmoothSpecular, root, spTextureSet);
+        LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, LightingTexture::Grayscale, root, spTextureSet);
+        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, LightingTexture::Environment, root, spTextureSet);
+        LoadJSONTexture(GLOW_TEXTURE_JSON_NAME, LightingTexture::Glow, root, spTextureSet);
+        LoadJSONTexture(INNER_LAYER_TEXTURE_JSON_NAME, LightingTexture::InnerLayer, root, spTextureSet);
+        LoadJSONTexture(WRINKLES_TEXTURE_JSON_NAME, LightingTexture::Wrinkles, root, spTextureSet);
+        LoadJSONTexture(DISPLACEMENT_TEXTURE_JSON_NAME, LightingTexture::Displacement, root, spTextureSet);
 
-        bEnableEditorAlphaRef = ReadToggle(properties, current, ENABLE_EDITOR_ALPHA_REF_JSON_NAME, false);
-        bRimLighting = ReadToggle(properties, current, RIM_LIGHTING_JSON_NAME, false);
-        fRimPower = ReadFloat(properties, current, RIM_POWER_JSON_NAME, 2.0);
-        fBackLightPower = ReadFloat(properties, current, BACK_LIGHT_POWER_JSON_NAME, 0.0);
-        bSubSurfaceLighting = ReadToggle(properties, current, SUBSURFACE_LIGHTING_JSON_NAME, false);
-        fSubSurfaceRolloff = ReadFloat(properties, current, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME, 0.30000001192092896);
-        bSpecularEnabled = ReadToggle(properties, current, SPECULAR_ENABLED_JSON_NAME, true);
-        ParseColor(ReadText(properties, current, SPECULAR_COLOR_JSON_NAME, "#ffffff"), &SpecularColor);
-        fSpecularMult = ReadFloat(properties, current, SPECULAR_MULT_JSON_NAME, 80.0);
-        fSmoothness = ReadFloat(properties, current, SMOOTHNESS_JSON_NAME, 1.0);
-        fFresnelPower_ShaderDataEntry = ReadFloat(properties, current, FRESNEL_POWER_JSON_NAME, 5.0);
-        fWetnessControl_SpecScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME, -1.0);
-        fWetnessControl_SpecPowerScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME, -1.0);
-        fWetnessControl_SpecMin_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_MIN_JSON_NAME, -1.0);
-        fWetnessControl_EnvMapScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME, -1.0);
-        fWetnessControl_FresnelPower_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME, -1.0);
-        fWetnessControl_Metalness_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_METALNESS_JSON_NAME, -1.0);
+        bEnableEditorAlphaRef = ReadToggle(root, val, ENABLE_EDITOR_ALPHA_REF_JSON_NAME, false);
+        bRimLighting = ReadToggle(root, val, RIM_LIGHTING_JSON_NAME, false);
+        fRimPower = ReadFloat(root, val, RIM_POWER_JSON_NAME, 2.0);
+        fBackLightPower = ReadFloat(root, val, BACK_LIGHT_POWER_JSON_NAME, 0.0);
+        bSubSurfaceLighting = ReadToggle(root, val, SUBSURFACE_LIGHTING_JSON_NAME, false);
+        fSubSurfaceRolloff = ReadFloat(root, val, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME, 0.30000001192092896);
+        bSpecularEnabled = ReadToggle(root, val, SPECULAR_ENABLED_JSON_NAME, true);
+        ParseColor(ReadText(root, val, SPECULAR_COLOR_JSON_NAME, "#ffffff"), &SpecularColor);
+        fSpecularMult = ReadFloat(root, val, SPECULAR_MULT_JSON_NAME, 80.0);
+        fSmoothness = ReadFloat(root, val, SMOOTHNESS_JSON_NAME, 1.0);
+        fFresnelPower_ShaderDataEntry = ReadFloat(root, val, FRESNEL_POWER_JSON_NAME, 5.0);
+        fWetnessControl_SpecScale_ShaderDataEntry = ReadFloat(root, val, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME, -1.0);
+        fWetnessControl_SpecPowerScale_ShaderDataEntry = ReadFloat(root, val, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME, -1.0);
+        fWetnessControl_SpecMin_ShaderDataEntry = ReadFloat(root, val, WETNESS_CONTROL_SPEC_MIN_JSON_NAME, -1.0);
+        fWetnessControl_EnvMapScale_ShaderDataEntry = ReadFloat(root, val, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME, -1.0);
+        fWetnessControl_FresnelPower_ShaderDataEntry = ReadFloat(root, val, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME, -1.0);
+        fWetnessControl_Metalness_ShaderDataEntry = ReadFloat(root, val, WETNESS_CONTROL_METALNESS_JSON_NAME, -1.0);
         BSFixedString rootPath;
-        BSFixedString* loadedPath = BSFixedString_ctor_char(&rootPath, ReadText(properties, current, ROOT_MATERIAL_PATH_JSON_NAME, ""));
+        BSFixedString* loadedPath = BSFixedString_ctor_char(&rootPath, ReadText(root, val, ROOT_MATERIAL_PATH_JSON_NAME, ""));
         BSFixedString_operator_assign_2(&rootMaterialPath, loadedPath);
         BSFixedString_dtor(&rootPath);
         if (BSFixedString_QLength(&rootMaterialPath) == 0)
             BSFixedString_operator_shl(&rootMaterialPath, BSShaderDataUtils_DefaultRootMaterialName);
-        bAnisoLighting = ReadToggle(properties, current, ANISO_LIGHTING_JSON_NAME, false);
-        bEmitEnabled = ReadToggle(properties, current, EMIT_ENABLED_JSON_NAME, false);
+        bAnisoLighting = ReadToggle(root, val, ANISO_LIGHTING_JSON_NAME, false);
+        bEmitEnabled = ReadToggle(root, val, EMIT_ENABLED_JSON_NAME, false);
         if (bEmitEnabled)
-            ParseColor(ReadText(properties, current, EMIT_COLOR_JSON_NAME, "#ffffff"), &EmittanceColor);
+            ParseColor(ReadText(root, val, EMIT_COLOR_JSON_NAME, "#ffffff"), &EmittanceColor);
         else
             EmittanceColor = NiColor_BLACK;
-        fEmittanceMult = ReadFloat(properties, current, EMITTANCE_MULT_JSON_NAME, 1.0);
-        bModelSpaceNormals = ReadToggle(properties, current, MODEL_SPACE_NORMALS_JSON_NAME, false);
-        bExternalEmittance = ReadToggle(properties, current, EXTERNAL_EMITTANCE_JSON_NAME, false);
-        bBackLighting = ReadToggle(properties, current, BACK_LIGHTING_JSON_NAME, false);
-        bReceiveShadows = ReadToggle(properties, current, RECEIVE_SHADOWS_JSON_NAME, false);
-        bHideSecret = ReadToggle(properties, current, HIDE_SECRET_JSON_NAME, false);
-        bCastShadows = ReadToggle(properties, current, CAST_SHADOWS_JSON_NAME, false);
-        bDissolveFade = ReadToggle(properties, current, DISSOLVE_FADE_JSON_NAME, false);
-        bAssumeShadowmask = ReadToggle(properties, current, ASSUME_SHADOWMASK_JSON_NAME, false);
-        ReadMaterialProperty(properties, current, GLOWMAP_JSON_NAME, false);
+        fEmittanceMult = ReadFloat(root, val, EMITTANCE_MULT_JSON_NAME, 1.0);
+        bModelSpaceNormals = ReadToggle(root, val, MODEL_SPACE_NORMALS_JSON_NAME, false);
+        bExternalEmittance = ReadToggle(root, val, EXTERNAL_EMITTANCE_JSON_NAME, false);
+        bBackLighting = ReadToggle(root, val, BACK_LIGHTING_JSON_NAME, false);
+        bReceiveShadows = ReadToggle(root, val, RECEIVE_SHADOWS_JSON_NAME, false);
+        bHideSecret = ReadToggle(root, val, HIDE_SECRET_JSON_NAME, false);
+        bCastShadows = ReadToggle(root, val, CAST_SHADOWS_JSON_NAME, false);
+        bDissolveFade = ReadToggle(root, val, DISSOLVE_FADE_JSON_NAME, false);
+        bAssumeShadowmask = ReadToggle(root, val, ASSUME_SHADOWMASK_JSON_NAME, false);
+        ReadMaterialProperty(root, val, GLOWMAP_JSON_NAME, false);
         const char* glowTexture = spTextureSet->GetPath(LightingTexture::Glow);
-        bGlowmap = glowTexture && *glowTexture ? Json_Value_asBool(&current) : false;
-        ReadMaterialProperty(properties, current, PARALLAX_TYPE_JSON_NAME, "None");
-        ReadMaterialProperty(properties, current, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME, 1.0);
-        ReadMaterialProperty(properties, current, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME, 4.0);
-        ReadMaterialProperty(properties, current, PARALLAX_INNER_LAYER_USCALE_JSON_NAME, 1.0);
-        ReadMaterialProperty(properties, current, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME, 1.0);
-        ReadMaterialProperty(properties, current, PARALLAX_REFRACTION_SCALE_JSON_NAME, 1.0);
-        ReadMaterialProperty(properties, current, PARALLAX_LAYER_THICKNESS_JSON_NAME, 0.0);
-        bEnvironmentMappingWindow = ReadToggle(properties, current, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME, false);
-        bEnvironmentMappingEye = ReadToggle(properties, current, ENVIRONMENT_MAPPING_EYE_JSON_NAME, false);
-        ReadMaterialProperty(properties, current, ENVIRONMENT_MAPPING_LIGHT_FADE_JSON_NAME, true);
-        bHair = ReadToggle(properties, current, HAIR_JSON_NAME, false);
-        ParseColor(ReadText(properties, current, HAIR_TINT_COLOR_JSON_NAME, "#808080"), &HairTintColor);
-        bTree = ReadToggle(properties, current, TREE_JSON_NAME, false);
-        bFacegen = ReadToggle(properties, current, FACEGEN_JSON_NAME, false);
-        SkinTint = ReadToggle(properties, current, SKINTINT_JSON_NAME, false);
-        Tessellate = ReadToggle(properties, current, TESSELLATE_JSON_NAME, false);
-        fDisplacementTextureBias = ReadFloat(properties, current, DISPLACEMENT_BIAS_JSON_NAME, -0.5);
-        fDisplacementTextureScale = ReadFloat(properties, current, DISPLACEMENT_SCALE_JSON_NAME, 10.0);
-        fTessellationPNScale = ReadFloat(properties, current, TESSELLATION_PNSCALE_JSON_NAME, 1.0);
-        fTessellationBaseFactor = ReadFloat(properties, current, TESSELLATION_BASEFACTOR_JSON_NAME, 1.0);
-        fTessellationFadeDistance = ReadFloat(properties, current, TESSELLATION_FADEDISTANCE_JSON_NAME, 0.0);
-        bTessellationNeedsDominantUVs = ReadToggle(properties, current, TESSELLATION_DOMINANTUV_JSON_NAME, false);
-        bTessellationNeedsCrackFreeNormals = ReadToggle(properties, current, TESSELLATION_NORMALS_JSON_NAME, false);
-        if (Json_Value_isMember_jsoncpp_2(properties, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME))
-            fLookupScale = ReadFloat(properties, current, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME, fLookupScale);
+        bGlowmap = glowTexture && *glowTexture ? Json_Value_asBool(&val) : false;
+        ReadMaterialProperty(root, val, PARALLAX_TYPE_JSON_NAME, "None");
+        ReadMaterialProperty(root, val, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME, 1.0);
+        ReadMaterialProperty(root, val, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME, 4.0);
+        ReadMaterialProperty(root, val, PARALLAX_INNER_LAYER_USCALE_JSON_NAME, 1.0);
+        ReadMaterialProperty(root, val, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME, 1.0);
+        ReadMaterialProperty(root, val, PARALLAX_REFRACTION_SCALE_JSON_NAME, 1.0);
+        ReadMaterialProperty(root, val, PARALLAX_LAYER_THICKNESS_JSON_NAME, 0.0);
+        bEnvironmentMappingWindow = ReadToggle(root, val, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME, false);
+        bEnvironmentMappingEye = ReadToggle(root, val, ENVIRONMENT_MAPPING_EYE_JSON_NAME, false);
+        ReadMaterialProperty(root, val, ENVIRONMENT_MAPPING_LIGHT_FADE_JSON_NAME, true);
+        bHair = ReadToggle(root, val, HAIR_JSON_NAME, false);
+        ParseColor(ReadText(root, val, HAIR_TINT_COLOR_JSON_NAME, "#808080"), &HairTintColor);
+        bTree = ReadToggle(root, val, TREE_JSON_NAME, false);
+        bFacegen = ReadToggle(root, val, FACEGEN_JSON_NAME, false);
+        SkinTint = ReadToggle(root, val, SKINTINT_JSON_NAME, false);
+        Tessellate = ReadToggle(root, val, TESSELLATE_JSON_NAME, false);
+        fDisplacementTextureBias = ReadFloat(root, val, DISPLACEMENT_BIAS_JSON_NAME, -0.5);
+        fDisplacementTextureScale = ReadFloat(root, val, DISPLACEMENT_SCALE_JSON_NAME, 10.0);
+        fTessellationPNScale = ReadFloat(root, val, TESSELLATION_PNSCALE_JSON_NAME, 1.0);
+        fTessellationBaseFactor = ReadFloat(root, val, TESSELLATION_BASEFACTOR_JSON_NAME, 1.0);
+        fTessellationFadeDistance = ReadFloat(root, val, TESSELLATION_FADEDISTANCE_JSON_NAME, 0.0);
+        bTessellationNeedsDominantUVs = ReadToggle(root, val, TESSELLATION_DOMINANTUV_JSON_NAME, false);
+        bTessellationNeedsCrackFreeNormals = ReadToggle(root, val, TESSELLATION_NORMALS_JSON_NAME, false);
+        if (Json_Value_isMember_jsoncpp_2(root, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME))
+            fLookupScale = ReadFloat(root, val, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME, fLookupScale);
         else
             fLookupScale = HairTintColor.r;
     }
 
-    Json_Value_dtor(&current);
-    Json_Value_dtor(&empty);
+    Json_Value_dtor(&val);
+    Json_Value_dtor(&dummy);
     return true;
 }
 }   // namespace ns_BSShaderData_LoadFromJSON
@@ -2099,25 +2099,25 @@ struct NiAlphaProperty
     uint8_t m_uiByte2A;   // 0x2a
 };
 
-void BSShaderData_SetupAlphaProperty(const BSShaderData* pSource, NiAlphaProperty* pTarget)
+void BSShaderData_SetupAlphaProperty(const BSShaderData* pSource, NiAlphaProperty* apProperty)
 {
-    if (pTarget == NULL)
+    if (apProperty == NULL)
         return;
-    pTarget->m_uFlags = (pTarget->m_uFlags & 0xFFE1) | (pSource->m_uiBits14 << 1);
-    pTarget->m_uFlags = (pTarget->m_uFlags & 0xFE1F) | (pSource->m_uiBits58 << 5);
+    apProperty->m_uFlags = (apProperty->m_uFlags & 0xFFE1) | (pSource->m_uiBits14 << 1);
+    apProperty->m_uFlags = (apProperty->m_uFlags & 0xFE1F) | (pSource->m_uiBits58 << 5);
     if (pSource->bAlphaBlend)
-        pTarget->m_uFlags |= 1;
+        apProperty->m_uFlags |= 1;
     else
-        pTarget->m_uFlags &= 0xFFFE;
+        apProperty->m_uFlags &= 0xFFFE;
     if (pSource->bAlphaTest)
-        pTarget->m_uFlags |= 0x200;
+        apProperty->m_uFlags |= 0x200;
     else
-        pTarget->m_uFlags &= 0xFDFF;
-    pTarget->m_uiByte2A = pSource->m_uiByte2A;
+        apProperty->m_uFlags &= 0xFDFF;
+    apProperty->m_uiByte2A = pSource->m_uiByte2A;
     if (pSource->bEnableEditorAlphaRef)
-        pTarget->m_uFlags |= 0x8000;
+        apProperty->m_uFlags |= 0x8000;
     else
-        pTarget->m_uFlags &= 0x7FFF;
+        apProperty->m_uFlags &= 0x7FFF;
 }
 }   // namespace ns_BSShaderData_SetupAlphaProperty
 
@@ -2134,9 +2134,9 @@ struct WalkVisitor
 
 int TraverseScenegraphGeometries(void* object, const WalkVisitor& visitor);   // the recursive walk
 
-int BSShaderData_ApplyMaterials(NiAVObject* object)
+int BSShaderData_ApplyMaterials(NiAVObject* apRoot)
 {
-    return TraverseScenegraphGeometries(object, WalkVisitor());
+    return TraverseScenegraphGeometries(apRoot, WalkVisitor());
 }
 }   // namespace ns_BSShaderData_ApplyMaterials
 
@@ -2161,12 +2161,12 @@ struct Vtbl {
     int (*fn1b0)(void*);
 };
 
-extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* self)
+extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* apTarget)
 {
-    if (self == nullptr) {
+    if (apTarget == nullptr) {
         return;
     }
-    void* rbx = self->unk138;
+    void* rbx = apTarget->unk138;
     if (rbx == nullptr) {
         return;
     }
@@ -2181,13 +2181,13 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* self)
             return;
         }
     }
-    uint8_t buf[0x1e0];
-    BSShaderData_ctor(buf);
+    uint8_t shaderData[0x1e0];
+    BSShaderData_ctor(shaderData);
     void* p = BSFixedString_QString(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-    if (BSMaterialDB_Demand(p, buf, 0) == 0) {
-        BSShaderData_ApplyMaterialData(buf, self, 0);
+    if (BSMaterialDB_Demand(p, shaderData, 0) == 0) {
+        BSShaderData_ApplyMaterialData(shaderData, apTarget, 0);
     }
-    BSShaderData_dtor(buf);
+    BSShaderData_dtor(shaderData);
 }
 }   // namespace ns_BSShaderData_LoadAndApplyMaterialData
 
@@ -2554,9 +2554,9 @@ void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
 namespace ns_ParseColorHelper {
 extern float real_3b808081;
 
-float ParseColorHelper(const uint8_t* text)
+float ParseColorHelper(const uint8_t* apColorDef)
 {
-    uint8_t high = text[1];
+    uint8_t high = apColorDef[1];
     if ((uint8_t)(high - 'A') <= 5)
         high = (uint8_t)(high + 0xC9);
     else if ((uint8_t)(high - 'a') <= 5)
@@ -2564,7 +2564,7 @@ float ParseColorHelper(const uint8_t* text)
     else
         high = (uint8_t)(high + 0xD0);
 
-    uint8_t low = text[0];
+    uint8_t low = apColorDef[0];
     if ((uint8_t)(low - 'A') <= 5)
         low = (uint8_t)(low + 0xC9);
     else if ((uint8_t)(low - 'a') <= 5)
@@ -2585,25 +2585,25 @@ extern NiColor NiColor_BLACK; // black
 float ParseColorHelper(const char* text); // reads one two-digit hex channel as 0..1
 
 // Parses a colour written as "fff", "000" or six hex digits, with an optional leading '#'.
-void ParseColor(const char* text, NiColor* color)
+void ParseColor(const char* apColorDef, NiColor* arColor)
 {
-    if (*text == '#')
+    if (*apColorDef == '#')
     {
-        ++text;
+        ++apColorDef;
     }
-    if (!_stricmp(text, "fff"))
+    if (!_stricmp(apColorDef, "fff"))
     {
-        *color = NiColor_WHITE;
+        *arColor = NiColor_WHITE;
     }
-    else if (!_stricmp(text, "000"))
+    else if (!_stricmp(apColorDef, "000"))
     {
-        *color = NiColor_BLACK;
+        *arColor = NiColor_BLACK;
     }
     else
     {
-        color->r = ParseColorHelper(text);
-        color->g = ParseColorHelper(text + 2);
-        color->b = ParseColorHelper(text + 4);
+        arColor->r = ParseColorHelper(apColorDef);
+        arColor->g = ParseColorHelper(apColorDef + 2);
+        arColor->b = ParseColorHelper(apColorDef + 4);
     }
 }
 }   // namespace ns_ParseColor
@@ -2677,109 +2677,109 @@ inline void PublishProperty(Value* schema, Value& property, Value& copy,
     Json_Value_clear(&property);
 }
 
-void BSShader_Util_BSShader_MetaData(Value* schema)
+void BSShader_Util_BSShader_MetaData(Value* arRoot)
 {
-    Value property;
+    Value wip;
     Value copy;
-    Json_Value_ctor_ValueType(&property, 0);
+    Json_Value_ctor_ValueType(&wip, 0);
 
-    PublishProperty(schema, property, copy, TILE_U_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, TILE_U_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Tile U", "Whether to tile the U coordinate"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TILE_V_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, TILE_V_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Tile V", "Whether to tile the V coordinate"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, U_OFFSET_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&property),
+    PublishProperty(arRoot, wip, copy, U_OFFSET_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&wip),
             "U offset", "U offset"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, V_OFFSET_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&property),
+    PublishProperty(arRoot, wip, copy, V_OFFSET_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&wip),
             "V offset", "V offset"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, U_SCALE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&property),
+    PublishProperty(arRoot, wip, copy, U_SCALE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&wip),
             "U scale", "U scale"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, V_SCALE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&property),
+    PublishProperty(arRoot, wip, copy, V_SCALE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&wip),
             "V scale", "V scale"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ALPHA_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&property),
+    PublishProperty(arRoot, wip, copy, ALPHA_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFloatType(&wip),
             "Alpha Value", "Alpha value"), ALPHA_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ALPHA_BLEND_MODE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateEnumeratedType(&property, ALPHA_MODE_BLEND_NAMES, 4),
+    PublishProperty(arRoot, wip, copy, ALPHA_BLEND_MODE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateEnumeratedType(&wip, ALPHA_MODE_BLEND_NAMES, 4),
             "Blend Mode", "Alpha blend mode"), ALPHA_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ALPHA_TEST_REF_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(&property, 0, 255, 3),
+    PublishProperty(arRoot, wip, copy, ALPHA_TEST_REF_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(&wip, 0, 255, 3),
             "Alpha Test Ref", "Alpha test reference value"), ALPHA_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ALPHA_TEST_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, ALPHA_TEST_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Alpha Testing", "Whether to test alpha"), ALPHA_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ZBUFFER_WRITE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, ZBUFFER_WRITE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Z Write", "Whether Z Write is enabled"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ZBUFFER_TEST_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, ZBUFFER_TEST_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Z Test", "Whether Z Test is enabled"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SCREENSPACEREFLECTION_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, SCREENSPACEREFLECTION_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Screen Space Reflections", "Whether Screen Space Reflections are used"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, DECAL_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, DECAL_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Decal", "Whether this is a decal"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TWO_SIDED_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, TWO_SIDED_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Two Sided", "Whether this is a two sided material"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, DECAL_NO_FADE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, DECAL_NO_FADE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Decal No Fade", "Decal no fade"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, NONOCCLUDER_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, NONOCCLUDER_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Non-occluder", "Whether this material is a nonoccluder"), MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, REFRACTION_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, REFRACTION_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Refraction", "Whether refraction is enabled"), REFRACTION_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, REFRACTION_FALLOFF_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, REFRACTION_FALLOFF_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Refraction Falloff", "Whether refraction falloff is enabled"), REFRACTION_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, REFRACTION_POWER_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.001f, 3),
+    PublishProperty(arRoot, wip, copy, REFRACTION_POWER_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.001f, 3),
             "Power", "Refraction power"), REFRACTION_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAPPING_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAPPING_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Environment Mapping", "Whether environment mapping is enabled"), ENVIRONMENT_MAPPING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 10.0f, 3), 0.0f, 10.0f, 0.0099999998f, 2),
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 10.0f, 3), 0.0f, 10.0f, 0.0099999998f, 2),
             "Mask Scale", "Environment mapping mask scale"), ENVIRONMENT_MAPPING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAP_TEXTURE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAP_TEXTURE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
             "Envmap", "Path to the environment map texture"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Color", "Grayscale to palette color"), GRAYSCALE_GROUP_JSON_VALUE));
 
-    Json_Value_dtor(&property);
+    Json_Value_dtor(&wip);
 }
 }   // namespace ns_BSShader_Util_BSShader_MetaData
 
@@ -2848,90 +2848,90 @@ inline void PublishProperty(Value* schema, Value& property, Value& copy,
     Json_Value_clear(&property);
 }
 
-void BSShader_Util_BSEffectShader_MetaData(Value* schema)
+void BSShader_Util_BSEffectShader_MetaData(Value* arRoot)
 {
-    BSShader_Util_BSShader_MetaData(schema);
-    Value property;
+    BSShader_Util_BSShader_MetaData(arRoot);
+    Value wip;
     Value copy;
-    Json_Value_ctor_ValueType(&property, 0);
+    Json_Value_ctor_ValueType(&wip, 0);
 
-    PublishProperty(schema, property, copy, BLOOD_ENABLED_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, BLOOD_ENABLED_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Enable", "Whether blood is enabled"), BLOOD_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, BASE_TEXTURE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+    PublishProperty(arRoot, wip, copy, BASE_TEXTURE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
             "Base Texture", "Path to the base texture"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GRAYSCALE_TEXTURE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+    PublishProperty(arRoot, wip, copy, GRAYSCALE_TEXTURE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
             "Palette", "Path to the palette texture"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
             "Envmap Mask", "Path to the environment map mask texture"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, NORMAL_TEXTURE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+    PublishProperty(arRoot, wip, copy, NORMAL_TEXTURE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
             "Normal", "Path to the normal texture"), TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, EFFECT_LIGHTING_ENABLED_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, EFFECT_LIGHTING_ENABLED_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Enable", "Whether effect lighting is enabled"), LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, LIGHTING_INFLUENCE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 2),
+    PublishProperty(arRoot, wip, copy, LIGHTING_INFLUENCE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 2),
             "Influence", "Material lighting influence"), LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FALLOFF_ENABLED_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, FALLOFF_ENABLED_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Alpha", "Whether falloff settings drive alpha"), FALLOFF_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FALLOFF_COLOR_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, FALLOFF_COLOR_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Color", "Whether falloff settings drive color"), FALLOFF_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FALLOFF_START_ANGLE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 360.0f, 0.1f, 2),
+    PublishProperty(arRoot, wip, copy, FALLOFF_START_ANGLE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 360.0f, 0.1f, 2),
             "Start Angle", "Falloff start angle"), FALLOFF_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FALLOFF_START_OPACITY_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 2),
+    PublishProperty(arRoot, wip, copy, FALLOFF_START_OPACITY_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 2),
             "Start Opacity", "Falloff start opacity"), FALLOFF_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FALLOFF_STOP_ANGLE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 360.0f, 0.1f, 2),
+    PublishProperty(arRoot, wip, copy, FALLOFF_STOP_ANGLE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 360.0f, 0.1f, 2),
             "Stop Angle", "Falloff stop angle"), FALLOFF_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FALLOFF_STOP_OPACITY_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 2),
+    PublishProperty(arRoot, wip, copy, FALLOFF_STOP_OPACITY_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 2),
             "Stop Opacity", "Falloff stop opacity"), FALLOFF_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Alpha", "Grayscale to palette alpha"), GRAYSCALE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SOFT_ENABLED_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+    PublishProperty(arRoot, wip, copy, SOFT_ENABLED_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
             "Soft", "Whether softness is enabled"), SOFT_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SOFT_DEPTH_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 9999.0f, 3), 0.0f, 9999.0f, 1.0f, 1),
+    PublishProperty(arRoot, wip, copy, SOFT_DEPTH_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 9999.0f, 3), 0.0f, 9999.0f, 1.0f, 1),
             "Depth", "Material softness depth"), SOFT_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, BASE_COLOR_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&property),
+    PublishProperty(arRoot, wip, copy, BASE_COLOR_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&wip),
             "Base Color", "Base color for material"), BASE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, BASE_COLOR_SCALE_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 360.0f, 3), 0.0f, 360.0f, 0.01f, 2),
+    PublishProperty(arRoot, wip, copy, BASE_COLOR_SCALE_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 360.0f, 3), 0.0f, 360.0f, 0.01f, 2),
             "Color Scale", "Base color scale for material"), BASE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVMAP_MIN_LOD_JSON_NAME,
-        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 16.0f, 3), 0.0f, 16.0f, 1.0f, 1),
+    PublishProperty(arRoot, wip, copy, ENVMAP_MIN_LOD_JSON_NAME,
+        BGSJSONUtil_AddGroup(BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 16.0f, 3), 0.0f, 16.0f, 1.0f, 1),
             "Min LOD", "Min LOD"), ENVIRONMENT_MAPPING_GROUP_JSON_VALUE));
 
-    Json_Value_dtor(&property);
+    Json_Value_dtor(&wip);
 }
 }   // namespace ns_BSShader_Util_BSEffectShader_MetaData
 
@@ -3046,368 +3046,368 @@ inline void PublishProperty(Value* schema, Value& property, Value& copy,
     Json_Value_clear(&property);
 }
 
-void BSShader_Util_BSLightingShader_MetaData(Value* schema)
+void BSShader_Util_BSLightingShader_MetaData(Value* arRoot)
 {
-    BSShader_Util_BSShader_MetaData(schema);
-    Value property;
+    BSShader_Util_BSShader_MetaData(arRoot);
+    Value wip;
     Value copy;
-    Json_Value_ctor_ValueType(&property, 0);
+    Json_Value_ctor_ValueType(&wip, 0);
 
-    PublishProperty(schema, property, copy, DIFFUSE_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, DIFFUSE_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "Diffuse", "Path to the diffuse texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, NORMAL_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, NORMAL_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "Normal", "Path to the normal texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GRAYSCALE_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, GRAYSCALE_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "Palette", "Path to the palette texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SMOOTHSPEC_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SMOOTHSPEC_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "Smoothness/Specular mask", "Path to the smoothness mask/specular mask texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GLOW_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, GLOW_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "Glow", "Path to the glow or other specialty texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, INNER_LAYER_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, INNER_LAYER_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "InnerLayer", "Path to the inner layer texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WRINKLES_TEXTURE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WRINKLES_TEXTURE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "dds"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "dds"),
                 "Wrinkles", "Path to the wrinkles texture"),
             TEXTURES_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENABLE_EDITOR_ALPHA_REF_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, ENABLE_EDITOR_ALPHA_REF_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Editor Alpha Test Ref", "Whether to enable editor alpha test ref"),
             ALPHA_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, RIM_LIGHTING_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, RIM_LIGHTING_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Rim Lighting", "Whether or not rim lighting is enabled"),
             RIM_LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, RIM_POWER_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, RIM_POWER_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateFloatType(&property), 0.1f, 1e+01f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateFloatType(&wip), 0.1f, 1e+01f, 0.1f, 1),
                 "Power", "Rim lighting power"),
             RIM_LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, BACK_LIGHTING_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, BACK_LIGHTING_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Back lighting", "Back lighting"),
             BACK_LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, BACK_LIGHT_POWER_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, BACK_LIGHT_POWER_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateFloatType(&property), 0.0f, 1e+03f, 0.01f, 2),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateFloatType(&wip), 0.0f, 1e+03f, 0.01f, 2),
                 "Power", "Back lighting power"),
             BACK_LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SUBSURFACE_LIGHTING_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SUBSURFACE_LIGHTING_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Subsurface Lighting", "Whether or not subsurface lighting is enabled"),
             SUBSURFACE_LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateFloatType(&property), 0.0f, 1e+01f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateFloatType(&wip), 0.0f, 1e+01f, 0.1f, 1),
                 "Rolloff", "Subsurface lighting rolloff"),
             SUBSURFACE_LIGHTING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SPECULAR_ENABLED_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SPECULAR_ENABLED_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Specular", "Whether Specular is enabled"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SPECULAR_COLOR_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SPECULAR_COLOR_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&wip),
                 "Specular color", "Specular color"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SPECULAR_MULT_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SPECULAR_MULT_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 255.0f, 3), 0.0f, 1e+01f, 0.01f, 2),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 255.0f, 3), 0.0f, 1e+01f, 0.01f, 2),
                 "Specular Scale", "Specular Scale"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SMOOTHNESS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SMOOTHNESS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Smoothness", "Smoothness scale"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FRESNEL_POWER_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, FRESNEL_POWER_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Fresnel Power", "Base Fresnel Power"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Wetness Control Spec Scale", "World Wetness Control Parms"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Wetness Control Spec Power Scale", "World Wetness Control Parms"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WETNESS_CONTROL_SPEC_MIN_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WETNESS_CONTROL_SPEC_MIN_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Wetness Control Spec Min Scale", "World Wetness Control Parms"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Wetness Control Env Map Scale", "World Wetness Control Parms"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Wetness Control Fresnel Power", "World Wetness Control Parms"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, WETNESS_CONTROL_METALNESS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, WETNESS_CONTROL_METALNESS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Wetness Control Metalness", "World Wetness Control Parms"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ROOT_MATERIAL_PATH_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, ROOT_MATERIAL_PATH_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&property, "bgsm"),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateFilenameType(&wip, "bgsm"),
                 "RootMaterialPath", "Path to the root bgsm file"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ANISO_LIGHTING_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, ANISO_LIGHTING_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Anisotropic lighting", "Whether anisotropic lighting is enabled"),
             SPECULAR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, EMIT_ENABLED_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, EMIT_ENABLED_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Emit", "Whether emittance is enabled"),
             EMITTANCE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, EMIT_COLOR_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, EMIT_COLOR_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&wip),
                 "Color", "Emittance is color"),
             EMITTANCE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, EMITTANCE_MULT_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, EMITTANCE_MULT_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1e+01f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1e+01f, 0.1f, 1),
                 "Scale", "Emittance scale"),
             EMITTANCE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, MODEL_SPACE_NORMALS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, MODEL_SPACE_NORMALS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Model Space Normals", "Whether model space normals are enabled"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, EXTERNAL_EMITTANCE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, EXTERNAL_EMITTANCE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "External emittance", "External emittance"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, HIDE_SECRET_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, HIDE_SECRET_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Hide Secret", "Hide secret... yeah, no clue"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, CAST_SHADOWS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, CAST_SHADOWS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Cast Shadows", "Whether this casts shadows"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, DISSOLVE_FADE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, DISSOLVE_FADE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Dissolve Fade", "Dissolve Fade"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GLOWMAP_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, GLOWMAP_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Apply Glowmap to Emit", "Apply glowmap to emittance"),
             GLOWMAP_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_TYPE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_TYPE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateEnumeratedType(&property, PARALLAX_TYPE_NAMES, 4),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateEnumeratedType(&wip, PARALLAX_TYPE_NAMES, 4),
                 "Type", "Type of parallax"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1e+01f, 3), 0.0f, 1e+01f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1e+01f, 3), 0.0f, 1e+01f, 0.1f, 1),
                 "Height Scale", "Parallax occlusion height scale"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(&property, 1, 320, 3), 1.0f, 3.2e+02f, 1.0f, 0),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(&wip, 1, 320, 3), 1.0f, 3.2e+02f, 1.0f, 0),
                 "Num Steps", "Parallax occlusion max pases"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_INNER_LAYER_USCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_INNER_LAYER_USCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, -1e+02f, 1e+02f, 3), -1e+02f, 1e+02f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, -1e+02f, 1e+02f, 3), -1e+02f, 1e+02f, 0.1f, 1),
                 "Inner Layer U Scale", "Parallax inner layer U scale"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, -1e+02f, 1e+02f, 3), -1e+02f, 1e+02f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, -1e+02f, 1e+02f, 3), -1e+02f, 1e+02f, 0.1f, 1),
                 "Inner Layer V Scale", "Parallax inner layer V scale"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_REFRACTION_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_REFRACTION_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Refraction Scale", "Parallax inner refraction scale"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, PARALLAX_LAYER_THICKNESS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, PARALLAX_LAYER_THICKNESS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 5.0f, 5e+02f, 3), 5.0f, 5e+02f, 0.1f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 5.0f, 5e+02f, 3), 5.0f, 5e+02f, 0.1f, 1),
                 "Layer Thickness", "Parallax layer thickness"),
             PARALLAX_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Window", "Window environment mapping"),
             ENVIRONMENT_MAPPING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAPPING_EYE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAPPING_EYE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Eye", "Eye environment mapping"),
             ENVIRONMENT_MAPPING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, ENVIRONMENT_MAPPING_LIGHT_FADE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, ENVIRONMENT_MAPPING_LIGHT_FADE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Light Fade", "Environment mapping light fade"),
             ENVIRONMENT_MAPPING_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, HAIR_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, HAIR_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Hair", "Whether or not hair is enabled"),
             HAIR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, HAIR_TINT_COLOR_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, HAIR_TINT_COLOR_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateColorType(&wip),
                 "Hair Tint", "Hair tint color"),
             HAIR_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TREE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, TREE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Enable Tree", "Whether or not tree is enabled"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, FACEGEN_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, FACEGEN_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Enable Facegen", "Whether or not facegen is enabled"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, SKINTINT_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, SKINTINT_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Skin Tint", "Whether or not this is a skin tint material"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TESSELLATE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, TESSELLATE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Tessellate", "Whether or not this object should be tessellated"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 3.6e+02f, 3), 0.0f, 1.0f, 0.001f, 3),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 3.6e+02f, 3), 0.0f, 1.0f, 0.001f, 3),
                 "Scale", "Grayscale to palette scale"),
             GRAYSCALE_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TESSELLATION_PNSCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, TESSELLATION_PNSCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 1.0f, 3), 0.0f, 1.0f, 0.01f, 1),
                 "PN Triangles Scale", "0 ==  flat tessellation, 1 == full PN Triangles."),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TESSELLATION_FADEDISTANCE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, TESSELLATION_FADEDISTANCE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.01f, 1e+06f, 3), 0.01f, 1e+06f, 1.0f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.01f, 1e+06f, 3), 0.01f, 1e+06f, 1.0f, 1),
                 "Distance(m) at which Tessellation starts to fade in", "## is distance in meters"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, DISPLACEMENT_BIAS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, DISPLACEMENT_BIAS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, -1.0f, 1.0f, 3), -1.0f, 1.0f, 0.01f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, -1.0f, 1.0f, 3), -1.0f, 1.0f, 0.01f, 1),
                 "Displacement Texture  Bias", "Value to add to the displacement before scale."),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, DISPLACEMENT_SCALE_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, DISPLACEMENT_SCALE_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&property, 0.0f, 2e+01f, 3), 0.0f, 1.0f, 0.01f, 1),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_AddSpinnerData(BGSJSONUtil_CreateRangedType_JSONMetaData_2(&wip, 0.0f, 2e+01f, 3), 0.0f, 1.0f, 0.01f, 1),
                 "Displacement Texture Scale", "Value to multiply the biased displacement by before offsetting tessellated verts"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TESSELLATION_DOMINANTUV_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, TESSELLATION_DOMINANTUV_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Needs Dominant UV", "Whether or not this mesh needs dominant data generated for displacement"),
             MISC_GROUP_JSON_VALUE));
 
-    PublishProperty(schema, property, copy, TESSELLATION_NORMALS_JSON_NAME,
+    PublishProperty(arRoot, wip, copy, TESSELLATION_NORMALS_JSON_NAME,
         BGSJSONUtil_AddGroup(
-            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&property),
+            BGSJSONUtil_AttachHelpData(BGSJSONUtil_CreateBoolType(&wip),
                 "Needs Crackfree Normals", "Whether or not this mesh needs crackfree normals data generated"),
             MISC_GROUP_JSON_VALUE));
 
-    Json_Value_dtor(&property);
+    Json_Value_dtor(&wip);
 }
 }   // namespace ns_BSShader_Util_BSLightingShader_MetaData
 
@@ -3476,10 +3476,10 @@ void* Json_Value_operator_index_char_jsoncpp(void* manager, void* key);
 void Json_Value_operator_assign(void* holder, StringToken* token);
 StringToken* Json_Value_ctor_bool(StringToken* token, bool flag);
 
-void BSShader_Util_SetJSONTextureName(void* arRoot, void* apMemberName, void* apHasTextureFlagName, BSShaderTextureSet* arSet, int index)
+void BSShader_Util_SetJSONTextureName(void* arRoot, void* apMemberName, void* apHasTextureFlagName, BSShaderTextureSet* arSet, int aeType)
 {
     StringToken token;
-    const char* name = arSet->getName(index);
+    const char* name = arSet->getName(aeType);
     StringToken* first = token.InitFromString(name ? name : &str_empty);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, apMemberName), first);
     int empty = (name == 0) || (*name == 0);
@@ -3578,52 +3578,52 @@ Value* Json_Value_ctor_int(Value* value, unsigned number);
 Value* Json_Value_operator_index_char_jsoncpp(Value* object, const char* key);
 Value* Json_Value_operator_assign(Value* value, const Value* other);
 
-void BSShader_Util_BSShader_CollectValues(Value* root, const BSShaderData& material)
+void BSShader_Util_BSShader_CollectValues(Value* arRoot, const BSShaderData& arData)
 {
     Value value;
     bool tileU = false;
     bool tileV = false;
-    switch (material.eClampMode) {
+    switch (arData.eClampMode) {
         case 1: tileV = true; break;
         case 2: tileU = true; break;
         case 3: tileU = tileV = true; break;
     }
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, TILE_U_JSON_NAME), Json_Value_ctor_bool(&value, tileU));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, TILE_V_JSON_NAME), Json_Value_ctor_bool(&value, tileV));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, U_OFFSET_JSON_NAME), Json_Value_ctor_double(&value, material.UVoffset_x));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, V_OFFSET_JSON_NAME), Json_Value_ctor_double(&value, material.UVoffset_y));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, U_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.UVScale_x));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, V_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.UVScale_y));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ALPHA_JSON_NAME), Json_Value_ctor_double(&value, material.fAlpha));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TILE_U_JSON_NAME), Json_Value_ctor_bool(&value, tileU));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TILE_V_JSON_NAME), Json_Value_ctor_bool(&value, tileV));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, U_OFFSET_JSON_NAME), Json_Value_ctor_double(&value, arData.UVoffset_x));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, V_OFFSET_JSON_NAME), Json_Value_ctor_double(&value, arData.UVoffset_y));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, U_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.UVScale_x));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, V_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.UVScale_y));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_JSON_NAME), Json_Value_ctor_double(&value, arData.fAlpha));
     const char* blendMode = BLEND_MODE_NONE;
-    if (material.bAlphaBlend) {
-        if (material.eAlphaSrcBlendMode == 6) {
-            if (material.eAlphaDestBlendMode == 7)
+    if (arData.bAlphaBlend) {
+        if (arData.eAlphaSrcBlendMode == 6) {
+            if (arData.eAlphaDestBlendMode == 7)
                 blendMode = BLEND_MODE_STANDARD;
-            else if (material.eAlphaDestBlendMode == 0)
+            else if (arData.eAlphaDestBlendMode == 0)
                 blendMode = BLEND_MODE_ADDITIVE;
-        } else if (material.eAlphaSrcBlendMode == 4 && material.eAlphaDestBlendMode == 1) {
+        } else if (arData.eAlphaSrcBlendMode == 4 && arData.eAlphaDestBlendMode == 1) {
             blendMode = BLEND_MODE_MULTIPLICATIVE;
         }
     }
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ALPHA_BLEND_MODE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, blendMode));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ALPHA_TEST_REF_JSON_NAME), Json_Value_ctor_int(&value, material.ucAlphaTestRef));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ALPHA_TEST_JSON_NAME), Json_Value_ctor_bool(&value, material.bAlphaTest));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ZBUFFER_WRITE_JSON_NAME), Json_Value_ctor_bool(&value, material.bZBufferWrite));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ZBUFFER_TEST_JSON_NAME), Json_Value_ctor_bool(&value, material.bZBufferTest));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SCREENSPACEREFLECTION_JSON_NAME), Json_Value_ctor_bool(&value, material.bScreenSpaceReflections));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_SCREENSPACEREFLECTION_JSON_NAME), Json_Value_ctor_bool(&value, material.bWetnessControl_ScreenSpaceReflections));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, DECAL_JSON_NAME), Json_Value_ctor_bool(&value, material.bDecal));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, TWO_SIDED_JSON_NAME), Json_Value_ctor_bool(&value, material.bTwoSided));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, DECAL_NO_FADE_JSON_NAME), Json_Value_ctor_bool(&value, material.bNoFade));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, NONOCCLUDER_JSON_NAME), Json_Value_ctor_bool(&value, material.bNonOccluder));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SKEW_SPECULAR_ALPHA_JSON_NAME), Json_Value_ctor_bool(&value, material.bSkewSpecularAlpha));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, REFRACTION_JSON_NAME), Json_Value_ctor_bool(&value, material.bRefraction));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, REFRACTION_FALLOFF_JSON_NAME), Json_Value_ctor_bool(&value, material.bRefractionFalloff));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, REFRACTION_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fRefractionPower));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAPPING_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMapping));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fEnvironmentMappingMaskScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME), Json_Value_ctor_bool(&value, material.bGrayscaleToPaletteColor));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_BLEND_MODE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, blendMode));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_TEST_REF_JSON_NAME), Json_Value_ctor_int(&value, arData.ucAlphaTestRef));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_TEST_JSON_NAME), Json_Value_ctor_bool(&value, arData.bAlphaTest));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ZBUFFER_WRITE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bZBufferWrite));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ZBUFFER_TEST_JSON_NAME), Json_Value_ctor_bool(&value, arData.bZBufferTest));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SCREENSPACEREFLECTION_JSON_NAME), Json_Value_ctor_bool(&value, arData.bScreenSpaceReflections));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SCREENSPACEREFLECTION_JSON_NAME), Json_Value_ctor_bool(&value, arData.bWetnessControl_ScreenSpaceReflections));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DECAL_JSON_NAME), Json_Value_ctor_bool(&value, arData.bDecal));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TWO_SIDED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bTwoSided));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DECAL_NO_FADE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bNoFade));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, NONOCCLUDER_JSON_NAME), Json_Value_ctor_bool(&value, arData.bNonOccluder));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SKEW_SPECULAR_ALPHA_JSON_NAME), Json_Value_ctor_bool(&value, arData.bSkewSpecularAlpha));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, REFRACTION_JSON_NAME), Json_Value_ctor_bool(&value, arData.bRefraction));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, REFRACTION_FALLOFF_JSON_NAME), Json_Value_ctor_bool(&value, arData.bRefractionFalloff));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, REFRACTION_POWER_JSON_NAME), Json_Value_ctor_double(&value, arData.fRefractionPower));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_JSON_NAME), Json_Value_ctor_bool(&value, arData.bEnvironmentMapping));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fEnvironmentMappingMaskScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME), Json_Value_ctor_bool(&value, arData.bGrayscaleToPaletteColor));
 }
 }   // namespace ns_BSShader_Util_BSShader_CollectValues
 
@@ -3725,39 +3725,39 @@ static inline void FormatColor(char* text, float red, float green, float blue)
 }
 
 
-void BSShader_Util_BSEffectShader_CollectValues(Value* root, const BSShaderData& material) {
+void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderData& material) {
     Value value;
     char color[8];
     if (MaterialTextureSet* textures = material.spTextureSet) {
-        BSShader_Util_SetJSONTextureName(root, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, textures, 0);
-        BSShader_Util_SetJSONTextureName(root, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, 1);
-        BSShader_Util_SetJSONTextureName(root, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, 2);
-        BSShader_Util_SetJSONTextureName(root, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, 3);
-        BSShader_Util_SetJSONTextureName(root, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, textures, 4);
+        BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, textures, 0);
+        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, 1);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, 2);
+        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, 3);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, textures, 4);
     } else {
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, BASE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GRAYSCALE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAP_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, NORMAL_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, NORMAL_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
     }
-    BSShader_Util_BSShader_CollectValues(root, &material);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, BLOOD_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bBloodEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, EFFECT_LIGHTING_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bEffectLightingEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FALLOFF_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bFalloffEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FALLOFF_COLOR_JSON_NAME), Json_Value_ctor_bool(&value, material.bRGBFalloffEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME), Json_Value_ctor_bool(&value, material.bGrayscaleToPaletteAlpha));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SOFT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bSoftEnabled));
+    BSShader_Util_BSShader_CollectValues(arRoot, &material);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BLOOD_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bBloodEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EFFECT_LIGHTING_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bEffectLightingEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bFalloffEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_COLOR_JSON_NAME), Json_Value_ctor_bool(&value, material.bRGBFalloffEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME), Json_Value_ctor_bool(&value, material.bGrayscaleToPaletteAlpha));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SOFT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bSoftEnabled));
     FormatColor(color, material.EmittanceColor_r, material.EmittanceColor_g, material.EmittanceColor_b);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, BASE_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, BASE_COLOR_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fEmittanceColorScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FALLOFF_START_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(material.FalloffData_r) * RAD_TO_DEG_BSShaderData));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FALLOFF_STOP_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(material.FalloffData_g) * RAD_TO_DEG_BSShaderData));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FALLOFF_START_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, material.FalloffData_b));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FALLOFF_STOP_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, material.FalloffData_a));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, LIGHTING_INFLUENCE_JSON_NAME), Json_Value_ctor_double(&value, material.fLightingInfluence));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVMAP_MIN_LOD_JSON_NAME), Json_Value_ctor_int(&value, material.ucEnvmapMinLOD));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SOFT_DEPTH_JSON_NAME), Json_Value_ctor_double(&value, material.fSoftDepth));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_COLOR_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fEmittanceColorScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_START_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(material.FalloffData_r) * RAD_TO_DEG_BSShaderData));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_STOP_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(material.FalloffData_g) * RAD_TO_DEG_BSShaderData));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_START_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, material.FalloffData_b));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_STOP_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, material.FalloffData_a));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, LIGHTING_INFLUENCE_JSON_NAME), Json_Value_ctor_double(&value, material.fLightingInfluence));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVMAP_MIN_LOD_JSON_NAME), Json_Value_ctor_int(&value, material.ucEnvmapMinLOD));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SOFT_DEPTH_JSON_NAME), Json_Value_ctor_double(&value, material.fSoftDepth));
 }
 }   // namespace ns_BSShader_Util_BSEffectShader_CollectValues
 
@@ -3946,88 +3946,88 @@ static inline void FormatColor(char* text, float red, float green, float blue)
 }
 
 // Saves the material settings into a JSON object, one key per setting; the key names are the extern strings.
-void BSShader_Util_BSLightingShader_CollectValues(Value* root, const BSShaderData& material)
+void BSShader_Util_BSLightingShader_CollectValues(Value* arRoot, const BSShaderData& material)
 {
-    BSShader_Util_BSShader_CollectValues(root);
+    BSShader_Util_BSShader_CollectValues(arRoot);
     Value value;
     char color[8];
     if (BSShaderTextureSet* textures = material.spTextureSet)
     {
-        BSShader_Util_SetJSONTextureName(root, DIFFUSE_TEXTURE_JSON_NAME, HAS_DIFFUSE_TEXTURE_JSON_NAME, textures, 0);
-        BSShader_Util_SetJSONTextureName(root, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, 1);
-        BSShader_Util_SetJSONTextureName(root, SMOOTHSPEC_TEXTURE_JSON_NAME, HAS_SMOOTHSPEC_TEXTURE_JSON_NAME, textures, 7);
-        BSShader_Util_SetJSONTextureName(root, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, 3);
-        BSShader_Util_SetJSONTextureName(root, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, 4);
-        BSShader_Util_SetJSONTextureName(root, GLOW_TEXTURE_JSON_NAME, HAS_GLOW_TEXTURE_JSON_NAME, textures, 2);
-        BSShader_Util_SetJSONTextureName(root, INNER_LAYER_TEXTURE_JSON_NAME, HAS_INNER_LAYER_TEXTURE_JSON_NAME, textures, 6);
-        BSShader_Util_SetJSONTextureName(root, WRINKLES_TEXTURE_JSON_NAME, HAS_WRINKLES_TEXTURE_JSON_NAME, textures, 5);
-        BSShader_Util_SetJSONTextureName(root, DISPLACEMENT_TEXTURE_JSON_NAME, HAS_DISPLACEMENT_TEXTURE_JSON_NAME, textures, 8);
+        BSShader_Util_SetJSONTextureName(arRoot, DIFFUSE_TEXTURE_JSON_NAME, HAS_DIFFUSE_TEXTURE_JSON_NAME, textures, 0);
+        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, 1);
+        BSShader_Util_SetJSONTextureName(arRoot, SMOOTHSPEC_TEXTURE_JSON_NAME, HAS_SMOOTHSPEC_TEXTURE_JSON_NAME, textures, 7);
+        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, 3);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, 4);
+        BSShader_Util_SetJSONTextureName(arRoot, GLOW_TEXTURE_JSON_NAME, HAS_GLOW_TEXTURE_JSON_NAME, textures, 2);
+        BSShader_Util_SetJSONTextureName(arRoot, INNER_LAYER_TEXTURE_JSON_NAME, HAS_INNER_LAYER_TEXTURE_JSON_NAME, textures, 6);
+        BSShader_Util_SetJSONTextureName(arRoot, WRINKLES_TEXTURE_JSON_NAME, HAS_WRINKLES_TEXTURE_JSON_NAME, textures, 5);
+        BSShader_Util_SetJSONTextureName(arRoot, DISPLACEMENT_TEXTURE_JSON_NAME, HAS_DISPLACEMENT_TEXTURE_JSON_NAME, textures, 8);
     }
     else
     {
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, DIFFUSE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, NORMAL_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SMOOTHSPEC_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GRAYSCALE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAP_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GLOW_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, INNER_LAYER_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WRINKLES_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
-        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, DISPLACEMENT_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DIFFUSE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, NORMAL_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SMOOTHSPEC_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GLOW_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, INNER_LAYER_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WRINKLES_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
+        Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DISPLACEMENT_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
     }
 
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENABLE_EDITOR_ALPHA_REF_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnableEditorAlphaRef));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, RIM_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bRimLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, RIM_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fRimPower));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, BACK_LIGHT_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fBackLightPower));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SUBSURFACE_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bSubSurfaceLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME), Json_Value_ctor_double(&value, material.fSubSurfaceRolloff));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SPECULAR_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bSpecularEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENABLE_EDITOR_ALPHA_REF_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnableEditorAlphaRef));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RIM_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bRimLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RIM_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fRimPower));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BACK_LIGHT_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fBackLightPower));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SUBSURFACE_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bSubSurfaceLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME), Json_Value_ctor_double(&value, material.fSubSurfaceRolloff));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bSpecularEnabled));
     FormatColor(color, material.SpecularColor_r, material.SpecularColor_g, material.SpecularColor_b);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SPECULAR_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SPECULAR_MULT_JSON_NAME), Json_Value_ctor_double(&value, material.fSpecularMult));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SMOOTHNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fSmoothness));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fFresnelPower_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecScale_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecPowerScale_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_SPEC_MIN_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecMin_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_EnvMapScale_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_FresnelPower_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, WETNESS_CONTROL_METALNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_Metalness_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ROOT_MATERIAL_PATH_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, BSFixedString_QString(&material.rootMaterialPath)));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ANISO_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bAnisoLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, EMIT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bEmitEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_MULT_JSON_NAME), Json_Value_ctor_double(&value, material.fSpecularMult));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SMOOTHNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fSmoothness));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fFresnelPower_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecScale_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecPowerScale_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_MIN_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecMin_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_EnvMapScale_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_FresnelPower_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_METALNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_Metalness_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ROOT_MATERIAL_PATH_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, BSFixedString_QString(&material.rootMaterialPath)));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ANISO_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bAnisoLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMIT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bEmitEnabled));
     FormatColor(color, material.EmittanceColor_r, material.EmittanceColor_g, material.EmittanceColor_b);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, EMIT_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, EMITTANCE_MULT_JSON_NAME), Json_Value_ctor_double(&value, material.fEmittanceMult));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, MODEL_SPACE_NORMALS_JSON_NAME), Json_Value_ctor_bool(&value, material.bModelSpaceNormals));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, EXTERNAL_EMITTANCE_JSON_NAME), Json_Value_ctor_bool(&value, material.bExternalEmittance));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, BACK_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bBackLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, RECEIVE_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, material.bReceiveShadows));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, HIDE_SECRET_JSON_NAME), Json_Value_ctor_bool(&value, material.bHideSecret));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, CAST_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, material.bCastShadows));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, DISSOLVE_FADE_JSON_NAME), Json_Value_ctor_bool(&value, material.bDissolveFade));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ASSUME_SHADOWMASK_JSON_NAME), Json_Value_ctor_bool(&value, material.bAssumeShadowmask));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMIT_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMITTANCE_MULT_JSON_NAME), Json_Value_ctor_double(&value, material.fEmittanceMult));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, MODEL_SPACE_NORMALS_JSON_NAME), Json_Value_ctor_bool(&value, material.bModelSpaceNormals));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EXTERNAL_EMITTANCE_JSON_NAME), Json_Value_ctor_bool(&value, material.bExternalEmittance));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BACK_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bBackLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RECEIVE_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, material.bReceiveShadows));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HIDE_SECRET_JSON_NAME), Json_Value_ctor_bool(&value, material.bHideSecret));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, CAST_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, material.bCastShadows));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DISSOLVE_FADE_JSON_NAME), Json_Value_ctor_bool(&value, material.bDissolveFade));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ASSUME_SHADOWMASK_JSON_NAME), Json_Value_ctor_bool(&value, material.bAssumeShadowmask));
     // Texture slot 2 holds the glow map.
     BSShaderTextureSet* textures = material.spTextureSet;
     const char* glowPath = textures ? textures->vtable[41](textures, 2) : 0;
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GLOWMAP_JSON_NAME), Json_Value_ctor_bool(&value, glowPath && *glowPath));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxOcclusionHeightScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxOcclusionMaxPasses));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, PARALLAX_INNER_LAYER_USCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxInnerLayerUScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxInnerLayerVScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, PARALLAX_REFRACTION_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxRefractionScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, PARALLAX_LAYER_THICKNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxLayerThickness));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMappingWindow));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, ENVIRONMENT_MAPPING_EYE_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMappingEye));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, HAIR_JSON_NAME), Json_Value_ctor_bool(&value, material.bHair));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GLOWMAP_JSON_NAME), Json_Value_ctor_bool(&value, glowPath && *glowPath));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxOcclusionHeightScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxOcclusionMaxPasses));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_INNER_LAYER_USCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxInnerLayerUScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxInnerLayerVScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_REFRACTION_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxRefractionScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_LAYER_THICKNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxLayerThickness));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMappingWindow));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_EYE_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMappingEye));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HAIR_JSON_NAME), Json_Value_ctor_bool(&value, material.bHair));
     FormatColor(color, material.HairTintColor_r, material.HairTintColor_g, material.HairTintColor_b);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, HAIR_TINT_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fLookupScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, TREE_JSON_NAME), Json_Value_ctor_bool(&value, material.bTree));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, FACEGEN_JSON_NAME), Json_Value_ctor_bool(&value, material.bFacegen));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, SKINTINT_JSON_NAME), Json_Value_ctor_bool(&value, material.SkinTint));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(root, TESSELLATE_JSON_NAME), Json_Value_ctor_bool(&value, material.Tessellate));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HAIR_TINT_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fLookupScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TREE_JSON_NAME), Json_Value_ctor_bool(&value, material.bTree));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FACEGEN_JSON_NAME), Json_Value_ctor_bool(&value, material.bFacegen));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SKINTINT_JSON_NAME), Json_Value_ctor_bool(&value, material.SkinTint));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TESSELLATE_JSON_NAME), Json_Value_ctor_bool(&value, material.Tessellate));
 }
 }   // namespace ns_BSShader_Util_BSLightingShader_CollectValues
 
@@ -4151,14 +4151,14 @@ struct PathUtility
 };
 
 // Returns the path without a leading slash or backslash.
-PathString PathUtility::BSShaderData_lambda_5c5aac7f_operator_call(const PathString& path)
+PathString PathUtility::BSShaderData_lambda_5c5aac7f_operator_call(const PathString& arTexName)
 {
     PathString result;
     result.BSFixedString_ctor();
-    if (path.BSFixedString_QLength() && (path.BSFixedString_QString()[0] == '\\' || path.BSFixedString_QString()[0] == '/'))
-        result.BSFixedString_operator_shl(path.BSFixedString_QString() + 1);
+    if (arTexName.BSFixedString_QLength() && (arTexName.BSFixedString_QString()[0] == '\\' || arTexName.BSFixedString_QString()[0] == '/'))
+        result.BSFixedString_operator_shl(arTexName.BSFixedString_QString() + 1);
     else
-        result.BSFixedString_operator_assign(path);
+        result.BSFixedString_operator_assign(arTexName);
     return result;
 }
 }   // namespace ns_BSShaderData_lambda_5c5aac7f_operator_call
@@ -4167,9 +4167,9 @@ PathString PathUtility::BSShaderData_lambda_5c5aac7f_operator_call(const PathStr
 namespace ns_BSShaderData_lambda_5c5aac7f_helper_func_cdecl {
 void BSShaderData_lambda_5c5aac7f_operator_call(int, void*, void*);
 
-void* BSShaderData_lambda_5c5aac7f_helper_func_cdecl(void* apArg1, void* apArg2)
+void* BSShaderData_lambda_5c5aac7f_helper_func_cdecl(void* apArg1, void* arTexName)
 {
-    BSShaderData_lambda_5c5aac7f_operator_call(0, apArg1, apArg2);
+    BSShaderData_lambda_5c5aac7f_operator_call(0, apArg1, arTexName);
     return apArg1;
 }
 }   // namespace ns_BSShaderData_lambda_5c5aac7f_helper_func_cdecl
@@ -4179,9 +4179,9 @@ void* BSShaderData_lambda_5c5aac7f_helper_func_cdecl(void* apArg1, void* apArg2)
 namespace ns_BSShaderData_lambda_7c49c534_operator_call {
 void BSShaderData_LoadAndApplyMaterialData(void*, void*);
 
-int BSShaderData_lambda_7c49c534_operator_call(void* apArg1, void* apArg2)
+int BSShaderData_lambda_7c49c534_operator_call(void* apArg1, void* apGeom)
 {
-    BSShaderData_LoadAndApplyMaterialData(apArg2, apArg2);
+    BSShaderData_LoadAndApplyMaterialData(apGeom, apGeom);
     return 0;
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_operator_call
@@ -4209,9 +4209,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderData_lambda_dd84045e_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderData_lambda_dd84045e_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -4225,10 +4225,10 @@ namespace ns_BSShaderData_lambda_46d5e3f6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderData_lambda_46d5e3f6_operator_call
@@ -4249,9 +4249,9 @@ namespace ns_BSShaderData_lambda_c5905188_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSShaderData_lambda_c5905188_helper_func_cdecl(void* apArg)
+bool BSShaderData_lambda_c5905188_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSShaderData_lambda_c5905188_helper_func_cdecl
@@ -4262,9 +4262,9 @@ namespace ns_BSShaderData_lambda_45173be8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderData_lambda_45173be8_operator_call(void*, void** handle)
+bool BSShaderData_lambda_45173be8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderData_lambda_45173be8_operator_call
@@ -4277,9 +4277,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool BSShaderData_lambda_45173be8_helper_func_cdecl(void* item)
+bool BSShaderData_lambda_45173be8_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderData_lambda_45173be8_helper_func_cdecl
@@ -4299,9 +4299,9 @@ struct MaterialColor {
 // src: the lighting material reader uses this routine to deserialize its
 // specular RGB color.
 MaterialReader &ReadMaterialColor(MaterialReader &reader,
-                                  MaterialColor &color) {
-  uint8_t *destination = reinterpret_cast<uint8_t *>(&color);
-  for (uint32_t i = 0; i < sizeof(color); ++i) {
+                                  MaterialColor &arValue) {
+  uint8_t *destination = reinterpret_cast<uint8_t *>(&arValue);
+  for (uint32_t i = 0; i < sizeof(arValue); ++i) {
     *destination++ = *reader.cursor;
     ++reader.cursor;
   }
@@ -4317,15 +4317,15 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty_S
     uint8_t* cursor;
 };
 
-extern "C" void* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty_Struct* self, uint8_t* out)
+extern "C" void* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty_Struct* self, uint8_t* arValue)
 {
-    out[0] = *self->cursor;
+    arValue[0] = *self->cursor;
     ++self->cursor;
-    out[1] = *self->cursor;
+    arValue[1] = *self->cursor;
     ++self->cursor;
-    out[2] = *self->cursor;
+    arValue[2] = *self->cursor;
     ++self->cursor;
-    out[3] = *self->cursor;
+    arValue[3] = *self->cursor;
     ++self->cursor;
     return self;
 }
@@ -4342,15 +4342,15 @@ struct ByteStreamReader {
 
 // Read four consecutive bytes from the stream into dst, advancing the cursor.
 // src: reasoned name - byte-wise 4-byte read from a stream cursor
-ByteStreamReader* ReadStreamBytes4(ByteStreamReader* self, uint8_t* dst)
+ByteStreamReader* ReadStreamBytes4(ByteStreamReader* self, uint8_t* arValue)
 {
-    dst[0] = *self->cursor;
+    arValue[0] = *self->cursor;
     ++self->cursor;
-    dst[1] = *self->cursor;
+    arValue[1] = *self->cursor;
     ++self->cursor;
-    dst[2] = *self->cursor;
+    arValue[2] = *self->cursor;
     ++self->cursor;
-    dst[3] = *self->cursor;
+    arValue[3] = *self->cursor;
     ++self->cursor;
     return self;
 }
@@ -4367,9 +4367,9 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer
     char*   cursor; // 0x10
 };
 
-BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer::BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char(char c)
+BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer::BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char(char aValue)
 {
-    *cursor = c;
+    *cursor = aValue;
     ++cursor;
     return *this;
 }
@@ -4384,9 +4384,9 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct
     uint8_t* unk10;
 };
 
-extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct* self, const uint8_t* src)
+extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct* self, const uint8_t* aValue)
 {
-    const uint8_t* p = src + 2;
+    const uint8_t* p = aValue + 2;
     uint64_t count = 2;
     do
     {
@@ -4418,9 +4418,9 @@ struct ByteWriter
     uint8_t* cursor;
 };
 
-ByteWriter* BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction(ByteWriter* writer, uint32_t value)
+ByteWriter* BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction(ByteWriter* writer, uint32_t aValue)
 {
-    uint8_t* bytes = (uint8_t*)&value;
+    uint8_t* bytes = (uint8_t*)&aValue;
     *writer->cursor++ = bytes[0];
     *writer->cursor++ = bytes[1];
     *writer->cursor++ = bytes[2];
@@ -4438,9 +4438,9 @@ struct ByteWriter
     uint8_t* cursor;
 };
 
-ByteWriter* BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode(ByteWriter* writer, uint32_t value)
+ByteWriter* BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode(ByteWriter* writer, uint32_t aValue)
 {
-    uint8_t* bytes = (uint8_t*)&value;
+    uint8_t* bytes = (uint8_t*)&aValue;
     *writer->cursor++ = bytes[0];
     *writer->cursor++ = bytes[1];
     *writer->cursor++ = bytes[2];
@@ -4478,13 +4478,13 @@ struct Node {
 
 int BSShaderData_LoadAndApplyMaterialData(Leaf* leaf);
 
-int TraverseScenegraphGeometries(NiAVObject* object, void* visitor)
+int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->IsGeometry()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             BSShaderData_LoadAndApplyMaterialData(leaf);
-        } else if (Node* node = object->unk20()) {
+        } else if (Node* node = apAVObject->unk20()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -4615,7 +4615,7 @@ struct MaterialReader {
 
 // src: used to read the root material path from a length-prefixed material
 // stream.
-MaterialReader &ReadMaterialPath(MaterialReader &reader, MaterialPath &path) {
+MaterialReader &ReadMaterialPath(MaterialReader &reader, MaterialPath &arValue) {
   uint32_t length;
   uint8_t *bytes = reinterpret_cast<uint8_t *>(&length);
   for (size_t i = 0; i < sizeof(length); ++i) {
@@ -4627,7 +4627,7 @@ MaterialReader &ReadMaterialPath(MaterialReader &reader, MaterialPath &path) {
       MaterialPath temporary;
       MaterialPath *decoded = BSFixedString_ctor_char(
           &temporary, reinterpret_cast<const char *>(reader.cursor));
-      BSFixedString_operator_assign_2(&path, decoded);
+      BSFixedString_operator_assign_2(&arValue, decoded);
       BSFixedString_dtor(&temporary);
     }
     reader.cursor += length;
@@ -4762,9 +4762,9 @@ struct BSLightingShaderProperty {
     void BSLightingShaderProperty_SetBackLightPower(float a_value);
 };
 
-void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float a_value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float afPower)
 {
-    inner->value = a_value;
+    inner->value = afPower;
 }
 }   // namespace ns_BSLightingShaderProperty_SetBackLightPower
 
@@ -4827,9 +4827,9 @@ struct BSEffectShaderProperty {
     void BSEffectShaderProperty_SetBaseColorScale(float a_value);
 };
 
-void BSEffectShaderProperty::BSEffectShaderProperty_SetBaseColorScale(float a_value)
+void BSEffectShaderProperty::BSEffectShaderProperty_SetBaseColorScale(float afScale)
 {
-    inner->value = a_value;
+    inner->value = afScale;
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColorScale
 
@@ -4851,8 +4851,8 @@ void BSEffectShaderProperty::SetBaseTextureFilename() { BSFixedString_operator_a
 // @f4 0x1427ca050
 namespace ns_BSLightingShaderProperty_SetClampNI {
 // src: REASONED writes the provided value through the stored pointer.
-void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t value) {
-    fields[11][28] = value;
+void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t aeClampMode) {
+    fields[11][28] = aeClampMode;
 }
 }   // namespace ns_BSLightingShaderProperty_SetClampNI
 
@@ -4871,9 +4871,9 @@ struct NiAlphaProperty {
     void NiAlphaProperty_SetEnableEditorAlphaRef(bool a_set);
 };
 
-void NiAlphaProperty::NiAlphaProperty_SetEnableEditorAlphaRef(bool a_set)
+void NiAlphaProperty::NiAlphaProperty_SetEnableEditorAlphaRef(bool abEditorAlphaRef)
 {
-    if (a_set) {
+    if (abEditorAlphaRef) {
         m_uFlags |= 0x8000;
     } else {
         m_uFlags &= ~0x8000;
@@ -4928,9 +4928,9 @@ struct BSEffectShaderProperty {
     void BSEffectShaderProperty_SetEnvMapScale(float a_value);
 };
 
-void BSEffectShaderProperty::BSEffectShaderProperty_SetEnvMapScale(float a_value)
+void BSEffectShaderProperty::BSEffectShaderProperty_SetEnvMapScale(float afScale)
 {
-    inner->value = a_value;
+    inner->value = afScale;
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvMapScale
 
@@ -4952,8 +4952,8 @@ void BSEffectShaderProperty::SetEnvmapMaskTextureFilename() { BSFixedString_oper
 // @f4 0x1427ca0a0
 namespace ns_BSEffectShaderProperty_SetEnvmapMinLOD {
 // src: REASONED writes the provided value through the stored pointer.
-void SetNestedByteAt58OffsetB6(uint8_t* const* fields, uint8_t value) {
-    fields[11][182] = value;
+void SetNestedByteAt58OffsetB6(uint8_t* const* fields, uint8_t auiEnvmapMinLOD) {
+    fields[11][182] = auiEnvmapMinLOD;
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapMinLOD
 
@@ -5030,9 +5030,9 @@ struct BSLightingShaderProperty {
     void BSLightingShaderProperty_SetFresnelPower(float a_value);
 };
 
-void BSLightingShaderProperty::BSLightingShaderProperty_SetFresnelPower(float a_value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetFresnelPower(float afFresnelPower)
 {
-    inner->value = a_value;
+    inner->value = afFresnelPower;
 }
 }   // namespace ns_BSLightingShaderProperty_SetFresnelPower
 
@@ -5069,10 +5069,10 @@ struct Type1_58
 	unsigned char ub5;
 };
 
-void BSEffectShaderProperty::SetLightingInfluence(float afArg1)
+void BSEffectShaderProperty::SetLightingInfluence(float afLightingInf)
 {
 	Type1_58* p582 = pMaterial;
-	pMaterial->ub5 = (unsigned char)((__int64)(afArg1 * 255.0f));
+	pMaterial->ub5 = (unsigned char)((__int64)(afLightingInf * 255.0f));
 }
 }   // namespace ns_BSEffectShaderProperty_SetLightingInfluence
 
@@ -5146,9 +5146,9 @@ struct BSLightingShaderProperty {
     void BSLightingShaderProperty_SetRimLightPower(float a_value);
 };
 
-void BSLightingShaderProperty::BSLightingShaderProperty_SetRimLightPower(float a_value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetRimLightPower(float afPower)
 {
-    inner->value = a_value;
+    inner->value = afPower;
 }
 }   // namespace ns_BSLightingShaderProperty_SetRimLightPower
 
@@ -5213,9 +5213,9 @@ struct BSLightingShaderProperty {
     void BSLightingShaderProperty_SetSmoothness(float a_value);
 };
 
-void BSLightingShaderProperty::BSLightingShaderProperty_SetSmoothness(float a_value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetSmoothness(float afSmoothness)
 {
-    inner->value = a_value;
+    inner->value = afSmoothness;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSmoothness
 
@@ -5260,9 +5260,9 @@ struct BSEffectShaderProperty {
     void BSEffectShaderProperty_SetSoftFalloffDepth(float a_value);
 };
 
-void BSEffectShaderProperty::BSEffectShaderProperty_SetSoftFalloffDepth(float a_value)
+void BSEffectShaderProperty::BSEffectShaderProperty_SetSoftFalloffDepth(float afDepth)
 {
-    inner->value = a_value;
+    inner->value = afDepth;
 }
 }   // namespace ns_BSEffectShaderProperty_SetSoftFalloffDepth
 
@@ -5284,13 +5284,13 @@ struct TargetStruct
     uint32_t unk40;
 };
 
-extern "C" void BSLightingShaderProperty_SetSpecularColor(BSLightingShaderProperty* dest, const NiColor& src)
+extern "C" void BSLightingShaderProperty_SetSpecularColor(BSLightingShaderProperty* dest, const NiColor& akColor)
 {
     TargetStruct* target = *(TargetStruct* *)&(dest)->pMaterial;
 
-    target->unk38 = src.r;
-    target->unk3c = src.g;
-    target->unk40 = src.b;
+    target->unk38 = akColor.r;
+    target->unk3c = akColor.g;
+    target->unk40 = akColor.b;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSpecularColor
 
@@ -5336,9 +5336,9 @@ struct BSLightingShaderProperty {
 };
 
 // Stores the value in the owner's settings at 0x8C.
-void BSLightingShaderProperty::BSLightingShaderProperty_SetSpecularColorScale(float value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetSpecularColorScale(float afScale)
 {
-    settings->value = value;
+    settings->value = afScale;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSpecularColorScale
 
@@ -5389,9 +5389,9 @@ struct BSLightingShaderProperty {
     void BSLightingShaderProperty_SetSubSurfaceLightRolloff(float a_value);
 };
 
-void BSLightingShaderProperty::BSLightingShaderProperty_SetSubSurfaceLightRolloff(float a_value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetSubSurfaceLightRolloff(float afRolloff)
 {
-    inner->value = a_value;
+    inner->value = afRolloff;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSubSurfaceLightRolloff
 
@@ -5431,15 +5431,15 @@ struct BSLightingShaderProperty {
 };
 
 // Sets the reference-counted object at +0x78 of the data.
-void BSLightingShaderProperty::SetTextureSet(BSTextureSet* object)
+void BSLightingShaderProperty::SetTextureSet(BSTextureSet* apTextureSet)
 {
     Data* data = pMaterial;
     BSTextureSet* old = data->object;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
+    if (old != apTextureSet) {
+        if (apTextureSet) {
+            _InterlockedIncrement(&apTextureSet->refCount);
         }
-        data->object = object;
+        data->object = apTextureSet;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             old->DeleteThis();
         }
@@ -5487,10 +5487,10 @@ struct BSLightingShaderProperty
     void BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection(bool value);
 };
 
-void BSLightingShaderProperty::BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection(bool value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection(bool abWetnessControl_ScreenSpaceReflection)
 {
-    if (value == 1)
-        target->flag = value;
+    if (abWetnessControl_ScreenSpaceReflection == 1)
+        target->flag = abWetnessControl_ScreenSpaceReflection;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection
 

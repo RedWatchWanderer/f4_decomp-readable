@@ -21,10 +21,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Simulation_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool Simulation_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Simulation_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Simulation_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -445,24 +445,24 @@ struct Simulation {
     void computeBounds(Point4Pair* result);
 };
 
-void Simulation::computeBounds(Point4Pair* result)
+void Simulation::computeBounds(Point4Pair* aabb)
 {
     float scale = fBS2HkScaleSC_Simulation;
 
     NiPoint3* first = unk738;
-    Point4Pair computed;
-    computed.first.x = scale * first->x;
-    computed.first.y = scale * first->y;
-    computed.first.z = scale * first->z;
-    computed.first.w = 0.0f;
+    Point4Pair hkLower;
+    hkLower.first.x = scale * first->x;
+    hkLower.first.y = scale * first->y;
+    hkLower.first.z = scale * first->z;
+    hkLower.first.w = 0.0f;
 
     NiPoint3* second = unk740;
-    computed.second.x = scale * second->x;
-    computed.second.y = scale * second->y;
-    computed.second.z = scale * second->z;
-    computed.second.w = 0.0f;
+    hkLower.second.x = scale * second->x;
+    hkLower.second.y = scale * second->y;
+    hkLower.second.z = scale * second->z;
+    hkLower.second.w = 0.0f;
 
-    *result = computed;
+    *aabb = hkLower;
 }
 }   // namespace ns_NVFlex_Simulation_computeBounds_hkAabb
 
@@ -707,19 +707,19 @@ void Simulation::updateForceFields(float dt)
     forceFields.Clear();
     for (uint32_t i = 0; i < explosions.base.size;) {
         const Explosion& explosion = explosions[i];
-        FlexExtForceField field;
-        field.mPosition[0] = explosion.position.x;
-        field.mPosition[1] = explosion.position.y;
-        field.mPosition[2] = explosion.position.z;
-        field.mRadius = explosion.radius;
-        field.mBias[0] = 0.0f;
-        field.mBias[1] = 0.0f;
-        field.mBias[2] = explosion.bias;
-        field.mStrengthMin = explosion.strengthMin;
-        field.mStrengthMax = explosion.strengthMax;
-        field.mLinearFalloff = true;
-        field.mMode = eFlexExtModeImpulse;
-        forceFields.Add(field);
+        FlexExtForceField f;
+        f.mPosition[0] = explosion.position.x;
+        f.mPosition[1] = explosion.position.y;
+        f.mPosition[2] = explosion.position.z;
+        f.mRadius = explosion.radius;
+        f.mBias[0] = 0.0f;
+        f.mBias[1] = 0.0f;
+        f.mBias[2] = explosion.bias;
+        f.mStrengthMin = explosion.strengthMin;
+        f.mStrengthMax = explosion.strengthMax;
+        f.mLinearFalloff = true;
+        f.mMode = eFlexExtModeImpulse;
+        forceFields.Add(f);
         explosions[i].age += dt;
         if (!(explosions[i].lifetime >= explosions[i].age)) {
             explosions.RemoveAt(i);
@@ -867,10 +867,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Simulation_lambda_18722f28_operator_call(const uint32_t& key, void* const& item)
+bool Simulation_lambda_18722f28_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -883,10 +883,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Simulation_lambda_3b62c54d_operator_call(const uint32_t& key, void* const& item)
+bool Simulation_lambda_3b62c54d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -899,10 +899,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Simulation_lambda_5fd29bf4_operator_call(void* context, ManagedObject* const& object)
+bool Simulation_lambda_5fd29bf4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -919,10 +919,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Simulation_lambda_5fd29bf4_helper_func_cdecl(ManagedObject* const& object)
+bool Simulation_lambda_5fd29bf4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -937,9 +937,9 @@ namespace ns_Simulation_lambda_b50b026b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Simulation_lambda_b50b026b_operator_call(void*, void* entry)
+bool Simulation_lambda_b50b026b_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Simulation_lambda_b50b026b_operator_call
@@ -950,9 +950,9 @@ namespace ns_Simulation_lambda_b50b026b_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Simulation_lambda_b50b026b_helper_func_cdecl(void** handle)
+bool Simulation_lambda_b50b026b_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Simulation_lambda_b50b026b_helper_func_cdecl
@@ -1158,13 +1158,13 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 4);
     return storage;
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint
@@ -1227,13 +1227,13 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 16);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
     return storage;
 }
 }   // namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_ctor
@@ -1339,13 +1339,13 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 16);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
     return storage;
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint
@@ -1395,13 +1395,13 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 12);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 12);
     return storage;
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_ctor
@@ -1452,13 +1452,13 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 12);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 12);
     return storage;
 }
 }   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint
@@ -1531,13 +1531,13 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 16);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
     return storage;
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_ctor
@@ -2111,12 +2111,12 @@ public:
 
 // src: PC_PDB_2019 0x14026fa50
 template <class T, class Allocator>
-uint32_t BSTArray<T, Allocator>::Add(const T& item)
+uint32_t BSTArray<T, Allocator>::Add(const T& aValue)
 {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
     uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
     if (index != 0xFFFFFFFF) {
-        new (static_cast<T*>(this->data) + index) T(item);
+        new (static_cast<T*>(this->data) + index) T(aValue);
     }
     return index;
 }
@@ -2264,10 +2264,10 @@ struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IntArray::Clear(bool freeMemory)
+void IntArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2280,9 +2280,9 @@ namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_float_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_float_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -2301,10 +2301,10 @@ struct NVFlex_Simulation_ExplosionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_Simulation_ExplosionArray::Clear(bool freeMemory)
+void NVFlex_Simulation_ExplosionArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2317,9 +2317,9 @@ namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -2415,10 +2415,10 @@ struct NVFlex_QuaternionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_QuaternionArray::Clear(bool freeMemory)
+void NVFlex_QuaternionArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2436,10 +2436,10 @@ struct HknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void HknpBodyIdArray::Clear(bool freeMemory)
+void HknpBodyIdArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2457,10 +2457,10 @@ struct NiPoint4Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPoint4Array::Clear(bool freeMemory)
+void NiPoint4Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2649,9 +2649,9 @@ extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vf
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReservePinnedArrayFor4ByteEntries(uint8_t* fields, uint32_t count) {
+bool ReservePinnedArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     const void* callback[] = {BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, count, 0x4);
+    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, aiReserveSize, 0x4);
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_InitialReserve
 
@@ -2660,10 +2660,10 @@ namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry {
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_FlexCollisionGeometry(void* self, uint32_t index)
+void BSTArray_InitialReserve_FlexCollisionGeometry(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 0x10);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry
 
@@ -2672,10 +2672,10 @@ namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReser
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 0x10);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve
 
@@ -2685,9 +2685,9 @@ extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vf
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReservePinnedArrayForCByteEntries(uint8_t* fields, uint32_t count) {
+bool ReservePinnedArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     const void* callback[] = {BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, count, 0xc);
+    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, aiReserveSize, 0xc);
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_InitialReserve
 
@@ -2714,10 +2714,10 @@ namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 0x10);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve
 
@@ -2731,9 +2731,9 @@ struct NVFlex_Simulation_ExplosionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NVFlex_Simulation_ExplosionArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NVFlex_Simulation_ExplosionArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 36  /* sizeof(NVFlex::Simulation::Explosion) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 36  /* sizeof(NVFlex::Simulation::Explosion) */);
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems
 
@@ -2863,10 +2863,10 @@ struct Object {
     void NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* a_object);
 };
 
-void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* a_object)
+void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_NVFlex_DebrisRenderer_Release
@@ -2904,24 +2904,24 @@ struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool IntArray::SetSize(uint32_t newSize)
+bool IntArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 4  /* sizeof(int) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 4  /* sizeof(int) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -3123,24 +3123,24 @@ struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool NiPoint3Array::SetSize(uint32_t newSize)
+bool NiPoint3Array::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 12  /* sizeof(NiPoint3) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -3161,24 +3161,24 @@ struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool NiPoint3Array::BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize(uint32_t newSize)
+bool NiPoint3Array::BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = NVFlex_PinnedArrayAllocator_Allocate(this, newSize, 12  /* sizeof(NiPoint3) */);
+            result = NVFlex_PinnedArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
         } else {
-            result = NVFlex_PinnedArrayAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+            result = NVFlex_PinnedArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -3199,24 +3199,24 @@ struct NiPoint4Array : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool NiPoint4Array::SetSize(uint32_t newSize)
+bool NiPoint4Array::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 16  /* sizeof(NiPoint4) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(NiPoint4) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 16  /* sizeof(NiPoint4) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(NiPoint4) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

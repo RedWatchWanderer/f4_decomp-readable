@@ -51,7 +51,7 @@ struct SlotPool : PoolHeader {
     SlotPool(PoolOwner* poolOwner);
 };
 
-SlotPool::SlotPool(PoolOwner* poolOwner) : PoolHeader(poolOwner) {
+SlotPool::SlotPool(PoolOwner* prof) : PoolHeader(prof) {
     current = 0;
     activeCount = 0;
     memset(small, 0, sizeof(small));

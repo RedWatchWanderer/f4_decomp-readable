@@ -751,16 +751,16 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 
 // Creates a value node over a child: the child takes the given name, the value node is named "ValueNode - <name>",
 // and the result for the value node is returned.
-TreeNodeResult CombatBehaviorTree_AddValueNodeT_TESObjectREFR(const char* a_name, const ValueExpression* a_expression, CombatBehaviorTreeNode* a_child)
+TreeNodeResult CombatBehaviorTree_AddValueNodeT_TESObjectREFR(const char* apName, const ValueExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ValueNode), 0, false)) ValueNode(a_child, *a_expression);
+	ValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ValueNode), 0, false)) ValueNode(apNode, *arValue);
 
-	a_child->m_name.BSFixedString_operator_assign_2(BSFixedString(a_name));
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "ValueNode - %s", a_name);
-	return CombatBehaviorTree_AddNode(buffer, node);
+	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	char pname[260];
+	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
+	return CombatBehaviorTree_AddNode(pname, node);
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_TESObjectREFR
 
@@ -798,7 +798,7 @@ void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatController(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatController(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -807,19 +807,19 @@ void* CombatBehaviorTree_AddValueNodeT_CombatController(void* result, const char
     if (memory)
     {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->owner = owner;
+        memory->owner = apNode;
         memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatController;
-        memory->data = *data;
+        memory->data = *arValue;
         node = memory;
     }
     else
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
-    char label[0x104];
-    FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
-    CombatBehaviorTree_AddNode(result, label, node);
+    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
+    CombatBehaviorTree_AddNode(result, pname, node);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatController

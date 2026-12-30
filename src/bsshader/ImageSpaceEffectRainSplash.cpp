@@ -167,10 +167,10 @@ namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apValue, void** appObject)
+bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call
@@ -191,9 +191,9 @@ namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl(void* apArg)
+bool ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl
@@ -377,10 +377,10 @@ struct ImageSpaceEffectRainSplash_SplashSizeArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ImageSpaceEffectRainSplash_SplashSizeArray::Clear(bool freeMemory)
+void ImageSpaceEffectRainSplash_SplashSizeArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -416,7 +416,7 @@ struct InnerArrayArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Destroys every inner array, optionally frees the block, and empties the array.
-void InnerArrayArray::BSTArray_Clear_ImageSpaceEffectRainSplash(bool freeMemory)
+void InnerArrayArray::BSTArray_Clear_ImageSpaceEffectRainSplash(bool abFreeMemory)
 {
     InnerArray* items = static_cast<InnerArray*>(data);
     if (items)
@@ -424,7 +424,7 @@ void InnerArrayArray::BSTArray_Clear_ImageSpaceEffectRainSplash(bool freeMemory)
         uint32_t count = size;
         for (uint32_t i = 0; i < count; ++i)
             items[i].Destroy();
-        if (freeMemory)
+        if (abFreeMemory)
             Deallocate();
         size = 0;
     }
@@ -436,7 +436,7 @@ namespace ns_BSTArray_ConstructDefaultItems_ImageSpaceEffectRainSplash {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
 struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, uint32_t count); };
-void ArraySlotArray::ConstructRange(uint32_t index, uint32_t count) { ArraySlot24* p = data + index; for (uint32_t i = 0; i < count; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
+void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_ImageSpaceEffectRainSplash
 
 // @f4 0x14287d0a0
@@ -489,24 +489,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash(PointerArray* array, uint32_t count)
+bool BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

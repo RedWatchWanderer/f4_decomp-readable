@@ -186,10 +186,10 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry != 0)
         {

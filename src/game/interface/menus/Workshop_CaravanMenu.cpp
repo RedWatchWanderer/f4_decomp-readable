@@ -38,10 +38,10 @@ namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Workshop_CaravanMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Workshop_CaravanMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call
@@ -53,10 +53,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_CaravanMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Workshop_CaravanMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -549,9 +549,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Workshop_CaravanMenu_lambda_79b75940_operator_call(HandleOwner* owner, void** handle)
+bool Workshop_CaravanMenu_lambda_79b75940_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -565,10 +565,10 @@ namespace ns_Workshop_CaravanMenu_lambda_1545978c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Workshop_CaravanMenu_lambda_1545978c_operator_call(unsigned int* apValue, void** appObject)
+bool Workshop_CaravanMenu_lambda_1545978c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_1545978c_operator_call
@@ -578,10 +578,10 @@ namespace ns_Workshop_CaravanMenu_lambda_aef0768a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Workshop_CaravanMenu_lambda_aef0768a_operator_call(unsigned int* apValue, void** appObject)
+bool Workshop_CaravanMenu_lambda_aef0768a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_aef0768a_operator_call
@@ -730,7 +730,7 @@ inline void ReleaseObject(Object* object)
     }
 }
 // Finds or builds an object for a name and stores it in a variable.
-Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(void* name, IVirtualMachine* context)
+Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(void* name, IVirtualMachine* arVM)
 {
     Variable result;
     if (name != 0) {
@@ -738,7 +738,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
         TypeInfo buffer;
         TypeInfo one;
         TypeInfo* source;
-        if (context->slot_09(0x6b, &owner)) {
+        if (arVM->slot_09(0x6b, &owner)) {
             source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
@@ -748,16 +748,16 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
         if (owner != 0)
             owner->DecRef();
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        Object* found = 0;
-        void* handle = context->slot_33()->slot_07(0x6b, name);
+        Object* pnewObj = 0;
+        void* handle = arVM->slot_33()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
-        if (!context->slot_1f(handle, key, 0, &found, false)) {
-            if (context->slot_17(&info->field_10, &found)) {
-                if (found != 0)
-                    BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(&found, name, context->slot_33(), context);
+        if (!arVM->slot_1f(handle, key, 0, &pnewObj, false)) {
+            if (arVM->slot_17(&info->field_10, &pnewObj)) {
+                if (pnewObj != 0)
+                    BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(&pnewObj, name, arVM->slot_33(), arVM);
             }
         }
-        if (found != 0) {
+        if (pnewObj != 0) {
             TypeInfo other;
             TypeInfo newType = *BSScript_TypeInfo_ctor_ObjectTypeInfo(&other, info, 0);
             VariableValue old;
@@ -766,9 +766,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
             old.data = result.data;
             result.data = 0;
             BSScript_Variable_Cleanup(&old);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &found);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        ReleaseObject(found);
+        ReleaseObject(pnewObj);
     }
     return result;
 }
@@ -780,9 +780,9 @@ namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Workshop_CaravanMenu_lambda_378a8eb0_operator_call(void*, void** handle)
+bool Workshop_CaravanMenu_lambda_378a8eb0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_operator_call
@@ -796,9 +796,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl(EventSink* sink)
+bool Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl
@@ -810,10 +810,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_CaravanMenu_lambda_b3e6f338_operator_call(void* context, ManagedObject* const& object)
+bool Workshop_CaravanMenu_lambda_b3e6f338_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -830,10 +830,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_CaravanMenu_lambda_b3e6f338_helper_func_cdecl(ManagedObject* const& object)
+bool Workshop_CaravanMenu_lambda_b3e6f338_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -856,10 +856,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Workshop_CaravanMenu_lambda_60e3b341_operator_call(void* context, Entry** item)
+bool Workshop_CaravanMenu_lambda_60e3b341_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -877,10 +877,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl(ManagedObject* const& object)
+bool Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -982,14 +982,14 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* obj, LocalA1** a1, void* 
 
 void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
     Ref* sp = 0;
-    uint32_t tmp = 0;
+    uint32_t uitargetTypeID = 0;
     if ((*apScriptObj)->ref) {
         sp = (*apScriptObj)->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->V12(&sp->val, &tmp)) {
+    if (arVM->V12(&sp->val, &uitargetTypeID)) {
         void* p = akHandlePolicy->V7(0x6b, akCObj);
-        if (akHandlePolicy->V1(tmp, p) || p == akHandlePolicy->V6()) {
+        if (akHandlePolicy->V1(uitargetTypeID, p) || p == akHandlePolicy->V6()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->V53(), apScriptObj, p);
         }
     }
@@ -1292,14 +1292,14 @@ struct ItemList
     uint32_t* end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_ForEach_lambda_b3fdab52(ItemList* list, void* visitor)
+int BSTArray_ForEach_lambda_b3fdab52(ItemList* list, void* functor)
 {
     uint32_t* it = list->begin();
     uint32_t* last = list->end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = Workshop_CaravanMenu_lambda_b3fdab52_operator_call(visitor, it);
+        result = Workshop_CaravanMenu_lambda_b3fdab52_operator_call(functor, it);
         if (result != 1)
             break;
     }
@@ -1344,15 +1344,15 @@ public:
     uint32_t ArrayOfForms_iSize;
 };
 
-void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* output)
+void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
 {
     Item** begin = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*output->container)->worker.unknown008(*element, 0))
-            *output->flag = true;
-        if (*output->flag)
+        if ((*arFunc->container)->worker.unknown008(*element, 0))
+            *arFunc->flag = true;
+        if (*arFunc->flag)
             break;
     }
 }
@@ -1395,15 +1395,15 @@ public:
     uint32_t ArrayOfForms_iSize;
 };
 
-void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* output)
+void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
 {
     Item** begin = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*output->container)->worker.unknown008(*element, 0))
-            *output->flag = true;
-        if (*output->flag)
+        if ((*arFunc->container)->worker.unknown008(*element, 0))
+            *arFunc->flag = true;
+        if (*arFunc->flag)
             break;
     }
 }
@@ -1446,15 +1446,15 @@ public:
     uint32_t ArrayOfForms_iSize;
 };
 
-void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* output)
+void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
 {
     Item** begin = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*output->container)->worker.unknown008(*element, 0))
-            *output->flag = true;
-        if (*output->flag)
+        if ((*arFunc->container)->worker.unknown008(*element, 0))
+            *arFunc->flag = true;
+        if (*arFunc->flag)
             break;
     }
 }
@@ -1497,15 +1497,15 @@ public:
     uint32_t ArrayOfForms_iSize;
 };
 
-void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* output)
+void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
 {
     Item** begin = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*output->container)->worker.unknown008(*element, 0))
-            *output->flag = true;
-        if (*output->flag)
+        if ((*arFunc->container)->worker.unknown008(*element, 0))
+            *arFunc->flag = true;
+        if (*arFunc->flag)
             break;
     }
 }
@@ -1580,7 +1580,7 @@ extern "C" bool Workshop_IsWorkshopActi(TESObjectREFR* target);
 extern "C" ValueList_3710* Workshop_QAllWorkshopsArray();
 extern "C" int Workshop_CaravanMenu_lambda_b3fdab52_operator_call(CallArgs_3710* args, unsigned* value);
 
-void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, LambdaArg_3710 argument)
+void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, LambdaArg_3710 arFunc)
 {
     unsigned state = BSUntypedPointerHandle_21_5_hNull;
     SmartPointer_3710 spscriptNPCRef;
@@ -1598,18 +1598,18 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
         intermediate = nullptr;
     }
 
-    void* result = nullptr;
+    void* pNPCAssignedWSLoc = nullptr;
     if (intermediate != nullptr && TESObjectREFR_GetCurrentLocation(intermediate) != nullptr)
     {
-        result = BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(intermediate), (void*)Workshop_WorkshopLocationLinkKeyword_pForm);
+        pNPCAssignedWSLoc = BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(intermediate), (void*)Workshop_WorkshopLocationLinkKeyword_pForm);
     }
 
-    CallArgs_3710 args;
-    args.manager = manager;
-    args.result = &result;
-    args.state = &state;
-    args.argument = &argument.p;
-    args.target = &spscriptNPCRef.m_pObject;
+    CallArgs_3710 lambda;
+    lambda.manager = manager;
+    lambda.result = &pNPCAssignedWSLoc;
+    lambda.state = &state;
+    lambda.argument = &arFunc.p;
+    lambda.target = &spscriptNPCRef.m_pObject;
 
     if (Workshop_IsWorkshopActi(spscriptNPCRef.m_pObject))
     {
@@ -1621,7 +1621,7 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
     unsigned* endIt = list->end();
     while (it != endIt)
     {
-        if (Workshop_CaravanMenu_lambda_b3fdab52_operator_call(&args, it) != 1)
+        if (Workshop_CaravanMenu_lambda_b3fdab52_operator_call(&lambda, it) != 1)
         {
             break;
         }
@@ -1654,11 +1654,11 @@ Menu* TMenuFactory_CreateMenu_Workshop_CaravanMenu(Argument* argument);
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the Workshop_CaravanMenu creator with the UI, creating the UI on first use.  src: STRING "Workshop_CaravanMenu"
-Registration* TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Workshop_CaravanMenu", TMenuFactory_CreateMenu_Workshop_CaravanMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Workshop_CaravanMenu", TMenuFactory_CreateMenu_Workshop_CaravanMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_ctor
@@ -1966,20 +1966,20 @@ struct MessageData {
     uint8_t DisableReservedByQuests;
 };
 
-extern "C" void nsWS_Caravan_MessageData_CopyData(MessageData* self, MessageData* other)
+extern "C" void nsWS_Caravan_MessageData_CopyData(MessageData* self, MessageData* apOtherData)
 {
-    self->hScriptRef = other->hScriptRef;
+    self->hScriptRef = apOtherData->hScriptRef;
     uint8_t* dst = reinterpret_cast<uint8_t*>(self) + 0x50;
-    *reinterpret_cast<void**>(dst - 0x30) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other) + 0x20);
-    *reinterpret_cast<void**>(dst - 0x28) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other) + 0x28);
-    *reinterpret_cast<void**>(dst - 0x20) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other) + 0x30);
-    void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other) + 0x50);
+    *reinterpret_cast<void**>(dst - 0x30) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x20);
+    *reinterpret_cast<void**>(dst - 0x28) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x28);
+    *reinterpret_cast<void**>(dst - 0x20) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x30);
+    void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x50);
     void* rdx = str_empty;
     if (rax != nullptr) {
         rdx = rax;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(dst, rdx, 0);
-    void* rax2 = other->spVM;
+    void* rax2 = apOtherData->spVM;
     void* rcx = self->spVM;
     if (rax2 != rcx) {
         if (rax2 != nullptr) {
@@ -1993,13 +1993,13 @@ extern "C" void nsWS_Caravan_MessageData_CopyData(MessageData* self, MessageData
             }
         }
     }
-    self->uiStackID = other->uiStackID;
-    self->pHighlightLoc = other->pHighlightLoc;
-    self->ExcludeZeroPopulation = other->ExcludeZeroPopulation;
-    self->OnlyOwnedWorkshops = other->OnlyOwnedWorkshops;
-    self->TurnOffHeader = other->TurnOffHeader;
-    self->OnlyPotentialVassalSettlements = other->OnlyPotentialVassalSettlements;
-    self->DisableReservedByQuests = other->DisableReservedByQuests;
+    self->uiStackID = apOtherData->uiStackID;
+    self->pHighlightLoc = apOtherData->pHighlightLoc;
+    self->ExcludeZeroPopulation = apOtherData->ExcludeZeroPopulation;
+    self->OnlyOwnedWorkshops = apOtherData->OnlyOwnedWorkshops;
+    self->TurnOffHeader = apOtherData->TurnOffHeader;
+    self->OnlyPotentialVassalSettlements = apOtherData->OnlyPotentialVassalSettlements;
+    self->DisableReservedByQuests = apOtherData->DisableReservedByQuests;
 }
 }   // namespace ns_nsWS_Caravan_MessageData_CopyData
 

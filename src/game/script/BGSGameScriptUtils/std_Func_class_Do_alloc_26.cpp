@@ -35,7 +35,7 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter), kLambda(a) {}
 };
 
-void std_Func_class_Do_alloc_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(char* apThis, const Lambda* apLambda)
+void std_Func_class_Do_alloc_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(char* apThis, const Lambda* _Val)
 {
-	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(*apLambda, Allocator());
+	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(*_Val, Allocator());
 }

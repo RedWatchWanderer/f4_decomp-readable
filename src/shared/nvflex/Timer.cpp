@@ -57,9 +57,9 @@ double NVFlex_getTimeDouble()
         QueryPerformanceCounter(&NVFlex_win_PerformanceTimerStart);
         NVFlex_win_msecs_per_tick = static_cast<float>(real_408f400000000000 / static_cast<double>(NVFlex_win_ticks_per_sec));
     }
-    int64_t now;
-    QueryPerformanceCounter(&now);
-    return static_cast<double>(now - NVFlex_win_PerformanceTimerStart) * NVFlex_win_msecs_per_tick;
+    int64_t time;
+    QueryPerformanceCounter(&time);
+    return static_cast<double>(time - NVFlex_win_PerformanceTimerStart) * NVFlex_win_msecs_per_tick;
 }
 }   // namespace ns_NVFlex_getTimeDouble
 
@@ -70,10 +70,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Timer_lambda_b2b9f7d5_operator_call(const uint32_t& key, void* const& item)
+bool Timer_lambda_b2b9f7d5_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -86,10 +86,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Timer_lambda_77986f5c_operator_call(const uint32_t& key, void* const& item)
+bool Timer_lambda_77986f5c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -102,10 +102,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Timer_lambda_6a5ec10b_operator_call(void* context, ManagedObject* const& object)
+bool Timer_lambda_6a5ec10b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -122,10 +122,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Timer_lambda_6a5ec10b_helper_func_cdecl(ManagedObject* const& object)
+bool Timer_lambda_6a5ec10b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -140,9 +140,9 @@ namespace ns_Timer_lambda_e6da2d7a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Timer_lambda_e6da2d7a_operator_call(void*, void* entry)
+bool Timer_lambda_e6da2d7a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Timer_lambda_e6da2d7a_operator_call
@@ -153,42 +153,42 @@ namespace ns_Timer_lambda_e6da2d7a_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Timer_lambda_e6da2d7a_helper_func_cdecl(void** handle)
+bool Timer_lambda_e6da2d7a_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Timer_lambda_e6da2d7a_helper_func_cdecl
 
 // @f4 0x140271850
 namespace ns_std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
-void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** strings, ptrdiff_t hole, ptrdiff_t count, const char* const& value)
+void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, const char* const& _Val)
 {
-    const ptrdiff_t top = hole;
-    ptrdiff_t rightChild = 2 * hole + 2;
-    for (; rightChild < count; rightChild = 2 * rightChild + 2)
+    const ptrdiff_t top = _Hole;
+    ptrdiff_t rightChild = 2 * _Hole + 2;
+    for (; rightChild < _Bottom; rightChild = 2 * rightChild + 2)
     {
-        if (strcmp(strings[rightChild], strings[rightChild - 1]) < 0)
+        if (strcmp(_First[rightChild], _First[rightChild - 1]) < 0)
             --rightChild;
-        strings[hole] = strings[rightChild];
-        hole = rightChild;
+        _First[_Hole] = _First[rightChild];
+        _Hole = rightChild;
     }
 
-    if (rightChild == count)
+    if (rightChild == _Bottom)
     {
-        strings[hole] = strings[count - 1];
-        hole = count - 1;
+        _First[_Hole] = _First[_Bottom - 1];
+        _Hole = _Bottom - 1;
     }
 
-    for (ptrdiff_t parent = (hole - 1) / 2; top < hole; parent = (hole - 1) / 2)
+    for (ptrdiff_t parent = (_Hole - 1) / 2; top < _Hole; parent = (_Hole - 1) / 2)
     {
-        if (strcmp(strings[parent], value) >= 0)
+        if (strcmp(_First[parent], _Val) >= 0)
             break;
-        strings[hole] = strings[parent];
-        hole = parent;
+        _First[_Hole] = _First[parent];
+        _Hole = parent;
     }
 
-    strings[hole] = value;
+    _First[_Hole] = _Val;
 }
 }   // namespace ns_std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -215,12 +215,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_char_Timer(size_t a_count)
+Item* std_Allocate_char_Timer(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -246,48 +246,48 @@ namespace ns_std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar {
 struct compCharStar {};
 extern void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char** first, const char** last, compCharStar predicate, const char*);
 
-void std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** last, compCharStar predicate)
+void std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, compCharStar _Pred)
 {
-    std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(first, last, predicate, 0);
+    std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(_First, _Last, _Pred, 0);
 }
 }   // namespace ns_std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar
 
 // @f4 0x140271b40
 namespace ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 // std::_Make_heap over const char*, sifting timer names with a strcmp comparator.
-void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** last, __int64* formal)	// src: PDB 1.10.155
+void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64* _Pred)	// src: PDB 1.10.155
 {
-	(void)formal;
-	__int64 bottom = last - first;
+	(void)_Pred;
+	__int64 bottom = _Last - _First;
 	for (__int64 hole = bottom / 2; hole > 0; )
 	{
 		--hole;
-		const char* value = first[hole];
+		const char* value = _First[hole];
 
 		__int64 top = hole;
 		__int64 second = hole;
 		__int64 idx = 2 * hole + 2;
 		for (; idx < bottom; idx = 2 * idx + 2)
 		{
-			if (strcmp(first[idx], first[idx - 1]) < 0)
+			if (strcmp(_First[idx], _First[idx - 1]) < 0)
 				--idx;
-			first[second] = first[idx];
+			_First[second] = _First[idx];
 			second = idx;
 		}
 		if (idx == bottom)
 		{
-			first[second] = first[bottom - 1];
+			_First[second] = _First[bottom - 1];
 			second = bottom - 1;
 		}
 
 		for (__int64 parent = (second - 1) / 2;
-			top < second && strcmp(first[parent], value) < 0;
+			top < second && strcmp(_First[parent], value) < 0;
 			parent = (second - 1) / 2)
 		{
-			first[second] = first[parent];
+			_First[second] = _First[parent];
 			second = parent;
 		}
-		first[second] = value;
+		_First[second] = value;
 	}
 }
 }   // namespace ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
@@ -295,24 +295,24 @@ void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const ch
 // @f4 0x140271c80
 namespace ns_std_Med3_char_NVFlex_printTimerInfo_6_compCharStar {
 // Median-of-three C-string helper matching std::_Med3 with strcmp comparator.
-void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last)
+void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Mid, const char** _Last)
 {
-    if (strcmp(*mid, *first) < 0)
+    if (strcmp(*_Mid, *_First) < 0)
     {
-        const char* tmp = *mid;
-        *mid = *first;
-        *first = tmp;
+        const char* tmp = *_Mid;
+        *_Mid = *_First;
+        *_First = tmp;
     }
-    if (strcmp(*last, *mid) < 0)
+    if (strcmp(*_Last, *_Mid) < 0)
     {
-        const char* tmp = *last;
-        *last = *mid;
-        *mid = tmp;
-        if (strcmp(*mid, *first) < 0)
+        const char* tmp = *_Last;
+        *_Last = *_Mid;
+        *_Mid = tmp;
+        if (strcmp(*_Mid, *_First) < 0)
         {
-            const char* tmp2 = *mid;
-            *mid = *first;
-            *first = tmp2;
+            const char* tmp2 = *_Mid;
+            *_Mid = *_First;
+            *_First = tmp2;
         }
     }
 }
@@ -330,20 +330,20 @@ struct compCharStar
 
 void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last, compCharStar pred);
 
-void std_Median_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last, compCharStar pred)
+void std_Median_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Mid, const char** _Last, compCharStar _Pred)
 {
-    compCharStar local = pred;
-    if (40 < last - first)
+    compCharStar local = _Pred;
+    if (40 < _Last - _First)
     {
-        size_t step = (last - first + 1) / 8;
-        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(first, first + step, first + 2 * step, local);
-        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(mid - step, mid, mid + step, local);
-        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(last - 2 * step, last - step, last, local);
-        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(first + step, mid, last - step, local);
+        size_t step = (_Last - _First + 1) / 8;
+        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(_First, _First + step, _First + 2 * step, local);
+        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(_Mid - step, _Mid, _Mid + step, local);
+        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(_Last - 2 * step, _Last - step, _Last, local);
+        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(_First + step, _Mid, _Last - step, local);
     }
     else
     {
-        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(first, mid, last, local);
+        std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(_First, _Mid, _Last, local);
     }
 }
 }   // namespace ns_std_Median_char_NVFlex_printTimerInfo_6_compCharStar
@@ -351,18 +351,18 @@ void std_Median_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, co
 // @f4 0x140271e50
 namespace ns_std_Move_backward_char_char_Timer {
 // src: copies eight-byte entries and returns the start of the destination range.
-uint64_t* CopyEntriesBackward(const uint64_t* first, const uint64_t* last, uint64_t* destEnd)
+uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
 {
-    return std::copy_backward(first, last, destEnd);
+    return std::copy_backward(_First, _Last, _Dest);
 }
 }   // namespace ns_std_Move_backward_char_char_Timer
 
 // @f4 0x140271e80
 namespace ns_std_Move_backward_char_char_Scalar_ptr_iterator_tag {
 // src: copies eight-byte entries and returns the start of the destination range.
-uint64_t* CopyEntriesBackward(const uint64_t* first, const uint64_t* last, uint64_t* destEnd)
+uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
 {
-    return std::copy_backward(first, last, destEnd);
+    return std::copy_backward(_First, _Last, _Dest);
 }
 }   // namespace ns_std_Move_backward_char_char_Scalar_ptr_iterator_tag
 
@@ -394,10 +394,10 @@ struct compCharStar
 extern "C" void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* begin, int64_t start, int64_t count, void* cmp, uint8_t flag);
 
 // Copies the first element to the output and sorts the range.  src: reasoned name
-void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* begin, uint64_t* end, uint64_t* out, void* cmp, compCharStar flag)
+void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest, void* _Val, compCharStar _Pred)
 {
-    *out = *begin;
-    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(begin, 0, end - begin, cmp, flag.v);
+    *_Dest = *_First;
+    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, _Last - _First, _Val, _Pred.v);
 }
 }   // namespace ns_std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -405,12 +405,12 @@ void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t*
 namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar {
 extern void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(void*, int, int64_t, void*, uint8_t);
 
-void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint8_t flag)
+void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint8_t _Pred)
 {
-    uint64_t hdr = _Last[-1];
+    uint64_t _Val = _Last[-1];
     _Last[-1] = _First[0];
     int64_t cnt = ((char*)_Last - (char*)_First - 8) >> 3;
-    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, cnt, &hdr, flag);
+    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, cnt, &_Val, _Pred);
 }
 }   // namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -491,10 +491,10 @@ uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uin
 // @f4 0x1402725e0
 namespace ns_std_Uninit_move_char_char_char_Timer {
 // src: moves eight-byte entries and returns the end of the copied range.
-uint64_t* CopyEntriesForward(const uint64_t* first, const uint64_t* last, uint64_t* destination)
+uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = last - first;
-    uint64_t* copied = static_cast<uint64_t*>(memmove(destination, first, count * sizeof(*first)));
+    size_t count = _Last - _First;
+    uint64_t* copied = static_cast<uint64_t*>(memmove(_Dest, _First, count * sizeof(*_First)));
     return copied + count;
 }
 }   // namespace ns_std_Uninit_move_char_char_char_Timer
@@ -502,10 +502,10 @@ uint64_t* CopyEntriesForward(const uint64_t* first, const uint64_t* last, uint64
 // @f4 0x140272610
 namespace ns_std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char_Timer {
 // src: moves eight-byte entries and returns the end of the copied range.
-uint64_t* CopyEntriesForward(const uint64_t* first, const uint64_t* last, uint64_t* destination)
+uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = last - first;
-    uint64_t* copied = static_cast<uint64_t*>(memmove(destination, first, count * sizeof(*first)));
+    size_t count = _Last - _First;
+    uint64_t* copied = static_cast<uint64_t*>(memmove(_Dest, _First, count * sizeof(*_First)));
     return copied + count;
 }
 }   // namespace ns_std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char_Timer
@@ -514,11 +514,11 @@ uint64_t* CopyEntriesForward(const uint64_t* first, const uint64_t* last, uint64
 namespace ns_std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(void* first, void* last, void* extra, uint64_t flags, uint64_t options);
 
-void std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint8_t* first, uint8_t* last, void* extra)
+void std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint8_t* _First, uint8_t* _Last, void* _Pred)
 {
-    int64_t count = (last - first) & ~7;
+    int64_t count = (_Last - _First) & ~7;
     if (count > 8)
-        std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(first, last, extra, 0, 0);
+        std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, _Last, _Pred, 0, 0);
 }
 }   // namespace ns_std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -529,9 +529,9 @@ struct Elem { void* p; };
 
 void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(Elem* first, Elem* last, int64_t count, Less pred);
 
-void std_sort(Elem* first, Elem* last, Less pred)
+void std_sort(Elem* _First, Elem* _Last, Less _Pred)
 {
-    std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(first, last, last - first, pred);
+    std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(_First, _Last, _Last - _First, _Pred);
 }
 }   // namespace ns_std_sort
 
@@ -543,9 +543,9 @@ namespace ns_std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 
 void std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(void* a_first, void* a_last, Less a_pred);
 
-void std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(void* a_first, void* a_last, Less a_pred)
+void std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(void* _First, void* _Last, Less _Pred)
 {
-    std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(a_first, a_last, a_pred);
+    std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(_First, _Last, _Pred);
 }
 }   // namespace ns_std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -1277,13 +1277,13 @@ inline void FreeTreeNode(TreeNode* node)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
 }
 
-void std_Tree_Erase_char_double(OrderedTree* tree, TreeNode* root)
+void std_Tree_Erase_char_double(OrderedTree* tree, TreeNode* _Rootnode)
 {
-    for (TreeNode* node = root; !node->isSentinel; root = node)
+    for (TreeNode* node = _Rootnode; !node->isSentinel; _Rootnode = node)
     {
         std_Tree_Erase_char_double(tree, node->right);
         node = node->left;
-        FreeTreeNode(root);
+        FreeTreeNode(_Rootnode);
     }
 }
 }   // namespace ns_std_Tree_Erase_char_double
@@ -1311,15 +1311,15 @@ struct Tree
 };
 
 // Frees the subtree rooted at root (right subtrees recursively, then walking left).
-void Tree::std_Tree_Erase_long(TreeNode* root)
+void Tree::std_Tree_Erase_long(TreeNode* _Rootnode)
 {
-    for (TreeNode* node = root; !node->isNil; root = node)
+    for (TreeNode* node = _Rootnode; !node->isNil; _Rootnode = node)
     {
         std_Tree_Erase_long(node->right);
         node = node->left;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, root, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Rootnode, false);
     }
 }
 }   // namespace ns_std_Tree_Erase_long
@@ -1334,12 +1334,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_List_alloc_Freeheadnode(void*, void* block)
+void std_List_alloc_Freeheadnode(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_List_alloc_Freeheadnode
 
@@ -1353,12 +1353,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_alloc_Freeheadnode_char_double(void*, void* block)
+void std_Tree_alloc_Freeheadnode_char_double(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_char_double
 
@@ -1372,12 +1372,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_alloc_Freeheadnode_long(void*, void* block)
+void std_Tree_alloc_Freeheadnode_long(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_long
 
@@ -1416,16 +1416,16 @@ namespace std {
 }
 
 // src: PC_PDB_2019 0x140273610
-void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigned __int64 count)
+void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigned __int64 _Count)
 {
     MemoryManager* manager = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 
     char const** fresh = nullptr;
-    if (count != 0) {
-        if (count <= 0x1fffffffffffffffull) {
+    if (_Count != 0) {
+        if (_Count <= 0x1fffffffffffffffull) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            fresh = static_cast<char const**>(manager->Allocate(count * 8, 0, false));
+            fresh = static_cast<char const**>(manager->Allocate(_Count * 8, 0, false));
         }
         if (!fresh)
             std::_Xbad_alloc();
@@ -1443,7 +1443,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     }
 
     _Orphan_all();
-    end_ = reinterpret_cast<char*>(fresh + count);
+    end_ = reinterpret_cast<char*>(fresh + _Count);
     first_ = reinterpret_cast<char*>(fresh);
     last_ = reinterpret_cast<char*>(fresh + oldCount);
 }
@@ -1485,13 +1485,13 @@ extern "C" char str_vector_T_too_long[];
 
 // Makes room for the given number of extra elements, reallocating when the
 // vector has to grow.  src: reasoned STL member
-void std_vector_char_std_allocator_char_Reserve_Timer(OctetVector* self, size_t count)
+void std_vector_char_std_allocator_char_Reserve_Timer(OctetVector* self, size_t _Count)
 {
-    if (self->unusedCapacity() < count) {
-        if (self->maxSize() - self->size() < count)
+    if (self->unusedCapacity() < _Count) {
+        if (self->maxSize() - self->size() < _Count)
             std::_Xlength_error(str_vector_T_too_long);
 
-        return std_vector_char_std_allocator_char_Reallocate_Timer(self, self->growTo(self->size() + count));
+        return std_vector_char_std_allocator_char_Reallocate_Timer(self, self->growTo(self->size() + _Count));
     }
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Reserve_Timer
@@ -1623,12 +1623,12 @@ struct Allocator {
     Item* std_Wrap_alloc_std_allocator_char_allocate(size_t a_count);
 };
 
-Item* Allocator::std_Wrap_alloc_std_allocator_char_allocate(size_t a_count)
+Item* Allocator::std_Wrap_alloc_std_allocator_char_allocate(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -1663,12 +1663,12 @@ struct Allocator {
     Item* std_allocator_char_allocate_Timer(size_t a_count);
 };
 
-Item* Allocator::std_allocator_char_allocate_Timer(size_t a_count)
+Item* Allocator::std_allocator_char_allocate_Timer(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -1763,12 +1763,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* block)
+void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer
 
@@ -1782,12 +1782,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_char_deallocate_Timer(void*, void* block)
+void std_allocator_char_deallocate_Timer(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_char_deallocate_Timer
 
@@ -1862,9 +1862,9 @@ struct Tree
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator first, TreeIterator last)
+TreeIterator Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator _First, TreeIterator _Last)
 {
-    if (first.node == head->left && last.node == head)
+    if (_First.node == head->left && _Last.node == head)
     {
         std_Tree_Erase_char_double(head->parent);
         head->parent = head;
@@ -1873,9 +1873,9 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator fir
         count = 0;
         return TreeIterator(head->left);
     }
-    while (first != last)
-        std_Tree_erase_Tmap_traits_char_double_Timer_2(first++);
-    return first;
+    while (_First != _Last)
+        std_Tree_erase_Tmap_traits_char_double_Timer_2(_First++);
+    return _First;
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer
 
@@ -2177,9 +2177,9 @@ struct Tree
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator first, TreeIterator last)
+TreeIterator Tree::std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator _First, TreeIterator _Last)
 {
-    if (first.node == head->left && last.node == head)
+    if (_First.node == head->left && _Last.node == head)
     {
         std_Tree_Erase_long(head->parent);
         head->parent = head;
@@ -2188,9 +2188,9 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator first
         count = 0;
         return TreeIterator(head->left);
     }
-    while (first != last)
-        erase(first++);
-    return first;
+    while (_First != _Last)
+        erase(_First++);
+    return _First;
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer
 
@@ -2544,10 +2544,10 @@ struct PointerVector {
 void std_vector_char_std_allocator_char_Reserve_Timer(PointerVector* vector, size_t count);
 
 // Appends a copy of an element, handling a source that lies inside the vector.
-void std_vector_char_std_allocator_char_push_back_Timer(PointerVector* vector, void** value)
+void std_vector_char_std_allocator_char_push_back_Timer(PointerVector* vector, void** _Val)
 {
-    if (value < vector->last && vector->first <= value) {
-        size_t index = value - vector->first;
+    if (_Val < vector->last && vector->first <= _Val) {
+        size_t index = _Val - vector->first;
         if (vector->last == vector->end)
             std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
         void** slot = vector->last;
@@ -2558,7 +2558,7 @@ void std_vector_char_std_allocator_char_push_back_Timer(PointerVector* vector, v
             std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
         void** slot = vector->last;
         if (slot)
-            *slot = *value;
+            *slot = *_Val;
     }
     ++vector->last;
 }

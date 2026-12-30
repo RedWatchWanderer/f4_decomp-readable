@@ -137,19 +137,19 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     UpdateVertices();
     ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
     BSTPoint2<int> *pPoints = static_cast<BSTPoint2<int> *>(pHeap->Allocate(sizeof(BSTPoint2<int>) * 8, 8));
-    NiPoint3 knewpoint = NiPoint3_ZERO;
+    NiPoint3 ktransf = NiPoint3_ZERO;
     NiPoint3 kdir;
     kdir.x = aCamera.m_kWorld.m_Rotate.m_pEntry[0][0];
     kdir.y = aCamera.m_kWorld.m_Rotate.m_pEntry[0][1];
     kdir.z = aCamera.m_kWorld.m_Rotate.m_pEntry[0][2];
     float fNearest = FLT_MAX;
     for (unsigned int i = 0; i < 8; i++) {
-      aCamera.WorldPtToScreenPt3(kCachedVertices[i], knewpoint.x, knewpoint.y, knewpoint.z, 1e-5f);
-      pPoints[i].x = static_cast<int>(ceilf(knewpoint.x * 1024.0f));
-      pPoints[i].y = static_cast<int>(ceilf(knewpoint.y * 1024.0f));
+      aCamera.WorldPtToScreenPt3(kCachedVertices[i], ktransf.x, ktransf.y, ktransf.z, 1e-5f);
+      pPoints[i].x = static_cast<int>(ceilf(ktransf.x * 1024.0f));
+      pPoints[i].y = static_cast<int>(ceilf(ktransf.y * 1024.0f));
       NiPoint3A kdirA(kdir);
-      NiPoint3A ktransf(kviewpos);
-      float fDist = NiPoint3A::Dot(kdirA, kCachedVertices[i] - ktransf) - aCamera.m_kViewFrustum.m_fNear;
+      NiPoint3A knewpoint(kviewpos);
+      float fDist = NiPoint3A::Dot(kdirA, kCachedVertices[i] - knewpoint) - aCamera.m_kViewFrustum.m_fNear;
       if (!(fNearest < fDist))
         fNearest = fDist;
     }
@@ -161,9 +161,9 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
       koffset.z = -(kdir.z * fNearest);
       for (unsigned int i = 0; i < 8; i++) {
         NiPoint3A k2 = kCachedVertices[i] + NiPoint3A(koffset);
-        aCamera.WorldPtToScreenPt3(k2, knewpoint.x, knewpoint.y, knewpoint.z, 1e-5f);
-        pPoints[i].x = static_cast<int>(ceilf(knewpoint.x * 1024.0f));
-        pPoints[i].y = static_cast<int>(ceilf(knewpoint.y * 1024.0f));
+        aCamera.WorldPtToScreenPt3(k2, ktransf.x, ktransf.y, ktransf.z, 1e-5f);
+        pPoints[i].x = static_cast<int>(ceilf(ktransf.x * 1024.0f));
+        pPoints[i].y = static_cast<int>(ceilf(ktransf.y * 1024.0f));
       }
     }
     BSUtilities::GenerateConvexHull2D(pHeap, 8, pPoints, uiHullLength, uiHullIndex);
@@ -176,10 +176,10 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     unsigned int uiSet = 0;
     unsigned int uiPlane = 0;
     for (unsigned int i = 0; i < uiHullLength; i++) {
-      NiPoint3A ktransf(kviewpos);
+      NiPoint3A knewpoint(kviewpos);
       const NiPoint3A &kvertex = kCachedVertices[uiHullIndex[i]];
       const NiPoint3A &knext = kCachedVertices[uiHullIndex[(i + 1) % uiHullLength]];
-      NiPoint3A k2 = kvertex - ktransf + kvertex;
+      NiPoint3A k2 = kvertex - knewpoint + kvertex;
       kCachedPlanes[uiSet].EnablePlane(uiPlane);
       kCachedPlanes[uiSet].m_akCullingPlanes[uiPlane] = NiPlane(kvertex, k2, knext);
       uiPlane++;

@@ -474,13 +474,13 @@ extern Entry BSResource_REntryCache_deadbeef_BSAnimationDBData;
 
 Entry** BSResource_REntryCache_Search_BSAnimationDBData(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, const ID* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, const ID* arID)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_BSAnimationDBData(a_map, a_key, &BSResource_REntryCache_deadbeef_BSAnimationDBData);
+    Entry** slot = BSResource_REntryCache_Search_BSAnimationDBData(a_map, arID, &BSResource_REntryCache_deadbeef_BSAnimationDBData);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_BSAnimationDBData && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_BSAnimationDBData && entry->key == *arID) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -599,14 +599,14 @@ public:
 };
 
 // Adds an item at the end, moving it in; returns its index.
-uint32_t Unknown::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& item)
+uint32_t Unknown::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& amValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
     functor.allocator = &allocator;
     uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, 24);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (Data() + index) Unknown_Item(static_cast<Unknown_Item&&>(item));
+    new (Data() + index) Unknown_Item(static_cast<Unknown_Item&&>(amValue));
     return index;
 }
 }   // namespace ns_BSTArray_Add_BShkbHkxDB_48
@@ -979,26 +979,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSAnimationDBData(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_BSAnimationDBData(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 128) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -1052,7 +1052,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BSAnimationDBData(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_BSAnimationDBData(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 128)
@@ -1069,7 +1069,7 @@ void SlotPool::BSTObjectArena_ClearFront_BSAnimationDBData(bool releaseBlock)
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -1239,13 +1239,13 @@ void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool f
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* argument)
+HeapObject* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* arID)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
-        BSResource_EntryBase_ctor_BSResourceEntryDB(object, argument);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
         object->field_20 = 0;
         object->field_28 = 0;
@@ -1375,32 +1375,32 @@ int   BSResource_EntryDBBase_DemandEntry_BShkbHkxDB(BSResource_EntryDBBase_Deman
 
 // Finds (or creates) the entry for key, clears the slot if it already holds it,
 // then hands the entry on to the next step.
-int BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
+int BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData_Owner* owner, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     void* entry;
-    if (create)
+    if (abCreateIfNotExist)
     {
-        entry = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
+        entry = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&owner->table, arNameID, (void*)&BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
     }
     else
     {
-        entry = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&owner->table, arNameID);
         if (entry)
             goto found;
         void* name;
         BSResource_SDirectory2_GetReader(&name);
-        if (BSResource_SDirectory2_Exists(name, key))
+        if (BSResource_SDirectory2_Exists(name, arNameID))
         {
             void* args = &name;
-            entry = BSResource_REntryCache_Acquire_lambda_4bc9d576(&owner->table, key, &args);
+            entry = BSResource_REntryCache_Acquire_lambda_4bc9d576(&owner->table, arNameID, &args);
         }
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
     if (!entry)
         return 1;
 found:
-    if (*slot == entry)
-        BSResource_RHandleType_operator_assign_BShkbHkxDB(slot, 0);
-    return BSResource_EntryDBBase_DemandEntry_BShkbHkxDB(owner, context, entry, slot, extra, create);
+    if (*arResult == entry)
+        BSResource_RHandleType_operator_assign_BShkbHkxDB(arResult, 0);
+    return BSResource_EntryDBBase_DemandEntry_BShkbHkxDB(owner, apNameText, entry, arResult, arUserArgs, abCreateIfNotExist);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData

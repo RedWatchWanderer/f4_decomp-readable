@@ -63,11 +63,11 @@ public:
     float value;
 };
 
-bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_IsEqual(NiObject* object)
+bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_IsEqual(NiObject* pkObject)
 {
-    if (!NiBlendInterpolator::NiBlendInterpolator_IsEqual(object))
+    if (!NiBlendInterpolator::NiBlendInterpolator_IsEqual(pkObject))
         return false;
-    NiBlendFloatInterpolator* other = static_cast<NiBlendFloatInterpolator*>(object);
+    NiBlendFloatInterpolator* other = static_cast<NiBlendFloatInterpolator*>(pkObject);
     if (value != other->value)
         return false;
     return true;
@@ -143,19 +143,19 @@ struct NiBlendFloatInterpolator {
 };
 
 // Evaluates value (or the override when flag 1 is set); on failure stores the fallback result.
-bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float value, NiObjectNET* context, float* out) {
+bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float fTime, NiObjectNET* pkInterpTarget, float* fValue) {
     if (m_uFlags & 1) {
-        value = m_fSingleTime;
+        fTime = m_fSingleTime;
     }
-    if (value == NiBlendInterpolator_INVALID_TIME) {
+    if (fTime == NiBlendInterpolator_INVALID_TIME) {
         return false;
     }
-    if (evaluator->Evaluate(value, context, &result)) {
-        *out = result;
+    if (evaluator->Evaluate(fTime, pkInterpTarget, &result)) {
+        *fValue = result;
         return true;
     }
     result = NiInterpolator_INVALID_FLOAT;
-    *out = NiInterpolator_INVALID_FLOAT;
+    *fValue = NiInterpolator_INVALID_FLOAT;
     return false;
 }
 }   // namespace ns_NiBlendFloatInterpolator_StoreSingleValue
@@ -272,10 +272,10 @@ bool NiBlendFloatInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTar
                 continue;
             }
 
-            float fInterpValue;
-            if (m_pkInterpArray[uc].m_spInterpolator->Update(fUpdateTime, pkInterpTarget, fInterpValue)) {
+            float fvalue2;
+            if (m_pkInterpArray[uc].m_spInterpolator->Update(fUpdateTime, pkInterpTarget, fvalue2)) {
                 bModified = true;
-                m_fFloatValue += fInterpValue * m_pkInterpArray[uc].m_fNormalizedWeight;
+                m_fFloatValue += fvalue2 * m_pkInterpArray[uc].m_fNormalizedWeight;
             } else {
                 fTotalNormalizedWeight -= m_pkInterpArray[uc].m_fNormalizedWeight;
             }

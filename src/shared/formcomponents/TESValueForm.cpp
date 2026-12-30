@@ -86,9 +86,9 @@ public:
     int32_t value;   // 08
 };
 
-void TESValueForm::CopyComponent(BaseFormComponent* copy)
+void TESValueForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESValueForm* other = dynamic_cast<TESValueForm*>(copy);
+    TESValueForm* other = dynamic_cast<TESValueForm*>(apCopyFC);
     if (other)
     {
         value = other->value;
@@ -264,9 +264,9 @@ public:
 void* RTDynamicCast(void* object, int32_t vfDelta, const void* sourceType, const void* targetType, int32_t isReference);
 
 // Records the value and, when the object really is a form, asks it to refresh in mode 2.
-void TESValueForm::SetFormValue(int32_t value)
+void TESValueForm::SetFormValue(int32_t aiValue)
 {
-    unk08 = value;
+    unk08 = aiValue;
     TESForm* form = (TESForm*)RTDynamicCast(this, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
     if (form)
         form->AddChange(2);
@@ -313,11 +313,11 @@ void* TESValueForm_lambda_829165e5_ctor(void** self, void* value) { *self = valu
 namespace ns_TESValueForm_lambda_829165e5_operator_call {
 extern "C" uint32_t TESValueForm_GetFormValue(void* self, uint32_t arg);
 
-extern "C" uint32_t TESValueForm_lambda_829165e5_operator_call(uint32_t** self, void* arg, uint32_t count)
+extern "C" uint32_t TESValueForm_lambda_829165e5_operator_call(uint32_t** self, void* apForm, uint32_t auiCount)
 {
     uint32_t* counter = *self;
-    uint32_t value = TESValueForm_GetFormValue(arg, 0);
-    counter[0] += value * count;
+    uint32_t value = TESValueForm_GetFormValue(apForm, 0);
+    counter[0] += value * auiCount;
     return 1;
 }
 }   // namespace ns_TESValueForm_lambda_829165e5_operator_call
@@ -343,10 +343,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESValueForm_lambda_e6f4af5b_operator_call(const uint32_t& key, void* const& item)
+bool TESValueForm_lambda_e6f4af5b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -357,9 +357,9 @@ namespace ns_TESValueForm_lambda_63bf4ea8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESValueForm_lambda_63bf4ea8_operator_call(void*, void* entry)
+bool TESValueForm_lambda_63bf4ea8_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESValueForm_lambda_63bf4ea8_operator_call
@@ -370,9 +370,9 @@ namespace ns_TESValueForm_lambda_63bf4ea8_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESValueForm_lambda_63bf4ea8_helper_func_cdecl(void** handle)
+bool TESValueForm_lambda_63bf4ea8_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESValueForm_lambda_63bf4ea8_helper_func_cdecl
@@ -384,10 +384,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESValueForm_lambda_4257305c_operator_call(void* context, ManagedObject* const& object)
+bool TESValueForm_lambda_4257305c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -404,10 +404,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESValueForm_lambda_4257305c_helper_func_cdecl(ManagedObject* const& object)
+bool TESValueForm_lambda_4257305c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -450,12 +450,12 @@ struct Sum {
 
 int32_t TESValueForm_GetFormValue(void* object, uint32_t flags);
 
-void Sum::BGSTypedFormValuePair_ForEachPair_lambda_829165e5(Entries* entries)
+void Sum::BGSTypedFormValuePair_ForEachPair_lambda_829165e5(Entries* apPairs)
 {
-    if (!entries)
+    if (!apPairs)
         return;
-    Entry* it = entries->Begin();
-    Entry* end = entries->End();
+    Entry* it = apPairs->Begin();
+    Entry* end = apPairs->End();
     for (; it != end; ++it) {
         int32_t count = it->count;
         auto t1 = it->object;

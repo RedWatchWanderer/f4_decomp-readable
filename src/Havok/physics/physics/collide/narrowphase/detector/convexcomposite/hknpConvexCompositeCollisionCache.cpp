@@ -75,14 +75,14 @@ void hknpQueryAabbNmpUtil_clearNmp(void* data);
 void hknpThreadSafetyCheck_acquireReadAccess(void* subObject);
 void hknpThreadSafetyCheck_releaseReadAccess(void* subObject);
 
-void hknpConvexCompositeCollisionCache_construct(hknpWorld* owner, const hknpBody& first, const hknpBody& second, hknpCollisionCacheWriter* manager)
+void hknpConvexCompositeCollisionCache_construct(hknpWorld* world, const hknpBody& bodyA, const hknpBody& bodyB, hknpCollisionCacheWriter* cacheWriterInOut)
 {
-    int32_t offset = manager->m_currentByteLocation;
+    int32_t offset = cacheWriterInOut->m_currentByteLocation;
     Entry* entry;
     if (offset + 0x50 <= 0xfe0)
-        entry = (Entry*)(manager->m_currentBlock + 0x20 + offset);
+        entry = (Entry*)(cacheWriterInOut->m_currentBlock + 0x20 + offset);
     else
-        entry = (Entry*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(manager);
+        entry = (Entry*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(cacheWriterInOut);
 
     __m128 value = g_vectorfConstants_2_m128_f32_0;
     entry->blocks.block0 = value;
@@ -96,19 +96,19 @@ void hknpConvexCompositeCollisionCache_construct(hknpWorld* owner, const hknpBod
     entry->fields.unk2c = 0;
     hknpQueryAabbNmpUtil_clearNmp(entry->fields.unk30);
 
-    uint32_t firstValue = first.m_id;
+    uint32_t firstValue = bodyA.m_id;
     entry->fields.unk14 = 0;
     entry->fields.unk00 = firstValue;
-    uint32_t secondValue = second.m_id;
+    uint32_t secondValue = bodyB.m_id;
     entry->fields.unk10 = 0;
     entry->fields.unk04 = secondValue;
 
-    hknpThreadSafetyCheck_acquireReadAccess(owner->unk690);
-    hknpBodyQualityLibrary* table = owner->m_qualityLibrary;
-    hknpThreadSafetyCheck_releaseReadAccess(owner->unk690);
+    hknpThreadSafetyCheck_acquireReadAccess(world->unk690);
+    hknpBodyQualityLibrary* table = world->m_qualityLibrary;
+    hknpThreadSafetyCheck_releaseReadAccess(world->unk690);
 
-    uint64_t firstIndex = (uint64_t)first.m_qualityId + 2;
-    uint64_t secondIndex = (uint64_t)second.m_qualityId + 2;
+    uint64_t firstIndex = (uint64_t)bodyA.m_qualityId + 2;
+    uint64_t secondIndex = (uint64_t)bodyB.m_qualityId + 2;
     uint32_t combined;
     int32_t* w1 = (int32_t*)&table[firstIndex];
     int32_t* w2 = (int32_t*)&table[secondIndex];
@@ -117,8 +117,8 @@ void hknpConvexCompositeCollisionCache_construct(hknpWorld* owner, const hknpBod
     else
         combined = (uint32_t)w2[2] & (uint32_t)w1[1];
 
-    manager->m_currentByteLocation += 0x50;
-    ++manager->m_currentBlockNumElems;
+    cacheWriterInOut->m_currentByteLocation += 0x50;
+    ++cacheWriterInOut->m_currentBlockNumElems;
     entry->words.unk0e = (uint16_t)combined;
 }
 }   // namespace ns_hknpConvexCompositeCollisionCache_construct

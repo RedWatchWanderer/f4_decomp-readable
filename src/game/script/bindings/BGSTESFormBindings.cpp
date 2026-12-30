@@ -304,11 +304,11 @@ struct Source_1413edf20 {
 void* ExtraDataList_GetInstanceData(void* value);
 void TESValueForm_GetFormValue(void* target, void* value);
 
-void GameScript_mem_Form_GetGoldValue(void* unused, void* unused2, Source_1413edf20* source)
+void GameScript_mem_Form_GetGoldValue(void* apVM, void* auiStackID, Source_1413edf20* apSelf)
 {
-    void* target = source;
+    void* target = apSelf;
     void* value = 0;
-    Inner_1413edf20* inner = source->unk198();
+    Inner_1413edf20* inner = apSelf->unk198();
     if (inner != 0) {
         target = inner->unkE0;
         value = ExtraDataList_GetInstanceData(inner->unk100);
@@ -321,13 +321,13 @@ void GameScript_mem_Form_GetGoldValue(void* unused, void* unused2, Source_1413ed
 namespace ns_BGSTESFormBindings_lambda_29ca3d0a_operator_call {
 extern "C" void* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 
-extern "C" void* BGSTESFormBindings_lambda_29ca3d0a_operator_call(void* self, void* unused, void* r8)
+extern "C" void* BGSTESFormBindings_lambda_29ca3d0a_operator_call(void* self, void* unused, void* apForm)
 {
-    if (r8 != nullptr && *(reinterpret_cast<uint8_t*>(r8) + 0x1A) == 4) {
+    if (apForm != nullptr && *(reinterpret_cast<uint8_t*>(apForm) + 0x1A) == 4) {
         void* vtable = *reinterpret_cast<void**>(self);
         void* ptr = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(vtable);
         if (ptr != nullptr) {
-            *reinterpret_cast<void**>(ptr) = r8;
+            *reinterpret_cast<void**>(ptr) = apForm;
             return reinterpret_cast<void*>(1);
         }
     }
@@ -375,15 +375,15 @@ void BSFixedString_ctor(FixedString* name);
 void BSFixedString_dtor(FixedString* name);
 
 // Papyrus native: forwards the call to the handler registered for this object's form type.
-void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* machine, uint32_t stackId, FormObject* form)
+void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* apVM, uint32_t auiStackID, FormObject* apSelf)
 {
     Profiler* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (handle != 0) {
-        void** machineTable = machine->vtable;
-        void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(machine);
+        void** machineTable = apVM->vtable;
+        void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(apVM);
         void** targetTable = *reinterpret_cast<void***>(target);
         void* value = reinterpret_cast<void* (*)(void*, uint32_t, FormObject*)>(targetTable[7])(
-            target, form->formType_1a, form);
+            target, apSelf->formType_1a, apSelf);
         GameScript_Profiler_RegisterObjectForProfile(handle, value);
     } else {
         FixedString name;
@@ -392,9 +392,9 @@ void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* machine, uin
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = &str_Script_profiling_is_disabled_profiling_r;
         BSFixedString_ctor(&name);
-        void** machineTable = machine->vtable;
+        void** machineTable = apVM->vtable;
         reinterpret_cast<void (*)(ScriptVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(machineTable[60])(
-            machine, &message, stackId, 1);
+            apVM, &message, auiStackID, 1);
         BSFixedString_dtor(&name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -441,15 +441,15 @@ void BSFixedString_ctor(FixedString* name);
 void BSFixedString_dtor(FixedString* name);
 
 // Papyrus native: forwards the call to the handler registered for this object's form type.
-void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* machine, uint32_t stackId, FormObject* form)
+void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* apVM, uint32_t auiStackID, FormObject* apSelf)
 {
     Profiler* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (handle != 0) {
-        void** machineTable = machine->vtable;
-        void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(machine);
+        void** machineTable = apVM->vtable;
+        void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(apVM);
         void** targetTable = *reinterpret_cast<void***>(target);
         void* value = reinterpret_cast<void* (*)(void*, uint32_t, FormObject*)>(targetTable[7])(
-            target, form->formType_1a, form);
+            target, apSelf->formType_1a, apSelf);
         GameScript_Profiler_UnregisterObjectForProfile(handle, value);
     } else {
         FixedString name;
@@ -458,9 +458,9 @@ void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* machine, uint
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = &str_Script_profiling_is_disabled_profiling_r;
         BSFixedString_ctor(&name);
-        void** machineTable = machine->vtable;
+        void** machineTable = apVM->vtable;
         reinterpret_cast<void (*)(ScriptVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(machineTable[60])(
-            machine, &message, stackId, 1);
+            apVM, &message, auiStackID, 1);
         BSFixedString_dtor(&name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -493,9 +493,9 @@ public:
 
 extern char str_Form[];
 
-void GameScript_BindTESFormTypeToScript(Object* apThis)
+void GameScript_BindTESFormTypeToScript(Object* apVM)
 {
-	apThis->p0->V7(0, str_Form);
+	apVM->p0->V7(0, str_Form);
 }
 }   // namespace ns_GameScript_BindTESFormTypeToScript
 
@@ -666,22 +666,22 @@ inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, co
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
 }
 
-void GameScript_BindTESFormToScript(VirtualMachine*& machine)
+void GameScript_BindTESFormToScript(VirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
 
-    machine->BindNativeMethod(NewFunction0("GetFormID", "Form", false, GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID_address, BSScript_NativeFunction0_TESForm_unsigned_int_vftable, ScriptType::kInteger));
-    machine->SetCallableFromTasklets("Form", "GetFormID", true);
-    machine->BindNativeMethod(NewFunction0("GetGoldValue", "Form", false, GameScript_mem_Form_GetGoldValue, BSScript_NativeFunction0_TESForm_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor, "HasKeyword", "Form", GameScript_mem_Form_HasKeyword, machine));
-    machine->SetCallableFromTasklets("Form", "HasKeyword", true);
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor, "HasKeywordInFormList", "Form", GameScript_mem_Form_HasKeywordInFormList, machine));
-    machine->BindNativeMethod(NewFunction0("PlayerKnows", "Form", false, GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows_address, BSScript_NativeFunction0_TESForm_bool_vftable, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction0("StartObjectProfiling", "Form", false, GameScript_mem_Form_StartObjectProfiling, BSScript_NativeFunction0_TESForm_void_vftable, ScriptType::kNone));
-    machine->SetCallableFromTasklets("Form", "StartObjectProfiling", true);
-    machine->BindNativeMethod(NewFunction0("StopObjectProfiling", "Form", false, GameScript_mem_Form_StopObjectProfiling, BSScript_NativeFunction0_TESForm_void_vftable, ScriptType::kNone));
-    machine->SetCallableFromTasklets("Form", "StopObjectProfiling", true);
+    apVM->BindNativeMethod(NewFunction0("GetFormID", "Form", false, GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID_address, BSScript_NativeFunction0_TESForm_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->SetCallableFromTasklets("Form", "GetFormID", true);
+    apVM->BindNativeMethod(NewFunction0("GetGoldValue", "Form", false, GameScript_mem_Form_GetGoldValue, BSScript_NativeFunction0_TESForm_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor, "HasKeyword", "Form", GameScript_mem_Form_HasKeyword, apVM));
+    apVM->SetCallableFromTasklets("Form", "HasKeyword", true);
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor, "HasKeywordInFormList", "Form", GameScript_mem_Form_HasKeywordInFormList, apVM));
+    apVM->BindNativeMethod(NewFunction0("PlayerKnows", "Form", false, GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows_address, BSScript_NativeFunction0_TESForm_bool_vftable, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("StartObjectProfiling", "Form", false, GameScript_mem_Form_StartObjectProfiling, BSScript_NativeFunction0_TESForm_void_vftable, ScriptType::kNone));
+    apVM->SetCallableFromTasklets("Form", "StartObjectProfiling", true);
+    apVM->BindNativeMethod(NewFunction0("StopObjectProfiling", "Form", false, GameScript_mem_Form_StopObjectProfiling, BSScript_NativeFunction0_TESForm_void_vftable, ScriptType::kNone));
+    apVM->SetCallableFromTasklets("Form", "StopObjectProfiling", true);
 
     context.Leave();
 }
@@ -709,9 +709,9 @@ struct Operations
 };
 struct Object { Operations* operations; };
 
-void GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows(void*, void*, Object* self)
+void GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows(void*, void*, Object* apSelf)
 {
-    self->operations->invoke(self);
+    apSelf->operations->invoke(apSelf);
 }
 }   // namespace ns_GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows
 
@@ -720,10 +720,10 @@ namespace ns_BGSTESFormBindings_lambda_248a8acf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESFormBindings_lambda_248a8acf_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESFormBindings_lambda_248a8acf_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESFormBindings_lambda_248a8acf_operator_call
@@ -733,10 +733,10 @@ namespace ns_BGSTESFormBindings_lambda_c8254ab0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESFormBindings_lambda_c8254ab0_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESFormBindings_lambda_c8254ab0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESFormBindings_lambda_c8254ab0_operator_call
@@ -748,10 +748,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESFormBindings_lambda_6e578224_operator_call(void* context, ManagedObject* const& object)
+bool BGSTESFormBindings_lambda_6e578224_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -768,10 +768,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESFormBindings_lambda_6e578224_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTESFormBindings_lambda_6e578224_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -787,9 +787,9 @@ namespace ns_BGSTESFormBindings_lambda_4a03e9ba_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTESFormBindings_lambda_4a03e9ba_operator_call(void*, void** handle)
+bool BGSTESFormBindings_lambda_4a03e9ba_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTESFormBindings_lambda_4a03e9ba_operator_call
@@ -847,7 +847,7 @@ struct List {
     uint32_t unk10;
 };
 
-extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, void** out)
+extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, void** arFunc)
 {
     uint32_t i = 0;
     if (self->ArrayOfForms_iSize > 0) {
@@ -855,7 +855,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
             void** arr = self->ArrayOfForms_pBuffer;
             Sub* sub = static_cast<Sub*>(arr[i]);
             if (sub != nullptr && sub->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*out);
+                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*arFunc);
                 if (r != nullptr) {
                     *static_cast<void**>(r) = sub;
                 }
@@ -871,7 +871,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
             uint32_t id = l->unk00[j];
             Sub* sub = static_cast<Sub*>(TESForm_GetFormByNumericID(id));
             if (sub != nullptr && sub->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*out);
+                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*arFunc);
                 if (r != nullptr) {
                     *static_cast<void**>(r) = sub;
                 }
@@ -1015,10 +1015,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESForm_unsigned_int_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_TESForm_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_TESForm_unsigned_int_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1064,10 +1064,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESForm_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_TESForm_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_TESForm_void_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1113,9 +1113,9 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_TESForm_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
-    object->callback = callback;
+Function* BSScript_NativeFunction0_TESForm_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
+    object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_TESForm_bool_vftable;
     TypeInfo code;
     code.fields.type = 5;
@@ -1315,11 +1315,11 @@ namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add {
 void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* amValue)
 {
     void** slot = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(pool);
     if (slot)
-        *slot = *value;
+        *slot = *amValue;
     return pool->count - 1;
 }
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add
@@ -1428,16 +1428,16 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
 Item* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(source, context);
+    Item* item = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(arSelf, apVM);
     if (item)
-        callback(context, argument, item);
+        apStub(apVM, auiStackID, item);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2
@@ -1761,27 +1761,27 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool release)
+void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool abFreeMemory)
 {
     if (list->count != 0) {
         do {
             Block* block = list->head;
             list->cursor += 1;
             if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
+                DiscardBlock(list, block, block->next, abFreeMemory);
             --list->count;
         } while (list->count != 0);
     }
     if (list->head != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, release);
+            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
         } while (list->head != 0);
     }
     list->current = 0;
     list->field_28 = 0;
     list->cursor = 0;
     list->headSlot = &list->head;
-    if (release) {
+    if (abFreeMemory) {
         while (list->freeList != 0) {
             Block* next = list->freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
@@ -1819,7 +1819,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock)
+void SlotPool::BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -1836,7 +1836,7 @@ void SlotPool::BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ClearFront(
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -2024,11 +2024,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESForm, int>::MarshallAndDispatch(
@@ -2091,11 +2091,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESForm, unsigned int>::MarshallAndDispatch(
@@ -2158,11 +2158,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESForm, void>::MarshallAndDispatch(
@@ -2225,11 +2225,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_bool(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESForm_bool(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESForm, bool>::MarshallAndDispatch(
@@ -2295,12 +2295,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSKeyword(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSKeyword(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESForm, bool, BGSKeyword*>::MarshallAndDispatch(
@@ -2366,12 +2366,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSListForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSListForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESForm, bool, BGSListForm*>::MarshallAndDispatch(
@@ -2385,7 +2385,7 @@ namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPag
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
+void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -2400,7 +2400,7 @@ void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;

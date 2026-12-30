@@ -30,10 +30,10 @@ namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call
@@ -51,10 +51,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PipboyPlayerInfoData_lambda_4b841932_operator_call(void* context, Entry** item)
+bool PipboyPlayerInfoData_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -103,8 +103,8 @@ public:
     PipboyObject* playerInfoObject;
 };
 
-PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent)
-    : PipboyDataGroup(manager, parent), playerInfoObject(parent)
+PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyDataGroupArg_PipboyDataGroup_ctor* arThrottleManager, PipboyObject* arPlayerInfoObject)
+    : PipboyDataGroup(arThrottleManager, arPlayerInfoObject), playerInfoObject(arPlayerInfoObject)
 {
 }
 }   // namespace ns_PipboyPlayerInfoData_ctor
@@ -1280,30 +1280,30 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c3c130
-BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEvent::Event& event,
+BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEvent::Event& arEvent,
     BSTEventSource<BGSInventoryListEvent::Event>*)
 {
     typedef BGSInventoryListEvent::Event Event;
-    if (event.owner == hPlayer_2) {
-        if (event.type >= Event::kObjectChange) {
-            if (event.type == Event::kObjectChange) {
+    if (arEvent.owner == hPlayer_2) {
+        if (arEvent.type >= Event::kObjectChange) {
+            if (arEvent.type == Event::kObjectChange) {
                 UpdateCarryWeightData();
-                if (TESContainer::IsGold(event.object))
+                if (TESContainer::IsGold(arEvent.object))
                     UpdateGoldData();
-                else if (event.object->formType == TESObject::kWeapon)
+                else if (arEvent.object->formType == TESObject::kWeapon)
                     FillWeaponData();
-                else if (event.object->formType == TESObject::kArmor)
+                else if (arEvent.object->formType == TESObject::kArmor)
                     FillArmorData();
-            } else if (event.type == Event::kWeightChange) {
+            } else if (arEvent.type == Event::kWeightChange) {
                 UpdateCarryWeightData();
             }
         } else {
-            if (TESContainer::IsGold(event.object))
+            if (TESContainer::IsGold(arEvent.object))
                 UpdateGoldData();
             UpdateCarryWeightData();
         }
-    } else if (pPlayer_2->linkedInventory && event.owner == pPlayer_2->linkedInventory->GetHandle() &&
-        event.type == Event::kObjectChange) {
+    } else if (pPlayer_2->linkedInventory && arEvent.owner == pPlayer_2->linkedInventory->GetHandle() &&
+        arEvent.type == Event::kObjectChange) {
         UpdateCarryWeightData();
     }
     return kContinue;
@@ -1536,10 +1536,10 @@ void PipboyPlayerInfoData_UpdateCarryWeightData(PipboyPlayerInfoData* data);    
 
 // src: RTTI (slot 1 of PipboyPlayerInfoData's vtable for its event sink at +0xE0); the function's name is not known.
 // For the player's events, runs the update for the entry's kind, then the common update. Continues the chain (0).
-uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const Event* event)
+uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const Event* arEvent)
 {
-    if (event->hOwner == hPlayer_2) {
-        BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, event->key);
+    if (arEvent->hOwner == hPlayer_2) {
+        BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEvent->key);
         if (entry) {
             if (TESContainer_IsGold(entry->pObject)) {
                 PipboyPlayerInfoData_UpdateGoldData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
@@ -1760,11 +1760,11 @@ void* BGSInventoryItem_GetStackAt(void* h, int x);
 int PipboyInventoryData_GetItemIconID(void* e, void* y);
 void PipboyInventoryUtils_FillDamageTypeInfo(void* h, void* y, void* arr);
 
-int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* b)
+int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* arItem)
 {
-    Handle* hb = (Handle*)b;
-    int x = BGSInventoryItem_GetEquippedStackID(b);
-    void* y = BGSInventoryItem_GetStackAt(b, x);
+    Handle* hb = (Handle*)arItem;
+    int x = BGSInventoryItem_GetEquippedStackID(arItem);
+    void* y = BGSInventoryItem_GetStackAt(arItem, x);
     int r = PipboyInventoryData_GetItemIconID(hb->entry, y);
     __annotation(L"");
     unsigned char kind = ((const unsigned char*)hb->entry)[0x1a];
@@ -1773,7 +1773,7 @@ int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* b)
     unsigned int rangeVal = (unsigned int)(r - 0x1e);
     if (rangeVal > 0xa && *pIsPlus)
     {
-        PipboyInventoryUtils_FillDamageTypeInfo(b, y, *a);
+        PipboyInventoryUtils_FillDamageTypeInfo(arItem, y, *a);
     }
     return 1;
 }
@@ -1784,10 +1784,10 @@ namespace ns_PipboyPlayerInfoData_lambda_5e6b698f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoData_lambda_5e6b698f_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoData_lambda_5e6b698f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_5e6b698f_operator_call
@@ -1797,10 +1797,10 @@ namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call
@@ -1825,9 +1825,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl(EventSink* sink)
+bool PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl
@@ -1845,10 +1845,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PipboyPlayerInfoData_lambda_ff2012ea_operator_call(void* context, Entry** item)
+bool PipboyPlayerInfoData_lambda_ff2012ea_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1866,10 +1866,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1928,13 +1928,13 @@ public:
     BSTArrayBase base;          // 0x18
 };
 
-uint32_t BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_float(ScrapArray* array, uint32_t id, float value)
+uint32_t BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_float(ScrapArray* array, uint32_t aP0, float aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(Entry));
     if (index != 0xffffffff)
     {
-        new (&array->data[index]) Entry(id, value);
+        new (&array->data[index]) Entry(aP0, aP1);
     }
     return index;
 }
@@ -1994,7 +1994,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
-Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2)
+Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -2004,7 +2004,7 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 	Result1* v1;
 	if (r1)
 	{
-	unsigned char v0 = apArg2->u0;
+	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
 	r1->u18 = (unsigned char)v0;
 	r1->pVtable = PipboyPrimitiveValue_char_vftable;
@@ -2014,7 +2014,7 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 	{
 	v1 = 0;
 	}
-	PipboyObject_AddMember(auiArg0, auiArg1, v1);
+	PipboyObject_AddMember(auiArg0, arName, v1);
 	return v1;
 }
 }   // namespace ns_PipboyObject_CreateMember_char
@@ -2043,11 +2043,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PerkPointIncreaseEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PerkPointIncreaseEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -2081,10 +2081,10 @@ inline int Visit(Element* element, void** context) {
 }
 
 // Visits each element; stops at the first result other than 1.
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(ElementList* list, void** context) {
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(ElementList* list, void** functor) {
     int result = 1;
     for (Element& element : *list) {
-        result = Visit(&element, context);
+        result = Visit(&element, functor);
         if (result != 1) {
             break;
         }
@@ -2116,10 +2116,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_091428da(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_091428da(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_091428da
 
@@ -2270,10 +2270,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_b416b61a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b416b61a(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b416b61a
 
@@ -2412,7 +2412,7 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t PipboyPlayerInfoData_lambda_f660576b_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 {
     EntryList* list = owner->list;
     if (!list)
@@ -2423,7 +2423,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (PipboyPlayerInfoData_lambda_f660576b_operator_call(visitor, it.p) != 1)
+            if (PipboyPlayerInfoData_lambda_f660576b_operator_call(arFunctor, it.p) != 1)
                 break;
         }
     }
@@ -2471,14 +2471,14 @@ struct Query {
 int PipboyPlayerInfoData_lambda_bb1b755a_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_29995e81(TESDataHandler* owner, int index, Query* query) {
-    for (Item* item : owner->lists[index]) {
+void TESDataHandler_ForEachFormOfType_lambda_29995e81(TESDataHandler* owner, int aeType, Query* arFunc) {
+    for (Item* item : owner->lists[aeType]) {
         if (item) {
-            int kind = *query->wanted;
+            int kind = *arFunc->wanted;
             if (kind == 10 || item->kind == kind) {
                 bool disabled = ((item->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (PipboyPlayerInfoData_lambda_bb1b755a_operator_call(query->target, item) == 0)
+                    if (PipboyPlayerInfoData_lambda_bb1b755a_operator_call(arFunc->target, item) == 0)
                         break;
                 }
             }
@@ -2539,11 +2539,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEven
 extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
 void* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent
@@ -2554,11 +2554,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEven
 extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
 void* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_PerkPointIncreaseEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_PerkPointIncreaseEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_PerkPointIncreaseEvent
@@ -2578,11 +2578,11 @@ struct BSTEventSinkPerkPointIncreaseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& array, BSTEventSinkPerkPointIncreaseEvent*& key, BSTEventSinkPerkPointIncreaseEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& arArray, BSTEventSinkPerkPointIncreaseEvent*& arValue, BSTEventSinkPerkPointIncreaseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPerkPointIncreaseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPerkPointIncreaseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2600,11 +2600,11 @@ struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& array, BSTEventSinkPerkPointIncreaseEvent*& key)
+bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& arArray, BSTEventSinkPerkPointIncreaseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPerkPointIncreaseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPerkPointIncreaseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3298,14 +3298,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -3340,10 +3340,10 @@ struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPerkPointIncreaseEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPerkPointIncreaseEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3430,9 +3430,9 @@ struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPerkPointIncreaseEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPerkPointIncreaseEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPerkPointIncreaseEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPerkPointIncreaseEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_PerkPointIncreaseEvent
 
@@ -3491,10 +3491,10 @@ extern BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTSingletonSDMBase
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global) {
         BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
@@ -3541,15 +3541,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3557,14 +3557,14 @@ void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3572,11 +3572,11 @@ void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -3585,18 +3585,18 @@ void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(EventSinkLists* source, 
 
 // @f4 0x140c3ef10
 namespace ns_BSTArray_RemoveFast_PerkPointIncreaseEvent {
-void BSTArray_RemoveFast_PerkPointIncreaseEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_PerkPointIncreaseEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PerkPointIncreaseEvent
 
@@ -3619,11 +3619,11 @@ struct Localm38
 unsigned __int64 Json_Value_ctor_int(void*, unsigned int);
 void Json_Value_operator_assign(unsigned __int64, unsigned __int64);
 
-void PipboyPrimitiveValue_char_Serialize(Object* apThis, unsigned __int64 auiArg1)
+void PipboyPrimitiveValue_char_Serialize(Object* apThis, unsigned __int64 arJson)
 {
 	Localm38 kLocalm38;
 	unsigned __int64 u182 = Json_Value_ctor_int(&kLocalm38, apThis->u18);
-	Json_Value_operator_assign(auiArg1, u182);
+	Json_Value_operator_assign(arJson, u182);
 }
 }   // namespace ns_PipboyPrimitiveValue_char_Serialize
 
@@ -3716,25 +3716,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_PerkPointIncreaseEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

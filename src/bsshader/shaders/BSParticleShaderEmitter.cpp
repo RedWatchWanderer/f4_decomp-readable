@@ -554,11 +554,11 @@ public:
     char list[8];       // 0xee0
 };
 
-void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*))
+void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
 {
     if (!source)
         return;
-    if (minDepth != 0 && depth >= minDepth)
+    if (ausDepthLimit != 0 && ausCurrentDepth >= ausDepthLimit)
         return;
     Node* node = source->GetNode();
     if (!node)
@@ -572,10 +572,10 @@ void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectO
         if (AtomicDecrement(&node->refCount) == 0)
             node->DeleteThis();
     }
-    if (filter && filter(node->payload))
+    if (apFilterFn && apFilterFn(node->payload))
         return;
     for (uint32_t i = 0; i < node->childCount; ++i)
-        BSParticleShaderCollisionEmitter_CollectObjects(node->children[i], minDepth, depth + 1, filter);
+        BSParticleShaderCollisionEmitter_CollectObjects(node->children[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
 }
 }   // namespace ns_BSParticleShaderCollisionEmitter_CollectObjects
 
@@ -749,11 +749,11 @@ struct LocalVisitor {
     bool BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* object);
 };
 
-bool LocalVisitor::BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* object)
+bool LocalVisitor::BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -765,9 +765,9 @@ namespace ns_BSParticleShaderEmitter_lambda_d0450b14_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSParticleShaderEmitter_lambda_d0450b14_operator_call(void*, void** handle)
+bool BSParticleShaderEmitter_lambda_d0450b14_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSParticleShaderEmitter_lambda_d0450b14_operator_call
@@ -797,7 +797,7 @@ extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 void BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(__int64, int, int, __int64, __int64);
 
-int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
+int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
 {
     struct Locals {
         __int64 first;
@@ -821,29 +821,29 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     unsigned int result = BSTArrayBase_AddUninitialized(value3, value2, value, 32);
     if (result != -1) {
-        ptr = *(__int64*)obj3;
+        ptr = *(__int64*)aP1;
         if (ptr != 0) {
             _InterlockedIncrement((long*)(ptr + 8));
         }
-        ptr2 = *(__int64*)obj2;
+        ptr2 = *(__int64*)aP0;
         locals.third = ptr;
-        locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)obj3)->iBone;
+        locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)aP1)->iBone;
         if (ptr2 != 0) {
             _InterlockedIncrement((long*)(ptr2 + 8));
         }
         locals.sixth = ptr2;
-        iBone2 = ((fields::BSFlattenedBoneRef *)obj2)->iBone;
+        iBone2 = ((fields::BSFlattenedBoneRef *)aP0)->iBone;
         sixth2 = (__int64)&locals.sixth;
         locals.seventh = iBone2;
         BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, result, 1, sixth2, (__int64)&locals.third);
     }
-    __int64 ptr3 = *(__int64*)obj2;
+    __int64 ptr3 = *(__int64*)aP0;
     if (ptr3 != 0) {
         if (_InterlockedDecrement((long*)(ptr3 + 8)) == 0) {
             ((VObject*)ptr3)->Unk_01();
         }
     }
-    __int64 ptr4 = *(__int64*)obj3;
+    __int64 ptr4 = *(__int64*)aP1;
     if (ptr4 != 0) {
         interlockedDecrement = _InterlockedDecrement((long*)(ptr4 + 8));
         if (interlockedDecrement == 0) {
@@ -1238,7 +1238,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool freeMem) {
+void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -1250,7 +1250,7 @@ void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool freeMem) {
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -1344,10 +1344,10 @@ struct EntryArrayOwner
     uint8_t* entries;
 };
 
-void BSTArray_DestructItems_BSParticleShaderGeometryEmitter(EntryArrayOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BSParticleShaderGeometryEmitter(EntryArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* entry = owner->entries + ((uint64_t)index << 5);
-    for (uint32_t i = 0; i < count; ++i)
+    uint8_t* entry = owner->entries + ((uint64_t)aiStartIndex << 5);
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSParticleShaderGeometryEmitter_BonePair_dtor(entry);
         entry += 0x20;
@@ -1619,11 +1619,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 32);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter
 

@@ -340,14 +340,14 @@ struct FleePackage {
   NiPoint3 TESPackage_GetLocationCoord();
   NiPoint3 FleePackage_CalculateFleePointExterior(Reference *, Reference *, bool);
 };
-NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *origin, Reference *other,
-                                      bool search) {
+NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor, Reference *aptarget,
+                                      bool abusedoor) {
   NiPoint3 result;
   if (bEvaluatePoint == 1) {
-    pcombatActor_FleePackage = other;
-    if (search && origin->TESObjectREFR_GetRefPersists())
-      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, origin->cell, origin->position, 4000.0f,
-                    origin->position, 4000.0f, FleePackage_EvaluateReferenceforTeleportDoor, origin);
+    pcombatActor_FleePackage = aptarget;
+    if (abusedoor && apActor->TESObjectREFR_GetRefPersists())
+      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor->cell, apActor->position, 4000.0f,
+                    apActor->position, 4000.0f, FleePackage_EvaluateReferenceforTeleportDoor, apActor);
     pcombatActor_FleePackage = 0;
     if (spstaticTeleportDoor_FleePackage) {
       unsigned id;
@@ -362,27 +362,27 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *origin, 
         spstaticTeleportDoor_FleePackage = 0;
         ref->handle.release();
       }
-    } else if (other) {
-      NiPoint3 originPosition = origin->position;
-      NiPoint3 otherPosition = other->position;
+    } else if (aptarget) {
+      NiPoint3 originPosition = apActor->position;
+      NiPoint3 otherPosition = aptarget->position;
       float weight = fFleeDistanceExterior_uValue_str;
       NiPoint3 direction = originPosition - otherPosition;
       direction.unitize();
       result = direction * weight + originPosition;
-      NiPoint3 probe = result;
-      void *cell = origin->cell;
+      NiPoint3 fleepoint = result;
+      void *cell = apActor->cell;
       void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
-      void *world = origin->TESObjectREFR_GetWorldSpace();
-      Pathing_FindPointOnNavMesh(manager, world, cell, probe, 200.0f, result);
-      if (probe == result) {
+      void *world = apActor->TESObjectREFR_GetWorldSpace();
+      Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
+      if (fleepoint == result) {
         float weight = fFleeDistanceExterior_uValue_str;
         NiPoint3 reverse = otherPosition - originPosition;
         reverse.unitize();
         result = reverse * weight + originPosition;
         void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
-        probe = result;
-        void *world = origin->TESObjectREFR_GetWorldSpace();
-        Pathing_FindPointOnNavMesh(manager, world, cell, probe, 200.0f, result);
+        fleepoint = result;
+        void *world = apActor->TESObjectREFR_GetWorldSpace();
+        Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
       }
     }
   } else {
@@ -448,11 +448,11 @@ BSPointerHandleY* PackageTarget_GetTargReference(PackageTargetY* target, BSPoint
 typedef bool (__fastcall* IsDeadFn)(TESObjectREFR*, bool);
 typedef void (__fastcall* DeleteThisFn)(BSHandleRefObjectY*);
 
-extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandleY* abRemove, unsigned char* outFlag)
+extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandleY* href, unsigned char* abRemove)
 {
     SmartPointerY spref;
     spref.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(abRemove, &spref);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(href, &spref);
     TESObjectREFR* object = spref.m_pObject;
     unsigned int flags = object ? object->iFormFlags : 0;
 
@@ -465,7 +465,7 @@ extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, 
         if (*ctx->bestDistance > distance)
         {
             *ctx->bestDistance = distance;
-            *ctx->bestHandle = abRemove->iBits;
+            *ctx->bestHandle = href->iBits;
         }
     }
     else
@@ -473,13 +473,13 @@ extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, 
         PackageTargetY* target = ctx->holder->target;
         BSPointerHandleY targHandle;
         int matched = (target != nullptr
-            && PackageTarget_GetTargReference(target, &targHandle)->iBits == abRemove->iBits) ? 1 : 0;
+            && PackageTarget_GetTargReference(target, &targHandle)->iBits == href->iBits) ? 1 : 0;
         *ctx->wasRemoved |= (unsigned char)matched;
         FleeTargetHolderY* holder = ctx->holder;
         unsigned int* targetHandle = ctx->targetHandle;
         if (*targetHandle == holder->removedHandle)
             holder->removedHandle = 0;
-        *outFlag = 1;
+        *abRemove = 1;
     }
 
     if (object != nullptr)

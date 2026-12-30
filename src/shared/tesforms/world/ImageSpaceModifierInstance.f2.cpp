@@ -236,10 +236,10 @@ struct ImageSpaceModifierInstanceRB {
 void ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB_Apply() {
     if (0.0f < fStrength) {
         if (object) {
-            NiPoint2 current;
-            ImageSpaceManager_GetRadialBlurCenterFromWorldBound(object->PositionData(), &current);
-            position.x = current.x;
-            position.y = current.y;
+            NiPoint2 kparams;
+            ImageSpaceManager_GetRadialBlurCenterFromWorldBound(object->PositionData(), &kparams);
+            position.x = kparams.x;
+            position.y = kparams.y;
         }
         return ImageSpaceManager_ApplyModData(ImageSpaceManager_pInstance, reinterpret_cast<UpdateState*>(updateState));
     }

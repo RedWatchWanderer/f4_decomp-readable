@@ -44,10 +44,10 @@ public:
 };
 
 // Removes the entry at index from the pointer array, reallocating the array one smaller.
-void BGSIdleCollection::BGSIdleCollection_RemoveIdleAtIndex(uint32_t index)
+void BGSIdleCollection::BGSIdleCollection_RemoveIdleAtIndex(uint32_t aiIndex)
 {
     Unknown_ContextScope context(0x62);
-    if (index < cIdleCount) {
+    if (aiIndex < cIdleCount) {
         if (cIdleCount == 1) {
             Unknown_Item** old = pIdleArray;
             cIdleCount = 0;
@@ -56,13 +56,13 @@ void BGSIdleCollection::BGSIdleCollection_RemoveIdleAtIndex(uint32_t index)
         } else {
             --cIdleCount;
             Unknown_Item** items = new (MemoryManager_Instance_cbuffer) Unknown_Item*[cIdleCount];
-            int32_t before = index;
+            int32_t before = aiIndex;
             if (before > 0) {
                 memcpy(items, pIdleArray, before * sizeof(Unknown_Item*));
             }
-            int32_t after = cIdleCount - index;
+            int32_t after = cIdleCount - aiIndex;
             if (after > 0) {
-                memcpy(&items[index], &pIdleArray[index + 1], after * sizeof(Unknown_Item*));
+                memcpy(&items[aiIndex], &pIdleArray[aiIndex + 1], after * sizeof(Unknown_Item*));
             }
             operator delete[](pIdleArray, MemoryManager_Instance_cbuffer);
             pIdleArray = items;

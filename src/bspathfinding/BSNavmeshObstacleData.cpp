@@ -226,10 +226,10 @@ struct Recorder
     uint32_t kindMask;             // 28
 };
 
-void Recorder::Record(uint32_t kind, void* const& value)
+void Recorder::Record(uint32_t auiEdgeIndex, void* const& arCoverEdge)
 {
-    kindMask |= 1 << kind;
-    entries.push_back(value);
+    kindMask |= 1 << auiEdgeIndex;
+    entries.push_back(arCoverEdge);
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_AddCoverEdge
 
@@ -244,9 +244,9 @@ struct BSNavmeshObstacleCoverData
 };
 
 // The address of the item at the index.
-uint64_t* BSNavmeshObstacleCoverData::BSNavmeshObstacleCoverData_QCoverEdge(uint32_t index) const
+uint64_t* BSNavmeshObstacleCoverData::BSNavmeshObstacleCoverData_QCoverEdge(uint32_t auiIndex) const
 {
-    return &CoverEdgeArray_pBuffer[index];
+    return &CoverEdgeArray_pBuffer[auiIndex];
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_QCoverEdge
 
@@ -260,12 +260,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSNavmeshObstacleData_operator_delete(void* block)
+void BSNavmeshObstacleData_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BSNavmeshObstacleData_operator_delete
 

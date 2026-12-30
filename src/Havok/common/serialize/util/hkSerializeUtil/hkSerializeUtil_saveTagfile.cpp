@@ -609,10 +609,10 @@ hkResult hkSerializeUtil::saveTagfile(const void* object, const hkClass& klass, 
         {
             tagfileOptions.useVerbose(true);
         }
-        hkVariant v = { (void*)object, &klass };
+        hkVariant top = { (void*)object, &klass };
         for (hkContentPredicate* p = hkContentPredicate::getListHead(); p; p = p->getNext())
         {
-            if (p->applyPredicate(v))
+            if (p->applyPredicate(top))
             {
                 tagfileOptions.m_truePredicates.pushBack(p->getId());
             }

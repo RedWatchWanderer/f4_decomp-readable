@@ -16,9 +16,9 @@ public:
     virtual ~hclBoneSpaceMeshMeshDeformPNOperator();
 };
 
-void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(void* p, int finishing)
 {
-    ::new (a_object) hclBoneSpaceMeshMeshDeformPNOperator(a_flag);
+    ::new (p) hclBoneSpaceMeshMeshDeformPNOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclBoneSpaceMeshMeshDeformPNOperator()
 {
-    uint64_t buffer[24];
-    hclBoneSpaceMeshMeshDeformPNOperator* object = ::new (buffer) hclBoneSpaceMeshMeshDeformPNOperator(0);
+    uint64_t u[24];
+    hclBoneSpaceMeshMeshDeformPNOperator* object = ::new (u) hclBoneSpaceMeshMeshDeformPNOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclBoneSpaceMeshMeshDeformPNOperator

@@ -350,28 +350,28 @@ struct Copier {
 };
 
 // src: PC_PDB_2019 0x1417dd550
-hkVariant Copier::deepCopyToNative(const hkDataObject& obj) {
-    const hkDataWorld* world = obj.m_impl->getClass()->getWorld();
-    hkDataObjectToNative::CopyInfoOut info;
-    hkDataObjectToNative toNative(m_classReg, m_allocatedOnHeap);
-    info.m_patches.reserve(32);
-    hkVariant result = {0, 0};
+hkVariant Copier::deepCopyToNative(const hkDataObject& topObj) {
+    const hkDataWorld* world = topObj.m_impl->getClass()->getWorld();
+    hkDataObjectToNative::CopyInfoOut infoOut;
+    hkDataObjectToNative copyToNative(m_classReg, m_allocatedOnHeap);
+    infoOut.m_patches.reserve(32);
+    hkVariant contents = {0, 0};
     {
-        PointerPatch patch = {&result, true, true};
-        resolvePointer(patch, obj.getHandle());
+        PointerPatch patch = {&contents, true, true};
+        resolvePointer(patch, topObj.getHandle());
     }
     while (m_todos.getSize()) {
-        hkDataObject_Handle handle = m_todos.back();
-        if (!handle.p0) {
+        hkDataObject_Handle curItem = m_todos.back();
+        if (!curItem.p0) {
             m_todos.popBack();
             m_copyStack.popBack();
             continue;
         }
-        m_copyStack.pushBack(handle);
+        m_copyStack.pushBack(curItem);
         m_todos.back() = hkDataObject_Handle();
-        hkDataObject object = world->findObject(handle);
-        hkVariant v = toNative.allocateObject(object, info);
-        if (!v.m_object) {
+        hkDataObject dataObj = world->findObject(curItem);
+        hkVariant native = copyToNative.allocateObject(dataObj, infoOut);
+        if (!native.m_object) {
             hkSerializeMultiMap_clear_hkDataObject_Handle(&m_pointerPatchesFromHandle);
             m_todos.clear();
             hkMapBase_clear_Copier(&m_liveInfoFromHandle);
@@ -379,21 +379,21 @@ hkVariant Copier::deepCopyToNative(const hkDataObject& obj) {
             return none;
         }
         int size = -1;
-        hkDataObjectToNative::CopyInfoOut::Allocation& last = info.m_allocations[info.m_allocations.getSize() - 1];
-        if (last.m_object == v.m_object) size = last.m_size;
-        markAsDone(handle, v, size);
-        toNative.fillNativeMembers(v.m_object, object, info);
-        if (processPointersAndAllocations(info) != HK_SUCCESS) {
+        hkDataObjectToNative::CopyInfoOut::Allocation& last = infoOut.m_allocations[infoOut.m_allocations.getSize() - 1];
+        if (last.m_object == native.m_object) size = last.m_size;
+        markAsDone(curItem, native, size);
+        copyToNative.fillNativeMembers(native.m_object, dataObj, infoOut);
+        if (processPointersAndAllocations(infoOut) != HK_SUCCESS) {
             hkSerializeMultiMap_clear_hkDataObject_Handle(&m_pointerPatchesFromHandle);
             m_todos.clear();
             hkMapBase_clear_Copier(&m_liveInfoFromHandle);
             hkVariant none = {0, 0};
             return none;
         }
-        info.m_allocations.clear();
-        info.m_patches.clear();
-        if (m_destroyOnCopy) object.m_impl->destroyMembers();
+        infoOut.m_allocations.clear();
+        infoOut.m_patches.clear();
+        if (m_destroyOnCopy) dataObj.m_impl->destroyMembers();
     }
-    return result;
+    return contents;
 }
 }   // namespace ns_Copier_deepCopyToNative

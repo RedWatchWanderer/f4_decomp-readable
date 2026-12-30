@@ -133,11 +133,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141bb5fa0
-NiObject* BSTriShape::CreateClone(NiCloningProcess& cloning)
+NiObject* BSTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope context(0x3B);
     BSTriShape* clone = new BSTriShape;
-    CopyMembers(clone, cloning);
+    CopyMembers(clone, kCloning);
     return clone;
 }
 }   // namespace ns_BSTriShape_CreateClone

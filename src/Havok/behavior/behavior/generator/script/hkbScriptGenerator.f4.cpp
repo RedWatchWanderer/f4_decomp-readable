@@ -60,14 +60,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ef2b70
-hkbScriptGenerator::hkbScriptGenerator(const hkbScriptGenerator& other)
-    : hkbGenerator(other),
-      m_child(other.m_child),
-      m_onActivateScript(other.m_onActivateScript),
-      m_onPreUpdateScript(other.m_onPreUpdateScript),
-      m_onGenerateScript(other.m_onGenerateScript),
-      m_onHandleEventScript(other.m_onHandleEventScript),
-      m_onDeactivateScript(other.m_onDeactivateScript),
+hkbScriptGenerator::hkbScriptGenerator(const hkbScriptGenerator& that)
+    : hkbGenerator(that),
+      m_child(that.m_child),
+      m_onActivateScript(that.m_onActivateScript),
+      m_onPreUpdateScript(that.m_onPreUpdateScript),
+      m_onGenerateScript(that.m_onGenerateScript),
+      m_onHandleEventScript(that.m_onHandleEventScript),
+      m_onDeactivateScript(that.m_onDeactivateScript),
       m_state1(-1),
       m_state2(-1),
       m_state3(-1),

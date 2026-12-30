@@ -55,10 +55,10 @@ struct BoneAdjustment {
 };
 void NiMatrix3_MakeRotation_utility(NiMatrix3*, float, float, float, float);
 
-void BoneAdjustment::SampleOrientation(const NiMatrix3& basis) {
-    NiPoint3 surface, normal;
-    TES_GetLandNormal(tes_2, pBone->m_kWorld_m_Translate, surface, normal);
-    NiPoint3 direction = basis.rotate(normal);
+void BoneAdjustment::SampleOrientation(const NiMatrix3& arWorldToSkin) {
+    NiPoint3 sampleNormal, sampleFaceNormal;
+    TES_GetLandNormal(tes_2, pBone->m_kWorld_m_Translate, sampleNormal, sampleFaceNormal);
+    NiPoint3 direction = arWorldToSkin.rotate(sampleFaceNormal);
     NiPoint3 axis = direction.cross(NiPoint3_UNIT_Z);
     axis.unitize();
     if (axis.x != NiPoint3_ZERO.x || axis.y != NiPoint3_ZERO.y || axis.z != NiPoint3_ZERO.z) {
@@ -124,13 +124,13 @@ public:
 };
 
 // Sets the entity's linear and angular velocity, scaled to the physics world.
-void PhysicsWorldHandler::PhysicsWorldHandler_AddToWorld(Unknown_Entity* entity, const NiPoint3* linear, const NiPoint3* angular)
+void PhysicsWorldHandler::PhysicsWorldHandler_AddToWorld(Unknown_Entity* arObject, const NiPoint3* arLinearVelocity, const NiPoint3* arAngularVelocity)
 {
     if (!spWorld) {
         return;
     }
-    bhkWorld_AddObjects(spWorld, entity, true, true, uiCollisionGroup, true, nullptr);
-    bhkNPCollisionObject* body = bhkNPCollisionObject_GetbhkNPCollisionObject(entity);
+    bhkWorld_AddObjects(spWorld, arObject, true, true, uiCollisionGroup, true, nullptr);
+    bhkNPCollisionObject* body = bhkNPCollisionObject_GetbhkNPCollisionObject(arObject);
     if (!body) {
         return;
     }
@@ -140,14 +140,14 @@ void PhysicsWorldHandler::PhysicsWorldHandler_AddToWorld(Unknown_Entity* entity,
     if (bhkNPCollisionObject_IsTrigger(body)) {
         return;
     }
-    if (*linear == NiPoint3_ZERO && *angular == NiPoint3_ZERO) {
+    if (*arLinearVelocity == NiPoint3_ZERO && *arAngularVelocity == NiPoint3_ZERO) {
         bhkNPCollisionObject_SetLinearVelocity(body, &g_vectorfConstants_31_m128_f32_0);
     } else {
         float scale = fBS2HkScaleSC_BSTerrainEffect;
-        hkVector4f linearScaled(linear->x * scale, linear->y * scale, linear->z * scale, 0.0f);
-        hkVector4f angularScaled(angular->x * scale, angular->y * scale, angular->z * scale, 0.0f);
-        bhkNPCollisionObject_SetLinearVelocity(body, &linearScaled);
-        bhkNPCollisionObject_SetAngularVelocity(body, &angularScaled);
+        hkVector4f linVel(arLinearVelocity->x * scale, arLinearVelocity->y * scale, arLinearVelocity->z * scale, 0.0f);
+        hkVector4f angVel(arAngularVelocity->x * scale, arAngularVelocity->y * scale, arAngularVelocity->z * scale, 0.0f);
+        bhkNPCollisionObject_SetLinearVelocity(body, &linVel);
+        bhkNPCollisionObject_SetAngularVelocity(body, &angVel);
     }
 }
 }   // namespace ns_PhysicsWorldHandler_AddToWorld

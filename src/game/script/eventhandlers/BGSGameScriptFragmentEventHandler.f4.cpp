@@ -1153,13 +1153,13 @@ struct PackageScriptBinding {
     ScriptBindingProvider* provider;
 };
 // src: PC_PDB_2019 0x1413090f0
-bool BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call(const PackageScriptBinding* binding, ScriptResultArray* results) {
+bool BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call(const PackageScriptBinding* binding, ScriptResultArray* arArgs) {
     ScriptContextGuard context(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(results, 1);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 1);
     if (*binding->package) {
         Variable value;
         BindScriptObject(&value, *binding->package, binding->provider->GetVM());
-        Variable* result = results->values;
+        Variable* result = arArgs->values;
         SwapBindingValue(value.typeInfo, result->typeInfo);
         SwapBindingValue(value.value, result->value);
         BSScript_Variable_Cleanup(&value);
@@ -1171,7 +1171,7 @@ bool BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call(const Packa
             BSScript_Variable_QNoneValue_noneVar.value = 0;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
-        BSScript_Variable_Assign(results->values, &BSScript_Variable_QNoneValue_noneVar);
+        BSScript_Variable_Assign(arArgs->values, &BSScript_Variable_QNoneValue_noneVar);
     }
 
     return true;
@@ -1643,7 +1643,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x52 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -1653,7 +1653,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x52, &tp.ptr)) {
+            if (arVM->ResolveType(0x52, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -1664,11 +1664,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x52, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x52, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -1782,7 +1782,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x41 and stores it in the output variable.
 // src: PC_PDB_2019 0x14130a0f0
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -1792,7 +1792,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x41, &tp.ptr)) {
+            if (arVM->ResolveType(0x41, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -1803,11 +1803,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x41, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x41, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

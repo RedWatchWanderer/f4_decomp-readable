@@ -17,12 +17,12 @@ extern void* hkbAssetBundle_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
-void finishLoadedObjecthkbAssetBundle(void* self)
+void finishLoadedObjecthkbAssetBundle(void* p)
 {
-    if (self != 0)
+    if (p != 0)
     {
-        *(void**)self = &hkbAssetBundle_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x20);
+        *(void**)p = &hkbAssetBundle_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)p + 0x20);
     }
 }
 }   // namespace ns_finishLoadedObjecthkbAssetBundle
@@ -38,9 +38,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbAssetBundle(Object* apArg1)
+void cleanupLoadedObjecthkbAssetBundle(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbAssetBundle
 
@@ -179,14 +179,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAssetBundle_operator_delete(GameObject* object, uint64_t index)
+void hkbAssetBundle_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAssetBundle_operator_delete
 

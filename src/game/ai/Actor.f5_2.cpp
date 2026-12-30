@@ -3530,13 +3530,13 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
     }
     unsigned visiblePoint = 0;
     if (this->cell && this->cell->cCellState == 8) {
-        RayQuery ray;
-        bhkPickData_ctor_BGSProcedureRange(&ray);
+        RayQuery pickRes;
+        bhkPickData_ctor_BGSProcedureRange(&pickRes);
         CollectorGuard collectorGuard;
         Collector* collector = collectorGuard.ptr();
         SpecificItemCollector_ctor(collector, apTarget);
-        ray.collector = collector;
-        ray.mode = 1;
+        pickRes.collector = collector;
+        pickRes.mode = 1;
         void* controller;
         CollisionFilter collision, empty;
         const CollisionFilter* filter;
@@ -3546,38 +3546,38 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
             empty.layer = empty.group = 0;
             filter = &empty;
         }
-        ray.filter = (static_cast<unsigned>(filter->group) << 16) | 41;
-        __m128 start;
-        SetPhysicsPoint(start, this->GetPoint(1));
-        unsigned points[3] = {3, 2, 4};
+        pickRes.filter = (static_cast<unsigned>(filter->group) << 16) | 41;
+        __m128 hkorigin;
+        SetPhysicsPoint(hkorigin, this->GetPoint(1));
+        unsigned elocationArray[3] = {3, 2, 4};
         unsigned count = 3;
         NiPointer<Actor> spcurrentCombatTarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(this->target, spcurrentCombatTarget);
         Actor* retained = spcurrentCombatTarget.m_pObject;
-        __m128 destinations[3];
+        __m128 hkdestinations[3];
         if (apTarget != pPlayer_2 && apTarget != retained && this != TESObjectREFR_pPlayerRefr) {
             count = 1;
-            points[0] = 2;
-            SetPhysicsPoint(destinations[0], apTarget->GetPoint(2));
+            elocationArray[0] = 2;
+            SetPhysicsPoint(hkdestinations[0], apTarget->GetPoint(2));
         } else {
             if (Actor_IsMidRangedAttack(this, BGSEquipIndex_INVALID)) {
                 CombatTarget* tracked = this->process ? AIProcess_GetActorKnowledge(this->process, apTarget) : 0;
                 TargetInfo* info = tracked ? tracked->GetDetectionState() : 0;
                 if (info && (info->flags & 0x70) == 0x20) {
-                    points[1] = 3;
-                    points[0] = 2;
+                    elocationArray[1] = 3;
+                    elocationArray[0] = 2;
                 }
             }
             for (unsigned i = 0; i < count; ++i) {
-                SetPhysicsPoint(destinations[i], apTarget->GetPoint(points[i]));
+                SetPhysicsPoint(hkdestinations[i], apTarget->GetPoint(elocationArray[i]));
             }
         }
         for (unsigned i = 0; i < count; ++i) {
-            ray.SetSegment(start, destinations[i]);
-            void* hit = TES_Pick(tes_2, &ray);
+            pickRes.SetSegment(hkorigin, hkdestinations[i]);
+            void* hit = TES_Pick(tes_2, &pickRes);
             Actor* actor = hit ? TESObjectREFR_FindReferenceFor3D(hit) : 0;
             if (actor == apTarget || !hit) {
-                visiblePoint = points[i];
+                visiblePoint = elocationArray[i];
                 break;
             }
         }

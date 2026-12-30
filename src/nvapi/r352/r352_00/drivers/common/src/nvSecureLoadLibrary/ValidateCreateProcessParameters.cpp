@@ -20,75 +20,75 @@ extern const wchar_t Delimiter[];   // L"\""
 extern const wchar_t ValidateCreateProcessParameters_data[];   // L" "
 
 // src: reasoned name (nvapi secure-load helpers: may the executable named by these process arguments be started?)
-int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, const wchar_t* lpCommandLine, int dwSecureFlags)
+int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, const wchar_t* lpCommandLine, int checkForNvidiaSignature)
 {
-    wchar_t* cmdLine = 0;
-    wchar_t* pszExecutable = 0;
-    int ret = 0;
-    unsigned long error = 0;
-    size_t cbSize = 0;
+    wchar_t* pCommandLine = 0;
+    wchar_t* pApp = 0;
+    int bValid = 0;
+    unsigned long dwLastError = 0;
+    size_t size = 0;
 
     SetLastError(0);
 
-    pszExecutable = (wchar_t*)lpApplicationName;
+    pApp = (wchar_t*)lpApplicationName;
     if (lpApplicationName == 0)
     {
         if (lpCommandLine == 0)
         {
             SetLastError(0x57);
-            return ret;
+            return bValid;
         }
 
-        cbSize = (wcslen(lpCommandLine) + 1) * sizeof(wchar_t);
-        cmdLine = (wchar_t*)LocalAlloc(0x40, cbSize);
-        if (cmdLine == 0)
+        size = (wcslen(lpCommandLine) + 1) * sizeof(wchar_t);
+        pCommandLine = (wchar_t*)LocalAlloc(0x40, size);
+        if (pCommandLine == 0)
         {
-            return ret;
+            return bValid;
         }
 
-        memcpy(cmdLine, lpCommandLine, cbSize);
-        if (StartsWithChar(cmdLine, 0x22))
+        memcpy(pCommandLine, lpCommandLine, size);
+        if (StartsWithChar(pCommandLine, 0x22))
         {
-            pszExecutable = wcstok(cmdLine, Delimiter);
+            pApp = wcstok(pCommandLine, Delimiter);
         }
         else
         {
-            pszExecutable = wcstok(cmdLine, ValidateCreateProcessParameters_data);
+            pApp = wcstok(pCommandLine, ValidateCreateProcessParameters_data);
         }
     }
 
-    if (pszExecutable == 0)
+    if (pApp == 0)
     {
-        LocalFree(cmdLine);
+        LocalFree(pCommandLine);
         SetLastError(0x57);
-        return ret;
+        return bValid;
     }
 
-    if (!ContainsAbsolutePath(pszExecutable))
+    if (!ContainsAbsolutePath(pApp))
     {
-        LocalFree(cmdLine);
+        LocalFree(pCommandLine);
         SetLastError(0xa0);
-        return ret;
+        return bValid;
     }
 
-    if (IsTrustedLocation(pszExecutable))
+    if (IsTrustedLocation(pApp))
     {
-        LocalFree(cmdLine);
+        LocalFree(pCommandLine);
         return 1;
     }
 
-    ret = VerifySignature(pszExecutable, dwSecureFlags);
-    if (!ret)
+    bValid = VerifySignature(pApp, checkForNvidiaSignature);
+    if (!bValid)
     {
-        error = GetLastError();
+        dwLastError = GetLastError();
     }
 
-    LocalFree(cmdLine);
+    LocalFree(pCommandLine);
 
-    if (!ret)
+    if (!bValid)
     {
-        SetLastError(error);
+        SetLastError(dwLastError);
     }
 
-    return ret;
+    return bValid;
 }

@@ -401,13 +401,13 @@ public:
 void hkbBehaviorClient::setVariableValueWord(unsigned __int64 characterId, const char* variableName,
     const hkbVariableValue& value, hkbVariableInfo::VariableType type)
 {
-    hkbSetWordVariableCommand command;
-    command.m_characterId = characterId;
-    command.m_global = false;
-    command.m_variableName = variableName;
-    command.m_value = value;
-    command.m_type = type;
-    sendObject(&command);
+    hkbSetWordVariableCommand cmd;
+    cmd.m_characterId = characterId;
+    cmd.m_global = false;
+    cmd.m_variableName = variableName;
+    cmd.m_value = value;
+    cmd.m_type = type;
+    sendObject(&cmd);
 }
 }   // namespace ns_hkbBehaviorClient_setVariableValueWord
 
@@ -632,11 +632,11 @@ public:
 // src: PC_PDB_2019 0x141f45200
 void hkbBehaviorClient::aiControlPathTo(unsigned __int64 id, const hkVector4f& goalPoint)
 {
-    hkbAiControlPathToCommand command;
-    command.m_memSizeAndRefCount = 0xffff0001;
-    command.m_id = id;
-    _mm_store_ps(reinterpret_cast<float*>(&command.m_goalPoint), goalPoint.m_quad);
-    hkRemoteObjectClientSideListener::sendObject(&command);
+    hkbAiControlPathToCommand cmd;
+    cmd.m_memSizeAndRefCount = 0xffff0001;
+    cmd.m_id = id;
+    _mm_store_ps(reinterpret_cast<float*>(&cmd.m_goalPoint), goalPoint.m_quad);
+    hkRemoteObjectClientSideListener::sendObject(&cmd);
 }
 }   // namespace ns_hkbBehaviorClient_aiControlPathTo
 
@@ -1003,10 +1003,10 @@ void hkbBehaviorClient::handleEventRaisedInfo(const hkbEventRaisedInfo& info)
             m_listeners[i]->eventRaisedCallback(this, info.m_characterId, info.m_eventName.cString(), info.m_raisedBySdk, info.m_senderId);
         }
     } else {
-        char buf[512];
-        hkErrStream ostr(buf, sizeof(buf));
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof(assertBuf));
         ostr << "Character does not exist in client.";
-        hkError_messageWarning(0x4fda0115, buf, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 798);
+        hkError_messageWarning(0x4fda0115, assertBuf, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 798);
     }
 }
 }   // namespace ns_hkbBehaviorClient_handleEventRaisedInfo
@@ -1558,10 +1558,10 @@ void hkbBehaviorClient::handleBehaviorEventsInfo(const hkbBehaviorEventsInfo &in
     for (int i = 0; i < m_listeners.getSize(); ++i)
       m_listeners[i]->onBehaviorEventsChanged(this, info.m_characterId, state->m_instanceName.cString());
   } else {
-    char text[512];
-    hkErrStream stream(text, sizeof(text));
-    stream << "Character does not exist in client.";
-    hkError_messageWarning(0x4fda0114, text, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 1095);
+    char assertBuf[512];
+    hkErrStream ostr(assertBuf, sizeof(assertBuf));
+    ostr << "Character does not exist in client.";
+    hkError_messageWarning(0x4fda0114, assertBuf, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 1095);
   }
 }
 }   // namespace ns_hkbBehaviorClient_handleBehaviorEventsInfo

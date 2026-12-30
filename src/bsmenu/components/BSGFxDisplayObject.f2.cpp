@@ -17,14 +17,14 @@ struct BSGFxDisplayObjectScopedUpdate
     void SetX(float input);
 };
 
-void BSGFxDisplayObjectScopedUpdate::SetX(float input)
+void BSGFxDisplayObjectScopedUpdate::SetX(float x)
 {
     float stored = (float)BeginningDisplayInfo_X;
-    float difference = input - stored;
+    float difference = x - stored;
     float magnitude = fabsf(difference);
     if (magnitude > real_38d1b717[0]) {
         DisplayInfoUpdate_VarsSet |= 1;
-        DisplayInfoUpdate_X = (double)input;
+        DisplayInfoUpdate_X = (double)x;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetX
@@ -44,13 +44,13 @@ struct BSGFxDisplayObjectScopedUpdate
 
 extern float real_38d1b717[4];
 
-void BSGFxDisplayObjectScopedUpdate::SetY(float value)
+void BSGFxDisplayObjectScopedUpdate::SetY(float y)
 {
-    float difference = value - (float)BeginningDisplayInfo_Y;
+    float difference = y - (float)BeginningDisplayInfo_Y;
     if (fabsf(difference) > real_38d1b717[0])
     {
         DisplayInfoUpdate_VarsSet |= 2;
-        DisplayInfoUpdate_Y = value;
+        DisplayInfoUpdate_Y = y;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetY
@@ -69,11 +69,11 @@ struct BSGFxDisplayObjectScopedUpdate {
     void BSGFxDisplayObjectScopedUpdate_SetXScale(float value);
 };
 
-void BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate_SetXScale(float value)
+void BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate_SetXScale(float xscale)
 {
-    if (fabsf(value - (float)BeginningDisplayInfo_XScale) > real_38d1b717) {
+    if (fabsf(xscale - (float)BeginningDisplayInfo_XScale) > real_38d1b717) {
         DisplayInfoUpdate_VarsSet |= 8;
-        DisplayInfoUpdate_XScale = value;
+        DisplayInfoUpdate_XScale = xscale;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetXScale
@@ -196,13 +196,13 @@ struct BSGFxDisplayObjectScopedUpdate {
     void SetYRotation(float arg);
 };
 
-void BSGFxDisplayObjectScopedUpdate::SetYRotation(float arg)
+void BSGFxDisplayObjectScopedUpdate::SetYRotation(float degrees)
 {
     float ref = (float)BeginningDisplayInfo_YRotation;
-    float diff = fabsf(arg - ref);
+    float diff = fabsf(degrees - ref);
     if (diff > real_38d1b717) {
         DisplayInfoUpdate_VarsSet |= 0x200;
-        DisplayInfoUpdate_YRotation = (double)arg;
+        DisplayInfoUpdate_YRotation = (double)degrees;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetYRotation
@@ -222,12 +222,12 @@ struct BSGFxDisplayObjectScopedUpdate
     void SetZScale(float value);
 };
 
-void BSGFxDisplayObjectScopedUpdate::SetZScale(float value)
+void BSGFxDisplayObjectScopedUpdate::SetZScale(float zscale)
 {
-    if (fabsf(value - (float)BeginningDisplayInfo_ZScale) > real_38d1b717)
+    if (fabsf(zscale - (float)BeginningDisplayInfo_ZScale) > real_38d1b717)
     {
         DisplayInfoUpdate_VarsSet |= 0x0400u;
-        DisplayInfoUpdate_ZScale = (double)value;
+        DisplayInfoUpdate_ZScale = (double)zscale;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetZScale
@@ -247,12 +247,12 @@ struct BSGFxDisplayObjectScopedUpdate
     void SetFOV(float value);
 };
 
-void BSGFxDisplayObjectScopedUpdate::SetFOV(float value)
+void BSGFxDisplayObjectScopedUpdate::SetFOV(float fov)
 {
-    if (fabsf(value - (float)BeginningDisplayInfo_FOV) > real_38d1b717)
+    if (fabsf(fov - (float)BeginningDisplayInfo_FOV) > real_38d1b717)
     {
         DisplayInfoUpdate_VarsSet |= 0x0800u;
-        DisplayInfoUpdate_FOV = (double)value;
+        DisplayInfoUpdate_FOV = (double)fov;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetFOV

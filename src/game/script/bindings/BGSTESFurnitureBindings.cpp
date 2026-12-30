@@ -149,11 +149,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x2a)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2au, BSScript_Object_GetHandle(obj));
         } else {
@@ -161,7 +161,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -294,11 +294,11 @@ inline bool IsObject(const Variable* value)
 
 // True when the value holds a non-null object whose type the registry
 // accepts as type 0x2a.
-bool BSScript_TypeTraits_TESFurniture_TypeMatches(Variable* value)
+bool BSScript_TypeTraits_TESFurniture_TypeMatches(Variable* akVar)
 {
-    if (IsObject(value))
+    if (IsObject(akVar))
     {
-        Object* object = *BSScript_Variable_AsObjectReference(value);
+        Object* object = *BSScript_Variable_AsObjectReference(akVar);
         if (object && BSScript_Object_pHandlePolicy->IsType(0x2a, BSScript_Object_GetHandle(object)))
             return true;
     }

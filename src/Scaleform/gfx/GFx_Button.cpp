@@ -349,7 +349,7 @@ struct Button
     uint8_t flagsb8;
 };
 
-int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, bool arg)
+int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, bool playingNow)
 {
     int result = 0;
 
@@ -358,12 +358,12 @@ int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, bool arg)
         uint8_t bit = (uint8_t)(object->flags6a >> 6);
         if ((uint8_t)~bit & 1)
         {
-            result = (arg == 0) ? 1 : 0;
+            result = (playingNow == 0) ? 1 : 0;
             return result;
         }
     }
 
-    if (arg != 0)
+    if (playingNow != 0)
         result = -1;
 
     return result;
@@ -2422,16 +2422,16 @@ public:
 
 } }
 
-void Scaleform_GFx_Button_OnGettingKeyboardFocus(Scaleform::GFx::Button* object, uint32_t type, Scaleform::GFx::FocusMovedType movedType)
+void Scaleform_GFx_Button_OnGettingKeyboardFocus(Scaleform::GFx::Button* object, uint32_t controllerIdx, Scaleform::GFx::FocusMovedType fmt)
 {
-    if (movedType != Scaleform::GFx::FocusMovedType_Moved)
+    if (fmt != Scaleform::GFx::FocusMovedType_Moved)
         return;
     Scaleform::GFx::Args args;
     args.unknown000 = 0x2000;
     args.unknown008 = 9;
     args.unknown00c = 0;
     args.unknown010 = 0;
-    args.unknown011 = (uint8_t)type;
+    args.unknown011 = (uint8_t)controllerIdx;
     args.unknown012 = 0;
     args.unknown013 = 0;
     object->unknown320(&args);
@@ -2571,10 +2571,10 @@ struct Subject
     DataTable* table;
 };
 
-bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Subject* subject, void*, uint32_t index)
+bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Subject* subject, void*, uint32_t controllerIdx)
 {
     uint8_t* entries = subject->table->entries;
-    uint64_t value = entries[(uint64_t)index + 0x2f54];
+    uint64_t value = entries[(uint64_t)controllerIdx + 0x2f54];
     value += 0x6f;
     if (entries[value * 96] != 0)
     {
@@ -2584,7 +2584,7 @@ bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Subject* subject, void*, uint32_
         args.unk0c = 0;
         args.unk10 = 0;
         args.unk12 = 0x0; args.unk12_hi = 0x0;
-        args.index = (uint8_t)index;
+        args.index = (uint8_t)controllerIdx;
         subject->unk320(args);
     }
     return true;
@@ -2948,13 +2948,13 @@ struct Button
 
 void Scaleform_GFx_InteractiveObject_DoMouseDrag(void*, int);
 
-void Scaleform_GFx_Button_PropagateMouseEvent(Button* apArg1, EventId* apArg2)
+void Scaleform_GFx_Button_PropagateMouseEvent(Button* apArg1, EventId* evt)
 {
-    if (apArg2->Id == 8)
+    if (evt->Id == 8)
     {
-        Scaleform_GFx_InteractiveObject_DoMouseDrag(apArg1, apArg2->ControllerIndex);
+        Scaleform_GFx_InteractiveObject_DoMouseDrag(apArg1, evt->ControllerIndex);
     }
-    apArg1->vf72(apArg2);
+    apArg1->vf72(evt);
 }
 }   // namespace ns_Scaleform_GFx_Button_PropagateMouseEvent
 

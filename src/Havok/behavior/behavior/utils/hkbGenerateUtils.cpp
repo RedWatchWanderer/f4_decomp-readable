@@ -206,7 +206,7 @@ void* hkbGenerateUtils_generateMultiThreaded(void*, void*, void*, int);
 void* hkbSceneModifierUtils_applySceneModifiers(void*, void*, int, float);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, float apArg6)
+void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* sceneCharacters, void* jobQueue, void* threadPool, void* sceneModifiers, int numSceneModifier, float timestep)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -217,7 +217,7 @@ void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* apArg1, void
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m18;
     }
-    hkbGenerateUtils_generateMultiThreaded(apArg1, apArg2, apArg3, 0);
+    hkbGenerateUtils_generateMultiThreaded(sceneCharacters, jobQueue, threadPool, 0);
     Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
     if (result3->m8 < result3->m18)
     {
@@ -226,7 +226,7 @@ void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* apArg1, void
         value5->m8 = (int)__rdtsc();
         result3->m8 = (Object2*)&value5->m10;
     }
-    hkbSceneModifierUtils_applySceneModifiers(apArg1, apArg4, apArg5, apArg6);
+    hkbSceneModifierUtils_applySceneModifiers(sceneCharacters, sceneModifiers, numSceneModifier, timestep);
     Object* result5 = TlsGetValue(hkMonitorStream_m_instance);
     if (result5->m8 < result5->m18)
     {
@@ -264,10 +264,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData(int count)
+void* hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 96);
+    return stack->fastBlockAlloc(n * 96);
 }
 }   // namespace ns_hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData
 

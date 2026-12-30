@@ -419,10 +419,10 @@ public:
 
 // src: PC_PDB_2019 0x141eedbb0
 void hkbManualSelectorGenerator::setInternalStateUser(
-    const hkbContext &context, const hkReferencedObject &internalStateIn,
+    const hkbContext &context, const hkReferencedObject &_internalState,
     hkPointerMap<hkInt16, const hkbNodeInternalStateInfo *> &nodeIdToInternalState) {
   const hkbManualSelectorGeneratorInternalState &state =
-      static_cast<const hkbManualSelectorGeneratorInternalState &>(internalStateIn);
+      static_cast<const hkbManualSelectorGeneratorInternalState &>(_internalState);
   const int numTransitions = m_activeTransitions.getSize();
   for (int i = 0; i < numTransitions; ++i) {
     ActiveTransitionInfo &active = m_activeTransitions[i];
@@ -752,11 +752,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbGenerator(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbGenerator(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbGenerator
@@ -778,18 +778,18 @@ public:
     virtual int selectCustomId(const hkbContext& context, const hkbNode& node, int id);
 };
 
-short hkbCustomIdSelector_computeId_short(hkbCustomIdSelector* object, const hkbContext& context, const hkbNode& node, int index, short currentId, int fallback)
+short hkbCustomIdSelector_computeId_short(hkbCustomIdSelector* customSelector, const hkbContext& context, const hkbNode& source, int propertyId, short currentIdx, int maxIdx)
 {
-    short result = currentId;
-    if (object != NULL)
+    short result = currentIdx;
+    if (customSelector != NULL)
     {
-        int computed = object->selectCustomId(context, node, -1);
+        int computed = customSelector->selectCustomId(context, source, -1);
         if (computed >= 0)
             result = (short)computed;
     }
     if (result < 0)
         return 0;
-    short limit = (short)fallback;
+    short limit = (short)maxIdx;
     if (result > limit)
         result = limit;
     return result;
@@ -1122,21 +1122,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }

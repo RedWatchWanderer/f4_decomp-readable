@@ -41,14 +41,14 @@ void* operator new[](size_t size)
     return LocalAllocate(size);
 }
 
-void TESSpellList::TESSpellList_AllocateNewSpellList(uint32_t count)
+void TESSpellList::TESSpellList_AllocateNewSpellList(uint32_t auiCount)
 {
     if (!pSpellData)
         pSpellData = new SpellData();
     if (!pSpellData->slots)
     {
-        pSpellData->slots = new void*[count];
-        memset(pSpellData->slots, 0, count * sizeof(void*));
-        pSpellData->capacity = count;
+        pSpellData->slots = new void*[auiCount];
+        memset(pSpellData->slots, 0, auiCount * sizeof(void*));
+        pSpellData->capacity = auiCount;
     }
 }

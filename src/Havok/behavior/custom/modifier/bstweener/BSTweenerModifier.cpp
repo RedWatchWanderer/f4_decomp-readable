@@ -248,19 +248,19 @@ public:
     float time;                     // 0xC0
 };
 
-BSTweenerModifier::BSTweenerModifier(const BSTweenerModifier& other)
-    : hkbModifier(other),
-      tweenPosition(other.tweenPosition),
-      tweenRotation(other.tweenRotation),
-      useTweenDuration(other.useTweenDuration),
-      tweenDuration(other.tweenDuration),
-      targetPosition(other.targetPosition),
-      targetRotation(other.targetRotation),
-      duration(other.duration),
-      startPosition(other.startPosition),
-      startRotation(other.startRotation),
-      lastPosition(other.lastPosition),
-      time(other.time)
+BSTweenerModifier::BSTweenerModifier(const BSTweenerModifier& mod)
+    : hkbModifier(mod),
+      tweenPosition(mod.tweenPosition),
+      tweenRotation(mod.tweenRotation),
+      useTweenDuration(mod.useTweenDuration),
+      tweenDuration(mod.tweenDuration),
+      targetPosition(mod.targetPosition),
+      targetRotation(mod.targetRotation),
+      duration(mod.duration),
+      startPosition(mod.startPosition),
+      startRotation(mod.startRotation),
+      lastPosition(mod.lastPosition),
+      time(mod.time)
 {
 }
 }   // namespace ns_BSTweenerModifier_ctor_2

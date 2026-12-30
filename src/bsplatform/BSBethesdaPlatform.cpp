@@ -90,11 +90,11 @@ struct BSBethesdaPlatform
     Entry* BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t key);
 };
 
-Entry* BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t key)
+Entry* BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t auiRequestId)
 {
     CriticalSectionGuard guard(lock);
     Entry* result = 0;
-    std::map<uint64_t, Entry*>::iterator it = entries.find(key);
+    std::map<uint64_t, Entry*>::iterator it = entries.find(auiRequestId);
     if (it != entries.end())
         result = it->second;
     return result;
@@ -220,9 +220,9 @@ namespace ns_OnBDKError {
 
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void*, void*, void*);
 
-void OnBDKError(void* apArg1, void* apArg2, void* apArg3)
+void OnBDKError(void* aOperationId, void* aErrorResult, void* aeErrorCode)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(apArg1, apArg3, apArg2);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(aOperationId, aeErrorCode, aErrorResult);
 }
 }   // namespace ns_OnBDKError
 
@@ -505,13 +505,13 @@ extern uint8_t BSPlatform_BSTerminatedCallback_vftable[];
 extern Object2* (*bnet_impl_Memory_s_allocator)(int, void*, void*, void*, int32_t);
 void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, Object2*);
 
-void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* apArg2, void* apArg3, void* apArg4)
+void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg1, void* apArg3, void* apArg4)
 {
     Object2* result;
-    result = (Object2*)(bnet_impl_Memory_s_allocator(0x458, apArg2, apArg3, apArg4, 0));
+    result = (Object2*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
     Object2* value4;
     if (0 != result) {
-        void* value2 = (&apArg2->m0)[0];
+        void* value2 = (&arg1->m0)[0];
         result->m8 = -1;
         (&result->m10)[0] = 0;
         result->m20 = 0;
@@ -612,12 +612,12 @@ struct PolymorphicObject
     virtual ~PolymorphicObject();
 };
 
-void bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError(PolymorphicObject *object)
+void bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError(PolymorphicObject *ptr)
 {
-    if (object)
+    if (ptr)
     {
-        object->~PolymorphicObject();
-        ((void (*)(void *))bnet_impl_detail_ToValue_ctor_helper)(object);
+        ptr->~PolymorphicObject();
+        ((void (*)(void *))bnet_impl_detail_ToValue_ctor_helper)(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError
@@ -631,10 +631,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback(BSTerminatedCallback* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback(BSTerminatedCallback* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback
@@ -648,10 +648,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus
@@ -665,10 +665,10 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError(RuntimeObjectForRelease* object) {
-    if (object) {
-        object->Destroy(false);
-        bnet_impl_detail_ToValue_ctor_helper(object);
+void bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError(RuntimeObjectForRelease* ptr) {
+    if (ptr) {
+        ptr->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
     }
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError
@@ -715,13 +715,13 @@ extern int bnet_BdkMemoryLogT_s_channel;
 void bnet_Logger_Log(int level, int category, const char* channel, const char* format, va_list args);
 
 // Logs a formatted message on the "BDK Memory" channel when that channel is enabled.
-void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* format, ...)
+void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, const char* format, ...)
 {
     if (bnet_BdkMemoryLogT_s_isEnabled)
     {
         va_list args;
         va_start(args, format);
-        bnet_Logger_Log(level, bnet_BdkMemoryLogT_s_channel, "BDK Memory", format, args);
+        bnet_Logger_Log(logLevel, bnet_BdkMemoryLogT_s_channel, "BDK Memory", format, args);
         va_end(args);
     }
 }
@@ -787,9 +787,9 @@ CallbackWrapper<C, F*> MakeCallback(F& afFunction)
 }
 
 // src: PC_PDB_2019 0x142577860
-bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, bnet::CallbackFn> bnet_MakeCallback_BNetErrorResult(void (&afFunction)(uint64_t, bnet::BNetErrorResult&&, bnet::BNetError, const bnet::EmptyStatus&))
+bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, bnet::CallbackFn> bnet_MakeCallback_BNetErrorResult(void (&fct)(uint64_t, bnet::BNetErrorResult&&, bnet::BNetError, const bnet::EmptyStatus&))
 {
-    return bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, bnet::CallbackFn>(&afFunction);
+    return bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, bnet::CallbackFn>(&fct);
 }
 }   // namespace ns_bnet_MakeCallback_BNetErrorResult
 
@@ -1109,9 +1109,9 @@ struct Object;
 void bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus();
 void bnet_UniquePtr_StaticCast_BNetErrorResult(Object* object, void* key, void (*callback)(), void* context, int flags);
 
-Object* bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult(Object* object, void* key, void* descriptor, void* context)
+Object* bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult(Object* object, void* ptr, void* descriptor, void* context)
 {
-    bnet_UniquePtr_StaticCast_BNetErrorResult(object, key, bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus, context, 0);
+    bnet_UniquePtr_StaticCast_BNetErrorResult(object, ptr, bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus, context, 0);
     return object;
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult
@@ -1144,12 +1144,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_pair(size_t a_count)
+Item* std_Allocate_pair(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -1194,10 +1194,10 @@ struct Arg1
 Result0* std_Tree_buy_Buynode_uint64(unsigned __int64, unsigned __int64);
 Result1* std_Tree_Insert_nohint_uint64(unsigned __int64, void*, unsigned int, void*, Result0*);
 
-Arg1* std_Tree_insert_uint64(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2)
+Arg1* std_Tree_insert_uint64(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 _Val)
 {
 	Localm18 kLocalm18;
-	Result0* uint = std_Tree_buy_Buynode_uint64(auiArg0, auiArg2);
+	Result0* uint = std_Tree_buy_Buynode_uint64(auiArg0, _Val);
 	Result1* uint2 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &uint->k20, uint);
 	unsigned __int64 v0 = uint2->u0;
 	apArg1->u8 = (unsigned char)uint2->u8;
@@ -1418,11 +1418,11 @@ struct Source
 void bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform(Object* apThis, Source* apOther);
 extern void* bnet_CallbackWrapper_vftable_BNetErrorResult[];
 
-Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform(Object* apThis, Source* apOther)
+Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform(Object* apThis, Source* other)
 {
-	bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform(apThis, apOther);
+	bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform(apThis, other);
 	apThis->pVtable = bnet_CallbackWrapper_vftable_BNetErrorResult;
-	apThis->u140 = apOther->u140;
+	apThis->u140 = other->u140;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform
@@ -1445,11 +1445,11 @@ struct Source
 void bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2(Object* apThis, Source* apOther);
 extern void* bnet_CallbackWrapper_vftable_BNetErrorResult[];
 
-Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform_2(Object* apThis, Source* apOther)
+Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform_2(Object* apThis, Source* other)
 {
-	bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2(apThis, apOther);
+	bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2(apThis, other);
 	apThis->pVtable = bnet_CallbackWrapper_vftable_BNetErrorResult;
-	apThis->u140 = apOther->u140;
+	apThis->u140 = other->u140;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform_2
@@ -1502,13 +1502,13 @@ struct Destination {
 
 // Transfers the source's subobject into the destination, clearing the source.
 // src: reasoned name
-Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform(Destination* out, Holder* source)
+Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform(Destination* out, Holder* other)
 {
     out->field8 = 0;
     out->field10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(out, (uint8_t*)source + 0x10, source->field8);
-    source->field8 = 0;
-    source->field10 = 0;
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(out, (uint8_t*)other + 0x10, other->field8);
+    other->field8 = 0;
+    other->field10 = 0;
     return out;
 }
 }   // namespace ns_bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform
@@ -1582,12 +1582,12 @@ struct MoveObj : Base {
 
 // Move-constructs by zeroing destination, transferring payload via bnet_impl_detail_FixedString_Append_char_256_0_uint64, and clearing source.
 // src: reasoned name
-MoveObj* MoveObj::MoveConstruct(MoveObj* rhs) {
+MoveObj* MoveObj::MoveConstruct(MoveObj* other) {
     ptr = 0;
     buf[0] = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, rhs->buf, rhs->ptr);
-    rhs->ptr = 0;
-    rhs->buf[0] = 0;
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other->buf, other->ptr);
+    other->ptr = 0;
+    other->buf[0] = 0;
     return this;
 }
 }   // namespace ns_bnet_impl_detail_FixedString_ctor_char_256_0_BSBethesdaPlatform
@@ -1632,10 +1632,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_ctor_CallbackWrapper(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_ctor_CallbackWrapper(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -1656,10 +1656,10 @@ struct Pair {
     void* b;
 };
 
-Pair* bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor(Pair* self, void* a, void* b) {
-    self->a = a;
-    self->b = b;
-    if (a && !b && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+Pair* bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor(Pair* self, void* ptr, void* deleter) {
+    self->a = ptr;
+    self->b = deleter;
+    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -3718,9 +3718,9 @@ void BGSProcedureRangeCreator::std_default_delete_BSStorage_operator_call(BGSPro
 // @f4 0x142579e20
 namespace ns_std_less_unsigned_int64_operator_call {
 // Comparator: true when the first 64-bit key is below the second (unsigned). The first argument is not read.
-bool std_less_unsigned_int64_operator_call(void* a_unused, const unsigned __int64& a_left, const unsigned __int64& a_right)
+bool std_less_unsigned_int64_operator_call(void* a_unused, const unsigned __int64& _Left, const unsigned __int64& _Right)
 {
-	return a_left < a_right;
+	return _Left < _Right;
 }
 }   // namespace ns_std_less_unsigned_int64_operator_call
 
@@ -4014,11 +4014,11 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const FixedString* source);
 void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(FixedString* object, const FixedString* source, size_t length);
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int code, const void* location, const char* message);
 
-void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const FixedString* source)
+void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const FixedString* pSrc)
 {
-    if (source == NULL)
+    if (pSrc == NULL)
     {
-        if (bnet_Logger_s_logFct == source)
+        if (bnet_Logger_s_logFct == pSrc)
             return;
         if (bnet_Logger_s_minSeverity > 4)
             return;
@@ -4028,8 +4028,8 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const
         return;
     }
 
-    size_t length = bnet_impl_StringUtil_CodePointLength_char(source);
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(object, source, length);
+    size_t length = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(object, pSrc, length);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_1
 
@@ -4091,16 +4091,16 @@ extern "C" int32_t bnet_Logger_s_maxDetail;
 extern "C" const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern "C" const char str_Appending_FixedString_with_nullptr[];
 
-extern "C" void bnet_impl_detail_FixedString_Append_char_33_0(void* self, const char* str)
+extern "C" void bnet_impl_detail_FixedString_Append_char_33_0(void* self, const char* pSrc)
 {
-    if (str == nullptr) {
+    if (pSrc == nullptr) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
         }
         return;
     }
-    uint64_t len = bnet_impl_StringUtil_CodePointLength_char(str);
-    bnet_impl_detail_FixedString_Append_33_0_uint64(self, str, len);
+    uint64_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_33_0_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_33_0
 
@@ -4116,16 +4116,16 @@ extern "C" int32_t bnet_Logger_s_maxDetail;
 extern "C" const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern "C" const char str_Appending_FixedString_with_nullptr[];
 
-extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const char* str)
+extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const char* pSrc)
 {
-    if (str == nullptr) {
+    if (pSrc == nullptr) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
         }
         return;
     }
-    uint64_t len = bnet_impl_StringUtil_CodePointLength_char(str);
-    bnet_impl_detail_FixedString_Append_129_0_uint64(self, str, len);
+    uint64_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_129_0_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_129_0
 
@@ -5174,12 +5174,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_Destroy_if_not_nil_uint64(void*, void* block)
+void std_Tree_Destroy_if_not_nil_uint64(void*, void* _Newnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Newnode, false);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_uint64
 
@@ -5203,10 +5203,10 @@ void std_Tree_Erase_uint64(void* map, AsyncRequestNode* root);
 }
 
 // Erases a whole subtree, freeing each node once its children are gone.
-void std_Tree_Erase_uint64(void* map, AsyncRequestNode* root)
+void std_Tree_Erase_uint64(void* map, AsyncRequestNode* _Rootnode)
 {
-    AsyncRequestNode* last = root;
-    AsyncRequestNode* node = root;
+    AsyncRequestNode* last = _Rootnode;
+    AsyncRequestNode* node = _Rootnode;
     if (node->Isnil == 0) {
         do {
             std_Tree_Erase_uint64(map, node->Right);
@@ -5230,12 +5230,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_alloc_Freeheadnode_uint64(void*, void* block)
+void std_Tree_alloc_Freeheadnode_uint64(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_uint64
 
@@ -5249,12 +5249,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Tree_buy_Freenode0_uint64(void*, void* block)
+void std_Tree_buy_Freenode0_uint64(void*, void* _Pnode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_uint64
 
@@ -5272,32 +5272,32 @@ struct Tree {
     Node* root;
 };
 
-extern "C" void std_Tree_Lrotate_uint64(Tree* self, Node* node)
+extern "C" void std_Tree_Lrotate_uint64(Tree* self, Node* _Wherenode)
 {
-    Node* successor = node->right;
-    node->right = successor->left;
+    Node* successor = _Wherenode->right;
+    _Wherenode->right = successor->left;
     Node* child = successor->left;
     if (child->color == 0) {
-        child->parent = node;
+        child->parent = _Wherenode;
     }
-    successor->parent = node->parent;
+    successor->parent = _Wherenode->parent;
     Node* root = self->root;
-    if (node == root->parent) {
+    if (_Wherenode == root->parent) {
         root->parent = successor;
-        successor->left = node;
-        node->parent = successor;
+        successor->left = _Wherenode;
+        _Wherenode->parent = successor;
         return;
     }
-    Node* parent = node->parent;
-    if (node == parent->left) {
+    Node* parent = _Wherenode->parent;
+    if (_Wherenode == parent->left) {
         parent->left = successor;
-        successor->left = node;
-        node->parent = successor;
+        successor->left = _Wherenode;
+        _Wherenode->parent = successor;
         return;
     }
     parent->right = successor;
-    successor->left = node;
-    node->parent = successor;
+    successor->left = _Wherenode;
+    _Wherenode->parent = successor;
 }
 }   // namespace ns_std_Tree_Lrotate_uint64
 
@@ -5313,12 +5313,12 @@ struct Node {
 };
 
 // src: reasoned (std::_Tree::_Max); the rightmost node below the given one. Name unknown.
-Node* std_Tree_val_Max_uint64(Node* node)
+Node* std_Tree_val_Max_uint64(Node* _Pnode)
 {
-    while (!node->right->isnil) {
-        node = node->right;
+    while (!_Pnode->right->isnil) {
+        _Pnode = _Pnode->right;
     }
-    return node;
+    return _Pnode;
 }
 }   // namespace ns_std_Tree_val_Max_uint64
 
@@ -5334,12 +5334,12 @@ struct Node {
 };
 
 // src: reasoned (std::_Tree::_Min); the leftmost node below the given one. Name unknown.
-Node* std_Tree_val_Min_uint64(Node* node)
+Node* std_Tree_val_Min_uint64(Node* _Pnode)
 {
-    while (!node->left->isnil) {
-        node = node->left;
+    while (!_Pnode->left->isnil) {
+        _Pnode = _Pnode->left;
     }
-    return node;
+    return _Pnode;
 }
 }   // namespace ns_std_Tree_val_Min_uint64
 
@@ -5361,9 +5361,9 @@ struct PayloadHolderG {
 };
 
 // Returns the address of the node's pointer block.
-void** std_Tree_val_Myval_uint64(PayloadHolderG* self)
+void** std_Tree_val_Myval_uint64(PayloadHolderG* _Pnode)
 {
-    return &self->block;
+    return &_Pnode->block;
 }
 }   // namespace ns_std_Tree_val_Myval_uint64
 
@@ -5388,13 +5388,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSExternalServerStatusInfo_Func_class(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSExternalServerStatusInfo_Func_class(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5410,13 +5410,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSTArray_uint(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSTArray_uint(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5432,13 +5432,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSStringT_char_DynamicMemoryManagementPol(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSStringT_char_DynamicMemoryManagementPol(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5454,13 +5454,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSTArray_BSCreation(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSTArray_BSCreation(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5476,13 +5476,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSTArray_BSEntitlement(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSTArray_BSEntitlement(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5498,13 +5498,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSTArray_BSLegalDocument(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSTArray_BSLegalDocument(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5520,13 +5520,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSTArray_BSUserContent(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSTArray_BSUserContent(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5542,13 +5542,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSCreation_Func_class(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSCreation_Func_class(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5564,13 +5564,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSUserContent_Func_class(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSUserContent_Func_class(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5586,13 +5586,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_int_Func_class(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_int_Func_class(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5608,13 +5608,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_char_Func_class(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_char_Func_class(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5630,13 +5630,13 @@ struct Node {
     uint64_t unk10;
     Node* child;
 };
-void std_Func_class_Reset_BSPlatform_Func_class(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Reset_BSPlatform_Func_class(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
         return;
     }
@@ -5662,21 +5662,21 @@ struct OrderedTree
     void std_Tree_Rrotate_uint64(TreeNode* pivot);
 };
 
-void OrderedTree::std_Tree_Rrotate_uint64(TreeNode* pivot)
+void OrderedTree::std_Tree_Rrotate_uint64(TreeNode* _Wherenode)
 {
-    TreeNode* promoted = pivot->left;
-    pivot->left = promoted->right;
+    TreeNode* promoted = _Wherenode->left;
+    _Wherenode->left = promoted->right;
     if (!promoted->right->sentinel)
-        promoted->right->parent = pivot;
-    promoted->parent = pivot->parent;
-    if (pivot == header->parent)
+        promoted->right->parent = _Wherenode;
+    promoted->parent = _Wherenode->parent;
+    if (_Wherenode == header->parent)
         header->parent = promoted;
-    else if (pivot == pivot->parent->right)
-        pivot->parent->right = promoted;
+    else if (_Wherenode == _Wherenode->parent->right)
+        _Wherenode->parent->right = promoted;
     else
-        pivot->parent->left = promoted;
-    promoted->right = pivot;
-    pivot->parent = promoted;
+        _Wherenode->parent->left = promoted;
+    promoted->right = _Wherenode;
+    _Wherenode->parent = promoted;
 }
 }   // namespace ns_std_Tree_Rrotate_uint64
 
@@ -5723,9 +5723,9 @@ struct PayloadHolderJ {
 };
 
 // Stores a new payload pointer in the node.
-void std_Func_class_Set_BSStringT(PayloadHolderJ* self, void* value)
+void std_Func_class_Set_BSStringT(PayloadHolderJ* self, void* _Ptr)
 {
-    self->payload = value;
+    self->payload = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSStringT
 
@@ -5753,8 +5753,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_BSEntitlement(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_BSEntitlement(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSEntitlement
 
@@ -5767,8 +5767,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_BSLegalDocument(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_BSLegalDocument(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSLegalDocument
 
@@ -5781,8 +5781,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_BSTArray_BSUserContent(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_BSTArray_BSUserContent(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSTArray_BSUserContent
 
@@ -5795,8 +5795,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_BSCreation(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_BSCreation(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSCreation
 
@@ -5809,8 +5809,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_BSUserContent(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_BSUserContent(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSUserContent
 
@@ -5823,8 +5823,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_int(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_int(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_int
 
@@ -5837,8 +5837,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_char(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_char(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_char
 
@@ -5851,8 +5851,8 @@ struct Setter {
     void* value18;
 };
 
-void std_Func_class_Set_BSBethesdaPlatform(Setter* self, void* value) {
-    self->value18 = value;
+void std_Func_class_Set_BSBethesdaPlatform(Setter* self, void* _Ptr) {
+    self->value18 = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSBethesdaPlatform
 
@@ -6296,12 +6296,12 @@ struct Allocator {
     Item* std_Wrap_alloc_allocate_BSPlatform(size_t a_count);
 };
 
-Item* Allocator::std_Wrap_alloc_allocate_BSPlatform(size_t a_count)
+Item* Allocator::std_Wrap_alloc_allocate_BSPlatform(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -6341,12 +6341,12 @@ struct Allocator {
     Item* std_allocator_allocate_BSAsyncRequestBase(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_BSAsyncRequestBase(size_t a_count)
+Item* Allocator::std_allocator_allocate_BSAsyncRequestBase(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -6386,12 +6386,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_deallocate_BSPlatform(void*, void* block)
+void std_Wrap_alloc_deallocate_BSPlatform(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_BSPlatform
 
@@ -6405,12 +6405,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSAsyncRequestBase(void*, void* block)
+void std_allocator_deallocate_BSAsyncRequestBase(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_BSAsyncRequestBase
 
@@ -6485,9 +6485,9 @@ struct Tree
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(TreeIterator first, TreeIterator last)
+TreeIterator Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(TreeIterator _First, TreeIterator _Last)
 {
-    if (first.node == head->left && last.node == head)
+    if (_First.node == head->left && _Last.node == head)
     {
         std_Tree_Erase_uint64(head->parent);
         head->parent = head;
@@ -6496,9 +6496,9 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatfo
         count = 0;
         return TreeIterator(head->left);
     }
-    while (first != last)
-        std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(first++);
-    return first;
+    while (_First != _Last)
+        std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(_First++);
+    return _First;
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform
 

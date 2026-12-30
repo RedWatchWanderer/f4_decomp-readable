@@ -35,10 +35,10 @@ struct MovementMessageSetStaticPath
 
 extern void* MovementMessageSetStaticPath_vftable[];
 
-MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(MovementMessageSetStaticPath* apThis, bool auiArg1)
+MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(MovementMessageSetStaticPath* apThis, bool abStaticPath)
 {
 	apThis->uiRefCount = 0;
-	apThis->bStaticPath = (unsigned char)auiArg1;
+	apThis->bStaticPath = (unsigned char)abStaticPath;
 	apThis->pVtable = MovementMessageSetStaticPath_vftable;
 	return apThis;
 }
@@ -135,9 +135,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable); the function's name is not known. Hands the message's
 // path (at +0x10) to the receiver it is given (the receiver's eleventh virtual function).
-void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead& receiver)
+void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead& arStream)
 {
-    receiver.Receive(reinterpret_cast<char*>(object) + 0x10);
+    arStream.Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessageSetStaticPath_Read
 
@@ -284,19 +284,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageSetStaticPath(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessageSetStaticPath(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageSetStaticPath;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageSetStaticPath;

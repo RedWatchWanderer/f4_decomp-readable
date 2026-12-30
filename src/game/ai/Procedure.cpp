@@ -9,9 +9,9 @@
 extern const int8_t ProcedureCount[]; // a per-kind table (52 entries)
 
 // Reasoned: the table entry for a kind, or -1 out of range.
-int32_t Procedure::GetProcedureCount(int32_t kind)
+int32_t Procedure::GetProcedureCount(int32_t aetype)
 {
-    if ((uint32_t)kind <= 0x33)
-        return ProcedureCount[kind];
+    if ((uint32_t)aetype <= 0x33)
+        return ProcedureCount[aetype];
     return -1;
 }

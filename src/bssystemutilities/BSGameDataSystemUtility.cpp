@@ -293,7 +293,7 @@ extern unsigned char CCFileNamesA_iSize[];
 void BSFixedString_ctor_char(__int64, __int64);
 void BSFixedString_dtor(__int64, __int64, __int64);
 
-int BSGameDataSystemUtility_IsCCFile(__int64 filename)
+int BSGameDataSystemUtility_IsCCFile(__int64 apFilename)
 {
     unsigned char found;
     __int64 arg;
@@ -307,7 +307,7 @@ int BSGameDataSystemUtility_IsCCFile(__int64 filename)
     __int64 search;
     __int64 shift;
     found = (unsigned char)((unsigned char)0);
-    arg = (__int64)(filename);
+    arg = (__int64)(apFilename);
     target = (__int64)&search;
     if (arg != (__int64)0) {
         if (*(unsigned char*)arg != found) {
@@ -354,12 +354,12 @@ const char* BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
 #else
 unsigned int BSFixedString_QString(unsigned __int64);
 
-unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
+unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int aIndex)
 #endif
 {
-	if ((unsigned int)auiArg0 < CCFileNamesA_iSize)
+	if ((unsigned int)aIndex < CCFileNamesA_iSize)
 	{
-	return BSFixedString_QString(CCFileNamesA + ((unsigned __int64)((unsigned int)auiArg0) * 8));
+	return BSFixedString_QString(CCFileNamesA + ((unsigned __int64)((unsigned int)aIndex) * 8));
 
 	}
 	return 0;
@@ -370,14 +370,14 @@ unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
 namespace ns_BSGameDataSystemUtility_IsDLCMasterFile {
 extern "C" const char* pDLCMasterFileNamesA[7];
 
-bool BSGameDataSystemUtility_IsDLCMasterFile(const char* name) {    int found = -1;
+bool BSGameDataSystemUtility_IsDLCMasterFile(const char* apESMname) {    int found = -1;
     uint32_t i = 0;
     do {
         if (i >= 7) {
             break;
         }
         const char* entry = pDLCMasterFileNamesA[i];
-        if (_stricmp(entry, name) == 0) {
+        if (_stricmp(entry, apESMname) == 0) {
             found = i;
         }
         ++i;
@@ -392,9 +392,9 @@ bool BSGameDataSystemUtility_IsDLCMasterFile(void* object);
 bool BSGameDataSystemUtility_IsCCFile(void* object);
 
 // True when either check holds.
-bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(void* object)
+bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(void* apFilename)
 {
-    return BSGameDataSystemUtility_IsDLCMasterFile(object) || BSGameDataSystemUtility_IsCCFile(object);
+    return BSGameDataSystemUtility_IsDLCMasterFile(apFilename) || BSGameDataSystemUtility_IsCCFile(apFilename);
 }
 }   // namespace ns_BSGameDataSystemUtility_IsDLCMasterOrCCFile
 
@@ -678,10 +678,10 @@ namespace ns_GetIndexForDLCFilename {
 extern const char* pDLCMasterFileNamesA[];
 extern int (*imp_stricmp)(const char*, const char*);
 
-int GetIndexForDLCFilename(const char* name)
+int GetIndexForDLCFilename(const char* apFilename)
 {
     int result = -1;
-    const char* target = name;
+    const char* target = apFilename;
     const char** table = pDLCMasterFileNamesA;
     uint32_t index = 0;
     do

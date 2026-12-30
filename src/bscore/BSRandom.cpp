@@ -45,11 +45,11 @@ extern float Float01Dist;
 extern float real_2f800000;
 extern uint32_t std_mersenne_twister_operator_call(char* generator);
 
-uint32_t BSRandom_UnsignedInt_uint(uint32_t count)
+uint32_t BSRandom_UnsignedInt_uint(uint32_t aMax)
 {
-    if (count <= 1)
+    if (aMax <= 1)
         return 0;
-    float f = ((Float01Dist_Par_Max - Float01Dist) * ((float)(uint64_t)std_mersenne_twister_operator_call(&Generator_2) * real_2f800000) + Float01Dist) * (float)(uint64_t)count;
+    float f = ((Float01Dist_Par_Max - Float01Dist) * ((float)(uint64_t)std_mersenne_twister_operator_call(&Generator_2) * real_2f800000) + Float01Dist) * (float)(uint64_t)aMax;
     return (uint32_t)(int64_t)f;
 }
 }   // namespace ns_BSRandom_UnsignedInt_uint
@@ -75,13 +75,13 @@ extern float Float01Dist_Par_Max;
 extern float real_2f800000;
 uint32_t std_mersenne_twister_operator_call(void* generator);
 
-int BSRandom_UnsignedInt_uint_2(unsigned int low, unsigned int high)
+int BSRandom_UnsignedInt_uint_2(unsigned int aMin, unsigned int aMax)
 {
-    if (high == 0)
+    if (aMax == 0)
         return 0;
-    uint32_t range = high - low;
+    uint32_t range = aMax - aMin;
     float scale = (float)(std_mersenne_twister_operator_call(&Generator_2)) * real_2f800000 * (Float01Dist_Par_Max - Float01Dist) + Float01Dist;
-    return (int)(int64_t)(scale * (float)range) + low;
+    return (int)(int64_t)(scale * (float)range) + aMin;
 }
 }   // namespace ns_BSRandom_UnsignedInt_uint_2
 
@@ -110,12 +110,12 @@ extern float real_2f800000;
 unsigned int std_mersenne_twister_operator_call(void* state);
 }
 
-int BSRandom_Int_2(int a, int b)
+int BSRandom_Int_2(int aMin, int aMax)
 {
     int64_t r = std_mersenne_twister_operator_call(Generator_2);
     float f = (float)r * real_2f800000;
     f = f * (Float01Dist_Par_Max - Float01Dist) + Float01Dist;
-    return a + (int)(f * (float)(b - a));
+    return aMin + (int)(f * (float)(aMax - aMin));
 }
 }   // namespace ns_BSRandom_Int_2
 
@@ -244,9 +244,9 @@ struct Range
 };
 
 // Interpolates across the range by the source's value scaled by real_2f800000.
-float Range::std_uniform_real_float_operator_call(void* source) const
+float Range::std_uniform_real_float_operator_call(void* _Eng) const
 {
-    float t = (float)std_mersenne_twister_operator_call(source) * real_2f800000;
+    float t = (float)std_mersenne_twister_operator_call(_Eng) * real_2f800000;
     return (max - min) * t + min;
 }
 }   // namespace ns_std_uniform_real_float_operator_call
@@ -263,11 +263,11 @@ struct FloatRange {
 
 uint32_t std_mersenne_twister_operator_call(RandomState* state);
 
-float std_uniform_real_Eval(RandomSampler*, RandomState* state, const FloatRange* range)
+float std_uniform_real_Eval(RandomSampler*, RandomState* _Eng, const FloatRange* _Par0)
 {
-    const uint32_t draw = std_mersenne_twister_operator_call(state);
+    const uint32_t draw = std_mersenne_twister_operator_call(_Eng);
     const float fraction = static_cast<float>(draw) * (1.0f / 4294967296.0f);
-    return (range->maximum - range->minimum) * fraction + range->minimum;
+    return (_Par0->maximum - _Par0->minimum) * fraction + _Par0->minimum;
 }
 }   // namespace ns_std_uniform_real_Eval
 
@@ -282,11 +282,11 @@ extern "C" float real_4f800000;
 extern "C" int std_mersenne_twister_operator_call(Timeline* self);
 
 // Fraction of the animation remaining at the given moment.
-float std_Nrand(Timeline* self, uint32_t index, float offset)
+float std_Nrand(Timeline* _Eng, uint32_t _Emin, float _Inc)
 {
-    int32_t total = std_mersenne_twister_operator_call(self);
-    uint32_t remaining = (uint32_t)total - index;
-    return (float)remaining / ((real_4f800000 - (float)index) + offset);
+    int32_t total = std_mersenne_twister_operator_call(_Eng);
+    uint32_t remaining = (uint32_t)total - _Emin;
+    return (float)remaining / ((real_4f800000 - (float)_Emin) + _Inc);
 }
 }   // namespace ns_std_Nrand
 
@@ -410,16 +410,16 @@ struct DataBlock
     uint32_t values[0x26f];
 };
 
-void std_mersenne_twister_seed(DataBlock* block, uint32_t seed, uint32_t multiplier)
+void std_mersenne_twister_seed(DataBlock* block, uint32_t _X0, uint32_t _Fx)
 {
-    block->seed = seed;
+    block->seed = _X0;
     uint32_t offset = 1;
     uint32_t* current = block->values;
     for (uint64_t remaining = 0x26f; remaining != 0; --remaining)
     {
-        seed ^= seed >> 0x1e;
-        seed = seed * multiplier + offset++;
-        *current = seed;
+        _X0 ^= _X0 >> 0x1e;
+        _X0 = _X0 * _Fx + offset++;
+        *current = _X0;
         ++current;
     }
     block->count = 0x270;

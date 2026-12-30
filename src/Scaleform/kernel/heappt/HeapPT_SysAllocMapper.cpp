@@ -270,13 +270,13 @@ struct SysAllocMapper
 uint64_t Scaleform_SysAllocMapper_freeMem(SysAllocMapper* table, void* arg, uint64_t size, uint64_t alignment);
 void Scaleform_SysAllocMapper_releaseSegment(SysAllocMapper* table, uint64_t index);
 
-bool Scaleform_SysAllocMapper_Free(SysAllocMapper* table, void* arg, uint64_t size, uint64_t alignment)
+bool Scaleform_SysAllocMapper_Free(SysAllocMapper* table, void* ptr, uint64_t size, uint64_t alignment)
 {
     if (alignment < table->minAlignment)
         alignment = table->minAlignment;
 
     uint64_t rounded = (size - 1 + alignment) & ~(alignment - 1);
-    uint64_t index = Scaleform_SysAllocMapper_freeMem(table, arg, rounded, alignment);
+    uint64_t index = Scaleform_SysAllocMapper_freeMem(table, ptr, rounded, alignment);
 
     if (table->entries[index].unk00 == 0)
         Scaleform_SysAllocMapper_releaseSegment(table, index);

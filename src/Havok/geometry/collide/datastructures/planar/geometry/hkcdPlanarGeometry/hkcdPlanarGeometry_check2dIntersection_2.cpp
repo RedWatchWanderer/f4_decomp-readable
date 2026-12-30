@@ -169,18 +169,18 @@ public:
 //
 //	Returns true if the two coplanar polygons intersect
 
-bool hkcdPlanarGeometry::check2dIntersection(const hkcdPlanarGeometry& geomA, const PolygonId& polygonIdA, const hkcdPlanarGeometry& geomB, const PolygonId& polygonIdB)
+bool hkcdPlanarGeometry::check2dIntersection(const hkcdPlanarGeometry& geom1, const PolygonId& polygonId1, const hkcdPlanarGeometry& geom2, const PolygonId& polygonId2)
 {
-	const PlanesCollection* planeCollection = geomA.getPlanesCollection();
+	const PlanesCollection* planeCollection = geom1.getPlanesCollection();
 	OrientationCache* orientationCache		= planeCollection->getOrientationCache();
 
 	// Check if a separating plane can be found for the two polygons
 	int numBounds[2];
 	const Polygon* poly[2];
-	numBounds[0]					= geomA.getNumBoundaryPlanes(polygonIdA);
-	poly[0]							= &(geomA.getPolygon(polygonIdA));
-	numBounds[1]					= geomB.getNumBoundaryPlanes(polygonIdB);
-	poly[1]							= &(geomB.getPolygon(polygonIdB));
+	numBounds[0]					= geom1.getNumBoundaryPlanes(polygonId1);
+	poly[0]							= &(geom1.getPolygon(polygonId1));
+	numBounds[1]					= geom2.getNumBoundaryPlanes(polygonId2);
+	poly[1]							= &(geom2.getPolygon(polygonId2));
 	bool foundBehind[2]				= { false, false };
 	bool foundInFrontOf[2]			= { false, false };
 	bool foundOnPlane[2]			= { false, false };

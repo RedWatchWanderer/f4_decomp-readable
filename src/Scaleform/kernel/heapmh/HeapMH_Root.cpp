@@ -93,8 +93,8 @@ public:
     void* unk48;
 };
 
-RootMH* RootMH::Scaleform_HeapMH_RootMH_ctor(void* owningHeap) {
-    heap = owningHeap;
+RootMH* RootMH::Scaleform_HeapMH_RootMH_ctor(void* sysAlloc) {
+    heap = sysAlloc;
     lock.Scaleform_Lock_ctor(0);
     root.Clear();
     count = 0;
@@ -182,7 +182,7 @@ typedef struct PageMH {
 
 typedef struct { PageMH* p; } PageRef;
 
-PageMH* RootMH::AllocPage(MemoryHeapMH* pHead) {
+PageMH* RootMH::AllocPage(MemoryHeapMH* heap) {
     if (FreePages.IsEmpty()) {
         if (!allocPagePool())
             return 0;
@@ -197,7 +197,7 @@ PageMH* RootMH::AllocPage(MemoryHeapMH* pHead) {
     }
     ((PageMH*)pr.p->pNext)->pPrev = pr.p->pPrev;
     ((PageMH*)pr.p->pPrev)->pNext = pr.p->pNext;
-    pr.p->pHeap = pHead;
+    pr.p->pHeap = heap;
     unsigned __int64 start = (unsigned __int64)pr.p->Start;
     typedef struct { unsigned __int64 pe, us, re; } A3;
     A3 a = { (start + 0xfff) & 0xfffffffffffff000ULL, (start + 0xf) & 0xfffffffffffffff0ULL, (start + 0x1000) & 0xfffffffffffffff0ULL };
@@ -351,12 +351,12 @@ public:
 
 void Scaleform_HeapMH_AllocEngineMH_FreeAll(unsigned __int64);
 
-void RootMH::DestroyHeap(MemoryHeapMH* apArg1)
+void RootMH::DestroyHeap(MemoryHeapMH* heap)
 {
-	unsigned __int64 u182 = apArg1->SelfSize;
-	Scaleform_HeapMH_AllocEngineMH_FreeAll(apArg1->pEngine);
-	apArg1->V0(0);
-	p0->V4(apArg1, u182, 8);
+	unsigned __int64 u182 = heap->SelfSize;
+	Scaleform_HeapMH_AllocEngineMH_FreeAll(heap->pEngine);
+	heap->V0(0);
+	p0->V4(heap, u182, 8);
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap
 
@@ -634,11 +634,11 @@ struct RootMH
 
 // Builds a block handle (block index above bit 7, pool index in the low seven
 // bits) for a block address, or returns 0xFFFFFFFF when no pool holds it.
-uint32_t RootMH::Scaleform_HeapMH_RootMH_GetPageIndex(const PageMH* block) const
+uint32_t RootMH::Scaleform_HeapMH_RootMH_GetPageIndex(const PageMH* page) const
 {
     for (uint32_t pool = 0; pool < poolCount; ++pool) {
         const BlockPool& entry = Scaleform_HeapMH_GlobalPageTableMH[pool];
-        uint64_t index = static_cast<uint64_t>(block - entry.blocks);
+        uint64_t index = static_cast<uint64_t>(page - entry.blocks);
         if (index <= entry.indexMask)
             return static_cast<uint32_t>((index << 7) | pool);
     }
@@ -671,16 +671,16 @@ struct ListNode {
     ListNode* prev;
 };
 
-void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(ListNode* node, ListNode* other)
+void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(ListNode* node, ListNode* p)
 {
     ListNode* next = node->next;
 
-    other->prev = node;
-    other->next = next;
+    p->prev = node;
+    p->next = next;
 
     next = node->next;
-    next->prev = other;
-    node->next = other;
+    next->prev = p;
+    node->next = p;
 }
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack
 

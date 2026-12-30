@@ -172,13 +172,13 @@ struct ID
 	uint32_t uiDir;  // 08
 };
 
-ID* ID::BSResource_ID_ctor_char_BSResourceID_2(const char* a_path, const char* a_keyText)
+ID* ID::BSResource_ID_ctor_char_BSResourceID_2(const char* apDir, const char* apFile)
 {
 	m_key.uiFile = 0;
 	m_key.uiExt = 0;
 	uiDir = 0;
-	if (a_path) {
-		const char* scan = a_path;
+	if (apDir) {
+		const char* scan = apDir;
 		int last = 0;
 		int c = *scan;
 		while (c) {
@@ -187,11 +187,11 @@ ID* ID::BSResource_ID_ctor_char_BSResourceID_2(const char* a_path, const char* a
 			c = *scan;
 		}
 		bool separator = last == '\\' || last == '/';
-		BSCRC32_GenerateCRC_char_uint64(&uiDir, a_path, static_cast<uint32_t>((separator ? ((scan - 1 == a_path) ? scan : scan - 1) : scan) - a_path), BSTSingletonImplicit_BSResource_RemapTable_QInstance(), 0);
+		BSCRC32_GenerateCRC_char_uint64(&uiDir, apDir, static_cast<uint32_t>((separator ? ((scan - 1 == apDir) ? scan : scan - 1) : scan) - apDir), BSTSingletonImplicit_BSResource_RemapTable_QInstance(), 0);
 	}
-	if (a_keyText) {
+	if (apFile) {
 		FileID key;
-		const FileID& result = *BSResource_FileID_ctor_char(&key, a_keyText);
+		const FileID& result = *BSResource_FileID_ctor_char(&key, apFile);
 		m_key.uiFile = result.uiFile;
 		m_key.uiExt = result.uiExt;
 	}

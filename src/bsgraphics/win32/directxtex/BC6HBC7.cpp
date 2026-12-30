@@ -702,40 +702,40 @@ extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
 float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder*, const BC6HEncodeParams*, const BC6HIntegerColor*,
                     size_t, const BC6HEndpointPair&) throw();
 
-float DirectX_D3DX_BC6H_PerturbOne(const BC6HEncoder* encoder, const BC6HEncodeParams* parameters,
-                    const BC6HIntegerColor* pixels, size_t pixelCount, uint8_t channel,
-                    const BC6HEndpointPair& original, BC6HEndpointPair& result,
-                    float originalError, int endpoint) throw()
+float DirectX_D3DX_BC6H_PerturbOne(const BC6HEncoder* encoder, const BC6HEncodeParams* pEP,
+                    const BC6HIntegerColor* aColors, size_t np, uint8_t ch,
+                    const BC6HEndpointPair& oldEndPts, BC6HEndpointPair& newEndPts,
+                    float fOldErr, int do_b) throw()
 {
     uint8_t precision;
-    switch (channel) {
-    case 0: precision = DirectX_D3DX_BC6H_ms_aInfo[parameters->mode].colorPrecisions[0][0][0]; break;
-    case 1: precision = DirectX_D3DX_BC6H_ms_aInfo[parameters->mode].colorPrecisions[0][0][1]; break;
-    case 2: precision = DirectX_D3DX_BC6H_ms_aInfo[parameters->mode].colorPrecisions[0][0][2]; break;
+    switch (ch) {
+    case 0: precision = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].colorPrecisions[0][0][0]; break;
+    case 1: precision = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].colorPrecisions[0][0][1]; break;
+    case 2: precision = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].colorPrecisions[0][0][2]; break;
     default:
-        result = original;
+        newEndPts = oldEndPts;
         return FLT_MAX;
     }
-    result = original;
-    BC6HEndpointPair candidate(original);
+    newEndPts = oldEndPts;
+    BC6HEndpointPair tmpEndPts(oldEndPts);
     int bestStep = 0;
-    float minimumError = originalError;
+    float minimumError = fOldErr;
 
     for (int step = 1 << (precision - 1); step; step >>= 1) {
         bool improved = false;
         for (int sign = -1; sign <= 1; sign += 2) {
-            if (endpoint == 0) {
-                candidate.a.channels[channel] = result.a.channels[channel] + sign * step;
-                if (candidate.a.channels[channel] < 0 ||
-                    candidate.a.channels[channel] >= (1 << precision))
+            if (do_b == 0) {
+                tmpEndPts.a.channels[ch] = newEndPts.a.channels[ch] + sign * step;
+                if (tmpEndPts.a.channels[ch] < 0 ||
+                    tmpEndPts.a.channels[ch] >= (1 << precision))
                     continue;
             } else {
-                candidate.b.channels[channel] = result.b.channels[channel] + sign * step;
-                if (candidate.b.channels[channel] < 0 ||
-                    candidate.b.channels[channel] >= (1 << precision))
+                tmpEndPts.b.channels[ch] = newEndPts.b.channels[ch] + sign * step;
+                if (tmpEndPts.b.channels[ch] < 0 ||
+                    tmpEndPts.b.channels[ch] >= (1 << precision))
                     continue;
             }
-            const float error = DirectX_D3DX_BC6H_MapColorsQuantized(encoder, parameters, pixels, pixelCount, candidate);
+            const float error = DirectX_D3DX_BC6H_MapColorsQuantized(encoder, pEP, aColors, np, tmpEndPts);
             if (!(error >= minimumError)) {
                 improved = true;
                 minimumError = error;
@@ -743,10 +743,10 @@ float DirectX_D3DX_BC6H_PerturbOne(const BC6HEncoder* encoder, const BC6HEncodeP
             }
         }
         if (improved) {
-            if (endpoint == 0)
-                result.a.channels[channel] += bestStep;
+            if (do_b == 0)
+                newEndPts.a.channels[ch] += bestStep;
             else
-                result.b.channels[channel] += bestStep;
+                newEndPts.b.channels[ch] += bestStep;
         }
     }
     return minimumError;
@@ -871,18 +871,18 @@ static inline int Quantize(int value, int precision, bool signedFormat)
     return result;
 }
 
-void DirectX_D3DX_BC6H_QuantizeEndPts(const BC6HEncoder*, const BC6HParams* params, BC6HEndpoints* output) throw()
+void DirectX_D3DX_BC6H_QuantizeEndPts(const BC6HEncoder*, const BC6HParams* pEP, BC6HEndpoints* aQntEndPts) throw()
 {
-    const BC6HEndpoints* endpoints = params->unquantized[params->shape];
-    const uint8_t* precision = DirectX_D3DX_BC6H_ms_aInfo[params->mode].channelPrecision[0][0];
-    const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[params->mode].partitions;
+    const BC6HEndpoints* endpoints = pEP->unquantized[pEP->shape];
+    const uint8_t* precision = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].channelPrecision[0][0];
+    const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].partitions;
     for (size_t i = 0; i <= partitions; ++i) {
-        output[i].first.red = Quantize(endpoints[i].first.red, precision[0], params->signedFormat);
-        output[i].first.green = Quantize(endpoints[i].first.green, precision[1], params->signedFormat);
-        output[i].first.blue = Quantize(endpoints[i].first.blue, precision[2], params->signedFormat);
-        output[i].second.red = Quantize(endpoints[i].second.red, precision[0], params->signedFormat);
-        output[i].second.green = Quantize(endpoints[i].second.green, precision[1], params->signedFormat);
-        output[i].second.blue = Quantize(endpoints[i].second.blue, precision[2], params->signedFormat);
+        aQntEndPts[i].first.red = Quantize(endpoints[i].first.red, precision[0], pEP->signedFormat);
+        aQntEndPts[i].first.green = Quantize(endpoints[i].first.green, precision[1], pEP->signedFormat);
+        aQntEndPts[i].first.blue = Quantize(endpoints[i].first.blue, precision[2], pEP->signedFormat);
+        aQntEndPts[i].second.red = Quantize(endpoints[i].second.red, precision[0], pEP->signedFormat);
+        aQntEndPts[i].second.green = Quantize(endpoints[i].second.green, precision[1], pEP->signedFormat);
+        aQntEndPts[i].second.blue = Quantize(endpoints[i].second.blue, precision[2], pEP->signedFormat);
     }
 }
 }   // namespace ns_DirectX_D3DX_BC6H_QuantizeEndPts
@@ -1047,37 +1047,37 @@ extern void DirectX_INTColor_Set(BC6HIntegerColor*, const BC6HHdrColor&, bool) t
 extern float DirectX_D3DX_BC6H_MapColors(const BC6HEncoder*, const BC6HEncodeParams*, size_t,
                          size_t, const size_t*) throw();
 
-float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, BC6HEncodeParams* parameters) throw()
+float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, BC6HEncodeParams* pEP) throw()
 {
-    BC6HEndpointPair* endpoints = parameters->unquantizedEndpoints[parameters->shape];
-    const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[parameters->mode].partitions;
-    size_t pixelIndices[16];
+    BC6HEndpointPair* endpoints = pEP->unquantizedEndpoints[pEP->shape];
+    const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].partitions;
+    size_t auPixIdx[16];
     float error = 0.0f;
 
     for (size_t partition = 0; partition <= partitions; ++partition) {
         size_t count = 0;
         for (size_t i = 0; i < 16; ++i) {
-            if (g_aPartitionTable[partitions][parameters->shape][i] == partition)
-                pixelIndices[count++] = i;
+            if (g_aPartitionTable[partitions][pEP->shape][i] == partition)
+                auPixIdx[count++] = i;
         }
 
         if (count == 1) {
-            const BC6HIntegerColor& pixel = parameters->pixels[pixelIndices[0]];
+            const BC6HIntegerColor& pixel = pEP->pixels[auPixIdx[0]];
             endpoints[partition].a = pixel;
             endpoints[partition].b = pixel;
             continue;
         }
         if (count == 2) {
-            endpoints[partition].a = parameters->pixels[pixelIndices[0]];
-            endpoints[partition].b = parameters->pixels[pixelIndices[1]];
+            endpoints[partition].a = pEP->pixels[auPixIdx[0]];
+            endpoints[partition].b = pEP->pixels[auPixIdx[1]];
             continue;
         }
-        BC6HHdrColor a, b;
-        DirectX_OptimizeRGB_BC6HBC7(parameters->hdrPixels, &a, &b, 4, count, pixelIndices);
-        DirectX_INTColor_Set(&endpoints[partition].a, a, parameters->isSigned);
-        DirectX_INTColor_Set(&endpoints[partition].b, b, parameters->isSigned);
+        BC6HHdrColor epA, epB;
+        DirectX_OptimizeRGB_BC6HBC7(pEP->hdrPixels, &epA, &epB, 4, count, auPixIdx);
+        DirectX_INTColor_Set(&endpoints[partition].a, epA, pEP->isSigned);
+        DirectX_INTColor_Set(&endpoints[partition].b, epB, pEP->isSigned);
         const int maxColor = 31743;
-        if (parameters->isSigned) {
+        if (pEP->isSigned) {
             endpoints[partition].a.Clamp(-maxColor, maxColor);
             endpoints[partition].b.Clamp(-maxColor, maxColor);
         } else {
@@ -1085,7 +1085,7 @@ float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, BC6HEncodeParams* p
             endpoints[partition].b.Clamp(0, maxColor);
         }
 
-        error += DirectX_D3DX_BC6H_MapColors(encoder, parameters, partition, count, pixelIndices);
+        error += DirectX_D3DX_BC6H_MapColors(encoder, pEP, partition, count, auPixIdx);
     }
     return error;
 }
@@ -1675,17 +1675,17 @@ extern const BC7ModePrecision DirectX_D3DX_BC7_ms_aInfo_0_RGBAPrecWithP_r[];
 float DirectX_D3DX_BC7_MapColors(const BC7Encoder*, const BC7EncodeParams*, const BC7Color*,
                     size_t, size_t, const BC7EndpointPair&, float) throw();
 
-float DirectX_D3DX_BC7_PerturbOne(const BC7Encoder* encoder, const BC7EncodeParams* parameters,
-                    const BC7Color* pixels, size_t pixelCount, size_t indexMode, size_t channel,
-                    const BC7EndpointPair& original, BC7EndpointPair& result,
-                    float originalError, uint8_t endpoint) throw()
+float DirectX_D3DX_BC7_PerturbOne(const BC7Encoder* encoder, const BC7EncodeParams* pEP,
+                    const BC7Color* aColors, size_t np, size_t uIndexMode, size_t channel,
+                    const BC7EndpointPair& oldEndPts, BC7EndpointPair& newEndPts,
+                    float fOldErr, uint8_t do_b) throw()
 {
-    const int precision = DirectX_D3DX_BC7_ms_aInfo_0_RGBAPrecWithP_r[parameters->mode].withParity[channel];
-    result = original;
-    BC7EndpointPair trial(result);
-    float minimumError = originalError;
-    uint8_t* const resultChannel = endpoint ? &result.b[channel] : &result.a[channel];
-    uint8_t* const trialChannel = endpoint ? &trial.b[channel] : &trial.a[channel];
+    const int precision = DirectX_D3DX_BC7_ms_aInfo_0_RGBAPrecWithP_r[pEP->mode].withParity[channel];
+    newEndPts = oldEndPts;
+    BC7EndpointPair trial(newEndPts);
+    float minimumError = fOldErr;
+    uint8_t* const resultChannel = do_b ? &newEndPts.b[channel] : &newEndPts.a[channel];
+    uint8_t* const trialChannel = do_b ? &trial.b[channel] : &trial.a[channel];
 
     for (int step = 1 << (precision - 1); step; step >>= 1) {
         bool improved = false;
@@ -1695,8 +1695,8 @@ float DirectX_D3DX_BC7_PerturbOne(const BC7Encoder* encoder, const BC7EncodePara
             if (updated < 0 || updated >= (1 << precision))
                 continue;
             *trialChannel = static_cast<uint8_t>(updated);
-            const float error = DirectX_D3DX_BC7_MapColors(encoder, parameters, pixels, pixelCount,
-                                               indexMode, trial, minimumError);
+            const float error = DirectX_D3DX_BC7_MapColors(encoder, pEP, aColors, np,
+                                               uIndexMode, trial, minimumError);
             if (!(error >= minimumError)) {
                 improved = true;
                 minimumError = error;
@@ -2385,9 +2385,9 @@ namespace ns_DirectX_D3DXDecodeBC6HU {
 namespace DirectX { class HDRColorA; class D3DX_BC6H { public: void Decode(bool, HDRColorA*) const; void Encode(bool, const HDRColorA* const); }; }
 #endif
 
-void DirectX_D3DXDecodeBC6HU(DirectX::HDRColorA* colors, const DirectX::D3DX_BC6H* block)
+void DirectX_D3DXDecodeBC6HU(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6H* pBC)
 {
-    block->Decode(false, colors);
+    pBC->Decode(false, pColor);
 }
 }   // namespace ns_DirectX_D3DXDecodeBC6HU
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
@@ -2400,9 +2400,9 @@ namespace ns_DirectX_D3DXDecodeBC6HS {
 namespace DirectX { class HDRColorA; class D3DX_BC6H { public: void Decode(bool, HDRColorA*) const; void Encode(bool, const HDRColorA* const); }; }
 #endif
 
-void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* colors, const DirectX::D3DX_BC6H* block)
+void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6H* pBC)
 {
-    block->Decode(true, colors);
+    pBC->Decode(true, pColor);
 }
 }   // namespace ns_DirectX_D3DXDecodeBC6HS
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
@@ -2431,9 +2431,9 @@ void DirectX_D3DXEncodeBC6HU(void* apArg1, void* apArg2)
 namespace ns_DirectX_D3DXEncodeBC6HS {
 namespace DirectX { class HDRColorA; class D3DX_BC6H { public: void Encode(bool, const HDRColorA* const); }; }
 
-void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* encoder, const DirectX::HDRColorA* colors)
+void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* pBC, const DirectX::HDRColorA* pColor)
 {
-    encoder->Encode(true, colors);
+    pBC->Encode(true, pColor);
 }
 }   // namespace ns_DirectX_D3DXEncodeBC6HS
 
@@ -2540,15 +2540,15 @@ struct EncodeParams {
     uint8_t unk610[0xC0];
 };
 
-extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self, void* a, bool b)
+extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self, void* aOriginal, bool bSignedFormat)
 {
     self->fBestErr = 3.402823466e38f;
-    self->bSigned = b;
+    self->bSigned = bSignedFormat;
     self->uMode = 0;
     self->uShape = 0;
-    self->aHDRPixels = a;
+    self->aHDRPixels = aOriginal;
     uint8_t* rdi = self->unk610;
-    void* rbx = a;
+    void* rbx = aOriginal;
     uint64_t ebp = 0x10;
     do {
         uint8_t r8b = self->bSigned;
@@ -2609,13 +2609,13 @@ struct Vector4
     Vector4 DirectX_HDRColorA_operator_mul_float(float factor) const;
 };
 
-Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float factor) const
+Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float f) const
 {
     Vector4 product = {
-        factor * x,
-        factor * y,
-        factor * z,
-        factor * w
+        f * x,
+        f * y,
+        f * z,
+        f * w
     };
     return product;
 }
@@ -2647,13 +2647,13 @@ struct Vector4
     Vector4 DirectX_HDRColorA_operator_add(const Vector4& right) const;
 };
 
-Vector4 Vector4::DirectX_HDRColorA_operator_add(const Vector4& right) const
+Vector4 Vector4::DirectX_HDRColorA_operator_add(const Vector4& c) const
 {
     Vector4 sum = {
-        right.x + x,
-        right.y + y,
-        right.z + z,
-        right.w + w
+        c.x + x,
+        c.y + y,
+        c.z + z,
+        c.w + w
     };
     return sum;
 }
@@ -2676,8 +2676,8 @@ Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assig
 namespace ns_DirectX_HDRColorA_operator_add_assign {
 struct Float4 { float w,x,y,z; Float4& DirectX_HDRColorA_operator_add_assign(const Float4& other); };
 // Accumulates four scalar components in place.
-Float4& Float4::DirectX_HDRColorA_operator_add_assign(const Float4& other) {
- w=other.w+w; x+=other.x; y+=other.y; z+=other.z; return *this;
+Float4& Float4::DirectX_HDRColorA_operator_add_assign(const Float4& c) {
+ w=c.w+w; x+=c.x; y+=c.y; z+=c.z; return *this;
 }
 }   // namespace ns_DirectX_HDRColorA_operator_add_assign
 
@@ -2700,11 +2700,11 @@ struct Object
 	unsigned int u8;
 };
 
-Object* DirectX_INTColor_operator_add_assign(Object* apThis, Arg1* apArg1)
+Object* DirectX_INTColor_operator_add_assign(Object* apThis, Arg1* c)
 {
-	apThis->u0 = apThis->u0 + apArg1->u0;
-	apThis->u4 = apThis->u4 + apArg1->u4;
-	apThis->u8 = apThis->u8 + apArg1->u8;
+	apThis->u0 = apThis->u0 + c->u0;
+	apThis->u4 = apThis->u4 + c->u4;
+	apThis->u8 = apThis->u8 + c->u8;
 	return apThis;
 }
 }   // namespace ns_DirectX_INTColor_operator_add_assign
@@ -2728,11 +2728,11 @@ struct Object
 	unsigned int u8;
 };
 
-Object* DirectX_INTColor_operator_sub_assign(Object* apThis, Arg1* apArg1)
+Object* DirectX_INTColor_operator_sub_assign(Object* apThis, Arg1* c)
 {
-	apThis->u0 = apThis->u0 - apArg1->u0;
-	apThis->u4 = apThis->u4 - apArg1->u4;
-	apThis->u8 = apThis->u8 - apArg1->u8;
+	apThis->u0 = apThis->u0 - c->u0;
+	apThis->u4 = apThis->u4 - c->u4;
+	apThis->u8 = apThis->u8 - c->u8;
 	return apThis;
 }
 }   // namespace ns_DirectX_INTColor_operator_sub_assign
@@ -2756,11 +2756,11 @@ struct Object
 	unsigned int u8;
 };
 
-Object* DirectX_INTColor_operator_and_assign(Object* apThis, Arg1* apArg1)
+Object* DirectX_INTColor_operator_and_assign(Object* apThis, Arg1* c)
 {
-	apThis->u0 = apThis->u0 & apArg1->u0;
-	apThis->u4 = apThis->u4 & apArg1->u4;
-	apThis->u8 = apThis->u8 & apArg1->u8;
+	apThis->u0 = apThis->u0 & c->u0;
+	apThis->u4 = apThis->u4 & c->u4;
+	apThis->u8 = apThis->u8 & c->u8;
 	return apThis;
 }
 }   // namespace ns_DirectX_INTColor_operator_and_assign
@@ -2904,15 +2904,15 @@ public:
     static LDRColorA Quantize(const LDRColorA& c, const LDRColorA& prec);
 };
 
-LDRColorA D3DX_BC7::Quantize(const LDRColorA& c, const LDRColorA& prec) {
+LDRColorA D3DX_BC7::Quantize(const LDRColorA& c, const LDRColorA& RGBAPrec) {
     LDRColorA q;
 
-    q.r = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - prec.r)) + c.r, 0xFF)) >> (8 - prec.r);
-    q.g = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - prec.g)) + c.g, 0xFF)) >> (8 - prec.g);
-    q.b = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - prec.b)) + c.b, 0xFF)) >> (8 - prec.b);
+    q.r = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - RGBAPrec.r)) + c.r, 0xFF)) >> (8 - RGBAPrec.r);
+    q.g = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - RGBAPrec.g)) + c.g, 0xFF)) >> (8 - RGBAPrec.g);
+    q.b = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - RGBAPrec.b)) + c.b, 0xFF)) >> (8 - RGBAPrec.b);
 
-    if (prec.a) {
-        q.a = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - prec.a)) + c.a, 0xFF)) >> (8 - prec.a);
+    if (RGBAPrec.a) {
+        q.a = static_cast<uint8_t>(MinVal<uint16_t>(static_cast<uint16_t>(1 << (7 - RGBAPrec.a)) + c.a, 0xFF)) >> (8 - RGBAPrec.a);
     } else {
         q.a = 0xFF;
     }

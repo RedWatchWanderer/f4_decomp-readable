@@ -35,7 +35,7 @@ struct NiPSysEmitterDeclinationCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterDeclinationCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -48,7 +48,7 @@ NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr*
 		clone->vtbl = &NiPSysEmitterDeclinationCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -91,9 +91,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c70390
-bool NiPSysEmitterDeclinationCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& pkObject)
+bool NiPSysEmitterDeclinationCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& kStream)
 {
-    return NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(pkObject);
+    return NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(kStream);
 }
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_RegisterStreamables
 
@@ -320,9 +320,9 @@ struct NiPSysEmitterDeclinationCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_GetTargetFloatValue
 
@@ -359,9 +359,9 @@ struct NiPSysEmitterDeclinationCtlr {
     void NiPSysEmitterDeclinationCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_SetTargetFloatValue
 

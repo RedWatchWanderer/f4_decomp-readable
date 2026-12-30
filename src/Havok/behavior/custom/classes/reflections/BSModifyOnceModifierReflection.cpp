@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSModifyOnceModifier(Object* apArg1)
+void cleanupLoadedObjectBSModifyOnceModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSModifyOnceModifier
 
@@ -43,9 +43,9 @@ void BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(Result* result, int flag
 // Builds the result with no flags and returns its value.
 void* getVtableBSModifyOnceModifier()
 {
-    Result result;
-    BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSModifyOnceModifier
 

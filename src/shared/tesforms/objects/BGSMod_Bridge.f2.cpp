@@ -10,9 +10,9 @@ struct Value
     float uValue_f;
 };
 
-bool BGSMod_Property_CompareEQ_float(Value* a, Value* b)
+bool BGSMod_Property_CompareEQ_float(Value* aValue, Value* apTest)
 {
-    return b->uValue_f == a->uValue_f;
+    return apTest->uValue_f == aValue->uValue_f;
 }
 }   // namespace ns_BGSMod_Property_CompareEQ_float
 
@@ -25,9 +25,9 @@ struct Value
     float uValue_f;
 };
 
-bool BGSMod_Property_CompareNE_float(Value* a, Value* b)
+bool BGSMod_Property_CompareNE_float(Value* aValue, Value* apTest)
 {
-    return b->uValue_f != a->uValue_f;
+    return apTest->uValue_f != aValue->uValue_f;
 }
 }   // namespace ns_BGSMod_Property_CompareNE_float
 

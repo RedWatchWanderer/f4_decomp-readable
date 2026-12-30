@@ -119,29 +119,29 @@ struct PlacementTable {
 };
 extern PlacementTable SyncAnimData_at_8;
 static inline PlacementTable *GetPlacementTable() { return &SyncAnimData_at_8; }
-bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(const BSFixedString &key, const SceneEventData &reference,
-                   BSFixedString &result) {
-  SceneEventData fallback;
+bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(const BSFixedString &arGraphIdentifier, const SceneEventData &arSceneData,
+                   BSFixedString &arFoundEvent) {
+  SceneEventData eventData;
   PlacementList *placements;
   SceneEventData *best = 0;
   PlacementTable *table = GetPlacementTable();
-  if (table && table->findList(key, placements)) {
+  if (table && table->findList(arGraphIdentifier, placements)) {
     PlacementList &list = *placements;
     for (PlacementIterator it = list.begin();
          it.position != list.end().position; ++it) {
       NamedPlacement &pair = *it.position;
-      if (pair.value.group == reference.group && &pair.value != &reference) {
+      if (pair.value.group == arSceneData.group && &pair.value != &arSceneData) {
         if (!best) {
           best = &pair.value;
-          result = pair.key;
+          arFoundEvent = pair.key;
         } else {
           float previousDistance =
-              best->transform.translate.distance(reference.transform.translate);
+              best->transform.translate.distance(arSceneData.transform.translate);
           float candidateDistance = pair.value.transform.translate.distance(
-              reference.transform.translate);
+              arSceneData.transform.translate);
           if (candidateDistance > previousDistance) {
             best = &pair.value;
-            result = pair.key;
+            arFoundEvent = pair.key;
           }
         }
       }

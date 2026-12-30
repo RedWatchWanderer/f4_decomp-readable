@@ -33,17 +33,17 @@ struct PathPart
 
 void FilePathUtilities_SplitPath(const char* path, PathPart& directory, PathPart& fileName);
 
-void BSResource_GetModulePath(char* buffer, uint32_t size)
+void BSResource_GetModulePath(char* apPath, uint32_t auiSize)
 {
     if (pexePath[0] == 0)
     {
-        PathPart directory;
-        PathPart fileName;
+        PathPart dir;
+        PathPart filename;
         GetModuleFileNameA(0, pexePath, 0x104);
-        FilePathUtilities_SplitPath(pexePath, directory, fileName);
-        pexePath[static_cast<size_t>(directory.GetLength()) + 1] = 0;
+        FilePathUtilities_SplitPath(pexePath, dir, filename);
+        pexePath[static_cast<size_t>(dir.GetLength()) + 1] = 0;
     }
-    strcpy_s(buffer, size, pexePath);
+    strcpy_s(apPath, auiSize, pexePath);
 }
 }   // namespace ns_BSResource_GetModulePath
 
@@ -65,9 +65,9 @@ struct Manager {
 extern Manager* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 
 // src: reasoned; copies the global manager current pointer into *result. Name unknown.
-void BSResource_GetCacheDrive(void** result)
+void BSResource_GetCacheDrive(void** arpCacheDrive)
 {
-    *result = BSTSingletonSDMBase_pinstanceS_DefaultLocationData->current;
+    *arpCacheDrive = BSTSingletonSDMBase_pinstanceS_DefaultLocationData->current;
 }
 }   // namespace ns_BSResource_GetCacheDrive
 

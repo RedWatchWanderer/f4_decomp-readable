@@ -84,12 +84,12 @@ void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFla
 namespace ns_updatePointerCharToCString {
 struct Record { unsigned char unknown[0x18]; unsigned char kind, version; };
 
-void updatePointerCharToCString(Record* self)
+void updatePointerCharToCString(Record* klassMem)
 {
-    if (self->kind == 20 && self->version == 2)
+    if (klassMem->kind == 20 && klassMem->version == 2)
     {
-        self->kind = 29;
-        self->version = 0;
+        klassMem->kind = 29;
+        klassMem->version = 0;
     };
 }
 }   // namespace ns_updatePointerCharToCString

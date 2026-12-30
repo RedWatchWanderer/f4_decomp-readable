@@ -84,61 +84,61 @@ struct ScopedMemoryCategory {
 };
 
 // src: The subrecord tags and TESFile operations identify the form chunk loader.
-bool LoadFormChunks(ChunkedForm* form, TESFile* file)
+bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
 {
-    TESForm_LoadForm(form, file);
-    int tag = TESFile_GetTESChunk(file);
+    TESForm_LoadForm(form, apFile);
+    int tag = TESFile_GetTESChunk(apFile);
     if (tag != 0) {
         do {
             switch (tag) {
             case 'DNBO':
-                form->LoadBounds(file);
+                form->LoadBounds(apFile);
                 break;
             case 'DIDE': {
                 ScopedMemoryCategory scope(0x62);
-                EditorIDBuffer buffer(file->chunkSize);
+                EditorIDBuffer buffer(apFile->chunkSize);
                 const char* const value = buffer.data;
-                TESFile_GetChunkData_uint(file, buffer.data, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, buffer.data, apFile->chunkSize);
                 form->SetEditorID(value);
                 break;
             }
             case 'DAMV':
-                TESForm_LoadVMData(form, file);
+                TESForm_LoadVMData(form, apFile);
                 break;
             case 'CTIC':
-                TESCondition_LoadCompact(&form->conditions, file);
+                TESCondition_LoadCompact(&form->conditions, apFile);
                 break;
             case 'MAND':
-                TESFile_GetChunkData_uint(file, &form->dnam, sizeof(form->dnam));
+                TESFile_GetChunkData_uint(apFile, &form->dnam, sizeof(form->dnam));
                 break;
             case 'MANP': {
                 unsigned id = 0;
-                TESFile_GetChunkData_uint(file, &id, sizeof(id));
+                TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
                 form->pnam = id;
                 break;
             }
             case 'MANS': {
                 unsigned id = 0;
-                TESFile_GetChunkData_uint(file, &id, sizeof(id));
+                TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
                 form->snam = id;
                 break;
             }
             case 'MANX':
-                TESFile_GetChunkData_uint(file, &form->xnam, sizeof(form->xnam));
+                TESFile_GetChunkData_uint(apFile, &form->xnam, sizeof(form->xnam));
                 break;
             case 'LMBO':
             case 'ETBO':
             case 'TLBO': {
                 void* objectTemplate = form->FindTemplate();
                 if (objectTemplate != nullptr)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
                 break;
             }
             case 'PCTS':
-                TESForm_LoadSoundTagComponent(form, file);
+                TESForm_LoadSoundTagComponent(form, apFile);
                 break;
             case 'NRTP':
-                form->LoadPattern(file);
+                form->LoadPattern(apFile);
                 break;
             case 'MANH':
             case 'MANE':
@@ -146,7 +146,7 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* file)
             case 'MANQ':
                 return true;
             }
-        } while (file->NextChunk() && (tag = TESFile_GetTESChunk(file)) != 0);
+        } while (apFile->NextChunk() && (tag = TESFile_GetTESChunk(apFile)) != 0);
         return true;
     }
     return true;

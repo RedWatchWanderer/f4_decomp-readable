@@ -229,12 +229,12 @@ struct hknpModifierManager {
 };
 
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
-void hknpModifierManager::setSolver(int i, hknpConstraintSolver* value)
+void hknpModifierManager::setSolver(int solverType, hknpConstraintSolver* solver)
 {
-    if (i >= 8) {
+    if (solverType >= 8) {
         __debugbreak();
     }
-    slots[i] = value;
+    slots[solverType] = solver;
 }
 }   // namespace ns_hknpModifierManager_setSolver
 
@@ -248,12 +248,12 @@ struct hknpModifierManager {
 };
 
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
-void hknpModifierManager::setCollisionDetector(int i, hknpCollisionDetector* value)
+void hknpModifierManager::setCollisionDetector(int collisionType, hknpCollisionDetector* detector)
 {
-    if (i >= 8) {
+    if (collisionType >= 8) {
         __debugbreak();
     }
-    slots[i] = value;
+    slots[collisionType] = detector;
 }
 }   // namespace ns_hknpModifierManager_setCollisionDetector
 
@@ -284,9 +284,9 @@ struct HavokReferenceOwner {
 };
 
 // src: reasoned name (replaces the held object)
-void HavokReferenceOwner::SetReference(hkReferencedObject* pointer)
+void HavokReferenceOwner::SetReference(hkReferencedObject* collisionFilter)
 {
-    object = pointer;
+    object = collisionFilter;
 }
 }   // namespace ns_hknpModifierManager_setCollisionFilter
 

@@ -143,12 +143,12 @@ public:
 // src: PC_PDB_2019 0x14140b0e0
 TESObjectREFR *mem_ObjectReference_PlaceAtMe(
     BSScript::IVirtualMachine *apVM, unsigned auiStackID,
-    RefrOrInventoryObj *apSelf, TESForm *object, unsigned count,
-    bool forcePersist, bool initiallyDisable, bool transient) {
+    RefrOrInventoryObj *apSelf, TESForm *object, unsigned arg2,
+    bool arg3, bool arg4, bool arg5) {
   TESObjectREFR *result = 0;
   if (!object) {
     apVM->PostError("Cannot place a None object", auiStackID);
-  } else if (count) {
+  } else if (arg2) {
     ObjectRefHandle handle;
     handle.iBits = BSUntypedPointerHandle_21_5_hNull;
     NiPointer<TESObjectREFR> spplaceatref(handle);
@@ -167,8 +167,8 @@ TESObjectREFR *mem_ObjectReference_PlaceAtMe(
     TESObjectREFR *place = spplaceatref.m_pObject;
     TESObjectCELL *cell = place->pParentCell;
     result = GameScript_PlaceAtMeHelper(place->data.Location, place->data.Angle, cell,
-                           TESObjectREFR_GetWorldSpace(place), *object, count, level,
-                           forcePersist, initiallyDisable, transient, 0);
+                           TESObjectREFR_GetWorldSpace(place), *object, arg2, level,
+                           arg3, arg4, arg5, 0);
   }
   return result;
 }

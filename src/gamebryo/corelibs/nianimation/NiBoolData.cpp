@@ -162,13 +162,13 @@ extern "C" {
     void NiObject_SaveBinary(NiBoolData*, Archive*);
 }
 
-void NiBoolData_SaveBinary(NiBoolData* record, Archive* archive)
+void NiBoolData_SaveBinary(NiBoolData* record, Archive* kStream)
 {
-    NiObject_SaveBinary(record, archive);
-    archive->ReadUInt32(&record->buffer.count);
+    NiObject_SaveBinary(record, kStream);
+    kStream->ReadUInt32(&record->buffer.count);
     if (record->buffer.count > 0) {
-        archive->ReadUInt32(&record->buffer.type);
-        NiAnimationKey_ms_saves_30[record->buffer.type](archive, record->buffer.entries, record->buffer.count);
+        kStream->ReadUInt32(&record->buffer.type);
+        NiAnimationKey_ms_saves_30[record->buffer.type](kStream, record->buffer.entries, record->buffer.count);
     }
 }
 }   // namespace ns_NiBoolData_SaveBinary
@@ -188,21 +188,21 @@ struct NiFloatData {
     bool Equals(NiFloatData* other);
 };
 // src: New Vegas NiFloatData equality twin.
-bool NiFloatData::Equals(NiFloatData* other)
+bool NiFloatData::Equals(NiFloatData* pkObject)
 {
-    if (!NiObject_IsEqual(other))
+    if (!NiObject_IsEqual(pkObject))
     {
         return false;
     }
-    if (m_uiNumKeys != other->m_uiNumKeys)
+    if (m_uiNumKeys != pkObject->m_uiNumKeys)
     {
         return false;
     }
-    if (m_eRequestType != other->m_eRequestType)
+    if (m_eRequestType != pkObject->m_eRequestType)
     {
         return false;
     }
-    if (m_ucKeyDataSize != other->m_ucKeyDataSize)
+    if (m_ucKeyDataSize != pkObject->m_ucKeyDataSize)
     {
         return false;
     }
@@ -212,7 +212,7 @@ bool NiFloatData::Equals(NiFloatData* other)
     {
         do
         {
-            void* a = (char*)other->m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
+            void* a = (char*)pkObject->m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
             void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
             if (!cmp(n, a))
             {
@@ -281,7 +281,7 @@ NiBoolData* NiBoolData_CreateObject()
 
 // @f4 0x141c33890
 namespace ns_NiBoolData_ReplaceAnim {
-typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct NiBoolData{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void NiBoolData::NiBoolData_ReplaceAnim(void* input,unsigned n,int t){if(keys)NiAnimationKey_ms_deletes_30[type](keys);if(input&&n){unsigned char s=NiAnimationKey_ms_keysizes_30[t];stride=s;count=n;keys=input;type=t;}else{count=0;keys=0;type=0;stride=0;}}
+typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct NiBoolData{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void NiBoolData::NiBoolData_ReplaceAnim(void* pkKeys,unsigned uiNumKeys,int eType){if(keys)NiAnimationKey_ms_deletes_30[type](keys);if(pkKeys&&uiNumKeys){unsigned char s=NiAnimationKey_ms_keysizes_30[eType];stride=s;count=uiNumKeys;keys=pkKeys;type=eType;}else{count=0;keys=0;type=0;stride=0;}}
 }   // namespace ns_NiBoolData_ReplaceAnim
 
 // @f4 0x141c33960
@@ -351,15 +351,15 @@ extern "C" void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
+void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
 {
-    Object* tmp;
-    int tmp2;
-    void* tmp3;
-    (&tmp)[0] = 0;
-    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
-    Object4* value8 = (Object4*)tmp;
-    if (tmp != 0)
+    Object* spDeepCopy;
+    int uiNewNumKeys;
+    void* pkNewKeys;
+    (&spDeepCopy)[0] = 0;
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    Object4* value8 = (Object4*)spDeepCopy;
+    if (spDeepCopy != 0)
     {
         _InterlockedIncrement((long*)&value8->m8);
     }
@@ -368,10 +368,10 @@ void NiBoolData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
         int value2 = m10;
         void* value3 = m18;
         int value4 = m20;
-        (&tmp3)[0] = 0;
-        (&tmp2)[0] = 0;
-        NiAnimationKey_CopySequence(5, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiBoolData_ReplaceAnim(value8, tmp3, tmp2, m20);
+        (&pkNewKeys)[0] = 0;
+        (&uiNewNumKeys)[0] = 0;
+        NiAnimationKey_CopySequence(5, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m20);
     }
     if (apArg4->m0 != (void*)value8)
     {
@@ -399,7 +399,7 @@ void NiBoolData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
             value8->vf1();
         }
     }
-    Object* value12 = tmp;
+    Object* value12 = spDeepCopy;
     if (value12 != 0)
     {
         if (_InterlockedDecrement((long*)&value12->m8) == 0)
@@ -557,10 +557,10 @@ struct Object {
     void NiPointer_NiBoolData_Release(NiBoolData* a_object);
 };
 
-void Object::NiPointer_NiBoolData_Release(NiBoolData* a_object)
+void Object::NiPointer_NiBoolData_Release(NiBoolData* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiBoolData_Release

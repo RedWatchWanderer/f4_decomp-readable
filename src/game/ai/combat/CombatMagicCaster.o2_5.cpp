@@ -100,9 +100,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster
 
@@ -115,9 +115,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2
 
@@ -520,13 +520,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatMagicEffectData(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_CombatMagicEffectData(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator
@@ -708,11 +708,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
 {
     float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore
 
@@ -960,11 +960,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
 {
     float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore
 
@@ -1212,11 +1212,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
 {
     float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore
 
@@ -1464,11 +1464,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
 {
     float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore
 

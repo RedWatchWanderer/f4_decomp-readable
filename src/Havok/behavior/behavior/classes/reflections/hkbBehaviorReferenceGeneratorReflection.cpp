@@ -11,10 +11,10 @@ namespace ns_finishLoadedObjecthkbBehaviorReferenceGenerator {
 
 void hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbBehaviorReferenceGenerator(void* apThis)
+void finishLoadedObjecthkbBehaviorReferenceGenerator(void* p)
 {
-	if (apThis)
-		hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbBehaviorReferenceGenerator
 
@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorReferenceGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorReferenceGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorReferenceGenerator
 
@@ -44,9 +44,9 @@ void hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(void*, int);
 // src: PC_PDB_2019 0x1418e1bf0
 void* getVtablehkbBehaviorReferenceGenerator()
 {
-    struct { void* vtable; uint8_t pad[0x98]; } obj;
-    hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(&obj, 0);
-    return obj.vtable;
+    struct { void* vtable; uint8_t pad[0x98]; } u;
+    hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkbBehaviorReferenceGenerator
 

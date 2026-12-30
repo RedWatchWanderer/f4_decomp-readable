@@ -19,11 +19,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients
@@ -344,9 +344,9 @@ struct Object
     uint32_t unknown004;
 };
 
-bool Scaleform_Render_GradientRecord_operator_eq(const Object* first, const Object* second)
+bool Scaleform_Render_GradientRecord_operator_eq(const Object* first, const Object* other)
 {
-    if (first->unknown000 == second->unknown000 && first->unknown004 == second->unknown004)
+    if (first->unknown000 == other->unknown000 && first->unknown004 == other->unknown004)
         return true;
     return false;
 }
@@ -1427,25 +1427,25 @@ struct Object
 
 void Scaleform_Render_Matrix2x4_float_SetParlToParl(float, void*, void*);
 
-Object* Scaleform_Render_ParlToMatrix2D(Object* apThis, float afArg1, float afArg2, float afArg3, float afArg4, float afArg5, float afArg6)
+Object* Scaleform_Render_ParlToMatrix2D(Object* apThis, float x1, float y1, float x2, float y2, float x3, float y3)
 {
 	Localm38 kLocalm38;
-	kLocalm38.f18 = afArg1;
-	kLocalm38.f24 = afArg4;
+	kLocalm38.f18 = x1;
+	kLocalm38.f24 = y2;
 	apThis->u0 = 0x3f800000;
 	apThis->u8 = 0;
 	apThis->u10 = 0;
-	kLocalm38.f2c = afArg6;
-	kLocalm38.f1c = afArg2;
-	kLocalm38.f20 = afArg3;
+	kLocalm38.f2c = y3;
+	kLocalm38.f1c = y1;
+	kLocalm38.f20 = x2;
 	apThis->u14 = 0x3f800000;
 	apThis->u1c = 0;
 	kLocalm38.u0 = 0;
-	kLocalm38.f28 = afArg5;
+	kLocalm38.f28 = x3;
 	kLocalm38.u8 = 0x3f800000;
 	kLocalm38.u10 = 0x3f800000;
 	kLocalm38.u14 = 0x3f800000;
-	Scaleform_Render_Matrix2x4_float_SetParlToParl(afArg6, &kLocalm38.f18, &kLocalm38);
+	Scaleform_Render_Matrix2x4_float_SetParlToParl(y3, &kLocalm38.f18, &kLocalm38);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ParlToMatrix2D

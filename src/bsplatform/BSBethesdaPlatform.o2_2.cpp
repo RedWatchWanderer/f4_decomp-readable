@@ -65,8 +65,8 @@ struct LocalFixedString {
     void Append(const char* src, size_t count);
 };
 
-void LocalFixedString::Append(const char* src, size_t count) {
-    if (src) {
+void LocalFixedString::Append(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count == 0) {
             return;
         }
@@ -76,7 +76,7 @@ void LocalFixedString::Append(const char* src, size_t count) {
             }
         }
         size_t copyLen = std::min(static_cast<size_t>(0x20) - m_length, count);
-        memcpy(m_buf + m_length, src, copyLen);
+        memcpy(m_buf + m_length, pSrc, copyLen);
         m_length += copyLen;
         m_buf[m_length] = '\0';
     } else if (count != 0) {

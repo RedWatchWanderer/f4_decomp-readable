@@ -270,34 +270,34 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
     TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(apProcess);
     if (!pPackage)
         return false;
-    unsigned int uiCount = 0;
-    TESBoundObject* pObject = Actor_GetObjectBeingEscorted(apActor, &uiCount);
-    NiPointer<TESObjectREFR> spTarget;
-    RefHandles::GetSmartPointer(apProcess->hTarget, spTarget);
-    NiPointer<TESObjectREFR> spGeneric;
-    RefHandles::GetSmartPointer(apProcess->hGenericLocation, spGeneric);
+    unsigned int id = 0;
+    TESBoundObject* pObject = Actor_GetObjectBeingEscorted(apActor, &id);
+    NiPointer<TESObjectREFR> sptarget;
+    RefHandles::GetSmartPointer(apProcess->hTarget, sptarget);
+    NiPointer<TESObjectREFR> spgenericloc;
+    RefHandles::GetSmartPointer(apProcess->hGenericLocation, spgenericloc);
     if (!pObject) {
-        if (!spTarget || !IsEscortTarget(apActor, spTarget)) {
+        if (!sptarget || !IsEscortTarget(apActor, sptarget)) {
             AIProcess_SetTargetForPackage(apProcess, apActor);
-            RefHandles::GetSmartPointer(apProcess->hTarget, spTarget);
-            if (!spTarget || !IsEscortTarget(apActor, spTarget)) {
+            RefHandles::GetSmartPointer(apProcess->hTarget, sptarget);
+            if (!sptarget || !IsEscortTarget(apActor, sptarget)) {
                 AIProcess_AddToProcedureIndexRunning(apProcess, apActor, 1);
                 Actor_IsPathingComplete(apActor);
                 return false;
             }
         }
         if (apProcess->pAcquireObject) {
-            NiPointer<TESObjectREFR> spHolder;
-            RefHandles::GetSmartPointer(apProcess->pAcquireObject->hObject, spHolder);
-            if (spHolder == apActor && TESObjectREFR_GetInventoryObjectCount(apActor, apProcess->pAcquireObject->pObject))
+            NiPointer<TESObjectREFR> spref;
+            RefHandles::GetSmartPointer(apProcess->pAcquireObject->hObject, spref);
+            if (spref == apActor && TESObjectREFR_GetInventoryObjectCount(apActor, apProcess->pAcquireObject->pObject))
                 pObject = apProcess->pAcquireObject->pObject;
         }
     }
 
     Actor* pTargetActor = nullptr;
-    if (spTarget)
-        pTargetActor = AsActor(spTarget);
-    if (pTargetActor && spTarget != apActor) {
+    if (sptarget)
+        pTargetActor = AsActor(sptarget);
+    if (pTargetActor && sptarget != apActor) {
         TESPackage* pTargetPackage = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
         if (pTargetActor != pPlayer_2 && (!pTargetPackage || (pTargetPackage->ucPackType != 1 && !TESPackage_GetIsCreated(pTargetPackage)))) {
             AIProcess_SetProcedureIndexRunning(apProcess, 0);
@@ -318,7 +318,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
         int iRadius = PackageTarget_GetTargValue(pPackage->pPackTarg);
         if (iRadius <= 0)
             iRadius = 200;
-        if (spTarget == pPlayer_2)
+        if (sptarget == pPlayer_2)
             fRadius = static_cast<float>(iRadius);
         else if (IsInteriorCell(apActor->pParentCell))
             fRadius = fAIEscortWaitDistanceInterior_uValue_str;
@@ -331,15 +331,15 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
             PackageLocation* pLocation = pPackage->pPackLoc;
             PackageTarget* pTarget = pPackage->pPackTarg;
             if (pObject) {
-                NiPointer<TESObjectREFR> spGenericHere;
-                RefHandles::GetSmartPointer(apProcess->hGenericLocation, spGenericHere);
+                NiPointer<TESObjectREFR> spgeneric;
+                RefHandles::GetSmartPointer(apProcess->hGenericLocation, spgeneric);
                 TESObjectREFR* pDest = PackageLocation_GetLocReference(pPackage->pPackLoc);
                 if (!pDest)
-                    pDest = spGenericHere;
+                    pDest = spgeneric;
                 if (pDest && TESObjectREFR_HasContainer(pDest)) {
-                    Actor_PutItemInReference(apActor, pObject, pDest, TESPackage_GetInitialTargetCount(pPackage), uiCount);
+                    Actor_PutItemInReference(apActor, pObject, pDest, TESPackage_GetInitialTargetCount(pPackage), id);
                 } else {
-                    const NiPoint3* pDropLoc = GetDropLocation(pLocation, spGenericHere);
+                    const NiPoint3* pDropLoc = GetDropLocation(pLocation, spgeneric);
                     int iCount = 1;
                     if (!pTarget->GetTargReference().iBits)
                         iCount = TESPackage_GetInitialTargetCount(pPackage);
@@ -358,9 +358,9 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                             ReleaseOwner(reinterpret_cast<Owner*>(apProcess->pAcquireObject), 1);
                         apProcess->pAcquireObject = nullptr;
                         if (pDest && TESObjectREFR_HasContainer(pDest)) {
-                            Actor_PutItemInReference(apActor, pItem, pDest, TESPackage_GetInitialTargetCount(pPackage), uiCount);
+                            Actor_PutItemInReference(apActor, pItem, pDest, TESPackage_GetInitialTargetCount(pPackage), id);
                         } else {
-                            const NiPoint3* pDropLoc = GetDropLocation(pLocation, spGeneric);
+                            const NiPoint3* pDropLoc = GetDropLocation(pLocation, spgenericloc);
                             int iCount = 1;
                             if (!pTarget->GetTargReference().iBits)
                                 iCount = TESPackage_GetInitialTargetCount(pPackage);

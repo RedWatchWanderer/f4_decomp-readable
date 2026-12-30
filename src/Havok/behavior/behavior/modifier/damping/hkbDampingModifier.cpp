@@ -166,17 +166,17 @@ extern unsigned char hkbDampingModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* apArg2)
+void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* that)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m_enable_m_bool;
+    apArg1->m50 = that->m_enable_m_bool;
     apArg1->m0 = hkbDampingModifier_vftable;
     apArg1->m90 = g_vectorfConstants_2_m128_f32_0;
     (&apArg1->ma0)[0] = g_vectorfConstants_2_m128_f32_0;
     apArg1->m30 |= 1;
     apArg1->mb0 = 0;
-    hkString_memCpy(&apArg1->m58, &apArg2->m58, 0x28);
+    hkString_memCpy(&apArg1->m58, &that->m58, 0x28);
     apArg1->m80 = _mm_setzero_ps();
     apArg1->m6c = 0;
     return apArg1;
@@ -293,10 +293,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbDampingModifier_operator_new(unsigned long long value)
+void hkbDampingModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbDampingModifier_operator_new
 

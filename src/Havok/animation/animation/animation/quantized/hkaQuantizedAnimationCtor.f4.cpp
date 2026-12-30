@@ -177,8 +177,8 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(const hkaAnimationBinding &binding,
     } else
         transformData = 0;
     int transformFlags = transformCapacity ? transformCapacity : ParamArray::DONT_DEALLOCATE_FLAG;
-    ParamArray transformParams;
-    transformParams._setDataUnchecked(transformData, numTransforms, transformFlags);
+    ParamArray tparams;
+    tparams._setDataUnchecked(transformData, numTransforms, transformFlags);
     hkArrayUtil::construct(transformData, numTransforms, hkTrait::IsPodType<TrackCompressionParams>::type());
 
     int floatCapacity = binding.m_animation->m_numberOfFloatTracks;
@@ -191,8 +191,8 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(const hkaAnimationBinding &binding,
     } else
         floatData = 0;
     int floatFlags = floatCapacity ? floatCapacity : ParamArray::DONT_DEALLOCATE_FLAG;
-    ParamArray floatParams;
-    floatParams._setDataUnchecked(floatData, numFloats, floatFlags);
+    ParamArray fparams;
+    fparams._setDataUnchecked(floatData, numFloats, floatFlags);
     hkArrayUtil::construct(floatData, numFloats, hkTrait::IsPodType<TrackCompressionParams>::type());
 
     if (numTransforms > 0)
@@ -203,7 +203,7 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(const hkaAnimationBinding &binding,
             floatData[i] = perTrackParams.m_parameterPalette[perTrackParams.m_floatTrackIndexToPaletteIndex[i]];
 
     hkaQuantizedAnimationBuilder builder(*this);
-    hkaQuantizedAnimationBuilder_initialize(&builder, binding, skeleton, transformParams, floatParams);
+    hkaQuantizedAnimationBuilder_initialize(&builder, binding, skeleton, tparams, fparams);
 
     if (!(floatFlags & ParamArray::DONT_DEALLOCATE_FLAG))
         hkContainerHeapAllocator().get(0).bufFree(floatData,

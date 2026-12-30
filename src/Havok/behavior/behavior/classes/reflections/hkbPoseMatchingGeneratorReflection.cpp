@@ -40,9 +40,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbPoseMatchingGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbPoseMatchingGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator
 
@@ -73,8 +73,8 @@ public:
 void* getVtablehkbPoseMatchingGenerator()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbPoseMatchingGenerator temp(flag);
-    return *(void**)&temp;
+    hkbPoseMatchingGenerator u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbPoseMatchingGenerator
 

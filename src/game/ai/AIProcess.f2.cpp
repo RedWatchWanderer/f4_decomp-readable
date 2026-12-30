@@ -136,10 +136,10 @@ struct InventoryQuery {
   PackageObjectType category;
   ObjectHandle owner;
 };
-unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, BGSInventoryItem &entry) {
-  TESForm *object = entry.object;
+unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, BGSInventoryItem &arItem) {
+  TESForm *object = arItem.object;
   if (object) {
-    int kind = entry.object->type();
+    int kind = arItem.object->type();
     TESObjectARMO *armor =
         kind == TESForm::ArmorForm ? static_cast<TESObjectARMO *>(object) : 0;
     TESObjectWEAP *weapon =
@@ -178,8 +178,8 @@ unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, 
     }
     if (matches) {
       FoundItem *result = new FoundItem();
-      result->object = entry.object;
-      result->count = entry.SumStackCounts();
+      result->object = arItem.object;
+      result->count = arItem.SumStackCounts();
       result->owner = query.owner;
       result->type = 2;
       FoundItemList &head = *query.results;

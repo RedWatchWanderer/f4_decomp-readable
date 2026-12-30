@@ -31,9 +31,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDCompassMarker_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDCompassMarker_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -48,10 +48,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -270,9 +270,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDCompassMarker_lambda_684490c1_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDCompassMarker_lambda_684490c1_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -290,9 +290,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDCompassMarker_lambda_84e30d7b_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDCompassMarker_lambda_84e30d7b_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -307,10 +307,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDCompassMarker_lambda_305c46d4_operator_call(void* context, ManagedObject* const& object)
+bool HUDCompassMarker_lambda_305c46d4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -327,10 +327,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDCompassMarker_lambda_305c46d4_helper_func_cdecl(ManagedObject* const& object)
+bool HUDCompassMarker_lambda_305c46d4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -346,9 +346,9 @@ namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDCompassMarker_lambda_3b02fd82_operator_call(void*, void** handle)
+bool HUDCompassMarker_lambda_3b02fd82_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call
@@ -1063,13 +1063,13 @@ struct BSString {
     int Format(char* fmt, va_list args);
 };
 
-int BSString::Format(char* fmt, va_list args) {
-    char buf[0x1000];
-    if (strlen(fmt) > 0x1000) {
-        fmt[0xfff] = '\0';
+int BSString::Format(char* apFormat, va_list aList) {
+    char pstring[0x1000];
+    if (strlen(apFormat) > 0x1000) {
+        apFormat[0xfff] = '\0';
     }
-    int r = vsprintf_s(buf, 0x1000, fmt, args);
-    size_t slen = strlen(buf);
+    int r = vsprintf_s(pstring, 0x1000, apFormat, aList);
+    size_t slen = strlen(pstring);
     size_t needed = slen + 1;
     if (needed > cap) {
         size_t target = 0x20;
@@ -1085,10 +1085,10 @@ int BSString::Format(char* fmt, va_list args) {
     if (data) {
         if (cap >= 1) {
             size_t dstSize = (cap < slen) ? cap : slen;
-            if (buf + slen > data && data + dstSize > buf) {
-                memmove_s(data, dstSize, buf, slen);
+            if (pstring + slen > data && data + dstSize > pstring) {
+                memmove_s(data, dstSize, pstring, slen);
             } else {
-                memcpy_s(data, dstSize, buf, slen);
+                memcpy_s(data, dstSize, pstring, slen);
             }
             data[slen] = '\0';
             len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);

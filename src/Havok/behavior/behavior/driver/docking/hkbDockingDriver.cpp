@@ -10,19 +10,19 @@
 
 // @f4 0x141a6a750
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal_hkbDockingDriver(const __m128* values)
+__m128 hkMath_quadReciprocal_hkbDockingDriver(const __m128* r)
 {
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
+    const __m128 estimate = _mm_rcp_ps(*r);
+    const __m128 product = _mm_mul_ps(*r, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
 // @f4 0x141a6a770
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot_hkbDockingDriver(const Vector4* vector)
+__m128 hkMath_quadReciprocalSquareRoot_hkbDockingDriver(const Vector4* r)
 {
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
+    const __m128 estimate = _mm_rsqrt_ps(r->value);
+    const __m128 squared = _mm_mul_ps(_mm_mul_ps(r->value, estimate), estimate);
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }

@@ -96,7 +96,7 @@ public:
 };
 NiInterpolator* NiBoolInterpController::CreatePoseInterpolator(unsigned short usIndex)
 {
-  bool value;
-  GetBoolValue(&value);
-  return new NiBoolInterpolator(value);
+  bool bValue;
+  GetBoolValue(&bValue);
+  return new NiBoolInterpolator(bValue);
 }

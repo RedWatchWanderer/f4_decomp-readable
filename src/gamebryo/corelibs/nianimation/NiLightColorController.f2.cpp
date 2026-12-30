@@ -99,11 +99,11 @@ struct NiLightColorController {virtual void slot0();int references,padC;unsigned
  bool NiTimeController_DontDoUpdate(float);
  void NiLightColorController_Update(NiUpdateData&);
 };
-void NiLightColorController::NiLightColorController_Update(NiUpdateData& data){
+void NiLightColorController::NiLightColorController_Update(NiUpdateData& UpdateData){
  if(GetManagerControlled())time=NiInterpController_INVALID_TIME;
- else if(NiTimeController_DontDoUpdate(data.time)&&(!interp||!interp->AlwaysUpdate()))return;
- if(interp){Color value;if(interp->Update(time,target,value)){
- Color color; color.r=value.r;color.g=value.g;color.b=value.b;color.Clamp();
+ else if(NiTimeController_DontDoUpdate(UpdateData.time)&&(!interp||!interp->AlwaysUpdate()))return;
+ if(interp){Color kValue;if(interp->Update(time,target,kValue)){
+ Color color; color.r=kValue.r;color.g=kValue.g;color.b=kValue.b;color.Clamp();
  if(target){Material* material=target->GetMaterial();if(channel&1){material->a=color;material->b=NiColor_BLACK;}else{material->a=NiColor_BLACK;material->b=color;}}
  }}
 }

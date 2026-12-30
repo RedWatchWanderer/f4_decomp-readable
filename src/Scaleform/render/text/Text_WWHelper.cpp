@@ -84,17 +84,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422f6e10
-UPInt WordWrapHelper::FindNextNonWhiteSpace(const wchar_t* pbuffer, UPInt pos, UPInt maxPos)
+UPInt WordWrapHelper::FindNextNonWhiteSpace(const wchar_t* pwstr, UPInt pos, UPInt maxPos)
 {
     wchar_t c;
     for (;;)
     {
-        c = pbuffer[pos];
+        c = pwstr[pos];
         if (!SFiswspace(c))
             break;
         ++pos;
     }
-    if (pbuffer && c == '\n')
+    if (pwstr && c == '\n')
         ++pos;
     return (pos <= maxPos) ? pos : ~UPInt(0);
 }
@@ -140,12 +140,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422f6ea0
-UPInt WordWrapHelper::FindPrevNonWhiteSpace(const wchar_t* pbuffer, UPInt pos)
+UPInt WordWrapHelper::FindPrevNonWhiteSpace(const wchar_t* pwstr, UPInt pos)
 {
     SPInt i = (SPInt)pos;
     for (; i >= 0; --i)
     {
-        wchar_t c = pbuffer[i];
+        wchar_t c = pwstr[i];
         if (!SFiswspace(c) && c != '\n')
             break;
     }

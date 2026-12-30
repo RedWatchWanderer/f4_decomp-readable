@@ -200,16 +200,16 @@ namespace GameScript
         BSScript::IVirtualMachine* apVM,
         unsigned int auiStackID,
         BGSEncounterZone* apSelf,
-        void* apArg5,
-        void* apArg6)
+        void* arg1,
+        void* arg2)
     {
         BSScript::ArrayWrapper<Actor*> kResult;
         kResult.SetType(BSScript::ArrayWrapper<Actor*>::QTypeInfo(*apVM));
 
-        BSScrapArray<Actor*> kActors(8);
-        CollectActors(apSelf, apArg5, apArg6, &kActors);
+        BSScrapArray<Actor*> outrefA(8);
+        CollectActors(apSelf, arg1, arg2, &outrefA);
 
-        kResult.ReplaceArray(kActors, *apVM);
+        kResult.ReplaceArray(outrefA, *apVM);
         return kResult;
     }
 }
@@ -709,11 +709,11 @@ struct ZoneActorVisitor
 BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(const void* apFunctor, Actor* apActor);
 
 // src: PC_PDB_2019 0x1413a6e70
-BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle) const
+BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahRef) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     NiPointer<TESObjectREFR> spref;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aHandle, spref);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref)
     {
         TESObjectREFR* pRef = spref;
@@ -1116,10 +1116,10 @@ struct CountZoneActorsFunctor
 };
 
 // src: PC_PDB_2019 0x1413a6f90
-BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle) const
+BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahRef) const
 {
     NiPointer<TESObjectREFR> spref;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aHandle, spref);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref)
     {
         TESObjectREFR* pRef = spref;
@@ -1238,7 +1238,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x41 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -1248,7 +1248,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x41, &tp.ptr)) {
+            if (arVM->ResolveType(0x41, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -1259,11 +1259,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x41, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x41, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -1316,15 +1316,15 @@ struct ScriptNativeFunction2 : ScriptNativeFunctionBase
 	ScriptNativeFunction2* BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 2);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 2);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction2_vftable_BGSEncounterZone;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 4);
-	m_parameters[1].m_type = ObjectParameterType(*a_vm, 4);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 4);
+	m_parameters[1].m_type = ObjectParameterType(*apVM, 4);
 	stateScope.Restore();
 	return this;
 }

@@ -36,11 +36,11 @@ struct BSSoundCategoryHandle
     void BSSoundCategoryHandle_Pause(bool resume, uint16_t transitionTime);
 };
 
-void BSSoundCategoryHandle::BSSoundCategoryHandle_Pause(bool resume, uint16_t transitionTime)
+void BSSoundCategoryHandle::BSSoundCategoryHandle_Pause(bool abExclusive, uint16_t ausFadeOverMS)
 {
     PlayingSound* playing = pCategory;
     if (playing)
-        ChangePlayback(playing, resume ? ResumeSound : PauseSound, 4000, transitionTime);
+        ChangePlayback(playing, abExclusive ? ResumeSound : PauseSound, 4000, ausFadeOverMS);
 }
 }   // namespace ns_BSSoundCategoryHandle_Pause
 
@@ -53,11 +53,11 @@ struct Holder {
 extern void* BSAudioManager_QInstance();
 extern void BSAudioManager_CategoryFade(void* mgr, void* obj, uint32_t flag, uint16_t zero, uint16_t val);
 
-void send_holder_14(Holder* h, bool a2, uint16_t a3) {
+void send_holder_14(Holder* h, bool abExclusive, uint16_t ausFadeOverMS) {
     void* obj = h->obj;
     if (obj) {
-        uint32_t flag = a2 ? 1 : 4;
-        BSAudioManager_CategoryFade(BSAudioManager_QInstance(), obj, flag, 0, a3);
+        uint32_t flag = abExclusive ? 1 : 4;
+        BSAudioManager_CategoryFade(BSAudioManager_QInstance(), obj, flag, 0, ausFadeOverMS);
     }
 }
 }   // namespace ns_BSSoundCategoryHandle_Unpause
@@ -76,12 +76,12 @@ struct BSSoundCategoryHandle {
 };
 
 // Queues the source with a priority depending on importance.
-void BSSoundCategoryHandle::BSSoundCategoryHandle_Mute(bool important, uint16_t flags) {
+void BSSoundCategoryHandle::BSSoundCategoryHandle_Mute(bool abExclusive, uint16_t ausFadeOverMS) {
     SoundSource* current = pCategory;
     if (current) {
-        uint32_t priority = important ? 2 : 5;
+        uint32_t priority = abExclusive ? 2 : 5;
         uint16_t fadeTime = 4000;
-        BSAudioManager_CategoryFade(BSAudioManager_QInstance(), current, priority, fadeTime, flags);
+        BSAudioManager_CategoryFade(BSAudioManager_QInstance(), current, priority, fadeTime, ausFadeOverMS);
     }
 }
 }   // namespace ns_BSSoundCategoryHandle_Mute
@@ -95,11 +95,11 @@ struct Holder {
 extern void* BSAudioManager_QInstance();
 extern void BSAudioManager_CategoryFade(void* mgr, void* obj, uint32_t flag, uint16_t zero, uint16_t val);
 
-void send_holder(Holder* h, bool a2, uint16_t a3) {
+void send_holder(Holder* h, bool abExclusive, uint16_t ausFadeOverMS) {
     void* obj = h->obj;
     if (obj) {
-        uint32_t flag = a2 ? 2 : 5;
-        BSAudioManager_CategoryFade(BSAudioManager_QInstance(), obj, flag, 0, a3);
+        uint32_t flag = abExclusive ? 2 : 5;
+        BSAudioManager_CategoryFade(BSAudioManager_QInstance(), obj, flag, 0, ausFadeOverMS);
     }
 }
 }   // namespace ns_BSSoundCategoryHandle_Unmute
@@ -126,12 +126,12 @@ struct BSSoundCategoryHandle
     ManagedObject* pCategory;
 };
 
-void BSSoundCategoryHandle::BSSoundCategoryHandle_FadeTo(bool a_flag, unsigned short a_param1, unsigned short a_param2)
+void BSSoundCategoryHandle::BSSoundCategoryHandle_FadeTo(bool abExclusive, unsigned short ausAttenuationLevel, unsigned short ausFadeOverMS)
 {
     ManagedObject* held = pCategory;
     if (held) {
-        unsigned int mode = a_flag ? 0 : 3;
-        BSAudioManager_QInstance()->BSAudioManager_CategoryFade(held, mode, a_param1, a_param2);
+        unsigned int mode = abExclusive ? 0 : 3;
+        BSAudioManager_QInstance()->BSAudioManager_CategoryFade(held, mode, ausAttenuationLevel, ausFadeOverMS);
     }
 }
 }   // namespace ns_BSSoundCategoryHandle_FadeTo

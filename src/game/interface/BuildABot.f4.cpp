@@ -517,27 +517,27 @@ void BuildABot::SetEnable(bool abEnabled) {
       if (pExclusionList) {
         unsigned int uiCount = pRemovalList->QSizeOfArray();
         for (unsigned int uiItem = 0; uiItem < uiCount; ++uiItem) {
-          TESForm *premovalListItem = pRemovalList->GetItemAtIndex(uiItem);
-          TESForm *pexclusionListItem = pExclusionList->GetItemAtIndex(uiItem);
-          if (IsModOrList(pexclusionListItem) && IsModOrList(premovalListItem)) {
-            if (premovalListItem->cFormType == 0x5e) {
-              static_cast<BGSListForm *>(premovalListItem)->ArrayOfForms.ForEach([&](TESForm *apRemoval) {
+          TESForm *pexclusionListItem = pRemovalList->GetItemAtIndex(uiItem);
+          TESForm *premovalListItem = pExclusionList->GetItemAtIndex(uiItem);
+          if (IsModOrList(premovalListItem) && IsModOrList(pexclusionListItem)) {
+            if (pexclusionListItem->cFormType == 0x5e) {
+              static_cast<BGSListForm *>(pexclusionListItem)->ArrayOfForms.ForEach([&](TESForm *apRemoval) {
                 if (apRemoval && apRemoval->cFormType == 0x90) {
-                  if (pexclusionListItem->cFormType == 0x90) {
+                  if (premovalListItem->cFormType == 0x90) {
                     BuildABot_ModExclusionA.push_back(BSTTuple<unsigned int, unsigned int>(
-                        apRemoval->iFormID, pexclusionListItem->iFormID));
+                        apRemoval->iFormID, premovalListItem->iFormID));
                   } else {
                     ModPairVisitor kVisitor = {&apRemoval};
-                    BGSListForm_ForEachInList_lambda_64928907(pexclusionListItem, kVisitor);
+                    BGSListForm_ForEachInList_lambda_64928907(premovalListItem, kVisitor);
                   }
                 }
               });
-            } else if (pexclusionListItem->cFormType == 0x90) {
+            } else if (premovalListItem->cFormType == 0x90) {
               BuildABot_ModExclusionA.push_back(BSTTuple<unsigned int, unsigned int>(
-                  premovalListItem->iFormID, pexclusionListItem->iFormID));
+                  pexclusionListItem->iFormID, premovalListItem->iFormID));
             } else {
-              ModPairVisitor kVisitor = {&premovalListItem};
-              BGSListForm_ForEachInList_lambda_d2a1c1bd(pexclusionListItem, kVisitor);
+              ModPairVisitor kVisitor = {&pexclusionListItem};
+              BGSListForm_ForEachInList_lambda_d2a1c1bd(premovalListItem, kVisitor);
             }
           }
         }
@@ -2316,8 +2316,8 @@ struct EquipVisitor {
     int BuildABot_lambda_5340594c_operator_call(TESForm* form) const;
 };
 // src: PC_PDB_2019 0x1409edb70
-int EquipVisitor::BuildABot_lambda_5340594c_operator_call(TESForm* form) const {
-    BGSObjectInstance object(form, 0);
+int EquipVisitor::BuildABot_lambda_5340594c_operator_call(TESForm* apObj) const {
+    BGSObjectInstance object(apObj, 0);
     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, object, 0, 1, 0, false, false, false, true, false);
     return 1;
 }
@@ -2372,14 +2372,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_0180d530(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_0180d530(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(container, arFunctor);
     }
     else
     {

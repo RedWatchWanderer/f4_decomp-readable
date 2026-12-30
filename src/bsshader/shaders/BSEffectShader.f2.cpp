@@ -170,16 +170,16 @@ void BSGraphics_CheckCurrentThread();
 
 #define WITH_STATE(call) { RenderState* st; if (BSGraphics_pCurContext) st = &BSGraphics_pCurContext->state; else st = &BSGraphics_pDefaultContext->state; st->call; }
 
-bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t technique)
+bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass)
 {
-    uint32_t vertexShader = BSEffectShaderMacros_GetVertexShaderID(technique);
-    uint32_t pixelShader = BSEffectShaderMacros_GetPixelShaderID(technique);
-    uint32_t wantsVector = technique & 0x8000000;
+    uint32_t vertexShader = BSEffectShaderMacros_GetVertexShaderID(auiCurrentPass);
+    uint32_t pixelShader = BSEffectShaderMacros_GetPixelShaderID(auiCurrentPass);
+    uint32_t wantsVector = auiCurrentPass & 0x8000000;
     if (wantsVector > 0 && BSShaderManager_St_MaskRectParams_r.x == 0.0f)
         return false;
     bool ready = BSShader_BeginTechnique(pass, vertexShader, 0, 0, pixelShader);
     if (ready) {
-        pass->uiCurrentTechniqueID = technique;
+        pass->uiCurrentTechniqueID = auiCurrentPass;
         ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
         ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
         uint8_t flag = !((pass->uiCurrentTechniqueID >> 29) & 1);
@@ -205,14 +205,14 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t technique)
             if (BSShader_pCurrentPixelShader->arrayExtraSlot != 0xff)
                 memcpy_s(pixelGroup->data + BSShader_pCurrentPixelShader->arrayExtraSlot, bytes, BSShaderManager_St_pUIMaskRectColorsA_0_r, bytes);
         }
-        if (technique & 0x100000) {
+        if (auiCurrentPass & 0x100000) {
             float* t = BSShader_pCurrentPixelShader->flagSlot != 0xff ? pixelGroup->data + BSShader_pCurrentPixelShader->flagSlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             t[0] = BSShaderManager_St_bMenuScreenPremultAlpha ? 1.0f : 0.0f;
             t[1] = BSShaderManager_St_bMenuScreenPostAA ? 1.0f : 0.0f;
             t[2] = BSShaderManager_St_fMenuScreenAlpha;
             t[3] = BSShaderManager_St_fPipboyScreenEmitIntensity;
         }
-        if (technique & 0x1000) {
+        if (auiCurrentPass & 0x1000) {
             float* __restrict t = BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             if (BSShader_pCurrentPixelShader->screenSlot != 0xff)
                 t = pixelGroup->data + BSShader_pCurrentPixelShader->screenSlot;
@@ -237,9 +237,9 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t technique)
             WITH_STATE(SetFilterMode(0, 3))
         else if (!(current & 0x1000))
             WITH_STATE(ClearTexture(0))
-        if (technique & 0x10000000)
+        if (auiCurrentPass & 0x10000000)
             WITH_STATE(SetRasterModeB(1))
-        else if (technique & 0x40000000)
+        else if (auiCurrentPass & 0x40000000)
             WITH_STATE(SetRasterModeB(2))
         BSGraphics_CheckCurrentThread();
         if (vertexGroup->buffer)
@@ -505,18 +505,18 @@ static inline Texture* BindingOf(MaterialTexture* texture)
     return texture ? texture->GetBinding() : 0;
 }
 
-void BSEffectShader::SetupMaterial(EffectMaterial* material)
+void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
 {
     uint32_t flags = GetFlags();
     if (flags & 0x200) {
         if (!(flags & 0x800000)) {
-            BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(material->GetTexture(0x50)));
+            BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x50)));
             TextureStage& stage = GetTextureStage();
             stage.SetAddressMode(1, 3);
             stage.SetFilterMode(1, 3);
         }
         if (GetFlags() & 0x20000) {
-            BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 2, BindingOf(material->GetTexture(0x48)));
+            BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 2, BindingOf(apMaterial->GetTexture(0x48)));
             TextureStage& stage = GetTextureStage();
             stage.SetAddressMode(2, 3);
             if (stage.FilterMode(2) != 3) {
@@ -530,21 +530,21 @@ void BSEffectShader::SetupMaterial(EffectMaterial* material)
     ShaderBufferSlot* vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 1);
     float* vertexFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp.x;
     if (GetFlags() & 4) {
-        if (MaterialTexture* base = material->GetTexture(0x58)) {
+        if (MaterialTexture* base = apMaterial->GetTexture(0x58)) {
             Texture* binding = base->GetBinding();
-            uint32_t mode = material->GetBaseAddressMode();
+            uint32_t mode = apMaterial->GetBaseAddressMode();
             GetTextureStage().BindTexture(0, binding, binding ? binding->pSRView : 0);
             GetTextureStage().SetAddressMode(0, mode);
         }
         float* texCoords = vertex->GetParameter(BSShader_pCurrentVertexShader->GetParameterIndex(0x17), vertexFallback);
-        texCoords[0] = material->GetTexCoordOffsets()[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-        texCoords[1] = material->GetTexCoordOffsets()[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
-        texCoords[2] = material->GetTexCoordScales()[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-        texCoords[3] = material->GetTexCoordScales()[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+        texCoords[0] = apMaterial->GetTexCoordOffsets()[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+        texCoords[1] = apMaterial->GetTexCoordOffsets()[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+        texCoords[2] = apMaterial->GetTexCoordScales()[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+        texCoords[3] = apMaterial->GetTexCoordScales()[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
     }
     flags = GetFlags();
     if ((flags & 0x2000) || (flags & 0x4000)) {
-        MaterialTexture* greyscale = material->GetTexture(0x60);
+        MaterialTexture* greyscale = apMaterial->GetTexture(0x60);
         Texture* binding;
         TextureView* view;
         if (greyscale) {
@@ -565,14 +565,14 @@ void BSEffectShader::SetupMaterial(EffectMaterial* material)
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     Float4* color = reinterpret_cast<Float4*>(pixel->GetParameter(pixelLayout->GetParameterIndex(0x12), pixelFallback));
     if (GetFlags() & 0x2000) {
-        *color = material->GetBaseColor();
-        pixel->SetParameter(pixelLayout->GetParameterIndex(0x13), pixelFallback, material->GetBaseColorScale());
+        *color = apMaterial->GetBaseColor();
+        pixel->SetParameter(pixelLayout->GetParameterIndex(0x13), pixelFallback, apMaterial->GetBaseColorScale());
         pixelLayout = BSShader_pCurrentPixelShader;
     } else {
-        color->x = material->baseColor.x * material->baseColorScale;
-        color->y = material->baseColor.y * material->baseColorScale;
-        color->z = material->baseColor.z * material->baseColorScale;
-        color->w = material->baseColor.w;
+        color->x = apMaterial->baseColor.x * apMaterial->baseColorScale;
+        color->y = apMaterial->baseColor.y * apMaterial->baseColorScale;
+        color->z = apMaterial->baseColor.z * apMaterial->baseColorScale;
+        color->w = apMaterial->baseColor.w;
     }
     Float4 linear;
     linear.x = powf(color->x, real_400ccccd);
@@ -583,35 +583,35 @@ void BSEffectShader::SetupMaterial(EffectMaterial* material)
     uint8_t alphaIndex = pixelLayout->GetParameterIndex(0x14);
     if (alphaIndex != UINT8_MAX) {
         float* alphaParams = pixel->constants + alphaIndex;
-        alphaParams[0] = fabsf((float)material->GetAlphaReference() * real_3b808081);
+        alphaParams[0] = fabsf((float)apMaterial->GetAlphaReference() * real_3b808081);
         if (GetFlags() & 0x1000) {
             ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
-            alphaParams[1] = BSShaderManager_St_fCameraNear * BSShaderManager_St_fCameraFar / material->GetSoftDepth();
-            vertex->SetParameter(vertexLayout->GetParameterIndex(0x16), vertexFallback, material->GetSoftDepth());
+            alphaParams[1] = BSShaderManager_St_fCameraNear * BSShaderManager_St_fCameraFar / apMaterial->GetSoftDepth();
+            vertex->SetParameter(vertexLayout->GetParameterIndex(0x16), vertexFallback, apMaterial->GetSoftDepth());
         }
     }
     if (GetFlags() & 0x200010) {
         float* falloff = vertex->GetParameter(BSShader_pCurrentVertexShader->GetParameterIndex(0x15), vertexFallback);
-        const Float4& source = material->GetFalloff();
+        const Float4& source = apMaterial->GetFalloff();
         falloff[0] = source.x;
         falloff[1] = source.y;
         falloff[2] = source.z;
         falloff[3] = source.w;
     }
     if (GetFlags() & 0x80000) {
-        BSGraphics_Renderer_SetTexture_BSEffectShader(&BSGraphics_gRenderer, 5, BindingOf(material->GetTexture(0x68)), material->GetGreyscaleAddressMode());
+        BSGraphics_Renderer_SetTexture_BSEffectShader(&BSGraphics_gRenderer, 5, BindingOf(apMaterial->GetTexture(0x68)), apMaterial->GetGreyscaleAddressMode());
         TextureStage& greyscale = GetTextureStage();
         greyscale.SetAddressMode(5, 0);
         greyscale.SetFilterMode(5, 1);
-        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 7, BindingOf(material->GetTexture(0x70)));
+        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 7, BindingOf(apMaterial->GetTexture(0x70)));
         TextureStage& environment = GetTextureStage();
         environment.SetAddressMode(7, 3);
         environment.SetFilterMode(7, 1);
-        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(material->GetTexture(0x78)));
+        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x78)));
         TextureStage& mask = GetTextureStage();
         mask.SetAddressMode(1, 3);
         mask.SetFilterMode(1, 1);
-        pixel->SetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x15), pixelFallback, material->GetEnvironmentScale());
+        pixel->SetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x15), pixelFallback, apMaterial->GetEnvironmentScale());
     }
     if (GetFlags() & 0x1000000) {
         BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 8, 8);
@@ -621,15 +621,15 @@ void BSEffectShader::SetupMaterial(EffectMaterial* material)
         *pixel->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x1a), pixelFallback) = 512.0f;
     }
     if (GetFlags() & 0x400000) {
-        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 7, BindingOf(material->GetTexture(0x70)));
+        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 7, BindingOf(apMaterial->GetTexture(0x70)));
         TextureStage& environment = GetTextureStage();
         environment.SetAddressMode(7, 3);
         environment.SetFilterMode(7, 3);
-        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(material->GetTexture(0x78)));
+        BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x78)));
         TextureStage& mask = GetTextureStage();
         mask.SetAddressMode(1, 3);
         mask.SetFilterMode(1, 3);
-        pixel->SetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x15), pixelFallback, material->GetEnvironmentScale());
+        pixel->SetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x15), pixelFallback, apMaterial->GetEnvironmentScale());
     }
     if (GetFlags() & 0x100000) {
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 6, BSShaderManager_St_uiPipboyScreenTarget, 0);

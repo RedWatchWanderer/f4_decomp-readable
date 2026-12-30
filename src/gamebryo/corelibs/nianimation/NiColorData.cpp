@@ -49,14 +49,14 @@ struct NiColorData {
 void LoadBinary(NiColorData* data, NiStream& stream)
 {
     NiObject_LoadBinary(data, stream);
-    uint32_t count;
-    ColorDataLoadBinary(stream, count);
-    if (count > 0) {
-        int32_t type;
-        ColorDataLoadBinary(stream, type);
-        ColorKeyLoader loader = NiAnimationKey_ms_loaders_18[type];
-        void* keys = loader(stream, count);
-        NiColorData_ReplaceAnim(data, keys, count, type);
+    uint32_t uiNumKeys;
+    ColorDataLoadBinary(stream, uiNumKeys);
+    if (uiNumKeys > 0) {
+        int32_t eColorType;
+        ColorDataLoadBinary(stream, eColorType);
+        ColorKeyLoader loader = NiAnimationKey_ms_loaders_18[eColorType];
+        void* keys = loader(stream, uiNumKeys);
+        NiColorData_ReplaceAnim(data, keys, uiNumKeys, eColorType);
     }
 }
 }   // namespace ns_NiColorData_LoadBinary
@@ -169,20 +169,20 @@ public:
 };
 
 // IsEqual: the same number, type and size of keys, each comparing equal.
-bool NiColorData::NiColorData_IsEqual(NiColorData* other)
+bool NiColorData::NiColorData_IsEqual(NiColorData* pkObject)
 {
-    if (!NiObject_IsEqual(other))
+    if (!NiObject_IsEqual(pkObject))
     {
         return false;
     }
-    if (keyCount != other->keyCount || keyType != other->keyType || keySize != other->keySize)
+    if (keyCount != pkObject->keyCount || keyType != pkObject->keyType || keySize != pkObject->keySize)
     {
         return false;
     }
     KeyEqual_141c1e6b0 equal = NiAnimationKey_ms_equals_18[keyType];
     for (uint32_t i = 0; i < keyCount; ++i)
     {
-        if (!equal(keys + keySize * i, other->keys + keySize * i))
+        if (!equal(keys + keySize * i, pkObject->keys + keySize * i))
         {
             return false;
         }
@@ -300,27 +300,27 @@ extern "C" void NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void NiColorData_ReplaceAnim(void*, void*, int, int);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiColorData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
+void NiColorData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
 {
-    Object* tmp;
-    int tmp2;
-    void* tmp3;
-    tmp = 0;
-    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
-    Object4* value8 = (Object4*)tmp;
-    if (tmp != 0)
+    Object* spDeepCopy;
+    int uiNewNumKeys;
+    void* pkNewKeys;
+    spDeepCopy = 0;
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    Object4* value8 = (Object4*)spDeepCopy;
+    if (spDeepCopy != 0)
     {
-        _InterlockedIncrement((long*)&tmp->m8);
+        _InterlockedIncrement((long*)&spDeepCopy->m8);
     }
     if (m_uiNumKeys != 0)
     {
         int value2 = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
-        tmp3 = 0;
-        tmp2 = 0;
-        NiAnimationKey_CopySequence(3, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiColorData_ReplaceAnim(value8, tmp3, tmp2, m_eType);
+        pkNewKeys = 0;
+        uiNewNumKeys = 0;
+        NiAnimationKey_CopySequence(3, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiColorData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m0 != (void*)value8)
     {
@@ -348,10 +348,10 @@ void NiColorData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
             value8->vf1();
         }
     }
-    if (tmp != 0)
+    if (spDeepCopy != 0)
     {
-        Object4* value12 = (Object4*)tmp;
-        if (_InterlockedDecrement((long*)&tmp->m8) == 0)
+        Object4* value12 = (Object4*)spDeepCopy;
+        if (_InterlockedDecrement((long*)&spDeepCopy->m8) == 0)
         {
             value12->vf1();
         }

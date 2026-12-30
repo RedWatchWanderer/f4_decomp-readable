@@ -50,16 +50,16 @@ struct BSPathingNode {
     uint32_t Tangent_z;
 };
 
-extern "C" BSPathingNode* BSPathingNode_ctor_2(BSPathingNode* self, BSPathingNode* other)
+extern "C" BSPathingNode* BSPathingNode_ctor_2(BSPathingNode* self, BSPathingNode* arNode)
 {
-    BSPathingLocation_ctor_2(self, other);
-    self->spActionAtNode = other->spActionAtNode;
-    if (other->spActionAtNode != nullptr) {
-        _InterlockedIncrement(&other->spActionAtNode->refCount);
+    BSPathingLocation_ctor_2(self, arNode);
+    self->spActionAtNode = arNode->spActionAtNode;
+    if (arNode->spActionAtNode != nullptr) {
+        _InterlockedIncrement(&arNode->spActionAtNode->refCount);
     }
-    self->Tangent_x = other->Tangent_x;
-    self->Tangent_y = other->Tangent_y;
-    self->Tangent_z = other->Tangent_z;
+    self->Tangent_x = arNode->Tangent_x;
+    self->Tangent_y = arNode->Tangent_y;
+    self->Tangent_z = arNode->Tangent_z;
     return self;
 }
 }   // namespace ns_BSPathingNode_ctor_2
@@ -84,15 +84,15 @@ struct BSPathingNode {
     uint32_t Tangent_z;
 };
 
-extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, const NiPoint3& src)
+extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(self);
-    uint32_t v0 = src.x;
+    uint32_t v0 = arTangent.x;
     self->spActionAtNode = nullptr;
     self->Tangent_x = v0;
-    uint32_t v1 = src.y;
+    uint32_t v1 = arTangent.y;
     self->Tangent_y = v1;
-    uint32_t v2 = src.z;
+    uint32_t v2 = arTangent.z;
     self->Tangent_z = v2;
     self->Location_uiClientData = 0;
     return self;
@@ -131,23 +131,23 @@ BSPathingDoor* MovementMessageActivateDoor_ctor(BSPathingDoor* self, const RefCo
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation& location, const RefCountedPtr* door, const NiPoint3& position)
+Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation& arLocation, const RefCountedPtr* aspDoor, const NiPoint3& arTangent)
 {
-    BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &location);
+    BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &arLocation);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* owner = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-    BSPathingDoor* created = owner ? MovementMessageActivateDoor_ctor(reinterpret_cast<BSPathingDoor*>(owner), door) : 0;
+    BSPathingDoor* created = owner ? MovementMessageActivateDoor_ctor(reinterpret_cast<BSPathingDoor*>(owner), aspDoor) : 0;
 
     self->door.object = created;
     if (created)
         _InterlockedIncrement(reinterpret_cast<long*>(&created->uiRefCount));
 
-    self->unk38 = position.x;
-    self->unk3c = position.y;
-    self->unk40 = position.z;
+    self->unk38 = arTangent.x;
+    self->unk3c = arTangent.y;
+    self->unk40 = arTangent.z;
 
     uint8_t* flagSlot = &self->unk2b;
     *flagSlot = 0;
@@ -196,15 +196,15 @@ struct BSPathingNode : BSPathingLocation
 };
 
 // Builds the record from a base record, a counted object reference and a position.
-BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathingLocation& base, const ObjectPointer& source, const NiPoint3& point)
+BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathingLocation& arLocation, const ObjectPointer& aspActionAtNode, const NiPoint3& arTangent)
 {
-    BSPathingLocation_ctor_2(this, base);
-    object.object = source.object;
-    if (source.object)
-        _InterlockedIncrement(&source.object->refCount);
-    position.x = point.x;
-    position.y = point.y;
-    position.z = point.z;
+    BSPathingLocation_ctor_2(this, arLocation);
+    object.object = aspActionAtNode.object;
+    if (aspActionAtNode.object)
+        _InterlockedIncrement(&aspActionAtNode.object->refCount);
+    position.x = arTangent.x;
+    position.y = arTangent.y;
+    position.z = arTangent.z;
     uiClientData = 0;
     return this;
 }
@@ -480,16 +480,16 @@ void* BSPathingLocation_dtor(void*);
 void* BSPathingLocation_SetLocation(void*, void*);
 Object4* MovementMessageActivateDoor_ctor(void*, void*);
 
-void BSPathingNode::SetTeleportDoor(Object* apArg2)
+void BSPathingNode::SetTeleportDoor(Object* aspDoor)
 {
-    unsigned char tmp[48];
-    BSPathingLocation_ctor(tmp, apArg2);
-    if (apArg2->m0 != 0)
+    unsigned char markerLoc[48];
+    BSPathingLocation_ctor(markerLoc, aspDoor);
+    if (aspDoor->m0 != 0)
     {
-        unsigned char result2 = apArg2->m0->GetThisSideDoorLoc(tmp);
+        unsigned char result2 = aspDoor->m0->GetThisSideDoorLoc(markerLoc);
         if (result2 != 0)
         {
-            BSPathingLocation_SetLocation(this, tmp);
+            BSPathingLocation_SetLocation(this, markerLoc);
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -499,7 +499,7 @@ void BSPathingNode::SetTeleportDoor(Object* apArg2)
         Object4* value7 = (Object4*)result5;
         if (result5 != 0)
         {
-            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, apArg2));
+            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, aspDoor));
             value7 = result6;
         }
         if (value7 != (void*)spActionAtNode)
@@ -521,7 +521,7 @@ void BSPathingNode::SetTeleportDoor(Object* apArg2)
             }
         }
     }
-    BSPathingLocation_dtor(tmp);
+    BSPathingLocation_dtor(markerLoc);
 }
 }   // namespace ns_BSPathingNode_SetTeleportDoor
 
@@ -541,16 +541,16 @@ struct BSPathingNode
     bool BSPathingNode_GetActionAtNode(MovementMessage** out);
 };
 
-bool BSPathingNode::BSPathingNode_GetActionAtNode(MovementMessage** out)
+bool BSPathingNode::BSPathingNode_GetActionAtNode(MovementMessage** aspRetAction)
 {
     MovementMessage* newObj = spActionAtNode;
     if (newObj)
     {
-        MovementMessage* old = *out;
+        MovementMessage* old = *aspRetAction;
         if (newObj != old)
         {
             _InterlockedIncrement(&newObj->refCount);
-            *out = newObj;
+            *aspRetAction = newObj;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
                 old->DeleteThis(1);
         }

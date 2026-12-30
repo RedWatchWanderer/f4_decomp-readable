@@ -150,7 +150,7 @@ struct DICommand_Threshold : public DICommand_DerivedBase {
           Op(o.Op), ThresholdVal(o.ThresholdVal), Color(o.Color), Mask(o.Mask), CopySource(o.CopySource) {}
 };
 
-void DrawableImage::Threshold(DrawableImage* src, const Rect& srcRect, const Point& dstPt,
+void DrawableImage::Threshold(DrawableImage* source, const Rect& sourceRect, const Point& destPoint,
                                   uint32_t op, unsigned long threshold, unsigned long color, unsigned long mask, bool copySource) {
-    addCommand(DICommand_Threshold(this, src, srcRect, dstPt, op, threshold, color, mask, copySource));
+    addCommand(DICommand_Threshold(this, source, sourceRect, destPoint, op, threshold, color, mask, copySource));
 }

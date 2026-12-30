@@ -40,26 +40,26 @@ struct BGSDualCastDataDEF {
     void LoadFrom(ScrapStreamer* buf);
 };
 
-void BGSDualCastDataDEF::LoadFrom(ScrapStreamer* buf) {
-    uint32_t f1 = 0;
-    uint32_t f2 = 0;
-    uint32_t f3 = 0;
-    uint32_t f4 = 0;
-    uint32_t f5 = 0;
-    buf->Read(&f1, 4);
-    buf->Read(&f2, 4);
-    buf->Read(&f3, 4);
-    buf->Read(&f4, 4);
-    buf->Read(&f5, 4);
-    buf->Read((uint8_t*)&uiFlags + 0, 1);
-    buf->Read((uint8_t*)&uiFlags + 1, 1);
-    buf->Read((uint8_t*)&uiFlags + 2, 1);
-    buf->Read((uint8_t*)&uiFlags + 3, 1);
-    pProjectile = f1;
-    pExplosion = f2;
-    pEffectShader = f3;
-    pHitEffectArt = f4;
-    pImpactDataSet = f5;
+void BGSDualCastDataDEF::LoadFrom(ScrapStreamer* arStreamer) {
+    uint32_t uiprojectile = 0;
+    uint32_t uiexplosion = 0;
+    uint32_t uieffectShader = 0;
+    uint32_t uihitEffectArt = 0;
+    uint32_t uiimpactDataSet = 0;
+    arStreamer->Read(&uiprojectile, 4);
+    arStreamer->Read(&uiexplosion, 4);
+    arStreamer->Read(&uieffectShader, 4);
+    arStreamer->Read(&uihitEffectArt, 4);
+    arStreamer->Read(&uiimpactDataSet, 4);
+    arStreamer->Read((uint8_t*)&uiFlags + 0, 1);
+    arStreamer->Read((uint8_t*)&uiFlags + 1, 1);
+    arStreamer->Read((uint8_t*)&uiFlags + 2, 1);
+    arStreamer->Read((uint8_t*)&uiFlags + 3, 1);
+    pProjectile = uiprojectile;
+    pExplosion = uiexplosion;
+    pEffectShader = uieffectShader;
+    pHitEffectArt = uihitEffectArt;
+    pImpactDataSet = uiimpactDataSet;
 }
 }   // namespace ns_BGSDualCastDataDEF_LoadFrom
 
@@ -279,50 +279,50 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSDualCastData::Load)
-bool BGSDualCastData::Load(TESFile* file)
+bool BGSDualCastData::Load(TESFile* apFile)
 {
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_DATA:
-            file->GetChunkDataStructStream(Data);
+            apFile->GetChunkDataStructStream(Data);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -429,10 +429,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDualCastData_lambda_470534c6_operator_call(const uint32_t& key, void* const& item)
+bool BGSDualCastData_lambda_470534c6_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -445,10 +445,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDualCastData_lambda_9ee78ffb_operator_call(void* context, ManagedObject* const& object)
+bool BGSDualCastData_lambda_9ee78ffb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -465,10 +465,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -532,15 +532,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSArtObject(FormReference<BGSArtObject>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSArtObject(FormReference<BGSArtObject>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSArtObject*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSArtObject*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -571,15 +571,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSExplosion(FormReference<BGSExplosion>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSExplosion(FormReference<BGSExplosion>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSExplosion*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSExplosion*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -609,15 +609,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSImpactDataSet(FormReference<BGSImpactDataSet>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSImpactDataSet(FormReference<BGSImpactDataSet>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSImpactDataSet*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSImpactDataSet*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -648,15 +648,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSProjectile(FormReference<BGSProjectile>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSProjectile(FormReference<BGSProjectile>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSProjectile*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSProjectile*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -686,15 +686,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESEffectShader(FormReference<TESEffectShader>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESEffectShader(FormReference<TESEffectShader>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESEffectShader*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESEffectShader*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -814,10 +814,10 @@ class BGSArtObject : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSArtObject; looks up a form and checks the requested type.
-BGSArtObject* LookupArtObject(void* context, const uint32_t* formID)
+BGSArtObject* LookupArtObject(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSArtObject_operator_call
 
@@ -827,10 +827,10 @@ class BGSExplosion : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSExplosion; looks up a form and checks the requested type.
-BGSExplosion* LookupExplosionForm(void* context, const uint32_t* formID)
+BGSExplosion* LookupExplosionForm(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSExplosion_operator_call
 
@@ -839,10 +839,10 @@ namespace ns_TESForm_DefaultFormIDResolver_BGSImpactDataSet_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSImpactDataSet; looks up a form and checks the requested type.
-BGSImpactDataSet* LookupImpactDataSet(void* context, const uint32_t* formID)
+BGSImpactDataSet* LookupImpactDataSet(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSImpactDataSet_operator_call
 
@@ -852,10 +852,10 @@ class BGSProjectile : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSProjectile; looks up a form and checks the requested type.
-BGSProjectile* LookupProjectileForm(void* context, const uint32_t* formID)
+BGSProjectile* LookupProjectileForm(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSProjectile_operator_call
 
@@ -864,10 +864,10 @@ namespace ns_TESForm_DefaultFormIDResolver_TESEffectShader_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and TESEffectShader; looks up a form and checks the requested type.
-TESEffectShader* LookupEffectShader(void* context, const uint32_t* formID)
+TESEffectShader* LookupEffectShader(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESEffectShader_operator_call
 

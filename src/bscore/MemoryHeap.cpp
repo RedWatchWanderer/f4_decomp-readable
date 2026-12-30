@@ -24,9 +24,9 @@ extern void* MemoryHeap_vftable[];
 void AbstractHeap_ctor(MemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 void AbstractHeap_InitHeap(MemoryHeap*);
 
-MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4, bool auiArg5)
+MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName, bool abSupportsSwapping, bool abAllowDecommits)
 {
-	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)((unsigned char)abSupportsSwapping), (unsigned char)((unsigned char)abAllowDecommits));
 	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);
@@ -48,9 +48,9 @@ struct MemoryHeap
 extern void* MemoryHeap_vftable[];
 void AbstractHeap_ctor(MemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 
-MemoryHeap* MemoryHeap_ctor_uint(MemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+MemoryHeap* MemoryHeap_ctor_uint(MemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName)
 {
-	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, 0, 1);
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, 0, 1);
 	apThis->pVtable = MemoryHeap_vftable;
 	apThis->bDeletingHeap = 0;
 	return apThis;
@@ -120,10 +120,10 @@ public:
     void AbstractHeap_BaseFree(void* memory);              // the heap's own free
 };
 
-void MemoryHeap::MemoryHeap_Deallocate(void* memory, uint32_t)
+void MemoryHeap::MemoryHeap_Deallocate(void* apPointer, uint32_t)
 {
-    if (memory)
-        AbstractHeap_BaseFree(memory);
+    if (apPointer)
+        AbstractHeap_BaseFree(apPointer);
 }
 }   // namespace ns_MemoryHeap_Deallocate
 
@@ -154,10 +154,10 @@ public:
     uint64_t GetSize(const void* block);
 };
 
-uint64_t MemoryHeap::GetSize(const void* block)
+uint64_t MemoryHeap::GetSize(const void* apPointer)
 {
     const MemoryHeapBlockHeader* header =
-        reinterpret_cast<const MemoryHeapBlockHeader*>(block) - 1;
+        reinterpret_cast<const MemoryHeapBlockHeader*>(apPointer) - 1;
     uint64_t size = header->sizeAndFlags & 0x1fffffffffffffffULL;
     return ((size + 0xf) & ~0xfULL) + 0x20;
 }
@@ -199,13 +199,13 @@ struct MemoryHeap
     virtual void Hook();
 };
 
-void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t reserveSize, size_t size)
+void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t aiSize, size_t aiInitialSize)
 {
-    void* base = VirtualAlloc(nullptr, reserveSize, 0x2000, 4);
-    if (base && size)
+    void* base = VirtualAlloc(nullptr, aiSize, 0x2000, 4);
+    if (base && aiInitialSize)
     {
         alloc->Hook();
-        void* result = VirtualAlloc(base, size, 0x1000, 4);
+        void* result = VirtualAlloc(base, aiInitialSize, 0x1000, 4);
         if (!result)
         {
             VirtualFree(base, 0, 0x8000);
@@ -296,21 +296,21 @@ struct MemoryHeap {
     uint32_t iPageSize;
 };
 
-extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, HeapBlock* obj)
+extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, HeapBlock* apBlock)
 {
-    uint64_t rax = obj->uiMemSize;
+    uint64_t rax = apBlock->uiMemSize;
     uint32_t r8d = self->iPageSize;
-    uint8_t* rcx = reinterpret_cast<unsigned char*>(obj) + 0x3f;
+    uint8_t* rcx = reinterpret_cast<unsigned char*>(apBlock) + 0x3f;
     uint32_t r9d = ~(r8d - 1);
     rax &= 0x1fffffffffffffffULL;
     rcx += r8d;
-    uint8_t* rdx = reinterpret_cast<unsigned char*>(obj) + 0x20;
+    uint8_t* rdx = reinterpret_cast<unsigned char*>(apBlock) + 0x20;
     rcx = reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(rcx) & r9d);
     rdx += rax;
     rdx = reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(rdx) & r9d);
     if (rcx < rdx) {
         VirtualFree(rcx, static_cast<size_t>(rdx - rcx), 0x4000);
-        obj->uiMemSize |= 0x2000000000000000ULL;
+        apBlock->uiMemSize |= 0x2000000000000000ULL;
     }
 }
 }   // namespace ns_MemoryHeap_DecommitPages
@@ -350,9 +350,9 @@ extern void* UnitTestMemoryHeap_vftable[];
 void AbstractHeap_ctor(UnitTestMemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 void AbstractHeap_InitHeap(UnitTestMemoryHeap*);
 
-UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4, bool auiArg5)
+UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName, bool abSupportsSwapping, bool abAllowDecommits)
 {
-	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)((unsigned char)abSupportsSwapping), (unsigned char)((unsigned char)abAllowDecommits));
 	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);

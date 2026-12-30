@@ -256,25 +256,25 @@ public:
     int8_t m_selfTransitionMode;
 };
 
-hkbTransitionEffect::SelfTransitionMode hkbTransitionEffect::computeSelfTransitionMode(const hkbContext& context, hkbGenerator* generator) {
+hkbTransitionEffect::SelfTransitionMode hkbTransitionEffect::computeSelfTransitionMode(const hkbContext& context, hkbGenerator* toGenerator) {
     while (true) {
-        int type = generator->m_type;
+        int type = toGenerator->m_type;
         if (type == 6) {
-            generator = (hkbGenerator*)generator->m_child;
+            toGenerator = (hkbGenerator*)toGenerator->m_child;
         } else if (type == 2) {
-            generator = (hkbGenerator*)generator->m_child;
+            toGenerator = (hkbGenerator*)toGenerator->m_child;
         } else {
             break;
         }
     }
-    if (context.isActive(generator)) {
+    if (context.isActive(toGenerator)) {
         hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
-        if (rootBeh->getNodeClone(generator)->m_syncInfo) {
+        if (rootBeh->getNodeClone(toGenerator)->m_syncInfo) {
             if (m_selfTransitionMode == 0) {
                 hkbBehaviorGraph* beh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
-                hkbGeneratorSyncInfo* sync = (generator->m_type >= 0x30 && generator->m_type <= 0x3f)
-                    ? generator->m_syncInfo
-                    : beh->getNodeClone(generator)->m_syncInfo;
+                hkbGeneratorSyncInfo* sync = (toGenerator->m_type >= 0x30 && toGenerator->m_type <= 0x3f)
+                    ? toGenerator->m_syncInfo
+                    : beh->getNodeClone(toGenerator)->m_syncInfo;
                 return sync->m_isCyclic ? (SelfTransitionMode)0x81 : (SelfTransitionMode)3;
             }
             if (m_selfTransitionMode == 1) {
@@ -456,24 +456,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x1419bdfa0
-void hkbTransitionEffect::applySelfTransitionMode(const hkbContext& context, hkbGenerator* generator,
-                                                  SelfTransitionMode mode)
+void hkbTransitionEffect::applySelfTransitionMode(const hkbContext& context, hkbGenerator* toGenerator,
+                                                  SelfTransitionMode selfTransitionMode)
 {
     bool startedEcho;
-    switch (mode & SELF_TRANSITION_MODE_MASK) {
+    switch (selfTransitionMode & SELF_TRANSITION_MODE_MASK) {
         case SELF_TRANSITION_MODE_RESET:
-            startedEcho = context.getRootBehavior()->startEchoOnSubgraph(0.0f, generator);
+            startedEcho = context.getRootBehavior()->startEchoOnSubgraph(0.0f, toGenerator);
             break;
         case SELF_TRANSITION_MODE_BLEND:
-            startedEcho = context.getRootBehavior()->startEchoOnSubgraph(getBlendOutDuration(), generator);
+            startedEcho = context.getRootBehavior()->startEchoOnSubgraph(getBlendOutDuration(), toGenerator);
             break;
         default:
-            if ((mode & SELF_TRANSITION_MODE_ECHO_SUB_STATE_MACHINES) > 0) {
+            if ((selfTransitionMode & SELF_TRANSITION_MODE_ECHO_SUB_STATE_MACHINES) > 0) {
                 hkbGenerator* exclude = m_fromGenerator;
                 if (exclude && exclude->isTransitionEffect())
                     exclude = static_cast<hkbTransitionEffect*>(exclude)->m_toGenerator;
                 startedEcho =
-                    context.getRootBehavior()->startEchoOnSubStateMachines(getBlendOutDuration(), generator, exclude);
+                    context.getRootBehavior()->startEchoOnSubStateMachines(getBlendOutDuration(), toGenerator, exclude);
                 break;
             }
             return;

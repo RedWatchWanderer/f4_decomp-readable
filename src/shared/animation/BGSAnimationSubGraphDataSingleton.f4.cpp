@@ -818,15 +818,15 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, bool flag, uint64_t value1, uint64_t value2, uint64_t value3)
+bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t auiRaceFormID, void* areRole, void* arRefr, void* arTargetA, bool abFirst, uint64_t arIdentifier, uint64_t arGraphName, uint64_t arAnimationPathA)
 {
     bool result = false;
     ReadGuard guard(&DataLock);
     uint32_t index;
-    if (Find(this, key, &index)) {
+    if (Find(this, auiRaceFormID, &index)) {
         if (index < RaceSubGraphDataA_iSize) {
             RaceSubGraphData* element = &RaceSubGraphDataA_pBuffer[index];
-            result = RaceSubGraphData_GetBestMatch(element, areRole, arRefr, arTargetA, flag, value1, value2, value3);
+            result = RaceSubGraphData_GetBestMatch(element, areRole, arRefr, arTargetA, abFirst, arIdentifier, arGraphName, arAnimationPathA);
         }
     }
     return result;
@@ -904,15 +904,15 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
     return any;
 }
 
-bool BGSAnimationSubGraphDataSingleton::HasSubgraphData(uint32_t key, uint32_t* valuePtr, bool flag)
+bool BGSAnimationSubGraphDataSingleton::HasSubgraphData(uint32_t auiRaceFormID, uint32_t* areRole, bool abFirst)
 {
     bool result = false;
     ReadGuard guard(&DataLock);
     uint32_t index;
-    if (Find(this, key, &index)) {
+    if (Find(this, auiRaceFormID, &index)) {
         if (index < RaceSubGraphDataA_iSize) {
-            uint32_t value = *valuePtr;
-            uint64_t combined = (uint64_t)(value * 2) | (uint64_t)flag;
+            uint32_t value = *areRole;
+            uint64_t combined = (uint64_t)(value * 2) | (uint64_t)abFirst;
             result = RaceSubGraphDataA_pBuffer[index].entries[combined].count > 0;
         }
     }
@@ -993,18 +993,18 @@ public:
     mutable BSReadWriteLock DataLock;   // 50
 };
 
-bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t raceFormID, const SubgraphIdentifier& identifier,
-                                                             BSFixedString& graphName,
-                                                             BSScrapArray<BSFixedString>& animationPaths) const
+bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t auiRaceFormID, const SubgraphIdentifier& arIdentifier,
+                                                             BSFixedString& arGraphName,
+                                                             BSScrapArray<BSFixedString>& arAnimationPathA) const
 {
     bool found = false;
     BSAutoReadLock lock(&DataLock);
-    const SubGraphData* data = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(raceFormID, identifier);
+    const SubGraphData* data = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(auiRaceFormID, arIdentifier);
     if (data)
     {
         found = true;
-        graphName.BSFixedString_operator_assign(data->GraphName);
-        data->AnimationPathA.BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8(animationPaths);
+        arGraphName.BSFixedString_operator_assign(data->GraphName);
+        data->AnimationPathA.BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8(arAnimationPathA);
     }
     return found;
 }
@@ -1037,12 +1037,12 @@ extern void* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Obj003
 extern void SubGraphData_operator_assign(void* a4, void* p);
 
 // src: PC_PDB_2019 0x140030bf0
-bool LocalFn(Obj0030bf0* self, uint32_t a2, void* a3, void* a4) {
+bool LocalFn(Obj0030bf0* self, uint32_t auiRaceFormID, void* arIdentifier, void* arSubgraphData) {
     bool ok = false;
     ScopedReadLock guard(&self->lock50);
-    void* p = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(self, a2, a3);
+    void* p = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(self, auiRaceFormID, arIdentifier);
     if (p) {
-        SubGraphData_operator_assign(a4, p);
+        SubGraphData_operator_assign(arSubgraphData, p);
         ok = true;
     }
     return ok;
@@ -1281,16 +1281,16 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t key, uint32_t* values, bool flag, void* extra)
+void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t auiRaceFormID, uint32_t* areRole, bool abFirst, void* arFunctor)
 {
     ReadGuard guard(lock);
     uint32_t index;
-    if (Find(this, key, &index)) {
+    if (Find(this, auiRaceFormID, &index)) {
         if (index < RaceSubGraphDataA_iSize) {
-            uint32_t v = *values;
-            uint64_t selector = (uint64_t)(v + v) | (uint64_t)flag;
+            uint32_t v = *areRole;
+            uint64_t selector = (uint64_t)(v + v) | (uint64_t)abFirst;
             uint8_t* ptr = RaceSubGraphDataA_pBuffer + (selector * 48 + (uint64_t)index * 512);
-            BSTArray_ForEach_SubGraphData(ptr, extra);
+            BSTArray_ForEach_SubGraphData(ptr, arFunctor);
         }
     }
 }
@@ -2049,39 +2049,39 @@ public:
 
 bool RaceSubGraphData::HasSubGraphData(
 
-    const uint32_t* apIndex,
-    IKeywordFormBase* apProvider,
-    const MatchCollection* apMatchColl,
-    bool aFlag) const
+    const uint32_t* areRole,
+    IKeywordFormBase* arActor,
+    const MatchCollection* arTargetA,
+    bool abFirst) const
 {
     bool found = false;
-    ScrapArray<FilterItem*> items(32);
-    apProvider->GetItems(&items, false);
+    ScrapArray<FilterItem*> actorkeywordA(32);
+    arActor->GetItems(&actorkeywordA, false);
 
-    ScrapArray<FilterItem*>::Iterator it = items.Begin();
-    while (!found && it != items.End()) {
+    ScrapArray<FilterItem*>::Iterator it = actorkeywordA.Begin();
+    while (!found && it != actorkeywordA.End()) {
         if (static_cast<uint8_t>(~(*it)->flags) & 1) {
-            it = items.RemoveFast(it);
+            it = actorkeywordA.RemoveFast(it);
         } else {
             ++it;
         }
     }
 
-    uint32_t bucketIdx = ((*apIndex) << 1) | static_cast<uint32_t>(aFlag);
+    uint32_t bucketIdx = ((*areRole) << 1) | static_cast<uint32_t>(abFirst);
     const SubGraphDataArray& bucket = buckets[bucketIdx];
 
-    uint32_t startIdx = (items.size < bucket.ActorKeywordCountStartIndexA_iSize) ? bucket.ActorKeywordCountStartIndexA_pBuffer[items.size] : 0;
+    uint32_t startIdx = (actorkeywordA.size < bucket.ActorKeywordCountStartIndexA_iSize) ? bucket.ActorKeywordCountStartIndexA_pBuffer[actorkeywordA.size] : 0;
     for (uint32_t i = startIdx; i < bucket.iSize && !found; ++i) {
         const BucketEntry& entry = bucket.pBuffer[i];
-        bool match = (items.size >= entry.requiredItems.size);
+        bool match = (actorkeywordA.size >= entry.requiredItems.size);
         uint32_t j = 0;
         if (entry.requiredItems.size != 0) {
             size_t off = 0;
             for (; j < entry.requiredItems.size && match; ++j, off += sizeof(FilterItem*)) {
-                match = (items.Find(*reinterpret_cast<FilterItem* const*>(reinterpret_cast<const char*>(entry.requiredItems.Data()) + off)) != -1);
+                match = (actorkeywordA.Find(*reinterpret_cast<FilterItem* const*>(reinterpret_cast<const char*>(entry.requiredItems.Data()) + off)) != -1);
             }
         }
-        if (match && FUN_0(apMatchColl, &entry.matchInput)) {
+        if (match && FUN_0(arTargetA, &entry.matchInput)) {
             found = true;
         } else {
             found = false;
@@ -2545,15 +2545,15 @@ struct Array : public ScrapAlloc, public BSTArrayBase {
 
 // Iterates scrap array entries and removes items whose active flag bit is clear.
 // src: PC_PDB_2019 0x1400339b0
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -2616,15 +2616,15 @@ struct Array : public ScrapAlloc, public BSTArrayBase {
 
 // Iterates scrap array entries and removes items whose active flag bit is clear.
 // src: PC_PDB_2019 0x140033b00
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {

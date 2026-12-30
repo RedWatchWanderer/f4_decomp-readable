@@ -12,11 +12,11 @@ extern "C" void __cdecl __crtTerminateProcess(UINT code);
 extern int DebuggerWasPresent;
 
 // Reports the unhandled exception (with the debugger hook), then terminates with STATUS_STACK_BUFFER_OVERRUN.
-void raise_securityfailure(EXCEPTION_POINTERS* pointers)
+void raise_securityfailure(EXCEPTION_POINTERS* ExceptionPointers)
 {
     DebuggerWasPresent = IsDebuggerPresent();
     __crt_debugger_hook(1);
-    __crtUnhandledException(pointers);
+    __crtUnhandledException(ExceptionPointers);
     if (!DebuggerWasPresent) {
         __crt_debugger_hook(1);
     }

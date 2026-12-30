@@ -1161,13 +1161,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpBroadPhase_operator_delete(int64_t argument1)
+void hknpBroadPhase_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -1179,13 +1179,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpHybridBroadPhase_operator_delete(int64_t argument1)
+void hknpHybridBroadPhase_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0xa0));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0xa0));
   }
   return;
 }
@@ -1209,15 +1209,15 @@ struct TaskDispatcher
     virtual void unk10(void* task, uint32_t flags) = 0;
 };
 
-void hknpHybridBroadPhaseTaskContext_operator_delete(void* task)
+void hknpHybridBroadPhaseTaskContext_operator_delete(void* p)
 {
-    if (task == 0)
+    if (p == 0)
         return;
 
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     TaskContext* context = (TaskContext*)tls;
     TaskDispatcher* dispatcher = (TaskDispatcher*)context->dispatcher;
-    dispatcher->unk10(task, 0x100);
+    dispatcher->unk10(p, 0x100);
 }
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_operator_delete
 

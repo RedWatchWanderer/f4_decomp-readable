@@ -107,9 +107,9 @@ extern "C" void NiObjectNET_SetControllers(Node* self, Node* child);
 
 // Re-parents the node and re-links it as the last child of the new root.
 // src: reasoned name
-void NiPSysUpdateCtlr_SetTarget(Node* self, Node* parent)
+void NiPSysUpdateCtlr_SetTarget(Node* self, Node* pkTarget)
 {
-    NiTimeController_SetTarget(self, parent);
+    NiTimeController_SetTarget(self, pkTarget);
 
     Node* node = self->owner;
     if (node == NULL)

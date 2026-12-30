@@ -2,13 +2,13 @@
 #include <string.h>
 
 // src: reasoned name unknown; kept as the placeholder (true when a path contains a backslash or slash)
-int ContainsPathSeparator(const wchar_t* pszPath)
+int ContainsPathSeparator(const wchar_t* szFileName)
 {
-    if (pszPath)
+    if (szFileName)
     {
-        for (unsigned int i = 0; i < wcslen(pszPath); i++)
+        for (unsigned int i = 0; i < wcslen(szFileName); i++)
         {
-            if (pszPath[i] == L'\\' || pszPath[i] == L'/')
+            if (szFileName[i] == L'\\' || szFileName[i] == L'/')
                 return 1;
         }
     }

@@ -1527,26 +1527,26 @@ namespace hkcdSimdTreeUtils
 		int mask,
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
 		switch (mask & 0xf)
 		{
-		case 1: return updateNmpAndPushT<1>(stack, node, query, nmp);
-		case 2: return updateNmpAndPushT<2>(stack, node, query, nmp);
-		case 3: return updateNmpAndPushT<3>(stack, node, query, nmp);
-		case 4: return updateNmpAndPushT<4>(stack, node, query, nmp);
-		case 5: return updateNmpAndPushT<5>(stack, node, query, nmp);
-		case 6: return updateNmpAndPushT<6>(stack, node, query, nmp);
-		case 7: return updateNmpAndPushT<7>(stack, node, query, nmp);
-		case 8: return updateNmpAndPushT<8>(stack, node, query, nmp);
-		case 9: return updateNmpAndPushT<9>(stack, node, query, nmp);
-		case 10: return updateNmpAndPushT<10>(stack, node, query, nmp);
-		case 11: return updateNmpAndPushT<11>(stack, node, query, nmp);
-		case 12: return updateNmpAndPushT<12>(stack, node, query, nmp);
-		case 13: return updateNmpAndPushT<13>(stack, node, query, nmp);
-		case 14: return updateNmpAndPushT<14>(stack, node, query, nmp);
-		default: return updateNmpAndPushT<15>(stack, node, query, nmp);
+		case 1: return updateNmpAndPushT<1>(stack, node, aabb, nmp);
+		case 2: return updateNmpAndPushT<2>(stack, node, aabb, nmp);
+		case 3: return updateNmpAndPushT<3>(stack, node, aabb, nmp);
+		case 4: return updateNmpAndPushT<4>(stack, node, aabb, nmp);
+		case 5: return updateNmpAndPushT<5>(stack, node, aabb, nmp);
+		case 6: return updateNmpAndPushT<6>(stack, node, aabb, nmp);
+		case 7: return updateNmpAndPushT<7>(stack, node, aabb, nmp);
+		case 8: return updateNmpAndPushT<8>(stack, node, aabb, nmp);
+		case 9: return updateNmpAndPushT<9>(stack, node, aabb, nmp);
+		case 10: return updateNmpAndPushT<10>(stack, node, aabb, nmp);
+		case 11: return updateNmpAndPushT<11>(stack, node, aabb, nmp);
+		case 12: return updateNmpAndPushT<12>(stack, node, aabb, nmp);
+		case 13: return updateNmpAndPushT<13>(stack, node, aabb, nmp);
+		case 14: return updateNmpAndPushT<14>(stack, node, aabb, nmp);
+		default: return updateNmpAndPushT<15>(stack, node, aabb, nmp);
 		}
 	}
 }

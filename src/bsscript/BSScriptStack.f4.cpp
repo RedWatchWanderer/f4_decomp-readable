@@ -483,15 +483,15 @@ inline const BSScript::Variable &emptyValue() {
   return BSScript_Variable_QNoneValue_noneVar;
 }
 // src: Stack callback serialization and empty script variable initialization.
-bool BSScript_Stack_SaveEmptyStack(BSStorage &stream, BSScript::IVMSaveLoadInterface &handles,
-                   const BSScript::IStackCallbackSaveInterface &callbacks) {
+bool BSScript_Stack_SaveEmptyStack(BSStorage &arkStorage, BSScript::IVMSaveLoadInterface &akSaveLoadInterface,
+                   const BSScript::IStackCallbackSaveInterface &akStackCallbackSaveInterface) {
   const bool metadataWritten =
-      stream.put((unsigned char)0) == 0 && stream.put((unsigned char)0) == 0 &&
-      emptyValue().WriteVariable(stream, handles) &&
-      stream.put((unsigned char)0) == 0 && stream.put((unsigned char)0) == 0 &&
-      callbacks.SaveStackCallback(stream, BSScript::CallbackPtr());
-  if (metadataWritten && stream.put(handles.GetSaveHandleForObject(0)) == 0 &&
-      stream.put(0u) == 0)
+      arkStorage.put((unsigned char)0) == 0 && arkStorage.put((unsigned char)0) == 0 &&
+      emptyValue().WriteVariable(arkStorage, akSaveLoadInterface) &&
+      arkStorage.put((unsigned char)0) == 0 && arkStorage.put((unsigned char)0) == 0 &&
+      akStackCallbackSaveInterface.SaveStackCallback(arkStorage, BSScript::CallbackPtr());
+  if (metadataWritten && arkStorage.put(akSaveLoadInterface.GetSaveHandleForObject(0)) == 0 &&
+      arkStorage.put(0u) == 0)
     return true;
   return false;
 }
@@ -1493,14 +1493,14 @@ static inline void Report(void* logger, const BSScript::LocalICachedErrorMessage
 }
 
 // Writes a script stack's summary to the error logger, one line per property.
-void Stack::DumpBaseDebugInfo(void* logger) const
+void Stack::DumpBaseDebugInfo(void* arkErrorLogger) const
 {
     using BSScript::Internal::CachedErrorMessageImpl;
-    char text[1024];
-    BSsprintf_char_uint64(text, sizeof(text), "Dumping stack %u:", stackID);
-    Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_uint64(text, sizeof(text), "\tFrame count: %u (Page count: %u)", frameCount, pageCount);
-    Report(logger, CachedErrorMessageImpl<char*>(text));
+    char sbuffer[1024];
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Dumping stack %u:", stackID);
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tFrame count: %u (Page count: %u)", frameCount, pageCount);
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
 
     const char* freeze = "<invalid freeze state>";
     switch (freezeState)
@@ -1509,8 +1509,8 @@ void Stack::DumpBaseDebugInfo(void* logger) const
     case 1: freeze = "Freezing"; break;
     case 2: freeze = "Frozen"; break;
     }
-    BSsprintf_char_uint64(text, sizeof(text), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(state), freeze);
-    Report(logger, CachedErrorMessageImpl<char*>(text));
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(state), freeze);
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
 
     const char* type = sInvalidC;
     switch (stackType)
@@ -1519,18 +1519,18 @@ void Stack::DumpBaseDebugInfo(void* logger) const
     case 1: type = sPropInitC; break;
     case 2: type = sInitEventC; break;
     }
-    BSsprintf_char_uint64(text, sizeof(text), "\tType: %s", type);
-    Report(logger, CachedErrorMessageImpl<char*>(text));
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tType: %s", type);
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
 
-    char value[1024];
-    BSScript_Variable_CastToString(&returnValue, value, sizeof(value), true, false);
-    BSsprintf_char_uint64(text, sizeof(text), "\tReturn register: %s", value);
-    Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_uint64(text, sizeof(text), "\tHas stack callback: %s", callback ? "Yes" : "No");
-    Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_uint64(text, sizeof(text), "\tHas unbind object: %s", objectToUnbind ? "Yes" : "No");
-    Report(logger, CachedErrorMessageImpl<char*>(text));
-    Report(logger, CachedErrorMessageImpl<const char*>("\tStack trace:"));
+    char svarString[1024];
+    BSScript_Variable_CastToString(&returnValue, svarString, sizeof(svarString), true, false);
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tReturn register: %s", svarString);
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tHas stack callback: %s", callback ? "Yes" : "No");
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tHas unbind object: %s", objectToUnbind ? "Yes" : "No");
+    Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
+    Report(arkErrorLogger, CachedErrorMessageImpl<const char*>("\tStack trace:"));
 }
 }   // namespace ns_BSScript_Stack_DumpBaseDebugInfo
 
@@ -1716,41 +1716,41 @@ extern "C" const char str_Line_u[];
 extern "C" const char str_s_s_s_5[];
 extern "C" const char str_s_index_u_s[];
 
-void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLogger* log, bool full)
+void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorLogger* arkErrorLogger, bool abVerbose)
 {
-	char buffer[0x400];
-	CachedString_BSFixedString_ctor name;
-	TranslateStackFrame(frame, &name, full);
-	FormatTextBuffer(buffer, 0x400, str_s_s, prefix, name.QString());
-	log->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
+	char sbuffer[0x400];
+	CachedString_BSFixedString_ctor stranslatedFrame;
+	TranslateStackFrame(akFrame, &stranslatedFrame, abVerbose);
+	FormatTextBuffer(sbuffer, 0x400, str_s_s, asPrefix, stranslatedFrame.QString());
+	arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
 
-	BSTSmartPointer<IFunction> function(frame->owningFunction);
-	if (full)
+	BSTSmartPointer<IFunction> function(akFrame->owningFunction);
+	if (abVerbose)
 	{
-		uint32_t ip = frame->ip;
-		FormatTextBuffer(buffer, 0x400, str_s_IP_u, prefix, ip);
+		uint32_t ip = akFrame->ip;
+		FormatTextBuffer(sbuffer, 0x400, str_s_IP_u, asPrefix, ip);
 		if (!function.ptr->GetIsNative() && !function.ptr->GetIsStatic())
 		{
 			uint32_t line = static_cast<ScriptFunction*>(function.ptr)->code.BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(ip);
-			uint32_t len = (uint32_t)strlen(buffer);
-			FormatTextBuffer(buffer + len, sizeof(buffer) - len, str_Instruction_u, line);
+			uint32_t len = (uint32_t)strlen(sbuffer);
+			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, str_Instruction_u, line);
 		}
-		uint32_t lineNumber = 0;
-		if (function.ptr->TranslateIPToLineNumber(ip, &lineNumber))
+		uint32_t uilineNumber = 0;
+		if (function.ptr->TranslateIPToLineNumber(ip, &uilineNumber))
 		{
-			uint32_t len = (uint32_t)strlen(buffer);
-			FormatTextBuffer(buffer + len, sizeof(buffer) - len, str_Line_u, lineNumber);
+			uint32_t len = (uint32_t)strlen(sbuffer);
+			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, str_Line_u, uilineNumber);
 		}
-		log->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
+		arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
 	}
 
-	uint32_t count = frame->size;
+	uint32_t count = akFrame->size;
 	uint32_t page = 0;
 	bool found = false;
 	while (page < pageCount && !found)
 	{
 		StackPage* p = ((capacity >> 31) ? inlinePages : heapPages)[page].page;
-		if ((const char*)frame >= p->data && (const char*)frame < p->data + p->size)
+		if ((const char*)akFrame >= p->data && (const char*)akFrame < p->data + p->size)
 			found = true;
 		else
 		{
@@ -1758,23 +1758,23 @@ void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLogge
 			++page;
 		}
 	}
-	CachedString_BSFixedString_ctor varName;
+	CachedString_BSFixedString_ctor svarName;
 	uint32_t i = 0;
 	if (count)
 	{
 		uint32_t varOffset = 0;
 		do
 		{
-			char valueText[0x3d8];
+			char svarString[0x3d8];
 			uint32_t at = page;
-			if (!(at < pageCount && InPage(((capacity >> 31) ? inlinePages : heapPages)[at].page, frame)))
+			if (!(at < pageCount && InPage(((capacity >> 31) ? inlinePages : heapPages)[at].page, akFrame)))
 			{
 				at = 0;
 				bool hit = false;
 				while (at < pageCount && !hit)
 				{
 					StackPage* p = ((capacity >> 31) ? inlinePages : heapPages)[at].page;
-					if ((const char*)frame >= p->data && (const char*)frame < p->data + p->size)
+					if ((const char*)akFrame >= p->data && (const char*)akFrame < p->data + p->size)
 						hit = true;
 					else
 					{
@@ -1783,28 +1783,28 @@ void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLogge
 					}
 				}
 			}
-			uint32_t offset = (uint32_t)((const char*)frame - ((capacity >> 31) ? inlinePages : heapPages)[at].page->data) + sizeof(StackFrame) + varOffset;
+			uint32_t offset = (uint32_t)((const char*)akFrame - ((capacity >> 31) ? inlinePages : heapPages)[at].page->data) + sizeof(StackFrame) + varOffset;
 			while (offset + sizeof(Variable) > ((capacity >> 31) ? inlinePages : heapPages)[at].page->size)
 			{
 				uint32_t used = ((capacity >> 31) ? inlinePages : heapPages)[at].page->size;
 				offset += ((capacity >> 31) ? inlinePages : heapPages)[at].unk08 - used;
 				++at;
 			}
-			BSScript_Variable_CastToString((Variable*)(((capacity >> 31) ? inlinePages : heapPages)[at].page->data + offset), valueText, 0x3d8, true, false);
-			if (function.ptr && function.ptr->GetVarNameForStackIndex(i, &varName))
+			BSScript_Variable_CastToString((Variable*)(((capacity >> 31) ? inlinePages : heapPages)[at].page->data + offset), svarString, 0x3d8, true, false);
+			if (function.ptr && function.ptr->GetVarNameForStackIndex(i, &svarName))
 			{
-				if (!full && strlen(valueText) > 2 && varName.QString()[0] == ':' && varName.QString()[1] == ':')
+				if (!abVerbose && strlen(svarString) > 2 && svarName.QString()[0] == ':' && svarName.QString()[1] == ':')
 					continue;
-				char shortName[0x1e];
-				strncpy_s(shortName, varName.QString(), 0x1d);
-				shortName[0x1d] = 0;
-				FormatTextBuffer(buffer, 0x400, str_s_s_s_5, prefix, shortName, valueText);
+				char strimmedVarName[0x1e];
+				strncpy_s(strimmedVarName, svarName.QString(), 0x1d);
+				strimmedVarName[0x1d] = 0;
+				FormatTextBuffer(sbuffer, 0x400, str_s_s_s_5, asPrefix, strimmedVarName, svarString);
 			}
 			else
 			{
-				FormatTextBuffer(buffer, 0x400, str_s_index_u_s, prefix, i, valueText);
+				FormatTextBuffer(sbuffer, 0x400, str_s_index_u_s, asPrefix, i, svarString);
 			}
-			log->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
+			arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
 		} while (++i, varOffset += sizeof(Variable), i < count);
 	}
 }

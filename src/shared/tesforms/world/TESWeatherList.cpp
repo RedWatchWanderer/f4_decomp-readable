@@ -193,11 +193,11 @@ struct TESWeatherList {
 };
 
 // Returns whether the list holds a nonzero entry for key.
-uint32_t TESWeatherList_UsesWeather(const TESWeatherList* node, TESWeather* key) {
+uint32_t TESWeatherList_UsesWeather(const TESWeatherList* node, TESWeather* apWeather) {
     bool found = false;
     for (; !found && node && node->m_item; node = node->m_pkNext) {
         WeatherEntry* item = node->m_item;
-        if (item->pWeather == key && item->GetValue() != 0) {
+        if (item->pWeather == apWeather && item->GetValue() != 0) {
             found = true;
         } else {
             found = false;
@@ -342,15 +342,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather(FormReference<TESWeather>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather(FormReference<TESWeather>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESWeather*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESWeather*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -365,9 +365,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESWeather.
-TESWeather* TESForm_DefaultFormIDResolver_TESWeather_operator_call(Context* context, const uint32_t* formID)
+TESWeather* TESForm_DefaultFormIDResolver_TESWeather_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESWeather_operator_call
 
@@ -395,7 +395,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -408,9 +408,9 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)

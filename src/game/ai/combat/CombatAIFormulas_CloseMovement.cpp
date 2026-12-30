@@ -42,10 +42,10 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call
@@ -63,10 +63,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -434,7 +434,7 @@ struct Actor_GetCombatStyle_Result {
     float unk80;
 };
 
-void CombatAIFormulas_CalcFallbackChance(float a, float b, float c, float d) {
+void CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float d) {
     Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackChanceMax_uValue_str;
     float factor_unknown = fCombatFallbackChanceMin_uValue_str;
@@ -454,11 +454,11 @@ extern "C" float fCombatFallbackDistanceMax_uValue_str;
 extern "C" float fCombatFallbackDistanceMin_uValue_str;
 extern "C" float real_40000000;
 
-extern "C" float CombatAIFormulas_CalcFallbackDistance(Actor* self)
+extern "C" float CombatAIFormulas_CalcFallbackDistance(Actor* apActor)
 {
-    void* obj = Actor_GetCombatStyle(self);
+    void* obj = Actor_GetCombatStyle(apActor);
     float xmm6 = CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x80), fCombatFallbackDistanceMin_uValue_str, fCombatFallbackDistanceMax_uValue_str);
-    float xmm0 = Actor_GetRadius(self) * real_40000000;
+    float xmm0 = Actor_GetRadius(apActor) * real_40000000;
     if (xmm6 > xmm0) {
         xmm0 = xmm6;
     }
@@ -510,7 +510,7 @@ struct Actor_GetCombatStyle_Result {
     float unk80;
 };
 
-void CombatAIFormulas_CalcFallbackWaitTime(float a, float b, float c, float d) {
+void CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, float d) {
     Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackWaitTimeMax_uValue_str;
     float factor_unknown = fCombatFallbackWaitTimeMin_uValue_str;
@@ -719,9 +719,9 @@ extern float fCombatChargingDistanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x8C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatChargingDistanceMin_uValue_str and fCombatChargingDistanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcChargeDistance(void* object)
+float CombatAIFormulas_CalcChargeDistance(void* apActor)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x8C), fCombatChargingDistanceMin_uValue_str, fCombatChargingDistanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(apActor) + 0x8C), fCombatChargingDistanceMin_uValue_str, fCombatChargingDistanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcChargeDistance
 
@@ -823,10 +823,10 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call
@@ -836,10 +836,10 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call
@@ -860,9 +860,9 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl(void* entry)
+bool CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl
@@ -874,10 +874,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call(void* context, ManagedObject* const& object)
+bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -894,10 +894,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

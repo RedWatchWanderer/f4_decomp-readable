@@ -384,21 +384,21 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void flexExtDestroyAsset(void*);
 
-void NVFlex_UnloadDebris(DebrisTemplate* apArg1)
+void NVFlex_UnloadDebris(DebrisTemplate* t)
 {
-    if (apArg1 != 0)
+    if (t != 0)
     {
-        if (apArg1->m8 != 0)
+        if (t->m8 != 0)
         {
-            flexExtDestroyAsset(apArg1->m8);
+            flexExtDestroyAsset(t->m8);
         }
-        void* value3 = apArg1->m0;
-        if (apArg1->m0 != 0)
+        void* value3 = t->m0;
+        if (t->m0 != 0)
         {
-            void* value2 = apArg1->m0;
+            void* value2 = t->m0;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                void* value = apArg1->m0;
+                void* value = t->m0;
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 value2 = value;
             }
@@ -409,7 +409,7 @@ void NVFlex_UnloadDebris(DebrisTemplate* apArg1)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, t, 0);
     }
 }
 }   // namespace ns_NVFlex_UnloadDebris
@@ -555,15 +555,15 @@ void LoadDebrisPrefs() {
     } else {
       char weapon[256];
       int countMin = 0, countMax = 0;
-      float strengthMin = 1.0f, strengthMax = 1.0f, radius = 1.0f, bias = 1.0f;
-      if (sscanf(buf, "%s %f %f %f %f %d %d", weapon, &strengthMin, &strengthMax, &radius, &bias, &countMin, &countMax) > 1) {
+      float strengthMin = 1.0f, strengthMax = 1.0f, bias = 1.0f, radius = 1.0f;
+      if (sscanf(buf, "%s %f %f %f %f %d %d", weapon, &strengthMin, &strengthMax, &bias, &radius, &countMin, &countMax) > 1) {
         WeaponDebris *debris = new WeaponDebris;
         debris->weapon = new char[strlen(weapon)+1];
         strcpy(debris->weapon, weapon);
         debris->strengthMin = strengthMin;
         debris->strengthMax = strengthMax;
-        debris->radius = radius;
-        debris->bias = bias;
+        debris->radius = bias;
+        debris->bias = radius;
         debris->countMin = countMin;
         debris->countMax = countMax;
         NVFlex_explosionTemplates.Append(debris);
@@ -582,10 +582,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Debris_lambda_6c6a24e9_operator_call(const uint32_t& key, void* const& item)
+bool Debris_lambda_6c6a24e9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -598,10 +598,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Debris_lambda_dac6b0aa_operator_call(const uint32_t& key, void* const& item)
+bool Debris_lambda_dac6b0aa_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -614,10 +614,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Debris_lambda_21c9cc1a_operator_call(void* context, ManagedObject* const& object)
+bool Debris_lambda_21c9cc1a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -634,10 +634,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Debris_lambda_21c9cc1a_helper_func_cdecl(ManagedObject* const& object)
+bool Debris_lambda_21c9cc1a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -652,9 +652,9 @@ namespace ns_Debris_lambda_dd4abb8e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Debris_lambda_dd4abb8e_operator_call(void*, void* entry)
+bool Debris_lambda_dd4abb8e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Debris_lambda_dd4abb8e_operator_call
@@ -677,16 +677,16 @@ struct TraversalVisitor;
 int NVFlex_CollectMeshes_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = NVFlex_CollectMeshes_operator_call(visitor, node);
+    if (apAVObject) {
+        result = NVFlex_CollectMeshes_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -729,9 +729,9 @@ Element* AllocateArray(size_t count)
     return memory;
 }
 
-char* std_Allocate_char_Debris(size_t count)
+char* std_Allocate_char_Debris(size_t _Count)
 {
-    return AllocateArray<char>(count);
+    return AllocateArray<char>(_Count);
 }
 }   // namespace ns_std_Allocate_char_Debris
 
@@ -959,14 +959,14 @@ struct StrRep {
 
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
 
-StrRep* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris(StrRep* self, const char* s)
+StrRep* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris(StrRep* self, const char* _Ptr)
 {
     self->cap = 15;
     self->size = 0;
     self->buf[0] = 0;
     uint64_t n;
-    if (!*s) n = 0; else n = strlen(s);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(self, s, n);
+    if (!*_Ptr) n = 0; else n = strlen(_Ptr);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(self, _Ptr, n);
     return self;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris
@@ -1067,19 +1067,19 @@ static inline void* getIos(Stream* stream)
     return reinterpret_cast<char*>(stream) + stream->vtable->unk04;
 }
 
-Result* std_basic_ostream_sentry_ctor(Result* out, Stream* stream)
+Result* std_basic_ostream_sentry_ctor(Result* out, Stream* _Ostr)
 {
-    out->stream = stream;
+    out->stream = _Ostr;
 
-    if (imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(stream)))
+    if (imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(_Ostr)))
         imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(out->stream))->unk08();
 
-    if (imp_good_ios_base_std_QEBA_NXZ(getIos(stream))) {
-        if (imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(stream)))
-            imp_flush_basic_ostream_DU_char_traits_D_std_std_QEAAAEAV12_XZ(imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(stream)));
+    if (imp_good_ios_base_std_QEBA_NXZ(getIos(_Ostr))) {
+        if (imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(_Ostr)))
+            imp_flush_basic_ostream_DU_char_traits_D_std_std_QEAAAEAV12_XZ(imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(_Ostr)));
     }
 
-    out->good = imp_good_ios_base_std_QEBA_NXZ(getIos(stream));
+    out->good = imp_good_ios_base_std_QEBA_NXZ(getIos(_Ostr));
     return out;
 }
 }   // namespace ns_std_basic_ostream_sentry_ctor
@@ -1475,9 +1475,9 @@ public:
     void** items() { return (void**)data; }
 };
 
-uint32_t PointerArray_140261300::NVFlex_CollectMeshes_operator_call(Source_140261300* source)
+uint32_t PointerArray_140261300::NVFlex_CollectMeshes_operator_call(Source_140261300* apAVObject)
 {
-    void* clone = source->Clone();
+    void* clone = apAVObject->Clone();
     if (clone)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
@@ -1783,12 +1783,12 @@ struct NVFlex_DebrisTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NVFlex_DebrisTemplatePtrArray::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add(NVFlex_DebrisTemplate* const& item)
+uint32_t NVFlex_DebrisTemplatePtrArray::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add(NVFlex_DebrisTemplate* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(NVFlex_DebrisTemplate*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NVFlex_DebrisTemplate**>(data)[index]) NVFlex_DebrisTemplate*(item);
+        new (&static_cast<NVFlex_DebrisTemplate**>(data)[index]) NVFlex_DebrisTemplate*(aValue);
     }
     return index;
 }
@@ -1804,12 +1804,12 @@ struct NVFlex_ExplosionTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NVFlex_ExplosionTemplatePtrArray::BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Add(NVFlex_ExplosionTemplate* const& item)
+uint32_t NVFlex_ExplosionTemplatePtrArray::BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Add(NVFlex_ExplosionTemplate* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(NVFlex_ExplosionTemplate*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NVFlex_ExplosionTemplate**>(data)[index]) NVFlex_ExplosionTemplate*(item);
+        new (&static_cast<NVFlex_ExplosionTemplate**>(data)[index]) NVFlex_ExplosionTemplate*(aValue);
     }
     return index;
 }
@@ -1825,12 +1825,12 @@ struct BSTriShapePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTriShapePtrArray::BSTArray_BSTriShape_BSTArrayHeapAllocator_Add(BSTriShape* const& item)
+uint32_t BSTriShapePtrArray::BSTArray_BSTriShape_BSTArrayHeapAllocator_Add(BSTriShape* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTriShape*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTriShape**>(data)[index]) BSTriShape*(item);
+        new (&static_cast<BSTriShape**>(data)[index]) BSTriShape*(aValue);
     }
     return index;
 }
@@ -1862,7 +1862,7 @@ extern void* BSTArrayBase_IAllocatorFunctor_vftable[4];
 
 void BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(ArrayItem_1402617d0* item, void* source, uint64_t wordIndex);
 
-uint32_t BSTArray_Add_DebrisTemplate(ItemContainer_1402617d0* array, void* source)
+uint32_t BSTArray_Add_DebrisTemplate(ItemContainer_1402617d0* array, void* amValue)
 {
     const uint32_t capacity = array->storage.capacity;
     Functor_1402617d0 functor;
@@ -1873,7 +1873,7 @@ uint32_t BSTArray_Add_DebrisTemplate(ItemContainer_1402617d0* array, void* sourc
     const uint64_t wordIndex = static_cast<uint64_t>(index) * 3;
     ArrayItem_1402617d0* item = reinterpret_cast<ArrayItem_1402617d0*>(static_cast<uint64_t*>(array->storage.data) + wordIndex);
     if (item)
-        BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(item, source, wordIndex);
+        BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(item, amValue, wordIndex);
     return index;
 }
 }   // namespace ns_BSTArray_Add_DebrisTemplate
@@ -1887,12 +1887,12 @@ struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t NiPoint3Array::Add(NiPoint3&& item)
+uint32_t NiPoint3Array::Add(NiPoint3&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(item);
+    new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_Debris
@@ -2024,10 +2024,10 @@ struct NVFlex_CreatureTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_CreatureTemplatePtrArray::Clear(bool freeMemory)
+void NVFlex_CreatureTemplatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2045,10 +2045,10 @@ struct NVFlex_DebrisTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_DebrisTemplatePtrArray::Clear(bool freeMemory)
+void NVFlex_DebrisTemplatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2066,10 +2066,10 @@ struct NVFlex_ExplosionTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_ExplosionTemplatePtrArray::Clear(bool freeMemory)
+void NVFlex_ExplosionTemplatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2087,10 +2087,10 @@ struct BSTriShapePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTriShapePtrArray::Clear(bool freeMemory)
+void BSTriShapePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2111,7 +2111,7 @@ struct ArrayNode {
 };
 
 // Clears the owned nodes, optionally releasing the outer node's own block.
-void BSTArray_Clear_DebrisTemplate(ArrayNode* self, bool freeSelf)
+void BSTArray_Clear_DebrisTemplate(ArrayNode* self, bool abFreeMemory)
 {
     ArrayNode* p = (ArrayNode*)self->alloc.data;
     if (p) {
@@ -2129,7 +2129,7 @@ void BSTArray_Clear_DebrisTemplate(ArrayNode* self, bool freeSelf)
                 --i;
             } while (i);
         }
-        if (freeSelf)
+        if (abFreeMemory)
             self->alloc.Deallocate();
         self->size = 0;
     }
@@ -2214,10 +2214,10 @@ struct Array_140261c80 {
     BSTArrayBase base;  // 10
 };
 
-void Array_140261c80::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array_140261c80::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve
 
@@ -2415,12 +2415,12 @@ struct FBX : mysb_t {
 };
 
 // std::basic_filebuf<char>::_Initcvt  // src: PDB 1.10.155
-void std_basic_filebuf_char_std_char_traits_char_Initcvt(FBX* pthis, const cvt_t* pcvt)
+void std_basic_filebuf_char_std_char_traits_char_Initcvt(FBX* pthis, const cvt_t* _Newpcvt)
 {
-    if (pcvt->always_noconv())
+    if (_Newpcvt->always_noconv())
         *(const cvt_t**)(pthis + 0x78) = 0;
     else {
-        *(const cvt_t**)(pthis + 0x78) = pcvt;
+        *(const cvt_t**)(pthis + 0x78) = _Newpcvt;
         pthis->DoInit();
     }
 }
@@ -2679,12 +2679,12 @@ struct String {
 };
 
 // Appends count copies of ch.  src: reasoned name (the same steps as std::string::append(count, ch))
-String& String::Append(size_t count, char ch)
+String& String::Append(size_t _Count, char _Ch)
 {
-    if ((size_t)-1 - length <= count)
+    if ((size_t)-1 - length <= _Count)
         std::_Xlength_error("string too long");
-    if (0 < count) {
-        size_t newLength = length + count;
+    if (0 < _Count) {
+        size_t newLength = length + _Count;
         if ((size_t)-2 < newLength)
             std::_Xlength_error("string too long");
         if (reserved < newLength)
@@ -2693,10 +2693,10 @@ String& String::Append(size_t count, char ch)
             SetEnd(0);
         if (0 < newLength) {
             size_t end = length;
-            if (count == 1)
-                Data()[end] = ch;
+            if (_Count == 1)
+                Data()[end] = _Ch;
             else
-                memset(Data() + end, ch, count);
+                memset(Data() + end, _Ch, _Count);
             SetEnd(newLength);
         }
     }
@@ -2779,16 +2779,16 @@ __forceinline bool SmallString::Grow(size_t count)
     return 0 < count;
 }
 
-SmallString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(SmallString* string, size_t count, char value)
+SmallString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(SmallString* string, size_t _Count, char _Ch)
 {
-    if (count == SIZE_MAX)
+    if (_Count == SIZE_MAX)
     {
         std::_Xlength_error("string too long");
     }
-    if (string->Grow(count))
+    if (string->Grow(_Count))
     {
-        string->Fill(0, count, value);
-        string->EndAt(count);
+        string->Fill(0, _Count, _Ch);
+        string->EndAt(_Count);
     }
     return string;
 }
@@ -2849,9 +2849,9 @@ struct error_category : std::error_category
     std::error_condition std_error_category_default_error_condition(int value) const;
 };
 
-std::error_condition error_category::std_error_category_default_error_condition(int value) const
+std::error_condition error_category::std_error_category_default_error_condition(int _Errval) const
 {
-    return std::error_condition(value, *this);
+    return std::error_condition(_Errval, *this);
 }
 }   // namespace ns_std_error_category_default_error_condition
 
@@ -2904,18 +2904,18 @@ bool std_error_category_equivalent_error_code(const void* owner, const QueryKey*
 // @f4 0x140262ba0
 namespace ns_std_error_category_equivalent_error_condition {
 // src: RTTI and the VC2012 error_category::equivalent overload for error_condition.
-bool std_error_category_equivalent_error_condition(const std::error_category& category, int value, const std::error_condition& condition)
+bool std_error_category_equivalent_error_condition(const std::error_category& category, int _Errval, const std::error_condition& _Cond)
 {
-    return category.std::error_category::equivalent(value, condition);
+    return category.std::error_category::equivalent(_Errval, _Cond);
 }
 }   // namespace ns_std_error_category_equivalent_error_condition
 
 // @f4 0x140262cb0
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_erase_Debris_2 {
 // src: the bounds check, trailing null and returned string identify the suffix erase overload.
-std::string& EraseStringSuffix(std::string& text, std::string::size_type position)
+std::string& EraseStringSuffix(std::string& text, std::string::size_type _Off)
 {
-    return text.erase(position);
+    return text.erase(_Off);
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_erase_Debris_2
 
@@ -2932,9 +2932,9 @@ struct InitAccess : std::basic_streambuf<char> {
     using std::basic_streambuf<char>::_Init;
 };
 
-void std_basic_filebuf_char_std_char_traits_char_imbue(StreamBufferLayout* object, const std::locale& locale)
+void std_basic_filebuf_char_std_char_traits_char_imbue(StreamBufferLayout* object, const std::locale& _Loc)
 {
-    std::codecvt_base* facet = std_use_facet_std_codecvt_char_char_int(locale);
+    std::codecvt_base* facet = std_use_facet_std_codecvt_char_char_int(_Loc);
     if (facet->always_noconv())
         object->facet = 0;
     else {
@@ -2962,9 +2962,9 @@ struct _Generic_error_category {
     StrRep* message(StrRep* out, int err);
 };
 
-StrRep* _Generic_error_category::message(StrRep* out, int err)
+StrRep* _Generic_error_category::message(StrRep* out, int _Errcode)
 {
-    const char* s = std::_Syserror_map(err);
+    const char* s = std::_Syserror_map(_Errcode);
     if (!s) s = "unknown error";
     out->cap = 15;
     out->size = 0;
@@ -3069,23 +3069,23 @@ private:
 };
 
 // Changes the file position by off in the given direction.  src: RTTI
-StreamPosition FileBuffer::seekoff(long long off, int way)
+StreamPosition FileBuffer::seekoff(long long _Off, int _Way)
 {
-    fpos_t fileposition;
+    fpos_t _Fileposition;
 
     if (gptr() == &_Mychar
-        && way == SeekCur
+        && _Way == SeekCur
         && _Pcvt == 0)
-        off -= (long long)sizeof(char);
+        _Off -= (long long)sizeof(char);
 
     if (_Myfile == 0 || !std_basic_filebuf_char_std_char_traits_char_Endwrite(this)
-        || ((off != 0 || way != SeekCur)
-            && _fseeki64(_Myfile, off, way) != 0)
-        || fgetpos(_Myfile, &fileposition) != 0)
+        || ((_Off != 0 || _Way != SeekCur)
+            && _fseeki64(_Myfile, _Off, _Way) != 0)
+        || fgetpos(_Myfile, &_Fileposition) != 0)
         return StreamPosition(std::_BADOFF);
 
     std_basic_filebuf_char_std_char_traits_char_Reset_back(this);
-    return StreamPosition(_State, fileposition);
+    return StreamPosition(_State, _Fileposition);
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_seekoff
 
@@ -3116,19 +3116,19 @@ bool std_basic_filebuf_char_std_char_traits_char_Endwrite(FileBuf* buf);
 void std_basic_filebuf_char_std_char_traits_char_Reset_back(FileBuf* buf);
 
 // src: reasoned name (standard library file buffer, seek to a stored position)
-StreamPos FileBuf::SeekPos(StreamPos pos)
+StreamPos FileBuf::SeekPos(StreamPos _Pos)
 {
-    fpos_t filePosition = pos.position;
-    long long offset = pos.offset;
+    fpos_t _Fileposition = _Pos.position;
+    long long offset = _Pos.offset;
     if (this->file == 0 || !std_basic_filebuf_char_std_char_traits_char_Endwrite(this)
-        || fsetpos(this->file, &filePosition) != 0
+        || fsetpos(this->file, &_Fileposition) != 0
         || (offset != 0 && _fseeki64(this->file, offset, SEEK_CUR) != 0)
-        || fgetpos(this->file, &filePosition) != 0) {
+        || fgetpos(this->file, &_Fileposition) != 0) {
         return StreamPos(std::_BADOFF, 0, 0);
     }
-    this->state = pos.state;
+    this->state = _Pos.state;
     std_basic_filebuf_char_std_char_traits_char_Reset_back(this);
-    return StreamPos(0, filePosition, this->state);
+    return StreamPos(0, _Fileposition, this->state);
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_seekpos
 

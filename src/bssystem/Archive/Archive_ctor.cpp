@@ -176,8 +176,8 @@ Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArch
                     folderNameOffsets[i] = folderNameOffset;
                     folderNameOffset += clength;
                 } else {
-                    char tempBuffer[256];
-                    Read(tempBuffer, clength);
+                    char ptempBuffer[256];
+                    Read(ptempBuffer, clength);
                 }
             }
             ArchiveFile* files = new ArchiveFile[folders[i].fileCount];

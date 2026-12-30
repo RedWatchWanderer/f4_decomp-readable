@@ -1317,9 +1317,9 @@ struct ListBin
     void PushNode(uint64_t index, BinLNode* node);
 };
 
-void ListBin::PushNode(uint64_t index, BinLNode* node)
+void ListBin::PushNode(uint64_t idx, BinLNode* node)
 {
-    BinLNode* existing = buckets[index];
+    BinLNode* existing = buckets[idx];
 
     if (existing != 0)
     {
@@ -1334,8 +1334,8 @@ void ListBin::PushNode(uint64_t index, BinLNode* node)
         node->prev = node;
     }
 
-    buckets[index] = node;
-    bitmask |= (uint64_t)1 << index;
+    buckets[idx] = node;
+    bitmask |= (uint64_t)1 << idx;
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_PushNode
 

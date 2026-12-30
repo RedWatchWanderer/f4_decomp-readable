@@ -11,13 +11,13 @@ struct TargetStruct
     float field_24;
 };
 
-extern "C" bool NiVectorExtraData_IsEqual(const TargetStruct* self, const TargetStruct* other)
+extern "C" bool NiVectorExtraData_IsEqual(const TargetStruct* self, const TargetStruct* pObject)
 {
-    if (other != nullptr &&
-        self->field_18 == other->field_18 &&
-        self->field_1c == other->field_1c &&
-        self->field_20 == other->field_20 &&
-        self->field_24 == other->field_24)
+    if (pObject != nullptr &&
+        self->field_18 == pObject->field_18 &&
+        self->field_1c == pObject->field_1c &&
+        self->field_20 == pObject->field_20 &&
+        self->field_24 == pObject->field_24)
     {
         return true;
     }

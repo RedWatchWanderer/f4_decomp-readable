@@ -267,11 +267,11 @@ struct MovementHandlerAgentPlayerControls {
     void* pRegisterInterface;
 };
 
-extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(MovementHandlerAgentPlayerControls* self, void* arg)
+extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(MovementHandlerAgentPlayerControls* self, void* arRegisterInterface)
 {
-    self->pRegisterInterface = arg;
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->func08(arg, &IMovementSetPlayerControls_TypeString, self->unk20);
+    self->pRegisterInterface = arRegisterInterface;
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arRegisterInterface);
+    vtbl->func08(arRegisterInterface, &IMovementSetPlayerControls_TypeString, self->unk20);
     void* p = self->pRegisterInterface;
     Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(p);
     vtbl2->func08(p, &IMovementQueryDesiredDeltas_TypeString, self->unk28);
@@ -384,9 +384,9 @@ public:
     uint32_t value;                 // 0x68
 };
 
-void MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead& stream)
+void MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead& arInitStream)
 {
-    SetValue(LoadedValue(&stream));
+    SetValue(LoadedValue(&arInitStream));
     CheckIdleState();
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_Init
@@ -465,15 +465,15 @@ struct MovementHandlerAgentPlayerControls {
     float DampenAccelerationMultiplier;
 };
 
-extern "C" void MovementHandlerAgentPlayerControls_SaveGame(const MovementHandlerAgentPlayerControls* self, VTable** obj)
+extern "C" void MovementHandlerAgentPlayerControls_SaveGame(const MovementHandlerAgentPlayerControls* self, VTable** arStream)
 {
-    VTable* vtable = *obj;
-    vtable->unk20(obj, self->eInputType);
-    VTable* vtable2 = *obj;
+    VTable* vtable = *arStream;
+    vtable->unk20(arStream, self->eInputType);
+    VTable* vtable2 = *arStream;
     float value = self->DampenAccelerationMultiplier;
     typedef void (*Func08)(void*, float);
     Func08 func = reinterpret_cast<Func08>(vtable2->unk08);
-    func(obj, value);
+    func(arStream, value);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_SaveGame
 
@@ -699,15 +699,15 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 // src: RTTI MovementHandlerAgentPlayerControls; reasoned movement-vector query.
-void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *result) {
+void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEuler) {
   void *controller = *reinterpret_cast<void *const *>(
       static_cast<const uint8_t *>(component) - 0x18);
-  result->x = NiPoint3_ZERO;
-  result->y = NiPoint3_ZERO_y;
-  result->z = NiPoint3_ZERO_z;
+  arOutEuler->x = NiPoint3_ZERO;
+  arOutEuler->y = NiPoint3_ZERO_y;
+  arOutEuler->z = NiPoint3_ZERO_z;
   typedef void (*Query)(void *, NiPoint3 *);
   reinterpret_cast<Query>((*static_cast<void ***>(controller))[9])(controller,
-                                                                  result);
+                                                                  arOutEuler);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
 
@@ -726,12 +726,12 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* apArg1)
+void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* arOutEuler)
 {
-	apArg1->f0 = NiPoint3_ZERO;
-	apArg1->f4 = NiPoint3_ZERO_y;
+	arOutEuler->f0 = NiPoint3_ZERO;
+	arOutEuler->f4 = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
-	apArg1->f8 = v0;
+	arOutEuler->f8 = v0;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle
 
@@ -826,9 +826,9 @@ struct MovementHandlerAgentPlayerControls {
 };
 
 // Returns the sub-controller matching the descriptor's type tag, or null.
-void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const BSFixedString& desc)
+void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const BSFixedString& arStage)
 {
-    uint64_t type = desc.pData;
+    uint64_t type = arStage.pData;
     if (type == IMovementHandlerAgent_StageString) {
         if (!self) return nullptr;
         return &self->field18;
@@ -889,11 +889,11 @@ void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedSt
 // src: RTTI AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the MovementAgent
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_MovementHandlerAgentPlayerControls;
     return creator;
 }
@@ -930,14 +930,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentPlayerControls;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor
@@ -1342,9 +1342,9 @@ public:
     void BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* agent);
 };
 
-void MovementHandlerAgentPlayerControlsCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* agent)
+void MovementHandlerAgentPlayerControlsCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* apCreatedObject)
 {
-    delete agent;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls
 

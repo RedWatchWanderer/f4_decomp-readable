@@ -24,9 +24,9 @@ struct NiPSysGravityFieldModifier
 
 bool NiPSysFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSysGravityFieldModifier* other);
 
-bool NiPSysGravityFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSysGravityFieldModifier* other)
+bool NiPSysGravityFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSysGravityFieldModifier* pkObject)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
+	return NiPSysFieldModifier_IsEqual(self, pkObject) && pkObject->m_kDirection_x == self->m_kDirection_x && pkObject->m_kDirection_y == self->m_kDirection_y && pkObject->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysGravityFieldModifier_IsEqual
 
@@ -426,8 +426,8 @@ struct NiPSysData {
 };
 
 // src: reasoned from the NiPSysGravityFieldModifier update caller
-void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, float time,
-                                 NiPSysData &data) {
+void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, float fTime,
+                                 NiPSysData &pkData) {
     NiTransform field = modifier.field->world;
     const NiTransform &target = modifier.target->world;
     NiTransform inverse;
@@ -449,9 +449,9 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
         force = NiPoint3(0.0f, 0.0f, 0.0f);
     }
     force *= modifier.magnitude;
-    for (unsigned short i = 0; i < data.activeCount; ++i) {
-        NiParticleInfo &particle = data.particles[i];
-        float delta = time - particle.m_fLastUpdate;
+    for (unsigned short i = 0; i < pkData.activeCount; ++i) {
+        NiParticleInfo &particle = pkData.particles[i];
+        float delta = fTime - particle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
         if (delta != 0.0f) {

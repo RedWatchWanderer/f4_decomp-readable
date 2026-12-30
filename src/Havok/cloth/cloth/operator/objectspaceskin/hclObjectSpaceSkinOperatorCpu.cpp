@@ -128,14 +128,14 @@ public:
     char m_usage[0x10];              // 48
 };
 
-void hclObjectSpaceSkinOperator::RegisterUsage(hclOperatorDependencies* deps) const
+void hclObjectSpaceSkinOperator::RegisterUsage(hclOperatorDependencies* tracker) const
 {
     int count = m_indices.m_size;
     if (count > 0) {
         for (int i = 0; i < count; i++)
-            hclTransformSetUsageTracker_flagTransformRead(deps, m_bufferIndex, m_indices.m_data[i], 0);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, m_bufferIndex, m_indices.m_data[i], 0);
     } else {
-        hclObjectSpaceDeformer_flagTransformsRead((void*)m_usage, deps, m_bufferIndex);
+        hclObjectSpaceDeformer_flagTransformsRead((void*)m_usage, tracker, m_bufferIndex);
     }
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_getTransformSetUsage

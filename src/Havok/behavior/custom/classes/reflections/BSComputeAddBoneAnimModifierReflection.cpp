@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSComputeAddBoneAnimModifier(Object* apArg1)
+void cleanupLoadedObjectBSComputeAddBoneAnimModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSComputeAddBoneAnimModifier
 
@@ -44,9 +44,9 @@ void BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(Result* result, 
 // Builds the result with no flags and returns its value.
 void* getVtableBSComputeAddBoneAnimModifier()
 {
-    Result result;
-    BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSComputeAddBoneAnimModifier
 

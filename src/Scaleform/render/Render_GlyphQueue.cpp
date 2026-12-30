@@ -54,12 +54,12 @@ Result Scaleform_HashSetBase_GetAlt_GlyphParamHash(Object* apThis, GlyphParamHas
 #else
 typedef unsigned int Result;
 #endif
-Result Scaleform_HashSetBase_GetAlt_GlyphParamHash(Object* apThis, GlyphParamHash* apArg1)
+Result Scaleform_HashSetBase_GetAlt_GlyphParamHash(Object* apThis, GlyphParamHash* key)
 {
 	Type3_0* v0 = apThis->p0;
 	if (v0)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_GlyphParamHash(apThis, apArg1, (((((((((unsigned __int64)apArg1->p0->u10 + (unsigned __int64)apArg1->p0->u10) ^ (unsigned __int64)apArg1->p0->u12) ^ (unsigned __int64)apArg1->p0->ue) ^ (unsigned __int64)apArg1->p0->uc) ^ (unsigned __int64)apArg1->p0->ua) ^ (unsigned __int64)apArg1->p0->u8) ^ (apArg1->p0->u0 >> 6)) ^ apArg1->p0->u0) & v0->u8, apArg1->p0);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_GlyphParamHash(apThis, key, (((((((((unsigned __int64)key->p0->u10 + (unsigned __int64)key->p0->u10) ^ (unsigned __int64)key->p0->u12) ^ (unsigned __int64)key->p0->ue) ^ (unsigned __int64)key->p0->uc) ^ (unsigned __int64)key->p0->ua) ^ (unsigned __int64)key->p0->u8) ^ (key->p0->u0 >> 6)) ^ key->p0->u0) & v0->u8, key->p0);
 	if ((__int64)r0 >= 0)
 	{
 	return (Result)&v0[r0 + 1];
@@ -373,16 +373,16 @@ struct KeyTable {
     Storage* storage;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_GlyphParamHash(KeyTable* table, Key** keyPtr, uint64_t index)
+int64_t Scaleform_HashSetBase_findIndexCore_GlyphParamHash(KeyTable* table, Key** keyPtr, uint64_t hashValue)
 {
     Storage* storage = table->storage;
-    Entry* entry = &storage->entries[index];
-    int64_t current = index;
-    if (entry->next == -2 || entry->hash != index) {
+    Entry* entry = &storage->entries[hashValue];
+    int64_t current = hashValue;
+    if (entry->next == -2 || entry->hash != hashValue) {
         return -1;
     }
     for (;;) {
-        if (entry->hash == index) {
+        if (entry->hash == hashValue) {
             if (*entry->key == **keyPtr) {
                 return current;
             }
@@ -539,12 +539,12 @@ struct GlyphRect
 	unsigned short u6;
 };
 
-GlyphRect* Scaleform_Render_GlyphRect_ctor(GlyphRect* apThis, unsigned short auiArg1, unsigned short auiArg2, unsigned short auiArg3, unsigned short auiArg4)
+GlyphRect* Scaleform_Render_GlyphRect_ctor(GlyphRect* apThis, unsigned short x_, unsigned short y_, unsigned short w_, unsigned short h_)
 {
-	apThis->u0 = (unsigned short)auiArg1;
-	apThis->u2 = (unsigned short)auiArg2;
-	apThis->u6 = (unsigned short)((unsigned short)auiArg4);
-	apThis->u4 = (unsigned short)auiArg3;
+	apThis->u0 = (unsigned short)x_;
+	apThis->u2 = (unsigned short)y_;
+	apThis->u6 = (unsigned short)((unsigned short)h_);
+	apThis->u4 = (unsigned short)w_;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_GlyphRect_ctor
@@ -629,11 +629,11 @@ struct Type3_8
 	unsigned __int64 u0;
 };
 
-void Scaleform_HashNode_operator_assign_GlyphParamHash(Object* apThis, Arg1* apArg1)
+void Scaleform_HashNode_operator_assign_GlyphParamHash(Object* apThis, Arg1* src)
 {
-	apThis->u0 = apArg1->p0->u0;
-	Type3_8* v0 = apArg1->p8;
-	apThis->u8 = apArg1->p8->u0;
+	apThis->u0 = src->p0->u0;
+	Type3_8* v0 = src->p8;
+	apThis->u8 = src->p8->u0;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GlyphParamHash
 
@@ -654,10 +654,10 @@ struct Object
 	unsigned short u2;
 };
 
-Object* Scaleform_Render_Point_short_operator_assign(Object* apThis, Arg1* apArg1)
+Object* Scaleform_Render_Point_short_operator_assign(Object* apThis, Arg1* pt)
 {
-	unsigned short v0 = apArg1->u2;
-	apThis->u0 = (unsigned short)apArg1->u0;
+	unsigned short v0 = pt->u2;
+	apThis->u0 = (unsigned short)pt->u0;
 	apThis->u2 = (unsigned short)v0;
 	return apThis;
 }
@@ -808,10 +808,10 @@ struct Object
 	unsigned __int64 u0;
 };
 
-unsigned __int64 Scaleform_ArrayUnsafeBase_operator_index(Object* apThis, unsigned __int64 auiArg1)
+unsigned __int64 Scaleform_ArrayUnsafeBase_operator_index(Object* apThis, unsigned __int64 i)
 {
 
-	return (auiArg1 * 0x70) + apThis->u0;
+	return (i * 0x70) + apThis->u0;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_operator_index
 
@@ -894,9 +894,9 @@ struct HashNode
     uint16_t unk12;
 };
 
-uint64_t Scaleform_Render_GlyphParamHash_operator_call(void* unused, HashNode** nodePtr)
+uint64_t Scaleform_Render_GlyphParamHash_operator_call(void* unused, HashNode** key)
 {
-    HashNode* node = *nodePtr;
+    HashNode* node = *key;
 
     uint64_t hash = node->unk12;
     hash ^= (uint64_t)node->unk10 * 2;
@@ -968,11 +968,11 @@ public:
 extern DispatchTarget* Scaleform_Memory_pGlobalHeap;
 
 // Forwards both arguments to the global object's dispatch entry with kind 0x4b.
-void* Scaleform_AllocatorBaseLH_75_Alloc(void* first, void* second)
+void* Scaleform_AllocatorBaseLH_75_Alloc(void* pheapAddr, void* size)
 {
     DispatchKind kind;
     kind.kind = 0x4b;
-    return Scaleform_Memory_pGlobalHeap->Dispatch(first, second, &kind);
+    return Scaleform_Memory_pGlobalHeap->Dispatch(pheapAddr, size, &kind);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_75_Alloc
 
@@ -1016,19 +1016,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_GlyphParamHash(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_GlyphParamHash(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_GlyphParamHash(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_GlyphParamHash(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_GlyphParamHash(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_GlyphParamHash(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_GlyphParamHash(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_GlyphParamHash
 
@@ -1093,7 +1093,7 @@ struct GlyphQueue
 void Scaleform_Render_GlyphQueue_releaseSlot(GlyphQueue* cache, GlyphSlot* entry);
 
 // Releases resources of entries whose tree contains key and moves them to the front.
-void GlyphQueue::Scaleform_Render_GlyphQueue_CleanUpFont(uint64_t key)
+void GlyphQueue::Scaleform_Render_GlyphQueue_CleanUpFont(uint64_t font)
 {
     GlyphSlot* sentinel = (GlyphSlot*)&entries;
     GlyphSlot* entry = entries.next;
@@ -1103,7 +1103,7 @@ void GlyphQueue::Scaleform_Render_GlyphQueue_CleanUpFont(uint64_t key)
         GlyphNode* node = entry->root;
         if (node)
         {
-            GlyphNode* found = node->key == key ? node : node->Find(key);
+            GlyphNode* found = node->key == font ? node : node->Find(font);
             if (found)
             {
                 if (!(entry->useCount > 0))
@@ -1804,19 +1804,19 @@ uint32_t GlyphQueue::ComputeUsedArea()
 
     while (entry != sentinel)
     {
-        uint32_t size = 0;
+        uint32_t used = 0;
         Texture* texture = (Texture*)entry->unk10;
         if (texture != 0)
         {
             if (texture->unk00 != 0)
-                size = (uint32_t)texture->unk36 * texture->unk34;
+                used = (uint32_t)texture->unk36 * texture->unk34;
 
-            Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk20, &size);
-            Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk28, &size);
-            size = size;
+            Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk20, &used);
+            Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk28, &used);
+            used = used;
         }
         entry = entry->next;
-        total += size;
+        total += used;
     }
     return total;
 }
@@ -2336,26 +2336,26 @@ void Scaleform_Render_FenceImpl_WaitFence(void* target, int flags);
 bool Scaleform_Render_FenceImpl_IsPending(void* target, int flags);
 void Scaleform_Render_Fence_Release(void* target);
 
-bool Scaleform_Render_GlyphQueue_IsPinned(GlyphSlot* owner, bool flag)
+bool Scaleform_Render_GlyphQueue_IsPinned(GlyphSlot* slot, bool waitOn)
 {
-    if (owner->unk48 > 0u)
+    if (slot->unk48 > 0u)
         return true;
 
-    if (flag && owner->unk60)
+    if (waitOn && slot->unk60)
     {
-        Fence* sub = owner->unk60;
+        Fence* sub = slot->unk60;
         if (sub->unk0a && sub->target)
             Scaleform_Render_FenceImpl_WaitFence(sub->target, 1);
     }
-    else if (owner->unk60 && owner->unk60->unk0a && owner->unk60->target)
+    else if (slot->unk60 && slot->unk60->unk0a && slot->unk60->target)
     {
-        if (Scaleform_Render_FenceImpl_IsPending(owner->unk60->target, 1))
+        if (Scaleform_Render_FenceImpl_IsPending(slot->unk60->target, 1))
             return true;
     }
 
-    if (owner->unk60)
-        Scaleform_Render_Fence_Release(owner->unk60);
-    owner->unk60 = 0;
+    if (slot->unk60)
+        Scaleform_Render_Fence_Release(slot->unk60);
+    slot->unk60 = 0;
     return false;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_IsPinned
@@ -2630,16 +2630,16 @@ struct ListNode {
     ListNode* prev;
 };
 
-void Scaleform_List_PushBack_GlyphSlot(ListNode* node, ListNode* other)
+void Scaleform_List_PushBack_GlyphSlot(ListNode* node, ListNode* p)
 {
     ListNode* next = node->next;
 
-    other->prev = node;
-    other->next = next;
+    p->prev = node;
+    p->next = next;
 
     next = node->next;
-    next->prev = other;
-    node->next = other;
+    next->prev = p;
+    node->next = p;
 }
 }   // namespace ns_Scaleform_List_PushBack_GlyphSlot
 
@@ -2650,16 +2650,16 @@ struct ListNode {
     ListNode* prev;
 };
 
-void Scaleform_List_PushBack_TextNotifier(ListNode* node, ListNode* other)
+void Scaleform_List_PushBack_TextNotifier(ListNode* node, ListNode* p)
 {
     ListNode* next = node->next;
 
-    other->prev = node;
-    other->next = next;
+    p->prev = node;
+    p->next = next;
 
     next = node->next;
-    next->prev = other;
-    node->next = other;
+    next->prev = p;
+    node->next = p;
 }
 }   // namespace ns_Scaleform_List_PushBack_TextNotifier
 
@@ -2715,10 +2715,10 @@ struct GlyphSlot {
     GlyphSlot* next;   // 0x20
 };
 
-void Scaleform_List2_Remove_GlyphSlot_Band(GlyphSlot* node)
+void Scaleform_List2_Remove_GlyphSlot_Band(GlyphSlot* p)
 {
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
+    p->prev->next = p->next;
+    p->next->prev = p->prev;
 }
 }   // namespace ns_Scaleform_List2_Remove_GlyphSlot_Band
 
@@ -2765,14 +2765,14 @@ struct GlyphQueue
     void RemoveNotifier(TextNotifier* node);
 };
 
-void GlyphQueue::RemoveNotifier(TextNotifier* node)
+void GlyphQueue::RemoveNotifier(TextNotifier* notifier)
 {
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    node->prev = (TextNotifier*)-1;
-    node->next = (TextNotifier*)-1;
-    node->prev = head;
-    head = node;
+    notifier->prev->next = notifier->next;
+    notifier->next->prev = notifier->prev;
+    notifier->prev = (TextNotifier*)-1;
+    notifier->next = (TextNotifier*)-1;
+    notifier->prev = head;
+    head = notifier;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_RemoveNotifier
 
@@ -2919,24 +2919,24 @@ bool Scaleform_Render_FenceImpl_IsPending(Resource* resource, uint32_t mode);
 bool Scaleform_Render_FenceImpl_operator_gt(Resource* resource, Resource* other);
 void Scaleform_Render_Fence_Release(Fence* ref);
 
-void Scaleform_Render_GlyphQueue_UnpinSlot(GlyphSlot* self, Fence* ref)
+void Scaleform_Render_GlyphQueue_UnpinSlot(GlyphSlot* slot, Fence* fence)
 {
-    if (ref && ref->active && ref->resource && Scaleform_Render_FenceImpl_IsPending(ref->resource, 1)) {
+    if (fence && fence->active && fence->resource && Scaleform_Render_FenceImpl_IsPending(fence->resource, 1)) {
         bool replace = true;
-        if (self->current) {
-            if (!ref->resource)
+        if (slot->current) {
+            if (!fence->resource)
                 replace = false;
-            else if (self->current->resource && !Scaleform_Render_FenceImpl_operator_gt(ref->resource, self->current->resource))
+            else if (slot->current->resource && !Scaleform_Render_FenceImpl_operator_gt(fence->resource, slot->current->resource))
                 replace = false;
         }
         if (replace) {
-            ++ref->useCount;
-            if (self->current)
-                Scaleform_Render_Fence_Release(self->current);
-            self->current = ref;
+            ++fence->useCount;
+            if (slot->current)
+                Scaleform_Render_Fence_Release(slot->current);
+            slot->current = fence;
         }
     }
-    --self->pending;
+    --slot->pending;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_UnpinSlot
 
@@ -3484,16 +3484,16 @@ struct GlyphNode {
     uint16_t field36;
 };
 
-void Scaleform_Render_GlyphQueue_computeGlyphArea(void* ctx, GlyphNode* node, int* acc)
+void Scaleform_Render_GlyphQueue_computeGlyphArea(void* ctx, GlyphNode* glyph, int* used)
 {
-    if (!node)
+    if (!glyph)
         return;
 
-    GlyphNode* cur = node;
+    GlyphNode* cur = glyph;
     do {
         if (cur->field0)
-            *acc += (int)cur->field36 * (int)cur->field34;
-        Scaleform_Render_GlyphQueue_computeGlyphArea(ctx, cur->child, acc);
+            *used += (int)cur->field36 * (int)cur->field34;
+        Scaleform_Render_GlyphQueue_computeGlyphArea(ctx, cur->child, used);
         cur = cur->next;
     } while (cur);
 }
@@ -3519,14 +3519,14 @@ struct GlyphQueue
 
 void* Scaleform_Render_GlyphQueue_evictOldSlot_2(GlyphQueue* self, uint32_t a, uint32_t b, uint32_t flag);
 
-void* GlyphQueue::Scaleform_Render_GlyphQueue_evictOldSlot(uint32_t a, uint32_t b)
+void* GlyphQueue::Scaleform_Render_GlyphQueue_evictOldSlot(uint32_t w, uint32_t h)
 {
     provider->Slot2();
-    void* result = Scaleform_Render_GlyphQueue_evictOldSlot_2(this, a, b, 0);
+    void* result = Scaleform_Render_GlyphQueue_evictOldSlot_2(this, w, h, 0);
     if (!result)
     {
         provider->Slot3();
-        result = Scaleform_Render_GlyphQueue_evictOldSlot_2(this, a, b, 1);
+        result = Scaleform_Render_GlyphQueue_evictOldSlot_2(this, w, h, 1);
     }
     return result;
 }
@@ -3947,20 +3947,20 @@ struct GlyphNode
     GlyphNode* nextSibling;
 };
 
-GlyphNode* Scaleform_Render_GlyphQueue_findFontInSlot(GlyphNode* node, const NodeKey* key)
+GlyphNode* Scaleform_Render_GlyphQueue_findFontInSlot(GlyphNode* glyph, const NodeKey* font)
 {
-    while (node)
+    while (glyph)
     {
-        if (node->key == key)
+        if (glyph->key == font)
         {
-            return node;
+            return glyph;
         }
-        GlyphNode* match = Scaleform_Render_GlyphQueue_findFontInSlot(node->firstChild, key);
+        GlyphNode* match = Scaleform_Render_GlyphQueue_findFontInSlot(glyph->firstChild, font);
         if (match)
         {
             return match;
         }
-        node = node->nextSibling;
+        glyph = glyph->nextSibling;
     }
     return 0;
 }
@@ -5680,10 +5680,10 @@ extern void Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_Glyp
 extern void Scaleform_HashSetBase_Clear_GlyphParamHash(HashSet* set, const void* owner);
 
 // src: reasoned name from the allocation and reinsertion of occupied entries
-void RehashSet(HashSet* set, const void* owner, size_t requestedCapacity)
+void RehashSet(HashSet* set, const void* pheapAddr, size_t requestedCapacity)
 {
     if (requestedCapacity == 0) {
-        Scaleform_HashSetBase_Clear_GlyphParamHash(set, owner);
+        Scaleform_HashSetBase_Clear_GlyphParamHash(set, pheapAddr);
         return;
     }
 
@@ -5695,13 +5695,13 @@ void RehashSet(HashSet* set, const void* owner, size_t requestedCapacity)
     }
 
     AllocInfo info = {75};
-    HashSet replacement = {0};
-    replacement.table = static_cast<HashTable*>(
-        Scaleform_Memory_pGlobalHeap->AllocAutoHeap(owner, sizeof(size_t) * 2 + capacity * sizeof(HashEntry), &info));
-    replacement.table->count = 0;
-    replacement.table->mask = capacity - 1;
+    HashSet newHash = {0};
+    newHash.table = static_cast<HashTable*>(
+        Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, sizeof(size_t) * 2 + capacity * sizeof(HashEntry), &info));
+    newHash.table->count = 0;
+    newHash.table->mask = capacity - 1;
     for (size_t i = 0; i < capacity; ++i) {
-        replacement.table->entries[i].next = -2;
+        newHash.table->entries[i].next = -2;
     }
 
     if (set->table) {
@@ -5713,13 +5713,13 @@ void RehashSet(HashSet* set, const void* owner, size_t requestedCapacity)
                 const HashKey& key = *entry.key;
                 size_t hash = (size_t(key.part4) * 2) ^ key.part5 ^ key.part3 ^ key.part2 ^
                               key.part1 ^ key.part0 ^ (key.identity >> 6) ^ key.identity;
-                Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue(&replacement, owner, &entry.key, hash);
+                Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue(&newHash, pheapAddr, &entry.key, hash);
                 entry.next = -2;
             }
         }
         Scaleform_Memory_pGlobalHeap->Free(set->table);
     }
-    set->table = replacement.table;
+    set->table = newHash.table;
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GlyphParamHash
 
@@ -5898,11 +5898,11 @@ public:
 };
 
 // Shrinks the slot to width, putting the remainder in a new slot after it in the band and at the front of both lists.
-void GlyphQueue::Scaleform_Render_GlyphQueue_splitSlot(GlyphSlot* slot, uint32_t width)
+void GlyphQueue::Scaleform_Render_GlyphQueue_splitSlot(GlyphSlot* slot, uint32_t w)
 {
-    GlyphSlot* rest = Scaleform_Render_GlyphQueue_initNewSlot(slot->band, slot->x + width, slot->width - width);
-    slot->width = (uint16_t)width;
-    slot->pRoot->width = (uint16_t)width;
+    GlyphSlot* rest = Scaleform_Render_GlyphQueue_initNewSlot(slot->band, slot->x + w, slot->width - w);
+    slot->width = (uint16_t)w;
+    slot->pRoot->width = (uint16_t)w;
 
     slots.PushFront(rest);
     ++SlotQueueSize;

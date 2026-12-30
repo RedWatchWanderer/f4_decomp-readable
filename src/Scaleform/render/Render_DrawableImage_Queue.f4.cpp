@@ -1426,10 +1426,10 @@ struct DICommandQueue {
 };
 
 // Clears the result and releases the held resource under the slot lock.
-void DICommandQueue::Scaleform_Render_DICommandQueue_notifyCommandSetFinished(void** result)
+void DICommandQueue::Scaleform_Render_DICommandQueue_notifyCommandSetFinished(void** pcommands)
 {
     Mutex::Locker locker(&lock);
-    *result = 0;
+    *pcommands = 0;
     handle.Scaleform_WaitCondition_NotifyAll();
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_notifyCommandSetFinished

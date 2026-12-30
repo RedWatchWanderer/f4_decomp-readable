@@ -39,10 +39,10 @@ namespace ns_DetectionManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DetectionManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool DetectionManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DetectionManager_lambda_3917b636_operator_call
@@ -54,10 +54,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DetectionManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DetectionManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -304,7 +304,7 @@ TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* obj);
 
 // Checks whether a BSLight reaches targetPos on target without physics occlusion.
 // src: reasoned name
-bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* target, const NiPoint3* targetPos) {
+bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, const NiPoint3* arLocation) {
     (void)self;
     bool result;
     NiLight* niLight = light->niLight;
@@ -313,31 +313,31 @@ bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* target, co
     } else {
         result = true;
         float radius = FLT_MAX;
-        NiPoint3 lightPos;
+        NiPoint3 lightLocation;
         if (light->IsDirectional()) {
             NiPoint3 dir = niLight->worldDirection;
-            lightPos = *targetPos - dir * 4096.0f;
+            lightLocation = *arLocation - dir * 4096.0f;
         } else {
-            lightPos = niLight->worldTranslate;
+            lightLocation = niLight->worldTranslate;
             radius = niLight->radius;
         }
 
-        if ((*targetPos - lightPos).SqrLength() > radius * radius) {
+        if ((*arLocation - lightLocation).SqrLength() > radius * radius) {
             return false;
         }
 
         CFilter filter;
-        CFilter* filterPtr = Actor_GetCollisionFilter(target, &filter);
-        bhkPickData pickData;
-        bhkPickData_ctor_NiPoint3(&pickData, (static_cast<uint32_t>(filterPtr->systemGroup) << 16) | 0x29u, &lightPos, targetPos);
+        CFilter* filterPtr = Actor_GetCollisionFilter(apActor, &filter);
+        bhkPickData pickRes;
+        bhkPickData_ctor_NiPoint3(&pickRes, (static_cast<uint32_t>(filterPtr->systemGroup) << 16) | 0x29u, &lightLocation, arLocation);
         SpecificItemCollector collector;
-        SpecificItemCollector_ctor(&collector, target);
-        pickData.collector = &collector;
-        pickData.pickType = 1;
+        SpecificItemCollector_ctor(&collector, apActor);
+        pickRes.collector = &collector;
+        pickRes.pickType = 1;
 
-        NiAVObject* hitObj = TES_Pick(tes_2, &pickData);
+        NiAVObject* hitObj = TES_Pick(tes_2, &pickRes);
         TESObjectREFR* hitRef = hitObj ? TESObjectREFR_FindReferenceFor3D(hitObj) : nullptr;
-        if (hitRef != target && hitObj != nullptr) {
+        if (hitRef != apActor && hitObj != nullptr) {
             result = false;
         }
     }
@@ -514,10 +514,10 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
     float fRange = (IsStillOrSleeping(arActor) && IsStillOrSleeping(arTarget)) ? real_3f800000 : fSneakFlyingDistanceMult_uValue_str;
     float fActorRange = fRange * pMaxDetectionDistanceArray[bFlag][bPlayer]->uValue.f;
     float fPlayerRange = fRange * pMaxDetectionDistanceArray[bFlag][1]->uValue.f;
-    BGSWorldLocation actorLocation = arActor.GetWorldLocation();
-    if (actorLocation.GetDistanceSquared(pPlayer_2->GetWorldLocation()) > fPlayerRange * fPlayerRange)
+    BGSWorldLocation ownerWorldLoc = arActor.GetWorldLocation();
+    if (ownerWorldLoc.GetDistanceSquared(pPlayer_2->GetWorldLocation()) > fPlayerRange * fPlayerRange)
         return false;
-    if (actorLocation.GetDistanceSquared(arTarget.GetWorldLocation()) > fActorRange * fActorRange)
+    if (ownerWorldLoc.GetDistanceSquared(arTarget.GetWorldLocation()) > fActorRange * fActorRange)
         return false;
     float fundetectable = 0.0f;
     BGSObjectInstance actorInstance(&arActor, 0);
@@ -557,9 +557,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool DetectionManager_lambda_f9526f6e_operator_call(HandleOwner* owner, void** handle)
+bool DetectionManager_lambda_f9526f6e_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -573,10 +573,10 @@ namespace ns_DetectionManager_lambda_dcf31e28_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DetectionManager_lambda_dcf31e28_operator_call(unsigned int* apValue, void** appObject)
+bool DetectionManager_lambda_dcf31e28_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DetectionManager_lambda_dcf31e28_operator_call
@@ -597,9 +597,9 @@ namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool DetectionManager_lambda_32f0e184_helper_func_cdecl(void* apArg)
+bool DetectionManager_lambda_32f0e184_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl
@@ -617,10 +617,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool DetectionManager_lambda_2c5fce7e_operator_call(void* context, Entry** item)
+bool DetectionManager_lambda_2c5fce7e_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -638,10 +638,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DetectionManager_lambda_2c5fce7e_helper_func_cdecl(ManagedObject* const& object)
+bool DetectionManager_lambda_2c5fce7e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -672,11 +672,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t DetectionManager_lambda_0ab4827b_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t DetectionManager_lambda_0ab4827b_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -712,9 +712,9 @@ struct Functor
     }
 };
 
-uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** form)
+uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_DetectionManager_lambda_f114b8ba_operator_call
 
@@ -740,11 +740,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_NiPointer_ActorKnowledge_BSTArray(PointerArray* array, void* const& item)
+int32_t Find_NiPointer_ActorKnowledge_BSTArray(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -766,12 +766,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint
@@ -791,13 +791,13 @@ struct BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage
     BSTArrayBase array;
 };
 
-BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint(BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* storage, uint32_t count)
+BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint(BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* storage, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(&storage->allocator);
     BSTArrayBase_ctor(&storage->array);
 
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, &functor, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, &functor, aiReserveSize, 8);
 
     return storage;
 }
@@ -831,12 +831,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTBinaryHeap_ctor_NiPointer(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTBinaryHeap_ctor_NiPointer(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTBinaryHeap_ctor_NiPointer
@@ -855,12 +855,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor
@@ -879,12 +879,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTPriorityQueue_ctor_NiPointer(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTPriorityQueue_ctor_NiPointer(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTPriorityQueue_ctor_NiPointer
@@ -1079,13 +1079,13 @@ struct ActorKnowledgeNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t ActorKnowledgeNiPtrArray::Add(const NiPointer<ActorKnowledge>& item)
+uint32_t ActorKnowledgeNiPtrArray::Add(const NiPointer<ActorKnowledge>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<ActorKnowledge>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<ActorKnowledge>*>(data)[index]) NiPointer<ActorKnowledge>(item);
+        new (&static_cast<NiPointer<ActorKnowledge>*>(data)[index]) NiPointer<ActorKnowledge>(aValue);
     }
     return index;
 }
@@ -1105,13 +1105,13 @@ struct DetectionStateNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t DetectionStateNiPtrArray::Add(const NiPointer<DetectionState>& item)
+uint32_t DetectionStateNiPtrArray::Add(const NiPointer<DetectionState>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<DetectionState>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<DetectionState>*>(data)[index]) NiPointer<DetectionState>(item);
+        new (&static_cast<NiPointer<DetectionState>*>(data)[index]) NiPointer<DetectionState>(aValue);
     }
     return index;
 }
@@ -1146,12 +1146,12 @@ struct Container
 uint32_t BSTBinaryHeap_MoveUp_NiPointer();
 void BSTBinaryHeap_MoveDown_NiPointer(Container* container, uint32_t index);
 
-bool BSTBinaryHeap_AdjustPriorityHelper_NiPointer(Container* container, uint32_t index)
+bool BSTBinaryHeap_AdjustPriorityHelper_NiPointer(Container* container, uint32_t auiHeapPosition)
 {
-    if (index < container->unknown010)
+    if (auiHeapPosition < container->unknown010)
     {
-        if (BSTBinaryHeap_MoveUp_NiPointer() == index)
-            BSTBinaryHeap_MoveDown_NiPointer(container, index);
+        if (BSTBinaryHeap_MoveUp_NiPointer() == auiHeapPosition)
+            BSTBinaryHeap_MoveDown_NiPointer(container, auiHeapPosition);
         return true;
     }
     return false;
@@ -1237,7 +1237,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -1250,7 +1250,7 @@ void ScrapArr::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear(boo
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -1267,10 +1267,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -1294,10 +1294,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReserve
 
@@ -1316,10 +1316,10 @@ struct HeapPointerArray
     BSTArrayBase base;
 };
 
-bool HeapPointerArray::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve(uint32_t a_capacity)
+bool HeapPointerArray::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, &functor, a_capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, &functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve
 
@@ -1448,9 +1448,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems
 
@@ -1970,11 +1970,11 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocato
 
 // src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
 // 0x8-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t count)
+void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t aiAllocSize)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x8);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x8);
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize
 

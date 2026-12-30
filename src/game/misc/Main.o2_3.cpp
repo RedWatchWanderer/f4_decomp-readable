@@ -388,8 +388,8 @@ bool Main_StartUp()
 {
     etMemContextS = 2;
     CoInitialize(0);
-    char path[0x104];
-    Main_PickIniFile(path);
+    char piniPath[0x104];
+    Main_PickIniFile(piniPath);
     int threads = iNumHWThreads_uValue_str;
     if (threads < 4) {
         threads = 4;
@@ -424,8 +424,8 @@ bool Main_StartUp()
         BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton = BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create();
     }
     GameMovementAgentSaveLoadCompatibility_InitSDM();
-    __time64_t now;
-    BSRandom_Init(_time64(&now));
+    __time64_t thing;
+    BSRandom_Init(_time64(&thing));
     NiStaticDataManager_Init(0);
     HavokSystem_Init();
 
@@ -438,19 +438,19 @@ bool Main_StartUp()
     SettingCollection_Setting_ReadSettingsFromFile(SettingT_RegSettingCollection_pCollection, "Software\\Bethesda Softworks\\Fallout4");
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->LoadFrom(path);
-    strcpy_s(path, 0x104, BSUtilities_pPersonalPath);
-    strcat_s(path, 0x104, pAppCustomININame);
+    SettingT_INISettingCollection_pCollection->LoadFrom(piniPath);
+    strcpy_s(piniPath, 0x104, BSUtilities_pPersonalPath);
+    strcat_s(piniPath, 0x104, pAppCustomININame);
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->LoadFrom(path);
-    strcpy_s(path, 0x104, BSUtilities_pPersonalPath);
-    strcat_s(path, 0x104, pAppININame);
+    SettingT_INISettingCollection_pCollection->LoadFrom(piniPath);
+    strcpy_s(piniPath, 0x104, BSUtilities_pPersonalPath);
+    strcat_s(piniPath, 0x104, pAppININame);
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->LoadFrom(path);
-    strcpy_s(path, 0x104, BSUtilities_pPersonalPath);
-    strcat_s(path, 0x104, pAppPrefININame);
+    SettingT_INIPrefSettingCollection_pCollection->LoadFrom(piniPath);
+    strcpy_s(piniPath, 0x104, BSUtilities_pPersonalPath);
+    strcat_s(piniPath, 0x104, pAppPrefININame);
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->LoadFrom(path);
+    SettingT_INIPrefSettingCollection_pCollection->LoadFrom(piniPath);
 
     if (PluginsFile_SupportsBackup()) {
         PluginsFile_Backup(1);
@@ -552,8 +552,8 @@ bool Main_StartUp()
     if (FileFinder_pFinder) {
         FileFinder_AddPath(FileFinder_pFinder, "DATA");
     }
-    void* startup;
-    Main_InitRenderer(&startup);
+    void* rendererInitRet;
+    Main_InitRenderer(&rendererInitRet);
     BSTextureStreamer_InitSDM();
 
     saved = etMemContextS;
@@ -587,7 +587,7 @@ bool Main_StartUp()
     etMemContextS = 0x55;
     mem = HeapAlloc_FUN(0x268);
     if (mem) {
-        appMain = Main_ctor(mem, startup, hInst);
+        appMain = Main_ctor(mem, rendererInitRet, hInst);
     } else {
         appMain = 0;
     }
@@ -655,10 +655,10 @@ bool Main_StartUp()
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
             if (!pPlayer_2->unk940) {
-                void* save = 0;
-                startGame = Main_InitStartCell(&save);
+                void* pstartcell = 0;
+                startGame = Main_InitStartCell(&pstartcell);
                 if (!startGame) {
-                    Main_InitPlayerStart(save);
+                    Main_InitPlayerStart(pstartcell);
                 }
             }
         }
@@ -956,15 +956,15 @@ void Main::Swap()
     }
     else if (MenuControls_IsMultiScreenshotQueued(BSTSingletonSDMBase_pinstanceS_MenuControls))
     {
-        char path[0x104];
+        char message[0x104];
         bTakeScreenShots = !bTakeScreenShots;
         if (bTakeScreenShots)
         {
             ++iCameraPathTake_uValue_str;
             iFrameNumber = 0;
             SettingHandlerMap_SettingUpdated(&iCameraPathTake);
-            FormatTextBuffer(path, sizeof(path), "%s%03d", sCameraPathDir_uValue_str, iCameraPathTake_uValue_str);
-            CreateDirectoryA(path, 0);
+            FormatTextBuffer(message, sizeof(message), "%s%03d", sCameraPathDir_uValue_str, iCameraPathTake_uValue_str);
+            CreateDirectoryA(message, 0);
             uint32_t interval = iCameraPathFPS_uValue_str;
             if (interval != 0)
                 appTimer_fClamp = real_447a0000 / static_cast<float>(interval);
@@ -1624,9 +1624,9 @@ namespace ns_Main_ForceFileCacheCallback {
 void* BSAudioManager_QInstance();
 void BSAudioManager_KillAll(void*, int, int);
 
-void Main_ForceFileCacheCallback(bool value)
+void Main_ForceFileCacheCallback(bool bPre)
 {
-    if (value != 0) {
+    if (bPre != 0) {
         BSAudioManager_KillAll(BSAudioManager_QInstance(), 0, 1000);
     }
 }
@@ -2085,9 +2085,9 @@ void BSTimer_Disable(uint64_t* counter);
 void PlayerControls_ForceReleaseHeldStateHandlers(void* target);
 void PlayerControls_SetupHeldStatesForForceRelease(void* target);
 
-void Main::SetActive(bool value)
+void Main::SetActive(bool abValue)
 {
-    uint8_t enable = bAlwaysActive_uValue_str != 0 ? 1 : value;
+    uint8_t enable = bAlwaysActive_uValue_str != 0 ? 1 : abValue;
 
     if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager != 0) {
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->bPollingEnabled = enable;
@@ -2346,7 +2346,7 @@ struct TESObjectREFR {
     long m_uiRefCount;
 };
 
-void __fastcall Main_AddLoadedComplexSceneObject(TESObjectREFR* pItem) {
+void __fastcall Main_AddLoadedComplexSceneObject(TESObjectREFR* apRef) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = &ComplexWatchRefsA;
@@ -2354,9 +2354,9 @@ void __fastcall Main_AddLoadedComplexSceneObject(TESObjectREFR* pItem) {
     if (idx != 0xFFFFFFFF) {
         TESObjectREFR** pDst = (TESObjectREFR**)ComplexWatchRefsA + idx;
         if (pDst) {
-            *pDst = pItem;
-            if (pItem) {
-                _InterlockedIncrement(&pItem->m_uiRefCount);
+            *pDst = apRef;
+            if (apRef) {
+                _InterlockedIncrement(&apRef->m_uiRefCount);
             }
         }
     }

@@ -1268,8 +1268,8 @@ template <class T> struct ConstructorMov {
 
 // src: PC_PDB_2019 0x14214a660
 template <>
-void ConstructorMov<Render::HAL::RenderTargetEntry>::Destruct(Render::HAL::RenderTargetEntry* value) {
-    value->~RenderTargetEntry();
+void ConstructorMov<Render::HAL::RenderTargetEntry>::Destruct(Render::HAL::RenderTargetEntry* p) {
+    p->~RenderTargetEntry();
 }
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_RenderTargetEntry_Destruct
@@ -2696,7 +2696,7 @@ public:
  virtual void DrawableCopyPixels(Texture**,const Matrix2x4<float>*,const Matrix2x4<float>&,bool,bool);
 };
 // src: PC_PDB_2019 0x14214b820
-template<> void ShaderHAL<D3D1x::ShaderManager,D3D1x::ShaderInterface>::DrawableCopyPixels(Texture** textures,const Matrix2x4<float>* texgen,const Matrix2x4<float>& mvp,bool mergeAlpha,bool destAlpha)
+template<> void ShaderHAL<D3D1x::ShaderManager,D3D1x::ShaderInterface>::DrawableCopyPixels(Texture** tex,const Matrix2x4<float>* texgen,const Matrix2x4<float>& mvp,bool mergeAlpha,bool destAlpha)
 {
  ProfileEventScope event(this,18,String("HAL::DrawableCopyPixels"));
  unsigned char* bytes=reinterpret_cast<unsigned char*>(this);
@@ -2707,7 +2707,7 @@ template<> void ShaderHAL<D3D1x::ShaderManager,D3D1x::ShaderInterface>::Drawable
  D3D1x::ShaderManager* manager=reinterpret_cast<D3D1x::ShaderManager*>(bytes+0x358);
  D3D1x::ShaderInterface* shader=reinterpret_cast<D3D1x::ShaderInterface*>(bytes+0x374c8);
  const VertexFormat* format=*reinterpret_cast<VertexFormat**>(bytes+0x38660);
- manager->SetDrawableCopyPixelsFill(textures,texgen,target->GetSize(),mvp,mergeAlpha,destAlpha,format,shader,0);
+ manager->SetDrawableCopyPixelsFill(tex,texgen,target->GetSize(),mvp,mergeAlpha,destAlpha,format,shader,0);
  (*reinterpret_cast<HALVTable**>(this))->DrawScreenQuad(this);
 }
 }
@@ -3232,10 +3232,10 @@ private:
 template <>
 void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::DrawableMerge(Texture** tex,
                                                                         const Matrix2x4<float>* texgen,
-                                                                        const Matrix4x4<float>* matrix)
+                                                                        const Matrix4x4<float>* cxmul)
 {
     ScopedRenderEvent event(GetEvent(Event_DrawableMerge), "HAL::DrawableMerge");
-    SManager.SetDrawableMergeFill(tex, texgen, RenderTargetStack.Back().pRenderTarget->ViewRect.GetSize(), matrix,
+    SManager.SetDrawableMergeFill(tex, texgen, RenderTargetStack.Back().pRenderTarget->ViewRect.GetSize(), cxmul,
                                MappedXY16iAlphaTexture[1], &ShaderData, 0);
     drawScreenQuad();
 }
@@ -4524,12 +4524,12 @@ bool HAL::checkDepthStencilBufferCaps()
     if (!DepthStencilCapsChecked) {
         HasStencil = false;
         HasDepth = false;
-        ContextResource<ID3D11DepthStencilView> depthStencil;
+        ContextResource<ID3D11DepthStencilView> depthStencilTarget;
         ContextResource<ID3D11RenderTargetView> renderTarget;
-        DeviceContext->OMGetRenderTargets(1, &renderTarget.Pointer, &depthStencil.Pointer);
-        if (depthStencil.Pointer) {
+        DeviceContext->OMGetRenderTargets(1, &renderTarget.Pointer, &depthStencilTarget.Pointer);
+        if (depthStencilTarget.Pointer) {
             D3D11_DEPTH_STENCIL_VIEW_DESC desc;
-            depthStencil.Pointer->GetDesc(&desc);
+            depthStencilTarget.Pointer->GetDesc(&desc);
             switch (desc.Format) {
             case DXGI_FORMAT_D32_FLOAT:
             case DXGI_FORMAT_D16_UNORM:

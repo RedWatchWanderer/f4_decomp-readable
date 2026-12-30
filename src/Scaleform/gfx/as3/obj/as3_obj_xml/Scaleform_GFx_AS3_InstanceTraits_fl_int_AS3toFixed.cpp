@@ -103,17 +103,17 @@ __forceinline DoubleFormatter::~DoubleFormatter() {
 // src: PC_PDB_2019 0x14217d980
 void AS3toFixed_int(const void* ti, VM* vm, const Value* _this, Value* result, uint32_t argc, const Value* argv) {
     (void)ti;
-    uint32_t precision = 0;
+    uint32_t fractionDigits = 0;
     if (argc > 0) {
         CheckResult cr;
-        if (!Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[0], &cr, &precision)->Result) {
+        if (!Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[0], &cr, &fractionDigits)->Result) {
             return;
         }
     }
-    if (precision <= 20) {
+    if (fractionDigits <= 20) {
         DoubleFormatter f((double)_this->VInt);
         f.Type = 0;
-        f.Precision = precision;
+        f.Precision = fractionDigits;
         typedef void (__fastcall *ConvertFn)(void*);
         ((ConvertFn)f.vtable[3])(&f);
         StringDataPtr res;

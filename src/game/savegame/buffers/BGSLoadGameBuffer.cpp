@@ -85,12 +85,12 @@ struct BGSLoadGameBuffer
     void BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* dst, uint32_t n);
 };
 
-void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* dst, uint32_t n)
+void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uint32_t aiSize)
 {
     Scope scope(0x58);
-    iBufferSize = n;
-    BGSSaveLoadScrapBuffer_AllocateBuffer(&Buffer_pBuffer, n);
-    BGSSaveLoadFile_Read(dst, Buffer_pBuffer, iBufferSize);
+    iBufferSize = aiSize;
+    BGSSaveLoadScrapBuffer_AllocateBuffer(&Buffer_pBuffer, aiSize);
+    BGSSaveLoadFile_Read(apFile, Buffer_pBuffer, iBufferSize);
 }
 }   // namespace ns_BGSLoadGameBuffer_Load_uint
 
@@ -202,11 +202,11 @@ public:
 
 extern "C" void BGSLoadGameBuffer_LoadStringA_char(void* object, char* buffer);
 
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* object, BSFixedString* result)
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* object, BSFixedString* arFixedString)
 {
-    char buffer[0x3f0];
-    BGSLoadGameBuffer_LoadStringA_char(object, buffer);
-    *result = buffer;
+    char pstring[0x3f0];
+    BGSLoadGameBuffer_LoadStringA_char(object, pstring);
+    *arFixedString = pstring;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedString
 
@@ -225,11 +225,11 @@ extern "C" void BGSLoadGameBuffer_LoadStringA_char(void* source, ParsedDescripti
 extern "C" void BSFixedStringCS_operator_shl(void* target, ParsedDescription* description);
 
 // Reads the description and applies it to the target.  src: reasoned name
-void BGSLoadGameBuffer_LoadStringA_BSFixedStringCS(BGSLoadGameBuffer* source, void* target)
+void BGSLoadGameBuffer_LoadStringA_BSFixedStringCS(BGSLoadGameBuffer* source, void* arFixedString)
 {
-    ParsedDescription description;
-    BGSLoadGameBuffer_LoadStringA_char(source, &description);
-    BSFixedStringCS_operator_shl(target, &description);
+    ParsedDescription pstring;
+    BGSLoadGameBuffer_LoadStringA_char(source, &pstring);
+    BSFixedStringCS_operator_shl(arFixedString, &pstring);
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedStringCS
 
@@ -330,7 +330,7 @@ struct BGSLoadGameBuffer
     void LoadData(NiMatrix3* out, unsigned int auiSize);
 };
 
-void BGSLoadGameBuffer::LoadData(NiMatrix3* out, unsigned int auiSize)
+void BGSLoadGameBuffer::LoadData(NiMatrix3* apData, unsigned int auiSize)
 {
     unsigned int n = (unsigned int)(auiSize / 0x30ULL);
     if (n)
@@ -342,8 +342,8 @@ void BGSLoadGameBuffer::LoadData(NiMatrix3* out, unsigned int auiSize)
             char* p = Buffer + pos;
             NiQuaternion quat = *(NiQuaternion*)p;
             iBufferPosition = pos + 0x10;
-            NiQuaternion_ToRotation(&quat, out);
-            ++out;
+            NiQuaternion_ToRotation(&quat, apData);
+            ++apData;
         } while (--i);
     }
 }

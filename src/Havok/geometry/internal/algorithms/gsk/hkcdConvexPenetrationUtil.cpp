@@ -46,17 +46,17 @@ namespace hkcdWingedEdge
     };
 }
 
-void hkcdConvexPenetrationUtil_getPointForSimplex(hkcdConvexPenetrationUtil* object, const hkVector4f& point,
-                   hkcdWingedEdge::Vertex* vertex)
+void hkcdConvexPenetrationUtil_getPointForSimplex(hkcdConvexPenetrationUtil* object, const hkVector4f& direction,
+                   hkcdWingedEdge::Vertex* result)
 {
     hkVector4f firstPoint;
     hkVector4f secondPoint;
-    object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, point, object->m_shapeB_m_storage,
-                                   object, &vertex->unknown010, &secondPoint,
+    object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, direction, object->m_shapeB_m_storage,
+                                   object, &result->unknown010, &secondPoint,
                                    &firstPoint);
-    vertex->unknown000.unknown000 = _mm_sub_ps(vertex->unknown010.unknown000,
+    result->unknown000.unknown000 = _mm_sub_ps(result->unknown010.unknown000,
                                                firstPoint.unknown000);
-    vertex->unknown020.unknown000 = _mm_shuffle_ps(
+    result->unknown020.unknown000 = _mm_shuffle_ps(
         firstPoint.unknown000,
         _mm_unpackhi_ps(firstPoint.unknown000, secondPoint.unknown000),
         0xc4);
@@ -109,21 +109,21 @@ public:
 // src: PC_PDB_2019 0x141946f80
 hkSimdFloat32 hkcdConvexPenetrationUtil::findBestProjection(const hkVector4f& direction, const hkVector4f& from, hkcdWingedEdge::Vertex& result)
 {
-    hkVector4f negDirection;
+    hkVector4f directionNeg;
     __m128i signMask = _mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0);
-    negDirection.m_quad = _mm_xor_ps(_mm_castsi128_ps(signMask), direction.m_quad);
+    directionNeg.m_quad = _mm_xor_ps(_mm_castsi128_ps(signMask), direction.m_quad);
 
-    hkcdWingedEdge::Vertex candidate;
-    getPointForSimplex(direction, &candidate);
-    getPointForSimplex(negDirection, &result);
+    hkcdWingedEdge::Vertex pA;
+    getPointForSimplex(direction, &pA);
+    getPointForSimplex(directionNeg, &result);
 
-    __m128 projection = DotXYZ(_mm_sub_ps(candidate.m_position.m_quad, from.m_quad), direction.m_quad);
-    __m128 negProjection = DotXYZ(_mm_sub_ps(result.m_position.m_quad, from.m_quad), negDirection.m_quad);
+    __m128 projection = DotXYZ(_mm_sub_ps(pA.m_position.m_quad, from.m_quad), direction.m_quad);
+    __m128 negProjection = DotXYZ(_mm_sub_ps(result.m_position.m_quad, from.m_quad), directionNeg.m_quad);
 
     hkSimdFloat32 best;
     best.m_real = _mm_max_ps(projection, negProjection);
     if (_mm_ucomilt_ss(negProjection, projection))
-        result = candidate;
+        result = pA;
     return best;
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_findBestProjection

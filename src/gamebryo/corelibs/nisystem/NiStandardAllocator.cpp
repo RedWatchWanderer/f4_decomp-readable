@@ -121,12 +121,12 @@ struct Key {
     uint8_t b7;
 };
 
-void NiStandardAllocator_Deallocate(NiStandardAllocator* context, uint8_t* data, uint32_t size, uint64_t value)
+void NiStandardAllocator_Deallocate(NiStandardAllocator* context, uint8_t* data, uint32_t eEventType, uint64_t stSizeInBytes)
 {
     if (data == 0)
         return;
 
-    if (((size - 8) & 0xfffffffdU) != 0 && value == (uint64_t)-1) {
+    if (((eEventType - 8) & 0xfffffffdU) != 0 && stSizeInBytes == (uint64_t)-1) {
         Key key;
         data -= 8;
         key.b0 = data[0];
@@ -137,11 +137,11 @@ void NiStandardAllocator_Deallocate(NiStandardAllocator* context, uint8_t* data,
         key.b5 = data[5];
         key.b6 = data[6];
         key.b7 = data[7];
-        value = *(uint64_t*)&key;
+        stSizeInBytes = *(uint64_t*)&key;
     }
 
-    if (value <= 0x100)
-        NiSmallObjectAllocator_Deallocate(NiStandardAllocator_ms_pkSmallAlloc, data, value);
+    if (stSizeInBytes <= 0x100)
+        NiSmallObjectAllocator_Deallocate(NiStandardAllocator_ms_pkSmallAlloc, data, stSizeInBytes);
     else
         NiExternalAlignedFree(data);
 }
@@ -183,44 +183,44 @@ inline void CopySizeBytes(void* destination, const void* source)
 
 // Grows or shrinks a block, keeping the size header that small allocations carry in front of the user pointer.
 // src: RTTI (NiStandardAllocator, virtual slot 3) and the New Vegas twin of the same name
-void* NiStandardAllocator::Reallocate(void* memory, size_t& size, size_t& alignment, MemoryEventType eventType,
-                                      bool provideAccurateSize, size_t currentSize, const char* file, int line,
-                                      const char* function)
+void* NiStandardAllocator::Reallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment, MemoryEventType eEventType,
+                                      bool bProvideAccurateSizeOnDeallocate, size_t currentSize, const char* pcFile, int iLine,
+                                      const char* pcFunction)
 {
-    if (eventType != MEMORY_EVENT_ALIGNED_REALLOCATE && eventType != MEMORY_EVENT_ALIGNED_FREE &&
-        currentSize == static_cast<size_t>(-1) && !provideAccurateSize) {
-        memory = static_cast<char*>(memory) - sizeof(size_t);
-        CopySizeBytes(&currentSize, memory);
+    if (eEventType != MEMORY_EVENT_ALIGNED_REALLOCATE && eEventType != MEMORY_EVENT_ALIGNED_FREE &&
+        currentSize == static_cast<size_t>(-1) && !bProvideAccurateSizeOnDeallocate) {
+        pvMemory = static_cast<char*>(pvMemory) - sizeof(size_t);
+        CopySizeBytes(&currentSize, pvMemory);
     }
 
     bool hasHeader = false;
-    if (alignment == 8 && !provideAccurateSize && eventType != MEMORY_EVENT_ALIGNED_ALLOCATE &&
-        eventType != MEMORY_EVENT_ALIGNED_REALLOCATE) {
-        size += sizeof(size_t);
+    if (stAlignment == 8 && !bProvideAccurateSizeOnDeallocate && eEventType != MEMORY_EVENT_ALIGNED_ALLOCATE &&
+        eEventType != MEMORY_EVENT_ALIGNED_REALLOCATE) {
+        stSizeInBytes += sizeof(size_t);
         hasHeader = true;
     }
 
-    if (currentSize != static_cast<size_t>(-1) && size <= currentSize && hasHeader) {
-        size = currentSize;
-        return static_cast<char*>(memory) + sizeof(size_t);
+    if (currentSize != static_cast<size_t>(-1) && stSizeInBytes <= currentSize && hasHeader) {
+        stSizeInBytes = currentSize;
+        return static_cast<char*>(pvMemory) + sizeof(size_t);
     }
 
     void* newMemory;
-    if (eventType != MEMORY_EVENT_ALIGNED_ALLOCATE && eventType != MEMORY_EVENT_ALIGNED_REALLOCATE &&
-        (currentSize <= 0x100 || size <= 0x100)) {
-        size -= sizeof(size_t);
-        newMemory = Allocate(size, alignment, eventType, provideAccurateSize, file, line, function);
+    if (eEventType != MEMORY_EVENT_ALIGNED_ALLOCATE && eEventType != MEMORY_EVENT_ALIGNED_REALLOCATE &&
+        (currentSize <= 0x100 || stSizeInBytes <= 0x100)) {
+        stSizeInBytes -= sizeof(size_t);
+        newMemory = Allocate(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction);
         hasHeader = false;
         if (currentSize != static_cast<size_t>(-1)) {
-            memcpy_s(newMemory, size, static_cast<char*>(memory) + sizeof(size_t), currentSize - sizeof(size_t));
-            Deallocate(memory, eventType, currentSize);
+            memcpy_s(newMemory, stSizeInBytes, static_cast<char*>(pvMemory) + sizeof(size_t), currentSize - sizeof(size_t));
+            Deallocate(pvMemory, eEventType, currentSize);
         }
     } else {
-        newMemory = NiExternalAlignedRealloc(memory, size, alignment);
+        newMemory = NiExternalAlignedRealloc(pvMemory, stSizeInBytes, stAlignment);
     }
 
     if (newMemory && hasHeader) {
-        size_t storedSize = size;
+        size_t storedSize = stSizeInBytes;
         CopySizeBytes(newMemory, &storedSize);
         newMemory = static_cast<char*>(newMemory) + sizeof(size_t);
     }
@@ -249,15 +249,15 @@ void* MemoryManager_Allocate(void*, void*, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* memset_2(void*, int, void*);
 
-void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* apArg2, Object2* apArg3, int apArg4)
+void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, Object2* stAlignment, int eEventType)
 {
     void* value11;
-    if (apArg4 != 0xd)
+    if (eEventType != 0xd)
     {
-        void* value3 = apArg2->m0;
+        void* value3 = stSizeInBytes->m0;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg2->m0;
+            void* value = stSizeInBytes->m0;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value3 = value;
         }
@@ -266,12 +266,12 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* apArg2, Object2
     }
     else
     {
-        void* value8 = apArg2->m0;
-        int value9 = apArg3->m0;
+        void* value8 = stSizeInBytes->m0;
+        int value9 = stAlignment->m0;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value5 = apArg2->m0;
-            int value6 = apArg3->m0;
+            void* value5 = stSizeInBytes->m0;
+            int value6 = stAlignment->m0;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value8 = value5;
             value9 = value6;
@@ -279,7 +279,7 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* apArg2, Object2
         void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, value8, value9, 1);
         value11 = result4;
     }
-    memset_2(value11, 0, apArg2->m0);
+    memset_2(value11, 0, stSizeInBytes->m0);
     return value11;
 }
 }   // namespace ns_NiStandardAllocator_AllocateExternal
@@ -304,13 +304,13 @@ class NiStandardAllocator;
 
 // src: RTTI (slot 5 of NiStandardAllocator's vtable); the function's name is not known (NiAllocator::Deallocate in
 // Gamebryo). Frees a block to the engine heap (as aligned for event type 0x10).
-void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void* block, uint32_t eventType)
+void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void* pvMemory, uint32_t eEventType)
 {
-    if (block) {
-        if (eventType != 0x10) {
-            GetNiAllocatorHeap().Deallocate(block, false);
+    if (pvMemory) {
+        if (eEventType != 0x10) {
+            GetNiAllocatorHeap().Deallocate(pvMemory, false);
         } else {
-            GetNiAllocatorHeap().Deallocate(block, true);
+            GetNiAllocatorHeap().Deallocate(pvMemory, true);
         }
     }
 }
@@ -338,25 +338,25 @@ unsigned __int64 MemoryManager_Reallocate_uint(void*, unsigned __int64, unsigned
 unsigned __int64 ourMemalignRealloc(unsigned __int64, unsigned int, unsigned __int64);
 extern "C" void* __cdecl memset(void*, int, size_t);
 
-unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3, unsigned int auiArg4)
+unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 pvMemory, Arg2* stSizeInBytes, Arg3* stAlignment, unsigned int eEventType)
 {
 	unsigned __int64 v1;
-	if ((unsigned int)auiArg4 != 0xe)
+	if ((unsigned int)eEventType != 0xe)
 	{
-	unsigned __int64 v0 = apArg2->u0;
+	unsigned __int64 v0 = stSizeInBytes->u0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned __int64 uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, auiArg1, v0, 0, 0);
+	unsigned __int64 uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, pvMemory, v0, 0, 0);
 	v1 = uint;
 	}
 	else
 	{
-	unsigned __int64 r2 = ourMemalignRealloc(auiArg1, apArg3->u0, apArg2->u0);
+	unsigned __int64 r2 = ourMemalignRealloc(pvMemory, stAlignment->u0, stSizeInBytes->u0);
 	v1 = r2;
 	}
-	memset((void*)v1, 0, apArg2->u0);
+	memset((void*)v1, 0, stSizeInBytes->u0);
 	return v1;
 }
 }   // namespace ns_NiStandardAllocator_ReallocateExternal
@@ -528,15 +528,15 @@ extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned int MemoryManager_Reallocate_uint(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned char);
 
-unsigned int ourMemalignRealloc(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned int ourMemalignRealloc(unsigned __int64 apPtr, unsigned int aAlignment, unsigned __int64 aSize)
 {
-	if (auiArg0)
+	if (apPtr)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, auiArg0, auiArg2, (unsigned int)auiArg1, 1);
+	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, apPtr, aSize, (unsigned int)aAlignment, 1);
 	return (unsigned int)uint;
 	}
 	return 0;

@@ -310,24 +310,24 @@ MeshBase* TreeCacheShapeLayer::GetMesh()
         if (Flags & CF_PartOfScale9)
             meshGenFlags |= MeshGen_Scale9;
 
-        Matrix2x4<float> viewMatrix;
+        Matrix2x4<float> mat;
         if (M.Has3D()) {
             const Matrix4x4<float> viewProj = GetViewProj();
-            getShapeMatrixFrom3D(GetShapeNodeData(), &viewMatrix, viewProj);
+            getShapeMatrixFrom3D(GetShapeNodeData(), &mat, viewProj);
         } else {
-            viewMatrix = M.GetMatrix2D();
+            mat = M.GetMatrix2D();
         }
 
         const float morphRatio = GetShapeDisplayData()->MorphRatio;
         updateMeshKey(pRenderer, GetShapeDisplayData()->pMeshProvider,
-                      morphRatio, viewMatrix, meshGenFlags, nullptr);
+                      morphRatio, mat, meshGenFlags, nullptr);
 
         if (!Complex && SorterShapeNode.pBundle &&
             static_cast<const PrimitiveBundle*>(SorterShapeNode.pBundle)->Prim.pFill->GetTexture(0)) {
-            Matrix2x4<float> textureMatrix;
-            textureMatrix.SetIdentity();
-            GetMeshProvider()->GetFillMatrix(pMeshKey->pMesh, &textureMatrix, Layer, 0, meshGenFlags);
-            M.SetTextureMatrix(textureMatrix, 0);
+            Matrix2x4<float> tm;
+            tm.SetIdentity();
+            GetMeshProvider()->GetFillMatrix(pMeshKey->pMesh, &tm, Layer, 0, meshGenFlags);
+            M.SetTextureMatrix(tm, 0);
         }
     }
     return pMeshKey ? pMeshKey->pMesh : nullptr;
@@ -989,23 +989,23 @@ private:
 };
 
 // src: shared symbol map, 0x1421e1d60
-void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* data, const TransformArgs& args, TransformFlags flags) {
-    __declspec(align(16)) Rect<float> cullRect(args.CullRect);
-    updateCulling(data, args, &cullRect, static_cast<TransformFlags>(flags | TF_Cull));
-    const Rect<float>& bounds = data->ApproxParentBounds;
+void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, const TransformArgs& t, TransformFlags flags) {
+    __declspec(align(16)) Rect<float> cullRect(t.CullRect);
+    updateCulling(nodeData, t, &cullRect, static_cast<TransformFlags>(flags | TF_Cull));
+    const Rect<float>& bounds = nodeData->ApproxParentBounds;
     SortParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= ~NF_BoundsValid;
-    ComputeFinalMatrix(args, flags);
+    ComputeFinalMatrix(t, flags);
 
     if ((flags & TF_Matrix) && pMeshKey) {
-        const TreeShape::NodeData* shapeData = static_cast<const TreeShape::NodeData*>(data);
-        unsigned keyFlags = 0;
+        const TreeShape::NodeData* shapeData = static_cast<const TreeShape::NodeData*>(nodeData);
+        unsigned meshKeyFlags = 0;
         bool meshChanged = false;
-        Matrix2x4<float> viewMatrix;
+        Matrix2x4<float> mat;
         if ((flags & TF_3D) && pRoot) {
-            getShapeMatrixFrom3D(shapeData, &viewMatrix, args.GetViewProj());
+            getShapeMatrixFrom3D(shapeData, &mat, t.GetViewProj());
         } else {
-            viewMatrix = args.Mat2D;
+            mat = t.Mat2D;
         }
 
         unsigned meshFlags = 0;
@@ -1018,20 +1018,20 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* data, const 
             meshFlags |= MeshGen_Scale9;
         }
 
-        if (updateMeshKey(pRenderer, shapeData->pShape, shapeData->MorphRatio, viewMatrix, meshFlags, &keyFlags)) {
+        if (updateMeshKey(pRenderer, shapeData->pShape, shapeData->MorphRatio, mat, meshFlags, &meshKeyFlags)) {
             meshChanged = true;
             if (shapeData->MorphRatio != 0.0f) {
                 updateTexture0Matrix();
             }
         }
 
-        if (!M.Has3D() && (keyFlags & KeyTypeMask) == KeyTypeHintedStroke) {
-            Matrix2x4<float> snapped(args.Mat2D);
-            const float x = snapped.M[0][3];
-            const float y = snapped.M[1][3];
-            snapped.M[0][3] = floorf(x + (x < 0.0f ? -0.5f : 0.5f));
-            snapped.M[1][3] = floorf(y + (y < 0.0f ? -0.5f : 0.5f));
-            M.SetMatrix2D(snapped);
+        if (!M.Has3D() && (meshKeyFlags & KeyTypeMask) == KeyTypeHintedStroke) {
+            Matrix2x4<float> m2(t.Mat2D);
+            const float x = m2.M[0][3];
+            const float y = m2.M[1][3];
+            m2.M[0][3] = floorf(x + (x < 0.0f ? -0.5f : 0.5f));
+            m2.M[1][3] = floorf(y + (y < 0.0f ? -0.5f : 0.5f));
+            M.SetMatrix2D(m2);
         }
 
         if (SortEntry.pBundle && meshChanged) {
@@ -1295,10 +1295,10 @@ struct ShapeProjectionWorkspace {
 };
 
 // src: PC_PDB_2019 0x1421e2780
-void TreeCacheShapeLayer::getShapeMatrixFrom3D(const TreeShape::NodeData* shape, Matrix2x4<float>* matrix,
+void TreeCacheShapeLayer::getShapeMatrixFrom3D(const TreeShape::NodeData* nd, Matrix2x4<float>* mat,
                                                const Matrix4x4<float>& viewProj) const
 {
-    ShapeProjectionWorkspace projection(shape->MeshProvider);
+    ShapeProjectionWorkspace projection(nd->MeshProvider);
     const ToleranceParams& tolerances = Renderer->Tolerances;
     projection.Projected.MultiplyMatrix(viewProj, Matrix.GetMatrix3D());
 
@@ -1313,23 +1313,23 @@ void TreeCacheShapeLayer::getShapeMatrixFrom3D(const TreeShape::NodeData* shape,
     projection.ShapeCorners[3] = projection.Bounds.y1;
     projection.ShapeCorners[4] = projection.Bounds.x2;
     projection.ShapeCorners[5] = projection.Bounds.y2;
-    matrix->SetParlToParl(projection.ShapeCorners, projection.ProjectedCorners);
+    mat->SetParlToParl(projection.ShapeCorners, projection.ProjectedCorners);
 
-    if (fabsf(matrix->GetDeterminant()) < tolerances.MinDet3D) {
-        const float scale = matrix->GetScale();
-        matrix->ClearNonScaleTerms();
-        matrix->M[0][0] = scale;
-        matrix->M[1][1] = scale;
+    if (fabsf(mat->GetDeterminant()) < tolerances.MinDet3D) {
+        const float scale = mat->GetScale();
+        mat->ClearNonScaleTerms();
+        mat->M[0][0] = scale;
+        mat->M[1][1] = scale;
     }
 
-    if (shape->MeshProvider->GetLayerStroke(Layer)) {
-        float strokeScale = matrix->GetScale();
+    if (nd->MeshProvider->GetLayerStroke(Layer)) {
+        float strokeScale = mat->GetScale();
         const float minScale = tolerances.MinScale3D;
         if (strokeScale < minScale)
             strokeScale = minScale;
-        matrix->M[0][0] = strokeScale;
-        matrix->M[1][1] = strokeScale;
-        matrix->ClearNonScaleTerms();
+        mat->M[0][0] = strokeScale;
+        mat->M[1][1] = strokeScale;
+        mat->ClearNonScaleTerms();
     }
 }
 

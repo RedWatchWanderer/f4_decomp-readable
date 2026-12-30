@@ -41,10 +41,10 @@ public:
 
 
 // src: PC_PDB_2019 0x1419a88a0
-void hkaSkeletonMapperUtils::scaleMapping(hkaSkeletonMapper& mapper, hkReal scale)
+void hkaSkeletonMapperUtils::scaleMapping(hkaSkeletonMapper& mapper, hkReal scaleR)
 {
     hkSimdFloat32 scaleFactor;
-    scaleFactor.setFromFloat(scale);
+    scaleFactor.setFromFloat(scaleR);
     hkaSkeletonMapperData& mapping = mapper.m_mapping;
     hkArray<hkaSkeletonMapperData::SimpleMapping>& simpleMappings = mapping.m_simpleMappings;
     for (int i = 0; i < simpleMappings.getSize(); ++i) {

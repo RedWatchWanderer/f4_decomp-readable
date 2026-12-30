@@ -438,18 +438,18 @@ namespace hkcdSimdTreeUtils {
 		}
 	}
 	template <bool HAS_FLUSH, typename QUERY>
-	void aabbOverlaps_Trampoline(const hkcdSimdTree* tree, const hkcdSimdTree::TransposedAabb& aabb, QUERY& query, unsigned int root) {
+	void aabbOverlaps_Trampoline(const hkcdSimdTree* tree, const hkcdSimdTree::TransposedAabb& aabbT, QUERY& query, unsigned int root) {
 		const hkcdSimdTree::Node* __restrict nodes = tree->m_nodes.begin();
-		unsigned int stack[256];
-		stack[255] = 0xcf213844u;
-		unsigned int* top = stack;
+		unsigned int buffer[256];
+		buffer[255] = 0xcf213844u;
+		unsigned int* top = buffer;
 		*top++ = root;
 		if ((hkSingleton_hkHardwareInfo_s_instance->m_flags & 0x820040) == 0x820040) {
-			aabbOverlaps_Internal<CompactAndCount_SSE42, true, false, HAS_FLUSH>(aabb, nodes, query, stack, top);
+			aabbOverlaps_Internal<CompactAndCount_SSE42, true, false, HAS_FLUSH>(aabbT, nodes, query, buffer, top);
 		} else {
-			aabbOverlaps_Internal<CompactAndCount_GenericSimd, true, false, HAS_FLUSH>(aabb, nodes, query, stack, top);
+			aabbOverlaps_Internal<CompactAndCount_GenericSimd, true, false, HAS_FLUSH>(aabbT, nodes, query, buffer, top);
 		}
-		if (stack[255] != 0xcf213844u) {
+		if (buffer[255] != 0xcf213844u) {
 			do {
 				char assertBuf[0x200];
 				hkErrStream ostr(assertBuf, 0x200);

@@ -186,19 +186,19 @@ namespace Scaleform
                 {
                     for (unsigned sampleMode = 0; sampleMode < 2; sampleMode++)
                     {
-                        D3D11_SAMPLER_DESC sdesc;
-                        memset(&sdesc, 0, sizeof(sdesc));
-                        sdesc.Filter = ((sampleMode & 0x7FFFFFFF) != 1) ? 0 : 0x15;
+                        D3D11_SAMPLER_DESC samplerDesc;
+                        memset(&samplerDesc, 0, sizeof(samplerDesc));
+                        samplerDesc.Filter = ((sampleMode & 0x7FFFFFFF) != 1) ? 0 : 0x15;
                         if (wrapMode)
-                            sdesc.AddressU = sdesc.AddressV = 3;
+                            samplerDesc.AddressU = samplerDesc.AddressV = 3;
                         else
-                            sdesc.AddressU = sdesc.AddressV = 1;
-                        sdesc.AddressW = 3;
-                        sdesc.ComparisonFunc = 8;
-                        sdesc.MaxLOD = 3.402823466e+38F;
-                        sdesc.MipLODBias = -0.75f;
-                        sdesc.MaxAnisotropy = 1;
-                        pDevice->CreateSamplerState(&sdesc, &SamplerStates[(UByte)(UByte(sampleMode << 1) | UByte(wrapMode))]);
+                            samplerDesc.AddressU = samplerDesc.AddressV = 1;
+                        samplerDesc.AddressW = 3;
+                        samplerDesc.ComparisonFunc = 8;
+                        samplerDesc.MaxLOD = 3.402823466e+38F;
+                        samplerDesc.MipLODBias = -0.75f;
+                        samplerDesc.MaxAnisotropy = 1;
+                        pDevice->CreateSamplerState(&samplerDesc, &SamplerStates[(UByte)(UByte(sampleMode << 1) | UByte(wrapMode))]);
                     }
                 }
             }

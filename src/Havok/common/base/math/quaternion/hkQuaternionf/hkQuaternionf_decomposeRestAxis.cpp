@@ -13,12 +13,12 @@ void hkQuaternionf::decomposeRestAxis(hkVector4fParameter axis,
 {
     restOut = *this;
     restOut.removeAxisComponent(axis);
-    hkQuaternionf twist;
-    twist.setInverseMul(restOut, *this);
-    twist.normalize();
-    const hkVector4f components = twist.m_vec;
-    const hkSimdFloat32 angle = twist.getAngleSr();
+    hkQuaternionf axisRot;
+    axisRot.setInverseMul(restOut, *this);
+    axisRot.normalize();
+    const hkVector4f components = axisRot.m_vec;
+    const hkSimdFloat32 a = axisRot.getAngleSr();
     const hkSimdFloat32 direction = axis.dot<3>(components) * components.getComponent<3>();
-    angleOut.setFlipSign(angle, direction);
+    angleOut.setFlipSign(a, direction);
 }
 

@@ -102,10 +102,10 @@ struct BSDistantObjectInstanceDataBlock
     void BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, const Instance& record, uint32_t identifier);
 };
 
-void BSDistantObjectInstanceDataBlock::BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, const Instance& record, uint32_t identifier)
+void BSDistantObjectInstanceDataBlock::BSDistantObjectInstanceDataBlock_SetInstance(uint32_t auiIndex, const Instance& aData, uint32_t auiID)
 {
-    memcpy_s(&pData[index], sizeof(Instance), &record, sizeof(Instance));
-    pIDs[index] = identifier;
+    memcpy_s(&pData[auiIndex], sizeof(Instance), &aData, sizeof(Instance));
+    pIDs[auiIndex] = auiID;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SetInstance
 
@@ -166,14 +166,14 @@ public:
 
 void BSDistantObjectInstanceDataBlock_CopyMembers(Owner* self, BSDistantObjectInstanceDataBlock* block, void* arg) throw();
 
-BSDistantObjectInstanceDataBlock* Owner::BSDistantObjectInstanceDataBlock_CreateClone(void* arg)
+BSDistantObjectInstanceDataBlock* Owner::BSDistantObjectInstanceDataBlock_CreateClone(void* kCloning)
 {
     ScopedMemoryContext scope(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);
     BSDistantObjectInstanceDataBlock* block = memory ? new (memory) BSDistantObjectInstanceDataBlock() : 0;
-    BSDistantObjectInstanceDataBlock_CopyMembers(this, block, arg);
+    BSDistantObjectInstanceDataBlock_CopyMembers(this, block, kCloning);
     return block;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_CreateClone
@@ -519,13 +519,13 @@ static inline void WriteArray(NiStream* stream, BSDistantObjectInstanceDataBlock
 void NiObject_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream* stream);
 
 // src: PC_PDB_2019 0x141d02b70
-void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream& stream)
+void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream& kStream)
 {
-    NiObject_SaveBinary(record, &stream);
-    WriteBytes(&stream, &record->uiObject, 4);
-    WriteBytes(&stream, &record->uiInstanceCount, 4);
-    WriteArray(&stream, record, record->pData);
-    WriteArray(&stream, record, record->pIDs);
+    NiObject_SaveBinary(record, &kStream);
+    WriteBytes(&kStream, &record->uiObject, 4);
+    WriteBytes(&kStream, &record->uiInstanceCount, 4);
+    WriteArray(&kStream, record, record->pData);
+    WriteArray(&kStream, record, record->pIDs);
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary
 

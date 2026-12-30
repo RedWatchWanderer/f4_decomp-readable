@@ -197,7 +197,7 @@ extern RootMH* Scaleform_HeapMH_GlobalRootMH;
 extern Node* Scaleform_Memory_pGlobalHeap;
 Node* Scaleform_HeapMH_RootMH_CreateHeap(RootMH* pool, const char* name, void* owner, HeapDesc* params);
 
-Node* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const HeapDesc& source)
+Node* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const HeapDesc& desc)
 {
     RootMH* pool = Scaleform_HeapMH_GlobalRootMH;
     if (!pool)
@@ -207,9 +207,9 @@ Node* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const HeapDesc& source)
         LeaveCriticalSection(pool->lock);
         return 0;
     }
-    HeapDesc params = source;
-    params.flag = 1;
-    Scaleform_Memory_pGlobalHeap = Scaleform_HeapMH_RootMH_CreateHeap(Scaleform_HeapMH_GlobalRootMH, "Global", 0, &params);
+    HeapDesc d2 = desc;
+    d2.flag = 1;
+    Scaleform_Memory_pGlobalHeap = Scaleform_HeapMH_RootMH_CreateHeap(Scaleform_HeapMH_GlobalRootMH, "Global", 0, &d2);
     LeaveCriticalSection(pool->lock);
     return Scaleform_Memory_pGlobalHeap;
 }
@@ -234,16 +234,16 @@ ScaleformHeap* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const HeapSettings
 
 ScaleformHeap* Scaleform_MemoryHeap_CreateRootHeapMH_HeapMH_MemoryHeap()
 {
-    HeapSettings settings;
-    settings.arena = 0;
-    settings.flags = 8;
-    settings.alignment = 16;
-    settings.granularity = 0x4000;
-    settings.reserve = 0x4000;
-    settings.directAllocationThreshold = 0x40000;
-    settings.limit = 0;
-    settings.heapId = 1;
-    return Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(settings);
+    HeapSettings desc;
+    desc.arena = 0;
+    desc.flags = 8;
+    desc.alignment = 16;
+    desc.granularity = 0x4000;
+    desc.reserve = 0x4000;
+    desc.directAllocationThreshold = 0x40000;
+    desc.limit = 0;
+    desc.heapId = 1;
+    return Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(desc);
 }
 }   // namespace ns_Scaleform_MemoryHeap_CreateRootHeapMH_HeapMH_MemoryHeap
 
@@ -382,7 +382,7 @@ Object* Scaleform_HeapMH_RootMH_ResolveAddress(uintptr_t, void*);
 void Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(void*, Object4*, void*, bool);
 void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(void*, Object*, void*, int);
 
-void Scaleform_MemoryHeapMH_Free(void* apArg1, void* apArg2)
+void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 {
     Object* result;
     Object2* value2;
@@ -391,22 +391,22 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* apArg2)
     Object5* sub;
     void* value24;
 
-    if (apArg2 == 0)
+    if (ptr == 0)
         return;
 
-    result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, apArg2);
+    result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
     if (result != 0)
     {
         value2 = result->m10;
         if (value2->mc0 != 0)
         {
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value2->m98);
-            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->mc8, result, apArg2, 0);
+            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->mc8, result, ptr, 0);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value2->m98);
         }
         else
         {
-            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->mc8, result, apArg2, 0);
+            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->mc8, result, ptr, 0);
         }
         value24 = value2;
     }
@@ -414,7 +414,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* apArg2)
     {
         value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
         ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
-        result7 = Scaleform_RadixTree_FindGrEq_HeapMH((uint8_t*)Scaleform_HeapMH_GlobalRootMH + 0x48, apArg2);
+        result7 = Scaleform_RadixTree_FindGrEq_HeapMH((uint8_t*)Scaleform_HeapMH_GlobalRootMH + 0x48, ptr);
         sub = (Object5*)(((uintptr_t)result7->m18) & 0xfffffffffffffffc);
         ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
 
@@ -423,7 +423,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* apArg2)
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&sub->m98);
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
-            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, result7, apArg2, true);
+            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, result7, ptr, true);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&sub->m98);
         }
@@ -431,13 +431,13 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* apArg2)
         {
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
-            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, result7, apArg2, true);
+            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, result7, ptr, true);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
         }
         value24 = sub;
     }
 
-    if (apArg2 == ((Object6*)value24)->m30)
+    if (ptr == ((Object6*)value24)->m30)
     {
         void** vtable = *(void***)value24;
         ((void (__fastcall*)(void*))vtable[8])(value24);
@@ -456,14 +456,14 @@ struct Cls {
     uint8_t unk08[0x18];
 };
 
-extern "C" void Scaleform_MemoryHeapMH_FreeSysDirect(void* a, void* b, void* c)
+extern "C" void Scaleform_MemoryHeapMH_FreeSysDirect(void* a, void* ptr, void* size)
 {
     void* rbx = Scaleform_HeapMH_GlobalRootMH;
     EnterCriticalSection(reinterpret_cast<uint8_t*>(rbx) + 8);
     void* rax = Scaleform_HeapMH_GlobalRootMH;
     void* rcx = *reinterpret_cast<void**>(rax);
     void* fn = *reinterpret_cast<void**>(rcx);
-    reinterpret_cast<void(__fastcall*)(void*, void*, void*, int)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(fn) + 0x20))(rcx, b, c, 8);
+    reinterpret_cast<void(__fastcall*)(void*, void*, void*, int)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(fn) + 0x20))(rcx, ptr, size, 8);
     LeaveCriticalSection(reinterpret_cast<uint8_t*>(rbx) + 8);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_FreeSysDirect
@@ -542,20 +542,20 @@ struct MemoryHeapMH
 };
 
 // Scaleform_MemoryHeapMH_GetRootStats  // src: PDB 1.10.155 Scaleform::MemoryHeapMH::GetRootStats
-void Scaleform_MemoryHeapMH_GetRootStats(MemoryHeapMH *apHeap, RootStats *apStats)
+void Scaleform_MemoryHeapMH_GetRootStats(MemoryHeapMH *apHeap, RootStats *stats)
 {
-    apStats->UserDebugFootprint = 0;
-    apStats->UserDebugUsedSpace = 0;
-    apHeap->getUserDebugStats(apStats);
-    apStats->DebugInfoFootprint = 0;
-    apStats->DebugInfoUsedSpace = 0;
-    apStats->SysMemFootprint = apHeap->GetTotalFootprint() + apStats->DebugInfoFootprint + apStats->UserDebugFootprint;
+    stats->UserDebugFootprint = 0;
+    stats->UserDebugUsedSpace = 0;
+    apHeap->getUserDebugStats(stats);
+    stats->DebugInfoFootprint = 0;
+    stats->DebugInfoUsedSpace = 0;
+    stats->SysMemFootprint = apHeap->GetTotalFootprint() + stats->DebugInfoFootprint + stats->UserDebugFootprint;
 
-    apStats->SysMemUsedSpace = apHeap->GetTotalUsedSpace() + apStats->DebugInfoFootprint + apStats->UserDebugFootprint;
-    apStats->PageMapFootprint = 0;
-    apStats->PageMapUsedSpace = 0;
-    apStats->BookkeepingFootprint = 0;
-    apStats->BookkeepingUsedSpace = 0;
+    stats->SysMemUsedSpace = apHeap->GetTotalUsedSpace() + stats->DebugInfoFootprint + stats->UserDebugFootprint;
+    stats->PageMapFootprint = 0;
+    stats->PageMapUsedSpace = 0;
+    stats->BookkeepingFootprint = 0;
+    stats->BookkeepingUsedSpace = 0;
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_GetRootStats
 
@@ -919,10 +919,10 @@ namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap
 void Scaleform_HeapMH_AllocEngineMH_Alloc(void* target, void* first, void* second, void* scratch, bool flag);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc on the object's target (+0xC8) with its fourth and fifth arguments, a scratch buffer and the flag.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap(const char* object, void* unused1, void* unused2, void* first, void* second, void* unused3, bool flag)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap(const char* object, void* parentInfo, void* thisPtr, void* size, void* align, void* info, bool globalLocked)
 {
-    char scratch[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), first, second, scratch, flag);
+    char pageInfo[0x20];
+    Scaleform_HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), size, align, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap
 
@@ -940,11 +940,11 @@ struct MemoryHeapMH {
 
 // Runs one request through the owner's handler, passing a scratch buffer.
 // src: reasoned name
-void MemoryHeapMH::allocMem(void* parentInfo, void* thisPtr, void* request,
-                   void* unused, bool flag)
+void MemoryHeapMH::allocMem(void* parentInfo, void* thisPtr, void* size,
+                   void* info, bool globalLocked)
 {
-    char storage[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc_2(handler, request, storage, flag);
+    char pageInfo[0x20];
+    Scaleform_HeapMH_AllocEngineMH_Alloc_2(handler, size, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2
 
@@ -953,10 +953,10 @@ namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap {
 void Scaleform_HeapMH_AllocEngineMH_Alloc(void* target, void* first, void* second, void* scratch, bool flag);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc on the object's target (+0xC8) with the two arguments, a scratch buffer and the flag.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap(const char* object, void* first, void* second, void* unused, bool flag)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap(const char* object, void* size, void* align, void* info, bool globalLocked)
 {
-    char scratch[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), first, second, scratch, flag);
+    char pageInfo[0x20];
+    Scaleform_HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), size, align, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap
 
@@ -965,10 +965,10 @@ namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2 {
 void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* target, void* argument, void* scratch);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc_2 on the object's target (+0xC8) with the argument and a scratch buffer on the stack.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, void* argument)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, void* size)
 {
-    char scratch[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), argument, scratch);
+    char pageInfo[0x20];
+    Scaleform_HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), size, pageInfo);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2
 
@@ -1063,13 +1063,13 @@ extern void* Scaleform_HeapMH_GlobalRootMH;
 void* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(void*);
 void Scaleform_HeapMH_RootMH_ctor(void*, void*);
 
-bool Scaleform_SysAlloc_initHeapEngine(void* apArg1, void* apArg2)
+bool Scaleform_SysAlloc_initHeapEngine(void* apArg1, void* heapDesc)
 {
     if (Scaleform_HeapMH_GlobalRootMH == 0)
     {
         Scaleform_HeapMH_RootMH_ctor(HeapRootMemMH, apArg1);
     }
-    return (Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(apArg2) != 0);
+    return (Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(heapDesc) != 0);
 }
 }   // namespace ns_Scaleform_SysAlloc_initHeapEngine
 
@@ -1105,10 +1105,10 @@ public:
 
 }
 
-void* Scaleform_MemoryHeapMH_reallocMem(Scaleform::MemoryHeapMH* object, Scaleform::HeapMH::NodeMH* node, void* oldPtr, uint64_t newSize, bool canMove)
+void* Scaleform_MemoryHeapMH_reallocMem(Scaleform::MemoryHeapMH* object, Scaleform::HeapMH::NodeMH* node, void* oldPtr, uint64_t newSize, bool globalLocked)
 {
-    Scaleform::HeapMH::PageInfoMH pageInfo;
-    return object->allocator->ReallocInNode(node, oldPtr, newSize, &pageInfo, canMove);
+    Scaleform::HeapMH::PageInfoMH newPageInfo;
+    return object->allocator->ReallocInNode(node, oldPtr, newSize, &newPageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_reallocMem_NodeMH
 

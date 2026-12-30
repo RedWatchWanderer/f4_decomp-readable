@@ -53,12 +53,12 @@ extern uint32_t BSGraphics_gState_uiScreenHeight;
 // Pumps the window messages; while the game window is active, the cursor is kept inside the window.
 // src: PC_PDB_2019 0x140d38b40
 void Main::Run_WindowsMessageLoop() {
-    MSG kMsg;
-    memset(&kMsg, 0, sizeof(kMsg));
+    MSG msg;
+    memset(&msg, 0, sizeof(msg));
     HWND hWnd = appMain->hWnd;
     bool bClipCursor = !BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && GetActiveWindow() == hWnd && !bBackgroundMouse_G_uValue_str &&
                        (BSTSingletonSDMBase_pinstanceS_MenuCursor->uiShowCount <= 0 || BSTSingletonSDMBase_pinstanceS_MenuCursor->HasCursorConstraints());
-    RECT kOldClip;
+    RECT rcOldClip;
     if (!bBackgroundMouse_G_uValue_str) {
         MenuCursor* pCursor = BSTSingletonSDMBase_pinstanceS_MenuCursor;
         bool bSetPosition = pCursor->bSetCursorPosition;
@@ -71,39 +71,39 @@ void Main::Run_WindowsMessageLoop() {
             SetCursorPos(kPoint.x, kPoint.y);
         }
         if (bClipCursor) {
-            GetClipCursor(&kOldClip);
-            RECT kClip;
-            GetWindowRect(hWnd, &kClip);
+            GetClipCursor(&rcOldClip);
+            RECT rcClip;
+            GetWindowRect(hWnd, &rcClip);
             MenuCursor* pMenuCursor = BSTSingletonSDMBase_pinstanceS_MenuCursor;
             if (pMenuCursor->uiShowCount <= 0) {
                 float fWidth = (float)BSGraphics_gState_uiScreenWidth;
-                kClip.left += (int)(fWidth * 0.25f);
+                rcClip.left += (int)(fWidth * 0.25f);
                 float fHeight = (float)BSGraphics_gState_uiScreenHeight;
-                kClip.top += (int)(fHeight * 0.25f);
-                kClip.right += (int)(fWidth * -0.25f);
-                kClip.bottom += (int)(fHeight * -0.25f);
+                rcClip.top += (int)(fHeight * 0.25f);
+                rcClip.right += (int)(fWidth * -0.25f);
+                rcClip.bottom += (int)(fHeight * -0.25f);
             } else if (pMenuCursor->HasCursorConstraints()) {
                 float fLeft = 0.0f;
-                float fRight = 0.0f;
-                float fTop = 0.0f;
-                float fBottom = 0.0f;
-                pMenuCursor->GetCursorConstraints(fLeft, fRight, fTop, fBottom);
+                float frightPct = 0.0f;
+                float ftopPct = 0.0f;
+                float fBottomPct = 0.0f;
+                pMenuCursor->GetCursorConstraints(fLeft, frightPct, ftopPct, fBottomPct);
                 float fWidth = (float)BSGraphics_gState_uiScreenWidth;
-                kClip.left += (int)(fWidth * fLeft);
+                rcClip.left += (int)(fWidth * fLeft);
                 float fHeight = (float)BSGraphics_gState_uiScreenHeight;
-                kClip.top += (int)(fHeight * fTop);
-                kClip.right -= (int)(fWidth * fRight);
-                kClip.bottom -= (int)(fHeight * fBottom);
+                rcClip.top += (int)(fHeight * ftopPct);
+                rcClip.right -= (int)(fWidth * frightPct);
+                rcClip.bottom -= (int)(fHeight * fBottomPct);
             }
-            ClipCursor(&kClip);
+            ClipCursor(&rcClip);
         }
     }
-    while (PeekMessageA(&kMsg, nullptr, 0, 0, PM_REMOVE)) {
-        TranslateMessage(&kMsg);
-        DispatchMessageA(&kMsg);
+    while (PeekMessageA(&msg, nullptr, 0, 0, PM_REMOVE)) {
+        TranslateMessage(&msg);
+        DispatchMessageA(&msg);
     }
     if (bClipCursor) {
-        ClipCursor(&kOldClip);
+        ClipCursor(&rcOldClip);
     }
 }
 }   // namespace ns_Main_Run_WindowsMessageLoop
@@ -201,17 +201,17 @@ void Main::OnIdle_UpdateSky() const {
   SunEffect *effect = ImageSpaceManager_pInstance->effects->sunEffect;
   if (ImageSpaceEffectSunbeams_bEnabled && !tes_2->pInteriorCell &&
       tes_2->pSky->pSun) {
-    NiPoint3 tpos =
+    NiPoint3 sunpos =
         tes_2->pSky->pSun->spSunGlareNode->m_kWorld.translate;
-    NiPoint2 sunpos;
-    Main_spWorldRoot->camera->WorldPtToScreenPt(tpos, sunpos.x, sunpos.y, 0.00001f);
-    if (sunpos.x >= 0 && sunpos.x <= 1 && sunpos.y >= 0 && sunpos.y <= 1) {
+    NiPoint2 tpos;
+    Main_spWorldRoot->camera->WorldPtToScreenPt(sunpos, tpos.x, tpos.y, 0.00001f);
+    if (tpos.x >= 0 && tpos.x <= 1 && tpos.y >= 0 && tpos.y <= 1) {
       if (ImageSpaceEffectSunbeams_fIntensity < 1) {
         ImageSpaceEffectSunbeams_fIntensity += 0.05f;
         if (ImageSpaceEffectSunbeams_fIntensity > 1)
           ImageSpaceEffectSunbeams_fIntensity = 1;
       }
-      ImageSpaceEffectSunbeams_SunPos = sunpos;
+      ImageSpaceEffectSunbeams_SunPos = tpos;
       ImageSpaceEffectSunbeams_GlareColor = tes_2->pSky->SkyColor[15];
       effect->enabled = true;
     } else {

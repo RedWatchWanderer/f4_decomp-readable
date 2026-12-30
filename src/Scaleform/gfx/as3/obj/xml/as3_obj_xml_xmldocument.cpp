@@ -537,9 +537,9 @@ struct Object6
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(XMLNode*, void*, void*, void*);
 
-void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* t, void* apArg3, void* apArg4)
 {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1, apArg2, apArg3, apArg4);
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1, t, apArg3, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable;
     (&apArg1->m40)[0] = 0;
     apArg1->m48 = 0;
@@ -1229,12 +1229,12 @@ struct MovieObjectHandle
     explicit MovieObjectHandle(MovieObject* value) : object(value) {}
 };
 
-MovieObjectHandle Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeInstance(MovieContext* context)
+MovieObjectHandle Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeInstance(MovieContext* t)
 {
-    MovieObject* object = Scaleform_GFx_AS3_Traits_Alloc(context);
+    MovieObject* object = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (object)
     {
-        Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(object, context);
+        Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(object, t);
         MovieObjectHandle handle(object);
         object->vtable = Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable;
         MovieObjectState& state = *reinterpret_cast<MovieObjectState*>(

@@ -21,22 +21,22 @@ extern const hkFloat32 real_34000000;
 
 
 // src: PC_PDB_2019 0x141f91670
-void hclVolumeConstraintMx::_extractFrameRotation(hkTransformf& frame, hkMatrix3f& deformation,
-                                                 hkMatrix3f& eigenvectors) const
+void hclVolumeConstraintMx::_extractFrameRotation(hkTransformf& instanceTransform, hkMatrix3f& rigidTransform,
+                                                 hkMatrix3f& cachedEigenVec) const
 {
     const hkVector4f regularization = hkVector4f::getConstant<HK_QUADREAL_EPS>();
-    hkMatrix3f deformationTranspose = deformation;
-    deformationTranspose.transpose();
+    hkMatrix3f rigidTransformTrans = rigidTransform;
+    rigidTransformTrans.transpose();
 
-    hkMatrix3f gram;
-    gram.setMul(deformationTranspose, deformation);
+    hkMatrix3f m;
+    m.setMul(rigidTransformTrans, rigidTransform);
 
-    hkVector4f eigenvalues;
-    gram.diagonalizeSymmetricWarmStart(eigenvectors, eigenvalues, 20, real_34000000);
-    eigenvalues.setAbs(eigenvalues);
+    hkVector4f eigenVal;
+    m.diagonalizeSymmetricWarmStart(cachedEigenVec, eigenVal, 20, real_34000000);
+    eigenVal.setAbs(eigenVal);
 
     hkVector4f singularValues;
-    singularValues.setSqrt(eigenvalues);
+    singularValues.setSqrt(eigenVal);
     singularValues.add(regularization);
 
     hkVector4f diagonalX = singularValues;
@@ -46,20 +46,20 @@ void hclVolumeConstraintMx::_extractFrameRotation(hkTransformf& frame, hkMatrix3
     diagonalY.mul(hkVector4f::getConstant<HK_QUADREAL_0100>());
     diagonalZ.mul(hkVector4f::getConstant<HK_QUADREAL_0010>());
 
-    hkMatrix3f diagonal;
-    diagonal.setCols(diagonalX, diagonalY, diagonalZ);
+    hkMatrix3f eigenValSq;
+    eigenValSq.setCols(diagonalX, diagonalY, diagonalZ);
 
-    hkMatrix3f eigenvectorsTranspose = eigenvectors;
-    eigenvectorsTranspose.transpose();
+    hkMatrix3f cachedEigenVecTrans = cachedEigenVec;
+    cachedEigenVecTrans.transpose();
 
-    hkMatrix3f stretch;
-    stretch.setMul(diagonal, eigenvectorsTranspose);
-    stretch.setMul(eigenvectors, stretch);
-    stretch.invertSymmetric();
+    hkMatrix3f symmetricInv;
+    symmetricInv.setMul(eigenValSq, cachedEigenVecTrans);
+    symmetricInv.setMul(cachedEigenVec, symmetricInv);
+    symmetricInv.invertSymmetric();
 
     hkRotationf rotation;
-    rotation.setMul(deformation, stretch);
-    frame.setRotation(rotation);
+    rotation.setMul(rigidTransform, symmetricInv);
+    instanceTransform.setRotation(rotation);
 }
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

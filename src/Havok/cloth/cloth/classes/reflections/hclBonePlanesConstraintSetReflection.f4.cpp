@@ -15,7 +15,7 @@ public:
     virtual ~hclBonePlanesConstraintSet();
 };
 
-void finishLoadedObjecthclBonePlanesConstraintSet(void* a_object, int a_flag)
+void finishLoadedObjecthclBonePlanesConstraintSet(void* p, int finishing)
 {
-    ::new (a_object) hclBonePlanesConstraintSet(a_flag);
+    ::new (p) hclBonePlanesConstraintSet(finishing);
 }

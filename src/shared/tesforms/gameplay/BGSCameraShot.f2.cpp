@@ -99,22 +99,22 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
     else
       position = state->target->position;
   }
-  float pitch = 0, roll = 0, yaw = 0;
+  float fangleX = 0, fangleY = 0, fangleZ = 0;
   if (state->mode == 1 && state->view) {
     View *v = state->view;
     AlternateView *c = v->count > 0 ? v->views[0] : 0;
     if (c)
-      c->rotation.NiMatrix3_ToEulerAnglesZXY(yaw, pitch, roll);
+      c->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
     else
-      v->rotation.NiMatrix3_ToEulerAnglesZXY(yaw, pitch, roll);
+      v->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
   }
   float offsetRadians[3];
   for (int i = 0; i < 3; ++i)
     offsetRadians[i] = BGSCameraShot_rContext->angles[i];
   for (int i = 0; i < 3; ++i)
     offsetRadians[i] = offsetRadians[i] * DEG_TO_RAD_BGSCameraShot;
-  BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetSpecialCameraRotation(offsetRadians[0] + pitch,
-                               offsetRadians[1] + roll, offsetRadians[2] + yaw);
+  BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetSpecialCameraRotation(offsetRadians[0] + fangleX,
+                               offsetRadians[1] + fangleY, offsetRadians[2] + fangleZ);
   return position;
 }
 }   // namespace ns_BGSCameraShot_GetTargetPos

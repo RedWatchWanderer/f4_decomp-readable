@@ -16,7 +16,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_D3D10_AliasPrimaryAsTexture(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned long outputId, _NV_GPU_CONNECTOR_INFO_V1* pConnectorInfo)
+_NvAPI_Status NvAPI_D3D10_AliasPrimaryAsTexture(NvPhysicalGpuHandle__* pDev, unsigned long headIndex, _NV_GPU_CONNECTOR_INFO_V1* ppTexture)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -39,7 +39,7 @@ _NvAPI_Status NvAPI_D3D10_AliasPrimaryAsTexture(NvPhysicalGpuHandle__* hPhysical
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x8AAC133D, &callStart);
-    retCode = cast(hPhysicalGpu, outputId, pConnectorInfo);
+    retCode = cast(pDev, headIndex, ppTexture);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x8AAC133D, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

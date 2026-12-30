@@ -191,11 +191,11 @@ struct BSThread {
 };
 
 // src: Windows import (SetThreadPriority); sets the thread priority when the thread exists. Name unknown.
-void BSThread_SetThreadPriority(BSThread* thread, int priority)
+void BSThread_SetThreadPriority(BSThread* thread, int aiPriority)
 {
     void* handle = thread->m_ThreadHandle;
     if (handle) {
-        SetThreadPriority(handle, priority);
+        SetThreadPriority(handle, aiPriority);
     }
 }
 }   // namespace ns_BSThread_SetThreadPriority

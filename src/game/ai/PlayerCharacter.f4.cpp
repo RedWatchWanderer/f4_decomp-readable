@@ -268,9 +268,9 @@ void PlayerCharacter::WakeUp()
         RestoreFullHealthAndConditions();
         uint32_t furnitureHandle;
         const uint32_t* handle = AIProcess_GetCurrentFurnitureHandle(currentProcess, &furnitureHandle);
-        SmartPtr furniture;
-        ResolveHandle(handle, furniture);
-        TESObjectREFR_Events::SendSleepStopEvent(bSleepInterruptedS, furniture.reference);
+        SmartPtr spfurptr;
+        ResolveHandle(handle, spfurptr);
+        TESObjectREFR_Events::SendSleepStopEvent(bSleepInterruptedS, spfurptr.reference);
         currentProcess->SetPlayerBed(ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
         bSleepInterruptedS = false;
         if (bSaveOnRest_uValue_str || IsSurvivalDifficulty())
@@ -1040,12 +1040,12 @@ void PlayerCharacter::CheckForClosestConversation(Actor* apSpeaker, Actor* apTar
 
     float fCloseDist = 3.402823466e+38f;
     if (pPlayer->pClosestConversation) {
-        NiPointer<Actor> sptargetactor = GetActorPointer(pPlayer->pClosestConversation->GetActorStartedConversation());
-        NiPointer<Actor> spcloseactor = GetActorPointer(pPlayer->pClosestConversation->GetTargetOfConversation());
-        if (sptargetactor)
-            fCloseDist = sptargetactor->GetDistanceSqFromReference(pPlayer, false, false, true);
-        if (spcloseactor) {
-            float fDist = spcloseactor->GetDistanceSqFromReference(pPlayer, false, false, true);
+        NiPointer<Actor> spcloseactor = GetActorPointer(pPlayer->pClosestConversation->GetActorStartedConversation());
+        NiPointer<Actor> sptargetactor = GetActorPointer(pPlayer->pClosestConversation->GetTargetOfConversation());
+        if (spcloseactor)
+            fCloseDist = spcloseactor->GetDistanceSqFromReference(pPlayer, false, false, true);
+        if (sptargetactor) {
+            float fDist = sptargetactor->GetDistanceSqFromReference(pPlayer, false, false, true);
             if (!(fDist >= fCloseDist))
                 fCloseDist = fDist;
         }
@@ -1288,31 +1288,31 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e9f220
-void PlayerCharacter::AddPlayerAddItemEvent(TESObject* item, TESForm* owner, TESObjectREFR* source, AQUIRE_TYPE acquisition)
+void PlayerCharacter::AddPlayerAddItemEvent(TESObject* pObject, TESForm* apOwner, TESObjectREFR* apContainer, AQUIRE_TYPE aeType)
 {
     OwnerReference ownerReference;
-    SmartPtr resolvedOwner;
-    if (owner) {
+    SmartPtr powner;
+    if (apOwner) {
         ProcessLists* processes = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        if (owner->GetFormType() == TESForm::kNPC) {
-            ownerReference.Adopt(ResolveOwner(processes->GetActorRefInHigh(static_cast<TESNPC*>(owner), false),
-                                              resolvedOwner));
+        if (apOwner->GetFormType() == TESForm::kNPC) {
+            ownerReference.Adopt(ResolveOwner(processes->GetActorRefInHigh(static_cast<TESNPC*>(apOwner), false),
+                                              powner));
         } else {
-            TESFaction* faction = static_cast<TESFaction*>(owner);
-            ownerReference.Adopt(ResolveOwner(processes->GetActorRefInHigh(faction, false, false), resolvedOwner));
+            TESFaction* faction = static_cast<TESFaction*>(apOwner);
+            ownerReference.Adopt(ResolveOwner(processes->GetActorRefInHigh(faction, false, false), powner));
             if (!ownerReference.get()) {
                 if (Actor* actor = Actor::FindActorOwner(faction)) {
                     actor->IncRefCount();
                     ownerReference.Adopt(actor);
-                    resolvedOwner.object = actor;
+                    powner.object = actor;
                 }
             }
         }
     }
 
-    const unsigned int value = TESValueForm::GetFormValue(item, 0);
-    BGSAddToPlayerInventoryEvent event(ownerReference.get(), GetCurrentLocation(), source, item, acquisition, value);
-    BGSStoryEventManager::QInstance().AddEvent(BGSAddToPlayerInventoryEvent_uiIndex, &event);
+    const unsigned int value = TESValueForm::GetFormValue(pObject, 0);
+    BGSAddToPlayerInventoryEvent addEvent(ownerReference.get(), GetCurrentLocation(), apContainer, pObject, aeType, value);
+    BGSStoryEventManager::QInstance().AddEvent(BGSAddToPlayerInventoryEvent_uiIndex, &addEvent);
 }
 }   // namespace ns_PlayerCharacter_AddPlayerAddItemEvent
 
@@ -1449,9 +1449,9 @@ void PlayerCharacter::ResetHavokPhysics()
         bhkNPCollisionObject* poseBound = currentProcess->GetPoseBound();
         if (poseBound) {
             const bhkWorldLock lock(bhkNPCollisionObject_GetWorld(poseBound));
-            CFilter filter = poseBound->GetCollisionFilterInfo();
-            filter.SetCollisionGroup(playerCollisionGroup);
-            poseBound->SetCollisionFilterInfo(filter);
+            CFilter poseFilter = poseBound->GetCollisionFilterInfo();
+            poseFilter.SetCollisionGroup(playerCollisionGroup);
+            poseBound->SetCollisionFilterInfo(poseFilter);
         }
     }
 }
@@ -2144,10 +2144,10 @@ public:
     Entry* m_entries;
 };
 
-void Host::Remove(uint64_t a_key) {
+void Host::Remove(uint64_t apQuest) {
     BSAutoLock<BSSpinLock> guard(m_lock);
     uint32_t hash;
-    BSCRC32::GenerateCRC(hash, a_key, 0);
+    BSCRC32::GenerateCRC(hash, apQuest, 0);
     if (!m_entries) {
         return;
     }
@@ -2157,7 +2157,7 @@ void Host::Remove(uint64_t a_key) {
     }
     Entry* prev = nullptr;
     do {
-        if (entry->key == a_key) {
+        if (entry->key == apQuest) {
             Entry* next = entry->next;
             if (next == m_sentinel) {
                 if (prev) {
@@ -2483,9 +2483,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140eab920
-void PlayerCharacter::InitLoadGame(BGSLoadFormBuffer* loadBuffer)
+void PlayerCharacter::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Actor::InitLoadGame(loadBuffer);
+    Actor::InitLoadGame(apLoadGameBuffer);
     dialoguePackage.package = dynamic_cast<DialoguePackage*>(TESForm::GetFormByNumericID(
         pSaveLoadGame->GetChangedFormID(dialoguePackage.formID)));
     queuedDialoguePackage.package = dynamic_cast<DialoguePackage*>(TESForm::GetFormByNumericID(
@@ -2501,8 +2501,8 @@ void PlayerCharacter::InitLoadGame(BGSLoadFormBuffer* loadBuffer)
         telekinesisDistance = 0.0f;
     }
 
-    NiPointer<Actor> mount;
-    wasOnHoveringMount = GetMount(mount) && mount->GetFlyState() == kHovering;
+    NiPointer<Actor> spmount;
+    wasOnHoveringMount = GetMount(spmount) && spmount->GetFlyState() == kHovering;
 }
 }   // namespace ns_PlayerCharacter_InitLoadGame
 
@@ -3019,13 +3019,13 @@ public:
 
 void PlayerCharacter::SaveSharedPlayerData() const
 {
-    BSStreamer::BGSFormStreamer streamer(0x1000, false);
-    streamer.WriteHeader();
-    GetNPC()->SaveSharedPlayerData(streamer);
+    BSStreamer::BGSFormStreamer buffer(0x1000, false);
+    buffer.WriteHeader();
+    GetNPC()->SaveSharedPlayerData(buffer);
 
-    BSFile file("SharedPlayer.dat", NiFile::WRITE_ONLY, 0x2800, false);
-    if (file.Open(false, false))
-        file.Write(streamer.pBuffer, (unsigned int)(streamer.pCurrent - streamer.pBuffer));
+    BSFile outfile("SharedPlayer.dat", NiFile::WRITE_ONLY, 0x2800, false);
+    if (outfile.Open(false, false))
+        outfile.Write(buffer.pBuffer, (unsigned int)(buffer.pCurrent - buffer.pBuffer));
 }
 }   // namespace ns_PlayerCharacter_SaveSharedPlayerData
 
@@ -3157,17 +3157,17 @@ static_assert(sizeof(BSFile) == 0x1b0, "File layout");
 static_assert(sizeof(BSStreamer::BGSFormStreamer) == 0x58, "Form streamer layout");
 
 // src: PC_PDB_2019 0x140eacde0
-void PlayerCharacter::LoadSharedPlayerDataOnActor(Actor& actor)
+void PlayerCharacter::LoadSharedPlayerDataOnActor(Actor& arActor)
 {
-    BSFile file("SharedPlayer.dat", NiFile::kOpenOnRequest, 0x2800, false);
-    if (file.Open(false, false)) {
-        const size_t size = file.GetFileSize();
-        BSStreamer::BGSFormStreamer stream(static_cast<unsigned int>(size), false);
-        if (file.Read(stream.GetBuffer(), size) == size) {
-            stream.ReadHeader();
-            actor.GetNPC()->LoadSharedPlayerData(stream);
-            if (actor.pCurrentProcess)
-                actor.pCurrentProcess->Set3DUpdateFlag(kResetSharedPlayerAppearance);
+    BSFile infile("SharedPlayer.dat", NiFile::kOpenOnRequest, 0x2800, false);
+    if (infile.Open(false, false)) {
+        const size_t size = infile.GetFileSize();
+        BSStreamer::BGSFormStreamer buffer(static_cast<unsigned int>(size), false);
+        if (infile.Read(buffer.GetBuffer(), size) == size) {
+            buffer.ReadHeader();
+            arActor.GetNPC()->LoadSharedPlayerData(buffer);
+            if (arActor.pCurrentProcess)
+                arActor.pCurrentProcess->Set3DUpdateFlag(kResetSharedPlayerAppearance);
         }
     }
 }
@@ -4295,18 +4295,18 @@ void PlayerCharacter::HavokActivateDroppedReference()
     BSSimpleList<BSPointerHandle<TESObjectREFR> >* pNode = &DroppedRefList;
     while (pNode && !pNode->IsEmpty())
     {
-        NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pNode->m_item, spRef);
-        if (spRef && !spRef->Get3D())
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pNode->m_item, spref);
+        if (spref && !spref->Get3D())
         {
             pPrev = pNode;
             pNode = pNode->m_pkNext;
         }
         else
         {
-            if (spRef)
+            if (spref)
             {
-                NiAVObject* p3D = spRef->Get3D();
+                NiAVObject* p3D = spref->Get3D();
                 bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
                 bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::DYNAMIC, true, true, true);
                 bhkWorld::Activate(p3D, true, true, false);
@@ -4420,9 +4420,9 @@ bool PlayerCharacter::IsPlayerFollower(Actor* apActor)
         ExtraFollower* pExtraFollower = static_cast<ExtraFollower*>(GetFollowerExtraData(pExtraList));
         if (pExtraFollower)
         {
-            const BSPointerHandle<Actor> hActor = apActor->GetActorHandle();
+            const BSPointerHandle<Actor> hapact = apActor->GetActorHandle();
             for (unsigned int i = 0; !bFollower && i < pExtraFollower->FollowersA.size; ++i)
-                bFollower = pExtraFollower->FollowersA[i].hFollower == hActor;
+                bFollower = pExtraFollower->FollowersA[i].hFollower == hapact;
         }
     }
     return bFollower;
@@ -5532,9 +5532,9 @@ unsigned int PlayerCharacter::GetCrimeGoldValue(const TESFaction* apFaction) con
     if (apFaction)
     {
         BSAutoReadLock kLock(CrimeGoldMapLock);
-        CrimeGoldStruct kGold;
-        CrimeGoldMap.GetAt(apFaction, kGold);
-        uiGold = kGold.GetTotal();
+        CrimeGoldStruct pgoldstruct;
+        CrimeGoldMap.GetAt(apFaction, pgoldstruct);
+        uiGold = pgoldstruct.GetTotal();
     }
     return uiGold;
 }
@@ -5645,9 +5645,9 @@ unsigned int PlayerCharacter::GetTotalAccumulatedCrimeGold(const TESFaction* apF
     if (apFaction)
     {
         BSAutoReadLock kLock(CrimeGoldMapLock);
-        CrimeGoldStruct kGold;
-        kCrimeGold.GetAt(apFaction, kGold);
-        uiTotal = kGold.uiNonViolentCur + kGold.uiViolentCur;
+        CrimeGoldStruct pgoldstruct;
+        kCrimeGold.GetAt(apFaction, pgoldstruct);
+        uiTotal = pgoldstruct.uiNonViolentCur + pgoldstruct.uiViolentCur;
     }
     return uiTotal;
 }
@@ -8702,18 +8702,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x140eb9ff0
-void PlayerCharacter::StartCommandHealTarget(Actor& target)
+void PlayerCharacter::StartCommandHealTarget(Actor& arActor)
 {
     currentProcess->SetCommandType(kCommandHeal);
-    TESBoundObject* healObject = ActorUtils::GetHealObjectForTarget(target, false);
-    RemoveItemData removal(healObject, 1, kRemove);
-    RemoveItem(removal);
-    target.AddObjecttoContainer(healObject, BSTSmartPointer<ExtraDataList>(), 1, nullptr, kRemove);
-    SetActorDoingPlayerCommand(&target);
+    TESBoundObject* healObject = ActorUtils::GetHealObjectForTarget(arActor, false);
+    RemoveItemData removeData(healObject, 1, kRemove);
+    RemoveItem(removeData);
+    arActor.AddObjecttoContainer(healObject, BSTSmartPointer<ExtraDataList>(), 1, nullptr, kRemove);
+    SetActorDoingPlayerCommand(&arActor);
     SayCommand();
-    if (!currentProcess->FindSpecialIdletoPlay(*this, kHealTeammateIdle, target.GetObjectReference(), &target))
+    if (!currentProcess->FindSpecialIdletoPlay(*this, kHealTeammateIdle, arActor.GetObjectReference(), &arActor))
         FinishCommandHealTarget();
-    TESObjectREFR_Events::SendOnPlayerHealTeammate(NiPointer<TESObjectREFR>(&target));
+    TESObjectREFR_Events::SendOnPlayerHealTeammate(NiPointer<TESObjectREFR>(&arActor));
 }
 }   // namespace ns_PlayerCharacter_StartCommandHealTarget
 #pragma pop_macro("SLOT")
@@ -9529,20 +9529,20 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140ebc3f0
-BSEventNotifyControl PlayerCharacter::ProcessEvent(const UserEventEnabledEvent& event, BSTEventSource<UserEventEnabledEvent>*)
+BSEventNotifyControl PlayerCharacter::ProcessEvent(const UserEventEnabledEvent& arEvent, BSTEventSource<UserEventEnabledEvent>*)
 {
-    if (event.reason != 2) {
-        if (!(event.enabled & UserEventEnabledEvent::kSneaking))
+    if (arEvent.reason != 2) {
+        if (!(arEvent.enabled & UserEventEnabledEvent::kSneaking))
             StopSneaking();
-        if (!(event.enabled & UserEventEnabledEvent::kFighting) && (event.previouslyEnabled & UserEventEnabledEvent::kFighting) && GetWeaponState() >= 3)
+        if (!(arEvent.enabled & UserEventEnabledEvent::kFighting) && (arEvent.previouslyEnabled & UserEventEnabledEvent::kFighting) && GetWeaponState() >= 3)
             BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSheathe, ActionInput::kNormal);
     }
 
     AIProcess* process = currentProcess;
     if (process) {
-        const bool wasMoving = (event.previouslyEnabled & UserEventEnabledEvent::kMovement) != 0;
-        const bool canMove = (event.enabled & UserEventEnabledEvent::kMovement) != 0;
-        if (event.reason == 3 || process->GetIgnoringCombat()) {
+        const bool wasMoving = (arEvent.previouslyEnabled & UserEventEnabledEvent::kMovement) != 0;
+        const bool canMove = (arEvent.enabled & UserEventEnabledEvent::kMovement) != 0;
+        if (arEvent.reason == 3 || process->GetIgnoringCombat()) {
             BGSScene* scene = GetCurrentScene();
             if (!canMove && wasMoving) {
                 if (scene)
@@ -9965,14 +9965,14 @@ inline void PlayerCharacter::SetAIControlledPackage(bool controlled) {
 }
 
 // src: PC_PDB_2019 0x140ebd5d0
-void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
+void PlayerCharacter::UpdateWhenAIControlledOrDead(float afDelta) {
     const SIT_SLEEP_STATE sitSleep = DoGetSitSleepState();
     if (toPosition.aiControlled) {
-        NiPointer<Actor> mount;
-        if (MountIsOnGroundOrAbsent(mount) &&
+        NiPointer<Actor> spmount;
+        if (MountIsOnGroundOrAbsent(spmount) &&
             !aiControl.byPackage &&
             (GetFurnitureState() != 1 || currentProcess->IsCurrentFurnitureSubgraphFinishedLoading(*this))) {
-            fAiControlTimer += delta;
+            fAiControlTimer += afDelta;
         }
         if ((currentProcess->IsPackageDone(this) ||
              ((sitSleep == kWaitingToSit || sitSleep == kSitting || sitSleep == kSleeping) || !AIProcess_GetPackageThatIsRunning_2(currentProcess))) &&
@@ -9994,9 +9994,9 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
             }
         }
     } else if (aiControl.fromPosition) {
-        NiPointer<Actor> mount;
-        if (MountIsOnGroundOrAbsent(mount)) {
-            fAiControlTimer += delta;
+        NiPointer<Actor> spmount;
+        if (MountIsOnGroundOrAbsent(spmount)) {
+            fAiControlTimer += afDelta;
         }
         if (sitSleep == kNormal && !currentProcess->IsInstantInteractionInProgress()) {
             SetAIControlledFromPosition(false);
@@ -10010,9 +10010,9 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
         (sitSleep == kNormal || (aiControl.fromPosition && sitSleep == kSitting))) {
         unsigned furnitureHandle;
         const unsigned* handle = AIProcess_GetCurrentFurnitureHandle(currentProcess, &furnitureHandle);
-        SmartPtr resolved = {0};
-        ResolveHandle(handle, resolved);
-        const NiPointer<TESObjectREFR> furniture(resolved.pointer, NiPointer<TESObjectREFR>::kAdoptReference);
+        SmartPtr spref = {0};
+        ResolveHandle(handle, spref);
+        const NiPointer<TESObjectREFR> furniture(spref.pointer, NiPointer<TESObjectREFR>::kAdoptReference);
         if (furniture) {
             furniture->ReenableInputForPlayer();
             const BGSKeyword* const powerArmorKeyword = PowerArmor_GetFurnitureKeyword();
@@ -10036,7 +10036,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
         const PlayerCamera* const camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         const bool specialCamera = camera->QCameraAtLeast(8) || camera->QCameraEquals(7);
         if (!specialCamera || ShouldProcessInSpecialCamera()) {
-            Process(delta);
+            Process(afDelta);
         }
     }
 
@@ -10047,7 +10047,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
             if (!(fplayerDeathReloadTime >= 0.0f)) {
                 fplayerDeathReloadTime = deathReloadDelay;
             }
-            fplayerDeathReloadTime -= delta;
+            fplayerDeathReloadTime -= afDelta;
             if (!(fplayerDeathReloadTime >= 0.0f)) {
                 fplayerDeathReloadTime = -1.0f;
                 BSTSingletonSDMBase_pinstanceS_SubtitleManager->KillSubtitles();
@@ -10073,7 +10073,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
         bShowDeathMessage = true;
     }
 
-    Actor::Update(delta);
+    Actor::Update(afDelta);
     UpdateCamera();
     if (parentCell) {
         parentCell->AttachObjectToMultibounds(this, true, false);
@@ -10355,10 +10355,10 @@ void ReleaseSubGraph(const Actor&, BSTSmallArray<SubgraphHandle, 2>&, bool);
 bool PlayerCharacter::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager>& arspAnimGraphMgr)
 {
     if (arspAnimGraphMgr.get()) {
-        BSScrapArray<const IKeywordFormBase*> keywords(0);
+        BSScrapArray<const IKeywordFormBase*> targetA(0);
         BSTSmallArray<SubgraphIdentifier, 2> subGraphID;
         BGSAnimationSystemUtils::RequestAnimationSubGraph(*this, *arspAnimGraphMgr.get(),
-            BGSAnimationSubGraphDataSingleton::kPipboy, keywords, kImmediate, PipboyAnimSubGraph, subGraphID);
+            BGSAnimationSubGraphDataSingleton::kPipboy, targetA, kImmediate, PipboyAnimSubGraph, subGraphID);
     } else if (PipboyAnimSubGraph.GetSize()) {
         BGSAnimationSystemUtils::ReleaseSubGraph(*this, PipboyAnimSubGraph, true);
     }
@@ -10712,7 +10712,7 @@ void PlayerCharacter::UpdatePlayerActions()
                     {
                         InterruptAttack();
                         actorTarget->InterruptAttack();
-                        NiPointer<TESObjectREFR> sptarg=process->GetTarget().get();
+                        NiPointer<TESObjectREFR> sptarget=process->GetTarget().get();
                         actorTarget->InterruptCast(false);
                         BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(false,false,false);
                         bool dialogueFlag=false;
@@ -10730,9 +10730,9 @@ void PlayerCharacter::UpdatePlayerActions()
         }
     }
     AIProcess* playerProcess=pPlayer_2->pCurrentProcess;
-    NiPointer<TESObjectREFR> sptarget=playerProcess->GetTarget().get();
-    if(sptarget.m_pObject && sptarget.m_pObject!=BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue())
-        sptarget.m_pObject->UpdateSoundCallBack(true);
+    NiPointer<TESObjectREFR> sptarg=playerProcess->GetTarget().get();
+    if(sptarg.m_pObject && sptarg.m_pObject!=BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue())
+        sptarg.m_pObject->UpdateSoundCallBack(true);
 }
 static_assert(sizeof(TESForm)==32 && sizeof(BSHandleRefObject)==16 && sizeof(TESObjectREFR)==272,"reference bases");
 static_assert(sizeof(Actor)==1168 && offsetof(Actor,pCurrentProcess)==768 && offsetof(Actor,hDialogueItemTarget)==892,"actor fields");
@@ -12824,15 +12824,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Iterates array entries and removes elements whose nested object matches the context key.
 // src: PC_PDB_2019 0x140eca400
-void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
     int res = 1;
     while (it != end() && res == 1) {
         bool remove = false;
-        res = ctx(*it.ptr, remove);
+        res = aFunctor(*it.ptr, remove);
         if (remove) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 uint32_t count = 1;
                 uint32_t remain = size - idx - 1;
                 if (remain < count) {
@@ -14220,17 +14220,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_1a84d0e7(manager, &pair);
         }
     }
@@ -14278,17 +14278,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_1027b657(manager, &pair);
         }
     }
@@ -14336,17 +14336,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_StatInventoryVisitor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_StatInventoryVisitor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_b3337e21(manager, &pair);
         }
     }
@@ -14827,11 +14827,11 @@ inline uint32_t GetIndex(const IndexedHandle& handle)
     return id;
 }
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(TESObjectREFR* owner, void* arg, uint32_t index)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(TESObjectREFR* owner, void* arpEventSource, uint32_t auiGraph)
 {
     IndexedHandle handle;
     owner->source.Lookup(handle);
-    return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer(&handle, index != 0xFFFFFFFF ? index : GetIndex(handle), arg);
+    return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer(&handle, auiGraph != 0xFFFFFFFF ? auiGraph : GetIndex(handle), arpEventSource);
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR
 
@@ -14919,11 +14919,11 @@ inline uint32_t GetIndex(const IndexedHandle& handle)
     return id;
 }
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(TESObjectREFR* owner, void* arg, uint32_t index)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(TESObjectREFR* owner, void* arpEventSource, uint32_t auiGraph)
 {
     IndexedHandle handle;
     owner->source.Lookup(handle);
-    return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer(&handle, index != 0xFFFFFFFF ? index : GetIndex(handle), arg);
+    return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer(&handle, auiGraph != 0xFFFFFFFF ? auiGraph : GetIndex(handle), arpEventSource);
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR
 
@@ -14953,19 +14953,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140ed42a0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const CrimeGoldStruct* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const CrimeGoldStruct* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -14978,7 +14978,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -14986,7 +14986,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -15036,16 +15036,16 @@ struct ScatterTable
 ScatterEntry* BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(ScatterTable* table, ScatterEntry* entries);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const uint64_t* key,
-                   const FriendshipFactionsStruct* value)
+bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey,
+                   const FriendshipFactionsStruct* aValue)
 {
     bool inserted = false;
     if (entries)
     {
-        ScatterEntry* bucket = &entries[hash & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[auiHashValue & (table->capacity - 1)];
         if (!bucket->next)
         {
-            new (bucket) ScatterEntry(*key, *value, table->sentinel);
+            new (bucket) ScatterEntry(*aKey, *aValue, table->sentinel);
             --table->freeCount;
             inserted = true;
         }
@@ -15054,9 +15054,9 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviou
             ScatterEntry* entry = bucket;
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
-                    entry->value = *value;
+                    entry->value = *aValue;
                     inserted = true;
                     break;
                 }
@@ -15073,7 +15073,7 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviou
                     ScatterEntry* home = &entries[occupantHash & (table->capacity - 1)];
                     if (bucket == home)
                     {
-                        new (freeEntry) ScatterEntry(*key, *value, bucket->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, bucket->next);
                         bucket->next = freeEntry;
                     }
                     else
@@ -15082,7 +15082,7 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviou
                             home = home->next;
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        new (bucket) ScatterEntry(*key, *value, table->sentinel);
+                        new (bucket) ScatterEntry(*aKey, *aValue, table->sentinel);
                     }
                     inserted = true;
                 }
@@ -15119,19 +15119,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140ed4630
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const StolenItemValueStruct* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const StolenItemValueStruct* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -15144,7 +15144,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -15152,7 +15152,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -15207,14 +15207,14 @@ extern "C" void* ResetJigglerWSModifiersFunctor_vftable;
 extern "C" void** BShkbAnimationGraph_GetGraphTypeImpl(uint8_t* graph);
 extern "C" bool BShkbUtils_GraphInspection(void* cfg, void* hkbChar, void** functor);
 
-void Obj::TargetFunc(void** cfgPtr) {
+void Obj::TargetFunc(void** arFunctorC) {
     MemTagGuard tag(0x73);
     LockGuard guard(&lock_c8);
     if (activeIdx < arr40.size) {
         uint8_t** slot = &arr40.Data()[activeIdx];
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName) {
             void* functor = &ResetJigglerWSModifiersFunctor_vftable;
-            BShkbUtils_GraphInspection(*cfgPtr, *slot + 0x1c8, &functor);
+            BShkbUtils_GraphInspection(*arFunctorC, *slot + 0x1c8, &functor);
         }
     }
 }
@@ -15672,10 +15672,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<PlayerAutoAimActorEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerAutoAimActorEvent>& event, BSTEventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<PlayerAutoAimActorEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerAutoAimActorEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<PlayerAutoAimActorEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<PlayerAutoAimActorEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<PlayerAutoAimActorEvent>(optionalValue.value), 0);
     } else {
@@ -15792,10 +15792,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<PlayerCommandTypeEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerCommandTypeEvent>& event, BSTEventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<PlayerCommandTypeEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerCommandTypeEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<PlayerCommandTypeEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<PlayerCommandTypeEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<PlayerCommandTypeEvent>(optionalValue.value), 0);
     } else {
@@ -15872,12 +15872,12 @@ public:
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTValueEventSource<PlayerAutoAimActorEvent>::SetValueIfDifferent(const ValueType& value)
+bool BSTValueEventSource<PlayerAutoAimActorEvent>::SetValueIfDifferent(const ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == value);
+    bool changed = !(optionalValue == arValue);
     if (changed) {
-        optionalValue = value;
+        optionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

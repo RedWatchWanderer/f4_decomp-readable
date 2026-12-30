@@ -61,10 +61,10 @@ struct NiFloatsExtraDataPoint3Controller {
 void NiExtraDataController_LoadBinary(NiFloatsExtraDataPoint3Controller* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream& file)
+void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream& kStream)
 {
-    NiExtraDataController_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiExtraDataController_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary
@@ -118,10 +118,10 @@ struct NiFloatsExtraDataPoint3Controller {
 void NiExtraDataController_SaveBinary(NiFloatsExtraDataPoint3Controller* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_SaveBinary(NiStream& file)
+void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_SaveBinary(NiStream& kStream)
 {
-    NiExtraDataController_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiExtraDataController_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_SaveBinary
@@ -240,10 +240,10 @@ extern void* NiFloatsExtraDataPoint3Controller_vftable[];
 void NiExtraDataController_ctor_BSFixedString();
 void BSFixedString_ctor(void*);
 
-Object* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(Object* apThis, void*, int auiArg2)
+Object* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(Object* apThis, void*, int iFloatsExtraDataIndex)
 {
 	NiExtraDataController_ctor_BSFixedString();
-	apThis->u60 = (unsigned int)auiArg2;
+	apThis->u60 = (unsigned int)iFloatsExtraDataIndex;
 	apThis->pVtable = NiFloatsExtraDataPoint3Controller_vftable;
 	BSFixedString_ctor(&apThis->k68);
 	return apThis;
@@ -317,13 +317,13 @@ bool NiFloatsExtraData_SetValue(PointArray* points, uint32_t index, float value)
 typedef bool (*IsReadyFn)(NiInterpolator*);
 typedef bool (*GetPointFn)(NiInterpolator*, float, void*, Point3*);
 
-void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller* self, float* newValue)
+void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller* self, float* UpdateData)
 {
     bool valueSet = (self->m_uFlags >> 5) & 1;
 
     if (valueSet) {
         self->m_fScaledTime = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(self, *newValue)) {
+    } else if (NiTimeController_DontDoUpdate(self, *UpdateData)) {
         if (!self->m_spInterpolator)
             return;
         if (!((IsReadyFn)self->m_spInterpolator->vtable[0x1c8 / 8])(self->m_spInterpolator))
@@ -333,15 +333,15 @@ void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller*
     if (!self->m_spInterpolator)
         return;
 
-    Point3 point;
-    if (!((GetPointFn)self->m_spInterpolator->vtable[0x150 / 8])(self->m_spInterpolator, self->m_fScaledTime, self->m_pkTarget, &point))
+    Point3 kValue;
+    if (!((GetPointFn)self->m_spInterpolator->vtable[0x150 / 8])(self->m_spInterpolator, self->m_fScaledTime, self->m_pkTarget, &kValue))
         return;
 
     PointArray* points = self->m_spExtraData;
     if (points) {
-        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex, point.x);
-        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex + 1, point.y);
-        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex + 2, point.z);
+        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex, kValue.x);
+        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex + 1, kValue.y);
+        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex + 2, kValue.z);
     }
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_Update
@@ -462,14 +462,14 @@ void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const Point
 
 // src: modding community (NiInterpController slot 59, overridden by NiFloatsExtraDataPoint3Controller) and RTTI. Gives
 // the interpolator (when it is a NiPoint3Interpolator) the three controlled floats as its pose value.
-void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtraDataPoint3Controller* controller, NiInterpolator* interpolator)
+void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtraDataPoint3Controller* controller, NiInterpolator* pkInterp)
 {
     NiInterpolator* target;
-    if (!interpolator) {
+    if (!pkInterp) {
         target = 0;
     } else {
-        bool kind = IsKindOf(&NiPoint3Interpolator_ms_RTTI, interpolator);
-        target = kind ? interpolator : 0;
+        bool kind = IsKindOf(&NiPoint3Interpolator_ms_RTTI, pkInterp);
+        target = kind ? pkInterp : 0;
     }
     FloatsExtraDataView* data = controller->m_spExtraData;
     float z = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex + 2);
@@ -500,11 +500,11 @@ struct NiBlendInterpolator
 
 NiBlendInterpolator* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
 
-NiBlendInterpolator* NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator(const NiFloatsExtraDataPoint3Controller* self, void* unused, bool flag, void* unused2, float value, uint8_t other)
+NiBlendInterpolator* NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator(const NiFloatsExtraDataPoint3Controller* self, void* usIndex, bool bManagerControlled, void* bAccumulateAnimations, float fWeightThreshold, uint8_t ucArraySize)
 {
     void* memory = new NiBlendInterpolator;
     if (memory)
-        return NiBlendPoint3Interpolator_ctor(memory, flag, value, other);
+        return NiBlendPoint3Interpolator_ctor(memory, bManagerControlled, fWeightThreshold, ucArraySize);
     return 0;
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator
@@ -591,9 +591,9 @@ struct NiFloatsExtraDataPoint3Controller {
     void NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    a_object->IsPoint3ValueSupported();
+    pkInterpolator->IsPoint3ValueSupported();
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType
 

@@ -211,11 +211,11 @@ extern "C" float ImageSpaceEffectVatsTarget_OverrideColor_Linearized_g;
 extern "C" float ImageSpaceEffectVatsTarget_OverrideColor_Linearized_b;
 extern "C" uint8_t ImageSpaceEffectVatsTarget_UseOverrideColor;
 
-extern "C" void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, float c)
+extern "C" void ImageSpaceEffectVatsTarget_SetOverrideColor(float aRed, float aGreen, float aBlue)
 {
-    float p0 = powf_2(a, 2.2f);
-    float p1 = powf_2(b, 2.2f);
-    float p2 = powf_2(c, 2.2f);
+    float p0 = powf_2(aRed, 2.2f);
+    float p1 = powf_2(aGreen, 2.2f);
+    float p2 = powf_2(aBlue, 2.2f);
     ImageSpaceEffectVatsTarget_OverrideColor_Linearized = p0;
     ImageSpaceEffectVatsTarget_OverrideColor_Linearized_g = p1;
     ImageSpaceEffectVatsTarget_UseOverrideColor = 1;
@@ -258,9 +258,9 @@ namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call(void*, void** handle)
+bool ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call
@@ -270,9 +270,9 @@ namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ImageSpaceEffectVatsTarget_lambda_2c0e1d38_helper_func_cdecl(void* apArg)
+bool ImageSpaceEffectVatsTarget_lambda_2c0e1d38_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_helper_func_cdecl

@@ -35,10 +35,10 @@ extern __m128 hkMath_hkSse_sinCoeff1;
 extern __m128 hkMath_hkSse_sinCoeff2;
 
 // src: Havok 2014.1.0 SDK (hkSseMathFuncs.inl, quadSin)
-__m128 hkMath_quadSin_hknpConvexShape(const __m128* input)
+__m128 hkMath_quadSin_hknpConvexShape(const __m128* inX)
 {
-    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
-    __m128 signBit = _mm_and_ps(hkMath_hkSse_signMask, *input);
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, *inX);
+    __m128 signBit = _mm_and_ps(hkMath_hkSse_signMask, *inX);
 
     __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
 
@@ -173,9 +173,9 @@ extern __m128 hkMath_hkSse_cosCoeff2;
 extern __m128 hkMath_hkSse_floatHalf;
 
 // Four-lane polynomial approximation of a periodic function of a scalar input.
-__m128 hkMath_sin_hknpConvexShape(float input)
+__m128 hkMath_sin_hknpConvexShape(float r)
 {
-    __m128 value = _mm_load_ss(&input);
+    __m128 value = _mm_load_ss(&r);
     __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, value);
     __m128 magnitude = _mm_andnot_ps(hkMath_hkSse_signMask, value);
     __m128i one = hkMath_hkSse_intOne;
@@ -231,9 +231,9 @@ extern const VectorConstant hkMath_hkSse_sinCoeff2;  // sine coefficient 2
 extern const __m128i hkMath_hkSse_intOne; // integer 1
 
 // Cosine of a scalar (Cephes-style polynomial), returned in the low lane.
-__m128 hkMath_cos_hknpConvexShape(float angle)
+__m128 hkMath_cos_hknpConvexShape(float r)
 {
-    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, _mm_load_ss(&angle));
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, _mm_load_ss(&r));
     __m128 y = _mm_mul_ps(hkMath_hkSse_fourOverPi, x);
 
     __m128i one = hkMath_hkSse_intOne;
@@ -409,13 +409,13 @@ public:
 
 hknpConvexShape* hknpConvexShape_createFromAabb(const hkVector4f* bounds, float radius, const hknpConvexShape::BuildConfig& config);
 
-hknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExtents, float radius, const hknpConvexShape::BuildConfig& config)
+hknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExtent, float radius, const hknpConvexShape::BuildConfig& config)
 {
-    hkVector4f bounds[2];
-    bounds[1].quad = halfExtents.quad;
+    hkVector4f aabb[2];
+    aabb[1].quad = halfExtent.quad;
     __m128i mask = _mm_shuffle_epi32(_mm_insert_epi16(_mm_castps_si128(_mm_setzero_ps()), 0x8000, 1), 0);
-    bounds[0].quad = _mm_xor_ps(_mm_castsi128_ps(mask), halfExtents.quad);
-    return hknpConvexShape_createFromAabb(bounds, radius, config);
+    aabb[0].quad = _mm_xor_ps(_mm_castsi128_ps(mask), halfExtent.quad);
+    return hknpConvexShape_createFromAabb(aabb, radius, config);
 }
 }   // namespace ns_hknpConvexShape_createFromHalfExtents
 
@@ -479,7 +479,7 @@ static inline __m128 DotFour(const __m128* block, __m128 direction) {
     return _mm_add_ps(z, _mm_add_ps(y, x));
 }
 // src: PC_PDB_2019 0x14164e7a0
-void hknpConvexShape::hknpConvexShape_getSupportingVertexRef(const __m128& direction, __m128* vertexOut) const {
+void hknpConvexShape::hknpConvexShape_getSupportingVertexRef(const __m128& direction, __m128* svOut) const {
     const uint16_t vc = vertices.count;
     const __m128* data = vertices.GetData();
     int remaining = (int)vc - 4;
@@ -510,7 +510,7 @@ void hknpConvexShape::hknpConvexShape_getSupportingVertexRef(const __m128& direc
     __m128 high = _mm_shuffle_ps(maxCopy, maxCopy, 0xaa);
     __m128i im1 = _mm_castps_si128(_mm_cmple_ps(maxCopy, high));
     index = _mm_or_si128(_mm_and_si128(_mm_shuffle_epi32(index, 0xaa), im1), _mm_andnot_si128(im1, index));
-    *vertexOut = vertices.GetData()[_mm_cvtsi128_si32(index)];
+    *svOut = vertices.GetData()[_mm_cvtsi128_si32(index)];
 }
 }   // namespace ns_hknpConvexShape_getSupportingVertexRef
 
@@ -728,8 +728,8 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
     const hknpShapeQueryInfo& targetShapeInfo,
     hkArray<hkUint32, hkContainerHeapAllocator>* hits, hkAabb* nmpInOut) const
 {
-    FilterInput targetSide;
-    FilterInput querySide;
+    FilterInput shapeFilterInputB;
+    FilterInput shapeFilterInputA;
     hkAabb targetAabb;
     calcAabb(g_vectorfConstants_29_m128_f32_0, targetAabb);
 
@@ -742,25 +742,25 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
     Dispatcher* dispatcher = *(Dispatcher**)&query;
     if (!dispatcher) goto appendHit;
 
-    querySide.m_materialId = *(const hkUint16*)((const char*)&query + 8);
-    querySide.m_collisionFilterInfo = *(const hkUint32*)((const char*)&query + 0xc);
-    querySide.m_userData = *(const hkUint64*)((const char*)&query + 0x10);
-    querySide.m_body = *(const hkUint64*)&queryShapeInfo;
-    querySide.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
-    querySide.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
-    querySide.m_shapeKeyPath = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
-    querySide.m_shape = 0;
+    shapeFilterInputA.m_materialId = *(const hkUint16*)((const char*)&query + 8);
+    shapeFilterInputA.m_collisionFilterInfo = *(const hkUint32*)((const char*)&query + 0xc);
+    shapeFilterInputA.m_userData = *(const hkUint64*)((const char*)&query + 0x10);
+    shapeFilterInputA.m_body = *(const hkUint64*)&queryShapeInfo;
+    shapeFilterInputA.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
+    shapeFilterInputA.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
+    shapeFilterInputA.m_shapeKeyPath = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
+    shapeFilterInputA.m_shape = 0;
 
-    targetSide.m_materialId = targetShapeFilterData.m_materialId;
-    targetSide.m_collisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
-    targetSide.m_userData = targetShapeFilterData.m_userData;
-    targetSide.m_body = *(const hkUint64*)&targetShapeInfo;
-    targetSide.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
-    targetSide.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
-    targetSide.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
-    targetSide.m_shape = this;
+    shapeFilterInputB.m_materialId = targetShapeFilterData.m_materialId;
+    shapeFilterInputB.m_collisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+    shapeFilterInputB.m_userData = targetShapeFilterData.m_userData;
+    shapeFilterInputB.m_body = *(const hkUint64*)&targetShapeInfo;
+    shapeFilterInputB.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
+    shapeFilterInputB.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
+    shapeFilterInputB.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
+    shapeFilterInputB.m_shape = this;
 
-    if (!dispatcher->queryAabb(5, true, querySide, targetSide))
+    if (!dispatcher->queryAabb(5, true, shapeFilterInputA, shapeFilterInputB))
         return;
 
 appendHit:
@@ -1377,9 +1377,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpShapeMassProperties_operator_new(unsigned long long value)
+void hknpShapeMassProperties_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpShapeMassProperties_operator_new

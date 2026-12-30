@@ -397,15 +397,15 @@ extern float BSImagespaceShaderLensFlare_WeatherColor, BSImagespaceShaderLensFla
 extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha_2;
 extern FlareVector VisScales[4][4];
 
-void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteData &sprite,
-                   TextureRef texture, bool tinted, unsigned int element,
-                   unsigned mode) {
-  ImageSpaceTexture_SetTexture(&LensFlareSampler, texture.texture);
+void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteData &arSpriteData,
+                   TextureRef arSpriteTexture, bool aUseWeatherColor, unsigned int aFrameCount,
+                   unsigned aIndex) {
+  ImageSpaceTexture_SetTexture(&LensFlareSampler, arSpriteTexture.texture);
   ImageSpaceEffect_SetTexture(&inputs, 1, &LensFlareSampler, 2);
-  Param_pfVertexConstantGroup->bias = 1.0f - sprite.position * 2.0f;
-  float angle = sprite.uiFlags & 1 ? rotation : 0.0f;
+  Param_pfVertexConstantGroup->bias = 1.0f - arSpriteData.position * 2.0f;
+  float angle = arSpriteData.uiFlags & 1 ? rotation : 0.0f;
   float sine = sinf(angle), cosine = cosf(angle);
-  float w = sprite.width, h = sprite.height;
+  float w = arSpriteData.width, h = arSpriteData.height;
   float inverse = 1.0f / (float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight));
   FlareVector transform;
   transform.x = w * cosine;
@@ -416,9 +416,9 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
   transform.z = -(transform.z * inverse);
   ImageSpaceShaderParam_SetVertexConstant(&Param, 0, transform.x, transform.y, transform.z,
                 transform.w);
-  float gain = powf(visibility, powf(255.0f, sprite.falloff) - 1.0f);
+  float gain = powf(visibility, powf(255.0f, arSpriteData.falloff) - 1.0f);
   float red, green, blue;
-  if (tinted) {
+  if (aUseWeatherColor) {
     blue = BSImagespaceShaderLensFlare_WeatherColor_b;
     green = BSImagespaceShaderLensFlare_WeatherColor_g;
     red = BSImagespaceShaderLensFlare_WeatherColor;
@@ -427,16 +427,16 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
     green = 1.0f;
     red = 1.0f;
   }
-  float redOut = sprite.brightness * sprite.red * gain * fAlpha_2 * red *
+  float redOut = arSpriteData.brightness * arSpriteData.red * gain * fAlpha_2 * red *
                  InfluencedColor;
-  float greenOut = sprite.brightness * sprite.green * gain * fAlpha_2 *
+  float greenOut = arSpriteData.brightness * arSpriteData.green * gain * fAlpha_2 *
                    green * InfluencedColor_g;
-  float blueOut = sprite.brightness * sprite.blue * gain * fAlpha_2 *
+  float blueOut = arSpriteData.brightness * arSpriteData.blue * gain * fAlpha_2 *
                   blue * InfluencedColor_b;
   ImageSpaceShaderParam_SetPixelConstant_2(&Param, 0, redOut, greenOut, blueOut,
-                sprite.uiFlags & 2 ? 1.0f : 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_2(&Param, 1, float(mode), 0, 0, 0);
-  int level = element - 1;
+                arSpriteData.uiFlags & 2 ? 1.0f : 0.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(&Param, 1, float(aIndex), 0, 0, 0);
+  int level = aFrameCount - 1;
   int upper = level < 3 ? level : 3;
   int index = upper < 0 ? 0 : upper;
   ImageSpaceShaderParam_SetPixelConstant(&Param, 2, VisScales[index][WriteMode]);

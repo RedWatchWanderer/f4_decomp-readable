@@ -56,11 +56,11 @@ public:
 };
 
 // src: PC_PDB_2019
-bool hkcdGsk::rayCast(const hkFourTransposedPointsf* points, int numVertices, const RayCastInput& input,
+bool hkcdGsk::rayCast(const hkFourTransposedPointsf* fours, int numUnTransposed, const RayCastInput& input,
                       RayCastOutput& output)
 {
-    hkLocalArray<hkcdVertex> vertices((numVertices + 3) & ~3);
-    hkFourTransposedPointsf::getOriginalVertices(points, numVertices, vertices.begin());
-    const hkcdGsk_Vector4Shape shape = { vertices.begin(), numVertices };
+    hkLocalArray<hkcdVertex> vertices((numUnTransposed + 3) & ~3);
+    hkFourTransposedPointsf::getOriginalVertices(fours, numUnTransposed, vertices.begin());
+    const hkcdGsk_Vector4Shape shape = { vertices.begin(), numUnTransposed };
     return hkcdGskBase::castRay(&shape, input, output.m_fraction, output.m_normal);
 }

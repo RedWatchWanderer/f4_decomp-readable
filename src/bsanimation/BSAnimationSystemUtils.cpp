@@ -64,9 +64,9 @@ extern Object* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 
 void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(uint8_t* field, void* object);
 
-void AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles(void* object)
+void AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles(void* arAnimationOffsetSubgraphsWithFileA)
 {
-    BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(&BSTSingletonSDMBase_pinstanceS_AnimationFileListener->unknown010, object);
+    BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(&BSTSingletonSDMBase_pinstanceS_AnimationFileListener->unknown010, arAnimationOffsetSubgraphsWithFileA);
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles
 
@@ -75,9 +75,9 @@ namespace ns_AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(unsigned __int64, unsigned __int64);
 
-void AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles(unsigned __int64 auiArg0)
+void AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles(unsigned __int64 arSpeedInfoSubgraphsWithFileA)
 {
-	BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTSingletonSDMBase_pinstanceS_AnimationFileListener + 0x48, auiArg0);
+	BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTSingletonSDMBase_pinstanceS_AnimationFileListener + 0x48, arSpeedInfoSubgraphsWithFileA);
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles
 
@@ -86,9 +86,9 @@ namespace ns_AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(unsigned __int64, unsigned __int64);
 
-void AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles(unsigned __int64 auiArg0)
+void AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles(unsigned __int64 arStanceSubgraphsWithFileA)
 {
-	BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTSingletonSDMBase_pinstanceS_AnimationFileListener - 0xffffffffffffff80, auiArg0);
+	BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTSingletonSDMBase_pinstanceS_AnimationFileListener - 0xffffffffffffff80, arStanceSubgraphsWithFileA);
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles
 
@@ -121,10 +121,10 @@ namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue, void** appObject)
+bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call
@@ -136,10 +136,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSAnimationSystemUtils_lambda_fb5911df_operator_call(void* context, ManagedObject* const& object)
+bool BSAnimationSystemUtils_lambda_fb5911df_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -156,10 +156,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl(ManagedObject* const& object)
+bool BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -227,42 +227,42 @@ struct BlockQueue {
 
 extern QueueBlock *BSTObjectArenaHeapAlloc_Allocate(BlockQueue *, unsigned);
 
-void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(const BlockQueue &source, BlockQueue &destination) {
-  while (destination.count) {
-    if (++destination.read >= destination.head->entries + 32)
-      destination.recycle();
-    --destination.count;
+void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(const BlockQueue &source, BlockQueue &arDestObjectArena) {
+  while (arDestObjectArena.count) {
+    if (++arDestObjectArena.read >= arDestObjectArena.head->entries + 32)
+      arDestObjectArena.recycle();
+    --arDestObjectArena.count;
   }
-  while (destination.head)
-    destination.recycle();
-  destination.tailLink = &destination.head;
-  destination.tail = 0;
-  destination.write = 0;
-  destination.read = 0;
+  while (arDestObjectArena.head)
+    arDestObjectArena.recycle();
+  arDestObjectArena.tailLink = &arDestObjectArena.head;
+  arDestObjectArena.tail = 0;
+  arDestObjectArena.write = 0;
+  arDestObjectArena.read = 0;
   QueueIterator it = source.begin();
   QueueIterator end = source.end();
   for (; it.entry != end.entry; it.advance()) {
-    if (!destination.tail ||
-        destination.write == destination.tail->entries + 32) {
-      QueueBlock *block = destination.freeBlocks;
+    if (!arDestObjectArena.tail ||
+        arDestObjectArena.write == arDestObjectArena.tail->entries + 32) {
+      QueueBlock *block = arDestObjectArena.freeBlocks;
       if (block)
-        destination.freeBlocks = block->next;
+        arDestObjectArena.freeBlocks = block->next;
       else
-        block = BSTObjectArenaHeapAlloc_Allocate(&destination, sizeof(QueueBlock));
+        block = BSTObjectArenaHeapAlloc_Allocate(&arDestObjectArena, sizeof(QueueBlock));
       if (block) {
         block->next = 0;
-        *destination.tailLink = block;
-        destination.tailLink = &block->next;
+        *arDestObjectArena.tailLink = block;
+        arDestObjectArena.tailLink = &block->next;
       } else {
         block = 0;
       }
-      destination.tail = block;
-      destination.write = reinterpret_cast<Entry *>(block);
-      if (!destination.read)
-        destination.read = destination.write;
+      arDestObjectArena.tail = block;
+      arDestObjectArena.write = reinterpret_cast<Entry *>(block);
+      if (!arDestObjectArena.read)
+        arDestObjectArena.read = arDestObjectArena.write;
     }
-    ++destination.count;
-    new (destination.write++) Entry(*it.entry);
+    ++arDestObjectArena.count;
+    new (arDestObjectArena.write++) Entry(*it.entry);
   }
 }
 }   // namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc
@@ -501,12 +501,12 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add {
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(void* apArg1, void* apArg2)
+int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(void* apArg1, void* arElem)
 {
-    void* result = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(apArg1, apArg2);
+    void* result = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(apArg1, arElem);
     if (result != 0)
     {
-        *(void**)result = *(void**)apArg2;
+        *(void**)result = *(void**)arElem;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x30);
     value--;
@@ -572,7 +572,7 @@ struct ChunkQueue {
 extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 32) {
@@ -585,7 +585,7 @@ void ChunkQueue::Clear(bool freeChunks) {
             } else {
                 tailEnd = (Item*)nxt;
             }
-            if (freeChunks) {
+            if (abFreeMemory) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
             } else {
                 head->next = freeList;
@@ -605,7 +605,7 @@ void ChunkQueue::Clear(bool freeChunks) {
         } else {
             tailEnd = (Item*)nxt;
         }
-        if (freeChunks) {
+        if (abFreeMemory) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
         } else {
             head->next = freeList;
@@ -617,7 +617,7 @@ void ChunkQueue::Clear(bool freeChunks) {
     headPtr = NULL;
     tailEnd = NULL;
     tailNext = &head;
-    if (freeChunks) {
+    if (abFreeMemory) {
         while (freeList) {
             Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
@@ -647,9 +647,9 @@ struct ChunkQueue {
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool freePages)
+void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 {
-    unsigned char take = freePages;
+    unsigned char take = abFreeMemory;
     q->curItem += 1;
     Page* cur = q->head;
     uint64_t* pageEnd = cur->items + 32;
@@ -997,7 +997,7 @@ public:
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool freePage)
+void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
     Page* next = page->next;
@@ -1009,7 +1009,7 @@ void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHead
     } else {
         front = next->items;
     }
-    if (freePage) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(page);
         head = next;
     } else {

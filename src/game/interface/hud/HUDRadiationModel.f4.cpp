@@ -1030,19 +1030,19 @@ class HUDRadiationModel {
 };
 
 // src: PC_PDB_2019 0x140aaa960
-void HUDRadiationModel::AddActiveEffect(const PlayerRadiationDamageData& data)
+void HUDRadiationModel::AddActiveEffect(const PlayerRadiationDamageData& arDamageData)
 {
     BSAutoLock<BSSpinLock> lock(effectsLock);
-    if (data.IsIngestionEffect()) {
+    if (arDamageData.IsIngestionEffect()) {
         if (!bAccumulateInstantDamage.uValue.b) {
             ingestionEffects.Clear(true);
         }
-        ingestionEffects.Add(data);
+        ingestionEffects.Add(arDamageData);
         ingestionTimer.Start(uInstantRadiationDisplayDurationMS.uValue.u);
         return;
     }
-    if (FindEffect(activeEffects, data) == uint32_t(-1)) {
-        activeEffects.Add(data);
+    if (FindEffect(activeEffects, arDamageData) == uint32_t(-1)) {
+        activeEffects.Add(arDamageData);
     }
 }
 }   // namespace ns_HUDRadiationModel_AddActiveEffect
@@ -2221,10 +2221,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<CurrentRadiationSourceCount>::ProcessEvent(const BSTValueRequestEvent<CurrentRadiationSourceCount>& event, BSTEventSource<BSTValueRequestEvent<CurrentRadiationSourceCount> >* source)
+BSEventNotifyControl BSTValueEventSource<CurrentRadiationSourceCount>::ProcessEvent(const BSTValueRequestEvent<CurrentRadiationSourceCount>& arEvent, BSTEventSource<BSTValueRequestEvent<CurrentRadiationSourceCount> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<CurrentRadiationSourceCount> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<CurrentRadiationSourceCount> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<CurrentRadiationSourceCount>(optionalValue.value), 0);
     } else {
@@ -2300,12 +2300,12 @@ public:
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTValueEventSource<CurrentRadiationSourceCount>::SetValueIfDifferent(const ValueType& value)
+bool BSTValueEventSource<CurrentRadiationSourceCount>::SetValueIfDifferent(const ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == value);
+    bool changed = !(optionalValue == arValue);
     if (changed) {
-        optionalValue = value;
+        optionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

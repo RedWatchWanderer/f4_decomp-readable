@@ -242,17 +242,17 @@ public:
     void IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target);
 };
 
-void IDDQueueCollection::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target)
+void IDDQueueCollection::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** aObject, Target* aQueue)
 {
     if (Check())
     {
         ScopedMemoryContext scope(0x56);
-        QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(target->field80, p);
+        QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(aQueue->field80, aObject);
     }
     else
     {
         ScopedMemoryContext scope(0x56);
-        RefObject* o = *p;
+        RefObject* o = *aObject;
         if (o)
         {
             _InterlockedIncrement(&o->refCount);
@@ -356,17 +356,17 @@ public:
     void IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target);
 };
 
-void IDDQueueCollection::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target)
+void IDDQueueCollection::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** aObject, Target* aQueue)
 {
     if (Check())
     {
         ScopedMemoryContext scope(0x56);
-        QueueWithOverflow_NiPointer_QueuedFile_64_Push(target->field80, p);
+        QueueWithOverflow_NiPointer_QueuedFile_64_Push(aQueue->field80, aObject);
     }
     else
     {
         ScopedMemoryContext scope(0x56);
-        RefObject* o = *p;
+        RefObject* o = *aObject;
         if (o)
         {
             _InterlockedIncrement(&o->refCount);
@@ -1959,8 +1959,8 @@ public:
 // PDB)
 bool Actor3DCleanupQueue::CleanNextItem()
 {
-    NiPointer<NiAVObject> item;
-    return queue.QueueWithOverflow_NiPointer_NiAVObject_64_Pop(item);
+    NiPointer<NiAVObject> topItem;
+    return queue.QueueWithOverflow_NiPointer_NiAVObject_64_Pop(topItem);
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_Actor3DQueuePolicy
 
@@ -2018,8 +2018,8 @@ public:
 // PDB)
 bool CloneReserverCleanupQueue::CleanNextItem()
 {
-    NiPointer<BSCloneReserver> item;
-    return queue.Pop(item);
+    NiPointer<BSCloneReserver> topItem;
+    return queue.Pop(topItem);
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_CloneReserverQueuePolicy
 
@@ -2077,8 +2077,8 @@ public:
 // PDB)
 bool TempEffectCleanupQueue::CleanNextItem()
 {
-    NiPointer<BSTempEffect> item;
-    return queue.Pop(item);
+    NiPointer<BSTempEffect> topItem;
+    return queue.Pop(topItem);
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_TempEffectQueuePolicy
 
@@ -2273,11 +2273,11 @@ struct Owner {
 };
 
 // src: PC_PDB_2019 0x140d2d630
-void CleanupQueue_CleanupNow_TempEffectQueuePolicy(Owner* apOwner, void* apArg)
+void CleanupQueue_CleanupNow_TempEffectQueuePolicy(Owner* apOwner, void* aItem)
 {
     ContextGuard guard(0x56);
-    NiPointer<RefObject> spResult;
-    apOwner->source.Get(apArg, spResult);
+    NiPointer<RefObject> aprocessedItem;
+    apOwner->source.Get(aItem, aprocessedItem);
 }
 }   // namespace ns_CleanupQueue_CleanupNow_TempEffectQueuePolicy
 
@@ -2499,18 +2499,18 @@ public:
 // Takes the oldest item, first from the lockless queue, then from the overflow arena.
 // src: PC_PDB_2019 0x140d31480
 template <class T, unsigned int Capacity>
-bool QueueWithOverflow<T, Capacity>::Pop(T& out)
+bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
 {
     bool result = false;
     T* item = queue.Next();
     if (item) {
-        out = *item;
+        arItem = *item;
         freeQueue.Add(item);
         result = true;
     } else {
         BSAutoLock<BSSpinLock> lock(overflowLock);
         if (overflow.count != 0) {
-            out = *overflow.readCursor;
+            arItem = *overflow.readCursor;
             overflow.ClearFront(true);
             result = true;
         }
@@ -2706,18 +2706,18 @@ public:
 // Takes the oldest item, first from the lockless queue, then from the overflow arena.
 // src: PC_PDB_2019 0x140d31590
 template <class T, unsigned int Capacity>
-bool QueueWithOverflow<T, Capacity>::Pop(T& out)
+bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
 {
     bool result = false;
     T* item = queue.Next();
     if (item) {
-        out = *item;
+        arItem = *item;
         freeQueue.Add(item);
         result = true;
     } else {
         BSAutoLock<BSSpinLock> lock(overflowLock);
         if (overflow.count != 0) {
-            out = *overflow.readCursor;
+            arItem = *overflow.readCursor;
             overflow.ClearFront(true);
             result = true;
         }
@@ -2821,19 +2821,19 @@ typedef QueueWithOverflow<MovieResource, 4> TargetQueue;
 
 // src: PC_PDB_2019 0x140d316a0
 template <>
-bool TargetQueue::Pop(MovieResource& arOut)
+bool TargetQueue::Pop(MovieResource& arItem)
 {
     bool bPopped = false;
     MovieResource* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = MovieResource();
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -2935,19 +2935,19 @@ typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<
 
 // src: PC_PDB_2019 0x140d317d0
 template <>
-bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arOut)
+bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arItem)
 {
     bool bPopped = false;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3049,19 +3049,19 @@ typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<
 
 // src: PC_PDB_2019 0x140d318e0
 template <>
-bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arOut)
+bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arItem)
 {
     bool bPopped = false;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3208,19 +3208,19 @@ typedef QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPoint
 
 // src: PC_PDB_2019 0x140d319f0
 template <>
-bool TargetQueue::Pop(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arOut)
+bool TargetQueue::Pop(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arItem)
 {
     bool bPopped = false;
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3350,19 +3350,19 @@ typedef QueueWithOverflow<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
 
 // src: PC_PDB_2019 0x140d31b90
 template <>
-bool TargetQueue::Pop(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& arOut)
+bool TargetQueue::Pop(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& arItem)
 {
     bool bPopped = false;
     BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3518,19 +3518,19 @@ typedef QueueWithOverflow<NiPointer<BSCloneReserver>, 64> TargetQueue;
 
 // src: PC_PDB_2019 0x140d31d40
 template <>
-bool TargetQueue::Pop(NiPointer<BSCloneReserver>& arOut)
+bool TargetQueue::Pop(NiPointer<BSCloneReserver>& arItem)
 {
     bool bPopped = false;
     NiPointer<BSCloneReserver>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3627,19 +3627,19 @@ typedef QueueWithOverflow<NiPointer<BSTempEffect>, 16> TargetQueue;
 
 // src: PC_PDB_2019 0x140d31ed0
 template <>
-bool TargetQueue::Pop(NiPointer<BSTempEffect>& arOut)
+bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 {
     bool bPopped = false;
     NiPointer<BSTempEffect>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3736,19 +3736,19 @@ typedef QueueWithOverflow<NiPointer<BSTempEffect>, 2048> TargetQueue;
 
 // src: PC_PDB_2019 0x140d32060
 template <>
-bool TargetQueue::Pop(NiPointer<BSTempEffect>& arOut)
+bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 {
     bool bPopped = false;
     NiPointer<BSTempEffect>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -3904,19 +3904,19 @@ typedef QueueWithOverflow<NiPointer<NiAVObject>, 64> TargetQueue;
 
 // src: PC_PDB_2019 0x140d321f0
 template <>
-bool TargetQueue::Pop(NiPointer<NiAVObject>& arOut)
+bool TargetQueue::Pop(NiPointer<NiAVObject>& arItem)
 {
     bool bPopped = false;
     NiPointer<NiAVObject>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -4068,19 +4068,19 @@ typedef QueueWithOverflow<NiPointer<QueuedFile>, 64> TargetQueue;
 
 // src: PC_PDB_2019 0x140d32380
 template <>
-bool TargetQueue::Pop(NiPointer<QueuedFile>& arOut)
+bool TargetQueue::Pop(NiPointer<QueuedFile>& arItem)
 {
     bool bPopped = false;
     NiPointer<QueuedFile>* pItem = m_kQueue.Next();
     if (pItem) {
-        arOut = *pItem;
+        arItem = *pItem;
         *pItem = 0;
         m_kFree.Add(pItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(m_kLock);
         if (m_kOverflow.uiCount != 0) {
-            arOut = *m_kOverflow.pCur;
+            arItem = *m_kOverflow.pCur;
             m_kOverflow.PopFront();
             bPopped = true;
         }
@@ -4673,40 +4673,40 @@ namespace
                                                                                BSPointerHandle<TESObjectREFR>& arProcessedItem) const
     {
         bool bProcessed;
-        NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aItem, spRef);
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aItem, spref);
         arProcessedItem = aItem;
-        if (!spRef || (TESObjectREFR_GetRefPersists(spRef) && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bStateFlag))
+        if (!spref || (TESObjectREFR_GetRefPersists(spref) && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bStateFlag))
         {
             bProcessed = false;
         }
         else
         {
             bProcessed = true;
-                if (TESObjectREFR_IsProceduralWater(spRef) && spRef->pParentCell)
-                spRef->pParentCell->RemoveAutoWaterFromWaterCollisionManager();
-            spRef->RemoveParentsFromPersistentChildren();
-            spRef->SetDelete(true);
-            if (spRef->Get3D())
-                spRef->Set3D(0, true);
-            else if (spRef->eModelState == 1)
-                BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(spRef);
-            Actor* pActor = spRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spRef)) : 0;
+                if (TESObjectREFR_IsProceduralWater(spref) && spref->pParentCell)
+                spref->pParentCell->RemoveAutoWaterFromWaterCollisionManager();
+            spref->RemoveParentsFromPersistentChildren();
+            spref->SetDelete(true);
+            if (spref->Get3D())
+                spref->Set3D(0, true);
+            else if (spref->eModelState == 1)
+                BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(spref);
+            Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
             if (pActor)
             {
                 pActor->StopCombat();
                 BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveActorFromTempChangeList(pActor);
             }
-            spRef->RemoveInventoryChanges();
-            if (spRef->pExtraList->HasType(EXTRA_REFR_INTERACTION))
-                RefrInteraction::ClearAllInteractions(*spRef);
-            if (spRef->pParentCell)
+            spref->RemoveInventoryChanges();
+            if (spref->pExtraList->HasType(EXTRA_REFR_INTERACTION))
+                RefrInteraction::ClearAllInteractions(*spref);
+            if (spref->pParentCell)
             {
-                spRef->pParentCell->RemoveReference(spRef);
-                spRef->SetParentCell(0);
+                spref->pParentCell->RemoveReference(spref);
+                spref->SetParentCell(0);
             }
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(spRef->GetHandle());
-            arProcessedItem = spRef->GetHandle();
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(spref->GetHandle());
+            arProcessedItem = spref->GetHandle();
         }
         return bProcessed;
     }

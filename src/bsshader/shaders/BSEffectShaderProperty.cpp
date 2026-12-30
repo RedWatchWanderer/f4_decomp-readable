@@ -42,7 +42,7 @@ struct Property;
 Property* BSEffectShaderProperty_ctor(void* memory) throw();
 void BSShaderProperty_CopyMembers(Property* self, Property* copy, void* arg) throw();
 
-Property* BSEffectShaderProperty_CreateClone(Property* self, void* arg)
+Property* BSEffectShaderProperty_CreateClone(Property* self, void* arCloneData)
 {
     ScopedMemoryContext scope(0x1c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -51,7 +51,7 @@ Property* BSEffectShaderProperty_CreateClone(Property* self, void* arg)
     Property* copy = memory ? BSEffectShaderProperty_ctor(memory) : 0;
     {
         ScopedMemoryContext inner(0x1c);
-        BSShaderProperty_CopyMembers(self, copy, arg);
+        BSShaderProperty_CopyMembers(self, copy, arCloneData);
     }
     return copy;
 }
@@ -81,11 +81,11 @@ struct AllocationContextScope
     }
 };
 
-void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* destination, CloneContext* context)
+void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* pDest, CloneContext* arCloneData)
 {
     AllocationContextScope scope;
     scope.Enter(0x1c);
-    BSShaderProperty_CopyMembers(source, destination, context);
+    BSShaderProperty_CopyMembers(source, pDest, arCloneData);
     scope.Leave();
 }
 }   // namespace ns_BSEffectShaderProperty_CopyMembers
@@ -173,7 +173,7 @@ static inline void EnsureEmptyString()
     }
 }
 
-void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStream& stream)
+void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStream& kStream)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -184,29 +184,29 @@ void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStrea
 
     BSShaderProperty_SetMaterial(property, 0, false);
     property->pMaterial = material;
-    BSShaderProperty_LoadBinary_BSShaderMaterial(property, &stream, material);
+    BSShaderProperty_LoadBinary_BSShaderMaterial(property, &kStream, material);
 
-    NiStream_LoadCStringAsFixedString(&stream, &material->unk88);
+    NiStream_LoadCStringAsFixedString(&kStream, &material->unk88);
 
     uint32_t colorBits;
-    stream.Read(&colorBits, 4);
+    kStream.Read(&colorBits, 4);
     material->unkB4 = static_cast<uint8_t>(colorBits);
     uint8_t green = static_cast<uint8_t>(colorBits >> 8);
     if (green != 0)
         material->unkB5 = green;
     material->unkB6 = static_cast<uint8_t>(colorBits >> 16);
 
-    stream.Read(&material->unk38, 0x10);
-    NiColorA_LoadBinary(&material->color, &stream);
+    kStream.Read(&material->unk38, 0x10);
+    NiColorA_LoadBinary(&material->color, &kStream);
 
-    stream.Read(&material->unk84, 4);
-    stream.Read(&material->unk80, 4);
-    NiStream_LoadCStringAsFixedString(&stream, &material->unk90);
+    kStream.Read(&material->unk84, 4);
+    kStream.Read(&material->unk80, 4);
+    NiStream_LoadCStringAsFixedString(&kStream, &material->unk90);
 
-    if (stream.m_BSStreamHeader_uiVersion >= 0x6c)
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x6c)
     {
-        NiStream_LoadCStringAsFixedString(&stream, &material->unk98);
-        NiStream_LoadCStringAsFixedString(&stream, &material->unkA8);
+        NiStream_LoadCStringAsFixedString(&kStream, &material->unk98);
+        NiStream_LoadCStringAsFixedString(&kStream, &material->unkA8);
     }
     else
     {
@@ -216,10 +216,10 @@ void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStrea
         BSFixedString_operator_assign(&material->unkA8, BSFixedString_QEmptyString_empty);
     }
 
-    if (stream.m_BSStreamHeader_uiVersion >= 0x6e)
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x6e)
     {
-        NiStream_LoadCStringAsFixedString(&stream, &material->unkA0);
-        stream.Read(&material->unkB0, 4);
+        NiStream_LoadCStringAsFixedString(&kStream, &material->unkA0);
+        kStream.Read(&material->unkB0, 4);
     }
     else
     {
@@ -276,7 +276,7 @@ struct NiStream
 
 
 // src: reasoned name — rebuilds the property's material and sets it up.
-void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream& state)
+void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream& kStream)
 {
     BSShaderProperty_LinkObject(self);
 
@@ -295,7 +295,7 @@ void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream& s
     BSShaderMaterial* created = self->pMaterial;
     if (created != NULL)
     {
-        bool alternate = (state.m_uiFlags & 1) != 0;
+        bool alternate = (kStream.m_uiFlags & 1) != 0;
         BSEffectShaderMaterial_LoadTextures(created, (BSFixedString_QLength(&self->m_kName) == 0) & alternate);
     }
 }
@@ -377,30 +377,30 @@ static inline void WriteFloat(NiBinaryStream* writer, float value)
     WriteRaw(writer, &value, 4);
 }
 
-void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& stream)
+void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& kStream)
 {
-    BSShaderProperty_SaveBinary(self, &stream);
+    BSShaderProperty_SaveBinary(self, &kStream);
 
     EffectData* data = self->pMaterial;
-    SaveString(&data->unk88, &stream);
+    SaveString(&data->unk88, &kStream);
 
     EffectData* packedData = self->pMaterial;
     uint32_t color = ((packedData->unkB5 | uint32_t(packedData->unkB6) << 8) << 8) | packedData->unkB4;
-    WriteRaw(stream.m_pkOstr, &color, 4);
+    WriteRaw(kStream.m_pkOstr, &color, 4);
 
-    WriteRaw(stream.m_pkOstr, &self->pMaterial->unk38, 0x10);
+    WriteRaw(kStream.m_pkOstr, &self->pMaterial->unk38, 0x10);
 
-    NiColorA_SaveBinary(&self->pMaterial->unk48, &stream);
+    NiColorA_SaveBinary(&self->pMaterial->unk48, &kStream);
 
-    WriteFloat(stream.m_pkOstr, self->pMaterial->unk84);
-    WriteFloat(stream.m_pkOstr, self->pMaterial->unk80);
+    WriteFloat(kStream.m_pkOstr, self->pMaterial->unk84);
+    WriteFloat(kStream.m_pkOstr, self->pMaterial->unk80);
 
-    SaveString(&self->pMaterial->unk90, &stream);
-    SaveString(&self->pMaterial->unk98, &stream);
-    SaveString(&self->pMaterial->unkA8, &stream);
-    SaveString(&self->pMaterial->unkA0, &stream);
+    SaveString(&self->pMaterial->unk90, &kStream);
+    SaveString(&self->pMaterial->unk98, &kStream);
+    SaveString(&self->pMaterial->unkA8, &kStream);
+    SaveString(&self->pMaterial->unkA0, &kStream);
 
-    WriteRaw(stream.m_pkOstr, &self->pMaterial->unkB0, 4);
+    WriteRaw(kStream.m_pkOstr, &self->pMaterial->unkB0, 4);
 }
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
@@ -594,19 +594,19 @@ struct BSEffectShaderProperty {
 };
 extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
-bool BSEffectShaderProperty_SetupGeometry(BSEffectShaderProperty* property, BSGeometry* geometry) {
+bool BSEffectShaderProperty_SetupGeometry(BSEffectShaderProperty* property, BSGeometry* apGeometry) {
     MemoryContext context(28);
     // The vertex-color attribute is present when its offset is nonzero.
-    BSShaderProperty_SetFlag(property, 37, geometry->attributeOffset(5) != 0);
+    BSShaderProperty_SetFlag(property, 37, apGeometry->attributeOffset(5) != 0);
     if ((property->flags & (uint64_t(1) << 62)) > 0 &&
         !(property->material->lightingInfluence * (1.0f / 255.0f) > 0.0f))
         BSShaderProperty_SetFlag(property, 62, false);
 
-    for (SceneObject* node = geometry; node->parent; node = node->parent) {
+    for (SceneObject* node = apGeometry; node->parent; node = node->parent) {
         if (node->isFadeBoundary() && node->methods->asFadeNode(node))
             break;
     }
-    if ((property->flags & 128) > 0 && geometry->methods->asParticlesGeometry(geometry))
+    if ((property->flags & 128) > 0 && apGeometry->methods->asParticlesGeometry(apGeometry))
         BSShaderProperty_SetFlag(property, 7, false);
 
     if (BSFixedString_QLength(&property->material->names[0]) && !property->material->textures[0].value)
@@ -688,7 +688,7 @@ public:
     virtual BSRenderPass* CreateVatsMaskRenderPass(BSGeometry* geometry);
 };
 
-BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* geometry)
+BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* apGeom)
 {
     BSShaderProperty* property = (BSShaderProperty*)this;
     bool highFlag = (property->flags & 0x2000000000ULL) > 0;
@@ -697,16 +697,16 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* geome
     bool lowFlag = (property->flags & 2) > 0;
 
     bool differentType;
-    if (geometry != 0 && geometry->IsParticlesGeom() != 0 && geometry->GetRTTI() != &BSStripParticleSystem_ms_RTTI)
+    if (apGeom != 0 && apGeom->IsParticlesGeom() != 0 && apGeom->GetRTTI() != &BSStripParticleSystem_ms_RTTI)
         differentType = true;
     else
         differentType = false;
 
     bool isTagType;
-    if (geometry == 0)
+    if (apGeom == 0)
         isTagType = false;
     else
-        isTagType = ((BSGeometryTypeView*)geometry)->type() == &BSStripParticleSystem_ms_RTTI;
+        isTagType = ((BSGeometryTypeView*)apGeom)->type() == &BSStripParticleSystem_ms_RTTI;
 
     if (differentType || isTagType || property->alpha <= 0.0f)
         return 0;
@@ -723,7 +723,7 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* geome
     void* result;
     if (allocated != 0)
     {
-        result = BSRenderPass_ctor_BSShader(allocated, BSUtilityShader_pInstance, property, geometry, flags | 8, 0, 0);
+        result = BSRenderPass_ctor_BSShader(allocated, BSUtilityShader_pInstance, property, apGeom, flags | 8, 0, 0);
     }
     else
     {
@@ -877,7 +877,7 @@ struct NiAlphaProperty {
 };
 
 unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderProperty* property,
-                       BSGeometry *geometry, NiAlphaProperty *alpha) {
+                       BSGeometry *apGeom, NiAlphaProperty *apAlpha) {
   bool vertexColors = property->has(37);
   bool environment = property->has(7);
   bool textured = BSFixedString_QLength(&property->material->baseTextureName) ||
@@ -886,13 +886,13 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
   bool skinned = property->has(1);
   bool falloff = property->has(6);
   bool rgbFalloff = property->has(8);
-  bool ordinaryParticles = geometry && geometry->AsParticles() &&
-                           geometry->GetRTTI() != &BSStripParticleSystem_ms_RTTI;
+  bool ordinaryParticles = apGeom && apGeom->AsParticles() &&
+                           apGeom->GetRTTI() != &BSStripParticleSystem_ms_RTTI;
   bool stripParticles;
-  if (!geometry)
+  if (!apGeom)
     stripParticles = false;
   else
-    stripParticles = geometry->GetRTTI() == &BSStripParticleSystem_ms_RTTI;
+    stripParticles = apGeom->GetRTTI() == &BSStripParticleSystem_ms_RTTI;
   bool particleTexture = false;
   bool multiply = false;
   bool multiplyInverseAlpha = false;
@@ -922,12 +922,12 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
     falloff = false;
     rgbFalloff = false;
   }
-  if (geometry && geometry->AsParticles())
+  if (apGeom && apGeom->AsParticles())
     particleTexture =
-        static_cast<EffectParticles *>(geometry)->particleData->count > 0;
-  if (alpha) {
-    unsigned dest = (alpha->m_uFlags >> 5) & 15;
-    unsigned source = (alpha->m_uFlags >> 1) & 15;
+        static_cast<EffectParticles *>(apGeom)->particleData->count > 0;
+  if (apAlpha) {
+    unsigned dest = (apAlpha->m_uFlags >> 5) & 15;
+    unsigned source = (apAlpha->m_uFlags >> 1) & 15;
     if (dest == NiAlphaProperty::One)
       additive = true;
     if (source == NiAlphaProperty::DestinationColor &&
@@ -1013,9 +1013,9 @@ void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
 }
 
 template <class T>
-void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamLoad(NiBinaryStream& is, T* apValue, uint32_t auiNumEls)
 {
-    stream.Read(values, count * sizeof(T));
+    is.Read(apValue, auiNumEls * sizeof(T));
 }
 
 template <class T>
@@ -1065,9 +1065,9 @@ public:
 };
 
 // Writes count 16-byte records and adds the bytes written to the total at +8.
-void NiBinaryStreamSave_NiColorA(NiBinaryStream* stream, const void* data, uint32_t count)
+void NiBinaryStreamSave_NiColorA(NiBinaryStream* os, const void* pValue, uint32_t uiNumEls)
 {
-    stream->m_uiAbsoluteCurrentPos += stream->Write(data, count << 4);
+    os->m_uiAbsoluteCurrentPos += os->Write(pValue, uiNumEls << 4);
 }
 }   // namespace ns_NiBinaryStreamSave_NiColorA
 
@@ -1153,10 +1153,10 @@ struct NiStream
 
 
 // Writes the colour's 16 bytes to the stream.
-void NiStreamSaveBinary_NiColorA(NiStream& stream, const NiColorA& color)
+void NiStreamSaveBinary_NiColorA(NiStream& kStream, const NiColorA& value)
 {
-    NiBinaryStream* writer = stream.writer;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(&color, sizeof(NiColorA));
+    NiBinaryStream* writer = kStream.writer;
+    writer->m_uiAbsoluteCurrentPos += writer->Write(&value, sizeof(NiColorA));
 }
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 
@@ -1240,16 +1240,16 @@ uint64_t BSShaderProperty_SetMaterial(uint64_t, uint64_t, uint8_t);
 
 extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 
-uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(apAVObject)->Invoke();
     if (!(callResult221 == 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg2 + 0x138);
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (!(value301 == 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->Invoke();
             if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg2 + 0x138);
+                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
                 if (!(value601 == 0)) {
                     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value601 + 0x58);
                     const uint32_t value761 = *reinterpret_cast<const uint32_t*>(value721 + 0x30);
@@ -1298,16 +1298,16 @@ uint64_t BSShaderProperty_SetMaterial(uint64_t, uint64_t, uint8_t);
 
 extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 
-uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(apAVObject)->Invoke();
     if (!(callResult221 == 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg2 + 0x138);
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (!(value301 == 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->Invoke();
             if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg2 + 0x138);
+                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
                 if (!(value601 == 0)) {
                     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value601 + 0x58);
                     const uint32_t value761 = *reinterpret_cast<const uint32_t*>(value721 + 0x30);
@@ -1473,9 +1473,9 @@ struct NiStream {
 };
 
 // True when any of the given bits are set in the flags at +0x3d6.
-bool NiStream::IsFlagSet(uint32_t mask)
+bool NiStream::IsFlagSet(uint32_t aFlags)
 {
-    return (mask & StreamFlags) != 0;
+    return (aFlags & StreamFlags) != 0;
 }
 }   // namespace ns_NiStream_IsFlagSet
 

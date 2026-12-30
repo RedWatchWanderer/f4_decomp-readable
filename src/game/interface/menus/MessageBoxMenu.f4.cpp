@@ -885,7 +885,7 @@ public:
 };
 
 // src: symbol map (?OnButtonPress@MessageBoxMenu@@IEAAXI@Z)
-void MessageBoxMenu::OnButtonPress(unsigned int buttonIndex)
+void MessageBoxMenu::OnButtonPress(unsigned int auiButtonIndex)
 {
     BSTSmartPointer<IMessageBoxCallback> callback;
     unsigned char button = 0;
@@ -893,7 +893,7 @@ void MessageBoxMenu::OnButtonPress(unsigned int buttonIndex)
     {
         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->lastWarningType = pCurrentMessage->warningType;
         callback = pCurrentMessage->callback;
-        button = (unsigned char)buttonIndex;
+        button = (unsigned char)auiButtonIndex;
         UIUtils::PlayMenuSound_PreESM(sMenuOKSoundFile_uValue_str, uMenuPreESMAttenmB_uValue_str);
     }
     ShowMessage();
@@ -1343,12 +1343,12 @@ public:
 
 // Allocates and constructs a MessageBoxMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<MessageBoxMenu, &g_pMessageBoxMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<MessageBoxMenu, &g_pMessageBoxMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xF0);  // sizeof(MessageBoxMenu)
     if (memory) {
-        return static_cast<MessageBoxMenu*>(memory)->MessageBoxMenu_ctor(message);
+        return static_cast<MessageBoxMenu*>(memory)->MessageBoxMenu_ctor(arMessage);
     }
     return 0;
 }

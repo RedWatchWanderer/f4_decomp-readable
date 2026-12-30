@@ -366,12 +366,12 @@ inline float ClampZoom(float value, float low, float high) {
   return value;
 }
 
-void LoadingMenu_AdjustZoom(LoadingModelView *view, float step) throw() {
+void LoadingMenu_AdjustZoom(LoadingModelView *view, float aDelta) throw() {
   static_assert(offsetof(LoadingSceneNode, references) == 8, "references");
   static_assert(offsetof(LoadingSceneNode, local) == 0x30, "local");
   static_assert(offsetof(LoadingSceneNode, bound) == 0xb0, "bound");
   float next =
-      ClampZoom(view->zoom + step, view->minimumZoom, view->maximumZoom);
+      ClampZoom(view->zoom + aDelta, view->minimumZoom, view->maximumZoom);
   float change = next - view->zoom;
   if (fabsf(change) > 0.0f) {
     view->zoom = next;

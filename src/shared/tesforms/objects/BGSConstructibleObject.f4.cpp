@@ -343,16 +343,16 @@ public:
 
 // src: PC_PDB_2019 0x1402ea4f0
 template <>
-void BGSTypedKeywordValueArray<9>::LoadData(TESFile* apFile, TESForm* apForm) {
+void BGSTypedKeywordValueArray<9>::LoadData(TESFile* apFile, TESForm* apOwner) {
     uiSize = apFile->uiChunkSize >> 2;
     if (uiSize) {
         pArray = new TypedKeywordValue[uiSize];
-        MemoryManager::AutoScrapBuffer kBuf(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(kBuf.pBuffer);
+        MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
+        uint32_t* pIDs = static_cast<uint32_t*>(buff.pBuffer);
         apFile->GetChunkData(pIDs, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
             TypedKeywordValue* pDst = &pArray[i];
-            BGSKeyword* pKw = ResolveKeyword(pIDs[i], apForm);
+            BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
                 pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(9));
             }

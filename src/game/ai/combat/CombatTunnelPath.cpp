@@ -51,9 +51,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatTunnelPath_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTunnelPath_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -68,10 +68,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTunnelPath_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatTunnelPath_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -100,10 +100,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatTunnelPath_lambda_0c1d3056_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatTunnelPath_lambda_0c1d3056_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -130,10 +130,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatTunnelPath_lambda_ef5766b2_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatTunnelPath_lambda_ef5766b2_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -158,13 +158,13 @@ struct ConditionContext
 typedef bool (*CompareOperands)(const ConditionOperand*, const ConditionOperand*);
 extern const CompareOperands* const* CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-uint32_t CombatTunnelPath_lambda_56963371_operator_call(const ConditionContext* context, const ConditionOperand* condition)
+uint32_t CombatTunnelPath_lambda_56963371_operator_call(const ConditionContext* context, const ConditionOperand* arShape)
 {
-    if (condition->flags & 0x80)
+    if (arShape->flags & 0x80)
     {
         const ConditionOperand* operand = context->operand;
-        const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[condition->kind][operand->kind](condition, operand);
-        const bool expected = (condition->flags & 1) != 0;
+        const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->kind][operand->kind](arShape, operand);
+        const bool expected = (arShape->flags & 1) != 0;
         if (result != expected)
             return 0;
     }
@@ -605,9 +605,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatTunnelPath_lambda_8f3d73de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTunnelPath_lambda_8f3d73de_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -625,9 +625,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatTunnelPath_lambda_a1923cab_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTunnelPath_lambda_a1923cab_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -640,9 +640,9 @@ namespace ns_CombatTunnelPath_lambda_1c546336_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CombatTunnelPath_lambda_1c546336_operator_call(void*, void* entry)
+bool CombatTunnelPath_lambda_1c546336_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatTunnelPath_lambda_1c546336_operator_call
@@ -664,10 +664,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTunnelPath_lambda_e72e52a5_operator_call(void* context, ManagedObject* const& object)
+bool CombatTunnelPath_lambda_e72e52a5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -684,10 +684,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl(ManagedObject* const& object)
+bool CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -740,10 +740,10 @@ namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_Com
 void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController(void* apArg1, void* apArg2)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController(void* arObjectPtr, void* aArgument1)
 {
-    void* result = CombatPtr_GetObjectA(apArg1, apArg2);
-    CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(result, apArg2);
+    void* result = CombatPtr_GetObjectA(arObjectPtr, aArgument1);
+    CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(result, aArgument1);
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController
 
@@ -1415,9 +1415,9 @@ typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> Manager;
 
 template<>
 AutoRegisterCreator<CombatTunnelPathController, Manager>*
-AutoRegisterCreator<CombatTunnelPathController, Manager>::AutoRegisterCreator_ctor_CombatTunnelPathController(const uint32_t* key)
+AutoRegisterCreator<CombatTunnelPathController, Manager>::AutoRegisterCreator_ctor_CombatTunnelPathController(const uint32_t* arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController
@@ -1534,10 +1534,10 @@ struct Object
 };
 
 // Constructor: builds the base, then stores the value.
-Object* Object::CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor(uint64_t arg, uint64_t value)
+Object* Object::CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor(uint64_t apObject, uint64_t apFunction)
 {
-    CombatPtr_ctor(this, arg);
-    this->value = value;
+    CombatPtr_ctor(this, apObject);
+    this->value = apFunction;
     return this;
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor
@@ -2232,12 +2232,12 @@ struct CombatTunnelPathController {
 };
 
 // Sets or clears the masked flags.
-void CombatTunnelPathController::CombatTunnelPathController_SetFlag(int mask, bool on)
+void CombatTunnelPathController::CombatTunnelPathController_SetFlag(int aFlags, bool abValue)
 {
-    if (on)
-        Flags |= mask;
+    if (abValue)
+        Flags |= aFlags;
     else
-        Flags &= ~mask;
+        Flags &= ~aFlags;
 }
 }   // namespace ns_CombatTunnelPathController_SetFlag
 

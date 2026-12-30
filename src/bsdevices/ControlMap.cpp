@@ -162,30 +162,30 @@ struct ControlMap
 
 // Runs one pass over the source.  For passes 0 and 1 a successful run is followed by the opposite pass, and
 // then by a pass over whatever that left in the scratch buffer.
-bool ControlMap::ControlMap_RemapButton(Source* source, uint32_t pass, int limit)
+bool ControlMap::ControlMap_RemapButton(Source* aEventID, uint32_t pass, int aiButtonID)
 {
-    Scratch scratch;
-    BSFixedString_ctor(&scratch);
+    Scratch nameMatch;
+    BSFixedString_ctor(&nameMatch);
     uint32_t next = 0xFF;
     bool result;
     if (pass > 1)
     {
-        result = ControlMap_DoRemapButton(source, pass, limit, &scratch, &next);
+        result = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &next);
     }
     else
     {
         uint32_t other = pass == 0;
-        result = ControlMap_DoRemapButton(source, pass, limit, &scratch, &next);
+        result = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &next);
         if (result)
         {
-            ControlMap_DoRemapButton(source, other, 0xFF, &scratch, &next);
-            if (BSFixedString_QLength(&scratch) && next != 0xFF)
+            ControlMap_DoRemapButton(aEventID, other, 0xFF, &nameMatch, &next);
+            if (BSFixedString_QLength(&nameMatch) && next != 0xFF)
             {
-                ControlMap_DoRemapButton(&scratch, other, next, &scratch, &next);
+                ControlMap_DoRemapButton(&nameMatch, other, next, &nameMatch, &next);
             }
         }
     }
-    BSFixedString_dtor(&scratch);
+    BSFixedString_dtor(&nameMatch);
     return result;
 }
 }   // namespace ns_ControlMap_RemapButton
@@ -764,17 +764,17 @@ void ControlMap::RefreshLinkedMappings() {
   for (LinkedMapping &link : links) {
     for (UserEventMapping &mapping :
          contexts[link.context]->device[link.device]) {
-      UserEventMapping source;
-      source.init();
+      UserEventMapping linkFromMapping;
+      linkFromMapping.init();
       if (mapping.event.text == link.destination.text &&
-          mapping.key == 0x7fffffff && find(source, link)) {
-        mapping.key = source.key;
+          mapping.key == 0x7fffffff && find(linkFromMapping, link)) {
+        mapping.key = linkFromMapping.key;
         sortMappings(contexts[link.context]->device[link.device],
                      ControlMap_MappingsValueCompFunc);
-        BSFixedString_dtor(&source.event);
+        BSFixedString_dtor(&linkFromMapping.event);
         break;
       }
-      BSFixedString_dtor(&source.event);
+      BSFixedString_dtor(&linkFromMapping.event);
     }
   }
 }
@@ -947,16 +947,16 @@ struct ControlMap {
 };
 
 // Finds the item with the given name in one list of one group and copies it out; false when it is not there.
-bool ControlMap::ControlMap_GetMappingFromEventName(const BSFixedString& name, int32_t group, int32_t list, NamedItem* result) throw()
+bool ControlMap::ControlMap_GetMappingFromEventName(const BSFixedString& arEventName, int32_t aeContext, int32_t aeDevice, NamedItem* arOutMapping) throw()
 {
-    InputContext* lists = groups[group];
+    InputContext* lists = groups[aeContext];
     if (lists) {
-        InputContext& items = lists[list];
+        InputContext& items = lists[aeDevice];
         NamedItem* item = items.begin();
         NamedItem* last = items.end();
         for (; item != last; ++item) {
-            if (item->name == name) {
-                *result = *item;
+            if (item->name == arEventName) {
+                *arOutMapping = *item;
                 return true;
             }
         }
@@ -1168,12 +1168,12 @@ struct UserEventMapping {
 };
 
 // src: reasoned; three-way comparison of the two keys (-1, 0, 1). Name unknown.
-int ControlMap_MappingsValueCompFunc(const UserEventMapping* a, const UserEventMapping* b)
+int ControlMap_MappingsValueCompFunc(const UserEventMapping* aItem1, const UserEventMapping* aItem2)
 {
     int result = 0;
-    if (a->key < b->key) {
+    if (aItem1->key < aItem2->key) {
         result = -1;
-    } else if (a->key > b->key) {
+    } else if (aItem1->key > aItem2->key) {
         result = 1;
     }
     return result;
@@ -1256,15 +1256,15 @@ struct RecordArray {
     void ArrayQuickSortRecursive_ControlMap(CompareRecords compare, uint32_t first, uint32_t last);
 };
 
-void RecordArray::ArrayQuickSortRecursive_ControlMap(CompareRecords compare, uint32_t first, uint32_t last)
+void RecordArray::ArrayQuickSortRecursive_ControlMap(CompareRecords arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    while (first < last) {
-        uint32_t pivot = ArrayPartitionRecursive_ControlMap(compare, first, last);
+    while (aiLowIndex < aiHighIndex) {
+        uint32_t pivot = ArrayPartitionRecursive_ControlMap(arFunctor, aiLowIndex, aiHighIndex);
         if (pivot)
-            ArrayQuickSortRecursive_ControlMap(compare, first, pivot - 1);
+            ArrayQuickSortRecursive_ControlMap(arFunctor, aiLowIndex, pivot - 1);
         if (pivot >= count - 1)
             break;
-        first = pivot + 1;
+        aiLowIndex = pivot + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_ControlMap
@@ -1364,13 +1364,13 @@ struct RecordArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Index of the first record from start on that matches, or 0xffffffff.
-uint32_t RecordArray::Find_ControlMap(const bool& value, uint32_t start, const RecordMatch& match) const
+uint32_t RecordArray::Find_ControlMap(const bool& arValue, uint32_t aiStartIndex, const RecordMatch& arFunctor) const
 {
     uint32_t index = 0xffffffff;
     uint32_t count = size;
-    for (uint32_t i = start; i < count && index == 0xffffffff; ++i)
+    for (uint32_t i = aiStartIndex; i < count && index == 0xffffffff; ++i)
     {
-        if (match(&items()[i], value))
+        if (arFunctor(&items()[i], arValue))
             index = i;
     }
     return index;
@@ -1594,10 +1594,10 @@ static inline bool SortedFindIndex(const MappingArray& arr, const UserEventMappi
     return found;
 }
 
-uint32_t SortedFind_ControlMap(const MappingArray& arr, const UserEventMapping& key, const CompareFunc& cmp)
+uint32_t SortedFind_ControlMap(const MappingArray& arArray, const UserEventMapping& arValue, const CompareFunc& arFunctor)
 {
     uint32_t index;
-    return SortedFindIndex(arr, key, cmp, index) ? index : 0xffffffff;
+    return SortedFindIndex(arArray, arValue, arFunctor, index) ? index : 0xffffffff;
 }
 }   // namespace ns_SortedFind_ControlMap
 
@@ -1610,11 +1610,11 @@ typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 extern int32_t FindFirstGreaterEqualSorted_ControlMap(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_ControlMap(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_ControlMap(SortedPointerArray* arArray, ArrayEntry* const& arValue, EntryCompare arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_ControlMap(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_ControlMap(arArray, arValue, arFunctor);
     if (index != -1)
-        BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_ControlMap
@@ -2109,7 +2109,7 @@ struct Array {
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add(Array* pThis, const LinkedMapping* pItem) {
+uint32_t BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add(Array* pThis, const LinkedMapping* aValue) {
     BSTArrayAllocatorFunctor_Heap functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = pThis;
@@ -2118,11 +2118,11 @@ uint32_t BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add(Array* pThi
     if (idx != (uint32_t)-1) {
         LinkedMapping* pElem = &pThis->m_o00[(uint64_t)idx];
         if (pElem) {
-            BSFixedString_ctor_2(&pElem->strLinkedMappingName, &pItem->strLinkedMappingName);
-            pElem->eLinkedMappingContext = pItem->eLinkedMappingContext;
-            pElem->eDevice = pItem->eDevice;
-            pElem->m_o10 = pItem->m_o10;
-            BSFixedString_ctor_2(&pElem->strLinkFromName, &pItem->strLinkFromName);
+            BSFixedString_ctor_2(&pElem->strLinkedMappingName, &aValue->strLinkedMappingName);
+            pElem->eLinkedMappingContext = aValue->eLinkedMappingContext;
+            pElem->eDevice = aValue->eDevice;
+            pElem->m_o10 = aValue->m_o10;
+            BSFixedString_ctor_2(&pElem->strLinkFromName, &aValue->strLinkFromName);
         }
     }
     return idx;
@@ -2214,7 +2214,7 @@ struct StringRecordArray : ArrayStorage
 
 void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
 
-void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Clear(StringRecordArray* array, bool releaseStorage)
+void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Clear(StringRecordArray* array, bool abFreeMemory)
 {
     StringRecord* entry = array->entries;
     if (entry)
@@ -2230,7 +2230,7 @@ void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Clear(StringRecordA
                 ++entry;
             } while (--remaining);
         }
-        if (releaseStorage)
+        if (abFreeMemory)
         {
             BSTArrayHeapAllocator_Deallocate(array);
         }
@@ -2254,7 +2254,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -2266,7 +2266,7 @@ void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Clear(Arr* arr, 
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -2284,10 +2284,10 @@ struct UserEvents_INPUT_CONTEXT_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UserEvents_INPUT_CONTEXT_IDArray::Clear(bool freeMemory)
+void UserEvents_INPUT_CONTEXT_IDArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2321,10 +2321,10 @@ struct ElementArray {
 };
 
 // Destroys `count` elements starting at index `start`.
-void ElementArray::BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_DestructItems(uint32_t start, uint32_t count)
+void ElementArray::BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* elements = &data[start];
-    for (uint32_t i = 0; i < count; ++i) {
+    Element* elements = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         elements[i].~Element();
     }
 }
@@ -2346,10 +2346,10 @@ struct ElementTable
     Element24* items;
 };
 
-void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t index, uint32_t count)
+void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element24* item = &table->items[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element24* item = &table->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor(item);
         ++item;
@@ -2385,19 +2385,19 @@ struct EntryArray {
     uint32_t capacity;
 };
 
-bool BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(EntryArray* self, uint32_t index, const UserEventMapping* value, int unused)
+bool BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(EntryArray* self, uint32_t aiIndex, const UserEventMapping* aValue, int unused)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    bool ok = BSTArrayBase_InsertUninitialized(&self->capacity, functor, self->data, self->size, index, sizeof(UserEventMapping));
+    bool ok = BSTArrayBase_InsertUninitialized(&self->capacity, functor, self->data, self->size, aiIndex, sizeof(UserEventMapping));
     if (ok) {
-        UserEventMapping* dest = reinterpret_cast<UserEventMapping*>(self->data) + index;
+        UserEventMapping* dest = reinterpret_cast<UserEventMapping*>(self->data) + aiIndex;
         if (dest) {
-            BSFixedString_ctor_2(dest, value);
-            dest->iInputKey = value->iInputKey;
-            dest->byIndexInContext = value->byIndexInContext;
-            dest->bRemappable = value->bRemappable;
-            dest->bLinked = value->bLinked;
-            dest->eUserEventGroupFlag = value->eUserEventGroupFlag;
+            BSFixedString_ctor_2(dest, aValue);
+            dest->iInputKey = aValue->iInputKey;
+            dest->byIndexInContext = aValue->byIndexInContext;
+            dest->bRemappable = aValue->bRemappable;
+            dest->bLinked = aValue->bLinked;
+            dest->eUserEventGroupFlag = aValue->eUserEventGroupFlag;
         }
     }
     return ok;
@@ -2432,20 +2432,20 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* pBase, InputContextFunctor* pFunctor, void* pBuffer, uint32_t uiAllocSize, uint32_t uiIndex, uint32_t uiItemSize);
 
 // BSTArray<INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::Insert  // src: PDB 1.10.155
-bool BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert(InputContextArray* pArray, uint32_t uiIndex, const INPUT_CONTEXT_ID* pValue)
+bool BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert(InputContextArray* pArray, uint32_t aiIndex, const INPUT_CONTEXT_ID* aValue)
 {
     uint32_t uiAllocSize = pArray->iAllocSize;
     void* pBuffer = pArray->pBuffer;
     InputContextFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = pArray;
-    bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, uiIndex, 4u);
+    bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, aiIndex, 4u);
     if (result)
     {
-        INPUT_CONTEXT_ID* pDest = &(pArray->pBuffer)[uiIndex];
+        INPUT_CONTEXT_ID* pDest = &(pArray->pBuffer)[aiIndex];
         if (pDest != nullptr)
         {
-            *pDest = *pValue;
+            *pDest = *aValue;
         }
     }
     return result;
@@ -2463,12 +2463,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_ControlMap(uint32_t count)
+void Array::BSTArray_InsertUninitialized_ControlMap(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 24);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 24);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_ControlMap
 
@@ -2483,12 +2483,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_UserEvents(uint32_t count)
+void Array::BSTArray_InsertUninitialized_UserEvents(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 4);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 4);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_UserEvents
 
@@ -2502,9 +2502,9 @@ struct UserEvents_INPUT_CONTEXT_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void UserEvents_INPUT_CONTEXT_IDArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void UserEvents_INPUT_CONTEXT_IDArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(UserEvents::INPUT_CONTEXT_ID) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(UserEvents::INPUT_CONTEXT_ID) */);
 }
 }   // namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_MoveItems
 
@@ -2581,9 +2581,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x141b2ba40
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -2602,11 +2602,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 4);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
 }
 }   // namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_SetAllocSize
 
@@ -2624,10 +2624,10 @@ struct Container
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Swap
 
@@ -2635,10 +2635,10 @@ void BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Swap(Container* 
 namespace ns_BSTArrayInternal_SwapItems_ControlMap_UserEventMapping_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
-void BSTArrayInternal_SwapItems_ControlMap_UserEventMapping_24_Swap(void* apA, void* apB)
+void BSTArrayInternal_SwapItems_ControlMap_UserEventMapping_24_Swap(void* apItem1, void* apItem2)
 {
-	char acBuffer[24];
-	BSTArrayInternal_SwapElements(apA, apB, acBuffer, 24);
+	char tempBuffer[24];
+	BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 24);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ControlMap_UserEventMapping_24_Swap
 

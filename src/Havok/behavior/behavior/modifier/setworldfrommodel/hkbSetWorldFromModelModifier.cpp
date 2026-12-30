@@ -84,13 +84,13 @@ extern unsigned char hkbSetWorldFromModelModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, hkbSetWorldFromModelModifier* apArg2)
+void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, hkbSetWorldFromModelModifier* that)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m50 = that->m50;
     apArg1->m0 = hkbSetWorldFromModelModifier_vftable;
-    hkString_memCpy(&apArg1->m60, &apArg2->m60, 0x22);
+    hkString_memCpy(&apArg1->m60, &that->m60, 0x22);
     return apArg1;
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_ctor_2
@@ -133,18 +133,18 @@ struct Target
     int16_t offset;
 };
 
-void hkbSetWorldFromModelModifier_modify(hkbSetWorldFromModelModifier* obj, void* unused, Target** targetPtr)
+void hkbSetWorldFromModelModifier_modify(hkbSetWorldFromModelModifier* obj, void* context, Target** inOut)
 {
     if (obj->flag80 != 0)
     {
-        Target* target = *targetPtr;
+        Target* target = *inOut;
         __m128 value = obj->unk60;
         *(__m128*)((uint8_t*)target + target->offset) = value;
     }
 
     if (obj->flag81 != 0)
     {
-        Target* target = *targetPtr;
+        Target* target = *inOut;
         __m128 value = obj->unk70;
         *(__m128*)((uint8_t*)target + target->offset + 0x10) = value;
     }

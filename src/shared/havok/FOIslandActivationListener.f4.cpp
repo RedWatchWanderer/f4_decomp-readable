@@ -207,10 +207,10 @@ void onBodyAddedSignal(hknpWorld* world, hknpBodyId bodyId);
 void onBodyRemovedSignal(hknpWorld* world, hknpBodyId bodyId);
 
 // src: PC_PDB_2019 0x140632180
-void RemoveFromWorld(bhkWorld* world)
+void RemoveFromWorld(bhkWorld* apWorld)
 {
-    if (world) {
-        hknpBSWorld* worldNP = world->GetWorldNP();
+    if (apWorld) {
+        hknpBSWorld* worldNP = apWorld->GetWorldNP();
         if (worldNP) {
             const bhkWorldLock lock(worldNP);
             worldNP->getEventSignal(hknpEventType::BODY_ACTIVATION).unsubscribe(onBodyActivationEvent);
@@ -522,9 +522,9 @@ namespace FOIslandActivationListener
 void ReferenceDeactivated(TESObjectREFR* reference, const hknpBody& body);
 
 // src: PC_PDB_2019 0x140632450
-void onBodyRemovedSignal(hknpWorld* world, hknpBodyId bodyId)
+void onBodyRemovedSignal(hknpWorld* world, hknpBodyId aBodyId)
 {
-    const hknpBody& body = world->getBody(bodyId);
+    const hknpBody& body = world->getBody(aBodyId);
     if (body.isActive()) {
         bhkNPCollisionObject* collisionObject = bhkNPCollisionObject::Getbhk(body);
         TESObjectREFR* reference = collisionObject ? TESObjectREFR::FindReferenceFor3D(collisionObject->GetTarget()) : nullptr;

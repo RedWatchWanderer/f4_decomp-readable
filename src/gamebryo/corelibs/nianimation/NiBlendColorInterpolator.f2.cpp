@@ -59,10 +59,10 @@ void NiColorA_LoadBinary(NiColorA* color, NiStream& stream);  // NiColorA::LoadB
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBlendColorInterpolator) and RTTI. Loads the
 // base part (through the NiBlendInterpolator declaration this unit already has) and the stored color, which counts as
 // valid unless it is the invalid color.
-void LoadBinary(NiBlendColorInterpolator* interpolator, NiStream& stream)
+void LoadBinary(NiBlendColorInterpolator* interpolator, NiStream& kStream)
 {
-    NiBlendInterpolator_LoadBinary(reinterpret_cast<BlendPoint3InterpolatorView*>(interpolator), stream);
-    NiColorA_LoadBinary(&interpolator->m_kColorValue, stream);
+    NiBlendInterpolator_LoadBinary(reinterpret_cast<BlendPoint3InterpolatorView*>(interpolator), kStream);
+    NiColorA_LoadBinary(&interpolator->m_kColorValue, kStream);
     if (!(interpolator->m_kColorValue == NiInterpolator_INVALID_COLORA)) {
         interpolator->m_bValidValue = true;
     }
@@ -102,15 +102,15 @@ bool NiBlendInterpolator_IsEqual(NiBlendColorInterpolator* object, NiBlendColorI
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiBlendColorInterpolator) and RTTI. Equal when the base class part is
 // equal and each of the class's own compared fields match.
-bool IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* other)
+bool IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* pkObject)
 {
-    if (!NiBlendInterpolator_IsEqual(object, other)) {
+    if (!NiBlendInterpolator_IsEqual(object, pkObject)) {
         return false;
     }
-    if (object->value48 != other->value48 ||
-        object->value4C != other->value4C ||
-        object->value50 != other->value50 ||
-        object->value54 != other->value54) {
+    if (object->value48 != pkObject->value48 ||
+        object->value4C != pkObject->value4C ||
+        object->value50 != pkObject->value50 ||
+        object->value54 != pkObject->value54) {
         return false;
     }
     return true;
@@ -270,22 +270,22 @@ struct NiBlendColorInterpolator {
 };
 // src: RTTI identifies the color interpolator and its update dispatches here
 // for multiple inputs.
-bool NiBlendColorInterpolator::BlendValues(float time, NiObjectNET *target,
-                                           NiColorA &result) {
+bool NiBlendColorInterpolator::BlendValues(float fTime, NiObjectNET *pkInterpTarget,
+                                           NiColorA &kValue) {
   value = NiColorA();
   valid = false;
   float totalWeight = 1.0f;
   for (unsigned char i = 0; i < arraySize; ++i) {
     NiInterpolator *child = items[i].interpolator;
     if (child && items[i].normalizedWeight > 0.0f) {
-      NiColorA sample;
-      float sampleTime = time;
+      NiColorA kvalue2;
+      float sampleTime = fTime;
       if (!updateTime(i, sampleTime)) {
         totalWeight -= items[i].normalizedWeight;
         continue;
       }
-      if (child->methods->update(child, sampleTime, target, sample)) {
-        value += sample * items[i].normalizedWeight;
+      if (child->methods->update(child, sampleTime, pkInterpTarget, kvalue2)) {
+        value += kvalue2 * items[i].normalizedWeight;
         valid = true;
       } else {
         totalWeight -= items[i].normalizedWeight;
@@ -294,11 +294,11 @@ bool NiBlendColorInterpolator::BlendValues(float time, NiObjectNET *target,
   }
   if (!valid) {
     value = NiInterpolator_INVALID_COLORA;
-    result = value;
+    kValue = value;
     return false;
   }
   value *= 1.0f / totalWeight;
-  result = value;
+  kValue = value;
   return true;
 }
 }   // namespace ns_NiBlendColorInterpolator_BlendValues

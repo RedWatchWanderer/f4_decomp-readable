@@ -475,31 +475,31 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     float zero = 0.0f;
     if (obj) {
         if (full) {
-            bhkRagdollPenetrationUtil* sp = 0;
+            bhkRagdollPenetrationUtil* spragdollPenUtil = 0;
             if (a->pCurrentProcess) {
-                if (AIProcess_GetRagdollPenetrationUtil(a->pCurrentProcess, &sp)) {
+                if (AIProcess_GetRagdollPenetrationUtil(a->pCurrentProcess, &spragdollPenUtil)) {
                     Ctrl* fc = (Ctrl*)GetController(a);
-                    bhkRagdollPenetrationUtil_Initialize(sp, obj, (fc ? fc->bhkNPCollisionObject_GetCollisionFilterInfo() : CFilter()).s.group);
+                    bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil, obj, (fc ? fc->bhkNPCollisionObject_GetCollisionFilterInfo() : CFilter()).s.group);
                 }
             }
-            Release(sp);
+            Release(spragdollPenUtil);
         }
         void* x98 = ExtraGet(a->spExtraList, 0x98);
         if (x98) ExtraAttachedArrows3D_FinishLoadGame(x98, obj);
         bool pc = Actor_ShouldBeRagdolled(a);
         if (pc) {
-            bool v = false;
-            Visit<bool, BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor>(&a->animGraphHolder, &v);
+            bool attemptAddRagdoll = false;
+            Visit<bool, BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor>(&a->animGraphHolder, &attemptAddRagdoll);
         }
-        Ev2 e; e.b = pc; e.a = 0;
-        Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor>(&a->animGraphHolder, &e);
-        NiUpdateData s;
-        NiAVObject_Update(obj, &s);
+        Ev2 syncFunc; syncFunc.b = pc; syncFunc.a = 0;
+        Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor>(&a->animGraphHolder, &syncFunc);
+        NiUpdateData UpdateData;
+        NiAVObject_Update(obj, &UpdateData);
         if (full) {
-            uint8_t v1 = 0;
-            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor>(&a->animGraphHolder, &v1);
-            uint8_t v2 = 0;
-            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor>(&a->animGraphHolder, &v2);
+            uint8_t syncTransfFunc = 0;
+            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor>(&a->animGraphHolder, &syncTransfFunc);
+            uint8_t initRagdollFunc = 0;
+            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor>(&a->animGraphHolder, &initRagdollFunc);
         }
         Actor* self = a;
         Actor_ForEachAttackState_lambda_86b9eb0a(a, &self);
@@ -549,48 +549,48 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             bhkUtilFunctions_SetLayerAndGroup(obj, layer, grp);
             bhkWorld_SetMotion(obj, motion, true, false, true);
             if (keyed) {
-                Ev2 k; k.b = 0; k.a = moving == 0;
-                Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue>(&a->animGraphHolder, &k);
-                LocalArr arr;
-                arr.data = 0; arr.size = 0; arr.cap = 0x80000000; arr.n = 0x14;
+                Ev2 updateRagdollInWorldCacheFunc; updateRagdollInWorldCacheFunc.b = 0; updateRagdollInWorldCacheFunc.a = moving == 0;
+                Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue>(&a->animGraphHolder, &updateRagdollInWorldCacheFunc);
+                LocalArr ragdollBodyForAddA;
+                ragdollBodyForAddA.data = 0; ragdollBodyForAddA.size = 0; ragdollBodyForAddA.cap = 0x80000000; ragdollBodyForAddA.n = 0x14;
                 LifoHeap* heap = (LifoHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 uint8_t* blk = heap->cur;
                 uint8_t* next = blk + 0x80;
                 if (0x80 <= heap->slab && next <= heap->end) heap->cur = next;
                 else blk = hkLifoAllocator_allocateFromNewSlab(heap, 0x80);
-                arr.data = blk; arr.local = blk; arr.cap = 0x80000014;
+                ragdollBodyForAddA.data = blk; ragdollBodyForAddA.local = blk; ragdollBodyForAddA.cap = 0x80000014;
                 bool hasX = (a->pCurrentProcess && AIProcess_GetShouldWeaponsBeCulled(a->pCurrentProcess)) ? true : false;
                 ArrFn fn;
                 fn.b41 = hasX;
-                fn.arr = &arr; fn.w = world; fn.b40 = moving;
+                fn.arr = &ragdollBodyForAddA; fn.w = world; fn.b40 = moving;
                 BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(obj, &fn);
-                hknpWorld_addBodies(world->spWorldNP, arr.data, arr.size, 2);
+                hknpWorld_addBodies(world->spWorldNP, ragdollBodyForAddA.data, ragdollBodyForAddA.size, 2);
                 if (pc) {
                     if (!IsDead(a, true)) {
-                        EvInt ei; ei.b = 0; ei.a = 2;
-                        Visit<EvInt, BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments>(&a->animGraphHolder, &ei);
-                        uint8_t v3 = 0;
-                        Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor>(&a->animGraphHolder, &v3);
+                        EvInt changeMotionFunc; changeMotionFunc.b = 0; changeMotionFunc.a = 2;
+                        Visit<EvInt, BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments>(&a->animGraphHolder, &changeMotionFunc);
+                        uint8_t removeAttachmentsFunc = 0;
+                        Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor>(&a->animGraphHolder, &removeAttachmentsFunc);
                     }
-                    uint8_t v4 = 0;
-                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints>(&a->animGraphHolder, &v4);
-                    uint8_t v5 = 0;
-                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor>(&a->animGraphHolder, &v5);
+                    uint8_t updateRagdollConstraintsFunc = 0;
+                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints>(&a->animGraphHolder, &updateRagdollConstraintsFunc);
+                    uint8_t func = 0;
+                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor>(&a->animGraphHolder, &func);
                 }
-                uint8_t* loc = arr.local;
-                arr.size = loc == arr.data ? 0 : arr.size;
-                int bytes = (arr.n * 4 + 0x7f) & ~0x7f;
+                uint8_t* loc = ragdollBodyForAddA.local;
+                ragdollBodyForAddA.size = loc == ragdollBodyForAddA.data ? 0 : ragdollBodyForAddA.size;
+                int bytes = (ragdollBodyForAddA.n * 4 + 0x7f) & ~0x7f;
                 LifoHeap* heap2 = (LifoHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 int rounded = (bytes + 0xf) & ~0xf;
                 if (bytes <= heap2->slab && loc + rounded == heap2->cur && heap2->first != loc) heap2->cur = loc;
                 else hkLifoAllocator_slowBlockFree(heap2, loc, rounded);
-                arr.size = 0;
-                if (arr.cap >= 0)
-                    BufFree(&hkContainerHeapAllocator_s_alloc, arr.data, arr.Cap() * 4);
+                ragdollBodyForAddA.size = 0;
+                if (ragdollBodyForAddA.cap >= 0)
+                    BufFree(&hkContainerHeapAllocator_s_alloc, ragdollBodyForAddA.data, ragdollBodyForAddA.Cap() * 4);
             } else {
                 bhkWorld_RemoveObjects(obj, true, 0);
-                uint8_t v6 = 0;
-                Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor>(&a->animGraphHolder, &v6);
+                uint8_t removeRagdollFunc = 0;
+                Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor>(&a->animGraphHolder, &removeRagdollFunc);
             }
             if (extra) {
                 bhkWorld_AddObjects(a->pParentCell->GetHavokWorld(), extra, true, false, 0, true, 0);
@@ -613,8 +613,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     Actor_UpdateCombatData(a);
     Actor_UpdateDismemberedLimbVel(a);
     if (a->pCurrentProcess && !Actor_IsOnMount(a)) {
-        uint32_t k = (a->actorState.uiState2 >> 18) & 3;
-        if (k != 1 && k != 3 && State(a) != 0 && AIProcess_GetOccupiedFurnitureMarkerID(a->pCurrentProcess) == 0xffffffffu)
+        uint32_t updateRagdollInWorldCacheFunc = (a->actorState.uiState2 >> 18) & 3;
+        if (updateRagdollInWorldCacheFunc != 1 && updateRagdollInWorldCacheFunc != 3 && State(a) != 0 && AIProcess_GetOccupiedFurnitureMarkerID(a->pCurrentProcess) == 0xffffffffu)
             Actor_StopInteractingQuick(a, true, true, true);
     }
     void** it = a->pMagicCastersA;

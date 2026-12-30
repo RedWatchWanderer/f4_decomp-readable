@@ -4043,9 +4043,9 @@ struct Args { Color color; Viewport vp; int32_t pad; };
 extern "C" void Scaleform_Render_HAL_applyBlendMode_BlendMode(void* hal, int mode, bool a, bool b);
 
 // src: PC_PDB_2019 0x1423fa250
-void Scaleform_Render_DICommand_Clear_ExecuteHW(char* thisPtr, void* contextPtr)
+void Scaleform_Render_DICommand_Clear_ExecuteHW(char* thisPtr, void* context)
 {
-    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)contextPtr)[1], 16, true, true);
+    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], 16, true, true);
 
     void* obj = *(void**)(thisPtr + 8);
     void** vt = *(void***)obj;
@@ -4057,9 +4057,9 @@ void Scaleform_Render_DICommand_Clear_ExecuteHW(char* thisPtr, void* contextPtr)
     int32_t rect[4] = { 0, 0, (int32_t)wf, (int32_t)hf };
     args.color.value = *(uint32_t*)(thisPtr + 0x10);
 
-    void** hvt = *(void***)((void**)contextPtr)[1];
-    ((void (*)(void*, int32_t*, Color*, int))hvt[18])(((void**)contextPtr)[1], rect, &args.color, 0);
-    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)contextPtr)[1], 0, false, false);
+    void** hvt = *(void***)((void**)context)[1];
+    ((void (*)(void*, int32_t*, Color*, int))hvt[18])(((void**)context)[1], rect, &args.color, 0);
+    Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], 0, false, false);
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteHW
 

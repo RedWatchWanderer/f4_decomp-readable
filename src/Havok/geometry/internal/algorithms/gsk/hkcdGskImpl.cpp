@@ -430,19 +430,19 @@ namespace hkcdWingedEdge
     };
 }
 
-void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl(hkcdConvexPenetrationUtil* object, const hkVector4f& point,
-                   hkcdWingedEdge::Vertex* vertex)
+void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl(hkcdConvexPenetrationUtil* object, const hkVector4f& direction,
+                   hkcdWingedEdge::Vertex* result)
 {
-    hkVector4f firstPoint;
-    hkVector4f secondPoint;
-    object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, point, object->m_shapeB_m_storage,
-                                   object, &vertex->unknown010, &secondPoint,
-                                   &firstPoint);
-    vertex->unknown000.unknown000 = _mm_sub_ps(vertex->unknown010.unknown000,
-                                               firstPoint.unknown000);
-    vertex->unknown020.unknown000 = _mm_shuffle_ps(
-        firstPoint.unknown000,
-        _mm_unpackhi_ps(firstPoint.unknown000, secondPoint.unknown000),
+    hkVector4f pBinA;
+    hkVector4f pointBinB;
+    object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, direction, object->m_shapeB_m_storage,
+                                   object, &result->unknown010, &pointBinB,
+                                   &pBinA);
+    result->unknown000.unknown000 = _mm_sub_ps(result->unknown010.unknown000,
+                                               pBinA.unknown000);
+    result->unknown020.unknown000 = _mm_shuffle_ps(
+        pBinA.unknown000,
+        _mm_unpackhi_ps(pBinA.unknown000, pointBinB.unknown000),
         0xc4);
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl
@@ -527,23 +527,23 @@ void hkcdTriangleUtil::calcBarycentricCoordinatesNonDegenerate(hkVector4fParamet
     vPB.setSub(vB, vP);
     vPC.setSub(vC, vP);
 
-    hkVector4f nPC, nPA, nPB;
-    hkVector4UtilImpl<hkFloat32>::cross_3vs1(vPC, vPA, vPB, vN, nPC, nPA, nPB);
+    hkVector4f nPBC, nPCA, nPAB;
+    hkVector4UtilImpl<hkFloat32>::cross_3vs1(vPC, vPA, vPB, vN, nPBC, nPCA, nPAB);
 
-    hkVector4f bary;
-    hkVector4UtilImpl<hkFloat32>::dot3_3vs3(nPC, vPB, nPA, vPC, nPB, vPA, bary);
+    hkVector4f vDots;
+    hkVector4UtilImpl<hkFloat32>::dot3_3vs3(nPBC, vPB, nPCA, vPC, nPAB, vPA, vDots);
 
     hkVector4f barySum;
     {
-        const __m128 s0 = _mm_shuffle_ps(bary.m_quad, bary.m_quad, 0x00);
-        const __m128 s2 = _mm_shuffle_ps(bary.m_quad, bary.m_quad, 0xaa);
-        const __m128 s1 = _mm_shuffle_ps(bary.m_quad, bary.m_quad, 0x55);
+        const __m128 s0 = _mm_shuffle_ps(vDots.m_quad, vDots.m_quad, 0x00);
+        const __m128 s2 = _mm_shuffle_ps(vDots.m_quad, vDots.m_quad, 0xaa);
+        const __m128 s1 = _mm_shuffle_ps(vDots.m_quad, vDots.m_quad, 0x55);
         barySum.m_quad = _mm_add_ps(_mm_add_ps(s1, s0), s2);
     }
 
     hkVector4f baryInvSum;
     baryInvSum.setReciprocal<HK_ACC_MID, HK_DIV_SET_ZERO>(barySum);
-    result.setMul(bary, baryInvSum);
+    result.setMul(vDots, baryInvSum);
 }
 }   // namespace ns_hkcdTriangleUtil_calcBarycentricCoordinatesNonDegenerate
 #pragma pop_macro("hkSse_floatTwo")
@@ -833,30 +833,30 @@ protected:
 };
 
 void hkcdConvexPenetrationUtil::case1To2() {
-    const hkVector4f& dir0 = p98->pos;
-    hkcdWingedEdge::Vertex v1;
-    getPointForSimplex(dir0, &v1);
-    __m128 d1 = _mm_sub_ps(v1.pos.m_quad, p98->pos.m_quad);
-    __m128 d1sq = _mm_mul_ps(d1, d1);
+    const hkVector4f& sameSideOfOriginToFirstPoint = p98->pos;
+    hkcdWingedEdge::Vertex pPos;
+    getPointForSimplex(sameSideOfOriginToFirstPoint, &pPos);
+    __m128 distanceVectorPos = _mm_sub_ps(pPos.pos.m_quad, p98->pos.m_quad);
+    __m128 d1sq = _mm_mul_ps(distanceVectorPos, distanceVectorPos);
 
-    hkVector4f neg;
-    neg.m_quad = _mm_xor_ps(_mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0)), dir0.m_quad);
+    hkVector4f oppositeSideOfOriginToFirstPoint;
+    oppositeSideOfOriginToFirstPoint.m_quad = _mm_xor_ps(_mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0)), sameSideOfOriginToFirstPoint.m_quad);
 
-    hkcdWingedEdge::Vertex v2;
-    getPointForSimplex(neg, &v2);
-    __m128 d2 = _mm_sub_ps(v2.pos.m_quad, p98->pos.m_quad);
-    __m128 d2sq = _mm_mul_ps(d2, d2);
+    hkcdWingedEdge::Vertex pNeg;
+    getPointForSimplex(oppositeSideOfOriginToFirstPoint, &pNeg);
+    __m128 distanceVectorNeg = _mm_sub_ps(pNeg.pos.m_quad, p98->pos.m_quad);
+    __m128 d2sq = _mm_mul_ps(distanceVectorNeg, distanceVectorNeg);
 
     __m128 len1 = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(d1sq, d1sq, 0x55), _mm_shuffle_ps(d1sq, d1sq, 0x00)), _mm_shuffle_ps(d1sq, d1sq, 0xaa));
     __m128 len2 = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(d2sq, d2sq, 0x55), _mm_shuffle_ps(d2sq, d2sq, 0x00)), _mm_shuffle_ps(d2sq, d2sq, 0xaa));
     if (!_mm_ucomilt_ss(len1, len2)) {
-        p98->out10 = v1.pos;
-        p88->out10 = v1.q10;
-        p90->out10 = v1.q20;
+        p98->out10 = pPos.pos;
+        p88->out10 = pPos.q10;
+        p90->out10 = pPos.q20;
     } else {
-        p98->out10 = v2.pos;
-        p88->out10 = v2.q10;
-        p90->out10 = v2.q20;
+        p98->out10 = pNeg.pos;
+        p88->out10 = pNeg.q10;
+        p90->out10 = pNeg.q20;
     }
     m_numVertices = 2;
 }
@@ -906,29 +906,29 @@ private:
 // src: PC_PDB_2019 0x1418008e0
 void hkcdConvexPenetrationUtil::case2To3()
 {
-    hkVector4f edge;
-    edge.setSub(m_simplex[0], m_simplex[1]);
+    hkVector4f segmentVector;
+    segmentVector.setSub(m_simplex[0], m_simplex[1]);
 
-    hkVector4f perpendicular;
-    hkVector4fUtil::calculatePerpendicularVector(edge, perpendicular);
-    hkVector4f cross;
-    cross.setCross(edge, perpendicular);
-    perpendicular.normalize<3>();
-    cross.normalize<3>();
+    hkVector4f segmentNormal;
+    hkVector4fUtil::calculatePerpendicularVector(segmentVector, segmentNormal);
+    hkVector4f rightAngleSegmentNormal;
+    rightAngleSegmentNormal.setCross(segmentVector, segmentNormal);
+    segmentNormal.normalize<3>();
+    rightAngleSegmentNormal.normalize<3>();
 
-    hkcdWingedEdge::Vertex perpendicularVertex;
-    hkcdWingedEdge::Vertex crossVertex;
-    const hkSimdFloat32 perpendicularProjection = findBestProjection(perpendicular, m_simplex[0], perpendicularVertex);
-    const hkSimdFloat32 crossProjection = findBestProjection(cross, m_simplex[0], crossVertex);
+    hkcdWingedEdge::Vertex resultA;
+    hkcdWingedEdge::Vertex resultB;
+    const hkSimdFloat32 distA = findBestProjection(segmentNormal, m_simplex[0], resultA);
+    const hkSimdFloat32 distB = findBestProjection(rightAngleSegmentNormal, m_simplex[0], resultB);
 
-    if (crossProjection.isLess(perpendicularProjection)) {
-        m_simplex[2] = perpendicularVertex.m_position;
-        m_supportA[2] = perpendicularVertex.m_supportA;
-        m_supportB[2] = perpendicularVertex.m_supportB;
+    if (distB.isLess(distA)) {
+        m_simplex[2] = resultA.m_position;
+        m_supportA[2] = resultA.m_supportA;
+        m_supportB[2] = resultA.m_supportB;
     } else {
-        m_simplex[2] = crossVertex.m_position;
-        m_supportA[2] = crossVertex.m_supportA;
-        m_supportB[2] = crossVertex.m_supportB;
+        m_simplex[2] = resultB.m_position;
+        m_supportA[2] = resultB.m_supportA;
+        m_supportB[2] = resultB.m_supportB;
     }
     m_numVertices = 3;
 }
@@ -1189,16 +1189,16 @@ struct GetClosestPointOutput {
 
 // src: PC_PDB_2019 0x141801270
 void hkcdCvxCvxDistByHeuristicSampling(const hkcdGskBase::ShapeInterface* shapeInterface,
-                                     const void* shapeA, const void* shapeB, const hkTransformf& bToA,
-                                     hkcdVertex* closestA, hkcdVertex* closestB,
+                                     const void* shapeA, const void* shapeB, const hkTransformf& btoa,
+                                     hkcdVertex* pointAinAOut, hkcdVertex* pointBinBOut,
                                      hkcdGsk::GetClosestPointOutput& output)
 {
-    hkVector4f direction0 = hkVector4f::getConstant<HK_QUADREAL_1000>();
-    hkVector4f direction1 = hkVector4f::getConstant<HK_QUADREAL_0100>();
-    hkVector4f direction2 = hkVector4f::getConstant<HK_QUADREAL_0010>();
-    hkVector4f direction3 = hkVector4f::getConstant<HK_QUADREAL_MINUS1>();
-    direction3.normalize<3, HK_ACC_12_BIT, HK_SQRT_IGNORE>();
-    hkSimdFloat32 step = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
+    hkVector4f dir0 = hkVector4f::getConstant<HK_QUADREAL_1000>();
+    hkVector4f dir1 = hkVector4f::getConstant<HK_QUADREAL_0100>();
+    hkVector4f dir2 = hkVector4f::getConstant<HK_QUADREAL_0010>();
+    hkVector4f dir3 = hkVector4f::getConstant<HK_QUADREAL_MINUS1>();
+    dir3.normalize<3, HK_ACC_12_BIT, HK_SQRT_IGNORE>();
+    hkSimdFloat32 angle = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
     hkVector4f bestDirection = hkVector4f::getConstant<HK_QUADREAL_MINUS_MAX>();
     hkcdVertex bestA, bestB;
     bestA.setZero();
@@ -1206,26 +1206,26 @@ void hkcdCvxCvxDistByHeuristicSampling(const hkcdGskBase::ShapeInterface* shapeI
 
     const __m128 directionSignBits = _mm_castsi128_ps(_mm_shuffle_epi32(
         _mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), _MM_SHUFFLE(0, 0, 0, 0)));
-    for (int refinement = 0;; ++refinement) {
+    for (int k = 0;; ++k) {
         for (int sample = 0; sample < 4; ++sample) {
             hkVector4f supportDirection;
-            supportDirection.m_quad = _mm_xor_ps(directionSignBits, direction0.m_quad);
+            supportDirection.m_quad = _mm_xor_ps(directionSignBits, dir0.m_quad);
             hkcdVertex supportA, supportBInA, supportB;
-            shapeInterface->getSupportingVertices(shapeA, supportDirection, shapeB, bToA,
+            shapeInterface->getSupportingVertices(shapeA, supportDirection, shapeB, btoa,
                                                   &supportA, &supportB, &supportBInA);
             hkVector4f separation;
             separation.setSub(supportA, supportBInA);
-            const hkSimdFloat32 distance = separation.dot<3>(direction0);
+            const hkSimdFloat32 distance = separation.dot<3>(dir0);
             if (distance > bestDirection.getComponent<3>()) {
                 bestB = supportB;
-                bestDirection.setXYZ_W(direction0, distance);
+                bestDirection.setXYZ_W(dir0, distance);
                 bestA = supportA;
             }
-            direction0 = direction1;
-            direction1 = direction2;
-            direction2 = direction3;
+            dir0 = dir1;
+            dir1 = dir2;
+            dir2 = dir3;
         }
-        if (refinement >= 20) {
+        if (k >= 20) {
             break;
         }
 
@@ -1241,27 +1241,27 @@ void hkcdCvxCvxDistByHeuristicSampling(const hkcdGskBase::ShapeInterface* shapeI
         const __m128 xSignBit = _mm_castsi128_ps(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1));
         inXZ.m_quad = _mm_xor_ps(xSignBit, inXZ.m_quad);
         inXY.m_quad = _mm_xor_ps(xSignBit, inXY.m_quad);
-        hkVector4f tangent;
-        tangent.setSelect(useXZ, inXZ, inXY);
-        tangent.normalize<3>();
-        hkVector4f bitangent;
-        bitangent.setCross(bestDirection, tangent);
-        tangent.mul(step);
-        bitangent.mul(step);
-        direction0.setAdd(tangent, bestDirection);
-        direction1.setSub(bestDirection, tangent);
-        direction2.setAdd(bitangent, bestDirection);
-        direction3.setSub(bestDirection, bitangent);
-        const hkSimdFloat32 inverseLength = direction0.lengthInverse<3>();
-        step.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
-        direction0.mul(inverseLength);
-        direction1.mul(inverseLength);
-        direction2.mul(inverseLength);
-        direction3.mul(inverseLength);
+        hkVector4f orthonormal0;
+        orthonormal0.setSelect(useXZ, inXZ, inXY);
+        orthonormal0.normalize<3>();
+        hkVector4f orthonormal1;
+        orthonormal1.setCross(bestDirection, orthonormal0);
+        orthonormal0.mul(angle);
+        orthonormal1.mul(angle);
+        dir0.setAdd(orthonormal0, bestDirection);
+        dir1.setSub(bestDirection, orthonormal0);
+        dir2.setAdd(orthonormal1, bestDirection);
+        dir3.setSub(bestDirection, orthonormal1);
+        const hkSimdFloat32 normalizeInv = dir0.lengthInverse<3>();
+        angle.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
+        dir0.mul(normalizeInv);
+        dir1.mul(normalizeInv);
+        dir2.mul(normalizeInv);
+        dir3.mul(normalizeInv);
     }
 
-    *closestA = bestA;
-    *closestB = bestB;
+    *pointAinAOut = bestA;
+    *pointBinBOut = bestB;
     output.m_normal = bestDirection;
     output.m_position = bestA;
     output.m_distance = bestDirection.getComponent<3>();
@@ -1427,11 +1427,11 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 		currentT->m_edge[2].m_triangle = currentT;
 		currentT->m_edge[2].m_next = &currentT->m_edge[0];
 
-		Vertex* vertex = currentEdge->m_next->m_vertex;
-		Vertex* vertex2 = currentEdge->m_vertex;
+		Vertex* v1 = currentEdge->m_next->m_vertex;
+		Vertex* v2 = currentEdge->m_vertex;
 		Vertex* v3 = v;
-		currentT->m_edge[0].m_vertex = vertex;
-		currentT->m_edge[1].m_vertex = vertex2;
+		currentT->m_edge[0].m_vertex = v1;
+		currentT->m_edge[1].m_vertex = v2;
 		currentT->m_edge[2].m_vertex = v3;
 
 		currentEdge->m_neighbour = &currentT->m_edge[0];
@@ -1439,7 +1439,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 		nextT->m_edge[1].m_neighbour = &currentT->m_edge[2];
 		currentT->m_edge[2].m_neighbour = &nextT->m_edge[1];
 
-		if (!calculateTriangleDataWithCheck(currentT, vertex->m_position, vertex2->m_position, v3->m_position))
+		if (!calculateTriangleDataWithCheck(currentT, v1->m_position, v2->m_position, v3->m_position))
 		{
 			return WINGED_EDGE_FAILED;
 		}

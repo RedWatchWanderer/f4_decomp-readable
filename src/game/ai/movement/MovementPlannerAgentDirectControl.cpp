@@ -73,10 +73,10 @@ public:
 
 extern unsigned char IMovementQueryState_TypeString[];
 
-void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAgentDirectControl* holder, IMovementControllerRegisterInterface& listener)
+void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAgentDirectControl* holder, IMovementControllerRegisterInterface& arRegisterInterface)
 {
-    holder->pRegisterInterface = &listener;
-    listener.RegisterInterface(IMovementQueryState_TypeString, &holder->unknown020);
+    holder->pRegisterInterface = &arRegisterInterface;
+    arRegisterInterface.RegisterInterface(IMovementQueryState_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_RegisterWithController
 
@@ -268,10 +268,10 @@ private:
 };
 
 // src: reasoned point update protected by the embedded write lock.
-void SetLockedPoint(void *object, const NiPoint3 &point) {
+void SetLockedPoint(void *object, const NiPoint3 &arTargetDirection) {
   uint8_t *data = static_cast<uint8_t *>(object);
   ScopedWriteLock guard(reinterpret_cast<BSReadWriteLock *>(data + 0x30));
-  *reinterpret_cast<NiPoint3 *>(data + 0x40) = point;
+  *reinterpret_cast<NiPoint3 *>(data + 0x40) = arTargetDirection;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetDirection
 
@@ -305,11 +305,11 @@ struct MovementPlannerAgentDirectControl
     void SetTargetSpeed(float value);
 };
 
-void MovementPlannerAgentDirectControl::SetTargetSpeed(float value)
+void MovementPlannerAgentDirectControl::SetTargetSpeed(float afTargetSpeedMult)
 {
     ScopedWriteLock lock((void*)&Lock);
 
-    TargetVector_fSpeed = value;
+    TargetVector_fSpeed = afTargetSpeedMult;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetSpeed
 
@@ -620,14 +620,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_ctor
@@ -990,9 +990,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>* creator, MovementAgent* object)
+void Destroy(BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>* creator, MovementAgent* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentDirectControl
 
@@ -1018,13 +1018,13 @@ struct MovementVector
     void SetEulerAnglesAndSpeed(const NiPoint3& apArg1, float afArg2);
 };
 
-void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& apArg1, float afArg2)
+void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float afSpeed)
 {
-	u0 = apArg1.u0;
-	u4 = apArg1.u4;
-	unsigned int v0 = apArg1.z;
+	u0 = arEulerAngles.u0;
+	u4 = arEulerAngles.u4;
+	unsigned int v0 = arEulerAngles.z;
 	EulerAngles_z = v0;
-	fSpeed = afArg2;
+	fSpeed = afSpeed;
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed
 

@@ -25,10 +25,10 @@ namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingPolicy_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathingPolicy_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call
@@ -70,10 +70,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatPathingPolicy_lambda_50e2a419_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPathingPolicy_lambda_50e2a419_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -100,10 +100,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatPathingPolicy_lambda_c5a75d2a_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPathingPolicy_lambda_c5a75d2a_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -117,13 +117,13 @@ typedef bool (*CombatPathingPolicy_lambda_9decd87b_operator_call_Test)(unsigned 
 
 extern CombatPathingPolicy_lambda_9decd87b_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, unsigned char* item)
+int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, unsigned char* arShape)
 {
-    if (item[3] & 0x80)
+    if (arShape[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[item[2]][other[2]](item, other);
-        if (result != (unsigned char)(item[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
+        if (result != (unsigned char)(arShape[3] & 1))
             return 0;
     }
     return 1;
@@ -210,10 +210,10 @@ struct CombatPathingGoalPolicyStandard
     uint8_t              data[8]; // 0x08
 };
 
-void CombatPathingGoalPolicyStandard::CombatPathingGoalPolicyStandard_Setup(CombatNavmeshSearch* o)
+void CombatPathingGoalPolicyStandard::CombatPathingGoalPolicyStandard_Setup(CombatNavmeshSearch* apSearch)
 {
-    pSearch = o;
-    BSPathingLocation_GetFastNavMeshTriLocation(&o->pBuilder->part, data);
+    pSearch = apSearch;
+    BSPathingLocation_GetFastNavMeshTriLocation(&apSearch->pBuilder->part, data);
 }
 }   // namespace ns_CombatPathingGoalPolicyStandard_Setup
 
@@ -406,10 +406,10 @@ struct CombatPathingSearchPolicyStandard
 };
 
 // Captures the source, its data and the data's flags.
-void CombatPathingSearchPolicyStandard::CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(CombatNavmeshSearch* s)
+void CombatPathingSearchPolicyStandard::CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(CombatNavmeshSearch* apSearch)
 {
-    pSearch = s;
-    data = s->data;
+    pSearch = apSearch;
+    data = apSearch->data;
     valid = BSPathingRequest_GetLargeCreature(data);
     flag0 = data->flag0;
     flag1 = data->flag1;
@@ -656,10 +656,10 @@ namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call
@@ -683,9 +683,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl(void* item)
+bool CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl

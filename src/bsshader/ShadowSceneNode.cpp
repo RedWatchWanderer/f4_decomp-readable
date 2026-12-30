@@ -85,11 +85,11 @@ extern unsigned char BSShaderManager_St_cSceneGraph;
 extern unsigned __int64 BSShaderManager_spCamera;
 void BSCullingProcess_ClearSharedMap(BSCullingProcess*);
 
-void ShadowSceneNode::PreOnVisible(BSCullingProcess& apArg1)
+void ShadowSceneNode::PreOnVisible(BSCullingProcess& arCuller)
 {
-	BSCullingProcess_ClearSharedMap(&apArg1);
+	BSCullingProcess_ClearSharedMap(&arCuller);
 	unsigned char u2242 = cSceneGraphIndex;
-	unsigned __int64 u182 = apArg1.m_pkCamera;
+	unsigned __int64 u182 = arCuller.m_pkCamera;
 	BSShaderManager_St_cSceneGraph = (unsigned char)u2242;
 	BSShaderManager_spCamera = u182;
 }
@@ -285,9 +285,9 @@ struct ShadowSceneNode {
     long lockFlag;
 };
 
-void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* item)
+void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* apDecal)
 {
-    if (item == 0)
+    if (apDecal == 0)
         return;
 
     long* lock = &this->lockFlag;
@@ -310,8 +310,8 @@ void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* item)
     if (index != 0xFFFFFFFF) {
         BSDeferredDecal::BSDFDecal** slot = reinterpret_cast<BSDeferredDecal::BSDFDecal**>(array.allocator.data) + index;
         if (slot != 0) {
-            *slot = item;
-            _InterlockedIncrement(&item->refCount);
+            *slot = apDecal;
+            _InterlockedIncrement(&apDecal->refCount);
         }
     }
 
@@ -363,7 +363,7 @@ static inline uint32_t Find(const DecalArray* decals, BSDFDecal* decal)
 }
 
 // src: PC_PDB_2019 0x14280fb60
-void ShadowSceneNode::RemoveDecal(BSDFDecal* decal)
+void ShadowSceneNode::RemoveDecal(BSDFDecal* apDecal)
 {
     BSNonReentrantSpinLock* lock = &DecalListLock;
     uint32_t spinCount = 0;
@@ -382,7 +382,7 @@ void ShadowSceneNode::RemoveDecal(BSDFDecal* decal)
     _mm_mfence();
 
     DecalArray* array = &DecalList;
-    uint32_t found = Find(array, decal);
+    uint32_t found = Find(array, apDecal);
     if (found < DecalList.size)
         BSTArray_Remove_BSDeferredDecal(array, found, 1);
 
@@ -490,8 +490,8 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float
 		if (!light)
 			continue;
 		AddLight(light, true);
-		NiUpdateData updateData;
-		light->Update(updateData);
+		NiUpdateData UpdateData;
+		light->Update(UpdateData);
 		bool isKind = light->GetRTTI()->IsKindOf(&NiPointLight_ms_RTTI);
 		NiLight* pointLight = isKind ? light : 0;
 		if (pointLight) {
@@ -567,11 +567,11 @@ inline int ForEach(ItemArray& arr, F& visitor)
     return result;
 }
 
-void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(NiLight* key)
+void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(NiLight* apLight)
 {
-    if (!key || !bAllowLightRemoveQueues)
+    if (!apLight || !bAllowLightRemoveQueues)
         return;
-    Remove visitor = { this, key };
+    Remove visitor = { this, apLight };
     if (ForEach(lLightList, visitor) == 1 && ForEach(lShadowLightList, visitor) == 1)
         ForEach(lAmbientLightList, visitor);
 }
@@ -845,14 +845,14 @@ uint32_t BSShaderPropertyLightData_GetNumberofLights(void* list);
 void BSShaderPropertyLightData_RemoveFromLights(void* list, BSFadeNode* object);
 
 // True when the object's count exceeds the list's (BSShaderPropertyLightData_GetNumberofLights); then updates the list (BSShaderPropertyLightData_RemoveFromLights).
-bool ShadowSceneNode_RemoveLightsFromObject(ShadowSceneNode* self, BSFadeNode* object)
+bool ShadowSceneNode_RemoveLightsFromObject(ShadowSceneNode* self, BSFadeNode* apFadeNode)
 {
-    uint32_t count = object->m_uiRefCount;
+    uint32_t count = apFadeNode->m_uiRefCount;
     bool more = true;
-    if (count <= BSShaderPropertyLightData_GetNumberofLights(object->list)) {
+    if (count <= BSShaderPropertyLightData_GetNumberofLights(apFadeNode->list)) {
         more = false;
     }
-    BSShaderPropertyLightData_RemoveFromLights(object->list, object);
+    BSShaderPropertyLightData_RemoveFromLights(apFadeNode->list, apFadeNode);
     return more;
 }
 }   // namespace ns_ShadowSceneNode_RemoveLightsFromObject
@@ -1057,7 +1057,7 @@ extern unsigned BSDFTiledLighting_uiNumLights[], BSDFTiledLighting_uiBuffer;
 extern void ShadowSceneNode_AddQueuedLight(RenderPass *, SceneItem *);
 extern void ShadowSceneNode_RemoveQueuedLight(RenderPass *, SceneItemPtr &);
 extern unsigned ShadowSceneNode_UpdateLightList(RenderPass *, SceneItems &, RenderView *);
-void ShadowSceneNode_ProcessAllQueuedLights(RenderView *view) {
+void ShadowSceneNode_ProcessAllQueuedLights(RenderView *apCullingProcess) {
   BSDFTiledLighting_uiNumLights[BSDFTiledLighting_uiBuffer] = 0;
   for (unsigned n = 0; n < 5; ++n) {
     RenderPass *pass = BSShaderManager_St[n];
@@ -1086,9 +1086,9 @@ void ShadowSceneNode_ProcessAllQueuedLights(RenderView *view) {
     pass->removed.clearStorage();
     pass->changed = true;
     if (!pass->skipUpdate) {
-      pass->counts[0] = ShadowSceneNode_UpdateLightList(pass, pass->active[0], view);
-      pass->counts[1] = ShadowSceneNode_UpdateLightList(pass, pass->active[1], view);
-      pass->counts[2] = ShadowSceneNode_UpdateLightList(pass, pass->active[2], view);
+      pass->counts[0] = ShadowSceneNode_UpdateLightList(pass, pass->active[0], apCullingProcess);
+      pass->counts[1] = ShadowSceneNode_UpdateLightList(pass, pass->active[1], apCullingProcess);
+      pass->counts[2] = ShadowSceneNode_UpdateLightList(pass, pass->active[2], apCullingProcess);
     }
     unlockScene(pass->lock);
   }
@@ -1261,24 +1261,24 @@ extern "C" void BSLight_RemoveAllObjects(BSLight* self);
 extern "C" void ShadowSceneNode_UpdateQueuedLight(void* owner, BSLight* self);
 
 // Refreshes the effect's lighting from its settings.  src: reasoned name
-void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* self)
+void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* apSSLight)
 {
-    if (!self->bPointLight)
+    if (!apSSLight->bPointLight)
         return;
-    if (!self->bDynamicLight)
+    if (!apSSLight->bDynamicLight)
         return;
 
-    NiLight* settings = self->spLight;
+    NiLight* settings = apSSLight->spLight;
     if ((settings->shadowFlag & 1) != 0) {
-        BSLight_RemoveAllObjects(self);
+        BSLight_RemoveAllObjects(apSSLight);
         return;
     }
 
-    if (self->usFrustumCull == 0xff)
+    if (apSSLight->usFrustumCull == 0xff)
         return;
 
-    self->lightDirection = NiPoint3A(settings->lightDirection);
-    ShadowSceneNode_UpdateQueuedLight(owner, self);
+    apSSLight->lightDirection = NiPoint3A(settings->lightDirection);
+    ShadowSceneNode_UpdateQueuedLight(owner, apSSLight);
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight
 
@@ -1320,10 +1320,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x142810d50
-bool ShadowSceneNode::UpdateQueuedObjectLightingStart(NiAVObject* object, ShadowSceneNode* scene, bool update, bool queue)
+bool ShadowSceneNode::UpdateQueuedObjectLightingStart(NiAVObject* apObject, ShadowSceneNode* apSceneNode, bool abActiveLightsOnly, bool abSingleLightList)
 {
-    if (object)
-        return UpdateQueuedObjectLightingStart(object->GetFadeNode(), scene, true, update, queue, false);
+    if (apObject)
+        return UpdateQueuedObjectLightingStart(apObject->GetFadeNode(), apSceneNode, true, abActiveLightsOnly, abSingleLightList, false);
     return true;
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingStart_NiAVObject
@@ -1569,7 +1569,7 @@ struct ShadowSceneNode  // src: reasoned name for the owner of the light array
 };
 
 // src: reasoned as a lookup by the underlying light pointer
-BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(NiLight* light) const
+BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(NiLight* apLight) const
 {
     BSLight** end = nullptr;
     BSLight** current = nullptr;
@@ -1582,7 +1582,7 @@ BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(NiLight* light) const
 
     while (current != end) {
         BSLight* entry = *current;
-        if (entry && entry->spLight == light) {
+        if (entry && entry->spLight == apLight) {
             return entry;
         }
         ++current;
@@ -1646,9 +1646,9 @@ struct ShadowSceneNode {
     void* ShadowSceneNode_GetLight_uint(uint32_t a_index);
 };
 
-void* ShadowSceneNode::ShadowSceneNode_GetLight_uint(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetLight_uint(uint32_t auiIndex)
 {
-    return lLightList_pBuffer[a_index];
+    return lLightList_pBuffer[auiIndex];
 }
 }   // namespace ns_ShadowSceneNode_GetLight_uint
 
@@ -1709,9 +1709,9 @@ struct ShadowSceneNode {
     void* ShadowSceneNode_GetShadowLight(uint32_t a_index);
 };
 
-void* ShadowSceneNode::ShadowSceneNode_GetShadowLight(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetShadowLight(uint32_t auiIndex)
 {
-    return lShadowLightList_pBuffer[a_index];
+    return lShadowLightList_pBuffer[auiIndex];
 }
 }   // namespace ns_ShadowSceneNode_GetShadowLight
 
@@ -1775,9 +1775,9 @@ struct ShadowSceneNode {
     void* ShadowSceneNode_GetAmbientLight(uint32_t a_index);
 };
 
-void* ShadowSceneNode::ShadowSceneNode_GetAmbientLight(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetAmbientLight(uint32_t auiIndex)
 {
-    return lAmbientLightList_pBuffer[a_index];
+    return lAmbientLightList_pBuffer[auiIndex];
 }
 }   // namespace ns_ShadowSceneNode_GetAmbientLight
 
@@ -1841,14 +1841,14 @@ struct ShadowSceneNode {
 };
 
 // Sets count slots from first to the item, marking the items they held (other than it) unassigned (0xff).
-void ShadowSceneNode::SetShadowAccumFlag(BSShadowLight* item, uint32_t first, uint32_t count)
+void ShadowSceneNode::SetShadowAccumFlag(BSShadowLight* apLight, uint32_t auiIndex, uint32_t auiCount)
 {
-    for (uint32_t i = first; i < first + count; ++i) {
+    for (uint32_t i = auiIndex; i < auiIndex + auiCount; ++i) {
         BSShadowLight* old = lShadowLightAccum_pBuffer[i];
-        if (old && old != item) {
+        if (old && old != apLight) {
             old->uiMaskIndex = 0xFF;
         }
-        lShadowLightAccum_pBuffer[i] = item;
+        lShadowLightAccum_pBuffer[i] = apLight;
     }
 }
 }   // namespace ns_ShadowSceneNode_SetShadowAccumFlag
@@ -1936,9 +1936,9 @@ struct ShadowSceneNode {
     void* ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index);
 };
 
-void* ShadowSceneNode::ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t auiAccumIndex)
 {
-    return lShadowLightAccum_pBuffer[a_index];
+    return lShadowLightAccum_pBuffer[auiAccumIndex];
 }
 }   // namespace ns_ShadowSceneNode_GetShadowLightForAccumIndex
 
@@ -2839,24 +2839,24 @@ extern bool bComputeShaderDeferredTiledLighting_uValue_str;
 
 extern void DrawWorld_SetDoTiledLighting(bool);
 
-unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *view) {
-  unsigned result = 0;
-  bool enabled;
-  Vector4 translation;
-  RenderMatrix matrix;
-  if (view) {
-    _mm_store_ps(&translation.x, _mm_load_ps(&view->transform->translation.x));
-    const Vector4 *source = view->transform->basis;
-    matrix.fromAxes(Axis3(source[0].x, source[0].y, source[0].z),
+unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *apCullingProcess) {
+  unsigned uivisible = 0;
+  bool baddtiled;
+  Vector4 kposadjust;
+  RenderMatrix viewmatrix;
+  if (apCullingProcess) {
+    _mm_store_ps(&kposadjust.x, _mm_load_ps(&apCullingProcess->transform->translation.x));
+    const Vector4 *source = apCullingProcess->transform->basis;
+    viewmatrix.fromAxes(Axis3(source[0].x, source[0].y, source[0].z),
                     Axis3(source[1].x, source[1].y, source[1].z),
                     Axis3(source[2].x, source[2].y, source[2].z));
   }
   unsigned threshold = iTiledLightingMinLights_uValue_str;
   bool primary = &items == &lLightList && !cSceneGraphIndex;
-  enabled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= threshold && primary;
-  unsigned processed = 0, minimum = 625;
-  RenderContext context = {this,       &view,    &result,      &enabled,
-                           &processed, &minimum, &translation, matrix.rows};
+  baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= threshold && primary;
+  unsigned uicurlights = 0, uimaxlights = 625;
+  RenderContext context = {this,       &apCullingProcess,    &uivisible,      &baddtiled,
+                           &uicurlights, &uimaxlights, &kposadjust, viewmatrix.rows};
   ItemIterator it(!items.count.size ? 0 : items.data());
   int status = 1;
   for (; it != ItemIterator(items, items.count.size) && status == 1;) {
@@ -2871,8 +2871,8 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
     }
   }
   if (primary)
-    DrawWorld_SetDoTiledLighting(enabled && processed >= threshold);
-  return result;
+    DrawWorld_SetDoTiledLighting(baddtiled && uicurlights >= threshold);
+  return uivisible;
 }
 }   // namespace ns_ShadowSceneNode_UpdateLightList
 
@@ -3097,9 +3097,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ShadowSceneNode_lambda_59a0ba7f_operator_call(HandleOwner* owner, void** handle)
+bool ShadowSceneNode_lambda_59a0ba7f_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -3114,9 +3114,9 @@ namespace ns_ShadowSceneNode_lambda_79393ea8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ShadowSceneNode_lambda_79393ea8_operator_call(void*, void** handle)
+bool ShadowSceneNode_lambda_79393ea8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ShadowSceneNode_lambda_79393ea8_operator_call
@@ -3126,9 +3126,9 @@ namespace ns_ShadowSceneNode_lambda_79393ea8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ShadowSceneNode_lambda_79393ea8_helper_func_cdecl(void* apArg)
+bool ShadowSceneNode_lambda_79393ea8_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_ShadowSceneNode_lambda_79393ea8_helper_func_cdecl
@@ -3196,12 +3196,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArray* array, BSLight* item)
+unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArray* array, BSLight* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -3230,12 +3230,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, BSPortalSharedNode* item)
+unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, BSPortalSharedNode* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -3267,12 +3267,12 @@ extern "C" void BSLight_AddFadeNode(void* first, void* second);
 
 // Resolves a combined check: only when both gates pass is the accept path taken.
 // src: reasoned name from the call graph in the executable
-void PassesCombinedCheck(void* first, void* second) {
+void PassesCombinedCheck(void* apLight, void* apFadeNode) {
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive()) {
-        BSDynamicObjectQueryManager_AddFadeNodeToLight(first, second);
+        BSDynamicObjectQueryManager_AddFadeNodeToLight(apLight, apFadeNode);
         return;
     }
-    BSLight_AddFadeNode(first, second);
+    BSLight_AddFadeNode(apLight, apFadeNode);
 }
 }   // namespace ns_AddFadeNodeHelper_0
 
@@ -3291,11 +3291,11 @@ struct BSLightEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find(BSLightPtrArray& array, BSLight*& key, uint32_t start, BSLightEqualFunctor& equal)
+uint32_t Find(BSLightPtrArray& arArray, BSLight*& arValue, uint32_t aiStartIndex, BSLightEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSLight**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSLight**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3313,11 +3313,11 @@ struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSLightPtrArray& array, BSLight*& key)
+uint32_t Find(BSLightPtrArray& arArray, BSLight*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSLight**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSLight**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3334,11 +3334,11 @@ public:
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<void**>(data)[i] == arValue) {
             index = i;
         }
     }
@@ -3358,11 +3358,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSMultiBoundNode_BSTArrayHeapAllocator_NiPointer_BSMultiBoundRoom(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+uint32_t Find_BSMultiBoundNode_BSTArrayHeapAllocator_NiPointer_BSMultiBoundRoom(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3385,11 +3385,11 @@ struct BSPortalEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find(BSPortalPtrArray& array, BSPortal*& key, uint32_t start, BSPortalEqualFunctor& equal)
+uint32_t Find(BSPortalPtrArray& arArray, BSPortal*& arValue, uint32_t aiStartIndex, BSPortalEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSPortal**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSPortal**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3407,11 +3407,11 @@ struct BSPortalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSPortalPtrArray& array, BSPortal*& key)
+uint32_t Find(BSPortalPtrArray& arArray, BSPortal*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSPortal**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSPortal**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3445,11 +3445,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_NiPointer_BSDeferredDecal_BSDFDecal_BSTArray(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+uint32_t Find_NiPointer_BSDeferredDecal_BSDFDecal_BSTArray(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3466,11 +3466,11 @@ public:
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSLight(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_BSLight(void* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<void**>(data)[i] == arValue) {
             index = i;
         }
     }
@@ -3490,11 +3490,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_NiPointer_BSLight_BSTArrayHeapAllocator_NiPointer_BSLight(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+uint32_t Find_NiPointer_BSLight_BSTArrayHeapAllocator_NiPointer_BSLight(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3511,11 +3511,11 @@ public:
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSPortalSharedNode(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_BSPortalSharedNode(void* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<void**>(data)[i] == arValue) {
             index = i;
         }
     }
@@ -3532,11 +3532,11 @@ public:
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_BSPortalSharedNode(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_BSPortalSharedNode(void* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<void**>(data)[i] == arValue) {
             index = i;
         }
     }
@@ -3574,29 +3574,29 @@ void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode* owner);
 // BSLight_AddFadeNodeLocked = BSLight::AddFadeNodeLocked
 void BSLight_AddFadeNodeLocked(BSLight* light, BSFadeNode* owner);
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(BSFadeNode* self, LightListEntry* entries)
+bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(BSFadeNode* apFadeNode, LightListEntry* apLightList)
 {
-    BSShaderPropertyLightData_FenceAllLights(&self->lock);
+    BSShaderPropertyLightData_FenceAllLights(&apFadeNode->lock);
 
-    LightListEntry* entry = entries;
+    LightListEntry* entry = apLightList;
     BSLight* light = entry->pLight;
     while (light)
     {
         if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-            BSDynamicObjectQueryManager_AddFadeNodeToLight(light, self);
+            BSDynamicObjectQueryManager_AddFadeNodeToLight(light, apFadeNode);
         else
-            BSLight_AddFadeNodeLocked(light, self);
+            BSLight_AddFadeNodeLocked(light, apFadeNode);
 
         ++entry;
         light = entry->pLight;
     }
 
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-        BSDynamicObjectQueryManager_RemoveFencedLights(self);
+        BSDynamicObjectQueryManager_RemoveFencedLights(apFadeNode);
     else
-        BSShaderPropertyLightData_RemoveFencedLights(&self->lock, self);
+        BSShaderPropertyLightData_RemoveFencedLights(&apFadeNode->lock, apFadeNode);
 
-    self->m_uFlags |= 0x40000000;
+    apFadeNode->m_uFlags |= 0x40000000;
     return true;
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_1
@@ -3631,29 +3631,29 @@ void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode* owner);
 // BSLight_AddFadeNode = BSLight::AddFadeNodeLocked
 void BSLight_AddFadeNode(BSLight* light, BSFadeNode* owner);
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* self, LightListEntry* entries)
+bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* apFadeNode, LightListEntry* apLightList)
 {
-    BSShaderPropertyLightData_FenceAllLights(&self->lock);
+    BSShaderPropertyLightData_FenceAllLights(&apFadeNode->lock);
 
-    LightListEntry* entry = entries;
+    LightListEntry* entry = apLightList;
     BSLight* light = entry->pLight;
     while (light)
     {
         if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-            BSDynamicObjectQueryManager_AddFadeNodeToLight(light, self);
+            BSDynamicObjectQueryManager_AddFadeNodeToLight(light, apFadeNode);
         else
-            BSLight_AddFadeNode(light, self);
+            BSLight_AddFadeNode(light, apFadeNode);
 
         ++entry;
         light = entry->pLight;
     }
 
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-        BSDynamicObjectQueryManager_RemoveFencedLights(self);
+        BSDynamicObjectQueryManager_RemoveFencedLights(apFadeNode);
     else
-        BSShaderPropertyLightData_RemoveFencedLights(&self->lock, self);
+        BSShaderPropertyLightData_RemoveFencedLights(&apFadeNode->lock, apFadeNode);
 
-    self->m_uFlags |= 0x40000000;
+    apFadeNode->m_uFlags |= 0x40000000;
     return true;
 }
 
@@ -3829,12 +3829,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint
@@ -4081,12 +4081,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSLight_operator_new(size_t bytes)
+void* BSLight_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_BSLight_operator_new
 
@@ -4100,12 +4100,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSShadowDirectionalLight_operator_new(size_t bytes)
+void* BSShadowDirectionalLight_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_BSShadowDirectionalLight_operator_new
 
@@ -4119,12 +4119,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSDeferredDecal_BSDFDecal_operator_delete(void* block)
+void BSDeferredDecal_BSDFDecal_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_delete
 
@@ -4257,12 +4257,12 @@ struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSLightPtrArray::Add(BSLight* const& item)
+uint32_t BSLightPtrArray::Add(BSLight* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSLight*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSLight**>(data)[index]) BSLight*(item);
+        new (&static_cast<BSLight**>(data)[index]) BSLight*(aValue);
     }
     return index;
 }
@@ -4290,11 +4290,11 @@ struct ScrapPointerArray : BSScrapArrayAllocator {
 };
 
 // Appends a copy of a_item and returns its index (the array grows through the scrap allocator's functor).
-uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode(void* const& a_item)
+uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode(void* const& amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
-    new (&static_cast<void**>(data)[index]) void*(a_item);
+    new (&static_cast<void**>(data)[index]) void*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode
@@ -4318,14 +4318,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -4343,12 +4343,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -4364,13 +4364,13 @@ struct BSLightNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSLightNiPtrArray::Add(const NiPointer<BSLight>& item)
+uint32_t BSLightNiPtrArray::Add(const NiPointer<BSLight>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<BSLight>));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<BSLight>*>(data)[index]) NiPointer<BSLight>(item);
+        new (&static_cast<NiPointer<BSLight>*>(data)[index]) NiPointer<BSLight>(aValue);
     }
     return index;
 }
@@ -4495,10 +4495,10 @@ struct BSMultiBoundNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMultiBoundNodePtrArray::Clear(bool freeMemory)
+void BSMultiBoundNodePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4521,10 +4521,10 @@ public:
     void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4547,10 +4547,10 @@ public:
     void BSTArray_BSPortal_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSPortal_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSPortal_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4568,10 +4568,10 @@ struct BSPortalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPortalPtrArray::Clear(bool freeMemory)
+void BSPortalPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4589,10 +4589,10 @@ struct BSShadowLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSShadowLightPtrArray::Clear(bool freeMemory)
+void BSShadowLightPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4620,7 +4620,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -4633,7 +4633,7 @@ void ScrapArr::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocato
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -4661,7 +4661,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -4674,7 +4674,7 @@ void ScrapArr::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool freeM
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -4691,10 +4691,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_BSDeferredDecal(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_BSDeferredDecal(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -4712,10 +4712,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -4769,10 +4769,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve
 
@@ -4787,9 +4787,9 @@ public:
 };
 
 // True when slot 0 returns the given pointer.
-bool NiCullingProcess::IsExactKindOf(const NiRTTI* expected)
+bool NiCullingProcess::IsExactKindOf(const NiRTTI* pkRTTI)
 {
-    return Get() == expected;
+    return Get() == pkRTTI;
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode
 
@@ -4802,12 +4802,12 @@ public:
 };
 
 // True when the other object exists and slot 0 returns this one.
-bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* self, NiCullingProcess* other)
+bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* pkRTTI, NiCullingProcess* pkObject)
 {
-    if (!other) {
+    if (!pkObject) {
         return false;
     }
-    return other->Get() == self;
+    return pkObject->Get() == pkRTTI;
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2
 
@@ -4821,9 +4821,9 @@ struct BSMultiBoundNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSMultiBoundNodePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSMultiBoundNodePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSMultiBoundNode*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSMultiBoundNode*));
 }
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_MoveItems
 
@@ -4862,9 +4862,9 @@ struct BSPortalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPortalPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPortalPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSPortal*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSPortal*));
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_MoveItems
 
@@ -4878,9 +4878,9 @@ struct NiPointerBSDeferredDecal_BSDFDecalArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSDeferredDecal_BSDFDecalArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerBSDeferredDecal_BSDFDecalArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<BSDeferredDecal::BSDFDecal>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSDeferredDecal::BSDFDecal>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSDeferredDecal
 
@@ -4894,9 +4894,9 @@ struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSLightArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerBSLightArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<BSLight>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSLight>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_MoveItems
 
@@ -5013,9 +5013,9 @@ struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x142817d40
 // Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBSLightArray::Remove(uint32_t index, uint32_t count)
+void NiPointerBSLightArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         if (data) {
             NiPointer<BSLight>* items = (NiPointer<BSLight>*)data;
             uint32_t total = size;
@@ -5025,12 +5025,12 @@ void NiPointerBSLightArray::Remove(uint32_t index, uint32_t count)
             size = 0;
         }
     } else {
-        NiPointer<BSLight>* items = (NiPointer<BSLight>*)data + index;
-        for (uint32_t i = 0; i < count; i++) {
+        NiPointer<BSLight>* items = (NiPointer<BSLight>*)data + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; i++) {
             items[i].~NiPointer<BSLight>();
         }
-        MoveItems(data, index, index + count, size - index - count, sizeof(NiPointer<BSLight>));
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BSLight>));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove
@@ -5120,9 +5120,9 @@ struct SmartPtrArray {
     BSTArrayBase base;
 };
 
-Iterator SmartPtrArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator SmartPtrArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -5161,15 +5161,15 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t tail = size - a_index - a_count;
-	uint32_t moveCount = tail < a_count ? tail : a_count;
-	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + a_index;
-	for (uint32_t i = 0; i < a_count; ++i)
+	uint32_t tail = size - aiIndex - aiHowMany;
+	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
+	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
-	size -= a_count;
+	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -5185,24 +5185,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

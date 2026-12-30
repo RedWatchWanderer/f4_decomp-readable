@@ -147,8 +147,8 @@ public:
 void hkbGenerator::computePartitionInfo(const hkArray<hkbNodeChildInfo> &activeChildren, const hkbContext &context) {
     int numChildren = activeChildren.getSize();
     if (numChildren == 0) {
-        hkbGeneratorPartitionInfo info;
-        m_partitionInfo = info;
+        hkbGeneratorPartitionInfo partitionInfo;
+        m_partitionInfo = partitionInfo;
     } else {
         m_partitionInfo = activeChildren[0].m_nodeClone->m_partitionInfo;
     }
@@ -233,13 +233,13 @@ struct Object
     virtual void unk10(void* pointer, uint32_t size);
 };
 
-void hkbGeneratorSyncInfo_operator_delete(void* pointer)
+void hkbGeneratorSyncInfo_operator_delete(void* p)
 {
-    if (pointer == 0)
+    if (p == 0)
         return;
 
     TlsSlot* tls = (TlsSlot*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object* allocator = (Object*)tls->unk58;
-    allocator->unk10(pointer, 0xa8);
+    allocator->unk10(p, 0xa8);
 }
 }   // namespace ns_hkbGeneratorSyncInfo_operator_delete

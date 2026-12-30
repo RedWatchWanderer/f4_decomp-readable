@@ -17,7 +17,7 @@ public:
 
 const void* getVtablehclBoneSpaceMeshMeshDeformPNTBOperator()
 {
-    uint64_t buffer[24];
-    hclBoneSpaceMeshMeshDeformPNTBOperator* object = ::new (buffer) hclBoneSpaceMeshMeshDeformPNTBOperator(0);
+    uint64_t u[24];
+    hclBoneSpaceMeshMeshDeformPNTBOperator* object = ::new (u) hclBoneSpaceMeshMeshDeformPNTBOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }

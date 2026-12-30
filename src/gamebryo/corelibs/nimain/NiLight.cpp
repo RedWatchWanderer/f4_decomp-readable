@@ -59,24 +59,24 @@ struct Object2
 
 void NiAVObject_CopyMembers(void*, void*);
 
-void NiLight::CopyMembers(Object2* apArg2)
+void NiLight::CopyMembers(Object2* pDest)
 {
-    NiAVObject_CopyMembers(this, apArg2);
-    apArg2->m144 = m_fDimmer;
-    apArg2->m120 = m_kAmb_r;
-    apArg2->m124 = m_kAmb_g;
-    apArg2->m128 = m_kAmb_b;
-    apArg2->m12c = m_kDiff_r;
-    apArg2->m130 = m_kDiff_g;
-    apArg2->m134 = m_kDiff_b;
-    apArg2->m138 = m_kSpec_r;
-    apArg2->m13c = m_kSpec_g;
-    apArg2->m140 = m_kSpec_b;
+    NiAVObject_CopyMembers(this, pDest);
+    pDest->m144 = m_fDimmer;
+    pDest->m120 = m_kAmb_r;
+    pDest->m124 = m_kAmb_g;
+    pDest->m128 = m_kAmb_b;
+    pDest->m12c = m_kDiff_r;
+    pDest->m130 = m_kDiff_g;
+    pDest->m134 = m_kDiff_b;
+    pDest->m138 = m_kSpec_r;
+    pDest->m13c = m_kSpec_g;
+    pDest->m140 = m_kSpec_b;
     float value = ModelBound_m_fRadius;
-    apArg2->m150 = ModelBound_m_kCenter_x;
-    apArg2->m154 = ModelBound_m_kCenter_y;
-    apArg2->m158 = ModelBound_m_kCenter_z;
-    (&apArg2->m15c)[0] = value;
+    pDest->m150 = ModelBound_m_kCenter_x;
+    pDest->m154 = ModelBound_m_kCenter_y;
+    pDest->m158 = ModelBound_m_kCenter_z;
+    (&pDest->m15c)[0] = value;
 }
 }   // namespace ns_NiLight_CopyMembers
 
@@ -319,9 +319,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* self, void* target, uint32_t key);
 
 // Forwards the key and the target pointer to BSResource_Streamer_RescheduleEntry_NiTexture when the target is set.
-bool NiLight_lambda_fde51393_operator_call(uint32_t* key, void** target) {
-    if (*target) {
-        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *target, *key);
+bool NiLight_lambda_fde51393_operator_call(uint32_t* key, void** aHandle) {
+    if (*aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *key);
     }
     return false;
 }
@@ -346,9 +346,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool NiLight_lambda_515eba8c_helper_func_cdecl(void* item)
+bool NiLight_lambda_515eba8c_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_NiLight_lambda_515eba8c_helper_func_cdecl

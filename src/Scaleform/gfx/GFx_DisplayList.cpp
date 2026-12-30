@@ -33,20 +33,20 @@ struct DepthToIndexContainer
 
 typedef int (*Predicate)(void* element, uint32_t key);
 
-int64_t Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(DepthToIndexContainer* container, int64_t low, int64_t high, uint32_t* key, Predicate predicate)
+int64_t Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(DepthToIndexContainer* arr, int64_t start, int64_t end, uint32_t* val, Predicate less)
 {
-    int64_t count = high - low;
+    int64_t count = end - start;
     if (count > 0)
     {
         do
         {
-            void** data = container->data;
-            uint32_t k = *key;
+            void** data = arr->data;
+            uint32_t k = *val;
             int64_t half = count >> 1;
-            int64_t mid = half + low;
-            if (predicate(&data[mid], k))
+            int64_t mid = half + start;
+            if (less(&data[mid], k))
             {
-                low = mid + 1;
+                start = mid + 1;
                 count = count - half - 1;
             }
             else
@@ -55,7 +55,7 @@ int64_t Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(DepthToIndexContain
             }
         } while (count > 0);
     }
-    return low;
+    return start;
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer
 
@@ -163,46 +163,46 @@ struct DisplayObjectBase
 
 void* Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_Alg_Swap_Scaleform_GFx_DisplayList_DisplayEntry(Object* apArg1, DisplayEntry* apArg2)
+void Scaleform_Alg_Swap_Scaleform_GFx_DisplayList_DisplayEntry(Object* a, DisplayEntry* b)
 {
-    Object2* value2 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    Object2* value2 = a->m0;
+    if (a->m0 != 0)
     {
-        void* value = apArg1->m0;
-        ++apArg1->m0->m8;
+        void* value = a->m0;
+        ++a->m0->m8;
         value2 = (Object2*)value;
     }
-    int value7 = apArg1->m8;
-    int value8 = apArg1->mc;
-    DisplayObjectBase* value9 = apArg2->m0;
-    if (apArg1->m0 != 0)
+    int value7 = a->m8;
+    int value8 = a->mc;
+    DisplayObjectBase* value9 = b->m0;
+    if (a->m0 != 0)
     {
-        int value3 = apArg1->m8;
-        int value4 = apArg1->mc;
-        void* value5 = apArg2->m0;
-        Scaleform_RefCountNTSImpl_Release(apArg1->m0);
+        int value3 = a->m8;
+        int value4 = a->mc;
+        void* value5 = b->m0;
+        Scaleform_RefCountNTSImpl_Release(a->m0);
         value7 = value3;
         value8 = value4;
         value9 = (DisplayObjectBase*)value5;
     }
-    apArg1->m0 = (Object2*)value9;
+    a->m0 = (Object2*)value9;
     if (value9 != 0)
     {
         ++value9->m8;
     }
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
-    if (apArg2->m0 != 0)
+    a->m8 = b->m8;
+    a->mc = b->mc;
+    if (b->m0 != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg2->m0);
+        Scaleform_RefCountNTSImpl_Release(b->m0);
     }
-    apArg2->m0 = (DisplayObjectBase*)value2;
+    b->m0 = (DisplayObjectBase*)value2;
     if (value2 != 0)
     {
         ++value2->m8;
     }
-    apArg2->m8 = value7;
-    apArg2->mc = value8;
+    b->m8 = value7;
+    b->mc = value8;
     if (value2 != 0)
     {
         Scaleform_RefCountNTSImpl_Release(value2);
@@ -401,9 +401,9 @@ struct Holder
     uint32_t unk0c;
 };
 
-void Scaleform_GFx_DisplayList_DisplayEntry_operator_assign(Holder* self, const Holder* rhs)
+void Scaleform_GFx_DisplayList_DisplayEntry_operator_assign(Holder* self, const Holder* di)
 {
-    Counted* incoming = rhs->ptr;
+    Counted* incoming = di->ptr;
     Counted* previous = self->ptr;
 
     if (previous != nullptr)
@@ -413,8 +413,8 @@ void Scaleform_GFx_DisplayList_DisplayEntry_operator_assign(Holder* self, const 
     if (incoming != nullptr)
         ++incoming->refCount;
 
-    self->unk08 = rhs->unk08;
-    self->unk0c = rhs->unk0c;
+    self->unk08 = di->unk08;
+    self->unk0c = di->unk0c;
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_DisplayEntry_operator_assign
 
@@ -625,7 +625,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422052a0
-void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo& pos, DisplayObjectBase* ch, unsigned long addFlags)
+void DisplayList::AddDisplayObject(DisplayObjectBase* owner, const CharPosInfo& pos, DisplayObjectBase* ch, unsigned long addFlags)
 {
     int depth = pos.Depth;
     UPInt size = Size;
@@ -633,7 +633,7 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo&
     CachedIndex = 0;
     if ((addFlags & Flags_ReplaceIfDepthIsOccupied) && index < size && Data[index].GetDisplayObject()->GetDepth() == depth)
     {
-        UnloadDisplayObjectAtIndex(powner, index);
+        UnloadDisplayObjectAtIndex(owner, index);
         index = FindDisplayIndex(depth);
     }
 
@@ -648,7 +648,7 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo&
         ch->SetVisibleFlag(pos.Visible != 0);
 
     ModId++;
-    AddEntryAtIndex(powner, index, ch);
+    AddEntryAtIndex(owner, index, ch);
     ch->Flags &= ~(DisplayObjectBase::Flag_A | DisplayObjectBase::Flag_B);
     ch->OnEventLoad();
 }
@@ -699,25 +699,25 @@ void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_ArrayBase_InsertAt_DisplayList(DisplayList*, void*, void*, DisplayObjectBase*);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(void*, void*, void*);
 
-void DisplayList::AddEntryAtIndex(void* apArg2, void* apArg3, DisplayObjectBase* apArg4)
+void DisplayList::AddEntryAtIndex(void* owner, void* index, DisplayObjectBase* ch)
 {
-    StackObj20 tmp;
-    tmp.m8 = -1;
-    tmp.m0 = apArg4;
-    if (apArg4 != 0)
+    StackObj20 di;
+    di.m8 = -1;
+    di.m0 = ch;
+    if (ch != 0)
     {
-        ++apArg4->m8;
+        ++ch->m8;
     }
     ++m28;
-    Scaleform_ArrayBase_InsertAt_DisplayList(this, apArg3, &tmp, apArg4);
-    Scaleform_GFx_DisplayList_InsertIntoRenderTree(this, apArg2, apArg3);
+    Scaleform_ArrayBase_InsertAt_DisplayList(this, index, &di, ch);
+    Scaleform_GFx_DisplayList_InsertIntoRenderTree(this, owner, index);
     if ((m2a & 2) != 0)
     {
         m2a = m2a | 1;
     }
-    if (apArg4 != 0)
+    if (ch != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg4);
+        Scaleform_RefCountNTSImpl_Release(ch);
     }
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_AddEntryAtIndex
@@ -993,13 +993,13 @@ struct Object4
 
 void Scaleform_GFx_ASStringNode_ResolveLowercase_Impl(void*, ASConstString*);
 
-bool Object3::Scaleform_GFx_ASConstString_Compare_CaseInsensitive_Resolved(ASConstString* apArg2)
+bool Object3::Scaleform_GFx_ASConstString_Compare_CaseInsensitive_Resolved(ASConstString* str)
 {
-    if (apArg2->m0->m10 == 0)
+    if (str->m0->m10 == 0)
     {
-        Scaleform_GFx_ASStringNode_ResolveLowercase_Impl((apArg2->m0), apArg2);
+        Scaleform_GFx_ASStringNode_ResolveLowercase_Impl((str->m0), str);
     }
-    return (this->m0->m10 == apArg2->m0->m10);
+    return (this->m0->m10 == str->m0->m10);
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_Compare_CaseInsensitive_Resolved
 
@@ -1035,13 +1035,13 @@ struct Object4
 
 void Scaleform_GFx_ASStringNode_ResolveLowercase_Impl(void*, ASString*);
 
-bool Object3::Scaleform_GFx_ASString_Compare_CaseInsensitive_Resolved(ASString* apArg2)
+bool Object3::Scaleform_GFx_ASString_Compare_CaseInsensitive_Resolved(ASString* str)
 {
-    if (apArg2->m0->m10 == 0)
+    if (str->m0->m10 == 0)
     {
-        Scaleform_GFx_ASStringNode_ResolveLowercase_Impl((apArg2->m0), apArg2);
+        Scaleform_GFx_ASStringNode_ResolveLowercase_Impl((str->m0), str);
     }
-    return (this->m0->m10 == apArg2->m0->m10);
+    return (this->m0->m10 == str->m0->m10);
 }
 }   // namespace ns_Scaleform_GFx_ASString_Compare_CaseInsensitive_Resolved
 
@@ -1463,13 +1463,13 @@ struct DisplayList
 
 uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_int(DisplayList* table);
 
-uint64_t DisplayList::GetDisplayIndex(int key)
+uint64_t DisplayList::GetDisplayIndex(int depth)
 {
     uint64_t index = Scaleform_GFx_DisplayList_FindDisplayIndex_int(this);
     if (index < count)
     {
         Object* entry = entries[index * 2];
-        if (entry->key == key)
+        if (entry->key == depth)
             return index;
     }
     return (uint64_t)-1;
@@ -2756,7 +2756,7 @@ struct Object2
 
 void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(DisplayList*, void*, __int64, void*);
 
-bool DisplayList::RemoveDisplayObject(void* apArg2, void* apArg3)
+bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
 {
     void* value;
     void* value2;
@@ -2770,7 +2770,7 @@ bool DisplayList::RemoveDisplayObject(void* apArg2, void* apArg3)
         cur2 = (Object2*)value2;
         do
         {
-            if (cur2->m0 == apArg3)
+            if (cur2->m0 == ch)
             {
                 goto L_39;
             }
@@ -2782,7 +2782,7 @@ bool DisplayList::RemoveDisplayObject(void* apArg2, void* apArg3)
         if (cur >= 0)
         {
             ++m28;
-            result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, apArg2, cur, value);
+            result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, owner, cur, value);
             m20 = 0;
         }
     }
@@ -2978,7 +2978,7 @@ void Scaleform_RefCountNTSImpl_Release(CountedPtr*);
 void Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(DisplayList* self, void* a, uint64_t index);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(DisplayList* self, void* a, uint64_t index);
 
-void DisplayList::ReplaceDisplayObjectAtIndex(void* arg, uint64_t index, void* object)
+void DisplayList::ReplaceDisplayObjectAtIndex(void* owner, uint64_t index, void* ch)
 {
     if (index >= capacity)
         return;
@@ -2990,14 +2990,14 @@ void DisplayList::ReplaceDisplayObjectAtIndex(void* arg, uint64_t index, void* o
     if (slot->object)
         Scaleform_RefCountNTSImpl_Release((CountedPtr*)slot->object);
 
-    slot->object = object;
-    if (object)
-        ++*(int32_t*)((uint8_t*)object + 8);
+    slot->object = ch;
+    if (ch)
+        ++*(int32_t*)((uint8_t*)ch + 8);
 
     if (slot->unk08 != -1)
-        Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(this, arg, index);
+        Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(this, owner, index);
     else
-        Scaleform_GFx_DisplayList_InsertIntoRenderTree(this, arg, index);
+        Scaleform_GFx_DisplayList_InsertIntoRenderTree(this, owner, index);
 
     if (unk2a & 2)
         unk2a |= 1;
@@ -4056,23 +4056,23 @@ struct Object {
 
 void Scaleform_ArrayDataBase_Reserve_DisplayList(Object* array, Object* owner, uint64_t capacity);
 
-void Scaleform_ArrayData_Resize_DepthToIndexMapElem(Object* array, uint64_t count)
+void Scaleform_ArrayData_Resize_DepthToIndexMapElem(Object* array, uint64_t newSize)
 {
     uint64_t oldCount = array->count;
 
-    if (count < oldCount) {
-        if (count < array->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_DisplayList(array, array, count);
+    if (newSize < oldCount) {
+        if (newSize < array->capacity / 2)
+            Scaleform_ArrayDataBase_Reserve_DisplayList(array, array, newSize);
     } else {
-        if (count > array->capacity)
-            Scaleform_ArrayDataBase_Reserve_DisplayList(array, array, count + count / 4);
+        if (newSize > array->capacity)
+            Scaleform_ArrayDataBase_Reserve_DisplayList(array, array, newSize + newSize / 4);
     }
 
-    array->count = count;
+    array->count = newSize;
 
-    if (count > oldCount) {
+    if (newSize > oldCount) {
         uint64_t* slot = array->data + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         while (remaining != 0) {
             if (slot)
                 *slot = (uint64_t)-1;
@@ -4097,14 +4097,14 @@ struct ArrayOwner {
     uint64_t size;
 };
 
-void Scaleform_ArrayData_Resize_DisplayEntry(ArrayOwner* array, uint64_t count)
+void Scaleform_ArrayData_Resize_DisplayEntry(ArrayOwner* array, uint64_t newSize)
 {
     uint64_t oldSize = array->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(array, array, newSize);
 
-    if (count > oldSize) {
+    if (newSize > oldSize) {
         DisplayEntry* entry = &array->data[oldSize];
-        uint64_t remaining = count - oldSize;
+        uint64_t remaining = newSize - oldSize;
         while (remaining != 0) {
             if (entry != 0) {
                 entry->unk00 = 0;
@@ -4251,15 +4251,15 @@ struct DisplayEntry
 
 void Scaleform_RefCountNTSImpl_Release(DisplayObjectBase* ptr);
 
-void DisplayEntry::SetDisplayObject(DisplayObjectBase* value)
+void DisplayEntry::SetDisplayObject(DisplayObjectBase* pch)
 {
     DisplayObjectBase* previous = ptr;
     if (previous != 0)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    ptr = value;
-    if (value != 0)
-        ++value->refCount;
+    ptr = pch;
+    if (pch != 0)
+        ++pch->refCount;
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_DisplayEntry_SetDisplayObject
 

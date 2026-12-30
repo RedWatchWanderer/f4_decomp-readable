@@ -31,10 +31,10 @@ struct hkDataWorldCloner
 };
 
 
-hkDataWorldCloner* hkDataWorldCloner_ctor(hkDataWorldCloner* apArg1, void* apArg2, void* apArg3)
+hkDataWorldCloner* hkDataWorldCloner_ctor(hkDataWorldCloner* apArg1, void* dstWorld, void* srcWorld)
 {
-    apArg1->m_dstWorld = apArg2;
-    apArg1->m_srcWorld = apArg3;
+    apArg1->m_dstWorld = dstWorld;
+    apArg1->m_srcWorld = srcWorld;
     apArg1->m_copied_m_elem = 0;
     apArg1->m_copied_m_numElems = 0;
     apArg1->m_copied_m_hashMod = 0xffffffff;
@@ -428,10 +428,10 @@ public:
 };
 
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -665,13 +665,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkDataClass_Cinfo_operator_delete(void* object)
+void hkDataClass_Cinfo_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkDataClass_Cinfo_operator_delete
@@ -957,15 +957,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkDataClass_Cinfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkDataClass_Cinfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x28);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x28);
     }
     else
     {
@@ -1502,12 +1502,12 @@ struct hkMapBase
     void init(hkMapPair* data, unsigned int numBytes);
 };
 
-void hkMapBase::init(hkMapPair* data, unsigned int numBytes)
+void hkMapBase::init(hkMapPair* ptr, unsigned int sizeInBytes)
 {
-    int count = static_cast<int>(numBytes / sizeof(hkMapPair));
+    int count = static_cast<int>(sizeInBytes / sizeof(hkMapPair));
 
     sentinel = 0x80000000;
-    pairs = data;
+    pairs = ptr;
     maxPairs = count - 1;
 
     for (int i = 0; i < count; ++i)
@@ -1696,11 +1696,11 @@ public:
 
 // src: PC_PDB_2019 0x14193ef80
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1733,11 +1733,11 @@ public:
 };
 
 unsigned int hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>::tryInsert(
-    hkDataObject_Handle key, int value, hkResult& result)
+    hkDataObject_Handle key, int val, hkResult& res)
 {
     hkDataObject_Handle copy = key;
     return hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::tryInsert(
-        hkContainerHeapAllocator_s_alloc, copy, value, result);
+        hkContainerHeapAllocator_s_alloc, copy, val, res);
 }
 }   // namespace ns_hkMap_tryInsert_int_hkMapOperations
 

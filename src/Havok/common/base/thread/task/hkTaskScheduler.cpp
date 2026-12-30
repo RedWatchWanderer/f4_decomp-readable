@@ -533,14 +533,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -763,15 +763,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_reserve_ushort(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_reserve_ushort(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 2);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 2);
     }
     else
     {
@@ -800,15 +800,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -837,15 +837,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x18);
     }
     else
     {
@@ -979,9 +979,9 @@ template struct hkArray<Elem>;
 namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst {
 struct TaskDepth { unsigned char unknown[4]; int key; };
 
-bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const TaskDepth* left, const TaskDepth* right)
+bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const TaskDepth* a, const TaskDepth* b)
 {
-    return left->key < right->key;
+    return a->key < b->key;
 }
 }   // namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst
 
@@ -989,9 +989,9 @@ bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const TaskDepth* left, const Tas
 namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst {
 struct TaskDepth { unsigned char unknown[4]; int key; };
 
-bool hkTaskScheduler_TaskDepth_lessDepthFirst(const TaskDepth* left, const TaskDepth* right)
+bool hkTaskScheduler_TaskDepth_lessDepthFirst(const TaskDepth* a, const TaskDepth* b)
 {
-    return right->key < left->key;
+    return b->key < a->key;
 }
 }   // namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst
 
@@ -1017,12 +1017,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template<>
-void hkArray<hkHandle<unsigned short, 65535u, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned short, 65535u, hkTaskGraph::TaskIdDiscriminant>& item)
+void hkArray<hkHandle<unsigned short, 65535u, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned short, 65535u, hkTaskGraph::TaskIdDiscriminant>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned short, 65535u, hkTaskGraph::TaskIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&e, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkTaskGraph
@@ -1052,11 +1052,11 @@ public:
 
 // src: PC_PDB_2019 0x1418e7070
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1084,14 +1084,14 @@ public:
 
 // src: PC_PDB_2019 0x1418e70f0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkTaskScheduler
 
@@ -1116,14 +1116,14 @@ public:
 
 // src: PC_PDB_2019 0x1418e7150
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkTaskScheduler_TaskDepth_hkContainerHeapAllocator_setSize
 
@@ -1148,14 +1148,14 @@ public:
 
 // src: PC_PDB_2019 0x1418e71b0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_setSize
 

@@ -258,17 +258,17 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key, uint64_t** value)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
-                    **value = entry->value;
+                    **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -368,7 +368,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_IPipboyThrottledValue(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_IPipboyThrottledValue(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -376,12 +376,12 @@ void BSTScatterTableBase_KillTable_IPipboyThrottledValue(PoolOwner* owner, void 
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -439,19 +439,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(table, entries);
@@ -460,7 +460,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -468,7 +468,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -495,12 +495,12 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(
 void BSTScatterTableBase_Rehash_IPipboyThrottledValue(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_IPipboyThrottledValue(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel
@@ -609,12 +609,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue
 
@@ -820,13 +820,13 @@ struct Owner
 
 	void BSTHashMapBase_RemoveAt_IPipboyThrottledValue(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_IPipboyThrottledValue(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_IPipboyThrottledValue(const uint32_t& aKey, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_IPipboyThrottledValue
 
@@ -844,11 +844,11 @@ struct RemovedValue
 bool BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(Registry* registry, RegistryEntry* entries, uint32_t hash,
                    const uint32_t& key, const RemovedValue& callback);
 
-bool BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue(Registry* registry, RegistryEntry* entries, uint32_t hash,
-                   const uint32_t& key, RegistryValue** output)
+bool BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue(Registry* registry, RegistryEntry* apTable, uint32_t auiHashValue,
+                   const uint32_t& aKey, RegistryValue** output)
 {
     RemovedValue callback = {output};
-    return BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(registry, entries, hash, key, callback);
+    return BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(registry, apTable, auiHashValue, aKey, callback);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue
 
@@ -871,13 +871,13 @@ struct Table
 	void BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue(const uint32_t& aKey, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue
 
@@ -897,13 +897,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(Sca
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -913,7 +913,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAlloca
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -922,7 +922,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAlloca
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -959,10 +959,10 @@ __forceinline void InsertWithGrow(ClassMapTable* table, uint32_t hash, uint32_t*
     }
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableHeapAllocator(ClassMapTable* table, uint32_t* key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableHeapAllocator(ClassMapTable* table, uint32_t* aKey, void** aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    InsertWithGrow(table, hash, key, value);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    InsertWithGrow(table, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableHeapAllocator

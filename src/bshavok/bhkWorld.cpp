@@ -116,7 +116,7 @@ struct CursorContext
     PhysicsObject* const* current;
 };
 
-void hclBSWorld::RemoveClothInstances(const ObjectList& objects)
+void hclBSWorld::RemoveClothInstances(const ObjectList& arClothInstanceA)
 {
     LockContext lockContext;
     CursorContext cursor;
@@ -124,8 +124,8 @@ void hclBSWorld::RemoveClothInstances(const ObjectList& objects)
     lockContext.lock = &lock;
     BSReadWriteLock_LockForWrite(lockContext.lock);
 
-    cursor.current = objects.Begin();
-    PhysicsObject* const* end = objects.End();
+    cursor.current = arClothInstanceA.Begin();
+    PhysicsObject* const* end = arClothInstanceA.End();
     for (; cursor.current != end; ++cursor.current)
     {
         PhysicsObject* object = *cursor.current;
@@ -157,16 +157,16 @@ class hclBSWorld;
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-extern "C" void hclBSWorld_GetReadLock(hclBSWorld* self, void** other)
+extern "C" void hclBSWorld_GetReadLock(hclBSWorld* self, void** arReadLock)
 {
     void* p = reinterpret_cast<uint8_t*>(self) + 0xA0;
-    if (p != *other) {
+    if (p != *arReadLock) {
         BSReadWriteLock_LockForRead(p);
-        void* old = *other;
+        void* old = *arReadLock;
         if (old != nullptr) {
             BSReadWriteLock_UnlockRead(old);
         }
-        *other = p;
+        *arReadLock = p;
     }
 }
 }   // namespace ns_hclBSWorld_GetReadLock
@@ -178,10 +178,10 @@ extern __declspec(thread) bool hknpBSWorld_ShouldDeferCmds;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 // Sets both of the calling thread's flags to the given value.
-void hknpBSWorld_DeferPhysicsCommands(bool value)
+void hknpBSWorld_DeferPhysicsCommands(bool aDefer)
 {
-    hknpBSWorld_ShouldDeferCmds = value;
-    bhkAutoWorldMark_UseEmptyMarks = value;
+    hknpBSWorld_ShouldDeferCmds = aDefer;
+    bhkAutoWorldMark_UseEmptyMarks = aDefer;
 }
 }   // namespace ns_hknpBSWorld_DeferPhysicsCommands
 
@@ -576,15 +576,15 @@ struct hknpBSWorld
     void hknpBSWorld_setBodyAngularVelocity(hknpBodyId body, const __m128& scale);
 };
 
-void hknpBSWorld::hknpBSWorld_setBodyAngularVelocity(hknpBodyId body, const __m128& scale)
+void hknpBSWorld::hknpBSWorld_setBodyAngularVelocity(hknpBodyId bodyId, const __m128& angularVelocity)
 {
-    hknpWorld_setBodyAngularVelocity(this, body, scale);
-    const __m128 difference = _mm_sub_ps(scale, g_vectorfConstants_2_m128_f32_0);
+    hknpWorld_setBodyAngularVelocity(this, bodyId, angularVelocity);
+    const __m128 difference = _mm_sub_ps(angularVelocity, g_vectorfConstants_2_m128_f32_0);
     const __m128i bits = _mm_castps_si128(difference);
     const __m128 absolute = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(bits, 1), 1));
     const int matchingAxes = _mm_movemask_ps(_mm_cmple_ps(absolute, g_vectorfConstants_35_m128_f32_0)) & 7;
     if (matchingAxes != 7)
-        hknpBSWorld_deferActivationForPendingBody(this, body);
+        hknpBSWorld_deferActivationForPendingBody(this, bodyId);
 }
 }   // namespace ns_hknpBSWorld_setBodyAngularVelocity
 
@@ -593,10 +593,10 @@ namespace ns_hknpBSWorld_applyBodyLinearImpulse {
 void hknpWorld_applyBodyLinearImpulse(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
-void hknpBSWorld_applyBodyLinearImpulse(void* object, hknpBodyId value)
+void hknpBSWorld_applyBodyLinearImpulse(void* object, hknpBodyId bodyId)
 {
     hknpWorld_applyBodyLinearImpulse(object);
-    hknpBSWorld_deferActivationForPendingBody(object, value);
+    hknpBSWorld_deferActivationForPendingBody(object, bodyId);
 }
 }   // namespace ns_hknpBSWorld_applyBodyLinearImpulse
 
@@ -605,10 +605,10 @@ namespace ns_hknpBSWorld_applyBodyAngularImpulse {
 void hknpWorld_applyBodyAngularImpulse(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
-void hknpBSWorld_applyBodyAngularImpulse(void* object, hknpBodyId value)
+void hknpBSWorld_applyBodyAngularImpulse(void* object, hknpBodyId bodyId)
 {
     hknpWorld_applyBodyAngularImpulse(object);
-    hknpBSWorld_deferActivationForPendingBody(object, value);
+    hknpBSWorld_deferActivationForPendingBody(object, bodyId);
 }
 }   // namespace ns_hknpBSWorld_applyBodyAngularImpulse
 
@@ -617,10 +617,10 @@ namespace ns_hknpBSWorld_applyBodyImpulseAt {
 void hknpWorld_applyBodyImpulseAt(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
-void hknpBSWorld_applyBodyImpulseAt(void* object, hknpBodyId value)
+void hknpBSWorld_applyBodyImpulseAt(void* object, hknpBodyId bodyId)
 {
     hknpWorld_applyBodyImpulseAt(object);
-    hknpBSWorld_deferActivationForPendingBody(object, value);
+    hknpBSWorld_deferActivationForPendingBody(object, bodyId);
 }
 }   // namespace ns_hknpBSWorld_applyBodyImpulseAt
 
@@ -679,19 +679,19 @@ static __forceinline bool isNearlyZero(const hkVector4f& v)
 // src: PC_PDB_2019 0x141d6d210
 void hknpBSWorld::applyHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation, float deltaTime)
 {
-    hkVector4f angularVelocity;
     hkVector4f linearVelocity;
-    computeHardKeyFrame(bodyId, targetPosition, targetOrientation, deltaTime, angularVelocity, linearVelocity);
+    hkVector4f angularVelocity;
+    computeHardKeyFrame(bodyId, targetPosition, targetOrientation, deltaTime, linearVelocity, angularVelocity);
 
     if (!hknpBSWorld_ShouldDeferCmds)
     {
-        setBodyVelocity(bodyId, angularVelocity, linearVelocity);
+        setBodyVelocity(bodyId, linearVelocity, angularVelocity);
     }
     else
     {
         hknpApiCommand command;
-        __m128 av = angularVelocity.m_quad;
-        __m128 lv = linearVelocity.m_quad;
+        __m128 av = linearVelocity.m_quad;
+        __m128 lv = angularVelocity.m_quad;
         command.m_type = 0x0100;
         command.m_flags = 0x0009;
         command.m_size = 0x30;
@@ -701,7 +701,7 @@ void hknpBSWorld::applyHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetP
         DeferredPhysicsWorld::AddCommand(command, this);
     }
 
-    if (!isNearlyZero(angularVelocity) || !isNearlyZero(linearVelocity))
+    if (!isNearlyZero(linearVelocity) || !isNearlyZero(angularVelocity))
     {
         deferActivationForPendingBody(bodyId);
     }
@@ -716,9 +716,9 @@ namespace ns_hknpBSWorld_setBodyCollisionFilterInfo {
 
 void hknpWorld_setBodyCollisionFilterInfo(void* a_first, void* a_last, Less a_pred);
 
-void hknpBSWorld_setBodyCollisionFilterInfo(void* a_first, void* a_last, Less a_pred)
+void hknpBSWorld_setBodyCollisionFilterInfo(void* a_first, void* bodyId, Less collisionFilterInfo)
 {
-    hknpWorld_setBodyCollisionFilterInfo(a_first, a_last, a_pred);
+    hknpWorld_setBodyCollisionFilterInfo(a_first, bodyId, collisionFilterInfo);
 }
 }   // namespace ns_hknpBSWorld_setBodyCollisionFilterInfo
 
@@ -797,9 +797,9 @@ namespace ns_hknpBSWorld_setBodyMotion {
 
 void hknpWorld_setBodyMotion(void* a_first, void* a_last, Less a_pred);
 
-void hknpBSWorld_setBodyMotion(void* a_first, void* a_last, Less a_pred)
+void hknpBSWorld_setBodyMotion(void* a_first, void* bodyId, Less motionId)
 {
-    hknpWorld_setBodyMotion(a_first, a_last, a_pred);
+    hknpWorld_setBodyMotion(a_first, bodyId, motionId);
 }
 }   // namespace ns_hknpBSWorld_setBodyMotion
 
@@ -902,9 +902,9 @@ class hknpBSWorld;
 
 void hknpWorld_setBodyMass(void* a_first, void* a_last, Less a_pred);
 
-void hknpBSWorld_setBodyMass(hknpBSWorld* a_first, void* a_last, Less a_pred)
+void hknpBSWorld_setBodyMass(hknpBSWorld* a_first, void* bodyId, Less massOrNegativeDensity)
 {
-    hknpWorld_setBodyMass(a_first, a_last, a_pred);
+    hknpWorld_setBodyMass(a_first, bodyId, massOrNegativeDensity);
 }
 }   // namespace ns_hknpBSWorld_setBodyMass
 
@@ -1042,9 +1042,9 @@ struct Arg5
 
 uint32_t hknpWorld_attachBodies(void* a, void* b, void* c, void* d, Arg5 e);
 
-uint32_t hknpBSWorld_attachBodies(void* a, void* b, void* c, void* d, Arg5 e)
+uint32_t hknpBSWorld_attachBodies(void* a, void* targetBodyId, void* bodyIds, void* numIds, Arg5 updateMassProperties)
 {
-    return hknpWorld_attachBodies(a, b, c, d, e);
+    return hknpWorld_attachBodies(a, targetBodyId, bodyIds, numIds, updateMassProperties);
 }
 }   // namespace ns_hknpBSWorld_attachBodies
 
@@ -1065,9 +1065,9 @@ namespace ns_hknpBSWorld_rebuildBodyCollisionCaches {
 
 void hknpWorld_rebuildBodyCollisionCaches(void* a_first, void* a_last, Less a_pred);
 
-void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* a_last, Less a_pred)
+void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* bodyId, Less a_pred)
 {
-    hknpWorld_rebuildBodyCollisionCaches(a_first, a_last, a_pred);
+    hknpWorld_rebuildBodyCollisionCaches(a_first, bodyId, a_pred);
 }
 }   // namespace ns_hknpBSWorld_rebuildBodyCollisionCaches
 
@@ -1436,10 +1436,10 @@ struct hknpBSWorld
 };
 
 // Links the pair both ways.
-void hknpBSWorld::hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const hknpConstraintCinfo* pair)
+void hknpBSWorld::hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const hknpConstraintCinfo* apConstraintCinfo)
 {
-    hkMultiMap_insert_uint(links, pair->m_bodyA, pair->m_bodyB);
-    hkMultiMap_insert_uint(links, pair->m_bodyB, pair->m_bodyA);
+    hkMultiMap_insert_uint(links, apConstraintCinfo->m_bodyA, apConstraintCinfo->m_bodyB);
+    hkMultiMap_insert_uint(links, apConstraintCinfo->m_bodyB, apConstraintCinfo->m_bodyA);
 }
 }   // namespace ns_hknpBSWorld_addConstraintBodyMapEntry
 
@@ -1579,19 +1579,19 @@ struct Vector4
 
 extern "C" void bhkWorld_SethkOrigin(void* object, Vector4* value);
 
-void bhkWorld_SetOrigin(bhkWorld* object, Vector4* source)
+void bhkWorld_SetOrigin(bhkWorld* object, Vector4* arOrigin)
 {
     float scale = fBS2HkScaleSC_bhkWorld;
 #ifdef __clang__
     // shiftBroadPhase reads this as an aligned hkVector4f.
     alignas(16)
 #endif
-    Vector4 result;
-    result.x = scale * source->x;
-    result.y = scale * source->y;
-    result.z = scale * source->z;
-    result.w = 0.0f;
-    bhkWorld_SethkOrigin(object, &result);
+    Vector4 hkno;
+    hkno.x = scale * arOrigin->x;
+    hkno.y = scale * arOrigin->y;
+    hkno.z = scale * arOrigin->z;
+    hkno.w = 0.0f;
+    bhkWorld_SethkOrigin(object, &hkno);
 }
 }   // namespace ns_bhkWorld_SetOrigin
 
@@ -1688,7 +1688,7 @@ __declspec(align(16)) struct Frame
 
 float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
 {
-    Frame lframe;
+    Frame effectiveOrigin;
     __int64 v1007;
     unsigned int v1009;
     __int64 v1010;
@@ -1719,7 +1719,7 @@ float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
     v1012 = (unsigned int)((unsigned int)0);
     LCopy:;
     v1027 = (__int64)(*(__int64*)((char*)(v1007) + 96));
-    v1028 = (__int64)((__int64)&lframe);
+    v1028 = (__int64)((__int64)&effectiveOrigin);
     v1029 = (unsigned int)((unsigned int)0);
     v1030 = (__int64)(v1010);
     hknpWorld_shiftBroadPhase((__int64)(v1027), (__int64)(v1030), (__int64)(v1028), (int)((int)(v1029)));
@@ -1732,7 +1732,7 @@ float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
         BSReadWriteLock_UnlockWrite((__int64)(v1044));
     }
     LType:;
-    v1071 = (__m128)(*(__m128*)((char*)((__int64)&lframe)));
+    v1071 = (__m128)(*(__m128*)((char*)((__int64)&effectiveOrigin)));
     *(__m128*)((char*)(v1007) + 80) = (__m128)(v1071);
     t5001 = _mm_cvtss_f32(v1071);
     return (float)(t5001);
@@ -2079,7 +2079,7 @@ struct Object;struct State {void* field0;void* field8;void* field10;unsigned fla
 struct Context {Object* current;unsigned traversalFlags,fieldc;int value;unsigned field14;int option;unsigned field1c;void* field20;void* field28;void* field30;bool recurse;};
 struct Callback;extern Callback* bhkWorld_pRecFunctionA_5;extern void bhkWorld_DoObjectRec(Object*,Context*,Callback*);
 inline unsigned IsEnabled(Object* object){State* state=BSXFlags_Find(object);return state?(state->flags&2):0;}
-bool bhkWorld_SetMotion(Object* object,int value,bool recurse,bool force,bool option){bool result=false;if(object && (force || IsEnabled(object))){Context context;result=true;context.current=0;context.recurse=recurse;context.traversalFlags=5;context.value=value;context.option=option;if(bhkWorld_pRecFunctionA_5)bhkWorld_DoObjectRec(object,&context,bhkWorld_pRecFunctionA_5);}return result;}
+bool bhkWorld_SetMotion(Object* apObject,int aeType,bool abRecurse,bool abForce,bool abAllowActivate){bool result=false;if(apObject && (abForce || IsEnabled(apObject))){Context recData;result=true;recData.current=0;recData.recurse=abRecurse;recData.traversalFlags=5;recData.value=aeType;recData.option=abAllowActivate;if(bhkWorld_pRecFunctionA_5)bhkWorld_DoObjectRec(apObject,&recData,bhkWorld_pRecFunctionA_5);}return result;}
 }   // namespace ns_bhkWorld_SetMotion
 
 // @f4 0x141d70f30
@@ -2124,17 +2124,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d70f30
-bool bhkWorld::UpdatePosition(NiAVObject* object, bool recurse, bool skipFlagsCheck)
+bool bhkWorld::UpdatePosition(NiAVObject* apObject, bool abRecurse, bool abForce)
 {
     bool updated = false;
-    if (object && (skipFlagsCheck || BSXFlags::GetFlags(object, BSXFlags::kHavok))) {
-        bhkWorldNS::ObjectRecData data;
-        data.world = 0;
-        data.recurse = recurse;
-        data.operation = bhkWorldNS::ObjectRecData::kUpdatePosition;
-        bhkWorldNS::ObjectCallback callback = bhkWorld_pRecFunctionA[data.operation];
+    if (apObject && (abForce || BSXFlags::GetFlags(apObject, BSXFlags::kHavok))) {
+        bhkWorldNS::ObjectRecData recData;
+        recData.world = 0;
+        recData.recurse = abRecurse;
+        recData.operation = bhkWorldNS::ObjectRecData::kUpdatePosition;
+        bhkWorldNS::ObjectCallback callback = bhkWorld_pRecFunctionA[recData.operation];
         if (callback)
-            DoObjectRec(object, data, callback);
+            DoObjectRec(apObject, recData, callback);
         updated = true;
     }
     return updated;
@@ -2211,19 +2211,19 @@ struct Localm48
 extern unsigned __int64 bhkWorld_pRecFunctionA_10;
 void bhkWorld_DoObjectRec(unsigned __int64, void*, unsigned __int64);
 
-unsigned char bhkWorld_SetDismemberedLimb(unsigned __int64 auiArg0, bool auiArg1, bool auiArg2)
+unsigned char bhkWorld_SetDismemberedLimb(unsigned __int64 apObject, bool abTF, bool abRecurse)
 {
-	Localm48 kLocalm48;
-	if (auiArg0)
+	Localm48 recData;
+	if (apObject)
 	{
-	kLocalm48.u38 = (unsigned char)auiArg2;
+	recData.u38 = (unsigned char)abRecurse;
 	unsigned __int64 v0 = bhkWorld_pRecFunctionA_10;
-	kLocalm48.u0 = 0;
-	kLocalm48.u8 = 0xa;
-	kLocalm48.u10 = (unsigned char)auiArg1;
+	recData.u0 = 0;
+	recData.u8 = 0xa;
+	recData.u10 = (unsigned char)abTF;
 	if (v0)
 	{
-	bhkWorld_DoObjectRec(auiArg0, &kLocalm48, v0);
+	bhkWorld_DoObjectRec(apObject, &recData, v0);
 	}
 	return 1;
 	}
@@ -2266,12 +2266,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d710a0
-bool bhkWorld::KillHavok(NiAVObject* object, bool skipFlagsCheck)
+bool bhkWorld::KillHavok(NiAVObject* apObject, bool abForce)
 {
     bool removed = false;
-    if (object && (skipFlagsCheck || BSXFlags::GetFlags(object, BSXFlags::kHavok))) {
+    if (apObject && (abForce || BSXFlags::GetFlags(apObject, BSXFlags::kHavok))) {
         removed = true;
-        BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(object, RemoveCollisionVisitor());
+        BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(apObject, RemoveCollisionVisitor());
     }
     return removed;
 }
@@ -2284,7 +2284,7 @@ struct Object;struct State {void* field0;void* field8;void* field10;unsigned fla
 struct Context {Object* current;unsigned traversalFlags,fieldc;int value;unsigned field14;int option;unsigned field1c;void* field20;void* field28;void* field30;bool recurse;};
 struct Callback;extern Callback* bhkWorld_pRecFunctionA_8;extern void bhkWorld_DoObjectRec(Object*,Context*,Callback*);
 inline unsigned IsEnabled(Object* object){State* state=BSXFlags_Find(object);return state?(state->flags&2):0;}
-bool bhkWorld_Activate(Object* object,bool value,bool recurse,bool force){bool result=false;if(object && (force || IsEnabled(object))){Context context;result=true;context.current=0;context.recurse=recurse;context.traversalFlags=8;context.value=value;if(bhkWorld_pRecFunctionA_8)bhkWorld_DoObjectRec(object,&context,bhkWorld_pRecFunctionA_8);}return result;}
+bool bhkWorld_Activate(Object* apObject,bool abActivate,bool abRecurse,bool abForce){bool result=false;if(apObject && (abForce || IsEnabled(apObject))){Context recData;result=true;recData.current=0;recData.recurse=abRecurse;recData.traversalFlags=8;recData.value=abActivate;if(bhkWorld_pRecFunctionA_8)bhkWorld_DoObjectRec(apObject,&recData,bhkWorld_pRecFunctionA_8);}return result;}
 }   // namespace ns_bhkWorld_Activate
 
 // @f4 0x141d71190
@@ -2343,7 +2343,7 @@ struct Object;struct State {void* field0;void* field8;void* field10;unsigned fla
 struct Context {Object* current;unsigned traversalFlags,fieldc;int value;unsigned field14;int option;unsigned field1c;void* field20;void* field28;void* field30;bool recurse;};
 struct Callback;extern Callback* bhkWorld_pRecFunctionA_9;extern void bhkWorld_DoObjectRec(Object*,Context*,Callback*);
 inline unsigned IsEnabled(Object* object){State* state=BSXFlags_Find(object);return state?(state->flags&2):0;}
-bool bhkWorld_EnableCollision(Object* object,bool value,bool recurse,bool force){bool result=false;if(object && (force || IsEnabled(object))){Context context;result=true;context.current=0;context.recurse=recurse;context.traversalFlags=9;context.value=value;if(bhkWorld_pRecFunctionA_9)bhkWorld_DoObjectRec(object,&context,bhkWorld_pRecFunctionA_9);}return result;}
+bool bhkWorld_EnableCollision(Object* apObject,bool abEnable,bool abRecurse,bool abForce){bool result=false;if(apObject && (abForce || IsEnabled(apObject))){Context recData;result=true;recData.current=0;recData.recurse=abRecurse;recData.traversalFlags=9;recData.value=abEnable;if(bhkWorld_pRecFunctionA_9)bhkWorld_DoObjectRec(apObject,&recData,bhkWorld_pRecFunctionA_9);}return result;}
 }   // namespace ns_bhkWorld_EnableCollision
 
 // @f4 0x141d712c0
@@ -2749,11 +2749,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d71b20
-bool bhkWorld::DoObjects(NiAVObject* object, bhkWorldNS::ObjectRecData& data,
-                         bhkWorldNS::ObjectCallback callback)
+bool bhkWorld::DoObjects(NiAVObject* apObject, bhkWorldNS::ObjectRecData& arData,
+                         bhkWorldNS::ObjectCallback apFunc)
 {
-    if (object && BSXFlags::GetFlags(object, BSXFlags::kHavok)) {
-        DoObjectRec(object, data, callback);
+    if (apObject && BSXFlags::GetFlags(apObject, BSXFlags::kHavok)) {
+        DoObjectRec(apObject, arData, apFunc);
         return true;
     }
     return false;
@@ -2798,24 +2798,24 @@ typedef void (*WalkCallback)(void* value, WalkArg* arg);
 
 // Walks the node, its payload and its children recursively.
 // src: reasoned name
-void WalkTree(Node* node, WalkArg* arg, WalkCallback callback)
+void WalkTree(Node* apObject, WalkArg* arData, WalkCallback apFunc)
 {
-    if (node == NULL)
+    if (apObject == NULL)
         return;
-    void* value = bhkNPCollisionObject_GetbhkNPCollisionObject(node);
-    if (arg->mode == 0) {
-        uint64_t flags = node->flags;
+    void* value = bhkNPCollisionObject_GetbhkNPCollisionObject(apObject);
+    if (arData->mode == 0) {
+        uint64_t flags = apObject->flags;
         flags &= ~0x10ULL;
         flags |= 6;
-        node->flags = flags;
+        apObject->flags = flags;
     }
     if (value != NULL)
-        callback(value, arg);
-    if (arg->deep != 0) {
-        KidsArray* kids = node->Children();
+        apFunc(value, arData);
+    if (arData->deep != 0) {
+        KidsArray* kids = apObject->Children();
         if (kids != NULL) {
             for (uint32_t i = 0; i < kids->count; ++i)
-                WalkTree(static_cast<Node*>(kids->items[i]), arg, callback);
+                WalkTree(static_cast<Node*>(kids->items[i]), arData, apFunc);
         }
     }
 }
@@ -2879,11 +2879,11 @@ public:
 };
 
 // src: reasoned; sets flag 0x80 and runs vtable slot 47, when there is a node. Name unknown.
-void bhkWorld_RemoveObject(bhkNPCollisionObject* node)
+void bhkWorld_RemoveObject(bhkNPCollisionObject* apCollision)
 {
-    if (node) {
-        node->m_uFlags |= 0x80;
-        node->RemoveFromWorld();
+    if (apCollision) {
+        apCollision->m_uFlags |= 0x80;
+        apCollision->RemoveFromWorld();
     }
 }
 }   // namespace ns_bhkWorld_RemoveObject
@@ -2891,9 +2891,9 @@ void bhkWorld_RemoveObject(bhkNPCollisionObject* node)
 // @f4 0x141d71e00
 namespace ns_bhkWorld_NI2HKObject {
 // Sets bit 0x40 of the 16-bit flag word at +0x18 of the object.
-void bhkWorld_NI2HKObject(void *object)
+void bhkWorld_NI2HKObject(void *apCollision)
 {
-    *(unsigned short *)&((fields::bhkNPCollisionObject *)object)->m_uFlags_Flags |= 0x40;
+    *(unsigned short *)&((fields::bhkNPCollisionObject *)apCollision)->m_uFlags_Flags |= 0x40;
 }
 }   // namespace ns_bhkWorld_NI2HKObject
 
@@ -2918,13 +2918,13 @@ struct ObjectRecData {
 };
 
 // src: reasoned; copies the source enabled state into flag 0x800. Name unknown.
-void bhkWorld_DismemberedLimbObject(Node* node, const ObjectRecData* source)
+void bhkWorld_DismemberedLimbObject(Node* apCollision, const ObjectRecData* arData)
 {
-    if (source->enabled) {
-        node->flags |= 0x800;
+    if (arData->enabled) {
+        apCollision->flags |= 0x800;
         return;
     }
-    node->flags &= 0xf7ff;
+    apCollision->flags &= 0xf7ff;
 }
 }   // namespace ns_bhkWorld_DismemberedLimbObject
 
@@ -2977,8 +2977,8 @@ struct ObjectRecData {
 void bhkNPCollisionObject_SetMotionType(void* target, uint32_t value);
 
 // Forwards the field at 0x10 of the second argument to the handler.
-void bhkWorld_SetMotionOnObject(bhkNPCollisionObject* target, ObjectRecData* param) {
-    bhkNPCollisionObject_SetMotionType(target, param->unk10);
+void bhkWorld_SetMotionOnObject(bhkNPCollisionObject* apCollision, ObjectRecData* arData) {
+    bhkNPCollisionObject_SetMotionType(apCollision, arData->unk10);
 }
 }   // namespace ns_bhkWorld_SetMotionOnObject
 
@@ -2987,7 +2987,7 @@ namespace ns_bhkWorld_GroupObject {
 class bhkNPCollisionObject;
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 
-extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* self, void* arg)
+extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* self, void* arData)
 {
     if (self == nullptr) {
         return;
@@ -2995,7 +2995,7 @@ extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* self, void* arg)
     uint32_t local;
     bhkNPCollisionObject_GetCollisionFilterInfo(self, &local);
     uint16_t lo = static_cast<uint16_t>(local);
-    uint32_t hi = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg) + 0x10);
+    uint32_t hi = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arData) + 0x10);
     uint32_t value = (hi << 16) | lo;
     local = value;
     void** vtable = *reinterpret_cast<void***>(self);
@@ -3018,11 +3018,11 @@ struct ObjectRecData {
 };
 
 // src: reasoned; on bhkNPCollisionObject_IsActive success, counts the state and clears its pending flag. Name unknown.
-void bhkWorld_QActiveObject(bhkNPCollisionObject* a, ObjectRecData* state)
+void bhkWorld_QActiveObject(bhkNPCollisionObject* apCollision, ObjectRecData* arData)
 {
-    if (bhkNPCollisionObject_IsActive(a, state)) {
-        ++state->count;
-        state->bRecurse = false;
+    if (bhkNPCollisionObject_IsActive(apCollision, arData)) {
+        ++arData->count;
+        arData->bRecurse = false;
     }
 }
 }   // namespace ns_bhkWorld_QActiveObject
@@ -3073,14 +3073,14 @@ struct ObjectRecData
 
 uint32_t* bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* object, uint32_t* flags);
 
-void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecData* shapeState)
+void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecData* arData)
 {
     if (object)
     {
         uint32_t flags;
         bhkNPCollisionObject_GetCollisionFilterInfo(object, &flags);
         const uint32_t inactiveFlag = 1u << 14;
-        if (!shapeState->activeCount)
+        if (!arData->activeCount)
             flags |= inactiveFlag;
         else
             flags &= ~inactiveFlag;
@@ -3122,17 +3122,17 @@ void hknpWorldSnapshot_ctor_hknpWorld(void*, unsigned __int64);
 Result1* hknpWorldSnapshot_save_char(void*, void*, unsigned __int64);
 void hknpWorldSnapshot_dtor(void*);
 
-unsigned char bhkWorld::SaveSnapshot(unsigned __int64 auiArg1)
+unsigned char bhkWorld::SaveSnapshot(unsigned __int64 apFileName)
 {
-	Localm158 kLocalm158;
+	Localm158 snapShot;
 	Local8 kLocal8;
 	unsigned __int64 u602 = spWorldNP;
 	if (u602)
 	{
-	hknpWorldSnapshot_ctor_hknpWorld(&kLocalm158, u602);
-	Result1* r1 = hknpWorldSnapshot_save_char(&kLocalm158, &kLocal8, auiArg1);
+	hknpWorldSnapshot_ctor_hknpWorld(&snapShot, u602);
+	Result1* r1 = hknpWorldSnapshot_save_char(&snapShot, &kLocal8, apFileName);
 	unsigned char v1 = !r1->u0;
-	hknpWorldSnapshot_dtor(&kLocalm158);
+	hknpWorldSnapshot_dtor(&snapShot);
 	return (unsigned char)v1;
 	}
 	return 0;
@@ -3414,7 +3414,7 @@ struct bhkWorld {
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-void bhkWorld::RemovePhysicsSystem(hknpPhysicsSystem* system) {
+void bhkWorld::RemovePhysicsSystem(hknpPhysicsSystem* arPhysicsSystem) {
     hknpWorld* world = m_world;
     int mode = 1;
     if (!bhkAutoWorldMark_UseEmptyMarks) {
@@ -3425,7 +3425,7 @@ void bhkWorld::RemovePhysicsSystem(hknpPhysicsSystem* system) {
         world = 0;
         mode = 2;
     }
-    hknpPhysicsSystem* sys = system;
+    hknpPhysicsSystem* sys = arPhysicsSystem;
     sys->removeFromWorld();
     if (world) {
         if (!mode) {
@@ -3532,13 +3532,13 @@ struct bhkWorld
     hknpPhysicsSystem* bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform);
 };
 
-hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform)
+hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* arPhysicsSystem, const PhysicsTransform* arInitialTransf)
 {
     WorldLockScope scope;
     scope.Enter(world);
     ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* storage = thread->allocator->Allocate(sizeof(hknpPhysicsSystem));
-    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, data, world, transform, 0, false, 5) : 0;
+    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, arPhysicsSystem, world, arInitialTransf, 0, false, 5) : 0;
     scope.Leave();
     return system;
 }
@@ -3567,13 +3567,13 @@ class bhkWorld;
 extern "C" uint32_t bhkWorld_uiactionPoolSize;
 extern "C" void** bhkWorld_WindActionPoolA;
 
-extern "C" void bhkWorld_SetGlobalWindActivated(bhkWorld* self, bool value)
+extern "C" void bhkWorld_SetGlobalWindActivated(bhkWorld* self, bool bActivated)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (value == p[0x170]) {
+    if (bActivated == p[0x170]) {
         return;
     }
-    p[0x170] = value;
+    p[0x170] = bActivated;
     uint32_t count = bhkWorld_uiactionPoolSize;
     uint32_t i = 0;
     if (count == 0) {
@@ -3582,7 +3582,7 @@ extern "C" void bhkWorld_SetGlobalWindActivated(bhkWorld* self, bool value)
     do {
         void* entry = bhkWorld_WindActionPoolA[i];
         if (entry != nullptr) {
-            *(reinterpret_cast<uint8_t*>(entry) + 0x58) = value;
+            *(reinterpret_cast<uint8_t*>(entry) + 0x58) = bActivated;
             count = bhkWorld_uiactionPoolSize;
         }
         ++i;
@@ -4077,13 +4077,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141d72e60
-bool bhkPickData::GetAllCollectorRayHitAt(unsigned int index, hknpRayCastQueryResult& hit) const
+bool bhkPickData::GetAllCollectorRayHitAt(unsigned int auiIdx, hknpRayCastQueryResult& arOut) const
 {
     bool found = false;
     if (m_collectorType == ALL_HITS && m_allHitsCollector &&
-        m_allHitsCollector->getNumHits() > static_cast<int>(index)) {
+        m_allHitsCollector->getNumHits() > static_cast<int>(auiIdx)) {
         found = true;
-        static_cast<hknpCollisionResult&>(hit) = m_allHitsCollector->getHits()[index];
+        static_cast<hknpCollisionResult&>(arOut) = m_allHitsCollector->getHits()[auiIdx];
     }
     return found;
 }
@@ -4235,9 +4235,9 @@ struct bhkPickData
     __m128 denominator;
 };
 
-__m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(const bhkPickData* object, const hknpRayCastQueryResult& source)
+__m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(const bhkPickData* object, const hknpRayCastQueryResult& arResult)
 {
-    float numerator = source.m_fraction;
+    float numerator = arResult.m_fraction;
     __m128 denominator = object->denominator;
     __m128 numeratorVector = _mm_load_ss(&numerator);
     __m128 zero = _mm_setzero_ps();
@@ -4495,9 +4495,9 @@ typedef hkHandle<unsigned, 0x7fffffff, hknpConstraintIdDiscriminant> ConstraintH
 class hknpWorld { public: void disableConstraint(ConstraintHandle); };
 struct ConstraintEntry { unsigned char unknown[8]; ConstraintHandle id; };
 
-void onBreakableConstraintForceExceeded(hknpWorld** world, const ConstraintEntry* entry)
+void onBreakableConstraintForceExceeded(hknpWorld** arInput, const ConstraintEntry* arEvent)
 {
-    (*world)->disableConstraint(entry->id);
+    (*arInput)->disableConstraint(arEvent->id);
 }
 }   // namespace ns_onBreakableConstraintForceExceeded
 
@@ -4568,12 +4568,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void bhkSystemFree(void* block)
+void bhkSystemFree(void* p)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
 }
 }   // namespace ns_bhkSystemFree
 
@@ -4594,23 +4594,23 @@ struct Object {
 typedef void (*FUN_VTABLE_DTOR)(void*);
 typedef void (*FUN_VTABLE_DETACH)(void*, void*);
 
-extern "C" int32_t bhkWorld_lambda_d08994a9_operator_call(Object* self, Object* param)
+extern "C" int32_t bhkWorld_lambda_d08994a9_operator_call(Object* self, Object* apObj)
 {
-    RefCounted* obj = param->ptr;
+    RefCounted* obj = apObj->ptr;
     if (obj != nullptr) {
-        param->ptr = nullptr;
+        apObj->ptr = nullptr;
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             FUN_VTABLE_DTOR dtor =
                 reinterpret_cast<FUN_VTABLE_DTOR>(obj->vtable[1]);
             dtor(obj);
         }
     }
-    RefCounted* obj2 = param->ptr;
-    if (obj2 != nullptr && obj2->owner != param) {
+    RefCounted* obj2 = apObj->ptr;
+    if (obj2 != nullptr && obj2->owner != apObj) {
         FUN_VTABLE_DETACH detach =
             reinterpret_cast<FUN_VTABLE_DETACH>(
                 obj2->vtable[0x140 / 8]);
-        detach(obj2, param);
+        detach(obj2, apObj);
     }
     return 0;
 }
@@ -4673,18 +4673,18 @@ struct NiAVObject {
     NiCollisionObject* m_spCollisionObject;
 };
 
-extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(NiAVObject* self)
+extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(NiAVObject* apObj)
 {
-    NiCollisionObject* p = self->m_spCollisionObject;
+    NiCollisionObject* p = apObj->m_spCollisionObject;
     if (p != nullptr) {
-        self->m_spCollisionObject = nullptr;
+        apObj->m_spCollisionObject = nullptr;
         if (_InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis();
         }
     }
-    NiCollisionObject* q = self->m_spCollisionObject;
-    if (q != nullptr && q->m_pkSceneObject != self) {
-        q->SetSceneGraphObject(self);
+    NiCollisionObject* q = apObj->m_spCollisionObject;
+    if (q != nullptr && q->m_pkSceneObject != apObj) {
+        q->SetSceneGraphObject(apObj);
     }
     return 0;
 }
@@ -4840,9 +4840,9 @@ namespace ns_bhkWorld_lambda_dfcf8f7c_operator_call {
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
 // Visitor step: takes the write lock that sits at offset 0x6D8 of the visited object, and asks to keep going.
-uint32_t bhkWorld_lambda_dfcf8f7c_operator_call(void* visitor, char* object)
+uint32_t bhkWorld_lambda_dfcf8f7c_operator_call(void* visitor, char* apWorld)
 {
-    BSReadWriteLock_LockForWrite(reinterpret_cast<BSReadWriteLock*>(object + 0x6d8));
+    BSReadWriteLock_LockForWrite(reinterpret_cast<BSReadWriteLock*>(apWorld + 0x6d8));
     return 1;
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_operator_call
@@ -4857,9 +4857,9 @@ struct hknpBSWorld
 };
 void BSReadWriteLock_LockForWrite(void* apThis);
 
-int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(hknpBSWorld* apThis)
+int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(hknpBSWorld* apWorld)
 {
-	BSReadWriteLock_LockForWrite(&apThis->WorldLock);
+	BSReadWriteLock_LockForWrite(&apWorld->WorldLock);
 	return 1;
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl
@@ -4926,10 +4926,10 @@ struct WorldUnlocker
     int bhkWorld_lambda_7f50d2d3_operator_call(LockedWorld* world);
 };
 
-int WorldUnlocker::bhkWorld_lambda_7f50d2d3_operator_call(LockedWorld* world)
+int WorldUnlocker::bhkWorld_lambda_7f50d2d3_operator_call(LockedWorld* apWorld)
 {
-    world->GetLock().UnlockWrite();
-    world->RemoveReference();
+    apWorld->GetLock().UnlockWrite();
+    apWorld->RemoveReference();
     return 1;
 }
 }   // namespace ns_bhkWorld_lambda_7f50d2d3_operator_call
@@ -5005,11 +5005,11 @@ uint32_t BSCRC32_CRC_hknpBSWorld_bhkWorld(uint64_t* value, uint32_t seed)
 namespace ns_BSCRC32_CRC_hknpBSWorld_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_hknpBSWorld_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_hknpBSWorld_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_hknpBSWorld_BSIntToType
 
@@ -5040,11 +5040,11 @@ struct QwordArray {
 };
 
 // Returns the index of the first element equal to *value, or -1 if absent.
-int Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener(QwordArray* array, uint64_t* value) {
+int Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener(QwordArray* arArray, uint64_t* arValue) {
     int found = -1;
     uint32_t i = 0;
-    while (i < array->count && found == -1) {
-        if (array->data[i] == *value) {
+    while (i < arArray->count && found == -1) {
+        if (arArray->data[i] == *arValue) {
             found = static_cast<int>(i);
         }
         ++i;
@@ -5057,9 +5057,9 @@ int Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener(Qword
 namespace ns_BSTSetBase_ForEach_lambda_6efd7864 {
 void BSTScatterTableBase_ForEachImpl_lambda_6efd7864(void* self, void** value);
 
-void BSTSetBase_ForEach_hknpBodyId(void* self, void* value)
+void BSTSetBase_ForEach_hknpBodyId(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_6efd7864((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_6efd7864
@@ -5068,9 +5068,9 @@ void BSTSetBase_ForEach_hknpBodyId(void* self, void* value)
 namespace ns_BSTSetBase_ForEach_lambda_7f50d2d3 {
 void BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3(void* self, void** value);
 
-void BSTSetBase_ForEach_hknpBSWorld(void* self, void* value)
+void BSTSetBase_ForEach_hknpBSWorld(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_7f50d2d3
@@ -5162,7 +5162,7 @@ struct ForEachFunctor { hknpWorld** world; };
 struct CheckPtr { hknpThreadSafetyCheck* p; };
 
 // src: PC_PDB_2019 0x141d74bc0
-void BSTScatterTableBase_ForEachImpl_lambda_6efd7864(const ScatterTable* table, const ForEachFunctor& functor)
+void BSTScatterTableBase_ForEachImpl_lambda_6efd7864(const ScatterTable* table, const ForEachFunctor& aFunctor)
 {
     ScatterEntry* const base = table->pTable;
     ScatterEntry* entry = 0;
@@ -5182,7 +5182,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_6efd7864(const ScatterTable* table, 
         return;
 
     do {
-        hknpWorld** captured = functor.world;
+        hknpWorld** captured = aFunctor.world;
         hknpBodyId id = entry->value;
         hknpWorld* world = *captured;
         CheckPtr check = {&world->threadSafetyCheck};
@@ -5607,7 +5607,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_bhkCharProxyController(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_bhkCharProxyController(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -5615,12 +5615,12 @@ void BSTScatterTableBase_KillTable_bhkCharProxyController(PoolOwner* owner, void
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5647,7 +5647,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_bhkCharRigidBodyController(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_bhkCharRigidBodyController(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -5655,12 +5655,12 @@ void BSTScatterTableBase_KillTable_bhkCharRigidBodyController(PoolOwner* owner, 
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5700,7 +5700,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_hknpBSWorld(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
+void BSTScatterTableBase_KillTable_hknpBSWorld(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -5709,13 +5709,13 @@ void BSTScatterTableBase_KillTable_hknpBSWorld(EntryTable* table, void (*callbac
             do {
                 --remaining;
                 if (entry->payload) {
-                    callback(entry, entry);
+                    aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage) {
+        if (abFreeMemory) {
             void* memory = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5754,18 +5754,18 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141d75080
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const uint64_t* key) {
+int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     int result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, sentinel);
+            new (entry) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = 1;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
+                if (cur->key == *aKey) {
                     result = -1;
                     break;
                 }
@@ -5778,7 +5778,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -5786,7 +5786,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, sentinel);
+                        new (entry) ScatterEntry(*aKey, sentinel);
                     }
                     result = 1;
                 }
@@ -5822,13 +5822,13 @@ struct HashMap
     bool BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld_BSTSetKeyValuePolicy_BSTScatterTableKernel(void** a_key, void* a_value, void* a_extra);
 };
 
-bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld_BSTSetKeyValuePolicy_BSTScatterTableKernel(void** a_key, void* a_value, void* a_extra)
+bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld_BSTSetKeyValuePolicy_BSTScatterTableKernel(void** aKey, void* aValue, void* arPreviousValue)
 {
-    uint32_t hash = CalculateHash(*a_key);
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld(entries, hash, a_key, a_value, a_extra);
+    uint32_t hash = CalculateHash(*aKey);
+    int result = BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld(entries, hash, aKey, aValue, arPreviousValue);
     while (result == 0) {
         BSTScatterTableBase_Rehash_hknpBSWorld();
-        result = BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld(entries, hash, a_key, a_value, a_extra);
+        result = BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld(entries, hash, aKey, aValue, arPreviousValue);
     }
     return result == 1;
 }
@@ -5895,48 +5895,48 @@ static inline void RemoveReference(Job* job)
     }
 }
 
-void StepHelper_lambda_6bb8fd84(Queue* queue, Pool* pool, uint32_t limit, bool flag)
+void StepHelper_lambda_6bb8fd84(Queue* arGraph, Pool* apJobList, uint32_t aTotalThreads, bool abThread)
 {
     bool empty;
     do {
-        empty = queue->count == 0;
+        empty = arGraph->count == 0;
         if (!empty) {
-            if (queue->count == 1 && queue->entries[0].state == 1) {
-                queue->entries[0].job->Run();
+            if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
+                arGraph->entries[0].job->Run();
             } else {
-                Batch batch;
-                bhkTaskSchedule_ctor(&batch, queue);
-                BSJobs_JobList_Wait(pool);
-                uint32_t count = batch.count;
-                if (limit < count)
-                    count = limit;
-                batch.signalCount = flag ? count : 0;
-                if (batch.signalCount != 0) {
+                Batch schedule;
+                bhkTaskSchedule_ctor(&schedule, arGraph);
+                BSJobs_JobList_Wait(apJobList);
+                uint32_t count = schedule.count;
+                if (aTotalThreads < count)
+                    count = aTotalThreads;
+                schedule.signalCount = abThread ? count : 0;
+                if (schedule.signalCount != 0) {
                     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102) {
                     }
-                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, batch.releaseCount, 0);
+                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.releaseCount, 0);
                 }
                 if (count != 0) {
                     uint64_t remaining = count;
                     do {
-                        BSJobs_JobList_AddJob(pool, &ProcessTaskScheduleFn, &batch, 0);
+                        BSJobs_JobList_AddJob(apJobList, &ProcessTaskScheduleFn, &schedule, 0);
                         --remaining;
                     } while (remaining != 0);
                 }
-                BSJobs_JobList_Submit(pool, 0, !flag);
+                BSJobs_JobList_Submit(apJobList, 0, !abThread);
                 WaitForSingleObjectEx(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->handle, 0xFFFFFFFF, 0);
-                MemoryManager_AutoScrapBuffer_dtor(&batch);
+                MemoryManager_AutoScrapBuffer_dtor(&schedule);
             }
         }
-        Entry* entries = queue->entries;
-        for (int index = queue->count - 1; index >= 0; --index) {
+        Entry* entries = arGraph->entries;
+        for (int index = arGraph->count - 1; index >= 0; --index) {
             Job* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
         }
-        queue->count = 0;
-        queue->field_18 = 0;
+        arGraph->count = 0;
+        arGraph->field_18 = 0;
     } while (!empty);
 }
 }   // namespace ns_StepHelper_lambda_6bb8fd84
@@ -6002,48 +6002,48 @@ static inline void RemoveReference(Job* job)
     }
 }
 
-void StepHelper_lambda_9506c988(Queue* queue, Pool* pool, uint32_t limit, bool flag)
+void StepHelper_lambda_9506c988(Queue* arGraph, Pool* apJobList, uint32_t aTotalThreads, bool abThread)
 {
     bool empty;
     do {
-        empty = queue->count == 0;
+        empty = arGraph->count == 0;
         if (!empty) {
-            if (queue->count == 1 && queue->entries[0].state == 1) {
-                queue->entries[0].job->Run();
+            if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
+                arGraph->entries[0].job->Run();
             } else {
-                Batch batch;
-                bhkTaskSchedule_ctor(&batch, queue);
-                BSJobs_JobList_Wait(pool);
-                uint32_t count = batch.count;
-                if (limit < count)
-                    count = limit;
-                batch.signalCount = flag ? count : 0;
-                if (batch.signalCount != 0) {
+                Batch schedule;
+                bhkTaskSchedule_ctor(&schedule, arGraph);
+                BSJobs_JobList_Wait(apJobList);
+                uint32_t count = schedule.count;
+                if (aTotalThreads < count)
+                    count = aTotalThreads;
+                schedule.signalCount = abThread ? count : 0;
+                if (schedule.signalCount != 0) {
                     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102) {
                     }
-                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, batch.releaseCount, 0);
+                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.releaseCount, 0);
                 }
                 if (count != 0) {
                     uint64_t remaining = count;
                     do {
-                        BSJobs_JobList_AddJob(pool, &ProcessTaskScheduleFn, &batch, 0);
+                        BSJobs_JobList_AddJob(apJobList, &ProcessTaskScheduleFn, &schedule, 0);
                         --remaining;
                     } while (remaining != 0);
                 }
-                BSJobs_JobList_Submit(pool, 0, !flag);
+                BSJobs_JobList_Submit(apJobList, 0, !abThread);
                 WaitForSingleObjectEx(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->handle, 0xFFFFFFFF, 0);
-                MemoryManager_AutoScrapBuffer_dtor(&batch);
+                MemoryManager_AutoScrapBuffer_dtor(&schedule);
             }
         }
-        Entry* entries = queue->entries;
-        for (int index = queue->count - 1; index >= 0; --index) {
+        Entry* entries = arGraph->entries;
+        for (int index = arGraph->count - 1; index >= 0; --index) {
             Job* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
         }
-        queue->count = 0;
-        queue->field_18 = 0;
+        arGraph->count = 0;
+        arGraph->field_18 = 0;
     } while (!empty);
 }
 }   // namespace ns_StepHelper_lambda_9506c988
@@ -6109,48 +6109,48 @@ static inline void RemoveReference(Job* job)
     }
 }
 
-void StepHelper_lambda_a931b903(Queue* queue, Pool* pool, uint32_t limit, bool flag)
+void StepHelper_lambda_a931b903(Queue* arGraph, Pool* apJobList, uint32_t aTotalThreads, bool abThread)
 {
     bool empty;
     do {
-        empty = queue->count == 0;
+        empty = arGraph->count == 0;
         if (!empty) {
-            if (queue->count == 1 && queue->entries[0].state == 1) {
-                queue->entries[0].job->Run();
+            if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
+                arGraph->entries[0].job->Run();
             } else {
-                Batch batch;
-                bhkTaskSchedule_ctor(&batch, queue);
-                BSJobs_JobList_Wait(pool);
-                uint32_t count = batch.count;
-                if (limit < count)
-                    count = limit;
-                batch.signalCount = flag ? count : 0;
-                if (batch.signalCount != 0) {
+                Batch schedule;
+                bhkTaskSchedule_ctor(&schedule, arGraph);
+                BSJobs_JobList_Wait(apJobList);
+                uint32_t count = schedule.count;
+                if (aTotalThreads < count)
+                    count = aTotalThreads;
+                schedule.signalCount = abThread ? count : 0;
+                if (schedule.signalCount != 0) {
                     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102) {
                     }
-                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, batch.releaseCount, 0);
+                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.releaseCount, 0);
                 }
                 if (count != 0) {
                     uint64_t remaining = count;
                     do {
-                        BSJobs_JobList_AddJob(pool, &ProcessTaskScheduleFn, &batch, 0);
+                        BSJobs_JobList_AddJob(apJobList, &ProcessTaskScheduleFn, &schedule, 0);
                         --remaining;
                     } while (remaining != 0);
                 }
-                BSJobs_JobList_Submit(pool, 0, !flag);
+                BSJobs_JobList_Submit(apJobList, 0, !abThread);
                 WaitForSingleObjectEx(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->handle, 0xFFFFFFFF, 0);
-                MemoryManager_AutoScrapBuffer_dtor(&batch);
+                MemoryManager_AutoScrapBuffer_dtor(&schedule);
             }
         }
-        Entry* entries = queue->entries;
-        for (int index = queue->count - 1; index >= 0; --index) {
+        Entry* entries = arGraph->entries;
+        for (int index = arGraph->count - 1; index >= 0; --index) {
             Job* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
         }
-        queue->count = 0;
-        queue->field_18 = 0;
+        arGraph->count = 0;
+        arGraph->field_18 = 0;
     } while (!empty);
 }
 }   // namespace ns_StepHelper_lambda_a931b903
@@ -6216,48 +6216,48 @@ static inline void RemoveReference(Job* job)
     }
 }
 
-void StepHelper_lambda_b42a698c(Queue* queue, Pool* pool, uint32_t limit, bool flag)
+void StepHelper_lambda_b42a698c(Queue* arGraph, Pool* apJobList, uint32_t aTotalThreads, bool abThread)
 {
     bool empty;
     do {
-        empty = queue->count == 0;
+        empty = arGraph->count == 0;
         if (!empty) {
-            if (queue->count == 1 && queue->entries[0].state == 1) {
-                queue->entries[0].job->Run();
+            if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
+                arGraph->entries[0].job->Run();
             } else {
-                Batch batch;
-                bhkTaskSchedule_ctor(&batch, queue);
-                BSJobs_JobList_Wait(pool);
-                uint32_t count = batch.count;
-                if (limit < count)
-                    count = limit;
-                batch.signalCount = flag ? count : 0;
-                if (batch.signalCount != 0) {
+                Batch schedule;
+                bhkTaskSchedule_ctor(&schedule, arGraph);
+                BSJobs_JobList_Wait(apJobList);
+                uint32_t count = schedule.count;
+                if (aTotalThreads < count)
+                    count = aTotalThreads;
+                schedule.signalCount = abThread ? count : 0;
+                if (schedule.signalCount != 0) {
                     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102) {
                     }
-                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, batch.releaseCount, 0);
+                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.releaseCount, 0);
                 }
                 if (count != 0) {
                     uint64_t remaining = count;
                     do {
-                        BSJobs_JobList_AddJob(pool, &ProcessTaskScheduleFn, &batch, 0);
+                        BSJobs_JobList_AddJob(apJobList, &ProcessTaskScheduleFn, &schedule, 0);
                         --remaining;
                     } while (remaining != 0);
                 }
-                BSJobs_JobList_Submit(pool, 0, !flag);
+                BSJobs_JobList_Submit(apJobList, 0, !abThread);
                 WaitForSingleObjectEx(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->handle, 0xFFFFFFFF, 0);
-                MemoryManager_AutoScrapBuffer_dtor(&batch);
+                MemoryManager_AutoScrapBuffer_dtor(&schedule);
             }
         }
-        Entry* entries = queue->entries;
-        for (int index = queue->count - 1; index >= 0; --index) {
+        Entry* entries = arGraph->entries;
+        for (int index = arGraph->count - 1; index >= 0; --index) {
             Job* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
         }
-        queue->count = 0;
-        queue->field_18 = 0;
+        arGraph->count = 0;
+        arGraph->field_18 = 0;
     } while (!empty);
 }
 }   // namespace ns_StepHelper_lambda_b42a698c
@@ -6323,48 +6323,48 @@ static inline void RemoveReference(Job* job)
     }
 }
 
-void StepHelper_lambda_eb280a05(Queue* queue, Pool* pool, uint32_t limit, bool flag)
+void StepHelper_lambda_eb280a05(Queue* arGraph, Pool* apJobList, uint32_t aTotalThreads, bool abThread)
 {
     bool empty;
     do {
-        empty = queue->count == 0;
+        empty = arGraph->count == 0;
         if (!empty) {
-            if (queue->count == 1 && queue->entries[0].state == 1) {
-                queue->entries[0].job->Run();
+            if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
+                arGraph->entries[0].job->Run();
             } else {
-                Batch batch;
-                bhkTaskSchedule_ctor(&batch, queue);
-                BSJobs_JobList_Wait(pool);
-                uint32_t count = batch.count;
-                if (limit < count)
-                    count = limit;
-                batch.signalCount = flag ? count : 0;
-                if (batch.signalCount != 0) {
+                Batch schedule;
+                bhkTaskSchedule_ctor(&schedule, arGraph);
+                BSJobs_JobList_Wait(apJobList);
+                uint32_t count = schedule.count;
+                if (aTotalThreads < count)
+                    count = aTotalThreads;
+                schedule.signalCount = abThread ? count : 0;
+                if (schedule.signalCount != 0) {
                     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102) {
                     }
-                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, batch.releaseCount, 0);
+                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.releaseCount, 0);
                 }
                 if (count != 0) {
                     uint64_t remaining = count;
                     do {
-                        BSJobs_JobList_AddJob(pool, &ProcessTaskScheduleFn, &batch, 0);
+                        BSJobs_JobList_AddJob(apJobList, &ProcessTaskScheduleFn, &schedule, 0);
                         --remaining;
                     } while (remaining != 0);
                 }
-                BSJobs_JobList_Submit(pool, 0, !flag);
+                BSJobs_JobList_Submit(apJobList, 0, !abThread);
                 WaitForSingleObjectEx(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->handle, 0xFFFFFFFF, 0);
-                MemoryManager_AutoScrapBuffer_dtor(&batch);
+                MemoryManager_AutoScrapBuffer_dtor(&schedule);
             }
         }
-        Entry* entries = queue->entries;
-        for (int index = queue->count - 1; index >= 0; --index) {
+        Entry* entries = arGraph->entries;
+        for (int index = arGraph->count - 1; index >= 0; --index) {
             Job* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
         }
-        queue->count = 0;
-        queue->field_18 = 0;
+        arGraph->count = 0;
+        arGraph->field_18 = 0;
     } while (!empty);
 }
 }   // namespace ns_StepHelper_lambda_eb280a05
@@ -6465,21 +6465,21 @@ struct SceneNode : NiAVObject
     unsigned short childCount;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* object, void* context)
+int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object != NULL)
+    if (apAVObject != NULL)
     {
-        object->ClearAttached();
+        apAVObject->ClearAttached();
 
-        SceneNode* node = object->AsNode();
+        SceneNode* node = apAVObject->AsNode();
         if (node != NULL)
         {
             unsigned int count = node->childCount;
             for (unsigned int i = 0; i < count && result != 1; ++i)
             {
                 NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(child, context);
+                result = BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(child, visitor);
             }
         }
     }
@@ -6512,24 +6512,24 @@ struct NiAVObject {
 int bhkWorld_lambda_298d2b16_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        NiAVObject* child = node->m_spCollisionObject;
+    if (apAVObject) {
+        NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
-            result = bhkWorld_lambda_298d2b16_operator_call(context, child);
+            result = bhkWorld_lambda_298d2b16_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            NiAVObject* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     NiAVObject* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(item, visitor);
                 }
             }
         }
@@ -6544,11 +6544,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedAlloc(void* self, uint32_t offset, uint32_t value);
 
-extern "C" void hkAlignedAllocate_BSTLocklessQueue_PtrMultiProdCons(uint32_t value, uint32_t index)
+extern "C" void hkAlignedAllocate_BSTLocklessQueue_PtrMultiProdCons(uint32_t alignment, uint32_t numberOfObjects)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* base = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-    hkMemoryRouter_alignedAlloc(base, index * 0x8200, value);
+    hkMemoryRouter_alignedAlloc(base, numberOfObjects * 0x8200, alignment);
 }
 }   // namespace ns_hkAlignedAllocate
 
@@ -6563,9 +6563,9 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-void hkAlignedDeallocate_BSTLocklessQueue_PtrMultiProdCons(void* p) {
+void hkAlignedDeallocate_BSTLocklessQueue_PtrMultiProdCons(void* ptr) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_alignedFree(r->m_heap, p);
+    hkMemoryRouter_alignedFree(r->m_heap, ptr);
 }
 }   // namespace ns_hkAlignedDeallocate
 
@@ -6619,7 +6619,7 @@ struct BodyManagerSignal
     SignalSlot* hkSignal2_subscribe_hknpBodyManager(BodyManagerCallback function);
 };
 
-SignalSlot* BodyManagerSignal::hkSignal2_subscribe_hknpBodyManager(BodyManagerCallback function)
+SignalSlot* BodyManagerSignal::hkSignal2_subscribe_hknpBodyManager(BodyManagerCallback method)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     SignalSlot* slot = static_cast<SignalSlot*>(router->heap->BlockAlloc(sizeof(SignalSlot)));
@@ -6630,7 +6630,7 @@ SignalSlot* BodyManagerSignal::hkSignal2_subscribe_hknpBodyManager(BodyManagerCa
         void** owner = &slot->object;
         *owner = 0;
         slots = reinterpret_cast<SignalSlot*>(reinterpret_cast<uintptr_t>(slot) | GetFlags());
-        slot->function = function;
+        slot->function = method;
         slot->vtable = hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable;
         return slot;
     }
@@ -7108,7 +7108,7 @@ struct Signal
     unsigned __int64 slots;
 };
 
-void* hkSignal2_subscribe_hkHandle_hknpBSWorld(Signal* signal, void* observer, const void* method, const char* name)
+void* hkSignal2_subscribe_hkHandle_hknpBSWorld(Signal* signal, void* object, const void* method, const char* name)
 {
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -7119,7 +7119,7 @@ void* hkSignal2_subscribe_hkHandle_hknpBSWorld(Signal* signal, void* observer, c
     {
         slot->vftable = hkSlot_vftable;
         slot->next = signal->slots & 0xFFFFFFFFFFFFFFFCull;
-        slot->observer = observer;
+        slot->observer = object;
         SignalSlot*& slotRef = slot;
         unsigned int flags = (unsigned int)signal->slots & 3;
         signal->slots = flags | (unsigned __int64)slotRef;
@@ -7253,11 +7253,11 @@ namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_bhkWorld {
 extern void BSReadWriteLock_LockForRead(void* object);
 
 // src: reasoned name; initializes a retained pointer and acquires its non-null object.
-void** InitializeRetainedObjectPointer(void** destination, void* object)
+void** InitializeRetainedObjectPointer(void** destination, void* apLock)
 {
-    *destination = object;
-    if (object)
-        BSReadWriteLock_LockForRead(object);
+    *destination = apLock;
+    if (apLock)
+        BSReadWriteLock_LockForRead(apLock);
     return destination;
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_bhkWorld
@@ -7577,13 +7577,13 @@ struct Object
 	unsigned __int64 u10;
 };
 
-Object* DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor(Object* apThis, hknpSetBodyMassCommand* apArg1, unsigned __int64 auiArg2)
+Object* DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor(Object* apThis, hknpSetBodyMassCommand* arNPCommand, unsigned __int64 apPhysicsWorld)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
-	unsigned int v0 = apArg1->m_massOrNegativeDensity;
-	apThis->u10 = auiArg2;
+	apThis->u0 = arNPCommand->u0;
+	apThis->u4 = arNPCommand->u4;
+	apThis->u8 = arNPCommand->u8;
+	unsigned int v0 = arNPCommand->m_massOrNegativeDensity;
+	apThis->u10 = apPhysicsWorld;
 	apThis->uc = v0;
 	return apThis;
 }
@@ -7687,22 +7687,22 @@ struct Big : hknpSetBodyTransformCommand
     uint64_t field50;  // 0x50
 };
 
-Big* DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld(Big* self, hknpSetBodyTransformCommand* src, uint64_t id)
+Big* DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld(Big* self, hknpSetBodyTransformCommand* arNPCommand, uint64_t apPhysicsWorld)
 {
     uint64_t* tail = &self->field50;
-    self->field00 = src->field00;
-    self->field04 = src->field04;
-    self->m_bodyId = src->m_bodyId;
-    self->m_activationBehavior = src->m_activationBehavior;
-    __m128 a = src->v20;
-    __m128 b = src->v30;
-    __m128 c = src->v40;
-    __m128 d = src->v10;
+    self->field00 = arNPCommand->field00;
+    self->field04 = arNPCommand->field04;
+    self->m_bodyId = arNPCommand->m_bodyId;
+    self->m_activationBehavior = arNPCommand->m_activationBehavior;
+    __m128 a = arNPCommand->v20;
+    __m128 b = arNPCommand->v30;
+    __m128 c = arNPCommand->v40;
+    __m128 d = arNPCommand->v10;
     self->v10 = d;
     self->v20 = a;
     self->v30 = b;
     self->v40 = c;
-    *tail = id;
+    *tail = apPhysicsWorld;
     return self;
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld
@@ -7745,16 +7745,16 @@ struct Data
     uint64_t field30; // 0x30
 };
 
-Data* DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld(Data* self, Data* src, uint64_t id)
+Data* DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld(Data* self, Data* arNPCommand, uint64_t apPhysicsWorld)
 {
     uint64_t* tail = &self->field30;
-    self->field00 = src->field00;
-    self->field04 = src->field04;
-    self->field08 = src->field08;
+    self->field00 = arNPCommand->field00;
+    self->field04 = arNPCommand->field04;
+    self->field08 = arNPCommand->field08;
     Data* result = self;
-    self->v10 = src->v10;
-    self->v20 = src->v20;
-    *tail = id;
+    self->v10 = arNPCommand->v10;
+    self->v20 = arNPCommand->v20;
+    *tail = apPhysicsWorld;
     return result;
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld
@@ -7888,13 +7888,13 @@ struct LocalMemberSlot : HavokSlot
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_bhkTrapListener(HavokSignalHead* a_signal, void* a_object, Method a_method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_bhkTrapListener(HavokSignalHead* _slots, void* object, Method method)
 {
 	m_vtable = &hkSlot_vftable;
-	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
-	m_object = a_object;
-	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
-	m_method = a_method;
+	m_next = _slots->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = object;
+	_slots->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(_slots->m_slots) & 3);
+	m_method = method;
 	m_vtable = &hkSignal2_MemberSlot_vftable_bhkTrapListener;
 	return this;
 }
@@ -7944,13 +7944,13 @@ struct LocalMemberSlot : HavokSlot
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpSolverData(HavokSignalHead* a_signal, void* a_object, Method a_method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpSolverData(HavokSignalHead* _slots, void* object, Method method)
 {
 	m_vtable = &hkSlot_vftable;
-	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
-	m_object = a_object;
-	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
-	m_method = a_method;
+	m_next = _slots->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = object;
+	_slots->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(_slots->m_slots) & 3);
+	m_method = method;
 	m_vtable = &hkSignal2_MemberSlot_vftable_hknpSolverData;
 	return this;
 }
@@ -8000,13 +8000,13 @@ struct LocalMemberSlot : HavokSlot
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal3_MemberSlot_ctor(HavokSignalHead* a_signal, void* a_object, Method a_method)
+LocalMemberSlot* LocalMemberSlot::hkSignal3_MemberSlot_ctor(HavokSignalHead* _slots, void* object, Method method)
 {
 	m_vtable = &hkSlot_vftable;
-	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
-	m_object = a_object;
-	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
-	m_method = a_method;
+	m_next = _slots->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = object;
+	_slots->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(_slots->m_slots) & 3);
+	m_method = method;
 	m_vtable = &hkSignal3_MemberSlot_vftable_hknpConstraintCinfo;
 	return this;
 }
@@ -8056,13 +8056,13 @@ struct LocalMemberSlot : HavokSlot
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hkHandle(HavokSignalHead* a_signal, void* a_object, Method a_method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hkHandle(HavokSignalHead* _slots, void* object, Method method)
 {
 	m_vtable = &hkSlot_vftable;
-	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
-	m_object = a_object;
-	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
-	m_method = a_method;
+	m_next = _slots->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = object;
+	_slots->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(_slots->m_slots) & 3);
+	m_method = method;
 	m_vtable = &hkSignal2_MemberSlot_vftable_hknpWorld_hkHandle_uint_2_hknpConstraintIdDiscriminant_hknpBSWorld;
 	return this;
 }
@@ -8112,13 +8112,13 @@ struct LocalMemberSlot : HavokSlot
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld(HavokSignalHead* a_signal, void* a_object, Method a_method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld(HavokSignalHead* _slots, void* object, Method method)
 {
 	m_vtable = &hkSlot_vftable;
-	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
-	m_object = a_object;
-	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
-	m_method = a_method;
+	m_next = _slots->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = object;
+	_slots->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(_slots->m_slots) & 3);
+	m_method = method;
 	m_vtable = &hkSignal2_MemberSlot_vftable_hknpBodyId_hknpBSWorld;
 	return this;
 }
@@ -10102,12 +10102,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void DeferredPhysicsWorld_Command_operator_delete(void* block)
+void DeferredPhysicsWorld_Command_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_operator_delete
 
@@ -10597,13 +10597,13 @@ struct SizedBlock
     unsigned short recordedSize;
 };
 
-void SizedBlock::hknpBSWorld_operator_delete(unsigned long long a_size)
+void SizedBlock::hknpBSWorld_operator_delete(unsigned long long nbytes)
 {
     if (recordedSize != 0xffff) {
-        a_size = recordedSize;
+        nbytes = recordedSize;
     }
     ThreadMemoryContext* context = static_cast<ThreadMemoryContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->allocator->Free(this, static_cast<unsigned int>(a_size));
+    context->allocator->Free(this, static_cast<unsigned int>(nbytes));
 }
 }   // namespace ns_hknpBSWorld_operator_delete
 
@@ -10647,14 +10647,14 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" Cls* BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_operator_assign(Cls* self, void* value)
+extern "C" Cls* BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_operator_assign(Cls* self, void* arRhs)
 {
-    if (value != self->ptr) {
-        BSReadWriteLock_LockForRead(value);
+    if (arRhs != self->ptr) {
+        BSReadWriteLock_LockForRead(arRhs);
         if (self->ptr != nullptr) {
             BSReadWriteLock_UnlockRead(self->ptr);
         }
-        self->ptr = value;
+        self->ptr = arRhs;
     }
     return self;
 }
@@ -10665,9 +10665,9 @@ namespace ns_hknpBodyQuality_operator_eq {
 int hkString_memCmp(const void* a, const void* b, unsigned long long size);
 
 // src: reasoned; true when the 16-byte values compare equal through hkString_memCmp. Name unknown.
-bool hknpBodyQuality_operator_eq(const void* a, const void* b)
+bool hknpBodyQuality_operator_eq(const void* a, const void* other)
 {
-    return hkString_memCmp(a, b, 0x10) == 0;
+    return hkString_memCmp(a, other, 0x10) == 0;
 }
 }   // namespace ns_hknpBodyQuality_operator_eq
 
@@ -10682,8 +10682,8 @@ public:
 };
 
 // Unlocks the object and drops a reference; always continues.
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call(void* unused, LockedObject** object) {
-    LockedObject* locked = *object;
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call(void* unused, LockedObject** akKey) {
+    LockedObject* locked = *akKey;
     locked->lock.UnlockWrite();
     locked->removeReference();
     return 1;
@@ -10701,9 +10701,9 @@ struct Arg1
 
 void BSReadWriteLock_LockForWrite(unsigned __int64);
 
-unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call(void*, Arg1* apArg1)
+unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call(void*, Arg1* akKey)
 {
-	BSReadWriteLock_LockForWrite(apArg1->u0 + 0x6d8);
+	BSReadWriteLock_LockForWrite(akKey->u0 + 0x6d8);
 	return 1;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call
@@ -11665,12 +11665,12 @@ struct KeywordPointerArray
 };
 
 // Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
+uint32_t BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
     const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
+    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add
@@ -11687,7 +11687,7 @@ struct Cls {
     BSTArrayBase base;
 };
 
-extern "C" void BSTArray_Add_DeferredPhysicsWorld(Cls* self, const __m128* item)
+extern "C" void BSTArray_Add_DeferredPhysicsWorld(Cls* self, const __m128* amValue)
 {
     struct {
         void* vtable;
@@ -11698,9 +11698,9 @@ extern "C" void BSTArray_Add_DeferredPhysicsWorld(Cls* self, const __m128* item)
     uint32_t index = BSTArrayBase_AddUninitialized(&self->base, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), self->capacity, 0x20);
     __m128* dest = reinterpret_cast<__m128*>(reinterpret_cast<uint8_t*>(self->data) + (static_cast<uint64_t>(index) << 5));
     if (dest != nullptr) {
-        __m128 a = item[0];
+        __m128 a = amValue[0];
         dest[0] = a;
-        __m128 b = item[1];
+        __m128 b = amValue[1];
         dest[1] = b;
     }
 }
@@ -11941,7 +11941,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0xfff) == 0) {
@@ -11950,7 +11950,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_40
             break;
         }
     }
-    items[head & 0xfff] = item;
+    items[head & 0xfff] = apElement;
     long tail = writeTail;
     if (items[tail & 0xfff]) {
         do {
@@ -12103,10 +12103,10 @@ struct BhkCharProxyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkCharProxyControllerPtrArray::Clear(bool freeMemory)
+void BhkCharProxyControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12124,10 +12124,10 @@ struct BhkCharRigidBodyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkCharRigidBodyControllerPtrArray::Clear(bool freeMemory)
+void BhkCharRigidBodyControllerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12145,10 +12145,10 @@ struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkIWorldStepListenerPtrArray::Clear(bool freeMemory)
+void BhkIWorldStepListenerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12216,9 +12216,9 @@ namespace ns_BSTArray_Clear_hknpSetBodyMassCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyMassCommand(void* array, bool releaseStorage) {
+void BSTArray_Clear_hknpSetBodyMassCommand(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12232,9 +12232,9 @@ namespace ns_BSTArray_Clear_hknpSetBodyPositionCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyPositionCommand(void* array, bool releaseStorage) {
+void BSTArray_Clear_hknpSetBodyPositionCommand(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12248,9 +12248,9 @@ namespace ns_BSTArray_Clear_hknpSetBodyTransformCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyTransformCommand(void* array, bool releaseStorage) {
+void BSTArray_Clear_hknpSetBodyTransformCommand(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12264,9 +12264,9 @@ namespace ns_BSTArray_Clear_hknpSetBodyVelocityCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyVelocityCommand(void* array, bool releaseStorage) {
+void BSTArray_Clear_hknpSetBodyVelocityCommand(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12280,9 +12280,9 @@ namespace ns_BSTArray_Clear_AddConstraintImmediateCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_AddConstraintImmediateCmd(void* array, bool releaseStorage) {
+void BSTArray_Clear_AddConstraintImmediateCmd(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12296,9 +12296,9 @@ namespace ns_BSTArray_Clear_AddDynamicBodyContactCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_AddDynamicBodyContactCmd(void* array, bool releaseStorage) {
+void BSTArray_Clear_AddDynamicBodyContactCmd(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12346,7 +12346,7 @@ struct Object4
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* BSTAlignedHeapArrayAllocatorBase_Deallocate(Object*);
 
-void BSTArray_Clear_DeferredHkObjectInteractionsCmd(Object* apArg1, unsigned char apArg2)
+void BSTArray_Clear_DeferredHkObjectInteractionsCmd(Object* apArg1, unsigned char abFreeMemory)
 {
     Object3* value9 = (Object3*)apArg1->m0;
     if (apArg1->m0 != 0)
@@ -12373,7 +12373,7 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(Object* apArg1, unsigned cha
             } while ((cur2) != 0);
             value7 = cur;
         }
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(apArg1);
         }
@@ -12388,9 +12388,9 @@ namespace ns_BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array, bool releaseStorage) {
+void BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12404,9 +12404,9 @@ namespace ns_BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array, bool releaseStorage) {
+void BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12420,9 +12420,9 @@ namespace ns_BSTArray_Clear_SetCharRBLinVelCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_SetCharRBLinVelCmd(void* array, bool releaseStorage) {
+void BSTArray_Clear_SetCharRBLinVelCmd(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12455,7 +12455,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Clear_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(Arr* arr, bool freeMem) {
+void BSTArray_Clear_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -12467,7 +12467,7 @@ void BSTArray_Clear_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(Arr* arr, 
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
         }
         arr->size = 0;
@@ -12496,7 +12496,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Clear_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(Arr* arr, bool freeMem) {
+void BSTArray_Clear_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -12508,7 +12508,7 @@ void BSTArray_Clear_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(Arr* a
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
         }
         arr->size = 0;
@@ -12532,7 +12532,7 @@ struct DeferredPhysicsWorld_ThreadLocalCommandsArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array: destroys every item; frees the block too when freeMemory is set.
-void DeferredPhysicsWorld_ThreadLocalCommandsArray::Clear(bool freeMemory)
+void DeferredPhysicsWorld_ThreadLocalCommandsArray::Clear(bool abFreeMemory)
 {
     if (data) {
         DeferredPhysicsWorld_ThreadLocalCommands* items = static_cast<DeferredPhysicsWorld_ThreadLocalCommands*>(data);
@@ -12540,7 +12540,7 @@ void DeferredPhysicsWorld_ThreadLocalCommandsArray::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; i++) {
             items[i].DeferredPhysicsWorld_ThreadLocalCommands_dtor();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -12553,9 +12553,9 @@ namespace ns_BSTArray_Clear_TriggerVolumeEventCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_TriggerVolumeEventCmd(void* array, bool releaseStorage) {
+void BSTArray_Clear_TriggerVolumeEventCmd(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -12581,12 +12581,12 @@ struct EntryArray
 void BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(EntryArray* array, uint32_t first, uint32_t count);
 void BSTArrayHeapAllocator_Deallocate(Entry** entries);
 
-void EntryArray::BSTArray_Clear_NiPointer_bhkNPCollisionObject(bool releaseStorage)
+void EntryArray::BSTArray_Clear_NiPointer_bhkNPCollisionObject(bool abFreeMemory)
 {
     if (entries)
     {
         BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(this, 0, size);
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(&entries);
         size = 0;
     }
@@ -12624,7 +12624,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_hkRefPtr(RefCountedArray* array, bool freeMemory)
+void BSTArray_Clear_hkRefPtr(RefCountedArray* array, bool abFreeMemory)
 {
     RefCountedObject** item = static_cast<RefCountedObject**>(array->allocator.data);
     if (item) {
@@ -12637,7 +12637,7 @@ void BSTArray_Clear_hkRefPtr(RefCountedArray* array, bool freeMemory)
             *item = 0;
             ++item;
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -12713,10 +12713,10 @@ struct EntryArray
 };
 
 // Constructs count entries in place, starting at index.
-void BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(EntryArray* array, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(EntryArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &array->data[index];
-    for (uint32_t i = 0; i < count; ++i) {
+    Entry* entry = &array->data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         new (entry) Entry;
         ++entry;
     }
@@ -12728,7 +12728,7 @@ namespace ns_BSTArray_ConstructDefaultItems_bhkNPCollisionObject {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
 struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, uint32_t count); };
-void ArraySlotArray::ConstructRange(uint32_t index, uint32_t count) { ArraySlot24* p = data + index; for (uint32_t i = 0; i < count; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
+void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_bhkNPCollisionObject
 
 // @f4 0x141d7b1f0
@@ -12741,12 +12741,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_bhkCharProxyController(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_bhkCharProxyController(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharProxyController
 
@@ -12760,12 +12760,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_bhkCharRigidBodyController(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_bhkCharRigidBodyController(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharRigidBodyController
 
@@ -12779,12 +12779,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_hknpBSWorld(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_hknpBSWorld(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBSWorld
 
@@ -12816,10 +12816,10 @@ struct HavokReferenceElementArray {
 };
 
 // src: reasoned name (destroys count elements from start)
-void DestructHavokElements(HavokReferenceElementArray* array, unsigned int start, unsigned int count)
+void DestructHavokElements(HavokReferenceElementArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    HavokReferenceElement* elements = array->data + start;
-    for (unsigned int i = 0; i < count; i++)
+    HavokReferenceElement* elements = array->data + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++)
         elements[i].~HavokReferenceElement();
 }
 }   // namespace ns_BSTArray_DestructItems_Command
@@ -12865,10 +12865,10 @@ struct Holder
     void BSTArray_DestructItems_DeferredHkObjectInteractionsCmd(uint32_t start, uint32_t count);
 };
 
-void Holder::BSTArray_DestructItems_DeferredHkObjectInteractionsCmd(uint32_t start, uint32_t count)
+void Holder::BSTArray_DestructItems_DeferredHkObjectInteractionsCmd(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry18* e = entries + start;
-    for (uint32_t i = 0; i < count; ++i)
+    Entry18* e = entries + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
         e[i].ClearAndDeallocate();
 }
 }   // namespace ns_BSTArray_DestructItems_DeferredHkObjectInteractionsCmd
@@ -12878,7 +12878,7 @@ namespace ns_BSTArray_DestructItems_bhkCharProxyManager_ThreadLocalCharRBDeferre
 struct Element96 { char bytes[0x60]; };
 void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(Element96* e);
 struct Element96Array { Element96* data; void DestroyRange(uint32_t index, uint32_t count); };
-void Element96Array::DestroyRange(uint32_t index, uint32_t count) { Element96* p = data + index; for (uint32_t i = 0; i < count; i++) bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(&p[i]); }
+void Element96Array::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { Element96* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(&p[i]); }
 }   // namespace ns_BSTArray_DestructItems_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds
 
 // @f4 0x141d7b550
@@ -12899,10 +12899,10 @@ struct BSPathingNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPathingNodeArray::BSTArray_DestructItems_bhkCharRigidBodyManager(uint32_t start, uint32_t count)
+void BSPathingNodeArray::BSTArray_DestructItems_bhkCharRigidBodyManager(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingNode* item = &static_cast<BSPathingNode*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPathingNode* item = &static_cast<BSPathingNode*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor();
         ++item;
     }
@@ -12918,10 +12918,10 @@ struct ElementArrayOwner
     uint8_t* elements;
 };
 
-void BSTArray_DestructItems_DeferredPhysicsWorld(ElementArrayOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_DeferredPhysicsWorld(ElementArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* element = owner->elements + (uint64_t)index * 0xa8;
-    for (uint32_t i = 0; i < count; ++i)
+    uint8_t* element = owner->elements + (uint64_t)aiStartIndex * 0xa8;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         DeferredPhysicsWorld_ThreadLocalCommands_dtor(element);
         element += 0xa8;
@@ -13087,12 +13087,12 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_hknpBSWorld(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_hknpBSWorld(Entry* apStart, Entry* apEnd)
 {
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
+    while (IsEmpty(apStart, apEnd)) {
+        ++apStart;
     }
-    return a_begin;
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_hknpBSWorld
 
@@ -13129,10 +13129,10 @@ void* bhkWorld_GethkOrigin(void* self)
 namespace ns_BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash
@@ -13473,9 +13473,9 @@ struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BhkIWorldStepListenerPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BhkIWorldStepListenerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BhkIWorldStepListener*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BhkIWorldStepListener*));
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems
 
@@ -13803,7 +13803,7 @@ void BSTScatterTableBase_Rehash_hknpBSWorld(Table_BSTScatterTableBase_Rehash_hkn
 
 // @f4 0x141d7c320
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove {
-void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -13811,13 +13811,13 @@ void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, 
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove
@@ -13858,12 +13858,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_hknpBSWorld(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_hknpBSWorld(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -13873,7 +13873,7 @@ bool BSTScatterTableKernel_SetAt_hknpBSWorld(SetTable* table, SetEntry* entries,
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -13882,7 +13882,7 @@ bool BSTScatterTableKernel_SetAt_hknpBSWorld(SetTable* table, SetEntry* entries,
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -13926,12 +13926,12 @@ inline unsigned int HashKey(const unsigned __int64& a_key)
 }
 
 // Inserts the key with its value, growing the table while it is full; true when the key was new.
-bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld(const unsigned __int64& a_key, void* a_value)
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld(const unsigned __int64& aKey, void* aValue)
 {
-	unsigned int hash = HashKey(a_key);
-	bool inserted;
+	unsigned int hash = HashKey(aKey);
+	bool functor;
 	int result;
-	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld(m_entries, hash, a_key, a_value, &inserted)) == 0)
+	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld(m_entries, hash, aKey, aValue, &functor)) == 0)
 		BSTScatterTableBase_Rehash_hknpBSWorld();
 	return result == 1;
 }
@@ -13955,10 +13955,10 @@ bool BSTArrayHeapAllocator_Reallocate(OwnerArray_BSTArray_SetSize_DeferredPhysic
 void BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredPhysicsWorld* array, uint32_t first, uint32_t count);
 void BSTArray_DestructItems_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredPhysicsWorld* array, uint32_t first, uint32_t count);
 
-bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredPhysicsWorld* array, uint32_t newSize)
+bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredPhysicsWorld* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         Owner* e = static_cast<Owner*>(array->allocator.data);
         if (e) {
             uint32_t count = array->count.size;
@@ -13974,26 +13974,26 @@ bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredP
         }
     } else {
         uint32_t size = array->count.size;
-        if (newSize == size) {
+        if (aiNewSize == size) {
             ok = true;
         } else {
             uint32_t capacity = array->allocator.capacity;
-            if (newSize > capacity) {
+            if (aiNewSize > capacity) {
                 if (capacity == 0)
-                    ok = BSTArrayHeapAllocator_Allocate(array, newSize, 0xa8);
+                    ok = BSTArrayHeapAllocator_Allocate(array, aiNewSize, 0xa8);
                 else
-                    ok = BSTArrayHeapAllocator_Reallocate(array, newSize, size, 0, 0, 0xa8);
+                    ok = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, 0xa8);
                 if (ok)
-                    BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(array, array->count.size, newSize - array->count.size);
-            } else if (newSize < size) {
-                BSTArray_DestructItems_DeferredPhysicsWorld(array, newSize, size - newSize);
+                    BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(array, array->count.size, aiNewSize - array->count.size);
+            } else if (aiNewSize < size) {
+                BSTArray_DestructItems_DeferredPhysicsWorld(array, aiNewSize, size - aiNewSize);
             } else {
-                BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(array, array->count.size, newSize - array->count.size);
+                BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(array, array->count.size, aiNewSize - array->count.size);
             }
         }
     }
     if (ok)
-        array->count.size = newSize;
+        array->count.size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_SetSize_DeferredPhysicsWorld
@@ -14008,26 +14008,26 @@ struct Array {
     void BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(unsigned int start, unsigned int count);
     bool BSTArray_SetSize_bhkNPCollisionObject(unsigned int newSize);
 };
-bool Array::BSTArray_SetSize_bhkNPCollisionObject(unsigned int newSize) {
+bool Array::BSTArray_SetSize_bhkNPCollisionObject(unsigned int aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
-            BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(newSize, size);
-            size = newSize;
+            BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(aiNewSize, size);
+            size = aiNewSize;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) ok = BSTArrayHeapAllocator_Allocate(newSize, 0x18);
-        else ok = BSTArrayHeapAllocator_Reallocate(newSize, size, 0, 0, 0x18);
+    } else if (aiNewSize > capacity) {
+        if (capacity == 0) ok = BSTArrayHeapAllocator_Allocate(aiNewSize, 0x18);
+        else ok = BSTArrayHeapAllocator_Reallocate(aiNewSize, size, 0, 0, 0x18);
         if (!ok) goto done;
-        BSTArray_ConstructDefaultItems_bhkNPCollisionObject(size, newSize - size);
-    } else if (newSize < size) {
-        BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(newSize, size - newSize);
+        BSTArray_ConstructDefaultItems_bhkNPCollisionObject(size, aiNewSize - size);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_bhkNPCollisionObject(size, newSize - size);
+        BSTArray_ConstructDefaultItems_bhkNPCollisionObject(size, aiNewSize - size);
     }
-    size = newSize;
+    size = aiNewSize;
 done:
     return ok;
 }
@@ -14113,9 +14113,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d7c7d0
-bool BSTArraySetSize::SetSize(uint32_t newSize) {
+bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             Elem* p = static_cast<Elem*>(GetData());
             uint32_t count = size;
@@ -14125,24 +14125,24 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > GetCapacity()) {
+    } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(newSize, sizeof(Elem));
+            ok = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
+            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            ConstructDefaultItemsInline(size, newSize - size);
+            ConstructDefaultItemsInline(size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_hkRefPtr(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_hkRefPtr(this, aiNewSize, size - aiNewSize);
     } else {
-        ConstructDefaultItemsInline(size, newSize - size);
+        ConstructDefaultItemsInline(size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -14160,10 +14160,10 @@ struct bhkTaskSchedule
 
 extern HANDLE bhkTaskSchedule_TasksAvailSema;
 
-void bhkTaskSchedule::SetupThreads(uint32_t value)
+void bhkTaskSchedule::SetupThreads(uint32_t aThreadCount)
 {
-    ThreadCount = value;
-    if (value == 0)
+    ThreadCount = aThreadCount;
+    if (aThreadCount == 0)
         return;
     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102)
         ;
@@ -14259,11 +14259,11 @@ struct Array
 };
 
 // src: New Vegas Havok array release reference.
-void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ObjectInteraction));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ObjectInteraction));
     data = 0;
     capacity = 0x80000000;
 }
@@ -14289,11 +14289,11 @@ struct Array
     void hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hclFullClothJob));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hclFullClothJob));
     data = 0;
     capacity = 0x80000000;
 }
@@ -14322,7 +14322,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x141d7cb40
-void Signal::Fire(Arg arg) {
+void Signal::Fire(Arg p0) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -14333,7 +14333,7 @@ void Signal::Fire(Arg arg) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg);
+            cur->Call(p0);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -14377,9 +14377,9 @@ struct Callback {
 };
 
 // src: reasoned; calls the stored function with the two arguments. Name unknown.
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const Callback* callback, void* a, void* b)
+void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const Callback* callback, void* p0, void* p1)
 {
-    return callback->function(a, b);
+    return callback->function(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call
 
@@ -14393,9 +14393,9 @@ struct Callback {
 };
 
 // src: reasoned; calls the stored function with the two arguments (a second callback type). Name unknown.
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const Callback* callback, void* a, void* b)
+void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const Callback* callback, void* p0, void* p1)
 {
-    return callback->function(a, b);
+    return callback->function(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call
 
@@ -14410,9 +14410,9 @@ struct hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call_Callback
     void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* a, void* b) const;
 };
 
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call_Callback::hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* a, void* b) const
+void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call_Callback::hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* p0, void* p1) const
 {
-    return function(a, b);
+    return function(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call
 
@@ -14507,9 +14507,9 @@ struct ConstraintMemberSlot
 };
 
 // Forwards the signal to the bound member function.
-void ConstraintMemberSlot::hkSignal3_MemberSlot_call_hknpConstraintCinfo(hknpWorld* world, const hknpConstraintCinfo* cinfo, hknpConstraintId id)
+void ConstraintMemberSlot::hkSignal3_MemberSlot_call_hknpConstraintCinfo(hknpWorld* p0, const hknpConstraintCinfo* p1, hknpConstraintId p2)
 {
-    (object->*method)(world, cinfo, id);
+    (object->*method)(p0, p1, p2);
 }
 }   // namespace ns_hkSignal3_MemberSlot_call_hknpConstraintCinfo
 
@@ -14873,9 +14873,9 @@ private:
 // src: PC_PDB_2019 0x141d7d900
 template <>
 Dummy* hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::getNext(
-    Dummy* iterator, unsigned int key) const
+    Dummy* it, unsigned int key) const
 {
-    int index = static_cast<int>(reinterpret_cast<intptr_t>(iterator)) + 1;
+    int index = static_cast<int>(reinterpret_cast<intptr_t>(it)) + 1;
     for (;;) {
         for (; index <= m_hashMod; ++index) {
             const unsigned int entryKey = m_elem[index].key;
@@ -14972,12 +14972,12 @@ template void hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsign
 
 // @f4 0x141d7daf0
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod {
-int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod(void* a, void* b, int c)
+int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15030,12 +15030,12 @@ int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* b, int c)
 
 // @f4 0x141d7db70
 namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld {
-int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15046,12 +15046,12 @@ int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld(void* a, void* b
 
 // @f4 0x141d7db90
 namespace ns_hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo {
-int hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo(void* a, void* b, int c)
+int hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15062,12 +15062,12 @@ int hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo(void* a, void* b, int c
 
 // @f4 0x141d7dbb0
 namespace ns_hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld {
-int hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15111,7 +15111,7 @@ struct Handle
 };
 
 // Calls the object's fifth virtual function; the handle argument is unused.
-void bhkTrapListener_onBodyAddedSignal(bhkTrapListener* a_object, Handle a_handle)
+void bhkTrapListener_onBodyAddedSignal(bhkTrapListener* a_object, Handle apWorld)
 {
 	a_object->onBodyAddedSignalImpl();
 }
@@ -15138,7 +15138,7 @@ struct Handle
 };
 
 // Calls the object's fourth virtual function; the handle argument is unused.
-void bhkTrapListener_onBodyRemovedSignal(bhkTrapListener* a_object, Handle a_handle)
+void bhkTrapListener_onBodyRemovedSignal(bhkTrapListener* a_object, Handle apWorld)
 {
 	a_object->onBodyRemovedSignalImpl();
 }

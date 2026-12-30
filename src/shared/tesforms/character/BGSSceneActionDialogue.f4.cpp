@@ -1345,14 +1345,14 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                         }
                         else if (actor == TESObjectREFR_pPlayerRefr && ((spref) == pPlayer_2 || iHeadTrackTargetA.size >= 1))
                         {
-                            TESObjectRefSmartPtr sphead(actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(4)));
-                            if (!sphead)
+                            TESObjectRefSmartPtr spdialogHeadTarget(actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(4)));
+                            if (!spdialogHeadTarget)
                             {
                                 EndAction(apParentScene);
                             }
                             else
                             {
-                                Actor* headActor = sphead->cFormType == 0x41 ? static_cast<Actor*>((TESObjectREFR*)sphead) : 0;
+                                Actor* headActor = spdialogHeadTarget->cFormType == 0x41 ? static_cast<Actor*>((TESObjectREFR*)spdialogHeadTarget) : 0;
                                 if (headActor && !Actor_IsPathing(headActor))
                                 {
                                     if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen != 0)
@@ -1390,8 +1390,8 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                 {
                     if (iHeadTrackTargetA.size > 0)
                     {
-                        TESObjectRefSmartPtr spdialogHeadTarget(pQuest->GetAliasedRef(static_cast<unsigned int*>(iHeadTrackTargetA.data)[iHeadTargetValue]));
-                        if (spdialogHeadTarget)
+                        TESObjectRefSmartPtr sphead(pQuest->GetAliasedRef(static_cast<unsigned int*>(iHeadTrackTargetA.data)[iHeadTargetValue]));
+                        if (sphead)
                         {
                             pPlayer_2->UpdateDialogueRotation();
                             pPlayer_2->UpdateDialogueMenuFOV(false);

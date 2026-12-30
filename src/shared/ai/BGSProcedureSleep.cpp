@@ -94,9 +94,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureSleep_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureSleep_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -119,9 +119,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureSleep_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureSleep_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -297,9 +297,9 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-bool BGSProcedureSit_ValidateExecState(const BGSProcedureSit* context, IProcedureTreeExecState* object)
+bool BGSProcedureSit_ValidateExecState(const BGSProcedureSit* context, IProcedureTreeExecState* arState)
 {
-    Result* result = object->QType();
+    Result* result = arState->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 }
 }   // namespace ns_BGSProcedureSit_ValidateExecState
@@ -361,11 +361,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1406ff200
-void BGSProcedureSit::InitExecState(BGSProcessContext& context) const
+void BGSProcedureSit::InitExecState(BGSProcessContext& arContext) const
 {
-    BGSProcedureSitSleepExecState& state = static_cast<BGSProcedureSitSleepExecState&>(*context.execState);
+    BGSProcedureSitSleepExecState& state = static_cast<BGSProcedureSitSleepExecState&>(*arContext.execState);
     if (!state.target) {
-        state.target = GetParam<IAITarget>(context, 0);
+        state.target = GetParam<IAITarget>(arContext, 0);
         state.sleep = false;
     }
 }
@@ -754,9 +754,9 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-bool BGSProcedureSleep_ValidateExecState(const BGSProcedureSleep* context, IProcedureTreeExecState* object)
+bool BGSProcedureSleep_ValidateExecState(const BGSProcedureSleep* context, IProcedureTreeExecState* arState)
 {
-    Result* result = object->QType();
+    Result* result = arState->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 }
 }   // namespace ns_BGSProcedureSleep_ValidateExecState
@@ -801,11 +801,11 @@ public:
 };
 
 // Makes sure the context's state has its procedure instance: creates it for the owner's target when it is missing.
-void BGSProcedureSleep::InitExecState(BGSProcessContext& context)
+void BGSProcedureSleep::InitExecState(BGSProcessContext& arContext)
 {
-    ProcedureState* state = context.rExecState;
+    ProcedureState* state = arContext.rExecState;
     if (!state->instance) {
-        void* target = context.rParams->PackageData;
+        void* target = arContext.rParams->PackageData;
         state->instance = static_cast<BGSProcedureSleep*>(BGSProcedureBase_ParameterArray_GetParam_2(0, target));
         state->instanceCreated = true;
     }
@@ -818,15 +818,15 @@ class BGSProcedureSleep;
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
-extern "C" void BGSProcedureSleep_InitActorLocation(void* self, void* keyPtr, void* out)
+extern "C" void BGSProcedureSleep_InitActorLocation(void* self, void* arContext, void* arVisitor)
 {
-    void* vtable = *reinterpret_cast<void**>(keyPtr);
+    void* vtable = *reinterpret_cast<void**>(arContext);
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x10);
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
     if (result != nullptr) {
         void* obj = reinterpret_cast<uint8_t*>(result) - 8;
         if (obj != nullptr) {
-            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(arVisitor, obj);
         }
     }
 }
@@ -1049,13 +1049,13 @@ struct BSPathingRequest
 Object3* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void*, void*);
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-void BGSProcedureSitSleepExecState::InitSit(IAITarget* apArg2)
+void BGSProcedureSitSleepExecState::InitSit(IAITarget* apFurniture)
 {
     void* value6 = m10;
     if (m10 != 0)
     {
         void* value = m10;
-        void* result = m10->QType(apArg2);
+        void* result = m10->QType(apFurniture);
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
@@ -1064,7 +1064,7 @@ void BGSProcedureSitSleepExecState::InitSit(IAITarget* apArg2)
         }
         value6 = value;
     }
-    m8 = apArg2;
+    m8 = apFurniture;
     (&m10)[0] = 0;
     if (m18 != 0)
     {
@@ -1137,7 +1137,7 @@ struct BGSProcedureSitSleepExecState
 };
 
 // Hands the held object back to its handler, then resets the slot for a new owner.
-void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAITarget* newOwner)
+void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAITarget* apFurniture)
 {
     BGSProcedureActivateExecState* current = object;
     if (current)
@@ -1147,7 +1147,7 @@ void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAIT
         if (handler)
             handler->Release(current);
     }
-    owner = newOwner;
+    owner = apFurniture;
     object = 0;
     reference.Reset();
     unk20 = true;
@@ -1168,13 +1168,13 @@ struct BGSProcedureSitSleepExecState {
     void* unk10;
 };
 
-extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* self, IAITarget* arg)
+extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* self, IAITarget* apFurniture)
 {
     void* rdi = self->unk10;
-    self->unk08 = arg;
+    self->unk08 = apFurniture;
     if (rdi != nullptr) {
-        if (arg != nullptr) {
-            BGSProcedureActivateExecState_SetExternalTarget(rdi, arg);
+        if (apFurniture != nullptr) {
+            BGSProcedureActivateExecState_SetExternalTarget(rdi, apFurniture);
             return;
         }
         void** vtbl = *reinterpret_cast<void***>(rdi);
@@ -1230,10 +1230,10 @@ struct BGSProcedureSitSleepExecState {
 };
 
 // Stores value and notifies the listener.
-void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* incoming) {
-    value = *incoming;
+void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* arNewPath) {
+    value = *arNewPath;
     if (listener) {
-        BGSProcedureActivateExecState_SetPathRequest(listener, incoming);
+        BGSProcedureActivateExecState_SetPathRequest(listener, arNewPath);
     }
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_SetPathRequest
@@ -1344,9 +1344,9 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureSitSleepExecState_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureSitSleepExecState_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureSitSleepExecState_Process(BGSProcedureSitSleepExecState* self, void* arg)
+extern "C" void BGSProcedureSitSleepExecState_Process(BGSProcedureSitSleepExecState* self, void* arContext)
 {
-    void* vtable = *reinterpret_cast<void**>(arg);
+    void* vtable = *reinterpret_cast<void**>(arContext);
     void* obj = *reinterpret_cast<void**>(vtable);
     if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300) == nullptr) {
         return;
@@ -1359,10 +1359,10 @@ extern "C" void BGSProcedureSitSleepExecState_Process(BGSProcedureSitSleepExecSt
         if (result > 3) {
             return;
         }
-        BGSProcedureSitSleepExecState_ProcessLow(self, arg);
+        BGSProcedureSitSleepExecState_ProcessLow(self, arContext);
         return;
     }
-    BGSProcedureSitSleepExecState_ProcessHigh(self, arg);
+    BGSProcedureSitSleepExecState_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_Process
 
@@ -1896,9 +1896,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureSleep_lambda_2fcc54d8_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureSleep_lambda_2fcc54d8_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1910,9 +1910,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureSleep_lambda_43f76067_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureSleep_lambda_43f76067_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1924,9 +1924,9 @@ namespace ns_BGSProcedureSleep_lambda_a4c30ab0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureSleep_lambda_a4c30ab0_operator_call(void*, void** handle)
+bool BGSProcedureSleep_lambda_a4c30ab0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureSleep_lambda_a4c30ab0_operator_call
@@ -1938,9 +1938,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureSleep_lambda_a4c30ab0_helper_func_cdecl(void* const& item)
+bool BGSProcedureSleep_lambda_a4c30ab0_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureSleep_lambda_a4c30ab0_helper_func_cdecl
@@ -1952,10 +1952,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureSleep_lambda_c44ef9a0_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureSleep_lambda_c44ef9a0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1972,10 +1972,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureSleep_lambda_c44ef9a0_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureSleep_lambda_c44ef9a0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1998,10 +1998,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureSleep_lambda_6e495837_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureSleep_lambda_6e495837_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureSleep_lambda_6e495837_operator_call
@@ -2031,10 +2031,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureSleep_lambda_42c335c2_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureSleep_lambda_42c335c2_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureSleep_lambda_42c335c2_operator_call
@@ -2047,9 +2047,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* pOld = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->iRefCount);
@@ -2213,11 +2213,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureSit;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSit(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSit(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureSit;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSit
@@ -2250,12 +2250,12 @@ struct SleepProcedureCreator
     SleepProcedureCreator* AutoRegisterFactory_ctor_BGSProcedureSleep(const FixedString& name);
 };
 
-SleepProcedureCreator* SleepProcedureCreator::AutoRegisterFactory_ctor_BGSProcedureSleep(const FixedString& name)
+SleepProcedureCreator* SleepProcedureCreator::AutoRegisterFactory_ctor_BGSProcedureSleep(const FixedString& aIdentifier)
 {
     dispatch = AutoRegisterFactory_vftable_BGSProcedureSleep;
     SleepProcedureCreator* creator = this;
     ProcedureFactoryManager* manager = BSTSingletonImplicit_QInstance_IProcedure();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(manager->Table(), name, creator);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(manager->Table(), aIdentifier, creator);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSleep
@@ -2896,9 +2896,9 @@ struct Entry
 
 extern Entry kProcedureSitParamTypes_0_bRequired[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSitParamTypes(void* object, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSitParamTypes(void* object, uint32_t iparamIndex)
 {
-    return kProcedureSitParamTypes_0_bRequired[index].unknown000;
+    return kProcedureSitParamTypes_0_bRequired[iparamIndex].unknown000;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSitParamTypes
 
@@ -2911,9 +2911,9 @@ struct Entry18b
 };
 extern Entry18b kProcedureSleepParamTypes_0_bRequired[];
 
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes(void* apThis, unsigned int auiIndex)
+unsigned char BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes(void* apThis, unsigned int iparamIndex)
 {
-	return kProcedureSleepParamTypes_0_bRequired[auiIndex].ucValue;
+	return kProcedureSleepParamTypes_0_bRequired[iparamIndex].ucValue;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes
 
@@ -2980,9 +2980,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes(uint32_t iparamIndex)
 {
-    kProcedureSitParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureSitParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes
 
@@ -3010,9 +3010,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes(uint32_t iparamIndex)
 {
-    kProcedureSleepParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureSleepParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes
 
@@ -3120,10 +3120,10 @@ struct PathingRequestFlyLand
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release(PathingRequestFlyLand* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release(PathingRequestFlyLand* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release
 
@@ -3138,9 +3138,9 @@ struct PathingRequestFlyLand
 };
 
 // Sets the value.
-void PathingRequestFlyLand::PathingRequestFlyLand_SetLandingRef(const uint32_t& value)
+void PathingRequestFlyLand::PathingRequestFlyLand_SetLandingRef(const uint32_t& ahLandingRef)
 {
-    this->hLandingRef = value;
+    this->hLandingRef = ahLandingRef;
 }
 }   // namespace ns_PathingRequestFlyLand_SetLandingRef
 

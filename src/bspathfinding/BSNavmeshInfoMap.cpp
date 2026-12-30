@@ -78,13 +78,13 @@ void AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(NavMeshInfoList* list, NavMes
 void BSNavmeshInfoMap_TraverseConnectedNavmeshInfos(NavMeshInfoMap* map, NavMeshInfo* start, FindWithinRadiusVisitor* visitor);
 
 // Puts the starting navmesh info into the results and then adds every connected one within the radius.
-void BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(NavMeshInfoMap* map, NavMeshInfo* start, const SearchOrigin* origin, float radius,
-                   NavMeshInfoList* results)
+void BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(NavMeshInfoMap* map, NavMeshInfo* arStartInfo, const SearchOrigin* arCenter, float afRadius,
+                   NavMeshInfoList* arOutInfos)
 {
     // The value is kept aside because the first call is given the parameter itself.
-    NavMeshInfo* first = start;
-    AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(results, &start);
-    FindWithinRadiusVisitor visitor(results, origin, radius * radius);
+    NavMeshInfo* first = arStartInfo;
+    AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(arOutInfos, &arStartInfo);
+    FindWithinRadiusVisitor visitor(arOutInfos, arCenter, afRadius * afRadius);
     BSNavmeshInfoMap_TraverseConnectedNavmeshInfos(map, first, &visitor);
 }
 }   // namespace ns_BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint
@@ -134,11 +134,11 @@ public:
     }
 };
 
-uint32_t AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(FunctorArray* array, ScriptFunctor* const& entry)
+uint32_t AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(FunctorArray* arArray, ScriptFunctor* const& arValue)
 {
-    uint32_t found = array->Find(entry);
+    uint32_t found = arArray->Find(arValue);
     if (found == UINT32_MAX)
-        found = array->Append(entry);
+        found = arArray->Append(arValue);
     return found;
 }
 }   // namespace ns_AddUnique_BSNavmeshInfo_BSScrapArrayAllocator
@@ -299,7 +299,7 @@ extern bool  BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(ListNode** s
 
 // src: unnamed in the executable's symbol table, it reads no string, and its only
 // cross-reference is the game's own function table, so it keeps its address name.
-bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack(ListNode** slot, void* const* value)
+bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack(ListNode** slot, void* const* aValue)
 {
     if (*slot == 0 && !BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(slot))
         return false;
@@ -313,7 +313,7 @@ bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack(ListNode** slot, void* 
         unsigned char* bytes = static_cast<unsigned char*>(block);
         bytes += 0x10;
         if (bytes != 0)
-            *reinterpret_cast<void**>(bytes) = *value;
+            *reinterpret_cast<void**>(bytes) = *aValue;
 
         ListNode* node = static_cast<ListNode*>(block);
         node->next = *slot;
@@ -431,7 +431,7 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Allocate(void*, int, int);
 
-void* BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode(void* apArg1, void* apArg2)
+void* BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode(void* apArg1, void* aP0)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -444,7 +444,7 @@ void* BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode(void* apArg1, void*
         void* ptr = (char*)result + 0x10;
         if (ptr != 0)
         {
-            void* value = *reinterpret_cast<void**>(apArg2);
+            void* value = *reinterpret_cast<void**>(aP0);
             *reinterpret_cast<void**>(ptr) = value;
         }
     }
@@ -466,13 +466,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTListScrapAllocator_BSNavmeshInfo_Deallocate(ScrapAllocator*, void* block)
+void BSTListScrapAllocator_BSNavmeshInfo_Deallocate(ScrapAllocator*, void* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apNode);
 }
 }   // namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Deallocate
 

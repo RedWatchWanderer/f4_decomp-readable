@@ -430,23 +430,23 @@ static inline Scaleform::GFx::Value GetTextFormat(BSGFxObject& text) {
 
 // src: PC_PDB_2019 0x140ad5450
 void HUDSubtitleText::UpdateDisplayObject() {
-    const auto event = displayEvent.CopyEventData(kClearDirty);
-    const bool hasSubtitle = event.value.HasValue();
+    const auto subtitleEvent = displayEvent.CopyEventData(kClearDirty);
+    const bool hasSubtitle = subtitleEvent.value.HasValue();
 
-    if (event.dirty) {
+    if (subtitleEvent.dirty) {
         isLong = false;
         isWide = false;
         SetWidgetDisplayEnabled(hasSubtitle);
         if (hasSubtitle) {
             object.SetMemberString("VerticalAutoSize", "none");
-            speakerName.SetText(event.value.Get().speaker.QString());
-            subtitleText.SetText(event.value.Get().subtitle.QString());
+            speakerName.SetText(subtitleEvent.value.Get().speaker.QString());
+            subtitleText.SetText(subtitleEvent.value.Get().subtitle.QString());
 
             BSGFxObject& text = subtitleText.object;
             int maxScroll = text.GetMemberInt("maxScrollV");
-            BSGFxObject format(GetTextFormat(text));
-            format.SetMemberUInt("size", fontSize);
-            text.InvokeT<Scaleform::GFx::Value>("setTextFormat", format);
+            BSGFxObject textFormat(GetTextFormat(text));
+            textFormat.SetMemberUInt("size", fontSize);
+            text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
             text.SetMemberFloat("width", textWidth);
             text.SetMemberFloat("height", textHeight);
             text.SetMemberFloat("x", textX);
@@ -456,8 +456,8 @@ void HUDSubtitleText::UpdateDisplayObject() {
             float x = textX;
             while (maxScroll > 1 && size > uMidSubtitleFontSize.uValue.u) {
                 --size;
-                format.SetMemberUInt("size", size);
-                text.InvokeT<Scaleform::GFx::Value>("setTextFormat", format);
+                textFormat.SetMemberUInt("size", size);
+                text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
                 maxScroll = text.GetMemberInt("maxScrollV");
             }
             if (maxScroll > 1) {
@@ -481,8 +481,8 @@ void HUDSubtitleText::UpdateDisplayObject() {
 
                 while (maxScroll > 1 && size > uMinSubtitleFontSize.uValue.u) {
                     --size;
-                    format.SetMemberUInt("size", size);
-                    text.InvokeT<Scaleform::GFx::Value>("setTextFormat", format);
+                    textFormat.SetMemberUInt("size", size);
+                    text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
                     maxScroll = text.GetMemberInt("maxScrollV");
                 }
             }
@@ -1042,13 +1042,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(object);
@@ -1093,13 +1093,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(object);

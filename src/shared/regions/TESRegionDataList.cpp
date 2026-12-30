@@ -77,11 +77,11 @@ struct TESRegionDataList
 
 void* TESRegionDataList_Find(TESRegionDataList* self, uint32_t key);
 
-bool TESRegionDataList::Add(TESRegionData* item)
+bool TESRegionDataList::Add(TESRegionData* apData)
 {
-    if (item)
+    if (apData)
     {
-        uint32_t key = item->GetKey();
+        uint32_t key = apData->GetKey();
         if (!TESRegionDataList_Find(this, key))
         {
             if (m_item)
@@ -90,7 +90,7 @@ bool TESRegionDataList::Add(TESRegionData* item)
                 node->next = m_pkNext;
                 m_pkNext = node;
             }
-            m_item = item;
+            m_item = apData;
             return true;
         }
     }
@@ -130,23 +130,23 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_Deallocate(void*,void*,bool);
 void MemoryManager_UpdateInitState(void*,int*);
 
-bool TESRegionDataList::RemoveRDL(TESRegionData* object)
+bool TESRegionDataList::RemoveRDL(TESRegionData* apData)
 {
-    if (object == 0)
+    if (apData == 0)
         return false;
 
-    TESRegionData* target = object;
+    TESRegionData* target = apData;
     Node* it = this;
     if (this != 0)
     {
         do
         {
-            if (it->object == object)
+            if (it->object == apData)
                 goto found;
             it = it->next;
         } while (it != 0);
     }
-    target = TESRegionDataList_Find(this, object->GetID());
+    target = TESRegionDataList_Find(this, apData->GetID());
 found:
     if (target == 0)
         return false;
@@ -453,7 +453,7 @@ struct TESRegionDataList
     TESRegionData* Find(uint32_t count);
 };
 
-TESRegionData*TESRegionDataList::Find(uint32_t count)
+TESRegionData*TESRegionDataList::Find(uint32_t aFind)
 {
     TESRegionDataList* current = this;
     while (current != nullptr)
@@ -461,7 +461,7 @@ TESRegionData*TESRegionDataList::Find(uint32_t count)
         TESRegionData* node = current->m_item;
         if (node != nullptr)
         {
-            if (node->GetID() == count)
+            if (node->GetID() == aFind)
                 return node;
         }
         current = current->m_pkNext;
@@ -586,10 +586,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_TESRegionData_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_TESRegionData_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -598,8 +598,8 @@ void BSSimpleList_TESRegionData_AddHead(ValueChainNode* head, void** source, Val
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -609,7 +609,7 @@ void BSSimpleList_TESRegionData_AddHead(ValueChainNode* head, void** source, Val
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_TESRegionData_AddHead
 
@@ -652,7 +652,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_TESRegionData_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -675,8 +675,8 @@ void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDe
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_TESRegionData_RemoveAll(second, 0);
@@ -690,8 +690,8 @@ void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDe
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_TESRegionData_RemoveAll(node, 0);
@@ -766,7 +766,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_TESRegionData_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_TESRegionData_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -775,9 +775,9 @@ void BSSimpleList_TESRegionData_RemoveHead(ItemList* list, NodeCallback callback
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

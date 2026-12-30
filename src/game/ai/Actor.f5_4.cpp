@@ -1055,9 +1055,9 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
         {
             if (bKeepOnNavmesh || (bVisible && fDistSqr > fvisibleNavMeshMoveDistSqr) || (!bVisible && fDistSqr > fnotVisibleNavMeshMoveDistSqr))
             {
-                NiPoint3 tmpMove = arPos;
-                NiPoint3 moveDelta = arDeltaMove;
-                AdjustPosition(&tmpMove, arActor.GetHeading(), &moveDelta, 0.0f);
+                NiPoint3 tmpLoc = arPos;
+                NiPoint3 tmpMove = arDeltaMove;
+                AdjustPosition(&tmpLoc, arActor.GetHeading(), &tmpMove, 0.0f);
 
                 float fheightNavMesh = -FLT_MAX;
                 BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
@@ -1069,14 +1069,14 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                 {
                     pathingLoc.GetNavMeshAndTriangle(spmesh, ustriangle);
                     if (spmesh)
-                        spmesh->ComputeTriangleZForLocation(ustriangle, tmpMove, fheightNavMesh);
+                        spmesh->ComputeTriangleZForLocation(ustriangle, tmpLoc, fheightNavMesh);
                 }
                 else if (bKeepOnNavmesh)
                 {
                     IMovementQueryState* pState = arActor.spMovementController->QueryMovementInterface(IMovementQueryPathFollowing_TypeString);
-                    NiPoint3A tmpLoc;
-                    if (pState && pState->GetCurrentLocation(0.0f, tmpLoc))
-                        fheightNavMesh = tmpLoc.z;
+                    NiPoint3A pathLocation;
+                    if (pState && pState->GetCurrentLocation(0.0f, pathLocation))
+                        fheightNavMesh = pathLocation.z;
                 }
 
                 if (fheightNavMesh > -FLT_MAX)
@@ -1094,20 +1094,20 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                         if (fWaterHeight == -FLT_MAX)
                         {
                             if (arActor.pRace->GetFlagBit(7)) pController->iWantState = 2; else pController->iWantState = 0;
-                            tmpMove.z = fheightNavMesh;
+                            tmpLoc.z = fheightNavMesh;
                         }
-                        else if (tmpMove.z > fWaterHeight)
+                        else if (tmpLoc.z > fWaterHeight)
                         {
-                            tmpMove.z = fWaterHeight;
+                            tmpLoc.z = fWaterHeight;
                         }
-                        else if (tmpMove.z < fheightNavMesh && fheightNavMesh < fWaterHeight)
+                        else if (tmpLoc.z < fheightNavMesh && fheightNavMesh < fWaterHeight)
                         {
-                            tmpMove.z = fheightNavMesh;
+                            tmpLoc.z = fheightNavMesh;
                         }
                     }
                     else if (aeSitState == SIT_SLEEP_STATE_NORMAL)
                     {
-                        tmpMove.z = fheightNavMesh;
+                        tmpLoc.z = fheightNavMesh;
                     }
 
                     // Q14: declared at outer scope for local normal load ordering
@@ -1144,18 +1144,18 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                         pController->ApplyRotation(hkrot, true);
                     }
 
-                    DirectX::XMVECTOR kMoveDelta = ToVector(tmpMove - arPos);
+                    DirectX::XMVECTOR kMoveDelta = ToVector(tmpLoc - arPos);
                     NiPoint3 kVelocity = bhkWorld_uiNumPhysicsStepsS ? ToPoint(DirectX::XMVectorMultiply(DirectX::XMVectorReciprocal(DirectX::XMVectorReplicate((float)bhkWorld_uiNumPhysicsStepsS * bhkWorld_fStepTimeS)), kMoveDelta)) : NiPoint3::ZERO;
 
                     if (pController->IsRBController())
                     {
                         hkVector4f hkloc;
-                        SetScaledVector(hkloc, tmpMove, fBS2HkScaleSC_Actor);
+                        SetScaledVector(hkloc, tmpLoc, fBS2HkScaleSC_Actor);
                         pController->SetPosition(hkloc, true, false);
                     }
                     else
                     {
-                        pController->SetPosition(tmpMove);
+                        pController->SetPosition(tmpLoc);
                         eResult = MOVE_RESULT_MOVED;
                     }
                     if (pController->context.getState() == hknpCharacterState::HKNP_CHARACTER_IN_AIR)

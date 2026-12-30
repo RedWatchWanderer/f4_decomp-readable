@@ -496,10 +496,10 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
     AutoMemContext memContext(0x2C);
     uint64_t desc = arShape.GetVertexDesc();
     bool b32bitPositions = PrecisionState(desc) == 1;
-    uint32_t uivertSize = VertexSize(&arShape);
-    uint32_t uivertOffset = b32bitPositions ? 8 : 0;
-    uint32_t uidstVertSize = uivertSize - uivertOffset;
-    uint8_t* pvb_current = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uivertSize);
+    uint32_t uidstVertSize = VertexSize(&arShape);
+    uint32_t uivertSizeIncrease = b32bitPositions ? 8 : 0;
+    uint32_t uivertSize = uidstVertSize - uivertSizeIncrease;
+    uint8_t* pvb_current = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uidstVertSize);
     uint16_t* pib_current = (uint16_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalPrims * 3 * 2);
     uint32_t uitotalIndexCount = 0;
     {
@@ -508,31 +508,31 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         uint8_t* vertexOut = pvb_current;
         uint16_t* indexOut = pib_current;
         for (uint32_t l = 0; l < 3; ++l) {
-            ForEach1(PackVisitor(&l, &mesh_offsets, &usindexOffset, &uidstVertSize, &uivertSize, &b32bitPositions, &vertexOut, &uivertOffset, &uitotalIndexCount, &indexOut));
+            ForEach1(PackVisitor(&l, &mesh_offsets, &usindexOffset, &uivertSize, &uidstVertSize, &b32bitPositions, &vertexOut, &uivertSizeIncrease, &uitotalIndexCount, &indexOut));
         }
     }
 
     NiPoint3* ppos = (NiPoint3*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * 3 * 4);
     NiPoint3* pnbt = (NiPoint3*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * 9 * 4);
-    uint8_t* src = pvb_current + uivertOffset;
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].x, 12, (const uint16_t*)src, uivertSize, uiTotalVerts);
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].y, 12, (const uint16_t*)(src + 2), uivertSize, uiTotalVerts);
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].z, 12, (const uint16_t*)(src + 4), uivertSize, uiTotalVerts);
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&pnbt[2 * uiTotalVerts].x, 12, (const uint16_t*)(src + 6), uivertSize, uiTotalVerts);
+    uint8_t* src = pvb_current + uivertSizeIncrease;
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].x, 12, (const uint16_t*)src, uidstVertSize, uiTotalVerts);
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].y, 12, (const uint16_t*)(src + 2), uidstVertSize, uiTotalVerts);
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].z, 12, (const uint16_t*)(src + 4), uidstVertSize, uiTotalVerts);
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&pnbt[2 * uiTotalVerts].x, 12, (const uint16_t*)(src + 6), uidstVertSize, uiTotalVerts);
 
     if (desc & 0x200800000000000ULL) {
         uint32_t n = arShape.GetVertexAttributeOffset(3);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].x, 3, pvb_current + n, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].y, 3, pvb_current + n + 1, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].z, 3, pvb_current + n + 2, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].y, 3, pvb_current + n + 3, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].x, 3, pvb_current + n, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].y, 3, pvb_current + n + 1, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].z, 3, pvb_current + n + 2, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].y, 3, pvb_current + n + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
     }
     if (desc & 0x401000000000000ULL) {
         uint32_t t = arShape.GetVertexAttributeOffset(4);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].x, 3, pvb_current + t, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].y, 3, pvb_current + t + 1, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].z, 3, pvb_current + t + 2, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].z, 3, pvb_current + t + 3, uivertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].x, 3, pvb_current + t, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].y, 3, pvb_current + t + 1, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].z, 3, pvb_current + t + 2, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].z, 3, pvb_current + t + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
     }
 
     BSShaderProperty* property = arShape.shaderProperty;
@@ -542,10 +542,10 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         doColorRemap = true;
         if (desc & 0x802000000000000ULL) {
             uint32_t c = arShape.GetVertexAttributeOffset(5);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].r, 4, pvb_current + c, uivertSize, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].g, 4, pvb_current + c + 1, uivertSize, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].b, 4, pvb_current + c + 2, uivertSize, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].a, 4, pvb_current + c + 3, uivertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].r, 4, pvb_current + c, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].g, 4, pvb_current + c + 1, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].b, 4, pvb_current + c + 2, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].a, 4, pvb_current + c + 3, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
         } else {
             for (uint32_t i = 0; i < uiTotalVerts; ++i)
                 pcolors[i] = NiColorA_WHITE;
@@ -571,9 +571,9 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         }
         uint8_t bfirstBoundMerged = 0;
         uint32_t l = 0;
-        uint32_t count = 0;
+        uint32_t uivertOffset = 0;
         for (; l < 3; ++l) {
-            ForEach2(UnpackVisitor(this, &l, &added, &bfirstBoundMerged, &b, &apFadeNode, &ppos, &count, &pnbt, &doColorRemap, &pcolors));
+            ForEach2(UnpackVisitor(this, &l, &added, &bfirstBoundMerged, &b, &apFadeNode, &ppos, &uivertOffset, &pnbt, &doColorRemap, &pcolors));
         }
     }
 
@@ -590,39 +590,39 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
             f[1] = p.y;
             f[2] = p.z;
             f[3] = bitangents[i].x;
-            out += uivertSize;
+            out += uidstVertSize;
         }
     } else {
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)pvb_current, uidstVertSize, &ppos[0].x, 12, uiTotalVerts);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 2), uidstVertSize, &ppos[0].y, 12, uiTotalVerts);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 4), uidstVertSize, &ppos[0].z, 12, uiTotalVerts);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 6), uidstVertSize, &pnbt[2 * uiTotalVerts].x, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)pvb_current, uivertSize, &ppos[0].x, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 2), uivertSize, &ppos[0].y, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 4), uivertSize, &ppos[0].z, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 6), uivertSize, &pnbt[2 * uiTotalVerts].x, 12, uiTotalVerts);
     }
 
     if (desc & 0x200800000000000ULL) {
         uint8_t* n = pvb_current + AttributeOffset(desc, 14);
-        BSGraphics::Utility::ConvertFloatToUByteStream(n, uivertSize, &pnbt[0].x, 12, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertFloatToUByteStream(n + 1, uivertSize, &pnbt[0].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertFloatToUByteStream(n + 2, uivertSize, &pnbt[0].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertFloatToUByteStream(n + 3, uivertSize, &pnbt[2 * uiTotalVerts].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(n, uidstVertSize, &pnbt[0].x, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(n + 1, uidstVertSize, &pnbt[0].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(n + 2, uidstVertSize, &pnbt[0].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(n + 3, uidstVertSize, &pnbt[2 * uiTotalVerts].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
     }
     if (desc & 0x401000000000000ULL) {
         uint8_t* t = pvb_current + AttributeOffset(desc, 18);
-        BSGraphics::Utility::ConvertFloatToUByteStream(t, uivertSize, &pnbt[uiTotalVerts].x, 12, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertFloatToUByteStream(t + 1, uivertSize, &pnbt[uiTotalVerts].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertFloatToUByteStream(t + 2, uivertSize, &pnbt[uiTotalVerts].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertFloatToUByteStream(t + 3, uivertSize, &pnbt[2 * uiTotalVerts].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(t, uidstVertSize, &pnbt[uiTotalVerts].x, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(t + 1, uidstVertSize, &pnbt[uiTotalVerts].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(t + 2, uidstVertSize, &pnbt[uiTotalVerts].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertFloatToUByteStream(t + 3, uidstVertSize, &pnbt[2 * uiTotalVerts].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
     }
     if (doColorRemap) {
         if (desc & 0x802000000000000ULL) {
             uint8_t* c = pvb_current + AttributeOffset(desc, 22);
-            BSGraphics::Utility::ConvertFloatToUByteStream(c, uivertSize, &pcolors[0].r, 16, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertFloatToUByteStream(c + 1, uivertSize, &pcolors[0].g, 16, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertFloatToUByteStream(c + 2, uivertSize, &pcolors[0].b, 16, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertFloatToUByteStream(c + 3, uivertSize, &pcolors[0].a, 16, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertFloatToUByteStream(c, uidstVertSize, &pcolors[0].r, 16, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertFloatToUByteStream(c + 1, uidstVertSize, &pcolors[0].g, 16, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertFloatToUByteStream(c + 2, uidstVertSize, &pcolors[0].b, 16, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertFloatToUByteStream(c + 3, uidstVertSize, &pcolors[0].a, 16, uiTotalVerts, 0.0f, 1.0f, 0);
         } else {
-            uivertSize += 4;
-            uint8_t* withColor = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uivertSize);
+            uidstVertSize += 4;
+            uint8_t* withColor = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uidstVertSize);
             desc = BSGraphics::Utility::InsertVertexColors(pvb_current, desc, uiTotalVerts, pcolors, withColor);
             BSMeshCombinerUtility::TryScrapFree(pvb_current);
             pvb_current = withColor;
@@ -630,7 +630,7 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         }
     }
 
-    uint32_t uitotalSize = uiTotalVerts * uivertSize;
+    uint32_t uitotalSize = uiTotalVerts * uidstVertSize;
     BSGraphics::TriShape* data = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb_current, desc, pib_current, uitotalIndexCount);
     arShape.TriangleCount = uiTotalPrims;
     BSMeshCombinerUtility::TryScrapFree(ppos);
@@ -1075,7 +1075,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     unsigned short *pshapeIds = static_cast<unsigned short *>(BSMeshCombinerUtility_TryScrapAlloc(uishapeIdSize));
 
     unsigned int totalIndexBeingCopied = 0;
-    unsigned short currentShapeIndex = 0;
+    unsigned short indexOffset = 0;
     unsigned char *pvertexBuffer_current = pvertexBuffer;
     unsigned short *pindexBuffer_current = pindexBuffer;
     MeshOffsetsTree meshOffsets;
@@ -1093,19 +1093,19 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
 
     BSMergeInstancedTriShape::ShapeData *pshapeDatas = static_cast<BSMergeInstancedTriShape::ShapeData *>(
         BSMeshCombinerUtility_TryScrapAlloc(uishapeCount * sizeof(BSMergeInstancedTriShape::ShapeData)));
-    unsigned int indexOffset = 0;
+    unsigned int currentShapeIndex = 0;
     unsigned short *pCurrentShapeId = pshapeIds;
     for (unsigned int lodIndex = 0; lodIndex < 3; ++lodIndex) {
         MergeFunctor functor = {lodIndex,
                                 meshOffsets,
-                                currentShapeIndex,
+                                indexOffset,
                                 vertexSize,
                                 pvertexBuffer_current,
                                 bestIndexAlignment,
                                 pindexBuffer_current,
                                 totalIndexBeingCopied,
                                 pCurrentShapeId,
-                                indexOffset,
+                                currentShapeIndex,
                                 firstBoundToMerge,
                                 mergedObjectBounds,
                                 apFadeNode,

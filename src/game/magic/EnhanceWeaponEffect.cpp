@@ -26,10 +26,10 @@ namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call
@@ -41,10 +41,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EnhanceWeaponEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -90,9 +90,9 @@ struct EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct {
     uint8_t* unk10;
 };
 
-extern "C" bool EnhanceWeaponEffect_lambda_af7db0ed_operator_call(EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct* self, void* param)
+extern "C" bool EnhanceWeaponEffect_lambda_af7db0ed_operator_call(EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct* self, void* arEquippedWeapon)
 {
-    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param) + 0x18);
+    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arEquippedWeapon) + 0x18);
     void* result = Actor_GetCurrentWeaponEnchantment(*reinterpret_cast<void**>(self->unk08), id);
     *self->unk00 = (result != nullptr);
     *self->unk10 = 1;
@@ -179,13 +179,13 @@ struct EnhanceWeaponEffect_lambda_83504d80_operator_call_Self {
     uint64_t* unk08;
 };
 
-extern "C" uint32_t EnhanceWeaponEffect_lambda_83504d80_operator_call(EnhanceWeaponEffect_lambda_83504d80_operator_call_Self* self, EnhanceWeaponEffect_lambda_83504d80_operator_call_Arg* arg)
+extern "C" uint32_t EnhanceWeaponEffect_lambda_83504d80_operator_call(EnhanceWeaponEffect_lambda_83504d80_operator_call_Self* self, EnhanceWeaponEffect_lambda_83504d80_operator_call_Arg* arEquippedWeapon)
 {
-    uint64_t result = Actor_GetCurrentWeaponEnchantment(self->unk00[0], arg->unk18);
+    uint64_t result = Actor_GetCurrentWeaponEnchantment(self->unk00[0], arEquippedWeapon->unk18);
     uint64_t* ptr = self->unk08;
     if (result == *ptr) {
-        Actor_SetCurrentWeaponEnchantment(self->unk00[0], 0, arg->unk18);
-        uint32_t value = Actor_GetMagicCastingSource_BGSEquipIndex(self->unk00[0], arg->unk18);
+        Actor_SetCurrentWeaponEnchantment(self->unk00[0], 0, arEquippedWeapon->unk18);
+        uint32_t value = Actor_GetMagicCastingSource_BGSEquipIndex(self->unk00[0], arEquippedWeapon->unk18);
         Actor_SetSelectedSpell(self->unk00[0], value, 0);
     }
     return 1;
@@ -308,9 +308,9 @@ struct EnhanceWeaponEffect_lambda_76cad91b_operator_call_Struct {
     void** container;
 };
 
-extern "C" bool EnhanceWeaponEffect_lambda_76cad91b_operator_call(EnhanceWeaponEffect_lambda_76cad91b_operator_call_Struct* self, Param* param)
+extern "C" bool EnhanceWeaponEffect_lambda_76cad91b_operator_call(EnhanceWeaponEffect_lambda_76cad91b_operator_call_Struct* self, Param* arEquippedWeapon)
 {
-    void* result = Actor_GetCurrentWeaponEnchantment(*self->container, param->unk18);
+    void* result = Actor_GetCurrentWeaponEnchantment(*self->container, arEquippedWeapon->unk18);
     *self->flag = (result == nullptr);
     return *self->flag == 0;
 }
@@ -321,10 +321,10 @@ namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_2b6dd718_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_2b6dd718_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call
@@ -334,10 +334,10 @@ namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_4e7d4917_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_4e7d4917_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call
@@ -347,10 +347,10 @@ namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call
@@ -362,10 +362,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EnhanceWeaponEffect_lambda_82fab050_operator_call(void* context, ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_82fab050_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -396,10 +396,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(PendingEntryQueue* queue, 
 
 // Queues the entry when its state bits read 1 or 2
 // src: reasoned name
-bool EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl(QueuedEntry** entryRef)
+bool EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl(QueuedEntry** aHandle)
 {
     EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    QueuedEntry* entry = *entryRef;
+    QueuedEntry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&owner->pendingQueue, entry);
@@ -415,9 +415,9 @@ namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool EnhanceWeaponEffect_lambda_2f74f30a_operator_call(void*, void** handle)
+bool EnhanceWeaponEffect_lambda_2f74f30a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_operator_call
@@ -427,9 +427,9 @@ namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl(void* apArg)
+bool EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl
@@ -441,10 +441,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EnhanceWeaponEffect_lambda_863d5447_operator_call(void* context, ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_863d5447_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -461,10 +461,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl(ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -487,10 +487,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int EnhanceWeaponEffect_lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form** slot)
+int EnhanceWeaponEffect_lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call
@@ -540,11 +540,11 @@ struct ResultState
     ResultFlagsRef* refs;
 };
 
-bool EnhanceWeaponEffect_lambda_b872efcb_operator_call(ResultState* state, LookupRequest* request)
+bool EnhanceWeaponEffect_lambda_b872efcb_operator_call(ResultState* state, LookupRequest* arEquippedItem)
 {
     ResultFlagsRef* refs = state->refs;
     uint8_t** tableSlot = (uint8_t**)refs->unk08;
-    void* found = Actor_GetCurrentWeaponEnchantment(*tableSlot, request->key);
+    void* found = Actor_GetCurrentWeaponEnchantment(*tableSlot, arEquippedItem->key);
     *refs->found = found != 0;
     *refs->done = 1;
     return *refs->found != 0;
@@ -615,9 +615,9 @@ struct Functor
     }
 };
 
-uint32_t EnhanceWeaponEffect_lambda_fe513496_operator_call(Functor* self, Form** form)
+uint32_t EnhanceWeaponEffect_lambda_fe513496_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_fe513496_operator_call
 
@@ -674,12 +674,12 @@ struct Rec22 {
 
 void *Actor_GetCurrentWeaponEnchantment(void *p, uint32_t v);
 
-int EnhanceWeaponEffect_lambda_50f60f70_operator_call(Slot22 *a, Rec22 *b)
+int EnhanceWeaponEffect_lambda_50f60f70_operator_call(Slot22 *a, Rec22 *arEquippedItem)
 {
     uint8_t tag = *a->tag00;
-    if (b->key00->kind1a == tag) {
+    if (arEquippedItem->key00->kind1a == tag) {
         Obj22 *o = *a->obj08;
-        void *r = Actor_GetCurrentWeaponEnchantment(o->inner08->ptr00, b->val18);
+        void *r = Actor_GetCurrentWeaponEnchantment(o->inner08->ptr00, arEquippedItem->val18);
         *o->flag00 = (r == nullptr);
         return *o->flag00 == 0;
     }
@@ -724,16 +724,16 @@ struct Array {
 
 void* Actor_GetCurrentWeaponEnchantment(void* table, uint32_t id);
 
-int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(Array* arr, Functor* f)
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(Array* arr, Functor* functor)
 {
     Elem* it = arr->begin();
     Elem* last = arr->end();
     int result = 1;
     for (; it != last; ++it)
     {
-        if (it->info->kind == *f->kind)
+        if (it->info->kind == *functor->kind)
         {
-            Out* o = *f->out;
+            Out* o = *functor->out;
             void* r = Actor_GetCurrentWeaponEnchantment(*o->src, it->id);
             *o->flag = r != 0;
             *o->done = 1;
@@ -842,13 +842,13 @@ struct EquippedItemArray
     ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& arFunctor);
 };
 
-ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& arFunctor)
+ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& functor)
 {
     LocalEquippedItem* it = begin();
     LocalEquippedItem* itEnd = end();
     for (; it != itEnd; ++it)
     {
-        if (arFunctor(*it) == kStop)
+        if (functor(*it) == kStop)
             return kStop;
     }
     return kContinue;
@@ -900,12 +900,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400(TypeFilter& filter)
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400(TypeFilter& functor)
 {
     uint32_t result = 1;
     for (Item& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -949,16 +949,16 @@ struct Array {
 
 void* Actor_GetCurrentWeaponEnchantment(void* table, uint32_t id);
 
-int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(Array* arr, Functor* f)
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(Array* arr, Functor* functor)
 {
     Elem* it = arr->begin();
     Elem* last = arr->end();
     int result = 1;
     for (; it != last; ++it)
     {
-        if (it->info->kind == *f->kind)
+        if (it->info->kind == *functor->kind)
         {
-            Out* o = *f->out;
+            Out* o = *functor->out;
             void* r = Actor_GetCurrentWeaponEnchantment(*o->src, it->id);
             *o->flag = r == 0;
             result = *o->flag == 0;
@@ -1073,7 +1073,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -1082,7 +1082,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(target, &pair);
     } else {
         result = 1;
@@ -1108,7 +1108,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_b872efcb(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_b872efcb(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -1117,7 +1117,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b872efcb(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(target, &pair);
     } else {
         result = 1;
@@ -1143,7 +1143,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_b87a6658(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_b87a6658(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -1152,7 +1152,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b87a6658(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(target, &pair);
     } else {
         result = 1;
@@ -1607,8 +1607,8 @@ void* AIProcess_ForEachEquippedWeapon_lambda_83504d80(void*, void*);
 
 void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 {
-    void* tmp2;
-    void* tmp;
+    void* ptargetActor;
+    void* penchantment;
     StackObj20 tmp3;
     void* value5 = 0;
     if ((ActiveEffect_QEffectSetting(this))->m78 != 0)
@@ -1624,15 +1624,15 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
     }
     void* value6;
     value6 = this->pTarget;
-    tmp = value5;
+    penchantment = value5;
     if (value6 && value5 != 0)
     {
         Object4* result4 = MagicTarget_GetTargetAsActor(value6);
-        tmp2 = result4;
+        ptargetActor = result4;
         if (result4 != 0)
         {
-            tmp3.m0 = &tmp2;
-            tmp3.m8 = &tmp;
+            tmp3.m0 = &ptargetActor;
+            tmp3.m8 = &penchantment;
             AIProcess_ForEachEquippedWeapon_lambda_83504d80(result4->m300, &tmp3);
         }
     }
@@ -1767,7 +1767,7 @@ extern "C" void ActiveEffect_Dispel(void* self, bool flag);
 extern "C" void ActiveEffect_FinishLoadGame(void* self, void* arg);
 
 
-extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, BGSLoadFormBuffer* arg)
+extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint8_t v = static_cast<uint8_t>(self->uiFlags >> 0xf);
     uint8_t n = static_cast<uint8_t>(~v);
@@ -1777,7 +1777,7 @@ extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, BG
             return;
         }
     }
-    ActiveEffect_FinishLoadGame(self, arg);
+    ActiveEffect_FinishLoadGame(self, apLoadGameBuffer);
 }
 }   // namespace ns_EnhanceWeaponEffect_FinishLoadGame
 
@@ -2093,9 +2093,9 @@ void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*)
 
 uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 {
-    void* tmp;
-    void* tmp2;
-    int tmp3;
+    void* penchantment;
+    void* ptargetActor;
+    int uiequipMask;
     void* tmp4;
     StackObj20 tmp5;
     void* value5 = 0;
@@ -2112,22 +2112,22 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
         }
     }
     void* value6 = pTarget;
-    tmp = value5;
+    penchantment = value5;
     if (value6 != 0 && value5)
     {
         Object4* result4 = MagicTarget_GetTargetAsActor(value6);
-        tmp2 = result4;
+        ptargetActor = result4;
         if (result4 != 0)
         {
-            tmp3 = 0;
-            tmp5.m0 = &tmp2;
-            tmp5.m8 = &tmp;
-            tmp5.m10 = &tmp3;
+            uiequipMask = 0;
+            tmp5.m0 = &ptargetActor;
+            tmp5.m8 = &penchantment;
+            tmp5.m10 = &uiequipMask;
             tmp4 = &tmp5;
             AIProcess_ForEachEquippedItem_lambda_46c95da9((&result4->m300)[0], 0x2b, &tmp4);
-            if ((unsigned int)tmp3 > 1)
+            if ((unsigned int)uiequipMask > 1)
             {
-                if ((tmp3 & 1) == 0)
+                if ((uiequipMask & 1) == 0)
                 {
                     Object5* result6 = BSTSingletonImplicit_ActorValue_QInstance();
                     void* value10 = (&result6->m130)[0];
@@ -2136,7 +2136,7 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
                     return true;
                 }
             }
-            if (1 == tmp3)
+            if (1 == uiequipMask)
             {
                 Object5* result7 = BSTSingletonImplicit_ActorValue_QInstance();
                 void* value12 = result7->m290;

@@ -463,7 +463,7 @@ void* BSTArrayHeapAllocator_Deallocate(Object*);
 void* BSPathingLocation_dtor(void*);
 void* BSTArray_dtor_VelocityObstacle(void*);
 
-void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(Object* apArg1, unsigned char apArg2)
+void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(Object* apArg1, unsigned char abFreeMemory)
 {
     Object2* value13 = (Object2*)apArg1->m0;
     if (apArg1->m0 != 0)
@@ -499,7 +499,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(Object* apArg1, unsigned
             } while ((cur2) != 0);
             value11 = cur;
         }
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
             BSTArrayHeapAllocator_Deallocate(apArg1);
         }
@@ -538,7 +538,7 @@ struct SmallArray {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
 
 // Destroys every item; frees the heap block too when release is set.
-void BSTArray_Clear_VelocityObstacle(SmallArray* array, bool release) {
+void BSTArray_Clear_VelocityObstacle(SmallArray* array, bool abFreeMemory) {
     if (array->allocator.GetData()) {
         uint32_t count = array->base.size;
         Item* item = array->allocator.GetData();
@@ -546,7 +546,7 @@ void BSTArray_Clear_VelocityObstacle(SmallArray* array, bool release) {
             VelocityObstacle_ObstaclePolygon_dtor(item);
             item = reinterpret_cast<Item*>(reinterpret_cast<char*>(item) + 0xA8);
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(array);
         }
         array->base.size = 0;
@@ -603,9 +603,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation
 
@@ -635,11 +635,11 @@ struct NavmeshBoundsBuildObstacleOperation {
 };
 
 // Drops a reference, destroying and freeing the shape on the last one.
-void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* shape) {
-    if (shape && _InterlockedDecrement(&shape->refCount) == 0) {
-        BSPathingLocation_dtor(reinterpret_cast<ShapeCache*>(shape->cache));
-        BSTArray_dtor_VelocityObstacle(reinterpret_cast<ShapeList*>(shape->list));
-        GetMemoryManager()->Deallocate(shape, false);
+void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* apPtr) {
+    if (apPtr && _InterlockedDecrement(&apPtr->refCount) == 0) {
+        BSPathingLocation_dtor(reinterpret_cast<ShapeCache*>(apPtr->cache));
+        BSTArray_dtor_VelocityObstacle(reinterpret_cast<ShapeList*>(apPtr->list));
+        GetMemoryManager()->Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation

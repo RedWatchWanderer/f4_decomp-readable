@@ -728,9 +728,9 @@ public:
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
 // src: PC_PDB_2019 0x141c5c390
 template <>
-void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape> > >::SetSize(unsigned int newSize)
+void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape> > >::SetSize(unsigned int uiMaxSize)
 {
-    uint16_t newMax = static_cast<uint16_t>(newSize);
+    uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
     if (newMax == maxSize) {
         return;
     }
@@ -844,9 +844,9 @@ public:
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
 // src: PC_PDB_2019 0x141c5c4e0
 template <>
-void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry> > >::SetSize(unsigned int newSize)
+void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry> > >::SetSize(unsigned int uiMaxSize)
 {
-    uint16_t newMax = static_cast<uint16_t>(newSize);
+    uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
     if (newMax == maxSize) {
         return;
     }

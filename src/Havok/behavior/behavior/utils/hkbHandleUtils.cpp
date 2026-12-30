@@ -109,13 +109,13 @@ bool hkbHandleUtils::getHandleOnSkeleton(const hkbContext &context, const char *
   }
   for (int i = 0; i < skeleton->m_localFrames.getSize(); i++) {
     const hkLocalFrame *localFrame = skeleton->m_localFrames[i].m_localFrame;
-    hkVector4f target = hkVector4f::getZero();
-    hkbClosestLocalFrameCollector collector(localFrameName);
+    hkVector4f center = hkVector4f::getZero();
+    hkbClosestLocalFrameCollector nameCollector(localFrameName);
     const hkaSkeleton::LocalFrameOnBone &lf = skeleton->m_localFrames[i];
-    collector.setCharacterAndBone(context.m_character, lf.m_boneIndex);
-    localFrame->getNearby(target, 3.40282e+38f, collector);
-    if (collector.m_handle.isValid()) {
-      handleOut = collector.m_handle;
+    nameCollector.setCharacterAndBone(context.m_character, lf.m_boneIndex);
+    localFrame->getNearby(center, 3.40282e+38f, nameCollector);
+    if (nameCollector.m_handle.isValid()) {
+      handleOut = nameCollector.m_handle;
       return true;
     }
   }

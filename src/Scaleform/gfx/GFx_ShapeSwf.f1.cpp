@@ -81,7 +81,7 @@ inline bool IsBoundEdge(const unsigned* styles, BoundEdges edges) {
 }
 
 // src: PC_PDB_2019 0x14231a1e0
-void ShapeDataBase::ComputeBound(Render::Rect<float>* result) const {
+void ShapeDataBase::ComputeBound(Render::Rect<float>* r) const {
     __declspec(align(16)) Render::Matrix2x4<float> identity;
     __declspec(align(16)) Render::Rect<float> bounds(1e30f, 1e30f, -1e30f, -1e30f);
     Render::ShapePosInfo pos(GetStartingPos());
@@ -93,10 +93,10 @@ void ShapeDataBase::ComputeBound(Render::Rect<float>* result) const {
         else
             SkipPathData(&pos);
     }
-    result->x1 = bounds.x1;
-    result->y1 = bounds.y1;
-    result->x2 = bounds.x2;
-    result->y2 = bounds.y2;
+    r->x1 = bounds.x1;
+    r->y1 = bounds.y1;
+    r->x2 = bounds.x2;
+    r->y2 = bounds.y2;
 }
 }
 }
@@ -241,14 +241,14 @@ public:
 Render::Rect<float> SwfShapeCharacterDef::GetBoundsLocal(float) const
 {
     Render::Rect<float> temp;
-    Render::Rect<float> bounds;
-    pShapeData->GetRectBoundsLocal(&bounds);
+    Render::Rect<float> bnd;
+    pShapeData->GetRectBoundsLocal(&bnd);
     const Render::Rect<float>* result;
-    if (!bounds.IsNull()) {
-        temp.x1 = bounds.x1;
-        temp.y1 = bounds.y1;
-        temp.x2 = bounds.x2;
-        temp.y2 = bounds.y2;
+    if (!bnd.IsNull()) {
+        temp.x1 = bnd.x1;
+        temp.y1 = bnd.y1;
+        temp.x2 = bnd.x2;
+        temp.y2 = bnd.y2;
         result = &temp;
     } else {
         result = &pHolder->GetRectBound(&temp);
@@ -352,7 +352,7 @@ namespace GFx
 // src: PC_PDB_2019 0x14231a880 (Scaleform SDK)
 Scaleform::RectF Scaleform::GFx::SwfShapeCharacterDef::GetRectBoundsLocal(float mr) const
 {
-    RectF r = pShape->GetRectBounds();
-    return !r.IsEmpty() ? r : GetBoundsLocal(mr);
+    RectF rbnd = pShape->GetRectBounds();
+    return !rbnd.IsEmpty() ? rbnd : GetBoundsLocal(mr);
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetRectBoundsLocal

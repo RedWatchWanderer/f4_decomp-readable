@@ -29,10 +29,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDebris_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSDebris_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -45,10 +45,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDebris_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSDebris_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -74,7 +74,7 @@ struct BGSDebrisData  // src: reasoned
 	void BGSDebrisData_SetFileName( const char* str );  // src: reasoned
 };
 
-void BGSDebrisData::BGSDebrisData_SetFileName( const char* str )
+void BGSDebrisData::BGSDebrisData_SetFileName( const char* apFileName )
 {
 	char* prev = pFileName;
 	if ( prev )
@@ -86,16 +86,16 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* str )
 		MemoryManager_Deallocate( MemoryManager_Instance_cbuffer, prev, 0 );
 	}
 	pFileName = nullptr;
-	if ( str )
+	if ( apFileName )
 	{
-		size_t size = strlen( str ) + 1;
+		size_t size = strlen( apFileName ) + 1;
 		if ( MemoryManager_Instance_uiinitFence != 2 )
 		{
 			MemoryManager_UpdateInitState( MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence );
 		}
 		char* copy = static_cast<char*>( MemoryManager_Allocate( MemoryManager_Instance_cbuffer, size, 0, false ) );
 		pFileName = copy;
-		strcpy_s( copy, size, str );
+		strcpy_s( copy, size, apFileName );
 	}
 }
 }   // namespace ns_BGSDebrisData_SetFileName
@@ -104,15 +104,15 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* str )
 namespace ns_BGSDebrisData_Copy {
 extern "C" void BGSDebrisData_SetFileName(void* self, void* ptr);
 
-extern "C" void BGSDebrisData_Copy(BGSDebrisData* self, BGSDebrisData* other)
+extern "C" void BGSDebrisData_Copy(BGSDebrisData* self, BGSDebrisData* apCopy)
 {
-    if (other == nullptr) {
+    if (apCopy == nullptr) {
         return;
     }
     uint8_t* dst = reinterpret_cast<uint8_t*>(self);
-    uint8_t* src = reinterpret_cast<uint8_t*>(other);
+    uint8_t* src = reinterpret_cast<uint8_t*>(apCopy);
     dst[0x51] = src[0x51];
-    BGSDebrisData_SetFileName(self, other->pFileName);
+    BGSDebrisData_SetFileName(self, apCopy->pFileName);
     dst[0x52] = src[0x52];
 }
 }   // namespace ns_BGSDebrisData_Copy
@@ -204,9 +204,9 @@ static __forceinline void ReleaseObject(RefCounted* object)
 
 // Looks the object up and, when found, hands it to the follow-up step.
 // src: reasoned name
-void BGSDebris_TestHavokLayer_char(void* owner)
+void BGSDebris_TestHavokLayer_char(void* apFilename)
 {
-    RefCounted* object = NULL;
+    RefCounted* spnode = NULL;
 
     ArgsType filter;
     filter.reserved = 0;
@@ -217,15 +217,15 @@ void BGSDebris_TestHavokLayer_char(void* owner)
     filter.disabled = 0;
     filter.visible = 1;
 
-    BSModelDB_Demand(owner, (void**)&object, &filter);
+    BSModelDB_Demand(apFilename, (void**)&spnode, &filter);
 
     uint8_t result = 0;
-    if (object != NULL) {
+    if (spnode != NULL) {
         void* slot = &result;
-        BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(object, &slot);
+        BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(spnode, &slot);
     }
 
-    ReleaseObject(object);
+    ReleaseObject(spnode);
 }
 }   // namespace ns_BGSDebris_TestHavokLayer_char
 
@@ -519,40 +519,40 @@ private:
 };
 
 // src: symbol map (BGSDebris::Load)
-bool BGSDebris::Load(TESFile* file)
+bool BGSDebris::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x5b)
+    if (apFile->GetTESForm() != 0x5b)
         return false;
     ClearData();
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
     BGSDebrisData* lastData = 0;
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_DATA: {
-            const uint32_t size = file->m_chunkSize;
+            const uint32_t size = apFile->m_chunkSize;
             ScrapBuffer buffer;
             buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(size, 8);
             char* data = buffer.m_data;
-            file->GetChunkData(data, size);
+            apFile->GetChunkData(data, size);
             const char* end = data + size;
             if (data < end) {
                 const char percentage = *data++;
@@ -569,26 +569,26 @@ bool BGSDebris::Load(TESFile* file)
         case CHUNK_MODT:
             if (lastData)
                 TESModel::LoadModelChildDataChunkIntoArrays(lastData, lastData->m_numTextures, lastData->m_addonIDs,
-                                        lastData->m_textureFileIDs, file);
+                                        lastData->m_textureFileIDs, apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     SetInitialized(true);
     return true;
@@ -737,16 +737,16 @@ public:
     void BGSDebris_AddDebrisData_BGSDebrisData(BGSDebrisData* node) throw();
 };
 
-BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(char flagA, const char* name, char flagB)
+BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(char acPercentage, const char* apFileName, char acFlags)
 {
-    if (name && flagA) {
-        size_t length = strlen(name);
+    if (apFileName && acPercentage) {
+        size_t length = strlen(apFileName);
         if (length) {
             void* memory = BGSDebrisData::operator new(sizeof(BGSDebrisData));
             BGSDebrisData* node = memory ? BGSDebrisData_ctor(memory) : 0;
-            node->cPercentage = flagA;
-            node->BGSDebrisData_SetFileName(name);
-            node->cFlags = flagB;
+            node->cPercentage = acPercentage;
+            node->BGSDebrisData_SetFileName(apFileName);
+            node->cFlags = acFlags;
             BGSDebris_AddDebrisData_BGSDebrisData(node);
             return node;
         }
@@ -798,11 +798,11 @@ struct BGSDebris
     bool AddDebrisData(BGSDebrisData* entry);
 };
 
-bool BGSDebris::AddDebrisData(BGSDebrisData* entry)
+bool BGSDebris::AddDebrisData(BGSDebrisData* apDebrisData)
 {
-    if (!entry || !entry->cPercentage)
+    if (!apDebrisData || !apDebrisData->cPercentage)
         return false;
-    const char* name = entry->pFileName;
+    const char* name = apDebrisData->pFileName;
     if (!name || !strlen(name))
         return false;
 
@@ -814,16 +814,16 @@ bool BGSDebris::AddDebrisData(BGSDebrisData* entry)
     {
         if (!node->value)
         {
-            node->value = entry;
+            node->value = apDebrisData;
             inserted = true;
         }
         else
         {
             const BGSDebrisData* existing = node->value;
-            const int8_t priority = entry->cPercentage;
+            const int8_t priority = apDebrisData->cPercentage;
             const int order = priority > existing->cPercentage ? -1
                 : priority < existing->cPercentage ? 1
-                : strcmp(entry->pFileName, existing->pFileName);
+                : strcmp(apDebrisData->pFileName, existing->pFileName);
             if (order <= 0)
             {
                 if (!previous)
@@ -837,14 +837,14 @@ bool BGSDebris::AddDebrisData(BGSDebrisData* entry)
                         oldHead->next = root->next;
                         root->next = oldHead;
                     }
-                    root->value = entry;
+                    root->value = apDebrisData;
                 }
                 else
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(EntryNode), 0, false);
-                    EntryNode* replacement = memory ? new (memory) EntryNode(entry) : 0;
+                    EntryNode* replacement = memory ? new (memory) EntryNode(apDebrisData) : 0;
                     previous->next = replacement;
                     replacement->next = node;
                 }
@@ -855,7 +855,7 @@ bool BGSDebris::AddDebrisData(BGSDebrisData* entry)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(EntryNode), 0, false);
-                node->next = memory ? new (memory) EntryNode(entry) : 0;
+                node->next = memory ? new (memory) EntryNode(apDebrisData) : 0;
                 inserted = true;
             }
         }
@@ -975,10 +975,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDebris_lambda_4f659b86_operator_call(void* context, ManagedObject* const& object)
+bool BGSDebris_lambda_4f659b86_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -995,10 +995,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDebris_lambda_4f659b86_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDebris_lambda_4f659b86_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1033,24 +1033,24 @@ struct Node {
 int BGSDebris_lambda_1ce18dab_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = BGSDebris_lambda_1ce18dab_operator_call(context, child);
+            result = BGSDebris_lambda_1ce18dab_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(item, visitor);
                 }
             }
         }
@@ -1463,10 +1463,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -1475,8 +1475,8 @@ void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** source, Val
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1486,7 +1486,7 @@ void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** source, Val
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_AddHead
 
@@ -1500,10 +1500,10 @@ struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSResource_IDArray::Clear(bool freeMemory)
+void BSResource_IDArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1655,11 +1655,11 @@ struct ListNode : BSSimpleList<void*> {
 
 } // namespace LocalSl
 
-extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, void* const item, CmpFn cmp, AllocFn alloc, void* userData) {
-    if (!item) {
+extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, void* const apNewItem, CmpFn apCompareFn, AllocFn apAllocateFn, void* apArg) {
+    if (!apNewItem) {
         return;
     }
-    void* val = item;
+    void* val = apNewItem;
     bool inserted = false;
     BSSimpleList<void*>* prev = 0;
     BSSimpleList<void*>* cur = self;
@@ -1667,17 +1667,17 @@ extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, voi
         if (!cur->m_item) {
             cur->m_item = val;
             inserted = true;
-        } else if (cmp(val, cur->m_item) <= 0) {
+        } else if (apCompareFn(val, cur->m_item) <= 0) {
             if (!prev) {
-                BSSimpleList_BGSDebrisData_AddHead(self, &item, alloc, userData);
+                BSSimpleList_BGSDebrisData_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
-                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
+                BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
                 n->m_pkNext = cur;
             }
             inserted = true;
         } else if (!cur->m_pkNext) {
-            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
+            BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
             cur->m_pkNext = n;
             inserted = true;
         }
@@ -1707,7 +1707,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_BGSDebrisData_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -1730,8 +1730,8 @@ void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDe
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_BGSDebrisData_RemoveAll(second, 0);
@@ -1745,8 +1745,8 @@ void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDe
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_BGSDebrisData_RemoveAll(node, 0);
@@ -1774,15 +1774,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_BGSDebrisData_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_BGSDebrisData_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
         void* next;
         do {
             void** node = static_cast<void**>(self[1]);
             next = node[1];
             node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self[1], apArg);
             } else {
                 void* p = self[1];
                 if (p != nullptr) {
@@ -1823,7 +1823,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -1832,9 +1832,9 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback callback
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

@@ -1183,13 +1183,13 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 129: if (Workshop_QEnabled()) Workshop_RefillSharedWorkshopContainer(); break;
 	case 119: {
-		U32 first = 0, second = 0;
-		Workshop_GetLoadedCounts(&first,&second);
+		U32 drawsAfter = 0, trianglesAfter = 0;
+		Workshop_GetLoadedCounts(&drawsAfter,&trianglesAfter);
 		U32 a = arTask.pTaskDataA[1].uiData, b = arTask.pTaskDataA[2].uiData, c = arTask.pTaskDataA[3].uiData, d = arTask.pTaskDataA[4].uiData;
 		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Workshop_Budget_Details);
 		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_References_Scrapped_u_Stored_u,c,d);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Draws_Before_u_After_u_From_Scrap_Store,a,first,a-first);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Triangles_Before_u_After_u_From_Scrap_St,b,second,b-second);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Draws_Before_u_After_u_From_Scrap_Store,a,drawsAfter,a-drawsAfter);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Triangles_Before_u_After_u_From_Scrap_St,b,trianglesAfter,b-trianglesAfter);
 		break;
 	}
 	case 50: {
@@ -1283,16 +1283,16 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 71: {
-		Obj first = arTask.pTaskDataA[2].pData, second = arTask.pTaskDataA[3].pData;
+		Obj drawsAfter = arTask.pTaskDataA[2].pData, trianglesAfter = arTask.pTaskDataA[3].pData;
 		Obj left = arTask.pTaskDataA[4].pData, right = arTask.pTaskDataA[5].pData;
-		Obj node1 = first ? TESObjectREFR_Get3D(first) : 0;
+		Obj node1 = drawsAfter ? TESObjectREFR_Get3D(drawsAfter) : 0;
 		retainNi(node1);
-		Obj node2 = second ? TESObjectREFR_Get3D(second) : 0;
+		Obj node2 = trianglesAfter ? TESObjectREFR_Get3D(trianglesAfter) : 0;
 		retainNi(node2);
-		TESObjectCELL* cell = first ? parentCell(*static_cast<TESObjectREFR*>(first)) : 0;
+		TESObjectCELL* cell = drawsAfter ? parentCell(*static_cast<TESObjectREFR*>(drawsAfter)) : 0;
 		if (cell) TESObjectCELL_GetbhkWorld(cell);
-		if (first) decRef(first);
-		if (second) decRef(second);
+		if (drawsAfter) decRef(drawsAfter);
+		if (trianglesAfter) decRef(trianglesAfter);
 		releaseNi(left);
 		releaseNi(right);
 		releaseNi(node2);
@@ -1601,10 +1601,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		if (speffect.pPtr) _InterlockedDecrement(&field<long>(speffect.pPtr, 8));
 		{
 			ObjectRefPtr spfromTarget(hfromTarget);
-			MagicTarget* first = static_cast<MagicTarget*>(magicTarget(spfromTarget));
+			MagicTarget* drawsAfter = static_cast<MagicTarget*>(magicTarget(spfromTarget));
 			ObjectRefPtr sptoTarget(htoTarget);
-			MagicTarget* second = static_cast<MagicTarget*>(magicTarget(sptoTarget));
-			if (first && second) MagicTarget_HandleTransferEffect(first,speffect,*second);
+			MagicTarget* trianglesAfter = static_cast<MagicTarget*>(magicTarget(sptoTarget));
+			if (drawsAfter && trianglesAfter) MagicTarget_HandleTransferEffect(drawsAfter,speffect,*trianglesAfter);
 		}
 		dropActive(speffect.pPtr);
 		break;

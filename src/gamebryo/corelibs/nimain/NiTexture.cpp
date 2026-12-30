@@ -203,7 +203,7 @@ NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserData
         pTexture->uiFlags &= ~0x40;
     }
     if (apFileName) {
-        BSFixedString kName(apFileName);
+        BSFixedString kFileName(apFileName);
         const char* pExtension = 0;
         const char* p = apFileName;
         int c = *p;
@@ -215,7 +215,7 @@ NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserData
             c = *p;
         }
         pTexture->m_bIsDDX = pExtension && !_stricmp(pExtension, str_ddx);
-        pTexture->m_kName = kName;
+        pTexture->m_kName = kFileName;
     } else if (abIsDDXHint) {
         pTexture->m_bIsDDX = abIsDDXHint;
     }
@@ -251,7 +251,7 @@ void BSFixedString_ctor(void* subobject);
 void BSFixedString_operator_assign(void* subobject, void* source);
 void NiTexture_AddTextureToList(NiTexture* texture);
 
-NiTexture* NiTexture_CreateEmpty(void* source, uint8_t flag)
+NiTexture* NiTexture_CreateEmpty(void* kFileName, uint8_t abIsSRGB)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -272,9 +272,9 @@ NiTexture* NiTexture_CreateEmpty(void* source, uint8_t flag)
         texture = 0;
     }
 
-    BSFixedString_operator_assign(&texture->m_kName, source);
+    BSFixedString_operator_assign(&texture->m_kName, kFileName);
     texture->state &= 0xfd;
-    texture->state |= (uint8_t)((flag & 1) << 1);
+    texture->state |= (uint8_t)((abIsSRGB & 1) << 1);
     texture->uiFlags &= 0xfffffbff;
     return texture;
 }
@@ -422,16 +422,16 @@ class NiTexture;
 extern "C" void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(void* self, void* a, void* b, void* c, void* d);
 extern "C" void* BSGraphics_gRenderer;
 
-extern "C" void NiTexture_GetDimensions(void* self, uint32_t* out1, uint32_t* out2, uint32_t* out3)
+extern "C" void NiTexture_GetDimensions(void* self, uint32_t* arWidth, uint32_t* arHeight, uint32_t* arMipCount)
 {
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x38);
     if (p != nullptr) {
-        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(&BSGraphics_gRenderer, p, out1, out2, out3);
+        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(&BSGraphics_gRenderer, p, arWidth, arHeight, arMipCount);
         return;
     }
-    *out1 = 0;
-    *out2 = 0;
-    *out3 = 0;
+    *arWidth = 0;
+    *arHeight = 0;
+    *arMipCount = 0;
 }
 }   // namespace ns_NiTexture_GetDimensions
 
@@ -452,18 +452,18 @@ extern RenderDevice BSGraphics_gRenderer;
 void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(RenderDevice* device, RenderResource* resource,
                    uint32_t* width, uint32_t* height, uint32_t* depth, uint32_t* mipLevels);
 
-void NiTexture::GetDimensions(uint32_t* width, uint32_t* height,
-                   uint32_t* depth, uint32_t* mipLevels) const
+void NiTexture::GetDimensions(uint32_t* arWidth, uint32_t* arHeight,
+                   uint32_t* arMipCount, uint32_t* arArrayCount) const
 {
     RenderResource* resource = pRendererTexture;
     if (resource)
-        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(&BSGraphics_gRenderer, resource, width, height, depth, mipLevels);
+        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(&BSGraphics_gRenderer, resource, arWidth, arHeight, arMipCount, arArrayCount);
     else
     {
-        *width = 0;
-        *height = 0;
-        *depth = 0;
-        *mipLevels = 0;
+        *arWidth = 0;
+        *arHeight = 0;
+        *arMipCount = 0;
+        *arArrayCount = 0;
     }
 }
 }   // namespace ns_NiTexture_GetDimensions_2
@@ -496,9 +496,9 @@ namespace ns_NiTexture_SetLoadLevel {
 extern __declspec(thread) unsigned int NiTextureThreadData_iLoadLevel;
 
 // src: reasoned; stores the thread-local value. Name unknown.
-void NiTexture_SetLoadLevel(unsigned int value)
+void NiTexture_SetLoadLevel(unsigned int aiLoadLevel)
 {
-    NiTextureThreadData_iLoadLevel = value;
+    NiTextureThreadData_iLoadLevel = aiLoadLevel;
 }
 }   // namespace ns_NiTexture_SetLoadLevel
 
@@ -516,9 +516,9 @@ namespace ns_NiTexture_SetAllowDegrade {
 extern __declspec(thread) unsigned char NiTextureThreadData_AllowDegrade;
 
 // src: reasoned; stores the thread-local byte. Name unknown.
-void NiTexture_SetAllowDegrade(bool value)
+void NiTexture_SetAllowDegrade(bool aAllowDegrade)
 {
-    NiTextureThreadData_AllowDegrade = value;
+    NiTextureThreadData_AllowDegrade = aAllowDegrade;
 }
 }   // namespace ns_NiTexture_SetAllowDegrade
 
@@ -527,16 +527,16 @@ namespace ns_IsNameDDX {
 extern unsigned char str_ddx[];
 extern int (*imp_stricmp)(const char*, const char*);
 
-bool IsNameDDX(const char* path)
+bool IsNameDDX(const char* apName)
 {
     const char* extension = nullptr;
-    int current = *path;
+    int current = *apName;
     while (current != 0)
     {
-        ++path;
+        ++apName;
         if (current == '.')
-            extension = path;
-        current = *path;
+            extension = apName;
+        current = *apName;
     }
     if (extension != nullptr && imp_stricmp(extension, (const char*)str_ddx) == 0)
         return true;

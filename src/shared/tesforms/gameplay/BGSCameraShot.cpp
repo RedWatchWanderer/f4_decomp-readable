@@ -28,10 +28,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSCameraShot_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSCameraShot_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -53,8 +53,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSCameraShot_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSCameraShot_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -455,66 +455,66 @@ public:
 };
 
 // src: symbol map (BGSCameraShot::Load)
-bool BGSCameraShot::Load(TESFile* file)
+bool BGSCameraShot::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x63)
+    if (apFile->GetTESForm() != 0x63)
         return false;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
         case CHUNK_MODT:
-            static_cast<TESModel*>(this)->LoadModelChunk(file);
+            static_cast<TESModel*>(this)->LoadModelChunk(apFile);
             break;
         case CHUNK_DATA:
             memset(&m_data, 0, sizeof(m_data));
-            file->GetChunkData(&m_data, sizeof(m_data));
+            apFile->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_MNAM: {
-            uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
-            m_imageSpaceModifier = (TESImageSpaceModifier*)(uintptr_t)formID;
+            uint32_t uitemp = 0;
+            apFile->GetChunkData(&uitemp, sizeof(uitemp));
+            m_imageSpaceModifier = (TESImageSpaceModifier*)(uintptr_t)uitemp;
             break;
         }
         case CHUNK_CTDA:
-            m_conditions.Load(file);
+            m_conditions.Load(apFile);
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -653,44 +653,44 @@ struct BGSCameraShot {
   bool followTarget() const { return ((flags >> 1) & 1) != 0; }
   void SetCameraTarget(NiAVObject *);
 };
-void BGSCameraShot::SetCameraTarget(NiAVObject *target) {
+void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
   bool keep = keepTarget() ||
-              (BGSCameraShot_rContext->target == target && !BGSCameraShot_rContext->reset);
-  if (target && (!BGSCameraShot_rContext->target || !keep)) {
-    BGSCameraShot_rContext->position = target->position;
+              (BGSCameraShot_rContext->target == apTarget && !BGSCameraShot_rContext->reset);
+  if (apTarget && (!BGSCameraShot_rContext->target || !keep)) {
+    BGSCameraShot_rContext->position = apTarget->position;
     for (int i = 0; i < 3; ++i)
       BGSCameraShot_rContext->angles[i] = angles[i];
-    CameraTransform *transform = target->TESObjectREFR_FindReferenceFor3D();
+    CameraTransform *transform = apTarget->TESObjectREFR_FindReferenceFor3D();
     BGSCameraShot_rContext->direction = transform ? transform->direction : NiPoint3_INFINITY_POINT3;
   }
   BGSCameraShot_rContext->velocity = NiPoint3_ZERO;
   BGSCameraShot_rContext->angularVelocity = NiPoint3_ZERO;
-  BGSCameraShot_rContext->target = target;
-  if (!target) {
+  BGSCameraShot_rContext->target = apTarget;
+  if (!apTarget) {
     BGSCameraShot_rContext->follow = 0;
     BGSCameraShot_rContext->targetNode = 0;
   } else {
     if (followTarget())
-      BGSCameraShot_rContext->follow = target;
+      BGSCameraShot_rContext->follow = apTarget;
     else {
-      NiBound bound;
-      char label[260];
-      FormatTextBuffer(label, sizeof(label), "Don't follow target, '%s'",
-                       target->m_kName.BSFixedString_QString()
-                           ? target->m_kName.BSFixedString_QString()
+      NiBound nodeBound;
+      char nodeName[260];
+      FormatTextBuffer(nodeName, sizeof(nodeName), "Don't follow target, '%s'",
+                       apTarget->m_kName.BSFixedString_QString()
+                           ? apTarget->m_kName.BSFixedString_QString()
                            : "NO NAME");
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       NiAVObject *node = static_cast<NiAVObject *>(
           MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 16, true));
       BGSCameraShot_rContext->follow = node ? node->NiNode_ctor(0) : 0;
-      BGSCameraShot_rContext->follow.node->NiObjectNET_SetName(target->m_kName);
+      BGSCameraShot_rContext->follow.node->NiObjectNET_SetName(apTarget->m_kName);
       NiAVObject *follow = BGSCameraShot_rContext->follow.node;
-      bound.center = target->position;
-      follow->m_kWorldBound = bound;
-      follow->position = target->position;
+      nodeBound.center = apTarget->position;
+      follow->m_kWorldBound = nodeBound;
+      follow->position = apTarget->position;
     }
-    BGSCameraShot_rContext->targetNode = target;
+    BGSCameraShot_rContext->targetNode = apTarget;
   }
 }
 }   // namespace ns_BGSCameraShot_SetCameraTarget
@@ -1051,10 +1051,10 @@ struct Type
 
 extern Type* BGSCameraShot_rContext;
 
-void BGSCameraShot_SetEnableFOVChange(bool auiArg0)
+void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 {
 	Type* v0 = BGSCameraShot_rContext;
-	BGSCameraShot_rContext->u12c = (unsigned char)auiArg0;
+	BGSCameraShot_rContext->u12c = (unsigned char)abEnable;
 }
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 
@@ -1094,10 +1094,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSCameraShot_lambda_fa8bd4ef_operator_call(const uint32_t& key, void* const& item)
+bool BGSCameraShot_lambda_fa8bd4ef_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1122,9 +1122,9 @@ namespace ns_BGSCameraShot_lambda_72323da0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSCameraShot_lambda_72323da0_operator_call(void*, void* entry)
+bool BGSCameraShot_lambda_72323da0_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSCameraShot_lambda_72323da0_operator_call
@@ -1136,9 +1136,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSCameraShot_lambda_72323da0_helper_func_cdecl(void* const& item)
+bool BGSCameraShot_lambda_72323da0_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSCameraShot_lambda_72323da0_helper_func_cdecl
@@ -1159,8 +1159,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSCameraShot_lambda_91bea0c6_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSCameraShot_lambda_91bea0c6_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1178,10 +1178,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSCameraShot_lambda_91bea0c6_helper_func_cdecl(ManagedObject* const& object)
+bool BGSCameraShot_lambda_91bea0c6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1196,12 +1196,12 @@ namespace ns_BGSCameraShot_lambda_570142b3_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -1232,10 +1232,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSCameraShot_lambda_4fa4cba8_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSCameraShot_lambda_4fa4cba8_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSCameraShot_lambda_4fa4cba8_operator_call

@@ -106,16 +106,16 @@ class BSSubIndexTriShape;
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* type);
 extern "C" void* BSSegmentDataStorage_TagS;
 
-extern "C" void BSSegmentDataStorage_Restore(BSSubIndexTriShape* self)
+extern "C" void BSSegmentDataStorage_Restore(BSSubIndexTriShape* apObject)
 {
-    if (self == nullptr) {
+    if (apObject == nullptr) {
         return;
     }
-    void* obj = NiObjectNET_GetExtraData(self, &BSSegmentDataStorage_TagS);
+    void* obj = NiObjectNET_GetExtraData(apObject, &BSSegmentDataStorage_TagS);
     if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(self);
+        void** vtable = *reinterpret_cast<void***>(apObject);
         void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x18);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0x3C])(self, arg);
+        reinterpret_cast<void(*)(void*, void*)>(vtable[0x3C])(apObject, arg);
     }
 }
 }   // namespace ns_BSSegmentDataStorage_Restore

@@ -42,15 +42,15 @@ public:
     virtual void Update(bhkCharacterController& controller);
 };
 
-void bhkCharacterStateClimbing::Update(bhkCharacterController& controller)
+void bhkCharacterStateClimbing::Update(bhkCharacterController& arInput)
 {
-    if (controller.state != 0xb)
+    if (arInput.state != 0xb)
     {
-        bhkCharacterController_UpdateState(&controller);
+        bhkCharacterController_UpdateState(&arInput);
         return;
     }
-    uint32_t* flags = &controller.flags;
+    uint32_t* flags = &arInput.flags;
     *flags |= 0x400;
-    controller.velocity = _mm_set_ps(0.0f, controller.verticalSpeed, 0.0f, 0.0f);
+    arInput.velocity = _mm_set_ps(0.0f, arInput.verticalSpeed, 0.0f, 0.0f);
 }
 }   // namespace ns_bhkCharacterStateClimbing_Update

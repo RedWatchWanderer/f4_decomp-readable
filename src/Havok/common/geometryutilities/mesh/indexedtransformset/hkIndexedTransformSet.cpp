@@ -385,10 +385,10 @@ struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 64);
+    if ((capacityAndFlags & 0x3fffffff) < n)
+        return hkArrayUtil::_reserve(alloc, this, n, 64);
     return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hkMatrix4f_reserveExactly
@@ -402,10 +402,10 @@ struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 8);
+    if ((capacityAndFlags & 0x3fffffff) < n)
+        return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_reserveExactly
@@ -560,14 +560,14 @@ public:
 
 // src: PC_PDB_2019 0x141ab82a0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_hkIndexedTransformSet
 

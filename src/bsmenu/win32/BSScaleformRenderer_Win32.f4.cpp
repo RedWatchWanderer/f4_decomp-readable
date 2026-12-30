@@ -718,19 +718,19 @@ struct RenderMarkerGuard
 };
 
 // BSScaleformRenderer::DisplayMovie  // src: PDB 1.10.155
-bool BSScaleformRenderer::DisplayMovie(void* apDisplayHandle, bool abRenderMenu)
+bool BSScaleformRenderer::DisplayMovie(void* arDisplayHandle, bool abRenderMenu)
 {
     RenderMarkerGuard guard;
 
     BSGraphics_CheckCurrentThread();
 
     void* contextNotify = Scaleform_Render_Renderer2D_GetContextNotify(pRenderer);
-    bool captured = Scaleform_Render_ContextImpl_RTHandle_NextCapture(apDisplayHandle, contextNotify);
+    bool captured = Scaleform_Render_ContextImpl_RTHandle_NextCapture(arDisplayHandle, contextNotify);
 
     if (captured && abRenderMenu)
     {
         void* renderer = pRenderer;
-        void* renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(apDisplayHandle);
+        void* renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(arDisplayHandle);
         Scaleform_Render_Renderer2D_Display(renderer, renderEntry);
     }
 
@@ -794,28 +794,28 @@ private:
 static_assert(sizeof(RenderTargetData) == 0x30, "render target data allocation size");
 
 // src: PC_PDB_2019 0x14204f300
-void RenderTargetData::UpdateData(RenderBuffer* buffer, ID3D11View* renderTargetView, DepthStencilBuffer* depthStencil,
-                                  ID3D11View* depthStencilView) {
+void RenderTargetData::UpdateData(RenderBuffer* buffer, ID3D11View* prt, DepthStencilBuffer* pdsb,
+                                  ID3D11View* pdss) {
     if (buffer) {
         RenderTargetData* data = buffer->pRenderTargetData;
         if (!data) {
-            buffer->pRenderTargetData = new RenderTargetData(buffer, renderTargetView, depthStencil, depthStencilView);
+            buffer->pRenderTargetData = new RenderTargetData(buffer, prt, pdsb, pdss);
         } else {
-            if (renderTargetView)
-                renderTargetView->AddRef();
-            if (depthStencilView)
-                depthStencilView->AddRef();
+            if (prt)
+                prt->AddRef();
+            if (pdss)
+                pdss->AddRef();
             if (data->renderTargetView)
                 data->renderTargetView->Release();
             if (data->depthStencilView)
                 data->depthStencilView->Release();
-            if (depthStencil)
-                depthStencil->AddRef();
+            if (pdsb)
+                pdsb->AddRef();
             if (data->depthStencil)
                 data->depthStencil->Release();
-            data->depthStencil = depthStencil;
-            data->depthStencilView = depthStencilView;
-            data->renderTargetView = renderTargetView;
+            data->depthStencil = pdsb;
+            data->depthStencilView = pdss;
+            data->renderTargetView = prt;
         }
     }
 }

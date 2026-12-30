@@ -639,54 +639,54 @@ struct NiBox {
     float extent[3];
 };
 
-void Case0(const NiBox &box, int i, int j, int k, float point[3], const float direction[3],
-                   float &parameter, float &distanceSquared) {
-    float deltaI = point[i] - box.extent[i];
-    float deltaJ = point[j] - box.extent[j];
-    float crossI = direction[j] * deltaI;
-    float crossJ = direction[i] * deltaJ;
+void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const float rkDir[3],
+                   float &fLParam, float &rfSqrDistance) {
+    float deltaI = rkPnt[i0] - kBox.extent[i0];
+    float deltaJ = rkPnt[i1] - kBox.extent[i1];
+    float crossI = rkDir[i1] * deltaI;
+    float crossJ = rkDir[i0] * deltaJ;
 
     if (crossI >= crossJ) {
-        point[i] = box.extent[i];
-        float opposite = point[j] + box.extent[j];
-        float residual = crossI - direction[i] * opposite;
+        rkPnt[i0] = kBox.extent[i0];
+        float opposite = rkPnt[i1] + kBox.extent[i1];
+        float residual = crossI - rkDir[i0] * opposite;
         if (residual >= 0.0f) {
-            float lengthSquared = direction[i] * direction[i];
-            lengthSquared += direction[j] * direction[j];
+            float lengthSquared = rkDir[i0] * rkDir[i0];
+            lengthSquared += rkDir[i1] * rkDir[i1];
             float inverse = 1.0f / lengthSquared;
-            distanceSquared += residual * residual * inverse;
-            point[j] = -box.extent[j];
-            parameter = -(direction[i] * deltaI + direction[j] * opposite) * inverse;
+            rfSqrDistance += residual * residual * inverse;
+            rkPnt[i1] = -kBox.extent[i1];
+            fLParam = -(rkDir[i0] * deltaI + rkDir[i1] * opposite) * inverse;
         } else {
-            float inverse = 1.0f / direction[i];
-            point[j] -= crossI * inverse;
-            parameter = -deltaI * inverse;
+            float inverse = 1.0f / rkDir[i0];
+            rkPnt[i1] -= crossI * inverse;
+            fLParam = -deltaI * inverse;
         }
     } else {
-        point[j] = box.extent[j];
-        float opposite = point[i] + box.extent[i];
-        float residual = crossJ - direction[j] * opposite;
+        rkPnt[i1] = kBox.extent[i1];
+        float opposite = rkPnt[i0] + kBox.extent[i0];
+        float residual = crossJ - rkDir[i1] * opposite;
         if (residual >= 0.0f) {
-            float lengthSquared = direction[i] * direction[i];
-            lengthSquared += direction[j] * direction[j];
+            float lengthSquared = rkDir[i0] * rkDir[i0];
+            lengthSquared += rkDir[i1] * rkDir[i1];
             float inverse = 1.0f / lengthSquared;
-            distanceSquared += residual * residual * inverse;
-            point[i] = -box.extent[i];
-            parameter = -(direction[j] * deltaJ + direction[i] * opposite) * inverse;
+            rfSqrDistance += residual * residual * inverse;
+            rkPnt[i0] = -kBox.extent[i0];
+            fLParam = -(rkDir[i1] * deltaJ + rkDir[i0] * opposite) * inverse;
         } else {
-            float inverse = 1.0f / direction[j];
-            point[i] -= crossJ * inverse;
-            parameter = -deltaJ * inverse;
+            float inverse = 1.0f / rkDir[i1];
+            rkPnt[i0] -= crossJ * inverse;
+            fLParam = -deltaJ * inverse;
         }
     }
-    if (point[k] < -box.extent[k]) {
-        float delta = point[k] + box.extent[k];
-        distanceSquared += delta * delta;
-        point[k] = -box.extent[k];
-    } else if (point[k] > box.extent[k]) {
-        float delta = point[k] - box.extent[k];
-        distanceSquared += delta * delta;
-        point[k] = box.extent[k];
+    if (rkPnt[i2] < -kBox.extent[i2]) {
+        float delta = rkPnt[i2] + kBox.extent[i2];
+        rfSqrDistance += delta * delta;
+        rkPnt[i2] = -kBox.extent[i2];
+    } else if (rkPnt[i2] > kBox.extent[i2]) {
+        float delta = rkPnt[i2] - kBox.extent[i2];
+        rfSqrDistance += delta * delta;
+        rkPnt[i2] = kBox.extent[i2];
     }
 }
 }   // namespace ns_Case0

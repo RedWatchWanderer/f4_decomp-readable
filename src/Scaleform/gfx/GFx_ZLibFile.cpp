@@ -158,9 +158,9 @@ struct InflateReader {
 };
 
 // Takes source (holding a reference) and starts inflating it.
-InflateReader::InflateReader(RefCountImpl* newSource) {
-    source = newSource;
-    sourceSize = newSource->GetSize();
+InflateReader::InflateReader(RefCountImpl* pin) {
+    source = pin;
+    sourceSize = pin->GetSize();
     sourceRead = 0;
     finished = false;
     failed = 0;
@@ -645,12 +645,12 @@ struct ZLibFileImpl
     uint32_t Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, int size);
 };
 
-uint32_t ZLibFileImpl::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, int size)
+uint32_t ZLibFileImpl::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* dst, int bytes)
 {
     if (ErrorCode)
         return 0;
-    stream.next_out = buffer;
-    stream.avail_out = size;
+    stream.next_out = dst;
+    stream.avail_out = bytes;
     do
     {
         if (stream.avail_in == 0)
@@ -673,9 +673,9 @@ uint32_t ZLibFileImpl::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buf
             break;
         }
     } while (stream.avail_out != 0);
-    size -= stream.avail_out;
-    LogicalStreamPos += size;
-    return size;
+    bytes -= stream.avail_out;
+    LogicalStreamPos += bytes;
+    return bytes;
 }
 }   // namespace ns_Scaleform_GFx_ZLibFileImpl_InflateFromStream
 
@@ -875,7 +875,7 @@ struct ZLibFile {
 
 extern "C" void Scaleform_GFx_ZLibFileImpl_SetPosition(ZLibFileImpl* inner, int32_t value);
 
-int32_t Scaleform_GFx_ZLibFile_Seek(ZLibFile* object, int32_t value, int mode)
+int32_t Scaleform_GFx_ZLibFile_Seek(ZLibFile* object, int32_t offset, int origin)
 {
     ZLibFileImpl* inner = object->pImpl;
     if (inner == 0)
@@ -883,16 +883,16 @@ int32_t Scaleform_GFx_ZLibFile_Seek(ZLibFile* object, int32_t value, int mode)
     if (inner->ErrorCode != 0)
         return inner->UserPos;
 
-    switch (mode) {
+    switch (origin) {
     case 2:
         Scaleform_GFx_ZLibFileImpl_SetPosition(inner, 0x7fffffff);
-        if (value == 0)
+        if (offset == 0)
             break;
         inner = object->pImpl;
     case 1:
-        value += inner->UserPos;
+        offset += inner->UserPos;
     case 0:
-        Scaleform_GFx_ZLibFileImpl_SetPosition(inner, value);
+        Scaleform_GFx_ZLibFileImpl_SetPosition(inner, offset);
         break;
     }
     return object->pImpl->UserPos;
@@ -924,9 +924,9 @@ public:
 	virtual void V14(unsigned __int64, unsigned int);
 };
 
-void Scaleform_GFx_ZLibFile_SkipBytes(ZLibFile* apThis, unsigned __int64 auiArg1)
+void Scaleform_GFx_ZLibFile_SkipBytes(ZLibFile* apThis, unsigned __int64 numBytes)
 {
-	apThis->V14(auiArg1, 1);
+	apThis->V14(numBytes, 1);
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_SkipBytes
 
@@ -978,9 +978,9 @@ struct Dispatcher {
 
 extern Dispatcher* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_ZLibAllocFunc(void* target, unsigned int factor, unsigned int count)
+void Scaleform_GFx_ZLibAllocFunc(void* opaque, unsigned int items, unsigned int size)
 {
-    Scaleform_Memory_pGlobalHeap->dispatch(target, count * factor, 0);
+    Scaleform_Memory_pGlobalHeap->dispatch(opaque, size * items, 0);
 }
 }   // namespace ns_Scaleform_GFx_ZLibAllocFunc
 
@@ -1038,17 +1038,17 @@ struct z_stream_s {
     uint32_t unk54;
 };
 
-extern "C" void Scaleform_GFx_ZLibFile_ZLib_InitStream(z_stream_s* self, uint64_t pallocowner, uint64_t pbuffer, uint32_t bufferSize)
+extern "C" void Scaleform_GFx_ZLibFile_ZLib_InitStream(z_stream_s* pstream, uint64_t pallocowner, uint64_t pbuffer, uint32_t bufferSize)
 {
-    self->opaque = pallocowner;
-    self->next_out = pbuffer;
-    self->zalloc = reinterpret_cast<uint64_t>(&Scaleform_GFx_ZLibAllocFunc);
-    self->zfree = reinterpret_cast<uint64_t>(&Scaleform_GFx_ZLibFreeFunc);
-    self->avail_out = bufferSize;
-    self->next_in = 0;
-    self->avail_in = 0;
-    self->unk48 = 0;
-    self->reserved = 0;
-    inflateInit_2(self, "1.2.7", 0x58);
+    pstream->opaque = pallocowner;
+    pstream->next_out = pbuffer;
+    pstream->zalloc = reinterpret_cast<uint64_t>(&Scaleform_GFx_ZLibAllocFunc);
+    pstream->zfree = reinterpret_cast<uint64_t>(&Scaleform_GFx_ZLibFreeFunc);
+    pstream->avail_out = bufferSize;
+    pstream->next_in = 0;
+    pstream->avail_in = 0;
+    pstream->unk48 = 0;
+    pstream->reserved = 0;
+    inflateInit_2(pstream, "1.2.7", 0x58);
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_ZLib_InitStream

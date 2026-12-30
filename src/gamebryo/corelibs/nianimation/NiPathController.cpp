@@ -389,11 +389,11 @@ void NiTimeController_LinkObject(void*);
 NiObject_141c40680* NiStream_GetObjectFromLinkID(void*);
 float NiPathController_GetTotalPathLength(const NiPathController*);
 
-void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* stream)
+void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* kStream)
 {
     NiTimeController_LinkObject(object);
 
-    NiObject_141c40680* pathData = NiStream_GetObjectFromLinkID(stream);
+    NiObject_141c40680* pathData = NiStream_GetObjectFromLinkID(kStream);
     NiObject_141c40680* oldPathData = object->m_spPathData;
     if (oldPathData != pathData)
     {
@@ -410,7 +410,7 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* s
         }
     }
 
-    NiObject_141c40680* pctData = NiStream_GetObjectFromLinkID(stream);
+    NiObject_141c40680* pctData = NiStream_GetObjectFromLinkID(kStream);
     NiObject_141c40680* oldPctData = object->m_spPctData;
     if (oldPctData != pctData)
     {
@@ -485,14 +485,14 @@ public:
     NiFloatData* floatData;
 };
 
-bool NiPathController::NiPathController_RegisterStreamables(NiStream& stream)
+bool NiPathController::NiPathController_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiTimeController::NiTimeController_RegisterStreamables(stream))
+    if (!NiTimeController::NiTimeController_RegisterStreamables(kStream))
         return false;
     if (posData)
-        posData->RegisterStreamables(stream);
+        posData->RegisterStreamables(kStream);
     if (floatData)
-        floatData->RegisterStreamables(stream);
+        floatData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiPathController_RegisterStreamables
@@ -1258,13 +1258,13 @@ public:
     NiFloatData* floatData;
 };
 
-void NiPathController::NiPathController_ProcessClone(NiCloningProcess& cloning)
+void NiPathController::NiPathController_ProcessClone(NiCloningProcess& kCloning)
 {
-    NiTimeController::NiTimeController_ProcessClone(cloning);
+    NiTimeController::NiTimeController_ProcessClone(kCloning);
     if (posData)
-        posData->ProcessClone(cloning);
+        posData->ProcessClone(kCloning);
     if (floatData)
-        floatData->ProcessClone(cloning);
+        floatData->ProcessClone(kCloning);
 }
 }   // namespace ns_NiPathController_ProcessClone
 
@@ -1452,9 +1452,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController
 
@@ -1472,9 +1472,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPathController_BankDir(NiBinaryStream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPathController_BankDir(NiBinaryStream* is, void* pValue)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPathController_BankDir
 
@@ -1487,10 +1487,10 @@ class NiPathController;
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
-void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamSave(NiBinaryStream& os, T* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(T);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 template <class T>
@@ -1566,9 +1566,9 @@ struct NiStream
     NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(NiStream* object, uint64_t value)
+void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(NiStream* kStream, uint64_t value)
 {
-    NiBinaryStream* subObject = object->m_pkIstr;
+    NiBinaryStream* subObject = kStream->m_pkIstr;
     uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
@@ -1601,9 +1601,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(NiStream* object, void* context)
+void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }
@@ -1617,9 +1617,9 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPathController_BankDir(NiStream* object, void* context)
+void NiStreamSaveEnum_NiPathController_BankDir(NiStream* kStream, void* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -1690,9 +1690,9 @@ struct NiPathController {
     void NiPathController_SetAllowFlip(bool a_set);
 };
 
-void NiPathController::NiPathController_SetAllowFlip(bool a_set)
+void NiPathController::NiPathController_SetAllowFlip(bool bAllowFlip)
 {
-    if (a_set) {
+    if (bAllowFlip) {
         m_uFlags |= 0x4;
     } else {
         m_uFlags &= ~0x4;
@@ -1719,9 +1719,9 @@ struct NiPathController {
     void NiPathController_SetBank(bool a_set);
 };
 
-void NiPathController::NiPathController_SetBank(bool a_set)
+void NiPathController::NiPathController_SetBank(bool bBank)
 {
-    if (a_set) {
+    if (bBank) {
         m_uFlags |= 0x8;
     } else {
         m_uFlags &= ~0x8;
@@ -1737,7 +1737,7 @@ struct NiPathController {
     void SetBankDir(int v);
 };
 
-void NiPathController::SetBankDir(int v) { m_eBankDir = v; }
+void NiPathController::SetBankDir(int eDir) { m_eBankDir = eDir; }
 }   // namespace ns_NiPathController_SetBankDir
 
 // @f4 0x141c426e0
@@ -1756,9 +1756,9 @@ struct NiPathController {
     char pad[0x48]; unsigned short flags;
     void NiPathController_SetBit(bool set, unsigned short mask);
 };
-void NiPathController::NiPathController_SetBit(bool set, unsigned short mask) {
-    if (set) flags |= mask;
-    else flags &= ~mask;
+void NiPathController::NiPathController_SetBit(bool bVal, unsigned short uMask) {
+    if (bVal) flags |= uMask;
+    else flags &= ~uMask;
 }
 }   // namespace ns_NiPathController_SetBit
 
@@ -1781,9 +1781,9 @@ struct NiPathController {
     void NiPathController_SetCVDataNeedsUpdate(bool a_set);
 };
 
-void NiPathController::NiPathController_SetCVDataNeedsUpdate(bool a_set)
+void NiPathController::NiPathController_SetCVDataNeedsUpdate(bool bUpdate)
 {
-    if (a_set) {
+    if (bUpdate) {
         m_uFlags |= 0x1;
     } else {
         m_uFlags &= ~0x1;
@@ -1805,8 +1805,8 @@ struct NiPathController {
 // 0x141c41100: returns the controller's total path length.
 float NiPathController_GetTotalPathLength(const NiPathController* controller);
 
-void NiPathController::SetConstVelocity(bool enable) {
-    if (enable) {
+void NiPathController::SetConstVelocity(bool bConstVelocity) {
+    if (bConstVelocity) {
         m_uFlags |= 0x10;
         if (m_uFlags & 1) {
             float* length = &m_fTotalLength;

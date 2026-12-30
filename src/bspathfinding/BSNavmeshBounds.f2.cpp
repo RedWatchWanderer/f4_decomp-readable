@@ -76,54 +76,54 @@ struct BSNavmeshBounds {
   unsigned short uiNumTriangles;
   NiPoint3 BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &point) const;
 };
-NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &point) const {
+NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &aPoint) const {
   if (pVertices) {
     NiPoint3 nearest;
     float distance = FLT_MAX;
     for (unsigned i = 0; i < uiNumTriangles; ++i) {
       const NavMeshBoundsTriangle &tri = pTriangles[i];
-      NiPoint3 corners[3] = {pVertices[tri.index[0]], pVertices[tri.index[1]],
+      NiPoint3 TriVerts[3] = {pVertices[tri.index[0]], pVertices[tri.index[1]],
                              pVertices[tri.index[2]]};
-      float dz;
+      float zdiff;
       float height = high.z - low.z;
-      if (BSNavmeshMath_IsPointInsideTriangle(corners[0], corners[1], corners[2], point, dz, height,
+      if (BSNavmeshMath_IsPointInsideTriangle(TriVerts[0], TriVerts[1], TriVerts[2], aPoint, zdiff, height,
                         height))
-        return NiPoint3(0, 0, dz);
+        return NiPoint3(0, 0, zdiff);
       for (int j = 0; j < 3; ++j) {
         NiPoint3 candidate = NiPoint3_INFINITY_POINT3;
         int next = j + 1;
         if (next == 3)
           next = 0;
-        BSNavmeshMath_ProjectPointOntoSegment(point, corners[j], corners[next], candidate);
-        float d = (point - candidate).squared();
+        BSNavmeshMath_ProjectPointOntoSegment(aPoint, TriVerts[j], TriVerts[next], candidate);
+        float d = (aPoint - candidate).squared();
         if (d < distance) {
           nearest = candidate;
           distance = d;
         }
       }
     }
-    return nearest - point;
+    return nearest - aPoint;
   }
-  if (point.x >= low.x && point.x <= high.x && point.y >= low.y &&
-      point.y <= high.y && point.z >= low.z && point.z <= high.z)
+  if (aPoint.x >= low.x && aPoint.x <= high.x && aPoint.y >= low.y &&
+      aPoint.y <= high.y && aPoint.z >= low.z && aPoint.z <= high.z)
     return NiPoint3_ZERO;
   NiPoint3 result;
-  if (point.x > high.x)
-    result.x = point.x - high.x;
-  else if (point.x < low.x)
-    result.x = point.x - low.x;
+  if (aPoint.x > high.x)
+    result.x = aPoint.x - high.x;
+  else if (aPoint.x < low.x)
+    result.x = aPoint.x - low.x;
   else
     result.x = 0.f;
-  if (point.y > high.y)
-    result.y = point.y - high.y;
-  else if (point.y < low.y)
-    result.y = point.y - low.y;
+  if (aPoint.y > high.y)
+    result.y = aPoint.y - high.y;
+  else if (aPoint.y < low.y)
+    result.y = aPoint.y - low.y;
   else
     result.y = 0.f;
-  if (point.z > high.z)
-    result.z = point.z - high.z;
-  else if (point.z < low.z)
-    result.z = point.z - low.z;
+  if (aPoint.z > high.z)
+    result.z = aPoint.z - high.z;
+  else if (aPoint.z < low.z)
+    result.z = aPoint.z - low.z;
   else
     result.z = 0.f;
   return result;

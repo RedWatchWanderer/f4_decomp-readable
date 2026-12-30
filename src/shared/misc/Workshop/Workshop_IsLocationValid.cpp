@@ -282,10 +282,10 @@ bool Workshop::IsLocationValid(const TESObjectREFR *apRefr) {
   bool valid = false;
   if (apRefr) {
     const NiPoint3 &pos = apRefr->data.Location;
-    NiPointer<TESObjectREFR> spworkshopRef;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshopRef);
-    if (spworkshopRef) {
-      valid = Workshop_IsReferenceWithinBuildableArea(*spworkshopRef, *apRefr);
+    NiPointer<TESObjectREFR> spworkshop;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshop);
+    if (spworkshop) {
+      valid = Workshop_IsReferenceWithinBuildableArea(*spworkshop, *apRefr);
       Workshop_InternalPlacementStatus = valid ? Workshop_InternalPlacementStatus : 7;
       TESObjectCELL *cell = TES_GetCellForPoint(tes_2, pos);
       if (valid && cell) {
@@ -359,9 +359,9 @@ bool Workshop::IsLocationValid(const TESObjectREFR *apRefr) {
         }
       }
     }
-    NiPointer<TESObjectREFR> spworkshop;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hPlacementItem, spworkshop);
-    valid = valid && (TESObjectREFR_IsSpline(apRefr) || apRefr != spworkshop ||
+    NiPointer<TESObjectREFR> spworkshopRef;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hPlacementItem, spworkshopRef);
+    valid = valid && (TESObjectREFR_IsSpline(apRefr) || apRefr != spworkshopRef ||
                       (!Workshop_bCurrentItemFloating && !Workshop_bCurrentItemIntersecting && Workshop_bAllAttachedSplinesValid));
   }
   return valid;

@@ -534,26 +534,26 @@ public:
 };
 
 // src: PC_PDB_2019 0x140f8cce0
-void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef, TESObjectANIO* apANIO)
+void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef, TESObjectANIO* apTESAnimObject)
 {
     MemoryContextScope context(0x65);
     BSTSmartPointer<QueuedAnimationObject> spQueued;
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spRef);
-    if (spRef)
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
+    if (spref)
     {
         {
             BSAutoLock<BSNonReentrantSpinLock> locker(Lock);
             for (uint32_t i = 0; i < Objects.size; ++i)
             {
                 AnimationObject* pObject = Objects[i];
-                if (pObject && pObject->hRef == ahRef && pObject->pANIO == apANIO)
+                if (pObject && pObject->hRef == ahRef && pObject->pANIO == apTESAnimObject)
                 {
                     return;
                 }
             }
-            spQueued = new QueuedAnimationObject(apANIO, (ahRef == hPlayer_2) ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_HIGH);
-            AnimationObject* pObject = new AnimationObject(ahRef, apANIO, spQueued);
+            spQueued = new QueuedAnimationObject(apTESAnimObject, (ahRef == hPlayer_2) ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_HIGH);
+            AnimationObject* pObject = new AnimationObject(ahRef, apTESAnimObject, spQueued);
             Objects.Add(pObject);
         }
         if (spQueued)
@@ -818,10 +818,10 @@ void AnimationObjects::DrawAnimationObject(const ObjectRefHandle& ahRef, TESObje
         AnimationObject* object = AnimObject[index].pPtr;
         if (object && object->hRef == ahRef && object->pTESAnimObject == apTESAnimObject)
         {
-            NiPointer<TESObjectREFR> spRef;
+            NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-                AnimObject[index]->hRef, spRef);
-            if (!spRef)
+                AnimObject[index]->hRef, spref);
+            if (!spref)
             {
                 AnimObject[index]->spQueuedAnimObj = 0;
                 AnimObject.RemoveFast(index, 1);

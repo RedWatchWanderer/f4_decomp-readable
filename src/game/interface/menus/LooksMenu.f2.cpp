@@ -61,10 +61,10 @@ extern float fLooksMenuHeadTrackPitchMin_uValue_str;
 
 void LooksMenu_UpdateLookTarget();
 
-void LooksMenu::MoveHead(float dx, float dy)
+void LooksMenu::MoveHead(float aDeltaYaw, float aDeltaPitch)
 {
-    float x = LooksMenuUtils_HeadTrackYaw - dx;
-    float y = LooksMenuUtils_HeadTrackPitch + dy;
+    float x = LooksMenuUtils_HeadTrackYaw - aDeltaYaw;
+    float y = LooksMenuUtils_HeadTrackPitch + aDeltaPitch;
     LooksMenuUtils_HeadTrackYaw = x;
     LooksMenuUtils_HeadTrackPitch = y;
     if (x > fLooksMenuHeadTrackYawMax_uValue_str)

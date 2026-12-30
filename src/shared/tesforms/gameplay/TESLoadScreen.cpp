@@ -26,10 +26,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLoadScreen_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESLoadScreen_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -51,8 +51,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESLoadScreen_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESLoadScreen_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -286,46 +286,46 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t  pfilename;
 
-bool TESLoadScreen::TESLoadScreen_Load(TESFile* file)
+bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
 {
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 0x43534544:
-            BGSLocalizedString_LoadChunk(keywords, file);
+            BGSLocalizedString_LoadChunk(keywords, apFile);
             break;
         case 0x41445443:
-            TESCondition_Load(conditions, file);
+            TESCondition_Load(conditions, apFile);
             break;
         case 0x32444f4d:
-            if (file->chunkSize != 0) {
+            if (apFile->chunkSize != 0) {
                 if (!extra) {
                     void* mem = AllocateDefaultAlignedBytes(0x50);
                     extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-                TESFile_GetChunkData_char(file, &pfilename);
+                TESFile_GetChunkData_char(apFile, &pfilename);
                 extra->model.SetModel(&pfilename);
             }
             break;
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x44494445:
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 0x444e424f:
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -333,20 +333,20 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 0x4d414e4e:
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                uint32_t uitempint = 0;
+                TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 if (!extra) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
                     extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-                extra->linkedID = value;
+                extra->linkedID = uitempint;
             }
             break;
         case 0x4d414e4f:
@@ -356,19 +356,19 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* file)
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
                     extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-            TESFile_GetChunkData_uint(file, &extra->range, 4);
+            TESFile_GetChunkData_uint(apFile, &extra->range, 4);
             break;
         case 0x4d414e54:
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                uint32_t uitempint = 0;
+                TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 if (!extra) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
                     extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-                extra->targetID = value;
+                extra->targetID = uitempint;
             }
             break;
         case 0x4d414e5a:
@@ -389,18 +389,18 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* file)
                 }
                 extra = created;
             }
-            TESFile_GetChunkData_uint(file, &extra->lower, 8);
+            TESFile_GetChunkData_uint(apFile, &extra->lower, 8);
             break;
         case 0x4e525450:
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -616,10 +616,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLoadScreen_lambda_3009f38c_operator_call(const uint32_t& key, void* const& item)
+bool TESLoadScreen_lambda_3009f38c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -642,9 +642,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESLoadScreen_lambda_f6caae38_helper_func_cdecl(void* const& item)
+bool TESLoadScreen_lambda_f6caae38_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESLoadScreen_lambda_f6caae38_helper_func_cdecl
@@ -665,8 +665,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESLoadScreen_lambda_10e2142b_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESLoadScreen_lambda_10e2142b_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {

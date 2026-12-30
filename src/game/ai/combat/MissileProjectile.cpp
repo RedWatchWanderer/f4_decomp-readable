@@ -35,10 +35,10 @@ namespace ns_MissileProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MissileProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool MissileProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MissileProjectile_lambda_3917b636_operator_call
@@ -682,25 +682,25 @@ extern "C" void BGSSaveGameBuffer_SaveData_NiMatrix3(void*, void*, unsigned int,
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, unsigned int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, unsigned int, unsigned int, unsigned int);
 
-void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* apArg2)
+void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    Projectile_SaveGame(apArg1, apArg2);
-    BGSSaveGameBuffer_SaveData_NiMatrix3(apArg2, &apArg1->m270, 0x30, 0);
-    unsigned int newSize = apArg2->iBufferPosition + 0xc;
+    Projectile_SaveGame(apArg1, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveData_NiMatrix3(apSaveGameBuffer, &apArg1->m270, 0x30, 0);
+    unsigned int newSize = apSaveGameBuffer->iBufferPosition + 0xc;
     float x = apArg1->DismemberedLimbOffset_x;
     float y = apArg1->DismemberedLimbOffset_y;
     float z = apArg1->DismemberedLimbOffset_z;
-    if (newSize > apArg2->iBufferSize)
+    if (newSize > apSaveGameBuffer->iBufferSize)
     {
-        BGSSaveGameBuffer_ExpandBuffer(apArg2, newSize);
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    unsigned int oldSize = apArg2->iBufferPosition;
-    Object3* dst = (Object3*)((uint8_t*)apArg2->Buffer + oldSize);
+    unsigned int oldSize = apSaveGameBuffer->iBufferPosition;
+    Object3* dst = (Object3*)((uint8_t*)apSaveGameBuffer->Buffer + oldSize);
     (&dst->m0)[0] = x;
     (&dst->m4)[0] = y;
     (&dst->m8)[0] = z;
-    (&apArg2->iBufferPosition)[0] = newSize;
-    BGSSaveGameBuffer_SaveDataEndian(apArg2, &apArg1->m2b8, 4, 4, 0);
+    (&apSaveGameBuffer->iBufferPosition)[0] = newSize;
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &apArg1->m2b8, 4, 4, 0);
 }
 }   // namespace ns_MissileProjectile_SaveGame
 
@@ -732,13 +732,13 @@ struct Projectile
     void MissileProjectile_LoadGame(SaveStream* stream);
 };
 
-void Projectile::MissileProjectile_LoadGame(SaveStream* stream)
+void Projectile::MissileProjectile_LoadGame(SaveStream* apLoadGameBuffer)
 {
-    Projectile_LoadGame(this, stream);
+    Projectile_LoadGame(this, apLoadGameBuffer);
     ProjectileLoadState& state = LoadState();
-    BGSLoadGameBuffer_LoadData_NiMatrix3(stream, state.stateBlock, sizeof(state.stateBlock));
-    BGSLoadGameBuffer_LoadDataEndian(stream, state.position, sizeof(state.position), sizeof(state.position[0]));
-    BGSLoadGameBuffer_LoadDataEndian(stream, &state.stateFlags, sizeof(state.stateFlags), sizeof(state.stateFlags));
+    BGSLoadGameBuffer_LoadData_NiMatrix3(apLoadGameBuffer, state.stateBlock, sizeof(state.stateBlock));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, state.position, sizeof(state.position), sizeof(state.position[0]));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state.stateFlags, sizeof(state.stateFlags), sizeof(state.stateFlags));
 }
 }   // namespace ns_MissileProjectile_LoadGame
 
@@ -922,9 +922,9 @@ public:
     void Initialize3D();
 };
 
-void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* buffer)
+void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FinishLoadGame(buffer);
+    Projectile::FinishLoadGame(apLoadGameBuffer);
     if (Get3D())
         Initialize3D();
     else
@@ -1201,12 +1201,12 @@ struct Record
 };
 
 // Writes the id in the high half and the stream version in the low half.
-int32_t Record::MissileProjectile_lambda_818033a2_operator_call(Stream* stream)
+int32_t Record::MissileProjectile_lambda_818033a2_operator_call(Stream* apColObj)
 {
-    uint32_t value;
-    bhkNPCollisionObject_GetCollisionFilterInfo(stream, reinterpret_cast<uint16_t*>(&value));
-    value = (uint16_t)value | (id << 16);
-    stream->WriteUInt32(value);
+    uint32_t filter;
+    bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, reinterpret_cast<uint16_t*>(&filter));
+    filter = (uint16_t)filter | (id << 16);
+    apColObj->WriteUInt32(filter);
     return 0;
 }
 }   // namespace ns_MissileProjectile_lambda_818033a2_operator_call
@@ -1216,10 +1216,10 @@ namespace ns_MissileProjectile_lambda_bb802312_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, void** appObject)
+bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MissileProjectile_lambda_bb802312_operator_call
@@ -1248,10 +1248,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MissileProjectile_lambda_4e089376_operator_call(void* context, Entry** item)
+bool MissileProjectile_lambda_4e089376_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1269,10 +1269,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MissileProjectile_lambda_4e089376_helper_func_cdecl(ManagedObject* const& object)
+bool MissileProjectile_lambda_4e089376_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1298,9 +1298,9 @@ namespace ns_MissileProjectile_lambda_08daad81_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool MissileProjectile_lambda_08daad81_helper_func_cdecl(void* entry)
+bool MissileProjectile_lambda_08daad81_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MissileProjectile_lambda_08daad81_helper_func_cdecl
@@ -1318,10 +1318,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int MissileProjectile_lambda_1bb93d4b_operator_call(TypeMatcher* matcher, Form** slot)
+int MissileProjectile_lambda_1bb93d4b_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_MissileProjectile_lambda_1bb93d4b_operator_call
@@ -1354,9 +1354,9 @@ struct Functor
     }
 };
 
-uint32_t MissileProjectile_lambda_ef89354e_operator_call(Functor* self, Form** form)
+uint32_t MissileProjectile_lambda_ef89354e_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_MissileProjectile_lambda_ef89354e_operator_call
 
@@ -1399,24 +1399,24 @@ struct Node {
 int MissileProjectile_lambda_818033a2_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = MissileProjectile_lambda_818033a2_operator_call(context, child);
+            result = MissileProjectile_lambda_818033a2_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(item, visitor);
                 }
             }
         }

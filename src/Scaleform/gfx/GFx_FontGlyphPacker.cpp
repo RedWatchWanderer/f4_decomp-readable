@@ -679,32 +679,32 @@ void* Scaleform_RefCountImpl_AddRef(void*);
 void* Scaleform_Render_RectPacker_ctor(void*);
 void* Scaleform_Render_Rasterizer_ctor(void*, void*);
 
-FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, bool apArg7)
+FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, void* params, void* pimageCreator, void* plog, void* ptextureIdGen, void* fontHeap, bool threadedLoading)
 {
     apArg1->m8 = 1;
-    apArg1->m10 = (FontPackParams*)apArg2;
+    apArg1->m10 = (FontPackParams*)params;
     apArg1->m0 = Scaleform_GFx_FontGlyphPacker_vftable;
     (&apArg1->m18)[0] = 0x30;
     (&apArg1->m1c)[0] = 3;
     apArg1->m20 = 0x400;
     apArg1->m24 = 0x400;
-    (&apArg1->m28)[0] = apArg5;
-    if (apArg3 != 0)
+    (&apArg1->m28)[0] = ptextureIdGen;
+    if (pimageCreator != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg3);
+        Scaleform_RefCountImpl_AddRef(pimageCreator);
     }
-    apArg1->m30 = apArg3;
-    if (apArg4 != 0)
+    apArg1->m30 = pimageCreator;
+    if (plog != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg4);
+        Scaleform_RefCountImpl_AddRef(plog);
     }
-    (&apArg1->m38)[0] = apArg4;
-    apArg1->m40 = apArg6;
+    (&apArg1->m38)[0] = plog;
+    apArg1->m40 = fontHeap;
     Scaleform_Render_RectPacker_ctor(&apArg1->m48);
     Scaleform_Render_Rasterizer_ctor(&apArg1->m128, Scaleform_Memory_pGlobalHeap);
     apArg1->m3f8 = 0;
     FontPackParams* value5 = (&apArg1->m10)[0];
-    apArg1->m400 = apArg7;
+    apArg1->m400 = threadedLoading;
     if (0 != value5)
     {
         apArg1->m18 = value5->m18;
@@ -1321,19 +1321,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_FontGlyphPacker(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_FontGlyphPacker(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontGlyphPacker
 
@@ -1684,9 +1684,9 @@ extern "C" void Scaleform_RefCountNTSImpl_Release(void* request);
 
 // Creates a request object for the caller and hands it to the dispatcher.
 // src: reasoned name
-void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* fonts, void* pimageCreator, void* plog, void* pidGenerator, void* fontHeap, bool threadedLoading)
+void Scaleform_GFx_GFx_GenerateFontBitmaps(void* params, void* fonts, void* pimageCreator, void* plog, void* pidGenerator, void* fontHeap, bool threadedLoading)
 {
-    if (self == NULL)
+    if (params == NULL)
         return;
     if (pimageCreator == NULL)
         return;
@@ -1694,7 +1694,7 @@ void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* fonts, void* pimage
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
     void* request = allocator->vtbl->allocate(allocator, 0x408, 0);
     if (request != NULL)
-        request = Scaleform_GFx_FontGlyphPacker_ctor(request, self, pimageCreator, plog, pidGenerator, fontHeap, threadedLoading);
+        request = Scaleform_GFx_FontGlyphPacker_ctor(request, params, pimageCreator, plog, pidGenerator, fontHeap, threadedLoading);
     else
         request = NULL;
 
@@ -2167,13 +2167,13 @@ struct Object
 
 void Scaleform_ArrayPagedBase_allocatePage_uint(Object* object, uint64_t blockIndex);
 
-void Scaleform_ArrayPagedBase_PushBack_uint(Object* object, const uint32_t* value)
+void Scaleform_ArrayPagedBase_PushBack_uint(Object* object, const uint32_t* val)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->blockCount)
         Scaleform_ArrayPagedBase_allocatePage_uint(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 0x3f;
-    object->blocks[blockIndex][slot] = *value;
+    object->blocks[blockIndex][slot] = *val;
     object->count++;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_uint
@@ -2451,10 +2451,10 @@ struct PagedArray
     void Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t index);
 };
 
-void PagedArray::Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t index)
+void PagedArray::Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t nb)
 {
     uint32_t event;
-    if (index >= capacity)
+    if (nb >= capacity)
     {
         if (pages)
         {
@@ -2468,7 +2468,7 @@ void PagedArray::Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t index)
         capacity += 0x40;
     }
     event = 2;
-    pages[index] = Scaleform_Memory_pGlobalHeap->Allocate(this, 0x100, &event);
+    pages[nb] = Scaleform_Memory_pGlobalHeap->Allocate(this, 0x100, &event);
     ++count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_uint

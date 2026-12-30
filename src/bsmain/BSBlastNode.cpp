@@ -18,7 +18,7 @@ extern "C" void* BSBlastNode_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arg)
+extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arCloneData)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -30,7 +30,7 @@ extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arg)
     } else {
         node = nullptr;
     }
-    BSRangeNode_CopyMembers(self, node, arg);
+    BSRangeNode_CopyMembers(self, node, arCloneData);
     return node;
 }
 }   // namespace ns_BSBlastNode_CreateClone
@@ -66,9 +66,9 @@ struct BSBlastNode
 bool BSRangeNode_RegisterStreamables(BSBlastNode* node, NiStream& stream);
 
 // Registers the node with the stream; it has no extra objects of its own.
-bool BSBlastNode::RegisterStreamables(NiStream& stream)
+bool BSBlastNode::RegisterStreamables(NiStream& arStream)
 {
-    if (!BSRangeNode_RegisterStreamables(this, stream))
+    if (!BSRangeNode_RegisterStreamables(this, arStream))
         return false;
     return true;
 }

@@ -70,10 +70,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSHazard_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -86,10 +86,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSHazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSHazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -588,9 +588,9 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 
         case 0x4d414e4d: // IMPS
         {
-            uint32_t imageModifier = 0;
-            TESFile_GetChunkData_uint(apFile, &imageModifier, 4);
-            self->pFormImageSpaceModifying = (void*)(uint64_t)imageModifier;
+            uint32_t uitemp = 0;
+            TESFile_GetChunkData_uint(apFile, &uitemp, 4);
+            self->pFormImageSpaceModifying = (void*)(uint64_t)uitemp;
             break;
         }
 
@@ -625,7 +625,7 @@ class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted(
 class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
 class BGSHazard:public TESForm{public:
 void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;MagicItem* d8;TESObjectLIGH* e0;BGSImpactDataSet* e8;void* f0;void BGSHazard_InitItemImpl();};
-void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsigned)(size_t)e0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)f0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(id);}id=(unsigned)(size_t)d8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)e8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(id));}TESForm_SetInitialized(true);}
+void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned itempInt;itempInt=(unsigned)(size_t)e0;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)f0;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(itempInt);}itempInt=(unsigned)(size_t)d8;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)e8;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(itempInt));}TESForm_SetInitialized(true);}
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0
@@ -706,7 +706,7 @@ int TES_GetLODMult(void* object);
 void* BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void* object);
 void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* arg, ArgsType* context);
 
-void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* extra)
+void BGSHazard_QueueModelsImpl(uint8_t* self, void* arQueued, uint32_t aePriority, void* apParent)
 {
     if (BSFixedString_QLength(self - 0x28)) {
         uint8_t* base = self - 0xa8;
@@ -723,13 +723,13 @@ void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* 
         context.uiLoadLevel = 0;
         context.unk08 = (uint8_t)((context.unk08 & 0xfd) | 0x3d);
 
-        void* holder = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(data);
+        void* holder = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
         TESModelDB_TESQueuedHandles_AddRequest(*(void**)holder, target, &context);
     }
 
     Handler* handler = ((Owner*)self)->handler;
     if (handler != 0) {
-        handler->unk38(data, flags, extra, 0);
+        handler->unk38(arQueued, aePriority, apParent, 0);
     }
 }
 }   // namespace ns_BGSHazard_QueueModelsImpl
@@ -741,10 +741,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSHazard_lambda_726ab670_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_726ab670_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -757,10 +757,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSHazard_lambda_521056c5_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_521056c5_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -773,10 +773,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSHazard_lambda_37e52a2e_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_37e52a2e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -787,9 +787,9 @@ namespace ns_BGSHazard_lambda_4ddbb828_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSHazard_lambda_4ddbb828_operator_call(void*, void* entry)
+bool BGSHazard_lambda_4ddbb828_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSHazard_lambda_4ddbb828_operator_call
@@ -800,9 +800,9 @@ namespace ns_BGSHazard_lambda_4ddbb828_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSHazard_lambda_4ddbb828_helper_func_cdecl(void** handle)
+bool BGSHazard_lambda_4ddbb828_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSHazard_lambda_4ddbb828_helper_func_cdecl
@@ -814,10 +814,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSHazard_lambda_55c80bbc_operator_call(void* context, ManagedObject* const& object)
+bool BGSHazard_lambda_55c80bbc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -834,10 +834,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSHazard_lambda_55c80bbc_helper_func_cdecl(ManagedObject* const& object)
+bool BGSHazard_lambda_55c80bbc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -854,10 +854,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSHazard_lambda_c4b19af5_operator_call(void* context, ManagedObject* const& object)
+bool BGSHazard_lambda_c4b19af5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -874,10 +874,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSHazard_lambda_c4b19af5_helper_func_cdecl(ManagedObject* const& object)
+bool BGSHazard_lambda_c4b19af5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

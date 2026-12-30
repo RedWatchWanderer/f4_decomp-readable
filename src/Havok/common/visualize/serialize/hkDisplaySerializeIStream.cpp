@@ -21,9 +21,9 @@ struct hkDisplaySerializeIStream
 extern unsigned char hkDisplaySerializeIStream_vftable[];
 void hkIArchive_ctor_hkStreamReader(void*, void*, int);
 
-void* hkDisplaySerializeIStream_ctor(hkDisplaySerializeIStream* apArg1, hkStreamReader* apArg2)
+void* hkDisplaySerializeIStream_ctor(hkDisplaySerializeIStream* apArg1, hkStreamReader* reader)
 {
-    hkIArchive_ctor_hkStreamReader(apArg1, apArg2, 0);
+    hkIArchive_ctor_hkStreamReader(apArg1, reader, 0);
     apArg1->m0 = hkDisplaySerializeIStream_vftable;
     return apArg1;
 }
@@ -78,13 +78,13 @@ public:
 };
 void hkDisplaySerializeIStream::readTransform(hkTransformf& t)
 {
-  hkVector4f trans;
-  readArrayGeneric(&trans, 4, 3);
-  ((float*)&trans)[3] = real_3f800000;
-  hkQuaternionf q;
-  readArrayGeneric(&q, 4, 4);
-  _mm_store_ps((float*)&t.m_translation, _mm_load_ps((float*)&trans));
-  t.m_rotation.set(q);
+  hkVector4f position;
+  readArrayGeneric(&position, 4, 3);
+  ((float*)&position)[3] = real_3f800000;
+  hkQuaternionf orientation;
+  readArrayGeneric(&orientation, 4, 4);
+  _mm_store_ps((float*)&t.m_translation, _mm_load_ps((float*)&position));
+  t.m_rotation.set(orientation);
 }
 }   // namespace ns_hkDisplaySerializeIStream_readTransform
 
@@ -232,10 +232,10 @@ struct hkAabb
 
 void hkDisplaySerializeIStream_readQuadVector4(void*, void*);
 
-void hkDisplaySerializeIStream_readAabb(hkDisplaySerializeIStream* apArg1, hkAabb& apArg2)
+void hkDisplaySerializeIStream_readAabb(hkDisplaySerializeIStream* apArg1, hkAabb& aabb)
 {
-    hkDisplaySerializeIStream_readQuadVector4(apArg1, &apArg2);
-    hkDisplaySerializeIStream_readQuadVector4(apArg1, &apArg2.m10);
+    hkDisplaySerializeIStream_readQuadVector4(apArg1, &aabb);
+    hkDisplaySerializeIStream_readQuadVector4(apArg1, &aabb.m10);
 }
 }   // namespace ns_hkDisplaySerializeIStream_readAabb
 
@@ -298,10 +298,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayAABB_operator_new(unsigned long long value)
+void hkDisplayAABB_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayAABB_operator_new
 
@@ -328,10 +328,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayBox_operator_new(unsigned long long value)
+void hkDisplayBox_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayBox_operator_new
 
@@ -358,10 +358,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayCone_operator_new(unsigned long long value)
+void hkDisplayCone_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayCone_operator_new
 
@@ -388,10 +388,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayCylinder_operator_new(unsigned long long value)
+void hkDisplayCylinder_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayCylinder_operator_new
 
@@ -418,10 +418,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayMesh_operator_new(unsigned long long value)
+void hkDisplayMesh_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayMesh_operator_new
 
@@ -448,10 +448,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayPlane_operator_new(unsigned long long value)
+void hkDisplayPlane_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayPlane_operator_new
 
@@ -478,10 +478,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplaySemiCircle_operator_new(unsigned long long value)
+void hkDisplaySemiCircle_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplaySemiCircle_operator_new
 
@@ -508,10 +508,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDisplayTaperedCapsule_operator_new(unsigned long long value)
+void hkDisplayTaperedCapsule_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayTaperedCapsule_operator_new
 

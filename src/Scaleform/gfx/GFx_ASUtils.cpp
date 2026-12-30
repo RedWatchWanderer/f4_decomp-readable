@@ -304,8 +304,8 @@ double MIN_VALUE();
 // src: PC_PDB_2019 0x1421ae8a0
 double Scaleform::GFx::NumberUtil::MIN_VALUE()
 {
-    unsigned __int64 bits = GFxMIN_VALUE_Bytes;
-    return *(double*)&bits;
+    unsigned __int64 v = GFxMIN_VALUE_Bytes;
+    return *(double*)&v;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_MIN_VALUE
 
@@ -334,9 +334,9 @@ double Scaleform::GFx::NumberUtil::NEGATIVE_INFINITY()
     {
         unsigned __int64 bits;
         double value;
-    } pun;
-    pun.bits = GFxNEGATIVE_INFINITY_Bytes;
-    return pun.value;
+    } v;
+    v.bits = GFxNEGATIVE_INFINITY_Bytes;
+    return v.value;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY
 
@@ -388,8 +388,8 @@ double POSITIVE_INFINITY();
 // src: PC_PDB_2019 0x1421ae900
 double Scaleform::GFx::NumberUtil::POSITIVE_INFINITY()
 {
-    unsigned __int64 bits = GFxNaN_Bytes;
-    return *(double*)&bits;
+    unsigned __int64 v = GFxNaN_Bytes;
+    return *(double*)&v;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NaN
 
@@ -418,9 +418,9 @@ double Scaleform::GFx::NumberUtil::POSITIVE_INFINITY()
     {
         unsigned __int64 bits;
         double value;
-    } pun;
-    pun.bits = GFxPOSITIVE_INFINITY_Bytes;
-    return pun.value;
+    } v;
+    v.bits = GFxPOSITIVE_INFINITY_Bytes;
+    return v.value;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_POSITIVE_INFINITY
 

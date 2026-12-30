@@ -262,14 +262,14 @@ struct hclClothInstance
     void hclClothInstance_addAction(hclAction* item);
 };
 
-void hclClothInstance::hclClothInstance_addAction(hclAction* item)
+void hclClothInstance::hclClothInstance_addAction(hclAction* action)
 {
-    item->AddRef();
+    action->AddRef();
     PtrArray* arr = &m_actions;
     int* sizePtr = (int*)&arr->pad08;
     if (*sizePtr == (int)(arr->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
-    arr->data[*sizePtr] = item;
+    arr->data[*sizePtr] = action;
     ++*sizePtr;
 }
 }   // namespace ns_hclClothInstance_addAction
@@ -787,12 +787,12 @@ struct hclBuffer
 };
 
 // src: PC_PDB_2019 0x141ddd2f0
-void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, const hclWorld* world, void* buffer)
+void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, const hclWorld* world, void* runtimeBuffer)
 {
     PushTrace(str_TtRuntime_Buffers_Prepare);
 
     SourceGroup* group = instance->m_clothData->groups[instance->m_currentState];
-    uint8_t* cursor = static_cast<uint8_t*>(buffer);
+    uint8_t* cursor = static_cast<uint8_t*>(runtimeBuffer);
     uint32_t largest = 0;
 
     for (int32_t i = 0; i < group->itemCount; ++i)
@@ -984,10 +984,10 @@ struct Array {
     void hkArrayBase_hclBuffer_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclBuffer_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclBuffer_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1013,11 +1013,11 @@ struct Array
     void hkArrayBase_hclSimClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1040,10 +1040,10 @@ struct Array {
     void hkArrayBase_hclTransformSet_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclTransformSet_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclTransformSet_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1062,9 +1062,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hclSimClothInstance_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclSimClothInstance_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hclSimClothInstance_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclSimClothInstance_pushBack
@@ -1083,11 +1083,11 @@ int* hkArrayUtil_reserve(int* out, void* alloc, GrowTarget* obj, int count, int 
 
 // Ensures the backing store can hold at least `count` elements; writes whether a
 // reallocation happened into *out and returns out.
-int* hkArrayBase_hclBuffer_reserve(GrowTarget* obj, int* out, void* alloc, int count)
+int* hkArrayBase_hclBuffer_reserve(GrowTarget* obj, int* out, void* alloc, int n)
 {
     int cap = (int)(obj->size & 0x3fffffff);
-    if (cap < count) {
-        int wanted = count;
+    if (cap < n) {
+        int wanted = n;
         int doubled = cap + cap;
         if (wanted < doubled)
             wanted = doubled;
@@ -1109,11 +1109,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hclTransformSet_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hclTransformSet_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 8);
         return res;
     }
     *res = 0;
@@ -1351,11 +1351,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

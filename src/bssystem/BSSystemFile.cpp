@@ -44,9 +44,9 @@ void BSSystemFile_dtor(void)
 namespace ns_BSSystemFile_SetErrorCallback {
 extern void* BSSystemFile_spErrorCallback;
 
-void BSSystemFile_SetErrorCallback(void* rcx)
+void BSSystemFile_SetErrorCallback(void* apErrorCallback)
 {
-    BSSystemFile_spErrorCallback = rcx;
+    BSSystemFile_spErrorCallback = apErrorCallback;
 }
 }   // namespace ns_BSSystemFile_SetErrorCallback
 
@@ -63,13 +63,13 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lock)
 
 // Runs the installed handler under the process lock; the default is success.
 // src: reasoned name
-bool Dispatch(void* self, uint32_t first, uint32_t second)
+bool Dispatch(void* apcMessage, uint32_t aeOperation, uint32_t aiNativeErrorCode)
 {
     EnterCriticalSection(ErrorCallbackLock);
 
     bool handled;
     if (BSSystemFile_spErrorCallback != NULL)
-        handled = BSSystemFile_spErrorCallback(self, first, second);
+        handled = BSSystemFile_spErrorCallback(apcMessage, aeOperation, aiNativeErrorCode);
     else
         handled = true;
 

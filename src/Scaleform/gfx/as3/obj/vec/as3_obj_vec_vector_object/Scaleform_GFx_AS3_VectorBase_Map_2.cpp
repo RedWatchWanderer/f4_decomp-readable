@@ -738,12 +738,12 @@ void VectorBase<ValueT>::Map(SPtr<T>& result, const Value& callback, const Value
                 break;
             }
 
-            Value coerced;
-            if (!ct.Coerce(res, coerced)) {
+            Value coerced_result;
+            if (!ct.Coerce(res, coerced_result)) {
                 GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
                 return;
             }
-            v->PushBack(coerced);
+            v->PushBack(coerced_result);
         } while (++i < GetArraySize());
     }
 }

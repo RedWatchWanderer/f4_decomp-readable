@@ -222,58 +222,58 @@ static inline hkVector4f samplePlane(hkVector4f fraction, hkVector4f heights, hk
 // src: PC_PDB_2019 0x1414e46a0
 void hknpHeightFieldShape::getSignedDistances(const SdfQuery &query,
                                               SdfContactPoint *__restrict contactsOut) const {
-  hkMonitorStream &monitor = hkMonitorStream::getInstance();
-  monitor.timer("TtGetHfDistances");
-  HeightFieldQuadCache cache(this);
+  hkMonitorStream &_timerStreamPtr494 = hkMonitorStream::getInstance();
+  _timerStreamPtr494.timer("TtGetHfDistances");
+  HeightFieldQuadCache evaluator(this);
   bool includeKey = m_includeShapeKeyInSdfContacts;
   for (int i = 0; i < query.m_numSpheres; ++i) {
-    SdfContactPoint &point = contactsOut[i];
-    hkVector4f center = query.m_sphereCenters[i];
-    point.m_position = center;
-    hkVector4fComparison maxcomp = m_aabb.m_max.greaterEqual(center);
-    hkVector4fComparison mincomp = center.greaterEqual(m_aabb.m_min);
-    hkVector4fComparison inside;
-    inside.setAnd(mincomp, maxcomp);
-    point.m_vertexId = hkUint16(i);
-    if (!inside.allAreSet<hkVector4ComparisonMask::MASK_XZ>()) {
-      point.m_shapeKey = ~0u;
-      point.m_shapeTag = 0xffff;
-      point.m_normal = hkVector4f::getConstant<HK_QUADREAL_0100>();
-      point.m_distance = 3.40282e38f;
+    SdfContactPoint &cp = contactsOut[i];
+    hkVector4f p = query.m_sphereCenters[i];
+    cp.m_position = p;
+    hkVector4fComparison maxcomp = m_aabb.m_max.greaterEqual(p);
+    hkVector4fComparison mincomp = p.greaterEqual(m_aabb.m_min);
+    hkVector4fComparison both;
+    both.setAnd(mincomp, maxcomp);
+    cp.m_vertexId = hkUint16(i);
+    if (!both.allAreSet<hkVector4ComparisonMask::MASK_XZ>()) {
+      cp.m_shapeKey = ~0u;
+      cp.m_shapeTag = 0xffff;
+      cp.m_normal = hkVector4f::getConstant<HK_QUADREAL_0100>();
+      cp.m_distance = 3.40282e38f;
       continue;
     }
-    hkVector4f grid;
-    grid.setMul(m_floatToIntScale, center);
-    hkIntVector cell;
-    cell.setConvertF32toU32(grid);
-    int x = cell.getComponent<0>(), z = cell.getComponent<2>();
+    hkVector4f fracPos;
+    fracPos.setMul(m_floatToIntScale, p);
+    hkIntVector intPos;
+    intPos.setConvertF32toU32(fracPos);
+    int x = intPos.getComponent<0>(), z = intPos.getComponent<2>();
     hkVector4f base;
-    cell.convertU32ToF32(base);
+    intPos.convertU32ToF32(base);
     hkVector4f normal;
-    normal.setXYZ_W(hkVector4f::getConstant<HK_QUADREAL_0100>(), grid.getComponent<1>());
-    grid.sub(base);
-    cache.get(x, z);
-    const hkUint16 tag = cache.m_quad.tag;
-    normal.add(samplePlane(grid, cache.m_quad.heights, cache.m_quad.flip));
+    normal.setXYZ_W(hkVector4f::getConstant<HK_QUADREAL_0100>(), fracPos.getComponent<1>());
+    fracPos.sub(base);
+    evaluator.get(x, z);
+    const hkUint16 tag = evaluator.m_quad.tag;
+    normal.add(samplePlane(fracPos, evaluator.m_quad.heights, evaluator.m_quad.flip));
     const hkSimdFloat32 gridDistance = normal.getComponent<3>();
     hkSimdFloat32 distance = gridDistance;
     distance.mul(m_intToFloatScale.getComponent<1>());
     normal.mul(m_floatToIntScale);
     normal.normalize<3>();
-    hkSimdFloat32 radius = hkSimdFloat32::fromFloat(query.m_spheresRadius);
-    distance.subMul(normal.getComponent<1>(), radius);
+    hkSimdFloat32 sphereRadius = hkSimdFloat32::fromFloat(query.m_spheresRadius);
+    distance.subMul(normal.getComponent<1>(), sphereRadius);
     if (includeKey)
-      point.m_shapeKey = (unsigned(z) << (m_numBitsX + 1)) + unsigned(x) * 2;
+      cp.m_shapeKey = (unsigned(z) << (m_numBitsX + 1)) + unsigned(x) * 2;
     else
-      point.m_shapeKey = ~0u;
-    point.m_shapeTag = tag;
-    point.m_normal = normal;
+      cp.m_shapeKey = ~0u;
+    cp.m_shapeTag = tag;
+    cp.m_normal = normal;
     hkVector4f pos;
-    pos.setSubMul(center, normal, distance + radius);
-    point.m_position = pos;
-    distance.store<1>(&point.m_distance);
+    pos.setSubMul(p, normal, distance + sphereRadius);
+    cp.m_position = pos;
+    distance.store<1>(&cp.m_distance);
   }
-  monitor.timer(str_Et);
+  _timerStreamPtr494.timer(str_Et);
 }
 }   // namespace ns_hknpHeightFieldShape_getSignedDistances
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -532,11 +532,11 @@ void BGSMaterialObject::UpdatePropertiesFromModel()
 {
     MemoryContextScope kContext(0x5c);
     NiPointer<NiNode> spmodel;
-    char cPath[0x104];
-    strcpy_s(cPath, 0x104, "Meshes\\");
-    strcat_s(cPath, 0x104, GetModel());
+    char pmessage[0x104];
+    strcpy_s(pmessage, 0x104, "Meshes\\");
+    strcat_s(pmessage, 0x104, GetModel());
     BSModelDB::DBTraits::ArgsType kArgs;
-    BSModelDB::Demand(cPath, spmodel, kArgs);
+    BSModelDB::Demand(pmessage, spmodel, kArgs);
     if (spmodel && spmodel->GetArrayCount() > 0)
     {
         NiAVObject* pChild = spmodel->GetAt(0);

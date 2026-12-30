@@ -63,12 +63,12 @@ struct Object2
 extern unsigned char hkbDelayedModifier_vftable[];
 void hkbModifierWrapper_ctor(void*, void*);
 
-void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, Object2* apArg2)
+void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, Object2* mod)
 {
-    hkbModifierWrapper_ctor(apArg1, apArg2);
+    hkbModifierWrapper_ctor(apArg1, mod);
     apArg1->m0 = hkbDelayedModifier_vftable;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m64 = apArg2->m64;
+    apArg1->m60 = mod->m60;
+    apArg1->m64 = mod->m64;
     apArg1->m_secondsElapsed = 0;
     apArg1->m_isActive = 0;
     return apArg1;
@@ -280,10 +280,10 @@ public:
     bool          m_bEnabled;                         // +0x6c
 };
 
-void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
+void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     if (m_bEnabled)
-        hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
+        hkbModifierUtils::modify(context, *m_pModifier, inOut, 0.0f);
 }
 }   // namespace ns_hkbDelayedModifier_modify
 
@@ -374,7 +374,7 @@ void* hkStringPtr_ctor(void*);
 void* hkStringPtr_dtor(void*);
 Object6* hkbBehaviorGraph_getNodeClone(void*, void*, void*);
 
-void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* __restrict apArg2, void* apArg3)
+void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* __restrict context, void* syncInfo)
 {
     __int64 tmp;
     void* result2;
@@ -386,13 +386,13 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
     if (apArg1->m6c != 0 && apArg1->m58->m_enable != 0)
     {
         auto t2 = apArg1->m58;
-        result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != apArg2->m_rootBehavior ? (apArg2->m_rootBehavior) : (apArg2->m_character->m_behaviorGraph), t2, apArg3));
+        result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != context->m_rootBehavior ? (context->m_rootBehavior) : (context->m_character->m_behaviorGraph), t2, syncInfo));
         result2 = hkStringPtr_ctor(&tmp);
-        auto t3 = apArg2->m_character->m_behaviorGraph;
-        value4 = apArg2->m_rootBehavior != 0 ? apArg2->m_rootBehavior : t3;
+        auto t3 = context->m_character->m_behaviorGraph;
+        value4 = context->m_rootBehavior != 0 ? context->m_rootBehavior : t3;
         if (value4->m_checkNodeValidity != 0)
         {
-            auto t1 = apArg2->m_character;
+            auto t1 = context->m_character;
             result3 = result->vf13(t1, &tmp);
             if (result3 == 0)
             {
@@ -400,7 +400,7 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
                 return;
             }
         }
-        result4 = result->vf25(apArg2, apArg3);
+        result4 = result->vf25(context, syncInfo);
         result5 = hkStringPtr_dtor(&tmp);
     }
 }
@@ -462,10 +462,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbDelayedModifier_operator_new(unsigned long long value)
+void hkbDelayedModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbDelayedModifier_operator_new
 

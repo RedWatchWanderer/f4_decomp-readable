@@ -89,15 +89,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c66e70
-void MagicCaster::SendCastingDetectionEvent(MagicItem* spell)
+void MagicCaster::SendCastingDetectionEvent(MagicItem* apSpell)
 {
     Actor* caster = GetCasterAsActor();
-    if (spell && caster && caster->currentProcess) {
-        float soundScale = 1.0f;
-        BGSObjectInstance instance(spell, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpellCastingSound, caster, &instance, &soundScale);
-        if (soundScale != 0.0f) {
-            EffectSetting* effect = spell->GetAVEffect();
+    if (apSpell && caster && caster->currentProcess) {
+        float fsendEvent = 1.0f;
+        BGSObjectInstance spellInstance(apSpell, 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpellCastingSound, caster, &spellInstance, &fsendEvent);
+        if (fsendEvent != 0.0f) {
+            EffectSetting* effect = apSpell->GetAVEffect();
             if (effect) {
                 const int level = AiFormulas::GetSoundLevelValue(effect->castingSoundLevel, 1.0f);
                 caster->currentProcess->SetActorsDetectionEvent(caster, caster->position, level, caster);

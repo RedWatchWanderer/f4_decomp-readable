@@ -755,24 +755,24 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
 
             if (uiNumCombined == 0)
             {
-                lambda_b27fa9bdf2ab79b38a35d3cda3a059c4 addToLoadDescs = { texarrayInfos, aptextures, auiCount };
-                addToLoadDescs(0);
-                addToLoadDescs(1);
-                addToLoadDescs(2);
+                lambda_b27fa9bdf2ab79b38a35d3cda3a059c4 initLoadDesc = { texarrayInfos, aptextures, auiCount };
+                initLoadDesc(0);
+                initLoadDesc(1);
+                initLoadDesc(2);
                 if (aptextures[3])
-                    addToLoadDescs(3);
+                    initLoadDesc(3);
                 if (aptextures[4])
-                    addToLoadDescs(4);
+                    initLoadDesc(4);
             }
 
-            lambda_2eb45f00d0c980f09e44b0a06e615034 initLoadDesc = { pMaterial->spTextureSet, texarrayInfos, uiShaderpropertyTexType, aptextures, uiNumCombined };
-            initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(0);
-            initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(1);
-            initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(2);
+            lambda_2eb45f00d0c980f09e44b0a06e615034 addToLoadDescs = { pMaterial->spTextureSet, texarrayInfos, uiShaderpropertyTexType, aptextures, uiNumCombined };
+            addToLoadDescs.BSShaderUtil_lambda_2eb45f00_operator_call(0);
+            addToLoadDescs.BSShaderUtil_lambda_2eb45f00_operator_call(1);
+            addToLoadDescs.BSShaderUtil_lambda_2eb45f00_operator_call(2);
             if (aptextures[3])
-                initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(3);
+                addToLoadDescs.BSShaderUtil_lambda_2eb45f00_operator_call(3);
             if (aptextures[4])
-                initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(4);
+                addToLoadDescs.BSShaderUtil_lambda_2eb45f00_operator_call(4);
         }
         ++uiNumCombined;
     }

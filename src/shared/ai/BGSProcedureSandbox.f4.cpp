@@ -2994,10 +2994,10 @@ void BGSProcedureSandboxExecState::ReleaseReservations()
 {
     if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler || !QProcessListsFlag(BSTSingletonSDMBase_pinstanceS_TESDataHandler))
     {
-        NiPointer<TESObjectREFR> spMarker;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(QReservedRef(), spMarker);
-        if (spMarker)
-            spMarker->SetMarkerReserved(QMarkerIndex(), 0, false, false);
+        NiPointer<TESObjectREFR> sptarget;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(QReservedRef(), sptarget);
+        if (sptarget)
+            sptarget->SetMarkerReserved(QMarkerIndex(), 0, false, false);
     }
     QReservedRef() = BSUntypedPointerHandle_21_5_hNull;
     QMarkerIndex() = 0xff;
@@ -3357,20 +3357,20 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     eState = 1;
   TESObjectCELL *cell = pLocation->GetCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
-  NiPoint3 center = pLocation->GetLocation();
+  NiPoint3 packageLoc = pLocation->GetLocation();
   float radius = pLocation->GetRadius();
   if (!(radius > 0))
     radius = fSandBoxSearchRadius_uValue_str;
   if (!cell || !cell->IsInterior())
     cell = 0;
   BSPathingLocation *path = 0;
-  BSPathingLocation packageLoc;
+  BSPathingLocation center;
   if (abInitializingProcedure) {
-    path = &packageLoc;
+    path = &center;
     if (cell)
-      packageLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(center, cell);
+      center = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(packageLoc, cell);
     else
-      packageLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(center, world);
+      center = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(packageLoc, world);
   }
   const IAIWorldLocation *pfilter = pLocation->IsUnbounded() ? 0 : pLocation;
   ScanContext context;
@@ -3386,10 +3386,10 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     float now = AITimer_fTimer;
     NextTimeToScanWorld = now + BSRandom_Float(fMinSandboxRescanSeconds_uValue_str, fMaxSandboxRescanSeconds_uValue_str);
     if (TestFlag(3))
-      BGSLoadedReferenceCollection_EnumIdleMarkersCloseToPoint(pLoadedReferenceCollection, center, radius, EvaluateReferenceforUse,
+      BGSLoadedReferenceCollection_EnumIdleMarkersCloseToPoint(pLoadedReferenceCollection, packageLoc, radius, EvaluateReferenceforUse,
                     reinterpret_cast<__int64>(&context));
     if ((TestFlag(4)) || (TestFlag(1)) || (TestFlag(6)))
-      BGSLoadedReferenceCollection_EnumFurnitureCloseToPoint(pLoadedReferenceCollection, center, radius, EvaluateReferenceforUse,
+      BGSLoadedReferenceCollection_EnumFurnitureCloseToPoint(pLoadedReferenceCollection, packageLoc, radius, EvaluateReferenceforUse,
                     reinterpret_cast<__int64>(&context));
   }
   if (uiBitFlag & 1)

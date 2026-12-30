@@ -24,12 +24,12 @@ struct Object
 extern unsigned char hkbNullPhysicsInterface_vftable_hkReferencedObject[];
 extern unsigned char hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 
-void finishLoadedObjecthkbNullPhysicsInterface(Object* apArg1)
+void finishLoadedObjecthkbNullPhysicsInterface(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = hkbNullPhysicsInterface_vftable_hkReferencedObject;
-        apArg1->m10 = hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface;
+        p->m0 = hkbNullPhysicsInterface_vftable_hkReferencedObject;
+        p->m10 = hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface;
     }
 }
 }   // namespace ns_finishLoadedObjecthkbNullPhysicsInterface
@@ -45,9 +45,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbNullPhysicsInterface(Object* apArg1)
+void cleanupLoadedObjecthkbNullPhysicsInterface(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbNullPhysicsInterface
 

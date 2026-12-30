@@ -313,10 +313,10 @@ void hkbGetHandleOnBoneModifier::activate(const hkbContext &context) {
               if (collector.m_handle.isValid()) {
                 *m_handleOut = collector.m_handle;
                 physics->m_lock.lockSafe();
-                hkbCharacter *character;
-                physics->getCharacter(character, m_handleOut->m_rigidBody, 0x1400);
+                hkbCharacter *pv;
+                physics->getCharacter(pv, m_handleOut->m_rigidBody, 0x1400);
                 physics->m_lock.unlockSafe();
-                m_handleOut->m_character = character;
+                m_handleOut->m_character = pv;
               }
             }
           } else {

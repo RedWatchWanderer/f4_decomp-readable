@@ -133,10 +133,10 @@ __forceinline static __m128d __cdecl slerpAsin(const __m128d& xx)
 }
 
 // src: PC_PDB_2019 0x141aae800
-void setSlerp(hkQuaterniond& result, const hkQuaterniond& a, const hkQuaterniond& b, hkSimdDouble64Parameter t)
+void setSlerp(hkQuaterniond& result, const hkQuaterniond& q0, const hkQuaterniond& q1, hkSimdDouble64Parameter t)
 {
-    const hkVector4d& second = b.m_vec;
-    const hkVector4d& first = a.m_vec;
+    const hkVector4d& second = q1.m_vec;
+    const hkVector4d& first = q0.m_vec;
     const hkSimdDouble64 one = hkSimdDouble64::getConstant<HK_QUADREAL_1>();
     hkSimdDouble64 dot = first.dot<4>(second);
     const hkVector4dComparison negative = dot.lessZero();

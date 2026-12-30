@@ -76,20 +76,20 @@ public:
 
 void RagdollFurnitureModifier::manifoldProcessCallback(const hknpSimulationThreadContext& tl,
                                                        const hknpModifierSharedData& sharedData,
-                                                       const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB,
-                                                       hknpManifold* __restrict manifold)
+                                                       const hknpCdBody& arCdBodyA, const hknpCdBody& arCdBodyB,
+                                                       hknpManifold* __restrict apManifold)
 {
-    const hknpCdBody* body = &cdBodyA;
-    if (cdBodyA.m_body->m_flags & 0x20000)
-        body = &cdBodyB;
+    const hknpCdBody* body = &arCdBodyA;
+    if (arCdBodyA.m_body->m_flags & 0x20000)
+        body = &arCdBodyB;
     uint32_t flags = body->m_body->m_flags;
     if (~(flags >> 17) & 1)
     {
         if ((flags & 8) && !(AllEqual3(body->m_motion->m_linearVelocity, g_vectorfConstants_2_m128_f32_0, xmm_3dcccccd3dcccccd3dcccccd3dcccccd) &&
                              AllEqual3(body->m_motion->m_angularVelocity, g_vectorfConstants_2_m128_f32_0, xmm_40000000400000004000000040000000)))
-            manifold->m_collisionCache->m_flags &= ~0x200u;
+            apManifold->m_collisionCache->m_flags &= ~0x200u;
         else
-            manifold->m_collisionCache->m_flags |= 0x200;
+            apManifold->m_collisionCache->m_flags |= 0x200;
     }
 }
 }   // namespace ns_RagdollFurnitureModifier_manifoldProcessCallback
@@ -183,24 +183,24 @@ struct Node {
 int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = RagdollFurnitureListener_lambda_cf1d6310_operator_call(context, child);
+            result = RagdollFurnitureListener_lambda_cf1d6310_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(item, visitor);
                 }
             }
         }

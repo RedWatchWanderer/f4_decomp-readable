@@ -31,9 +31,9 @@ struct Context
     uint8_t unk00[0x400];
 };
 
-void* Scaleform_AsString_unsigned_long(void* arg1, void* arg2)
+void* Scaleform_AsString_unsigned_long(void* arg1, void* v)
 {
-    Scaleform_String_ctor_SF_String_2(arg1, arg2);
+    Scaleform_String_ctor_SF_String_2(arg1, v);
 
     Source source;
     source.field0 = 0;
@@ -42,7 +42,7 @@ void* Scaleform_AsString_unsigned_long(void* arg1, void* arg2)
     Context context;
     Scaleform_MsgFormat_ctor(&context, &source);
     Scaleform_MsgFormat_Parse(&context, &str_0_3);
-    Scaleform_MsgFormat_FormatD1_unsigned_long(&context, arg2);
+    Scaleform_MsgFormat_FormatD1_unsigned_long(&context, v);
     Scaleform_MsgFormat_FinishFormatD(&context);
     Scaleform_MsgFormat_dtor(&context);
 
@@ -66,15 +66,15 @@ extern "C" void Scaleform_MsgFormat_FinishFormatD(void* self);
 extern "C" void Scaleform_MsgFormat_dtor(void* self);
 
 // src: PC_PDB_2019 0x142052150
-unsigned __int64 Scaleform_Format_long(const void* sink, const char* format, const long& value)
+unsigned __int64 Scaleform_Format_long(const void* sink, const char* fmt, const long& v1)
 {
-    MsgFormat msg;
-    Scaleform_MsgFormat_ctor(&msg, sink);
-    Scaleform_MsgFormat_Parse(&msg, format);
-    Scaleform_MsgFormat_FormatD1_long(&msg, &value);
-    Scaleform_MsgFormat_FinishFormatD(&msg);
-    unsigned __int64 result = msg.m_result;
-    Scaleform_MsgFormat_dtor(&msg);
+    MsgFormat parsed_format;
+    Scaleform_MsgFormat_ctor(&parsed_format, sink);
+    Scaleform_MsgFormat_Parse(&parsed_format, fmt);
+    Scaleform_MsgFormat_FormatD1_long(&parsed_format, &v1);
+    Scaleform_MsgFormat_FinishFormatD(&parsed_format);
+    unsigned __int64 result = parsed_format.m_result;
+    Scaleform_MsgFormat_dtor(&parsed_format);
     return result;
 }
 }   // namespace ns_Scaleform_Format_long
@@ -2514,12 +2514,12 @@ struct Object2
 
 void* Scaleform_Render_Matrix2x4_float_EncloseTransform(void*, void*, void*);
 
-void* Scaleform_GFx_AS3_ShapeObject_GetRectBounds(Object* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_GFx_AS3_ShapeObject_GetRectBounds(Object* apArg1, void* apArg2, void* transform)
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     unsigned char tmp[16];
     void* result = apArg1->mc8->vf8(tmp, 0.0f);
-    Scaleform_Render_Matrix2x4_float_EncloseTransform(apArg3, apArg2, result);
+    Scaleform_Render_Matrix2x4_float_EncloseTransform(transform, apArg2, result);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ShapeObject_GetRectBounds
@@ -3306,25 +3306,25 @@ unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(vo
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(void*, unsigned __int64);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(void*, unsigned __int64);
 
-void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2, void* apArg3, String* apArg4, unsigned __int64 apArg5, bool apArg6)
+void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry, void* apArg3, String* data, unsigned __int64 fileLen, bool succeeded)
 {
 
-    void* tmp2;
-    unsigned char tmp[1024];
-    if (apArg6 == 0)
+    void* decodedData;
+    unsigned char buf[1024];
+    if (succeeded == 0)
     {
-        Object2* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(apArg2->m38);
-        Scaleform_SFsprintf(tmp, 0x400, str_Can_t_open_s, url->m0->m0);
-        Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(apArg2->m30, tmp);
+        Object2* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(pentry->m38);
+        Scaleform_SFsprintf(buf, 0x400, str_Can_t_open_s, url->m0->m0);
+        Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(pentry->m30, buf);
         goto end;
     }
-    if ((Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(apArg2->m30)) != 0)
+    if ((Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(pentry->m30)) != 0)
     {
-        Scaleform_String_ctor_SF_String_2(&tmp2);
-        Object5* sub = (Object5*)(((unsigned __int64)apArg4->pData) & 0xfffffffffffffffc);
-        Scaleform_GFx_ASUtils_Unescape(&sub->mc, sub->m0 & 0x7fffffffffffffff, &tmp2);
-        Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(apArg2->m30, (((unsigned __int64)tmp2) & 0xfffffffffffffffc) + 0xc);
-        Object6* sub2 = (Object6*)(((unsigned __int64)tmp2) & 0xfffffffffffffffc);
+        Scaleform_String_ctor_SF_String_2(&decodedData);
+        Object5* sub = (Object5*)(((unsigned __int64)data->pData) & 0xfffffffffffffffc);
+        Scaleform_GFx_ASUtils_Unescape(&sub->mc, sub->m0 & 0x7fffffffffffffff, &decodedData);
+        Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(pentry->m30, (((unsigned __int64)decodedData) & 0xfffffffffffffffc) + 0xc);
+        Object6* sub2 = (Object6*)(((unsigned __int64)decodedData) & 0xfffffffffffffffc);
         if (_InterlockedDecrement((long*)&sub2->m8) != 0)
         {
             goto L_a8;
@@ -3334,19 +3334,19 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2,
     }
     else
     {
-        if (Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingText(apArg2->m30) != 0)
+        if (Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingText(pentry->m30) != 0)
         {
-            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(apArg2->m30, (((unsigned __int64)apArg4->pData) & 0xfffffffffffffffc) + 0xc);
+            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(pentry->m30, (((unsigned __int64)data->pData) & 0xfffffffffffffffc) + 0xc);
         }
         else
         {
-            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(apArg2->m30);
+            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(pentry->m30);
         }
     }
-    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent(apArg2->m30);
-    unsigned int value15 = (unsigned int)apArg5;
-    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(apArg2->m30, value15, value15);
-    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteCompleteEvent(apArg2->m30);
+    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent(pentry->m30);
+    unsigned int value15 = (unsigned int)fileLen;
+    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(pentry->m30, value15, value15);
+    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteCompleteEvent(pentry->m30);
     end: ;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT
@@ -4716,12 +4716,12 @@ void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos
 {
   int value1;
   uint8_t buffer48 [32];
-  uint8_t buffer28 [24];
+  uint8_t coords [24];
   uint64_t frame10;
 
   frame10 = security_cookie ^ (uint64_t)buffer48;
   do {
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(buffer28)));
+    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(coords)));
   } while (value1 != 0);
   return;
 }

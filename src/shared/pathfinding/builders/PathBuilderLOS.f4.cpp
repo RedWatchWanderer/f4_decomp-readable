@@ -244,12 +244,12 @@ bool BuildLOSPath(const BSTSmartPointer<PathingRequestLOS> &aspRequest,
   }
   {
     BSFastNavmeshTriLocation endNode = nodes.back();
-    NiPoint3 destination;
-    TriangleCenter(*endNode.navmesh, endNode.triangle, destination);
+    NiPoint3 endLocation;
+    TriangleCenter(*endNode.navmesh, endNode.triangle, endLocation);
     aspSolution->Clear();
     BSTSmartPointer<PathingRequest> request(new PathingRequest(*aspRequest));
-    ScopedLocation endLocation(destination, endNode.navmesh->QNavmeshInfo(), endNode.triangle);
-    request->Goal.SetLocation(endLocation);
+    ScopedLocation destination(endLocation, endNode.navmesh->QNavmeshInfo(), endNode.triangle);
+    request->Goal.SetLocation(destination);
     result = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, BSTSmartPointer<BSPathingRequest>(request.ptr), aspSolution);
   }
   if (!result && (ignored || lastValid)) {

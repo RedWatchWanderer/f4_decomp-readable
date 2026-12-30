@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection(Object* apArg1)
+void cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection
 
@@ -62,9 +62,9 @@ void hkcdPlanarGeometryPlanesCollection_ctor(LocalHkMemoryResourceContainer* sel
 void* getVtablehkcdPlanarGeometryPlanesCollection()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceContainer obj;
-    hkcdPlanarGeometryPlanesCollection_ctor(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceContainer u;
+    hkcdPlanarGeometryPlanesCollection_ctor(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkcdPlanarGeometryPlanesCollection
 

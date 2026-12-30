@@ -131,14 +131,14 @@ public:
 void hkbExpressionCondition::compile(const hkbContext &context) throw() {
   if (m_compiledExpressionSet == 0) {
     m_compiledExpressionSet.setAndDontIncrementRefCount(new hkbCompiledExpressionSet());
-    hkStringMap<int, hkContainerHeapAllocator> variableNameToIdMap;
+    hkStringMap<int, hkContainerHeapAllocator> varNameToIdMap;
     hkStringMap<int, hkContainerHeapAllocator> characterPropertyNameToIdMap;
     const hkbBehaviorGraphData *data = context.m_behavior->m_data;
     if (data) {
       const hkbBehaviorGraphStringData *stringData = data->m_stringData;
       const int numVariables = stringData->m_variableNames.getSize();
       for (int i = 0; i < numVariables; i++)
-        variableNameToIdMap.insert(stringData->m_variableNames[i].cString(), i);
+        varNameToIdMap.insert(stringData->m_variableNames[i].cString(), i);
       const int numProperties = stringData->m_characterPropertyNames.getSize();
       for (int i = 0; i < numProperties; i++)
         characterPropertyNameToIdMap.insert(stringData->m_characterPropertyNames[i].cString(), i);
@@ -147,7 +147,7 @@ void hkbExpressionCondition::compile(const hkbContext &context) throw() {
     hkStringBuf_replace_2(&expression, str_empty_25, str_empty, 1);
     hkStringBuf_replace_2(&expression, str_empty_12, str_empty, 1);
     StrBuf errorStr;
-    m_compiledExpressionSet->addExpression(expression.cString(), &variableNameToIdMap, &characterPropertyNameToIdMap,
+    m_compiledExpressionSet->addExpression(expression.cString(), &varNameToIdMap, &characterPropertyNameToIdMap,
                                            errorStr);
   }
 }
@@ -214,10 +214,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCompiledExpressionSet_operator_new_hkbExpressionCondition(unsigned long long value)
+void hkbCompiledExpressionSet_operator_new_hkbExpressionCondition(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition
 

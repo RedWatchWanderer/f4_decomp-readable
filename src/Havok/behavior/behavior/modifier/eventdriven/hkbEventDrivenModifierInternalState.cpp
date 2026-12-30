@@ -48,9 +48,9 @@ struct hkbEventDrivenModifier
     void getInternalState(hkbEventDrivenModifierRecord* out) const;
 };
 
-void hkbEventDrivenModifier::getInternalState(hkbEventDrivenModifierRecord* out) const
+void hkbEventDrivenModifier::getInternalState(hkbEventDrivenModifierRecord* internalStateOut) const
 {
-    out->value = value;
+    internalStateOut->value = value;
 }
 }   // namespace ns_hkbEventDrivenModifier_getInternalState
 
@@ -71,9 +71,9 @@ struct hkbEventDrivenModifier
     void setInternalState(const hkbEventDrivenModifierRecord* in);
 };
 
-void hkbEventDrivenModifier::setInternalState(const hkbEventDrivenModifierRecord* in)
+void hkbEventDrivenModifier::setInternalState(const hkbEventDrivenModifierRecord* internalStateIn)
 {
-    value = in->value;
+    value = internalStateIn->value;
 }
 }   // namespace ns_hkbEventDrivenModifier_setInternalState
 
@@ -118,9 +118,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbEventDrivenModifierInternalState_operator_new(unsigned long long value)
+void hkbEventDrivenModifierInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbEventDrivenModifierInternalState_operator_new

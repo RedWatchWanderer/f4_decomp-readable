@@ -240,11 +240,11 @@ struct CombatThreat
     float fEndTimeStamp;
 };
 
-bool CombatThreat_CheckValid(const CombatThreat* target, TESObjectREFR* object)
+bool CombatThreat_CheckValid(const CombatThreat* target, TESObjectREFR* apThreat)
 {
-    if (object != nullptr)
+    if (apThreat != nullptr)
     {
-        TESObjectCELL* inner = object->pParentCell;
+        TESObjectCELL* inner = apThreat->pParentCell;
         if (inner != nullptr && inner->cCellState == 8)
         {
             if (AITimer_fTimer < target->fEndTimeStamp)

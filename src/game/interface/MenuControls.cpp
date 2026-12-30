@@ -42,10 +42,10 @@ namespace ns_MenuControls_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool MenuControls_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_3917b636_operator_call
@@ -63,10 +63,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MenuControls_lambda_4b841932_operator_call(void* context, Entry** item)
+bool MenuControls_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -247,7 +247,7 @@ void UIMessageQueue_AddMessage(__int64, __int64, int);
 
 __int64 MenuControls_ForcePauseGame(__int64 self)
 {
-    struct { __int64 q[8]; } lframe;
+    struct { __int64 q[8]; } pauseEvent;
     __int64 v1003;
     __int64 v1005;
     __int64 faderMenu;
@@ -306,14 +306,14 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
         if (bSFixedString == (unsigned char)0) {
             v1034 = (unsigned int)((unsigned int)0);
             v1035 = (__int64)((__int64)IDEvent_vftable);
-            *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)(-1));
-            *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1035);
+            *(int*)((char*)((__int64)&pauseEvent) + 8) = (int)((int)(-1));
+            *(__int64*)((char*)((__int64)&pauseEvent)) = (__int64)(v1035);
             v1036 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
-            *(int*)((char*)((__int64)&lframe) + 16) = (int)((int)7);
-            *(int*)((char*)((__int64)&lframe) + 12) = (int)((unsigned int)(v1034));
-            *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1034);
-            *(int*)((char*)((__int64)&lframe) + 32) = (int)((int)(-1));
-            *(int*)((char*)((__int64)&lframe) + 36) = (int)((unsigned int)(v1034));
+            *(int*)((char*)((__int64)&pauseEvent) + 16) = (int)((int)7);
+            *(int*)((char*)((__int64)&pauseEvent) + 12) = (int)((unsigned int)(v1034));
+            *(__int64*)((char*)((__int64)&pauseEvent) + 24) = (__int64)(v1034);
+            *(int*)((char*)((__int64)&pauseEvent) + 32) = (int)((int)(-1));
+            *(int*)((char*)((__int64)&pauseEvent) + 36) = (int)((unsigned int)(v1034));
             t8 = (unsigned char)((unsigned char)(v1036) & (unsigned char)1);
             if (t8 == (unsigned char)0) {
                 v1037 = (unsigned int)(v1036 | (unsigned int)1);
@@ -324,29 +324,29 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
                 atexit((void(*)())(void*)atexit_BSFixedString_QEmptyString_empty);
             }
             v1067 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
-            v1068 = (__int64)((__int64)&lframe + (__int64)40);
+            v1068 = (__int64)((__int64)&pauseEvent + (__int64)40);
             BSFixedString_ctor_2((__int64)(v1068), (__int64)(v1067));
             v1082 = (unsigned int)((unsigned int)0);
             v1083 = (__int64)((__int64)ButtonEvent_vftable);
             v1084 = (float)((float)0);
-            v1085 = (__int64)((__int64)&lframe);
+            v1085 = (__int64)((__int64)&pauseEvent);
             v1086 = (unsigned int)(v1082 + (unsigned int)2);
             v1087 = (unsigned int)((unsigned int)0);
-            (&((IntField*)((char*)&lframe + 48))->value)[0] = -1;
-            *(unsigned char*)((char*)((__int64)&lframe) + 52) = (unsigned char)((unsigned char)(v1034));
-            *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1083);
-            *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1034);
-            *(int*)((char*)((__int64)&lframe) + 16) = (int)((unsigned int)(v1034));
-            ButtonEvent_Init((void*)&lframe, (int)((int)(v1086)), (int)((int)(v1087)), (int)((int)(v1082)), (float)(v1084), (float)(v1084));
+            (&((IntField*)((char*)&pauseEvent + 48))->value)[0] = -1;
+            *(unsigned char*)((char*)((__int64)&pauseEvent) + 52) = (unsigned char)((unsigned char)(v1034));
+            *(__int64*)((char*)((__int64)&pauseEvent)) = (__int64)(v1083);
+            *(__int64*)((char*)((__int64)&pauseEvent) + 56) = (__int64)(v1034);
+            *(int*)((char*)((__int64)&pauseEvent) + 16) = (int)((unsigned int)(v1034));
+            ButtonEvent_Init((void*)&pauseEvent, (int)((int)(v1086)), (int)((int)(v1087)), (int)((int)(v1082)), (float)(v1084), (float)(v1084));
             pause = (__int64)UserEvents_QPause();
-            v1114 = (__int64)((__int64)&lframe + (__int64)40);
+            v1114 = (__int64)((__int64)&pauseEvent + (__int64)40);
             v1115 = (__int64)(pause);
             BSFixedString_operator_assign((__int64)(v1114), (__int64)(v1115));
             v1129 = (__int64)(*(__int64*)((char*)(self) + 80));
-            v1130 = (__int64)((__int64)&lframe);
+            v1130 = (__int64)((__int64)&pauseEvent);
             v1131 = (__int64)(*(__int64*)((char*)(v1129)));
             ((vc0*)(v1129))->s8((__int64)(v1130));
-            v1145 = (__int64)((__int64)&lframe + (__int64)40);
+            v1145 = (__int64)((__int64)&pauseEvent + (__int64)40);
             BSFixedString_dtor((__int64)(v1145));
             goto LocalL;
         }
@@ -417,14 +417,14 @@ struct MenuControls
     void RegisterHandler(BSInputEventUser* pElem);
 };
 
-void MenuControls::RegisterHandler(BSInputEventUser* pElem)
+void MenuControls::RegisterHandler(BSInputEventUser* apHandler)
 {
-	if (!pElem)
+	if (!apHandler)
 	{
 		return;
 	}
 
-	pElem->InputEventHandlingEnabled = 1;
+	apHandler->InputEventHandlingEnabled = 1;
 	Array* pArr = &HandlersA;
 	Functor functor;
 	functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -436,7 +436,7 @@ void MenuControls::RegisterHandler(BSInputEventUser* pElem)
 		BSInputEventUser** pSlot = &pArr->m_o0[idx];
 		if (pSlot)
 		{
-			*pSlot = pElem;
+			*pSlot = apHandler;
 		}
 	}
 }
@@ -453,11 +453,11 @@ struct MenuControls {
     void UnregisterHandler(uint64_t val);
 };
 
-void MenuControls::UnregisterHandler(uint64_t val) {
+void MenuControls::UnregisterHandler(uint64_t apHandler) {
     uint32_t size = base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (HandlersA_pBuffer[i] == val) {
+        if (HandlersA_pBuffer[i] == apHandler) {
             idx = (int32_t)i;
         }
     }
@@ -706,10 +706,10 @@ namespace ns_MenuControls_lambda_ea821aea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_ea821aea_operator_call(unsigned int* apValue, void** appObject)
+bool MenuControls_lambda_ea821aea_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_ea821aea_operator_call
@@ -719,10 +719,10 @@ namespace ns_MenuControls_lambda_619b2b47_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_619b2b47_operator_call(unsigned int* apValue, void** appObject)
+bool MenuControls_lambda_619b2b47_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_619b2b47_operator_call
@@ -743,10 +743,10 @@ namespace ns_MenuControls_lambda_dd88321a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_dd88321a_operator_call(unsigned int* apValue, void** appObject)
+bool MenuControls_lambda_dd88321a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_dd88321a_operator_call
@@ -756,10 +756,10 @@ namespace ns_MenuControls_lambda_21809fd9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_21809fd9_operator_call(unsigned int* apValue, void** appObject)
+bool MenuControls_lambda_21809fd9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_21809fd9_operator_call
@@ -771,10 +771,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MenuControls_lambda_aa5a4952_operator_call(void* context, ManagedObject* const& object)
+bool MenuControls_lambda_aa5a4952_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -791,10 +791,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MenuControls_lambda_aa5a4952_helper_func_cdecl(ManagedObject* const& object)
+bool MenuControls_lambda_aa5a4952_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -810,9 +810,9 @@ namespace ns_MenuControls_lambda_c85c8912_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MenuControls_lambda_c85c8912_operator_call(void*, void** handle)
+bool MenuControls_lambda_c85c8912_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MenuControls_lambda_c85c8912_operator_call
@@ -826,9 +826,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;   // the
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
-bool MenuControls_lambda_c85c8912_helper_func_cdecl(void* object)
+bool MenuControls_lambda_c85c8912_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MenuControls_lambda_c85c8912_helper_func_cdecl
@@ -846,10 +846,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MenuControls_lambda_e22cfb0b_operator_call(void* context, Entry** item)
+bool MenuControls_lambda_e22cfb0b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -867,10 +867,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MenuControls_lambda_e22cfb0b_helper_func_cdecl(ManagedObject* const& object)
+bool MenuControls_lambda_e22cfb0b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -896,9 +896,9 @@ namespace ns_MenuControls_lambda_22811c61_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool MenuControls_lambda_22811c61_helper_func_cdecl(void* entry)
+bool MenuControls_lambda_22811c61_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_MenuControls_lambda_22811c61_helper_func_cdecl
@@ -909,9 +909,9 @@ namespace ns_MenuControls_lambda_85a8e658_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool MenuControls_lambda_85a8e658_operator_call(void*, void** handle)
+bool MenuControls_lambda_85a8e658_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_MenuControls_lambda_85a8e658_operator_call
@@ -934,13 +934,13 @@ bool MenuControls_lambda_85a8e658_helper_func_cdecl(void* value)
 namespace ns_MenuControls_lambda_dd506b95_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int MenuControls_lambda_dd506b95_operator_call(const EntryFilter* self, const void* const* entry)
+int MenuControls_lambda_dd506b95_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -976,9 +976,9 @@ struct Functor
     }
 };
 
-uint32_t MenuControls_lambda_9dd66571_operator_call(Functor* self, Form** form)
+uint32_t MenuControls_lambda_9dd66571_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_MenuControls_lambda_9dd66571_operator_call
 
@@ -1185,11 +1185,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BGSAppPausedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BGSAppPausedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1228,11 +1228,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSInputEventUser_BSTArrayHeapAllocator_BSInputEventUser(PointerArray* array, void* const& item)
+int32_t Find_BSInputEventUser_BSTArrayHeapAllocator_BSInputEventUser(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1246,11 +1246,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 void* BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BGSAppPausedEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BGSAppPausedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSAppPausedEvent
@@ -1261,11 +1261,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 void* BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BGSAppPausedEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BGSAppPausedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSAppPausedEvent
@@ -1285,11 +1285,11 @@ struct BSTEventSinkBGSAppPausedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBGSAppPausedEventPtrArray& array, BSTEventSinkBGSAppPausedEvent*& key, BSTEventSinkBGSAppPausedEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBGSAppPausedEventPtrArray& arArray, BSTEventSinkBGSAppPausedEvent*& arValue, BSTEventSinkBGSAppPausedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSAppPausedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSAppPausedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1307,11 +1307,11 @@ struct BSTEventSinkBGSAppPausedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBGSAppPausedEventPtrArray& array, BSTEventSinkBGSAppPausedEvent*& key)
+bool IsInArray(BSTEventSinkBGSAppPausedEventPtrArray& arArray, BSTEventSinkBGSAppPausedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSAppPausedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSAppPausedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1337,11 +1337,11 @@ Owner* BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(Pool* pool, Part* part)
 void BSTEventSource_BGSAppPausedEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BGSAppPausedEvent(Item* item)
+void BSTGlobalEvent_Notify_BGSAppPausedEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent)
         BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BGSAppPausedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent->part, item);
+    BSTEventSource_BGSAppPausedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BGSAppPausedEvent
 
@@ -1365,7 +1365,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_BlockPipboyOpeningEvent(void* storage, 
 void BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_BlockPipboyOpeningEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_BlockPipboyOpeningEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent;
     if (manager == NULL)
@@ -1373,7 +1373,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_BlockPipboyOpeningEvent(void* it
         manager = BSTGlobalEvent_EventSource_ctor_BlockPipboyOpeningEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_BlockPipboyOpeningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_BlockPipboyOpeningEvent
 
@@ -1397,7 +1397,7 @@ Manager* BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor(void* storage, 
 void BSTEventSource_BlockPipboyOpeningEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_BlockPipboyOpeningEvent(void* item)
+void BSTGlobalEvent_RegisterSink_BlockPipboyOpeningEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent;
     if (manager == NULL)
@@ -1405,7 +1405,7 @@ void BSTGlobalEvent_RegisterSink_BlockPipboyOpeningEvent(void* item)
         manager = BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_BlockPipboyOpeningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent = manager;
     }
-    BSTEventSource_BlockPipboyOpeningEvent_RegisterSink(manager->items, item);
+    BSTEventSource_BlockPipboyOpeningEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BlockPipboyOpeningEvent
 
@@ -2205,12 +2205,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -2226,12 +2226,12 @@ struct BSInputEventUserPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSInputEventUserPtrArray::Add(BSInputEventUser* const& item)
+uint32_t BSInputEventUserPtrArray::Add(BSInputEventUser* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSInputEventUser*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSInputEventUser**>(data)[index]) BSInputEventUser*(item);
+        new (&static_cast<BSInputEventUser**>(data)[index]) BSInputEventUser*(aValue);
     }
     return index;
 }
@@ -2283,10 +2283,10 @@ struct BSTEventSinkBGSAppPausedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSAppPausedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBGSAppPausedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2304,10 +2304,10 @@ struct BSInputEventUserPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSInputEventUserPtrArray::Clear(bool freeMemory)
+void BSInputEventUserPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2371,14 +2371,14 @@ extern "C" void UIUtils_UpdateGamepadDependentButtonCodes(uint8_t value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, uint8_t* obj)
+extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, uint8_t* apEvent)
 {
     UI_UpdateControllerType(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-    uint8_t value = obj[0x28];
+    uint8_t value = apEvent[0x28];
     UIUtils_UpdateGamepadDependentButtonCodes(value);
     uint8_t* target = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_ControlMap);
     target[0x141] = value;
-    *reinterpret_cast<uint32_t*>(obj + 0x24) = 1;
+    *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 1;
 }
 }   // namespace ns_DisconnectHandler_HandleEvent
 
@@ -2682,9 +2682,9 @@ struct BSTEventSinkBGSAppPausedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSAppPausedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSAppPausedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSAppPausedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSAppPausedEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2698,9 +2698,9 @@ struct BSInputEventUserPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSInputEventUserPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSInputEventUserPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSInputEventUser*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSInputEventUser*));
 }
 }   // namespace ns_BSTArray_BSInputEventUser_BSTArrayHeapAllocator_MoveItems
 
@@ -2814,7 +2814,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2828,7 +2828,7 @@ void Unknown::BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2956,7 +2956,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2970,7 +2970,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_Notify
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3071,10 +3071,10 @@ struct LockedSetting
     BSSpinLock lock;
 };
 
-void LockedSetting::BSTValueEventSink_BlockPipboyOpeningEvent_OnEventReceived(const OptionalByte& newValue)
+void LockedSetting::BSTValueEventSink_BlockPipboyOpeningEvent_OnEventReceived(const OptionalByte& arRHS)
 {
     AutoLock guard(lock);
-    value = newValue;
+    value = arRHS;
     changed = true;
 }
 }   // namespace ns_BSTValueEventSink_BlockPipboyOpeningEvent_OnEventReceived
@@ -3100,8 +3100,8 @@ extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_BGSAppPausedEvent_ProcessEvent(void* source, void*, void* target) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
+int BSTGlobalEvent_EventSource_BGSAppPausedEvent_ProcessEvent(void* source, void*, void* apEventSource) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(apEventSource, source);
     if (BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent) {
         BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent->Destroy(false);
         BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = nullptr;
@@ -3360,16 +3360,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BlockPipboyOpeningEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BlockPipboyOpeningEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -3443,7 +3443,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QZoomIn_ZoomInStr();
 void atexit_UserEvents_QZoomOut_ZoomOutStr();
 
-bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* apArg2)
+bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* apEvent)
 {
     if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
     {
@@ -3451,7 +3451,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 != UserEvents_QZoomIn_ZoomInStr)
     {
         if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
@@ -3460,7 +3460,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
             BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
             atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
-        Object2* result6 = apArg2->QUserEvent();
+        Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QZoomOut_ZoomOutStr)
         {
             return false;
@@ -3506,9 +3506,9 @@ struct DisconnectHandler
 };
 
 // Whether the other object is in state 5.
-bool DisconnectHandler::DisconnectHandler_ShouldHandleEvent(const InputEvent* other) const
+bool DisconnectHandler::DisconnectHandler_ShouldHandleEvent(const InputEvent* apEvent) const
 {
-    return other->eEventType == 5;
+    return apEvent->eEventType == 5;
 }
 }   // namespace ns_DisconnectHandler_ShouldHandleEvent
 
@@ -3531,9 +3531,9 @@ struct Type
 
 extern Type* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-unsigned char GFxConvertHandler_ShouldHandleEvent(void*, Arg1* apArg1)
+unsigned char GFxConvertHandler_ShouldHandleEvent(void*, Arg1* apEvent)
 {
-	unsigned int u102 = apArg1->u10;
+	unsigned int u102 = apEvent->u10;
 	Type* v1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
 	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->u140 <= 0)
 	{
@@ -3594,7 +3594,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QCameraPath_CameraPathStr();
 void atexit_UserEvents_QPause_PauseStr();
 
-bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apArg2)
+bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEvent)
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
@@ -3602,7 +3602,7 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apAr
         BSFixedString_ctor_char(&UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 != UserEvents_QCameraPath_CameraPathStr)
     {
         if ((UserEvents_QPause_local_static_guard & 1) == 0)
@@ -3611,21 +3611,21 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apAr
             BSFixedString_ctor_char(&UserEvents_QPause_PauseStr, "Pause");
             atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
         }
-        Object2* result6 = apArg2->QUserEvent();
+        Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QPause_PauseStr)
         {
             Object3* result7 = UserEvents_QConsole(UserEvents_QPause_PauseStr);
-            Object2* result8 = apArg2->QUserEvent();
+            Object2* result8 = apEvent->QUserEvent();
             Object5* value14 = (Object5*)result7;
             if (result8->m0 != result7->m0)
             {
                 Object4* result9 = UserEvents_QConsoleToggles(result7->m0);
-                Object2* result10 = apArg2->QUserEvent();
+                Object2* result10 = apEvent->QUserEvent();
                 Object5* value13 = (Object5*)result9;
                 if (result10->m0 != result9->m0)
                 {
                     Object5* result11 = UserEvents_QVATS(result9->m0);
-                    Object2* result12 = apArg2->QUserEvent();
+                    Object2* result12 = apEvent->QUserEvent();
                     if (result12->m0 != result11->m0)
                     {
                         return false;
@@ -3804,7 +3804,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QQuicksave_QuicksaveStr();
 
-bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputEvent* apArg2)
+bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputEvent* apEvent)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
     {
@@ -3814,11 +3814,11 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputE
             BSFixedString_ctor_char(&UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
             atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
         }
-        Object3* result3 = apArg2->QUserEvent();
+        Object3* result3 = apEvent->QUserEvent();
         if (result3->m0 != UserEvents_QQuicksave_QuicksaveStr)
         {
             Object4* result4 = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
-            Object3* result5 = apArg2->QUserEvent();
+            Object3* result5 = apEvent->QUserEvent();
             if (result5->m0 != result4->m0)
             {
                 return false;
@@ -3866,7 +3866,7 @@ Object3* BSGameStreamUtility_QInstance(void*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QScreenshot_ScreenshotStr();
 
-bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* apArg2)
+bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* apEvent)
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {
@@ -3874,7 +3874,7 @@ bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* 
         BSFixedString_ctor_char(&UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 == UserEvents_QScreenshot_ScreenshotStr)
     {
         Object3* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
@@ -3928,15 +3928,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3944,18 +3944,18 @@ void BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(EventSinkLists* sourc
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;

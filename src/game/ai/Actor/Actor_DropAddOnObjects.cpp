@@ -332,16 +332,16 @@ void Actor::DropAddOnObjects()
 {
     if (currentProcess)
     {
-        bool dying = lifeState == 1 || vtable->IsDead(this, true);
-        NiPointer<NiAVObject> model;
+        bool bdying = lifeState == 1 || vtable->IsDead(this, true);
+        NiPointer<NiAVObject> sp3d;
         const BIPED_OBJECT shieldSlot = TESObjectREFR_GetShieldObject(this);
-        BGSObjectInstance addon(nullptr, nullptr);
+        BGSObjectInstance addonObj(nullptr, nullptr);
         if (shieldSlot != BO_NONE)
         {
-            addon = GetEquippedObject(shieldSlot, static_cast<ENUM_FORM_ID>(0));
-            if (addon.object && TESObjectREFR_CanUnequipObject(this, &addon, BGSEquipType_GetEquipSlot_BGSObjectInstance(&addon))
-                && addon.object && (addon.object->cFormType != 0x1d
-                    || addon.object->GetPlayable(addon.instanceData.object)))
+            addonObj = GetEquippedObject(shieldSlot, static_cast<ENUM_FORM_ID>(0));
+            if (addonObj.object && TESObjectREFR_CanUnequipObject(this, &addonObj, BGSEquipType_GetEquipSlot_BGSObjectInstance(&addonObj))
+                && addonObj.object && (addonObj.object->cFormType != 0x1d
+                    || addonObj.object->GetPlayable(addonObj.instanceData.object)))
             {
                 const BipedAnim* biped = vtable->GetBiped(this, false);
                 NiNode* shieldBone = AIProcess_GetShieldBone(currentProcess, biped);
@@ -350,50 +350,50 @@ void Actor::DropAddOnObjects()
                 point.x = origin.x;
                 point.y = origin.y;
                 point.z = origin.z;
-                NiPoint3 rotation;
+                NiPoint3 rotate;
                 if (shieldBone)
                 {
-                    NiMatrix3_ToEulerAnglesXYZ(&shieldBone->world.rotation, &rotation.x, &rotation.y, &rotation.z);
-                    model = shieldBone->GetChildAt(0);
+                    NiMatrix3_ToEulerAnglesXYZ(&shieldBone->world.rotation, &rotate.x, &rotate.y, &rotate.z);
+                    sp3d = shieldBone->GetChildAt(0);
                 }
                 else
                 {
-                    rotation.x = NiPoint3_ZERO.x;
-                    rotation.y = NiPoint3_ZERO.y;
-                    rotation.z = NiPoint3_ZERO.z;
+                    rotate.x = NiPoint3_ZERO.x;
+                    rotate.y = NiPoint3_ZERO.y;
+                    rotate.z = NiPoint3_ZERO.z;
                 }
 
-                if (dying)
-                    TESObjectREFR_SetItemOwnership(this, addon.object, nullptr, pPlayer_2->baseObject);
+                if (bdying)
+                    TESObjectREFR_SetItemOwnership(this, addonObj.object, nullptr, pPlayer_2->baseObject);
 
                 BSPointerHandle droppedHandle;
                 const BSPointerHandle* handle =
-                    vtable->DropObject(this, &droppedHandle, &addon, nullptr, 1, &point, &rotation);
-                TESObjectREFR* reference = nullptr;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &reference);
-                ObjectRefPtr dropped(reference);
+                    vtable->DropObject(this, &droppedHandle, &addonObj, nullptr, 1, &point, &rotate);
+                TESObjectREFR* spdropref = nullptr;
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &spdropref);
+                ObjectRefPtr dropped(spdropref);
                 TESObjectREFR_SetDroppedItemData(this, dropped.object);
                 if (dropped.object)
-                    TESObjectREFR_DropAddOn3DReplacement(dropped.object, model.object);
+                    TESObjectREFR_DropAddOn3DReplacement(dropped.object, sp3d.object);
             }
         }
 
-        BSScrapArray<EquippedItem> torches;
+        BSScrapArray<EquippedItem> torchArray;
         {
-            const CollectEquipped<EquippedItem> collect = { &torches };
+            const CollectEquipped<EquippedItem> collect = { &torchArray };
             AIProcess_ForEachEquippedItem_lambda_5a7c05b1(currentProcess, 0x22, &collect);
         }
-        const DropEquipped dropTorch = { this, &model, &dying };
-        torches.ForEach<DropEquipped, Actor_lambda_1d36bcd4_operator_call>(dropTorch);
+        const DropEquipped dropTorch = { this, &sp3d, &bdying };
+        torchArray.ForEach<DropEquipped, Actor_lambda_1d36bcd4_operator_call>(dropTorch);
 
-        BSScrapArray<EquippedWeapon> weapons;
+        BSScrapArray<EquippedWeapon> weaponArray;
         {
-            const CollectEquipped<EquippedWeapon> collect = { &weapons };
+            const CollectEquipped<EquippedWeapon> collect = { &weaponArray };
             const CollectEquippedWeapon collectWeapon = { &collect };
             AIProcess_ForEachEquippedItem_lambda_8c842921(currentProcess, 0x2b, &collectWeapon);
         }
-        const DropEquipped dropWeapon = { this, &model, &dying };
-        weapons.ForEach<DropEquipped, Actor_lambda_419dc0a2_operator_call>(dropWeapon);
+        const DropEquipped dropWeapon = { this, &sp3d, &bdying };
+        weaponArray.ForEach<DropEquipped, Actor_lambda_419dc0a2_operator_call>(dropWeapon);
 
         NiPointer<NiAVObject> scene(vtable->Get3D(this));
         if (scene.object)

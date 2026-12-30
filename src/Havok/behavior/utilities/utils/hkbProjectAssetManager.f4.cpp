@@ -336,10 +336,10 @@ private:
 
 // src: PC_PDB_2019 0x141991760
 hkbCharacter *hkbProjectAssetManager::createCharacter(
-    const char *projectName, const char *characterName, const char *behaviorName, hkbWorld *world, int characterId,
+    const char *projectName, const char *characterName, const char *behaviorName, hkbWorld *world, int characterCapabilities,
     const hkStringMap<int, hkContainerHeapAllocator> *annotationToEventIdMap,
-    const hkStringMap<int, hkContainerHeapAllocator> *eventNameToIdMap,
-    const hkArrayBase<const char *> *assetsToLoad, hkbAnimationBindingSet *animationBindingSet) {
+    const hkStringMap<int, hkContainerHeapAllocator> *eventNameToEventIdMap,
+    const hkArrayBase<const char *> *assetsToLoad, hkbAnimationBindingSet *uniqueAnimationBindingSet) {
   CharacterInfo *characterInfo = (CharacterInfo *)m_characterInfos.getWithDefault((hkUlong)characterName, 0);
   if (!characterInfo) return 0;
   hkbProjectData *projectData = (hkbProjectData *)m_projectDatas.getWithDefault((hkUlong)projectName, 0);
@@ -349,12 +349,12 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
   hkaSkeleton *skeleton = setup->m_skeleton;
   if (!projectData || !characterData || !behavior || !skeleton) return 0;
 
-  hkbCharacter *character = new hkbCharacter(characterId);
+  hkbCharacter *character = new hkbCharacter(characterCapabilities);
   character->m_setup = setup;
   character->refreshOutput();
   character->m_projectData = projectData;
   character->setAssetManager(this);
-  character->setAnimationBindingSet(animationBindingSet);
+  character->setAnimationBindingSet(uniqueAnimationBindingSet);
   character->initializeLua();
 
   if (characterInfo->m_ragdollInterface && m_physicsInterface && setup->m_animationToRagdollSkeletonMapper &&
@@ -368,14 +368,14 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
   hkbAnimationBindingSet *bindingSet = character->accessAnimationBindingSet();
   hkbCharacterStringData *stringData = characterData->m_stringData;
   if (m_managementMode == 1) {
-    hkArray<hkbUtils::NodeBehaviorPair> clipsFailingToLink;
-    hkbBehaviorLinkingUtils::linkClipBindings(stringData, behavior, clipsFailingToLink);
+    hkArray<hkbUtils::NodeBehaviorPair> clipsFailingToBind;
+    hkbBehaviorLinkingUtils::linkClipBindings(stringData, behavior, clipsFailingToBind);
   } else {
     hkbProjectStringData *stringDataP = projectData->m_stringData;
-    PathBuf path(stringDataP->m_rootPath.cString());
-    path.append(stringDataP->m_animationPath.cString());
+    PathBuf animationPath(stringDataP->m_rootPath.cString());
+    animationPath.append(stringDataP->m_animationPath.cString());
     hkbBehaviorLoadingUtils::loadClips(stringData, bindingSet, *m_behaviorAssetLoader, behavior, *skeleton,
-                                       path.cString(), annotationToEventIdMap, assetsToLoad,
+                                       animationPath.cString(), annotationToEventIdMap, assetsToLoad,
                                        &m_animationAssetsToLoadCountMap);
   }
 
@@ -399,9 +399,9 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
   character->setBehavior(clone);
   clone->removeReference();
 
-  if (eventNameToIdMap) {
+  if (eventNameToEventIdMap) {
     hkbCharacterStringDataArrays *s = (hkbCharacterStringDataArrays *)character->m_setup->m_data->m_stringData;
-    character->m_behaviorGraph->initializeMirroredEventMapping(*eventNameToIdMap, s->m_mirrorA, s->m_mirrorB);
+    character->m_behaviorGraph->initializeMirroredEventMapping(*eventNameToEventIdMap, s->m_mirrorA, s->m_mirrorB);
   }
   character->optimizeCapabilities();
   character->allocateOutput();
@@ -456,10 +456,10 @@ void hkbProjectAssetManager::getFullNormalizedPath(const char* rootPath, const c
     }
     else
     {
-        PathBuf file(fileName);
+        PathBuf assetPathString(fileName);
         fullPath = rootPath;
         fullPath.pathNormalize();
-        file.pathNormalize();
+        assetPathString.pathNormalize();
         if (fullPath.getLength() == 0)
         {
             fullPath = ".";
@@ -469,7 +469,7 @@ void hkbProjectAssetManager::getFullNormalizedPath(const char* rootPath, const c
         {
             fullPath += "\\";
         }
-        fullPath += file.cString();
+        fullPath += assetPathString.cString();
     }
     fullPath.pathNormalize();
 }
@@ -502,14 +502,14 @@ public:
   char m_inplace[128];
 };
 // src: PC_PDB_2019 0x1419928c0
-bool hkbProjectAssetManager_isPathAbsolute(const char *path) {
-  hkStringBuf buf(path);
+bool hkbProjectAssetManager_isPathAbsolute(const char *filePath) {
+  hkStringBuf fileBuf(filePath);
   bool result;
-  if (buf.getLength() == 0) {
+  if (fileBuf.getLength() == 0) {
     result = false;
   } else {
-    result = buf.cString()[1] == 0x3a;
-    bool rooted = buf.startsWith(str_empty_54) || buf.startsWith(str_empty_43);
+    result = fileBuf.cString()[1] == 0x3a;
+    bool rooted = fileBuf.startsWith(str_empty_54) || fileBuf.startsWith(str_empty_43);
     if (result || rooted) result = true;
   }
   return result;
@@ -673,10 +673,10 @@ void hkbProjectAssetManager::loadOrUnloadAnimationsInternal(
     const hkStringMap<int, hkContainerHeapAllocator> *annotationToEventIdMap,
     const hkArrayBase<hkbCharacter *> *charactersToReactivate) {
   if (!projectData || !characterSetup || !animationBindingSet) {
-    char text[512];
-    hkErrStream stream(text, sizeof(text));
-    stream << "Invalid function input.";
-    if (hkError::messageError(0x66107571, text, "Utils\\hkbProjectAssetManager.cpp", 0x369))
+    char assertBuf[512];
+    hkErrStream ostr(assertBuf, sizeof(assertBuf));
+    ostr << "Invalid function input.";
+    if (hkError::messageError(0x66107571, assertBuf, "Utils\\hkbProjectAssetManager.cpp", 0x369))
       __debugbreak();
     return;
   }
@@ -684,26 +684,26 @@ void hkbProjectAssetManager::loadOrUnloadAnimationsInternal(
   if (!info || (info->m_characters.getSize() == 0 && !m_managementMode))
     return;
   const hkbProjectStringData *projectStringData = projectData->m_stringData;
-  PathBuf path(projectStringData->m_rootPath.cString());
-  path.append(projectStringData->m_animationPath.cString());
+  PathBuf animationPath(projectStringData->m_rootPath.cString());
+  animationPath.append(projectStringData->m_animationPath.cString());
   const hkbCharacterStringData *stringData = characterSetup->m_data->m_stringData;
-  hkLocalArray<hkBool> bindingIndicesUpdated(animationBindingSet->m_bindings.getSize());
+  hkLocalArray<hkBool> updatedBindingIndices(animationBindingSet->m_bindings.getSize());
   hkBool bindingsUpdated;
   if (loadAssets) {
     hkbBehaviorLinkingUtils::initAnimationBindingSet(stringData, animationBindingSet);
     const hkaSkeleton &skeleton = *characterSetup->m_skeleton;
     bindingsUpdated = hkbBehaviorLoadingUtils::loadAnimations(
-        stringData, animationBindingSet, *m_behaviorAssetLoader, skeleton, path.cString(),
+        stringData, animationBindingSet, *m_behaviorAssetLoader, skeleton, animationPath.cString(),
         annotationToEventIdMap, animationAssetsToLoadOrUnload, &m_animationAssetsToLoadCountMap,
-        &bindingIndicesUpdated);
+        &updatedBindingIndices);
   } else {
     bindingsUpdated = hkbBehaviorLoadingUtils::unloadAnimations(
-        stringData, animationBindingSet, *m_behaviorAssetLoader, path.cString(), animationAssetsToLoadOrUnload,
-        &m_animationAssetsToLoadCountMap, &bindingIndicesUpdated);
+        stringData, animationBindingSet, *m_behaviorAssetLoader, animationPath.cString(), animationAssetsToLoadOrUnload,
+        &m_animationAssetsToLoadCountMap, &updatedBindingIndices);
   }
   if (bindingsUpdated) {
     hkbBehaviorLinkingUtils::reactivateClips(charactersToReactivate ? *charactersToReactivate : info->m_characters,
-                                             bindingIndicesUpdated);
+                                             updatedBindingIndices);
     for (int i = 0; i < info->m_characters.getSize(); i++) {
       hkbBehaviorGraph *behaviorGraph = info->m_characters[i]->m_behaviorGraph;
       if (behaviorGraph)

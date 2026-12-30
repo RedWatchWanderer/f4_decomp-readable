@@ -70,19 +70,19 @@ struct SoundMessageList
     void AddHead(BSSoundMessage* node);
 };
 
-void SoundMessageList::AddHead(BSSoundMessage* node)
+void SoundMessageList::AddHead(BSSoundMessage* apMsg)
 {
     BSSoundMessage* tail = pHead;
     if (tail == 0 && pTail == tail)
     {
-        pTail = node;
-        pHead = node;
+        pTail = apMsg;
+        pHead = apMsg;
         return;
     }
-    node->pNext = tail;
-    node->pPrev = 0;
-    pHead->pPrev = node;
-    pHead = node;
+    apMsg->pNext = tail;
+    apMsg->pPrev = 0;
+    pHead->pPrev = apMsg;
+    pHead = apMsg;
 }
 }   // namespace ns_SoundMessageList_AddHead
 
@@ -224,26 +224,26 @@ struct SoundMessageStack {
     void Push(BSSoundMessage** slot);
 };
 
-void SoundMessageStack::Push(BSSoundMessage** slot)
+void SoundMessageStack::Push(BSSoundMessage** apMsg)
 {
-    if (!*slot)
+    if (!*apMsg)
         return;
     if (bBottomless && uiCount > 0x200 &&
         GetTickCount64() - uiTimeLastAllocated > 1000) {
-        BSSoundMessage* node = *slot;
+        BSSoundMessage* node = *apMsg;
         if (node) {
             BSSoundMessage_dtor(node);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
         }
-        *slot = 0;
+        *apMsg = 0;
         return;
     }
-    (*slot)->pNext = pTop;
-    pTop = *slot;
+    (*apMsg)->pNext = pTop;
+    pTop = *apMsg;
     ++uiCount;
-    *slot = 0;
+    *apMsg = 0;
 }
 }   // namespace ns_SoundMessageStack_Push
 

@@ -32,9 +32,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSQuestInstanceText_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSQuestInstanceText_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -56,8 +56,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSQuestInstanceText_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSQuestInstanceText_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -425,14 +425,14 @@ struct BGSQuestInstanceText
 	ValueArray_BGSQuestInstanceText_AddGlobal entries;
 };
 
-void BGSQuestInstanceText::BGSQuestInstanceText_AddGlobal(TESGlobal* a_source)
+void BGSQuestInstanceText::BGSQuestInstanceText_AddGlobal(TESGlobal* apGlobal)
 {
 	ContextSave_BGSQuestInstanceText_AddGlobal save(0x6c);
-	if (a_source) {
-		ValueEntry_BGSQuestInstanceText_AddGlobal entry;
-		entry.source = a_source;
-		entry.value = a_source->value;
-		entries.push_back(entry);
+	if (apGlobal) {
+		ValueEntry_BGSQuestInstanceText_AddGlobal data;
+		data.source = apGlobal;
+		data.value = apGlobal->value;
+		entries.push_back(data);
 	}
 	save.Restore();
 }
@@ -566,10 +566,10 @@ struct Record
 };
 
 // src: reasoned - assigns the record's 16-bit value and flag byte.
-void SetRecordValueAndFlags(Record* record, unsigned short value, unsigned char flags)
+void SetRecordValueAndFlags(Record* record, unsigned short ausStage, unsigned char aucStageItem)
 {
-    record->value = value;
-    record->flags = flags;
+    record->value = ausStage;
+    record->flags = aucStageItem;
 }
 }   // namespace ns_BGSQuestInstanceText_SetJournalText
 
@@ -641,13 +641,13 @@ struct Owner
     void BGSQuestInstanceText_ParseString(void* source, uint32_t arg) throw();
 };
 
-void Owner::BGSQuestInstanceText_ParseString(void* source, uint32_t arg) throw()
+void Owner::BGSQuestInstanceText_ParseString(void* apQuest, uint32_t auiInstanceID) throw()
 {
     ScopedMemoryContext scope(0x6c);
-    Request request(source);
-    if (source)
-        request.resolved = TESQuest_GetInstanceData_2(source, arg);
-    ReplaceTagsWithText_InstanceDataParserFunc(&request);
+    Request parsefunc(apQuest);
+    if (apQuest)
+        parsefunc.resolved = TESQuest_GetInstanceData_2(apQuest, auiInstanceID);
+    ReplaceTagsWithText_InstanceDataParserFunc(&parsefunc);
 }
 }   // namespace ns_BGSQuestInstanceText_ParseString
 
@@ -700,10 +700,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSQuestInstanceText_lambda_dc89395f_operator_call(const uint32_t& key, void* const& item)
+bool BGSQuestInstanceText_lambda_dc89395f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -726,9 +726,9 @@ namespace ns_BGSQuestInstanceText_lambda_7b9d454d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSQuestInstanceText_lambda_7b9d454d_operator_call(void*, void* entry)
+bool BGSQuestInstanceText_lambda_7b9d454d_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSQuestInstanceText_lambda_7b9d454d_operator_call
@@ -740,9 +740,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSQuestInstanceText_lambda_7b9d454d_helper_func_cdecl(void* const& item)
+bool BGSQuestInstanceText_lambda_7b9d454d_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSQuestInstanceText_lambda_7b9d454d_helper_func_cdecl
@@ -763,8 +763,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSQuestInstanceText_lambda_72cb55ef_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSQuestInstanceText_lambda_72cb55ef_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -782,10 +782,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSQuestInstanceText_lambda_72cb55ef_helper_func_cdecl(ManagedObject* const& object)
+bool BGSQuestInstanceText_lambda_72cb55ef_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -812,13 +812,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_BGSBaseAlias_QuestInstanceDataCollectFunc(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_BGSBaseAlias_QuestInstanceDataCollectFunc(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(context, *it);
+        result = QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -844,13 +844,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_TESGlobal(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_TESGlobal(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = QuestInstanceDataCollectFunc_operator_call_TESGlobal(context, *it);
+        result = QuestInstanceDataCollectFunc_operator_call_TESGlobal(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -901,14 +901,14 @@ inline int QuestInstanceTextFindFunc::Visit(const Pair* pair)
     return status;
 }
 
-int BSTArray_ForEach_StringData(PairList* list, QuestInstanceTextFindFunc* request)
+int BSTArray_ForEach_StringData(PairList* list, QuestInstanceTextFindFunc* functor)
 {
     Pair* it = list->begin();
     int result = 1;
     Pair* last = list->end();
     for (; it != last; ++it)
     {
-        result = request->Visit(it);
+        result = functor->Visit(it);
         if (result != 1)
             break;
     }
@@ -1237,21 +1237,21 @@ void* InstanceDataParserFunc_GetAliasText(void* context, void* arg3, void* arg4)
 void* InstanceDataParserFunc_GetGlobalText(void* context, void* arg3, void* arg4);
 void* InstanceDataParserFunc_GetRelationshipText(void* context, void* arg3, void* arg4);
 
-void* InstanceDataParserFunc_operator_call(void* context, const char* name, void* arg3, void* arg4)
+void* InstanceDataParserFunc_operator_call(void* context, const char* name, void* apSubTag, void* apLabel)
 {
     void* result = 0;
-    if (name != 0 && arg4 != 0) {
+    if (name != 0 && apLabel != 0) {
         Identifier identifier;
         BSFixedString_ctor_char(&identifier, name);
         void* key = identifier.data;
         void* handler;
         bool found = true;
         if (key == AliasTag)
-            handler = InstanceDataParserFunc_GetAliasText(context, arg3, arg4);
+            handler = InstanceDataParserFunc_GetAliasText(context, apSubTag, apLabel);
         else if (key == GlobalTag)
-            handler = InstanceDataParserFunc_GetGlobalText(context, arg3, arg4);
-        else if (key == RelationshipTag && arg3 != 0)
-            handler = InstanceDataParserFunc_GetRelationshipText(context, arg3, arg4);
+            handler = InstanceDataParserFunc_GetGlobalText(context, apSubTag, apLabel);
+        else if (key == RelationshipTag && apSubTag != 0)
+            handler = InstanceDataParserFunc_GetRelationshipText(context, apSubTag, apLabel);
         else
             found = false;
         if (found)
@@ -1266,12 +1266,12 @@ void* InstanceDataParserFunc_operator_call(void* context, const char* name, void
 namespace ns_QuestInstanceTextFindFunc_operator_call {
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-uint32_t QuestInstanceTextFindFunc_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t QuestInstanceTextFindFunc_operator_call(uint64_t arg1, uint64_t arData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData);
     if (!(value2 != value1)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arData + 0x4);
         const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
         return 0;
@@ -1295,12 +1295,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const GlobalValueData& value)
+uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const GlobalValueData& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<GlobalValueData*>(array->data) + index) GlobalValueData(value);
+        ::new (static_cast<GlobalValueData*>(array->data) + index) GlobalValueData(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add
@@ -1372,10 +1372,10 @@ struct BGSQuestInstanceText_GlobalValueDataArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQuestInstanceText_GlobalValueDataArray::Clear(bool freeMemory)
+void BGSQuestInstanceText_GlobalValueDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1393,10 +1393,10 @@ struct BGSQuestInstanceText_StringDataArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQuestInstanceText_StringDataArray::Clear(bool freeMemory)
+void BGSQuestInstanceText_StringDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1425,13 +1425,13 @@ extern NiRTTI BGSRefAlias_Type;
 extern NiRTTI BGSRefAlias_CollType;
 
 // Returns the object when its exact runtime type is one of two classes, else null.
-NiObject* BGSRefAlias_IsRefAlias(NiObject* object)
+NiObject* BGSRefAlias_IsRefAlias(NiObject* apBase)
 {
     NiObject* result = 0;
-    if (object)
+    if (apBase)
     {
-        if (object->GetRTTI()->name == BGSRefAlias_Type.name || object->GetRTTI()->name == BGSRefAlias_CollType.name)
-            result = object;
+        if (apBase->GetRTTI()->name == BGSRefAlias_Type.name || apBase->GetRTTI()->name == BGSRefAlias_CollType.name)
+            result = apBase;
     }
     return result;
 }
@@ -1608,26 +1608,26 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t a_newSize) {
+bool __fastcall Array::Resize(uint32_t aiNewSize) {
     bool ok = true;
-    if (a_newSize == 0) {
+    if (aiNewSize == 0) {
         clear();
-    } else if (a_newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (a_newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint64_t));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint64_t));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
         }
         if (ok) {
-            ConstructRange(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
+            ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
         }
-    } else if (a_newSize >= size) {
-        ConstructRange(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
+    } else if (aiNewSize >= size) {
+        ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
     }
     if (ok) {
-        size = a_newSize;
+        size = aiNewSize;
     }
     return ok;
 }

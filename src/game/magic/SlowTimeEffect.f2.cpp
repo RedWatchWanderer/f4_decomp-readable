@@ -7,7 +7,7 @@ extern "C" int uiSlowTimeNoRecastReason;
 extern "C" char SlowTimeEffect_GetNoRecastString;
 extern "C" int MagicSystem_RegisterNoCastReason(const char* name);
 
-extern "C" bool TimeNotAlreadySlowed(void* a, void* b, void* c, int* out)
+extern "C" bool TimeNotAlreadySlowed(void* a, void* b, void* c, int* auiReason)
 {
     void* p = BSTSingletonSDMBase_pinstanceS_VATS;
     if (0.0f == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(p) + 0x84)) {
@@ -18,6 +18,6 @@ extern "C" bool TimeNotAlreadySlowed(void* a, void* b, void* c, int* out)
         id = MagicSystem_RegisterNoCastReason(&SlowTimeEffect_GetNoRecastString);
         uiSlowTimeNoRecastReason = id;
     }
-    *out = id;
+    *auiReason = id;
     return false;
 }

@@ -58,12 +58,12 @@ static_assert(sizeof(hkbBehaviorGraphData) == 0x70, "Behavior graph data layout"
 static_assert(sizeof(hkbBehaviorGraphStringData) == 0x50, "Behavior graph string data layout");
 
 // src: PC_PDB_2019 0x1418b1e20
-void hkbBehaviorLinkingUtils::allocateBehaviorDataAndStringData(hkbBehaviorGraph& graph)
+void hkbBehaviorLinkingUtils::allocateBehaviorDataAndStringData(hkbBehaviorGraph& behavior)
 {
-    hkbBehaviorGraphData* data = graph.getData();
+    hkbBehaviorGraphData* data = behavior.getData();
     if (!data) {
         data = new hkbBehaviorGraphData;
-        graph.setData(data);
+        behavior.setData(data);
         data->removeReference();
     }
     if (!data->getStringData()) {
@@ -105,11 +105,11 @@ struct hkbBehaviorGraph {
 };
 
 // Runs the batch operation on this system alone.
-void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehavior(void* a, void* b, void* c, void* d) {
+void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehavior(void* attributeLinker, void* variableLinker, void* eventLinker, void* characterPropertyLinker) {
     if (world && world->bodies) {
-        hkArray<hkbBehaviorGraph*> systems;
-        systems.pushBack(this);
-        hkbBehaviorLinkingUtils_linkBehaviors(&systems, a, b, c, d);
+        hkArray<hkbBehaviorGraph*> behaviors;
+        behaviors.pushBack(this);
+        hkbBehaviorLinkingUtils_linkBehaviors(&behaviors, attributeLinker, variableLinker, eventLinker, characterPropertyLinker);
     }
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehavior
@@ -348,10 +348,10 @@ public:
 
 // Links the sequence's event names and keeps the resulting id map.
 // src: PC_PDB_2019 0x1418b26d0
-void hkbBehaviorLinkingUtils::linkSequenceEvents(hkbSequence& sequence, hkbSymbolLinker& linker)
+void hkbBehaviorLinkingUtils::linkSequenceEvents(hkbSequence& sequence, hkbSymbolLinker& eventLinker)
 {
     hkRefPtr<hkbSymbolIdMap> eventIdMap;
-    eventIdMap.setAndDontIncrementRefCount(linker.link(sequence.m_stringData->m_eventNames.begin(), sequence.m_stringData->m_eventNames.getSize()));
+    eventIdMap.setAndDontIncrementRefCount(eventLinker.link(sequence.m_stringData->m_eventNames.begin(), sequence.m_stringData->m_eventNames.getSize()));
     sequence.m_eventIdMap = eventIdMap;
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkSequenceEvents
@@ -421,20 +421,20 @@ static __forceinline void resetBehavior(hkbBehaviorGraph &behavior) throw() {
 }
 
 // src: PC_PDB_2019 0x1418b28e0
-void hkbBehaviorLinkingUtils::unlinkBehavior(hkbBehaviorGraph &behavior) {
-  resetBehavior(behavior);
-  hkMap<hkUint64, hkUint64> unlinkedBehaviors;
-  unlinkedBehaviors.insert(reinterpret_cast<hkUint64>(&behavior), 1);
-  hkArray<NodeBehaviorPair, BehaviorTempAllocator> nodes;
-  hkbUtils_collectNodesLeafFirst(behavior.m_rootGenerator, 0, 0, nodes);
-  for (int i = 0; i < nodes.getSize(); i++) {
-    hkbNode *node = nodes[i].m_node;
+void hkbBehaviorLinkingUtils::unlinkBehavior(hkbBehaviorGraph &rootBehavior) {
+  resetBehavior(rootBehavior);
+  hkMap<hkUint64, hkUint64> behaviors;
+  behaviors.insert(reinterpret_cast<hkUint64>(&rootBehavior), 1);
+  hkArray<NodeBehaviorPair, BehaviorTempAllocator> nodeInfo;
+  hkbUtils_collectNodesLeafFirst(rootBehavior.m_rootGenerator, 0, 0, nodeInfo);
+  for (int i = 0; i < nodeInfo.getSize(); i++) {
+    hkbNode *node = nodeInfo[i].m_node;
     const int type = node->m_type;
     if (type == 1) {
-      hkbBehaviorGraph *graph = static_cast<hkbBehaviorGraph *>(nodes[i].m_node);
-      if (graph && !unlinkedBehaviors.isValid(unlinkedBehaviors.findKey(reinterpret_cast<hkUint64>(graph)))) {
+      hkbBehaviorGraph *graph = static_cast<hkbBehaviorGraph *>(nodeInfo[i].m_node);
+      if (graph && !behaviors.isValid(behaviors.findKey(reinterpret_cast<hkUint64>(graph)))) {
         resetBehavior(*graph);
-        unlinkedBehaviors.insert(reinterpret_cast<hkUint64>(graph), 1);
+        behaviors.insert(reinterpret_cast<hkUint64>(graph), 1);
       }
     } else if (type == 0x62) {
       hkbBehaviorReferenceGenerator *ref = static_cast<hkbBehaviorReferenceGenerator *>(node);
@@ -594,20 +594,20 @@ public:
 
 // src: PC_PDB_2019 0x1418b2eb0
 void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
-    hkbBehaviorGraph& behaviorGraph, const hkStringMap<int, hkContainerHeapAllocator>& eventNameToIdMap)
+    hkbBehaviorGraph& behaviorGraph, const hkStringMap<int, hkContainerHeapAllocator>& annotationToEventIdMap)
 {
-    hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator> nodes;
-    hkbUtils::collectNodesLeafFirst(behaviorGraph.m_rootGenerator, &behaviorGraph, 4, nodes);
-    const int numNodes = nodes.getSize();
+    hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator> nodeInfo;
+    hkbUtils::collectNodesLeafFirst(behaviorGraph.m_rootGenerator, &behaviorGraph, 4, nodeInfo);
+    const int numNodes = nodeInfo.getSize();
     for (int i = 0; i < numNodes; i++) {
-        hkbNode* node = nodes[i].m_node;
+        hkbNode* node = nodeInfo[i].m_node;
         if (node->m_type != hkbNode::TYPE_CLIP_GENERATOR) {
             continue;
         }
         hkbClipGenerator* clip = static_cast<hkbClipGenerator*>(node);
         if (clip->m_binding && clip->m_binding->m_binding
             && (clip->m_flags & hkbClipGenerator::FLAG_IGNORE_ANNOTATIONS) == 0 && clip->m_animationInternalId < 0) {
-            convertAnnotationsToTriggers(*clip, eventNameToIdMap, nodes[i].m_behavior->m_eventIdMap);
+            convertAnnotationsToTriggers(*clip, annotationToEventIdMap, nodeInfo[i].m_behavior->m_eventIdMap);
         }
     }
 }
@@ -1181,23 +1181,23 @@ struct hkbAnimationBindingSet {
     hkArray<hkRefPtr<hkReferencedObject> > m_bundles;
 };
 
-void initAnimationBindingSet(const hkbCharacterStringData* src, hkbAnimationBindingSet* dst) {
-    if (!src || !dst) {
+void initAnimationBindingSet(const hkbCharacterStringData* stringData, hkbAnimationBindingSet* abs) {
+    if (!stringData || !abs) {
         return;
     }
-    if (dst->m_bindings.getSize() != 0 || dst->m_bundles.getSize() != 0) {
+    if (abs->m_bindings.getSize() != 0 || abs->m_bundles.getSize() != 0) {
         return;
     }
-    dst->m_bundles.setSize(src->m_bundles.getSize());
-    for (int i = 0; i < src->m_bundles.getSize(); ++i) {
-        const BundleDesc& bundle = src->m_bundles[i];
-        dst->m_bundles[i] = 0;
-        int start = dst->m_bindings.getSize();
-        dst->m_bindings.expandBy(bundle.m_numBindings);
+    abs->m_bundles.setSize(stringData->m_bundles.getSize());
+    for (int i = 0; i < stringData->m_bundles.getSize(); ++i) {
+        const BundleDesc& bundle = stringData->m_bundles[i];
+        abs->m_bundles[i] = 0;
+        int start = abs->m_bindings.getSize();
+        abs->m_bindings.expandBy(bundle.m_numBindings);
         for (int j = 0; j < bundle.m_numBindings; ++j) {
             hkbAnimationBindingWithTriggers* b = new hkbAnimationBindingWithTriggers();
             b->m_binding = 0;
-            dst->m_bindings[start + j] = b;
+            abs->m_bindings[start + j] = b;
         }
     }
 }

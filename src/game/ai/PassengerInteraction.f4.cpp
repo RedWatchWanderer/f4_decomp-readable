@@ -1548,7 +1548,7 @@ public:
     ExtraDataList* spExtraList;
 };
 
-void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(const Visitor& visitor)
+void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(const Visitor& arFunctor)
 {
     ExtraDataList* container = spExtraList;
     Entry* entry;
@@ -1558,7 +1558,7 @@ void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a
     }
     if (entry)
     {
-        VisitorForwarder forwarder = { visitor };
+        VisitorForwarder forwarder = { arFunctor };
         AutoLock guard(ExtraInteraction_Lock);
         entry->unknown018.BSTArray_ForEach_lambda_6b1d99af(forwarder);
     }

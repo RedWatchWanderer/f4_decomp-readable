@@ -175,11 +175,11 @@ public:
     uint8_t m_currentMode_m_storage;
 };
 
-void BSCyclicBlendTransitionGenerator::activate(const hkbContext& context) {
+void BSCyclicBlendTransitionGenerator::activate(const hkbContext& arContext) {
     m_currentMode_m_storage = 0;
-    hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
+    hkbBehaviorGraph* rootBeh = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_rootBehavior;
     if (m_gen && rootBeh && m_gen->m_type_m_storage == 3) {
-        hkbNode* clone = rootBeh->getOrCreateNodeClone(context, m_gen, false);
+        hkbNode* clone = rootBeh->getOrCreateNodeClone(arContext, m_gen, false);
         clone->m_flags &= ~0x10;
     }
     hkbNode* gen = m_gen;
@@ -486,12 +486,12 @@ struct BSCyclicBlendTransitionGenerator : BehaviorGenerator
     void getActiveEvents(EventIdMap* usedEvents) const;
 };
 
-void BSCyclicBlendTransitionGenerator::getActiveEvents(EventIdMap* usedEvents) const
+void BSCyclicBlendTransitionGenerator::getActiveEvents(EventIdMap* activeEvents) const
 {
-    events[0].Collect(usedEvents);
-    events[1].Collect(usedEvents);
-    events[2].Collect(usedEvents);
-    events[3].Collect(usedEvents);
+    events[0].Collect(activeEvents);
+    events[1].Collect(activeEvents);
+    events[2].Collect(activeEvents);
+    events[3].Collect(activeEvents);
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_getActiveEvents
 
@@ -781,10 +781,10 @@ struct Array {
     void hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }

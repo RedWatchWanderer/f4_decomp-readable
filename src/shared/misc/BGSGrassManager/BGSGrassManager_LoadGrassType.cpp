@@ -698,11 +698,11 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
     ScrapMemoryContext ctx(0x20);
     BSAutoLock<BSNonReentrantSpinLock> kLock(GrassTypeMapLock);
 
-    GrassTypeKey grassID;
-    grassID.uiGrassID = apParam->iGrassID;
-    grassID.usX = static_cast<unsigned short>(aiGrassX);
-    grassID.usY = static_cast<unsigned short>(aiGrassY);
-    unsigned __int64 cellGrassID = grassID.uiKey;
+    GrassTypeKey key;
+    key.uiGrassID = apParam->iGrassID;
+    key.usX = static_cast<unsigned short>(aiGrassX);
+    key.usY = static_cast<unsigned short>(aiGrassY);
+    unsigned __int64 cellGrassID = key.uiKey;
     auiKey = cellGrassID;
 
     struct NameCtx { char acBuffer[260]; const char* pName; } nameCtx;
@@ -715,15 +715,15 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
     {
         ptype = new GrassType;
         ptype->pShape = 0;
-        GrassTypeMap.kTable.Insert(grassID.uiKey, ptype);
+        GrassTypeMap.kTable.Insert(key.uiKey, ptype);
     }
 
     if (!ptype->hModel.QLoaded() && !ptype->hModel.QFailed())
     {
         NiPointer<BSTriShape> spShape;
         ModelHandle hmodel;
-        BSResource::ID key(nameCtx.pName);
-        if (BGSGrassManagerDemandGrassModel(BSResource::ID(key, CellGrassDir_uiDir), hmodel) == BSResource::EC_NONE)
+        BSResource::ID grassID(nameCtx.pName);
+        if (BGSGrassManagerDemandGrassModel(BSResource::ID(grassID, CellGrassDir_uiDir), hmodel) == BSResource::EC_NONE)
         {
             BSResource::ModelEntry* pEntry = hmodel.pEntry;
             NiNode* pNode = pEntry->spData;

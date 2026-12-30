@@ -169,8 +169,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ef6000
-hkbTimerModifier::hkbTimerModifier(const hkbTimerModifier& mod) :
-    hkbModifier(mod), m_alarmTimeSeconds(mod.m_alarmTimeSeconds), m_alarmEvent(mod.m_alarmEvent), m_secondsElapsed(0.0f)
+hkbTimerModifier::hkbTimerModifier(const hkbTimerModifier& that) :
+    hkbModifier(that), m_alarmTimeSeconds(that.m_alarmTimeSeconds), m_alarmEvent(that.m_alarmEvent), m_secondsElapsed(0.0f)
 {
 }
 }   // namespace ns_hkbTimerModifier_ctor_2

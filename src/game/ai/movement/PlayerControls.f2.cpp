@@ -107,22 +107,22 @@ extern NiPoint2 NiPoint2_ZERO;
 static inline float clamp(float v, float low, float high) {
   return v > high ? high : v < low ? low : v;
 }
-void PlayerControls::ProcessLookInput(NiPoint2 &look, NiPoint2 *raw) {
+void PlayerControls::ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormalized) {
   if (bInvertYValues_G_uValue_str)
-    look.y *= -1.0f;
+    arInput.y *= -1.0f;
   if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-    PlayerControlsUtils_SnapToAxis(&look, fLookSnapToAxisStrength_G_uValue_str);
-    if (raw) {
-      raw->x = clamp(look.x, -1, 1);
-      raw->y = clamp(look.y, -1, 1);
+    PlayerControlsUtils_SnapToAxis(&arInput, fLookSnapToAxisStrength_G_uValue_str);
+    if (apLookNormalized) {
+      apLookNormalized->x = clamp(arInput.x, -1, 1);
+      apLookNormalized->y = clamp(arInput.y, -1, 1);
     }
-    float length = sqrtf(look.x * look.x + look.y * look.y);
+    float length = sqrtf(arInput.x * arInput.x + arInput.y * arInput.y);
     if (length > 1.e-6f) {
       float inv = 1.f / length;
-      look.x *= inv;
-      look.y *= inv;
+      arInput.x *= inv;
+      arInput.y *= inv;
     } else {
-      look.x = look.y = 0.0f;
+      arInput.x = arInput.y = 0.0f;
       length = 0.0f;
     }
     float square = length * length;
@@ -130,9 +130,9 @@ void PlayerControls::ProcessLookInput(NiPoint2 &look, NiPoint2 *raw) {
     response += fLookGraphCoefficient2_uValue_str * square;
     response += fLookGraphCoefficient3_uValue_str * length * square;
     response += fLookGraphCoefficient4_uValue_str * square * square;
-    look.scale(response);
+    arInput.scale(response);
     if (length > 0)
-      look.scale(powf(length, fGamepadLookMultExponent_uValue_str));
+      arInput.scale(powf(length, fGamepadLookMultExponent_uValue_str));
     if (lookHandler &&
         lookHandler->thumbstickMaxedSec > 0.0f) {
       float ratio = fGamepadHeadingSensitivityDefault_uValue_str / fGamepadHeadingSensitivity_G_uValue_str;
@@ -143,37 +143,37 @@ void PlayerControls::ProcessLookInput(NiPoint2 &look, NiPoint2 *raw) {
         float elapsed = duration < held ? duration : held;
         float maximum = fGamepadLookAccelYawMult_uValue_str * ratio;
         float factor = maximum >= 1.0f ? maximum : 1.0f;
-        look.x *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
+        arInput.x *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
       }
       {
         float held = lookHandler->thumbstickMaxedSec;
         float elapsed = duration < held ? duration : held;
         float maximum = fGamepadLookAccelPitchMult_uValue_str * ratio;
         float factor = maximum >= 1.0f ? maximum : 1.0f;
-        look.y *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
+        arInput.y *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
       }
     }
     if (fLookCurveSensitivityThreshold_G_uValue_str > 0.0f) {
       float t = clamp(
           (1.0f / (1.0f - fLookCurveSensitivityThreshold_G_uValue_str)) * (length - fLookCurveSensitivityThreshold_G_uValue_str), 0, 1);
-      look.scale(1.0f + (fGamepadHeadingSensitivity_G_uValue_str - 1.0f) * t);
+      arInput.scale(1.0f + (fGamepadHeadingSensitivity_G_uValue_str - 1.0f) * t);
     }
   } else {
-    if (raw) {
+    if (apLookNormalized) {
       float inverse = 1.0f / (fMouseHeadingNormalizeMax_uValue_str > 0.0f ? fMouseHeadingNormalizeMax_uValue_str : 1.0f);
-      raw->x = clamp(inverse * look.x, -1, 1);
-      raw->y = clamp(inverse * look.y, -1, 1);
+      apLookNormalized->x = clamp(inverse * arInput.x, -1, 1);
+      apLookNormalized->y = clamp(inverse * arInput.y, -1, 1);
     }
     if (appTimer_fRealTimeDelta == 0.0f)
-      look = NiPoint2_ZERO;
+      arInput = NiPoint2_ZERO;
     else {
-      look.x *= fMouseHeadingSensitivity_G_uValue_str * fMouseHeadingXScale_uValue_str / appTimer_fRealTimeDelta;
-      look.y *= fMouseHeadingYScale_uValue_str * fMouseHeadingSensitivity_G_uValue_str / appTimer_fRealTimeDelta;
+      arInput.x *= fMouseHeadingSensitivity_G_uValue_str * fMouseHeadingXScale_uValue_str / appTimer_fRealTimeDelta;
+      arInput.y *= fMouseHeadingYScale_uValue_str * fMouseHeadingSensitivity_G_uValue_str / appTimer_fRealTimeDelta;
     }
     if (Actor_IsOnMount(pPlayer_2) &&
         (previousMotion.x != NiPoint2_ZERO.x ||
          previousMotion.y != NiPoint2_ZERO.y))
-      look.scale(fHorseHeadingMovementMult_G_uValue_str);
+      arInput.scale(fHorseHeadingMovementMult_G_uValue_str);
   }
 }
 }   // namespace ns_PlayerControls_ProcessLookInput
@@ -287,10 +287,10 @@ void PlayerControls::HandleMovementInput()
         else
             moveMode |= 2;
 
-        NiPoint3 rotationSpeed;
+        NiPoint3 currentRotationSpeed;
         ((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->GetRotationSpeed(
-            (ActorState*)((char*)(void*)pPlayer_2 + 0x128), &rotationSpeed);
-        float speedZ = rotationSpeed.z;
+            (ActorState*)((char*)(void*)pPlayer_2 + 0x128), &currentRotationSpeed);
+        float speedZ = currentRotationSpeed.z;
         if (speedZ < 0)
             moveMode |= 0x10;
         else
@@ -1583,12 +1583,12 @@ public:
     PlayerControlsData* data;   // 10
 };
 
-void AutoMoveHandler::HandleEvent(ButtonEvent* a_event)
+void AutoMoveHandler::HandleEvent(ButtonEvent* apEvent)
 {
-    if (a_event->fValue == 0.0f && a_event->fHeldDownSecs >= 0.0f) {
+    if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
         data->bAutoMove = !data->bAutoMove;
     }
-    a_event->eHandled = 2;
+    apEvent->eHandled = 2;
 }
 }   // namespace ns_AutoMoveHandler_HandleEvent
 
@@ -1643,7 +1643,7 @@ void atexit_atonexit(void* registry);
 void PlayerCharacter_ModGrabUserRotation(void* target, uint8_t index, float value);
 }
 
-void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* action)
+void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* apEvent)
 {
     if ((UserEvents_QSprint_local_static_guard & 1) == 0)
     {
@@ -1652,10 +1652,10 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
         atexit_atonexit(&atexit_UserEvents_QSprint_SprintStr);
     }
 
-    StringRef* ref = action->QUserEvent();
+    StringRef* ref = apEvent->QUserEvent();
     if (ref->value == UserEvents_QSprint_SprintStr)
     {
-        if (action->fValue == 0.0f && action->fHeldDownSecs >= 0.0f)
+        if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
             source->ucCurrentGrabRotAxis = (source->ucCurrentGrabRotAxis + 1) % 3;
     }
     else
@@ -1667,12 +1667,12 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
             atexit_atonexit(&atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
         }
 
-        StringRef* other = action->QUserEvent();
+        StringRef* other = apEvent->QUserEvent();
         float scale = (other->value == UserEvents_QPrimaryAttack_PrimaryAttackStr) ? real_3f800000 : real_bf800000;
-        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * action->fValue * real_3d4ccccd);
+        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * apEvent->fValue * real_3d4ccccd);
     }
 
-    action->eHandled = 2;
+    apEvent->eHandled = 2;
 }
 }   // namespace ns_GrabRotationHandler_HandleEvent
 
@@ -1701,25 +1701,25 @@ struct JumpHandler {
 // Handles the jump transition for this frame: an instant jump when the actor
 // leaves the ground without an offset, otherwise tracks the airborne report.
 // src: JumpHandler, virtual function slot 8 (RTTI)
-void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* params)
+void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* apEvent)
 {
-    float height = params->fValue;
+    float height = apEvent->fValue;
 
-    if (height != 0.0f && params->fHeldDownSecs == 0.0f) {
+    if (height != 0.0f && apEvent->fHeldDownSecs == 0.0f) {
         void* actor = Actor_GetCharController(pPlayer_2);
         bool skipAnimation = ((*(uint32_t*)((char*)actor + 0x300) >> 10) & 1) ? true : false;
         if ((actor != 0 && skipAnimation)
             || Actor_IsOnMount(pPlayer_2)
             || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
             Actor_Jump(pPlayer_2, -FLT_MAX);
-    } else if (!self->m_bAirborneReported && height != 0.0f && params->fHeldDownSecs >= 0.4f) {
+    } else if (!self->m_bAirborneReported && height != 0.0f && apEvent->fHeldDownSecs >= 0.4f) {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x8c, 2);
         self->m_bAirborneReported = 1;
-    } else if (height == 0.0f && params->fHeldDownSecs >= 0.0f) {
+    } else if (height == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
         self->m_bAirborneReported = 0;
     }
 
-    params->eHandled = 1;
+    apEvent->eHandled = 1;
 }
 }   // namespace ns_JumpHandler_HandleEvent
 
@@ -1773,17 +1773,17 @@ public:
     PlayerControlsData* data;   // 10
 };
 
-void LookHandler::HandleEvent(ThumbstickEvent* a_event)
+void LookHandler::HandleEvent(ThumbstickEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (a_event->fXValue > 0.05f || a_event->fYValue > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (apEvent->fXValue > 0.05f || apEvent->fYValue > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->MenuTopicManager_StopRotation()) {
         pPlayer_2->PlayerCharacter_StopRotation();
     }
     if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
-        data->LookInputVec_x = a_event->fXValue;
-        data->LookInputVec_y = a_event->fYValue;
+        data->LookInputVec_x = apEvent->fXValue;
+        data->LookInputVec_y = apEvent->fYValue;
     }
-    a_event->eHandled = 1;
+    apEvent->eHandled = 1;
 }
 }   // namespace ns_LookHandler_HandleEvent_ThumbstickEvent
 
@@ -2097,11 +2097,11 @@ struct MovementHandler
 };
 
 // src: PC_PDB_2019 0x140f49c20
-void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const ButtonEvent* event)
+void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const ButtonEvent* apEvent)
 {
-	if (event->value38 == 0.0f || 0.0f > event->value3c)
+	if (apEvent->value38 == 0.0f || 0.0f > apEvent->value3c)
 	{
-		event->handled = 1;
+		apEvent->handled = 1;
 		return;
 	}
 
@@ -2114,42 +2114,42 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	}
 
 	typedef BSFixedString* (__fastcall *PFN)(const ButtonEvent*);
-	BSFixedString* evt = ((PFN*)*(void***)event)[2](event);
+	BSFixedString* evt = ((PFN*)*(void***)apEvent)[2](apEvent);
 	BSFixedString* forward = (BSFixedString*)&UserEvents_QForward_ForwardStr;
 	if (*evt == *forward)
 	{
 		self->data->MoveInputVec_y = 1.0f;
 		self->data->bAutoMove = 0;
-		event->handled = 1;
+		apEvent->handled = 1;
 		return;
 	}
 
 	{
 		BSFixedString* back = (BSFixedString*)UserEvents_QBack();
-		evt = ((PFN*)*(void***)event)[2](event);
+		evt = ((PFN*)*(void***)apEvent)[2](apEvent);
 		if (*evt == *back)
 		{
 			self->data->MoveInputVec_y = -1.0f;
 			self->data->bAutoMove = 0;
-			event->handled = 1;
+			apEvent->handled = 1;
 			return;
 		}
 	}
 
 	BSFixedString* left = (BSFixedString*)UserEvents_QStrafeLeft();
-	evt = ((PFN*)*(void***)event)[2](event);
+	evt = ((PFN*)*(void***)apEvent)[2](apEvent);
 	if (*evt == *left)
 	{
 		*(float*)self->data = -1.0f;
-		event->handled = 1;
+		apEvent->handled = 1;
 		return;
 	}
 
 	BSFixedString* right = (BSFixedString*)UserEvents_QStrafeRight();
-	evt = ((PFN*)*(void***)event)[2](event);
+	evt = ((PFN*)*(void***)apEvent)[2](apEvent);
 	if (*evt == *right)
 		*(float*)self->data = 1.0f;
-	event->handled = 1;
+	apEvent->handled = 1;
 }
 }   // namespace ns_MovementHandler_HandleEvent_ButtonEvent
 
@@ -3722,14 +3722,14 @@ public:
     PlayerControlsData* data;   // 10
 };
 
-bool SprintHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool SprintHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QSprint_local_static_guard & 1)) {
         UserEvents_QSprint_local_static_guard |= 1;
         UserEvents_QSprint_SprintStr.BSFixedString::BSFixedString("Sprint");
         atexit_atonexit(atexit_UserEvents_QSprint_SprintStr);
     }
-    return a_event->QUserEvent() == UserEvents_QSprint_SprintStr && pPlayer_2->Actor_CanRun() &&
+    return apEvent->QUserEvent() == UserEvents_QSprint_SprintStr && pPlayer_2->Actor_CanRun() &&
            data->PrevMoveVec.Length() > fSprintStopSpeedPercentageThreshold_G_uValue_str;
 }
 }   // namespace ns_SprintHandler_ShouldHandleEvent

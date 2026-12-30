@@ -77,12 +77,12 @@ struct NiPSysSphericalCollider
 
 void NiPSysCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream* stream);
 
-void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream& stream)
+void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream& kStream)
 {
-	NiPSysCollider_LoadBinary(self, &stream);
-	NiStream_ReadLinkID(&stream);
-	if (stream.fileVersion >= 0x0A000113)
-		StreamRead(&stream, &self->radius, 4);
+	NiPSysCollider_LoadBinary(self, &kStream);
+	NiStream_ReadLinkID(&kStream);
+	if (kStream.fileVersion >= 0x0A000113)
+		StreamRead(&kStream, &self->radius, 4);
 }
 }   // namespace ns_NiPSysSphericalCollider_LoadBinary
 
@@ -231,20 +231,20 @@ extern void NiPSysCollider_ctor(NiPSysCollider *, float, bool, bool,
                           NiPSysSpawnModifier *);
 // src: RTTI identifies the spherical particle collider vtable.
 NiPSysSphericalCollider *
-InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float bounce,
-                            bool spawn, bool die, NiPSysSpawnModifier *modifier,
-                            NiAVObject *object, float radius) {
-  NiPSysCollider_ctor(sphere, bounce, spawn, die, modifier);
+InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float fBounce,
+                            bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier *pkSpawnModifier,
+                            NiAVObject *pkColliderObj, float fRadius) {
+  NiPSysCollider_ctor(sphere, fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier);
   sphere->methods = NiPSysSphericalCollider_vftable;
-  sphere->colliderObject = object;
+  sphere->colliderObject = pkColliderObj;
   sphere->radius = 1.0f;
   sphere->radiusSquared = 0.0f;
   sphere->worldRadius = 1.0f;
   sphere->center = NiPoint3_ZERO;
   sphere->previous.m_fScale = 1.0f;
   sphere->current.m_fScale = 1.0f;
-  if (radius >= 0.0f)
-    sphere->radius = radius;
+  if (fRadius >= 0.0f)
+    sphere->radius = fRadius;
   NiPoint3 invalid = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
   sphere->previous.m_Translate = sphere->current.m_Translate = invalid;
   sphere->previous.m_Rotate = sphere->current.m_Rotate = NiMatrix3_ZERO;
@@ -625,15 +625,15 @@ struct NiPSysSphericalCollider {
     NiObject* m_pkColliderObj;   // +0x40
 };
 
-void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloningProcess& cloning)
+void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloningProcess& kCloning)
 {
-    NiPSysCollider_ProcessClone((NiObject*)self, &cloning);
+    NiPSysCollider_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysSphericalCollider* dest = (NiPSysSphericalCollider*)clone;
     if (self->m_pkColliderObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
         dest->m_pkColliderObj = cloned ? fieldClone : self->m_pkColliderObj;
     }
 }

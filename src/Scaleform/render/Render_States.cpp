@@ -16,15 +16,15 @@ struct FilterState {
     void* pData;
 };
 
-extern "C" FilterState* Scaleform_Render_FilterState_ctor(FilterState* self, void* arg)
+extern "C" FilterState* Scaleform_Render_FilterState_ctor(FilterState* self, void* filters)
 {
     self->pInterface = &Scaleform_Render_FilterState_InterfaceImpl;
-    self->pData = arg;
+    self->pData = filters;
     void** vtbl = reinterpret_cast<void**>(Scaleform_Render_FilterState_InterfaceImpl);
     typedef void (*VFunc)(void*, void*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtbl[1]);
-    func(&Scaleform_Render_FilterState_InterfaceImpl, arg, nullptr);
-    Scaleform_Render_FilterSet_Freeze(arg);
+    func(&Scaleform_Render_FilterState_InterfaceImpl, filters, nullptr);
+    Scaleform_Render_FilterSet_Freeze(filters);
     return self;
 }
 }   // namespace ns_Scaleform_Render_FilterState_ctor
@@ -294,12 +294,12 @@ struct Object
 
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(Object* object);
 
-void Scaleform_Render_MaskNodeState_Interface_Release(void* owner, Object* object, uint32_t flag)
+void Scaleform_Render_MaskNodeState_Interface_Release(void* owner, Object* data, uint32_t b)
 {
-    if (flag != 1)
+    if (b != 1)
     {
-        if (--object->refCount == 0)
-            Scaleform_Render_ContextImpl_Entry_destroyHelper(object);
+        if (--data->refCount == 0)
+            Scaleform_Render_ContextImpl_Entry_destroyHelper(data);
     }
 }
 }   // namespace ns_Scaleform_Render_MaskNodeState_Interface_Release
@@ -308,15 +308,15 @@ void Scaleform_Render_MaskNodeState_Interface_Release(void* owner, Object* objec
 namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_Release {
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(void *object);
 
-void Scaleform_Render_OrigScale9ParentState_Interface_Release(void *, void *object, int flag) {
-  if (flag == 1) {
+void Scaleform_Render_OrigScale9ParentState_Interface_Release(void *, void *data, int b) {
+  if (b == 1) {
     return;
   }
   uint64_t *count =
-      reinterpret_cast<uint64_t *>(static_cast<char *>(object) + 8);
+      reinterpret_cast<uint64_t *>(static_cast<char *>(data) + 8);
   --*count;
   if (*count == 0) {
-    Scaleform_Render_ContextImpl_Entry_destroyHelper(object);
+    Scaleform_Render_ContextImpl_Entry_destroyHelper(data);
   }
 }
 }   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_Release

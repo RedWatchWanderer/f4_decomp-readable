@@ -262,9 +262,9 @@ struct hkaMirroredSkeleton
 
 void hkString_memCpy(void* target, int index, int count);
 
-void hkaMirroredSkeleton::setPartitionPairMap(int index, int count)
+void hkaMirroredSkeleton::setPartitionPairMap(int partitionPairMap, int numPartitionPairMap)
 {
-    return hkString_memCpy(m_partitionPairMap, index, count + count);
+    return hkString_memCpy(m_partitionPairMap, partitionPairMap, numPartitionPairMap + numPartitionPairMap);
 }
 }   // namespace ns_hkaMirroredSkeleton_setPartitionPairMap
 
@@ -294,9 +294,9 @@ struct hkaMirroredSkeleton
 
 void hkString_memCpy(void* ptr, int index, int count);
 
-void hkaMirroredSkeleton::setBonePairMap(int index, int count)
+void hkaMirroredSkeleton::setBonePairMap(int bonePairMap, int numBonePairMap)
 {
-    hkString_memCpy(m_bonePairMap, index, count + count);
+    hkString_memCpy(m_bonePairMap, bonePairMap, numBonePairMap + numBonePairMap);
 }
 }   // namespace ns_hkaMirroredSkeleton_setBonePairMap
 
@@ -333,10 +333,10 @@ struct hkaMirroredSkeleton
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void hkaMirroredSkeleton::setAnnotationNamePair(void* apArg2, void* apArg3)
+void hkaMirroredSkeleton::setAnnotationNamePair(void* namei, void* namej)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m40, apArg2, apArg3);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m40, apArg3, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m40, namei, namej);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m40, namej, namei);
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationNamePair
 
@@ -374,12 +374,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141987780
-const char* hkaMirroredSkeleton::getAnnotationNamePair(const char* name) const
+const char* hkaMirroredSkeleton::getAnnotationNamePair(const char* text) const
 {
     hkUlong pairedName;
-    if (m_annotationPairMap.get(reinterpret_cast<hkUlong>(name), &pairedName) == HK_SUCCESS)
+    if (m_annotationPairMap.get(reinterpret_cast<hkUlong>(text), &pairedName) == HK_SUCCESS)
         return reinterpret_cast<const char*>(pairedName);
-    return name;
+    return text;
 }
 }   // namespace ns_hkaMirroredSkeleton_getAnnotationNamePair
 
@@ -952,10 +952,10 @@ struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 4);
+    if ((capacityAndFlags & 0x3fffffff) < n)
+        return hkArrayUtil::_reserve(alloc, this, n, 4);
     return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_unsigned_int_reserveExactly

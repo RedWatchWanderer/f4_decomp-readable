@@ -208,11 +208,11 @@ struct BGSPackageDataList {
 
     uint8_t BGSPackageDataList_GetUIDForData(uint64_t key);
 };
-uint8_t BGSPackageDataList::BGSPackageDataList_GetUIDForData(uint64_t key) {
+uint8_t BGSPackageDataList::BGSPackageDataList_GetUIDForData(uint64_t apData) {
     uint32_t n = size;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < n; ++i) {
-        if (keys[i] == key) {
+        if (keys[i] == apData) {
             found = i;
             i = n;
         }
@@ -394,15 +394,15 @@ struct BGSPackageDataList
     void RemapInterruptData(unsigned int a, unsigned int b, const unsigned int* value);
 };
 
-void BGSPackageDataList::RemapInterruptData(unsigned int a, unsigned int b, const unsigned int* value)
+void BGSPackageDataList::RemapInterruptData(unsigned int aeTargetData, unsigned int aeLocationData, const unsigned int* ahRef)
 {
     for (unsigned int index = 0; index < uiDataSize; ++index)
     {
         IPackageData* element = items[index];
         if (element != 0)
         {
-            unsigned int argument = *value;
-            element->Notify(a, b, &argument);
+            unsigned int argument = *ahRef;
+            element->Notify(aeTargetData, aeLocationData, &argument);
         }
     }
 }
@@ -765,25 +765,25 @@ inline FactoryEntry* FactoryFind(FactoryRegistry* registry, const LoadedObjectNa
 // src: reasoned name (loads an owner's objects; the real name is not known yet).
 // Reads the object count, then for each a type byte and a factory name: makes the object with that factory, loads
 // it, and either replaces the owner's object of the same type (deleting the old one) or adds it.
-void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* stream)
+void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (count) {
         size_t remaining = count;
         do {
-            LoadedObjectName name;
-            BSFixedString_ctor(&name);
-            uint8_t type;
-            BGSLoadGameBuffer_LoadDataEndian(stream, &type, 1, 1);
-            BGSLoadGameBuffer_LoadStringA_BSFixedString(stream, &name);
+            LoadedObjectName string;
+            BSFixedString_ctor(&string);
+            uint8_t uid;
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uid, 1, 1);
+            BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
             IPackageData* object = NULL;
-            FactoryEntry* entry = FactoryFind(BSTSingletonImplicit_QInstance_IPackageData(), name);
+            FactoryEntry* entry = FactoryFind(BSTSingletonImplicit_QInstance_IPackageData(), string);
             if (entry && entry->factory) {
                 object = entry->factory->Create();
             }
-            object->Load(stream);
+            object->Load(apLoadGameBuffer);
             bool replaced = false;
-            const uint8_t objectType = type;
+            const uint8_t objectType = uid;
             for (uint32_t i = 0; i < this->count; ++i) {
                 if (types[i] == objectType) {
                     if (objects[i]) {
@@ -795,9 +795,9 @@ void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* stream)
                 }
             }
             if (!replaced) {
-                BGSPackageDataList_Add(this, object, type);
+                BGSPackageDataList_Add(this, object, uid);
             }
-            BSFixedString_dtor(&name);
+            BSFixedString_dtor(&string);
         } while (--remaining);
     }
 }
@@ -1217,15 +1217,15 @@ struct BGSPackageDataNameMap
 uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2(EntryArray<Entry>* list);
 
 // Finds (or adds) the entry for key and assigns its name.
-BSFixedString& BGSPackageDataNameMap::BGSPackageDataNameMap_SetName(uint8_t key, const char* name)
+BSFixedString& BGSPackageDataNameMap::BGSPackageDataNameMap_SetName(uint8_t aucUID, const char* acName)
 {
-    uint32_t index = entries.Find(key);
+    uint32_t index = entries.Find(aucUID);
     if (index == 0xffffffff)
     {
         index = BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2(&entries);
-        entries[index].key = key;
+        entries[index].key = aucUID;
     }
-    return entries[index].name = name;
+    return entries[index].name = acName;
 }
 }   // namespace ns_BGSPackageDataNameMap_SetName
 
@@ -1386,7 +1386,7 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_IPackageData(EntryCallback callback, bool release)
+void ScatterTable::BSTScatterTableBase_KillTable_IPackageData(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries)
     {
@@ -1396,13 +1396,13 @@ void ScatterTable::BSTScatterTableBase_KillTable_IPackageData(EntryCallback call
         {
             if (entry->next)
             {
-                callback(&entry->pair.key, &entry->pair.value);
+                aFunctor(&entry->pair.key, &entry->pair.value);
                 entry->next = 0;
                 entry->pair.~Pair();
             }
             ++entry;
         }
-        if (release)
+        if (abFreeMemory)
         {
             capacity = 0;
             entries = 0;
@@ -1435,14 +1435,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-IPackageDataPtrScrapArray* IPackageDataPtrScrapArray::BSScrapArray(uint32_t count)
+IPackageDataPtrScrapArray* IPackageDataPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(IPackageData*));
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(IPackageData*));
     return this;
 }
 }   // namespace ns_BSScrapArray_IPackageData_ctor
@@ -1465,14 +1465,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-IPackageDataPtrScrapBSTArray* IPackageDataPtrScrapBSTArray::BSTArray(uint32_t count)
+IPackageDataPtrScrapBSTArray* IPackageDataPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(IPackageData*));
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(IPackageData*));
     return this;
 }
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_ctor
@@ -1695,14 +1695,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_IPackageData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_IPackageData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -1736,7 +1736,7 @@ struct Obj {
     uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const NameMapData* src);
 };
 
-uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const NameMapData* src) {
+uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const NameMapData* aValue) {
     uint32_t idx;
     {
         Functor f(this);
@@ -1745,9 +1745,9 @@ uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_A
     if (idx != 0xFFFFFFFF) {
         NameMapData* dst = reinterpret_cast<NameMapData*>(reinterpret_cast<char*>(m_o0) + (static_cast<uint64_t>(idx) << 4));
         if (dst) {
-            BSFixedString_ctor_2(dst, src);
-            dst->m_o8 = src->m_o8;
-            dst->m_o9 = src->m_o9;
+            BSFixedString_ctor_2(dst, aValue);
+            dst->m_o8 = aValue->m_o8;
+            dst->m_o9 = aValue->m_o9;
         }
     }
     return idx;
@@ -1857,10 +1857,10 @@ public:
     void BSTArray_IPackageData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_IPackageData_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_IPackageData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1882,7 +1882,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -1894,7 +1894,7 @@ void BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear(Arr*
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -1969,10 +1969,10 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_DestructItems_BGSPackageDataNameMap(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BGSPackageDataNameMap(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor(entry);
         ++entry;
@@ -2062,9 +2062,9 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& key, uint64_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& aKey, uint64_t& aValue) const
 {
-    uint32_t hash = HashKey(key);
+    uint32_t hash = HashKey(aKey);
     Entry* result = 0;
     if (entries)
     {
@@ -2073,7 +2073,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& ke
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -2085,7 +2085,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& ke
 
     bool found = result != 0;
     if (found)
-        value = result->value;
+        aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IPackageData
@@ -2128,10 +2128,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -2158,9 +2158,9 @@ struct BGSPackageDataNameMap_NameMapDataArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSPackageDataNameMap_NameMapDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSPackageDataNameMap_NameMapDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BGSPackageDataNameMap::NameMapData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BGSPackageDataNameMap::NameMapData) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap
 
@@ -2295,18 +2295,18 @@ struct StringPairArray
     BSTArrayBase base;
 };
 
-void StringPairArray::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void StringPairArray::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == base.size)
+    if (aiHowMany == base.size)
     {
         clear();
     }
     else
     {
-        StringPair* first = data() + index;
-        DestroyPairs(first, count);
-        base.MoveItems(allocator.data, index, index + count, base.size - index - count, sizeof(StringPair));
-        base.size -= count;
+        StringPair* first = data() + aiIndex;
+        DestroyPairs(first, aiHowMany);
+        base.MoveItems(allocator.data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(StringPair));
+        base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove
@@ -2322,11 +2322,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t count)
+void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap
 

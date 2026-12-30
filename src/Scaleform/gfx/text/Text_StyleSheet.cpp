@@ -112,35 +112,35 @@ struct ParseCallback {
 
 bool Scaleform_GFx_Text_CSSParser_wchar_t_Parse(ParseContext* context, const uint16_t* text, uint32_t length, ParseCallback* callback, void** sink);
 
-bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* owner, const uint16_t* text, uint32_t length)
+bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* owner, const uint16_t* buffer, uint32_t len)
 {
-    ParseContext context;
-    ParseCallback callback;
+    ParseContext parser;
+    ParseCallback handler;
 
-    context.current.id = 11;
-    callback.owner = owner;
-    callback.sink = 0;
-    context.current.text = 0;
-    context.current.value = 0;
-    context.pending.id = 11;
-    callback.extra0 = 0;
-    callback.extra1 = 0;
-    memset(&context.pending.text, 0,
+    parser.current.id = 11;
+    handler.owner = owner;
+    handler.sink = 0;
+    parser.current.text = 0;
+    parser.current.value = 0;
+    parser.pending.id = 11;
+    handler.extra0 = 0;
+    handler.extra1 = 0;
+    memset(&parser.pending.text, 0,
         offsetof(ParseContext, items.started) - offsetof(ParseContext, pending.text));
-    context.items.started = false;
-    context.items.closed = false;
-    callback.vtable = &Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_vftable;
+    parser.items.started = false;
+    parser.items.closed = false;
+    handler.vtable = &Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_vftable;
 
-    bool ok = Scaleform_GFx_Text_CSSParser_wchar_t_Parse(&context, text, length, &callback, &callback.sink);
+    bool ok = Scaleform_GFx_Text_CSSParser_wchar_t_Parse(&parser, buffer, len, &handler, &handler.sink);
 
-    callback.vtable = &Scaleform_GFx_Text_CSSHandler_wchar_t_vftable;
-    if (callback.sink) {
+    handler.vtable = &Scaleform_GFx_Text_CSSHandler_wchar_t_vftable;
+    if (handler.sink) {
         VTable* vtable = Scaleform_Memory_pGlobalHeap->vtable;
-        ((void (*)(Allocator*, void*))vtable->entries[12])(Scaleform_Memory_pGlobalHeap, callback.sink);
+        ((void (*)(Allocator*, void*))vtable->entries[12])(Scaleform_Memory_pGlobalHeap, handler.sink);
     }
-    if (context.items.data) {
+    if (parser.items.data) {
         VTable* vtable = Scaleform_Memory_pGlobalHeap->vtable;
-        ((void (*)(Allocator*, void*))vtable->entries[12])(Scaleform_Memory_pGlobalHeap, context.items.data);
+        ((void (*)(Allocator*, void*))vtable->entries[12])(Scaleform_Memory_pGlobalHeap, parser.items.data);
     }
     return ok;
 }
@@ -538,12 +538,12 @@ struct Object
 
 void Scaleform_StringLH_CopyConstructHelper(void*, void*);
 
-Object* Scaleform_HashNode_ctor_StyleKey(Object* apThis, Arg1* apArg1)
+Object* Scaleform_HashNode_ctor_StyleKey(Object* apThis, Arg1* src)
 {
-	apThis->u0 = apArg1->u0;
-	Scaleform_StringLH_CopyConstructHelper(&apThis->k8, &apArg1->k8);
-	apThis->u10 = apArg1->u10;
-	apThis->u18 = apArg1->u18;
+	apThis->u0 = src->u0;
+	Scaleform_StringLH_CopyConstructHelper(&apThis->k8, &src->k8);
+	apThis->u10 = src->u10;
+	apThis->u18 = src->u18;
 	return apThis;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_Text_StyleSheet
@@ -581,13 +581,13 @@ struct Entry
 };
 
 // Builds the entry from its source record and the extra value.
-Entry::Entry(const Parts& parts)
+Entry::Entry(const Parts& src)
 {
-    Source* source = parts.source;
+    Source* source = src.source;
     id = source->id;
     Scaleform_StringLH_CopyConstructHelper(name, source->name);
     data = source->data;
-    extra = *parts.extra;
+    extra = *src.extra;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef
 
@@ -612,13 +612,13 @@ struct Dst {
     uint64_t unk20;
 };
 
-extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_int64(Dst* self, Src* src, uint64_t value)
+extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_int64(Dst* self, Src* key, uint64_t next)
 {
-    self->unk00 = value;
-    self->unk08 = src->unk00;
-    Scaleform_StringLH_CopyConstructHelper(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(src) + 8);
-    self->unk18 = src->unk10;
-    self->unk20 = src->unk18;
+    self->unk00 = next;
+    self->unk08 = key->unk00;
+    Scaleform_StringLH_CopyConstructHelper(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(key) + 8);
+    self->unk18 = key->unk10;
+    self->unk20 = key->unk18;
     return self;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_int64
@@ -672,13 +672,13 @@ struct Dst {
     uint64_t unk20;
 };
 
-extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet(Dst* self, Src* src)
+extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet(Dst* self, Src* e)
 {
-    self->unk00 = src->unk00;
-    self->unk08 = src->unk08;
-    Scaleform_StringLH_CopyConstructHelper(&self->unk10, &src->unk10);
-    self->unk18 = src->unk18;
-    self->unk20 = src->unk20;
+    self->unk00 = e->unk00;
+    self->unk08 = e->unk08;
+    Scaleform_StringLH_CopyConstructHelper(&self->unk10, &e->unk10);
+    self->unk18 = e->unk18;
+    self->unk20 = e->unk20;
     return self;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet
@@ -832,13 +832,13 @@ struct DestObject
 };
 
 // src: reasoned name — copies the fields out of the source pair.
-void Scaleform_HashNode_operator_assign_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef(DestObject* self, SourcePair* pair)
+void Scaleform_HashNode_operator_assign_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef(DestObject* self, SourcePair* src)
 {
-    SourceObject* source = pair->m_pSource;
+    SourceObject* source = src->m_pSource;
     self->m_uField00 = source->m_uField00;
     Scaleform_String_operator_assign_SF_String(&self->m_kField08, &source->m_kField08);
     self->m_pField10 = source->m_pField10;
-    self->m_pField18 = *pair->m_pSecond;
+    self->m_pField18 = *src->m_pSecond;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef
 
@@ -956,9 +956,9 @@ struct CallbackInsertion
 void Scaleform_HashSetBase_add_StyleKey(CallbackTable** table, const void* allocationContext,
     const CallbackInsertion* insertion, size_t hash);
 
-void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, CallbackEntry* entry)
+void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, CallbackEntry* pstyle)
 {
-    CallbackInsertion insertion = { key, &entry };
+    CallbackInsertion insertion = { key, &pstyle };
     Scaleform_HashSetBase_add_StyleKey(&registry->table, &registry->table, &insertion, key->HashValue);
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_AddStyle
@@ -993,9 +993,9 @@ struct TextStyleParserHandlerBase
     StyleManager* table; // 0x00
 };
 
-void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* request, void* extra)
+void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* request, void* pstyle)
 {
-    Arguments arguments = { request, &extra };
+    Arguments arguments = { request, &pstyle };
     void* entries = table->entries;
     Scaleform_HashSetBase_add_StyleKey(entries, entries, &arguments, request->key);
 }
@@ -1025,10 +1025,10 @@ struct Allocator
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Allocates through the global allocator with tag 0x145.
-void* Scaleform_AllocatorBaseLH_325_Alloc(void* a, void* b, void* c, void* d)
+void* Scaleform_AllocatorBaseLH_325_Alloc(void* pheapAddr, void* size, void* c, void* d)
 {
     int tag = 0x145;
-    return Scaleform_Memory_pGlobalHeap->Allocate(a, b, tag);
+    return Scaleform_Memory_pGlobalHeap->Allocate(pheapAddr, size, tag);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_325_Alloc
 
@@ -1047,19 +1047,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_StyleKey(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_StyleKey(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_StyleKey(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_StyleKey(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_StyleKey(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_StyleKey(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_StyleKey(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StyleKey
 
@@ -1450,20 +1450,20 @@ struct Cls {
     uint64_t capacity;
 };
 
-extern "C" void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelectorBlock(Cls* self, Cls* arg)
+extern "C" void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelectorBlock(Cls* self, Cls* pdata)
 {
-    if (arg->count > 0 && (arg->capacity & ~1ULL) > 0) {
-        void* p = arg->ptr;
+    if (pdata->count > 0 && (pdata->capacity & ~1ULL) > 0) {
+        void* p = pdata->ptr;
         if (p != nullptr) {
             void* obj = Scaleform_Memory_pGlobalHeap;
             void** vtbl = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(obj, p);
-            arg->ptr = nullptr;
+            pdata->ptr = nullptr;
         }
-        arg->capacity = 0;
-        arg->count = 0;
+        pdata->capacity = 0;
+        pdata->count = 0;
     } else {
-        arg->count = 0;
+        pdata->count = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelectorBlock
@@ -1907,20 +1907,20 @@ extern ReleaseManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_String_ctor_uint64(CountedObject** result, const char* string, size_t length);
 
-void* Scaleform_GFx_Text_StyleManager_GetStyle_char(StyleManager* subject, int value, const char* string, size_t length)
+void* Scaleform_GFx_Text_StyleManager_GetStyle_char(StyleManager* subject, int type, const char* name, size_t len)
 {
     CountedObject* handle;
 
-    if (length == (size_t)-1) {
-        length = (size_t)-1;
+    if (len == (size_t)-1) {
+        len = (size_t)-1;
         do {
-            ++length;
-        } while (string[length] != 0);
+            ++len;
+        } while (name[len] != 0);
     }
 
-    Scaleform_String_ctor_uint64(&handle, string, length);
+    Scaleform_String_ctor_uint64(&handle, name, len);
 
-    void* result = subject->unk18(value, &handle);
+    void* result = subject->unk18(type, &handle);
 
     CountedObject* counted =
         (CountedObject*)((uintptr_t)handle & ~(uintptr_t)3);
@@ -1964,14 +1964,14 @@ struct StyleManager {
     virtual void* Get(uint32_t id, String* name);
 };
 
-void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint32_t id, const char* str, unsigned __int64 len)
+void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint32_t type, const char* str, unsigned __int64 len)
 {
     if (len == -1)
         len = Scaleform_SFwcslen(str);
     String name;
     Scaleform_String_ctor_SF_String_2(&name);
     Scaleform_String_AppendString_wchar_t(&name, str, len);
-    void* result = self->Get(id, &name);
+    void* result = self->Get(type, &name);
     StrData* d = (StrData*)(name.pData & ~3ull);
     if (_InterlockedDecrement(&d->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(d);
@@ -2085,12 +2085,12 @@ struct StyleManager {
     uint64_t f20;
 };
 
-extern "C" StyleManager* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(StyleManager* self, uint32_t a, void* src)
+extern "C" StyleManager* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(StyleManager* self, uint32_t t, void* val)
 {
     uint8_t* rdi = reinterpret_cast<uint8_t*>(self) + 0x10;
-    *reinterpret_cast<uint32_t*>(rdi) = a;
-    Scaleform_String_operator_assign_SF_String(rdi + 8, src);
-    uint64_t rcx = *reinterpret_cast<uint64_t*>(src);
+    *reinterpret_cast<uint32_t*>(rdi) = t;
+    Scaleform_String_operator_assign_SF_String(rdi + 8, val);
+    uint64_t rcx = *reinterpret_cast<uint64_t*>(val);
     rcx &= 0xFFFFFFFFFFFFFFFCULL;
     uint64_t rdx = *reinterpret_cast<uint64_t*>(rcx);
     rcx += 0xC;
@@ -3088,7 +3088,7 @@ struct CallbackArguments
 
 bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* result, const wchar_t* text, size_t length);
 
-void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(CallbackContext*, const TextFieldList& fields, const CallbackArguments& args)
+void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(CallbackContext*, const TextFieldList& styles, const CallbackArguments& args)
 {
     size_t index = 0;
     const CallbackArgument* values = args.values;
@@ -3104,16 +3104,16 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(Callbac
         float size = 0.0f;
         Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(&size, argument.text, argument.length);
         size_t fieldIndex = 0;
-        if (size != 0.0f && fieldIndex < fields.count)
+        if (size != 0.0f && fieldIndex < styles.count)
         {
             const int16_t fontSize = static_cast<int16_t>(static_cast<int64_t>(size));
 
             do
             {
-                TextFieldFormat& format = fields.fields[fieldIndex]->format;
+                TextFieldFormat& format = styles.fields[fieldIndex]->format;
                 format.presentFields |= 0x20;
                 format.size = fontSize;
-            } while (++fieldIndex < fields.count);
+            } while (++fieldIndex < styles.count);
         }
     }
 }
@@ -3901,12 +3901,12 @@ static inline void Resize(GrowableArray* array, uint64_t newCount)
     array->count = newCount;
 }
 
-void Scaleform_ArrayData_PushBack_Style(GrowableArray* array, void** value)
+void Scaleform_ArrayData_PushBack_Style(GrowableArray* array, void** val)
 {
     Resize(array, array->count + 1);
     void** slot = &array->data[array->count - 1];
     if (slot != 0) {
-        *slot = *value;
+        *slot = *val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Style
@@ -4365,19 +4365,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Style(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Style(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Style(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Style(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Style(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Style(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Style(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -4392,19 +4392,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_CSSToken(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_CSSToken(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_CSSToken(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_CSSToken(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }
@@ -4441,11 +4441,11 @@ struct StyleKey
     void Scaleform_GFx_Text_StyleKey_Set(int32_t t, const String& s);
 };
 
-void StyleKey::Scaleform_GFx_Text_StyleKey_Set(int32_t t, const String& s)
+void StyleKey::Scaleform_GFx_Text_StyleKey_Set(int32_t t, const String& val)
 {
     type = t;
-    Scaleform_String_operator_assign_SF_String(&name, &s);
-    const StringData2* data = (const StringData2*)(s.bits & ~(uintptr_t)3);
+    Scaleform_String_operator_assign_SF_String(&name, &val);
+    const StringData2* data = (const StringData2*)(val.bits & ~(uintptr_t)3);
     int64_t h = Scaleform_String_BernsteinHashFunction(data->chars, data->lengthAndFlags & 0x7fffffffffffffffULL, 0x1505);
     hash = (int64_t)type + h;
 }

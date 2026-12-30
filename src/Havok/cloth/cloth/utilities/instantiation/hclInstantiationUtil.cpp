@@ -229,12 +229,12 @@ void hclInstantiationUtil::instantiateBuffers()
             break;
         }
         default: {
-            char buf[0x200];
-            uint64_t stream[3];
-            hkErrStream_ctor(stream, buf, 0x200);
-            hkOstream_operator_shl_char_2(stream, str_Unknown_buffer_type_Can_t_instantiate_cl);
-            hkError_messageWarning(0xabba38ad, buf, str_Utilities_Instantiation_hclInstantiation, 0x156);
-            hkErrStream_dtor(stream);
+            char assertBuf[0x200];
+            uint64_t ostr[3];
+            hkErrStream_ctor(ostr, assertBuf, 0x200);
+            hkOstream_operator_shl_char_2(ostr, str_Unknown_buffer_type_Can_t_instantiate_cl);
+            hkError_messageWarning(0xabba38ad, assertBuf, str_Utilities_Instantiation_hclInstantiation, 0x156);
+            hkErrStream_dtor(ostr);
             *m_output = 1;
             break;
         }
@@ -274,10 +274,10 @@ struct hclInstantiationUtil
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addDisplayBuffer(unsigned int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addDisplayBuffer(unsigned int bufferIndex, hkReferencedObject* displayBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(index, object);
-    object->removeReference();
+    m_input->target->hclClothInstance_setBuffer(bufferIndex, displayBuffer);
+    displayBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addDisplayBuffer
 
@@ -311,10 +311,10 @@ struct hclInstantiationUtil
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addStaticBuffer(unsigned int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addStaticBuffer(unsigned int bufferIndex, hkReferencedObject* staticBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(index, object);
-    object->removeReference();
+    m_input->target->hclClothInstance_setBuffer(bufferIndex, staticBuffer);
+    staticBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addStaticBuffer
 
@@ -566,87 +566,87 @@ struct hclInstantiationUtil
     int* m_output;        // +0x18
 };
 
-void hclInstantiationUtil_handleBufferInstantiationError(hclInstantiationUtil* self, int index)
+void hclInstantiationUtil_handleBufferInstantiationError(hclInstantiationUtil* self, int bufferIndex)
 {
     hclInstantiationInput* head = self->m_input;
     InputMiddle* middle = (InputMiddle*)head->m_clothInstance;
     InputTail* tail = (InputTail*)middle->next;
-    BufferInfo* info = tail->buffers[index];
+    BufferInfo* info = tail->buffers[bufferIndex];
 
-    char stream[0x20];
-    char message[0x200];
+    char ostr[0x20];
+    char assertBuf[0x200];
 
     switch (info->type)
     {
     case 1:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Particle_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Particle_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba16fa, message, str_Utilities_Instantiation_hclInstantiation, 36);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba16fa, assertBuf, str_Utilities_Instantiation_hclInstantiation, 36);
+        hkErrStream_dtor(ostr);
         break;
     case 2:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Particle_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Particle_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba16fb, message, str_Utilities_Instantiation_hclInstantiation, 41);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba16fb, assertBuf, str_Utilities_Instantiation_hclInstantiation, 41);
+        hkErrStream_dtor(ostr);
         break;
     case 4:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Display_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Display_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba16fc, message, str_Utilities_Instantiation_hclInstantiation, 46);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba16fc, assertBuf, str_Utilities_Instantiation_hclInstantiation, 46);
+        hkErrStream_dtor(ostr);
         break;
     case 5:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Static_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Static_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba16fd, message, str_Utilities_Instantiation_hclInstantiation, 51);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba16fd, assertBuf, str_Utilities_Instantiation_hclInstantiation, 51);
+        hkErrStream_dtor(ostr);
         break;
     case 6:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Scratch_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Scratch_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba16fe, message, str_Utilities_Instantiation_hclInstantiation, 56);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba16fe, assertBuf, str_Utilities_Instantiation_hclInstantiation, 56);
+        hkErrStream_dtor(ostr);
         break;
     case 7:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Shadow_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Shadow_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba16ff, message, str_Utilities_Instantiation_hclInstantiation, 61);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba16ff, assertBuf, str_Utilities_Instantiation_hclInstantiation, 61);
+        hkErrStream_dtor(ostr);
         break;
     case 8:
-        hkErrStream_ctor(stream, message, 0x200);
+        hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(stream, str_Static_shadow_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, str_Static_shadow_buffer);
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
             hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
         }
-        hkError_messageWarning(0xabba1600, message, str_Utilities_Instantiation_hclInstantiation, 66);
-        hkErrStream_dtor(stream);
+        hkError_messageWarning(0xabba1600, assertBuf, str_Utilities_Instantiation_hclInstantiation, 66);
+        hkErrStream_dtor(ostr);
         break;
     default:
         break;
@@ -695,21 +695,21 @@ struct hclInstantiationUtil
 void hclClothInstance_setBuffer(void* data);
 
 // Notifies the context, then drops one reference from an owned object, destroying it on the last one.
-void hclInstantiationUtil::hclInstantiationUtil_addScratchBuffer(void* unused, hclBuffer* object)
+void hclInstantiationUtil::hclInstantiationUtil_addScratchBuffer(void* bufferIndex, hclBuffer* scratchBuffer)
 {
     hclClothInstance_setBuffer(m_input->data);
-    if (object->ownerCount != 0)
+    if (scratchBuffer->ownerCount != 0)
     {
         long oldCounts;
         long newCounts;
         do
         {
-            oldCounts = object->counts;
+            oldCounts = scratchBuffer->counts;
             newCounts = (oldCounts & 0xffff0000) | ((oldCounts - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(&object->counts, newCounts, oldCounts) != oldCounts);
+        } while (_InterlockedCompareExchange(&scratchBuffer->counts, newCounts, oldCounts) != oldCounts);
         if ((uint16_t)newCounts == 0)
         {
-            object->Destroy();
+            scratchBuffer->Destroy();
         }
     }
 }
@@ -836,10 +836,10 @@ struct hclInstantiationUtil
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addShadowBuffer(unsigned int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addShadowBuffer(unsigned int bufferIndex, hkReferencedObject* shadowBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(index, object);
-    object->removeReference();
+    m_input->target->hclClothInstance_setBuffer(bufferIndex, shadowBuffer);
+    shadowBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addShadowBuffer
 
@@ -873,10 +873,10 @@ struct hclInstantiationUtil
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addStaticShadowBuffer(unsigned int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addStaticShadowBuffer(unsigned int bufferIndex, hkReferencedObject* staticShadowBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(index, object);
-    object->removeReference();
+    m_input->target->hclClothInstance_setBuffer(bufferIndex, staticShadowBuffer);
+    staticShadowBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addStaticShadowBuffer
 

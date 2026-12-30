@@ -212,10 +212,10 @@ void HUDDirectionalHitIndicatorDataModel::UpdateHUDModel() {
     MemoryContextScope kMemScope(0x42);
 
     if (bEnabled && (kEventSource.QHasValueLocked() || !kPendingHits.empty())) {
-        const float fHVal = pPlayer->fHeading;
-        const float& fPlayerHeading = fHVal;
+        const float playerTheta = pPlayer->fHeading;
+        const float& fPlayerHeading = playerTheta;
         const NiPoint3& rPlayerPos = pPlayer->GetLocationOnActor();
-        BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> kNewData;
+        BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> newData;
 
         if (kEventSource.QHasValue() && kEventSource.kValue.kData.size) {
             BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::iterator it(static_cast<HUDDirectionalHitIndicatorData*>(kEventSource.kValue.kData.data));
@@ -238,34 +238,34 @@ void HUDDirectionalHitIndicatorDataModel::UpdateHUDModel() {
                 if (appTimer_uiLastTime - it->uiTimestamp >= uDirectionalHitIndicatorLifespan_uValue_str)
                     continue;
 
-                NiPointer<Actor> spActor;
-                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(it->hActor, spActor);
-                if (!spActor)
+                NiPointer<Actor> spactor;
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(it->hActor, spactor);
+                if (!spactor)
                     continue;
                 {
                     ActorHandle hActor = it->hActor;
                     const ActorHandle& rH = hActor;
-                    HUDDirectionalHitIndicatorData kEntry;
-                    kEntry.uiTimestamp = it->uiTimestamp;
-                    const float fAge = static_cast<float>(appTimer_uiLastTime - kEntry.uiTimestamp) / static_cast<float>(uDirectionalHitIndicatorLifespan_uValue_str);
+                    HUDDirectionalHitIndicatorData newHit;
+                    newHit.uiTimestamp = it->uiTimestamp;
+                    const float fAge = static_cast<float>(appTimer_uiLastTime - newHit.uiTimestamp) / static_cast<float>(uDirectionalHitIndicatorLifespan_uValue_str);
                     if (fAge < 0.5f) {
-                        kEntry.fAlpha = 100.0f;
+                        newHit.fAlpha = 100.0f;
                     } else {
                         const float fT = fAge - 0.5f;
-                        kEntry.fAlpha = (1.0f - fT * fT * 4.0f) * 100.0f;
+                        newHit.fAlpha = (1.0f - fT * fT * 4.0f) * 100.0f;
                     }
-                    const NiPoint3& rActorPos = spActor->GetLocationOnActor();
+                    const NiPoint3& rActorPos = spactor->GetLocationOnActor();
                     const float fDx = rActorPos.x - rPlayerPos.x;
                     const float fDy = rActorPos.y - rPlayerPos.y;
                     const float fDz = rActorPos.z - rPlayerPos.z;
                     if (fDx * fDx + fDy * fDy + fDz * fDz == 0.0f) {
-                        kEntry.fAngle = 0.0f;
+                        newHit.fAngle = 0.0f;
                     } else {
-                        kEntry.fAngle = -atan2f(fDy, fDx) - fPlayerHeading;
+                        newHit.fAngle = -atan2f(fDy, fDx) - fPlayerHeading;
                     }
-                    kEntry.hActor = rH;
-                    kEntry.bNew = false;
-                    kNewData.push_back(kEntry);
+                    newHit.hActor = rH;
+                    newHit.bNew = false;
+                    newData.push_back(newHit);
                 }
             }
         }
@@ -274,38 +274,38 @@ void HUDDirectionalHitIndicatorDataModel::UpdateHUDModel() {
         BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pend2 = kPendingHits.end();
         for (; pit != pend2; ++pit) {
             const BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator& rPit = pit;
-            NiPointer<Actor> spActor;
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(rPit->hActor, spActor);
-            if (!spActor)
+            NiPointer<Actor> spactor;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(rPit->hActor, spactor);
+            if (!spactor)
                 continue;
             {
                     ActorHandle hActor = rPit->hActor;
                     const ActorHandle& rH = hActor;
-                    HUDDirectionalHitIndicatorData kEntry;
-                    kEntry.uiTimestamp = rPit->uiTimestamp;
-                    const float fAge = static_cast<float>(appTimer_uiLastTime - kEntry.uiTimestamp) / static_cast<float>(uDirectionalHitIndicatorLifespan_uValue_str);
+                    HUDDirectionalHitIndicatorData newHit;
+                    newHit.uiTimestamp = rPit->uiTimestamp;
+                    const float fAge = static_cast<float>(appTimer_uiLastTime - newHit.uiTimestamp) / static_cast<float>(uDirectionalHitIndicatorLifespan_uValue_str);
                     if (fAge < 0.5f) {
-                        kEntry.fAlpha = 100.0f;
+                        newHit.fAlpha = 100.0f;
                     } else {
                         const float fT = fAge - 0.5f;
-                        kEntry.fAlpha = (1.0f - fT * fT * 4.0f) * 100.0f;
+                        newHit.fAlpha = (1.0f - fT * fT * 4.0f) * 100.0f;
                     }
-                    const NiPoint3& rActorPos = spActor->GetLocationOnActor();
+                    const NiPoint3& rActorPos = spactor->GetLocationOnActor();
                     const float fDx = rActorPos.x - rPlayerPos.x;
                     const float fDy = rActorPos.y - rPlayerPos.y;
                     const float fDz = rActorPos.z - rPlayerPos.z;
                     if (fDx * fDx + fDy * fDy + fDz * fDz == 0.0f) {
-                        kEntry.fAngle = 0.0f;
+                        newHit.fAngle = 0.0f;
                     } else {
-                        kEntry.fAngle = -atan2f(fDy, fDx) - fPlayerHeading;
+                        newHit.fAngle = -atan2f(fDy, fDx) - fPlayerHeading;
                     }
-                    kEntry.hActor = rH;
-                    kEntry.bNew = true;
-                    kNewData.push_back(kEntry);
+                    newHit.hActor = rH;
+                    newHit.bNew = true;
+                    newData.push_back(newHit);
             }
         }
 
-        kEventSource.SetValue(kNewData);
+        kEventSource.SetValue(newData);
     } else {
         kEventSource.ClearValue();
     }

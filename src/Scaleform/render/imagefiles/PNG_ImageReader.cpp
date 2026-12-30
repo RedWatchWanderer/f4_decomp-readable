@@ -108,9 +108,9 @@ struct PNGFileImageSource
 extern char Scaleform_Render_PNG_PNGFileImageSource_vftable[];
 void Scaleform_Render_FileImageSource_ctor(PNGFileImageSource*, unsigned __int64, unsigned __int64, unsigned int);
 
-PNGFileImageSource* Scaleform_Render_PNG_PNGFileImageSource_ctor(PNGFileImageSource* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+PNGFileImageSource* Scaleform_Render_PNG_PNGFileImageSource_ctor(PNGFileImageSource* apThis, unsigned __int64 file, unsigned __int64 format)
 {
-	Scaleform_Render_FileImageSource_ctor(apThis, auiArg1, auiArg2, 0);
+	Scaleform_Render_FileImageSource_ctor(apThis, file, format, 0);
 	apThis->p0 = Scaleform_Render_PNG_PNGFileImageSource_vftable;
 	apThis->SourceFormat = 0;
 	apThis->pOriginalInput = 0;
@@ -506,12 +506,12 @@ struct FileReader {
     void* Scaleform_Render_PNG_FileReader_CreateInput(File* arg2);
 };
 
-void* FileReader::Scaleform_Render_PNG_FileReader_CreateInput(File* self) {
-    if (!self) return nullptr;
-    if (!self->vf02()) return nullptr;
+void* FileReader::Scaleform_Render_PNG_FileReader_CreateInput(File* pin) {
+    if (!pin) return nullptr;
+    if (!pin->vf02()) return nullptr;
     void* ptr = Scaleform_Memory_pGlobalHeap->Allocate(0x1a8, 0);
     if (!ptr) return nullptr;
-    void* result = Scaleform_Render_PNG_LibPNGInput_ctor(ptr, self);
+    void* result = Scaleform_Render_PNG_LibPNGInput_ctor(ptr, pin);
     if (!result) return nullptr;
     if (*(uint8_t*)((char*)result + 0x1a0) != 0) return result;
     ((ResultVft*)result)->vf00(1);
@@ -542,12 +542,12 @@ public:
 	virtual unsigned char V3(unsigned int, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
-unsigned char Scaleform_Render_PNG_PNGFileImageSource_Decode(PNGFileImageSource* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned char Scaleform_Render_PNG_PNGFileImageSource_Decode(PNGFileImageSource* apThis, unsigned __int64 pdest, unsigned __int64 copyScanline, unsigned __int64 arg)
 {
 	Input* p402 = apThis->pOriginalInput;
 	if (p402)
 	{
-	unsigned char r0 = p402->V3(apThis->Format, auiArg1, auiArg2, auiArg3);
+	unsigned char r0 = p402->V3(apThis->Format, pdest, copyScanline, arg);
 	return (unsigned char)r0;
 	}
 	return 0;
@@ -618,9 +618,9 @@ int PngContext::Scaleform_Render_PNG_GFxPngReadInfo()
     if (colorType == 0 || colorType == 4)
         png_set_gray_to_rgb(png_ptr);
 
-    double fileGamma;
-    if (png_get_gAMA(png_ptr, info_ptr, &fileGamma))
-        png_set_gamma(png_ptr, 2.2, fileGamma);
+    double dGamma;
+    if (png_get_gAMA(png_ptr, info_ptr, &dGamma))
+        png_set_gamma(png_ptr, 2.2, dGamma);
 
     png_read_update_info(png_ptr, info_ptr);
     png_get_IHDR(png_ptr, info_ptr, &width, &height, &bitDepth, &colorType, &interlaceType, 0, 0);
@@ -725,17 +725,17 @@ extern __int64 Scaleform_Memory_pGlobalHeap;
 unsigned char Scaleform_Render_PNG_PNGFileImageSource_ReadHeader(__int64);
 void Scaleform_Render_FileImageSource_ctor(__int64, __int64, int, int);
 
-__int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 obj, __int64 obj2)
+__int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 file, __int64 args)
 {
     __int64 ptr;
     __int64 result;
     __int64 value;
-    if (obj != 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)obj + 0x10))(obj) != 0) {
+    if (file != 0) {
+        if (((Callback)*(__int64*)((char*)*(__int64*)file + 0x10))(file) != 0) {
             ptr = ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0A((int)(unsigned int)(0 + 72), 0);
             result = ptr;
             if (ptr != 0) {
-                Scaleform_Render_FileImageSource_ctor(ptr, obj, (unsigned int)*(int*)(obj2 + 0x20), 0);
+                Scaleform_Render_FileImageSource_ctor(ptr, file, (unsigned int)*(int*)(args + 0x20), 0);
                 value = result;
                 *(int*)(result + 0x38) = 0;
                 *(__int64*)(result + 0x40) = 0;
@@ -764,9 +764,9 @@ struct LibPNGInput
 
 void png_read_row(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int Scaleform_Render_PNG_LibPNGInput_ReadScanline(LibPNGInput* apThis, unsigned __int64 auiArg1)
+unsigned int Scaleform_Render_PNG_LibPNGInput_ReadScanline(LibPNGInput* apThis, unsigned __int64 prgbData)
 {
-	png_read_row(apThis->Context_png_ptr, auiArg1, 0);
+	png_read_row(apThis->Context_png_ptr, prgbData, 0);
 	return 1;
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadScanline
@@ -862,7 +862,7 @@ void strncpy_s_2(char* dest, size_t size, const char* src, size_t count);
 ErrorReport* png_get_error_ptr();
 void png_longjmp(void* context, int code);
 
-void Scaleform_Render_PNG_png_error_handler(void* context, const char* msg)
+void Scaleform_Render_PNG_png_error_handler(void* png_ptr, const char* msg)
 {
     size_t length = strlen(msg);
 
@@ -875,7 +875,7 @@ void Scaleform_Render_PNG_png_error_handler(void* context, const char* msg)
         report->message[99] = 0;
     }
 
-    png_longjmp(context, 1);
+    png_longjmp(png_ptr, 1);
     __debugbreak();
     __assume(0);
 }
@@ -903,10 +903,10 @@ DataStream* png_get_io_ptr(StreamReader* reader);
 __declspec(noreturn) void png_error(StreamReader* reader, const char* message);
 
 // Reads exactly size bytes or fails.
-void Scaleform_Render_PNG_png_read_data(StreamReader* reader, void* buffer, size_t size) {
-    int32_t read = png_get_io_ptr(reader)->Read(buffer, static_cast<uint32_t>(size));
-    if (read < 0 || static_cast<size_t>(read) != size) {
-        png_error(reader, "Read Error.");
+void Scaleform_Render_PNG_png_read_data(StreamReader* png_ptr, void* data, size_t length) {
+    int32_t read = png_get_io_ptr(png_ptr)->Read(data, static_cast<uint32_t>(length));
+    if (read < 0 || static_cast<size_t>(read) != length) {
+        png_error(png_ptr, "Read Error.");
     }
 }
 }   // namespace ns_Scaleform_Render_PNG_png_read_data
@@ -920,13 +920,13 @@ void* png_get_io_ptr(void* self);
 __declspec(noreturn) void png_error(void* self, const char* message);
 
 // Scaleform::Render::PNG::png_write_data
-void Scaleform_Render_PNG_png_write_data(void* self, const void* data, size_t length)
+void Scaleform_Render_PNG_png_write_data(void* png_ptr, const void* data, size_t length)
 {
-    void* stream = png_get_io_ptr(self);
+    void* stream = png_get_io_ptr(png_ptr);
     void** vtbl = *(void***)stream;
     int written = ((int (*)(void*, const void*, int))vtbl[9])(stream, data, (int)length);
     if (written < 0 || (size_t)(long long)written != length) {
-        png_error(self, str_Write_Error);
+        png_error(png_ptr, str_Write_Error);
     }
 }
 }   // namespace ns_Scaleform_Render_PNG_png_write_data

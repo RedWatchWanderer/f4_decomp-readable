@@ -71,15 +71,15 @@ struct NiInterpolator {
     void GetActiveTimeRange(float* minValue, float* maxValue, bool clamp);
 };
 
-void NiInterpolator::GetActiveTimeRange(float* minValue, float* maxValue, bool clamp)
+void NiInterpolator::GetActiveTimeRange(float* arBeginTime, float* arEndTime, bool aZeroRangeOnError)
 {
     GetActiveTimeRangeImpl();
-    if (clamp)
+    if (aZeroRangeOnError)
     {
-        if (*minValue < 0.0f || *minValue > *maxValue)
+        if (*arBeginTime < 0.0f || *arBeginTime > *arEndTime)
         {
-            *minValue = 0.0f;
-            *maxValue = 0.0f;
+            *arBeginTime = 0.0f;
+            *arEndTime = 0.0f;
         }
     }
 }

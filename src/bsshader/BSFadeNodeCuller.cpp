@@ -12,8 +12,8 @@ struct BSFadeNodeCuller {
     void* m_pkCamera;
 };
 
-void BSFadeNodeCuller_Process(BSFadeNodeCuller* self, void* value) {
-    self->m_pkCamera = value;
+void BSFadeNodeCuller_Process(BSFadeNodeCuller* self, void* apCamera) {
+    self->m_pkCamera = apCamera;
 }
 
 // @f4 0x142b4e210

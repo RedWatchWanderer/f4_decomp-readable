@@ -15,7 +15,7 @@ public:
     virtual ~hclStandardLinkConstraintSetMx();
 };
 
-void finishLoadedObjecthclStandardLinkConstraintSetMx(void* a_object, int a_flag)
+void finishLoadedObjecthclStandardLinkConstraintSetMx(void* p, int finishing)
 {
-    ::new (a_object) hclStandardLinkConstraintSetMx(a_flag);
+    ::new (p) hclStandardLinkConstraintSetMx(finishing);
 }

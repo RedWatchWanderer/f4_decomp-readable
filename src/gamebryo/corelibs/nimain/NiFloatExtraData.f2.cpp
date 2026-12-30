@@ -21,11 +21,11 @@ public:
     float floatData;   // 018
 };
 
-bool NiFloatExtraData::NiFloatExtraData_IsEqual(NiObject* object)
+bool NiFloatExtraData::NiFloatExtraData_IsEqual(NiObject* pObject)
 {
-    if (!object)
+    if (!pObject)
         return false;
-    if (floatData != static_cast<NiFloatExtraData*>(object)->floatData)
+    if (floatData != static_cast<NiFloatExtraData*>(pObject)->floatData)
         return false;
     return true;
 }

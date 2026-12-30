@@ -43,8 +43,8 @@ protected:
 
 // Opens the named file for writing through the file system singleton.
 // src: PC_PDB_2019 0x1417c5660
-hkOArchive::hkOArchive(const char* filename, hkBool byteswap)
-    : m_byteSwap(byteswap)
+hkOArchive::hkOArchive(const char* filename, hkBool bs)
+    : m_byteSwap(bs)
 {
     m_writer = hkSingleton_hkFileSystem_s_instance->openWriter(filename);
 }

@@ -67,23 +67,23 @@ struct LightDesc
     float intensity1;             // 18
 };
 
-void FillLightDesc(const LightSource& light, LightDesc& desc)
+void FillLightDesc(const LightSource& light, LightDesc& arOutFaceTarget)
 {
     switch (light.flags & 0xc) {
     case 0:
-        desc.type = 0;
+        arOutFaceTarget.type = 0;
         break;
     case 4:
-        desc.type = 1;
-        desc.radius = light.position.x;
+        arOutFaceTarget.type = 1;
+        arOutFaceTarget.radius = light.position.x;
         break;
     case 8:
     case 0xc:
-        desc.type = ((light.flags & 0xc) != 8) + 2;
-        desc.position = light.position;
+        arOutFaceTarget.type = ((light.flags & 0xc) != 8) + 2;
+        arOutFaceTarget.position = light.position;
         break;
     }
-    desc.intensity0 = desc.intensity1 = light.intensity;
+    arOutFaceTarget.intensity0 = arOutFaceTarget.intensity1 = light.intensity;
 }
 
 // @f4 0x142503970
@@ -164,13 +164,13 @@ struct BSPathingGoal {
 
 void BSPathingLocation_Read(void* sub);
 
-void BSPathingGoal::Read(BSPathingStreamRead& s) {
+void BSPathingGoal::Read(BSPathingStreamRead& arStream) {
     BSPathingLocation_Read(sub);
-    s.Serialize(&fGoalRadius);
-    s.Serialize(&fZDelta);
-    s.Serialize(&TargetPoint_x);
-    s.Serialize(&TargetPoint_y);
-    s.Serialize(&TargetPoint_z);
-    s.Serialize(&fTargetAngleTolerance);
-    s.Serialize(&fNormalizedSpeedAtGoal);
+    arStream.Serialize(&fGoalRadius);
+    arStream.Serialize(&fZDelta);
+    arStream.Serialize(&TargetPoint_x);
+    arStream.Serialize(&TargetPoint_y);
+    arStream.Serialize(&TargetPoint_z);
+    arStream.Serialize(&fTargetAngleTolerance);
+    arStream.Serialize(&fNormalizedSpeedAtGoal);
 }

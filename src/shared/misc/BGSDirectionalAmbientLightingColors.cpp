@@ -31,9 +31,9 @@ uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
 // @f4 0x14018b4f0
 void TESFile_GetChunkData_uint(void*, void*, int);
 
-void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apArg2)
+void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apFile)
 {
-    TESFile_GetChunkData_uint(apArg2, apArg1, 0x20);
+    TESFile_GetChunkData_uint(apFile, apArg1, 0x20);
 }
 
 // @f4 0x14018b510
@@ -47,12 +47,12 @@ struct BGSDirectionalAmbientLightingColors
 };
 
 // Copies the record.
-void BGSDirectionalAmbientLightingColors::Copy(const BGSDirectionalAmbientLightingColors& source)
+void BGSDirectionalAmbientLightingColors::Copy(const BGSDirectionalAmbientLightingColors& aCopy)
 {
-    first = source.first;
-    second = source.second;
-    third = source.third;
-    value = source.value;
+    first = aCopy.first;
+    second = aCopy.second;
+    third = aCopy.third;
+    value = aCopy.value;
 }
 
 // @f4 0x14018b540

@@ -36,8 +36,8 @@ void bhkPhysicsSystem::CopyMembers(bhkPhysicsSystem* apDest, NiCloningProcess& a
 {
     NiObject_CopyMembers(this, apDest, &arCloning);
 
-    float scale = arCloning.Scale.x;
-    if (scale == real_3f800000 || this->spSystemData.val() == nullptr)
+    float fscale = arCloning.Scale.x;
+    if (fscale == real_3f800000 || this->spSystemData.val() == nullptr)
     {
         apDest->spSystemData = this->spSystemData;
     }
@@ -49,7 +49,7 @@ void bhkPhysicsSystem::CopyMembers(bhkPhysicsSystem* apDest, NiCloningProcess& a
             newData = hknpPhysicsSystemData_ctor_CellHfCollision(newData);
         }
 
-        __m128 scaleVector = _mm_shuffle_ps(_mm_load_ss(&scale), _mm_load_ss(&scale), 0);
+        __m128 scaleVector = _mm_shuffle_ps(_mm_load_ss(&fscale), _mm_load_ss(&fscale), 0);
         newData = ScaleSystem(newData, this->spSystemData.val(), &scaleVector);
         apDest->spSystemData.setAndDontIncrementRefCount(newData);
     }

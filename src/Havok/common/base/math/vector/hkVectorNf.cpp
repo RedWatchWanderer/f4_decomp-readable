@@ -129,10 +129,10 @@ struct hkVectorNf
     void sub(const hkVectorNf& other);
 };
 
-void hkVectorNf::sub(const hkVectorNf& other)
+void hkVectorNf::sub(const hkVectorNf& a)
 {
     hkVector4f* current = values;
-    const hkVector4f* source = other.values;
+    const hkVector4f* source = a.values;
     int32_t total = count + 3;
     hkVector4f* end = current + ((int64_t)total >> 2);
     while (current < end)
@@ -279,15 +279,15 @@ public:
 
 // True when v has the same (non-zero) size and every element lies within epsilon of this one.
 // src: PC_PDB_2019 0x1419b8e80
-hkBool hkVectorNf::equals(const hkVectorNf& v, hkReal epsilon) const
+hkBool hkVectorNf::equals(const hkVectorNf& rhs, hkReal epsilon) const
 {
-    if (m_size <= 0 || m_size != v.m_size)
+    if (m_size <= 0 || m_size != rhs.m_size)
     {
         return false;
     }
     const int numVecs = (m_size + 3) >> 2;
     const hkVector4f* a = m_elements;
-    const hkVector4f* b = v.m_elements;
+    const hkVector4f* b = rhs.m_elements;
     __m128 eps = _mm_load_ss(&epsilon);
     eps = _mm_shuffle_ps(eps, eps, 0);
     for (int i = 0; i < numVecs; i++)
@@ -397,12 +397,12 @@ struct hkVectorNf
 void hkVectorNf_setValues(void*, void*, int);
 void hkVectorNf_setSize(void*, int, int);
 
-void hkVectorNf::set(void* apArg2, int apArg3)
+void hkVectorNf::set(void* v, int size)
 {
-    hkVectorNf_setSize(this, apArg3, apArg3);
-    if (apArg3 > 0)
+    hkVectorNf_setSize(this, size, size);
+    if (size > 0)
     {
-        hkVectorNf_setValues(m_elements, apArg2, apArg3);
+        hkVectorNf_setValues(m_elements, v, size);
     }
 }
 }   // namespace ns_hkVectorNf_set
@@ -556,13 +556,13 @@ struct SourceArray {
 
 void hkVectorNf_setSize(DestArray* dest, int count);
 
-void hkVectorNf_operator_assign(DestArray* dest, SourceArray* source)
+void hkVectorNf_operator_assign(DestArray* dest, SourceArray* rhs)
 {
-    hkVectorNf_setSize(dest, source->count);
+    hkVectorNf_setSize(dest, rhs->count);
 
     __m128* out = dest->data;
-    int count = source->count;
-    __m128* in = source->data;
+    int count = rhs->count;
+    __m128* in = rhs->data;
     __m128* end = out + ((int64_t)(count + 3) >> 2);
 
     while (out != end)
@@ -653,24 +653,24 @@ void hkVectorNf_normalize(uint8_t*, uint8_t*);
 
 void hkVectorNf_calcUnitAxes(uint8_t* a, uint8_t* b, uint8_t* c, uint8_t* e1, uint8_t* e2)
 {
-    uint64_t l28[2];
+    uint64_t t[2];
     uint64_t l18[2];
     uint64_t dot;
     uint32_t t1;
     uint64_t r2;
     hkVectorNf_setSub(e1, b, a);
-    hkVectorNf_normalize(e1, ((uint8_t*)l28));
+    hkVectorNf_normalize(e1, ((uint8_t*)t));
     hkVectorNf_setSub(e2, c, a);
-    *(uint64_t*)(l28) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
+    *(uint64_t*)(t) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)t + 0x8) = (uint64_t)0;
     dot = hkVectorNf_dot(e1, ((uint8_t*)l18), (uint64_t)e2);
-    hkVectorNf_setMul(((uint8_t*)l28), (uint8_t*)dot, e1);
-    hkVectorNf_sub(e2, ((uint8_t*)l28));
+    hkVectorNf_setMul(((uint8_t*)t), (uint8_t*)dot, e1);
+    hkVectorNf_sub(e2, ((uint8_t*)t));
     hkVectorNf_normalize(e2, ((uint8_t*)l18));
-    if (((*(uint32_t*)((uint8_t*)l28 + 0xc) & 0x80000000u) != 0)) {
+    if (((*(uint32_t*)((uint8_t*)t + 0xc) & 0x80000000u) != 0)) {
         t1 = hkMemoryRouter_s_memoryRouter;
         r2 = TlsGetValue(t1);
-        hkMemoryRouter_alignedFree((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58), (uint8_t*)*(uint64_t*)(l28));
+        hkMemoryRouter_alignedFree((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58), (uint8_t*)*(uint64_t*)(t));
     }
 }
 }   // namespace ns_hkVectorNf_calcUnitAxes

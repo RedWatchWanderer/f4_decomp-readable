@@ -47,7 +47,7 @@ struct bhkNPCollisionObject
 };
 
 // src: reasoned name — looks the value up and applies it.
-bool bhkNPCollisionObject::GetAabb(void* argument)
+bool bhkNPCollisionObject::GetAabb(void* arAabbOut)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))
     {
@@ -64,7 +64,7 @@ bool bhkNPCollisionObject::GetAabb(void* argument)
         }
 
         int32_t applied = *result;
-        hknpWorld_getBodyAabb(bhkPhysicsSystem_getWorld(spSystem), applied, argument);
+        hknpWorld_getBodyAabb(bhkPhysicsSystem_getWorld(spSystem), applied, arAabbOut);
         return true;
     }
 
@@ -602,20 +602,20 @@ struct bhkNPCollisionProxyObject {
 };
 
 // bhkNPCollisionProxyObject::bhkNPCollisionProxyObject  // src: PC_PDB_2019 0x141d81c90
-bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObject* self, bhkNPCollisionObject* colObject, const NiTransform& offset)
+bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObject* self, bhkNPCollisionObject* arColObject, const NiTransform& arOffset)
 {
     NiCollisionObject_ctor(self);
     self->m_uFlags = 0;
     self->vftable = bhkNPCollisionProxyObject_vftable;
     // Keep the reference assignment after the vftable store.
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->spCollisionObject = colObject;
-    if (colObject != nullptr)
-        _InterlockedIncrement(&colObject->refCount);
+    self->spCollisionObject = arColObject;
+    if (arColObject != nullptr)
+        _InterlockedIncrement(&arColObject->refCount);
 
     // Three rotation rows, the unit scale, then the translation (including its
     // trailing scale word, which the source copies from the offset transform).
-    const float* src = (const float*)&offset;
+    const float* src = (const float*)&arOffset;
     float* dst = (float*)&self->OffsetTransf;
     _mm_store_ps(dst + 0, _mm_load_ps(src + 0));
     _mm_store_ps(dst + 4, _mm_load_ps(src + 4));
@@ -729,10 +729,10 @@ struct BodyVisitor;
 const hknpBody* bhkNPCollisionObject_GetBody(const bhkNPCollisionObject* handle);
 hknpBody* bhkNPCollisionObject_AccessBody(bhkNPCollisionObject* handle);
 
-uint32_t bhkNPCollisionObject_lambda_d0384080_operator_call(BodyVisitor* visitor, bhkNPCollisionObject* handle)
+uint32_t bhkNPCollisionObject_lambda_d0384080_operator_call(BodyVisitor* visitor, bhkNPCollisionObject* arColObj)
 {
-    if (handle->spSystem && handle->spSystem->spSystemInstance && bhkNPCollisionObject_GetBody(handle))
-        bhkNPCollisionObject_AccessBody(handle)->m_userData = 0;
+    if (arColObj->spSystem && arColObj->spSystem->spSystemInstance && bhkNPCollisionObject_GetBody(arColObj))
+        bhkNPCollisionObject_AccessBody(arColObj)->m_userData = 0;
     return 1;
 }
 }   // namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call

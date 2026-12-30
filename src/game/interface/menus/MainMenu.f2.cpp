@@ -109,12 +109,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1412a1b20
-void MainMenu::HandleEvent(const ButtonEvent* event) {
+void MainMenu::HandleEvent(const ButtonEvent* apEvent) {
     if (BSSystemUtility::QInstance().IsUserEngaged()) {
         if (CanHandleMenuInput()) {
-            return IMenu::HandleEvent(event);
+            return IMenu::HandleEvent(apEvent);
         }
-    } else if (event->IsUp() && allowSkip) {
+    } else if (apEvent->IsUp() && allowSkip) {
         if (!introFinished) {
             pMoviePlayer->Clear();
         } else {
@@ -125,10 +125,10 @@ void MainMenu::HandleEvent(const ButtonEvent* event) {
             RefreshPlatform();
             RefreshUser();
             const BSFixedString& accept = UserEvents::QAccept();
-            if (event->QUserEvent() == accept && engagementPrompt) {
+            if (apEvent->QUserEvent() == accept && engagementPrompt) {
                 acceptEngagement = true;
             }
         }
     }
-    event->SetHandled();
+    apEvent->SetHandled();
 }

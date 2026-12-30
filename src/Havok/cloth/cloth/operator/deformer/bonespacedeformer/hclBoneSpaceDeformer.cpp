@@ -126,25 +126,25 @@ public:
     int m_entries16Cap;
 };
 
-void hclBoneSpaceDeformer::flagTransformsRead(hclTransformSetUsageTracker& tracker, unsigned int transformSetIndex) const {
+void hclBoneSpaceDeformer::flagTransformsRead(hclTransformSetUsageTracker& tracker, unsigned int tsetIndex) const {
     for (int i = 0; i < m_entries4Size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagTransformRead(transformSetIndex, m_entries4Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_entries4Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
     for (int i = 0; i < m_entries5Size; ++i) {
         for (int j = 0; j < 15; ++j) {
-            tracker.flagTransformRead(transformSetIndex, m_entries5Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_entries5Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
     for (int i = 0; i < m_entries8Size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagTransformRead(transformSetIndex, m_entries8Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_entries8Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
     for (int i = 0; i < m_entries16Size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagTransformRead(transformSetIndex, m_entries16Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_entries16Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
 }

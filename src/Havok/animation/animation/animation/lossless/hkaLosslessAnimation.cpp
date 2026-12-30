@@ -842,12 +842,12 @@ public:
     void setType(uint64_t* values, int index, uint8_t shift, LosslessTrackType type);
 };
 
-void hkaLosslessCompressedAnimation::setType(uint64_t* values, int index, uint8_t shift, LosslessTrackType type)
+void hkaLosslessCompressedAnimation::setType(uint64_t* typeAndOffset, int track, uint8_t component, LosslessTrackType type)
 {
-    uint64_t scaledShift = (uint64_t)shift * 16;
+    uint64_t scaledShift = (uint64_t)component * 16;
     uint64_t bits = (uint64_t)type << scaledShift;
     uint64_t mask = ~(3ULL << scaledShift);
-    uint64_t* target = &values[index];
+    uint64_t* target = &typeAndOffset[track];
     *target = (*target & mask) | bits;
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_setType_unsigned_int64

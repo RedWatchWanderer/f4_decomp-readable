@@ -223,12 +223,12 @@ void _printStackTrace(const char* text, void* context);
 // src: PC_PDB_2019 0x14175b3b0
 void _printStackTrace(const char* text, void* context) {
     hkStringBuf& out = *static_cast<hkStringBuf*>(context);
-    hkStringBuf s(text);
-    if (s.indexOf("Cannot find symbol") == -1) {
-        int i = s.lastIndexOf(str_empty_3);
+    hkStringBuf tempBuf(text);
+    if (tempBuf.indexOf("Cannot find symbol") == -1) {
+        int i = tempBuf.lastIndexOf(str_empty_3);
         if (i != -1)
-            s.chompStart(i + 1);
-        out += s.cString();
+            tempBuf.chompStart(i + 1);
+        out += tempBuf.cString();
     }
 }
 }   // namespace ns_printStackTrace

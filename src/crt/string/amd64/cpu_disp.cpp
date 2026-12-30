@@ -11,15 +11,15 @@ extern int favor_2;   // __favor
 // src: PC_PDB_2019 0x14293792c (the CRT's instruction-set detection for its optimised routines)
 extern "C" int __cdecl __isa_available_init()
 {
-    int CPUInfo[4];
+    int CPUID[4];
     int FeatureInformation;
     unsigned int Family;
 
     isa_enabled = 2;
     isa_available = 1;
 
-    __cpuid(CPUInfo, 1);
-    FeatureInformation = CPUInfo[2];
+    __cpuid(CPUID, 1);
+    FeatureInformation = CPUID[2];
     if (FeatureInformation & (1 << 20))
     {
         isa_available = 2;
@@ -31,17 +31,17 @@ extern "C" int __cdecl __isa_available_init()
         }
     }
 
-    __cpuidex(CPUInfo, 7, 0);
-    if (CPUInfo[1] & (1 << 9))
+    __cpuidex(CPUID, 7, 0);
+    if (CPUID[1] & (1 << 9))
     {
         favor_2 |= 2;
     }
 
-    __cpuid(CPUInfo, 0);
-    if (CPUInfo[1] == 0x756e6547 && CPUInfo[3] == 0x49656e69 && CPUInfo[2] == 0x6c65746e)
+    __cpuid(CPUID, 0);
+    if (CPUID[1] == 0x756e6547 && CPUID[3] == 0x49656e69 && CPUID[2] == 0x6c65746e)
     {
-        __cpuid(CPUInfo, 1);
-        Family = CPUInfo[0] & 0x0FFF3FF0;
+        __cpuid(CPUID, 1);
+        Family = CPUID[0] & 0x0FFF3FF0;
         if (Family == 0x106c0 || Family == 0x20660 || Family == 0x20670 ||
             Family == 0x30650 || Family == 0x30660 || Family == 0x30670)
         {

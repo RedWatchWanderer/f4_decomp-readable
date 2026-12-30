@@ -77,19 +77,19 @@ struct hkTransformf
     __declspec(align(16)) float position[4];
 };
 
-void hkFourTransposedPointsf_setTransformedInversePos(hkFourTransposedPointsf* object, hkTransformf* actor, const hkFourTransposedPointsf& target)
+void hkFourTransposedPointsf_setTransformedInversePos(hkFourTransposedPointsf* object, hkTransformf* m, const hkFourTransposedPointsf& v)
 {
-    __m128 origin = *(__m128*)actor->position;
+    __m128 origin = *(__m128*)m->position;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
     __m128 b = _mm_shuffle_ps(origin, origin, 0x55);
     __m128 c = _mm_shuffle_ps(origin, origin, 0xaa);
 
     __declspec(align(16)) float result[3][4];
-    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)target.components, a);
-    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&target.components[4], b);
-    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&target.components[8], c);
+    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)v.components, a);
+    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&v.components[4], b);
+    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&v.components[8], c);
 
-    hkFourTransposedPointsf_setTransformedInverseDir(object, actor, result);
+    hkFourTransposedPointsf_setTransformedInverseDir(object, m, result);
 }
 }   // namespace ns_hkFourTransposedPointsf_setTransformedInversePos
 
@@ -288,19 +288,19 @@ struct Actor
     __declspec(align(16)) float position[4];
 };
 
-void hkFourTransposedPointsf_setTransformedInversePos_2(hkFourTransposedPointsf* object, Actor* actor, const hkFourTransposedPointsf& target)
+void hkFourTransposedPointsf_setTransformedInversePos_2(hkFourTransposedPointsf* object, Actor* m, const hkFourTransposedPointsf& v)
 {
-    __m128 origin = *(__m128*)actor->position;
+    __m128 origin = *(__m128*)m->position;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
     __m128 b = _mm_shuffle_ps(origin, origin, 0x55);
     __m128 c = _mm_shuffle_ps(origin, origin, 0xaa);
 
-    __declspec(align(16)) float result[3][4];
-    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)target.components, a);
-    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&target.components[4], b);
-    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&target.components[8], c);
+    __declspec(align(16)) float tmp[3][4];
+    *(__m128*)tmp[0] = _mm_sub_ps(*(__m128*)v.components, a);
+    *(__m128*)tmp[1] = _mm_sub_ps(*(__m128*)&v.components[4], b);
+    *(__m128*)tmp[2] = _mm_sub_ps(*(__m128*)&v.components[8], c);
 
-    hkFourTransposedPointsf_setTransformedInverseDir(object, actor, result);
+    hkFourTransposedPointsf_setTransformedInverseDir(object, m, tmp);
 }
 }   // namespace ns_hkFourTransposedPointsf_setTransformedInversePos_2
 

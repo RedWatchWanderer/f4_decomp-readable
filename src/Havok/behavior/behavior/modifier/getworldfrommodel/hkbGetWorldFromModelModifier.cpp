@@ -72,11 +72,11 @@ extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbGetWorldFromModelModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbGetWorldFromModelModifier_ctor(hkbGetWorldFromModelModifier* apArg1, Object2* apArg2)
+void* hkbGetWorldFromModelModifier_ctor(hkbGetWorldFromModelModifier* apArg1, Object2* that)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m50 = that->m50;
     apArg1->m0 = hkbGetWorldFromModelModifier_vftable;
     apArg1->m60 = g_vectorfConstants_2_m128_f32_0;
     apArg1->m70 = g_vectorfConstants_32_m128_f32_0;
@@ -141,12 +141,12 @@ private:
 };
 
 // Takes the world and model blocks the pose points at.
-void hkbGetWorldFromModelModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
+void hkbGetWorldFromModelModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     _mm_store_ps(m_world.m_values,
-                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(output.m_pPose) + output.m_pPose->m_blockOffset)));
+                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(inOut.m_pPose) + inOut.m_pPose->m_blockOffset)));
     _mm_store_ps(m_model.m_values,
-                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(output.m_pPose) + output.m_pPose->m_blockOffset + 0x10)));
+                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(inOut.m_pPose) + inOut.m_pPose->m_blockOffset + 0x10)));
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_modify
 
@@ -199,10 +199,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbGetWorldFromModelModifier_operator_new(unsigned long long value)
+void hkbGetWorldFromModelModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_operator_new
 

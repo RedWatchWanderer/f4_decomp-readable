@@ -21,9 +21,9 @@ struct NiPSysPositionModifier
 extern void* NiPSysPositionModifier_vftable[];
 void NiPSysModifier_ctor_BSFixedString(NiPSysPositionModifier*, const BSFixedString&, unsigned int);
 
-NiPSysPositionModifier* NiPSysPositionModifier_ctor_char(NiPSysPositionModifier* apThis, const char* apArg1)
+NiPSysPositionModifier* NiPSysPositionModifier_ctor_char(NiPSysPositionModifier* apThis, const char* pcName)
 {
-	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0x1770);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(pcName), 0x1770);
 	apThis->pVtable = NiPSysPositionModifier_vftable;
 	return apThis;
 }

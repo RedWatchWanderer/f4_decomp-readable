@@ -305,19 +305,19 @@ void hkbGeneratorPartitionInfo_ctor(void*);
 
 int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
-    StackObj20 tmp;
-    hkbGeneratorPartitionInfo_ctor(&tmp);
-    apArg1->m50 = tmp.m0;
-    apArg1->m54 = tmp.m4;
-    apArg1->m58 = tmp.m8;
-    apArg1->m5c = tmp.mc;
-    apArg1->m60 = tmp.m10;
-    apArg1->m64 = tmp.m14;
-    apArg1->m68 = tmp.m18;
-    apArg1->m6c = tmp.m1c;
-    apArg1->m_partitionInfo_m_partitionMask = tmp.m20;
-    apArg1->m74 = tmp.m24;
-    return tmp.m24;
+    StackObj20 partitionInfo;
+    hkbGeneratorPartitionInfo_ctor(&partitionInfo);
+    apArg1->m50 = partitionInfo.m0;
+    apArg1->m54 = partitionInfo.m4;
+    apArg1->m58 = partitionInfo.m8;
+    apArg1->m5c = partitionInfo.mc;
+    apArg1->m60 = partitionInfo.m10;
+    apArg1->m64 = partitionInfo.m14;
+    apArg1->m68 = partitionInfo.m18;
+    apArg1->m6c = partitionInfo.m1c;
+    apArg1->m_partitionInfo_m_partitionMask = partitionInfo.m20;
+    apArg1->m74 = partitionInfo.m24;
+    return partitionInfo.m24;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_computePartitionInfo
 
@@ -344,9 +344,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbHoldFromBlendingTransitionEffect_operator_new(unsigned long long value)
+void hkbHoldFromBlendingTransitionEffect_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_operator_new

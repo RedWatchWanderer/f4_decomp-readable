@@ -15,7 +15,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_Stereo_IsWindowedModeSupported(NV_GPU_TOPOLOGIES* pTopology)
+_NvAPI_Status NvAPI_Stereo_IsWindowedModeSupported(NV_GPU_TOPOLOGIES* bSupported)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -38,7 +38,7 @@ _NvAPI_Status NvAPI_Stereo_IsWindowedModeSupported(NV_GPU_TOPOLOGIES* pTopology)
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x40C8ED5E, &callStart);
-    retCode = cast(pTopology);
+    retCode = cast(bSupported);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x40C8ED5E, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

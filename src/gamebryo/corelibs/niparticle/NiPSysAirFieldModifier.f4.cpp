@@ -71,18 +71,18 @@ static inline float ClampUnit(float value, float upperBound)
 }
 
 // src: PC_PDB_2019 0x141c686a0
-NiPSysAirFieldModifier::NiPSysAirFieldModifier(const char* name, NiAVObject* field, float magnitude, float attenuation,
-                                             bool useMaxDistance, float maxDistance, NiPoint3 direction,
-                                             float airFriction, float inheritedVelocity, bool inheritRotation,
-                                             bool componentOnly, bool enableSpread, float spread)
-    : NiPSysFieldModifier(name, field, magnitude, attenuation, useMaxDistance, maxDistance),
-      m_inheritRotation(inheritRotation), m_componentOnly(componentOnly), m_enableSpread(enableSpread)
+NiPSysAirFieldModifier::NiPSysAirFieldModifier(const char* pcName, NiAVObject* pkFieldObj, float fMagnitude, float fAttenuation,
+                                             bool bUseMaxDistance, float fMaxDistance, NiPoint3 kDirection,
+                                             float fAirFriction, float fInheritVelocity, bool bInheritRotation,
+                                             bool bComponentOnly, bool bEnableSpread, float fSpread)
+    : NiPSysFieldModifier(pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance),
+      m_inheritRotation(bInheritRotation), m_componentOnly(bComponentOnly), m_enableSpread(bEnableSpread)
 {
-    SetDirection(direction);
+    SetDirection(kDirection);
     const float upperBound = real_3f800000;
-    m_airFriction = ClampUnit(airFriction, upperBound);
-    m_inheritedVelocity = ClampUnit(inheritedVelocity, upperBound);
-    m_spread = ClampUnit(spread, upperBound);
+    m_airFriction = ClampUnit(fAirFriction, upperBound);
+    m_inheritedVelocity = ClampUnit(fInheritVelocity, upperBound);
+    m_spread = ClampUnit(fSpread, upperBound);
     m_lastPosition = NiPSysAirFieldModifier_m_ckUninitializePosition;
     m_lastTime = FLT_MAX;
 }

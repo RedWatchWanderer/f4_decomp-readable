@@ -1220,19 +1220,19 @@ public:
     BSPointerHandle<Actor> hActor;   // 10
 };
 
-CombatPositionTracker::CombatPositionTracker(CombatController* apController) : hActor(apController->hActor)
+CombatPositionTracker::CombatPositionTracker(CombatController* apCombatController) : hActor(apCombatController->hActor)
 {
     CombatDelegate<const CombatPathStateChangeEvent> pathDelegate;
     pathDelegate.Ptr.CombatPtr_ctor(this);
     pathDelegate.pFunction = &CombatDelegateUtilities::CombatDelegateFactory1<
         CombatPositionTracker, void, const CombatPathStateChangeEvent&>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>;
-    apController->Register(CombatEventT_CombatPathStateChangeEvent_uiEventID, pathDelegate);
+    apCombatController->Register(CombatEventT_CombatPathStateChangeEvent_uiEventID, pathDelegate);
 
     CombatDelegate<const CombatMovementEvent> movementDelegate;
     movementDelegate.Ptr.CombatPtr_ctor(this);
     movementDelegate.pFunction = &CombatDelegateUtilities::CombatDelegateFactory1<
         CombatPositionTracker, void, const CombatMovementEvent&>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>;
-    apController->Register(CombatEventT_CombatMovementEvent_uiEventID, movementDelegate);
+    apCombatController->Register(CombatEventT_CombatMovementEvent_uiEventID, movementDelegate);
 
     ActorReferenceLock actorLock(hActor);
     BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(actorLock.pActor, actorLock.pActor->location, CombatPositionMap::POSITION_CURRENT);
@@ -1695,15 +1695,15 @@ struct Table
     bool SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPosition& value);
 };
 
-bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPosition& value)
+bool Table::SetAt(Entry* entries, uint32_t auiHashValue, const Key& aKey, const CombatPosition& aValue)
 {
     bool result = false;
     if (entries)
     {
-        Entry* entry = (Entry*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)hash) << 5));
+        Entry* entry = (Entry*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)auiHashValue) << 5));
         if (!entry->next)
         {
-            new (entry) Entry(key, value, sentinel);
+            new (entry) Entry(aKey, aValue, sentinel);
             --freeCount;
             result = true;
         }
@@ -1712,9 +1712,9 @@ bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPos
             Entry* cur = entry;
             do
             {
-                if (cur->key.a == key.a && cur->key.b == key.b)
+                if (cur->key.a == aKey.a && cur->key.b == aKey.b)
                 {
-                    cur->value = value;
+                    cur->value = aValue;
                     result = true;
                     break;
                 }
@@ -1731,7 +1731,7 @@ bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPos
                     Entry* home = (Entry*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)existingHash) << 5));
                     if (entry == home)
                     {
-                        new (freeEntry) Entry(key, value, entry->next);
+                        new (freeEntry) Entry(aKey, aValue, entry->next);
                         entry->next = freeEntry;
                     }
                     else
@@ -1742,7 +1742,7 @@ bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPos
                         }
                         memcpy_s(freeEntry, sizeof(Entry), entry, sizeof(Entry));
                         home->next = freeEntry;
-                        new (entry) Entry(key, value, sentinel);
+                        new (entry) Entry(aKey, aValue, sentinel);
                     }
                     result = true;
                 }

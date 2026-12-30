@@ -546,10 +546,10 @@ public:
 // Handles a message to the movie menu: opening it (input contexts, paused sound and music, the movie's file for the
 // game's language, playback), closing it (the movie stops, everything is restored).
 // src: PC_PDB_2019 0x140ba1410
-UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& message)
+UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result;
-    switch (message.type) {
+    switch (arMessage.type) {
     case kMessage_Show: {
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_PlayBinkMenu);
@@ -599,7 +599,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& message)
         result = kMessageResult_Handled;
         break;
     default:
-        result = IMenu::ProcessMessage(message);
+        result = IMenu::ProcessMessage(arMessage);
         break;
     }
     return result;
@@ -716,12 +716,12 @@ public:
 // Advances the movie menu and keeps the time; once the movie is not playing, or the skip window after a button
 // press has passed, the press is forgotten and the movie no longer offers to confirm a skip.
 // src: PC_PDB_2019 0x140ba16b0
-void PlayBinkMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
+void PlayBinkMenu::AdvanceMovie(float aTimeDelta, unsigned __int64 aTime)
 {
-    IMenu::AdvanceMovie(afTimeDelta, auiTime);
-    LastAdvanceMovieTime = auiTime;
+    IMenu::AdvanceMovie(aTimeDelta, aTime);
+    LastAdvanceMovieTime = aTime;
     MoviePlayer* player = pMoviePlayer;
-    bool windowPassed = auiTime - TimeButtonWasPressed > uPlayBinkMenuSkipWindow.uValue.u;
+    bool windowPassed = aTime - TimeButtonWasPressed > uPlayBinkMenuSkipWindow.uValue.u;
     if (!player->IsPlaying() || (TimeButtonWasPressed && windowPassed)) {
         TimeButtonWasPressed = 0;
         Scaleform::GFx::Value allowConfirm(false);
@@ -770,12 +770,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, UIMessage** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    UIMessage* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    UIMessage* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -922,12 +922,12 @@ public:
 
 // Allocates and constructs a PlayBinkMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<PlayBinkMenu, &g_pPlayBinkMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<PlayBinkMenu, &g_pPlayBinkMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x108);  // sizeof(PlayBinkMenu)
     if (memory) {
-        return static_cast<PlayBinkMenu*>(memory)->PlayBinkMenu_ctor(message);
+        return static_cast<PlayBinkMenu*>(memory)->PlayBinkMenu_ctor(arMessage);
     }
     return 0;
 }

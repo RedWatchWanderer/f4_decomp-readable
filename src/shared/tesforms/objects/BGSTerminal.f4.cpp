@@ -582,7 +582,7 @@ struct LoadTagScope {
 // BGSTerminal::Load. src: PC_PDB_2019 0x140307650
 bool BGSTerminal::BGSTerminal_Load(TESFile* apFile)
 {
-    float colorRemapping;
+    float fval;
     struct __declspec(align(8)) ChunkValue {
         unsigned int value;
     } chunkValue;
@@ -693,9 +693,9 @@ bool BGSTerminal::BGSTerminal_Load(TESFile* apFile)
                 reinterpret_cast<BGSMaterialSwap*>(static_cast<uintptr_t>(chunkValue.value));
             break;
         case 'CDOM': {
-            colorRemapping = 0.0f;
-            apFile->GetChunkData(&colorRemapping, sizeof(colorRemapping));
-            static_cast<BGSModelMaterialSwap*>(this)->fColorRemappingIndex = colorRemapping;
+            fval = 0.0f;
+            apFile->GetChunkData(&fval, sizeof(fval));
+            static_cast<BGSModelMaterialSwap*>(this)->fColorRemappingIndex = fval;
             break;
         }
         case 'CMAD':

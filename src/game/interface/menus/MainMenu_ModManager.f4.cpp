@@ -666,10 +666,10 @@ void ModManager::FinishInitModManager()
     PopulateLibraryPluginList();
     ModManager_bNeedEula = false;
     ModManager_bLoginNeedsLink = true;
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
         BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
         ShowSpinnerText("$Logging you in...");
         BSSystemUtility::QInstance().authenticateCallback = SteamAuthLoginCallback;
@@ -684,8 +684,8 @@ void ModManager::FinishInitModManager()
         ModManager_bLoginNeedsLink = false;
         DoStandardLogin(false);
     }
-    Scaleform::GFx::Value freeSpace(BSGameDataSystemUtility::QInstance().freeSpace * 1024.0);
-    ModManager_ManagerObj.Invoke("SetLibraryFreeSpace", 0, &freeSpace, 1);
+    Scaleform::GFx::Value freeSpaceVal(BSGameDataSystemUtility::QInstance().freeSpace * 1024.0);
+    ModManager_ManagerObj.Invoke("SetLibraryFreeSpace", 0, &freeSpaceVal, 1);
 }
 }   // namespace ns_ModManager_FinishInitModManager
 #pragma pop_macro("SF_INLINE")
@@ -765,13 +765,13 @@ extern Scaleform::GFx::Value ModManager_LoginObj;
 void ModManager_PopulateEULA(void* a_arg);
 extern char str_empty[];
 
-void ModManager_PopulateEmail(const char* a_email)
+void ModManager_PopulateEmail(const char* apString)
 {
     BSStringT text;
     text.data = 0;
     text.size = 0;
     text.capacity = 0;
-    text.Set(a_email, 0);
+    text.Set(apString, 0);
 
     char* old = ModManager_strDefaultEmail.data;
     ModManager_strDefaultEmail.data = text.data;
@@ -784,9 +784,9 @@ void ModManager_PopulateEmail(const char* a_email)
         MemoryManager_Instance_cbuffer.Deallocate(old, false);
     }
 
-    Scaleform::GFx::Value value;
-    UIUtils_CreateManagedString(ModManager_LoginObj.objectInterface->movieRoot, &value, ModManager_strDefaultEmail.data ? ModManager_strDefaultEmail.data : str_empty);
-    ModManager_LoginObj.objectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_LoginObj.value.data, "DefaultEmail", value, ModManager_LoginObj.IsDisplayObject());
+    Scaleform::GFx::Value tempVal;
+    UIUtils_CreateManagedString(ModManager_LoginObj.objectInterface->movieRoot, &tempVal, ModManager_strDefaultEmail.data ? ModManager_strDefaultEmail.data : str_empty);
+    ModManager_LoginObj.objectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_LoginObj.value.data, "DefaultEmail", tempVal, ModManager_LoginObj.IsDisplayObject());
     ModManager_PopulateEULA(0);
 }
 }   // namespace ns_ModManager_PopulateEmail
@@ -869,12 +869,12 @@ namespace Scaleform
 
 extern Scaleform::GFx::Value ModManager_LoginObj;   // the interface object
 
-void ModManager_ShowSpinnerText(const char* text)
+void ModManager_ShowSpinnerText(const char* astrText)
 {
     if (!ModManager_LoginObj.IsUndefined() && !ModManager_LoginObj.IsNull())
     {
-        Scaleform::GFx::Value argument(text);
-        ModManager_LoginObj.Invoke("ShowSpinner", 0, &argument, 1);
+        Scaleform::GFx::Value spinnerTextVal(astrText);
+        ModManager_LoginObj.Invoke("ShowSpinner", 0, &spinnerTextVal, 1);
     }
 }
 }   // namespace ns_ModManager_ShowSpinnerText
@@ -1045,8 +1045,8 @@ void ModManager::DoStandardLogin(bool gotoQuickAccount)
     if (gotoQuickAccount) {
         ModManager_LoginObj.Invoke("ShowNewAccountPage", 0, 0, 0);
     } else {
-        Scaleform::GFx::Value message(sBNetDeveloperUsername_uValue_str);
-        ModManager_LoginObj.Invoke("ShowLoginScreen", 0, &message, 1);
+        Scaleform::GFx::Value usernameVal(sBNetDeveloperUsername_uValue_str);
+        ModManager_LoginObj.Invoke("ShowLoginScreen", 0, &usernameVal, 1);
     }
 }
 }   // namespace ns_ModManager_DoStandardLogin
@@ -1386,8 +1386,8 @@ void ModManager::ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult, ASYNC
     BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(BSPlatform::Logger::kModuleModManager, aType, aResult,
         "ModsMenu.AsyncRequestHandler: Did not handle: %s [ART: %u]", errorText, aType);
     ModManager_ManagerObj.Invoke("BackToLogin", 0, 0, 0);
-    Scaleform::GFx::Value text(errorText);
-    ModManager_LoginObj.Invoke("ShowLoginScreen_AfterFailure", 0, &text, 1);
+    Scaleform::GFx::Value errorString(errorText);
+    ModManager_LoginObj.Invoke("ShowLoginScreen_AfterFailure", 0, &errorString, 1);
     ModManager_ModDataInitState = 0;
     ModManager_DeletingMod = false;
     for (BSTArray<AsyncModRequest*>::iterator it = ModManager_AsyncRequestLog.begin(), end = ModManager_AsyncRequestLog.end(); it != end; ++it) {
@@ -1631,14 +1631,14 @@ namespace ModManager {
 void ModManager::PopulateLibraryPluginList()
 {
     ModManager_LibraryPluginArray.RemoveElements(0);
-    FixedStringBuffer260 folder;
-    FormatFixedString260(&folder, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
+    FixedStringBuffer260 strPath;
+    FormatFixedString260(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
     // Captured by the data folder lambda.  src: reasoned
-    bool dataFlag;
+    bool getFileIndex;
     {
-        _lambda_9a1c741bfada78049310d1077689a9ab_ dataVisitor = { &dataFlag };
+        _lambda_9a1c741bfada78049310d1077689a9ab_ dataVisitor = { &getFileIndex };
         VisitResult result = kVisitContinue;
-        const char* path = folder.GetString();
+        const char* path = strPath.GetString();
         FileList list(path);
         if (list.state == BSSystemFile::kErrorNone) {
         bool done = false;
@@ -1651,13 +1651,13 @@ void ModManager::PopulateLibraryPluginList()
         }
         }
     }
-    char found[260] = {};
+    char strcontentId[260] = {};
     const char* ccFolder = sModsDownloadDirectory_uValue_str;
-    FormatFixedString260(&folder, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
+    FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
     {
-        _lambda_aab07fd17b7a864ed4f41b5f1033cba3_ ccVisitor = { found };
+        _lambda_aab07fd17b7a864ed4f41b5f1033cba3_ ccVisitor = { strcontentId };
         VisitResult result = kVisitContinue;
-        const char* path = folder.GetString();
+        const char* path = strPath.GetString();
         FileList list(path);
         if (list.state == BSSystemFile::kErrorNone) {
         bool done = false;
@@ -1879,10 +1879,10 @@ namespace ModManager {
 // Asks Bethesda.net for the details of the mod.  src: PC_PDB_2019 0x140b678e0
 void ModManager::PopulateDetailedInfo(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value contentId;
-    if (arModEntry.GetMember("contentId", &contentId)) {
-        const char* id = contentId.GetString();
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetUGCAsync(contentId.GetString(), GetUGCCallbackFn);
+    Scaleform::GFx::Value contentIdVal;
+    if (arModEntry.GetMember("contentId", &contentIdVal)) {
+        const char* id = contentIdVal.GetString();
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetUGCAsync(contentIdVal.GetString(), GetUGCCallbackFn);
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new GetDetailsRequest(kGetDetails, handle, id));
         }
@@ -2051,16 +2051,16 @@ namespace ModManager {
 
 // Marks the mod as syncing and asks Bethesda.net to subscribe to it; the answer comes back as a request.
 // src: PC_PDB_2019 0x140b689c0
-void ModManager::SubscribeToMod(Scaleform::GFx::Value& mod)
+void ModManager::SubscribeToMod(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value syncing;
-    mod.GetMember("contentId", &contentId);
-    mod.GetMember("subscribeSyncing", &syncing);
-    if (contentId.IsString() && !(syncing.IsBool() && syncing.GetBool())) {
-        mod.SetMember("subscribeSyncing", Scaleform::GFx::Value(true));
-        const char* id = contentId.GetString();
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->SubscribeAsync(contentId.GetString(),
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value syncingVal;
+    arModEntry.GetMember("contentId", &contentIdVal);
+    arModEntry.GetMember("subscribeSyncing", &syncingVal);
+    if (contentIdVal.IsString() && !(syncingVal.IsBool() && syncingVal.GetBool())) {
+        arModEntry.SetMember("subscribeSyncing", Scaleform::GFx::Value(true));
+        const char* id = contentIdVal.GetString();
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->SubscribeAsync(contentIdVal.GetString(),
                                                   BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn));
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(handle, kSubscribe, 325, id));
@@ -2229,16 +2229,16 @@ namespace ModManager {
 
 // Marks the mod as syncing and asks Bethesda.net to unsubscribe from it; the answer comes back as a request.
 // src: PC_PDB_2019 0x140b68be0
-void ModManager::UnsubscribeFromMod(Scaleform::GFx::Value& mod)
+void ModManager::UnsubscribeFromMod(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value syncing;
-    mod.GetMember("contentId", &contentId);
-    mod.GetMember("subscribeSyncing", &syncing);
-    if (contentId.IsString() && !(syncing.IsBool() && syncing.GetBool())) {
-        mod.SetMember("subscribeSyncing", Scaleform::GFx::Value(true));
-        const char* id = contentId.GetString();
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->UnsubscribeAsync(contentId.GetString(),
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value syncingVal;
+    arModEntry.GetMember("contentId", &contentIdVal);
+    arModEntry.GetMember("subscribeSyncing", &syncingVal);
+    if (contentIdVal.IsString() && !(syncingVal.IsBool() && syncingVal.GetBool())) {
+        arModEntry.SetMember("subscribeSyncing", Scaleform::GFx::Value(true));
+        const char* id = contentIdVal.GetString();
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->UnsubscribeAsync(contentIdVal.GetString(),
                                                   BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn));
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(handle, kUnsubscribe, 325, id));
@@ -2407,16 +2407,16 @@ namespace ModManager {
 
 // Marks the mod as syncing and asks Bethesda.net to follow it; the answer comes back as a request.
 // src: PC_PDB_2019 0x140b68e00
-void ModManager::FollowMod(Scaleform::GFx::Value& mod)
+void ModManager::FollowMod(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value syncing;
-    mod.GetMember("contentId", &contentId);
-    mod.GetMember("followSyncing", &syncing);
-    if (contentId.IsString() && !(syncing.IsBool() && syncing.GetBool())) {
-        mod.SetMember("followSyncing", Scaleform::GFx::Value(true));
-        const char* id = contentId.GetString();
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->FollowAsync(contentId.GetString(),
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value syncingVal;
+    arModEntry.GetMember("contentId", &contentIdVal);
+    arModEntry.GetMember("followSyncing", &syncingVal);
+    if (contentIdVal.IsString() && !(syncingVal.IsBool() && syncingVal.GetBool())) {
+        arModEntry.SetMember("followSyncing", Scaleform::GFx::Value(true));
+        const char* id = contentIdVal.GetString();
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->FollowAsync(contentIdVal.GetString(),
                                                   BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn));
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(handle, kFollow, 325, id));
@@ -2585,16 +2585,16 @@ namespace ModManager {
 
 // Marks the mod as syncing and asks Bethesda.net to unfollow it; the answer comes back as a request.
 // src: PC_PDB_2019 0x140b69020
-void ModManager::UnfollowMod(Scaleform::GFx::Value& mod)
+void ModManager::UnfollowMod(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value syncing;
-    mod.GetMember("contentId", &contentId);
-    mod.GetMember("followSyncing", &syncing);
-    if (contentId.IsString() && !(syncing.IsBool() && syncing.GetBool())) {
-        mod.SetMember("followSyncing", Scaleform::GFx::Value(true));
-        const char* id = contentId.GetString();
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->UnfollowAsync(contentId.GetString(),
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value syncingVal;
+    arModEntry.GetMember("contentId", &contentIdVal);
+    arModEntry.GetMember("followSyncing", &syncingVal);
+    if (contentIdVal.IsString() && !(syncingVal.IsBool() && syncingVal.GetBool())) {
+        arModEntry.SetMember("followSyncing", Scaleform::GFx::Value(true));
+        const char* id = contentIdVal.GetString();
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->UnfollowAsync(contentIdVal.GetString(),
                                                   BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn));
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(handle, kUnfollow, 325, id));
@@ -2945,19 +2945,19 @@ inline ModManager::AsyncModRequest* ModManager::AddAsyncRequest(ASYNC_REQUEST_TY
 // entry until Bethesda.net answers.  src: PC_PDB_2019 0x140b69240
 void ModManager::RateMod(Scaleform::GFx::Value& arModEntry, float aNewRating)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value authored;
-    Scaleform::GFx::Value downloaded;
-    arModEntry.GetMember("contentId", &contentId);
-    arModEntry.GetMember("authored", &authored);
-    arModEntry.GetMember("downloaded", &downloaded);
-    if (contentId.IsString() && (!authored.IsBool() || !authored.GetBool()) && downloaded.IsBool() &&
-        downloaded.GetBool()) {
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value authoredVal;
+    Scaleform::GFx::Value downloadedVal;
+    arModEntry.GetMember("contentId", &contentIdVal);
+    arModEntry.GetMember("authored", &authoredVal);
+    arModEntry.GetMember("downloaded", &downloadedVal);
+    if (contentIdVal.IsString() && (!authoredVal.IsBool() || !authoredVal.GetBool()) && downloadedVal.IsBool() &&
+        downloadedVal.GetBool()) {
         arModEntry.SetMember("tempRating", Scaleform::GFx::Value((double)aNewRating));
         AddAsyncRequest(kRateContent,
-            BSTSingletonSDMBase_pinstanceS_BSPlatform->RateContentAsync(contentId.GetString(),
+            BSTSingletonSDMBase_pinstanceS_BSPlatform->RateContentAsync(contentIdVal.GetString(),
                 (int)(float)((int)aNewRating + (aNewRating - (float)(int)aNewRating >= 0.5f ? 1 : 0)), StandardBnetCallbackFn),
-            contentId.GetString());
+            contentIdVal.GetString());
     }
 }
 }   // namespace ns_ModManager_RateMod
@@ -3163,11 +3163,11 @@ namespace ModManager {
 // Asks the user to confirm reporting the mod, unless a report is already being sent.  src: PC_PDB_2019 0x140b69500
 void ModManager::ReportMod(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value reportSyncing;
-    arModEntry.GetMember("contentId", &contentId);
-    arModEntry.GetMember("reportSyncing", &reportSyncing);
-    if (contentId.IsString() && !(reportSyncing.IsBool() && reportSyncing.GetBool())) {
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value syncingVal;
+    arModEntry.GetMember("contentId", &contentIdVal);
+    arModEntry.GetMember("reportSyncing", &syncingVal);
+    if (contentIdVal.IsString() && !(syncingVal.IsBool() && syncingVal.GetBool())) {
         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", "$ReportMod_Confirm", new ReportMod_ConfirmCallback(arModEntry),
                                           kWarning_ModManager, true, false);
     }
@@ -3233,40 +3233,40 @@ uint64_t BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(ModService*, cons
 void ModManager_AddAsyncRequest(uint32_t, uint64_t, const char*);
 void ModManager_SubscribeToMod(Value*);
 
-void ModManager_StartModDownload(Value* mod) {
-    Value subscribed, syncing, progress;
-    mod->Get("subscribed", subscribed);
-    mod->Get("subscribeSyncing", syncing);
-    mod->Get("downloadProgress", progress);
-    if (!(syncing.Type() == Value::Boolean && syncing.data.boolean) && progress.Type() != Value::UInt) {
-        if (subscribed.Type() == Value::Boolean && subscribed.data.boolean) {
-            Value content, project, branch, upper, lower;
-            mod->Get("contentId", content);
-            mod->Get("projectId", project);
-            mod->Get("branchId", branch);
-            mod->Get("fileSizeUpper", upper);
-            mod->Get("fileSizeLower", lower);
-            uint64_t size = (static_cast<uint64_t>(upper.data.integer) << 32) | lower.data.integer;
-            if (content.Type() == Value::StringType &&
-                project.Type() == Value::Int && project.data.signedInteger > -1 &&
-                branch.Type() == Value::Int && branch.data.signedInteger > -1 && size) {
-                FixedStringBuffer260 filename;
-                FormatFixedString260(&filename, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", content.String(), branch.data.signedInteger);
-                ModManager_AddAsyncRequest(11, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, content.String(), project.data.signedInteger,
-                    branch.data.signedInteger, filename.Get(), size, ModManager_DownloadCallbackFn), content.String());
+void ModManager_StartModDownload(Value* arModEntry) {
+    Value isSubscribedVal, isSubscribeSyncingVal, progressVal;
+    arModEntry->Get("subscribed", isSubscribedVal);
+    arModEntry->Get("subscribeSyncing", isSubscribeSyncingVal);
+    arModEntry->Get("downloadProgress", progressVal);
+    if (!(isSubscribeSyncingVal.Type() == Value::Boolean && isSubscribeSyncingVal.data.boolean) && progressVal.Type() != Value::UInt) {
+        if (isSubscribedVal.Type() == Value::Boolean && isSubscribedVal.data.boolean) {
+            Value contentIdVal, projectIdVal, branchIdVal, fileSizeUpperVal, fileSizeLowerVal;
+            arModEntry->Get("contentId", contentIdVal);
+            arModEntry->Get("projectId", projectIdVal);
+            arModEntry->Get("branchId", branchIdVal);
+            arModEntry->Get("fileSizeUpper", fileSizeUpperVal);
+            arModEntry->Get("fileSizeLower", fileSizeLowerVal);
+            uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.data.integer) << 32) | fileSizeLowerVal.data.integer;
+            if (contentIdVal.Type() == Value::StringType &&
+                projectIdVal.Type() == Value::Int && projectIdVal.data.signedInteger > -1 &&
+                branchIdVal.Type() == Value::Int && branchIdVal.data.signedInteger > -1 && size) {
+                FixedStringBuffer260 strPath;
+                FormatFixedString260(&strPath, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.data.signedInteger);
+                ModManager_AddAsyncRequest(11, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.data.signedInteger,
+                    branchIdVal.data.signedInteger, strPath.Get(), size, ModManager_DownloadCallbackFn), contentIdVal.String());
             }
-            lower.Clear();
-            upper.Clear();
-            branch.Clear();
-            project.Clear();
-            content.Clear();
+            fileSizeLowerVal.Clear();
+            fileSizeUpperVal.Clear();
+            branchIdVal.Clear();
+            projectIdVal.Clear();
+            contentIdVal.Clear();
         } else {
-            ModManager_SubscribeToMod(mod);
+            ModManager_SubscribeToMod(arModEntry);
         }
     }
-    progress.Clear();
-    syncing.Clear();
-    subscribed.Clear();
+    progressVal.Clear();
+    isSubscribeSyncingVal.Clear();
+    isSubscribedVal.Clear();
 }
 }   // namespace ns_ModManager_StartModDownload
 
@@ -3436,17 +3436,17 @@ namespace ModManager {
 // disabled after the update.  src: PC_PDB_2019 0x140b69d40
 void ModManager::UpdateMod(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value installed;
-    if (!arModEntry.GetMember("installed", &installed) || !installed.IsBool() || !installed.GetBool()) {
+    Scaleform::GFx::Value installedVal;
+    if (!arModEntry.GetMember("installed", &installedVal) || !installedVal.IsBool() || !installedVal.GetBool()) {
         arModEntry.SetMember("update_wasDisabled", Scaleform::GFx::Value(true));
     }
-    BSFixedString manifestPath;
-    ModManagerPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
-    ModManagerPluginUtility::DeleteFilesUsingManifest(manifestPath.QString());
-    BSSystemFile::DeleteFileA(manifestPath.QString());
+    BSFixedString strmanifestName;
+    ModManagerPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
+    ModManagerPluginUtility::DeleteFilesUsingManifest(strmanifestName.QString());
+    BSSystemFile::DeleteFileA(strmanifestName.QString());
     SetLoadedPlugins(true);
-    Scaleform::GFx::Value localVersion;
-    arModEntry.SetMember("localVersion", localVersion);
+    Scaleform::GFx::Value undefinedVal;
+    arModEntry.SetMember("localVersion", undefinedVal);
     StartModDownload(arModEntry);
     RemoveFromNeedsUpdateCategory(arModEntry);
 }
@@ -3615,9 +3615,9 @@ namespace ModManager {
 // Turns on a plugin that did not come from Bethesda.net.  src: PC_PDB_2019 0x140b6a5e0
 void ModManager::InstallMod_NonBNet(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value filename;
-    arModEntry.GetMember("filename", &filename);
-    TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(filename.GetString());
+    Scaleform::GFx::Value pluginNameVal;
+    arModEntry.GetMember("filename", &pluginNameVal);
+    TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString());
     if (file) {
         file->SetChecked(true);
     }
@@ -4024,29 +4024,29 @@ void ModManager::DoDeleteMod(Scaleform::GFx::Value& arModEntry)
 {
     ModManager_DeletingMod = true;
     ModManager_ChangedPluginOrder = true;
-    Scaleform::GFx::Value subscribed;
-    Scaleform::GFx::Value subscribeSyncing;
-    arModEntry.GetMember("subscribed", &subscribed);
-    arModEntry.GetMember("subscribeSyncing", &subscribeSyncing);
-    if (subscribed.IsBool() && !subscribed.GetBool() && !(subscribeSyncing.IsBool() && subscribeSyncing.GetBool())) {
-        BSFixedString manifestPath;
-        ModManagerPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
-        ModManagerPluginUtility::DeleteFilesUsingManifest(manifestPath.QString());
+    Scaleform::GFx::Value isSubscribedVal;
+    Scaleform::GFx::Value isSubscribeSyncingVal;
+    arModEntry.GetMember("subscribed", &isSubscribedVal);
+    arModEntry.GetMember("subscribeSyncing", &isSubscribeSyncingVal);
+    if (isSubscribedVal.IsBool() && !isSubscribedVal.GetBool() && !(isSubscribeSyncingVal.IsBool() && isSubscribeSyncingVal.GetBool())) {
+        BSFixedString strmanifestName;
+        ModManagerPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
+        ModManagerPluginUtility::DeleteFilesUsingManifest(strmanifestName.QString());
         SetLoadedPlugins(true);
-        Scaleform::GFx::Value installed;
-        Scaleform::GFx::Value installQueued;
-        arModEntry.GetMember("installed", &installed);
-        arModEntry.GetMember("installQueued", &installQueued);
-        BSSystemFile::DeleteFileA(manifestPath.QString());
+        Scaleform::GFx::Value installedVal;
+        Scaleform::GFx::Value installQueuedVal;
+        arModEntry.GetMember("installed", &installedVal);
+        arModEntry.GetMember("installQueued", &installQueuedVal);
+        BSSystemFile::DeleteFileA(strmanifestName.QString());
         FixModDependencies();
-        Scaleform::GFx::Value localVersion;
-        if (arModEntry.GetMember("localVersion", &localVersion) && localVersion.IsInt()) {
+        Scaleform::GFx::Value localVersionVal;
+        if (arModEntry.GetMember("localVersion", &localVersionVal) && localVersionVal.IsInt()) {
             RemoveFromNeedsUpdateCategory(arModEntry);
         }
-        Scaleform::GFx::Value noVersion;
+        Scaleform::GFx::Value undefinedVal;
         arModEntry.SetMember("downloaded", Scaleform::GFx::Value(false));
         arModEntry.SetMember("installed", Scaleform::GFx::Value(false));
-        arModEntry.SetMember("localVersion", noVersion);
+        arModEntry.SetMember("localVersion", undefinedVal);
         ModManager_ManagerObj.Invoke("onDataObjectChange", 0, &arModEntry, 1);
         ModManager_DeletingMod = false;
     } else {
@@ -4383,30 +4383,30 @@ namespace ModManager {
 
 // Takes the mod out of the "needs update" category's entries and tells the movie the categories changed.
 // src: PC_PDB_2019 0x140b6b5c0
-void ModManager::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& mod)
+void ModManager::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEntry)
 {
-    Scaleform::GFx::Value entries;
-    Scaleform::GFx::Value category;
-    Scaleform::GFx::Value entry;
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value entryContentId;
-    ModManager_ModsCategoryArray.GetElement(2, &category);
-    category.GetMember("entries", &entries);
-    mod.GetMember("contentId", &contentId);
+    Scaleform::GFx::Value entryArray;
+    Scaleform::GFx::Value categoryObj;
+    Scaleform::GFx::Value entryObj;
+    Scaleform::GFx::Value matchContentIdObj;
+    Scaleform::GFx::Value currContentIdObj;
+    ModManager_ModsCategoryArray.GetElement(2, &categoryObj);
+    categoryObj.GetMember("entries", &entryArray);
+    arModEntry.GetMember("contentId", &matchContentIdObj);
     uint32_t found = (uint32_t)-1;
-    uint32_t count = entries.GetArraySize();
+    uint32_t count = entryArray.GetArraySize();
     for (uint32_t i = 0; found == (uint32_t)-1 && i < count; ++i) {
-        entries.GetElement(i, &entry);
-        entry.GetMember("contentId", &entryContentId);
-        if (entryContentId.GetString() == contentId.GetString()) {
+        entryArray.GetElement(i, &entryObj);
+        entryObj.GetMember("contentId", &currContentIdObj);
+        if (currContentIdObj.GetString() == matchContentIdObj.GetString()) {
             found = i;
         }
     }
     if (found != (uint32_t)-1) {
-        entries.RemoveElement(found);
+        entryArray.RemoveElement(found);
     }
-    Scaleform::GFx::Value categoryIndex(2u);
-    ModManager_ManagerObj.Invoke("onDataCategoryUpdate", 0, &categoryIndex, 1);
+    Scaleform::GFx::Value categoryVal(2u);
+    ModManager_ManagerObj.Invoke("onDataCategoryUpdate", 0, &categoryVal, 1);
 }
 }   // namespace ns_ModManager_RemoveFromNeedsUpdateCategory
 #pragma pop_macro("SF_INLINE")
@@ -4730,20 +4730,20 @@ void ModManager::PopulateEULA(bool ignoreSizeZero)
     } else {
         ModManager_EULATimeStamp = 0.0f;
         ModManager_IsDownloadingEULA = false;
-        Scaleform::GFx::Value pages;
-        ModManager_LoginObj.GetMember("EULAPagesA", &pages);
-        pages.RemoveElements(0);
+        Scaleform::GFx::Value EULAArray;
+        ModManager_LoginObj.GetMember("EULAPagesA", &EULAArray);
+        EULAArray.RemoveElements(0);
         for (BSTArray<BSPlatform::BSLegalDocument>::iterator it = ModManager_LegalDocsA.begin(), end = ModManager_LegalDocsA.end();
              it != end; ++it) {
-            Scaleform::GFx::Value page;
-            Scaleform::GFx::Value text;
-            ModManager_LoginObj.pObjectInterface->pMovieRoot->CreateObject(&page, 0, 0, 0);
-            UIUtils::CreateManagedString(*ModManager_LoginObj.pObjectInterface->pMovieRoot, &text, it->text ? it->text : "");
-            page.SetMember("text", text);
-            UIUtils::CreateManagedString(*ModManager_LoginObj.pObjectInterface->pMovieRoot, &text, it->title.GetString());
-            page.SetMember("title", text);
-            page.SetMember("id", Scaleform::GFx::Value(it->id));
-            pages.PushBack(page);
+            Scaleform::GFx::Value newEULAPage;
+            Scaleform::GFx::Value tempVal;
+            ModManager_LoginObj.pObjectInterface->pMovieRoot->CreateObject(&newEULAPage, 0, 0, 0);
+            UIUtils::CreateManagedString(*ModManager_LoginObj.pObjectInterface->pMovieRoot, &tempVal, it->text ? it->text : "");
+            newEULAPage.SetMember("text", tempVal);
+            UIUtils::CreateManagedString(*ModManager_LoginObj.pObjectInterface->pMovieRoot, &tempVal, it->title.GetString());
+            newEULAPage.SetMember("title", tempVal);
+            newEULAPage.SetMember("id", Scaleform::GFx::Value(it->id));
+            EULAArray.PushBack(newEULAPage);
         }
         if (ModManager_bAutoAcceptEula) {
             DoStandardLogin(true);
@@ -5429,33 +5429,33 @@ void ModManager_StandardBnetCallbackFn(BSPlatform::BNetResult result, uint64_t i
 uint64_t BSPlatform_BSBethesdaPlatform_DownloadImageAsync(void* platform, const char* url, void* buffer, uint32_t size, BNetRequestCallback callback) throw();
 void ModManager_AddAsyncRequest_NoCreate(ModManager::DownloadImageRequest* request) throw();
 
-void ModManager_LoadThumbnail(Scaleform::GFx::Value& entry)
+void ModManager_LoadThumbnail(Scaleform::GFx::Value& arDataObj)
 {
-    Scaleform::GFx::Value contentId;
-    Scaleform::GFx::Value textureName;
-    Scaleform::GFx::Value thumbnailURL;
-    Scaleform::GFx::Value thumbnailSize;
-    if (entry.GetMember("contentId", &contentId) && entry.GetMember("thumbnailURL", &thumbnailURL)
-        && entry.GetMember("thumbnailSize", &thumbnailSize))
+    Scaleform::GFx::Value contentIdVal;
+    Scaleform::GFx::Value imageNameVal;
+    Scaleform::GFx::Value thumbnailURLVal;
+    Scaleform::GFx::Value thumbnailSizeVal;
+    if (arDataObj.GetMember("contentId", &contentIdVal) && arDataObj.GetMember("thumbnailURL", &thumbnailURLVal)
+        && arDataObj.GetMember("thumbnailSize", &thumbnailSizeVal))
     {
         ThumbnailImage* image;
-        if (entry.GetMember("imageTextureName", &textureName)
-            && (image = ModManager_GetDownloadedTexture(textureName.GetString())) != 0)
+        if (arDataObj.GetMember("imageTextureName", &imageNameVal)
+            && (image = ModManager_GetDownloadedTexture(imageNameVal.GetString())) != 0)
         {
             ++image->refCount;
             image->loadState = 1;
-            entry.SetMember("imageLoadState", Scaleform::GFx::Value(2));
+            arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2));
         }
         else
         {
-            ModManager::DownloadImageRequest* request = new ModManager::DownloadImageRequest(contentId.GetString());
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(&request->textureName, textureName.GetString(), 0);
-            request->size = thumbnailSize.GetUInt();
-            request->buffer = operator_new_array(thumbnailSize.GetUInt());
-            request->id = BSPlatform_BSBethesdaPlatform_DownloadImageAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, thumbnailURL.GetString(), request->buffer, thumbnailSize.GetUInt(),
+            ModManager::DownloadImageRequest* request = new ModManager::DownloadImageRequest(contentIdVal.GetString());
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(&request->textureName, imageNameVal.GetString(), 0);
+            request->size = thumbnailSizeVal.GetUInt();
+            request->buffer = operator_new_array(thumbnailSizeVal.GetUInt());
+            request->id = BSPlatform_BSBethesdaPlatform_DownloadImageAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, thumbnailURLVal.GetString(), request->buffer, thumbnailSizeVal.GetUInt(),
                                         BNetRequestCallback(ModManager_StandardBnetCallbackFn));
             ModManager_AddAsyncRequest_NoCreate(request);
-            entry.SetMember("imageLoadState", Scaleform::GFx::Value(1));
+            arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1));
         }
     }
 }
@@ -5717,22 +5717,22 @@ namespace ModManager {
 // download.  src: PC_PDB_2019 0x140b6d420
 void ModManager::LoadDetailedImage(Scaleform::GFx::Value& arDataObj, const char* astrContentId)
 {
-    Scaleform::GFx::Value imageTextureName;
-    Scaleform::GFx::Value imageURL;
-    Scaleform::GFx::Value imageSize;
-    if (arDataObj.GetMember("imageURL", &imageURL) && arDataObj.GetMember("imageSize", &imageSize)) {
+    Scaleform::GFx::Value imageNameVal;
+    Scaleform::GFx::Value imageURLVal;
+    Scaleform::GFx::Value imageSizeVal;
+    if (arDataObj.GetMember("imageURL", &imageURLVal) && arDataObj.GetMember("imageSize", &imageSizeVal)) {
         DownloadedTextureData* texture;
-        if (arDataObj.GetMember("imageTextureName", &imageTextureName)
-            && (texture = GetDownloadedTexture(imageTextureName.GetString())) != 0) {
+        if (arDataObj.GetMember("imageTextureName", &imageNameVal)
+            && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
             ++texture->_UserCount;
             texture->_Usage = DownloadedTextureData::kInUse;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2u));
         } else {
             DownloadImageRequest* request = new DownloadImageRequest(kDownloadDetailedImage, astrContentId);
-            request->textureName.Set(imageTextureName.GetString(), 0);
-            request->size = imageSize.GetUInt();
-            request->buffer = new unsigned char[imageSize.GetUInt()];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURL.GetString(), request->buffer, request->size,
+            request->textureName.Set(imageNameVal.GetString(), 0);
+            request->size = imageSizeVal.GetUInt();
+            request->buffer = new unsigned char[imageSizeVal.GetUInt()];
+            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURLVal.GetString(), request->buffer, request->size,
                 StandardBnetCallbackFn);
             AddAsyncRequest_NoCreate(request);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1u));
@@ -5977,10 +5977,10 @@ namespace ModManager {
 // src: PC_PDB_2019 0x140b6d750
 void ModManager::UnregisterImage(Scaleform::GFx::Value& arDataObj)
 {
-    Scaleform::GFx::Value textureName;
-    arDataObj.GetMember("imageTextureName", &textureName);
-    if (textureName.IsString()) {
-        DownloadedTextureData* texture = GetDownloadedTexture(textureName.GetString());
+    Scaleform::GFx::Value imageNameVal;
+    arDataObj.GetMember("imageTextureName", &imageNameVal);
+    if (imageNameVal.IsString()) {
+        DownloadedTextureData* texture = GetDownloadedTexture(imageNameVal.GetString());
         if (texture) {
             if (texture->refCount) {
                 --texture->refCount;
@@ -5993,7 +5993,7 @@ void ModManager::UnregisterImage(Scaleform::GFx::Value& arDataObj)
         bool found = false;
         for (BSTArray<AsyncModRequest*>::iterator it = ModManager_AsyncRequestLog.begin(); !found && it != ModManager_AsyncRequestLog.end(); ++it) {
             if ((*it)->type == kLoadThumbnail || (*it)->type == kLoadImage) {
-                if (!_stricmp((*it)->contentId, textureName.GetString())) {
+                if (!_stricmp((*it)->contentId, imageNameVal.GetString())) {
                     BSTSingletonSDMBase_pinstanceS_BSPlatform->CancelRequest((*it)->handle);
                     found = true;
                     static_cast<ImageRequest*>(*it)->state = 4;
@@ -6499,18 +6499,18 @@ namespace ModManager {
 // Uninstalls every mod of the library list and unchecks every plain plugin.  src: PC_PDB_2019 0x140b6e220
 void ModManager::DisableAllMods()
 {
-    Scaleform::GFx::Value entry;
+    Scaleform::GFx::Value pluginDataEntry;
     unsigned int count = ModManager_LibraryPluginArray.IsArray() ? ModManager_LibraryPluginArray.GetArraySize() : 0;
     for (unsigned int i = 0; i < count; ++i) {
-        Scaleform::GFx::Value dataObj;
-        ModManager_LibraryPluginArray.GetElement(i, &entry);
-        entry.GetMember("dataObj", &dataObj);
-        if (dataObj.IsObject()) {
-            UninstallMod_NoUpdate(dataObj);
-            ModManager_ManagerObj.Invoke("onDataObjectChange", 0, &dataObj, 1);
+        Scaleform::GFx::Value dataObjVal;
+        ModManager_LibraryPluginArray.GetElement(i, &pluginDataEntry);
+        pluginDataEntry.GetMember("dataObj", &dataObjVal);
+        if (dataObjVal.IsObject()) {
+            UninstallMod_NoUpdate(dataObjVal);
+            ModManager_ManagerObj.Invoke("onDataObjectChange", 0, &dataObjVal, 1);
         } else {
             Scaleform::GFx::Value filename;
-            entry.GetMember("filename", &filename);
+            pluginDataEntry.GetMember("filename", &filename);
             TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(filename.GetString());
             if (file) {
                 file->SetChecked(false);
@@ -6779,18 +6779,18 @@ struct ReadLockScope {
 };
 
 // src: ModManager_DownloadCallbackFn
-void ModManager_DownloadCallbackFn(int32_t value, uint64_t key, const char* text) {
+void ModManager_DownloadCallbackFn(int32_t aeResult, uint64_t aRequestID, const char* apModFile) {
     ReadLockScope lock(&ModManager_AsyncLogLock);
 
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < ModManager_AsyncRequestLog_iSize && index == 0xFFFFFFFF; ++i) {
-        if (ModManager_AsyncRequestLog[i]->key == key)
+        if (ModManager_AsyncRequestLog[i]->key == aRequestID)
             index = i;
     }
 
     if (index != 0xFFFFFFFF) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&ModManager_AsyncRequestLog[index]->text, text, 0);
-        ModManager_AsyncRequestLog[index]->value = value;
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&ModManager_AsyncRequestLog[index]->text, apModFile, 0);
+        ModManager_AsyncRequestLog[index]->value = aeResult;
     }
 }
 }   // namespace ns_ModManager_DownloadCallbackFn
@@ -7025,9 +7025,9 @@ bool ProcessAuthResult();
 // After a failed sign-in, shows the login screen again with the error; true when the sign-in worked.
 bool ProcessAuthResult()
 {
-    Scaleform::GFx::Value arg("BNET_UNKNOWN_ERROR");
+    Scaleform::GFx::Value errorString("BNET_UNKNOWN_ERROR");
     if (ModManager_AuthResult != 0) {
-        ModManager_LoginObj.Invoke("ShowLoginScreen_AfterFailure", 0, &arg, 1);
+        ModManager_LoginObj.Invoke("ShowLoginScreen_AfterFailure", 0, &errorString, 1);
     }
     return ModManager_AuthResult == 0;
 }
@@ -7257,11 +7257,11 @@ namespace ModManager {
 // src: PC_PDB_2019 0x140b6f350
 void ModManager::SteamAuthLoginCallback(int result)
 {
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(strAuthID, AuthIDSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             AsyncModRequest* request = new AsyncModRequest(kLoginSteam, handle);
             AddAsyncRequest_NoCreate(request);
@@ -7501,11 +7501,11 @@ namespace ModManager {
 // an error.  src: PC_PDB_2019 0x140b6f470
 void ModManager::SteamAuthLinkCallback(int result)
 {
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LinkSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LinkSteamAsync(strAuthID, AuthIDSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(kLinkSteam, handle));
         }
@@ -7708,9 +7708,9 @@ void ModManager::HandleQueuedActions(Scaleform::GFx::Value arMenuObj)
         PopulateModData();
     }
     if (((ModManager_QueuedActions >> kTextEntered) & 1) ? true : false) {
-        Scaleform::GFx::Value text(ModManager_strEnteredText.c_str());
-        ModManager_ManagerObj.Invoke("onVKBTextEntered", 0, &text, 1);
-        ModManager_LoginObj.Invoke("onVKBTextEntered", 0, &text, 1);
+        Scaleform::GFx::Value enteredTextVal(ModManager_strEnteredText.c_str());
+        ModManager_ManagerObj.Invoke("onVKBTextEntered", 0, &enteredTextVal, 1);
+        ModManager_LoginObj.Invoke("onVKBTextEntered", 0, &enteredTextVal, 1);
         ModManager_QueuedActions &= ~(1u << kTextEntered);
     }
 }
@@ -8089,8 +8089,8 @@ struct DeleteLibraryMod_ConfirmCallback : public IMessageBoxCallback
 };
 
 // src: RTTI (ModManager::DeleteLibraryMod_ConfirmCallback)
-DeleteLibraryMod_ConfirmCallback::DeleteLibraryMod_ConfirmCallback(const Scaleform::GFx::Value& modEntry) :
-    entry(modEntry)
+DeleteLibraryMod_ConfirmCallback::DeleteLibraryMod_ConfirmCallback(const Scaleform::GFx::Value& aDeleteMod) :
+    entry(aDeleteMod)
 {
 }
 }
@@ -8546,9 +8546,9 @@ namespace ModManager {
 void ModManager::DownloadedTextureData::FreeTexture()
 {
     if (_Usage == kUnused) {
-        Scaleform::GFx::Value image;
-        if (ModManager_ModsDataMap.IsObject() && ModManager_ModsDataMap.GetMember(_SFTexture.GetTextureName(), &image)) {
-            image.SetMember("imageLoadState", Scaleform::GFx::Value(0u));
+        Scaleform::GFx::Value modDataObj;
+        if (ModManager_ModsDataMap.IsObject() && ModManager_ModsDataMap.GetMember(_SFTexture.GetTextureName(), &modDataObj)) {
+            modDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(0u));
         }
     }
     _Usage = kFreed;

@@ -305,7 +305,7 @@ protected:
 };
 
 // src: PC_PDB_2019 0x142336060
-void HAL::drawMaskClearRectangles(const MatrixPoolImpl::HMatrix* bounds, size_t count)
+void HAL::drawMaskClearRectangles(const MatrixPoolImpl::HMatrix* matrices, size_t count)
 {
     size_t first = 0;
     if (!count)
@@ -314,12 +314,12 @@ void HAL::drawMaskClearRectangles(const MatrixPoolImpl::HMatrix* bounds, size_t 
     do {
         const size_t BatchSize = 32;
         const size_t batch = count < BatchSize ? count : BatchSize;
-        Matrix2F matrices[BatchSize];
+        Matrix2F convertedMatrices[BatchSize];
         for (unsigned i = 0; i < batch; ++i)
-            matrices[i].SetToAppend(bounds[first + i].GetMatrix2D(), Matrices->UserView);
+            convertedMatrices[i].SetToAppend(matrices[first + i].GetMatrix2D(), Matrices->UserView);
 
         const VirtualMethods* methods = *reinterpret_cast<const VirtualMethods* const*>(this);
-        methods->drawMaskClearRectangles(this, matrices, batch);
+        methods->drawMaskClearRectangles(this, convertedMatrices, batch);
         count -= batch;
         first += batch;
     } while (count);

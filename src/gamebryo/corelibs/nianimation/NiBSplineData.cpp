@@ -155,13 +155,13 @@ bool NiObject_IsEqual(NiBSplineData* object, NiBSplineData* other);  // the base
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiBSplineData) and RTTI. Equal when the base class part is
 // equal and each of the class's own compared fields match.
-bool IsEqual(NiBSplineData* object, NiBSplineData* other)
+bool IsEqual(NiBSplineData* object, NiBSplineData* pkObject)
 {
-    if (!NiObject_IsEqual(object, other)) {
+    if (!NiObject_IsEqual(object, pkObject)) {
         return false;
     }
-    if (other->value20 != object->value20 ||
-        other->value24 != object->value24) {
+    if (pkObject->value20 != object->value20 ||
+        pkObject->value24 != object->value24) {
         return false;
     }
     return true;
@@ -229,9 +229,9 @@ struct NiBSplineData {
     uint32_t m_uiControlPointCount;
 };
 
-extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const void* src, uint32_t a, uint32_t b)
+extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const void* pafControlPoints, uint32_t uiCount, uint32_t uiDimension)
 {
-    uint32_t newCount = a * b + self->m_uiControlPointCount;
+    uint32_t newCount = uiCount * uiDimension + self->m_uiControlPointCount;
     void* buf = NiMalloc_uint64(static_cast<uint64_t>(newCount) * 4);
     uint32_t oldCount = self->m_uiControlPointCount;
     void* oldData = self->m_pafControlPoints;
@@ -242,7 +242,7 @@ extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const
     uint32_t cnt = self->m_uiControlPointCount;
     uint8_t* rsi = static_cast<uint8_t*>(r14) + static_cast<uint64_t>(cnt) * 4;
     uint32_t remain = newBytes - oldBytes;
-    imp_memcpy_s(rsi, remain, src, remain);
+    imp_memcpy_s(rsi, remain, pafControlPoints, remain);
     void* old = self->m_pafControlPoints;
     self->m_uiControlPointCount = newCount;
     NiFree_NiMemoryDefines(old);
@@ -280,23 +280,23 @@ struct NiBSplineData
 
 // Converts rows * columns entries of source, appends them to the buffer and
 // returns the index where the new entries start.
-unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const void* source, unsigned int rows, unsigned int columns, float* widthOut, float* heightOut)
+unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const void* pafControlPoints, unsigned int uiCount, unsigned int uiDimension, float* fOffset, float* fHalfRange)
 {
-	unsigned int newCount = m_uiCompactControlPointCount + rows * columns;
+	unsigned int newCount = m_uiCompactControlPointCount + uiCount * uiDimension;
 	unsigned short* newBuffer = (unsigned short*)NiMalloc_uint64((size_t)newCount * sizeof(unsigned short));
-	ConvertedBlock block = NiCompUtility_CompressFloatArray(source, rows * columns);
-	*heightOut = block.height;
-	*widthOut = block.width;
+	ConvertedBlock kArray = NiCompUtility_CompressFloatArray(pafControlPoints, uiCount * uiDimension);
+	*fHalfRange = kArray.height;
+	*fOffset = kArray.width;
 	unsigned int newBytes = newCount * sizeof(unsigned short);
 	unsigned int oldBytes = m_uiCompactControlPointCount * sizeof(unsigned short);
 	memcpy_s(newBuffer, newBytes, m_pasCompactControlPoints, oldBytes);
 	unsigned short* appended = newBuffer + m_uiCompactControlPointCount;
-	memcpy_s(appended, newBytes - oldBytes, block.data, newBytes - oldBytes);
+	memcpy_s(appended, newBytes - oldBytes, kArray.data, newBytes - oldBytes);
 	unsigned short* oldBuffer = m_pasCompactControlPoints;
 	m_uiCompactControlPointCount = newCount;
 	NiFree_NiMemoryDefines(oldBuffer);
 	m_pasCompactControlPoints = newBuffer;
-	NiFree_NiMemoryDefines(block.data);
+	NiFree_NiMemoryDefines(kArray.data);
 	return (unsigned int)(appended - newBuffer);
 }
 }   // namespace ns_NiBSplineData_InsertAndCompactControlPoints
@@ -328,24 +328,24 @@ public:
 
 // Evaluates a degree 3 B-spline of `dimension` floats at time t into out.
 // handle is the offset of this curve's control points in the shared float array.
-void NiBSplineData::GetValueDegree3(float t, float* out, unsigned int dimension,
-                   NiBSplineBasisData* basisData, unsigned int handle)
+void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int dimension,
+                   NiBSplineBasisData* pkBasisData, unsigned int kControlPointHandle)
 {
     int minIndex = 0;
-    int maxIndex = 0;
-    CubicSplineBasis* basis = NiBSplineBasisData_GetDegree3Basis(basisData);
-    basis->ComputeBasisWeights(t, minIndex, maxIndex);
+    int iMax = 0;
+    CubicSplineBasis* basis = NiBSplineBasisData_GetDegree3Basis(pkBasisData);
+    basis->ComputeBasisWeights(fTime, minIndex, iMax);
 
-    const float* src = controlPoints + handle + minIndex * dimension;
+    const float* src = controlPoints + kControlPointHandle + minIndex * dimension;
     float weight = basis->values[0];
     for (unsigned int i = 0; i < dimension; ++i)
-        out[i] = weight * *src++;
+        afPos[i] = weight * *src++;
 
-    for (int k = minIndex + 1, j = 1; k <= maxIndex; ++k, ++j)
+    for (int k = minIndex + 1, j = 1; k <= iMax; ++k, ++j)
     {
         weight = basis->values[j];
         for (unsigned int i = 0; i < dimension; ++i)
-            out[i] += weight * *src++;
+            afPos[i] += weight * *src++;
     }
 }
 }   // namespace ns_NiBSplineData_GetValueDegree3
@@ -797,20 +797,20 @@ struct CubicSplineBasis
 };
 // Caches the span for a time value and computes the four cubic spline basis weights, handling counts from 4 to 7 and above.
 // src: Fallout New Vegas CubicSplineBasis::ComputeBasisWeights reference.
-void CubicSplineBasis::ComputeBasisWeights(float time, int& start, int& end)
+void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
 {
-    if (*reinterpret_cast<unsigned int*>(&time) == *reinterpret_cast<unsigned int*>(&lastTime))
+    if (*reinterpret_cast<unsigned int*>(&fTime) == *reinterpret_cast<unsigned int*>(&lastTime))
     {
-        start = first;
-        end = last;
+        iMin = first;
+        iMax = last;
         return;
     }
-    *reinterpret_cast<unsigned int*>(&lastTime) = *reinterpret_cast<unsigned int*>(&time);
+    *reinterpret_cast<unsigned int*>(&lastTime) = *reinterpret_cast<unsigned int*>(&fTime);
     int iSpanCount = count - 3;
-    int span = !(time >= 1.0f) ? int(time * iSpanCount) + 3 : count - 1;
-    first = start = span - 3;
-    last = end = span;
-    float scaledTime = float(iSpanCount) * time;
+    int span = !(fTime >= 1.0f) ? int(fTime * iSpanCount) + 3 : count - 1;
+    first = iMin = span - 3;
+    last = iMax = span;
+    float scaledTime = float(iSpanCount) * fTime;
     const float third = 1.0f / 3.0f;
     if (count >= 7)
     {

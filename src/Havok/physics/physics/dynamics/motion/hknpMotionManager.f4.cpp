@@ -93,10 +93,10 @@ hknpMotionId hknpMotionManager::allocateMotion(){
   ++m_numAllocatedMotions;
   return id;
  }
- char buffer[512];
- { hkErrStream stream(buffer,sizeof(buffer));
- stream<<str_Motion_buffer_is_full;
- if(hkError::messageError(0x606609a5,buffer,str_Dynamics_Motion_hknpMotionManager_cpp,0x11b)) __debugbreak();
+ char assertBuf[512];
+ { hkErrStream ostr(assertBuf,sizeof(assertBuf));
+ ostr<<str_Motion_buffer_is_full;
+ if(hkError::messageError(0x606609a5,assertBuf,str_Dynamics_Motion_hknpMotionManager_cpp,0x11b)) __debugbreak();
  }
  hknpMotionId invalid; invalid.m_value=0x7fffffff; return invalid;
 }

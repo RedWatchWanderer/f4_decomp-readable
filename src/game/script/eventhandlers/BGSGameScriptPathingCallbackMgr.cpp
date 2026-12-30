@@ -493,7 +493,7 @@ struct PointerArray
     int32_t Find_BSTEventSink_BSPathEvent(void* const& value) const;
 };
 
-int32_t PointerArray::Find_BSTEventSink_BSPathEvent(void* const& value) const
+int32_t PointerArray::Find_BSTEventSink_BSPathEvent(void* const& arValue) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -504,7 +504,7 @@ int32_t PointerArray::Find_BSTEventSink_BSPathEvent(void* const& value) const
         {
             if (foundIndex != -1)
                 break;
-            if (*reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(storage.entries) + byteOffset) == value)
+            if (*reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(storage.entries) + byteOffset) == arValue)
                 foundIndex = index;
             ++index;
             byteOffset += sizeof(void*);
@@ -660,18 +660,18 @@ struct LatentPathingCallback
     IVirtualMachine* object;
 };
 
-bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* buckets, uint32_t hash, const uint32_t* key, LatentPathingCallback* output)
+bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* apTable, uint32_t auiHashValue, const uint32_t* aKey, LatentPathingCallback* aValue)
 {
     Node* found = nullptr;
-    if (buckets != nullptr)
+    if (apTable != nullptr)
     {
-        uint64_t index = hash & (table->bucketMask - 1);
-        Node* node = &buckets[index];
+        uint64_t index = auiHashValue & (table->bucketMask - 1);
+        Node* node = &apTable[index];
         if (node != nullptr && node->next != nullptr)
         {
             do
             {
-                if (node->key == *key)
+                if (node->key == *aKey)
                 {
                     found = node;
                     break;
@@ -686,14 +686,14 @@ bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* bucke
     bool result = found != nullptr;
     if (result)
     {
-        output->value = found->value;
+        aValue->value = found->value;
         IVirtualMachine* incoming = found->object;
-        IVirtualMachine* previous = (&output->object)[0];
+        IVirtualMachine* previous = (&aValue->object)[0];
         if (incoming != previous)
         {
             if (incoming != nullptr)
                 _InterlockedIncrement(&incoming->uiRefCount);
-            output->object = incoming;
+            aValue->object = incoming;
             if (previous != nullptr && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 previous->Release(1);
         }
@@ -713,15 +713,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSPathEvent(PointerArray* self, void* const* candidate)
+bool IsInArray_BSPathEvent(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -740,11 +740,11 @@ struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSPathEventPtrArray& array, BSTEventSinkBSPathEvent*& key)
+bool IsInArray(BSTEventSinkBSPathEventPtrArray& arArray, BSTEventSinkBSPathEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSPathEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSPathEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -786,7 +786,7 @@ struct Table
 	void BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKey)(Entry*, void**), bool freeStorage);
 };
 
-void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKey)(Entry*, void**), bool freeStorage)
+void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*aFunctor)(Entry*, void**), bool abFreeMemory)
 {
 	Entry* entry = entries;
 	if (entry)
@@ -799,7 +799,7 @@ void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKe
 				--n;
 				if (entry->next)
 				{
-					destroyKey(entry, &entry->data);
+					aFunctor(entry, &entry->data);
 					IVirtualMachine* v = entry->value;
 					entry->next = 0;
 					if (v && _InterlockedDecrement(&v->refCount) == 0)
@@ -808,7 +808,7 @@ void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKe
 				++entry;
 			} while (n);
 		}
-		if (freeStorage)
+		if (abFreeMemory)
 		{
 			Entry* storage = entries;
 			if (MemoryManager_Instance_uiinitFence != 2)
@@ -895,14 +895,14 @@ struct ScatterTable {
     bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const LatentPathingCallback& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const LatentPathingCallback& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const LatentPathingCallback& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        ScatterKey k = key;
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        ScatterKey k = aKey;
         if (!slot->next) {
-            new (slot) ScatterEntry(k, val, sentinel);
+            new (slot) ScatterEntry(k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
@@ -910,7 +910,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -925,7 +925,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                     BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
+                        new (spare) ScatterEntry(aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -934,7 +934,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
+                        new (slot) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }
@@ -961,12 +961,12 @@ bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpP
 void BSTScatterTableBase_Rehash_LatentPathingCallback(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_LatentPathingCallback(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr
@@ -1069,10 +1069,10 @@ struct LocalSavePathingCallbackFunctor
     BSStorage* pStorage;
 };
 
-BSContainer::ForEachResult LocalSavePathingCallbackFunctor::GameScript_SavePathingCallbackFunctor_operator_call(const unsigned int& auiPathingID, GameScript::Internal::LatentPathingCallback& arCallback)
+BSContainer::ForEachResult LocalSavePathingCallbackFunctor::GameScript_SavePathingCallbackFunctor_operator_call(const unsigned int& auiPathingID, GameScript::Internal::LatentPathingCallback& akCallback)
 {
     bSuccess = bSuccess && pStorage->Save(auiPathingID);
-    bSuccess = bSuccess && arCallback.Save(*pStorage);
+    bSuccess = bSuccess && akCallback.Save(*pStorage);
     return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace ns_GameScript_SavePathingCallbackFunctor_operator_call
@@ -1218,12 +1218,12 @@ struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSPathEventPtrArray::Add(BSTEventSinkBSPathEvent* const& item)
+uint32_t BSTEventSinkBSPathEventPtrArray::Add(BSTEventSinkBSPathEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSPathEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSPathEvent**>(data)[index]) BSTEventSinkBSPathEvent*(item);
+        new (&static_cast<BSTEventSinkBSPathEvent**>(data)[index]) BSTEventSinkBSPathEvent*(aValue);
     }
     return index;
 }
@@ -1276,12 +1276,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback
 
@@ -1310,12 +1310,12 @@ struct Owner
 
 	void BSTHashMapBase_GetAt_LatentPathingCallback(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_LatentPathingCallback(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_LatentPathingCallback(const uint32_t& aKey, void* aValue)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_LatentPathingCallback(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_LatentPathingCallback(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_LatentPathingCallback
 
@@ -1338,12 +1338,12 @@ struct Table
 	void BSTScatterTableBase_GetAtImpl_LatentPathingCallback(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_LatentPathingCallback(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_LatentPathingCallback(const uint32_t& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_LatentPathingCallback(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_GetAt_LatentPathingCallback(t->entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_LatentPathingCallback
 
@@ -1359,13 +1359,13 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(Table* t, Entry* apTable) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &entries[t->cursor];
+            Entry* e = &apTable[t->cursor];
             if (!e->next) {
                 found = e;
             }
@@ -1411,13 +1411,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -1431,13 +1431,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -1474,9 +1474,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -1659,24 +1659,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -1785,13 +1785,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_LatentPathingCallback(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_LatentPathingCallback(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_LatentPathingCallback
 
@@ -1806,18 +1806,18 @@ uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a
 
 // @f4 0x141341de0
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast
 
@@ -1835,12 +1835,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_LatentPathingCallback(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_LatentPathingCallback(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback
 
@@ -1881,12 +1881,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -1896,7 +1896,7 @@ bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTSc
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -1905,7 +1905,7 @@ bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTSc
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -1976,15 +1976,15 @@ struct EventSinkLists
 void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSPathEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSPathEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1992,18 +1992,18 @@ void BSTEventSource_BSPathEvent_UnregisterSink(EventSinkLists* source, void* sin
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;

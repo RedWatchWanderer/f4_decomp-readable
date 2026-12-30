@@ -25,10 +25,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionRadio_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionRadio_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -41,10 +41,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionRadio_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionRadio_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -88,35 +88,35 @@ public:
 	unsigned long long pSubtypeKeyword;
 };
 
-bool BGSSceneActionRadio::BGSSceneActionRadio_Load(TESFile* file)
+bool BGSSceneActionRadio::BGSSceneActionRadio_Load(TESFile* apFile)
 {
-	bool ok = BGSSceneAction_Load(this, file);
+	bool ok = BGSSceneAction_Load(this, apFile);
 	unsigned int sharedValue;
 	unsigned int soundValue;
 	unsigned int outputValue;
 	while (hasMore(ok, this))
 	{
-		TESFile_NextChunk(file);
-		switch (TESFile_GetTESChunk(file))
+		TESFile_NextChunk(apFile);
+		switch (TESFile_GetTESChunk(apFile))
 		{
 		case 'ATAD':
 			sharedValue = 0;
-			ok = TESFile_GetChunkData_uint(file, &sharedValue, 4);
+			ok = TESFile_GetChunkData_uint(apFile, &sharedValue, 4);
 			pTopic = sharedValue;
 			break;
 		case 'CNEV':
 			sharedValue = 0;
-			TESFile_GetChunkData_uint(file, &sharedValue, 4);
+			TESFile_GetChunkData_uint(apFile, &sharedValue, 4);
 			pSubtypeKeyword = sharedValue;
 			break;
 		case 'DITH':
-			ok = TESFile_GetChunkData_uint(file, &soundValue, 4);
+			ok = TESFile_GetChunkData_uint(apFile, &soundValue, 4);
 			pSound = soundValue;
 			break;
 		case 'MANA':
 			goto done;
 		case 'XAMD':
-			ok = TESFile_GetChunkData_uint(file, &outputValue, 4);
+			ok = TESFile_GetChunkData_uint(apFile, &outputValue, 4);
 			pOutputModel = outputValue;
 			break;
 		default:
@@ -202,20 +202,20 @@ public:
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionRadio)
-void BGSSceneActionRadio::InitItem(BGSScene* scene)
+void BGSSceneActionRadio::InitItem(BGSScene* apParentScene)
 {
     uint32_t topicID;
-    uint32_t soundID;
-    uint32_t outputID;
-    uint32_t keywordID;
-    BGSSceneAction_InitItem(scene);
-    if (FixupForm(m_topic, scene, topicID) && m_topic) {
-        m_topic->m_ownerQuest = scene->m_parentQuest;
-        m_topic->TESTopic_SetSceneforTopic(scene);
+    uint32_t descriptorID;
+    uint32_t uioutputModelID;
+    uint32_t uisubtypeKeywordID;
+    BGSSceneAction_InitItem(apParentScene);
+    if (FixupForm(m_topic, apParentScene, topicID) && m_topic) {
+        m_topic->m_ownerQuest = apParentScene->m_parentQuest;
+        m_topic->TESTopic_SetSceneforTopic(apParentScene);
     }
-    FixupForm(m_sound, scene, soundID);
-    FixupForm(m_soundOutput, scene, outputID);
-    FixupForm(m_keyword, scene, keywordID);
+    FixupForm(m_sound, apParentScene, descriptorID);
+    FixupForm(m_soundOutput, apParentScene, uioutputModelID);
+    FixupForm(m_keyword, apParentScene, uisubtypeKeywordID);
 }
 }   // namespace ns_BGSSceneActionRadio_InitItem
 
@@ -250,13 +250,13 @@ public:
 };
 
 // RTTI: BGSSceneActionRadio, slot 5 (Copy).
-void BGSSceneActionRadio::BGSSceneActionRadio_Copy(const BGSSceneActionRadio& source)
+void BGSSceneActionRadio::BGSSceneActionRadio_Copy(const BGSSceneActionRadio& apCopy)
 {
-    BGSSceneAction::BGSSceneAction_Copy(source);
-    topic = source.topic;
-    sound = source.sound;
-    outputModel = source.outputModel;
-    subtypeKeyword = source.subtypeKeyword;
+    BGSSceneAction::BGSSceneAction_Copy(apCopy);
+    topic = apCopy.topic;
+    sound = apCopy.sound;
+    outputModel = apCopy.outputModel;
+    subtypeKeyword = apCopy.subtypeKeyword;
 }
 }   // namespace ns_BGSSceneActionRadio_Copy
 
@@ -557,14 +557,14 @@ public:
     TESTopic* pCurrentTopic;                // 0x58
 };
 
-void BGSSceneActionRadio::BGSSceneActionRadio_LoadGame(BGSScene* arg, BGSLoadFormBuffer* file)
+void BGSSceneActionRadio::BGSSceneActionRadio_LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    pTopicSound = dynamic_cast<BGSSoundDescriptorForm*>(ReadForm_1402c7ad0(file));
-    BGSLoadGameBuffer_LoadDataEndian(file, &fSoundDuration, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(file, &bSoundDone, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(file, &uiSoundID, 4, 4);
-    pCurrentTopic = dynamic_cast<TESTopic*>(ReadForm_1402c7ad0(file));
-    BGSSceneAction_LoadGame(arg, file);
+    pTopicSound = dynamic_cast<BGSSoundDescriptorForm*>(ReadForm_1402c7ad0(apLoadGameBuffer));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fSoundDuration, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bSoundDone, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiSoundID, 4, 4);
+    pCurrentTopic = dynamic_cast<TESTopic*>(ReadForm_1402c7ad0(apLoadGameBuffer));
+    BGSSceneAction_LoadGame(apParentScene, apLoadGameBuffer);
 }
 }   // namespace ns_BGSSceneActionRadio_LoadGame
 
@@ -622,14 +622,14 @@ public:
 };
 
 // src: reasoned name (vtable slot 12 of BGSSceneActionRadio: writes the running radio state to the save game)
-void BGSSceneActionRadio::SaveGame(BGSSaveFormBuffer* buffer)
+void BGSSceneActionRadio::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    buffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)m_sound, 0);
-    buffer->Write(m_volume);
-    buffer->Write(m_playing);
-    buffer->Write(m_soundID);
-    buffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)m_currentTopic, 0);
-    BGSSceneAction_SaveGame(buffer);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)m_sound, 0);
+    apSaveGameBuffer->Write(m_volume);
+    apSaveGameBuffer->Write(m_playing);
+    apSaveGameBuffer->Write(m_soundID);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)m_currentTopic, 0);
+    BGSSceneAction_SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_BGSSceneActionRadio_SaveGame
 
@@ -740,10 +740,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionRadio_lambda_6f150bf7_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionRadio_lambda_6f150bf7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -756,10 +756,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionRadio_lambda_ff1885d8_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionRadio_lambda_ff1885d8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -772,10 +772,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionRadio_lambda_f43d2f02_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionRadio_lambda_f43d2f02_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -792,10 +792,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionRadio_lambda_f43d2f02_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSceneActionRadio_lambda_f43d2f02_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -810,9 +810,9 @@ namespace ns_BGSSceneActionRadio_lambda_05d56d57_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSSceneActionRadio_lambda_05d56d57_operator_call(void*, void* entry)
+bool BGSSceneActionRadio_lambda_05d56d57_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_05d56d57_operator_call
@@ -824,9 +824,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSSceneActionRadio_lambda_05d56d57_helper_func_cdecl(void* const& item)
+bool BGSSceneActionRadio_lambda_05d56d57_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_05d56d57_helper_func_cdecl
@@ -848,12 +848,12 @@ struct FormTypeCollector1402c80b0 {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry1402c80b0* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1402c80b0(FormTypeCollector1402c80b0* collector, const FormEntry1402c80b0& entry)
+int CollectMatchingFormType_1402c80b0(FormTypeCollector1402c80b0* collector, const FormEntry1402c80b0& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -884,10 +884,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSSceneActionRadio_lambda_f0e7c03e_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSSceneActionRadio_lambda_f0e7c03e_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSSceneActionRadio_lambda_f0e7c03e_operator_call
@@ -914,15 +914,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSSoundDescriptorForm(FormReference<BGSSoundDescriptorForm>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSSoundDescriptorForm(FormReference<BGSSoundDescriptorForm>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSSoundDescriptorForm*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSSoundDescriptorForm*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -954,9 +954,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSSoundDescriptorForm.
-BGSSoundDescriptorForm* TESForm_DefaultFormIDResolver_BGSSoundDescriptorForm_operator_call(Context* context, const uint32_t* formID)
+BGSSoundDescriptorForm* TESForm_DefaultFormIDResolver_BGSSoundDescriptorForm_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSSoundDescriptorForm*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSSoundDescriptorForm*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSSoundDescriptorForm_operator_call
 

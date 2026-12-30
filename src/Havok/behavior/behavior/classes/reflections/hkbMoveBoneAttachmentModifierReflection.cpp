@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbMoveBoneAttachmentModifier(Object* apArg1)
+void cleanupLoadedObjecthkbMoveBoneAttachmentModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbMoveBoneAttachmentModifier
 
@@ -51,8 +51,8 @@ private:
 void* getVtablehkbMoveBoneAttachmentModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbMoveBoneAttachmentModifier shape(flag);
-    return *(void**)&shape;
+    hkbMoveBoneAttachmentModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbMoveBoneAttachmentModifier
 

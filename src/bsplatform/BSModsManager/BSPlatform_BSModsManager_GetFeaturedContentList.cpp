@@ -91,13 +91,13 @@ public:
 
 // Dispatches GetFeaturedContentList synchronously via GetFeaturedContentListAsync and flushes the platform request.
 // src: PC_PDB_2019 0x1425815d0
-BNetResult BSModsManager::GetFeaturedContentList(BSTArray<BSUserContent, BSTArrayHeapAllocator>& arOut) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSModsManager::GetFeaturedContentList(BSTArray<BSUserContent, BSTArrayHeapAllocator>& arContentList) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arContentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetFeaturedContentListAsync(std::bind(&BSModsManager::GetFeaturedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        uint64_t reqId = GetFeaturedContentListAsync(std::bind(&BSModsManager::GetFeaturedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

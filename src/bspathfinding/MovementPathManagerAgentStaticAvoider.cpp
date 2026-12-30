@@ -267,11 +267,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Keeps the
 // registry at +0x38 and asks it for its two interfaces, stored at +0x20 and +0x28.
-void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, IMovementControllerRegisterInterface& registry)
+void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = &registry;
-    registry.Find(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38))->Find(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController
@@ -613,14 +613,14 @@ void BSPathingStream_Trait_Write_BSPathingAvoidNode(BSPathingStreamWrite* stream
 
 // src: RTTI (slot 11 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Saves the
 // members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at +0xC0.
-void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* stream)
+void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* arStream)
 {
-    MovementErrorTracker_Write(agent->unk40, stream);
-    BSPathingStream_Trait_Write_BSPathingAvoidNode(stream, agent->unk78);
-    stream->WriteHandle(agent->unkB0);
-    stream->WriteFloat(agent->fErrorDistanceThreshold);
-    stream->WriteFloat(agent->fErrorTimeThreshold);
-    stream->WriteUInt32(agent->eState);
+    MovementErrorTracker_Write(agent->unk40, arStream);
+    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->unk78);
+    arStream->WriteHandle(agent->unkB0);
+    arStream->WriteFloat(agent->fErrorDistanceThreshold);
+    arStream->WriteFloat(agent->fErrorTimeThreshold);
+    arStream->WriteUInt32(agent->eState);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame
 
@@ -663,15 +663,15 @@ void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, 
 // src: RTTI (slot 12 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Loads what
 // slot 11 saves: the members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at
 // +0xC0.
-void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& stream)
+void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& arStream)
 {
-    MovementErrorTracker_Read(agent->unk40, &stream);
-    BSPathingStream_Trait_Read_BSPathingAvoidNode(&stream, agent->unk78);
-    stream.ReadHandle(agent->unkB0);
-    stream.ReadFloat(&agent->fErrorDistanceThreshold);
-    stream.ReadFloat(&agent->fErrorTimeThreshold);
+    MovementErrorTracker_Read(agent->unk40, &arStream);
+    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->unk78);
+    arStream.ReadHandle(agent->unkB0);
+    arStream.ReadFloat(&agent->fErrorDistanceThreshold);
+    arStream.ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;
-    stream.ReadUInt32(&value);
+    arStream.ReadUInt32(&value);
     agent->eState = value;
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame
@@ -689,11 +689,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE
@@ -831,14 +831,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPathManagerAgentStaticAvoider;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentStaticAvoider;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider
@@ -1361,13 +1361,13 @@ struct SampleBuffer
 bool BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(SampleBuffer* samples, uint32_t count);
 void BSPathingAvoidNode_Read(Sample* sample, BSPathingStreamRead* reader);
 
-bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* samples)
+bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* arRetVal)
 {
     uint32_t count;
     reader->ReadCount(&count);
-    BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(samples, count);
+    BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(arRetVal, count);
     for (uint32_t index = 0; index < count; ++index)
-        BSPathingAvoidNode_Read(&(*samples)[index], reader);
+        BSPathingAvoidNode_Read(&(*arRetVal)[index], reader);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode
@@ -1422,27 +1422,27 @@ struct BSPathingAvoidNodeArraySmall36 : BSTSmallArrayHeapAllocator<36>, BSTArray
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSPathingAvoidNodeArraySmall36::SetSize(uint32_t newSize)
+bool BSPathingAvoidNodeArraySmall36::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
     } else {
         uint32_t capacity = GetCapacity();
-        if (newSize > capacity) {
+        if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(newSize, 36  /* sizeof(BSPathingAvoidNode) */);
+                result = Allocate(aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
             } else {
-                result = Reallocate(newSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
+                result = Reallocate(aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
             }
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -1477,9 +1477,9 @@ struct SmallArray_14252f6d0
 
 void BSPathingAvoidNode_Write(Element_14252f6d0* element, BSPathingStreamWrite* stream) throw();
 
-bool BSPathingStreamWrite::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* arrayPtr)
+bool BSPathingStreamWrite::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* arVal)
 {
-    SmallArray_14252f6d0* array = (SmallArray_14252f6d0*)arrayPtr;
+    SmallArray_14252f6d0* array = (SmallArray_14252f6d0*)arVal;
     uint32_t count = array->size;
     Reserve(count);
     for (uint32_t i = 0; i < count; ++i) {
@@ -1496,9 +1496,9 @@ namespace ns_BSPathingStream_Trait_BSPathingAvoidNode_Write {
 
 void BSPathingAvoidNode_Write(void*, void*);
 
-bool BSPathingStream_Trait_BSPathingAvoidNode_Write(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSPathingAvoidNode_Write(char* arStream, char* arVal)
 {
-    BSPathingAvoidNode_Write(rdx, rcx);
+    BSPathingAvoidNode_Write(arVal, arStream);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingAvoidNode_Write

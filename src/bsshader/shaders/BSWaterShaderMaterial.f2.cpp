@@ -34,9 +34,9 @@ public:
 };
 
 // src: RTTI and the DoIsCopy virtual slot of BSShaderMaterial.
-bool BSWaterShaderMaterial::DoIsCopy(const BSShaderMaterial* other)
+bool BSWaterShaderMaterial::DoIsCopy(const BSShaderMaterial* apMaterial)
 {
-    const BSWaterShaderMaterial* water = static_cast<const BSWaterShaderMaterial*>(other);
+    const BSWaterShaderMaterial* water = static_cast<const BSWaterShaderMaterial*>(apMaterial);
     const float tolerance = 0.001f;
     return fabsf(shallowColor.x - water->shallowColor.x) < tolerance &&
            fabsf(shallowColor.y - water->shallowColor.y) < tolerance &&

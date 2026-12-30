@@ -173,18 +173,18 @@ public:
     BSSpinLock m_lock;
 };
 
-void CreatedObjectManager::IncrementRef(TESForm* form) {
-    if (!form) {
+void CreatedObjectManager::IncrementRef(TESForm* apAlchItem) {
+    if (!apAlchItem) {
         return;
     }
     BSAutoLock<BSSpinLock> guard(m_lock);
-    TableWrapper* wrapper = form->IsEnchantment() ? &m_tableB : &m_tableA;
+    TableWrapper* wrapper = apAlchItem->IsEnchantment() ? &m_tableB : &m_tableA;
     BSTScatterTableKernel<CreatedMagicItemTraits>* table = &wrapper->m_base;
     CreatedMagicItemEntry* found;
-    if (table->FindEntry(form->m_formID, found)) {
-        BGSCreatedObjectManager::CreatedMagicItemData val = found->val;
-        ++val.m_count;
-        table->InsertOrUpdate(form->m_formID, val);
+    if (table->FindEntry(apAlchItem->m_formID, found)) {
+        BGSCreatedObjectManager::CreatedMagicItemData createdData = found->val;
+        ++createdData.m_count;
+        table->InsertOrUpdate(apAlchItem->m_formID, createdData);
     }
 }
 }   // namespace ns_BGSCreatedObjectManager_IncrementRef

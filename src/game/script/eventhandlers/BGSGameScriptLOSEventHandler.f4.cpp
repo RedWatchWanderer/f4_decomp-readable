@@ -573,10 +573,10 @@ bool GameScript::LOSEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface&
     uint32_t uiNumEvents = 0;
     bool bResult = aStorage.LoadData(uiNumEvents) == BSStorageDefs::kSuccess;
     for (uint32_t i = 0; i < uiNumEvents && bResult; ++i) {
-        BSTSmartPointer<Internal::LOSEventData> spEvent;
-        bResult = Internal::LOSEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, aLoadedVersion, *pVM, spEvent);
-        if (spEvent)
-            LOSEventA.Add(spEvent);
+        BSTSmartPointer<Internal::LOSEventData> spdata;
+        bResult = Internal::LOSEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, aLoadedVersion, *pVM, spdata);
+        if (spdata)
+            LOSEventA.Add(spdata);
         else
             arDataValid = false;
     }
@@ -723,11 +723,11 @@ struct LOSEventHandler
 
 void GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl(LOSEventHandler* self, void* a, void* b, void* c, void* d, void* e, bool flag);
 
-void LOSEventHandler::GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(void* a, void* b, void* c, void* d, void* e)
+void LOSEventHandler::GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(void* apObject, void* aViewer, void* asSourceNode, void* aTarget, void* asTargetNode)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
-    GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl(this, a, b, c, d, e, true);
+    GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl(this, apObject, aViewer, asSourceNode, aTarget, asTargetNode, true);
 }
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent
 
@@ -1312,30 +1312,30 @@ struct LocalRef {
     }
 };
 
-void LOSEventHandler::RegisterForDetectLOSEventsImpl(FuncObject* func,
+void LOSEventHandler::RegisterForDetectLOSEventsImpl(FuncObject* apObject,
                    void* aViewer, void* aTarget, uint8_t aeType)
 {
     if (aeType >= 2)
         return;
 
-    bool handled = false;
+    bool bfound = false;
     CallArgs args;
-    args.func = func;
+    args.func = apObject;
     args.arg3 = &aViewer;
     args.arg4 = &aTarget;
     args.arg5 = &aeType;
-    args.handled = &handled;
+    args.handled = &bfound;
 
     ArrayHolder* holder = &LOSEventA;
     BSTArray_ConditionalRemove_lambda_c89ef14c(holder, &args, true);
-    if (handled)
+    if (bfound)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
-    FuncObject* created = memory ? GameScript_Internal_LOSDetectionEventData_ctor(memory, func, aViewer, aTarget, aeType) : 0;
+    FuncObject* created = memory ? GameScript_Internal_LOSDetectionEventData_ctor(memory, apObject, aViewer, aTarget, aeType) : 0;
     LocalRef localRef(created);
 
     AllocatorFunctor functor;
@@ -1586,12 +1586,12 @@ namespace GameScript
             uint64_t lineOfSight;
         };
 
-        bool LOSEventData::LoadAndCreate(const BSStorage& storage, const BSScript::IVMSaveLoadInterface& saveLoadInterface,
-                                         const BSScript::IHandleReaderWriter& handleReaderWriter, uint16_t loadedVersion,
-                                         BSScript::IVirtualMachine& vm, BSTSmartPointer<LOSEventData>& newData)
+        bool LOSEventData::LoadAndCreate(const BSStorage& aStorage, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
+                                         const BSScript::IHandleReaderWriter& aHandleReaderWriter, uint16_t aLoadedVersion,
+                                         BSScript::IVirtualMachine& arVM, BSTSmartPointer<LOSEventData>& arNewData)
         {
             uint8_t uctype;
-            bool result = LoadValue(storage, uctype);
+            bool result = LoadValue(aStorage, uctype);
             if (uctype >= 2)
             {
                 const uint8_t* capturedType = &uctype;
@@ -1600,7 +1600,7 @@ namespace GameScript
                 message.vftable = BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_vftable;
                 message.eventType = &capturedType;
                 BSFixedString_ctor(&message.text);
-                vm.PostError(message, 2);
+                arVM.PostError(message, 2);
                 BSFixedString_dtor(&message.text);
                 BSScript_ICachedErrorMessage_dtor(&message);
                 result = false;
@@ -1625,14 +1625,14 @@ namespace GameScript
                 {
                     goto unknownType;
                 }
-                newData = created;
+                arNewData = created;
             unknownType:
-                if (newData.pointer)
+                if (arNewData.pointer)
                 {
-                    result = newData.pointer->Load(storage, saveLoadInterface, handleReaderWriter, loadedVersion, vm);
-                    if (!newData.pointer->object.pointer)
+                    result = arNewData.pointer->Load(aStorage, aSaveLoadInterface, aHandleReaderWriter, aLoadedVersion, arVM);
+                    if (!arNewData.pointer->object.pointer)
                     {
-                        newData.Reset();
+                        arNewData.Reset();
                     }
                 }
             }
@@ -1798,10 +1798,10 @@ static inline bool ReadUInt64(const BSStorage& a_storage, uint64_t& a_out)
 
 bool GameScript::Internal::LOSEventData::Load(
     const BSStorage& a_storage,
-    const BSScript::IVMSaveLoadInterface& a_saveLoad,
-    const BSScript::IHandleReaderWriter& a_handleRW,
+    const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
+    const BSScript::IHandleReaderWriter& aHandleReaderWriter,
     uint16_t a_version,
-    BSScript::IVirtualMachine& a_vm)
+    BSScript::IVirtualMachine& arVM)
 {
     uint64_t objHandle = 0;
     bool ok = ReadUInt64(a_storage, objHandle);
@@ -1819,8 +1819,8 @@ bool GameScript::Internal::LOSEventData::Load(
         }
     } else {
         if (!ok ||
-            !a_handleRW.ParseHandle(a_storage, viewerHandle) ||
-            !a_handleRW.ParseHandle(a_storage, targetHandle)) {
+            !aHandleReaderWriter.ParseHandle(a_storage, viewerHandle) ||
+            !aHandleReaderWriter.ParseHandle(a_storage, targetHandle)) {
             ok = false;
         }
     }
@@ -1835,7 +1835,7 @@ bool GameScript::Internal::LOSEventData::Load(
         }
     }
 
-    if (!a_saveLoad.GetReadableObject(objHandle, object)) {
+    if (!aSaveLoadInterface.GetReadableObject(objHandle, object)) {
         BSScript::Object* old = object;
         if (old) {
             object = 0;
@@ -1847,7 +1847,7 @@ bool GameScript::Internal::LOSEventData::Load(
 
         HandleRefCapture cap = { &objHandle };
         CachedErrorMessageStub errMsg(cap);
-        a_vm.ReportError(errMsg.base.base, 2);
+        arVM.ReportError(errMsg.base.base, 2);
     }
 
     return ok;
@@ -1937,23 +1937,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x141331a40
-void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& message, const BSScript::IObjectHandlePolicy& policy) const
+void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const BSScript::IObjectHandlePolicy& policy) const
 {
-    char objectText[1024];
+    char sobjectName[1024];
     if (object) {
-        object->CastToString(objectText, 1024, false);
+        object->CastToString(sobjectName, 1024, false);
     } else {
-        strcpy_s(objectText, 1024, "<nullptr>");
+        strcpy_s(sobjectName, 1024, "<nullptr>");
     }
     BSFixedString viewerText;
-    BSFixedString targetText;
+    BSFixedString targetString;
     policy.ConvertHandleToString(viewerHandle, viewerText);
-    policy.ConvertHandleToString(targetHandle, targetText);
-    BSStringT<char, 1024, FixedLengthMemoryManagementPol> text;
+    policy.ConvertHandleToString(targetHandle, targetString);
+    BSStringT<char, 1024, FixedLengthMemoryManagementPol> smessageBuffer;
     const int32_t state = lost;
-    const char* targetName = targetText.QString();
-    text.SPrintF(str_s_Viewer_s_Target_s_Detection_LOS_s, objectText, viewerText.QString(), targetName, state == 0 ? "gained" : "lost");
-    message = text.c_str();
+    const char* targetName = targetString.QString();
+    smessageBuffer.SPrintF(str_s_Viewer_s_Target_s_Detection_LOS_s, sobjectName, viewerText.QString(), targetName, state == 0 ? "gained" : "lost");
+    arsMessage = smessageBuffer.c_str();
 }
 
 }
@@ -2155,18 +2155,18 @@ struct ContextScope
     int32_t previous;
 };
 
-bool BGSGameScriptLOSEventHandler_lambda_5016f41b_operator_call(Functor* functor, ResultBuffer* results)
+bool BGSGameScriptLOSEventHandler_lambda_5016f41b_operator_call(Functor* functor, ResultBuffer* arArgs)
 {
     ContextScope scope(0x12);
-    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(results, 2);
+    BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 2);
 
     LocalVariable bound;
     BindScriptObject(&bound, *functor->firstObject, (*functor->owner)->vm);
-    bound.Swap(results->slots->first);
+    bound.Swap(arArgs->slots->first);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     BindScriptObject(&bound, *functor->secondObject, (*functor->owner)->vm);
-    bound.Swap(results->slots->second);
+    bound.Swap(arArgs->slots->second);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     return true;
@@ -2274,7 +2274,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->uiValue = 0;
     if (obj) {
@@ -2284,7 +2284,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x40, &tp.ptr)) {
+            if (arVM->ResolveType(0x40, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2295,11 +2295,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x40, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x40, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

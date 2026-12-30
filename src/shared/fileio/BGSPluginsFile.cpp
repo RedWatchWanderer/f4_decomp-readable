@@ -36,9 +36,9 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* text);
 // Names the string that holds the plugin list.  src: reasoned name
 void* PluginsFile_GetPluginsFileAndPath(void* self)
 {
-    FixedStringBuffer260 buffer;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
-    const char* text = buffer.m_pData ? buffer.m_pData : str_empty;
+    FixedStringBuffer260 outPath;
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&outPath, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
+    const char* text = outPath.m_pData ? outPath.m_pData : str_empty;
     BSFixedString_ctor_char(self, text);
     return self;
 }
@@ -235,11 +235,11 @@ struct SearchContext {
 };
 
 int32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(SearchContext* context, void** key);
-int32_t AddUnique_BSFixedString_BSTArrayHeapAllocator(SearchContext* context, void** key)
+int32_t AddUnique_BSFixedString_BSTArrayHeapAllocator(SearchContext* arArray, void** arValue)
 {
-    int32_t result = context->Find(key);
+    int32_t result = arArray->Find(arValue);
     if (result == -1)
-        result = BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(context, key);
+        result = BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(arArray, arValue);
     return result;
 }
 }   // namespace ns_AddUnique_BSFixedString_BSTArrayHeapAllocator
@@ -260,16 +260,16 @@ struct FixedStringArray {
 };
 
 // Constructs count strings at data[index], copying each one from value.
-void BSTArray_ConstructItems_BSFixedString(FixedStringArray* array, uint32_t index, uint32_t count, const BSFixedString& value)
+void BSTArray_ConstructItems_BSFixedString(FixedStringArray* array, uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0)
 {
-    BSFixedString* slot = array->data + index;
-    if (count == 0)
+    BSFixedString* slot = array->data + aiStartIndex;
+    if (aiCount == 0)
         return;
 
-    uint64_t remaining = count;
+    uint64_t remaining = aiCount;
     do {
         if (slot)
-            slot->BSFixedString::BSFixedString(value);
+            slot->BSFixedString::BSFixedString(aP0);
         ++slot;
     } while (--remaining);
 }
@@ -284,11 +284,11 @@ public:
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.
-int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<void**>(data)[i] == arValue) {
             index = i;
         }
     }
@@ -338,8 +338,8 @@ struct Setting {
     Setting(void* a2, void* a3);
 };
 
-Setting::Setting(void* a2, void* a3)
-    : defVal(a2), name(a3), vtbl(SettingT_INISettingCollection_vftable)
+Setting::Setting(void* apID, void* apString)
+    : defVal(apID), name(apString), vtbl(SettingT_INISettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -381,7 +381,7 @@ extern const AllocatorOperations BSTArrayBase_IAllocatorFunctor_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, ArrayAllocator* allocator,
                       uint32_t capacity, uint32_t elementSize);
 
-uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringArray* array, const BSFixedString& value)
+uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringArray* array, const BSFixedString& aValue)
 {
     ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
     const uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(BSFixedString));
@@ -391,7 +391,7 @@ uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringA
     {
         BSFixedString* slot = array->entries + index;
         if (slot)
-            slot->BSFixedString_ctor_2(value);
+            slot->BSFixedString_ctor_2(aValue);
     }
     return index;
 }

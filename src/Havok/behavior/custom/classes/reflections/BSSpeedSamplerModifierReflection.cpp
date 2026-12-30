@@ -23,9 +23,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSSpeedSamplerModifier(Object* apArg1)
+void cleanupLoadedObjectBSSpeedSamplerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSSpeedSamplerModifier
 
@@ -55,8 +55,8 @@ void* getVtableBSSpeedSamplerModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	BSSpeedSamplerModifier obj(flag);
-	return *(void**)(&obj);
+	BSSpeedSamplerModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtableBSSpeedSamplerModifier
 

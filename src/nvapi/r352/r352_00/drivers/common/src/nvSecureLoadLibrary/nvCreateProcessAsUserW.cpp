@@ -26,11 +26,11 @@ extern LocalCreateProcessAsUserW pfnCreateProcessAsUserW;        // its CreatePr
 extern "C" int __cdecl nvCreateProcessAsUserW(void* hToken, const wchar_t* lpApplicationName, wchar_t* lpCommandLine,
     SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const wchar_t* lpCurrentDirectory,
-    STARTUPINFOW* lpStartupInfo, int dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
+    STARTUPINFOW* lpStartupInfo, int checkForNvidiaSignature, PROCESS_INFORMATION* lpProcessInformation)
 {
     SetLastError(0);
 
-    if (!ValidateCreateProcessParameters(lpApplicationName, lpCommandLine, dwSecureFlags))
+    if (!ValidateCreateProcessParameters(lpApplicationName, lpCommandLine, checkForNvidiaSignature))
     {
         return 0;
     }

@@ -85,9 +85,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ThirdPersonState_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool ThirdPersonState_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -103,10 +103,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ThirdPersonState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ThirdPersonState_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -222,8 +222,8 @@ public:
     bool b130;
 };
 
-ThirdPersonState::ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId)
-    : TESCameraState(cameraPtr, stateId),
+ThirdPersonState::ThirdPersonState(TESCamera* arCamera, uint32_t auiID)
+    : TESCameraState(arCamera, auiID),
       rotation(NiQuaternion_IDENTITY),
       prevRotation(NiQuaternion_IDENTITY),
       translation(NiPoint3_ZERO),
@@ -309,14 +309,14 @@ extern uint8_t FixedStrings_strCameraControlNode;
 void* ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* allocator, void* arg, uint32_t* local, uint32_t zero);
 NiAVObject* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool flag2);
 
-void ThirdPersonState::Init3D(void* arg)
+void ThirdPersonState::Init3D(void* ar3DRoot)
 {
     uint32_t local = 0x15;
-    void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer_2, arg, &local, 0);
+    void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer_2, ar3DRoot, &local, 0);
     p3rdPersonCameraObj = created;
 
     bool enabled = true;
-    NiAVObject* found = BSUtilities_GetObjectByName(arg, &FixedStrings_strCameraControlNode, enabled, enabled);
+    NiAVObject* found = BSUtilities_GetObjectByName(ar3DRoot, &FixedStrings_strCameraControlNode, enabled, enabled);
     if (found != 0)
         p3rdPersonFOVControl = found->unk20();
     else
@@ -443,12 +443,12 @@ void ThirdPersonState::ThirdPersonState_UpdateTranslation()
 {
     NiQuaternion rotation;
     GetRotation(rotation);
-    NiMatrix3 matrix;
-    rotation.ToRotation(matrix);
+    NiMatrix3 rotMatrix;
+    rotation.ToRotation(rotMatrix);
     angularVelocity.x = NiPoint3_ZERO;
     angularVelocity.y = NiPoint3_ZERO_y;
     angularVelocity.z = NiPoint3_ZERO_z;
-    ThirdPersonState_UpdateTranslation_NiMatrix3(matrix, false);
+    ThirdPersonState_UpdateTranslation_NiMatrix3(rotMatrix, false);
 }
 }   // namespace ns_ThirdPersonState_UpdateTranslation
 
@@ -1077,14 +1077,14 @@ void BSFixedString_ctor_char(Object* name, const char* text);
 void atexit_atonexit(void* arg);
 void BSFixedString_operator_assign(void* target, const Object* name);
 
-void ThirdPersonState::SetAnimatedBone(NiAVObject* incoming, bool flag)
+void ThirdPersonState::SetAnimatedBone(NiAVObject* apBone, bool abBlendAnimation)
 {
     NiAVObject* previous = spAnimatedBone;
-    if (previous != incoming)
+    if (previous != apBone)
     {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->m_uiRefCount);
-        spAnimatedBone = incoming;
+        if (apBone != 0)
+            _InterlockedIncrement(&apBone->m_uiRefCount);
+        spAnimatedBone = apBone;
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
     }
@@ -1111,7 +1111,7 @@ void ThirdPersonState::SetAnimatedBone(NiAVObject* incoming, bool flag)
     current = spAnimatedBone;
     float one = real_3f800000;
     fAnimationBlendDirection = (current != 0) ? one : real_bf800000;
-    if (!flag)
+    if (!abBlendAnimation)
     {
         fAnimationBlend = (current != 0) ? one : 0.0f;
     }
@@ -1442,32 +1442,32 @@ struct ThirdPersonState {
   void HandleLookInput(const NiPoint2 &input);
 };
 // src: ThirdPersonState RTTI slot 21 and public modding headers
-void ThirdPersonState::HandleLookInput(const NiPoint2 &input) {
+void ThirdPersonState::HandleLookInput(const NiPoint2 &arInput) {
   const float pi = 3.141592654f;
-  CameraActor *actor = 0;
-  if (PlayerCamera_GetCameraTarget(camera, &actor)) {
+  CameraActor *spTarget = 0;
+  if (PlayerCamera_GetCameraTarget(camera, &spTarget)) {
     if (freeRotationEnabled) {
-      if (actor->methods->shouldPivotToFaceCamera(actor))
+      if (spTarget->methods->shouldPivotToFaceCamera(spTarget))
         freeRotation.x = 0;
-      if (actor == TESObjectREFR_pPlayerRefr) {
+      if (spTarget == TESObjectREFR_pPlayerRefr) {
         if (PlayerCamera_QCameraEquals(camera, 12)) {
           freeRotation +=
-              NiPoint2(input.x, -input.y) * fFreeRotationDialogueSpeed_G_uValue_str * appTimer_fRealTimeDelta;
+              NiPoint2(arInput.x, -arInput.y) * fFreeRotationDialogueSpeed_G_uValue_str * appTimer_fRealTimeDelta;
         } else {
-          freeRotation += input * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
+          freeRotation += arInput * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
           BSWrap_float(&freeRotation.x, -pi, pi);
-          float base = Actor_GetLooking(actor);
+          float base = Actor_GetLooking(spTarget);
           float high = base + pi * 0.5f, low = base - pi * 0.5f;
           if (freeRotation.y > high)
             freeRotation.y = high;
           else if (!(freeRotation.y >= low))
             freeRotation.y = low;
-          Actor_ModLooking(actor, -freeRotation.y);
+          Actor_ModLooking(spTarget, -freeRotation.y);
           freeRotation.y = 0;
         }
       } else {
         freeRotation +=
-            NiPoint2(input.x, -input.y) * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
+            NiPoint2(arInput.x, -arInput.y) * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
         float high = -(DEG_TO_RAD_ThirdPersonState * fPlayerMaxLookDown_uValue_str),
               low = -(DEG_TO_RAD_ThirdPersonState * fPlayerMaxLookUp_uValue_str);
         if (freeRotation.y > high)
@@ -1476,14 +1476,14 @@ void ThirdPersonState::HandleLookInput(const NiPoint2 &input) {
           freeRotation.y = low;
       }
     }
-    float pitch = -Actor_GetLooking(actor);
-    if (actor != TESObjectREFR_pPlayerRefr)
+    float pitch = -Actor_GetLooking(spTarget);
+    if (spTarget != TESObjectREFR_pPlayerRefr)
       pitch = freeRotation.y;
     if (!(pitch >= 0))
       pitchZoomOffset = pitch * (-2.0f / pi) * fPitchZoomOutMaxDist_G_uValue_str;
   }
-  if (actor)
-    actor->handle.release();
+  if (spTarget)
+    spTarget->handle.release();
 }
 }   // namespace ns_ThirdPersonState_HandleLookInput
 
@@ -1518,10 +1518,10 @@ extern float fMinCurrentZoom_G_uValue_str;
 extern float fFreeRotationSpeed_G_uValue_str;
 extern float appTimer_fRealTimeDelta;
 
-void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* input)
+void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* arInput)
 {
     if (BSTSingletonSDMBase_pinstanceS_PlayerControls->enabled) {
-        float delta = fThumbstickZoomSpeed_G_uValue_str * input->y;
+        float delta = fThumbstickZoomSpeed_G_uValue_str * arInput->y;
         if (bInvertYValues_G_uValue_str)
             delta *= -1.0f;
         fTargetZoomOffset -= delta;
@@ -1533,7 +1533,7 @@ void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* 
         fZoomChange += change < 0.0f ? -change : change;
         fCurrentZoomOffset = fTargetZoomOffset;
     }
-    FreeRotation_x += fFreeRotationSpeed_G_uValue_str * input->x * appTimer_fRealTimeDelta;
+    FreeRotation_x += fFreeRotationSpeed_G_uValue_str * arInput->x * appTimer_fRealTimeDelta;
 }
 }   // namespace ns_ThirdPersonState_HandleFreeRotationInput
 
@@ -1594,25 +1594,25 @@ struct Cls_c {
 
 extern "C" bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* obj);
 
-bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* obj)
+bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* apObj)
 {
-    void* v = reinterpret_cast<ThirdPersonState*>(obj)->ptr28;
+    void* v = reinterpret_cast<ThirdPersonState*>(apObj)->ptr28;
     if (v != nullptr) {
         void* p = pPlayer_2;
         void* r = reinterpret_cast<void* (*)(void*)>(
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(
                 *reinterpret_cast<void**>(p)) + 0x460))(p);
-        if (obj != r) {
+        if (apObj != r) {
             ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(v));
         }
-        Cls_c local;
-        local.f00 = 0.0f;
-        local.unk08 = nullptr;
-        local.unk10 = nullptr;
-        local.unk18 = 0;
-        void** vtbl = *reinterpret_cast<void***>(obj);
+        Cls_c updateData;
+        updateData.f00 = 0.0f;
+        updateData.unk08 = nullptr;
+        updateData.unk10 = nullptr;
+        updateData.unk18 = 0;
+        void** vtbl = *reinterpret_cast<void***>(apObj);
         reinterpret_cast<void (*)(NiAVObject*, Cls_c*)>(
-            vtbl[0x1a0 / 8])(obj, &local);
+            vtbl[0x1a0 / 8])(apObj, &updateData);
     }
     return true;
 }
@@ -1681,17 +1681,17 @@ struct Vtbl {
     bool (*unk8a8)(void* self);
 };
 
-extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, void** param)
+extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, void** arspTarget)
 {
-    void* obj = *param;
+    void* obj = *arspTarget;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
     if (vtbl->unk8a8(obj)) {
         return self->fCurrentYaw;
     }
-    if (Actor_UseScreenSpaceMovement(*param) && self->uiID != 5) {
+    if (Actor_UseScreenSpaceMovement(*arspTarget) && self->uiID != 5) {
         return 0.0f;
     }
-    void* obj2 = *param;
+    void* obj2 = *arspTarget;
     Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(obj2);
     return reinterpret_cast<float(*)(void*)>(vtbl2->unk638)(obj2);
 }
@@ -1728,10 +1728,10 @@ namespace ns_ThirdPersonState_lambda_d0e9b8da_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ThirdPersonState_lambda_d0e9b8da_operator_call(unsigned int* apValue, void** appObject)
+bool ThirdPersonState_lambda_d0e9b8da_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ThirdPersonState_lambda_d0e9b8da_operator_call
@@ -1741,10 +1741,10 @@ namespace ns_ThirdPersonState_lambda_a873896e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ThirdPersonState_lambda_a873896e_operator_call(unsigned int* apValue, void** appObject)
+bool ThirdPersonState_lambda_a873896e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ThirdPersonState_lambda_a873896e_operator_call
@@ -1755,9 +1755,9 @@ namespace ns_ThirdPersonState_lambda_bf8da274_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ThirdPersonState_lambda_bf8da274_operator_call(void*, void** handle)
+bool ThirdPersonState_lambda_bf8da274_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ThirdPersonState_lambda_bf8da274_operator_call
@@ -1767,9 +1767,9 @@ namespace ns_ThirdPersonState_lambda_bf8da274_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool ThirdPersonState_lambda_bf8da274_helper_func_cdecl(void* entry)
+bool ThirdPersonState_lambda_bf8da274_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ThirdPersonState_lambda_bf8da274_helper_func_cdecl
@@ -1781,10 +1781,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ThirdPersonState_lambda_9929b121_operator_call(void* context, ManagedObject* const& object)
+bool ThirdPersonState_lambda_9929b121_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1816,13 +1816,13 @@ bool ThirdPersonState_lambda_9929b121_helper_func_cdecl(ManagedObject* const& ob
 namespace ns_ThirdPersonState_lambda_993b9039_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int ThirdPersonState_lambda_993b9039_operator_call(const EntryFilter* self, const void* const* entry)
+int ThirdPersonState_lambda_993b9039_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -1858,9 +1858,9 @@ struct Functor
     }
 };
 
-uint32_t ThirdPersonState_lambda_885f0b06_operator_call(Functor* self, Form** form)
+uint32_t ThirdPersonState_lambda_885f0b06_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ThirdPersonState_lambda_885f0b06_operator_call
 

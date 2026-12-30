@@ -27,14 +27,14 @@ struct BoneAttachment
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, uint32_t value);
 
-void finishLoadedObjecthkaBoneAttachment(BoneAttachment* attachment, int value)
+void finishLoadedObjecthkaBoneAttachment(BoneAttachment* p, int finishing)
 {
-    if (attachment == 0)
+    if (p == 0)
         return;
-    void** vtableSlot = &attachment->vtable;
-    BoneAttachment* self = attachment;
+    void** vtableSlot = &p->vtable;
+    BoneAttachment* self = p;
     *vtableSlot = &hkaBoneAttachment_vftable;
-    uint32_t arg = value;
+    uint32_t arg = finishing;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x10, arg);
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&self->unk68, arg);
 }
@@ -51,9 +51,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaBoneAttachment(Object* apArg1)
+void cleanupLoadedObjecthkaBoneAttachment(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaBoneAttachment
 
@@ -77,11 +77,11 @@ struct LocalHkaBoneAttachment
 
 void* getVtablehkaBoneAttachment()
 {
-    LocalHkaBoneAttachment obj;
-    obj.vtable = (void*)hkaBoneAttachment_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.s1, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.s2, 0);
-    return obj.vtable;
+    LocalHkaBoneAttachment u;
+    u.vtable = (void*)hkaBoneAttachment_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.s1, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.s2, 0);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkaBoneAttachment
 

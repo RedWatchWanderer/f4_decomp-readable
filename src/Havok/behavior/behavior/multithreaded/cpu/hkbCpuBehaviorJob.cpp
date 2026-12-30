@@ -33,9 +33,9 @@ struct JobQueueEntry {
     uint8_t unk52;
 };
 
-extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, JobQueueEntry* job)
+extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue, JobQueueEntry* nextJobOut)
 {
-    uint8_t* rbx = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(job) + 0x10);
+    uint8_t* rbx = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(nextJobOut) + 0x10);
 
     TlsSlot* tls = static_cast<TlsSlot*>(TlsGetValue(hkMonitorStream_m_instance));
     uint8_t* cursor2 = tls->cursor;
@@ -63,7 +63,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, Job
         tls2->cursor = rcx + 0x10;
     }
 
-    int result = hkJobQueue_finishJobAndGetNextJob(self, job, job, 0);
+    int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, 0);
 
     TlsSlot* tls3 = static_cast<TlsSlot*>(TlsGetValue(hkMonitorStream_m_instance));
     uint8_t* rcx2 = tls3->cursor;
@@ -151,11 +151,11 @@ void hkbWorld_updateCharacter(float timestep, void* character, hkbCharacter* wor
 int hkJobQueue_finishJobAndGetNextJob(CharacterJobQueue* queue, const JobQueueEntry& job, JobQueueEntry& nextJob, int flags);
 
 // Runs one character update job, then fetches the next job.
-int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* queue, JobQueueEntry& job) {
+int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* jobQueue, JobQueueEntry& nextJobOut) {
     BeginTimerList("LtprocessUpdateCharacterJob", "StupdateCharacter");
-    hkbWorld_updateCharacter(job.timestep, job.character, job.world, job.world->m_world);
+    hkbWorld_updateCharacter(nextJobOut.timestep, nextJobOut.character, nextJobOut.world, nextJobOut.world->m_world);
     WriteTimer("StfinishJobAndGetNextJob");
-    int result = hkJobQueue_finishJobAndGetNextJob(queue, job, job, 0);
+    int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, 0);
     WriteTimer("lt");
     return result;
 }
@@ -292,13 +292,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x141fae630
-void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetupInOut, hkbGenerateNodesJob &job,
+void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, hkbGenerateNodesJob &job,
                                       hkbBehaviorGraph::GenerateWorkingData &data) {
   TIMER_INTERN("TtinitNodeSetup")
-  hkbGenerator *node = static_cast<hkbGenerator *>(static_cast<void *>(nodeSetupInOut.m_node));
-  nodeSetupInOut.m_data = 0;
-  nodeSetupInOut.m_dataSizeBytes = 0;
-  switch (nodeSetupInOut.m_nodeType) {
+  hkbGenerator *node = static_cast<hkbGenerator *>(static_cast<void *>(nodeSetup.m_node));
+  nodeSetup.m_data = 0;
+  nodeSetup.m_dataSizeBytes = 0;
+  switch (nodeSetup.m_nodeType) {
   case 4: {
     TIMER_INTERN("TthkbClipGenerator")
     initAttributes(job, data.m_behaviorGraph);
@@ -307,19 +307,19 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetupInO
   }
   case 6: {
     TIMER_LIST("LthkbModifierGenerator", "StflattenModifiers")
-    hkLocalArray<hkbModifier *> modifiersLeafFirst(16);
+    hkLocalArray<hkbModifier *> modifiers(16);
     hkbBehaviorGraph &graph = data.m_behaviorGraph;
     hkbCpuUtils::flattenModifiers(static_cast<hkbModifier *>(static_cast<void *>(hkbBehaviorGraph_getNodeClone(&graph, node->m_modifier))),
-                                  graph, modifiersLeafFirst);
+                                  graph, modifiers);
     TIMER_INTERN("StinitModifierInfos")
-    const int numModifiers = modifiersLeafFirst.getSize();
+    const int numModifiers = modifiers.getSize();
     if (numModifiers > 0) {
-      nodeSetupInOut.m_dataSizeBytes = numModifiers * sizeof(hkbModifierInfo);
-      hkbModifierInfo *infos = static_cast<hkbModifierInfo *>(hkMemoryRouter_easyAlloc(hkMemoryRouter::getInstance().temp(), nodeSetupInOut.m_dataSizeBytes));
-      nodeSetupInOut.m_data = infos;
+      nodeSetup.m_dataSizeBytes = numModifiers * sizeof(hkbModifierInfo);
+      hkbModifierInfo *infos = static_cast<hkbModifierInfo *>(hkMemoryRouter_easyAlloc(hkMemoryRouter::getInstance().temp(), nodeSetup.m_dataSizeBytes));
+      nodeSetup.m_data = infos;
       pushBackPtr(data.m_behaviorGraph.m_modifierInfoBuffers, infos);
       for (int i = 0; i < numModifiers; i++) {
-        hkbModifier *modifier = modifiersLeafFirst[i];
+        hkbModifier *modifier = modifiers[i];
         infos[i].m_modifier = modifier;
         infos[i].m_modifierType = modifier->m_nodeType;
       }
@@ -360,9 +360,9 @@ struct hkMemoryRouter {
 
 typedef uint64_t Elem;
 
-Elem* hkAllocateStack_hkbModifier(int numElems) {
+Elem* hkAllocateStack_hkbModifier(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -514,9 +514,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkbGenerateNodesJob_pushBack
@@ -587,12 +587,12 @@ int hkbBehaviorGraph_getNumAttributes(hkbBehaviorGraph* source);
 
 // Takes the count the source object reports and, while the target holds no pending
 // pointer yet, records the count and the pointer stored beside it.
-void addAttributesToJob(hkbGenerateNodesJob& target, hkbBehaviorGraph* source)
+void addAttributesToJob(hkbGenerateNodesJob& job, hkbBehaviorGraph* behavior)
 {
-    int32_t count = hkbBehaviorGraph_getNumAttributes(source);
-    if (count != 0 && target.m_attributes == 0) {
-        target.m_numAttributes = static_cast<uint16_t>(count);
-        target.m_attributes = source->m_data->m_attributeDefaults_m_data;
+    int32_t count = hkbBehaviorGraph_getNumAttributes(behavior);
+    if (count != 0 && job.m_attributes == 0) {
+        job.m_numAttributes = static_cast<uint16_t>(count);
+        job.m_attributes = behavior->m_data->m_attributeDefaults_m_data;
     }
 }
 }   // namespace ns_addAttributesToJob
@@ -650,11 +650,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

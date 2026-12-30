@@ -67,14 +67,14 @@ bool NiLight_IsEqual(NiPointLight* light, NiPointLight* other);  // NiLight::IsE
 
 // src: modding community (NiObject::IsEqual, overridden by NiPointLight) and RTTI. Equal when the base light is equal
 // and all three attenuation terms are the same.
-bool IsEqual(NiPointLight* light, NiPointLight* other)
+bool IsEqual(NiPointLight* light, NiPointLight* pObject)
 {
-    if (!NiLight_IsEqual(light, other)) {
+    if (!NiLight_IsEqual(light, pObject)) {
         return false;
     }
-    if (light->constantAttenuation != other->constantAttenuation ||
-        light->linearAttenuation != other->linearAttenuation ||
-        light->quadraticAttenuation != other->quadraticAttenuation) {
+    if (light->constantAttenuation != pObject->constantAttenuation ||
+        light->linearAttenuation != pObject->linearAttenuation ||
+        light->quadraticAttenuation != pObject->quadraticAttenuation) {
         return false;
     }
     return true;

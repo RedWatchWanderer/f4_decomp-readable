@@ -92,9 +92,9 @@ static inline __m128 unitDirection(const __m128& zero, PackedFloat4 direction) {
     return _mm_and_ps(finite, _mm_and_ps(nonzero, unit));
 }
 
-NiTransform BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const NiPoint3& forward, const NiTransform& input) {
+NiTransform BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const NiPoint3& avWorldVec, const NiTransform& aObjectWorldTrans) {
     const __m128 zero = _mm_setzero_ps();
-    AlignedDirection seed = AlignedDirection::fromXYZ(forward.x, forward.y, forward.z);
+    AlignedDirection seed = AlignedDirection::fromXYZ(avWorldVec.x, avWorldVec.y, avWorldVec.z);
     PackedFloat4 n = unitDirection(zero, seed.load());
     float x = _mm_cvtss_f32(n);
     float y = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0x55));
@@ -118,10 +118,10 @@ NiTransform BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const 
     __m128 side = normalize3(zero, cross3(axis, n));
     __m128 up = normalize3(zero, cross3(side, n));
     NiTransform result;
-    result.rows[0] = transformRow(input.rows[0], up, side, n, w);
-    result.rows[1] = transformRow(input.rows[1], up, side, n, w);
-    result.rows[2] = transformRow(input.rows[2], up, side, n, w);
-    result.rows[3] = transformRow(input.rows[3], up, side, n, w);
+    result.rows[0] = transformRow(aObjectWorldTrans.rows[0], up, side, n, w);
+    result.rows[1] = transformRow(aObjectWorldTrans.rows[1], up, side, n, w);
+    result.rows[2] = transformRow(aObjectWorldTrans.rows[2], up, side, n, w);
+    result.rows[3] = transformRow(aObjectWorldTrans.rows[3], up, side, n, w);
     return result;
 }
 }   // namespace ns_BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector

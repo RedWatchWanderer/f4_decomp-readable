@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpBallGun(Object* apArg1)
+void cleanupLoadedObjecthknpBallGun(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpBallGun
 
@@ -43,9 +43,9 @@ void hknpBallGun_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehknpBallGun()
 {
-    Result result;
-    hknpBallGun_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hknpBallGun_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpBallGun
 

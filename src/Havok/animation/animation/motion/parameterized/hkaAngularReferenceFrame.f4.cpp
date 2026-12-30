@@ -33,11 +33,11 @@ public:
 };
 hkaAngularReferenceFrame::hkaAngularReferenceFrame(const MotionExtractionOptions& options)
     : hkaDefaultAnimatedReferenceFrame(options,Angular) {
-    MotionExtractionOptions angular = options;
-    angular.allowTurning = true;
+    MotionExtractionOptions angOptions = options;
+    angOptions.allowTurning = true;
     hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = router->heap->blockAlloc(sizeof(hkaDefaultAnimatedReferenceFrame));
-    hkaDefaultAnimatedReferenceFrame* frame = new(memory) hkaDefaultAnimatedReferenceFrame(angular,Default);
+    hkaDefaultAnimatedReferenceFrame* frame = new(memory) hkaDefaultAnimatedReferenceFrame(angOptions,Default);
     initialize(frame);
     frame->removeReference();
 }

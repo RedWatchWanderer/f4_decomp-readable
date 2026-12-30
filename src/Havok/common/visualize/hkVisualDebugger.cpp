@@ -77,33 +77,33 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         if (IsOk(this_00) && (this_02 != (uint8_t *)0x0)) {
             if (IsOk(this_02)) {
                 {
-                    char s218 [512];
-                    uint8_t s2c8[32];
-                    hkErrStream_ctor(s2c8,(uint8_t *)(s218),0x200);
-                    hkOstream_operator_shl_char_2(s2c8,"Capturing simulation state to memory stream.");
-                    hkError_messageReport(-1,s218,"hkVisualDebugger.cpp",200);
-                    hkErrStream_dtor(s2c8);
+                    char reportBuf [512];
+                    uint8_t ostr[32];
+                    hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
+                    hkOstream_operator_shl_char_2(ostr,"Capturing simulation state to memory stream.");
+                    hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",200);
+                    hkErrStream_dtor(ostr);
                 }
                 hkVisualDebugger_createClient(self,(uint8_t *)0x0,this_02,this_00);
                 hkReferencedObject_removeReference(this_00);
                 hkReferencedObject_removeReference(this_02);
                 {
                 clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size + -1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
-                StrBuf m_s2a8;
-                hkVisualDebugger_createRequiredAndDefaultProcessList(self,clients_m_data,(uint8_t *)&m_s2a8);
+                StrBuf viewerNames;
+                hkVisualDebugger_createRequiredAndDefaultProcessList(self,clients_m_data,(uint8_t *)&viewerNames);
                 {
-                    char s218 [512];
-                    uint8_t s2c8[32];
-                    hkErrStream_ctor(s2c8,(uint8_t *)(s218),0x200);
-                    hkOstream_operator_shl_char_2(s2c8,m_s2a8.m_string.m_data);
-                    hkError_messageReport(-1,s218,"hkVisualDebugger.cpp",0xd5);
-                    hkErrStream_dtor(s2c8);
+                    char reportBuf [512];
+                    uint8_t ostr[32];
+                    hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
+                    hkOstream_operator_shl_char_2(ostr,viewerNames.m_string.m_data);
+                    hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",0xd5);
+                    hkErrStream_dtor(ostr);
                 }
                 streamWriter = hkOArchive_getStreamWriter(*(uint8_t **)(*(int64_t *)(clients_m_data + 8) + 0x30));
                 (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)streamWriter + 0x30)))(streamWriter);
-                m_s2a8.m_string.m_size = 0;
-                if ((int)m_s2a8.m_string.m_capacityAndFlags >= 0) {
-                    (**(vfunc_t **)(hkContainerTempAllocator_s_alloc + 0x20)) (&hkContainerTempAllocator_s_alloc,m_s2a8.m_string.m_data,m_s2a8.m_string.m_capacityAndFlags & 0x3fffffff);
+                viewerNames.m_string.m_size = 0;
+                if ((int)viewerNames.m_string.m_capacityAndFlags >= 0) {
+                    (**(vfunc_t **)(hkContainerTempAllocator_s_alloc + 0x20)) (&hkContainerTempAllocator_s_alloc,viewerNames.m_string.m_data,viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
                 }
                 }
                 goto LAB;
@@ -111,12 +111,12 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         }
     }
     {
-                    char s218 [512];
-                    uint8_t s2c8[32];
-                    hkErrStream_ctor(s2c8,(uint8_t *)(s218),0x200);
-                    hkOstream_operator_shl_char_2(s2c8,"Could not create memory stream for writing.");
-                    hkError_messageReport(-1,s218,"hkVisualDebugger.cpp",0xdc);
-                    hkErrStream_dtor(s2c8);
+                    char reportBuf [512];
+                    uint8_t ostr[32];
+                    hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
+                    hkOstream_operator_shl_char_2(ostr,"Could not create memory stream for writing.");
+                    hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",0xdc);
+                    hkErrStream_dtor(ostr);
                 }
 LAB:
 
@@ -204,8 +204,8 @@ void hkVisualDebugger::shutdown()
     hkSingleton_hkError_s_instance->vf10(0x1293adef, "Shutting down Visual Debugger..");
     int value10 = this->m_clients_m_size - 1;
     {
-        unsigned char tmp[512];
-        unsigned char tmp2[32];
+        unsigned char reportBuf[512];
+        unsigned char ostr[32];
         if (((int)(this->m_clients_m_size - 1)) >= 0)
         {
             int value2 = this->m_clients_m_size - 1;
@@ -214,10 +214,10 @@ void hkVisualDebugger::shutdown()
             {
                 hkVisualDebugger_writeStep(this, cur, 0.0f);
                 hkVisualDebugger_deleteClient(this, cur);
-                hkErrStream_ctor(tmp2, tmp, 0x200);
-                hkOstream_operator_shl_char_2(tmp2, "Client deleted.");
-                hkError_messageReport(-1, tmp, "hkVisualDebugger.cpp", 0x56);
-                hkErrStream_dtor(tmp2);
+                hkErrStream_ctor(ostr, reportBuf, 0x200);
+                hkOstream_operator_shl_char_2(ostr, "Client deleted.");
+                hkError_messageReport(-1, reportBuf, "hkVisualDebugger.cpp", 0x56);
+                hkErrStream_dtor(ostr);
                 cur = cur - 1;
             } while ((cur) >= 0);
             value10 = cur;
@@ -226,10 +226,10 @@ void hkVisualDebugger::shutdown()
         {
             this->m_server->vf0(1);
             this->m_server = 0;
-            hkErrStream_ctor(tmp2, tmp, 0x200);
-            hkOstream_operator_shl_char_2(tmp2, "Server deleted.");
-            hkError_messageReport(-1, tmp, "hkVisualDebugger.cpp", 0x5d);
-            hkErrStream_dtor(tmp2);
+            hkErrStream_ctor(ostr, reportBuf, 0x200);
+            hkOstream_operator_shl_char_2(ostr, "Server deleted.");
+            hkError_messageReport(-1, reportBuf, "hkVisualDebugger.cpp", 0x5d);
+            hkErrStream_dtor(ostr);
         }
     }
     hkSingleton_hkError_s_instance->vf11();
@@ -293,7 +293,7 @@ void hkStringPtr_ctor(void*);
 void hkStringPtr_operator_assign_char(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object2*, int);
 
-void hkVisualDebugger::addDefaultProcess(void* apArg2)
+void hkVisualDebugger::addDefaultProcess(void* processName)
 {
     Object2* sub = (Object2*)&m78;
     if (sub->m8 == (sub->mc & 0x3fffffff))
@@ -306,7 +306,7 @@ void hkVisualDebugger::addDefaultProcess(void* apArg2)
     }
     void* value4 = (uint8_t*)sub->m0 + (__int64)sub->m8 * 8;
     sub->m8 = sub->m8 + 1;
-    hkStringPtr_operator_assign_char(value4, apArg2);
+    hkStringPtr_operator_assign_char(value4, processName);
 }
 }   // namespace ns_hkVisualDebugger_addDefaultProcess
 
@@ -334,7 +334,7 @@ struct hkVisualDebugger {
     void addRequiredProcess(void* source);
 };
 
-void hkVisualDebugger::addRequiredProcess(void* source)
+void hkVisualDebugger::addRequiredProcess(void* processName)
 {
     Object* array = &this->array;
 
@@ -348,7 +348,7 @@ void hkVisualDebugger::addRequiredProcess(void* source)
     void** target = (void**)((char*)array->items + (int64_t)array->size * 8);
     int32_t newSize = array->size + 1;
     array->size = newSize;
-    hkStringPtr_operator_assign_char(target, source);
+    hkStringPtr_operator_assign_char(target, processName);
 }
 }   // namespace ns_hkVisualDebugger_addRequiredProcess
 
@@ -610,9 +610,9 @@ public:
     void SupressPollForNewClient(bool);
 };
 
-void hkVisualDebugger::SupressPollForNewClient(bool value)
+void hkVisualDebugger::SupressPollForNewClient(bool val)
 {
-    *(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x18) = value;
+    *(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x18) = val;
 }
 }   // namespace ns_hkVisualDebugger_SupressPollForNewClient
 
@@ -896,10 +896,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkServerProcessHandler_operator_new(unsigned long long value)
+void hkServerProcessHandler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkServerProcessHandler_operator_new
 
@@ -961,14 +961,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkClass(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkClass(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -989,14 +989,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkProcess_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkProcess_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1017,14 +1017,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkProcessContext_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkProcessContext_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1053,10 +1053,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1204,10 +1204,10 @@ struct ElementArray {
 void hkArrayUtil_reserveMore(void* lock, ElementArray* array, uint32_t itemSize);
 void hkStringPtr_ctor(hkStringPtr* element);
 
-hkStringPtr* hkArrayBase_hkStringPtr_expandOne(ElementArray* array, void* lock)
+hkStringPtr* hkArrayBase_hkStringPtr_expandOne(ElementArray* array, void* alloc)
 {
     if (array->count == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 8);
+        hkArrayUtil_reserveMore(alloc, array, 8);
 
     hkStringPtr* slot = &array->items[array->count];
     if (slot != 0)
@@ -1238,9 +1238,9 @@ public:
 };
 
 template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
 {
-	_spliceInto(alloc, i, 0, t, count);
+	_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 
 template void hkArrayBase<hkProcess*>::_insertAt(hkMemoryAllocator& alloc, int i, hkProcess* const* t, int count);
@@ -1290,11 +1290,11 @@ public:
 
 // src: PC_PDB_2019 0x1419c7630
 template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, e);
+	hkConstructElements(m_data + m_size, 1, t);
 	m_size++;
 }
 
@@ -1882,9 +1882,9 @@ public:
 };
 
 template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
+void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 {
-	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
+	_insertAt(hkContainerHeapAllocator_s_alloc, i, a, numElems);
 }
 
 template void hkArray<hkProcess*, hkContainerHeapAllocator>::insertAt(int i, hkProcess* const* t, int count);
@@ -1943,11 +1943,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2007,11 +2007,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

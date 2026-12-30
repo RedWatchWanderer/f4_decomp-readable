@@ -249,9 +249,9 @@ namespace GameScript
     {
         // src: PC_PDB_2019 0x141388280
         // Puts the bound object on a quickkey slot, either the one the script asked for or the first free one.
-        void mem_Actor_MarkItemAsFavorite(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, TESForm* apItem, int aiHotkey)
+        void mem_Actor_MarkItemAsFavorite(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, TESForm* arg1, int arg2)
         {
-            if (apItem == nullptr)
+            if (arg1 == nullptr)
             {
                 CachedErrorMessageImpl error("Cannot favorite a None item");
                 apVM->PostCachedErrorToLogger(&error, auiStackID, BSScript::kError);
@@ -259,17 +259,17 @@ namespace GameScript
                 return;
             }
 
-            if (!apItem->IsBoundObject())
+            if (!arg1->IsBoundObject())
             {
                 BSScript_IVirtualMachine_PostErrorToLogger_char_24_uint(apVM, "Invalid Favorite Target", auiStackID, BSScript::kError);
                 return;
             }
 
             // the slots run from 1 to 12; -1 asks for the first free one
-            if (aiHotkey != -1 && (unsigned int)(aiHotkey - 1) > 0xb)
+            if (arg2 != -1 && (unsigned int)(arg2 - 1) > 0xb)
             {
                 BSStringT errorText;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&errorText, "Invalid Favorite Slot: %d.  (Valid values are %d, 1-%d.)", aiHotkey, -1, 12);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&errorText, "Invalid Favorite Slot: %d.  (Valid values are %d, 1-%d.)", arg2, -1, 12);
 
                 const char* pMessage = errorText.c_str();
                 char* pString = errorText.pString;
@@ -285,13 +285,13 @@ namespace GameScript
 
             // the handle writes a BSPointerHandle into the byte the loop below reuses for its candidate slot
             char copenHotkey;
-            InventoryInterface::Handle invHandle;
-            InventoryInterface_Handle_ctor_TESBoundObject(&invHandle, TESObjectREFR_GetHandle(apSelf, (RefrHandle*)&copenHotkey), apItem);
+            InventoryInterface::Handle hInvHandle;
+            InventoryInterface_Handle_ctor_TESBoundObject(&hInvHandle, TESObjectREFR_GetHandle(apSelf, (RefrHandle*)&copenHotkey), arg1);
 
-            if (FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apItem) &&
-                !BGSInventoryInterface_IsFavorite(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &invHandle.uiID, -1))
+            if (FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arg1) &&
+                !BGSInventoryInterface_IsFavorite(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &hInvHandle.uiID, -1))
             {
-                copenHotkey = (char)aiHotkey;
+                copenHotkey = (char)arg2;
                 char iSlot = 0;
                 for (; copenHotkey == -1; ++iSlot)
                 {
@@ -324,10 +324,10 @@ namespace GameScript
                 }
 
                 // -2 stands for "no slot chosen", which the manager takes as slot 0
-                FavoritesManager_SetQuickkeyItem_FavoritesMenu(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &invHandle, -1, copenHotkey != -2 ? copenHotkey : 0);
+                FavoritesManager_SetQuickkeyItem_FavoritesMenu(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &hInvHandle, -1, copenHotkey != -2 ? copenHotkey : 0);
             }
 
-            InventoryInterface_Handle_dtor(&invHandle);
+            InventoryInterface_Handle_dtor(&hInvHandle);
         }
     }
 }

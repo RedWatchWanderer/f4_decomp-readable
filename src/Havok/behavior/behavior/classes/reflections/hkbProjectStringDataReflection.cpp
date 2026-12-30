@@ -31,9 +31,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbProjectStringData(Object* apArg1)
+void cleanupLoadedObjecthkbProjectStringData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbProjectStringData
 
@@ -60,8 +60,8 @@ public:
 
 void* getDefaultProjectStringDataName()
 {
-    hkbProjectStringData data(hkFinishLoadedObjectFlag(false));
-    return data.m_name;
+    hkbProjectStringData u(hkFinishLoadedObjectFlag(false));
+    return u.m_name;
 }
 }   // namespace ns_getVtablehkbProjectStringData
 

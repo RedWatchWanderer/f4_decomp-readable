@@ -30,16 +30,16 @@ extern int bTrustAnyLocation;                          // 1 when the system is o
 extern void* szFilePath_IsTrustedLocation;                        // shell32 entry points for CreateSHFolderFilePath
 
 // src: reasoned name (nvapi secure-load helpers: does the file lie under the Windows or Program Files folders?)
-int IsTrustedLocation(const wchar_t* pszFileName)
+int IsTrustedLocation(const wchar_t* szFilePath)
 {
-    unsigned long cchFullPath = 0;
-    unsigned long cchRet = 0;
-    wchar_t* pszExpanded = 0;
-    wchar_t* pszDir = 0;
-    int bIsTrusted = 0;
-    int rgFolders[3] = { 0x24, 0x26, 0x2a };
-    int nFolders = 3;
-    int i = 0;
+    unsigned long fullPathNameSize = 0;
+    unsigned long fullPathNameChars = 0;
+    wchar_t* fullPathName = 0;
+    wchar_t* szWhiteListedLocation = 0;
+    int bResult = 0;
+    int nCSIDL_FoldersToCheck[3] = { 0x24, 0x26, 0x2a };
+    int range = 3;
+    int index = 0;
 
     if (osVersionInfo.dwOSVersionInfoSize == 0)
     {
@@ -56,49 +56,49 @@ int IsTrustedLocation(const wchar_t* pszFileName)
         return 1;
     }
 
-    if (pszFileName == 0)
+    if (szFilePath == 0)
     {
         // nothing to check
     }
     else
     {
-        cchFullPath = GetFullPathNameW(pszFileName, 0, 0, 0);
-        if (cchFullPath == 0)
+        fullPathNameSize = GetFullPathNameW(szFilePath, 0, 0, 0);
+        if (fullPathNameSize == 0)
         {
             // the path cannot be resolved
         }
         else
         {
-            pszExpanded = (wchar_t*)LocalAlloc(0x40, cchFullPath * sizeof(wchar_t));
-            if (pszExpanded == 0)
+            fullPathName = (wchar_t*)LocalAlloc(0x40, fullPathNameSize * sizeof(wchar_t));
+            if (fullPathName == 0)
             {
                 // out of memory
             }
             else
             {
-                cchRet = GetFullPathNameW(pszFileName, cchFullPath, pszExpanded, 0);
-                if (cchFullPath <= cchRet)
+                fullPathNameChars = GetFullPathNameW(szFilePath, fullPathNameSize, fullPathName, 0);
+                if (fullPathNameSize <= fullPathNameChars)
                 {
                     // the path changed between the two calls
                 }
                 else
                 {
-                    for (i = 0; i < nFolders; i++)
+                    for (index = 0; index < range; index++)
                     {
-                        pszDir = CreateSHFolderFilePath(rgFolders[i], &szFilePath_IsTrustedLocation);
-                        if (pszDir == 0)
+                        szWhiteListedLocation = CreateSHFolderFilePath(nCSIDL_FoldersToCheck[index], &szFilePath_IsTrustedLocation);
+                        if (szWhiteListedLocation == 0)
                         {
                             break;
                         }
 
-                        bIsTrusted = _wcsnicmp(pszExpanded, pszDir, wcslen(pszDir)) ? 0 : 1;
-                        if (bIsTrusted)
+                        bResult = _wcsnicmp(fullPathName, szWhiteListedLocation, wcslen(szWhiteListedLocation)) ? 0 : 1;
+                        if (bResult)
                         {
                             break;
                         }
 
-                        LocalFree(pszDir);
-                        pszDir = 0;
+                        LocalFree(szWhiteListedLocation);
+                        szWhiteListedLocation = 0;
                     }
                 }
             }
@@ -106,7 +106,7 @@ int IsTrustedLocation(const wchar_t* pszFileName)
     }
 
 
-    LocalFree(pszDir);
-    LocalFree(pszExpanded);
-    return bIsTrusted;
+    LocalFree(szWhiteListedLocation);
+    LocalFree(fullPathName);
+    return bResult;
 }

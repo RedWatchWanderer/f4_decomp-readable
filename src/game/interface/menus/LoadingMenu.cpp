@@ -45,10 +45,10 @@ namespace ns_LoadingMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool LoadingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_3917b636_operator_call
@@ -66,10 +66,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LoadingMenu_lambda_4b841932_operator_call(void* context, Entry** item)
+bool LoadingMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -537,10 +537,10 @@ struct LoadingMenu
     void LoadingMenu_Call(Params* item);
 };
 
-void LoadingMenu::LoadingMenu_Call(Params* item)
+void LoadingMenu::LoadingMenu_Call(Params* params)
 {
-    if (item->count == 0)
-        LoadingMenu_SendLoadingText(item);
+    if (params->count == 0)
+        LoadingMenu_SendLoadingText(params);
 }
 }   // namespace ns_LoadingMenu_Call
 
@@ -571,11 +571,11 @@ struct LoadingMenu
     bool LoadingMenu_IsValidLoadScreen(TESLoadScreen* form) const;
 };
 
-bool LoadingMenu::LoadingMenu_IsValidLoadScreen(TESLoadScreen* form) const
+bool LoadingMenu::LoadingMenu_IsValidLoadScreen(TESLoadScreen* apScreen) const
 {
     if (appMain->enabled)
-        return form->IsFlag();
-    return TESLoadScreen_CanDisplay(form);
+        return apScreen->IsFlag();
+    return TESLoadScreen_CanDisplay(apScreen);
 }
 }   // namespace ns_LoadingMenu_IsValidLoadScreen
 
@@ -1094,10 +1094,10 @@ void LoadingMenu::SetForegroundModel(const TESModel* apNIFModel, float afScale, 
 {
     NodeWrapper_SetValue((NodeWrapper*)&Upgrader, 0);
     if (apNIFModel) {
-        BSModelDB::DBTraits::ArgsType args;
-        memset(&args, 0, 8);
-        args.bFlagA = 1; args.bFlagB = 0; args.bFlagC = 1;
-        args.bFlagD = 1; args.bFlagE = 1; args.bFlagF = 1;
+        BSModelDB::DBTraits::ArgsType argstype;
+        memset(&argstype, 0, 8);
+        argstype.bFlagA = 1; argstype.bFlagB = 0; argstype.bFlagC = 1;
+        argstype.bFlagD = 1; argstype.bFlagE = 1; argstype.bFlagF = 1;
 
         unsigned int uiPriority = ModelLoader_uiTextureLoadLevel;
         apNIFModel->QueueChildData(0, uiPriority);
@@ -1106,7 +1106,7 @@ void LoadingMenu::SetForegroundModel(const TESModel* apNIFModel, float afScale, 
         ModelScale = afScale;
         ModelInitialRotation = akInitialRotation;
         ModelTranslationOffset = akTranslationOffset;
-        BSModelDB::Request(apNIFModel->cModel.QString(), hForegroundModel, args, 0);
+        BSModelDB::Request(apNIFModel->cModel.QString(), hForegroundModel, argstype, 0);
         ModelRequested = true;
         LoadingMenu_bInitForegroundModel = 1;
         ThreadFlag_Set(1);
@@ -1174,10 +1174,10 @@ namespace ns_LoadingMenu_lambda_8039c3bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_8039c3bc_operator_call(unsigned int* apValue, void** appObject)
+bool LoadingMenu_lambda_8039c3bc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_8039c3bc_operator_call
@@ -1187,10 +1187,10 @@ namespace ns_LoadingMenu_lambda_2ba19e67_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, void** appObject)
+bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_2ba19e67_operator_call
@@ -1213,10 +1213,10 @@ namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_45f6a9a2_operator_call(unsigned int* apValue, void** appObject)
+bool LoadingMenu_lambda_45f6a9a2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call
@@ -1226,10 +1226,10 @@ namespace ns_LoadingMenu_lambda_e3efac60_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_e3efac60_operator_call(unsigned int* apValue, void** appObject)
+bool LoadingMenu_lambda_e3efac60_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_e3efac60_operator_call
@@ -1240,9 +1240,9 @@ namespace ns_LoadingMenu_lambda_fb00cc7d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool LoadingMenu_lambda_fb00cc7d_operator_call(void*, void** handle)
+bool LoadingMenu_lambda_fb00cc7d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LoadingMenu_lambda_fb00cc7d_operator_call
@@ -1270,10 +1270,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LoadingMenu_lambda_3b5c02a5_operator_call(void* context, Entry** item)
+bool LoadingMenu_lambda_3b5c02a5_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1291,10 +1291,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LoadingMenu_lambda_3b5c02a5_helper_func_cdecl(ManagedObject* const& object)
+bool LoadingMenu_lambda_3b5c02a5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1310,9 +1310,9 @@ namespace ns_LoadingMenu_lambda_33ab9c54_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool LoadingMenu_lambda_33ab9c54_operator_call(void*, void** handle)
+bool LoadingMenu_lambda_33ab9c54_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_LoadingMenu_lambda_33ab9c54_operator_call
@@ -1322,9 +1322,9 @@ namespace ns_LoadingMenu_lambda_33ab9c54_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool LoadingMenu_lambda_33ab9c54_helper_func_cdecl(void* entry)
+bool LoadingMenu_lambda_33ab9c54_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_LoadingMenu_lambda_33ab9c54_helper_func_cdecl
@@ -1345,9 +1345,9 @@ namespace ns_LoadingMenu_lambda_90fcb259_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool LoadingMenu_lambda_90fcb259_helper_func_cdecl(void* entry)
+bool LoadingMenu_lambda_90fcb259_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_LoadingMenu_lambda_90fcb259_helper_func_cdecl
@@ -1359,10 +1359,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LoadingMenu_lambda_a61e22a4_operator_call(void* context, ManagedObject* const& object)
+bool LoadingMenu_lambda_a61e22a4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1379,10 +1379,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LoadingMenu_lambda_a61e22a4_helper_func_cdecl(ManagedObject* const& object)
+bool LoadingMenu_lambda_a61e22a4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1537,17 +1537,17 @@ void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAlloca
 namespace ns_ArrayQuickSortRecursive_TESLoadScreen {
 unsigned int ArrayPartitionRecursive_TESLoadScreen(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_TESLoadScreen(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_TESLoadScreen(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_TESLoadScreen(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_TESLoadScreen(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_TESLoadScreen(range, items, low, split - 1);
+            ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESLoadScreen
@@ -1559,10 +1559,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESLoadScreen(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESLoadScreen(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1586,10 +1586,10 @@ struct TESDataHandler {
 
 int CollectGoodLoadingScreensFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && CollectGoodLoadingScreensFunctor_operator_call(context, item) == 0) {
+        if (item != nullptr && CollectGoodLoadingScreensFunctor_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -1602,19 +1602,19 @@ uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAl
 void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* list, void* context)
+void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -1635,20 +1635,20 @@ uint32_t ArrayPartitionRecursive_TESLoadScreen(SortArray* array, SortContext* co
 void ArrayQuickSortRecursive_TESLoadScreen(SortArray* array, SortContext* context, uint32_t low, uint32_t high);
 
 // Sorts the whole array: one quick sort step, then the halves through the recursive routine.
-void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator(SortArray* array, SortContext* context)
+void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator(SortArray* arArray, SortContext* arFunctor)
 {
-    uint32_t size = array->size;
+    uint32_t size = arArray->size;
     if (size > 1)
     {
         uint32_t low = 0;
         uint32_t high = size - 1;
         if (low < high)
         {
-            uint32_t pivot = ArrayPartitionRecursive_TESLoadScreen(array, context, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_TESLoadScreen(arArray, arFunctor, low, high);
             if (pivot)
-                ArrayQuickSortRecursive_TESLoadScreen(array, context, low, pivot - 1);
-            if (pivot < array->size - 1)
-                ArrayQuickSortRecursive_TESLoadScreen(array, context, pivot + 1, high);
+                ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, low, pivot - 1);
+            if (pivot < arArray->size - 1)
+                ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, pivot + 1, high);
         }
     }
 }
@@ -1663,23 +1663,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESLoadScreen(PointerArray* array, void** target)
+bool RemoveFirstEqual_TESLoadScreen(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -1695,23 +1695,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESLoadScreen_BSTArrayHeapAllocator_TESLoadScreen(PointerArray* array, void** target)
+bool RemoveFirstEqual_TESLoadScreen_BSTArrayHeapAllocator_TESLoadScreen(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -1748,13 +1748,13 @@ struct Node {
 int LoadingMenu_lambda_b09249c7_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = LoadingMenu_lambda_b09249c7_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1825,11 +1825,11 @@ Menu* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu(Argument* argument
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the LoadingMenu creator with the UI, creating the UI on first use.  src: STRING "LoadingMenu"
-Registration* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor
@@ -1920,7 +1920,7 @@ unsigned char TESLoadScreen_CanDisplay(__int64);
 unsigned char TESLoadScreen_IsDefaultLoadScreen(__int64);
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
+int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1004;
@@ -1970,14 +1970,14 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
     __int64 t22;
     __int64 t29;
     v1004 = (__int64)((__int64)(*(__int64*)appMain));
-    v1005 = (__int64)((__int64)(a1));
+    v1005 = (__int64)((__int64)(apForm));
     v1006 = (__int64)((__int64)(a0));
     if ((unsigned char)*(unsigned char*)((char*)(v1004) + 37) != (unsigned char)0) {
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(a1)) + 16));
+        v1007 = (unsigned int)(*(int*)((char*)((__int64)(apForm)) + 16));
         v1008 = (unsigned int)(v1007 >> (unsigned char)10);
         v1009 = (unsigned char)((unsigned char)(v1008) & (unsigned char)1);
     } else {
-        v1010 = (__int64)((__int64)(a1));
+        v1010 = (__int64)((__int64)(apForm));
         v1009 = (unsigned char)TESLoadScreen_CanDisplay((__int64)(v1010));
     }
     __int64 v1064;
@@ -2124,14 +2124,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -2149,12 +2149,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -2212,10 +2212,10 @@ public:
     void BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2233,10 +2233,10 @@ struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESLoadScreenPtrArray::Clear(bool freeMemory)
+void TESLoadScreenPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2254,9 +2254,9 @@ struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void TESLoadScreenPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void TESLoadScreenPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(TESLoadScreen*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESLoadScreen*));
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems
 

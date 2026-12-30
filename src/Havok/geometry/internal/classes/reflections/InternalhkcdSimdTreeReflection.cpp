@@ -33,9 +33,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkcdSimdTree(Object* apArg1)
+void cleanupLoadedObjecthkcdSimdTree(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdSimdTree
 
@@ -60,8 +60,8 @@ public:
 // src: PC_PDB_2019 0x141dea210
 void* getVtablehkcdSimdTree()
 {
-    hkcdSimdTree obj(hkFinishLoadedObjectFlag(0));
-    return obj.m_vtable;
+    hkcdSimdTree u(hkFinishLoadedObjectFlag(0));
+    return u.m_vtable;
 }
 }   // namespace ns_getVtablehkcdSimdTree
 

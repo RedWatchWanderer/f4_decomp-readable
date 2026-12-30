@@ -221,15 +221,15 @@ namespace GameScript
 // src: PC_PDB_2019 0x14146e7c0
 void GameScript::TimerEventHandler::DumpEventInformationToLog(const char* apLinePrefix, uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger) const throw()
 {
-    DumpString sPrefix;
-    sPrefix.SPrintF(str_s_7, apLinePrefix);
+    DumpString indentedPrefix;
+    indentedPrefix.SPrintF(str_s_7, apLinePrefix);
     arLogger.PostError(BSScript::Internal::DumpHeaderMessage(DumpHeaderLambda(apLinePrefix)), BSScript::ErrorLogger::kInfo);
     uint32_t uiTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMTime();
     uint32_t uiGameTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMGameTime();
     BSAutoLock<BSSpinLock> kLock(TimerLock);
-    DumpTimerLambda kTimerFunctor(aObject, aScriptName, arLogger, sPrefix, uiTime);
+    DumpTimerLambda kTimerFunctor(aObject, aScriptName, arLogger, indentedPrefix, uiTime);
     TimerQueue.ForEach(kTimerFunctor);
-    DumpGameTimerLambda kGameTimerFunctor(aObject, aScriptName, arLogger, sPrefix, uiGameTime);
+    DumpGameTimerLambda kGameTimerFunctor(aObject, aScriptName, arLogger, indentedPrefix, uiGameTime);
     TimerGameTimeQueue.ForEach(kGameTimerFunctor);
 }
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

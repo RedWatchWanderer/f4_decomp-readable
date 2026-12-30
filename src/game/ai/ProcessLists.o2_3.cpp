@@ -448,9 +448,9 @@ struct ProcessRefreshVisitor
 	uint32_t ProcessActorsAnimationPoseFunctor_operator_call(TESObjectREFR** a_ref);  // 1: continue
 };
 
-uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(TESObjectREFR** a_ref)
+uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(TESObjectREFR** aspRef)
 {
-	TESObjectREFR* ref = *a_ref;
+	TESObjectREFR* ref = *aspRef;
 	if (!ref)
 		return 1;
 	Actor* actor = ref->formType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;

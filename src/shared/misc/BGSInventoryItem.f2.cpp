@@ -85,8 +85,8 @@ namespace ns_ceil {
 extern "C" float __cdecl ceilf(float value);
 
 // src: PC_PDB_2019 0x1401aaf60
-float ceil(float value)
+float ceil(float _X)
 {
-    return ceilf(value);
+    return ceilf(_X);
 }
 }   // namespace ns_ceil

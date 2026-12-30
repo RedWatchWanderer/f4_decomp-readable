@@ -288,12 +288,12 @@ struct NiGeometryData {
 
 bool NiObject_RegisterStreamables(NiGeometryData* geometry, NiStream* stream);
 
-bool NiGeometryData::RegisterStreamables(NiStream* stream)
+bool NiGeometryData::RegisterStreamables(NiStream* kStream)
 {
-    if (!NiObject_RegisterStreamables(this, stream)) {
+    if (!NiObject_RegisterStreamables(this, kStream)) {
         return false;
     }
-    if (attachment && !attachment->RegisterStreamables(stream)) {
+    if (attachment && !attachment->RegisterStreamables(kStream)) {
         return false;
     }
     return true;
@@ -327,16 +327,16 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     int64_t v2;
     int64_t v3;
     uint32_t v4;
-    char home_8;
-    char home_10;
-    char home_18;
+    char bHasVertex;
+    char bHasNormal;
+    char bHasColor;
     uint16_t home_20;
-    uint32_t  s48;
+    uint32_t  uiIgnoredGroupID;
 
     ((NiObject *)(self))->NiObject::SaveBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x3a0);
-    s48 = 0;
-    v2 = (*(int64_t (**)(int64_t *, uint32_t *, uint64_t))(*v1 + 0x30))(v1,&s48,4);
+    uiIgnoredGroupID = 0;
+    v2 = (*(int64_t (**)(int64_t *, uint32_t *, uint64_t))(*v1 + 0x30))(v1,&uiIgnoredGroupID,4);
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = (*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x30))(v1,self + 0x10,2);
@@ -348,10 +348,10 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     v2 = (*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x30))(v1,self + 0x69,1);
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
-    home_8 = *(int64_t *)(self + 0x30) != 0;
-    v2 = (*(int64_t (**)(int64_t *, char *, uint64_t))(*v1 + 0x30))(v1,&home_8,1);
+    bHasVertex = *(int64_t *)(self + 0x30) != 0;
+    v2 = (*(int64_t (**)(int64_t *, char *, uint64_t))(*v1 + 0x30))(v1,&bHasVertex,1);
     v1[1] = v1[1] + v2;
-    if ((home_8 != '\0') && (self[0x6a] != (uint8_t)0x0)) {
+    if ((bHasVertex != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
         v2 = (*(int64_t (**)(int64_t *, uint64_t, uint32_t))(*v1 + 0x30))(v1,*(uint64_t *)(self + 0x30), ((uint32_t)*(uint16_t *)(self + 0x10) + (uint32_t)*(uint16_t *)(self + 0x10) * 2) * 4);
         v1[1] = v1[1] + v2;
@@ -370,19 +370,19 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     v2 = (*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x30))(v1,self + 0x58,4);
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
-    home_10 = *(int64_t *)(self + 0x38) != 0;
-    v2 = (*(int64_t (**)(int64_t *, char *, uint64_t))(*v1 + 0x30))(v1,&home_10,1);
+    bHasNormal = *(int64_t *)(self + 0x38) != 0;
+    v2 = (*(int64_t (**)(int64_t *, char *, uint64_t))(*v1 + 0x30))(v1,&bHasNormal,1);
     v1[1] = v1[1] + v2;
-    if ((home_10 != '\0') && (self[0x6a] != (uint8_t)0x0)) {
+    if ((bHasNormal != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
         v1[1] += (*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(*v1 + 0x30))(v1, *(uint64_t *)(self + 0x38), (uint64_t)(uint32_t)(v4 * 12));
     }
     ((NiBound *)((uint8_t *)(self + 0x20)))->SaveBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x3a0);
-    home_18 = *(int64_t *)(self + 0x40) != 0;
-    v2 = (*(int64_t (**)(int64_t *, char *, uint64_t))(*v1 + 0x30))(v1,&home_18,1);
+    bHasColor = *(int64_t *)(self + 0x40) != 0;
+    v2 = (*(int64_t (**)(int64_t *, char *, uint64_t))(*v1 + 0x30))(v1,&bHasColor,1);
     v1[1] = v1[1] + v2;
-    if ((home_18 != '\0') && (self[0x6a] != (uint8_t)0x0)) {
+    if ((bHasColor != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         NiColorA::SaveBinary(*(NiStream *)(a1), (NiColorA *)(*(uint8_t **)(self + 0x40)), (uint32_t)*(uint16_t *)(self + 0x10));
     }
     v3 = (*(uint16_t *)(self + 0x16) & 1) * (uint32_t)*(uint16_t *)(self + 0x10);
@@ -511,7 +511,7 @@ struct NiGeometryData {
     void* VertexA;
 };
 
-extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool flag)
+extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool bInitialize)
 {
     if (self->VertexA == nullptr) {
         uint32_t size = static_cast<uint32_t>(self->m_usVertices) * 12;
@@ -520,7 +520,7 @@ extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool flag)
         }
         self->VertexA = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
     }
-    if (flag != 0) {
+    if (bInitialize != 0) {
         uint64_t size = static_cast<uint64_t>(self->m_usVertices) * 12;
         memset_2(self->VertexA, 0, size);
     }
@@ -545,7 +545,7 @@ struct NiGeometryData {
     void* NormalA;
 };
 
-extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool clear)
+extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitialize)
 {
     uint32_t stride = 1;
     if ((self->m_usDataFlags & 0xf000U) != 0) {
@@ -561,7 +561,7 @@ extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool clear)
         }
         self->NormalA = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true);
     }
-    if (clear != 0) {
+    if (bInitialize != 0) {
         uint64_t count = self->m_usVertices;
         uint64_t size = count * stride;
         size = size * 3;
@@ -771,13 +771,13 @@ struct NiGeometryData {
 };
 
 // Allocates the slot table on first use (marking it owned) and optionally clears it.
-void NiGeometryData::CreateTextures(bool clear) {
+void NiGeometryData::CreateTextures(bool bInitialize) {
     if (!TextureA) {
         uint32_t size = m_usVertices * 8;
         TextureA = static_cast<void**>(GetMemoryManager().Allocate(size, 4, true));
         m_usDataFlags |= 1;
     }
-    if (clear) {
+    if (bInitialize) {
         memset(TextureA, 0, m_usVertices * sizeof(void*));
     }
 }
@@ -925,30 +925,30 @@ private:
 };
 
 // src: PC_PDB_2019 0x141baf350
-void NiGeometryData::Replace(unsigned short count, TPtrAllocation<NiPoint3> vertices,
-    TPtrAllocation<NiPoint3> normals, TPtrAllocation<NiColorA> colors,
-    TPtrAllocation<NiPoint2> texCoords, unsigned short textureSets, DataFlags flags)
+void NiGeometryData::Replace(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex,
+    TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor,
+    TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod)
 {
-    if (vertices.data != vertexAllocation.data) {
+    if (pkVertex.data != vertexAllocation.data) {
         DeallocateArray(vertexAllocation);
-        vertexAllocation = vertices;
+        vertexAllocation = pkVertex;
     }
-    if (normals.data != normalAllocation.data) {
+    if (pkNormal.data != normalAllocation.data) {
         DeallocateArray(normalAllocation);
-        normalAllocation = normals;
+        normalAllocation = pkNormal;
     }
-    if (colors.data != colorAllocation.data) {
+    if (pkColor.data != colorAllocation.data) {
         DeallocateArray(colorAllocation);
-        colorAllocation = colors;
+        colorAllocation = pkColor;
     }
-    if (texCoords.data != textureAllocation.data) {
+    if (pkTexture.data != textureAllocation.data) {
         DeallocateArray(textureAllocation);
-        textureAllocation = texCoords;
+        textureAllocation = pkTexture;
     }
 
-    vertexCount = count;
+    vertexCount = usVertices;
     dataFlags &= PreservedDataFlags;
-    dataFlags |= static_cast<unsigned short>((textureSets & TextureSetMask) | flags);
+    dataFlags |= static_cast<unsigned short>((usNumTextureSets & TextureSetMask) | eNBTMethod);
 
     const unsigned short boundCount = GetVertexCount();
     if (boundCount != 0 && vertexAllocation.data)
@@ -968,12 +968,12 @@ struct NiGeometryData {
 };
 
 // src: reasoned; replaces bits 12-14 of the flags unless the linked record is locked. Name unknown.
-void NiGeometryData::SetConsistency(unsigned short bits)
+void NiGeometryData::SetConsistency(unsigned short eConsistency)
 {
     NiAdditionalGeometryData* record = m_spAdditionalGeomData;
     if (!record || !record->bIsBSPackedAGD) {
         m_usDirtyFlags &= 0x8fff;
-        m_usDirtyFlags |= bits;
+        m_usDirtyFlags |= eConsistency;
     }
 }
 }   // namespace ns_NiGeometryData_SetConsistency
@@ -1021,13 +1021,13 @@ struct NiGeometryData {
 };
 
 // Takes a reference to the new object and releases the old one.
-void NiGeometryData::NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeometryData* other)
+void NiGeometryData::NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeometryData* pkAddData)
 {
     NiAdditionalGeometryData* old = m_spAdditionalGeomData;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        m_spAdditionalGeomData = other;
+    if (old != pkAddData) {
+        if (pkAddData)
+            _InterlockedIncrement(&pkAddData->refCount);
+        m_spAdditionalGeomData = pkAddData;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -1117,19 +1117,19 @@ struct NiGeometryData {
     uint64_t TextureA;
 };
 
-extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** out1, void** out2, uint8_t flags)
+extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** pusIndex0, void** pusIndex1, uint8_t mask)
 {
     uint32_t count = self->m_usVertices;
     uint64_t size = static_cast<uint64_t>(count) * 2;
     void* p1 = NiMalloc_uint64(size);
-    *out1 = p1;
+    *pusIndex0 = p1;
     void* p2 = NiMalloc_uint64(size);
-    *out2 = p2;
+    *pusIndex1 = p2;
 
     uint16_t i = 0;
     if (static_cast<int32_t>(count) > 0) {
         do {
-            uint16_t* arr = static_cast<uint16_t*>(*out1);
+            uint16_t* arr = static_cast<uint16_t*>(*pusIndex0);
             arr[i] = i;
             ++i;
         } while (static_cast<int32_t>(i) < static_cast<int32_t>(count));
@@ -1139,27 +1139,27 @@ extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** out1, void
     uint64_t b = 0;
     uint64_t c = 0;
     uint64_t d = 0;
-    if (flags & 1) {
+    if (mask & 1) {
         a = self->VertexA;
     }
-    if (flags & 2) {
+    if (mask & 2) {
         b = self->NormalA;
     }
-    if (flags & 4) {
+    if (mask & 4) {
         c = self->ColorA;
     }
-    if (flags & 8) {
+    if (mask & 8) {
         d = self->TextureA;
     }
 
-    NiGeometryData_IndexQSort(self, *out1, 0, count - 1, a, b, c, d);
+    NiGeometryData_IndexQSort(self, *pusIndex0, 0, count - 1, a, b, c, d);
 
     uint16_t j = 0;
     if (static_cast<int32_t>(count) > 0) {
         do {
-            uint16_t* arr1 = static_cast<uint16_t*>(*out1);
+            uint16_t* arr1 = static_cast<uint16_t*>(*pusIndex0);
             uint16_t v = arr1[j];
-            uint16_t* arr2 = static_cast<uint16_t*>(*out2);
+            uint16_t* arr2 = static_cast<uint16_t*>(*pusIndex1);
             arr2[v] = j;
             ++j;
         } while (static_cast<int32_t>(j) < static_cast<int32_t>(count));
@@ -1268,13 +1268,13 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* NiGeometryData_AllocateNormals_bool(Cls* self, uint32_t count, uint32_t align)
+extern "C" Cls* NiGeometryData_AllocateNormals_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
-    uint32_t size = count * 3 * 4;
+    uint32_t size = auiCount * 3 * 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, align, true);
+    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateNormals_bool
@@ -1291,13 +1291,13 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t count, uint32_t align)
+extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
-    uint32_t size = count << 4;
+    uint32_t size = auiCount << 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, align, true);
+    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
     void* result = mem;
     if (mem != nullptr && size != 0) {
         memset_2(mem, 0, size);
@@ -1320,13 +1320,13 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t count, uint32_t align)
+extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
-    uint32_t size = count * 8;
+    uint32_t size = auiCount * 8;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, align, true);
+    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateTextures_bool
@@ -1340,13 +1340,13 @@ void MemoryManager_UpdateInitState(Cache* cache, int* state);
 void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
-void NiGeometryData_DeallocateVertices(Obj* self)
+void NiGeometryData_DeallocateVertices(Obj* arData)
 {
-    void* p0 = self->p0;
+    void* p0 = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
-    self->p0 = 0;
+    arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateVertices
 
@@ -1359,13 +1359,13 @@ void MemoryManager_UpdateInitState(Cache* cache, int* state);
 void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
-void NiGeometryData_DeallocateNormals(Obj* self)
+void NiGeometryData_DeallocateNormals(Obj* arData)
 {
-    void* p0 = self->p0;
+    void* p0 = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
-    self->p0 = 0;
+    arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateNormals
 
@@ -1378,13 +1378,13 @@ void MemoryManager_UpdateInitState(Cache* cache, int* state);
 void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
-void NiGeometryData_DeallocateColors(Obj* self)
+void NiGeometryData_DeallocateColors(Obj* arData)
 {
-    void* p0 = self->p0;
+    void* p0 = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
-    self->p0 = 0;
+    arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateColors
 
@@ -1397,13 +1397,13 @@ void MemoryManager_UpdateInitState(Cache* cache, int* state);
 void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
-void NiGeometryData_DeallocateTextures(Obj* self)
+void NiGeometryData_DeallocateTextures(Obj* arData)
 {
-    void* p0 = self->p0;
+    void* p0 = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
-    self->p0 = 0;
+    arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateTextures
 
@@ -1415,31 +1415,31 @@ int NiGeometryData_ChoosePivot(void* owner, uint16_t* items, int left, int right
 
 // Sorts the 16-bit indices in items[left..right] with a quicksort whose ordering compares float
 // attribute arrays (positions, normals, tangents, texture coordinates).
-void NiGeometryData_IndexQSort(void* owner, uint16_t* items, int left, int right, const float* positions, const float* normals, const float* tangents, const float* coords)
+void NiGeometryData_IndexQSort(void* owner, uint16_t* pusIndex, int l, int r, const float* apVertices, const float* apNormals, const float* apColors, const float* apTextures)
 {
-    if (right > left) {
-        int low = left - 1;
-        int high = right + 1;
-        int pivot = NiGeometryData_ChoosePivot(owner, items, left, right, positions, normals, tangents, coords);
+    if (r > l) {
+        int low = l - 1;
+        int high = r + 1;
+        int pivot = NiGeometryData_ChoosePivot(owner, pusIndex, l, r, apVertices, apNormals, apColors, apTextures);
         for (;;) {
             do {
                 --high;
-            } while (NiGeometryData_VertexCompare(owner, pivot, items[high], positions, normals, tangents, coords) < 0);
+            } while (NiGeometryData_VertexCompare(owner, pivot, pusIndex[high], apVertices, apNormals, apColors, apTextures) < 0);
             do {
                 ++low;
-            } while (NiGeometryData_VertexCompare(owner, items[low], pivot, positions, normals, tangents, coords) < 0);
+            } while (NiGeometryData_VertexCompare(owner, pusIndex[low], pivot, apVertices, apNormals, apColors, apTextures) < 0);
             if (low >= high) {
                 break;
             }
-            uint16_t temp = items[low];
-            items[low] = items[high];
-            items[high] = temp;
+            uint16_t temp = pusIndex[low];
+            pusIndex[low] = pusIndex[high];
+            pusIndex[high] = temp;
         }
-        if (high == right) {
-            NiGeometryData_IndexQSort(owner, items, left, high - 1, positions, normals, tangents, coords);
+        if (high == r) {
+            NiGeometryData_IndexQSort(owner, pusIndex, l, high - 1, apVertices, apNormals, apColors, apTextures);
         }
-        NiGeometryData_IndexQSort(owner, items, left, high, positions, normals, tangents, coords);
-        NiGeometryData_IndexQSort(owner, items, high + 1, right, positions, normals, tangents, coords);
+        NiGeometryData_IndexQSort(owner, pusIndex, l, high, apVertices, apNormals, apColors, apTextures);
+        NiGeometryData_IndexQSort(owner, pusIndex, high + 1, r, apVertices, apNormals, apColors, apTextures);
     }
 }
 }   // namespace ns_NiGeometryData_IndexQSort
@@ -1665,9 +1665,9 @@ struct NiGeometryData
 };
 
 // Allocates a 4-byte-aligned block from the game heap for the given number of 12-byte elements.
-ElementBuffer NiGeometryData::NiGeometryData_AllocateNormals(uint32_t count)
+ElementBuffer NiGeometryData::NiGeometryData_AllocateNormals(uint32_t auiCount)
 {
-    uint32_t size = count * sizeof(Element);
+    uint32_t size = auiCount * sizeof(Element);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return ElementBuffer(static_cast<Element*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true)));
@@ -1681,9 +1681,9 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alig
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_t count)
+extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_t auiCount)
 {
-    uint32_t size = count * 8;
+    uint32_t size = auiCount * 8;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -2012,13 +2012,13 @@ struct NiStream
 };
 
 // Enqueues a run of count double-word records.  src: reasoned name
-void NiPoint2_LoadBinary_uint(NiStream& self, uint32_t uiFlags, uint32_t uiCount)
+void NiPoint2_LoadBinary_uint(NiStream& stream, uint32_t pkValues, uint32_t uiNumValues)
 {
-    NiBinaryStream* pTarget = self.m_pkIstr;
-    uint64_t uiBytes = (uint64_t)(uiCount * 2) * sizeof(uint32_t);
+    NiBinaryStream* pTarget = stream.m_pkIstr;
+    uint64_t uiBytes = (uint64_t)(uiNumValues * 2) * sizeof(uint32_t);
     uint64_t uiWritten =
         ((uint64_t (__fastcall*)(NiBinaryStream*, uint32_t, uint64_t))pTarget->m_pVtable[5])(
-            pTarget, uiFlags, uiBytes);
+            pTarget, pkValues, uiBytes);
     pTarget->m_uiAbsoluteCurrentPos += uiWritten;
 }
 }   // namespace ns_NiPoint2_LoadBinary_uint
@@ -2043,10 +2043,10 @@ struct NiStream
     NiBinaryStream* m_pkIstr;
 };
 
-void NiPoint3_LoadBinary_uint(NiStream& object, uint64_t context, uint32_t count)
+void NiPoint3_LoadBinary_uint(NiStream& stream, uint64_t pkValues, uint32_t uiNumValues)
 {
-    NiBinaryStream* child = object.m_pkIstr;
-    child->m_uiAbsoluteCurrentPos += child->DoRead(context, (uint64_t)(count * 3) * 4);
+    NiBinaryStream* child = stream.m_pkIstr;
+    child->m_uiAbsoluteCurrentPos += child->DoRead(pkValues, (uint64_t)(uiNumValues * 3) * 4);
 }
 }   // namespace ns_NiPoint3_LoadBinary_uint
 
@@ -2106,10 +2106,10 @@ struct NiGeometryData
     void SetNormalBinormalTangentMethod(unsigned short auiArg1);
 };
 
-void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short auiArg1)
+void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short eNBTMethod)
 {
 	m_usDataFlags = m_usDataFlags & 0xfff;
-	m_usDataFlags = m_usDataFlags | (unsigned short)auiArg1;
+	m_usDataFlags = m_usDataFlags | (unsigned short)eNBTMethod;
 }
 }   // namespace ns_NiGeometryData_SetNormalBinormalTangentMethod
 

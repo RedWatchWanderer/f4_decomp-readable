@@ -94,18 +94,18 @@ class hkbBehaviorGraph : public hkbGenerator {
 
 // src: PC_PDB_2019 0x141740b60
 int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* generator,
-    hkbBehaviorGraph* behavior, int parent, int childIndex, IndexMap& visited,
-    bool& foundNested, IndexMap& nestedMap, bool linkGlobal) {
+    hkbBehaviorGraph* behavior, int parentStateMachineInfoIndex, int childIndex, IndexMap& generatorToIndexMap,
+    bool& foundNestedTransitions, IndexMap& generatorToNestedStateMachineInfoIndexMap, bool abLinkGlobalTransitions) {
     int result = -1;
-    if (visited.isValid(visited.findKey(generator))) {
-        result = nestedMap.getWithDefault(generator, -1);
-        if (result >= 0 && parent != -1) {
-            StateMachineInfo& info = global->machines[parent];
+    if (generatorToIndexMap.isValid(generatorToIndexMap.findKey(generator))) {
+        result = generatorToNestedStateMachineInfoIndexMap.getWithDefault(generator, -1);
+        if (result >= 0 && parentStateMachineInfoIndex != -1) {
+            StateMachineInfo& info = global->machines[parentStateMachineInfoIndex];
             if (!info.nested) info.nested = new hkArray<int>(info.machine->states.getSize(), -1);
             (*info.nested)[childIndex] = result;
         }
     } else {
-        visited.insert(generator, visited.getSize());
+        generatorToIndexMap.insert(generator, generatorToIndexMap.getSize());
         hkLocalArray<ChildInfo> childInfos(generator->getNumChildren(4));
         ChildrenInfo childrenInfo = { &childInfos };
         generator->getChildren(4, childrenInfo);
@@ -118,34 +118,34 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
             isMachine = true;
             hkbStateMachine* machine = static_cast<hkbStateMachine*>(generator);
             hkArray<StateMachineInfo>& machines = global->machines;
-            StateMachineInfo stateMachineInfo = { machine, behavior, 0, 0, 0, parent, childIndex };
+            StateMachineInfo stateMachineInfo = { machine, behavior, 0, 0, 0, parentStateMachineInfoIndex, childIndex };
             result = machines.getSize();
             machines.pushBack(stateMachineInfo);
             global->indices.insert(machine, result);
-            if (parent != -1) {
-                StateMachineInfo& info = machines[parent];
+            if (parentStateMachineInfoIndex != -1) {
+                StateMachineInfo& info = machines[parentStateMachineInfoIndex];
                 if (!info.nested) info.nested = new hkArray<int>(info.machine->states.getSize(), -1);
                 (*info.nested)[childIndex] = result;
             }
-            parent = result;
+            parentStateMachineInfoIndex = result;
             count = machine->states.getSize();
-            for (int i = 0; i < count && !foundNested; ++i) {
+            for (int i = 0; i < count && !foundNestedTransitions; ++i) {
                 hkbStateMachine::StateInfo* state = machine->states[i];
                 for (int j = 0; ; ++j) {
                     int num = 0;
                     if (state->transitions) num = state->transitions->transitions.getSize();
-                    if (j >= num || foundNested) break;
-                    foundNested = state->transitions->transitions[j].nested();
+                    if (j >= num || foundNestedTransitions) break;
+                    foundNestedTransitions = state->transitions->transitions[j].nested();
                 }
             }
             const hkArray<Transition>* wildcards = machine->wildcards();
-            if (wildcards && linkGlobal) {
+            if (wildcards && abLinkGlobalTransitions) {
                 int n = wildcards->getSize();
                 hkbBehaviorGraph& owner = behavior ? *behavior : *this;
                 StateMachineInfo& info = machines[result];
                 for (int i = 0; i < n; ++i) {
                     const Transition& transition = (*wildcards)[i];
-                    foundNested = foundNested || transition.nested();
+                    foundNestedTransitions = foundNestedTransitions || transition.nested();
                     if (!(transition.flags & 0x400)) continue;
                     if (transition.eventId != -1) {
                         int event = IBehaviorGraphSymbolSwapSingleton::GetExternalEventID(*this, owner, transition.eventId);
@@ -184,12 +184,12 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
         for (int i = 0; i < count; ++i) {
             if (childInfos[i].generator) {
                 int nested = collectStateMachinesRootFirstInternal(childInfos[i].generator, behavior,
-                    parent, isMachine ? i : childIndex, visited, foundNested, nestedMap, linkGlobal);
+                    parentStateMachineInfoIndex, isMachine ? i : childIndex, generatorToIndexMap, foundNestedTransitions, generatorToNestedStateMachineInfoIndexMap, abLinkGlobalTransitions);
                 if (result == -1) result = nested;
             }
         }
     }
-    nestedMap.insert(generator, result);
+    generatorToNestedStateMachineInfoIndexMap.insert(generator, result);
     return result;
 }
 }   // namespace ns_hkbBehaviorGraph_collectStateMachinesRootFirstInternal

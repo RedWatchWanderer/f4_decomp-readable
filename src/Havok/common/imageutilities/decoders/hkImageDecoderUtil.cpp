@@ -63,28 +63,28 @@ extern "C" int hkStringBuf_endsWith(hkStringBuf* inner, void* data);
 extern "C" void* hkTgaImageDecoder_load(Context* context);
 extern "C" void hkIstream_dtor(Context* context);
 
-void* hkImageDecoderUtil_loadFromFile(void* input)
+void* hkImageDecoderUtil_loadFromFile(void* fileName)
 {
-    Context context;
+    Context is;
     Output output;
     void* result;
 
-    hkIstream_ctor_char(&context, input);
-    Token* token = hkIstream_isOk(&context, &output);
+    hkIstream_ctor_char(&is, fileName);
+    Token* token = hkIstream_isOk(&is, &output);
     result = 0;
     if (token->present != 0) {
-        hkStringBuf_ctor_char(&context.inner, input);
-        hkStringBuf_lowerCase(&context.inner);
-        if (hkStringBuf_endsWith(&context.inner, &str_tga))
-            result = hkTgaImageDecoder_load(&context);
+        hkStringBuf_ctor_char(&is.inner, fileName);
+        hkStringBuf_lowerCase(&is.inner);
+        if (hkStringBuf_endsWith(&is.inner, &str_tga))
+            result = hkTgaImageDecoder_load(&is);
 
-        int32_t index = context.inner.m_string_m_capacityAndFlags;
-        context.inner.m_string_m_size = 0;
+        int32_t index = is.inner.m_string_m_capacityAndFlags;
+        is.inner.m_string_m_size = 0;
         if (index >= 0)
-            hkContainerTempAllocator_s_alloc.table->unk20(&hkContainerTempAllocator_s_alloc, context.inner.m_string_m_data, index & 0x3fffffff);
-        context.inner.m_string_m_data = 0;
-        context.inner.m_string_m_capacityAndFlags = 0x80000000;
+            hkContainerTempAllocator_s_alloc.table->unk20(&hkContainerTempAllocator_s_alloc, is.inner.m_string_m_data, index & 0x3fffffff);
+        is.inner.m_string_m_data = 0;
+        is.inner.m_string_m_capacityAndFlags = 0x80000000;
     }
-    hkIstream_dtor(&context);
+    hkIstream_dtor(&is);
     return result;
 }

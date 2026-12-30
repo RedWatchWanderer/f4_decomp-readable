@@ -40,14 +40,14 @@ extern "C" void atexit_BSFixedString_QEmptyString_empty();
 namespace BSFurnitureMarkerUtils
 {
 // src: PC_PDB_2019 0x141cc66d0
-const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTypes filterType)
+const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTypes aeFilterType)
 {
     const unsigned int filterCount = 5;
     unsigned int index = 0;
     unsigned int filter = FirstFurnitureAnimationFilter;
     do
     {
-        if (filter == filterType)
+        if (filter == aeFilterType)
             break;
         filter = _rotl(filter, 1);
         ++index;

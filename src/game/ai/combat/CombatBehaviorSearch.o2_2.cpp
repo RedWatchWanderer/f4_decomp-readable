@@ -43,9 +43,9 @@
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame(void* apUnused, char* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThread) + *reinterpret_cast<unsigned int*>(apThread + 0x120)));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame
 
@@ -129,11 +129,11 @@ public:
 
 // Saves the current CombatBehaviorSearchInvestigateFromCover's state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>::SaveGame(CombatBehaviorThread* thread, BGSSaveFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>::SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    CombatBehaviorSearchInvestigateFromCover* object = thread->GetObject<CombatBehaviorSearchInvestigateFromCover>();
-    object->combatBehaviorIdle00.SaveGame(buffer);
-    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT_Save_CombatObject(buffer, object->combatObject08);
+    CombatBehaviorSearchInvestigateFromCover* object = apThread->GetObject<CombatBehaviorSearchInvestigateFromCover>();
+    object->combatBehaviorIdle00.SaveGame(apSaveGameBuffer);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->combatObject08);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateFromCover
 
@@ -145,9 +145,9 @@ struct Arg;
 void CombatBehaviorSearchLocation_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
 {
-    CombatBehaviorSearchLocation_SaveGame(blob->base + blob->offset, arg);
+    CombatBehaviorSearchLocation_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame
 
@@ -187,15 +187,15 @@ struct CombatBehaviorThread
 void CombatObjectT_Save_CombatObject(SaveStream* stream, SavedObject* object);
 void AITimer_SaveGame(const float* angle, SaveStream* stream);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame(SaveContext* context, const CombatBehaviorThread& storage, SaveStream* stream)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame(SaveContext* context, const CombatBehaviorThread& apThread, SaveStream* apSaveGameBuffer)
 {
-    const SavedObjectRecord& record = storage.Record();
-    CombatObjectT_Save_CombatObject(stream, record.object);
-    CombatObjectT_Save_CombatObject(stream, record.parent);
-    CombatObjectT_Save_CombatObject(stream, record.owner);
-    CombatObjectT_Save_CombatObject(stream, record.target);
-    CombatObjectT_Save_CombatObject(stream, record.attachment);
-    AITimer_SaveGame(&record.angle, stream);
+    const SavedObjectRecord& record = apThread.Record();
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, record.object);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, record.parent);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, record.owner);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, record.target);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, record.attachment);
+    AITimer_SaveGame(&record.angle, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame
 
@@ -236,18 +236,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicyInvestigateLocation(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyInvestigateLocation
 
@@ -280,18 +280,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicySearch(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicySearch
 
@@ -324,18 +324,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicySearchWander(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicySearchWander
 
@@ -392,11 +392,11 @@ struct PathingSaveRecord
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(SaveBuffer* buffer);
 };
 
-void PathingSaveRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(SaveBuffer* buffer)
+void PathingSaveRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(SaveBuffer* apSaveGameBuffer)
 {
     {
         PathingStream stream;
-        PathingStreamSaveGame_ctor(&stream, buffer);
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         PathingObjectPtr savedObject;
         savedObject.Acquire(object);
         stream.vtable[PathingStream::WriteObjectSlot](&stream, &savedObject);
@@ -405,8 +405,8 @@ void PathingSaveRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolic
     }
 
     char* storage = reinterpret_cast<char*>(this);
-    CombatPathingGoalPolicySearch_SaveGame(reinterpret_cast<SavedRoute*>(storage + RouteOffset), buffer);
-    return CombatPathingSearchPolicyStandard_SaveGame(reinterpret_cast<SavedPathingState*>(storage + StateOffset), buffer);
+    CombatPathingGoalPolicySearch_SaveGame(reinterpret_cast<SavedRoute*>(storage + RouteOffset), apSaveGameBuffer);
+    return CombatPathingSearchPolicyStandard_SaveGame(reinterpret_cast<SavedPathingState*>(storage + StateOffset), apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch
 
@@ -567,20 +567,20 @@ struct Path
 
 // Transfers the base path and its request through the buffer, then, for a path in state 8, the shared path
 // the path manager holds for it.
-void Path::CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicySearchWander(Buffer* buffer)
+void Path::CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicySearchWander(Buffer* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(buffer);
-    request.CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(buffer);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(apSaveGameBuffer);
+    request.CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(apSaveGameBuffer);
     if (state == 8)
     {
         // The stream's constructor has no name to call it by yet, so it is run by address on raw storage.
         uint64_t storage[sizeof(Stream) / sizeof(uint64_t)];
         Stream* stream = reinterpret_cast<Stream*>(storage);
-        stream->PathingStreamSaveGame_ctor(buffer);
-        SharedPath* path = NULL;
-        BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_GetPath(this, &path);
-        stream->Transfer(&path);
-        SharedPath* released = path;
+        stream->PathingStreamSaveGame_ctor(apSaveGameBuffer);
+        SharedPath* sppath = NULL;
+        BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_GetPath(this, &sppath);
+        stream->Transfer(&sppath);
+        SharedPath* released = sppath;
         if (released && _InterlockedDecrement(&released->refCount) == 0)
         {
             released->BSPathingSolution_dtor();
@@ -1003,11 +1003,11 @@ void CombatPathingRequest_SaveGame();
 void CombatPathingGoalPolicySearch_SaveGame(void*, unsigned __int64);
 void CombatPathingSearchPolicyStandard_SaveGame(void*, unsigned __int64);
 
-void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(Object* apThis, unsigned __int64 auiArg1)
+void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
 	CombatPathingRequest_SaveGame();
-	CombatPathingGoalPolicySearch_SaveGame(&apThis->k168, auiArg1);
-	CombatPathingSearchPolicyStandard_SaveGame(&apThis->k1b8, auiArg1);
+	CombatPathingGoalPolicySearch_SaveGame(&apThis->k168, apSaveGameBuffer);
+	CombatPathingSearchPolicyStandard_SaveGame(&apThis->k1b8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearch
 
@@ -1017,12 +1017,12 @@ extern "C" void CombatPathingRequest_SaveGame(void* self, void* arg);
 extern "C" void CombatPathingGoalPolicySearchWander_SaveGame(void* self, void* arg);
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(void* self, void* arg);
 
-extern "C" void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(void* self, void* arg)
+extern "C" void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(void* self, void* apSaveGameBuffer)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
-    CombatPathingRequest_SaveGame(self, arg);
-    CombatPathingGoalPolicySearchWander_SaveGame(p + 0x168, arg);
-    CombatPathingSearchPolicyStandard_SaveGame(p + 0x198, arg);
+    CombatPathingRequest_SaveGame(self, apSaveGameBuffer);
+    CombatPathingGoalPolicySearchWander_SaveGame(p + 0x168, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(p + 0x198, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander
 
@@ -1063,17 +1063,17 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_
 void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint32_t size, uint32_t mark);
 
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch(Owner* owner, BGSSaveGameBuffer* stream)
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(stream, list->base.size);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(stream, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(stream);
-        uint32_t start = stream->iBufferPosition;
-        entry->vtable->write(entry, stream, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t start = apSaveGameBuffer->iBufferPosition;
+        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch
@@ -3003,15 +3003,15 @@ extern "C" void CombatPathingGoalPolicySearch_operator_assign(void* handle, void
 extern "C" void* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* request);
 
 // Copies the owner's transform into the request's target record.  src: reasoned name
-bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearch(StateOwner* self, void* request)
+bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearch(StateOwner* self, void* apSearch)
 {
     bool ok = CombatPathingRequest_SetupSearch(self);
     if (ok) {
-        void* handle = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearch(request);
+        void* handle = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearch(apSearch);
         if (handle != NULL)
             CombatPathingGoalPolicySearch_operator_assign(handle, &self->handle168);
 
-        void** target = static_cast<void**>(CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(request));
+        void** target = static_cast<void**>(CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch));
         if (target != NULL) {
             target[0] = self->value1b8;
             target[1] = self->value1c0;
@@ -3036,15 +3036,15 @@ void* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearchWander(void
 void CombatPathingGoalPolicySearchWander_operator_assign(void* object, void* data);
 CombatPathingSearchPolicyStandard* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* target);
 
-bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander(Owner* owner, void* target)
+bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander(Owner* owner, void* apSearch)
 {
-    bool result = CombatPathingRequest_SetupSearch(owner, target);
+    bool result = CombatPathingRequest_SetupSearch(owner, apSearch);
     if (result)
     {
-        void* object = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearchWander(target);
+        void* object = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearchWander(apSearch);
         if (object)
             CombatPathingGoalPolicySearchWander_operator_assign(object, owner->unk168);
-        CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(target);
+        CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (destination)
             *destination = owner->unk198;
     }
@@ -3443,9 +3443,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSearch_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSearch_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Update
 
@@ -3461,9 +3461,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSearchCenter_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSearchCenter_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Update
 
@@ -3479,9 +3479,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateDoor(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateDoor(BehaviorThread* apThread)
 {
-    CombatBehaviorSearchInvestigateDoor_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSearchInvestigateDoor_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateDoor
 
@@ -3497,9 +3497,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateFromCover(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateFromCover(BehaviorThread* apThread)
 {
-    CombatBehaviorIdle_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorIdle_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateFromCover
 
@@ -3515,9 +3515,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSearchLocation_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSearchLocation_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Update
 
@@ -3533,9 +3533,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSearchTakeCover_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSearchTakeCover_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Update
 
@@ -3551,9 +3551,9 @@ struct BehaviorTreeNode {
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Update(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Update(BehaviorThread* apThread)
 {
-    CombatBehaviorSearchWander_Update(thread->stack + thread->frameOffset);
+    CombatBehaviorSearchWander_Update(apThread->stack + apThread->frameOffset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Update
 
@@ -4067,9 +4067,9 @@ struct Object {
     bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSearch(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSearch(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSearch(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSearch
 
@@ -4082,9 +4082,9 @@ struct Object {
     bool CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState
 
@@ -4097,9 +4097,9 @@ struct Object
 };
 
 // Whether the other object is in state 1.
-bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatGroup(const CombatBehaviorTreeNode* other) const
+bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatGroup(const CombatBehaviorTreeNode* apNode) const
 {
-    return other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatGroup
 
@@ -4112,9 +4112,9 @@ struct Object {
     bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Validate(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Validate(const CombatBehaviorTreeNode* a_other)
+bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Validate(const CombatBehaviorTreeNode* apNode)
 {
-    return a_other->uiChildCount == 1;
+    return apNode->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Validate
 
@@ -4144,9 +4144,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchCenter>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchCenter>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchCenter>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Validate
 
@@ -4176,9 +4176,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSearchInvestigateFromCover(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSearchInvestigateFromCover(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSearchInvestigateFromCover
 
@@ -4208,9 +4208,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Validate
 

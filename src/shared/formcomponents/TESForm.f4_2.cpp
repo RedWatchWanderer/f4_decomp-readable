@@ -122,28 +122,28 @@ struct OldFileData
 }
 
 // src: PC_PDB_2019 0x1401556a0
-void BGSTypedFormValuePair::Load(ValueArray*& arpArray, TESFile* apFile)
+void BGSTypedFormValuePair::Load(ValueArray*& arpPairs, TESFile* apFile)
 {
-    Clear(arpArray);
+    Clear(arpPairs);
     uint32_t count = apFile->m_actualChunkSize / sizeof(FileData);
     if (apFile->m_currentform.formVersion >= 0x5E)
     {
         if (count)
         {
-            if (!arpArray)
+            if (!arpPairs)
             {
-                arpArray = new ValueArray;
+                arpPairs = new ValueArray;
             }
-            arpArray->SetAllocSize(count);
-            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
-            FileData* data = static_cast<FileData*>(buffer.GetPtr());
+            arpPairs->SetAllocSize(count);
+            MemoryManager::AutoScrapBuffer buff(apFile->m_actualChunkSize, 8);
+            FileData* data = static_cast<FileData*>(buff.GetPtr());
             apFile->GetChunkData(data, count * sizeof(FileData));
             for (uint32_t i = 0; i < count; ++i)
             {
                 const TESForm* form = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(data[i].formID));
                 if (form)
                 {
-                    SetFormValue(arpArray, form, data[i].value);
+                    SetFormValue(arpPairs, form, data[i].value);
                 }
             }
         }
@@ -152,20 +152,20 @@ void BGSTypedFormValuePair::Load(ValueArray*& arpArray, TESFile* apFile)
     {
         if (count)
         {
-            if (!arpArray)
+            if (!arpPairs)
             {
-                arpArray = new ValueArray;
+                arpPairs = new ValueArray;
             }
-            arpArray->SetAllocSize(count);
-            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
-            OldFileData* data = static_cast<OldFileData*>(buffer.GetPtr());
+            arpPairs->SetAllocSize(count);
+            MemoryManager::AutoScrapBuffer buff(apFile->m_actualChunkSize, 8);
+            OldFileData* data = static_cast<OldFileData*>(buff.GetPtr());
             apFile->GetChunkData(data, count * sizeof(OldFileData));
             for (uint32_t i = 0; i < count; ++i)
             {
                 const TESForm* form = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(data[i].formID));
                 if (form)
                 {
-                    SetFormValue(arpArray, form, data[i].value);
+                    SetFormValue(arpPairs, form, data[i].value);
                 }
             }
         }

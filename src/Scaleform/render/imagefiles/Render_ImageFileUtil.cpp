@@ -36,22 +36,22 @@ struct FileHeaderReaderImpl
     void* pHeader;
 };
 
-FileHeaderReaderImpl* Scaleform_Render_FileHeaderReaderImpl_ctor(FileHeaderReaderImpl* out, File* object, void* first, uint64_t limit, void* second, uint8_t flag)
+FileHeaderReaderImpl* Scaleform_Render_FileHeaderReaderImpl_ctor(FileHeaderReaderImpl* out, File* file, void* header, uint64_t headerSize, void* tempBuffer, uint8_t sizeNeeded)
 {
     out->pHeader = 0;
-    if (object && object->v2())
+    if (file && file->v2())
     {
-        if (first && limit >= flag)
+        if (header && headerSize >= sizeNeeded)
         {
-            out->pHeader = first;
+            out->pHeader = header;
         }
         else
         {
-            Item* item = object->v5();
-            int result = object->v10(second, flag);
-            object->v15(item, 0);
-            if (result >= flag)
-                out->pHeader = second;
+            Item* item = file->v5();
+            int result = file->v10(tempBuffer, sizeNeeded);
+            file->v15(item, 0);
+            if (result >= sizeNeeded)
+                out->pHeader = tempBuffer;
         }
     }
     return out;
@@ -92,20 +92,20 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_FileImageSource_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*, int, void*);
 
-FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, File* apArg2, int apArg3, void* apArg4)
+FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, File* file, int format, void* len)
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
     (&apArg1->m8)[0] = 1;
-    (&apArg1->Format)[0] = apArg3;
+    (&apArg1->Format)[0] = format;
     (&apArg1->Use)[0] = 0;
     apArg1->m0 = Scaleform_Render_FileImageSource_vftable;
-    if (0 != apArg2)
+    if (0 != file)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2, apArg3, apArg4);
+        Scaleform_RefCountImpl_AddRef(file, file, format, len);
     }
-    (&apArg1->pFile)[0] = apArg2;
-    (&apArg1->FileLen)[0] = apArg4;
-    (&apArg1->m28)[0] = apArg2->vf5();
+    (&apArg1->pFile)[0] = file;
+    (&apArg1->FileLen)[0] = len;
+    (&apArg1->m28)[0] = file->vf5();
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_ctor
@@ -921,19 +921,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }

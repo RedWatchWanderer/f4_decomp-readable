@@ -358,51 +358,51 @@ public:
 };
 
 // src: symbol map (BGSSoundOutput::Load)
-bool BGSSoundOutput::Load(TESFile* file)
+bool BGSSoundOutput::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x87)
+    if (apFile->GetTESForm() != 0x87)
         return false;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_NAM1:
-            file->GetChunkData(&m_data, sizeof(m_data));
+            apFile->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_FNAM:
-            file->GetChunkData(&m_data, sizeof(m_data));
+            apFile->GetChunkData(&m_data, sizeof(m_data));
             m_data.m_value &= 0x00ffffff;
             m_data.m_value |= 0x32000000;
             break;
         case CHUNK_MNAM: {
             uint32_t type = 0;
-            file->GetChunkData(&type, sizeof(type));
+            apFile->GetChunkData(&type, sizeof(type));
             m_type = type;
             break;
         }
         case CHUNK_VNAM:
-            file->GetChunkData(&m_staticAttenuation, sizeof(m_staticAttenuation));
+            apFile->GetChunkData(&m_staticAttenuation, sizeof(m_staticAttenuation));
             break;
         case CHUNK_ENAM: {
             uint32_t formID = 0;
-            if (file->GetChunkData(&formID, sizeof(formID)))
+            if (apFile->GetChunkData(&formID, sizeof(formID)))
                 m_effectChain = (BGSAudioEffectChain*)(uintptr_t)formID;
             break;
         }
@@ -411,14 +411,14 @@ bool BGSSoundOutput::Load(TESFile* file)
                 void* memory = AllocateDefaultAlignedBytes(sizeof(DynamicAttenuationCharacteristics));
                 m_attenuation = memory ? static_cast<DynamicAttenuationCharacteristics*>(memory)->BGSSoundOutput_DynamicAttenuationCharacteristics_ctor() : 0;
             }
-            OldAttenuationData old;
-            file->GetChunkData(&old, sizeof(old));
+            OldAttenuationData oldData;
+            apFile->GetChunkData(&oldData, sizeof(oldData));
             DynamicAttenuationCharacteristics* attenuation = m_attenuation;
-            if (!old.m_curveSet)
-                attenuation->m_data.SetupDoubleFade(old.m_minDistance, old.m_maxDistance, old.m_curve[0], old.m_curve[2]);
+            if (!oldData.m_curveSet)
+                attenuation->m_data.SetupDoubleFade(oldData.m_minDistance, oldData.m_maxDistance, oldData.m_curve[0], oldData.m_curve[2]);
             else
-                attenuation->m_data.Set(old.m_minDistance, old.m_maxDistance, old.m_curve[0], old.m_curve[1], old.m_curve[2],
-                                        old.m_curve[3]);
+                attenuation->m_data.Set(oldData.m_minDistance, oldData.m_maxDistance, oldData.m_curve[0], oldData.m_curve[1], oldData.m_curve[2],
+                                        oldData.m_curve[3]);
             break;
         }
         case CHUNK_ATTN:
@@ -426,12 +426,12 @@ bool BGSSoundOutput::Load(TESFile* file)
                 void* memory = GetMemoryManager().Allocate(sizeof(DynamicAttenuationCharacteristics), 0, false);
                 m_attenuation = memory ? static_cast<DynamicAttenuationCharacteristics*>(memory)->BGSSoundOutput_DynamicAttenuationCharacteristics_ctor() : 0;
             }
-            file->GetChunkData(&m_attenuation->m_data, sizeof(m_attenuation->m_data));
+            apFile->GetChunkData(&m_attenuation->m_data, sizeof(m_attenuation->m_data));
             break;
         case CHUNK_ONAM: {
             void* memory = GetMemoryManager().Allocate(sizeof(SpeakerArrays), 0, false);
             m_speakerArrays = memory ? static_cast<SpeakerArrays*>(memory)->BGSSoundOutput_SpeakerArrays_ctor() : 0;
-            file->GetChunkData(m_speakerArrays, sizeof(SpeakerArrays));
+            apFile->GetChunkData(m_speakerArrays, sizeof(SpeakerArrays));
             break;
         }
         case CHUNK_SNAM: {
@@ -443,19 +443,19 @@ bool BGSSoundOutput::Load(TESFile* file)
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -489,11 +489,11 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
 void BGSSoundOutput::InitItemImpl()
 {
-    uint32_t id = effectChainId;
-    if (id)
+    uint32_t uiID = effectChainId;
+    if (uiID)
     {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(this, -1));
-        effectChain = dynamic_cast<BGSAudioEffectChain*>(TESForm_GetFormByNumericID(id));
+        TESForm_AddCompileIndex(&uiID, TESForm_GetFile(this, -1));
+        effectChain = dynamic_cast<BGSAudioEffectChain*>(TESForm_GetFormByNumericID(uiID));
     }
 }
 }   // namespace ns_BGSSoundOutput_InitItemImpl
@@ -734,21 +734,21 @@ struct BGSSoundOutput
     bool BGSSoundOutput_DoGetSpeakerBias(uint32_t sourceChannels, uint32_t channel, float (&levels)[8]) const;
 };
 
-bool BGSSoundOutput::BGSSoundOutput_DoGetSpeakerBias(uint32_t sourceChannels, uint32_t channel, float (&levels)[8]) const
+bool BGSSoundOutput::BGSSoundOutput_DoGetSpeakerBias(uint32_t auiSrcChannels, uint32_t auiChannel, float (&arLevelA)[8]) const
 {
     const SpeakerBias* bias = speakerBias;
-    if (bias && sourceChannels <= 2)
+    if (bias && auiSrcChannels <= 2)
     {
         int32_t biasIndex = 0;
-        if (sourceChannels == 2)
-            biasIndex = static_cast<int32_t>(channel + 1);
+        if (auiSrcChannels == 2)
+            biasIndex = static_cast<int32_t>(auiChannel + 1);
         const float percentToLevel = 0.01f;
         for (size_t speaker = 0; speaker < 8; ++speaker)
-            levels[speaker] = bias[biasIndex].percentages[speaker] * percentToLevel;
+            arLevelA[speaker] = bias[biasIndex].percentages[speaker] * percentToLevel;
         return true;
     }
     const float muted[8] = {};
-    memcpy(levels, muted, sizeof(levels));
+    memcpy(arLevelA, muted, sizeof(arLevelA));
     return false;
 }
 }   // namespace ns_BGSSoundOutput_DoGetSpeakerBias
@@ -794,14 +794,14 @@ public:
     bool DoGetAudibility(float distance) const;   // src: CommonLibF4 FormComponents.h (BSISoundOutputModel slot 07; vtable from the f4decomp symbol map)
 };
 
-bool BGSSoundOutput::DoGetAudibility(float distance) const
+bool BGSSoundOutput::DoGetAudibility(float afDistance) const
 {
     if (DoGetAttenuatesWithDistance())
     {
         const BSIAttenuationCharacteristics* attenuation = DoGetAttenuation();
         if (attenuation)
         {
-            if (!(attenuation->unknown018(distance) > 0.00001f))
+            if (!(attenuation->unknown018(afDistance) > 0.00001f))
                 return false;
             return true;
         }
@@ -875,13 +875,13 @@ struct BGSSoundOutput {
 
 // Reports whether the value is valid for the output.  src: RTTI
 // (BGSSoundOutput, virtual function slot 11)
-bool BGSSoundOutput_DoGetSupportsMonitor(const BGSSoundOutput* self, uint32_t uValue)
+bool BGSSoundOutput_DoGetSupportsMonitor(const BGSSoundOutput* self, uint32_t auiMonitorID)
 {
     uint32_t uFlags = self->m_uField20;
     uint8_t ucBit = (uint8_t)(uFlags >> 1) & 1;
 
     if (!ucBit) {
-        if (uValue == BGSAudioMonitors_QBigRumbleMonitor() || uValue == BGSAudioMonitors_QSmallRumbleMonitor())
+        if (auiMonitorID == BGSAudioMonitors_QBigRumbleMonitor() || auiMonitorID == BGSAudioMonitors_QSmallRumbleMonitor())
             return false;
     }
 
@@ -1037,16 +1037,16 @@ struct Object
 	unsigned char u17;
 };
 
-void SetupFadeOutOnly(Object* apThis, float afArg1, float afArg2, unsigned char auiArg3, unsigned char auiArg4, unsigned char auiArg5, unsigned char auiArg6)
+void SetupFadeOutOnly(Object* arNewData, float afMin, float afMax, unsigned char aucFadeOut1, unsigned char aucFadeOut2, unsigned char aucFadeOut3, unsigned char aucFadeOut4)
 {
-	apThis->f8 = afArg1;
-	apThis->fc = afArg2;
-	apThis->u0 = 0;
-	apThis->u10 = 0;
-	apThis->u15 = (unsigned char)((unsigned char)auiArg4);
-	apThis->u14 = (unsigned char)auiArg3;
-	apThis->u16 = (unsigned char)((unsigned char)auiArg5);
-	apThis->u17 = (unsigned char)((unsigned char)auiArg6);
+	arNewData->f8 = afMin;
+	arNewData->fc = afMax;
+	arNewData->u0 = 0;
+	arNewData->u10 = 0;
+	arNewData->u15 = (unsigned char)((unsigned char)aucFadeOut2);
+	arNewData->u14 = (unsigned char)aucFadeOut1;
+	arNewData->u16 = (unsigned char)((unsigned char)aucFadeOut3);
+	arNewData->u17 = (unsigned char)((unsigned char)aucFadeOut4);
 }
 }   // namespace ns_SetupFadeOutOnly
 
@@ -1074,13 +1074,13 @@ struct PointList
 
 Point2* BSTObjectArena_Reserve_BSISoundOutputModel(PointList* list);
 
-uint32_t BSTObjectArena_Add_BSISoundOutputModel(PointList* list, float x, float y)
+uint32_t BSTObjectArena_Add_BSISoundOutputModel(PointList* list, float aP0, float aP1)
 {
     Point2* point = BSTObjectArena_Reserve_BSISoundOutputModel(list);
     if (point)
     {
-        point->x = x;
-        point->y = y;
+        point->x = aP0;
+        point->y = aP1;
     }
     return list->vertices.count - 1;
 }
@@ -1124,15 +1124,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSAudioEffectChain(FormReference<BGSAudioEffectChain>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSAudioEffectChain(FormReference<BGSAudioEffectChain>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSAudioEffectChain*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSAudioEffectChain*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1572,27 +1572,27 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_Clear_BSISoundOutputModel(BlockList* list, bool release)
+void BSTObjectArena_Clear_BSISoundOutputModel(BlockList* list, bool abFreeMemory)
 {
     if (list->count != 0) {
         do {
             Block* block = list->head;
             list->cursor += 1;
             if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
+                DiscardBlock(list, block, block->next, abFreeMemory);
             --list->count;
         } while (list->count != 0);
     }
     if (list->head != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, release);
+            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
         } while (list->head != 0);
     }
     list->current = 0;
     list->field_28 = 0;
     list->cursor = 0;
     list->headSlot = &list->head;
-    if (release) {
+    if (abFreeMemory) {
         while (list->freeList != 0) {
             Block* next = list->freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
@@ -1628,7 +1628,7 @@ struct BlockQueue
     void BSTObjectArena_ClearFront_BSISoundOutputModel(bool releaseBlock);
 };
 
-void BlockQueue::BSTObjectArena_ClearFront_BSISoundOutputModel(bool releaseBlock)
+void BlockQueue::BSTObjectArena_ClearFront_BSISoundOutputModel(bool abFreeMemory)
 {
     readPosition += 8;
     QueueBlock*& front = head;
@@ -1648,7 +1648,7 @@ void BlockQueue::BSTObjectArena_ClearFront_BSISoundOutputModel(bool releaseBlock
             readPosition = reinterpret_cast<uint8_t*>(next);
         }
 
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, block);
         }
@@ -2054,7 +2054,7 @@ struct BlockQueue
     void BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release);
 };
 
-void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release)
+void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool abFreeMemory)
 {
     QueueBlock* front = head;
     QueueBlock* next = front->next;
@@ -2068,7 +2068,7 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release)
     else
         readBlock = next;
 
-    if (release)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(this, front);
         head = next;

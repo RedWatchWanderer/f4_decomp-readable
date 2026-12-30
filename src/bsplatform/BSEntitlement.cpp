@@ -1184,15 +1184,15 @@ struct BSEntitlement {
     void SetEntitlement(const Item* src);
 };
 
-void BSEntitlement::SetEntitlement(const Item* src)
+void BSEntitlement::SetEntitlement(const Item* arItem)
 {
     *(uint64_t*)&a = 0;
     eStatus = 3;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(first, str_empty, 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(second, str_empty, 0);
-    a = src->a;
-    b = src->b;
-    switch (src->mode) {
+    a = arItem->a;
+    b = arItem->b;
+    switch (arItem->mode) {
     case 0:
         eStatus = 0;
         break;
@@ -1206,13 +1206,13 @@ void BSEntitlement::SetEntitlement(const Item* src)
         eStatus = 3;
         break;
     }
-    const char* n1 = src->name1;
-    if (src->end1 == n1)
-        n1 = src->buf1;
+    const char* n1 = arItem->name1;
+    if (arItem->end1 == n1)
+        n1 = arItem->buf1;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(first, n1, 0);
-    const char* n2 = src->name2;
-    if (src->end2 == n2)
-        n2 = src->buf2;
+    const char* n2 = arItem->name2;
+    if (arItem->end2 == n2)
+        n2 = arItem->buf2;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(second, n2, 0);
 
 }

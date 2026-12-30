@@ -28,9 +28,9 @@ template <> struct allocator_traits<MyAlloc>
 {
 	typedef FanFgResidualS value_type;
 
-	template <class T> static void construct(MyAlloc&, T* p)
+	template <class T> static void construct(MyAlloc&, T* _Ptr)
 	{
-		::new (p) T();
+		::new (_Ptr) T();
 	}
 };
 }

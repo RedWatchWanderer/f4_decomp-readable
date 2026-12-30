@@ -260,17 +260,17 @@ namespace Scaleform
                 pHighlight->GetManager().Validate();
             }
 
-            Render::TextFieldParam fieldParams;
-            Render::Text::LoadTextFieldParamFromTextFilter(fieldParams, Filter);
+            Render::TextFieldParam param;
+            Render::Text::LoadTextFieldParamFromTextFilter(param, Filter);
             if (pDef->IsAAForReadability())
             {
-                fieldParams.TextParam.SetOptRead(true);
-                fieldParams.TextParam.SetAutoFit(true);
-                fieldParams.ShadowParam.SetOptRead(true);
-                fieldParams.ShadowParam.SetAutoFit(true);
+                param.TextParam.SetOptRead(true);
+                param.TextParam.SetAutoFit(true);
+                param.ShadowParam.SetOptRead(true);
+                param.ShadowParam.SetAutoFit(true);
             }
 
-            TextGlyphRecords.CreateVisibleTextLayout(bld, pHighlight ? &pHighlight->GetManager() : 0, fieldParams);
+            TextGlyphRecords.CreateVisibleTextLayout(bld, pHighlight ? &pHighlight->GetManager() : 0, param);
             bld.SetBounds(TextGlyphRecords.Geom.VisibleRect);
             node->SetLayout(bld);
         }

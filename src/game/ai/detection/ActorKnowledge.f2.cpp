@@ -49,7 +49,7 @@ struct Request
     float fixedTime;           // 4c
 };
 
-Result* Request::GetResult(int kind)
+Result* Request::GetResult(int aePriority)
 {
     Result* current = result;
     float now = AITimer_fTimer;
@@ -58,9 +58,9 @@ Result* Request::GetResult(int kind)
             return current;
         Time stamp = current->time;
         float age = now - stamp.seconds;
-        if (age > fPriorityThresholds[kind].maxAge)
+        if (age > fPriorityThresholds[aePriority].maxAge)
             current = 0;
-        else if (!(age > fPriorityThresholds[kind].minAge))
+        else if (!(age > fPriorityThresholds[aePriority].minAge))
             return current;
     }
     pDetectionManager->DetectionManager_QueueDetectionRequest(this, Time(now));

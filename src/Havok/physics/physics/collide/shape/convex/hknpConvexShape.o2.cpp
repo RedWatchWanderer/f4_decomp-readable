@@ -83,12 +83,12 @@ __forceinline void hknpConvexShape::calcAabbNoRadius(const hkTransformf& transfo
 }
 
 // src: PC_PDB_2019 0x14164e960
-void hknpConvexShape::calcAabb(const hkTransformf& transform, hkAabb& aabb) const
+void hknpConvexShape::calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const
 {
-    calcAabbNoRadius(transform, aabb);
+    calcAabbNoRadius(transform, aabbOut);
     hkSimdFloat32 radius;
     radius.setFromFloat(m_convexRadius);
-    aabb.expandBy(radius);
+    aabbOut.expandBy(radius);
 }
 }   // namespace ns_hknpConvexShape_calcAabb
 #pragma pop_macro("g_vectorfConstants")
@@ -114,7 +114,7 @@ protected:
 };
 
 // src: PC_PDB_2019 0x14164ec00
-void hknpConvexShape::getFaceInfo(int faceId, hkVector4f& planeOut, int& minHalfAngleOut) const
+void hknpConvexShape::getFaceInfo(int faceId, hkVector4f& planeOut, int& minAngleOut) const
 {
     const hkcdVertex* vertices = m_vertices.begin();
     const hkLong packedIndices = faceId;
@@ -133,7 +133,7 @@ void hknpConvexShape::getFaceInfo(int faceId, hkVector4f& planeOut, int& minHalf
     planeOut.setCross(diagonalAC, diagonalBD);
     planeOut.normalizeIfNotZero<3>();
     planeOut.setPlaneConstant(a);
-    minHalfAngleOut = 0;
+    minAngleOut = 0;
 }
 }   // namespace ns_hknpConvexShape_getFaceInfo
 #pragma pop_macro("hkSse_floatHalf")

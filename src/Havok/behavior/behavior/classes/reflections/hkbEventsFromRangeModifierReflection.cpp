@@ -28,11 +28,11 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeData
 
@@ -60,9 +60,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbEventRangeDataArray(Object* apArg1)
+void cleanupLoadedObjecthkbEventRangeDataArray(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeDataArray
 
@@ -95,9 +95,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbEventsFromRangeModifier(Object* apArg1)
+void cleanupLoadedObjecthkbEventsFromRangeModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifier
 
@@ -124,8 +124,8 @@ public:
 
 void* getDefaulthkbEventsFromRangeModifierName()
 {
-    hkbEventsFromRangeModifier data(hkFinishLoadedObjectFlag(false));
-    return data.m_name;
+    hkbEventsFromRangeModifier u(hkFinishLoadedObjectFlag(false));
+    return u.m_name;
 }
 }   // namespace ns_getVtablehkbEventsFromRangeModifier
 
@@ -164,10 +164,10 @@ public:
 
 // src: PC_PDB_2019 0x141de2ae0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<hkbEventRangeData>(hkbEventRangeData* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -256,13 +256,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbEventRangeData_operator_delete(int64_t argument1)
+void hkbEventRangeData_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -274,14 +274,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbEventRangeDataArray_operator_delete(GameObject* object, uint64_t index)
+void hkbEventRangeDataArray_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbEventRangeDataArray_operator_delete
 

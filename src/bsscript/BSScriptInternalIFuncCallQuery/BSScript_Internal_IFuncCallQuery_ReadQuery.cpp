@@ -256,10 +256,10 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     uint32_t kind = decoded;
 
     ReadableStringTable* table = akSaveLoadInterface.GetStringTable();
-    BSFixedString sfuncName;
-    BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> spObjType;
-    spObjType.ptr = 0;
-    bool readFuncName = validType && table->ReadString(akStorage, sfuncName);
+    BSFixedString sobjTypeName;
+    BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> pobjType;
+    pobjType.ptr = 0;
+    bool readFuncName = validType && table->ReadString(akStorage, sobjTypeName);
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -267,23 +267,23 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    if (sfuncName.pData != BSFixedString_QEmptyString_empty.pData) {
-        bool resolved = arkVM.Resolve(sfuncName, spObjType);
-        arbDataValid = resolved && spObjType.ptr != 0 && arbDataValid;
+    if (sobjTypeName.pData != BSFixedString_QEmptyString_empty.pData) {
+        bool resolved = arkVM.Resolve(sobjTypeName, pobjType);
+        arbDataValid = resolved && pobjType.ptr != 0 && arbDataValid;
     } else {
-        IFuncCallQuery* obj = spObjType.ptr;
+        IFuncCallQuery* obj = pobjType.ptr;
         if (obj) {
-            spObjType.ptr = 0;
+            pobjType.ptr = 0;
             if (_InterlockedExchangeAdd(&obj->refCount, -1) - 1 == 0)
                 obj->Release(1);
         }
     }
 
-    BSFixedString sobjTypeName;
-    bool readObjType = readFuncName && table->ReadString(akStorage, sobjTypeName);
+    BSFixedString sfuncName;
+    bool readObjType = readFuncName && table->ReadString(akStorage, sfuncName);
 
-    BSScript::Variable kcurArg;
-    bool readArg = readObjType && kcurArg.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);
+    BSScript::Variable kself;
+    bool readArg = readObjType && kself.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);
 
     uint32_t argCount = 0;
     uint32_t serialized;
@@ -298,17 +298,17 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     BSScrapArray<BSScript::Variable> kargs;
     kargs.Reserve(argCount);
 
-    BSScript::Variable temp;
+    BSScript::Variable kcurArg;
     for (uint32_t i = 0; i < argCount; ++i) {
         if (!hasData)
             break;
-        hasData = temp.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);
-        kargs.Push(temp);
+        hasData = kcurArg.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);
+        kargs.Push(kcurArg);
     }
 
     if (hasData) {
         void* memory = MemoryManager::Instance().Allocate(sizeof(RawFuncCallQuery), 0, false);
-        RawFuncCallQuery* newQuery = memory ? new (memory) RawFuncCallQuery(kind, spObjType, sobjTypeName, kcurArg, kargs) : 0;
+        RawFuncCallQuery* newQuery = memory ? new (memory) RawFuncCallQuery(kind, pobjType, sfuncName, kself, kargs) : 0;
 
         IFuncCallQuery* prev = arkNewQuery.ptr;
         if (newQuery != prev) {

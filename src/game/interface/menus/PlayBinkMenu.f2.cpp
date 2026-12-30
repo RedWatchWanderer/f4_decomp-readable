@@ -110,9 +110,9 @@ struct PlayBinkMenuButtonView {
 // src: modding community (BSInputEventUser::OnButtonEvent, slot 8) and RTTI (PlayBinkMenu). On a released button:
 // the first time it allows the movie to confirm (allowConfirm = true) and remembers +0xD8 in +0xE0; after that it
 // closes the menu.
-void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* event)
+void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* apEvent)
 {
-    if (event->value == 0.0f && !(0.0f > event->heldDownSecs)) {
+    if (apEvent->value == 0.0f && !(0.0f > apEvent->heldDownSecs)) {
         if (menu->unkE0 == 0) {
             menu->menuObject.SetMember("allowConfirm", BinkMenuValue(true));
             menu->unkE0 = menu->unkD8;

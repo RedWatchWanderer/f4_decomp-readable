@@ -452,10 +452,10 @@ bool Actor::CalculateCachedOwnerIsInCombatantFaction() const {
         owner = GetCommandingActor().get().get();
     }
     if (owner) {
-        BSTSmallArray<TESFaction*, 128> factions;
-        owner->IntegrateFactionArrays(factions);
-        BSTSmallArray<TESFaction*, 128>::const_iterator faction = factions.begin();
-        const BSTSmallArray<TESFaction*, 128>::const_iterator end = factions.end();
+        BSTSmallArray<TESFaction*, 128> factionsA;
+        owner->IntegrateFactionArrays(factionsA);
+        BSTSmallArray<TESFaction*, 128>::const_iterator faction = factionsA.begin();
+        const BSTSmallArray<TESFaction*, 128>::const_iterator end = factionsA.end();
         if (faction != end) {
             do {
                 combatant = (*faction)->IsCombatant();

@@ -258,16 +258,16 @@ extern "C" {
     extern const float real_38d1b717;   // 1e-4f
 }
 
-float CombatCoverSearchData::GetEdgeOffset(const CombatCoverEdgeSegment& seg, unsigned int dir) const
+float CombatCoverSearchData::GetEdgeOffset(const CombatCoverEdgeSegment& arCoverEdgeSegment, unsigned int auiDirection) const
 {
     float maxv = real_7f7fffff;
-    float offset = seg.fLOSOffsetArray[dir];
+    float offset = arCoverEdgeSegment.fLOSOffsetArray[auiDirection];
     if (offset >= maxv)
         return maxv;
 
     float height;
     if (Flags.b2 & 1) {
-        if (seg.type == 6)
+        if (arCoverEdgeSegment.type == 6)
             height = fActorHighAttackOffset;
         else
             height = fActorLowAttackOffset;
@@ -276,32 +276,32 @@ float CombatCoverSearchData::GetEdgeOffset(const CombatCoverEdgeSegment& seg, un
     }
 
     if (!(Flags.b2 & 1))
-        offset = seg.fOffsetArray[dir];
+        offset = arCoverEdgeSegment.fOffsetArray[auiDirection];
 
     float radius = fActorRadius;
-    if ((unsigned char)((unsigned int)(short)seg.flags >> 2) & 1) {
-        offset = (seg.fOffsetArray[1] + seg.fOffsetArray[0]) * real_3f000000;
+    if ((unsigned char)((unsigned int)(short)arCoverEdgeSegment.flags >> 2) & 1) {
+        offset = (arCoverEdgeSegment.fOffsetArray[1] + arCoverEdgeSegment.fOffsetArray[0]) * real_3f000000;
     } else {
         float lim;
-        if (dir == 0) {
-            lim = seg.fOffsetArray[1] - radius - real_38d1b717;
+        if (auiDirection == 0) {
+            lim = arCoverEdgeSegment.fOffsetArray[1] - radius - real_38d1b717;
             offset += height;
             if (offset >= lim)
                 offset = lim;
         } else {
-            lim = radius + seg.fOffsetArray[0] + real_38d1b717;
+            lim = radius + arCoverEdgeSegment.fOffsetArray[0] + real_38d1b717;
             offset -= height;
             if (offset <= lim)
                 offset = lim;
         }
     }
 
-    if (!((unsigned char)((unsigned int)(short)seg.flags >> 2) & 1)) {
+    if (!((unsigned char)((unsigned int)(short)arCoverEdgeSegment.flags >> 2) & 1)) {
         float check;
-        if (dir == 0)
+        if (auiDirection == 0)
             check = offset;
         else
-            check = seg.fOffsetArray[1] - offset;
+            check = arCoverEdgeSegment.fOffsetArray[1] - offset;
         if (check < radius)
             return maxv;
     }
@@ -411,30 +411,30 @@ extern "C" float Actor_GetFireLocationHorizontalOffset(void* object, int index, 
 extern "C" float Actor_GetFireLocationVerticalOffset(void* object, int index, ScanKey* key);
 extern "C" bool Actor_GetStanceLocationOffset(void* object, int index, ActorStance* key, NiPoint3* out);
 
-float CombatCoverSearchData::GetAttackOffset(void* object, int kind, int* index)
+float CombatCoverSearchData::GetAttackOffset(void* arActor, int kind, int* arEquipIndex)
 {
     ActorStance key;
     float value;
     if (kind >= 4)
     {
         key.Reset((uint8_t)kind);
-        value = Actor_GetFireLocationHorizontalOffset(object, *index, &key);
+        value = Actor_GetFireLocationHorizontalOffset(arActor, *arEquipIndex, &key);
     }
     else
     {
         ScanKey scanKey = { (uint8_t)kind, 1, 0 };
-        value = Actor_GetFireLocationVerticalOffset(object, *index, &scanKey);
+        value = Actor_GetFireLocationVerticalOffset(arActor, *arEquipIndex, &scanKey);
     }
 
-    NiPoint3 found = { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z };
+    NiPoint3 headLocation = { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z };
     if (value <= 0.0f)
     {
         const uint8_t shifted = (uint8_t)(Flags >> 2);
         if (shifted & 1)
         {
             key.Reset((uint8_t)kind);
-            if (Actor_GetStanceLocationOffset(object, 0, &key, &found))
-                value = (kind >= 4) ? found.x : found.z;
+            if (Actor_GetStanceLocationOffset(arActor, 0, &key, &headLocation))
+                value = (kind >= 4) ? headLocation.x : headLocation.z;
         }
     }
     if (value > 0.0f)
@@ -470,10 +470,10 @@ struct CombatCoverSearchData {
 };
 
 // True when the point lies between the inner radius and the outer radius plus the margin.
-bool CombatCoverSearchData::CombatCoverSearchData_CheckRange(const NiPoint3& point, float margin) const
+bool CombatCoverSearchData::CombatCoverSearchData_CheckRange(const NiPoint3& arLocation, float afMaxRangeBuffer) const
 {
-    float distanceSquared = (point - center).SqrLength();
-    float outer = margin + MaximumRange_fMaxRange;
+    float distanceSquared = (arLocation - center).SqrLength();
+    float outer = afMaxRangeBuffer + MaximumRange_fMaxRange;
     return distanceSquared >= MaximumRange_fMinRange * MaximumRange_fMinRange && distanceSquared <= outer * outer;
 }
 }   // namespace ns_CombatCoverSearchData_CheckRange
@@ -1349,14 +1349,14 @@ inline T Min(T a, T b) {
 }
 
 // src: PC_PDB_2019 0x14100de50
-float CombatCoverUtilities::CalculateLedgeCoverDistance(const CombatCoverEdge& edge, float edgePosition, const NiPoint3& location, float height)
+float CombatCoverUtilities::CalculateLedgeCoverDistance(const CombatCoverEdge& arCoverEdge, float afCoverOffset, const NiPoint3& arThreatLocation, float afHeight)
 {
-    float ledgeZ = Min(edge.start.z, edge.end.z);
-    if (location.z < ledgeZ + height) {
-        float dx = edge.start.x + edge.direction.x * edgePosition - location.x;
-        float dy = edge.start.y + edge.direction.y * edgePosition - location.y;
+    float ledgeZ = Min(arCoverEdge.start.z, arCoverEdge.end.z);
+    if (arThreatLocation.z < ledgeZ + afHeight) {
+        float dx = arCoverEdge.start.x + arCoverEdge.direction.x * afCoverOffset - arThreatLocation.x;
+        float dy = arCoverEdge.start.y + arCoverEdge.direction.y * afCoverOffset - arThreatLocation.y;
         float distance = sqrtf(dy * dy + dx * dx);
-        return distance * height / (ledgeZ - location.z);
+        return distance * afHeight / (ledgeZ - arThreatLocation.z);
     }
     return FLT_MAX;
 }

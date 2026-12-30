@@ -502,16 +502,16 @@ public:
 void TraverseScenegraphUpdateBodyVelocities(NiAVObject* object, NiTransform* transform, bhkAutoWorldMark* holder);
 
 // Hands the object, its node's world transform (identity without a node) and the held data on.
-void bhkUtilFunctions_UpdateBodyVelocities(NiAVObject* object, bhkAutoWorldMark* source)
+void bhkUtilFunctions_UpdateBodyVelocities(NiAVObject* ap3d, bhkAutoWorldMark* apWriteMark)
 {
-    bhkAutoWorldMark holder(source);
+    bhkAutoWorldMark writeMark(apWriteMark);
     NiTransform transform;
-    if (object && object->m_pkParent) {
-        transform = object->m_pkParent->m_kWorld;
+    if (ap3d && ap3d->m_pkParent) {
+        transform = ap3d->m_pkParent->m_kWorld;
     } else {
         NiTransform_MakeIdentity(&transform);
     }
-    TraverseScenegraphUpdateBodyVelocities(object, &transform, &holder);
+    TraverseScenegraphUpdateBodyVelocities(ap3d, &transform, &writeMark);
 }
 }   // namespace ns_bhkUtilFunctions_UpdateBodyVelocities
 
@@ -1722,19 +1722,19 @@ void TraverseScenegraphUpdateBodyVelocities(NiAVObject* apAVObject, const NiTran
 {
     if (apAVObject)
     {
-        NiTransform worldTransf = apAVObject->GetBit45() ? arParentWorldTransform : arParentWorldTransform * apAVObject->m_kLocal;
+        NiTransform xform = apAVObject->GetBit45() ? arParentWorldTransform : arParentWorldTransform * apAVObject->m_kLocal;
 
         bhkNPCollisionObject* pCollision = bhkNPCollisionObject::GetbhkNPCollisionObject(apAVObject);
         if (pCollision && pCollision->IsBodyKeyframed() && pCollision->IsBodyFirstAttachedToMotion())
         {
-            hkTransformf xform;
-            xform.getColumn(0).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(worldTransf.m_Rotate.entry[0]), DirectX::g_XMMask3.v);
-            xform.getColumn(1).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(worldTransf.m_Rotate.entry[1]), DirectX::g_XMMask3.v);
-            xform.getColumn(2).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(worldTransf.m_Rotate.entry[2]), DirectX::g_XMMask3.v);
-            xform.getTranslation().m_quad = DirectX::XMVectorOrInt(DirectX::XMVectorMultiply(_mm_load_ps(&worldTransf.m_Translate.x), vBS2HkScaleSC_bhkUtilFunctions), DirectX::g_XMIdentityR3.v);
+            hkTransformf worldTransf;
+            worldTransf.getColumn(0).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.entry[0]), DirectX::g_XMMask3.v);
+            worldTransf.getColumn(1).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.entry[1]), DirectX::g_XMMask3.v);
+            worldTransf.getColumn(2).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.entry[2]), DirectX::g_XMMask3.v);
+            worldTransf.getTranslation().m_quad = DirectX::XMVectorOrInt(DirectX::XMVectorMultiply(_mm_load_ps(&xform.m_Translate.x), vBS2HkScaleSC_bhkUtilFunctions), DirectX::g_XMIdentityR3.v);
 
             aWriteMark = bhkAutoWorldMark(pCollision->AccessWorld(), bhkAutoWorldMark::kWrite);
-            pCollision->ApplyHardKeyframe(xform, bhkWorld_fPhysicsUpdateTimeS);
+            pCollision->ApplyHardKeyframe(worldTransf, bhkWorld_fPhysicsUpdateTimeS);
         }
 
         NiNode* pNode = apAVObject->IsNode();
@@ -1742,7 +1742,7 @@ void TraverseScenegraphUpdateBodyVelocities(NiAVObject* apAVObject, const NiTran
         {
             unsigned int uiCount = pNode->m_usSize;
             for (unsigned int i = 0; i < uiCount; ++i)
-                TraverseScenegraphUpdateBodyVelocities(pNode->m_pChildren[i], worldTransf, aWriteMark);
+                TraverseScenegraphUpdateBodyVelocities(pNode->m_pChildren[i], xform, aWriteMark);
         }
     }
 }
@@ -1778,19 +1778,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141d91270
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const MaterialData* key, const uint16_t* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const MaterialData* aKey, const uint16_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.a == key->a && cur->key.b == key->b) {
-                    cur->value = *value;
+                if (cur->key.a == aKey->a && cur->key.b == aKey->b) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -1803,7 +1803,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const MaterialDat
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1811,7 +1811,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const MaterialDat
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

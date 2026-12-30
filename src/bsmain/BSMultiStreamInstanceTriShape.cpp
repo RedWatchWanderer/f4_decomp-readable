@@ -163,8 +163,8 @@ struct BSMultiStreamInstanceTriShape {
 };
 
 // Starts a build: records the capacity and takes a 256 KB scratch buffer.
-void BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t newCapacity) {
-    uiCurrentGroupFloatsPerInstance = newCapacity;
+void BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t auiFloatsPerInstance) {
+    uiCurrentGroupFloatsPerInstance = auiFloatsPerInstance;
     uiCurrentGroupInstanceCount = 0;
     pfInstanceDataBuffer = ScrapHeap_Allocate(GetMemoryManager().GetThreadScrapHeap(), 0x40000, 8);
 }
@@ -234,13 +234,13 @@ public:
 
 // src: RTTI (slot 67 of BSMultiStreamInstanceTriShape's vtable) and a reasoned name. Appends count instances to the
 // instance buffer when they still fit in it.
-void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t count, const void* data)
+void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t auiInstanceCount, const void* apfInstanceData)
 {
     uint32_t used = shape->instanceCount * shape->instanceStride;
-    uint32_t bytes = shape->instanceStride * count * 2;
+    uint32_t bytes = shape->instanceStride * auiInstanceCount * 2;
     if ((size_t)bytes + (size_t)used * 2 < 0x40000) {
-        memcpy_s(shape->instanceData + used, (int)(0x20000 - used) * 2, data, bytes);
-        shape->instanceCount += count;
+        memcpy_s(shape->instanceData + used, (int)(0x20000 - used) * 2, apfInstanceData, bytes);
+        shape->instanceCount += auiInstanceCount;
     }
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddInstances
@@ -308,7 +308,7 @@ typedef struct
 
 // Drops one item from the table: unlinks it, notifies the renderer, and frees it.
 // src: reasoned name
-void RemoveItem(Owner* owner, uint32_t index)
+void RemoveItem(Owner* owner, uint32_t auiIndex)
 {
     uint32_t spin = 0;
     if (_InterlockedCompareExchange((long*)&BSMultiStreamInstanceTriShape_AddGroupLock, 1, 0) != 0)
@@ -328,7 +328,7 @@ void RemoveItem(Owner* owner, uint32_t index)
     }
     _mm_mfence();
 
-    Element* elem = owner->items[index];
+    Element* elem = owner->items[auiIndex];
     if (elem)
     {
         IRendererResourceManager_pInstance->vtbl->Notify(IRendererResourceManager_pInstance, elem->field40);
@@ -338,7 +338,7 @@ void RemoveItem(Owner* owner, uint32_t index)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(elem, false);
     }
-    owner->items[index] = 0;
+    owner->items[auiIndex] = 0;
     --owner->count;
 
     _mm_mfence();
@@ -383,20 +383,20 @@ struct Out {
     uint32_t u20;
 };
 
-extern "C" void BSMultiStreamInstanceTriShape_SaveGroup(BSMultiStreamInstanceTriShape* self, uint32_t index, void* out, uint32_t arg)
+extern "C" void BSMultiStreamInstanceTriShape_SaveGroup(BSMultiStreamInstanceTriShape* self, uint32_t auiIndex, void* apOStream, uint32_t auiFloatsPerInstance)
 {
-    Item* item = static_cast<Item*>(self->GroupsA_pBuffer[index]);
-    Out tmp;
-    tmp.f00 = item->f20;
-    tmp.f04 = item->f24;
-    tmp.f08 = item->f28;
-    tmp.f0c = item->f30;
-    tmp.f10 = item->f34;
-    tmp.f14 = item->f38;
-    tmp.u20 = arg;
-    tmp.u1c = item->unk4c;
-    tmp.u18 = item->unk48;
-    BSIOStreamTraits_Write(static_cast<uint8_t*>(out) + 8, &tmp, 0x24, arg);
+    Item* item = static_cast<Item*>(self->GroupsA_pBuffer[auiIndex]);
+    Out gh;
+    gh.f00 = item->f20;
+    gh.f04 = item->f24;
+    gh.f08 = item->f28;
+    gh.f0c = item->f30;
+    gh.f10 = item->f34;
+    gh.f14 = item->f38;
+    gh.u20 = auiFloatsPerInstance;
+    gh.u1c = item->unk4c;
+    gh.u18 = item->unk48;
+    BSIOStreamTraits_Write(static_cast<uint8_t*>(apOStream) + 8, &gh, 0x24, auiFloatsPerInstance);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_SaveGroup
 
@@ -631,7 +631,7 @@ struct Elem1_0
 	unsigned __int64 u10;
 };
 
-unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned __int64 aP0, unsigned __int64 aP1, unsigned __int64 aP2)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -641,9 +641,9 @@ unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
-	v1->u8 = auiArg2;
-	v1->u10 = auiArg3;
+	v1->u0 = aP0;
+	v1->u8 = aP1;
+	v1->u10 = aP2;
 	}
 	}
 	return r0;
@@ -676,11 +676,11 @@ struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocat
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSMultiStreamInstanceTriShape_InstanceGroupPtrArray& array, BSMultiStreamInstanceTriShape_InstanceGroup*& key)
+uint32_t Find(BSMultiStreamInstanceTriShape_InstanceGroupPtrArray& arArray, BSMultiStreamInstanceTriShape_InstanceGroup*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -717,13 +717,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x18);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x18);
     return fields;
 }
 }   // namespace ns_BSTArray_ctor_GroupAttachTask
@@ -740,9 +740,9 @@ struct BSInstanceTriShape
 extern void* BSInstanceTriShape_vftable[];
 void BSTriShape_ctor_uint64(BSInstanceTriShape*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-BSInstanceTriShape* BSInstanceTriShape_ctor_uint64(BSInstanceTriShape* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
+BSInstanceTriShape* BSInstanceTriShape_ctor_uint64(BSInstanceTriShape* apThis, unsigned __int64 apRendererData, unsigned __int64 auiVertexDesc, unsigned __int64 auiVertexCount, unsigned int auiTriangleCount)
 {
-	BSTriShape_ctor_uint64(apThis, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4);
+	BSTriShape_ctor_uint64(apThis, apRendererData, auiVertexDesc, auiVertexCount, (unsigned int)auiTriangleCount);
 	apThis->pVtable = BSInstanceTriShape_vftable;
 	return apThis;
 }
@@ -1065,12 +1065,12 @@ struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocat
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Add(BSMultiStreamInstanceTriShape_InstanceGroup* const& item)
+uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Add(BSMultiStreamInstanceTriShape_InstanceGroup* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSMultiStreamInstanceTriShape_InstanceGroup*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(data)[index]) BSMultiStreamInstanceTriShape_InstanceGroup*(item);
+        new (&static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(data)[index]) BSMultiStreamInstanceTriShape_InstanceGroup*(aValue);
     }
     return index;
 }
@@ -1122,10 +1122,10 @@ struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocat
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Clear(bool freeMemory)
+void BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1143,10 +1143,10 @@ struct BSMultiStreamInstanceTriShape_GroupAttachTaskArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::Clear(bool freeMemory)
+void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1209,10 +1209,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSMultiStreamInstanceTriShape(uint32_t count)
+void Array::BSTArray_InitialReserve_BSMultiStreamInstanceTriShape(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSMultiStreamInstanceTriShape
 
@@ -1226,9 +1226,9 @@ struct BSMultiStreamInstanceTriShape_GroupAttachTaskArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 24  /* sizeof(BSMultiStreamInstanceTriShape::GroupAttachTask) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(BSMultiStreamInstanceTriShape::GroupAttachTask) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape
 

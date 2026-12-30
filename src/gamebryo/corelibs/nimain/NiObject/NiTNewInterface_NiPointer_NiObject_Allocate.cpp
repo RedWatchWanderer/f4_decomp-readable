@@ -25,7 +25,7 @@ struct Slot
 };
 
 // Allocates and zero-initialises an array of slots.
-Slot* NiTNewInterface_NiPointer_NiObject_Allocate(uint32_t count)
+Slot* NiTNewInterface_NiPointer_NiObject_Allocate(uint32_t uiNumElements)
 {
-    return new Slot[count];
+    return new Slot[uiNumElements];
 }

@@ -58,11 +58,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess
@@ -76,13 +76,13 @@ struct StringMap
 
 void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(StringMap* item);
 
-void hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap(StringMap* items, int count)
+void hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap(StringMap* t, int n)
 {
-    if (count <= 0)
+    if (n <= 0)
         return;
 
-    uint64_t remaining = (uint32_t)count;
-    StringMap* current = items;
+    uint64_t remaining = (uint32_t)n;
+    StringMap* current = t;
     do
     {
         if (current != 0)
@@ -106,11 +106,11 @@ struct StringMap {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap(StringMap* table, int count)
+void hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap(StringMap* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkStringPtr_dtor(&table->entries[index]);
+        hkStringPtr_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap
@@ -268,10 +268,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkStatisticsProcess_operator_new(unsigned long long value)
+void hkStatisticsProcess_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkStatisticsProcess_operator_new
 
@@ -530,11 +530,11 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t count);
 void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Item16*);
 
-StringMap* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray* array, void* lock)
+StringMap* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray* array, void* alloc)
 {
     uint32_t limit = array->flags & 0x3fffffff;
     if (array->size == (int32_t)limit)
-        hkArrayUtil_reserveMore(lock, array, 0x10);
+        hkArrayUtil_reserveMore(alloc, array, 0x10);
 
     StringMap* entry = array->data + array->size;
     if (entry != 0)
@@ -690,21 +690,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }

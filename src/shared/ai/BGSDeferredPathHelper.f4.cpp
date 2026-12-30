@@ -137,32 +137,32 @@ public:
 };
 
 // src: PC_PDB_2019 0x14000c5a0
-bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest,
-                                              float afLookAheadTime, bool abUseStartLocation)
+bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest,
+                                              float afPredictionLookAheadTime, bool abForceBuild)
 {
-    BSPathingLocation originalStart(aspRequest->Start.Location);
-    BSPathingLocation predictedStart(aspRequest->Start.Location);
+    BSPathingLocation oldStart(arspRequest->Start.Location);
+    BSPathingLocation newStart(arspRequest->Start.Location);
     bool bResult;
-    if (abUseStartLocation || (afLookAheadTime > 0.0f && arActor.CalculatePredictedPathLocation(afLookAheadTime, predictedStart))) {
-        BSPathingRequest* pRequest = aspRequest.pObject;
+    if (abForceBuild || (afPredictionLookAheadTime > 0.0f && arActor.CalculatePredictedPathLocation(afPredictionLookAheadTime, newStart))) {
+        BSPathingRequest* pRequest = arspRequest.pObject;
         const unsigned char uiClientData = pRequest->Start.Location.uiClientData;
-        pRequest->Start.Location = predictedStart;
+        pRequest->Start.Location = newStart;
         pRequest->Start.Location.uiClientData = uiClientData;
         if (!spMessageQueue.pObject)
             spMessageQueue = new BSActorPathingMessageQueue();
-        if (GetPathManager()->BuildPath(aspRequest, spMessageQueue, true)) {
+        if (GetPathManager()->BuildPath(arspRequest, spMessageQueue, true)) {
             bPathBuilt = true;
-            spRequest = aspRequest.pObject;
+            spRequest = arspRequest.pObject;
             bResult = true;
             return bResult;
         }
     }
     {
-        BSPathingRequest* pRequest = aspRequest.pObject;
+        BSPathingRequest* pRequest = arspRequest.pObject;
         const unsigned char uiClientData = pRequest->Start.Location.uiClientData;
-        pRequest->Start.Location = originalStart;
+        pRequest->Start.Location = oldStart;
         pRequest->Start.Location.uiClientData = uiClientData;
-        bResult = arActor.SetPathfindingGoal(aspRequest);
+        bResult = arActor.SetPathfindingGoal(arspRequest);
     }
     return bResult;
 }
@@ -414,11 +414,11 @@ struct Entry;
 void* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, Entry* entry, CArgs& args);
 bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(void* db, Entry* entry, const CArgs& args, bool deferred);
 
-void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(uint8_t* self, Entry* entry)
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(uint8_t* self, Entry* apEntry)
 {
-    CArgs args;
-    if (BSResource_Streamer_PopMatchingEntry_NiNode(self + 0x100, entry, args))
-        BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, entry, args, false);
+    CArgs cargs;
+    if (BSResource_Streamer_PopMatchingEntry_NiNode(self + 0x100, apEntry, cargs))
+        BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, apEntry, cargs, false);
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB
 

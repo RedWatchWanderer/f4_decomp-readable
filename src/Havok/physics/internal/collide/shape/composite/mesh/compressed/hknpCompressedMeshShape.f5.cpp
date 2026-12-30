@@ -220,7 +220,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
       query.m_shape->m_flags & 1
           ? static_cast<const hknpConvexShape *>(query.m_shape)
           : 0;
-  const hknpCompressedMeshShapeTree &tree = targetShape->m_data->m_meshTree;
+  const hknpCompressedMeshShapeTree &smt = targetShape->m_data->m_meshTree;
   if (!targetShapeInfo.m_shapeIsScaled) {
     hkAabb aabb;
     {
@@ -229,8 +229,8 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
       query.m_shape->calcAabb(transform, aabb);
     }
     GetClosestPointsToConvexQueryUnscaled cmsQuery;
-    cmsQuery.m_decoder.initialize(tree);
-    cmsQuery.m_bitsShift = 32 - tree.m_bitsPerKey;
+    cmsQuery.m_decoder.initialize(smt);
+    cmsQuery.m_bitsShift = 32 - smt.m_bitsPerKey;
     cmsQuery.m_mask = targetShapeInfo.m_shapeKeyMask;
     cmsQuery.m_queryContext = queryContext;
     cmsQuery.m_query = &query;
@@ -255,11 +255,11 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
       targetShape->m_data->m_simdTree.closestFromAabb(aabb, maxDistSquared,
                                                       cmsQuery, 1);
     else
-      MeshQueries::closest(tree, aabb, cmsQuery, maxDistSquared);
+      MeshQueries::closest(smt, aabb, cmsQuery, maxDistSquared);
   } else {
     GetClosestPointsToConvexQueryScaled cmsQuery;
-    cmsQuery.m_decoder.initialize(tree);
-    cmsQuery.m_bitsShift = 32 - tree.m_bitsPerKey;
+    cmsQuery.m_decoder.initialize(smt);
+    cmsQuery.m_bitsShift = 32 - smt.m_bitsPerKey;
     cmsQuery.m_mask = targetShapeInfo.m_shapeKeyMask;
     cmsQuery.m_queryContext = queryContext;
     cmsQuery.m_query = &query;
@@ -282,7 +282,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
     hkcdTreeQueriesStacks::Dynamic<
         64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>
         stack;
-    MeshQueries::unary(tree, stack, cmsQuery);
+    MeshQueries::unary(smt, stack, cmsQuery);
   }
 }
 }   // namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToConvex

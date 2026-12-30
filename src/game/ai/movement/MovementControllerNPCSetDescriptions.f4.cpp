@@ -972,11 +972,11 @@ inline BSTSingletonExplicit<ActiveSetForDirectControlActorDescription>::BSTSingl
 // src: PC_PDB_2019 0x140f33090
 ActiveSetForDirectControlActorDescription::ActiveSetForDirectControlActorDescription()
 {
-    Unknown_StringArray handlers;
-    handlers.Add(MovementHandlerAgentDirectControl::QClassAgentType());
+    Unknown_StringArray handlerAgentOrder;
+    handlerAgentOrder.Add(MovementHandlerAgentDirectControl::QClassAgentType());
     {
         BSPathingStreamSimpleBufferWrite stream(HandlerInitBuffer, sizeof(HandlerInitBuffer));
-        WriteHandlers(stream, handlers);
+        WriteHandlers(stream, handlerAgentOrder);
     }
     AddArbiter(MovementPathManagerArbiter::QClassArbiterType(), MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     AddArbiter(MovementPlannerArbiter::QClassArbiterType(), MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
@@ -3382,7 +3382,7 @@ public:
 
 // src: PC_PDB_2019 0x140f370e0
 template <>
-uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16 >>::Add(const BSFixedString& value)
+uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16 >>::Add(const BSFixedString& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
@@ -3390,7 +3390,7 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16 >>::Add(const BSF
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(value);
+        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(aValue);
     }
     return index;
 }
@@ -3440,7 +3440,7 @@ public:
 
 // src: PC_PDB_2019 0x140f37320
 template <>
-uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64 >>::Add(const BSFixedString& value)
+uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64 >>::Add(const BSFixedString& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_vftable;
@@ -3448,7 +3448,7 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64 >>::Add(const BSF
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(value);
+        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(aValue);
     }
     return index;
 }

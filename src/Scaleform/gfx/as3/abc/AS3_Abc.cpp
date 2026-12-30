@@ -137,10 +137,10 @@ template int ReadS24<unsigned char>(const unsigned char* data, unsigned __int64&
 namespace ns_Scaleform_GFx_AS3_Abc_ReadString_unsigned_char {
 extern void Scaleform_String_ctor_uint64(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char(uint64_t argument1,int64_t *argument2,int64_t argument3)
+uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char(uint64_t argument1,int64_t *cp,int64_t size)
 {
-  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(*argument2));
-  *argument2 = *argument2 + argument3;
+  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(*cp));
+  *cp = *cp + size;
   return argument1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ReadString_unsigned_char
@@ -149,10 +149,10 @@ uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char(uint64_t argument1,int64
 namespace ns_Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2 {
 extern void Scaleform_String_ctor_uint64(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2(uint64_t argument1,int64_t argument2,int64_t *argument3,int64_t argument4)
+uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2(uint64_t argument1,int64_t data,int64_t *cp,int64_t size)
 {
-  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(argument2 + *argument3), (uint64_t)(argument4));
-  *argument3 = *argument3 + argument4;
+  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(data + *cp), (uint64_t)(size));
+  *cp = *cp + size;
   return argument1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2
@@ -3859,22 +3859,22 @@ struct Object {
 
 void Scaleform_ArrayDataBase_Reserve_StringView(Object* destination, Object* source, uint64_t newCapacity);
 
-void Scaleform_ArrayData_Resize_StringView(Object* array, uint64_t newCount)
+void Scaleform_ArrayData_Resize_StringView(Object* array, uint64_t newSize)
 {
     uint64_t oldCount = array->count;
 
-    if (newCount < oldCount) {
-        if (newCount < array->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_StringView(array, array, newCount);
-    } else if (newCount > array->capacity) {
-        Scaleform_ArrayDataBase_Reserve_StringView(array, array, newCount + newCount / 4);
+    if (newSize < oldCount) {
+        if (newSize < array->capacity / 2)
+            Scaleform_ArrayDataBase_Reserve_StringView(array, array, newSize);
+    } else if (newSize > array->capacity) {
+        Scaleform_ArrayDataBase_Reserve_StringView(array, array, newSize + newSize / 4);
     }
 
-    array->count = newCount;
+    array->count = newSize;
 
-    if (newCount > oldCount) {
+    if (newSize > oldCount) {
         void** slot = array->data + oldCount;
-        uint64_t remaining = newCount - oldCount;
+        uint64_t remaining = newSize - oldCount;
         while (remaining != 0) {
             if (slot)
                 *slot = &Scaleform_GFx_AS3_Abc_StringView_Empty;
@@ -3889,13 +3889,13 @@ void Scaleform_ArrayData_Resize_StringView(Object* array, uint64_t newCount)
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_339 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_long_339(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_long_339(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_long_339(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_long_339(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_long_339(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3905,13 +3905,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_339 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ulong_339(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ulong_339(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ulong_339(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ulong_339(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ulong_339(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3921,13 +3921,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ClassInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ClassInfo(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ClassInfo(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ClassInfo(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ClassInfo(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ClassInfo(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3937,13 +3937,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Abc_MetadataInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_MetadataInfo_338(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_MetadataInfo_338(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_MetadataInfo_338(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_MetadataInfo_338(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_MetadataInfo_338(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3953,13 +3953,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Abc_MethodBodyInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_MethodBodyInfo_338(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_MethodBodyInfo_338(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_MethodBodyInfo_338(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_MethodBodyInfo_338(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_MethodBodyInfo_338(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -3969,13 +3969,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Abc_MethodInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_MethodInfo(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_MethodInfo(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_MethodInfo(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_MethodInfo(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_MethodInfo(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -4046,13 +4046,13 @@ namespace Scaleform
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TraitInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_TraitInfo(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_TraitInfo(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_TraitInfo(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_TraitInfo(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_TraitInfo(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -4062,13 +4062,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname_339 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Multiname(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Multiname(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_Multiname(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Multiname(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Multiname(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -4078,13 +4078,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_NamespaceInfo(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_NamespaceInfo(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_NamespaceInfo(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_NamespaceInfo(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_NamespaceInfo(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -4108,13 +4108,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StringView {
 extern "C" void Scaleform_ArrayDataBase_Reserve_StringView(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_StringView(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_StringView(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_StringView(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_StringView(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

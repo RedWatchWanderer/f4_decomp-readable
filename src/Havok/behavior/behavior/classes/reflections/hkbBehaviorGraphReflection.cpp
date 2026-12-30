@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorGraph(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorGraph(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraph
 

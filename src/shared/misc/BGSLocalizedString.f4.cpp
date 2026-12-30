@@ -506,22 +506,22 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
     }
     else
     {
-        BSFixedString kfilename(arFile.cFilename);
+        BSFixedString filename(arFile.cFilename);
         BGSLocalizedStringFileMgr* pmgr;
         unsigned int uiCRC;
-        if (!ILInfoMap_at_8.GetAt(kfilename, pmgr, uiCRC) || !pmgr)
+        if (!ILInfoMap_at_8.GetAt(filename, pmgr, uiCRC) || !pmgr)
         {
             void* pmemory = MemoryManager::Instance().Allocate(0x38, 0, false);
-            BGSLocalizedStringFileMgr* pnew;
+            BGSLocalizedStringFileMgr* info;
             if (pmemory)
             {
                 bool bflag = bKeepILStringBlocksLoaded_uValue_str;
-                pnew = StringFileInfo_ctor(pmemory, kfilename.QString(), pILStringsFileExtC, bflag);
+                info = StringFileInfo_ctor(pmemory, filename.QString(), pILStringsFileExtC, bflag);
             }
             else
-                pnew = 0;
-            pmgr = pnew;
-            ILInfoMap_at_8.SetAt(kfilename, pnew, uiCRC);
+                info = 0;
+            pmgr = info;
+            ILInfoMap_at_8.SetAt(filename, info, uiCRC);
         }
         StringFileInfo_ResolveID(pmgr, auiID, *this);
     }
@@ -629,30 +629,30 @@ void** AssignStringHandle(void** handle, const char* string);
 int ExtractID(const char* text);
 
 // Replaces the "<ID=XXXXXXXX>" prefix of the string with the given form ID (or adds one).
-bool TagifyString(BSFixedStringCS* string, uint32_t formID)
+bool TagifyString(BSFixedStringCS* arString, uint32_t auiID)
 {
     bool result = true;
-    unsigned int size = string->QLength() + 14;
-    MemoryManager::AutoScrapBuffer buffer(size, 8);
-    char* text = (char*)buffer.pData;
+    unsigned int size = arString->QLength() + 14;
+    MemoryManager::AutoScrapBuffer buf(size, 8);
+    char* text = (char*)buf.pData;
 
-    const char* current = string->QString();
+    const char* current = arString->QString();
     bool hasID = false;
     if (current) {
         hasID = strncmp(current, "<ID=", 4) == 0;
     }
     if (hasID) {
-        if (ExtractID(string->QString()) == -1) {
-            char badString[260] = { 0 };
-            strncpy_s(badString, string->QString(), sizeof(badString) - 1);
+        if (ExtractID(arString->QString()) == -1) {
+            char shortCopy[260] = { 0 };
+            strncpy_s(shortCopy, arString->QString(), sizeof(shortCopy) - 1);
             result = false;
         } else {
-            FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", formID, '>', string->QString() + 13);
-            AssignStringHandle(&string->pString, text);
+            FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString() + 13);
+            AssignStringHandle(&arString->pString, text);
         }
     } else {
-        FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", formID, '>', string->QString());
-        AssignStringHandle(&string->pString, text);
+        FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString());
+        AssignStringHandle(&arString->pString, text);
     }
     return result;
 }
@@ -862,7 +862,7 @@ PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *a
     : fileName(BSShaderDataEmptyPath()) {
     const char *language = sLanguage_uValue_str;
     ScopedMemoryContext context;
-    char stem[260], path[260];
+    char stem[260], stringsFilePath[260];
     const char *stemName = apFilename;
     const char *dot = strrchr(stemName, '.');
     if (dot) {
@@ -871,25 +871,25 @@ PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *a
         stem[length] = 0;
         stemName = stem;
     }
-    BSsprintf(path, sizeof(path), str_s_s_s_s, pStringsFileDirPathC, stemName, language, apStringsFileExt);
-    fileName << path;
-    unsigned count = 0, size = 0;
-    size_t actual = 0;
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> handle;
-    if (BSResource::GetOrCreateStream(path, handle, false, 0) == BSResource::ErrorCode::Success &&
-        handle.stream->Open(true) && handle.stream->Read(&count, sizeof(count), actual))
-        handle.stream->Read(&size, sizeof(size), actual);
-    strings.BSTScatterTableBase_ReserveImpl_BSFixedStringCS(count);
-    unsigned directorySize = count * unsigned(sizeof(StringDirectoryEntry));
-    MemoryManager::AutoScrapBuffer directoryBuffer(directorySize, 8);
-    StringDirectoryEntry *directory = static_cast<StringDirectoryEntry *>(directoryBuffer.pPtr);
-    handle.stream->Read(directory, directorySize, actual);
-    MemoryManager::AutoScrapBuffer textBuffer(size, 8);
-    const char *text = static_cast<const char *>(textBuffer.pPtr);
-    handle.stream->Read(textBuffer.pPtr, size, actual);
-    handle.stream->Close();
-    handle.reset();
-    for (unsigned i = 0; i < count; ++i) {
+    BSsprintf(stringsFilePath, sizeof(stringsFilePath), str_s_s_s_s, pStringsFileDirPathC, stemName, language, apStringsFileExt);
+    fileName << stringsFilePath;
+    unsigned uinumEntries = 0, uistringBlockSize = 0;
+    size_t ui64read = 0;
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spstream;
+    if (BSResource::GetOrCreateStream(stringsFilePath, spstream, false, 0) == BSResource::ErrorCode::Success &&
+        spstream.stream->Open(true) && spstream.stream->Read(&uinumEntries, sizeof(uinumEntries), ui64read))
+        spstream.stream->Read(&uistringBlockSize, sizeof(uistringBlockSize), ui64read);
+    strings.BSTScatterTableBase_ReserveImpl_BSFixedStringCS(uinumEntries);
+    unsigned directorySize = uinumEntries * unsigned(sizeof(StringDirectoryEntry));
+    MemoryManager::AutoScrapBuffer entryBuf(directorySize, 8);
+    StringDirectoryEntry *directory = static_cast<StringDirectoryEntry *>(entryBuf.pPtr);
+    spstream.stream->Read(directory, directorySize, ui64read);
+    MemoryManager::AutoScrapBuffer stringBlockBuf(uistringBlockSize, 8);
+    const char *text = static_cast<const char *>(stringBlockBuf.pPtr);
+    spstream.stream->Read(stringBlockBuf.pPtr, uistringBlockSize, ui64read);
+    spstream.stream->Close();
+    spstream.reset();
+    for (unsigned i = 0; i < uinumEntries; ++i) {
         unsigned id = directory[i].id;
         unsigned offset = directory[i].offset;
         BSFixedStringCS value;

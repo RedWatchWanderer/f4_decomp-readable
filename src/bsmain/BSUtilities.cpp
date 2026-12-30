@@ -39,14 +39,14 @@ struct NiAVObject
 };
 
 // src: PC_PDB_2019 0x141c938f0
-extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* obj)
+extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* apObject)
 {
-    if (!obj)
+    if (!apObject)
         return;
-    obj->flags |= 0x800;
-    obj->fltBC = 1.0f;
-    obj->flags |= 0x2000;
-    NiAVObject* owner = obj->GetChildren();
+    apObject->flags |= 0x800;
+    apObject->fltBC = 1.0f;
+    apObject->flags |= 0x2000;
+    NiAVObject* owner = apObject->GetChildren();
     if (!owner)
         return;
     for (unsigned int i = 0; i < owner->count; ++i)
@@ -141,28 +141,28 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool b1, bool b2);
 };
 
-NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& name, bool b1, bool b2) {
-    NiAVObject* out = 0;
+NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& aName, bool bTestScenegraph, bool abDefer) {
+    NiAVObject* pret = 0;
     if (root) {
-        if (name.QLength() != 0) {
+        if (aName.QLength() != 0) {
             BSBoneMap* bm = (BSBoneMap*)((NiObjectNET*)root)->GetExtraData(BSBoneMap_TagS);
-            if (!bm || !bm->GetBone(name, out)) {
+            if (!bm || !bm->GetBone(aName, pret)) {
                 if (root->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
-                    bool created = b2;
-                    out = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(name, created);
-                } else if (!b2 && root->IsNode() && ((NiNode*)root)->m_usCount > 0) {
+                    bool created = abDefer;
+                    pret = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(aName, created);
+                } else if (!abDefer && root->IsNode() && ((NiNode*)root)->m_usCount > 0) {
                     NiAVObject* c0 = ((NiNode*)root)->m_pChildren[0];
                     if (c0 && c0->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                         bool created = false;
-                        out = (NiAVObject*)((BSFlattenedBoneTree*)c0)->GetOrCreateBoneNode(name, created);
+                        pret = (NiAVObject*)((BSFlattenedBoneTree*)c0)->GetOrCreateBoneNode(aName, created);
                     }
                 }
-                if (!out && b1) {
-                    return root->GetObjectByName(name);
+                if (!pret && bTestScenegraph) {
+                    return root->GetObjectByName(aName);
                 }
             }
         }
-        return out;
+        return pret;
     }
     return 0;
 }
@@ -287,11 +287,11 @@ struct BasisDirection {
     }
 };
 
-void BSUtilities_GetRotationZToVectorTranspose(const BasisDirection &input, BasisDirection *axes) {
-    BasisDirection seed[2];
-    BasisDirection &normal = seed[0];
-    BasisDirection &tangent = seed[1];
-    BasisDirection unit = input;
+void BSUtilities_GetRotationZToVectorTranspose(const BasisDirection &apVector, BasisDirection *arResult) {
+    BasisDirection T[2];
+    BasisDirection &normal = T[0];
+    BasisDirection &tangent = T[1];
+    BasisDirection unit = apVector;
     unit.normalize();
     __m128 reversed = _mm_sub_ps(_mm_setzero_ps(), unit.get());
     _mm_store_ps(normal.xyz, unit.v);
@@ -315,9 +315,9 @@ void BSUtilities_GetRotationZToVectorTranspose(const BasisDirection &input, Basi
     side.normalize();
     BasisDirection up = unit.crossFrom(side);
     up.normalize();
-    axes[0].v = _mm_and_ps(up.get(), DirectX_g_XMMask3);
-    axes[1].v = _mm_and_ps(side.get(), DirectX_g_XMMask3);
-    axes[2].v = _mm_and_ps(unit.get(), DirectX_g_XMMask3);
+    arResult[0].v = _mm_and_ps(up.get(), DirectX_g_XMMask3);
+    arResult[1].v = _mm_and_ps(side.get(), DirectX_g_XMMask3);
+    arResult[2].v = _mm_and_ps(unit.get(), DirectX_g_XMMask3);
 }
 }   // namespace ns_BSUtilities_GetRotationZToVectorTranspose
 
@@ -400,19 +400,19 @@ public:
     BSFixedString m_kName;     // 0x10
 };
 
-void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* name)
+void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* apName)
 {
     const char* prefix = BSFixedString_QString(&m_kName);
-    Block_NiFilename_ctor block(name);
-    char buffer[0x100];
+    Block_NiFilename_ctor fname(apName);
+    char tempName[0x100];
     if (prefix)
-        strcpy_s(buffer, sizeof(buffer), prefix);
+        strcpy_s(tempName, sizeof(tempName), prefix);
     else
-        buffer[0] = 0;
-    strcat_s(buffer, sizeof(buffer), "_:");
-    strcat_s(buffer, sizeof(buffer), block.text);
+        tempName[0] = 0;
+    strcat_s(tempName, sizeof(tempName), "_:");
+    strcat_s(tempName, sizeof(tempName), fname.text);
     BSFixedString_dtor_ temporary;
-    m_kName = *BSFixedString_ctor_char(&temporary, buffer);
+    m_kName = *BSFixedString_ctor_char(&temporary, tempName);
 }
 }   // namespace ns_BSUtilities_SetSequenceFileName
 
@@ -481,21 +481,21 @@ struct ComponentPair
 extern "C" ComponentPair uiaxisTable[];
 
 // src: reasoned name — rotates the two components named by the table entry.
-void BSUtilities_RotateVector(float* values, float angle, uint32_t index)
+void BSUtilities_RotateVector(float* arVector, float afAngle, uint32_t auiAxis)
 {
-    float sine = sinf(angle);
-    float cosine = cosf(angle);
+    float sine = sinf(afAngle);
+    float cosine = cosf(afAngle);
 
-    float original[3];
-    original[0] = values[0];
-    original[1] = values[1];
-    original[2] = values[2];
+    float tempVector[3];
+    tempVector[0] = arVector[0];
+    tempVector[1] = arVector[1];
+    tempVector[2] = arVector[2];
 
-    int32_t first = uiaxisTable[index].m_iFirst;
-    int32_t second = uiaxisTable[index].m_iSecond;
+    int32_t first = uiaxisTable[auiAxis].m_iFirst;
+    int32_t second = uiaxisTable[auiAxis].m_iSecond;
 
-    values[first] = original[first] * cosine - original[second] * sine;
-    values[second] = original[second] * cosine + original[first] * sine;
+    arVector[first] = tempVector[first] * cosine - tempVector[second] * sine;
+    arVector[second] = tempVector[second] * cosine + tempVector[first] * sine;
 }
 }   // namespace ns_BSUtilities_RotateVector
 
@@ -512,21 +512,21 @@ struct NiPoint3 {
 
 extern int32_t uiaxisTable[][2];
 
-void BSUtilities_RotateVector_2(const NiPoint3& src, float angle, NiPoint3& dst, unsigned int axis)
+void BSUtilities_RotateVector_2(const NiPoint3& arVector, float afAngle, NiPoint3& arRotatedVector, unsigned int auiAxis)
 {
-    dst.x = src.x;
-    dst.y = src.y;
-    float z = src.z;
-    dst.z = z;
+    arRotatedVector.x = arVector.x;
+    arRotatedVector.y = arVector.y;
+    float z = arVector.z;
+    arRotatedVector.z = z;
 
-    float sinAngle = sinf(angle);
-    float cosAngle = cosf(angle);
+    float sinAngle = sinf(afAngle);
+    float cosAngle = cosf(afAngle);
 
-    int i = uiaxisTable[axis][0];
-    int j = uiaxisTable[axis][1];
+    int i = uiaxisTable[auiAxis][0];
+    int j = uiaxisTable[auiAxis][1];
 
-    float values[3] = { dst.x, dst.y, z };
-    float* out = &dst.x;
+    float values[3] = { arRotatedVector.x, arRotatedVector.y, z };
+    float* out = &arRotatedVector.x;
 
     float first = values[i];
     float second = values[j];
@@ -874,17 +874,17 @@ struct NiAVObject {
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_t** arg);
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_t** arg)
+int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* apAVObject, uint8_t** visitor)
 {
     uint32_t i = 0;
     int result = 0;
-    if (self) {
-        **arg = (self->IsParticleSystem() != 0);
-        result = (**arg != 0);
+    if (apAVObject) {
+        **visitor = (apAVObject->IsParticleSystem() != 0);
+        result = (**visitor != 0);
         if (result == 2) {
             result = 0;
         } else {
-            void* inner = self->v4();
+            void* inner = apAVObject->v4();
             if (inner) {
                 uint32_t count = *(uint16_t*)((uint8_t*)inner + 0x132);
                 if (count != 0) {
@@ -893,7 +893,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_
                             break;
                         }
                         NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
-                        result = BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(child, arg);
+                        result = BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(child, visitor);
                         ++i;
                     } while (i < count);
                 }

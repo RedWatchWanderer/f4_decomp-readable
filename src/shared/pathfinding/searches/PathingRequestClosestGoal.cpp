@@ -148,11 +148,11 @@ struct BSPathingStreamWrite
 void* PathingRequest_Write(void*, void*);
 void* BSPathingLocation_Write(void*, void*);
 
-void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathingStreamWrite* apArg2)
+void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathingStreamWrite* arStream)
 {
-    PathingRequest_Write(apArg1, apArg2);
+    PathingRequest_Write(apArg1, arStream);
     int value2 = apArg1->m150;
-    apArg2->unk20(apArg1->m150);
+    arStream->unk20(apArg1->m150);
     unsigned __int64 value7 = value2;
     if (value2 != 0)
     {
@@ -160,13 +160,13 @@ void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathin
         unsigned __int64 cur2 = (unsigned int)value2;
         do
         {
-            BSPathingLocation_Write((uint8_t*)apArg1->m140 + cur, apArg2);
+            BSPathingLocation_Write((uint8_t*)apArg1->m140 + cur, arStream);
             cur = cur + 0x30;
             cur2 = cur2 - 1;
         } while ((cur2) != 0);
         value7 = cur2;
     }
-    apArg2->unk20(apArg1->m158);
+    arStream->unk20(apArg1->m158);
 }
 }   // namespace ns_PathingRequestClosestGoal_Write
 
@@ -206,11 +206,11 @@ public:
 void PathingRequest_Read();
 void BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead*, void*);
 
-void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathingStreamRead& apArg1)
+void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathingStreamRead& arStream)
 {
 	PathingRequest_Read();
-	BSPathingStream_Trait_Read_BSPathingLocation(&apArg1, &apThis->k140);
-	apArg1.V4(&apThis->k158);
+	BSPathingStream_Trait_Read_BSPathingLocation(&arStream, &apThis->k140);
+	arStream.V4(&apThis->k158);
 }
 }   // namespace ns_PathingRequestClosestGoal_Read
 
@@ -381,16 +381,16 @@ bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocatio
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, uint8_t* arr)
+uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, uint8_t* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arr + 0x10);
+    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 0x10);
     typedef void (*ReserveFn)(void*, uint32_t);
     (*reinterpret_cast<ReserveFn**>(dst))[0x20 / 8](dst, count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingLocation_Write(*reinterpret_cast<uint8_t**>(arr) + off, dst);
+            BSPathingLocation_Write(*reinterpret_cast<uint8_t**>(arVal) + off, dst);
             off += 0x30;
             --n;
         } while (n);
@@ -423,11 +423,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestClosestGoal(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestClosestGoal(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PathingRequestClosestGoal;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_PathingRequestClosestGoal;
     return this;
 }
@@ -548,19 +548,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosestGoal;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosestGoal;
@@ -585,14 +585,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSFastNavmeshEdgeHandleScrapArray* BSFastNavmeshEdgeHandleScrapArray::BSScrapArray(uint32_t count)
+BSFastNavmeshEdgeHandleScrapArray* BSFastNavmeshEdgeHandleScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_PathingRequestClosestGoal
@@ -624,14 +624,14 @@ public:
     BSScrapArray(uint32_t capacity);
 };
 
-BSScrapArray::BSScrapArray(uint32_t capacity) {
+BSScrapArray::BSScrapArray(uint32_t auiReserveSize) {
     lock.first = 0;
     lock.second = 0;
     block = 0;
     this->capacity = 0;
     BSTArrayBase_ctor(&array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&array, &functor, capacity, 0x20);
+    BSTArrayBase_InitialReserve(&array, &functor, auiReserveSize, 0x20);
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_PathingRequestClosestGoal
 
@@ -649,14 +649,14 @@ struct Object
 void BSTArrayBase_ctor(void* field);
 void BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSScrapArray_BSPathingSolution_ctor(Object* object, uint32_t count, uint32_t flags)
+Object* BSScrapArray_BSPathingSolution_ctor(Object* object, uint32_t auiReserveSize, uint32_t auiInitialSize)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup(object, count, flags);
+    BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup(object, auiReserveSize, auiInitialSize);
     return object;
 }
 }   // namespace ns_BSScrapArray_BSPathingSolution_ctor
@@ -672,14 +672,14 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
 // Constructor: clears the scrap allocator, initialises the array base and reserves room for the requested count of 24-byte items.
-BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array* array, uint32_t reserve)
+BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array* array, uint32_t aiReserveSize)
 {
     array->allocator.heap = 0;
     array->allocator.data = 0;
     array->allocator.capacity = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, reserve, 0x18);
+    BSTArrayBase_InitialReserve(&array->base, functor, aiReserveSize, 0x18);
     return array;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal
@@ -701,14 +701,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSFastNavmeshTriLocationScrapBSTArray* BSFastNavmeshTriLocationScrapBSTArray::BSTArray(uint32_t count)
+BSFastNavmeshTriLocationScrapBSTArray* BSFastNavmeshTriLocationScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 32  /* sizeof(BSFastNavmeshTriLocation) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 32  /* sizeof(BSFastNavmeshTriLocation) */);
     return this;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal
@@ -741,14 +741,14 @@ struct Object
 void BSTArrayBase_ctor(void* field);
 void BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSTArray_BSPathingSolution_BSScrapArrayAllocator_ctor(Object* object, uint32_t count, uint32_t flags)
+Object* BSTArray_BSPathingSolution_BSScrapArrayAllocator_ctor(Object* object, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup(object, count, flags);
+    BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup(object, aiReserveSize, aiInitialSize);
     return object;
 }
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ctor
@@ -1107,7 +1107,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     int v4;
     bool v5;
     int v6;
-    uint64_t *home_10;
+    uint64_t *spreq;
 
     v2 = (int64_t *)*aspRequest;
     if (v2 != (int64_t *)0x0) {
@@ -1118,11 +1118,11 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
         v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
-            home_10 = v3;
+            spreq = v3;
             if (v3 != (uint64_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            v5 = PathingRequestClosestGoal_PathBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&home_10,aspRetSolution);
+            v5 = PathingRequestClosestGoal_PathBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
             if (v3 != (uint64_t *)0x0) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -1166,7 +1166,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -1178,7 +1178,7 @@ void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeM
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -1198,7 +1198,7 @@ struct Container {
     uint32_t size;
 };
 
-extern "C" void BSTArray_BSPathingSolution_BSScrapArrayAllocator_Clear(Container* self, uint8_t flag)
+extern "C" void BSTArray_BSPathingSolution_BSScrapArrayAllocator_Clear(Container* self, uint8_t abFreeMemory)
 {
     void* data = self->data;
     if (data != nullptr) {
@@ -1210,7 +1210,7 @@ extern "C" void BSTArray_BSPathingSolution_BSScrapArrayAllocator_Clear(Container
                 p += 0xb0;
             }
         }
-        if (flag != 0) {
+        if (abFreeMemory != 0) {
             BSScrapArrayAllocator_Deallocate(self);
         }
         self->size = 0;
@@ -1234,10 +1234,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void BSPathingLocationArray::ConstructDefaultItems(uint32_t start, uint32_t count)
+void BSPathingLocationArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->BSPathingLocation_ctor();
         }
@@ -1260,12 +1260,12 @@ public:
 void BSPathingSolution_ctor(BSPathingSolution* element);
 
 // Default-constructs count elements of the block, starting at the given index.
-void ElementArray::BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems(uint32_t start, uint32_t count)
+void ElementArray::BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingSolution* element = static_cast<BSPathingSolution*>(data) + start;
-    if (count == 0)
+    BSPathingSolution* element = static_cast<BSPathingSolution*>(data) + aiStartIndex;
+    if (aiCount == 0)
         return;
-    uint64_t remaining = count;
+    uint64_t remaining = aiCount;
     do {
         if (element)
             BSPathingSolution_ctor(element);
@@ -1304,10 +1304,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPathingLocationArray::DestructItems(uint32_t start, uint32_t count)
+void BSPathingLocationArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->BSPathingLocation_dtor();
         ++item;
     }
@@ -1329,10 +1329,10 @@ struct ElementOwner
     Element176* elements;
 };
 
-void BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems(ElementOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element176* element = &owner->elements[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element176* element = &owner->elements[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSPathingSolution_dtor(element);
         ++element;
@@ -1354,10 +1354,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 176);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 176);
 }
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve
 
@@ -1388,15 +1388,15 @@ extern "C" void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(EntryAr
 extern "C" void BSPathingLocation_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, EntryArray* pArray)
+bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, EntryArray* arRetVal)
 {
     uint32_t uiCount;
     pSource->GetCount(&uiCount);
 
-    BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(pArray, uiCount);
+    BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(arRetVal, uiCount);
 
     for (uint32_t i = 0; i < uiCount; ++i)
-        BSPathingLocation_Read(&pArray->m_pData[i], pSource);
+        BSPathingLocation_Read(&arRetVal->m_pData[i], pSource);
 
     return true;
 }
@@ -1413,11 +1413,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 48);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize
 
@@ -1445,10 +1445,10 @@ public:
     uint32_t size;                      // 0x10
 };
 
-bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(uint32_t newSize)
+bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
     bool ok = true;
-    if (newSize == 0)
+    if (aiNewSize == 0)
     {
         PathingLocation* item = data;
         if (item)
@@ -1465,32 +1465,32 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
             size = 0;
         }
     }
-    else if (newSize == size)
+    else if (aiNewSize == size)
     {
         ok = true;
     }
     else
     {
-        if (newSize > capacity)
+        if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, newSize, 0x30);
+                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x30);
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 0x30);
+                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x30);
             if (ok)
-                ConstructDefaultItems(size, newSize - size);
+                ConstructDefaultItems(size, aiNewSize - size);
         }
-        else if (newSize < size)
+        else if (aiNewSize < size)
         {
-            DestructItems(newSize, size - newSize);
+            DestructItems(aiNewSize, size - aiNewSize);
         }
         else
         {
-            ConstructDefaultItems(size, newSize - size);
+            ConstructDefaultItems(size, aiNewSize - size);
         }
     }
     if (ok)
-        size = newSize;
+        size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize
@@ -1499,16 +1499,16 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
 namespace ns_BSPathingStream_Trait_Write_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
-uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* dst, uint8_t* arr)
+uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* arStream, uint8_t* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arr + 16);
+    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
     typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    (*reinterpret_cast<ReserveFn**>(arStream))[32 / 8](arStream, count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingLocation_Write(*reinterpret_cast<uint8_t**>(arr) + off, dst);
+            BSPathingLocation_Write(*reinterpret_cast<uint8_t**>(arVal) + off, arStream);
             off += 48;
             --n;
         } while (n);

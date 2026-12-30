@@ -545,10 +545,10 @@ struct hkTransformf {
 
 void hkRotationf_set(hkTransformf* self);
 
-void hkTransformf::set(void* unused, const hkVector4f& value)
+void hkTransformf::set(void* q, const hkVector4f& t)
 {
     hkRotationf_set(this);
-    __m128 v = *(__m128*)&value;
+    __m128 v = *(__m128*)&t;
     *(__m128*)&m_translation = v;
 }
 }   // namespace ns_hkTransformf_set

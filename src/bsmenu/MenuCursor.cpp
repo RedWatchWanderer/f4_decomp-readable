@@ -135,12 +135,12 @@ struct MenuCursor
 };
 
 // Stores the four settings and applies them.
-void MenuCursor::MenuCursor_SetCursorBounds(int a, int b, int c, int d)
+void MenuCursor::MenuCursor_SetCursorBounds(int aiMinX, int aiMinY, int aiMaxX, int aiMaxY)
 {
-    iMinCursorX = a;
-    iMinCursorY = b;
-    iMaxCursorY = d;
-    iMaxCursorX = c;
+    iMinCursorX = aiMinX;
+    iMinCursorY = aiMinY;
+    iMaxCursorY = aiMaxY;
+    iMaxCursorX = aiMaxX;
     MenuCursor_CenterCursor();
 }
 }   // namespace ns_MenuCursor_SetCursorBounds
@@ -251,13 +251,13 @@ struct Arg4
 	unsigned int u0;
 };
 
-Arg4* MenuCursor::GetCursorConstraints(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
+Arg4* MenuCursor::GetCursorConstraints(Arg1* arLeftPct, Arg2* arRightPct, Arg3* arTopPct, Arg4* arBottomPct)
 {
-	apArg1->u0 = fLeftConstraintPct;
-	apArg2->u0 = fRightConstraintPct;
-	apArg3->u0 = fTopConstraintPct;
-	apArg4->u0 = fBottomConstraintPct;
-	return apArg4;
+	arLeftPct->u0 = fLeftConstraintPct;
+	arRightPct->u0 = fRightConstraintPct;
+	arTopPct->u0 = fTopConstraintPct;
+	arBottomPct->u0 = fBottomConstraintPct;
+	return arBottomPct;
 }
 }   // namespace ns_MenuCursor_GetCursorConstraints
 
@@ -338,9 +338,9 @@ struct MenuCursor {
 };
 
 // src: RTTI - MenuCursor, virtual function slot 1: handle mouse-move events (type 2) and the "Cursor" user event.
-bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* event)
+bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* apEvent)
 {
-    if (event->eventType != 2)
+    if (apEvent->eventType != 2)
     {
         if ((UserEvents_QCursor_local_static_guard & 1) == 0)
         {
@@ -348,7 +348,7 @@ bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* event)
             BSFixedString_ctor_char(&UserEvents_QCursor_CursorStr, "Cursor");
             atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
         }
-        if (event->GetUserEvent()->data != UserEvents_QCursor_CursorStr.data)
+        if (apEvent->GetUserEvent()->data != UserEvents_QCursor_CursorStr.data)
         {
             return false;
         }
@@ -389,17 +389,17 @@ struct MenuCursorInputView {
 
 // src: modding community (BSInputEventUser::OnMouseMoveEvent, slot 5) and RTTI (MenuCursor). Moves the cursor to
 // the event's position unless the move is filtered and stays within the dead zone on both axes.
-void OnMouseMoveEvent(MenuCursorInputView* input, CursorMouseMoveEvent* event)
+void OnMouseMoveEvent(MenuCursorInputView* input, CursorMouseMoveEvent* apCursorEvent)
 {
     if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (!input->filterSmallMoves) {
             return;
         }
-        if (abs(event->x - input->x) <= iGamepadCursorMouseOverride_uValue_str && abs(event->y - input->y) <= iGamepadCursorMouseOverride_uValue_str) {
+        if (abs(apCursorEvent->x - input->x) <= iGamepadCursorMouseOverride_uValue_str && abs(apCursorEvent->y - input->y) <= iGamepadCursorMouseOverride_uValue_str) {
             return;
         }
     }
-    MenuCursor_SetCursorPos(reinterpret_cast<MenuCursor*>(reinterpret_cast<char*>(input) - 0x10), event->x, event->y);
+    MenuCursor_SetCursorPos(reinterpret_cast<MenuCursor*>(reinterpret_cast<char*>(input) - 0x10), apCursorEvent->x, apCursorEvent->y);
 }
 }   // namespace ns_MenuCursor_HandleEvent_CursorMoveEvent
 
@@ -446,11 +446,11 @@ protected:
     friend class BSInputEventUser;
 };
 
-void BSInputEventUser::MenuCursor_HandleEvent(const ThumbstickEvent* event)
+void BSInputEventUser::MenuCursor_HandleEvent(const ThumbstickEvent* apThumbstickEvent)
 {
     MenuCursor* cursor = (MenuCursor*)((char*)this - 0x10);
-    float dx = event->fXValue;
-    float dy = -event->fYValue;
+    float dx = apThumbstickEvent->fXValue;
+    float dy = -apThumbstickEvent->fYValue;
     if (!((dx < 0.0f ? -dx : dx) >= fGamepadCursorDeadzone_uValue_str))
         dx = 0.0f;
     if (!((dy < 0.0f ? -dy : dy) >= fGamepadCursorDeadzone_uValue_str))
@@ -563,10 +563,10 @@ struct MenuCursor
     void MenuCursor_SetCursorPos(int newX, int newY);
 };
 
-void MenuCursor::MenuCursor_SetCursorPos(int newX, int newY)
+void MenuCursor::MenuCursor_SetCursorPos(int aiX, int aiY)
 {
-    iCursorPosX = ClampToMargins(newX, iMinCursorX, iMaxCursorX, fLeftConstraintPct, fRightConstraintPct);
-    iCursorPosY = ClampToMargins(newY, iMinCursorY, iMaxCursorY, fTopConstraintPct, fBottomConstraintPct);
+    iCursorPosX = ClampToMargins(aiX, iMinCursorX, iMaxCursorX, fLeftConstraintPct, fRightConstraintPct);
+    iCursorPosY = ClampToMargins(aiY, iMinCursorY, iMaxCursorY, fTopConstraintPct, fBottomConstraintPct);
     if (uiRegisteredCursors > 0)
     {
         Event* event = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, 1, 0, iCursorPosX, iCursorPosY, 0.0f, 0);

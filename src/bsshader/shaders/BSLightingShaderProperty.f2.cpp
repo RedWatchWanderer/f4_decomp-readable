@@ -103,17 +103,17 @@ struct TextureManager;
 extern TextureManager BSGraphics_gRenderer;
 extern bool BSGraphics_Renderer_IsTextureCubeMap(TextureManager *, Texture *);
 
-void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *geometry) {
-  BSShaderProperty_SetFlag(this, 37, geometry->attributeOffset(5) != 0);
-  for (SceneObject *node = geometry; node->parent; node = node->parent) {
+void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *apGeometry) {
+  BSShaderProperty_SetFlag(this, 37, apGeometry->attributeOffset(5) != 0);
+  for (SceneObject *node = apGeometry; node->parent; node = node->parent) {
     if (node->isFadeBoundary() && node->methods->asFadeNode(node))
       break;
   }
-  if (!(BSGeometry_GetVertexDesc(geometry) & 0x80200000000000ull))
-    geometry->methods->setCulled(geometry, true);
-  if (!(BSGeometry_GetVertexDesc(geometry) & 0x401000000000000ull) &&
+  if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x80200000000000ull))
+    apGeometry->methods->setCulled(apGeometry, true);
+  if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x401000000000000ull) &&
       !((flags & (1ull << 12)) > 0))
-    geometry->methods->setCulled(geometry, true);
+    apGeometry->methods->setCulled(apGeometry, true);
   LightingMaterial *material = this->material;
   if ((flags & (1ull << 20)) > 0) {
     material->normal = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
@@ -124,7 +124,7 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *geometry) {
   if ((flags & (1ull << 61)) > 0 &&
       !((flags & (1ull << 37)) > 0))
     BSShaderProperty_SetFlag(this, 61, false);
-  if ((flags & (1ull << 17)) > 0 && !geometry->spSkinInstance)
+  if ((flags & (1ull << 17)) > 0 && !apGeometry->spSkinInstance)
     BSShaderProperty_SetFlag(this, 17, false);
   if ((flags & 1) > 0 &&
       this->material->specular * this->material->intensity ==
@@ -279,13 +279,13 @@ struct LandscapeSettings {
     float wetness[6];
 };
 // src: reasoned from the landscape texture slots, wetness settings and layer count.
-void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned layer, LandscapeTextureSet* textures, const LandscapeSettings& settings) {
-    if (layer > 3)
+void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned aiIndex, LandscapeTextureSet* apTexSet, const LandscapeSettings& shaderData) {
+    if (aiIndex > 3)
         return;
     BSLightingShaderMaterialLandscape& material = *property.material;
     TextureRef *diffuse, *normal, *mask;
     float *specularScale, *specularPower, *specularVariance, *environmentScale, *fresnelPower, *metalness;
-    if (layer == 0) {
+    if (aiIndex == 0) {
         diffuse = &material.baseTextures[0];
         normal = &material.baseTextures[1];
         mask = &material.baseTextures[3];
@@ -296,7 +296,7 @@ void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned layer, Lan
         fresnelPower = &material.wetness[4];
         metalness = &material.wetness[5];
     } else {
-        size_t index = layer - 1;
+        size_t index = aiIndex - 1;
         diffuse = &material.layerTextures[index];
         normal = &material.layerTextures[material.normalStart + index];
         mask = &material.layerTextures[material.maskStart + index];
@@ -307,22 +307,22 @@ void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned layer, Lan
         fresnelPower = &material.layerWetness[4][index];
         metalness = &material.layerWetness[5][index];
     }
-    if (textures) {
-        textures->methods->load(textures, 0, *diffuse, true);
-        textures->methods->load(textures, 1, *normal, false);
-        textures->methods->load(textures, 7, *mask, false);
-        if (settings.wetness[0] != -1.0f)
-            *specularScale = settings.wetness[0];
-        if (settings.wetness[1] != -1.0f)
-            *specularPower = settings.wetness[1];
-        if (settings.wetness[2] != -1.0f)
-            *specularVariance = settings.wetness[2];
-        if (settings.wetness[3] != -1.0f)
-            *environmentScale = settings.wetness[3];
-        if (settings.wetness[4] != -1.0f)
-            *fresnelPower = settings.wetness[4];
-        if (settings.wetness[5] != -1.0f)
-            *metalness = settings.wetness[5];
+    if (apTexSet) {
+        apTexSet->methods->load(apTexSet, 0, *diffuse, true);
+        apTexSet->methods->load(apTexSet, 1, *normal, false);
+        apTexSet->methods->load(apTexSet, 7, *mask, false);
+        if (shaderData.wetness[0] != -1.0f)
+            *specularScale = shaderData.wetness[0];
+        if (shaderData.wetness[1] != -1.0f)
+            *specularPower = shaderData.wetness[1];
+        if (shaderData.wetness[2] != -1.0f)
+            *specularVariance = shaderData.wetness[2];
+        if (shaderData.wetness[3] != -1.0f)
+            *environmentScale = shaderData.wetness[3];
+        if (shaderData.wetness[4] != -1.0f)
+            *fresnelPower = shaderData.wetness[4];
+        if (shaderData.wetness[5] != -1.0f)
+            *metalness = shaderData.wetness[5];
     } else {
         diffuse->clear();
         normal->clear();
@@ -335,8 +335,8 @@ void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned layer, Lan
         }
     }
     if (diffuse->texture) {
-        if (layer > material.layerCount)
-            material.layerCount = layer;
+        if (aiIndex > material.layerCount)
+            material.layerCount = aiIndex;
     } else {
         material.layerCount = 0;
         while (material.layerTextures[material.layerCount].texture && material.layerCount < 3)

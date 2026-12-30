@@ -22,12 +22,12 @@ extern "C" void TESForm_AddCompileIndex(uint32_t*, uint64_t);
 namespace BGSMod { namespace Attachment { class Mod : public TESForm { public: virtual ~Mod() {} }; } }
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 struct S { void* f0; };
-void BGSMod_Attachment_Instance_Init(S* self, void* p)
+void BGSMod_Attachment_Instance_Init(S* self, void* apOwner)
 {
     uint32_t v = *(uint32_t*)self;
-    if (!v || !p)
+    if (!v || !apOwner)
         return;
-    uint64_t a = TESForm_GetFile(p, -1);
+    uint64_t a = TESForm_GetFile(apOwner, -1);
     TESForm_AddCompileIndex(&v, a);
     TESForm* f = TESForm_GetFormByNumericID(v);
     self->f0 = dynamic_cast<BGSMod::Attachment::Mod*>(f);
@@ -49,19 +49,19 @@ struct ScrapStreamer {
     uint8_t* pos;
 };
 
-void BGSMod_Attachment_Instance_Save(Instance* self, ScrapStreamer* s)
+void BGSMod_Attachment_Instance_Save(Instance* self, ScrapStreamer* arStream)
 {
     if (!self->ptr)
         return;
     uint32_t v = *(uint32_t*)((char*)self->ptr + 0x14);
-    *s->pos++ = (uint8_t)v;
+    *arStream->pos++ = (uint8_t)v;
     uint8_t* b = (uint8_t*)&v;
-    *s->pos++ = b[1];
-    *s->pos++ = b[2];
-    *s->pos++ = b[3];
-    *s->pos++ = self->b8;
-    *s->pos++ = (uint8_t)(self->b9 & 1);
-    *s->pos++ = (uint8_t)((self->b9 >> 1) & 1);
+    *arStream->pos++ = b[1];
+    *arStream->pos++ = b[2];
+    *arStream->pos++ = b[3];
+    *arStream->pos++ = self->b8;
+    *arStream->pos++ = (uint8_t)(self->b9 & 1);
+    *arStream->pos++ = (uint8_t)((self->b9 >> 1) & 1);
 }
 }   // namespace ns_BGSMod_Attachment_Instance_Save
 
@@ -94,15 +94,15 @@ struct Instance
     void Load(ScrapStreamer* reader);
 };
 
-void Instance::Load(ScrapStreamer* reader)
+void Instance::Load(ScrapStreamer* arStream)
 {
-    referenceId = reader->Read<uint32_t>();
-    if (reader->version > 0x30)
+    referenceId = arStream->Read<uint32_t>();
+    if (arStream->version > 0x30)
     {
-        state = *reader->cursor;
-        ++reader->cursor;
-        const uint8_t active = reader->Read<uint8_t>();
-        const uint8_t visible = reader->Read<uint8_t>();
+        state = *arStream->cursor;
+        ++arStream->cursor;
+        const uint8_t active = arStream->Read<uint8_t>();
+        const uint8_t visible = arStream->Read<uint8_t>();
         this->active = active;
         this->visible = visible;
     }
@@ -247,14 +247,14 @@ extern "C" void BGSMod_Container_Data_ForEachAttachment_lambda_cb3a2497(void*, v
 };
 uint32_t Data::GetSaveSize()
 {
-    uint32_t v = 8;
-    void* p = &v;
+    uint32_t uisize = 8;
+    void* p = &uisize;
     BGSMod_Container_Data_ForEachAttachment_lambda_cb3a2497(this, &p);
     if (f8 && f14) {
         uint32_t n3 = f14 + f14 * 2;
-        return v + n3 * 8;
+        return uisize + n3 * 8;
     }
-    return v;
+    return uisize;
 }
 }   // namespace ns_BGSMod_Container_Data_GetSaveSize
 
@@ -264,12 +264,12 @@ struct Container { void* f0; uint32_t f8; };
 struct Data { uint64_t a, b, c; };
 extern "C" void BGSMod_Container_GetData(void* p, Data* t);
 extern "C" void BGSMod_Container_Set(Container* self, Data* t);
-Container* BGSMod_Container_ctor(Container* self, void* p) {
+Container* BGSMod_Container_ctor(Container* self, void* arCopy) {
     self->f0 = nullptr;
     self->f8 = 0;
-    Data t = {0, 0, 0};
-    BGSMod_Container_GetData(p, &t);
-    BGSMod_Container_Set(self, &t);
+    Data copyData = {0, 0, 0};
+    BGSMod_Container_GetData(arCopy, &copyData);
+    BGSMod_Container_Set(self, &copyData);
     return self;
 }
 }   // namespace ns_BGSMod_Container_ctor
@@ -350,12 +350,12 @@ BGSMod::Container::Container(const BGSMod::Container& arCopy, const BGSMod::Cont
     }
 
     unsigned int uicount = 0;
-    Attachment::Instance* pmodA = arData.AttachmentA;
-    BGSMod_Container_ForEachAttachment_lambda_e0b977ee(this, lambda_e0b977ee06925b59690a47a89aa05611(&uicount, &copyData, &pmodA));
+    Attachment::Instance* poModA = arData.AttachmentA;
+    BGSMod_Container_ForEachAttachment_lambda_e0b977ee(this, lambda_e0b977ee06925b59690a47a89aa05611(&uicount, &copyData, &poModA));
 
-    Property::Mod* poModA = arData.PropertyModA;
+    Property::Mod* pmodA = arData.PropertyModA;
     uicount = 0;
-    BGSMod_Container_ForEachPropertyMod_lambda_1586e769(this, lambda_1586e76944aaf17bbb2946cb4482d236(&uicount, &copyData, &poModA));
+    BGSMod_Container_ForEachPropertyMod_lambda_1586e769(this, lambda_1586e76944aaf17bbb2946cb4482d236(&uicount, &copyData, &pmodA));
 }
 }   // namespace ns_BGSMod_Container_ctor_Data
 
@@ -1112,12 +1112,12 @@ bool BGSMod_Container_lambda_4b841932_operator_call(void* context, ManagedObject
 // @f4 0x14004b520
 namespace ns_BGSMod_Container_lambda_b4f61d57_operator_call {
 struct S { uint8_t* flag; void* obj; };
-int BGSMod_Container_lambda_b4f61d57_operator_call(S* self, void* a, void* b) {
-    if (b) {
+int BGSMod_Container_lambda_b4f61d57_operator_call(S* self, void* a, void* apSetting) {
+    if (apSetting) {
         void* obj = self->obj;
         uint8_t* flag = self->flag;
         void** vt = *(void***)obj;
-        bool r = ((bool(*)(void*, void*))vt[3])(obj, b);
+        bool r = ((bool(*)(void*, void*))vt[3])(obj, apSetting);
         *flag &= (uint8_t)r;
     }
     return 1;
@@ -1127,12 +1127,12 @@ int BGSMod_Container_lambda_b4f61d57_operator_call(S* self, void* a, void* b) {
 // @f4 0x14004b580
 namespace ns_BGSMod_Container_lambda_8070c6ed_operator_call {
 struct S { uint8_t* flag; void* obj; };
-int BGSMod_Container_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
-    if (b) {
+int BGSMod_Container_lambda_8070c6ed_operator_call(S* self, void* a, void* apSetting) {
+    if (apSetting) {
         void* obj = self->obj;
         uint8_t* flag = self->flag;
         void** vt = *(void***)obj;
-        bool r = ((bool(*)(void*, void*))vt[4])(obj, b);
+        bool r = ((bool(*)(void*, void*))vt[4])(obj, apSetting);
         *flag &= (uint8_t)r;
     }
     return 1;
@@ -1263,10 +1263,10 @@ typedef BSTArray<void*, BSScrapArrayAllocator> ScrapPointerArray;
 uint32_t AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(ScrapPointerArray* entries, void* const& entry);
 
 // src: the shared callee searches the scrap array and appends only missing pointers.
-int CollectUniquePointer(ScrapPointerArray* const& entries, void* entry)
+int CollectUniquePointer(ScrapPointerArray* const& entries, void* apKeyword)
 {
-    if (entry)
-        AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, entry);
+    if (apKeyword)
+        AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, apKeyword);
     return 1;
 }
 }   // namespace ns_BGSMod_Container_lambda_4067664c_operator_call
@@ -1280,10 +1280,10 @@ typedef BSTArray<void*, BSScrapArrayAllocator> ScrapPointerArray;
 uint32_t AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(ScrapPointerArray* entries, void* const& entry);
 
 // src: the shared callee searches the scrap array and appends only missing pointers.
-int CollectUniquePointer(ScrapPointerArray* const& entries, void* entry)
+int CollectUniquePointer(ScrapPointerArray* const& entries, void* apKeyword)
 {
-    if (entry)
-        AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, entry);
+    if (apKeyword)
+        AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, apKeyword);
     return 1;
 }
 }   // namespace ns_BGSMod_Container_lambda_d416128d_operator_call
@@ -1297,9 +1297,9 @@ typedef BSTArray<void*, BSScrapArrayAllocator> ScrapPointerArray;
 bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(ScrapPointerArray* entries, void* const& entry);
 
 // src: the callee searches for the pointer and shifts subsequent elements down.
-int RemovePointerFromCollection(ScrapPointerArray* const& entries, void* entry)
+int RemovePointerFromCollection(ScrapPointerArray* const& entries, void* apParent)
 {
-    RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(entries, entry);
+    RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(entries, apParent);
     return 1;
 }
 }   // namespace ns_BGSMod_Container_lambda_d8d906d4_operator_call
@@ -1428,11 +1428,11 @@ struct BSScrapArrayOfPointers {
 };
 
 // Returns the index of the item, appending it when the array does not hold it yet.
-uint32_t BSScrapArrayOfPointers::AddUnique(void* const& item)
+uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 {
-    uint32_t index = Find(item);
+    uint32_t index = Find(arValue);
     if (index == 0xFFFFFFFF) {
-        index = Push(item);
+        index = Push(arValue);
     }
     return index;
 }
@@ -1566,11 +1566,11 @@ struct EntryKeyList
 };
 
 // Returns the index of the entry equal to key, or 0xffffffff.
-uint32_t Find_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator(EntryKeyList* list, const EntryKey* key)
+uint32_t Find_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator(EntryKeyList* arArray, const EntryKey* arValue)
 {
     uint32_t found = (uint32_t)-1;
-    for (uint32_t i = 0; i < list->count && found == (uint32_t)-1; ++i) {
-        if (list->entries[i].id == key->id && list->entries[i].subId == key->subId)
+    for (uint32_t i = 0; i < arArray->count && found == (uint32_t)-1; ++i) {
+        if (arArray->entries[i].id == arValue->id && arArray->entries[i].subId == arValue->subId)
             found = i;
     }
     return found;
@@ -2197,12 +2197,12 @@ struct S {
     uint32_t count;
 };
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_4067664c(S* self, void** out)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_4067664c(S* self, void** aFunc)
 {
     for (uint32_t i = 0; i < self->count; i++) {
         void* r = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
         if (r)
-            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*out, &r);
+            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*aFunc, &r);
     }
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_4067664c
@@ -2217,12 +2217,12 @@ struct S {
     uint32_t count;
 };
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d416128d(S* self, void** out)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d416128d(S* self, void** aFunc)
 {
     for (uint32_t i = 0; i < self->count; i++) {
         void* r = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
         if (r)
-            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*out, &r);
+            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*aFunc, &r);
     }
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d416128d
@@ -2250,12 +2250,12 @@ struct HandleHolder
 
 uint64_t BGSKeyword_GetTypedKeywordByIndex(uint32_t type, uint16_t id);
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(HandleList* list, HandleHolder* holder)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(HandleList* list, HandleHolder* aFunc)
 {
     for (uint32_t i = 0; i < list->count; ++i)
     {
         uint64_t handle = BGSKeyword_GetTypedKeywordByIndex(2, list->keys[i]);
-        HandleSet* set = holder->set;
+        HandleSet* set = aFunc->set;
         uint32_t count = set->items.size;
         uint32_t found = UINT32_MAX;
         for (uint32_t index = 0; index < count; ++index)
@@ -2459,12 +2459,12 @@ struct Container {
 };
 
 // Runs the fixup over every record of the type-1 section, stopping when it returns 0.
-int Container::BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6(RecordFixup& fixup)
+int Container::BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6(RecordFixup& arFunctor)
 {
     SectionRange range = GetRecords();
     int result = 1;
     for (uint32_t i = 0; result && i < range.count; ++i)
-        result = fixup(range.records[i]);
+        result = arFunctor(range.records[i]);
     return result;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6
@@ -2908,9 +2908,9 @@ struct ResourceArray
     bool RemoveFirstEqual_BGSMod_Container(Resource* const& resource);
 };
 
-bool ResourceArray::RemoveFirstEqual_BGSMod_Container(Resource* const& resource)
+bool ResourceArray::RemoveFirstEqual_BGSMod_Container(Resource* const& arValue)
 {
-    const int32_t found = Find(resource);
+    const int32_t found = Find(arValue);
     if (found != -1)
         Erase(found);
     return found != -1;
@@ -2929,23 +2929,23 @@ struct PointerList {
     BSTArrayBase base;                // 0x18 size
 };
 
-bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(PointerList* list, void** value)
+bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(PointerList* arArray, void** arValue)
 {
-    uint32_t count = list->base.size;
+    uint32_t count = arArray->base.size;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (static_cast<void**>(list->allocator.data)[i] == *value)
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue)
             index = i;
     }
 
     if (index != ~0u) {
-        if (list->base.size == 1) {
-            if (list->allocator.data != 0)
-                list->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data != 0)
+                arArray->base.size = 0;
         } else {
-            list->base.MoveItems(list->allocator.data, index, index + 1,
-                                 list->base.size - index - 1, sizeof(void*));
-            --list->base.size;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1,
+                                 arArray->base.size - index - 1, sizeof(void*));
+            --arArray->base.size;
         }
     }
 
@@ -2978,14 +2978,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_unsigned_int_ctor_BGSMod_Container(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_unsigned_int_ctor_BGSMod_Container(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 4);
     return storage;
 }
 }   // namespace ns_BSScrapArray_unsigned_int_ctor_BGSMod_Container
@@ -3059,14 +3059,14 @@ class UintScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 };
 
 // Builds an empty array with room for count items and returns it.
-UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container(UintScrapBSTArray* array, uint32_t count)
+UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container(UintScrapBSTArray* array, uint32_t aiReserveSize)
 {
     array->heap = nullptr;
     array->data = nullptr;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(array, &functor, count, sizeof(uint32_t));
+    BSTArrayBase_InitialReserve(array, &functor, aiReserveSize, sizeof(uint32_t));
     return array;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container
@@ -3218,9 +3218,9 @@ struct Mod
 
 void BGSMod_Property_Mod_ClearData(Mod* self);
 
-Mod* BGSMod_Property_Mod_ctor(Mod* self, uint32_t value)
+Mod* BGSMod_Property_Mod_ctor(Mod* self, uint32_t auiTarget)
 {
-    self->index = value;
+    self->index = auiTarget;
     self->extra = 0;
     self->word0c = 0;
     BGSMod_Property_Mod_ClearData(self);
@@ -3379,9 +3379,9 @@ void BSTObjectArena_dtor_Instance(ObjectArena* arena)
 namespace ns_TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call {
 namespace BGSMod { namespace Attachment { class Mod : public TESForm { public: virtual void g() {} }; } }
 extern void* TESForm_GetFormByNumericID(uint32_t);
-BGSMod::Attachment::Mod* TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call(void* a, uint32_t* p)
+BGSMod::Attachment::Mod* TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call(void* a, uint32_t* auiID)
 {
-    TESForm* obj = (TESForm*)TESForm_GetFormByNumericID(*p);
+    TESForm* obj = (TESForm*)TESForm_GetFormByNumericID(*auiID);
     return dynamic_cast<BGSMod::Attachment::Mod*>(obj);
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call
@@ -3408,14 +3408,14 @@ struct ScrapArray {
 };
 
 // Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container(ScrapArray* array, void** element)
+uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
         void** slot = &static_cast<void**>(array->allocator.data)[index];
         if (slot) {
-            *slot = *element;
+            *slot = *aValue;
         }
     }
     return index;
@@ -3445,13 +3445,13 @@ struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSKeywordUintArrayScrap::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add(const BSTTupleBGSKeywordUint& item)
+uint32_t BSTTupleBGSKeywordUintArrayScrap::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add(const BSTTupleBGSKeywordUint& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSKeywordUint*>(data)[index]) BSTTupleBGSKeywordUint(item);
+        new (&static_cast<BSTTupleBGSKeywordUint*>(data)[index]) BSTTupleBGSKeywordUint(aValue);
     }
     return index;
 }
@@ -3472,13 +3472,13 @@ struct BGSMod_Attachment_InstanceArrayScrap : BSScrapArrayAllocator, BSTArrayBas
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const Instance& item)
+uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const Instance& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Instance));
     if (index != (uint32_t)-1) {
-        new (&static_cast<Instance*>(data)[index]) Instance(item);
+        new (&static_cast<Instance*>(data)[index]) Instance(aValue);
     }
     return index;
 }
@@ -3601,10 +3601,10 @@ CursorPair CursorRange::BSTObjectArena_Begin_Instance() {
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container {
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);
 struct S { char pad[8]; void* field08; char pad10[8]; uint32_t field18; };
-void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container(S* self, uint8_t flag)
+void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container(S* self, uint8_t abFreeMemory)
 {
     if (self->field08) {
-        if (flag)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(self);
         self->field18 = 0;
     }
@@ -3668,26 +3668,26 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_Instance(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_Instance(ObjectArena* arena, bool abFreeMemory)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
         ++arena->readPos;
         if (arena->readPos >= page->slots + 32) {
             ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
+            ReleaseHead(arena, page, next, abFreeMemory);
         }
         --arena->count;
     }
     while (arena->head) {
         ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
+        ReleaseHead(arena, arena->head, next, abFreeMemory);
     }
     arena->current = 0;
     arena->writePos = 0;
     arena->readPos = 0;
     arena->tailLink = &arena->head;
-    if (release) {
+    if (abFreeMemory) {
     while (arena->freePages) {
         ArenaPage* next = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
@@ -3740,7 +3740,7 @@ public:
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page (RemoveHeadPage,
 // with the page's link address kept).  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<BGSMod_Attachment_InstanceItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool freePage)
+void BSTObjectArena<BGSMod_Attachment_InstanceItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool abFreeMemory)
 {
     ++front;
     Page* page = head;
@@ -3755,7 +3755,7 @@ void BSTObjectArena<BGSMod_Attachment_InstanceItem, BSTObjectArenaScrapAlloc, 32
         } else {
             front = next->items;
         }
-        if (freePage) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(page);
             head = next;
         } else {
@@ -3893,10 +3893,10 @@ struct Array
 	BSTArrayBase kBase;
 };
 
-void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems(char* apThis, uint32_t auiDest, uint32_t auiSource, uint32_t auiCount)
+void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
 	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, auiDest, auiSource, auiCount, 0x10);
+	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems
 
@@ -3914,18 +3914,18 @@ struct ArrayStorage
 void BSTArrayBase_MoveItems(uint32_t* size, void* entries, uint32_t destination,
                    uint32_t source, uint32_t count, uint32_t entrySize);
 
-void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove(ArrayStorage* array, uint32_t first, uint32_t count)
+void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove(ArrayStorage* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == array->size)
+    if (aiHowMany == array->size)
     {
         if (array->entries)
             array->size = 0;
     }
     else
     {
-        BSTArrayBase_MoveItems(&array->size, array->entries, first, first + count,
-                      array->size - first - count, 16);
-        array->size -= count;
+        BSTArrayBase_MoveItems(&array->size, array->entries, aiIndex, aiIndex + aiHowMany,
+                      array->size - aiIndex - aiHowMany, 16);
+        array->size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove
@@ -3957,10 +3957,10 @@ struct NodeQueue
 
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue);
 
-void BSTObjectArena_RemoveHeadPage_Instance(NodeQueue* queue, bool releaseNode)
+void BSTObjectArena_RemoveHeadPage_Instance(NodeQueue* queue, bool abFreeMemory)
 {
     QueueNode*& front = queue->front;
-    const unsigned shouldRelease = releaseNode;
+    const unsigned shouldRelease = abFreeMemory;
     QueueNode* node = front;
     QueueNode* next = node->next;
     if (node == queue->last)
@@ -4139,14 +4139,14 @@ struct Buffer
     uint32_t count;
 };
 
-void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(Buffer* buffer, uint32_t count)
+void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(Buffer* buffer, uint32_t auiSize)
 {
-    if (count == 0)
+    if (auiSize == 0)
         return;
 
-    buffer->count = count;
+    buffer->count = auiSize;
 
-    uint32_t size = count + 8;
+    uint32_t size = auiSize + 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

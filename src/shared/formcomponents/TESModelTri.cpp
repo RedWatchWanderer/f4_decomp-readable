@@ -32,8 +32,8 @@ public:
 };
 
 // Forwards to the bSFixedString in memory context 98.  src: modding community (Buffout 4 PDB)
-void TESModelTri::SetModel(char* value)
+void TESModelTri::SetModel(char* apModel)
 {
     MemoryContextScope context(98);
-    bSFixedString.BSFixedString_operator_shl(value);
+    bSFixedString.BSFixedString_operator_shl(apModel);
 }

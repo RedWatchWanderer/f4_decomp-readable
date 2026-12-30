@@ -174,11 +174,11 @@ void BGSFootstep::InitItemImpl()
 {
     if (!TestFlag(3))
     {
-        uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(impactSet));
-        if (formID)
+        uint32_t itempInt = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(impactSet));
+        if (itempInt)
         {
-            TESForm::AddCompileIndex(formID, GetFile(-1));
-            impactSet = dynamic_cast<BGSImpactDataSet*>(TESForm::TESForm_GetFormByNumericID(formID));
+            TESForm::AddCompileIndex(itempInt, GetFile(-1));
+            impactSet = dynamic_cast<BGSImpactDataSet*>(TESForm::TESForm_GetFormByNumericID(itempInt));
         }
         SetInitialized(true);
     }
@@ -488,8 +488,8 @@ struct BGSFootstep {
     void SetImpactSet(BGSImpactDataSet* value);
 };
 
-void BGSFootstep::SetImpactSet(BGSImpactDataSet* value) {
-    pImpactSet = value;
+void BGSFootstep::SetImpactSet(BGSImpactDataSet* apImpactSet) {
+    pImpactSet = apImpactSet;
 }
 }   // namespace ns_BGSFootstep_SetImpactSet
 

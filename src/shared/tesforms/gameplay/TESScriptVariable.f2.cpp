@@ -16,17 +16,17 @@ struct ScriptVariable {
 };
 
 // Reports whether the objects differ.  src: reasoned name
-bool ScriptVariable::Compare(ScriptVariable* other)
+bool ScriptVariable::Compare(ScriptVariable* apCompare)
 {
-    if (!other)
+    if (!apCompare)
         return true;
 
-    if (data_bIsInteger != other->data_bIsInteger)
+    if (data_bIsInteger != apCompare->data_bIsInteger)
         return true;
-    if (data_uiID != other->data_uiID)
+    if (data_uiID != apCompare->data_uiID)
         return true;
-    if (data_fValue != other->data_fValue)
+    if (data_fValue != apCompare->data_fValue)
         return true;
 
-    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(m_subField10, other->m_subField10) != 0;
+    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(m_subField10, apCompare->m_subField10) != 0;
 }

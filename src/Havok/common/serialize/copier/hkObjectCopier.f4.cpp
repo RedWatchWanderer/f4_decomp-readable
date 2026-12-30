@@ -74,25 +74,25 @@ private:
 };
 extern void objectCopierPadUp(hkStreamWriter *, int);
 // src: PC_PDB_2019 0x1419c8e00
-hkResult hkObjectCopier::copyObject(const void *object, const hkClass &source,
-                                    hkStreamWriter *writer,
-                                    const hkClass &target,
-                                    hkRelocationInfo &relocations) {
-  hkLocalArray<char> bytes(1024), flags(16);
-  hkArrayStreamWriter stream(bytes);
-  hkOArchive archive(&stream, m_byteSwap);
-  int bodyStart = writer->tell();
-  saveBody(object, source, archive, target, flags);
-  writer->write(bytes.begin(), bytes.getSize());
-  objectCopierPadUp(writer, 16);
-  stream.hkArrayStreamWriter::clear();
-  int extrasStart = writer->tell();
-  saveExtras(object, source, archive, target, bodyStart, extrasStart,
-             relocations, flags, 0);
-  writer->write(bytes.begin(), bytes.getSize());
-  objectCopierPadUp(writer, 16);
-  stream.hkArrayStreamWriter::clear();
-  return archive.isOk() ? HK_SUCCESS : HK_FAILURE;
+hkResult hkObjectCopier::copyObject(const void *dataIn, const hkClass &klassIn,
+                                    hkStreamWriter *dataOut,
+                                    const hkClass &klassOut,
+                                    hkRelocationInfo &reloc) {
+  hkLocalArray<char> save(1024), zero(16);
+  hkArrayStreamWriter writer(save);
+  hkOArchive oa(&writer, m_byteSwap);
+  int bodyStart = dataOut->tell();
+  saveBody(dataIn, klassIn, oa, klassOut, zero);
+  dataOut->write(save.begin(), save.getSize());
+  objectCopierPadUp(dataOut, 16);
+  writer.hkArrayStreamWriter::clear();
+  int extrasStart = dataOut->tell();
+  saveExtras(dataIn, klassIn, oa, klassOut, bodyStart, extrasStart,
+             reloc, zero, 0);
+  dataOut->write(save.begin(), save.getSize());
+  objectCopierPadUp(dataOut, 16);
+  writer.hkArrayStreamWriter::clear();
+  return oa.isOk() ? HK_SUCCESS : HK_FAILURE;
 }
 }   // namespace ns_hkObjectCopier_copyObject
 
@@ -195,10 +195,10 @@ extern "C" const hkClass* hkClassMember_getStructClass( const hkClassMember* mem
 extern "C" void writeZeros( hkOArchive* oa, int numBytes, hkLocalArray<char>* zeroArray );
 
 // src: PC_PDB_2019 0x1419c9200
-void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& member, hkLocalArray<char>& zeroArray )
+void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& memberOut, hkLocalArray<char>& zeroArray )
 {
 	int size = 0;
-	switch( member.getType() )
+	switch( memberOut.getType() )
 	{
 		case hkClassMember::TYPE_BOOL:
 		case hkClassMember::TYPE_CHAR:
@@ -222,7 +222,7 @@ void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& member, hkL
 		case hkClassMember::TYPE_FLAGS:
 		case hkClassMember::TYPE_HALF:
 		{
-			size = member.getSizeInBytes();
+			size = memberOut.getSizeInBytes();
 			break;
 		}
 		case hkClassMember::TYPE_POINTER:
@@ -230,7 +230,7 @@ void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& member, hkL
 		case hkClassMember::TYPE_ULONG:
 		case hkClassMember::TYPE_STRINGPTR:
 		{
-			size = objectCopier_calcCArraySize( &member ) * m_layoutOut.getRules().m_bytesInPointer;
+			size = objectCopier_calcCArraySize( &memberOut ) * m_layoutOut.getRules().m_bytesInPointer;
 			break;
 		}
 		case hkClassMember::TYPE_ARRAY:
@@ -238,12 +238,12 @@ void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& member, hkL
 		case hkClassMember::TYPE_SIMPLEARRAY:
 		case hkClassMember::TYPE_HOMOGENEOUSARRAY:
 		{
-			if( member.getType() == hkClassMember::TYPE_HOMOGENEOUSARRAY )
+			if( memberOut.getType() == hkClassMember::TYPE_HOMOGENEOUSARRAY )
 			{
 				size = m_layoutOut.getRules().m_bytesInPointer;
 			}
 			size += m_layoutOut.getRules().m_bytesInPointer + 4;
-			if( member.getType() == hkClassMember::TYPE_ARRAY )
+			if( memberOut.getType() == hkClassMember::TYPE_ARRAY )
 			{
 				char zero[12] = { 0 };
 				oa.writeRaw( zero, size );
@@ -254,12 +254,12 @@ void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& member, hkL
 		}
 		case hkClassMember::TYPE_STRUCT:
 		{
-			size = hkClassMember_getStructClass( &member )->getObjectSize() * objectCopier_calcCArraySize( &member );
+			size = hkClassMember_getStructClass( &memberOut )->getObjectSize() * objectCopier_calcCArraySize( &memberOut );
 			break;
 		}
 		case hkClassMember::TYPE_VARIANT:
 		{
-			size = objectCopier_calcCArraySize( &member ) * m_layoutOut.getRules().m_bytesInPointer * 2;
+			size = objectCopier_calcCArraySize( &memberOut ) * m_layoutOut.getRules().m_bytesInPointer * 2;
 			break;
 		}
 		default:

@@ -20,10 +20,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* AbsorbEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* AbsorbEffect_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_AbsorbEffect_lambda_3763db3e_ctor
@@ -42,13 +42,13 @@ struct HolderStub
     bool AbsorbEffect_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::AbsorbEffect_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::AbsorbEffect_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
@@ -70,10 +70,10 @@ namespace ns_AbsorbEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AbsorbEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool AbsorbEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AbsorbEffect_lambda_3917b636_operator_call
@@ -85,10 +85,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AbsorbEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool AbsorbEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -136,14 +136,14 @@ struct Obj {
 
 // Allocates and constructs an active effect instance under guarded TLS state.
 // src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
     if (obj) {
-        ValueModifierEffect_ctor(obj, a, b, c);
+        ValueModifierEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = AbsorbEffect_vftable;
     } else {
         obj = 0;
@@ -184,16 +184,16 @@ void AbsorbEffect::ModifyOnStart()
     struct { int64_t v; } w_v4;
     float v5;
     uint32_t home_8;
-    int64_t home_10;
+    int64_t spcaster;
 
     ((ValueModifierEffect *)(self))->ValueModifierEffect::ModifyOnStart();
     home_8 = *(uint32_t *)(self + 0x38);
-    home_10 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&home_10);
+    spcaster = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&spcaster);
     v3 = *(int64_t *)self;
     v5 = ((ActiveEffect *)(self))->GetMagnitude();
-    w_v4.v = home_10;
-    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,home_10,-v5,0);
+    w_v4.v = spcaster;
+    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-v5,0);
     if (w_v4.v != 0) {
         DecRefCount((uint8_t *)(w_v4.v + 0x20));
     }
@@ -208,10 +208,10 @@ class Actor;
 
 void ValueModifierEffect_ModifyOnFinish(void* self, void* a, void* b, float c);
 
-void AbsorbEffect_ModifyOnFinish(AbsorbEffect* self, Actor* a, Actor* b, float c)
+void AbsorbEffect_ModifyOnFinish(AbsorbEffect* self, Actor* apCaster, Actor* apTarget, float afMagnitude)
 {
-    ValueModifierEffect_ModifyOnFinish(self, a, b, c);
-    ValueModifierEffect_ModifyOnFinish(self, b, a, -c);
+    ValueModifierEffect_ModifyOnFinish(self, apCaster, apTarget, afMagnitude);
+    ValueModifierEffect_ModifyOnFinish(self, apTarget, apCaster, -afMagnitude);
 }
 }   // namespace ns_AbsorbEffect_ModifyOnFinish
 
@@ -220,10 +220,10 @@ namespace ns_AbsorbEffect_lambda_f6aa70bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AbsorbEffect_lambda_f6aa70bc_operator_call(unsigned int* apValue, void** appObject)
+bool AbsorbEffect_lambda_f6aa70bc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AbsorbEffect_lambda_f6aa70bc_operator_call
@@ -233,10 +233,10 @@ namespace ns_AbsorbEffect_lambda_db35ed89_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AbsorbEffect_lambda_db35ed89_operator_call(unsigned int* apValue, void** appObject)
+bool AbsorbEffect_lambda_db35ed89_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AbsorbEffect_lambda_db35ed89_operator_call
@@ -259,10 +259,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AbsorbEffect_lambda_7215c7f3_operator_call(void* context, ManagedObject* const& object)
+bool AbsorbEffect_lambda_7215c7f3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -279,10 +279,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AbsorbEffect_lambda_7215c7f3_helper_func_cdecl(ManagedObject* const& object)
+bool AbsorbEffect_lambda_7215c7f3_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -298,9 +298,9 @@ namespace ns_AbsorbEffect_lambda_0f10c3a0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AbsorbEffect_lambda_0f10c3a0_operator_call(void*, void** handle)
+bool AbsorbEffect_lambda_0f10c3a0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AbsorbEffect_lambda_0f10c3a0_operator_call
@@ -326,10 +326,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AbsorbEffect_lambda_5bf39951_operator_call(void* context, ManagedObject* const& object)
+bool AbsorbEffect_lambda_5bf39951_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -346,10 +346,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AbsorbEffect_lambda_5bf39951_helper_func_cdecl(ManagedObject* const& object)
+bool AbsorbEffect_lambda_5bf39951_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);

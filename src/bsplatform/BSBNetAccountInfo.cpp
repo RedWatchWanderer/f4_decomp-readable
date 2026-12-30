@@ -283,10 +283,10 @@ struct Array
     bool BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize);
 };
 
-bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize)
+bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     Functor f(&allocator);
-    return BSTArrayBase_SetAllocSize(&base, f.functor, allocator.capacity, allocSize, 4);
+    return BSTArrayBase_SetAllocSize(&base, f.functor, allocator.capacity, aiAllocSize, 4);
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetAllocSize
 

@@ -109,24 +109,24 @@ extern bool InteractionUtils_GetAllAvailableExitPoints(TESObjectREFR *, void *, 
                           TESObjectREFR *, ScrapArray<MarkerGroup> &);
 extern bool InteractionUtils_GetFurnitureExitTranslation(TESObjectREFR *, void *, unsigned, bool,
                           TESObjectREFR *, NiPoint3 &);
-bool InteractionUtils_GetNearestUnobstructedFurnitureExitPosition(TESObjectREFR *source, void *context, unsigned action,
-                   bool special, TESObjectREFR *furniture, int markerIndex,
-                   NiPoint3 &result) throw() {
-  NiPoint3 point;
+bool InteractionUtils_GetNearestUnobstructedFurnitureExitPosition(TESObjectREFR *arInteractingRef, void *arInteractingRace, unsigned aInteractingSex,
+                   bool abForPlayer, TESObjectREFR *arInteractionRef, int aiOccupiedFurnitureMarkerIndex,
+                   NiPoint3 &arPositionOUT) throw() {
+  NiPoint3 exitTranslation;
   bool found = false;
-  ScrapArray<MarkerGroup> groups;
+  ScrapArray<MarkerGroup> markerDataA;
   float best = FLT_MAX;
-  NiPoint3 origin = source->position;
-  bool any = markerIndex == -1;
-  if (InteractionUtils_GetAllAvailableExitPoints(source, context, action, special, false, furniture,
-                    groups)) {
-    for (const MarkerGroup &group : groups) {
-      if (!any && group.index != static_cast<unsigned>(markerIndex))
+  NiPoint3 origin = arInteractingRef->position;
+  bool any = aiOccupiedFurnitureMarkerIndex == -1;
+  if (InteractionUtils_GetAllAvailableExitPoints(arInteractingRef, arInteractingRace, aInteractingSex, abForPlayer, false, arInteractionRef,
+                    markerDataA)) {
+    for (const MarkerGroup &group : markerDataA) {
+      if (!any && group.index != static_cast<unsigned>(aiOccupiedFurnitureMarkerIndex))
         continue;
       for (const MarkerPoint &marker : group.points) {
         float distance = (origin - marker.position).squaredLength();
         if (distance < best) {
-          result = marker.position;
+          arPositionOUT = marker.position;
           best = distance;
           found = true;
         }
@@ -134,12 +134,12 @@ bool InteractionUtils_GetNearestUnobstructedFurnitureExitPosition(TESObjectREFR 
     }
   }
   if (!found &&
-      InteractionUtils_GetFurnitureExitTranslation(source, context, action, special, furniture, point)) {
-    point *= source->GetScale();
-    NiMatrix3 rotation;
-    source->GetOrientation(rotation);
-    point = rotation.apply(point);
-    result = point + source->position;
+      InteractionUtils_GetFurnitureExitTranslation(arInteractingRef, arInteractingRace, aInteractingSex, abForPlayer, arInteractionRef, exitTranslation)) {
+    exitTranslation *= arInteractingRef->GetScale();
+    NiMatrix3 myrotation;
+    arInteractingRef->GetOrientation(myrotation);
+    exitTranslation = myrotation.apply(exitTranslation);
+    arPositionOUT = exitTranslation + arInteractingRef->position;
     found = true;
   }
   return found;

@@ -42,7 +42,7 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
 {
 
     {
-      Stream s;
+      Stream stream;
 
       ((uint64_t*)&self->DeviceButtons_uiSize)[0] = 0;
       (&self->f08)[0] = 0x1;
@@ -58,9 +58,9 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
       auto t1 = (void**)self;
       (((((t1)))))[0] = &BSMouseDevice_vftable;
 
-      NiMemStream_ctor_uint64(&s, &MouseMapString, 0x9cu);
-      BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, &s);
-      NiMemStream_dtor(&s);
+      NiMemStream_ctor_uint64(&stream, &MouseMapString, 0x9cu);
+      BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, &stream);
+      NiMemStream_dtor(&stream);
     }
     return (BSMouseDevice*)(self);
 }

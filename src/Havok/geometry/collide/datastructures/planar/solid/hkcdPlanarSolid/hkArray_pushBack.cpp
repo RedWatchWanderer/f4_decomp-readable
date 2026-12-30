@@ -168,11 +168,11 @@ public:
 
     // Appends a copy of t.
     // src: PC_PDB_2019 0x141f341d0
-    void pushBack(const T& t)
+    void pushBack(const T& e)
     {
         if (this->m_size == this->getCapacity())
             hkArrayUtil::_reserveMore(Allocator::get(this), this, sizeof(T));
-        new (reinterpret_cast<hkPlacementNewArg*>(this->m_data + this->m_size)) T(t);
+        new (reinterpret_cast<hkPlacementNewArg*>(this->m_data + this->m_size)) T(e);
         this->m_size++;
     }
 };

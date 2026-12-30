@@ -560,10 +560,10 @@ public:
 
 void TESObject_ClearRequesterHandle(TESObjectLIGH* object, TESObjectREFR* reference);   // the base class's UnClone3D
 
-void TESObjectLIGH::UnClone3D(TESObjectREFR* reference)
+void TESObjectLIGH::UnClone3D(TESObjectREFR* pRequester)
 {
     MemoryContextScope scope(0x64);
-    TESObject_ClearRequesterHandle(this, reference);
+    TESObject_ClearRequesterHandle(this, pRequester);
 }
 }   // namespace ns_TESObjectLIGH_UnClone3D
 

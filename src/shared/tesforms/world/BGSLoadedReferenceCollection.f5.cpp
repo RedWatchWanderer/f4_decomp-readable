@@ -342,11 +342,11 @@ struct FindRefVisitor {
 
 // src: PC_PDB_2019 0x14037abb0
 // Q14: the match flag is an int tested through an unsigned char cast
-BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call(FindRefVisitor& arSelf, void* apUnused, BSPointerHandle<TESObjectREFR>& arhRef)
+BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call(FindRefVisitor& arSelf, void* apUnused, BSPointerHandle<TESObjectREFR>& ahRef)
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arhRef, spRef);
-    TESObjectREFR* pRef = spRef;
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
+    TESObjectREFR* pRef = spref;
     if (pRef) {
         if (!static_cast<bool>((pRef->iFormFlags >> 11) & 1) && !static_cast<bool>((pRef->iFormFlags >> 5) & 1) && !pRef->GetQuestObject()
             && !static_cast<bool>((pRef->iFormFlags >> 25) & 1)) {
@@ -359,7 +359,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
             }
             if (fDistSq < arSelf.pIterator->fRadius * arSelf.pIterator->fRadius) {
                 if (arSelf.rpLastObject != *arSelf.rList.ppFirst) {
-                    arSelf.pIterator->hFoundRef = arhRef;
+                    arSelf.pIterator->hFoundRef = ahRef;
                     arSelf.pIterator->fFoundDistSq = fDistSq;
                     TESForm* pBase = pRef->pObjectReference;
                     if (pBase->cFormType == CONT_ID) {
@@ -382,7 +382,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
                     }
                     if ((unsigned char)bMatch && ((arSelf.ruiFlags & 8) || CheckCanAccess(pRef, arSelf.GetActivator()))) {
                         TBO_InstanceData* pData = pRef->pExtraList->GetInstanceData();
-                        arSelf.pIterator->Results.Add(arhRef, BGSObjectInstance(pRef->pObjectReference, pData), fDistSq);
+                        arSelf.pIterator->Results.Add(ahRef, BGSObjectInstance(pRef->pObjectReference, pData), fDistSq);
                     }
                 }
             }

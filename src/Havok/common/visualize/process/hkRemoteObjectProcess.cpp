@@ -226,10 +226,10 @@ struct Object2
 
 extern unsigned char remoteObject_cmds[];
 
-void* hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* apArg2, Object2* apArg3)
+void* hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* commands, Object2* numCommands)
 {
-    apArg2->m0 = remoteObject_cmds;
-    apArg3->m0 = 1;
+    commands->m0 = remoteObject_cmds;
+    numCommands->m0 = 1;
     return remoteObject_cmds;
 }
 }   // namespace ns_hkRemoteObjectProcess_getConsumableCommands
@@ -324,10 +324,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkRemoteObjectProcess_operator_new(unsigned long long value)
+void hkRemoteObjectProcess_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkRemoteObjectProcess_operator_new
 
@@ -551,7 +551,7 @@ public:
     int indexOf(T* const& value, int startIdx, int endIdx) const;
 };
 
-int hkArrayBase_hkRemoteObjectServerSideListener_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& value, int startIdx, int endIdx)
+int hkArrayBase_hkRemoteObjectServerSideListener_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
 {
     if (endIdx < 0)
         endIdx = object->m_size;
@@ -559,7 +559,7 @@ int hkArrayBase_hkRemoteObjectServerSideListener_indexOf(const hkArrayBase<hkRem
     int index = startIdx;
     for (int i = startIdx; i < endIdx; ++i)
     {
-        if (object->m_data[i] == value)
+        if (object->m_data[i] == t)
             return i;
     }
     return -1;
@@ -619,11 +619,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

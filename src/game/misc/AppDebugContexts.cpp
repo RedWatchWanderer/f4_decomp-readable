@@ -14,11 +14,11 @@ struct ProfilerCategory
     uint32_t unk0c;
 };
 
-ProfilerCategory* DebugContextTracker_GetUserContextInfo(ProfilerCategory* category, uint32_t id)
+ProfilerCategory* DebugContextTracker_GetUserContextInfo(ProfilerCategory* category, uint32_t aeUserContext)
 {
-    category->id = id;
+    category->id = aeUserContext;
 
-    switch (id)
+    switch (aeUserContext)
     {
     case 12:
         category->name = "Artificial Intelligence";

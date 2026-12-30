@@ -2244,7 +2244,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     TESObjectREFR *pChildRef;
     hknpBSWorld *pWorld;
     uint32_t uHashCRC;
-    uint64_t *pEmbeddedNavmesh;
+    uint64_t *spnavmesh;
     uint32_t handleBuf;
 
     if (Workshop_EditItemAABBSet) {
@@ -2277,10 +2277,10 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     float x = difference.m128_f32[0], y = difference.m128_f32[1], z = difference.m128_f32[2];
     if (((y*y + x*x) + z*z > real_3dcccccd) ||
        (fabsf((spref->data).Angle.z - Workshop_EditItemRot_z) > real_3c23d70a)) {
-      WorkshopDeleteArena deleteItems;
-      DeleteArenaCapture inner(deleteItems);
+      WorkshopDeleteArena deleteItemsA;
+      DeleteArenaCapture inner(deleteItemsA);
       ForEachStackedItem3(spref, inner);
-      for (TESObjectREFR *pChildRef : deleteItems) {
+      for (TESObjectREFR *pChildRef : deleteItemsA) {
         if (pChildRef != (TESObjectREFR *)0x0) {
           if (WorkshopStackedItemParentObject_pForm != (BGSKeyword *)0x0) {
             TESObjectREFR_SetLinkedRef(pChildRef, 0, WorkshopStackedItemParentObject_pForm);
@@ -2350,16 +2350,16 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
           obb.Transform = parentXF2;
           obb.MinLocalPos = reinterpret_cast<const TESObjectREFRBoundsVtbl *>((TESObjectREFR *)spref)->GetBoundMin();
           obb.MaxLocalPos = reinterpret_cast<const TESObjectREFRBoundsVtbl *>((TESObjectREFR *)spref)->GetBoundMax();
-          pEmbeddedNavmesh = (uint64_t *)0x0;
+          spnavmesh = (uint64_t *)0x0;
           if ((spref != 0) &&
               (pBaseObj = (spref->data).pObjectReference, pBaseObj != 0) &&
               (pNavmeshable = BGSNavmeshableObject_GetAsNavmeshableObject(pBaseObj), pNavmeshable != 0)) {
-            BGSNavmeshableObject_GetEmbeddedNavmesh(pNavmeshable, (void*)(&pEmbeddedNavmesh));
+            BGSNavmeshableObject_GetEmbeddedNavmesh(pNavmeshable, (void*)(&spnavmesh));
           }
           pRef = spref;
           pDynNavmesh = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
           uNavFlag = Workshop_GetNavmeshLayer(spref);
-          DynamicNavmesh_AddNavmeshForObject(pDynNavmesh, pRef, (void*)(&pEmbeddedNavmesh), &obb, uNavFlag);
+          DynamicNavmesh_AddNavmeshForObject(pDynNavmesh, pRef, (void*)(&spnavmesh), &obb, uNavFlag);
           if (Workshop_WorkshopCanScrapRef(spref, false) || Workshop_WorkshopCanCreateRef(spworkshop, spref)) {
             BSNavmeshMath__OrientedBoundingBox originalObb(obb);
             originalObb.Transform.m_Translate.x = Workshop_EditItemLoc;
@@ -2368,7 +2368,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
             NiMatrix3_FromEulerAnglesZXY(&originalObb.Transform.m_Rotate, Workshop_EditItemRot_z, Workshop_EditItemRot, Workshop_EditItemRot_y);
             DynamicNavmesh_SetPrecutActivation(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh, spref->iFormID, &originalObb, false);
           }
-          uint64_t *navmesh = pEmbeddedNavmesh;
+          uint64_t *navmesh = spnavmesh;
           if (navmesh != (uint64_t *)0x0) {
             pNavMeshRefCount = (int *)(navmesh + 6);
             if (_InterlockedDecrement((long *)(pNavMeshRefCount)) == 0) {

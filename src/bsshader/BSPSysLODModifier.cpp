@@ -34,14 +34,14 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysLODModifier::CopyMembers(Arg1* apArg1)
+void BSPSysLODModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = u30;
-	apArg1->u34 = u34;
-	apArg1->u38 = u38;
+	pkDest->u30 = u30;
+	pkDest->u34 = u34;
+	pkDest->u38 = u38;
 	unsigned int u3c2 = fEndSizeScale;
-	apArg1->u3c = u3c2;
+	pkDest->u3c = u3c2;
 }
 }   // namespace ns_BSPSysLODModifier_CopyMembers
 
@@ -89,13 +89,13 @@ void NiPSysModifier_LoadBinary(BSPSysLODModifier* object, NiStream& stream);  //
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSPSysLODModifier) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them, and sets the word at +0x18 to 1.
-void LoadBinary(BSPSysLODModifier* object, NiStream& stream)
+void LoadBinary(BSPSysLODModifier* object, NiStream& kStream)
 {
-    NiPSysModifier_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->fBeginLODDist);
-    PairLoadBinary(stream, object->fEndLODDist);
-    PairLoadBinary(stream, object->fEndEmitScale);
-    PairLoadBinary(stream, object->fEndSizeScale);
+    NiPSysModifier_LoadBinary(object, kStream);
+    PairLoadBinary(kStream, object->fBeginLODDist);
+    PairLoadBinary(kStream, object->fEndLODDist);
+    PairLoadBinary(kStream, object->fEndEmitScale);
+    PairLoadBinary(kStream, object->fEndSizeScale);
     object->m_uiOrder = 1;
 }
 }   // namespace ns_BSPSysLODModifier_LoadBinary
@@ -162,13 +162,13 @@ void NiPSysModifier_SaveBinary(BSPSysLODModifier* object, NiStream& stream);  //
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSPSysLODModifier) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them.
-void SaveBinary(BSPSysLODModifier* object, NiStream& stream)
+void SaveBinary(BSPSysLODModifier* object, NiStream& kStream)
 {
-    NiPSysModifier_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->fBeginLODDist);
-    PairSaveBinary(stream, object->fEndLODDist);
-    PairSaveBinary(stream, object->fEndEmitScale);
-    PairSaveBinary(stream, object->fEndSizeScale);
+    NiPSysModifier_SaveBinary(object, kStream);
+    PairSaveBinary(kStream, object->fBeginLODDist);
+    PairSaveBinary(kStream, object->fEndLODDist);
+    PairSaveBinary(kStream, object->fEndEmitScale);
+    PairSaveBinary(kStream, object->fEndSizeScale);
 }
 }   // namespace ns_BSPSysLODModifier_SaveBinary
 

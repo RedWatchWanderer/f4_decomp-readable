@@ -14,9 +14,9 @@ extern float BSPrecisionTimer_fFrequencyMSRecip;
 
 void BSPrecisionTimer_Initialize()
 {
-    int64_t frequency;
-    QueryPerformanceFrequency(&frequency);
-    const float ticksPerMillisecond = static_cast<float>(frequency) * 0.001f;
+    int64_t iperformanceCounterFrequency;
+    QueryPerformanceFrequency(&iperformanceCounterFrequency);
+    const float ticksPerMillisecond = static_cast<float>(iperformanceCounterFrequency) * 0.001f;
     const float millisecondsPerTick = 1.0f / ticksPerMillisecond;
     BSPrecisionTimer_fFrequencyMS = ticksPerMillisecond;
     BSPrecisionTimer_fFrequencyMSRecip = millisecondsPerTick;
@@ -30,9 +30,9 @@ extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long
 // src: Windows import (QueryPerformanceCounter); the current performance counter. Name unknown.
 long long BSPrecisionTimer_GetTimer()
 {
-    long long count = 0;
-    QueryPerformanceCounter(&count);
-    return count;
+    long long itimer = 0;
+    QueryPerformanceCounter(&itimer);
+    return itimer;
 }
 }   // namespace ns_BSPrecisionTimer_GetTimer
 

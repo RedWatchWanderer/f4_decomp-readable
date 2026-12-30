@@ -163,11 +163,11 @@ struct Record {
 
 void NiRotKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiTCBRotKey_SaveToStream(NiStream& loader, Record* records, uint32_t count)
+void NiTCBRotKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKeys)
 {
-    for (uint32_t i = 0; i < count; i++)
+    for (uint32_t i = 0; i < uiNumKeys; i++)
     {
-        Record* record = &records[i];
+        Record* record = &pkKeys[i];
         NiRotKey_SaveBinary(&loader, record);
         NiBinaryStream* stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
@@ -290,10 +290,10 @@ void MemoryManager_UpdateInitState(void* heap, int* initState);
 void MemoryManager_Deallocate(void* heap, void* block, int flags);
 
 // Frees a block allocated with a 4-byte header, initialising the heap first if needed.
-void NiTCBRotKey_DeleteArray(void* memory)
+void NiTCBRotKey_DeleteArray(void* pkKeyArray)
 {
-    if (memory) {
-        char* block = static_cast<char*>(memory) - 4;
+    if (pkKeyArray) {
+        char* block = static_cast<char*>(pkKeyArray) - 4;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
@@ -342,9 +342,9 @@ struct Arg1
 
 void NiQuaternion_Squad(unsigned __int64, float, void*, void*, void*, void*);
 
-void NiTCBRotKey_Interpolate(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void NiTCBRotKey_Interpolate(float fTime, Arg1* pKey0, Arg2* pKey1, unsigned __int64 pResult)
 {
-	NiQuaternion_Squad(auiArg3, afArg0, &apArg1->k4, &apArg1->k20, &apArg2->k30, &apArg2->k4);
+	NiQuaternion_Squad(pResult, fTime, &pKey0->k4, &pKey0->k20, &pKey1->k30, &pKey1->k4);
 }
 }   // namespace ns_NiTCBRotKey_Interpolate
 

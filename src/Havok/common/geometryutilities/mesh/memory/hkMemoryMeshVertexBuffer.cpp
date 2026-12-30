@@ -110,13 +110,13 @@ struct LockInput
 
 void hkMemoryMeshVertexBuffer_getLockedVertices(hkMemoryMeshVertexBuffer*, int, int, void*);
 
-int hkMemoryMeshVertexBuffer_lock(hkMemoryMeshVertexBuffer* apArg1, LockInput* apArg2, void* apArg3)
+int hkMemoryMeshVertexBuffer_lock(hkMemoryMeshVertexBuffer* apArg1, LockInput* input, void* lockedVerticesOut)
 {
     if (apArg1->m_locked != 0)
     {
         return 0;
     }
-    hkMemoryMeshVertexBuffer_getLockedVertices(apArg1, apArg2->m0, apArg2->m4, apArg3);
+    hkMemoryMeshVertexBuffer_getLockedVertices(apArg1, input->m0, input->m4, lockedVerticesOut);
     apArg1->m_locked = 1;
     return 1;
 }
@@ -722,14 +722,14 @@ struct hkMemoryMeshVertexBuffer
 extern unsigned char hkMemoryMeshVertexBuffer_vftable[];
 void hkMemoryMeshVertexBuffer_handleEndian(hkMemoryMeshVertexBuffer*, int);
 
-void* hkMemoryMeshVertexBuffer_ctor(hkMemoryMeshVertexBuffer* apArg1, int apArg2)
+void* hkMemoryMeshVertexBuffer_ctor(hkMemoryMeshVertexBuffer* apArg1, int flag)
 {
     apArg1->m0 = hkMemoryMeshVertexBuffer_vftable;
-    if (apArg2 != 0)
+    if (flag != 0)
     {
         if (apArg1->m_isBigEndian != 0)
         {
-            hkMemoryMeshVertexBuffer_handleEndian(apArg1, apArg2);
+            hkMemoryMeshVertexBuffer_handleEndian(apArg1, flag);
         }
     }
     return apArg1;
@@ -869,10 +869,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryMeshVertexBuffer_operator_new(unsigned long long value)
+void hkMemoryMeshVertexBuffer_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_operator_new
 
@@ -1063,9 +1063,9 @@ struct hkMemoryMeshVertexBuffer
 
 void hkVertexFormat_operator_assign(void*, void*);
 
-void hkMemoryMeshVertexBuffer_getVertexFormat(hkMemoryMeshVertexBuffer* apArg1, void* apArg2)
+void hkMemoryMeshVertexBuffer_getVertexFormat(hkMemoryMeshVertexBuffer* apArg1, void* formatOut)
 {
-    hkVertexFormat_operator_assign(apArg2, &apArg1->m10);
+    hkVertexFormat_operator_assign(formatOut, &apArg1->m10);
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_getVertexFormat
 

@@ -163,44 +163,44 @@ extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(h
 // src: PC_PDB_2019 0x14165d250
 hknpExternMeshShapeData *
 hknpExternMeshShape::buildBoundingVolume(const hknpExternMeshShapeGeometry *geometry,
-                                         bool buildSimdTree, float tolerance,
-                                         hkArray<int> *degenerateTriangles) {
-    DynamicTree tree;
+                                         bool optimizeForSpeed, float triangleDegeneracyTolerance,
+                                         hkArray<int> *degenerateTrianglesOut) {
+    DynamicTree dTree;
     const int numTriangles = geometry->getNumTriangles();
-    hkSimdFloat32 epsilon;
-    epsilon.setFromFloat(tolerance);
-    tree.reserveNodes(numTriangles * 2);
+    hkSimdFloat32 tolerance;
+    tolerance.setFromFloat(triangleDegeneracyTolerance);
+    dTree.reserveNodes(numTriangles * 2);
     for (int i = 0; i < numTriangles; ++i) {
         hkVector4f vertices[3];
         geometry->getTriangleVertices(i, vertices);
-        if (hkcdTriangleUtil::isDegenerate(vertices[0], vertices[1], vertices[2], epsilon)) {
-            if (degenerateTriangles)
-                degenerateTriangles->pushBack(i);
+        if (hkcdTriangleUtil::isDegenerate(vertices[0], vertices[1], vertices[2], tolerance)) {
+            if (degenerateTrianglesOut)
+                degenerateTrianglesOut->pushBack(i);
         } else {
             hkAabb bounds;
             bounds.m_min.setMin(vertices[0], vertices[1]);
             bounds.m_max.setMax(vertices[0], vertices[1]);
             bounds.m_min.setMin(bounds.m_min, vertices[2]);
             bounds.m_max.setMax(bounds.m_max, vertices[2]);
-            tree.insert(bounds, i);
+            dTree.insert(bounds, i);
         }
     }
     {
-        hkResult rebuilt = tree.rebuildBranchSAH(tree.m_root, true, 32, 16);
-        if (rebuilt == HK_SUCCESS && tree.m_root) {
+        hkResult rebuilt = dTree.rebuildBranchSAH(dTree.m_root, true, 32, 16);
+        if (rebuilt == HK_SUCCESS && dTree.m_root) {
             DynamicTree compact;
-            tree.copyTo(compact);
-            hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(&compact.m_nodes, tree.m_nodes);
+            dTree.copyTo(compact);
+            hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(&compact.m_nodes, dTree.m_nodes);
             unsigned freeNode = compact.m_firstFree;
-            compact.m_firstFree = tree.m_firstFree;
-            tree.m_firstFree = freeNode;
-            tree.m_root = 1;
+            compact.m_firstFree = dTree.m_firstFree;
+            dTree.m_firstFree = freeNode;
+            dTree.m_root = 1;
         }
     }
     hknpExternMeshShapeData *data = new hknpExternMeshShapeData;
-    data->m_tree.convertFromDynamicTree(tree);
+    data->m_tree.convertFromDynamicTree(dTree);
     data->m_simdTree.clear();
-    if (buildSimdTree || geometry->isMutable())
+    if (optimizeForSpeed || geometry->isMutable())
         data->m_simdTree.buildFromGenericTree(data->m_tree);
     if (geometry->isMutable())
         data->m_buildContext = new hknpExternMeshShapeBuildContext;

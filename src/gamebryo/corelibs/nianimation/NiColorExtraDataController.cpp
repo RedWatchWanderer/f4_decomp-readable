@@ -43,7 +43,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* CreateGuardedProperty(void* self, void* kCloning) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -55,7 +55,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     } else {
         obj = 0;
     }
-    NiExtraDataController_CopyMembers(self, obj, arg);
+    NiExtraDataController_CopyMembers(self, obj, kCloning);
     return obj;
 }
 }   // namespace ns_NiColorExtraDataController_CreateClone
@@ -256,20 +256,20 @@ extern float NiInterpController_INVALID_TIME;
 bool NiTimeController_DontDoUpdate(NiColorExtraDataController* updater, float delta);
 void NiColorExtraData_SetValue_NiColorA(void* listener, NiColorA result);
 
-void NiColorExtraDataController::NiColorExtraDataController_Update(const float* delta)
+void NiColorExtraDataController::NiColorExtraDataController_Update(const float* UpdateData)
 {
     if (IsForced()) {
         time = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(this, *delta)) {
+    } else if (NiTimeController_DontDoUpdate(this, *UpdateData)) {
 
         if (!query || !query->IsReady())
             return;
     }
 
     if (query) {
-        NiColorA result;
-        if (query->Query( time, shape, &result) && listener)
-            NiColorExtraData_SetValue_NiColorA(listener, result);
+        NiColorA kValue;
+        if (query->Query( time, shape, &kValue) && listener)
+            NiColorExtraData_SetValue_NiColorA(listener, kValue);
     }
 }
 }   // namespace ns_NiColorExtraDataController_Update
@@ -278,7 +278,7 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const float* 
 namespace ns_NiColorExtraDataController_CreatePoseInterpolator {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
 struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Retained* retained;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
-Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short index){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(retained->GetValue());return 0;}
+Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(retained->GetValue());return 0;}
 }   // namespace ns_NiColorExtraDataController_CreatePoseInterpolator
 
 // @f4 0x141c3a0a0
@@ -344,14 +344,14 @@ void NiColorInterpolator_SetPoseValue(NiInterpolator* interpolator, NiColorA val
 
 // src: modding community (NiInterpController slot 59, overridden by NiColorExtraDataController) and RTTI. Gives the
 // interpolator (when it is a NiColorInterpolator) the extra data's current color as its pose value.
-void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataController* controller, NiInterpolator* interpolator)
+void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataController* controller, NiInterpolator* pkInterp)
 {
     NiInterpolator* color;
-    if (!interpolator) {
+    if (!pkInterp) {
         color = 0;
     } else {
-        bool kind = IsKindOf(&NiColorInterpolator_ms_RTTI, interpolator);
-        color = kind ? interpolator : 0;
+        bool kind = IsKindOf(&NiColorInterpolator_ms_RTTI, pkInterp);
+        color = kind ? pkInterp : 0;
     }
     NiColorInterpolator_SetPoseValue(color, controller->m_spExtraData->color);
 }
@@ -369,14 +369,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 ColorInterpolator* NiBlendColorInterpolator_ctor_bool(void* memory, bool useDefault, float time, bool initialize);
 
-ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtraDataController* controller, void* target, bool useDefault,
-                                void* context, float time, bool initialize)
+ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
+                                void* bAccumulateAnimations, float fWeightThreshold, bool ucArraySize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
-    return memory ? NiBlendColorInterpolator_ctor_bool(memory, useDefault, time, initialize) : 0;
+    return memory ? NiBlendColorInterpolator_ctor_bool(memory, bManagerControlled, fWeightThreshold, ucArraySize) : 0;
 }
 }   // namespace ns_NiColorExtraDataController_CreateBlendInterpolator
 

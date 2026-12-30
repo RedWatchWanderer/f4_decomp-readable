@@ -196,9 +196,9 @@ inline PerkDisplayEventSource* GetPerkDisplayEventSource()
     return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 }
 
-HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, MenuContext* context, MovieView* movie)
+HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, MenuContext* arFlashObject, MovieView* apMemberName)
 {
-    HUDComponentBase_ctor(menu, context, movie, nsHUDModes_QPerkVaultBoyModesA());
+    HUDComponentBase_ctor(menu, arFlashObject, apMemberName, nsHUDModes_QPerkVaultBoyModesA());
     menu->dispatch = HUDPerkVaultBoy_vftable_BSGFxDisplayObject;
     menu->eventSinkDispatch = HUDPerkVaultBoy_vftable_BSTEventSink;
     ShowingPerkVaultBoyEvent* showingEvent = &menu->showingEvent;
@@ -222,9 +222,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDPerkVaultBoy_lambda_bf099880_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HUDPerkVaultBoy_lambda_bf099880_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -236,9 +236,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDPerkVaultBoy_lambda_6f57ac2b_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDPerkVaultBoy_lambda_6f57ac2b_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -251,10 +251,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDPerkVaultBoy_lambda_70e9ece3_operator_call(void* context, ManagedObject* const& object)
+bool HUDPerkVaultBoy_lambda_70e9ece3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -271,10 +271,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDPerkVaultBoy_lambda_70e9ece3_helper_func_cdecl(ManagedObject* const& object)
+bool HUDPerkVaultBoy_lambda_70e9ece3_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -290,9 +290,9 @@ namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDPerkVaultBoy_lambda_bb76c8ec_operator_call(void*, void** handle)
+bool HUDPerkVaultBoy_lambda_bb76c8ec_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_operator_call
@@ -303,8 +303,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDPerkVaultBoy_lambda_bb76c8ec_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDPerkVaultBoy_lambda_bb76c8ec_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_helper_func_cdecl
@@ -319,13 +319,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDPerkVaultBoy(PointerArray* array, void* value)
+uint32_t BSTArray_Add_HUDPerkVaultBoy(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_HUDPerkVaultBoy
@@ -337,10 +337,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -356,11 +356,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -375,10 +375,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -394,11 +394,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -413,10 +413,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -432,11 +432,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -451,10 +451,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ShowingPerkVaultBoyState_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ShowingPerkVaultBoyState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -470,11 +470,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ShowingPerkVaultBoyState(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ShowingPerkVaultBoyState(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -488,11 +488,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
@@ -516,11 +516,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPer
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 void* BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent
@@ -531,11 +531,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Showin
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
 void* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingPerkVaultBoyState(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingPerkVaultBoyState(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingPerkVaultBoyState
@@ -546,11 +546,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
@@ -561,11 +561,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 void* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState
@@ -576,11 +576,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPer
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 void* BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent
@@ -591,11 +591,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Showin
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
 void* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_ShowingPerkVaultBoyState(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ShowingPerkVaultBoyState(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingPerkVaultBoyState
@@ -612,18 +612,18 @@ void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aAr
         uint32_t value2;
         uint64_t value3;
     };
-    LocalHelperState1 localState1;
-    localState1.value3 = aArg0;
-    localState1.value1 = 0;
-    localState1.value2 = 6;
-    BSGFxObject_Invoke_uint(self, apMemberName, 0, reinterpret_cast<uintptr_t>(&localState1), 1);
-    const uint32_t value22 = localState1.value2;
+    LocalHelperState1 pargsA;
+    pargsA.value3 = aArg0;
+    pargsA.value1 = 0;
+    pargsA.value2 = 6;
+    BSGFxObject_Invoke_uint(self, apMemberName, 0, reinterpret_cast<uintptr_t>(&pargsA), 1);
+    const uint32_t value22 = pargsA.value2;
     if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
         return;
     }
-    const uint64_t value32 = localState1.value3;
-    const uint64_t value12 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), value32);
+    const uint64_t value32 = pargsA.value3;
+    const uint64_t value12 = pargsA.value1;
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&pargsA), value32);
     return;
 }
 }   // namespace ns_BSGFxObject_InvokeT_char
@@ -643,11 +643,11 @@ struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventEqualFuncto
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray& array, BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent*& key, BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent*& arValue, BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -665,11 +665,11 @@ struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray : 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray& array, BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray& arArray, BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -692,11 +692,11 @@ struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray& array, BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState*& key, BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStateEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray& arArray, BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState*& arValue, BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -714,11 +714,11 @@ struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray : BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray& array, BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray& arArray, BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -741,11 +741,11 @@ struct BSTEventSinkHUDPerkVaultBoySwfDisplayEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray& array, BSTEventSinkHUDPerkVaultBoySwfDisplayEvent*& key, BSTEventSinkHUDPerkVaultBoySwfDisplayEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray& arArray, BSTEventSinkHUDPerkVaultBoySwfDisplayEvent*& arValue, BSTEventSinkHUDPerkVaultBoySwfDisplayEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHUDPerkVaultBoySwfDisplayEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHUDPerkVaultBoySwfDisplayEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -764,15 +764,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_HUDPerkVaultBoySwfDisplayEvent(PointerArray* self, void* const* candidate)
+bool IsInArray_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -796,11 +796,11 @@ struct BSTEventSinkShowingPerkVaultBoyStateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkShowingPerkVaultBoyStatePtrArray& array, BSTEventSinkShowingPerkVaultBoyState*& key, BSTEventSinkShowingPerkVaultBoyStateEqualFunctor& equal)
+bool IsInArray(BSTEventSinkShowingPerkVaultBoyStatePtrArray& arArray, BSTEventSinkShowingPerkVaultBoyState*& arValue, BSTEventSinkShowingPerkVaultBoyStateEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkShowingPerkVaultBoyState**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkShowingPerkVaultBoyState**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -818,11 +818,11 @@ struct BSTEventSinkShowingPerkVaultBoyStatePtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkShowingPerkVaultBoyStatePtrArray& array, BSTEventSinkShowingPerkVaultBoyState*& key)
+bool IsInArray(BSTEventSinkShowingPerkVaultBoyStatePtrArray& arArray, BSTEventSinkShowingPerkVaultBoyState*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkShowingPerkVaultBoyState**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkShowingPerkVaultBoyState**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -848,11 +848,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(Pool* pool
 void BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_HUDPerkVaultBoy(Item* item)
+void BSTGlobalEvent_Notify_HUDPerkVaultBoy(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent->part, item);
+    BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoy
 
@@ -876,7 +876,7 @@ Manager* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(void* storage,
 void BSTEventSource_ShowingPerkVaultBoyState_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_ShowingPerkVaultBoyState(void* item)
+void BSTGlobalEvent_Notify_ShowingPerkVaultBoyState(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
     if (manager == NULL)
@@ -884,7 +884,7 @@ void BSTGlobalEvent_Notify_ShowingPerkVaultBoyState(void* item)
         manager = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = manager;
     }
-    BSTEventSource_ShowingPerkVaultBoyState_Notify(manager->items, item);
+    BSTEventSource_ShowingPerkVaultBoyState_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowingPerkVaultBoyState
 
@@ -1157,15 +1157,15 @@ struct Cls {
     uint8_t flag18;
 };
 
-extern "C" Cls* BSTOptional_HUDPerkVaultBoyData_ctor(Cls* self, Cls* src)
+extern "C" Cls* BSTOptional_HUDPerkVaultBoyData_ctor(Cls* self, Cls* arRHS)
 {
     self->flag18 = 0;
-    if (src->flag18 != 0) {
+    if (arRHS->flag18 != 0) {
         BSFixedString_ctor_2(self);
-        self->unk08 = src->unk08;
-        self->unk10 = src->unk10;
-        self->unk11 = src->unk11;
-        self->unk12 = src->unk12;
+        self->unk08 = arRHS->unk08;
+        self->unk10 = arRHS->unk10;
+        self->unk11 = arRHS->unk11;
+        self->unk12 = arRHS->unk12;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         self->flag18 = 1;
     }
@@ -1812,11 +1812,11 @@ void BSFixedString_dtor(AssignedOptional18* optional);  // destroys the value
 
 // src: reasoned name (one instance of an optional assignment template, written out). Takes the other's value when it
 // has one; otherwise destroys ours and marks the optional empty. Returns it.
-AssignedOptional18* BSTOptional_HUDPerkVaultBoyData_operator_assign(AssignedOptional18* optional, const AssignedOptional18* other)
+AssignedOptional18* BSTOptional_HUDPerkVaultBoyData_operator_assign(AssignedOptional18* optional, const AssignedOptional18* arRHS)
 {
-    if (other != optional) {
-        if (other->present) {
-            BSTOptional_HUDPerkVaultBoyData_SetValue(optional, other);
+    if (arRHS != optional) {
+        if (arRHS->present) {
+            BSTOptional_HUDPerkVaultBoyData_SetValue(optional, arRHS);
         } else if (optional->present) {
             BSFixedString_dtor(optional);
             optional->present = false;
@@ -2137,14 +2137,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2160,14 +2160,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ShowingPerkVaultBoyState(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ShowingPerkVaultBoyState(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2183,14 +2183,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2206,14 +2206,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ShowingPerkVaultBoyState_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_ShowingPerkVaultBoyState_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2392,10 +2392,10 @@ struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray : 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2413,10 +2413,10 @@ struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray : BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2434,10 +2434,10 @@ struct BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2455,10 +2455,10 @@ struct BSTEventSinkShowingPerkVaultBoyStatePtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkShowingPerkVaultBoyStatePtrArray::Clear(bool freeMemory)
+void BSTEventSinkShowingPerkVaultBoyStatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2773,9 +2773,9 @@ struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray : 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
@@ -2789,9 +2789,9 @@ struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray : BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
@@ -2805,9 +2805,9 @@ struct BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHUDPerkVaultBoySwfDisplayEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDPerkVaultBoySwfDisplayEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
@@ -2821,9 +2821,9 @@ struct BSTEventSinkShowingPerkVaultBoyStatePtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkShowingPerkVaultBoyStatePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkShowingPerkVaultBoyStatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkShowingPerkVaultBoyState*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkShowingPerkVaultBoyState*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingPerkVaultBoyState
 
@@ -2937,7 +2937,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const UnknownEvent* event)
+void Unknown::BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2951,7 +2951,7 @@ void Unknown::BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const Unknown
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3079,7 +3079,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3093,7 +3093,7 @@ void Unknown::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3159,13 +3159,13 @@ void BSFixedString_dtor(void* string) throw();  // BSFixedString's destructor (r
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, takes the value sent (or forgets the held one when the event has none) and marks
 // it changed.
-void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived(StringValueSinkFields* sink, const OptionalStringValue18* event)
+void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived(StringValueSinkFields* sink, const OptionalStringValue18* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
     OptionalStringValue18* held = &sink->value;
-    if (event != held) {
-        if (event->present) {
-            BSTOptional_HUDPerkVaultBoyData_SetValue(held, event);
+    if (arRHS != held) {
+        if (arRHS->present) {
+            BSTOptional_HUDPerkVaultBoyData_SetValue(held, arRHS);
         } else if (held->present) {
             BSFixedString_dtor(held->value);
             held->present = false;
@@ -3245,10 +3245,10 @@ public:
 // src: RTTI (slot 1 of BSTValueEventSource<ShowingPerkVaultBoyState>'s vtable, its ProcessEvent for value requests, written out as a
 // free function). Under the lock, sends the current value (or "none") straight to the sink that asked; returns
 // 0 (continue).
-uint32_t BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent(BSTValueEventSource<ShowingPerkVaultBoyState>* source, const BSTValueRequestEvent<ShowingPerkVaultBoyState>* request)
+uint32_t BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent(BSTValueEventSource<ShowingPerkVaultBoyState>* source, const BSTValueRequestEvent<ShowingPerkVaultBoyState>* arEvent)
 {
     BSAutoSpinLock locker(&source->lock);
-    ValueEventReceiver<ShowingPerkVaultBoyState>* requester = static_cast<ValueEventReceiver<ShowingPerkVaultBoyState>*>(request->requester);
+    ValueEventReceiver<ShowingPerkVaultBoyState>* requester = static_cast<ValueEventReceiver<ShowingPerkVaultBoyState>*>(arEvent->requester);
     if (source->value.present) {
         ValueEventReceiver<ShowingPerkVaultBoyState>::Send(requester, BSTValueEvent<ShowingPerkVaultBoyState>(source->value.value), 0);
     } else {
@@ -3308,10 +3308,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDispla
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = nullptr;
@@ -3367,10 +3367,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = nullptr;
@@ -3427,10 +3427,10 @@ extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent >* BSTSingleto
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = nullptr;
@@ -3487,10 +3487,10 @@ extern BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState >* BSTSingletonSDMBa
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = nullptr;
@@ -3537,15 +3537,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3553,14 +3553,14 @@ void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3568,11 +3568,11 @@ void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -3627,15 +3627,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3643,14 +3643,14 @@ void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3658,11 +3658,11 @@ void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -3696,35 +3696,35 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(voi
 
 // @f4 0x140a7a600
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState {
-void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
 // @f4 0x140a7a660
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
-void BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
@@ -3768,16 +3768,16 @@ struct Optional_SetValue_s0_88_110_111_112 {
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_112* optional, const HUDPerkVaultBoyData* value)
+void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_112* optional, const HUDPerkVaultBoyData* arValue)
 {
     if (optional->present) {
-        BSFixedString_operator_assign(&optional->value.SwfName, &value->SwfName);
-        optional->value.pSoundForm = value->pSoundForm;
-        optional->value.VATSCritAppliedAnim = value->VATSCritAppliedAnim;
-        optional->value.VATSCritFilledAnim = value->VATSCritFilledAnim;
-        optional->value.DialogueSpeechChallengeAnim = value->DialogueSpeechChallengeAnim;
+        BSFixedString_operator_assign(&optional->value.SwfName, &arValue->SwfName);
+        optional->value.pSoundForm = arValue->pSoundForm;
+        optional->value.VATSCritAppliedAnim = arValue->VATSCritAppliedAnim;
+        optional->value.VATSCritFilledAnim = arValue->VATSCritFilledAnim;
+        optional->value.DialogueSpeechChallengeAnim = arValue->DialogueSpeechChallengeAnim;
     } else {
-        ConstructCopy(&optional->value, value);
+        ConstructCopy(&optional->value, arValue);
         optional->present = true;
     }
 }
@@ -3823,13 +3823,13 @@ void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(ValueSourceFiel
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_ShowingPerkVaultBoyState_SetValue(ValueSourceFields1* source, const uint8_t* value)
+void BSTValueEventSource_ShowingPerkVaultBoyState_SetValue(ValueSourceFields1* source, const uint8_t* arValue)
 {
     BSAutoSpinLock locker(&source->lock);
     if (source->present) {
-        source->value = *value;
+        source->value = *arValue;
     } else {
-        source->value = *value;
+        source->value = *arValue;
         source->present = true;
     }
     BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(source);
@@ -3917,25 +3917,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -4025,25 +4025,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

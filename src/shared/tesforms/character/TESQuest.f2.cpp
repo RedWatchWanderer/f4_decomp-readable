@@ -71,20 +71,20 @@ int CompareReferenceDistances(const ReferenceComparisonContext& context,
     const ReferenceComparisonEntry& first, const ReferenceComparisonEntry& second)
 {
     ReferenceHandle firstHandle = first.referenceHandle;
-    NiPointer<TESObjectREFR> firstReference;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(firstHandle, firstReference);
+    NiPointer<TESObjectREFR> spref1;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(firstHandle, spref1);
 
     const float unavailable = real_7f7fffff;
-    float firstDistance = firstReference.pointer
-        ? TESObjectREFR_GetDistanceFromReference(firstReference.pointer, context.origin, false, false)
+    float firstDistance = spref1.pointer
+        ? TESObjectREFR_GetDistanceFromReference(spref1.pointer, context.origin, false, false)
         : unavailable;
 
     ReferenceHandle secondHandle = second.referenceHandle;
-    NiPointer<TESObjectREFR> secondReference;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(secondHandle, secondReference);
+    NiPointer<TESObjectREFR> spref2;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(secondHandle, spref2);
 
-    float secondDistance = secondReference.pointer
-        ? TESObjectREFR_GetDistanceFromReference(secondReference.pointer, context.origin, false, false)
+    float secondDistance = spref2.pointer
+        ? TESObjectREFR_GetDistanceFromReference(spref2.pointer, context.origin, false, false)
         : unavailable;
 
     int result = 0;
@@ -98,7 +98,7 @@ int CompareReferenceDistances(const ReferenceComparisonContext& context,
         }
     }
 
-    secondReference.Release();
-    firstReference.Release();
+    spref2.Release();
+    spref1.Release();
     return result;
 }

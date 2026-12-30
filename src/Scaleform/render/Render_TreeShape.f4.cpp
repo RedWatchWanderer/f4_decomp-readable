@@ -373,14 +373,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x1421e0810
-TreeCacheNode* TreeCacheShapeLayer::Create(TreeCacheNode* parent, ShapeMeshProvider* provider, unsigned layer,
-                                          unsigned flags, TreeShape* shape, float morphRatio)
+TreeCacheNode* TreeCacheShapeLayer::Create(TreeCacheNode* pparent, ShapeMeshProvider* provider, unsigned drawLayer,
+                                          unsigned flags, TreeShape* shapeNode, float morphRatio)
 {
-    Ptr<Image> image;
-    SortKey key = CreateSortKey(parent, provider, layer, flags, &image, morphRatio);
-    TreeCacheShapeLayer* cache = new (parent, 0x47) TreeCacheShapeLayer(shape, key, layer, parent->GetRenderer(), flags);
+    Ptr<Image> gradient;
+    SortKey key = CreateSortKey(pparent, provider, drawLayer, flags, &gradient, morphRatio);
+    TreeCacheShapeLayer* cache = new (pparent, 0x47) TreeCacheShapeLayer(shapeNode, key, drawLayer, pparent->GetRenderer(), flags);
     if (cache)
-        cache->pImage = image;
+        cache->pImage = gradient;
     return cache;
 }
 }
@@ -515,8 +515,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x1421e0960
-SortKey TreeCacheShapeLayer::CreateSortKey(TreeCacheNode* parent, ShapeMeshProvider* provider,
-                                           unsigned layer, unsigned flags, Ptr<Image>* gradientImage,
+SortKey TreeCacheShapeLayer::CreateSortKey(TreeCacheNode* refNode, ShapeMeshProvider* provider,
+                                           unsigned drawLayer, unsigned flags, Ptr<Image>* gradientImage,
                                            float morphRatio)
 {
     enum { MeshGen_EdgeAA = 1, MeshGen_Mask = 2, MeshGen_Scale9 = 8 };
@@ -529,21 +529,21 @@ SortKey TreeCacheShapeLayer::CreateSortKey(TreeCacheNode* parent, ShapeMeshProvi
     if (flags & CF_PartOfScale9)
         meshFlags |= MeshGen_Scale9;
 
-    const TreeCacheNode* node = parent;
+    const TreeCacheNode* node = refNode;
     bool has3D = (flags & CF_3D) != 0;
     do {
         has3D |= node->Is3D();
         node = node->GetParent();
     } while (node && !has3D);
 
-    if (provider->GetFillCount(layer, meshFlags) > 1)
+    if (provider->GetFillCount(drawLayer, meshFlags) > 1)
         return SortKey(provider, has3D);
 
-    TextureManager* textures = parent->GetHAL()->GetTextureManager();
-    PrimitiveFillManager& manager = parent->GetPrimitiveFillManager();
-    FillData data(Fill_VColor);
-    provider->GetFillData(&data, layer, 0, meshFlags);
-    Ptr<PrimitiveFill> fill(manager.CreateFill(data, gradientImage, textures, morphRatio),
+    TextureManager* textures = refNode->GetHAL()->GetTextureManager();
+    PrimitiveFillManager& manager = refNode->GetPrimitiveFillManager();
+    FillData fillData(Fill_VColor);
+    provider->GetFillData(&fillData, drawLayer, 0, meshFlags);
+    Ptr<PrimitiveFill> fill(manager.CreateFill(fillData, gradientImage, textures, morphRatio),
                             Ptr<PrimitiveFill>::Pick);
     return SortKey(fill.GetPtr(), has3D);
 }

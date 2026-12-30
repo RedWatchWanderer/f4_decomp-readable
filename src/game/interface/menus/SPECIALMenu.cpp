@@ -24,10 +24,10 @@ namespace ns_SPECIALMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SPECIALMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SPECIALMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SPECIALMenu_lambda_3917b636_operator_call
@@ -39,10 +39,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SPECIALMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool SPECIALMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -60,9 +60,9 @@ Owner* SPECIALMenuEvent_QSource(Object* object);
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SPECIALMenuEvent_RegisterSink(Object* object)
+void SPECIALMenuEvent_RegisterSink(Object* apSink)
 {
-    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(SPECIALMenuEvent_QSource(object), object);
+    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(SPECIALMenuEvent_QSource(apSink), apSink);
 }
 }   // namespace ns_SPECIALMenuEvent_RegisterSink
 
@@ -182,21 +182,21 @@ extern "C" const BSFixedString* UserEvents_QCancel();
 extern "C" bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* movieRoot, Value* result, const char* name, const Value* args, uint64_t count, bool isDisplay);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, Value* value, void* data);
 
-bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& button)
+bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& arEventName)
 {
     bool handled = true;
-    Value value;
-    value.object = 0;
-    value.type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, str_editingName, &value, (menu->MenuObj_Type & 0x8F) == 0xA);
+    Value editingName;
+    editingName.object = 0;
+    editingName.type = 0;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, str_editingName, &editingName, (menu->MenuObj_Type & 0x8F) == 0xA);
 
     if (!(UserEvents_QYButton_local_static_guard & 1)) {
         UserEvents_QYButton_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QYButton_YButtonStr, str_YButton);
         atexit_atonexit(&atexit_UserEvents_QYButton_YButtonStr);
     }
-    if (button.pData == UserEvents_QYButton_YButtonStr.pData) {
-        if (!value.data.boolean)
+    if (arEventName.pData == UserEvents_QYButton_YButtonStr.pData) {
+        if (!editingName.data.boolean)
             SPECIALMenu_ConfirmReset(menu);
     } else {
         if (!(UserEvents_QXButton_local_static_guard & 1)) {
@@ -204,22 +204,22 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& bu
             BSFixedString_ctor_char(&UserEvents_QXButton_XButtonStr, str_XButton);
             atexit_atonexit(&atexit_UserEvents_QXButton_XButtonStr);
         }
-        if (button.pData == UserEvents_QXButton_XButtonStr.pData) {
-            if (!value.data.boolean)
+        if (arEventName.pData == UserEvents_QXButton_XButtonStr.pData) {
+            if (!editingName.data.boolean)
                 SPECIALMenu_TryAccept(menu);
-        } else if (button.pData == UserEvents_QAccept()->pData) {
-            if (!value.data.boolean)
+        } else if (arEventName.pData == UserEvents_QAccept()->pData) {
+            if (!editingName.data.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, str_IncrementPoints, 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
-        } else if (button.pData == UserEvents_QCancel()->pData) {
-            if (!value.data.boolean)
+        } else if (arEventName.pData == UserEvents_QCancel()->pData) {
+            if (!editingName.data.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "DecrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else {
             handled = false;
         }
     }
 
-    if ((uint8_t)(value.type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.object, &value, value.data.pointer);
+    if ((uint8_t)(editingName.type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(editingName.object, &editingName, editingName.data.pointer);
 
     return handled;
 }
@@ -658,15 +658,15 @@ Object* Actor_GetNPC(void*);
 void BGSLocalizedString_SetString(void*, void*);
 void* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(void*, Event*);
-void SPECIALMenu_SetPlayerName(void*, void* value)
+void SPECIALMenu_SetPlayerName(void*, void* astrNewName)
 {
     Object* object = Actor_GetNPC(pPlayer_2);
     int saved = etMemContextS;
     etMemContextS = 0x62;
-    BGSLocalizedString_SetString(&object->component, value);
+    BGSLocalizedString_SetString(&object->component, astrNewName);
     etMemContextS = saved;
     Actor_GetNPC(pPlayer_2)->Update(0x20);
-    Event event = { value, false };
+    Event event = { astrNewName, false };
     BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(SPECIALMenuEvent_QSource(), &event);
 }
 }   // namespace ns_SPECIALMenu_SetPlayerName
@@ -685,11 +685,11 @@ public:
 };
 
 // Called by the virtual keyboard when the name entry ends; no text means that nothing was entered.
-void SPECIALMenu_VirtualKeyboardDone(SPECIALMenu* menu, const char* enteredName)
+void SPECIALMenu_VirtualKeyboardDone(SPECIALMenu* apData, const char* apEnteredText)
 {
-    menu->nameEntryDone = true;
-    if (enteredName)
-        menu->SetPlayerName(enteredName);
+    apData->nameEntryDone = true;
+    if (apEnteredText)
+        apData->SetPlayerName(apEnteredText);
 }
 }   // namespace ns_SPECIALMenu_VirtualKeyboardDone
 
@@ -699,10 +699,10 @@ namespace ns_SPECIALMenu_VirtualKeyboardUserCancelled {
 
 void SPECIALMenu_OnVirtualKeyboardCancel(void* apThis);
 
-void SPECIALMenu_VirtualKeyboardUserCancelled(void* apThis)
+void SPECIALMenu_VirtualKeyboardUserCancelled(void* apData)
 {
-	if (apThis)
-		SPECIALMenu_OnVirtualKeyboardCancel(apThis);
+	if (apData)
+		SPECIALMenu_OnVirtualKeyboardCancel(apData);
 }
 }   // namespace ns_SPECIALMenu_VirtualKeyboardUserCancelled
 
@@ -855,62 +855,62 @@ ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
 
 void SPECIALMenu::UpdateMenu() {
     if (entries.Type() != MovieValue::Array) return;
-    MovieValue entry, value;
-    entries.At(0, entry);
+    MovieValue listObj, tempVal;
+    entries.At(0, listObj);
     FullName& name = Actor_GetNPC(pPlayer_2)->name;
-    value.AssignString(name.methods->getName(&name));
-    entry.Set("text", value);
-    entries.At(1, entry);
+    tempVal.AssignString(name.methods->getName(&name));
+    listObj.Set("text", tempVal);
+    entries.At(1, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->strength;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    entries.At(2, entry);
+    listObj.Set("value", tempVal);
+    entries.At(2, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->perception;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    entries.At(3, entry);
+    listObj.Set("value", tempVal);
+    entries.At(3, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->endurance;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    entries.At(4, entry);
+    listObj.Set("value", tempVal);
+    entries.At(4, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->charisma;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    entries.At(5, entry);
+    listObj.Set("value", tempVal);
+    entries.At(5, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->intelligence;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    entries.At(6, entry);
+    listObj.Set("value", tempVal);
+    entries.At(6, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->agility;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    entries.At(7, entry);
+    listObj.Set("value", tempVal);
+    entries.At(7, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->luck;
-        value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
-    entry.Set("value", value);
-    value.Clear();
-    entry.Clear();
+    listObj.Set("value", tempVal);
+    tempVal.Clear();
+    listObj.Clear();
 }
 }   // namespace ns_SPECIALMenu_UpdateMenu
 
@@ -1022,10 +1022,10 @@ namespace ns_SPECIALMenu_lambda_eda7781f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool SPECIALMenu_lambda_eda7781f_operator_call(unsigned int* apValue, void** appObject)
+bool SPECIALMenu_lambda_eda7781f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SPECIALMenu_lambda_eda7781f_operator_call
@@ -1035,10 +1035,10 @@ namespace ns_SPECIALMenu_lambda_ab9564da_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SPECIALMenu_lambda_ab9564da_operator_call(unsigned int* apValue, void** appObject)
+bool SPECIALMenu_lambda_ab9564da_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SPECIALMenu_lambda_ab9564da_operator_call
@@ -1049,9 +1049,9 @@ namespace ns_SPECIALMenu_lambda_3d52713a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SPECIALMenu_lambda_3d52713a_operator_call(void*, void** handle)
+bool SPECIALMenu_lambda_3d52713a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SPECIALMenu_lambda_3d52713a_operator_call
@@ -1077,10 +1077,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SPECIALMenu_lambda_6cad098c_operator_call(void* context, ManagedObject* const& object)
+bool SPECIALMenu_lambda_6cad098c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1097,10 +1097,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SPECIALMenu_lambda_6cad098c_helper_func_cdecl(ManagedObject* const& object)
+bool SPECIALMenu_lambda_6cad098c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1134,11 +1134,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1161,11 +1161,11 @@ struct BSTEventSinkSPECIALMenuEvent_NameChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& array, BSTEventSinkSPECIALMenuEvent_NameChangedEvent*& key, BSTEventSinkSPECIALMenuEvent_NameChangedEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& arArray, BSTEventSinkSPECIALMenuEvent_NameChangedEvent*& arValue, BSTEventSinkSPECIALMenuEvent_NameChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkSPECIALMenuEvent_NameChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkSPECIALMenuEvent_NameChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1183,11 +1183,11 @@ struct BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray : BSTArrayHeapAlloc
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& array, BSTEventSinkSPECIALMenuEvent_NameChangedEvent*& key)
+bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& arArray, BSTEventSinkSPECIALMenuEvent_NameChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkSPECIALMenuEvent_NameChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkSPECIALMenuEvent_NameChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1208,25 +1208,25 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_14(Object** slot, char* source, void* argument)
+void BSGFxObject_make_unique_ptr_char_14(Object** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     Object* created;
     if (memory) {
-        if (source)
-            source += 8;
-        created = BSGFxShaderFXTarget_ctor_Value_char(memory, source, argument);
+        if (arParam1)
+            arParam1 += 8;
+        created = BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2);
     } else {
         created = 0;
     }
-    void* self = &slot;
-    if (slot != self) {
-        if (created != *slot) {
-            if (*slot)
-                (*slot)->Destroy(1);
-            *slot = created;
+    void* self = &arPointer;
+    if (arPointer != self) {
+        if (created != *arPointer) {
+            if (*arPointer)
+                (*arPointer)->Destroy(1);
+            *arPointer = created;
         }
     } else if (created) {
         created->Destroy(1);
@@ -1306,11 +1306,11 @@ Menu* TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_CreateMenu(Argument* argument
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the SPECIALMenu creator with the UI, creating the UI on first use.  src: STRING "SPECIALMenu"
-Registration* TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SPECIALMenu", TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SPECIALMenu", TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_ctor
@@ -1418,9 +1418,9 @@ static void Invoke(GFxValue* value, const char* name)
                   value->IsDisplayObject());
 }
 
-void nsSPECIALMenu_ConfirmResetPointsCallback_operator_call(ConfirmResetPointsCallback* callback, bool button)
+void nsSPECIALMenu_ConfirmResetPointsCallback_operator_call(ConfirmResetPointsCallback* callback, bool acButtonPressed)
 {
-    if (!button)
+    if (!acButtonPressed)
         Invoke(callback->root, "ResetPoints");
     else
         Invoke(callback->root, "CancelReset");
@@ -1494,14 +1494,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_SPECIALMenuEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_SPECIALMenuEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1536,10 +1536,10 @@ struct BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray : BSTArrayHeapAlloc
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1563,9 +1563,9 @@ struct BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray : BSTArrayHeapAlloc
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkSPECIALMenuEvent_NameChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSPECIALMenuEvent_NameChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_SPECIALMenuEvent
 
@@ -1679,7 +1679,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1693,7 +1693,7 @@ void Unknown::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const Unkn
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1813,16 +1813,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -1841,18 +1841,18 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(RegistrationL
 
 // @f4 0x140bbb710
 namespace ns_BSTArray_RemoveFast_SPECIALMenuEvent {
-void BSTArray_RemoveFast_SPECIALMenuEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_SPECIALMenuEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_SPECIALMenuEvent
 
@@ -1878,9 +1878,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_SPECIALMenuEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -1889,7 +1889,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1899,14 +1899,14 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1918,7 +1918,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

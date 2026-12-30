@@ -49,14 +49,14 @@ struct ObjectStream;
 void NiLight_CopyMembers(ObjectStream* stream, NiAmbientLight* object, void* arg) throw();
 
 // Creates a NiAmbientLight with the thread context set to 0x3b and loads it from the stream.
-NiAmbientLight* NiAmbientLight_CreateClone(ObjectStream* stream, void* arg)
+NiAmbientLight* NiAmbientLight_CreateClone(ObjectStream* stream, void* kCloning)
 {
     ContextScope scope(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiAmbientLight), 0x10, true);
     NiAmbientLight* object = memory ? new (memory) NiAmbientLight() : nullptr;
-    NiLight_CopyMembers(stream, object, arg);
+    NiLight_CopyMembers(stream, object, kCloning);
     return object;
 }
 }   // namespace ns_NiAmbientLight_CreateClone

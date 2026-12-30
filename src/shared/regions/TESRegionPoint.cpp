@@ -24,9 +24,9 @@ Record* ClearRecordFields(Record* record)
 // @f4 0x140296790
 namespace ns_TESRegionPoint_ctor_2 {
 // src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
+uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
+    dest[0] = aRP[0];
+    dest[1] = aRP[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_ctor_2
@@ -41,9 +41,9 @@ struct Object
 };
 
 // Assignment.
-Object& Object::TESRegionPoint_ctor_NiPoint2(const Object& other)
+Object& Object::TESRegionPoint_ctor_NiPoint2(const Object& aNP2)
 {
-    value = other.value;
+    value = aNP2.value;
     return *this;
 }
 }   // namespace ns_TESRegionPoint_ctor_NiPoint2
@@ -51,9 +51,9 @@ Object& Object::TESRegionPoint_ctor_NiPoint2(const Object& other)
 // @f4 0x1402967c0
 namespace ns_TESRegionPoint_ctor_NiPoint3 {
 // src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
+uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
+    dest[0] = aNP3[0];
+    dest[1] = aNP3[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_ctor_NiPoint3
@@ -90,9 +90,9 @@ S* TESRegionPoint_GetAsNiPoint3(const S* src, S* dst)
 // @f4 0x140296820
 namespace ns_TESRegionPoint_operator_assign {
 // src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
+uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
+    dest[0] = aRP[0];
+    dest[1] = aRP[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_operator_assign
@@ -107,9 +107,9 @@ struct Object
 };
 
 // Assignment.
-Object& Object::TESRegionPoint_operator_assign(const Object& other)
+Object& Object::TESRegionPoint_operator_assign(const Object& aNP2)
 {
-    value = other.value;
+    value = aNP2.value;
     return *this;
 }
 }   // namespace ns_TESRegionPoint_operator_assign_NiPoint2
@@ -131,9 +131,9 @@ struct V2 {
     float y;
 };
 
-bool TESRegionPoint_operator_eq(V2* a, V2* b)
+bool TESRegionPoint_operator_eq(V2* a, V2* aRP)
 {
-    float bx = b->x;
+    float bx = aRP->x;
     float ax = a->x;
     bool xok;
     if (ax > bx)
@@ -141,7 +141,7 @@ bool TESRegionPoint_operator_eq(V2* a, V2* b)
     else
         xok = !((bx - ax) >= real_3a83126f);
     if (xok) {
-        float by = b->y;
+        float by = aRP->y;
         float ay = a->y;
         bool yok;
         if (ay > by)
@@ -164,10 +164,10 @@ struct V2 {
     float y;
 };
 
-bool TESRegionPoint_operator_eq_NiPoint2(V2* a, V2* b)
+bool TESRegionPoint_operator_eq_NiPoint2(V2* a, V2* aNP2)
 {
     float ax = a->x;
-    float bx = b->x;
+    float bx = aNP2->x;
     bool xok;
     if (ax > bx)
         xok = !((ax - bx) >= real_3a83126f);
@@ -175,7 +175,7 @@ bool TESRegionPoint_operator_eq_NiPoint2(V2* a, V2* b)
         xok = !((bx - ax) >= real_3a83126f);
     if (xok) {
         float ay = a->y;
-        float by = b->y;
+        float by = aNP2->y;
         bool yok;
         if (ay > by)
             yok = !((ay - by) >= real_3a83126f);
@@ -197,10 +197,10 @@ struct V2 {
     float y;
 };
 
-bool TESRegionPoint_operator_eq_NiPoint3(V2* a, V2* b)
+bool TESRegionPoint_operator_eq_NiPoint3(V2* a, V2* aNP3)
 {
     float ax = a->x;
-    float bx = b->x;
+    float bx = aNP3->x;
     bool xok;
     if (ax > bx)
         xok = !((ax - bx) >= real_3a83126f);
@@ -208,7 +208,7 @@ bool TESRegionPoint_operator_eq_NiPoint3(V2* a, V2* b)
         xok = !((bx - ax) >= real_3a83126f);
     if (xok) {
         float ay = a->y;
-        float by = b->y;
+        float by = aNP3->y;
         bool yok;
         if (ay > by)
             yok = !((ay - by) >= real_3a83126f);
@@ -258,10 +258,10 @@ struct V2 {
     float y;
 };
 
-bool TESRegionPoint_operator_ne_NiPoint2(V2* a, V2* b)
+bool TESRegionPoint_operator_ne_NiPoint2(V2* a, V2* aNP2)
 {
     float ax = a->x;
-    float bx = b->x;
+    float bx = aNP2->x;
     bool xok;
     if (ax > bx)
         xok = !((ax - bx) >= real_3a83126f);
@@ -269,7 +269,7 @@ bool TESRegionPoint_operator_ne_NiPoint2(V2* a, V2* b)
         xok = !((bx - ax) >= real_3a83126f);
     if (xok) {
         float ay = a->y;
-        float by = b->y;
+        float by = aNP2->y;
         bool yok;
         if (ay > by)
             yok = !((ay - by) >= real_3a83126f);
@@ -291,10 +291,10 @@ struct V2 {
     float y;
 };
 
-bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* b)
+bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* aNP3)
 {
     float ax = a->x;
-    float bx = b->x;
+    float bx = aNP3->x;
     bool xok;
     if (ax > bx)
         xok = !((ax - bx) >= real_3a83126f);
@@ -302,7 +302,7 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* b)
         xok = !((bx - ax) >= real_3a83126f);
     if (xok) {
         float ay = a->y;
-        float by = b->y;
+        float by = aNP3->y;
         bool yok;
         if (ay > by)
             yok = !((ay - by) >= real_3a83126f);
@@ -367,17 +367,17 @@ struct TESRegionPoint {
     float Point_y;
 };
 
-float TESRegionPoint_XIntercept(const TESRegionPoint* a, const TESRegionPoint* b, float t)
+float TESRegionPoint_XIntercept(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, float afTestY)
 {
-    if (!a || !b)
+    if (!apVertex1 || !apVertex2)
         return 0.0f;
-    float bx = b->Point_x;
-    float by = b->Point_y;
-    float ax = a->Point_x;
-    float ay = a->Point_y;
+    float bx = apVertex2->Point_x;
+    float by = apVertex2->Point_y;
+    float ax = apVertex1->Point_x;
+    float ay = apVertex1->Point_y;
     float dx = ax - bx;
     float dy = ay - by;
-    float dt = by - t;
+    float dt = by - afTestY;
     return bx - dx / dy * dt;
 }
 }   // namespace ns_TESRegionPoint_XIntercept

@@ -86,9 +86,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageDataCustom_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool PackageDataCustom_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -101,10 +101,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageDataCustom_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PackageDataCustom_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -577,7 +577,7 @@ extern "C" void* TESPackage_GetCustomPackageData(void* self);
 
 class TESPackage;
 
-extern "C" bool TESCustomPackageData_IsVersionCurrent(const TESCustomPackageData* self, uint32_t value)
+extern "C" bool TESCustomPackageData_IsVersionCurrent(const TESCustomPackageData* self, uint32_t auiVersion)
 {
     uint32_t count = self->iVersion;
     void* p = self->pTemplateParent;
@@ -587,7 +587,7 @@ extern "C" bool TESCustomPackageData_IsVersionCurrent(const TESCustomPackageData
             count = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(r) + 0x38);
         }
     }
-    return value >= count;
+    return auiVersion >= count;
 }
 }   // namespace ns_TESCustomPackageData_IsVersionCurrent
 
@@ -2475,9 +2475,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageDataCustom_lambda_5ee6b090_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PackageDataCustom_lambda_5ee6b090_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2489,9 +2489,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageDataCustom_lambda_3bba2379_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PackageDataCustom_lambda_3bba2379_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -2503,9 +2503,9 @@ namespace ns_PackageDataCustom_lambda_742ddbc3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PackageDataCustom_lambda_742ddbc3_operator_call(void*, void** handle)
+bool PackageDataCustom_lambda_742ddbc3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageDataCustom_lambda_742ddbc3_operator_call
@@ -2517,9 +2517,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PackageDataCustom_lambda_742ddbc3_helper_func_cdecl(void* const& item)
+bool PackageDataCustom_lambda_742ddbc3_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageDataCustom_lambda_742ddbc3_helper_func_cdecl
@@ -2531,10 +2531,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageDataCustom_lambda_1d025aa7_operator_call(void* context, ManagedObject* const& object)
+bool PackageDataCustom_lambda_1d025aa7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2551,10 +2551,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageDataCustom_lambda_1d025aa7_helper_func_cdecl(ManagedObject* const& object)
+bool PackageDataCustom_lambda_1d025aa7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2594,10 +2594,10 @@ struct CollectFormsOfType
 };
 
 // Adds the form to the list when its type matches.
-VisitResult CollectFormsOfType::PackageDataCustom_lambda_6b253a03_operator_call(TESForm* const* form)
+VisitResult CollectFormsOfType::PackageDataCustom_lambda_6b253a03_operator_call(TESForm* const* arEquippedItem)
 {
-    if ((*form)->formType == *formType)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*list, form);
+    if ((*arEquippedItem)->formType == *formType)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*list, arEquippedItem);
     return kContinue;
 }
 }   // namespace ns_PackageDataCustom_lambda_6b253a03_operator_call
@@ -2627,10 +2627,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageDataCustom_lambda_294508c2_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageDataCustom_lambda_294508c2_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageDataCustom_lambda_294508c2_operator_call
@@ -2821,9 +2821,9 @@ void BGSPackageDataNameMap_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_PackageDataCustom(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_PackageDataCustom(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -2932,7 +2932,7 @@ struct TESCustomPackageData {
 };
 
 extern "C" void BSTSmartPointer_operator_assign_PackageDataCustom(unsigned __int64, void*);
-void TESCustomPackageData::GetNameMap(unsigned __int64 a) { BSTSmartPointer_operator_assign_PackageDataCustom(a, m_arr); }
+void TESCustomPackageData::GetNameMap(unsigned __int64 arspNameMap) { BSTSmartPointer_operator_assign_PackageDataCustom(arspNameMap, m_arr); }
 }   // namespace ns_TESCustomPackageData_GetNameMap
 
 // @f4 0x140722650
@@ -3012,16 +3012,16 @@ void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap* data);
 void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* allocation, bool aligned);
 
-void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(BGSPackageDataNameMap* data)
+void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(BGSPackageDataNameMap* apPtr)
 {
-    if (data && _InterlockedDecrement(&data->referenceCount) == 0)
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0)
     {
-        BGSPackageDataNameMap_dtor(data);
+        BGSPackageDataNameMap_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release

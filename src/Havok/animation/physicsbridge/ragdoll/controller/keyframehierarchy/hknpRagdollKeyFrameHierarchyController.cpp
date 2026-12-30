@@ -40,7 +40,7 @@ void hknpRagdollKeyFrameHierarchyController_init(hknpRagdollKeyFrameHierarchyCon
 void hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase(hknpRagdollKeyFrameHierarchyController* controller, void* params, void* world);
 
 // src: RTTI hknpRagdollKeyFrameHierarchyController (constructor)
-hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyController(hknpRagdollKeyFrameHierarchyController* controller, void* ragdoll, void* skeleton, void* params, void* world)
+hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyController(hknpRagdollKeyFrameHierarchyController* controller, void* ragdoll, void* world, void* datas, void* controlDataIndices)
 {
     hknpRagdollController_ctor(controller, ragdoll, true);
     controller->vtable = &hknpRagdollKeyFrameHierarchyController_vftable;
@@ -49,8 +49,8 @@ hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyControl
     controller->rootSource = 0;
     controller->targets.Init();
     controller->outputs.Init();
-    hknpRagdollKeyFrameHierarchyController_init(controller, ragdoll, skeleton, true);
-    hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase(controller, params, world);
+    hknpRagdollKeyFrameHierarchyController_init(controller, ragdoll, world, true);
+    hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase(controller, datas, controlDataIndices);
     return controller;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase
@@ -201,11 +201,11 @@ private:
 
 // src: PC_PDB_2019 0x141a769b0
 void hknpRagdollKeyFrameHierarchyController::updateControlData(
-    const hkArrayBase<const hknpRagdollKeyFrameHierarchyUtility::ControlData>& controlData,
+    const hkArrayBase<const hknpRagdollKeyFrameHierarchyUtility::ControlData>& datas,
     const int* controlDataIndices)
 {
     m_controlData.clear();
-    m_controlData._append(hkContainerHeapAllocator_s_alloc, controlData.begin(), controlData.getSize());
+    m_controlData._append(hkContainerHeapAllocator_s_alloc, datas.begin(), datas.getSize());
     m_ragdollControl.m_controlDataIndices = controlDataIndices;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase
@@ -282,9 +282,9 @@ struct hknpRagdollKeyFrameHierarchyController
 void hknpRagdollController_ctor(void* self, void* arg, bool flag);
 void hknpRagdollKeyFrameHierarchyController_init(void* self, void* a, void* b, bool flag);
 
-hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_ctor_bool(hknpRagdollKeyFrameHierarchyController* self, hknpRagdoll* ragdoll, hknpWorld* world, bool flag)
+hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_ctor_bool(hknpRagdollKeyFrameHierarchyController* self, hknpRagdoll* ragdoll, hknpWorld* world, bool initializeBuffers)
 {
-    hknpRagdollController_ctor(self, ragdoll, flag);
+    hknpRagdollController_ctor(self, ragdoll, initializeBuffers);
 
     self->m_vtbl = hknpRagdollKeyFrameHierarchyController_vftable;
     self->m_i4c = 0x80000000;
@@ -299,7 +299,7 @@ hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_c
     self->m_latestOutput_m_data = 0;
     self->m_latestOutput_m_size = 0;
 
-    hknpRagdollKeyFrameHierarchyController_init(self, ragdoll, world, flag);
+    hknpRagdollKeyFrameHierarchyController_init(self, ragdoll, world, initializeBuffers);
     return self;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool
@@ -409,11 +409,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141a76b90
-void hknpRagdollKeyFrameHierarchyController::init(hknpRagdoll* ragdoll, hknpWorld* world, bool initializeWorkElems)
+void hknpRagdollKeyFrameHierarchyController::init(hknpRagdoll* ragdoll, hknpWorld* world, bool initializeBuffers)
 {
     m_control.m_ragdoll = ragdoll;
     m_control.m_world = world;
-    if (initializeWorkElems)
+    if (initializeBuffers)
     {
         m_workElems.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
         m_control.m_workElems = m_workElems.begin();

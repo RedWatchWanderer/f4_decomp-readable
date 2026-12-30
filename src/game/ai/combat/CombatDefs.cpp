@@ -30,9 +30,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatDefs_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatDefs_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -53,10 +53,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatDefs_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatDefs_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -84,21 +84,21 @@ struct CombatRange {
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void CombatRange::SaveGame(BGSSaveGameBuffer* buffer)
+void CombatRange::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t newPosition = buffer->iBufferPosition + 4;
+    uint32_t newPosition = apSaveGameBuffer->iBufferPosition + 4;
     float x = fMinRange;
-    if (newPosition > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = x;
-    buffer->iBufferPosition = newPosition;
+    if (newPosition > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = x;
+    apSaveGameBuffer->iBufferPosition = newPosition;
 
     newPosition += 4;
     float y = fMaxRange;
-    if (newPosition > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = y;
-    buffer->iBufferPosition = newPosition;
+    if (newPosition > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = y;
+    apSaveGameBuffer->iBufferPosition = newPosition;
 }
 }   // namespace ns_CombatRange_SaveGame
 
@@ -123,9 +123,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatDefs_lambda_acce4c98_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatDefs_lambda_acce4c98_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -143,9 +143,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatDefs_lambda_14119b38_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatDefs_lambda_14119b38_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -158,9 +158,9 @@ namespace ns_CombatDefs_lambda_28eb6bba_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CombatDefs_lambda_28eb6bba_operator_call(void*, void* entry)
+bool CombatDefs_lambda_28eb6bba_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatDefs_lambda_28eb6bba_operator_call
@@ -171,8 +171,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool CombatDefs_lambda_28eb6bba_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool CombatDefs_lambda_28eb6bba_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatDefs_lambda_28eb6bba_helper_func_cdecl
@@ -184,10 +184,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDefs_lambda_1b5d0ce5_operator_call(void* context, ManagedObject* const& object)
+bool CombatDefs_lambda_1b5d0ce5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -204,10 +204,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDefs_lambda_1b5d0ce5_helper_func_cdecl(ManagedObject* const& object)
+bool CombatDefs_lambda_1b5d0ce5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -221,9 +221,9 @@ bool CombatDefs_lambda_1b5d0ce5_helper_func_cdecl(ManagedObject* const& object)
 namespace ns_CombatFlagsT_char_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void CombatFlagsT_char_LoadGame(void* apArg1, void* apArg2)
+void CombatFlagsT_char_LoadGame(void* apArg1, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, apArg1, 1, 1);
 }
 }   // namespace ns_CombatFlagsT_char_LoadGame
 
@@ -231,9 +231,9 @@ void CombatFlagsT_char_LoadGame(void* apArg1, void* apArg2)
 namespace ns_CombatFlagsT_short_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void CombatFlagsT_short_LoadGame(void* apArg1, void* apArg2)
+void CombatFlagsT_short_LoadGame(void* apArg1, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, apArg1, 2, 2);
 }
 }   // namespace ns_CombatFlagsT_short_LoadGame
 
@@ -284,16 +284,16 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_char_SaveGame(uint8_t* value, BGSSaveGameBuffer* self)
+extern "C" void CombatFlagsT_char_SaveGame(uint8_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t index = self->iBufferPosition;
+    uint32_t index = apSaveGameBuffer->iBufferPosition;
     uint8_t byte = *value;
     ++index;
-    if (index > self->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(self, index);
+    if (index > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, index);
     }
-    self->Buffer[self->iBufferPosition] = byte;
-    self->iBufferPosition = index;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = byte;
+    apSaveGameBuffer->iBufferPosition = index;
 }
 }   // namespace ns_CombatFlagsT_char_SaveGame
 
@@ -308,17 +308,17 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, BGSSaveGameBuffer* self)
+extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t newSize = self->iBufferPosition + 2;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 2;
     uint16_t v = *value;
-    if (newSize > self->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(self, newSize);
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t pos = self->iBufferPosition;
-    uint8_t* data = self->Buffer;
+    uint32_t pos = apSaveGameBuffer->iBufferPosition;
+    uint8_t* data = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint16_t*>(data + pos) = v;
-    self->iBufferPosition = newSize;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatFlagsT_short_SaveGame
 
@@ -333,17 +333,17 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_int_SaveGame(uint32_t* value, BGSSaveGameBuffer* buffer)
+extern "C" void CombatFlagsT_int_SaveGame(uint32_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t newSize = buffer->iBufferPosition + 4;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
     uint32_t val = *value;
-    if (newSize > buffer->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t size = buffer->iBufferPosition;
-    uint8_t* data = buffer->Buffer;
+    uint32_t size = apSaveGameBuffer->iBufferPosition;
+    uint8_t* data = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->iBufferPosition = newSize;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatFlagsT_int_SaveGame
 

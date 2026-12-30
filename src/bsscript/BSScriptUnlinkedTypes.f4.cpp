@@ -1623,45 +1623,45 @@ struct Function
     bool ReadFromStorage(StringTable *table, Store *store, unsigned char major, unsigned char minor, bool loadDoc, const BSFixedString *script, Logger *logger);
 };
 
-bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char major,
-                   unsigned char minor, bool loadDoc, const BSFixedString *script, Logger *logger)
+bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigned char aucByteCodeMajorVersion,
+                   unsigned char aucByteCodeMinorVersion, bool abReadDocString, const BSFixedString *asFilename, Logger *arErrorLogger)
 {
     typedef BSScript::Internal::CachedErrorMessageImpl<const char *> ErrorMessage;
     bool ok = true;
-    BSFixedString ret;
-    if (!BSScript_Internal_ReadableStringTable_ReadString(table, store, &ret))
+    BSFixedString sretType;
+    if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sretType))
     {
-        BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function return type from store."), script, 3);
+        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function return type from store."), asFilename, 3);
         ok = false;
     }
     else
     {
-        returnType = ret;
+        returnType = sretType;
     }
-    BSFixedString doc;
+    BSFixedString sdocString;
     if (ok)
     {
-        ok = loadDoc ? BSScript_Internal_ReadableStringTable_ReadString(table, store, &doc) : BSScript_Internal_ReadableStringTable_SkipString(table, store);
+        ok = abReadDocString ? BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sdocString) : BSScript_Internal_ReadableStringTable_SkipString(aStringTable, aInput);
         if (!ok)
-            BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function docstring from store."), script, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function docstring from store."), asFilename, 3);
         else
-            docString = doc;
+            docString = sdocString;
     }
 
     unsigned userFlags = 0;
-    if (!ok || store->ReadValue(userFlags))
+    if (!ok || aInput->ReadValue(userFlags))
         this->userFlags = userFlags;
     else
     {
-        BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function user-flags from store."), script, 3);
+        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function user-flags from store."), asFilename, 3);
         ok = false;
     }
     unsigned char flags = 0;
     if (ok)
     {
-        if (!store->ReadValue(flags))
+        if (!aInput->ReadValue(flags))
         {
-            BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function flags from store."), script, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function flags from store."), asFilename, 3);
             ok = false;
         }
     }
@@ -1671,9 +1671,9 @@ bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char m
     unsigned short numParams = 0;
     if (ok)
     {
-        if (!store->ReadValue(numParams))
+        if (!aInput->ReadValue(numParams))
         {
-            BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function param count from store."), script, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function param count from store."), asFilename, 3);
             ok = false;
         }
     }
@@ -1686,15 +1686,15 @@ bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char m
     for (unsigned i = 0; ok && i < paramCount; ++i)
     {
         BSFixedString name, type;
-        if (!BSScript_Internal_ReadableStringTable_ReadString(table, store, &name))
+        if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &name))
         {
-            BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function parameter name from store."), script,
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function parameter name from store."), asFilename,
                           3);
             ok = false;
         }
-        if (ok && !BSScript_Internal_ReadableStringTable_ReadString(table, store, &type))
+        if (ok && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
         {
-            BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function parameter type from store."), script,
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function parameter type from store."), asFilename,
                           3);
             ok = false;
         }
@@ -1707,9 +1707,9 @@ bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char m
     }
 
     unsigned short numLocals = 0;
-    if (ok && !store->ReadValue(numLocals))
+    if (ok && !aInput->ReadValue(numLocals))
     {
-        BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function locals count from store."), script, 3);
+        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function locals count from store."), asFilename, 3);
         ok = false;
     }
     else
@@ -1723,15 +1723,15 @@ bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char m
         for (unsigned i = 0; ok && i < localCount; ++i)
         {
             BSFixedString name, type;
-            if (!BSScript_Internal_ReadableStringTable_ReadString(table, store, &name))
+            if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &name))
             {
-                BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function local name from store."), script,
+                BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function local name from store."), asFilename,
                               3);
                 ok = false;
             }
-            if (ok && !BSScript_Internal_ReadableStringTable_ReadString(table, store, &type))
+            if (ok && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
             {
-                BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function type name from store."), script,
+                BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function type name from store."), asFilename,
                               3);
                 ok = false;
             }
@@ -1744,17 +1744,17 @@ bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char m
         }
 
         unsigned short instructionCount = 0;
-        if (ok && !store->ReadValue(instructionCount))
+        if (ok && !aInput->ReadValue(instructionCount))
         {
-            BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function code size from store."), script, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function code size from store."), asFilename, 3);
             ok = false;
         }
         if (instructionCount)
         {
-            InstructionStream instructions(instructionCount);
-            ok = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&instructions, table, store, major, minor, script, logger);
+            InstructionStream builder(instructionCount);
+            ok = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&builder, aStringTable, aInput, aucByteCodeMajorVersion, aucByteCodeMinorVersion, asFilename, arErrorLogger);
             if (ok)
-                instructions.Swap(code);
+                builder.Swap(code);
         }
     }
     return ok;
@@ -1794,30 +1794,30 @@ struct Property
 };
 
 // Swaps two entries member by member; the strings are swapped by moves through a temporary.
-void Property::BSScript_UnlinkedTypes_Property_Swap(Property* a_other)
+void Property::BSScript_UnlinkedTypes_Property_Swap(Property* arOther)
 {
-	std::swap(a_other->m_value00, m_value00);
+	std::swap(arOther->m_value00, m_value00);
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&a_other->m_name08);
-		a_other->m_name08.BSFixedString_operator_assign_2(&m_name08);
+		temp.BSFixedString_ctor_3(&arOther->m_name08);
+		arOther->m_name08.BSFixedString_operator_assign_2(&m_name08);
 		m_name08.BSFixedString_operator_assign_2(&temp);
 	}
-	std::swap(a_other->m_ptr10, m_ptr10);
-	std::swap(a_other->m_ptr18, m_ptr18);
+	std::swap(arOther->m_ptr10, m_ptr10);
+	std::swap(arOther->m_ptr18, m_ptr18);
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&a_other->m_name20);
-		a_other->m_name20.BSFixedString_operator_assign_2(&m_name20);
+		temp.BSFixedString_ctor_3(&arOther->m_name20);
+		arOther->m_name20.BSFixedString_operator_assign_2(&m_name20);
 		m_name20.BSFixedString_operator_assign_2(&temp);
 	}
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&a_other->m_name28);
-		a_other->m_name28.BSFixedString_operator_assign_2(&m_name28);
+		temp.BSFixedString_ctor_3(&arOther->m_name28);
+		arOther->m_name28.BSFixedString_operator_assign_2(&m_name28);
 		m_name28.BSFixedString_operator_assign_2(&temp);
 	}
-	std::swap(a_other->m_value30, m_value30);
+	std::swap(arOther->m_value30, m_value30);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Property_Swap
 
@@ -2520,10 +2520,10 @@ struct CachedErrorMessageLambda : CachedErrorMessageBase
     BSFixedString cachedText;
 };
 
-void BSScript_ErrorLogger_PostError_lambda_3e02586c(void* owner, void* source, void* context, unsigned int severity)
+void BSScript_ErrorLogger_PostError_lambda_3e02586c(void* owner, void* aFunctorOrString, void* apFilename, unsigned int aSeverity)
 {
-    CachedErrorMessageLambda message(source);
-    BSScript_ErrorLogger_PostCachedError_char(owner, &message, context, severity);
+    CachedErrorMessageLambda message(aFunctorOrString);
+    BSScript_ErrorLogger_PostCachedError_char(owner, &message, apFilename, aSeverity);
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_3e02586c
 

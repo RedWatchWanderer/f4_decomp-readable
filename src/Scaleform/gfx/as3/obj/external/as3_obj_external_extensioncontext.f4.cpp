@@ -140,11 +140,11 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(thisValue.GetObject());
-    UnboxArgV1<Value, Value&> args;
-    Value& a0 = args.Get(argc, argv);
+    Instances::fl_text::TextFormat* object = static_cast<Instances::fl_text::TextFormat*>(obj.GetObject());
+    UnboxArgV1<Value, Value&> def_ags;
+    Value& a0 = def_ags.Get(argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_external_ExtensionContext_1)(result, a0);
     }
@@ -477,8 +477,8 @@ namespace Scaleform
             {
                 T* obj = static_cast<T*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs2<A0, A1> da(sm.CreateEmptyString(), sm.CreateEmptyString());
-                UnboxArgV2<R, A0, A1> args(vm, result, argc, argv, da);
+                DefArgs2<A0, A1> def_ags(sm.CreateEmptyString(), sm.CreateEmptyString());
+                UnboxArgV2<R, A0, A1> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.r, args._0, args._1);
             }
@@ -819,8 +819,8 @@ struct ThunkInfo {
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
-    DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()));
-    UnboxArgV2 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4)(*args.result, args.a1, *args.a2);
     }

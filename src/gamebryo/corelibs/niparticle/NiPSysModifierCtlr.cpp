@@ -50,10 +50,10 @@ struct Arg1
 void NiSingleInterpController_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiPSysModifierCtlr::CopyMembers(Arg1* apArg1)
+void NiPSysModifierCtlr::CopyMembers(Arg1* pkDest)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k50, &k50);
+	BSFixedString_operator_assign(&pkDest->k50, &k50);
 }
 }   // namespace ns_NiPSysModifierCtlr_CopyMembers
 
@@ -100,13 +100,13 @@ void NiSingleInterpController_LoadBinary(NiPSysModifierCtlr* self, NiStream* str
 void NiStream_LoadFixedString(NiStream* stream, BSFixedString* str);
 void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 
-void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream& stream)
+void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream& kStream)
 {
-	NiSingleInterpController_LoadBinary(self, &stream);
-	if (stream.fileVersion < 0x14010001)
-		NiStream_LoadCStringAsFixedString(&stream, &self->modifierName);
+	NiSingleInterpController_LoadBinary(self, &kStream);
+	if (kStream.fileVersion < 0x14010001)
+		NiStream_LoadCStringAsFixedString(&kStream, &self->modifierName);
 	else
-		NiStream_LoadFixedString(&stream, &self->modifierName);
+		NiStream_LoadFixedString(&kStream, &self->modifierName);
 }
 }   // namespace ns_NiPSysModifierCtlr_LoadBinary
 
@@ -146,10 +146,10 @@ struct NiPSysModifierCtlr
 void NiSingleInterpController_SaveBinary();
 void NiStream_SaveFixedString(unsigned __int64, void*);
 
-void NiPSysModifierCtlr_SaveBinary(NiPSysModifierCtlr* apThis, unsigned __int64 auiArg1)
+void NiPSysModifierCtlr_SaveBinary(NiPSysModifierCtlr* apThis, unsigned __int64 kStream)
 {
 	NiSingleInterpController_SaveBinary();
-	NiStream_SaveFixedString(auiArg1, &apThis->m_kModifierName);
+	NiStream_SaveFixedString(kStream, &apThis->m_kModifierName);
 }
 }   // namespace ns_NiPSysModifierCtlr_SaveBinary
 
@@ -164,15 +164,15 @@ struct NiPSysModifierCtlr
 
 bool NiSingleInterpController_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* other);
 
-bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* other)
+bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pkObject)
 {
-	if (!NiSingleInterpController_IsEqual(self, other))
+	if (!NiSingleInterpController_IsEqual(self, pkObject))
 		return false;
-	if (self->interpolator && !other->interpolator || !self->interpolator && other->interpolator)
+	if (self->interpolator && !pkObject->interpolator || !self->interpolator && pkObject->interpolator)
 		return false;
-	if (self->interpolator && other->interpolator && !self->interpolator->IsEqual(other->interpolator))
+	if (self->interpolator && pkObject->interpolator && !self->interpolator->IsEqual(pkObject->interpolator))
 		return false;
-	if (self->modifierName != other->modifierName)
+	if (self->modifierName != pkObject->modifierName)
 		return false;
 	return true;
 }
@@ -518,13 +518,13 @@ void NiSingleInterpController_ctor();
 void BSFixedString_ctor(void*);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* apThis, unsigned __int64 auiArg1)
+NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* apThis, unsigned __int64 kModifierName)
 {
 	NiSingleInterpController_ctor();
 	apThis->pVtable = NiPSysModifierCtlr_vftable;
 	BSFixedString_ctor(&apThis->m_kModifierName);
 	apThis->m_pkModifier = 0;
-	BSFixedString_operator_assign(&apThis->m_kModifierName, auiArg1);
+	BSFixedString_operator_assign(&apThis->m_kModifierName, kModifierName);
 	return apThis;
 }
 }   // namespace ns_NiPSysModifierCtlr_ctor_BSFixedString

@@ -28,12 +28,12 @@ struct ScrapPointerArray : BSScrapArrayAllocator
 };
 
 // Appends a pointer and hands back its index.
-uint32_t BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(value));
-    new (array->elements + index) void*(value);
+    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + index) void*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add
@@ -136,9 +136,9 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_InitialReserve_BSClothUtils(uint32_t a_count)
+void Array::BSTArray_InitialReserve_BSClothUtils(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 64);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSClothUtils

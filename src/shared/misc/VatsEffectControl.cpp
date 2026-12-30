@@ -530,17 +530,17 @@ extern float fVatsEffectBurstFadeRate_uValue_str;
 extern float VatsEffectControl_ScreenEffects_fBurstState;
 extern float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
-void VatsEffectControl_AddTarget(Target** target) {
+void VatsEffectControl_AddTarget(Target** aspTarget) {
     TargetArrayLock.Lock();
-    if (*target && (*target)->count) {
+    if (*aspTarget && (*aspTarget)->count) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&VatsEffectControl_Targets.allocator);
         uint32_t idx = VatsEffectControl_Targets.base.AddUninitialized(functor, VatsEffectControl_Targets.allocator.capacity, 8);
         if (idx != 0xFFFFFFFF) {
             Target** slot = (Target**)VatsEffectControl_Targets.allocator.data + idx;
             if (slot) {
-                *slot = *target;
-                if (*target)
-                    _InterlockedIncrement(&(*target)->refCount);
+                *slot = *aspTarget;
+                if (*aspTarget)
+                    _InterlockedIncrement(&(*aspTarget)->refCount);
             }
         }
         if (VatsEffectControl_bEffectEnabled)
@@ -564,7 +564,7 @@ extern uint32_t VatsEffectControl_Targets_iSize;
 
 void BSTArray_Remove_VatsEffectTarget(void* array, uint32_t index, uint32_t count);
 
-void VatsEffectControl_RemoveTarget(SmartPointer* value)
+void VatsEffectControl_RemoveTarget(SmartPointer* arspTarget)
 {
     TargetArrayLock.Lock(0);
 
@@ -572,7 +572,7 @@ void VatsEffectControl_RemoveTarget(SmartPointer* value)
     uint32_t found = UINT32_MAX;
     for (uint32_t i = 0; i < size && found == UINT32_MAX; ++i)
     {
-        if (VatsEffectControl_Targets[i].ptr == value->ptr)
+        if (VatsEffectControl_Targets[i].ptr == arspTarget->ptr)
             found = i;
     }
 
@@ -693,16 +693,16 @@ struct NiCamera
 
 extern NiCamera* spCustomCamera;
 
-void VatsEffectControl_SetCustomCamera(NiCamera* object)
+void VatsEffectControl_SetCustomCamera(NiCamera* apCamera)
 {
     NiCamera* previous = spCustomCamera;
-    if (previous == object)
+    if (previous == apCamera)
         return;
 
-    if (object != 0)
-        _InterlockedIncrement(&object->m_uiRefCount);
+    if (apCamera != 0)
+        _InterlockedIncrement(&apCamera->m_uiRefCount);
 
-    spCustomCamera = object;
+    spCustomCamera = apCamera;
 
     if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->Release();
@@ -1340,12 +1340,12 @@ extern const ObjectType BGSDecalNode_ms_RTTI;
 void BSShaderUtil_AccumulateScene(SceneOperation* operation, NiAVObject* object,
     SceneOperationContext* context, bool includeChildren);
 
-void AccumulateSceneWithoutSkinnedDecals(SceneOperation* operation, NiAVObject* object, SceneOperationContext* context)
+void AccumulateSceneWithoutSkinnedDecals(SceneOperation* apCamera, NiAVObject* pCurrentTarget, SceneOperationContext* arCuller)
 {
-    if (!object)
+    if (!pCurrentTarget)
         return;
 
-    SceneNode* node = object->AsNode();
+    SceneNode* node = pCurrentTarget->AsNode();
     if (node)
     {
         const uint32_t childSlots = node->childSlots;
@@ -1355,16 +1355,16 @@ void AccumulateSceneWithoutSkinnedDecals(SceneOperation* operation, NiAVObject* 
             size_t remaining = childSlots;
             do
             {
-                object = *reinterpret_cast<NiAVObject**>(reinterpret_cast<unsigned char*>(node->children) + index);
-                if (!object || object->GetType() != &BGSDecalNode_ms_RTTI)
-                    BSShaderUtil_AccumulateScene(operation, object, context, false);
+                pCurrentTarget = *reinterpret_cast<NiAVObject**>(reinterpret_cast<unsigned char*>(node->children) + index);
+                if (!pCurrentTarget || pCurrentTarget->GetType() != &BGSDecalNode_ms_RTTI)
+                    BSShaderUtil_AccumulateScene(apCamera, pCurrentTarget, arCuller, false);
                 index += sizeof(NiAVObject*);
             } while (--remaining);
         }
     }
     else
     {
-        BSShaderUtil_AccumulateScene(operation, object, context, false);
+        BSShaderUtil_AccumulateScene(apCamera, pCurrentTarget, arCuller, false);
     }
 }
 }   // namespace ns_AccumulateSceneWithoutSkinnedDecals
@@ -1611,11 +1611,11 @@ struct Object
     uint32_t* unknown000;
 };
 
-int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, Source* source)
+int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, Source* apGeometry)
 {
-    if (source)
+    if (apGeometry)
     {
-        Info* info = source->unknown1d8();
+        Info* info = apGeometry->unknown1d8();
         if (info)
         {
             uint32_t value = 1;
@@ -1641,7 +1641,7 @@ struct ResultHolder
 class Object;
 int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(Object* object, void* visitor);
 
-uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t arg)
+uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t auiSegmentIndex)
 {
     struct Request
     {
@@ -1653,7 +1653,7 @@ uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t arg)
     if (owner)
     {
         Request request;
-        request.unk00 = &arg;
+        request.unk00 = &auiSegmentIndex;
         request.unk08 = &result;
         BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0((Object*)owner, &request);
         return result;
@@ -1701,11 +1701,11 @@ struct ShapeKeyVisitor
 
 uint32_t BSGeometrySegmentData_GetSubSegmentCount(const BSGeometrySegmentData* table, uint32_t index);
 
-uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* visitor, const Shape* shape)
+uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* visitor, const Shape* apGeometry)
 {
-    if (shape)
+    if (apGeometry)
     {
-        const BSGeometrySegmentData* table = shape->vtable->getShapeKeyTable(shape);
+        const BSGeometrySegmentData* table = apGeometry->vtable->getShapeKeyTable(apGeometry);
         if (table)
         {
             const uint32_t keyCount = table->bIgnoreSegments ? 1 : table->uiNumSegments;
@@ -2003,11 +2003,11 @@ struct Object
 
 void BSTArray_Add_BSGeometrySegmentData(unsigned __int64, unsigned __int64);
 
-unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, Arg1* apGeometry)
 {
-	if (apArg1)
+	if (apGeometry)
 	{
-	unsigned __int64 r0 = apArg1->V59();
+	unsigned __int64 r0 = apGeometry->V59();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -2210,10 +2210,10 @@ uint32_t BSGraphics_Renderer_GetOcclusionQueryResults(ResourceHandleManager* man
     bool retain, bool deferred);
 void BSGraphics_Renderer_DestroyOcclusionQuery(ResourceHandleManager* manager, Resource* resource);
 
-uint32_t VatsEffectControl_lambda_0194d087_operator_call(void*, ResourcePair* const* pair)
+uint32_t VatsEffectControl_lambda_0194d087_operator_call(void*, ResourcePair* const* aspTarget)
 {
-    Resource** resource = (*pair)->Resources();
-    uint32_t* handle = (*pair)->Handles();
+    Resource** resource = (*aspTarget)->Resources();
+    uint32_t* handle = (*aspTarget)->Handles();
 
     for (size_t remaining = 2; remaining != 0; ++handle, ++resource, --remaining)
     {
@@ -2283,8 +2283,8 @@ struct GeometryUpdater {
 };
 
 // Refreshes every geometry's shader flags, then re-registers them.
-uint32_t GeometryUpdater::VatsEffectControl_lambda_ea9a6ab5_operator_call(GeometryList** lists) {
-    GeometryList* list = *lists;
+uint32_t GeometryUpdater::VatsEffectControl_lambda_ea9a6ab5_operator_call(GeometryList** aspTarget) {
+    GeometryList* list = *aspTarget;
     for (uint32_t i = 0; i < list->count; ++i) {
         BSGeometry*& geometry = list->GetData()[i];
         if (geometry) {
@@ -2294,8 +2294,8 @@ uint32_t GeometryUpdater::VatsEffectControl_lambda_ea9a6ab5_operator_call(Geomet
             VatsEffectControl_RestoreOriginalSegments(list);
         }
     }
-    for (uint32_t i = 0; i < (*lists)->count; ++i) {
-        AccumulateSceneWithoutSkinnedDecals(*scene, (*lists)->GetData()[i], context);
+    for (uint32_t i = 0; i < (*aspTarget)->count; ++i) {
+        AccumulateSceneWithoutSkinnedDecals(*scene, (*aspTarget)->GetData()[i], context);
     }
     return 1;
 }
@@ -2331,9 +2331,9 @@ extern "C" void VatsEffectControl_EnableVatsSegments(Container* container, void*
 extern "C" void AccumulateVatsTarget(void* first, void* second, void* third);
 
 // Updates the shader properties of every geometry in the container.
-extern "C" int32_t VatsEffectControl_lambda_e2eb1bd2_operator_call(Args* args, Container** containerPointer)
+extern "C" int32_t VatsEffectControl_lambda_e2eb1bd2_operator_call(Args* args, Container** aspTarget)
 {
-    Container* container = *containerPointer;
+    Container* container = *aspTarget;
     for (uint32_t i = 0; i < container->count; ++i)
     {
         void** data = (container->flags & 0x80000000u)
@@ -2349,7 +2349,7 @@ extern "C" int32_t VatsEffectControl_lambda_e2eb1bd2_operator_call(Args* args, C
         }
     }
 
-    AccumulateVatsTarget(*args->first, *containerPointer, args->second);
+    AccumulateVatsTarget(*args->first, *aspTarget, args->second);
     return 1;
 }
 }   // namespace ns_VatsEffectControl_lambda_e2eb1bd2_operator_call
@@ -2385,9 +2385,9 @@ void BSShaderProperty_SetFlagRecurse(SceneObject* object, uint32_t feature, bool
 void BSShaderUtil_ClearRenderPasses(SceneObject* object);
 void VatsEffectControl_RestoreOriginalSegments(SceneObjectArray* objects);
 
-uint32_t VatsEffectControl_lambda_eeee9c5c_operator_call(void* visitor, SceneObjectArray* const& source)
+uint32_t VatsEffectControl_lambda_eeee9c5c_operator_call(void* visitor, SceneObjectArray* const& aspTarget)
 {
-    SceneObjectArray* objects = source;
+    SceneObjectArray* objects = aspTarget;
     for (uint32_t index = 0; index < objects->count; ++index)
     {
         SceneObject*& object = objects->At(index);
@@ -2439,13 +2439,13 @@ struct ObjectPointerArray {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_BSGeometrySegmentData(ObjectPointerArray* array, BSGeometrySegmentData* object)
+uint32_t BSTArray_Add_BSGeometrySegmentData(ObjectPointerArray* array, BSGeometrySegmentData* aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
     uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity,
                                                   sizeof(ObjectPointer));
     if (index != uint32_t(-1))
-        new (array->allocator.entries + index) ObjectPointer(object);
+        new (array->allocator.entries + index) ObjectPointer(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSGeometrySegmentData
@@ -2473,7 +2473,7 @@ struct Ref {
     long refCount;
 };
 
-unsigned int BSTArray_Add_NiAVObject_32(NiAVObject* self, Ref* item)
+unsigned int BSTArray_Add_NiAVObject_32(NiAVObject* self, Ref* aP0)
 {
     Functor functor;
     functor.vt = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
@@ -2489,9 +2489,9 @@ unsigned int BSTArray_Add_NiAVObject_32(NiAVObject* self, Ref* item)
         Ref** slot = slots + index;
         if (slot != nullptr)
         {
-            *slot = item;
-            if (item != nullptr)
-                _InterlockedIncrement(&item->refCount);
+            *slot = aP0;
+            if (aP0 != nullptr)
+                _InterlockedIncrement(&aP0->refCount);
         }
     }
     return index;
@@ -2505,11 +2505,11 @@ namespace ns_Find_uint_ArrayEqualFunctor {
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_uint_ArrayEqualFunctor(const Arr* self, const uint32_t* key, uint32_t start)
+int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < self->size && index == -1; ++i) {
-        if (((const uint32_t*)self->data)[i] == *key)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (((const uint32_t*)arArray->data)[i] == *arValue)
             index = i;
     }
     return index;
@@ -2775,10 +2775,10 @@ struct SegmentArray {
 };
 
 // Calls the functor on every element; always continues.
-uint32_t SegmentArray::BSTArray_ForEach_GeometrySegmentState(const CountSegments& arFunctor)
+uint32_t SegmentArray::BSTArray_ForEach_GeometrySegmentState(const CountSegments& functor)
 {
     for (SegmentState& rState : *this)
-        arFunctor(rState);
+        functor(rState);
     return 1;
 }
 }   // namespace ns_BSTArray_ForEach_GeometrySegmentState
@@ -2796,11 +2796,11 @@ struct ElementList {
 int VatsEffectControl_lambda_e2eb1bd2_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_e2eb1bd2(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_e2eb1bd2(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = VatsEffectControl_lambda_e2eb1bd2_operator_call(context, &element);
+        result = VatsEffectControl_lambda_e2eb1bd2_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -2821,11 +2821,11 @@ struct ElementList {
 int VatsEffectControl_lambda_ea9a6ab5_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_ea9a6ab5(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_ea9a6ab5(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = VatsEffectControl_lambda_ea9a6ab5_operator_call(context, &element);
+        result = VatsEffectControl_lambda_ea9a6ab5_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -2846,11 +2846,11 @@ struct ElementList {
 int VatsEffectControl_lambda_eeee9c5c_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_eeee9c5c(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_eeee9c5c(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = VatsEffectControl_lambda_eeee9c5c_operator_call(context, &element);
+        result = VatsEffectControl_lambda_eeee9c5c_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -2894,7 +2894,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 typedef void (*EntryCleanup)(TableValue* value, FixedString* key);
 
-void BSTScatterTableBase_KillTable_uint_BSFixedString(StringTable* table, EntryCleanup cleanup, bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BSFixedString(StringTable* table, EntryCleanup aFunctor, bool abFreeMemory)
 {
     TableEntry* entry = table->entries;
     if (entry)
@@ -2907,14 +2907,14 @@ void BSTScatterTableBase_KillTable_uint_BSFixedString(StringTable* table, EntryC
                 --remaining;
                 if (entry->next)
                 {
-                    cleanup(&entry->value, &entry->key);
+                    aFunctor(&entry->value, &entry->key);
                     entry->next = 0;
                     BSFixedString_dtor(&entry->key);
                 }
                 ++entry;
             } while (remaining);
         }
-        if (releaseStorage)
+        if (abFreeMemory)
         {
             TableEntry* entries = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2944,17 +2944,17 @@ struct SearchArray
 
 void BSTArray_Remove_VatsEffectTarget(SearchArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(SearchArray* array, SearchValue* target)
+bool RemoveFirstEqual_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(SearchArray* arArray, SearchValue* arValue)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     if (found != -1)
-        BSTArray_Remove_VatsEffectTarget(array, (uint32_t)found, 1);
+        BSTArray_Remove_VatsEffectTarget(arArray, (uint32_t)found, 1);
     return found != -1;
 }
 }   // namespace ns_RemoveFirstEqual_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
@@ -3257,15 +3257,15 @@ struct SegmentCollectorVisitor {
     }
 };
 
-BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(NiAVObject* avObject, const SegmentCollectorVisitor& visitor)
+BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(NiAVObject* apAVObject, const SegmentCollectorVisitor& visitor)
 {
     BSVisitControl result = BSVisitControl_Continue;
-    if (avObject) {
-        BSGeometry* geometry = avObject->IsGeometry();
+    if (apAVObject) {
+        BSGeometry* geometry = apAVObject->IsGeometry();
         if (geometry) {
             result = visitor(geometry);
         } else {
-            NiNode* node = avObject->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childCount;
                 for (uint32_t i = 0; i < count && result != BSVisitControl_Stop; ++i) {
@@ -3309,13 +3309,13 @@ struct Node {
 int VatsEffectControl_lambda_ae99e279_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = VatsEffectControl_lambda_ae99e279_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -3359,13 +3359,13 @@ struct Node {
 int VatsEffectControl_lambda_9371c7c0_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = VatsEffectControl_lambda_9371c7c0_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -3404,14 +3404,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_NiPointer_BSGeometrySegmentData_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_NiPointer_BSGeometrySegmentData_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSScrapArray_NiPointer_BSGeometrySegmentData_ctor
@@ -3471,14 +3471,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_ctor
@@ -3541,7 +3541,7 @@ struct BSGeometrySegmentFlagData
     BSFixedString BaseBoneName;    // 0x30
 };
 
-BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagData* self, const BSGeometrySegmentFlagData& other)
+BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagData* self, const BSGeometrySegmentFlagData& arOther)
 {
     self->SegmentDeltas_uiSize = 0;
     self->SegmentDeltas_uiFree = 0;
@@ -3549,7 +3549,7 @@ BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagD
     self->SegmentDeltas_pTerminator = BSTScatterTableKernel_deadbeef_uint_BSFixedString;
     self->SegmentDeltas_pTable = 0;
     BSFixedString_ctor(&self->BaseBoneName);
-    BSGeometrySegmentFlagData_operator_assign(self, &other);
+    BSGeometrySegmentFlagData_operator_assign(self, &arOther);
     return self;
 }
 }   // namespace ns_BSGeometrySegmentFlagData_ctor_VatsEffectControl
@@ -4256,13 +4256,13 @@ struct VatsEffectTargetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t VatsEffectTargetPtrArray::Add(const VatsEffectTargetPtr& item)
+uint32_t VatsEffectTargetPtrArray::Add(const VatsEffectTargetPtr& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(VatsEffectTargetPtr));
     if (index != (uint32_t)-1) {
-        new (&static_cast<VatsEffectTargetPtr*>(data)[index]) VatsEffectTargetPtr(item);
+        new (&static_cast<VatsEffectTargetPtr*>(data)[index]) VatsEffectTargetPtr(aValue);
     }
     return index;
 }
@@ -4437,16 +4437,16 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 32); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 32); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_Allocate
 
 // @f4 0x1401ecd00
 namespace ns_BSTSmallArrayHeapAllocator_32_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
-void BSTSmallArrayHeapAllocator_32_Allocate(void* apArg1, void* apArg2, void* apArg3)
+void BSTSmallArrayHeapAllocator_32_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x20);
+    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x20);
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_32_Allocate
 
@@ -4482,7 +4482,7 @@ void BSTScatterTableBase_dtor_uint_BSFixedString(void*);
 void BSTArrayHeapAllocator_Deallocate(Object*);
 void BSFixedString_dtor(void*);
 
-void BSTArray_Clear_GeometrySegmentState(Object* apArg1, unsigned char apArg2)
+void BSTArray_Clear_GeometrySegmentState(Object* apArg1, unsigned char abFreeMemory)
 {
     Object2* value13 = apArg1->m0;
     if (apArg1->m0 != 0)
@@ -4515,7 +4515,7 @@ void BSTArray_Clear_GeometrySegmentState(Object* apArg1, unsigned char apArg2)
             } while ((cur3) != 0);
             value11 = cur;
         }
-        if (apArg2 != 0)
+        if (abFreeMemory != 0)
         {
             BSTArrayHeapAllocator_Deallocate(apArg1);
         }
@@ -4560,7 +4560,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Releases every element, then empties the array (and frees its storage when asked).
-void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool freeMemory)
+void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool abFreeMemory)
 {
     Counted** items = static_cast<Counted**>(data);
     if (items)
@@ -4580,7 +4580,7 @@ void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool freeMemory)
                 ++items;
             } while (--remaining);
         }
-        if (freeMemory)
+        if (abFreeMemory)
         {
             Deallocate();
         }
@@ -4614,7 +4614,7 @@ struct RefCountedArray {
 
 void BSScrapArrayAllocator_Deallocate(void*);
 
-void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool freeMemory)
+void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -4629,7 +4629,7 @@ void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear(RefCou
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(array);
         }
         array->base.size = 0;
@@ -4788,12 +4788,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString
 
@@ -4864,10 +4864,10 @@ struct Unknown_Buffer {
     Unknown_Object** entries;
 };
 
-void BSTArray_DestructItems_VatsEffectTarget(Unknown_Buffer* buffer, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_VatsEffectTarget(Unknown_Buffer* buffer, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Unknown_Object** entry = buffer->entries + index;
-    for (uint32_t i = 0; i < count; ++i, ++entry) {
+    Unknown_Object** entry = buffer->entries + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++entry) {
         Unknown_Object* object = *entry;
         if (object && _InterlockedDecrement(&object->refCount) == 0) {
             VatsEffectTarget_dtor(object);
@@ -4884,7 +4884,7 @@ void BSTArray_DestructItems_VatsEffectTarget(Unknown_Buffer* buffer, uint32_t in
 namespace ns_BSTArray_DestructItems_BSGeometrySegmentData {
 class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
 struct RefPtrArray { void* owner; RefCounted** data; void ReleaseRange(uint32_t index, uint32_t count); };
-void RefPtrArray::ReleaseRange(uint32_t index, uint32_t count) { RefCounted** p = data + index; for (uint32_t i = 0; i < count; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
+void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { RefCounted** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 }   // namespace ns_BSTArray_DestructItems_BSGeometrySegmentData
 
 // @f4 0x1401ed240
@@ -4911,11 +4911,11 @@ struct SmallRefArray
     };
 };
 
-void BSTArray_DestructItems_NiAVObject(SmallRefArray* a_array, unsigned int a_index, unsigned int a_count)
+void BSTArray_DestructItems_NiAVObject(SmallRefArray* a_array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     RefCountedObject** entries = (a_array->header & 0x80000000) ? a_array->inlineEntries : a_array->heapEntries;
-    RefCountedObject** entry = entries + a_index;
-    for (unsigned int i = 0; i < a_count; ++i) {
+    RefCountedObject** entry = entries + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i) {
         RefCountedObject* object = entry[i];
         if (object && _InterlockedDecrement(&object->refCount) == 0) {
             object->DeleteThis();
@@ -4957,13 +4957,13 @@ extern char BSGeometrySegmentFlagData_SegmentBoneDefaultC[];
 void BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 unsigned __int64 BSGeometrySegmentFlagData_SetSegmentBoneName(void*, unsigned int, void*);
 
-void VatsEffectTarget::HighlightPart(unsigned int auiArg1, unsigned int auiArg2)
+void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSegmentIndex)
 {
 	if (!bPartiallyLit)
 	{
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
-	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)((unsigned int)auiPart) << 8) | (unsigned char)((unsigned int)auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
 	unsigned __int64 v0 = setSegmentBoneName;
 	bPartiallyLit = 1;
 }
@@ -4983,10 +4983,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSGeometrySegmentData(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSGeometrySegmentData(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_BSGeometrySegmentData
 
@@ -5000,9 +5000,9 @@ struct BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray : BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_VatsEffectTarget
 
@@ -5165,9 +5165,9 @@ extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
 unsigned __int64 BSGeometrySegmentFlagData_GetSegmentBoneName(unsigned __int64, unsigned int);
 void operator_ne_BSFixedString_char(void*, unsigned __int64);
 
-void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiArg1)
+void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiPart)
 {
-	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, ((unsigned char)auiArg1 << 0x10) | 0xff00);
+	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, ((unsigned char)auiPart << 0x10) | 0xff00);
 	operator_ne_BSFixedString_char(BSGeometrySegmentFlagData_SegmentBoneDisabledC, segmentBoneName);
 }
 }   // namespace ns_VatsEffectTarget_QPartLit
@@ -5188,14 +5188,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(VatsEffectTarget* resource)
+void ReleaseReferencedResourceStorage(VatsEffectTarget* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        VatsEffectTarget_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        VatsEffectTarget_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_VatsEffectTarget_Release
@@ -5258,8 +5258,8 @@ public:
 
 // src: reasoned
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::RemoveRange(uint32_t a_index, uint32_t a_count) {
-    if (a_count == size) {
+void BSTArray<T, Allocator>::RemoveRange(uint32_t aiIndex, uint32_t aiHowMany) {
+    if (aiHowMany == size) {
         if (data) {
             uint32_t count = size;
             T* it = static_cast<T*>(data);
@@ -5269,9 +5269,9 @@ void BSTArray<T, Allocator>::RemoveRange(uint32_t a_index, uint32_t a_count) {
             size = 0;
         }
     } else {
-        BSTArray_DestructItems_VatsEffectTarget(a_index, a_count);
-        MoveItems(data, a_index, a_index + a_count, size - a_index - a_count, sizeof(T));
-        size -= a_count;
+        BSTArray_DestructItems_VatsEffectTarget(aiIndex, aiHowMany);
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(T));
+        size -= aiHowMany;
     }
 }
 
@@ -5397,15 +5397,15 @@ struct Arr {
 void BSTArray_DestructItems_VatsEffectTarget(Arr* arr);
 
 // Erases len items at start, compacting the tail with MoveItems.
-void BSTArray_RemoveFast_BSTSmartPointer_VatsEffectTarget(Arr* arr, uint32_t start, uint32_t len)
+void BSTArray_RemoveFast_BSTSmartPointer_VatsEffectTarget(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = arr->base.size - start - len;
-    uint32_t n = len;
-    if (remaining < len)
+    uint32_t remaining = arr->base.size - aiIndex - aiHowMany;
+    uint32_t n = aiHowMany;
+    if (remaining < aiHowMany)
         n = remaining;
     BSTArray_DestructItems_VatsEffectTarget(arr);
-    arr->base.MoveItems(arr->data, start, arr->base.size - n, n, 8);
-    arr->base.size -= len;
+    arr->base.MoveItems(arr->data, aiIndex, arr->base.size - n, n, 8);
+    arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_uint
 
@@ -5495,11 +5495,11 @@ struct VatsEffectTarget_GeometrySegmentStateArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Grows or shrinks the block to room for newSize items.
-void VatsEffectTarget_GeometrySegmentStateArray::SetAllocSize(uint32_t newSize)
+void VatsEffectTarget_GeometrySegmentStateArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 64  /* sizeof(VatsEffectTarget::GeometrySegmentState) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 64  /* sizeof(VatsEffectTarget::GeometrySegmentState) */);
 }
 }   // namespace ns_BSTArray_SetAllocSize_GeometrySegmentState
 
@@ -5515,11 +5515,11 @@ struct BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray : BS
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::SetAllocSize(uint32_t newSize)
+void BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 8  /* sizeof(BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 8  /* sizeof(BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>) */);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSTSmartPointer_VatsEffectTarget
 

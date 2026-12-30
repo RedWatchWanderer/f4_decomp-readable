@@ -27,9 +27,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenMorphData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSFaceGenMorphData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -51,8 +51,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BSFaceGenMorphData_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenMorphData_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -187,17 +187,17 @@ void BSFaceGenMorph_ApplyMorphs(int count, BSFaceGenMorphDataHead_ApplyDynamicMo
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_ctor(this); }
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::~BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_dtor(this); }
 
-bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, const void* name, BSTriShape* target, float value, bool absolute)
+bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, const void* arMorphName, BSTriShape* apGeom, float afModifier, bool abApplyToBase)
 {
     bool applied = false;
-    BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch scratch;
-    BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph* morph = BSFaceGenMorphDataHead_GetDynamicMorph(owner, &scratch, name);
-    if (morph)
+    BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch maccess;
+    BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph* pm = BSFaceGenMorphDataHead_GetDynamicMorph(owner, &maccess, arMorphName);
+    if (pm)
     {
-        if (absolute)
-            BSFaceGenMorph_ApplyMorphsToBase(1, &morph, &value, target);
+        if (abApplyToBase)
+            BSFaceGenMorph_ApplyMorphsToBase(1, &pm, &afModifier, apGeom);
         else
-            BSFaceGenMorph_ApplyMorphs(1, &morph, 0, &value, target);
+            BSFaceGenMorph_ApplyMorphs(1, &pm, 0, &afModifier, apGeom);
         applied = true;
     }
     return applied;
@@ -396,24 +396,24 @@ struct BSFaceGenMorphDataHead
 };
 
 // Copies up to 176 names from the table into the list, under the table lock.
-void BSFaceGenMorphDataHead::BSFaceGenMorphDataHead_GetDiffMorphNames(void* list)
+void BSFaceGenMorphDataHead::BSFaceGenMorphDataHead_GetDiffMorphNames(void* arMorphNamesA)
 {
-    TableLock lock;
-    CompactingStore_Accessor_ctor(&lock);
+    TableLock maccess;
+    CompactingStore_Accessor_ctor(&maccess);
     uint32_t count = rTri->count;
     if (count > 0xB0)
         count = 0xB0;
     for (uint32_t i = 0; i < count; ++i)
     {
-        const void* name = FffTriFileDataS_GetDiffMorph(rTri, &lock, i);
+        const void* name = FffTriFileDataS_GetDiffMorph(rTri, &maccess, i);
         if (name)
         {
-            void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(list);
+            void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(arMorphNamesA);
             if (slot)
                 BSFixedString_ctor_2(slot, name);
         }
     }
-    CompactingStore_Accessor_dtor(&lock);
+    CompactingStore_Accessor_dtor(&maccess);
 }
 }   // namespace ns_BSFaceGenMorphDataHead_GetDiffMorphNames
 
@@ -432,19 +432,19 @@ struct LookupOwner {
     void* FindRecord(void* context, uint8_t key);
 };
 
-void* LookupOwner::FindRecord(void* context, uint8_t key)
+void* LookupOwner::FindRecord(void* arAccessor, uint8_t aeMatchingIndex)
 {
     void* found = nullptr;
     for (uint32_t i = 0; i < 0x6c; i += 2) {
         if (found)
             break;
-        if (mapping[i] == key) {
+        if (mapping[i] == aeMatchingIndex) {
             uint32_t slot = mapping[i + 1];
             void* match = nullptr;
             if (slot < 0xb0)
-                match = FffTriFileDataS_GetDiffMorph(records, context, slot);
+                match = FffTriFileDataS_GetDiffMorph(records, arAccessor, slot);
             else if (slot < 0xff)
-                match = FffTriFileDataS_GetStatMorph(records, context, slot - 0xb0);
+                match = FffTriFileDataS_GetStatMorph(records, arAccessor, slot - 0xb0);
             found = match;
         }
     }
@@ -476,19 +476,19 @@ struct BSFaceGenMorphDataHead {
 };
 
 // Finds the listed model whose key equals key; indices below 0xb0 are primary, 0xb0 to 0xfe secondary.
-BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* owner, const BSFixedString* key) const {
+BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* arAccessor, const BSFixedString* arMorphName) const {
     for (uint32_t i = 0; i < DynamicMorphA_iSize; ++i) {
         const uint8_t* bytes = (flags & 0x80000000) ? localBytes : DynamicMorphA_ExtendedBuffer_Core_Buffer;
         uint32_t index = bytes[i];
         BSFixedString* model;
         if (index < 0xb0) {
-            model = FffTriFileDataS_GetDiffMorph(rTri, owner, index);
+            model = FffTriFileDataS_GetDiffMorph(rTri, arAccessor, index);
         } else if (index < 0xff) {
-            model = FffTriFileDataS_GetStatMorph(rTri, owner, index - 0xb0);
+            model = FffTriFileDataS_GetStatMorph(rTri, arAccessor, index - 0xb0);
         } else {
             continue;
         }
-        if (model && model->pData == key->pData) {
+        if (model && model->pData == arMorphName->pData) {
             return model;
         }
     }
@@ -510,15 +510,15 @@ struct BSFaceGenMorphDataHair {
     uint32_t uiHairMorphIndex;
 };
 
-extern "C" BSFaceGenMorphDataHair* BSFaceGenMorphDataHair_ctor(BSFaceGenMorphDataHair* self, void* param)
+extern "C" BSFaceGenMorphDataHair* BSFaceGenMorphDataHair_ctor(BSFaceGenMorphDataHair* self, void* arFaceGenTri)
 {
     self->vtable = &NiRefObject_vftable;
     self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    self->rTri = param;
+    self->rTri = arFaceGenTri;
     self->vtable = &BSFaceGenMorphDataHair_vftable;
     uint32_t value = 0xFF;
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param) + 0x10) > 0) {
+    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arFaceGenTri) + 0x10) > 0) {
         value = 0;
     }
     self->uiHairMorphIndex = value;
@@ -800,19 +800,19 @@ struct BSTriShape {
     uint32_t unk150;
 };
 
-extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(BSFaceGenBaseMorphExtraData* self, BSTriShape* other)
+extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(BSFaceGenBaseMorphExtraData* self, BSTriShape* apGeom)
 {
-    if (other == nullptr) {
+    if (apGeom == nullptr) {
         return;
     }
-    void* rdi = BSDynamicTriShape_LockDynamicDataForRead(other);
-    uint64_t ebx = other->unk150;
-    uint8_t local[0x10];
+    void* rdi = BSDynamicTriShape_LockDynamicDataForRead(apGeom);
+    uint64_t ebx = apGeom->unk150;
+    uint8_t maccess[0x10];
     ebx = (ebx >> 2) & 0x3c;
-    CompactingStore_Accessor_ctor(local);
+    CompactingStore_Accessor_ctor(maccess);
     BSGraphics_Utility_ConvertHALFToNiPoint3Stream(rdi, self->pBaseVerts, self->iVertsModelCount, static_cast<uint32_t>(ebx));
-    BSDynamicTriShape_UnlockDynamicData(other);
-    CompactingStore_Accessor_dtor(local);
+    BSDynamicTriShape_UnlockDynamicData(apGeom);
+    CompactingStore_Accessor_dtor(maccess);
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_ResetAllBaseVertices
 
@@ -886,13 +886,13 @@ struct Node {
 int ExtractWrinkleDataFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = ExtractWrinkleDataFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1224,10 +1224,10 @@ public:
 };
 
 template <>
-uint32_t BSTArray<uint8_t, BSTSmallArrayHeapAllocator<4>>::Add(uint8_t&& item) {
+uint32_t BSTArray<uint8_t, BSTSmallArrayHeapAllocator<4>>::Add(uint8_t&& amValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>> func(this);
     uint32_t idx = AddUninitialized(func, GetCapacity(), sizeof(uint8_t));
-    ::new (static_cast<uint8_t*>(GetData()) + idx) uint8_t(item);
+    ::new (static_cast<uint8_t*>(GetData()) + idx) uint8_t(amValue);
     return idx;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Add
@@ -1270,10 +1270,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 10
 };
 
-void SmallArray::BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;

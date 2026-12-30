@@ -41,10 +41,10 @@ namespace ns_MagicCaster_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicCaster_lambda_3917b636_operator_call
@@ -56,10 +56,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool MagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1012,7 +1012,7 @@ void MagicCaster_FindTargets_uint(char*, float, uint32_t*, char*, uint8_t, uint8
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, bool abLoadCast)
 {
-    uint32_t out1;
+    uint32_t uitargetCount;
     if (apSpell != 0) {
         char* value1 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<char**>((self + 0x28)) = apSpell;
@@ -1020,8 +1020,8 @@ void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, 
         char* value3 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x30)) = 0;
         (*reinterpret_cast<void (***)(char*, char*)>(self))[17](self, apSpell);
-        out1 = 0x0;
-        MagicCaster_FindTargets_uint(self, 0.0f, &out1, apSource, abLoadCast, 0x0);
+        uitargetCount = 0x0;
+        MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
 }
 }   // namespace ns_MagicCaster_CastWornEnchantment
@@ -2957,10 +2957,10 @@ struct MagicCaster {
 extern bool BSSoundHandle_IsValid(const uint64_t* handle);
 extern bool BSSoundHandle_Release(uint64_t* handle, bool release);
 
-void MagicCaster::ReleaseSound(uint32_t index)
+void MagicCaster::ReleaseSound(uint32_t aeID)
 {
-    if (BSSoundHandle_IsValid(&hSounds_pBuffer[index])) {
-        BSSoundHandle_Release(&hSounds_pBuffer[index], true);
+    if (BSSoundHandle_IsValid(&hSounds_pBuffer[aeID])) {
+        BSSoundHandle_Release(&hSounds_pBuffer[aeID], true);
     }
 }
 }   // namespace ns_MagicCaster_ReleaseSound
@@ -3179,14 +3179,14 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140c67c60
-bool MagicCaster::TestProjectilePlacement(const EffectItem& effect, const bhkPickData& pickData)
+bool MagicCaster::TestProjectilePlacement(const EffectItem& arEffect, const bhkPickData& arPickData)
 {
-    const EffectSetting* setting = effect.effectSetting;
+    const EffectSetting* setting = arEffect.effectSetting;
     if (setting->delivery == 4 && setting->projectileBase) {
-        if (pickData.ignoreHit || !pickData.HasHit()) {
+        if (arPickData.ignoreHit || !arPickData.HasHit()) {
             return false;
         }
-        int32_t layer = pickData.collisionFilterInfo & 0x7F;
+        int32_t layer = arPickData.collisionFilterInfo & 0x7F;
         switch (layer) {
         case 17:
         case 13:
@@ -3382,10 +3382,10 @@ public:
 };
 
 // src: PDB 1.10.155 (function name)
-void MagicCaster::PlayReleaseSound(MagicItem* spell)
+void MagicCaster::PlayReleaseSound(MagicItem* apSpell)
 {
     bool playRelease = true;
-    if (spell->GetCastingType() == MagicSystem::CONCENTRATION) {
+    if (apSpell->GetCastingType() == MagicSystem::CONCENTRATION) {
         PlaySound(MagicSystem::ESSID_CAST_LOOP);
         Actor* caster = GetCasterAsActor();
         playRelease = caster && caster == TESObjectREFR_pPlayerRefr;
@@ -3393,7 +3393,7 @@ void MagicCaster::PlayReleaseSound(MagicItem* spell)
     if (playRelease) {
         PlaySound(MagicSystem::ESSID_RELEASE);
     }
-    SendCastingDetectionEvent(spell);
+    SendCastingDetectionEvent(apSpell);
 }
 }   // namespace ns_MagicCaster_PlayReleaseSound
 
@@ -3786,10 +3786,10 @@ struct KindFilter
     uint8_t excluded;   // 19
 };
 
-bool KindFilter::Accepts(Reference* reference) const
+bool KindFilter::Accepts(Reference* apItemToCast) const
 {
-    if (reference && MagicItem_IsPermanent(reference)) {
-        uint32_t kind = reference->GetKind();
+    if (apItemToCast && MagicItem_IsPermanent(apItemToCast)) {
+        uint32_t kind = apItemToCast->GetKind();
         uint32_t requiredKind = GetRequired();
         uint32_t excludedKind = GetExcluded();
         if (kind == requiredKind || (requiredKind == 14 && kind != excludedKind))
@@ -3830,10 +3830,10 @@ namespace ns_MagicCaster_lambda_817c5312_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicCaster_lambda_817c5312_operator_call
@@ -3854,10 +3854,10 @@ namespace ns_MagicCaster_lambda_a33d9f8c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicCaster_lambda_a33d9f8c_operator_call
@@ -3869,10 +3869,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicCaster_lambda_cddf3ba0_operator_call(void* context, ManagedObject* const& object)
+bool MagicCaster_lambda_cddf3ba0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3889,10 +3889,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicCaster_lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& object)
+bool MagicCaster_lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3922,9 +3922,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool MagicCaster_lambda_2d22699f_helper_func_cdecl(EventSink* sink)
+bool MagicCaster_lambda_2d22699f_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MagicCaster_lambda_2d22699f_helper_func_cdecl
@@ -3936,10 +3936,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicCaster_lambda_88029055_operator_call(void* context, ManagedObject* const& object)
+bool MagicCaster_lambda_88029055_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3956,10 +3956,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicCaster_lambda_88029055_helper_func_cdecl(ManagedObject* const& object)
+bool MagicCaster_lambda_88029055_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3982,10 +3982,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int MagicCaster_lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** slot)
+int MagicCaster_lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_MagicCaster_lambda_e2ba4da9_operator_call
@@ -4013,10 +4013,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int MagicCaster_lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** slot)
+int MagicCaster_lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_MagicCaster_lambda_5de3dc32_operator_call
@@ -4091,11 +4091,11 @@ struct ElementList {
 int MagicCaster_lambda_6aec5a6b_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_6aec5a6b(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_6aec5a6b(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = MagicCaster_lambda_6aec5a6b_operator_call(context, &element);
+        result = MagicCaster_lambda_6aec5a6b_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -4150,11 +4150,11 @@ struct MagicTarget {
 void BSTArray_ForEach_lambda_6aec5a6b(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_lambda_6aec5a6b(node, arg);
+        BSTArray_ForEach_lambda_6aec5a6b(node, arFunc);
         --node->busy;
     }
 }
@@ -4787,29 +4787,29 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: PC_PDB_2019 0x140c69ed0
-bool Arr::SetSize(uint32_t newSize) {
+bool Arr::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(SoundHandle));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SoundHandle));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(SoundHandle));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(SoundHandle));
         }
         if (ok) {
-            ConstructDefaultItems(size, newSize - size);
+            ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize < size) {
+    } else if (aiNewSize < size) {
     } else {
-        ConstructDefaultItems(size, newSize - size);
+        ConstructDefaultItems(size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }

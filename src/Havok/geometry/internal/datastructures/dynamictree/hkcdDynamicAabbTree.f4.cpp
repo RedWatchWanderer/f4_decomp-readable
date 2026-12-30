@@ -300,12 +300,12 @@ template <>
 template <>
 hkSimdFloat32 TreeQueries::rayCast(const TreeStorage& tree, const hkcdRay& ray, RaycastQuery& query)
 {
-    RayCastWrapper<RaycastQuery> wrapper(query, ray);
+    RayCastWrapper<RaycastQuery> masterQuery(query, ray);
     {
         hkcdTreeQueriesStacks::Dynamic<64, hkUint32> stack;
-        unary(tree, stack, wrapper);
+        unary(tree, stack, masterQuery);
     }
-    return wrapper.m_ray.m_direction.getComponent<3>();
+    return masterQuery.m_ray.m_direction.getComponent<3>();
 }
 }   // namespace ns_hkcdTreeQueries_rayCast_hkcdDynamicTree_DefaultTree48Storage_hkcdRay
 

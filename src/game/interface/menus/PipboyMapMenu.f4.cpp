@@ -163,10 +163,10 @@ public:
 };
 
 // Keeps the movie's map page object; tells it at once when the map textures are already loaded.
-void PipboyMapMenu::SetMapPageObj(Scaleform::GFx::Value& object)
+void PipboyMapMenu::SetMapPageObj(Scaleform::GFx::Value& arObj)
 {
     ScopedMemoryContext context(0x44);
-    mapPageObj.Scaleform_GFx_Value_operator_assign(object);
+    mapPageObj.Scaleform_GFx_Value_operator_assign(arObj);
     if (texturesLoaded) {
         mapPageObj.Invoke("onMapTexturesLoaded", 0, 0, 0);
     }
@@ -230,33 +230,33 @@ inline void SetCoordinate(MovieValue& corner, const char* axis, PipNumber* numbe
     corner.Set(axis, coordinate);
 }
 void PipboyMapMenu_UpdateData(PipboyMapMenu* menu) {
-    MovieValue tab;
+    MovieValue currTab;
     bool local = false;
-    menu->display->Get("CurrentTab", tab);
-    if (tab.GetType() == MovieValue::UInt) local = tab.data.integer == 1;
-    MovieValue markers;
-    menu->display->Get(local ? "LocalMapMarkers" : "WorldMapMarkers", markers);
-    if (markers.GetType() == MovieValue::Array)
-        PipboyMapMenu_UpdateMarkers(menu, &markers, local ? 1u : 0u);
+    menu->display->Get("CurrentTab", currTab);
+    if (currTab.GetType() == MovieValue::UInt) local = currTab.data.integer == 1;
+    MovieValue MarkersArrayObj;
+    menu->display->Get(local ? "LocalMapMarkers" : "WorldMapMarkers", MarkersArrayObj);
+    if (MarkersArrayObj.GetType() == MovieValue::Array)
+        PipboyMapMenu_UpdateMarkers(menu, &MarkersArrayObj, local ? 1u : 0u);
     MapData* map = &BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map;
     PipObject* coordinates = local ? map->local : map->world;
-    MovieValue cornerNW;
-    menu->display->Get(local ? "LocalMapNWCorner" : "WorldMapNWCorner", cornerNW);
-    if (cornerNW.IsObject()) {
-        SetCoordinate(cornerNW, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthWestXKeySC));
-        SetCoordinate(cornerNW, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthWestYKeySC));
+    MovieValue mapNWCorner;
+    menu->display->Get(local ? "LocalMapNWCorner" : "WorldMapNWCorner", mapNWCorner);
+    if (mapNWCorner.IsObject()) {
+        SetCoordinate(mapNWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthWestXKeySC));
+        SetCoordinate(mapNWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthWestYKeySC));
     }
-    MovieValue cornerNE;
-    menu->display->Get(local ? "LocalMapNECorner" : "WorldMapNECorner", cornerNE);
-    if (cornerNE.IsObject()) {
-        SetCoordinate(cornerNE, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthEastXKeySC));
-        SetCoordinate(cornerNE, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthEastYKeySC));
+    MovieValue mapNECorner;
+    menu->display->Get(local ? "LocalMapNECorner" : "WorldMapNECorner", mapNECorner);
+    if (mapNECorner.IsObject()) {
+        SetCoordinate(mapNECorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthEastXKeySC));
+        SetCoordinate(mapNECorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthEastYKeySC));
     }
-    MovieValue cornerSW;
-    menu->display->Get(local ? "LocalMapSWCorner" : "WorldMapSWCorner", cornerSW);
-    if (cornerSW.IsObject()) {
-        SetCoordinate(cornerSW, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsSouthWestXKeySC));
-        SetCoordinate(cornerSW, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsSouthWestYKeySC));
+    MovieValue mapSWCorner;
+    menu->display->Get(local ? "LocalMapSWCorner" : "WorldMapSWCorner", mapSWCorner);
+    if (mapSWCorner.IsObject()) {
+        SetCoordinate(mapSWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsSouthWestXKeySC));
+        SetCoordinate(mapSWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsSouthWestYKeySC));
     }
     if (local) {
         MovieValue location(PipboyMapData_GetCurrCellName(map));
@@ -814,36 +814,36 @@ static inline bool NotSame(const TESWorldSpace* apWorld, const TESWorldSpace* ap
 // src: PC_PDB_2019 0x140b86720
 void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apMovie)
 {
-    BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> unmolestedLinkedWorkshopLocs;
     BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> linkedWorkshopLocs;
+    BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> unmolestedLinkedWorkshopLocs;
     Value sfTravelLocationMarker;
-    BGSLocation::GetLinkedLocations(*AsKeyword(Workshop_WorkshopLocationShareResourcesKeyword_pForm), unmolestedLinkedWorkshopLocs);
     BGSLocation::GetLinkedLocations(*AsKeyword(Workshop_WorkshopLocationShareResourcesKeyword_pForm), linkedWorkshopLocs);
+    BGSLocation::GetLinkedLocations(*AsKeyword(Workshop_WorkshopLocationShareResourcesKeyword_pForm), unmolestedLinkedWorkshopLocs);
     {
         // Q14: restrict lets the table read move ahead of the functor stores
         PipboyDataManager* __restrict pManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-        AddTravelLocationMarker addMarker = { &apMovie, &sfTravelLocationMarker, &unmolestedLinkedWorkshopLocs, &arMarkerArray };
+        AddTravelLocationMarker addMarker = { &apMovie, &sfTravelLocationMarker, &linkedWorkshopLocs, &arMarkerArray };
         PipboyObjectTable::iterator it = pManager->ObjectTable.begin();
         PipboyObjectTable::iterator last = pManager->ObjectTable.end();
         for (int result = 1; it != last && result == 1; ++it)
             result = addMarker(it->key, it->value);
     }
 
-    for (unsigned int index = 0; index < unmolestedLinkedWorkshopLocs.GetSize(); ++index)
+    for (unsigned int index = 0; index < linkedWorkshopLocs.GetSize(); ++index)
     {
         unsigned int locUnlinked;
         unsigned int locLinked;
-        if (unmolestedLinkedWorkshopLocs[index].first >= arMarkerArray.GetArraySize() &&
-            unmolestedLinkedWorkshopLocs[index].second < arMarkerArray.GetArraySize())
+        if (linkedWorkshopLocs[index].first >= arMarkerArray.GetArraySize() &&
+            linkedWorkshopLocs[index].second < arMarkerArray.GetArraySize())
         {
-            locUnlinked = unmolestedLinkedWorkshopLocs[index].first;
-            locLinked = linkedWorkshopLocs[index].second;
+            locUnlinked = linkedWorkshopLocs[index].first;
+            locLinked = unmolestedLinkedWorkshopLocs[index].second;
         }
-        else if (unmolestedLinkedWorkshopLocs[index].second >= arMarkerArray.GetArraySize() &&
-                 unmolestedLinkedWorkshopLocs[index].first < arMarkerArray.GetArraySize())
+        else if (linkedWorkshopLocs[index].second >= arMarkerArray.GetArraySize() &&
+                 linkedWorkshopLocs[index].first < arMarkerArray.GetArraySize())
         {
-            locUnlinked = unmolestedLinkedWorkshopLocs[index].second;
-            locLinked = linkedWorkshopLocs[index].first;
+            locUnlinked = linkedWorkshopLocs[index].second;
+            locLinked = unmolestedLinkedWorkshopLocs[index].first;
         }
         else
         {
@@ -877,23 +877,23 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
 
                 bool bFound = false;
                 bool bSameWorld = false;
-                int markerArrayIndex = 0x7fffffff;
+                int door = 0x7fffffff;
                 for (int i = (int)retPath.PathA.GetSize() - 1; !bFound && i >= 0; --i)
                 {
                     if (retPath.PathA[i].bValid && (unsigned int)i < retPath.DoorA.GetSize())
                     {
                         TESObjectREFRHandle doorHandle(retPath.DoorA[i].pDoor);
-                        TESObjectREFRPtr door;
-                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(doorHandle, door);
+                        TESObjectREFRPtr sptrackingRef;
+                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(doorHandle, sptrackingRef);
                         TESWorldSpace* pWorld = spLinkedMarker->GetWorldspace();
-                        while (door && !bSameWorld && pWorld)
+                        while (sptrackingRef && !bSameWorld && pWorld)
                         {
-                            for (TESWorldSpace* pDoorWorld = door->GetWorldspace(); NotSame(pDoorWorld, pWorld, bSameWorld); pDoorWorld = pDoorWorld->GetParentWorldSimple()) { }
+                            for (TESWorldSpace* pDoorWorld = sptrackingRef->GetWorldspace(); NotSame(pDoorWorld, pWorld, bSameWorld); pDoorWorld = pDoorWorld->GetParentWorldSimple()) { }
                             pWorld = pWorld->GetParentWorldSimple();
                         }
                         if (bSameWorld)
                         {
-                            markerArrayIndex = i;
+                            door = i;
                             bFound = true;
                         }
                     }
@@ -901,10 +901,10 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
 
                 if (bSameWorld)
                 {
-                    unsigned int uiRemoved = 0;
+                    unsigned int markerArrayIndex = 0;
                     // Q14: restrict lets the table read move ahead of the functor stores
                     PipboyDataManager* __restrict pManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-                    UnlinkWorkshopLocation unlink = { &retPath, &markerArrayIndex, &unmolestedLinkedWorkshopLocs, &index, &arMarkerArray, &uiRemoved };
+                    UnlinkWorkshopLocation unlink = { &retPath, &door, &linkedWorkshopLocs, &index, &arMarkerArray, &markerArrayIndex };
                     PipboyObjectTable::iterator it = pManager->ObjectTable.begin();
                     PipboyObjectTable::iterator last = pManager->ObjectTable.end();
                     for (int result = 1; it != last && result == 1; ++it)
@@ -914,18 +914,18 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
             }
         }
 
-        if (unmolestedLinkedWorkshopLocs[index].first < arMarkerArray.GetArraySize() &&
-            unmolestedLinkedWorkshopLocs[index].second < arMarkerArray.GetArraySize())
+        if (linkedWorkshopLocs[index].first < arMarkerArray.GetArraySize() &&
+            linkedWorkshopLocs[index].second < arMarkerArray.GetArraySize())
         {
             Value markerObj;
             Value linkedLocArray;
-            arMarkerArray.GetElement(unmolestedLinkedWorkshopLocs[index].first, &markerObj);
+            arMarkerArray.GetElement(linkedWorkshopLocs[index].first, &markerObj);
             if (!markerObj.GetMember(str_workshopLinkedLocs, &linkedLocArray))
             {
                 apMovie->CreateArray(&linkedLocArray);
                 markerObj.SetMember(str_workshopLinkedLocs, linkedLocArray);
             }
-            linkedLocArray.PushBack(Value(unmolestedLinkedWorkshopLocs[index].second));
+            linkedLocArray.PushBack(Value(linkedWorkshopLocs[index].second));
         }
     }
 }
@@ -1097,14 +1097,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b87140
-void PipboyMapMenu::UpdatePlayerMarker(Scaleform::GFx::Value& markers, Scaleform::GFx::Movie* movie,
-                                      MapMarker::MARKER_SCOPE scope) {
-    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPlayerMarker(scope);
-    Scaleform::GFx::Value value;
-    movie->CreateObject(&value);
-    UpdateMarker(value, marker, str_empty, kPlayer);
-    value.SetMember("rotation", Scaleform::GFx::Value(marker.GetPrimitiveMember<float>(PipboyMapData_MarkerRotationKeySC)->Value));
-    markers.PushBack(value);
+void PipboyMapMenu::UpdatePlayerMarker(Scaleform::GFx::Value& arMarkerArray, Scaleform::GFx::Movie* apMovie,
+                                      MapMarker::MARKER_SCOPE aeScope) {
+    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPlayerMarker(aeScope);
+    Scaleform::GFx::Value sfPlayerMarker;
+    apMovie->CreateObject(&sfPlayerMarker);
+    UpdateMarker(sfPlayerMarker, marker, str_empty, kPlayer);
+    sfPlayerMarker.SetMember("rotation", Scaleform::GFx::Value(marker.GetPrimitiveMember<float>(PipboyMapData_MarkerRotationKeySC)->Value));
+    arMarkerArray.PushBack(sfPlayerMarker);
 }
 }   // namespace ns_PipboyMapMenu_UpdatePlayerMarker
 
@@ -1525,16 +1525,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b872d0
-void PipboyMapMenu::UpdateCustomMarker(Scaleform::GFx::Value& markers, Scaleform::GFx::Movie* movie,
-                                       MapMarker::MARKER_SCOPE scope)
+void PipboyMapMenu::UpdateCustomMarker(Scaleform::GFx::Value& arMarkerArray, Scaleform::GFx::Movie* apMovie,
+                                       MapMarker::MARKER_SCOPE aeScope)
 {
-    PipboyObject* markerObject = PipboyMapData_GetCustomMarker(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapMarkers, scope);
+    PipboyObject* markerObject = PipboyMapData_GetCustomMarker(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapMarkers, aeScope);
     PipboyValue* isSet = markerObject->GetMember(PipboyMapData_MarkerVisibleKeySC);
     if (static_cast<PipboyPrimitiveValue<bool>*>(isSet)->value) {
-        Scaleform::GFx::Value marker;
-        Scaleform_GFx_Movie_CreateObject(movie, &marker, 0, 0, 0);
-        UpdateMarker(marker, *markerObject, "$PlayerSetMarkerName", kMarkerType_PlayerSet);
-        markers.PushBack(marker);
+        Scaleform::GFx::Value sfCustomMarker;
+        Scaleform_GFx_Movie_CreateObject(apMovie, &sfCustomMarker, 0, 0, 0);
+        UpdateMarker(sfCustomMarker, *markerObject, "$PlayerSetMarkerName", kMarkerType_PlayerSet);
+        arMarkerArray.PushBack(sfCustomMarker);
     }
 }
 }   // namespace ns_PipboyMapMenu_UpdateCustomMarker
@@ -1690,14 +1690,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b87410
-void PipboyMapMenu::UpdatePowerArmorMarker(Scaleform::GFx::Value& markers, Scaleform::GFx::Movie* movie,
-                                         MapMarker::MARKER_SCOPE scope) {
-    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPowerArmorMarker(scope);
+void PipboyMapMenu::UpdatePowerArmorMarker(Scaleform::GFx::Value& arMarkerArray, Scaleform::GFx::Movie* apMovie,
+                                         MapMarker::MARKER_SCOPE aeScope) {
+    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPowerArmorMarker(aeScope);
     if (marker.GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC)->Value) {
-        Scaleform::GFx::Value value;
-        movie->CreateObject(&value);
-        UpdateMarker(value, marker, "$PowerArmorMarkerName", kPowerArmor);
-        markers.PushBack(value);
+        Scaleform::GFx::Value sfPowerArmorMarker;
+        apMovie->CreateObject(&sfPowerArmorMarker);
+        UpdateMarker(sfPowerArmorMarker, marker, "$PowerArmorMarkerName", kPowerArmor);
+        arMarkerArray.PushBack(sfPowerArmorMarker);
     }
 }
 }   // namespace ns_PipboyMapMenu_UpdatePowerArmorMarker
@@ -1880,16 +1880,16 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const BSFixedStringCS
     return (PrimitiveValue<T>*)object->Find(name);
 }
 
-void PipboyMapMenu_UpdateMarker(Value* target, PipboyObject* object, const char* name, uint32_t type)
+void PipboyMapMenu_UpdateMarker(Value* arSfMarker, PipboyObject* arMarkerData, const char* strName, uint32_t aeType)
 {
-    target->SetMember("arrayIndex", PipboyValue_GetId(object));
-    target->SetMember("name", name);
-    target->SetMember("type", type);
-    target->SetMember(str_x, (double)FindMember<float>(object, PipboyMapData_MarkerPositionXKeySC)->value);
-    target->SetMember(str_y, (double)FindMember<float>(object, PipboyMapData_MarkerPositionYKeySC)->value);
-    PrimitiveValue<uint8_t>* height = FindMember<uint8_t>(object, PipboyMapData_MarkerHeightStateKeySC);
+    arSfMarker->SetMember("arrayIndex", PipboyValue_GetId(arMarkerData));
+    arSfMarker->SetMember("name", strName);
+    arSfMarker->SetMember("type", aeType);
+    arSfMarker->SetMember(str_x, (double)FindMember<float>(arMarkerData, PipboyMapData_MarkerPositionXKeySC)->value);
+    arSfMarker->SetMember(str_y, (double)FindMember<float>(arMarkerData, PipboyMapData_MarkerPositionYKeySC)->value);
+    PrimitiveValue<uint8_t>* height = FindMember<uint8_t>(arMarkerData, PipboyMapData_MarkerHeightStateKeySC);
     if (height)
-        target->SetMember("heightState", (uint32_t)height->value);
+        arSfMarker->SetMember("heightState", (uint32_t)height->value);
 }
 }   // namespace ns_PipboyMapMenu_UpdateMarker
 
@@ -1995,12 +1995,12 @@ public:
 extern PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x140b88120
-void PipboyMapMenu::SetPlayerMarker(float x, float y) {
+void PipboyMapMenu::SetPlayerMarker(float afMapX, float afMapY) {
     bool localMap = false;
-    Scaleform::GFx::Value currentTab;
-    root->GetMember("CurrentTab", &currentTab);
-    if (currentTab.IsInt()) {
-        localMap = currentTab.GetInt() == 1;
+    Scaleform::GFx::Value currTab;
+    root->GetMember("CurrentTab", &currTab);
+    if (currTab.IsInt()) {
+        localMap = currTab.GetInt() == 1;
     }
     TESForm* area;
     if (localMap) {
@@ -2013,11 +2013,11 @@ void PipboyMapMenu::SetPlayerMarker(float x, float y) {
         area = WorldCameraMode::DetermineMapWorld();
     }
     if (area) {
-        NiPoint3 position(x, y, 0.0f);
+        NiPoint3 markerMapCoord(afMapX, afMapY, 0.0f);
         if (!localMap && (static_cast<TESWorldSpace*>(area)->worldFlags & 0x40) == 0) {
-            static_cast<TESWorldSpace*>(area)->AdjustMapMarkerCoord(position, true);
+            static_cast<TESWorldSpace*>(area)->AdjustMapMarkerCoord(markerMapCoord, true);
         }
-        pPlayer_2->SetPlayerMapMarker(position, area);
+        pPlayer_2->SetPlayerMapMarker(markerMapCoord, area);
     }
 }
 }   // namespace ns_PipboyMapMenu_SetPlayerMarker
@@ -2085,14 +2085,14 @@ private:
 };
 
 // src: PC_PDB_2019 0x140b88260
-void PipboyMapMenu::OnLeftStickInput(float x, float y) {
+void PipboyMapMenu::OnLeftStickInput(float afXDelta, float afYDelta) {
     MemoryContextScope context(0x44);
     if (mapPage.IsDisplayObject()) {
         const float stickSpeed = fMapMoveSpeedMult_G_uValue_str;
-        const float panX = stickSpeed * x * appTimer_fRealTimeDelta;
-        const float panY = stickSpeed * y * appTimer_fRealTimeDelta;
-        Scaleform::GFx::Value args[2] = { panX, panY };
-        mapPage.Invoke("OnLeftStickInput", nullptr, args, 2);
+        const float panX = stickSpeed * afXDelta * appTimer_fRealTimeDelta;
+        const float panY = stickSpeed * afYDelta * appTimer_fRealTimeDelta;
+        Scaleform::GFx::Value params[2] = { panX, panY };
+        mapPage.Invoke("OnLeftStickInput", nullptr, params, 2);
     }
 }
 }   // namespace ns_PipboyMapMenu_OnLeftStickInput
@@ -2177,13 +2177,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b883b0
-void PipboyMapMenu::OnRightStickInput(float self, float afXDelta)
+void PipboyMapMenu::OnRightStickInput(float afXDelta, float afYDelta)
 {
     ScrapHeapContextScope scope(0x44);
     if ((uiState & 0x8f) == 0x0a)
     {
-        Scaleform::GFx::Value args[2] = { Scaleform::GFx::Value(self), Scaleform::GFx::Value(afXDelta) };
-        pInterface->Invoke(pValue, 0, str_OnRightStickInput, args, 2, (uiState & 0x8f) == 0x0a);
+        Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(afXDelta), Scaleform::GFx::Value(afYDelta) };
+        pInterface->Invoke(pValue, 0, str_OnRightStickInput, params, 2, (uiState & 0x8f) == 0x0a);
     }
 }
 }   // namespace ns_PipboyMapMenu_OnRightStickInput

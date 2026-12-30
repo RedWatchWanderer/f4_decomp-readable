@@ -373,9 +373,9 @@ struct Array {
  CollidablePinchingData* data; int count; int capacity;
  void hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value);
 };
-void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(CollidablePinchingData));
- new (data+count) CollidablePinchingData(value);
+void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& alloc, const CollidablePinchingData& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(CollidablePinchingData));
+ new (data+count) CollidablePinchingData(t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack
@@ -390,11 +390,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
         return res;
     }
     *res = 0;
@@ -413,7 +413,7 @@ struct Cls {
     uint32_t capacity;
 };
 
-extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** item)
+extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** e)
 {
     uint32_t cap = self->capacity & 0x3FFFFFFF;
     if (self->size == cap) {
@@ -422,7 +422,7 @@ extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** item)
     int32_t index = static_cast<int32_t>(self->size);
     void** slot = &self->data[index];
     if (slot != nullptr) {
-        *slot = *item;
+        *slot = *e;
     }
     self->size++;
 }

@@ -161,43 +161,43 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e28af0
-bool AIProcess::VisitProcedureTree(Actor& actor, ActorPackage& package, IVisitProcedures& visitor, float timeDelta,
-                                   bool resetFlags, bool succeeded, bool initOnly)
+bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IVisitProcedures& arVisitor, float afSeconds,
+                                   bool abEvaluateConditions, bool abPackageDone, bool abLoadIntoFurniture)
 {
     MemoryContextScope scope(0x70);
-    package.packageLock.Lock();
+    arActorPack.packageLock.Lock();
     bool result = false;
-    TESPackage* basePackage = package.package;
+    TESPackage* basePackage = arActorPack.package;
     if (basePackage) {
         TESCustomPackageData* customData = basePackage->GetCustomPackageData();
         if (customData) {
             const IProcedureTreeItem* tree = customData->GetProcedureTree();
-            if (tree && package.data) {
-                BGSPackageDataList& packageData = package.data->packageData;
-                IProcedureTreeExecState* execState = package.GetProcedureExecState();
+            if (tree && arActorPack.data) {
+                BGSPackageDataList& packageData = arActorPack.data->packageData;
+                IProcedureTreeExecState* execState = arActorPack.GetProcedureExecState();
                 if (!execState) {
                     execState = tree->CreateExecState();
-                    package.SetProcedureExecState(execState);
+                    arActorPack.SetProcedureExecState(execState);
                 }
-                if (resetFlags) {
-                    package.ResetFlagsFromBasePackage();
+                if (abEvaluateConditions) {
+                    arActorPack.ResetFlagsFromBasePackage();
                 }
-                BGSProcessParams params(actor, package, basePackage->ownerQuest, packageData, resetFlags, visitor,
-                                        timeDelta, succeeded, initOnly);
-                BGSProcessContext context(params, execState, tree->GetSucceedsPackage());
+                BGSProcessParams processParams(arActor, arActorPack, basePackage->ownerQuest, packageData, abEvaluateConditions, arVisitor,
+                                        afSeconds, abPackageDone, abLoadIntoFurniture);
+                BGSProcessContext processContext(processParams, execState, tree->GetSucceedsPackage());
                 uint32_t passes = 0;
                 bool running;
                 do {
-                    params.reprocess = false;
-                    tree->Process(context);
+                    processParams.reprocess = false;
+                    tree->Process(processContext);
                     ++passes;
-                    running = GetActorPackageThatIsRunning() == &package;
-                } while (params.reprocess && passes < 20 && running);
-                result = running && params.succeeded;
+                    running = GetActorPackageThatIsRunning() == &arActorPack;
+                } while (processParams.reprocess && passes < 20 && running);
+                result = running && processParams.succeeded;
             }
         }
     }
-    package.packageLock.Unlock();
+    arActorPack.packageLock.Unlock();
     return result;
 }
 }   // namespace ns_AIProcess_VisitProcedureTree
@@ -586,8 +586,8 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 			{
 				apActor->StartFlight(FLY_STATE_CRUISING);
 			}
-			BGSVisitProceduresInitActorAnimPose visitor;
-			VisitProcedureTree(*apActor, *pRunning, visitor, appTimer_fDelta, true, false, !pRunning->IsPackageFlagSet(12));
+			BGSVisitProceduresInitActorAnimPose initAnimPoseVisitor;
+			VisitProcedureTree(*apActor, *pRunning, initAnimPoseVisitor, appTimer_fDelta, true, false, !pRunning->IsPackageFlagSet(12));
 		}
 		if (apActor->IsOnMount())
 		{
@@ -1214,7 +1214,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e2bf70
-BGSObjectInstance AIProcess::GetEquippedItem(const BGSEquipSlot* slot) const
+BGSObjectInstance AIProcess::GetEquippedItem(const BGSEquipSlot* apSlot) const
 {
     BSAutoLock<BSSpinLock> lock(AIProcess_GetEquippedItemArrayLock());
     MiddleHighProcessData* process = middleHigh;
@@ -1226,7 +1226,7 @@ BGSObjectInstance AIProcess::GetEquippedItem(const BGSEquipSlot* slot) const
             if (match != uint32_t(-1))
                 break;
             const BGSEquipSlot* candidateSlot = process->equippedItems[index].equipSlot;
-            if (candidateSlot->CheckForSlotConflict(slot))
+            if (candidateSlot->CheckForSlotConflict(apSlot))
                 match = index;
         }
     } else {
@@ -2325,15 +2325,15 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
         void* location=Field<void*>(CurrentPackage_pPackage,0x38);
         RefPtr object;
         RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(this,0xbc),object);
-        RefPtr destination;
-        RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(this,0xc0),destination);
+        RefPtr spgenericloc;
+        RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(this,0xc0),spgenericloc);
         if (AIProcess_CanProcessPackage(this,actor,CurrentPackage_pPackage)) {
             switch (Procedure(this,CurrentPackage_pPackage)) {
             case 0: {
                 Reference* target=0;
                 Point points[2];
                 if (location) target=PackageLocation_GetLocReference(location);
-                if (!target) target=destination;
+                if (!target) target=spgenericloc;
                 if (!AtDestination(CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
                     TESForm_GetFormByNumericID(0x3a);
                     Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -2440,9 +2440,9 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             if (owner) ReleaseOwner(owner,1);
             owner=0;
             while (!ObjectList.IsEmpty()) {
-                void* task=ObjectList.value;
-                if (task) ReleaseOwner(static_cast<Owner*>(task),1);
-                BSSimpleList_ObjectstoAcquire_Remove(&ObjectList,&task,0,0);
+                void* pobj=ObjectList.value;
+                if (pobj) ReleaseOwner(static_cast<Owner*>(pobj),1);
+                BSSimpleList_ObjectstoAcquire_Remove(&ObjectList,&pobj,0,0);
             }
             TESPackage* previous=CurrentPackage_pPackage;
             if (previous && !Field<int>(previous,0x58)) {
@@ -2798,7 +2798,7 @@ private:
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* process);
 
 // src: offline symbol metadata
-void AIProcess::ProcessFleeNonCombat_Low(Actor* actor)
+void AIProcess::ProcessFleeNonCombat_Low(Actor* apActor)
 {
     TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     if (!package)
@@ -2806,17 +2806,17 @@ void AIProcess::ProcessFleeNonCombat_Low(Actor* actor)
 
     NiPointer<TESObjectREFR> target;
     {
-        NiPointer<TESObjectREFR> resolved;
-        ObjectRefHandleManager::GetSmartPointer(fleeTarget, resolved);
-        if (!resolved.get()) {
-            SetTargetForPackage(actor);
-            ObjectRefHandleManager::GetSmartPointer(fleeTarget, resolved);
+        NiPointer<TESObjectREFR> sptarget;
+        ObjectRefHandleManager::GetSmartPointer(fleeTarget, sptarget);
+        if (!sptarget.get()) {
+            SetTargetForPackage(apActor);
+            ObjectRefHandleManager::GetSmartPointer(fleeTarget, sptarget);
         }
-        target = static_cast<NiPointer<TESObjectREFR>&&>(resolved);
+        target = static_cast<NiPointer<TESObjectREFR>&&>(sptarget);
     }
 
     if (currentPackage) {
-        TESObjectREFR* location = GetLocationForPackage(actor, currentPackage, false);
+        TESObjectREFR* location = GetLocationForPackage(apActor, currentPackage, false);
         fleeLocation = ObjectRefHandleManager::GetHandle(location);
     }
 
@@ -3249,17 +3249,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_AIProcessPriv(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_AIProcessPriv(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_f9601594(manager, &pair);
         }
     }
@@ -3307,17 +3307,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_BuildMultiTargetObjectListFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_BuildMultiTargetObjectListFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_d139ecb7(manager, &pair);
         }
     }
@@ -3365,17 +3365,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_EvaluateInventoryFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_EvaluateInventoryFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_207bcdb4(manager, &pair);
         }
     }

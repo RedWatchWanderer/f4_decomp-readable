@@ -143,8 +143,8 @@ extern "C" const float fMagicVACNoPartTargetedMult_uValue_str;
 void StimpakEffect::Start()
 {
     const BSPointerHandle<Actor> casterHandle = caster;
-    NiPointer<Actor> spCaster;
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(casterHandle, spCaster);
+    NiPointer<Actor> spcaster;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(casterHandle, spcaster);
 
     Actor* target = GetTarget();
     if (target && target->IsPlayerTeammate() && (target->lifeStateFlags & 0x1e0000) == 0xe0000 &&

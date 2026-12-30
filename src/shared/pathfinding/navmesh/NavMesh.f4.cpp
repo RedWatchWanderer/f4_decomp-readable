@@ -729,12 +729,12 @@ public:
     typedef BSTArrayIterator<BSNavmeshVertex> iterator;
     iterator begin() { return iterator(size == 0 ? 0 : (BSNavmeshVertex*)data); }
     iterator end() { return iterator(size == 0 ? 0 : (BSNavmeshVertex*)data + size); }
-    template <class F> BSContainer::ForEachResult ForEach(F& arFunctor)
+    template <class F> BSContainer::ForEachResult ForEach(F& functor)
     {
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            eResult = arFunctor(*it);
+            eResult = functor(*it);
             if (eResult != BSContainer::kContinue)
                 break;
         }

@@ -25,9 +25,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDMarkerUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDMarkerUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -58,10 +58,10 @@ struct PendingEntryCollector {
 
 // Queues the entry when its state bits read 1 or 2
 // src: reasoned name
-bool PendingEntryCollector::HUDMarkerUtils_lambda_4b841932_operator_call(QueuedEntry** entryRef)
+bool PendingEntryCollector::HUDMarkerUtils_lambda_4b841932_operator_call(QueuedEntry** aHandle)
 {
     EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    QueuedEntry* entry = *entryRef;
+    QueuedEntry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&owner->pendingQueue, entry);
@@ -477,13 +477,13 @@ struct CollectFunctor {
 
 // Hands the reference behind the handle to the receiver while fewer than sixteen were collected; returns whether
 // there is still room.
-uint32_t CollectFunctor::HUDMarkerUtils_lambda_67e68ebd_operator_call(const ObjectRefHandle& handle) throw()
+uint32_t CollectFunctor::HUDMarkerUtils_lambda_67e68ebd_operator_call(const ObjectRefHandle& ahActor) throw()
 {
-    ResolvedReference resolved(Resolve(handle));
+    ResolvedReference resolved(Resolve(ahActor));
     TESObjectREFR* reference = resolved.reference;
     if (reference && *count < 0x10) {
         bool special = ActorUtils_IsReconScopeTarget(reference);
-        receiver->CalculateCompassMarkersFunctor_CalculateCompassAngle(handle, special ? 10 : 4, special, true);
+        receiver->CalculateCompassMarkersFunctor_CalculateCompassAngle(ahActor, special ? 10 : 4, special, true);
     }
     return *count < 0x10;
 }
@@ -495,9 +495,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDMarkerUtils_lambda_5b45d9f5_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDMarkerUtils_lambda_5b45d9f5_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -521,9 +521,9 @@ namespace ns_HUDMarkerUtils_lambda_82d2024c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDMarkerUtils_lambda_82d2024c_operator_call(void*, void** handle)
+bool HUDMarkerUtils_lambda_82d2024c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDMarkerUtils_lambda_82d2024c_operator_call
@@ -551,10 +551,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDMarkerUtils_lambda_ad717e75_operator_call(void* context, Entry** item)
+bool HUDMarkerUtils_lambda_ad717e75_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -572,10 +572,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDMarkerUtils_lambda_ad717e75_helper_func_cdecl(ManagedObject* const& object)
+bool HUDMarkerUtils_lambda_ad717e75_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -642,14 +642,14 @@ struct SortableArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t ArrayPartitionRecursive_CompassLocationComparator(SortableArray* array, void* compare, uint32_t first, uint32_t last);
 
 // Quicksort of the items in [first, last]: partitions, then sorts each side.
-void ArrayQuickSortRecursive_CompassLocationComparator(SortableArray* array, void* compare, uint32_t first, uint32_t last)
+void ArrayQuickSortRecursive_CompassLocationComparator(SortableArray* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (first < last) {
-        uint32_t pivot = ArrayPartitionRecursive_CompassLocationComparator(array, compare, first, last);
+    if (aiLowIndex < aiHighIndex) {
+        uint32_t pivot = ArrayPartitionRecursive_CompassLocationComparator(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivot != 0)
-            ArrayQuickSortRecursive_CompassLocationComparator(array, compare, first, pivot - 1);
-        if (pivot < array->size - 1)
-            ArrayQuickSortRecursive_CompassLocationComparator(array, compare, pivot + 1, last);
+            ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, aiLowIndex, pivot - 1);
+        if (pivot < arArray->size - 1)
+            ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, pivot + 1, aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_CompassLocationComparator
@@ -702,8 +702,8 @@ struct UInt32EndIter {
 
 // Iterates array items with a callback and erases items flagged for removal.
 // src: reasoned name
-void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    bool removeItem = false;
+void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    bool bshouldDelete = false;
     uint32_t* it;
     if (size == 0) {
         it = 0;
@@ -712,11 +712,11 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
     }
     int result = 1;
     while (it != UInt32EndIter(this).ptr && result == 1) {
-        removeItem = false;
-        result = HUDMarkerUtils_lambda_e16ddf27_operator_call(ctx, it, &removeItem);
-        if (removeItem) {
+        bshouldDelete = false;
+        result = HUDMarkerUtils_lambda_e16ddf27_operator_call(aFunctor, it, &bshouldDelete);
+        if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -746,7 +746,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_lambda_67e68ebd(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_lambda_67e68ebd(Visitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -754,7 +754,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_67e68ebd(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->HUDMarkerUtils_lambda_67e68ebd_operator_call(&value);
+        result = functor->HUDMarkerUtils_lambda_67e68ebd_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -778,13 +778,13 @@ struct WalkedElementArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (one instance of a BSTArray walk template). Hands each element to the walker until it asks to
 // stop, and returns its last answer (1 when the walk reached the end).
-uint32_t BSTArray_ForEach_lambda_a1f1457e(WalkedElementArray* array, ElementWalker* walker)
+uint32_t BSTArray_ForEach_lambda_a1f1457e(WalkedElementArray* array, ElementWalker* functor)
 {
     WalkedElement** it = array->size == 0 ? 0 : static_cast<WalkedElement**>(array->data);
     WalkedElement** end = array->size == 0 ? 0 : static_cast<WalkedElement**>(array->data) + array->size;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = walker->HUDMarkerUtils_lambda_a1f1457e_operator_call(*it);
+        result = functor->HUDMarkerUtils_lambda_a1f1457e_operator_call(*it);
         if (result != 1) {
             break;
         }
@@ -832,10 +832,10 @@ void BSTArray_ForEach_lambda_67e68ebd(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
 // holding the object's lock.
-void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* argument)
+void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* arFunc)
 {
     BSAutoSpinLock locker(&lock);
-    BSTArray_ForEach_lambda_67e68ebd(part, argument);
+    BSTArray_ForEach_lambda_67e68ebd(part, arFunc);
 }
 }   // namespace ns_PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd
 
@@ -958,21 +958,21 @@ struct Container {
 
 extern "C" HUDMarkerData* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(Container* c);
 
-int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self, HUDMarkerData* src)
+int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self, HUDMarkerData* amValue)
 {
     HUDMarkerData* dst = BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(self);
     if (dst) {
-        dst->hMarkerTarget = src->hMarkerTarget;
-        dst->MovieCoords = src->MovieCoords;
-        dst->fHeading = src->fHeading;
-        dst->fDistanceToPlayerSqr = src->fDistanceToPlayerSqr;
-        dst->fMarkerDisplayDistance = src->fMarkerDisplayDistance;
-        dst->eMarkerIconType = src->eMarkerIconType;
-        dst->eRelativeMarkerHeight = src->eRelativeMarkerHeight;
-        dst->eMapMarkerSubCategories = src->eMapMarkerSubCategories;
-        dst->eMapMarkerType = src->eMapMarkerType;
-        dst->bShowFloatingQuestMarker = src->bShowFloatingQuestMarker;
-        dst->bHostile = src->bHostile;
+        dst->hMarkerTarget = amValue->hMarkerTarget;
+        dst->MovieCoords = amValue->MovieCoords;
+        dst->fHeading = amValue->fHeading;
+        dst->fDistanceToPlayerSqr = amValue->fDistanceToPlayerSqr;
+        dst->fMarkerDisplayDistance = amValue->fMarkerDisplayDistance;
+        dst->eMarkerIconType = amValue->eMarkerIconType;
+        dst->eRelativeMarkerHeight = amValue->eRelativeMarkerHeight;
+        dst->eMapMarkerSubCategories = amValue->eMapMarkerSubCategories;
+        dst->eMapMarkerType = amValue->eMapMarkerType;
+        dst->bShowFloatingQuestMarker = amValue->bShowFloatingQuestMarker;
+        dst->bHostile = amValue->bHostile;
     }
     return self->count - 1;
 }
@@ -1023,22 +1023,22 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 48) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -1080,7 +1080,7 @@ struct PagedQueue
 
 void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
 
-void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(PagedQueue* queue, bool releasePage)
+void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(PagedQueue* queue, bool abFreeMemory)
 {
     ++queue->readCursor;
     QueuePage*& head = queue->firstPage;
@@ -1103,7 +1103,7 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(PagedQue
         queue->readCursor = next->records;
     }
 
-    if (releasePage)
+    if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         --queue->count;
@@ -1134,7 +1134,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(Queue* q, bool freeBlk) {
+void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -1145,7 +1145,7 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(Queu
     } else {
         q->first = (char*)next;
     }
-    if (freeBlk) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
         q->head = next;
     } else {

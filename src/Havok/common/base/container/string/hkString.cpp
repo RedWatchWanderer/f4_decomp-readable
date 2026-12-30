@@ -47,11 +47,11 @@ unsigned char hkString_toLower(char c)
 namespace ns_hkString_snprintf {
 extern _locale_t cLocale;
 
-int hkString_snprintf(char* buffer, int size, const char* format, ...)
+int hkString_snprintf(char* buf, int len, const char* fmt, ...)
 {
     va_list args;
-    va_start(args, format);
-    int result = _vsnprintf_l(buffer, (size_t)size, format, cLocale, args);
+    va_start(args, fmt);
+    int result = _vsnprintf_l(buf, (size_t)len, fmt, cLocale, args);
     va_end(args);
     return result;
 }
@@ -61,9 +61,9 @@ int hkString_snprintf(char* buffer, int size, const char* format, ...)
 namespace ns_hkString_vsnprintf {
 extern void* cLocale;
 
-int hkString_vsnprintf(char* buffer, int count, const char* format, void* args)
+int hkString_vsnprintf(char* buf, int len, const char* fmt, void* hkargs)
 {
-    return _vsnprintf_l(buffer, count, format, (_locale_t)cLocale, (va_list)args);
+    return _vsnprintf_l(buf, len, fmt, (_locale_t)cLocale, (va_list)hkargs);
 }
 }   // namespace ns_hkString_vsnprintf
 
@@ -221,10 +221,10 @@ public:
     static void strNcat(char* dst, const char* src, int count);
 };
 
-void hkString::strNcat(char* dst, const char* src, int count)
+void hkString::strNcat(char* dst, const char* src, int n)
 {
-    if (count != 0)
-        strncat(dst, src, (unsigned int)count);
+    if (n != 0)
+        strncat(dst, src, (unsigned int)n);
 }
 }   // namespace ns_hkString_strNcat
 
@@ -248,9 +248,9 @@ int hkString::atoi(char const* in, int base)
 namespace ns_hkString_atoll {
 extern _locale_t cLocale;
 
-int64_t hkString_atoll(const char* source, int radix)
+int64_t hkString_atoll(const char* in, int base)
 {
-    return _strtoi64_l(source, 0, radix, cLocale);
+    return _strtoi64_l(in, 0, base, cLocale);
 }
 }   // namespace ns_hkString_atoll
 
@@ -276,9 +276,9 @@ namespace hkString
 namespace ns_hkString_atof {
 extern _locale_t cLocale;
 
-float hkString_atof(const char* object)
+float hkString_atof(const char* in)
 {
-    return (float)_strtod_l(object, nullptr, cLocale);
+    return (float)_strtod_l(in, nullptr, cLocale);
 }
 }   // namespace ns_hkString_atof
 
@@ -545,11 +545,11 @@ uint32_t hkString_strLen();
 void* hkMemoryRouter_easyAlloc(void* array, uint32_t index);
 void hkString_strCpy(void* item, void* source);
 
-void* hkString_strDup_hkMemoryAllocator(void* source, void* array)
+void* hkString_strDup_hkMemoryAllocator(void* src, void* alloc)
 {
     uint32_t index = hkString_strLen();
-    void* item = hkMemoryRouter_easyAlloc(array, index + 1);
-    hkString_strCpy(item, source);
+    void* item = hkMemoryRouter_easyAlloc(alloc, index + 1);
+    hkString_strCpy(item, src);
     return item;
 }
 }   // namespace ns_hkString_strDup_hkMemoryAllocator
@@ -576,9 +576,9 @@ uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* src, int32_t maxlen, uint8_
 namespace ns_hkString_strFree_hkMemoryAllocator {
 void hkMemoryRouter_easyFree(void*, void*);
 
-void hkString_strFree_hkMemoryAllocator(void* apArg1, void* apArg2)
+void hkString_strFree_hkMemoryAllocator(void* s, void* alloc)
 {
-    hkMemoryRouter_easyFree(apArg2, apArg1);
+    hkMemoryRouter_easyFree(alloc, s);
 }
 }   // namespace ns_hkString_strFree_hkMemoryAllocator
 
@@ -636,11 +636,11 @@ struct ThreadContext
     void* unk58;
 };
 
-void hkString_strNdup(void* self, uint32_t index, void* value)
+void hkString_strNdup(void* src, uint32_t maxlen, void* value)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* slot = ((ThreadContext*)tls)->unk58;
-    return hkString_strNdup_hkMemoryAllocator(self, index, slot);
+    return hkString_strNdup_hkMemoryAllocator(src, maxlen, slot);
 }
 }   // namespace ns_hkString_strNdup
 
@@ -681,9 +681,9 @@ char* hkString_strUpr(char* text)
 // @f4 0x1416550a0
 namespace ns_hkString_memCpy {
 void memcpy_2(void*, void*, uint64_t) throw();
-void hkString_memCpy(void* apArg1, void* __restrict apArg2, uint32_t apArg3)
+void hkString_memCpy(void* dst, void* __restrict src, uint32_t n)
 {
-    memcpy_2(apArg1, apArg2, apArg3);
+    memcpy_2(dst, src, n);
 }
 }   // namespace ns_hkString_memCpy
 
@@ -703,9 +703,9 @@ void memMove(void* dst, void const* src, int n)
 // @f4 0x1416550c0
 namespace ns_hkString_memSet {
 void memset_2(void*, void*, uint64_t) throw();
-void hkString_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
+void hkString_memSet(void* dst, void* c, uint32_t n)
 {
-    memset_2(apArg1, apArg2, apArg3);
+    memset_2(dst, c, n);
 }
 }   // namespace ns_hkString_memSet
 

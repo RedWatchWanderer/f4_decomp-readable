@@ -288,10 +288,10 @@ void settable_event_outofline_string(
     hkbInternal::HksObject res;
     if (hkbInternal::hks::typeOf(table) == hkbInternal::hks::Table) {
         hkbInternal::hks::HashTable* hashTable = hkbInternal::hks::asTable(table);
-        hkbInternal::HksObject keyObject;
-        keyObject.t = hkbInternal::hks::String;
-        keyObject.v.str = key;
-        hkbInternal::HksObject existing = hashTable->getByString(keyObject);
+        hkbInternal::HksObject keyObj;
+        keyObj.t = hkbInternal::hks::String;
+        keyObj.v.str = key;
+        hkbInternal::HksObject existing = hashTable->getByString(keyObj);
         if (hkbInternal::hks::typeOf(existing) != hkbInternal::hks::Nil) {
             hashTable->insertString(s, key, value);
             return;
@@ -304,10 +304,10 @@ void settable_event_outofline_string(
         }
     } else if (hkbInternal::hks::typeOf(table) == hkbInternal::hks::Structure) {
         hkbInternal::hks::StructInst* structInst = hkbInternal::hks::asStruct(table);
-        hkbInternal::HksObject keyObject;
-        keyObject.t = hkbInternal::hks::String;
-        keyObject.v.str = key;
-        hkbInternal::HksObject existing = structInst->getByString(keyObject);
+        hkbInternal::HksObject keyObj;
+        keyObj.t = hkbInternal::hks::String;
+        keyObj.v.str = key;
+        hkbInternal::HksObject existing = structInst->getByString(keyObj);
         if (hkbInternal::hks::typeOf(existing) != hkbInternal::hks::Nil) {
             structInst->insertString(s, key, value);
             return;
@@ -331,14 +331,14 @@ void settable_event_outofline_string(
 
     const int methodType = hkbInternal::hks::typeOf(res);
     if (methodType == hkbInternal::hks::LuaFunction || methodType == hkbInternal::hks::CFunction) {
-        hkbInternal::HksObject keyObject;
-        keyObject.t = hkbInternal::hks::String;
-        keyObject.v.str = key;
+        hkbInternal::HksObject keyObj;
+        keyObj.t = hkbInternal::hks::String;
+        keyObj.v.str = key;
         hkbInternal::HksObject saved = *value;
         if (s->m_apistack.top + 4 > s->m_apistack.alloc_top)
             s->m_callStack.growApiStack(s, 4);
         hkbInternal::HksObject* top = s->m_apistack.top;
-        HksObject args[4] = {res, table, keyObject, saved};
+        HksObject args[4] = {res, table, keyObj, saved};
         top[0] = args[0];
         top[1] = args[1];
         top[2] = args[2];

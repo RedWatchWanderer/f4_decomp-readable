@@ -114,11 +114,11 @@ public:
 
 void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, BSMultiTargetTreadTransfController* clone, NiObjectCopyInfo* info);
 
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiObjectCopyInfo* info)
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiObjectCopyInfo* kCloning)
 {
     ContextSave context(0x74);
     BSMultiTargetTreadTransfController* clone = new BSMultiTargetTreadTransfController();
-    NiInterpController_CopyMembers(source, clone, info);
+    NiInterpController_CopyMembers(source, clone, kCloning);
     context.Restore();
     return clone;
 }
@@ -169,7 +169,7 @@ void BSMultiTargetTreadTransfController_AllocateStorage(BSMultiTargetTreadTransf
 
 extern char BSMultiTargetTreadTransfController_vftable;
 
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor_ushort(BSMultiTargetTreadTransfController* self, uint16_t first, uint16_t second, uint16_t third)
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor_ushort(BSMultiTargetTreadTransfController* self, uint16_t ausCount, uint16_t ausLinkCount, uint16_t third)
 {
     NiInterpController_ctor((Object2*)self);
     self->vtable = &BSMultiTargetTreadTransfController_vftable;
@@ -177,7 +177,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor_usho
     self->usNumInterps = 0;
     self->pLinksA = 0;
     self->usNumLinks = 0;
-    BSMultiTargetTreadTransfController_AllocateStorage(self, first, second);
+    BSMultiTargetTreadTransfController_AllocateStorage(self, ausCount, ausLinkCount);
     return self;
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_ctor_ushort
@@ -285,14 +285,14 @@ struct BSMultiTargetTreadTransfController
     void SetInterpolatorTarget(uint16_t index, NiAVObject* source, uint16_t value, void* context);
 };
 
-void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t index, NiAVObject* source, uint16_t value, void* context)
+void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t ausIndex, NiAVObject* apTarget, uint16_t ausBlendIdx, void* apLink)
 {
-    pLinksA[index]->pTarget = source;
-    pLinksA[index]->pLink = context;
-    pLinksA[index]->usBlendIdx = value;
-    if (source != nullptr)
+    pLinksA[ausIndex]->pTarget = apTarget;
+    pLinksA[ausIndex]->pLink = apLink;
+    pLinksA[ausIndex]->usBlendIdx = ausBlendIdx;
+    if (apTarget != nullptr)
     {
-        source->m_uFlags |= 0x80;
+        apTarget->m_uFlags |= 0x80;
     }
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator
@@ -329,13 +329,13 @@ struct BSMultiTargetTreadTransfController
 
 extern "C" uint16_t NiInterpController_INVALID_INDEX;
 
-uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* key)
+uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* apTarget)
 {
     for (uint16_t i = 0; i < usNumLinks; ++i)
     {
         LinkAVObj** arr = pLinksA;
         LinkAVObj* e = arr[i];
-        if (e->pTarget == key)
+        if (e->pTarget == apTarget)
             return i;
     }
     return NiInterpController_INVALID_INDEX;
@@ -364,17 +364,17 @@ struct BSMultiTargetTreadTransfController
     uint16_t BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiAVObject* target, uint16_t id, uint64_t value);
 };
 
-uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiAVObject* target, uint16_t id, uint64_t value)
+uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiAVObject* apTarget, uint16_t ausBlendIdx, uint64_t apLink)
 {
     uint16_t i = 0;
     while ((int)i < (int)count)
     {
         if (!slots[i]->target)
         {
-            slots[i]->value = value;
-            slots[i]->id = id;
-            slots[i]->target = target;
-            target->m_uFlags |= 0x80;
+            slots[i]->value = apLink;
+            slots[i]->id = ausBlendIdx;
+            slots[i]->target = apTarget;
+            apTarget->m_uFlags |= 0x80;
             return i;
         }
         ++i;
@@ -455,12 +455,12 @@ struct BSMultiTargetTreadTransfController {
   bool active() const { return ((flags >> 3) & 1) != 0; }
   void Update(const float &time);
 };
-void BSMultiTargetTreadTransfController::Update(const float &time) {
+void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
   if (!active())
     return;
-  NiQuatTransform value;
+  NiQuatTransform kTransform;
   for (int i = 0; i < interpolatorCount; ++i) {
-    if (!interpolators[i].methods->update(&interpolators[i], time, 0, &value))
+    if (!interpolators[i].methods->update(&interpolators[i], UpdateData, 0, &kTransform))
       continue;
     float t = interpolators[i].weight;
     for (unsigned short j = 0; j < bindingCount; ++j) {
@@ -471,16 +471,16 @@ void BSMultiTargetTreadTransfController::Update(const float &time) {
       const NiQuatTransform *ends = binding.pLink;
       const NiPoint3 &start = ends[0].translate;
       const NiPoint3 &finish = ends[1].translate;
-      const NiQuaternion first = binding.pLink[0].rotate;
-      const NiQuaternion second = binding.pLink[1].rotate;
+      const NiQuaternion startRot = binding.pLink[0].rotate;
+      const NiQuaternion endRot = binding.pLink[1].rotate;
       float u = 1.0f - t;
       NiPoint3 position = start;
       position *= u;
       position += finish * t;
-      NiQuaternion rotation;
-      rotation.Slerp(u, second, first);
+      NiQuaternion curRot;
+      curRot.Slerp(u, endRot, startRot);
       bindings[j]->pTarget->translate = position;
-      rotation.ToRotation(bindings[j]->pTarget->rotate);
+      curRot.ToRotation(bindings[j]->pTarget->rotate);
     }
   }
 }
@@ -543,9 +543,9 @@ struct BSMultiTargetTreadTransfController
     uint16_t BSMultiTargetTreadTransfController_GetInterpolatorIndex(const char* name) const;
 };
 
-uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndex(const char* name) const
+uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndex(const char* pcID) const
 {
-    if (!name)
+    if (!pcID)
     {
         return NiInterpController_INVALID_INDEX;
     }
@@ -553,7 +553,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
     for (uint16_t index = 0; index < Slots().count; ++index)
     {
         const NamedObject* object = Slots().entries[index]->object;
-        if (object && strcmp(BSFixedString_QString(&object->name), name) == 0)
+        if (object && strcmp(BSFixedString_QString(&object->name), pcID) == 0)
         {
             return index;
         }
@@ -588,12 +588,12 @@ struct BSMultiTargetTreadTransfController
 
 extern uint16_t NiInterpController_INVALID_INDEX;   // invalid index
 
-uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* key)
+uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* arName)
 {
 	for (uint16_t i = 0; (int)i < (int)usNumInterps; ++i)
 	{
 		NiAVObject* t = pLinksA[i]->target;
-		if (t && t->m_kName == *key)
+		if (t && t->m_kName == *arName)
 			return i;
 	}
 	return NiInterpController_INVALID_INDEX;
@@ -706,10 +706,10 @@ public:
 };
 
 // src: RTTI (slot 61 of BSMultiTargetTreadTransfController's vtable) and a reasoned name. Passes the update on to every interpolator it holds.
-void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float time, float weight)
+void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float afStartTime, float afEndTime)
 {
     for (uint16_t i = 0; i < controller->interpolatorCount; ++i) {
-        controller->interpolators[i].Update(time, weight);
+        controller->interpolators[i].Update(afStartTime, afEndTime);
     }
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange
@@ -831,9 +831,9 @@ struct BSMultiTargetTreadTransfController {
     void BSMultiTargetTreadTransfController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_InterpolatorIsCorrectType(NiInterpolator* apInterpolator)
 {
-    a_object->IsTransformValueSupported();
+    apInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_InterpolatorIsCorrectType
 

@@ -30,11 +30,11 @@ public:
 };
 
 // src: STRING "!hkcdPlanarEntity" (type registry entry: runs the constructor for an object that was loaded from a file)
-void finishLoadedObjecthkcdPlanarEntity(void* object, int finishing)
+void finishLoadedObjecthkcdPlanarEntity(void* p, int finishing)
 {
     hkFinishLoadedObjectFlag flag;
     flag.m_finishing = finishing;
-    new (object) hkcdPlanarEntity(flag);
+    new (p) hkcdPlanarEntity(flag);
 }
 }   // namespace ns_finishLoadedObjecthkcdPlanarEntity
 
@@ -49,9 +49,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdPlanarEntity(Object* apArg1)
+void cleanupLoadedObjecthkcdPlanarEntity(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarEntity
 

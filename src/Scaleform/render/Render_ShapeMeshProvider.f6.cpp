@@ -1790,13 +1790,13 @@ inline Rect<float> ComputeBoundsFillAndStrokesSimplified(const ShapeDataInterfac
 }
 
 // src: PC_PDB_2019 0x1421d6fb0
-Rect<float> ShapeMeshProvider::GetCorrectBounds(const Matrix2x4<float>& transform, float morphRatio,
-                                               StrokeGenerator* strokeGenerator, const ToleranceParams* tolerance) const
+Rect<float> ShapeMeshProvider::GetCorrectBounds(const Matrix2x4<float>& m, float morphRatio,
+                                               StrokeGenerator* gen, const ToleranceParams* tol) const
 {
-    MorphInterpolator interpolator(pShapeData, pMorphData, morphRatio, ShapePosInfo(pShapeData->GetStartingPos()));
-    if (strokeGenerator)
-        return ComputeBoundsFillAndStrokes(interpolator, transform, strokeGenerator, *tolerance, BoundOuterEdges);
-    return ComputeBoundsFillAndStrokesSimplified(interpolator, transform, BoundOuterEdges);
+    MorphInterpolator shape(pShapeData, pMorphData, morphRatio, ShapePosInfo(pShapeData->GetStartingPos()));
+    if (gen)
+        return ComputeBoundsFillAndStrokes(shape, m, gen, *tol, BoundOuterEdges);
+    return ComputeBoundsFillAndStrokesSimplified(shape, m, BoundOuterEdges);
 }
 
 } // namespace Render
@@ -3444,47 +3444,47 @@ class ShapeMeshProvider {
 };
 
 // src: PC_PDB_2019 0x1421db890
-void ShapeMeshProvider::addFill(MeshGenerator* gen, const ToleranceParams& tolerance,
-                                const TransformerBase* transformer, unsigned startPos, float morphRatio)
+void ShapeMeshProvider::addFill(MeshGenerator* gen, const ToleranceParams& param,
+                                const TransformerBase* tr, unsigned startPos, float morphRatio)
 {
-    ShapePosInfo pos(startPos);
-    ShapePosInfo morphPos(startPos);
+    ShapePosInfo pos1(startPos);
+    ShapePosInfo pos2(startPos);
     bool first = true;
-    MorphInterpolator shape(pShapeData.GetPtr(), pMorphData.GetPtr(), morphRatio, morphPos);
-    float coordinates[6];
+    MorphInterpolator shape(pShapeData.GetPtr(), pMorphData.GetPtr(), morphRatio, pos2);
+    float coord[6];
     unsigned styles[3];
     ShapePathType path;
-    while ((path = shape.ReadPathInfo(&pos, coordinates, styles)) != Shape_EndShape) {
+    while ((path = shape.ReadPathInfo(&pos1, coord, styles)) != Shape_EndShape) {
         if (!first && path == Shape_NewLayer)
             break;
         first = false;
         if (styles[0] != styles[1]) {
-            transformer->Transform(&coordinates[0], &coordinates[1]);
+            tr->Transform(&coord[0], &coord[1]);
             TessBase* tess = &gen->mTess;
-            tess->AddVertex(coordinates[0], coordinates[1]);
+            tess->AddVertex(coord[0], coord[1]);
 
             PathEdgeType edge;
-            while ((edge = shape.ReadEdge(&pos, coordinates)) != Edge_EndPath) {
+            while ((edge = shape.ReadEdge(&pos1, coord)) != Edge_EndPath) {
                 if (edge == Edge_LineTo) {
-                    transformer->Transform(&coordinates[0], &coordinates[1]);
-                    tess->AddVertex(coordinates[0], coordinates[1]);
+                    tr->Transform(&coord[0], &coord[1]);
+                    tess->AddVertex(coord[0], coord[1]);
                 } else if (edge == Edge_QuadTo) {
-                    transformer->Transform(&coordinates[0], &coordinates[1]);
-                    transformer->Transform(&coordinates[2], &coordinates[3]);
-                    TessellateQuadCurve(tess, &tolerance, coordinates[0], coordinates[1], coordinates[2], coordinates[3]);
+                    tr->Transform(&coord[0], &coord[1]);
+                    tr->Transform(&coord[2], &coord[3]);
+                    TessellateQuadCurve(tess, &param, coord[0], coord[1], coord[2], coord[3]);
                 } else if (edge == Edge_CubicTo) {
-                    transformer->Transform(&coordinates[0], &coordinates[1]);
-                    transformer->Transform(&coordinates[2], &coordinates[3]);
-                    transformer->Transform(&coordinates[4], &coordinates[5]);
-                    TessellateCubicCurve(tess, tolerance, coordinates[0], coordinates[1], coordinates[2],
-                                         coordinates[3], coordinates[4], coordinates[5]);
+                    tr->Transform(&coord[0], &coord[1]);
+                    tr->Transform(&coord[2], &coord[3]);
+                    tr->Transform(&coord[4], &coord[5]);
+                    TessellateCubicCurve(tess, param, coord[0], coord[1], coord[2],
+                                         coord[3], coord[4], coord[5]);
                 }
             }
 
             tess->FinalizePath(styles[0], styles[1], hasComplexFill(pShapeData.GetPtr(), styles[0]),
                                hasComplexFill(pShapeData.GetPtr(), styles[1]));
         } else {
-            shape.SkipPathData(&pos);
+            shape.SkipPathData(&pos1);
         }
     }
 }
@@ -3701,52 +3701,52 @@ private:
 };
 
 // src: PC_PDB_2019 0x1421dc300
-void ShapeMeshProvider::addToStrokeSorter(MeshGenerator* generator, const ToleranceParams& tolerance,
-                                          const TransformerBase* transformer, unsigned startPos,
-                                          unsigned strokeIndex, float snapOffset, float morphRatio)
+void ShapeMeshProvider::addToStrokeSorter(MeshGenerator* gen, const ToleranceParams& param,
+                                          const TransformerBase* tr, unsigned startPos,
+                                          unsigned strokeStyleIdx, float snapOffset, float morphRatio)
 {
-    ShapePosInfo pos(startPos);
-    ShapePosInfo morphPos(startPos);
-    StrokeStyleType stroke;
-    GetStrokeStyle(strokeIndex, &stroke, morphRatio);
-    MorphInterpolator shape(pShapeData.GetPtr(), pMorphData.GetPtr(), morphRatio, morphPos);
+    ShapePosInfo pos1(startPos);
+    ShapePosInfo pos2(startPos);
+    StrokeStyleType style;
+    GetStrokeStyle(strokeStyleIdx, &style, morphRatio);
+    MorphInterpolator shape(pShapeData.GetPtr(), pMorphData.GetPtr(), morphRatio, pos2);
     bool first = true;
-    float coordinates[6];
+    float coord[6];
     unsigned styles[3];
     ShapePathType path;
-    while ((path = shape.ReadPathInfo(&pos, coordinates, styles)) != Shape_EndShape) {
+    while ((path = shape.ReadPathInfo(&pos1, coord, styles)) != Shape_EndShape) {
         if (!first && path == Shape_NewLayer)
             break;
         first = false;
-        if (styles[2] == strokeIndex) {
-            StrokeSorter& sorter = generator->Sorter;
-            sorter.AddVertexNV(coordinates[0], coordinates[1], Edge_LineTo);
+        if (styles[2] == strokeStyleIdx) {
+            StrokeSorter& sorter = gen->Sorter;
+            sorter.AddVertexNV(coord[0], coord[1], Edge_LineTo);
             PathEdgeType edge;
-            while ((edge = shape.ReadEdge(&pos, coordinates)) != Edge_EndPath) {
+            while ((edge = shape.ReadEdge(&pos1, coord)) != Edge_EndPath) {
                 if (edge == Edge_LineTo) {
-                    sorter.AddVertexNV(coordinates[0], coordinates[1], Edge_LineTo);
+                    sorter.AddVertexNV(coord[0], coord[1], Edge_LineTo);
                 } else if (edge == Edge_QuadTo) {
-                    sorter.AddQuad(coordinates[0], coordinates[1], coordinates[2], coordinates[3]);
+                    sorter.AddQuad(coord[0], coord[1], coord[2], coord[3]);
                 } else if (edge == Edge_CubicTo) {
-                    sorter.AddCubic(coordinates[0], coordinates[1], coordinates[2], coordinates[3],
-                                    coordinates[4], coordinates[5]);
+                    sorter.AddCubic(coord[0], coord[1], coord[2], coord[3],
+                                    coord[4], coord[5]);
                 }
             }
             sorter.FinalizePath(0, 0, false, false);
         } else {
-            shape.SkipPathData(&pos);
+            shape.SkipPathData(&pos1);
         }
     }
 
-    generator->Sorter.Sort();
-    if (stroke.pDashes.GetPtr())
-        generator->Sorter.GenerateDashes(stroke.pDashes.GetPtr(), tolerance, transformer->GetScale());
-    generator->Sorter.Transform(transformer);
-    if (stroke.Flags & StrokeStyleType::Hinting) {
-        if (!stroke.pDashes.GetPtr())
-            generator->Sorter.Snap(snapOffset, snapOffset);
+    gen->Sorter.Sort();
+    if (style.pDashes.GetPtr())
+        gen->Sorter.GenerateDashes(style.pDashes.GetPtr(), param, tr->GetScale());
+    gen->Sorter.Transform(tr);
+    if (style.Flags & StrokeStyleType::Hinting) {
+        if (!style.pDashes.GetPtr())
+            gen->Sorter.Snap(snapOffset, snapOffset);
     } else if (snapOffset > 0.0f) {
-        generator->Sorter.AddOffset(snapOffset, snapOffset);
+        gen->Sorter.AddOffset(snapOffset, snapOffset);
     }
 }
 

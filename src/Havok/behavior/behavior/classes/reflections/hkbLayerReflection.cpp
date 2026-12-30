@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbLayer(Object* apArg1)
+void cleanupLoadedObjecthkbLayer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayer
 
@@ -53,8 +53,8 @@ public:
 void *getVtablehkbLayer()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbLayer tmp(flag);
-    return tmp.m_first;
+    hkbLayer u(flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbLayer
 

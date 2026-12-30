@@ -726,12 +726,12 @@ struct hkbBehaviorGraph
 
 void* hkMapBase_getWithDefault_uint64(void* target, void* arg, int flags);
 
-void*hkbBehaviorGraph::getNodeClone(hkbNode* arg) const
+void*hkbBehaviorGraph::getNodeClone(hkbNode* nodeTemplate) const
 {
     void* target = m_nodeTemplateToCloneMap;
     if (target != 0)
-        return hkMapBase_getWithDefault_uint64(target, arg, 0);
-    return arg;
+        return hkMapBase_getWithDefault_uint64(target, nodeTemplate, 0);
+    return nodeTemplate;
 }
 }   // namespace ns_hkbBehaviorGraph_getNodeClone
 
@@ -940,17 +940,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbBehaviorGraph::setGlobalTransitionData(void* apArg2)
+void hkbBehaviorGraph::setGlobalTransitionData(void* globalTransitionData)
 {
-    if (apArg2 != 0)
+    if (globalTransitionData != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(globalTransitionData);
     }
     if (m_globalTransitionData != 0)
     {
         HkRemoveReference(m_globalTransitionData);
     }
-    m_globalTransitionData = apArg2;
+    m_globalTransitionData = globalTransitionData;
 }
 }   // namespace ns_hkbBehaviorGraph_setGlobalTransitionData
 
@@ -995,26 +995,26 @@ struct hkbBehaviorGraph {
 
 void hkbBehaviorGraph_computeUniqueNodeIdsInternal(hkbBehaviorGraph* owner, void* tag, ValueBuffer* buffer);
 
-void hkbBehaviorGraph::computeUniqueNodeIds(void* tag)
+void hkbBehaviorGraph::computeUniqueNodeIds(void* nextIdInOut)
 {
     if (m_id != 0)
         return;
 
-    ValueBuffer buffer;
-    buffer.data = 0;
-    buffer.unk08 = 0;
-    buffer.count = static_cast<int32_t>(0x80000000u);
+    ValueBuffer rootwardTransitionDatas;
+    rootwardTransitionDatas.data = 0;
+    rootwardTransitionDatas.unk08 = 0;
+    rootwardTransitionDatas.count = static_cast<int32_t>(0x80000000u);
 
-    hkbBehaviorGraph_computeUniqueNodeIdsInternal(this, tag, &buffer);
+    hkbBehaviorGraph_computeUniqueNodeIdsInternal(this, nextIdInOut, &rootwardTransitionDatas);
 
-    int32_t count = buffer.count;
-    buffer.unk08 = 0;
+    int32_t count = rootwardTransitionDatas.count;
+    rootwardTransitionDatas.unk08 = 0;
     if (count < 0)
         return;
 
     uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
     Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-    allocator->unk20(buffer.data, bytes);
+    allocator->unk20(rootwardTransitionDatas.data, bytes);
 }
 }   // namespace ns_hkbBehaviorGraph_computeUniqueNodeIds
 
@@ -1603,13 +1603,13 @@ struct hkStringMap
     hkResult get(char const* key, int* outValue) const;
 };
 
-hkResult hkStringMap<int, hkContainerHeapAllocator>::get(char const* key, int* outValue) const
+hkResult hkStringMap<int, hkContainerHeapAllocator>::get(char const* key, int* out) const
 {
-    uint64_t hash;
-    if (map.get((uint64_t)key, &hash).value == 0)
+    uint64_t tmp;
+    if (map.get((uint64_t)key, &tmp).value == 0)
     {
         hkResult result(0);
-        *outValue = (int)hash;
+        *out = (int)tmp;
         return result;
     }
     return hkResult(1);
@@ -1634,9 +1634,9 @@ struct Object2
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey
@@ -1653,7 +1653,7 @@ struct PartitionInfo
     short m_numMaxPartitions; // +0x26
 };
 
-bool hkbGeneratorPartitionInfo_hasSameNumBones(__int64 selfPtr, __int64 infoPtr, unsigned short numBonesInOutput)
+bool hkbGeneratorPartitionInfo_hasSameNumBones(__int64 selfPtr, __int64 info, unsigned short numBonesInOutput)
 {
     int count;
     if (((const PartitionInfo*)selfPtr)->m_numMaxPartitions > 0)
@@ -1662,10 +1662,10 @@ bool hkbGeneratorPartitionInfo_hasSameNumBones(__int64 selfPtr, __int64 infoPtr,
         if ((unsigned short)count != (unsigned short)((const PartitionInfo*)selfPtr)->m_numMaxPartitions)
             goto checkBones;
     }
-    if (((const PartitionInfo*)infoPtr)->m_numMaxPartitions <= 0)
+    if (((const PartitionInfo*)info)->m_numMaxPartitions <= 0)
         goto returnTrue;
-    count = hkBitFieldBase_countOnes(infoPtr + 0x20, 0x20);
-    if ((unsigned short)count == (unsigned short)((const PartitionInfo*)infoPtr)->m_numMaxPartitions)
+    count = hkBitFieldBase_countOnes(info + 0x20, 0x20);
+    if ((unsigned short)count == (unsigned short)((const PartitionInfo*)info)->m_numMaxPartitions)
         goto returnTrue;
 checkBones:
     if ((unsigned short)((const PartitionInfo*)selfPtr)->m_numBones != numBonesInOutput)
@@ -1841,11 +1841,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1905,11 +1905,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1969,11 +1969,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

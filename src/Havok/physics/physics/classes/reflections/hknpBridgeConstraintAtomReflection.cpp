@@ -34,9 +34,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpMalleableConstraintData(Object* apArg1)
+void cleanupLoadedObjecthknpMalleableConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpMalleableConstraintData
 
@@ -64,9 +64,9 @@ void hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(LocalHkMemoryReso
 void* getVtablehknpMalleableConstraintData()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    LocalHkMemoryResourceContainer obj;
-    hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(&obj, flag);
-    return obj.vtable;
+    LocalHkMemoryResourceContainer u;
+    hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehknpMalleableConstraintData
 

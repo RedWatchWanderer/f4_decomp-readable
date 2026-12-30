@@ -36,8 +36,8 @@ void hknpMassChangerModifier::manifoldProcessCallback(const hknpSimulationThread
     bool debrisA = cdBodyA.m_material->m_massChangerCategory == 1;
     bool debrisB = cdBodyB.m_material->m_massChangerCategory == 1;
     const hknpMaterial* heavy = debrisB ? cdBodyA.m_material : cdBodyB.m_material;
-    float factor = heavy->m_massChangerHeavyObjectFactor;
-    float ratio = (factor - 1.0f) / (factor + 1.0f);
+    float massChangerHeavyObjectFactor = heavy->m_massChangerHeavyObjectFactor;
+    float ratio = (massChangerHeavyObjectFactor - 1.0f) / (massChangerHeavyObjectFactor + 1.0f);
     __m128 debrisScale = _mm_set1_ps(1.0f + ratio);
     __m128 heavyScale = _mm_set1_ps(1.0f - ratio);
     if (debrisA) {

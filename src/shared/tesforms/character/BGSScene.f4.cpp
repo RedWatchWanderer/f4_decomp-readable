@@ -3813,14 +3813,14 @@ static inline bool GroupFlag5(BGSScene* group)
     return (bool)((group->uiFlags >> 5) & 1);
 }
 
-int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint32_t handle)
+int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint32_t auiAliasID)
 {
-    if (handle != 0xffffffff && request->owner) {
+    if (auiAliasID != 0xffffffff && request->owner) {
         uint32_t handleCopy;
-        void* refHandle = TESQuest_GetAliasedRef(request->owner->pParentQuest, &handleCopy, handle);
-        TESObjectREFR* found = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(refHandle, &found);
-        TESObjectREFR* ref = found;
+        void* refHandle = TESQuest_GetAliasedRef(request->owner->pParentQuest, &handleCopy, auiAliasID);
+        TESObjectREFR* spref = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(refHandle, &spref);
+        TESObjectREFR* ref = spref;
         if (ref) {
             RefRelease release(ref);
             BGSScene* group = ref->GetGroup();

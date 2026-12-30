@@ -167,9 +167,9 @@ public:
 
 // Constructor: the projectile part, this class's vtables, the scaled strength, the empty collision array, form
 // type 0x48.
-BarrierProjectile* BarrierProjectile::BarrierProjectile_ctor(void* data, int32_t value)
+BarrierProjectile* BarrierProjectile::BarrierProjectile_ctor(void* arLaunchData, int32_t aiArea)
 {
-    Projectile_ctor_ProjectileLaunchData(data);
+    Projectile_ctor_ProjectileLaunchData(arLaunchData);
     vtable = BarrierProjectile_vftable_TESForm;
     vtable20 = BarrierProjectile_vftable_BSHandleRefObject;
     vtable30 = BarrierProjectile_vftable_BSActiveGraphIfInactiveEvent;
@@ -178,7 +178,7 @@ BarrierProjectile* BarrierProjectile::BarrierProjectile_ctor(void* data, int32_t
     vtable48 = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
     vtable50 = BarrierProjectile_vftable_IKeywordFormBase;
     vtable58 = BarrierProjectile_vftable_ActorValueOwner;
-    strength = (float)value * fMagicUnitsPerFoot_uValue_str;
+    strength = (float)aiArea * fMagicUnitsPerFoot_uValue_str;
     BSTArrayHeapAllocator_ctor(collisionBlock);
     BSTArrayBase_ctor(collisionSize);
     formType = 0x48;
@@ -572,15 +572,15 @@ struct BarrierProjectile
 void Projectile_SaveGame(BarrierProjectile* projectile, BGSSaveFormBuffer* buffer);
 
 // Saves the base projectile data, then appends the barrier value.
-void BarrierProjectile::BarrierProjectile_SaveGame(BGSSaveFormBuffer* buffer)
+void BarrierProjectile::BarrierProjectile_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    Projectile_SaveGame(this, buffer);
+    Projectile_SaveGame(this, apSaveGameBuffer);
     float value = barrierValue;
-    uint32_t newSize = buffer->iBufferPosition + sizeof(float);
-    if (newSize > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = value;
-    buffer->iBufferPosition = newSize;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + sizeof(float);
+    if (newSize > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = value;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_BarrierProjectile_SaveGame
 
@@ -615,10 +615,10 @@ public:
     float width;
 };
 
-void BarrierProjectile::BarrierProjectile_LoadGame(BGSLoadFormBuffer* buffer)
+void BarrierProjectile::BarrierProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::Projectile_LoadGame(buffer);
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&width, sizeof(width), sizeof(width));
+    Projectile::Projectile_LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&width, sizeof(width), sizeof(width));
 }
 }   // namespace ns_BarrierProjectile_LoadGame
 
@@ -666,9 +666,9 @@ public:
     float width;
 };
 
-void BarrierProjectile::BarrierProjectile_Revert(BGSLoadFormBuffer* buffer)
+void BarrierProjectile::BarrierProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::Projectile_Revert(buffer);
+    Projectile::Projectile_Revert(apLoadGameBuffer);
     width = 0.0f;
 }
 }   // namespace ns_BarrierProjectile_Revert
@@ -696,10 +696,10 @@ namespace ns_BarrierProjectile_lambda_bf1ddc14_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BarrierProjectile_lambda_bf1ddc14_operator_call(unsigned int* apValue, void** appObject)
+bool BarrierProjectile_lambda_bf1ddc14_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BarrierProjectile_lambda_bf1ddc14_operator_call
@@ -709,10 +709,10 @@ namespace ns_BarrierProjectile_lambda_2d5b3189_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BarrierProjectile_lambda_2d5b3189_operator_call(unsigned int* apValue, void** appObject)
+bool BarrierProjectile_lambda_2d5b3189_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BarrierProjectile_lambda_2d5b3189_operator_call
@@ -722,10 +722,10 @@ namespace ns_BarrierProjectile_lambda_e274d757_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BarrierProjectile_lambda_e274d757_operator_call(unsigned int* apValue, void** appObject)
+bool BarrierProjectile_lambda_e274d757_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BarrierProjectile_lambda_e274d757_operator_call
@@ -737,10 +737,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BarrierProjectile_lambda_7dc08893_operator_call(void* context, ManagedObject* const& object)
+bool BarrierProjectile_lambda_7dc08893_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -757,10 +757,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BarrierProjectile_lambda_7dc08893_helper_func_cdecl(ManagedObject* const& object)
+bool BarrierProjectile_lambda_7dc08893_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -776,9 +776,9 @@ namespace ns_BarrierProjectile_lambda_5fdb248f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BarrierProjectile_lambda_5fdb248f_operator_call(void*, void** handle)
+bool BarrierProjectile_lambda_5fdb248f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BarrierProjectile_lambda_5fdb248f_operator_call
@@ -788,9 +788,9 @@ namespace ns_BarrierProjectile_lambda_5fdb248f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BarrierProjectile_lambda_5fdb248f_helper_func_cdecl(void* entry)
+bool BarrierProjectile_lambda_5fdb248f_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BarrierProjectile_lambda_5fdb248f_helper_func_cdecl
@@ -802,10 +802,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BarrierProjectile_lambda_044d2bae_operator_call(void* context, ManagedObject* const& object)
+bool BarrierProjectile_lambda_044d2bae_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -822,10 +822,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BarrierProjectile_lambda_044d2bae_helper_func_cdecl(ManagedObject* const& object)
+bool BarrierProjectile_lambda_044d2bae_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -944,7 +944,7 @@ struct Handler_140fa3bf0 {
 
 // Lazily initializes the sub-map under a TLS memory context and dispatches to it.
 // src: reasoned name
-void Handler_140fa3bf0::Dispatch(void* a2, void* a3) {
+void Handler_140fa3bf0::Dispatch(void* arKey, void* arFunc) {
     AutoTag_140fa3bf0 tag(0x3c);
     if (!subMap) {
         void* mem = MemoryManager_Allocate(GetMemMgr_140fa3bf0(), sizeof(SubMap_140fa3bf0), 0, false);
@@ -957,7 +957,7 @@ void Handler_140fa3bf0::Dispatch(void* a2, void* a3) {
             MemoryManager_Deallocate(GetMemMgr_140fa3bf0(), created, false);
         }
     }
-    NiExtraDataContainer_GetOrCreate_lambda_5aabf553(subMap, a2, a3);
+    NiExtraDataContainer_GetOrCreate_lambda_5aabf553(subMap, arKey, arFunc);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_5aabf553
 
@@ -1085,10 +1085,10 @@ struct BarrierProjectile_CollisionDataArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BarrierProjectile_CollisionDataArray::Clear(bool freeMemory)
+void BarrierProjectile_CollisionDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1120,7 +1120,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -1132,7 +1132,7 @@ void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(Arr* arr, bool f
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -1156,10 +1156,10 @@ struct Projectile_ImpactDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void Projectile_ImpactDataArray::DestructItems(uint32_t start, uint32_t count)
+void Projectile_ImpactDataArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Projectile_ImpactData* item = &static_cast<Projectile_ImpactData*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    Projectile_ImpactData* item = &static_cast<Projectile_ImpactData*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->Projectile_ImpactData_dtor();
         ++item;
     }
@@ -1196,9 +1196,9 @@ struct BarrierProjectile_CollisionDataArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BarrierProjectile_CollisionDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BarrierProjectile_CollisionDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BarrierProjectile::CollisionData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BarrierProjectile::CollisionData) */);
 }
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems
 

@@ -32,19 +32,19 @@ struct Cls {
     uint8_t unk2c;
 };
 
-extern "C" bool TESObjectWEAP_RangedData_operator_eq(const Cls* self, const Cls* other)
+extern "C" bool TESObjectWEAP_RangedData_operator_eq(const Cls* self, const Cls* arCompare)
 {
-    if (self->unk08 == other->unk08 &&
-        self->unk0c == other->unk0c &&
-        self->unk10 == other->unk10 &&
-        self->unk14 == other->unk14 &&
-        self->unk18 == other->unk18 &&
-        self->unk1c == other->unk1c &&
-        self->unk20 == other->unk20 &&
-        self->unk2c == other->unk2c &&
-        self->unk00 == other->unk00 &&
-        self->unk28 == other->unk28 &&
-        self->unk24 == other->unk24)
+    if (self->unk08 == arCompare->unk08 &&
+        self->unk0c == arCompare->unk0c &&
+        self->unk10 == arCompare->unk10 &&
+        self->unk14 == arCompare->unk14 &&
+        self->unk18 == arCompare->unk18 &&
+        self->unk1c == arCompare->unk1c &&
+        self->unk20 == arCompare->unk20 &&
+        self->unk2c == arCompare->unk2c &&
+        self->unk00 == arCompare->unk00 &&
+        self->unk28 == arCompare->unk28 &&
+        self->unk24 == arCompare->unk24)
     {
         return true;
     }
@@ -373,20 +373,20 @@ struct TESObjectWEAP
     float TESObjectWEAP_CalcSightsAdjustedFOV(float value, InstanceData* target);
 };
 
-float TESObjectWEAP::TESObjectWEAP_CalcSightsAdjustedFOV(float value, InstanceData* target)
+float TESObjectWEAP::TESObjectWEAP_CalcSightsAdjustedFOV(float afDefaultFOV, InstanceData* apData)
 {
     float sentinel = BGSZoomData_fDefaultFOVMult;
     float scale = sentinel;
     BGSZoomData* reference = 0;
-    if (target)
-        reference = target->pZoomData;
+    if (apData)
+        reference = apData->pZoomData;
     if (!reference)
         reference = WeaponData_pZoomData;
     if (reference)
         scale = reference->ZoomData_fFOVMult;
-    if (scale > 0.0f && value != sentinel)
-        return atanf(tanf(DEG_TO_RAD_TESObjectWEAP * value * real_3f000000) / scale) * real_40000000 * RAD_TO_DEG_TESObjectWEAP;
-    return value;
+    if (scale > 0.0f && afDefaultFOV != sentinel)
+        return atanf(tanf(DEG_TO_RAD_TESObjectWEAP * afDefaultFOV * real_3f000000) / scale) * real_40000000 * RAD_TO_DEG_TESObjectWEAP;
+    return afDefaultFOV;
 }
 }   // namespace ns_TESObjectWEAP_CalcSightsAdjustedFOV
 
@@ -457,15 +457,15 @@ extern float WeaponUtils_CalculateWeaponAnimationTime(ActorBase *, Actor *, TESO
                            const char *, const AnimationTag *);
 extern unsigned *TESObjectREFR_GetHandle(Actor *, unsigned *);
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(unsigned *);
-bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *weapon, InstanceData *instance, float &attack,
-                   float &fire, float &reload, float &bolt) {
-  attack = fire = reload = bolt = -1.0f;
-  if (!(weapon->test<unusedInCombat>(0))) {
+bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInstanceData, float &arfAttackSeconds,
+                   float &arfFireSeconds, float &reload, float &bolt) {
+  arfAttackSeconds = arfFireSeconds = reload = bolt = -1.0f;
+  if (!(arWeapon->test<unusedInCombat>(0))) {
     ActorBase *base = 0;
-    if (!(weapon->test<notPlayable>(instance)))
+    if (!(arWeapon->test<notPlayable>(apInstanceData)))
       base = TESForm_GetFormByNumericID(7);
     else {
-      FindWeaponActor search = {&base, weapon};
+      FindWeaponActor search = {&base, arWeapon};
       TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 45, search);
     }
     if (base) {
@@ -475,34 +475,34 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *weapon, InstanceData *instance
       Actor *actor = memory ? Actor_ctor(memory, 0) : 0;
       TESForm_SetTemporary(actor);
       actor->methods->setBase(actor, base);
-      void *data = instance ? instance->animationData() : 0;
+      void *data = apInstanceData ? apInstanceData->animationData() : 0;
       unsigned action;
-      if (unsigned(int(weapon->WeaponData_eType) + 1) <= 7)
+      if (unsigned(int(arWeapon->WeaponData_eType) + 1) <= 7)
         action = 37;
-      else if (static_cast<unsigned char>(weapon->WeaponData_eType - 10) <= 1)
+      else if (static_cast<unsigned char>(arWeapon->WeaponData_eType - 10) <= 1)
         action = 118;
       else
-        action = weapon->test<automatic>(instance) ? 116 : 113;
-      attack =
-          WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, action,
+        action = arWeapon->test<automatic>(apInstanceData) ? 116 : 113;
+      arfAttackSeconds =
+          WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, action,
                         "finding length of attack animation", BSFixedString_QEmptyString());
-      if (weapon->test<chargingAttack>(instance))
+      if (arWeapon->test<chargingAttack>(apInstanceData))
         action = 114;
-      fire =
-          (weapon->WeaponData_eType == 7 || weapon->WeaponData_eType == 9) ||
-                  (static_cast<unsigned char>(weapon->WeaponData_eType - 10) <= 1)
-              ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, action,
+      arfFireSeconds =
+          (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) ||
+                  (static_cast<unsigned char>(arWeapon->WeaponData_eType - 10) <= 1)
+              ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, action,
                               "length of fire animation",
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
-      reload = (weapon->WeaponData_eType == 7 || weapon->WeaponData_eType == 9) &&
-                       (instance ? instance->capacity : weapon->capacity)
-                   ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, 108,
+      reload = (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) &&
+                       (apInstanceData ? apInstanceData->capacity : arWeapon->capacity)
+                   ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, 108,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
-      bolt = (weapon->WeaponData_eType == 7 || weapon->WeaponData_eType == 9) &&
-                     (weapon->test<boltAction>(instance))
-                 ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, 109,
+      bolt = (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) &&
+                     (arWeapon->test<boltAction>(apInstanceData))
+                 ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, 109,
                                  "length of bolt charge animation",
                                  BSFixedString_QEmptyString())
                  : -1.0f;
@@ -510,7 +510,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *weapon, InstanceData *instance
       BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(TESObjectREFR_GetHandle(actor, &handle));
     }
   }
-  return attack > 0 || fire >= 0 || reload > 0 || bolt > 0;
+  return arfAttackSeconds > 0 || arfFireSeconds >= 0 || reload > 0 || bolt > 0;
 }
 }   // namespace ns_WeaponUtils_GetAnimationTimes
 
@@ -565,18 +565,18 @@ struct Handler_SetRangedData_lambda_2a93d11d_float
 	void SetRangedData_lambda_2a93d11d_float(Target_SetRangedData_lambda_2a93d11d_float* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_float(Target_SetRangedData_lambda_2a93d11d_float* a_target, float a_old, float a_new)
+void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_float(Target_SetRangedData_lambda_2a93d11d_float* arData, float aDefaultValue, float aSetValue)
 {
-	if (a_new != a_old && !a_target->settings) {
+	if (aSetValue != aDefaultValue && !arData->settings) {
 		ContextSave_SetRangedData_lambda_2a93d11d_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_2a93d11d_float), 0, false);
-		a_target->settings = new (memory) Settings_SetRangedData_lambda_2a93d11d_float();
+		arData->settings = new (memory) Settings_SetRangedData_lambda_2a93d11d_float();
 		save.Restore();
 	}
-	if (a_target->settings)
-		a_target->settings->unk1C = a_new;
+	if (arData->settings)
+		arData->settings->unk1C = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_2a93d11d_float
 
@@ -631,18 +631,18 @@ struct Handler_SetRangedData_lambda_4275b6a0_float
 	void SetRangedData_lambda_4275b6a0_float(Target_SetRangedData_lambda_4275b6a0_float* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_float(Target_SetRangedData_lambda_4275b6a0_float* a_target, float a_old, float a_new)
+void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_float(Target_SetRangedData_lambda_4275b6a0_float* arData, float aDefaultValue, float aSetValue)
 {
-	if (a_new != a_old && !a_target->settings) {
+	if (aSetValue != aDefaultValue && !arData->settings) {
 		ContextSave_SetRangedData_lambda_4275b6a0_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_4275b6a0_float), 0, false);
-		a_target->settings = new (memory) Settings_SetRangedData_lambda_4275b6a0_float();
+		arData->settings = new (memory) Settings_SetRangedData_lambda_4275b6a0_float();
 		save.Restore();
 	}
-	if (a_target->settings)
-		a_target->settings->unk10 = a_new;
+	if (arData->settings)
+		arData->settings->unk10 = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_4275b6a0_float
 
@@ -697,18 +697,18 @@ struct Handler_SetRangedData_lambda_434967b2_float
 	void SetRangedData_lambda_434967b2_float(Target_SetRangedData_lambda_434967b2_float* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_float(Target_SetRangedData_lambda_434967b2_float* a_target, float a_old, float a_new)
+void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_float(Target_SetRangedData_lambda_434967b2_float* arData, float aDefaultValue, float aSetValue)
 {
-	if (a_new != a_old && !a_target->settings) {
+	if (aSetValue != aDefaultValue && !arData->settings) {
 		ContextSave_SetRangedData_lambda_434967b2_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_434967b2_float), 0, false);
-		a_target->settings = new (memory) Settings_SetRangedData_lambda_434967b2_float();
+		arData->settings = new (memory) Settings_SetRangedData_lambda_434967b2_float();
 		save.Restore();
 	}
-	if (a_target->settings)
-		a_target->settings->unk0C = a_new;
+	if (arData->settings)
+		arData->settings->unk0C = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_434967b2_float
 
@@ -763,18 +763,18 @@ struct Handler_SetRangedData_lambda_8727fdf5_float
 	void SetRangedData_lambda_8727fdf5_float(Target_SetRangedData_lambda_8727fdf5_float* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_float(Target_SetRangedData_lambda_8727fdf5_float* a_target, float a_old, float a_new)
+void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_float(Target_SetRangedData_lambda_8727fdf5_float* arData, float aDefaultValue, float aSetValue)
 {
-	if (a_new != a_old && !a_target->settings) {
+	if (aSetValue != aDefaultValue && !arData->settings) {
 		ContextSave_SetRangedData_lambda_8727fdf5_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_8727fdf5_float), 0, false);
-		a_target->settings = new (memory) Settings_SetRangedData_lambda_8727fdf5_float();
+		arData->settings = new (memory) Settings_SetRangedData_lambda_8727fdf5_float();
 		save.Restore();
 	}
-	if (a_target->settings)
-		a_target->settings->unk20 = a_new;
+	if (arData->settings)
+		arData->settings->unk20 = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_8727fdf5_float
 
@@ -829,18 +829,18 @@ struct Handler_SetRangedData_lambda_e6c73420_float
 	void SetRangedData_lambda_e6c73420_float(Target_SetRangedData_lambda_e6c73420_float* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_float(Target_SetRangedData_lambda_e6c73420_float* a_target, float a_old, float a_new)
+void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_float(Target_SetRangedData_lambda_e6c73420_float* arData, float aDefaultValue, float aSetValue)
 {
-	if (a_new != a_old && !a_target->settings) {
+	if (aSetValue != aDefaultValue && !arData->settings) {
 		ContextSave_SetRangedData_lambda_e6c73420_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_e6c73420_float), 0, false);
-		a_target->settings = new (memory) Settings_SetRangedData_lambda_e6c73420_float();
+		arData->settings = new (memory) Settings_SetRangedData_lambda_e6c73420_float();
 		save.Restore();
 	}
-	if (a_target->settings)
-		a_target->settings->unk18 = a_new;
+	if (arData->settings)
+		arData->settings->unk18 = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_e6c73420_float
 
@@ -899,21 +899,21 @@ struct Owner
 
 // Creates the target's block (in memory context 0x62) when the value changes and none exists yet, then stores the
 // value in the block when there is one.
-void Owner::SetRangedData_lambda_e82e9064_float(Target* target, float current, float value)
+void Owner::SetRangedData_lambda_e82e9064_float(Target* arData, float aDefaultValue, float aSetValue)
 {
-    if (value != current && !target->GetExtra()) {
+    if (aSetValue != aDefaultValue && !arData->GetExtra()) {
         SavedContext saved = {etMemContextS};
         etMemContextS = 0x62;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         ExtraData* mem = static_cast<ExtraData*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraData), 0, false));
-        target->SetExtra(mem ? (mem->Init(), mem) : 0);
+        arData->SetExtra(mem ? (mem->Init(), mem) : 0);
         etMemContextS = saved.value;
     }
-    ExtraData* extra = target->GetExtra();
+    ExtraData* extra = arData->GetExtra();
     if (extra) {
-        extra->unk14 = value;
+        extra->unk14 = aSetValue;
     }
 }
 }   // namespace ns_SetRangedData_lambda_e82e9064_float

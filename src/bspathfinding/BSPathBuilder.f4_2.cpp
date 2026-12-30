@@ -194,40 +194,40 @@ private:
 };
 
 // src: PC_PDB_2019 0x1425266f0
-bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation location, BSPathingLocation& result, bool searchBelow) {
-    GetPathBuilderTracker().MessageWithPathingLocation(location, "Finding the closest open edge to Location ");
+bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation aStartLocation, BSPathingLocation& aRetLocation, bool abStart) {
+    GetPathBuilderTracker().MessageWithPathingLocation(aStartLocation, "Finding the closest open edge to Location ");
 
-    NiPoint3 closestPoint = NiPoint3_ZERO;
+    NiPoint3 bestLoc = NiPoint3_ZERO;
     float closestDistanceSquared = FLT_MAX;
     int closestMeshIndex = -1;
     unsigned short closestTriangleIndex = 0xffff;
-    BSScrapArray<const BSNavmeshInfo*> meshInfos;
-    location.GetNavMeshInfos(meshInfos);
+    BSScrapArray<const BSNavmeshInfo*> infos;
+    aStartLocation.GetNavMeshInfos(infos);
 
-    const unsigned int meshCount = meshInfos.GetSize();
+    const unsigned int meshCount = infos.GetSize();
     for (unsigned int meshIndex = 0; meshIndex < meshCount; meshIndex++) {
-        BSNavmesh* mesh = nullptr;
-        unsigned short triangleIndex;
-        int edgeIndex;
-        if (!meshInfos[meshIndex]->GetNavMesh(mesh) ||
-            !mesh->FindClosestOpenEdgeForLocation(location.position, request->openEdgeSearchRadius,
-                                                  &triangleIndex, &edgeIndex, searchBelow)) {
+        BSNavmesh* pmesh = nullptr;
+        unsigned short usTriIndex;
+        int iedge;
+        if (!infos[meshIndex]->GetNavMesh(pmesh) ||
+            !pmesh->FindClosestOpenEdgeForLocation(aStartLocation.position, request->openEdgeSearchRadius,
+                                                  &usTriIndex, &iedge, abStart)) {
             continue;
         }
 
-        const BSNavmeshEdgeVertices edge = mesh->GetEdgeVertices(triangleIndex, edgeIndex);
-        const NiPoint3 center = mesh->GetTriangleCenter(triangleIndex);
-        NiPoint3 point = center;
-        if (BSNavmeshMath::Find2DIntersection(location.position, center, *edge.first, *edge.second, &point)) {
-            point += (center - point) * 0.1f;
+        const BSNavmeshEdgeVertices verts = pmesh->GetEdgeVertices(usTriIndex, iedge);
+        const NiPoint3 center = pmesh->GetTriangleCenter(usTriIndex);
+        NiPoint3 loc = center;
+        if (BSNavmeshMath::Find2DIntersection(aStartLocation.position, center, *verts.first, *verts.second, &loc)) {
+            loc += (center - loc) * 0.1f;
         }
 
-        const float distanceSquared = (point - location.position).SqrLength();
+        const float distanceSquared = (loc - aStartLocation.position).SqrLength();
         if (distanceSquared >= closestDistanceSquared) {
             continue;
         }
-        closestTriangleIndex = triangleIndex;
-        closestPoint = point;
+        closestTriangleIndex = usTriIndex;
+        bestLoc = loc;
         closestDistanceSquared = distanceSquared;
         closestMeshIndex = static_cast<int>(meshIndex);
     }
@@ -237,8 +237,8 @@ bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation location, BSPathingLoc
         return false;
     }
 
-    result = BSPathingLocation(closestPoint, meshInfos[static_cast<unsigned int>(closestMeshIndex)], closestTriangleIndex);
-    GetPathBuilderTracker().MessageWithPathingLocation(result, "Closest open edge is at ");
+    aRetLocation = BSPathingLocation(bestLoc, infos[static_cast<unsigned int>(closestMeshIndex)], closestTriangleIndex);
+    GetPathBuilderTracker().MessageWithPathingLocation(aRetLocation, "Closest open edge is at ");
     return true;
 }
 }   // namespace ns_BSPathBuilder_FindClosestOpenEdge

@@ -44,13 +44,13 @@ struct SysAllocBase
 extern void* System_pSysAlloc;
 void Scaleform_Timer_initializeTimerSystem(void*, void*);
 
-void Scaleform_System_Init_MemoryHeap(void* apArg1, SysAllocBase* apArg2)
+void Scaleform_System_Init_MemoryHeap(void* rootHeapDesc, SysAllocBase* psysAlloc)
 {
     if (System_pSysAlloc == 0)
     {
-        Scaleform_Timer_initializeTimerSystem(apArg1, apArg2);
-        apArg2->vf1(apArg1);
-        System_pSysAlloc = apArg2;
+        Scaleform_Timer_initializeTimerSystem(rootHeapDesc, psysAlloc);
+        psysAlloc->vf1(rootHeapDesc);
+        System_pSysAlloc = psysAlloc;
     }
 }
 }   // namespace ns_Scaleform_System_Init_MemoryHeap

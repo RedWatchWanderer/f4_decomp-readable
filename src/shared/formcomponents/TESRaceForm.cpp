@@ -18,10 +18,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRaceForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESRaceForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -127,9 +127,9 @@ extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* str_empty;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
 
-extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* obj)
+extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* apForm)
 {
-    void* p = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
+    void* p = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
     if (p != nullptr) {
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 8);
         if (q != nullptr) {
@@ -168,10 +168,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRaceForm_lambda_5f87a540_operator_call(const uint32_t& key, void* const& item)
+bool TESRaceForm_lambda_5f87a540_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -196,9 +196,9 @@ namespace ns_TESRaceForm_lambda_c3fb9ffe_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESRaceForm_lambda_c3fb9ffe_operator_call(void*, void* entry)
+bool TESRaceForm_lambda_c3fb9ffe_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRaceForm_lambda_c3fb9ffe_operator_call
@@ -221,10 +221,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESRaceForm_lambda_e98fecad_operator_call(void* context, ManagedObject* const& object)
+bool TESRaceForm_lambda_e98fecad_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

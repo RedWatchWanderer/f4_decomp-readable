@@ -319,16 +319,16 @@ inline String::String() {
 // src: PC_PDB_2019 0x142125920
 String String::ToLower() const {
     DataDesc* data = GetData();
-    const char* psrc = data->Data;
-    const char* pend = psrc + data->GetSize();
+    const char* psource = data->Data;
+    const char* pend = psource + data->GetSize();
     String str;
     char buffer[512];
     SPInt bufferOffset = 0;
-    while (psrc < pend) {
+    while (psource < pend) {
         do {
-            unsigned long c = UTF8Util::DecodeNextChar_Advance0(&psrc);
+            unsigned long c = UTF8Util::DecodeNextChar_Advance0(&psource);
             UTF8Util::EncodeChar(buffer, &bufferOffset, SFtowlower(static_cast<wchar_t>(c)));
-        } while (psrc < pend && bufferOffset < SPInt(sizeof(buffer) - 8));
+        } while (psource < pend && bufferOffset < SPInt(sizeof(buffer) - 8));
         str.AppendString(buffer, bufferOffset);
         bufferOffset = 0;
     }

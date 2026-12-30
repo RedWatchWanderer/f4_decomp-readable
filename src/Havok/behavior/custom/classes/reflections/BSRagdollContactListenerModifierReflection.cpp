@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRagdollContactListenerModifier(Object* apArg1)
+void cleanupLoadedObjectBSRagdollContactListenerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier
 
@@ -56,8 +56,8 @@ void* getVtableBSRagdollContactListenerModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	BSRagdollContactListenerModifier obj(flag);
-	return *(void**)(&obj);
+	BSRagdollContactListenerModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtableBSRagdollContactListenerModifier
 

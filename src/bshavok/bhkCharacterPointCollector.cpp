@@ -39,9 +39,9 @@ extern __m128 hkMath_hkSse_sinCoeff1;
 extern __m128 hkMath_hkSse_sinCoeff2;
 
 // Four-lane polynomial approximation with range reduction and quadrant select.
-__m128 hkMath_quadCos_bhkCharacterPointCollector(__m128 value)
+__m128 hkMath_quadCos_bhkCharacterPointCollector(__m128 inX)
 {
-    __m128 magnitude = _mm_andnot_ps(hkMath_hkSse_signMask, value);
+    __m128 magnitude = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
     __m128i two = _mm_add_epi32(hkMath_hkSse_intOne, hkMath_hkSse_intOne);
     __m128i count = _mm_cvttps_epi32(_mm_mul_ps(hkMath_hkSse_fourOverPi, magnitude));
     count = _mm_add_epi32(count, hkMath_hkSse_intOne);
@@ -109,9 +109,9 @@ extern const VectorConstant hkMath_hkSse_sinCoeff2;  // sine coefficient 2
 extern const __m128i hkMath_hkSse_intOne; // integer 1
 
 // Cosine of a scalar (Cephes-style polynomial), returned in the low lane.
-__m128 hkMath_cos_bhkCharacterPointCollector(float angle)
+__m128 hkMath_cos_bhkCharacterPointCollector(float r)
 {
-    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, _mm_load_ss(&angle));
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, _mm_load_ss(&r));
     __m128 y = _mm_mul_ps(hkMath_hkSse_fourOverPi, x);
 
     __m128i one = hkMath_hkSse_intOne;
@@ -325,9 +325,9 @@ struct bhkCharacterPointCollector {
 void BSTArray_ForEach_lambda_3bb9f513(Member* member, Arg** arg);
 
 // Hands the member a copy of the argument by address.
-void bhkCharacterPointCollector::bhkCharacterPointCollector_GatherCollisionObjects(Arg* arg)
+void bhkCharacterPointCollector::bhkCharacterPointCollector_GatherCollisionObjects(Arg* arColObjA)
 {
-    Arg* copy = arg;
+    Arg* copy = arColObjA;
     BSTArray_ForEach_lambda_3bb9f513(&CollisionA, &copy);
 }
 }   // namespace ns_bhkCharacterPointCollector_GatherCollisionObjects
@@ -539,7 +539,7 @@ namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int64 obj2)
+int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int64 arCollisionData)
 {
     struct Locals {
         __int64 first;
@@ -557,8 +557,8 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
     if (addUninitialized != -1) {
         ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
-            *(__int64*)ptr2 = *(__int64*)(obj2 + 0x70);
-            ptr3 = *(__int64*)(obj2 + 0x70);
+            *(__int64*)ptr2 = *(__int64*)(arCollisionData + 0x70);
+            ptr3 = *(__int64*)(arCollisionData + 0x70);
             if (ptr3 != 0) {
                 _InterlockedIncrement((long*)(ptr3 + 8));
             }
@@ -663,11 +663,11 @@ struct Array {
 };
 
 // Returns the index of the first entry from `start` on whose id (+0x50) is the key, or -1.
-int Find_bhkCharacterPointCollector(const Array* array, const uint32_t* key, uint32_t start)
+int Find_bhkCharacterPointCollector(const Array* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int found = -1;
-    for (uint32_t i = start; i < array->count && found == -1; ++i) {
-        if (array->data[i].id == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->count && found == -1; ++i) {
+        if (arArray->data[i].id == *arValue) {
             found = i;
         }
     }
@@ -1111,7 +1111,7 @@ public:
 // Destroys every element, optionally frees the block, and empties the array.
 // src: PC_PDB_2019 0x141e1c830
 template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool freeMemory)
+void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 {
     T* items = static_cast<T*>(this->data);
     if (items) {
@@ -1119,7 +1119,7 @@ void BSTArray<T, Allocator>::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; ++i) {
             items[i].~T();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             this->Deallocate();
         }
         size = 0;
@@ -1181,9 +1181,9 @@ struct ItemArray {
 };
 
 // BSTArray<T>::MoveItems for 128-byte items: move `count` items from `srcIndex` to `destIndex`.
-void ItemArray::BSTArray_MoveItems_bhkCharacterPointCollector(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void ItemArray::BSTArray_MoveItems_bhkCharacterPointCollector(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    base.MoveItems(allocator.data, destIndex, srcIndex, count, sizeof(Item));
+    base.MoveItems(allocator.data, aiDestIndex, aiSrcIndex, aiCount, sizeof(Item));
 }
 }   // namespace ns_BSTArray_MoveItems_bhkCharacterPointCollector
 
@@ -1229,17 +1229,17 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Removes `count` elements starting at `index`: destroys them and closes the gap. Removing every element just
 // empties the array.
-void ElementArray::BSTArray_Remove_bhkCharacterPointCollector(uint32_t index, uint32_t count)
+void ElementArray::BSTArray_Remove_bhkCharacterPointCollector(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         if (data) {
             DestroyItems(0, size);
             size = 0;
         }
     } else {
-        DestroyItems(index, count);
-        MoveItems(data, index, index + count, size - index - count, sizeof(Element));
-        size -= count;
+        DestroyItems(aiIndex, aiHowMany);
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(Element));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_Remove_bhkCharacterPointCollector
@@ -1251,12 +1251,12 @@ typedef uint64_t code_t(...);
 
 void* BSTArray_Remove_bhkCharacterPointCollector(int64_t *a1,uint32_t a2,uint32_t a3);
 
-int64_t * BSTArray_RemoveAt_bhkCharacterPointCollector(int64_t *a1,int64_t *a2,int64_t *a3)
+int64_t * BSTArray_RemoveAt_bhkCharacterPointCollector(int64_t *a1,int64_t *a2,int64_t *aWhere)
 {
 
   union { uint64_t u1; unsigned char pad_1[8]; };
 
-    u1 = (*a3 - *a1) >> 7;
+    u1 = (*aWhere - *a1) >> 7;
     BSTArray_Remove_bhkCharacterPointCollector(a1,0xffffffff & u1,1);
     int64_t * ret_p2;
     if ((int)a1[2] == 0) {
@@ -1276,12 +1276,12 @@ typedef uint64_t code_t(...);
 
 void* BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint(int64_t *a1,uint32_t a2,uint32_t a3);
 
-int64_t * BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator(int64_t *a1,int64_t *a2,int64_t *a3)
+int64_t * BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator(int64_t *a1,int64_t *a2,int64_t *aWhere)
 {
 
   union { uint64_t u1; unsigned char pad_1[8]; };
 
-    u1 = (*a3 - *a1) >> 7;
+    u1 = (*aWhere - *a1) >> 7;
     BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint(a1,0xffffffff & u1,1);
     int64_t * ret_p2;
     if ((int)a1[2] == 0) {
@@ -1381,10 +1381,10 @@ static inline void InitSubTail(BodyInfo* sub)
     sub->m_shapeUserData = 0;
 }
 
-hknpCollisionResult* hkArrayBase_hknpCollisionResult_expandOne(EntryArray* array, void* lock)
+hknpCollisionResult* hkArrayBase_hknpCollisionResult_expandOne(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x60);
+        hkArrayUtil_reserveMore(alloc, array, 0x60);
 
     hknpCollisionResult* entry = array->data + array->size;
     if (entry != 0)

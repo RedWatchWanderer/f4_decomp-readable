@@ -75,12 +75,12 @@ public:
 
 // Dispatches RateContent synchronously via RateContentAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257fee0
-BNetResult BSModsManager::RateContent(const char* apId, int aiRating) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::RateContent(const char* apContentId, int aiRating) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = RateContentAsync(apId, aiRating, std::bind(&BSModsManager::RateContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = RateContentAsync(apContentId, aiRating, std::bind(&BSModsManager::RateContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

@@ -97,13 +97,13 @@ struct BSDelayEffectParams : BSIAudioEffectParameters
     unsigned int DelayMS;
 };
 
-bool BSAudioEffects_BSDelayEffectParams_IsEqual(BSDelayEffectParams *aThis, const BSIAudioEffectParameters& aOther)
+bool BSAudioEffects_BSDelayEffectParams_IsEqual(BSDelayEffectParams *aThis, const BSIAudioEffectParameters& arOther)
 {
-    unsigned int otherKey = aOther.GetKey();
+    unsigned int otherKey = arOther.GetKey();
     bool result = (otherKey == aThis->GetKey());
     if (result)
     {
-        const BSDelayEffectParams *other = static_cast<const BSDelayEffectParams *>(&aOther);
+        const BSDelayEffectParams *other = static_cast<const BSDelayEffectParams *>(&arOther);
         result = aThis->WetPct == other->WetPct
               && aThis->FeedbackPct == other->FeedbackPct
               && aThis->DelayMS == other->DelayMS;

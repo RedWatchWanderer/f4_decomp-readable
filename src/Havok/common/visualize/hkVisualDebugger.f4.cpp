@@ -68,8 +68,8 @@ public:
 };
 // src: PC_PDB_2019 0x1419c4de0
 hkVisualDebugger::hkVisualDebugger(const hkArray<hkProcessContext *> &contexts,
-                                   const hkVtableClassRegistry *classReg)
-    : m_server(0), s_SuppressPollForNewClients(false), m_classReg(classReg),
+                                   const hkVtableClassRegistry *reg)
+    : m_server(0), s_SuppressPollForNewClients(false), m_classReg(reg),
       m_amTimingFrame(false), m_frameTimer("Frame Timer"),
       m_overrideFrameTimeIfZero(true) {
   for (int i = 0; i < contexts.getSize(); ++i)
@@ -242,10 +242,10 @@ void hkVisualDebugger::removeDefaultProcess(const char* processName)
     }
     hkSingleton_hkError_s_instance->sectionBegin(0x76565454, "removeDefaultProcess");
     {
-        char buf[512];
-        hkErrStream ostr(buf, sizeof(buf));
+        char reportBuf[512];
+        hkErrStream ostr(reportBuf, sizeof(reportBuf));
         ostr << "The default Process'" << processName << str_cannot_not_be_removed_from_the_default_p;
-        hkError::messageReport(-1, buf, "hkVisualDebugger.cpp", 0x196);
+        hkError::messageReport(-1, reportBuf, "hkVisualDebugger.cpp", 0x196);
     }
     hkSingleton_hkError_s_instance->sectionEnd();
 }
@@ -696,11 +696,11 @@ public:
 hkProcess* hkVisualDebugger::getCurrentProcessByName(const char* name) const {
     int pid = hkSingleton_hkProcessFactory_s_instance->getProcessId(name);
     if (pid != -1) {
-        hkArray<hkProcess*, hkContainerHeapAllocator> procs;
-        getCurrentProcesses(procs);
-        for (int i = 0; i < procs.m_size; ++i) {
-            if (procs.m_data[i]->getProcessTag() == pid) {
-                return procs.m_data[i];
+        hkArray<hkProcess*, hkContainerHeapAllocator> processes;
+        getCurrentProcesses(processes);
+        for (int i = 0; i < processes.m_size; ++i) {
+            if (processes.m_data[i]->getProcessTag() == pid) {
+                return processes.m_data[i];
             }
         }
     }

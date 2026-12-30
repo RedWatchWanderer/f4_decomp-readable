@@ -286,14 +286,14 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
     const hknpShape* model, int instanceIndex, const hknpShapeInstance& instanceValue, const hknpShapeKeyMask* mask,
     hknpCompoundShapeAabbOverlapsProcessInstanceData* output, hkAabb* __restrict nmpAabbInOut, COLLECTOR* collector)
 {
-    hknpQueryFilterData targetShapeFilterData = *output->m_targetShapeFilterData;
-    hknpShapeKeyPath keyPath = output->m_targetShapeInfo->m_shapeKeyPath;
-    keyPath.appendSubKey(instanceIndex, compound->getNumShapeKeyBits());
+    hknpQueryFilterData targetChildShapeFilterData = *output->m_targetShapeFilterData;
+    hknpShapeKeyPath targetChildShapeKeyPath = output->m_targetShapeInfo->m_shapeKeyPath;
+    targetChildShapeKeyPath.appendSubKey(instanceIndex, compound->getNumShapeKeyBits());
 
     if (output->m_queryContext->m_shapeTagCodec)
     {
         output->m_shapeTagCodec->decode(instanceValue.getShapeTag(), hknpCollisionQueryType::QUERY_AABB, output->m_targetShapeInfo->m_body,
-            output->m_targetShapeInfo->m_rootShape, compound, keyPath.getKey(), instanceValue.getShape(), &targetShapeFilterData);
+            output->m_targetShapeInfo->m_rootShape, compound, targetChildShapeKeyPath.getKey(), instanceValue.getShape(), &targetChildShapeFilterData);
 
         if (output->m_query->m_filter)
         {
@@ -306,11 +306,11 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             queryInput.m_shape = 0;
 
             hknpCollisionFilter::FilterInput targetInput;
-            targetInput.m_filterData = targetShapeFilterData;
+            targetInput.m_filterData = targetChildShapeFilterData;
             targetInput.m_body = output->m_targetShapeInfo->m_body;
             targetInput.m_rootShape = output->m_targetShapeInfo->m_rootShape;
             targetInput.m_parentShape = compound;
-            targetInput.m_shapeKey = keyPath.getKey();
+            targetInput.m_shapeKey = targetChildShapeKeyPath.getKey();
             targetInput.m_shape = instanceValue.getShape();
 
             hkPadSpu<const hknpCollisionFilter*> filter = output->m_query->m_filter;
@@ -323,16 +323,16 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
 
     if (model->m_dispatchType != hknpCollisionDispatchType::COMPOSITE)
     {
-        collector->pushBack(keyPath.getKey());
+        collector->pushBack(targetChildShapeKeyPath.getKey());
     }
     else
     {
         hknpAabbQuery localQuery = *output->m_query;
         if (instanceValue.getFlags() & hknpShapeInstance::HAS_SCALE)
         {
-            hkTransformf inverse;
-            instanceValue.getFullTransformInverse(inverse);
-            hkAabbUtil::calcAabb(inverse, output->m_aabb, hkSimdFloat32::getConstant<HK_QUADREAL_0>(), localQuery.m_aabb);
+            hkTransformf invTransform;
+            instanceValue.getFullTransformInverse(invTransform);
+            hkAabbUtil::calcAabb(invTransform, output->m_aabb, hkSimdFloat32::getConstant<HK_QUADREAL_0>(), localQuery.m_aabb);
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
@@ -344,16 +344,16 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             localQuery.m_aabb.m_max.setSub(output->m_aabb.m_max, instanceValue.getTransform().getTranslation());
         }
 
-        hknpShapeQueryInfo childInfo(*output->m_targetShapeInfo);
-        childInfo.m_parentShape = model;
-        childInfo.m_shapeKeyPath = keyPath;
-        childInfo.m_shapeKeyMask = mask;
+        hknpShapeQueryInfo targetChildShapeInfo(*output->m_targetShapeInfo);
+        targetChildShapeInfo.m_parentShape = model;
+        targetChildShapeInfo.m_shapeKeyPath = targetChildShapeKeyPath;
+        targetChildShapeInfo.m_shapeKeyMask = mask;
 
         hkAabb childNmp;
         childNmp.m_max = hkVector4f::getConstant<HK_QUADREAL_HIGH>();
         childNmp.m_min.setNeg<4>(childNmp.m_max);
 
-        model->queryAabbImpl(output->m_queryContext, localQuery, *output->m_queryShapeInfo, targetShapeFilterData, childInfo, collector, &childNmp);
+        model->queryAabbImpl(output->m_queryContext, localQuery, *output->m_queryShapeInfo, targetChildShapeFilterData, targetChildShapeInfo, collector, &childNmp);
 
         hkAabb nmp;
         if (!(instanceValue.getFlags() & (hknpShapeInstance::HAS_ROTATION | hknpShapeInstance::HAS_SCALE)))
@@ -366,13 +366,13 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             hkVector4f d0; d0.setSub(localQuery.m_aabb.m_min, childNmp.m_min);
             hkVector4f d1; d1.setSub(childNmp.m_max, localQuery.m_aabb.m_max);
             hkVector4f d; d.setMin(d0, d1);
-            hkSimdFloat32 dist = d.horizontalMin<3>();
+            hkSimdFloat32 nmpRadius = d.horizontalMin<3>();
             if (instanceValue.getFlags() & hknpShapeInstance::HAS_SCALE)
             {
-                dist.mul(instanceValue.m_scale.horizontalMin<3>());
+                nmpRadius.mul(instanceValue.m_scale.horizontalMin<3>());
             }
             nmp = output->m_aabb;
-            nmp.expandBy(dist);
+            nmp.expandBy(nmpRadius);
         }
         nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
         nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);

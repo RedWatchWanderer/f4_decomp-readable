@@ -116,10 +116,10 @@ hkDataObject Reader::readObjectTree() {
     hkUint32 magic1 = m_archive.read<hkUint32>();
     if (magic0 != 0xcab00d1e || magic1 != 0xd011face) {
         {
-            char message[512];
-            hkErrStream error(message, sizeof(message));
-            error << str_This_does_not_look_like_a_binary_tagfile;
-            hkError_messageWarning(0x2ab6036f, message, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 806);
+            char assertBuf[512];
+            hkErrStream ostr(assertBuf, sizeof(assertBuf));
+            ostr << str_This_does_not_look_like_a_binary_tagfile;
+            hkError_messageWarning(0x2ab6036f, assertBuf, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 806);
         }
         return hkDataObject();
     }
@@ -155,10 +155,10 @@ hkDataObject Reader::readObjectTree() {
                 }
                 break;
             default: {
-                char message[512];
-                hkErrStream error(message, sizeof(message));
-                error << str_Unrecognised_tagfile_version << m_version;
-                hkError_messageWarning(0x2ab6036f, message, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 872);
+                char assertBuf[512];
+                hkErrStream ostr(assertBuf, sizeof(assertBuf));
+                ostr << str_Unrecognised_tagfile_version << m_version;
+                hkError_messageWarning(0x2ab6036f, assertBuf, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 872);
             }
                 return hkDataObject();
             }

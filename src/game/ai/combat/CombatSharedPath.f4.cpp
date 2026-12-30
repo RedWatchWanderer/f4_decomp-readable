@@ -132,12 +132,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1409b4250
-CombatPath* CombatSharedPath::CreatePartnerFollowPath(Actor& actor, Actor& partner,
-    const NiPoint3& destination, float searchDistance) {
-    CombatPath* path = CombatPathUtilities_CreateFollowPath(&partner, &actor, fCombatSharedPathPartnerFollowDistance_uValue_str, 0x16);
-    path->AddAvoidNode(CombatPathUtilities_CreateActorAvoidNode(partner, FLT_MAX));
-    path->request()->searchDistance = searchDistance;
-    path->request()->SetGoal(BSPathingLocation(destination, path->request()->goal));
+CombatPath* CombatSharedPath::CreatePartnerFollowPath(Actor& arActor, Actor& arPartner,
+    const NiPoint3& arDestination, float afSearchDistance) {
+    CombatPath* path = CombatPathUtilities_CreateFollowPath(&arPartner, &arActor, fCombatSharedPathPartnerFollowDistance_uValue_str, 0x16);
+    path->AddAvoidNode(CombatPathUtilities_CreateActorAvoidNode(arPartner, FLT_MAX));
+    path->request()->searchDistance = afSearchDistance;
+    path->request()->SetGoal(BSPathingLocation(arDestination, path->request()->goal));
     path->finalize();
     return path;
 }
@@ -254,14 +254,14 @@ struct CombatEventSource
     BSSpinLock lock;
 };
 
-bool CombatEventSource::CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argument* arDelegate)
 {
     AutoLock guard(lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatMovementRequestEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMovementRequestEvent
@@ -391,7 +391,7 @@ struct CombatEventSource {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CombatEventSource* table, void* arEvent)
 {
     bool called = false;
     if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMovementRequestEvent_uiEventID)) > 0) {
@@ -405,13 +405,13 @@ bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CombatEventSour
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
-            CallbackArray callbacks;
-            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
+            CallbackArray arrayCopy;
+            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
-            for (uint32_t i = 0; i < callbacks.base.size; ++i) {
-                Callback* callback = &callbacks.data()[i];
+            for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
+                Callback* callback = &arrayCopy.data()[i];
                 if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMovementRequestEvent(table, callback)) {
-                    callback->function(callback, argument);
+                    callback->function(callback, arEvent);
                     called = true;
                 }
             }

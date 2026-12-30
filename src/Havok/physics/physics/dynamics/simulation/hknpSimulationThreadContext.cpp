@@ -186,12 +186,12 @@ struct hknpSimulationThreadContext
 void hkBlockStreamBase_Writer_finalize(void* sub);
 void hkBlockStreamBase_Stream_append(void* arg, void* field270, void* block);
 
-void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(void* arg)
+void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(void* externalCommandStream)
 {
     if (child)
         hkBlockStreamBase_Writer_finalize(child->sub);
     if (m_commandBlockStream_m_numTotalElements)
-        hkBlockStreamBase_Stream_append(arg, m_tempAllocator, block2a0);
+        hkBlockStreamBase_Stream_append(externalCommandStream, m_tempAllocator, block2a0);
 }
 }   // namespace ns_hknpSimulationThreadContext_appendCommands
 
@@ -202,18 +202,18 @@ extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
 
 class hknpCommandGrid;
 
-extern "C" void hknpSimulationThreadContext_dispatchCommands(hknpSimulationThreadContext* self, void* arg)
+extern "C" void hknpSimulationThreadContext_dispatchCommands(hknpSimulationThreadContext* self, void* dispatcher)
 {
     if (self->m_commandGrid != nullptr) {
         void* p = self->m_commandWriter;
         if (p != nullptr) {
             hkBlockStreamBase_Writer_finalize(reinterpret_cast<uint8_t*>(p) + 0x10);
         }
-        if (arg == nullptr) {
+        if (dispatcher == nullptr) {
             void** vtable = *reinterpret_cast<void***>(self);
-            arg = vtable[0x598 / 8];
+            dispatcher = vtable[0x598 / 8];
         }
-        hknpCommandGrid_dispatchCommands(self->m_commandGrid, arg);
+        hknpCommandGrid_dispatchCommands(self->m_commandGrid, dispatcher);
     }
 }
 }   // namespace ns_hknpSimulationThreadContext_dispatchCommands

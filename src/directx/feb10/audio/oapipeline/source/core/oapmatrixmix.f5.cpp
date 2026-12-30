@@ -27,26 +27,26 @@ namespace OAPIPELINE
     };
 #pragma pack(pop)
 
-    void MatrixMixFromInt16GeneralSafe(const SMatrixMixParameters* __restrict pParams)
+    void MatrixMixFromInt16GeneralSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
     {
-        const short* __restrict pInput = (const short*)pParams->pInput;
-        float* __restrict pOutput = pParams->pOutput;
-        const UINT64 sampleCount = pParams->uInputSampleCount;
-        UINT64 inChannels = pParams->uInputChannelCount;
-        UINT64 outChannels = pParams->uOutputChannelCount;
-        if (pParams->bSingleChannel)
+        const short* __restrict pInput = (const short*)pMatrixMixParameters->pInput;
+        float* __restrict pOutput = pMatrixMixParameters->pOutput;
+        const UINT64 sampleCount = pMatrixMixParameters->uInputSampleCount;
+        UINT64 inChannels = pMatrixMixParameters->uInputChannelCount;
+        UINT64 outChannels = pMatrixMixParameters->uOutputChannelCount;
+        if (pMatrixMixParameters->bSingleChannel)
         {
             outChannels = 1;
             inChannels = 1;
         }
-        const float* pDelta = pParams->pDeltaMatrix;
-        const BOOL bAccumulate = pParams->bAccumulate;
+        const float* pDelta = pMatrixMixParameters->pDeltaMatrix;
+        const BOOL bAccumulate = pMatrixMixParameters->bAccumulate;
 
         if (pDelta == 0)
         {
             for (UINT64 frame = 0; frame < sampleCount / inChannels; frame++)
             {
-                const float* pLevel = pParams->pLevelMatrix;
+                const float* pLevel = pMatrixMixParameters->pLevelMatrix;
                 for (UINT64 out = 0; out < outChannels; out++)
                 {
                     float sum = (float)pInput[0] * *pLevel++ * (1.0f / 32768.0f);
@@ -71,7 +71,7 @@ namespace OAPIPELINE
         {
             for (UINT64 frame = 0; frame < sampleCount / inChannels; frame++)
             {
-                const float* pLevel = pParams->pLevelMatrix;
+                const float* pLevel = pMatrixMixParameters->pLevelMatrix;
                 const float* pStep = pDelta;
                 for (UINT64 out = 0; out < outChannels; out++)
                 {
@@ -234,35 +234,35 @@ enum MatrixMixInputFormat
 
 // Chooses the mixing function for an input format and a pair of channel counts, null for an unknown format.
 // Bit 1 of the flags asks for the diagonal mix, which exists for up to six channels.
-MatrixMixFunction OAPIPELINE_GetOptimalMatrixMixFunction(MatrixMixInputFormat inputFormat, size_t inputChannels, size_t outputChannels, unsigned int flags)
+MatrixMixFunction OAPIPELINE_GetOptimalMatrixMixFunction(MatrixMixInputFormat nSrcFormatType, size_t uSrcChannelCount, size_t uDstChannelCount, unsigned int u32HintFlags)
 {
     MatrixMixFunction mixFunction = 0;
-    switch (inputFormat)
+    switch (nSrcFormatType)
     {
     case kInputFloat32:
-        if (inputChannels == 1 && outputChannels == 2)
+        if (uSrcChannelCount == 1 && uDstChannelCount == 2)
         {
             mixFunction = OAPIPELINE_MatrixMixFromFl32MonoToStereoSafe;
         }
-        else if (inputChannels == 1 && outputChannels == 6)
+        else if (uSrcChannelCount == 1 && uDstChannelCount == 6)
         {
             mixFunction = OAPIPELINE::MatrixMixFromFl32MonoTo5Point1Safe;
         }
-        else if (inputChannels == 2 && outputChannels == 6)
+        else if (uSrcChannelCount == 2 && uDstChannelCount == 6)
         {
             mixFunction = OAPIPELINE::MatrixMixFromFl32StereoTo5Point1Safe;
         }
-        else if (inputChannels == 6 && outputChannels == 2)
+        else if (uSrcChannelCount == 6 && uDstChannelCount == 2)
         {
             mixFunction = OAPIPELINE::MatrixMixFromFl325Point1ToStereoSafe;
         }
-        else if (inputChannels == 4 && outputChannels == 6)
+        else if (uSrcChannelCount == 4 && uDstChannelCount == 6)
         {
             mixFunction = OAPIPELINE::MatrixMixFromFl32QuadTo5Point1Safe;
         }
-        else if ((flags & 2) != 0)
+        else if ((u32HintFlags & 2) != 0)
         {
-            mixFunction = inputChannels <= 6 ? OAPIPELINE::MatrixMixFromFl32DiagonalSafe : OAPIPELINE::MatrixMixFromFl32GeneralSafe;
+            mixFunction = uSrcChannelCount <= 6 ? OAPIPELINE::MatrixMixFromFl32DiagonalSafe : OAPIPELINE::MatrixMixFromFl32GeneralSafe;
         }
         else
         {
@@ -270,29 +270,29 @@ MatrixMixFunction OAPIPELINE_GetOptimalMatrixMixFunction(MatrixMixInputFormat in
         }
         break;
     case kInputInt16:
-        if (inputChannels == 1 && outputChannels == 2)
+        if (uSrcChannelCount == 1 && uDstChannelCount == 2)
         {
             mixFunction = OAPIPELINE_MatrixMixFromInt16MonoToStereoSafe;
         }
-        else if (inputChannels == 1 && outputChannels == 6)
+        else if (uSrcChannelCount == 1 && uDstChannelCount == 6)
         {
             mixFunction = OAPIPELINE::MatrixMixFromInt16MonoTo5Point1Safe;
         }
-        else if (inputChannels == 2 && outputChannels == 6)
+        else if (uSrcChannelCount == 2 && uDstChannelCount == 6)
         {
             mixFunction = OAPIPELINE::MatrixMixFromInt16StereoTo5Point1Safe;
         }
-        else if (inputChannels == 6 && outputChannels == 2)
+        else if (uSrcChannelCount == 6 && uDstChannelCount == 2)
         {
             mixFunction = OAPIPELINE::MatrixMixFromInt165Point1ToStereoSafe;
         }
-        else if (inputChannels == 4 && outputChannels == 6)
+        else if (uSrcChannelCount == 4 && uDstChannelCount == 6)
         {
             mixFunction = OAPIPELINE::MatrixMixFromInt16QuadTo5Point1Safe;
         }
-        else if ((flags & 2) != 0)
+        else if ((u32HintFlags & 2) != 0)
         {
-            mixFunction = inputChannels <= 6 ? OAPIPELINE::MatrixMixFromInt16DiagonalSafe : OAPIPELINE::MatrixMixFromInt16GeneralSafe;
+            mixFunction = uSrcChannelCount <= 6 ? OAPIPELINE::MatrixMixFromInt16DiagonalSafe : OAPIPELINE::MatrixMixFromInt16GeneralSafe;
         }
         else
         {

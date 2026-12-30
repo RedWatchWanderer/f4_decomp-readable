@@ -15,14 +15,14 @@ struct hclStaticShadowBufferDefinition {
     void* vtable10;
 };
 
-extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShadowBufferDefinition* self)
+extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShadowBufferDefinition* p)
 {
-    if (self == nullptr) {
+    if (p == nullptr) {
         return;
     }
-    self->vtable = &hclBufferDefinition_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&self->vtable10);
-    self->vtable = &hclStaticShadowBufferDefinition_vftable;
+    p->vtable = &hclBufferDefinition_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->vtable10);
+    p->vtable = &hclStaticShadowBufferDefinition_vftable;
 }
 }   // namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition
 
@@ -37,9 +37,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStaticShadowBufferDefinition(Object* apArg1)
+void cleanupLoadedObjecthclStaticShadowBufferDefinition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition
 
@@ -71,7 +71,7 @@ struct hclBufferDefinition {
 // Returns the static shadow buffer definition's vtable for the class registry.
 void* getVtablehclStaticShadowBufferDefinition()
 {
-    hclBufferDefinition instance;
+    hclBufferDefinition u;
     return hclStaticShadowBufferDefinition_vftable;
 }
 }   // namespace ns_getVtablehclStaticShadowBufferDefinition

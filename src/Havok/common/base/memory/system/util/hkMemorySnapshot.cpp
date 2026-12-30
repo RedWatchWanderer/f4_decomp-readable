@@ -158,10 +158,10 @@ struct hkMemorySnapshot
 };
 
 
-void hkMemorySnapshot::setAllocator(hkMemoryAllocator* apArg2)
+void hkMemorySnapshot::setAllocator(hkMemoryAllocator* a)
 {
-    m0 = apArg2;
-    m50 = apArg2;
+    m0 = a;
+    m50 = a;
 }
 }   // namespace ns_hkMemorySnapshot_setAllocator
 
@@ -537,33 +537,33 @@ public:
 };
 
 // src: PC_PDB_2019 0x141a7cc20
-void hkMemorySnapshot::allocationDiff(const hkMemorySnapshot& before, const hkMemorySnapshot& after,
-                                      hkArray<Allocation>& removed, hkArray<Allocation>& added) {
-    removed.clear();
-    added.clear();
-    const Allocation* a = before.m_allocations.begin();
-    const Allocation* b = after.m_allocations.begin();
-    const Allocation* aEnd = before.m_allocations.end();
-    const Allocation* bEnd = after.m_allocations.end();
+void hkMemorySnapshot::allocationDiff(const hkMemorySnapshot& snapA, const hkMemorySnapshot& snapB,
+                                      hkArray<Allocation>& onlyInA, hkArray<Allocation>& onlyInB) {
+    onlyInA.clear();
+    onlyInB.clear();
+    const Allocation* a = snapA.m_allocations.begin();
+    const Allocation* b = snapB.m_allocations.begin();
+    const Allocation* aEnd = snapA.m_allocations.end();
+    const Allocation* bEnd = snapB.m_allocations.end();
     while (a < aEnd && b < bEnd) {
         if (*a == *b) {
             ++a;
             ++b;
         } else if (a->m_start == b->m_start) {
-            removed.pushBack(*a);
-            added.pushBack(*b);
+            onlyInA.pushBack(*a);
+            onlyInB.pushBack(*b);
             ++a;
             ++b;
         } else if (a->m_start < b->m_start) {
-            removed.pushBack(*a);
+            onlyInA.pushBack(*a);
             ++a;
         } else {
-            added.pushBack(*b);
+            onlyInB.pushBack(*b);
             ++b;
         }
     }
-    while (a < aEnd) removed.pushBack(*a++);
-    while (b < bEnd) added.pushBack(*b++);
+    while (a < aEnd) onlyInA.pushBack(*a++);
+    while (b < bEnd) onlyInB.pushBack(*b++);
 }
 }   // namespace ns_hkMemorySnapshot_allocationDiff
 
@@ -600,21 +600,21 @@ public:
     hkStackTracer::CallTree m_callTree;  // 40
 };
 
-void hkMemorySnapshot::dumpAllocation(const Allocation& a, hkOstream& stream) const
+void hkMemorySnapshot::dumpAllocation(const Allocation& alloc, hkOstream& stream) const
 {
     stream << "Alloc: ";
-    stream << a.m_start << " Size: " << a.m_size << str_empty_12;
-    stream << a.m_start << " Provider: " << a.m_sourceId << str_empty_12;
+    stream << alloc.m_start << " Size: " << alloc.m_size << str_empty_12;
+    stream << alloc.m_start << " Provider: " << alloc.m_sourceId << str_empty_12;
     const char* status;
-    if (a.m_status == STATUS_OVERHEAD) {
+    if (alloc.m_status == STATUS_OVERHEAD) {
         status = "overhead";
-    } else if (a.m_status == STATUS_USED) {
+    } else if (alloc.m_status == STATUS_USED) {
         status = "used";
     } else {
         status = "unused";
     }
-    stream << a.m_start << " Status: " << status << str_empty_12;
-    m_callTree.dumpTrace(a.m_traceId, stream);
+    stream << alloc.m_start << " Status: " << status << str_empty_12;
+    m_callTree.dumpTrace(alloc.m_traceId, stream);
 }
 }   // namespace ns_hkMemorySnapshot_dumpAllocation
 
@@ -622,9 +622,9 @@ void hkMemorySnapshot::dumpAllocation(const Allocation& a, hkOstream& stream) co
 namespace ns_compareAllocations {
 struct Entry { uint64_t key; int priority; };
 
-int compareAllocations(const Entry* left, const Entry* right)
+int compareAllocations(const Entry* a, const Entry* b)
 {
-    return left->key < right->key || (left->key == right->key && left->priority > right->priority);
+    return a->key < b->key || (a->key == b->key && a->priority > b->priority);
 }
 }   // namespace ns_compareAllocations
 
@@ -748,14 +748,14 @@ public:
 };
 
 template <>
-void hkArrayBase<hkMemorySnapshot::Allocation>::append(hkMemoryAllocator& alloc, const hkMemorySnapshot::Allocation* t, int numtoinsert) {
+void hkArrayBase<hkMemorySnapshot::Allocation>::append(hkMemoryAllocator& alloc, const hkMemorySnapshot::Allocation* a, int numtoinsert) {
     int newSize = m_size + numtoinsert;
     if (newSize > getCapacity()) {
         _reserve(alloc, newSize);
     }
     hkMemorySnapshot::Allocation* dst = m_data + m_size;
     for (int i = 0; i < numtoinsert; ++i) {
-        ::new (dst + i) hkMemorySnapshot::Allocation(t[i]);
+        ::new (dst + i) hkMemorySnapshot::Allocation(a[i]);
     }
     m_size = newSize;
 }
@@ -882,10 +882,10 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
 
-Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void* lock)
+Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (LocalEntryArray*)array, 0x30);
+        hkArrayUtil_reserveMore(alloc, (LocalEntryArray*)array, 0x30);
 
     Provider* entry = array->data + array->size;
     if (entry != 0)
@@ -928,18 +928,18 @@ struct Object3
 
 void* hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* apArg2, Allocation* apArg3)
+void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* alloc, Allocation* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x18);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
-        sub->m0 = apArg3->m0;
-        sub->m8 = apArg3->m8;
-        sub->m10 = apArg3->m10;
+        sub->m0 = t->m0;
+        sub->m8 = t->m8;
+        sub->m10 = t->m10;
     }
     ++apArg1->m8;
 }

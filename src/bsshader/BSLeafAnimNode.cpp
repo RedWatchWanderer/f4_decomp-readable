@@ -28,14 +28,14 @@ void* BSLeafAnimNode_ctor(void* memory);   // the constructor; returns the objec
 void BSFadeNode_CopyMembers(BSLeafAnimNode* object, BSLeafAnimNode* clone, NiCloningProcess& process);  // copies the members
 
 // src: RTTI (slot 26 of BSLeafAnimNode's vtable) and Gamebryo (CreateClone): a new BSLeafAnimNode on the engine heap (0x1e0 bytes, 16-byte aligned) with the base members copied.
-BSLeafAnimNode* CreateClone(BSLeafAnimNode* object, NiCloningProcess& process)
+BSLeafAnimNode* CreateClone(BSLeafAnimNode* object, NiCloningProcess& arCloneData)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1e0, 0x10, true);
     BSLeafAnimNode* clone = memory ? static_cast<BSLeafAnimNode*>(BSLeafAnimNode_ctor(memory)) : 0;
-    BSFadeNode_CopyMembers(object, clone, process);
+    BSFadeNode_CopyMembers(object, clone, arCloneData);
     return clone;
 }
 }   // namespace ns_BSLeafAnimNode_CreateClone

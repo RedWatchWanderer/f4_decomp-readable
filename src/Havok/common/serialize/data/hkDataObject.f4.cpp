@@ -71,12 +71,12 @@ void hkDataWorld::addClassMemberTypeExpression(hkDataClass& klass, const char* n
     hkTypeManager& typeManager = getTypeManager();
     hkTypeManager::Type* type;
     if (className) {
-        hkStringBuf buf;
-        buf.append(expr);
-        buf.append(str_C);
-        buf.append(className);
-        buf.append(str_empty_32);
-        type = typeManager.parseTypeExpression(buf.cString());
+        hkStringBuf work;
+        work.append(expr);
+        work.append(str_C);
+        work.append(className);
+        work.append(str_empty_32);
+        type = typeManager.parseTypeExpression(work.cString());
     } else {
         type = typeManager.parseTypeExpression(expr);
     }

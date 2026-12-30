@@ -132,10 +132,10 @@ public:
 };
 
 // src: reasoned name (the handler the constructor registers for the Steam callback GameOverlayActivated_t)
-void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apParam)
+void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apCallback)
 {
     EVENT_NOTIFICATION event;
-    if (apParam->m_bActive)
+    if (apCallback->m_bActive)
         event = EVENT_OVERLAY_OPENED;
     else
         event = EVENT_OVERLAY_CLOSED;
@@ -362,16 +362,16 @@ class BSSteamSystemUtility;
 
 // src: RTTI (slot 12 of BSSteamSystemUtility's vtable); the function's name is not known. Opens the Steam overlay's
 // store page for the DLC at the index (its app ID from Steam; the base store page without one).
-void BSSteamSystemUtility_DoDisplayMarketplaceDialog(BSSteamSystemUtility* utility, uint32_t index)
+void BSSteamSystemUtility_DoDisplayMarketplaceDialog(BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
     ISteamFriends* friends = SteamFriends();
     if (friends) {
         uint32_t appID = 0;
-        if (index < 0xFFFFFFFF && SteamApps()) {
+        if (aDLCIndex < 0xFFFFFFFF && SteamApps()) {
             bool available = false;
-            char name[0x104];
-            memset(name, 0, sizeof(name));
-            SteamApps()->BGetDLCDataByIndex(index, &appID, &available, name, sizeof(name));
+            char szname[0x104];
+            memset(szname, 0, sizeof(szname));
+            SteamApps()->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
         }
         friends->ActivateGameOverlayToStore(appID, 0);
     }
@@ -477,9 +477,9 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemU
     ISteamApps* apps = SteamApps();
     if (apps && index) {
         uint32_t appID = 0;
-        char name[0x104];
-        memset(name, 0, sizeof(name));
-        apps->BGetDLCDataByIndex(index, &appID, &available, name, sizeof(name));
+        char szname[0x104];
+        memset(szname, 0, sizeof(szname));
+        apps->BGetDLCDataByIndex(index, &appID, &available, szname, sizeof(szname));
     }
     return available;
 }
@@ -526,16 +526,16 @@ struct CCallback {
     void* unk18;
 };
 
-extern "C" CCallback* CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor(CCallback* self, void* a, void* b)
+extern "C" CCallback* CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor(CCallback* self, void* pObj, void* func)
 {
     self->vtable = &CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable;
     self->unk08 = 0;
     self->unk0c = 0;
-    self->unk10 = a;
-    self->unk18 = b;
-    if (a != nullptr && b != nullptr) {
-        self->unk10 = a;
-        self->unk18 = b;
+    self->unk10 = pObj;
+    self->unk18 = func;
+    if (pObj != nullptr && func != nullptr) {
+        self->unk10 = pObj;
+        self->unk18 = func;
         reinterpret_cast<void(__fastcall*)(void*, int)>(imp_SteamAPI_RegisterCallback)(self, 0x3ed);
     }
     return self;
@@ -742,17 +742,17 @@ struct Cls {
     void* userData18;
 };
 
-extern "C" void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register(Cls* self, void* callback, void* userData)
+extern "C" void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register(Cls* self, void* pObj, void* func)
 {
-    if (callback == nullptr) {
+    if (pObj == nullptr) {
         return;
     }
-    if (userData != nullptr) {
+    if (func != nullptr) {
         if (self->flags08 & 1) {
             reinterpret_cast<void(__cdecl*)(Cls*)>(imp_SteamAPI_UnregisterCallback)(self);
         }
-        self->callback10 = callback;
-        self->userData18 = userData;
+        self->callback10 = pObj;
+        self->userData18 = func;
         reinterpret_cast<void(__cdecl*)(Cls*, int)>(imp_SteamAPI_RegisterCallback)(self, 0x3ed);
     }
 }
@@ -774,17 +774,17 @@ extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(CallbackNode* 
 extern "C" __declspec(dllimport) void SteamAPI_RegisterCallback(CallbackNode* node, int id);
 
 // Registers the callback unless it is already registered.  src: reasoned name
-void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CallbackNode* self, void* field10, void* field18)
+void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CallbackNode* self, void* pObj, void* func)
 {
-    if (field10 == NULL)
+    if (pObj == NULL)
         return;
 
-    if (field18 != NULL) {
+    if (func != NULL) {
         if ((self->flags & 1) != 0)
             SteamAPI_UnregisterCallback(self);
 
-        self->field10 = field10;
-        self->field18 = field18;
+        self->field10 = pObj;
+        self->field18 = func;
 
         SteamAPI_RegisterCallback(self, 0x14b);
     }
@@ -806,18 +806,18 @@ struct Object
 extern "C" __declspec(dllimport) void __stdcall SteamAPI_RegisterCallResult(Object*, void*);
 extern "C" __declspec(dllimport) void __stdcall SteamAPI_UnregisterCallResult(Object*, void*, void*, void*);
 
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set(Object* apArg1, void* hAPICall, void* p, void* func)
 {
     if (apArg1->m10 != 0)
     {
-        SteamAPI_UnregisterCallResult(apArg1, apArg1->m10, apArg3, apArg4);
+        SteamAPI_UnregisterCallResult(apArg1, apArg1->m10, p, func);
     }
-    apArg1->m10 = apArg2;
-    apArg1->m18 = apArg3;
-    apArg1->m20 = apArg4;
-    if (apArg2 != 0)
+    apArg1->m10 = hAPICall;
+    apArg1->m18 = p;
+    apArg1->m20 = func;
+    if (hAPICall != 0)
     {
-        SteamAPI_RegisterCallResult(apArg1, apArg2);
+        SteamAPI_RegisterCallResult(apArg1, hAPICall);
     }
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set

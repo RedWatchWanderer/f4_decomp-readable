@@ -211,7 +211,7 @@ struct FontDumpBuffer
     StringBuffer Buffer;    // 08
 };
 
-void AppendFontDumpLine(FontDumpBuffer* pdump, const char* pline)
+void AppendFontDumpLine(FontDumpBuffer* pdump, const char* line)
 {
     if (!pdump)
         return;
@@ -219,7 +219,7 @@ void AppendFontDumpLine(FontDumpBuffer* pdump, const char* pline)
     String indent("   ");
     for (int i = 0; i < pdump->Level; ++i)
         pdump->Buffer.AppendString(indent.ToCStr(), indent.GetSize());
-    pdump->Buffer.AppendString(pline);
+    pdump->Buffer.AppendString(line);
     pdump->Buffer.AppendString("\n");
 }
 

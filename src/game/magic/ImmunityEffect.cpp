@@ -22,10 +22,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ImmunityEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* ImmunityEffect_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_ImmunityEffect_lambda_3763db3e_ctor
@@ -44,13 +44,13 @@ struct HolderStub
     bool ImmunityEffect_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
@@ -59,9 +59,9 @@ bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **item)
 // @f4 0x140c5f7f0
 namespace ns_ImmunityEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ImmunityEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ImmunityEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 }   // namespace ns_ImmunityEffect_lambda_3917b636_ctor
@@ -71,10 +71,10 @@ namespace ns_ImmunityEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImmunityEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ImmunityEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ImmunityEffect_lambda_3917b636_operator_call
@@ -127,11 +127,11 @@ struct LocalVisitor {
     bool ImmunityEffect_lambda_6063a572_operator_call(void* const* object);
 };
 
-bool LocalVisitor::ImmunityEffect_lambda_6063a572_operator_call(void* const* object)
+bool LocalVisitor::ImmunityEffect_lambda_6063a572_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -142,10 +142,10 @@ namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, void** appObject)
+bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call
@@ -167,9 +167,9 @@ namespace ns_ImmunityEffect_lambda_baaff5bf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ImmunityEffect_lambda_baaff5bf_operator_call(void*, void** handle)
+bool ImmunityEffect_lambda_baaff5bf_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ImmunityEffect_lambda_baaff5bf_operator_call
@@ -179,9 +179,9 @@ namespace ns_ImmunityEffect_lambda_baaff5bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ImmunityEffect_lambda_baaff5bf_helper_func_cdecl(void* apArg)
+bool ImmunityEffect_lambda_baaff5bf_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ImmunityEffect_lambda_baaff5bf_helper_func_cdecl
@@ -193,10 +193,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ImmunityEffect_lambda_5a00c5f8_operator_call(void* context, ManagedObject* const& object)
+bool ImmunityEffect_lambda_5a00c5f8_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -231,10 +231,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ImmunityEffect_lambda_aeed3b54_operator_call(void* context, ManagedObject* const& object)
+bool ImmunityEffect_lambda_aeed3b54_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -251,10 +251,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& object)
+bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -351,14 +351,14 @@ struct Effect {
 
 // Allocates and initializes an active effect instance under guarded TLS tag 0x5c.
 // src: PC_PDB_2019 0x140c5fcd0
-void* CreateEffect(void* a, void* b, void* c) {
+void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
     AutoTag guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Effect* obj = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false));
     if (obj) {
-        ValueModifierEffect_ctor(obj, a, b, c);
+        ValueModifierEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = ImmunityEffect_vftable;
         Form* form = ActiveEffect_QEffectSetting(obj)->form;
         if (form && form->formType == 0xc) {

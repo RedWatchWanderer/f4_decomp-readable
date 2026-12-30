@@ -176,9 +176,9 @@ struct WeaponAnimationGraphManagerHolder {
     bool SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& value);
 };
 
-bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& value)
+bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& arspAnimGraphMgr)
 {
-    BSAnimationGraphManager* next = value;
+    BSAnimationGraphManager* next = arspAnimGraphMgr;
     BSAnimationGraphManager* previous = manager;
     if (next != previous) {
         if (next) {
@@ -229,13 +229,13 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 AnimationGraph* BShkbAnimationGraph_ctor(void* storage, void* behavior, void* project);
 
-bool WeaponAnimationGraphManagerHolder_ConstructAnimationGraph(WeaponAnimationGraphManagerHolder*, AnimationGraphPtr& output)
+bool WeaponAnimationGraphManagerHolder_ConstructAnimationGraph(WeaponAnimationGraphManagerHolder*, AnimationGraphPtr& aspAnimGraph)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 16, true);
-    output.Assign(storage ? BShkbAnimationGraph_ctor(storage, 0, 0) : 0);
-    return output.graph != 0;
+    aspAnimGraph.Assign(storage ? BShkbAnimationGraph_ctor(storage, 0, 0) : 0);
+    return aspAnimGraph.graph != 0;
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_ConstructAnimationGraph
 
@@ -260,11 +260,11 @@ struct WeaponAnimationGraphManagerHolder {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void BSTEventSource_BSAnimationGraphEvent_RegisterSink(GraphUpdateState* graphState, GraphUpdateState* managerState);
 
-bool WeaponAnimationGraphManagerHolder_SetupAnimEventSinks(WeaponAnimationGraphManagerHolder* holder, AnimationGraph* const* graph) {
-    if (*graph && holder->context != BSUntypedPointerHandle_21_5_hNull) {
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&(*graph)->update, &holder->update);
+bool WeaponAnimationGraphManagerHolder_SetupAnimEventSinks(WeaponAnimationGraphManagerHolder* holder, AnimationGraph* const* aspNewGraph) {
+    if (*aspNewGraph && holder->context != BSUntypedPointerHandle_21_5_hNull) {
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&(*aspNewGraph)->update, &holder->update);
     }
-    return *graph != 0;
+    return *aspNewGraph != 0;
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_SetupAnimEventSinks
 
@@ -326,13 +326,13 @@ struct RefCounted {
 
 extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* self, Cls* other)
 {
-    void* local40 = nullptr;
+    void* spparentManager = nullptr;
     void* local38 = nullptr;
     void** vtbl = other->vtbl;
-    if (reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(other, &local40)) {
+    if (reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(other, &spparentManager)) {
         void** vtbl2 = self->vtbl;
         if (reinterpret_cast<bool(*)(void*, void**)>(vtbl2[4])(self, &local38)) {
-            BSAnimationGraphManager_RemoveDependentManager(local40, &local38);
+            BSAnimationGraphManager_RemoveDependentManager(spparentManager, &local38);
         }
     }
     if (local38 != nullptr) {
@@ -342,8 +342,8 @@ extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* s
             reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
         }
     }
-    if (local40 != nullptr) {
-        RefCounted* rc = reinterpret_cast<RefCounted*>(local40);
+    if (spparentManager != nullptr) {
+        RefCounted* rc = reinterpret_cast<RefCounted*>(spparentManager);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** v = rc->vtbl;
             reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
@@ -362,9 +362,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -382,9 +382,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -399,10 +399,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call(void* context, ManagedObject* const& object)
+bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -419,10 +419,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl(ManagedObject* const& object)
+bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -437,9 +437,9 @@ namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call(void*, void* entry)
+bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call

@@ -61,12 +61,12 @@ public:
 
 // Dispatches LinkSteam synchronously and flushes the platform request.
 // src: PC_PDB_2019 0x1425b3e60
-BNetResult BSBNetAccountManager::LinkSteam(uint8_t* apTicket, uint64_t auiSize) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSBNetAccountManager::LinkSteam(uint8_t* apAppTicket, uint64_t auiTicketSize) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsLoggedIn(false)) {
-        uint64_t reqId = LinkSteamAsync(apTicket, auiSize, std::bind(&BSBNetAccountManager::LinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = LinkSteamAsync(apAppTicket, auiTicketSize, std::bind(&BSBNetAccountManager::LinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

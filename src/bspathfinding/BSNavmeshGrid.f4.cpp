@@ -254,13 +254,13 @@ public:
 };
 
 // Copies this grid, settings and every cell list, into target.
-void BSNavmeshGrid::BSNavmeshGrid_CopyTo(BSNavmeshGrid* target) const
+void BSNavmeshGrid::BSNavmeshGrid_CopyTo(BSNavmeshGrid* apGrid) const
 {
-    target->BSNavmeshGrid_Clear();
-    target->settings = settings;
-    uint32_t count = target->settings.dimension * target->settings.dimension;
-    target->cells = new CellList[count];
+    apGrid->BSNavmeshGrid_Clear();
+    apGrid->settings = settings;
+    uint32_t count = apGrid->settings.dimension * apGrid->settings.dimension;
+    apGrid->cells = new CellList[count];
     for (uint32_t i = 0; i < count; ++i)
-        cells[i].BSTArray_CopyTo_ushort(&target->cells[i]);
+        cells[i].BSTArray_CopyTo_ushort(&apGrid->cells[i]);
 }
 }   // namespace ns_BSNavmeshGrid_CopyTo

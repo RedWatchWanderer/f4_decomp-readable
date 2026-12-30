@@ -488,9 +488,9 @@ hknpLodShape::hknpLodShape(const hkArray<hknpShape*, hkContainerHeapAllocator>& 
     for (int i = 0; i < numLevels; i++) {
         m_shapes[i] = shapes[i];
         m_infos[i] = infos[i];
-        hkAabb aabb;
-        m_shapes[i]->calcAabb(g_vectorfConstants_29_m128_f32_0, aabb);
-        m_maximumAabb.includeAabb(aabb);
+        hkAabb lodAabb;
+        m_shapes[i]->calcAabb(g_vectorfConstants_29_m128_f32_0, lodAabb);
+        m_maximumAabb.includeAabb(lodAabb);
     }
 }
 }   // namespace ns_hknpLodShape_ctor_hkArray

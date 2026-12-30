@@ -19,7 +19,7 @@ void NiFloatInterpController::SynchronizePoseInterpolator(::NiInterpolator * pkI
     bool v1;
     uint8_t *v2;
     uint8_t *this_00;
-    float home_8 [2];
+    float fValue [2];
 
     if (a1 == (uint8_t *)0x0) {
         this_00 = (uint8_t *)0x0;
@@ -38,7 +38,7 @@ LAB:
             this_00 = a1;
         }
     }
-    (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x200)))(self,home_8);
-    ((::NiFloatInterpolator *)(this_00))->SetPoseValue(home_8[0]);
+    (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x200)))(self,fValue);
+    ((::NiFloatInterpolator *)(this_00))->SetPoseValue(fValue[0]);
     return;
 }

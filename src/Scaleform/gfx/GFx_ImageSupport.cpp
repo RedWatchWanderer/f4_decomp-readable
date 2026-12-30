@@ -19,9 +19,9 @@ struct Object
 
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
-	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k40, 0x1000);
+	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x1000);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_4096_ctor
@@ -38,9 +38,9 @@ struct Object
 
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_768_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* Scaleform_Render_ImageScanlineBuffer_768_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
-	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k40, 0x300);
+	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x300);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_768_ctor
@@ -57,9 +57,9 @@ struct Object
 
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
-	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k40, 0x400);
+	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x400);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_1024_ctor
@@ -76,9 +76,9 @@ struct Object
 
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
-	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k40, 0x800);
+	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x800);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_2048_ctor
@@ -137,20 +137,20 @@ MemoryBufferImage* Scaleform_Render_MemoryBufferImage_ctor(MemoryBufferImage* im
     ImageFile* file, size_t offset, size_t length);
 void Scaleform_RefCountImpl_AddRef(ImageDecoder* decoder);
 
-MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlibImage* image, ImageDecoder* decoder,
-    uint32_t format, const ImageSize& dimensions, uint32_t decodeFlags,
-    uint16_t encoding, uint32_t useFlags, ImageUpdateSync* updateSync,
-    ImageFile* file, __int64 offset, size_t length)
+MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlibImage* image, ImageDecoder* zlib,
+    uint32_t format, const ImageSize& size, uint32_t bmpFormatId,
+    uint16_t colorTableSize, uint32_t use, ImageUpdateSync* sync,
+    ImageFile* file, __int64 filePos, size_t length)
 {
-    Scaleform_Render_MemoryBufferImage_ctor(image, format, dimensions, useFlags, updateSync, file, offset, length);
+    Scaleform_Render_MemoryBufferImage_ctor(image, format, size, use, sync, file, filePos, length);
     image->vtable = Scaleform_GFx_MemoryBufferZlibImage_vftable;
-    if (decoder)
+    if (zlib)
     {
-        Scaleform_RefCountImpl_AddRef(decoder);
+        Scaleform_RefCountImpl_AddRef(zlib);
     }
-    image->Zlib = decoder;
-    image->ColorTableSize = encoding;
-    image->BitmapFormatId = decodeFlags;
+    image->Zlib = zlib;
+    image->ColorTableSize = colorTableSize;
+    image->BitmapFormatId = bmpFormatId;
     return image;
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_ctor
@@ -225,22 +225,22 @@ struct Object6
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(void*, int, int, int, void*, __int64);
 void memset_2(void*, int, void*);
 
-Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* apArg2, unsigned int apArg3, int apArg4)
+Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width, int format)
 {
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, 3, apArg3, 3, &apArg1->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, 3, width, 3, &apArg1->m40, 0x800);
     Object2* sub = (Object2*)&apArg1->m840;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub, 9, apArg3, 9, &sub->m40, 0x400);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub, 9, width, 9, &sub->m40, 0x400);
     Object3* sub2 = (Object3*)&apArg1->mc80;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, 1, apArg3 + 2, 1, &sub2->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, 1, width + 2, 1, &sub2->m40, 0x800);
     Object4* sub3 = (Object4*)&apArg1->m14c0;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, 1, apArg3 + 2, 1, &sub3->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, 1, width + 2, 1, &sub3->m40, 0x800);
     Object5* sub4 = (Object5*)&apArg1->m1d00;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, 1, apArg3 + 2, 1, &sub4->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, 1, width + 2, 1, &sub4->m40, 0x800);
     Object6* sub5 = (Object6*)&apArg1->m2558;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub5, 1, apArg3, apArg4, &sub5->m40, 0x1000);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub5, 1, width, format, &sub5->m40, 0x1000);
     apArg1->m3598 = 0;
-    apArg1->m35a0 = apArg2;
-    apArg1->m35a8 = apArg3;
+    apArg1->m35a0 = jin;
+    apArg1->m35a8 = width;
     apArg1->m35ac = 1;
     apArg1->m2540 = sub2;
     apArg1->m2548 = sub3;
@@ -278,19 +278,19 @@ extern char Scaleform_GFx_ZlibImageSource_vftable[];
 void Scaleform_Render_FileImageSource_ctor(ZlibImageSource*, unsigned __int64, unsigned int, unsigned __int64);
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
-ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned short auiArg6, unsigned __int64 auiArg7)
+ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, unsigned __int64 zlib, unsigned __int64 file, Arg3* size, unsigned int bmpFormatId, unsigned int format, unsigned short colorTableSize, unsigned __int64 uncompressedLen)
 {
-	Scaleform_Render_FileImageSource_ctor(apThis, auiArg2, (unsigned int)auiArg5, auiArg7);
+	Scaleform_Render_FileImageSource_ctor(apThis, file, (unsigned int)format, uncompressedLen);
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
-	if (auiArg1)
+	if (zlib)
 	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
+	Scaleform_RefCountImpl_AddRef(zlib);
 	}
-	apThis->u38 = auiArg1;
-	apThis->u40 = (unsigned short)((unsigned short)auiArg6);
-	apThis->u44 = (unsigned int)auiArg4;
-	unsigned int v0 = apArg3->u4;
-	apThis->u14 = apArg3->u0;
+	apThis->u38 = zlib;
+	apThis->u40 = (unsigned short)((unsigned short)colorTableSize);
+	apThis->u44 = (unsigned int)bmpFormatId;
+	unsigned int v0 = size->u4;
+	apThis->u14 = size->u0;
 	apThis->u18 = v0;
 	return apThis;
 }

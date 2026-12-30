@@ -15,7 +15,7 @@ public:
     virtual ~hclBlendSomeVerticesOperator();
 };
 
-void finishLoadedObjecthclBlendSomeVerticesOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclBlendSomeVerticesOperator(void* p, int finishing)
 {
-    ::new (a_object) hclBlendSomeVerticesOperator(a_flag);
+    ::new (p) hclBlendSomeVerticesOperator(finishing);
 }

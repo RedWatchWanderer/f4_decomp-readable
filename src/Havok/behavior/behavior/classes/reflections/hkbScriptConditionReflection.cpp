@@ -36,9 +36,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbScriptCondition(Object* apArg1)
+void cleanupLoadedObjecthkbScriptCondition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbScriptCondition
 

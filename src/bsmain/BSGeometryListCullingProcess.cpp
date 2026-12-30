@@ -144,7 +144,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x142977c50
-void BSGeometryListCullingProcess::AppendVirtual(BSGeometry& geometry)
+void BSGeometryListCullingProcess::AppendVirtual(BSGeometry& arVisible)
 {
     if (collectGroups) {
         if (currentGroup == ~0u) {
@@ -157,9 +157,9 @@ void BSGeometryListCullingProcess::AppendVirtual(BSGeometry& geometry)
             ++groupEnds[currentGroup];
         }
     }
-    geometries.PushBack(&geometry);
+    geometries.PushBack(&arVisible);
     if (visibleArray)
-        BSCullingProcess::AppendVirtual(geometry);
+        BSCullingProcess::AppendVirtual(arVisible);
 }
 }   // namespace ns_BSGeometryListCullingProcess_AppendVirtual
 
@@ -471,13 +471,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* array, void* value)
+uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry
@@ -513,12 +513,12 @@ struct NiBoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NiBoundPtrArray::Add(NiBound* const& item)
+uint32_t NiBoundPtrArray::Add(NiBound* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(NiBound*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiBound**>(data)[index]) NiBound*(item);
+        new (&static_cast<NiBound**>(data)[index]) NiBound*(aValue);
     }
     return index;
 }

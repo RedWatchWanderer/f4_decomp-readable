@@ -233,15 +233,15 @@ struct hkbEventDrivenModifier
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, __int64, int);
 
-void hkbEventDrivenModifier_getActiveEvents(const hkbEventDrivenModifier* apArg1, void* apArg2)
+void hkbEventDrivenModifier_getActiveEvents(const hkbEventDrivenModifier* apArg1, void* activeEvents)
 {
     if (apArg1->m_activateEventId >= 0)
     {
-        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m_activateEventId, 1);
+        hkMapBase_insert_uint64(activeEvents, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m_activateEventId, 1);
     }
     if (apArg1->m_deactivateEventId >= 0)
     {
-        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m_deactivateEventId, 1);
+        hkMapBase_insert_uint64(activeEvents, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m_deactivateEventId, 1);
     }
 }
 }   // namespace ns_hkbEventDrivenModifier_getActiveEvents
@@ -339,10 +339,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbEventDrivenModifier_operator_new(unsigned long long value)
+void hkbEventDrivenModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbEventDrivenModifier_operator_new
 

@@ -46,32 +46,32 @@ extern unsigned BSBloodSplatterShader_iAdaptedLightRenderTarget;
 extern unsigned ImageSpaceTexture_GetRenderTarget(Query*);
 extern bool NiCamera_WorldPtToScreenPt3(NiCamera*, const Point&, float&, float&, float&, float);
 
-void BSBloodSplatterShader::ComputeScreenSpaceLightLoc(NiCamera* camera) {
-    Point light = BSShaderManager_St->position;
+void BSBloodSplatterShader::ComputeScreenSpaceLightLoc(NiCamera* apCamera) {
+    Point loc = BSShaderManager_St->position;
     BSBloodSplatterShader_fAlpha = 0.0f;
-    if (light == NiPoint3_ZERO) {
+    if (loc == NiPoint3_ZERO) {
         BSBloodSplatterShader_LightLoc.x = 0;
         BSBloodSplatterShader_LightLoc.y = 0;
         BSBloodSplatterShader_LightLoc.z = 0;
         BSBloodSplatterShader_LightLoc.radius = 0.1f;
     } else {
         Point forward;
-        forward.x = camera->m_kWorld.x;
-        forward.y = camera->m_kWorld.y;
-        forward.z = camera->m_kWorld.z;
-        Point direction = { light.x - camera->position.x, light.y - camera->position.y, light.z - camera->position.z };
+        forward.x = apCamera->m_kWorld.x;
+        forward.y = apCamera->m_kWorld.y;
+        forward.z = apCamera->m_kWorld.z;
+        Point direction = { loc.x - apCamera->position.x, loc.y - apCamera->position.y, loc.z - apCamera->position.z };
         forward.normalize();
         direction.normalize();
         BSBloodSplatterShader_fAlpha = direction.x * forward.x + direction.y * forward.y + direction.z * forward.z;
-        float x, y, z;
-        if (NiCamera_WorldPtToScreenPt3(camera, light, x, y, z, 1e-5f)) {
-            if (x < 0.0f) x = 0.0f;
-            else if (x > 1.0f) x = 1.0f;
-            if (y < 0.0f) y = 0.0f;
-            else if (y > 1.0f) y = 1.0f;
-            BSBloodSplatterShader_LightLoc.x = 2.0f * x - 1.0f;
-            BSBloodSplatterShader_LightLoc.y = 2.0f * y - 1.0f;
-            BSBloodSplatterShader_LightLoc.z = z;
+        float fx, fy, fz;
+        if (NiCamera_WorldPtToScreenPt3(apCamera, loc, fx, fy, fz, 1e-5f)) {
+            if (fx < 0.0f) fx = 0.0f;
+            else if (fx > 1.0f) fx = 1.0f;
+            if (fy < 0.0f) fy = 0.0f;
+            else if (fy > 1.0f) fy = 1.0f;
+            BSBloodSplatterShader_LightLoc.x = 2.0f * fx - 1.0f;
+            BSBloodSplatterShader_LightLoc.y = 2.0f * fy - 1.0f;
+            BSBloodSplatterShader_LightLoc.z = fz;
             BSBloodSplatterShader_LightLoc.radius = 0.1f;
         } else {
             BSBloodSplatterShader_LightLoc.x = 0;

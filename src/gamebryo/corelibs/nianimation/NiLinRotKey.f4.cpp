@@ -110,9 +110,9 @@ struct Entry
     }
 };
 
-Entry* NiLinRotKey_CreateArray(uint32_t count) throw()
+Entry* NiLinRotKey_CreateArray(uint32_t uiNumKeys) throw()
 {
-    return new Entry[count];
+    return new Entry[uiNumKeys];
 }
 }   // namespace ns_NiLinRotKey_CreateArray
 

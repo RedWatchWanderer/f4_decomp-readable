@@ -106,10 +106,10 @@ struct NiStream {
     char buf5f0[0x104];
 };
 
-extern "C" bool NiStream_Save_char(NiStream* self, const char* src)
+extern "C" bool NiStream_Save_char(NiStream* self, const char* pcFileName)
 {
     char* rdi = self->buf208;
-    strcpy_s(rdi, 0x104, src);
+    strcpy_s(rdi, 0x104, pcFileName);
     NiPath_Standardize(rdi);
     if (rdi != nullptr && rdi[0] != 0) {
         strncpy_s(self->buf5f0, 0x104, rdi, 0x103);
@@ -333,7 +333,7 @@ struct Reader {
     uint64_t unk08;
 };
 
-extern "C" void NiStream_LoadCString(NiStream* self, void** out)
+extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
 {
     Reader* reader = static_cast<Reader*>(self->m_pkIstr);
     int32_t count;
@@ -342,15 +342,15 @@ extern "C" void NiStream_LoadCString(NiStream* self, void** out)
     reader->unk08 += read;
     if (count > 0) {
         void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
-        *out = buf;
+        *pcString = buf;
         Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
         void** vtbl2 = *reinterpret_cast<void***>(reader2);
         uint64_t read2 = reinterpret_cast<uint64_t(*)(void*, void*, int64_t)>(vtbl2[5])(reader2, buf, static_cast<int64_t>(count));
         reader2->unk08 += read2;
-        reinterpret_cast<uint8_t*>(*out)[static_cast<int64_t>(count)] = 0;
+        reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(count)] = 0;
         return;
     }
-    *out = nullptr;
+    *pcString = nullptr;
 }
 }   // namespace ns_NiStream_LoadCString
 
@@ -551,11 +551,11 @@ void* BSFixedString_QString(void** item);
 void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(void* container, void** item);
 
 // Returns true after either finding the item in the array or adding it to the insert container.
-bool NiStream_RegisterFixedString(BSStream* self, void** item) {
-    if (BSFixedString_QString(item) != NULL) {
+bool NiStream_RegisterFixedString(BSStream* self, void** kString) {
+    if (BSFixedString_QString(kString) != NULL) {
         int index = -1;
         for (uint32_t i = 0; i < self->arraySize; ++i) {
-            if (*item == self->arrayData[i]) {
+            if (*kString == self->arrayData[i]) {
                 index = i;
                 break;
             }
@@ -564,7 +564,7 @@ bool NiStream_RegisterFixedString(BSStream* self, void** item) {
             return true;
         }
     }
-    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(&self->insertContainer, item);
+    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(&self->insertContainer, kString);
     return true;
 }
 }   // namespace ns_NiStream_RegisterFixedString
@@ -624,12 +624,12 @@ public:
     NiTPointerMap<const NiObject*, uint32_t> registerMap;
 };
 
-uint32_t NiStream::GetLinkIDFromObject(const NiObject* object) const
+uint32_t NiStream::GetLinkIDFromObject(const NiObject* pkObject) const
 {
-    if (!object)
+    if (!pkObject)
         return 0xFFFFFFFF;
     uint32_t id = 0xFFFFFFFF;
-    registerMap.Lookup(object, id);
+    registerMap.Lookup(pkObject, id);
     return id;
 }
 }   // namespace ns_NiStream_GetLinkIDFromObject
@@ -683,9 +683,9 @@ extern __declspec(thread) Type* pLinkIDAS;
 
 void NiStream::ReadLinkID()
 {
-	Local8 kLocal8;
+	Local8 uiLinkID;
 	NiBinaryStream* p3982 = m_pkIstr;
-	unsigned __int64 r0 = p3982->DoRead(&kLocal8, 4);
+	unsigned __int64 r0 = p3982->DoRead(&uiLinkID, 4);
 	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
 	Type* v1 = pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
@@ -696,7 +696,7 @@ void NiStream::ReadLinkID()
 	Elem4_8* v3 = (Elem4_8*)&((Elem4_8*)v1->k0.data)[(unsigned __int64)((unsigned int)r1)];
 	if (v3)
 	{
-	unsigned int v4 = kLocal8.u0;
+	unsigned int v4 = uiLinkID.u0;
 	v3->u0 = v4;
 	}
 	}
@@ -890,7 +890,7 @@ public:
 // The current thread's scratch array.  src: reasoned name (thread-local at SECREL 0xb00)
 extern __declspec(thread) BSScrapArrayAllocator* pLinkIDBlocksAS;
 
-void BSScrapArrayAllocator::Add(uint32_t value)
+void BSScrapArrayAllocator::Add(uint32_t uiLinks)
 {
     BSScrapArrayAllocator* array = pLinkIDBlocksAS;
 
@@ -899,7 +899,7 @@ void BSScrapArrayAllocator::Add(uint32_t value)
     if (index != 0xffffffffu) {
         uint32_t* slot = (uint32_t*)((char*)array->data + index * sizeof(uint32_t));
         if (slot)
-            *slot = value;
+            *slot = uiLinks;
     }
 }
 }   // namespace ns_NiStream_SetNumberOfLinkIDs
@@ -1029,9 +1029,9 @@ namespace ns_NiStream_RegisterLoader {
 extern void* NiStream_ms_pkLoaders;
 void NiTStringTemplateMap_SetAt_NiObject(void*, void*, void*);
 
-int NiStream_RegisterLoader(void* apArg1, void* apArg2)
+int NiStream_RegisterLoader(void* pcName, void* pfnFunc)
 {
-    NiTStringTemplateMap_SetAt_NiObject(NiStream_ms_pkLoaders, apArg1, apArg2);
+    NiTStringTemplateMap_SetAt_NiObject(NiStream_ms_pkLoaders, pcName, pfnFunc);
     return 0;
 }
 }   // namespace ns_NiStream_RegisterLoader
@@ -1041,9 +1041,9 @@ namespace ns_NiStream_UnregisterLoader {
 extern void* NiStream_ms_pkLoaders;
 void NiTMapBase_RemoveAt_char(void*, void*);
 
-void NiStream_UnregisterLoader(void* apArg1)
+void NiStream_UnregisterLoader(void* pcClassName)
 {
-    NiTMapBase_RemoveAt_char(NiStream_ms_pkLoaders, apArg1);
+    NiTMapBase_RemoveAt_char(NiStream_ms_pkLoaders, pcClassName);
 }
 }   // namespace ns_NiStream_UnregisterLoader
 
@@ -1052,9 +1052,9 @@ namespace ns_NiStream_RegisterPostProcessFunction {
 extern void* NiStream_ms_pkPostProcessFunctions;
 void NiTArray_AddFirstEmpty_NiStream(void* manager, void* const* item);
 
-void NiStream_RegisterPostProcessFunction(void* item)
+void NiStream_RegisterPostProcessFunction(void* pfnFunc)
 {
-    NiTArray_AddFirstEmpty_NiStream(NiStream_ms_pkPostProcessFunctions, &item);
+    NiTArray_AddFirstEmpty_NiStream(NiStream_ms_pkPostProcessFunctions, &pfnFunc);
 }
 }   // namespace ns_NiStream_RegisterPostProcessFunction
 
@@ -1071,11 +1071,11 @@ struct StreamArr {
 extern "C" StreamArr* NiStream_ms_pkPostProcessFunctions;
 
 // src: PC_PDB_2019 0x141bba410
-void target(void* fn) {
+void target(void* pfnFunc) {
     StreamArr* arr = NiStream_ms_pkPostProcessFunctions;
     uint16_t n = arr->count12;
     for (uint32_t i = 0; i < n; ++i) {
-        if (arr->data8[i] == fn) {
+        if (arr->data8[i] == pfnFunc) {
             if (i < n) {
                 void* p = arr->data8[i];
                 arr->data8[i] = nullptr;
@@ -1155,13 +1155,13 @@ public:
 
 extern Table* NiStream_ms_pkLoaders;
 
-void* NiStream_CreateObjectByRTTI(void* key)
+void* NiStream_CreateObjectByRTTI(void* pcRTTI)
 {
     Table* table = NiStream_ms_pkLoaders;
-    uint32_t index = table->Hash(key);
+    uint32_t index = table->Hash(pcRTTI);
     for (Node* node = table->buckets[index]; node; node = node->next)
     {
-        if (table->Equals(key, node->key))
+        if (table->Equals(pcRTTI, node->key))
             return node->value();
     }
     return 0;
@@ -1180,11 +1180,11 @@ struct NiStream
 
 void NiPath_Standardize(char* path);
 
-void NiStream::NiStream_SetFilePath(const char* sourcePath)
+void NiStream::NiStream_SetFilePath(const char* pcFilePath)
 {
-    if (sourcePath && *sourcePath)
+    if (pcFilePath && *pcFilePath)
     {
-        strncpy_s(path, sizeof(path), sourcePath, sizeof(path) - 1);
+        strncpy_s(path, sizeof(path), pcFilePath, sizeof(path) - 1);
         NiPath_Standardize(path);
     }
     else
@@ -1252,9 +1252,9 @@ extern void NiBinaryStream_GetLine(NiBinaryStream*, char*, unsigned);
 extern void NiTLargeArray_SetSize(void*, unsigned);
 
 bool NiStream_LoadHeader(NiStream* state) {
-    char header[128];
-    NiBinaryStream_GetLine(state->m_pkIstr, header, sizeof(header));
-    if (!strstr(header, "File Format"))
+    char acLine[128];
+    NiBinaryStream_GetLine(state->m_pkIstr, acLine, sizeof(acLine));
+    if (!strstr(acLine, "File Format"))
         return state->fail(2, "Not a NIF file");
 
     state->m_pkIstr->read(&state->m_uiNifFileVersion, 4);
@@ -1263,10 +1263,10 @@ bool NiStream_LoadHeader(NiStream* state) {
     if (state->m_uiNifFileVersion > NiStream_ms_uiNifMaxVersion)
         return state->fail(4, "Unknown NIF version.");
 
-    unsigned char endian = 1;
+    unsigned char m_bSourceIsLittleEndian = 1;
     if (state->m_uiNifFileVersion >= 0x14000003) {
-        state->m_pkIstr->read(&endian, 1);
-        if (endian != 1)
+        state->m_pkIstr->read(&m_bSourceIsLittleEndian, 1);
+        if (m_bSourceIsLittleEndian != 1)
             return state->fail(6, "Endian mismatch.");
     }
     if (state->m_uiNifFileVersion >= 0x0a000108) {
@@ -1279,9 +1279,9 @@ bool NiStream_LoadHeader(NiStream* state) {
     if (state->m_uiNifFileUserDefinedVersion > NiStream_ms_uiNifMaxUserDefinedVersion)
         return state->fail(4, "Unknown NIF user defined version.");
 
-    unsigned objectCount;
-    state->m_pkIstr->read(&objectCount, 4);
-    NiTLargeArray_SetSize(state->objects, objectCount);
+    unsigned uiObjects;
+    state->m_pkIstr->read(&uiObjects, 4);
+    NiTLargeArray_SetSize(state->objects, uiObjects);
     state->m_BSStreamHeader_uiVersion = 0;
     if (state->m_uiNifFileVersion > 0x0a000100 && (state->m_uiNifFileVersion <= 0x0a000108 || state->m_uiNifFileUserDefinedVersion)) {
         if (state->m_uiNifFileVersion > 0x0a000101) {
@@ -1363,10 +1363,10 @@ public:
 // src: CommonLibF4 NiStream slot 0x0D and BSStreamHeader fields, Gamebryo header string.
 void NiStream::SaveHeader()
 {
-    uint8_t littleEndian = 1;
+    uint8_t m_bSaveLittleEndian = 1;
     NiBinaryStream_PutS(output, str_Gamebryo_File_Format_Version_20_2_0_7);
     output->Write(NiStream_ms_uiNifMaxVersion);
-    output->Write(littleEndian);
+    output->Write(m_bSaveLittleEndian);
     output->Write(NiStream_ms_uiNifMaxUserDefinedVersion);
     {
         uint32_t count = objectCount;
@@ -2016,9 +2016,9 @@ public:
 
 void NiStream::SaveTopLevelObjects()
 {
-    uint32_t count = topObjects._freeIdx;
-    ostr->Write(&count, sizeof(count));
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t uiTopObjects = topObjects._freeIdx;
+    ostr->Write(&uiTopObjects, sizeof(uiTopObjects));
+    for (uint32_t i = 0; i < uiTopObjects; ++i)
         SaveLinkID(topObjects._data[i]);
 }
 }   // namespace ns_NiStream_SaveTopLevelObjects
@@ -2053,10 +2053,10 @@ struct NiStream {
 uint64_t NiStream::PreSaveObjectSizeTable()
 {
     uint64_t start = stream->GetPosition();
-    uint32_t size = 0;
+    uint32_t uiStandInValue = 0;
     for (uint32_t i = 0; i < objectCount; ++i) {
         NiBinaryStream* output = stream;
-        output->absolutePosition += output->DoWrite(&size, 4);
+        output->absolutePosition += output->DoWrite(&uiStandInValue, 4);
     }
     return start;
 }
@@ -2705,7 +2705,7 @@ struct AllocFunctor {
 };
 
 // Builds the array with uiCount elements and returns it.  src: reasoned name
-ArrayOwner* BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor(ArrayOwner* pArray, uint32_t uiCount)
+ArrayOwner* BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor(ArrayOwner* pArray, uint32_t aiReserveSize)
 {
     pArray->m_uiSize = 0x80000000;
     BSTArrayBase_ctor(&pArray->m_uiAlloc);
@@ -2714,7 +2714,7 @@ ArrayOwner* BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor(ArrayOwner
     kFunctor.m_pVtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     kFunctor.m_pOwner = pArray;
 
-    BSTArrayBase_InitialReserve(&pArray->m_uiAlloc, &kFunctor, uiCount, 8);
+    BSTArrayBase_InitialReserve(&pArray->m_uiAlloc, &kFunctor, aiReserveSize, 8);
     return pArray;
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor
@@ -2741,14 +2741,14 @@ extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
 void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);
 
-Object* BSTSmallArray_NiObjectGroup_4_ctor(Object* apThis, unsigned int auiArg1)
+Object* BSTSmallArray_NiObjectGroup_4_ctor(Object* apThis, unsigned int auiReserveSize)
 {
 	Localm18 kLocalm18;
 	apThis->u0 = 0x80000000;
 	BSTArrayBase_ctor(&apThis->k28);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k28, &kLocalm18, (unsigned int)auiArg1, 8);
+	BSTArrayBase_InitialReserve(&apThis->k28, &kLocalm18, (unsigned int)auiReserveSize, 8);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_NiObjectGroup_4_ctor
@@ -2870,15 +2870,15 @@ struct LargeArray
     uint32_t count;
 };
 
-LargeArray* NiTLargeObjectArray_NiPointer_NiObject_ctor(LargeArray* object, uint32_t capacity, uint32_t count)
+LargeArray* NiTLargeObjectArray_NiPointer_NiObject_ctor(LargeArray* object, uint32_t uiMaxSize, uint32_t uiGrowBy)
 {
     object->vtbl = NiTLargeArray_vftable;
-    object->capacity = capacity;
-    object->count = count;
+    object->capacity = uiMaxSize;
+    object->count = uiGrowBy;
     object->unknown014 = 0;
     object->unknown018 = 0;
-    if (capacity != 0)
-        object->items = NiTNewInterface_NiPointer_NiObject_Allocate(capacity);
+    if (uiMaxSize != 0)
+        object->items = NiTNewInterface_NiPointer_NiObject_Allocate(uiMaxSize);
     else
         object->items = NULL;
     object->vtbl = NiTLargeObjectArray_NiPointer_NiObject_vftable;
@@ -2903,15 +2903,15 @@ struct LargeArray
     uint32_t count;
 };
 
-LargeArray* NiTLargeObjectArray_BSFixedString_ctor(LargeArray* object, uint32_t capacity, uint32_t count)
+LargeArray* NiTLargeObjectArray_BSFixedString_ctor(LargeArray* object, uint32_t uiMaxSize, uint32_t uiGrowBy)
 {
     object->vtbl = NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_vftable;
-    object->capacity = capacity;
-    object->count = count;
+    object->capacity = uiMaxSize;
+    object->count = uiGrowBy;
     object->unknown014 = 0;
     object->unknown018 = 0;
-    if (capacity != 0)
-        object->items = NiTNewInterface_BSFixedString_Allocate(capacity);
+    if (uiMaxSize != 0)
+        object->items = NiTNewInterface_BSFixedString_Allocate(uiMaxSize);
     else
         object->items = NULL;
     object->vtbl = NiTLargeObjectArray_BSFixedString_vftable;
@@ -2961,13 +2961,13 @@ struct MapStub
     MapStub *NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_ctor(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_ctor(unsigned int buckets_)
+MapStub *MapStub::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_ctor(unsigned int uiHashSize)
 {
-    this->bucketCount = buckets_;
+    this->bucketCount = uiHashSize;
     this->vtable = &NiTMapBase_vftable_ushort;
     this->size = 0;
 
-    void *table = NiMalloc_uint64(buckets_ * 8);
+    void *table = NiMalloc_uint64(uiHashSize * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
@@ -2993,13 +2993,13 @@ struct MapStub
     MapStub *NiTMapBase_ctor_NiObject(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_ctor_NiObject(unsigned int buckets_)
+MapStub *MapStub::NiTMapBase_ctor_NiObject(unsigned int uiHashSize)
 {
-    this->bucketCount = buckets_;
+    this->bucketCount = uiHashSize;
     this->vtable = &NiTMapBase_vftable_char_NiObject;
     this->size = 0;
 
-    void *table = NiMalloc_uint64(buckets_ * 8);
+    void *table = NiMalloc_uint64(uiHashSize * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
@@ -3025,13 +3025,13 @@ struct MapStub
     MapStub *Construct(unsigned int buckets_);
 };
 
-MapStub *MapStub::Construct(unsigned int buckets_)
+MapStub *MapStub::Construct(unsigned int uiHashSize)
 {
-    this->bucketCount = buckets_;
+    this->bucketCount = uiHashSize;
     this->vtable = &NiTMapBase_vftable_NiObject_uint;
     this->size = 0;
 
-    void *table = NiMalloc_uint64(buckets_ * 8);
+    void *table = NiMalloc_uint64(uiHashSize * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
@@ -3400,15 +3400,15 @@ struct StringFactoryMap : FactoryMap
     bool copiesKeys;
 };
 
-StringFactoryMap* NiTStringTemplateMap_ctor(StringFactoryMap* map, uint32_t bucketCount, bool copiesKeys)
+StringFactoryMap* NiTStringTemplateMap_ctor(StringFactoryMap* map, uint32_t uiHashSize, bool bCopy)
 {
-    map->bucketCount = bucketCount;
+    map->bucketCount = uiHashSize;
     map->size = 0;
     map->dispatch = NiTMapBase_vftable_char_NiObject;
-    map->buckets = NiMalloc_uint64(bucketCount * static_cast<uint32_t>(sizeof(void*)));
+    map->buckets = NiMalloc_uint64(uiHashSize * static_cast<uint32_t>(sizeof(void*)));
     std::memset(map->buckets, 0, static_cast<size_t>(map->bucketCount) * sizeof(void*));
     map->dispatch = NiTStringTemplateMap_vftable_NiObject;
-    map->copiesKeys = copiesKeys;
+    map->copiesKeys = bCopy;
     return map;
 }
 }   // namespace ns_NiTStringTemplateMap_ctor_NiObject
@@ -4405,7 +4405,7 @@ struct Array {
     uint32_t m_o28;
 };
 
-uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream(Array* self, const uint64_t* item) {
+uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream(Array* self, const uint64_t* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     functor.allocator = self;
@@ -4413,7 +4413,7 @@ uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream(Array
     uint64_t* data = (self->m_o0 & 0x80000000) ? self->m_inline : self->m_o8;
     uint64_t* elem = &data[idx];
     if (elem) {
-        *elem = *item;
+        *elem = *amValue;
     }
     return idx;
 }
@@ -4447,7 +4447,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2(SmallPointerArray* array, void* const& entry)
+uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2(SmallPointerArray* array, void* const& aValue)
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
@@ -4455,7 +4455,7 @@ uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2(Sma
     if (index != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
+        new (entries + index) void*(aValue);
     }
     return index;
 }
@@ -4477,14 +4477,14 @@ struct Object
 void NiTLargeArray_SetSize(Object*, unsigned int);
 void NiTLargeArray_SetAt(Object*, unsigned int, unsigned __int64);
 
-unsigned int NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add(Object* apThis, unsigned __int64 auiArg1)
+unsigned int NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add(Object* apThis, unsigned __int64 element)
 {
 	unsigned int u142 = apThis->u14;
 	if (u142 >= apThis->u10)
 	{
 	NiTLargeArray_SetSize(apThis, apThis->u1c + u142);
 	}
-	NiTLargeArray_SetAt(apThis, u142, auiArg1);
+	NiTLargeArray_SetAt(apThis, u142, element);
 	return u142;
 }
 }   // namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add
@@ -4671,12 +4671,12 @@ struct Object
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
 
-void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear(Object* object, bool notify)
+void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear(Object* object, bool abFreeMemory)
 {
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
-        if (notify)
+        if (abFreeMemory)
         {
             BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         }
@@ -4719,10 +4719,10 @@ struct Source
 
 void NiFree(void* pointer);
 
-void NiTStringTemplateMap_ClearValue_ushort(Object* object, Source* source)
+void NiTStringTemplateMap_ClearValue_ushort(Object* object, Source* pkItem)
 {
     if (object->flag != 0)
-        NiFree(source->pointer);
+        NiFree(pkItem->pointer);
 }
 }   // namespace ns_NiTStringTemplateMap_ClearValue_ushort
 
@@ -4818,13 +4818,13 @@ inline void Free_141bbe410(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* array)
+void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* pArray)
 {
-    if (array)
+    if (pArray)
     {
-        int* block = (int*)array - 2;
+        int* block = (int*)pArray - 2;
         int i = *block;
-        BSFixedString_dtor_* p = array + i;
+        BSFixedString_dtor_* p = pArray + i;
         for (--i; i >= 0; --i)
         {
             --p;
@@ -4847,9 +4847,9 @@ struct Arg1
 
 void BSPointerAllocator_Deallocate(unsigned __int64);
 
-void NiTPointerMap_char_unsigned_short_DeleteItem(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiTPointerMap_char_unsigned_short_DeleteItem(unsigned __int64 auiArg0, Arg1* pkItem)
 {
-	apArg1->u10 = 0;
+	pkItem->u10 = 0;
 	BSPointerAllocator_Deallocate(auiArg0 + 0x18);
 }
 }   // namespace ns_NiTPointerMap_char_unsigned_short_DeleteItem
@@ -4866,9 +4866,9 @@ struct Arg1
 
 void BSPointerAllocator_Deallocate(unsigned __int64);
 
-void NiTPointerMap_char_NiObject_cdecl_void_DeleteItem(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiTPointerMap_char_NiObject_cdecl_void_DeleteItem(unsigned __int64 auiArg0, Arg1* pkItem)
 {
-	apArg1->u10 = 0;
+	pkItem->u10 = 0;
 	BSPointerAllocator_Deallocate(auiArg0 + 0x18);
 }
 }   // namespace ns_NiTPointerMap_char_NiObject_cdecl_void_DeleteItem
@@ -4885,9 +4885,9 @@ struct Arg1
 
 void BSPointerAllocator_Deallocate(unsigned __int64);
 
-void NiTPointerMap_NiObject_unsigned_int_DeleteItem(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiTPointerMap_NiObject_unsigned_int_DeleteItem(unsigned __int64 auiArg0, Arg1* pkItem)
 {
-	apArg1->u10 = 0;
+	pkItem->u10 = 0;
 	BSPointerAllocator_Deallocate(auiArg0 + 0x18);
 }
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_DeleteItem
@@ -5148,10 +5148,10 @@ struct ScrapPointerArray141bbe850 {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray141bbe850::BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray141bbe850::BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve
 
@@ -5529,12 +5529,12 @@ public:
 };
 
 template <>
-bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t a_key)
+bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t key)
 {
-	uint32_t index = KeyToHashIndex(a_key);
+	uint32_t index = KeyToHashIndex(key);
 	Item* item = m_ppkHashTable[index];
 	if (item) {
-		if (IsKeysEqual(a_key, item->m_key)) {
+		if (IsKeysEqual(key, item->m_key)) {
 			m_ppkHashTable[index] = item->m_pkNext;
 			ClearValue(item);
 			DeleteItem(item);
@@ -5544,7 +5544,7 @@ bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t a_key)
 			Item* prev = item;
 			Item* curr = prev->m_pkNext;
 			while (curr) {
-				if (IsKeysEqual(a_key, curr->m_key)) {
+				if (IsKeysEqual(key, curr->m_key)) {
 					prev->m_pkNext = curr->m_pkNext;
 					ClearValue(curr);
 					DeleteItem(curr);
@@ -5586,11 +5586,11 @@ struct NiObjectGroupPtrArraySmall32 : BSTSmallArrayHeapAllocator<32>, BSTArrayBa
 };
 
 // Grows or shrinks the block to room for newSize items.
-void NiObjectGroupPtrArraySmall32::SetAllocSize(uint32_t newSize)
+void NiObjectGroupPtrArraySmall32::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = GetCapacity();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, sizeof(NiObjectGroup*));
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(NiObjectGroup*));
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_SetAllocSize
 
@@ -5607,21 +5607,21 @@ struct SlotArray
     unsigned short  occupied;
 };
 
-void NiTArray_SetAt_NiStream(SlotArray* array, unsigned int index, void** value)
+void NiTArray_SetAt_NiStream(SlotArray* array, unsigned int uiIndex, void** element)
 {
-    if (index >= array->size) {
-        array->size = (unsigned short)(index + 1);
-        if (*value) {
+    if (uiIndex >= array->size) {
+        array->size = (unsigned short)(uiIndex + 1);
+        if (*element) {
             ++array->occupied;
         }
-    } else if (*value) {
-        if (!array->slots[index]) {
+    } else if (*element) {
+        if (!array->slots[uiIndex]) {
             ++array->occupied;
         }
-    } else if (array->slots[index]) {
+    } else if (array->slots[uiIndex]) {
         --array->occupied;
     }
-    array->slots[index] = *value;
+    array->slots[uiIndex] = *element;
 }
 }   // namespace ns_NiTArray_SetAt_NiStream
 
@@ -5722,29 +5722,29 @@ struct StringArray
     void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(uint32_t index, const BSFixedString& value);
 };
 
-void StringArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(uint32_t index, const BSFixedString& value)
+void StringArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(uint32_t uiIndex, const BSFixedString& element)
 {
-    if (index >= size)
+    if (uiIndex >= size)
     {
-        size = index + 1;
-        if (value != BSFixedString(0))
+        size = uiIndex + 1;
+        if (element != BSFixedString(0))
             ++nonEmptyCount;
     }
     else
     {
-        bool nonEmpty = value != BSFixedString(0);
+        bool nonEmpty = element != BSFixedString(0);
         if (nonEmpty)
         {
-            if (data[index] == BSFixedString(0))
+            if (data[uiIndex] == BSFixedString(0))
                 ++nonEmptyCount;
         }
         else
         {
-            if (data[index] != BSFixedString(0))
+            if (data[uiIndex] != BSFixedString(0))
                 --nonEmptyCount;
         }
     }
-    BSFixedString_operator_assign(&data[index], value);
+    BSFixedString_operator_assign(&data[uiIndex], element);
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt
 
@@ -5770,17 +5770,17 @@ public:
     uint32_t count;
 };
 
-void NiTMapBase_SetAt_NiTPointerAllocator(Table* table, void* key, int value)
+void NiTMapBase_SetAt_NiTPointerAllocator(Table* table, void* key, int val)
 {
     uint32_t index = table->Hash(key);
     for (Node* node = table->buckets[index]; node; node = node->next) {
         if (table->Equals(key, node->key)) {
-            node->value = value;
+            node->value = val;
             return;
         }
     }
     Node* created = table->AllocateNode();
-    table->Initialize(created, key, value);
+    table->Initialize(created, key, val);
     created->next = table->buckets[index];
     table->buckets[index] = created;
     table->count++;
@@ -5817,19 +5817,19 @@ public:
 
 Node* BSPointerAllocator_Allocate(Pool* pool);
 
-void NiTStringTemplateMap_SetAt_ushort(Table* table, void* key, uint16_t value)
+void NiTStringTemplateMap_SetAt_ushort(Table* table, void* pcKey, uint16_t val)
 {
-    uint32_t index = table->Hash(key);
+    uint32_t index = table->Hash(pcKey);
     for (Node* node = table->buckets[index]; node; node = node->next) {
-        if (table->Equals(key, node->key)) {
+        if (table->Equals(pcKey, node->key)) {
             if (!table->keepKey)
-                node->key = key;
-            node->value = value;
+                node->key = pcKey;
+            node->value = val;
             return;
         }
     }
     Node* created = BSPointerAllocator_Allocate(&table->pool);
-    table->Initialize(created, key, value);
+    table->Initialize(created, pcKey, val);
     created->next = table->buckets[index];
     table->buckets[index] = created;
     table->pool.count++;
@@ -5868,19 +5868,19 @@ struct Node;
 struct Pool;
 Node* BSPointerAllocator_Allocate(Pool* pool);
 
-void NiTStringTemplateMap_SetAt_NiObject(Table* table, void* key, void* value)
+void NiTStringTemplateMap_SetAt_NiObject(Table* table, void* pcKey, void* val)
 {
-    uint32_t index = table->Hash(key);
+    uint32_t index = table->Hash(pcKey);
     for (LocalNode* node = table->buckets[index]; node; node = node->next) {
-        if (table->Equals(key, node->key)) {
+        if (table->Equals(pcKey, node->key)) {
             if (!table->keepKey)
-                node->key = key;
-            node->value = value;
+                node->key = pcKey;
+            node->value = val;
             return;
         }
     }
     LocalNode* created = reinterpret_cast<LocalNode*>(BSPointerAllocator_Allocate(reinterpret_cast<Pool*>(&table->pool)));
-    table->Initialize(created, key, value);
+    table->Initialize(created, pcKey, val);
     created->next = table->buckets[index];
     table->buckets[index] = created;
     table->pool.count++;
@@ -5900,14 +5900,14 @@ struct Object
 void NiTArray_SetSize_NiStream(Object* object, uint32_t index);
 void NiTArray_SetAt_NiStream(Object* object, uint32_t index, void* context);
 
-uint32_t NiTArray_SetAtGrow_NiStream(Object* object, uint32_t index, void* context)
+uint32_t NiTArray_SetAtGrow_NiStream(Object* object, uint32_t uiIndex, void* element)
 {
-    if (index >= object->count)
+    if (uiIndex >= object->count)
     {
-        NiTArray_SetSize_NiStream(object, object->offset + index);
+        NiTArray_SetSize_NiStream(object, object->offset + uiIndex);
     }
-    NiTArray_SetAt_NiStream(object, index, context);
-    return index;
+    NiTArray_SetAt_NiStream(object, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiStream
 
@@ -5934,12 +5934,12 @@ extern "C" void NiTLargeArray_SetSize(SlotArray* self, unsigned int count);
 extern "C" void NiTLargeArray_SetAt(SlotArray* self, unsigned int index, const Slot* value);
 
 // Stores the pointer at the index, growing the array far enough to hold it.
-unsigned int NiTLargeArray_SetAtGrow(SlotArray* self, unsigned int index, const Slot* value)
+unsigned int NiTLargeArray_SetAtGrow(SlotArray* self, unsigned int uiIndex, const Slot* element)
 {
-    if (index >= self->m_size)
-        NiTLargeArray_SetSize(self, self->m_growBy + index);
-    NiTLargeArray_SetAt(self, index, value);
-    return index;
+    if (uiIndex >= self->m_size)
+        NiTLargeArray_SetSize(self, self->m_growBy + uiIndex);
+    NiTLargeArray_SetAt(self, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTLargeArray_SetAtGrow
 
@@ -5960,12 +5960,12 @@ struct GrowableArray
 void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(GrowableArray* array, uint32_t capacity);
 void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(GrowableArray* array, uint32_t index, const ArrayElement& value);
 
-uint32_t NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAtGrow(GrowableArray* array, uint32_t index, const ArrayElement& value)
+uint32_t NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAtGrow(GrowableArray* array, uint32_t uiIndex, const ArrayElement& element)
 {
-    if (index >= array->capacity)
-        NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(array, index + array->growthStep);
-    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(array, index, value);
-    return index;
+    if (uiIndex >= array->capacity)
+        NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(array, uiIndex + array->growthStep);
+    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(array, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAtGrow
 
@@ -5987,14 +5987,14 @@ struct PointerArray
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_SetSize_NiStream(PointerArray* array, uint16_t newSize)
+void NiTArray_SetSize_NiStream(PointerArray* array, uint16_t uiMaxSize)
 {
-    if (newSize == array->capacity)
+    if (uiMaxSize == array->capacity)
         return;
 
-    if (newSize < array->size)
+    if (uiMaxSize < array->size)
     {
-        for (uint16_t i = newSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->size; ++i)
         {
             if (array->data[i])
             {
@@ -6002,15 +6002,15 @@ void NiTArray_SetSize_NiStream(PointerArray* array, uint16_t newSize)
                 --array->count;
             }
         }
-        array->size = newSize;
+        array->size = uiMaxSize;
     }
 
     void** oldData = array->data;
-    array->capacity = newSize;
+    array->capacity = uiMaxSize;
 
-    if (newSize != 0)
+    if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = oldData[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
@@ -6043,14 +6043,14 @@ public:
     uint32_t usedSize;      // 0x18
 };
 
-void IntArray::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(uint32_t newMaxSize)
+void IntArray::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(uint32_t uiMaxSize)
 {
-    if (newMaxSize == maxSize)
+    if (uiMaxSize == maxSize)
         return;
 
-    if (newMaxSize < size)
+    if (uiMaxSize < size)
     {
-        for (uint32_t i = newMaxSize; i < size; ++i)
+        for (uint32_t i = uiMaxSize; i < size; ++i)
         {
             if (base[i] != 0)
             {
@@ -6058,14 +6058,14 @@ void IntArray::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSiz
                 --usedSize;
             }
         }
-        size = newMaxSize;
+        size = uiMaxSize;
     }
 
     uint32_t* saved = base;
-    maxSize = newMaxSize;
-    if (newMaxSize > 0)
+    maxSize = uiMaxSize;
+    if (uiMaxSize > 0)
     {
-        base = (uint32_t*)NiMalloc_uint64(newMaxSize * sizeof(uint32_t));
+        base = (uint32_t*)NiMalloc_uint64(uiMaxSize * sizeof(uint32_t));
         for (uint32_t i = 0; i < size; ++i)
             base[i] = saved[i];
         for (uint32_t i = size; i < maxSize; ++i)
@@ -6090,10 +6090,10 @@ struct Arg1
 	unsigned short u10;
 };
 
-void NiTMapBase_SetValue_ushort(void*, Arg1* apArg1, unsigned __int64 auiArg2, unsigned short auiArg3)
+void NiTMapBase_SetValue_ushort(void*, Arg1* pkItem, unsigned __int64 key, unsigned short val)
 {
-	apArg1->u8 = auiArg2;
-	apArg1->u10 = (unsigned short)auiArg3;
+	pkItem->u8 = key;
+	pkItem->u10 = (unsigned short)val;
 }
 }   // namespace ns_NiTMapBase_SetValue_ushort
 
@@ -6134,10 +6134,10 @@ struct Record
 };
 
 // src: reasoned - assigns the record's pointer and 32-bit value.
-void SetRecordPointerAndValue(const void*, Record* record, void* object, unsigned int value)
+void SetRecordPointerAndValue(const void*, Record* pkItem, void* key, unsigned int val)
 {
-    record->object = object;
-    record->value = value;
+    pkItem->object = key;
+    pkItem->value = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_NiObject_uint
 
@@ -6162,17 +6162,17 @@ public:
     bool copyKeys;              // 0x20
 };
 
-void StringMap::NiTStringTemplateMap_SetValue(Node* node, const char* key, uint16_t value)
+void StringMap::NiTStringTemplateMap_SetValue(Node* pkItem, const char* pcKey, uint16_t val)
 {
     if (copyKeys) {
-        size_t size = strlen(key) + 1;
+        size_t size = strlen(pcKey) + 1;
         char* copy = (char*)NiMalloc_uint64(size);
-        node->key = copy;
-        strcpy_s(copy, size, key);
+        pkItem->key = copy;
+        strcpy_s(copy, size, pcKey);
     } else {
-        node->key = key;
+        pkItem->key = pcKey;
     }
-    node->value = value;
+    pkItem->value = val;
 }
 }   // namespace ns_NiTStringTemplateMap_SetValue_ushort
 

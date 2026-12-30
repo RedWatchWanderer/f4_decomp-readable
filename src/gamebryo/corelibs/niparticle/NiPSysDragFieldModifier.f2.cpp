@@ -21,9 +21,9 @@ struct NiPSysDragFieldModifier
 
 bool NiPSysFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* other);
 
-bool NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* other)
+bool NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* pkObject)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->m_bUseDirection == self->m_bUseDirection && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
+	return NiPSysFieldModifier_IsEqual(self, pkObject) && pkObject->m_bUseDirection == self->m_bUseDirection && pkObject->m_kDirection_x == self->m_kDirection_x && pkObject->m_kDirection_y == self->m_kDirection_y && pkObject->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysDragFieldModifier_IsEqual
 
@@ -218,23 +218,23 @@ struct NiPSysData {
     NiParticleInfo *particles;
 };
 
-void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModifier &modifier, float time, NiPSysData &data,
-                   NiPoint3* positions) {
+void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModifier &modifier, float fTime, NiPSysData &pkData,
+                   NiPoint3* apVerts) {
     NiTransform field = modifier.field->world;
     const NiTransform &target = modifier.target->world;
     NiTransform inverse;
     inverse = target.inverse();
     NiTransform relative;
     relative = inverse * field;
-    for (unsigned short i = 0; i < data.activeCount; ++i) {
-        NiParticleInfo &particle = data.particles[i];
-        float delta = time - particle.m_fLastUpdate;
+    for (unsigned short i = 0; i < pkData.activeCount; ++i) {
+        NiParticleInfo &particle = pkData.particles[i];
+        float delta = fTime - particle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
         float strength = delta * modifier.magnitude;
         if (strength == 0.0f)
             continue;
-        if (relative.translation.displacementTo(positions[i]).lengthSquared() <=
+        if (relative.translation.displacementTo(apVerts[i]).lengthSquared() <=
             modifier.maximumDistanceSquared) {
             if (strength < 1.0f) {
                 float factor = 1.0f - strength;

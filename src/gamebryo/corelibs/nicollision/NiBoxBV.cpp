@@ -203,15 +203,15 @@ struct NiBoxBV : NiBoundingVolume {
     NiBox box;
 };
 
-void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& model, const NiTransform& transform) {
+void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& kModelABV, const NiTransform& kWorld) {
     NiBox& dest = world.box;
-    dest.center = (model.box.center * transform.rotation) * transform.scale + transform.translate;
-    dest.axis[0] = model.box.axis[0] * transform.rotation;
-    dest.extent[0] = model.box.extent[0] * transform.scale;
-    dest.axis[1] = model.box.axis[1] * transform.rotation;
-    dest.extent[1] = model.box.extent[1] * transform.scale;
-    dest.axis[2] = model.box.axis[2] * transform.rotation;
-    dest.extent[2] = model.box.extent[2] * transform.scale;
+    dest.center = (kModelABV.box.center * kWorld.rotation) * kWorld.scale + kWorld.translate;
+    dest.axis[0] = kModelABV.box.axis[0] * kWorld.rotation;
+    dest.extent[0] = kModelABV.box.extent[0] * kWorld.scale;
+    dest.axis[1] = kModelABV.box.axis[1] * kWorld.rotation;
+    dest.extent[1] = kModelABV.box.extent[1] * kWorld.scale;
+    dest.axis[2] = kModelABV.box.axis[2] * kWorld.rotation;
+    dest.extent[2] = kModelABV.box.extent[2] * kWorld.scale;
 }
 }   // namespace ns_NiBoxBV_UpdateWorldData
 
@@ -227,9 +227,9 @@ struct __declspec(align(8)) NiBoxBV : NiBoundingVolume
     void Copy(const NiBoundingVolume *other);
 };
 
-void NiBoxBV::Copy(const NiBoundingVolume *other)
+void NiBoxBV::Copy(const NiBoundingVolume *kABV)
 {
-    box = static_cast<const NiBoxBV *>(other)->box;
+    box = static_cast<const NiBoxBV *>(kABV)->box;
 }
 }   // namespace ns_NiBoxBV_Copy
 
@@ -290,9 +290,9 @@ public:
     NiBox box;
 };
 
-bool NiBoxBV::NiBoxBV_operator_eq(const NiBoundingVolume& volume) const
+bool NiBoxBV::NiBoxBV_operator_eq(const NiBoundingVolume& kABV) const
 {
-    return volume.unknownVirtual018() == kBoxBV && static_cast<const NiBoxBV&>(volume).box.NiBox_operator_eq(box);
+    return kABV.unknownVirtual018() == kBoxBV && static_cast<const NiBoxBV&>(kABV).box.NiBox_operator_eq(box);
 }
 }   // namespace ns_NiBoxBV_operator_eq
 
@@ -326,9 +326,9 @@ public:
     bool NiBoxBV_operator_ne(const NiBoundingVolume& other) const;
 };
 
-bool NiBoxBV::NiBoxBV_operator_ne(const NiBoundingVolume& other) const
+bool NiBoxBV::NiBoxBV_operator_ne(const NiBoundingVolume& kABV) const
 {
-    return !unknown048(other);
+    return !unknown048(kABV);
 }
 }   // namespace ns_NiBoxBV_operator_ne
 
@@ -449,21 +449,21 @@ inline float SnapToFace(float coordinate, float extent)
 }
 
 // src: PC_PDB_2019 0x141bebf90
-void NiBoxBV::RefinePoint(float maxTime, const NiBoxBV* firstBox, const NiPoint3* firstVelocity,
-                          const NiBoxBV* secondBox, const NiPoint3* secondVelocity,
-                          float& contactTime, NiPoint3& contactPoint)
+void NiBoxBV::RefinePoint(float fTime, const NiBoxBV* pkBBV0, const NiPoint3* pkV0,
+                          const NiBoxBV* pkBBV1, const NiPoint3* pkV1,
+                          float& fIntrTime, NiPoint3& kIntrPt0)
 {
-    NiSphereBV probe(1.0f, NiPoint3_ZERO);
-    probe.sphere.SetCenter(contactPoint);
-    probe.sphere.SetRadius(0.01f);
+    NiSphereBV kSBV(1.0f, NiPoint3_ZERO);
+    kSBV.sphere.SetCenter(kIntrPt0);
+    kSBV.sphere.SetRadius(0.01f);
 
     // Both tests use the initial contact point, even if the first box moves it.
-    if (!BoxSphereTestIntersect(maxTime, *firstBox, *firstVelocity, probe, NiPoint3_ZERO))
+    if (!BoxSphereTestIntersect(fTime, *pkBBV0, *pkV0, kSBV, NiPoint3_ZERO))
     {
-        const NiBox& box = firstBox->box;
-        const float time = contactTime;
-        const NiPoint3 point = contactPoint;
-        const NiPoint3 velocity = *firstVelocity;
+        const NiBox& box = pkBBV0->box;
+        const float time = fIntrTime;
+        const NiPoint3 point = kIntrPt0;
+        const NiPoint3 velocity = *pkV0;
         const NiPoint3 center = velocity * time + box.center;
         const NiPoint3 offset = point - center;
         NiPoint3 local = {
@@ -474,23 +474,23 @@ void NiBoxBV::RefinePoint(float maxTime, const NiBoxBV* firstBox, const NiPoint3
         local.y = SnapToFace(local.y, box.extents[1]);
         local.z = SnapToFace(local.z, box.extents[2]);
 
-        contactPoint = center;
+        kIntrPt0 = center;
         NiPoint3 axis = box.axes[0];
         axis *= local.x;
-        contactPoint += axis;
+        kIntrPt0 += axis;
         axis = box.axes[1];
         axis *= local.y;
-        contactPoint += axis;
+        kIntrPt0 += axis;
         axis = box.axes[2];
         axis *= local.z;
-        contactPoint += axis;
+        kIntrPt0 += axis;
     }
-    if (!BoxSphereTestIntersect(maxTime, *secondBox, *secondVelocity, probe, NiPoint3_ZERO))
+    if (!BoxSphereTestIntersect(fTime, *pkBBV1, *pkV1, kSBV, NiPoint3_ZERO))
     {
-        const NiBox& box = secondBox->box;
-        const float time = contactTime;
-        const NiPoint3 point = contactPoint;
-        const NiPoint3 velocity = *secondVelocity;
+        const NiBox& box = pkBBV1->box;
+        const float time = fIntrTime;
+        const NiPoint3 point = kIntrPt0;
+        const NiPoint3 velocity = *pkV1;
         const NiPoint3 center = velocity * time + box.center;
         const NiPoint3 offset = point - center;
         NiPoint3 local = {
@@ -501,16 +501,16 @@ void NiBoxBV::RefinePoint(float maxTime, const NiBoxBV* firstBox, const NiPoint3
         local.y = SnapToFace(local.y, box.extents[1]);
         local.z = SnapToFace(local.z, box.extents[2]);
 
-        contactPoint = center;
+        kIntrPt0 = center;
         NiPoint3 axis = box.axes[0];
         axis *= local.x;
-        contactPoint += axis;
+        kIntrPt0 += axis;
         axis = box.axes[1];
         axis *= local.y;
-        contactPoint += axis;
+        kIntrPt0 += axis;
         axis = box.axes[2];
         axis *= local.z;
-        contactPoint += axis;
+        kIntrPt0 += axis;
     }
 }
 }   // namespace ns_NiBoxBV_RefinePoint
@@ -543,7 +543,7 @@ private:
     NiBox m_kData;
 };
 
-NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
+NiBoxBV::NiBoxBV(const NiBoxBV& kABV)
 {
     m_kData.m_kCenter.x = NiPoint3_ZERO;
     m_kData.m_kCenter.y = NiPoint3_ZERO_y;
@@ -554,7 +554,7 @@ NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
     *(unsigned __int64*)&m_kData.m_abUnk30[0] = 0;
     m_kData.m_uiUnk38 = 0;
 
-    m_kData = arOther.m_kData;
+    m_kData = kABV.m_kData;
 }
 }   // namespace ns_NiBoxBV_ctor
 

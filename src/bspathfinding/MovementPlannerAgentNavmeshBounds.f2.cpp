@@ -176,9 +176,9 @@ CheckPathAgainstPolygonFunctor::CheckPathAgainstPolygonFunctor(const BSPathingSo
 {
     uint32_t count = static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance);
     path->ComputeLocationFromParameter(afStartParameter, points.AddItem());
-    float parameter = afStartParameter;
+    float ft = afStartParameter;
     for (uint32_t i = 0; i < count + 1; ++i) {
-        arPath.FindPointOnPath(parameter, afIterationDistance, afMaxDist > 0.0f, parameter,points.AddItem(), 1.0f);
+        arPath.FindPointOnPath(ft, afIterationDistance, afMaxDist > 0.0f, ft,points.AddItem(), 1.0f);
     }
 }
 }   // namespace ns_CheckPathAgainstPolygonFunctor_ctor

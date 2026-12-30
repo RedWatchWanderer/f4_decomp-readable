@@ -207,11 +207,11 @@ namespace Scaleform
                             VM& vm = GetVM();
                             return vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
                         }
-                        ByteArrayPixelProvider provider(*inputByteArray);
+                        ByteArrayPixelProvider pixelProvider(*inputByteArray);
                         Render::DrawableImage* image = getDrawableImageFromBitmapData(this);
                         if (!image)
                             return GetVM().ThrowArgumentError(VM::Error(VM::eInvalidBitmapData, GetVM()));
-                        if (!image->SetPixels(RectangleToRect(*rect), provider) && inputByteArray->GetLength() < provider.GetByteArray().GetLength())
+                        if (!image->SetPixels(RectangleToRect(*rect), pixelProvider) && inputByteArray->GetLength() < pixelProvider.GetByteArray().GetLength())
                             return GetVM().ThrowEOFError(VM::Error(VM::eEOFError, GetVM()));
                     }
                 }

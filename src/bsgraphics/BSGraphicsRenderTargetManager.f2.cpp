@@ -48,8 +48,8 @@ inline float QuantizeRatio(float afRatio)
 }
 
 // src: reasoned name (no PDB name: steps the dynamic-resolution ratios by camera motion and a frame interval)
-void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& arEye, const NiPoint3& arOldEye,
-                                                    const NiPoint3& arDirection, const NiPoint3& arOldDirection)
+void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& aCurrentWorldPos, const NiPoint3& aPreviousWorldPos,
+                                                    const NiPoint3& aCurrentWorldDir, const NiPoint3& aPreviousWorldDir)
 {
     if (uiForceFullResolution) {
         fDynamicHeightRatio = 1.0f;
@@ -57,8 +57,8 @@ void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& ar
         bIncreasing = true;
     } else {
         bool bMoved = false;
-        if (!IsWithinTolerance(arEye, arOldEye, fMotionTolerance) ||
-            !IsWithinTolerance(arDirection, arOldDirection, fMotionTolerance * 0.05f))
+        if (!IsWithinTolerance(aCurrentWorldPos, aPreviousWorldPos, fMotionTolerance) ||
+            !IsWithinTolerance(aCurrentWorldDir, aPreviousWorldDir, fMotionTolerance * 0.05f))
             bMoved = true;
         if (!bUseLowest) {
             if (bIncreasing) {

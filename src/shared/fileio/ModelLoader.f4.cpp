@@ -3553,14 +3553,14 @@ void ModelLoader::CancelAllFiles() {
     BSWriteLockGuard guard(LockReferences);
     ModelLoader_bRemoveReferencesFromMap = false;
     QueueTable::Iterator first = QueuedReferences.begin();
-    QueueTable::Iterator iter = {first.current, first.limit};
-    while (iter != QueuedReferences.end()) {
-      if (iter.current)
-        href = iter.current->key;
+    QueueTable::Iterator iterator = {first.current, first.limit};
+    while (iterator != QueuedReferences.end()) {
+      if (iterator.current)
+        href = iterator.current->key;
       NiPointer<TESObjectREFR> spref;
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
       typedef QueueTable::Entry Entry;
-      Entry *const &slot = iter.current;
+      Entry *const &slot = iterator.current;
       Entry *next = slot;
       if (slot) {
         Entry *vacated = slot->next;
@@ -3587,10 +3587,10 @@ void ModelLoader::CancelAllFiles() {
           vacated->clear();
           ++QueuedReferences.freeCount;
         }
-        while (QueueTable::isEmpty(next, iter.limit))
+        while (QueueTable::isEmpty(next, iterator.limit))
           ++next;
       }
-      iter.current = next;
+      iterator.current = next;
       ModelLoader_CancelReferenceHelper(this, spref.get(), href, 0);
     }
     ModelLoader_bRemoveReferencesFromMap = true;
@@ -3941,23 +3941,23 @@ extern void* pIOManager_2;
 
 void IOManager_CancelTask(void* a_manager, QueuedReference* a_object, uint32_t a_flags);
 
-void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* a_requester, const uint32_t* a_key, QueuedReference* a_object)
+void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* apRef, const uint32_t* ahRef, QueuedReference* apTask)
 {
-    ObjectPtr object(a_object);
+    ObjectPtr spqueuedReference(apTask);
     bool moved = false;
     {
         BSAutoWriteLock locker(&a_this->lock);
-        if (!object.ptr)
-            a_this->pending.Find(*a_key, object);
-        if (object.ptr) {
-            a_this->active.Remove(*a_key);
+        if (!spqueuedReference.ptr)
+            a_this->pending.Find(*ahRef, spqueuedReference);
+        if (spqueuedReference.ptr) {
+            a_this->active.Remove(*ahRef);
             moved = true;
         }
     }
     if (moved) {
-        IOManager_CancelTask(pIOManager_2, object.ptr, 0);
-        if (a_requester)
-            a_requester->eModelState = 3;
+        IOManager_CancelTask(pIOManager_2, spqueuedReference.ptr, 0);
+        if (apRef)
+            apRef->eModelState = 3;
     }
 }
 }   // namespace ns_ModelLoader_CancelReferenceHelper
@@ -5150,10 +5150,10 @@ struct FixedStringArrayOwner
 
 void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(FixedStringArrayOwner* a_owner);
 
-int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char(FixedStringArrayOwner* a_owner, const char* a_string)
+int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char(FixedStringArrayOwner* a_owner, const char* aP0)
 {
     void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(a_owner);
-    new (slot) BSFixedString(a_string);
+    new (slot) BSFixedString(aP0);
     return a_owner->strings.size - 1;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char
@@ -6187,14 +6187,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2
 
 // src: PC_PDB_2019 0x1400ed720
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;
@@ -6350,7 +6350,7 @@ struct Manager
     bool BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** deferred);
 };
 
-bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** deferred)
+bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** appDeadHead)
 {
     SimpleLocker locker(&lock);
     bool inserted = false;
@@ -6376,8 +6376,8 @@ bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** deferred)
             *slot = task;
             ++count;
         } else {
-            task->next = *deferred;
-            *deferred = task;
+            task->next = *appDeadHead;
+            *appDeadHead = task;
         }
         task = (Task*)RingQueuePop(&queue);
     }
@@ -6766,10 +6766,10 @@ enum TextureLoadResult {
     kLoadFailed = 1
 };
 
-TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, const TextureHandle& handle)
+TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, const TextureHandle& arHandle)
 {
     TextureLoadResult result = kLoadSuccess;
-    TextureEntry* entry = handle.entry;
+    TextureEntry* entry = arHandle.entry;
     const uint32_t state = entry->control & 0x70000000u;
     if (state == 0x10000000u || state == 0x20000000u) {
         TextureDBBase& database = db->database;
@@ -7610,13 +7610,13 @@ struct SlotPool
 
 // Releases a slot: clears its object, destroys its names, returns it to the free list and
 // queues the object on the previous frame's queue.
-void SlotPool::BSResource_Streamer_ReleaseRequest_BSTSmartPointer(PoolSlot* slot)
+void SlotPool::BSResource_Streamer_ReleaseRequest_BSTSmartPointer(PoolSlot* apReq)
 {
-    ObjectHolder held = { slot->object };
-    slot->object = 0;
-    uint32_t index = static_cast<uint32_t>(slot - slots);
+    ObjectHolder held = { apReq->object };
+    apReq->object = 0;
+    uint32_t index = static_cast<uint32_t>(apReq - slots);
     names[index].~SlotName();
-    freeList.BSTLocklessQueue_PtrMultiProdCons_Add_TRI(slot);
+    freeList.BSTLocklessQueue_PtrMultiProdCons_Add_TRI(apReq);
     if (held.object)
     {
         QueueManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;

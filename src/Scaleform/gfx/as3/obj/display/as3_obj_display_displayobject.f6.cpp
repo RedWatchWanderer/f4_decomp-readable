@@ -667,9 +667,9 @@ namespace Scaleform
                         if (h != oh)
                             return result.SetSInt32(-4);
                         Render::DrawableImage* otherImage = getDrawableImageFromBitmapData(otherBitmapData);
-                        SPtr<BitmapData> resultBitmap;
-                        clone(resultBitmap);
-                        BitmapData* bd = resultBitmap;
+                        SPtr<BitmapData> bitmapResult;
+                        clone(bitmapResult);
+                        BitmapData* bd = bitmapResult;
                         Render::DrawableImage* resultImage = getDrawableImageFromBitmapData(bd);
                         Render::DrawableImage* thisImage = getDrawableImageFromBitmapData(this);
                         if (!otherImage || !resultImage || !thisImage)

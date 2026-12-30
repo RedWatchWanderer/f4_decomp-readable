@@ -171,9 +171,9 @@ namespace
 {
 // src: PC_PDB_2019 0x1414107a0
 void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
-                                    TESObjectREFR* apSelf, float x, float y, float z,
-                                    float xAngle, float yAngle, float zAngle, float speed,
-                                    float maxRotationSpeed)
+                                    TESObjectREFR* apSelf, float arg1, float arg2, float arg3,
+                                    float arg4, float arg5, float arg6, float arg7,
+                                    float arg8)
 {
     TESObjectCELL* parentCell = apSelf->pParentCell;
     NiRefObject* loaded3D = BSScript::GetLoaded3D(apSelf);
@@ -205,10 +205,10 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
         }
 
         const float degreesToRadians = DEG_TO_RAD_BGSTESObjectREFRBindings;
-        ExtraRefrPath_SetupTranslation(path, apSelf->data.Location, apSelf->data.Angle, NiPoint3(x, y, z),
-                      NiPoint3(degreesToRadians * xAngle, degreesToRadians * yAngle,
-                               degreesToRadians * zAngle),
-                      speed, degreesToRadians * maxRotationSpeed);
+        ExtraRefrPath_SetupTranslation(path, apSelf->data.Location, apSelf->data.Angle, NiPoint3(arg1, arg2, arg3),
+                      NiPoint3(degreesToRadians * arg4, degreesToRadians * arg5,
+                               degreesToRadians * arg6),
+                      arg7, degreesToRadians * arg8);
         TESObjectCELL::QueueMovingRefOperation(apSelf, true);
     }
     else

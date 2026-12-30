@@ -307,12 +307,12 @@ public:
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-void *hknpCharacterContext_operator_delete(Object *object, uint64_t fallback)
+void *hknpCharacterContext_operator_delete(Object *p, uint64_t nbytes)
 {
-    uint64_t index = object->index == 0xffff ? fallback : object->index;
+    uint64_t index = p->index == 0xffff ? nbytes : p->index;
     void *context = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler *handler = *reinterpret_cast<Handler **>(static_cast<char *>(context) + 0x58);
-    return handler->Process(object, static_cast<uint32_t>(index));
+    return handler->Process(p, static_cast<uint32_t>(index));
 }
 }   // namespace ns_hknpCharacterContext_operator_delete
 

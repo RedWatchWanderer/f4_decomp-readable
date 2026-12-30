@@ -660,13 +660,13 @@ struct BSCompanionConnection
 
 bool BSTList_AddBack_BSCompanionConnection(RequestNode** pending, const BSCompanionMessage* request);
 
-int BSCompanionConnection::QueueMessageNoCopy(Request* request, RequestContext* context,
-                  bool highPriority)
+int BSCompanionConnection::QueueMessageNoCopy(Request* apMessage, RequestContext* aSize,
+                  bool aType)
 {
     QueueGuard guard;
     guard.Enter(&SendQueueLock);
     {
-        BSCompanionMessage entry = {request, context, highPriority, false};
+        BSCompanionMessage entry = {apMessage, aSize, aType, false};
         BSTList_AddBack_BSCompanionConnection(&SendQueue, &entry);
     }
     guard.Leave();
@@ -701,19 +701,19 @@ struct BSCompanionConnection
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* holder, uint32_t count, uint32_t itemSize);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* holder);
 
-void BSCompanionConnection::SyncSendMessage(void* data, uint64_t size, uint8_t flag)
+void BSCompanionConnection::SyncSendMessage(void* apMessage, uint64_t aSize, uint8_t flag)
 {
-    AutoScrapBuffer holder;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, 5, 8);
-    ItemBuffer* __restrict buffer = holder.pPtr;
+    AutoScrapBuffer temporaryHeader;
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&temporaryHeader, 5, 8);
+    ItemBuffer* __restrict buffer = temporaryHeader.pPtr;
     uint32_t packed;
     buffer->unk04 = flag;
-    packed = (uint32_t)size;
+    packed = (uint32_t)aSize;
     memcpy_s(buffer, 5, &packed, 4);
     SendCore(buffer, 5);
-    if (size != 0 && data != 0)
-        SendCore(data, size);
-    MemoryManager_AutoScrapBuffer_dtor(&holder);
+    if (aSize != 0 && apMessage != 0)
+        SendCore(apMessage, aSize);
+    MemoryManager_AutoScrapBuffer_dtor(&temporaryHeader);
 }
 }   // namespace ns_BSCompanionConnection_SyncSendMessage
 
@@ -885,11 +885,11 @@ struct Tagged {
 };
 
 // src: CRT import (memcpy_s); writes the tag and copies the 32-bit value in front of it. Name unknown.
-int BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char tag, unsigned int value, Tagged* out)
+int BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char tag, unsigned int aMessageSize, Tagged* apHeaderArray)
 {
-    out->tag = tag;
-    unsigned int local = value;
-    return memcpy_s(out, 5, &local, 4);
+    apHeaderArray->tag = tag;
+    unsigned int local = aMessageSize;
+    return memcpy_s(apHeaderArray, 5, &local, 4);
 }
 }   // namespace ns_BSCompanionConnection_PrepareHeader
 
@@ -898,12 +898,12 @@ namespace ns_BSCompanionConnection_ParseHeader {
 class BSCompanionConnection;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void BSCompanionConnection_ParseHeader(const BSCompanionConnection* unused, const unsigned char* src, uint64_t* out, uint8_t* flag)
+extern "C" void BSCompanionConnection_ParseHeader(const BSCompanionConnection* unused, const unsigned char* src, uint64_t* arLength, uint8_t* arMessageFormat)
 {
-    *flag = src[4];
+    *arMessageFormat = src[4];
     uint32_t value;
     memcpy_s(&value, 8, src, 4);
-    *out = value;
+    *arLength = value;
 }
 }   // namespace ns_BSCompanionConnection_ParseHeader
 
@@ -967,28 +967,28 @@ void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSTList_Json_Value_BSTListHeapAllocator_AddBack(SettingsTree* tree, const Value* root);
 void Json_Value_dtor(Value* value);
 
-void BSCompanionConnection::QueueReceivedMessage(const char* begin, const char* end)
+void BSCompanionConnection::QueueReceivedMessage(const char* apMessageStart, const char* apMessageEnd)
 {
     struct ParseState
     {
         Value root;
         Reader reader;
     };
-    ParseState parse;
-    Json_Value_ctor_ValueType(&parse.root, 0);
-    const bool parsed = Json_Reader_parse_jsoncpp(Json_Reader_ctor(&parse.reader), begin, end, &parse.root, true);
-    Json_Reader_dtor(&parse.reader);
+    ParseState json;
+    Json_Value_ctor_ValueType(&json.root, 0);
+    const bool parsed = Json_Reader_parse_jsoncpp(Json_Reader_ctor(&json.reader), apMessageStart, apMessageEnd, &json.root, true);
+    Json_Reader_dtor(&json.reader);
     if (parsed)
     {
         BSSpinLock* lock = &ReceptionQueueLock;
         BSSpinLock_Lock(lock, 0);
-        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&ReceptionQueue, &parse.root);
+        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&ReceptionQueue, &json.root);
         if (lock)
         {
             lock->Release();
         }
     }
-    Json_Value_dtor(&parse.root);
+    Json_Value_dtor(&json.root);
 }
 }   // namespace ns_BSCompanionConnection_QueueReceivedMessage
 
@@ -1162,7 +1162,7 @@ struct Cls {
     void* ptr18;
 };
 
-extern "C" Cls* std_function_operator_assign_uchar(Cls* self, void** src)
+extern "C" Cls* std_function_operator_assign_uchar(Cls* self, void** _Func)
 {
     void* p = self->ptr18;
     if (p != nullptr) {
@@ -1172,7 +1172,7 @@ extern "C" Cls* std_function_operator_assign_uchar(Cls* self, void** src)
         self->ptr18 = nullptr;
     }
     self->vtable = &std_Func_impl_vftable_uchar;
-    self->unk08 = *reinterpret_cast<uint64_t*>(src);
+    self->unk08 = *reinterpret_cast<uint64_t*>(_Func);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->ptr18 = self;
     return self;
@@ -1204,12 +1204,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_uchar(size_t a_count)
+Item* std_Allocate_uchar(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -1229,15 +1229,15 @@ public:
 };
 
 // Clones the source object into a fresh holder.  src: reasoned name
-SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(SharedObject* pDst, SharedObject* pSrc)
+SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(SharedObject* pDst, SharedObject* _Right)
 {
-    SharedObject* pObject = pSrc->m_pObject;
+    SharedObject* pObject = _Right->m_pObject;
     if (pObject == NULL)
     {
         pDst->m_pObject = NULL;
         return pDst;
     }
-    if (pObject == pSrc)
+    if (pObject == _Right)
     {
         pDst->m_pObject = pObject->Clone(pDst);
         return pDst;
@@ -1686,13 +1686,13 @@ public:
     Node* BuyNode(const Value& value);
 };
 
-Node* List::BuyNode(const Value& value)
+Node* List::BuyNode(const Value& aP0)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     Node* node = (Node*)MemoryManager_Instance_cbuffer.Allocate(sizeof(Node), 0, false);
     if (node)
-        ::new ((void*)&node->value) Value(value);
+        ::new ((void*)&node->value) Value(aP0);
     return node;
 }
 }   // namespace ns_BSTList_CreateNode_BSCompanionConnection
@@ -1717,7 +1717,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 void Json_Value_ctor_jsoncpp(void*, unsigned __int64);
 
-Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __int64 auiArg1)
+Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __int64 aP0)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -1728,7 +1728,7 @@ Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __in
 	{
 	if (&r1->k10)
 	{
-	Json_Value_ctor_jsoncpp(&r1->k10, auiArg1);
+	Json_Value_ctor_jsoncpp(&r1->k10, aP0);
 	}
 	}
 	return r1;
@@ -1745,12 +1745,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate(void*, void* block)
+void BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate(void*, void* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate
 
@@ -1764,12 +1764,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* block)
+void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_Json_Value_Deallocate
 
@@ -1898,19 +1898,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_uchar(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_uchar(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_uchar;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_uchar;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_uchar
 
@@ -1949,11 +1949,11 @@ struct Lambda6bb2d850FuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void Lambda6bb2d850FuncImpl::_Delete_this(bool deallocate)
+void Lambda6bb2d850FuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_uchar
@@ -1977,9 +1977,9 @@ struct Holder {
 };
 
 // src: reasoned; slot 6 of the held target with the two values the arguments point to. Name unknown.
-void* std_Func_impl_Do_call_uchar(const Holder* holder, void* const* a, void* const* b)
+void* std_Func_impl_Do_call_uchar(const Holder* holder, void* const* _V0, void* const* _V1)
 {
-    return holder->target->ReceiveCore(*a, *b);
+    return holder->target->ReceiveCore(*_V0, *_V1);
 }
 }   // namespace ns_std_Func_impl_Do_call_uchar
 
@@ -2019,19 +2019,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_uchar(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_uchar(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_uchar;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_uchar;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_uchar
 
@@ -2044,15 +2044,15 @@ struct Node
     Node* unknown018;
 };
 
-void std_Func_class_Reset_uchar_Func_class(Node* object, Node* source)
+void std_Func_class_Reset_uchar_Func_class(Node* object, Node* _Right)
 {
-    Node* owner = source->unknown018;
+    Node* owner = _Right->unknown018;
     if (owner == NULL)
     {
         object->unknown018 = NULL;
         return;
     }
-    if (owner == source)
+    if (owner == _Right)
         object->unknown018 = owner->unknown000(object);
     else
         object->unknown018 = owner->unknown000(NULL);
@@ -2108,11 +2108,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_uchar(void*, void* block)
+void std_allocator_deallocate_uchar(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_uchar

@@ -55,11 +55,11 @@ public: // members
 };
 
 // src: RTTI (vtable slot of BSEffectShaderPropertyColorController, NiObject clone)
-BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateClone(void* cloning)
+BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
     BSEffectShaderPropertyColorController* clone = new BSEffectShaderPropertyColorController;
-    NiPoint3InterpController_CopyMembers(this, clone, cloning);
+    NiPoint3InterpController_CopyMembers(this, clone, kCloning);
     clone->controlledVariable = controlledVariable;
     return clone;
 }
@@ -385,40 +385,40 @@ extern float NiInterpController_INVALID_TIME;
 extern uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
 bool NiTimeController_DontDoUpdate(BSEffectShaderPropertyColorController* self, float time);
 
-void BSEffectShaderPropertyColorController::Update(NiUpdateData& data)
+void BSEffectShaderPropertyColorController::Update(NiUpdateData& UpdateData)
 {
     if ((bool)((flags >> 5) & 1))
     {
         scaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, data.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;
     }
     if (!interp)
         return;
-    NiColor color;
-    if (interp->vtbl->Update(interp, scaledTime, target, &color))
+    NiColor col;
+    if (interp->vtbl->Update(interp, scaledTime, target, &col))
     {
-        if (!(color.r >= 0.0f))
-            color.r = 0.0f;
-        if (!(color.g >= 0.0f))
-            color.g = 0.0f;
-        if (!(color.b >= 0.0f))
-            color.b = 0.0f;
+        if (!(col.r >= 0.0f))
+            col.r = 0.0f;
+        if (!(col.g >= 0.0f))
+            col.g = 0.0f;
+        if (!(col.b >= 0.0f))
+            col.b = 0.0f;
         uint32_t var = variable;
         if (var == 0)
         {
             BSEffectShaderProperty* prop = target;
-            prop->material->baseColorR = color.r;
-            prop->material->baseColorG = color.g;
-            prop->material->baseColorB = color.b;
+            prop->material->baseColorR = col.r;
+            prop->material->baseColorG = col.g;
+            prop->material->baseColorB = col.b;
         }
         else
         {
             uint32_t offset = BSEffectShaderPropertyColorController_uiOffsetTableA[var];
-            *(NiColor*)((uint8_t*)target + offset) = color;
+            *(NiColor*)((uint8_t*)target + offset) = col;
         }
     }
 }
@@ -446,11 +446,11 @@ struct BSEffectShaderPropertyColorController
 {
     bool BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
-bool BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const
+bool BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const
 {
-    if (target)
+    if (pkTarget)
     {
-        const TypeInfo* type = target->GetType();
+        const TypeInfo* type = pkTarget->GetType();
         if (type)
         {
             do
@@ -479,13 +479,13 @@ struct BSEffectShaderPropertyColorController {
     void GetTargetPoint3Value(NiPoint3& color) const;
 };
 
-void BSEffectShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& color) const
+void BSEffectShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& kValue) const
 {
     const uint32_t offset = BSEffectShaderPropertyColorController_uiOffsetTableA[colorIndex];
     const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(property + offset);
-    color.x = source.x;
-    color.y = source.y;
-    color.z = source.z;
+    kValue.x = source.x;
+    kValue.y = source.y;
+    kValue.z = source.z;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_GetTargetPoint3Value
 
@@ -656,8 +656,8 @@ struct BSEffectShaderPropertyColorController {
     void SetType(unsigned int value);
 };
 
-void BSEffectShaderPropertyColorController::SetType(unsigned int value) {
-    uiType = value;
+void BSEffectShaderPropertyColorController::SetType(unsigned int auiType) {
+    uiType = auiType;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_SetType
 

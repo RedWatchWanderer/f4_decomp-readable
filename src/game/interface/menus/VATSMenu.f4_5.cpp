@@ -184,19 +184,19 @@ void VATSMenuPrivate::VatsMenuObj::CollectTargets() {
   if (byHeading.data)
     byHeading.size = 0;
 
-  TargetFinder targetFinder;
-  targetFinder.pThis = this;
-  IsTargetedLambda isREFRTargeted;
-  isREFRTargeted.handle = &hcurrentTarget;
-  isREFRTargeted.finder = &targetFinder;
-  isREFRTargeted.self = this;
+  TargetFinder isREFRTargeted;
+  isREFRTargeted.pThis = this;
+  IsTargetedLambda targetFinder;
+  targetFinder.handle = &hcurrentTarget;
+  targetFinder.finder = &isREFRTargeted;
+  targetFinder.self = this;
   {
     PotentialTargetIterator it =
         !VATSMenuPrivate_PotentialTargets.size ? 0 : ArrayData(VATSMenuPrivate_PotentialTargets);
     VATSMenuPrivate::PotentialVATSTarget *end =
         !VATSMenuPrivate_PotentialTargets.size ? 0 : ArrayData(VATSMenuPrivate_PotentialTargets) + VATSMenuPrivate_PotentialTargets.size;
     while (it.current != end) {
-      if (VATSMenu_lambda_60c89b6a_operator_call(&isREFRTargeted, it.current) != 1)
+      if (VATSMenu_lambda_60c89b6a_operator_call(&targetFinder, it.current) != 1)
         break;
       ++it;
     }

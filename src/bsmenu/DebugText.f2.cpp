@@ -192,9 +192,9 @@ struct Source {
 
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* obj, const char* id, uint64_t value);
 
-bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** targetPtr)
+bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** apPrint)
 {
-    MatchTarget* target = *targetPtr;
+    MatchTarget* target = *apPrint;
     if (target != 0 &&
         static_cast<float>(*source->value0) == target->value0 &&
         static_cast<float>(*source->value1) == target->value1 &&
@@ -203,7 +203,7 @@ bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** targe
         if (target->callback != 0)
             target->callback->notify(str_empty, -1);
 
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*targetPtr)->unk18, str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*apPrint)->unk18, str_empty, 0);
         *source->flag = 1;
     }
 

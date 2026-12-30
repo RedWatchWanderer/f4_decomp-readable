@@ -1148,23 +1148,23 @@ BSFixedString BSPathingLocation_ctor_ushort(const void* source, const char* text
 void BSPathingLocation_operator_assign(BSFixedString* dest, const BSFixedString& source);
 
 // CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities(BSFixedString* name, void* table, BSFixedString* out, void* context)
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities(BSFixedString* arStartLocation, void* arEndLocation, BSFixedString* arIntersection, void* arFilter)
 {
-    if (BSPathingLocation_ResolveNavMeshInfo(*name) && BSPathingLocation_HasNavMeshData(*name)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(*arStartLocation) && BSPathingLocation_HasNavMeshData(*arStartLocation)) {
         struct LookupResult {
             void* data;
             uint16_t count;
             uint8_t pad[0x0E];
             void* source;
             uint8_t tail[0x08];
-        } result;
+        } intersectionEdgeLocation;
 
-        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation(*name, table, &result, context);
-        const char* text = BSNavmesh_QNavmeshInfo(result.data);
-        BSPathingLocation_operator_assign(out, BSPathingLocation_ctor_ushort(&result.source, text, result.count));
+        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation(*arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
+        const char* text = BSNavmesh_QNavmeshInfo(intersectionEdgeLocation.data);
+        BSPathingLocation_operator_assign(arIntersection, BSPathingLocation_ctor_ushort(&intersectionEdgeLocation.source, text, intersectionEdgeLocation.count));
         return found;
     }
-    BSPathingLocation_operator_assign(out, *name);
+    BSPathingLocation_operator_assign(arIntersection, *arStartLocation);
     return false;
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities
@@ -1198,23 +1198,23 @@ BSFixedString BSPathingLocation_ctor_ushort(const void* source, const char* text
 void BSPathingLocation_operator_assign(BSFixedString* dest, const BSFixedString& source);
 
 // CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities(BSFixedString* name, void* table, BSFixedString* out, void* context)
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities(BSFixedString* arStartLocation, void* arEndLocation, BSFixedString* arIntersection, void* arFilter)
 {
-    if (BSPathingLocation_ResolveNavMeshInfo(*name) && BSPathingLocation_HasNavMeshData(*name)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(*arStartLocation) && BSPathingLocation_HasNavMeshData(*arStartLocation)) {
         struct LookupResult {
             void* data;
             uint16_t count;
             uint8_t pad[0x0E];
             void* source;
             uint8_t tail[0x08];
-        } result;
+        } intersectionEdgeLocation;
 
-        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation(*name, table, &result, context);
-        const char* text = BSNavmesh_QNavmeshInfo(result.data);
-        BSPathingLocation_operator_assign(out, BSPathingLocation_ctor_ushort(&result.source, text, result.count));
+        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation(*arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
+        const char* text = BSNavmesh_QNavmeshInfo(intersectionEdgeLocation.data);
+        BSPathingLocation_operator_assign(arIntersection, BSPathingLocation_ctor_ushort(&intersectionEdgeLocation.source, text, intersectionEdgeLocation.count));
         return found;
     }
-    BSPathingLocation_operator_assign(out, *name);
+    BSPathingLocation_operator_assign(arIntersection, *arStartLocation);
     return false;
 }
 
@@ -1254,13 +1254,13 @@ public:
     template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& aFunctor);
 };
 
-template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& aFunctor)
+template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     if (kAvoidNodes.size())
     {
         BSAutoLock<BSSpinLock> kLocker(kLock);
-        MapVisitor<F> kVisitor = { &eresult, &aFunctor };
+        MapVisitor<F> kVisitor = { &eresult, &arFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_89419d57(kVisitor);
     }
     return eresult;
@@ -1318,14 +1318,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_287b762c(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_287b762c(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(container, arFunctor);
     }
     else
     {
@@ -1384,14 +1384,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_3a5c52fb(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_3a5c52fb(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(container, arFunctor);
     }
     else
     {
@@ -1450,14 +1450,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(container, arFunctor);
     }
     else
     {
@@ -1609,14 +1609,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(container, arFunctor);
     }
     else
     {
@@ -1765,14 +1765,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_dc037346(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_dc037346(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(container, arFunctor);
     }
     else
     {
@@ -1831,14 +1831,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_CheckMagicFunctor(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_CheckMagicFunctor(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(container, arFunctor);
     }
     else
     {

@@ -179,15 +179,15 @@ namespace Scaleform
             pCharacter = pcharacter;
             if (pcharacter && pcharacter->GetASMovieRoot()->GetAVMVersion() == 1)
             {
-                String path;
+                String namePathBuff;
                 if (pparent)
                 {
                     if (pparent->HasAvmObject())
-                        pparent->GetAvmObjImpl()->GetAbsolutePath(&path);
-                    path += ".";
+                        pparent->GetAvmObjImpl()->GetAbsolutePath(&namePathBuff);
+                    namePathBuff += ".";
                 }
-                path += Name.ToCStr();
-                NamePath = name.GetManager()->CreateString(path);
+                namePathBuff += Name.ToCStr();
+                NamePath = name.GetManager()->CreateString(namePathBuff);
             }
         }
     }
@@ -1636,24 +1636,24 @@ public:
 };
 
 // src: PC_PDB_2019 0x1421e9a30
-void DisplayObjectBase::SetProjectionCenter(Render::Point<float> center)
+void DisplayObjectBase::SetProjectionCenter(Render::Point<float> projCenter)
 {
     using namespace NumberUtil;
-    if (IsNaN(center.x) || IsNaN(center.y))
+    if (IsNaN(projCenter.x) || IsNaN(projCenter.y))
         return;
 
-    if (IsNEGATIVE_INFINITY(center.x) || IsPOSITIVE_INFINITY(center.x))
-        center.x = 0.0f;
-    if (IsNEGATIVE_INFINITY(center.y) || IsPOSITIVE_INFINITY(center.y))
-        center.y = 0.0f;
+    if (IsNEGATIVE_INFINITY(projCenter.x) || IsPOSITIVE_INFINITY(projCenter.x))
+        projCenter.x = 0.0f;
+    if (IsNEGATIVE_INFINITY(projCenter.y) || IsPOSITIVE_INFINITY(projCenter.y))
+        projCenter.y = 0.0f;
 
     if (!pPerspectiveData)
         pPerspectiveData = new (this, 0x142) PerspectiveDataType;
 
     Render::Point<float>& projectionCenter = pPerspectiveData->ProjectionCenter;
-    const float x = center.x;
-    if (projectionCenter.x != x || projectionCenter.y != center.y) {
-        const float y = center.y;
+    const float x = projCenter.x;
+    if (projectionCenter.x != x || projectionCenter.y != projCenter.y) {
+        const float y = projCenter.y;
         projectionCenter.x = x;
         projectionCenter.y = y;
         DisplayObjectBase::UpdateViewAndPerspective();

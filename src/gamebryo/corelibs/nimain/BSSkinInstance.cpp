@@ -332,14 +332,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x141bb26c0
-void BoneData::SaveBinary(NiStream& stream)
+void BoneData::SaveBinary(NiStream& arStream)
 {
-    NiObject::SaveBinary(stream);
-    uint32_t count = transforms.size;
-    stream.output->Write(&count, sizeof(count));
+    NiObject::SaveBinary(arStream);
+    uint32_t uibones = transforms.size;
+    arStream.output->Write(&uibones, sizeof(uibones));
     for (auto& bone : transforms) {
-        bone.boundingSphere.SaveBinary(stream);
-        bone.boneToSkin.SaveBinary(stream);
+        bone.boundingSphere.SaveBinary(arStream);
+        bone.boneToSkin.SaveBinary(arStream);
     }
 }
 
@@ -473,10 +473,10 @@ bool BSSkin_Instance_NeedClone(BSSkinInstance* instance, void* description);
 BSSkinInstance* BSSkin_Instance_MakeClone(BSSkinInstance* instance, void* description);
 
 // BSSkin::Instance, virtual function slot 26.
-BSSkinInstance* BSSkin_Instance_CreateClone(BSSkinInstance* instance, void* description)
+BSSkinInstance* BSSkin_Instance_CreateClone(BSSkinInstance* instance, void* arProcess)
 {
-    if (BSSkin_Instance_NeedClone(instance, description))
-        return BSSkin_Instance_MakeClone(instance, description);
+    if (BSSkin_Instance_NeedClone(instance, arProcess))
+        return BSSkin_Instance_MakeClone(instance, arProcess);
     return instance;
 }
 }   // namespace ns_BSSkin_Instance_CreateClone
@@ -892,19 +892,19 @@ struct Instance
     Child** end() { return size == 0 ? 0 : data + size; }
 };
 
-bool BSSkin_Instance_RegisterStreamables(Instance* self, void* context)
+bool BSSkin_Instance_RegisterStreamables(Instance* self, void* arStream)
 {
     if (!NiObject_RegisterStreamables(self))
         return false;
     if (self->child48)
-        self->child48->Visit(context);
-    self->child40->Visit(context);
+        self->child48->Visit(arStream);
+    self->child40->Visit(arStream);
     Child** it = self->begin();
     Child** last = self->end();
     for (; it != last; ++it)
     {
         if (*it)
-            (*it)->Visit(context);
+            (*it)->Visit(arStream);
     }
     return true;
 }
@@ -1439,14 +1439,14 @@ Created* BSSkin_Instance_ctor(void* a_memory);
 void BSSkin_Instance_CopyMembers(Owner* a_owner, Created* a_created, void* a_context);
 void BSSkin_Instance_PostCopy(Owner* a_owner, Created* a_created, void* a_context);
 
-Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* a_context)
+Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* arProcess)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Instance_cbuffer.Allocate(0xC0, 0x10, true);
 	Created* created = memory ? BSSkin_Instance_ctor(memory) : 0;
-	BSSkin_Instance_CopyMembers(a_owner, created, a_context);
-	BSSkin_Instance_PostCopy(a_owner, created, a_context);
+	BSSkin_Instance_CopyMembers(a_owner, created, arProcess);
+	BSSkin_Instance_PostCopy(a_owner, created, arProcess);
 	return created;
 }
 }   // namespace ns_BSSkin_Instance_MakeClone
@@ -1546,14 +1546,14 @@ void BSSkin::Instance::MakeBonesReal()
 {
     BSFlattenedBoneTree* tree = const_cast<BSFlattenedBoneTree*>(BSFlattenedBoneTree::Find(rootNode, 2));
     if (tree) {
-        bool created = false;
+        bool bdefer = false;
         for (uint32_t i = 0; i < worldTransforms.size; ++i) {
             NiNode** boneNodes = static_cast<NiNode**>(bonesAllocator.data);
             if (!boneNodes[i]) {
                 const NiTransform** transforms = static_cast<const NiTransform**>(worldTransformsAllocator.data);
                 int index = static_cast<int>(tree->GetBoneIndex(transforms[i]));
                 if (index != 0) {
-                    NiNode* node = tree->GetOrCreateBoneNode(index, created);
+                    NiNode* node = tree->GetOrCreateBoneNode(index, bdefer);
                     if (node && i < worldTransforms.size) {
                         static_cast<NiNode**>(bonesAllocator.data)[i] = node;
                         static_cast<const NiTransform**>(worldTransformsAllocator.data)[i] = &node->world;
@@ -1672,15 +1672,15 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(void*);
 unsigned __int64 BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(void*, unsigned int);
 void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 
-void Instance::SetNumBones(unsigned int auiArg1)
+void Instance::SetNumBones(unsigned int auiBones)
 {
 	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&k10);
-	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, (unsigned int)auiArg1);
+	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, (unsigned int)auiBones);
 	unsigned __int64 u402 = u40;
 	if (u402)
 	{
 	unsigned __int64 v1 = setSize;
-	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiArg1);
+	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiBones);
 	}
 }
 }   // namespace ns_BSSkin_Instance_SetNumBones
@@ -1782,27 +1782,27 @@ struct SkinInstance : NiObject {
 };
 
 // src: reasoned from BSSkin::Instance RTTI and the clone construction path.
-void RemapClonedSkinBones(SkinInstance *source, SkinInstance *copy,
-                          NiCloningProcess &process) {
-  const CloneMap &map = process.cloneMap;
+void RemapClonedSkinBones(SkinInstance *source, SkinInstance *apDest,
+                          NiCloningProcess &arProcess) {
+  const CloneMap &map = arProcess.cloneMap;
   NiAVObject *root = 0;
   BSFlattenedBoneTree *oldTree = 0;
   BSFlattenedBoneTree *newTree = 0;
   bool found = map.lookup(source->root, root);
   bool treesLoaded = false;
-  copy->root = found ? root : source->root;
+  apDest->root = found ? root : source->root;
   for (unsigned i = 0; i < source->transforms.size; ++i) {
     NiAVObject *cloned = 0;
     if (source->nodes[i]) {
-      copy->nodes[i] =
+      apDest->nodes[i] =
           map.lookup(source->nodes[i], cloned) ? cloned : source->nodes[i];
-      copy->transforms[i] = &copy->nodes[i]->world;
+      apDest->transforms[i] = &apDest->nodes[i]->world;
     } else {
-      copy->nodes[i] = 0;
-      copy->transforms[i] = 0;
+      apDest->nodes[i] = 0;
+      apDest->transforms[i] = 0;
       if (!treesLoaded) {
         oldTree = BSFlattenedBoneTree_Find(source->root, 1);
-        newTree = BSFlattenedBoneTree_Find(copy->root, 1);
+        newTree = BSFlattenedBoneTree_Find(apDest->root, 1);
         treesLoaded = true;
       }
       if (!oldTree)
@@ -1813,11 +1813,11 @@ void RemapClonedSkinBones(SkinInstance *source, SkinInstance *copy,
         continue;
       NiAVObject *node = BSFlattenedBoneTree_GetBoneNode_int(oldTree, index);
       if (node) {
-        copy->nodes[i] = map.lookup(node, cloned) ? cloned : node;
-        copy->transforms[i] = &copy->nodes[i]->world;
+        apDest->nodes[i] = map.lookup(node, cloned) ? cloned : node;
+        apDest->transforms[i] = &apDest->nodes[i]->world;
       } else if (newTree) {
         FlattenedBone &bone = newTree->bones[index];
-        copy->transforms[i] = bone.spGBNode ? &bone.spGBNode->world : &bone.world;
+        apDest->transforms[i] = bone.spGBNode ? &bone.spGBNode->world : &bone.world;
       }
     }
   }
@@ -2065,10 +2065,10 @@ struct SaveContext
 void NiBound_LoadBinary(ObjectRecord* record, BinaryStream* stream);
 void NiTransform_LoadBinary(ExtraData* extraData, BinaryStream* stream);
 
-uint32_t SaveContext::BSSkinInstance_lambda_733ccdf0_operator_call(ObjectRecord* record)
+uint32_t SaveContext::BSSkinInstance_lambda_733ccdf0_operator_call(ObjectRecord* arData)
 {
-    NiBound_LoadBinary(record, stream);
-    NiTransform_LoadBinary(&record->extraData, stream);
+    NiBound_LoadBinary(arData, stream);
+    NiTransform_LoadBinary(&arData->extraData, stream);
     return 1;
 }
 }   // namespace ns_BSSkinInstance_lambda_733ccdf0_operator_call
@@ -2097,10 +2097,10 @@ struct Arg1
 void NiBound_SaveBinary(Arg1*, unsigned __int64);
 void NiTransform_SaveBinary(void*, unsigned __int64);
 
-unsigned int BSSkinInstance_lambda_03bbe8c9_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BSSkinInstance_lambda_03bbe8c9_operator_call(Object* apThis, Arg1* arData)
 {
-	NiBound_SaveBinary(apArg1, apThis->u0);
-	NiTransform_SaveBinary(&apArg1->k10, apThis->u0);
+	NiBound_SaveBinary(arData, apThis->u0);
+	NiTransform_SaveBinary(&arData->k10, apThis->u0);
 	return 1;
 }
 }   // namespace ns_BSSkinInstance_lambda_03bbe8c9_operator_call
@@ -2139,9 +2139,9 @@ struct LookupRequest
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // Looks a key up in the request's table, stores the value and a found flag.
-int BSSkinInstance_lambda_f297fe0b_operator_call(LookupRequest* request, const uint64_t* key)
+int BSSkinInstance_lambda_f297fe0b_operator_call(LookupRequest* request, const uint64_t* arObject)
 {
-    uint64_t keyValue = *key;
+    uint64_t keyValue = *arObject;
     uint64_t* out = request->out;
     HashTable* table = request->table;
 
@@ -2211,9 +2211,9 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-unsigned int BSSkinInstance_lambda_32029d05_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BSSkinInstance_lambda_32029d05_operator_call(Object* apThis, Arg1* arObject)
 {
-	apThis->p0->V11(apArg1->u0);
+	apThis->p0->V11(arObject->u0);
 	return 1;
 }
 }   // namespace ns_BSSkinInstance_lambda_32029d05_operator_call
@@ -2235,10 +2235,10 @@ struct Arg1
 
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-unsigned int BSSkinInstance_lambda_da81797c_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BSSkinInstance_lambda_da81797c_operator_call(Object* apThis, Arg1* arObject)
 {
 	unsigned __int64 r0 = NiStream_GetObjectFromLinkID(apThis->u0);
-	apArg1->u0 = r0;
+	arObject->u0 = r0;
 	return 1;
 }
 }   // namespace ns_BSSkinInstance_lambda_da81797c_operator_call
@@ -2287,10 +2287,10 @@ struct BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor
     void* value; // 0x00
 };
 
-int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lambda_9ad5cb3a_operator_call(BSSkinInstance_lambda_9ad5cb3a_operator_call_Target** target)
+int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lambda_9ad5cb3a_operator_call(BSSkinInstance_lambda_9ad5cb3a_operator_call_Target** arObject)
 {
-    if (*target)
-        (*target)->Apply(value);
+    if (*arObject)
+        (*arObject)->Apply(value);
     return 1;
 }
 }   // namespace ns_BSSkinInstance_lambda_9ad5cb3a_operator_call
@@ -2360,7 +2360,7 @@ struct BoneData
 void NiBound_SaveBinary(Element* element, void* source);
 void NiTransform_SaveBinary(uint8_t* field, void* source);
 
-void BoneData::ForEach(void* const& source)
+void BoneData::ForEach(void* const& arFunctor)
 {
     uint32_t count = DataA_iSize;
     Element* last = 0;
@@ -2372,8 +2372,8 @@ void BoneData::ForEach(void* const& source)
     }
     for (Element* element = first; element != last; ++element)
     {
-        NiBound_SaveBinary(element, source);
-        NiTransform_SaveBinary(&element->unknown010, source);
+        NiBound_SaveBinary(element, arFunctor);
+        NiTransform_SaveBinary(&element->unknown010, arFunctor);
     }
 }
 }   // namespace ns_BSSkin_BoneData_ForEach_lambda_03bbe8c9
@@ -2408,12 +2408,12 @@ struct ItemList
     void** end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* list, Visitor** visitor)
+int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* list, Visitor** functor)
 {
     void** it = list->begin();
     void** last = list->end();
     for (; it != last; ++it)
-        (*visitor)->Visit(*it);
+        (*functor)->Visit(*it);
     return 1;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05
@@ -2445,11 +2445,11 @@ struct LinkedEntryArray
 	uint32_t     size;      // 10
 };
 
-uint32_t BSTArray_ForEach_BSSkin(LinkedEntryArray& a_entries, void* const& a_context)
+uint32_t BSTArray_ForEach_BSSkin(LinkedEntryArray& a_entries, void* const& functor)
 {
 	for (LinkedEntry* it = a_entries.begin(), *end = a_entries.end(); it != end; ++it) {
-		it->NiBound_LoadBinary(a_context);
-		it->part.NiTransform_LoadBinary(a_context);
+		it->NiBound_LoadBinary(functor);
+		it->part.NiTransform_LoadBinary(functor);
 	}
 	return 1;
 }
@@ -2476,7 +2476,7 @@ struct BoneData
 void NiBound_LoadBinary(Element* element, void* source);
 void NiTransform_LoadBinary(uint8_t* field, void* source);
 
-void BoneData::ForEach(void* const& source)
+void BoneData::ForEach(void* const& arFunctor)
 {
     uint32_t count = this->count;
     Element* last = 0;
@@ -2488,8 +2488,8 @@ void BoneData::ForEach(void* const& source)
     }
     for (Element* element = first; element != last; ++element)
     {
-        NiBound_LoadBinary(element, source);
-        NiTransform_LoadBinary(&element->unknown010, source);
+        NiBound_LoadBinary(element, arFunctor);
+        NiTransform_LoadBinary(&element->unknown010, arFunctor);
     }
 }
 }   // namespace ns_BSSkin_BoneData_ForEach_lambda_733ccdf0
@@ -2540,11 +2540,11 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase
     Element** end() { Element** p = 0; if (size) p = (Element**)data + size; return p; }
 };
 
-int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a(ElementArray& elements, void* const& argument)
+int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a(ElementArray& elements, void* const& functor)
 {
     for (Element** it = elements.begin(), **last = elements.end(); it != last; ++it) {
         if (*it)
-            (*it)->Apply(argument);
+            (*it)->Apply(functor);
     }
     return 1;
 }
@@ -2564,12 +2564,12 @@ public:
     uint32_t count;
 };
 
-uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c(ObjectArray* object, Source* const& source)
+uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c(ObjectArray* object, Source* const& functor)
 {
     void** current = object->count == 0 ? 0 : object->items;
     void** end = object->count == 0 ? 0 : object->items + object->count;
     for (; current != end; ++current)
-        *current = NiStream_GetObjectFromLinkID(source);
+        *current = NiStream_GetObjectFromLinkID(functor);
     return 1;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c
@@ -2587,11 +2587,11 @@ struct ElementList {
 int BSSkinInstance_lambda_f297fe0b_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_f297fe0b(ElementList* list, void* context)
+int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_f297fe0b(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = BSSkinInstance_lambda_f297fe0b_operator_call(context, &element);
+        result = BSSkinInstance_lambda_f297fe0b_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -2606,16 +2606,16 @@ struct TraversalVisitor;
 int BSSkinInstance_lambda_19fcde81_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = BSSkinInstance_lambda_19fcde81_operator_call(visitor, node);
+    if (apAVObject) {
+        result = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2683,10 +2683,10 @@ void BSTArray_InitialSetup_BSSkin(CountedArray* array, uint32_t capacity, uint32
 
 // Initialises the allocator block, then the element count, then grows the
 // array to hold max(capacity, count) elements and default-constructs count.
-CountedArray* BSTArray_ctor_BSSkin_BoundTransform_BSTAlignedHeapArrayAllocator_16_Allocator_uint(CountedArray* array, uint32_t capacity, uint32_t count) {
+CountedArray* BSTArray_ctor_BSSkin_BoundTransform_BSTAlignedHeapArrayAllocator_16_Allocator_uint(CountedArray* array, uint32_t aiReserveSize, uint32_t aiInitialSize) {
     BSTAlignedHeapArrayAllocatorBase_ctor(array);
     BSTArrayBase_ctor(&array->count);
-    BSTArray_InitialSetup_BSSkin(array, capacity, count);
+    BSTArray_InitialSetup_BSSkin(array, aiReserveSize, aiInitialSize);
     return array;
 }
 }   // namespace ns_BSTArray_ctor_BSSkin_BoundTransform_BSTAlignedHeapArrayAllocator_16_Allocator_uint
@@ -2730,13 +2730,13 @@ void BSTAlignedHeapArrayAllocatorBase_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_InitialSetup_BSSkin(void*, unsigned int, unsigned int);
 
-BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiArg1)
+BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiSize)
 {
 	NiObject_ctor();
 	apThis->pVtable = BSSkin_BoneData_vftable;
 	BSTAlignedHeapArrayAllocatorBase_ctor(&apThis->k10);
 	BSTArrayBase_ctor(&apThis->k20);
-	BSTArray_InitialSetup_BSSkin(&apThis->k10, (unsigned int)auiArg1, (unsigned int)auiArg1);
+	BSTArray_InitialSetup_BSSkin(&apThis->k10, (unsigned int)auiSize, (unsigned int)auiSize);
 	return apThis;
 }
 }   // namespace ns_BSSkin_BoneData_ctor_uint
@@ -2836,12 +2836,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSSkin_Instance_operator_new(size_t bytes)
+void* BSSkin_Instance_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_BSSkin_Instance_operator_new
 
@@ -2855,12 +2855,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSSkin_Instance_operator_delete(void* block)
+void BSSkin_Instance_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BSSkin_Instance_operator_delete
 
@@ -2898,18 +2898,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3025,10 +3025,10 @@ struct BSTArrayOfObjectPointers : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear(BSTArrayOfObjectPointers* self, bool freeMemory)
+void BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear(BSTArrayOfObjectPointers* self, bool abFreeMemory)
 {
     if (self->data != nullptr) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -3046,10 +3046,10 @@ struct NiTransformPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiTransformPtrArray::Clear(bool freeMemory)
+void NiTransformPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3062,9 +3062,9 @@ namespace ns_BSTArray_Clear_BSSkin {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_BSSkin(void* array, bool releaseStorage) {
+void BSTArray_Clear_BSSkin(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);
@@ -3290,13 +3290,13 @@ struct AnchoredTransformArray
 };
 
 // Empties the array, reserves room for max(capacity, count) elements and default-constructs count of them.
-bool AnchoredTransformArray::BSTArray_InitialSetup_BSSkin(uint32_t capacity, uint32_t count)
+bool AnchoredTransformArray::BSTArray_InitialSetup_BSSkin(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     base.size = 0;
-    bool result = SetAllocSize(capacity > count ? capacity : count);
-    if (result && count != 0) {
-        ConstructItems(0, count);
-        base.size = count;
+    bool result = SetAllocSize(aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize);
+    if (result && aiInitialSize != 0) {
+        ConstructItems(0, aiInitialSize);
+        base.size = aiInitialSize;
     }
     return result;
 }
@@ -3325,24 +3325,24 @@ struct PointerArray_141bb5110 {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(PointerArray_141bb5110* array, uint32_t count)
+bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(PointerArray_141bb5110* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -3360,24 +3360,24 @@ struct PointerArray_141bb51a0 {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(PointerArray_141bb51a0* array, uint32_t count)
+bool BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(PointerArray_141bb51a0* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -3403,31 +3403,31 @@ extern "C" bool BSTAlignedHeapArrayAllocatorBase_Allocate(bst_ss_141bb5230::Alig
 extern "C" bool BSTAlignedHeapArrayAllocatorBase_Reallocate(bst_ss_141bb5230::AlignedAlloc* alloc, uint8_t align, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 extern "C" void BSTArray_ConstructDefaultItems_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t startIdx, uint32_t count);
 
-extern "C" bool BSTArray_SetSize_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t newSize) {
+extern "C" bool BSTArray_SetSize_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (self->alloc.data) {
             self->base.size = 0;
         }
-    } else if (newSize == self->base.size) {
+    } else if (aiNewSize == self->base.size) {
         ok = true;
     } else {
         uint32_t oldSize = self->base.size;
-        if (newSize > self->alloc.capacity) {
+        if (aiNewSize > self->alloc.capacity) {
             if (self->alloc.capacity == 0) {
-                ok = BSTAlignedHeapArrayAllocatorBase_Allocate(&self->alloc, 0x10, newSize, 0x50);
+                ok = BSTAlignedHeapArrayAllocatorBase_Allocate(&self->alloc, 0x10, aiNewSize, 0x50);
             } else {
-                ok = BSTAlignedHeapArrayAllocatorBase_Reallocate(&self->alloc, 0x10, newSize, oldSize, 0, 0, 0x50);
+                ok = BSTAlignedHeapArrayAllocatorBase_Reallocate(&self->alloc, 0x10, aiNewSize, oldSize, 0, 0, 0x50);
             }
             if (ok) {
-                BSTArray_ConstructDefaultItems_BSSkin(self, self->base.size, newSize - self->base.size);
+                BSTArray_ConstructDefaultItems_BSSkin(self, self->base.size, aiNewSize - self->base.size);
             }
-        } else if (newSize >= oldSize) {
-            BSTArray_ConstructDefaultItems_BSSkin(self, oldSize, newSize - oldSize);
+        } else if (aiNewSize >= oldSize) {
+            BSTArray_ConstructDefaultItems_BSSkin(self, oldSize, aiNewSize - oldSize);
         }
     }
     if (ok) {
-        self->base.size = newSize;
+        self->base.size = aiNewSize;
     }
     return ok;
 }

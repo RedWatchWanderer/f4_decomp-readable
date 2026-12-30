@@ -129,19 +129,19 @@ struct LocalFrame {
 hkDisplayMesh::hkDisplayMesh(hkMeshBody* mesh)
     : m_mesh(mesh)
 {
-    LocalFrame frame;
-    mesh->getTransform(frame.matrix);
+    LocalFrame transform;
+    mesh->getTransform(transform.matrix);
 
-    hkMatrixDecompositionImpl<float>::decomposeMatrix(frame.matrix, frame.decomp);
+    hkMatrixDecompositionImpl<float>::decomposeMatrix(transform.matrix, transform.decomp);
 
-    frame.rotation.set(frame.decomp.m_rotation);
+    transform.rotation.set(transform.decomp.m_rotation);
 
-    __m128 r0 = frame.rotation.m_col[0].m;
-    __m128 r1 = frame.rotation.m_col[1].m;
+    __m128 r0 = transform.rotation.m_col[0].m;
+    __m128 r1 = transform.rotation.m_col[1].m;
     m_transform.m_col[0].m = r0;
     m_transform.m_col[1].m = r1;
-    __m128 r2 = frame.rotation.m_col[2].m;
-    __m128 t = frame.decomp.m_translation.m;
+    __m128 r2 = transform.rotation.m_col[2].m;
+    __m128 t = transform.decomp.m_translation.m;
     m_transform.m_col[2].m = r2;
     m_transform.m_col[3].m = t;
 }
@@ -315,14 +315,14 @@ FlagResult* hkClass_isSuperClass(void* config, void* out, void* result);
 void* hkDisplayMesh_ctor(void* factory, void* key);
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDisplayGeometryBuilder* unused, void* key, PtrArray* array)
+void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDisplayGeometryBuilder* unused, void* source, PtrArray* displayGeometries)
 {
     FlagResult local;
     void* created;
 
     Dispatcher* dispatcher = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    Intermediate* intermediate = dispatcher->unk30(key);
-    void* result = intermediate->unk30(key);
+    Intermediate* intermediate = dispatcher->unk30(source);
+    void* result = intermediate->unk30(source);
     FlagResult* flagResult = hkClass_isSuperClass(&hkMeshBodyClass, &local, result);
 
     if (flagResult->flag)
@@ -330,15 +330,15 @@ void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDispl
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* factory = context->factoryOwner->unk08(0x90);
         if (factory != 0)
-            created = hkDisplayMesh_ctor(factory, key);
+            created = hkDisplayMesh_ctor(factory, source);
         else
             created = 0;
 
-        if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
+        if (displayGeometries->size == (int32_t)(displayGeometries->sizeAndFlags & 0x3fffffff))
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, displayGeometries, 8);
 
-        array->items[array->size] = created;
-        ++array->size;
+        displayGeometries->items[displayGeometries->size] = created;
+        ++displayGeometries->size;
     }
 }
 }   // namespace ns_hkForwardingDisplayGeometryBuilder_buildDisplayGeometries

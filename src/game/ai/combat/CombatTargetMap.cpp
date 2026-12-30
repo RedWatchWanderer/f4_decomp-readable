@@ -105,9 +105,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatTargetMap_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool CombatTargetMap_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -129,10 +129,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatTargetMap_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatTargetMap_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -162,10 +162,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatTargetMap_lambda_b43050f7_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatTargetMap_lambda_b43050f7_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -190,13 +190,13 @@ struct ConditionContext
 typedef bool (*CompareOperands)(const ConditionOperand*, const ConditionOperand*);
 extern const CompareOperands* const* CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-uint32_t CombatTargetMap_lambda_a0ee68b5_operator_call(const ConditionContext* context, const ConditionOperand* condition)
+uint32_t CombatTargetMap_lambda_a0ee68b5_operator_call(const ConditionContext* context, const ConditionOperand* arShape)
 {
-    if (!(condition->flags & 0x80))
+    if (!(arShape->flags & 0x80))
     {
         const ConditionOperand* operand = context->operand;
-        const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[condition->kind][operand->kind](condition, operand);
-        const bool expected = (condition->flags & 1) != 0;
+        const bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->kind][operand->kind](arShape, operand);
+        const bool expected = (arShape->flags & 1) != 0;
         if (result == expected)
             return 0;
     }
@@ -210,13 +210,13 @@ typedef bool (*CombatTargetMap_lambda_7a4c49ee_operator_call_Test)(unsigned char
 
 extern CombatTargetMap_lambda_7a4c49ee_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatTargetMap_lambda_7a4c49ee_operator_call(unsigned char** owner, unsigned char* item)
+int CombatTargetMap_lambda_7a4c49ee_operator_call(unsigned char** owner, unsigned char* arShape)
 {
-    if (item[3] & 0x80)
+    if (arShape[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[item[2]][other[2]](item, other);
-        if (result != (unsigned char)(item[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
+        if (result != (unsigned char)(arShape[3] & 1))
             return 0;
     }
     return 1;
@@ -715,12 +715,12 @@ struct Object;
 float Actor_GetRadius(Object* object);
 float Actor_GetWidth(Object* object);
 
-float CombatTargetLocationSearch_CalculateActorSize(Object* object)
+float CombatTargetLocationSearch_CalculateActorSize(Object* apActor)
 {
     float firstScale = fCombatTargetLocationRadiusSizeMult_uValue_str;
-    float first = Actor_GetRadius(object) * real_40000000 * firstScale;
+    float first = Actor_GetRadius(apActor) * real_40000000 * firstScale;
     float secondScale = fCombatTargetLocationWidthSizeMult_uValue_str;
-    float second = Actor_GetWidth(object) * secondScale;
+    float second = Actor_GetWidth(apActor) * secondScale;
     return first > second ? first : second;
 }
 }   // namespace ns_CombatTargetLocationSearch_CalculateActorSize
@@ -893,7 +893,7 @@ struct CombatTargetLocationSearchResult {
 
 // Constructs the search result.  src: RTTI (CombatTargetLocationSearchResult)
 CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(
-    CombatTargetLocationSearchResult* self, CombatTargetLocationSearch* arg)
+    CombatTargetLocationSearchResult* self, CombatTargetLocationSearch* apSearch)
 {
     void** pVTable = &self->m_pVTable;
     *pVTable = NiRefObject_vftable;
@@ -901,9 +901,9 @@ CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     *pVTable = CombatTargetLocationSearchResult_vftable;
-    self->m_pField10 = arg;
-    if (arg)
-        _InterlockedIncrement(&arg->m_lCount);
+    self->m_pField10 = apSearch;
+    if (apSearch)
+        _InterlockedIncrement(&apSearch->m_lCount);
 
     uint64_t* pField18 = &self->m_uField18;
     *pField18 = 0;
@@ -1011,10 +1011,10 @@ struct CombatTargetLocationSearchResult
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 
-void CombatTargetLocationSearchResult_SaveGame(const CombatTargetLocationSearchResult* apThis, unsigned __int64 auiArg1)
+void CombatTargetLocationSearchResult_SaveGame(const CombatTargetLocationSearchResult* apThis, unsigned __int64 apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spTargetLocationSearch);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spTargetLocation);
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->spTargetLocationSearch);
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->spTargetLocation);
 }
 }   // namespace ns_CombatTargetLocationSearchResult_SaveGame
 
@@ -1054,11 +1054,11 @@ static inline void AssignRef(void** slot, void* obj)
     }
 }
 
-extern "C" void CombatTargetLocationSearchResult_LoadGame(CombatTargetLocationSearchResult* self, BGSLoadGameBuffer* arg)
+extern "C" void CombatTargetLocationSearchResult_LoadGame(CombatTargetLocationSearchResult* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    void* rbx = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg);
+    void* rbx = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     AssignRef(&self->spTargetLocationSearch, rbx);
-    void* rsi = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg);
+    void* rsi = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     AssignRef(&self->spTargetLocation, rsi);
 }
 }   // namespace ns_CombatTargetLocationSearchResult_LoadGame
@@ -1549,18 +1549,18 @@ struct CombatNavmeshSearchNode
 
 unsigned char CombatTargetLocationSearch_FindGoal(unsigned __int64, CombatNavmeshSearchNode*, unsigned __int64);
 
-unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSearchNode* apArg1)
+unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSearchNode* arNode)
 {
 	unsigned __int64 u282 = spTargetLocationSearch;
 	if (u282)
 	{
-	return CombatTargetLocationSearch_FindGoal(u282, apArg1, pSearch);
+	return CombatTargetLocationSearch_FindGoal(u282, arNode, pSearch);
 
 	}
-	if (apArg1->pNavMesh == Goal_pNavMesh)
+	if (arNode->pNavMesh == Goal_pNavMesh)
 	{
 	unsigned short u102 = Goal_usTriangle;
-	if (apArg1->usTriangle == (unsigned short)u102)
+	if (arNode->usTriangle == (unsigned short)u102)
 	{
 	return 1;
 	}
@@ -1602,7 +1602,7 @@ struct CombatPathingGoalPolicyFindTargetLocation {
 };
 
 extern "C" void CombatObjectT_Save_CombatObject(unsigned __int64, void*);
-void CombatPathingGoalPolicyFindTargetLocation::SaveGame(unsigned __int64 a) { CombatObjectT_Save_CombatObject(a, spTargetLocationSearch); }
+void CombatPathingGoalPolicyFindTargetLocation::SaveGame(unsigned __int64 apSaveGameBuffer) { CombatObjectT_Save_CombatObject(apSaveGameBuffer, spTargetLocationSearch); }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame
 
 // @f4 0x141096330
@@ -1649,10 +1649,10 @@ namespace ns_CombatTargetMap_lambda_a681f73b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatTargetMap_lambda_a681f73b_operator_call(unsigned int* apValue, void** appObject)
+bool CombatTargetMap_lambda_a681f73b_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatTargetMap_lambda_a681f73b_operator_call
@@ -1662,10 +1662,10 @@ namespace ns_CombatTargetMap_lambda_01f09b00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatTargetMap_lambda_01f09b00_operator_call(unsigned int* apValue, void** appObject)
+bool CombatTargetMap_lambda_01f09b00_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatTargetMap_lambda_01f09b00_operator_call
@@ -1676,9 +1676,9 @@ namespace ns_CombatTargetMap_lambda_45b89d20_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatTargetMap_lambda_45b89d20_operator_call(void*, void** handle)
+bool CombatTargetMap_lambda_45b89d20_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatTargetMap_lambda_45b89d20_operator_call
@@ -1691,9 +1691,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool CombatTargetMap_lambda_45b89d20_helper_func_cdecl(void* item)
+bool CombatTargetMap_lambda_45b89d20_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatTargetMap_lambda_45b89d20_helper_func_cdecl
@@ -1711,10 +1711,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatTargetMap_lambda_648ee4cc_operator_call(void* context, Entry** item)
+bool CombatTargetMap_lambda_648ee4cc_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1732,10 +1732,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatTargetMap_lambda_648ee4cc_helper_func_cdecl(ManagedObject* const& object)
+bool CombatTargetMap_lambda_648ee4cc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1926,7 +1926,7 @@ void CombatTargetLocationAngle_ctor(CombatTargetLocationAngle* angle, float firs
 
 
 // src: PC_PDB_2019 0x141096960
-uint32_t BSTArray_Add_CombatTargetLocationData(Array* array, unsigned int id, float first, float second, const NiPoint3* point)
+uint32_t BSTArray_Add_CombatTargetLocationData(Array* array, unsigned int aP0, float aP1, float aP2, const NiPoint3* aP3)
 {
     AllocatorStorage allocator;
     void* derivedVtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1942,14 +1942,14 @@ uint32_t BSTArray_Add_CombatTargetLocationData(Array* array, unsigned int id, fl
     allocator.unk00 = baseVtable;
 
     if (index != (uint32_t)-1) {
-        float pointX = point->x;
-        float pointY = point->y;
-        float pointZ = point->z;
+        float pointX = aP3->x;
+        float pointY = aP3->y;
+        float pointZ = aP3->z;
         uint32_t slot = index;
         CombatTargetLocationData* item = array->typed.data + slot;
         if (item != 0) {
-            item->id = id;
-            CombatTargetLocationAngle_ctor(&item->angle, first, second);
+            item->id = aP0;
+            CombatTargetLocationAngle_ctor(&item->angle, aP1, aP2);
             (&item->point.x)[0] = pointX;
             (&item->point.y)[0] = pointY;
             (&item->point.z)[0] = pointZ;
@@ -2065,25 +2065,25 @@ template <unsigned RequestSize> struct ProximityVisitor {
   }
 };
 // src: actor handle lookup, squared-distance test and array removal.
-void BSTArray_ConditionalRemove_lambda_0151eece(HandleList &list, const ProximityVisitor<0x40> &visit,
-                   bool unordered) {
+void BSTArray_ConditionalRemove_lambda_0151eece(HandleList &list, const ProximityVisitor<0x40> &aFunctor,
+                   bool abRemoveFast) {
   VisitAction action = Continue;
-  HandleIterator it(list, 0u);
-  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+  HandleIterator curr(list, 0u);
+  while (curr != HandleIterator(list, list.count.size) && action == Continue) {
     bool remove;
-    action = visit(*it.entry, remove);
+    action = aFunctor(*curr.entry, remove);
     if (remove) {
-      if (unordered) {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+      if (abRemoveFast) {
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         unsigned remaining = list.count.size - index - 1;
         unsigned moved = remaining < 1u ? remaining : 1u;
         unsigned source = list.count.size - moved;
         list.count.MoveItems(list.entries(), index, source, moved,
                              sizeof(unsigned));
         --list.count.size;
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       } else {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         if (list.count.size == 1) {
           if (list.entries())
             list.count.size = 0;
@@ -2093,10 +2093,10 @@ void BSTArray_ConditionalRemove_lambda_0151eece(HandleList &list, const Proximit
                                sizeof(unsigned));
           --list.count.size;
         }
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       }
     } else {
-      ++it.entry;
+      ++curr.entry;
     }
   }
 }
@@ -2190,25 +2190,25 @@ template <unsigned RequestSize> struct ProximityVisitor {
   }
 };
 // src: actor handle lookup, squared-distance test and array removal.
-void BSTArray_ConditionalRemove_lambda_ce0e782e(HandleList &list, const ProximityVisitor<0x78> &visit,
-                   bool unordered) {
+void BSTArray_ConditionalRemove_lambda_ce0e782e(HandleList &list, const ProximityVisitor<0x78> &aFunctor,
+                   bool abRemoveFast) {
   VisitAction action = Continue;
-  HandleIterator it(list, 0u);
-  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+  HandleIterator curr(list, 0u);
+  while (curr != HandleIterator(list, list.count.size) && action == Continue) {
     bool remove;
-    action = visit(*it.entry, remove);
+    action = aFunctor(*curr.entry, remove);
     if (remove) {
-      if (unordered) {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+      if (abRemoveFast) {
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         unsigned remaining = list.count.size - index - 1;
         unsigned moved = remaining < 1u ? remaining : 1u;
         unsigned source = list.count.size - moved;
         list.count.MoveItems(list.entries(), index, source, moved,
                              sizeof(unsigned));
         --list.count.size;
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       } else {
-        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        unsigned index = static_cast<unsigned>(curr.entry - list.entries());
         if (list.count.size == 1) {
           if (list.entries())
             list.count.size = 0;
@@ -2218,10 +2218,10 @@ void BSTArray_ConditionalRemove_lambda_ce0e782e(HandleList &list, const Proximit
                                sizeof(unsigned));
           --list.count.size;
         }
-        it = HandleIterator(list, index);
+        curr = HandleIterator(list, index);
       }
     } else {
-      ++it.entry;
+      ++curr.entry;
     }
   }
 }
@@ -2246,15 +2246,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -2515,11 +2515,11 @@ struct SearchArray {
 };
 
 // Linear search of an array from a start index for the first entry whose key matches; -1 if none.
-int Find_lambda_ab4ca9c6(SearchArray* array, SearchKey* wanted, unsigned int start)
+int Find_lambda_ab4ca9c6(SearchArray* arArray, SearchKey* arValue, unsigned int aiStartIndex)
 {
     int found = -1;
-    for (unsigned int index = start; index < array->base.size && found == -1; ++index) {
-        if (array->entries()[index].key == wanted->key)
+    for (unsigned int index = aiStartIndex; index < arArray->base.size && found == -1; ++index) {
+        if (arArray->entries()[index].key == arValue->key)
             found = index;
     }
     return found;
@@ -3063,14 +3063,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ForEach_lambda_cbda6858(Visitor* visitor)
+uint32_t ElementArray::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ForEach_lambda_cbda6858(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->CombatTargetMap_lambda_cbda6858_operator_call(element);
+        result = functor->CombatTargetMap_lambda_cbda6858_operator_call(element);
         if (result != 1)
             break;
     }
@@ -3113,19 +3113,19 @@ static inline void CallArcs(Result const& r, void const* f) {
     if (r.ok) BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ForEach_lambda_cbda6858((char*)r.e->arcs + 8, f);
 }
 
-extern "C" void CombatTargetMap_ForEachTargetArc_lambda_cbda6858(CombatTargetMap* self, unsigned int id, void const* functor)
+extern "C" void CombatTargetMap_ForEachTargetArc_lambda_cbda6858(CombatTargetMap* self, unsigned int auiTargetID, void const* arFunctor)
 {
     WLock lr = { &self->Lock };
     lr.p->LockForRead();
     unsigned int crc;
-    BSCRC32::GenerateCRC(crc, id, 0);
+    BSCRC32::GenerateCRC(crc, auiTargetID, 0);
     ArcEntry* found = 0;
     ArcEntry* tbl = self->table;
     if (tbl) {
         ArcEntry* e = tbl + ((unsigned __int64)(self->count - 1) & (unsigned __int64)crc);
         if (e && e->next != found) {
             do {
-                if (e->key == id) { found = e; break; }
+                if (e->key == auiTargetID) { found = e; break; }
                 e = e->next;
                 if (!e) break;
                 if (e == self->mapEnd) break;
@@ -3133,7 +3133,7 @@ extern "C" void CombatTargetMap_ForEachTargetArc_lambda_cbda6858(CombatTargetMap
         }
     }
     Result r = { found, found != 0 };
-    CallArcs(r, functor);
+    CallArcs(r, arFunctor);
     if (lr.p) lr.p->UnlockRead();
 }
 }   // namespace ns_CombatTargetMap_ForEachTargetArc_lambda_cbda6858
@@ -3295,7 +3295,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_uint_CombatTargetReservation(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint_CombatTargetReservation(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3303,12 +3303,12 @@ void BSTScatterTableBase_KillTable_uint_CombatTargetReservation(PoolOwner* owner
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3336,11 +3336,11 @@ struct Arg1
 
 unsigned __int64 CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
 
-void CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult(void*, Arg1* apArg1)
+void CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult(void*, Arg1* arpCombatObject)
 {
 	unsigned __int64 combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
 	unsigned __int64 v0 = combatObjectSaveLoadManager;
-	apArg1->u0 = v0;
+	arpCombatObject->u0 = v0;
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult
 
@@ -3385,19 +3385,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(table, entries);
@@ -3406,7 +3406,7 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFuncto
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -3414,7 +3414,7 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFuncto
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3441,12 +3441,12 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFuncto
 void BSTScatterTableBase_Rehash_CombatTargetReservation(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_CombatTargetReservation(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableKernel
@@ -3592,11 +3592,11 @@ class SortedArray;
 extern int32_t FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(const SortedArray* entries, const uint32_t& entry);
 extern void BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint32_t& entry);
 
-int32_t SortedInsert_uint_ArrayQuickSortFunctor(SortedArray* entries, const uint32_t& entry)
+int32_t SortedInsert_uint_ArrayQuickSortFunctor(SortedArray* arArray, const uint32_t& arValue)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(arArray, arValue);
     if (index != -1)
-        BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_uint_ArrayQuickSortFunctor
@@ -3606,11 +3606,11 @@ namespace ns_SortedInsert_float_uint_FirstObjectSortingFunctor {
 int FindFirstGreaterEqualSorted_BSTTuple_float_uint_TupleUtils(void* object, void* value);
 void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(void* object, int index, void* value);
 
-int SortedInsert_float_uint_FirstObjectSortingFunctor(void* object, void* value)
+int SortedInsert_float_uint_FirstObjectSortingFunctor(void* arArray, void* arValue)
 {
-    int index = FindFirstGreaterEqualSorted_BSTTuple_float_uint_TupleUtils(object, value);
+    int index = FindFirstGreaterEqualSorted_BSTTuple_float_uint_TupleUtils(arArray, arValue);
     if (index != -1)
-        BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(object, index, value);
+        BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_float_uint_FirstObjectSortingFunctor
@@ -4241,11 +4241,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
     return this;
 }
@@ -4749,9 +4749,9 @@ public:
 };
 
 template <>
-FindTargetLocationFactory* FindTargetLocationFactory::AutoRegisterFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(const uint32_t& key)
+FindTargetLocationFactory* FindTargetLocationFactory::AutoRegisterFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(const uint32_t& aIdentifier)
 {
-    this->AutoRegisterFactory::AutoRegisterFactory(key);
+    this->AutoRegisterFactory::AutoRegisterFactory(aIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
@@ -4971,19 +4971,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyFindTargetLocation;
@@ -5008,14 +5008,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSTTupleFloatUintScrapArray* BSTTupleFloatUintScrapArray::BSScrapArray(uint32_t count)
+BSTTupleFloatUintScrapArray* BSTTupleFloatUintScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<float,uint>) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 8  /* sizeof(BSTTuple<float,uint>) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_unsigned_int_ctor
@@ -5065,14 +5065,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSTTupleFloatUintScrapBSTArray* BSTTupleFloatUintScrapBSTArray::BSTArray(uint32_t count)
+BSTTupleFloatUintScrapBSTArray* BSTTupleFloatUintScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<float,uint>) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(BSTTuple<float,uint>) */);
     return this;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_ctor
@@ -6745,12 +6745,12 @@ struct ListEntry
 };
 
 // Visitor: destroys and frees each list entry; always continues.
-uint32_t BSContainer_HashMapDeleter_operator_call_CombatTargetReservation(void* context, void* key, ListEntry* entry)
+uint32_t BSContainer_HashMapDeleter_operator_call_CombatTargetReservation(void* context, void* key, ListEntry* apItem)
 {
-    if (entry)
+    if (apItem)
     {
-        entry->~ListEntry();
-        GameHeapFree(entry);
+        apItem->~ListEntry();
+        GameHeapFree(apItem);
     }
     return 1;
 }
@@ -9443,7 +9443,7 @@ struct Elem2_8
 	unsigned __int64 u10;
 };
 
-unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, CombatTargetArc* apArg1)
+unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, CombatTargetArc* amValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -9451,9 +9451,9 @@ unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, 
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = apArg1->u0;
-	v1->u8 = apArg1->u8;
-	v1->u10 = apArg1->u10;
+	v1->u0 = amValue->u0;
+	v1->u8 = amValue->u8;
+	v1->u10 = amValue->u10;
 	}
 	return r0;
 }
@@ -9468,13 +9468,13 @@ struct CombatTargetArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t CombatTargetArcArrayScrap::Add(const CombatTargetArc& item)
+uint32_t CombatTargetArcArrayScrap::Add(const CombatTargetArc& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
     if (index != (uint32_t)-1) {
-        new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(item);
+        new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(aValue);
     }
     return index;
 }
@@ -9489,12 +9489,12 @@ struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t CombatTargetArcArray::Add(CombatTargetArc&& item)
+uint32_t CombatTargetArcArray::Add(CombatTargetArc&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(item);
+    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap
@@ -9514,13 +9514,13 @@ struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t CombatTargetArcArray::Add(const CombatTargetArc& item)
+uint32_t CombatTargetArcArray::Add(const CombatTargetArc& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
     if (index != (uint32_t)-1) {
-        new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(item);
+        new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(aValue);
     }
     return index;
 }
@@ -9562,9 +9562,9 @@ struct Handler {
 };
 
 // Calls a virtual function on the handler for every element of the container.
-void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Handler* handler, Container* container)
+void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
-    for (Element& element : container->elements)
+    for (Element& element : arStartNodeArray->elements)
         handler->process(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
@@ -9605,9 +9605,9 @@ struct Handler {
 };
 
 // Calls a virtual function on the handler for every element of the container.
-void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Handler* handler, Container* container)
+void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
-    for (Element& element : container->elements)
+    for (Element& element : arStartNodeArray->elements)
         handler->process(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
@@ -9697,13 +9697,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation
 
@@ -9765,12 +9765,12 @@ struct CombatTargetLocationAngle
 extern "C" float GetAngleDelta_BGSProcedureActivate(float a, float b);
 
 
-bool CombatTargetLocationAngle::CheckAngle(const CombatTargetLocationAngle& second) const
+bool CombatTargetLocationAngle::CheckAngle(const CombatTargetLocationAngle& arAngle) const
 {
-    float center = GetAngleDelta_BGSProcedureActivate(fAngle, second.fAngle);
+    float center = GetAngleDelta_BGSProcedureActivate(fAngle, arAngle.fAngle);
     float halfWidth = (center < 0.0f ? -center : center) * 2.0f;
     float edge = fWidth - halfWidth;
-    return edge > second.fWidth;
+    return edge > arAngle.fWidth;
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_CombatTargetMap
 
@@ -9796,10 +9796,10 @@ inline float Abs(float value)
 }
 
 // Compares the interpolated value against a scaled tolerance.  src: reasoned name
-bool CombatTargetLocationAngle::CheckAngle(float a, float b)
+bool CombatTargetLocationAngle::CheckAngle(float afAngle, float afAngleMult)
 {
-    float v = GetAngleDelta_BGSProcedureActivate(fAngle, a, b);
-    float t = b * fWidth * real_3f000000;
+    float v = GetAngleDelta_BGSProcedureActivate(fAngle, afAngle, afAngleMult);
+    float t = afAngleMult * fWidth * real_3f000000;
     return t > Abs(v);
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap
@@ -9819,10 +9819,10 @@ public:
     void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -9840,10 +9840,10 @@ struct CombatTargetLocationDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatTargetLocationDataArray::Clear(bool freeMemory)
+void CombatTargetLocationDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9866,10 +9866,10 @@ public:
     void BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -9887,10 +9887,10 @@ struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatTargetArcArray::Clear(bool freeMemory)
+void CombatTargetArcArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9913,10 +9913,10 @@ public:
     void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -10084,28 +10084,28 @@ struct Object4
 
 void* CombatPathingRequest_CopyTo(void*, void*);
 
-void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocation(Object* apArg1, Object2* apArg2)
+void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocation(Object* apArg1, Object2* apRequest)
 {
-    CombatPathingRequest_CopyTo(apArg1, apArg2);
-    apArg2->m168 = apArg1->m168;
-    apArg2->m170 = apArg1->m170;
-    apArg2->m178 = apArg1->m178;
-    apArg2->m180 = apArg1->m180;
-    apArg2->m184 = apArg1->m184;
-    (&apArg2->m188)[0] = apArg1->m188;
-    if ((void*)apArg2->m190 != apArg1->m190)
+    CombatPathingRequest_CopyTo(apArg1, apRequest);
+    apRequest->m168 = apArg1->m168;
+    apRequest->m170 = apArg1->m170;
+    apRequest->m178 = apArg1->m178;
+    apRequest->m180 = apArg1->m180;
+    apRequest->m184 = apArg1->m184;
+    (&apRequest->m188)[0] = apArg1->m188;
+    if ((void*)apRequest->m190 != apArg1->m190)
     {
         void* value4 = apArg1->m190;
-        Object4* value5 = apArg2->m190;
+        Object4* value5 = apRequest->m190;
         if (apArg1->m190 != 0)
         {
             void* value2 = apArg1->m190;
-            void* value3 = apArg2->m190;
+            void* value3 = apRequest->m190;
             _InterlockedIncrement((long*)&apArg1->m190->m_uiRefCount);
             value4 = value2;
             value5 = (Object4*)value3;
         }
-        apArg2->m190 = (Object4*)value4;
+        apRequest->m190 = (Object4*)value4;
         if (value5 != 0)
         {
             long count = _InterlockedDecrement((long*)&value5->m8);
@@ -10115,9 +10115,9 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocatio
             }
         }
     }
-    apArg2->m198 = apArg1->m198;
-    apArg2->m1a0 = apArg1->m1a0;
-    apArg2->m1a8 = apArg1->m1a8;
+    apRequest->m198 = apArg1->m198;
+    apRequest->m1a0 = apArg1->m1a0;
+    apRequest->m1a8 = apArg1->m1a8;
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocation
 
@@ -10459,12 +10459,12 @@ public:
 
 void* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation(void* arg0, void* arg1);
 
-void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateBuilder(void* arg1)
+void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateBuilder(void* arspSolution)
 {
     unsigned char bit = (this->flags >> 1) & 1;
     if (bit)
-        return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation(this, arg1);
-    return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation(this, arg1);
+        return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation(this, arspSolution);
+    return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation(this, arspSolution);
 }
 }   // namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation
 
@@ -10666,12 +10666,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation
 
@@ -10795,9 +10795,9 @@ struct Self {
     void* value;
 };
 
-void BSTScatterTableKernel_DestructEntry_CombatTargetReservation(Self* self)
+void BSTScatterTableKernel_DestructEntry_CombatTargetReservation(Self* apEntry)
 {
-    self->value = nullptr;
+    apEntry->value = nullptr;
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatTargetReservation
 
@@ -10932,17 +10932,17 @@ struct ScatterTable {
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_CombatTargetMap_2(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_CombatTargetMap_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
     Entry* result = NULL;
-    if (entries != NULL)
+    if (apTable != NULL)
     {
-        Entry* entry = &entries[hash & (capacity - 1)];
+        Entry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry != NULL && entry->next != NULL)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -10981,10 +10981,10 @@ struct HashTable
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_CombatTargetReservation(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_CombatTargetReservation(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -10994,7 +10994,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatTargetReservation(HashTable* table, con
         {
             do
             {
-                if (bucket->key == *key)
+                if (bucket->key == *aKey)
                 {
                     found = bucket;
                     break;
@@ -11006,7 +11006,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatTargetReservation(HashTable* table, con
 
     bool any = found != nullptr;
     if (any)
-        *out = found->value;
+        *aValue = found->value;
     return any;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatTargetReservation
@@ -11449,7 +11449,7 @@ struct FreeSlotCursor
 };
 
 // Returns the next free slot below the last one handed out, or null when none are left.
-HashSlot* FreeSlotCursor::BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(HashSlot* slots)
+HashSlot* FreeSlotCursor::BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(HashSlot* apTable)
 {
     HashSlot* slot = 0;
     if (freeCount)
@@ -11458,8 +11458,8 @@ HashSlot* FreeSlotCursor::BSTScatterTableKernel_GetNewEntry_CombatTargetReservat
         do
         {
             lastFree = (lastFree - 1) & mask;
-            if (!slots[lastFree].next)
-                slot = &slots[lastFree];
+            if (!apTable[lastFree].next)
+                slot = &apTable[lastFree];
         } while (!slot);
         --freeCount;
     }
@@ -11611,9 +11611,9 @@ struct Actor
 
 uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(Actor* object, uint32_t typeId);
 
-uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(Actor* object, uint32_t typeId)
+uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(Actor* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(object, typeId) == typeId && object != NULL)
+    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(object, auiType) == auiType && object != NULL)
         return &object->unknown110;
     return NULL;
 }
@@ -11629,9 +11629,9 @@ struct Actor
 
 uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 
-uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatTargetMap(Actor* object, uint32_t typeId)
+uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatTargetMap(Actor* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation() == typeId && object != NULL)
+    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation() == auiType && object != NULL)
         return &object->unknown0d8;
     return NULL;
 }
@@ -11649,9 +11649,9 @@ uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTarget
 
 // src: reasoned name (one instance of a typed-cast template). Returns the object's typed part when its type id
 // is the one asked for, else null.
-void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(TypedObjectb8* object, uint32_t typeId)
+void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(TypedObjectb8* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(object) == typeId && object) {
+    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(object) == auiType && object) {
         return object->typedPart;
     }
     return 0;
@@ -11668,9 +11668,9 @@ struct Actor
 
 uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(Actor* object);
 
-uint8_t* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(Actor* object, uint32_t typeId)
+uint8_t* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(Actor* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(object) == typeId && object != NULL)
+    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation(object) == auiType && object != NULL)
         return &object->unknown080;
     return NULL;
 }
@@ -11937,9 +11937,9 @@ struct Policy
 };
 
 // Returns the standard search policy part when asked for that type, otherwise NULL.
-void* Policy::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(uint32_t typeID)
+void* Policy::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(uint32_t auiType)
 {
-    if (GetTypeID() == typeID && this)
+    if (GetTypeID() == auiType && this)
     {
         return standard;
     }
@@ -11967,9 +11967,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap
 
@@ -11982,9 +11982,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap_2(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap_2
 
@@ -12009,10 +12009,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_CombatTargetMap(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_CombatTargetMap(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatTargetMap
 
@@ -12032,12 +12032,12 @@ struct BSTArrayInt {
     int* Items() { return static_cast<int*>(heap.data); }
 };
 
-bool BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint32_t index, const int* value)
+bool BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint32_t aiIndex, const int* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, index, sizeof(int));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
     if (inserted) {
-        new (&array->Items()[index]) int(*value);
+        new (&array->Items()[aiIndex]) int(*aValue);
     }
     return inserted;
 }
@@ -12070,14 +12070,14 @@ public:
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t index, const Element* value)
+bool BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, const Element* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     uint32_t capacity = array->capacity;
     Element* data = array->data;
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, index, sizeof(Element));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, aiIndex, sizeof(Element));
     if (inserted)
-        new (array->data + index) Element(*value);
+        new (array->data + aiIndex) Element(*aValue);
     return inserted;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert
@@ -12094,15 +12094,15 @@ struct Item24Array {
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
                    uint32_t index, uint32_t itemSize);
 
-bool BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t index, const CombatTargetArc* item)
+bool BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t aiIndex, const CombatTargetArc* amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index,
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
                                   sizeof(CombatTargetArc));
     if (inserted) {
-        CombatTargetArc* slot = &static_cast<CombatTargetArc*>(array->allocator.data)[index];
+        CombatTargetArc* slot = &static_cast<CombatTargetArc*>(array->allocator.data)[aiIndex];
         if (slot) {
-            *slot = *item;
+            *slot = *amValue;
         }
     }
     return inserted;
@@ -12120,12 +12120,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 4);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 4);
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -12162,12 +12162,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 24);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 24);
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -12204,12 +12204,12 @@ uint8_t CombatTargetLocationSearch_FindGoal(TunnelGoalPolicy*, const NavmeshCand
 void CombatNavmeshSearch_AddWaypoint(NavmeshSearch*, const SearchVisit&);
 void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(NavmeshSearch*);
 
-bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(NavmeshSearch* search, const SearchVisit& visit)
+bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(NavmeshSearch* search, const SearchVisit& apNode)
 {
     enum CandidateResult { Rejected = 0, Accepted = 1, Deferred = 2, UpdateSearch = 5 };
 
     TunnelGoalPolicy* tunnel = search->tunnel;
-    const NavmeshCandidate& candidate = visit.candidate;
+    const NavmeshCandidate& candidate = apNode.candidate;
     uint8_t result;
     if (tunnel)
         result = CombatTargetLocationSearch_FindGoal(tunnel, candidate, search->context);
@@ -12220,12 +12220,12 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_C
     const unsigned status = result;
     if (status == UpdateSearch)
     {
-        CombatNavmeshSearch_AddWaypoint(search, visit);
+        CombatNavmeshSearch_AddWaypoint(search, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(search);
     }
     else if (status == Deferred)
     {
-        search->deferredVisit = &visit;
+        search->deferredVisit = &apNode;
     }
     return status == Accepted;
 }
@@ -12296,17 +12296,17 @@ public:
 };
 
 template <class GoalPolicyType, class SearchPolicyType>
-bool CombatNavmeshSearchT<GoalPolicyType, SearchPolicyType>::IsGoalNode(const SearchNode* node)
+bool CombatNavmeshSearchT<GoalPolicyType, SearchPolicyType>::IsGoalNode(const SearchNode* apNode)
 {
-    uint32_t status = unknown1d0.Rate(node->unknown008);
+    uint32_t status = unknown1d0.Rate(apNode->unknown008);
     if (status == 5)
     {
-        CombatNavmeshSearch_AddWaypoint(node);
+        CombatNavmeshSearch_AddWaypoint(apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode();
     }
     else if (status == 2)
     {
-        unknown1c0 = node;
+        unknown1c0 = apNode;
     }
     return status == 1;
 }
@@ -12593,9 +12593,9 @@ struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void CombatTargetArcArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void CombatTargetArcArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 24  /* sizeof(CombatTargetArc) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(CombatTargetArc) */);
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_MoveItems
 
@@ -13479,13 +13479,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_CombatTargetReservation(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_CombatTargetReservation(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_CombatTargetReservation
 
@@ -13497,10 +13497,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_CombatTargetReservation(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_CombatTargetReservation(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CombatTargetReservation
 
@@ -13518,12 +13518,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_CombatTargetReservation(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_CombatTargetReservation(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatTargetReservation
 
@@ -13556,18 +13556,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation
 
@@ -13643,14 +13643,14 @@ struct CombatPathRequestState
     CombatPathingSearchPolicyStandard controller;
 };
 
-void CombatPathRequestState::SaveGame(BGSSaveFormBuffer* buffer)
+void CombatPathRequestState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     {
-        PathingStreamSaveGame stream(buffer);
+        PathingStreamSaveGame stream(apSaveGameBuffer);
         stream.Write(RequestPtr(request));
     }
-    CombatObjectT_Save_CombatObject(buffer, followData);
-    CombatPathingSearchPolicyStandard_SaveGame(&controller, buffer);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, followData);
+    CombatPathingSearchPolicyStandard_SaveGame(&controller, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation
 
@@ -13843,20 +13843,20 @@ struct CombatPath
     void CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(SaveBuffer* buffer);
 };
 
-void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(SaveBuffer* buffer)
+void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(SaveBuffer* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, buffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(reinterpret_cast<TargetLocationRequest*>(&requestState), buffer);
-    CombatPathDestinationActor_SaveGame(reinterpret_cast<PathDestination*>(&destinationState), buffer);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(reinterpret_cast<TargetLocationRequest*>(&requestState), apSaveGameBuffer);
+    CombatPathDestinationActor_SaveGame(reinterpret_cast<PathDestination*>(&destinationState), apSaveGameBuffer);
 
     if (status == 8)
     {
         PathSaveStream stream;
-        PathingStreamSaveGame_ctor(&stream, buffer);
-        SavedPathPtr saved = { 0 };
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &saved);
-        stream.dispatch[PathSaveStream::writeSavedPathSlot](&stream, &saved);
-        saved.Release();
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
+        SavedPathPtr sppath = { 0 };
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.dispatch[PathSaveStream::writeSavedPathSlot](&stream, &sppath);
+        sppath.Release();
         PathingStreamSaveGame_dtor(&stream);
     }
 }
@@ -13882,11 +13882,11 @@ void CombatPathingRequest_SaveGame();
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 void CombatPathingSearchPolicyStandard_SaveGame(void*, unsigned __int64);
 
-void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Object* apThis, unsigned __int64 auiArg1)
+void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
 	CombatPathingRequest_SaveGame();
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->u190);
-	CombatPathingSearchPolicyStandard_SaveGame(&apThis->k198, auiArg1);
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->u190);
+	CombatPathingSearchPolicyStandard_SaveGame(&apThis->k198, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation
 
@@ -14306,11 +14306,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 24);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize
 
@@ -14325,11 +14325,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 24);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize
 
@@ -14345,11 +14345,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize
 
@@ -14369,13 +14369,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(S
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -14385,7 +14385,7 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllo
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -14394,7 +14394,7 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllo
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -14417,11 +14417,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_CombatTargetReservation(map);
     }
@@ -14443,24 +14443,24 @@ struct CombatTargetLocationDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool CombatTargetLocationDataArray::SetSize(uint32_t newSize)
+bool CombatTargetLocationDataArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 32  /* sizeof(CombatTargetLocationData) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(CombatTargetLocationData) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 32  /* sizeof(CombatTargetLocationData) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(CombatTargetLocationData) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -14483,24 +14483,24 @@ struct CombatTargetArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool CombatTargetArcArrayScrap::SetSize(uint32_t newSize)
+bool CombatTargetArcArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, 24  /* sizeof(CombatTargetArc) */);
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 24  /* sizeof(CombatTargetArc) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(CombatTargetArc) */);
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(CombatTargetArc) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -14521,24 +14521,24 @@ struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool CombatTargetArcArray::SetSize(uint32_t newSize)
+bool CombatTargetArcArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 24  /* sizeof(CombatTargetArc) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(CombatTargetArc) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(CombatTargetArc) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(CombatTargetArc) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -14636,15 +14636,15 @@ void* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocatio
 void CombatPathingGoalPolicyFindTargetLocation_operator_assign(void* object, void* data);
 CombatPathingSearchPolicyStandard* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* target);
 
-bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, void* target)
+bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, void* apSearch)
 {
-    bool result = CombatPathingRequest_SetupSearch(owner, target);
+    bool result = CombatPathingRequest_SetupSearch(owner, apSearch);
     if (result)
     {
-        void* object = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation(target);
+        void* object = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation(apSearch);
         if (object)
             CombatPathingGoalPolicyFindTargetLocation_operator_assign(object, owner->unk168);
-        CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(target);
+        CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (destination)
             *destination = owner->unk198;
     }

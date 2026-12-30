@@ -56,14 +56,14 @@ bool QualifyTracks(const BSTArray<BSIMusicTrack*>& tracks, BSScrapArray<unsigned
                    bool excludeTrack, unsigned int excludedIndex);
 
 // src: PC_PDB_2019 0x140832600
-bool PickRandomTrack(unsigned int& selectedIndex, const BSTArray<BSIMusicTrack*>& tracks,
-                     bool excludeTrack, unsigned int excludedIndex)
+bool PickRandomTrack(unsigned int& aruiResultTrack, const BSTArray<BSIMusicTrack*>& arSourceTracksA,
+                     bool abExcludeIndex, unsigned int auiExcludedIndex)
 {
-    const unsigned int capacity = tracks.size;
+    const unsigned int capacity = arSourceTracksA.size;
     bool found = false;
-    BSScrapArray<unsigned int> qualifiedTracks(capacity);
-    if (QualifyTracks(tracks, qualifiedTracks, excludeTrack, excludedIndex)) {
-        selectedIndex = qualifiedTracks[BSRandom::UnsignedInt(qualifiedTracks.size)];
+    BSScrapArray<unsigned int> candidateIndexA(capacity);
+    if (QualifyTracks(arSourceTracksA, candidateIndexA, abExcludeIndex, auiExcludedIndex)) {
+        aruiResultTrack = candidateIndexA[BSRandom::UnsignedInt(candidateIndexA.size)];
         found = true;
     }
     return found;

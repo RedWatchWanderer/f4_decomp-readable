@@ -61,12 +61,12 @@ namespace ns_Scaleform_Render_Rect_long_ctor {
 struct Pair { int first; int second; };
 struct Result { int a0; int a4; int b0; int b4; };
 
-Result* Scaleform_Render_Rect_long_ctor(Result* out, Pair* a, Pair* b)
+Result* Scaleform_Render_Rect_long_ctor(Result* out, Pair* tl, Pair* br)
 {
-    int bSecond = b->second;
-    int bFirst = b->first;
-    int aFirst = a->first;
-    int aSecond = a->second;
+    int bSecond = br->second;
+    int bFirst = br->first;
+    int aFirst = tl->first;
+    int aSecond = tl->second;
     out->a0 = aFirst;
     out->a4 = aSecond;
     out->b0 = bFirst;
@@ -257,17 +257,17 @@ struct DICommand_Clear
     void Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* holder, ImageData* grid);
 };
 
-void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* holder, ImageData* grid)
+void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* context, ImageData* dest)
 {
-    Writer* writer = holder->source->GetProvider()->GetWriter();
-    Ctx ctx(writer, grid);
-    writer->Begin(&ctx);
+    Writer* writer = context->source->GetProvider()->GetWriter();
+    Ctx dstSwiz(writer, dest);
+    writer->Begin(&dstSwiz);
     uint32_t v = FillColor;
-    for (uint32_t row = 0; row < grid->dims->rows; ++row)
+    for (uint32_t row = 0; row < dest->dims->rows; ++row)
     {
-        ctx.writer->Row(&ctx, row);
-        for (uint32_t col = 0; col < grid->dims->cols; ++col)
-            ctx.writer->Cell(&ctx, col, v);
+        dstSwiz.writer->Row(&dstSwiz, row);
+        for (uint32_t col = 0; col < dest->dims->cols; ++col)
+            dstSwiz.writer->Cell(&dstSwiz, col, v);
     }
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW
@@ -1484,20 +1484,20 @@ struct StackObj20
 };
 
 
-void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1, DICommandContext* apArg2, void* apArg3)
+void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1, DICommandContext* context, void* dest)
 {
-    StackObj20 tmp;
+    StackObj20 mappedSwizzler;
     int tmp2;
-    Object3* result = (Object3*)(apArg2->m8->vf61(apArg2, apArg3));
+    Object3* result = (Object3*)(context->m8->vf61(context, dest));
     Object4* result2 = result->vf15();
-    tmp.m10 = apArg3;
-    tmp.m8 = 0;
-    tmp.m18 = 0;
-    tmp.m20 = 0;
-    tmp.m28 = 0;
-    tmp.m0 = (Object6*)result2;
-    result2->vf1(&tmp);
-    unsigned __int64 value11 = (unsigned __int64)apArg3;
+    mappedSwizzler.m10 = dest;
+    mappedSwizzler.m8 = 0;
+    mappedSwizzler.m18 = 0;
+    mappedSwizzler.m20 = 0;
+    mappedSwizzler.m28 = 0;
+    mappedSwizzler.m0 = (Object6*)result2;
+    result2->vf1(&mappedSwizzler);
+    unsigned __int64 value11 = (unsigned __int64)dest;
     int value12 = apArg1->SourceRect_y1;
     if (apArg1->SourceRect_y1 < apArg1->SourceRect_y2)
     {
@@ -1506,12 +1506,12 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
         int cur2;
         do
         {
-            tmp.m0->vf2(&tmp, cur);
+            mappedSwizzler.m0->vf2(&mappedSwizzler, cur);
             int value7 = apArg1->SourceRect_x1;
             cur2 = value7;
             while ((cur2) < apArg1->m18)
             {
-                tmp.m0->vf5(&tmp2, &tmp, cur2);
+                mappedSwizzler.m0->vf5(&tmp2, &mappedSwizzler, cur2);
                 apArg1->m20->vf3(tmp2);
                 cur2 = cur2 + 1;
             }
@@ -2991,27 +2991,27 @@ struct Holder
 
 // Builds the result through the request's provider and drives it with the context.
 // src: reasoned name
-void Holder::Init(ProviderRequest* pRequest, void* pArg)
+void Holder::Init(ProviderRequest* pRequest, void* dest)
 {
-    CallContext kContext;
-    kContext.m_pObject = pRequest->m_pProvider->CreateResult()->GetInner();
-    kContext.m_pUnk08 = NULL;
-    kContext.m_pArg = pArg;
-    kContext.m_uiUnk18 = 0;
-    kContext.m_pUnk20 = NULL;
-    kContext.m_pUnk28 = NULL;
+    CallContext imgSwiz;
+    imgSwiz.m_pObject = pRequest->m_pProvider->CreateResult()->GetInner();
+    imgSwiz.m_pUnk08 = NULL;
+    imgSwiz.m_pArg = dest;
+    imgSwiz.m_uiUnk18 = 0;
+    imgSwiz.m_pUnk20 = NULL;
+    imgSwiz.m_pUnk28 = NULL;
 
-    kContext.m_pObject->SetContext(&kContext);
-    kContext.m_pObject->SetMode(&kContext, m_uiValue14);
+    imgSwiz.m_pObject->SetContext(&imgSwiz);
+    imgSwiz.m_pObject->SetMode(&imgSwiz, m_uiValue14);
 
-    uint32_t uiFlags = m_uiValue18;
+    uint32_t c = m_uiValue18;
     if (!m_bFlag1C)
     {
         uint32_t uiOther;
-        kContext.m_pObject->Query(&uiOther, &kContext, m_uiValue10);
-        *(uint8_t*)((char*)&uiFlags + 3) = *(uint8_t*)((char*)&uiOther + 3);
+        imgSwiz.m_pObject->Query(&uiOther, &imgSwiz, m_uiValue10);
+        *(uint8_t*)((char*)&c + 3) = *(uint8_t*)((char*)&uiOther + 3);
     }
-    kContext.m_pObject->Apply(&kContext, m_uiValue10, uiFlags);
+    imgSwiz.m_pObject->Apply(&imgSwiz, m_uiValue10, c);
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixel32_ExecuteSW
 
@@ -3100,19 +3100,19 @@ struct DICommand_SetPixels {
 
 // Fills the rectangle [left,right) x [top,bottom) of the image row by row with colours from the source; the result
 // flag is cleared when the source runs out before the rectangle is full and set otherwise.
-void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, DICommandContext* holder, void* image)
+void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, DICommandContext* context, void* dest)
 {
-    PixelAccess access;
-    access.writer = holder->image->GetFormat()->GetWriter();
-    access.data = 0;
-    access.image = image;
-    access.pitch = 0;
-    access.row = 0;
-    access.extra = 0;
-    access.writer->Begin(&access);
+    PixelAccess imgSwiz;
+    imgSwiz.writer = context->image->GetFormat()->GetWriter();
+    imgSwiz.data = 0;
+    imgSwiz.image = dest;
+    imgSwiz.pitch = 0;
+    imgSwiz.row = 0;
+    imgSwiz.extra = 0;
+    imgSwiz.writer->Begin(&imgSwiz);
     uint32_t index = 0;
     for (int y = fill->DestRect_y1; y < fill->DestRect_y2; ++y) {
-        access.writer->SetRow(&access, y);
+        imgSwiz.writer->SetRow(&imgSwiz, y);
         for (int x = fill->DestRect_x1; x < fill->DestRect_x2; ++x) {
             if (index >= fill->Provider->GetCount()) {
                 if (fill->Result)
@@ -3120,7 +3120,7 @@ void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, D
                 return;
             }
             uint32_t color = fill->Provider->Next();
-            access.writer->SetPixel(&access, x, color);
+            imgSwiz.writer->SetPixel(&imgSwiz, x, color);
             ++index;
         }
     }
@@ -3441,19 +3441,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Point_long(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Point_long(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Point_long(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Point_long(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }

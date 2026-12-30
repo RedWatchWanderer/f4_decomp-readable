@@ -610,12 +610,12 @@ public:
 
 // Allocates and constructs a ExamineConfirmMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<ExamineConfirmMenu, &g_pExamineConfirmMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<ExamineConfirmMenu, &g_pExamineConfirmMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x100);  // sizeof(ExamineConfirmMenu)
     if (memory) {
-        return static_cast<ExamineConfirmMenu*>(memory)->ExamineConfirmMenu_ctor(message);
+        return static_cast<ExamineConfirmMenu*>(memory)->ExamineConfirmMenu_ctor(arMessage);
     }
     return 0;
 }

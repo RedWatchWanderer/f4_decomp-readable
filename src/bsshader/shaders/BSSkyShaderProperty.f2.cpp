@@ -47,8 +47,8 @@ struct BSSkyShaderProperty {
 };
 
 // src: Sky shader property vtable and shader property render-pass interface.
-RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *geometry,
-                                                      unsigned renderMode,
+RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *apGeom,
+                                                      unsigned auiRenderMode,
                                                       BSShaderAccumulator *) {
   RenderPassArray *result = 0;
   if (lastRenderPassState == 0x7fffffff) {
@@ -56,40 +56,40 @@ RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *geometry,
     BSRenderPass *pass;
     switch (skyObject) {
     case 1:
-      pass = renderPasses.Add(BSSkyShader_pInstance, this, geometry, 8);
+      pass = renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 8);
       pass->group = 23;
       break;
     case 3:
       if (blend > 0.0f) {
         useDefaultTexture = baseTexture == BSGraphics_gState_pDefaultTexEffectMap_m_pObject;
         if (!useDefaultTexture && blendTexture != BSGraphics_gState_pDefaultTexEffectMap_m_pObject)
-          pass = renderPasses.Add(BSSkyShader_pInstance, this, geometry, 6);
+          pass = renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 6);
         else
-          pass = renderPasses.Add(BSSkyShader_pInstance, this, geometry, 7);
+          pass = renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 7);
       } else {
-        pass = renderPasses.Add(BSSkyShader_pInstance, this, geometry, 5);
+        pass = renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 5);
       }
       pass->group = 19;
       break;
     case 5:
-      renderPasses.Add(BSSkyShader_pInstance, this, geometry, 3);
+      renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 3);
       break;
     case 7:
-      renderPasses.Add(BSSkyShader_pInstance, this, geometry, 2);
+      renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 2);
       break;
     default: {
       const bool usesSharedTechnique = skyObject == 2 || skyObject == 4;
       if (usesSharedTechnique) {
-        renderPasses.Add(BSSkyShader_pInstance, this, geometry, 1);
+        renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 1);
       } else {
-        renderPasses.Add(BSSkyShader_pInstance, this, geometry, 4);
+        renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 4);
       }
       break;
     }
     }
     lastRenderPassState = 1;
   }
-  if (renderMode < 13 || renderMode > 17)
+  if (auiRenderMode < 13 || auiRenderMode > 17)
     result = &renderPasses;
   return result;
 }

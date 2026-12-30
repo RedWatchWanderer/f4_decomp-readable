@@ -326,16 +326,16 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         if (screen && node) {
             UIUtils_SetScreenGeometry(screen);
             if (UIUtils_PickScreen(node, firstPerson, horizontal, vertical)) {
-                float x;
-                float y;
+                float newX;
+                float newY;
                 float left;
-                float top;
-                UIUtils_GetMouseScreenPos(&x, &y);
-                UIUtils_GetRefractionOffset(&left, &top);
-                Viewport view;
-                menu->pUIMovie->GetViewport(&view);
-                event->x = (left + x) * view.bufferWidth;
-                event->y = (top + y) * view.bufferHeight;
+                float refractOffsetY;
+                UIUtils_GetMouseScreenPos(&newX, &newY);
+                UIUtils_GetRefractionOffset(&left, &refractOffsetY);
+                Viewport viewport;
+                menu->pUIMovie->GetViewport(&viewport);
+                event->x = (left + newX) * viewport.bufferWidth;
+                event->y = (refractOffsetY + newY) * viewport.bufferHeight;
                 IMenu_ProcessMessage(menu, message);
             } else if (event->type == 3) {
                 event->x = 1.17549435e-38f;
@@ -547,12 +547,12 @@ public:
 
 // Allocates and constructs a PipboyMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<PipboyMenu, &g_pPipboyMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<PipboyMenu, &g_pPipboyMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x260);  // sizeof(PipboyMenu)
     if (memory) {
-        return static_cast<PipboyMenu*>(memory)->PipboyMenu_ctor(message);
+        return static_cast<PipboyMenu*>(memory)->PipboyMenu_ctor(arMessage);
     }
     return 0;
 }

@@ -92,10 +92,10 @@ void WildCard::MakeString(char * apDest, char const * apSrc, unsigned __int64 au
     char * a2 = (char *)apSrc;
     struct { char *v; } w_v1;
     char v2;
-    char home_20;
-    char s308 [256];
-    char s208 [256];
-    char s108 [256];
+    char drive;
+    char ext [256];
+    char dir [256];
+    char fname [256];
 
     if ((aFlags & 8) != 0) {
         v2 = *a2;
@@ -106,15 +106,15 @@ void WildCard::MakeString(char * apDest, char const * apSrc, unsigned __int64 au
         }
     }
     if ((aFlags & 6) != 0) {
-        _splitpath_s(a2,&home_20,3,s208,0x100,s108,0x100,s308,0x100);
+        _splitpath_s(a2,&drive,3,dir,0x100,fname,0x100,ext,0x100);
         if ((aFlags & 2) == 0) {
-            home_20 = '\0';
-            s208[0] = '\0';
+            drive = '\0';
+            dir[0] = '\0';
         }
         if ((aFlags & 4) == 0) {
-            s308[0] = '\0';
+            ext[0] = '\0';
         }
-        _makepath_s(apDest,auiBufferLength,&home_20,s208,s108,s308);
+        _makepath_s(apDest,auiBufferLength,&drive,dir,fname,ext);
     }
     else {
         strcpy_s(apDest,auiBufferLength,a2);
@@ -130,33 +130,33 @@ void WildCard::MakeString(char * apDest, char const * apSrc, unsigned __int64 au
 namespace ns_WildCard_RecMatch {
 enum PatternResult { NoMatch, Matched, Exhausted };
 
-PatternResult WildCard_RecMatch(const char* text, const char* pattern, unsigned flags)
+PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, unsigned aFlags)
 {
-    char token = *pattern++;
+    char token = *apPattern++;
     if (!token)
-        return *text ? NoMatch : Matched;
+        return *apString ? NoMatch : Matched;
     if (token == '?') {
-        return text ? WildCard_RecMatch(text + 1, pattern, flags) : NoMatch;
+        return apString ? WildCard_RecMatch(apString + 1, apPattern, aFlags) : NoMatch;
     }
     if (token == '*') {
-        if (!*pattern)
+        if (!*apPattern)
             return Matched;
-        while (*text) {
-            PatternResult result = WildCard_RecMatch(text, pattern, flags);
+        while (*apString) {
+            PatternResult result = WildCard_RecMatch(apString, apPattern, aFlags);
             if (result != NoMatch)
                 return result;
-            ++text;
+            ++apString;
         }
         return Exhausted;
     }
     if (token == '[') {
-        const char current = *text;
+        const char current = *apString;
         if (!current)
             return NoMatch;
-        const bool negate = *pattern == '^';
+        const bool negate = *apPattern == '^';
         if (negate)
-            ++pattern;
-        const char* end = pattern;
+            ++apPattern;
+        const char* end = apPattern;
         bool escaped = false;
         while (*end) {
             if (escaped)
@@ -171,34 +171,34 @@ PatternResult WildCard_RecMatch(const char* text, const char* pattern, unsigned 
             return NoMatch;
 
         char first = 0;
-        escaped = *pattern == '-';
-        while (pattern < end) {
-            if ((flags & 0x10) && !escaped && *pattern == '\\') {
+        escaped = *apPattern == '-';
+        while (apPattern < end) {
+            if ((aFlags & 0x10) && !escaped && *apPattern == '\\') {
                 escaped = true;
-            } else if (!escaped && *pattern == '-') {
-                first = pattern[-1];
+            } else if (!escaped && *apPattern == '-') {
+                first = apPattern[-1];
             } else {
-                if (pattern[1] != '-') {
+                if (apPattern[1] != '-') {
                     if (!first)
-                        first = *pattern;
-                    for (; first <= *pattern; ++first) {
+                        first = *apPattern;
+                    for (; first <= *apPattern; ++first) {
                         if (first == current) {
-                            return !negate ? WildCard_RecMatch(text + 1, end + 1, flags) : NoMatch;
+                            return !negate ? WildCard_RecMatch(apString + 1, end + 1, aFlags) : NoMatch;
                         }
                     }
                 }
                 escaped = false;
                 first = 0;
             }
-            ++pattern;
+            ++apPattern;
         }
-        return negate ? WildCard_RecMatch(text + 1, end + 1, flags) : NoMatch;
+        return negate ? WildCard_RecMatch(apString + 1, end + 1, aFlags) : NoMatch;
     }
-    if ((flags & 0x10) && token == '\\') {
-        token = *pattern++;
+    if ((aFlags & 0x10) && token == '\\') {
+        token = *apPattern++;
         if (!token)
             return NoMatch;
     }
-    return token == *text ? WildCard_RecMatch(text + 1, pattern, flags) : NoMatch;
+    return token == *apString ? WildCard_RecMatch(apString + 1, apPattern, aFlags) : NoMatch;
 }
 }   // namespace ns_WildCard_RecMatch

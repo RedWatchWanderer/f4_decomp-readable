@@ -14,10 +14,10 @@
 // @f4 0x141f95a70
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput(const Vector4* vector)
+__m128 hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput(const Vector4* r)
 {
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
+    const __m128 estimate = _mm_rsqrt_ps(r->value);
+    const __m128 squared = _mm_mul_ps(_mm_mul_ps(r->value, estimate), estimate);
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
@@ -34,9 +34,9 @@ hkQuad quadFabs(const hkQuad& q);
 }
 
 // src: PC_PDB_2019 0x141f95aa0
-hkQuad hkMath::quadFabs(const hkQuad& q)
+hkQuad hkMath::quadFabs(const hkQuad& v)
 {
-    __m128i i = _mm_castps_si128(q);
+    __m128i i = _mm_castps_si128(v);
     i = _mm_slli_epi32(i, 1);
     i = _mm_srli_epi32(i, 1);
     return _mm_castsi128_ps(i);
@@ -429,9 +429,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput(unsigned long long value)
+void hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput

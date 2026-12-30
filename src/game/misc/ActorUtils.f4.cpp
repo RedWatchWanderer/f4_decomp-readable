@@ -974,16 +974,16 @@ bool ActorUtils::SnapIntoInteraction(Actor& arActor, TESObjectREFR& arTarget)
     AIProcess* pProcess = arActor.pCurrentProcess;
     if (pProcess)
     {
-        NiPointer<TESObjectREFR> spOccupied(GetSmartPointer(pProcess->GetOccupiedFurniture()));
-        if (spOccupied && spOccupied == &arTarget)
+        NiPointer<TESObjectREFR> spoccupiedFurn(GetSmartPointer(pProcess->GetOccupiedFurniture()));
+        if (spoccupiedFurn && spoccupiedFurn == &arTarget)
             bSnapped = true;
         else if (arActor.Get3D() && arTarget.Get3D())
         {
             Actor* pTargetActor = arTarget.cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(&arTarget) : 0;
             if (pTargetActor && pTargetActor->GetAllowInteraction())
             {
-                BSTSmartPointer<RefrInteraction> spInteraction;
-                arActor.CreateAndAssignInteraction(*pTargetActor, spInteraction);
+                BSTSmartPointer<RefrInteraction> spinteraction;
+                arActor.CreateAndAssignInteraction(*pTargetActor, spinteraction);
                 bSnapped = arActor.SnapToInteraction();
             }
             else if (arTarget.IsFurniture() && arTarget.HasFreeMarker(true))

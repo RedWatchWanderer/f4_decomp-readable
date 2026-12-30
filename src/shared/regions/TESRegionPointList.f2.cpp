@@ -270,25 +270,25 @@ struct TESRegionPointList {
     TESRegionPoint* Find(TESRegionPoint* point, float tolerance);
 };
 
-TESRegionPoint* TESRegionPointList::Find(TESRegionPoint* point, float tolerance)
+TESRegionPoint* TESRegionPointList::Find(TESRegionPoint* apFind, float afMaxDelta)
 {
-    if (!point || iCount == 0)
+    if (!apFind || iCount == 0)
         return 0;
     for (TESRegionPointList* node = this; node; node = node->m_pkNext) {
-        if (node->m_item == point)
-            return point;
+        if (node->m_item == apFind)
+            return apFind;
     }
-    if (!(tolerance > 0.0f)) {
+    if (!(afMaxDelta > 0.0f)) {
         for (TESRegionPointList* node = this; node; node = node->m_pkNext) {
             TESRegionPoint* p = node->m_item;
-            if (p && point->Point_x == p->Point_x && point->Point_y == p->Point_y)
+            if (p && apFind->Point_x == p->Point_x && apFind->Point_y == p->Point_y)
                 return p;
         }
         return 0;
     }
     for (TESRegionPointList* node = this; node; node = node->m_pkNext) {
         TESRegionPoint* p = node->m_item;
-        if (!(fabsf(point->Point_x - p->Point_x) > tolerance) && !(fabsf(point->Point_y - p->Point_y) > tolerance))
+        if (!(fabsf(apFind->Point_x - p->Point_x) > afMaxDelta) && !(fabsf(apFind->Point_y - p->Point_y) > afMaxDelta))
             return p;
     }
     return 0;
@@ -668,17 +668,17 @@ extern const float real_7f7fffff;
 float TESRegionPoint_GetDistanceSquared(Point* from, Point* to);
 
 // Returns the listed point closest to target (other than target itself), or null.
-Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point* target)
+Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point* apTest)
 {
     Point* closest = 0;
     float closestDistance = real_7f7fffff;
-    if (!target)
+    if (!apTest)
         return 0;
     for (; node && node->m_item; node = node->m_pkNext)
     {
-        if (node->m_item != target)
+        if (node->m_item != apTest)
         {
-            float distance = TESRegionPoint_GetDistanceSquared(node->m_item, target);
+            float distance = TESRegionPoint_GetDistanceSquared(node->m_item, apTest);
             if (distance < closestDistance)
             {
                 closest = node->m_item;
@@ -702,7 +702,7 @@ float TESRegionPoint_GetDistance(void* first, void* second);
     float CalcDistanceToPoint(void* observer);
 };
 
-float TESRegionPointList::CalcDistanceToPoint(void* observer)
+float TESRegionPointList::CalcDistanceToPoint(void* apTest)
 {
     float best = real_7f7fffff;
     float two = real_40000000;
@@ -712,8 +712,8 @@ float TESRegionPointList::CalcDistanceToPoint(void* observer)
     {
         TESRegionPointList* next = current->unk08;
         if (next == 0) { next = this; wrapped = true; }
-        float da = TESRegionPoint_GetDistanceSquared(observer, current->unk00);
-        float db = TESRegionPoint_GetDistanceSquared(observer, next->unk00);
+        float da = TESRegionPoint_GetDistanceSquared(apTest, current->unk00);
+        float db = TESRegionPoint_GetDistanceSquared(apTest, next->unk00);
         float len = TESRegionPoint_GetDistance(current->unk00, next->unk00);
         float lensq = TESRegionPoint_GetDistanceSquared(current->unk00, next->unk00);
         float proj = (lensq - db + da) / (len * two);

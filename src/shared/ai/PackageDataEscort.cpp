@@ -48,11 +48,11 @@ struct PACK_ESCORT_DATA
 
 extern void* TESEscortPackageData_vftable[];
 
-TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackageData* apThis, PACK_ESCORT_DATA& apArg1)
+TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackageData* apThis, PACK_ESCORT_DATA& aEscData)
 {
 	apThis->u8 = 0;
 	apThis->pVtable = TESEscortPackageData_vftable;
-	apThis->u10 = apArg1.iFollowPackRadius;
+	apThis->u10 = aEscData.iFollowPackRadius;
 	return apThis;
 }
 }   // namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA
@@ -92,9 +92,9 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object3* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apArg2)
+void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
 {
-    Object3* result = (Object3*)(RTDynamicCast(apArg2, 0, TESPackageData_RTTI_Type_Descriptor, TESEscortPackageData_RTTI_Type_Descriptor, 0));
+    Object3* result = (Object3*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESEscortPackageData_RTTI_Type_Descriptor, 0));
     void* value9 = 0;
     if (result != 0)
     {
@@ -136,9 +136,9 @@ struct EscortComparison {
  void* m_vtbl; LocationDescriptor* m_pPackageTarget; int m_iValue;
  bool TESEscortPackageData_Compare(TESPackageData* compare);
 };
-bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* compare)
+bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* apCompare)
 {
-    EscortComparison* other = reinterpret_cast<EscortComparison*>(dynamic_cast<TESEscortPackageData*>(compare));
+    EscortComparison* other = reinterpret_cast<EscortComparison*>(dynamic_cast<TESEscortPackageData*>(apCompare));
     if (!other)
         return true;
     if (m_pPackageTarget)
@@ -278,12 +278,12 @@ struct TESEscortPackageData
     uint32_t unk14;
 };
 
-void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer* buffer)
+void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &data->iFollowPackRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->iFollowPackRadius, 4, 4);
 
     uint8_t hasExtra = 0;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &hasExtra, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasExtra, 1, 1);
     if (hasExtra)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -294,7 +294,7 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
             extra = PackageLocation_ctor(extra);
 
         data->extra = extra;
-        PackageLocation_LoadGame(extra, buffer);
+        PackageLocation_LoadGame(extra, apLoadGameBuffer);
     }
 }
 }   // namespace ns_TESEscortPackageData_LoadGame

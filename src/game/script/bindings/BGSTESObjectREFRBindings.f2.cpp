@@ -306,24 +306,24 @@ void atexit_atonexit(void (*function)()) throw();
 unsigned int* TESObjectREFR_GetHandle(TESObjectREFR* self, unsigned int* handle) throw();
 bool GameVM_QueuePostRenderCall(void* gameVM, const FunctorPointer& functor) throw();
 
-bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int stackId, TESObjectREFR* self, float x, float y, float z, float magnitude)
+bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int auiStackID, TESObjectREFR* self, float arg1, float arg2, float arg3, float arg4)
 {
     bool failed;
     failed = true;
     bool result = true;
     if (self->Get3D()) {
-        if (x == NiPoint3_ZERO.x && y == NiPoint3_ZERO.y && z == NiPoint3_ZERO.z) {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, &str_Cannot_apply_a_zero_length_force_vector, stackId, 2);
+        if (arg1 == NiPoint3_ZERO.x && arg2 == NiPoint3_ZERO.y && arg3 == NiPoint3_ZERO.z) {
+            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, &str_Cannot_apply_a_zero_length_force_vector, auiStackID, 2);
         } else {
-            float length = sqrtf(x*x + y*y + z*z);
+            float length = sqrtf(arg1*arg1 + arg2*arg2 + arg3*arg3);
             float nx;
             float ny;
             float nz;
             if (length > real_358637bd) {
                 float inverse = 1.0f / length;
-                nx = x * inverse;
-                ny = inverse * y;
-                nz = inverse * z;
+                nx = arg1 * inverse;
+                ny = inverse * arg2;
+                nz = inverse * arg3;
             } else {
                 ny = 0.0f;
                 nx = 0.0f;
@@ -338,13 +338,13 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
                 unsigned int handleStorage;
                 unsigned int* handle = TESObjectREFR_GetHandle(self, &handleStorage);
                 functor->refCount = 0;
-                (&functor->stackId)[0] = stackId;
+                (&functor->stackId)[0] = auiStackID;
                 functor->vtable = &GameScript_ApplyHavokImpulseFunctor_vftable;
                 functor->handle = *handle;
                 (&functor->x)[0] = nx;
                 functor->y = ny;
                 functor->z = nz;
-                (&functor->magnitude)[0] = magnitude;
+                (&functor->magnitude)[0] = arg4;
                 *&functor->vm = this;
                 if (this) {
                     _InterlockedIncrement(reinterpret_cast<long*>(&this->refCount));
@@ -361,7 +361,7 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.message = "Object has no 3D";
         BSFixedString_ctor(&message.name);
-        this->LogError(message, stackId, 2);
+        this->LogError(message, auiStackID, 2);
         BSFixedString_dtor(&message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -373,7 +373,7 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
         noneVar_uiValue = 0;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
-    this->ReturnVariable(stackId, &BSScript_Variable_QNoneValue_noneVar);
+    this->ReturnVariable(auiStackID, &BSScript_Variable_QNoneValue_noneVar);
     }
     return result;
 }
@@ -465,7 +465,7 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
     union {
         __m128 direction;
         CachedErrorMessage error;
-    } local;
+    } kheadingToTarget;
 
     TESObjectREFR* self = apSelf;
     unsigned int stackID = auiStackID;
@@ -478,13 +478,13 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
         __m128 delta = _mm_sub_ps(_mm_load_ps(arg1->location), _mm_load_ps(apSelf->location));
         float dx = delta.m128_f32[0];
         float dy = delta.m128_f32[1];
-        local.direction.m128_f32[0] = dx;
-        local.direction.m128_f32[1] = dy;
-        local.direction.m128_f32[2] = delta.m128_f32[2];
+        kheadingToTarget.direction.m128_f32[0] = dx;
+        kheadingToTarget.direction.m128_f32[1] = dy;
+        kheadingToTarget.direction.m128_f32[2] = delta.m128_f32[2];
         if (dx == zero && dy == zero)
             return zero;
 
-        float angle = NiPoint3_GetZAngleFromVector(&local.direction);
+        float angle = NiPoint3_GetZAngleFromVector(&kheadingToTarget.direction);
         float halfTurn = real_43340000;
         angle = angle - self->angleZ;
         angle = angle * RAD_TO_DEG_BGSTESObjectREFRBindings;
@@ -495,17 +495,17 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
         return angle;
     }
 
-    BSScript_ICachedErrorMessage_ctor(&local.error);
-    local.error.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    local.error.message = str_Cannot_get_the_heading_angle_to_a_None_o;
-    BSFixedString_ctor(&local.error.sCachedValue);
+    BSScript_ICachedErrorMessage_ctor(&kheadingToTarget.error);
+    kheadingToTarget.error.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+    kheadingToTarget.error.message = str_Cannot_get_the_heading_angle_to_a_None_o;
+    BSFixedString_ctor(&kheadingToTarget.error.sCachedValue);
 
     // PostCachedErrorToLogger lives at vtable slot 60.  // src: PDB 1.10.155
     ((void(__fastcall*)(IVirtualMachine*, const CachedErrorMessage*, unsigned int, int))vm->__vftable[60])(
-        vm, &local.error, stackID, 2);
+        vm, &kheadingToTarget.error, stackID, 2);
 
-    BSFixedString_dtor(&local.error.sCachedValue);
-    BSScript_ICachedErrorMessage_dtor(&local.error);
+    BSFixedString_dtor(&kheadingToTarget.error.sCachedValue);
+    BSScript_ICachedErrorMessage_dtor(&kheadingToTarget.error);
     return zero;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetHeadingAngle
@@ -605,14 +605,14 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float real_3f800000;
 
 // Papyrus native: returns the current value of an actor value as a fraction of its base value.
-float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* vm, unsigned int stackId, ObjectReferenceStandIn* reference, void* actorValue)
+float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* apVM, unsigned int auiStackID, ObjectReferenceStandIn* apSelf, void* arg1)
 {
     float result = 0.0f;
-    if (actorValue != 0) {
-        ActorValueOwner* owner = &reference->valueOwner;
-        float baseValue = owner->GetBaseValue(actorValue);
+    if (arg1 != 0) {
+        ActorValueOwner* owner = &apSelf->valueOwner;
+        float baseValue = owner->GetBaseValue(arg1);
         if (baseValue != 0.0f) {
-            result = owner->GetCurrentValue(actorValue) / baseValue;
+            result = owner->GetCurrentValue(arg1) / baseValue;
         } else {
             result = real_3f800000;
         }
@@ -622,7 +622,7 @@ float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* vm, unsi
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot GetValuePercentage with None ActorValue";
         BSFixedString_ctor(&errorMessage.name);
-        vm->LogError(&errorMessage, stackId, 2);
+        apVM->LogError(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }
@@ -1112,15 +1112,15 @@ struct GetWorkshopResourceObjectsLinkedRefChildVisitor
                        uint32_t* const& count) const;
 };
 
-bool GetWorkshopResourceObjectsLinkedRefChildVisitor::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const TESObjectREFR& ref, const ActorValueInfo& info,
-                                     uint32_t* const& count) const
+bool GetWorkshopResourceObjectsLinkedRefChildVisitor::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const TESObjectREFR& arItem, const ActorValueInfo& arInfo,
+                                     uint32_t* const& arFunctor) const
 {
-    const float base = ref.values.GetBaseActorValue(info);
+    const float base = arItem.values.GetBaseActorValue(arInfo);
     bool matches = base != 0.0f;
     if (matches) {
-        ++*count;
+        ++*arFunctor;
         if (uiOption) {
-            const float change = ref.values.GetActorValue(info) - base;
+            const float change = arItem.values.GetActorValue(arInfo) - base;
             matches = uiOption == 1 ? change != 0.0f : change == 0.0f;
         }
     }

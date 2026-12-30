@@ -366,16 +366,16 @@ struct MovementPathManagerAgentAvoidBox {
 };
 
 // src: RTTI (MovementPathManagerAgentAvoidBox, virtual function slot 2), reasoned name
-void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& ref, void* source) throw()
+void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& aspRequest, void* aspSolution) throw()
 {
     if (bUseActorAvoidBox_uValue_str) {
         BSWriteLocker locker(&lock);
         Reset();
-        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, source);
-        AvoidBoxShape* shape = ref.data->shape;
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, aspSolution);
+        AvoidBoxShape* shape = aspRequest.data->shape;
         radius = shape ? shape->GetRadius() : real_40000000;
-        active = (ref.data->flags & 0xc) != 8;
-        avoidObject = ref.data->avoidObject;
+        active = (aspRequest.data->flags & 0xc) != 8;
+        avoidObject = aspRequest.data->avoidObject;
     }
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_SetNewPath
@@ -417,15 +417,15 @@ uint32_t MovementPathManagerAgentAvoidBox_Update(void* p, void* arg2);
 void BSPathingLocation_operator_assign(void* dst, void* src);
 }
 
-void MovementPathManagerAgentAvoidBox_PathManagerUpdate(MovementPathManagerAgentAvoidBox* self, void* arUpdateData, MovementPathManagerAgentReturnData& out) {
-    out.eResult = 0;
+void MovementPathManagerAgentAvoidBox_PathManagerUpdate(MovementPathManagerAgentAvoidBox* self, void* arUpdateData, MovementPathManagerAgentReturnData& arReturnData) {
+    arReturnData.eResult = 0;
     if (bUseActorAvoidBox_uValue_str) {
         AutoWriteLock guard(&self->lock78);
         uint32_t st = MovementPathManagerAgentAvoidBox_Update(reinterpret_cast<uint8_t*>(self) - 0x18, arUpdateData);
-        out.eResult = st;
+        arReturnData.eResult = st;
         if (st == 4) {
-            BSPathingLocation_operator_assign(out.data08, self->data20);
-            out.fFailureRadius = fDefaultAvoidBoxAvoidNodeRadiusSC_uValue_str;
+            BSPathingLocation_operator_assign(arReturnData.data08, self->data20);
+            arReturnData.fFailureRadius = fDefaultAvoidBoxAvoidNodeRadiusSC_uValue_str;
         }
     }
 }
@@ -675,10 +675,10 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                     spLockData.pPtr, aspDoor, &ignoreCost, &commandMode)
                 && (!commandMode || spLockData.pPtr == nullptr)))
         {
-            BSTSmartPointer<BSPathingDoor> spDoorHit;
-            spDoorHit.pPtr = nullptr;
+            BSTSmartPointer<BSPathingDoor> spdoorHit;
+            spdoorHit.pPtr = nullptr;
             bool bActivate = !((bool(__fastcall*)(BSPathingDoor*, BSTSmartPointer<BSPathingDoor>*))aspDoor->pPtr->__vftable[16])(
-                                 aspDoor->pPtr, &spDoorHit);
+                                 aspDoor->pPtr, &spdoorHit);
             if (!bActivate && apPathFollowing != nullptr)
             {
                 IsTeleportDoorOnPath isDoorOnPath;
@@ -725,7 +725,7 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                     }
                 }
             }
-            BSPathingDoor* pHit = spDoorHit.pPtr;
+            BSPathingDoor* pHit = spdoorHit.pPtr;
             if (pHit != nullptr && _InterlockedDecrement(&pHit->uiRefCount) == 0)
                 ((void(__fastcall*)(BSPathingDoor*, int))pHit->__vftable[0])(pHit, 1);
         }
@@ -1401,17 +1401,17 @@ struct ScatterTable {
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
     Entry* result = NULL;
-    if (entries != NULL)
+    if (apTable != NULL)
     {
-        Entry* entry = &entries[hash & (capacity - 1)];
+        Entry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry != NULL && entry->next != NULL)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->key == aKey)
                 {
                     result = entry;
                     break;
@@ -1457,12 +1457,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint32_t& key, void*& value)
+bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
 {
-    Entry* entry = table->find(key);
+    Entry* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        value = entry->value;
+        aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLockData
@@ -1505,10 +1505,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint32_t& key)
+void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -1604,7 +1604,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14254d320
-bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
+bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -1616,10 +1616,10 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
         if (e != 0 && e->creator != 0) {
             created = e->creator->Create();
         }
-        outPtr.Assign(created);
-        outPtr.ptr->Read(stream);
+        aspRetObject.Assign(created);
+        aspRetObject.ptr->Read(stream);
     } else {
-        outPtr.Clear();
+        aspRetObject.Clear();
     }
     return true;
 }
@@ -1651,20 +1651,20 @@ struct MovementAvoidBoxResultSignal {
 
 // Copies the slot while its state word is free, returning whether it did.
 // src: reasoned name
-bool MovementAvoidBoxResultSignal::TryGet(Result* result)
+bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
 {
     bool taken = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;
 
     if (taken) {
-        result->id = id;
+        arRetValue->id = id;
 
         BSPathingDoor* object = this->object;
-        BSPathingDoor* previous = result->object;
+        BSPathingDoor* previous = arRetValue->object;
         if (object != previous) {
             if (object != NULL)
                 _InterlockedIncrement((long*)&object->refCount);
 
-            result->object = object;
+            arRetValue->object = object;
 
             if (previous != NULL && _InterlockedDecrement((long*)&previous->refCount) == 0)
                 previous->DeleteThis(1);

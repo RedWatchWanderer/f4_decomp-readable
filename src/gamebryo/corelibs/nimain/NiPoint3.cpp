@@ -267,10 +267,10 @@ struct Reader {
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_float(void* buffer)
+void Reader::NiStreamSaveBinary_float(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveBinary_float_NiPoint3
 

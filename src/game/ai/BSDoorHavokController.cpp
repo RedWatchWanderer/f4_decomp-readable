@@ -66,13 +66,13 @@ struct TESObjectREFR {
     uint8_t unk48;
 };
 
-extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* self)
+extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
 {
-    if (self == nullptr) {
+    if (apDoor == nullptr) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
+    void** vtbl = *reinterpret_cast<void***>(apDoor);
+    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(apDoor);
     if (r == nullptr) {
         return;
     }
@@ -439,7 +439,7 @@ namespace ns_BSDoorHavokController_ReleaseDoor {
 class TESObjectREFR;extern BSSimpleList<TESObjectREFR*>DoorsToReenable;
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;void BSSimpleList_TESObjectREFR_dtor(BSSimpleList<TESObjectREFR*>*);
 class BSDoorHavokController:public BSSimpleList<TESObjectREFR*>{public:static void ReleaseDoor(TESObjectREFR*);};
-void BSDoorHavokController::ReleaseDoor(TESObjectREFR*apSetting){if(apSetting){BSSimpleList<TESObjectREFR*>*next=DoorsToReenable.m_pkNext;if(next||DoorsToReenable.m_item){BSSimpleList<TESObjectREFR*>*current=&DoorsToReenable;BSSimpleList<TESObjectREFR*>*previous=current;while(current){if(current->m_item==apSetting)break;previous=current;current=current->m_pkNext;}if(current){if(current==&DoorsToReenable){if(next){DoorsToReenable.m_pkNext=next->m_pkNext;DoorsToReenable.m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESObjectREFR_dtor(next);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(next,false);}else DoorsToReenable.m_item=0;}else{previous->m_pkNext=current->m_pkNext;current->m_pkNext=0;BSSimpleList_TESObjectREFR_dtor(current);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(current,false);}}}
+void BSDoorHavokController::ReleaseDoor(TESObjectREFR*apDoor){if(apDoor){BSSimpleList<TESObjectREFR*>*next=DoorsToReenable.m_pkNext;if(next||DoorsToReenable.m_item){BSSimpleList<TESObjectREFR*>*current=&DoorsToReenable;BSSimpleList<TESObjectREFR*>*previous=current;while(current){if(current->m_item==apDoor)break;previous=current;current=current->m_pkNext;}if(current){if(current==&DoorsToReenable){if(next){DoorsToReenable.m_pkNext=next->m_pkNext;DoorsToReenable.m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESObjectREFR_dtor(next);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(next,false);}else DoorsToReenable.m_item=0;}else{previous->m_pkNext=current->m_pkNext;current->m_pkNext=0;BSSimpleList_TESObjectREFR_dtor(current);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(current,false);}}}
 }}
 }   // namespace ns_BSDoorHavokController_ReleaseDoor
 
@@ -466,10 +466,10 @@ namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDoorHavokController_lambda_dc15e7d0_operator_call(unsigned int* apValue, void** appObject)
+bool BSDoorHavokController_lambda_dc15e7d0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call
@@ -479,10 +479,10 @@ namespace ns_BSDoorHavokController_lambda_ad5662b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDoorHavokController_lambda_ad5662b7_operator_call(unsigned int* apValue, void** appObject)
+bool BSDoorHavokController_lambda_ad5662b7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSDoorHavokController_lambda_ad5662b7_operator_call
@@ -494,10 +494,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSDoorHavokController_lambda_92620c8a_operator_call(void* context, ManagedObject* const& object)
+bool BSDoorHavokController_lambda_92620c8a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -530,9 +530,9 @@ namespace ns_BSDoorHavokController_lambda_bda9dc37_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BSDoorHavokController_lambda_bda9dc37_operator_call(void*, void* entry)
+bool BSDoorHavokController_lambda_bda9dc37_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSDoorHavokController_lambda_bda9dc37_operator_call
@@ -542,9 +542,9 @@ namespace ns_BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl(void* apArg)
+bool BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl

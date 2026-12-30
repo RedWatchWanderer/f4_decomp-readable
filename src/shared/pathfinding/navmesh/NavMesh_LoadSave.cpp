@@ -60,22 +60,22 @@ struct NavMesh {
     uint8_t unk18[0x10];
 };
 
-extern "C" void NavMesh_SetDelete(NavMesh* self, bool flag)
+extern "C" void NavMesh_SetDelete(NavMesh* self, bool abDeleted)
 {
     uint32_t bit = (self->iFormFlags >> 5) & 1;
-    if (flag != (uint8_t)bit) {
+    if (abDeleted != (uint8_t)bit) {
         uint8_t sil = 1;
         void* file = TESForm_GetFile(self, 0);
-        if (flag != 0) {
+        if (abDeleted != 0) {
             if (file == nullptr || TESFile_GetMaster(static_cast<const uint8_t*>(file)) == 0) {
                 sil = 0;
             }
         }
-        TESForm_SetDelete(self, flag);
+        TESForm_SetDelete(self, abDeleted);
         void** vtbl = *reinterpret_cast<void***>(self);
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x29])(self, sil);
     }
-    if (flag != 0) {
+    if (abDeleted != 0) {
         void* p = BSNavmesh_QNavmeshInfo(&self->unk18[0x10]);
         NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(p);
         uint32_t v = self->iFormID;
@@ -146,16 +146,16 @@ extern "C" void TESForm_SetAltered(NavMesh* self, bool active);
 extern "C" Actor* NavMesh_GetParentCell(NavMesh* self);
 
 // Applies the active state to the owner's actor.  src: reasoned name
-void NavMesh_SetAltered(NavMesh* self, bool active)
+void NavMesh_SetAltered(NavMesh* self, bool abVal)
 {
-    TESForm_SetAltered(self, active);
+    TESForm_SetAltered(self, abVal);
 
     uint32_t flags = self->iFormFlags;
     uint8_t high = (uint8_t)(flags >> 14);
     if ((high & 1) != 0)
         return;
 
-    if (!active)
+    if (!abVal)
         return;
 
     if (NavMesh_GetParentCell(self) != NULL)
@@ -199,40 +199,40 @@ extern TESObjectCELL* NavMesh_GetParentCell(Context* context);
 extern uint32_t TESObjectCELL_GetGroupSubBlockKey(TESObjectCELL* info);
 extern uint32_t formEnumString_2_iFormString;
 
-void NavMesh_CreateGroupData(Context* context, FORM* result, FORM_GROUP* input)
+void NavMesh_CreateGroupData(Context* context, FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
 {
-    if (!result)
+    if (!apOutGroupFORM)
         return;
-    result->form = 0;
-    if (!input)
+    apOutGroupFORM->form = 0;
+    if (!apParentGroup)
         return;
 
     TESObjectCELL* first = NavMesh_GetParentCell(context);
     TESObjectCELL* second = NavMesh_GetParentCell(context);
-    uint32_t type = input->GroupData_iFormID;
+    uint32_t type = apParentGroup->GroupData_iFormID;
     uint32_t wanted = second->iFormID;
 
     switch (type)
     {
     case 3:
     case 5:
-        if (input->GroupData_flags == TESObjectCELL_GetGroupSubBlockKey(first))
+        if (apParentGroup->GroupData_flags == TESObjectCELL_GetGroupSubBlockKey(first))
         {
-            result->form = formEnumString_2_iFormString;
-            result->iFormID = 6;
-            result->iVersionControl = 0;
-            result->flags = wanted;
-            result->length = 0;
+            apOutGroupFORM->form = formEnumString_2_iFormString;
+            apOutGroupFORM->iFormID = 6;
+            apOutGroupFORM->iVersionControl = 0;
+            apOutGroupFORM->flags = wanted;
+            apOutGroupFORM->length = 0;
         }
         break;
     case 6:
-        if (input->GroupData_flags == wanted)
+        if (apParentGroup->GroupData_flags == wanted)
         {
-            result->form = formEnumString_2_iFormString;
-            result->iFormID = 9;
-            result->flags = NavMesh_GetParentCell(context)->iFormID;
-            result->iVersionControl = 0;
-            result->length = 0;
+            apOutGroupFORM->form = formEnumString_2_iFormString;
+            apOutGroupFORM->iFormID = 9;
+            apOutGroupFORM->flags = NavMesh_GetParentCell(context)->iFormID;
+            apOutGroupFORM->iVersionControl = 0;
+            apOutGroupFORM->length = 0;
         }
         break;
     }
@@ -262,18 +262,18 @@ struct NavMesh {
     uint32_t Triangles_iSize;
 };
 
-extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* buffer, uint32_t size)
+extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* apDest, uint32_t auiSize)
 {
-    char text[0x200];
+    char cellString[0x200];
     void* obj = NavMesh_GetParentCell(self);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, char*, uint32_t)>(vtbl[0x1a])(obj, text, 0x200);
+        reinterpret_cast<void(*)(void*, char*, uint32_t)>(vtbl[0x1a])(obj, cellString, 0x200);
     } else {
-        text[0] = 0;
+        cellString[0] = 0;
     }
-    return BSsprintf_char_uint64(buffer, size, str_NavMesh_08X_with_u_Triangles_in_Cell_s,
-                         self->iFormID, self->Triangles_iSize, text);
+    return BSsprintf_char_uint64(apDest, auiSize, str_NavMesh_08X_with_u_Triangles_in_Cell_s,
+                         self->iFormID, self->Triangles_iSize, cellString);
 }
 }   // namespace ns_NavMesh_GetFormDetailedString
 
@@ -309,12 +309,12 @@ struct NavMesh
     void*   pNavmeshInfo; // 0x210
 };
 
-void NavMesh::NavMesh_ForceSetFormID(uint32_t id)
+void NavMesh::NavMesh_ForceSetFormID(uint32_t aiID)
 {
-    TESForm_SetFormID(this, id, NULL);
-    if (id)
+    TESForm_SetFormID(this, aiID, NULL);
+    if (aiID)
     {
-        pNavmeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Create(id);
+        pNavmeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Create(aiID);
     }
 }
 }   // namespace ns_NavMesh_ForceSetFormID
@@ -337,19 +337,19 @@ struct Alloc {
     uint32_t unk14;
 };
 
-extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void* unused, Alloc* obj)
+extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void* unused, Alloc* apTrisA)
 {
-    if (obj != nullptr) {
-        if (obj->data != nullptr) {
-            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(obj));
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x10) = 0;
+    if (apTrisA != nullptr) {
+        if (apTrisA->data != nullptr) {
+            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(apTrisA));
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apTrisA) + 0x10) = 0;
         }
-        BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
-        BSTArrayHeapAllocator_dtor(obj);
+        BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apTrisA) + 0x10);
+        BSTArrayHeapAllocator_dtor(apTrisA);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apTrisA, false);
     }
     return 1;
 }
@@ -394,9 +394,9 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-int NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl(void* context, HeapArray* array)
+int NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl(void* context, HeapArray* apTrisA)
 {
-    delete array;
+    delete apTrisA;
     return 1;
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl
@@ -407,9 +407,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -421,9 +421,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMesh_LoadSave_lambda_5d3ea0cc_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool NavMesh_LoadSave_lambda_5d3ea0cc_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -436,10 +436,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NavMesh_LoadSave_lambda_9c339363_operator_call(void* context, ManagedObject* const& object)
+bool NavMesh_LoadSave_lambda_9c339363_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -473,9 +473,9 @@ namespace ns_NavMesh_LoadSave_lambda_256f71bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool NavMesh_LoadSave_lambda_256f71bc_operator_call(void*, void** handle)
+bool NavMesh_LoadSave_lambda_256f71bc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_256f71bc_operator_call
@@ -487,9 +487,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl(void* const& item)
+bool NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl
@@ -585,17 +585,17 @@ namespace ns_ArrayQuickSortRecursive_ushort {
 uint32_t ArrayPartitionRecursive_ushort(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_ushort(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_ushort(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_ushort(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_ushort(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivot != 0)
-                ArrayQuickSortRecursive_ushort(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+                ArrayQuickSortRecursive_ushort(arArray, arFunctor, aiLowIndex, pivot - 1);
+            if (pivot >= arArray->count - 1)
                 break;
-            low = pivot + 1;
-        } while (low < high);
+            aiLowIndex = pivot + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_ushort
@@ -767,7 +767,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -775,12 +775,12 @@ void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*rele
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -803,19 +803,19 @@ uint32_t ArrayPartitionRecursive_ushort(SortList* list, void* context, uint32_t 
 void ArrayQuickSortRecursive_ushort(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_ushort(SortList* list, void* context)
+void QuickSort_ushort(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_ushort(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_ushort(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_ushort(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_ushort(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_ushort(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_ushort(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -1093,10 +1093,10 @@ public:
     void BSTArray_unsigned_short_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_unsigned_short_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_unsigned_short_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1114,10 +1114,10 @@ struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NavMeshWarningDataArray::Clear(bool freeMemory)
+void NavMeshWarningDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1181,11 +1181,11 @@ struct BSNavmeshCoverEdge
     };
 };
 
-uint16_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QVertexIndex(uint32_t field) const
+uint16_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QVertexIndex(uint32_t auiDirection) const
 {
-    if (uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[field].mask)
+    if (uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[auiDirection].mask)
         return 0xffff;
-    return values[field];
+    return values[auiDirection];
 }
 }   // namespace ns_BSNavmeshCoverEdge_QVertexIndex
 

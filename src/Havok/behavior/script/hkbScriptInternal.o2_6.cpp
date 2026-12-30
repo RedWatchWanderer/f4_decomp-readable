@@ -239,11 +239,11 @@ extern uint8_t str_l;
 int hkbInternal_hksi_lua_getstack(void* object, int mode, lua_Debug* state);
 void hkbInternal_hksi_lua_getinfo(void* object, const void* tag, lua_Debug* state);
 
-void hkbInternal_hks_Debugger_HandleCallBackAction(Debugger* output, DebugInstance* source, uint32_t mode)
+void hkbInternal_hks_Debugger_HandleCallBackAction(Debugger* output, DebugInstance* instance, uint32_t action)
 {
-    void* payload = source->m_activeState;
+    void* payload = instance->m_activeState;
 
-    switch (mode)
+    switch (action)
     {
     case 0:
         output->state.parts.code = 0;
@@ -260,13 +260,13 @@ void hkbInternal_hks_Debugger_HandleCallBackAction(Debugger* output, DebugInstan
         break;
     case 3:
     {
-        lua_Debug local;
-        if (hkbInternal_hksi_lua_getstack(payload, 0, &local) != 0)
-            hkbInternal_hksi_lua_getinfo(payload, &str_l, &local);
-        uint32_t value = local.currentline;
+        lua_Debug record;
+        if (hkbInternal_hksi_lua_getstack(payload, 0, &record) != 0)
+            hkbInternal_hksi_lua_getinfo(payload, &str_l, &record);
+        uint32_t value = record.currentline;
         output->m_targetState = payload;
         output->state.all = 3;
-        source->m_debugStepLastLine = value;
+        instance->m_debugStepLastLine = value;
         break;
     }
     }
@@ -363,25 +363,25 @@ namespace hkbInternal
 
         void debug_hook_call(lua_State* s, int event, const hksInstruction* pc, int line);
 
-        void debug_checkLineAndCountImpl(lua_State* s, const HksClosure* cl, const hksInstruction* pc)
+        void debug_checkLineAndCountImpl(lua_State* s, const HksClosure* c, const hksInstruction* PC)
         {
             const hksInstruction* lastPc = s->m_debugHook.m_lastInstruction;
             if (s->m_debugHook.m_mask & HKS_MASK_LINE)
             {
-                const Method* method = cl->m_method;
+                const Method* method = c->m_method;
                 if (method->m_debug && method->m_debug->m_lineCount)
                 {
-                    if (pc < lastPc || !method->isSameLine(lastPc, pc))
-                        debug_hook_call(s, HKS_HOOK_LINE, pc, cl->m_method->getLine(pc));
+                    if (PC < lastPc || !method->isSameLine(lastPc, PC))
+                        debug_hook_call(s, HKS_HOOK_LINE, PC, c->m_method->getLine(PC));
                 }
             }
             ++s->m_debugHook.m_count;
             if ((s->m_debugHook.m_mask & HKS_MASK_COUNT) && s->m_debugHook.m_count >= s->m_debugHook.m_baseCount)
             {
-                debug_hook_call(s, HKS_HOOK_COUNT, pc, -1);
+                debug_hook_call(s, HKS_HOOK_COUNT, PC, -1);
                 s->m_debugHook.m_count = 0;
             }
-            s->m_debugHook.m_lastInstruction = pc;
+            s->m_debugHook.m_lastInstruction = PC;
         }
     }
 }
@@ -786,14 +786,14 @@ namespace hkbInternal
 
     namespace hks
     {
-        int applyToUpValues(lua_State* s, int funcIndex, int setNil)
+        int applyToUpValues(lua_State* s, int functionIndex, int setNil)
         {
             int valueIndex = (int)(s->m_apistack.top - s->m_apistack.base);
             HksObject* nameObj = s->m_apistack.top - 2;
             const char* name = nameObj < s->m_apistack.base ? 0 : hks_obj_tolstring(s, nameObj, 0);
             int n = 1;
             const char* upName;
-            while ((upName = hksi_lua_getupvalue(s, funcIndex, n)) != 0)
+            while ((upName = hksi_lua_getupvalue(s, functionIndex, n)) != 0)
             {
                 s->m_apistack.top -= 1;
                 if (strcmp(name, upName) == 0)
@@ -839,7 +839,7 @@ namespace hkbInternal
                         *top = *o;
                         s->m_apistack.top = top + 1;
                     }
-                    hksi_lua_setupvalue(s, funcIndex, n);
+                    hksi_lua_setupvalue(s, functionIndex, n);
                     return 1;
                 }
                 ++n;
@@ -1113,9 +1113,9 @@ struct netTransport
 
 extern unsigned char hkbInternal_hks_netTransport_vftable[];
 
-netTransport* hkbInternal_hks_netTransport_ctor(netTransport* apArg1, void* apArg2)
+netTransport* hkbInternal_hks_netTransport_ctor(netTransport* apArg1, void* parent)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = parent;
     apArg1->m0 = hkbInternal_hks_netTransport_vftable;
     apArg1->m10 = 0;
     apArg1->m18 = 0;
@@ -1562,15 +1562,15 @@ extern unsigned char hkbInternal_hks_netTransportTCPIP_vftable[];
 void hkbInternal_hks_netTransport_ctor(void*, void*, int, unsigned char);
 void hkbInternal_hks_netTransportTCPIP_StartNetworking(void*);
 
-void* hkbInternal_hks_netTransportTCPIP_ctor(netTransportTCPIP* apArg1, void* apArg2, int apArg3, bool apArg4)
+void* hkbInternal_hks_netTransportTCPIP_ctor(netTransportTCPIP* apArg1, void* parent, int port, bool deferNetworkStartup)
 {
-    hkbInternal_hks_netTransport_ctor(apArg1, apArg2, apArg3, apArg4);
-    apArg1->m38 = apArg3;
+    hkbInternal_hks_netTransport_ctor(apArg1, parent, port, deferNetworkStartup);
+    apArg1->m38 = port;
     apArg1->m0 = hkbInternal_hks_netTransportTCPIP_vftable;
     apArg1->m30 = -1;
     apArg1->m3c = 0;
     apArg1->m10 = 0;
-    if (apArg4 == 0)
+    if (deferNetworkStartup == 0)
     {
         hkbInternal_hks_netTransportTCPIP_StartNetworking(apArg1);
     }
@@ -1780,8 +1780,8 @@ extern "C" int (__stdcall* imp_ioctlsocket)(SOCKET s, long cmd, u_long* argp);
 
 int netTransportTCPIP::setNonBlocking()
 {
-    u_long mode = 1;
-    return imp_ioctlsocket(socket, 0x8004667e, &mode);
+    u_long iMode = 1;
+    return imp_ioctlsocket(socket, 0x8004667e, &iMode);
 }
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_setNonBlocking
 
@@ -1803,8 +1803,8 @@ struct netTransportTCPIP
 
 int netTransportTCPIP::setBlocking()
 {
-    u_long mode = 0;
-    return imp_ioctlsocket(socket, 0x8004667e, &mode);
+    u_long iMode = 0;
+    return imp_ioctlsocket(socket, 0x8004667e, &iMode);
 }
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_setBlocking
 
@@ -1820,13 +1820,13 @@ struct StackObj20
 extern "C" __declspec(dllimport) void __stdcall bind(void*, void*, int);
 extern "C" __declspec(dllimport) unsigned short __stdcall htons(int, unsigned short);
 
-void hkbInternal_bindImpl(void* apArg1, unsigned short apArg2, void* apArg3, void* apArg4)
+void hkbInternal_bindImpl(void* sock, unsigned short port, void* apArg3, void* apArg4)
 {
-    StackObj20 tmp;
-    tmp.m2 = htons(apArg2, apArg2);
-    tmp.m4 = 0;
-    tmp.m0 = 2;
-    bind(apArg1, &tmp, 2 + 0xe);
+    StackObj20 serverInf;
+    serverInf.m2 = htons(port, port);
+    serverInf.m4 = 0;
+    serverInf.m0 = 2;
+    bind(sock, &serverInf, 2 + 0xe);
 }
 }   // namespace ns_hkbInternal_bindImpl
 
@@ -1854,10 +1854,10 @@ int setBuffLenImpl(unsigned __int64 sock, int len) {
 namespace ns_hkbInternal_setNoLingerImpl {
 extern "C" int (__stdcall* imp_setsockopt)(SOCKET s, int level, int optname, const char* optval, int optlen);
 
-int hkbInternal_setNoLingerImpl(SOCKET s)
+int hkbInternal_setNoLingerImpl(SOCKET sock)
 {
-    int optionValue = 1;
-    return imp_setsockopt(s, 0xffff, 0x80, (const char*)&optionValue, 4);
+    int no_linger = 1;
+    return imp_setsockopt(sock, 0xffff, 0x80, (const char*)&no_linger, 4);
 }
 }   // namespace ns_hkbInternal_setNoLingerImpl
 
@@ -1979,11 +1979,11 @@ struct HksStateSettings {
 void hkbInternal_HksStateSettings_ctor(HksStateSettings* state);
 void hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(HksStateSettings* state, uint8_t flag);
 
-void hkbInternal_LuaPlus_LuaState_Create_hkbScriptInternal(bool flag)
+void hkbInternal_LuaPlus_LuaState_Create_hkbScriptInternal(bool initStandardLibrary)
 {
-    HksStateSettings state;
-    hkbInternal_HksStateSettings_ctor(&state);
-    hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(&state, flag);
+    HksStateSettings settings;
+    hkbInternal_HksStateSettings_ctor(&settings);
+    hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(&settings, initStandardLibrary);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaState_Create_hkbScriptInternal
 
@@ -2000,11 +2000,11 @@ struct HksStateSettings
 void* hkbInternal_hks_newstate(HksStateSettings*, unsigned char);
 void hkbInternal_luaL_openlibs(void*);
 
-void* hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(HksStateSettings* apArg1, bool apArg2)
+void* hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(HksStateSettings* settings, bool initStandardLibrary)
 {
-    apArg1->m_heapAssertionFrequency = 0xffffffff;
-    void* result = hkbInternal_hks_newstate(apArg1, apArg2);
-    if (apArg2 != 0)
+    settings->m_heapAssertionFrequency = 0xffffffff;
+    void* result = hkbInternal_hks_newstate(settings, initStandardLibrary);
+    if (initStandardLibrary != 0)
     {
         hkbInternal_luaL_openlibs(result);
     }
@@ -2496,12 +2496,12 @@ struct LuaState
     int Error(const char* errorString, ...);
 };
 
-int LuaState::Error(const char* errorString, ...)
+int LuaState::Error(const char* fmt, ...)
 {
     va_list args;
     hkbInternal_luaL_where(this, 0);
-    va_start(args, errorString);
-    hkbInternal_lua_pushvfstring(this, errorString, args);
+    va_start(args, fmt);
+    hkbInternal_lua_pushvfstring(this, fmt, args);
     va_end(args);
 
     HksObject obj = hkbInternal_hks_obj_newlstringhashed(this, str_empty_12, 1, 0x6b36abba);
@@ -2601,26 +2601,26 @@ void* hkbInternal_LuaPlus_LuaObject_dtor(void*);
 void* hkbInternal_LuaPlus_LuaObject_operator_index_char(void*, void*, const char*);
 void* hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal(void*, void*, int);
 
-void LuaObject::Remove(int apArg2)
+void LuaObject::Remove(int index)
 {
     StackObj20 tmp;
     unsigned char tmp2[40];
-    unsigned char tmp3[40];
-    unsigned char tmp4[40];
-    unsigned char tmp5[40];
+    unsigned char table_table[40];
+    unsigned char table_remove[40];
+    unsigned char table_remove_func[40];
     void* value = m0;
     tmp.m8 = 0xffffd8ee;
     tmp.m0 = value;
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(tmp2, &tmp);
-    hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp2, tmp3, "table");
+    hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp2, table_table, "table");
     hkbInternal_LuaPlus_LuaObject_dtor(tmp2);
-    hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp3, tmp4, "remove");
-    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(tmp5, tmp4);
+    hkbInternal_LuaPlus_LuaObject_operator_index_char(table_table, table_remove, "remove");
+    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(table_remove_func, table_remove);
     void* result6 = hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(tmp2, this);
-    hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal(tmp5, result6, apArg2);
-    hkbInternal_LuaPlus_LuaObject_dtor(tmp5);
-    hkbInternal_LuaPlus_LuaObject_dtor(tmp4);
-    hkbInternal_LuaPlus_LuaObject_dtor(tmp3);
+    hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal(table_remove_func, result6, index);
+    hkbInternal_LuaPlus_LuaObject_dtor(table_remove_func);
+    hkbInternal_LuaPlus_LuaObject_dtor(table_remove);
+    hkbInternal_LuaPlus_LuaObject_dtor(table_table);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_Remove
 
@@ -2650,22 +2650,22 @@ void LuaObject::Sort()
 {
     StackObj20 tmp;
     unsigned char tmp2[40];
-    unsigned char tmp3[40];
-    unsigned char tmp4[40];
-    unsigned char tmp5[40];
+    unsigned char table_table[40];
+    unsigned char table_sort[40];
+    unsigned char table_sort_func[40];
     void* value = m0;
     tmp.m8 = 0xffffd8ee;
     tmp.m0 = value;
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(tmp2, &tmp);
-    hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp2, tmp3, "table");
+    hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp2, table_table, "table");
     hkbInternal_LuaPlus_LuaObject_dtor(tmp2);
-    hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp3, tmp4, "sort");
-    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(tmp5, tmp4);
+    hkbInternal_LuaPlus_LuaObject_operator_index_char(table_table, table_sort, "sort");
+    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(table_sort_func, table_sort);
     void* result6 = hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(tmp2, this);
-    hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal(tmp5, result6);
-    hkbInternal_LuaPlus_LuaObject_dtor(tmp5);
-    hkbInternal_LuaPlus_LuaObject_dtor(tmp4);
-    hkbInternal_LuaPlus_LuaObject_dtor(tmp3);
+    hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal(table_sort_func, result6);
+    hkbInternal_LuaPlus_LuaObject_dtor(table_sort_func);
+    hkbInternal_LuaPlus_LuaObject_dtor(table_sort);
+    hkbInternal_LuaPlus_LuaObject_dtor(table_table);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_Sort
 
@@ -2708,12 +2708,12 @@ struct LuaObject
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(void*, void*, unsigned char);
 
-bool LuaObject::AssignBoolean(void* apArg2, bool apArg3)
+bool LuaObject::AssignBoolean(void* state, bool value)
 {
-    hkbInternal_LuaPlus_LuaObject_ChangeState(this, apArg2, apArg3);
+    hkbInternal_LuaPlus_LuaObject_ChangeState(this, state, value);
     m_object_t = 1;
-    m10 = (apArg3 != 0);
-    return (apArg3 != 0);
+    m10 = (value != 0);
+    return (value != 0);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AssignBoolean
 
@@ -2762,10 +2762,10 @@ struct LuaObject
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(void*, void*, void*);
 
-void LuaObject::AssignLightUserData(void* apArg2, void* apArg3)
+void LuaObject::AssignLightUserData(void* state, void* value)
 {
-    hkbInternal_LuaPlus_LuaObject_ChangeState(this, apArg2, apArg3);
-    m10 = apArg3;
+    hkbInternal_LuaPlus_LuaObject_ChangeState(this, state, value);
+    m10 = value;
     m8 = 2;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AssignLightUserData
@@ -2848,9 +2848,9 @@ struct LuaObject
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(LuaObject* object);
 
-void LuaObject::AssignNumber(float value, float extra)
+void LuaObject::AssignNumber(float state, float value)
 {
-    float saved = extra;
+    float saved = value;
     hkbInternal_LuaPlus_LuaObject_ChangeState(this);
     type = 3;
     this->value = saved;
@@ -3150,20 +3150,20 @@ void hkbInternal_LuaPlus_LuaObject_dtor(void* object);
 uint32_t LuaObject::GetTableCount()
 {
     uint32_t count = 0;
-    WorkArea work;
-    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(&work, this);
-    hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&work.first, unk00);
-    hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&work.second, unk00);
-    work.flag = 0;
-    hkbInternal_LuaPlus_LuaObject_AssignNil(&work.first, work.key);
-    hkbInternal_LuaPlus_LuaTableIterator_Next(&work);
-    while (work.flag != 0) {
+    WorkArea it;
+    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(&it, this);
+    hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&it.first, unk00);
+    hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&it.second, unk00);
+    it.flag = 0;
+    hkbInternal_LuaPlus_LuaObject_AssignNil(&it.first, it.key);
+    hkbInternal_LuaPlus_LuaTableIterator_Next(&it);
+    while (it.flag != 0) {
         ++count;
-        hkbInternal_LuaPlus_LuaTableIterator_Next(&work);
+        hkbInternal_LuaPlus_LuaTableIterator_Next(&it);
     }
-    hkbInternal_LuaPlus_LuaObject_dtor(&work.second);
-    hkbInternal_LuaPlus_LuaObject_dtor(&work.first);
-    hkbInternal_LuaPlus_LuaObject_dtor(&work);
+    hkbInternal_LuaPlus_LuaObject_dtor(&it.second);
+    hkbInternal_LuaPlus_LuaObject_dtor(&it.first);
+    hkbInternal_LuaPlus_LuaObject_dtor(&it);
     return count;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_GetTableCount
@@ -3200,7 +3200,7 @@ void hkbInternal_lua_createtable(Container* container, int a, int b);
 void hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(void* target, Range* range);
 void hkbInternal_LuaPlus_LuaObject_SetByType_char(Holder* holder, void* arg, void* arg2);
 
-void* hkbInternal_LuaPlus_LuaObject_CreateTable_char(Holder* holder, void* arg, void* arg2)
+void* hkbInternal_LuaPlus_LuaObject_CreateTable_char(Holder* holder, void* arg, void* key)
 {
     Container* container = holder->container;
     hkbInternal_lua_createtable(container, 0, 0);
@@ -3212,7 +3212,7 @@ void* hkbInternal_LuaPlus_LuaObject_CreateTable_char(Holder* holder, void* arg, 
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(arg, &range);
 
     holder->container->end -= 0x10;
-    hkbInternal_LuaPlus_LuaObject_SetByType_char(holder, arg2, arg);
+    hkbInternal_LuaPlus_LuaObject_SetByType_char(holder, key, arg);
     return arg;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_CreateTable_char
@@ -3251,7 +3251,7 @@ void hkbInternal_lua_createtable(Container*,int,int);
 void hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(void*,Range*);
 void hkbInternal_LuaPlus_LuaObject_SetByType_int(Holder* holder, uint32_t count, void* dest);
 
-void* hkbInternal_LuaPlus_LuaObject_CreateTable_int(Holder* holder, void* dest, uint32_t count)
+void* hkbInternal_LuaPlus_LuaObject_CreateTable_int(Holder* holder, void* dest, uint32_t index)
 {
     LocalContainer* container = holder->container;
     hkbInternal_lua_createtable((Container*)container, 0, 0);
@@ -3263,7 +3263,7 @@ void* hkbInternal_LuaPlus_LuaObject_CreateTable_int(Holder* holder, void* dest, 
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(dest, (Range*)&snapshot);
 
     holder->container->end -= 0x10;
-    hkbInternal_LuaPlus_LuaObject_SetByType_int(holder, count, dest);
+    hkbInternal_LuaPlus_LuaObject_SetByType_int(holder, index, dest);
     return dest;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_CreateTable_int
@@ -3302,7 +3302,7 @@ void hkbInternal_lua_createtable(Container*,int,int);
 void hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(void*,Range*);
 void hkbInternal_LuaPlus_LuaObject_SetByType_hkbScriptInternal(Holder* holder, void* arg, void* arg2);
 
-void* hkbInternal_LuaPlus_LuaObject_CreateTable_hkbScriptInternal(Holder* holder, void* arg, void* arg2)
+void* hkbInternal_LuaPlus_LuaObject_CreateTable_hkbScriptInternal(Holder* holder, void* arg, void* key)
 {
     LocalContainer* container = holder->container;
     hkbInternal_lua_createtable((Container*)container, 0, 0);
@@ -3314,7 +3314,7 @@ void* hkbInternal_LuaPlus_LuaObject_CreateTable_hkbScriptInternal(Holder* holder
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(arg, (Range*)&range);
 
     holder->container->end -= 0x10;
-    hkbInternal_LuaPlus_LuaObject_SetByType_hkbScriptInternal(holder, arg2, arg);
+    hkbInternal_LuaPlus_LuaObject_SetByType_hkbScriptInternal(holder, key, arg);
     return arg;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_CreateTable_hkbScriptInternal
@@ -3354,8 +3354,8 @@ void hkbInternal_hksi_lua_insert(lua_State* builder, int count);
 void hkbInternal_hks_pushnamedcclosure(lua_State* builder, void* payload, int count, const char* name, int flags);
 void hkbInternal_hksi_lua_setfield(lua_State* builder, int code, void* scope);
 
-void LuaObject::RegisterHelper(void* scope, void* payload, int count,
-                   const void* prefixData, uint32_t prefixLength, const void* suffixData, uint32_t suffixLength)
+void LuaObject::RegisterHelper(void* funcName, void* function, int nupvalues,
+                   const void* callee, uint32_t sizeofCallee, const void* func, uint32_t sizeofFunc)
 {
     lua_State* builder = this->builder;
     HksObject* slot = builder->m_apistack_top;
@@ -3364,24 +3364,24 @@ void LuaObject::RegisterHelper(void* scope, void* payload, int count,
     slot->v = unk10;
     builder->m_apistack_top = slot + 1;
 
-    if (suffixLength != 0)
+    if (sizeofFunc != 0)
     {
-        uint8_t* buffer = hkbInternal_lua_newuserdata(builder, prefixLength + suffixLength);
+        uint8_t* buffer = hkbInternal_lua_newuserdata(builder, sizeofCallee + sizeofFunc);
         uint32_t copied = 0;
-        if (prefixLength != 0)
+        if (sizeofCallee != 0)
         {
-            memcpy(buffer, prefixData, prefixLength);
-            copied = prefixLength;
+            memcpy(buffer, callee, sizeofCallee);
+            copied = sizeofCallee;
         }
-        memcpy(buffer + copied, suffixData, suffixLength);
-        ++count;
+        memcpy(buffer + copied, func, sizeofFunc);
+        ++nupvalues;
     }
 
-    if (count > 0)
-        hkbInternal_hksi_lua_insert(builder, -count);
+    if (nupvalues > 0)
+        hkbInternal_hksi_lua_insert(builder, -nupvalues);
 
-    hkbInternal_hks_pushnamedcclosure(builder, payload, count, "function", 0);
-    hkbInternal_hksi_lua_setfield(builder, -2, scope);
+    hkbInternal_hks_pushnamedcclosure(builder, function, nupvalues, "function", 0);
+    hkbInternal_hksi_lua_setfield(builder, -2, funcName);
     builder->m_apistack_top -= 1;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_RegisterHelper
@@ -3473,11 +3473,11 @@ namespace hkbInternal
 	HksFile* hksf_fopen(const char* filename, const char* mode, HksReallocFunc frealloc, void* allocatorUD);
 
 	// src: PC_PDB_2019 0x141a16c30
-	HksFile* hksf_fopen(const char* filename, const char* mode, HksReallocFunc frealloc, void* allocatorUD)
+	HksFile* hksf_fopen(const char* filename, const char* mode, HksReallocFunc allocator, void* allocatorUD)
 	{
 		FILE* fp = _fsopen(filename, mode, _SH_DENYNO);
 		if (fp) {
-			HksFile* file = hkbInternal_allocateFile(frealloc, allocatorUD);
+			HksFile* file = hkbInternal_allocateFile(allocator, allocatorUD);
 			file->m_file = fp;
 			return file;
 		}
@@ -3571,10 +3571,10 @@ typedef void* (__cdecl* FileCallback)(void*, void*, uint64_t, uint64_t);
 
 hkbInternal::HksFile* hkbInternal_allocateFile(FileCallback callback, void* context);
 
-hkbInternal::HksFile* hkbInternal_hksf_popen(char const* command, char const* mode, FileCallback callback, void* context)
+hkbInternal::HksFile* hkbInternal_hksf_popen(char const* prog, char const* mode, FileCallback allocator, void* allocatorUD)
 {
-    hkbInternal::HksFile* file = hkbInternal_allocateFile(callback, context);
-    file->unknown000 = _popen(command, mode);
+    hkbInternal::HksFile* file = hkbInternal_allocateFile(allocator, allocatorUD);
+    file->unknown000 = _popen(prog, mode);
     return file;
 }
 }   // namespace ns_hkbInternal_hksf_popen
@@ -3831,10 +3831,10 @@ struct HksFile
     FILE* file;
 };
 
-int hkbInternal_hksf_fclose(HksFile* object, bool closeFile)
+int hkbInternal_hksf_fclose(HksFile* object, bool closeUnderlyingFile)
 {
     int result = 0;
-    if (closeFile)
+    if (closeUnderlyingFile)
         result = fclose(object->file);
     hkbInternal_deleteFile(object);
     return result;
@@ -3864,12 +3864,12 @@ namespace ns_hkbInternal_hksf_fileLength {
 extern "C" __declspec(dllimport) long ftell(void* stream);
 extern "C" __declspec(dllimport) int fseek(void* stream, long offset, int origin);
 
-int64_t hkbInternal_hksf_fileLength(void** handle)
+int64_t hkbInternal_hksf_fileLength(void** file)
 {
-    int64_t position = ftell(*handle);
-    fseek(*handle, 0, 2);
-    int64_t size = ftell(*handle);
-    fseek(*handle, static_cast<long>(position), 0);
+    int64_t position = ftell(*file);
+    fseek(*file, 0, 2);
+    int64_t size = ftell(*file);
+    fseek(*file, static_cast<long>(position), 0);
     return size;
 }
 }   // namespace ns_hkbInternal_hksf_fileLength
@@ -3970,9 +3970,9 @@ namespace hkbInternal
 
 void hksf_debugvprintf(char const* format, char* args)
 {
-    char buffer[1000];
-    _vsnprintf_s(buffer, 1000, (size_t)-1, format, (va_list)args);
-    OutputDebugStringA(buffer);
+    char buf[1000];
+    _vsnprintf_s(buf, 1000, (size_t)-1, format, (va_list)args);
+    OutputDebugStringA(buf);
 }
 
 }
@@ -4121,11 +4121,11 @@ namespace hkbInternal
         };
 
         // src: PC_PDB_2019 0x141a17160
-        void LuaStateOutFile::Print(char const* pfmt, ...)
+        void LuaStateOutFile::Print(char const* str, ...)
         {
             va_list args;
-            va_start(args, pfmt);
-            hksf_fprintf(m_pFile, pfmt, args);
+            va_start(args, str);
+            hksf_fprintf(m_pFile, str, args);
             va_end(args);
         }
     }
@@ -4190,46 +4190,46 @@ public:
 };
 
 // Writes a string in double quotes, escaping quotes, backslashes, control characters and unprintable bytes.
-void hkbInternal_LuaPlus_luaI_addquotedbinary(LuaStateOutFile* writer, const char* text, size_t length)
+void hkbInternal_LuaPlus_luaI_addquotedbinary(LuaStateOutFile* file, const char* s, size_t l)
 {
-    writer->Printf("%c", '"');
-    for (; length--; ++text) {
-        switch (*text) {
+    file->Printf("%c", '"');
+    for (; l--; ++s) {
+        switch (*s) {
         case '"':
         case '\\':
-            writer->Printf("\\%c", *text);
+            file->Printf("\\%c", *s);
             break;
         case '\a':
-            writer->Printf("\\a");
+            file->Printf("\\a");
             break;
         case '\b':
-            writer->Printf("\\b");
+            file->Printf("\\b");
             break;
         case '\f':
-            writer->Printf("\\f");
+            file->Printf("\\f");
             break;
         case '\n':
-            writer->Printf("\\n");
+            file->Printf("\\n");
             break;
         case '\r':
-            writer->Printf("\\r");
+            file->Printf("\\r");
             break;
         case '\t':
-            writer->Printf("\\t");
+            file->Printf("\\t");
             break;
         case '\v':
-            writer->Printf("\\v");
+            file->Printf("\\v");
             break;
         default:
-            if (isprint(static_cast<unsigned char>(*text))) {
-                writer->Printf("%c", *text);
+            if (isprint(static_cast<unsigned char>(*s))) {
+                file->Printf("%c", *s);
             } else {
-                writer->Printf("\\x%02x", static_cast<unsigned char>(*text));
+                file->Printf("\\x%02x", static_cast<unsigned char>(*s));
             }
             break;
         }
     }
-    writer->Printf("%c", '"');
+    file->Printf("%c", '"');
 }
 }   // namespace ns_hkbInternal_LuaPlus_luaI_addquotedbinary
 
@@ -4369,17 +4369,17 @@ struct AllocatedBlock
     void* source;
 };
 
-void* hkbInternal_allocateFile(void* allocator, void* source)
+void* hkbInternal_allocateFile(void* allocator, void* allocatorUD)
 {
     Allocator chosen = allocator ? (Allocator)allocator : &hkbInternal::hks_defaultAllocator;
     AllocatedBlock* block;
     if (chosen)
     {
-        block = (AllocatedBlock*)chosen(source, nullptr, 0, 0x18);
+        block = (AllocatedBlock*)chosen(allocatorUD, nullptr, 0, 0x18);
         if (block)
         {
             block->allocator = chosen;
-            block->source = source;
+            block->source = allocatorUD;
         }
     }
     else
@@ -4392,15 +4392,15 @@ void* hkbInternal_allocateFile(void* allocator, void* source)
 
 // @f4 0x141a17680
 namespace ns_hkbInternal_deleteFile {
-void hkbInternal_deleteFile(void* object)
+void hkbInternal_deleteFile(void* file)
 {
     struct Caller {
         uint8_t unknown000[8];
         void (*unknown008)(void*, void*, uint32_t, uint32_t);
         void* unknown010;
     };
-    Caller* caller = static_cast<Caller*>(object);
-    caller->unknown008(caller->unknown010, object, 0x18, 0);
+    Caller* caller = static_cast<Caller*>(file);
+    caller->unknown008(caller->unknown010, file, 0x18, 0);
 }
 }   // namespace ns_hkbInternal_deleteFile
 
@@ -4425,15 +4425,15 @@ public:
 
 using namespace hkbInternal::hks::dlmalloc;
 
-void* hkbInternal_hks_dlmalloc_hks_mmap(malloc_state* object, uint64_t size)
+void* hkbInternal_hks_dlmalloc_hks_mmap(malloc_state* s, uint64_t nsize)
 {
-    if (object->unknown3b8(object) >= size)
+    if (s->unknown3b8(s) >= nsize)
     {
-        void* context = object->unknown398;
-        void* result = object->unknown390(context, 0, 0, size);
+        void* context = s->unknown398;
+        void* result = s->unknown390(context, 0, 0, nsize);
         if (result)
         {
-            object->unknown3b0 += size;
+            s->unknown3b0 += nsize;
             return result;
         }
     }
@@ -4456,11 +4456,11 @@ struct malloc_state {
 
 typedef uint64_t (*Callback)(uint64_t, void*, uint64_t, uint64_t);
 
-int hkbInternal_hks_dlmalloc_hks_unmap(malloc_state* state, void* arg, uint64_t amount)
+int hkbInternal_hks_dlmalloc_hks_unmap(malloc_state* s, void* data, uint64_t size)
 {
-    Callback callback = (Callback)state->unk390;
-    callback(state->unk398, arg, amount, 0);
-    state->unk3b0 -= amount;
+    Callback callback = (Callback)s->unk390;
+    callback(s->unk398, data, size, 0);
+    s->unk3b0 -= size;
     return 0;
 }
 }   // namespace ns_hkbInternal_hks_dlmalloc_hks_unmap
@@ -5143,10 +5143,10 @@ struct malloc_state
 
 int hkbInternal_hks_dlmalloc_hks_unmap(malloc_state* owner, void* data, uint64_t size);
 
-uint64_t hkbInternal_hks_dlmalloc_hks_destroy_mspace(malloc_state* owner)
+uint64_t hkbInternal_hks_dlmalloc_hks_destroy_mspace(malloc_state* msp)
 {
     uint64_t total = 0;
-    malloc_segment* entry = &owner->seg;
+    malloc_segment* entry = &msp->seg;
     while (entry != 0)
     {
         uint32_t flags = entry->sflags;
@@ -5155,7 +5155,7 @@ uint64_t hkbInternal_hks_dlmalloc_hks_destroy_mspace(malloc_state* owner)
         entry = entry->next;
         if ((flags & 1) != 0 && (flags & 8) == 0)
         {
-            if (hkbInternal_hks_dlmalloc_hks_unmap(owner, data, size) == 0)
+            if (hkbInternal_hks_dlmalloc_hks_unmap(msp, data, size) == 0)
                 total += size;
         }
     }

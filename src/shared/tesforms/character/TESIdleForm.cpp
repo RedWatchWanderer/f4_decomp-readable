@@ -408,16 +408,16 @@ void            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(NiFormA
 NiFormArray* TESIdleForm_CreateChildArray(TESIdleForm* form);
 void            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(NiFormArray* list, uint32_t count);
 
-TESIdleForm* TESIdleForm::CreateDuplicateForm(bool deep, RemapMap* map)
+TESIdleForm* TESIdleForm::CreateDuplicateForm(bool abCreateEditorID, RemapMap* apCopyMap)
 {
     TESIdleForm* copy = dynamic_cast<TESIdleForm*>(TESForm_CreateDuplicateForm(this));
 
     void* mapped;
-    if (!map->Lookup(parent, mapped) || !mapped)
+    if (!apCopyMap->Lookup(parent, mapped) || !mapped)
         mapped = parent;
     copy->parent = mapped;
 
-    if (!map->Lookup(previous, mapped) || !mapped)
+    if (!apCopyMap->Lookup(previous, mapped) || !mapped)
         mapped = previous;
     copy->previous = mapped;
 
@@ -427,7 +427,7 @@ TESIdleForm* TESIdleForm::CreateDuplicateForm(bool deep, RemapMap* map)
         NiFormArray* list = TESIdleForm_CreateChildArray(copy);
         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(list, count);
         for (uint32_t i = 0; i < count; ++i)
-            list->SetAt(i, children->m_pBase[i]->Duplicate(deep, map));
+            list->SetAt(i, children->m_pBase[i]->Duplicate(abCreateEditorID, apCopyMap));
     }
     return copy;
 }
@@ -655,41 +655,41 @@ public:
 };
 
 // src: symbol map (TESIdleForm::Load)
-bool TESIdleForm::Load(TESFile* file)
+bool TESIdleForm::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x51)
+    if (apFile->GetTESForm() != 0x51)
         return false;
-    LoadForm(file);
-    ChunkID chunk = file->GetTESChunk();
+    LoadForm(apFile);
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_DATA:
-            LoadData(file, m_data, sizeof(m_data));
+            LoadData(apFile, m_data, sizeof(m_data));
             break;
         case CHUNK_CTDA:
-            m_conditions.Load(file);
+            m_conditions.Load(apFile);
             break;
         case CHUNK_ANAM: {
             IdleIDs ids;
             memset(&ids, 0, sizeof(ids));
-            file->GetChunkData(&ids, sizeof(ids));
+            apFile->GetChunkData(&ids, sizeof(ids));
             m_parent = (TESIdleForm*)(uintptr_t)ids.id.parent;
             m_previous = (TESIdleForm*)(uintptr_t)ids.id.previous;
             BSTSingletonSDMBase_pinstanceS_TESIdleManager->AddLoadedIdle(this);
@@ -698,7 +698,7 @@ bool TESIdleForm::Load(TESFile* file)
         case CHUNK_DNAM: {
             char buffer[0x104];
             buffer[0] = 0;
-            file->GetChunkData(buffer, sizeof(buffer));
+            apFile->GetChunkData(buffer, sizeof(buffer));
             if (buffer[0]) {
                 BSFixedString name;
                 m_behaviorGraph.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
@@ -709,7 +709,7 @@ bool TESIdleForm::Load(TESFile* file)
         case CHUNK_ENAM: {
             char buffer[0x104];
             buffer[0] = 0;
-            file->GetChunkData(buffer, sizeof(buffer));
+            apFile->GetChunkData(buffer, sizeof(buffer));
             if (buffer[0]) {
                 BSFixedString name;
                 m_animEventName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
@@ -720,7 +720,7 @@ bool TESIdleForm::Load(TESFile* file)
         case CHUNK_GNAM: {
             char buffer[0x104];
             buffer[0] = 0;
-            file->GetChunkData(buffer, sizeof(buffer));
+            apFile->GetChunkData(buffer, sizeof(buffer));
             if (buffer[0]) {
                 BSFixedString name;
                 m_animFileName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
@@ -733,19 +733,19 @@ bool TESIdleForm::Load(TESFile* file)
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -821,23 +821,23 @@ void TESIdleForm::InitItemImpl()
         return;
     }
     TESCondition_InitItem(conditions, this);
-    uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(parent));
-    if (formID) {
-        TESForm_AddCompileIndex(&formID, TESForm_GetFile(this, -1));
-        TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(formID));
+    uint32_t itempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(parent));
+    if (itempint) {
+        TESForm_AddCompileIndex(&itempint, TESForm_GetFile(this, -1));
+        TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
         if (!idle) {
-            char description[0x200];
-            Describe(description, sizeof(description));
+            char tempstring[0x200];
+            Describe(tempstring, sizeof(tempstring));
         }
         parent = idle;
     }
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(previous));
-    if (formID) {
-        TESForm_AddCompileIndex(&formID, TESForm_GetFile(this, -1));
-        TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(formID));
+    itempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(previous));
+    if (itempint) {
+        TESForm_AddCompileIndex(&itempint, TESForm_GetFile(this, -1));
+        TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
         if (!idle) {
-            char description[0x200];
-            Describe(description, sizeof(description));
+            char tempstring[0x200];
+            Describe(tempstring, sizeof(tempstring));
         }
         previous = idle;
         BSFixedString_QLength(unk48);
@@ -1181,21 +1181,21 @@ struct TESIdleForm
     TESIdleForm* TESIdleForm_GetIdleToPlay(const EvaluationContext& context, const SelectedNodes* selected);
 };
 
-TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& context, const SelectedNodes* selected)
+TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& arParamData, const SelectedNodes* apReplayDelayA)
 {
     TESIdleForm* result = 0;
-    if (!IsDisabled() && conditions.TESCondition_IsTrue_ConditionCheckParams(context))
+    if (!IsDisabled() && conditions.TESCondition_IsTrue_ConditionCheckParams(arParamData))
     {
         if (name.BSFixedString_QLength() || conditions.UsesSelection() || conditions.IsContainerOnly())
         {
             bool contains = false;
-            if (selected)
+            if (apReplayDelayA)
             {
-                for (SelectionIterator current = selected->Begin(), end = selected->End();
+                for (SelectionIterator current = apReplayDelayA->Begin(), end = apReplayDelayA->End();
                     current != end; ++current)
                 {
-                    SelectedNode entry = *current;
-                    contains = entry.Matches(this);
+                    SelectedNode iter = *current;
+                    contains = iter.Matches(this);
                     if (contains)
                         break;
                 }
@@ -1205,7 +1205,7 @@ TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& con
         }
         if (!conditions.IsContainerOnly())
         {
-            TESIdleForm* child = TESIdleForm_GetChildIdleToPlay(context, selected);
+            TESIdleForm* child = TESIdleForm_GetChildIdleToPlay(arParamData, apReplayDelayA);
             if (child)
                 result = child;
         }
@@ -1230,7 +1230,7 @@ struct Cls_30 {
     uint32_t count;
 };
 
-extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* a, void* b)
+extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* arParamData, void* apReplayDelayA)
 {
     void* result = nullptr;
     void* p = self->pChildIdles;
@@ -1243,7 +1243,7 @@ extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* a, void
                 if (q != nullptr) {
                     void* r = NiFormArray_GetFormAt(q, i);
                     if (r != nullptr) {
-                        result = TESIdleForm_GetIdleToPlay(r, a, b);
+                        result = TESIdleForm_GetIdleToPlay(r, arParamData, apReplayDelayA);
                         if (result != nullptr) {
                             break;
                         }
@@ -1578,10 +1578,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x1405a9780
-bool TESIdleForm::ContainsChild(TESIdleForm* idle)
+bool TESIdleForm::ContainsChild(TESIdleForm* apChild)
 {
-    if (idle) {
-        if (idle == this) {
+    if (apChild) {
+        if (apChild == this) {
             return true;
         }
         uint32_t count = 0;
@@ -1591,7 +1591,7 @@ bool TESIdleForm::ContainsChild(TESIdleForm* idle)
         for (uint32_t i = 0; i < count; ++i) {
             if (childIdles) {
                 TESIdleForm* child = static_cast<TESIdleForm*>(childIdles->GetFormAt(i));
-                if (child && child->ContainsChild(idle)) {
+                if (child && child->ContainsChild(apChild)) {
                     return true;
                 }
             }
@@ -1740,10 +1740,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESIdleForm_lambda_55881a6c_operator_call(const uint32_t& key, void* const& item)
+bool TESIdleForm_lambda_55881a6c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1754,9 +1754,9 @@ namespace ns_TESIdleForm_lambda_4a9cfc83_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESIdleForm_lambda_4a9cfc83_operator_call(void*, void* entry)
+bool TESIdleForm_lambda_4a9cfc83_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESIdleForm_lambda_4a9cfc83_operator_call
@@ -1768,9 +1768,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESIdleForm_lambda_4a9cfc83_helper_func_cdecl(void* const& item)
+bool TESIdleForm_lambda_4a9cfc83_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESIdleForm_lambda_4a9cfc83_helper_func_cdecl
@@ -2157,8 +2157,8 @@ struct TESIdleForm {
     void SetParentIdle(TESIdleForm* value);
 };
 
-void TESIdleForm::SetParentIdle(TESIdleForm* value) {
-    pParentIdle = value;
+void TESIdleForm::SetParentIdle(TESIdleForm* apIdle) {
+    pParentIdle = apIdle;
 }
 }   // namespace ns_TESIdleForm_SetParentIdle
 
@@ -2177,8 +2177,8 @@ struct TESIdleForm {
     void SetPrevIdle(TESIdleForm* value);
 };
 
-void TESIdleForm::SetPrevIdle(TESIdleForm* value) {
-    pPrevIdle = value;
+void TESIdleForm::SetPrevIdle(TESIdleForm* apIdle) {
+    pPrevIdle = apIdle;
 }
 }   // namespace ns_TESIdleForm_SetPrevIdle
 

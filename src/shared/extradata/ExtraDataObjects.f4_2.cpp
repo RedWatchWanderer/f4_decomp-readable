@@ -1419,27 +1419,27 @@ public:
 bool ExtraAnimGraphPreload::LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurniture)
 {
     Unknown_ContextScope scope(0x73);
-    BSScrapArray<BSStaticStringT<260> > FilesA;
-    FilesA.InitialReserve(2);
+    BSScrapArray<BSStaticStringT<260> > projectToLoadA;
+    projectToLoadA.InitialReserve(2);
     const char* pProjectName;
     if (pRace) {
         pProjectName = pRace->GetBehaviorGraphProject(arActor.GetAnimationSex());
         if (pProjectName && *pProjectName) {
-            FilesA.Add(pProjectName);
+            projectToLoadA.Add(pProjectName);
         }
     } else {
         pProjectName = str_empty;
     }
     if (&arActor == TESObjectREFR_pPlayerRefr) {
-        BSFixedString firstPersonProject;
-        AnimationSystemUtils::GetPotentialFirstPersonProject(pProjectName, firstPersonProject);
-        FilesA.Add<const BSFixedString&>(firstPersonProject);
+        BSFixedString firstPersonGraphName;
+        AnimationSystemUtils::GetPotentialFirstPersonProject(pProjectName, firstPersonGraphName);
+        projectToLoadA.Add<const BSFixedString&>(firstPersonGraphName);
     }
     hActor = arActor.GetActorHandle();
     if (apFurniture) {
         hFurniture = apFurniture->GetHandle();
     }
-    return CreateBackgroundSimpleManager(FilesA, IO_TASK_PRIORITY_MID);
+    return CreateBackgroundSimpleManager(projectToLoadA, IO_TASK_PRIORITY_MID);
 }
 }   // namespace ns_ExtraAnimGraphPreload_LoadAnimGraphs
 
@@ -1691,14 +1691,14 @@ public:
 void ExtraAnimGraphPreload::ReloadWeaponGraph(Actor& arActor)
 {
     if (weaponGraphLoaded) {
-        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spManager;
-        if (GetAnimationGraphManagerImpl(spManager)) {
-            AnimationSystemUtils::ReleaseSubGraph(spManager, subgraphHandles[2]);
-            BSScrapArray<const IKeywordFormBase*> targetKeywords(2);
-            MiddleHighUtil::AddActorWeaponsToTargetKeywords(arActor, targetKeywords);
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spanimGraphMgr;
+        if (GetAnimationGraphManagerImpl(spanimGraphMgr)) {
+            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, subgraphHandles[2]);
+            BSScrapArray<const IKeywordFormBase*> keywordBaseA(2);
+            MiddleHighUtil::AddActorWeaponsToTargetKeywords(arActor, keywordBaseA);
             IO_TASK_PRIORITY priority = IO_TASK_PRIORITY_3;
             BGSAnimationSubGraphDataSingleton::Role role = BGSAnimationSubGraphDataSingleton::ROLE_1;
-            BGSAnimationSystemUtils::RequestAnimationSubGraph(arActor, *race, *spManager.pObject, role, targetKeywords, priority,
+            BGSAnimationSystemUtils::RequestAnimationSubGraph(arActor, *race, *spanimGraphMgr.pObject, role, keywordBaseA, priority,
                                                               subgraphHandles[2], subgraphIDs, &idleManagerRoots);
         }
     }

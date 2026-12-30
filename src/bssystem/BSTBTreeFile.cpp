@@ -680,20 +680,20 @@ struct PageInfoTable
 
 PageInfo* BSBTreeFile_PageInfoTable_PopLRU(PageInfoTable* cache);
 
-PageInfo* PageInfoTable::BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey)
+PageInfo* PageInfoTable::BSBTreeFile_PageInfoTable_AllocatePage(size_t& aruiDirtyIndex)
 {
     PageInfo* node = pAvail;
     if (node)
     {
         pAvail = node->pLeft;
         node->pLeft = 0;
-        previousKey = 0;
+        aruiDirtyIndex = 0;
     }
     else
     {
         node = BSBTreeFile_PageInfoTable_PopLRU(this);
         if (node)
-            previousKey = node->GetKey();
+            aruiDirtyIndex = node->GetKey();
     }
     return node;
 }
@@ -792,14 +792,14 @@ struct PageInfo {
 extern "C" unsigned char uiPageCacheTombstone[];
 
 // Removes the key from the open-addressed table.  src: reasoned name
-void BSBTreeFile_PageInfoTable_RemoveFromTable(PageInfoTable* self, PageInfo* key)
+void BSBTreeFile_PageInfoTable_RemoveFromTable(PageInfoTable* self, PageInfo* apPage)
 {
     uint32_t mask = self->uiTableSize - 1;
-    uint32_t index = key->uiData & mask;
+    uint32_t index = apPage->uiData & mask;
     bool removed = false;
 
     do {
-        if (self->ppTable[index] == key) {
+        if (self->ppTable[index] == apPage) {
             self->ppTable[index] = uiPageCacheTombstone;
             --self->uiActiveCount;
             removed = true;
@@ -919,11 +919,11 @@ inline void FreeAligned(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, true);
 }
 
-void BSBTreeFile_MemoryPager_DeallocatePage(HeapAllocator*, void* allocation)
+void BSBTreeFile_MemoryPager_DeallocatePage(HeapAllocator*, void* apPage)
 {
     AllocationContextScope scope;
     scope.Enter(9);
-    FreeAligned(allocation);
+    FreeAligned(apPage);
     scope.Leave();
 }
 }   // namespace ns_BSBTreeFile_MemoryPager_DeallocatePage

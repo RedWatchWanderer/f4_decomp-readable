@@ -106,17 +106,17 @@ struct TESRegionDataLandscape
     bool LoadRegionDataLandscape(TESFile* file);
 };
 
-bool TESRegionDataLandscape::LoadRegionDataLandscape(TESFile* file)
+bool TESRegionDataLandscape::LoadRegionDataLandscape(TESFile* apFile)
 {
-    if (!file)
+    if (!apFile)
     {
         return false;
     }
 
     const uint32_t iconChunk = 'I' | ('C' << 8) | ('O' << 16) | ('N' << 24);
-    if (TESFile_GetTESChunk(file) == iconChunk)
+    if (TESFile_GetTESChunk(apFile) == iconChunk)
     {
-        TESTexture_LoadTextureChunk(icon, file);
+        TESTexture_LoadTextureChunk(icon, apFile);
     }
     return true;
 }
@@ -139,15 +139,15 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flag);
 extern "C" const char str_empty;
 
-extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* out)
+extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* aDest)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (ptr == nullptr) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(out, &str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(aDest, &str_empty, 0);
         return;
     }
     void* result = BSFixedString_QString(reinterpret_cast<uint8_t*>(ptr) + 8);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(out, static_cast<const char*>(result), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(aDest, static_cast<const char*>(result), 0);
 }
 }   // namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture
 
@@ -169,14 +169,14 @@ extern "C" void BSFixedString_operator_shl(char*, const char*);
 
 extern "C" __declspec(thread) int etMemContextS;
 
-bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const char** arg)
+bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const char** aCanopyShadowTexture)
 {
     if (!this->pCanopyShadowTexture
         || (BSFixedString_QLength(this->pCanopyShadowTexture + 8)
-            && _stricmp(BSFixedString_QString(this->pCanopyShadowTexture + 8), *arg ? *arg : "") == 0))
+            && _stricmp(BSFixedString_QString(this->pCanopyShadowTexture + 8), *aCanopyShadowTexture ? *aCanopyShadowTexture : "") == 0))
         return false;
 
-    const char* name = *arg ? *arg : "";
+    const char* name = *aCanopyShadowTexture ? *aCanopyShadowTexture : "";
     char* lock = this->pCanopyShadowTexture;
     int saved = etMemContextS;
     etMemContextS = 0x62;
@@ -235,10 +235,10 @@ public:
     TESRegionData* Blend(TESRegionData* source);
 };
 
-TESRegionData* TESRegionDataLandscape::Blend(TESRegionData* source)
+TESRegionData* TESRegionDataLandscape::Blend(TESRegionData* apRegionData)
 {
     TESRegionData* copy = Copy();
-    copy->BlendInto(source, 2);
+    copy->BlendInto(apRegionData, 2);
     return copy;
 }
 }   // namespace ns_TESRegionDataLandscape_Blend
@@ -297,9 +297,9 @@ namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESRegionDataLandscape_lambda_ab671488_operator_call(void*, void* entry)
+bool TESRegionDataLandscape_lambda_ab671488_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call
@@ -310,9 +310,9 @@ namespace ns_TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl(void** handle)
+bool TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl

@@ -178,7 +178,7 @@ void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectAmbientOcclusion*, unsig
 extern float fAOLightingStrength_uValue_str, fAORadius_uValue_str, fAOBlurSigma_uValue_str;
 extern float ImageSpaceEffectAmbientOcclusion_fLightingStrength, ImageSpaceEffectAmbientOcclusion_fRadius, ImageSpaceEffectAmbientOcclusion_fBlurSigma;
 
-void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* effect, ImageSpaceManager* manager) {
+void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* effect, ImageSpaceManager* apManager) {
     ComputeKernel(fAOBlurSigma_uValue_str);
     ImageSpaceEffectAmbientOcclusion_fLightingStrength = fAOLightingStrength_uValue_str;
     ImageSpaceEffectAmbientOcclusion_fRadius = fAORadius_uValue_str;
@@ -221,20 +221,20 @@ void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* ef
     ImageShader* shader;
     ShaderPass* pass;
     pass = NewShaderPass();
-    shader = static_cast<ImageShader*>(manager->effects[165]);
+    shader = static_cast<ImageShader*>(apManager->effects[165]);
     shader->enabled = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(0, pass);
     ImageSpaceEffect_SetEffectInputs_3(effect, 0, 1, 2, 6, 0, 0, 0);
     ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 3);
-    shader = static_cast<ImageShader*>(manager->effects[72]);
+    shader = static_cast<ImageShader*>(apManager->effects[72]);
     shader->enabled = true;
     pass = NewShaderPass();
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(1, pass);
     ImageSpaceEffect_SetEffectInputs_2(effect, 1, 3, 2, 0, 0);
     ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 4);
-    shader = static_cast<ImageShader*>(manager->effects[166]);
+    shader = static_cast<ImageShader*>(apManager->effects[166]);
     shader->enabled = true;
     pass = NewShaderPass();
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
@@ -334,10 +334,10 @@ namespace ns_ImageSpaceEffectAmbientOcclusion_SetBlurSigma {
 extern "C" bool ComputeKernel();
 extern "C" float ImageSpaceEffectAmbientOcclusion_fBlurSigma;
 
-extern "C" bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float value)
+extern "C" bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float afValue)
 {
     float saved = ImageSpaceEffectAmbientOcclusion_fBlurSigma;
-    ImageSpaceEffectAmbientOcclusion_fBlurSigma = value;
+    ImageSpaceEffectAmbientOcclusion_fBlurSigma = afValue;
     if (!ComputeKernel()) {
         ImageSpaceEffectAmbientOcclusion_fBlurSigma = saved;
         return false;
@@ -357,9 +357,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -374,9 +374,9 @@ namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call(void*, void** handle)
+bool ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call

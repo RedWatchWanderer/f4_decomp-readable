@@ -19,12 +19,12 @@ struct Object
 
 extern unsigned char hclSphereShape_vftable[];
 
-void finishLoadedObjecthclSphereShape(Object* apArg1)
+void finishLoadedObjecthclSphereShape(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 0;
-        apArg1->m0 = hclSphereShape_vftable;
+        p->m10 = 0;
+        p->m0 = hclSphereShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclSphereShape
@@ -40,9 +40,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSphereShape(Object* apArg1)
+void cleanupLoadedObjecthclSphereShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclSphereShape
 
@@ -327,7 +327,7 @@ struct SphereShape
 
 SphereShape* hclSphereShape_ctor_hkSphere(SphereShape* storage, const SphereParameters& sphere);
 
-SphereShape* SphereShape::hclSphereShape_createTransformedShape(const hkTransformf& transform, SphereShape* storage) const
+SphereShape* SphereShape::hclSphereShape_createTransformedShape(const hkTransformf& transform, SphereShape* buffer) const
 {
     const __m128 center = sphere.vector;
     const __m128 y = _mm_shuffle_ps(center, center, _MM_SHUFFLE(1, 1, 1, 1));
@@ -340,7 +340,7 @@ SphereShape* SphereShape::hclSphereShape_createTransformedShape(const hkTransfor
     SphereParameters result;
     result.vector = _mm_add_ps(_mm_add_ps(_mm_add_ps(scaledY, scaledX), scaledZ), transform.translation);
     result.components.radius = sphere.components.radius;
-    return storage ? hclSphereShape_ctor_hkSphere(storage, result) : 0;
+    return buffer ? hclSphereShape_ctor_hkSphere(buffer, result) : 0;
 }
 }   // namespace ns_hclSphereShape_createTransformedShape
 

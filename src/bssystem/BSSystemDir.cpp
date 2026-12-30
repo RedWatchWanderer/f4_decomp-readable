@@ -23,9 +23,9 @@ struct FileList
 };
 
 // src: reasoned name
-FileList::FileList(const char* pattern)
+FileList::FileList(const char* apcPath)
 {
-    int32_t result = BSSystemDir_DoOpen(this, pattern);
+    int32_t result = BSSystemDir_DoOpen(this, apcPath);
     this->totalSize = 0;
     this->error = result;
 }
@@ -108,7 +108,7 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
 // @f4 0x141b56b30
 void BSSystemDir_MakePartialDirPath(void*, int);
 
-void BSSystemDir_MakeEntireDirPath(void* first)
+void BSSystemDir_MakeEntireDirPath(void* apPath)
 {
-    BSSystemDir_MakePartialDirPath(first, 0);
+    BSSystemDir_MakePartialDirPath(apPath, 0);
 }

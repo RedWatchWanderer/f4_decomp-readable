@@ -198,9 +198,9 @@ struct LockScope
     }
 };
 
-int32_t BGSMotorAction_Remove(TESObjectREFR& owner)
+int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
 {
-    ExtraDataList* target = owner.spExtraList;
+    ExtraDataList* target = arReference.spExtraList;
     LockScope scope;
     scope.Enter(target->lock);
     Record* record = BaseExtraList_GetExtraData(&target->ExtraData, 0x16);
@@ -210,8 +210,8 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& owner)
         Handle* handle = ExtraInitActions_Find(record, 1);
         if (handle)
         {
-            int32_t result = BGSMotorAction_FanMotor_Remove(handle, &owner);
-            ExtraInitActions_RemoveAction(&owner, handle);
+            int32_t result = BGSMotorAction_FanMotor_Remove(handle, &arReference);
+            ExtraInitActions_RemoveAction(&arReference, handle);
             return result;
         }
     }
@@ -314,7 +314,7 @@ struct TESObjectREFR
 };
 
 // Sets the value on the type-0x16 entry's first node (and its linked copy); false when there is none.
-bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* value)
+bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* arVelForce)
 {
     ExtraDataList* d = spExtraList;
     void* object;
@@ -327,7 +327,7 @@ bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* value)
         ValueNode* node = ExtraInitActions_Find(object, 1);
         if (node)
         {
-            __m128 v = *value;
+            __m128 v = *arVelForce;
             node->value = v;
             if (node->linked)
                 node->linked->value = v;
@@ -429,9 +429,9 @@ namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
 struct LocalVT { char pad[8]; void (*fn1)(void*, void*); };
 struct Obj { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* b)
+bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
 {
-    b->vt->fn1(b, *(void**)a);
+    arAction->vt->fn1(arAction, *(void**)a);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_571b29cc_operator_call
@@ -441,9 +441,9 @@ namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
 struct LocalVT { char pad[0x10]; void (*fn)(void*, void*); };
 struct Obj { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* b)
+bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
 {
-    b->vt->fn(b, *(void**)a);
+    arAction->vt->fn(arAction, *(void**)a);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call
@@ -453,9 +453,9 @@ namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
 struct LocalVT { char pad[0x28]; void (*fn)(void*, void*); };
 struct Obj { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* b)
+bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* arAction)
 {
-    b->vt->fn(b, *(void**)a);
+    arAction->vt->fn(arAction, *(void**)a);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_21e5af72_operator_call
@@ -467,10 +467,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMotorAction_lambda_58efd480_operator_call(const uint32_t& key, void* const& item)
+bool BGSMotorAction_lambda_58efd480_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -483,10 +483,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMotorAction_lambda_c9bc311e_operator_call(const uint32_t& key, void* const& item)
+bool BGSMotorAction_lambda_c9bc311e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -499,10 +499,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMotorAction_lambda_0c283921_operator_call(void* context, ManagedObject* const& object)
+bool BGSMotorAction_lambda_0c283921_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -535,9 +535,9 @@ namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSMotorAction_lambda_5d2e33e9_operator_call(void*, void* entry)
+bool BGSMotorAction_lambda_5d2e33e9_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call
@@ -548,9 +548,9 @@ namespace ns_BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl(void** handle)
+bool BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl
@@ -568,11 +568,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSCon
 // src: RTTI AutoRegisterCreator<BGSMotorAction::FanMotor, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the InitActionI
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSMotorActionFanMotor(const void** creator, const unsigned int& key)
+const void** AutoRegisterCreator_BGSMotorActionFanMotor(const void** creator, const unsigned int& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSMotorAction;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSMotorAction;
     return creator;
 }
@@ -757,11 +757,11 @@ extern "C" void* (*__imp_TlsGetValue)(uint32_t index);
 
 struct I { virtual void f1(uint32_t) = 0; virtual void f2(uint32_t) = 0; };
 
-void BGSMotorAction_Action_operator_new(uint64_t a)
+void BGSMotorAction_Action_operator_new(uint64_t nbytes)
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     I* p = *(I**)((char*)tls + 0x58);
-    p->f2((uint32_t)a);
+    p->f2((uint32_t)nbytes);
 }
 }   // namespace ns_BGSMotorAction_Action_operator_new
 
@@ -789,10 +789,10 @@ public:
     void BGSMotorAction_Action_operator_delete(uint64_t a2);
 };
 
-void Cls::BGSMotorAction_Action_operator_delete(uint64_t a2)
+void Cls::BGSMotorAction_Action_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -826,10 +826,10 @@ public:
     void hkReferencedObject_operator_delete(uint64_t a2);
 };
 
-void Cls::hkReferencedObject_operator_delete(uint64_t a2)
+void Cls::hkReferencedObject_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -863,10 +863,10 @@ public:
     void hknpAction_operator_delete(uint64_t a2);
 };
 
-void Cls::hknpAction_operator_delete(uint64_t a2)
+void Cls::hknpAction_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -900,10 +900,10 @@ public:
     void hknpUnaryAction_operator_delete(uint64_t a2);
 };
 
-void Cls::hknpUnaryAction_operator_delete(uint64_t a2)
+void Cls::hknpUnaryAction_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }
@@ -915,15 +915,15 @@ void Cls::hknpUnaryAction_operator_delete(uint64_t a2)
 
 // @f4 0x14005a630
 namespace ns_hkRefPtr_BGSMotorAction_Action_operator_assign {
-void hkRefPtr_BGSMotorAction_Action_operator_assign(SharedObject** slot, SharedObject* object)
+void hkRefPtr_BGSMotorAction_Action_operator_assign(SharedObject** slot, SharedObject* e)
 {
-    if (object && object->owners) {
+    if (e && e->owners) {
         long old;
         long updated;
         do {
-            old = object->bits;
+            old = e->bits;
             updated = (((old + 1) ^ old) & 0xFFFF) ^ old;
-        } while (_InterlockedCompareExchange(&object->bits, updated, old) != old);
+        } while (_InterlockedCompareExchange(&e->bits, updated, old) != old);
     }
     SharedObject* previous = *slot;
     if (previous && previous->owners) {
@@ -936,7 +936,7 @@ void hkRefPtr_BGSMotorAction_Action_operator_assign(SharedObject** slot, SharedO
         if ((unsigned short)updated == 0)
             previous->vtable[3](previous);
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_BGSMotorAction_Action_operator_assign
 
@@ -1273,7 +1273,7 @@ void hknpBSWorld_markForWrite(__int64);
 void hknpBSWorld_unmarkForWrite(__int64);
 void hknpBSWorld_unmarkForRead(__int64);
 
-int BGSMotorAction_Action_Attach(__int64 obj, __int64 value)
+int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 {
     unsigned char flag;
     __int64 value2;
@@ -1282,17 +1282,17 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 value)
     __int64 value5;
     flag = *(unsigned char*)(obj + 0x31) == 0;
     if (flag != 0) {
-        value2 = value;
+        value2 = apWorld;
         value3 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {
-            if (value == 0) goto done;
-            hknpBSWorld_markForWrite(value);
+            if (apWorld == 0) goto done;
+            hknpBSWorld_markForWrite(apWorld);
             goto done;
         }
         value2 = 0;
         value3 = (unsigned int)value2 + 2;
         done:
-        hknpActionManager_addAction(hknpBSWorld_getActionManager(value), (__int64)&value4, obj);
+        hknpActionManager_addAction(hknpBSWorld_getActionManager(apWorld), (__int64)&value4, obj);
         *(unsigned char*)(obj + 0x31) = 1;
         if (value2 != 0) {
             value5 = value2;
@@ -2010,9 +2010,9 @@ void hkVector4f_setAbs(void* dst, const void* src)
 
 // @f4 0x14005b6d0
 namespace ns_hkVector4f_setMul {
-void hkVector4f_setMul(__m128* result, const __m128* a, const __m128* b)
+void hkVector4f_setMul(__m128* result, const __m128* v1, const __m128* r)
 {
-    *result = _mm_mul_ps(*a, *b);
+    *result = _mm_mul_ps(*v1, *r);
 }
 }   // namespace ns_hkVector4f_setMul
 

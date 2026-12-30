@@ -59,8 +59,8 @@ public:
     SysFile* OpenFile(const char* purl, int flags, int mode);
 };
 
-SysFile* FileOpener::OpenFile(const char* purl, int flags, int mode) {
-    return new SysFile(purl, flags, mode);
+SysFile* FileOpener::OpenFile(const char* purl, int flags, int modes) {
+    return new SysFile(purl, flags, modes);
 }
 
 }

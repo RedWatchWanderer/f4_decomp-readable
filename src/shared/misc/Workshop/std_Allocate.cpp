@@ -21,8 +21,8 @@ inline void* operator new(size_t size)
 }
 
 // Allocates raw storage for a number of elements.
-Element* std_Allocate_lambda_a3113fde(size_t count)
+Element* std_Allocate_lambda_a3113fde(size_t _Count)
 {
     std::allocator<Element> allocator;
-    return allocator.allocate(count);
+    return allocator.allocate(_Count);
 }

@@ -135,11 +135,11 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap::HasChanges(uint32_t key)
+bool BGSSaveLoadChangesMap::HasChanges(uint32_t aiFormID)
 {
     ReadGuard guard(lock);
     BGSFormChanges value;
-    return Find(this, key, &value);
+    return Find(this, aiFormID, &value);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_HasChanges
 
@@ -163,10 +163,10 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap::GetChanges(uint32_t key, BGSFormChanges& value)
+bool BGSSaveLoadChangesMap::GetChanges(uint32_t aiFormID, BGSFormChanges& arChanges)
 {
     ReadGuard guard(lock);
-    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(inner, &key, &value);
+    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(inner, &aiFormID, &arChanges);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChanges
 
@@ -238,13 +238,13 @@ struct ReadGuard {
 };
 
 
-uint32_t* BGSSaveLoadChangesMap_GetChangeFlags(LockedTable* table, uint32_t* __restrict out, uint32_t key)
+uint32_t* BGSSaveLoadChangesMap_GetChangeFlags(LockedTable* table, uint32_t* __restrict out, uint32_t aiFormID)
 
 {
     ReadGuard guard(&table->lock);
-    SlotValue value;
-    if (Find(table, key, &value))
-        *out = (uint32_t)value.first;
+    SlotValue changes;
+    if (Find(table, aiFormID, &changes))
+        *out = (uint32_t)changes.first;
     else
         *out = 0;
     return out;
@@ -319,12 +319,12 @@ struct BGSChangeFlags {
     uint32_t iFlags;
 };
 
-bool BGSSaveLoadChangesMap_CheckChangeFlags(BGSSaveLoadChangesMap* table, uint32_t key, BGSChangeFlags mask)
+bool BGSSaveLoadChangesMap_CheckChangeFlags(BGSSaveLoadChangesMap* table, uint32_t aiFormID, BGSChangeFlags aiChangeFlags)
 {
     ReadGuard guard(table->lock);
-    BGSFormChanges value;
-    if (Find(table, key, &value))
-        return (value.iChangeFlags & mask.iFlags) != 0;
+    BGSFormChanges changes;
+    if (Find(table, aiFormID, &changes))
+        return (changes.iChangeFlags & aiChangeFlags.iFlags) != 0;
     return false;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_CheckChangeFlags
@@ -393,12 +393,12 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-uint64_t* BGSSaveLoadChangesMap_GetChangeBuffer(LockedTable* table, uint64_t* out, uint32_t key)
+uint64_t* BGSSaveLoadChangesMap_GetChangeBuffer(LockedTable* table, uint64_t* out, uint32_t aiFormID)
 {
     ReadGuard guard(table->lock);
-    SlotValue value;
-    if (Find(table, key, &value))
-        *out = value.second;
+    SlotValue changes;
+    if (Find(table, aiFormID, &changes))
+        *out = changes.second;
     else
         *out = 0;
     return out;
@@ -799,13 +799,13 @@ bool BGSSaveLoadChangesMap::RemoveChanges(unsigned int aiFormID)
 {
 	const unsigned int uiFormID = aiFormID;
 	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kAutoLock(kLock);
-	BGSFormChanges kFormChanges;
+	BGSFormChanges changes;
 	FormChangesKernel& kMap = kChangesMap;
 	unsigned int uiHash = kMap.GetHash(uiFormID);
-	FormChangesKernel::AlwaysMatchExtractValueFunctor kFunctor(kFormChanges);
+	FormChangesKernel::AlwaysMatchExtractValueFunctor kFunctor(changes);
 	bool bRemoved = kMap.ConditionalRemoveAt(kMap.kAllocator.pEntries, uiHash, aiFormID, kFunctor);
 	if (bRemoved)
-		kFormChanges.ReleaseBuffer();
+		changes.ReleaseBuffer();
 	return bRemoved;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveChanges
@@ -967,14 +967,14 @@ struct ScatterTable {
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x140cd8f10
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const BGSFormChanges& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        ScatterKey k = key;
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        ScatterKey k = aKey;
         if (!slot->next) {
-            new (slot) ScatterEntry(k, val, sentinel);
+            new (slot) ScatterEntry(k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
@@ -982,7 +982,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -997,7 +997,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                     BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
+                        new (spare) ScatterEntry(aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -1006,7 +1006,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
+                        new (slot) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }

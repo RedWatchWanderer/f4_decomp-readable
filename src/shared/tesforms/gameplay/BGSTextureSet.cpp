@@ -33,10 +33,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTextureSet_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSTextureSet_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -58,8 +58,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSTextureSet_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSTextureSet_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -407,71 +407,71 @@ public:
 };
 
 // src: RTTI (BGSTextureSet vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool BGSTextureSet::Load(TESFile* file)
+bool BGSTextureSet::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_TX00:
-            m_textures[0].LoadTextureChunk(file);
+            m_textures[0].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX01:
-            m_textures[1].LoadTextureChunk(file);
+            m_textures[1].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX03:
-            m_textures[2].LoadTextureChunk(file);
+            m_textures[2].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX04:
-            m_textures[3].LoadTextureChunk(file);
+            m_textures[3].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX05:
-            m_textures[4].LoadTextureChunk(file);
+            m_textures[4].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX02:
-            m_textures[5].LoadTextureChunk(file);
+            m_textures[5].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX06:
-            m_textures[6].LoadTextureChunk(file);
+            m_textures[6].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX07:
-            m_textures[7].LoadTextureChunk(file);
+            m_textures[7].LoadTextureChunk(apFile);
             break;
         case CHUNK_DNAM:
-            file->GetChunkData(&m_flags, 2);
+            apFile->GetChunkData(&m_flags, 2);
             break;
         case CHUNK_MNAM: {
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* name = buffer.m_data;
-            file->GetChunkData(name);
+            apFile->GetChunkData(name);
             m_materialName = name;
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
@@ -481,18 +481,18 @@ bool BGSTextureSet::Load(TESFile* file)
                 void* memory = GetMemoryManager().Allocate(sizeof(DecalData), 0, false);
                 m_decalData = memory ? static_cast<DecalData*>(memory)->DecalData_ctor() : 0;
             }
-            LoadDecalData(*m_decalData, file);
+            LoadDecalData(*m_decalData, apFile);
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     for (uint32_t i = 0; i < 8; ++i)
         BSTextureDB_GetDBID(m_textures[i].m_textureName.BSFixedString_QString(), &m_textureIDs[i]);
@@ -536,11 +536,11 @@ struct AllocationContextScope
     }
 };
 
-void BGSTextureSet_UnClone3D(Form* form, Reference* reference)
+void BGSTextureSet_UnClone3D(Form* form, Reference* apRequester)
 {
     AllocationContextScope context;
     context.Enter(0x5c);
-    TESObject_ClearRequesterHandle(form, reference);
+    TESObject_ClearRequesterHandle(form, apRequester);
     context.Leave();
 }
 }   // namespace ns_BGSTextureSet_UnClone3D
@@ -569,12 +569,12 @@ struct BGSTextureSet {
 
 void* BSFixedString_QString(void* entry);
 
-SlotEntry* BGSTextureSet::GetBGSTextureFilename(int index)
+SlotEntry* BGSTextureSet::GetBGSTextureFilename(int aeType)
 {
     SlotEntry* result = 0;
-    if (index < 8)
+    if (aeType < 8)
     {
-        SlotEntry* entry = &entries[index];
+        SlotEntry* entry = &entries[aeType];
         result = (SlotEntry*)BSFixedString_QString(entry);
         if (result != 0 && result->flag == 0)
             result = 0;
@@ -674,10 +674,10 @@ struct BGSTextureSet
 
 const char* BSFixedString_QString(const TexturePath* path);
 
-const char* BGSTextureSet::BGSTextureSet_GetTextureFilename(int32_t slot) const
+const char* BGSTextureSet::BGSTextureSet_GetTextureFilename(int32_t aiType) const
 {
     const char* path = 0;
-    switch (slot)
+    switch (aiType)
     {
     case 0: path = BSFixedString_QString(&BoundData); break;
     case 1: path = BSFixedString_QString(&ObjectTemplate); break;
@@ -1009,10 +1009,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTextureSet_lambda_6b0a56a9_operator_call(const uint32_t& key, void* const& item)
+bool BGSTextureSet_lambda_6b0a56a9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1034,8 +1034,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSTextureSet_lambda_32b20dc3_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSTextureSet_lambda_32b20dc3_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1053,10 +1053,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTextureSet_lambda_32b20dc3_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTextureSet_lambda_32b20dc3_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1071,9 +1071,9 @@ namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSTextureSet_lambda_d3f0b109_operator_call(void*, void* entry)
+bool BGSTextureSet_lambda_d3f0b109_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call
@@ -1567,9 +1567,9 @@ struct BGSTextureSet {
     void BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set);
 };
 
-void BGSTextureSet::BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set)
+void BGSTextureSet::BGSTextureSet_SetHasModelSpaceNormalMap(bool abValue)
 {
-    if (a_set) {
+    if (abValue) {
         iFlags |= 0x4;
     } else {
         iFlags &= ~0x4;

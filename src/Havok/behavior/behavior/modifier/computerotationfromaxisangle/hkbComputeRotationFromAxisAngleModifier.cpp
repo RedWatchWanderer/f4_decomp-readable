@@ -63,15 +63,15 @@ struct hkbComputeRotationFromAxisAngleModifier
     uint32_t unk80;
 };
 
-hkbComputeRotationFromAxisAngleModifier* hkbComputeRotationFromAxisAngleModifier_ctor_2(hkbComputeRotationFromAxisAngleModifier* self, const hkbComputeRotationFromAxisAngleModifier& source)
+hkbComputeRotationFromAxisAngleModifier* hkbComputeRotationFromAxisAngleModifier_ctor_2(hkbComputeRotationFromAxisAngleModifier* self, const hkbComputeRotationFromAxisAngleModifier& mod)
 {
-    hkbNode_ctor(self, &source);
+    hkbNode_ctor(self, &mod);
     self->vtable = &hkbModifier_vftable;
-    self->unk50 = source.unk50;
+    self->unk50 = mod.unk50;
     self->vtable = &hkbComputeRotationFromAxisAngleModifier_vftable;
-    self->unk60 = source.unk60;
-    self->unk70 = source.unk70;
-    self->unk80 = source.unk80;
+    self->unk60 = mod.unk60;
+    self->unk70 = mod.unk70;
+    self->unk80 = mod.unk80;
     return self;
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2

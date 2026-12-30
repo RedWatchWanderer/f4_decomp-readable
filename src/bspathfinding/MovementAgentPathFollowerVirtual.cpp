@@ -183,9 +183,9 @@ extern void* IMovementPlannerAgent_StageString;  // an interface id
 
 // src: RTTI (slot 3 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
-void* MovementAgentPathFollowerVirtual_GetPipelineStageInterface(MovementAgentPathFollowerVirtual* object, void* const* id)
+void* MovementAgentPathFollowerVirtual_GetPipelineStageInterface(MovementAgentPathFollowerVirtual* object, void* const* arStage)
 {
-    void* key = *id;
+    void* key = *arStage;
     if (key == IMovementPathManagerAgent_StageString) {
         return object ? reinterpret_cast<char*>(object) + 0x20 : 0;
     }
@@ -226,11 +226,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Keeps the
 // registry at +0x58 and asks it for its two interfaces, stored at +0x28 and +0x30.
-void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, IMovementControllerRegisterInterface& registry)
+void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58) = &registry;
-    registry.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_RegisterWithController
@@ -561,13 +561,13 @@ struct MovementAgentPathFollowerVirtual
     uint32_t unk24;
 };
 
-void MovementAgentPathFollowerVirtual_PathManagerUpdate(MovementAgentPathFollowerVirtual* self, uint32_t* result, uint32_t* out)
+void MovementAgentPathFollowerVirtual_PathManagerUpdate(MovementAgentPathFollowerVirtual* self, uint32_t* result, uint32_t* arReturnData)
 {
     ScopedLock guard(&self->lock);
 
-    *out = 0;
+    *arReturnData = 0;
     if (self->unk20 == 3)
-        *out = 4;
+        *arReturnData = 4;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_PathManagerUpdate
 
@@ -904,10 +904,10 @@ public:
 	SharedHandle    handle;  // 28
 };
 
-bool MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual_GetCurrentPath(HandleOut& a_out)
+bool MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual_GetCurrentPath(HandleOut& aspRetPath)
 {
 	BSAutoReadLock guard(&lock);
-	a_out.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&handle);
+	aspRetPath.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&handle);
 	return handle.ptr != 0;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_GetCurrentPath
@@ -953,12 +953,12 @@ struct BSPathingStreamWrite {
 
 // src: RTTI (slot 11 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Writes the 32-bit
 // value at +0x40 and the members at +0x48 and +0x50 to the stream.
-void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual* object, BSPathingStreamWrite* stream)
+void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual* object, BSPathingStreamWrite* arStream)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    stream->WriteUInt32(*reinterpret_cast<uint32_t*>(bytes + 0x40));
-    stream->WriteFirst(bytes + 0x48);
-    stream->WriteSecond(bytes + 0x50);
+    arStream->WriteUInt32(*reinterpret_cast<uint32_t*>(bytes + 0x40));
+    arStream->WriteFirst(bytes + 0x48);
+    arStream->WriteSecond(bytes + 0x50);
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_SaveGame
 
@@ -1147,14 +1147,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementAgentPathFollowerVirtual;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementAgentPathFollowerVirtual;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual_ctor

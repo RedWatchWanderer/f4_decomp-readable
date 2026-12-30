@@ -41,9 +41,9 @@ struct hknpDecoratorShape
 
 extern unsigned char hknpDecoratorShape_vftable[];
 
-hknpDecoratorShape* hknpDecoratorShape_ctor_hknpShape(hknpDecoratorShape* apArg1, hknpShape* apArg2)
+hknpDecoratorShape* hknpDecoratorShape_ctor_hknpShape(hknpDecoratorShape* apArg1, hknpShape* shape)
 {
-    int value = apArg2->m_dispatchType;
+    int value = shape->m_dispatchType;
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_dispatchType = value;
     apArg1->m_properties = 0;
@@ -52,7 +52,7 @@ hknpDecoratorShape* hknpDecoratorShape_ctor_hknpShape(hknpDecoratorShape* apArg1
     apArg1->m_userData = 0;
     apArg1->m_convexRadius = 0;
     apArg1->m_flags = 0;
-    apArg1->m_coreShape = apArg2;
+    apArg1->m_coreShape = shape;
     return apArg1;
 }
 }   // namespace ns_hknpDecoratorShape_ctor_hknpShape
@@ -349,10 +349,10 @@ public:
     hknpShape* decorated;
 };
 
-int hknpDecoratorShape_getSupportingFace(const hknpDecoratorShape* object, const hkVector4f& direction, const hkVector4f& direction2, const hkcdGsk::Cache* cache, bool enabled, unsigned int count, hkVector4f& result, int& index)
+int hknpDecoratorShape_getSupportingFace(const hknpDecoratorShape* object, const hkVector4f& direction, const hkVector4f& surfacePoint, const hkcdGsk::Cache* gskCache, bool useB, unsigned int prevFaceId, hkVector4f& planeOut, int& minAngleOut)
 {
     hknpShape* shape = object->decorated;
-    return shape->getSupportingFace(direction, direction2, cache, enabled, count, result, index);
+    return shape->getSupportingFace(direction, surfacePoint, gskCache, useB, prevFaceId, planeOut, minAngleOut);
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingFace
 
@@ -476,9 +476,9 @@ public:
     hknpShape* m_coreShape;          // 0x30
 };
 
-void hknpDecoratorShape::hknpDecoratorShape_getSignedDistanceContacts(int a_key, float a_x, float a_y, int a_flags)
+void hknpDecoratorShape::hknpDecoratorShape_getSignedDistanceContacts(int queryBody, float maxDistance, float vertexIdOffset, int contactPointsOut)
 {
-    m_coreShape->hknpDecoratorShape_getSignedDistanceContacts(a_key, a_x, a_y, a_flags);
+    m_coreShape->hknpDecoratorShape_getSignedDistanceContacts(queryBody, maxDistance, vertexIdOffset, contactPointsOut);
 }
 }   // namespace ns_hknpDecoratorShape_getSignedDistanceContacts
 
@@ -574,10 +574,10 @@ public:
     int m_coreShapeSize;          // 0x38
 };
 
-extern "C" int hknpDecoratorShape_getShapeKeys(const hknpDecoratorShape* self, unsigned int* shapeKeys, int numShapeKeys, unsigned int flags,
+extern "C" int hknpDecoratorShape_getShapeKeys(const hknpDecoratorShape* self, unsigned int* shapeKeysOut, int capacity, unsigned int previousKey,
                              const hknpShape::GetShapeKeysConfig& config)
 {
-    return self->m_coreShape->getShapeKeys(shapeKeys, numShapeKeys, flags, config);
+    return self->m_coreShape->getShapeKeys(shapeKeysOut, capacity, previousKey, config);
 }
 }   // namespace ns_hknpDecoratorShape_getShapeKeys
 
@@ -807,12 +807,12 @@ public:
 
 // The wrapped shape answers the query, so the decorator only hands the arguments on.
 void hknpDecoratorShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query,
-                                       const hknpShapeQueryInfo& queryShapeInfo,
-                                       const hknpQueryFilterData& targetShapeFilterData,
-                                       const hknpShapeQueryInfo& targetShapeInfo,
+                                       const hknpShapeQueryInfo& targetShapeFilterData,
+                                       const hknpQueryFilterData& targetShapeInfo,
+                                       const hknpShapeQueryInfo& collector,
                                        hkArray<unsigned int, hkContainerHeapAllocator>* hits, hkAabb* nmpInOut) const
 {
-    m_coreShape->queryAabbImpl(queryContext, query, queryShapeInfo, targetShapeFilterData, targetShapeInfo, hits,
+    m_coreShape->queryAabbImpl(queryContext, query, targetShapeFilterData, targetShapeInfo, collector, hits,
                                nmpInOut);
 }
 }   // namespace ns_hknpDecoratorShape_queryPointImpl

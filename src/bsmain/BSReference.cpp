@@ -159,15 +159,15 @@ struct BSReference {
 };
 
 // Replaces the block's name with a heap copy of text.
-void BSReference::BSReference_SetName(const char* text) {
+void BSReference::BSReference_SetName(const char* apName) {
     char* old = pName;
     GetMemoryManager().Deallocate(old, false);
     pName = 0;
-    if (text) {
-        size_t length = strlen(text);
+    if (apName) {
+        size_t length = strlen(apName);
         pName = static_cast<char*>(GetMemoryManager().Allocate(length + 1, 0, false));
         if (pName) {
-            strcpy_s(pName, length + 1, text);
+            strcpy_s(pName, length + 1, apName);
         }
     }
 }
@@ -217,10 +217,10 @@ uint32_t NiStream_GetNumberOfLinkIDs(ObjectStream* stream);
 void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(NodeReferenceStorage* references, uint32_t count);
 void* NiStream_GetObjectFromLinkID(ObjectStream* stream);
 
-void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* stream)
+void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* arStream)
 {
-    NiObject_LinkObject(this, stream);
-    const uint32_t linkCount = NiStream_GetNumberOfLinkIDs(stream);
+    NiObject_LinkObject(this, arStream);
+    const uint32_t linkCount = NiStream_GetNumberOfLinkIDs(arStream);
     if (linkCount)
     {
         NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(&RefNodeA, linkCount);
@@ -230,8 +230,8 @@ void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* stream)
             size_t pairCount = pairs;
             do
             {
-                SceneNode* node = static_cast<SceneNode*>(NiStream_GetObjectFromLinkID(stream));
-                SceneObject* child = static_cast<SceneObject*>(NiStream_GetObjectFromLinkID(stream));
+                SceneNode* node = static_cast<SceneNode*>(NiStream_GetObjectFromLinkID(arStream));
+                SceneObject* child = static_cast<SceneObject*>(NiStream_GetObjectFromLinkID(arStream));
                 if (node && child)
                     node->dispatch[58](node, child, false);
             } while (--pairCount);
@@ -458,12 +458,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141cfbb30
-bool BSNodeReferences::AddParentRef(BSStream& stream, NiObject* object) {
-    if (object) {
-        NiAVObject* child = object->IsKindOf(&NiAVObject_ms_RTTI) ? static_cast<NiAVObject*>(object) : nullptr;
+bool BSNodeReferences::AddParentRef(BSStream& arStream, NiObject* apObject) {
+    if (apObject) {
+        NiAVObject* child = apObject->IsKindOf(&NiAVObject_ms_RTTI) ? static_cast<NiAVObject*>(apObject) : nullptr;
         if (child) {
             NiNode* parent = child->GetParent();
-            if (parent && stream.GetObjectReference(parent->GetName().QString())) {
+            if (parent && arStream.GetObjectReference(parent->GetName().QString())) {
                 m_parentReferences.Add(child);
                 return true;
             }
@@ -581,12 +581,12 @@ struct StringArray
 };
 
 // src: New Vegas growable array reference.
-unsigned int StringArray::NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAtGrow(unsigned int index, char* const& element)
+unsigned int StringArray::NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAtGrow(unsigned int uiIndex, char* const& element)
 {
-    if (index >= capacity)
-        NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(index + growth);
-    NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAt(index, element);
-    return index;
+    if (uiIndex >= capacity)
+        NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(uiIndex + growth);
+    NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAt(uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAtGrow
 
@@ -608,14 +608,14 @@ struct PointerArray
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* array, uint16_t newSize)
+void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* array, uint16_t uiMaxSize)
 {
-    if (newSize == array->capacity)
+    if (uiMaxSize == array->capacity)
         return;
 
-    if (newSize < array->size)
+    if (uiMaxSize < array->size)
     {
-        for (uint16_t i = newSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->size; ++i)
         {
             if (array->data[i])
             {
@@ -623,15 +623,15 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
                 --array->count;
             }
         }
-        array->size = newSize;
+        array->size = uiMaxSize;
     }
 
     void** oldData = array->data;
-    array->capacity = newSize;
+    array->capacity = uiMaxSize;
 
-    if (newSize != 0)
+    if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = oldData[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)

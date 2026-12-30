@@ -510,13 +510,13 @@ namespace ns_Scaleform_Render_Color_SetHSI {
     void SetHSI(float h, float s, float v);
 };
 void Scaleform_Render_Color_ConvertHSIToRGB(double a, double b, double c, double* o1, double* o2, double* o3);
-void Color::SetHSI(float h, float s, float v)
+void Color::SetHSI(float h, float s, float i)
 {
-    double r, g, b;
-    Scaleform_Render_Color_ConvertHSIToRGB(h, s, v, &r, &g, &b);
-    this->r = (uint8_t)((float)r * 255.0f);
-    this->g = (uint8_t)((float)g * 255.0f);
-    this->b = (uint8_t)((float)b * 255.0f);
+    double tR, tG, tB;
+    Scaleform_Render_Color_ConvertHSIToRGB(h, s, i, &tR, &tG, &tB);
+    this->r = (uint8_t)((float)tR * 255.0f);
+    this->g = (uint8_t)((float)tG * 255.0f);
+    this->b = (uint8_t)((float)tB * 255.0f);
 }
 }   // namespace ns_Scaleform_Render_Color_SetHSI
 

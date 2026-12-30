@@ -527,10 +527,10 @@ struct Generator : GeneratorHead {
     Generator(void* flag);
 };
 
-Generator::Generator(void* flag)
-    : GeneratorHead(flag)
+Generator::Generator(void* gen)
+    : GeneratorHead(gen)
 {
-    hkbParametricMotionGenerator_copyNode(this, flag, 0);
+    hkbParametricMotionGenerator_copyNode(this, gen, 0);
 }
 }   // namespace ns_hkbParametricMotionGenerator_ctor_2
 
@@ -604,37 +604,37 @@ public:
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorOut) const;
 };
 
-bool hkbParametricMotionGenerator::isValid(const hkbCharacter* character, hkStringPtr& errorOut) const {
+bool hkbParametricMotionGenerator::isValid(const hkbCharacter* character, hkStringPtr& errorString) const {
     if (m_motionSpace == 0) {
-        errorOut = "Motion space type must be selected";
+        errorString = "Motion space type must be selected";
         return false;
     }
     if (m_generators.getSize() < 3) {
-        errorOut = "You must have at least three clip generators.";
+        errorString = "You must have at least three clip generators.";
         return false;
     }
     for (int i = 0; i < m_generators.getSize(); ++i) {
         hkbClipGenerator* clip = m_generators[i];
         if (!clip) {
-            errorOut = "At least one of the child clips is null.";
+            errorString = "At least one of the child clips is null.";
             return false;
         }
         if (clip->m_type != 4) {
-            errorOut = "hkbParametricMotionGenerator must only contain clip generators.";
+            errorString = "hkbParametricMotionGenerator must only contain clip generators.";
             return false;
         }
-        if (!clip->isValid(character, errorOut)) {
+        if (!clip->isValid(character, errorString)) {
             return false;
         }
         if (clip->m_animationControl && clip->m_animationControl->m_binding && clip->m_animationControl->m_binding->m_animation) {
             hkaAnimatedReferenceFrame* frame = clip->m_animationControl->m_binding->m_animation->m_extractedMotion;
             if (!frame || frame->m_frameType != 2) {
-                errorOut = "All clips must contain parameterized extracted motion.";
+                errorString = "All clips must contain parameterized extracted motion.";
                 return false;
             }
         }
     }
-    return hkbProceduralBlenderGenerator::isValid(character, errorOut);
+    return hkbProceduralBlenderGenerator::isValid(character, errorString);
 }
 }   // namespace ns_hkbParametricMotionGenerator_isValid_hkbCharacter
 
@@ -791,12 +791,12 @@ void hkbParametricMotionGenerator::computeBlendWeights(hkReal* blendWeightsOut) 
         vec.set(m_xAxisParameterValue, m_yAxisParameterValue, 0.0f, 0.0f);
         hkVector4f animSpaceParam;
         paramToAnimationSpace(vec, animSpaceParam);
-        hkVector4f clampedParam;
-        clampAnimationSpaceParam(animSpaceParam, clampedParam);
+        hkVector4f coordinates;
+        clampAnimationSpaceParam(animSpaceParam, coordinates);
 
         hkLocalArray<int> activeGeneratorIndices(3);
         vec.setZero();
-        sampleWeights(clampedParam, activeGeneratorIndices, vec);
+        sampleWeights(coordinates, activeGeneratorIndices, vec);
 
         const int n = activeGeneratorIndices.getSize();
         if (n > 0) {
@@ -926,13 +926,13 @@ public:
 
 // addr: 0x1419b2180
 // src: reasoned from instruction sequence matching
-void hkbParametricMotionGenerator::hkbParametricMotionGenerator_clampAnimationSpaceParam(const hkVector4f& in, hkVector4f& out) const {
-    out.m_quad = in.m_quad;
-    __m128 m1 = _mm_cmplt_ps(m_max.m_quad, out.m_quad);
-    __m128 r = _mm_or_ps(_mm_andnot_ps(m1, out.m_quad), _mm_and_ps(m_max.m_quad, m1));
-    out.m_quad = r;
+void hkbParametricMotionGenerator::hkbParametricMotionGenerator_clampAnimationSpaceParam(const hkVector4f& inAnimSpaceParam, hkVector4f& outAnimSpacePt) const {
+    outAnimSpacePt.m_quad = inAnimSpaceParam.m_quad;
+    __m128 m1 = _mm_cmplt_ps(m_max.m_quad, outAnimSpacePt.m_quad);
+    __m128 r = _mm_or_ps(_mm_andnot_ps(m1, outAnimSpacePt.m_quad), _mm_and_ps(m_max.m_quad, m1));
+    outAnimSpacePt.m_quad = r;
     r = _mm_cmplt_ps(r, m_min.m_quad);
-    out.m_quad = _mm_or_ps(_mm_andnot_ps(r, out.m_quad), _mm_and_ps(m_min.m_quad, r));
+    outAnimSpacePt.m_quad = _mm_or_ps(_mm_andnot_ps(r, outAnimSpacePt.m_quad), _mm_and_ps(m_min.m_quad, r));
 }
 }   // namespace ns_hkbParametricMotionGenerator_clampAnimationSpaceParam
 
@@ -1222,10 +1222,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbParametricMotionGenerator_operator_new(unsigned long long value)
+void hkbParametricMotionGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbParametricMotionGenerator_operator_new
 
@@ -1663,15 +1663,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkRefPtr_hkbGenerator_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkRefPtr_hkbGenerator_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -1880,8 +1880,8 @@ struct hkRefPtr {
     }
 };
 
-void target(hkRefPtr* dst, const hkRefPtr* src, int32_t num) {
-    for (int32_t i = 0; i < num; ++i) {
+void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
+    for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
 }
@@ -1977,9 +1977,9 @@ struct hkArrayBase {
 };
 
 // src: PC_PDB_2019 0x1419b2fc0
-hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a) {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t minSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
@@ -1992,12 +1992,12 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
     for (int32_t i = oldSize - newSize - 1; i >= 0; --i) {
         destroyBase[i].~hkRefPtr();
     }
-    const hkRefPtr* srcAssign = other.m_data;
+    const hkRefPtr* srcAssign = a.m_data;
     hkRefPtr* dstAssign = m_data;
     for (int32_t i = 0; i < minSize; ++i) {
         dstAssign[i] = srcAssign[i];
     }
-    const hkRefPtr* src = other.m_data + minSize;
+    const hkRefPtr* src = a.m_data + minSize;
     hkRefPtr* dst = m_data + minSize;
     int32_t extra = newSize - minSize;
     for (int32_t i = 0; i < extra; ++i) {

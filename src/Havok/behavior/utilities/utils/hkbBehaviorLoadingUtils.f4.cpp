@@ -154,24 +154,24 @@ public:
 // Loads a behavior graph and, recursively, every behavior its reference generators name; graphs already in the
 // map are shared.
 // src: PC_PDB_2019 0x1418b7230
-hkbBehaviorGraph* hkbBehaviorLoadingUtils::loadBehavior(const char* rootDirectory, const char* behaviorFilename,
+hkbBehaviorGraph* hkbBehaviorLoadingUtils::loadBehavior(const char* behaviorPath, const char* behaviorFilename,
                                                         hkbAssetLoader& assetLoader,
-                                                        hkStringMap<hkbBehaviorGraph*, hkContainerHeapAllocator>& behaviorMap)
+                                                        hkStringMap<hkbBehaviorGraph*, hkContainerHeapAllocator>& loadedBehaviors)
 {
-    if (!behaviorMap.hasKey(behaviorFilename)) {
+    if (!loadedBehaviors.hasKey(behaviorFilename)) {
         hkbBehaviorGraph* behavior =
-            static_cast<hkbBehaviorGraph*>(assetLoader.loadAsset(rootDirectory, behaviorFilename, hkbBehaviorGraphClass));
+            static_cast<hkbBehaviorGraph*>(assetLoader.loadAsset(behaviorPath, behaviorFilename, hkbBehaviorGraphClass));
         if (behavior) {
-            behaviorMap.insert(behaviorFilename, behavior);
+            loadedBehaviors.insert(behaviorFilename, behavior);
 
-            hkArray<hkbNode*, hkContainerTempAllocator> nodes;
-            hkbUtils::collectNodesByClass(hkbBehaviorReferenceGeneratorClass, behavior->m_rootGenerator, 0, 12, nodes);
-            for (int i = 0; i < nodes.getSize(); i++) {
-                hkbBehaviorReferenceGenerator* reference = static_cast<hkbBehaviorReferenceGenerator*>(nodes[i]);
+            hkArray<hkbNode*, hkContainerTempAllocator> behaviorReferenceInstances;
+            hkbUtils::collectNodesByClass(hkbBehaviorReferenceGeneratorClass, behavior->m_rootGenerator, 0, 12, behaviorReferenceInstances);
+            for (int i = 0; i < behaviorReferenceInstances.getSize(); i++) {
+                hkbBehaviorReferenceGenerator* reference = static_cast<hkbBehaviorReferenceGenerator*>(behaviorReferenceInstances[i]);
                 const char* name = reference->m_behaviorName.cString();
                 hkbBehaviorGraph* referencedBehavior = 0;
                 if (name) {
-                    referencedBehavior = loadBehavior(rootDirectory, name, assetLoader, behaviorMap);
+                    referencedBehavior = loadBehavior(behaviorPath, name, assetLoader, loadedBehaviors);
                 }
                 reference->setBehavior(referencedBehavior);
                 if (referencedBehavior) {
@@ -181,7 +181,7 @@ hkbBehaviorGraph* hkbBehaviorLoadingUtils::loadBehavior(const char* rootDirector
         }
         return behavior;
     } else {
-        hkbBehaviorGraph* behavior = behaviorMap.getWithDefault(behaviorFilename, 0);
+        hkbBehaviorGraph* behavior = loadedBehaviors.getWithDefault(behaviorFilename, 0);
         if (behavior) {
             behavior->addReference();
         }
@@ -415,11 +415,11 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
                                         hkbAssetLoader &assetLoader, hkbBehaviorGraph *rootBehavior,
                                         const hkaSkeleton &skeleton, const char *animationPath,
                                         const hkStringMap<int, hkContainerHeapAllocator> *annotationToEventIdMap,
-                                        const hkArrayBase<const char *> *animationAssetsToLoad,
+                                        const hkArrayBase<const char *> *assetsToLoad,
                                         hkPointerMap<void *, int, hkContainerHeapAllocator> *animationAssetsToLoadCountMap) {
   hkbBehaviorLinkingUtils::initAnimationBindingSet(stringData, bindingSet);
   loadAnimations(stringData, bindingSet, assetLoader, skeleton, animationPath, annotationToEventIdMap,
-                 animationAssetsToLoad, animationAssetsToLoadCountMap, 0);
+                 assetsToLoad, animationAssetsToLoadCountMap, 0);
   if (rootBehavior) {
     hkArray<hkbUtils::NodeBehaviorPair> clipsFailingToLink;
     hkbBehaviorLinkingUtils::linkClipBindings(stringData, rootBehavior, clipsFailingToLink);
@@ -430,16 +430,16 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
           static_cast<hkaAnimationBinding *>(assetLoader.loadAsset(animationPath, animationName, hkaAnimationBindingClass));
       hkaDefaultAnimationControl *control = new hkaDefaultAnimationControl(binding, true, -1);
       if (binding == 0) {
-        char text[512];
-        hkErrStream stream(text, sizeof(text));
-        stream << "Could not load fallback animation " << animationName;
-        hkError_messageWarning(0xc77182a1, text, "Utils\\hkbBehaviorLoadingUtils.cpp", 155);
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof(assertBuf));
+        ostr << "Could not load fallback animation " << animationName;
+        hkError_messageWarning(0xc77182a1, assertBuf, "Utils\\hkbBehaviorLoadingUtils.cpp", 155);
       } else {
-        char text[512];
+        char assertBuf[512];
         {
-          hkErrStream stream(text, sizeof(text));
-          stream << str_Animation_loaded_directly_from_clip_s_an << animationName << "\"; it will not be automatically unloaded.";
-          hkError_messageWarning(0x16d3be86, text, "Utils\\hkbBehaviorLoadingUtils.cpp", 159);
+          hkErrStream ostr(assertBuf, sizeof(assertBuf));
+          ostr << str_Animation_loaded_directly_from_clip_s_an << animationName << "\"; it will not be automatically unloaded.";
+          hkError_messageWarning(0x16d3be86, assertBuf, "Utils\\hkbBehaviorLoadingUtils.cpp", 159);
         }
         hkaAnimation *animation = binding->m_animation;
         if (animation && animation->requiresSkeleton() && binding->m_animation->getSkeleton() == 0) {
@@ -541,26 +541,26 @@ private:
 
 // src: PC_PDB_2019 0x1418b78c0
 hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *stringData,
-    hkbAnimationBindingSet *bindingSet, hkbAssetLoader &assetLoader, const hkaSkeleton &skeleton,
+    hkbAnimationBindingSet *abs, hkbAssetLoader &assetLoader, const hkaSkeleton &skeleton,
     const char *animationPath, const hkStringMap<int, hkContainerHeapAllocator> *annotationToEventIdMap,
-    const hkArrayBase<const char *> *animationAssetsToLoad,
+    const hkArrayBase<const char *> *assetsToLoad,
     hkPointerMap<void *, int, hkContainerHeapAllocator> *animationAssetsToLoadCountMap,
     hkArray<hkBool, hkContainerHeapAllocator> *bindingIndicesUpdated)
 {
-  if (!stringData || !bindingSet || bindingSet->m_bindings.getSize() == 0) {
+  if (!stringData || !abs || abs->m_bindings.getSize() == 0) {
     return false;
   }
 
   if (bindingIndicesUpdated) {
     bindingIndicesUpdated->clear();
-    bindingIndicesUpdated->setSize(bindingSet->m_bindings.getSize(), false);
+    bindingIndicesUpdated->setSize(abs->m_bindings.getSize(), false);
   }
 
-  hkStringMap<int, hkContainerHeapAllocator> animationAssetsToLoadMap;
-  if (animationAssetsToLoad) {
-    animationAssetsToLoadMap.reserve(animationAssetsToLoad->getSize());
-    for (int i = 0; i < animationAssetsToLoad->getSize(); i++) {
-      animationAssetsToLoadMap.insert((*animationAssetsToLoad)[i], 0);
+  hkStringMap<int, hkContainerHeapAllocator> assetLookupMap;
+  if (assetsToLoad) {
+    assetLookupMap.reserve(assetsToLoad->getSize());
+    for (int i = 0; i < assetsToLoad->getSize(); i++) {
+      assetLookupMap.insert((*assetsToLoad)[i], 0);
     }
   }
 
@@ -570,8 +570,8 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
     const hkbAssetBundleStringData &bundleStrings = stringData->m_animationBundleNameData[bundleIndex];
     const char *bundleName = bundleStrings.m_bundleName.cString();
     if (bundleName) {
-      if (!animationAssetsToLoad || animationAssetsToLoadMap.hasKey(bundleName)) {
-        if (!bindingSet->m_assetBundles[bundleIndex] && !bindingSet->m_bindings[animationIndex]->m_binding) {
+      if (!assetsToLoad || assetLookupMap.hasKey(bundleName)) {
+        if (!abs->m_assetBundles[bundleIndex] && !abs->m_bindings[animationIndex]->m_binding) {
           const char *filename = bundleName;
           if (bundleIndex < stringData->m_animationBundleFilenameData.getSize() && stringData->m_animationBundleFilenameData[bundleIndex].m_bundleName.cString()) {
             filename = stringData->m_animationBundleFilenameData[bundleIndex].m_bundleName.cString();
@@ -581,7 +581,7 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
             if (animationAssetsToLoadCountMap) {
               animationAssetsToLoadCountMap->insert(bundle, animationAssetsToLoadCountMap->getWithDefault(bundle, 0) + 1);
             }
-            bindingSet->m_assetBundles[bundleIndex].setAndDontIncrementRefCount(bundle);
+            abs->m_assetBundles[bundleIndex].setAndDontIncrementRefCount(bundle);
             bundle->m_name = bundleName;
             for (int j = 0; j < bundle->m_assets.getSize(); j++) {
               const hkRefVariant &asset = bundle->m_assets[j];
@@ -589,7 +589,7 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
                 (*bindingIndicesUpdated)[animationIndex + j] = true;
               }
               hkaAnimationBinding *binding = static_cast<hkaAnimationBinding *>(asset.val());
-              if (assignAnimationBinding(bindingSet->m_bindings[animationIndex + j], binding, annotationToEventIdMap, skeleton)) {
+              if (assignAnimationBinding(abs->m_bindings[animationIndex + j], binding, annotationToEventIdMap, skeleton)) {
                 binding->addReference();
                 bindingsChanged = true;
               }
@@ -601,8 +601,8 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
       for (int j = 0; j < bundleStrings.m_assetNames.getSize(); j++) {
         int bindingIndex = animationIndex + j;
         const char *assetName = bundleStrings.m_assetNames[j].cString();
-        if (!animationAssetsToLoad || animationAssetsToLoadMap.hasKey(assetName)) {
-          if (!bindingSet->m_bindings[bindingIndex]->m_binding) {
+        if (!assetsToLoad || assetLookupMap.hasKey(assetName)) {
+          if (!abs->m_bindings[bindingIndex]->m_binding) {
             const char *filename = assetName;
             if (stringData->m_animationBundleFilenameData.getSize() != 0 &&
                 j < stringData->m_animationBundleFilenameData[0].m_assetNames.getSize() && stringData->m_animationBundleFilenameData[0].m_assetNames[j].cString()) {
@@ -616,7 +616,7 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
               if (bindingIndicesUpdated) {
                 (*bindingIndicesUpdated)[bindingIndex] = true;
               }
-              if (assignAnimationBinding(bindingSet->m_bindings[bindingIndex], binding, annotationToEventIdMap, skeleton)) {
+              if (assignAnimationBinding(abs->m_bindings[bindingIndex], binding, annotationToEventIdMap, skeleton)) {
                 bindingsChanged = true;
               }
             }
@@ -700,25 +700,25 @@ public:
 
 // src: PC_PDB_2019 0x1418b7ec0
 hkBool hkbBehaviorLoadingUtils::unloadAnimations(const hkbCharacterStringData *stringData,
-                                                 hkbAnimationBindingSet *bindingSet, hkbAssetLoader &assetLoader,
+                                                 hkbAnimationBindingSet *abs, hkbAssetLoader &assetLoader,
                                                  const char *animationPath,
-                                                 const hkArrayBase<const char *> *animationAssetsToUnload,
+                                                 const hkArrayBase<const char *> *assetsToUnload,
                                                  hkPointerMap<void *, int> *animationAssetsToLoadCountMap,
                                                  hkArray<hkBool> *bindingIndicesUpdated) {
-  if (!stringData || !bindingSet || bindingSet->m_bindings.getSize() == 0)
+  if (!stringData || !abs || abs->m_bindings.getSize() == 0)
     return false;
 
   if (bindingIndicesUpdated) {
     hkArray<hkBool> &updated = *bindingIndicesUpdated;
     updated.clear();
-    updated.setSize(bindingSet->m_bindings.getSize(), false);
+    updated.setSize(abs->m_bindings.getSize(), false);
   }
 
-  hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> assetsToUnload((hkStringMapOperations()));
-  if (animationAssetsToUnload) {
-    assetsToUnload.reserve(animationAssetsToUnload->getSize());
-    for (int i = 0; i < animationAssetsToUnload->getSize(); i++)
-      assetsToUnload.insert((hkUlong)(*animationAssetsToUnload)[i], 0);
+  hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> assetLookupMap((hkStringMapOperations()));
+  if (assetsToUnload) {
+    assetLookupMap.reserve(assetsToUnload->getSize());
+    for (int i = 0; i < assetsToUnload->getSize(); i++)
+      assetLookupMap.insert((hkUlong)(*assetsToUnload)[i], 0);
   }
 
   hkBool changed = false;
@@ -728,15 +728,15 @@ hkBool hkbBehaviorLoadingUtils::unloadAnimations(const hkbCharacterStringData *s
     const char *bundleName = bundleData.m_bundleName.cString();
     if (bundleName) {
       hkbAssetBundle *bundle = 0;
-      if (!animationAssetsToUnload || assetsToUnload.hasKey((hkUlong)bundleName))
-        bundle = bindingSet->m_assetBundles[b];
-      if (bundle && bindingSet->m_bindings[bindingIndex]->m_binding.val()) {
+      if (!assetsToUnload || assetLookupMap.hasKey((hkUlong)bundleName))
+        bundle = abs->m_assetBundles[b];
+      if (bundle && abs->m_bindings[bindingIndex]->m_binding.val()) {
         for (int i = 0; i < bundle->m_assets.getSize(); i++) {
           if (bindingIndicesUpdated)
             (*bindingIndicesUpdated)[bindingIndex + i] = true;
-          bindingSet->m_bindings[bindingIndex + i]->m_binding = 0;
+          abs->m_bindings[bindingIndex + i]->m_binding = 0;
         }
-        bindingSet->m_assetBundles[b] = 0;
+        abs->m_assetBundles[b] = 0;
         changed = true;
         int count = 1;
         if (animationAssetsToLoadCountMap) {
@@ -759,13 +759,13 @@ hkBool hkbBehaviorLoadingUtils::unloadAnimations(const hkbCharacterStringData *s
       for (int j = 0; j < bundleData.m_assetNames.getSize(); j++) {
         int index = bindingIndex + j;
         const char *assetName = bundleData.m_assetNames[j].cString();
-        if (animationAssetsToUnload && !assetsToUnload.hasKey((hkUlong)assetName))
+        if (assetsToUnload && !assetLookupMap.hasKey((hkUlong)assetName))
           continue;
-        if (!bindingSet->m_bindings[index]->m_binding.val())
+        if (!abs->m_bindings[index]->m_binding.val())
           continue;
         if (bindingIndicesUpdated)
           (*bindingIndicesUpdated)[index] = true;
-        hkbAnimationBindingWithTriggers *bwt = bindingSet->m_bindings[index];
+        hkbAnimationBindingWithTriggers *bwt = abs->m_bindings[index];
         int count = 1;
         if (animationAssetsToLoadCountMap) {
           count = animationAssetsToLoadCountMap->getWithDefault(bwt->m_binding.val(), 0);

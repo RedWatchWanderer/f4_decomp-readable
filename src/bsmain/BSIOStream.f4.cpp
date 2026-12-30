@@ -71,14 +71,14 @@ struct BSIStream {
     BSIStream* Ctor(const char* fileName, void* loc, bool flag);
 };
 
-BSIStream* BSIStream::Ctor(const char* fileName, void* loc, bool flag)
+BSIStream* BSIStream::Ctor(const char* apNameText, void* apOptionalStart, bool abFullReadHint)
 {
     {
         InitObj init;
 
-        if (BSResource_GetOrCreateStream(fileName, &init.sp, 0, loc) == 0) {
+        if (BSResource_GetOrCreateStream(apNameText, &init.sp, 0, apOptionalStart) == 0) {
             Stream* s = init.sp.ptr;
-            bool b = (flag && true);
+            bool b = (abFullReadHint && true);
             long mask = b ? 0xE : 0xA;
             long cur;
             do {
@@ -454,8 +454,8 @@ public:
     virtual ~BSOStream();
 };
 // src: PC_PDB_2019 0x141cc5e60
-BSOStream::BSOStream(const char* path, BSResource::Location* location)
-    : BSTIOStream::TOStream<BSIOStreamTraits>(BSIOStreamTraits(path, location)) {}
+BSOStream::BSOStream(const char* apNameText, BSResource::Location* apOptionalStart)
+    : BSTIOStream::TOStream<BSIOStreamTraits>(BSIOStreamTraits(apNameText, apOptionalStart)) {}
 }   // namespace ns_BSOStream_ctor_char
 
 // @f4 0x141cc5f80

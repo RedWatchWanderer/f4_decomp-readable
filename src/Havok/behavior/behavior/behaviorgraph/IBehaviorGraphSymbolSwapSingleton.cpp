@@ -42,19 +42,19 @@ struct hkbBehaviorGraph
 };
 
 // Adjusts the value through the manager when both objects take part, otherwise through the target's modifier.
-uint32_t hkbBehaviorGraph::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(hkbBehaviorGraph* target, uint32_t value)
+uint32_t hkbBehaviorGraph::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(hkbBehaviorGraph* arLocalTemplate, uint32_t aiInternalID)
 {
     Manager* manager = IBehaviorGraphSymbolSwapSingleton_pInstance;
-    if (manager && m_isActive && this != target && target->m_userData)
+    if (manager && m_isActive && this != arLocalTemplate && arLocalTemplate->m_userData)
     {
-        return manager->Adjust(this, target, value);
+        return manager->Adjust(this, arLocalTemplate, aiInternalID);
     }
-    hkbSymbolIdMap* modifier = target->m_eventIdMap;
+    hkbSymbolIdMap* modifier = arLocalTemplate->m_eventIdMap;
     if (!modifier)
     {
-        return value;
+        return aiInternalID;
     }
-    return modifier->Adjust(value);
+    return modifier->Adjust(aiInternalID);
 }
 
 // @f4 0x1418a4de0

@@ -15,10 +15,10 @@ struct Iterator
 };
 
 // Constructor.
-Iterator* Iterator::Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32_t value)
+Iterator* Iterator::Scaleform_Render_RenderQueue_Iterator_ctor(void* pq, uint32_t pos)
 {
-    this->pointer = pointer;
-    this->value = value;
+    this->pointer = pq;
+    this->value = pos;
     return this;
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor

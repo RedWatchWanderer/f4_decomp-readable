@@ -160,10 +160,10 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-NiSphereBV::NiSphereBV(float radius, NiPoint3& center)
+NiSphereBV::NiSphereBV(float fRadius, NiPoint3& kCenter)
 {
-    sphere.center = center;
-    sphere.radius = radius;
+    sphere.center = kCenter;
+    sphere.radius = fRadius;
 }
 }   // namespace ns_NiSphereBV_ctor
 
@@ -203,39 +203,39 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     int64_t *v1;
     int64_t v2;
     SphereBV *v3;
-    float home_8;
-    uint64_t home_10;
-    uint64_t home_18;
-    float m_s38[3];
-    uint8_t s28[16];
-    uint8_t s18[16];
+    float fRadius;
+    uint64_t fExtent0;
+    uint64_t fExtent1;
+    float kCenter[3];
+    uint8_t kAxis0[16];
+    uint8_t kAxis1[16];
 
-    ((NiPoint3 *)(m_s38))->LoadBinary(*(NiStream *)(a1));
-    ((NiPoint3 *)(s28))->LoadBinary(*(NiStream *)(a1));
-    ((NiPoint3 *)(s18))->LoadBinary(*(NiStream *)(a1));
+    ((NiPoint3 *)(kCenter))->LoadBinary(*(NiStream *)(a1));
+    ((NiPoint3 *)(kAxis0))->LoadBinary(*(NiStream *)(a1));
+    ((NiPoint3 *)(kAxis1))->LoadBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x28))(v1,(uint8_t *)(&home_10),4));
+    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x28))(v1,(uint8_t *)(&fExtent0),4));
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x28))(v1,(uint8_t *)(&home_18),4));
+    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x28))(v1,(uint8_t *)(&fExtent1),4));
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint32_t *, uint64_t))(*v1 + 0x28))(v1,(uint32_t *)(&home_8),4));
+    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint32_t *, uint64_t))(*v1 + 0x28))(v1,(uint32_t *)(&fRadius),4));
     v1[1] = v1[1] + v2;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
     if (v3) {
-        float r = home_8;
+        float r = fRadius;
         v3->vt = &NiSphereBV_vftable;
         v3->c[0] = NiPoint3_ZERO;
         v3->c[1] = NiPoint3_ZERO_y;
         v3->c[2] = NiPoint3_ZERO_z;
         v3->r = 0;
-        v3->c[0] = m_s38[0];
-        v3->c[1] = m_s38[1];
-        v3->c[2] = m_s38[2];
+        v3->c[0] = kCenter[0];
+        v3->c[1] = kCenter[1];
+        v3->c[2] = kCenter[2];
         v3->r = r;
         return (NiBoundingVolume *)(v3);
     }
@@ -486,13 +486,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141bf0cc0
-bool NiSphereBV::SphereSphereTestIntersect(float time, const NiBoundingVolume& first,
-    const NiPoint3& firstVelocity, const NiBoundingVolume& second,
-    const NiPoint3& secondVelocity)
+bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& kABV0,
+    const NiPoint3& kV0, const NiBoundingVolume& kABV1,
+    const NiPoint3& kV1)
 {
-    const NiSphereBV& firstSphere = static_cast<const NiSphereBV&>(first);
-    const NiSphereBV& secondSphere = static_cast<const NiSphereBV&>(second);
-    const NiPoint3 velocity = secondVelocity - firstVelocity;
+    const NiSphereBV& firstSphere = static_cast<const NiSphereBV&>(kABV0);
+    const NiSphereBV& secondSphere = static_cast<const NiSphereBV&>(kABV1);
+    const NiPoint3 velocity = kV1 - kV0;
     const float speedSquared = velocity.SqrLength();
     const NiPoint3 separation = secondSphere.center - firstSphere.center;
     const float distanceSquared = separation.SqrLength();
@@ -501,12 +501,12 @@ bool NiSphereBV::SphereSphereTestIntersect(float time, const NiBoundingVolume& f
     if (speedSquared > 0.0f) {
         const float projection = separation.Dot(velocity);
         if (!(projection > 0.0f)) {
-            const float scaledTime = speedSquared * time;
+            const float scaledTime = speedSquared * fTime;
             if (!(-scaledTime > projection)) {
                 return distanceSquared * speedSquared - projection * projection <=
                     radiusSquared * speedSquared;
             }
-            return (projection * 2.0f + scaledTime) * time + distanceSquared <= radiusSquared;
+            return (projection * 2.0f + scaledTime) * fTime + distanceSquared <= radiusSquared;
         }
     }
     return radiusSquared >= distanceSquared;

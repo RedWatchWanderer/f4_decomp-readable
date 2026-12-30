@@ -179,8 +179,8 @@ void CombatCoveredPath::UpdateCoveredPath() {
             BeginPath();
         }
     } else if (spCoveredPath->GetState() == Arrived) {
-        ResolvedActor resolved(hActor);
-        Actor* actor = resolved.actor;
+        ResolvedActor spactor(hActor);
+        Actor* actor = spactor.actor;
         float delay;
         if (ShouldPeek(actor)) {
             NiPoint3 aim = spSuppressiveFireBehavior
@@ -190,7 +190,7 @@ void CombatCoveredPath::UpdateCoveredPath() {
             void* storage = operator_new(sizeof(CombatAimController));
             if (storage) {
                 controller = CombatAimController_ctor_NiPoint3(static_cast<CombatAimController*>(storage),
-                    GetCombatController(resolved.owner), 2,
+                    GetCombatController(spactor.owner), 2,
                     NiPoint3(aim.x, aim.y, aim.z + reinterpret_cast<const ActorMovementView*>(actor)->GetEyeHeight()));
             } else {
                 controller = 0;
@@ -207,18 +207,18 @@ void CombatCoveredPath::UpdateCoveredPath() {
         spSuppressiveFireBehavior = 0;
         SetState(eState);
         eInternalState = 0;
-        if (GetCombatController(resolved.owner)) {
+        if (GetCombatController(spactor.owner)) {
             CombatDelegateBase delegate;
             CombatPtr_ctor(&delegate.Ptr, this);
             typedef CombatDelegateUtilities::CombatDelegateFactory1<CombatCoveredPath, void,
                 CombatSuppressiveFireRequest&> Factory;
             delegate.pFunction = &Factory::EvaluateFunction<&CombatCoveredPath::ProcessEvent>;
-            CombatEventSource_Register(GetCombatController(resolved.owner), CombatEventT_CombatSuppressiveFireRequest_uiEventID, delegate);
+            CombatEventSource_Register(GetCombatController(spactor.owner), CombatEventT_CombatSuppressiveFireRequest_uiEventID, delegate);
         }
     } else if (spCoveredPath->IsActive() && AITimer_fTimer - CoverTimer.fStartTime >= CoverTimer.fTargetTime) {
         StartTimer(CoverTimer, fCombatCoveredPathCheckCoverLocationTime_uValue_str);
-        ResolvedActor resolved(hActor);
-        Actor* actor = resolved.actor;
+        ResolvedActor spactor(hActor);
+        Actor* actor = spactor.actor;
         if (actor && spCoverLocation) {
             CombatRange range = { fCombatCoveredPathCheckCoverLocationMinRange_uValue_str, real_7f7fffff };
             if (!CombatCoverActorUtilities_CheckCoverLocation(actor, spCoverLocation, range)) {

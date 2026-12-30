@@ -130,8 +130,8 @@ protected:
 // src: PC_PDB_2019 0x140bf5b60
 unsigned int WorkshopMenu::ShouldShowTagForSearch()
 {
-    unsigned int uiColumn = 0;
-    Workshop::WorkshopMenuNode* selectedNode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uiColumn);
+    unsigned int uicolumn = 0;
+    Workshop::WorkshopMenuNode* selectedNode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
     unsigned int showTagButton = 0;
     // Q14: Keep the resolved container and the visitor result in the enclosing scope.
     const NiPointer<TESObjectREFR> spWorkshopSharedCont(Workshop::QSharedWorkshopContainer());

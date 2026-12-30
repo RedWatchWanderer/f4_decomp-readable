@@ -1019,15 +1019,15 @@ void LockpickingMenu::OnLockOpen()
     if (!bCrimeChecked) {
         CheckForLockpickingCrime();
     }
-    BGSPickLockEvent kPickLockEvent(PlayerCharacter::GetSingleton(), LockpickingMenu_pLockTarget_S, LockpickingMenu_pLockTarget_S->IsCrimeToActivate());
-    BGSStoryEventManager::QInstance().AddEvent(kPickLockEvent);
+    BGSPickLockEvent pickLockEvent(PlayerCharacter::GetSingleton(), LockpickingMenu_pLockTarget_S, LockpickingMenu_pLockTarget_S->IsCrimeToActivate());
+    BGSStoryEventManager::QInstance().AddEvent(pickLockEvent);
     TESObjectREFR_UnLock(LockpickingMenu_pLockTarget_S);
     TESBoundObject* pKey = LockpickingMenu_pLockTarget_S->GetLock()->key;
     if (pKey) {
-        float fChance = 0.0f;
-        BGSObjectInstance kInstance(LockpickingMenu_pLockTarget_S, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_CHANCE_FOR_LOCKPICK_KEY, PlayerCharacter::GetSingleton(), &kInstance, &fChance);
-        if (BSRandom::UnsignedInt(0xFFFFFFFF) % 100 < (uint32_t)fChance) {
+        float fkeyChance = 0.0f;
+        BGSObjectInstance lockInstance(LockpickingMenu_pLockTarget_S, 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_CHANCE_FOR_LOCKPICK_KEY, PlayerCharacter::GetSingleton(), &lockInstance, &fkeyChance);
+        if (BSRandom::UnsignedInt(0xFFFFFFFF) % 100 < (uint32_t)fkeyChance) {
             PlayerCharacter::GetSingleton()->AddInventoryItem(pKey, BSTSmartPointer<ExtraDataList>(), 1, 0, 0, 0);
         }
     }
@@ -1107,12 +1107,12 @@ public:
 
 // Allocates and constructs a LockpickingMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<LockpickingMenu, &g_pLockpickingMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<LockpickingMenu, &g_pLockpickingMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x1C0);  // sizeof(LockpickingMenu)
     if (memory) {
-        return static_cast<LockpickingMenu*>(memory)->LockpickingMenu_ctor(message);
+        return static_cast<LockpickingMenu*>(memory)->LockpickingMenu_ctor(arMessage);
     }
     return 0;
 }

@@ -1159,46 +1159,46 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
     DebugText::Instance(true)->DeleteAllDebugText();
 
     if (aspREFR.m_pObject) {
-        BSString text;
+        BSString xMessage;
         DebugText::Instance(true)->Print("", x, static_cast<float>(top), 2, -1, -1.0f, 0, 0);
 
         if (DebugText_bFullHelp) {
-            NiPointer<TESObjectREFR> occupiedReference;
-            NiPointer<TESObjectREFR> seatedReference;
-            NiPointer<TESObjectREFR> linkedDoorReference;
+            NiPointer<TESObjectREFR> spfurn;
+            NiPointer<TESObjectREFR> spfur;
+            NiPointer<TESObjectREFR> splinkedDoor;
             const Actor* actor = Actor::FromReference(aspREFR.m_pObject);
             if (actor && actor->pCurrentProcess) {
                 RefHandle handle;
-                ResolvedReference furniture(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle), occupiedReference);
+                ResolvedReference furniture(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle), spfurn);
                 if (furniture.object) {
                     const unsigned int formID = furniture.object->iFormID;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_current_Furniture_s_08x, furniture.object->GetFormEditorID(), formID);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_current_Furniture_s_08x, furniture.object->GetFormEditorID(), formID);
                 }
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
             if (TESObjectREFR_GetOwner(aspREFR.m_pObject)) {
                 TESForm* owner = TESObjectREFR_GetOwner(aspREFR.m_pObject);
                 const unsigned int formID = owner->iFormID;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Owner_name_s_08x, owner->GetFormEditorID(), formID);
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Owner_name_s_08x, owner->GetFormEditorID(), formID);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (owner->cFormType == FactionForm) {
                     PlayerCharacter* player = pPlayer_2;
                     const int value = TESObjectREFR_GetValue(aspREFR.m_pObject);
                     if (PlayerCharacter_IsFriendAnOwner(player, owner, value)) {
                         const unsigned int factionID = owner->iFormID;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Player_is_friend_of_owner_faction_s_08x, owner->GetFormEditorID(), factionID);
-                        DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Player_is_friend_of_owner_faction_s_08x, owner->GetFormEditorID(), factionID);
+                        DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                         y += lineHeight;
                     }
                 }
             }
 
             if (aspREFR.m_pObject->GetExtraList()->GetCount() != 1) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Count_d, aspREFR.m_pObject->GetExtraList()->GetCount());
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Count_d, aspREFR.m_pObject->GetExtraList()->GetCount());
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
@@ -1209,8 +1209,8 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 timer = static_cast<const ExtraTimeLeft*>(BaseExtraList_GetExtraData(&extras->ExtraData, TimeLeft));
             }
             if (timer) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Time_Left_0_2f, timer->fTime);
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Time_Left_0_2f, timer->fTime);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
@@ -1218,23 +1218,23 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             if (Actor::FromReference(aspREFR.m_pObject) && seated->movementState.GetSitSleepState()) {
                 RefHandle current;
                 if (AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &current)->value == 0) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Furniture_UNKNOWN_UNKNOWN_index_u, AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Furniture_UNKNOWN_UNKNOWN_index_u, AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
                 } else {
                     RefHandle handle;
-                    ResolvedReference furniture(AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &handle), seatedReference);
+                    ResolvedReference furniture(AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &handle), spfur);
                     if (furniture.object) {
                         const unsigned int formID = furniture.object->iFormID;
                         const unsigned int index = AIProcess_GetFurnitureIndex(seated->pCurrentProcess);
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Furniture_s_08x_index_u, furniture.object->GetFormEditorID(), formID, index);
-                        DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Furniture_s_08x_index_u, furniture.object->GetFormEditorID(), formID, index);
+                        DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                         y += lineHeight;
                     }
                 }
             }
 
             if (TESObjectREFR_IsFurniture(aspREFR.m_pObject)) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Orentation_d_deg, static_cast<int>(RAD_TO_DEG_Console * aspREFR.m_pObject->angles.z));
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Orentation_d_deg, static_cast<int>(RAD_TO_DEG_Console * aspREFR.m_pObject->angles.z));
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
@@ -1243,12 +1243,12 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 const bool locked = (lock->cFlags & 1) != 0;
                 const Setting& level = *pLockLevelNames[REFR_LOCK_GetLockLevel(lock, aspREFR.m_pObject)];
                 const char* status = locked ? str_Locked : str_Unlocked;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Lock_s_s, level.uValue.str, status);
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Lock_s_s, level.uValue.str, status);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (lock->pKey) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Key_s, lock->pKey->name.GetFullName());
-                    DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Key_s, lock->pKey->name.GetFullName());
+                    DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                     y += lineHeight;
                 }
             }
@@ -1257,7 +1257,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 DoorTeleportData* teleport = TESObjectREFR_GetTeleport(aspREFR.m_pObject);
                 TESObjectCELL* cell = DoorTeleportData_GetTeleportCell(teleport);
                 RefHandle handle = teleport->hLinkedDoor;
-                ResolvedReference door(&handle, linkedDoorReference);
+                ResolvedReference door(&handle, splinkedDoor);
                 const char* cellName = "Unknown";
                 const char* doorName = cellName;
                 if (cell && cell->GetFullName())
@@ -1266,8 +1266,8 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                     cellName = str_Persistent;
                 if (door.object && TESObjectREFR_GetBaseFullName(door.object))
                     doorName = TESObjectREFR_GetBaseFullName(door.object);
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Teleport_Cell_s_Door_s, cellName, doorName);
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Teleport_Cell_s_Door_s, cellName, doorName);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
@@ -1283,24 +1283,24 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                     strcat_s(message, sizeof(message), str_OPEN);
                 if (action & OpenByDefault)
                     strcat_s(message, sizeof(message), str_OPEN_BY_DEFAULT);
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, message);
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, message);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
             if (TESObjectREFR_GetRefPersists(aspREFR.m_pObject) && !TESObjectREFR_GetPermanentlyPersistent(aspREFR.m_pObject)) {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&text, str_Promoted_By, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&xMessage, str_Promoted_By, 0);
                 ExtraPromotedRef* promoted = static_cast<ExtraPromotedRef*>(TESObjectREFR_GetExtraData(aspREFR.m_pObject, PromotedRef));
                 if (promoted && promoted->owners.size > 0) {
-                    bool first = true;
-                    PromotionDisplay display = {first, text};
+                    bool bfirst = true;
+                    PromotionDisplay display = {bfirst, xMessage};
                     ExtraPromotedRef_Lock.Lock();
                     BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(&promoted->owners, display);
                     ExtraPromotedRef_Lock.Unlock();
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&text, str_NONE);
+                    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&xMessage, str_NONE);
                 }
-                DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
+                DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
         }
@@ -2779,7 +2779,7 @@ struct ElementArray : public BSTArrayHeapAllocator
 };
 
 // Destroys every element and empties the array, also freeing the block when freeMemory is set.
-void ElementArray::BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Clear(bool freeMemory)
+void ElementArray::BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     Element* items = (Element*)data;
     if (items)
@@ -2787,7 +2787,7 @@ void ElementArray::BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Clear(bool free
         uint32_t count = base.size;
         for (uint32_t i = 0; i < count; ++i)
             items[i].~Element();
-        if (freeMemory)
+        if (abFreeMemory)
             Deallocate();
         base.size = 0;
     }
@@ -2902,12 +2902,12 @@ public:
 
 // Allocates and constructs a Console.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<Console, &g_pConsoleName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<Console, &g_pConsoleName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xF0);  // sizeof(Console)
     if (memory) {
-        return static_cast<Console*>(memory)->Console_ctor(message);
+        return static_cast<Console*>(memory)->Console_ctor(arMessage);
     }
     return 0;
 }

@@ -38,9 +38,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -53,10 +53,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDDataModel_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HUDDataModel_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -962,7 +962,7 @@ void HUDDataModel_UpdateCompassModel(HUDDataModel*);
 
 void HUDDataModel::UpdateHUDModels()
 {
-	Local8 kLocal8;
+	Local8 nextConditionBoy;
 	HUDTargetHealthModel_UpdateHUDModel(&TargetHealthModel);
 	HUDRadiationModel_UpdateHUDModel(&RadiationModel);
 	HUDExplosivesDataModel_UpdateHUDModel(&ExplosivesDataModel);
@@ -972,8 +972,8 @@ void HUDDataModel::UpdateHUDModels()
 	HUDPerkVaultBoyModel_UpdateHUDModel(&PerkVaultBoyModel);
 	HUDNotificationsModel_UpdateHUDModel(&NotificationsModel);
 	HUDActiveEffectsModel_UpdateHUDModel(&ActiveEffectsModel);
-	nsStatsMenuUtils_ConditionBoyFunctor_ctor(&kLocal8);
-	BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(&ConditionBoy, &kLocal8);
+	nsStatsMenuUtils_ConditionBoyFunctor_ctor(&nextConditionBoy);
+	BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(&ConditionBoy, &nextConditionBoy);
 	HUDDataModel_UpdateCompassModel(this);
 }
 }   // namespace ns_HUDDataModel_UpdateHUDModels
@@ -1003,9 +1003,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDDataModel_lambda_aa1665de_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HUDDataModel_lambda_aa1665de_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1017,9 +1017,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDDataModel_lambda_89b8a106_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDDataModel_lambda_89b8a106_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1054,9 +1054,9 @@ inline uint32_t GetState(StatefulObject* object)
 }
 
 // Visitor: queues every object in state 1 or 2; always continues.
-bool HUDDataModel_lambda_ec163b69_operator_call(void* context, StatefulObject** objectSlot)
+bool HUDDataModel_lambda_ec163b69_operator_call(void* context, StatefulObject** aHandle)
 {
-    StatefulObject* object = *objectSlot;
+    StatefulObject* object = *aHandle;
     ObjectManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t state = GetState(object);
     if (state == 0x10000000 || state == 0x20000000)
@@ -1075,10 +1075,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDDataModel_lambda_ec163b69_helper_func_cdecl(ManagedObject* const& object)
+bool HUDDataModel_lambda_ec163b69_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1094,9 +1094,9 @@ namespace ns_HUDDataModel_lambda_b78708f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDDataModel_lambda_b78708f8_operator_call(void*, void** handle)
+bool HUDDataModel_lambda_b78708f8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDDataModel_lambda_b78708f8_operator_call
@@ -1107,8 +1107,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDDataModel_lambda_b78708f8_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDDataModel_lambda_b78708f8_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDDataModel_lambda_b78708f8_helper_func_cdecl
@@ -1119,13 +1119,13 @@ void BSTValueEventSource_ConditionBoyEvent_SetValue(void* first, void* second, u
 bool BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
 
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140a62750 and succeeds; other modes go to 0x140a628e0.
-bool ConditionalSetValue_BSTValueEventSource_ConditionBoyEvent(void* first, void* second, uint32_t mode)
+bool ConditionalSetValue_BSTValueEventSource_ConditionBoyEvent(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (mode == 0) {
-        BSTValueEventSource_ConditionBoyEvent_SetValue(first, second, mode);
+    if (aeCondition == 0) {
+        BSTValueEventSource_ConditionBoyEvent_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
-    return BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(first, second, mode);
+    return BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(arContainer, arValue, aeCondition);
 }
 }   // namespace ns_ConditionalSetValue_BSTValueEventSource_ConditionBoyEvent
 
@@ -1136,10 +1136,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ColorUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ColorUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1156,11 +1156,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ColorUpdateEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ColorUpdateEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1175,10 +1175,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1195,11 +1195,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_DoBeforeNewOrLoadCompletedEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_DoBeforeNewOrLoadCompletedEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1214,10 +1214,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1234,11 +1234,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_QueueSurvivalBumpDownMessage(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_QueueSurvivalBumpDownMessage(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1253,10 +1253,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RevertPlayerCharacterEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_RevertPlayerCharacterEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1273,11 +1273,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_RevertPlayerCharacterEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_RevertPlayerCharacterEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1292,10 +1292,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1312,11 +1312,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ConditionBoyEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ConditionBoyEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1331,10 +1331,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1351,11 +1351,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_FaderMenuDisplayState(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_FaderMenuDisplayState(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1370,10 +1370,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1390,11 +1390,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerActivatePickRefEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerActivatePickRefEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1409,10 +1409,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1429,11 +1429,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerAutoAimActorEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerAutoAimActorEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1448,10 +1448,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1468,11 +1468,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1487,10 +1487,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1507,11 +1507,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_VATSCommandTargetEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_VATSCommandTargetEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1527,10 +1527,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1547,11 +1547,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1567,10 +1567,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1610,10 +1610,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1630,11 +1630,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_FaderMenuDisplayState(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_FaderMenuDisplayState(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1650,10 +1650,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1670,11 +1670,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PlayerActivatePickRefEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerActivatePickRefEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1690,10 +1690,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1710,11 +1710,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_PlayerAutoAimActorEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerAutoAimActorEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1730,10 +1730,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1750,11 +1750,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_SaveLoadMessageStringEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_SaveLoadMessageStringEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1770,10 +1770,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SaveLoadMessageTypeEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_SaveLoadMessageTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1790,11 +1790,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_SaveLoadMessageTypeEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_SaveLoadMessageTypeEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1810,10 +1810,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1830,11 +1830,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_VATSCommandTargetEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_VATSCommandTargetEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1850,10 +1850,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1869,11 +1869,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_VATSForcedEnemyHealthPercentEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1930,13 +1930,13 @@ struct Table {
 extern int CalculateCompassMarkersFunctor_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(Table* table, void* visitor)
+void BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(Table* table, void* aFunctor)
 {
     Iterator it = table->begin();
     Entry* end = table->end();
     int result = 1;
     while (it.current != end && result == 1) {
-        result = CalculateCompassMarkersFunctor_operator_call(visitor, it.current, it.current->value);
+        result = CalculateCompassMarkersFunctor_operator_call(aFunctor, it.current, it.current->value);
         do {
             it.current++;
         } while (it.current < it.limit && !it.current->next);
@@ -1983,10 +1983,10 @@ void BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(void* part, 
 
 // src: reasoned name (one instance of a template). Runs 0x140a530c0 on the part at +0x7f8 with the argument while
 // holding the object's lock.
-void PlayerCharacter::ForEachQuestTarget(void* argument)
+void PlayerCharacter::ForEachQuestTarget(void* arFunc)
 {
     BSAutoSpinLock locker(&lock);
-    BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(part, argument);
+    BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(part, arFunc);
 }
 }   // namespace ns_PlayerCharacter_ForEachQuestTarget_CalculateCompassMarkersFunctor
 
@@ -2003,10 +2003,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;  // the cach
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_ColorUpdateEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_ColorUpdateEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ColorUpdateEvent
@@ -2024,10 +2024,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEven
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_DoBeforeNewOrLoadCompletedEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_DoBeforeNewOrLoadCompletedEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent) {
-        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_DoBeforeNewOrLoadCompletedEvent
@@ -2045,10 +2045,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage; 
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_QueueSurvivalBumpDownMessage(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_QueueSurvivalBumpDownMessage(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage) {
-        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage, argument);
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_QueueSurvivalBumpDownMessage
@@ -2066,10 +2066,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;  /
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_RevertPlayerCharacterEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_RevertPlayerCharacterEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent) {
-        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_RevertPlayerCharacterEvent
@@ -2106,10 +2106,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenu
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState
@@ -2127,10 +2127,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAct
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent
@@ -2148,10 +2148,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAut
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent
@@ -2169,10 +2169,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadM
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_SaveLoadMessageStringEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_SaveLoadMessageStringEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent
@@ -2190,10 +2190,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSComma
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_VATSCommandTargetEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_VATSCommandTargetEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSCommandTargetEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSCommandTargetEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_VATSCommandTargetEvent
@@ -2211,10 +2211,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForce
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
@@ -2232,10 +2232,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ConditionBoyEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ConditionBoyEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ConditionBoyEvent
@@ -2253,10 +2253,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplaySt
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_FaderMenuDisplayState(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_FaderMenuDisplayState(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_FaderMenuDisplayState
@@ -2274,10 +2274,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePick
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActivatePickRefEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActivatePickRefEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActivatePickRefEvent
@@ -2295,10 +2295,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActor
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAutoAimActorEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAutoAimActorEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAutoAimActorEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAutoAimActorEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAutoAimActorEvent
@@ -2316,10 +2316,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStr
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_SaveLoadMessageStringEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_SaveLoadMessageStringEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_SaveLoadMessageStringEvent
@@ -2337,10 +2337,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;  // 
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_SaveLoadMessageTypeEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_SaveLoadMessageTypeEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent) {
-        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_SaveLoadMessageTypeEvent
@@ -2358,10 +2358,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetE
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_VATSCommandTargetEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_VATSCommandTargetEvent(LazyArgument* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_VATSCommandTargetEvent
@@ -2372,11 +2372,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSFo
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 void* BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent
@@ -2387,11 +2387,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
 void* BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_ColorUpdateEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_ColorUpdateEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ColorUpdateEvent
@@ -2415,11 +2415,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDown
 extern void* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;
 void* BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_QueueSurvivalBumpDownMessage(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_QueueSurvivalBumpDownMessage(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage, apArg1);
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_QueueSurvivalBumpDownMessage
@@ -2430,11 +2430,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacter
 extern void* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
 void* BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_RevertPlayerCharacterEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_RevertPlayerCharacterEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_RevertPlayerCharacterEvent
@@ -2445,11 +2445,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ConditionBoyEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ConditionBoyEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ConditionBoyEvent
@@ -2460,11 +2460,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
 void* BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState
@@ -2475,11 +2475,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;
 void* BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent
@@ -2490,11 +2490,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;
 void* BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent
@@ -2505,11 +2505,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent;
 void* BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_SaveLoadMessageStringEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_SaveLoadMessageStringEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent
@@ -2520,11 +2520,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;
 void* BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_VATSCommandTargetEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_VATSCommandTargetEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSCommandTargetEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSCommandTargetEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_VATSCommandTargetEvent
@@ -2535,11 +2535,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;
 void* BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
@@ -2550,11 +2550,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Condit
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 void* BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_ConditionBoyEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ConditionBoyEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ConditionBoyEvent
@@ -2565,11 +2565,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderM
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
 void* BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_FaderMenuDisplayState(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_FaderMenuDisplayState(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_FaderMenuDisplayState
@@ -2580,11 +2580,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
 void* BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerActivatePickRefEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerActivatePickRefEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerActivatePickRefEvent
@@ -2595,11 +2595,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;
 void* BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAutoAimActorEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAutoAimActorEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAutoAimActorEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAutoAimActorEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerAutoAimActorEvent
@@ -2610,11 +2610,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLo
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 void* BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_SaveLoadMessageStringEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_SaveLoadMessageStringEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_SaveLoadMessageStringEvent
@@ -2625,11 +2625,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEv
 extern void* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 void* BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_SaveLoadMessageTypeEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_SaveLoadMessageTypeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_SaveLoadMessageTypeEvent
@@ -2653,11 +2653,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSFo
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 void* BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_VATSForcedEnemyHealthPercentEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_VATSForcedEnemyHealthPercentEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_VATSForcedEnemyHealthPercentEvent
@@ -2671,10 +2671,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_ColorUpdateEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_ColorUpdateEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2691,10 +2691,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_ColorUpdateEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_ColorUpdateEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2711,10 +2711,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2731,10 +2731,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_DoBeforeNewOrLoadCompletedEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_DoBeforeNewOrLoadCompletedEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2751,10 +2751,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2771,10 +2771,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_QueueSurvivalBumpDownMessage(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_QueueSurvivalBumpDownMessage(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2791,10 +2791,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_RevertPlayerCharacterEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_RevertPlayerCharacterEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2811,10 +2811,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_RevertPlayerCharacterEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_RevertPlayerCharacterEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2831,10 +2831,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2851,10 +2851,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_ConditionBoyEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_ConditionBoyEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2871,10 +2871,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2891,10 +2891,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_FaderMenuDisplayState(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_FaderMenuDisplayState(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2911,10 +2911,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2931,10 +2931,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerActivatePickRefEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerActivatePickRefEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2951,10 +2951,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2971,10 +2971,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAutoAimActorEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAutoAimActorEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2991,10 +2991,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3011,10 +3011,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3031,10 +3031,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3051,10 +3051,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_VATSCommandTargetEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_VATSCommandTargetEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3071,10 +3071,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3091,10 +3091,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3111,10 +3111,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3131,10 +3131,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_ConditionBoyEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_ConditionBoyEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3151,10 +3151,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3171,10 +3171,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_FaderMenuDisplayState(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_FaderMenuDisplayState(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3191,10 +3191,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3211,10 +3211,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_PlayerActivatePickRefEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_PlayerActivatePickRefEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3231,10 +3231,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3251,10 +3251,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_PlayerAutoAimActorEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_PlayerAutoAimActorEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3271,10 +3271,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3291,10 +3291,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_SaveLoadMessageStringEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_SaveLoadMessageStringEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3311,10 +3311,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_SaveLoadMessageTypeEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_SaveLoadMessageTypeEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3331,10 +3331,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_SaveLoadMessageTypeEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_SaveLoadMessageTypeEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3351,10 +3351,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3371,10 +3371,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_VATSCommandTargetEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_VATSCommandTargetEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3391,10 +3391,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
+bool IsInArray_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3411,10 +3411,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTEventSink_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_VATSForcedEnemyHealthPercentEvent(PointerArray* arArray, void** arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3437,7 +3437,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState(void* context)
+void* BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
     if (singleton == NULL)
@@ -3445,7 +3445,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState(void* con
         singleton = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(&singleton->unknown010, context);
+    return BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState
 
@@ -3469,7 +3469,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(void* storag
 void BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;
     if (manager == NULL)
@@ -3477,7 +3477,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActivatePickRefEvent(void*
         manager = BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
@@ -3501,7 +3501,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(void* storage, 
 void BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;
     if (manager == NULL)
@@ -3509,7 +3509,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* it
         manager = BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
@@ -3528,7 +3528,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent(void* context)
+void* BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;
     if (singleton == NULL)
@@ -3536,7 +3536,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent(void* co
         singleton = BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSCommandTargetEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(&singleton->unknown010, context);
+    return BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent
 
@@ -3560,7 +3560,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(void*
 void BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_HUDDataModel(void* item)
+void BSTGlobalEvent_Notify_HUDDataModel(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;
     if (manager == NULL)
@@ -3568,7 +3568,7 @@ void BSTGlobalEvent_Notify_HUDDataModel(void* item)
         manager = BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = manager;
     }
-    BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent(manager->items, item);
+    BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDDataModel
 
@@ -3596,13 +3596,13 @@ extern EventRegistry BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Condit
 EventRegistry* BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(EventRegistry* storage, EventSource* shutdownEvents);
 void BSTEventSource_ConditionBoyEvent_Notify(EventSource* source, EventSink* sink);
 
-void BSTGlobalEvent_Notify_ConditionBoyEvent(EventSink* sink)
+void BSTGlobalEvent_Notify_ConditionBoyEvent(EventSink* arEvent)
 {
     EventRegistry* registry = BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
     if (!registry)
         BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = registry = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->source);
 
-    BSTEventSource_ConditionBoyEvent_Notify(&registry->source, sink);
+    BSTEventSource_ConditionBoyEvent_Notify(&registry->source, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ConditionBoyEvent
 
@@ -3621,7 +3621,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEne
 Singleton* BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent(void* context)
+void* BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;
     if (singleton == NULL)
@@ -3629,7 +3629,7 @@ void* BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent(void* context)
         singleton = BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEnemyHealthDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = singleton;
     }
-    return BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, context);
+    return BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent
 
@@ -3653,7 +3653,7 @@ Manager* BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(void* storag
 void BSTEventSource_SaveLoadMessageStringEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_SaveLoadMessageStringEvent(void* item)
+void BSTGlobalEvent_Notify_SaveLoadMessageStringEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
     if (manager == NULL)
@@ -3661,7 +3661,7 @@ void BSTGlobalEvent_Notify_SaveLoadMessageStringEvent(void* item)
         manager = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = manager;
     }
-    BSTEventSource_SaveLoadMessageStringEvent_Notify(manager->items, item);
+    BSTEventSource_SaveLoadMessageStringEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_SaveLoadMessageStringEvent
 
@@ -3685,7 +3685,7 @@ Manager* BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(void* storag
 void BSTEventSource_RevertPlayerCharacterEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_RevertPlayerCharacterEvent(void* item)
+void BSTGlobalEvent_RegisterSink_RevertPlayerCharacterEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
     if (manager == NULL)
@@ -3693,7 +3693,7 @@ void BSTGlobalEvent_RegisterSink_RevertPlayerCharacterEvent(void* item)
         manager = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = manager;
     }
-    BSTEventSource_RevertPlayerCharacterEvent_RegisterSink(manager->items, item);
+    BSTEventSource_RevertPlayerCharacterEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_RevertPlayerCharacterEvent
 
@@ -3717,7 +3717,7 @@ Manager* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(
 void BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ConditionBoyEvent(void* item)
+void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ConditionBoyEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
     if (manager == NULL)
@@ -3725,7 +3725,7 @@ void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ConditionBoyEvent(void* it
         manager = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ConditionBoyEvent
 
@@ -3749,7 +3749,7 @@ Manager* BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(void* storag
 void BSTEventSource_PlayerActivatePickRefEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_PlayerActivatePickRefEvent(void* item)
+void BSTGlobalEvent_RegisterSink_PlayerActivatePickRefEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
     if (manager == NULL)
@@ -3757,7 +3757,7 @@ void BSTGlobalEvent_RegisterSink_PlayerActivatePickRefEvent(void* item)
         manager = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = manager;
     }
-    BSTEventSource_PlayerActivatePickRefEvent_RegisterSink(manager->items, item);
+    BSTEventSource_PlayerActivatePickRefEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_PlayerActivatePickRefEvent
 
@@ -3781,7 +3781,7 @@ Manager* BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(void* storage,
 void BSTEventSource_SaveLoadMessageTypeEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_SaveLoadMessageTypeEvent(void* item)
+void BSTGlobalEvent_RegisterSink_SaveLoadMessageTypeEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
     if (manager == NULL)
@@ -3789,7 +3789,7 @@ void BSTGlobalEvent_RegisterSink_SaveLoadMessageTypeEvent(void* item)
         manager = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = manager;
     }
-    BSTEventSource_SaveLoadMessageTypeEvent_RegisterSink(manager->items, item);
+    BSTEventSource_SaveLoadMessageTypeEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_SaveLoadMessageTypeEvent
 
@@ -3808,7 +3808,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSFo
 Singleton* BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(void* object, void* context);
 
-void* BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent(void* context)
+void* BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent(void* apSink)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
     if (singleton == NULL)
@@ -3816,7 +3816,7 @@ void* BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent(void* contex
         singleton = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = singleton;
     }
-    return BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(&singleton->unknown010, context);
+    return BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(&singleton->unknown010, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent
 
@@ -4860,15 +4860,15 @@ struct Optional_CopiedValue_s0_48_4c_110_111_112 {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-Optional_CopiedValue_s0_48_4c_110_111_112* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDDataModel(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* value)
+Optional_CopiedValue_s0_48_4c_110_111_112* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDDataModel(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* arValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(&optional->value.TargetName, &value->TargetName);
-    optional->value.EnemyHealth = value->EnemyHealth;
-    optional->value.BackgroundHealth = value->BackgroundHealth;
-    optional->value.UseHUDWarningColor = value->UseHUDWarningColor;
-    optional->value.ShowLegendaryIcon = value->ShowLegendaryIcon;
-    optional->value.ShowSkullIcon = value->ShowSkullIcon;
+    BSFixedString_ctor_2(&optional->value.TargetName, &arValue->TargetName);
+    optional->value.EnemyHealth = arValue->EnemyHealth;
+    optional->value.BackgroundHealth = arValue->BackgroundHealth;
+    optional->value.UseHUDWarningColor = arValue->UseHUDWarningColor;
+    optional->value.ShowLegendaryIcon = arValue->ShowLegendaryIcon;
+    optional->value.ShowSkullIcon = arValue->ShowSkullIcon;
     optional->present = true;
     return optional;
 }
@@ -4886,12 +4886,12 @@ public:
 void BSFixedStringCS_ctor_2(NiObject* object);
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
-NiObject* BSTOptional_SaveLoadMessageStringData_ctor_HUDDataModel(NiObject* object1, NiObject* object2)
+NiObject* BSTOptional_SaveLoadMessageStringData_ctor_HUDDataModel(NiObject* object1, NiObject* arValue)
 {
     object1->flag = 0;
     BSFixedStringCS_ctor_2(object1);
     BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
+                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(arValue) + 8));
     object1->flag = 1;
     return object1;
 }
@@ -4912,15 +4912,15 @@ struct Optional_CopiedValue_s0_48_4c_110_111_112 {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-Optional_CopiedValue_s0_48_4c_110_111_112* BSTValueEvent_HUDEnemyHealthDisplayData_ctor(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* value)
+Optional_CopiedValue_s0_48_4c_110_111_112* BSTValueEvent_HUDEnemyHealthDisplayData_ctor(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* arEventValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(&optional->value.TargetName, &value->TargetName);
-    optional->value.EnemyHealth = value->EnemyHealth;
-    optional->value.BackgroundHealth = value->BackgroundHealth;
-    optional->value.UseHUDWarningColor = value->UseHUDWarningColor;
-    optional->value.ShowLegendaryIcon = value->ShowLegendaryIcon;
-    optional->value.ShowSkullIcon = value->ShowSkullIcon;
+    BSFixedString_ctor_2(&optional->value.TargetName, &arEventValue->TargetName);
+    optional->value.EnemyHealth = arEventValue->EnemyHealth;
+    optional->value.BackgroundHealth = arEventValue->BackgroundHealth;
+    optional->value.UseHUDWarningColor = arEventValue->UseHUDWarningColor;
+    optional->value.ShowLegendaryIcon = arEventValue->ShowLegendaryIcon;
+    optional->value.ShowSkullIcon = arEventValue->ShowSkullIcon;
     optional->present = true;
     return optional;
 }
@@ -4938,12 +4938,12 @@ public:
 void BSFixedStringCS_ctor_2(NiObject* object);
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
-NiObject* BSTValueEvent_SaveLoadMessageStringData_ctor(NiObject* object1, NiObject* object2)
+NiObject* BSTValueEvent_SaveLoadMessageStringData_ctor(NiObject* object1, NiObject* arEventValue)
 {
     object1->flag = 0;
     BSFixedStringCS_ctor_2(object1);
     BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
+                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(arEventValue) + 8));
     object1->flag = 1;
     return object1;
 }
@@ -5562,15 +5562,15 @@ struct HUDEnemyHealthDisplayEvent {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-HUDEnemyHealthDisplayEvent* HUDEnemyHealthDisplayEvent_ctor(HUDEnemyHealthDisplayEvent* optional, const HUDEnemyHealthDisplayData& value)
+HUDEnemyHealthDisplayEvent* HUDEnemyHealthDisplayEvent_ctor(HUDEnemyHealthDisplayEvent* optional, const HUDEnemyHealthDisplayData& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    BSFixedString_ctor_2(&optional->OptionalValue.TargetName, &value.TargetName);
-    optional->OptionalValue.EnemyHealth = value.EnemyHealth;
-    optional->OptionalValue.BackgroundHealth = value.BackgroundHealth;
-    optional->OptionalValue.UseHUDWarningColor = value.UseHUDWarningColor;
-    optional->OptionalValue.ShowLegendaryIcon = value.ShowLegendaryIcon;
-    optional->OptionalValue.ShowSkullIcon = value.ShowSkullIcon;
+    BSFixedString_ctor_2(&optional->OptionalValue.TargetName, &arValue.TargetName);
+    optional->OptionalValue.EnemyHealth = arValue.EnemyHealth;
+    optional->OptionalValue.BackgroundHealth = arValue.BackgroundHealth;
+    optional->OptionalValue.UseHUDWarningColor = arValue.UseHUDWarningColor;
+    optional->OptionalValue.ShowLegendaryIcon = arValue.ShowLegendaryIcon;
+    optional->OptionalValue.ShowSkullIcon = arValue.ShowSkullIcon;
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -5659,10 +5659,10 @@ void BSFixedStringCS_ctor_char(void* string, const void* source);  // builds the
 void BSFixedString_ctor_char(void* string, const void* source);  // builds the second string
 
 // src: reasoned name (a constructor, written out). Builds both strings from their sources and returns the pair.
-SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_char(SaveLoadMessageStringData* pair, const void* first, const void* second)
+SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_char(SaveLoadMessageStringData* pair, const void* apMessage, const void* apSoundIDString)
 {
-    BSFixedStringCS_ctor_char(&pair->MessageString, first);
-    BSFixedString_ctor_char(&pair->SoundIDString, second);
+    BSFixedStringCS_ctor_char(&pair->MessageString, apMessage);
+    BSFixedString_ctor_char(&pair->SoundIDString, apSoundIDString);
     return pair;
 }
 }   // namespace ns_SaveLoadMessageStringData_ctor_char
@@ -5679,12 +5679,12 @@ public:
 void BSFixedStringCS_ctor_2(NiObject* object);
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
-NiObject* SaveLoadMessageStringEvent_ctor(NiObject* object1, NiObject* object2)
+NiObject* SaveLoadMessageStringEvent_ctor(NiObject* object1, NiObject* arValue)
 {
     object1->flag = 0;
     BSFixedStringCS_ctor_2(object1);
     BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
+                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(arValue) + 8));
     object1->flag = 1;
     return object1;
 }
@@ -9503,14 +9503,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9526,14 +9526,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_DoBeforeNewOrLoadCompletedEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_DoBeforeNewOrLoadCompletedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9549,14 +9549,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_QueueSurvivalBumpDownMessage(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_QueueSurvivalBumpDownMessage(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9572,14 +9572,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_RevertPlayerCharacterEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_RevertPlayerCharacterEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9595,14 +9595,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ConditionBoyEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ConditionBoyEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9618,14 +9618,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_FaderMenuDisplayState(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_FaderMenuDisplayState(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9641,14 +9641,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_PlayerActivatePickRefEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_PlayerActivatePickRefEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9664,14 +9664,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PlayerAutoAimActorEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PlayerAutoAimActorEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9687,14 +9687,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_SaveLoadMessageStringEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_SaveLoadMessageStringEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9710,14 +9710,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_VATSCommandTargetEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_VATSCommandTargetEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9733,14 +9733,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9756,14 +9756,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9779,14 +9779,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_FaderMenuDisplayState_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_FaderMenuDisplayState_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9802,14 +9802,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_PlayerActivatePickRefEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_PlayerActivatePickRefEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9825,14 +9825,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9848,14 +9848,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_SaveLoadMessageStringEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_SaveLoadMessageStringEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9871,14 +9871,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_SaveLoadMessageTypeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_SaveLoadMessageTypeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9894,14 +9894,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_VATSCommandTargetEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_VATSCommandTargetEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9917,14 +9917,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTEventSink_VATSForcedEnemyHealthPercentEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -10400,10 +10400,10 @@ struct BSTEventSinkColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkColorUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkColorUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10421,10 +10421,10 @@ struct BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray : BSTArrayHeapAllocat
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10442,10 +10442,10 @@ struct BSTEventSinkQueueSurvivalBumpDownMessagePtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkQueueSurvivalBumpDownMessagePtrArray::Clear(bool freeMemory)
+void BSTEventSinkQueueSurvivalBumpDownMessagePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10463,10 +10463,10 @@ struct BSTEventSinkRevertPlayerCharacterEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkRevertPlayerCharacterEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkRevertPlayerCharacterEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10484,10 +10484,10 @@ struct BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray : BSTArrayHeapA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10505,10 +10505,10 @@ struct BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray : BSTArrayH
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10526,10 +10526,10 @@ struct BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray : BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10547,10 +10547,10 @@ struct BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray : BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10568,10 +10568,10 @@ struct BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray : BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10589,10 +10589,10 @@ struct BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray : BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10610,10 +10610,10 @@ struct BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10631,10 +10631,10 @@ struct BSTEventSinkConditionBoyEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkConditionBoyEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkConditionBoyEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10652,10 +10652,10 @@ struct BSTEventSinkFaderMenuDisplayStatePtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkFaderMenuDisplayStatePtrArray::Clear(bool freeMemory)
+void BSTEventSinkFaderMenuDisplayStatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10673,10 +10673,10 @@ struct BSTEventSinkPlayerActivatePickRefEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPlayerActivatePickRefEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPlayerActivatePickRefEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10694,10 +10694,10 @@ struct BSTEventSinkPlayerAutoAimActorEventPtrArray : BSTArrayHeapAllocator, BSTA
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPlayerAutoAimActorEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPlayerAutoAimActorEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10715,10 +10715,10 @@ struct BSTEventSinkSaveLoadMessageStringEventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSaveLoadMessageStringEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkSaveLoadMessageStringEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10736,10 +10736,10 @@ struct BSTEventSinkSaveLoadMessageTypeEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSaveLoadMessageTypeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkSaveLoadMessageTypeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10757,10 +10757,10 @@ struct BSTEventSinkVATSCommandTargetEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkVATSCommandTargetEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkVATSCommandTargetEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10778,10 +10778,10 @@ struct BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray : BSTArrayHeapAlloc
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

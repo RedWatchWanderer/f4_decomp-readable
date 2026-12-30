@@ -16,9 +16,9 @@ public:
     virtual ~hclTransitionConstraintSet();
 };
 
-void finishLoadedObjecthclTransitionConstraintSet(void* a_object, int a_flag)
+void finishLoadedObjecthclTransitionConstraintSet(void* p, int finishing)
 {
-    ::new (a_object) hclTransitionConstraintSet(a_flag);
+    ::new (p) hclTransitionConstraintSet(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclTransitionConstraintSet
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclTransitionConstraintSet()
 {
-    uint64_t buffer[10];
-    hclTransitionConstraintSet* object = ::new (buffer) hclTransitionConstraintSet(0);
+    uint64_t u[10];
+    hclTransitionConstraintSet* object = ::new (u) hclTransitionConstraintSet(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclTransitionConstraintSet

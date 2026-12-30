@@ -425,23 +425,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x1404cc190
-bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& params, void*, void*, float& result)
+bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& arData, void*, void*, float& afReturnValue)
 {
-    result = 0.0f;
-    if (params.actionRef) {
-        Actor* actor = params.actionRef->AsActor();
+    afReturnValue = 0.0f;
+    if (arData.actionRef) {
+        Actor* actor = arData.actionRef->AsActor();
         if (actor && actor->GetCurrentProcess()) {
             TESObjectWEAP* weapon =
                 actor->GetCurrentWeapon(actor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(nullptr, nullptr)))
                     .GetObject();
             if (weapon)
-                result = static_cast<float>(weapon->GetWeaponType());
+                afReturnValue = static_cast<float>(weapon->GetWeaponType());
             else
-                result = 0.0f;
+                afReturnValue = 0.0f;
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Get Weapon Anim >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Get Weapon Anim >> %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetWeaponAnimTypeConditionFunction
@@ -884,11 +884,11 @@ namespace Script
 }
 
 // src: PC_PDB_2019 0x1404d17e0
-bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult)
+bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afReturnValue)
 {
     uint32_t uiSlot = (uint32_t)(uintptr_t)apParam1;
     // the result is cleared as a 32-bit integer zero: a float store lets the compiler hoist the read of the params above it
-    *(uint32_t*)&afResult = 0;
+    *(uint32_t*)&afReturnValue = 0;
     TESObjectREFR* pRef = arParams.pTargetRef;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     if (pActor)
@@ -896,7 +896,7 @@ bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams
         if (uiSlot >= 30)
             uiSlot -= 30;
         BGSInventoryList* pList = pActor->pInventoryList;
-        CoversSlotFunctor kFunctor = { &uiSlot, &afResult };
+        CoversSlotFunctor kFunctor = { &uiSlot, &afReturnValue };
         if (pList)
         {
             CoversSlotVisitor kVisitor = { &kFunctor };
@@ -1024,11 +1024,11 @@ namespace Script
 }
 
 // src: PC_PDB_2019 0x1404d2a30
-bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult)
+bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
-    *(uint32_t*)&afResult = 0;
-    TESObjectREFR* pRef = arParams.pSubject;
+    *(uint32_t*)&afReturnValue = 0;
+    TESObjectREFR* pRef = arData.pSubject;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     AIProcess* pProcess = pActor ? pActor->GetProcess() : 0;
     const unsigned int uiMarker = pProcess ? AIProcess_GetFurnitureMarkerID(pProcess) : (unsigned int)-1;
@@ -1041,9 +1041,9 @@ bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arParam
         const BSFurnitureMarker* pMarker = pFurniture->GetMarker(uiMarker);
         if (pMarker)
         {
-            afResult = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
+            afReturnValue = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afResult);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afReturnValue);
         }
     }
     return true;
@@ -1166,11 +1166,11 @@ namespace Script
 }
 
 // src: PC_PDB_2019 0x1404d2ba0 (the game prints the entry-type label here too)
-bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult)
+bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
-    *(uint32_t*)&afResult = 0;
-    TESObjectREFR* pRef = arParams.pSubject;
+    *(uint32_t*)&afReturnValue = 0;
+    TESObjectREFR* pRef = arData.pSubject;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     AIProcess* pProcess = pActor ? pActor->GetProcess() : 0;
     const unsigned int uiMarker = pProcess ? AIProcess_GetOccupiedFurnitureMarkerID(pProcess) : (unsigned int)-1;
@@ -1183,9 +1183,9 @@ bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arParams
         const BSFurnitureMarker* pMarker = pFurniture->GetMarker(uiMarker);
         if (pMarker)
         {
-            afResult = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
+            afReturnValue = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afResult);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afReturnValue);
         }
     }
     return true;
@@ -1687,7 +1687,7 @@ namespace Script
 }
 
 // src: PC_PDB_2019 0x1404d8890
-bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult)
+bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afResult)
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
     *(uint32_t*)&afResult = 0;
@@ -2024,7 +2024,7 @@ public:
 // AIProcess::ForEachEquippedItem<lambda> in the 2019 build's symbols (a lambda instantiation has no name to give
 // it here). Runs the functor on every equipped item of that form type until it says stop, under the process lock;
 // the functor writes 1.0 when the item's owner is at level 5-7 (else 0.0) and stops at the first 1.0.
-uint32_t AIProcess::ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor)
+uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFunctor)
 {
     BSAutoLock<BSSpinLock> guard(GetEquippedItemArrayLock());
     EntryArray* entries = GetEquippedItemArray();
@@ -2032,8 +2032,8 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor
     if (entries) {
         result = 1;
         for (Entry& entry : *entries) {
-            if (entry.owner->kind == a_kind) {
-                result = a_functor(entry);
+            if (entry.owner->kind == aeFormType) {
+                result = arFunctor(entry);
             } else {
                 result = 1;
             }
@@ -2089,17 +2089,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_GetItemCountFunctor(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_GetItemCountFunctor(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_e89c6a3b(manager, &pair);
         }
     }

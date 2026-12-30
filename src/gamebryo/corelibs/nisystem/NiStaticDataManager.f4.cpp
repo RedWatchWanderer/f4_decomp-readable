@@ -59,20 +59,20 @@ extern "C" const NiInitOptions* NiStaticDataManager_ms_pkInitOptions;
 extern "C" void NiSystemSDM_Init(); // Initializes the core memory manager and system description.
 
 // src: PC_PDB_2019 0x141b3fa00
-void NiStaticDataManager::Init(const NiInitOptions* options)
+void NiStaticDataManager::Init(const NiInitOptions* pkOptions)
 {
     {
         AutoMemContext context(kNetImmerseContext);
-        if (!options && !NiStaticDataManager_ms_pkInitOptions) {
+        if (!pkOptions && !NiStaticDataManager_ms_pkInitOptions) {
             void* storage = MemoryManager::GetSingleton().Allocate(sizeof(NiInitOptions), 0, false);
-            options = storage ? new (storage) NiInitOptions : nullptr;
+            pkOptions = storage ? new (storage) NiInitOptions : nullptr;
             NiStaticDataManager_ms_bAutoCreatedInitOptions = true;
         } else {
             if (NiStaticDataManager_ms_pkInitOptions)
-                options = NiStaticDataManager_ms_pkInitOptions;
+                pkOptions = NiStaticDataManager_ms_pkInitOptions;
             NiStaticDataManager_ms_bAutoCreatedInitOptions = false;
         }
-        NiStaticDataManager_ms_pkInitOptions = options;
+        NiStaticDataManager_ms_pkInitOptions = pkOptions;
         NiSystemSDM_Init();
         if (NiStaticDataManager_ms_pfnRootInitFunction)
             NiStaticDataManager_ms_pfnRootInitFunction();

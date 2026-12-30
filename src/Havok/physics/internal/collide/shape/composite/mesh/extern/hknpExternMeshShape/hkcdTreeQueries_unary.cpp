@@ -491,7 +491,7 @@ template <typename TREE, typename STACK, typename QUERY>
 void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE &tree, STACK &stackInstance,
                                                                    QUERY &query) {
   if (!tree.isEmpty()) {
-    const int stackBottom = stackInstance.m_stack.getSize();
+    const int stackBase = stackInstance.m_stack.getSize();
     typename TREE::NodeContext context;
     tree.initializeRootContext(context);
     if (query.processNode(context)) {
@@ -521,7 +521,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE &t
         } else {
           tree.processLeaf(context, query);
         }
-        if (stackInstance.m_stack.getSize() <= stackBottom) {
+        if (stackInstance.m_stack.getSize() <= stackBase) {
           break;
         }
         tree.setContextFromSlot(stackInstance.pop(), context);

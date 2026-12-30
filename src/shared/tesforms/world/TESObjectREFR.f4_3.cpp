@@ -245,10 +245,10 @@ void TESObjectREFR::SaveHavokData(BGSSaveFormBuffer *apSaveGameBuffer) {
     const bhkCharacterController *controller =
         (cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0)
             ->GetCharController();
-    float froll = controller->fRoll;
-    float fpitch = controller->fPitch;
-    apSaveGameBuffer->SaveData(&froll, sizeof(froll));
+    float fpitch = controller->fRoll;
+    float froll = controller->fPitch;
     apSaveGameBuffer->SaveData(&fpitch, sizeof(fpitch));
+    apSaveGameBuffer->SaveData(&froll, sizeof(froll));
   }
 
   for (auto it = havokSaveData.objects.begin(),

@@ -23,10 +23,10 @@ namespace ns_Actor_Interaction_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Interaction_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Interaction_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Interaction_lambda_3917b636_operator_call
@@ -479,11 +479,11 @@ bool Actor_IsBeingRidden(Actor* ref);
 void* InteractionUtils_GetPassengerMountKeyword();
 bool PassengerInteraction_SeatIsAvailable(Handler* handler, Actor* ref, int flags);
 
-bool Actor_SeatAvailableOnMount(Handler* handler, Actor* ref)
+bool Actor_SeatAvailableOnMount(Handler* handler, Actor* apMount)
 {
-    if (Actor_IsBeingRidden(ref)) {
+    if (Actor_IsBeingRidden(apMount)) {
         void* subject = InteractionUtils_GetPassengerMountKeyword();
-        if (!ref->condition.Evaluate(subject, 0) || !PassengerInteraction_SeatIsAvailable(handler, ref, 0))
+        if (!apMount->condition.Evaluate(subject, 0) || !PassengerInteraction_SeatIsAvailable(handler, apMount, 0))
             return false;
     }
     return true;
@@ -521,12 +521,12 @@ void* InteractionUtils_GetPassengerMountKeyword(Actor* self);
 Node* PassengerInteraction_GetInteractionExtra(Actor* self);
 void BSTArray_ForEach_lambda_7d285814(void* list, Capture** fn);
 
-bool Actor::Actor_IsSeatOccupied(void* arg) {
-    bool result = false;
-    if (arg) {
+bool Actor::Actor_IsSeatOccupied(void* apSeatKeyword) {
+    bool boccupied = false;
+    if (apSeatKeyword) {
         void* key = InteractionUtils_GetPassengerMountKeyword(this);
         if (provider.Query(key, 0)) {
-            Capture capture = { &arg, &result };
+            Capture capture = { &apSeatKeyword, &boccupied };
             Node* node = PassengerInteraction_GetInteractionExtra(this);
             if (node) {
                 Capture* fn = &capture;
@@ -536,7 +536,7 @@ bool Actor::Actor_IsSeatOccupied(void* arg) {
             }
         }
     }
-    return result;
+    return boccupied;
 }
 }   // namespace ns_Actor_IsSeatOccupied
 
@@ -610,10 +610,10 @@ struct Functor {
     bool* found;
 };
 
-extern "C" uint32_t Actor_Interaction_lambda_1947092a_operator_call(Functor* fn, const RefrInteraction* interaction) {
+extern "C" uint32_t Actor_Interaction_lambda_1947092a_operator_call(Functor* fn, const RefrInteraction* arInteraction) {
     NiPointer<Actor> actor;
-    if (interaction->target20 == *fn->targetPtr) {
-        if (interaction->GetActor(actor) && actor.ptr) {
+    if (arInteraction->target20 == *fn->targetPtr) {
+        if (arInteraction->GetActor(actor) && actor.ptr) {
             if ((actor.ptr->flags134 & 0xC0000) == 0x80000) {
                 *fn->found = true;
             }
@@ -634,9 +634,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_Interaction_lambda_48d4baaa_operator_call(HandleOwner* owner, void** handle)
+bool Actor_Interaction_lambda_48d4baaa_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -662,9 +662,9 @@ namespace ns_Actor_Interaction_lambda_4e7817fc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Actor_Interaction_lambda_4e7817fc_operator_call(void*, void** handle)
+bool Actor_Interaction_lambda_4e7817fc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Actor_Interaction_lambda_4e7817fc_operator_call
@@ -692,10 +692,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool Actor_Interaction_lambda_849df976_operator_call(void* context, Entry** item)
+bool Actor_Interaction_lambda_849df976_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -713,10 +713,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Actor_Interaction_lambda_849df976_helper_func_cdecl(ManagedObject* const& object)
+bool Actor_Interaction_lambda_849df976_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -739,10 +739,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Actor_Interaction_lambda_0be0a69a_operator_call(TypeMatcher* matcher, Form** slot)
+int Actor_Interaction_lambda_0be0a69a_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Actor_Interaction_lambda_0be0a69a_operator_call
@@ -766,21 +766,21 @@ struct Cls {
 };
 
 
-extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, void** other)
+extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, void** aspInteraction)
 {
-    void* rcx = *other;
+    void* rcx = *aspInteraction;
     int result = 1;
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
         int r = reinterpret_cast<int(*)(void*)>(vtbl[3])(rcx);
         if (r == result) {
-            void* rdx = *other;
+            void* rdx = *aspInteraction;
             if (rdx != nullptr) {
                 result = Actor_Interaction_lambda_1947092a_operator_call(self->unk00, rdx);
             }
         }
     }
-    RefCounted* rc = static_cast<RefCounted*>(*other);
+    RefCounted* rc = static_cast<RefCounted*>(*aspInteraction);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);
@@ -809,9 +809,9 @@ struct Functor
     }
 };
 
-uint32_t Actor_Interaction_lambda_dfaec0af_operator_call(Functor* self, Form** form)
+uint32_t Actor_Interaction_lambda_dfaec0af_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_Actor_Interaction_lambda_dfaec0af_operator_call
 
@@ -854,10 +854,10 @@ void BSTArray_ForEach_lambda_7d285814(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction::ForEach(void* argument)
+void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_7d285814(part, argument);
+    BSTArray_ForEach_lambda_7d285814(part, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_7d285814
 

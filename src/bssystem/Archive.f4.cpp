@@ -1680,8 +1680,8 @@ private:
 
 // Reads the uncompressed size, starts an inflate stream and makes the read buffer; frees the stream when zlib
 // refuses it.  src: PC_PDB_2019 0x141b5f200
-CompressedArchiveFile::CompressedArchiveFile(const char* apName, Archive* apArchive, __int64 aiOffset,
-    unsigned __int64 auiSize, unsigned __int64 auiFlags) : ArchiveFile(apName, apArchive, aiOffset, auiSize, auiFlags),
+CompressedArchiveFile::CompressedArchiveFile(const char* apFileName, Archive* apArchive, __int64 aiOffset,
+    unsigned __int64 auiSize, unsigned __int64 auiBufferSize) : ArchiveFile(apFileName, apArchive, aiOffset, auiSize, auiBufferSize),
     pZStream(0), pUncompressedBuffer(0), uiUncompressedFileSize(0), uiUncompressedBufferSize(0),
     uiUncompressedBufferPos(0), uiUncompressedBufferReadSize(0)
 {

@@ -40,10 +40,10 @@ struct NiBSplineBasisData {
 void NiObject_LoadBinary(NiBSplineBasisData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineBasisData::NiBSplineBasisData_LoadBinary(NiStream& file)
+void NiBSplineBasisData::NiBSplineBasisData_LoadBinary(NiStream& kStream)
 {
-    NiObject_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiObject_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_kBasisDegree3_m_iQuantity, 4);
 }
 }   // namespace ns_NiBSplineBasisData_LoadBinary
@@ -97,10 +97,10 @@ struct NiBSplineBasisData {
 void NiObject_SaveBinary(NiBSplineBasisData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream& file)
+void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream& kStream)
 {
-    NiObject_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiObject_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_kBasisDegree3_m_iQuantity, 4);
 }
 }   // namespace ns_NiBSplineBasisData_SaveBinary
@@ -265,7 +265,7 @@ struct NiBSplineBasisData : public BaseObj {
 
 // Clones a NiBSplineBasisData instance under TLS category 0x74 and copies its basis state.
 // src: PC_PDB_2019 0x141c34ef0
-NiBSplineBasisData* CreateClone(NiBSplineBasisData* self, void* arg) {
+NiBSplineBasisData* CreateClone(NiBSplineBasisData* self, void* kCloning) {
     TlsGuard guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -278,7 +278,7 @@ NiBSplineBasisData* CreateClone(NiBSplineBasisData* self, void* arg) {
         obj->m_kBasisDegree3.uiMin = 0;
         obj->m_kBasisDegree3.uiMax = 3;
     }
-    NiObject_CopyMembers(self, obj, arg);
+    NiObject_CopyMembers(self, obj, kCloning);
     obj->m_kBasisDegree3 = self->m_kBasisDegree3;
     return obj;
 }
@@ -318,18 +318,18 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void NiBSplineBasisData::CopyMembers(Arg1* apArg1)
+void NiBSplineBasisData::CopyMembers(Arg1* pkDest)
 {
 	NiObject_CopyMembers();
-	apArg1->u10 = u10;
-	apArg1->u14 = u14;
-	apArg1->u18 = u18;
-	apArg1->u1c = u1c;
-	apArg1->u20 = u20;
-	apArg1->u24 = u24;
-	apArg1->u28 = u28;
+	pkDest->u10 = u10;
+	pkDest->u14 = u14;
+	pkDest->u18 = u18;
+	pkDest->u1c = u1c;
+	pkDest->u20 = u20;
+	pkDest->u24 = u24;
+	pkDest->u28 = u28;
 	unsigned int u2c2 = m_kBasisDegree3_m_iMax;
-	apArg1->u2c = u2c2;
+	pkDest->u2c = u2c2;
 }
 }   // namespace ns_NiBSplineBasisData_CopyMembers
 
@@ -453,9 +453,9 @@ struct NiStream
     NiBinaryStream* m_pkIstr;
 };
 
-void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* context)
+void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 {
-    NiBinaryStream* stream = context->m_pkIstr;
+    NiBinaryStream* stream = kStream->m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->dispatch->read(stream, value, sizeof(*value));
 }
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary

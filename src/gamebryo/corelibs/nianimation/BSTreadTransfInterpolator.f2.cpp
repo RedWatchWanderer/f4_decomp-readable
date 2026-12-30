@@ -28,10 +28,10 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
 
     if (numKeys != 0)
     {
-        unsigned int lastIdx = thisPtr->uiLastLerpIdx;
-        float interp = NiFloatKey_GenInterp(afTime, keys, eType, numKeys, &lastIdx, ucSize);
+        unsigned int uitempLast = thisPtr->uiLastLerpIdx;
+        float interp = NiFloatKey_GenInterp(afTime, keys, eType, numKeys, &uitempLast, ucSize);
         bool wentBack = currentTime < thisPtr->m_fLastTime;
-        thisPtr->uiLastLerpIdx = lastIdx;
+        thisPtr->uiLastLerpIdx = uitempLast;
         float result = interp;
         if (wentBack)
         {

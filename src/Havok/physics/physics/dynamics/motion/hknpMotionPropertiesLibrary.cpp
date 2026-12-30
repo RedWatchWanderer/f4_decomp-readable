@@ -158,11 +158,11 @@ void hknpMotionPropertiesLibrary::initialize(const hknpWorld* world)
     const hkReal gravity = magnitude.getReal();
     const hkReal tolerance = world->getCollisionTolerance().getReal();
     for (int index = 0; index < hknpMotionPropertiesId::PRESET_COUNT; ++index) {
-        hknpMotionProperties properties;
-        properties.setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC, 9.81f, 1.0f);
-        properties.setPreset(static_cast<hknpMotionPropertiesId::Preset>(index), gravity, tolerance);
-        properties.m_flags = 1;
-        addEntry(properties);
+        hknpMotionProperties props;
+        props.setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC, 9.81f, 1.0f);
+        props.setPreset(static_cast<hknpMotionPropertiesId::Preset>(index), gravity, tolerance);
+        props.m_flags = 1;
+        addEntry(props);
     }
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_initialize
@@ -293,15 +293,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x1416e7140
-hknpMotionPropertiesId hknpMotionPropertiesLibrary::addEntry(const hknpMotionProperties& entry)
+hknpMotionPropertiesId hknpMotionPropertiesLibrary::addEntry(const hknpMotionProperties& motionProperties)
 {
-    if (entry.m_flags == 0) {
-        const int existing = m_entries.indexOf(entry);
+    if (motionProperties.m_flags == 0) {
+        const int existing = m_entries.indexOf(motionProperties);
         if (existing != -1) {
             return hknpMotionPropertiesId(existing);
         }
     }
-    const hknpMotionPropertiesId id = m_entries.allocate(entry);
+    const hknpMotionPropertiesId id = m_entries.allocate(motionProperties);
     m_entryAddedSignal._fire(id);
     return id;
 }
@@ -477,9 +477,9 @@ struct hkMemoryRouter {
 
 typedef uint32_t Elem;
 
-Elem* hkAllocateStack_unsigned_int(int numElems) {
+Elem* hkAllocateStack_unsigned_int(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -940,11 +940,11 @@ struct Array
     void hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -973,7 +973,7 @@ struct Signal {
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1416e8040
-void Signal::Fire(Arg arg) {
+void Signal::Fire(Arg p0) {
     slots &= ~2ull;
     slots |= 1ull;
     uintptr_t* prev = &slots;
@@ -984,7 +984,7 @@ void Signal::Fire(Arg arg) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg);
+            cur->Call(p0);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
@@ -1002,10 +1002,10 @@ void Signal::Fire(Arg arg) {
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        hkArrayUtil_reserve(res, alloc, self, numElem, 0x40);
+    if (cap < n) {
+        hkArrayUtil_reserve(res, alloc, self, n, 0x40);
         return res;
     }
     *res = 0;
@@ -1098,11 +1098,11 @@ struct Array {
 };
 
 // src: reasoned; fills every element with the negated value. Name unknown.
-void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll(Array* array, unsigned int value)
+void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll(Array* array, unsigned int bitVal)
 {
     unsigned int* p = array->data;
     for (int i = array->count - 1; i >= 0; --i) {
-        *p++ = 0u - value;
+        *p++ = 0u - bitVal;
     }
 }
 }   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll
@@ -1174,16 +1174,16 @@ struct BlockArray
     int hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* key, int start, int end) const;
 };
 
-int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* key, int start, int end) const
+int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* t, int startIdx, int endIdx) const
 {
-    if (end < 0)
-        end = count;
-    for (int i = start; i < end; ++i)
+    if (endIdx < 0)
+        endIdx = count;
+    for (int i = startIdx; i < endIdx; ++i)
     {
         bool equal = true;
         for (int w = 0; w < 16; ++w)
         {
-            if (data[i].words[w] - key->words[w] != 0)
+            if (data[i].words[w] - t->words[w] != 0)
             {
                 equal = false;
                 break;
@@ -1214,10 +1214,10 @@ extern "C" void* hkArrayUtil_reserve(void* result, void* allocator, void* array,
 
 // Reports whether the array can hold count elements, growing it through the
 // engine's array helper when it cannot.  src: reasoned name
-void* EnsureCapacity(GrowArray* array, uint32_t* result, int32_t count)
+void* EnsureCapacity(GrowArray* array, uint32_t* result, int32_t size)
 {
-    if ((array->capacity & 0x3fffffff) < count) {
-        hkArrayUtil_reserve(result, hkContainerHeapAllocator_s_alloc, array, count, 0x40);
+    if ((array->capacity & 0x3fffffff) < size) {
+        hkArrayUtil_reserve(result, hkContainerHeapAllocator_s_alloc, array, size, 0x40);
         return result;
     }
 
@@ -1240,7 +1240,7 @@ extern float real_411cf5c3;
 extern float real_3f800000;
 void hknpMotionProperties_setPreset(hknpMotionProperties* obj, int mode, float a, float b) throw();
 
-void hknpMotionProperties::hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue)
+void hknpMotionProperties::hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t next)
 {
 //@@BODY
     if (this) {
@@ -1250,6 +1250,6 @@ void hknpMotionProperties::hknpMotionProperties_FreeListArrayOperations_setEmpty
         hknpMotionProperties_setPreset(this, 1, a, b);
     }
     m_numDeactivationFrequencyPasses = 0xff;
-    m_isExclusive = newValue;
+    m_isExclusive = next;
 }
 }   // namespace ns_hknpMotionProperties_FreeListArrayOperations_setEmpty

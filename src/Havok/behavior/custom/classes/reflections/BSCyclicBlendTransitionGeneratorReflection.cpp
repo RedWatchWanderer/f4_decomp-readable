@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSCyclicBlendTransitionGenerator(Object* apArg1)
+void cleanupLoadedObjectBSCyclicBlendTransitionGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator
 
@@ -44,9 +44,9 @@ void BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(Result* resu
 // Builds the result with no flags and returns its value.
 void* getVtableBSCyclicBlendTransitionGenerator()
 {
-    Result result;
-    BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSCyclicBlendTransitionGenerator
 

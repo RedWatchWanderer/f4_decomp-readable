@@ -251,24 +251,24 @@ unsigned int BGSObjectInstanceExtra::LoadAndAttach3D(NiNode* apParent, BSModelDB
         }
 
         {
-            InstanceDataHolder spinstanceData(apOverrideInstanceData);
-            InstanceDataHolder& spinstanceDataRef = spinstanceData;   // Q14: Assign through the selection reference.
-            BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> pinstancedata;
-            if (spinstanceData == nullptr && apOwnerRef != nullptr)
+            InstanceDataHolder pinstancedata(apOverrideInstanceData);
+            InstanceDataHolder& spinstanceDataRef = pinstancedata;   // Q14: Assign through the selection reference.
+            BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spinstanceData;
+            if (pinstancedata == nullptr && apOwnerRef != nullptr)
             {
                 spinstanceDataRef = apOwnerRef->spExtraList.pPtr->GetInstanceData();
-                if (spinstanceData == nullptr)
+                if (pinstancedata == nullptr)
                 {
                     TESBoundObject* pBoundObject = apOwnerRef->data.pObjectReference;
                     if (pBoundObject != nullptr && (pValues != nullptr || usItemIndex != 0xFFFF))
-                        pBoundObject->ApplyMods(pinstancedata, this);
-                    spinstanceDataRef = pinstancedata;
+                        pBoundObject->ApplyMods(spinstanceData, this);
+                    spinstanceDataRef = spinstanceData;
                 }
             }
 
-            if (spinstanceData != nullptr)
+            if (pinstancedata != nullptr)
             {
-                state.applyMaterials(apParent, spinstanceData);
+                state.applyMaterials(apParent, pinstancedata);
                 if (loadData.uiStackCount != 0)
                 {
                     unsigned int index = loadData.uiStackCount - 1;
@@ -277,7 +277,7 @@ unsigned int BGSObjectInstanceExtra::LoadAndAttach3D(NiNode* apParent, BSModelDB
                         do
                         {
                             --index;
-                            state.applyMaterials(loadData.pStackA[index], spinstanceData);
+                            state.applyMaterials(loadData.pStackA[index], pinstancedata);
                         }
                         while (index != 0);
                     }
@@ -287,7 +287,7 @@ unsigned int BGSObjectInstanceExtra::LoadAndAttach3D(NiNode* apParent, BSModelDB
                     {
                         do
                         {
-                            state.applyMaterials(loadData.pStackA[forwardIndex], spinstanceData);
+                            state.applyMaterials(loadData.pStackA[forwardIndex], pinstancedata);
                             ++forwardIndex;
                         }
                         while (forwardIndex < loadData.uiStackCount);

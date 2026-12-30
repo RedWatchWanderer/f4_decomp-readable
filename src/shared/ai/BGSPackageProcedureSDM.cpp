@@ -85,9 +85,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageProcedureSDM_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSPackageProcedureSDM_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -109,8 +109,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSPackageProcedureSDM_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPackageProcedureSDM_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1088,9 +1088,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageProcedureSDM_lambda_0e0dce73_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSPackageProcedureSDM_lambda_0e0dce73_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1102,9 +1102,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageProcedureSDM_lambda_84f669c3_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSPackageProcedureSDM_lambda_84f669c3_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1116,9 +1116,9 @@ namespace ns_BGSPackageProcedureSDM_lambda_862526aa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSPackageProcedureSDM_lambda_862526aa_operator_call(void*, void** handle)
+bool BGSPackageProcedureSDM_lambda_862526aa_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_862526aa_operator_call
@@ -1130,9 +1130,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSPackageProcedureSDM_lambda_862526aa_helper_func_cdecl(void* const& item)
+bool BGSPackageProcedureSDM_lambda_862526aa_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_862526aa_helper_func_cdecl
@@ -1153,8 +1153,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSPackageProcedureSDM_lambda_cc5fa404_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPackageProcedureSDM_lambda_cc5fa404_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1172,10 +1172,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1190,12 +1190,12 @@ namespace ns_BGSPackageProcedureSDM_lambda_d1c87def_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -1226,10 +1226,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSPackageProcedureSDM_lambda_ed48c094_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSPackageProcedureSDM_lambda_ed48c094_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_ed48c094_operator_call
@@ -1306,7 +1306,7 @@ typedef void (__fastcall *KillTableFunctor)(const BSFixedString *key, const void
 
 void __fastcall BSFixedString_dtor(BSFixedString *str); // BSFixedString::~BSFixedString // src: PDB 1.10.155
 
-void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableScatterTable *table, KillTableFunctor functor, bool abFreeMemory)
+void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableScatterTable *table, KillTableFunctor aFunctor, bool abFreeMemory)
 {
     KillTableEntry *pTable = table->pTable;
     if (pTable != nullptr)
@@ -1317,7 +1317,7 @@ void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableS
             --i;
             if (pTable->pNext != nullptr)
             {
-                functor(&pTable->Key, &pTable->Value);
+                aFunctor(&pTable->Key, &pTable->Value);
                 pTable->pNext = nullptr;
                 BSFixedString_dtor(&pTable->Key);
             }
@@ -1380,7 +1380,7 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_IProcedureTreeItem(EntryCallback callback, bool release)
+void ScatterTable::BSTScatterTableBase_KillTable_IProcedureTreeItem(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries)
     {
@@ -1390,13 +1390,13 @@ void ScatterTable::BSTScatterTableBase_KillTable_IProcedureTreeItem(EntryCallbac
         {
             if (entry->next)
             {
-                callback(&entry->pair.key, &entry->pair.value);
+                aFunctor(&entry->pair.key, &entry->pair.value);
                 entry->next = 0;
                 entry->pair.~Pair();
             }
             ++entry;
         }
-        if (release)
+        if (abFreeMemory)
         {
             capacity = 0;
             entries = 0;
@@ -1468,19 +1468,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(a_entries);
@@ -1489,7 +1489,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -1498,7 +1498,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -1566,19 +1566,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(a_entries);
@@ -1587,7 +1587,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -1596,7 +1596,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -1664,19 +1664,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(a_entries);
@@ -1685,7 +1685,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -1694,7 +1694,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -1760,19 +1760,19 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, aKey, aValue, arPreviousValue);
     while (result == 0)
     {
         BSTScatterTableBase_Rehash_IProcedureTreeExecState(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, item, arg3, arg4);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, aKey, aValue, arPreviousValue);
     }
     return result;
 }
@@ -1793,19 +1793,19 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     while (result == 0)
     {
         BSTScatterTableBase_Rehash_IProcedureTreeItem(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, item, arg3, arg4);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     }
     return result;
 }
@@ -1826,11 +1826,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSAIWorldLocationInteriorCell, BGSAIWorldLocationFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IAIWorldLocation
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSAIWorldLocationInteriorCell(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSAIWorldLocationInteriorCell(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationInteriorCell;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSAIWorldLocationInteriorCell;
     return creator;
 }
@@ -1851,11 +1851,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSAIWorldLocationPointRadius, BGSAIWorldLocationFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IAIWorldLocation
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSAIWorldLocationPointRadius(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSAIWorldLocationPointRadius(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationPointRadius;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSAIWorldLocationPointRadius;
     return creator;
 }
@@ -1876,11 +1876,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSAIWorldLocationPrimitive, BGSAIWorldLocationFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IAIWorldLocation
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSAIWorldLocationPrimitive(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSAIWorldLocationPrimitive(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationPrimitive;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSAIWorldLocationPrimitive;
     return creator;
 }
@@ -1901,11 +1901,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSAIWorldLocationRefRadius, BGSAIWorldLocationFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IAIWorldLocation
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSAIWorldLocationRefRadius(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSAIWorldLocationRefRadius(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationRefRadius;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSAIWorldLocationRefRadius;
     return creator;
 }
@@ -1926,11 +1926,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureAcquireExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureAcquireExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureAcquireExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureAcquireExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureAcquireExecState;
     return creator;
 }
@@ -1951,11 +1951,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureActivateExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureActivateExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureActivateExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureActivateExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureActivateExecState;
     return creator;
 }
@@ -1976,11 +1976,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureDialogueActivateExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureDialogueActivateExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureDialogueActivateExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureDialogueActivateExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureDialogueActivateExecState;
     return creator;
 }
@@ -2001,11 +2001,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureDialogueExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureDialogueExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureDialogueExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureDialogueExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureDialogueExecState;
     return creator;
 }
@@ -2026,11 +2026,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureDoneExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureDoneExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureDoneExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureDoneExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureDoneExecState;
     return creator;
 }
@@ -2051,11 +2051,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureEatExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureEatExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureEatExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureEatExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureEatExecState;
     return creator;
 }
@@ -2076,11 +2076,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureEscortExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureEscortExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureEscortExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureEscortExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureEscortExecState;
     return creator;
 }
@@ -2101,11 +2101,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureFindExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureFindExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureFindExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureFindExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureFindExecState;
     return creator;
 }
@@ -2126,11 +2126,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureFleeExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureFleeExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureFleeExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureFleeExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureFleeExecState;
     return creator;
 }
@@ -2151,11 +2151,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureFlightGrabExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureFlightGrabExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureFlightGrabExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureFlightGrabExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureFlightGrabExecState;
     return creator;
 }
@@ -2176,11 +2176,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureFollowExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedureTreeExecState
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureFollowExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureFollowExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureFollowExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureFollowExecState;
     return creator;
 }
@@ -2201,11 +2201,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureGuardExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureGuardExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureGuardExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureGuardExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureGuardExecState;
     return creator;
 }
@@ -2226,11 +2226,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureHeadtrackExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureHeadtrackExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureHeadtrackExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureHeadtrackExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureHeadtrackExecState;
     return creator;
 }
@@ -2251,11 +2251,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureHoldPositionExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureHoldPositionExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureHoldPositionExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureHoldPositionExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureHoldPositionExecState;
     return creator;
 }
@@ -2276,11 +2276,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureHoverExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureHoverExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureHoverExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureHoverExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureHoverExecState;
     return creator;
 }
@@ -2301,11 +2301,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureKeepAnEyeOnExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureKeepAnEyeOnExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureKeepAnEyeOnExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureKeepAnEyeOnExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureKeepAnEyeOnExecState;
     return creator;
 }
@@ -2335,12 +2335,12 @@ ProcedureFactory* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 bool BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(ProcedureRegistry* registry, const BSFixedString* name,
                    ProcedureCreator** creator);
 
-ProcedureCreator* AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const BSFixedString* name)
+ProcedureCreator* AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const BSFixedString* arIdentifier)
 {
     creator->vtable = &AutoRegisterFactory_vftable_BGSProcedureLockUnlockExecState;
     ProcedureCreator* registration = creator;
     ProcedureFactory* factory = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&factory->registry, name, &registration);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&factory->registry, arIdentifier, &registration);
     creator->vtable = &AutoRegisterCreator_vftable_BGSProcedureLockUnlockExecState;
     return creator;
 }
@@ -2361,11 +2361,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureOrbitExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureOrbitExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureOrbitExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureOrbitExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureOrbitExecState;
     return creator;
 }
@@ -2386,11 +2386,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedurePatrolExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedurePatrolExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedurePatrolExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedurePatrolExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedurePatrolExecState;
     return creator;
 }
@@ -2411,11 +2411,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedurePlayIdleExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedurePlayIdleExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedurePlayIdleExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedurePlayIdleExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedurePlayIdleExecState;
     return creator;
 }
@@ -2436,11 +2436,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureRangeExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureRangeExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureRangeExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureRangeExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureRangeExecState;
     return creator;
 }
@@ -2461,11 +2461,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureSandboxExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureSandboxExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureSandboxExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureSandboxExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureSandboxExecState;
     return creator;
 }
@@ -2486,11 +2486,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureSayExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureSayExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureSayExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureSayExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureSayExecState;
     return creator;
 }
@@ -2511,11 +2511,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureSitSleepExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureSitSleepExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureSitSleepExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureSitSleepExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureSitSleepExecState;
     return creator;
 }
@@ -2536,11 +2536,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureStayAwayExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureStayAwayExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureStayAwayExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureStayAwayExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureStayAwayExecState;
     return creator;
 }
@@ -2561,11 +2561,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureTravelExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTravelExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTravelExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTravelExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTravelExecState;
     return creator;
 }
@@ -2586,11 +2586,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* creators, const BSFi
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeProcedure, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // IProcedureTreeItem factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeProcedure(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeProcedure(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeProcedure;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeProcedure;
     return creator;
 }
@@ -2611,11 +2611,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* creators, const BSFi
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeRandom, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // IProcedureTreeItem factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeRandom(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeRandom(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeRandom;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeRandom;
     return creator;
 }
@@ -2636,11 +2636,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeRandomExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeRandomExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeRandomExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeRandomExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeRandomExecState;
     return creator;
 }
@@ -2661,11 +2661,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* creators, const BSFi
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeSequence, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // IProcedureTreeItem factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeSequence(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeSequence(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeSequence;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeSequence;
     return creator;
 }
@@ -2686,11 +2686,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeSequenceExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeSequenceExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeSequenceExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeSequenceExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeSequenceExecState;
     return creator;
 }
@@ -2711,11 +2711,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* creators, const BSFi
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeSimultaneous, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // IProcedureTreeItem factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeSimultaneous(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeSimultaneous(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneous;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeSimultaneous;
     return creator;
 }
@@ -2736,11 +2736,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeSimultaneousExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeSimultaneousExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeSimultaneousExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneousExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeSimultaneousExecState;
     return creator;
 }
@@ -2761,11 +2761,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* creators, const BSFi
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeStacked, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // IProcedureTreeItem factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeStacked(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeStacked(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeStacked;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeItem()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeStacked;
     return creator;
 }
@@ -2786,11 +2786,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureTreeStackedExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureTreeStackedExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureTreeStackedExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureTreeStackedExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureTreeStackedExecState;
     return creator;
 }
@@ -2811,11 +2811,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureUseIdleMarkerExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureUseIdleMarkerExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureUseIdleMarkerExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureUseIdleMarkerExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureUseIdleMarkerExecState;
     return creator;
 }
@@ -2836,11 +2836,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureUseMagicExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureUseMagicExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureUseMagicExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureUseMagicExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureUseMagicExecState;
     return creator;
 }
@@ -2861,11 +2861,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureUseWeaponExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureUseWeaponExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureUseWeaponExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureUseWeaponExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureUseWeaponExecState;
     return creator;
 }
@@ -2886,11 +2886,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureWaitExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureWaitExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureWaitExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureWaitExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureWaitExecState;
     return creator;
 }
@@ -2911,11 +2911,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 // src: RTTI AutoRegisterCreator<BGSProcedureWanderExecState, BGSProcedureTreeExecStateFactory>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the
 // BGSProcedureTreeExecStateFactory, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureWanderExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSProcedureWanderExecState(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureWanderExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSProcedureWanderExecState;
     return creator;
 }
@@ -2933,11 +2933,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationInteriorCell, IAIWorldLocation>, BGSAIWorldLocationFactory>
 // (constructor): registers the creator under its key with the BGSAIWorldLocationFactory.
-const void** AutoRegisterFactory_BGSAIWorldLocationInteriorCell(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSAIWorldLocationInteriorCell(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationInteriorCell;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationInteriorCell
@@ -2954,11 +2954,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>
 // (constructor): registers the creator under its key with the BGSAIWorldLocationFactory.
-const void** AutoRegisterFactory_BGSAIWorldLocationPointRadius(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSAIWorldLocationPointRadius(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationPointRadius;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationPointRadius
@@ -2975,11 +2975,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPrimitive, IAIWorldLocation>, BGSAIWorldLocationFactory>
 // (constructor): registers the creator under its key with the BGSAIWorldLocationFactory.
-const void** AutoRegisterFactory_BGSAIWorldLocationPrimitive(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSAIWorldLocationPrimitive(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationPrimitive;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationPrimitive
@@ -2996,11 +2996,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>
 // (constructor): registers the creator under its key with the BGSAIWorldLocationFactory.
-const void** AutoRegisterFactory_BGSAIWorldLocationRefRadius(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSAIWorldLocationRefRadius(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSAIWorldLocationRefRadius;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IAIWorldLocation()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationRefRadius
@@ -3017,11 +3017,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureAcquireExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 // (constructor): registers the creator under its key with the BGSProcedureTreeExecStateFactory.
-const void** AutoRegisterFactory_BGSProcedureAcquireExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSProcedureAcquireExecState(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureAcquireExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureAcquireExecState
@@ -3038,11 +3038,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivateExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 // (constructor): registers the creator under its key with the BGSProcedureTreeExecStateFactory.
-const void** AutoRegisterFactory_BGSProcedureActivateExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSProcedureActivateExecState(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureActivateExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureActivateExecState
@@ -3059,11 +3059,11 @@ void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* creators, const
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivateExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 // (constructor): registers the creator under its key with the BGSProcedureTreeExecStateFactory.
-const void** AutoRegisterFactory_BGSProcedureDialogueActivateExecState(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSProcedureDialogueActivateExecState(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureDialogueActivateExecState;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedureTreeExecState()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueActivateExecState
@@ -3079,11 +3079,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureDialogueExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDialogueExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDialogueExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureDialogueExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueExecState
@@ -3099,11 +3099,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureDoneExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDoneExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDoneExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureDoneExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDoneExecState
@@ -3119,11 +3119,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureEatExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEatExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEatExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureEatExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEatExecState
@@ -3139,11 +3139,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureEscortExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEscortExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEscortExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureEscortExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscortExecState
@@ -3159,11 +3159,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFindExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFindExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFindExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFindExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFindExecState
@@ -3179,11 +3179,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFleeExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFleeExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFleeExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFleeExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFleeExecState
@@ -3199,11 +3199,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFlightGrabExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFlightGrabExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState
@@ -3219,11 +3219,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureFollowExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollowExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollowExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFollowExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollowExecState
@@ -3239,11 +3239,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureGuardExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuardExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuardExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureGuardExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuardExecState
@@ -3259,11 +3259,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureHeadtrackExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureHeadtrackExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState
@@ -3279,11 +3279,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureHoldPositionExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureHoldPositionExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState
@@ -3299,11 +3299,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureHoverExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoverExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoverExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureHoverExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoverExecState
@@ -3382,12 +3382,12 @@ ProcedureFactory* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 bool BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(ProcedureRegistry* registry, const BSFixedString& name,
                    ProcedureCreator** creator);
 
-ProcedureCreator* AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const BSFixedString& name)
+ProcedureCreator* AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const BSFixedString& aIdentifier)
 {
     creator->dispatch = &AutoRegisterFactory_vftable_BGSProcedureLockUnlockExecState;
     ProcedureCreator* registration = creator;
     ProcedureFactory* factory = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&factory->registry, name, &registration);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&factory->registry, aIdentifier, &registration);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState
@@ -3403,11 +3403,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureOrbitExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureOrbitExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureOrbitExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureOrbitExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureOrbitExecState
@@ -3423,11 +3423,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedurePatrolExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePatrolExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePatrolExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedurePatrolExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedurePatrolExecState
@@ -3443,11 +3443,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedurePlayIdleExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedurePlayIdleExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState
@@ -3463,11 +3463,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureRangeExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureRangeExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureRangeExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureRangeExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureRangeExecState
@@ -3502,8 +3502,8 @@ private:
 typedef BSTDerivedCreator<BGSProcedureSandboxExecState, IProcedureTreeExecState> SandboxCreator;
 typedef AutoRegisterFactory<SandboxCreator, BGSProcedureTreeExecStateFactory> SandboxFactory;
 
-SandboxFactory* AutoRegisterFactory_ctor_BGSProcedureSandboxExecState(SandboxFactory* factory, const uint32_t& type) {
-    factory->SandboxFactory::AutoRegisterFactory(type);
+SandboxFactory* AutoRegisterFactory_ctor_BGSProcedureSandboxExecState(SandboxFactory* factory, const uint32_t& aIdentifier) {
+    factory->SandboxFactory::AutoRegisterFactory(aIdentifier);
     return factory;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSandboxExecState
@@ -3519,11 +3519,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureSayExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSayExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSayExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureSayExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSayExecState
@@ -3539,11 +3539,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureSitSleepExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureSitSleepExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState
@@ -3559,11 +3559,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureStayAwayExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureStayAwayExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState
@@ -3579,11 +3579,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTravelExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTravelExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTravelExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTravelExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTravelExecState
@@ -3599,11 +3599,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeProcedure;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeProcedure(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeProcedure(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeProcedure;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeItem(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeProcedure
@@ -3619,11 +3619,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeRandom;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeRandom(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeRandom(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeRandom;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeItem(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandom
@@ -3639,11 +3639,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeRandomExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeRandomExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState
@@ -3659,11 +3659,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSequence;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSequence(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSequence(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeSequence;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeItem(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequence
@@ -3679,11 +3679,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSequenceExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeSequenceExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState
@@ -3699,11 +3699,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneous;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneous;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeItem(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous
@@ -3719,11 +3719,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneousExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneousExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecState
@@ -3739,11 +3739,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeStacked;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeStacked(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeStacked(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeStacked;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeItem(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStacked
@@ -3759,11 +3759,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureTreeStackedExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureTreeStackedExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState
@@ -3779,11 +3779,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureUseIdleMarkerExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureUseIdleMarkerExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState
@@ -3799,11 +3799,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureUseMagicExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureUseMagicExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState
@@ -3819,11 +3819,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureUseWeaponExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureUseWeaponExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState
@@ -3839,11 +3839,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureWaitExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureWaitExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureWaitExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureWaitExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureWaitExecState
@@ -3859,11 +3859,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureWanderExecState;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureWanderExecState(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureWanderExecState(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureWanderExecState;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedureTreeExecState(object);
-    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureWanderExecState
@@ -4192,10 +4192,10 @@ Obj* BSTArray_ctor_BGSProcedureTreeSimultaneousExecState(Obj* self)
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation
@@ -4204,10 +4204,10 @@ void* BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation(void* apArg1, void* 
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState
@@ -4216,10 +4216,10 @@ void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState(void* apArg1,
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem
@@ -4238,10 +4238,10 @@ struct PairItem {
     PairItem* BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation
@@ -4260,10 +4260,10 @@ struct PairItem {
     PairItem* BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState
@@ -4282,10 +4282,10 @@ struct PairItem {
     PairItem* BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem
@@ -10334,9 +10334,9 @@ public:
     ChildArray children;   // 10
 };
 
-void BGSProcedureTreeBranch::AddChild(IProcedureTreeItem* child)
+void BGSProcedureTreeBranch::AddChild(IProcedureTreeItem* apChild)
 {
-    children.push_back(child);
+    children.push_back(apChild);
 }
 }   // namespace ns_BGSProcedureTreeBranch_AddChild
 
@@ -10435,7 +10435,7 @@ struct BGSProcedureTreeSimultaneousExecState
     uint32_t ChildInfoA_iSize;
 };
 
-void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousExecState* collection, void* handler)
+void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousExecState* collection, void* arContext)
 {
     uint32_t count = collection->ChildInfoA_iSize;
     Item* end = 0;
@@ -10446,7 +10446,7 @@ void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousE
         end = begin + count;
     }
     for (Item* item = begin; item != end; ++item)
-        item->object->unknown008(handler);
+        item->object->unknown008(arContext);
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp
 
@@ -10460,10 +10460,10 @@ struct IProcedureTreeItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IProcedureTreeItemPtrArray::Clear(bool freeMemory)
+void IProcedureTreeItemPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10481,10 +10481,10 @@ struct BGSProcedureTreeSimultaneousExecState_ChildInfoArray : BSTArrayHeapAlloca
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::Clear(bool freeMemory)
+void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10497,13 +10497,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation
 
@@ -10518,15 +10518,15 @@ struct Target {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(Target* self, uint64_t apNext, const void* aKey, const uint64_t* aValue)
+extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(Target* apEntry, uint64_t apNext, const void* aKey, const uint64_t* aValue)
 {
-    if (self == nullptr) {
+    if (apEntry == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(&self->str, aKey);
+    BSFixedString_ctor_2(&apEntry->str, aKey);
     uint64_t v = *aValue;
-    self->unk10 = apNext;
-    self->unk08 = v;
+    apEntry->unk10 = apNext;
+    apEntry->unk08 = v;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState
 
@@ -10541,15 +10541,15 @@ struct Target {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(Target* self, uint64_t apNext, const void* aKey, const uint64_t* aValue)
+extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(Target* apEntry, uint64_t apNext, const void* aKey, const uint64_t* aValue)
 {
-    if (self == nullptr) {
+    if (apEntry == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(&self->str, aKey);
+    BSFixedString_ctor_2(&apEntry->str, aKey);
     uint64_t v = *aValue;
-    self->unk10 = apNext;
-    self->unk08 = v;
+    apEntry->unk10 = apNext;
+    apEntry->unk08 = v;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem
 
@@ -12160,11 +12160,11 @@ public:
 
 // Destroys a IProcedureTreeExecState with the creator registered for key.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Destroy(BSFixedString& key, IProcedureTreeExecState* object)
+void BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Destroy(BSFixedString& arIdentifier, IProcedureTreeExecState* apCreatedObject)
 {
-    IBSTCreator<IProcedureTreeExecState>* factory = BSTSingletonImplicit<IProcedureTreeExecStateFactoryManager>::BSTSingletonImplicit_QInstance_IProcedureTreeExecState()->BSTFactoryManager_GetFactory_IProcedureTreeExecState(key);
+    IBSTCreator<IProcedureTreeExecState>* factory = BSTSingletonImplicit<IProcedureTreeExecStateFactoryManager>::BSTSingletonImplicit_QInstance_IProcedureTreeExecState()->BSTFactoryManager_GetFactory_IProcedureTreeExecState(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(object);
+        factory->DestroyImpl(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_Destroy

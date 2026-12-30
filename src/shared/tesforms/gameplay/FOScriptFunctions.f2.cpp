@@ -9,10 +9,10 @@ float CombatUtilities_GetAttackerTargetExtents_Actor(void* aA, void* aB);
 
 // The positive square root of the difference between the two measures.
 // src: reasoned name
-float CombatUtilities_CalculateMeleeRange(void* aA, void* aB)
+float CombatUtilities_CalculateMeleeRange(void* apAttacker, void* apTarget)
 {
-    float first = CombatUtilities_CalculateMeleeDistanceSquared(aA);
-    float second = CombatUtilities_GetAttackerTargetExtents_Actor(aA, aB);
+    float first = CombatUtilities_CalculateMeleeDistanceSquared(apAttacker);
+    float second = CombatUtilities_GetAttackerTargetExtents_Actor(apAttacker, apTarget);
     float root = sqrtf(first - second);
     float result = 0.0f;
     if (root > 0.0f)

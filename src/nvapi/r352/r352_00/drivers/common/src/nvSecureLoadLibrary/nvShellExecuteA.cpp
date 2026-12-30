@@ -22,31 +22,31 @@ extern LocalShellExecuteA pfnShellExecuteA;            // its ShellExecuteA
 
 // src: PC_PDB_2019 0x14296c3c0 (ShellExecuteA after the secure-load checks)
 extern "C" HINSTANCE* __cdecl nvShellExecuteA(HWND* hwnd, const char* lpOperation, const char* lpFile,
-    const char* lpParameters, const char* lpDirectory, int nShowCmd, int dwSecureFlags)
+    const char* lpParameters, const char* lpDirectory, int nShowCmd, int checkForNvidiaSignature)
 {
-    wchar_t* pszWideApplicationName = 0;
-    wchar_t* pszWideCommandLine = 0;
+    wchar_t* unicodeApplicationName = 0;
+    wchar_t* unicodeCommandLine = 0;
 
     SetLastError(0);
 
     if (lpFile)
     {
-        pszWideApplicationName = CreateUnicodeStringFromAscii(lpFile);
+        unicodeApplicationName = CreateUnicodeStringFromAscii(lpFile);
     }
     if (lpParameters)
     {
-        pszWideCommandLine = CreateUnicodeStringFromAscii(lpParameters);
+        unicodeCommandLine = CreateUnicodeStringFromAscii(lpParameters);
     }
 
-    if (!ValidateCreateProcessParameters(pszWideApplicationName, pszWideCommandLine, dwSecureFlags))
+    if (!ValidateCreateProcessParameters(unicodeApplicationName, unicodeCommandLine, checkForNvidiaSignature))
     {
-        LocalFree(pszWideApplicationName);
-        LocalFree(pszWideCommandLine);
+        LocalFree(unicodeApplicationName);
+        LocalFree(unicodeCommandLine);
         return 0;
     }
 
-    LocalFree(pszWideApplicationName);
-    LocalFree(pszWideCommandLine);
+    LocalFree(unicodeApplicationName);
+    LocalFree(unicodeCommandLine);
 
     if (hModShell32 == 0)
     {

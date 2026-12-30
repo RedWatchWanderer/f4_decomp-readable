@@ -1700,14 +1700,14 @@ struct Obj {
 
 extern "C" uint32_t BSTArray_Add_BSTransformDeltaEvent(void* arr, void* graph);
 
-void Obj::TargetFunc(Fn_eceb50* fn) {
+void Obj::TargetFunc(Fn_eceb50* arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&lock_c8);
     for (uint32_t i = 0; i < arr40.size; ++i) {
         void* graph = arr40.Data()[i];
         if (graph) {
-            BSTArray_Add_BSTransformDeltaEvent(fn->outArr, graph);
-            fn->added = 1;
+            BSTArray_Add_BSTransformDeltaEvent(arFunctor->outArr, graph);
+            arFunctor->added = 1;
         }
     }
 }

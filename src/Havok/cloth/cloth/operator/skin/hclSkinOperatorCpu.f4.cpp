@@ -231,18 +231,18 @@ __forceinline void hclSkinOperator::buildCompositeMatrices(hkArrayBase<hkMatrix4
 }
 
 // src: PC_PDB_2019 0x141e36df0
-void hclSkinOperator::executeCpu_linear(const hclBuffer& inputBuffer, const hclTransformSet& transformSet,
-                                        const hclBuffer& outputBuffer, const hclWorld* world) const
+void hclSkinOperator::executeCpu_linear(const hclBuffer& bufferIn, const hclTransformSet& transformSetIn,
+                                        const hclBuffer& bufferOut, const hclWorld* world) const
 {
     const int numComposites = m_transformSubset.getSize() > 0
                                  ? m_transformSubset.getSize() * m_numTransformsPerSubset
-                                 : transformSet.m_transforms.getSize();
+                                 : transformSetIn.m_transforms.getSize();
     SkinningMatrixArray composites(numComposites);
-    buildCompositeMatrices(composites, transformSet, outputBuffer);
+    buildCompositeMatrices(composites, transformSetIn, bufferOut);
     hclSkinningParameters parameters;
     parameters.m_numCompositeMatrices = numComposites;
     parameters.m_compositeMatrices = composites.begin();
-    executeCpu<LinearBlendSkinning>(parameters, inputBuffer, transformSet, outputBuffer, world);
+    executeCpu<LinearBlendSkinning>(parameters, bufferIn, transformSetIn, bufferOut, world);
 }
 }   // namespace ns_hclSkinOperator_executeCpu_linear
 

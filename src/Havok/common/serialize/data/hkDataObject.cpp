@@ -235,7 +235,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141938700
-void hkDataWorld::setClassVersion(hkDataClass& klass, int newVersion) {}
+void hkDataWorld::setClassVersion(hkDataClass& klass, int newName) {}
 }   // namespace ns_hkDataWorld_renameClass
 
 // @f4 0x141938710
@@ -262,7 +262,7 @@ public:
     virtual void addClassMember(hkDataClass& klass, char const* name, hkTypeManager::Type* type, void const* valuePtr);
 };
 
-void hkDataWorld::addClassMember(hkDataClass& klass, char const* name, hkTypeManager::Type* type, void const* valuePtr) {}
+void hkDataWorld::addClassMember(hkDataClass& klass, char const* newVersion, hkTypeManager::Type* type, void const* valuePtr) {}
 }   // namespace ns_hkDataWorld_setClassVersion
 
 // @f4 0x141938730
@@ -290,7 +290,7 @@ public:
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938740
-void hkDataWorld::renameClassMember(hkDataClass& klass, const char* oldName, const char* newName)
+void hkDataWorld::renameClassMember(hkDataClass& klass, const char* name, const char* type)
 {
 }
 }   // namespace ns_hkDataWorld_addClassMember
@@ -326,7 +326,7 @@ public:
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938760
-void hkDataWorld::findObjectsByBaseClass(const char* baseClassName, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& objectsOut) const
+void hkDataWorld::findObjectsByBaseClass(const char* klass, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& oldName) const
 {
 }
 }   // namespace ns_hkDataWorld_renameClassMember
@@ -355,7 +355,7 @@ public:
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938780
-void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
+void hkDataWorld::castObject(hkDataObject& baseClassName, const hkDataClass& objectsOut)
 {
 }
 }   // namespace ns_hkDataWorld_findObjectsByBaseClass

@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -59,10 +59,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSConstructFormsInAllFilesMap_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSConstructFormsInAllFilesMap_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -422,12 +422,12 @@ struct MaskSearch {
 };
 extern void BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(void *entries, MaskSearch *search);
 // src: reasoned search for any requested flag in the cached entry or collection.
-bool HasAnyRequestedEntryFlag(void *owner, uint32_t mask) {
+bool HasAnyRequestedEntryFlag(void *owner, uint32_t aiFlags) {
   uint8_t *data = static_cast<uint8_t *>(owner);
   const uint8_t *entry = *reinterpret_cast<const uint8_t *const *>(data + 0x30);
-  if (entry && (*reinterpret_cast<const uint32_t *>(entry + 0x30) & mask))
+  if (entry && (*reinterpret_cast<const uint32_t *>(entry + 0x30) & aiFlags))
     return true;
-  MaskSearch search = {mask, false};
+  MaskSearch search = {aiFlags, false};
   BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(data + 8, &search);
   return search.found;
 }
@@ -594,18 +594,18 @@ public:
 };
 
 // Hands the entry to the first or the second collector by its flag, creating the collector on first use.
-void BGSConstructFormsInFileMap::BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(TESObjectCELL* arg, TESForm* data, uint32_t apForm, uint32_t aiFormID)
+void BGSConstructFormsInFileMap::BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(TESObjectCELL* apCell, TESForm* apForm, uint32_t aiFormID, uint32_t aiFlags)
 {
-    if (arg->flags & 1) {
+    if (apCell->flags & 1) {
         if (!pInteriorCells) {
             pInteriorCells = new BGSConstructCellBlocksMap;
         }
-        BGSConstructCellBlocksMap_AddCellForm(pInteriorCells, arg, data, apForm, aiFormID);
+        BGSConstructCellBlocksMap_AddCellForm(pInteriorCells, apCell, apForm, aiFormID, aiFlags);
     } else {
         if (!pWorldSpaces) {
             pWorldSpaces = new BGSConstructWorldSpacesMap;
         }
-        BGSConstructWorldSpacesMap_AddCellForm_TESObjectCELL(pWorldSpaces, arg, data, apForm, aiFormID);
+        BGSConstructWorldSpacesMap_AddCellForm_TESObjectCELL(pWorldSpaces, apCell, apForm, aiFormID, aiFlags);
     }
     ++iCount;
 }
@@ -667,15 +667,15 @@ inline void* AllocateIndex(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void BGSConstructFormsInFileMap::AddCellForm(EntrySource* source, int first, int last,
-    EntryContext* context, uint32_t flags, uint32_t mode)
+void BGSConstructFormsInFileMap::AddCellForm(EntrySource* apWorldSpace, int aiCellX, int aiCellY,
+    EntryContext* apForm, uint32_t aiFormID, uint32_t aiFlags)
 {
     if (!index)
     {
         void* memory = AllocateIndex(sizeof(BGSConstructWorldSpacesMap));
         index = new (memory) BGSConstructWorldSpacesMap;
     }
-    BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(index, source, first, last, context, flags, mode);
+    BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(index, apWorldSpace, aiCellX, aiCellY, apForm, aiFormID, aiFlags);
     ++count;
 }
 }   // namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESWorldSpace
@@ -716,21 +716,21 @@ struct BGSConstructedForms {
     uint8_t unk30[0x8];
 };
 
-extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, void** arg)
+extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, void** arFormData)
 {
-    void* obj = *arg;
+    void* obj = *arFormData;
     void* vtable = *static_cast<void**>(obj);
     void* result = reinterpret_cast<void*(*)(void*)>(*reinterpret_cast<void**>(static_cast<uint8_t*>(vtable) + 0x198))(obj);
     if (result != nullptr) {
-        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk30, arg);
+        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk30, arFormData);
         return;
     }
-    uint8_t* inner = static_cast<uint8_t*>(*arg);
+    uint8_t* inner = static_cast<uint8_t*>(*arFormData);
     uint8_t type = *(inner + 0x1a);
     if (type == 0x3f || type == 0x4a) {
-        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk18, arg);
+        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk18, arFormData);
     } else {
-        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self, arg);
+        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self, arFormData);
     }
 }
 }   // namespace ns_BGSConstructedForms_AddFormData
@@ -749,13 +749,13 @@ struct BGSConstructedForms {
     uint32_t count;
 };
 
-extern "C" bool BGSConstructedForms_FindForm(BGSConstructedForms* self, uint32_t value)
+extern "C" bool BGSConstructedForms_FindForm(BGSConstructedForms* self, uint32_t aiFormID)
 {
     for (uint32_t outer = 0; outer < 3; ++outer) {
         uint32_t count = self->count;
         uint32_t idx = 0xFFFFFFFFU;
         for (uint32_t i = 0; i < count && idx == 0xFFFFFFFFU; ++i) {
-            if (FindFormID(&self->data[i], value)) {
+            if (FindFormID(&self->data[i], aiFormID)) {
                 idx = i;
             }
         }
@@ -1432,9 +1432,9 @@ struct FindFormID_Ref
     bool FindFormID(uint32_t id) const;
 };
 
-bool FindFormID_Ref::FindFormID(uint32_t id) const
+bool FindFormID_Ref::FindFormID(uint32_t auiFormID) const
 {
-    return data->id == id;
+    return data->id == auiFormID;
 }
 }   // namespace ns_FindFormID
 
@@ -1461,10 +1461,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSConstructFormsInAllFilesMap_lambda_3f062803_operator_call(const uint32_t& key, void* const& item)
+bool BGSConstructFormsInAllFilesMap_lambda_3f062803_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1477,10 +1477,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSConstructFormsInAllFilesMap_lambda_d99692b1_operator_call(const uint32_t& key, void* const& item)
+bool BGSConstructFormsInAllFilesMap_lambda_d99692b1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1491,9 +1491,9 @@ namespace ns_BGSConstructFormsInAllFilesMap_lambda_72f7b464_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSConstructFormsInAllFilesMap_lambda_72f7b464_operator_call(void*, void* entry)
+bool BGSConstructFormsInAllFilesMap_lambda_72f7b464_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_72f7b464_operator_call
@@ -1504,9 +1504,9 @@ namespace ns_BGSConstructFormsInAllFilesMap_lambda_72f7b464_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSConstructFormsInAllFilesMap_lambda_72f7b464_helper_func_cdecl(void** handle)
+bool BGSConstructFormsInAllFilesMap_lambda_72f7b464_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_72f7b464_helper_func_cdecl
@@ -1518,10 +1518,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSConstructFormsInAllFilesMap_lambda_985cba07_operator_call(void* context, ManagedObject* const& object)
+bool BGSConstructFormsInAllFilesMap_lambda_985cba07_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1538,10 +1538,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSConstructFormsInAllFilesMap_lambda_985cba07_helper_func_cdecl(ManagedObject* const& object)
+bool BGSConstructFormsInAllFilesMap_lambda_985cba07_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1590,10 +1590,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSConstructFormsInAllFilesMap_lambda_05e086ff_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSConstructFormsInAllFilesMap_lambda_05e086ff_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_05e086ff_operator_call
@@ -1611,9 +1611,9 @@ struct FlaggedObject
 
 void BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap(void* arg, FlaggedObject* self);
 
-bool GetFlagFunctor_operator_call_BGSConstructCellSubBlocksMap(FlaggedObject* self, void* unusedTag, void* source)
+bool GetFlagFunctor_operator_call_BGSConstructCellSubBlocksMap(FlaggedObject* self, void* unusedTag, void* apMap)
 {
-    char* data = (char*)source + 8;
+    char* data = (char*)apMap + 8;
     BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap(data, self);
 
     uint8_t value = self->flag;
@@ -1634,9 +1634,9 @@ struct FlaggedObject
 
 void BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap(void* arg, FlaggedObject* self);
 
-bool GetFlagFunctor_operator_call_BGSConstructCellsMap(FlaggedObject* self, void* unusedTag, void* source)
+bool GetFlagFunctor_operator_call_BGSConstructCellsMap(FlaggedObject* self, void* unusedTag, void* apMap)
 {
-    char* data = (char*)source + 8;
+    char* data = (char*)apMap + 8;
     BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap(data, self);
 
     uint8_t value = self->flag;
@@ -1651,10 +1651,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESFile_BGSConstructFormsInAllFilesMap: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESFile_BGSConstructFormsInAllFilesMap(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESFile_BGSConstructFormsInAllFilesMap(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 }   // namespace ns_BSCRC32_CRC_TESFile_BGSConstructFormsInAllFilesMap
@@ -1663,11 +1663,11 @@ uint32_t BSCRC32_CRC_TESFile_BGSConstructFormsInAllFilesMap(uint64_t* value, uin
 namespace ns_BSCRC32_CRC_TESFile_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_TESFile_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_TESFile_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_TESFile_BSIntToType
 
@@ -1680,17 +1680,17 @@ struct Container {
     uint32_t count;
 };
 
-extern "C" int32_t Find_ConstructFormData(Container* self, void* key, uint32_t start, bool (*pred)(void*, uint32_t))
+extern "C" int32_t Find_ConstructFormData(Container* arArray, void* arValue, uint32_t aiStartIndex, bool (*arFunctor)(void*, uint32_t))
 {
-    uint32_t count = self->count;
+    uint32_t count = arArray->count;
     int32_t result = -1;
-    uint32_t i = start;
+    uint32_t i = aiStartIndex;
     if (i < count) {
         do {
             if (result != -1) break;
-            uint32_t value = *reinterpret_cast<uint32_t*>(key);
-            void* element = reinterpret_cast<uint8_t*>(self->data) + (static_cast<uint64_t>(i) << 4);
-            if (pred(element, value)) {
+            uint32_t value = *reinterpret_cast<uint32_t*>(arValue);
+            void* element = reinterpret_cast<uint8_t*>(arArray->data) + (static_cast<uint64_t>(i) << 4);
+            if (arFunctor(element, value)) {
                 result = static_cast<int32_t>(i);
             }
             ++i;
@@ -1721,14 +1721,14 @@ struct ItemArray
     int BSTArray_ForEach_ForEachResult(int (*visitor)(Item*));
 };
 
-int ItemArray::BSTArray_ForEach_ForEachResult(int (*visitor)(Item*))
+int ItemArray::BSTArray_ForEach_ForEachResult(int (*functor)(Item*))
 {
     Item* it = begin();
     Item* last = end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = visitor(it);
+        result = functor(it);
         if (result != 1)
             break;
     }
@@ -1787,7 +1787,7 @@ struct ElementArray
     uint32_t count;
 };
 
-uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array, const uint8_t* value)
+uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array, const uint8_t* functor)
 {
     uint32_t count = array->count;
     Element* last = 0;
@@ -1798,7 +1798,7 @@ uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)
-        BGSConstructFormsInAllFilesMap_InitConstructedForm(element, *value);
+        BGSConstructFormsInAllFilesMap_InitConstructedForm(element, *functor);
     return 1;
 }
 }   // namespace ns_BSTArray_ForEach_InitReconstructedFormFunctor
@@ -1845,7 +1845,7 @@ struct BGSConstructedForms
     void BGSConstructedForms_ForEach_InitReconstructedFormFunctor(const bool& enabled);
 };
 
-void BGSConstructedForms::BGSConstructedForms_ForEach_InitReconstructedFormFunctor(const bool& enabled)
+void BGSConstructedForms::BGSConstructedForms_ForEach_InitReconstructedFormFunctor(const bool& arFunctor)
 {
     for (size_t index = 0; index < 3; ++index)
     {
@@ -1853,7 +1853,7 @@ void BGSConstructedForms::BGSConstructedForms_ForEach_InitReconstructedFormFunct
         ReferenceEntry* entry = group->Begin();
         ReferenceEntry* end = group->End();
         for (; entry != end; ++entry)
-            BGSConstructFormsInAllFilesMap_InitConstructedForm(entry, enabled);
+            BGSConstructFormsInAllFilesMap_InitConstructedForm(entry, arFunctor);
     }
 }
 }   // namespace ns_BGSConstructedForms_ForEach_InitReconstructedFormFunctor
@@ -2411,17 +2411,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -2432,7 +2432,7 @@ bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap(TableHeader* tab
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap
@@ -2455,17 +2455,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_2(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -2476,7 +2476,7 @@ bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_2(TableHeader* t
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_2
@@ -2499,17 +2499,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_3(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_3(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -2520,7 +2520,7 @@ bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_3(TableHeader* t
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_3
@@ -2580,17 +2580,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_5(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_5(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -2601,7 +2601,7 @@ bool BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_5(TableHeader* t
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_5
@@ -2619,15 +2619,15 @@ struct ItemArray {
     uint32_t size;
 };
 
-bool IsInArray_ConstructFormData(ItemArray* array, uint32_t* value, bool (*predicate)(Item* item, uint32_t value))
+bool IsInArray_ConstructFormData(ItemArray* arArray, uint32_t* arValue, bool (*arFunctor)(Item* item, uint32_t arValue))
 {
-    uint32_t size = array->size;
+    uint32_t size = arArray->size;
     uint32_t index = UINT32_MAX;
     uint32_t i = 0;
     while (i < size && index == UINT32_MAX)
     {
-        Item* item = &array->items[i];
-        if (predicate(item, *value))
+        Item* item = &arArray->items[i];
+        if (arFunctor(item, *arValue))
             index = i;
         ++i;
     }
@@ -2647,7 +2647,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_BGSConstructCellBlocksMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BGSConstructCellBlocksMap(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2656,11 +2656,11 @@ void BSTScatterTableBase_KillTable_uint_BGSConstructCellBlocksMap(unsigned char*
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2690,7 +2690,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_BGSConstructCellSubBlocksMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BGSConstructCellSubBlocksMap(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2699,11 +2699,11 @@ void BSTScatterTableBase_KillTable_uint_BGSConstructCellSubBlocksMap(unsigned ch
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2733,7 +2733,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_BGSConstructCellsMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BGSConstructCellsMap(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2742,11 +2742,11 @@ void BSTScatterTableBase_KillTable_uint_BGSConstructCellsMap(unsigned char* tabl
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2776,7 +2776,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_BGSConstructFormsMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BGSConstructFormsMap(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2785,11 +2785,11 @@ void BSTScatterTableBase_KillTable_uint_BGSConstructFormsMap(unsigned char* tabl
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2819,7 +2819,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_ConstructFormData(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_ConstructFormData(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2828,11 +2828,11 @@ void BSTScatterTableBase_KillTable_ConstructFormData(unsigned char* table, void 
         for (uint32_t remaining = counts.capacity; remaining--; entry += 32) {
             void*& next = *reinterpret_cast<void**>(entry + 24);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2887,7 +2887,7 @@ struct NameMap
     NameEntry* entries;
 };
 
-void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator(NameMap* a_map, EntryVisitor a_visitor, bool a_release)
+void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator(NameMap* a_map, EntryVisitor aFunctor, bool abFreeMemory)
 {
     NameEntry* entry = a_map->entries;
     if (entry) {
@@ -2895,12 +2895,12 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSTScatter
         while (remaining) {
             --remaining;
             if (entry->next) {
-                a_visitor(entry, &entry->key);
+                aFunctor(entry, &entry->key);
                 entry->next = 0;
             }
             ++entry;
         }
-        if (a_release) {
+        if (abFreeMemory) {
             NameEntry* block = a_map->entries;
             if (MemoryManager_Instance_uiinitFence.state != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2963,7 +2963,7 @@ inline void FreeBlock(void* p)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
 }
 
-void BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(HashMapBase* map, ClearScratch* scratch, bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(HashMapBase* map, ClearScratch* aFunctor, bool abFreeMemory)
 {
     MapEntry* e = (MapEntry*)map->entries;
     if (e)
@@ -2986,7 +2986,7 @@ void BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(HashMap
             }
             ++e;
         }
-        if (freeEntries)
+        if (abFreeMemory)
         {
             FreeBlock(map->entries);
             map->capacity = 0;
@@ -3048,7 +3048,7 @@ inline void FreeBlock(void* p)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
 }
 
-void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(HashMapBase* map, ClearScratch* scratch, bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(HashMapBase* map, ClearScratch* aFunctor, bool abFreeMemory)
 {
     MapEntry* e = (MapEntry*)map->entries;
     if (e)
@@ -3071,7 +3071,7 @@ void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(Hash
             }
             ++e;
         }
-        if (freeEntries)
+        if (abFreeMemory)
         {
             FreeBlock(map->entries);
             map->capacity = 0;
@@ -3133,7 +3133,7 @@ inline void FreeBlock(void* p)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
 }
 
-void BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(HashMapBase* map, ClearScratch* scratch, bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(HashMapBase* map, ClearScratch* aFunctor, bool abFreeMemory)
 {
     MapEntry* e = (MapEntry*)map->entries;
     if (e)
@@ -3156,7 +3156,7 @@ void BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(HashMapBase*
             }
             ++e;
         }
-        if (freeEntries)
+        if (abFreeMemory)
         {
             FreeBlock(map->entries);
             map->capacity = 0;
@@ -3197,7 +3197,7 @@ extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
-void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(Container* container, int unused, bool freeStorage)
+void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(Container* container, int aFunctor, bool abFreeMemory)
 {
     Entry* entries = container->entries;
     if (entries) {
@@ -3219,7 +3219,7 @@ void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(Container* c
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage) {
+        if (abFreeMemory) {
             void* storage = container->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3260,7 +3260,7 @@ extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
-void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContainer(Container* container, int unused, bool freeStorage)
+void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContainer(Container* container, int aFunctor, bool abFreeMemory)
 {
     Entry* entries = container->entries;
     if (entries) {
@@ -3282,7 +3282,7 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContaine
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeStorage) {
+        if (abFreeMemory) {
             void* storage = container->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3339,19 +3339,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSConstructCellBlocksMap(table, entries);
@@ -3360,7 +3360,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunc
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -3368,7 +3368,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunc
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3420,19 +3420,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSConstructCellSubBlocksMap(table, entries);
@@ -3441,7 +3441,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueF
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -3449,7 +3449,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueF
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3501,19 +3501,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSConstructCellsMap(table, entries);
@@ -3522,7 +3522,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(H
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -3530,7 +3530,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(H
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3582,19 +3582,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSConstructFormsMap(table, entries);
@@ -3603,7 +3603,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(H
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -3611,7 +3611,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(H
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3651,13 +3651,13 @@ struct Table {
     bool Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val);
 };
 
-bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val) {
+bool Table::Insert(Entry* entries, uint32_t auiHashValue, const Key& aKey, const Val& aValue) {
     bool inserted = false;
     if (entries) {
-        Entry* slot = &entries[(capacity - 1) & hash];
-        Key k = key;
+        Entry* slot = &entries[(capacity - 1) & auiHashValue];
+        Key k = aKey;
         if (!slot->next) {
-            FillEntry(slot, k, val, sentinel);
+            FillEntry(slot, k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
@@ -3665,7 +3665,7 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -3680,7 +3680,7 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
                     BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     Entry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        FillEntry(spare, key, val, slot->next);
+                        FillEntry(spare, aKey, aValue, slot->next);
                         slot->next = spare;
                     } else {
                         Entry* prev = home;
@@ -3689,7 +3689,7 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
                         }
                         memcpy_s(spare, sizeof(Entry), slot, sizeof(Entry));
                         prev->next = spare;
-                        FillEntry(slot, key, val, sentinel);
+                        FillEntry(slot, aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }
@@ -3724,21 +3724,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -3752,7 +3752,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFil
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -3764,7 +3764,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFil
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3791,12 +3791,12 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunc
 void BSTScatterTableBase_Rehash_BGSConstructCellBlocksMap(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSConstructCellBlocksMap(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTableKernel
@@ -3817,12 +3817,12 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueF
 void BSTScatterTableBase_Rehash_BGSConstructCellSubBlocksMap(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSConstructCellSubBlocksMap(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterTableKernel
@@ -3843,12 +3843,12 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(O
 void BSTScatterTableBase_Rehash_BGSConstructCellsMap(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellsMap_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellsMap_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSConstructCellsMap(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellsMap_BSTScatterTableKernel
@@ -3869,12 +3869,12 @@ bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(O
 void BSTScatterTableBase_Rehash_BGSConstructFormsMap(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructFormsMap_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSConstructFormsMap(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableKernel
@@ -3895,12 +3895,12 @@ bool BSTScatterTableKernel_SetAt_ConstructFormData_NoOpPreviousValueFunctor(Obje
 void BSTScatterTableBase_Rehash_ConstructFormData(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_ConstructFormData_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_ConstructFormData_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_ConstructFormData(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableKernel
@@ -3912,12 +3912,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(table);
     }
 }
@@ -3937,14 +3937,14 @@ struct Object
 void BSTArrayBase_ctor(void* field);
 void BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSScrapArray_OffsetData_ctor(Object* object, uint32_t count, uint32_t flags)
+Object* BSScrapArray_OffsetData_ctor(Object* object, uint32_t auiReserveSize, uint32_t auiInitialSize)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup(object, count, flags);
+    BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup(object, auiReserveSize, auiInitialSize);
     return object;
 }
 }   // namespace ns_BSScrapArray_OffsetData_ctor
@@ -3987,13 +3987,13 @@ struct ScrapArray : BSScrapArrayAllocator
 void BSTArrayBase_ctor(BSTArrayCount* count);
 void BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup(ScrapArray* array, uint32_t minimumCapacity, uint32_t initialCount);
 
-ScrapArray* BSTArray_OffsetData_BSScrapArrayAllocator_ctor(ScrapArray* array, uint32_t minimumCapacity, uint32_t initialCount)
+ScrapArray* BSTArray_OffsetData_BSScrapArrayAllocator_ctor(ScrapArray* array, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     array->heap = 0;
     array->entries = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(&array->count);
-    BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup(array, minimumCapacity, initialCount);
+    BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup(array, aiReserveSize, aiInitialSize);
     return array;
 }
 }   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_ctor
@@ -4654,14 +4654,14 @@ struct PooledEntry
     void BGSConstructFormsMap_dtor();
 };
 
-unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void* a_context, void* a_key, PooledEntry* a_entry)
+unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void* a_context, void* a_key, PooledEntry* apItem)
 {
-    if (a_entry) {
-        a_entry->BGSConstructFormsMap_dtor();
+    if (apItem) {
+        apItem->BGSConstructFormsMap_dtor();
         if (MemoryManager_Instance_uiinitFence.state != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, a_entry, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
     }
     return 1;
 }
@@ -4675,16 +4675,16 @@ void BGSConstructFormsInFileMap_dtor(void*, void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-int BSContainer_HashMapDeleter_operator_call_TESFile(void* apArg1, void* apArg2, void* apArg3)
+int BSContainer_HashMapDeleter_operator_call_TESFile(void* apArg1, void* apArg2, void* apItem)
 {
-    if (apArg3 != 0)
+    if (apItem != 0)
     {
-        BGSConstructFormsInFileMap_dtor(apArg3, apArg2, apArg3);
+        BGSConstructFormsInFileMap_dtor(apItem, apArg2, apItem);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg3, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     }
     return 1;
 }
@@ -4702,10 +4702,10 @@ struct Object
 unsigned __int64 TESFile_GetThreadSafeFile(unsigned __int64, unsigned int);
 void BGSConstructFormsInFileMap_ConstructForms(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int64 apFile, unsigned __int64 apMap)
 {
-	unsigned __int64 threadSafeFile = TESFile_GetThreadSafeFile(auiArg1, 0x4000);
-	BGSConstructFormsInFileMap_ConstructForms(auiArg2, threadSafeFile, apThis->u0);
+	unsigned __int64 threadSafeFile = TESFile_GetThreadSafeFile(apFile, 0x4000);
+	BGSConstructFormsInFileMap_ConstructForms(apMap, threadSafeFile, apThis->u0);
 	return 1;
 }
 }   // namespace ns_ConstructFormsFunctor_operator_call
@@ -4716,9 +4716,9 @@ struct Arg;
 void BGSConstructFormsInAllFilesMap_InitConstructedForm(Arg* arg, uint8_t key);
 
 // Hands the argument the captured key; always continues.
-int InitReconstructedFormFunctor_operator_call(const uint8_t* key, Arg* arg)
+int InitReconstructedFormFunctor_operator_call(const uint8_t* key, Arg* arFormData)
 {
-    BGSConstructFormsInAllFilesMap_InitConstructedForm(arg, *key);
+    BGSConstructFormsInAllFilesMap_InitConstructedForm(arFormData, *key);
     return 1;
 }
 }   // namespace ns_InitReconstructedFormFunctor_operator_call
@@ -5183,12 +5183,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ConstructFormData& value)
+uint32_t BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ConstructFormData& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<ConstructFormData*>(array->data) + index) ConstructFormData(value);
+        ::new (static_cast<ConstructFormData*>(array->data) + index) ConstructFormData(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add
@@ -5202,13 +5202,13 @@ struct OffsetDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t OffsetDataArrayScrap::Add(const OffsetData& item)
+uint32_t OffsetDataArrayScrap::Add(const OffsetData& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(OffsetData));
     if (index != (uint32_t)-1) {
-        new (&static_cast<OffsetData*>(data)[index]) OffsetData(item);
+        new (&static_cast<OffsetData*>(data)[index]) OffsetData(aValue);
     }
     return index;
 }
@@ -5237,11 +5237,11 @@ struct BGSOffsetDataArray {
     void AddOffset(uint32_t first, BGSConstructFormsMap* second);
 };
 
-void BGSOffsetDataArray::AddOffset(uint32_t first, BGSConstructFormsMap* second)
+void BGSOffsetDataArray::AddOffset(uint32_t aiOffset, BGSConstructFormsMap* apFormsMap)
 {
-    Element item;
-    item.first = first;
-    item.second = second;
+    Element data;
+    data.first = aiOffset;
+    data.second = apFormsMap;
 
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
         reinterpret_cast<BSScrapArrayAllocator*>(this));
@@ -5249,7 +5249,7 @@ void BGSOffsetDataArray::AddOffset(uint32_t first, BGSConstructFormsMap* second)
     if (index != 0xffffffff) {
         Element* slot = &static_cast<Element*>(pBuffer)[index];
         if (slot != NULL) {
-            *slot = item;
+            *slot = data;
         }
     }
 }
@@ -5328,9 +5328,9 @@ struct UintBGSConstructCellBlocksMapEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* UintBGSConstructCellBlocksMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructCellBlocksMap(uint32_t count)
+void* UintBGSConstructCellBlocksMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructCellBlocksMap(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintBGSConstructCellBlocksMapEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintBGSConstructCellBlocksMapEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructCellBlocksMap
 
@@ -5370,9 +5370,9 @@ struct UintBGSConstructCellSubBlocksMapEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* UintBGSConstructCellSubBlocksMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructCellSubBlocksMap(uint32_t count)
+void* UintBGSConstructCellSubBlocksMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructCellSubBlocksMap(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintBGSConstructCellSubBlocksMapEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintBGSConstructCellSubBlocksMapEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructCellSubBlocksMap
 
@@ -5412,9 +5412,9 @@ struct UintBGSConstructCellsMapEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* UintBGSConstructCellsMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructCellsMap(uint32_t count)
+void* UintBGSConstructCellsMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructCellsMap(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintBGSConstructCellsMapEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintBGSConstructCellsMapEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructCellsMap
 
@@ -5454,9 +5454,9 @@ struct UintBGSConstructFormsMapEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* UintBGSConstructFormsMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsMap(uint32_t count)
+void* UintBGSConstructFormsMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsMap(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintBGSConstructFormsMapEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintBGSConstructFormsMapEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsMap
 
@@ -5467,12 +5467,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_ConstructFormData(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_ConstructFormData(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 32, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ConstructFormData
 
@@ -5512,9 +5512,9 @@ struct TESFileBGSConstructFormsInFileMapEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* TESFileBGSConstructFormsInFileMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsInFileMap(uint32_t count)
+void* TESFileBGSConstructFormsInFileMapEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsInFileMap(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(TESFileBGSConstructFormsInFileMapEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESFileBGSConstructFormsInFileMapEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsInFileMap
 
@@ -5528,10 +5528,10 @@ struct ConstructFormDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ConstructFormDataArray::Clear(bool freeMemory)
+void ConstructFormDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5552,10 +5552,10 @@ struct ScrapBuffer14035 {
 extern void BSScrapArrayAllocator_Deallocate(ScrapBuffer14035* buffer);
 
 // src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_OffsetData_BSScrapArrayAllocator_Clear(ScrapBuffer14035* buffer, bool release)
+void BSTArray_OffsetData_BSScrapArrayAllocator_Clear(ScrapBuffer14035* buffer, bool abFreeMemory)
 {
     if (buffer->data) {
-        if (release)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(buffer);
         buffer->size = 0;
     }
@@ -5572,12 +5572,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellBlocksMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellBlocksMap(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellBlocksMap
 
@@ -5591,12 +5591,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellSubBlocksMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellSubBlocksMap(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellSubBlocksMap
 
@@ -5610,12 +5610,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellsMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellsMap(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellsMap
 
@@ -5629,12 +5629,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSConstructFormsMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSConstructFormsMap(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructFormsMap
 
@@ -5648,12 +5648,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_ConstructFormData(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_ConstructFormData(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ConstructFormData
 
@@ -5667,12 +5667,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSConstructFormsInFileMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSConstructFormsInFileMap(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructFormsInFileMap
 
@@ -5694,12 +5694,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_6(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_6(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_6(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -5731,12 +5731,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_7(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_7(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_7(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -5768,12 +5768,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_8(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_8(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_8(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -5805,12 +5805,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_9(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_9(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_9(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -5835,12 +5835,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_10(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_10(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_10(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -5869,17 +5869,17 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSConstructCellBlocksMap(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSConstructCellBlocksMap(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
         const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -5890,7 +5890,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructCellBlocksMap(const HashMap* a_ma
 
     bool result = found != 0;
     if (result) {
-        a_value = found->value;
+        aValue = found->value;
     }
     return result;
 }
@@ -5911,17 +5911,17 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSConstructCellSubBlocksMap(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSConstructCellSubBlocksMap(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
         const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -5932,7 +5932,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructCellSubBlocksMap(const HashMap* a
 
     bool result = found != 0;
     if (result) {
-        a_value = found->value;
+        aValue = found->value;
     }
     return result;
 }
@@ -5953,17 +5953,17 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSConstructCellsMap(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSConstructCellsMap(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
         const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -5974,7 +5974,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructCellsMap(const HashMap* a_map, co
 
     bool result = found != 0;
     if (result) {
-        a_value = found->value;
+        aValue = found->value;
     }
     return result;
 }
@@ -5995,17 +5995,17 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSConstructFormsMap(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSConstructFormsMap(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
         const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == a_key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -6016,7 +6016,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructFormsMap(const HashMap* a_map, co
 
     bool result = found != 0;
     if (result) {
-        a_value = found->value;
+        aValue = found->value;
     }
     return result;
 }
@@ -6053,17 +6053,17 @@ struct ConstructFormData {
     void* second;
 };
 
-bool BSTScatterTableBase_GetAtImpl_ConstructFormData(HashTable* table, const uint32_t& key, ConstructFormData* out)
+bool BSTScatterTableBase_GetAtImpl_ConstructFormData(HashTable* table, const uint32_t& aKey, ConstructFormData* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == key) {
+                if (entry->key == aKey) {
                     found = entry;
                     break;
                 }
@@ -6074,8 +6074,8 @@ bool BSTScatterTableBase_GetAtImpl_ConstructFormData(HashTable* table, const uin
 
     bool ok = found != 0;
     if (ok) {
-        out->pForm = found->first;
-        out->second = found->second;
+        aValue->pForm = found->first;
+        aValue->second = found->second;
     }
     return ok;
 }
@@ -6096,16 +6096,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSConstructFormsInFileMap(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSConstructFormsInFileMap(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -6115,7 +6115,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructFormsInFileMap(HashMap* map, cons
     }
     bool result = found != nullptr;
     if (result) {
-        *value = found->value;
+        *aValue = found->value;
     }
     return result;
 }
@@ -6142,15 +6142,15 @@ struct UintBGSConstructCellBlocksMapEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSConstructCellBlocksMapEntry* UintBGSConstructCellBlocksMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellBlocksMap(UintBGSConstructCellBlocksMapEntry* entries)
+UintBGSConstructCellBlocksMapEntry* UintBGSConstructCellBlocksMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellBlocksMap(UintBGSConstructCellBlocksMapEntry* apTable)
 {
     UintBGSConstructCellBlocksMapEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -6180,15 +6180,15 @@ struct UintBGSConstructCellSubBlocksMapEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSConstructCellSubBlocksMapEntry* UintBGSConstructCellSubBlocksMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellSubBlocksMap(UintBGSConstructCellSubBlocksMapEntry* entries)
+UintBGSConstructCellSubBlocksMapEntry* UintBGSConstructCellSubBlocksMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellSubBlocksMap(UintBGSConstructCellSubBlocksMapEntry* apTable)
 {
     UintBGSConstructCellSubBlocksMapEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -6218,15 +6218,15 @@ struct UintBGSConstructCellsMapEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSConstructCellsMapEntry* UintBGSConstructCellsMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellsMap(UintBGSConstructCellsMapEntry* entries)
+UintBGSConstructCellsMapEntry* UintBGSConstructCellsMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellsMap(UintBGSConstructCellsMapEntry* apTable)
 {
     UintBGSConstructCellsMapEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -6256,15 +6256,15 @@ struct UintBGSConstructFormsMapEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSConstructFormsMapEntry* UintBGSConstructFormsMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructFormsMap(UintBGSConstructFormsMapEntry* entries)
+UintBGSConstructFormsMapEntry* UintBGSConstructFormsMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructFormsMap(UintBGSConstructFormsMapEntry* apTable)
 {
     UintBGSConstructFormsMapEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -6283,7 +6283,7 @@ struct HashEntry
 
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_ConstructFormData(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_ConstructFormData(HashTable* table, HashEntry* apTable)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -6291,7 +6291,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ConstructFormData(HashTable* table,
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &entries[table->freeCursor];
+            HashEntry* entry = &apTable[table->freeCursor];
             if (!entry->next)
                 found = entry;
         } while (!found);
@@ -6322,15 +6322,15 @@ struct TESFileBGSConstructFormsInFileMapEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESFileBGSConstructFormsInFileMapEntry* TESFileBGSConstructFormsInFileMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap(TESFileBGSConstructFormsInFileMapEntry* entries)
+TESFileBGSConstructFormsInFileMapEntry* TESFileBGSConstructFormsInFileMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap(TESFileBGSConstructFormsInFileMapEntry* apTable)
 {
     TESFileBGSConstructFormsInFileMapEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -6343,10 +6343,10 @@ TESFileBGSConstructFormsInFileMapEntry* TESFileBGSConstructFormsInFileMapEntryKe
 namespace ns_BSTScatterTableDefaultHashPolicy_TESFile_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_TESFile_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_TESFile_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESFile_Hash
@@ -6356,10 +6356,10 @@ namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 0x10);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve
 
@@ -6392,19 +6392,19 @@ struct ScrapArr {
     bool InitialSetup(uint32_t initCap, uint32_t initSize);
 };
 
-bool ScrapArr::InitialSetup(uint32_t initCap, uint32_t initSize) {
+bool ScrapArr::InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize) {
     uiSize = 0;
-    uint32_t allocCap = (initCap > initSize) ? initCap : initSize;
+    uint32_t allocCap = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
     LocalFunc func;
     func.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     func.allocator = this;
     bool ok = BSTArrayBase_InitialReserve(&uiSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(Elem));
-    if (ok && initSize) {
+    if (ok && aiInitialSize) {
         Elem* p = pData;
-        for (uint32_t i = 0; i < initSize; ++i) {
+        for (uint32_t i = 0; i < aiInitialSize; ++i) {
             ::new (&p[i]) Elem();
         }
-        uiSize = initSize;
+        uiSize = aiInitialSize;
     }
     return ok;
 }
@@ -7148,11 +7148,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize
 
@@ -7220,13 +7220,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructCellBlocksMap
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -7236,7 +7236,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTableHeapAl
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -7245,7 +7245,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTableHeapAl
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -7271,13 +7271,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructCellSubBlocks
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -7287,7 +7287,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterTableHea
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -7296,7 +7296,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterTableHea
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -7322,13 +7322,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructCellsMap(Scat
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -7338,7 +7338,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocat
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -7347,7 +7347,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocat
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -7373,13 +7373,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructFormsMap(Scat
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -7389,7 +7389,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_BSTScatterTableHeapAllocat
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -7398,7 +7398,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_BSTScatterTableHeapAllocat
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -7445,12 +7445,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_ConstructFormData_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_ConstructFormData_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -7460,7 +7460,7 @@ bool BSTScatterTableKernel_SetAt_ConstructFormData_BSTScatterTableHeapAllocator(
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -7469,7 +7469,7 @@ bool BSTScatterTableKernel_SetAt_ConstructFormData_BSTScatterTableHeapAllocator(
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -7483,13 +7483,13 @@ namespace ns_BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -7498,7 +7498,7 @@ bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTScatterTa
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -7506,7 +7506,7 @@ bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTScatterTa
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -7529,11 +7529,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BGSConstructCellBlocksMap(map);
     }
@@ -7559,13 +7559,13 @@ void BSTScatterTableBase_Rehash_BGSConstructCellSubBlocksMap(ScatterTable* table
 bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(ScatterTable* table, TableEntry* entries, uint32_t hash,
                    const uint32_t* key, const Value* value, bool* inserted);
 
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterTableHeapAllocator(ScatterTable* table, const uint32_t& key, const Value& value)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterTableHeapAllocator(ScatterTable* table, const uint32_t& aKey, const Value& aValue)
 {
     uint32_t computedHash;
-    BSCRC32_GenerateCRC_2(&computedHash, key, 0);
+    BSCRC32_GenerateCRC_2(&computedHash, aKey, 0);
     const uint32_t hash = computedHash;
     bool inserted;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(table, table->entries, hash, &key, &value, &inserted))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_NoOpPreviousValueFunctor(table, table->entries, hash, &aKey, &aValue, &inserted))
     {
         BSTScatterTableBase_Rehash_BGSConstructCellSubBlocksMap(table);
     }
@@ -7585,11 +7585,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellsMap_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellsMap_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BGSConstructCellsMap(map);
     }
@@ -7619,11 +7619,11 @@ struct ScatterTable  // src: reasoned
 	void BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableHeapAllocator( const uint32_t* key, const void* value );  // src: reasoned
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableHeapAllocator( const uint32_t* key, const void* value )
+void ScatterTable::BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableHeapAllocator( const uint32_t* aKey, const void* aValue )
 {
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2( &hash, *key, 0 );
-	InsertWithHash( hash, key, value );
+	BSCRC32_GenerateCRC_2( &hash, *aKey, 0 );
+	InsertWithHash( hash, aKey, aValue );
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTScatterTableHeapAllocator
 
@@ -7640,11 +7640,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_ConstructFormData_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_ConstructFormData_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_ConstructFormData(map);
     }
@@ -7657,13 +7657,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator

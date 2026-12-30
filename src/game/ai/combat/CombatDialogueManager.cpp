@@ -54,10 +54,10 @@ namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatDialogueManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatDialogueManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatDialogueManager_lambda_3917b636_operator_call
@@ -69,10 +69,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDialogueManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatDialogueManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -552,20 +552,20 @@ public:
 	void CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
 };
 
-void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value)
+void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
 {
 	EffectData* data = 0;
-	switch (a_type) {
+	switch (aiDialogueType) {
 	case 3:
-		if (a_id >= 0x19 && a_id <= 0x2D)
-			data = &CombatDialogueTopicDataArray[a_id - 0x19];
+		if (aiDialogueTopic >= 0x19 && aiDialogueTopic <= 0x2D)
+			data = &CombatDialogueTopicDataArray[aiDialogueTopic - 0x19];
 		break;
 	case 5:
-		if (a_id >= 0x3F && a_id <= 0x4A)
-			data = &DetectionDialogueTopicDataArray[a_id - 0x3F];
+		if (aiDialogueTopic >= 0x3F && aiDialogueTopic <= 0x4A)
+			data = &DetectionDialogueTopicDataArray[aiDialogueTopic - 0x3F];
 		break;
 	}
-	CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(a_target, data, a_useA, a_value);
+	CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(apCombatController, data, abResult, afTime);
 }
 }   // namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int
 
@@ -610,27 +610,27 @@ struct TimerEntry {
 }
 
 // src: PC_PDB_2019 0x141023480
-void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int type, int index, float duration) const
+void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int aiDialogueType, int aiDialogueTopic, float afTime) const
 {
     TimerEntry* entry = 0;
-    switch (type)
+    switch (aiDialogueType)
     {
     case 5:
     {
-        if ((unsigned int)(index - 0x3f) <= 0xb)
-            entry = (TimerEntry*)((char*)&DetectionDialogueTopicDataArray + (int64_t)(int)(index - 0x3f) * 0x38);
+        if ((unsigned int)(aiDialogueTopic - 0x3f) <= 0xb)
+            entry = (TimerEntry*)((char*)&DetectionDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x3f) * 0x38);
         break;
     }
     case 3:
     {
-        if ((unsigned int)(index - 0x19) <= 0x14)
-            entry = (TimerEntry*)((char*)&CombatDialogueTopicDataArray + (int64_t)(int)(index - 0x19) * 0x38);
+        if ((unsigned int)(aiDialogueTopic - 0x19) <= 0x14)
+            entry = (TimerEntry*)((char*)&CombatDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x19) * 0x38);
         break;
     }
     }
     if (!blackboard || !entry || !entry->key)
         return;
-    float t = duration;
+    float t = afTime;
     if (!(t >= 0.0f))
         t = BSRandom::Float(*(float*)((char*)entry->p10 + 8), *(float*)((char*)entry->p18 + 8));
     AITimer timer;
@@ -733,13 +733,13 @@ struct Actor
     uint32_t uiFlags;
 };
 
-bool CombatDialogueManager_CheckCanSpeak(const CombatDialogueManager* self, Actor* target, bool abInterrupt)
+bool CombatDialogueManager_CheckCanSpeak(const CombatDialogueManager* self, Actor* apSpeaker, bool abInterrupt)
 {
     return bDisableCombatDialogue_uValue_str == 0
-        && target != 0
-        && (((uint8_t)(target->uiFlags >> 13) & 1) != 0)
-        && Actor_GetProcessLevel(target) == 0
-        && (abInterrupt || !target->IsTalking());
+        && apSpeaker != 0
+        && (((uint8_t)(apSpeaker->uiFlags >> 13) & 1) != 0)
+        && Actor_GetProcessLevel(apSpeaker) == 0
+        && (abInterrupt || !apSpeaker->IsTalking());
 }
 }   // namespace ns_CombatDialogueManager_CheckCanSpeak
 
@@ -814,22 +814,22 @@ protected:
 };
 
 // src: PC_PDB_2019 0x1410237c0
-bool CombatDialogueManager::CheckDialogueTimer(CombatController* controller, const CombatDialogueTopicData* topic,
-                                                float interval) const
+bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatController, const CombatDialogueTopicData* apTopicData,
+                                                float afOverrideTimer) const
 {
     bool expired = true;
-    if (controller && topic && topic->timerKey && topic->timerScope != CombatDialogueTopicData::kNoTimer) {
-        if (topic->timerScope == CombatDialogueTopicData::kControllerTimer ||
-            topic->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers) {
-            const CombatBlackboard* board = controller->GetBlackboard();
-            expired = !(interval >= 0.0f) ? board->GetValue(*topic->timerKey).IsExpired()
-                                          : board->GetValue(*topic->timerKey).IsExpired(interval);
+    if (apCombatController && apTopicData && apTopicData->timerKey && apTopicData->timerScope != CombatDialogueTopicData::kNoTimer) {
+        if (apTopicData->timerScope == CombatDialogueTopicData::kControllerTimer ||
+            apTopicData->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers) {
+            const CombatBlackboard* board = apCombatController->GetBlackboard();
+            expired = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
+                                          : board->GetValue(*apTopicData->timerKey).IsExpired(afOverrideTimer);
         }
-        if (expired && (topic->timerScope == CombatDialogueTopicData::kGroupTimer ||
-                        topic->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers)) {
-            const CombatBlackboard* board = controller->GetCombatGroup()->GetBlackboard();
-            expired = !(interval >= 0.0f) ? board->GetValue(*topic->timerKey).IsExpired()
-                                          : board->GetValue(*topic->timerKey).IsExpired(interval);
+        if (expired && (apTopicData->timerScope == CombatDialogueTopicData::kGroupTimer ||
+                        apTopicData->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers)) {
+            const CombatBlackboard* board = apCombatController->GetCombatGroup()->GetBlackboard();
+            expired = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
+                                          : board->GetValue(*apTopicData->timerKey).IsExpired(afOverrideTimer);
         }
     }
     return expired;
@@ -1005,10 +1005,10 @@ namespace ns_CombatDialogueManager_lambda_f54280ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatDialogueManager_lambda_f54280ef_operator_call(unsigned int* apValue, void** appObject)
+bool CombatDialogueManager_lambda_f54280ef_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatDialogueManager_lambda_f54280ef_operator_call
@@ -1018,10 +1018,10 @@ namespace ns_CombatDialogueManager_lambda_95b386d4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatDialogueManager_lambda_95b386d4_operator_call(unsigned int* apValue, void** appObject)
+bool CombatDialogueManager_lambda_95b386d4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatDialogueManager_lambda_95b386d4_operator_call
@@ -1032,9 +1032,9 @@ namespace ns_CombatDialogueManager_lambda_e593f824_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatDialogueManager_lambda_e593f824_operator_call(void*, void** handle)
+bool CombatDialogueManager_lambda_e593f824_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatDialogueManager_lambda_e593f824_operator_call
@@ -1044,9 +1044,9 @@ namespace ns_CombatDialogueManager_lambda_e593f824_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatDialogueManager_lambda_e593f824_helper_func_cdecl(void* entry)
+bool CombatDialogueManager_lambda_e593f824_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatDialogueManager_lambda_e593f824_helper_func_cdecl
@@ -1064,10 +1064,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatDialogueManager_lambda_b2c10b9d_operator_call(void* context, Entry** item)
+bool CombatDialogueManager_lambda_b2c10b9d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1085,10 +1085,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl(ManagedObject* const& object)
+bool CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1102,13 +1102,13 @@ bool CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl(ManagedObject* cons
 namespace ns_CombatDialogueManager_lambda_5a6e49cf_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int CombatDialogueManager_lambda_5a6e49cf_operator_call(const EntryFilter* self, const void* const* entry)
+int CombatDialogueManager_lambda_5a6e49cf_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -1144,9 +1144,9 @@ struct Functor
     }
 };
 
-uint32_t CombatDialogueManager_lambda_187b0f5d_operator_call(Functor* self, Form** form)
+uint32_t CombatDialogueManager_lambda_187b0f5d_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_CombatDialogueManager_lambda_187b0f5d_operator_call
 

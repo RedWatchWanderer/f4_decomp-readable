@@ -87,9 +87,9 @@ struct RumbleEffects : BSTArrayHeapAllocator, BSTArrayBase {
     RumbleEffect* begin() const { if (!size) return 0; return entries(); }
 };
 
-void BSRumble_lambda_88d37b3a_operator_call(const float& deltaTime, float& output, RumbleEffects& effects) {
-    for (RumbleEffect* effect = effects.begin();;) {
-        RumbleEffect* end = !effects.size ? 0 : effects.entries() + effects.size;
+void BSRumble_lambda_88d37b3a_operator_call(const float& deltaTime, float& aRumble, RumbleEffects& arPatterns) {
+    for (RumbleEffect* effect = arPatterns.begin();;) {
+        RumbleEffect* end = !arPatterns.size ? 0 : arPatterns.entries() + arPatterns.size;
         if (effect == end)
             break;
         float half = effect->period * 0.5f;
@@ -114,15 +114,15 @@ void BSRumble_lambda_88d37b3a_operator_call(const float& deltaTime, float& outpu
         default:
             strength = effect->strength;
         }
-        output = output > strength ? output : strength;
+        aRumble = aRumble > strength ? aRumble : strength;
         effect->elapsed += static_cast<unsigned>(floor(deltaTime * 1000.0f));
         if (effect->elapsed > effect->duration) {
-            unsigned index = static_cast<unsigned>(effect - effects.entries());
-            unsigned remaining = effects.size - index - 1;
+            unsigned index = static_cast<unsigned>(effect - arPatterns.entries());
+            unsigned remaining = arPatterns.size - index - 1;
             unsigned moved = remaining < 1u ? remaining : 1u;
-            effects.MoveItems(effects.data, index, effects.size - moved, moved, sizeof(RumbleEffect));
-            --effects.size;
-            effect = !effects.size ? 0 : effects.entries() + index;
+            arPatterns.MoveItems(arPatterns.data, index, arPatterns.size - moved, moved, sizeof(RumbleEffect));
+            --arPatterns.size;
+            effect = !arPatterns.size ? 0 : arPatterns.entries() + index;
         } else {
             ++effect;
         }

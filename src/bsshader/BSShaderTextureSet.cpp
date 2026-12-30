@@ -334,7 +334,7 @@ struct ID {
     uint32_t uiDir;
 };
 
-extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, ID* out)
+extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, ID* arResult)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void* (*Fn_148)(BSTextureSet*, void*);
@@ -346,14 +346,14 @@ extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, 
         void* rdx = *reinterpret_cast<void**>(buf + 0x118);
         void* rax2 = BSResource_ID_ctor_char_BSResourceID(buf, rdx);
         uint8_t* p = static_cast<uint8_t*>(rax2);
-        out->uiDir = *reinterpret_cast<uint32_t*>(p + 8);
+        arResult->uiDir = *reinterpret_cast<uint32_t*>(p + 8);
         uint32_t ecx = *reinterpret_cast<uint32_t*>(p);
         uint64_t rdx2 = *reinterpret_cast<uint32_t*>(p + 4);
         rdx2 <<= 0x20;
         rdx2 |= ecx;
-        *reinterpret_cast<uint32_t*>(out) = static_cast<uint32_t>(rdx2);
+        *reinterpret_cast<uint32_t*>(arResult) = static_cast<uint32_t>(rdx2);
         rdx2 >>= 0x20;
-        out->uiExt = static_cast<uint32_t>(rdx2);
+        arResult->uiExt = static_cast<uint32_t>(rdx2);
         BSTextureDB_NameContext_dtor(buf + 0x10);
     }
     return bl;
@@ -373,10 +373,10 @@ struct BSTextureSet {
     Vtbl* vtable;
 };
 
-extern "C" bool BSTextureSet_CompareTextureNames(BSTextureSet* self, BSTextureSet* other, uint32_t id)
+extern "C" bool BSTextureSet_CompareTextureNames(BSTextureSet* apLhs, BSTextureSet* apRhs, uint32_t aeType)
 {
-    const char* a = self->vtable->get(self, id);
-    const char* b = other->vtable->get(other, id);
+    const char* a = apLhs->vtable->get(apLhs, aeType);
+    const char* b = apRhs->vtable->get(apRhs, aeType);
     if (a != b) {
         if (a == nullptr || b == nullptr) {
             return false;
@@ -428,15 +428,15 @@ public:
 void NiObject_LoadBinary(BSShaderTextureSet* object, NiStream* stream); // base class load
 
 // Loads the texture paths: a count, then one string per texture.
-void BSShaderTextureSet::LoadBinary(NiStream& stream)
+void BSShaderTextureSet::LoadBinary(NiStream& kStream)
 {
-    NiObject_LoadBinary(this, &stream);
-    NiBinaryStream* in = stream.input;
+    NiObject_LoadBinary(this, &kStream);
+    NiBinaryStream* in = kStream.input;
     int32_t count = 0;
     in->m_uiAbsoluteCurrentPos += in->Read(&count, 4);
     for (int32_t i = 0; i < count; ++i)
     {
-        stream.LoadCStringAsFixedString(&textures[i]);
+        kStream.LoadCStringAsFixedString(&textures[i]);
     }
 }
 }   // namespace ns_BSShaderTextureSet_LoadBinary
@@ -534,9 +534,9 @@ public:
 };
 
 // Returns the path stored for a texture slot.
-BSFixedString* BSShaderTextureSet::GetTextureFilenameFS(int texture)
+BSFixedString* BSShaderTextureSet::GetTextureFilenameFS(int aiType)
 {
-    return &textures[texture];
+    return &textures[aiType];
 }
 }   // namespace ns_BSShaderTextureSet_GetTextureFilenameFS
 
@@ -549,9 +549,9 @@ struct BSShaderTextureSet {
 void BSFixedString_QString(void* entry);
 
 // Calls BSFixedString_QString on 8-byte entry index of the array at +0x10.
-void BSShaderTextureSet_GetTextureFilename(BSShaderTextureSet* object, int32_t index)
+void BSShaderTextureSet_GetTextureFilename(BSShaderTextureSet* object, int32_t aiType)
 {
-    BSFixedString_QString(object->entries[index]);
+    BSFixedString_QString(object->entries[aiType]);
 }
 }   // namespace ns_BSShaderTextureSet_GetTextureFilename
 
@@ -665,10 +665,10 @@ void BSFixedString_operator_assign(BSFixedString* path, const BSFixedString* sou
 void atexit_BSFixedString_QEmptyString_empty();
 void atexit_atonexit(void (*cleanup)());
 
-void BSShaderTextureSet::BSShaderTextureSet_SetTextureFilename(int32_t slot, const char* path)
+void BSShaderTextureSet::BSShaderTextureSet_SetTextureFilename(int32_t aiType, const char* apFilename)
 {
-    if (path && *path)
-        return BSFixedString_operator_shl(&paths[slot], path);
+    if (apFilename && *apFilename)
+        return BSFixedString_operator_shl(&paths[aiType], apFilename);
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -676,7 +676,7 @@ void BSShaderTextureSet::BSShaderTextureSet_SetTextureFilename(int32_t slot, con
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    return BSFixedString_operator_assign(&paths[slot], &BSFixedString_QEmptyString_empty);
+    return BSFixedString_operator_assign(&paths[aiType], &BSFixedString_QEmptyString_empty);
 }
 }   // namespace ns_BSShaderTextureSet_SetTextureFilename
 
@@ -691,10 +691,10 @@ struct BSShaderTextureSet {
     void CopyTextureFileNames(BSShaderTextureSet* other);
 };
 
-void BSShaderTextureSet::CopyTextureFileNames(BSShaderTextureSet* other)
+void BSShaderTextureSet::CopyTextureFileNames(BSShaderTextureSet* arRhs)
 {
     for (int i = 0; i < 10; ++i) {
-        BSFixedString_operator_assign(&m_slots[i], &other->m_slots[i]);
+        BSFixedString_operator_assign(&m_slots[i], &arRhs->m_slots[i]);
     }
 }
 }   // namespace ns_BSShaderTextureSet_CopyTextureFileNames
@@ -705,9 +705,9 @@ namespace ns_BSShaderTextureSet_SetAllowDegradeOverride {
 extern "C" __declspec(thread) uint8_t bAllowDegrade;
 
 // Stores the flag in this thread's slot.  src: reasoned name
-void ThreadFlag_Set(uint8_t value)
+void ThreadFlag_Set(uint8_t aAllowDegrade)
 {
-    bAllowDegrade = value;
+    bAllowDegrade = aAllowDegrade;
 }
 }   // namespace ns_BSShaderTextureSet_SetAllowDegradeOverride
 
@@ -745,9 +745,9 @@ namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderTextureSet_lambda_1db17da3_operator_call(void*, void** handle)
+bool BSShaderTextureSet_lambda_1db17da3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call
@@ -757,9 +757,9 @@ namespace ns_BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl(void* apArg)
+bool BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl
@@ -777,10 +777,10 @@ public:
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
-void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamSave(NiBinaryStream& os, T* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(T);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 template <class T>

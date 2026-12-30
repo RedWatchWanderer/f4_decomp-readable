@@ -318,27 +318,27 @@ struct FaceCoordinates
 {
     FaceMatrix matrices[2][2];
 };
-void BSFaceGenUtils_BlendFaceCoord(float weight, const FaceCoordinates& left, const FaceCoordinates& right,
-                   FaceCoordinates& result, bool keepSecondGroup)
+void BSFaceGenUtils_BlendFaceCoord(float afBlendAmount, const FaceCoordinates& arBlendFromCoord, const FaceCoordinates& arBlendToCoord,
+                   FaceCoordinates& arOutCoord, bool abNoTextureBlend)
 {
     for (ptrdiff_t group = 0; group < 2; ++group)
     {
         for (ptrdiff_t part = 0; part < 2; ++part)
         {
-            if (!left.matrices[group][part].rows || !left.matrices[group][part].cols)
+            if (!arBlendFromCoord.matrices[group][part].rows || !arBlendFromCoord.matrices[group][part].cols)
             {
-                result.matrices[group][part].SetSize(0, 0);
+                arOutCoord.matrices[group][part].SetSize(0, 0);
                 continue;
             }
-            result.matrices[group][part].SetSize(left.matrices[group][part]);
-            if (group == 1 && keepSecondGroup)
+            arOutCoord.matrices[group][part].SetSize(arBlendFromCoord.matrices[group][part]);
+            if (group == 1 && abNoTextureBlend)
             {
-                result.matrices[1][part] = left.matrices[1][part];
+                arOutCoord.matrices[1][part] = arBlendFromCoord.matrices[1][part];
             }
             else
             {
-                result.matrices[group][part] =
-                    (1.0f - weight) * left.matrices[group][part] + weight * right.matrices[group][part];
+                arOutCoord.matrices[group][part] =
+                    (1.0f - afBlendAmount) * arBlendFromCoord.matrices[group][part] + afBlendAmount * arBlendToCoord.matrices[group][part];
             }
         }
     }
@@ -733,8 +733,8 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
         geometry->localTranslation.y = NiPoint3_ZERO.y;
         geometry->localTranslation.z = NiPoint3_ZERO.z;
         geometry->UpdateWorldBound();
-        NiUpdateData updateData;
-        geometry->Update(updateData);
+        NiUpdateData UpdateData;
+        geometry->Update(UpdateData);
     }
 }
 }
@@ -860,10 +860,10 @@ struct JobPointer
     }
 };
 
-bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* owner, void* source, FaceGenData* existing, bool immediate)
+bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* arNPC, void* arData, FaceGenData* apFaceGenData, bool abForceMaxLayers)
 {
-    JobPointer job(existing);
-    if (!existing)
+    JobPointer job(apFaceGenData);
+    if (!apFaceGenData)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -881,7 +881,7 @@ bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* owner, void* source, F
     }
     AutoScrapBuffer buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, 0x1400, 8);
-    bool result = BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(owner, source, job.object, buffer.pPtr, 0, immediate);
+    bool result = BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(arNPC, arData, job.object, buffer.pPtr, 0, abForceMaxLayers);
     if (result)
     {
         SpinWait wait = {0};
@@ -1188,7 +1188,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
         memset(arFaceGenData.LRU, 0, sizeof(arFaceGenData.LRU));
     unsigned layerCount = 0;
     bool success = true;
-    ID texIDA[4], layerTexIDA[4][128];
+    ID layerTexIDA[4], texIDA[4][128];
     CustomizationBuffer* buffer = static_cast<CustomizationBuffer*>(apCustomizationBuffer);
     memset(buffer, 0, sizeof(*buffer));
     unsigned* flags = buffer->flags;
@@ -1196,8 +1196,8 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
     float* fblendMult = buffer->blend;
     // Texture indices immediately follow the layer weights.
     unsigned* uitextureFlags = reinterpret_cast<unsigned*>(fblendMult + _countof(buffer->blend));
-    ResetLayer resetLayer = { texIDA, nullID };
-    FillLayer fillLayer = { arFaceGenData, texIDA, layerTexIDA, uitextureFlags, layerCount };
+    ResetLayer resetLayer = { layerTexIDA, nullID };
+    FillLayer fillLayer = { arFaceGenData, layerTexIDA, texIDA, uitextureFlags, layerCount };
     BGSTextureSet* details = arNPC.pHeadRelatedData ? arNPC.pHeadRelatedData->pFaceDetails : 0;
     if (!details) {
         TESRace* race = arNPC.pFormRace;
@@ -1209,9 +1209,9 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
         if (textures) {
             resetLayer();
             ID id;
-            if (BSTextureSet_GetTextureFileID(textures, 0, &id) && BSTextureDB::ExistsIn(id)) texIDA[1] = id;
-            if (BSTextureSet_GetTextureFileID(textures, 1, &id) && BSTextureDB::ExistsIn(id)) texIDA[2] = id;
-            if (BSTextureSet_GetTextureFileID(textures, 7, &id) && BSTextureDB::ExistsIn(id)) texIDA[3] = id;
+            if (BSTextureSet_GetTextureFileID(textures, 0, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[1] = id;
+            if (BSTextureSet_GetTextureFileID(textures, 1, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[2] = id;
+            if (BSTextureSet_GetTextureFileID(textures, 7, &id) && BSTextureDB::ExistsIn(id)) layerTexIDA[3] = id;
             flags[layerCount] = 14;
             flags[layerCount] |= 0x80;
             if (arNPC.iActorBaseFlags[3] & 1) flags[layerCount] |= 0x40;
@@ -1221,7 +1221,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
         }
     }
     NameToID nameToID;
-    VisitGroup visit = { arNPC, resetLayer, nameToID, texIDA, flags, layerCount, fblendMult, fillLayer };
+    VisitGroup visit = { arNPC, resetLayer, nameToID, layerTexIDA, flags, layerCount, fblendMult, fillLayer };
     TESRace* race = arNPC.pFormRace;
     TESRace::FaceRelatedData* face = race->GetFaceRelatedData(TESActorBase_GetSex(&arNPC));
     if (face && face->pMorphGroupsA) {
@@ -1255,17 +1255,17 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
                     CustomizationBuffer::Color hairColor(lookup, 0.0f, 0.0f, 0.0f);
                     colors[layerCount] = hairColor;
                 }
-                texIDA[1] = id;
+                layerTexIDA[1] = id;
             }
             nameToID(set->cNormalTextureName.QString(), id);
             if (BSTextureDB::ExistsIn(id)) {
                 flags[layerCount] |= 4;
-                texIDA[2] = id;
+                layerTexIDA[2] = id;
             }
             nameToID(set->cSmoothSpecTextureName.QString(), id);
             if (BSTextureDB::ExistsIn(id)) {
                 flags[layerCount] |= 8;
-                texIDA[3] = id;
+                layerTexIDA[3] = id;
             }
             BSFaceGenUtils_lambda_5f145208_operator_call(&fillLayer);
             ++layerCount;
@@ -1279,7 +1279,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
             if (!BSTextureDB::ExistsIn(id)) break;
             const float inv = real_3b808081;  // Normalize an eight-bit channel.
             resetLayer();
-            texIDA[0] = id;
+            layerTexIDA[0] = id;
             flags[layerCount] |= 1;
             unsigned packed = static_cast<PaletteEntry*>(entry)->uiTintingColor;
             CustomizationBuffer::Color tint(
@@ -1316,7 +1316,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
     for (unsigned uimapIndex = 0; uimapIndex < 4; ++uimapIndex) {
         bool found = false;
         for (unsigned i = 0; i < layerCount && !found; ++i) {
-            const ID& id = layerTexIDA[uimapIndex][i];
+            const ID& id = texIDA[uimapIndex][i];
             if (id != nullID) {
                 validIDA[uimapIndex] = id;
                 found = true;
@@ -1329,7 +1329,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
     for (unsigned uimapIndex = 0; uimapIndex < 4 && success; ++uimapIndex) {
         unsigned count = 0;
         for (unsigned i = 0; i < 128; ++i) {
-            const ID& id = layerTexIDA[uimapIndex][i];
+            const ID& id = texIDA[uimapIndex][i];
             if (id != nullID) {
                 StaticTexture::LoadDesc& load = loads[count];
                 load.ID = id;
@@ -1495,8 +1495,8 @@ extern float* BSFaceCustomizationShader_fBlendMult;
 extern TintTextureSlices* BSFaceCustomizationShader_uiMapIndices;
 
 // src: PC_PDB_2019 0x14068aae0
-void RenderFaceCustomizationTextures(const FaceGenData& face, void* tintBuffer) {
-    uint8_t* cursor = static_cast<uint8_t*>(tintBuffer);
+void RenderFaceCustomizationTextures(const FaceGenData& arFaceGenData, void* apCustomizationBuffer) {
+    uint8_t* cursor = static_cast<uint8_t*>(apCustomizationBuffer);
     BSFaceCustomizationShader_uiTextureFlags = reinterpret_cast<uint32_t*>(cursor);
     cursor += kMaxTintLayers * sizeof(uint32_t);
     BSFaceCustomizationShader_fTintColors = reinterpret_cast<TintColor*>(cursor);
@@ -1505,13 +1505,13 @@ void RenderFaceCustomizationTextures(const FaceGenData& face, void* tintBuffer) 
     cursor += kMaxTintLayers * sizeof(float);
     BSFaceCustomizationShader_uiMapIndices = reinterpret_cast<TintTextureSlices*>(cursor);
 
-    BSFaceCustomizationShader_pmaskTexA = GetRendererTexture(face.textureArrays[0]);
-    BSFaceCustomizationShader_pdiffuseTexA = GetRendererTexture(face.textureArrays[1]);
-    BSFaceCustomizationShader_pnormalTexA = GetRendererTexture(face.textureArrays[2]);
-    BSFaceCustomizationShader_psmoothspecTexA = GetRendererTexture(face.textureArrays[3]);
-    BSFaceCustomizationShader_uiTextureCount = face.tintLayerCount;
-    if (face.detailTexture && face.detailTexture->texture) {
-        BSFaceCustomizationShader_pColorLookupTex = face.detailTexture->texture->rendererTexture;
+    BSFaceCustomizationShader_pmaskTexA = GetRendererTexture(arFaceGenData.textureArrays[0]);
+    BSFaceCustomizationShader_pdiffuseTexA = GetRendererTexture(arFaceGenData.textureArrays[1]);
+    BSFaceCustomizationShader_pnormalTexA = GetRendererTexture(arFaceGenData.textureArrays[2]);
+    BSFaceCustomizationShader_psmoothspecTexA = GetRendererTexture(arFaceGenData.textureArrays[3]);
+    BSFaceCustomizationShader_uiTextureCount = arFaceGenData.tintLayerCount;
+    if (arFaceGenData.detailTexture && arFaceGenData.detailTexture->texture) {
+        BSFaceCustomizationShader_pColorLookupTex = arFaceGenData.detailTexture->texture->rendererTexture;
     } else {
         BSFaceCustomizationShader_pColorLookupTex = nullptr;
     }
@@ -1528,9 +1528,9 @@ void RenderFaceCustomizationTextures(const FaceGenData& face, void* tintBuffer) 
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
 
     BSGeometry* geometry = BSShaderManager::GetShader(kFaceCustomizationGeometryShader)->fullscreenGeometry;
-    BSRenderPass pass(BSFaceCustomizationShader_pInstance, nullptr, geometry, 0, 0, nullptr);
-    pass.lodMode = 0;
-    BSBatchRenderer::RenderPassImmediately(&pass, pass.technique, false);
+    BSRenderPass temppass(BSFaceCustomizationShader_pInstance, nullptr, geometry, 0, 0, nullptr);
+    temppass.lodMode = 0;
+    BSBatchRenderer::RenderPassImmediately(&temppass, temppass.technique, false);
     BSBatchRenderer::EndPass();
 
     BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, kNoRenderTarget, BSGraphics::kPreserve);
@@ -2444,12 +2444,12 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
                                      face, wrinkle);
         }
         if (pmodelFG) {
-            char sgenderMorphName[4096];
+            char strgenderMorph[4096];
             TESRace *race = apNPC->race;
             const char *gender = apNPC->GetSex() == 0 ? "Male" : "Female";
-            BSsprintf(sgenderMorphName, sizeof(sgenderMorphName), "%s%s", race->GetFormEditorID(), gender);
-            BSFixedString strgenderMorph(sgenderMorphName);
-            pmodelFG->ApplyMorphToNewMesh(strgenderMorph, &apHeadPart->MorphsA[2], spshape, 1.0f);
+            BSsprintf(strgenderMorph, sizeof(strgenderMorph), "%s%s", race->GetFormEditorID(), gender);
+            BSFixedString sgenderMorphName(strgenderMorph);
+            pmodelFG->ApplyMorphToNewMesh(sgenderMorphName, &apHeadPart->MorphsA[2], spshape, 1.0f);
         }
         if (spshape) {
             NiObject *segment = spshape->GetSegmentData();
@@ -3730,15 +3730,15 @@ void AddBoneTint(TESObjectREFR* reference, int regionID)
     if (regionID != INT_MAX)
     {
         unsigned int count = 0;
-        BSFixedString names[MaxTintBones];
+        BSFixedString pBones[MaxTintBones];
         const TESRace* race = reference->vtable->GetRace(reference);
         if (race)
         {
             const BGSCharacterMorph::FacialBoneRegion* region = race->GetFacialBoneRegion(static_cast<unsigned int>(regionID));
             if (region)
             {
-                BSTScatterTableBase_ForEachImpl_lambda_1ff4ca40(region->boneTransforms, FindTintBones(names, count, root));
-                BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(root, ApplyBoneTint(count, names));
+                BSTScatterTableBase_ForEachImpl_lambda_1ff4ca40(region->boneTransforms, FindTintBones(pBones, count, root));
+                BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(root, ApplyBoneTint(count, pBones));
             }
         }
     }
@@ -4423,9 +4423,9 @@ struct GridStorage {
 };
 extern void std_vector_float_std_allocator_float_resize(GridStorage *grid, uint64_t count);
 // src: reasoned construction of a rectangular grid and its cell storage.
-GridStorage::GridStorage(uint32_t columnCount, uint32_t rowCount)
-    : columns(columnCount), rows(rowCount) {
-  std_vector_float_std_allocator_float_resize(this, columnCount * rowCount);
+GridStorage::GridStorage(uint32_t nr, uint32_t nc)
+    : columns(nr), rows(nc) {
+  std_vector_float_std_allocator_float_resize(this, nr * nc);
 }
 }   // namespace ns_FR2MatrixVTC_float_ctor_int
 

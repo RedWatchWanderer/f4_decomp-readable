@@ -68,33 +68,33 @@ struct hclStaticShadowBufferDefinition
 extern void* hclStaticShadowBuffer_vftable[];
 void hclBuffer_ctor();
 
-hclStaticShadowBuffer* hclStaticShadowBuffer_ctor(hclStaticShadowBuffer* apThis, const hclStaticShadowBufferDefinition* apArg1)
+hclStaticShadowBuffer* hclStaticShadowBuffer_ctor(hclStaticShadowBuffer* apThis, const hclStaticShadowBufferDefinition* bufferDefinition)
 {
 	hclBuffer_ctor();
 	apThis->pVtable = hclStaticShadowBuffer_vftable;
-	apThis->m_positions_m_numElements = apArg1->m_staticPositions_m_size;
-	unsigned __int64 u482 = apArg1->m_staticPositions_m_data;
+	apThis->m_positions_m_numElements = bufferDefinition->m_staticPositions_m_size;
+	unsigned __int64 u482 = bufferDefinition->m_staticPositions_m_data;
 	apThis->m_positions_m_stride = 0x10;
 	apThis->m_positions_m_bufferStart = u482;
 	apThis->m_positions_m_flags = 1;
-	apThis->m_normals_m_numElements = apArg1->m_staticNormals_m_size;
-	unsigned __int64 u582 = apArg1->m_staticNormals_m_data;
+	apThis->m_normals_m_numElements = bufferDefinition->m_staticNormals_m_size;
+	unsigned __int64 u582 = bufferDefinition->m_staticNormals_m_data;
 	apThis->m_normals_m_stride = 0x10;
 	apThis->m_normals_m_bufferStart = u582;
 	apThis->m_normals_m_flags = 1;
-	apThis->m_tangents_m_numElements = apArg1->m_staticTangents_m_size;
-	unsigned __int64 u682 = apArg1->m_staticTangents_m_data;
+	apThis->m_tangents_m_numElements = bufferDefinition->m_staticTangents_m_size;
+	unsigned __int64 u682 = bufferDefinition->m_staticTangents_m_data;
 	apThis->m_tangents_m_stride = 0x10;
 	apThis->m_tangents_m_bufferStart = u682;
 	apThis->m_tangents_m_flags = 1;
-	apThis->m_biTangents_m_numElements = apArg1->m_staticBiTangents_m_size;
-	unsigned __int64 u782 = apArg1->m_staticBiTangents_m_data;
+	apThis->m_biTangents_m_numElements = bufferDefinition->m_staticBiTangents_m_size;
+	unsigned __int64 u782 = bufferDefinition->m_staticBiTangents_m_data;
 	apThis->m_biTangents_m_stride = 0x10;
 	apThis->m_biTangents_m_bufferStart = u782;
 	apThis->m_biTangents_m_flags = 1;
-	apThis->m_triangles_m_bufferStart = apArg1->m_triangleIndices_m_data;
+	apThis->m_triangles_m_bufferStart = bufferDefinition->m_triangleIndices_m_data;
 	apThis->m_triangles_m_stride = 6;
-	apThis->m_triangles_m_numElements = apArg1->m_numTriangles;
+	apThis->m_triangles_m_numElements = bufferDefinition->m_numTriangles;
 	apThis->m_triangles_m_use16BitsIndices = 1;
 	return apThis;
 }

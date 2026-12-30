@@ -429,12 +429,12 @@ Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
-void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apArg1, const hkbContext& apArg2)
+void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apArg1, const hkbContext& context)
 {
-    void* value = apArg2.m_rootBehavior;
-    if (apArg2.m_rootBehavior == 0)
+    void* value = context.m_rootBehavior;
+    if (context.m_rootBehavior == 0)
     {
-        value = apArg2.m_character->m_behaviorGraph;
+        value = context.m_character->m_behaviorGraph;
     }
     Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m90));
     void* value8 = result->m78;
@@ -519,10 +519,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbBehaviorReferenceGenerator_operator_new(unsigned long long value)
+void hkbBehaviorReferenceGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_operator_new
 

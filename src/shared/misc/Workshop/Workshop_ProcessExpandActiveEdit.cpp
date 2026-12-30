@@ -418,19 +418,19 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
 
     do {
         found = false;
-        QueryContext aabbQuery;
-        aabbQuery.mem = 0;
-        aabbQuery.count = 0;
-        aabbQuery.flags = 0x80000000;
-        aabbQuery.batch = 10;
+        QueryContext sgAABBA;
+        sgAABBA.mem = 0;
+        sgAABBA.count = 0;
+        sgAABBA.flags = 0x80000000;
+        sgAABBA.batch = 10;
 
-        const int32_t byteCount = (aabbQuery.batch * static_cast<int32_t>(sizeof(hkAabb)) + 0x7f) & ~0x7f;
+        const int32_t byteCount = (sgAABBA.batch * static_cast<int32_t>(sizeof(hkAabb)) + 0x7f) & ~0x7f;
         void* mem = hkMemoryRouter::getInstance().stack().fastBlockAlloc(byteCount);
 
-        aabbQuery.mem = mem;
-        aabbQuery.memCopy = mem;
-        aabbQuery.flags = 0x8000000a;
-        void* querySlot = &aabbQuery;
+        sgAABBA.mem = mem;
+        sgAABBA.memCopy = mem;
+        sgAABBA.flags = 0x8000000a;
+        void* querySlot = &sgAABBA;
         QueryWrapper wrapper;
         wrapper.ptr = querySlot;
         QueryWrapper* wrapperPtr = &wrapper;
@@ -442,8 +442,8 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
         hknpBSWorld* world = wrapperWorld ? wrapperWorld->spWorldNP : nullptr;
         if (world) {
             const uint8_t actorReferenceForm = 0x41;
-            for (int32_t outerIndex = 0; outerIndex < aabbQuery.count; ++outerIndex) {
-                hknpAabbQuery query(static_cast<const hkAabb*>(aabbQuery.mem)[outerIndex]);
+            for (int32_t outerIndex = 0; outerIndex < sgAABBA.count; ++outerIndex) {
+                hknpAabbQuery aabbQuery(static_cast<const hkAabb*>(sgAABBA.mem)[outerIndex]);
                 struct ReadAccess {
                     hknpThreadSafetyCheck& check;
 
@@ -462,9 +462,9 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                     ReadAccess access(world->m_threadSafetyCheck);
                     filter = world->m_modifierManager->m_collisionFilter;
                 }
-                query.filter = filter;
+                aabbQuery.filter = filter;
                 hknpUniqueBodyIdHitCollector collector;
-                world->queryAabb(query, &collector);
+                world->queryAabb(aabbQuery, &collector);
 
                 // Q14: Track the byte position separately from the hit count.
                 int32_t i = 0;
@@ -474,8 +474,8 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         const hknpCollisionResult* hit = reinterpret_cast<const hknpCollisionResult*>(
                             reinterpret_cast<const char*>(collector.data) + byteOffset);
                         // Q14: Copy the body ID by value and keep the set key separate from the current reference.
-                        TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*world, hknpBodyId(hit->bodyId));
-                        TESObjectREFR* curRef = ref;
+                        TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*world, hknpBodyId(hit->bodyId));
+                        TESObjectREFR* curRef = prefr;
                         if (!curRef)
                             continue;
                         Actor* candidate = curRef->cFormType == actorReferenceForm ? static_cast<Actor*>(curRef) : nullptr;
@@ -511,23 +511,23 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         }
                         if (!WorkshopCanCreateRef(nullptr, *curRef))
                             continue;
-                        if (SetContains(foundExpansionRefrSet.root, ref))
+                        if (SetContains(foundExpansionRefrSet.root, prefr))
                             continue;
 
-                        BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&foundExpansionRefrSet, ref, ref);
+                        BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&foundExpansionRefrSet, prefr, prefr);
                         found = true;
 
-                        const TransformObject* refTransform = ReferenceQueries(ref)->get3D(ref);
+                        const TransformObject* refTransform = ReferenceQueries(prefr)->get3D(prefr);
                         __declspec(align(4)) NiPoint3 localRefBound;
-                        const NiPoint3* refBoundMin = ReferenceQueries(ref)->getBoundMin(ref, &localRefBound);
+                        const NiPoint3* refBoundMin = ReferenceQueries(prefr)->getBoundMin(prefr, &localRefBound);
                         __declspec(align(16)) NiPoint3A candPos;
                         __declspec(align(16)) float lowScaled[4];
                         __declspec(align(16)) float lowSum[4];
                         TransformBound(refTransform->worldTransform, *refBoundMin, lowScaled, lowSum, candPos);
 
-                        const TransformObject* refTransform2 = ReferenceQueries(ref)->get3D(ref);
+                        const TransformObject* refTransform2 = ReferenceQueries(prefr)->get3D(prefr);
                         __declspec(align(4)) NiPoint3 localRefUpperBound;
-                        const NiPoint3* refBoundMax = ReferenceQueries(ref)->getBoundMax(ref, &localRefUpperBound);
+                        const NiPoint3* refBoundMax = ReferenceQueries(prefr)->getBoundMax(prefr, &localRefUpperBound);
                         __declspec(align(16)) NiPoint3A candRot;
                         __declspec(align(16)) float highScaled[4];
                         __declspec(align(16)) float highSum[4];
@@ -540,15 +540,15 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                             lowestA = cz;
                             refs.Clear();
                             const BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&refs);
-                            index = refs.AddUninitialized(functor, refs.capacity, sizeof(ref));
+                            index = refs.AddUninitialized(functor, refs.capacity, sizeof(prefr));
                         } else if (!(absdz > heightTolerance) || cz == lowestA) {
                             const BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&refs);
-                            index = refs.AddUninitialized(functor, refs.capacity, sizeof(ref));
+                            index = refs.AddUninitialized(functor, refs.capacity, sizeof(prefr));
                         }
                         if (index != 0xffffffff) {
                             TESObjectREFR** slot = static_cast<TESObjectREFR**>(refs.data) + index;
                             if (slot)
-                                *slot = ref;
+                                *slot = prefr;
                         }
 
                         if (lowerX >= candPos.x) lowerX = candPos.x;
@@ -560,16 +560,16 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
             }
         }
 
-        void* memPtr = aabbQuery.memCopy;
-        uint32_t batchSize = aabbQuery.batch;
-        if (memPtr == aabbQuery.mem)
-            aabbQuery.count = 0;
+        void* memPtr = sgAABBA.memCopy;
+        uint32_t batchSize = sgAABBA.batch;
+        if (memPtr == sgAABBA.mem)
+            sgAABBA.count = 0;
         const int32_t size = (batchSize * static_cast<int>(sizeof(hkAabb)) + 0x7f) & ~0x7f;
         hkMemoryRouter::getInstance().stack().fastBlockFree(memPtr, size);
-        aabbQuery.count = 0;
-        if (static_cast<int32_t>(aabbQuery.flags) >= 0) {
-            auto& allocator = hkContainerHeapAllocator().get(&aabbQuery);
-            allocator.bufFree(aabbQuery.mem, (aabbQuery.flags & 0x3fffffff) * sizeof(hkAabb));
+        sgAABBA.count = 0;
+        if (static_cast<int32_t>(sgAABBA.flags) >= 0) {
+            auto& allocator = hkContainerHeapAllocator().get(&sgAABBA);
+            allocator.bufFree(sgAABBA.mem, (sgAABBA.flags & 0x3fffffff) * sizeof(hkAabb));
         }
     } while (found);
 

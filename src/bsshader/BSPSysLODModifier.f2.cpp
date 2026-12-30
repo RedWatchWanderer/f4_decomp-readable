@@ -12,21 +12,21 @@ struct Cls {
     float field3c;
 };
 
-extern "C" bool BSPSysLODModifier_IsEqual(Cls* self, Cls* other)
+extern "C" bool BSPSysLODModifier_IsEqual(Cls* self, Cls* pkObject)
 {
-    if (!NiPSysModifier_IsEqual(self, other)) {
+    if (!NiPSysModifier_IsEqual(self, pkObject)) {
         return false;
     }
-    if (other->field30 != self->field30) {
+    if (pkObject->field30 != self->field30) {
         return false;
     }
-    if (other->field34 != self->field34) {
+    if (pkObject->field34 != self->field34) {
         return false;
     }
-    if (other->field38 != self->field38) {
+    if (pkObject->field38 != self->field38) {
         return false;
     }
-    if (other->field3c != self->field3c) {
+    if (pkObject->field3c != self->field3c) {
         return false;
     }
     return true;

@@ -273,9 +273,9 @@ public:
 
     // Resizes to n: releases the dropped references, fills new slots with copies of fill.
     // src: PC_PDB_2019 0x141f05830
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 

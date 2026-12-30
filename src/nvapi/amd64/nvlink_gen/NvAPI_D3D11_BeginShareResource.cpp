@@ -16,7 +16,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_D3D11_BeginShareResource(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned int outputId, _NV_GPU_CONNECTOR_INFO_V1* pConnectorInfo)
+_NvAPI_Status NvAPI_D3D11_BeginShareResource(NvPhysicalGpuHandle__* pResource, unsigned int flags, _NV_GPU_CONNECTOR_INFO_V1* pHandle)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -39,7 +39,7 @@ _NvAPI_Status NvAPI_D3D11_BeginShareResource(NvPhysicalGpuHandle__* hPhysicalGpu
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x121BDC6, &callStart);
-    retCode = cast(hPhysicalGpu, outputId, pConnectorInfo);
+    retCode = cast(pResource, flags, pHandle);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x121BDC6, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

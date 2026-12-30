@@ -626,9 +626,9 @@ public:
 
 // src: PC_PDB_2019 0x14211b620
 void DebugText::DeleteAllDebugText() {
-    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> spTextManager;
-    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(spTextManager);
-    spTextManager->SetCaptureThread(Scaleform::GetCurrentThreadId());
+    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> textManager;
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(textManager);
+    textManager->SetCaptureThread(Scaleform::GetCurrentThreadId());
     for (uint32_t i = 0; i < xPrintData.size; ++i) {
         xPrintData[i]->pData->pText->Release();
         DebugTextData* pData = xPrintData[i]->pData;
@@ -1165,13 +1165,13 @@ extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 void ResizeDrawText(Scaleform::GFx::DrawText& text, float width, float height, int alignment);
 
 // src: PC_PDB_2019 0x14211c040
-Scaleform::GFx::DrawText* CreateDrawText(const char* text, float width, float height, int alignment) {
-    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> manager;
-    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(manager);
-    const Scaleform::GFx::DrawTextManager::TextParams params = manager->GetDefaultTextParams();
-    Scaleform::Render::Rect<float> bounds;
-    Scaleform::GFx::DrawText* drawText = manager->CreateText(text, bounds, &params, UINT32_MAX);
-    ResizeDrawText(*drawText, width, height, alignment);
+Scaleform::GFx::DrawText* CreateDrawText(const char* apText, float afX, float afY, int aiJustify) {
+    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> sptextManager;
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(sptextManager);
+    const Scaleform::GFx::DrawTextManager::TextParams param = sptextManager->GetDefaultTextParams();
+    Scaleform::Render::Rect<float> rect;
+    Scaleform::GFx::DrawText* drawText = sptextManager->CreateText(apText, rect, &param, UINT32_MAX);
+    ResizeDrawText(*drawText, afX, afY, aiJustify);
     return drawText;
 }
 }   // namespace ns_CreateDrawText

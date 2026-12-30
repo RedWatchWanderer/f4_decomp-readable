@@ -37,9 +37,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorGraphInternalState(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorGraphInternalState(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState
 
@@ -61,9 +61,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbNodeInternalStateInfo(Object* apArg1)
+void cleanupLoadedObjecthkbNodeInternalStateInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbNodeInternalStateInfo
 

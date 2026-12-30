@@ -797,14 +797,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -825,14 +825,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -946,14 +946,14 @@ struct PtrArray {
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack(PtrArray* array, void* lock, void** value)
+void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack(PtrArray* array, void* alloc, void** t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (QwordArray*)array, 8);
+        hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 8);
 
     void** slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *t;
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack
@@ -1024,15 +1024,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -1222,9 +1222,9 @@ uint64_t* hkArray_expandOne_PolyMtlPair(LocalQwordArray* array)
 namespace ns_hkndPlanarSimplificationImpl_PolyMtlPair_less {
 struct PolyMtlPair { unsigned key, index; };
 
-bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const PolyMtlPair* left, const PolyMtlPair* right)
+bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const PolyMtlPair* pairA, const PolyMtlPair* pairB)
 {
-    return left->key < right->key || (left->key == right->key && left->index < right->index);
+    return pairA->key < pairB->key || (pairA->key == pairB->key && pairA->index < pairB->index);
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_PolyMtlPair_less
 
@@ -1232,9 +1232,9 @@ bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const PolyMtlPair* left, cons
 namespace ns_hkndPlanarSimplificationImpl_EdgePolyPair_polyLess {
 struct EdgePolyPair { unsigned char unknown[4]; unsigned key; };
 
-bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const EdgePolyPair* left, const EdgePolyPair* right)
+bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const EdgePolyPair* pairA, const EdgePolyPair* pairB)
 {
-    return left->key < right->key;
+    return pairA->key < pairB->key;
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_EdgePolyPair_polyLess
 
@@ -1251,14 +1251,14 @@ struct EntryArray {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_pushBack_hkndPlanarSimplificationImpl(EntryArray* array, const uint64_t* value)
+void hkArray_pushBack_hkndPlanarSimplificationImpl(EntryArray* array, const uint64_t* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *value;
+        *slot = *e;
     ++array->size;
 }
 }   // namespace ns_hkArray_pushBack_hkndPlanarSimplificationImpl
@@ -1278,15 +1278,15 @@ struct HashTable
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 4);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
     }
     else
     {
@@ -1317,14 +1317,14 @@ public:
 
 // src: PC_PDB_2019 0x141ff1050
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_VPolygonCollectionBase
 
@@ -1349,13 +1349,13 @@ public:
 
 // src: PC_PDB_2019 0x141ff10b0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkndPlanarSimplificationImpl

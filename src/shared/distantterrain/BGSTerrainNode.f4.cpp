@@ -972,24 +972,24 @@ struct BGSTerrainNode {
 };
 
 // Releases the resources selected by which and marks them as unloaded.
-void BGSTerrainNode::BGSTerrainNode_UnloadData(uint32_t which)
+void BGSTerrainNode::BGSTerrainNode_UnloadData(uint32_t aeDataToUnload)
 {
     MemoryContextScope context(0x51);
-    if (which & 1) {
+    if (aeDataToUnload & 1) {
         if (priority <= 8 && first.entry && first->IsLoaded()) {
             BGSTerrainChunk_Detach(first->data);
         }
         BSResource_RHandleType_operator_assign_BGSTerrainChunk(&first, 0);
         firstState = 1;
     }
-    if (which & 2) {
+    if (aeDataToUnload & 2) {
         if (second.entry && second->IsLoaded() && second->data) {
             BGSDistantObjectBlock_Detach(second->data);
         }
         BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&second, 0);
         secondState = 1;
     }
-    if (which & 0x10) {
+    if (aeDataToUnload & 0x10) {
         if (priority <= 8 && firstAlternate.entry && firstAlternate->IsLoaded() && firstAlternate->data->firstReady) {
             BGSTerrainChunk_Detach(firstAlternate->data);
         }
@@ -999,7 +999,7 @@ void BGSTerrainNode::BGSTerrainNode_UnloadData(uint32_t which)
         }
         BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&secondAlternate, 0);
     }
-    if (which & 4) {
+    if (aeDataToUnload & 4) {
         if (third.entry && third->IsLoaded()) {
             BGSDistantTreeBlock_Detach(third->data);
         }

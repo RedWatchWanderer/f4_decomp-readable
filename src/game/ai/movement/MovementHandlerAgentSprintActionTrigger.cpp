@@ -62,10 +62,10 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_3917b636_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementHandlerAgentSprintActionTrigger_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool MovementHandlerAgentSprintActionTrigger_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_3917b636_operator_call
@@ -83,10 +83,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MovementHandlerAgentSprintActionTrigger_lambda_4b841932_operator_call(void* context, Entry** item)
+bool MovementHandlerAgentSprintActionTrigger_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -236,9 +236,9 @@ void BSFixedString_ctor_char(BSFixedString* apString, const char* apText);
 void atexit_atonexit(void (*apFunction)());
 
 // src: PC_PDB_2019 0x140f39790
-void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementHandlerAgentSprintActionTrigger* self, IMovementControllerRegisterInterface* pRegisterInterface)
+void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementHandlerAgentSprintActionTrigger* self, IMovementControllerRegisterInterface* arRegisterInterface)
 {
-    self->pRegisterInterface = pRegisterInterface;
+    self->pRegisterInterface = arRegisterInterface;
     void* outParam = &self->pData;
     uint32_t flags = IMovementSetSprinting_QClassType_local_static_guard;
     if ((flags & 1) == 0)
@@ -308,10 +308,10 @@ struct MovementHandlerAgentSprintActionTrigger {
     uint32_t eState;
 };
 
-void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActionTrigger* object, BSPathingStreamRead& source)
+void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActionTrigger* object, BSPathingStreamRead& arInitStream)
 {
     uint32_t result;
-    source.unknown020(result);
+    arInitStream.unknown020(result);
     object->eState = result;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_Init
@@ -401,9 +401,9 @@ struct MovementHandlerAgentSprintActionTrigger
     int unk18;
     unsigned char unk1c;
 };
-void MovementHandlerAgentSprintActionTrigger_SetSprinting(MovementHandlerAgentSprintActionTrigger* record, bool value)
+void MovementHandlerAgentSprintActionTrigger_SetSprinting(MovementHandlerAgentSprintActionTrigger* record, bool abSprinting)
 {
-    record->unk1c = value;
+    record->unk1c = abSprinting;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_SetSprinting
 
@@ -421,9 +421,9 @@ struct MovementHandlerAgentSprintActionTrigger
     unsigned char unk1c;
     unsigned char unk1d;
 };
-void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSprintActionTrigger* record, bool value)
+void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSprintActionTrigger* record, bool abCrippled)
 {
-    record->unk1d = value;
+    record->unk1d = abCrippled;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_SetCrippled
 
@@ -645,33 +645,33 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
     uint8_t flag = (uint8_t)abSprint;
     void* selected = provider->entries[flag ? -1 : 0];
 
-    void* rawResult = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hActor, &rawResult);
-    ResultObject* result = (ResultObject*)rawResult;
+    void* spactor = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hActor, &spactor);
+    ResultObject* result = (ResultObject*)spactor;
 
     if (result != 0)
     {
         if (!abSprint || !Actor_GetMobilityCrippled(result))
         {
             Data input = {0.0f};
-            ActionData action;
+            ActionData actionData;
 
-            ActionInput_ctor(&action, 2, result, selected, 0, input);
-            BSFixedString_ctor(&action.name1);
-            BSFixedString_ctor(&action.name2);
+            ActionInput_ctor(&actionData, 2, result, selected, 0, input);
+            BSFixedString_ctor(&actionData.name1);
+            BSFixedString_ctor(&actionData.name2);
 
-            action.unk38 = 0;
-            action.unk40 = _mm_setzero_si128();
-            action.unk50 = 0;
-            action.unk58 = 0;
-            action.vtable = &TESActionData_vftable;
+            actionData.unk38 = 0;
+            actionData.unk40 = _mm_setzero_si128();
+            actionData.unk50 = 0;
+            actionData.unk58 = 0;
+            actionData.vtable = &TESActionData_vftable;
 
-            TESActionData_DoIt(&action);
+            TESActionData_DoIt(&actionData);
 
-            action.vtable = &BGSActionData_vftable;
-            BSFixedString_dtor(&action.name2);
-            BSFixedString_dtor(&action.name1);
-            ActionInput_dtor(&action);
+            actionData.vtable = &BGSActionData_vftable;
+            BSFixedString_dtor(&actionData.name2);
+            BSFixedString_dtor(&actionData.name1);
+            ActionInput_dtor(&actionData);
         }
 
         ResultShared* shared = &result->shared;
@@ -686,10 +686,10 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_8b0a9800_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementHandlerAgentSprintActionTrigger_lambda_8b0a9800_operator_call(unsigned int* apValue, void** appObject)
+bool MovementHandlerAgentSprintActionTrigger_lambda_8b0a9800_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_8b0a9800_operator_call
@@ -699,10 +699,10 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_e34e1667_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementHandlerAgentSprintActionTrigger_lambda_e34e1667_operator_call(unsigned int* apValue, void** appObject)
+bool MovementHandlerAgentSprintActionTrigger_lambda_e34e1667_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_e34e1667_operator_call
@@ -713,9 +713,9 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_operator_call(void*, void** handle)
+bool MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_operator_call
@@ -725,9 +725,9 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_helper_func
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_helper_func_cdecl(void* entry)
+bool MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_helper_func_cdecl
@@ -739,10 +739,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_operator_call(void* context, ManagedObject* const& object)
+bool MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -759,10 +759,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_helper_func_cdecl(ManagedObject* const& object)
+bool MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -785,11 +785,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentSprintActionTrigger
@@ -818,11 +818,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentSprintActionTrigger;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_MovementHandlerAgentSprintActionTrigger;
     return this;
 }
@@ -891,14 +891,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSprintActionTrigger(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSprintActionTrigger(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentSprintActionTrigger;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSprintActionTrigger;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSprintActionTrigger
@@ -1252,9 +1252,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>* creator, MovementAgent* object)
+void Destroy(BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>* creator, MovementAgent* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentSprintActionTrigger
 

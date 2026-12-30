@@ -29,10 +29,10 @@ public:
     };
 };
 
-void hkRefPtr_hkGeometry_setAndDontIncrementRefCount(hkGeometry** slot, hkGeometry* object)
+void hkRefPtr_hkGeometry_setAndDontIncrementRefCount(hkGeometry** slot, hkGeometry* e)
 {
     hkGeometry* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -44,5 +44,5 @@ void hkRefPtr_hkGeometry_setAndDontIncrementRefCount(hkGeometry** slot, hkGeomet
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }

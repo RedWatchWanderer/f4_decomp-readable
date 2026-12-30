@@ -82,8 +82,8 @@ public:
 void BSGeometryConstructor::AddWireArrow(const NiPoint3& arStart, const NiPoint3& arEnd, float afSize,
                                          const NiColorA& arColor, const NiMatrix3& arOrientation)
 {
-    BSArrowConstructor kArrow(afSize, arEnd - arStart);
-    AddWireShape(kArrow, arStart, arColor, arOrientation);
+    BSArrowConstructor arrowConstructor(afSize, arEnd - arStart);
+    AddWireShape(arrowConstructor, arStart, arColor, arOrientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddWireArrow
 
@@ -185,23 +185,23 @@ private:
 };
 
 // src: PC_PDB_2019 0x141ce2ee0
-void BSGeometryConstructor::AddShape(BSShapeConstructor& shape, const NiPoint3& position, const NiColorA& color,
-                                     const NiMatrix3& rotation)
+void BSGeometryConstructor::AddShape(BSShapeConstructor& arShapeConstructor, const NiPoint3& arCenter, const NiColorA& arColor,
+                                     const NiMatrix3& arOrientation)
 {
-    BSScrapArray<NiPoint3> vertices;
-    BSScrapArray<NiColorA> colors;
-    BSScrapArray<unsigned short> indices;
-    shape.CreateData(vertices, colors, indices);
-    if (vertices.GetSize()) {
-        TransformVertices(vertices, position, rotation);
-        const unsigned int vertexCount = vertices.GetSize();
-        if (colors.GetSize() != vertexCount) {
-            colors.SetSize(vertexCount);
+    BSScrapArray<NiPoint3> vertexArray;
+    BSScrapArray<NiColorA> colorArray;
+    BSScrapArray<unsigned short> indicesArray;
+    arShapeConstructor.CreateData(vertexArray, colorArray, indicesArray);
+    if (vertexArray.GetSize()) {
+        TransformVertices(vertexArray, arCenter, arOrientation);
+        const unsigned int vertexCount = vertexArray.GetSize();
+        if (colorArray.GetSize() != vertexCount) {
+            colorArray.SetSize(vertexCount);
             for (unsigned int index = 0; index < vertexCount; ++index) {
-                colors[index] = color;
+                colorArray[index] = arColor;
             }
         }
-        triangles.AddTriangles(vertices, colors, indices);
+        triangles.AddTriangles(vertexArray, colorArray, indicesArray);
     }
 }
 }   // namespace ns_BSGeometryConstructor_AddShape
@@ -303,22 +303,22 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ce3060
-void BSGeometryConstructor::AddWireShape(BSShapeConstructor& shape, const NiPoint3& position, const NiColorA& color, const NiMatrix3& rotation)
+void BSGeometryConstructor::AddWireShape(BSShapeConstructor& arShapeConstructor, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arOrientation)
 {
-    BSScrapArray<NiPoint3> vertices;
-    BSScrapArray<NiColorA> colors;
-    BSScrapArray<unsigned char> flags;
-    shape.BuildLines(vertices, colors, flags);
-    if (vertices.size) {
-        TransformVertices(vertices, position, rotation);
-        uint32_t count = vertices.size;
-        if (colors.size != count) {
-            colors.SetSize(count);
+    BSScrapArray<NiPoint3> vertexArray;
+    BSScrapArray<NiColorA> colorArray;
+    BSScrapArray<unsigned char> boolArray;
+    arShapeConstructor.BuildLines(vertexArray, colorArray, boolArray);
+    if (vertexArray.size) {
+        TransformVertices(vertexArray, arCenter, arOrientation);
+        uint32_t count = vertexArray.size;
+        if (colorArray.size != count) {
+            colorArray.SetSize(count);
             for (uint32_t i = 0; i < count; ++i) {
-                colors[i] = color;
+                colorArray[i] = arColor;
             }
         }
-        lines.AddLines(vertices, colors, flags);
+        lines.AddLines(vertexArray, colorArray, boolArray);
     }
 }
 }   // namespace ns_BSGeometryConstructor_AddWireShape

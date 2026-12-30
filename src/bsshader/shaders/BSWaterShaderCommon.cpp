@@ -11,9 +11,9 @@
 
 namespace BSWaterShaderVertexConstants
 {
-	const char* GetString(uint32_t a_index)
+	const char* GetString(uint32_t auiIndex)
 	{
-		switch (a_index) {
+		switch (auiIndex) {
 		case 0:
 			return "WorldViewProj";
 		case 1:
@@ -37,9 +37,9 @@ namespace BSWaterShaderVertexConstants
 }
 
 // @f4 0x1428dfc40
-int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int code)
+int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int auiIndex)
 {
-    switch (code)
+    switch (auiIndex)
     {
     case 0:
         return 4;
@@ -155,9 +155,9 @@ uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t auiIndex)
 // @f4 0x1428dfe10
 // BSWaterShaderPixelConstants_GetSize (src: reasoned from jump-table dispatch in the executable).
 // Returns a small category code for an unsigned selector.
-int BSWaterShaderPixelConstants_GetSize(unsigned int x)
+int BSWaterShaderPixelConstants_GetSize(unsigned int auiIndex)
 {
-    switch (x)
+    switch (auiIndex)
     {
     case 0:  return 4;
     case 1:  return 1;
@@ -193,9 +193,9 @@ int BSWaterShaderPixelConstants_GetSize(unsigned int x)
 extern "C" char str_Add_your_constant_to_BSWaterShaderSample[];
 
 // BSWaterShaderSamplers_GetString (src: reasoned from the sampler-name jump table in the executable).
-char const* BSWaterShaderSamplers_GetString(unsigned int x)
+char const* BSWaterShaderSamplers_GetString(unsigned int auiIndex)
 {
-    switch (x)
+    switch (auiIndex)
     {
     case 0:  return "ReflectionSampler";
     case 1:  return "RefractionSampler";
@@ -221,103 +221,103 @@ struct ShaderMacro {
 
 extern const char* pnumSpecularLights[];
 
-ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
+ShaderMacro* BSWaterShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMacros)
 {
     unsigned count = 0;
     {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "WATER";
         macro.definition = "";
     }
-    if (flags & 0x1) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x1) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "VC";
         macro.definition = "";
     }
-    if (flags & 0x2) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x2) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "NORMAL_TEXCOORD";
         macro.definition = "";
     }
-    if (flags & 0x4) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x4) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "REFLECTIONS";
         macro.definition = "";
     }
-    if (flags & 0x8) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x8) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "REFRACTIONS";
         macro.definition = "";
     }
-    if (flags & 0x10) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x10) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "DEPTH";
         macro.definition = "";
     }
-    if (flags & 0x40) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x40) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "WADING";
         macro.definition = "";
     }
-    if (flags & 0x20) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x20) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "INTERIOR";
         macro.definition = "";
     }
-    if (flags & 0x80) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x80) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "VERTEX_ALPHA_DEPTH";
         macro.definition = "";
     }
-    if (flags & 0x100) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x100) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "CUBEMAP";
         macro.definition = "";
     }
-    if (flags & 0x200) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x200) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "SSLR";
         macro.definition = "";
     }
-    if (flags & 0x400) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x400) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "CLIP_VOLUME";
         macro.definition = "";
     }
-    if (flags & 0x1000) {
-        ShaderMacro& macro = macros[count++];
+    if (auiTechniqueID & 0x1000) {
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "UNDERWATER";
         macro.definition = "";
     }
 
-    unsigned technique = (flags >> 13) & 15;
+    unsigned technique = (auiTechniqueID >> 13) & 15;
     switch (technique) {
     case 8: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "LOD";
         macro.definition = "";
         break;
     }
     case 9: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "STENCIL";
         macro.definition = "";
         break;
     }
     case 10: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "STENCIL_DISPLACEMENT";
         macro.definition = "";
         break;
     }
     case 11: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "SIMPLE";
         macro.definition = "";
         break;
     }
     case 12: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = apMacros[count++];
         macro.name = "FOG";
         macro.definition = "";
         break;
@@ -326,32 +326,32 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 
     unsigned lightCount = technique < 8 ? technique : 0;
     if (lightCount) {
-        ShaderMacro& specular = macros[count++];
-        ShaderMacro& lights = macros[count++];
+        ShaderMacro& specular = apMacros[count++];
+        ShaderMacro& lights = apMacros[count++];
         specular.name = "SPECULAR";
         specular.definition = "";
         const char* lightCountText = pnumSpecularLights[lightCount];
         lights.name = "NUM_SPECULAR_LIGHTS";
         lights.definition = lightCountText;
     }
-    macros[count].name = 0;
-    macros[count].definition = 0;
-    return macros;
+    apMacros[count].name = 0;
+    apMacros[count].definition = 0;
+    return apMacros;
 }
 
 // @f4 0x1428e01c0
 // Returns argument 1 unchanged.
-int BSWaterShaderMacros_GetVertexShaderID(unsigned int value) { return value; }
+int BSWaterShaderMacros_GetVertexShaderID(unsigned int auiID) { return auiID; }
 
 // @f4 0x1428e01d0
 // Keeps only the 4-bit field at bit 13 when it is 9 or 10; other values pass unchanged.
-uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t flags)
+uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
-    uint32_t field = (flags >> 13) & 0xF;
+    uint32_t field = (auiID >> 13) & 0xF;
     if (field - 9 <= 1) {
         return field << 13;
     }
-    return flags;
+    return auiID;
 }
 
 // @f4 0x1428e01f0

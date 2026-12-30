@@ -470,16 +470,16 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
     BGSProcessContext_SetNodeFailed(&arContext);
     return;
   }
-  NiPointer<TESObjectREFR> spoccupiedFurniture(process->GetCurrentFurniture());
-  NiPointer<TESObjectREFR> spcurrentFurniture(process->GetOccupiedFurniture());
+  NiPointer<TESObjectREFR> spcurrentFurniture(process->GetCurrentFurniture());
+  NiPointer<TESObjectREFR> spoccupiedFurniture(process->GetOccupiedFurniture());
   TESPackage *package = arContext.state->package;
   AITargetContext targContext = {actor, package};
   unsigned desired = bSleep ? 7 : 3;
   unsigned other = bSleep ? 3 : 7;
   unsigned state = actor->state.methods->GetSitSleepState(&actor->state);
-  bool atTarget = spcurrentFurniture &&
+  bool atTarget = spoccupiedFurniture &&
                   pFurniture->methods->IsAtTarget(pFurniture, targContext,
-                                                  spcurrentFurniture);
+                                                  spoccupiedFurniture);
   if ((state == desired || state == other) && atTarget) {
     AIProcess_SetCurrentActionComplete(process, true);
     if (bSleep)
@@ -494,7 +494,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
   bool finished = false;
   while (!finished) {
     if (spgoalFurnitureRef &&
-        (spgoalFurnitureRef == spoccupiedFurniture ||
+        (spgoalFurnitureRef == spcurrentFurniture ||
          TESObjectREFR_GetFirstFreeMarkerIndex(spgoalFurnitureRef, actor, bIgnoreReservations) !=
              ~0u) &&
         TESObjectREFR_IsFurniture(spgoalFurnitureRef) &&
@@ -515,9 +515,9 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
   }
   if (spgoalFurnitureRef) {
     process->SetTarget(actor, hgoalFurnitureRef);
-    if ((state == desired || state == other) && spcurrentFurniture &&
+    if ((state == desired || state == other) && spoccupiedFurniture &&
         pFurniture->methods->IsAtTarget(pFurniture, targContext,
-                                        spcurrentFurniture))
+                                        spoccupiedFurniture))
       BGSProcessContext_SetNodeSucceeded(&arContext);
     else {
       BGSProcedureSitSleepExecState_ProcessActivate(this, arContext);
@@ -525,8 +525,8 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
     }
     RefrHandles::GetSmartPointer(
         process->GetCurrentFurniture(),
-        spoccupiedFurniture);
-    if (spoccupiedFurniture) {
+        spcurrentFurniture);
+    if (spcurrentFurniture) {
       if (Actor_DidPathingFail(actor)) {
         PathRequest spactorRequest, spactivateRequest;
         Actor_GetCurrentPathingRequest(actor, &spactorRequest);

@@ -17,9 +17,9 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long, void*);
 
-int hkMemoryRouter_replaceInstance(hkMemoryRouter* object)
+int hkMemoryRouter_replaceInstance(hkMemoryRouter* a)
 {
-    return TlsSetValue(hkMemoryRouter_s_memoryRouter, object);
+    return TlsSetValue(hkMemoryRouter_s_memoryRouter, a);
 }
 }   // namespace ns_hkMemoryRouter_replaceInstance
 
@@ -157,15 +157,15 @@ struct BlockHeader
     uint32_t offset;
 };
 
-void* hkMemoryRouter_alignedAlloc(hkMemoryAllocator* allocator, uint64_t count, int alignment)
+void* hkMemoryRouter_alignedAlloc(hkMemoryAllocator* b, uint64_t nbytes, int alignment)
 {
-    uint32_t totalSize = (uint32_t)(count + alignment);
-    void* base = allocator->blockAlloc(totalSize + 16);
+    uint32_t totalSize = (uint32_t)(nbytes + alignment);
+    void* base = b->blockAlloc(totalSize + 16);
 
     uint8_t* data = (uint8_t*)(((uint64_t)base + 16 + (uint64_t)(alignment - 1)) & ~(uint64_t)((int64_t)alignment - 1));
     BlockHeader* header = ((BlockHeader*)data) - 1;
 
-    header->allocator = allocator;
+    header->allocator = b;
     header->totalSize = totalSize;
     header->offset = (uint32_t)(data - base);
 
@@ -191,15 +191,15 @@ struct BlockHeader
     int32_t offset;     // 0x0C
 };
 
-void hkMemoryRouter_alignedFree(hkMemoryAllocator& allocator, char* block)
+void hkMemoryRouter_alignedFree(hkMemoryAllocator& b, char* p)
 {
-    if (block)
+    if (p)
     {
-        BlockHeader* header = (BlockHeader*)(block - sizeof(BlockHeader));
+        BlockHeader* header = (BlockHeader*)(p - sizeof(BlockHeader));
         uint32_t size = header->size;
         int32_t offset = header->offset;
         header->reserved = 0;
-        allocator.Free(block - offset, size + sizeof(BlockHeader));
+        b.Free(p - offset, size + sizeof(BlockHeader));
     }
 }
 }   // namespace ns_hkMemoryRouter_alignedFree
@@ -230,11 +230,11 @@ struct Result0
 	Member10_Result0 k10;
 };
 
-void* hkMemoryRouter_easyAlloc(hkMemoryAllocator& apThis, int auiArg1)
+void* hkMemoryRouter_easyAlloc(hkMemoryAllocator& b, int nbytes)
 {
-	Result0* r0 = apThis.blockAlloc((unsigned int)auiArg1 + 0x10);
-	r0->p0 = &apThis;
-	r0->u8 = (unsigned int)auiArg1;
+	Result0* r0 = b.blockAlloc((unsigned int)nbytes + 0x10);
+	r0->p0 = &b;
+	r0->u8 = (unsigned int)nbytes;
 	return &r0->k10;
 }
 }   // namespace ns_hkMemoryRouter_easyAlloc

@@ -218,9 +218,9 @@ namespace hkcdSimdTreeUtils
 			hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
 			hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
 			hkIntVector internalData;
-			int numInternals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
+			int numInterals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
 			internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			stack += numInternals;
+			stack += numInterals;
 			hkIntVector leavesData;
 			int numLeaves = COMPACT::compactAndCount(validLeaves, dataValues, &leavesData);
 			query.processSimdTreeLeaves(leavesData, numLeaves);
@@ -448,9 +448,9 @@ namespace hkcdSimdTreeUtils
 			hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
 			hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
 			hkIntVector internalData;
-			int numInternals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
+			int numInterals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
 			internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			stack += numInternals;
+			stack += numInterals;
 			hkIntVector leavesData;
 			int numLeaves = COMPACT::compactAndCount(validLeaves, dataValues, &leavesData);
 			query.processSimdTreeLeaves(leavesData, numLeaves);
@@ -635,9 +635,9 @@ namespace hkcdSimdTreeUtils
 			hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
 			hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
 			hkIntVector internalData;
-			int numInternals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
+			int numInterals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
 			internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			stack += numInternals;
+			stack += numInterals;
 			hkIntVector leavesData;
 			int numLeaves = COMPACT::compactAndCount(validLeaves, dataValues, &leavesData);
 			query.processSimdTreeLeaves(leavesData, numLeaves);
@@ -1079,10 +1079,10 @@ namespace hkcdSimdTreeUtils
 	__forceinline void processAB(
 		const hkcdSimdTree::Node* nodesA,
 		const hkcdSimdTree::Node& nodeA,
-		unsigned int* __restrict& topA,
+		unsigned int* __restrict& stackA,
 		const hkcdSimdTree::Node* nodesB,
 		const hkcdSimdTree::Node& nodeB,
-		unsigned int* __restrict& topB,
+		unsigned int* __restrict& stackB,
 		QUERY& query)
 	{
 		hkIntVector dataA; dataA.load<4>(nodeA.m_data);
@@ -1094,14 +1094,14 @@ namespace hkcdSimdTreeUtils
 		hkVector4ComparisonMask::Mask maskIntA = dataMaskedA.equalZeroS32().getMask();
 		hkVector4fComparison internalsB = dataMaskedB.equalZeroS32();
 		int transposedMasks = 0;
-		processAxBs_0<COMPACT, 0>(nodesB, query, topA, nodeA, dataValuesA, maskIntA, topB, nodeB, dataValuesB, internalsB, transposedMasks);
-		processAxBs<COMPACT, 1>(nodesB, query, topA, nodeA, dataValuesA, maskIntA, topB, nodeB, dataValuesB, internalsB, transposedMasks);
-		processAxBs<COMPACT, 2>(nodesB, query, topA, nodeA, dataValuesA, maskIntA, topB, nodeB, dataValuesB, internalsB, transposedMasks);
-		processAxBs<COMPACT, 3>(nodesB, query, topA, nodeA, dataValuesA, maskIntA, topB, nodeB, dataValuesB, internalsB, transposedMasks);
-		processBxAs<COMPACT, 0>(topA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
-		processBxAs<COMPACT, 1>(topA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
-		processBxAs<COMPACT, 2>(topA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
-		processBxAs<COMPACT, 3>(topA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
+		processAxBs_0<COMPACT, 0>(nodesB, query, stackA, nodeA, dataValuesA, maskIntA, stackB, nodeB, dataValuesB, internalsB, transposedMasks);
+		processAxBs<COMPACT, 1>(nodesB, query, stackA, nodeA, dataValuesA, maskIntA, stackB, nodeB, dataValuesB, internalsB, transposedMasks);
+		processAxBs<COMPACT, 2>(nodesB, query, stackA, nodeA, dataValuesA, maskIntA, stackB, nodeB, dataValuesB, internalsB, transposedMasks);
+		processAxBs<COMPACT, 3>(nodesB, query, stackA, nodeA, dataValuesA, maskIntA, stackB, nodeB, dataValuesB, internalsB, transposedMasks);
+		processBxAs<COMPACT, 0>(stackA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
+		processBxAs<COMPACT, 1>(stackA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
+		processBxAs<COMPACT, 2>(stackA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
+		processBxAs<COMPACT, 3>(stackA, query, transposedMasks, nodesA, dataValuesA, nodeB, dataValuesB);
 	}
 
 	template void processAB<CompactAndCount_GenericSimd, BufferedQuery>(

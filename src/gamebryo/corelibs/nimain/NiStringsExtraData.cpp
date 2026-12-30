@@ -28,30 +28,30 @@ struct NiStringsExtraData
     void NiExtraData_CopyMembers(NiStringsExtraData* destination,void* cloning);
     void NiStringsExtraData_CopyMembers(NiStringsExtraData* destination,void* cloning);
 };
-void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* destination,void* cloning)
+void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* pDest,void* kCloning)
 {
     unsigned int i;
     size_t length;
-    NiExtraData_CopyMembers(destination,cloning);
+    NiExtraData_CopyMembers(pDest,kCloning);
     if(m_ppcValue && m_uiSize>0)
     {
-        destination->m_uiSize=m_uiSize;
-        destination->m_ppcValue=static_cast<char**>(NiMalloc_uint64(m_uiSize*sizeof(char*)));
+        pDest->m_uiSize=m_uiSize;
+        pDest->m_ppcValue=static_cast<char**>(NiMalloc_uint64(m_uiSize*sizeof(char*)));
         for(i=0;i<m_uiSize;++i)
         {
             if(m_ppcValue[i])
             {
                 length=strlen(m_ppcValue[i])+1;
-                destination->m_ppcValue[i]=static_cast<char*>(NiMalloc_uint64(length));
-                strcpy_s(destination->m_ppcValue[i],length,m_ppcValue[i]);
+                pDest->m_ppcValue[i]=static_cast<char*>(NiMalloc_uint64(length));
+                strcpy_s(pDest->m_ppcValue[i],length,m_ppcValue[i]);
             }
-            else destination->m_ppcValue[i]=0;
+            else pDest->m_ppcValue[i]=0;
         }
     }
     else
     {
-        destination->m_ppcValue=0;
-        destination->m_uiSize=0;
+        pDest->m_ppcValue=0;
+        pDest->m_uiSize=0;
     }
 }
 }   // namespace ns_NiStringsExtraData_CopyMembers
@@ -182,7 +182,7 @@ void* field390;
 NiBinaryStream* m_pkIstr;void NiStream_LoadCString(void**);};
 extern void* NiMalloc_uint64(unsigned __int64);
 struct NiStringsExtraData {void* field0;void* field8;void* field10;unsigned int count;void** objects;void NiExtraData_LoadBinary(NiStream&);void NiStringsExtraData_LoadBinary(NiStream&);};
-void NiStringsExtraData::NiStringsExtraData_LoadBinary(NiStream& stream){NiExtraData_LoadBinary(stream);Load(stream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
+void NiStringsExtraData::NiStringsExtraData_LoadBinary(NiStream& kStream){NiExtraData_LoadBinary(kStream);Load(kStream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;kStream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
 }   // namespace ns_NiStringsExtraData_LoadBinary
 
 // @f4 0x141bd4db0
@@ -364,13 +364,13 @@ extern void* NiStringsExtraData_vftable[];
 void NiExtraData_ctor();
 void NiStringsExtraData_SetArray(NiStringsExtraData*, unsigned int, unsigned __int64);
 
-NiStringsExtraData* NiStringsExtraData_ctor_uint(NiStringsExtraData* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+NiStringsExtraData* NiStringsExtraData_ctor_uint(NiStringsExtraData* apThis, unsigned int uiSize, unsigned __int64 ppcValue)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = NiStringsExtraData_vftable;
 	apThis->m_ppcValue = 0;
 	apThis->m_uiSize = 0;
-	NiStringsExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
+	NiStringsExtraData_SetArray(apThis, (unsigned int)uiSize, ppcValue);
 	return apThis;
 }
 }   // namespace ns_NiStringsExtraData_ctor_uint
@@ -422,16 +422,16 @@ struct NiStringsExtraData {
 };
 
 // Replaces the name at index with a copy of name.
-bool NiStringsExtraData::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
-    if (index < m_uiSize) {
-        if (m_ppcValue[index]) {
-            NiFree(m_ppcValue[index]);
-            m_ppcValue[index] = 0;
+bool NiStringsExtraData::NiStringsExtraData_SetValue(uint32_t uiIndex, const char* pcValue) {
+    if (uiIndex < m_uiSize) {
+        if (m_ppcValue[uiIndex]) {
+            NiFree(m_ppcValue[uiIndex]);
+            m_ppcValue[uiIndex] = 0;
         }
-        if (name && strlen(name)) {
-            size_t size = strlen(name) + 1;
-            m_ppcValue[index] = static_cast<char*>(NiMalloc_uint64(size));
-            strcpy_s(m_ppcValue[index], size, name);
+        if (pcValue && strlen(pcValue)) {
+            size_t size = strlen(pcValue) + 1;
+            m_ppcValue[uiIndex] = static_cast<char*>(NiMalloc_uint64(size));
+            strcpy_s(m_ppcValue[uiIndex], size, pcValue);
         }
         return true;
     }

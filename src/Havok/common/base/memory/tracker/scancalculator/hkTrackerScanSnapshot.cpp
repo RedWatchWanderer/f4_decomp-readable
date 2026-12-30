@@ -255,9 +255,9 @@ struct hkTrackerScanSnapshot {
 
 int hkMapBase_getWithDefault_uint64(void* container, const char* key, uint64_t length);
 
-uint8_t* hkTrackerScanSnapshot::getTraceText(const char* key)
+uint8_t* hkTrackerScanSnapshot::getTraceText(const char* addr)
 {
-    int index = hkMapBase_getWithDefault_uint64(&this->table, key, (uint64_t)-1);
+    int index = hkMapBase_getWithDefault_uint64(&this->table, addr, (uint64_t)-1);
     if (index >= 0)
         return base + index;
     return 0;
@@ -447,19 +447,19 @@ struct Block
     uint64_t unk10;
 };
 
-uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Block** nodes, int count)
+uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Block** blocks, int numBlocks)
 {
-    if (count == 0)
+    if (numBlocks == 0)
         return 0;
 
-    Block* current = nodes[0];
+    Block* current = blocks[0];
     uint64_t total = current->unk10;
     int i = 1;
-    int n = count;
+    int n = numBlocks;
 
     while (i < n)
     {
-        Block* node = nodes[i];
+        Block* node = blocks[i];
         uint64_t nodeStart = node->unk08;
         uint64_t currentStart = current->unk08;
         if (nodeStart >= currentStart && nodeStart < currentStart + current->unk10)
@@ -643,10 +643,10 @@ typedef bool (*BlockCompareFn)(const Block*, const Block*);
 
 void hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(const Block** pArr, int iLow, int iHigh, BlockCompareFn comparator);
 
-void hkAlgorithm_quickSort_hkTrackerScanSnapshot(const Block** pArr, int iSize, BlockCompareFn comparator)
+void hkAlgorithm_quickSort_hkTrackerScanSnapshot(const Block** pArr, int iSize, BlockCompareFn cmpLess)
 {
     if (iSize > 1)
-        hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(pArr, 0, iSize - 1, comparator);
+        hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(pArr, 0, iSize - 1, cmpLess);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot_2
 
@@ -963,14 +963,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -991,14 +991,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1229,11 +1229,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1261,13 +1261,13 @@ public:
 
 // src: PC_PDB_2019 0x141abb690
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_setSize

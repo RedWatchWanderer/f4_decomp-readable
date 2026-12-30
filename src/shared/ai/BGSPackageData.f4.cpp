@@ -85,10 +85,10 @@ private:
 const IAIWorldLocation* BGSPackageDataRefOLD::AllocateLocation(AIWorldLocationContext&) const
 {
     AutoMemContext context(kPackageLocationMemory, false, __FILE__, __LINE__);
-    const NiPointer<TESObjectREFR> reference = GetSmartPointer(target);
+    const NiPointer<TESObjectREFR> spRef = GetSmartPointer(target);
     const IAIWorldLocation* location = nullptr;
-    if (reference.get())
-        location = BGSAIWorldLocationRefRadius::Allocate(reference, fAIDistanceRadiusMinLocation_uValue_str);
+    if (spRef.get())
+        location = BGSAIWorldLocationRefRadius::Allocate(spRef, fAIDistanceRadiusMinLocation_uValue_str);
     return location;
 }
 }   // namespace ns_BGSPackageDataRefOLD_AllocateLocation

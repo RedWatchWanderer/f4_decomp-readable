@@ -43,13 +43,13 @@ public:
 
 // src: PC_PDB_2019 0x141c33e70 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void NiBoolInterpolator::CopyMembers(NiBoolInterpolator* dest, NiCloningProcess& cloning)
+void NiBoolInterpolator::CopyMembers(NiBoolInterpolator* pkDest, NiCloningProcess& kCloning)
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
-    NiKeyBasedInterpolator::CopyMembers(dest, cloning);
-    dest->m_bBoolValue = this->m_bBoolValue;
-    dest->m_spBoolData = this->m_spBoolData;
-    dest->m_uiLastIdx = this->m_uiLastIdx;
+    NiKeyBasedInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_bBoolValue = this->m_bBoolValue;
+    pkDest->m_spBoolData = this->m_spBoolData;
+    pkDest->m_uiLastIdx = this->m_uiLastIdx;
 }
 }   // namespace ns_NiBoolInterpolator_CopyMembers
 
@@ -176,11 +176,11 @@ struct NiBoolInterpolator
 
 void NiKeyBasedInterpolator_SaveBinary(NiBoolInterpolator* interpolator, NiStream* stream);
 
-void NiBoolInterpolator::SaveBinary(NiStream& stream)
+void NiBoolInterpolator::SaveBinary(NiStream& kStream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, &stream);
-    stream.m_pkOstr->Write(&value, sizeof(value));
-    return stream.dispatch->SaveLink(&stream, data);
+    NiKeyBasedInterpolator_SaveBinary(this, &kStream);
+    kStream.m_pkOstr->Write(&value, sizeof(value));
+    return kStream.dispatch->SaveLink(&kStream, data);
 }
 }   // namespace ns_NiBoolInterpolator_SaveBinary
 
@@ -202,18 +202,18 @@ bool NiKeyBasedInterpolator_IsEqual(NiBoolInterpolator* interpolator, NiBoolInte
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiBoolInterpolator) and RTTI. Equal when the base
 // is equal, the constant value matches and both hold equal key data or neither holds any.
-bool IsEqual(NiBoolInterpolator* interpolator, NiBoolInterpolator* other)
+bool IsEqual(NiBoolInterpolator* interpolator, NiBoolInterpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other)) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (interpolator->value != other->value) {
+    if (interpolator->value != pkObject->value) {
         return false;
     }
-    if ((interpolator->boolData && !other->boolData) || (!interpolator->boolData && other->boolData)) {
+    if ((interpolator->boolData && !pkObject->boolData) || (!interpolator->boolData && pkObject->boolData)) {
         return false;
     }
-    if (interpolator->boolData && !interpolator->boolData->IsEqual(other->boolData)) {
+    if (interpolator->boolData && !interpolator->boolData->IsEqual(pkObject->boolData)) {
         return false;
     }
     return true;
@@ -354,12 +354,12 @@ extern "C" char NiBoolInterpolator_vftable[];
 extern "C" void NiKeyBasedInterpolator_ctor(NiBoolInterpolator* self);
 
 // Constructs a boolean interpolator.  src: RTTI
-NiBoolInterpolator* NiBoolInterpolator_ctor_bool(NiBoolInterpolator* self, bool value)
+NiBoolInterpolator* NiBoolInterpolator_ctor_bool(NiBoolInterpolator* self, bool bPoseValue)
 {
     NiKeyBasedInterpolator_ctor(self);
 
     self->vtable = NiBoolInterpolator_vftable;
-    self->value = value;
+    self->value = bPoseValue;
     self->m_spBoolData_m_pObject = NULL;
     self->m_uiLastIdx = 0;
 
@@ -514,7 +514,7 @@ public:
     NiBoolData* data;
 };
 
-bool NiBoolInterpolator::GetChannelPosed(uint16_t channel) const
+bool NiBoolInterpolator::GetChannelPosed(uint16_t usChannel) const
 {
     if (data != NULL)
         return false;

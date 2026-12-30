@@ -36,11 +36,11 @@ void BSFurnitureMarkerUtils_InitSDM()
 namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString {
 extern uint64_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
 
-uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const uint64_t* key)
+uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const uint64_t* arString)
 {
     uint32_t i;
     for (i = 0; i < 5; ++i)
-        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[i] == *key)
+        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[i] == *arString)
             break;
     uint32_t result = 0;
     if (i < 5)
@@ -189,32 +189,32 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
 
     BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(&self->MarkersA_pBuffer, count);
 
-    Object_141cc6980 item;
-    item.unk1c = -1;
-    item.unk00 = NiPoint3_ZERO;
-    item.unk04 = NiPoint3_ZERO_y;
-    item.unk08 = NiPoint3_ZERO_z;
-    item.unk10 = 0;
-    item.unk18 = 0.0f;
+    Object_141cc6980 loadedMarker;
+    loadedMarker.unk1c = -1;
+    loadedMarker.unk00 = NiPoint3_ZERO;
+    loadedMarker.unk04 = NiPoint3_ZERO_y;
+    loadedMarker.unk08 = NiPoint3_ZERO_z;
+    loadedMarker.unk10 = 0;
+    loadedMarker.unk18 = 0.0f;
 
     uint32_t index = 0;
     while (index < count) {
-        NiPoint3_LoadBinary(&item, &stream);
+        NiPoint3_LoadBinary(&loadedMarker, &stream);
 
         reader = stream.m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&item.unk18, 4);
+        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&loadedMarker.unk18, 4);
 
         uint32_t skipped = 0;
         reader = stream.m_pkIstr;
         reader->m_uiAbsoluteCurrentPos += reader->DoRead(&skipped, 4);
 
         Object_141cc6980* dest = &self->MarkersA_pBuffer[index];
-        dest->unk00 = item.unk00;
-        dest->unk04 = item.unk04;
-        dest->unk08 = item.unk08;
-        dest->unk18 = item.unk18;
-        dest->unk10 = item.unk10;
-        dest->unk1c = item.unk1c;
+        dest->unk00 = loadedMarker.unk00;
+        dest->unk04 = loadedMarker.unk04;
+        dest->unk08 = loadedMarker.unk08;
+        dest->unk18 = loadedMarker.unk18;
+        dest->unk10 = loadedMarker.unk10;
+        dest->unk1c = loadedMarker.unk1c;
 
         ++index;
     }
@@ -326,16 +326,16 @@ public:
     void BSFurnitureMarkerNode_SaveBinary(NiStream& stream);
 };
 
-void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& stream)
+void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& aStream)
 {
-    SaveBinary(stream);
-    uint32_t count = markerCount;
-    WriteBytes(&stream, &count, 4);
-    for (uint32_t i = 0; i < count; i++) {
+    SaveBinary(aStream);
+    uint32_t uimarks = markerCount;
+    WriteBytes(&aStream, &uimarks, 4);
+    for (uint32_t i = 0; i < uimarks; i++) {
         Marker_141cc6b10* marker = &markers[i];
-        NiPoint3_SaveBinary(marker, &stream);
-        WriteBytes(&stream, &marker->value18, 4);
-        WriteValue(&stream, 0);
+        NiPoint3_SaveBinary(marker, &aStream);
+        WriteBytes(&aStream, &marker->value18, 4);
+        WriteValue(&aStream, 0);
     }
 }
 }   // namespace ns_BSFurnitureMarkerNode_SaveBinary
@@ -395,12 +395,12 @@ inline BSFurnitureMarkerNode* DynamicCast(BSFurnitureMarkerNode* owner)
     return HasEntry(owner) ? owner : 0;
 }
 
-BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* object)
+BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* apObject)
 {
     BSFurnitureMarkerNode* result = 0;
 
-    if (object)
-        result = DynamicCast(NiObjectNET_GetExtraData(object, &BSFurnitureMarkerNode_TagS));
+    if (apObject)
+        result = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSFurnitureMarkerNode_TagS));
 
     return result;
 }
@@ -413,12 +413,12 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunc
 
 struct Arr { BSTArrayHeapAllocator allocator; BSTArrayBase base; };
 
-void AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator(Arr* self, uint32_t count) {
-    uint32_t need = self->base.size + count;
-    uint32_t cap = self->allocator.capacity;
+void AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator(Arr* arArray, uint32_t auiNumToAdd) {
+    uint32_t need = arArray->base.size + auiNumToAdd;
+    uint32_t cap = arArray->allocator.capacity;
     if (need <= cap) return;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
-    BSTArrayBase_SetAllocSize(&self->base, functor, cap, need, 0x20);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arArray->allocator);
+    BSTArrayBase_SetAllocSize(&arArray->base, functor, cap, need, 0x20);
 }
 }   // namespace ns_AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator
 
@@ -550,13 +550,13 @@ struct BSFurnitureMarkerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSFurnitureMarkerArray::Add(const BSFurnitureMarker& item)
+uint32_t BSFurnitureMarkerArray::Add(const BSFurnitureMarker& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSFurnitureMarker));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSFurnitureMarker*>(data)[index]) BSFurnitureMarker(item);
+        new (&static_cast<BSFurnitureMarker*>(data)[index]) BSFurnitureMarker(aValue);
     }
     return index;
 }
@@ -651,11 +651,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 32);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize
 

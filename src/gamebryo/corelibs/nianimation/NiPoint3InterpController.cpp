@@ -166,8 +166,8 @@ public:
 
 // Creates an object at this source's position.
 NiInterpolator* NiPoint3InterpController::NiPoint3InterpController_CreatePoseInterpolator() const {
-    NiPoint3 position = GetPosition();
-    return NewPositionedObject(position);
+    NiPoint3 kValue = GetPosition();
+    return NewPositionedObject(kValue);
 }
 }   // namespace ns_NiPoint3InterpController_CreatePoseInterpolator
 
@@ -362,11 +362,11 @@ struct NiBlendInterpolator
 
 NiBlendInterpolator* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
 
-NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(const NiPoint3InterpController* self, void* unused, bool flag, void* unused2, float value, uint8_t other)
+NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(const NiPoint3InterpController* self, void* usIndex, bool bManagerControlled, void* bAccumulateAnimations, float fWeightThreshold, uint8_t ucArraySize)
 {
     void* memory = new NiBlendInterpolator;
     if (memory)
-        return NiBlendPoint3Interpolator_ctor(memory, flag, value, other);
+        return NiBlendPoint3Interpolator_ctor(memory, bManagerControlled, fWeightThreshold, ucArraySize);
     return 0;
 }
 }   // namespace ns_NiPoint3InterpController_CreateBlendInterpolator

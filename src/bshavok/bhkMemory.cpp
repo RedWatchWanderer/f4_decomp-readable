@@ -313,12 +313,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_Allocate(void*, uint64_t, uint32_t, bool);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void bhkMemoryAllocator_blockAlloc(void*, int32_t value2)
+void bhkMemoryAllocator_blockAlloc(void*, int32_t ainBytes)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Allocate(MemoryManager_Instance_cbuffer, value2, 16, true);
+    MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ainBytes, 16, true);
 }
 }   // namespace ns_bhkMemoryAllocator_blockAlloc
 
@@ -336,19 +336,19 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned int MemoryManager_Size(void*, unsigned __int64);
 
-unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* apArg1)
+unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* aiReqNumInOut)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(apArg1->u0, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(aiReqNumInOut->u0, 0x10, true);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned int size = MemoryManager_Size(&MemoryManager_Instance_cbuffer, r1);
-	apArg1->u0 = (unsigned int)size;
+	aiReqNumInOut->u0 = (unsigned int)size;
 	return r1;
 }
 }   // namespace ns_bhkMemoryAllocator_bufAlloc
@@ -361,21 +361,21 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alig
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, void** out, int count, int32_t size)
+extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, void** apPtrsOut, int aiNumPtrs, int32_t aiBlockSize)
 {
-    if (count == 0) {
+    if (aiNumPtrs == 0) {
         return;
     }
-    uint32_t n = count;
-    int64_t sz = size;
+    uint32_t n = aiNumPtrs;
+    int64_t sz = aiBlockSize;
     do {
         --n;
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<uint64_t>(sz), 0x10U, true);
-        *out = p;
-        ++out;
+        *apPtrsOut = p;
+        ++apPtrsOut;
     } while (n != 0);
 }
 }   // namespace ns_bhkMemoryAllocator_blockAllocBatch
@@ -390,12 +390,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void bhkMemoryAllocator_blockFree(void*, void* block)
+void bhkMemoryAllocator_blockFree(void*, void* apPtr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
 }
 }   // namespace ns_bhkMemoryAllocator_blockFree
 
@@ -417,11 +417,11 @@ struct bhkMemoryAllocator
 	void* bhkMemoryAllocator_getAllocatedSize(size_t a_size);
 };
 
-void* bhkMemoryAllocator::bhkMemoryAllocator_getAllocatedSize(size_t a_size)
+void* bhkMemoryAllocator::bhkMemoryAllocator_getAllocatedSize(size_t apPtr)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer.MemoryManager_Size(a_size);
+	return MemoryManager_Instance_cbuffer.MemoryManager_Size(apPtr);
 }
 }   // namespace ns_bhkMemoryAllocator_getAllocatedSize
 
@@ -707,26 +707,26 @@ struct bhkMemorySystem {
     char ff0[1];
 };
 
-void bhkMemorySystem::threadInit(hkMemoryRouter& obj, void* unused, Opts o)
+void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, Opts aFlags)
 {
     uint32_t flags;
-    void* a = obj.m_userData;
+    void* a = arRouter.m_userData;
     void* x = f10;
     if (a) {
         hkThreadMemory_setMemory(a, x, 8);
         x = a;
     }
-    flags = o.v;
+    flags = aFlags.v;
     if (flags & 1) {
-        obj.m_heap = x;
-        obj.m_debug = x;
-        obj.m_temp = 0;
-        obj.m_solver = 0;
+        arRouter.m_heap = x;
+        arRouter.m_debug = x;
+        arRouter.m_temp = 0;
+        arRouter.m_solver = 0;
     }
     if (flags & 2) {
-        hkLifoAllocator_init(&obj, &tempAlloc, &tempAlloc, x);
-        obj.m_temp = &tempAlloc;
-        obj.m_solver = ff0;
+        hkLifoAllocator_init(&arRouter, &tempAlloc, &tempAlloc, x);
+        arRouter.m_temp = &tempAlloc;
+        arRouter.m_solver = ff0;
     }
 }
 }   // namespace ns_bhkMemorySystem_threadInit
@@ -914,9 +914,9 @@ struct Target {
 
 // src: RTTI (slot 12 of bhkMemorySystem's vtable); the function's name is not known. Forwards the call to the
 // thirteenth virtual function of the context's object at +0x70, when there is one.
-void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* context)
+void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* arRouter)
 {
-    Target* target = *reinterpret_cast<Target* const*>(context + 0x70);
+    Target* target = *reinterpret_cast<Target* const*>(arRouter + 0x70);
     if (target) {
         target->Run();
     }
@@ -1040,12 +1040,12 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Allocate(void*, uint64_t, uint32_t);
 
-void bhkLifoAllocator_blockAlloc(void*, int32_t value2)
+void bhkLifoAllocator_blockAlloc(void*, int32_t ainBytes)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), value2, 16);
+    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), ainBytes, 16);
 }
 }   // namespace ns_bhkLifoAllocator_blockAlloc
 
@@ -1067,13 +1067,13 @@ extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 // src: RTTI and modding community, BlockFree.
-void bhkLifoAllocator::blockFree(void* block, int32_t)
+void bhkLifoAllocator::blockFree(void* p, int32_t)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, p);
 }
 }   // namespace ns_bhkLifoAllocator_blockFree
 
@@ -1084,7 +1084,7 @@ extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
-extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* arg)
+extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* apPtr)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1093,7 +1093,7 @@ extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* arg)
     void** vtable = *reinterpret_cast<void***>(heap);
     typedef void (*Func)(void*, void*);
     Func func = reinterpret_cast<Func>(vtable[1]);
-    func(heap, arg);
+    func(heap, apPtr);
 }
 }   // namespace ns_bhkLifoAllocator_getAllocatedSize
 
@@ -1176,9 +1176,9 @@ struct hkMemoryRouter {
     void setUserData(void* value);
 };
 
-void hkMemoryRouter::setUserData(void* value)
+void hkMemoryRouter::setUserData(void* p)
 {
-    m_userData = value;
+    m_userData = p;
 }
 }   // namespace ns_hkMemoryRouter_setUserData
 

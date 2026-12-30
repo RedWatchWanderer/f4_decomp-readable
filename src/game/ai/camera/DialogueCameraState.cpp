@@ -51,9 +51,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool DialogueCameraState_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool DialogueCameraState_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -68,10 +68,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialogueCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DialogueCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -510,7 +510,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QBack_BackStr();
 void atexit_UserEvents_QForward_ForwardStr();
 
-bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEvent* apArg2)
+bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEvent* apEvent)
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
@@ -518,7 +518,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 != UserEvents_QForward_ForwardStr)
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
@@ -527,31 +527,31 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
-        Object2* result6 = apArg2->QUserEvent();
+        Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QBack_BackStr)
         {
             Object3* result7 = UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
-            Object2* result8 = apArg2->QUserEvent();
+            Object2* result8 = apEvent->QUserEvent();
             Object7* value20 = (Object7*)result7;
             if (result8->m0 != result7->m0)
             {
                 Object4* result9 = UserEvents_QStrafeRight(result7->m0);
-                Object2* result10 = apArg2->QUserEvent();
+                Object2* result10 = apEvent->QUserEvent();
                 Object7* value19 = (Object7*)result9;
                 if (result10->m0 != result9->m0)
                 {
                     Object5* result11 = UserEvents_QMove(result9->m0);
-                    Object2* result12 = apArg2->QUserEvent();
+                    Object2* result12 = apEvent->QUserEvent();
                     Object7* value18 = (Object7*)result11;
                     if (result12->m0 != result11->m0)
                     {
                         Object6* result13 = UserEvents_QLook(result11->m0);
-                        Object2* result14 = apArg2->QUserEvent();
+                        Object2* result14 = apEvent->QUserEvent();
                         Object7* value17 = (Object7*)result13;
                         if (result14->m0 != result13->m0)
                         {
                             Object7* result15 = UserEvents_QTogglePOV(result13->m0);
-                            Object2* result16 = apArg2->QUserEvent();
+                            Object2* result16 = apEvent->QUserEvent();
                             if (result16->m0 != result15->m0)
                             {
                                 return false;
@@ -587,12 +587,12 @@ struct DialogueCameraState {
     void UpdatePlayerInput();
 };
 
-void DialogueCameraState::HandleEvent(const MouseMoveEvent* input)
+void DialogueCameraState::HandleEvent(const MouseMoveEvent* apEvent)
 {
-    if (input && acceptInput) {
+    if (apEvent && acceptInput) {
         const float threshold = fDialogueCameraMouseMoveExit_uValue_str;
-        if (static_cast<float>(abs(input->iMouseInputX)) > threshold ||
-            static_cast<float>(abs(input->iMouseInputY)) > threshold) {
+        if (static_cast<float>(abs(apEvent->iMouseInputX)) > threshold ||
+            static_cast<float>(abs(apEvent->iMouseInputY)) > threshold) {
             PlayerCharacter_StopDialogueCamera(pPlayer_2, true, false);
         } else {
             UpdatePlayerInput();
@@ -629,11 +629,11 @@ struct DialogueCameraState {
 };
 
 // src: reasoned name. Stores the three floats at +0x1f4.
-void DialogueCameraState::SetCameraRotation(float x, float y, float z)
+void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot)
 {
-    CamRotation_x = x;
-    CamRotation_y = y;
-    CamRotation_z = z;
+    CamRotation_x = afXRot;
+    CamRotation_y = afYRot;
+    CamRotation_z = afZRot;
 }
 }   // namespace ns_DialogueCameraState_SetCameraRotation
 
@@ -707,10 +707,10 @@ struct DialogueCameraState {
 extern bool bDialgoueCameraPlayShootCameras_uValue_str;  // whether the flag may change
 
 // src: reasoned name. Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
-void DialogueCameraState::SetPlayOpening(bool flag)
+void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 {
     if (bDialgoueCameraPlayShootCameras_uValue_str) {
-        bPlayOpening = flag;
+        bPlayOpening = abPlayOpening;
     }
 }
 }   // namespace ns_DialogueCameraState_SetPlayOpening
@@ -1124,7 +1124,7 @@ struct Target
 };
 
 
-void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t key) throw()
+void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t aiFormID) throw()
 {
     Manager* manager = pPlayer_2;
     ParentedRecord* record;
@@ -1134,8 +1134,8 @@ void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t key) thro
         record = manager->fallback;
     if (record) {
         uint32_t id = (uint32_t)-1;
-        if (key)
-            id = TESQuest_GetFormIDAliasID(record->table, key);
+        if (aiFormID)
+            id = TESQuest_GetFormIDAliasID(record->table, aiFormID);
         if (id == (uint32_t)-1)
             BGSScene_SetLastSpeakerID(record, **(uint32_t**)ParentedRecord_GetRootBlock(record));
         else
@@ -1170,19 +1170,19 @@ struct BGSSaveGameBuffer {
 };
 
 // DialogueCameraState::SaveGame  // src: PDB 1.10.155
-void __fastcall DialogueCameraState_SaveGame(DialogueCameraState* pDialogueCameraState, BGSSaveGameBuffer *pBuffer)
+void __fastcall DialogueCameraState_SaveGame(DialogueCameraState* pDialogueCameraState, BGSSaveGameBuffer *apSaveGameBuffer)
 {
-    ThirdPersonState_SaveGame((ThirdPersonState *)pDialogueCameraState, pBuffer);
+    ThirdPersonState_SaveGame((ThirdPersonState *)pDialogueCameraState, apSaveGameBuffer);
 
     unsigned int iInputLayerID = iInputLayerID_2;
-    unsigned int newPosition = pBuffer->iBufferPosition + 4;
+    unsigned int newPosition = apSaveGameBuffer->iBufferPosition + 4;
 
-    if (newPosition > pBuffer->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(pBuffer, newPosition);
+    if (newPosition > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
     }
 
-    ((unsigned int *)((char *)pBuffer->pBuffer + pBuffer->iBufferPosition))[0] = iInputLayerID;
-    pBuffer->iBufferPosition = newPosition;
+    ((unsigned int *)((char *)apSaveGameBuffer->pBuffer + apSaveGameBuffer->iBufferPosition))[0] = iInputLayerID;
+    apSaveGameBuffer->iBufferPosition = newPosition;
 }
 }   // namespace ns_DialogueCameraState_SaveGame
 
@@ -1196,14 +1196,14 @@ struct Cls {
     void* vtable;
 };
 
-extern "C" void DialogueCameraState_LoadGame(Cls* self, Cls* arg)
+extern "C" void DialogueCameraState_LoadGame(Cls* self, Cls* apLoadGameBuffer)
 {
     ThirdPersonState_LoadGame(self);
-    void** vtbl = *reinterpret_cast<void***>(arg);
+    void** vtbl = *reinterpret_cast<void***>(apLoadGameBuffer);
     typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(arg);
+    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(apLoadGameBuffer);
     if (result >= 0x26) {
-        BGSLoadGameBuffer_LoadDataEndian(arg, &iInputLayerID_2, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iInputLayerID_2, 4, 4);
     }
 }
 }   // namespace ns_DialogueCameraState_LoadGame
@@ -1821,14 +1821,14 @@ struct DialogueCameraState {
 void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
 
 // src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
-void DialogueCameraState::ClearCurrentCamera(bool full)
+void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath)
 {
     if (pCamera) {
         BGSCameraShot_FreeCamera(pCamera);
     }
     pCamera = 0;
     targetData = 0;
-    if (full) {
+    if (abAlsoClearPath) {
         pCameraPath = 0;
         pCameraList = 0;
     }
@@ -2122,9 +2122,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool DialogueCameraState_lambda_254be112_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool DialogueCameraState_lambda_254be112_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -2142,9 +2142,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool DialogueCameraState_lambda_1daed4a8_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool DialogueCameraState_lambda_1daed4a8_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -2157,9 +2157,9 @@ namespace ns_DialogueCameraState_lambda_18948491_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool DialogueCameraState_lambda_18948491_operator_call(void*, void* entry)
+bool DialogueCameraState_lambda_18948491_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialogueCameraState_lambda_18948491_operator_call
@@ -2171,9 +2171,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool DialogueCameraState_lambda_18948491_helper_func_cdecl(void* const& item)
+bool DialogueCameraState_lambda_18948491_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DialogueCameraState_lambda_18948491_helper_func_cdecl
@@ -2185,10 +2185,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DialogueCameraState_lambda_6ba8fdd5_operator_call(void* context, ManagedObject* const& object)
+bool DialogueCameraState_lambda_6ba8fdd5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2231,9 +2231,9 @@ inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
     }
 }
 
-bool DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl(StatefulObject** a_object)
+bool DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl(StatefulObject** aHandle)
 {
-    QueueIfPending(*a_object, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    QueueIfPending(*aHandle, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
 }   // namespace ns_DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl
@@ -2251,10 +2251,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int DialogueCameraState_lambda_aa89d414_operator_call(TypeMatcher* matcher, Form** slot)
+int DialogueCameraState_lambda_aa89d414_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_DialogueCameraState_lambda_aa89d414_operator_call
@@ -2287,10 +2287,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int DialogueCameraState_lambda_85c25bac_operator_call(TypeMatcher* matcher, Form** slot)
+int DialogueCameraState_lambda_85c25bac_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_DialogueCameraState_lambda_85c25bac_operator_call
@@ -2351,9 +2351,9 @@ struct Ref
     Target* ptr;
 };
 
-Ref* Ref::BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Ref* source)
+Ref* Ref::BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Ref* aPtr)
 {
-    Target* newObj = source->ptr;
+    Target* newObj = aPtr->ptr;
     Target* old = ptr;
     if (old != newObj)
     {

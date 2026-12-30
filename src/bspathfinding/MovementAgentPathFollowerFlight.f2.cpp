@@ -228,9 +228,9 @@ void MovementAgentPathFollowerFlight::SetNewPath(const BSTSmartPointer<BSPathing
 
     if (!spRequest->spSpace)
     {
-        BSTSmartPointer<BSPathingSpace> spSpace;
-        pController->GetPathingSpace(spSpace);
-        spRequest->spSpace = spSpace;
+        BSTSmartPointer<BSPathingSpace> spmovementParameters;
+        pController->GetPathingSpace(spmovementParameters);
+        spRequest->spSpace = spmovementParameters;
     }
 
     fSolutionDistanceTraveled = 0.0f;
@@ -468,11 +468,11 @@ uint32_t MovementAgentPathFollowerFlight::FindLastCloserNode() const
 {
     uint32_t result = currentNode;
     if (path && path->nodes.size > 0 && curve.samples.size > 0) {
-        NiPoint3 sample;
-        BSBezierCurve_GetPositionAtDistance(&curve, parameter, sample);
-        const float startDistance = path->nodes[result].position.HorizontalDistance(sample);
+        NiPoint3 curvePos;
+        BSBezierCurve_GetPositionAtDistance(&curve, parameter, curvePos);
+        const float startDistance = path->nodes[result].position.HorizontalDistance(curvePos);
         for (uint32_t i = currentNode + 1; i <= endNode && i < path->nodes.size; ++i) {
-            if (path->nodes[i].position.HorizontalDistance(sample) < startDistance)
+            if (path->nodes[i].position.HorizontalDistance(curvePos) < startDistance)
                 result = i;
         }
     }

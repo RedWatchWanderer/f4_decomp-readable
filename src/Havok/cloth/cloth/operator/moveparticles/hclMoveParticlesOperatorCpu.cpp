@@ -102,10 +102,10 @@ struct hclMoveParticlesOperator {
 void hclBufferUsageTracker_flagVertexRead(ClothBufferUsage* usage, uint32_t bufferIndex,
                    int particleIndex, int category);
 
-void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* usage)
+void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* tracker)
 {
     for (int i = 0; i < mappingCount; ++i) {
-        hclBufferUsageTracker_flagVertexRead(usage, bufferIndex, mappings[i].particleIndex, 0);
+        hclBufferUsageTracker_flagVertexRead(tracker, bufferIndex, mappings[i].particleIndex, 0);
     }
 }
 }   // namespace ns_hclMoveParticlesOperator_getBufferUsage

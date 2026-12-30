@@ -68,10 +68,10 @@ public:
     virtual ~BSInterpValueModifier();
 };
 
-BSInterpValueModifier::BSInterpValueModifier(InterpOptions options)
+BSInterpValueModifier::BSInterpValueModifier(InterpOptions flag)
 {
     flags |= 2;
-    if (options.interpolate)
+    if (flag.interpolate)
         interpMode = 0x70;
 }
 }   // namespace ns_BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag
@@ -225,17 +225,17 @@ extern void* hkbModifier_vftable[];
 extern void* BSInterpValueModifier_vftable[];
 void hkbNode_ctor();
 
-BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThis, Arg1* apArg1)
+BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)mod->u50;
 	apThis->pVtable = BSInterpValueModifier_vftable;
-	apThis->m_source = apArg1->u58;
-	apThis->m_target = apArg1->u5c;
-	apThis->m_result = apArg1->u60;
-	apThis->m_gain = apArg1->u64;
-	unsigned int u682 = apArg1->u68;
+	apThis->m_source = mod->u58;
+	apThis->m_target = mod->u5c;
+	apThis->m_result = mod->u60;
+	apThis->m_gain = mod->u64;
+	unsigned int u682 = mod->u68;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_timeStep = u682;
 	return apThis;

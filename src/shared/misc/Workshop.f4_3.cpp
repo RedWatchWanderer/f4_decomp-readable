@@ -116,21 +116,21 @@ extern BSPointerHandle<TESObjectREFR> Workshop_hSharedWorkshopContainer;   // th
 // src: PC_PDB_2019 0x1401f5900
 void Workshop::RefillSharedWorkshopContainer()
 {
-    NiPointer<TESObjectREFR> spShared;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hSharedWorkshopContainer, spShared);
-    if (spShared)
+    NiPointer<TESObjectREFR> spsharedContainer;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hSharedWorkshopContainer, spsharedContainer);
+    if (spsharedContainer)
     {
-        spShared->RemoveAllItems(0, IRR_NONE);
-        BSScrapArray<NiPointer<TESObjectREFR> > kContainers;
-        CollectLinkedWorkshopContainers(kContainers, false);
-        if (kContainers.size)
+        spsharedContainer->RemoveAllItems(0, IRR_NONE);
+        BSScrapArray<NiPointer<TESObjectREFR> > sharedcontA;
+        CollectLinkedWorkshopContainers(sharedcontA, false);
+        if (sharedcontA.size)
         {
-            BSScrapArray<NiPointer<TESObjectREFR> >::iterator it = kContainers.begin();
+            BSScrapArray<NiPointer<TESObjectREFR> >::iterator it = sharedcontA.begin();
             BSScrapArray<NiPointer<TESObjectREFR> >::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
-            for (BSScrapArray<NiPointer<TESObjectREFR> >::iterator itEnd = kContainers.end(); rit != itEnd; ++rit)
+            for (BSScrapArray<NiPointer<TESObjectREFR> >::iterator itEnd = sharedcontA.end(); rit != itEnd; ++rit)
             {
                 if (*rit)
-                    (*rit)->CopyInventoryList(spShared, false, true);
+                    (*rit)->CopyInventoryList(spsharedContainer, false, true);
             }
         }
     }
@@ -1308,8 +1308,8 @@ bool AdjacencyTable::BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnectio
 PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSScrapArray<TESObjectREFR*>* apNodesAdjToAPostSplit)
 {
     PowerGrid* pNewGrid = 0;
-    BSScrapArray<TESObjectREFR*> kLocalNodes;
-    BSScrapArray<TESObjectREFR*>& rNodes = apNodesAdjToAPostSplit ? *apNodesAdjToAPostSplit : kLocalNodes;
+    BSScrapArray<TESObjectREFR*> checkedNodesFrom0;
+    BSScrapArray<TESObjectREFR*>& rNodes = apNodesAdjToAPostSplit ? *apNodesAdjToAPostSplit : checkedNodesFrom0;
 
     bool bSplit;
     if (!apNodesAdjToAPostSplit)
@@ -1322,41 +1322,41 @@ PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSSc
 
     if (bSplit)
     {
-        unsigned int uiWireID = 0;
-        FindWire kFind = { uiWireID, apNode1 };
+        unsigned int uiConnection = 0;
+        FindWire kFind = { uiConnection, apNode1 };
         pNode0->kConnections.ForEach(kFind);
 
         pNewGrid = new PowerGrid;
 
-        AdjacencyTable::iterator kIter;
-        kIter = kNodes.begin();
-        while (kIter != kNodes.end())
+        AdjacencyTable::iterator it;
+        it = kNodes.begin();
+        while (it != kNodes.end())
         {
-            unsigned int uiNodeID = 0;
-            GridNode* pNode = 0;
-            if (kIter.pEntry)
+            unsigned int uinodeID = 0;
+            GridNode* padjacencySet = 0;
+            if (it.pEntry)
             {
-                uiNodeID = kIter.pEntry->kKey;
-                pNode = kIter.pEntry->kValue;
+                uinodeID = it.pEntry->kKey;
+                padjacencySet = it.pEntry->kValue;
             }
-            TESForm* pForm = TESForm::GetFormByNumericID(uiNodeID);
+            TESForm* pForm = TESForm::GetFormByNumericID(uinodeID);
             if (pForm && rNodes.Find(static_cast<TESObjectREFR*>(pForm)) == (uint32_t)-1)
             {
-                pNewGrid->kNodes.Insert(uiNodeID, pNode);
+                pNewGrid->kNodes.Insert(uinodeID, padjacencySet);
                 if (pForm == apNode1)
                 {
-                    GridConnection kConnection = { uiNodeID, uiWireID };
-                    pNode->kConnections.Remove(kConnection);
+                    GridConnection kConnection = { uinodeID, uiConnection };
+                    padjacencySet->kConnections.Remove(kConnection);
                 }
-                kIter = kNodes.RemoveAt(kIter);
+                it = kNodes.RemoveAt(it);
             }
             else
             {
-                ++kIter;
+                ++it;
             }
         }
 
-        GridConnection kConnection = { apNode1->GetFormID(), uiWireID };
+        GridConnection kConnection = { apNode1->GetFormID(), uiConnection };
         pNode0->kConnections.Remove(kConnection);
     }
 

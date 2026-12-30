@@ -19,10 +19,10 @@ namespace ns_HorseCameraState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HorseCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool HorseCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HorseCameraState_lambda_3917b636_operator_call
@@ -34,10 +34,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HorseCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HorseCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -134,8 +134,8 @@ public:
 
 // Initialises the horse camera state.
 // src: reasoned name
-HorseCameraState::HorseCameraState(TESCamera* aCamera, unsigned int a3)
-    : ThirdPersonState(aCamera, a3)
+HorseCameraState::HorseCameraState(TESCamera* arCamera, unsigned int auiID)
+    : ThirdPersonState(arCamera, auiID)
 {
     m_138 = BSUntypedPointerHandle_21_5_hNull;
     m_13c = 0;
@@ -550,12 +550,12 @@ void ThirdPersonState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuff
 // src: RTTI (slot 15 of HorseCameraState's vtable); the function's name is not known. Loads the base state, the byte
 // at +0x140, the horse's handle at +0x138 and the field at +0x13C, then hands the horse (when the handle resolves)
 // to the player camera.
-void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuffer* buffer)
+void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuffer* apLoadGameBuffer)
 {
-    ThirdPersonState_LoadGame(state, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->bAtMaxHorseAngle, 1, 1);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &state->hMount);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->fLastHorseHeading, 4, 4);
+    ThirdPersonState_LoadGame(state, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->bAtMaxHorseAngle, 1, 1);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &state->hMount);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fLastHorseHeading, 4, 4);
     HorseReferencePointer pointer;
     pointer.object = 0;
     bool found = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(state->hMount, pointer);
@@ -856,10 +856,10 @@ namespace ns_HorseCameraState_lambda_8109cdb9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool HorseCameraState_lambda_8109cdb9_operator_call(unsigned int* apValue, void** appObject)
+bool HorseCameraState_lambda_8109cdb9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HorseCameraState_lambda_8109cdb9_operator_call
@@ -869,10 +869,10 @@ namespace ns_HorseCameraState_lambda_00b64369_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HorseCameraState_lambda_00b64369_operator_call(unsigned int* apValue, void** appObject)
+bool HorseCameraState_lambda_00b64369_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HorseCameraState_lambda_00b64369_operator_call
@@ -883,9 +883,9 @@ namespace ns_HorseCameraState_lambda_a1ef0ed4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HorseCameraState_lambda_a1ef0ed4_operator_call(void*, void** handle)
+bool HorseCameraState_lambda_a1ef0ed4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HorseCameraState_lambda_a1ef0ed4_operator_call
@@ -913,10 +913,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HorseCameraState_lambda_8e34e2b4_operator_call(void* context, Entry** item)
+bool HorseCameraState_lambda_8e34e2b4_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -934,10 +934,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HorseCameraState_lambda_8e34e2b4_helper_func_cdecl(ManagedObject* const& object)
+bool HorseCameraState_lambda_8e34e2b4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

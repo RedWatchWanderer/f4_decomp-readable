@@ -240,46 +240,46 @@ void padUp(void* target, uint32_t count, uint32_t flags);
 void hkOArchive_dtor(hkOArchive* output);
 void hkRelocationInfo_dtor(RangeSet* ranges);
 
-void saveFileHeader(hkPlatformObjectWriter& owner, hkStreamWriter* target, Options* config, int numSections)
+void saveFileHeader(hkPlatformObjectWriter& writer, hkStreamWriter* stream, Options* options, int numSections)
 {
-    Descriptor descriptor;
-    hkString_memSet(&descriptor, -1, 0x40);
+    Descriptor header;
+    hkString_memSet(&header, -1, 0x40);
 
-    descriptor.magic00 = 0x57e0e057;
-    descriptor.magic04 = 0x10c0c010;
-    descriptor.bits28[0] = 0;
-    descriptor.zero38 = 0;
-    descriptor.value08 = config->m_userTag;
-    descriptor.count0c = 0xb;
-    hkString_memCpy(descriptor.data10, &config->m_layout, 4);
-    descriptor.arg14 = numSections;
-    descriptor.unk3c = 0x15;
-    uint16_t raw = static_cast<uint16_t>(config->m_truePredicates_m_size);
-    descriptor.unk3e = static_cast<uint16_t>((raw + raw + 15) & 0xfff0);
+    header.magic00 = 0x57e0e057;
+    header.magic04 = 0x10c0c010;
+    header.bits28[0] = 0;
+    header.zero38 = 0;
+    header.value08 = options->m_userTag;
+    header.count0c = 0xb;
+    hkString_memCpy(header.data10, &options->m_layout, 4);
+    header.arg14 = numSections;
+    header.unk3c = 0x15;
+    uint16_t raw = static_cast<uint16_t>(options->m_truePredicates_m_size);
+    header.unk3e = static_cast<uint16_t>((raw + raw + 15) & 0xfff0);
 
-    if (!config->m_contentsVersion)
-        hkPackfileWriter_getCurrentVersion(descriptor.bits28, 0x10);
+    if (!options->m_contentsVersion)
+        hkPackfileWriter_getCurrentVersion(header.bits28, 0x10);
     else
-        hkString_strNcpy(descriptor.bits28, config->m_contentsVersion, 0x10);
+        hkString_strNcpy(header.bits28, options->m_contentsVersion, 0x10);
 
-    RangeSet ranges = {
+    RangeSet fixups = {
         { { 0, 0, 0x80000000 }, { 0, 0, 0x80000000 }, { 0, 0, 0x80000000 }, { 0, 0, 0x80000000 } },
         0
     };
     uint32_t result;
 
-    owner.process(&result, target, &descriptor, &hkPackfileHeaderClass, &ranges);
+    writer.process(&result, stream, &header, &hkPackfileHeaderClass, &fixups);
 
-    if (config->m_truePredicates_m_size != 0)
+    if (options->m_truePredicates_m_size != 0)
     {
-        hkOArchive output;
-        hkOArchive_ctor_hkStreamWriter(&output, target, config->m_layout.m_rules_m_littleEndian != 1);
-        hkOArchive_writeArray16u(&output, config->m_truePredicates_m_data, config->m_truePredicates_m_size);
-        padUp(target, 0x10, 0);
-        hkOArchive_dtor(&output);
+        hkOArchive out;
+        hkOArchive_ctor_hkStreamWriter(&out, stream, options->m_layout.m_rules_m_littleEndian != 1);
+        hkOArchive_writeArray16u(&out, options->m_truePredicates_m_data, options->m_truePredicates_m_size);
+        padUp(stream, 0x10, 0);
+        hkOArchive_dtor(&out);
     }
 
-    hkRelocationInfo_dtor(&ranges);
+    hkRelocationInfo_dtor(&fixups);
 }
 }   // namespace ns_saveFileHeader
 
@@ -531,9 +531,9 @@ struct Object
 };
 
 
-Object* hkInplaceArray_char_32_hkContainerHeapAllocator_ctor(Object* apArg1, int apArg2)
+Object* hkInplaceArray_char_32_hkContainerHeapAllocator_ctor(Object* apArg1, int size)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = size;
     apArg1->mc = 0x80000020;
     apArg1->m0 = &apArg1->m10;
     return apArg1;
@@ -551,10 +551,10 @@ struct Local
 };
 
 
-Local* hkRelocationInfo_Local_ctor(Local* apArg1, int apArg2, int apArg3)
+Local* hkRelocationInfo_Local_ctor(Local* apArg1, int f, int t)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m4 = apArg3;
+    apArg1->m0 = f;
+    apArg1->m4 = t;
     return apArg1;
 }
 }   // namespace ns_hkRelocationInfo_Local_ctor
@@ -843,13 +843,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkRelocationInfo_operator_delete(int64_t argument1)
+void hkRelocationInfo_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x48));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x48));
   }
   return;
 }
@@ -1110,10 +1110,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_hkRelocationInfo_Import_expandOne(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_hkRelocationInfo_Import_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }
@@ -1224,15 +1224,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkRelocationInfo_Global_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkRelocationInfo_Global_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x20);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x20);
     }
     else
     {
@@ -1261,15 +1261,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_WriteLocation_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_WriteLocation_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -2169,11 +2169,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2300,9 +2300,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1417e25e0
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 
@@ -2330,14 +2330,14 @@ public:
 
 // src: PC_PDB_2019 0x1417e2670
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_setSize
 
@@ -2362,14 +2362,14 @@ public:
 
 // src: PC_PDB_2019 0x1417e26d0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_setSize
 
@@ -2547,9 +2547,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1417e27d0
-    void setSize(int n)
+    void setSize(int size)
     {
-        this->_setSize(Allocator::get(this), n);
+        this->_setSize(Allocator::get(this), size);
     }
 
     hkArray()

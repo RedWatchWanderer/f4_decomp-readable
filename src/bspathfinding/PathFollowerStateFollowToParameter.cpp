@@ -104,7 +104,7 @@ struct PathFollowerStateUpdateData {
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(TargetData*);
 bool BSPathingSolution_ComputeLocationFromParameter(void* first, float value, void* data);
 
-void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(PathFollowerStateFollowPathToParameter* obj, const PathFollowerStateUpdateData& context, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, uint64_t arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
+void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(PathFollowerStateFollowPathToParameter* obj, const PathFollowerStateUpdateData& arDataC, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, uint64_t arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     void* old = obj->spAnimationAtEndParameter;
     int found = 0;
@@ -117,7 +117,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_flo
     obj->fNextNodeSpeed = afNextNodeSpeed;
     obj->pEndReachedFunctor = arCheckEndReachedFunctorC;
     obj->fNextNodeParameter = afNextNodeParameter;
-    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(context.spPath, afNextNodeParameter, obj->unk10);
+    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, obj->unk10);
     obj->bNextNodeSpeedNormalized = flags;
     obj->bPassedParameterIsGoal = found;
     obj->bActorVectorToPathContributing = 0;
@@ -157,7 +157,7 @@ extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* 
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
 // src: reasoned name (config constructor with refcounted source assign)
-void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2)
+void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, void* arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     PathIdleData* n = *aspAnimationAtEndParameterC;
     PathIdleData* o = spAnimationAtEndParameter;
@@ -167,12 +167,12 @@ void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateD
         spAnimationAtEndParameter = n;
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(o);
     }
-    pEndReachedFunctor = p;
-    fNextNodeSpeed = f;
-    fNextNodeParameter = f2;
-    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, f2, out) != 0);
+    pEndReachedFunctor = arCheckEndReachedFunctorC;
+    fNextNodeSpeed = afNextNodeSpeed;
+    fNextNodeParameter = afNextNodeParameter;
+    int r = (abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, out) != 0);
     bPassedParameterIsGoal = (unsigned char)r;
-    bNextNodeSpeedNormalized = b1;
+    bNextNodeSpeedNormalized = abNormalizedSpeed;
     bActorVectorToPathContributing = 0;
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer
@@ -383,9 +383,9 @@ struct Counted {
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(Counted* object);  // drops one reference
 
 // Assigns a reference-counted pointer to the member at +0x28: takes a reference on the new pointee and drops the old one.
-void PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad(char* object, Counted* const* source)
+void PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad(char* object, Counted* const* aspAnimationAtEndDataC)
 {
-    Counted* incoming = *source;
+    Counted* incoming = *aspAnimationAtEndDataC;
     Counted* old = *reinterpret_cast<Counted**>(object + 0x28);
     if (incoming != old) {
         if (incoming) {
@@ -497,42 +497,42 @@ static float projection(__m128 a, __m128 b) {
     return _mm_cvtss_f32(all);
 }
 static const float sampleDistance = 10.0f;
-bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(BSPathingSolution *path, const NiPoint3A &motion, float tolerance, float parameter,
-                   const NiPoint3A &origin, NiPoint3A &heading) {
-    path->BSPathingSolution_FindTangentOnPath(parameter, &heading);
-    float along = projection(motion, heading);
-    float squared = projection(heading, heading);
+bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(BSPathingSolution *arPathC, const NiPoint3A &arDeltaToPathC, float afActorRadiusC, float afCurrentParameterC,
+                   const NiPoint3A &arCurrentPointOnPathC, NiPoint3A &arRetDirection) {
+    arPathC->BSPathingSolution_FindTangentOnPath(afCurrentParameterC, &arRetDirection);
+    float along = projection(arDeltaToPathC, arRetDirection);
+    float squared = projection(arRetDirection, arRetDirection);
     bool found;
     if (squared > fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter &&
-        (along >= 0.0f || !(motion.x * motion.x + motion.y * motion.y > tolerance * tolerance)))
+        (along >= 0.0f || !(arDeltaToPathC.x * arDeltaToPathC.x + arDeltaToPathC.y * arDeltaToPathC.y > afActorRadiusC * afActorRadiusC)))
         found = true;
     else {
-        float sampledParameter = 0;
-        found = path->BSPathingSolution_FindPointOnPath(parameter, sampleDistance, true, &sampledParameter, &heading, 1.0f);
+        float fignore = 0;
+        found = arPathC->BSPathingSolution_FindPointOnPath(afCurrentParameterC, sampleDistance, true, &fignore, &arRetDirection, 1.0f);
         if (found) {
-            heading = _mm_sub_ps(heading, origin);
+            arRetDirection = _mm_sub_ps(arRetDirection, arCurrentPointOnPathC);
         } else {
-            found = path->BSPathingSolution_FindPointOnPath(parameter, sampleDistance, false, &sampledParameter, &heading,
+            found = arPathC->BSPathingSolution_FindPointOnPath(afCurrentParameterC, sampleDistance, false, &fignore, &arRetDirection,
                                         1.0f);
             if (found) {
-                heading = _mm_sub_ps(heading, origin);
-                heading = _mm_mul_ps(heading, _mm_set1_ps(-1.0f));
+                arRetDirection = _mm_sub_ps(arRetDirection, arCurrentPointOnPathC);
+                arRetDirection = _mm_mul_ps(arRetDirection, _mm_set1_ps(-1.0f));
             } else {
-                const PathPoint *end = path->BSPathingSolution_GetLastNode();
+                const PathPoint *end = arPathC->BSPathingSolution_GetLastNode();
                 if (end) {
-                    static_cast<NiPoint3 &>(heading) = end->position;
-                    heading = _mm_sub_ps(heading, origin);
-                    found = projection(heading, heading) >= fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter;
+                    static_cast<NiPoint3 &>(arRetDirection) = end->position;
+                    arRetDirection = _mm_sub_ps(arRetDirection, arCurrentPointOnPathC);
+                    found = projection(arRetDirection, arRetDirection) >= fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter;
                 }
             }
         }
     }
     if (found) {
-        __m128 sum = dot3(heading, heading);
+        __m128 sum = dot3(arRetDirection, arRetDirection);
         __m128 length = _mm_sqrt_ps(_mm_shuffle_ps(sum, sum, 0));
-        __m128 direction = _mm_div_ps(heading, length);
+        __m128 direction = _mm_div_ps(arRetDirection, length);
         direction = _mm_and_ps(direction, _mm_cmpneq_ps(length, _mm_setzero_ps()));
-        heading = _mm_and_ps(direction, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
+        arRetDirection = _mm_and_ps(direction, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
     }
     return found;
 }
@@ -553,10 +553,10 @@ namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDire
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool on the target with a copy of the object's flag at +0x38.
-void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(const char* object, void* target, void* argument)
+void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(const char* object, void* arData, void* arRetDirection)
 {
     bool flag = *reinterpret_cast<const bool*>(object + 0x38);
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(target, &flag, argument);
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &flag, arRetDirection);
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection
 

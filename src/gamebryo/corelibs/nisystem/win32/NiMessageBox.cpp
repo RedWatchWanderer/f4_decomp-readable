@@ -9,4 +9,4 @@
 
 // @f4 0x142971780
 // Reference: saved FNV message-box helper; actual IAT, argument order and MB_TOPMOST value verified against target.
-int NiMessageBox_DefaultMessageBox(const char* text,const char* title){MessageBoxA(0,text,title,MB_TOPMOST);return 0;}
+int NiMessageBox_DefaultMessageBox(const char* pcText,const char* pcCaption){MessageBoxA(0,pcText,pcCaption,MB_TOPMOST);return 0;}

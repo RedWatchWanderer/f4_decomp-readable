@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSBoneSwitchGenerator(Object* apArg1)
+void cleanupLoadedObjectBSBoneSwitchGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator
 
@@ -44,9 +44,9 @@ void BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(Result* result, int fla
 // Builds the result with no flags and returns its value.
 void* getVtableBSBoneSwitchGenerator()
 {
-    Result result;
-    BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSBoneSwitchGenerator
 

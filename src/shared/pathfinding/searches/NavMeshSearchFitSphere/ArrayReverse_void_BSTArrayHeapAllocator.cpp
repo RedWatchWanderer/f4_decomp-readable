@@ -11,11 +11,11 @@ void ArrayReverse(BSTArray<T, Allocator>& array, unsigned first, unsigned last);
 
 // src: PC_PDB_2019 0x1407862f0
 template <>
-void ArrayReverse(BSTArray<void*, BSTArrayHeapAllocator>& array, unsigned first, unsigned last)
+void ArrayReverse(BSTArray<void*, BSTArrayHeapAllocator>& arArray, unsigned auiStart, unsigned auiEnd)
 {
-    for (unsigned leftIndex = first, rightIndex = last; leftIndex < rightIndex; ++leftIndex, --rightIndex) {
-        void*& left = array[leftIndex];
-        void*& right = array[rightIndex];
+    for (unsigned leftIndex = auiStart, rightIndex = auiEnd; leftIndex < rightIndex; ++leftIndex, --rightIndex) {
+        void*& left = arArray[leftIndex];
+        void*& right = arArray[rightIndex];
         void* value = left;
         left = right;
         right = value;

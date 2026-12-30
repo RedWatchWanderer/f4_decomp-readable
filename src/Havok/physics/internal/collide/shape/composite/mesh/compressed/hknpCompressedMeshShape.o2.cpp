@@ -1079,16 +1079,16 @@ struct Tree {
     void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_collectNodes(hkUint64 root, hkArray<hkUint64>& out) const;
 };
 
-void Tree::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_collectNodes(hkUint64 root, hkArray<hkUint64>& out) const {
-    if (!root) {
+void Tree::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_collectNodes(hkUint64 node, hkArray<hkUint64>& indices) const {
+    if (!node) {
         return;
     }
-    out.pushBack(root);
-    if ((int)m_nodes[root].m_left != 0) {
-        hkUint64 cur = m_nodes[root].m_left;
+    indices.pushBack(node);
+    if ((int)m_nodes[node].m_left != 0) {
+        hkUint64 cur = m_nodes[node].m_left;
         while (cur) {
-            out.pushBack(cur);
-            cur = nextNode(root, cur);
+            indices.pushBack(cur);
+            cur = nextNode(node, cur);
         }
     }
 }
@@ -1317,7 +1317,7 @@ namespace hkcdDynamicTree
     template <>
     int Tree<DynamicStoragePtr>::countLeaves(Index node) const
     {
-        int numLeaves = 0;
+        int count = 0;
         if (node != 0)
         {
             if (!getNode(node).isLeaf())
@@ -1326,7 +1326,7 @@ namespace hkcdDynamicTree
             while (current)
             {
                 const Node& currentNode = getNode(current);
-                numLeaves += currentNode.isLeaf();
+                count += currentNode.isLeaf();
                 current = !currentNode.isLeaf() ? currentNode.m_children[0] : nextAfterLeaf(current, node);
             }
             }
@@ -1335,7 +1335,7 @@ namespace hkcdDynamicTree
                 return 1;
             }
         }
-        return numLeaves;
+        return count;
     }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_countLeaves
@@ -1491,23 +1491,23 @@ struct GetClosestPointsToMeshQueryUnscaled {
     hkSimdFloat32 hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared(const hkAabb& queryAabb, const hkAabb& localAabb);
 };
 
-hkSimdFloat32 GetClosestPointsToMeshQueryUnscaled::hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared(const hkAabb& queryAabb, const hkAabb& localAabb) {
-    hkAabb worldAabb;
-    hkAabbUtil::calcAabb(m_transform, localAabb, worldAabb);
+hkSimdFloat32 GetClosestPointsToMeshQueryUnscaled::hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared(const hkAabb& aabbA, const hkAabb& aabbB) {
+    hkAabb aabbBinA;
+    hkAabbUtil::calcAabb(m_transform, aabbB, aabbBinA);
     hkVector4f center;
-    center.setAdd(worldAabb.m_max, worldAabb.m_min);
+    center.setAdd(aabbBinA.m_max, aabbBinA.m_min);
     center.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
     hkVector4f halfExtents;
-    halfExtents.setSub(worldAabb.m_max, worldAabb.m_min);
+    halfExtents.setSub(aabbBinA.m_max, aabbBinA.m_min);
     halfExtents.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
     hkVector4f minV, maxV;
-    minV.setSub(queryAabb.m_min, halfExtents);
-    maxV.setAdd(queryAabb.m_max, halfExtents);
-    hkVector4f clamped;
-    clamped.setMax(minV, center);
-    clamped.setMin(maxV, clamped);
+    minV.setSub(aabbA.m_min, halfExtents);
+    maxV.setAdd(aabbA.m_max, halfExtents);
+    hkVector4f projection;
+    projection.setMax(minV, center);
+    projection.setMin(maxV, projection);
     hkVector4f diff;
-    diff.setSub(center, clamped);
+    diff.setSub(center, projection);
     return diff.lengthSquared<3>();
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared
@@ -2708,13 +2708,13 @@ inline void Codec3Axis4::unpack(const hkAabb& parent, const Codec3Axis4& leftNod
 
 // src: PC_PDB_2019 0x1415e4cb0
 template <>
-void Tree<DynamicStorage4>::fetchChildren(const NodeContext& parent, NodeContext* children, bool) const
+void Tree<DynamicStorage4>::fetchChildren(const NodeContext& context, NodeContext* children, bool) const
 {
-    children[0].m_index = parent.m_index + 1;
-    children[1].m_index = parent.m_node->getRightChildOffset() + parent.m_index;
+    children[0].m_index = context.m_index + 1;
+    children[1].m_index = context.m_node->getRightChildOffset() + context.m_index;
     children[0].m_node = &m_nodes[children[0].m_index];
     children[1].m_node = &m_nodes[children[1].m_index];
-    Codec3Axis4::unpack(parent.m_aabb, *children[0].m_node, *children[1].m_node, children[0].m_aabb, children[1].m_aabb);
+    Codec3Axis4::unpack(context.m_aabb, *children[0].m_node, *children[1].m_node, children[0].m_aabb, children[1].m_aabb);
 }
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_fetchChildren
@@ -2846,9 +2846,9 @@ struct hknpShapeKeyMask
     virtual bool isShapeKeyEnabled(uint32_t value) = 0;
 };
 
-bool hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey(BaseUnaryQuery* object, hknpShapeKeyMask* target, uint32_t value)
+bool hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey(BaseUnaryQuery* object, hknpShapeKeyMask* mask, uint32_t key)
 {
-    return target == NULL || target->isShapeKeyEnabled(value << object->unknown090);
+    return mask == NULL || mask->isShapeKeyEnabled(key << object->unknown090);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey
 
@@ -2903,9 +2903,9 @@ struct BaseBinaryQuery {
     bool filterPrimitiveKeyInA(hknpShapeKeyMask* checker, uint32_t value) const;
 };
 
-bool BaseBinaryQuery::filterPrimitiveKeyInA(hknpShapeKeyMask* checker, uint32_t value) const
+bool BaseBinaryQuery::filterPrimitiveKeyInA(hknpShapeKeyMask* mask, uint32_t key) const
 {
-    if (checker == 0 || checker->isShapeKeyEnabled(value << shift))
+    if (mask == 0 || mask->isShapeKeyEnabled(key << shift))
         return true;
     return false;
 }
@@ -3201,9 +3201,9 @@ struct hknpCompressedMeshShapeData
 };
 
 
-void* hknpCompressedMeshShapeInternals_getMesh(hknpCompressedMeshShape& apArg1)
+void* hknpCompressedMeshShapeInternals_getMesh(hknpCompressedMeshShape& shape)
 {
-    return &apArg1.m_data->m10;
+    return &shape.m_data->m10;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_getMesh
 
@@ -3225,9 +3225,9 @@ struct hknpCompressedMeshShapeData
 };
 
 
-void* hknpCompressedMeshShapeInternals_getMesh_2(const hknpCompressedMeshShape& apArg1)
+void* hknpCompressedMeshShapeInternals_getMesh_2(const hknpCompressedMeshShape& shape)
 {
-    return &apArg1.m_data->m10;
+    return &shape.m_data->m10;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_getMesh_2
 
@@ -3255,10 +3255,10 @@ struct Mesh {
     Quad* data;
 };
 
-uint32_t __cdecl LocalF4(const Mesh* self, uint32_t key) {
-    int secIdx = static_cast<int>(key >> 8);
-    int quadIdx = static_cast<int>((key >> 1) & 0x7f);
-    int triIdx = static_cast<int>(key & 1);
+uint32_t __cdecl LocalF4(const Mesh* self, uint32_t primitiveKey) {
+    int secIdx = static_cast<int>(primitiveKey >> 8);
+    int quadIdx = static_cast<int>((primitiveKey >> 1) & 0x7f);
+    int triIdx = static_cast<int>(primitiveKey & 1);
 
     uint32_t info = self->sections[secIdx].f50;
     const Quad& q = self->data[static_cast<int>(info >> 8) + quadIdx];
@@ -3469,11 +3469,11 @@ struct Context
     Object* entries;
 };
 
-uint16_t* hkcdStaticMeshTree_Decoder_getPrimitiveData(Context* context, uint16_t* out, int value)
+uint16_t* hkcdStaticMeshTree_Decoder_getPrimitiveData(Context* context, uint16_t* out, int localIndex)
 {
     int lower = 0;
     Meta* meta = context->meta;
-    Object* found = 0;
+    Object* data = 0;
     uint8_t count = meta->count;
     int upper = (int)count - 1;
     Object* entries = context->entries;
@@ -3483,21 +3483,21 @@ uint16_t* hkcdStaticMeshTree_Decoder_getPrimitiveData(Context* context, uint16_t
     {
         do
         {
-            int mid = (upper + lower) >> 1;
-            Object* entry = &entries[mid];
-            int diff = value - entries[mid].low;
-            if (diff >= 0)
+            int midPoint = (upper + lower) >> 1;
+            Object* entry = &entries[midPoint];
+            int delta = localIndex - entries[midPoint].low;
+            if (delta >= 0)
             {
-                if (diff < entry->span)
+                if (delta < entry->span)
                 {
-                    found = &entries[mid];
+                    data = &entries[midPoint];
                     goto tail;
                 }
-                lower = mid + 1;
+                lower = midPoint + 1;
             }
             else
             {
-                upper = mid;
+                upper = midPoint;
             }
             remaining = upper - lower + 1;
         } while (remaining > 4);
@@ -3505,12 +3505,12 @@ uint16_t* hkcdStaticMeshTree_Decoder_getPrimitiveData(Context* context, uint16_t
 
     {
         Object* entry = &entries[lower];
-        for (int index = 0; index < remaining; ++index)
+        for (int i = 0; i < remaining; ++i)
         {
-            int diff = value - entry->low;
-            if (0 <= diff && diff < entry->span)
+            int delta = localIndex - entry->low;
+            if (0 <= delta && delta < entry->span)
             {
-                found = entry;
+                data = entry;
                 break;
             }
             ++entry;
@@ -3518,7 +3518,7 @@ uint16_t* hkcdStaticMeshTree_Decoder_getPrimitiveData(Context* context, uint16_t
     }
 
 tail:
-    *out = found->id;
+    *out = data->id;
     return out;
 }
 }   // namespace ns_hkcdStaticMeshTree_Decoder_getPrimitiveData
@@ -3562,18 +3562,18 @@ struct Object {
     uint32_t slide;
 };
 
-void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(Object* obj, int index, uint32_t* out)
+void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(Object* obj, int localIndex, uint32_t* ids)
 {
-    const Primitive* record = &obj->records[index];
-    uint32_t slide = (uint32_t)obj->slide << 16;
-    uint32_t base = (uint32_t)obj->extra->base << 16;
+    const Primitive* primitive = &obj->records[localIndex];
+    uint32_t packedBase = (uint32_t)obj->slide << 16;
+    uint32_t sharedBase = (uint32_t)obj->extra->base << 16;
 
     for (int i = 0; i < 4; ++i) {
-        uint32_t c = record->bytes[i];
-        if ((int32_t)c >= obj->threshold)
-            out[i] = (uint32_t)obj->table[c] + base;
+        uint32_t index = primitive->bytes[i];
+        if ((int32_t)index >= obj->threshold)
+            ids[i] = (uint32_t)obj->table[index] + sharedBase;
         else
-            out[i] = c + slide;
+            ids[i] = index + packedBase;
     }
 }
 }   // namespace ns_hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds
@@ -3719,9 +3719,9 @@ struct Object {
 };
 
 // src: reasoned; writes whether hkMapBase_findKey_uint64's value for the widened index stays within the limit to *result. Name unknown.
-bool* hkPointerMap_int_int_hkContainerHeapAllocator_hasKey(Object* object, bool* result, int index)
+bool* hkPointerMap_int_int_hkContainerHeapAllocator_hasKey(Object* object, bool* result, int key)
 {
-    *result = hkMapBase_findKey_uint64(object, index) <= object->limit;
+    *result = hkMapBase_findKey_uint64(object, key) <= object->limit;
     return result;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_hasKey
@@ -4384,9 +4384,9 @@ struct MeshSection {
 };
 
 // Whether the primitive at the index is a triangle or a quad: the two types that follow INVALID.
-bool MeshSection::hkcdStaticMeshTree_Decoder_isPrimitiveTriangleOrQuad(int32_t index) const
+bool MeshSection::hkcdStaticMeshTree_Decoder_isPrimitiveTriangleOrQuad(int32_t localIndex) const
 {
-    return static_cast<uint32_t>(m_primitives[index].getType() - Primitive::TRIANGLE) <= 1;
+    return static_cast<uint32_t>(m_primitives[localIndex].getType() - Primitive::TRIANGLE) <= 1;
 }
 }   // namespace ns_hkcdStaticMeshTree_Decoder_isPrimitiveTriangleOrQuad
 
@@ -4461,11 +4461,11 @@ public:
     int IsSet(int aiIndex) const;
 };
 
-int BitSetOwner::IsSet(int aiIndex) const
+int BitSetOwner::IsSet(int primitiveKey) const
 {
     if (this->uiCount != 0)
     {
-        if (((this->pBits[aiIndex >> 5] >> (aiIndex & 0x1F)) & 1) != 0)
+        if (((this->pBits[primitiveKey >> 5] >> (primitiveKey & 0x1F)) & 1) != 0)
             return 1;
     }
 
@@ -4511,11 +4511,11 @@ public:
     int IsSet(unsigned int auiIndex) const;
 };
 
-int BitSetOwner::IsSet(unsigned int auiIndex) const
+int BitSetOwner::IsSet(unsigned int primitiveKey) const
 {
     if (this->uiCount != 0)
     {
-        int iBit = auiIndex >> 1;
+        int iBit = primitiveKey >> 1;
 
         if (((this->pBits[iBit >> 5] >> (iBit & 0x1F)) & 1) != 0)
             return 1;
@@ -4555,8 +4555,8 @@ namespace hknpCompressedMeshShapeInternals {
 }
 
 // src: PC_PDB_2019 0x1415e8e30
-unsigned hknpCompressedMeshShapeInternals::isTrianglePartOfQuad(const hknpCompressedMeshShape* shape, unsigned key) {
-    if (shape->m_quadIsFlat.m_numBits != 0 && shape->m_quadIsFlat.get(key >> 1))
+unsigned hknpCompressedMeshShapeInternals::isTrianglePartOfQuad(const hknpCompressedMeshShape* shape, unsigned primitiveKey) {
+    if (shape->m_quadIsFlat.m_numBits != 0 && shape->m_quadIsFlat.get(primitiveKey >> 1))
         return 1;
     return 0;
 }
@@ -4575,9 +4575,9 @@ public:
     uint32_t* bits;
 };
 
-int BuildGeometryProvider::isValid(int index) const
+int BuildGeometryProvider::isValid(int ti) const
 {
-    return (bits[index >> 5] >> (index & 31)) & 1;
+    return (bits[ti >> 5] >> (ti & 31)) & 1;
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_isValid
 
@@ -4656,7 +4656,7 @@ struct ShapeCastQueryBase
 };
 
 // src: PC_PDB_2019 0x1415e8ee0
-void ShapeCastQueryBase::leaveSubTree(const hkcdStaticMeshTreeBase::Section& from, const hknpCompressedMeshShapeTree& to) const
+void ShapeCastQueryBase::leaveSubTree(const hkcdStaticMeshTreeBase::Section& section, const hknpCompressedMeshShapeTree& mesh) const
 {
 }
 }
@@ -4710,11 +4710,11 @@ struct CodecParameters
     void load(const float* const source);
 };
 
-void CodecParameters::load(const float* const source)
+void CodecParameters::load(const float* const data)
 {
-    unknown000 = _mm_loadu_ps(source);
-    __m128 lo = _mm_castpd_ps(_mm_load_sd((const double*)(source + 3)));
-    __m128 hi = _mm_load_ss(source + 5);
+    unknown000 = _mm_loadu_ps(data);
+    __m128 lo = _mm_castpd_ps(_mm_load_sd((const double*)(data + 3)));
+    __m128 hi = _mm_load_ss(data + 5);
     unknown010 = _mm_movelh_ps(lo, hi);
     _mm_store_si128((__m128i*)&unknown010, _mm_srli_si128(_mm_slli_si128(_mm_castps_si128(unknown010), 4), 4));
 }
@@ -4732,13 +4732,13 @@ struct GrowableArray {
     uint32_t capacityBits;
 };
 
-void hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t count, uint32_t atFront)
+void hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t newCapacity;
-    if (atFront != 0) {
-        newCapacity = count + array->size;
+    if (shrinkExact != 0) {
+        newCapacity = numFreeElemsLeft + array->size;
     } else {
-        uint32_t needed = count - 1 + array->size;
+        uint32_t needed = numFreeElemsLeft - 1 + array->size;
         needed |= needed >> 16;
         needed |= needed >> 8;
         needed |= needed >> 4;
@@ -4821,16 +4821,16 @@ struct GrowableArray
     uint32_t capacityBits;
 };
 
-void hkArray_unsigned_int_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t extra, uint32_t exact)
+void hkArray_unsigned_int_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
-    if (exact != 0)
+    if (shrinkExact != 0)
     {
-        required = extra + array->size;
+        required = numFreeElemsLeft + array->size;
     }
     else
     {
-        uint32_t v = extra - 1 + array->size;
+        uint32_t v = numFreeElemsLeft - 1 + array->size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -4860,16 +4860,16 @@ struct GrowableArray
     uint32_t capacityBits;
 };
 
-void hkArray_optimizeCapacity_hkcdStaticTree(GrowableArray* array, uint32_t extra, uint32_t exact)
+void hkArray_optimizeCapacity_hkcdStaticTree(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
-    if (exact != 0)
+    if (shrinkExact != 0)
     {
-        required = extra + array->size;
+        required = numFreeElemsLeft + array->size;
     }
     else
     {
-        uint32_t v = extra - 1 + array->size;
+        uint32_t v = numFreeElemsLeft - 1 + array->size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -4953,16 +4953,16 @@ struct GrowableArray
     uint32_t capacityBits;
 };
 
-void hkArray_optimizeCapacity_Primitive(GrowableArray* array, uint32_t extra, uint32_t exact)
+void hkArray_optimizeCapacity_Primitive(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
-    if (exact != 0)
+    if (shrinkExact != 0)
     {
-        required = extra + array->size;
+        required = numFreeElemsLeft + array->size;
     }
     else
     {
-        uint32_t v = extra - 1 + array->size;
+        uint32_t v = numFreeElemsLeft - 1 + array->size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -4992,16 +4992,16 @@ struct HashTable
     uint32_t capacityBits;
 };
 
-void hkArray_optimizeCapacity_Connectivity(HashTable* table, uint32_t additional, uint32_t isExact)
+void hkArray_optimizeCapacity_Connectivity(HashTable* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t newCapacity;
-    if (isExact)
+    if (shrinkExact)
     {
-        newCapacity = additional + table->count;
+        newCapacity = numFreeElemsLeft + table->count;
     }
     else
     {
-        uint32_t v = additional - 1 + table->count;
+        uint32_t v = numFreeElemsLeft - 1 + table->count;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -5030,16 +5030,16 @@ struct GrowableArray
     uint32_t capacityBits;
 };
 
-void hkArray_optimizeCapacity_hknpCompressedMeshShapeTreeDataRun(GrowableArray* array, uint32_t extra, uint32_t exact)
+void hkArray_optimizeCapacity_hknpCompressedMeshShapeTreeDataRun(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
-    if (exact != 0)
+    if (shrinkExact != 0)
     {
-        required = extra + array->size;
+        required = numFreeElemsLeft + array->size;
     }
     else
     {
-        uint32_t v = extra - 1 + array->size;
+        uint32_t v = numFreeElemsLeft - 1 + array->size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -5223,16 +5223,16 @@ struct BaseUnaryQuery {
 };
 
 // src: PC_PDB_2019 0x1415e98b0
-int BaseUnaryQuery::prepareSimdTreeLeaf(unsigned key, hkAabb *aabb) {
+int BaseUnaryQuery::prepareSimdTreeLeaf(unsigned key, hkAabb *leafAabb) {
   const int primitiveIndex = (key >> 1) & 127;
   m_decoder.setSection(key >> 8);
-  if (aabb) {
+  if (leafAabb) {
     const hkcdStaticMeshTreeBase::Primitive &primitive =
         m_decoder.m_primitives[primitiveIndex];
     if (primitive.getType() == hkcdStaticMeshTreeBase::Primitive::CUSTOM) {
-      m_decoder.getPrimitiveAabb(primitiveIndex, *aabb);
+      m_decoder.getPrimitiveAabb(primitiveIndex, *leafAabb);
     } else {
-      aabb->setEmpty();
+      leafAabb->setEmpty();
     }
   }
   return primitiveIndex;
@@ -6461,15 +6461,15 @@ namespace hknpCompressedMeshShapeInternals
 }
 
 hkUint32 hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled::processSimdTreeLeaf(
-    hkUint32 leafKey, const hkAabb& leafAabb, hkSimdReal& closestDistanceSquaredOut)
+    hkUint32 key, const hkAabb& leafAabb, hkSimdReal& distanceSquaredOut)
 {
-    const int sectionIndex = leafKey >> 8;
-    const int primitiveIndex = (leafKey >> 1) & 0x7f;
+    const int sectionIndex = key >> 8;
+    const int primitiveIndex = (key >> 1) & 0x7f;
     setSection(sectionIndex);
     const hkUint32 result = processLeaf(primitiveIndex);
     hkSimdReal distance;
     distance.setMax(hkSimdReal::getConstant<HK_QUADREAL_0>(), m_collector->m_earlyOutHitFraction);
-    closestDistanceSquaredOut = distance * distance;
+    distanceSquaredOut = distance * distance;
     return result;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processSimdTreeLeaf
@@ -6657,7 +6657,7 @@ template<class T, class Allocator>
 class hkArray : public hkArrayBase<T> {
 };
 
-extern "C" void hkArray_pushBack_BuildEdge(hkArray<BuildEdge, hkContainerHeapAllocator>* pArray, const BuildEdge& arEdge) {
+extern "C" void hkArray_pushBack_BuildEdge(hkArray<BuildEdge, hkContainerHeapAllocator>* pArray, const BuildEdge& e) {
     const int iCapacity = pArray->m_capacityAndFlags & 0x3fffffff;
 
     if (pArray->m_size == iCapacity) {
@@ -6666,7 +6666,7 @@ extern "C" void hkArray_pushBack_BuildEdge(hkArray<BuildEdge, hkContainerHeapAll
 
     BuildEdge* pDest = &pArray->m_data[pArray->m_size];
     if (pDest) {
-        *pDest = arEdge;
+        *pDest = e;
     }
     pArray->m_size++;
 }
@@ -6744,7 +6744,7 @@ extern uint64_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, int32_t itemSize);
 
-void hkArray_pushBack_SubTree(EntryArray* array, const Object* entry)
+void hkArray_pushBack_SubTree(EntryArray* array, const Object* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x18);
@@ -6752,9 +6752,9 @@ void hkArray_pushBack_SubTree(EntryArray* array, const Object* entry)
     Object* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk08 = entry->unk08;
-        slot->unk10 = entry->unk10;
+        slot->unk00 = e->unk00;
+        slot->unk08 = e->unk08;
+        slot->unk10 = e->unk10;
     }
     ++array->size;
 }
@@ -6865,15 +6865,15 @@ extern uint64_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, uint64_t* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArray_reserve_HalfEdge(LocalHashTable* table, LocalHashSlot* slot, int capacity)
+LocalHashSlot* hkArray_reserve_HalfEdge(LocalHashTable* table, LocalHashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, capacity, 0xc);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, size, 0xc);
     }
     else
     {
@@ -6898,15 +6898,15 @@ struct HashTable
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,uint64_t*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, (uint64_t*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, (uint64_t*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
     }
     else
     {
@@ -6931,15 +6931,15 @@ struct HashTable
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,uint64_t*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_hkcdStaticMeshTreeBase(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_reserve_hkcdStaticMeshTreeBase(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, (uint64_t*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 4);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, (uint64_t*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
     }
     else
     {
@@ -6965,15 +6965,15 @@ struct HashTable
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*, uint64_t*, LocalHashTable*, int, int);
 
-HashSlot* hkArray_reserve_Quad(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_reserve_Quad(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(slot), &hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>(table), capacity, 0xc);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(slot), &hkContainerHeapAllocator_s_alloc, reinterpret_cast<LocalHashTable*>(table), size, 0xc);
     }
     else
     {
@@ -7008,11 +7008,11 @@ public:
 
 // src: PC_PDB_2019 0x1416013b0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -7040,14 +7040,14 @@ public:
 
 // src: PC_PDB_2019 0x141601430
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int numNodes) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < numNodes) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (numNodes < cap2) ? cap2 : numNodes;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = numNodes;
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_reserveNodes
 
@@ -7072,14 +7072,14 @@ public:
 
 // src: PC_PDB_2019 0x141601490
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int numNodes) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < numNodes) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (numNodes < cap2) ? cap2 : numNodes;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = numNodes;
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_reserveNodes
 
@@ -7306,12 +7306,12 @@ struct KeyMask
 
 void hkcdStaticMeshTreeBase_setKeyFilter(hkcdStaticMeshTreeBase* buffer, KeyMask* context, uint32_t field, bool flag);
 
-void hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled(KeyMask* context, uint32_t value, bool flag)
+void hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled(KeyMask* context, uint32_t key, bool isEnabled)
 {
     hknpCompressedMeshShape* inner = context->m_shape;
     uint8_t shift = 32 - inner->m_numShapeKeyBits;
-    uint32_t field = (value >> shift) & ((1u << inner->m_numShapeKeyBits) - 1);
-    hkcdStaticMeshTreeBase_setKeyFilter(inner->m_data + 1, context + 1, field, flag);
+    uint32_t field = (key >> shift) & ((1u << inner->m_numShapeKeyBits) - 1);
+    hkcdStaticMeshTreeBase_setKeyFilter(inner->m_data + 1, context + 1, field, isEnabled);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled
 
@@ -7350,14 +7350,14 @@ namespace ns_hkArray_int_hkContainerHeapAllocator_setSize_hknpCompressedMeshShap
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_int_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+void hkArray_int_hkContainerHeapAllocator_setSize(hkArray16* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 4);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 4);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_setSize_hknpCompressedMeshShape
 
@@ -7366,20 +7366,20 @@ namespace ns_hkArray_setSize_DynamicTree {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_setSize_DynamicTree(hkArray8* self, int numElem, const uint64_t& fill) {
+void hkArray_setSize_DynamicTree(hkArray8* self, int size, const uint64_t& fill) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
     }
     int oldSize = self->m_size;
-    int count = numElem - oldSize;
+    int count = size - oldSize;
     uint64_t* dst = &self->m_data[oldSize];
     for (int i = 0; i < count; ++i) {
         dst[i] = fill;
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_setSize_DynamicTree
 
@@ -7388,20 +7388,20 @@ namespace ns_hkArray_setSize_hknpCompressedMeshShapeInternals {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_setSize_hknpCompressedMeshShapeInternals(hkArray8* self, int numElem, const uint64_t& fill) {
+void hkArray_setSize_hknpCompressedMeshShapeInternals(hkArray8* self, int size, const uint64_t& fill) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
     }
     int oldSize = self->m_size;
-    int count = numElem - oldSize;
+    int count = size - oldSize;
     uint64_t* dst = &self->m_data[oldSize];
     for (int i = 0; i < count; ++i) {
         dst[i] = fill;
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hknpCompressedMeshShapeInternals
 
@@ -7410,14 +7410,14 @@ namespace ns_hkArray_hkcdStaticTree_Codec3Axis4_hkContainerHeapAllocator_setSize
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkcdStaticTree_Codec3Axis4_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+void hkArray_hkcdStaticTree_Codec3Axis4_hkContainerHeapAllocator_setSize(hkArray16* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 4);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 4);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_hkcdStaticTree_Codec3Axis4_hkContainerHeapAllocator_setSize
 
@@ -7546,14 +7546,14 @@ namespace ns_hkArray_setSize_Primitive {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_setSize_Primitive(hkArray16* self, int numElem) {
+void hkArray_setSize_Primitive(hkArray16* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 4);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 4);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_setSize_Primitive
 
@@ -7701,9 +7701,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1416024a0
-    void setSize(int n)
+    void setSize(int size)
     {
-        this->_setSize(Allocator::get(this), n);
+        this->_setSize(Allocator::get(this), size);
     }
 
     hkArray()
@@ -7764,14 +7764,14 @@ namespace ns_hkArray_setSize_Connectivity {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_setSize_Connectivity(hkArray16* self, int numElem) {
+void hkArray_setSize_Connectivity(hkArray16* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_setSize_Connectivity
 
@@ -7781,7 +7781,7 @@ struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Element {void* data;int count,capacity;Element():data(0),count(0),capacity(-1){}void hkMapBase_clearAndDeallocate_uint64(Allocator*);void hkMapBase_dtor_uint64();~Element(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();}};
 struct Array_hkArray_setSize_hkPointerMap;void hkArrayUtil_reserve(int*,Allocator*,Array_hkArray_setSize_hkPointerMap*,int,int);
 struct Array_hkArray_setSize_hkPointerMap {Element* data;int count,capacity;void hkArray_setSize_hkPointerMap(int);};
-void Array_hkArray_setSize_hkPointerMap::hkArray_setSize_hkPointerMap(int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,16);}int removed=count-n;Element* end=data+n;while(--removed>=0)end[removed].~Element();int added=n-count;Element* first=data+count;for(int i=0;i<added;++i)new(first+i)Element;count=n;}
+void Array_hkArray_setSize_hkPointerMap::hkArray_setSize_hkPointerMap(int size){int cap=capacity&0x3fffffff;if(cap<size){int twice=cap*2;int next=size<twice?twice:size;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,16);}int removed=count-size;Element* end=data+size;while(--removed>=0)end[removed].~Element();int added=size-count;Element* first=data+count;for(int i=0;i<added;++i)new(first+i)Element;count=size;}
 }   // namespace ns_hkArray_setSize_hkPointerMap_hkContainerHeapAllocator
 
 // @f4 0x141602720
@@ -7789,14 +7789,14 @@ namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_setSize_hknpCompressedM
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkVector4f_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+void hkArray_hkVector4f_hkContainerHeapAllocator_setSize(hkArray16* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x10);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_setSize_hknpCompressedMeshShape
 
@@ -7805,13 +7805,13 @@ namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_setSize_hknpCompres
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_unsigned_int64_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+void hkArray_unsigned_int64_hkContainerHeapAllocator_setSize(hkArray16* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_setSize_hknpCompressedMeshShape

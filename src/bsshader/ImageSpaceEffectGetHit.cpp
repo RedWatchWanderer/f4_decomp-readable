@@ -234,22 +234,22 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(ImageSpaceShaderParam* shader);
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam* shader, int countA, int countB);
 
-void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceManager* param)
+void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceManager* apManager)
 {
     ImageSpaceEffect_SetEffectCount(effect, 4);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->textures, 4);
 
     SetInput(effect, 0, 0);
     ImageSpaceEffect_SetEffectInputs(effect, 0, 1, 0);
-    ImageSpaceEffect_SetEffect(effect, 0, param->pEffectList_m_pBase->effect240, 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 0, apManager->pEffectList_m_pBase->effect240, 0, 2);
 
     SetInput(effect, 1, 0);
     ImageSpaceEffect_SetEffectInputs_2(effect, 1, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect(effect, 1, param->pEffectList_m_pBase->effectC0, 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 1, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
     SetInput(effect, 2, 0);
     ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect(effect, 2, param->pEffectList_m_pBase->effectC0, 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 2, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -261,7 +261,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     else
         shader = 0;
 
-    CameraPrefix* camera = param->pEffectList_m_pBase->camera;
+    CameraPrefix* camera = apManager->pEffectList_m_pBase->camera;
     CameraBase* base = camera ? reinterpret_cast<CameraBase*>(camera - 1)
                                         : reinterpret_cast<CameraBase*>(0);
     uint32_t first = base->first;

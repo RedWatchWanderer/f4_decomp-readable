@@ -374,13 +374,13 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController, co
     bool bResult = true;
     if (!(apMagicItem->fCost <= 0.0f))
     {
-        CombatActorPtr spAttacker(apCombatController->GetAttackerRef());
-        const MagicSystem::CastingSource eSource = Actor_GetMagicCastingSource_BGSEquipSlot(spAttacker, apMagicItem->pEquipSlot);
+        CombatActorPtr spattacker(apCombatController->GetAttackerRef());
+        const MagicSystem::CastingSource eSource = Actor_GetMagicCastingSource_BGSEquipSlot(spattacker, apMagicItem->pEquipSlot);
         const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagicItem(), eSource);
         if (pResource)
         {
             const float fCost = apMagicItem->fCost;
-            bResult = spAttacker->kActorValueOwner.GetActorValue(*pResource) > fCost;
+            bResult = spattacker->kActorValueOwner.GetActorValue(*pResource) > fCost;
         }
     }
     return bResult;
@@ -5228,16 +5228,16 @@ public:
 
 // src: PC_PDB_2019 0x141059650
 // Equips paralyze when the timer has run out and the target is valid and out of the optimal range.
-bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apController, const CombatInventoryItemMagic* apItem) {
+bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem) {
     bool bShouldEquip = false;
-    if (!apController->IsFleeing() && apController->pBlackboard->GetValue(MagicParalyzeRestrictionTimerKey).IsExpired()) {
-        CombatTargetPtr spTarget(apItem->GetMagicItem()->GetDelivery() == 0 ? apController->GetAttacker() : apController->GetTarget());
-        if (CheckCost(apController, apItem) && !CheckAlreadyCast(spTarget.pActor, apItem->GetMagicItem()) &&
-            CheckTargetValid(apController, spTarget.pActor, apItem)) {
-            CombatTargetPtr spAttacker(apController->GetAttacker());
-            float fDistance = CombatUtilities_CalculateAttackRange(spTarget.pActor, spAttacker.pActor);
-            float fRange = fDistance > apController->pInventory->fOptimalRange ? fDistance : apController->pInventory->fOptimalRange;
-            if (fCombatMagicParalyzeDistance_uValue_str + fRange > apController->pInventory->fMaximumRange) {
+    if (!apCombatController->IsFleeing() && apCombatController->pBlackboard->GetValue(MagicParalyzeRestrictionTimerKey).IsExpired()) {
+        CombatTargetPtr sptarget(apMagicItem->GetMagicItem()->GetDelivery() == 0 ? apCombatController->GetAttacker() : apCombatController->GetTarget());
+        if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(sptarget.pActor, apMagicItem->GetMagicItem()) &&
+            CheckTargetValid(apCombatController, sptarget.pActor, apMagicItem)) {
+            CombatTargetPtr spattacker(apCombatController->GetAttacker());
+            float fDistance = CombatUtilities_CalculateAttackRange(sptarget.pActor, spattacker.pActor);
+            float fRange = fDistance > apCombatController->pInventory->fOptimalRange ? fDistance : apCombatController->pInventory->fOptimalRange;
+            if (fCombatMagicParalyzeDistance_uValue_str + fRange > apCombatController->pInventory->fMaximumRange) {
                 bShouldEquip = true;
             }
         }
@@ -6004,14 +6004,14 @@ public:
 // AIProcess::ForEachEquippedItem<lambda> in the 2019 build's symbols (a lambda instantiation has no name to give
 // it here). Runs the functor on every equipped item of that form type until it says stop, under the process lock;
 // the functor notes whether any such item is in states 1-6 and stops at the first item in states 8-11 or 15-16.
-uint32_t AIProcess::ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor)
+uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFunctor)
 {
     BSAutoLock<BSSpinLock> guard(GetEquippedItemArrayLock());
     EntryArray* entries = GetEquippedItemArray();
     uint32_t result = 1;
     if (entries) {
         for (Entry& entry : *entries) {
-            if (entry.owner->kind == a_kind && a_functor(entry) != 1) {
+            if (entry.owner->kind == aeFormType && arFunctor(entry) != 1) {
                 result = 0;
                 break;
             }
@@ -9850,8 +9850,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterArmor::CombatMagicCasterArmor(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterArmor::CombatMagicCasterArmor(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterArmor_ctor
@@ -9946,8 +9946,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterBoundItem::CombatMagicCasterBoundItem(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterBoundItem::CombatMagicCasterBoundItem(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterBoundItem_ctor
@@ -10042,8 +10042,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterChameleon::CombatMagicCasterChameleon(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterChameleon::CombatMagicCasterChameleon(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterChameleon_ctor
@@ -10138,8 +10138,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterCloak::CombatMagicCasterCloak(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterCloak::CombatMagicCasterCloak(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterCloak_ctor
@@ -10234,8 +10234,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterInvisibility::CombatMagicCasterInvisibility(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterInvisibility::CombatMagicCasterInvisibility(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterInvisibility_ctor
@@ -10330,8 +10330,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterLight::CombatMagicCasterLight(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterLight::CombatMagicCasterLight(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterLight_ctor
@@ -10426,8 +10426,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterParalyze::CombatMagicCasterParalyze(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterParalyze::CombatMagicCasterParalyze(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterParalyze_ctor
@@ -10522,8 +10522,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterScript::CombatMagicCasterScript(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterScript::CombatMagicCasterScript(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterScript_ctor
@@ -10618,8 +10618,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterStagger::CombatMagicCasterStagger(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterStagger::CombatMagicCasterStagger(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterStagger_ctor
@@ -10714,8 +10714,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterSummon::CombatMagicCasterSummon(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterSummon::CombatMagicCasterSummon(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterSummon_ctor
@@ -10810,8 +10810,8 @@ public:
 };
 
 // src: RTTI
-CombatMagicCasterTargetEffect::CombatMagicCasterTargetEffect(CombatInventoryItemMagic* a_item) :
-    CombatMagicCaster(a_item)
+CombatMagicCasterTargetEffect::CombatMagicCasterTargetEffect(CombatInventoryItemMagic* apMagicItem) :
+    CombatMagicCaster(apMagicItem)
 {
 }
 }   // namespace ns_CombatMagicCasterTargetEffect_ctor

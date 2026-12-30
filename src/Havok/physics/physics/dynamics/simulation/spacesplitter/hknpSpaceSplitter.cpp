@@ -179,12 +179,12 @@ struct hknpGridSpaceSplitter
     void getCellIdxImpl(const hkVector4f& point, int* result) const;
 };
 
-void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& point, int* result) const
+void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOut) const
 {
     __m128 scaledZ = invScale.value;
     __m128 scaledY = scale.value;
-    scaledZ = _mm_mul_ps(scaledZ, point.value);
-    scaledY = _mm_mul_ps(scaledY, point.value);
+    scaledZ = _mm_mul_ps(scaledZ, pos.value);
+    scaledY = _mm_mul_ps(scaledY, pos.value);
     uint32_t mask = this->mask;
 
     __m128 z0 = scaledZ;
@@ -212,7 +212,7 @@ void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& point, int* result)
     uint32_t yi = _mm_cvtsi128_si32(yInt);
     yi &= mask;
     zi += yi;
-    *result = zi;
+    *cellOut = zi;
 }
 }   // namespace ns_hknpGridSpaceSplitter_getCellIdxImpl
 
@@ -454,20 +454,20 @@ private:
 };
 
 // src: PC_PDB_2019 0x141777b90
-void hknpDynamicSpaceSplitter::islandActivatedImpl(int numBodies, const hkAabb& aabb)
+void hknpDynamicSpaceSplitter::islandActivatedImpl(int bodyCount, const hkAabb& aabb)
 {
-    if (numBodies == 0)
+    if (bodyCount == 0)
         return;
 
-    const int maxCount = numBodies >> 3;
-    const int totalBodies = m_numBodies + numBodies;
+    const int maxCount = bodyCount >> 3;
+    const int totalBodies = m_numBodies + bodyCount;
     m_numBodies = totalBodies;
-    const int proportionalCount = m_numCells * numBodies / totalBodies;
+    const int proportionalCount = m_numCells * bodyCount / totalBodies;
     const int numCells = proportionalCount < maxCount ? proportionalCount : maxCount;
     if (numCells > 0) {
         hkVector4f diagonal;
         diagonal.setSub(aabb.m_max, aabb.m_min);
-        const int population = numBodies / numCells;
+        const int population = bodyCount / numCells;
         for (int i = 0; i < numCells; ++i) {
             int bestCell = -1;
             int minPopulation = m_numBodies;
@@ -618,13 +618,13 @@ public:
     hkVector4f vectors[16];
 };
 
-void hknpDynamicSpaceSplitter_onShiftWorld(hknpDynamicSpaceSplitter* object, const hkVector4f& shift)
+void hknpDynamicSpaceSplitter_onShiftWorld(hknpDynamicSpaceSplitter* object, const hkVector4f& offset)
 {
     for (int32_t i = 0; i < object->count; ++i)
     {
         if (object->flags[i] != 0)
         {
-            object->vectors[i].quad = _mm_add_ps(object->vectors[i].quad, shift.quad);
+            object->vectors[i].quad = _mm_add_ps(object->vectors[i].quad, offset.quad);
         }
     }
 }
@@ -653,11 +653,11 @@ extern "C" __m128 g_vectorfConstants_35_m128_f32_0;
 extern "C" __m128 g_vectorfConstants_14_m128_f32_0;
 extern "C" __m128 g_vectorfConstants_15_m128_f32_0;
 
-void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* node, int32_t count)
+void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* self, int32_t numCells)
 {
     int32_t minIndex = -1;
     int32_t total = 0;
-    int32_t i = count - 1;
+    int32_t i = numCells - 1;
     int32_t maxCount = 0;
     int32_t positiveCount = 0;
     int32_t minCount = 0x7fffffff;
@@ -666,7 +666,7 @@ void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* node, int3
 
     for (; i >= 0; --i)
     {
-        int32_t value = node->counts[i];
+        int32_t value = self->counts[i];
         if (value > 0)
         {
             total += value;
@@ -690,7 +690,7 @@ void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* node, int3
 
     int32_t average = total >> 3;
     int32_t limit = 1;
-    int32_t candidate = count;
+    int32_t candidate = numCells;
     if (average < candidate)
         candidate = average;
     if (candidate > limit)
@@ -698,27 +698,27 @@ void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* node, int3
 
     if (positiveCount > limit)
     {
-        int32_t moved = node->counts[minIndex];
-        node->counts[minIndex] = 0;
-        node->counts[maxIndex] += moved;
+        int32_t moved = self->counts[minIndex];
+        self->counts[minIndex] = 0;
+        self->counts[maxIndex] += moved;
     }
     else if (positiveCount < limit)
     {
         if (maxCount > 14)
         {
             __m128 color = _mm_mul_ps(g_vectorfConstants_35_m128_f32_0, g_vectorfConstants_14_m128_f32_0);
-            color = _mm_add_ps(color, node->points[maxIndex]);
-            node->points[emptyIndex] = color;
+            color = _mm_add_ps(color, self->points[maxIndex]);
+            self->points[emptyIndex] = color;
             int32_t halfCount = maxCount >> 1;
-            node->counts[maxIndex] = halfCount;
-            node->counts[emptyIndex] = halfCount;
+            self->counts[maxIndex] = halfCount;
+            self->counts[emptyIndex] = halfCount;
         }
     }
 
-    for (int32_t index = 0; index < count; ++index)
+    for (int32_t index = 0; index < numCells; ++index)
     {
-        if (node->counts[index] == 0)
-            node->points[index] = g_vectorfConstants_15_m128_f32_0;
+        if (self->counts[index] == 0)
+            self->points[index] = g_vectorfConstants_15_m128_f32_0;
     }
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_updateCenters
@@ -939,15 +939,15 @@ struct ThreadContext
     Object* allocator;
 };
 
-void hknpDynamicSpaceSplitter_operator_delete(void* object)
+void hknpDynamicSpaceSplitter_operator_delete(void* p)
 {
-    if (object == 0)
+    if (p == 0)
         return;
 
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     Object* allocator = context->allocator;
-    allocator->unk10(object, 0x170);
+    allocator->unk10(p, 0x170);
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_operator_delete
 
@@ -957,13 +957,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpGridSpaceSplitter_operator_delete(int64_t argument1)
+void hknpGridSpaceSplitter_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x90));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x90));
   }
   return;
 }
@@ -979,13 +979,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hknpSingleCellSpaceSplitter_operator_delete(void* object)
+void hknpSingleCellSpaceSplitter_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hknpSingleCellSpaceSplitter_operator_delete
@@ -1000,13 +1000,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hknpSpaceSplitter_operator_delete(void* object)
+void hknpSpaceSplitter_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hknpSpaceSplitter_operator_delete
@@ -1731,13 +1731,13 @@ public:
 
 // src: PC_PDB_2019 0x141778e60
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_setSize

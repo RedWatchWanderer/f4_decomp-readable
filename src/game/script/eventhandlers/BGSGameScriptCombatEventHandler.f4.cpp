@@ -162,26 +162,26 @@ public:
 };
 
 // Runs the three handler lists in turn, each under its own lock, and stops at the first one that declines.
-bool CombatEventHandler::GameScript_CombatEventHandler_SaveGame(Unknown_Arg* arg, void* first, void* second)
+bool CombatEventHandler::GameScript_CombatEventHandler_SaveGame(Unknown_Arg* aSaveLoadInterface, void* aHandleReaderWriter, void* arStorage)
 {
     ContextScope context(0x12);
-    Unknown_Pair pair;
-    pair.first = first;
-    pair.second = second;
-    uint64_t scratch;
+    Unknown_Pair handleSave;
+    handleSave.first = aHandleReaderWriter;
+    handleSave.second = arStorage;
+    uint64_t handleSort;
     bool result;
     {
         Locker locker(&lock28);
-        result = list30.GameScript_SaveMap_HitRegistrationList(&scratch, &pair, arg, first, second);
+        result = list30.GameScript_SaveMap_HitRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
     }
     if (result) {
         {
             Locker locker(&lock60);
-            result = list68.GameScript_SaveMap_MagicEffectApplyRegistrationList(&scratch, &pair, arg, first, second);
+            result = list68.GameScript_SaveMap_MagicEffectApplyRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
         }
         if (result) {
             Locker locker(&lock98);
-            result = listA0.GameScript_SaveMap_RadiationDamageRegistrationList(&scratch, &pair, arg, first, second);
+            result = listA0.GameScript_SaveMap_RadiationDamageRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
         }
     }
     return result;
@@ -225,23 +225,23 @@ extern "C" bool GameScript_LoadMap_HitRegistrationList(void* sub, Pair* p, void*
 extern "C" bool GameScript_LoadMap_MagicEffectApplyRegistrationList(void* sub, Pair* p, void* a2, void* a3, void* a4, void* a6);
 extern "C" bool GameScript_LoadMap_RadiationDamageRegistrationList(void* sub, Pair* p, void* a2, void* a3, void* a4, void* a6);
 
-bool Obj::TargetFunc(void* a2, void* a3, void* a4, uint16_t a5, void* a6) {
+bool Obj::TargetFunc(void* aSaveLoadInterface, void* aHandleReaderWriter, void* aStorage, uint16_t aLoadVersion, void* arDataValid) {
     MemTagGuard tag(0x12);
-    Pair p;
-    p.a3 = a3;
-    p.a4 = a4;
+    Pair handleLoad;
+    handleLoad.a3 = aHandleReaderWriter;
+    handleLoad.a4 = aStorage;
     bool ok;
     {
         LockGuard g1(&lock_28);
-        ok = GameScript_LoadMap_HitRegistrationList(sub_30, &p, a2, a3, a4, a6);
+        ok = GameScript_LoadMap_HitRegistrationList(sub_30, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
     if (ok) {
         LockGuard g2(&lock_60);
-        ok = GameScript_LoadMap_MagicEffectApplyRegistrationList(sub_68, &p, a2, a3, a4, a6);
+        ok = GameScript_LoadMap_MagicEffectApplyRegistrationList(sub_68, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
-    if (ok && a5 >= 4) {
+    if (ok && aLoadVersion >= 4) {
         LockGuard g3(&lock_98);
-        ok = GameScript_LoadMap_RadiationDamageRegistrationList(sub_a0, &p, a2, a3, a4, a6);
+        ok = GameScript_LoadMap_RadiationDamageRegistrationList(sub_a0, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
     return ok;
 }
@@ -301,14 +301,14 @@ struct CombatEventHandler
 };
 
 // Under the lock (and with the thread-local state set to 0x12), forwards a non-null key and the arguments to the map.
-void CombatEventHandler::GameScript_CombatEventHandler_RegisterForHitEvent(void** key, void* apObject, void* ahTarget, void* ahCauseFilter, void* apSourceFilter, void* apProjectileFilter, void* aePowerHitFilter, void* aeSneakHitFilter, void* aeBashHitFilter, void* aeBlockHitFilter)
+void CombatEventHandler::GameScript_CombatEventHandler_RegisterForHitEvent(void** apObject, void* ahTarget, void* ahCauseFilter, void* apSourceFilter, void* apProjectileFilter, void* aePowerHitFilter, void* aeSneakHitFilter, void* aeBashHitFilter, void* aeBlockHitFilter, void* abMatchFilter)
 {
-    if (*key)
+    if (*apObject)
     {
         StateScope state(0x12);
         LocalBSAutoLock guard(&lock);
-        Arguments arguments = { key, &ahTarget, &ahCauseFilter, &apSourceFilter, &apProjectileFilter, &aePowerHitFilter, &aeSneakHitFilter, &aeBashHitFilter, &aeBlockHitFilter };
-        GameScript_AddToMapAndCall_HitRegistrationList((Map*)map, &apObject, &arguments);
+        Arguments arguments = { apObject, &ahCauseFilter, &apSourceFilter, &apProjectileFilter, &aePowerHitFilter, &aeSneakHitFilter, &aeBashHitFilter, &aeBlockHitFilter, &abMatchFilter };
+        GameScript_AddToMapAndCall_HitRegistrationList((Map*)map, &ahTarget, &arguments);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_RegisterForHitEvent
@@ -349,25 +349,25 @@ struct CombatEventHandler {
 
 // src: PC_PDB_2019 0x1412eac80
 void CombatEventHandler::UnregisterForHitEvent(
-    uint64_t* pHandle, uint64_t apObject, uint64_t ahTarget,
-    uint64_t ahCauseFilter, uint64_t apSourceFilter, uint64_t apProjectileFilter, uint64_t aePowerHitFilter,
-    uint64_t aeSneakHitFilter, uint64_t aeBashHitFilter, uint64_t aeBlockHitFilter) {
-    if (*pHandle == 0) {
+    uint64_t* apObject, uint64_t ahTarget, uint64_t ahCauseFilter,
+    uint64_t apSourceFilter, uint64_t apProjectileFilter, uint64_t aePowerHitFilter, uint64_t aeSneakHitFilter,
+    uint64_t aeBashHitFilter, uint64_t aeBlockHitFilter, uint64_t abMatchFilter) {
+    if (*apObject == 0) {
         return;
     }
     TLSAutoTag tag(0x12);
     BSAutoLock<BSSpinLock> guard(m_28);
     HitFilter filter;
-    filter.ptrs[0] = pHandle;
-    filter.ptrs[1] = &ahTarget;
-    filter.ptrs[2] = &ahCauseFilter;
-    filter.ptrs[3] = &apSourceFilter;
-    filter.ptrs[4] = &apProjectileFilter;
-    filter.ptrs[5] = &aePowerHitFilter;
-    filter.ptrs[6] = &aeSneakHitFilter;
-    filter.ptrs[7] = &aeBashHitFilter;
-    filter.ptrs[8] = &aeBlockHitFilter;
-    GameScript_GetFromMapCallAndClear_lambda_4bdb1f7d(m_30, &apObject, &filter);
+    filter.ptrs[0] = apObject;
+    filter.ptrs[1] = &ahCauseFilter;
+    filter.ptrs[2] = &apSourceFilter;
+    filter.ptrs[3] = &apProjectileFilter;
+    filter.ptrs[4] = &aePowerHitFilter;
+    filter.ptrs[5] = &aeSneakHitFilter;
+    filter.ptrs[6] = &aeBashHitFilter;
+    filter.ptrs[7] = &aeBlockHitFilter;
+    filter.ptrs[8] = &abMatchFilter;
+    GameScript_GetFromMapCallAndClear_lambda_4bdb1f7d(m_30, &ahTarget, &filter);
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForHitEvent
 
@@ -646,13 +646,13 @@ public:
     char table[1];                  // 0x68
 };
 
-void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** a, void* b)
+void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** apObject, void* ahTarget)
 {
-    if (*a)
+    if (*apObject)
     {
         ScopedMemoryContext memoryContext(0x12);
         BSAutoLock guard(&lock);
-        GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(a, b, source->Get(), (Table*)table);
+        GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(apObject, ahTarget, source->Get(), (Table*)table);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents
@@ -782,14 +782,14 @@ struct CombatEventHandler
     uint8_t               extra[8]; // 0xa0
 };
 
-void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target* target)
+void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target* apObject)
 {
-    if (target->object)
+    if (apObject->object)
     {
         MemoryContextScope context(0x12);
         Locker   locker(&lock);
         GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Data* data = source->GetData();
-        GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(target, data->GetValue(), data, extra);
+        GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(apObject, data->GetValue(), data, extra);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents
@@ -1717,11 +1717,11 @@ bool GameScript::HitFilterSet::Load(
     uint32_t index = 0;
     while (ok && index < count)
     {
-        HitFilter element;
-        ok = GameScript_HitFilter_Load(&element, aHandleReaderWriter, aStorage);
+        HitFilter newFilter;
+        ok = GameScript_HitFilter_Load(&newFilter, aHandleReaderWriter, aStorage);
         if (ok)
         {
-            filters.PushBack(element);
+            filters.PushBack(newFilter);
         }
         ++index;
     }
@@ -2374,11 +2374,11 @@ bool MagicEffectApplyFilterSet::GameScript_MagicEffectApplyFilterSet_Load(const 
     bool result = error == 0;
     filters.Clear();
     for (uint32_t i = 0; result && i < total; ++i) {
-        Unknown_Filter filter;
-        filter.formID = 0;
-        filter.match = true;
-        filter.handle = Unknown_VMPtr(BSTSingletonSDMBase_pinstanceS_GameVM->vm)->GetObjectHandlePolicy()->EmptyHandle();
-        bool read = aHandleReaderWriter.ReadHandle(aStorage, filter.handle) && GameScript::ReadFormIDFromSave(aStorage, filter.formID);
+        Unknown_Filter newFilter;
+        newFilter.formID = 0;
+        newFilter.match = true;
+        newFilter.handle = Unknown_VMPtr(BSTSingletonSDMBase_pinstanceS_GameVM->vm)->GetObjectHandlePolicy()->EmptyHandle();
+        bool read = aHandleReaderWriter.ReadHandle(aStorage, newFilter.handle) && GameScript::ReadFormIDFromSave(aStorage, newFilter.formID);
         uint8_t match = 0;
         uint8_t matchByte;
         if (read && aStorage.Read(1, &matchByte) == 0) {
@@ -2387,9 +2387,9 @@ bool MagicEffectApplyFilterSet::GameScript_MagicEffectApplyFilterSet_Load(const 
         } else {
             result = false;
         }
-        filter.match = match != 0;
+        newFilter.match = match != 0;
         if (result) {
-            filters.Add(filter);
+            filters.Add(newFilter);
         }
     }
     return result;
@@ -2505,13 +2505,13 @@ struct CombatEventRegistrationDescriber
 // src: PC_PDB_2019 0x1412ee440
 void CombatEventRegistrationDescriber::BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call(BSFixedString& arMessage) const
 {
-    char buffer[1024];
-    (*ppObject)->CastToString(buffer, 1024, false);
+    char pobjName[1024];
+    (*ppObject)->CastToString(pobjName, 1024, false);
     BSFixedString eventSourceName;
     pVM->GetObjectHandlePolicy()->ConvertHandleToString(eventSourceHandle, eventSourceName);
-    BSStringT<char, 1024, FixedLengthMemoryManagementPol> sMessage;
-    sMessage.SPrintF("%s%s is registered for %s events from %s", pPrefix, buffer, pEventName, eventSourceName.QString());
-    arMessage = sMessage.c_str();
+    BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
+    buffer.SPrintF("%s%s is registered for %s events from %s", pPrefix, pobjName, pEventName, eventSourceName.QString());
+    arMessage = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call
 
@@ -2616,7 +2616,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -2626,7 +2626,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2637,11 +2637,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESForm_BGSGameScriptCombatEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESForm_BGSGameScriptCombatEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -2755,7 +2755,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x33 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -2765,7 +2765,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x33, &tp.ptr)) {
+            if (arVM->ResolveType(0x33, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2776,11 +2776,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x33, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x33, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSProjectile(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_BGSProjectile(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -2894,7 +2894,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x15 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -2904,7 +2904,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x15, &tp.ptr)) {
+            if (arVM->ResolveType(0x15, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2915,11 +2915,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x15, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x15, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_EffectSetting_BGSGameScriptCombatEventHandler(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_EffectSetting_BGSGameScriptCombatEventHandler(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -4611,15 +4611,15 @@ public:
 
 
 // Removes every tuple whose key is akKey; abFast swaps the last element in instead of keeping the order.
-void BSTArray_ConditionalRemove_lambda_378afe6a(BSTArray<BSTTuple<TESForm*, uint64_t> >& arArray, TESForm* const& arKey, bool abFast)
+void BSTArray_ConditionalRemove_lambda_378afe6a(BSTArray<BSTTuple<TESForm*, uint64_t> >& arArray, TESForm* const& aFunctor, bool abRemoveFast)
 {
     BSTArray<BSTTuple<TESForm*, uint64_t> >::iterator it = arArray.begin();
     // the condition's second operand is always true; its && makes the end() temporary a conditionally destroyed one
     while (it != arArray.end() && true)
     {
-        if (it->first == arKey)
+        if (it->first == aFunctor)
         {
-            if (abFast)
+            if (abRemoveFast)
                 it = arArray.RemoveFast(it);
             else
                 it = arArray.RemoveAt(it);
@@ -4739,7 +4739,7 @@ struct Lambda
 };
 
 // Removes the first element the functor accepts (BSContainer::ForEachResult loop flag); abFast swaps the last element in instead of keeping the order.
-void BSTArray_ConditionalRemove_lambda_d99059b8(BSTArray<GameScript::HitFilter>& arArray, const Lambda& aFunctor, bool abFast)
+void BSTArray_ConditionalRemove_lambda_d99059b8(BSTArray<GameScript::HitFilter>& arArray, const Lambda& aFunctor, bool abRemoveFast)
 {
 	BSTArray<GameScript::HitFilter>::iterator it = arArray.begin();
 	BSContainer::ForEachResult eResult = BSContainer::kContinue;
@@ -4749,7 +4749,7 @@ void BSTArray_ConditionalRemove_lambda_d99059b8(BSTArray<GameScript::HitFilter>&
 		eResult = bRemove ? BSContainer::kStop : BSContainer::kContinue;
 		if (bRemove)
 		{
-			if (abFast)
+			if (abRemoveFast)
 				it = arArray.RemoveFast(it);
 			else
 				it = arArray.RemoveAt(it);
@@ -5298,7 +5298,7 @@ public:
 };
 
 // src: reasoned name (BSTArray::ConditionalRemove)
-void LocalBSTArray<Entry>::BSTArray_ConditionalRemove_lambda_bcbb4052(const RemoveFunctor& aFunctor, bool abFastRemove)
+void LocalBSTArray<Entry>::BSTArray_ConditionalRemove_lambda_bcbb4052(const RemoveFunctor& aFunctor, bool abRemoveFast)
 {
     iterator it = begin();
     int eContinue = 1;
@@ -5306,7 +5306,7 @@ void LocalBSTArray<Entry>::BSTArray_ConditionalRemove_lambda_bcbb4052(const Remo
     {
         if (aFunctor(*it, eContinue))
         {
-            if (abFastRemove)
+            if (abRemoveFast)
             {
                 it = RemoveFast(it);
             }
@@ -6320,9 +6320,9 @@ static inline void RemoveObject(RegistrationSet& objects, const uint64_t& key, u
 
 // GameScript::GetFromMapCallAndClear, specialized for the menu event handler lambda.
 // src: PC_PDB_2019 0x14133b490
-void GameScript_GetFromMapCallAndClear_lambda_dea6f23c(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
+void GameScript_GetFromMapCallAndClear_lambda_dea6f23c(Owner* arMap, const uint64_t* arKeyToFind, const Lambda* aFunctor)
 {
-    RegMap* map = &owner->map;
+    RegMap* map = &arMap->map;
     ListRef list;
     uint32_t h[3];
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
@@ -7761,20 +7761,20 @@ bool GameScript_LoadMap_HitFilterSet(FilterSetMap& aMapToLoad, const LoadKeyFunc
     uint32_t uiSize = 0;
     bool bretVal = aStorage.ReadValue(uiSize) == BSStorageDefs::kSuccess;
     aMapToLoad.reserve(uiSize);
-    ObjectPtr spKey;
+    ObjectPtr key;
 
     for (uint32_t i = 0; bretVal && i < uiSize; ++i)
     {
-        bool bLoadOk = true;
-        bretVal = aLoadKeyFunctor(spKey, bLoadOk);
+        bool entryValid = true;
+        bretVal = aLoadKeyFunctor(key, entryValid);
         if (bretVal)
         {
-            FilterSetPtr spValue(new HitFilterSet);
-            bretVal = spValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, bLoadOk);
-            if (bretVal && bLoadOk && !spValue->IsEmpty())
-                aMapToLoad.SetAt(spKey, spValue);
+            FilterSetPtr spnewValue(new HitFilterSet);
+            bretVal = spnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (bretVal && entryValid && !spnewValue->IsEmpty())
+                aMapToLoad.SetAt(key, spnewValue);
         }
-        arDataValid = arDataValid && bLoadOk;
+        arDataValid = arDataValid && entryValid;
     }
     return bretVal;
 }
@@ -8089,20 +8089,20 @@ bool GameScript_LoadMap_MagicEffectApplyFilterSet(FilterSetMap& aMapToLoad, cons
     uint32_t uiSize = 0;
     bool bretVal = aStorage.ReadValue(uiSize) == BSStorageDefs::kSuccess;
     aMapToLoad.reserve(uiSize);
-    ObjectPtr spKey;
+    ObjectPtr key;
 
     for (uint32_t i = 0; bretVal && i < uiSize; ++i)
     {
-        bool bLoadOk = true;
-        bretVal = aLoadKeyFunctor(spKey, bLoadOk);
+        bool entryValid = true;
+        bretVal = aLoadKeyFunctor(key, entryValid);
         if (bretVal)
         {
-            FilterSetPtr spValue(new MagicEffectApplyFilterSet);
-            bretVal = spValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, bLoadOk);
-            if (bretVal && bLoadOk && !spValue->IsEmpty())
-                aMapToLoad.SetAt(spKey, spValue);
+            FilterSetPtr spnewValue(new MagicEffectApplyFilterSet);
+            bretVal = spnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (bretVal && entryValid && !spnewValue->IsEmpty())
+                aMapToLoad.SetAt(key, spnewValue);
         }
-        arDataValid = arDataValid && bLoadOk;
+        arDataValid = arDataValid && entryValid;
     }
     return bretVal;
 }

@@ -92,19 +92,19 @@ extern Object* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 extern unsigned char BehaviorGraphSwapSetupFunctor_vftable[];
 void BShkbUtils_GraphInspection(void*, void*, void*);
 
-void BSBehaviorGraphSwapUtils_OncePerLoadSetUpBehaviorGraphSwap(void* apArg1)
+void BSBehaviorGraphSwapUtils_OncePerLoadSetUpBehaviorGraphSwap(void* arCharacterToSetup)
 {
-    StackObj30 tmp;
-    StackObj20 tmp2;
-    tmp.m0 = BehaviorGraphSwapSetupFunctor_vftable;
-    tmp2.m0 = 0.0f;
-    tmp2.m4 = 0x1010100;
-    tmp2.m8 = 0x0; tmp2.m8_hi = 0x1;
-    tmp2.mb = 0x0; tmp2.mb_hi = 0x0;
-    tmp2.ma = 1;
-    tmp.m8 = &BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction->m8;
-    tmp.m10 = 0;
-    BShkbUtils_GraphInspection(&tmp2, apArg1, &tmp);
+    StackObj30 taggingFunctor;
+    StackObj20 taggingConfiguration;
+    taggingFunctor.m0 = BehaviorGraphSwapSetupFunctor_vftable;
+    taggingConfiguration.m0 = 0.0f;
+    taggingConfiguration.m4 = 0x1010100;
+    taggingConfiguration.m8 = 0x0; taggingConfiguration.m8_hi = 0x1;
+    taggingConfiguration.mb = 0x0; taggingConfiguration.mb_hi = 0x0;
+    taggingConfiguration.ma = 1;
+    taggingFunctor.m8 = &BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction->m8;
+    taggingFunctor.m10 = 0;
+    BShkbUtils_GraphInspection(&taggingConfiguration, arCharacterToSetup, &taggingFunctor);
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_OncePerLoadSetUpBehaviorGraphSwap
 
@@ -131,20 +131,20 @@ struct StackObj30
 extern unsigned char BehaviorGraphSwapInstanceInitializationFunctor_vftable[];
 void BShkbUtils_GraphInspection(void*, void*, void*);
 
-int BSBehaviorGraphSwapUtils_InitializeBehaviorSwapForInstance(void* apArg1, void* apArg2)
+int BSBehaviorGraphSwapUtils_InitializeBehaviorSwapForInstance(void* arCharacterToSetup, void* arInstanceDataLock)
 {
-    StackObj30 tmp;
-    StackObj20 tmp2;
-    tmp.m8 = apArg2;
-    tmp2.m0 = 0.0f;
-    tmp2.m4 = 0x1010100;
-    tmp2.m8 = 0x0; tmp2.m8_hi = 0x1;
-    tmp2.mb = 0x0; tmp2.mb_hi = 0x0;
-    tmp2.ma = 1;
-    tmp.m0 = BehaviorGraphSwapInstanceInitializationFunctor_vftable;
-    tmp.m10 = 0;
-    BShkbUtils_GraphInspection(&tmp2, apArg1, &tmp);
-    return tmp.m10;
+    StackObj30 initializingFunctor;
+    StackObj20 taggingConfiguration;
+    initializingFunctor.m8 = arInstanceDataLock;
+    taggingConfiguration.m0 = 0.0f;
+    taggingConfiguration.m4 = 0x1010100;
+    taggingConfiguration.m8 = 0x0; taggingConfiguration.m8_hi = 0x1;
+    taggingConfiguration.mb = 0x0; taggingConfiguration.mb_hi = 0x0;
+    taggingConfiguration.ma = 1;
+    initializingFunctor.m0 = BehaviorGraphSwapInstanceInitializationFunctor_vftable;
+    initializingFunctor.m10 = 0;
+    BShkbUtils_GraphInspection(&taggingConfiguration, arCharacterToSetup, &initializingFunctor);
+    return initializingFunctor.m10;
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_InitializeBehaviorSwapForInstance
 
@@ -368,13 +368,13 @@ struct Handle {
 
 Handle* SubgraphIdentifier_ctor_uint64(Handle* result, uint64_t key);
 
-bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* self, uint64_t* out)
+bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* self, uint64_t* arIdentifier)
 {
     uint64_t key = *self;
     Handle handle;
     uint64_t arg = key ? ~key : 0;
     uint64_t value = SubgraphIdentifier_ctor_uint64(&handle, arg)->value;
-    *out = value;
+    *arIdentifier = value;
     return value != 0;
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID
@@ -397,10 +397,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call(void* context, ManagedObject* const& object)
+bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -417,10 +417,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl(ManagedObject* const& object)
+bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -525,13 +525,13 @@ void BSBehaviorGraphSwapSingleton_InitializeGraphSwapData(BehaviorGraphManager* 
                    BehaviorGraphInstance* instance, BehaviorGraphContext* context);
 
 void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphSwapInstanceInitializationFunctor* functor,
-                   BehaviorGraphContext* context, const GraphNode* node)
+                   BehaviorGraphContext* arContext, const GraphNode* arGenerator)
 {
-    if (!functor->initialized && node->type == 0x16) {
+    if (!functor->initialized && arGenerator->type == 0x16) {
         functor->initialized = true;
-        BehaviorGraph* graph = BShkbAnimationGraphHelpers_GetGraphFromContext(context);
+        BehaviorGraph* graph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
         if (graph)
-            BSBehaviorGraphSwapSingleton_InitializeGraphSwapData(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, graph, functor->instance, context);
+            BSBehaviorGraphSwapSingleton_InitializeGraphSwapData(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, graph, functor->instance, arContext);
     }
 }
 }   // namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_operator_call
@@ -703,11 +703,11 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstr
 unsigned __int64 hkbGenerator_dtor(void*);
 unsigned __int64 hkbStateMachine_dtor(void*);
 
-void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(StateMachineDefaultConstruction* apThis)
+void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(StateMachineDefaultConstruction* apPtr)
 {
-	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->ReferencePoseGenerator);
+	unsigned __int64 k1502 = hkbGenerator_dtor(&apPtr->ReferencePoseGenerator);
 	unsigned __int64 v0 = k1502;
-	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->SwapStateMachineTemplate);
+	unsigned __int64 r1 = hkbStateMachine_dtor(&apPtr->SwapStateMachineTemplate);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }

@@ -616,9 +616,9 @@ public:
 // src: RTTI (slot 7 of ImageSpaceEffectScalableAmbientObscuranceCS's vtable) and a reasoned name. Hands the constants
 // the given compute pass reads to the renderer: the parameters (passes 0-4), the projection (5-6) or the view
 // parameters (7-9).
-void SetupPassConstants(ImageSpaceEffectScalableAmbientObscuranceCS* effect, uint32_t pass)
+void SetupPassConstants(ImageSpaceEffectScalableAmbientObscuranceCS* effect, uint32_t aEffect)
 {
-    switch (pass) {
+    switch (aEffect) {
     case 5:
     case 6:
         BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->projection, 0x40);

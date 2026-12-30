@@ -108,8 +108,8 @@ void RefrInteraction::BeginInteractionFinalize(TESObjectREFR& arRef)
     }
     if (bHasInteraction)
     {
-        BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> spInteraction;
-        if (arRef.GetInteraction(spInteraction))
-            spInteraction->OnBeginInteractionFinalize();
+        BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> spint;
+        if (arRef.GetInteraction(spint))
+            spint->OnBeginInteractionFinalize();
     }
 }

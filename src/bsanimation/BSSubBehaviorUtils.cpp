@@ -41,11 +41,11 @@ struct Object
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(Object*, unsigned __int64, unsigned int);
 
-Object* BSStaticStringT_1024_ctor(Object* apThis, unsigned __int64 auiArg1)
+Object* BSStaticStringT_1024_ctor(Object* apThis, unsigned __int64 apString)
 {
 	apThis->u400 = 0;
 	apThis->u408 = 0;
-	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, auiArg1, 0);
+	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, apString, 0);
 	return apThis;
 }
 }   // namespace ns_BSStaticStringT_1024_ctor
@@ -63,11 +63,11 @@ struct Object
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(Object*, unsigned __int64, unsigned int);
 
-Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, unsigned __int64 auiArg1)
+Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, unsigned __int64 apString)
 {
 	apThis->u400 = 0;
 	apThis->u408 = 0;
-	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, auiArg1, 0);
+	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, apString, 0);
 	return apThis;
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor

@@ -16,9 +16,9 @@ public:
     virtual ~hclBoneSpaceSkinPNOperator();
 };
 
-void finishLoadedObjecthclBoneSpaceSkinPNOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclBoneSpaceSkinPNOperator(void* p, int finishing)
 {
-    ::new (a_object) hclBoneSpaceSkinPNOperator(a_flag);
+    ::new (p) hclBoneSpaceSkinPNOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclBoneSpaceSkinPNOperator
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclBoneSpaceSkinPNOperator()
 {
-    uint64_t buffer[22];
-    hclBoneSpaceSkinPNOperator* object = ::new (buffer) hclBoneSpaceSkinPNOperator(0);
+    uint64_t u[22];
+    hclBoneSpaceSkinPNOperator* object = ::new (u) hclBoneSpaceSkinPNOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclBoneSpaceSkinPNOperator

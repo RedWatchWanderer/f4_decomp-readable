@@ -12,10 +12,10 @@ namespace ns_finishLoadedObjecthkbGravityModifier {
 
 void hkbGravityModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbGravityModifier(void* apThis)
+void finishLoadedObjecthkbGravityModifier(void* p)
 {
-	if (apThis)
-		hkbGravityModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbGravityModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbGravityModifier
 
@@ -30,9 +30,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGravityModifier(Object* apArg1)
+void cleanupLoadedObjecthkbGravityModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbGravityModifier
 
@@ -53,8 +53,8 @@ private:
 void* getVtablehkbGravityModifier()
 {
 	hkFinishLoadedObjectFlag flag = { 0 };
-	hkbGravityModifier shape(flag);
-	return *(void**)&shape;
+	hkbGravityModifier u(flag);
+	return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbGravityModifier
 

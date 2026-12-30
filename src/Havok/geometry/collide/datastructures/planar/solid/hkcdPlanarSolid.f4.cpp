@@ -420,15 +420,15 @@ void hkcdPlanarSolid::optimizeStorage()
     const int numNodes = m_nodes->m_storage.getSize();
     hkArray<Node> newNodes;
     newNodes.reserve(numNodes);
-    hkArray<NodeId> remapTable;
-    remapTable.setSize(numNodes, NodeId::invalid());
+    hkArray<NodeId> newFromOldId;
+    newFromOldId.setSize(numNodes, NodeId::invalid());
 
     // Copy the allocated nodes and remember where each one went.
     for (int ni = 0, k = 0; ni < numNodes; ni++) {
         const Node& node = m_nodes->m_storage[ni];
         if (node.m_typeAndFlags != NODE_TYPE_FREE) {
             newNodes.pushBack(node);
-            remapTable[ni] = NodeId(k++);
+            newFromOldId[ni] = NodeId(k++);
         }
     }
 
@@ -436,17 +436,17 @@ void hkcdPlanarSolid::optimizeStorage()
     for (int i = 0; i < newNodes.getSize(); i++) {
         Node& node = newNodes[i];
         if (node.m_left.isValid()) {
-            node.m_left = remapTable[node.m_left.value()];
+            node.m_left = newFromOldId[node.m_left.value()];
         }
         if (node.m_right.isValid()) {
-            node.m_right = remapTable[node.m_right.value()];
+            node.m_right = newFromOldId[node.m_right.value()];
         }
         if (node.m_parent.isValid()) {
-            node.m_parent = remapTable[node.m_parent.value()];
+            node.m_parent = newFromOldId[node.m_parent.value()];
         }
     }
     if (m_rootNodeId.isValid()) {
-        m_rootNodeId = remapTable[m_rootNodeId.value()];
+        m_rootNodeId = newFromOldId[m_rootNodeId.value()];
     }
 
     m_nodes->swapStorage(newNodes);

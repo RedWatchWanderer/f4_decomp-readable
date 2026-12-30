@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbRotateCharacterModifier(Object* apArg1)
+void cleanupLoadedObjecthkbRotateCharacterModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier
 
@@ -58,8 +58,8 @@ void* getVtablehkbRotateCharacterModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbRotateCharacterModifier obj(flag);
-	return *(void**)(&obj);
+	hkbRotateCharacterModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbRotateCharacterModifier
 

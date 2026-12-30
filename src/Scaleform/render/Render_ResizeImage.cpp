@@ -622,13 +622,13 @@ struct Buffer
     unsigned long long capacity;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Buffer* buffer, unsigned long long size, unsigned long long extra)
+void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Buffer* buffer, unsigned long long cap, unsigned long long extraTail)
 {
-    if (size > buffer->capacity)
+    if (cap > buffer->capacity)
     {
         if (buffer->data)
             Scaleform_Memory_pGlobalHeap->Deallocate(buffer->data);
-        buffer->capacity = size + extra;
+        buffer->capacity = cap + extraTail;
         buffer->data = buffer->capacity ? Scaleform_Memory_pGlobalHeap->Allocate(buffer->capacity, 2) : 0;
     }
     buffer->used = 0;
@@ -770,8 +770,8 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* arg_rdx) {
-    void* rdi = arg_rdx;
+void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size) {
+    void* rdi = size;
     TargetObject* rbx = self;
 
     Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(rbx);
@@ -791,8 +791,8 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(TargetObject* self, void* arg_rdx) {
-    void* rdi = arg_rdx;
+void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(TargetObject* self, void* size) {
+    void* rdi = size;
     TargetObject* rbx = self;
 
     Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(rbx);
@@ -812,8 +812,8 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObject* self, void* arg_rdx) {
-    void* rdi = arg_rdx;
+void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObject* self, void* size) {
+    void* rdi = size;
     TargetObject* rbx = self;
 
     Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(rbx);
@@ -899,24 +899,24 @@ void Scaleform_Render_ImageResizeFilter2x2(uint8_t* destination, int32_t width, 
                    PixelConverter converter);
 
 // Copies a source image of the given format (1-4) into the destination; empty sizes do nothing.
-void Scaleform_Render_ResizeImageBox(uint8_t* destination, int32_t width, int32_t height, int32_t destinationPitch, const uint8_t* source,
-                   int32_t sourceWidth, int32_t sourceHeight, int32_t sourcePitch, int32_t format)
+void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t dstHeight, int32_t dstPitch, const uint8_t* pSrc,
+                   int32_t srcWidth, int32_t srcHeight, int32_t srcPitch, int32_t type)
 {
-    if (width <= 0 || height <= 0 || sourceWidth <= 0 || sourceHeight <= 0)
+    if (dstWidth <= 0 || dstHeight <= 0 || srcWidth <= 0 || srcHeight <= 0)
         return;
-    switch (format)
+    switch (type)
     {
     case 1:
-        Scaleform_Render_ImageResizeFilter2x2(destination, width, height, destinationPitch, 3, source, sourceWidth, sourceHeight, sourcePitch, 3, Scaleform_Render_PixelFilterBilinearRGB24);
+        Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 3, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBilinearRGB24);
         break;
     case 2:
-        Scaleform_Render_ImageResizeFilter2x2(destination, width, height, destinationPitch, 4, source, sourceWidth, sourceHeight, sourcePitch, 4, Scaleform_Render_PixelFilterBilinearRGBA32);
+        Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 4, Scaleform_Render_PixelFilterBilinearRGBA32);
         break;
     case 3:
-        Scaleform_Render_ImageResizeFilter2x2(destination, width, height, destinationPitch, 4, source, sourceWidth, sourceHeight, sourcePitch, 3, Scaleform_Render_PixelFilterBilinearRGBtoRGBA32);
+        Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBilinearRGBtoRGBA32);
         break;
     case 4:
-        Scaleform_Render_ImageResizeFilter2x2(destination, width, height, destinationPitch, 1, source, sourceWidth, sourceHeight, sourcePitch, 1, Scaleform_Render_PixelFilterBilinearGray8);
+        Scaleform_Render_ImageResizeFilter2x2(pDst, dstWidth, dstHeight, dstPitch, 1, pSrc, srcWidth, srcHeight, srcPitch, 1, Scaleform_Render_PixelFilterBilinearGray8);
         break;
     }
 }
@@ -938,24 +938,24 @@ void Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(uint
                    PixelConverter converter);
 
 // Copies a source image of the given format (1-4) into the destination; empty sizes do nothing.
-void Scaleform_Render_ResizeImageBox(uint8_t* destination, int32_t width, int32_t height, int32_t destinationPitch, const uint8_t* source,
-                   int32_t sourceWidth, int32_t sourceHeight, int32_t sourcePitch, int32_t format)
+void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t dstHeight, int32_t dstPitch, const uint8_t* pSrc,
+                   int32_t srcWidth, int32_t srcHeight, int32_t srcPitch, int32_t type)
 {
-    if (width <= 0 || height <= 0 || sourceWidth <= 0 || sourceHeight <= 0)
+    if (dstWidth <= 0 || dstHeight <= 0 || srcWidth <= 0 || srcHeight <= 0)
         return;
-    switch (format)
+    switch (type)
     {
     case 1:
-        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(destination, width, height, destinationPitch, 3, source, sourceWidth, sourceHeight, sourcePitch, 3, Scaleform_Render_PixelFilterBoxRGB24);
+        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 3, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBoxRGB24);
         break;
     case 2:
-        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(destination, width, height, destinationPitch, 4, source, sourceWidth, sourceHeight, sourcePitch, 4, Scaleform_Render_PixelFilterBoxRGBA32);
+        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 4, Scaleform_Render_PixelFilterBoxRGBA32);
         break;
     case 3:
-        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(destination, width, height, destinationPitch, 4, source, sourceWidth, sourceHeight, sourcePitch, 3, Scaleform_Render_PixelFilterBoxRGBtoRGBA32);
+        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 4, pSrc, srcWidth, srcHeight, srcPitch, 3, Scaleform_Render_PixelFilterBoxRGBtoRGBA32);
         break;
     case 4:
-        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(destination, width, height, destinationPitch, 1, source, sourceWidth, sourceHeight, sourcePitch, 1, Scaleform_Render_PixelFilterBoxGray8);
+        Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char(pDst, dstWidth, dstHeight, dstPitch, 1, pSrc, srcWidth, srcHeight, srcPitch, 1, Scaleform_Render_PixelFilterBoxGray8);
         break;
     }
 }

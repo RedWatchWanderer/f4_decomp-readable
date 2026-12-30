@@ -345,8 +345,8 @@ void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
         MemoryManager::AutoScrapBuffer buffer(size, 8);
         void* data = buffer.GetPtr();
         file->GetChunkData(data, size);
-        PathingStreamMasterFileRead stream(data, file);
-        navmesh->Read(stream);
+        PathingStreamMasterFileRead readHelper(data, file);
+        navmesh->Read(readHelper);
         embeddedNavmesh = navmesh;
     }
 }

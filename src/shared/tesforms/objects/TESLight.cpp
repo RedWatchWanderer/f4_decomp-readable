@@ -44,10 +44,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLight_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESLight_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -60,10 +60,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLight_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESLight_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -422,26 +422,26 @@ bool BGSOpenCloseForm_SetOpenState(void* object, bool flag, int zero);
 bool TESObjectREFR_HasLight(void* object);
 void TaskQueueInterface_QueueAddOrRemoveLight(void* manager, void* object, bool mode, int zero);
 
-void TESObjectLIGH_SwitchLight(TESObjectREFR& object, bool flag)
+void TESObjectLIGH_SwitchLight(TESObjectREFR& arLight, bool abOff)
 {
-    if (object.data_pObjectReference->formType != 0x22)
+    if (arLight.data_pObjectReference->formType != 0x22)
         return;
 
-    if (BGSOpenCloseForm_SetOpenState(&object, flag, 0))
+    if (BGSOpenCloseForm_SetOpenState(&arLight, abOff, 0))
         return;
 
-    if (flag && TESObjectREFR_HasLight(&object))
+    if (abOff && TESObjectREFR_HasLight(&arLight))
     {
-        TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, &object, false, 0);
+        TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, &arLight, false, 0);
         return;
     }
 
-    if (object.unk460() == 0)
+    if (arLight.unk460() == 0)
         return;
-    if (TESObjectREFR_HasLight(&object))
+    if (TESObjectREFR_HasLight(&arLight))
         return;
 
-    TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, &object, true, 0);
+    TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, &arLight, true, 0);
 }
 }   // namespace ns_TESObjectLIGH_SwitchLight
 
@@ -573,11 +573,11 @@ struct Geometry : NiAVObject
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 extern Color NiColor_BLACK;
 
-void TESObjectLIGH_StopParticlesRecursive(NiNode* node)
+void TESObjectLIGH_StopParticlesRecursive(NiNode* pNode)
 {
-    for (uint32_t index = 0; index < node->childLimit; ++index)
+    for (uint32_t index = 0; index < pNode->childLimit; ++index)
     {
-        NiAVObject* child = node->children[index].Get();
+        NiAVObject* child = pNode->children[index].Get();
         if (child)
         {
             if (child->AsNode())
@@ -656,10 +656,10 @@ struct TESObjectLIGH
 void TESForm_SaveGame();
 void TESValueForm_SaveGame(void*, unsigned __int64);
 
-void TESObjectLIGH_SaveGame(TESObjectLIGH* apThis, unsigned __int64 auiArg1)
+void TESObjectLIGH_SaveGame(TESObjectLIGH* apThis, unsigned __int64 apSaveGameBuffer)
 {
 	TESForm_SaveGame();
-	TESValueForm_SaveGame(&apThis->ke0, auiArg1);
+	TESValueForm_SaveGame(&apThis->ke0, apSaveGameBuffer);
 }
 }   // namespace ns_TESObjectLIGH_SaveGame
 
@@ -681,10 +681,10 @@ struct TESObjectLIGH
 void TESForm_LoadGame();
 void TESValueForm_LoadGame(void*, unsigned __int64);
 
-void TESObjectLIGH_LoadGame(TESObjectLIGH* apThis, unsigned __int64 auiArg1)
+void TESObjectLIGH_LoadGame(TESObjectLIGH* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	TESForm_LoadGame();
-	TESValueForm_LoadGame(&apThis->ke0, auiArg1);
+	TESValueForm_LoadGame(&apThis->ke0, apLoadGameBuffer);
 }
 }   // namespace ns_TESObjectLIGH_LoadGame
 
@@ -761,23 +761,23 @@ enum COMPONENT_ID
 
 // src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a light, or null.
-BaseFormComponent* GetComponentsLIGH(TESForm* form, unsigned int componentID)
+BaseFormComponent* GetComponentsLIGH(TESForm* apForm, unsigned int auiType)
 {
-    TESObjectLIGH* const item = static_cast<TESObjectLIGH*>(form);
+    TESObjectLIGH* const item = static_cast<TESObjectLIGH*>(apForm);
     BaseFormComponent* component = 0;
-    if (componentID == COMPONENT_ID_CMMS)
+    if (auiType == COMPONENT_ID_CMMS)
         component = static_cast<BGSModelMaterialSwap*>(item);
-    else if (componentID == COMPONENT_ID_CDOF)
+    else if (auiType == COMPONENT_ID_CDOF)
         component = static_cast<BGSDestructibleObjectForm*>(item);
-    else if (componentID == COMPONENT_ID_CKWD)
+    else if (auiType == COMPONENT_ID_CKWD)
         component = static_cast<BGSKeywordForm*>(item);
-    else if (componentID == COMPONENT_ID_CPRS)
+    else if (auiType == COMPONENT_ID_CPRS)
         component = static_cast<BGSPropertySheet*>(item);
-    else if (componentID == COMPONENT_ID_CWGT)
+    else if (auiType == COMPONENT_ID_CWGT)
         component = static_cast<TESWeightForm*>(item);
-    else if (componentID == COMPONENT_ID_CVAL)
+    else if (auiType == COMPONENT_ID_CVAL)
         component = static_cast<TESValueForm*>(item);
-    else if (componentID == COMPONENT_ID_CEQT)
+    else if (auiType == COMPONENT_ID_CEQT)
         component = static_cast<BGSEquipType*>(item);
     return component;
 }
@@ -790,15 +790,15 @@ extern "C" void BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(void* aSelf, voi
 
 // Runs the operation with a context holding the self pointer.
 // src: reasoned name
-void* FindOrCreateNodeByName(void* self, void* arName)
+void* FindOrCreateNodeByName(void* apModel, void* arName)
 {
-    void* result = NULL;
+    void* preturnNode = NULL;
     void* context[3];
-    context[0] = &result;
+    context[0] = &preturnNode;
     context[1] = arName;
-    context[2] = &self;
-    BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(self, context);
-    return result;
+    context[2] = &apModel;
+    BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(apModel, context);
+    return preturnNode;
 }
 }   // namespace ns_FindOrCreateNodeByName
 
@@ -830,14 +830,14 @@ struct NodeVisitor
 
 LoadedNode* BSConnectPoint_FindOrCreateNode(SceneObject*, ResourceName*, const char*, LoadContext*, void*);
 
-uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* object)
+uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* apNode)
 {
     uint32_t result = 0;
-    if (object)
+    if (apNode)
     {
         ContextProvider* provider = *visitor->provider;
         LoadContext* context = provider ? provider->dispatch->getContext(provider) : 0;
-        *visitor->output = BSConnectPoint_FindOrCreateNode(object, visitor->name, 0, context, 0);
+        *visitor->output = BSConnectPoint_FindOrCreateNode(apNode, visitor->name, 0, context, 0);
         if (*visitor->output)
             result = 1;
     }
@@ -864,9 +864,9 @@ struct ResourceVisitor
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(ResourceRegistry* registry, Resource* resource, uint32_t category);
 
-bool TESLight_lambda_53d87973_operator_call(const ResourceVisitor* visitor, Resource* const* entry)
+bool TESLight_lambda_53d87973_operator_call(const ResourceVisitor* visitor, Resource* const* aHandle)
 {
-    Resource* resource = *entry;
+    Resource* resource = *aHandle;
     if (resource)
     {
         ResourceRegistry* registry = reinterpret_cast<ResourceRegistry*>(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registryStorage);
@@ -883,10 +883,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLight_lambda_415731f3_operator_call(const uint32_t& key, void* const& item)
+bool TESLight_lambda_415731f3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -913,10 +913,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLight_lambda_8fc70e00_operator_call(void* context, ManagedObject* const& object)
+bool TESLight_lambda_8fc70e00_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -933,10 +933,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLight_lambda_8fc70e00_helper_func_cdecl(ManagedObject* const& object)
+bool TESLight_lambda_8fc70e00_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -951,9 +951,9 @@ namespace ns_TESLight_lambda_b6687659_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESLight_lambda_b6687659_operator_call(void*, void* entry)
+bool TESLight_lambda_b6687659_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESLight_lambda_b6687659_operator_call
@@ -976,10 +976,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLight_lambda_36399d6b_operator_call(void* context, ManagedObject* const& object)
+bool TESLight_lambda_36399d6b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -996,10 +996,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLight_lambda_36399d6b_helper_func_cdecl(ManagedObject* const& object)
+bool TESLight_lambda_36399d6b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1015,10 +1015,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562
 int BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -1051,13 +1051,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -1065,7 +1065,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329
 
@@ -1091,15 +1091,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSLensFlare(FormReference<BGSLensFlare>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSLensFlare(FormReference<BGSLensFlare>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSLensFlare*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSLensFlare*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1149,12 +1149,12 @@ public:
 
 uint32_t TESLight_lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* object, Visitor* visitor)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visitor* visitor)
 {
     uint32_t result = 0;
-    if (object)
+    if (ap3D)
     {
-        NiNode* node = object->IsNode();
+        NiNode* node = ap3D->IsNode();
         if (node)
         {
             result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
@@ -1282,9 +1282,9 @@ struct FloatHolder {
 
 void SettingHandlerMap_SettingUpdated(FloatHolder* self);
 
-FloatHolder* SettingT_INISettingCollection_operator_assign_float(FloatHolder* self, float value)
+FloatHolder* SettingT_INISettingCollection_operator_assign_float(FloatHolder* self, float afValue)
 {
-    self->value = value;
+    self->value = afValue;
     SettingHandlerMap_SettingUpdated(self);
     return self;
 }
@@ -1294,10 +1294,10 @@ FloatHolder* SettingT_INISettingCollection_operator_assign_float(FloatHolder* se
 namespace ns_Setting_operator_assign_int {
 void SettingHandlerMap_SettingUpdated(void*, int);
 
-void* Setting_operator_assign_int(void* apArg1, int aArg2)
+void* Setting_operator_assign_int(void* apArg1, int aiValue)
 {
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
+    ((int*)((uint8_t*)apArg1 + 8))[0] = aiValue;
+    SettingHandlerMap_SettingUpdated(apArg1, aiValue);
     return apArg1;
 }
 }   // namespace ns_Setting_operator_assign_int
@@ -1731,11 +1731,11 @@ extern float real_44000000;
 extern float NI_TWO_PI_TESLight;
 extern ImageLayout lambda_1472f570_operator_call_helper;
 
-void NiSinCosQ(float value, uint32_t* firstResult, uint32_t* secondResult)
+void NiSinCosQ(float afRadians, uint32_t* arSin, uint32_t* arCos)
 {
-    int32_t index = (int32_t)(real_44000000 / NI_TWO_PI_TESLight * value) & 0x1ff;
-    *firstResult = lambda_1472f570_operator_call_helper.unknown5c09030[index];
-    *secondResult = lambda_1472f570_operator_call_helper.unknown5c09830[index];
+    int32_t index = (int32_t)(real_44000000 / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
+    *arSin = lambda_1472f570_operator_call_helper.unknown5c09030[index];
+    *arCos = lambda_1472f570_operator_call_helper.unknown5c09830[index];
 }
 }   // namespace ns_NiSinCosQ
 
@@ -1745,9 +1745,9 @@ extern float real_44000000;
 extern float NI_TWO_PI_TESLight;
 extern float s_fSinTableA[];
 
-float NiSinQ(float value)
+float NiSinQ(float afRadians)
 {
-    return s_fSinTableA[(int)(real_44000000 / NI_TWO_PI_TESLight * value) & 0x1ff];
+    return s_fSinTableA[(int)(real_44000000 / NI_TWO_PI_TESLight * afRadians) & 0x1ff];
 }
 }   // namespace ns_NiSinQ
 
@@ -1857,9 +1857,9 @@ struct NiLight {
     void NiLight_SetAmbientColor(const Point3& a_point);
 };
 
-void NiLight::NiLight_SetAmbientColor(const Point3& a_point)
+void NiLight::NiLight_SetAmbientColor(const Point3& color)
 {
-    point = a_point;
+    point = color;
 }
 }   // namespace ns_NiLight_SetAmbientColor
 
@@ -1876,11 +1876,11 @@ struct NiPointLight
     void SetAnimOffsets(float afArg1, float afArg2, float afArg3);
 };
 
-void NiPointLight::SetAnimOffsets(float afArg1, float afArg2, float afArg3)
+void NiPointLight::SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2)
 {
-	f17c = afArg1;
-	f180 = afArg2;
-	f184 = afArg3;
+	f17c = afOffset0;
+	f180 = afOffset1;
+	f184 = afOffset2;
 }
 }   // namespace ns_NiPointLight_SetAnimOffsets
 
@@ -1894,9 +1894,9 @@ struct NiPointLight
     void NiPointLight_SetConstantAttenuation(float v);
 };
 
-void NiPointLight::NiPointLight_SetConstantAttenuation(float v)
+void NiPointLight::NiPointLight_SetConstantAttenuation(float fC)
 {
-    m_fAtten0 = v;
+    m_fAtten0 = fC;
 }
 }   // namespace ns_NiPointLight_SetConstantAttenuation
 
@@ -1946,9 +1946,9 @@ struct NiLight {
     void NiLight_SetDiffuseColor(const Point3& a_point);
 };
 
-void NiLight::NiLight_SetDiffuseColor(const Point3& a_point)
+void NiLight::NiLight_SetDiffuseColor(const Point3& color)
 {
-    point = a_point;
+    point = color;
 }
 }   // namespace ns_NiLight_SetDiffuseColor
 
@@ -2003,9 +2003,9 @@ struct NiLight {
     void NiLight_SetDimmer(float a_value);
 };
 
-void NiLight::NiLight_SetDimmer(float a_value)
+void NiLight::NiLight_SetDimmer(float fDimmer)
 {
-    m_fDimmer = a_value;
+    m_fDimmer = fDimmer;
 }
 }   // namespace ns_NiLight_SetDimmer
 
@@ -2062,9 +2062,9 @@ struct TESObjectLIGH {
     void TESObjectLIGH_SetDynamic(bool a_set);
 };
 
-void TESObjectLIGH::TESObjectLIGH_SetDynamic(bool a_set)
+void TESObjectLIGH::TESObjectLIGH_SetDynamic(bool abVal)
 {
-    if (a_set) {
+    if (abVal) {
         data_flags |= 0x1;
     } else {
         data_flags &= ~0x1u;
@@ -2147,9 +2147,9 @@ struct NiPointLight {
     void NiPointLight_SetLinearAttenuation(float a_value);
 };
 
-void NiPointLight::NiPointLight_SetLinearAttenuation(float a_value)
+void NiPointLight::NiPointLight_SetLinearAttenuation(float fL)
 {
-    m_fAtten1 = a_value;
+    m_fAtten1 = fL;
 }
 }   // namespace ns_NiPointLight_SetLinearAttenuation
 
@@ -2162,7 +2162,7 @@ struct TESObjectLIGH {
     void SetSound(BGSSoundDescriptorForm* v);
 };
 
-void TESObjectLIGH::SetSound(BGSSoundDescriptorForm* v) { pSound = v; }
+void TESObjectLIGH::SetSound(BGSSoundDescriptorForm* apSound) { pSound = apSound; }
 }   // namespace ns_TESObjectLIGH_SetSound
 
 // @f4 0x1403234a0
@@ -2212,9 +2212,9 @@ struct NiLight {
     void NiLight_SetSpecularColor(const Point3& a_point);
 };
 
-void NiLight::NiLight_SetSpecularColor(const Point3& a_point)
+void NiLight::NiLight_SetSpecularColor(const Point3& color)
 {
-    point = a_point;
+    point = color;
 }
 }   // namespace ns_NiLight_SetSpecularColor
 

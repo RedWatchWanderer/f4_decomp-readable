@@ -656,10 +656,10 @@ void NiOldAnimationConverter::ConvertRollController(NiRollController* pkControll
                 NiFloatInterpolator* pkRollInterp = new NiFloatInterpolator(pkFloatData);
                 pkLookAtInterp->SetRollInterpolator(pkRollInterp);
                 SynchronizeTimeControllers(pkController, pkTransformController);
-                float fBeginKeyTime;
-                float fEndKeyTime;
-                pkLookAtInterp->GetActiveTimeRange(fBeginKeyTime, fEndKeyTime, true);
-                pkLookAtInterp->GuaranteeTimeRange(fBeginKeyTime, fEndKeyTime);
+                float fStart;
+                float fEnd;
+                pkLookAtInterp->GetActiveTimeRange(fStart, fEnd, true);
+                pkLookAtInterp->GuaranteeTimeRange(fStart, fEnd);
                 pkTransformController->ResetTimeExtrema();
                 pkLookAtInterp->Collapse();
                 break;

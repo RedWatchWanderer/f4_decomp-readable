@@ -433,28 +433,28 @@ namespace hkcdSimdTreeUtils
 	__forceinline void processAA(
 		const hkcdSimdTree::Node* nodes,
 		const hkcdSimdTree::Node& node,
-		unsigned int* __restrict& sameTop,
-		unsigned int* __restrict& topA,
-		unsigned int* __restrict& topB,
+		unsigned int* __restrict& stack,
+		unsigned int* __restrict& stackA,
+		unsigned int* __restrict& stackB,
 		QUERY& query)
 	{
 		hkIntVector data; data.load<4>(node.m_data);
 		hkIntVector dataMasked; dataMasked.setShiftLeft32<31>(data);
 		hkIntVector dataValues; dataValues.setShiftRight32<1>(data);
-		hkcdSimdTree::TransposedAabb b[4];
-		b[0].splat<0>(node);
-		b[1].splat<1>(node);
-		b[2].splat<2>(node);
-		b[3].splat<3>(node);
+		hkcdSimdTree::TransposedAabb aabbT[4];
+		aabbT[0].splat<0>(node);
+		aabbT[1].splat<1>(node);
+		aabbT[2].splat<2>(node);
+		aabbT[3].splat<3>(node);
 		hkVector4fComparison validInternals; validInternals.setAndNot(dataMasked.equalZeroS32(), dataValues.equalZeroS32());
 		hkVector4ComparisonMask::Mask maskInt = validInternals.getMask();
-		hkIntVector sameIds;
-		int nSame = COMPACT::compactAndCount(validInternals, dataValues, &sameIds);
-		sameIds.store<4, HK_IO_NATIVE_ALIGNED>(sameTop);
-		sameTop += nSame;
-		processAxAs<COMPACT, 0, 0, 0, 0, 0>(nodes, query, topA, topB, sameTop, b, node, dataValues, validInternals, maskInt);
-		processAxAs<COMPACT, 1, 8, 16, 8, 0>(nodes, query, topA, topB, sameTop, b, node, dataValues, validInternals, maskInt);
-		processAxAs<COMPACT, 2, 8, 4, 32, 0>(nodes, query, topA, topB, sameTop, b, node, dataValues, validInternals, maskInt);
+		hkIntVector internalsValues;
+		int nSame = COMPACT::compactAndCount(validInternals, dataValues, &internalsValues);
+		internalsValues.store<4, HK_IO_NATIVE_ALIGNED>(stack);
+		stack += nSame;
+		processAxAs<COMPACT, 0, 0, 0, 0, 0>(nodes, query, stackA, stackB, stack, aabbT, node, dataValues, validInternals, maskInt);
+		processAxAs<COMPACT, 1, 8, 16, 8, 0>(nodes, query, stackA, stackB, stack, aabbT, node, dataValues, validInternals, maskInt);
+		processAxAs<COMPACT, 2, 8, 4, 32, 0>(nodes, query, stackA, stackB, stack, aabbT, node, dataValues, validInternals, maskInt);
 	}
 
 	template void processAA<CompactAndCount_GenericSimd, BufferedQuery>(

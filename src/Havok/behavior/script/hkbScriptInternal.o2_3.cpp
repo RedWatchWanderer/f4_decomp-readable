@@ -89,10 +89,10 @@ struct Object
 };
 
 
-void* hkbInternal_hks_Method_fixLineInfoPointer(Object* apArg1)
+void* hkbInternal_hks_Method_fixLineInfoPointer(Object* d)
 {
-    apArg1->m10 = &apArg1->m48;
-    return &apArg1->m48;
+    d->m10 = &d->m48;
+    return &d->m48;
 }
 }   // namespace ns_hkbInternal_hks_Method_fixLineInfoPointer
 
@@ -106,11 +106,11 @@ struct DebugInfo
     uint64_t localInfo_data;
 };
 
-void hkbInternal_hks_Method_fixLocalInfoPointer(DebugInfo* object)
+void hkbInternal_hks_Method_fixLocalInfoPointer(DebugInfo* d)
 {
-    uint64_t offset = object->lineInfo_size;
+    uint64_t offset = d->lineInfo_size;
     offset += 0x12;
-    object->localInfo_data = (uint64_t)object + offset * 4;
+    d->localInfo_data = (uint64_t)d + offset * 4;
 }
 }   // namespace ns_hkbInternal_hks_Method_fixLocalInfoPointer
 
@@ -171,9 +171,9 @@ struct lua_State
 
 void hkbInternal_hks_MemoryManager_release(void*);
 
-void hkbInternal_hks_freeMemoryNoHeader(lua_State* apArg1)
+void hkbInternal_hks_freeMemoryNoHeader(lua_State* s)
 {
-    hkbInternal_hks_MemoryManager_release(apArg1->m10);
+    hkbInternal_hks_MemoryManager_release(s->m10);
 }
 }   // namespace ns_hkbInternal_hks_freeMemoryNoHeader
 
@@ -189,9 +189,9 @@ struct lua_State
 
 void hkbInternal_hks_MemoryManager_release(void*);
 
-void hkbInternal_hks_freeNoSweeper(lua_State* apArg1)
+void hkbInternal_hks_freeNoSweeper(lua_State* s)
 {
-    hkbInternal_hks_MemoryManager_release(apArg1->m10);
+    hkbInternal_hks_MemoryManager_release(s->m10);
 }
 }   // namespace ns_hkbInternal_hks_freeNoSweeper
 
@@ -353,27 +353,27 @@ struct HksClosure {
 };
 #pragma pack(pop)
 
-extern "C" HksObject* hkbInternal_hks_CallStack_functionReturn(CallStack* state, lua_State* stack, int maxCount, HksObject* src, bool hasClosure, HksClosure** outClosure, void** outPc) {
+extern "C" HksObject* hkbInternal_hks_CallStack_functionReturn(CallStack* state, lua_State* s, int numReturnValues, HksObject* results, bool restoreTop, HksClosure** out_func, void** out_pc) {
     ActivationRecord* ci = state->ci;
     uint32_t nresults = ci->m_numExpectedReturns;
-    uint32_t avail = static_cast<uint32_t>(stack->top - src);
-    uint32_t count = avail < maxCount ? avail : maxCount;
+    uint32_t avail = static_cast<uint32_t>(s->top - results);
+    uint32_t count = avail < numReturnValues ? avail : numReturnValues;
     uint32_t toCopy = count < nresults ? count : nresults;
 
-    HksObject* dst = stack->base - (ci->m_numVarargs + 1);
+    HksObject* dst = s->base - (ci->m_numVarargs + 1);
     for (uint32_t i = 0; i < toCopy; ++i) {
-        dst[i] = src[i];
+        dst[i] = results[i];
     }
 
     HksObject* oldBase = ci->m_base;
     HksClosure* cl = nullptr;
-    if (hasClosure) {
+    if (restoreTop) {
         cl = *reinterpret_cast<HksClosure**>(reinterpret_cast<char*>(oldBase) - 8);
     }
 
     HksObject* newTop;
     if (nresults != 0xffffffffu) {
-        if (hasClosure) {
+        if (restoreTop) {
             newTop = oldBase + (static_cast<uint64_t>(cl->maxStack) + static_cast<int64_t>(ci->m_numVarargs));
         } else {
             newTop = dst + nresults;
@@ -385,10 +385,10 @@ extern "C" HksObject* hkbInternal_hks_CallStack_functionReturn(CallStack* state,
         newTop = dst + toCopy;
     }
 
-    *outClosure = cl;
-    *outPc = ci->m_returnAddress;
-    stack->base = oldBase;
-    stack->top = newTop;
+    *out_func = cl;
+    *out_pc = ci->m_returnAddress;
+    s->base = oldBase;
+    s->top = newTop;
     state->ci = ci - 1;
     return oldBase;
 }
@@ -475,11 +475,11 @@ namespace hkbInternal
 
 extern hkbInternal::HksObject hkbInternal_hks_NilValue;
 
-hkbInternal::HksObject hkbInternal::hks::StructInst::getArrayValue(int index) const
+hkbInternal::HksObject hkbInternal::hks::StructInst::getArrayValue(int k) const
 {
     HashTable* table = this->hashtable;
     if (table)
-        return table->getArrayValue(index);
+        return table->getArrayValue(k);
     return hkbInternal_hks_NilValue;
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getArrayValue
@@ -817,9 +817,9 @@ public:
 };
 
 // The header of the block the array's element data was allocated in.
-HksObject* hkbInternal_hks_CallStack_getCurrentFunction(const void* apUnused, const lua_State* apArray)
+HksObject* hkbInternal_hks_CallStack_getCurrentFunction(const void* apUnused, const lua_State* s)
 {
-    return (HksObject*)((char*)apArray->m_pData - 0x10);
+    return (HksObject*)((char*)s->m_pData - 0x10);
 }
 }   // namespace ns_hkbInternal_hks_CallStack_getCurrentFunction
 
@@ -1048,9 +1048,9 @@ public:
     iterator getEndIterator()
     {
         if (m_last) {
-            iterator it(this, m_current, m_top, m_size);
-            it.prev();
-            return it;
+            iterator result(this, m_current, m_top, m_size);
+            result.prev();
+            return result;
         }
         return iterator(this, 0, 0, 0);
     }
@@ -1141,9 +1141,9 @@ public:
     iterator getEndIterator()
     {
         if (m_last) {
-            iterator it(this, m_current, m_top, m_size);
-            it.prev();
-            return it;
+            iterator result(this, m_current, m_top, m_size);
+            result.prev();
+            return result;
         }
         return iterator(this, 0, 0, 0);
     }
@@ -1234,9 +1234,9 @@ public:
     iterator getEndIterator()
     {
         if (m_last) {
-            iterator it(this, m_current, m_top, m_size);
-            it.prev();
-            return it;
+            iterator result(this, m_current, m_top, m_size);
+            result.prev();
+            return result;
         }
         return iterator(this, 0, 0, 0);
     }
@@ -1330,9 +1330,9 @@ public:
     iterator getEndIterator()
     {
         if (m_last) {
-            iterator it(this, m_current, m_top, m_size);
-            it.prev();
-            return it;
+            iterator result(this, m_current, m_top, m_size);
+            result.prev();
+            return result;
         }
         return iterator(this, 0, 0, 0);
     }
@@ -1618,12 +1618,12 @@ hksInstruction* getNextInstruction(lua_State* s, const Method* method, hksInstru
 using namespace hkbInternal;
 
 // src: PC_PDB_2019 0x141a4fa40
-hksInstruction* hks::getNextInstruction(lua_State* s, const Method* method, hksInstruction* ip, int& status, size_t offset) {
-    hksInstruction* next = ip + offset;
-    if (next < method->m_instructions + method->m_numInstructions)
+hksInstruction* hks::getNextInstruction(lua_State* s, const Method* fun, hksInstruction* i, int& result, size_t count) {
+    hksInstruction* next = i + count;
+    if (next < fun->m_instructions + fun->m_numInstructions)
         return next;
     hksi_lua_pushlstring(s, "Malformed bytecode stream", 25);
-    status = 0;
+    result = 0;
     return 0;
 }
 }   // namespace ns_hkbInternal_hks_getNextInstruction
@@ -3249,29 +3249,29 @@ static __forceinline hkbInternal::hks::UserData* asUserData(hkbInternal::HksObje
 // src: PC_PDB_2019 0x141a50890
 hkbInternal::HksObject gettable_event(
     hkbInternal::lua_State* s,
-    hkbInternal::HksObject t,
-    const hkbInternal::HksObject* k,
-    const hkbInternal::hksInstruction* pc,
-    uint32_t meta) {
-    if (getType(t) == 5U) {
+    hkbInternal::HksObject table,
+    const hkbInternal::HksObject* key,
+    const hkbInternal::hksInstruction* PC,
+    uint32_t counter) {
+    if (getType(table) == 5U) {
         {
-            hkbInternal::HksObject res = asTable(t)->getValue(k);
-            if ((res.t & 0xfU) != 0U) {
-                return res;
+            hkbInternal::HksObject v = asTable(table)->getValue(key);
+            if ((v.t & 0xfU) != 0U) {
+                return v;
             }
         }
-        return hkbInternal::hks::gettable_event_outofline_table(s, t, k, pc, meta);
+        return hkbInternal::hks::gettable_event_outofline_table(s, table, key, PC, counter);
     }
-    if (getType(t) == 12U) {
+    if (getType(table) == 12U) {
         {
-            hkbInternal::HksObject res = asStruct(t)->getValue(k);
-            if ((res.t & 0xfU) != 0U) {
-                return res;
+            hkbInternal::HksObject v = asStruct(table)->getValue(key);
+            if ((v.t & 0xfU) != 0U) {
+                return v;
             }
         }
-        return hkbInternal::hks::gettable_event_outofline_struct(s, t, k, pc, meta);
+        return hkbInternal::hks::gettable_event_outofline_struct(s, table, key, PC, counter);
     }
-    return hkbInternal::hks::gettable_event_outofline_other(s, t, k, pc, meta);
+    return hkbInternal::hks::gettable_event_outofline_other(s, table, key, PC, counter);
 }
 }   // namespace ns_hkbInternal_hks_gettable_event
 
@@ -3334,29 +3334,29 @@ static __forceinline hkbInternal::hks::StructInst* asStruct(hkbInternal::HksObje
 // src: PC_PDB_2019 0x141a509d0
 hkbInternal::HksObject gettable_event_number(
     hkbInternal::lua_State* s,
-    hkbInternal::HksObject t,
-    float k,
-    const hkbInternal::hksInstruction* pc,
-    uint32_t meta) {
-    if (getType(t) == 5U) {
+    hkbInternal::HksObject table,
+    float key,
+    const hkbInternal::hksInstruction* PC,
+    uint32_t counter) {
+    if (getType(table) == 5U) {
         {
-            hkbInternal::HksObject res = asTable(t)->getByNumber(k);
-            if ((res.t & 0xfU) != 0U) {
-                return res;
+            hkbInternal::HksObject v = asTable(table)->getByNumber(key);
+            if ((v.t & 0xfU) != 0U) {
+                return v;
             }
         }
-        return hkbInternal::hks::gettable_event_number_outofline_table(s, t, k, pc, meta);
+        return hkbInternal::hks::gettable_event_number_outofline_table(s, table, key, PC, counter);
     }
-    if (getType(t) == 12U) {
+    if (getType(table) == 12U) {
         {
-            hkbInternal::HksObject res = asStruct(t)->getByNumber(k);
-            if ((res.t & 0xfU) != 0U) {
-                return res;
+            hkbInternal::HksObject v = asStruct(table)->getByNumber(key);
+            if ((v.t & 0xfU) != 0U) {
+                return v;
             }
         }
-        return hkbInternal::hks::gettable_event_number_outofline_struct(s, t, k, pc, meta);
+        return hkbInternal::hks::gettable_event_number_outofline_struct(s, table, key, PC, counter);
     }
-    return hkbInternal::hks::gettable_event_number_outofline_other(s, t, k, pc, meta);
+    return hkbInternal::hks::gettable_event_number_outofline_other(s, table, key, PC, counter);
 }
 }   // namespace ns_hkbInternal_hks_gettable_event_number
 
@@ -3455,29 +3455,29 @@ static __forceinline hkbInternal::hks::UserData* asUserData(hkbInternal::HksObje
 // src: PC_PDB_2019 0x141a50b40
 hkbInternal::HksObject gettable_event_string(
     hkbInternal::lua_State* s,
-    hkbInternal::HksObject t,
-    hkbInternal::HksObject k,
-    const hkbInternal::hksInstruction* pc,
-    uint32_t meta) {
-    if (getType(t) == 5U) {
+    hkbInternal::HksObject table,
+    hkbInternal::HksObject key,
+    const hkbInternal::hksInstruction* PC,
+    uint32_t counter) {
+    if (getType(table) == 5U) {
         {
-            hkbInternal::HksObject res = asTable(t)->getByString(k);
-            if ((res.t & 0xfU) != 0U) {
-                return res;
+            hkbInternal::HksObject v = asTable(table)->getByString(key);
+            if ((v.t & 0xfU) != 0U) {
+                return v;
             }
         }
-        return hkbInternal::hks::gettable_event_string_outofline_table(s, t, k, pc, meta);
+        return hkbInternal::hks::gettable_event_string_outofline_table(s, table, key, PC, counter);
     }
-    if (getType(t) == 12U) {
+    if (getType(table) == 12U) {
         {
-            hkbInternal::HksObject res = asStruct(t)->getByString(k);
-            if ((res.t & 0xfU) != 0U) {
-                return res;
+            hkbInternal::HksObject v = asStruct(table)->getByString(key);
+            if ((v.t & 0xfU) != 0U) {
+                return v;
             }
         }
-        return hkbInternal::hks::gettable_event_string_outofline_struct(s, t, k, pc, meta);
+        return hkbInternal::hks::gettable_event_string_outofline_struct(s, table, key, PC, counter);
     }
-    return hkbInternal::hks::gettable_event_string_outofline_other(s, t, k, pc, meta);
+    return hkbInternal::hks::gettable_event_string_outofline_other(s, table, key, PC, counter);
 }
 }   // namespace ns_hkbInternal_hks_gettable_event_string
 
@@ -3763,29 +3763,29 @@ struct lua_State {
     HksObject m_cEnv;
 };
 
-void hks_obj_getstack(lua_State* s, int index, HksObject* out) {
+void hks_obj_getstack(lua_State* s, int stackidx, HksObject* ret) {
     HksObject* o;
-    if (index > -10000) {
-        if (index > 0) {
-            o = s->m_apistack.base + index - 1;
+    if (stackidx > -10000) {
+        if (stackidx > 0) {
+            o = s->m_apistack.base + stackidx - 1;
             if (o >= s->m_apistack.top) {
                 goto invalid;
             }
-        } else if (index < 0) {
-            o = s->m_apistack.top + index;
+        } else if (stackidx < 0) {
+            o = s->m_apistack.top + stackidx;
             if (o < s->m_apistack.base) {
                 goto invalid;
             }
         } else {
         invalid:
-            out->t = 0;
+            ret->t = 0;
             return;
         }
-    } else if (index == -10000) {
+    } else if (stackidx == -10000) {
         o = &s->m_global->m_registry;
-    } else if (index == -10002) {
+    } else if (stackidx == -10002) {
         o = &s->globals;
-    } else if (index == -10001) {
+    } else if (stackidx == -10001) {
         CClosure* cl = reinterpret_cast<CClosure*>(s->m_apistack.base[-1].v);
         void* env = cl->m_env;
         s->m_cEnv.t = 5;
@@ -3793,9 +3793,9 @@ void hks_obj_getstack(lua_State* s, int index, HksObject* out) {
         o = &s->m_cEnv;
     } else {
         CClosure* cl = reinterpret_cast<CClosure*>(s->m_apistack.base[-1].v);
-        o = &cl->m_upvalues[-10003 - index];
+        o = &cl->m_upvalues[-10003 - stackidx];
     }
-    *out = *o;
+    *ret = *o;
 }
 
 } // namespace hkbInternal
@@ -3808,9 +3808,9 @@ struct HksObject
     uint8_t unknown000;
 };
 
-int hkbInternal_hks_obj_isboolean(HksObject* object)
+int hkbInternal_hks_obj_isboolean(HksObject* x)
 {
-    return (object->unknown000 & 0xf) == 1;
+    return (x->unknown000 & 0xf) == 1;
 }
 }   // namespace ns_hkbInternal_hks_obj_isboolean
 
@@ -3846,9 +3846,9 @@ struct HksObject
     uint8_t unknown000;
 };
 
-int hkbInternal_hks_obj_isifunction(HksObject* object)
+int hkbInternal_hks_obj_isifunction(HksObject* x)
 {
-    return (object->unknown000 & 0xf) == 9;
+    return (x->unknown000 & 0xf) == 9;
 }
 }   // namespace ns_hkbInternal_hks_obj_isifunction
 
@@ -3887,9 +3887,9 @@ struct HksObject
     uint8_t unknown000;
 };
 
-int hkbInternal_hks_obj_isstruct(HksObject* object)
+int hkbInternal_hks_obj_isstruct(HksObject* x)
 {
-    return (object->unknown000 & 0xf) == 0xc;
+    return (x->unknown000 & 0xf) == 0xc;
 }
 }   // namespace ns_hkbInternal_hks_obj_isstruct
 
@@ -3903,11 +3903,11 @@ struct HksObject
 };
 
 
-int hkbInternal_hks_obj_istable(HksObject* apArg1)
+int hkbInternal_hks_obj_istable(HksObject* x)
 {
-    if ((apArg1->m0 & 0xf) != 5)
+    if ((x->m0 & 0xf) != 5)
     {
-        if ((apArg1->m0 & 0xf) != 0xc)
+        if ((x->m0 & 0xf) != 0xc)
         {
             return 0;
         }
@@ -3944,11 +3944,11 @@ struct HksObject
 };
 
 
-int hkbInternal_hks_obj_isuserdata(HksObject* apArg1)
+int hkbInternal_hks_obj_isuserdata(HksObject* x)
 {
-    if ((apArg1->m0 & 0xf) != 7)
+    if ((x->m0 & 0xf) != 7)
     {
-        if ((apArg1->m0 & 0xf) != 2)
+        if ((x->m0 & 0xf) != 2)
         {
             return 0;
         }
@@ -3969,11 +3969,11 @@ struct HksObject
 };
 
 
-bool hkbInternal_hks_obj_newboolean(int apArg1, HksObject* apArg2)
+bool hkbInternal_hks_obj_newboolean(int b, HksObject* ret)
 {
-    apArg2->m0 = 1;
-    apArg2->m8 = (apArg1 != 0);
-    return (apArg1 != 0);
+    ret->m0 = 1;
+    ret->m8 = (b != 0);
+    return (b != 0);
 }
 }   // namespace ns_hkbInternal_hks_obj_newboolean
 
@@ -3994,10 +3994,10 @@ void hks_obj_newinteger(int number, HksObject* object);
 
 }
 
-void hkbInternal::hks_obj_newinteger(int number, HksObject* object)
+void hkbInternal::hks_obj_newinteger(int n, HksObject* ret)
 {
-    object->unknown000 = 3;
-    object->value = static_cast<float>(number);
+    ret->unknown000 = 3;
+    ret->value = static_cast<float>(n);
 }
 }   // namespace ns_hkbInternal_hks_obj_newinteger
 
@@ -4013,10 +4013,10 @@ struct HksObject
 };
 
 
-void hkbInternal_hks_obj_newlightuserdata(void* apArg1, HksObject* apArg2)
+void hkbInternal_hks_obj_newlightuserdata(void* p, HksObject* ret)
 {
-    apArg2->m8 = apArg1;
-    apArg2->m0 = 2;
+    ret->m8 = p;
+    ret->m0 = 2;
 }
 }   // namespace ns_hkbInternal_hks_obj_newlightuserdata
 
@@ -4168,12 +4168,12 @@ struct Object3
 };
 
 
-void* hkbInternal_hks_obj_push(lua_State* apArg1, HksObject* apArg2)
+void* hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
 {
-    Object3* value = apArg1->m48;
-    apArg1->m48->m0 = apArg2->m0;
-    value->m8 = apArg2->m8;
-    apArg1->m48 = (Object3*)&value->m10;
+    Object3* value = s->m48;
+    s->m48->m0 = obj->m0;
+    value->m8 = obj->m8;
+    s->m48 = (Object3*)&value->m10;
     return &value->m10;
 }
 }   // namespace ns_hkbInternal_hks_obj_push
@@ -4228,24 +4228,24 @@ struct HksObject {
     void* object;
 };
 
-void* hkbInternal_hks_obj_topointer(HksObject* state)
+void* hkbInternal_hks_obj_topointer(HksObject* obj)
 {
-    int kind = (int)(state->flags & 0xF);
+    int kind = (int)(obj->flags & 0xF);
     switch (kind)
     {
     case 2:
     case 7:
         if (kind == 7)
-            return (uint8_t*)state->object + 0x20;
+            return (uint8_t*)obj->object + 0x20;
         if (kind != 2)
             break;
-        return state->object;
+        return obj->object;
     case 5:
     case 8:
     case 9:
     case 10:
     case 12:
-        return state->object;
+        return obj->object;
     default:
         break;
     }
@@ -4262,11 +4262,11 @@ struct HksObject
     void* pPayload;        // 08
 };
 
-void* hkbInternal_hks_obj_tothread(const HksObject* apValue)
+void* hkbInternal_hks_obj_tothread(const HksObject* obj)
 {
-    if ((apValue->uiFlags & 0xF) == 8)
+    if ((obj->uiFlags & 0xF) == 8)
     {
-        return apValue->pPayload;
+        return obj->pPayload;
     }
     return nullptr;
 }
@@ -4287,16 +4287,16 @@ struct HksObject
     cclosure* pPayload;   // 08
 };
 
-void* hkbInternal_hks_obj_touserdata(const HksObject* apValue)
+void* hkbInternal_hks_obj_touserdata(const HksObject* obj)
 {
-    unsigned int uiType = apValue->uiFlags & 0xF;
+    unsigned int uiType = obj->uiFlags & 0xF;
     if (uiType == 7)
     {
-        return apValue->pPayload->cData;
+        return obj->pPayload->cData;
     }
     if (uiType == 2)
     {
-        return apValue->pPayload;
+        return obj->pPayload;
     }
     return nullptr;
 }
@@ -4422,12 +4422,12 @@ struct Object3
 };
 
 
-void* hkbInternal_hksi_hks_obj_push(lua_State* apArg1, HksObject* apArg2)
+void* hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
 {
-    Object3* value = apArg1->m48;
-    apArg1->m48->m0 = apArg2->m0;
-    value->m8 = apArg2->m8;
-    apArg1->m48 = (Object3*)&value->m10;
+    Object3* value = s->m48;
+    s->m48->m0 = obj->m0;
+    value->m8 = obj->m8;
+    s->m48 = (Object3*)&value->m10;
     return &value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_hks_obj_push
@@ -4464,10 +4464,10 @@ namespace hkbInternal
         StackValue* unknown058;
     };
 
-    int hksi_lua_checkstack(lua_State* state, int count)
+    int hksi_lua_checkstack(lua_State* s, int extra)
     {
-        if (count > 0 && state->unknown048 + count > state->unknown058)
-            state->callStack.growApiStack(state, count);
+        if (extra > 0 && s->unknown048 + extra > s->unknown058)
+            s->callStack.growApiStack(s, extra);
         return 1;
     }
 }
@@ -4554,15 +4554,15 @@ static __forceinline const hkbInternal::HksObject* index2adr(
 }
 
 // src: PC_PDB_2019 0x141a51380
-int hksi_lua_cmp(hkbInternal::lua_State* L, int idx1, int idx2) {
+int hksi_lua_cmp(hkbInternal::lua_State* s, int index1, int index2) {
     int inv1;
     int inv2;
-    const hkbInternal::HksObject* o1 = index2adr(L, idx1, inv1);
-    const hkbInternal::HksObject* o2 = index2adr(L, idx2, inv2);
+    const hkbInternal::HksObject* o1 = index2adr(s, index1, inv1);
+    const hkbInternal::HksObject* o2 = index2adr(s, index2, inv2);
     if (inv1 || inv2) {
         return 0;
     }
-    return hkbInternal::hks_obj_equal(L, o1, o2);
+    return hkbInternal::hks_obj_equal(s, o1, o2);
 }
 }   // namespace ns_hkbInternal_hksi_lua_equal
 
@@ -4713,59 +4713,59 @@ static inline Owner* ownerOf(HksObject* values)
 void hkbInternal_hksi_lua_pushlstring(lua_State* object, const char* text, size_t length);
 HksObject* hkbInternal_hks_obj_getfield(HksObject* result, lua_State* object, HksObject first, HksObject second);
 
-void hkbInternal_hksi_lua_getfield(lua_State* object, int index, const char* text)
+void hkbInternal_hksi_lua_getfield(lua_State* s, int index, const char* k)
 {
     HksObject* source;
 
     if (index > -10000)
     {
         if (index > 0)
-            source = &(object->values - 1)[index];
+            source = &(s->values - 1)[index];
         else
-            source = &object->cursor[index];
+            source = &s->cursor[index];
     }
     else if (index == -10000)
     {
-        source = &object->unk10->value1c8;
+        source = &s->unk10->value1c8;
     }
     else if (index == -10002)
     {
-        source = &object->value70;
+        source = &s->value70;
     }
     else if (index == -10001)
     {
-        Owner* owner = ownerOf(object->values);
-        object->value80.data = owner->value18;
-        source = &object->value80;
+        Owner* owner = ownerOf(s->values);
+        s->value80.data = owner->value18;
+        source = &s->value80;
         source->type = 5;
     }
     else
     {
-        Owner* owner = ownerOf(object->values);
+        Owner* owner = ownerOf(s->values);
         source = &owner->values[-10003 - index];
     }
 
     HksObject value = *source;
 
-    if (!text)
+    if (!k)
     {
-        HksObject* slot = object->cursor;
+        HksObject* slot = s->cursor;
         slot->type = 0;
-        object->cursor = slot + 1;
+        s->cursor = slot + 1;
     }
     else
     {
-        hkbInternal_hksi_lua_pushlstring(object, text, strlen(text));
+        hkbInternal_hksi_lua_pushlstring(s, k, strlen(k));
     }
 
-    HksObject second = object->cursor[-1];
+    HksObject second = s->cursor[-1];
     HksObject first = value;
     HksObject result;
-    HksObject* combined = hkbInternal_hks_obj_getfield(&result, object, first, second);
+    HksObject* combined = hkbInternal_hks_obj_getfield(&result, s, first, second);
     HksObject combinedValue = *combined;
-    HksObject* slot = object->cursor - 1;
+    HksObject* slot = s->cursor - 1;
     *slot = combinedValue;
-    object->cursor = slot + 1;
+    s->cursor = slot + 1;
 }
 }   // namespace ns_hkbInternal_hksi_lua_getfield
 
@@ -4994,16 +4994,16 @@ namespace hkbInternal {
 }
 // ref: Lua 5.1.5 lapi.c lua_getglobal (MIT), the base of Havok Script
 namespace hkbInternal {
-void hksi_lua_getglobal(lua_State* s, const char* name)
+void hksi_lua_getglobal(lua_State* s, const char* k)
 {
     HksObject g = s->globals;
-    if (!name)
+    if (!k)
     {
         hks::ApiStack& a = s->m_apistack; HksObject* t = a.top; t[0].t = 0; a.top = t + 1;
     }
     else
     {
-        hksi_lua_pushlstring(s, name, strlen(name));
+        hksi_lua_pushlstring(s, k, strlen(k));
     }
     hks::ApiStack& st = s->m_apistack;
     HksObject r = hks_obj_getfield(s, g, st.top[-1]);
@@ -5033,19 +5033,19 @@ struct lua_State {
 
 int hkbInternal_hks_obj_getmetatable(lua_State* L, const HksObject* obj, HksObject* out);
 
-int hkbInternal_hksi_lua_getmetatable(lua_State* L, int index)
+int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
 {
     const HksObject* obj;
     if (index > (int)0xffffd8f0) {
         if (index > 0) {
-            obj = (const HksObject*)(L->stack + ((int64_t)index << 4) - 0x10);
-            if ((uint8_t*)obj >= (uint8_t*)L->top) {
+            obj = (const HksObject*)(s->stack + ((int64_t)index << 4) - 0x10);
+            if ((uint8_t*)obj >= (uint8_t*)s->top) {
                 goto fail;
             }
             goto common;
         } else if (index < 0) {
-            obj = (const HksObject*)((uint8_t*)L->top + ((int64_t)index << 4));
-            if ((uint8_t*)obj >= L->stack) {
+            obj = (const HksObject*)((uint8_t*)s->top + ((int64_t)index << 4));
+            if ((uint8_t*)obj >= s->stack) {
                 goto common;
             }
             goto fail;
@@ -5053,25 +5053,25 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* L, int index)
             goto fail;
         }
     } else if (index == (int)0xffffd8f0) {
-        obj = (const HksObject*)(*(uint8_t**)((uint8_t*)L + 0x10) + 0x1c8);
+        obj = (const HksObject*)(*(uint8_t**)((uint8_t*)s + 0x10) + 0x1c8);
     } else if (index == (int)0xffffd8ee) {
-        obj = (const HksObject*)&L->base70;
+        obj = (const HksObject*)&s->base70;
     } else if (index == (int)0xffffd8ef) {
-        uint8_t* slot = L->stack;
+        uint8_t* slot = s->stack;
         uint8_t* up = *(uint8_t**)(slot - 8);
         uint64_t value = *(uint64_t*)(up + 0x18);
-        *(uint32_t*)((uint8_t*)L + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)L + 0x88) = value;
-        obj = (const HksObject*)((uint8_t*)L + 0x80);
+        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
+        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        obj = (const HksObject*)((uint8_t*)s + 0x80);
     } else {
         int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
-        uint8_t* slot = L->stack;
+        uint8_t* slot = s->stack;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
 common:
-    HksObject* top = L->top;
-    if (hkbInternal_hks_obj_getmetatable(L, obj, top)) {
-        L->top = top + 1;
+    HksObject* top = s->top;
+    if (hkbInternal_hks_obj_getmetatable(s, obj, top)) {
+        s->top = top + 1;
         return 1;
     }
     return 0;
@@ -6172,15 +6172,15 @@ static __forceinline const hkbInternal::HksObject* index2adr(
 }
 
 // src: PC_PDB_2019 0x141a52390
-int hksi_lua_cmp(hkbInternal::lua_State* L, int idx1, int idx2) {
+int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
     int inv1;
     int inv2;
-    const hkbInternal::HksObject* o1 = index2adr(L, idx1, inv1);
-    const hkbInternal::HksObject* o2 = index2adr(L, idx2, inv2);
+    const hkbInternal::HksObject* o1 = index2adr(s, ix1, inv1);
+    const hkbInternal::HksObject* o2 = index2adr(s, ix2, inv2);
     if (inv1 || inv2) {
         return 0;
     }
-    return hkbInternal::hks_obj_lessthan(L, o1, o2);
+    return hkbInternal::hks_obj_lessthan(s, o1, o2);
 }
 }   // namespace ns_hkbInternal_hksi_lua_lessthan
 
@@ -6402,9 +6402,9 @@ namespace hkbInternal
     };
 }
 
-void hkbInternal_hksi_lua_pop(hkbInternal::lua_State* object, int count)
+void hkbInternal_hksi_lua_pop(hkbInternal::lua_State* s, int n)
 {
-    object->unknown048 += (-(int64_t)count) * 16;
+    s->unknown048 += (-(int64_t)n) * 16;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pop
 
@@ -6429,12 +6429,12 @@ struct Object2
 };
 
 
-void* hkbInternal_hksi_lua_pushboolean(lua_State* apArg1, int apArg2)
+void* hkbInternal_hksi_lua_pushboolean(lua_State* s, int b)
 {
-    Object2* value = apArg1->m48;
-    apArg1->m48->m0 = 1;
-    value->m8 = (apArg2 != 0);
-    apArg1->m48 = (Object2*)&value->m10;
+    Object2* value = s->m48;
+    s->m48->m0 = 1;
+    value->m8 = (b != 0);
+    s->m48 = (Object2*)&value->m10;
     return &value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushboolean
@@ -6567,8 +6567,8 @@ static __forceinline uint32_t stringHash_inline(const char* str, size_t len) {
 
 // Hashes and interns a length-delimited string and pushes it onto the Lua stack.
 // src: PC_PDB_2019 0x141a52750
-void hksi_lua_pushlstring(lua_State* s, const char* str, size_t len) {
-    HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, len, stringHash_inline(str, len));
+void hksi_lua_pushlstring(lua_State* s, const char* str, size_t l) {
+    HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, l, stringHash_inline(str, l));
     HksObj* top = s->top;
     *top = obj;
     s->top = top + 1;
@@ -6661,8 +6661,8 @@ static __forceinline uint32_t stringHash_inline(const char* str, size_t len) {
 
 // Hashes and interns a length-delimited string and pushes it onto the Lua stack.
 // src: PC_PDB_2019 0x141a529d0
-void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t len) {
-    HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, len, stringHash_inline(str, len));
+void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
+    HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, l, stringHash_inline(str, l));
     HksObj* top = s->top;
     *top = obj;
     s->top = top + 1;
@@ -6832,15 +6832,15 @@ static __forceinline const hkbInternal::HksObject* index2adr(
 }
 
 // src: PC_PDB_2019 0x141a52da0
-int hksi_lua_cmp(hkbInternal::lua_State* L, int idx1, int idx2) {
+int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
     int inv1;
     int inv2;
-    const hkbInternal::HksObject* o1 = index2adr(L, idx1, inv1);
-    const hkbInternal::HksObject* o2 = index2adr(L, idx2, inv2);
+    const hkbInternal::HksObject* o1 = index2adr(s, ix1, inv1);
+    const hkbInternal::HksObject* o2 = index2adr(s, ix2, inv2);
     if (inv1 || inv2) {
         return 0;
     }
-    return hkbInternal::hks_obj_rawequal(L, o1, o2);
+    return hkbInternal::hks_obj_rawequal(s, o1, o2);
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawequal
 
@@ -7271,7 +7271,7 @@ namespace hkbInternal
     // src: PC_PDB_2019 (hkbInternal::hksi_lua_rawset_array_lud)
     // Stores a light userdata as t[n] in the array part of the table at the given stack or pseudo index, without
     // metamethods.
-    void hksi_lua_rawset_array_lud(lua_State* s, int index, int n, void* p)
+    void hksi_lua_rawset_array_lud(lua_State* s, int index, int arrayIndex, void* value)
     {
         const HksObject* t;
         if (index > -10000)
@@ -7301,10 +7301,10 @@ namespace hkbInternal
             hks::cclosure* pFunc = (hks::cclosure*)s->m_apistack.base[-1].v.ptr;
             t = &pFunc->m_upvalues[-10003 - index];
         }
-        HksObject value;
-        value.t = 2;
-        value.v.ptr = p;
-        hks_obj_rawset_array(s, t, n, &value);
+        HksObject valueObject;
+        valueObject.t = 2;
+        valueObject.v.ptr = value;
+        hks_obj_rawset_array(s, t, arrayIndex, &valueObject);
     }
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawset_array_lud
@@ -7513,49 +7513,49 @@ void hkbInternal_hksi_lua_pushlstring(lua_State* L, const char* msg, int len);
 void hkbInternal_hksi_lua_error(lua_State* L);
 void hkbInternal_hks_obj_gc_write_barrier(lua_State* L, void* p, HksObject* top);
 
-void hkbInternal_hksi_lua_replace(lua_State* L, int idx) {
+void hkbInternal_hksi_lua_replace(lua_State* s, int index) {
     HksObject* o;
-    if (idx == -10001) {
-        if ((int)(L->ci - L->base_ci) < 0) {
-            hkbInternal_hksi_lua_pushlstring(L, "no calling environment", 0x16);
-            hkbInternal_hksi_lua_error(L);
+    if (index == -10001) {
+        if ((int)(s->ci - s->base_ci) < 0) {
+            hkbInternal_hksi_lua_pushlstring(s, "no calling environment", 0x16);
+            hkbInternal_hksi_lua_error(s);
         }
-        CClosure* func = reinterpret_cast<CClosure*>(L->base[-1].value.gc);
+        CClosure* func = reinterpret_cast<CClosure*>(s->base[-1].value.gc);
         Table* env = func->env;
-        o = &L->env;
+        o = &s->env;
         o->tt = 5;
-        L->env.value.gc = reinterpret_cast<GCObject*>(env);
-    } else if (idx > -10000) {
-        if (idx > 0) {
-            o = L->base + idx - 1;
+        s->env.value.gc = reinterpret_cast<GCObject*>(env);
+    } else if (index > -10000) {
+        if (index > 0) {
+            o = s->base + index - 1;
         } else {
-            o = L->top + idx;
+            o = s->top + index;
         }
-    } else if (idx == -10000) {
-        o = &L->l_G->l_registry;
-    } else if (idx == -10002) {
-        o = &L->l_gt;
+    } else if (index == -10000) {
+        o = &s->l_G->l_registry;
+    } else if (index == -10002) {
+        o = &s->l_gt;
     } else {
-        CClosure* func = reinterpret_cast<CClosure*>(L->base[-1].value.gc);
-        o = &func->upvalue[(-10002 - idx) - 1];
+        CClosure* func = reinterpret_cast<CClosure*>(s->base[-1].value.gc);
+        o = &func->upvalue[(-10002 - index) - 1];
     }
 
-    HksObject* top = L->top - 1;
+    HksObject* top = s->top - 1;
     *o = *top;
-    if (idx <= -10000) {
-        if (idx == -10000) {
-            hkbInternal_hks_obj_gc_write_barrier(L, L->l_G->gt_unused, top);
-        } else if (idx == -10002) {
-            hkbInternal_hks_obj_gc_write_barrier(L, L, top);
-        } else if (idx == -10001) {
-            CClosure* func = reinterpret_cast<CClosure*>(L->base[-1].value.gc);
+    if (index <= -10000) {
+        if (index == -10000) {
+            hkbInternal_hks_obj_gc_write_barrier(s, s->l_G->gt_unused, top);
+        } else if (index == -10002) {
+            hkbInternal_hks_obj_gc_write_barrier(s, s, top);
+        } else if (index == -10001) {
+            CClosure* func = reinterpret_cast<CClosure*>(s->base[-1].value.gc);
             func->env = reinterpret_cast<Table*>(top->value.gc);
-            hkbInternal_hks_obj_gc_write_barrier(L, func, top);
+            hkbInternal_hks_obj_gc_write_barrier(s, func, top);
         } else {
-            hkbInternal_hks_obj_gc_write_barrier(L, L->base[-1].value.gc, top);
+            hkbInternal_hks_obj_gc_write_barrier(s, s->base[-1].value.gc, top);
         }
     }
-    L->top = top;
+    s->top = top;
 }
 }   // namespace ns_hkbInternal_hksi_lua_replace
 
@@ -7843,7 +7843,7 @@ struct lua_State
 
 void hkbInternal_hks_obj_setmetatable(lua_State* frame, const void* source, void* destination);
 
-int hkbInternal_hksi_lua_setmetatable(lua_State* frame, int index)
+int hkbInternal_hksi_lua_setmetatable(lua_State* s, int index)
 {
     const uint8_t* item;
 
@@ -7851,16 +7851,16 @@ int hkbInternal_hksi_lua_setmetatable(lua_State* frame, int index)
     {
         if (index > 0)
         {
-            uint8_t* address = frame->stackEnd + (int64_t)index * 16 - 16;
-            if (address < frame->stackTop)
+            uint8_t* address = s->stackEnd + (int64_t)index * 16 - 16;
+            if (address < s->stackTop)
                 item = address;
             else
                 return 1;
         }
         else if (index < 0)
         {
-            uint8_t* address = frame->stackTop + (int64_t)index * 16;
-            if (address >= frame->stackEnd)
+            uint8_t* address = s->stackTop + (int64_t)index * 16;
+            if (address >= s->stackEnd)
                 item = address;
             else
                 return 1;
@@ -7872,30 +7872,30 @@ int hkbInternal_hksi_lua_setmetatable(lua_State* frame, int index)
     }
     else if (index == -10000)
     {
-        item = frame->unk10 + 0x1c8;
+        item = s->unk10 + 0x1c8;
     }
     else if (index == -10002)
     {
-        item = (const uint8_t*)&frame->item70;
+        item = (const uint8_t*)&s->item70;
     }
     else if (index == -10001)
     {
-        uint8_t* end = frame->stackEnd;
+        uint8_t* end = s->stackEnd;
         uint64_t value = *(uint64_t*)((uint8_t*)(*(void**)(end - 8)) + 0x18);
-        item = (const uint8_t*)&frame->type80;
-        frame->type80 = 5;
-        frame->value88 = value;
+        item = (const uint8_t*)&s->type80;
+        s->type80 = 5;
+        s->value88 = value;
     }
     else
     {
         int offset = -10003 - index;
         int64_t wideOffset = (int64_t)offset;
-        uint8_t* end = frame->stackEnd;
+        uint8_t* end = s->stackEnd;
         item = *(uint8_t**)(end - 8) + (wideOffset + 3) * 16;
     }
 
-    hkbInternal_hks_obj_setmetatable(frame, item, frame->stackTop - 16);
-    frame->stackTop += -16;
+    hkbInternal_hks_obj_setmetatable(s, item, s->stackTop - 16);
+    s->stackTop += -16;
     return 1;
 }
 }   // namespace ns_hkbInternal_hksi_lua_setmetatable
@@ -7993,17 +7993,17 @@ struct lua_State
 
 // src: reasoned name (the same code as hkbInternal::lua_settop, named like its neighbours hksi_lua_settable and hksi_lua_setfield)
 // Sets the top of the stack like lua_settop of Lua 5.1: new slots become nil, a negative index counts from the top.
-void hksi_lua_settop(lua_State* state, int index)
+void hksi_lua_settop(lua_State* s, int index)
 {
     if (index >= 0)
     {
-        HksObject* newTop = state->base + index;
-        for (HksObject* slot = state->top; slot < newTop; ++slot)
+        HksObject* newTop = s->base + index;
+        for (HksObject* slot = s->top; slot < newTop; ++slot)
             slot->type = 0;
-        state->top = newTop;
+        s->top = newTop;
     }
     else
-        state->top += index + 1;
+        s->top += index + 1;
 }
 
 }
@@ -8055,7 +8055,7 @@ static inline HksObject* getOwner(HksObject* firstEntry)
     return ((Prefix*)firstEntry)[-1].owner;
 }
 
-int hkbInternal_hksi_lua_toboolean(lua_State* self, int index)
+int hkbInternal_hksi_lua_toboolean(lua_State* s, int index)
 {
     HksObject* entry;
 
@@ -8063,15 +8063,15 @@ int hkbInternal_hksi_lua_toboolean(lua_State* self, int index)
     {
         if (index > 0)
         {
-            entry = self->firstEntry - 1;
+            entry = s->firstEntry - 1;
             entry += index;
-            if (entry >= self->end)
+            if (entry >= s->end)
                 return false;
         }
         else if (index < 0)
         {
-            entry = self->end + index;
-            if (entry < self->firstEntry)
+            entry = s->end + index;
+            if (entry < s->firstEntry)
                 return false;
         }
         else
@@ -8083,23 +8083,23 @@ int hkbInternal_hksi_lua_toboolean(lua_State* self, int index)
     {
         if (index == -10000)
         {
-            entry = &self->large->entry;
+            entry = &s->large->entry;
         }
         else if (index == -10002)
         {
-            entry = &self->inlineEntry;
+            entry = &s->inlineEntry;
         }
         else if (index == -10001)
         {
-            uint64_t value = ((Owner*)getOwner(self->firstEntry))->unk18;
-            entry = (HksObject*)&self->field80;
+            uint64_t value = ((Owner*)getOwner(s->firstEntry))->unk18;
+            entry = (HksObject*)&s->field80;
             entry->flags = 5;
-            self->field88 = value;
+            s->field88 = value;
         }
         else
         {
             int64_t slot = -10003 - index;
-            entry = &getOwner(self->firstEntry)[slot + 3];
+            entry = &getOwner(s->firstEntry)[slot + 3];
         }
     }
 
@@ -9199,13 +9199,13 @@ struct lua_State
     uint8_t* end;
 };
 
-void hkbInternal_hksi_lua_xmove(lua_State* dest, lua_State* src, int count)
+void hkbInternal_hksi_lua_xmove(lua_State* from, lua_State* to, int count)
 {
-    if (dest == src)
+    if (from == to)
         return;
 
-    uint8_t* destEnd = dest->end;
-    uint8_t* srcEnd = src->end;
+    uint8_t* destEnd = from->end;
+    uint8_t* srcEnd = to->end;
     int64_t n = count;
     uint64_t bytes = (uint64_t)n << 4;
 
@@ -9220,8 +9220,8 @@ void hkbInternal_hksi_lua_xmove(lua_State* dest, lua_State* src, int count)
         target += 0x10;
     }
 
-    src->end += bytes;
-    dest->end -= bytes;
+    to->end += bytes;
+    from->end -= bytes;
 }
 }   // namespace ns_hkbInternal_hksi_lua_xmove
 
@@ -10787,9 +10787,9 @@ struct TreeRoot
     Node* right;
 };
 
-void hkbInternal_hks_Visitor_Node_insert(TreeRoot* root, Node* node)
+void hkbInternal_hks_Visitor_Node_insert(TreeRoot* root, Node* n)
 {
-    uint64_t nodeKey = node->obj;
+    uint64_t nodeKey = n->obj;
     Node* current = (Node*)root;
 
     for (;;)
@@ -10800,7 +10800,7 @@ void hkbInternal_hks_Visitor_Node_insert(TreeRoot* root, Node* node)
             Node* left = current->left;
             if (left == 0)
             {
-                current->left = node;
+                current->left = n;
                 return;
             }
             current = left;
@@ -10810,7 +10810,7 @@ void hkbInternal_hks_Visitor_Node_insert(TreeRoot* root, Node* node)
             Node* right = current->right;
             if (right == 0)
             {
-                current->right = node;
+                current->right = n;
                 return;
             }
             current = right;
@@ -11221,8 +11221,8 @@ struct StringTable {
 
 // Hashes a string and interns it in this string table.
 // src: PC_PDB_2019 0x141a557c0
-void* StringTable::intern(lua_State* s, const char* str, size_t len) {
-    return hkbInternal_hks_StringTable_internHashed(this, s, str, len, stringHash_inline(str, len));
+void* StringTable::intern(lua_State* s, const char* data, size_t length) {
+    return hkbInternal_hks_StringTable_internHashed(this, s, data, length, stringHash_inline(data, length));
 }
 
 } // namespace hks
@@ -11352,9 +11352,9 @@ namespace ns_ldexp {
 // The runtime's ldexp, imported.
 extern "C" __declspec(dllimport) double __cdecl ldexp(double m, int e);
 
-float ldexp(float m, int e)
+float ldexp(float _X, int _Y)
 {
-    return (float)ldexp((double)m, e);
+    return (float)ldexp((double)_X, _Y);
 }
 }   // namespace ns_ldexp
 
@@ -11433,9 +11433,9 @@ struct lua_State {
     int64_t unk50;
 };
 
-int64_t hkbInternal_lua_gettop(lua_State* obj)
+int64_t hkbInternal_lua_gettop(lua_State* s)
 {
-    return (obj->unk48 - obj->unk50) >> 4;
+    return (s->unk48 - s->unk50) >> 4;
 }
 }   // namespace ns_hkbInternal_lua_gettop
 
@@ -11630,12 +11630,12 @@ struct Object2
 };
 
 
-void* hkbInternal_lua_pushboolean(lua_State* apArg1, int apArg2)
+void* hkbInternal_lua_pushboolean(lua_State* s, int b)
 {
-    Object2* value = apArg1->m48;
-    apArg1->m48->m0 = 1;
-    value->m8 = (apArg2 != 0);
-    apArg1->m48 = (Object2*)&value->m10;
+    Object2* value = s->m48;
+    s->m48->m0 = 1;
+    value->m8 = (b != 0);
+    s->m48 = (Object2*)&value->m10;
     return &value->m10;
 }
 }   // namespace ns_hkbInternal_lua_pushboolean
@@ -11810,8 +11810,8 @@ static __forceinline uint32_t stringHash_inline(const char* str, size_t len) {
 
 // Hashes and interns a length-delimited string and pushes it onto the Lua stack.
 // src: PC_PDB_2019 0x141a56140
-void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t len) {
-    HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, len, stringHash_inline(str, len));
+void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
+    HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, l, stringHash_inline(str, l));
     HksObj* top = s->top;
     *top = obj;
     s->top = top + 1;
@@ -11841,12 +11841,12 @@ namespace hkbInternal
     };
 }
 
-void hkbInternal_lua_pushnumber(hkbInternal::lua_State* state, float value)
+void hkbInternal_lua_pushnumber(hkbInternal::lua_State* s, float n)
 {
-    hkbInternal::StackValue* slot = state->current;
+    hkbInternal::StackValue* slot = s->current;
     slot->type = 3;
-    slot->value = value;
-    state->current = slot + 1;
+    slot->value = n;
+    s->current = slot + 1;
 }
 }   // namespace ns_hkbInternal_lua_pushnumber
 
@@ -11913,15 +11913,15 @@ namespace hkbInternal
 
     // Pushes the string (nil for a null pointer).
     // src: PC_PDB_2019 0x141a56400
-    void lua_pushstring(lua_State* L, const char* s)
+    void lua_pushstring(lua_State* s, const char* str)
     {
-        if (!s)
+        if (!str)
         {
-            hks_pushnil(L);
+            hks_pushnil(s);
         }
         else
         {
-            hksi_lua_pushlstring(L, s, strlen(s));
+            hksi_lua_pushlstring(s, str, strlen(str));
         }
     }
 }
@@ -12266,12 +12266,12 @@ struct lua_State
     uint8_t* m_apistack_base;
 };
 
-void hkbInternal_lua_settop(lua_State* container, int32_t count)
+void hkbInternal_lua_settop(lua_State* s, int32_t index)
 {
-    if (count >= 0)
+    if (index >= 0)
     {
-        uint8_t* cursor = container->m_apistack_top;
-        uint8_t* target = container->m_apistack_base + ((int64_t)count << 4);
+        uint8_t* cursor = s->m_apistack_top;
+        uint8_t* target = s->m_apistack_base + ((int64_t)index << 4);
 
         if (cursor < target)
         {
@@ -12282,11 +12282,11 @@ void hkbInternal_lua_settop(lua_State* container, int32_t count)
             } while (cursor < target);
         }
 
-        container->m_apistack_top = target;
+        s->m_apistack_top = target;
     }
     else
     {
-        container->m_apistack_top += (int64_t)(count + 1) << 4;
+        s->m_apistack_top += (int64_t)(index + 1) << 4;
     }
 }
 }   // namespace ns_hkbInternal_lua_settop
@@ -12386,13 +12386,13 @@ struct lua_State
     uint8_t* m_apistack_top;
 };
 
-void hkbInternal_lua_xmove(lua_State* dest, lua_State* src, int count)
+void hkbInternal_lua_xmove(lua_State* from, lua_State* to, int count)
 {
-    if (dest == src)
+    if (from == to)
         return;
 
-    uint8_t* destEnd = dest->m_apistack_top;
-    uint8_t* srcEnd = src->m_apistack_top;
+    uint8_t* destEnd = from->m_apistack_top;
+    uint8_t* srcEnd = to->m_apistack_top;
     int64_t n = count;
     uint64_t bytes = (uint64_t)n << 4;
 
@@ -12407,8 +12407,8 @@ void hkbInternal_lua_xmove(lua_State* dest, lua_State* src, int count)
         target += 0x10;
     }
 
-    src->m_apistack_top += bytes;
-    dest->m_apistack_top -= bytes;
+    to->m_apistack_top += bytes;
+    from->m_apistack_top -= bytes;
 }
 }   // namespace ns_hkbInternal_lua_xmove
 
@@ -12420,14 +12420,14 @@ struct HksObject {
     uint64_t value;
 };
 
-uint64_t hkbInternal_hks_Metatable_make(const HksObject* tagged)
+uint64_t hkbInternal_hks_Metatable_make(const HksObject* obj)
 {
-    uint32_t kind = tagged->tag & 0xf;
+    uint32_t kind = obj->tag & 0xf;
     if (kind == 0)
         return 0;
     if (kind == 0xc)
-        return tagged->value | 1;
-    return tagged->value;
+        return obj->value | 1;
+    return obj->value;
 }
 }   // namespace ns_hkbInternal_hks_Metatable_make
 
@@ -12557,10 +12557,10 @@ class GarbageCollector
     void markState_common(lua_State* state, VisitData_State* visit, size_t depth);
 };
 
-void GarbageCollector::markState_resume(ResumeData_Entry* entry, size_t depth)
+void GarbageCollector::markState_resume(ResumeData_Entry* resumeState, size_t depthCount)
 {
-    VisitData_State visit = {nullptr, entry->state};
-    markState_common(entry->state.state, &visit, depth);
+    VisitData_State visitData = {nullptr, resumeState->state};
+    markState_common(resumeState->state.state, &visitData, depthCount);
 }
 }
 }
@@ -12622,10 +12622,10 @@ namespace hkbInternal
         // src: PC_PDB_2019 0x141a567a0
         void GarbageCollector::markStruct_resume(ResumeData_Entry* resumeState, size_t depthCount)
         {
-            VisitData_StructInst visit;
-            visit.m_parent = 0;
-            visit.m_resume = resumeState->StructInst;
-            markStruct_common(resumeState->StructInst.m_inst, &visit, depthCount);
+            VisitData_StructInst visitData;
+            visitData.m_parent = 0;
+            visitData.m_resume = resumeState->StructInst;
+            markStruct_common(resumeState->StructInst.m_inst, &visitData, depthCount);
         }
     }
 }
@@ -12852,12 +12852,12 @@ protected:
     int onIncomingAction(Action aAction) throw();
 };
 // src: PC_PDB_2019 0x141a57000
-void Preprocessor::onAssignmentBodyEnd(unsigned int self)
+void Preprocessor::onAssignmentBodyEnd(unsigned int arg1)
 {
     Action t;
-    t.initUint(ACTION_TYPE_ASSIGNMENT_BODY_END, m_stateInterface, self);
+    t.initUint(ACTION_TYPE_ASSIGNMENT_BODY_END, m_stateInterface, arg1);
     if (onIncomingAction(t))
-        m_nextAcceptor->onAssignmentBodyEnd(self);
+        m_nextAcceptor->onAssignmentBodyEnd(arg1);
 }
 }}
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentBodyEnd
@@ -12898,10 +12898,10 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 
 // src: PC_PDB_2019 0x141a57080
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x7d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -13085,13 +13085,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a570f0
-        void Preprocessor::onAssignmentEnd(unsigned int self)
+        void Preprocessor::onAssignmentEnd(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONASSIGNMENTEND, m_stateInterface, self);
+            t.initUint(ACTION_ONASSIGNMENTEND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onAssignmentEnd(self);
+                m_nextAcceptor->onAssignmentEnd(arg1);
             }
         }
     }
@@ -13245,10 +13245,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x7c, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7c, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -13400,10 +13400,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x7b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -13583,13 +13583,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a57250
-        void Preprocessor::onAssignmentStart(unsigned int self)
+        void Preprocessor::onAssignmentStart(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONASSIGNMENTSTART, m_stateInterface, self);
+            t.initUint(ACTION_ONASSIGNMENTSTART, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onAssignmentStart(self);
+                m_nextAcceptor->onAssignmentStart(arg1);
             }
         }
     }
@@ -13690,10 +13690,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x47, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x47, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -13855,10 +13855,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x85, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x85, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14019,10 +14019,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x84, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x84, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14141,10 +14141,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x5a, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5a, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14266,10 +14266,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x5d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14390,10 +14390,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x5c, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5c, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14513,10 +14513,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x5b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14634,10 +14634,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x59, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x59, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -14834,13 +14834,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a57650
-        void Preprocessor::onDefstruct(InternString* self)
+        void Preprocessor::onDefstruct(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONDEFSTRUCT, m_stateInterface, self);
+            t.initString(ACTION_ONDEFSTRUCT, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onDefstruct(self);
+                m_nextAcceptor->onDefstruct(arg1);
             }
         }
     }
@@ -15009,10 +15009,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x87, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x87, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -15214,12 +15214,12 @@ public:
 } }
 
 // src: PC_PDB_2019 0x141a57750
-void hkbInternal::hks::Preprocessor::onDefstructDefSlot(InternString* self, InternString* arg2)
+void hkbInternal::hks::Preprocessor::onDefstructDefSlot(InternString* arg1, InternString* arg2)
 {
     Action t;
-    t.initStringString((ActionType)0x89, m_stateInterface, self, arg2);
+    t.initStringString((ActionType)0x89, m_stateInterface, arg1, arg2);
     if (onIncomingAction(t))
-        m_nextAcceptor->onDefstructDefSlot(self, arg2);
+        m_nextAcceptor->onDefstructDefSlot(arg1, arg2);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructDefSlot
 
@@ -15388,10 +15388,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x8a, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x8a, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -15590,13 +15590,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a57860
-        void Preprocessor::onDefstructMetaslot(InternString* self)
+        void Preprocessor::onDefstructMetaslot(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONDEFSTRUCTMETASLOT, m_stateInterface, self);
+            t.initString(ACTION_ONDEFSTRUCTMETASLOT, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onDefstructMetaslot(self);
+                m_nextAcceptor->onDefstructMetaslot(arg1);
             }
         }
     }
@@ -15889,13 +15889,13 @@ private:
 int hkbInternal_hks_Preprocessor_onIncomingAction(hkbInternal::hks::Preprocessor* obj, hkbInternal::hks::Preprocessor::Action action);
 
 // src: PC_PDB_2019 0x141a57a40
-void hkbInternal::hks::Preprocessor::onEnterBlock(int self)
+void hkbInternal::hks::Preprocessor::onEnterBlock(int arg1)
 {
     Action t;
     t.m_tokenId = 0x400024;
-    t.initBool(E_onEnterBlock, m_stateInterface, self);
+    t.initBool(E_onEnterBlock, m_stateInterface, arg1);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(this, t))
-        m_nextAcceptor->onEnterBlock(self);
+        m_nextAcceptor->onEnterBlock(arg1);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onEnterBlock
 
@@ -16028,10 +16028,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x6a, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6a, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -16159,10 +16159,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x63, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x63, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -16296,10 +16296,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x69, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x69, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -16445,10 +16445,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x75, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x75, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -16593,10 +16593,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x74, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x74, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -16761,12 +16761,12 @@ protected:
     CompilerParseAcceptor* m_acceptor; // 18
 };
 
-void Preprocessor::onExpressionIntLiteral(uint64_t value, int tid)
+void Preprocessor::onExpressionIntLiteral(uint64_t arg1, int arg2)
 {
-    Action action;
-    action.initUint64Tid(ACTION_EXPRESSION_INT_LITERAL, m_state, value, tid);
-    if (onIncomingAction(action)) {
-        m_acceptor->onExpressionIntLiteral(value, tid);
+    Action t;
+    t.initUint64Tid(ACTION_EXPRESSION_INT_LITERAL, m_state, arg1, arg2);
+    if (onIncomingAction(t)) {
+        m_acceptor->onExpressionIntLiteral(arg1, arg2);
     }
 }
 
@@ -16904,10 +16904,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x6b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -17039,10 +17039,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x67, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x67, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -17173,13 +17173,13 @@ struct Preprocessor {
 void hkbInternal_hks_Preprocessor_Action_initNumber(Action* action, int actionType, CompilerStateInterface* stateInterface, float value);
 int hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* self, Action action);
 
-void hkbInternal_hks_Preprocessor_onExpressionNumber(Preprocessor* self, float value)
+void hkbInternal_hks_Preprocessor_onExpressionNumber(Preprocessor* self, float arg1)
 {
-    Action action;
-    action.unk10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initNumber(&action, 100, self->stateInterface, value);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, action))
-        self->nextAcceptor->unk328(value);
+    Action t;
+    t.unk10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_initNumber(&t, 100, self->stateInterface, arg1);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t))
+        self->nextAcceptor->unk328(arg1);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionNumber
 
@@ -17304,10 +17304,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x62, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x62, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -17467,13 +17467,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a57f70
-        void Preprocessor::onExpressionString(InternString* self)
+        void Preprocessor::onExpressionString(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONEXPRESSIONSTRING, m_stateInterface, self);
+            t.initString(ACTION_ONEXPRESSIONSTRING, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onExpressionString(self);
+                m_nextAcceptor->onExpressionString(arg1);
             }
         }
     }
@@ -17607,10 +17607,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x68, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x68, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -17745,13 +17745,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a58070
-        void Preprocessor::onField(InternString* self)
+        void Preprocessor::onField(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFIELD, m_stateInterface, self);
+            t.initString(ACTION_ONFIELD, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onField(self);
+                m_nextAcceptor->onField(arg1);
             }
         }
     }
@@ -17856,10 +17856,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x4b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -17908,10 +17908,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x14, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x14, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -17962,10 +17962,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x16, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x16, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18015,10 +18015,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x15, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x15, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18066,10 +18066,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x13, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x13, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18132,10 +18132,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x22, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x22, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18233,13 +18233,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a583a0
-        void Preprocessor::onForListIterSourceEnd(unsigned int self)
+        void Preprocessor::onForListIterSourceEnd(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONFORLISTITERSOURCEEND, m_stateInterface, self);
+            t.initUint(ACTION_ONFORLISTITERSOURCEEND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onForListIterSourceEnd(self);
+                m_nextAcceptor->onForListIterSourceEnd(arg1);
             }
         }
     }
@@ -18307,10 +18307,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x26, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x26, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18406,13 +18406,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a58490
-        void Preprocessor::onForListIterator(InternString* self)
+        void Preprocessor::onForListIterator(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFORLISTITERATOR, m_stateInterface, self);
+            t.initString(ACTION_ONFORLISTITERATOR, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onForListIterator(self);
+                m_nextAcceptor->onForListIterator(arg1);
             }
         }
     }
@@ -18609,12 +18609,12 @@ public:
 } }
 
 // src: PC_PDB_2019 0x141a58520
-void hkbInternal::hks::Preprocessor::onForListIteratorTyped(InternString* self, InternString* arg2)
+void hkbInternal::hks::Preprocessor::onForListIteratorTyped(InternString* arg1, InternString* arg2)
 {
     Action t;
-    t.initStringString((ActionType)0x8e, m_stateInterface, self, arg2);
+    t.initStringString((ActionType)0x8e, m_stateInterface, arg1, arg2);
     if (onIncomingAction(t))
-        m_nextAcceptor->onForListIteratorTyped(self, arg2);
+        m_nextAcceptor->onForListIteratorTyped(arg1, arg2);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorTyped
 
@@ -18677,10 +18677,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x24, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x24, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18744,10 +18744,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x23, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x23, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18809,10 +18809,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x21, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x21, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18873,10 +18873,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x20, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x20, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18929,10 +18929,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x18, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x18, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -18988,10 +18988,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x1b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19046,10 +19046,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x1a, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1a, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19137,19 +19137,19 @@ void hkbInternal_hks_Preprocessor_Action_initString(void* action, int kind, void
 int hkbInternal_hks_Preprocessor_onIncomingAction(void* self, void* action);
 }
 
-void Preprocessor::onForNumericIterator(InternString* self) // src: PC_PDB_2019 0x141a588d0
+void Preprocessor::onForNumericIterator(InternString* arg1) // src: PC_PDB_2019 0x141a588d0
 {
     Action t;
     AlignedAction e;
     t.m_token.m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initString(&t, 0x19, m_stateInterface, self);
+    hkbInternal_hks_Preprocessor_Action_initString(&t, 0x19, m_stateInterface, arg1);
     // Copy the dispatch action into the callback's action object.
     const __m128 __unaligned* src = (const __m128 __unaligned*)&t;
     e.m_vec[0] = src[0];
     e.m_vec[1] = src[1];
     e.m_vec[2] = src[2];
     if (hkbInternal_hks_Preprocessor_onIncomingAction(this, &e) != 0)
-        m_nextAcceptor->onForNumericIterator(self);
+        m_nextAcceptor->onForNumericIterator(arg1);
 }
 
 } // namespace hks
@@ -19193,17 +19193,17 @@ struct Preprocessor
 void hkbInternal_hks_Preprocessor_Action_initStringString(Action* data, uint32_t code, void* source, void* arg2, void* arg3);
 uint32_t hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* context, Action data);
 
-uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* context, void* arg1, void* arg3)
+uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* context, void* arg1, void* arg2)
 {
-    Action data;
-    data.flags = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initStringString(&data, 0x8d, context->source, arg1, arg3);
+    Action t;
+    t.flags = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_initStringString(&t, 0x8d, context->source, arg1, arg2);
 
-    uint32_t status = hkbInternal_hks_Preprocessor_onIncomingAction(context, data);
+    uint32_t status = hkbInternal_hks_Preprocessor_onIncomingAction(context, t);
     if (status != 0)
     {
         CompilerParseAcceptor* target = context->target;
-        status = target->vtable->unk438(target, arg1, arg3);
+        status = target->vtable->unk438(target, arg1, arg2);
     }
     return status;
 }
@@ -19261,10 +19261,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x1d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19321,10 +19321,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x1c, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1c, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19406,13 +19406,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a58ae0
-        void Preprocessor::onForNumericStart(unsigned int self)
+        void Preprocessor::onForNumericStart(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONFORNUMERICSTART, m_stateInterface, self);
+            t.initUint(ACTION_ONFORNUMERICSTART, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onForNumericStart(self);
+                m_nextAcceptor->onForNumericStart(arg1);
             }
         }
     }
@@ -19473,10 +19473,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x1f, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1f, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19535,10 +19535,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x1e, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1e, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19585,10 +19585,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x12, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x12, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19672,10 +19672,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x37, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x37, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19756,10 +19756,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x34, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x34, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19839,10 +19839,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x33, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x33, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -19952,10 +19952,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x51, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x51, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -20094,13 +20094,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a58e70
-        void Preprocessor::onFunctionArgumentsEnd(unsigned int self)
+        void Preprocessor::onFunctionArgumentsEnd(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONFUNCTIONARGUMENTSEND, m_stateInterface, self);
+            t.initUint(ACTION_ONFUNCTIONARGUMENTSEND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionArgumentsEnd(self);
+                m_nextAcceptor->onFunctionArgumentsEnd(arg1);
             }
         }
     }
@@ -20215,10 +20215,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x55, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x55, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -20331,10 +20331,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x54, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x54, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -20476,13 +20476,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a58fd0
-        void Preprocessor::onFunctionArgumentsLiteral(InternString* self)
+        void Preprocessor::onFunctionArgumentsLiteral(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFUNCTIONARGUMENTSLITERAL, m_stateInterface, self);
+            t.initString(ACTION_ONFUNCTIONARGUMENTSLITERAL, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionArgumentsLiteral(self);
+                m_nextAcceptor->onFunctionArgumentsLiteral(arg1);
             }
         }
     }
@@ -20591,10 +20591,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x4f, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4f, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -20705,10 +20705,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x52, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x52, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -20794,10 +20794,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x39, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x39, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -20882,10 +20882,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x38, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x38, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -21001,10 +21001,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x57, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x57, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -21126,13 +21126,13 @@ struct Preprocessor
 extern "C" void hkbInternal_hks_Preprocessor_Action_initBoolUint(Message* message, uint32_t kind, void* context, uint32_t arg2, uint32_t arg3);
 extern "C" int hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* owner, Message message);
 
-void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, int arg1, uint32_t arg3)
+void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, int arg1, uint32_t arg2)
 {
-    Message message;
-    message.unk10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initBoolUint(&message, 0x56, owner->context, arg1, arg3);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(owner, message))
-        owner->callback->unk2b8(arg1, arg3);
+    Message t;
+    t.unk10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_initBoolUint(&t, 0x56, owner->context, arg1, arg2);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(owner, t))
+        owner->callback->unk2b8(arg1, arg2);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatStart
 
@@ -21217,10 +21217,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x3a, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3a, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -21326,13 +21326,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a593a0
-        void Preprocessor::onFunctionEnd(unsigned int self)
+        void Preprocessor::onFunctionEnd(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONFUNCTIONEND, m_stateInterface, self);
+            t.initUint(ACTION_ONFUNCTIONEND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionEnd(self);
+                m_nextAcceptor->onFunctionEnd(arg1);
             }
         }
     }
@@ -21440,13 +21440,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a59420
-        void Preprocessor::onFunctionFirstName(InternString* self)
+        void Preprocessor::onFunctionFirstName(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFUNCTIONFIRSTNAME, m_stateInterface, self);
+            t.initString(ACTION_ONFUNCTIONFIRSTNAME, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionFirstName(self);
+                m_nextAcceptor->onFunctionFirstName(arg1);
             }
         }
     }
@@ -21555,13 +21555,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a594b0
-        void Preprocessor::onFunctionNameField(InternString* self)
+        void Preprocessor::onFunctionNameField(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFUNCTIONNAMEFIELD, m_stateInterface, self);
+            t.initString(ACTION_ONFUNCTIONNAMEFIELD, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionNameField(self);
+                m_nextAcceptor->onFunctionNameField(arg1);
             }
         }
     }
@@ -21679,10 +21679,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x58, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x58, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -21791,13 +21791,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a595b0
-        void Preprocessor::onFunctionNeedsSelf(InternString* self)
+        void Preprocessor::onFunctionNeedsSelf(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFUNCTIONNEEDSSELF, m_stateInterface, self);
+            t.initString(ACTION_ONFUNCTIONNEEDSSELF, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionNeedsSelf(self);
+                m_nextAcceptor->onFunctionNeedsSelf(arg1);
             }
         }
     }
@@ -21910,13 +21910,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a59640
-        void Preprocessor::onFunctionParam(InternString* self)
+        void Preprocessor::onFunctionParam(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONFUNCTIONPARAM, m_stateInterface, self);
+            t.initString(ACTION_ONFUNCTIONPARAM, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onFunctionParam(self);
+                m_nextAcceptor->onFunctionParam(arg1);
             }
         }
     }
@@ -21972,13 +21972,13 @@ protected:
     int onIncomingAction(Action a);
 };
 
-void Preprocessor::onFunctionParamTyped(InternString* self, InternString* arg2)
+void Preprocessor::onFunctionParamTyped(InternString* arg1, InternString* arg2)
 {
     Action t;
     t.m_token = 0x400024;
-    t.initStringString(ACTION_onFunctionParamTyped, m_state, self, arg2);
+    t.initStringString(ACTION_onFunctionParamTyped, m_state, arg1, arg2);
     if (onIncomingAction(t))
-        m_acceptor->vtbl->Callback(m_acceptor, self, arg2);
+        m_acceptor->vtbl->Callback(m_acceptor, arg1, arg2);
 }
 
 } }
@@ -22061,10 +22061,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x36, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x36, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -22139,10 +22139,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x2e, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2e, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -22612,10 +22612,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x4e, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4e, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -22721,10 +22721,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x4d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -22897,13 +22897,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a59b60
-        void Preprocessor::onInfixOperatorEnd(unsigned int self)
+        void Preprocessor::onInfixOperatorEnd(unsigned int arg1)
         {
             Action t;
-            t.initBinOpr(ACTION_ONINFIXOPERATOREND, m_stateInterface, self);
+            t.initBinOpr(ACTION_ONINFIXOPERATOREND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onInfixOperatorEnd(self);
+                m_nextAcceptor->onInfixOperatorEnd(arg1);
             }
         }
     }
@@ -23076,13 +23076,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a59be0
-        void Preprocessor::onInfixOperatorStart(unsigned int self)
+        void Preprocessor::onInfixOperatorStart(unsigned int arg1)
         {
             Action t;
-            t.initBinOpr(ACTION_ONINFIXOPERATORSTART, m_stateInterface, self);
+            t.initBinOpr(ACTION_ONINFIXOPERATORSTART, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onInfixOperatorStart(self);
+                m_nextAcceptor->onInfixOperatorStart(arg1);
             }
         }
     }
@@ -23277,13 +23277,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a59cd0
-        void Preprocessor::onLocalDefAssignmentEnd(unsigned int self)
+        void Preprocessor::onLocalDefAssignmentEnd(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONLOCALDEFASSIGNMENTEND, m_stateInterface, self);
+            t.initUint(ACTION_ONLOCALDEFASSIGNMENTEND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onLocalDefAssignmentEnd(self);
+                m_nextAcceptor->onLocalDefAssignmentEnd(arg1);
             }
         }
     }
@@ -23378,10 +23378,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x41, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x41, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -23473,10 +23473,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x3f, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3f, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -23572,10 +23572,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x43, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x43, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -23666,10 +23666,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x3e, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3e, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -23792,13 +23792,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a59f10
-        void Preprocessor::onLocalDefined(InternString* self)
+        void Preprocessor::onLocalDefined(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONLOCALDEFINED, m_stateInterface, self);
+            t.initString(ACTION_ONLOCALDEFINED, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onLocalDefined(self);
+                m_nextAcceptor->onLocalDefined(arg1);
             }
         }
     }
@@ -23854,13 +23854,13 @@ protected:
     int onIncomingAction(Action a);
 };
 
-void Preprocessor::onLocalDefinedTyped(InternString* self, InternString* arg2)
+void Preprocessor::onLocalDefinedTyped(InternString* arg1, InternString* arg2)
 {
     Action t;
     t.m_token = 0x400024;
-    t.initStringString(ACTION_onLocalDefinedTyped, m_state, self, arg2);
+    t.initStringString(ACTION_onLocalDefinedTyped, m_state, arg1, arg2);
     if (onIncomingAction(t))
-        m_acceptor->vtbl->Callback(m_acceptor, self, arg2);
+        m_acceptor->vtbl->Callback(m_acceptor, arg1, arg2);
 }
 
 } }
@@ -23950,10 +23950,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x3d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -24072,13 +24072,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5a0b0
-        void Preprocessor::onLocalFunctionName(InternString* self)
+        void Preprocessor::onLocalFunctionName(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONLOCALFUNCTIONNAME, m_stateInterface, self);
+            t.initString(ACTION_ONLOCALFUNCTIONNAME, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onLocalFunctionName(self);
+                m_nextAcceptor->onLocalFunctionName(arg1);
             }
         }
     }
@@ -24167,10 +24167,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x3b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -24343,10 +24343,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x8c, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x8c, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -24548,13 +24548,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5a220
-        void Preprocessor::onMkStructStart(InternString* self)
+        void Preprocessor::onMkStructStart(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONMKSTRUCTSTART, m_stateInterface, self);
+            t.initString(ACTION_ONMKSTRUCTSTART, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onMkStructStart(self);
+                m_nextAcceptor->onMkStructStart(arg1);
             }
         }
     }
@@ -24660,9 +24660,9 @@ public:
 
 // src: PC_PDB_2019 0x141a5a320
 void hkbInternal::hks::Preprocessor::onParseStart() {
-    Action action;
-    action.init(ACTION_PARSE_START, m_compilerState);
-    if (onIncomingAction(action))
+    Action t;
+    t.init(ACTION_PARSE_START, m_compilerState);
+    if (onIncomingAction(t))
         m_next->onParseStart();
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onParseStart
@@ -24794,13 +24794,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5a390
-        void Preprocessor::onPrefixIdent(InternString* self)
+        void Preprocessor::onPrefixIdent(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONPREFIXIDENT, m_stateInterface, self);
+            t.initString(ACTION_ONPREFIXIDENT, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onPrefixIdent(self);
+                m_nextAcceptor->onPrefixIdent(arg1);
             }
         }
     }
@@ -24903,10 +24903,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x49, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x49, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -25185,10 +25185,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x77, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x77, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -25335,10 +25335,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x76, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x76, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -25464,10 +25464,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x61, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x61, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -25591,10 +25591,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x5f, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5f, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -25749,13 +25749,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5a6c0
-        void Preprocessor::onRecordFieldIdent(InternString* self)
+        void Preprocessor::onRecordFieldIdent(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONRECORDFIELDIDENT, m_stateInterface, self);
+            t.initString(ACTION_ONRECORDFIELDIDENT, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onRecordFieldIdent(self);
+                m_nextAcceptor->onRecordFieldIdent(arg1);
             }
         }
     }
@@ -25879,10 +25879,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x5e, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5e, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -25954,10 +25954,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x2b, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2b, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26028,10 +26028,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x2a, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2a, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26105,10 +26105,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x2d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26181,10 +26181,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x2c, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2c, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26254,10 +26254,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x29, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x29, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26326,10 +26326,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x28, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x28, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26426,10 +26426,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x44, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x44, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26558,13 +26558,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5aad0
-        void Preprocessor::onReturnListEnd(unsigned int self)
+        void Preprocessor::onReturnListEnd(unsigned int arg1)
         {
             Action t;
-            t.initUint(ACTION_ONRETURNLISTEND, m_stateInterface, self);
+            t.initUint(ACTION_ONRETURNLISTEND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onReturnListEnd(self);
+                m_nextAcceptor->onReturnListEnd(arg1);
             }
         }
     }
@@ -26663,10 +26663,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x45, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x45, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -26845,13 +26845,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5abc0
-        void Preprocessor::onSelfCall(InternString* self)
+        void Preprocessor::onSelfCall(InternString* arg1)
         {
             Action t;
-            t.initString(ACTION_ONSELFCALL, m_stateInterface, self);
+            t.initString(ACTION_ONSELFCALL, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onSelfCall(self);
+                m_nextAcceptor->onSelfCall(arg1);
             }
         }
     }
@@ -27011,10 +27011,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x82, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x82, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -27174,10 +27174,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x83, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x83, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -27335,10 +27335,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x81, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x81, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -27476,10 +27476,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x6d, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6d, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -27616,10 +27616,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x6c, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6c, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -27776,10 +27776,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x80, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x80, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -27935,10 +27935,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x7f, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.m_token_m_id = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7f, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -28082,10 +28082,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x73, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x73, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -28224,10 +28224,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x6e, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6e, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -28398,13 +28398,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5b040
-        void Preprocessor::onUnaryOperatorEnd(unsigned int self)
+        void Preprocessor::onUnaryOperatorEnd(unsigned int arg1)
         {
             Action t;
-            t.initUnOpr(ACTION_ONUNARYOPERATOREND, m_stateInterface, self);
+            t.initUnOpr(ACTION_ONUNARYOPERATOREND, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onUnaryOperatorEnd(self);
+                m_nextAcceptor->onUnaryOperatorEnd(arg1);
             }
         }
     }
@@ -28575,13 +28575,13 @@ namespace hkbInternal
 
         // Offers the event to the preprocessor's actions; unless one consumes it, the next acceptor gets it.
         // src: PC_PDB_2019 0x141a5b0c0
-        void Preprocessor::onUnaryOperatorStart(unsigned int self)
+        void Preprocessor::onUnaryOperatorStart(unsigned int arg1)
         {
             Action t;
-            t.initUnOpr(ACTION_ONUNARYOPERATORSTART, m_stateInterface, self);
+            t.initUnOpr(ACTION_ONUNARYOPERATORSTART, m_stateInterface, arg1);
             if (onIncomingAction(t))
             {
-                m_nextAcceptor->onUnaryOperatorStart(self);
+                m_nextAcceptor->onUnaryOperatorStart(arg1);
             }
         }
     }
@@ -28628,10 +28628,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x11, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x11, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }
@@ -28676,10 +28676,10 @@ extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t c
 extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Action tok);
 
 void target(Prep* self) {
-    Action tok;
-    tok.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&tok, 0x10, self->p10);
-    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, tok)) {
+    Action t;
+    t.val10 = 0x400024;
+    hkbInternal_hks_Preprocessor_Action_init(&t, 0x10, self->p10);
+    if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->OnCallback();
     }
 }

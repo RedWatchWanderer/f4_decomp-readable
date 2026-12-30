@@ -165,9 +165,9 @@ extern "C" void* ProjecthkxDBDataName;
 
 // Tells whether the resolved value is one of the two accepted ones.
 // src: reasoned name
-bool Resolver_IsAccepted(Resolver* self)
+bool Resolver_IsAccepted(Resolver* arDBData)
 {
-    void* value = self->vtable->Resolve(self);
+    void* value = arDBData->vtable->Resolve(arDBData);
     return *(void**)value == hkxDBDataName
         || *(void**)value == ProjecthkxDBDataName;
 }
@@ -680,9 +680,9 @@ struct NameContext
 extern unsigned __int64 sHkxDBNameContextPrefixS_uValue_str;
 unsigned __int64 BSResource_PrepareName(NameContext*, unsigned int, unsigned __int64, unsigned __int64);
 
-NameContext* BShkbHkxDB_NameContext_ctor(NameContext* apThis, unsigned __int64 auiArg1)
+NameContext* BShkbHkxDB_NameContext_ctor(NameContext* apThis, unsigned __int64 apNameText)
 {
-	unsigned __int64 prepareName = BSResource_PrepareName(apThis, 0x104, auiArg1, sHkxDBNameContextPrefixS_uValue_str);
+	unsigned __int64 prepareName = BSResource_PrepareName(apThis, 0x104, apNameText, sHkxDBNameContextPrefixS_uValue_str);
 	apThis->pName = prepareName;
 	return apThis;
 }
@@ -785,10 +785,10 @@ void AnimationSystemUtils_BSAnimationKillSDM();
 
 void BShkbHkxDB_KillSDM()
 {
-    uint64_t value;
+    uint64_t pDB;
     char* ptr;
-    BSResource_UnregisterDBExtension(HkxID_uiExt, &value);
-    BSResource_UnregisterDBExtension(HktID_uiExt, &value);
+    BSResource_UnregisterDBExtension(HkxID_uiExt, &pDB);
+    BSResource_UnregisterDBExtension(HktID_uiExt, &pDB);
 
     uint64_t count = 0x20;
     ptr = (char*)(*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x100;
@@ -873,9 +873,9 @@ BSResource::ErrorCode BShkbHkxDB::Request(const char* apNameText, HandleType& ar
 {
     BSResource::ErrorCode eResult = BSResource::RC_NOT_FOUND;
     if (apNameText && *apNameText) {
-        PreparedName kName;
-        kName.pName = BSResource::PrepareName(kName.acBuffer, 0x104, apNameText, sHkxDBNameContextPrefixS_uValue_str);
-        eResult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(kName.pName, arResult, abCreateIfNotExist, auiPriority, arArgs);
+        PreparedName ctx;
+        ctx.pName = BSResource::PrepareName(ctx.acBuffer, 0x104, apNameText, sHkxDBNameContextPrefixS_uValue_str);
+        eResult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(ctx.pName, arResult, abCreateIfNotExist, auiPriority, arArgs);
         if (eResult == BSResource::RC_NOT_FOUND)
             eResult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(apNameText, arResult, abCreateIfNotExist, auiPriority, arArgs);
         if (eResult != BSResource::RC_OK && eResult != BSResource::RC_PENDING)
@@ -1035,9 +1035,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDB_BShkbHkxDB_DBTraits_FlushReleases_bool(void*, uint32_t);
 
-void BShkbHkxDB_PurgeCache(bool value)
+void BShkbHkxDB_PurgeCache(bool abMemoryPass)
 {
-    BSResource_EntryDB_BShkbHkxDB_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB, value);
+    BSResource_EntryDB_BShkbHkxDB_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB, abMemoryPass);
 }
 }   // namespace ns_BShkbHkxDB_PurgeCache
 
@@ -1437,10 +1437,10 @@ struct QueuedHandles
     void SetCallback(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
-void QueuedHandles::SetCallback(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void QueuedHandles::SetCallback(unsigned __int64 apArg, unsigned __int64 apCallback)
 {
-	pArg = auiArg1;
-	pCallback = auiArg2;
+	pArg = apArg;
+	pCallback = apCallback;
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_SetCallback
 
@@ -1502,9 +1502,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BShkbHkxDB_lambda_b8fc041b_operator_call(HandleOwner* owner, void** handle)
+bool BShkbHkxDB_lambda_b8fc041b_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1535,9 +1535,9 @@ struct ObjectManager
 extern ObjectManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ObjectRegistry* registry, ManagedObject* object);
 
-bool BShkbHkxDB_lambda_3c21e231_operator_call(void* visitor, ManagedObject* const& entry)
+bool BShkbHkxDB_lambda_3c21e231_operator_call(void* visitor, ManagedObject* const& aHandle)
 {
-    ManagedObject* object = entry;
+    ManagedObject* object = aHandle;
     ObjectManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t state = object->state & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -1556,10 +1556,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BShkbHkxDB_lambda_3c21e231_helper_func_cdecl(ManagedObject* const& object)
+bool BShkbHkxDB_lambda_3c21e231_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2045,7 +2045,7 @@ struct HeapHashMap
 };
 
 // Destroys every used slot with the given routine and empties the table, freeing the slot storage when asked to.
-void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*destroy)(uint64_t* key, uint64_t* value), bool releaseStorage)
+void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*aFunctor)(uint64_t* key, uint64_t* value), bool abFreeMemory)
 {
     if (entries)
     {
@@ -2055,12 +2055,12 @@ void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*destroy)(
         {
             if (entry->next)
             {
-                destroy(&entry->key, &entry->value);
+                aFunctor(&entry->key, &entry->value);
                 entry->next = 0;
             }
             ++entry;
         }
-        if (releaseStorage)
+        if (abFreeMemory)
         {
             GameHeapFree(entries);
             capacity = 0;
@@ -2101,7 +2101,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedString_int(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedString_int(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -2110,14 +2110,14 @@ void BSTScatterTableBase_KillTable_BSFixedString_int(Container* container, void 
             do {
                 --remaining;
                 if (slot->field_10) {
-                    callback(slot, &slot->field_08);
+                    aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
             } while (remaining != 0);
         }
-        if (release) {
+        if (abFreeMemory) {
             void* memory = container->data;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2153,20 +2153,20 @@ struct EntryTable {
 };
 
 // ScatterTable::ClearWithCallback  // src: reasoned
-void EntryTable::ClearEntries(void (*onEntry)(TableEntry*, uint64_t*), bool releaseTable) {
+void EntryTable::ClearEntries(void (*aFunctor)(TableEntry*, uint64_t*), bool abFreeMemory) {
     TableEntry* entry = entries;
     if (entry) {
         uint32_t remaining = capacity;
         while (remaining != 0) {
             --remaining;
             if (entry->next != 0) {
-                onEntry(entry, &entry->value);
+                aFunctor(entry, &entry->value);
                 entry->next = 0;
                 BSFixedString_dtor(entry);
             }
             ++entry;
         }
-        if (releaseTable) {
+        if (abFreeMemory) {
             capacity = 0;
             entries = 0;
         }
@@ -2206,7 +2206,7 @@ struct NodeSink {
 void BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(void* target, QueueNode* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(SlotRing* ring, NodeSink* sink)
+void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(SlotRing* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
@@ -2243,7 +2243,7 @@ void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(SlotRing* ring, NodeSin
         _InterlockedExchange(&slot->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(sink->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(aFunctor->target, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_f56b1bd9
@@ -2269,7 +2269,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b(Group* self, uint32_t* value)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -2285,7 +2285,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -2362,19 +2362,19 @@ struct ScatterTablea8b60
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(ScatterEntrya8b60* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(ScatterEntrya8b60* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntrya8b60* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntrya8b60* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntrya8b60(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntrya8b60(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntrya8b60* found = Find(entry, a_key);
+			ScatterEntrya8b60* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntrya8b60* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(a_entries);
@@ -2383,7 +2383,7 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntrya8b60* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntrya8b60* prev = home;
@@ -2392,7 +2392,7 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntrya8b60), entry, sizeof(ScatterEntrya8b60));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -2458,11 +2458,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ProjectDBData(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ProjectDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_ProjectDBData;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_ProjectDBData;
     return this;
 }
@@ -2492,11 +2492,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_hkxDBData(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_hkxDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_hkxDBData;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_hkxDBData;
     return this;
 }
@@ -2522,12 +2522,12 @@ struct RegisterManager {
 RegisterManager *BSTSingletonImplicit_QInstance_BSAnimationDBData();
 void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void *manager, void *creator, RegisterObject **registered);
 
-void *AutoRegisterFactory_ctor_ProjectDBData(RegisterObject *self, void *creator)
+void *AutoRegisterFactory_ctor_ProjectDBData(RegisterObject *self, void *aIdentifier)
 {
     self->vtable = &AutoRegisterFactory_vftable_ProjectDBData;
 
     RegisterObject *registered = self;
-    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(&BSTSingletonImplicit_QInstance_BSAnimationDBData()->unk008, creator, &registered);
+    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(&BSTSingletonImplicit_QInstance_BSAnimationDBData()->unk008, aIdentifier, &registered);
 
     return self;
 }
@@ -2556,11 +2556,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_hkxDBData(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_hkxDBData(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_hkxDBData;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_hkxDBData
@@ -2687,10 +2687,10 @@ void* BSTObjectArena_ctor_BSAnimationDBData(void* apArg1)
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAnimationDBData {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSAnimationDBData(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_BSAnimationDBData(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAnimationDBData
@@ -2713,10 +2713,10 @@ struct BSTScatterTableEntry_ctor_BSAnimationDBData
 	BSTScatterTableEntry_ctor_BSAnimationDBData(void* apA, const BSFixedString& aName, void* const& apB);
 };
 
-BSTScatterTableEntry_ctor_BSAnimationDBData::BSTScatterTableEntry_ctor_BSAnimationDBData(void* apA, const BSFixedString& aName, void* const& apB) :
-	kName(aName),
-	pB(apB),
-	pA(apA)
+BSTScatterTableEntry_ctor_BSAnimationDBData::BSTScatterTableEntry_ctor_BSAnimationDBData(void* apNext, const BSFixedString& aKey, void* const& aValue) :
+	kName(aKey),
+	pB(aValue),
+	pA(apNext)
 {
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSAnimationDBData
@@ -3154,11 +3154,11 @@ struct RefPair {
 
 // Copy assignment: the leading word is copied and both counted pointers are
 // assigned one after the other.
-RefPair* BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB(RefPair* self, const RefPair* rhs)
+RefPair* BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB(RefPair* self, const RefPair* arRhs)
 {
-    self->unk00 = rhs->unk00;
-    BSFixedString_ctor_2((RefPtr*)&self->unk08, (const RefPtr*)&rhs->unk08);
-    BSFixedString_ctor_2((RefPtr*)&self->unk10, (const RefPtr*)&rhs->unk10);
+    self->unk00 = arRhs->unk00;
+    BSFixedString_ctor_2((RefPtr*)&self->unk08, (const RefPtr*)&arRhs->unk08);
+    BSFixedString_ctor_2((RefPtr*)&self->unk10, (const RefPtr*)&arRhs->unk10);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB
@@ -3173,12 +3173,12 @@ struct MoveNode {
 
 void BSFixedString_ctor_3(void* dst, void* src);
 
-MoveNode* BSQueuedResourceCollection_HandleEntry_ctor_BShkbHkxDB_2(MoveNode* dst, MoveNode* src) {
-    dst->data = src->data;
-    src->data = nullptr;
-    BSFixedString_ctor_3(&dst->handle, &src->handle);
-    dst->size = src->size;
-    src->size = 0xFFFFFFFFu;
+MoveNode* BSQueuedResourceCollection_HandleEntry_ctor_BShkbHkxDB_2(MoveNode* dst, MoveNode* aRhs) {
+    dst->data = aRhs->data;
+    aRhs->data = nullptr;
+    BSFixedString_ctor_3(&dst->handle, &aRhs->handle);
+    dst->size = aRhs->size;
+    aRhs->size = 0xFFFFFFFFu;
     return dst;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BShkbHkxDB_2
@@ -3220,13 +3220,13 @@ struct StreamAdaptor
     uint64_t unk18;
 };
 
-StreamAdaptor* BShkbHkxDB_StreamAdaptor_ctor(StreamAdaptor* object, RefCountedStream** source)
+StreamAdaptor* BShkbHkxDB_StreamAdaptor_ctor(StreamAdaptor* object, RefCountedStream** arpStream)
 {
     object->state = 0xffff0001;
     (&object->vtable)[0] = &BShkbHkxDB_StreamAdaptor_vftable;
 
-    object->stream = *source;
-    RefCountedStream* stream = *source;
+    object->stream = *arpStream;
+    RefCountedStream* stream = *arpStream;
 
     if (stream != 0)
     {
@@ -4024,14 +4024,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBehaviorGraph_GlobalTransitionData_operator_delete(GameObject* object, uint64_t index)
+void hkbBehaviorGraph_GlobalTransitionData_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_delete
 
@@ -4724,9 +4724,9 @@ public:
     void BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
 };
 
-void EntryDatabase::BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& id, ResourceHandle& handle, bool wait, DemandArgs& args)
+void EntryDatabase::BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& arNameID, ResourceHandle& arResult, bool abCreateIfNotExist, DemandArgs& arUserArgs)
 {
-    BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(this, NULL, id, handle, wait, args);
+    BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(this, NULL, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType
 
@@ -4848,23 +4848,23 @@ public:
     ErrorCode DemandEntry(char const*, MyEntry*, MyHandle&, BShkbHkxDB::DBTraits::ArgsType const&, bool) throw();
 };
 }
-BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DemandEntry(char const* name, MyEntry* entry, MyHandle& result, BShkbHkxDB::DBTraits::ArgsType const& args, bool search) throw()
+BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DemandEntry(char const* apNameText, MyEntry* apEntry, MyHandle& arResult, BShkbHkxDB::DBTraits::ArgsType const& arUserArgs, bool abSearchIfNoStream) throw()
 {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
     BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::REQUEST_NONE;
-    BSResource::ErrorCode e = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)name, entry, (void*)&spStream, (void*)&eaction, (int)search);
-    BSResource_RHandleType_operator_assign_BShkbHkxDB(&result, entry);
+    BSResource::ErrorCode e = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)apNameText, apEntry, (void*)&spStream, (void*)&eaction, (int)abSearchIfNoStream);
+    BSResource_RHandleType_operator_assign_BShkbHkxDB(&arResult, apEntry);
     if (eaction == BSResource::EntryDBBaseUtil::REQUEST_ONE)
     {
         BSFixedString streamName;
-        char const* pcurr = name;
-        if (!name || !name[0])
+        char const* pcurr = apNameText;
+        if (!apNameText || !apNameText[0])
         {
             if (spStream.ptr->GetName(&streamName))
                 pcurr = streamName.QString();
         }
-        BShkbHkxDB_DBTraits_Create(&spStream, (void*)pcurr, (void*)&args, (void*)&entry->data, (void*)&entry->flags);
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction(entry);
+        BShkbHkxDB_DBTraits_Create(&spStream, (void*)pcurr, (void*)&arUserArgs, (void*)&apEntry->data, (void*)&apEntry->flags);
+        BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
     }
     return e;
 }
@@ -4919,11 +4919,11 @@ public:
 
 // Destroys a BSAnimationDBData with the creator registered for key.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFixedString& key, BSAnimationDBData* object)
+void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFixedString& arIdentifier, BSAnimationDBData* apCreatedObject)
 {
-    IBSTCreator<BSAnimationDBData>* factory = BSTSingletonImplicit<BSAnimationDBDataFactoryManager>::QInstance()->GetFactory(key);
+    IBSTCreator<BSAnimationDBData>* factory = BSTSingletonImplicit<BSAnimationDBDataFactoryManager>::QInstance()->GetFactory(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(object);
+        factory->DestroyImpl(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_BSAnimationDBData_32_Destroy
@@ -5077,10 +5077,10 @@ struct HavokReferenceSmallArray {
 };
 
 // src: reasoned name (drops the references of count pointers from start, as their destructors do)
-void DestructReferences(HavokReferenceSmallArray* array, unsigned int start, unsigned int count)
+void DestructReferences(HavokReferenceSmallArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    hkReferencedObject** pointers = array->Data() + start;
-    for (unsigned int i = 0; i < count; i++) {
+    hkReferencedObject** pointers = array->Data() + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++) {
         if (pointers[i])
             pointers[i]->removeReference();
     }
@@ -5338,16 +5338,16 @@ struct HashTable
     HashNode* sentinel;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(HashTable* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
     HashNode* found = NULL;
-    if (buckets != NULL)
+    if (apTable != NULL)
     {
-        uint32_t bucket = (table->capacity - 1) & hash;
-        HashNode* node = &buckets[bucket];
+        uint32_t bucket = (table->capacity - 1) & aHashValue;
+        HashNode* node = &apTable[bucket];
         if (node != NULL && node->next != NULL)
         {
-            void* target = key->pointer;
+            void* target = aKey->pointer;
             do
             {
                 if (node->key == target)
@@ -5396,12 +5396,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint64_t& key, void*& value)
+bool ScatterTableGet(Table* table, const uint64_t& aKey, void*& aValue)
 {
-    Entry* entry = table->find(key);
+    Entry* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        value = entry->value;
+        aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAnimationDBData
@@ -5426,19 +5426,19 @@ extern void* BSResource_REntryCache_Acquire_lambda_4bc9d576(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BShkbHkxDB(Owner* owner, void* key, void** output, bool create)
+bool BSResource_EntryDBBase_GetEntry_BShkbHkxDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
     void* entry;
-    if (create) {
-        entry = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
+    if (abCreateIfNotExist) {
+        entry = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&owner->table, arNameID);
         if (!entry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle.value, key)) {
-                Handle* pointer = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_4bc9d576(&owner->table, key, &pointer);
+            if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
+                Handle* createStream = &handle;
+                entry = BSResource_REntryCache_Acquire_lambda_4bc9d576(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
@@ -5486,10 +5486,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -5684,7 +5684,7 @@ struct RBTreeOwner {
 extern void BSTIntrusiveRBTree_Remove_BSAnimationDBData(TaggedRBNode* node);
 
 // src: reasoned name (prune expired RB-tree front entries onto free list)
-TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList) {
+TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHead) {
     TaggedRBNode* cur = owner->minNode;
     while (cur != 0) {
         TrackedTreeObj* obj = cur->obj;
@@ -5719,8 +5719,8 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList)
         *cur->backPtr = owner->sentinel;
         cur->backPtr = 0;
         --owner->count;
-        cur->right = *freeList;
-        *freeList = cur;
+        cur->right = *appDeadHead;
+        *appDeadHead = cur;
         cur = next;
     }
     return cur;
@@ -5811,9 +5811,9 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 namespace ns_BSTFactoryManager_RegisterFactory_BSAnimationDBData {
 void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(uint64_t* next, uint64_t value, uint64_t* count);
 
-bool BSTFactoryManager_RegisterFactory_BSAnimationDBData(uint64_t* object, uint64_t source, uint64_t count)
+bool BSTFactoryManager_RegisterFactory_BSAnimationDBData(uint64_t* object, uint64_t arName, uint64_t apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(object + 1, source, &count);
+    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(object + 1, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSAnimationDBData
@@ -5889,7 +5889,7 @@ struct List
 
 void BSTObjectArenaScrapAlloc_Deallocate(List* self, Node* node);
 
-void List::BSTObjectArena_RemoveHeadPage_BSAnimationDBData(bool release)
+void List::BSTObjectArena_RemoveHeadPage_BSAnimationDBData(bool abFreeMemory)
 {
     Node* node = head;
     Node* next = node->next;
@@ -5904,7 +5904,7 @@ void List::BSTObjectArena_RemoveHeadPage_BSAnimationDBData(bool release)
     {
         cursor = next;
     }
-    if (release)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(this, node);
         head = next;
@@ -6040,12 +6040,12 @@ struct ChunkQueue {
 // src: reasoned name
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        ChunkQueue queue;
+        ChunkQueue arena;
         for (uint32_t i = 0; i < bucketCount; ++i) {
             Entry* const* slot = &buckets[i];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_BSAnimationDBData) {
-                Entry** dst = queue.AllocSlot();
+                Entry** dst = arena.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -6055,8 +6055,8 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        Iter it = queue.Begin();
-        Iter end = queue.End();
+        Iter it = arena.Begin();
+        Iter end = arena.End();
         while (it != end) {
             Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
@@ -6092,9 +6092,9 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
 uint32_t BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(uint8_t* object, int mode, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value);
 
-uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_ID(Object* object, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value)
+uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_ID(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&object->unknown100, 0, source, context, flags, count, value);
+    uint32_t result = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
     if (result == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -6134,13 +6134,13 @@ int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(EntryDBB
                   const void* args);
 
 // BSResource::EntryDB<BShkbHkxDB::DBTraits>::Request // src: PDB 1.10.155
-int BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_char(EntryDB* self, const char* name, void* result,
-                  bool createIfNotExist, unsigned int priority,
-                  const void* args)
+int BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_char(EntryDB* self, const char* apNameText, void* arResult,
+                  bool abCreateIfNotExist, unsigned int aPriority,
+                  const void* aArgs)
 {
     BSResourceID id;
-    int code = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&self->base, name, BSResource_ID_ctor_char_BSResourceID(&id, name),
-                             result, createIfNotExist, priority, args);
+    int code = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&self->base, apNameText, BSResource_ID_ctor_char_BSResourceID(&id, apNameText),
+                             arResult, abCreateIfNotExist, aPriority, aArgs);
     if (code == 6) // EC_BUSY // src: PDB 1.10.155
         ((void (*)())BSResource_IEntryDB_QRequestQueuedCB_instance)();
     return code;
@@ -6165,28 +6165,28 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_BSAnimationDBData();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Container* container, void* arg, void* key, void** slot, bool flag, int number, void* extra)
+int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
-    if (flag) {
-        item = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(container->sub_80, key, &BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
+    if (abCreateIfNotExist) {
+        item = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(container->sub_80, arNameID, &BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
     } else {
-        item = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(container->sub_80, key);
+        item = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(container->sub_80, arNameID);
         if (!item) {
             void* handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle, key)) {
+            if (BSResource_SDirectory2_Exists(handle, arNameID)) {
                 void** handleRef = &handle;
-                item = BSResource_REntryCache_Acquire_lambda_4bc9d576(container->sub_80, key, &handleRef);
+                item = BSResource_REntryCache_Acquire_lambda_4bc9d576(container->sub_80, arNameID, &handleRef);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle);
         }
     }
     if (!item)
         return 1;
-    if (*slot == item)
-        BSResource_RHandleType_operator_assign_BShkbHkxDB(slot, 0);
-    return BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(container, arg, item, slot, number, extra);
+    if (*arResult == item)
+        BSResource_RHandleType_operator_assign_BShkbHkxDB(arResult, 0);
+    return BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(container, apNameText, item, arResult, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData
 
@@ -6194,9 +6194,9 @@ int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Containe
 namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType {
 void BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned __int64);
 
-void BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+void BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, (unsigned int)auiArg4, auiArg5);
+	BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType
 
@@ -6213,10 +6213,10 @@ Local* BSResource_ID_ctor_char_BSResourceID(Local* local);
 
 void BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Object* object, void* source, Local* local, void* context, bool flag, uint32_t value, uint64_t extra);
 
-void BSResource_EntryDBBase_Request_BShkbHkxDB_char_BSAnimationDBData(Object* object, void* source, void* context, bool flag, uint32_t value, uint64_t extra)
+void BSResource_EntryDBBase_Request_BShkbHkxDB_char_BSAnimationDBData(Object* object, void* apNameText, void* arResult, bool abCreateIfNotExist, uint32_t aPriority, uint64_t arUserArgs)
 {
     Local local;
-    BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(object, source, BSResource_ID_ctor_char_BSResourceID(&local), context, flag, value, extra);
+    BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(object, apNameText, BSResource_ID_ctor_char_BSResourceID(&local), arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_char_BSAnimationDBData
 
@@ -6227,12 +6227,12 @@ void BSResource_RHandleType_operator_assign_BShkbHkxDB(void* other, uint64_t key
 int BSResource_EntryDBBase_QueueToStreamer_BShkbHkxDB(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
-int BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
-    int status = 0;
-    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_BShkbHkxDB(other, key);
-    if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_BShkbHkxDB(object, first, key, value, extra);
+int BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(void* object, void* apNameText, uint64_t apEntry, void* arResult, int aPriority, void* arUserArgs) {
+    int eaction = 0;
+    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, apEntry, &eaction, aPriority);
+    BSResource_RHandleType_operator_assign_BShkbHkxDB(arResult, apEntry);
+    if (eaction == 1) {
+        return BSResource_EntryDBBase_QueueToStreamer_BShkbHkxDB(object, apNameText, apEntry, aPriority, arUserArgs);
     }
     return result;
 }
@@ -6422,21 +6422,21 @@ struct Streamer {
 
 // src: RTTI and modding community. The BGSBttDB entry database forwards its load-priority merge to
 // this streamer.
-void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned fromPriority, unsigned toPriority) {
+void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned aOld, unsigned aNew) {
     RequestList discard;
     {
         QueueGuard guard(queue->lock);
-        queue->searchRequest.setPriority(toPriority + 1);
+        queue->searchRequest.setPriority(aNew + 1);
         StreamRequest* pending = 0;
         StreamRequest* item = BSTIntrusiveRBTree_Search_BSAnimationDBData(queue->root, &queue->searchRequest);
-        while (item && item->priority() <= fromPriority) {
+        while (item && item->priority() <= aOld) {
             StreamRequest* next = item->successor();
             if (item == queue->first) {
                 queue->first = next;
             }
             BSTIntrusiveRBTree_Remove_BSAnimationDBData(item);
             if (item->active()) {
-                item->setPriority(toPriority);
+                item->setPriority(aNew);
                 item->right = pending;
                 pending = item;
             } else {
@@ -6454,8 +6454,8 @@ void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned 
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
-                if (priority > toPriority && priority <= fromPriority) {
-                    entry->setPriority(toPriority);
+                if (priority > aNew && priority <= aOld) {
+                    entry->setPriority(aNew);
                 }
                 queue->insert(entry);
                 queue->indexRequest(entry);
@@ -6541,8 +6541,8 @@ static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
 }
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x2488)
-void SpliceListToTree(Owner* owner, TreeNode** listHead) {
-    TreeNode* node = *listHead;
+void SpliceListToTree(Owner* owner, TreeNode** apHead) {
+    TreeNode* node = *apHead;
     while (node != 0) {
         TreeNode* next = node->next;
         NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
@@ -6553,6 +6553,6 @@ void SpliceListToTree(Owner* owner, TreeNode** listHead) {
         BSTIntrusiveRBTree_Insert_BSAnimationDBData(&owner->treeRoot, node, &inserted);
         node = next;
     }
-    *listHead = 0;
+    *apHead = 0;
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_BSAnimationDBData

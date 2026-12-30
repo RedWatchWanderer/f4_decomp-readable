@@ -23,10 +23,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionStartScene_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionStartScene_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -39,10 +39,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionStartScene_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionStartScene_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -142,20 +142,20 @@ public:
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionStartScene)
-void BGSSceneActionStartScene::InitItem(BGSScene* scene)
+void BGSSceneActionStartScene::InitItem(BGSScene* apParentScene)
 {
-    BGSSceneAction_InitItem(scene);
+    BGSSceneAction_InitItem(apParentScene);
     for (uint32_t i = 0; i < m_scenes.size; ++i) {
         StartSceneData* data = m_scenes.data_()[i];
-        uint32_t formID = (uint32_t)(uintptr_t)data->m_scene;
-        TESForm::AddCompileIndex(formID, scene->GetFile(-1));
-        if (formID) {
-            TESForm* form = TESForm_GetFormByNumericID(formID);
+        uint32_t iid = (uint32_t)(uintptr_t)data->m_scene;
+        TESForm::AddCompileIndex(iid, apParentScene->GetFile(-1));
+        if (iid) {
+            TESForm* form = TESForm_GetFormByNumericID(iid);
             if (form && form->m_formType == 0x7e) {
                 BGSScene* target = (BGSScene*)form;
                 data->m_scene = target;
                 data->m_quest = target->m_parentQuest;
-                if (!target->IsInitialized() && target != scene)
+                if (!target->IsInitialized() && target != apParentScene)
                     FixupForm(data->m_quest, target);
                 data->m_conditions.TESCondition_InitItem(data->m_quest);
             } else {
@@ -237,12 +237,12 @@ public:
     void BGSSceneActionStartScene_LoadGame(BGSScene* arg, BGSLoadFormBuffer* stream);
 };
 
-void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* arg, BGSLoadFormBuffer* stream)
+void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    scene = dynamic_cast<BGSScene*>(TESForm_GetFormByNumericID(ReadFormID(stream)));
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &flag, 1, 1);
-    BGSSceneAction_LoadGame(this, arg, stream);
+    scene = dynamic_cast<BGSScene*>(TESForm_GetFormByNumericID(ReadFormID(apLoadGameBuffer)));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &flag, 1, 1);
+    BGSSceneAction_LoadGame(this, apParentScene, apLoadGameBuffer);
 }
 }   // namespace ns_BGSSceneActionStartScene_LoadGame
 
@@ -351,10 +351,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionStartScene_lambda_34023c4f_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionStartScene_lambda_34023c4f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -367,10 +367,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionStartScene_lambda_8dd4b20e_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionStartScene_lambda_8dd4b20e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -383,10 +383,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionStartScene_lambda_f2162899_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionStartScene_lambda_f2162899_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -403,10 +403,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionStartScene_lambda_f2162899_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSceneActionStartScene_lambda_f2162899_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -421,9 +421,9 @@ namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSSceneActionStartScene_lambda_fa2e78c4_operator_call(void*, void* entry)
+bool BGSSceneActionStartScene_lambda_fa2e78c4_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_operator_call
@@ -435,9 +435,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl(void* const& item)
+bool BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl
@@ -460,11 +460,11 @@ namespace ns_BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene
 
@@ -643,15 +643,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest(FormReference<TESQuest>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest(FormReference<TESQuest>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESQuest*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESQuest*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -686,10 +686,10 @@ struct STARTSCENEACTIONDATA
 
 void TESCondition_ctor(void*);
 
-STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, unsigned __int64 auiArg1)
+STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, unsigned __int64 apParent)
 {
 	TESCondition_ctor(&apThis->k18);
-	apThis->pParentQuest = auiArg1;
+	apThis->pParentQuest = apParent;
 	apThis->pScene = 0;
 	apThis->usSceneStartPhase = 0;
 	return apThis;
@@ -729,14 +729,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" int BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call(void* self, void* obj)
+extern "C" int BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call(void* self, void* apThing)
 {
-    if (obj != nullptr) {
-        TESCondition_dtor(reinterpret_cast<uint8_t*>(obj) + 0x18);
+    if (apThing != nullptr) {
+        TESCondition_dtor(reinterpret_cast<uint8_t*>(apThing) + 0x18);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apThing, false);
     }
     return 1;
 }
@@ -752,9 +752,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESQuest.
-TESQuest* TESForm_DefaultFormIDResolver_TESQuest_operator_call(Context* context, const uint32_t* formID)
+TESQuest* TESForm_DefaultFormIDResolver_TESQuest_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESQuest_operator_call
 
@@ -838,12 +838,12 @@ struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& item)
+uint32_t STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(STARTSCENEACTIONDATA*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<STARTSCENEACTIONDATA**>(data)[index]) STARTSCENEACTIONDATA*(item);
+        new (&static_cast<STARTSCENEACTIONDATA**>(data)[index]) STARTSCENEACTIONDATA*(aValue);
     }
     return index;
 }
@@ -877,10 +877,10 @@ struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void STARTSCENEACTIONDATAPtrArray::Clear(bool freeMemory)
+void STARTSCENEACTIONDATAPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

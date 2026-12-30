@@ -371,19 +371,19 @@ void PipboyMapMenu::GetCenterMarker(bool abWorldMap)
     CenteredQuestMarkerID = 0;
     CenteredMapMarkerID = 0;
 
-    Scaleform::GFx::Value arg;
-    arg.pObjectInterface = 0;
-    arg.Type = Scaleform::GFx::Value::VT_UInt;
-    arg.mValue.UIValue = uiresult;
+    Scaleform::GFx::Value markerId;
+    markerId.pObjectInterface = 0;
+    markerId.Type = Scaleform::GFx::Value::VT_UInt;
+    markerId.mValue.UIValue = uiresult;
     {
         MemoryContextScope scope(0x44);
         bool isDisplayObject =
             (MapPageObj.Type & Scaleform::GFx::Value::VTC_TypeMask) == Scaleform::GFx::Value::VT_DisplayObject;
         MapPageObj.pObjectInterface->Invoke(
-            MapPageObj.mValue.pData, 0, "SetCenterMarker", &arg, 1, isDisplayObject);
+            MapPageObj.mValue.pData, 0, "SetCenterMarker", &markerId, 1, isDisplayObject);
     }
-    if (IsManagedValue(arg))
+    if (IsManagedValue(markerId))
     {
-        arg.pObjectInterface->ObjectRelease(&arg, arg.mValue.pData);
+        markerId.pObjectInterface->ObjectRelease(&markerId, markerId.mValue.pData);
     }
 }

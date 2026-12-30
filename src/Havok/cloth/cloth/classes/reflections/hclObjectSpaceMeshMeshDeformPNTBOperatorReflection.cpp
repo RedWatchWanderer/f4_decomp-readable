@@ -17,9 +17,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(Object* apArg1)
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator
 
@@ -151,12 +151,12 @@ struct Block
 };
 
 // Passes the block to this thread's handler, using its own tag when it has one.
-void hclObjectSpaceMeshMeshDeformPNTBOperator_operator_delete(Block* block, uint64_t tag)
+void hclObjectSpaceMeshMeshDeformPNTBOperator_operator_delete(Block* p, uint64_t nbytes)
 {
-    if (block->tag != 0xffff)
-        tag = block->tag;
+    if (p->tag != 0xffff)
+        nbytes = p->tag;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->handler->Handle(block, static_cast<uint32_t>(tag));
+    context->handler->Handle(p, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_operator_delete
 

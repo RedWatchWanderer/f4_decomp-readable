@@ -69,11 +69,11 @@ public:
     bool opened;              // 32
 };
 
-BSSystemFileStorage::BSSystemFileStorage(const char* path, uint32_t accessMode, uint32_t openMode)
-    : file(path, accessMode, openMode, false, 0, false)
+BSSystemFileStorage::BSSystemFileStorage(const char* apFilename, uint32_t aAccessMode, uint32_t aOpenMode)
+    : file(apFilename, aAccessMode, aOpenMode, false, 0, false)
 {
-    canRead = accessMode <= 1;
-    canWrite = accessMode - 1 <= 1;
+    canRead = aAccessMode <= 1;
+    canWrite = aAccessMode - 1 <= 1;
     opened = (file.flags & 0x3fffffff) == 0;
 }
 }   // namespace ns_BSSystemFileStorage_ctor
@@ -167,18 +167,18 @@ uint32_t BSSystemFile_DoSeek(BSSystemFile* array, int a, int b, void** out);
 
 void* BSSystemFileStorage::BSSystemFileStorage_GetPosition()
 {
-    void* out = 0;
+    void* filePosition = 0;
     if (FileIsGood) {
-        uint32_t n = BSSystemFile_DoSeek(&TheFile, 0, 1, &out);
+        uint32_t n = BSSystemFile_DoSeek(&TheFile, 0, 1, &filePosition);
         TheFile.capacityAndFlags &= DONT_DEALLOCATE_FLAG;
         TheFile.capacityAndFlags |= n;
         if (n == 0) {
             FileIsGood = true;
-            return out;
+            return filePosition;
         }
     }
     FileIsGood = false;
-    return out;
+    return filePosition;
 }
 }   // namespace ns_BSSystemFileStorage_GetPosition
 

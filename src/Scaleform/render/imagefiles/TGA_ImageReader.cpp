@@ -40,9 +40,9 @@ struct TGAFileImageSource
 extern char Scaleform_Render_TGA_TGAFileImageSource_vftable[];
 void Scaleform_Render_FileImageSource_ctor(TGAFileImageSource*, unsigned __int64, unsigned __int64, unsigned int);
 
-TGAFileImageSource* Scaleform_Render_TGA_TGAFileImageSource_ctor(TGAFileImageSource* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+TGAFileImageSource* Scaleform_Render_TGA_TGAFileImageSource_ctor(TGAFileImageSource* apThis, unsigned __int64 file, unsigned __int64 format)
 {
-	Scaleform_Render_FileImageSource_ctor(apThis, auiArg1, auiArg2, 0);
+	Scaleform_Render_FileImageSource_ctor(apThis, file, format, 0);
 	apThis->p0 = Scaleform_Render_TGA_TGAFileImageSource_vftable;
 	apThis->u38 = 0;
 	apThis->u3c = 0;
@@ -119,7 +119,7 @@ struct BufferOwner
     BufferOwner& Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_TGA_ImageReader(SharedBuffer* replacement);
 };
 
-BufferOwner& BufferOwner::Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_TGA_ImageReader(SharedBuffer* replacement)
+BufferOwner& BufferOwner::Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_TGA_ImageReader(SharedBuffer* src)
 {
     SharedBuffer* previous = buffer;
     if (previous && !_InterlockedDecrement(&previous->references))
@@ -127,7 +127,7 @@ BufferOwner& BufferOwner::Scaleform_Ptr_Scaleform_Render_Palette_operator_assign
         Heap* heap = Scaleform_Memory_pGlobalHeap;
         heap->dispatch->free(heap, previous);
     }
-    buffer = replacement;
+    buffer = src;
     return *this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_TGA_ImageReader

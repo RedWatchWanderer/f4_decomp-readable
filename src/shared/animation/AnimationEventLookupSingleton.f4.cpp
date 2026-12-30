@@ -548,7 +548,7 @@ struct Unknown_Array {
 };
 
 // Appends a copy of string; returns its index, or -1 when there is no room.
-uint32_t Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(const BSFixedString& string)
+uint32_t Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(const BSFixedString& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
@@ -556,7 +556,7 @@ uint32_t Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(
     uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-        new (&Data()[index]) BSFixedString(string);
+        new (&Data()[index]) BSFixedString(aValue);
     }
     return index;
 }

@@ -30,12 +30,12 @@ static inline void alignOffset(int& offset, int align) {
     }
 }
 
-extern "C" void retargetClassInplace(hkClass* klass, const hkStructureLayout::LayoutRules* rules, hkPointerMap<const hkClass*, int>* classesDone, hkBool32 recurse) {
-    classesDone->insert(klass, 0);
+extern "C" void retargetClassInplace(hkClass* topLevelClass, const hkStructureLayout::LayoutRules* rules, hkPointerMap<const hkClass*, int>* classesDone, hkBool32 recurse) {
+    classesDone->insert(topLevelClass, 0);
     if (recurse) {
-        int numMembers = klass->getNumMembers();
+        int numMembers = topLevelClass->getNumMembers();
         for (int i = 0; i < numMembers; ++i) {
-            hkClassMember& m = klass->getMember(i);
+            hkClassMember& m = topLevelClass->getMember(i);
             if (*(void**)((char*)&m + 8) != 0) {
                 if (!classesDone->hasKey(hkClassMember_getStructClass(&m))) {
                     retargetClassInplace(hkClassMember_getStructClass(&m), rules, classesDone, recurse);
@@ -44,18 +44,18 @@ extern "C" void retargetClassInplace(hkClass* klass, const hkStructureLayout::La
         }
     }
 
-    hkArray<hkClass*, hkContainerTempAllocator> hierarchy;
-    hierarchy.reserve(16);
-    for (hkClass* c = klass; c != 0; c = hkClass_getParent(c)) {
+    hkArray<hkClass*, hkContainerTempAllocator> hier;
+    hier.reserve(16);
+    for (hkClass* c = topLevelClass; c != 0; c = hkClass_getParent(c)) {
         hkClass* tmp = c;
-        hierarchy.insertAt(0, tmp);
+        hier.insertAt(0, tmp);
     }
 
     int ptrBytes = rules->m_bytesInPointer;
     int offset = 0;
     int maxAlign = 1;
-    for (int hi = 0; hi < hierarchy.getSize(); ++hi) {
-        hkClass* c = hierarchy[hi];
+    for (int hi = 0; hi < hier.getSize(); ++hi) {
+        hkClass* c = hier[hi];
         for (int i = 0; i < c->getNumDeclaredInterfaces(); ++i) {
             alignOffset(offset, ptrBytes);
             offset += ptrBytes;

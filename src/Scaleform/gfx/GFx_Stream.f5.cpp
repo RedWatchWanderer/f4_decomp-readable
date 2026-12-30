@@ -33,7 +33,7 @@ struct Stream
     bool PopulateBuffer(int32_t requested);
 };
 
-bool Stream::PopulateBuffer(int32_t requested)
+bool Stream::PopulateBuffer(int32_t size)
 {
     Stream* stream = this;
 
@@ -74,9 +74,9 @@ bool Stream::PopulateBuffer(int32_t requested)
             }
             memset(stream->pBuffer + stream->DataSize, 0, stream->BufferSize - stream->DataSize);
             int32_t available = (int32_t)(stream->DataSize - stream->Pos);
-            bool enough = requested <= available;
-            if (available < requested)
-                stream->DataSize = stream->Pos + requested;
+            bool enough = size <= available;
+            if (available < size)
+                stream->DataSize = stream->Pos + size;
             return enough;
         }
         stream->DataSize += read;

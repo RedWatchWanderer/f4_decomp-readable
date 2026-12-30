@@ -45,9 +45,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -78,10 +78,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call(void* context, Entry** item)
+bool PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -99,10 +99,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PrecomputedNavmeshInfoPath_lambda_de6c6672_helper_func_cdecl(ManagedObject* const& object)
+bool PrecomputedNavmeshInfoPath_lambda_de6c6672_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -118,9 +118,9 @@ namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call(void*, void** handle)
+bool PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call
@@ -132,9 +132,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PrecomputedNavmeshInfoPath_lambda_9f6f04dc_helper_func_cdecl(void* const& item)
+bool PrecomputedNavmeshInfoPath_lambda_9f6f04dc_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_helper_func_cdecl
@@ -746,13 +746,13 @@ struct ObjectVisitContext {
 int TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(void* object, void* first, void* second);
 
 // src: reasoned name (visits every object of one list until the visitor returns 0)
-void TESDataHandler_ForEachFormOfType_TES(TESDataHandler* owner, int listIndex, ObjectVisitContext* context)
+void TESDataHandler_ForEachFormOfType_TES(TESDataHandler* owner, int aeType, ObjectVisitContext* arFunc)
 {
-    ObjectList& list = owner->lists[listIndex];
+    ObjectList& list = owner->lists[aeType];
     for (ObjectList::Iterator it = list.begin(), end = list.end(); it != end; ++it) {
         if (*it) {
-            context->result = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(*it, context->first, context->second);
-            if (!context->result)
+            arFunc->result = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(*it, arFunc->first, arFunc->second);
+            if (!arFunc->result)
                 break;
         }
     }
@@ -868,19 +868,19 @@ struct TESDataHandler {
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* self, const FindRoadMarkersFunctor& functor, TESObjectCELL* startCell, TESWorldSpace* worldSpace) {
+BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* self, const FindRoadMarkersFunctor& arFunc, TESObjectCELL* apStartCell, TESWorldSpace* apStartWorld) {
     TESDataHandler* dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    const ForEachReferenceFunc<FindRoadMarkersFunctor> func = { &functor };
+    const ForEachReferenceFunc<FindRoadMarkersFunctor> func = { &arFunc };
     BSContainer::ForEachResult result = BSContainer::kContinue;
 
-    if (!worldSpace) {
+    if (!apStartWorld) {
         uint32_t count = dh->interiorCellCount;
         BSContainer::ForEachResult cellResult = BSContainer::kContinue;
         uint32_t idx = 0;
-        if (startCell) {
+        if (apStartCell) {
             uint32_t i = 0;
             for (; i < count; ++i) {
-                if (startCell == dh->interiorCells[i]) {
+                if (apStartCell == dh->interiorCells[i]) {
                     break;
                 }
             }
@@ -892,7 +892,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
             }
             TESObjectCELL* cell = dh->interiorCells[idx];
             if (cell) {
-                cellResult = cell->ForEachReference(functor);
+                cellResult = cell->ForEachReference(arFunc);
             }
         }
         dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -907,7 +907,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
     for (; it != end; ++it) {
         TESWorldSpace* ws = *it;
         if (ws) {
-            result = ws->ForEachCell(func, startCell);
+            result = ws->ForEachCell(func, apStartCell);
             if (result == BSContainer::kStop) {
                 break;
             }
@@ -935,14 +935,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSNavmeshInfoPtrScrapArray* BSNavmeshInfoPtrScrapArray::BSScrapArray(uint32_t count)
+BSNavmeshInfoPtrScrapArray* BSNavmeshInfoPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSNavmeshInfo*));
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(BSNavmeshInfo*));
     return this;
 }
 }   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_PrecomputedNavmeshInfoPath
@@ -965,14 +965,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSNavmeshInfoPtrScrapBSTArray* BSNavmeshInfoPtrScrapBSTArray::BSTArray(uint32_t count)
+BSNavmeshInfoPtrScrapBSTArray* BSNavmeshInfoPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSNavmeshInfo*));
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(BSNavmeshInfo*));
     return this;
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_PrecomputedNavmeshInfoPath
@@ -1117,9 +1117,9 @@ struct Object
 
 unsigned int TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void TES_WorldspaceForEachCellFunctor_operator_call(Object* apThis, unsigned __int64 auiArg1)
+void TES_WorldspaceForEachCellFunctor_operator_call(Object* apThis, unsigned __int64 apForm)
 {
-	unsigned int r0 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(auiArg1, apThis->u0, apThis->u8);
+	unsigned int r0 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(apForm, apThis->u0, apThis->u8);
 	unsigned __int64 v0 = r0;
 	apThis->u10 = (unsigned int)v0;
 }
@@ -1216,17 +1216,17 @@ struct Functor {
     int FindRoadMarkersFunctor_operator_call(TESObjectREFR* apRef);
 };
 
-int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apRef)
+int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apReference)
 {
-    void* road = ((RefHdr*)apRef)->pRoad;
+    void* road = ((RefHdr*)apReference)->pRoad;
     if (road && road == pRoad) {
         Arena* a = pArena;
         unsigned int idx = 0;
-        bool found = Arena::Find(a, a->Begin(), apRef, idx);
+        bool found = Arena::Find(a, a->Begin(), apReference, idx);
         if (!found || idx == 0xFFFFFFFF) {
             TESObjectREFR** slot = (TESObjectREFR**)a->Reserve();
             if (slot)
-                *slot = apRef;
+                *slot = apReference;
         }
     }
     return 1;
@@ -1260,11 +1260,11 @@ namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Precom
 void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_PrecomputedNavmeshInfoPath(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_PrecomputedNavmeshInfoPath(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_PrecomputedNavmeshInfoPath
@@ -1358,27 +1358,27 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_PrecomputedNavmeshInfoPath(BlockList* list, bool release)
+void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_PrecomputedNavmeshInfoPath(BlockList* list, bool abFreeMemory)
 {
     if (list->count != 0) {
         do {
             Block* block = list->head;
             list->cursor += 1;
             if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
+                DiscardBlock(list, block, block->next, abFreeMemory);
             --list->count;
         } while (list->count != 0);
     }
     if (list->head != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, release);
+            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
         } while (list->head != 0);
     }
     list->current = 0;
     list->field_28 = 0;
     list->cursor = 0;
     list->headSlot = &list->head;
-    if (release) {
+    if (abFreeMemory) {
         while (list->freeList != 0) {
             Block* next = list->freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
@@ -1416,7 +1416,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock)
+void SlotPool::BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -1433,7 +1433,7 @@ void SlotPool::BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFro
         {
             readCursor = next->slots;
         }
-        if (releaseBlock)
+        if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         }
@@ -1462,10 +1462,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath
 

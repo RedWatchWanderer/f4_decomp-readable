@@ -136,7 +136,7 @@ class BSBatchRenderer {
     unsigned passLimit;
 };
 
-BSBatchRenderer::BSBatchRenderer(unsigned mode)
+BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
     : enabled(true), pendingIndex(), current(0), head(0), tail(&head), passLimit(BSGraphics_gState_uiFrameCount) {
     RenderHeapScope heap;
     activePass = 0;
@@ -151,7 +151,7 @@ BSBatchRenderer::BSBatchRenderer(unsigned mode)
             ranges[index].first = 0xffff;
         }
     }
-    switch (mode) {
+    switch (aeBatchRendererCreationType) {
     case 99:
         groups[0] = new GeometryGroup(0);
         groups[0]->flags |= 1;
@@ -527,15 +527,15 @@ void BSRenderPass::BSBatchRenderer_Draw()
         uint32_t count = geometry->GetCountSource()->GetCount();
         if (count) {
             VertexBuffer* buffer = BSGraphics_Renderer_GetParticlesDynamicTriShape(&BSGraphics_gRenderer);
-            DynamicTriShapeDrawData range;
-            range.pBuffer = 0;
-            range.Offset = 0;
-            void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, 0, buffer, &range, count << 6);
+            DynamicTriShapeDrawData dynamicDrawData;
+            dynamicDrawData.pBuffer = 0;
+            dynamicDrawData.Offset = 0;
+            void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, 0, buffer, &dynamicDrawData, count << 6);
             if (target) {
                 BSGraphics_Utility_PackDynamicParticleData(count, geometry, target);
-                BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, &range);
+                BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, &dynamicDrawData);
             }
-            BSGraphics_Renderer_DrawDynamicTriShape(&BSGraphics_gRenderer, buffer, &range, 0, count * 2, 0);
+            BSGraphics_Renderer_DrawDynamicTriShape(&BSGraphics_gRenderer, buffer, &dynamicDrawData, 0, count * 2, 0);
         }
         break;
     }
@@ -854,18 +854,18 @@ protected:
 };
 
 // src: PC_PDB_2019 0x14287f770
-bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apPass, unsigned int auiTechnique, bool abAlphaTest)
+bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apRenderpass, unsigned int uicurrentPass, bool abAlphaPass)
 {
-    BSShader* pShader = apPass->pShader;
-    BSGeometry* pGeometry = apPass->pGeometry;
+    BSShader* pShader = apRenderpass->pShader;
+    BSGeometry* pGeometry = apRenderpass->pGeometry;
     bool bStarted = true;
 
-    if (BSBatchRenderer_uiLastPass != auiTechnique || pShader != BSBatchRenderer_pLastShader) {
-        bStarted = BeginPass(auiTechnique, pShader);
+    if (BSBatchRenderer_uiLastPass != uicurrentPass || pShader != BSBatchRenderer_pLastShader) {
+        bStarted = BeginPass(uicurrentPass, pShader);
     }
 
     if (bStarted) {
-        BSShaderProperty* pProp = apPass->pShaderProperty;
+        BSShaderProperty* pProp = apRenderpass->pShaderProperty;
         BSShaderMaterial* pMat = pProp ? pProp->pMaterial : 0;
         if (pMat != BSBatchRenderer_pLastMaterial) {
             if (pMat) {
@@ -885,11 +885,11 @@ bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apPass, unsigned int a
 
         if (pGeometry) {
             if (pGeometry->pSkinInstance) {
-                RenderPassImmediately_Skinned(apPass, abAlphaTest);
+                RenderPassImmediately_Skinned(apRenderpass, abAlphaPass);
             } else if ((static_cast<unsigned char>(pGeometry->uiVertexDesc >> 34) & 1) != 0) {
-                RenderPassImmediately_Custom(apPass);
+                RenderPassImmediately_Custom(apRenderpass);
             } else {
-                RenderPassImmediately_Standard(apPass, abAlphaTest);
+                RenderPassImmediately_Standard(apRenderpass, abAlphaPass);
             }
         }
     }
@@ -1093,17 +1093,17 @@ extern "C" void BSGraphics_Renderer_DrawInstancedTriShape(void* sink, void* data
 
 // Rebinds the object to the current identity and reinitialises it.
 // src: reasoned name
-void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* self, uint32_t auiInstanceCount)
+void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* apRenderpass, uint32_t auiInstanceCount)
 {
-    BSShader* impl = self->pShader;
+    BSShader* impl = apRenderpass->pShader;
 
-    if (BSBatchRenderer_uiLastPass != self->uiPassEnum || impl != BSBatchRenderer_pLastShader)
+    if (BSBatchRenderer_uiLastPass != apRenderpass->uiPassEnum || impl != BSBatchRenderer_pLastShader)
     {
-        if (!BSBatchRenderer_BeginPass(self->uiPassEnum, impl))
+        if (!BSBatchRenderer_BeginPass(apRenderpass->uiPassEnum, impl))
             return;
     }
 
-    BSShaderProperty* node = self->pShaderProperty;
+    BSShaderProperty* node = apRenderpass->pShaderProperty;
     if (node != NULL)
         node = node->pMaterial;
 
@@ -1114,15 +1114,15 @@ void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* self, uint32_t auiIns
         BSBatchRenderer_pLastMaterial = node;
     }
 
-    impl->SetupGeometry(self);
+    impl->SetupGeometry(apRenderpass);
 
-    Context* context = self->pGeometry;
+    Context* context = apRenderpass->pGeometry;
     uint32_t count = context->field160;
     void* data = context->field148;
     void* extra = BSGeometry_GetVertexDesc(context);
     BSGraphics_Renderer_DrawInstancedTriShape(BSGraphics_gRenderer, data, 0, count, auiInstanceCount, extra, 0);
 
-    impl->RestoreGeometry(self);
+    impl->RestoreGeometry(apRenderpass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassInstanceGroup
 
@@ -1157,7 +1157,7 @@ extern void* BSBatchRenderer_pLastMaterial;
 extern char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_PopDebugMarker(void* p) throw();
 
-void BSBatchRenderer_BeginPass(uint32_t id, BSShader* target) {
+void BSBatchRenderer_BeginPass(uint32_t auiPass, BSShader* apShader) {
     if (BSBatchRenderer_pLastShader)
         BSBatchRenderer_pLastShader->Release(BSBatchRenderer_uiLastPass);
     if (BSBatchRenderer_bPIXEventStarted)
@@ -1165,9 +1165,9 @@ void BSBatchRenderer_BeginPass(uint32_t id, BSShader* target) {
     BSBatchRenderer_pLastShader = 0;
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = 0;
-    if (target->Accept(id)) {
-        BSBatchRenderer_pLastShader = target;
-        BSBatchRenderer_uiLastPass = id;
+    if (apShader->Accept(auiPass)) {
+        BSBatchRenderer_pLastShader = apShader;
+        BSBatchRenderer_uiLastPass = auiPass;
     } else {
         BSBatchRenderer_pLastShader = 0;
         BSBatchRenderer_uiLastPass = 0;
@@ -1244,14 +1244,14 @@ struct BSBatchRenderer
     bool BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo, uint32_t hi);
 };
 
-bool BSBatchRenderer::BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo, uint32_t hi)
+bool BSBatchRenderer::BSBatchRenderer_QPassesWithinRange(int aiShader, uint32_t auiStartRange, uint32_t auiEndRange)
 {
-    Bucket* b = &buckets[index];
-    uint32_t i = heads[index].first;
+    Bucket* b = &buckets[aiShader];
+    uint32_t i = heads[aiShader].first;
     bool found = false;
     while (i != 0xffff && !found)
     {
-        found = b->InRange(i, lo, hi);
+        found = b->InRange(i, auiStartRange, auiEndRange);
         i = b->entries[i].next;
     }
     return found;
@@ -1295,13 +1295,13 @@ void BSShader_SetupGeometryAlphaBlending(void* object, void* key, void* value);
 void BSShader_FlushBoneMatrices(void* object, void* state);
 void BSBatchRenderer_Draw(void* owner);
 
-void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool flag)
+void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool abAlphaPass)
 {
     void* state = this->pGeometry;
     BSShader* object = this->pShader;
 
     BSShader_InvalidateSkinInstance();
-    if (object != BSSkyShader_pInstance && flag) {
+    if (object != BSSkyShader_pInstance && abAlphaPass) {
         BSShader_SetupGeometryAlphaBlending(object, BSRenderPass_GetAlphaProperty(this), this->pShaderProperty);
     }
     object->SetupGeometry(this);
@@ -1499,10 +1499,10 @@ extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_PopDebugMarker(uint8_t* event);
 
 // Applies the update to the node and its siblings, then finishes the pending task.
-uint32_t BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* node, uint32_t mode, bool force) {
-    if (BSBatchRenderer_RenderPassImmediately(node, mode, force)) {
-        for (BSRenderPass* sibling = node->pPassGroupNext; sibling; sibling = sibling->pPassGroupNext) {
-            BSBatchRenderer_RenderPassImmediatelySameTechnique(sibling, force);
+uint32_t BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* apPass, uint32_t auiPass, bool abAlphaPass) {
+    if (BSBatchRenderer_RenderPassImmediately(apPass, auiPass, abAlphaPass)) {
+        for (BSRenderPass* sibling = apPass->pPassGroupNext; sibling; sibling = sibling->pPassGroupNext) {
+            BSBatchRenderer_RenderPassImmediatelySameTechnique(sibling, abAlphaPass);
         }
     }
     if (BSBatchRenderer_pLastShader) {
@@ -1700,9 +1700,9 @@ inline void setCullMode(unsigned value) {
   }
 }
 
-void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& list, bool renderFlags) {
+void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& arPassList, bool abAlphaPass) {
   EndTechnique();
-  for (BSRenderPass *pass = list.pHead; pass; pass = pass->pPassGroupNext) {
+  for (BSRenderPass *pass = arPassList.pHead; pass; pass = pass->pPassGroupNext) {
     unsigned technique = pass->uiPassEnum;
     if (pass->pGeometry) {
       BSShaderProperty *material = pass->pShaderProperty;
@@ -1714,7 +1714,7 @@ void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& list, bool
       }
       if ((material->ulFlags & (1ULL << 36)) > 0)
         setCullMode(0);
-      BSBatchRenderer_RenderPassImmediately(pass, technique, renderFlags);
+      BSBatchRenderer_RenderPassImmediately(pass, technique, abAlphaPass);
       if ((material->ulFlags & (1ULL << 36)) > 0)
         setCullMode(1);
       if (decal) {
@@ -1723,8 +1723,8 @@ void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& list, bool
       }
     }
   }
-  list.pHead = 0;
-  list.pTail = 0;
+  arPassList.pHead = 0;
+  arPassList.pTail = 0;
   EndTechnique();
 }
 }   // namespace ns_BSBatchRenderer_RenderPersistentPassListImpl
@@ -2058,13 +2058,13 @@ struct BSBatchRenderer {
 void BSShader_SetupBoneMatrices(void* first, void* second, uint32_t a, uint32_t b, uint32_t c);
 void BSBatchRenderer_RegisterGeometryGroupPass(BSBatchRenderer* handler, BSRenderPass* argument, int32_t index, void* context, uint8_t flag);
 
-void BSBatchRenderer::RegisterAlphaPass(BSRenderPass* argument)
+void BSBatchRenderer::RegisterAlphaPass(BSRenderPass* apRenderPass)
 {
-    BSShader_SetupBoneMatrices(argument->pShader, argument->pGeometry, 0, 0, 0);
+    BSShader_SetupBoneMatrices(apRenderPass->pShader, apRenderPass->pGeometry, 0, 0, 0);
     if (BSBatchRenderer_iGroupingAlphas > 0)
-        BSBatchRenderer_RegisterGeometryGroupPass(this, argument, -1, BSBatchRenderer_pCurrentAlphaGroup, 0);
+        BSBatchRenderer_RegisterGeometryGroupPass(this, apRenderPass, -1, BSBatchRenderer_pCurrentAlphaGroup, 0);
     else
-        BSBatchRenderer_RegisterGeometryGroupPass(this, argument, -1, fallback, 0);
+        BSBatchRenderer_RegisterGeometryGroupPass(this, apRenderPass, -1, fallback, 0);
 }
 }   // namespace ns_BSBatchRenderer_RegisterAlphaPass
 
@@ -2367,11 +2367,11 @@ static inline void SetShadowStateC0(uint32_t value)
 
 // Draws the queued geometry in front-to-back order, finishing every pending
 // layer that lies in front of the next draw first.
-void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& position, float radius, float limit)
+void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& arViewDir, float afRadiusMultiplier, float afStopDepth)
 {
     float distance = 0.0f;
     bool drewAny = true;
-    limit += real_ba83126f;
+    afStopDepth += real_ba83126f;
     BSGeometry* front = pass->queue->FrontGeometry();
 
     while ((front != NULL || pass->pendingCount > 0) && drewAny)
@@ -2382,7 +2382,7 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& posi
         if (draw != NULL)
         {
             const BSGeometry* geometry = draw->geometry;
-            distance = position.Dot(geometry->m_kWorldBound.m_kCenter) - radius * geometry->m_kWorldBound.m_fRadius;
+            distance = arViewDir.Dot(geometry->m_kWorldBound.m_kCenter) - afRadiusMultiplier * geometry->m_kWorldBound.m_fRadius;
         }
 
         for (; pass->pendingCount > 0; --pass->pendingCount)
@@ -2390,7 +2390,7 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& posi
             PendingLayer& layer = pass->pending[pass->pendingCount - 1];
             if (!(layer.distance > distance) && draw != NULL)
                 break;
-            if (!(layer.distance >= limit))
+            if (!(layer.distance >= afStopDepth))
                 break;
 
             if ((layer.flags & 1) > 0)
@@ -2418,7 +2418,7 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& posi
             layer.unk1c = 0;
         }
 
-        if (draw == NULL || !(distance >= limit))
+        if (draw == NULL || !(distance >= afStopDepth))
             continue;
 
         DrawableObject* object = draw->geometry->object;
@@ -2467,12 +2467,12 @@ void BSMTAManager_DeferRegisterBatchRendererPass(void* first, void* second);
 void BSBatchRenderer_RegisterPassImpl(void* first, void* second);
 
 // Queues a pair when the dispatcher is enabled and idle; otherwise handles it directly.
-void BSBatchRenderer_RegisterPass(BSBatchRenderer* first, BSRenderPass* second)
+void BSBatchRenderer_RegisterPass(BSBatchRenderer* first, BSRenderPass* apRenderPass)
 {
     if (BSMTAManager_QEnabled() && BSMTAManager_QIsExecuting())
-        BSMTAManager_DeferRegisterBatchRendererPass(first, second);
+        BSMTAManager_DeferRegisterBatchRendererPass(first, apRenderPass);
     else
-        BSBatchRenderer_RegisterPassImpl(first, second);
+        BSBatchRenderer_RegisterPassImpl(first, apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_RegisterPass
 
@@ -2566,19 +2566,19 @@ struct BSBatchRenderer
 };
 
 // Finds the bucket for the item's key and pushes the item onto the front of that bucket's list.
-void BSBatchRenderer::BSBatchRenderer_RegisterPassImpl(BSRenderPass* item)
+void BSBatchRenderer::BSBatchRenderer_RegisterPassImpl(BSRenderPass* apRenderPass)
 {
-    unsigned int key = item->uiPassEnum;
-    int tableIndex = item->pShader->iShaderType;
-    unsigned int slot = 0;
-    BSBatchRenderer_AddToPassMap(&slot, tableIndex, key);
-    if (item->pCommandBuffer && BSBatchRenderer_bRegisterCommandBuffers)
+    unsigned int key = apRenderPass->uiPassEnum;
+    int tableIndex = apRenderPass->pShader->iShaderType;
+    unsigned int uigroupIndex = 0;
+    BSBatchRenderer_AddToPassMap(&uigroupIndex, tableIndex, key);
+    if (apRenderPass->pCommandBuffer && BSBatchRenderer_bRegisterCommandBuffers)
     {
-        BSBatchRenderer_UpdateCommandBufferPasses(-1, item->uiPassEnum, item->pCommandBuffer, &tables[item->pShader->iShaderType].buckets[slot]);
+        BSBatchRenderer_UpdateCommandBufferPasses(-1, apRenderPass->uiPassEnum, apRenderPass->pCommandBuffer, &tables[apRenderPass->pShader->iShaderType].buckets[uigroupIndex]);
     }
-    HashBucket* bucket = &tables[item->pShader->iShaderType].buckets[slot];
-    item->pPassGroupNext = bucket->head;
-    bucket->head = item;
+    HashBucket* bucket = &tables[apRenderPass->pShader->iShaderType].buckets[uigroupIndex];
+    apRenderPass->pPassGroupNext = bucket->head;
+    bucket->head = apRenderPass;
 }
 }   // namespace ns_BSBatchRenderer_RegisterPassImpl
 
@@ -2603,14 +2603,14 @@ struct BSBatchRenderer
 void BSBatchRenderer_UpdateCommandBufferPasses(void* target, int slot, uint32_t value, void* first, void* unused);
 void BSBatchRenderer_GeometryGroup_RegisterPass(void* extra, BSRenderPass* item, uint8_t flag, bool enable);
 
-void BSBatchRenderer::BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, bool flag)
+void BSBatchRenderer::BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* apRenderPass, int aGroup, void* apGeometryGroup, bool aAddToFront)
 {
-    void* first = item->pCommandBuffer;
+    void* first = apRenderPass->pCommandBuffer;
     if (first && BSBatchRenderer_bRegisterCommandBuffers) {
-        void* target = holders[slot]->pBatchRenderer;
-        BSBatchRenderer_UpdateCommandBufferPasses(target ? target : this, slot, item->uiPassEnum, first, 0);
+        void* target = holders[aGroup]->pBatchRenderer;
+        BSBatchRenderer_UpdateCommandBufferPasses(target ? target : this, aGroup, apRenderPass->uiPassEnum, first, 0);
     }
-    BSBatchRenderer_GeometryGroup_RegisterPass(extra, item, flag, true);
+    BSBatchRenderer_GeometryGroup_RegisterPass(apGeometryGroup, apRenderPass, aAddToFront, true);
 }
 }   // namespace ns_BSBatchRenderer_RegisterGeometryGroupPassImpl
 
@@ -2870,19 +2870,19 @@ struct BSBatchRenderer {
     CommandBufferPassesData* GetCommandBufferPasses(uint32_t group, uint32_t passEnum, PassGroup* passGroup);
 };
 
-CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t group, uint32_t passEnum, PassGroup* passGroup)
+CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGroup, uint32_t auiPassEnum, PassGroup* apPassGroup)
 {
     CommandBufferPassesData* found = nullptr;
 
-    if (group == 0xFFFFFFFFu) {
-        uint16_t passIndex = passGroup->usCommandBufferPasses;
+    if (auiGroup == 0xFFFFFFFFu) {
+        uint16_t passIndex = apPassGroup->usCommandBufferPasses;
         if (passIndex != 0xFFFFu)
             return ((PassesDataEntry*)this->CommandBufferPassesA.data)[passIndex].pData;
     } else {
         const SmallIndexScatterTable& map = this->CommandBufferPasses;
-        int entry = (int)map.pTableA[(group + passEnum) & map.uiMask];
+        int entry = (int)map.pTableA[(auiGroup + auiPassEnum) & map.uiMask];
         if (((uint32_t)entry & 0xFFFF0000u) != 0xFFFF0000u) {
-            unsigned __int64 key = ((unsigned __int64)group << 32) | passEnum;
+            unsigned __int64 key = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
             PassesDataEntry* buffer = (PassesDataEntry*)this->CommandBufferPassesA.data;
             uint32_t bufferIndex = (uint32_t)entry >> 16;
             if (buffer[bufferIndex].uiGroupAndPass != key || (found = buffer[bufferIndex].pData) == nullptr) {
@@ -2950,7 +2950,7 @@ class BSBatchRenderer {
 };
 
 // src: PC_PDB_2019 0x142881e70
-BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBufferPassesData(unsigned entryIndex)
+BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBufferPassesData(unsigned aOwnerIndex)
 {
     if (allocationFrame != BSGraphics_gState_uiFrameCount) {
         allocationFrame = BSGraphics_gState_uiFrameCount;
@@ -2973,8 +2973,8 @@ BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBuffer
         ownedTailLink = &data->next;
     }
 
-    data->entryIndex = entryIndex;
-    passesByIndex[entryIndex].data = data;
+    data->entryIndex = aOwnerIndex;
+    passesByIndex[aOwnerIndex].data = data;
     return data;
 }
 }   // namespace ns_BSBatchRenderer_AllocateCommandBufferPassesData
@@ -3232,9 +3232,9 @@ struct AlphaGroupEntry
 };
 
 // qsort comparison of BSBatchRenderer::SortGroupingAlphaGroups: lowest value first.
-int GroupingAlphaCompare(const void* left, const void* right)
+int GroupingAlphaCompare(const void* a, const void* b)
 {
-    return static_cast<int>(static_cast<const AlphaGroupEntry*>(left)->sortDepth - static_cast<const AlphaGroupEntry*>(right)->sortDepth);
+    return static_cast<int>(static_cast<const AlphaGroupEntry*>(a)->sortDepth - static_cast<const AlphaGroupEntry*>(b)->sortDepth);
 }
 }   // namespace ns_GroupingAlphaCompare
 
@@ -3264,9 +3264,9 @@ namespace ns_BSBatchRenderer_lambda_c45c5823_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSBatchRenderer_lambda_c45c5823_operator_call(void*, void** handle)
+bool BSBatchRenderer_lambda_c45c5823_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSBatchRenderer_lambda_c45c5823_operator_call
@@ -3276,9 +3276,9 @@ namespace ns_BSBatchRenderer_lambda_c45c5823_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSBatchRenderer_lambda_c45c5823_helper_func_cdecl(void* apArg)
+bool BSBatchRenderer_lambda_c45c5823_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSBatchRenderer_lambda_c45c5823_helper_func_cdecl
@@ -3738,13 +3738,13 @@ private:
 
 // src: PC_PDB_2019 0x142882c60
 template <class Traits>
-bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Container& container)
+bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(container, index) & mask;
+    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
     uint32_t& home = table[hash];
     if (home == kEmpty)
     {
-        home = (index << 16) | kEndOfChain;
+        home = (auiIndex << 16) | kEndOfChain;
         --freeCount;
         return true;
     }
@@ -3759,10 +3759,10 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Con
         uint32_t slot = freeCursor;
 
         uint32_t occupant = home;
-        uint32_t occupantHash = Access::GetHash(container, occupant >> 16) & mask;
+        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
         if (occupantHash == hash)
         {
-            table[slot] = (index << 16) | (occupant & 0xFFFF);
+            table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
             table[hash] = (table[hash] & 0xFFFF0000) | slot;
         }
         else
@@ -3772,7 +3772,7 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Con
                 prev = next;
             table[slot] = occupant;
             table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (index << 16) | kEndOfChain;
+            table[hash] = (auiIndex << 16) | kEndOfChain;
         }
         --freeCount;
         return true;
@@ -3847,13 +3847,13 @@ private:
 
 // src: PC_PDB_2019 0x142882db0
 template <class Traits>
-bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Container& container)
+bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(container, index) & mask;
+    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
     uint32_t& home = table[hash];
     if (home == kEmpty)
     {
-        home = (index << 16) | kEndOfChain;
+        home = (auiIndex << 16) | kEndOfChain;
         --freeCount;
         return true;
     }
@@ -3868,10 +3868,10 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Con
         uint32_t slot = freeCursor;
 
         uint32_t occupant = home;
-        uint32_t occupantHash = Access::GetHash(container, occupant >> 16) & mask;
+        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
         if (occupantHash == hash)
         {
-            table[slot] = (index << 16) | (occupant & 0xFFFF);
+            table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
             table[hash] = (table[hash] & 0xFFFF0000) | slot;
         }
         else
@@ -3881,7 +3881,7 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Con
                 prev = next;
             table[slot] = occupant;
             table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (index << 16) | kEndOfChain;
+            table[hash] = (auiIndex << 16) | kEndOfChain;
         }
         --freeCount;
         return true;
@@ -3903,10 +3903,10 @@ struct BSBatchRenderer_CommandBufferPassesDataEntryArray : BSTArrayHeapAllocator
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBatchRenderer_CommandBufferPassesDataEntryArray::Clear(bool freeMemory)
+void BSBatchRenderer_CommandBufferPassesDataEntryArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3924,10 +3924,10 @@ struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBatchRenderer_PassGroupArray::Clear(bool freeMemory)
+void BSBatchRenderer_PassGroupArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3952,13 +3952,13 @@ struct Object
     int32_t unknown01c;
 };
 
-void BSTSmallIndexScatterTable_Clear_BSBatchRenderer(Object* object, bool flag)
+void BSTSmallIndexScatterTable_Clear_BSBatchRenderer(Object* object, bool abFreeMemory)
 {
     unsigned char* pointer = object->unknown008;
     if (pointer == BSTSmallIndexScatterTableUtil_uiInvalidTableA)
         return;
 
-    if (flag)
+    if (abFreeMemory)
     {
         BSTSmallIndexScatterTableUtil_DeleteTable(pointer);
         object->unknown008 = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
@@ -3986,9 +3986,9 @@ struct Node {
     Node* next;
 };
 
-extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t a, bool flag)
+extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t abReportNotEmpty, bool abFreePasses)
 {
-    if (flag) {
+    if (abFreePasses) {
         Node* node = *self;
         if (node != nullptr) {
             do {
@@ -4026,21 +4026,21 @@ bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(IndexHash
 void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(IndexHashTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries)
+bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
         table->capacity = 2;
         table->buckets = buckets;
     } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, index, entries);
+        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
         if (inserted) {
             return inserted;
         }
-        BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, entries);
+        BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, index, entries);
+    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry
 
@@ -4063,21 +4063,21 @@ bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(IndexHashTable* table, uint3
 void BSTSmallIndexScatterTable_Resize_PassGroup(IndexHashTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries)
+bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
         table->capacity = 2;
         table->buckets = buckets;
     } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, index, entries);
+        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
         if (inserted) {
             return inserted;
         }
-        BSTSmallIndexScatterTable_Resize_PassGroup(table, entries);
+        BSTSmallIndexScatterTable_Resize_PassGroup(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, index, entries);
+    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup
 
@@ -4099,14 +4099,14 @@ struct Node
     void BSSimpleList_unsigned_int_RemoveAll(NodeCallback callback, void* arg);
 };
 
-void Node::BSSimpleList_unsigned_int_RemoveAll(NodeCallback callback, void* arg)
+void Node::BSSimpleList_unsigned_int_RemoveAll(NodeCallback apDeallocateFn, void* apArg)
 {
     while (head)
     {
         Node* next = head->head;
         head->head = 0;
-        if (callback)
-            callback(head, arg);
+        if (apDeallocateFn)
+            apDeallocateFn(head, apArg);
         else if (head)
         {
             Node* node = head;
@@ -4383,12 +4383,12 @@ struct BSRenderPass
 unsigned __int64 BSRenderPass_GetAlphaProperty(BSRenderPass*);
 void BSShader_SetupGeometryAlphaBlending(BSShader*, unsigned __int64, unsigned __int64);
 
-void BSBatchRenderer_ShaderSetup(BSRenderPass* apThis, BSShader* apArg1)
+void BSBatchRenderer_ShaderSetup(BSRenderPass* apRenderPass, BSShader* apShader)
 {
-	unsigned __int64 r0 = apArg1->SetupGeometry(apThis);
+	unsigned __int64 r0 = apShader->SetupGeometry(apRenderPass);
 	unsigned __int64 v0 = r0;
-	unsigned __int64 alphaProperty = BSRenderPass_GetAlphaProperty(apThis);
-	BSShader_SetupGeometryAlphaBlending(apArg1, alphaProperty, apThis->pShaderProperty);
+	unsigned __int64 alphaProperty = BSRenderPass_GetAlphaProperty(apRenderPass);
+	BSShader_SetupGeometryAlphaBlending(apShader, alphaProperty, apRenderPass->pShaderProperty);
 }
 }   // namespace ns_BSBatchRenderer_ShaderSetup
 
@@ -4425,10 +4425,10 @@ VisitInfo* BSRenderPass_GetAlphaProperty(BSRenderPass* owner);
 void BSShader_SetupGeometryAlphaBlending(BSShader* node, VisitInfo* info, VisitState* state);
 
 // Records the visit (unless node is the shared placeholder or recording is off), then lets node accept the owner.
-void BSBatchRenderer_ShaderSetup_bool(BSRenderPass* owner, BSShader* node, bool record)
+void BSBatchRenderer_ShaderSetup_bool(BSRenderPass* apRenderPass, BSShader* apShader, bool abAlphaPass)
 {
-    if (node != BSSkyShader_pInstance && record)
-        BSShader_SetupGeometryAlphaBlending(node, BSRenderPass_GetAlphaProperty(owner), owner->pShaderProperty);
-    node->Accept(owner);
+    if (apShader != BSSkyShader_pInstance && abAlphaPass)
+        BSShader_SetupGeometryAlphaBlending(apShader, BSRenderPass_GetAlphaProperty(apRenderPass), apRenderPass->pShaderProperty);
+    apShader->Accept(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_ShaderSetup_bool

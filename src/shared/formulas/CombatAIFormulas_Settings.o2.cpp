@@ -17,10 +17,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int CombatAIFormulas_Settings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int CombatAIFormulas_Settings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -52,10 +52,10 @@ struct Callback {
     uint32_t CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
+uint32_t Callback::CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
+    if (apSetting) {
+        *result &= checker->Unk04(apSetting);
     }
     return 1;
 }

@@ -38,15 +38,15 @@ struct MovementCorrection {
     uint32_t f8c;
 };
 
-extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst, const MovementCorrection& src)
+extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst, const MovementCorrection& arCorrection)
 {
-    dst->f00 = src.f00;
-    dst->f7c = src.f7c;
-    dst->f80 = src.f80;
-    dst->f84 = src.f84;
-    dst->f88 = src.f88;
-    dst->f8c = src.f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &src.f00 + 1, 0x78);
+    dst->f00 = arCorrection.f00;
+    dst->f7c = arCorrection.f7c;
+    dst->f80 = arCorrection.f80;
+    dst->f84 = arCorrection.f84;
+    dst->f88 = arCorrection.f88;
+    dst->f8c = arCorrection.f8c;
+    memcpy_s(&dst->f00 + 1, 0x78, &arCorrection.f00 + 1, 0x78);
     return dst;
 }
 }   // namespace ns_MovementCorrection_ctor_2
@@ -65,15 +65,15 @@ struct Cls {
     uint32_t f8c;
 };
 
-extern "C" Cls* MovementCorrection_operator_assign(Cls* dst, Cls* src)
+extern "C" Cls* MovementCorrection_operator_assign(Cls* dst, Cls* arCorrection)
 {
-    dst->f00 = src->f00;
-    dst->f7c = src->f7c;
-    dst->f80 = src->f80;
-    dst->f84 = src->f84;
-    dst->f88 = src->f88;
-    dst->f8c = src->f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &src->f00 + 1, 0x78);
+    dst->f00 = arCorrection->f00;
+    dst->f7c = arCorrection->f7c;
+    dst->f80 = arCorrection->f80;
+    dst->f84 = arCorrection->f84;
+    dst->f88 = arCorrection->f88;
+    dst->f8c = arCorrection->f8c;
+    memcpy_s(&dst->f00 + 1, 0x78, &arCorrection->f00 + 1, 0x78);
     return dst;
 }
 }   // namespace ns_MovementCorrection_operator_assign

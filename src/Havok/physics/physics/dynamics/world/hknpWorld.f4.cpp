@@ -6401,16 +6401,16 @@ void hknpWorld::garbageCollectAllInactiveCaches() {
     hknpWriteAccessGuard guard(&m_threadSafetyCheck);
     m_threadSafetyCheck.acquireReadAccess();
     m_threadSafetyCheck.releaseReadAccess();
-    hknpSimulationThreadContext ctx;
+    hknpSimulationThreadContext threadContext;
     hknpCommandGrid grid;
     grid.init(1);
-    ctx.init(this, &grid, m_blockStreamAllocator, -1, true, m_flag != 0);
+    threadContext.init(this, &grid, m_blockStreamAllocator, -1, true, m_flag != 0);
     m_deactivationManager->garbageCollectAllInactiveCaches(
-        ctx,
+        threadContext,
         (hknpCollisionCacheStream*)(m_cacheBase + 0x600),
         (hknpCollisionCacheStream*)(m_cacheBase + 0x700));
-    ctx.dispatchCommands(0);
-    ctx.shutdownThreadContext(ctx.m_alloc1, ctx.m_alloc2);
+    threadContext.dispatchCommands(0);
+    threadContext.shutdownThreadContext(threadContext.m_alloc1, threadContext.m_alloc2);
 }
 }   // namespace ns_hknpWorld_garbageCollectInactiveCacheStreams
 
@@ -6904,21 +6904,21 @@ void hknpWorld::deleteAllCaches()
 	m_deactivationManager->m_newActivatedCacheRanges.clear();
 	m_deactivationManager->m_activatedBodyPairsWithoutCache.clear();
 
-	hkThreadLocalBlockStreamAllocator tlAllocator(m_blockStreamAllocator, -1);
+	hkThreadLocalBlockStreamAllocator heapAllocator(m_blockStreamAllocator, -1);
 
 	m_collisionCacheManager->m_cacheGrid.clearGrid();
 
-	m_collisionCacheManager->m_cacheStream.reset(&tlAllocator);
-	m_collisionCacheManager->m_childCacheStream.reset(&tlAllocator);
-	m_collisionCacheManager->m_inactiveCacheStream.reset(&tlAllocator);
-	m_collisionCacheManager->m_inactiveChildCacheStream.reset(&tlAllocator);
-	m_collisionCacheManager->m_newCacheStream.reset(&tlAllocator);
-	m_collisionCacheManager->m_newChildCacheStream.reset(&tlAllocator);
+	m_collisionCacheManager->m_cacheStream.reset(&heapAllocator);
+	m_collisionCacheManager->m_childCacheStream.reset(&heapAllocator);
+	m_collisionCacheManager->m_inactiveCacheStream.reset(&heapAllocator);
+	m_collisionCacheManager->m_inactiveChildCacheStream.reset(&heapAllocator);
+	m_collisionCacheManager->m_newCacheStream.reset(&heapAllocator);
+	m_collisionCacheManager->m_newChildCacheStream.reset(&heapAllocator);
 
 	m_collisionCacheManager->m_mergeCacheGrid.clearGrid();
 
-	m_collisionCacheManager->m_mergeCacheStream.reset(&tlAllocator);
-	m_collisionCacheManager->m_mergeChildCacheStream.reset(&tlAllocator);
+	m_collisionCacheManager->m_mergeCacheStream.reset(&heapAllocator);
+	m_collisionCacheManager->m_mergeChildCacheStream.reset(&heapAllocator);
 
 	for (int i = 0; i < m_bodyManager.m_bodies.getSize(); ++i)
 	{
@@ -6931,22 +6931,22 @@ void hknpWorld::deleteAllCaches()
 
 	{
 		hknpSimulationThreadContext threadContext;
-		hknpCommandGrid commandGrid;
-		commandGrid.setSize(1);
-		threadContext.init(this, &commandGrid, m_blockStreamAllocator, -1, true, m_enableDeactivation);
+		hknpCommandGrid grid;
+		grid.setSize(1);
+		threadContext.init(this, &grid, m_blockStreamAllocator, -1, true, m_enableDeactivation);
 
-		hknpCollisionCacheStream stream1(threadContext.m_heapAllocator);
-		hknpCollisionCacheStream stream2(threadContext.m_heapAllocator);
-		hkBlockStream<hknpBodyIdPair> bodyPairs(threadContext.m_heapAllocator);
+		hknpCollisionCacheStream activatedCdCaches(threadContext.m_heapAllocator);
+		hknpCollisionCacheStream activatedChildCdCaches(threadContext.m_heapAllocator);
+		hkBlockStream<hknpBodyIdPair> newPairs(threadContext.m_heapAllocator);
 
 		threadContext.openCommandRange();
 		m_deactivationManager->activateMarkedIslands(true);
-		m_deactivationManager->moveActivatedCaches(threadContext, &stream1, &stream2, &bodyPairs, 0);
+		m_deactivationManager->moveActivatedCaches(threadContext, &activatedCdCaches, &activatedChildCdCaches, &newPairs, 0);
 		threadContext.flushCommands();
 
-		bodyPairs.clear(threadContext.m_heapAllocator);
-		stream1.clear(threadContext.m_heapAllocator);
-		stream2.clear(threadContext.m_heapAllocator);
+		newPairs.clear(threadContext.m_heapAllocator);
+		activatedCdCaches.clear(threadContext.m_heapAllocator);
+		activatedChildCdCaches.clear(threadContext.m_heapAllocator);
 
 		threadContext.dispatchCommands(0);
 		threadContext.shutdownThreadContext(threadContext.m_tempAllocator, threadContext.m_heapAllocator);

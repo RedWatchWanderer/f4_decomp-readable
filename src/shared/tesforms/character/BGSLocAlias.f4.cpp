@@ -185,9 +185,9 @@ public:
     }
 };
 
-BGSBaseAlias* BGSBaseAlias_ctor_TESQuest(BGSBaseAlias* self, TESQuest* o, unsigned int i)
+BGSBaseAlias* BGSBaseAlias_ctor_TESQuest(BGSBaseAlias* self, TESQuest* apQuest, unsigned int aiID)
 {
     __assume(self != 0);
-    return new (self) BGSBaseAlias(o, i);
+    return new (self) BGSBaseAlias(apQuest, aiID);
 }
 }   // namespace ns_BGSBaseAlias_ctor_TESQuest_uint

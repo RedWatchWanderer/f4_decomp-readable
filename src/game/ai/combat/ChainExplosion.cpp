@@ -31,9 +31,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ChainExplosion_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool ChainExplosion_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -49,10 +49,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ChainExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ChainExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -310,15 +310,15 @@ public:
     void SetCurrentTarget(Actor* reference);
 };
 
-void ChainExplosion::SetCurrentTarget(Actor* reference)
+void ChainExplosion::SetCurrentTarget(Actor* apTarget)
 {
     uint32_t handle;
-    if (reference != 0 && (reference->m_uiRefCount & 0x3FF) == 0)
+    if (apTarget != 0 && (apTarget->m_uiRefCount & 0x3FF) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&resolved, reference);
+        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&resolved, apTarget);
         handle = resolved;
     }
 
@@ -343,10 +343,10 @@ namespace ns_ChainExplosion_lambda_c94c8a41_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChainExplosion_lambda_c94c8a41_operator_call(unsigned int* apValue, void** appObject)
+bool ChainExplosion_lambda_c94c8a41_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ChainExplosion_lambda_c94c8a41_operator_call
@@ -356,10 +356,10 @@ namespace ns_ChainExplosion_lambda_41d2a338_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChainExplosion_lambda_41d2a338_operator_call(unsigned int* apValue, void** appObject)
+bool ChainExplosion_lambda_41d2a338_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ChainExplosion_lambda_41d2a338_operator_call
@@ -377,10 +377,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ChainExplosion_lambda_96ff5686_operator_call(void* context, Entry** item)
+bool ChainExplosion_lambda_96ff5686_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -398,10 +398,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ChainExplosion_lambda_96ff5686_helper_func_cdecl(ManagedObject* const& object)
+bool ChainExplosion_lambda_96ff5686_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -417,9 +417,9 @@ namespace ns_ChainExplosion_lambda_98aadadc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ChainExplosion_lambda_98aadadc_operator_call(void*, void** handle)
+bool ChainExplosion_lambda_98aadadc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ChainExplosion_lambda_98aadadc_operator_call
@@ -429,9 +429,9 @@ namespace ns_ChainExplosion_lambda_98aadadc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ChainExplosion_lambda_98aadadc_helper_func_cdecl(void* apArg)
+bool ChainExplosion_lambda_98aadadc_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ChainExplosion_lambda_98aadadc_helper_func_cdecl
@@ -460,11 +460,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BeamProjectileImpactEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BeamProjectileImpactEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -487,11 +487,11 @@ struct BSTEventSinkBeamProjectileImpactEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& array, BSTEventSinkBeamProjectileImpactEvent*& key, BSTEventSinkBeamProjectileImpactEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& arArray, BSTEventSinkBeamProjectileImpactEvent*& arValue, BSTEventSinkBeamProjectileImpactEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBeamProjectileImpactEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBeamProjectileImpactEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -509,11 +509,11 @@ struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BS
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& array, BSTEventSinkBeamProjectileImpactEvent*& key)
+bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& arArray, BSTEventSinkBeamProjectileImpactEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBeamProjectileImpactEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBeamProjectileImpactEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -788,14 +788,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BeamProjectileImpactEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BeamProjectileImpactEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -829,14 +829,14 @@ void ChainExplosion_ctor(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, bool);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ConcreteExplosionFactory_ChainExplosion_1_Create(void*, void* object)
+void ConcreteExplosionFactory_ChainExplosion_1_Create(void*, void* arData)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 1648, 16, true);
     if (result != 0) {
-        ChainExplosion_ctor(result, object);
+        ChainExplosion_ctor(result, arData);
     }
 }
 }   // namespace ns_ConcreteExplosionFactory_ChainExplosion_1_Create
@@ -913,14 +913,14 @@ __forceinline BSPointerHandle GetHandle(Projectile* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x140d21bd0
-BSPointerHandle __fastcall CreateHandle(Projectile* apObject) {
+BSPointerHandle __fastcall CreateHandle(Projectile* apPtr) {
     BSPointerHandle outHandle;
-    if (apObject) {
-        outHandle = GetHandle(apObject);
+    if (apPtr) {
+        outHandle = GetHandle(apPtr);
         if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
             BSReadWriteLock_LockForWrite(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 
-            outHandle = GetHandle(apObject);
+            outHandle = GetHandle(apPtr);
             if (outHandle == BSUntypedPointerHandle_21_5_hNull) {
                 if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v == 0xFFFFFFFFu) {
                     outHandle.uiHandle = 0;
@@ -929,8 +929,8 @@ BSPointerHandle __fastcall CreateHandle(Projectile* apObject) {
                     entry.SetInUse();
                     uint32_t age = entry.GetAge();
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
-                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apObject->kRefObj);
-                    apObject->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
+                    NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
+                    apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
                     uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
                     if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
@@ -958,9 +958,9 @@ struct Param {
     uint32_t unk28;
 };
 
-extern "C" uint32_t* BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle(uint32_t* self, Param* param)
+extern "C" uint32_t* BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle(uint32_t* self, Param* apPtr)
 {
-    if (param != nullptr && (param->unk28 & 0x3FF) == 0) {
+    if (apPtr != nullptr && (apPtr->unk28 & 0x3FF) == 0) {
         *self = BSUntypedPointerHandle_21_5_hNull_address;
         return self;
     }
@@ -979,9 +979,9 @@ struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBeamProjectileImpactEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBeamProjectileImpactEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBeamProjectileImpactEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBeamProjectileImpactEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BeamProjectileImpactEvent
 
@@ -1023,15 +1023,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1039,14 +1039,14 @@ void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* sourc
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1054,11 +1054,11 @@ void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* sourc
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -1067,18 +1067,18 @@ void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* sourc
 
 // @f4 0x140d22260
 namespace ns_BSTArray_RemoveFast_BeamProjectileImpactEvent {
-void BSTArray_RemoveFast_BeamProjectileImpactEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BeamProjectileImpactEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BeamProjectileImpactEvent
 
@@ -1157,25 +1157,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BeamProjectileImpactEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

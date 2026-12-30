@@ -21,20 +21,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x141811d50
-int hkgpConvexHull::buildPlanar(const hkStridedVertices& vertices, const hkVector4f& plane, const BuildConfig& config) {
-    if (vertices.m_striding == sizeof(hkVector4f)) {
-        return buildPlanar(reinterpret_cast<const hkVector4f*>(vertices.m_vertices), vertices.m_numVertices, plane, config);
+int hkgpConvexHull::buildPlanar(const hkStridedVertices& points, const hkVector4f& plane, const BuildConfig& config) {
+    if (points.m_striding == sizeof(hkVector4f)) {
+        return buildPlanar(reinterpret_cast<const hkVector4f*>(points.m_vertices), points.m_numVertices, plane, config);
     }
 
-    const char* vertex = reinterpret_cast<const char*>(vertices.m_vertices);
-    hkArray<hkVector4f> aligned;
-    aligned.setSize(vertices.m_numVertices);
-    for (int i = 0; i < vertices.m_numVertices; ++i) {
-        aligned[i].load<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const float*>(vertex));
-        aligned[i].zeroComponent<3>();
-        vertex += vertices.m_striding;
+    const char* vertex = reinterpret_cast<const char*>(points.m_vertices);
+    hkArray<hkVector4f> set;
+    set.setSize(points.m_numVertices);
+    for (int i = 0; i < points.m_numVertices; ++i) {
+        set[i].load<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const float*>(vertex));
+        set[i].zeroComponent<3>();
+        vertex += points.m_striding;
     }
-    return buildPlanar(aligned.getSize() ? aligned.begin() : 0, aligned.getSize(), plane, config);
+    return buildPlanar(set.getSize() ? set.begin() : 0, set.getSize(), plane, config);
 }
 }   // namespace ns_hkgpConvexHull_buildPlanar_hkStridedVertices
 
@@ -63,8 +63,8 @@ int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, con
 {
     const hkSimdFloat32 tolerance = hkSimdFloat32::fromFloat(1.0e-5f);
     const hkSimdFloat32 one = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
-    hkArray<hkVector4f> vertices;
-    vertices.reserve(3 * numPlanes);
+    hkArray<hkVector4f> points;
+    points.reserve(3 * numPlanes);
 
     for (int i = 0; i < numPlanes; ++i)
     {
@@ -78,14 +78,14 @@ int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, con
                 hkVector4f offsets;
                 offsets.set(firstOffset, secondOffset, thirdOffset, one);
 
-                hkMatrix3f normals;
-                normals.setCols(planes[i], planes[j], planes[k]);
-                normals.transpose();
-                if (normals.invert(FLT_EPSILON) != HK_SUCCESS)
+                hkMatrix3f A;
+                A.setCols(planes[i], planes[j], planes[k]);
+                A.transpose();
+                if (A.invert(FLT_EPSILON) != HK_SUCCESS)
                     continue;
 
                 hkVector4f intersection;
-                intersection.setMul3(normals, offsets);
+                intersection.setMul3(A, offsets);
                 bool inside = true;
                 // The defining planes need not be tested against their own intersection.
                 int p = 0;
@@ -110,12 +110,12 @@ int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, con
                         inside = false;
                 }
                 if (inside)
-                    vertices.pushBack(intersection);
+                    points.pushBack(intersection);
             }
         }
     }
 
-    return vertices.getSize() > 3 ? build(vertices.begin(), vertices.getSize(), config) : -1;
+    return points.getSize() > 3 ? build(points.begin(), points.getSize(), config) : -1;
 }
 }   // namespace ns_hkgpConvexHull_buildFromPlanes
 #pragma pop_macro("g_vectorfConstants")
@@ -293,29 +293,29 @@ public:
 extern const hkQuadFloat32 g_vectorfConstants_35_m128_f32_0; // Replicated float epsilon for plane tests.
 
 // src: PC_PDB_2019 0x141812af0
-int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, const hkVector4f& plane,
+int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, const hkVector4f& projectionPlane,
                                    const BuildConfig& config)
 {
     hkSimdFloat32 zero;
     zero.setZero();
     hkVector4f offsets;
     offsets.setZero();
-    hkArray<hkVector4f> vertices;
-    vertices.reserve(3 * numPlanes);
+    hkArray<hkVector4f> points;
+    points.reserve(3 * numPlanes);
 
     for (int first = 0; first < numPlanes; ++first) {
         offsets.setComponent<0>(zero - planes[first].getComponent<3>());
         for (int second = first + 1; second < numPlanes; ++second) {
             offsets.setComponent<1>(zero - planes[second].getComponent<3>());
-            hkMatrix3f normals;
-            normals.setRows(planes[first], planes[second], plane);
-            offsets.setComponent<2>(zero - plane.getComponent<3>());
-            if (normals.invert(FLT_EPSILON) != HK_SUCCESS)
+            hkMatrix3f A;
+            A.setRows(planes[first], planes[second], projectionPlane);
+            offsets.setComponent<2>(zero - projectionPlane.getComponent<3>());
+            if (A.invert(FLT_EPSILON) != HK_SUCCESS)
                 continue;
 
             const hkSimdFloat32 tolerance = hkSimdFloat32::convert(g_vectorfConstants_35_m128_f32_0);
             hkVector4f intersection;
-            intersection.setMul3(normals, offsets);
+            intersection.setMul3(A, offsets);
             bool inside = true;
             for (int test = 0; test < numPlanes; ++test) {
                 if (test == first || test == second)
@@ -326,17 +326,17 @@ int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, con
                 }
             }
             if (inside)
-                vertices.pushBack(intersection);
+                points.pushBack(intersection);
         }
     }
 
     int dimension;
-    if (vertices.getSize() >= 3) {
+    if (points.getSize() >= 3) {
         hkStridedVertices strided;
-        strided.m_vertices = reinterpret_cast<const hkReal*>(vertices.begin());
-        strided.m_numVertices = vertices.getSize();
+        strided.m_vertices = reinterpret_cast<const hkReal*>(points.begin());
+        strided.m_numVertices = points.getSize();
         strided.m_striding = sizeof(hkVector4f);
-        dimension = buildPlanar(strided, plane, config);
+        dimension = buildPlanar(strided, projectionPlane, config);
     } else {
         dimension = -1;
     }
@@ -377,7 +377,7 @@ struct hkgpConvexHull {
     void hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, hkVector4f& out);
 };
 
-void hkgpConvexHull::hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, hkVector4f& out) {
+void hkgpConvexHull::hkgpConvexHull_getSupportingVertex(const hkVector4f& direction, hkVector4f& vertexOut) {
     hkgpConvexHullImpl* inner = m_data;
     if (inner->m_transposed.isEmpty()) {
         hkArray<hkVector4f> verts;
@@ -387,7 +387,7 @@ void hkgpConvexHull::hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, h
         }
         hkGeometryProcessing::buildTransposedArray(verts, inner->m_transposed);
     }
-    hkGeometryProcessing::getSupportingVertex(inner->m_transposed, dir, out);
+    hkGeometryProcessing::getSupportingVertex(inner->m_transposed, direction, vertexOut);
 }
 }   // namespace ns_hkgpConvexHull_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -644,13 +644,13 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
     switch (m_impl->m_dimension) {
     case 3: {
         const int firstVertex = geometry.m_vertices.getSize();
-        hkPointerMap<const HullVertex*, int> vertexIndices;
+        hkPointerMap<const HullVertex*, int> indices;
         hkVector4* positions = geometry.m_vertices.expandBy(m_impl->m_numVertices);
         hkGeometry::Triangle* triangles = geometry.m_triangles.expandBy(m_impl->m_numTriangles);
-        vertexIndices.reserve(m_impl->m_numVertices);
+        indices.reserve(m_impl->m_numVertices);
 
         for (const HullVertex* vertex = m_impl->m_firstVertex; vertex; vertex = vertex->m_next) {
-            vertexIndices.insert(vertex, firstVertex + vertexIndices.getSize());
+            indices.insert(vertex, firstVertex + indices.getSize());
             if (useSource) {
                 *positions++ = vertex->m_source;
             } else {
@@ -659,9 +659,9 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
         }
 
         for (const Triangle* face = m_impl->m_firstTriangle; face; face = face->m_next) {
-            triangles->m_a = vertexIndices.getWithDefault(face->m_vertices[0], -1);
-            triangles->m_b = vertexIndices.getWithDefault(face->m_vertices[1], -1);
-            triangles->m_c = vertexIndices.getWithDefault(face->m_vertices[2], -1);
+            triangles->m_a = indices.getWithDefault(face->m_vertices[0], -1);
+            triangles->m_b = indices.getWithDefault(face->m_vertices[1], -1);
+            triangles->m_c = indices.getWithDefault(face->m_vertices[2], -1);
             triangles->m_material = material;
             ++triangles;
         }
@@ -669,14 +669,14 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
     }
     case 2: {
         const int firstVertex = geometry.m_vertices.getSize();
-        hkArray<int> vertexIndices;
+        hkArray<int> indices;
         const int sides = planarTwoSided ? 2 : 1;
         hkVector4* positions = geometry.m_vertices.expandBy(m_impl->m_numVertices);
         hkGeometry::Triangle* triangles = geometry.m_triangles.expandBy((m_impl->m_numVertices - 2) * sides);
-        vertexIndices.reserve(m_impl->m_numVertices);
+        indices.reserve(m_impl->m_numVertices);
 
         for (const HullVertex* vertex = m_impl->m_firstVertex; vertex; vertex = vertex->m_next) {
-            vertexIndices.pushBackUnchecked(firstVertex + vertexIndices.getSize());
+            indices.pushBackUnchecked(firstVertex + indices.getSize());
             if (useSource) {
                 *positions++ = vertex->m_source;
             } else {
@@ -684,18 +684,18 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
             }
         }
 
-        const int triangleCount = vertexIndices.getSize() - 1;
+        const int triangleCount = indices.getSize() - 1;
         for (int i = 1; i < triangleCount; ++i) {
-            triangles->m_a = vertexIndices[0];
-            triangles->m_b = vertexIndices[i];
-            triangles->m_c = vertexIndices[i + 1];
+            triangles->m_a = indices[0];
+            triangles->m_b = indices[i];
+            triangles->m_c = indices[i + 1];
             triangles->m_material = material;
             ++triangles;
 
             if (planarTwoSided) {
-                triangles->m_a = vertexIndices[0];
-                triangles->m_b = vertexIndices[i + 1];
-                triangles->m_c = vertexIndices[i];
+                triangles->m_a = indices[0];
+                triangles->m_b = indices[i + 1];
+                triangles->m_c = indices[i];
                 triangles->m_material = material;
                 ++triangles;
             }
@@ -1624,7 +1624,7 @@ struct hkgpConvexHullImpl
     void generateVertexAdjacencyGraph(hkArray<int>& edgesOut, hkArray<int>& vertexOffsetsOut) const;
 };
 
-void hkgpConvexHullImpl::generateVertexAdjacencyGraph(hkArray<int>& edgesOut, hkArray<int>& vertexOffsetsOut) const
+void hkgpConvexHullImpl::generateVertexAdjacencyGraph(hkArray<int>& edges, hkArray<int>& vertexOffsets) const
 {
     if (!m_hasIndexing)
     {
@@ -1649,20 +1649,20 @@ void hkgpConvexHullImpl::generateVertexAdjacencyGraph(hkArray<int>& edgesOut, hk
         }
     }
 
-    edgesOut.clear();
-    edgesOut.reserve(m_triangles.m_numUsed * 3 + m_vertices.m_numUsed);
+    edges.clear();
+    edges.reserve(m_triangles.m_numUsed * 3 + m_vertices.m_numUsed);
     const int n = m_vertices.m_numUsed;
-    vertexOffsetsOut.reserve(n);
-    vertexOffsetsOut.setSizeUnchecked(n);
+    vertexOffsets.reserve(n);
+    vertexOffsets.setSizeUnchecked(n);
 
     for (int i = 0, offset = 0; i < links.getSize(); ++i)
     {
-        edgesOut.pushBack(links[i].getSize());
+        edges.pushBack(links[i].getSize());
         for (int j = 0; j < links[i].getSize(); ++j)
         {
-            edgesOut.pushBack(links[i][j]);
+            edges.pushBack(links[i][j]);
         }
-        vertexOffsetsOut[i] = offset;
+        vertexOffsets[i] = offset;
         offset = offset + 1 + links[i].getSize();
     }
 }
@@ -2039,16 +2039,16 @@ struct hkgpConvexHullImpl {
     void hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector4f& out);
 };
 
-void hkgpConvexHullImpl::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector4f& out) {
+void hkgpConvexHullImpl::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& direction, hkVector4f& vertexOut) {
     if (m_transposed.isEmpty()) {
-        hkArray<hkVector4f> verts;
-        hkVector4f* dst = verts.expandBy(m_mesh_m_vertices_m_numUsed);
+        hkArray<hkVector4f> vertices;
+        hkVector4f* dst = vertices.expandBy(m_mesh_m_vertices_m_numUsed);
         for (Vertex* n = m_mesh_m_vertices_m_used; n; n = n->m_next) {
             *dst++ = n->m_pos;
         }
-        hkGeometryProcessing::buildTransposedArray(verts, m_transposed);
+        hkGeometryProcessing::buildTransposedArray(vertices, m_transposed);
     }
-    hkGeometryProcessing::getSupportingVertex(m_transposed, dir, out);
+    hkGeometryProcessing::getSupportingVertex(m_transposed, direction, vertexOut);
 }
 }   // namespace ns_hkgpConvexHullImpl_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2253,10 +2253,10 @@ void hkgpConvexHullImpl::rebuildDomainParameters(const hkVector4f *points, int n
     hkVector4f negativeLimit;
     negativeLimit.setNeg<4>(limit);
     if ((minimum.less(negativeLimit).getMask() | maximum.greater(limit).getMask()) & 7) {
-        char text[512];
-        hkErrStream stream(text, sizeof(text));
-        stream << str_Input_domain_out_of_range;
-        if (hkError::messageError(0x405a2174, text, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 572))
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof(assertBuf));
+        ostr << str_Input_domain_out_of_range;
+        if (hkError::messageError(0x405a2174, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 572))
             __debugbreak();
     }
     hkVector4f halfExtent;

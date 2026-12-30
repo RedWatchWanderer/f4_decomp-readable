@@ -16,9 +16,9 @@ public:
     virtual ~hclSimulateOperator();
 };
 
-void finishLoadedObjecthclSimulateOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclSimulateOperator(void* p, int finishing)
 {
-    ::new (a_object) hclSimulateOperator(a_flag);
+    ::new (p) hclSimulateOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclSimulateOperator
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclSimulateOperator()
 {
-    uint64_t buffer[10];
-    hclSimulateOperator* object = ::new (buffer) hclSimulateOperator(0);
+    uint64_t u[10];
+    hclSimulateOperator* object = ::new (u) hclSimulateOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclSimulateOperator

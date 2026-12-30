@@ -91,9 +91,9 @@ struct ExperienceModelData {
 };
 
 // src: reasoned name. Maps the value through the record's scale and offsets.
-float ExperienceModelData::ConvertProgressToExperience(float value) const
+float ExperienceModelData::ConvertProgressToExperience(float aProgress) const
 {
-    return value * PointsInThisLevel + CurrentLevelThreshhold - ChangeData_InitialExperiencePoints;
+    return aProgress * PointsInThisLevel + CurrentLevelThreshhold - ChangeData_InitialExperiencePoints;
 }
 }   // namespace ns_ExperienceModelData_ConvertProgressToExperience
 
@@ -170,7 +170,7 @@ void** BSFixedStringCS_operator_shl(void*, void*);
 
 void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apThis, void* arMessageType, TESQuest& arQuest)
 {
-    StackObj20 tmp;
+    StackObj20 tempTitleString;
     BSFixedString_ctor_2(apThis, arMessageType);
     BSFixedStringCS_ctor(&apThis->m8);
     int bSuppress = 0;
@@ -181,20 +181,20 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     apThis->SuppressNotification = 0;
     Object3* sub = (Object3*)&arQuest.m28;
     void* result3 = sub->vf8();
-    tmp.m0 = 0;
-    tmp.m8 = 0;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tmp, result3, 0);
-    if (tmp.m0 == 0 || tmp.m0->m0 == 0)
+    tempTitleString.m0 = 0;
+    tempTitleString.m8 = 0;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, result3, 0);
+    if (tempTitleString.m0 == 0 || tempTitleString.m0->m0 == 0)
     {
         bSuppress = 1;
     }
     *(char*)&apThis->SuppressNotification = (char)bSuppress;
     if ((char)bSuppress == 0)
     {
-        BGSQuestInstanceText_ParseString(&tmp, apThis->pQuest, apThis->pQuest->m50);
-        BSFixedStringCS_operator_shl(&apThis->m8, (tmp.m0 != 0 ? (void*)(tmp.m0) : (void*)(str_empty)));
+        BGSQuestInstanceText_ParseString(&tempTitleString, apThis->pQuest, apThis->pQuest->m50);
+        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.m0 != 0 ? (void*)(tempTitleString.m0) : (void*)(str_empty)));
     }
-    Object4* pTemp = tmp.m0;
+    Object4* pTemp = tempTitleString.m0;
     if (pTemp != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -472,9 +472,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDNotificationEvents_lambda_9bccf1dd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDNotificationEvents_lambda_9bccf1dd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -498,9 +498,9 @@ namespace ns_HUDNotificationEvents_lambda_6fb94c48_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDNotificationEvents_lambda_6fb94c48_operator_call(void*, void** handle)
+bool HUDNotificationEvents_lambda_6fb94c48_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDNotificationEvents_lambda_6fb94c48_operator_call
@@ -528,10 +528,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDNotificationEvents_lambda_0d555866_operator_call(void* context, Entry** item)
+bool HUDNotificationEvents_lambda_0d555866_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -549,10 +549,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDNotificationEvents_lambda_0d555866_helper_func_cdecl(ManagedObject* const& object)
+bool HUDNotificationEvents_lambda_0d555866_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

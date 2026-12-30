@@ -552,11 +552,11 @@ void CodeGenerator::onLocalDefAssignmentStart()
         FunctionGenerationState::ExpListEntry& currentEntry = *TopFun->m_expListStack.m_bufferCurrentPlace;
         if (types.m_bufferCurrentPlace != 0)
         {
-            HksDynamicVector<FunctionGenerationState::TypeInfo, 4, 2>::iterator typeIt = types.beginReverse();
-            while (typeIt.isValid())
+            HksDynamicVector<FunctionGenerationState::TypeInfo, 4, 2>::iterator i = types.beginReverse();
+            while (i.isValid())
             {
-                currentEntry.m_typeConstraints.push_back(*typeIt);
-                --typeIt;
+                currentEntry.m_typeConstraints.push_back(*i);
+                --i;
             }
         }
         currentEntry.m_hasTypeConstraints = 1;

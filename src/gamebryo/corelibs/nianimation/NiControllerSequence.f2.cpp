@@ -427,15 +427,15 @@ void NiControllerSequence_DetachInterpolators(NiControllerSequence* sequence);  
 
 // src: modding community (NiControllerSequence::Deactivate(easeOutTime, transition), slot 40) and RTTI. With an ease
 // time it starts easing out (or a transition); otherwise it stops at once, keeping its time offset.
-bool Deactivate(NiControllerSequence* sequence, float easeOutTime, bool transition)
+bool Deactivate(NiControllerSequence* sequence, float fEaseOutTime, bool bTransition)
 {
     if (sequence->m_eState == 0) {
         return false;
     }
-    if (easeOutTime > 0.0f) {
-        sequence->m_fEndTime = easeOutTime;
+    if (fEaseOutTime > 0.0f) {
+        sequence->m_fEndTime = fEaseOutTime;
         sequence->m_fStartTime = -FLT_MAX;
-        sequence->m_eState = transition ? 4 : 3;
+        sequence->m_eState = bTransition ? 4 : 3;
         return true;
     }
     if (sequence->m_fLastTime != -FLT_MAX) {

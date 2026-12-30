@@ -217,7 +217,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void Item::SetName(Data* apArg1)
+void Item::SetName(Data* arData)
 {
 	unsigned __int64 u282 = u28;
 	u34 = 0;
@@ -227,14 +227,14 @@ void Item::SetName(Data* apArg1)
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
 	u28 = 0;
-	unsigned char u283 = apArg1->u28;
+	unsigned char u283 = arData->u28;
 	if ((unsigned char)u283)
 	{
 	u34 = (unsigned char)u283;
-	unsigned __int64 u182 = apArg1->u18;
+	unsigned __int64 u182 = arData->u18;
 	u28 = u182;
-	apArg1->u18 = 0;
-	apArg1->u28 = 0;
+	arData->u18 = 0;
+	arData->u28 = 0;
 	}
 }
 }   // namespace ns_BGSMod_Template_Item_SetName
@@ -578,17 +578,17 @@ struct Item
 void BGSMod_Container_Set(Sub* sub);
 void BGSMod_Template_Item_SetName(Item* dst, Data* src);
 
-void Item::BGSMod_Template_Item_Set(Data* src)
+void Item::BGSMod_Template_Item_Set(Data* arData)
 {
     BGSMod_Container_Set(&sub);
-    BGSMod_Template_Item_SetName(this, src);
-    b32 = src->b20;
-    b33 = src->b22;
-    w30 = src->w24;
-    b35 = src->b26;
-    b36 = src->b27;
-    flag1 = src->b2a;
-    flag0 = src->b29;
+    BGSMod_Template_Item_SetName(this, arData);
+    b32 = arData->b20;
+    b33 = arData->b22;
+    w30 = arData->w24;
+    b35 = arData->b26;
+    b36 = arData->b27;
+    flag1 = arData->b2a;
+    flag0 = arData->b29;
 }
 }   // namespace ns_BGSMod_Template_Item_Set
 
@@ -1148,9 +1148,9 @@ struct Items
     BGSMod::Template::Item* BGSMod_Template_Items_Add(void* arg);
 };
 
-BGSMod::Template::Item* Items::BGSMod_Template_Items_Add(void* arg)
+BGSMod::Template::Item* Items::BGSMod_Template_Items_Add(void* arData)
 {
-    BGSMod::Template::Item* item = new BGSMod::Template::Item(arg);
+    BGSMod::Template::Item* item = new BGSMod::Template::Item(arData);
     item->field20 = this;
     items.Add(item);
     return item;
@@ -1164,10 +1164,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Template_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Template_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1213,9 +1213,9 @@ public:
 };
 
 // src: reasoned name; deletes the supplied object and returns the continue result.
-int DeleteOwnedObjectAndContinue(Item* object)
+int DeleteOwnedObjectAndContinue(Item* apItem)
 {
-    delete object;
+    delete apItem;
     return 1;
 }
 }   // namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl
@@ -1237,9 +1237,9 @@ public:
 extern int INSTANCE_FILTER_GetKeywordChance(void* subject);
 
 // src: reasoned name; updates the query result for a form carrying the relevant flag.
-uint32_t EvaluateFlaggedFormQuery(StatusQueryContext* context, const TESForm* form)
+uint32_t EvaluateFlaggedFormQuery(StatusQueryContext* context, const TESForm* apKey)
 {
-    if (form && form->HasQueryFlag())
+    if (apKey && apKey->HasQueryFlag())
         *context->result = INSTANCE_FILTER_GetKeywordChance(context->subject) != 0;
     return *context->result != 0;
 }
@@ -1251,9 +1251,9 @@ struct StatusQueryContext { uint8_t* result; void* subject; };
 extern uint8_t BGSMod_Template_Item_HasNameKeyword(void* subject);
 
 // src: reasoned name; updates the query when the object is present and the threshold is reached.
-uint32_t EvaluateThresholdStatusQuery(StatusQueryContext* context, const void* object, uint32_t value)
+uint32_t EvaluateThresholdStatusQuery(StatusQueryContext* context, const void* apKey, uint32_t auiChance)
 {
-    if (object && value >= 100)
+    if (apKey && auiChance >= 100)
         *context->result = BGSMod_Template_Item_HasNameKeyword(context->subject);
     return *context->result != 0;
 }
@@ -1300,10 +1300,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Template_lambda_eeafc5c1_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Template_lambda_eeafc5c1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1316,10 +1316,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Template_lambda_197e5cb6_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Template_lambda_197e5cb6_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1332,10 +1332,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMod_Template_lambda_cbf8e69c_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Template_lambda_cbf8e69c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1368,9 +1368,9 @@ namespace ns_BGSMod_Template_lambda_875ebd44_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSMod_Template_lambda_875ebd44_operator_call(void*, void* entry)
+bool BGSMod_Template_lambda_875ebd44_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMod_Template_lambda_875ebd44_operator_call
@@ -1381,9 +1381,9 @@ namespace ns_BGSMod_Template_lambda_875ebd44_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSMod_Template_lambda_875ebd44_helper_func_cdecl(void** handle)
+bool BGSMod_Template_lambda_875ebd44_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMod_Template_lambda_875ebd44_helper_func_cdecl
@@ -1457,15 +1457,15 @@ struct MatchResult
     BGSMod::Template::Item* item;
 };
 
-void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(INSTANCE_FILTER* list, MatchResult* result)
+void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(INSTANCE_FILTER* list, MatchResult* arFunc)
 {
     uint32_t index = 0;
     while (index < list->KeywordChanceA_iSize)
     {
         BGSKeyword const* keyword = list->KeywordChanceA_pBuffer[index].keyword;
         if (keyword && list->KeywordChanceA_pBuffer[index].unknown008 >= 100)
-            *result->found = result->item->HasNameKeyword(keyword);
-        if (!*result->found)
+            *arFunc->found = arFunc->item->HasNameKeyword(keyword);
+        if (!*arFunc->found)
             index = list->KeywordChanceA_iSize;
         ++index;
     }
@@ -1654,9 +1654,9 @@ struct ManagedBufferCursor {
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // src: reasoned name; allocates a buffer and starts its cursor at the beginning.
-ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, uint32_t bytes)
+ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, uint32_t auiSize)
 {
-    buffer->storage.capacity = bytes;
+    buffer->storage.capacity = auiSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
     buffer->state = 0;
     buffer->cursor = buffer->storage.data;
@@ -1797,9 +1797,9 @@ struct ManagedByteBuffer { BSTArrayHeapAllocator storage; };
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // src: reasoned name; allocates the requested number of buffer bytes.
-ManagedByteBuffer* InitializeSizedManagedBuffer(ManagedByteBuffer* buffer, uint32_t bytes)
+ManagedByteBuffer* InitializeSizedManagedBuffer(ManagedByteBuffer* buffer, uint32_t auiSize)
 {
-    buffer->storage.capacity = bytes;
+    buffer->storage.capacity = auiSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
     return buffer;
 }
@@ -1815,9 +1815,9 @@ struct ScrapStreamer {
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // Allocates this buffer specialization and resets its cursor and state.
-ScrapStreamer* BSStreamer_ScrapStreamer_ctor(ScrapStreamer* buffer, uint32_t bytes)
+ScrapStreamer* BSStreamer_ScrapStreamer_ctor(ScrapStreamer* buffer, uint32_t auiSize)
 {
-    buffer->storage.capacity = bytes;
+    buffer->storage.capacity = auiSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
     buffer->usVersion = 0;
     buffer->pLoc = buffer->storage.data;
@@ -2053,12 +2053,12 @@ struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add(BGSMod_Template_Item* const& item)
+uint32_t BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add(BGSMod_Template_Item* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSMod_Template_Item*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSMod_Template_Item**>(data)[index]) BGSMod_Template_Item*(item);
+        new (&static_cast<BGSMod_Template_Item**>(data)[index]) BGSMod_Template_Item*(aValue);
     }
     return index;
 }
@@ -2092,10 +2092,10 @@ struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSMod_Template_ItemPtrArray::Clear(bool freeMemory)
+void BGSMod_Template_ItemPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2374,11 +2374,11 @@ struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BGSMod_Template_ItemPtrArray::SetAllocSize(uint32_t newSize)
+void BGSMod_Template_ItemPtrArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, sizeof(BGSMod_Template_Item*));
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(BGSMod_Template_Item*));
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize
 

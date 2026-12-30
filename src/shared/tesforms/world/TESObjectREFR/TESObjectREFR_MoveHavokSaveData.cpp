@@ -207,8 +207,8 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
   deltaTransf.m_fScale = 1.0f;
 
   unsigned char csaveDataFlags = 0;
-  float froll = 0.0f;
   float fpitch = 0.0f;
+  float froll = 0.0f;
   unsigned count;
   HavokSaveEntry *entries;
   {
@@ -217,8 +217,8 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
     lfb.LoadDataEndian(&csaveDataFlags, 1, 1);
     count = lfb.LoadVariableSizedValue();
     if (csaveDataFlags & 0x10) {
-      lfb.LoadDataEndian(&froll, 4, 4);
       lfb.LoadDataEndian(&fpitch, 4, 4);
+      lfb.LoadDataEndian(&froll, 4, 4);
     }
     entries =
         static_cast<HavokSaveEntry *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(
@@ -268,8 +268,8 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
     saveFormBuffer.SaveData(csaveDataFlags);
     saveFormBuffer.SaveVariableSizedValue(count);
     if (csaveDataFlags & 0x10) {
-      saveFormBuffer.SaveData(froll);
       saveFormBuffer.SaveData(fpitch);
+      saveFormBuffer.SaveData(froll);
     }
     for (unsigned i = 0; i < count; ++i) {
       if (entries[i].bHasTransform) {

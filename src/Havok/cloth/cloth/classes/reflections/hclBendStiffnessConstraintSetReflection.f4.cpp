@@ -15,7 +15,7 @@ public:
     virtual ~hclBendStiffnessConstraintSet();
 };
 
-void finishLoadedObjecthclBendStiffnessConstraintSet(void* a_object, int a_flag)
+void finishLoadedObjecthclBendStiffnessConstraintSet(void* p, int finishing)
 {
-    ::new (a_object) hclBendStiffnessConstraintSet(a_flag);
+    ::new (p) hclBendStiffnessConstraintSet(finishing);
 }

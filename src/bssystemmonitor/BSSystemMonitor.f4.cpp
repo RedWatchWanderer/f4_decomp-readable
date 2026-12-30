@@ -161,11 +161,11 @@ struct BSSystemMonitor
     BSSpinLock lock;                // 0x88
 };
 
-void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage& event)
+void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage& arMsgC)
 {
     BSAutoLock guard(&lock);
     Result result;
-    Socket.Handle(&result, &event, event.value);
+    Socket.Handle(&result, &arMsgC, arMsgC.value);
 }
 }   // namespace ns_BSSystemMonitor_SendClientMessage
 

@@ -243,10 +243,10 @@ namespace BSScript
 extern BSFixedString OnTrackedStatsEventC;   // tracked-stats event name
 
 // src: PC_PDB_2019 0x141475080
-void DispatchTrackedStatsEvent(const ObjectPtr& apRegisteredObj, void* apStat, unsigned int auiValue, BSScript::IVirtualMachine* apVM)
+void DispatchTrackedStatsEvent(const ObjectPtr& aspObject, void* apStat, unsigned int aValue, BSScript::IVirtualMachine* arVM)
 {
-	ArgsClosure kArgs = { apStat, auiValue, apVM };
+	ArgsClosure kArgs = { apStat, aValue, arVM };
 	ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-	apVM->DispatchMethodCall(apRegisteredObj, OnTrackedStatsEventC, kFunc, spCallback);
+	arVM->DispatchMethodCall(aspObject, OnTrackedStatsEventC, kFunc, spCallback);
 }

@@ -26,10 +26,10 @@ extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_inser
 
 // src: PC_PDB_2019 0x1417eb0d0
 template <>
-hkResult hkMapBase<hkDataObject_Handle, int, Writer::HandleOps>::resizeTable(hkMemoryAllocator& alloc, int capacity)
+hkResult hkMapBase<hkDataObject_Handle, int, Writer::HandleOps>::resizeTable(hkMemoryAllocator& alloc, int newcap)
 {
 	Pair* oldElem = m_elem;
-	const int newCapacity = capacity > 8 ? capacity : 8;
+	const int newCapacity = newcap > 8 ? newcap : 8;
 	const int oldFlags = m_numElems & DONT_DEALLOCATE_FLAG;
 	const int oldCapacity = m_hashMod + 1;
 

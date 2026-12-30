@@ -37,11 +37,11 @@ public:
 };
 
 // src: RTTI
-bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& bound) {
-    float sphereDistance = (bound.center - sphere.center).Length();
-    float planeDistance = plane.Distance(bound.center);
-    if (sphereDistance - bound.radius - sphere.radius < 0.0f) {
-        if (planeDistance - bound.radius < 0.0f)
+bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& aBound) {
+    float sphereDistance = (aBound.center - sphere.center).Length();
+    float planeDistance = plane.Distance(aBound.center);
+    if (sphereDistance - aBound.radius - sphere.radius < 0.0f) {
+        if (planeDistance - aBound.radius < 0.0f)
             return true;
         int side = planeDistance < 0.0f ? 2 : (planeDistance > 0.0f ? 1 : 0);
         if (spBackAccumulator_m_pObject || side == 1)

@@ -585,19 +585,19 @@ void hknpVehicleLinearCastWheelCollide::updateWheelState(const hknpVehicleInstan
     const hknpBody& chassisBody = vehicle->getWorld()->getBody(vehicle->getBodyId());
     const hknpMotion& chassisMotion = vehicle->getWorld()->getMotion(chassisBody.getMotionId());
 
-    hkQuaternionf rot;
-    rot.setMul(chassisMotion.m_orientation, wheelInfo.m_steeringOrientationChassisSpace);
+    hkQuaternionf rotation;
+    rotation.setMul(chassisMotion.m_orientation, wheelInfo.m_steeringOrientationChassisSpace);
 
-    hkRotationf rotation;
-    rotation.setColumn<0>(vehicle->m_data->m_chassisOrientation.getColumn<1>());
-    rotation.setColumn<1>(vehicle->m_data->m_chassisOrientation.getColumn<0>());
-    rotation.setColumn<2>(vehicle->m_data->m_chassisOrientation.getColumn<2>());
+    hkRotationf rot;
+    rot.setColumn<0>(vehicle->m_data->m_chassisOrientation.getColumn<1>());
+    rot.setColumn<1>(vehicle->m_data->m_chassisOrientation.getColumn<0>());
+    rot.setColumn<2>(vehicle->m_data->m_chassisOrientation.getColumn<2>());
 
     hkQuaternionf orient;
-    orient.set(rotation);
-    rot.setMul(rot, orient);
+    orient.set(rot);
+    rotation.setMul(rotation, orient);
 
-    wheelState.m_transform.set(rot, wheelInfo.m_hardPointWs);
+    wheelState.m_transform.set(rotation, wheelInfo.m_hardPointWs);
 
     hkSimdFloat32 suspensionLength =
         hkSimdFloat32::fromFloat(vehicle->m_suspension->m_wheelParams[wheelNum].m_length);
@@ -671,16 +671,16 @@ void hknpVehicleLinearCastWheelCollide::calcAabbOfWheel(const hknpVehicleInstanc
 	hkVector4f halfExtents;
 	halfExtents.set(radius, radius, halfWidth, 0.0f);
 
-	hkTransformLayout transform = m_wheelStates[wheelNum].m_transform;
-	transform.m_translation = m_wheelStates[wheelNum].m_to;
-	const hkVector4f center = transform.m_translation;
+	hkTransformLayout trans = m_wheelStates[wheelNum].m_transform;
+	trans.m_translation = m_wheelStates[wheelNum].m_to;
+	const hkVector4f center = trans.m_translation;
 
 	hkVector4f he0; he0.setBroadcast<0>(halfExtents);
 	hkVector4f he1; he1.setBroadcast<1>(halfExtents);
 	hkVector4f he2; he2.setBroadcast<2>(halfExtents);
-	he0.mul(transform.m_col0);
-	he1.mul(transform.m_col1);
-	he2.mul(transform.m_col2);
+	he0.mul(trans.m_col0);
+	he1.mul(trans.m_col1);
+	he2.mul(trans.m_col2);
 	he0.setAbs(he0);
 	he1.setAbs(he1);
 	he2.setAbs(he2);
@@ -1408,13 +1408,13 @@ public:
 
 // src: PC_PDB_2019 0x141f9d230
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide

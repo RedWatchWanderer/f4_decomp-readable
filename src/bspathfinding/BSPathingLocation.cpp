@@ -70,21 +70,21 @@ struct BSPathingLocation {
     uint8_t uiClientData;
 };
 
-extern "C" BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* self, const BSPathingLocation& src)
+extern "C" BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* self, const BSPathingLocation& arLoc)
 {
-    self->Location_x = src.Location_x;
-    self->Location_y = src.Location_y;
-    self->Location_z = src.Location_z;
-    self->pNavMesh = src.pNavMesh;
-    self->pNavMeshes = src.pNavMeshes;
-    self->spCell = src.spCell;
-    RefCounted* p = src.spCell;
+    self->Location_x = arLoc.Location_x;
+    self->Location_y = arLoc.Location_y;
+    self->Location_z = arLoc.Location_z;
+    self->pNavMesh = arLoc.pNavMesh;
+    self->pNavMeshes = arLoc.pNavMeshes;
+    self->spCell = arLoc.spCell;
+    RefCounted* p = arLoc.spCell;
     if (p != nullptr) {
         _InterlockedIncrement(&p->refCount);
     }
-    self->usTriangle = src.usTriangle;
-    self->uiFlags = src.uiFlags;
-    self->uiClientData = src.uiClientData;
+    self->usTriangle = arLoc.usTriangle;
+    self->uiFlags = arLoc.uiFlags;
+    self->uiClientData = arLoc.uiClientData;
     return self;
 }
 }   // namespace ns_BSPathingLocation_ctor_2
@@ -115,18 +115,18 @@ struct BSPathingLocation {
     bool uiClientData;                 // 0x2b
 };
 
-BSPathingLocation* BSPathingLocation_ctor_BSNavmeshTriLocation(BSPathingLocation* self, const BSNavmeshTriLocation& src) {
-    self->pos[0] = src.pos[0];
-    self->pos[1] = src.pos[1];
-    self->pos[2] = src.pos[2];
-    BSNavmeshInfo* owner = src.owner;
+BSPathingLocation* BSPathingLocation_ctor_BSNavmeshTriLocation(BSPathingLocation* self, const BSNavmeshTriLocation& arLoc) {
+    self->pos[0] = arLoc.pos[0];
+    self->pos[1] = arLoc.pos[1];
+    self->pos[2] = arLoc.pos[2];
+    BSNavmeshInfo* owner = arLoc.owner;
     self->pNavMeshes = 0;
     self->owner = owner;
     self->shared = owner->shared;
     Shared* shared = owner->shared;
     if (shared)
         _InterlockedIncrement(&shared->refCount);
-    uint16_t id = src.usTriangle;
+    uint16_t id = arLoc.usTriangle;
     self->uiFlags = true;
     self->uiClientData = false;
     self->usTriangle = id;
@@ -199,10 +199,10 @@ struct Dest_BSPathingLocation_ctor_BSFastNavmeshTriLocation
     bool flag2b;                // 0x2b
 };
 
-Dest_BSPathingLocation_ctor_BSFastNavmeshTriLocation::Dest_BSPathingLocation_ctor_BSFastNavmeshTriLocation(const Src& src)
-    : a(src.a), b(src.b), c(src.c),
-      node(src.handle ? BSNavmesh_QNavmeshInfo(src.handle) : 0),
-      zero18(0), word(src.word), flag2a(true), flag2b(false)
+Dest_BSPathingLocation_ctor_BSFastNavmeshTriLocation::Dest_BSPathingLocation_ctor_BSFastNavmeshTriLocation(const Src& arLoc)
+    : a(arLoc.a), b(arLoc.b), c(arLoc.c),
+      node(arLoc.handle ? BSNavmesh_QNavmeshInfo(arLoc.handle) : 0),
+      zero18(0), word(arLoc.word), flag2a(true), flag2b(false)
 {
     if (node)
         counted = node->counted;
@@ -250,16 +250,16 @@ struct BSPathingLocation
     unsigned char uiClientData;
 };
 
-BSPathingLocation* BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(BSPathingLocation* self, const BSFastNavmeshEdgeLocation& src)
+BSPathingLocation* BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(BSPathingLocation* self, const BSFastNavmeshEdgeLocation& arLoc)
 {
-    self->Location_x = src.Location_x;
-    self->Location_y = src.Location_y;
-    self->Location_z = src.Location_z;
+    self->Location_x = arLoc.Location_x;
+    self->Location_y = arLoc.Location_y;
+    self->Location_z = arLoc.Location_z;
 
-    self->pNavMesh = src.pNavMesh ? BSNavmesh_QNavmeshInfo(src.pNavMesh) : NULL;
+    self->pNavMesh = arLoc.pNavMesh ? BSNavmesh_QNavmeshInfo(arLoc.pNavMesh) : NULL;
     self->pNavMeshes = NULL;
     self->spCell = NULL;
-    self->usTriangle = src.m_usField08;
+    self->usTriangle = arLoc.m_usField08;
     self->uiFlags = 1;
     self->uiClientData = 0;
 
@@ -335,18 +335,18 @@ struct BSPathingLocation
     };
 };
 
-BSPathingLocation* BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation* lookup, const NiPoint3& key,
-                              BSPathingCell* const& source)
+BSPathingLocation* BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation* lookup, const NiPoint3& arLocation,
+                              BSPathingCell* const& aspCell)
 {
-    lookup->Location.CopyFrom(key);
-    lookup->spCell = source;
-    if (source)
-        _InterlockedIncrement(&source->referenceCount);
+    lookup->Location.CopyFrom(arLocation);
+    lookup->spCell = aspCell;
+    if (aspCell)
+        _InterlockedIncrement(&aspCell->referenceCount);
     lookup->packedState = 0xffff;
 
-    if (source)
+    if (aspCell)
     {
-        ResourceResult* results = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->Resolve(source);
+        ResourceResult* results = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->Resolve(aspCell);
         lookup->pNavMeshes = results;
         if (results && results->count == 1)
         {
@@ -487,17 +487,17 @@ struct BSPathingLocation
     uint8_t               uiClientData;  // 0x2b
 };
 
-BSPathingLocation* BSPathingLocation::BSPathingLocation_ctor_ushort(const NiPoint3& p, BSNavmeshInfo* s, uint16_t i)
+BSPathingLocation* BSPathingLocation::BSPathingLocation_ctor_ushort(const NiPoint3& arLocation, BSNavmeshInfo* apNavMeshInfo, uint16_t ausTriangleIndex)
 {
-    point.Set(p);
-    pNavMesh = s;
+    point.Set(arLocation);
+    pNavMesh = apNavMeshInfo;
     pNavMeshes = NULL;
-    spCell = s->spCell;
-    if (s->spCell)
+    spCell = apNavMeshInfo->spCell;
+    if (apNavMeshInfo->spCell)
     {
-        _InterlockedIncrement(&s->spCell->refCount);
+        _InterlockedIncrement(&apNavMeshInfo->spCell->refCount);
     }
-    usTriangle = i;
+    usTriangle = ausTriangleIndex;
     uiFlags = 1;
     uiClientData = 0;
     return this;
@@ -635,11 +635,11 @@ struct BSPathingLocation {
     uint8_t uiFlags;
 };
 
-extern "C" void BSPathingLocation_SetNavMeshInfo(BSPathingLocation* self, void* arg)
+extern "C" void BSPathingLocation_SetNavMeshInfo(BSPathingLocation* self, void* apNavMeshInfo)
 {
     self->pNavMeshes = 0;
-    self->pNavMesh = arg;
-    RefCounted* rax = *reinterpret_cast<RefCounted**>(static_cast<uint8_t*>(arg) + 0x50);
+    self->pNavMesh = apNavMeshInfo;
+    RefCounted* rax = *reinterpret_cast<RefCounted**>(static_cast<uint8_t*>(apNavMeshInfo) + 0x50);
     RefCounted* rcx = self->spCell;
     if (rax != rcx) {
         if (rax != nullptr) {
@@ -690,15 +690,15 @@ public:
 
 void BSPathingLocation_SetupData_NiPoint3(Record* self, const Record* other, RefObject** object);
 
-void Record::BSPathingLocation_SetLocation(const Record* other)
+void Record::BSPathingLocation_SetLocation(const Record* arLocation)
 {
-    RefObject* found = 0;
-    a = other->a;
-    b = other->b;
-    c = other->c;
+    RefObject* spnewCell = 0;
+    a = arLocation->a;
+    b = arLocation->b;
+    c = arLocation->c;
     id = 0xffff;
-    bool ok = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->FUN_Lookup(this, &object, &found);
-    RefObject* newObj = found;
+    bool ok = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->FUN_Lookup(this, &object, &spnewCell);
+    RefObject* newObj = spnewCell;
     if (ok && newObj != object)
     {
         RefObject* old = object;
@@ -707,9 +707,9 @@ void Record::BSPathingLocation_SetLocation(const Record* other)
         object = newObj;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis(1);
-        BSPathingLocation_SetupData_NiPoint3(this, other, &object);
+        BSPathingLocation_SetupData_NiPoint3(this, arLocation, &object);
     }
-    RefObject* p = found;
+    RefObject* p = spnewCell;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         p->DeleteThis(1);
 }
@@ -727,8 +727,8 @@ struct BSPathingLocation {
     void SetTriangleIndex(uint16_t value);
 };
 
-void BSPathingLocation::SetTriangleIndex(uint16_t value) {
-    usTriangle = value;
+void BSPathingLocation::SetTriangleIndex(uint16_t aiTriIndex) {
+    usTriangle = aiTriIndex;
 }
 }   // namespace ns_BSPathingLocation_SetTriangleIndex
 
@@ -795,22 +795,22 @@ struct Object8
 
 extern Object6* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-void* BSPathingLocation::SetLocationAndCell(const NiPoint3& apArg2, Object3* apArg3)
+void* BSPathingLocation::SetLocationAndCell(const NiPoint3& arLocation, Object3* aspCell)
 {
-    Location_x = apArg2.x;
-    Location_y = apArg2.y;
-    (&Location_z)[0] = apArg2.z;
+    Location_x = arLocation.x;
+    Location_y = arLocation.y;
+    (&Location_z)[0] = arLocation.z;
     uiFlags = 0;
     usTriangle = 0xffff;
-    if (apArg3->m0 != (void*)spCell)
+    if (aspCell->m0 != (void*)spCell)
     {
-        void* value3 = apArg3->m0;
+        void* value3 = aspCell->m0;
         Object5* value4 = spCell;
-        if (apArg3->m0 != 0)
+        if (aspCell->m0 != 0)
         {
-            void* value = apArg3->m0;
+            void* value = aspCell->m0;
             void* value2 = spCell;
-            _InterlockedIncrement((long*)&apArg3->m0->uiRefCount);
+            _InterlockedIncrement((long*)&aspCell->m0->uiRefCount);
             value3 = value;
             value4 = (Object5*)value2;
         }
@@ -819,11 +819,11 @@ void* BSPathingLocation::SetLocationAndCell(const NiPoint3& apArg2, Object3* apA
         {
             if (_InterlockedDecrement((long*)&value4->m8) == 0)
             {
-                value4->vf0(1, apArg3);
+                value4->vf0(1, aspCell);
             }
         }
     }
-    Object7* result2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->vf1(apArg3->m0);
+    Object7* result2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->vf1(aspCell->m0);
     pNavMeshes = result2;
     if (result2 != 0 && result2->m10 == 1)
     {
@@ -876,11 +876,11 @@ struct BSPathingLocation {
     BSNavmeshInfo* pNavMesh;
 };
 
-extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLocation* self, RefCounted** slot)
+extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLocation* self, RefCounted** arRetNavMesh)
 {
-    RefCounted* obj = *slot;
+    RefCounted* obj = *arRetNavMesh;
     if (obj != nullptr) {
-        *slot = nullptr;
+        *arRetNavMesh = nullptr;
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             typedef void (*DeletingDtor)(RefCounted*, int);
             DeletingDtor dtor = *reinterpret_cast<DeletingDtor*>(obj->vtable);
@@ -888,9 +888,9 @@ extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLoca
         }
     }
     if (self->pNavMesh != nullptr) {
-        BSNavmeshInfo_GetNavMesh_BSTSmartPointer(self->pNavMesh, slot);
+        BSNavmeshInfo_GetNavMesh_BSTSmartPointer(self->pNavMesh, arRetNavMesh);
     }
-    return *slot != nullptr;
+    return *arRetNavMesh != nullptr;
 }
 }   // namespace ns_BSPathingLocation_GetNavMesh_BSTSmartPointer
 
@@ -905,12 +905,12 @@ struct BSPathingLocation {
     uint16_t usTriangle;
 };
 
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(const BSPathingLocation* self, uint64_t arpRetNavMesh, uint16_t* out)
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(const BSPathingLocation* self, uint64_t arpRetNavMesh, uint16_t* arRetTriangle)
 {
     void* p = self->pNavMesh;
     if (p != nullptr && self->usTriangle != 0xFFFF) {
         if (BSNavmeshInfo_GetNavMesh(p)) {
-            *out = self->usTriangle;
+            *arRetTriangle = self->usTriangle;
             return true;
         }
     }
@@ -930,12 +930,12 @@ struct BSPathingLocation {
     uint16_t usTriangle;
 };
 
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation* self, uint64_t arRetNavMesh, uint16_t* out)
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation* self, uint64_t arRetNavMesh, uint16_t* arRetTriangle)
 {
     void* p = self->pNavMesh;
     if (p != nullptr && self->usTriangle != 0xFFFF) {
         if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(p)) {
-            *out = self->usTriangle;
+            *arRetTriangle = self->usTriangle;
             return true;
         }
     }
@@ -966,7 +966,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t Location_z;
 };
 
-extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(const BSPathingLocation* self, BSFastNavmeshTriLocation& out)
+extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(const BSPathingLocation* self, BSFastNavmeshTriLocation& arRetLocation)
 {
     void* rcx = self->pNavMesh;
     bool bl = false;
@@ -975,12 +975,12 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(const BSPathingLocat
         bool ok = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(rcx, &result);
         rcx = result;
         if (ok) {
-            out.pNavMesh = rcx;
-            out.usTriangle = self->usTriangle;
+            arRetLocation.pNavMesh = rcx;
+            arRetLocation.usTriangle = self->usTriangle;
             bl = true;
-            out.Location_x = self->Location_x;
-            out.Location_y = self->Location_y;
-            out.Location_z = self->Location_z;
+            arRetLocation.Location_x = self->Location_x;
+            arRetLocation.Location_y = self->Location_y;
+            arRetLocation.Location_z = self->Location_z;
         }
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
@@ -1303,16 +1303,16 @@ struct PathingLocation {
 };
 
 // src: STRING "<Unknown Pathing Location>"
-void FormatPathingLocation(const PathingLocation& location, char* output, int size)
+void FormatPathingLocation(const PathingLocation& location, char* apBuffer, int aiMaxSize)
 {
     if (location.mesh) {
         char meshID[260];
         FormatTextBuffer(meshID, sizeof(meshID), "%08x", location.mesh->id);
         if (location.triangle != 0xffff)
-            FormatTextBuffer(output, size, "%s, Tri %u, %.2f %.2f %.2f", meshID,
+            FormatTextBuffer(apBuffer, aiMaxSize, "%s, Tri %u, %.2f %.2f %.2f", meshID,
                              location.triangle, location.x, location.y, location.z);
         else
-            FormatTextBuffer(output, size, "%s, %.2f %.2f %.2f", meshID,
+            FormatTextBuffer(apBuffer, aiMaxSize, "%s, %.2f %.2f %.2f", meshID,
                              location.x, location.y, location.z);
     } else if (location.meshes) {
         char list[260];
@@ -1326,14 +1326,14 @@ void FormatPathingLocation(const PathingLocation& location, char* output, int si
                 strcat_s(list, sizeof(list), ", ");
         }
         strcat_s(list, sizeof(list), "]");
-        FormatTextBuffer(output, size, "%.2f %.2f %.2f %s",
+        FormatTextBuffer(apBuffer, aiMaxSize, "%.2f %.2f %.2f %s",
                          location.x, location.y, location.z, list);
     } else if (location.cell) {
         char cellName[260];
         cellName[0] = '\0';
-        FormatTextBuffer(output, size, "<Cell %s has no navmesh>", cellName);
+        FormatTextBuffer(apBuffer, aiMaxSize, "<Cell %s has no navmesh>", cellName);
     } else {
-        FormatTextBuffer(output, size, "<Unknown Pathing Location>");
+        FormatTextBuffer(apBuffer, aiMaxSize, "<Unknown Pathing Location>");
     }
 }
 }   // namespace ns_BSPathingLocation_PrintDebugText
@@ -1528,19 +1528,19 @@ inline bool HasTriangle(const BSPathingLocation* location) {
 }
 
 // True when the location's triangle is valid, looking it up first when search is set.
-bool BSPathingLocation::IsWaterLocation(bool search) {
+bool BSPathingLocation::IsWaterLocation(bool aResolveIfNoTriangleInfo) {
     if (!HasTriangle(this)) {
-        if (!search) {
+        if (!aResolveIfNoTriangleInfo) {
             return false;
         }
-        FindTriangleForLocationFilterCheckDeltaZ filter;
-        if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(this, &filter) || !HasTriangle(this)) {
+        FindTriangleForLocationFilterCheckDeltaZ zFilter;
+        if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(this, &zFilter) || !HasTriangle(this)) {
             return false;
         }
     }
-    NavMesh* mesh;
-    BSNavmeshInfo_GetNavMesh(pNavMesh, &mesh);
-    if (mesh && BSNavmesh_IsWaterTriangle(mesh, usTriangle)) {
+    NavMesh* pnav;
+    BSNavmeshInfo_GetNavMesh(pNavMesh, &pnav);
+    if (pnav && BSNavmesh_IsWaterTriangle(pnav, usTriangle)) {
         return true;
     }
     return false;
@@ -1595,7 +1595,7 @@ inline Entry* BSPathingLocation::GetEntry()
     return table->Get(usTriangle);
 }
 
-bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t flag)
+bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t aActorTraversalFlagsC)
 {
     if (!pNavMesh || usTriangle == 0xffff)
     {
@@ -1607,7 +1607,7 @@ bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t flag)
     Entry* entry = GetEntry();
     if (!entry)
         return false;
-    return TraversalFlagsAreCompatible_uchar(flag, entry->value);
+    return TraversalFlagsAreCompatible_uchar(aActorTraversalFlagsC, entry->value);
 }
 }   // namespace ns_BSPathingLocation_IsTraversable
 
@@ -1715,24 +1715,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x14248b130
-void BSPathingLocation::Read(BSPathingStreamRead& stream)
+void BSPathingLocation::Read(BSPathingStreamRead& aStream)
 {
-    stream.ReadFloat(position.x);
-    stream.ReadFloat(position.y);
-    stream.ReadFloat(position.z);
-    BSTPathingFactoryManager<BSPathingCell, BSTSmartPointerIntrusiveRefCount, 64>::Read(stream, cell);
+    aStream.ReadFloat(position.x);
+    aStream.ReadFloat(position.y);
+    aStream.ReadFloat(position.z);
+    BSTPathingFactoryManager<BSPathingCell, BSTSmartPointerIntrusiveRefCount, 64>::Read(aStream, cell);
     if (cell.get() && !cell->IsValid())
         cell.reset();
 
     unsigned int formID = 0;
-    stream.ReadNumericID(formID);
+    aStream.ReadNumericID(formID);
     if (formID)
         navmeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
     else
         navmeshInfo = 0;
-    stream.ReadUShort(triangleIndex);
-    stream.ReadByte(flags);
-    stream.ReadByte(userData);
+    aStream.ReadUShort(triangleIndex);
+    aStream.ReadByte(flags);
+    aStream.ReadByte(userData);
 
     if (navmeshInfo) {
         navmeshInfos = 0;
@@ -1765,27 +1765,27 @@ struct BSPathingLocation {
     uint8_t uiClientData;
 };
 
-extern "C" void BSPathingLocation_Write(const BSPathingLocation* self, void* writer)
+extern "C" void BSPathingLocation_Write(const BSPathingLocation* self, void* aStream)
 {
-    void** vtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, float)>(vtbl[1])(writer, self->Location_x);
-    vtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, float)>(vtbl[1])(writer, self->Location_y);
-    vtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, float)>(vtbl[1])(writer, self->Location_z);
+    void** vtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, float)>(vtbl[1])(aStream, self->Location_x);
+    vtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, float)>(vtbl[1])(aStream, self->Location_y);
+    vtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, float)>(vtbl[1])(aStream, self->Location_z);
 
     void* p = self->spCell;
     if (p != nullptr) {
         void** pvtbl = *reinterpret_cast<void***>(p);
         uint32_t n = reinterpret_cast<uint32_t(*)(void*)>(pvtbl[1])(p);
-        void** wvtbl = *reinterpret_cast<void***>(writer);
-        reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[4])(writer, n);
+        void** wvtbl = *reinterpret_cast<void***>(aStream);
+        reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[4])(aStream, n);
         void* p2 = self->spCell;
         void** pvtbl2 = *reinterpret_cast<void***>(p2);
-        reinterpret_cast<void(*)(void*, void*)>(pvtbl2[2])(p2, writer);
+        reinterpret_cast<void(*)(void*, void*)>(pvtbl2[2])(p2, aStream);
     } else {
-        void** wvtbl = *reinterpret_cast<void***>(writer);
-        reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[4])(writer, 0);
+        void** wvtbl = *reinterpret_cast<void***>(aStream);
+        reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[4])(aStream, 0);
     }
 
     void* q = self->pNavMesh;
@@ -1793,17 +1793,17 @@ extern "C" void BSPathingLocation_Write(const BSPathingLocation* self, void* wri
     if (q != nullptr) {
         v = *reinterpret_cast<uint32_t*>(q);
     }
-    void** wvtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[0xb])(writer, v);
+    void** wvtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[0xb])(aStream, v);
 
-    wvtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, uint16_t)>(wvtbl[6])(writer, self->usTriangle);
+    wvtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, uint16_t)>(wvtbl[6])(aStream, self->usTriangle);
 
-    wvtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, uint8_t)>(wvtbl[8])(writer, self->uiFlags);
+    wvtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, uint8_t)>(wvtbl[8])(aStream, self->uiFlags);
 
-    wvtbl = *reinterpret_cast<void***>(writer);
-    reinterpret_cast<void(*)(void*, uint8_t)>(wvtbl[8])(writer, self->uiClientData);
+    wvtbl = *reinterpret_cast<void***>(aStream);
+    reinterpret_cast<void(*)(void*, uint8_t)>(wvtbl[8])(aStream, self->uiClientData);
 }
 }   // namespace ns_BSPathingLocation_Write
 
@@ -1821,15 +1821,15 @@ struct BSPathingLocation {
     uint8_t uiFlags;
 };
 
-extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation* self, const uint32_t* src, void** ref)
+extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation* self, const uint32_t* arLocation, void** aspCell)
 {
-    self->Location_x = src[0];
-    self->Location_y = src[1];
-    self->Location_z = src[2];
+    self->Location_x = arLocation[0];
+    self->Location_y = arLocation[1];
+    self->Location_z = arLocation[2];
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->uiFlags = 0;
 
-    void* rax = *ref;
+    void* rax = *aspCell;
     void* rcx = self->spCell;
     if (rax != rcx) {
         if (rax != nullptr) {
@@ -2064,14 +2064,14 @@ public:
     bool BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** out);
 };
 
-bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** out)
+bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** arRetVal)
 {
     uint32_t id = 0;
     bool result = GetId(&id);
     if (id != 0)
-        *out = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Lookup(id);
+        *arRetVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Lookup(id);
     else
-        *out = 0;
+        *arRetVal = 0;
     return result;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation
@@ -2219,10 +2219,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint32_t& key)
+void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -2343,7 +2343,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14248bfb0
-bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
+bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -2355,10 +2355,10 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
         if (e != 0 && e->creator != 0) {
             created = e->creator->Create();
         }
-        outPtr.Assign(created);
-        outPtr.ptr->Read(stream);
+        aspRetObject.Assign(created);
+        aspRetObject.ptr->Read(stream);
     } else {
-        outPtr.Clear();
+        aspRetObject.Clear();
     }
     return true;
 }
@@ -2392,17 +2392,17 @@ struct Manager
 
 extern Manager* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* object, void** result)
+uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t value = 0;
     uint8_t success = object->unknown060(&value);
     if (value != 0)
     {
-        *result = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->unknown010(value);
+        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->unknown010(value);
     }
     else
     {
-        *result = NULL;
+        *arpVal = NULL;
     }
     return success;
 }
@@ -2436,24 +2436,24 @@ struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSNavmeshInfoPtrArrayScrap::SetSize(uint32_t newSize)
+bool BSNavmeshInfoPtrArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, sizeof(BSNavmeshInfo*));
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSNavmeshInfo*));
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(BSNavmeshInfo*));
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSNavmeshInfo*));
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

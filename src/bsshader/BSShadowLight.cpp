@@ -493,7 +493,7 @@ struct BSShadowLight {
     void SetGodrayEmitter(bool v);
 };
 
-void BSShadowLight::SetGodrayEmitter(bool v) { bIsGodrayEmitter = v; }
+void BSShadowLight::SetGodrayEmitter(bool abIsEmitter) { bIsGodrayEmitter = abIsEmitter; }
 }   // namespace ns_BSShadowLight_SetGodrayEmitter
 
 // @f4 0x1428c9aa0
@@ -534,7 +534,7 @@ struct BSShadowLight {
     void SetGodrayGridResolution(unsigned int v);
 };
 
-void BSShadowLight::SetGodrayGridResolution(unsigned int v) { uiGodrayGridResolution = v; }
+void BSShadowLight::SetGodrayGridResolution(unsigned int auiGridResolution) { uiGodrayGridResolution = auiGridResolution; }
 }   // namespace ns_BSShadowLight_SetGodrayGridResolution
 
 // @f4 0x1428c9b00
@@ -561,10 +561,10 @@ namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call
@@ -585,9 +585,9 @@ namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSShadowLight_lambda_3e471345_helper_func_cdecl(void* apArg)
+bool BSShadowLight_lambda_3e471345_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl

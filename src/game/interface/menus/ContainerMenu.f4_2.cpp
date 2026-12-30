@@ -542,12 +542,12 @@ struct NamedEntryArray
     void BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t index, uint32_t count, const InventoryUserUIInterfaceEntry& value);
 };
 
-void NamedEntryArray::BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t index, uint32_t count, const InventoryUserUIInterfaceEntry& value)
+void NamedEntryArray::BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t aiStartIndex, uint32_t aiCount, const InventoryUserUIInterfaceEntry& aP0)
 {
-    InventoryUserUIInterfaceEntry* entry = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    InventoryUserUIInterfaceEntry* entry = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (entry) InventoryUserUIInterfaceEntry(value);
+        new (entry) InventoryUserUIInterfaceEntry(aP0);
         ++entry;
     }
 }

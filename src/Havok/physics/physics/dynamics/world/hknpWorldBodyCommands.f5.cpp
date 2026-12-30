@@ -81,18 +81,18 @@ extern const float real_379268aa;
 extern const float real_3e79db23;
 
 // src: PC_PDB_2019 0x1414b42b0
-void hknpWorld::computeHardKeyFrame(hknpBodyId id, const hkVector4f& position, const hkQuaternionf& orientation,
+void hknpWorld::computeHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation,
                                     float deltaTime, hkVector4f& linearVelocity, hkVector4f& angularVelocity) const {
     ReadAccess read(m_threadSafetyCheck);
     hkSimdFloat32 step, inverseStep;
     step.setFromFloat(deltaTime);
     inverseStep.setReciprocal(step);
-    const hknpBody& body = getBody(id);
+    const hknpBody& body = getBody(bodyId);
     const hknpMotion& motion = getMotion(body.m_motionId);
 
     const hkVector4f local = body.getCenterOfMassLocal();
-    const hkVector4f& imaginary = orientation.getImag();
-    const hkSimdFloat32 real = orientation.getRealPart();
+    const hkVector4f& imaginary = targetOrientation.getImag();
+    const hkSimdFloat32 real = targetOrientation.getRealPart();
     hkVector4f cross, center;
     const hkSimdFloat32 weight = real * real - hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
     center.setMul(imaginary.dot<3>(local), imaginary);
@@ -100,7 +100,7 @@ void hknpWorld::computeHardKeyFrame(hknpBodyId id, const hkVector4f& position, c
     cross.setCross(imaginary, local);
     center.addMul(real, cross);
     center.add(center);
-    center.add(position);
+    center.add(targetPosition);
     linearVelocity.setSub(center, motion.m_centerOfMassAndMassFactor);
     linearVelocity.mul(inverseStep);
     linearVelocity.setW(hkSimdFloat32::getConstant<HK_QUADREAL_0>());
@@ -108,25 +108,25 @@ void hknpWorld::computeHardKeyFrame(hknpBodyId id, const hkVector4f& position, c
     const hkRotationf* rotation;
     {
         ReadAccess transformRead(m_threadSafetyCheck);
-        rotation = &getBody(id).m_transform.getRotation();
+        rotation = &getBody(bodyId).m_transform.getRotation();
     }
-    hkQuaternionf current, difference;
-    current.set(*rotation);
-    difference.setMulInverse(orientation, current);
-    difference.normalize<HK_ACC_FULL, HK_SQRT_SET_ZERO>();
-    if (!difference.hasValidAxis()) {
+    hkQuaternionf bodyOrient, quatDif;
+    bodyOrient.set(*rotation);
+    quatDif.setMulInverse(targetOrientation, bodyOrient);
+    quatDif.normalize<HK_ACC_FULL, HK_SQRT_SET_ZERO>();
+    if (!quatDif.hasValidAxis()) {
         angularVelocity.setZero();
         return;
     }
-    float angle = difference.getAngle();
-    if (angle < real_3e79db23) {
-        angle = 2.0f * hkMath::asin(difference.m_vec.length<3>().getReal());
-        if (angle < real_379268aa)
-            angle = 0.0f;
+    float thetaAngle = quatDif.getAngle();
+    if (thetaAngle < real_3e79db23) {
+        thetaAngle = 2.0f * hkMath::asin(quatDif.m_vec.length<3>().getReal());
+        if (thetaAngle < real_379268aa)
+            thetaAngle = 0.0f;
     }
     hkSimdFloat32 stepAngle;
-    stepAngle.setFromFloat(angle);
-    difference.getAxis(angularVelocity);
+    stepAngle.setFromFloat(thetaAngle);
+    quatDif.getAxis(angularVelocity);
     angularVelocity.mul(stepAngle * inverseStep);
 }
 }   // namespace ns_hknpWorld_computeHardKeyFrame
@@ -393,21 +393,21 @@ void hknpWorld::setBodyMass(hknpBodyId bodyId, float massOrNegativeDensity)
                 body.m_shape->buildMassProperties(massConfig,dmp);
                 dmp.unpack(&massProperties);
             }
-            hkSimdFloat32 factor;
-            if(massOrNegativeDensity>0.0f) factor.setFromFloat(massOrNegativeDensity/massProperties.m_mass);
+            hkSimdFloat32 massFactor;
+            if(massOrNegativeDensity>0.0f) massFactor.setFromFloat(massOrNegativeDensity/massProperties.m_mass);
             else
             {
                 float mass=-(massProperties.m_volume*massOrNegativeDensity);
-                factor.setFromFloat(mass/massProperties.m_mass);
+                massFactor.setFromFloat(mass/massProperties.m_mass);
             }
-            massProperties.m_mass*=factor.getReal();
-            massProperties.m_inertiaTensor.mul(factor);
+            massProperties.m_mass*=massFactor.getReal();
+            massProperties.m_inertiaTensor.mul(massFactor);
             const hkSimdFloat32 px=body.m_transform.getColumn<0>().getComponent<3>();
             const hkSimdFloat32 py=body.m_transform.getColumn<1>().getComponent<3>();
             const hkSimdFloat32 pz=body.m_transform.getColumn<2>().getComponent<3>();
             massProperties.m_centerOfMass.set(px,py,pz,pz);
             motion.setFromMassProperties(massProperties,body.m_transform);
-            motion.setMassFactor(factor);
+            motion.setMassFactor(massFactor);
             motion.m_motionPropertiesId=hknpMotionPropertiesId(1);
             rebuildBodyCollisionCaches(bodyId);
         }
@@ -425,9 +425,9 @@ void hknpWorld::setBodyMass(hknpBodyId bodyId, float massOrNegativeDensity)
             if(massOrNegativeDensity<=0.0f) massOrNegativeDensity=-(dmp.m_volume*massOrNegativeDensity);
             hkSimdFloat32 mass=hkSimdFloat32::fromFloat(massOrNegativeDensity);
             hkSimdFloat32 invMass; invMass.setReciprocal(mass);
-            hkSimdFloat32 factor; factor.setReciprocal(hkSimdFloat32::fromFloat(dmp.m_mass)); factor.mul(mass);
+            hkSimdFloat32 massFactor; massFactor.setReciprocal(hkSimdFloat32::fromFloat(dmp.m_mass)); massFactor.mul(mass);
             motion.setInverseMass(invMass);
-            motion.setMassFactor(factor);
+            motion.setMassFactor(massFactor);
         }
         body.m_flags.andWith(~hknpCollisionFlags::IS_KEYFRAMED);
         if(body.m_broadPhaseId+1u!=0u) m_broadPhase->markBodiesDirty(&bodyId,1);

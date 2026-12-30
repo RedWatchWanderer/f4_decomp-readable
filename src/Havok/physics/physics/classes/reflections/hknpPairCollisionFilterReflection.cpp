@@ -29,9 +29,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpPairCollisionFilter(Object* apArg1)
+void cleanupLoadedObjecthknpPairCollisionFilter(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpPairCollisionFilter
 

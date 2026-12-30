@@ -26,7 +26,7 @@ extern HINSTANCE* hModShell32;               // shell32, loaded on first use
 extern LocalShellExecuteExW pfnShellExecuteExW;          // its ShellExecuteExW
 
 // src: PC_PDB_2019 0x14296c730 (ShellExecuteExW after the secure-load checks)
-extern "C" int __cdecl nvShellExecuteExW(_SHELLEXECUTEINFOW* pExecInfo, int dwSecureFlags)
+extern "C" int __cdecl nvShellExecuteExW(_SHELLEXECUTEINFOW* pExecInfo, int checkForNvidiaSignature)
 {
     SetLastError(0);
 
@@ -36,7 +36,7 @@ extern "C" int __cdecl nvShellExecuteExW(_SHELLEXECUTEINFOW* pExecInfo, int dwSe
         return 0;
     }
 
-    if (!ValidateCreateProcessParameters(pExecInfo->lpFile, pExecInfo->lpParameters, dwSecureFlags))
+    if (!ValidateCreateProcessParameters(pExecInfo->lpFile, pExecInfo->lpParameters, checkForNvidiaSignature))
     {
         return 0;
     }

@@ -30,13 +30,13 @@ bool BSMultiBoundShape_IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* 
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSMultiBoundCapsule) and RTTI. Equal when the base part is
 // equal and the bound's geometry matches.
-bool IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* other)
+bool IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* apObject)
 {
-    bool equal = BSMultiBoundShape_IsEqual(bound, other);
+    bool equal = BSMultiBoundShape_IsEqual(bound, apObject);
     if (equal) {
-        equal = SamePoint(bound->pointA, other->pointA);
-        equal &= SamePoint(bound->pointB, other->pointB);
-        equal &= bound->radius == other->radius;
+        equal = SamePoint(bound->pointA, apObject->pointA);
+        equal &= SamePoint(bound->pointB, apObject->pointB);
+        equal &= bound->radius == apObject->radius;
     }
     return equal;
 }

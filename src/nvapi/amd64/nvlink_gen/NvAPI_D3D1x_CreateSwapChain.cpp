@@ -18,7 +18,7 @@ extern void* g_nvapi_lpNvAPI_gpuQueryInterface;
 extern void* g_nvapi_callStart;
 extern void* g_nvapi_callReturn;
 
-_NvAPI_Status NvAPI_D3D1x_CreateSwapChain(void* pGpuTopologies, void* pGridTopologies, void* pTopoStatus, uint32_t gridCount)
+_NvAPI_Status NvAPI_D3D1x_CreateSwapChain(void* hStereoHandle, void* pDesc, void* ppSwapChain, uint32_t mode)
 {
     NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_DEFAULT;
     _NvAPI_Status retCode;
@@ -47,7 +47,7 @@ _NvAPI_Status NvAPI_D3D1x_CreateSwapChain(void* pGpuTopologies, void* pGridTopol
     if (g_nvapi_callStart != 0)
         ((void (*)(uint32_t, void**))g_nvapi_callStart)(0x1bc21b66u, &callStart);
 
-    retCode = ((_NvAPI_Status (*)(void*, void*, void*, uint32_t))cast)(pGpuTopologies, pGridTopologies, pTopoStatus, gridCount);
+    retCode = ((_NvAPI_Status (*)(void*, void*, void*, uint32_t))cast)(hStereoHandle, pDesc, ppSwapChain, mode);
 
     if (g_nvapi_callReturn != 0)
         ((void (*)(uint32_t, void*, _NvAPI_Status))g_nvapi_callReturn)(0x1bc21b66u, callStart, retCode);

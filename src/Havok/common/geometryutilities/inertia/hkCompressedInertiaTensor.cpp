@@ -35,11 +35,11 @@ struct hkCompressedMassProperties {
     void hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& src);
 };
 
-void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& src) {
-    m_0.pack(src.m_10);
-    m_8.pack(src.m_20);
+void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& massPropertiesIn) {
+    m_0.pack(massPropertiesIn.m_10);
+    m_8.pack(massPropertiesIn.m_20);
     hkVector4f v;
-    v.setMul(src.m_30, g_vectorfConstants_48_m128_f32_0);
+    v.setMul(massPropertiesIn.m_30, g_vectorfConstants_48_m128_f32_0);
     hkIntVector iv;
     __m128 two31 = _mm_castsi128_ps(*(const __m128i*)hkIntVector_setConvertF32toS32_two31);
     __m128 cmp = _mm_cmple_ps(two31, v.m_quad);
@@ -52,8 +52,8 @@ void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagona
     m_10[1] = iv.getU16<3>();
     m_10[2] = iv.getU16<5>();
     m_10[3] = iv.getU16<7>();
-    m_18 = src.m_4;
-    m_1c = src.m_0;
+    m_18 = massPropertiesIn.m_4;
+    m_1c = massPropertiesIn.m_0;
 }
 }   // namespace ns_hkCompressedMassProperties_pack_hkDiagonalizedMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

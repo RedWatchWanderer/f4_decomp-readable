@@ -325,7 +325,7 @@ struct BGSAIWorldLocationPointRadius {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     float fRadius;
 };
-void BGSAIWorldLocationPointRadius_SetRadius(BGSAIWorldLocationPointRadius* self, float v) { self->fRadius = v; }
+void BGSAIWorldLocationPointRadius_SetRadius(BGSAIWorldLocationPointRadius* self, float afRadius) { self->fRadius = afRadius; }
 }   // namespace ns_BGSAIWorldLocationPointRadius_SetRadius
 
 // @f4 0x140007ff0
@@ -376,25 +376,25 @@ extern const float fAIDistanceRadiusForceToMinLocation_uValue_str;
 extern const float fAIDistanceRadiusMinLocation_uValue_str;
 
 // Queues an impact event.
-void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* position, TESObjectREFR* ref, void* owner, float strength, float radius) {
+void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* arPoint, TESObjectREFR* apParentCell, void* apWorldSpace, float afRadius, float afOrientation) {
     ImpactEvent* event = BGSAIWorldLocationPointRadius_LocFactory->Create();
-    bool clamped = strength < fAIDistanceRadiusForceToMinLocation_uValue_str;
-    event->position = *position;
-    event->ref = ref;
-    event->owner = owner;
+    bool clamped = afRadius < fAIDistanceRadiusForceToMinLocation_uValue_str;
+    event->position = *arPoint;
+    event->ref = apParentCell;
+    event->owner = apWorldSpace;
     if (clamped) {
-        strength = fAIDistanceRadiusMinLocation_uValue_str;
+        afRadius = fAIDistanceRadiusMinLocation_uValue_str;
     }
-    event->strength = strength;
+    event->strength = afRadius;
     event->active = true;
     event->clamped = clamped;
-    event->radius = radius;
-    if (ref) {
-        if (!owner) {
-            owner = ref->IsActor() ? 0 : ref->parent;
+    event->radius = afOrientation;
+    if (apParentCell) {
+        if (!apWorldSpace) {
+            apWorldSpace = apParentCell->IsActor() ? 0 : apParentCell->parent;
         }
-        event->owner = owner;
-        event->ref = ref->IsActor() ? ref : 0;
+        event->owner = apWorldSpace;
+        event->ref = apParentCell->IsActor() ? apParentCell : 0;
     }
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_Allocate
@@ -538,20 +538,20 @@ inline void WriterVector(Writer* writer, float x, float y, float z)
     writer->used = end;
 }
 
-void BGSAIWorldLocationPointRadius_SaveGame(const BGSAIWorldLocationPointRadius* location, Writer* writer)
+void BGSAIWorldLocationPointRadius_SaveGame(const BGSAIWorldLocationPointRadius* location, Writer* apSaveGameBuffer)
 {
     float x = location->Point_x;
     float y = location->Point_y;
     float z = location->Point_z;
-    WriterVector(writer, x, y, z);
+    WriterVector(apSaveGameBuffer, x, y, z);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pParentCell, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pWorldSpace, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, location->pParentCell, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, location->pWorldSpace, false);
 
-    WriterFloat(writer, location->fRadius);
-    WriterFloat(writer, location->fOrientation);
-    WriterByte(writer, location->bShouldOrient);
-    WriterByte(writer, location->bPreferSoftPathing);
+    WriterFloat(apSaveGameBuffer, location->fRadius);
+    WriterFloat(apSaveGameBuffer, location->fOrientation);
+    WriterByte(apSaveGameBuffer, location->bShouldOrient);
+    WriterByte(apSaveGameBuffer, location->bPreferSoftPathing);
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_SaveGame
 
@@ -594,17 +594,17 @@ struct BGSAIWorldLocationPointRadius
     uint8_t         bPreferSoftPathing;
 };
 
-void BGSAIWorldLocationPointRadius_LoadGame(BGSAIWorldLocationPointRadius* data, Reader* reader)
+void BGSAIWorldLocationPointRadius_LoadGame(BGSAIWorldLocationPointRadius* data, Reader* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->Point_x, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->Point_x, 12, 4);
 
-    data->pParentCell = dynamic_cast<TESObjectCELL*>(ReadForm(reader));
-    data->pWorldSpace = dynamic_cast<TESWorldSpace*>(ReadForm(reader));
+    data->pParentCell = dynamic_cast<TESObjectCELL*>(ReadForm(apLoadGameBuffer));
+    data->pWorldSpace = dynamic_cast<TESWorldSpace*>(ReadForm(apLoadGameBuffer));
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->fRadius, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->fOrientation, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->bShouldOrient, 1, 1);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->bPreferSoftPathing, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->fRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->fOrientation, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->bShouldOrient, 1, 1);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->bPreferSoftPathing, 1, 1);
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_LoadGame
 
@@ -628,10 +628,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationPointRadius_lambda_b0fd01f3_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationPointRadius_lambda_b0fd01f3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -644,10 +644,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationPointRadius_lambda_75535eee_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationPointRadius_lambda_75535eee_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -660,10 +660,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call(void* context, ManagedObject* const& object)
+bool BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -696,9 +696,9 @@ namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call(void*, void* entry)
+bool BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call
@@ -709,9 +709,9 @@ namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl(void** handle)
+bool BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl
@@ -739,7 +739,7 @@ namespace ns_BGSSaveGameBuffer_SaveSimpleData_float {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t requiredCapacity);
 
 // src: byte-buffer append routine
-void AppendFloat(void* buffer, float value)
+void AppendFloat(void* buffer, float aData)
 {
     uint8_t* self = static_cast<uint8_t*>(buffer);
     uint32_t& size = *reinterpret_cast<uint32_t*>(self + 0x14);
@@ -750,7 +750,7 @@ void AppendFloat(void* buffer, float value)
 
     const uint32_t offset = size;
     uint8_t* data = *reinterpret_cast<uint8_t**>(self + 0x08);
-    *reinterpret_cast<float*>(data + offset) = value;
+    *reinterpret_cast<float*>(data + offset) = aData;
     size = end;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_float
@@ -850,9 +850,9 @@ namespace ns_BGSLoadGameBuffer_LoadData_float {
 class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_float(BGSLoadGameBuffer* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_float(BGSLoadGameBuffer* apArg1, void* apData, void* auiSize)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg1, apData, auiSize, 4);
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_float
 

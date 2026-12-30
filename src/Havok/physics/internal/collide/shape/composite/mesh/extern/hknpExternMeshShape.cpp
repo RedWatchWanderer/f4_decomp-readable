@@ -60,9 +60,9 @@ hkQuad quadFabs(const hkQuad& q);
 }
 
 // src: PC_PDB_2019 0x14165d1e0
-hkQuad hkMath::quadFabs(const hkQuad& q)
+hkQuad hkMath::quadFabs(const hkQuad& v)
 {
-    __m128i i = _mm_castps_si128(q);
+    __m128i i = _mm_castps_si128(v);
     i = _mm_slli_epi32(i, 1);
     i = _mm_srli_epi32(i, 1);
     return _mm_castsi128_ps(i);
@@ -113,8 +113,8 @@ void hkSignal1_unsigned_char_fire(void* state, uint8_t mode);
 
 void hknpExternMeshShape::swapRebuildBuffers()
 {
-    Child* child = (Child*)m_boundingVolumeData;
-    hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap((uint8_t*)child + 0x48, (uint8_t*)child->state + 0x38);
+    Child* data = (Child*)m_boundingVolumeData;
+    hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap((uint8_t*)data + 0x48, (uint8_t*)data->state + 0x38);
     Child* again = (Child*)m_boundingVolumeData;
     return hkSignal1_unsigned_char_fire((uint8_t*)again->state + 0x48, 3);
 }
@@ -359,23 +359,23 @@ void hkcdTreeQueries_rayCastExternal_hkcdStaticTree(void*, void*, void*, void*);
 
 void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQueryContext* queryContext, hknpRayCastQuery* query, void* targetShapeFilterData, void* targetShapeInfo, hknpCollisionQueryCollector* collector)
 {
-    StackObj30 tmp;
-    tmp.m0 = apThis;
-    hknpExternMeshShapeData* value = apThis->m_boundingVolumeData;
-    tmp.m20 = targetShapeInfo;
+    StackObj30 emsQuery;
+    emsQuery.m0 = apThis;
+    hknpExternMeshShapeData* bvData = apThis->m_boundingVolumeData;
+    emsQuery.m20 = targetShapeInfo;
     void* value2 = queryContext->m_shapeTagCodec;
-    tmp.m28 = targetShapeFilterData;
-    tmp.m10 = query;
-    tmp.m8 = queryContext;
-    tmp.m18 = value2;
-    tmp.m30 = collector;
-    __m128 value3 = _mm_cmple_ps(value->m_simdTree_m_nodes_m_data->m70, value->m_simdTree_m_nodes_m_data->m80);
+    emsQuery.m28 = targetShapeFilterData;
+    emsQuery.m10 = query;
+    emsQuery.m8 = queryContext;
+    emsQuery.m18 = value2;
+    emsQuery.m30 = collector;
+    __m128 value3 = _mm_cmple_ps(bvData->m_simdTree_m_nodes_m_data->m70, bvData->m_simdTree_m_nodes_m_data->m80);
     if (_mm_movemask_ps(value3) != 0)
     {
-        hkcdSimdTree_rayCast_hknpExternMeshShapeInternals_RayCastQuery(&value->m40, &query->m20, &tmp, collector->m8 & 1, 1);
+        hkcdSimdTree_rayCast_hknpExternMeshShapeInternals_RayCastQuery(&bvData->m40, &query->m20, &emsQuery, collector->m8 & 1, 1);
         return;
     }
-    hkcdTreeQueries_rayCastExternal_hkcdStaticTree(&value->m10, &query->m20, &tmp, collector);
+    hkcdTreeQueries_rayCastExternal_hkcdStaticTree(&bvData->m10, &query->m20, &emsQuery, collector);
 }
 }   // namespace ns_hknpExternMeshShape_castRayImpl
 
@@ -752,11 +752,11 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
                     hknpCollisionQueryCollector* collector)
 {
     const hknpConvexShape* convexA = query.m_shape->asConvexShape();
-    const hknpConvexShape* convexB = targetShape->asConvexShape();
+    const hknpConvexShape* convexTargetShape = targetShape->asConvexShape();
     const hkcdVertex* vertsA = convexA->m_vertices.begin();
-    const hkcdVertex* vertsB = convexB->m_vertices.begin();
+    const hkcdVertex* vertsB = convexTargetShape->m_vertices.begin();
     int numA = convexA->m_vertices.m_size;
-    int numB = convexB->m_vertices.m_size;
+    int numB = convexTargetShape->m_vertices.m_size;
 
     if (queryShapeInfo.m_shapeIsScaled) {
         vertsA = AllocScaledVerts(queryShapeInfo, vertsA, numA);
@@ -1030,33 +1030,33 @@ void hknpTriangleShape_setVertices(hknpTriangleShape* child, hkVector4f* data, h
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, hknpCollisionQueryContext* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const hknpShape* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(hknpCollisionQueryContext* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const hknpShape* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const hknpShape* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query.shape;
-    ChildCollection* children = shape->children;
-    for (int i = 0; i < children->GetCount(); ++i)
+    Shape* queryEms = (Shape*)query.shape;
+    ChildCollection* queryEmsSource = queryEms->children;
+    for (int i = 0; i < queryEmsSource->GetCount(); ++i)
     {
-        hkVector4f data;
-        children->GetChild(i, &data);
-        hknpTriangleShape* child = walker->childShape;
+        hkVector4f triangleVertices;
+        queryEmsSource->GetChild(i, &triangleVertices);
+        hknpTriangleShape* queryTriangleShape = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(queryTriangleShape, &triangleVertices, &bounds.lower, &bounds.upper);
+        queryTriangleShape->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, queryEms->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
-        childQuery.shape = child;
+        childQuery.shape = queryTriangleShape;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
-            unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            unsigned short queryEmsTriangleShapeTag = queryEmsSource->GetChildKey(i);
+            queryContext->listener->OnChild(queryEmsTriangleShapeTag, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, queryEms, triangleShapeInfo.path.key, queryTriangleShape,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape
@@ -1217,45 +1217,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* queryCmp = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*queryCmp); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& queryChild = queryCmp->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        hkTransformf_setMul(&queryToInstance, queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        hkTransformf_setMul(&queryChildToTarget, queryToTarget, queryChild.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
 
-        const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        const hknpShape* childShape = queryChild.m_shape;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), queryCmp->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
-        __m128 diff = _mm_sub_ps(instance.m_scale.m_quad, g_vectorfConstants_3_m128_f32_0.m_quad);
+        __m128 diff = _mm_sub_ps(queryChild.m_scale.m_quad, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
-        __m128 scale = instance.m_scale.m_quad;
+        __m128 scale = queryChild.m_scale.m_quad;
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.getColumn(0).m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(queryChild.m_transform.getColumn(0).m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(queryChild.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, queryCmp,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape
@@ -1268,12 +1268,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShape(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShape(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShape
 
@@ -1378,13 +1378,13 @@ struct Wrapper {
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x141661650
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* collector) {
-    Wrapper w;
-    w.collector = collector;
-    w.ray = ray;
-    w.halfExtents = halfExtents;
+void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+    Wrapper masterQuery;
+    masterQuery.collector = query;
+    masterQuery.ray = ray;
+    masterQuery.halfExtents = halfExtents;
     hkLocalArray stack(0x40);
-    hkcdTreeQueries_unary_AabbCastWrapperExternal_hknpExternMeshShapeInternals_ShapeCastQueryUnscaled(tree, &stack, &w);
+    hkcdTreeQueries_unary_AabbCastWrapperExternal_hknpExternMeshShapeInternals_ShapeCastQueryUnscaled(tree, &stack, &masterQuery);
 }
 }   // namespace ns_hkcdTreeQueries_aabbCastExternal_hkcdStaticTree
 
@@ -1417,21 +1417,21 @@ struct BroadcastAxes
 
 void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(void* arg1, BroadcastAxes* axes, void* arg3, void* arg4);
 
-void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* self, hkAabb* vectors, void* query, void* root)
+void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* self, hkAabb* aabb, void* query, void* root)
 {
-    BroadcastAxes axes;
-    __m128 first = vectors->first;
-    __m128 second = vectors->second;
+    BroadcastAxes aabbT;
+    __m128 first = aabb->first;
+    __m128 second = aabb->second;
 
-    axes.x0 = _mm_shuffle_ps(first, first, 0);
-    axes.y0 = _mm_shuffle_ps(first, first, 0x55);
-    axes.z0 = _mm_shuffle_ps(first, first, 0xaa);
+    aabbT.x0 = _mm_shuffle_ps(first, first, 0);
+    aabbT.y0 = _mm_shuffle_ps(first, first, 0x55);
+    aabbT.z0 = _mm_shuffle_ps(first, first, 0xaa);
 
-    axes.x1 = _mm_shuffle_ps(second, second, 0);
-    axes.y1 = _mm_shuffle_ps(second, second, 0x55);
-    axes.z1 = _mm_shuffle_ps(second, second, 0xaa);
+    aabbT.x1 = _mm_shuffle_ps(second, second, 0);
+    aabbT.y1 = _mm_shuffle_ps(second, second, 0x55);
+    aabbT.z1 = _mm_shuffle_ps(second, second, 0xaa);
 
-    hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(self, &axes, query, root);
+    hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(self, &aabbT, query, root);
 }
 }   // namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb
 
@@ -1464,21 +1464,21 @@ struct BroadcastAxes
 
 void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void* arg1, BroadcastAxes* axes, void* arg3, void* arg4);
 
-void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* self, hkAabb* vectors, void* query, void* root)
+void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* self, hkAabb* aabb, void* query, void* root)
 {
-    BroadcastAxes axes;
-    __m128 first = vectors->first;
-    __m128 second = vectors->second;
+    BroadcastAxes aabbT;
+    __m128 first = aabb->first;
+    __m128 second = aabb->second;
 
-    axes.x0 = _mm_shuffle_ps(first, first, 0);
-    axes.y0 = _mm_shuffle_ps(first, first, 0x55);
-    axes.z0 = _mm_shuffle_ps(first, first, 0xaa);
+    aabbT.x0 = _mm_shuffle_ps(first, first, 0);
+    aabbT.y0 = _mm_shuffle_ps(first, first, 0x55);
+    aabbT.z0 = _mm_shuffle_ps(first, first, 0xaa);
 
-    axes.x1 = _mm_shuffle_ps(second, second, 0);
-    axes.y1 = _mm_shuffle_ps(second, second, 0x55);
-    axes.z1 = _mm_shuffle_ps(second, second, 0xaa);
+    aabbT.x1 = _mm_shuffle_ps(second, second, 0);
+    aabbT.y1 = _mm_shuffle_ps(second, second, 0x55);
+    aabbT.z1 = _mm_shuffle_ps(second, second, 0xaa);
 
-    hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(self, &axes, query, root);
+    hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(self, &aabbT, query, root);
 }
 }   // namespace ns_hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb
 
@@ -1585,16 +1585,16 @@ struct AabbNearMissWrap {
 extern "C" void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShape(const void* tree, DynamicStack& stack, AabbNearMissWrap& wrap);
 
 // src: PC_PDB_2019 0x1416665c0
-void aabbOverlapsNearMiss(const void* tree, const hkAabb& aabb, void* query, hkAabb& nearMissOut) {
-    AabbNearMissWrap wrap;
-    wrap.query = query;
-    wrap.aabb = aabb;
-    wrap.nearMiss = nearMissOut;
+void aabbOverlapsNearMiss(const void* tree, const hkAabb& aabb, void* query, hkAabb& nearMissAabb) {
+    AabbNearMissWrap masterQuery;
+    masterQuery.query = query;
+    masterQuery.aabb = aabb;
+    masterQuery.nearMiss = nearMissAabb;
     {
         DynamicStack stack(64);
-        hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShape(tree, stack, wrap);
+        hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShape(tree, stack, masterQuery);
     }
-    nearMissOut.set(wrap.nearMiss.min, wrap.nearMiss.max);
+    nearMissAabb.set(masterQuery.nearMiss.min, masterQuery.nearMiss.max);
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray
 
@@ -1701,16 +1701,16 @@ struct AabbNearMissWrap {
 extern "C" void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShape_2(const void* tree, DynamicStack& stack, AabbNearMissWrap& wrap);
 
 // src: PC_PDB_2019 0x141666740
-void aabbOverlapsNearMiss(const void* tree, const hkAabb& aabb, void* query, hkAabb& nearMissOut) {
-    AabbNearMissWrap wrap;
-    wrap.query = query;
-    wrap.aabb = aabb;
-    wrap.nearMiss = nearMissOut;
+void aabbOverlapsNearMiss(const void* tree, const hkAabb& aabb, void* query, hkAabb& nearMissAabb) {
+    AabbNearMissWrap masterQuery;
+    masterQuery.query = query;
+    masterQuery.aabb = aabb;
+    masterQuery.nearMiss = nearMissAabb;
     {
         DynamicStack stack(64);
-        hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShape_2(tree, stack, wrap);
+        hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShape_2(tree, stack, masterQuery);
     }
-    nearMissOut.set(wrap.nearMiss.min, wrap.nearMiss.max);
+    nearMissAabb.set(masterQuery.nearMiss.min, masterQuery.nearMiss.max);
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape
 
@@ -1816,11 +1816,11 @@ extern "C" void hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInt
 
 // src: PC_PDB_2019 0x1416668c0
 void aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
-    AabbWrap wrap;
-    wrap.query = query;
-    wrap.aabb = aabb;
+    AabbWrap masterQuery;
+    masterQuery.query = query;
+    masterQuery.aabb = aabb;
     DynamicStack stack(64);
-    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree, stack, wrap);
+    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree, stack, masterQuery);
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hknpExternMeshShape
 
@@ -1926,11 +1926,11 @@ extern "C" void hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInt
 
 // src: PC_PDB_2019 0x141666a00
 void aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
-    AabbWrap wrap;
-    wrap.query = query;
-    wrap.aabb = aabb;
+    AabbWrap masterQuery;
+    masterQuery.query = query;
+    masterQuery.aabb = aabb;
     DynamicStack stack(64);
-    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(tree, stack, wrap);
+    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(tree, stack, masterQuery);
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hknpExternMeshShape_2
 
@@ -3048,9 +3048,9 @@ struct Query {
 };
 
 // src: PC_PDB_2019 0x14167a7e0
-int Query::Call(const NodeCtx& ctx) {
-    hkBool32 h0 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(ctx.child0, smallestNonHitAabb);
-    hkBool32 h1 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(ctx.child1, smallestNonHitAabb);
+int Query::Call(const NodeCtx& c) {
+    hkBool32 h0 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(c.child0, smallestNonHitAabb);
+    hkBool32 h1 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(c.child1, smallestNonHitAabb);
     return (h0 ? 1 : 0) | (h1 ? 2 : 0);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpExternMeshShapeInternals_hkArray
@@ -3074,9 +3074,9 @@ struct Query {
 };
 
 // src: PC_PDB_2019 0x14167a8d0
-int Query::Call(const NodeCtx& ctx) {
-    hkBool32 h0 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(ctx.child0, smallestNonHitAabb);
-    hkBool32 h1 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(ctx.child1, smallestNonHitAabb);
+int Query::Call(const NodeCtx& c) {
+    hkBool32 h0 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(c.child0, smallestNonHitAabb);
+    hkBool32 h1 = queryAabb.overlapsUpdateSmallestNonExtraHitAabb(c.child1, smallestNonHitAabb);
     return (h0 ? 1 : 0) | (h1 ? 2 : 0);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpExternMeshShapeInternals_hknpCollisionQueryCollector
@@ -3104,9 +3104,9 @@ struct Query {
 };
 
 // src: PC_PDB_2019 0x14167aeb0
-int Query::Call(NodeCtx& ctx) {
-    hkBool32 h0 = Check(ctx.child0);
-    hkBool32 h1 = Check(ctx.child1);
+int Query::Call(NodeCtx& children) {
+    hkBool32 h0 = Check(children.child0);
+    hkBool32 h1 = Check(children.child1);
     return (h0 ? 1 : 0) | (h1 ? 2 : 0);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpExternMeshShape
@@ -3134,9 +3134,9 @@ struct Query {
 };
 
 // src: PC_PDB_2019 0x14167af90
-int Query::Call(NodeCtx& ctx) {
-    hkBool32 h0 = Check(ctx.child0);
-    hkBool32 h1 = Check(ctx.child1);
+int Query::Call(NodeCtx& children) {
+    hkBool32 h0 = Check(children.child0);
+    hkBool32 h1 = Check(children.child1);
     return (h0 ? 1 : 0) | (h1 ? 2 : 0);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpExternMeshShape_2
@@ -3209,13 +3209,13 @@ inline hkBool32 hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, hkS
     return hkcdRayDirectionAabbIntersect(ray.m_invDirection, relAabb, fractionInOut);
 }
 
-int hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeInternals(AabbCastWrapperExternal& q, const NodeContext* c)
+int hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeInternals(AabbCastWrapperExternal& q, const NodeContext* children)
 {
     hkAabb e0, e1;
-    e0.m_min.setSub(c[0].m_aabb.m_min, q.m_halfExtent);
-    e0.m_max.setAdd(c[0].m_aabb.m_max, q.m_halfExtent);
-    e1.m_min.setSub(c[1].m_aabb.m_min, q.m_halfExtent);
-    e1.m_max.setAdd(c[1].m_aabb.m_max, q.m_halfExtent);
+    e0.m_min.setSub(children[0].m_aabb.m_min, q.m_halfExtent);
+    e0.m_max.setAdd(children[0].m_aabb.m_max, q.m_halfExtent);
+    e1.m_min.setSub(children[1].m_aabb.m_min, q.m_halfExtent);
+    e1.m_max.setAdd(children[1].m_aabb.m_max, q.m_halfExtent);
 
     hkSimdFloat32 fraction0 = q.m_query->m_collector->m_earlyOutThreshold;
     hkSimdFloat32 fraction1 = q.m_query->m_collector->m_earlyOutThreshold;
@@ -3603,19 +3603,19 @@ struct Item_14167c180b {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-void hkArrayUtil_destruct_DynamicStorage32_SAHBin(Item_14167c180b* items, uint32_t count)
+void hkArrayUtil_destruct_DynamicStorage32_SAHBin(Item_14167c180b* t, uint32_t n)
 {
     Allocator_14167c180b* allocator = reinterpret_cast<Allocator_14167c180b*>(hkContainerHeapAllocator_s_alloc);
-    int index = (int)count - 1;
-    while (index >= 0) {
-        Inner_14167c180b& item = items[index].inner;
+    int i = (int)n - 1;
+    while (i >= 0) {
+        Inner_14167c180b& item = t[i].inner;
         uint32_t capacity = item.capacity;
         item.size = 0;
         if ((int)capacity >= 0)
             allocator->unk20(item.data, (capacity & 0x3fffffff) * 4);
         item.data = 0;
         item.capacity = 0x80000000;
-        --index;
+        --i;
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_DynamicStorage32_SAHBin
@@ -3822,12 +3822,12 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape(
     const hknpShape* targetShape,
     const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& targetToQuery,
+    const hkTransformf& queryToTarget,
     bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    hkTransformf queryToTarget;
-    queryToTarget.setInverse(targetToQuery);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(queryToTarget);
 
     hknpClosestPointsQuery flippedQuery(query);
     flippedQuery.m_shape = targetShape;
@@ -3848,7 +3848,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape(
         query.m_shape,
         query.m_filterData,
         queryShapeInfo,
-        queryToTarget,
+        targetToQuery,
         !queryAndTargetSwapped,
         &flippedCollector);
 
@@ -4035,13 +4035,13 @@ inline hkBool32 hkcdIntersectRayAabb(const hkcdRay& ray, const hkAabb& aabb, hkS
     return hkcdRayDirectionAabbIntersect(ray.m_invDirection, relAabb, fractionInOut);
 }
 
-int hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpExternMeshShapeInternals(AabbCastWrapperExternal& q, const NodeContext* c)
+int hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpExternMeshShapeInternals(AabbCastWrapperExternal& q, const NodeContext* nodes)
 {
     hkAabb e0, e1;
-    e0.m_min.setSub(c[0].m_aabb.m_min, q.m_halfExtent);
-    e0.m_max.setAdd(c[0].m_aabb.m_max, q.m_halfExtent);
-    e1.m_min.setSub(c[1].m_aabb.m_min, q.m_halfExtent);
-    e1.m_max.setAdd(c[1].m_aabb.m_max, q.m_halfExtent);
+    e0.m_min.setSub(nodes[0].m_aabb.m_min, q.m_halfExtent);
+    e0.m_max.setAdd(nodes[0].m_aabb.m_max, q.m_halfExtent);
+    e1.m_min.setSub(nodes[1].m_aabb.m_min, q.m_halfExtent);
+    e1.m_max.setAdd(nodes[1].m_aabb.m_max, q.m_halfExtent);
 
     hkSimdFloat32 fraction0 = q.m_query->m_collector->m_earlyOutThreshold;
     hkSimdFloat32 fraction1 = q.m_query->m_collector->m_earlyOutThreshold;
@@ -4190,9 +4190,9 @@ struct hkcdTreeQueries
     struct RayCastWrapperExternal : public BaseWrapper<QUERY>
     {
         template <typename TREE, typename NODE_CONTEXT>
-        __forceinline int processChildren(const NODE_CONTEXT* children) const
+        __forceinline int processChildren(const NODE_CONTEXT* nodes) const
         {
-            return hkcdRayCastProcessChildrenStandIn(*this, children);
+            return hkcdRayCastProcessChildrenStandIn(*this, nodes);
         }
 
         hkcdRay m_ray;
@@ -4322,16 +4322,16 @@ namespace hknpExternMeshShapeInternals
     struct ShapeCastQueryScaled : public ShapeCastQueryBase
     {
         template <typename TREE, typename NODE_CONTEXT>
-        int processChildren(const NODE_CONTEXT* children)
+        int processChildren(const NODE_CONTEXT* nodes)
         {
-            hkAabb local[2];
-            hkAabbUtil::calcAabb(m_targetToWorldWithScale, children[0].m_aabb, local[0]);
-            hkAabbUtil::calcAabb(m_targetToWorldWithScale, children[1].m_aabb, local[1]);
+            hkAabb targetAabb0Ws[2];
+            hkAabbUtil::calcAabb(m_targetToWorldWithScale, nodes[0].m_aabb, targetAabb0Ws[0]);
+            hkAabbUtil::calcAabb(m_targetToWorldWithScale, nodes[1].m_aabb, targetAabb0Ws[1]);
             hkAabb aabbs[2];
-            aabbs[0].m_min.setSub(local[0].m_min, m_halfExtent);
-            aabbs[0].m_max.setAdd(local[0].m_max, m_halfExtent);
-            aabbs[1].m_min.setSub(local[1].m_min, m_halfExtent);
-            aabbs[1].m_max.setAdd(local[1].m_max, m_halfExtent);
+            aabbs[0].m_min.setSub(targetAabb0Ws[0].m_min, m_halfExtent);
+            aabbs[0].m_max.setAdd(targetAabb0Ws[0].m_max, m_halfExtent);
+            aabbs[1].m_min.setSub(targetAabb0Ws[1].m_min, m_halfExtent);
+            aabbs[1].m_max.setAdd(targetAabb0Ws[1].m_max, m_halfExtent);
 
             hkSimdReal entry0, entry1;
             hkVector4 tMax0, tMax1;
@@ -4340,16 +4340,16 @@ namespace hknpExternMeshShapeInternals
             hkSimdReal exitFraction;
             exitFraction.setMin(tMax1.horizontalMin<3>(), m_collector->m_earlyOutHitFraction);
             const bool hit1 = entry1.isLessEqual(exitFraction) != 0;
-            int mask = hit1 ? 2 : 0;
+            int ret = hit1 ? 2 : 0;
             const hkSimdReal early0 = m_collector->m_earlyOutHitFraction;
             exitFraction.setMin(tMax0.horizontalMin<3>(), early0);
             const bool hit0 = entry0.isLessEqual(exitFraction) != 0;
-            mask |= (int)hit0;
-            if (mask == 3)
+            ret |= (int)hit0;
+            if (ret == 3)
             {
                 m_selectResult = (bool)entry1.isLess(entry0);
             }
-            return mask;
+            return ret;
         }
 
         hkcdRay m_ray;
@@ -9222,9 +9222,9 @@ class DefaultTreeStorage6 : public Tree<DynamicStorage6>
 //     AabbCastWrapperExternal<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled> >
 void hkcdTreeQueries_UnaryTrampoline_processLeaf_AabbCastWrapperExternal(const hkcdStaticTree::DefaultTreeStorage6& tree,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>& stack,
-    hkcdTreeQueriesDynamic64::AabbCastWrapperExternal<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
+    hkcdTreeQueriesDynamic64::AabbCastWrapperExternal<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context)
 {
-    query.processLeaf(leaf);
+    query.processLeaf(context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpExternMeshShape
 #pragma pop_macro("hkSse_floatHalf")
@@ -11614,9 +11614,9 @@ class DefaultTreeStorage6 : public Tree<DynamicStorage6>
 //     hknpExternMeshShapeInternals::ShapeCastQueryScaled>
 void hkcdTreeQueries_UnaryTrampoline_processLeaf_ShapeCastQueryScaled(const hkcdStaticTree::DefaultTreeStorage6& tree,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>& stack,
-    hknpExternMeshShapeInternals::ShapeCastQueryScaled& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
+    hknpExternMeshShapeInternals::ShapeCastQueryScaled& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context)
 {
-    query.processLeaf(leaf);
+    query.processLeaf(context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpExternMeshShapeInternals_ShapeCastQueryScaled
 #pragma pop_macro("hkSse_floatHalf")
@@ -11956,13 +11956,13 @@ struct Wrapper {
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141684850
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* collector) {
-    Wrapper w;
-    w.collector = collector;
-    w.ray = ray;
-    w.pad40 = 0xffffffffu;
+void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+    Wrapper masterQuery;
+    masterQuery.collector = query;
+    masterQuery.ray = ray;
+    masterQuery.pad40 = 0xffffffffu;
     hkLocalArray stack(0x40);
-    hkcdTreeQueries_unary_RayCastWrapperExternal_hknpExternMeshShapeInternals_RayCastQuery(tree, &stack, &w);
+    hkcdTreeQueries_unary_RayCastWrapperExternal_hknpExternMeshShapeInternals_RayCastQuery(tree, &stack, &masterQuery);
 }
 }   // namespace ns_hkcdTreeQueries_rayCastExternal_hkcdStaticTree
 
@@ -13892,7 +13892,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE& t
 {
 	if (!tree.isEmpty())
 	{
-		const int stackBottom = stackInstance.m_stack.getSize();
+		const int stackBase = stackInstance.m_stack.getSize();
 		typename TREE::NodeContext context;
 		tree.initializeRootContext(context);
 		if (query.processNode(context))
@@ -13930,7 +13930,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE& t
 				{
 					tree.processLeaf(context, query);
 				}
-				if (stackInstance.m_stack.getSize() <= stackBottom)
+				if (stackInstance.m_stack.getSize() <= stackBase)
 				{
 					break;
 				}
@@ -14544,7 +14544,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE& t
 {
 	if (!tree.isEmpty())
 	{
-		const int stackBottom = stackInstance.m_stack.getSize();
+		const int stackBase = stackInstance.m_stack.getSize();
 		typename TREE::NodeContext context;
 		tree.initializeRootContext(context);
 		if (query.processNode(context))
@@ -14582,7 +14582,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE& t
 				{
 					tree.processLeaf(context, query);
 				}
-				if (stackInstance.m_stack.getSize() <= stackBottom)
+				if (stackInstance.m_stack.getSize() <= stackBase)
 				{
 					break;
 				}
@@ -15126,7 +15126,7 @@ template <typename TREE, typename STACK, typename QUERY>
 void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(
     const TREE &tree, STACK &stackInstance, QUERY &query) {
   if (!tree.isEmpty()) {
-    const int stackBottom = stackInstance.m_stack.getSize();
+    const int stackBase = stackInstance.m_stack.getSize();
     typename TREE::NodeContext context;
     tree.initializeRootContext(context);
     if (query.processNode(context)) {
@@ -15157,7 +15157,7 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(
         } else {
           tree.processLeaf(context, query);
         }
-        if (stackInstance.m_stack.getSize() <= stackBottom) {
+        if (stackInstance.m_stack.getSize() <= stackBase) {
           break;
         }
         tree.setContextFromSlot(stackInstance.pop(), context);
@@ -17739,10 +17739,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpExternMeshShapeData_operator_new(unsigned long long value)
+void hknpExternMeshShapeData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpExternMeshShapeData_operator_new
 
@@ -17752,13 +17752,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkcdSimdTree_BuildContext_operator_delete(int64_t argument1)
+void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x30));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x30));
   }
   return;
 }
@@ -17835,15 +17835,15 @@ struct ThreadContext
     DeferredTask* unk58;
 };
 
-void hknpExternMeshShapeBuildContext_operator_delete(DeferredTask* task)
+void hknpExternMeshShapeBuildContext_operator_delete(DeferredTask* p)
 {
-    if (task == 0)
+    if (p == 0)
         return;
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     DeferredTask* queue = context->unk58;
     void** vtable = *(void***)queue;
-    ((void (__stdcall *)(DeferredTask*, DeferredTask*, uint32_t))vtable[2])(queue, task, 0x58);
+    ((void (__stdcall *)(DeferredTask*, DeferredTask*, uint32_t))vtable[2])(queue, p, 0x58);
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_delete
 
@@ -17874,14 +17874,14 @@ struct Handler
     virtual void unknown010(GameObject* object, unsigned int index);
 };
 
-void hknpExternMeshShapeData_operator_delete(GameObject* object, uint64_t index)
+void hknpExternMeshShapeData_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpExternMeshShapeData_operator_delete
 
@@ -18270,16 +18270,16 @@ public:
 };
 
 template <>
-void hkArrayBase<hkcdSimdTree::Node>::append(hkMemoryAllocator& alloc, const hkcdSimdTree::Node* t, int numtoinsert) {
-    int newSize = m_size + numtoinsert;
-    if (newSize > getCapacity()) {
-        _reserve(alloc, newSize);
+void hkArrayBase<hkcdSimdTree::Node>::append(hkMemoryAllocator& alloc, const hkcdSimdTree::Node* a, int numtoinsert) {
+    int newsize = m_size + numtoinsert;
+    if (newsize > getCapacity()) {
+        _reserve(alloc, newsize);
     }
     hkcdSimdTree::Node* dst = m_data + m_size;
     for (int i = 0; i < numtoinsert; ++i) {
-        ::new (dst + i) hkcdSimdTree::Node(t[i]);
+        ::new (dst + i) hkcdSimdTree::Node(a[i]);
     }
-    m_size = newSize;
+    m_size = newsize;
 }
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_append
 
@@ -18667,11 +18667,11 @@ struct Object2
 
 void hkArrayUtil_reserve(void*, void*, Object*, int, int);
 
-void* hkArrayBase_hkcdDynamicTree_CodecRawUint_reserve(Object* apArg1, Object2* apArg2, void* apArg3, int apArg4)
+void* hkArrayBase_hkcdDynamicTree_CodecRawUint_reserve(Object* apArg1, Object2* apArg2, void* alloc, int n)
 {
-    if (((int)(apArg1->mc & 0x3fffffff)) < apArg4)
+    if (((int)(apArg1->mc & 0x3fffffff)) < n)
     {
-        hkArrayUtil_reserve(apArg2, apArg3, apArg1, (apArg4 < ((int)((apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff))) ? (apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff) : apArg4), 0x30);
+        hkArrayUtil_reserve(apArg2, alloc, apArg1, (n < ((int)((apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff))) ? (apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff) : n), 0x30);
         return apArg2;
     }
     apArg2->m0 = 0;
@@ -18703,9 +18703,9 @@ public:
 // src: PC_PDB_2019 0x14168e840
 template <>
 hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
+    int capacity = m_capacityAndFlags & 0x3fffffff;
+    if (capacity < n) {
+        int cap2 = 2 * capacity;
         int newCap = (n < cap2) ? cap2 : n;
         return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
     }
@@ -18738,9 +18738,9 @@ public:
 // src: PC_PDB_2019 0x14168e890
 template <>
 hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
+    int capacity = m_capacityAndFlags & 0x3fffffff;
+    if (capacity < n) {
+        int cap2 = 2 * capacity;
         int newCap = (n < cap2) ? cap2 : n;
         return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
     }
@@ -18761,12 +18761,12 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkcdDynamicTree_CodecRawUint_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkcdDynamicTree_CodecRawUint_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x30);
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x30);
     }
     else
     {
@@ -21023,13 +21023,13 @@ void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(int leafShapeKey,
   struct TriangleVertices {
     hkVector4f points[3];
   };
-  TriangleVertices triangle;
-  m_targetShape->m_geometry->getTriangleVertices(leafData, triangle.points);
+  TriangleVertices vertices;
+  m_targetShape->m_geometry->getTriangleVertices(leafData, vertices.points);
   hknpQueryFilterData targetChildShapeFilterData = *m_targetShapeFilterData;
   if (m_queryContext->m_shapeTagCodec) {
     hknpTriangleShape *targetTriangleShape = m_queryContext->m_targetTriangle;
-    targetTriangleShape->_setVertices(triangle.points[0], triangle.points[1],
-                                      triangle.points[2]);
+    targetTriangleShape->_setVertices(vertices.points[0], vertices.points[1],
+                                      vertices.points[2]);
     const hknpExternMeshShape &meshShape = *m_targetShape;
     const float &radius = meshShape.m_convexRadius;
     targetTriangleShape->m_convexRadius = radius;
@@ -21064,7 +21064,7 @@ void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(int leafShapeKey,
   hkSimdFloat32 fraction = m_collector->m_earlyOutThreshold;
   hkVector4f normal;
   hkcdRayCastResult hitResult = hkcdRayCastTriangle::safeUsingDynamicTolerance(
-      ray, triangle.points[0], triangle.points[1], triangle.points[2],
+      ray, vertices.points[0], vertices.points[1], vertices.points[2],
       m_query->m_flags, fraction, normal);
   if (hitResult.m_value) {
     normal.normalize<3, HK_ACC_23_BIT, HK_SQRT_IGNORE>();
@@ -23713,18 +23713,18 @@ static __forceinline void AddKey(Captures* captures, uint32_t index)
 }
 
 // Adds the keys of up to four hits, given as the lanes of an index vector, highest lane first.
-void hknpExternMeshShapeInternals_AabbOverlaps_processSimdTreeLeaves(Captures* captures, const __m128i* indices, int count)
+void hknpExternMeshShapeInternals_AabbOverlaps_processSimdTreeLeaves(Captures* captures, const __m128i* leavesData, int numLeaves)
 {
-    switch (count)
+    switch (numLeaves)
     {
     case 4:
-        AddKey(captures, _mm_cvtsi128_si32(_mm_shuffle_epi32(*indices, 0xff)));
+        AddKey(captures, _mm_cvtsi128_si32(_mm_shuffle_epi32(*leavesData, 0xff)));
     case 3:
-        AddKey(captures, _mm_cvtsi128_si32(_mm_shuffle_epi32(*indices, 0xaa)));
+        AddKey(captures, _mm_cvtsi128_si32(_mm_shuffle_epi32(*leavesData, 0xaa)));
     case 2:
-        AddKey(captures, _mm_cvtsi128_si32(_mm_shuffle_epi32(*indices, 0x55)));
+        AddKey(captures, _mm_cvtsi128_si32(_mm_shuffle_epi32(*leavesData, 0x55)));
     case 1:
-        AddKey(captures, _mm_cvtsi128_si32(*indices));
+        AddKey(captures, _mm_cvtsi128_si32(*leavesData));
     }
 }
 }   // namespace ns_hknpExternMeshShapeInternals_AabbOverlaps_processSimdTreeLeaves_hkArray
@@ -23984,16 +23984,16 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*,KeyArray*,int);
 
-void hkArray_pushBack_hkcdStaticTree(EntryArray* array, const Entry* entry)
+void hkArray_pushBack_hkcdStaticTree(EntryArray* array, const Entry* e)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (KeyArray*)array, 0x40);
 
     Entry* slot = array->data + array->size;
-    slot->position = entry->position;
-    slot->rotation = entry->rotation;
-    slot->flags = entry->flags;
-    slot->unk30 = entry->unk30;
+    slot->position = e->position;
+    slot->rotation = e->rotation;
+    slot->flags = e->flags;
+    slot->unk30 = e->unk30;
 
     ++array->size;
 }
@@ -24013,11 +24013,11 @@ struct Result {
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_rebuildBranchSAH(Owner* owner, uint32_t* found, uint32_t key, uint8_t flag, uint32_t arg1, uint32_t arg2);
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(Owner* owner);
 
-Result* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_rebuildSAH(Owner* owner, Result* result, uint32_t flags, uint32_t arg1, uint32_t arg2)
+Result* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_rebuildSAH(Owner* owner, Result* result, uint32_t flags, uint32_t numBins, uint32_t bottomUpThreshold)
 {
-    uint32_t found;
-    hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_rebuildBranchSAH(owner, &found, owner->unk20, (uint8_t)(flags & 1), arg1, arg2);
-    if (found)
+    uint32_t rebuildRes;
+    hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_rebuildBranchSAH(owner, &rebuildRes, owner->unk20, (uint8_t)(flags & 1), numBins, bottomUpThreshold);
+    if (rebuildRes)
     {
         result->value = 1;
         return result;
@@ -24071,11 +24071,11 @@ namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_reser
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x30);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x30);
         return res;
     }
     *res = 0;
@@ -24102,14 +24102,14 @@ extern "C" uint32_t* hkArrayUtil_reserve(uint32_t* result, void* allocator, hkAr
 
 // Make room for count items of 24 bytes, doubling the capacity when possible.
 // result is 0 when the array was already large enough.  src: reasoned name
-uint32_t* hkArrayBase_Reserve24(hkArrayLayout* array, uint32_t* result, int32_t count)
+uint32_t* hkArrayBase_Reserve24(hkArrayLayout* array, uint32_t* result, int32_t size)
 {
     int32_t capacity = array->capacityAndFlags & 0x3fffffff;
-    if (capacity < count) {
+    if (capacity < size) {
         int32_t grown = capacity * 2;
-        if (count < grown)
-            count = grown;
-        hkArrayUtil_reserve(result, hkContainerHeapAllocator_s_alloc, array, count, 0x18);
+        if (size < grown)
+            size = grown;
+        hkArrayUtil_reserve(result, hkContainerHeapAllocator_s_alloc, array, size, 0x18);
     } else {
         *result = 0;
     }
@@ -24187,10 +24187,10 @@ public:
 
 // Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::reserveExactly(int n)
+hkResult hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::reserveExactly(int size)
 {
-    if (getCapacity() < n) {
-        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(hkcdDynamicTree::CodecRawUint));
+    if (getCapacity() < size) {
+        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, size, sizeof(hkcdDynamicTree::CodecRawUint));
     }
     return HK_SUCCESS;
 }
@@ -24319,21 +24319,21 @@ namespace hkcdDynamicTree {
 
     // src: PC_PDB_2019 0x141696c00
     template <>
-    hkResult DynamicStorage<0, AnisotropicMetric, CodecRawUint>::reserveNodes(int numNodes)
+    hkResult DynamicStorage<0, AnisotropicMetric, CodecRawUint>::reserveNodes(int numAdditionalNodes)
     {
-        if (numNodes) {
-            const int firstNew = m_nodes.getSize() < 1 ? 1 : m_nodes.getSize();
-            if (!m_nodes.reserve(m_nodes.getSize() + numNodes + 1).isSuccess()) {
+        if (numAdditionalNodes) {
+            const int oldCapacity = m_nodes.getSize() < 1 ? 1 : m_nodes.getSize();
+            if (!m_nodes.reserve(m_nodes.getSize() + numAdditionalNodes + 1).isSuccess()) {
                 return hkResult(hkResult::HK_FAILURE);
             }
             const int oldSize = m_nodes.getSize();
             Node* newNodes = m_nodes.expandBy(m_nodes.getCapacity() - oldSize);
             hkString_memSet(newNodes, 0, (m_nodes.getSize() - oldSize) * sizeof(Node));
             const int last = m_nodes.getSize() - 1;
-            for (int i = firstNew; i <= last; ++i) {
+            for (int i = oldCapacity; i <= last; ++i) {
                 m_nodes[i].m_nextFree = i < last ? Index(i + 1) : m_firstFree;
             }
-            m_firstFree = firstNew;
+            m_firstFree = oldCapacity;
         }
         return hkResult(hkResult::HK_SUCCESS);
     }
@@ -24360,17 +24360,17 @@ struct hkArray
 void hkArray_unsigned_int_hkContainerHeapAllocator_swap(hkArray<unsigned int, hkContainerHeapAllocator>* self,
                    hkArray<unsigned int, hkContainerHeapAllocator>* a)
 {
-    unsigned int* data = self->m_data;
+    unsigned int* d = self->m_data;
     self->m_data = a->m_data;
-    a->m_data = data;
+    a->m_data = d;
 
-    int size = self->m_size;
+    int s = self->m_size;
     self->m_size = a->m_size;
-    a->m_size = size;
+    a->m_size = s;
 
-    int capacityAndFlags = self->m_capacityAndFlags;
+    int c = self->m_capacityAndFlags;
     self->m_capacityAndFlags = a->m_capacityAndFlags;
-    a->m_capacityAndFlags = capacityAndFlags;
+    a->m_capacityAndFlags = c;
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_swap
 
@@ -24383,22 +24383,22 @@ struct DataBlockSwap
     uint32_t field0c;
 };
 
-extern "C" void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* src)
+extern "C" void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* a)
 {
-    uint64_t src_f00 = src->field00;
-    uint64_t dest_f00 = dest->field00;
+    uint64_t src_f00 = a->field00;
+    uint64_t d = dest->field00;
     dest->field00 = src_f00;
-    src->field00 = dest_f00;
+    a->field00 = d;
 
-    uint32_t src_f08 = src->field08;
-    uint32_t dest_f08 = dest->field08;
+    uint32_t src_f08 = a->field08;
+    uint32_t s = dest->field08;
     dest->field08 = src_f08;
-    src->field08 = dest_f08;
+    a->field08 = s;
 
-    uint32_t src_f0c = src->field0c;
-    uint32_t dest_f0c = dest->field0c;
+    uint32_t src_f0c = a->field0c;
+    uint32_t c = dest->field0c;
     dest->field0c = src_f0c;
-    src->field0c = dest_f0c;
+    a->field0c = c;
 }
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap
 
@@ -24411,22 +24411,22 @@ struct DataBlockSwap
     uint32_t field0c;
 };
 
-extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* src)
+extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* a)
 {
-    uint64_t src_f00 = src->field00;
-    uint64_t dest_f00 = dest->field00;
+    uint64_t src_f00 = a->field00;
+    uint64_t d = dest->field00;
     dest->field00 = src_f00;
-    src->field00 = dest_f00;
+    a->field00 = d;
 
-    uint32_t src_f08 = src->field08;
-    uint32_t dest_f08 = dest->field08;
+    uint32_t src_f08 = a->field08;
+    uint32_t s = dest->field08;
     dest->field08 = src_f08;
-    src->field08 = dest_f08;
+    a->field08 = s;
 
-    uint32_t src_f0c = src->field0c;
-    uint32_t dest_f0c = dest->field0c;
+    uint32_t src_f0c = a->field0c;
+    uint32_t c = dest->field0c;
     dest->field0c = src_f0c;
-    src->field0c = dest_f0c;
+    a->field0c = c;
 }
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap
 

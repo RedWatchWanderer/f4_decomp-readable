@@ -198,27 +198,27 @@ struct NiPSysEmitterCtlrData
 
 bool NiObject_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtlrData* other);
 
-bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtlrData* other)
+bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtlrData* pkObject)
 {
-	if (!NiObject_IsEqual(self, other))
+	if (!NiObject_IsEqual(self, pkObject))
 		return false;
-	if (other->numBirthRateKeys != self->numBirthRateKeys)
+	if (pkObject->numBirthRateKeys != self->numBirthRateKeys)
 		return false;
-	if (other->birthRateKeyType != self->birthRateKeyType)
+	if (pkObject->birthRateKeyType != self->birthRateKeyType)
 		return false;
-	if (other->numVisibilityKeys != self->numVisibilityKeys)
+	if (pkObject->numVisibilityKeys != self->numVisibilityKeys)
 		return false;
-	if (other->birthRateKeySize != self->birthRateKeySize)
+	if (pkObject->birthRateKeySize != self->birthRateKeySize)
 		return false;
 	KeyEqualFunction equal = NiAnimationKey_ms_equals[self->birthRateKeyType];
 	for (unsigned int i = 0; i < self->numBirthRateKeys; ++i) {
 		unsigned int offset = self->birthRateKeySize * i;
-		if (!equal((NiAnimationKey*)(other->birthRateKeys + offset), (NiAnimationKey*)(self->birthRateKeys + offset)))
+		if (!equal((NiAnimationKey*)(pkObject->birthRateKeys + offset), (NiAnimationKey*)(self->birthRateKeys + offset)))
 			return false;
 	}
 	for (unsigned int i = 0; i < self->numVisibilityKeys; ++i) {
 		unsigned int offset = self->visibilityKeySize * i;
-		if (!equal((NiAnimationKey*)(other->visibilityKeys + offset), (NiAnimationKey*)(self->visibilityKeys + offset)))
+		if (!equal((NiAnimationKey*)(pkObject->visibilityKeys + offset), (NiAnimationKey*)(self->visibilityKeys + offset)))
 			return false;
 	}
 	return true;

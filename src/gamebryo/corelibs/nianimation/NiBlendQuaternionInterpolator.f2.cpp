@@ -42,15 +42,15 @@ bool NiBlendInterpolator_IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQ
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiBlendQuaternionInterpolator) and RTTI. Equal when the base class part is
 // equal and each of the class's own compared fields match.
-bool IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolator* other)
+bool IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolator* pkObject)
 {
-    if (!NiBlendInterpolator_IsEqual(object, other)) {
+    if (!NiBlendInterpolator_IsEqual(object, pkObject)) {
         return false;
     }
-    if (object->value48 != other->value48 ||
-        object->value4C != other->value4C ||
-        object->value50 != other->value50 ||
-        object->value54 != other->value54) {
+    if (object->value48 != pkObject->value48 ||
+        object->value4C != pkObject->value4C ||
+        object->value50 != pkObject->value50 ||
+        object->value54 != pkObject->value54) {
         return false;
     }
     return true;
@@ -130,23 +130,23 @@ struct NiBlendQuaternionInterpolator
 
 // Evaluates the rotation at the time; falls back to identity (and returns false) when the time is invalid or the
 // interpolator has no value.
-bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_StoreSingleValue(float time, NiObjectNET* target, NiQuaternion* value)
+bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_StoreSingleValue(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion* kValue)
 {
     if (m_uFlags & 1)
-        time = m_fSingleTime;
-    if (time == NiBlendInterpolator_INVALID_TIME)
+        fTime = m_fSingleTime;
+    if (fTime == NiBlendInterpolator_INVALID_TIME)
     {
-        *value = NiInterpolator_INVALID_QUATERNION;
-        cached = *value;
+        *kValue = NiInterpolator_INVALID_QUATERNION;
+        cached = *kValue;
         return false;
     }
-    if (!interpolator->Update(time, target, &cached))
+    if (!interpolator->Update(fTime, pkInterpTarget, &cached))
     {
-        *value = NiInterpolator_INVALID_QUATERNION;
-        cached = *value;
+        *kValue = NiInterpolator_INVALID_QUATERNION;
+        cached = *kValue;
         return false;
     }
-    *value = cached;
+    *kValue = cached;
     return true;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_StoreSingleValue
@@ -311,23 +311,23 @@ bool NiBlendQuaternionInterpolator::BlendValues(float fTime, NiObjectNET* pkInte
             if (!GetUpdateTimeForItem(fUpdateTime, uc))
                 continue;
 
-            NiQuaternion kQuat;
-            bool bSuccess = pkInterpolator->Update(fUpdateTime, pkInterpTarget, kQuat);
+            NiQuaternion kvalue2;
+            bool bSuccess = pkInterpolator->Update(fUpdateTime, pkInterpTarget, kvalue2);
             if (bSuccess)
             {
                 if (fTotalValueWeight > 0.0f)
                 {
-                    float fCos = NiQuaternion::Dot(m_kQuaternionValue, kQuat);
+                    float fCos = NiQuaternion::Dot(m_kQuaternionValue, kvalue2);
                     if (fCos < 0.0f)
-                        kQuat = -kQuat;
+                        kvalue2 = -kvalue2;
                 }
 
-                kQuat = kQuat * m_pkInterpArray[uc].m_fNormalizedWeight;
+                kvalue2 = kvalue2 * m_pkInterpArray[uc].m_fNormalizedWeight;
                 m_kQuaternionValue = m_kQuaternionValue * fTotalValueWeight;
-                float fW = m_kQuaternionValue.GetW() + kQuat.GetW();
-                float fX = m_kQuaternionValue.GetX() + kQuat.GetX();
-                float fY = m_kQuaternionValue.GetY() + kQuat.GetY();
-                float fZ = m_kQuaternionValue.GetZ() + kQuat.GetZ();
+                float fW = m_kQuaternionValue.GetW() + kvalue2.GetW();
+                float fX = m_kQuaternionValue.GetX() + kvalue2.GetX();
+                float fY = m_kQuaternionValue.GetY() + kvalue2.GetY();
+                float fZ = m_kQuaternionValue.GetZ() + kvalue2.GetZ();
                 m_kQuaternionValue.SetValues(fW, fX, fY, fZ);
                 m_kQuaternionValue.Normalize();
 

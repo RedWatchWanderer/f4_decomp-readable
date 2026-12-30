@@ -142,14 +142,14 @@ struct hkDisplayCone
     void setParameters(float first, float second, int value, const hkVector4f& firstVector, const hkVector4f& secondVector);
 };
 
-void hkDisplayCone::setParameters(float first, float second, int value,
-                   const hkVector4f& firstVector, const hkVector4f& secondVector)
+void hkDisplayCone::setParameters(float coneAngle, float coneHeight, int numSegments,
+                   const hkVector4f& coneAxis, const hkVector4f& startPos)
 {
-    m_coneAngle = first;
-    unknown070.components = secondVector.components;
-    unknown080.components = firstVector.components;
-    m_coneHeight = second;
-    m_numSegments = value;
+    m_coneAngle = coneAngle;
+    unknown070.components = startPos.components;
+    unknown080.components = coneAxis.components;
+    m_coneHeight = coneHeight;
+    m_numSegments = numSegments;
 }
 }   // namespace ns_hkDisplayCone_setParameters
 

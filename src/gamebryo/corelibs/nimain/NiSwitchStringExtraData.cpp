@@ -21,33 +21,33 @@ struct NiSwitchStringExtraData
     void NiExtraData_CopyMembers(NiSwitchStringExtraData* destination,void* cloning);
     void NiSwitchStringExtraData_CopyMembers(NiSwitchStringExtraData* destination,void* cloning);
 };
-void NiSwitchStringExtraData::NiSwitchStringExtraData_CopyMembers(NiSwitchStringExtraData* destination,void* cloning)
+void NiSwitchStringExtraData::NiSwitchStringExtraData_CopyMembers(NiSwitchStringExtraData* pDest,void* kCloning)
 {
     unsigned int i;
     size_t length;
-    NiExtraData_CopyMembers(destination,cloning);
+    NiExtraData_CopyMembers(pDest,kCloning);
     if(strings && m_uiSize>0)
     {
-        destination->m_uiSize=m_uiSize;
+        pDest->m_uiSize=m_uiSize;
         if(selected>-1 && selected<static_cast<int>(m_uiSize))
-            destination->selected=selected;
-        else destination->selected=-1;
-        destination->strings=static_cast<char**>(NiMalloc_uint64(m_uiSize*sizeof(char*)));
+            pDest->selected=selected;
+        else pDest->selected=-1;
+        pDest->strings=static_cast<char**>(NiMalloc_uint64(m_uiSize*sizeof(char*)));
         for(i=0;i<m_uiSize;++i)
         {
             if(strings[i])
             {
                 length=strlen(strings[i])+1;
-                destination->strings[i]=static_cast<char*>(NiMalloc_uint64(length));
-                strcpy_s(destination->strings[i],length,strings[i]);
+                pDest->strings[i]=static_cast<char*>(NiMalloc_uint64(length));
+                strcpy_s(pDest->strings[i],length,strings[i]);
             }
-            else destination->strings[i]=0;
+            else pDest->strings[i]=0;
         }
     }
     else
     {
-        destination->strings=0;
-        destination->m_uiSize=0;
+        pDest->strings=0;
+        pDest->m_uiSize=0;
     }
 }
 }   // namespace ns_NiSwitchStringExtraData_CopyMembers
@@ -178,7 +178,7 @@ void* field390;
 NiBinaryStream* m_pkIstr;void NiStream_LoadCString(void**);};
 extern void* NiMalloc_uint64(unsigned __int64);
 struct NiSwitchStringExtraData {void* field0;void* field8;void* field10;unsigned int count;void** objects;unsigned int value;void NiExtraData_LoadBinary(NiStream&);void NiSwitchStringExtraData_LoadBinary(NiStream&);};
-void NiSwitchStringExtraData::NiSwitchStringExtraData_LoadBinary(NiStream& stream){NiExtraData_LoadBinary(stream);Load(stream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i)stream.NiStream_LoadCString(&objects[i]);}else objects=0;Load(stream.m_pkIstr,&value,1);}
+void NiSwitchStringExtraData::NiSwitchStringExtraData_LoadBinary(NiStream& kStream){NiExtraData_LoadBinary(kStream);Load(kStream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i)kStream.NiStream_LoadCString(&objects[i]);}else objects=0;Load(kStream.m_pkIstr,&value,1);}
 }   // namespace ns_NiSwitchStringExtraData_LoadBinary
 
 // @f4 0x141bd5660
@@ -201,7 +201,7 @@ void NiSwitchStringExtraData_RegisterStreamables(void)
 
 // @f4 0x141bd5680
 namespace ns_NiSwitchStringExtraData_SaveBinary {
-struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual size_t Write(const void*,unsigned);size_t written;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLink(void*);void NiStream_SaveCString(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;Writer* writer;};struct NiSwitchStringExtraData{void* vtable;void* field08;void* field10;unsigned count,field1c;void** links;unsigned count28;void NiExtraData_SaveBinary(NiStream*);void NiSwitchStringExtraData_SaveBinary(NiStream*);};void NiSwitchStringExtraData::NiSwitchStringExtraData_SaveBinary(NiStream* stream){NiExtraData_SaveBinary(stream);Writer* writer=stream->writer;writer->written+=writer->Write(&count,4);for(unsigned i=0;i<count;++i)stream->NiStream_SaveCString(links[i]);writer=stream->writer;writer->written+=writer->Write(&count28,4);}
+struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual size_t Write(const void*,unsigned);size_t written;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLink(void*);void NiStream_SaveCString(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;Writer* writer;};struct NiSwitchStringExtraData{void* vtable;void* field08;void* field10;unsigned count,field1c;void** links;unsigned count28;void NiExtraData_SaveBinary(NiStream*);void NiSwitchStringExtraData_SaveBinary(NiStream*);};void NiSwitchStringExtraData::NiSwitchStringExtraData_SaveBinary(NiStream* kStream){NiExtraData_SaveBinary(kStream);Writer* writer=kStream->writer;writer->written+=writer->Write(&count,4);for(unsigned i=0;i<count;++i)kStream->NiStream_SaveCString(links[i]);writer=kStream->writer;writer->written+=writer->Write(&count28,4);}
 }   // namespace ns_NiSwitchStringExtraData_SaveBinary
 
 // @f4 0x141bd5720
@@ -342,10 +342,10 @@ public:
     char** stringArray;     // 0x20
 };
 
-NiSwitchStringExtraData::NiSwitchStringExtraData(uint32_t count, char** strings, uint32_t flag) throw()
+NiSwitchStringExtraData::NiSwitchStringExtraData(uint32_t uiSize, char** ppcValue, uint32_t iIndex) throw()
 {
     stringArray = 0;
-    SetValue(count, strings, flag);
+    SetValue(uiSize, ppcValue, iIndex);
 }
 }   // namespace ns_NiSwitchStringExtraData_ctor_uint
 

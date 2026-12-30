@@ -800,12 +800,12 @@ extern "C" ReceiverTable ReceiverMap_at_8;
 
 namespace RadioManager {
 // src: PC_PDB_2019 0x140cc1720
-void UnregisterRadioReceiver(TESObjectREFR& receiverRef) {
+void UnregisterRadioReceiver(TESObjectREFR& arReceiver) {
     AutoMemContext memoryContext(kRadioContext);
-    const ObjectRefHandle handle = receiverRef.GetHandle();
+    const ObjectRefHandle hrefToKill = arReceiver.GetHandle();
     RadioStateLock.LockForWrite();
     ReceiverData* receiver;
-    if (ReceiverMap_at_8.Remove(handle, receiver)) {
+    if (ReceiverMap_at_8.Remove(hrefToKill, receiver)) {
         StopHandlesForReceiver(receiver, true);
         StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache, receiver);
     }
@@ -904,17 +904,17 @@ extern "C" BSTEventSource<RadioManager::PipboyRadioTuningEvent> PipboyRadioTunin
 extern "C" const char str_empty[];
 
 // src: PC_PDB_2019 0x140cc1b90
-void RadioManager::EnablePlayerRadio(bool enable, bool playMenuSound)
+void RadioManager::EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound)
 {
     AutoMemContext memoryContext(kRadioContext);
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock);
-    if (pPipboyReceiver && pPipboyReceiver->active != enable) {
-        SetReceiverActive(pPlayer_2->GetHandle(), enable);
-        if (playMenuSound)
-            UIUtils::PlayMenuSound(enable ? "UIPipboyRadioOn" : "UIPipboyRadioOff");
+    if (pPipboyReceiver && pPipboyReceiver->active != abEnable) {
+        SetReceiverActive(pPlayer_2->GetHandle(), abEnable);
+        if (abPlayOnOffSound)
+            UIUtils::PlayMenuSound(abEnable ? "UIPipboyRadioOn" : "UIPipboyRadioOff");
 
         BSMusicEvent musicEvent(BGSAudio::QRadioMusicTypeOverride(), str_empty);
-        if (enable) {
+        if (abEnable) {
             musicEvent.action = BSMusicEvent::Add;
             musicEvent.Send();
             const PipboyRadioTuningEvent tuningEvent = { QCurrentPlayerFreq(), false };
@@ -2510,9 +2510,9 @@ void Update()
 {
     AutoMemContext memoryContext(kAudioContext);
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock);
-    const float elapsed = appTimer_fDelta;
+    const float fdelta = appTimer_fDelta;
     uiPathSearchesThisFrame = 0;
-    const ReceiverUpdate receiverUpdate = {elapsed};
+    const ReceiverUpdate receiverUpdate = {fdelta};
     const TransmitterUpdate transmitterUpdate;
 
     ReceiverTable::const_iterator entry = ReceiverMap_at_8.begin();
@@ -2578,11 +2578,11 @@ void UpdateInteriorReception(TESObjectCELL* cell) {
         return;
     }
 
-    BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> list;
-    cell->BuildTeleportDoorList(list);
+    BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> doorRefs;
+    cell->BuildTeleportDoorList(doorRefs);
     RadioStateLock.LockForWrite();
     ArenaWrapper wrapper;
-    wrapper.list = &list;
+    wrapper.list = &doorRefs;
     BSTScatterTableBase_ForEachImpl_lambda_2b1b7881(&TransmitterMap_at_8, &wrapper);
     RadioStateLock.UnlockWrite();
 }

@@ -12,10 +12,10 @@ namespace ns_finishLoadedObjecthknpMaskedShapeMaskWrapper {
 
 void hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpMaskedShapeMaskWrapper(void* apThis)
+void finishLoadedObjecthknpMaskedShapeMaskWrapper(void* p)
 {
-	if (apThis)
-		hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthknpMaskedShapeMaskWrapper
 
@@ -30,9 +30,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaskedShapeMaskWrapper(Object* apArg1)
+void cleanupLoadedObjecthknpMaskedShapeMaskWrapper(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaskedShapeMaskWrapper
 
@@ -87,9 +87,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaskedShape(Object* apArg1)
+void cleanupLoadedObjecthknpMaskedShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaskedShape
 
@@ -119,8 +119,8 @@ void* getVtablehknpMaskedShape()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hknpMaskedShape obj(flag);
-	return *(void**)(&obj);
+	hknpMaskedShape u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehknpMaskedShape
 

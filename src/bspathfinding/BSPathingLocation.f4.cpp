@@ -142,20 +142,20 @@ bool BSPathingLocation::GetIsValid() const
 {
     bool valid = false;
     if ((flags & kIgnoreCell) > 0u || (cell && cell->IsValid())) {
-        BSFastNavmeshTriLocation location;
-        if (GetFastNavMeshTriLocation(location) && location.handle.mesh &&
-            location.handle.mesh->triangles.size > location.handle.triangleIndex) {
-            const BSNavmeshTriangle& triangle = location.handle.mesh->triangles[location.handle.triangleIndex];
+        BSFastNavmeshTriLocation triLoc;
+        if (GetFastNavMeshTriLocation(triLoc) && triLoc.handle.mesh &&
+            triLoc.handle.mesh->triangles.size > triLoc.handle.triangleIndex) {
+            const BSNavmeshTriangle& triangle = triLoc.handle.mesh->triangles[triLoc.handle.triangleIndex];
             if (!triangle.IsDisabled()) {
                 const uint16_t first = triangle.vertices[0];
                 const uint16_t second = triangle.vertices[1];
                 const uint16_t third = triangle.vertices[2];
                 const float maxAbove = 180.0f;
                 const float maxBelow = 64.0f;
-                float height = FLT_MAX;
-                const BSNavmeshVertex* vertices = static_cast<const BSNavmeshVertex*>(location.handle.mesh->vertices.data);
+                float deltaHeight = FLT_MAX;
+                const BSNavmeshVertex* vertices = static_cast<const BSNavmeshVertex*>(triLoc.handle.mesh->vertices.data);
                 if (BSNavmeshMath::IsPointInsideTriangle(vertices[first].position, vertices[second].position,
-                        vertices[third].position, location.position, height, maxAbove, maxBelow))
+                        vertices[third].position, triLoc.position, deltaHeight, maxAbove, maxBelow))
                     valid = true;
             }
         }

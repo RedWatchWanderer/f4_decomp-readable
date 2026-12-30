@@ -120,14 +120,14 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject,
 namespace AnimationSystemUtils
 {
     // src: PC_PDB_2019 0x1407ff8f0
-    bool WillEventChangeState(const TESObjectREFR& ref, const BSFixedString& eventName)
+    bool WillEventChangeState(const TESObjectREFR& ref, const BSFixedString& arEventName)
     {
         bool changesState = false;
-        IAnimationGraphManagerHolder::ManagerPtr manager;
-        if (ref.GetAnimationGraphManager(manager)) {
-            WillEventChangeStateFunctor check(eventName, changesState);
-            VisithkbGraphFunctor<WillEventChangeStateFunctor> visitor = { check };
-            manager->VisitActiveGraph(visitor);
+        IAnimationGraphManagerHolder::ManagerPtr spmanager;
+        if (ref.GetAnimationGraphManager(spmanager)) {
+            WillEventChangeStateFunctor willEventChangeFunc(arEventName, changesState);
+            VisithkbGraphFunctor<WillEventChangeStateFunctor> myhkbVisitor = { willEventChangeFunc };
+            spmanager->VisitActiveGraph(myhkbVisitor);
         }
         return changesState;
     }
@@ -593,15 +593,15 @@ namespace AnimationSystemUtils {
     }
 
     // src: PDB 1.10.155
-    bool GetActiveContourFromHolder(const IAnimationGraphManagerHolder& holder,
-                                    BSTSmartPointer<AnimationSpeedContour>& contour)
+    bool GetActiveContourFromHolder(const IAnimationGraphManagerHolder& arHolder,
+                                    BSTSmartPointer<AnimationSpeedContour>& aspContour)
     {
-        SubgraphIdentifier subgraph;
-        SubgraphIdentifier_ctor_BSSubGraphDataTypes(&subgraph);
-        BSFixedString stateMachine;
-        if (GetContourInformation(holder, subgraph, stateMachine)) {
-            const AnimationSpeedInformation* info = AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph(subgraph);
-            return info && info->GetContourForStateMachine(stateMachine, contour);
+        SubgraphIdentifier identifier;
+        SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
+        BSFixedString contourName;
+        if (GetContourInformation(arHolder, identifier, contourName)) {
+            const AnimationSpeedInformation* info = AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph(identifier);
+            return info && info->GetContourForStateMachine(contourName, aspContour);
         }
         return false;
     }
@@ -951,13 +951,13 @@ public:
 uint8_t TESObjectREFR::AnimationSystemUtils_IsActiveGraphInTransition()
 {
     uint8_t result = 0;
-    Ref object;
-    if (source.Get(&object.ptr))
+    Ref spmanager;
+    if (source.Get(&spmanager.ptr))
     {
-        Functor functor;
+        Functor myhkbVisitor;
         uint8_t flag = result;
-        functor.flag = &flag;
-        BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(object.ptr, &functor);
+        myhkbVisitor.flag = &flag;
+        BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(spmanager.ptr, &myhkbVisitor);
         result = flag;
     }
     return result;
@@ -1411,17 +1411,17 @@ struct TargetVisitor
 };
 
 // Resolves the item's name and lookup data; on success fills the target and stops the visit.
-int TargetVisitor::AnimationSystemUtils_lambda_9f7e6d3f_operator_call(TargetItem* item)
+int TargetVisitor::AnimationSystemUtils_lambda_9f7e6d3f_operator_call(TargetItem* arRootData)
 {
-    BSFixedString name;
-    LookupResult result;
-    result.first = 0;
-    result.second = 0;
-    *found = AnimationEventLookupSingleton_GetClipGeneratorForEvent(&item->keyData, context, &name) && AnimationClipDataSingleton_GetClipInformation(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &item->lookupData, &name, &result);
+    BSFixedString clipGenerator;
+    LookupResult clipData;
+    clipData.first = 0;
+    clipData.second = 0;
+    *found = AnimationEventLookupSingleton_GetClipGeneratorForEvent(&arRootData->keyData, context, &clipGenerator) && AnimationClipDataSingleton_GetClipInformation(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &arRootData->lookupData, &clipGenerator, &clipData);
     if (*found)
     {
-        target->first = result.first;
-        target->second = result.second;
+        target->first = clipData.first;
+        target->second = clipData.second;
         target->unk14 = 1.0f;
         target->unk10 = 1.0f;
         target->unk18 = 0;
@@ -1499,14 +1499,14 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager::VisitActiveGraph(void* target)
+void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 {
     ContextScope context(0x73);
     Locker locker(&lock);
     uint32_t index = uiActiveGraph;
     if (index < spGraphA_iSize) {
         uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
-        AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor(target, &entries[index]);
+        AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor(arFunctorC, &entries[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor
@@ -1579,14 +1579,14 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(BSAnimationGraphManager* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(BSAnimationGraphManager* self, void* arFunctorC)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
     uint32_t index = self->uiActiveGraph;
     if (index < self->spGraphA_iSize) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
-        AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor(target, &entries[index]);
+        AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor(arFunctorC, &entries[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor
@@ -1660,14 +1660,14 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager::VisitActiveGraph(void* target)
+void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 {
     ContextScope context(0x73);
     Locker locker(&lock);
     uint32_t index = uiActiveGraph;
     if (index < spGraphA_iSize) {
         uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
-        AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeStateFunctor(target, &entries[index]);
+        AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeStateFunctor(arFunctorC, &entries[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_WillEventChangeStateFunctor
@@ -1740,14 +1740,14 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641(BSAnimationGraphManager* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641(BSAnimationGraphManager* self, void* arFunctorC)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
     uint32_t index = self->uiActiveGraph;
     if (index < self->spGraphA_iSize) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
-        AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(target, &entries[index]);
+        AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(arFunctorC, &entries[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641
@@ -1788,7 +1788,7 @@ public:
 
 // src: PC_PDB_2019 0x140806170
 template <>
-uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32 >>::Add(const BSFixedString& value)
+uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32 >>::Add(const BSFixedString& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
@@ -1796,7 +1796,7 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32 >>::Add(const BSF
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(value);
+        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(aValue);
     }
     return index;
 }

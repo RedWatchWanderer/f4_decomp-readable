@@ -10761,15 +10761,15 @@ struct BSMemStorage
 
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, rsize_t, const void*, rsize_t);
 
-int BSMemStorage_Write(BSMemStorage* apArg1, unsigned __int64 apArg2, const unsigned char* apArg3)
+int BSMemStorage_Write(BSMemStorage* apArg1, unsigned __int64 auiNumBytes, const unsigned char* aucBytes)
 {
     uintptr_t pos = (uintptr_t)apArg1->uiCurrentPos;
-    if (pos + apArg2 > (uintptr_t)apArg1->uiBufferSize)
+    if (pos + auiNumBytes > (uintptr_t)apArg1->uiBufferSize)
     {
         return 1;
     }
-    memcpy_s((uint8_t*)apArg1->m30 + pos, apArg2, apArg3, apArg2);
-    (*(uintptr_t*)&apArg1->uiCurrentPos) += apArg2;
+    memcpy_s((uint8_t*)apArg1->m30 + pos, auiNumBytes, aucBytes, auiNumBytes);
+    (*(uintptr_t*)&apArg1->uiCurrentPos) += auiNumBytes;
     return 0;
 }
 }   // namespace ns_BSMemStorage_Write
@@ -10894,9 +10894,9 @@ struct BSCounterStorage {
     uint64_t m_total;  // 0x28
 };
 
-int BSCounterStorage::Add(uint64_t amount)
+int BSCounterStorage::Add(uint64_t auiNumBytes)
 {
-    m_total += amount;
+    m_total += auiNumBytes;
     if (m_total >= m_max)
         m_max = m_total + 1;
     return 0;

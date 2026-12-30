@@ -107,12 +107,12 @@ struct BaseCamera {
 };
 
 // Advances the active camera state and blends its view from the previous position and direction.
-void BaseCamera::VATSCamera_BaseCamera_Update(float delta) {
+void BaseCamera::VATSCamera_BaseCamera_Update(float afTimeDelta) {
     if (!state)
         return;
 
     if (elapsed < duration) {
-        const float next = elapsed + delta;
+        const float next = elapsed + afTimeDelta;
         float end = duration;
         if (end >= next)
             end = next;
@@ -122,14 +122,14 @@ void BaseCamera::VATSCamera_BaseCamera_Update(float delta) {
         elapsed = 0;
     }
 
-    StateOutput view;
-    view.rotation.basis[0] = _mm_load_ps(&current.rotation.rows[0].x);
-    view.rotation.basis[1] = _mm_load_ps(&current.rotation.rows[1].x);
-    view.rotation.basis[2] = _mm_load_ps(&current.rotation.rows[2].x);
-    view.position.set(current.position);
-    view.fov = current.fov;
-    state->update(&view, delta);
-    VATSCamera_BaseState_Update(state, &view);
+    StateOutput updateStateData;
+    updateStateData.rotation.basis[0] = _mm_load_ps(&current.rotation.rows[0].x);
+    updateStateData.rotation.basis[1] = _mm_load_ps(&current.rotation.rows[1].x);
+    updateStateData.rotation.basis[2] = _mm_load_ps(&current.rotation.rows[2].x);
+    updateStateData.position.set(current.position);
+    updateStateData.fov = current.fov;
+    state->update(&updateStateData, afTimeDelta);
+    VATSCamera_BaseState_Update(state, &updateStateData);
     state->finish();
 
     if (transition && ((duration > 0 && !(duration > elapsed)) ||
@@ -140,33 +140,33 @@ void BaseCamera::VATSCamera_BaseCamera_Update(float delta) {
     if (duration > 0) {
         float t = elapsed / duration;
         float weight = (3.0f - 2.0f * t) * (t * t);
-        view.position.set(interpolate(from.position, view.position, weight));
+        updateStateData.position.set(interpolate(from.position, updateStateData.position, weight));
 
         const Row& oldForward = from.rotation.rows[1];
-        const Row& newForward = view.rotation.rows[1];
-        NiPoint3 target = {newForward.x, newForward.y, newForward.z};
-        NiPoint3 start = {oldForward.x, oldForward.y, oldForward.z};
-        float pitchDelta = -MovementUtils_ComputePitchOffsetBetweenVectors(&start, &target);
-        float yawDelta = MovementUtils_ComputeHeadingOffsetBetweenVectors(&start, &target);
-        float pitch = pitchDelta * weight - MovementUtils_ComputePitchFromVector(&start);
-        float yaw = MovementUtils_ComputeHeadingFromVector(&start) + yawDelta * weight;
-        NiMatrix3_FromEulerAnglesZXY(&view.rotation, yaw, pitch, 0);
-        view.fov = (view.fov - from.fov) * weight + from.fov;
+        const Row& newForward = updateStateData.rotation.rows[1];
+        NiPoint3 currentDirection = {newForward.x, newForward.y, newForward.z};
+        NiPoint3 prevDirection = {oldForward.x, oldForward.y, oldForward.z};
+        float pitchDelta = -MovementUtils_ComputePitchOffsetBetweenVectors(&prevDirection, &currentDirection);
+        float yawDelta = MovementUtils_ComputeHeadingOffsetBetweenVectors(&prevDirection, &currentDirection);
+        float pitch = pitchDelta * weight - MovementUtils_ComputePitchFromVector(&prevDirection);
+        float yaw = MovementUtils_ComputeHeadingFromVector(&prevDirection) + yawDelta * weight;
+        NiMatrix3_FromEulerAnglesZXY(&updateStateData.rotation, yaw, pitch, 0);
+        updateStateData.fov = (updateStateData.fov - from.fov) * weight + from.fov;
     }
 
     if (spRoot && applyToNode) {
-        spRoot->translation.set(view.position);
-        spRoot->rotation.setRows(view.rotation);
-        UpdateData update;
-        update.time = 0;
-        update.camera = 0;
-        update.context = 0;
-        update.flags = 0;
-        NiAVObject_Update(spRoot, &update);
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = view.fov;
-        BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, view.fov, 0, 0, true);
-        BSShaderManager_SetFOV(view.fov);
+        spRoot->translation.set(updateStateData.position);
+        spRoot->rotation.setRows(updateStateData.rotation);
+        UpdateData updateData;
+        updateData.time = 0;
+        updateData.camera = 0;
+        updateData.context = 0;
+        updateData.flags = 0;
+        NiAVObject_Update(spRoot, &updateData);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = updateStateData.fov;
+        BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, updateStateData.fov, 0, 0, true);
+        BSShaderManager_SetFOV(updateStateData.fov);
     }
 
-    current.set(view);
+    current.set(updateStateData);
 }

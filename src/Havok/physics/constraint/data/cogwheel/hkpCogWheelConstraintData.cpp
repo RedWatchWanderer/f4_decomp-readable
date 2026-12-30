@@ -221,9 +221,9 @@ struct hkpCogWheelConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpCogWheelConstraintData_getConstraintInfo(hkpCogWheelConstraintData* apArg1, void* apArg2)
+void hkpCogWheelConstraintData_getConstraintInfo(hkpCogWheelConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, infoOut);
 }
 }   // namespace ns_hkpCogWheelConstraintData_getConstraintInfo
 
@@ -239,10 +239,10 @@ struct RuntimeInfo
 };
 
 
-void hkpCogWheelConstraintData_getRuntimeInfo(const hkpCogWheelConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpCogWheelConstraintData_getRuntimeInfo(const hkpCogWheelConstraintData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 1;
-    apArg3->m_sizeOfExternalRuntime = 0x20;
+    infoOut->m_numSolverResults = 1;
+    infoOut->m_sizeOfExternalRuntime = 0x20;
 }
 }   // namespace ns_hkpCogWheelConstraintData_getRuntimeInfo
 

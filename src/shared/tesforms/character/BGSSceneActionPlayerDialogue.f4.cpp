@@ -102,11 +102,11 @@ public:
 void BGSSceneActionPlayerDialogue::SendHasSpeechChallenge(BGSScene* apParentScene)
 {
     BSPointerHandle<TESObjectREFR> hSpeaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
-    NiPointer<TESObjectREFR> spSpeaker;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hSpeaker, spSpeaker);
+    NiPointer<TESObjectREFR> spspeaker;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hSpeaker, spspeaker);
     for (unsigned char i = 0; i < SCENE_ACTION_PLAYER_RESPONSE_COUNT; ++i)
     {
-        TESTopicInfo* pInfo = GetCurrentTopicInfo(apParentScene, spSpeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
+        TESTopicInfo* pInfo = GetCurrentTopicInfo(apParentScene, spspeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
         if (pInfo && pInfo->GetChallengeLevel() != CHARISMA_CHALLENGE_NONE)
         {
             NiPointer<TESObjectREFR> spActor(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue());
@@ -322,17 +322,17 @@ public:
 void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
   if (!QFaceHeadTrackTarget(apParentScene))
     apParentScene->bFaceTarget = false;
-  BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(
+  BSPointerHandleSmartPointer<TESObjectREFR> spref(
       apParentScene->pParentQuest->GetAliasedRef(iActorID));
-  if (spspeaker) {
-    if (!spspeaker->AsActor() && bActionComplete) {
-      ExtraSayToTopicInfo *psayTo = ExtraDataList_GetSayToExtra(spspeaker->spExtraList);
+  if (spref) {
+    if (!spref->AsActor() && bActionComplete) {
+      ExtraSayToTopicInfo *psayTo = ExtraDataList_GetSayToExtra(spref->spExtraList);
       if (psayTo) {
         psayTo->bEndSceneAction = true;
-        Methods(spspeaker)->UpdateSayTo(spspeaker, false);
+        Methods(spref)->UpdateSayTo(spref, false);
       }
     } else {
-      Actor *pactor = spspeaker->AsActor();
+      Actor *pactor = spref->AsActor();
       if (pactor && pactor->pCurrentProcess) {
         DialogueItem *pitem = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
         if (pitem) {
@@ -347,9 +347,9 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
   AIProcess_SetSpeakingTopic(pPlayer_2->pCurrentProcess, 0);
   AIProcess_ClearScriptHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2);
   AIProcess_ClearDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, false);
-  BSPointerHandleSmartPointer<TESObjectREFR> spref(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
-  if (spref)
-    AIProcess_SetDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, spref);
+  BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
+  if (spspeaker)
+    AIProcess_SetDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, spspeaker);
   if (!QIsLooping())
     bActionComplete = true;
   bActive = false;

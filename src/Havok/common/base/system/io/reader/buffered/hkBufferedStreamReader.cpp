@@ -57,13 +57,13 @@ static inline void HkAddReference(void* p)
     }
 }
 
-hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apArg1, hkStreamReader* apArg2, int apArg3)
+hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apArg1, hkStreamReader* s, int bufSize)
 {
     apArg1->m8 = 0xffff0001;
-    apArg1->m_stream = apArg2;
+    apArg1->m_stream = s;
     apArg1->m0 = hkBufferedStreamReader_vftable;
-    apArg1->m18 = (apArg2->isSeekTellSupported(apArg2, apArg3));
-    hkBufferedStreamReader_Buffer_ctor(&apArg1->m20, apArg3);
+    apArg1->m18 = (s->isSeekTellSupported(s, bufSize));
+    hkBufferedStreamReader_Buffer_ctor(&apArg1->m20, bufSize);
     HkAddReference(apArg1->m_stream);
     return apArg1;
 }
@@ -131,15 +131,15 @@ struct hkBufferedStreamReader
 void hkString_memCpy(void*,const void*,uint32_t);
 int32_t refillBuffer(void* reader, uint8_t* buffer, int32_t capacity);
 
-int32_t hkBufferedStreamReader_read(hkBufferedStreamReader* stream, uint8_t* dest, int32_t count)
+int32_t hkBufferedStreamReader_read(hkBufferedStreamReader* stream, uint8_t* buf, int32_t nbytes)
 {
     int32_t available = stream->end - stream->position;
-    int32_t remaining = count;
+    int32_t remaining = nbytes;
     int32_t totalRead = 0;
 
-    if (count > available) {
+    if (nbytes > available) {
         do {
-            hkString_memCpy((void*)(dest + totalRead), (const void*)(stream->buffer + stream->position), available);
+            hkString_memCpy((void*)(buf + totalRead), (const void*)(stream->buffer + stream->position), available);
             remaining -= available;
             totalRead += available;
             stream->position = 0;
@@ -151,7 +151,7 @@ int32_t hkBufferedStreamReader_read(hkBufferedStreamReader* stream, uint8_t* des
         } while (remaining > available);
     }
 
-    hkString_memCpy((void*)(dest + totalRead), (const void*)(stream->buffer + stream->position), remaining);
+    hkString_memCpy((void*)(buf + totalRead), (const void*)(stream->buffer + stream->position), remaining);
     stream->position += remaining;
     return totalRead + remaining;
 }
@@ -496,24 +496,24 @@ struct Object2
 };
 
 
-int refillBuffer(hkStreamReader* apArg1, void* apArg2, int apArg3)
+int refillBuffer(hkStreamReader* apArg1, void* buf, int nbytes)
 {
     __int64 tmp;
-    Object2* result = (Object2*)(apArg1->isOk(&tmp, apArg3));
+    Object2* result = (Object2*)(apArg1->isOk(&tmp, nbytes));
     if (result->m0 == 0)
     {
         return 0;
     }
-    int value5 = apArg3;
+    int value5 = nbytes;
     int value6 = 0;
-    if (apArg3 != 0)
+    if (nbytes != 0)
     {
-        int cur = apArg3;
+        int cur = nbytes;
         int cur2 = 0;
         int result2;
         do
         {
-            result2 = apArg1->read((uint8_t*)apArg2 + (__int64)cur2, cur);
+            result2 = apArg1->read((uint8_t*)buf + (__int64)cur2, cur);
             if ((int)result2 <= 0)
             {
                 return cur2;
@@ -551,11 +551,11 @@ struct ThreadContext
     void* data;
 };
 
-void hkAlignedAllocate_char(uint32_t value, uint32_t index)
+void hkAlignedAllocate_char(uint32_t alignment, uint32_t numberOfObjects)
 {
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
-    hkMemoryRouter_alignedAlloc(context->data, index, value);
+    hkMemoryRouter_alignedAlloc(context->data, numberOfObjects, alignment);
 }
 }   // namespace ns_hkAlignedAllocate_char
 
@@ -581,14 +581,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkBufferedStreamReader_operator_delete(GameObject* object, uint64_t index)
+void hkBufferedStreamReader_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkBufferedStreamReader_operator_delete
 

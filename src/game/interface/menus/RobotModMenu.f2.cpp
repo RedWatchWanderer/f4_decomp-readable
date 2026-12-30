@@ -44,10 +44,10 @@ Singleton* BSTSingletonImplicit_ActorValue_QInstance();
 uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(TESForm* form);
 
 // Adds the owner's current value to form's running total unless form is one of the three excluded singletons.
-uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* form) {
+uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* arInfo) {
     float amount = (*context->owner)->source.GetValue();
-    if (form != BSTSingletonImplicit_ActorValue_QInstance()->first && form != BSTSingletonImplicit_ActorValue_QInstance()->second && form != BSTSingletonImplicit_ActorValue_QInstance()->third && amount != 0.0f) {
-        uint32_t id = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(form);
+    if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->first && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->second && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->third && amount != 0.0f) {
+        uint32_t id = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
         IdAmountArray* totals = context->totals;
         uint32_t index = 0xffffffff;
         uint32_t size = totals->size;
@@ -83,18 +83,18 @@ struct RobotModManager
     unsigned int count;
 };
 
-int RobotModMenu_lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 actorValue)
+int RobotModMenu_lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 arInfo)
 {
     __int64 owner = *ctx;
     __int64 obj = *(__int64*)owner;
     __int64 vt = *(__int64*)(obj + 0x58);
     float x = ((float (*)(__int64))(*(__int64*)(vt + 8)))(obj + 0x58);
 
-    if (actorValue != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x188)
-        && actorValue != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x308)
-        && actorValue != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x300)
+    if (arInfo != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x188)
+        && arInfo != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x308)
+        && arInfo != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x300)
         && x != 0.0f) {
-        unsigned int damageType = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(actorValue);
+        unsigned int damageType = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
         RobotModManager* manager = (RobotModManager*)ctx[1];
         unsigned int i = 0;
         unsigned int count = manager->count;

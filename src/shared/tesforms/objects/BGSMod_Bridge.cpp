@@ -16,9 +16,9 @@ struct Value
     float component1;
 };
 
-bool BGSMod_Property_CompareLT_float(const Value& left, const Value& right)
+bool BGSMod_Property_CompareLT_float(const Value& aValue, const Value& apTest)
 {
-    return !(left.component1 <= right.component1);
+    return !(aValue.component1 <= apTest.component1);
 }
 }   // namespace ns_BGSMod_Property_CompareLT_float
 
@@ -31,9 +31,9 @@ struct Record
 };
 
 // src: reasoned - reports whether the right float is not greater than the left, including unordered inputs.
-bool IsRightFloatNotGreater(const Record* left, const Record* right)
+bool IsRightFloatNotGreater(const Record* aValue, const Record* apTest)
 {
-    return !(right->value > left->value);
+    return !(apTest->value > aValue->value);
 }
 }   // namespace ns_BGSMod_Property_CompareLE_float
 
@@ -45,9 +45,9 @@ struct Value
     float component1;
 };
 
-bool BGSMod_Property_CompareGT_float(const Value& left, const Value& right)
+bool BGSMod_Property_CompareGT_float(const Value& aValue, const Value& apTest)
 {
-    return !(left.component1 >= right.component1);
+    return !(aValue.component1 >= apTest.component1);
 }
 }   // namespace ns_BGSMod_Property_CompareGT_float
 
@@ -60,9 +60,9 @@ struct Record
 };
 
 // src: reasoned - reports whether the left float is not greater than the right, including unordered inputs.
-bool IsLeftFloatNotGreater(const Record* left, const Record* right)
+bool IsLeftFloatNotGreater(const Record* aValue, const Record* apTest)
 {
-    return !(left->value > right->value);
+    return !(aValue->value > apTest->value);
 }
 }   // namespace ns_BGSMod_Property_CompareGE_float
 
@@ -102,9 +102,9 @@ struct Record
 };
 
 // src: reasoned - compares the signed values in descending order.
-bool IsRecordValueGreater(const Record* left, const Record* right)
+bool IsRecordValueGreater(const Record* aValue, const Record* apTest)
 {
-    return right->value < left->value;
+    return apTest->value < aValue->value;
 }
 }   // namespace ns_BGSMod_Property_CompareLT_int
 
@@ -117,9 +117,9 @@ struct Record
 };
 
 // src: reasoned - compares the signed record values in descending inclusive order.
-bool IsRecordValueGreaterOrEqual(const Record* left, const Record* right)
+bool IsRecordValueGreaterOrEqual(const Record* aValue, const Record* apTest)
 {
-    return right->value <= left->value;
+    return apTest->value <= aValue->value;
 }
 }   // namespace ns_BGSMod_Property_CompareLE_int
 
@@ -132,9 +132,9 @@ struct Record
 };
 
 // src: reasoned - compares the signed record values in ascending order.
-bool IsRecordValueLess(const Record* left, const Record* right)
+bool IsRecordValueLess(const Record* aValue, const Record* apTest)
 {
-    return right->value > left->value;
+    return apTest->value > aValue->value;
 }
 }   // namespace ns_BGSMod_Property_CompareGT_int
 

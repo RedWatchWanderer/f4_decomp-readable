@@ -222,8 +222,8 @@ void hkcdPlanarGeometry::appendGeometryPolygons(const hkcdPlanarGeometry& srcGeo
 		m_vertices.setAndDontIncrementRefCount(new VertexStorage());
 	}
 
-	hkInplaceArray<int, 128> planeIds;
-	hkInplaceArray<int, 128> vertexIds;
+	hkInplaceArray<int, 128> bounds;
+	hkInplaceArray<int, 128> vertIds;
 	const int dir = flipWinding ? 1 : -1;
 
 	for (int k = 0; k < numPolys; k++)
@@ -234,8 +234,8 @@ void hkcdPlanarGeometry::appendGeometryPolygons(const hkcdPlanarGeometry& srcGeo
 		const PlaneId supportId		= srcPoly.getSupportPlaneId();
 		const hkUint32 materialId	= srcPoly.getMaterialId();
 
-		planeIds.setSize(numBounds);
-		vertexIds.setSize(numBounds);
+		bounds.setSize(numBounds);
+		vertIds.setSize(numBounds);
 
 		const int lastBound = numBounds - 1;
 		int dstIdx = flipWinding ? 0 : lastBound;
@@ -247,12 +247,12 @@ void hkcdPlanarGeometry::appendGeometryPolygons(const hkcdPlanarGeometry& srcGeo
 				srcVtx = numBounds - 1;
 			}
 
-			planeIds[dstIdx] = srcPoly.getBoundaryPlaneId(i).valueUnchecked();
+			bounds[dstIdx] = srcPoly.getBoundaryPlaneId(i).valueUnchecked();
 
 			hkVector4d& v = m_vertices->expandOne();
 			v = (*srcGeom.m_vertices)[srcPoly.getVertexId(srcVtx).valueUnchecked()];
 			srcVtx -= dir;
-			vertexIds[j] = m_vertices->getSize() - 1;
+			vertIds[j] = m_vertices->getSize() - 1;
 
 			dstIdx += dir;
 		}
@@ -263,8 +263,8 @@ void hkcdPlanarGeometry::appendGeometryPolygons(const hkcdPlanarGeometry& srcGeo
 		dstPolygonIds[k] = dstPolyId;
 		for (int i = numBounds - 1; i >= 0; i--)
 		{
-			dstPoly.setBoundaryPlaneId(i, PlaneId(planeIds[i]));
-			dstPoly.setVertexId(i, VertexId(vertexIds[i]));
+			dstPoly.setBoundaryPlaneId(i, PlaneId(bounds[i]));
+			dstPoly.setVertexId(i, VertexId(vertIds[i]));
 		}
 	}
 }

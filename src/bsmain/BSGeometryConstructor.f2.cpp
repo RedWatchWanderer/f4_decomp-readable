@@ -86,11 +86,11 @@ public:
 // src: PC_PDB_2019 0x141ce2760
 void BSGeometryConstructor::AddWireCapsule(float afRadius, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor)
 {
-    NiMatrix3 rot;
-    BSUtilities::GetRotationZToVectorTranspose(arPoint2 - arPoint1, rot);
+    NiMatrix3 orientation;
+    BSUtilities::GetRotationZToVectorTranspose(arPoint2 - arPoint1, orientation);
 
-    BSCapsuleConstructor capsule(afRadius, arPoint1.GetDistance(arPoint2) + afRadius * 2.0f, 20);
-    AddWireShape(capsule, (arPoint1 + arPoint2) * 0.5f, arColor, rot);
+    BSCapsuleConstructor capsuleConstructor(afRadius, arPoint1.GetDistance(arPoint2) + afRadius * 2.0f, 20);
+    AddWireShape(capsuleConstructor, (arPoint1 + arPoint2) * 0.5f, arColor, orientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddWireCapsule
 

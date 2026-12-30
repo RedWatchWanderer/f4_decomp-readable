@@ -60,7 +60,7 @@ public:
 };
 
 // Constructs the grass object in place from its saved form ids.
-TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGION_GRASS_OBJECT_FILE_DATA* data)
+TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGION_GRASS_OBJECT_FILE_DATA* apObjectData)
 {
     this->TESRegionGrassObject::TESRegionGrassObject(); // installs the vtable
     Form* grassForm;
@@ -68,18 +68,18 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGI
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile())
     {
         SourceFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile();
-        uint32_t formID = data->iFormID;
+        uint32_t itemp = apObjectData->iFormID;
         void* fileInfo = TESForm_GetFile(file, -1);
-        TESForm_AddCompileIndex(&formID, fileInfo);
-        grassForm = TESForm_GetFormByNumericID(formID);
-        formID = data->iParentFormID;
-        TESForm_AddCompileIndex(&formID, fileInfo);
-        modelForm = TESForm_GetFormByNumericID(formID);
+        TESForm_AddCompileIndex(&itemp, fileInfo);
+        grassForm = TESForm_GetFormByNumericID(itemp);
+        itemp = apObjectData->iParentFormID;
+        TESForm_AddCompileIndex(&itemp, fileInfo);
+        modelForm = TESForm_GetFormByNumericID(itemp);
     }
     else
     {
-        grassForm = TESForm_GetFormByNumericID(data->iFormID);
-        modelForm = TESForm_GetFormByNumericID(data->iParentFormID);
+        grassForm = TESForm_GetFormByNumericID(apObjectData->iFormID);
+        modelForm = TESForm_GetFormByNumericID(apObjectData->iParentFormID);
     }
     grass = 0;
     if (grassForm && grassForm->formType == 0x27)
@@ -160,10 +160,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegionGrassObject_lambda_8042af94_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionGrassObject_lambda_8042af94_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -174,9 +174,9 @@ namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESRegionGrassObject_lambda_ce8513ff_operator_call(void*, void* entry)
+bool TESRegionGrassObject_lambda_ce8513ff_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call

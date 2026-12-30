@@ -75,12 +75,12 @@ public:
 
 // Dispatches DownloadImage synchronously via DownloadImageAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257ee90
-BNetResult BSModsManager::DownloadImage(const char* apUrl, uint8_t* apBuf, size_t aBufSize) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::DownloadImage(const char* apImageURL, uint8_t* apImageBuffer, size_t auiBufferSize) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = DownloadImageAsync(apUrl, apBuf, aBufSize, std::bind(&BSModsManager::DownloadImageSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = DownloadImageAsync(apImageURL, apImageBuffer, auiBufferSize, std::bind(&BSModsManager::DownloadImageSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

@@ -26,16 +26,16 @@ bool NiBSplineInterpolator_IsEqual(NiBSplineColorInterpolator* interpolator, NiB
 
 // src: modding community (NiObject::IsEqual, overridden by NiBSplineColorInterpolator) and RTTI. Equal when the
 // B-spline base is equal, the constant colour matches and both use the same control-point handle.
-bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolator* other)
+bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolator* pkObject)
 {
-    if (!NiBSplineInterpolator_IsEqual(interpolator, other)) {
+    if (!NiBSplineInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (interpolator->color.r != other->color.r || interpolator->color.g != other->color.g ||
-        interpolator->color.b != other->color.b || interpolator->color.a != other->color.a) {
+    if (interpolator->color.r != pkObject->color.r || interpolator->color.g != pkObject->color.g ||
+        interpolator->color.b != pkObject->color.b || interpolator->color.a != pkObject->color.a) {
         return false;
     }
-    if (other->colorHandle != interpolator->colorHandle) {
+    if (pkObject->colorHandle != interpolator->colorHandle) {
         return false;
     }
     return true;
@@ -60,20 +60,20 @@ struct Interpolator {
 
     bool NiBSplineColorInterpolator_Update_NiColorA(float time,void* object,Color* output);
 };
-bool Interpolator::NiBSplineColorInterpolator_Update_NiColorA(float time,void*,Color* output)
+bool Interpolator::NiBSplineColorInterpolator_Update_NiColorA(float fTime,void*,Color* kValue)
 {
-    if(lastTime==time){*output=cached;return true;}
+    if(lastTime==fTime){*kValue=cached;return true;}
     if(startIndex!=0xffff) {
-        Color values;
+        Color afValues;
         Color sampled;
-        spline->NiBSplineData_GetValueDegree3((time-startTime)/(endTime-startTime),&values,4,controlData,startIndex);
-        sampled.r=values.r;
-        sampled.g=values.g;
-        sampled.b=values.b;
-        sampled.a=values.a;
+        spline->NiBSplineData_GetValueDegree3((fTime-startTime)/(endTime-startTime),&afValues,4,controlData,startIndex);
+        sampled.r=afValues.r;
+        sampled.g=afValues.g;
+        sampled.b=afValues.b;
+        sampled.a=afValues.a;
         cached=sampled;
     }
-    *output=cached;
-    lastTime=time;
+    *kValue=cached;
+    lastTime=fTime;
     return true;
 }

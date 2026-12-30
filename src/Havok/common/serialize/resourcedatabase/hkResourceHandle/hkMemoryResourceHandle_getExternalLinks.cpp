@@ -36,33 +36,33 @@ public:
     void getDefaultValues(hkArray<DefaultValueAccessor>& out) const;
 };
 
-void hkResourceHandle::getDefaultValues(hkArray<DefaultValueAccessor>& out) const {
-    out.clear();
-    out.reserve(m_defaultValues.getSize());
+void hkResourceHandle::getDefaultValues(hkArray<DefaultValueAccessor>& linksOut) const {
+    linksOut.clear();
+    linksOut.reserve(m_defaultValues.getSize());
 
     for (int i = 0; i < m_defaultValues.getSize(); ++i) {
-        DefaultValueAccessor& acc = *out.expandByUnchecked(1);
+        DefaultValueAccessor& acc = *linksOut.expandByUnchecked(1);
         const char* memberName = m_defaultValues[i].m_memberName.cString();
         void* obj = m_variant.val();
         const hkClass* klass = m_variant.getClass();
 
         const char* dot = hkString_strChr(memberName, '.');
         while (dot) {
-            char nameBuf[512];
+            char buffer[512];
             int len = (int)(dot - memberName);
-            hkString_memCpy(nameBuf, memberName, len);
-            nameBuf[len] = 0;
+            hkString_memCpy(buffer, memberName, len);
+            buffer[len] = 0;
             memberName += len + 1;
 
-            const hkClassMember* m = klass->getMemberByName(nameBuf);
+            const hkClassMember* m = klass->getMemberByName(buffer);
             if (!m) {
                 goto not_found;
             }
             if (m->getType() != hkClassMember::TYPE_STRUCT) {
-                char errBuf[512];
-                hkErrStream err(errBuf, 512);
-                err << "Member is not of type struct : " << nameBuf;
-                hkError_messageWarning(0xf032edfe, errBuf, "ResourceDatabase\\hkResourceHandle.cpp", 0x80);
+                char assertBuf[512];
+                hkErrStream ostr(assertBuf, 512);
+                ostr << "Member is not of type struct : " << buffer;
+                hkError_messageWarning(0xf032edfe, assertBuf, "ResourceDatabase\\hkResourceHandle.cpp", 0x80);
                 goto not_found;
             }
             klass = m->getClass();
@@ -78,12 +78,12 @@ void hkResourceHandle::getDefaultValues(hkArray<DefaultValueAccessor>& out) cons
             continue;
         }
 not_found:
-        out.popBack();
+        linksOut.popBack();
         {
-            char errBuf[512];
-            hkErrStream err(errBuf, 512);
-            err << "Cannot find member : " << memberName;
-            hkError_messageWarning(0xf032edf1, errBuf, "ResourceDatabase\\hkResourceHandle.cpp", 0x92);
+            char assertBuf[512];
+            hkErrStream ostr(assertBuf, 512);
+            ostr << "Cannot find member : " << memberName;
+            hkError_messageWarning(0xf032edf1, assertBuf, "ResourceDatabase\\hkResourceHandle.cpp", 0x92);
         }
     }
 }

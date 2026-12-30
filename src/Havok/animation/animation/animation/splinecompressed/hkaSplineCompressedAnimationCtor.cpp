@@ -137,17 +137,17 @@ struct hkaSplineCompressedAnimation : hkaAnimation {
     hkaSplineCompressedAnimation(const void* anim);
 };
 
-hkaSplineCompressedAnimation::hkaSplineCompressedAnimation(const void* anim)
-    : hkaAnimation(anim)
+hkaSplineCompressedAnimation::hkaSplineCompressedAnimation(const void* raw)
+    : hkaAnimation(raw)
     , m_58((vftable = &hkaSplineCompressedAnimation_vftable, 0))
     , m_68()
     , m_78()
     , m_88()
     , m_98()
 {
-    TrackCompressionParams trackParams;
-    AnimationCompressionParams animParams;
-    hkaSplineCompressedAnimation_initialize(this, anim, &trackParams, &animParams);
+    TrackCompressionParams tcp;
+    AnimationCompressionParams acp;
+    hkaSplineCompressedAnimation_initialize(this, raw, &tcp, &acp);
 }
 }   // namespace ns_hkaSplineCompressedAnimation_ctor_hkaInterleavedUncompressedAnimation
 
@@ -201,16 +201,16 @@ extern "C" void hkaSplineCompressedAnimation_initialize(hkaSplineCompressedAnima
 
 struct hkaInterleavedUncompressedAnimation : public hkaAnimation {};
 
-hkaSplineCompressedAnimation* hkaSplineCompressedAnimation::ctor(const hkaInterleavedUncompressedAnimation& a, const TrackCompressionParams& b, const AnimationCompressionParams& c)
+hkaSplineCompressedAnimation* hkaSplineCompressedAnimation::ctor(const hkaInterleavedUncompressedAnimation& raw, const TrackCompressionParams& trackParams, const AnimationCompressionParams& animationParams)
 {
-    hkaAnimation_ctor(this, a);
+    hkaAnimation_ctor(this, raw);
     vptr = hkaSplineCompressedAnimation_vftable;
     a1.init();
     a2.init();
     a3.init();
     a4.init();
     a5.init();
-    hkaSplineCompressedAnimation_initialize(this, a, b, c);
+    hkaSplineCompressedAnimation_initialize(this, raw, trackParams, animationParams);
     return this;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_ctor_TrackCompressionParams
@@ -235,15 +235,15 @@ struct Object2
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserveMore(void*, Object*, int);
 
-Object2* hkaSplineCompressedAnimation_write8(unsigned char apArg1, Object* apArg2)
+Object2* hkaSplineCompressedAnimation_write8(unsigned char i, Object* data)
 {
-    if (apArg2->m8 == (apArg2->mc & 0x3fffffff))
+    if (data->m8 == (data->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg2, 1);
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, data, 1);
     }
-    Object2* sub = (Object2*)((uint8_t*)apArg2->m0 + (__int64)apArg2->m8);
-    sub->m0 = apArg1;
-    ++apArg2->m8;
+    Object2* sub = (Object2*)((uint8_t*)data->m0 + (__int64)data->m8);
+    sub->m0 = i;
+    ++data->m8;
     return sub;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_write8
@@ -257,11 +257,11 @@ struct Object {
 
 void hkaSplineCompressedAnimation_writeZeros(int count);
 
-void hkaSplineCompressedAnimation_write16(uint16_t value, Object* buffer)
+void hkaSplineCompressedAnimation_write16(uint16_t i, Object* buffer)
 {
     hkaSplineCompressedAnimation_writeZeros(2);
     int index = buffer->size - 2;
-    *(uint16_t*)((char*)buffer->data + index) = value;
+    *(uint16_t*)((char*)buffer->data + index) = i;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_write16
 
@@ -297,11 +297,11 @@ class hkaSplineCompressedAnimation
 };
 
 // src: PC_PDB_2019 0x141ec7f10
-void hkaSplineCompressedAnimation::writeZeros( int n, hkArray< hkUint8 >& dataInOut )
+void hkaSplineCompressedAnimation::writeZeros( int n, hkArray< hkUint8 >& data )
 {
 	for ( int i = 0; i < n; i++ )
 	{
-		dataInOut.pushBack( 0 );
+		data.pushBack( 0 );
 	}
 }
 }   // namespace ns_hkaSplineCompressedAnimation_writeZeros
@@ -317,11 +317,11 @@ class hkaSplineCompressedAnimation
 };
 
 // src: PC_PDB_2019 0x141ec7f70
-void hkaSplineCompressedAnimation::writeAlign( int align, hkArray< hkUint8 >& dataInOut )
+void hkaSplineCompressedAnimation::writeAlign( int align, hkArray< hkUint8 >& data )
 {
-	while ( dataInOut.getSize() & ( align - 1 ) )
+	while ( data.getSize() & ( align - 1 ) )
 	{
-		dataInOut.pushBack( 0 );
+		data.pushBack( 0 );
 	}
 }
 }   // namespace ns_hkaSplineCompressedAnimation_writeAlign
@@ -354,11 +354,11 @@ class hkaSplineCompressedAnimation
 extern "C" const int s_writeAlignQuaternion_mask[];
 
 // src: PC_PDB_2019 0x141ec7fe0
-void hkaSplineCompressedAnimation::writeAlignQuaternion( TrackCompressionParams::RotationQuantization type, hkArray< hkUint8 >& dataInOut )
+void hkaSplineCompressedAnimation::writeAlignQuaternion( TrackCompressionParams::RotationQuantization type, hkArray< hkUint8 >& data )
 {
-	while ( dataInOut.getSize() & s_writeAlignQuaternion_mask[type] )
+	while ( data.getSize() & s_writeAlignQuaternion_mask[type] )
 	{
-		dataInOut.pushBack( 0 );
+		data.pushBack( 0 );
 	}
 }
 }   // namespace ns_hkaSplineCompressedAnimation_writeAlignQuaternion
@@ -383,10 +383,10 @@ public:
     void writeKnots(int a, int b, const hkArray<float>& knots);
 };
 
-void hkaSplineCompressedAnimation::writeKnots(int a, int b, const hkArray<float>& knots) {
-    int n = a + b + 1;
+void hkaSplineCompressedAnimation::writeKnots(int a, int p, const hkArray<float>& U) {
+    int n = a + p + 1;
     write16((hkUint16)a, m_data);
-    write8((hkUint8)b, m_data);
+    write8((hkUint8)p, m_data);
     hkSimdFloat32 dur;
     dur.load<1>(&m_duration);
     hkSimdFloat32 invDur;
@@ -397,7 +397,7 @@ void hkaSplineCompressedAnimation::writeKnots(int a, int b, const hkArray<float>
     scale.setMul(numFrames, invDur);
     for (int i = 0; i <= n; ++i) {
         hkSimdFloat32 k;
-        k.load<1>(&knots[i]);
+        k.load<1>(&U[i]);
         k.mul(scale);
         k.add(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
         int idx = _mm_cvtsi128_si32(_mm_cvttps_epi32(k.m_real));
@@ -476,11 +476,11 @@ void hkaSplineCompressedAnimation::writeRotation(
       break;
     }
     for (int i = 0; i <= n; ++i) {
-      hkQuaternionf normalized;
-      normalized.m_vec = P[i];
-      normalized.normalize();
+      hkQuaternionf q;
+      q.m_vec = P[i];
+      q.normalize();
       hkaSplineCompressedAnimation_writeZeros(size, &m_data);
-      hkaSplineCompressedAnimation_packQuaternion(type, &normalized,
+      hkaSplineCompressedAnimation_packQuaternion(type, &q,
                     m_data.begin() + (m_data.getSize() - size));
     }
   } else if (mask & 0xf) {
@@ -509,11 +509,11 @@ void hkaSplineCompressedAnimation::writeRotation(
       size = 0;
       break;
     }
-    hkQuaternionf normalized;
-    normalized.m_vec = mean;
-    normalized.normalize();
+    hkQuaternionf q;
+    q.m_vec = mean;
+    q.normalize();
     hkaSplineCompressedAnimation_writeZeros(size, &m_data);
-    hkaSplineCompressedAnimation_packQuaternion(type, &normalized,
+    hkaSplineCompressedAnimation_packQuaternion(type, &q,
                   m_data.begin() + (m_data.getSize() - size));
   }
 }
@@ -1012,13 +1012,13 @@ struct Object2
 
 void hkaSplineCompressedAnimation_reverseEndian(int, void*);
 
-int hkaSplineCompressedAnimation_handleEndianKnots(unsigned char apArg1, Object* apArg2)
+int hkaSplineCompressedAnimation_handleEndianKnots(unsigned char mask, Object* dataInOut)
 {
-    if ((apArg1 & 0xf0) != 0)
+    if ((mask & 0xf0) != 0)
     {
-        hkaSplineCompressedAnimation_reverseEndian(2, apArg2);
-        int value = ((Object2*)((uint8_t*)apArg2->m0 - 0x2))->m0;
-        apArg2->m0 = (Object2*)((uint8_t*)(&((Object2*)((uint8_t*)apArg2->m0 - 0x2))->m3) + ((__int64)(((((Object2*)((uint8_t*)apArg2->m0 - 0x2))->m2) + 2) + (((Object2*)((uint8_t*)apArg2->m0 - 0x2))->m0))));
+        hkaSplineCompressedAnimation_reverseEndian(2, dataInOut);
+        int value = ((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m0;
+        dataInOut->m0 = (Object2*)((uint8_t*)(&((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m3) + ((__int64)(((((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m2) + 2) + (((Object2*)((uint8_t*)dataInOut->m0 - 0x2))->m0))));
         return value;
     }
     return -1;
@@ -1097,19 +1097,19 @@ static inline void KeepCase(int) {}
 
 void hkaSplineCompressedAnimation_handleEndianQuaternion(RotationQuantization quantization, uint8_t* data);
 
-void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flags, int count, RotationQuantization quantization, uint8_t*& data)
+void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t mask, int n, RotationQuantization type, uint8_t*& dataInOut)
 {
-    if (flags == 0)
+    if (mask == 0)
         return;
 
-    switch (quantization) {
+    switch (type) {
     case RQ_QUATERNION8:
     case RQ_SINGLE_FLOAT:
-        (&data)[0] = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(data) + 1) & ~static_cast<uintptr_t>(1));
+        (&dataInOut)[0] = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(dataInOut) + 1) & ~static_cast<uintptr_t>(1));
         break;
     case RQ_POLAR_BITS8:
     case RQ_QUATERNION16:
-        (&data)[0] = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(data) + 3) & ~static_cast<uintptr_t>(3));
+        (&dataInOut)[0] = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(dataInOut) + 3) & ~static_cast<uintptr_t>(3));
         break;
     case RQ_POLAR_BITS16:
         KeepCase(1);
@@ -1122,12 +1122,12 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag
         break;
     }
 
-    if ((flags & 0xf0) != 0) {
-        if (count >= 0) {
-            for (int index = 0; index <= count; ++index) {
-                hkaSplineCompressedAnimation_handleEndianQuaternion(quantization, data);
+    if ((mask & 0xf0) != 0) {
+        if (n >= 0) {
+            for (int index = 0; index <= n; ++index) {
+                hkaSplineCompressedAnimation_handleEndianQuaternion(type, dataInOut);
                 int advance;
-                switch (quantization) {
+                switch (type) {
                 case RQ_POLAR_BITS8: advance = 4; break;
                 case RQ_POLAR_BITS16: advance = 5; break;
                 case RQ_SINGLE_FLOAT: advance = 6; break;
@@ -1136,13 +1136,13 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag
                 case RQ_QUATERNION16: advance = 16; break;
                 default: advance = 0; break;
                 }
-                data += advance;
+                dataInOut += advance;
             }
         }
     } else {
-        hkaSplineCompressedAnimation_handleEndianQuaternion(quantization, data);
+        hkaSplineCompressedAnimation_handleEndianQuaternion(type, dataInOut);
         int advance;
-        switch (quantization) {
+        switch (type) {
         case RQ_POLAR_BITS8: advance = 4; break;
         case RQ_POLAR_BITS16: advance = 5; break;
         case RQ_SINGLE_FLOAT: advance = 6; break;
@@ -1151,7 +1151,7 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag
         case RQ_QUATERNION16: advance = 16; break;
         default: advance = 0; break;
         }
-        data += advance;
+        dataInOut += advance;
     }
 }
 }   // namespace ns_hkaSplineCompressedAnimation_handleEndianRotationControlPoints
@@ -1195,18 +1195,18 @@ struct ItemArray {
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_float_hkContainerHeapAllocator_ctor(ItemArray* array, int count)
+ItemArray* hkArray_float_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
 {
     array->data = 0;
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), count)
+    int size = n;
+    uint32_t* block = n != 0
+        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray::kNotOwned);
+    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_hkaSplineCompressedAnimationCtor
@@ -1409,14 +1409,14 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, int itemSize);
 
-void hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack(EntryArray* array, void* lock, const TrackCompressionParams* entry)
+void hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack(EntryArray* array, void* alloc, const TrackCompressionParams* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x1c);
+        hkArrayUtil_reserveMore(alloc, array, 0x1c);
 
     TrackCompressionParams* slot = &array->data[array->size];
     if (slot != 0)
-        *slot = *entry;
+        *slot = *t;
 
     ++array->size;
 }
@@ -1496,14 +1496,14 @@ struct LocalEntryArray
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,int);
 
-void hkArray_pushBack_hkaSplineCompressedAnimation(LocalEntryArray* array, const TrackCompressionParams* entry)
+void hkArray_pushBack_hkaSplineCompressedAnimation(LocalEntryArray* array, const TrackCompressionParams* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x1c);
 
     TrackCompressionParams* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *e;
 
     array->size++;
 }

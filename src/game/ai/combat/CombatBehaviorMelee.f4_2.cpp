@@ -192,7 +192,7 @@ struct RawPointer_141169130
 
 void BSTArray_ConstructItems_CombatAttackData(ItemArray_141169130* self, uint32_t index, uint32_t count, RawPointer_141169130* item);
 
-uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, SmartPointer_141169130 item)
+uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, SmartPointer_141169130 aP0)
 {
     uint32_t capacity = self->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
@@ -200,7 +200,7 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
     if (index != 0xffffffff)
     {
         RawPointer_141169130 copy;
-        BGSAttackData* p = item.pointer;
+        BGSAttackData* p = aP0.pointer;
         if (p)
             _InterlockedIncrement(&p->refCount);
         copy.pointer = p;

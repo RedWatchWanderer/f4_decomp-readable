@@ -24,22 +24,22 @@ struct CellVisibilityData {
     void* pUmbraTome;
 };
 
-extern "C" bool BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome(CellVisibilityData* self, const NiPoint3& point)
+extern "C" bool BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome(CellVisibilityData* self, const NiPoint3& arPoint)
 {
     void* p = self->pUmbraTome;
     if (p != nullptr) {
-        float minv[4];
-        float maxv[4];
-        Umbra_Tome_getBounds(p, minv, maxv);
-        float x = point.x;
-        if (x > minv[0]) {
-            float y = point.y;
-            if (y > minv[1]) {
-                float z = point.z;
-                if (z > minv[2]) {
-                    if (x < maxv[0]) {
-                        if (y < maxv[1]) {
-                            if (z < maxv[2]) {
+        float min[4];
+        float max[4];
+        Umbra_Tome_getBounds(p, min, max);
+        float x = arPoint.x;
+        if (x > min[0]) {
+            float y = arPoint.y;
+            if (y > min[1]) {
+                float z = arPoint.z;
+                if (z > min[2]) {
+                    if (x < max[0]) {
+                        if (y < max[1]) {
+                            if (z < max[2]) {
                                 return true;
                             }
                         }

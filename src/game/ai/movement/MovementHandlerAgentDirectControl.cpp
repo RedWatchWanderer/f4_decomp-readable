@@ -400,12 +400,12 @@ struct MovementHandlerAgentDirectControl
     void SetMovementDirection(const NiPoint3& source);
 };
 
-void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3& source)
+void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3& arDirectionEuler)
 {
     ScopedLock lock((void*)&Lock);
 
-    State = source;
-    TargetMovementDirectionEuler = source;
+    State = arDirectionEuler;
+    TargetMovementDirectionEuler = arDirectionEuler;
     State_fMovementDirectionEulerTimeLeft = 0;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementDirection
@@ -429,12 +429,12 @@ private:
 };
 
 // src: reasoned update of two scalar values protected by a write lock.
-void SetLockedScalarPair(void *object, float value) {
+void SetLockedScalarPair(void *object, float afSpeedMult) {
   uint8_t *data = static_cast<uint8_t *>(object);
   ScopedWriteLock guard(reinterpret_cast<BSReadWriteLock *>(data + 0x50));
   *reinterpret_cast<uint32_t *>(data + 0x40) = 0;
-  *reinterpret_cast<float *>(data + 0x2C) = value;
-  *reinterpret_cast<float *>(data + 0x64) = value;
+  *reinterpret_cast<float *>(data + 0x2C) = afSpeedMult;
+  *reinterpret_cast<float *>(data + 0x64) = afSpeedMult;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementSpeed
 
@@ -487,10 +487,10 @@ struct MovementHandlerAgentDirectControl {
 };
 
 // MovementHandlerAgentDirectControl_SetRotationSpeed
-void MovementHandlerAgentDirectControl::SetRotationSpeed(const NiPoint3& src) {
+void MovementHandlerAgentDirectControl::SetRotationSpeed(const NiPoint3& arRotationSpeedMult) {
     WriteGuard guard(&Lock);
-    State_MovementRotationSpeedMult_x = src.x; State_MovementRotationSpeedMult_y = src.y; State_MovementRotationSpeedMult_z = src.z;
-    TargetMovementRotationSpeedMult_x = src.x; TargetMovementRotationSpeedMult_y = src.y; TargetMovementRotationSpeedMult_z = src.z;
+    State_MovementRotationSpeedMult_x = arRotationSpeedMult.x; State_MovementRotationSpeedMult_y = arRotationSpeedMult.y; State_MovementRotationSpeedMult_z = arRotationSpeedMult.z;
+    TargetMovementRotationSpeedMult_x = arRotationSpeedMult.x; TargetMovementRotationSpeedMult_y = arRotationSpeedMult.y; TargetMovementRotationSpeedMult_z = arRotationSpeedMult.z;
     int& s = State_fMovementRotationSpeedMultTimeLeft;
     s = 0;
 }
@@ -743,14 +743,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectControl_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectControl_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentDirectControl;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentDirectControl;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectControl_ctor
@@ -1097,9 +1097,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>* creator, MovementAgent* object)
+void Destroy(BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>* creator, MovementAgent* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl
 

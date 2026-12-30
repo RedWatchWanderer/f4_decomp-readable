@@ -124,11 +124,11 @@ struct ThreadData
     Allocator* allocator;
 };
 
-void hkDeallocateChunk_hknpBodyId(int* address, int count, int alignment)
+void hkDeallocateChunk_hknpBodyId(int* ptr, int numberOfObjects, int cl)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = data->allocator;
-    allocator->unknown010(address, count * 4);
+    allocator->unknown010(ptr, numberOfObjects * 4);
 }
 }   // namespace ns_hkDeallocateChunk_hknpBodyId
 
@@ -448,7 +448,7 @@ extern unsigned char imp_TlsGetValue[];
 extern unsigned char hkMemoryRouter_s_memoryRouter[];
 void hkString_memCpy(__int64, __int64, int);
 
-void hkQueue_hknpBodyId_setCapacity(__int64 obj, int value)
+void hkQueue_hknpBodyId_setCapacity(__int64 obj, int n)
 {
     unsigned int value3;
     unsigned int value4;
@@ -467,10 +467,10 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int value)
     unsigned int value17;
     __int64 value18;
     unsigned int value2 = *(int*)(obj + 8);
-    if ((int)value2 < (int)(unsigned int)value) {
+    if ((int)value2 < (int)(unsigned int)n) {
         value3 = *(int*)hkMemoryRouter_s_memoryRouter;
         value4 = value2 + value2;
-        value5 = (int)value4 >= (int)(unsigned int)value ? value4 : value;
+        value5 = (int)value4 >= (int)(unsigned int)n ? value4 : n;
         value6 = ((VObject*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value3) + 0x58))->Unk_01((int)(value5 << 2));
         if (value6 != 0) {
             value7 = *(__int64*)obj;

@@ -44,12 +44,12 @@ typedef bool (*ReceiveFn)(void* receiver, void* message);
 // Hands a message to the receiver on the owning thread, or processes it here
 // when the queue is off or the caller already is the owning thread.
 // src: reasoned name
-void SendMessage(void* holder, uint32_t* payload)
+void SendMessage(void* holder, uint32_t* ahRef)
 {
-    EngineMessage message;
-    memset(&message, 0, sizeof(message));
-    message.type = 0x88;
-    message.value = *payload;
+    EngineMessage task;
+    memset(&task, 0, sizeof(task));
+    task.type = 0x88;
+    task.value = *ahRef;
 
     if (TaskQueueInterface_bActive != 0) {
         uint32_t owner = TaskQueueInterface_ThreadID;
@@ -57,7 +57,7 @@ void SendMessage(void* holder, uint32_t* payload)
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
             void* receiver = ((MessageTarget*)holder)->receiver;
-            bool handled = ((ReceiveFn)(*(void***)receiver)[1])(receiver, &message);
+            bool handled = ((ReceiveFn)(*(void***)receiver)[1])(receiver, &task);
 
             uint32_t count = ActiveQueueLock.lockCount;
             uint32_t remaining = count - 1;
@@ -75,5 +75,5 @@ void SendMessage(void* holder, uint32_t* payload)
         }
     }
 
-    TaskQueueInterface_TaskUnpackFunc(&message);
+    TaskQueueInterface_TaskUnpackFunc(&task);
 }

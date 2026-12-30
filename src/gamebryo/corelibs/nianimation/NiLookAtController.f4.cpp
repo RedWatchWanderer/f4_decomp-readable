@@ -112,11 +112,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c3d1d0
-NiObject* NiLookAtController::CreateClone(NiCloningProcess& arCloning)
+NiObject* NiLookAtController::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x74);
     NiLookAtController* pkClone = new NiLookAtController;
-    CopyMembers(pkClone, arCloning);
+    CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 }   // namespace ns_NiLookAtController_CreateClone

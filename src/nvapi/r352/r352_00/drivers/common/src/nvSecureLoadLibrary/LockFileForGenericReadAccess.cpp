@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* lpFi
     unsigned long dwFlagsAndAttributes, void* hTemplateFile);
 
 // src: reasoned name unknown; kept as the placeholder (opens an existing file for shared reading)
-void* LockFileForGenericReadAccess(const wchar_t* pszFileName)
+void* LockFileForGenericReadAccess(const wchar_t* szFilePath)
 {
-    return CreateFileW(pszFileName, 0x80000000, 1, 0, 3, 0, 0);
+    return CreateFileW(szFilePath, 0x80000000, 1, 0, 3, 0, 0);
 }

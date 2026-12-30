@@ -24,11 +24,11 @@ struct BGSInstancedQuestObjective_ctor_Entry
     int32_t             level; // 0x0c
 };
 
-BGSInstancedQuestObjective_ctor_Entry* BGSInstancedQuestObjective_ctor_Entry::BGSInstancedQuestObjective_ctor(BGSInstancedQuestObjective_ctor_Form* f, uint32_t c)
+BGSInstancedQuestObjective_ctor_Entry* BGSInstancedQuestObjective_ctor_Entry::BGSInstancedQuestObjective_ctor(BGSInstancedQuestObjective_ctor_Form* apObj, uint32_t auiInstanceID)
 {
-    form = f;
-    count = c;
-    level = f->level;
+    form = apObj;
+    count = auiInstanceID;
+    level = apObj->level;
     return this;
 }
 
@@ -39,10 +39,10 @@ struct Value
     uint32_t component2;
 };
 
-bool BGSInstancedQuestObjective_operator_eq(const Value& left, const Value& right)
+bool BGSInstancedQuestObjective_operator_eq(const Value& left, const Value& arOtherObj)
 {
-    return (left.component1 == right.component1)
-        && (left.component2 == right.component2);
+    return (left.component1 == arOtherObj.component1)
+        && (left.component2 == arOtherObj.component2);
 }
 
 // @f4 0x1405684a0
@@ -56,9 +56,9 @@ struct BGSInstancedQuestObjective_operator_ne_Pair
     uint32_t b;
 };
 
-bool BGSInstancedQuestObjective_operator_ne_Pair::BGSInstancedQuestObjective_operator_ne(const BGSInstancedQuestObjective_operator_ne_Pair& other) const
+bool BGSInstancedQuestObjective_operator_ne_Pair::BGSInstancedQuestObjective_operator_ne(const BGSInstancedQuestObjective_operator_ne_Pair& arOtherObj) const
 {
-    return !(*this == other);
+    return !(*this == arOtherObj);
 }
 
 // @f4 0x1405684d0
@@ -208,16 +208,16 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
-    uint32_t outputValue2;
-    outputValue2 = 0;
+    uint32_t iindex;
+    iindex = 0;
     outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value441 = outputValue1;
     const uint64_t callResult481 = TESForm_GetFormByNumericID(value441);
     const uint64_t callResult761 = RTDynamicCast(callResult481, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESQuest_RTTI_Type_Descriptor), 0);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue2), 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&iindex), 4, 4);
     if (!(callResult761 == 0)) {
-        const uint32_t value1111 = outputValue2;
+        const uint32_t value1111 = iindex;
         const uint64_t callResult1181 = TESQuest_GetObjective(callResult761, value1111);
         *reinterpret_cast<uint64_t*>(self) = callResult1181;
     }
@@ -245,10 +245,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closable21e* target)
+int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -266,10 +266,10 @@ struct BGSBaseAlias {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(BGSBaseAlias* self)
+int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

@@ -45,19 +45,19 @@ public:
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre(ValueBuffer* buffer)
+void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre(ValueBuffer* p)
 {
-    uint32_t* slot = &buffer->unk08;
+    uint32_t* slot = &p->unk08;
     *slot = 0;
-    int32_t count = buffer->count;
+    int32_t count = p->count;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 64;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(p->data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    p->data = 0;
+    p->count = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre
 
@@ -70,7 +70,7 @@ void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpSha
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant {
 extern void* hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(void* object, unsigned int flags);
 // src: PC_PDB_2019 0x141994900
-void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance(void* object) { hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(object, 0); }
+void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance(void* p) { hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(p, 0); }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant
 
 // @f4 0x141994910

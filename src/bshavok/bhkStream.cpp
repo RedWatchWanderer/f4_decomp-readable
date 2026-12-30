@@ -55,13 +55,13 @@ namespace bhkStream
 {
     int SaveBinary(NiStream& arStream, hkArray<hkVector4f, hkContainerHeapAllocator>& arArray)
     {
-        int size = arArray.getSize();
-        NiStreamSaveBinary(arStream, size);
-        int bytesWritten = size * sizeof(hkVector4f);
-        for (int i = 0; i < size; ++i)
+        int ielements = arArray.getSize();
+        NiStreamSaveBinary(arStream, ielements);
+        int bytesWritten = ielements * sizeof(hkVector4f);
+        for (int i = 0; i < ielements; ++i)
         {
-            hkVector4f vector = arArray[i];
-            NiStreamSaveBinary(arStream, vector);
+            hkVector4f hke = arArray[i];
+            NiStreamSaveBinary(arStream, hke);
         }
         return bytesWritten;
     }
@@ -142,25 +142,25 @@ int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
   int64_t value3;
   int64_t value4;
   int index;
-  int buffer8 [2];
-  uint32_t buffer10 [2];
+  int ielements [2];
+  uint32_t iv [2];
 
-  buffer8[0] = (int)arArray[1];
+  ielements[0] = (int)arArray[1];
   value2 = *(int64_t **)(arStream + 0x3a0);
-  value3 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(buffer8), (uint64_t)(4));
+  value3 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(ielements), (uint64_t)(4));
   index = 0;
   value2[1] = value2[1] + value3;
-  value1 = buffer8[0] * 4;
-  if (0 < buffer8[0]) {
+  value1 = ielements[0] * 4;
+  if (0 < ielements[0]) {
     value3 = 0;
     do {
       value2 = *(int64_t **)(arStream + 0x3a0);
-      buffer10[0] = *(uint32_t *)(value3 + *arArray);
-      value4 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(buffer10), (uint64_t)(4));
+      iv[0] = *(uint32_t *)(value3 + *arArray);
+      value4 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(iv), (uint64_t)(4));
       index = index + 1;
       value3 = value3 + 4;
       value2[1] = value2[1] + value4;
-    } while (index < buffer8[0]);
+    } while (index < ielements[0]);
   }
   return value1;
 }
@@ -554,10 +554,10 @@ namespace ns_NiBinaryStreamSave_hkVector4f {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
-void NiBinaryStreamSave(NiBinaryStream& stream, T* values, uint32_t count)
+void NiBinaryStreamSave(NiBinaryStream& os, T* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(T);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 template <class T>

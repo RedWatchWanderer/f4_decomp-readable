@@ -40,53 +40,53 @@ public:
     bool GetCurrentWalkRunPercent(float& walkPercent, float& runPercent);
 };
 
-bool IMovementState::GetCurrentWalkRunPercent(float& walkPercent, float& runPercent)
+bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& arfRetRunPercent)
 {
     MaxSpeeds speeds;
     if (GetCurrentMaxSpeeds(speeds)) {
-        NiPoint3 euler;
-        GetEulerAngles(euler);
+        NiPoint3 movementEuler;
+        GetEulerAngles(movementEuler);
 
-        if (euler.z > real_40afede0) {
-            euler.z = fmodf(euler.z - real_bf490fdb, real_40c90fdb) - real_3f490fdb;
-        } else if (euler.z < real_bf490fdb) {
-            euler.z = fmodf(euler.z - real_bf490fdb, real_40c90fdb) + real_40afede0;
+        if (movementEuler.z > real_40afede0) {
+            movementEuler.z = fmodf(movementEuler.z - real_bf490fdb, real_40c90fdb) - real_3f490fdb;
+        } else if (movementEuler.z < real_bf490fdb) {
+            movementEuler.z = fmodf(movementEuler.z - real_bf490fdb, real_40c90fdb) + real_40afede0;
         }
 
         float speed = GetMovementSpeed();
         int index;
-        if (euler.z < real_3f490fdb) {
+        if (movementEuler.z < real_3f490fdb) {
             index = 2;
-            speed *= cosf(euler.z);
-        } else if (euler.z < real_4016cbe4) {
+            speed *= cosf(movementEuler.z);
+        } else if (movementEuler.z < real_4016cbe4) {
             index = 1;
-            speed *= sinf(euler.z);
-        } else if (euler.z < real_407b53d2) {
+            speed *= sinf(movementEuler.z);
+        } else if (movementEuler.z < real_407b53d2) {
             index = 3;
-            speed = cosf(euler.z) * speed * real_bf800000;
+            speed = cosf(movementEuler.z) * speed * real_bf800000;
         } else {
             index = 0;
-            speed = sinf(euler.z) * speed * real_bf800000;
+            speed = sinf(movementEuler.z) * speed * real_bf800000;
         }
 
         float low = speeds.speed[index][1];
         float high = speeds.speed[index][2];
         if (low < high) {
             if (speed < low) {
-                walkPercent = speed / low;
-                runPercent = 0.0f;
+                arfRetWalkPercent = speed / low;
+                arfRetRunPercent = 0.0f;
             } else if (speed > high) {
-                walkPercent = 0.0f;
-                runPercent = speed / high;
+                arfRetWalkPercent = 0.0f;
+                arfRetRunPercent = speed / high;
             } else {
                 float t = (speed - low) / (high - low);
                 float w = real_3f800000 - t;
-                runPercent = t;
-                walkPercent = w;
+                arfRetRunPercent = t;
+                arfRetWalkPercent = w;
             }
         } else {
-            walkPercent = 0.5f;
-            runPercent = 0.5f;
+            arfRetWalkPercent = 0.5f;
+            arfRetRunPercent = 0.5f;
         }
         return true;
     }

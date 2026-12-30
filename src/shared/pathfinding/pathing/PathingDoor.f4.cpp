@@ -142,7 +142,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x1407779e0
-PathingDoor::PathingDoor(uint32_t doorID) : DoorID(doorID)
+PathingDoor::PathingDoor(uint32_t aDoorID) : DoorID(aDoorID)
 {
     ThisSideDoorLoc.SetDoorLocation();
     OtherSideDoorLoc.SetDoorLocation();
@@ -347,9 +347,9 @@ public:
 bool PathingDoor::IsOpen() const
 {
     bool bResult = true;
-    NiPointer<TESObjectREFR> spDoor = GetReference(QDoorHandle());
-    if (spDoor)
-        bResult = BGSOpenCloseForm::GetOpenState(spDoor) == BGSOpenCloseForm::OPEN_STATE_OPEN;
+    NiPointer<TESObjectREFR> spdoor = GetReference(QDoorHandle());
+    if (spdoor)
+        bResult = BGSOpenCloseForm::GetOpenState(spdoor) == BGSOpenCloseForm::OPEN_STATE_OPEN;
     return bResult;
 }
 }   // namespace ns_PathingDoor_IsOpen
@@ -552,9 +552,9 @@ public:
 bool PathingDoor::IsClosed() const
 {
     bool bResult = true;
-    NiPointer<TESObjectREFR> spDoor = GetReference(QDoorHandle());
-    if (spDoor)
-        bResult = BGSOpenCloseForm::GetOpenState(spDoor) == BGSOpenCloseForm::OPEN_STATE_CLOSED;
+    NiPointer<TESObjectREFR> spdoor = GetReference(QDoorHandle());
+    if (spdoor)
+        bResult = BGSOpenCloseForm::GetOpenState(spdoor) == BGSOpenCloseForm::OPEN_STATE_CLOSED;
     return bResult;
 }
 }   // namespace ns_PathingDoor_IsClosed
@@ -757,9 +757,9 @@ public:
 bool PathingDoor::IsOpening() const
 {
     bool bResult = true;
-    NiPointer<TESObjectREFR> spDoor = GetReference(QDoorHandle());
-    if (spDoor)
-        bResult = BGSOpenCloseForm::GetOpenState(spDoor) == BGSOpenCloseForm::OPEN_STATE_OPENING;
+    NiPointer<TESObjectREFR> spdoor = GetReference(QDoorHandle());
+    if (spdoor)
+        bResult = BGSOpenCloseForm::GetOpenState(spdoor) == BGSOpenCloseForm::OPEN_STATE_OPENING;
     return bResult;
 }
 }   // namespace ns_PathingDoor_IsOpening
@@ -962,9 +962,9 @@ public:
 bool PathingDoor::IsClosing() const
 {
     bool bResult = true;
-    NiPointer<TESObjectREFR> spDoor = GetReference(QDoorHandle());
-    if (spDoor)
-        bResult = BGSOpenCloseForm::GetOpenState(spDoor) == BGSOpenCloseForm::OPEN_STATE_CLOSING;
+    NiPointer<TESObjectREFR> spdoor = GetReference(QDoorHandle());
+    if (spdoor)
+        bResult = BGSOpenCloseForm::GetOpenState(spdoor) == BGSOpenCloseForm::OPEN_STATE_CLOSING;
     return bResult;
 }
 }   // namespace ns_PathingDoor_IsClosing

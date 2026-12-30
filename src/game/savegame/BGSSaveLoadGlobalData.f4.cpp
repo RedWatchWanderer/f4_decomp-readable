@@ -49,19 +49,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x140ce50b0
-bool BGSSaveLoadGlobalData::LoadGlobalData(uint32_t type, BGSSaveLoadFile* file) {
-    LoadStorageWrapper storage(*file);
+bool BGSSaveLoadGlobalData::LoadGlobalData(uint32_t auiGlobalDataType, BGSSaveLoadFile* apFile) {
+    LoadStorageWrapper kstorage(*apFile);
     bool loaded = false;
-    switch (type) {
+    switch (auiGlobalDataType) {
     case 9:
-        loaded = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->LoadGame(storage);
+        loaded = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->LoadGame(kstorage);
         break;
     case 1001:
-        BSTSingletonSDMBase_pinstanceS_GameVM->LoadGame(storage);
+        BSTSingletonSDMBase_pinstanceS_GameVM->LoadGame(kstorage);
         loaded = true;
         break;
     default:
-        SaveGameWarning(str_Unknown_global_data_type_u_in_LoadGlobal, type);
+        SaveGameWarning(str_Unknown_global_data_type_u_in_LoadGlobal, auiGlobalDataType);
         break;
     }
     return loaded;

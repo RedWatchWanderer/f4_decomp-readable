@@ -240,11 +240,11 @@ struct MovementTweenerAgentFixedDelta {
     void* pRegisterInterface;
 };
 
-extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTweenerAgentFixedDelta* self, void* arg)
+extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTweenerAgentFixedDelta* self, void* arRegisterInterface)
 {
-    self->pRegisterInterface = arg;
-    VTable* vt = *reinterpret_cast<VTable**>(arg);
-    vt->func08(arg, &IMovementSetCorrectionData_TypeString, self->unk20);
+    self->pRegisterInterface = arRegisterInterface;
+    VTable* vt = *reinterpret_cast<VTable**>(arRegisterInterface);
+    vt->func08(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
     void* p = self->pRegisterInterface;
     VTable* vt2 = *reinterpret_cast<VTable**>(p);
     vt2->func08(p, &IMovementQueryTweenerState_TypeString, self->unk28);
@@ -612,9 +612,9 @@ typedef AutoRegisterCreator<MovementTweenerAgentFixedDelta,
     BSTCreateFactoryManager<BSFixedString, MovementAgent, 64> > FixedDeltaCreator;
 
 template <>
-FixedDeltaCreator* FixedDeltaCreator::AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta(const BSFixedString& key)
+FixedDeltaCreator* FixedDeltaCreator::AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta(const BSFixedString& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta
@@ -683,14 +683,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementTweenerAgentFixedDelta;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_vftable;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_ctor

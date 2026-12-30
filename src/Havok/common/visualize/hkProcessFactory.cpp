@@ -185,13 +185,13 @@ struct ProcessIdPair
 
 void hkStringPtr_ctor(ProcessIdPair* item);
 
-void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(ProcessIdPair* items, int count)
+void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(ProcessIdPair* t, int n)
 {
-    if (count <= 0)
+    if (n <= 0)
         return;
 
-    uint64_t remaining = (uint32_t)count;
-    ProcessIdPair* current = items;
+    uint64_t remaining = (uint32_t)n;
+    ProcessIdPair* current = t;
     do
     {
         if (current != 0)
@@ -214,11 +214,11 @@ struct ProcessIdPair {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair(ProcessIdPair* table, int count)
+void hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair(ProcessIdPair* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkStringPtr_dtor(&table->entries[index]);
+        hkStringPtr_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair
@@ -314,10 +314,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkProcessFactory_operator_new(unsigned long long value)
+void hkProcessFactory_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkProcessFactory_operator_new
 
@@ -362,14 +362,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkProcessFactory_operator_delete(GameObject* object, uint64_t index)
+void hkProcessFactory_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkProcessFactory_operator_delete
 

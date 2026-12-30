@@ -270,10 +270,10 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int auiArg1)
+void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->p10->V17((unsigned int)auiArg1);
+	apThis->p10->V17((unsigned int)newSize);
 }
 }   // namespace ns_Scaleform_BufferedFile_ChangeSize
 
@@ -544,37 +544,37 @@ struct BufferedFile {
 
 void Scaleform_BufferedFile_FlushBuffer(BufferedFile* timer, uint64_t delta, uint32_t direction);
 
-uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, __int64 delta, int direction)
+uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, __int64 offset, int origin)
 {
-    uint64_t value = delta;
+    uint64_t value = offset;
     if (timer->mode == 1) {
-        if (direction == 1) {
-            uint32_t next = timer->current + (uint32_t)delta;
+        if (origin == 1) {
+            uint32_t next = timer->current + (uint32_t)offset;
             if (next <= timer->maximum) {
                 timer->current = next;
                 return timer->base - timer->maximum + next;
             }
             uint64_t span = timer->base - timer->maximum;
-            uint64_t carried = delta + timer->current;
-            direction = 0;
+            uint64_t carried = offset + timer->current;
+            origin = 0;
             timer->current = 0;
             timer->maximum = 0;
             value = carried + span;
-        } else if (direction == 0) {
-            uint64_t check = (uint64_t)timer->maximum - timer->base + delta;
+        } else if (origin == 0) {
+            uint64_t check = (uint64_t)timer->maximum - timer->base + offset;
             if (check <= timer->maximum) {
-                timer->current = timer->maximum - (uint32_t)timer->base + (uint32_t)delta;
-                return delta;
+                timer->current = timer->maximum - (uint32_t)timer->base + (uint32_t)offset;
+                return offset;
             }
             timer->current = 0;
             timer->maximum = 0;
         } else {
-            Scaleform_BufferedFile_FlushBuffer(timer, delta, direction);
+            Scaleform_BufferedFile_FlushBuffer(timer, offset, origin);
         }
     } else {
-        Scaleform_BufferedFile_FlushBuffer(timer, delta, direction);
+        Scaleform_BufferedFile_FlushBuffer(timer, offset, origin);
     }
-    timer->base = timer->source->unk78(value, direction);
+    timer->base = timer->source->unk78(value, origin);
     return timer->base;
 }
 }   // namespace ns_Scaleform_BufferedFile_LSeek
@@ -1074,7 +1074,7 @@ public:
 // Writes size bytes: small writes are gathered in the buffer, large ones go straight to the stream.
 // Returns the number of bytes written.
 // src: reasoned name (buffered stream write path)
-int BufferedFile::BufferedWrite(const void* data, int size)
+int BufferedFile::BufferedWrite(const void* psourceBuffer, int numBytes)
 {
 	if (mode != kModeWrite)
 	{
@@ -1087,7 +1087,7 @@ int BufferedFile::BufferedWrite(const void* data, int size)
 		bufferUsed = 0;
 		bufferRead = 0;
 	}
-	if (0x1ff8 - bufferUsed < size)
+	if (0x1ff8 - bufferUsed < numBytes)
 	{
 		switch (mode)
 		{
@@ -1102,17 +1102,17 @@ int BufferedFile::BufferedWrite(const void* data, int size)
 			bufferUsed = 0;
 			break;
 		}
-		if (size > 0x1000)
+		if (numBytes > 0x1000)
 		{
 direct:
-			int written = stream->Write(data, size);
+			int written = stream->Write(psourceBuffer, numBytes);
 			if (written > 0)
 				position += written;
 			return written;
 		}
 	}
-	memcpy(buffer + (unsigned int)bufferUsed, data, size);
-	bufferUsed += size;
-	return size;
+	memcpy(buffer + (unsigned int)bufferUsed, psourceBuffer, numBytes);
+	bufferUsed += numBytes;
+	return numBytes;
 }
 }   // namespace ns_Scaleform_BufferedFile_Write

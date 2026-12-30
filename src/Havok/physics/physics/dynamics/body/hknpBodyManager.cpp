@@ -134,11 +134,11 @@ struct PropertyBuffer {
 };
 
 // src: Windows import (TlsGetValue); returns the block (with its recorded size) to this thread allocator (slot 2). Name unknown.
-void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* block)
+void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* buffer)
 {
-    unsigned int size = block->size;
+    unsigned int size = buffer->size;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->allocator->Slot02(block, size);
+    context->allocator->Slot02(buffer, size);
 }
 }   // namespace ns_hknpBodyManager_PropertyBuffer_destruct
 
@@ -983,12 +983,12 @@ void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* entry);
 void hknpBodyManager::clearPropertyFromAllBodies(uint16_t key)
 {
     uint32_t keyValue;
-    PropertyBuffer* entry;
+    PropertyBuffer* buf;
 
-    Key* found = hkMapBase_get(&lookup, &keyValue, key, &entry);
+    Key* found = hkMapBase_get(&lookup, &keyValue, key, &buf);
     if (found->unk00 == 0) {
         hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations(&lookup, &keyValue, key);
-        hknpBodyManager_PropertyBuffer_destruct(entry);
+        hknpBodyManager_PropertyBuffer_destruct(buf);
     }
 }
 }   // namespace ns_hknpBodyManager_clearPropertyFromAllBodies
@@ -1666,10 +1666,10 @@ struct hknpBodyManager
     void hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId start);
 };
 
-void hknpBodyManager::hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId start)
+void hknpBodyManager::hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId firstBodyId)
 {
-    hknpMotion* item = &m_motionManager->items[m_bodies_m_data[start.m_value].item];
-    int32_t index = start.m_value;
+    hknpMotion* item = &m_motionManager->items[m_bodies_m_data[firstBodyId.m_value].item];
+    int32_t index = firstBodyId.m_value;
     do
     {
         hknpBody* node = &m_bodies_m_data[index];
@@ -1681,7 +1681,7 @@ void hknpBodyManager::hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId start
         ++m_activeBodyIds_m_size;
         m_bodyIdToCellIndexMap_m_data[node->m_id] = item->m_cellIndex;
         index = node->m_nextAttachedBodyId;
-    } while (index != start.m_value);
+    } while (index != firstBodyId.m_value);
 }
 }   // namespace ns_hknpBodyManager_addBodyGroupToActiveGroup
 
@@ -2062,10 +2062,10 @@ struct ThreadContext {
 void* hkMemoryRouter_alignedAlloc(void* allocator, unsigned int size, unsigned int alignment);
 
 // src: Windows import (TlsGetValue); allocates count 144-byte items with the alignment from this thread allocator. Name unknown.
-void* hkAlignedAllocate_hknpBody(unsigned int alignment, unsigned int count)
+void* hkAlignedAllocate_hknpBody(unsigned int alignment, unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return hkMemoryRouter_alignedAlloc(context->allocator, count * 144, alignment);
+    return hkMemoryRouter_alignedAlloc(context->allocator, numberOfObjects * 144, alignment);
 }
 }   // namespace ns_hkAlignedAllocate_hknpBody
 
@@ -2080,9 +2080,9 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-void hkAlignedDeallocate_hknpBody(void* p) {
+void hkAlignedDeallocate_hknpBody(void* ptr) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_alignedFree(r->m_heap, p);
+    hkMemoryRouter_alignedFree(r->m_heap, ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_hknpBody
 
@@ -2104,10 +2104,10 @@ struct ThreadContext {
 };
 
 // src: Windows import (TlsGetValue); allocates the size from this thread allocator (slot 1). Name unknown.
-void* hkMemHeapBlockAlloc_unsigned_char(unsigned int size)
+void* hkMemHeapBlockAlloc_unsigned_char(unsigned int n)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(size);
+    return context->allocator->Slot01(n);
 }
 }   // namespace ns_hkMemHeapBlockAlloc_unsigned_char
 
@@ -2121,14 +2121,14 @@ struct TlsBlock {
     void* unk58;
 };
 
-extern "C" void hkMemHeapBlockFree_unsigned_char(void* self, uint32_t value)
+extern "C" void hkMemHeapBlockFree_unsigned_char(void* t, uint32_t n)
 {
     TlsBlock* tls = static_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void** obj = static_cast<void**>(tls->unk58);
     void** vtable = static_cast<void**>(*obj);
     typedef void (*Func)(void*, void*, uint32_t);
     Func func = reinterpret_cast<Func>(vtable[2]);
-    func(obj, self, value);
+    func(obj, t, n);
 }
 }   // namespace ns_hkMemHeapBlockFree_unsigned_char
 
@@ -2150,10 +2150,10 @@ struct Map
     Map(int32_t iBucketCount);
 };
 
-Map::Map(int32_t iBucketCount) : m_pData(NULL), m_uiSize(0), m_uiIndex(0xFFFFFFFF)
+Map::Map(int32_t nelem) : m_pData(NULL), m_uiSize(0), m_uiIndex(0xFFFFFFFF)
 {
-    if (iBucketCount != 0)
-        hkMapBase_reserve_ushort(this, hkContainerHeapAllocator_s_alloc, iBucketCount);
+    if (nelem != 0)
+        hkMapBase_reserve_ushort(this, hkContainerHeapAllocator_s_alloc, nelem);
 }
 }   // namespace ns_hkMap_ctor_ushort
 
@@ -2320,9 +2320,9 @@ struct Buffer {
  void* storage; int used; int capacityFlags;
  void hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& memory) {
+void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*12);
+ if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*12);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate
@@ -2346,11 +2346,11 @@ struct Array
     void hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkAabb16));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkAabb16));
     data = 0;
     capacity = 0x80000000;
 }
@@ -2367,9 +2367,9 @@ struct Buffer {
  void* storage; int used; int capacityFlags;
  void hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& memory) {
+void Buffer::hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*144);
+ if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*144);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hknpBody_clearAndDeallocate
@@ -2384,11 +2384,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkAabb16_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkAabb16_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
         return res;
     }
     *res = 0;
@@ -2545,16 +2545,16 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" void hkMapBase_clearAndDeallocate_ushort(Cls* self, void* allocator)
+extern "C" void hkMapBase_clearAndDeallocate_ushort(Cls* self, void* alloc)
 {
     hkMapBase_clear_ushort(self);
     if ((self->flags & 0x80000000U) == 0) {
         uint32_t count = self->count + 1;
-        void** vtbl = *reinterpret_cast<void***>(allocator);
+        void** vtbl = *reinterpret_cast<void***>(alloc);
         void* data = self->data;
         typedef void (*FreeFn)(void*, void*, uint32_t);
         FreeFn fn = reinterpret_cast<FreeFn>(vtbl[2]);
-        fn(allocator, data, count << 4);
+        fn(alloc, data, count << 4);
     }
     self->count = 0xFFFFFFFFU;
     self->data = nullptr;
@@ -2802,9 +2802,9 @@ void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValu
 namespace ns_hkMapBase_hasKey_ushort {
 uint64_t hkMapBase_findKey_ushort(uint64_t, uint32_t);
 
-uint64_t hkMapBase_hasKey_ushort(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t hkMapBase_hasKey_ushort(uint64_t arg1, uint64_t arg2, uint64_t key)
 {
-    const uint64_t callResult1 = hkMapBase_findKey_ushort(arg1, static_cast<uint32_t>(static_cast<uint16_t>(arg3)));
+    const uint64_t callResult1 = hkMapBase_findKey_ushort(arg1, static_cast<uint32_t>(static_cast<uint16_t>(key)));
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
     *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)) <= static_cast<int32_t>(value2));
     return arg2;
@@ -2826,10 +2826,10 @@ struct Result
     uint32_t unknown00c;
 };
 
-void hkMapBase_init_ushort(Result* result, Entry* entries, uint32_t byteCount)
+void hkMapBase_init_ushort(Result* result, Entry* ptr, uint32_t sizeInBytes)
 {
-    int32_t count = byteCount >> 4;
-    result->entries = entries;
+    int32_t count = sizeInBytes >> 4;
+    result->entries = ptr;
     result->unknown008 = 0x80000000;
     uint64_t remaining = count;
     result->unknown00c = count - 1;
@@ -2852,7 +2852,7 @@ namespace ns_hkMapBase_insert_ushort {
 struct Allocator;
 struct Entry {unsigned short key,field2;unsigned int field4;unsigned __int64 value;};
 struct Map {Entry* entries;int countFlags,mask;void hkMapBase_resizeTable_ushort(int*,Allocator&,int);int hkMapBase_insert_ushort(Allocator&,unsigned short,unsigned __int64);};
-int Map::hkMapBase_insert_ushort(Allocator& allocator,unsigned short key,unsigned __int64 value){int count=countFlags&0x7fffffff;if(count+count>mask){int result;hkMapBase_resizeTable_ushort(&result,allocator,mask+mask+2);}unsigned int i;int newKey=1;for(i=((unsigned int)(key>>4)*0x9e3779b1)&mask;entries[i].key!=0xffff;i=(i+1)&mask){if(entries[i].key==key){newKey=0;break;}}countFlags+=newKey;entries[i].key=key;entries[i].value=value;return newKey;}
+int Map::hkMapBase_insert_ushort(Allocator& alloc,unsigned short key,unsigned __int64 val){int count=countFlags&0x7fffffff;if(count+count>mask){int result;hkMapBase_resizeTable_ushort(&result,alloc,mask+mask+2);}unsigned int i;int newKey=1;for(i=((unsigned int)(key>>4)*0x9e3779b1)&mask;entries[i].key!=0xffff;i=(i+1)&mask){if(entries[i].key==key){newKey=0;break;}}countFlags+=newKey;entries[i].key=key;entries[i].value=val;return newKey;}
 }   // namespace ns_hkMapBase_insert_ushort
 
 // @f4 0x1416e6270
@@ -3038,11 +3038,11 @@ namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpBodyId_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hknpBodyId_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 4);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 4);
         return res;
     }
     *res = 0;

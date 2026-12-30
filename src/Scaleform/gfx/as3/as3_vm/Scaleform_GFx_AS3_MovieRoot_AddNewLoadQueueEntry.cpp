@@ -215,9 +215,9 @@ namespace Scaleform
                 LoadQueueEntry* pentry = new (pMovieImpl->pHeap) LoadQueueEntry(urlRequest, loader, method, false);
                 if (pentry)
                 {
-                    bool userImageProtocol;
-                    bool imageProtocol = LoaderImpl::IsProtocolImage(pentry->URL, 0, &userImageProtocol);
-                    if (imageProtocol && userImageProtocol)
+                    bool sync;
+                    bool imageProtocol = LoaderImpl::IsProtocolImage(pentry->URL, 0, &sync);
+                    if (imageProtocol && sync)
                     {
                         Ptr<LoadStates> pls = *new (Scaleform_Memory_pGlobalHeap) LoadStates(GetMovieImpl()->GetLoaderImpl(), GetMovieImpl()->GetStateBagImpl(), 0);
                         ProcessLoadQueueEntry(pentry, pls.GetPtr());

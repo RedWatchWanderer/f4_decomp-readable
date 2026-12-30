@@ -433,18 +433,18 @@ struct ReadGuard
     }
 };
 
-bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t id, const LookupContext* context,
-                  BSFixedString& output, ReferenceQueue* references)
+bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t auiRaceFormID, const LookupContext* arIdentifier,
+                  BSFixedString& arGraphName, ReferenceQueue* arAnimationPathA)
 {
     bool found = false;
     ReadGuard guard;
     guard.Enter(DataLock);
-    SubGraphData* entry = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(this, id, context);
+    SubGraphData* entry = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(this, auiRaceFormID, arIdentifier);
     if (entry)
     {
         found = true;
-        BSFixedString_operator_assign(&output, entry->value);
-        BSTArray_AppendTo_BSFixedString_8_32(&entry->references, references);
+        BSFixedString_operator_assign(&arGraphName, entry->value);
+        BSTArray_AppendTo_BSFixedString_8_32(&entry->references, arAnimationPathA);
     }
     guard.Leave();
     return found;
@@ -458,13 +458,13 @@ extern void RaceSubGraphData_DecrementUseCount(void*);
     struct BGSAnimationSubGraphDataSingleton { char pad[0x38]; char* arr; char pad2[8]; uint32_t count;
     void RemoveRaceSubGraphDataUse(uint32_t idx, uint32_t arg);
 };
-void BGSAnimationSubGraphDataSingleton::RemoveRaceSubGraphDataUse(uint32_t idx, uint32_t arg)
+void BGSAnimationSubGraphDataSingleton::RemoveRaceSubGraphDataUse(uint32_t auiIndex, uint32_t auiRaceFormID)
 {
     char* base = (char*)this;
-    if (idx >= *(uint32_t*)(base + 0x48)) return;
-    char* p = *(char**)(base + 0x38) + ((uint64_t)idx << 9);
-    RaceSubGraphData_RemoveDataForRace(p, arg);
-    char* q = *(char**)(base + 0x38) + ((uint64_t)idx << 9);
+    if (auiIndex >= *(uint32_t*)(base + 0x48)) return;
+    char* p = *(char**)(base + 0x38) + ((uint64_t)auiIndex << 9);
+    RaceSubGraphData_RemoveDataForRace(p, auiRaceFormID);
+    char* q = *(char**)(base + 0x38) + ((uint64_t)auiIndex << 9);
     RaceSubGraphData_DecrementUseCount(q);
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse
@@ -559,15 +559,15 @@ typedef unsigned int LookupResult;
 LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64);
 #endif
 
-LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* apThis, unsigned int auiRaceFormID, unsigned __int64 arIdentifier)
 {
 	unsigned int hv0;
-	bool r0 = Get(apThis->RaceToSubGraphDataIndexMap, (unsigned int)auiArg1, hv0);
+	bool r0 = Get(apThis->RaceToSubGraphDataIndexMap, (unsigned int)auiRaceFormID, hv0);
 	if (r0)
 	{
 	if (hv0 < apThis->RaceSubGraphDataA_iSize)
 	{
-	return RaceSubGraphData_RetrieveDataFromIdentifier((Blob1*)(apThis->RaceSubGraphDataA_pBuffer + ((unsigned __int64)(hv0) << 9)), auiArg2);
+	return RaceSubGraphData_RetrieveDataFromIdentifier((Blob1*)(apThis->RaceSubGraphDataA_pBuffer + ((unsigned __int64)(hv0) << 9)), arIdentifier);
 	}
 	}
 	return 0;
@@ -684,17 +684,17 @@ struct SubGraphData {  // src: reasoned
     SubGraphData& SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const SubGraphData& rhs);  // src: reasoned
 };
 
-SubGraphData& SubGraphData::SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const SubGraphData& rhs) {
-    unk00 = rhs.unk00;
-    sub08 = rhs.sub08;
-    sub20 = rhs.sub20;
-    sub38 = rhs.sub38;
-    unk50 = rhs.unk50;
-    sub58 = rhs.sub58;
-    unk60 = rhs.unk60;
-    unk64 = rhs.unk64;
-    unk68 = rhs.unk68;
-    unk6a = rhs.unk6a;
+SubGraphData& SubGraphData::SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const SubGraphData& arCopy) {
+    unk00 = arCopy.unk00;
+    sub08 = arCopy.sub08;
+    sub20 = arCopy.sub20;
+    sub38 = arCopy.sub38;
+    unk50 = arCopy.unk50;
+    sub58 = arCopy.sub58;
+    unk60 = arCopy.unk60;
+    unk64 = arCopy.unk64;
+    unk68 = arCopy.unk68;
+    unk6a = arCopy.unk6a;
     return *this;
 }
 }   // namespace ns_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_3
@@ -929,13 +929,13 @@ struct InlinePointerArray {
     uint32_t size;
 };
 
-bool FUN_00000000(const void* self, const InlinePointerArray* other)
+bool FUN_00000000(const void* arBaseKeywordA, const InlinePointerArray* arKeywordToMatchA)
 {
     const BSTArrayHeapAllocator* allocator =
         static_cast<const BSTArrayHeapAllocator*>(
-            static_cast<const void*>(static_cast<const char*>(self) + sizeof(void*)));
+            static_cast<const void*>(static_cast<const char*>(arBaseKeywordA) + sizeof(void*)));
     const BSTArrayBase* base = reinterpret_cast<const BSTArrayBase*>(allocator + 1);
-    const uint32_t otherSize = other->size;
+    const uint32_t otherSize = arKeywordToMatchA->size;
     const uint32_t size = base->size;
     bool found = size >= otherSize;
 
@@ -943,9 +943,9 @@ bool FUN_00000000(const void* self, const InlinePointerArray* other)
         if (!found)
             break;
 
-        void* const* items = (other->flags & 0x80000000u)
-            ? &other->inlineItem
-            : other->heapItems;
+        void* const* items = (arKeywordToMatchA->flags & 0x80000000u)
+            ? &arKeywordToMatchA->inlineItem
+            : arKeywordToMatchA->heapItems;
         uint32_t index = UINT32_MAX;
         for (uint32_t j = 0; j < size && index == UINT32_MAX; ++j) {
             if (static_cast<void* const*>(allocator->data)[j] == items[i])
@@ -1099,14 +1099,14 @@ public:
 };
 
 // src: reasoned
-RaceSubGraphData* RaceSubGraphData::RaceSubGraphData_ctor(uint32_t initialId) {
+RaceSubGraphData* RaceSubGraphData::RaceSubGraphData_ctor(uint32_t aOwnedRace) {
     SubGraphDataArray* slot = slots;
     for (int32_t remaining = 9; remaining >= 0; --remaining, ++slot) {
         slot->Init();
     }
     ids.Init();
     ucUseCount = false;
-    ids.PushBack(initialId);
+    ids.PushBack(aOwnedRace);
     return this;
 }
 }   // namespace ns_RaceSubGraphData_ctor
@@ -1740,10 +1740,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAnimationSubGraphDataSingleton_lambda_fb2a3b3a_operator_call(const uint32_t& key, void* const& item)
+bool BGSAnimationSubGraphDataSingleton_lambda_fb2a3b3a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1756,10 +1756,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAnimationSubGraphDataSingleton_lambda_137640e9_operator_call(const uint32_t& key, void* const& item)
+bool BGSAnimationSubGraphDataSingleton_lambda_137640e9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1772,10 +1772,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_operator_call(void* context, ManagedObject* const& object)
+bool BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1792,10 +1792,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1810,9 +1810,9 @@ namespace ns_BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_operator_call(void*, void* entry)
+bool BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_operator_call
@@ -1978,13 +1978,13 @@ struct Array : public BSTArrayHeapAllocator
     BSTArrayBase base;      // 0x10
 };
 
-uint32_t BSTArray_Add_SubGraphData(Array* array, void* a, void* b, void* c, void* d, void* e)
+uint32_t BSTArray_Add_SubGraphData(Array* array, void* aP0, void* aP1, void* aP2, void* aP3, void* aP4)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t capacity = array->capacity;
     uint32_t index = array->base.AddUninitialized(functor, capacity, 0x70);
     if (index != 0xffffffff)
-        array->BSTArray_ConstructItems_SubGraphData(index, 1, a, b, c, d, e);
+        array->BSTArray_ConstructItems_SubGraphData(index, 1, aP0, aP1, aP2, aP3, aP4);
     return index;
 }
 }   // namespace ns_BSTArray_Add_SubGraphData
@@ -1999,13 +1999,13 @@ struct Outer_f20 {
 };
 extern "C" void BSTArray_ConstructItems_RaceSubGraphData(void*, uint32_t, uint32_t, uint32_t);
 
-uint32_t BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Add_unsigned_int(Outer_f20* self, uint32_t v)
+uint32_t BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Add_unsigned_int(Outer_f20* self, uint32_t aP0)
 {
     uint32_t cap = self->cap;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
     uint32_t idx = self->array.AddUninitialized(functor, cap, 0x200);
     if (idx != 0xFFFFFFFFu)
-        BSTArray_ConstructItems_RaceSubGraphData(self, idx, 1, v);
+        BSTArray_ConstructItems_RaceSubGraphData(self, idx, 1, aP0);
     return idx;
 }
 }   // namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Add_unsigned_int
@@ -2098,17 +2098,17 @@ template unsigned int ArrayPartitionRecursive<SubGraphData, lambda_7168b5c1b6bf5
 namespace ns_ArrayQuickSortRecursive_SubGraphData {
 unsigned int ArrayPartitionRecursive_SubGraphData(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_SubGraphData(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_SubGraphData(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_SubGraphData(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int split = ArrayPartitionRecursive_SubGraphData(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (split != 0) {
-            ArrayQuickSortRecursive_SubGraphData(range, items, low, split - 1);
+            ArrayQuickSortRecursive_SubGraphData(arArray, arFunctor, aiLowIndex, split - 1);
         }
-        if (split >= range->count - 1) {
+        if (split >= arArray->count - 1) {
             break;
         }
-        low = split + 1;
+        aiLowIndex = split + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_SubGraphData
@@ -2129,9 +2129,9 @@ namespace ns_BSCRC32_CRC_unsigned_int_BSIntToType {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
 uint32_t BSCRC32_CRC_unsigned_int_BSIntToType(uint32_t* aData, uint32_t aInitialValue, uint32_t a3)
 {
-    uint32_t out;
-    BSCRC32_GenerateCRC_2(&out, *aData, aInitialValue);
-    return out;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_2(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_int_BSIntToType
 
@@ -2160,10 +2160,10 @@ struct SmallStringArray
 
 const FixedString& BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(const SmallStringArray* array, uint32_t index);
 
-bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const SmallStringArray* expected, const SmallStringArray* actual)
+bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const SmallStringArray* arArray, const SmallStringArray* arOtherArray)
 {
-    const uint32_t actualCount = actual->count;
-    const uint32_t expectedCount = expected->count;
+    const uint32_t actualCount = arOtherArray->count;
+    const uint32_t expectedCount = arArray->count;
     if (actualCount == expectedCount)
     {
         bool matches = true;
@@ -2172,9 +2172,9 @@ bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const SmallStringArra
             matches = false;
             for (uint32_t other = 0; other < actualCount && !matches; ++other)
             {
-                const FixedString* entries = (actual->capacityAndFlags & 0x80000000) ? actual->local : actual->heap;
+                const FixedString* entries = (arOtherArray->capacityAndFlags & 0x80000000) ? arOtherArray->local : arOtherArray->heap;
                 const FixedString& candidate = entries[other];
-                matches = BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(expected, index) == candidate;
+                matches = BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(arArray, index) == candidate;
             }
         }
         return matches;
@@ -2309,7 +2309,7 @@ void BSTArrayBase_MoveItems(BSTArrayBase* base, void* data, unsigned int dst, un
 
 // BSTArray<SubGraphData,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_40e38f26af1abd738c14f692b03e1f6b> >
 // src: PC_PDB_2019 0x1400337f0
-void BSTArray_ConditionalRemove_SubGraphData(SubGraphArray* apArray, const SubGraphRemoveFunctor* apFunctor, bool abRemoveFast)
+void BSTArray_ConditionalRemove_SubGraphData(SubGraphArray* apArray, const SubGraphRemoveFunctor* aFunctor, bool abRemoveFast)
 {
     unsigned int iterFlags = 0;
     IterState state;
@@ -2335,7 +2335,7 @@ void BSTArray_ConditionalRemove_SubGraphData(SubGraphArray* apArray, const SubGr
         if (!bNotAtEnd)
             break;
 
-        if (pCursor->OwnedRaceIndex == apFunctor->indexForRace)
+        if (pCursor->OwnedRaceIndex == aFunctor->indexForRace)
         {
             if (abRemoveFast)
             {
@@ -2404,23 +2404,23 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-uint32_t BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(HashTable* table, HashEntry* entries, uint32_t hash,
-                   const uint32_t& key, uint32_t* const& removedValue)
+uint32_t BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(HashTable* table, HashEntry* apTable, uint32_t auiHashValue,
+                   const uint32_t& arKey, uint32_t* const& arFunctor)
 {
     bool removed = false;
-    if (entries)
+    if (apTable)
     {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next)
         {
-            const uint32_t lookupKey = key;
+            const uint32_t lookupKey = arKey;
             HashEntry* previous = nullptr;
             do
             {
                 if (entry->key == lookupKey)
                 {
                     removed = true;
-                    *removedValue = entry->value;
+                    *arFunctor = entry->value;
                     HashEntry* next = entry->next;
                     HashEntry* chainEnd = table->chainEnd;
                     if (next == chainEnd)
@@ -2489,21 +2489,21 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_BSTSmallArrayHeapAllocator_8(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_BSTSmallArrayHeapAllocator_8(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; aiStartIndex < count; ++aiStartIndex)
     {
         if (result != -1)
             break;
         uint32_t* entries;
-        if (object->unknown000 & 0x80000000)
-            entries = (uint32_t*)&object->data;
+        if (arArray->unknown000 & 0x80000000)
+            entries = (uint32_t*)&arArray->data;
         else
-            entries = (uint32_t*)object->data;
-        if (entries[startIndex] == target->value)
-            result = startIndex;
+            entries = (uint32_t*)arArray->data;
+        if (entries[aiStartIndex] == arValue->value)
+            result = aiStartIndex;
     }
     return result;
 }
@@ -2523,18 +2523,18 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_unsigned_int_BSTSmallArrayHeapAllocator_8_unsigned_int(SearchArray* object, const uint32_t& target)
+int Find_unsigned_int_BSTSmallArrayHeapAllocator_8_unsigned_int(SearchArray* arArray, const uint32_t& arValue)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
         uint32_t* entries;
-        if (object->flags & 0x80000000u)
-            entries = object->localEntries;
+        if (arArray->flags & 0x80000000u)
+            entries = arArray->localEntries;
         else
-            entries = object->heapEntries;
-        if (entries[i] == target)
+            entries = arArray->heapEntries;
+        if (entries[i] == arValue)
             found = (int)i;
     }
     return found;
@@ -2551,13 +2551,13 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_BGSAnimationSubGraphDataSingleton(SearchArray* array, SearchValue* target, uint32_t startIndex)
+int Find_BGSAnimationSubGraphDataSingleton(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
-    for (uint32_t i = startIndex; i < count && found == -1; ++i)
+    for (uint32_t i = aiStartIndex; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found;
@@ -2574,13 +2574,13 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAnimationSubGraphDataSingleton(SearchArray* array, SearchValue* target)
+int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAnimationSubGraphDataSingleton(SearchArray* arArray, SearchValue* arValue)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found;
@@ -2822,7 +2822,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2831,11 +2831,11 @@ void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned ch
         for (uint32_t remaining = counts.capacity; remaining--; entry += 16) {
             void*& next = *reinterpret_cast<void**>(entry + 8);
             if (next) {
-                destroy(entry, entry + 4);
+                aFunctor(entry, entry + 4);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2858,17 +2858,17 @@ namespace ns_QuickSort_SubGraphData_lambda_7168b5c1_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_SubGraphData(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_SubGraphData(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_SubGraphData_lambda_7168b5c1_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_SubGraphData_lambda_7168b5c1_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_SubGraphData(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_SubGraphData(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_SubGraphData(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_SubGraphData(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_SubGraphData(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_SubGraphData(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -2916,19 +2916,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(table, entries);
@@ -2937,7 +2937,7 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* ta
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -2945,7 +2945,7 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* ta
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2972,12 +2972,12 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Object* objec
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton
@@ -3007,14 +3007,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BGSKeyword_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BGSKeyword_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSScrapArray_BGSKeyword_ctor_BGSAnimationSubGraphDataSingleton
@@ -3149,12 +3149,12 @@ struct Unknown_Array {
 };
 
 // Copies other: starts on the local storage, reserves other's count and appends each of its items.
-Unknown_Array::Unknown_Array(const Unknown_Array& other)
+Unknown_Array::Unknown_Array(const Unknown_Array& aCopy)
 {
     allocator.capacity = 0x80000000;
     BSTArrayBase_ctor(&base);
-    Reserve(other.base.size);
-    for (auto& item : other) {
+    Reserve(aCopy.base.size);
+    for (auto& item : aCopy) {
         Push(item);
     }
 }
@@ -3197,14 +3197,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BGSAnimationSubGraphDataSingleton(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BGSAnimationSubGraphDataSingleton(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BGSAnimationSubGraphDataSingleton
@@ -3617,10 +3617,10 @@ struct SmallArray {
 };
 
 // Address of the item at the index.
-void** BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(SmallArray* array, uint32_t index)
+void** BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(SmallArray* array, uint32_t aiIndex)
 {
     void** items = (array->header & 0x80000000) ? array->inlineItems : array->heapItems;
-    return &items[index];
+    return &items[aiIndex];
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index
 
@@ -3650,9 +3650,9 @@ struct Entry
 };
 
 // src: reasoned - returns an entry from a table of 112-byte records.
-Entry* GetTableEntry112(Entry* const* entries, unsigned int index)
+Entry* GetTableEntry112(Entry* const* entries, unsigned int aiIndex)
 {
-    return *entries + index;
+    return *entries + aiIndex;
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton
 
@@ -3666,27 +3666,27 @@ struct Array
 
 };
 
-Element* BSTArray_SubGraphData_BSTArrayHeapAllocator_operator_index(Array* array, uint32_t index)
+Element* BSTArray_SubGraphData_BSTArrayHeapAllocator_operator_index(Array* array, uint32_t aiIndex)
 {
-    return &array->data[index];
+    return &array->data[aiIndex];
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton_2
 
 // @f4 0x1400353d0
 namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton {
 // src: reasoned - computes an entry address with a 512-byte table stride.
-unsigned char* GetTableEntry512(unsigned char* const* entries, unsigned int index)
+unsigned char* GetTableEntry512(unsigned char* const* entries, unsigned int aiIndex)
 {
-    return *entries + static_cast<unsigned __int64>(index) * 512;
+    return *entries + static_cast<unsigned __int64>(aiIndex) * 512;
 }
 }   // namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x1400353e0
 namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton_2 {
 // src: reasoned - computes an entry address with a 512-byte table stride.
-unsigned char* GetTableEntry512(unsigned char* const* entries, unsigned int index)
+unsigned char* GetTableEntry512(unsigned char* const* entries, unsigned int aiIndex)
 {
-    return *entries + static_cast<unsigned __int64>(index) * 512;
+    return *entries + static_cast<unsigned __int64>(aiIndex) * 512;
 }
 }   // namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton_2
 
@@ -4023,7 +4023,7 @@ struct Outer {
     BSTArrayBase array;
 };
 
-uint32_t BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Add(Outer* self, uint64_t* value)
+uint32_t BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Add(Outer* self, uint64_t* aValue)
 {
     uint32_t count = self->flags & 0x7fffffffu;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
@@ -4033,7 +4033,7 @@ uint32_t BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Add(Outer* self, uint6
             ? (uint64_t*)((char*)self + 8)
             : *(uint64_t**)((char*)self + 8);
         uint64_t* slot = &data[idx];
-        if (slot) *slot = *value;
+        if (slot) *slot = *aValue;
     }
     return idx;
 }
@@ -4073,9 +4073,9 @@ namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add {
 struct S { char pad[0x38]; uint32_t f38; };
 extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(S* self);
 extern "C" void BSFixedString_ctor_2(void* p, void* arg);
-uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add(S* self, void* arg) {
+uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add(S* self, void* arElem) {
     void* p = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(self);
-    if (p) BSFixedString_ctor_2(p, arg);
+    if (p) BSFixedString_ctor_2(p, arElem);
     return self->f38 - 1;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add
@@ -4165,12 +4165,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 16, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton
 
@@ -4221,11 +4221,11 @@ struct SmallArray
 	uint32_t size;      // 10
 };
 
-void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear(bool abFreeMemory)
 {
 	void* data = (capacity & 0x80000000) ? (void*)&heapData : heapData;
 	if (data) {
-		if (a_freeMemory)
+		if (abFreeMemory)
 			BSTSmallArrayHeapAllocatorCore_Deallocate();
 		size = 0;
 	}
@@ -4240,10 +4240,10 @@ struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UintArray::Clear(bool freeMemory)
+void UintArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4263,12 +4263,12 @@ struct Object
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
 
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Clear(Object* object, bool notify)
+void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Clear(Object* object, bool abFreeMemory)
 {
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
-        if (notify)
+        if (abFreeMemory)
         {
             BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         }
@@ -4292,10 +4292,10 @@ public:
     void BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSAnimationSubGraphDataSingleton(bool enable);
 };
 
-void NiCamera::BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSAnimationSubGraphDataSingleton(bool enable)
+void NiCamera::BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSAnimationSubGraphDataSingleton(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4317,11 +4317,11 @@ struct ElementArray : ArrayAllocation {
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(ElementArray* array, uint32_t first, uint32_t count);
 extern "C" void BSTArrayHeapAllocator_Deallocate(ArrayAllocation* allocation);
 
-extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_Clear(ElementArray* array, bool releaseStorage)
+extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_Clear(ElementArray* array, bool abFreeMemory)
 {
     if (array->data) {
         BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(array, 0, array->size);
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(array);
         }
         array->size = 0;
@@ -4351,7 +4351,7 @@ struct EntryArray
 void RaceSubGraphData_dtor(OwnedEntry* entry);
 void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
 
-void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Clear(EntryArray* array, bool releaseStorage)
+void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Clear(EntryArray* array, bool abFreeMemory)
 {
     OwnedEntry* entry = array->storage.entries;
     if (entry)
@@ -4366,7 +4366,7 @@ void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Clear(EntryArray* array, bo
                 ++entry;
             } while (--remaining != 0);
         }
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(&array->storage);
         array->count = 0;
     }
@@ -4383,11 +4383,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: uses the global memory manager's deallocator with the aligned flag clear.
-void FreeAllocatorEntry(void*, void* allocation)
+void FreeAllocatorEntry(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAnimationSubGraphDataSingleton
 
@@ -4415,10 +4415,10 @@ struct BlockOwner
     uint8_t* blocks;
 };
 
-void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems(BlockOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems(BlockOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* block = owner->blocks + ((uint64_t)index << 9);
-    for (uint32_t i = 0; i < count; ++i)
+    uint8_t* block = owner->blocks + ((uint64_t)aiStartIndex << 9);
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RaceSubGraphData_dtor(block);
         block += 0x200;
@@ -4469,10 +4469,10 @@ struct VisitorReference {
 extern void RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(void *registry, uint32_t group,
                           const VisitorReference *visitor);
 // src: reasoned — visits the objects associated with a group identifier.
-void VisitObjectGroup(void *registry, uint32_t group,
+void VisitObjectGroup(void *registry, uint32_t aAddedRaceFilterID,
                       ObjectGroupVisitor *visitor) {
   VisitorReference reference = {visitor};
-  RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(registry, group, &reference);
+  RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(registry, aAddedRaceFilterID, &reference);
 }
 }   // namespace ns_RaceSubGraphData_ForEachData_uint
 
@@ -4480,10 +4480,10 @@ void VisitObjectGroup(void *registry, uint32_t group,
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const void* table, const uint32_t* key, uint32_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const void* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
@@ -4494,7 +4494,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const void*
         const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -4505,7 +4505,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const void*
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
     }
     return ok;
 }
@@ -4536,7 +4536,7 @@ public:
     uint32_t freeIndex;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(Entry* entries)
+ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(Entry* apTable)
 {
     Entry* entry = 0;
     if (freeCount != 0)
@@ -4545,7 +4545,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSAnimatio
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &entries[freeIndex];
+            Entry* candidate = &apTable[freeIndex];
             if (candidate->next == 0)
                 entry = candidate;
         } while (entry == 0);
@@ -4575,9 +4575,9 @@ struct RaceSubGraphData {
     RaceSubGraphData* GetSubGraphDataArray(uint32_t index, uint8_t flag);
 };
 
-RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t flag)
+RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t aeRole, uint8_t abFirst)
 {
-    uint32_t combined = (index << 1) | flag;
+    uint32_t combined = (aeRole << 1) | abFirst;
     return (RaceSubGraphData*)((uint8_t*)this + ((uint64_t)combined * 48));
 }
 }   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton
@@ -4610,10 +4610,10 @@ RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t
 // @f4 0x140036130
 namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int_Hash {
 void BSCRC32_GenerateCRC_2(void*, uint32_t, int);
-uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int_Hash(void*, uint32_t* p)
+uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int_Hash(void*, uint32_t* aKey)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_2(&out, *p, 0);
+    BSCRC32_GenerateCRC_2(&out, *aKey, 0);
     return out;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int_Hash
@@ -4630,12 +4630,12 @@ extern "C" void BSTArrayBase_InitialReserve(
     uint32_t itemSize);
 
 // src: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> vtable.
-void UpdateSmallArray8(BSTSmallArrayHeapAllocator<8>* allocator, uint32_t count)
+void UpdateSmallArray8(BSTSmallArrayHeapAllocator<8>* allocator, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> functor(allocator);
     BSTArrayBase* array = reinterpret_cast<BSTArrayBase*>(
         reinterpret_cast<unsigned char*>(allocator) + 0x10);
-    BSTArrayBase_InitialReserve(array, functor, count, 8);
+    BSTArrayBase_InitialReserve(array, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_InitialReserve
 
@@ -4643,10 +4643,10 @@ void UpdateSmallArray8(BSTSmallArrayHeapAllocator<8>* allocator, uint32_t count)
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton {
 uint32_t BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 struct S { uint64_t f0; uint32_t f8; uint32_t f12; uint32_t count; uint32_t pad; BSTArrayBase array; };
-uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton(S* self, uint32_t count)
+uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton(S* self, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> f((BSScrapArrayAllocator*)self);
-    return BSTArrayBase_InitialReserve((char*)self + 0x18, &f, count, 8);
+    return BSTArrayBase_InitialReserve((char*)self + 0x18, &f, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton
 
@@ -4666,9 +4666,9 @@ struct SubGraphDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void SubGraphDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void SubGraphDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 112  /* sizeof(SubGraphData) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 112  /* sizeof(SubGraphData) */);
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_MoveItems
 
@@ -4924,19 +4924,19 @@ struct ArrayOwner
 };
 
 // Removes count elements starting at first, shifting the rest down.
-void BSTArray_BGSKeyword_BSScrapArrayAllocator_Remove(ArrayOwner* owner, uint32_t first, uint32_t count)
+void BSTArray_BGSKeyword_BSScrapArrayAllocator_Remove(ArrayOwner* owner, uint32_t aiIndex, uint32_t aiHowMany)
 {
     PointerArray* array = &owner->array;
-    if (count == array->base.size)
+    if (aiHowMany == array->base.size)
     {
         if (array->data != 0)
             array->base.size = 0;
     }
     else
     {
-        array->base.MoveItems(array->data, first, first + count,
-                              array->base.size - first - count, 8);
-        array->base.size -= count;
+        array->base.MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
+                              array->base.size - aiIndex - aiHowMany, 8);
+        array->base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Remove
@@ -4946,21 +4946,21 @@ namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove {
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(BSTArrayHeapAllocator* array, uint32_t index, uint32_t count);
 
 // src: Fallout 4 1.10.163 disassembly
-void RemoveRange(BSTArrayHeapAllocator* array, uint32_t index, uint32_t count)
+void RemoveRange(BSTArrayHeapAllocator* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(array + 1);
     const uint32_t size = base->size;
 
-    if (count == size) {
+    if (aiHowMany == size) {
         if (array->data) {
             BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(array, 0, size);
             base->size = 0;
         }
     } else {
-        BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(array, index, count);
-        base->MoveItems(array->data, index, index + count,
-                        base->size - index - count, 0x70);
-        base->size -= count;
+        BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(array, aiIndex, aiHowMany);
+        base->MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
+                        base->size - aiIndex - aiHowMany, 0x70);
+        base->size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove
@@ -5014,9 +5014,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x1400365e0
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -5057,13 +5057,13 @@ extern "C" {
     void BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(void* a, void* b, uint32_t c, void* d, void* e);
 }
 
-void BSTHashMapBase_RemoveAt_uint_BSTDefaultScatterTable(char* self, uint32_t* p, void* v)
+void BSTHashMapBase_RemoveAt_uint_BSTDefaultScatterTable(char* self, uint32_t* aKey, void* v)
 {
     char* q = self + 8;
     uint32_t out;
-    BSCRC32_GenerateCRC_2(&out, *p, 0);
+    BSCRC32_GenerateCRC_2(&out, *aKey, 0);
     void* local = v;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(q, *(void**)(q + 0x20), out, p, &local);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(q, *(void**)(q + 0x20), out, aKey, &local);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_BSTDefaultScatterTable
 
@@ -5154,10 +5154,10 @@ namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIter
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(BSTArrayHeapAllocator* array, uint32_t index, uint32_t count);
 
 // src: inserts an element at the supplied position and returns its address through result.
-uint8_t** InsertArrayElement(BSTArrayHeapAllocator* array, uint8_t** result, uint8_t* const* position)
+uint8_t** InsertArrayElement(BSTArrayHeapAllocator* array, uint8_t** result, uint8_t* const* aWhere)
 {
     const uint32_t index = static_cast<uint32_t>(
-        (*position - array->data) / 0x70);
+        (*aWhere - array->data) / 0x70);
     BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(array, index, 1);
 
     if (reinterpret_cast<const BSTArrayBase*>(array + 1)->size == 0) {
@@ -5174,17 +5174,17 @@ uint8_t** InsertArrayElement(BSTArrayHeapAllocator* array, uint8_t** result, uin
 namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast_uint {
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(void* array, uint32_t index, uint32_t count);
 
-void BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_t index, uint32_t count)
+void BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     BSTArrayHeapAllocator* heap = static_cast<BSTArrayHeapAllocator*>(array);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(heap + 1);
 
-    const uint32_t remaining = base->size - index - count;
-    const uint32_t moveCount = remaining < count ? remaining : count;
+    const uint32_t remaining = base->size - aiIndex - aiHowMany;
+    const uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
 
-    BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(array, index, count);
-    base->MoveItems(heap->data, index, base->size - moveCount, moveCount, 0x70);
-    base->size -= count;
+    BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(array, aiIndex, aiHowMany);
+    base->MoveItems(heap->data, aiIndex, base->size - moveCount, moveCount, 0x70);
+    base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -5250,11 +5250,11 @@ struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void UintArray::SetAllocSize(uint32_t newSize)
+void UintArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 4  /* sizeof(uint) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 4  /* sizeof(uint) */);
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_SetAllocSize
 
@@ -5264,10 +5264,10 @@ template<int N> class BSTSmallArrayHeapAllocator {};
 
 extern "C" void BSTArrayBase_SetAllocSize(void* a, void* b, uint32_t c, uint32_t d, uint32_t e);
 
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_SetAllocSize(char* self, uint32_t v)
+void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_SetAllocSize(char* self, uint32_t aiAllocSize)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    BSTArrayBase_SetAllocSize(self + 0x10, &f, *(uint32_t*)self & 0x7fffffff, v, 8);
+    BSTArrayBase_SetAllocSize(self + 0x10, &f, *(uint32_t*)self & 0x7fffffff, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_SetAllocSize
 
@@ -5277,10 +5277,10 @@ template<int N> class BSTSmallArrayHeapAllocator {};
 
 extern "C" void BSTArrayBase_SetAllocSize(void* a, void* b, uint32_t c, uint32_t d, uint32_t e);
 
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetAllocSize(char* self, uint32_t v)
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetAllocSize(char* self, uint32_t aiAllocSize)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    BSTArrayBase_SetAllocSize(self + 0x10, &f, *(uint32_t*)self & 0x7fffffff, v, 8);
+    BSTArrayBase_SetAllocSize(self + 0x10, &f, *(uint32_t*)self & 0x7fffffff, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetAllocSize
 
@@ -5298,11 +5298,11 @@ struct BSFixedStringArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSFixedStringArrayScrap::SetAllocSize(uint32_t newSize)
+void BSFixedStringArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 8  /* sizeof(BSFixedString) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 8  /* sizeof(BSFixedString) */);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_SetAllocSize
 
@@ -5327,12 +5327,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -5342,7 +5342,7 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(SetTable* t
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -5351,7 +5351,7 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(SetTable* t
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -5373,11 +5373,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(map);
     }
@@ -5428,10 +5428,10 @@ struct Owner
     LocalBSTSmallArray<uint32_t, 8> values;   // 1e0
 };
 
-void Owner::AddFirst(uint32_t value)
+void Owner::AddFirst(uint32_t aOwnerRaceC)
 {
     if (values.empty())
-        values.push_back(value);
+        values.push_back(aOwnerRaceC);
 }
 }   // namespace ns_RaceSubGraphData_SetOwnedRace
 
@@ -5439,21 +5439,21 @@ void Owner::AddFirst(uint32_t value)
 namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* c, uint32_t d);
 
-void BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap(void** pp, uint32_t b, uint32_t c)
+void BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap(void** pp, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     char local[0x70];
     char* base = (char*)pp[0];
-    BSTArrayInternal_SwapElements(base + (uint64_t)b * 0x70, base + (uint64_t)c * 0x70, local, 0x70);
+    BSTArrayInternal_SwapElements(base + (uint64_t)aiIndex1 * 0x70, base + (uint64_t)aiIndex2 * 0x70, local, 0x70);
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap
 
 // @f4 0x140036eb0
 namespace ns_BSTArrayInternal_SwapItems_SubGraphData_112_Swap {
 extern void BSTArrayInternal_SwapElements(void*, void*, void*, uint32_t);
-void BSTArrayInternal_SwapItems_SubGraphData_112_Swap(void* a, void* b)
+void BSTArrayInternal_SwapItems_SubGraphData_112_Swap(void* apItem1, void* apItem2)
 {
-    char buf[0x70];
-    BSTArrayInternal_SwapElements(a, b, buf, 0x70);
+    char tempBuffer[0x70];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x70);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_SubGraphData_112_Swap
 

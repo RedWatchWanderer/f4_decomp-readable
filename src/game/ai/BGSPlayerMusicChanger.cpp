@@ -16,10 +16,10 @@ namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSPlayerMusicChanger_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSPlayerMusicChanger_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call
@@ -31,10 +31,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPlayerMusicChanger_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSPlayerMusicChanger_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -93,12 +93,12 @@ struct BGSPlayerMusicChanger
     Ref* actor;       // 0x08
 };
 
-int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* event)
+int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* aEvt)
 {
-    Ref* ref = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(event, &ref);
+    Ref* spactor = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(aEvt, &spactor);
     Ref* a = actor;
-    Ref* r = ref;
+    Ref* r = spactor;
     if (a && a == r)
     {
         Info* info = BGSAudio_QDeathMusic();
@@ -124,13 +124,13 @@ class PlayerCharacter;
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* self, void* arg);
 extern "C" void BSTEventSource_BGSActorDeathEvent_RegisterSink(void* self, void* arg);
 
-extern "C" void BGSPlayerMusicChanger_SetPlayer(BGSPlayerMusicChanger* self, PlayerCharacter* arg)
+extern "C" void BGSPlayerMusicChanger_SetPlayer(BGSPlayerMusicChanger* self, PlayerCharacter* apPlayer)
 {
-    if (arg == nullptr) {
+    if (apPlayer == nullptr) {
         return;
     }
-    uint8_t* p = reinterpret_cast<uint8_t*>(arg);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = arg;
+    uint8_t* p = reinterpret_cast<uint8_t*>(apPlayer);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apPlayer;
     BSTEventSource_BGSActorCellEvent_RegisterSink(p + 0x4C8, self);
     BSTEventSource_BGSActorDeathEvent_RegisterSink(p + 0x520, reinterpret_cast<uint8_t*>(self) + 8);
 }
@@ -209,10 +209,10 @@ struct Ref {
     uint8_t unk00[0x20];
 };
 
-extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, BGSLoadGameBuffer* arg)
+extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     uint32_t handle = 0;
-    BGSLoadGameBuffer_LoadFormID(arg, &handle);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &handle);
     void* obj = TESForm_GetFormByNumericID(handle);
     void* cast = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSMusicType_RTTI_Type_Descriptor, 0);
     void* rbx = cast;
@@ -256,9 +256,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSPlayerMusicChanger_lambda_60cd2542_operator_call(HandleOwner* owner, void** handle)
+bool BGSPlayerMusicChanger_lambda_60cd2542_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -272,10 +272,10 @@ namespace ns_BGSPlayerMusicChanger_lambda_7278915a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSPlayerMusicChanger_lambda_7278915a_operator_call(unsigned int* apValue, void** appObject)
+bool BGSPlayerMusicChanger_lambda_7278915a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_7278915a_operator_call
@@ -285,9 +285,9 @@ namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSPlayerMusicChanger_lambda_03c74f57_operator_call(void*, void* entry)
+bool BGSPlayerMusicChanger_lambda_03c74f57_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_operator_call
@@ -297,9 +297,9 @@ namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl(void* apArg)
+bool BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl
@@ -311,10 +311,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPlayerMusicChanger_lambda_ae169a77_operator_call(void* context, ManagedObject* const& object)
+bool BGSPlayerMusicChanger_lambda_ae169a77_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -331,10 +331,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -366,11 +366,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BGSActorDeathEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BGSActorDeathEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -393,11 +393,11 @@ struct BSTEventSinkBGSActorDeathEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& array, BSTEventSinkBGSActorDeathEvent*& key, BSTEventSinkBGSActorDeathEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& arArray, BSTEventSinkBGSActorDeathEvent*& arValue, BSTEventSinkBGSActorDeathEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSActorDeathEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSActorDeathEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -415,11 +415,11 @@ struct BSTEventSinkBGSActorDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& array, BSTEventSinkBGSActorDeathEvent*& key)
+bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& arArray, BSTEventSinkBGSActorDeathEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSActorDeathEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSActorDeathEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -436,14 +436,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -478,9 +478,9 @@ struct BSTEventSinkBGSActorDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSActorDeathEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBGSActorDeathEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSActorDeathEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSActorDeathEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -522,15 +522,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -538,14 +538,14 @@ void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -553,11 +553,11 @@ void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();

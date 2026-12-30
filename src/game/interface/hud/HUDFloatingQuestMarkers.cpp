@@ -24,9 +24,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDFloatingQuestMarkers_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDFloatingQuestMarkers_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -45,10 +45,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool HUDFloatingQuestMarkers_lambda_4b841932_operator_call(void* context, Entry** item)
+bool HUDFloatingQuestMarkers_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -93,11 +93,11 @@ void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void HUDComponentBase_SetWidgetDisplayEnabled(HUDFloatingQuestMarkers*, unsigned int);
 
-HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
 	unsigned __int64 v0 = fQMModesA;
-	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);
@@ -397,9 +397,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -411,9 +411,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -426,10 +426,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDFloatingQuestMarkers_lambda_fe708001_operator_call(void* context, ManagedObject* const& object)
+bool HUDFloatingQuestMarkers_lambda_fe708001_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -446,10 +446,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl(ManagedObject* const& object)
+bool HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -465,9 +465,9 @@ namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call(void*, void** handle)
+bool HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call
@@ -478,8 +478,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl
@@ -494,13 +494,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker
@@ -530,7 +530,7 @@ struct EntryArray
     uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry);
 };
 
-uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry)
+uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* aP0)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
     uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
@@ -538,7 +538,7 @@ uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
     {
         ArrayEntry** slot = entries + index;
         if (slot)
-            *slot = entry;
+            *slot = aP0;
     }
     return index;
 }
@@ -627,14 +627,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers(ScrapArray8* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers
@@ -660,14 +660,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Builds an empty array, then sizes it to count pointers.
-ScrapPointerArray* ScrapPointerArray::BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor(uint32_t count)
+ScrapPointerArray* ScrapPointerArray::BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor(uint32_t auiReserveSize)
 {
     allocator = 0;
     data = 0;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(void*));
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(void*));
     return this;
 }
 }   // namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor
@@ -684,14 +684,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSTArray_HUDMarkerData_BSScrapArrayAllocator_ctor_HUDFloatingQuestMarkers(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSTArray_HUDMarkerData_BSScrapArrayAllocator_ctor_HUDFloatingQuestMarkers(ScrapArray8* array, uint32_t aiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_ctor_HUDFloatingQuestMarkers
@@ -714,13 +714,13 @@ public:
 };
 
 // Constructs a scrap allocator with room for capacity elements.  src: RTTI
-BSScrapArrayAllocator* BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor(BSScrapArrayAllocator* self, uint32_t capacity) {
+BSScrapArrayAllocator* BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor(BSScrapArrayAllocator* self, uint32_t aiReserveSize) {
     self->pScrapHeap = 0;
     self->pBuffer = 0;
     self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
-    BSTArrayBase_InitialReserve(&self->array, functor, capacity, 8);
+    BSTArrayBase_InitialReserve(&self->array, functor, aiReserveSize, 8);
     return self;
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor
@@ -1078,12 +1078,12 @@ struct ScrapPointerArray : BSScrapArrayAllocator
 };
 
 // Appends a pointer and hands back its index.
-uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(value));
-    new (array->elements + index) void*(value);
+    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + index) void*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add
@@ -1099,12 +1099,12 @@ struct ScrapItemArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one pointer, growing the scrap block when needed, and returns its index.
-uint32_t ScrapItemArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add(ArrayItem* const& item)
+uint32_t ScrapItemArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add(ArrayItem* const& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(ArrayItem*));
-    new (static_cast<ArrayItem**>(data) + index) ArrayItem*(item);
+    new (static_cast<ArrayItem**>(data) + index) ArrayItem*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add
@@ -1174,10 +1174,10 @@ public:
     void BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers(bool enable);
 };
 
-void NiCamera::BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers(bool enable)
+void NiCamera::BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1192,10 +1192,10 @@ struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Empties the array, optionally releasing its block.
-void ScrapArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear(bool freeMemory)
+void ScrapArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory)
+        if (abFreeMemory)
             Deallocate();
         size = 0;
     }
@@ -1284,10 +1284,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers
 
@@ -1305,10 +1305,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers
 

@@ -25,13 +25,13 @@ static inline bool ColumnMatches(__m128 left, __m128 right, __m128 tolerance)
     return (_mm_movemask_ps(_mm_cmple_ps(magnitude, tolerance)) & 7) == 7;
 }
 
-bool hkMatrix3f::hkMatrix3f_isApproximatelyEqual(const hkMatrix3f& other, float tolerance) const
+bool hkMatrix3f::hkMatrix3f_isApproximatelyEqual(const hkMatrix3f& m, float zero) const
 {
-    const __m128 scalar = _mm_load_ss(&tolerance);
+    const __m128 scalar = _mm_load_ss(&zero);
     const __m128 threshold = _mm_shuffle_ps(scalar, scalar, _MM_SHUFFLE(0, 0, 0, 0));
-    if (ColumnMatches(columns[0], other.columns[0], threshold)
-        && ColumnMatches(columns[1], other.columns[1], threshold)
-        && ColumnMatches(columns[2], other.columns[2], threshold))
+    if (ColumnMatches(columns[0], m.columns[0], threshold)
+        && ColumnMatches(columns[1], m.columns[1], threshold)
+        && ColumnMatches(columns[2], m.columns[2], threshold))
         return true;
     return false;
 }
@@ -88,9 +88,9 @@ public:
 bool hkMatrix3f::isSymmetric(float epsilon) const
 {
     // Build the transpose and compare it with this matrix.
-    hkMatrix3f transposed = *this;
-    transposed.transpose();
-    return isApproximatelyEqual(transposed, epsilon);
+    hkMatrix3f T = *this;
+    T.transpose();
+    return isApproximatelyEqual(T, epsilon);
 }
 }   // namespace ns_hkMatrix3f_isSymmetric
 
@@ -171,10 +171,10 @@ struct hkMatrix3f {
  void hkMatrix3f_setMul(const hkMatrix3f& left, const hkMatrix3f& right);
 };
 // Computes three column combinations, preserving the left input for aliasing.
-void hkMatrix3f::hkMatrix3f_setMul(const hkMatrix3f& left, const hkMatrix3f& right) {
- hkMatrix3f saved=left;
+void hkMatrix3f::hkMatrix3f_setMul(const hkMatrix3f& aTb, const hkMatrix3f& bTc) {
+ hkMatrix3f saved=aTb;
  for(int i=2;i>=0;--i) {
-  const hkVector4f& v=right.columns[i];
+  const hkVector4f& v=bTc.columns[i];
   hkVector4f x,y,z,result;
   x.splat<0>(v); y.splat<85>(v); z.splat<170>(v);
   result.multiply(x,saved.columns[0]);
@@ -193,17 +193,17 @@ struct SimdMatrix3
     void hkMatrix3f_setMulInverseMul(const SimdMatrix3& left, const SimdMatrix3& right);
 };
 
-void SimdMatrix3::hkMatrix3f_setMulInverseMul(const SimdMatrix3& left, const SimdMatrix3& right)
+void SimdMatrix3::hkMatrix3f_setMulInverseMul(const SimdMatrix3& bTa, const SimdMatrix3& bTc)
 {
-    const __m128 third = left.columns[2];
-    const __m128 low = _mm_unpacklo_ps(left.columns[0], left.columns[1]);
-    const __m128 high = _mm_unpackhi_ps(left.columns[0], left.columns[1]);
+    const __m128 third = bTa.columns[2];
+    const __m128 low = _mm_unpacklo_ps(bTa.columns[0], bTa.columns[1]);
+    const __m128 high = _mm_unpackhi_ps(bTa.columns[0], bTa.columns[1]);
     const __m128 row2 = _mm_shuffle_ps(high, third, 0xe4);
     const __m128 row0 = _mm_movelh_ps(low, third);
     const __m128 row1 = _mm_shuffle_ps(_mm_movehl_ps(row0, low), third, 0xd4);
     for (int i = 0; i < 3; ++i)
     {
-        const __m128 column = right.columns[i];
+        const __m128 column = bTc.columns[i];
         const __m128 x = _mm_mul_ps(row0, _mm_shuffle_ps(column, column, 0x00));
         const __m128 y = _mm_mul_ps(row1, _mm_shuffle_ps(column, column, 0x55));
         const __m128 z = _mm_mul_ps(row2, _mm_shuffle_ps(column, column, 0xaa));
@@ -223,11 +223,11 @@ struct hkMatrix3f {
 };
 
 // src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
-void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& m)
+void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 {
-    c0 = _mm_mul_ps(*scale, m.c0);
-    c1 = _mm_mul_ps(m.c1, *scale);
-    c2 = _mm_mul_ps(m.c2, *scale);
+    c0 = _mm_mul_ps(*scale, a.c0);
+    c1 = _mm_mul_ps(a.c1, *scale);
+    c2 = _mm_mul_ps(a.c2, *scale);
 }
 }   // namespace ns_hkMatrix3f_setMul_hkSimdFloat32
 
@@ -240,11 +240,11 @@ struct PackedVector3 {
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
-void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* increment)
+void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
 {
-    sum->x = _mm_add_ps(_mm_mul_ps(*scale, increment->x), sum->x);
-    sum->y = _mm_add_ps(_mm_mul_ps(*scale, increment->y), sum->y);
-    sum->z = _mm_add_ps(_mm_mul_ps(*scale, increment->z), sum->z);
+    sum->x = _mm_add_ps(_mm_mul_ps(*scale, a->x), sum->x);
+    sum->y = _mm_add_ps(_mm_mul_ps(*scale, a->y), sum->y);
+    sum->z = _mm_add_ps(_mm_mul_ps(*scale, a->z), sum->z);
 }
 }   // namespace ns_hkMatrix3f_addMul
 
@@ -279,11 +279,11 @@ struct hkMatrix3f
     const Vector& column(int i) const { return (&a)[i]; }
     void hkMatrix3f_sub(const hkMatrix3f& other);
 };
-void hkMatrix3f::hkMatrix3f_sub(const hkMatrix3f& other)
+void hkMatrix3f::hkMatrix3f_sub(const hkMatrix3f& a)
 {
-    column(0).subtract(other.column(0));
-    column(1).subtract(other.column(1));
-    column(2).subtract(other.column(2));
+    column(0).subtract(a.column(0));
+    column(1).subtract(a.column(1));
+    column(2).subtract(a.column(2));
 }
 }   // namespace ns_hkMatrix3f_sub
 
@@ -299,11 +299,11 @@ struct hkMatrix3f {
 
 extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
 {
-    hkMatrix3f tmp;
-    hkMatrix3f_setMul(&tmp, self, a);
-    self->unk00 = tmp.unk00;
-    self->unk10 = tmp.unk10;
-    self->unk20 = tmp.unk20;
+    hkMatrix3f temp;
+    hkMatrix3f_setMul(&temp, self, a);
+    self->unk00 = temp.unk00;
+    self->unk10 = temp.unk10;
+    self->unk20 = temp.unk20;
 }
 }   // namespace ns_hkMatrix3f_mul
 
@@ -400,10 +400,10 @@ struct hkMatrix3f {
  void hkMatrix3f_setMulMat3Mat3_2(const hkMatrix3f& left, const hkMatrix3f& right);
 };
 // Computes three column combinations, preserving the left input for aliasing.
-void hkMatrix3f::hkMatrix3f_setMulMat3Mat3_2(const hkMatrix3f& left, const hkMatrix3f& right) {
- hkMatrix3f saved=left;
+void hkMatrix3f::hkMatrix3f_setMulMat3Mat3_2(const hkMatrix3f& aTb, const hkMatrix3f& bTc) {
+ hkMatrix3f saved=aTb;
  for(int i=2;i>=0;--i) {
-  const hkVector4f& v=right.columns[i];
+  const hkVector4f& v=bTc.columns[i];
   hkVector4f x,y,z,result;
   x.splat<0>(v); y.splat<85>(v); z.splat<170>(v);
   result.multiply(x,saved.columns[0]);
@@ -559,17 +559,17 @@ extern __m128 g_vectorfConstants_30_m128_f32_0;
 extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern __m128 xmm_80000000800000008000000080000000;
 
-void constructJacobiRotation_0(__m128* result, const RotationParams* params)
+void constructJacobiRotation_0(__m128* J, const RotationParams* S)
 {
-    result[0] = g_vectorfConstants_29_m128_f32_0;
-    result[1] = g_vectorfConstants_30_m128_f32_0;
-    result[2] = g_vectorfConstants_31_m128_f32_0;
+    J[0] = g_vectorfConstants_29_m128_f32_0;
+    J[1] = g_vectorfConstants_30_m128_f32_0;
+    J[2] = g_vectorfConstants_31_m128_f32_0;
 
-    result[params->indexA].m128_f32[params->indexA] = params->cosine;
-    result[params->indexB].m128_f32[params->indexA] = params->sine;
-    result[params->indexA].m128_f32[params->indexB] =
-        _mm_cvtss_f32(_mm_xor_ps(_mm_load_ss(&params->sine), xmm_80000000800000008000000080000000));
-    result[params->indexB].m128_f32[params->indexB] = params->cosine;
+    J[S->indexA].m128_f32[S->indexA] = S->cosine;
+    J[S->indexB].m128_f32[S->indexA] = S->sine;
+    J[S->indexA].m128_f32[S->indexB] =
+        _mm_cvtss_f32(_mm_xor_ps(_mm_load_ss(&S->sine), xmm_80000000800000008000000080000000));
+    J[S->indexB].m128_f32[S->indexB] = S->cosine;
 }
 }   // namespace ns_constructJacobiRotation_0
 
@@ -774,11 +774,11 @@ struct PackedVector3 {
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
-void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* increment)
+void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
 {
-    sum->x = _mm_add_ps(_mm_mul_ps(*scale, increment->x), sum->x);
-    sum->y = _mm_add_ps(_mm_mul_ps(*scale, increment->y), sum->y);
-    sum->z = _mm_add_ps(_mm_mul_ps(*scale, increment->z), sum->z);
+    sum->x = _mm_add_ps(_mm_mul_ps(*scale, a->x), sum->x);
+    sum->y = _mm_add_ps(_mm_mul_ps(*scale, a->y), sum->y);
+    sum->z = _mm_add_ps(_mm_mul_ps(*scale, a->z), sum->z);
 }
 }   // namespace ns_hkMatrix3f_addMul_2
 

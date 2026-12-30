@@ -600,13 +600,13 @@ private:
 };
 
 // src: reasoned behavior (erase every entry with the form's ID)
-void ActorValueStorage::ActorValueStorage_DeleteModifiers(const TESForm* form)
+void ActorValueStorage::ActorValueStorage_DeleteModifiers(const TESForm* arInfo)
 {
     WriteLockGuard guard(&lock);
     ScopedMemoryContext memoryGuard(101);
     uint32_t remaining;
     for (FormEntryArray::Iterator entry(entries.begin(remaining)); entries.hasNext(&entry, remaining);) {
-        if (entry->formID == form->formID) {
+        if (entry->formID == arInfo->formID) {
             entry.entry = entries.erase(entry.entry, remaining);
         } else {
             ++entry;
@@ -665,13 +665,13 @@ struct WriteLockGuard
 };
 
 // src: reasoned name — rebuilds a cache under the write lock.
-void ActorValueStorage::LoadGame(BGSLoadFormBuffer* context)
+void ActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ThreadFlagGuard flag(0x65);
     WriteLockGuard lock(&m_kLock);
 
-    LoadActorValueData_float(context, this);
-    LoadActorValueData_Modifiers(context, &ModifiersA_pBuffer);
+    LoadActorValueData_float(apLoadGameBuffer, this);
+    LoadActorValueData_Modifiers(apLoadGameBuffer, &ModifiersA_pBuffer);
 }
 }   // namespace ns_ActorValueStorage_LoadGame
 
@@ -720,12 +720,12 @@ private:
     BSReadWriteLock lock;         // +0x30
 };
 
-void SomeClass::CopyArraysLocked(const SomeClass& other) {
+void SomeClass::CopyArraysLocked(const SomeClass& arSource) {
     LockRef guard = {&this->lock};
     BSReadWriteLock_LockForWrite(guard.lock);
     ActorValueStorage_ClearData(this);
-    BSTArray_CopyTo_uint_float(&other, this);
-    BSTArray_CopyTo_Modifiers(&other.array2Data, &this->array2Data);
+    BSTArray_CopyTo_uint_float(&arSource, this);
+    BSTArray_CopyTo_Modifiers(&arSource.array2Data, &this->array2Data);
     if (guard.lock) {
         guard.lock->UnlockWrite();
     }
@@ -737,10 +737,10 @@ namespace ns_ActorValueStorage_lambda_c51f2373_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorValueStorage_lambda_c51f2373_operator_call(unsigned int* apValue, void** appObject)
+bool ActorValueStorage_lambda_c51f2373_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorValueStorage_lambda_c51f2373_operator_call
@@ -751,9 +751,9 @@ namespace ns_ActorValueStorage_lambda_40c5c1bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorValueStorage_lambda_40c5c1bc_operator_call(void*, void** handle)
+bool ActorValueStorage_lambda_40c5c1bc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorValueStorage_lambda_40c5c1bc_operator_call
@@ -794,14 +794,14 @@ extern const AllocatorOperations BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_
 bool BSTArrayBase_SetAllocSize(uint32_t* size, ArrayAllocator* allocator, uint32_t capacity,
                    uint32_t required, uint32_t elementSize);
 
-void AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator(EntryArray* array, uint32_t additionalCount)
+void AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator(EntryArray* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t required = array->size + additionalCount;
-    const uint32_t capacity = array->capacity;
+    const uint32_t required = arArray->size + auiNumToAdd;
+    const uint32_t capacity = arArray->capacity;
     if (required > capacity)
     {
-        ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, capacity, required, sizeof(ArrayEntry*));
+        ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arArray };
+        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, capacity, required, sizeof(ArrayEntry*));
     }
 }
 }   // namespace ns_AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator
@@ -820,12 +820,12 @@ struct BSTTupleBhkCollisionQueryResultHandleFloatArray : BSTArrayHeapAllocator, 
 };
 
 // Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator(BSTTupleBhkCollisionQueryResultHandleFloatArray& array, uint32_t count)
+void AllocateSufficient_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator(BSTTupleBhkCollisionQueryResultHandleFloatArray& arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 16  /* sizeof(BSTTuple<bhkCollisionQueryResultHandle,float>) */);
+    uint32_t needed = arArray.size + auiNumToAdd;
+    if (needed > arArray.capacity) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&arArray);
+        BSTArrayBase_SetAllocSize(arArray, allocator, arArray.capacity, needed, 16  /* sizeof(BSTTuple<bhkCollisionQueryResultHandle,float>) */);
     }
 }
 }   // namespace ns_AllocateSufficient_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator
@@ -962,31 +962,31 @@ public:
 };
 
 // Copies this array into the other one, growing the other one when it is shorter.
-bool Unknown_Array::CopyTo(Unknown_Array& other) const
+bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 {
-    if (other.base.size >= base.size) {
+    if (arDestArray.base.size >= base.size) {
         uint32_t i = 0;
         for (auto& item : *this) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         }
-        BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(&other, base.size);
+        BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(&arDestArray, base.size);
         return true;
     }
-    if (other.allocator.capacity < base.size) {
+    if (arDestArray.allocator.capacity < base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &other.allocator;
-        if (!BSTArrayBase_SetAllocSize(&other.base, functor, other.allocator.capacity, base.size, 8)) {
+        functor.allocator = &arDestArray.allocator;
+        if (!BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.capacity, base.size, 8)) {
             return false;
         }
     }
     uint32_t i = 0;
-    uint32_t count = other.base.size;
+    uint32_t count = arDestArray.base.size;
     for (auto& item : *this) {
         if (i < count) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         } else {
-            other.Push(item);
+            arDestArray.Push(item);
         }
     }
     return true;
@@ -1174,13 +1174,13 @@ struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintModifiersArray::Add(const BSTTupleUintModifiers& item)
+uint32_t BSTTupleUintModifiersArray::Add(const BSTTupleUintModifiers& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintModifiers));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintModifiers*>(data)[index]) BSTTupleUintModifiers(item);
+        new (&static_cast<BSTTupleUintModifiers*>(data)[index]) BSTTupleUintModifiers(aValue);
     }
     return index;
 }
@@ -1214,10 +1214,10 @@ struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUintModifiersArray::Clear(bool freeMemory)
+void BSTTupleUintModifiersArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1247,9 +1247,9 @@ struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintModifiersArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTTupleUintModifiersArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<uint,Modifiers>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<uint,Modifiers>) */);
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems
 
@@ -1279,15 +1279,15 @@ struct ArrayStorage {
     BSTArrayBase elements;
 };
 
-void BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove(ArrayStorage* array, uint32_t first, uint32_t count)
+void BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove(ArrayStorage* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 16);
+        array->elements.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove
@@ -1329,9 +1329,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -1367,9 +1367,9 @@ struct ElementIndex {
 // BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::RemoveAt  // src: PDB 1.10.155
 // Removes the element at the given position and writes the position of its successor to the result,
 // or null when the array became empty, and returns that result.
-BSTArrayIterator* BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_RemoveAt(BSTArray* array, BSTArrayIterator* result, const BSTArrayIterator& where)
+BSTArrayIterator* BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_RemoveAt(BSTArray* array, BSTArrayIterator* result, const BSTArrayIterator& aWhere)
 {
-    ElementIndex index(where, array);
+    ElementIndex index(aWhere, array);
     uint32_t iSize = array->size;
 
     if (iSize == 1) {
@@ -1406,9 +1406,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -1489,11 +1489,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize
 
@@ -1508,11 +1508,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_Modifiers(uint32_t count)
+void Array::BSTArray_SetAllocSize_Modifiers(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_Modifiers
 
@@ -1528,24 +1528,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

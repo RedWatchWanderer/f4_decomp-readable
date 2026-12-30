@@ -43,11 +43,11 @@ struct BSBNetEnvironment {
     uint8_t unk60[0x10];
 };
 
-extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* self, bool flag)
+extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* self, bool abEditor)
 {
     self->unk00 = 2;
     void* str = szTestingClientKey;
-    if (flag) {
+    if (abEditor) {
         str = szTestingEditorKey;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk08, str, false);

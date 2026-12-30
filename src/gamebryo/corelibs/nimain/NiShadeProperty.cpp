@@ -39,7 +39,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* CreateGuardedProperty(void* self, void* kCloning) {
     Tls guard(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -51,7 +51,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     } else {
         obj = 0;
     }
-    NiProperty_CopyMembers(self, obj, arg);
+    NiProperty_CopyMembers(self, obj, kCloning);
     return obj;
 }
 }   // namespace ns_NiShadeProperty_CreateClone
@@ -364,10 +364,10 @@ struct Object {
     void NiPointer_NiShadeProperty_Release(NiShadeProperty* a_object);
 };
 
-void Object::NiPointer_NiShadeProperty_Release(NiShadeProperty* a_object)
+void Object::NiPointer_NiShadeProperty_Release(NiShadeProperty* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiShadeProperty_Release

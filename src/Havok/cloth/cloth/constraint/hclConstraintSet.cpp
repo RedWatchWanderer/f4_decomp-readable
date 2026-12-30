@@ -18,12 +18,12 @@ struct hclConstraintSet {
     uint32_t m_type;
 };
 
-extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConstraintSet* self, uint32_t value)
+extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConstraintSet* self, uint32_t type)
 {
     self->m_memSizeAndRefCount = 0xFFFF0001;
     self->vtable = &hclConstraintSet_vftable;
     hkStringPtr_ctor_char(reinterpret_cast<uint8_t*>(self) + 0x10, str_Unnamed);
-    self->m_type = value;
+    self->m_type = type;
     return self;
 }
 }   // namespace ns_hclConstraintSet_ctor_hclConstraintSetType
